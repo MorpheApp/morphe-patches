@@ -16,7 +16,6 @@ import android.app.Activity;
 import android.graphics.Typeface;
 import android.graphics.drawable.Drawable;
 import android.graphics.drawable.ShapeDrawable;
-import android.graphics.drawable.shapes.RoundRectShape;
 import android.text.Spannable;
 import android.text.SpannableString;
 import android.text.TextUtils;
@@ -49,6 +48,7 @@ import app.morphe.extension.shared.Logger;
 import app.morphe.extension.shared.ResourceUtils;
 import app.morphe.extension.shared.Utils;
 import app.morphe.extension.shared.theme.ThemeUtils;
+import app.morphe.extension.shared.ui.CustomDialog;
 import app.morphe.extension.shared.ui.Dim;
 import app.morphe.extension.youtube.patches.utils.SearchDialog;
 import app.morphe.extension.youtube.patches.utils.SearchResultsSheet;
@@ -154,7 +154,7 @@ public final class ChannelSearchPatch {
      * What the results list, which the user picks above them.
      */
     private enum ResultMode {
-        VIDEOS("morphe_channel_search_videos"),
+        VIDEOS("morphe_videos"),
         POSTS("morphe_channel_search_posts");
 
         /**
@@ -723,9 +723,7 @@ public final class ChannelSearchPatch {
         sortButton.setPadding(Dim.dp12, Dim.dp6, Dim.dp12, Dim.dp6);
         sortButton.setTextColor(fgColor);
 
-        ShapeDrawable background = new ShapeDrawable(new RoundRectShape(
-                Dim.roundedCorners(16), null, null));
-        background.getPaint().setColor(buttonBgColor);
+        ShapeDrawable background = CustomDialog.createRoundedBackground(16, buttonBgColor);
         sortButton.setBackground(background);
         sortButton.setOnClickListener(view -> controller.showSortMenu());
         sortBarLayout.addView(sortButton);
@@ -747,9 +745,7 @@ public final class ChannelSearchPatch {
         final int bgColor = ThemeUtils.getDialogBackgroundColor();
         for (TextView chip : chips) {
             final boolean isSelected = chip.getTag() == selected;
-            ShapeDrawable background = new ShapeDrawable(new RoundRectShape(
-                    Dim.roundedCorners(16), null, null));
-            background.getPaint().setColor(isSelected ? fgColor : buttonBgColor);
+            ShapeDrawable background = CustomDialog.createRoundedBackground(16, isSelected ? fgColor : buttonBgColor);
             chip.setBackground(background);
             chip.setTextColor(isSelected ? bgColor : fgColor);
             chip.setTypeface(isSelected ? Typeface.DEFAULT_BOLD : Typeface.DEFAULT);
@@ -800,9 +796,7 @@ public final class ChannelSearchPatch {
                 badge.setTextSize(TypedValue.COMPLEX_UNIT_SP, 11);
                 badge.setTypeface(Typeface.DEFAULT_BOLD);
                 badge.setPadding(Dim.dp6, Dim.dp1, Dim.dp6, Dim.dp1);
-                ShapeDrawable badgeBackground = new ShapeDrawable(new RoundRectShape(
-                        Dim.roundedCorners(4), null, null));
-                badgeBackground.getPaint().setColor(0xA6000000);
+                ShapeDrawable badgeBackground = CustomDialog.createRoundedBackground(4, 0xA6000000);
                 badge.setBackground(badgeBackground);
                 FrameLayout.LayoutParams badgeParams = new FrameLayout.LayoutParams(
                         ViewGroup.LayoutParams.WRAP_CONTENT, ViewGroup.LayoutParams.WRAP_CONTENT,

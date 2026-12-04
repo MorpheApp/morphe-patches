@@ -13,6 +13,7 @@ package app.morphe.patches.youtube.layout.hide.shorts
 import app.morphe.patcher.Fingerprint
 import app.morphe.patcher.InstructionLocation.MatchAfterImmediately
 import app.morphe.patcher.InstructionLocation.MatchAfterWithin
+import app.morphe.patcher.InstructionLocation.MatchBeforeWithin
 import app.morphe.patcher.checkCast
 import app.morphe.patcher.fieldAccess
 import app.morphe.patcher.literal
@@ -25,18 +26,22 @@ import com.android.tools.smali.dexlib2.AccessFlags
 import com.android.tools.smali.dexlib2.Opcode
 
 /**
+ * The Shorts watch fragment. 21.47+ no longer uses the layout reel_watch_fragment.
+ */
+internal object ReelWatchFragmentClassFingerprint : Fingerprint(
+    name = "<clinit>",
+    filters = listOf(
+        string($$"$ReelSequenceControllerStateKey")
+    )
+)
+
+/**
  * Reads from the configuration of a Shorts page whether the navigation bar is hidden.
  * The first instruction match is the field of the navigation bar settings in the configuration,
  * and the fourth one is the mode of the navigation bar.
  */
 internal object ShortsNavigationBarModeFingerprint : Fingerprint(
-    // The Shorts watch fragment. 21.47+ no longer uses the layout reel_watch_fragment.
-    classFingerprint = Fingerprint(
-        name = "<clinit>",
-        filters = listOf(
-            string("\$ReelSequenceControllerStateKey")
-        )
-    ),
+    classFingerprint = ReelWatchFragmentClassFingerprint,
     filters = listOf(
         fieldAccess(opcode = Opcode.IGET_OBJECT),
         opcode(Opcode.IF_NEZ, location = MatchAfterImmediately()),
@@ -108,7 +113,12 @@ internal object SetPivotBarVisibilityLegacyFingerprint : Fingerprint(
     returnType = "V",
     parameters = listOf("Z"),
     filters = listOf(
-        checkCast("Lcom/google/android/libraries/youtube/rendering/ui/pivotbar/PivotBar;")
+        // Other methods of the class also cast to the pivot bar. This one moves it back when it is shown.
+        methodCall(smali = "Lcom/google/android/libraries/youtube/rendering/ui/pivotbar/PivotBar;->setTranslationY(F)V"),
+        checkCast(
+            "Lcom/google/android/libraries/youtube/rendering/ui/pivotbar/PivotBar;",
+            location = MatchBeforeWithin(5)
+        )
     )
 )
 
@@ -168,6 +178,81 @@ internal object SpeedmasterIndicatorChipFingerprint : Fingerprint(
             opcode = Opcode.INVOKE_VIRTUAL,
             name = "setInflatedId",
             location = MatchAfterWithin(5)
+        )
+    )
+)
+
+/**
+ * Every read of the navigation bar mode of [ShortsNavigationBarModeFingerprint],
+ * such as by the Shorts pager and by the page of the Short.
+ */
+internal object ShortsNavigationBarModeReadFingerprint : Fingerprint(
+    filters = listOf(
+        fieldAccess(
+            opcode = Opcode.IGET_OBJECT,
+            reference = { ShortsNavigationBarModeFingerprint.instructionMatches.first().fieldReference }
+        ),
+        opcode(Opcode.IF_NEZ, location = MatchAfterImmediately()),
+        opcode(Opcode.SGET_OBJECT, location = MatchAfterImmediately()),
+        fieldAccess(
+            opcode = Opcode.IGET,
+            reference = { ShortsNavigationBarModeFingerprint.instructionMatches[3].fieldReference },
+            location = MatchAfterImmediately()
+        )
+    )
+)
+
+/**
+ * 21.23+
+ */
+internal object ReelSequenceControllerClassFingerprint : Fingerprint(
+    filters = listOf(
+        string("Request is already in flight")
+    )
+)
+
+/**
+ * 21.23+
+ *
+ * Handles a ReelWatchSequenceResponse, the first parameter, before the Shorts are added.
+ * Runs the commands of the response, then adds the Shorts on the executor.
+ * 21.42+ has an additional boolean parameter.
+ */
+internal object ReelSequenceResponseFingerprint : Fingerprint(
+    classFingerprint = ReelSequenceControllerClassFingerprint,
+    accessFlags = listOf(AccessFlags.PUBLIC, AccessFlags.FINAL),
+    returnType = "V",
+    filters = listOf(
+        methodCall(
+            definingClass = "Ljava/util/Iterator;",
+            name = "hasNext"
+        ),
+        methodCall(
+            definingClass = "Ljava/util/concurrent/Executor;",
+            name = "execute"
+        )
+    )
+)
+
+/**
+ * 20.26 - 21.22
+ */
+internal object ReelSequenceResponseLegacyFingerprint : Fingerprint(
+    accessFlags = listOf(AccessFlags.PUBLIC, AccessFlags.FINAL),
+    returnType = "V",
+    parameters = listOf(
+        "L",
+        "J",
+        $$"Lcom/google/android/libraries/youtube/reel/internal/pager/ReelSequenceController$PendingContinuation;"
+    ),
+    filters = listOf(
+        methodCall(
+            definingClass = "Ljava/util/Iterator;",
+            name = "hasNext"
+        ),
+        methodCall(
+            definingClass = "Ljava/util/concurrent/Executor;",
+            name = "execute"
         )
     )
 )

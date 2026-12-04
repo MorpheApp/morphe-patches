@@ -13,7 +13,10 @@ package app.morphe.patches.youtube.layout.sponsorblock
 import app.morphe.patcher.extensions.InstructionExtensions.addInstruction
 import app.morphe.patcher.extensions.InstructionExtensions.addInstructions
 import app.morphe.patcher.extensions.InstructionExtensions.getInstruction
+import app.morphe.patcher.patch.classDefBy
 import app.morphe.patcher.patch.patch
+import app.morphe.patcher.util.addInstructionsAtControlFlowLabel
+import app.morphe.patcher.util.addPatchInterface
 import app.morphe.patches.all.misc.resources.addAppResources
 import app.morphe.patches.all.misc.resources.addResourcesPatch
 import app.morphe.patches.shared.misc.settings.preference.BasePreference
@@ -27,6 +30,8 @@ import app.morphe.patches.shared.misc.settings.preference.TextPreference
 import app.morphe.patches.shared.misc.settings.preference.screenInfoPreferenceCategory
 import app.morphe.patches.youtube.interaction.downloads.YouTubeOfflineVideoEndpointFingerprint
 import app.morphe.patches.youtube.layout.player.icons.copyPlayerButtonIcons
+import app.morphe.patches.youtube.misc.chapters.TimelineMarkerFingerprint
+import app.morphe.patches.youtube.misc.chapters.chaptersHookPatch
 import app.morphe.patches.youtube.misc.extension.sharedExtensionPatch
 import app.morphe.patches.youtube.misc.playercontrols.addTopControl
 import app.morphe.patches.youtube.misc.playercontrols.disableNewPlayerControlsFeatureFlag
@@ -39,6 +44,7 @@ import app.morphe.patches.youtube.misc.settings.PreferenceScreen
 import app.morphe.patches.youtube.misc.settings.settingsPatch
 import app.morphe.patches.youtube.shared.Constants.COMPATIBILITY_YOUTUBE
 import app.morphe.patches.youtube.shared.SeekbarOnDrawFingerprint
+import app.morphe.patches.youtube.video.information.SeekFingerprint
 import app.morphe.patches.youtube.video.information.onCreateHook
 import app.morphe.patches.youtube.video.information.videoInformationPatch
 import app.morphe.patches.youtube.video.information.videoTimeHook
@@ -46,10 +52,10 @@ import app.morphe.patches.youtube.video.videoid.hookBackgroundPlayVideoId
 import app.morphe.patches.youtube.video.videoid.hookVideoId
 import app.morphe.patches.youtube.video.videoid.videoIdPatch
 import app.morphe.util.ResourceGroup
-import app.morphe.util.addInstructionsAtControlFlowLabel
 import app.morphe.util.copyResources
 import com.android.tools.smali.dexlib2.iface.instruction.FiveRegisterInstruction
 import com.android.tools.smali.dexlib2.iface.instruction.OneRegisterInstruction
+import com.android.tools.smali.dexlib2.iface.instruction.TwoRegisterInstruction
 
 private const val SB_PREFERENCES_PACKAGE = "app.morphe.extension.youtube.sponsorblock.preferences"
 private const val YOUTUBE_PREFERENCES_PACKAGE = "app.morphe.extension.youtube.settings.preference"
@@ -73,13 +79,15 @@ private val sponsorBlockResourcePatch = patch {
             SwitchPreference("morphe_sb_enabled", summary = true),
             PreferenceCategory(
                 key = "morphe_sb_appearance_category",
+                titleKey = "morphe_appearance_title",
                 sorting = PreferenceScreenPreference.Sorting.UNSORTED,
                 preferences = setOf(
+                    ListPreference("morphe_sb_chapters"),
                     SwitchPreference("morphe_sb_voting_button", summary = true),
                     SwitchPreference("morphe_sb_compact_skip_button", summary = true),
                     SwitchPreference("morphe_sb_auto_hide_skip_button", summary = true),
                     ListPreference(key = "morphe_sb_auto_hide_skip_button_duration"),
-                    SwitchPreference("morphe_sb_toast_on_skip", summary = true),
+                    SwitchPreference("morphe_sb_toast_on_skip", titleKey = "morphe_toast_on_skip_title", summary = true),
                     ListPreference(key = "morphe_sb_toast_on_skip_duration"),
                     SwitchPreference("morphe_sb_video_length_without_segments", summary = true),
                     SwitchPreference("morphe_sb_square_layout", summary = true)
@@ -112,6 +120,7 @@ private val sponsorBlockResourcePatch = patch {
                     ),
                     TextPreference(
                         key = "morphe_sb_create_new_segment_step",
+                        titleKey = "morphe_time_adjustment_step_title",
                         tag = "$SB_PREFERENCES_PACKAGE.SponsorBlockSegmentStepPreference",
                         inputType = InputType.NUMBER
                     ),
@@ -124,10 +133,11 @@ private val sponsorBlockResourcePatch = patch {
             ),
             PreferenceCategory(
                 key = "morphe_sb_general",
+                titleKey = "morphe_general_title",
                 sorting = PreferenceScreenPreference.Sorting.UNSORTED,
                 preferences = setOf(
                     SwitchPreference("morphe_sb_offline_segments", summary = true),
-                    SwitchPreference("morphe_sb_toast_on_connection_error", summary = true),
+                    SwitchPreference("morphe_sb_toast_on_connection_error", titleKey = "morphe_toast_on_connection_error_title", summary = true),
                     SwitchPreference("morphe_sb_track_skip_count", summary = true),
                     TextPreference(
                         key = "morphe_sb_min_segment_duration",
@@ -135,6 +145,7 @@ private val sponsorBlockResourcePatch = patch {
                     ),
                     TextPreference(
                         key = "morphe_sb_private_user_id_Do_Not_Share",
+                        titleKey = "morphe_private_user_id_title",
                         tag = "$SB_PREFERENCES_PACKAGE.SponsorBlockPrivateUserIdPreference"
                     ),
                     NonInteractivePreference(
@@ -211,8 +222,14 @@ private const val EXTENSION_CREATE_SEGMENT_BUTTON_CONTROLLER_CLASS =
     "Lapp/morphe/extension/youtube/sponsorblock/ui/CreateSegmentButton;"
 private const val EXTENSION_VOTING_BUTTON_CONTROLLER_CLASS =
     "Lapp/morphe/extension/youtube/sponsorblock/ui/VotingButton;"
+private const val EXTENSION_SPONSORBLOCK_UTILS_CLASS =
+    "Lapp/morphe/extension/youtube/sponsorblock/SponsorBlockUtils;"
 private const val EXTENSION_SPONSORBLOCK_VIEW_CONTROLLER_CLASS =
     "Lapp/morphe/extension/youtube/sponsorblock/ui/SponsorBlockViewController;"
+private const val EXTENSION_SPONSORBLOCK_CHAPTERS_CLASS =
+    "Lapp/morphe/extension/youtube/sponsorblock/SponsorBlockChapters;"
+private const val EXTENSION_TIMELINE_MARKER_STORE_INTERFACE =
+    $$"Lapp/morphe/extension/youtube/sponsorblock/SponsorBlockChapters$TimelineMarkerStore;"
 
 val sponsorBlockPatch = patch(
     name = "SponsorBlock",
@@ -224,6 +241,7 @@ val sponsorBlockPatch = patch(
         videoInformationPatch,
         playerTypeHookPatch,
         legacyPlayerControlsPatch,
+        chaptersHookPatch,
         sponsorBlockResourcePatch,
         versionCheckPatch
     )
@@ -235,6 +253,13 @@ val sponsorBlockPatch = patch(
         videoTimeHook(
             EXTENSION_SEGMENT_PLAYBACK_CONTROLLER_CLASS,
             "setVideoTime"
+        )
+
+        // A seek to the start of a video lands on its first frame, which some formats have after the start,
+        // so the start of a new segment is found by the seeks to the start.
+        SeekFingerprint.method.addInstruction(
+            0,
+            "invoke-static/range { p1 .. p2 }, $EXTENSION_SPONSORBLOCK_UTILS_CLASS->onVideoSeek(J)V"
         )
 
         hookBackgroundPlayVideoId(
@@ -253,11 +278,10 @@ val sponsorBlockPatch = patch(
 
         // Seekbar drawing.
 
-        // Shared fingerprint and indexes may have changed.
-        SeekbarOnDrawFingerprint.clearMatch()
         // Cannot match using original immutable class because
         // class may have been modified by other patches
         SeekbarOnDrawFingerprint.let {
+            it.clearMatch() // Shared fingerprint and indexes may have changed.
             it.method.apply {
                 // Draw the segment before the last drawCircle call. This is done before setting the
                 // thickness, because adding the thickness instruction changes the drawCircle index.
@@ -348,6 +372,141 @@ val sponsorBlockPatch = patch(
             "invoke-static/range { p3 .. p4 }, $EXTENSION_SEGMENT_PLAYBACK_CONTROLLER_CLASS->" +
                     "offlineVideoAction(Ljava/lang/String;Ljava/lang/Enum;)V"
         )
+
+        // Show SponsorBlock chapters in the seekbar.
+        val setTimelineMarkersMethod = SetTimelineMarkersFingerprint.method
+        val timelineMarkerListType = setTimelineMarkersMethod.parameterTypes[2]
+
+        setTimelineMarkersMethod.addInstructions(
+            0,
+            """
+                invoke-static { p1, p2, p3 }, $EXTENSION_SPONSORBLOCK_CHAPTERS_CLASS->setTimelineMarkers(Ljava/lang/String;Ljava/lang/Enum;Ljava/lang/Object;)Ljava/lang/Object;
+                move-result-object p3
+                check-cast p3, $timelineMarkerListType
+            """
+        )
+
+        TimelineMarkerStoreConstructorFingerprint.let {
+            it.method.addInstruction(
+                it.instructionMatches.last().index,
+                "invoke-static { p0 }, $EXTENSION_SPONSORBLOCK_CHAPTERS_CLASS->setTimelineMarkerStore(Ljava/lang/Object;)V"
+            )
+        }
+
+        ClearTimelineMarkersFingerprint.method.addInstruction(
+            0,
+            "invoke-static { }, $EXTENSION_SPONSORBLOCK_CHAPTERS_CLASS->timelineMarkersCleared()V"
+        )
+
+        SetTimelineMarkersFingerprint.classDef.apply {
+            val timelineMarkerType = TimelineMarkerFingerprint.originalClassDef.type
+            val timelineMarkerConstructor = TimelineMarkerConstructorFingerprint.method
+            val chapterMarkerType = TimelineMarkerTypeFingerprint.instructionMatches.last().fieldReference
+
+            addPatchInterface(
+                EXTENSION_TIMELINE_MARKER_STORE_INTERFACE,
+                "patch_createChapterMarker",
+                """
+                    new-instance v0, $timelineMarkerType
+                    move-wide/from16 v1, p1
+                    move-wide/from16 v3, p3
+                    move/from16 v5, p5
+                    move-object/from16 v6, p6
+                    const/4 v7, 0x0
+                    invoke-direct/range { v0 .. v7 }, $timelineMarkerConstructor
+                    return-object v0
+                """
+            )
+
+            addPatchInterface(
+                EXTENSION_TIMELINE_MARKER_STORE_INTERFACE,
+                "patch_createMarkerList",
+                """
+                    new-instance v0, $timelineMarkerListType
+                    invoke-direct { v0, p1 }, $timelineMarkerListType-><init>(Ljava/util/List;)V
+                    return-object v0
+                """
+            )
+
+            val timelineMarkersField = TimelineMarkerListConstructorFingerprint.instructionMatches.last().fieldReference
+            addPatchInterface(
+                EXTENSION_TIMELINE_MARKER_STORE_INTERFACE,
+                "patch_getMarkers",
+                """
+                    check-cast p1, $timelineMarkerListType
+                    iget-object v0, p1, $timelineMarkersField
+                    return-object v0
+                """
+            )
+
+            addPatchInterface(
+                EXTENSION_TIMELINE_MARKER_STORE_INTERFACE,
+                "patch_setChapterMarkers",
+                """
+                    check-cast p2, $timelineMarkerListType
+                    sget-object v0, $chapterMarkerType
+                    invoke-virtual { p0, p1, v0, p2 }, $setTimelineMarkersMethod
+                    return-void
+                """
+            )
+
+            addPatchInterface(
+                EXTENSION_TIMELINE_MARKER_STORE_INTERFACE,
+                "patch_setMarkersVisible",
+                SetTimelineMarkersVisibleFingerprint.method
+            )
+        }
+
+        // Show the chapter title of SponsorBlock chapters as a button, as the app does for chapters
+        // that have a chapter list. The app runs the command of the chapter list when the chapter
+        // title is tapped. SponsorBlock chapters get the empty command, and the extension shows
+        // the chapters itself before the app gets the tap.
+        ChapterTitleUpdateFingerprint.let {
+            it.method.apply {
+                val markerListRegister = it.instructionMatches.first()
+                    .getInstruction<TwoRegisterInstruction>().registerB
+                val moveResultIndex = it.instructionMatches[2].index
+                val commandRegister = getInstruction<OneRegisterInstruction>(moveResultIndex).registerA
+
+                val commandType = it.instructionMatches[4].fieldReference.type
+                val emptyCommandField = classDefBy(commandType).staticFields.first { field ->
+                    field.type == commandType
+                }
+
+                addInstructions(
+                    moveResultIndex + 1,
+                    """
+                        invoke-static { v$markerListRegister }, $EXTENSION_SPONSORBLOCK_CHAPTERS_CLASS->showChapterTitleAsButton(Ljava/lang/Object;)Z
+                        move-result t0
+                        if-eqz t0, :not_sponsorblock
+                        sget-object v$commandRegister, $emptyCommandField
+                        invoke-static { v$commandRegister }, Lj${'$'}/util/Optional;->of(Ljava/lang/Object;)Lj${'$'}/util/Optional;
+                        move-result-object v$commandRegister
+                        :not_sponsorblock
+                        nop
+                    """
+                )
+            }
+        }
+
+        // Keep the thumbnails of the original chapters, to show them in the chapter list of combined chapters.
+        ChapterListConstructorFingerprint.let {
+            it.method.addInstruction(
+                it.instructionMatches.first().index + 1,
+                "invoke-static { p0, p2 }, $EXTENSION_SPONSORBLOCK_CHAPTERS_CLASS->setChapterThumbnails(Ljava/lang/Object;Ljava/util/List;)V"
+            )
+        }
+
+        ChapterTitleControllerFingerprint.let {
+            it.method.apply {
+                val index = it.instructionMatches[1].index
+                val register = getInstruction<FiveRegisterInstruction>(index).registerC
+                addInstruction(
+                    index,
+                    "invoke-static { v$register }, $EXTENSION_SPONSORBLOCK_CHAPTERS_CLASS->setChapterTitleViews(Landroid/view/View;)V"
+                )
+            }
+        }
 
         // FIXME: Skip buttons do not show in new player controls layout.
         //        Skip buttons may need to be added at runtime like other overlay buttons.

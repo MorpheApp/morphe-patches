@@ -9,6 +9,8 @@ package app.morphe.patches.youtube.interaction.nativeplaylistqueue
 
 import app.morphe.patcher.patch.classDefBy
 import app.morphe.patcher.patch.mutableClassDefBy
+import app.morphe.patcher.util.addInstructionsAtControlFlowLabel
+import app.morphe.patcher.util.addMethod
 import app.morphe.patcher.util.addPatchInterface
 import app.morphe.patches.youtube.misc.contexthook.NextEndpointParentFingerprint
 import app.morphe.patches.youtube.misc.playservice.is_21_44_or_greater
@@ -16,7 +18,6 @@ import app.morphe.patches.youtube.video.series.NativeBaseRequestDescriptionFinge
 import app.morphe.patches.youtube.video.series.NativeRequestIdentityFingerprint
 import app.morphe.patches.youtube.video.series.NativeRequestStringSetterFingerprint
 import app.morphe.patches.youtube.video.series.resolveNativeAccountContract
-import app.morphe.util.addInstructionsAtControlFlowLabel
 import app.morphe.util.findFieldFromToString
 import app.morphe.util.findInstructionIndicesReversedOrThrow
 import com.android.tools.smali.dexlib2.AccessFlags
@@ -95,12 +96,12 @@ internal fun installPlaylistPages() {
     val accountType = account.type
     val requestIdentity = NativeRequestIdentityFingerprint(accountType).originalMethod
 
-    service.addBridgeMethod(
-        "patch_playlistAccount",
-        listOf(requestType),
-        ACCOUNT,
-        4,
-        """
+    service.addMethod(
+        name = "patch_playlistAccount",
+        accessFlags = listOf(AccessFlags.PUBLIC, AccessFlags.FINAL),
+        returnType = ACCOUNT,
+        parameters = listOf(requestType),
+        smali = """
             invoke-virtual {p1}, $requestIdentity
             move-result-object v0
             if-eqz v0, :unknown

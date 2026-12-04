@@ -83,9 +83,7 @@ private object AudioTrackItemOnClickParentFingerprint : Fingerprint(
  * YT 21.26+
  * YTM 9.26+
  */
-internal fun getAudioTrackItemOnClickFingerprint(
-    audioTrackRecordClass: String
-) = object : Fingerprint(
+internal object AudioTrackItemOnClickFingerprint : Fingerprint(
     classFingerprint = AudioTrackItemOnClickParentFingerprint,
     name = "onItemClick",
     returnType = "V",
@@ -93,7 +91,7 @@ internal fun getAudioTrackItemOnClickFingerprint(
         // id
         fieldAccess(
             opcode = Opcode.IGET_OBJECT,
-            definingClass = audioTrackRecordClass,
+            definingClass = { AudioTrackRecordToStringFingerprint.originalClassDef.type },
             type = "Ljava/lang/String;"
         ),
         methodCall(
@@ -102,15 +100,13 @@ internal fun getAudioTrackItemOnClickFingerprint(
             location = MatchAfterWithin(3)
         )
     )
-) {}
+)
 
 /**
  * YT 21.26+
  * YTM 9.26+
  */
-internal fun getCurrentAudioFormatConstructorFingerprint(
-    audioTrackRecordClass: String
-) = object : Fingerprint(
+internal object CurrentAudioFormatConstructorFingerprint : Fingerprint(
     classFingerprint = CurrentAudioVideoFormatToStringFingerprint,
     name = "<init>",
     returnType = "V",
@@ -118,18 +114,17 @@ internal fun getCurrentAudioFormatConstructorFingerprint(
         fieldAccess(
             opcode = Opcode.IPUT_OBJECT,
             definingClass = "this",
-            type = "[$audioTrackRecordClass"
+            type = { "[${AudioTrackRecordToStringFingerprint.originalClassDef.type}" }
         )
     )
-) {}
+)
 
 /**
  * YT 21.26+
  * YTM 9.26+
  */
 internal fun getSetVideoQualityListFingerprint(
-    audioVideoFormatClass: String,
-    playerControllerClass: String
+    audioVideoFormatClass: String
 ) = object : Fingerprint(
     parameters = listOf(audioVideoFormatClass),
     returnType = "V",
@@ -140,10 +135,7 @@ internal fun getSetVideoQualityListFingerprint(
             type = "[L"
         ),
         resourceLiteral(ResourceType.STRING, "quality_auto"),
-    ),
-    custom = { _, classDef ->
-        classDef.fields.find { it.type == playerControllerClass } != null
-    }
+    )
 ) {}
 
 /**
@@ -200,7 +192,16 @@ internal fun getShortsQualityMenuControllerIsShortsPlayerFingerprint(
  */
 internal object SelectAudioStreamFingerprint : Fingerprint(
     filters = listOf(
-        // Replaced with 45673827L?
         literal(45666189L)
+    )
+)
+
+/**
+ * Flag that limits video formats to the max frame rate of the format filter config.
+ * Removed in YT 21.45+ and YTM 9.46+, where the limit is always used.
+ */
+internal object VideoFormatsMaxFrameRateFlagFingerprint : Fingerprint(
+    filters = listOf(
+        literal(45673827L)
     )
 )

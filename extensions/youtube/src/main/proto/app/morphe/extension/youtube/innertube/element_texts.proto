@@ -23,33 +23,33 @@ message ComponentType {
 }
 
 message ElementModel {
-    // Feed video (video_lockup_with_attachment.eml).
+    // Feed video (video_lockup_with_attachment.e).
     VideoWithContextModel videoWithContextModel = 232954548;
-    // View models, such as the Short of shorts_video_cell.eml and the video of the card layout (lockup.eml).
+    // View models, such as the Short of shorts_video_cell.e and the video of the card layout (lockup.e).
     YoutubeModel youtubeModel = 413471385;
-    // Comment of comment_thread.eml.
+    // Comment of comment_thread.e.
     CommentModel commentModel = 203234692;
-    // Title of the video of compact_video.eml (metadata.eml), such as the search results of YouTube 20.26.
+    // Title of the video of compact_video.e (metadata.e), such as the search results of YouTube 20.26.
     CompactVideoMetadataModel compactVideoMetadataModel = 196274543;
 
     // Community posts. Each post template has its own model, and they all have the same post fields.
     // The attachments use the same field number with different types, so posts with an attachment
     // that has texts have their own message.
-    PostModel textPostModel = 33555388; // text_post_slim.eml
-    PostModel imagesPostResponsiveModel = 33556213; // images_post_responsive.eml
-    PostModel imagesPostModel = 33556214; // images_post_slim.eml
-    VideoPostModel videoPostModel = 33556567; // videos_post.eml
-    VideoPostModel videoPostResponsiveModel = 33562168; // videos_post_responsive.eml
-    PollPostModel pollPostResponsiveModel = 33557530; // options_post_responsive.eml
-    PollPostModel pollPostModel = 33557531; // options_post.eml
-    // Post of a shelf of posts (post_base_slim.eml), such as "Latest posts from" a channel in the search results.
+    PostModel textPostModel = 33555388; // text_post_slim.e
+    PostModel imagesPostResponsiveModel = 33556213; // images_post_responsive.e
+    PostModel imagesPostModel = 33556214; // images_post_slim.e
+    VideoPostModel videoPostModel = 33556567; // videos_post.e
+    VideoPostModel videoPostResponsiveModel = 33562168; // videos_post_responsive.e
+    PollPostModel pollPostResponsiveModel = 33557530; // options_post_responsive.e
+    PollPostModel pollPostModel = 33557531; // options_post.e
+    // Post of a shelf of posts (post_base_slim.e), such as "Latest posts from" a channel in the search results.
     ShelfPostModel shelfPostModel = 263835042;
 
-    // Shelf of videos and Shorts (horizontal_shelf.eml), such as "Latest videos" of a channel in the search results.
+    // Shelf of videos and Shorts (horizontal_shelf.e), such as "Latest videos" of a channel in the search results.
     HorizontalShelfModel horizontalShelfModel = 312131490;
-    // Shelf of Shorts (shorts_shelf.eml), such as "Latest from" a channel in the search results.
+    // Shelf of Shorts (shorts_shelf.e), such as "Latest from" a channel in the search results.
     ShortsShelfModel shortsShelfModel = 315733268;
-    // Channel card of the search results (compact_channel.eml).
+    // Channel card of the search results (compact_channel.e).
     CompactChannelModel compactChannelModel = 463210517;
 }
 
@@ -244,12 +244,18 @@ message YoutubeModel {
 
 message ViewModelHolder {
     ShortsLockupViewModel shortsLockupViewModel = 518308277;
-    // Video of the card layout (lockup.eml).
+    // Video of the card layout (lockup.e).
     LockupViewModel lockupViewModel = 8179;
-    // Post that shares a post of another channel (shared_post.eml).
+    // Post that shares a post of another channel (shared_post.e).
     SharedPostViewModel sharedPostViewModel = 1965;
+    // Button that shows the replies of a comment (view_replies_button_cell.e).
+    ViewRepliesButtonViewModel viewRepliesButtonViewModel = 1708;
     // Item of a sheet, such as a channel of a collaboration video.
     ListItemViewModel listItemViewModel = 489973921;
+}
+
+message ViewRepliesButtonViewModel {
+    string commentId = 14;
 }
 
 message LockupViewModel {
@@ -325,6 +331,7 @@ message CommentData {
 }
 
 message CommentProperties {
+    string commentId = 1; // The id of a reply is the id of the comment, a dot and the id of the reply.
     AttributedText content = 3;
 }
 

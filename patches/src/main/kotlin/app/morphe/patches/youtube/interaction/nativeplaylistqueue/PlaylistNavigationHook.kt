@@ -12,6 +12,7 @@ import app.morphe.patcher.patch.mutableClassDefBy
 import app.morphe.patcher.util.addPatchInterface
 import app.morphe.patcher.util.getReference
 import app.morphe.patches.youtube.layout.playlistautoplay.NavigationIntentEnumFingerprint
+import app.morphe.patches.youtube.layout.playlistautoplay.NavigationRequestFingerprint
 import com.android.tools.smali.dexlib2.AccessFlags
 import com.android.tools.smali.dexlib2.iface.reference.TypeReference
 
@@ -20,7 +21,7 @@ internal fun installPlaylistNavigation(
     controllerType: String
 ) {
     val enumType = NavigationIntentEnumFingerprint.originalClassDef.type
-    val wrapperType = playlistNavigationRequestFingerprint(enumType).originalClassDef.type
+    val wrapperType = NavigationRequestFingerprint.originalClassDef.type
 
     // The playlist controls are created with the playlist's own navigator.
     val creation = PlaylistControlsCreationFingerprint.match()
@@ -43,10 +44,7 @@ internal fun installPlaylistNavigation(
         controls.addPatchInterface(
             NAVIGATOR_OWNER_INTERFACE,
             "patch_getNavigator",
-            """
-                iget-object v0, p0, $navigatorField
-                return-object v0
-            """
+            navigatorField
         )
     }
 

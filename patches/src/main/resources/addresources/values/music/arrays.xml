@@ -105,16 +105,16 @@
         <item>@string/morphe_crossfade_duration_250ms</item>
         <item>@string/morphe_crossfade_duration_500ms</item>
         <item>@string/morphe_crossfade_duration_750ms</item>
-        <item>@string/morphe_crossfade_duration_1000ms</item>
-        <item>@string/morphe_crossfade_duration_2000ms</item>
-        <item>@string/morphe_crossfade_duration_3000ms</item>
-        <item>@string/morphe_crossfade_duration_4000ms</item>
-        <item>@string/morphe_crossfade_duration_5000ms</item>
-        <item>@string/morphe_crossfade_duration_6000ms</item>
-        <item>@string/morphe_crossfade_duration_7000ms</item>
-        <item>@string/morphe_crossfade_duration_8000ms</item>
-        <item>@string/morphe_crossfade_duration_9000ms</item>
-        <item>@string/morphe_crossfade_duration_10000ms</item>
+        <item>@string/morphe_duration_1s</item>
+        <item>@string/morphe_duration_2s</item>
+        <item>@string/morphe_duration_3s</item>
+        <item>@string/morphe_duration_4s</item>
+        <item>@string/morphe_duration_5s</item>
+        <item>@string/morphe_duration_6s</item>
+        <item>@string/morphe_duration_7s</item>
+        <item>@string/morphe_duration_8s</item>
+        <item>@string/morphe_duration_9s</item>
+        <item>@string/morphe_duration_10s</item>
         <item>@string/morphe_crossfade_duration_11000ms</item>
         <item>@string/morphe_crossfade_duration_12000ms</item>
     </string-array>
@@ -301,6 +301,36 @@
         <item>same_side</item>
         <item>center</item>
     </string-array>
+    <string-array name="morphe_music_lyrics_player_live_gap_intro_entries">
+        <item>@string/morphe_music_lyrics_player_live_gap_intro_1</item>
+        <item>@string/morphe_music_lyrics_player_live_gap_intro_2</item>
+        <item>@string/morphe_music_lyrics_player_live_gap_intro_3</item>
+        <item>@string/morphe_music_lyrics_player_live_gap_intro_4</item>
+    </string-array>
+    <string-array name="morphe_music_lyrics_player_live_gap_interlude_entries">
+        <item>@string/morphe_music_lyrics_player_live_gap_interlude_1</item>
+        <item>@string/morphe_music_lyrics_player_live_gap_interlude_2</item>
+        <item>@string/morphe_music_lyrics_player_live_gap_interlude_3</item>
+        <item>@string/morphe_music_lyrics_player_live_gap_interlude_4</item>
+    </string-array>
+    <string-array name="morphe_music_lyrics_player_live_gap_outro_entries">
+        <item>@string/morphe_music_lyrics_player_live_gap_outro_1</item>
+        <item>@string/morphe_music_lyrics_player_live_gap_outro_2</item>
+        <item>@string/morphe_music_lyrics_player_live_gap_outro_3</item>
+        <item>@string/morphe_music_lyrics_player_live_gap_outro_4</item>
+    </string-array>
+    <string-array name="morphe_music_lyrics_word_animation_mode_entries">
+        <item>@string/morphe_music_lyrics_word_anim_smooth</item>
+        <item>@string/morphe_music_lyrics_word_anim_sharp</item>
+        <item>@string/morphe_music_lyrics_word_anim_character</item>
+        <item>@string/morphe_music_lyrics_word_anim_karaoke</item>
+    </string-array>
+    <string-array name="morphe_music_lyrics_word_animation_mode_entry_values">
+        <item>smooth</item>
+        <item>sharp</item>
+        <item>character</item>
+        <item>karaoke</item>
+    </string-array>
 
     <!-- The character tables a custom Rime word list may fall back to. A build offering another
          reading adds one row beside its token in the values array; nothing else changes. -->
@@ -317,4 +347,58 @@
         <item>NONE</item>
     </string-array>
 
+
+
+
+
+
+
+<string-array name="morphe_music_crossfade_seek_duration_entries">
+        <item>@string/morphe_crossfade_duration_150ms</item>
+        <item>@string/morphe_crossfade_duration_250ms</item>
+        <item>@string/morphe_crossfade_duration_500ms</item>
+        <item>@string/morphe_crossfade_duration_750ms</item>
+        <item>@string/morphe_duration_1s</item>
+    </string-array>
+<string-array name="morphe_music_crossfade_seek_duration_entry_values">
+        <item>MILLISECONDS_150</item>
+        <item>MILLISECONDS_250</item>
+        <item>MILLISECONDS_500</item>
+        <item>MILLISECONDS_750</item>
+        <item>MILLISECONDS_1000</item>
+    </string-array>
+<string-array name="morphe_music_crossfade_pause_fade_duration_entries">
+        <item>@string/morphe_crossfade_duration_150ms</item>
+        <item>@string/morphe_crossfade_duration_250ms</item>
+        <item>@string/morphe_crossfade_duration_400ms</item>
+        <item>@string/morphe_crossfade_duration_600ms</item>
+        <item>@string/morphe_crossfade_duration_800ms</item>
+        <item>@string/morphe_duration_1s</item>
+        <item>@string/morphe_crossfade_duration_1500ms</item>
+    </string-array>
+<string-array name="morphe_music_crossfade_pause_fade_duration_entry_values">
+        <item>MILLISECONDS_150</item>
+        <item>MILLISECONDS_250</item>
+        <item>MILLISECONDS_400</item>
+        <item>MILLISECONDS_600</item>
+        <item>MILLISECONDS_800</item>
+        <item>MILLISECONDS_1000</item>
+        <item>MILLISECONDS_1500</item>
+    </string-array>
+<string-array name="morphe_music_discord_rpc_activity_name_entries">
+        <item>YouTube Music</item>
+        <item>YouTube Music Morphe</item>
+        <item>YT Music</item>
+        <item>YT Music Morphe</item>
+        <item>@string/morphe_music_discord_rpc_activity_name_entry_artist</item>
+        <item>@string/morphe_music_discord_rpc_activity_name_entry_song_title</item>
+    </string-array>
+<string-array name="morphe_music_discord_rpc_activity_name_entry_values">
+        <item>YOUTUBE_MUSIC</item>
+        <item>YOUTUBE_MUSIC_MORPHE</item>
+        <item>YT_MUSIC</item>
+        <item>YT_MUSIC_MORPHE</item>
+        <item>ARTIST</item>
+        <item>SONG_TITLE</item>
+    </string-array>
 </resources>

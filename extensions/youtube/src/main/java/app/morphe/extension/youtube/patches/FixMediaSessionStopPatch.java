@@ -7,9 +7,15 @@
 
 package app.morphe.extension.youtube.patches;
 
+import android.app.Activity;
+import android.app.ActivityManager;
+import android.os.Build;
+
 import androidx.annotation.Nullable;
 
 import java.lang.ref.WeakReference;
+import java.util.ArrayList;
+import java.util.List;
 
 import app.morphe.extension.shared.Logger;
 
@@ -17,9 +23,72 @@ import app.morphe.extension.shared.Logger;
  * All players share one media session and one background playback. The player that starts the session
  * is its owner, and a session stop or a background playback stop from another player is ignored
  * (YouTube 21.42+ does it for the session stop with an A/B flag).
+ * <p>
+ * Android 17 mutes the audio of an app in the background, unless a foreground service of the app
+ * was moved to the foreground while the app was visible. The background playback is prepared again
+ * while the main activity pauses (background player service and media notification in the foreground),
+ * because the app moves the service to the foreground after the activity stops.
  */
 @SuppressWarnings("unused")
 public final class FixMediaSessionStopPatch {
+
+    /**
+     * Transition of the playback to the background.
+     */
+    public interface BackgroundPlayback {
+        /**
+         * Removes the media notification, and unbinds and stops the background player service.
+         */
+        void patch_stop();
+
+        /**
+         * @return If the app has not started the transition of the playback to the background.
+         */
+        boolean patch_isIdle();
+
+        /**
+         * If the video can play in the background, binds the background player service and moves it
+         * to the foreground with the media notification, as the app does when the video starts playing.
+         */
+        void patch_prepare();
+
+        /**
+         * Starts the transition of the playback to the background: binds the background player service,
+         * and moves it to the foreground with the media notification if the video can play in the background
+         * and the app is in the background.
+         */
+        void patch_moveToForeground();
+
+        /**
+         * @return If the video is playing.
+         */
+        boolean patch_isPlaying();
+    }
+
+    private static final String BACKGROUND_PLAYER_SERVICE_CLASS =
+            "com.google.android.libraries.youtube.player.background.service.BackgroundPlayerService";
+
+    /**
+     * Transitions of the playback to the background. The app has one for each player.
+     */
+    private static final List<WeakReference<BackgroundPlayback>> backgroundPlaybacks = new ArrayList<>();
+
+    /**
+     * Transitions prepared while the main activity paused, and the app has not gone to the background since.
+     * Main thread only.
+     */
+    private static final List<BackgroundPlayback> preparedWhilePaused = new ArrayList<>();
+
+    /**
+     * If the transition of the playback to the background is started while the main activity pauses.
+     * Main thread only.
+     */
+    private static boolean movingToForegroundWhilePaused;
+
+    /**
+     * If the service was in the foreground when the first transition was prepared. Main thread only.
+     */
+    private static boolean serviceWasInForeground;
 
     private static WeakReference<Object> ownerRef = new WeakReference<>(null);
 
@@ -103,5 +172,130 @@ public final class FixMediaSessionStopPatch {
         Object player = backgroundStoppingPlayer;
         backgroundStoppingPlayer = null;
         return isOwnerOrUnknown(player, "background playback stop");
+    }
+
+    /**
+     * Injection point.
+     */
+    public static void setBackgroundPlayback(BackgroundPlayback playback) {
+        synchronized (backgroundPlaybacks) {
+            backgroundPlaybacks.removeIf(ref -> ref.get() == null);
+            backgroundPlaybacks.add(new WeakReference<>(playback));
+        }
+    }
+
+    /**
+     * Injection point.
+     *
+     * @param original If the app is in the background.
+     */
+    public static boolean isAppInBackground(boolean original) {
+        return original || movingToForegroundWhilePaused;
+    }
+
+    /**
+     * Injection point.
+     */
+    public static void onMainActivityPaused(Activity activity) {
+        if (Build.VERSION.SDK_INT <= Build.VERSION_CODES.BAKLAVA) {
+            return;
+        }
+
+        try {
+            // The app closes, or the video plays in the picture in picture window.
+            if (activity.isFinishing() || activity.isInPictureInPictureMode()) {
+                return;
+            }
+
+            // The service can be in the foreground already: some app versions or A/B tests move it
+            // when the video starts playing, and it stays in the foreground when the app returns from the background.
+            // It is prepared again, because it gets while-in-use only if it was moved while the app was visible.
+            if (preparedWhilePaused.isEmpty()) {
+                serviceWasInForeground = isBackgroundPlayerServiceInForeground(activity);
+            }
+
+            List<BackgroundPlayback> playbacks = new ArrayList<>();
+            synchronized (backgroundPlaybacks) {
+                for (WeakReference<BackgroundPlayback> ref : backgroundPlaybacks) {
+                    BackgroundPlayback playback = ref.get();
+                    if (playback != null) {
+                        playbacks.add(playback);
+                    }
+                }
+            }
+
+            for (BackgroundPlayback playback : playbacks) {
+                if (playback.patch_isPlaying() && playback.patch_isIdle()
+                        && !preparedWhilePaused.contains(playback)) {
+                    // The app decides if the video can play in the background.
+                    // Binds the service and shows the media notification, as when the video starts playing.
+                    playback.patch_prepare();
+
+                    // Moves the service to the foreground, as when the app goes to the background.
+                    movingToForegroundWhilePaused = true;
+                    try {
+                        playback.patch_moveToForeground();
+                    } finally {
+                        movingToForegroundWhilePaused = false;
+                    }
+                    preparedWhilePaused.add(playback);
+                }
+            }
+
+            if (!preparedWhilePaused.isEmpty()) {
+                Logger.printDebug(() -> "Background playback prepared while the main activity pauses");
+            }
+        } catch (Exception ex) {
+            Logger.printException(() -> "onMainActivityPaused failure", ex);
+        }
+    }
+
+    @SuppressWarnings("deprecation")
+    private static boolean isBackgroundPlayerServiceInForeground(Activity activity) {
+        ActivityManager manager = activity.getSystemService(ActivityManager.class);
+        if (manager == null) return false;
+
+        // Only the services of the app are listed.
+        for (ActivityManager.RunningServiceInfo service : manager.getRunningServices(Integer.MAX_VALUE)) {
+            if (service.foreground && BACKGROUND_PLAYER_SERVICE_CLASS.equals(service.service.getClassName())) {
+                return true;
+            }
+        }
+        return false;
+    }
+
+    /**
+     * Injection point.
+     */
+    public static void onMainActivityStopped() {
+        if (preparedWhilePaused.isEmpty()) return;
+
+        try {
+            // Another activity of the app is visible.
+            ActivityManager.RunningAppProcessInfo process = new ActivityManager.RunningAppProcessInfo();
+            ActivityManager.getMyMemoryState(process);
+            if (process.importance <= ActivityManager.RunningAppProcessInfo.IMPORTANCE_FOREGROUND) {
+                return;
+            }
+
+            List<BackgroundPlayback> playbacks = new ArrayList<>(preparedWhilePaused);
+            preparedWhilePaused.clear();
+
+            // The service was in the foreground for the app, before it was prepared again.
+            if (serviceWasInForeground) return;
+
+            // The app starts the transition to the background while the activity stops,
+            // if the video continues in the background.
+            for (BackgroundPlayback playback : playbacks) {
+                if (!playback.patch_isIdle()) return;
+            }
+
+            Logger.printDebug(() -> "Video does not play in the background, stopping the background playback");
+            for (BackgroundPlayback playback : playbacks) {
+                playback.patch_stop();
+            }
+        } catch (Exception ex) {
+            Logger.printException(() -> "onMainActivityStopped failure", ex);
+        }
     }
 }

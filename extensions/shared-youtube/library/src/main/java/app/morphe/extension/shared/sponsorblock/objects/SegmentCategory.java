@@ -1,3 +1,13 @@
+/*
+ * Copyright 2026 Morphe.
+ * https://github.com/MorpheApp/morphe-patches
+ *
+ * Original hard forked code:
+ * https://github.com/ReVanced/revanced-patches/commit/724e6d61b2ecd868c1a9a37d465a688e83a74799
+ *
+ * See the included NOTICE file for GPLv3 Section 7 terms that apply to Morphe contributions.
+ */
+
 package app.morphe.extension.shared.sponsorblock.objects;
 
 import static app.morphe.extension.shared.StringRef.sf;
@@ -40,12 +50,12 @@ public enum SegmentCategory {
      */
     HIGHLIGHT("poi_highlight", sf("morphe_sb_segments_highlight"), sf("morphe_sb_segments_highlight_summary"), sf("morphe_sb_skip_button_highlight"), sf("morphe_sb_skipped_highlight")),
     INTRO("intro", sf("morphe_sb_segments_intro"), sf("morphe_sb_segments_intro_summary"),
-            sf("morphe_sb_skip_button_intro_beginning"), sf("morphe_sb_skip_button_intro_middle"), sf("morphe_sb_skip_button_intro_end"),
-            sf("morphe_sb_skipped_intro_beginning"), sf("morphe_sb_skipped_intro_middle"), sf("morphe_sb_skipped_intro_end")),
+            sf("morphe_sb_skip_button_intro_beginning"), sf("morphe_sb_skip_button_intro_middle"), sf("morphe_sb_skip_button_intro_middle"),
+            sf("morphe_sb_skipped_intro_beginning"), sf("morphe_sb_skipped_intro_middle"), sf("morphe_sb_skipped_intro_middle")),
     OUTRO("outro", sf("morphe_sb_segments_outro"), sf("morphe_sb_segments_outro_summary"), sf("morphe_sb_skip_button_outro"), sf("morphe_sb_skipped_outro")),
     PREVIEW("preview", sf("morphe_sb_segments_preview"), sf("morphe_sb_segments_preview_summary"),
-            sf("morphe_sb_skip_button_preview_beginning"), sf("morphe_sb_skip_button_preview_middle"), sf("morphe_sb_skip_button_preview_end"),
-            sf("morphe_sb_skipped_preview_beginning"), sf("morphe_sb_skipped_preview_middle"), sf("morphe_sb_skipped_preview_end")),
+            sf("morphe_sb_skip_button_preview_beginning"), sf("morphe_sb_skip_button_preview_beginning"), sf("morphe_sb_skip_button_preview_end"),
+            sf("morphe_sb_skipped_preview_beginning"), sf("morphe_sb_skipped_preview_beginning"), sf("morphe_sb_skipped_preview_end")),
     HOOK("hook", sf("morphe_sb_segments_hook"), sf("morphe_sb_segments_hook_summary"), sf("morphe_sb_skip_button_hook"), sf("morphe_sb_skipped_hook")),
     FILLER("filler", sf("morphe_sb_segments_filler"), sf("morphe_sb_segments_filler_summary"), sf("morphe_sb_skip_button_filler"), sf("morphe_sb_skipped_filler")),
     MUSIC_OFFTOPIC("music_offtopic", sf("morphe_sb_segments_nomusic"), sf("morphe_sb_segments_nomusic_summary"), sf("morphe_sb_skip_button_nomusic"), sf("morphe_sb_skipped_nomusic")),
@@ -89,6 +99,11 @@ public enum SegmentCategory {
      * Categories currently enabled, formatted for an API call.
      */
     public static String sponsorBlockAPIFetchCategories = "[]";
+
+    /**
+     * Same as {@link #sponsorBlockAPIFetchCategories} with chapters included.
+     */
+    public static String sponsorBlockAPIFetchCategoriesWithChapters = "[%22" + SponsorChapter.API_KEY + "%22]";
 
     static {
         for (SegmentCategory value : categoriesWithoutUnsubmitted)
@@ -152,6 +167,9 @@ public enum SegmentCategory {
             sponsorBlockAPIFetchCategories = "[]";
         else
             sponsorBlockAPIFetchCategories = "[%22" + TextUtils.join("%22,%22", enabledCategories) + "%22]";
+
+        enabledCategories.add(SponsorChapter.API_KEY);
+        sponsorBlockAPIFetchCategoriesWithChapters = "[%22" + TextUtils.join("%22,%22", enabledCategories) + "%22]";
     }
 
     /**

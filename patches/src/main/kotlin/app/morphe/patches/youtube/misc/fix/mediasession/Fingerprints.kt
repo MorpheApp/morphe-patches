@@ -8,11 +8,18 @@
 package app.morphe.patches.youtube.misc.fix.mediasession
 
 import app.morphe.patcher.Fingerprint
-import app.morphe.patcher.StringComparisonType
+import app.morphe.patcher.InstructionLocation.MatchAfterImmediately
+import app.morphe.patcher.InstructionLocation.MatchAfterWithin
+import app.morphe.patcher.anyInstruction
+import app.morphe.patcher.fieldAccess
 import app.morphe.patcher.literal
 import app.morphe.patcher.methodCall
+import app.morphe.patcher.opcode
 import app.morphe.patcher.string
+import app.morphe.patches.youtube.shared.YOUTUBE_MAIN_ACTIVITY_CLASS_TYPE
 import com.android.tools.smali.dexlib2.AccessFlags
+import com.android.tools.smali.dexlib2.Opcode
+import com.android.tools.smali.dexlib2.iface.reference.FieldReference
 
 internal const val MEDIA_SESSION_OWNER_FEATURE_FLAG = 45857115L
 
@@ -53,14 +60,20 @@ internal object MediaSessionStopFingerprint : Fingerprint(
 
 /**
  * Stops the background playback: removes the media notification and stops the background player service.
+ * Reads the state of the transition of the playback to the background first.
  */
 internal object BackgroundPlaybackStopFingerprint : Fingerprint(
     accessFlags = listOf(AccessFlags.PUBLIC, AccessFlags.FINAL),
     returnType = "V",
     parameters = listOf(),
     filters = listOf(
-        // 21.04+ starts with "%s: ".
-        string("About to stop background service while in a pending state.", StringComparisonType.ENDS_WITH)
+        // State of the transition.
+        fieldAccess(opcode = Opcode.IGET, definingClass = "this", type = "I"),
+        opcode(Opcode.IF_NE, location = MatchAfterWithin(4)),
+        anyInstruction(
+            string("About to stop background service while in a pending state."),
+            string("%s: About to stop background service while in a pending state.") // 21.04+
+        )
     )
 )
 
@@ -92,4 +105,80 @@ internal fun methodCallFingerprint(
             returnType = "V"
         )
     )
+)
+
+/**
+ * Binds the background player service, and moves it to the foreground with the media notification
+ * if the video is playing and the app is in the background.
+ */
+internal object BackgroundPlaybackToForegroundFingerprint : Fingerprint(
+    classFingerprint = BackgroundPlaybackStopFingerprint,
+    returnType = "V",
+    parameters = listOf(),
+    filters = listOf(
+        methodCall(smali = "Landroid/content/Context;->bindService(Landroid/content/Intent;Landroid/content/ServiceConnection;I)Z"),
+        // Video is playing.
+        fieldAccess(opcode = Opcode.IGET_BOOLEAN, definingClass = "this", type = "Z"),
+        opcode(Opcode.IF_EQZ, location = MatchAfterImmediately()),
+        // App is in the background.
+        fieldAccess(opcode = Opcode.IGET_OBJECT, definingClass = "this", location = MatchAfterImmediately()),
+        fieldAccess(opcode = Opcode.IGET_BOOLEAN, type = "Z", location = MatchAfterImmediately()),
+        opcode(Opcode.IF_EQZ, location = MatchAfterImmediately()),
+        // Moves the service to the foreground.
+        methodCall(
+            opcode = Opcode.INVOKE_VIRTUAL,
+            definingClass = "this",
+            parameters = listOf(),
+            location = MatchAfterImmediately()
+        )
+    )
+)
+
+/**
+ * Prepares the background playback when the video starts playing, if the video can play in the background:
+ * binds the background player service and moves it to the foreground with the media notification.
+ */
+internal object BackgroundPlaybackPrepareFingerprint : Fingerprint(
+    classFingerprint = BackgroundPlaybackStopFingerprint,
+    accessFlags = listOf(AccessFlags.PUBLIC, AccessFlags.FINAL),
+    returnType = "V",
+    parameters = listOf(),
+    filters = listOf(
+        // If the video can play in the background.
+        methodCall(definingClass = "this", returnType = "Z", parameters = listOf()),
+        methodCall(
+            reference = { BackgroundPlaybackToForegroundFingerprint.originalMethod },
+            location = MatchAfterWithin(3)
+        )
+    )
+)
+
+/**
+ * Constructor of the class of [BackgroundPlaybackStopFingerprint]. Sets the state of the transition
+ * of the playback to the background to idle.
+ */
+internal fun backgroundPlaybackConstructorFingerprint(transitionStateField: FieldReference) = Fingerprint(
+    definingClass = transitionStateField.definingClass,
+    name = "<init>",
+    filters = listOf(
+        // Super constructor.
+        methodCall(opcode = Opcode.INVOKE_DIRECT, definingClass = "Ljava/lang/Object;", name = "<init>"),
+        // Idle.
+        opcode(Opcode.CONST_4),
+        fieldAccess(opcode = Opcode.IPUT, reference = transitionStateField, location = MatchAfterImmediately())
+    )
+)
+
+internal object MainActivityOnPauseFingerprint : Fingerprint(
+    definingClass = YOUTUBE_MAIN_ACTIVITY_CLASS_TYPE,
+    name = "onPause",
+    returnType = "V",
+    parameters = listOf()
+)
+
+internal object MainActivityOnStopFingerprint : Fingerprint(
+    definingClass = YOUTUBE_MAIN_ACTIVITY_CLASS_TYPE,
+    name = "onStop",
+    returnType = "V",
+    parameters = listOf()
 )

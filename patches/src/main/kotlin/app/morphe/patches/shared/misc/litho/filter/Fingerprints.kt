@@ -83,7 +83,11 @@ internal object LithoThreadExecutorFingerprint : Fingerprint(
     accessFlags = listOf(AccessFlags.PUBLIC, AccessFlags.CONSTRUCTOR),
     parameters = listOf("I", "I", "I"),
     filters = listOf(
-        literal(1L) // 1L = default thread timeout.
+        literal(1L), // 1L = default thread timeout.
+        methodCall(
+            definingClass = "Ljava/util/concurrent/ThreadPoolExecutor;",
+            name = "<init>"
+        )
     )
 )
 
@@ -92,6 +96,16 @@ internal object LithoConverterBufferUpbFeatureFlagFingerprint : Fingerprint(
     filters = listOf(
         literal(45419603L)
     )
+)
+
+/**
+ * Command event data of the Litho elements.
+ */
+internal object CommandEventDataToStringFingerprint : Fingerprint(
+    name = "toString",
+    returnType = "Ljava/lang/String;",
+    parameters = listOf(),
+    strings = listOf("YouTubeCustomCommandEventDataImpl{tag=")
 )
 
 /**
@@ -104,6 +118,7 @@ internal object CommandEventDataDecoratorFingerprint : Fingerprint(
     parameters = listOf("Ljava/lang/Object;", "L", "Ljava/util/Map;"),
     filters = listOf(
         methodCall(
+            definingClass = { CommandEventDataToStringFingerprint.originalClassDef.type },
             name = "<init>",
             parameters = listOf("Ljava/lang/Object;", "L", "L", "L", "Ljava/util/List;")
         ),
@@ -407,7 +422,7 @@ internal object StickyHeaderRestoreItemFingerprint : Fingerprint(
 /**
  * Creates the sticky copy of the header, at the position saved when the copy was posted.
  */
-internal fun stickyHeaderCreateFingerprint(stickyHeadersType: String) = Fingerprint(
+internal object StickyHeaderCreateFingerprint : Fingerprint(
     name = "run",
     returnType = "V",
     parameters = listOf(),
@@ -415,7 +430,7 @@ internal fun stickyHeaderCreateFingerprint(stickyHeadersType: String) = Fingerpr
         methodCall(definingClass = "Landroid/view/ViewGroup;", name = "removeView"),
         fieldAccess(
             opcode = Opcode.IGET_OBJECT,
-            definingClass = stickyHeadersType,
+            definingClass = { StickyHeadersFingerprint.originalClassDef.type },
             type = "Landroid/view/ViewGroup;",
             location = MatchAfterWithin(4)
         ),
@@ -425,7 +440,7 @@ internal fun stickyHeaderCreateFingerprint(stickyHeadersType: String) = Fingerpr
         methodCall(parameters = listOf("Landroid/view/ViewGroup;", "I"), location = MatchAfterWithin(2)),
         fieldAccess(
             opcode = Opcode.IPUT_OBJECT,
-            definingClass = stickyHeadersType,
+            definingClass = { StickyHeadersFingerprint.originalClassDef.type },
             type = "Landroid/view/View;",
             location = MatchAfterWithin(3)
         ),
@@ -550,5 +565,29 @@ internal fun listObserverReloadFingerprint(observerType: String) = Fingerprint(
         methodCall(opcode = Opcode.INVOKE_INTERFACE, returnType = "I", parameters = listOf()),
         opcode(Opcode.MOVE_RESULT, location = MatchAfterImmediately()),
         fieldAccess(opcode = Opcode.IPUT, type = "I", location = MatchAfterImmediately())
+    )
+)
+
+/**
+ * Called on a filtered view of a list, such as the related videos of the watch page in landscape,
+ * when items are removed from the list. The view removes the positions of its removed items,
+ * notifies its observers, and then moves back the positions of its items after them.
+ */
+internal object FilteredListViewItemsRemovedFingerprint : Fingerprint(
+    returnType = "V",
+    parameters = listOf("I", "I"),
+    filters = listOf(
+        // The positions of the items of the view in the list.
+        fieldAccess(opcode = Opcode.IGET_OBJECT, type = "Ljava/util/ArrayList;"),
+        methodCall(
+            definingClass = "Ljava/util/ArrayList;",
+            name = "subList",
+            location = MatchAfterWithin(2)
+        ),
+        methodCall(definingClass = "Ljava/util/List;", name = "clear", location = MatchAfterWithin(2)),
+        // The notification of the removed range of the view.
+        methodCall(opcode = Opcode.INVOKE_VIRTUAL, returnType = "V", parameters = listOf("I", "I")),
+        // Moves back the positions of the items after the removed range.
+        methodCall(definingClass = "Ljava/util/ArrayList;", name = "set")
     )
 )

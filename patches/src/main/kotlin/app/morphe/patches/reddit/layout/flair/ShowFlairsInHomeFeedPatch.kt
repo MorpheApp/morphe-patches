@@ -10,6 +10,7 @@ package app.morphe.patches.reddit.layout.flair
 import app.morphe.patcher.extensions.InstructionExtensions.addInstruction
 import app.morphe.patcher.extensions.InstructionExtensions.addInstructions
 import app.morphe.patcher.patch.patch
+import app.morphe.patcher.util.addInstructionsAtControlFlowLabel
 import app.morphe.patcher.util.addPatchInterface
 import app.morphe.patcher.util.p0Register
 import app.morphe.patcher.util.proxy.mutableTypes.MutableClass
@@ -18,7 +19,6 @@ import app.morphe.patches.reddit.misc.version.is_2026_24_0_or_greater
 import app.morphe.patches.reddit.misc.version.is_2026_45_0_or_greater
 import app.morphe.patches.reddit.misc.version.versionCheckPatch
 import app.morphe.patches.reddit.shared.Constants.COMPATIBILITY_REDDIT
-import app.morphe.util.addInstructionsAtControlFlowLabel
 import app.morphe.util.findInstructionIndicesReversedOrThrow
 import app.morphe.util.setExtensionIsPatchIncluded
 import com.android.tools.smali.dexlib2.Opcode
@@ -103,6 +103,12 @@ val showFlairsInHomeFeedPatch = patch(
             move-object v14, v2
         """
 
+        // Classic posts show their flairs inside the classic post element.
+        val classicElementFlairsField =
+            ClassicPostElementConstructorFingerprint.instructionMatches.first().fieldReference
+        val flairsElementFlairsField =
+            PostFlairsElementConstructorFingerprint.instructionMatches.last().fieldReference
+
         //
         // Add flairs to post preview elements.
         //
@@ -115,6 +121,8 @@ val showFlairsInHomeFeedPatch = patch(
         val previewCopyFingerprint = PostPreviewFeedElementCopyFingerprint
         val previewCopyMethod = previewCopyFingerprint.method
         val previewFlairsField = previewCopyFingerprint.instructionMatches.last().fieldReference
+        val previewClassicElementField =
+            PostPreviewFeedElementClassicPostFingerprint.instructionMatches.first().fieldReference
         // Copy method bit mask where all values except the flairs element are copied from the original.
         val previewCopyMask = previewCopyFingerprint.instructionMatches.first()
             .getInstruction<NarrowLiteralInstruction>().narrowLiteral.inv()
@@ -142,6 +150,16 @@ val showFlairsInHomeFeedPatch = patch(
                 iget-object v1, v0, $previewFlairsField
                 if-nez v1, :return
 
+                # The classic post element is only present in the classic post view.
+                iget-object v1, v0, $previewClassicElementField
+                if-eqz v1, :add_flairs
+                iget-object v1, v1, $classicElementFlairsField
+                iget-object v1, v1, $flairsElementFlairsField
+                invoke-interface { v1 }, Ljava/util/Collection;->isEmpty()Z
+                move-result v1
+                if-eqz v1, :return
+
+                :add_flairs
                 iget-object v11, v0, $previewLinkIdField
                 iget-object v12, v0, $previewUniqueIdField
                 iget-object v13, v0, $previewIdentifierField
@@ -157,7 +175,7 @@ val showFlairsInHomeFeedPatch = patch(
                 const/4 v1, 0x1
                 return v1
 
-                # The post already has a flairs element.
+                # The post already has flairs.
                 :return
                 const/4 v1, 0x0
                 return v1
@@ -176,10 +194,6 @@ val showFlairsInHomeFeedPatch = patch(
         val classicSectionType = ClassicPostSectionToStringFingerprint.classDef.type
         val classicSectionElementField =
             ClassicPostSectionConstructorFingerprint.instructionMatches.first().fieldReference
-        val classicElementFlairsField =
-            ClassicPostElementConstructorFingerprint.instructionMatches.first().fieldReference
-        val flairsElementFlairsField =
-            PostFlairsElementConstructorFingerprint.instructionMatches.last().fieldReference
 
         FeedPostSectionToStringFingerprint.classDef.addCachedPostMethods(
             linkIdField = sectionLinkIdField,
@@ -314,10 +328,7 @@ private fun MutableClass.addCachedPostMethods(
     addPatchInterface(
         CACHED_POST_INTERFACE,
         "patch_getLinkId",
-        """
-            iget-object v0, p0, $linkIdField
-            return-object v0
-        """
+        linkIdField
     )
 
     addPatchInterface(CACHED_POST_INTERFACE, "patch_addHomeFlair", addHomeFlairSmali)

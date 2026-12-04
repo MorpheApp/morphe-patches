@@ -40,7 +40,7 @@ public final class LyricsPanelFilter extends Filter {
                 null,
                 "timed_lyrics"
         );
-        addIdentifierCallbacks(timedLyrics, comments);
+        addIdentifierCallbacks(comments, timedLyrics);
         addPathCallbacks(comments);
     }
 

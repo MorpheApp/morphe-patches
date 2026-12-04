@@ -7,22 +7,19 @@
 
 package app.morphe.patches.youtube.layout.flyout
 
-import app.morphe.patcher.Fingerprint
 import app.morphe.patcher.extensions.InstructionExtensions.addInstruction
 import app.morphe.patcher.extensions.InstructionExtensions.addInstructions
-import app.morphe.patcher.extensions.InstructionExtensions.addInstructionsWithLabels
 import app.morphe.patcher.extensions.InstructionExtensions.getInstruction
 import app.morphe.patcher.patch.classDefBy
 import app.morphe.patcher.patch.patch
-import app.morphe.patcher.util.findFreeRegister
 import app.morphe.patches.shared.misc.settings.preference.ListPreference
 import app.morphe.patches.shared.misc.settings.preference.SwitchPreference
 import app.morphe.patches.shared.misc.settings.preference.noTitleUnsortedPreferenceCategory
 import app.morphe.patches.youtube.interaction.feedactions.feedVideoActionsHookPatch
-import app.morphe.patches.youtube.interaction.nativeplaylistqueue.EXTENSION_CLASS as NATIVE_QUEUE_EXTENSION_CLASS
 import app.morphe.patches.youtube.interaction.nativeplaylistqueue.nativePlaylistQueuePatch
 import app.morphe.patches.youtube.layout.hide.general.ContextualMenuItemBuilderOnClickFingerprint
 import app.morphe.patches.youtube.layout.playlistautoplay.navigationIntentHook
+import app.morphe.patches.youtube.layout.playlistautoplay.navigationIntentHookPatch
 import app.morphe.patches.youtube.misc.auth.authHookPatch
 import app.morphe.patches.youtube.misc.extension.sharedExtensionPatch
 import app.morphe.patches.youtube.misc.loadvideo.loadVideoHookPatch
@@ -32,14 +29,14 @@ import app.morphe.patches.youtube.misc.proto.elementProtoParserHookPatch
 import app.morphe.patches.youtube.misc.settings.PreferenceScreen
 import app.morphe.patches.youtube.misc.settings.settingsPatch
 import app.morphe.patches.youtube.shared.Constants.COMPATIBILITY_YOUTUBE
-import app.morphe.patches.youtube.shared.YOUTUBE_MAIN_ACTIVITY_CLASS_TYPE
 import app.morphe.patches.youtube.video.information.playerStatusOverrideHook
 import app.morphe.patches.youtube.video.information.videoInformationPatch
 import app.morphe.util.setExtensionIsPatchIncluded
 import com.android.tools.smali.dexlib2.AccessFlags
-import com.android.tools.smali.dexlib2.iface.reference.MethodReference
 import com.android.tools.smali.dexlib2.iface.instruction.ReferenceInstruction
 import com.android.tools.smali.dexlib2.iface.instruction.TwoRegisterInstruction
+import com.android.tools.smali.dexlib2.iface.reference.MethodReference
+import app.morphe.patches.youtube.interaction.nativeplaylistqueue.EXTENSION_CLASS as NATIVE_QUEUE_EXTENSION_CLASS
 
 private const val EXTENSION_CLASS =
     "Lapp/morphe/extension/youtube/patches/AddToQueuePatch;"
@@ -61,13 +58,14 @@ val addToQueuePatch = patch(
         loadVideoHookPatch,
         videoInformationPatch,
         nativePlaylistQueuePatch,
-        feedVideoActionsHookPatch
+        feedVideoActionsHookPatch,
+        navigationIntentHookPatch,
     )
 
     compatibleWith(COMPATIBILITY_YOUTUBE)
 
     execute {
-        PreferenceScreen.FEED.addPreferences(
+        PreferenceScreen.FEED_VIDEO_MENU.addPreferences(
             noTitleUnsortedPreferenceCategory(
                 // The native queue requires 21.16+.
                 if (is_21_15_or_greater) {
@@ -103,12 +101,10 @@ val addToQueuePatch = patch(
                     val itemType = (getCharSequenceReference as MethodReference).parameterTypes.single().toString()
                     val ownerType = parameterTypes.single().toString()
                     val itemField = classDefBy(ownerType).fields.single { it.type == itemType }
-                    val itemRegister = findFreeRegister(runnableIndex, runnableRegister)
-                    check(itemRegister <= 15) { "Queue item reload requires a low scratch register" }
                     """
-                        move-object/from16 v$itemRegister, p0
-                        iget-object v$itemRegister, v$itemRegister, $itemField
-                        invoke-static {v$runnableRegister, v$itemRegister}, $EXTENSION_CLASS->replaceButtonRunnable(Ljava/lang/Runnable;Ljava/lang/Object;)Ljava/lang/Runnable;
+                        move-object/from16 t0, p0
+                        iget-object t0, t0, $itemField
+                        invoke-static {v$runnableRegister, t0}, $EXTENSION_CLASS->replaceButtonRunnable(Ljava/lang/Runnable;Ljava/lang/Object;)Ljava/lang/Runnable;
                         move-result-object v$runnableRegister
                     """
                 } else {
@@ -141,7 +137,7 @@ val addToQueuePatch = patch(
                     .getInstruction<ReferenceInstruction>().reference
 
                 // The class also handles other kinds of menu items, with another type of data.
-                it.method.addInstructionsWithLabels(
+                it.method.addInstructions(
                     0,
                     """
                         iget-object v0, p0, $enumMethodParameterClassReference
@@ -164,7 +160,7 @@ val addToQueuePatch = patch(
             }
 
             if (!is_21_05_or_greater) {
-                FeedFlyoutButtonsInitializerOnItemClickFingerprint.method.addInstructionsWithLabels(
+                FeedFlyoutButtonsInitializerOnItemClickFingerprint.method.addInstructions(
                     0,
                     """
                         invoke-static { p3 }, Ljava/lang/Integer;->valueOf(I)Ljava/lang/Integer;
@@ -179,12 +175,7 @@ val addToQueuePatch = patch(
         playerStatusOverrideHook(EXTENSION_LOCAL_QUEUE_CLASS, "shouldCancelEndOfVideo")
 
         // The sheet must be gone before the player enters Picture-in-Picture, or the PiP window is zoomed.
-        Fingerprint(
-            definingClass = YOUTUBE_MAIN_ACTIVITY_CLASS_TYPE,
-            name = "onUserLeaveHint",
-            returnType = "V",
-            parameters = listOf()
-        ).method.apply {
+        MainActivityOnUserLeaveHintFingerprint.method.apply {
             addInstruction(0, "invoke-static { }, $EXTENSION_LOCAL_QUEUE_CLASS->onUserLeaveHint()V")
             if (is_21_15_or_greater) {
                 // The native queue cancels its pending playlist page loads when leaving the app,

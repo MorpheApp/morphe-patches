@@ -9,13 +9,10 @@ package app.morphe.extension.youtube.sponsorblock.preferences;
 
 import static app.morphe.extension.shared.StringRef.str;
 
-import android.app.Dialog;
 import android.content.Context;
 import android.os.Bundle;
 import android.util.AttributeSet;
-import android.util.Pair;
 import android.widget.EditText;
-import android.widget.LinearLayout;
 
 import androidx.annotation.Nullable;
 
@@ -63,11 +60,11 @@ public class SponsorBlockPrivateUserIdPreference extends ResettableEditTextPrefe
     }
 
     protected String getInvalidUserIdMessage() {
-        return str("morphe_sb_private_user_id_Do_Not_Share_invalid");
+        return str("morphe_private_user_id_invalid");
     }
 
     protected String getCopyButtonText() {
-        return str("morphe_sb_settings_copy");
+        return str("morphe_settings_copy");
     }
 
     @Override
@@ -80,32 +77,27 @@ public class SponsorBlockPrivateUserIdPreference extends ResettableEditTextPrefe
             editText.setText(initialValue);
             editText.setSelection(initialValue.length());
 
-            Pair<Dialog, LinearLayout> dialogPair = CustomDialog.create(
-                    context,
-                    getTitle() != null ? getTitle().toString() : "",
-                    null,
-                    editText,
-                    null,
-                    () -> {
+            CustomDialog customDialog = new CustomDialog.Builder(context)
+                    .setTitle(getTitle() != null ? getTitle().toString() : "")
+                    .setEditText(editText)
+                    .setOkButton(() -> {
                         String newValue = editText.getText().toString();
                         if (callChangeListener(newValue)) {
                             setText(newValue);
                         }
-                    },
-                    () -> {},
-                    getCopyButtonText(),
-                    () -> {
+                    })
+                    .setCancelButton()
+                    .setNeutralButton(getCopyButtonText(), () -> {
                         try {
                             Utils.setClipboard(getEditText().getText());
                         } catch (Exception ex) {
                             Logger.printException(() -> "Copy private user ID failure", ex);
                         }
-                    },
-                    true
-            );
+                    })
+                    .build();
 
-            dialogPair.first.setCancelable(true);
-            dialogPair.first.show();
+            customDialog.getDialog().setCancelable(true);
+            customDialog.show();
         } catch (Exception ex) {
             Logger.printException(() -> "showDialog failure", ex);
         }

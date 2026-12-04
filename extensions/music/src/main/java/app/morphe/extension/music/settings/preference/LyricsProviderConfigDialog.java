@@ -13,7 +13,6 @@ import android.app.Activity;
 import android.app.Dialog;
 import android.content.Context;
 import android.text.InputType;
-import android.util.Pair;
 import android.util.TypedValue;
 import android.view.Gravity;
 import android.view.View;
@@ -132,6 +131,17 @@ final class LyricsProviderConfigDialog {
     static Dialog compatibleDialog(Activity context, @Nullable StringSetting prompt,
                                    @Nullable StringSetting rubyPrompt,
                                    Runnable onSaved, @Nullable Runnable onReset) {
+        return compatibleDialog(context, prompt, rubyPrompt,
+                "morphe_music_lyrics_ai_config_prompt_label",
+                "morphe_music_lyrics_ai_config_ruby_prompt_label",
+                onSaved, onReset);
+    }
+
+    /** Shared endpoint config dialog with caller-supplied prompt labels. */
+    static Dialog compatibleDialog(Activity context, @Nullable StringSetting prompt,
+                                   @Nullable StringSetting secondPrompt,
+                                   String promptLabelKey, String secondPromptLabelKey,
+                                   Runnable onSaved, @Nullable Runnable onReset) {
         LinearLayout content = createContent(context);
         // The URL row is added last so the preset it triggers can fill the boxes above.
         EditText tokenInput = addInput(content,
@@ -152,7 +162,8 @@ final class LyricsProviderConfigDialog {
                 Settings.LYRICS_AI_EXTRA_BODY.get(), false);
         makeMultiLine(extraBodyInput, 2, 5);
         setHint(extraBodyInput, "morphe_music_lyrics_ai_config_extra_body_hint");
-        urlBox[0] = addBaseUrlInput(content, Settings.LYRICS_AI_BASE_URL.get(), preset -> modelInput.setText(preset.model()));
+        urlBox[0] = addBaseUrlInput(content, Settings.LYRICS_AI_BASE_URL.get(),
+                preset -> applyPresetModel(preset, modelInput));
         final EditText urlInput = urlBox[0];
         addTestButton(context, content, () -> {
             final String url = urlInput.getText().toString().trim();
@@ -160,16 +171,20 @@ final class LyricsProviderConfigDialog {
                 Utils.showToastShort(str("morphe_music_lyrics_ai_config_status_invalid_url"));
                 return;
             }
-            test(context, () -> OpenAIClient.validateConfig(url,
-                    tokenInput.getText().toString().trim(),
-                    modelInput.getText().toString().trim()) ? List.of("ok") : null,
-                    ProcessingProviders.OPENAI_COMPATIBLE_LABEL);
+            final String model = modelInput.getText().toString().trim();
+            if (model.isEmpty()) {
+                Utils.showToastShort(str("morphe_music_lyrics_ai_config_status_invalid"));
+                return;
+            }
+            // Tests what is typed, so headers and body that are not saved yet are sent too.
+            final String token = tokenInput.getText().toString().trim();
+            final String extraHeaders = extraHeadersInput.getText().toString().trim();
+            final String extraBody = extraBodyInput.getText().toString().trim();
+            testConnection(context, url, token, model, extraHeaders, extraBody);
         });
         addReasoningRow(content);
-        final PromptField promptField = addPromptSection(content, prompt,
-                "morphe_music_lyrics_ai_config_prompt_label");
-        final PromptField rubyPromptField = addPromptSection(content, rubyPrompt,
-                "morphe_music_lyrics_ai_config_ruby_prompt_label");
+        final PromptField promptField = addPromptSection(content, prompt, promptLabelKey);
+        final PromptField rubyPromptField = addPromptSection(content, secondPrompt, secondPromptLabelKey);
 
         return createDialog(context,
                 ProcessingProviders.OPENAI_COMPATIBLE_LABEL,
@@ -218,10 +233,9 @@ final class LyricsProviderConfigDialog {
                 "morphe_music_lyrics_ai_config_deepl_key_label",
                 Settings.LYRICS_DEEPL_API_KEY.get(), true);
 
-        final Button getKeyButton = CustomDialog.createButton(context, null,
+        final Button getKeyButton = CustomDialog.createButton(context,
                 str("morphe_music_token_dialog_get_token"),
-                () -> ThemedInput.openInBrowser(context, DEEPL_DASHBOARD_URL, "DeepL dashboard button"),
-                false, false);
+                () -> ThemedInput.openInBrowser(context, DEEPL_DASHBOARD_URL, "DeepL dashboard button"));
         final LinearLayout.LayoutParams getKeyParams = new LinearLayout.LayoutParams(
                 LinearLayout.LayoutParams.MATCH_PARENT, Dim.dp36);
         getKeyParams.topMargin = Dim.dp12;
@@ -241,41 +255,34 @@ final class LyricsProviderConfigDialog {
                 () -> keyInput.getText().toString().trim().isEmpty());
     }
 
-    /** The prompt box and the setting behind it; a no-op pair when the service takes no prompt. */
-    private static final class PromptField {
-        @Nullable
-        private final StringSetting setting;
-        @Nullable
-        private final EditText input;
-
-        PromptField(@Nullable StringSetting setting, @Nullable EditText input) {
-            this.setting = setting;
-            this.input = input;
-        }
+    /**
+     * The prompt box and the setting behind it; a no-op customDialog when the service takes no prompt.
+     */
+        private record PromptField(@Nullable StringSetting setting, @Nullable EditText input) {
 
         void save() {
-            if (setting == null || input == null) {
-                return;
-            }
-            final String text = input.getText().toString().trim();
-            if (text.isEmpty()) {
-                setting.resetToDefault();
-            } else {
-                setting.save(text);
-            }
-            input.setText(setting.get());
-        }
-
-        void reset() {
-            if (setting == null) {
-                return;
-            }
-            setting.resetToDefault();
-            if (input != null) {
+                if (setting == null || input == null) {
+                    return;
+                }
+                final String text = input.getText().toString().trim();
+                if (text.isEmpty()) {
+                    setting.resetToDefault();
+                } else {
+                    setting.save(text);
+                }
                 input.setText(setting.get());
             }
+
+            void reset() {
+                if (setting == null) {
+                    return;
+                }
+                setting.resetToDefault();
+                if (input != null) {
+                    input.setText(setting.get());
+                }
+            }
         }
-    }
 
     /** The prompt box for a list whose service reads one; null for both members otherwise. */
     private static PromptField addPromptSection(LinearLayout content,
@@ -312,13 +319,9 @@ final class LyricsProviderConfigDialog {
     static Dialog createDialog(Activity context, String title, LinearLayout content,
                                Runnable save, Runnable reset,
                                @Nullable Validator... validators) {
-        final Pair<Dialog, LinearLayout> pair = CustomDialog.create(
-                context,
-                title,
-                null,
-                null,
-                str("morphe_settings_save"),
-                () -> {
+        final CustomDialog customDialog = new CustomDialog.Builder(context)
+                .setTitle(title)
+                .setOkButton(str("morphe_settings_save"), () -> {
                     if (validators != null) {
                         for (Validator validator : validators) {
                             if (validator.invalid()) {
@@ -330,25 +333,21 @@ final class LyricsProviderConfigDialog {
                     }
                     save.run();
                     Utils.showToastShort(str("morphe_music_lyrics_ai_config_toast_saved"));
-                },
-                null,
-                str("morphe_settings_reset"),
-                () -> {
+                })
+                .setNeutralButton(str("morphe_settings_reset"), () -> {
                     reset.run();
                     Utils.showToastShort(str("morphe_music_lyrics_ai_config_toast_reset"));
-                },
-                true
-        );
+                })
+                .build();
 
-        final Dialog dialog = pair.first;
-        final LinearLayout mainLayout = pair.second;
+        final Dialog dialog = customDialog.getDialog();
         final ScrollView scrollView = new ScrollView(context);
         scrollView.addView(content, new ViewGroup.LayoutParams(
                 ViewGroup.LayoutParams.MATCH_PARENT, ViewGroup.LayoutParams.WRAP_CONTENT));
         LinearLayout.LayoutParams scrollParams = new LinearLayout.LayoutParams(
                 ViewGroup.LayoutParams.MATCH_PARENT, 0, 1.0f);
         scrollParams.bottomMargin = Dim.dp12;
-        mainLayout.addView(scrollView, mainLayout.getChildCount() - 1, scrollParams);
+        customDialog.addContent(scrollView, scrollParams);
         return dialog;
     }
 
@@ -358,28 +357,49 @@ final class LyricsProviderConfigDialog {
         return content;
     }
 
-    private static void test(Activity context, Supplier<List<String>> request, String label) {
+    private static void testConnection(Activity context, String url, String token, String model,
+                                       String extraHeaders, String extraBody) {
         Utils.showToastShort(str("morphe_music_lyrics_ai_config_status_validating"));
         Utils.runOnBackgroundThread(() -> {
-            List<String> result;
-            try {
-                result = request.get();
-            } catch (Exception ex) {
-                Logger.printDebug(() -> label + " validation failed", ex);
-                result = null;
-            }
-            final List<String> response = result;
+            final String error = OpenAIClient.validationError(
+                    url, token, model, extraHeaders, extraBody);
             Utils.runOnMainThread(() -> {
-                if (response != null && !response.isEmpty()) {
-                    Utils.showToastShort(str(
-                            "morphe_music_lyrics_ai_config_status_connected",
-                            label, response.get(0)));
-                } else {
-                    Utils.showToastShort(str(
-                            "morphe_music_lyrics_ai_config_status_failed", label));
+                if (error == null) {
+                    Utils.showToastShort(str("morphe_music_lyrics_ai_config_status_connected",
+                            ProcessingProviders.OPENAI_COMPATIBLE_LABEL, model));
+                    return;
+                }
+                // A dialog, because the reason often runs past the two lines a toast shows.
+                try {
+                    new CustomDialog.Builder(context)
+                            .setTitle(ProcessingProviders.OPENAI_COMPATIBLE_LABEL)
+                            .setMessage(str("morphe_music_lyrics_ai_config_status_failed_reason", error))
+                            .setOkButton()
+                            .show();
+                } catch (WindowManager.BadTokenException ex) {
+                    Logger.printException(() -> "Could not show the connection test result", ex);
                 }
             });
         });
+    }
+
+    /**
+     * Most presets name no model. Picking one of those keeps a model the user typed, and only
+     * clears a model that came from another preset, since that model belongs to another service.
+     */
+    private static void applyPresetModel(ProcessingProviders.EndpointPreset preset, EditText modelInput) {
+        final String presetModel = preset.model();
+        if (!presetModel.isEmpty()) {
+            modelInput.setText(presetModel);
+            return;
+        }
+        final String current = modelInput.getText().toString().trim();
+        for (ProcessingProviders.EndpointPreset other : ProcessingProviders.ENDPOINT_PRESETS) {
+            if (!other.model().isEmpty() && other.model().equals(current)) {
+                modelInput.setText("");
+                return;
+            }
+        }
     }
 
     /** The endpoint box and its preset button, added at the top of the form. */

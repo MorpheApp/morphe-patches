@@ -59,7 +59,7 @@ val autoplayControlPatch = patch(
     compatibleWith(COMPATIBILITY_YOUTUBE)
 
     execute {
-        PreferenceScreen.PLAYER.addPreferences(
+        PreferenceScreen.PLAYER_AUTOPLAY.addPreferences(
             noTitleUnsortedPreferenceCategory(
                 SwitchPreference("morphe_autoplay_control", summary = true),
                 ListPreference("morphe_autoplay_mode"),

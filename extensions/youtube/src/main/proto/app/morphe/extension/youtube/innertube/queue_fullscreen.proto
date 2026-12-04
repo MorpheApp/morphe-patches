@@ -6,7 +6,7 @@ option java_package = "app.morphe.extension.youtube.innertube.queue.fullscreen";
 option java_outer_classname = "QueueFullscreenRenderer";
 option optimize_for = LITE_RUNTIME;
 
-// Verified quick_actions.eml binding in YouTube 21.20.405. Unknown fields retain
+// Verified quick_actions.e binding in YouTube 21.20.405. Unknown fields retain
 // YouTube's template, other actions, theme, logging and experiment configuration.
 message Renderer {
     optional Element new_element = 172660663;

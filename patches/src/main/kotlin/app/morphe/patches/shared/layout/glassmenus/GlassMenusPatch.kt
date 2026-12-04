@@ -11,6 +11,7 @@ import app.morphe.patcher.extensions.InstructionExtensions.addInstruction
 import app.morphe.patcher.extensions.InstructionExtensions.getInstruction
 import app.morphe.patcher.patch.PatchDefinition
 import app.morphe.patcher.patch.patch
+import app.morphe.patcher.util.addInstructionsAtControlFlowLabel
 import app.morphe.patches.shared.layout.theme.lithoColorHookPatch
 import app.morphe.patches.shared.layout.theme.lithoDrawableDrawnColorHook
 import app.morphe.patches.shared.misc.settings.preference.BasePreferenceScreen
@@ -18,7 +19,6 @@ import app.morphe.patches.shared.misc.settings.preference.NonInteractivePreferen
 import app.morphe.patches.shared.misc.settings.preference.PreferenceScreenPreference
 import app.morphe.patches.shared.misc.settings.preference.PreferenceScreenPreference.Sorting
 import app.morphe.patches.shared.misc.settings.preference.SwitchPreference
-import app.morphe.util.addInstructionsAtControlFlowLabel
 import app.morphe.util.findInstructionIndicesReversedOrThrow
 import app.morphe.util.setExtensionIsPatchIncluded
 import com.android.tools.smali.dexlib2.Opcode
@@ -57,7 +57,7 @@ internal fun glassMenusPatch(
                 sorting = Sorting.UNSORTED,
                 preferences = setOf(
                     SwitchPreference("morphe_glass_menus", summary = true),
-                    NonInteractivePreference(key = "morphe_glass_menus_opacity", tag = SEEKBAR_PREFERENCE),
+                    NonInteractivePreference(key = "morphe_glass_menus_opacity", titleKey = "morphe_glass_opacity_title", tag = SEEKBAR_PREFERENCE),
                     NonInteractivePreference(key = "morphe_glass_menus_blur", tag = SEEKBAR_PREFERENCE),
                     NonInteractivePreference(key = "morphe_glass_menus_dim", tag = SEEKBAR_PREFERENCE),
                 ),
@@ -83,7 +83,7 @@ internal fun glassMenusPatch(
             }
         }
 
-        // The sheets of Morphe, such as the playback speed and the voice over translation.
+        // The sheets of Morphe, such as the playback speed and the voice-over translation.
         SlideDialogCreateFingerprint.method.apply {
             findInstructionIndicesReversedOrThrow(Opcode.RETURN_OBJECT).forEach { index ->
                 val register = getInstruction<OneRegisterInstruction>(index).registerA

@@ -1,5 +1,7 @@
 <?xml version="1.0" encoding="utf-8"?>
 <!--
+    Copyright 2026 Morphe.
+    https://github.com/MorpheApp/morphe-patches
 
     Strings with new lines must be raw strings where they're wrapped in quotes and new lines are not encoded.
     Raw strings still require escaping embedded double quotes but escaping embedded single quotes is optional.
@@ -16,121 +18,36 @@ Second \"item\" text"</string>
 
 -->
 <resources>
-  <string name="reddit_privacy_policy">Informativa sulla privacy di Reddit</string>
-  <string name="morphe_google_signin_not_available_toast">Accesso Google non disponibile. Usa l\'email per accedere.</string>
-  <string name="morphe_app_downgrade_dialog_title">Downgrade non supportato</string>
-  <string name="morphe_app_downgrade_dialog_message">"Questa installazione di Reddit è stata degradata da &lt;b&gt;%1$s&lt;/b&gt; a &lt;b&gt;%2$s&lt;/b&gt;
-&lt;br/&gt;&lt;br/&gt;
-I dati dell'app di una versione più recente non funzionano con versioni più vecchie e l'app potrebbe non funzionare correttamente.
-&lt;br/&gt;&lt;br/&gt;
-Per utilizzare una versione precedente, devi &lt;b&gt;disinstallare&lt;/b&gt; Reddit e poi installare la versione precedente."</string>
-  <string name="morphe_app_downgrade_dialog_open_app_info">Apri info app</string>
-  <string name="morphe_screen_ads_title">Pubblicità</string>
-  <string name="morphe_hide_post_ads_title">Nascondi gli annunci nel feed</string>
+  <!-- ad.hideAdsPatch -->
   <string name="morphe_hide_comment_ads_title">Nascondi gli annunci nei commenti</string>
-  <string name="morphe_screen_navigation_bar_title">Barra di navigazione</string>
-  <string name="morphe_disable_bottom_bar_auto_hide_title">Disattiva l\'occultamento automatico della barra inferiore</string>
-  <string name="morphe_disable_bottom_bar_auto_hide_summary">Mantiene visibile la barra di navigazione inferiore durante lo scorrimento</string>
-  <string name="morphe_glass_navigation_bar_title">Barra di navigazione in vetro</string>
-  <string name="morphe_glass_navigation_bar_summary">Mostra la barra di navigazione come una capsula traslucida e fluttuante sopra il feed. Sui tablet, la barra laterale ha lo stesso aspetto</string>
-  <string name="morphe_glass_navigation_bar_color_title">Colore del vetro</string>
-  <string name="morphe_glass_navigation_bar_color_entry_auto">Automatico</string>
-  <string name="morphe_glass_navigation_bar_color_entry_light">Chiaro</string>
-  <string name="morphe_glass_navigation_bar_color_entry_dark">Scuro</string>
-  <string name="morphe_glass_navigation_bar_style_title">Stile vetro</string>
-  <string name="morphe_glass_navigation_bar_style_entry_tinted">Tinto</string>
-  <string name="morphe_glass_navigation_bar_style_entry_frosted">Vetro satinato</string>
-  <string name="morphe_glass_navigation_bar_blur_title">Sfocatura vetro</string>
-  <string name="morphe_glass_navigation_bar_blur_summary">Quanto la pagina dietro il vetro satinato è sfocata (Android 14 e versioni successive). A 0, e prima di Android 14, il vetro è tinto</string>
-  <string name="morphe_glass_navigation_bar_opacity_title">Opacità del vetro</string>
-  <string name="morphe_glass_navigation_bar_opacity_summary">Valori più bassi mostrano maggiormente la pagina dietro la barra di navigazione</string>
-  <string name="morphe_glass_navigation_bar_round_ends_title">Estremità arrotondate</string>
-  <string name="morphe_glass_navigation_bar_round_ends_summary_on">Le estremità sono completamente arrotondate</string>
-  <string name="morphe_glass_navigation_bar_round_ends_summary_off">Le estremità hanno angoli arrotondati</string>
-  <string name="morphe_glass_navigation_bar_height_title">Altezza del vetro</string>
-  <string name="morphe_glass_navigation_bar_height_summary">Altezza della capsula sui telefoni</string>
-  <string name="morphe_glass_navigation_bar_width_title">Larghezza vetro</string>
-  <string name="morphe_glass_navigation_bar_width_summary">Larghezza della barra di navigazione e dei relativi pulsanti sui telefoni</string>
-  <string name="morphe_glass_navigation_bar_position_title">Posizione barra</string>
-  <string name="morphe_glass_navigation_bar_position_summary">Sposta la barra di navigazione verso l\'alto dal basso dello schermo sui telefoni</string>
-  <string name="morphe_glass_navigation_bar_show_labels_title">Mostra etichette</string>
-  <string name="morphe_glass_navigation_bar_show_labels_summary_on">I pulsanti mostrano le proprie etichette</string>
-  <string name="morphe_glass_navigation_bar_show_labels_summary_off">I pulsanti mostrano solo le icone</string>
-  <string name="morphe_hide_answers_button_title">Nascondi il pulsante Risposte</string>
-  <string name="morphe_hide_chat_button_title">Nascondi il pulsante Chat</string>
-  <string name="morphe_hide_create_button_title">Nascondi il pulsante Crea</string>
-  <string name="morphe_hide_discover_button_title">Nascondi il pulsante Scopri o Community</string>
-  <string name="morphe_hide_games_button_title">Nascondi il pulsante Giochi</string>
-  <string name="morphe_screen_sidebar_title">Barra laterale</string>
-  <string name="morphe_settings_in_sidebar_title">Mostra le impostazioni di Morphe</string>
-  <string name="morphe_settings_in_sidebar_summary">Mostra le impostazioni di Morphe nella parte superiore della barra laterale</string>
-  <string name="morphe_hide_popular_shelf_title">Nascondi lo scaffale Popolari</string>
-  <string name="morphe_hide_latest_shelf_title">Nascondi lo scaffale Recenti</string>
-  <string name="morphe_hide_discover_communities_shelf_title">Nascondi lo scaffale \"Scopri le community\"</string>
-  <string name="morphe_hide_start_a_community_shelf_title">Nascondi lo scaffale \"Crea una community\"</string>
-  <string name="morphe_hide_games_on_reddit_shelf_title">Nascondi lo scaffale \"Giochi su Reddit\"</string>
-  <string name="morphe_hide_recently_visited_shelf_title">Nascondi lo scaffale \"Visitati di recente\"</string>
-  <string name="morphe_hide_reddit_pro_shelf_title">Nascondi lo scaffale \"Reddit Pro\"</string>
-  <string name="morphe_hide_resources_shelf_title">Nascondi lo scaffale Risorse</string>
-  <string name="morphe_hide_about_shelf_title">Nascondi lo scaffale Informazioni</string>
-  <string name="morphe_screen_post_buttons_title">Pulsanti del post</string>
-  <string name="morphe_hide_post_award_button_title">Nascondi il pulsante Premio</string>
-  <string name="morphe_hide_post_award_button_summary">Nasconde il pulsante Premio nei post e nei commenti</string>
-  <string name="morphe_hide_post_comment_button_title">Nascondi il pulsante Commenta</string>
-  <string name="morphe_hide_post_join_button_title">Nascondi il pulsante Abbonati</string>
-  <string name="morphe_hide_post_mod_button_title">Nascondi il pulsante Mod</string>
-  <string name="morphe_hide_post_repost_button_title">Nascondi il pulsante Ripubblica</string>
-  <string name="morphe_hide_post_share_button_title">Nascondi il pulsante Condividi</string>
-  <string name="morphe_hide_post_share_count_title">Nascondi il numero di condivisioni</string>
-  <string name="morphe_hide_post_share_count_summary">Mostra il pulsante Condividi senza il relativo conteggio</string>
-  <string name="morphe_hide_post_vote_buttons_title">Nascondi i pulsanti di voto</string>
-  <string name="morphe_hide_post_vote_buttons_summary">Nasconde i pulsanti Upvote e Downvote</string>
-  <string name="morphe_hide_post_vote_count_title">Nascondi il numero di voti</string>
-  <string name="morphe_hide_post_vote_count_summary">Nasconde il punteggio tra i pulsanti Upvote e Downvote dei post e dei commenti</string>
-  <string name="morphe_screen_filters_title">Filtri</string>
-  <string name="morphe_flair_filters_title">Filtri flair</string>
-  <string name="morphe_flair_filters_summary">Nascondi i post del feed con un flair di una community. La corrispondenza non tiene conto delle maiuscole</string>
-  <string name="morphe_flair_filters_empty">Nessun filtro flair</string>
-  <string name="morphe_flair_filters_add">Aggiungi</string>
-  <string name="morphe_flair_filters_remove">Rimuovi</string>
-  <string name="morphe_flair_filters_hint">community::flair</string>
-  <string name="morphe_flair_filters_invalid">Inserisci una community e un flair, ad esempio gaming::Discussion</string>
-  <string name="morphe_flair_filters_saved">Aggiorna il feed per applicare le modifiche</string>
-  <string name="morphe_flair_filters_remember_seen_title">Ricorda i flair visti</string>
-  <string name="morphe_flair_filters_remember_seen_summary">Ricorda i flair dei post del feed fino alla chiusura dell\'app, per poterli scegliere come filtri flair</string>
-  <string name="morphe_flair_filters_seen_title">Scegli i flair visti</string>
-  <string name="morphe_flair_filters_seen_summary">Scegli i filtri flair dai flair dei post del feed</string>
-  <string name="morphe_flair_filters_seen_empty">Nessun flair visualizzato finora. Attiva Ricorda flair visualizzati e sfoglia il feed</string>
-  <string name="morphe_keyword_filters_title">Filtri per parole chiave</string>
-  <string name="morphe_keyword_filters_summary">Nascondi i post del feed con un titolo o un testo che corrisponde a un\'espressione regolare. La corrispondenza non tiene conto delle maiuscole e minuscole</string>
-  <string name="morphe_keyword_filters_empty">Nessun filtro per parole chiave</string>
-  <string name="morphe_keyword_filters_add">Aggiungi</string>
-  <string name="morphe_keyword_filters_remove">Rimuovi</string>
-  <string name="morphe_keyword_filters_hint">Espressione regolare</string>
-  <string name="morphe_keyword_filters_invalid">Espressione regolare non valida: %s</string>
-  <string name="morphe_keyword_filters_saved">Aggiorna il feed per applicare le modifiche</string>
-  <string name="morphe_screen_layout_title">Layout</string>
-  <string name="morphe_copy_text_title">Copia testo</string>
-  <string name="morphe_copy_text_summary">Consente di selezionare e copiare il testo nei post e nei commenti</string>
+  <string name="morphe_hide_post_ads_title">Nascondi gli annunci nel feed</string>
+  <!-- font.customFontPatch -->
   <string name="morphe_custom_font_title">Carattere personalizzato</string>
   <string name="morphe_custom_font_summary">Carica un file font TTF o OTF personalizzato dal percorso sottostante. Abilitando questa opzione, si disattiva anche l\'uso del font di sistema.</string>
+  <string name="morphe_custom_font_failed_to_load">Impossibile caricare il font personalizzato. Scegli un file diverso</string>
   <string name="morphe_custom_font_file_path_title">File del carattere personalizzato</string>
   <string name="morphe_custom_font_file_path_summary">Tocca per selezionare un file di carattere TTF o OTF</string>
-  <string name="morphe_custom_font_selected_font">Carattere selezionato - %s</string>
-  <string name="morphe_custom_font_pick_file_first">Seleziona prima un file font personalizzato.</string>
   <string name="morphe_custom_font_invalid_file">Seleziona un file font .ttf o .otf.</string>
-  <string name="morphe_custom_font_failed_to_load">Impossibile caricare il font personalizzato. Scegli un file diverso</string>
-  <string name="morphe_disable_modern_home_title">Disabilita la schermata principale moderna</string>
-  <string name="morphe_home_feed_tabs_title">Schede del feed Home</string>
-  <string name="morphe_home_feed_tabs_summary">Mostra le schede Per te, Seguiti e Popolari nel feed home e consente di scorrere tra di esse. Per Seguiti è necessario un account connesso</string>
-  <string name="morphe_disable_home_feed_swipe_title">Disattiva lo scorrimento del feed home</string>
-  <string name="morphe_disable_home_feed_swipe_summary">Cambia le schede del feed home solo toccandole, non scorrendo lateralmente</string>
-  <string name="morphe_disable_post_detail_swipe_title">Disattiva swipe dettagli post</string>
-  <string name="morphe_disable_post_detail_swipe_summary">Scorrere lateralmente in un post non aprirà più il post successivo o precedente</string>
-  <string name="morphe_disable_refresh_on_back_title">Disabilita l\'aggiornamento al ritorno per uscire</string>
-  <string name="morphe_disable_refresh_on_back_summary">Il tasto indietro nel feed home non scorre più verso l\'alto e non ricarica. Premi indietro due volte per uscire dall\'app</string>
-  <string name="morphe_disable_screenshot_popup_title">Disabilita la notifica di salvataggio schermata</string>
-  <string name="morphe_disable_screenshot_popup_summary">Disabilita la notifica che appare quando si esegue la cattura di una schermata</string>
+  <string name="morphe_custom_font_pick_file_first">Seleziona prima un file font personalizzato.</string>
+  <string name="morphe_custom_font_selected_font">Carattere selezionato - %s</string>
+  <!-- font.finerTextSizePatch -->
+  <string name="morphe_finer_text_size_title">Dimensione testo più precisa</string>
+  <string name="morphe_finer_text_size_summary">Impostazioni → Accessibilità → Aumenta dimensione testo passa dall\'85% al 200% con passaggi più precisi</string>
+  <!-- font.forceSystemFontPatch -->
+  <string name="morphe_force_system_font_title">Carattere di sistema forzato</string>
+  <string name="morphe_force_system_font_summary">Usa il font di sistema del dispositivo invece di Reddit Sans o Roboto. Abilitando questa opzione, si disattiva anche il font personalizzato.</string>
+  <!-- layout.answers.hideAnswersPreviewPatch -->
+  <string name="morphe_hide_answers_preview_title">Nascondi anteprima Risposte</string>
+  <string name="morphe_hide_answers_preview_summary">Nasconde l\'anteprima di Reddit Answers in cima ai risultati di ricerca</string>
+  <!-- layout.ask.hideAskButtonPatch -->
+  <string name="morphe_hide_ask_button_title">Nascondi il pulsante Chiedi</string>
+  <string name="morphe_hide_ask_button_summary">Nasconde il pulsante Chiedi nella barra di ricerca</string>
+  <!-- layout.automod.autoModeratorCommentsPatch -->
+  <string name="morphe_automoderator_comments_title">AutoModerator, bot e commenti fissati</string>
+  <string name="morphe_automoderator_comments_entry_show">Mostra</string>
+  <string name="morphe_automoderator_comments_entry_collapse">Riduci</string>
+  <string name="morphe_automoderator_comments_entry_hide">Nascondi</string>
+  <!-- layout.autoscroll.feedAutoScrollPatch -->
   <string name="morphe_feed_auto_scroll_title">Auto-scorrimento del feed</string>
   <string name="morphe_feed_auto_scroll_summary_on">I feed mostrano un pulsante play che scorre lentamente il feed. Toccando il feed lo scorrimento si interrompe</string>
   <string name="morphe_feed_auto_scroll_summary_off">I feed non mostrano alcun pulsante play</string>
@@ -141,57 +58,372 @@ Per utilizzare una versione precedente, devi &lt;b&gt;disinstallare&lt;/b&gt; Re
   <string name="morphe_feed_auto_scroll_speed_entry_very_fast">Molto veloce</string>
   <string name="morphe_feed_auto_scroll_start">Avvia scorrimento automatico</string>
   <string name="morphe_feed_auto_scroll_stop">Ferma scorrimento automatico</string>
-  <string name="morphe_force_system_font_title">Carattere di sistema forzato</string>
-  <string name="morphe_force_system_font_summary">Usa il font di sistema del dispositivo invece di Reddit Sans o Roboto. Abilitando questa opzione, si disattiva anche il font personalizzato.</string>
-  <string name="morphe_hide_answers_preview_title">Nascondi anteprima Risposte</string>
-  <string name="morphe_hide_answers_preview_summary">Nasconde l\'anteprima di Reddit Answers in cima ai risultati di ricerca</string>
-  <string name="morphe_hide_ask_button_title">Nascondi il pulsante Chiedi</string>
-  <string name="morphe_hide_ask_button_summary">Nasconde il pulsante Chiedi nella barra di ricerca</string>
-  <string name="morphe_hide_communities_shelf_title">Nascondi lo scaffale delle community</string>
-  <string name="morphe_hide_communities_shelf_summary">Nasconde lo scaffale delle community correlate o suggerite nei subreddit</string>
-  <string name="morphe_hide_community_highlights_title">Nascondi highlight della community</string>
-  <string name="morphe_hide_community_highlights_summary">Nasconde la sezione Highlight della community in cima ai subreddit</string>
-  <string name="morphe_hide_community_menu_badge_title">Nascondi il badge del menu community</string>
-  <string name="morphe_hide_community_menu_badge_summary">Nasconde il punto rosso sul pulsante del menu community in alto a sinistra</string>
-  <string name="morphe_hide_for_you_tab_title">Nascondi scheda Per te</string>
-  <string name="morphe_hide_for_you_tab_summary">Nasconde la scheda Per te del feed principale, che può anche essere chiamata Scopri o Esplora</string>
-  <string name="morphe_hide_following_tab_title">Nascondi scheda Seguiti</string>
-  <string name="morphe_hide_following_tab_summary">Nasconde la scheda Seguiti del feed principale</string>
-  <string name="morphe_hide_popular_tab_title">Nascondi scheda Popolari</string>
-  <string name="morphe_hide_popular_tab_summary">Nasconde la scheda Popolari del feed home</string>
-  <string name="morphe_hide_interactive_posts_title">Nascondi i post interattivi</string>
-  <string name="morphe_hide_interactive_posts_summary">Nasconde i post di giochi e altre app interattive dal feed home e da altri feed consigliati</string>
-  <string name="morphe_hide_people_also_search_for_section_title">Nascondi la sezione \'Le persone cercano anche\'</string>
-  <string name="morphe_hide_people_also_search_for_section_summary">Nasconde la sezione \'Le persone cercano anche\' dai risultati di ricerca</string>
-  <string name="morphe_hide_related_posts_section_title">Nascondi la sezione \'Post correlati\'</string>
-  <string name="morphe_hide_related_posts_section_summary">Nasconde la sezione \'Post correlati\' sotto i commenti di un post</string>
-  <string name="morphe_hide_trending_shelves_title">Nascondi gli scaffali di tendenza</string>
-  <string name="morphe_hide_trending_shelves_summary">Nasconde gli scaffali di tendenza dal feed e dai suggerimenti di ricerca</string>
-  <string name="morphe_hide_videos_for_you_shelf_title">Nascondi sezione \"Video per te\"</string>
-  <string name="morphe_always_show_hide_title">Mostra sempre Nascondi</string>
-  <string name="morphe_always_show_hide_summary">Mostra \"Nascondi\" nel menu dei post del feed, anche quando Reddit mostra opzioni di raccomandazione come \"Mostra meno post come questo\"</string>
-  <string name="morphe_remove_notification_dialog_title">Rimuovi finestra di dialogo dei suggerimenti di notifica</string>
-  <string name="morphe_remove_notification_dialog_summary">Chiude automaticamente la finestra di dialogo del suggerimenti di notifica, che appaiono quando si visita un subreddit</string>
+  <!-- layout.avatars.highQualityAvatarsPatch -->
   <string name="morphe_high_quality_avatars_title">Avatar di alta qualità</string>
   <string name="morphe_high_quality_avatars_summary">Mostra gli avatar degli utenti a piena risoluzione</string>
-  <string name="morphe_search_hidden_profiles_title">Cerca profili nascosti</string>
-  <string name="morphe_search_hidden_profiles_summary">Permette alla ricerca dei profili di trovare i post di profili che nascondono i propri post o commenti</string>
+  <!-- layout.backtoexit.disableRefreshOnBackPatch -->
+  <string name="morphe_disable_refresh_on_back_title">Disabilita l\'aggiornamento al ritorno per uscire</string>
+  <string name="morphe_disable_refresh_on_back_summary">Il tasto indietro nel feed home non scorre più verso l\'alto e non ricarica. Premi indietro due volte per uscire dall\'app</string>
+  <!-- layout.bottombar.disableBottomBarAutoHidePatch -->
+  <string name="morphe_disable_bottom_bar_auto_hide_title">Mantieni la barra visibile durante lo scorrimento</string>
+  <string name="morphe_disable_bottom_bar_auto_hide_summary">Mantiene visibile la barra di navigazione inferiore durante lo scorrimento</string>
+  <string name="morphe_swipe_bottom_bar_title">Scorri la barra per cambiarne la visibilità</string>
+  <string name="morphe_swipe_bottom_bar_summary">Scorri verso il basso sulla barra di navigazione inferiore per nasconderla durante lo scorrimento, oppure scorri verso l\'alto per mantenerla visibile</string>
+  <string name="morphe_swipe_bottom_bar_pinned_toast">La barra di navigazione rimane visibile durante lo scorrimento</string>
+  <string name="morphe_swipe_bottom_bar_unpinned_toast">La barra di navigazione si nasconde durante lo scorrimento</string>
+  <!-- layout.bottombar.highContrastNavigationButtonsPatch -->
+  <string name="morphe_high_contrast_navigation_buttons_title">Pulsanti ad alto contrasto</string>
+  <string name="morphe_high_contrast_navigation_buttons_summary">Visualizza i pulsanti non selezionati della barra di navigazione e le schede superiori in nero nella modalità chiara e in bianco nella modalità scura, invece che in grigio</string>
+  <!-- layout.collapseall.collapseAllCommentsPatch -->
+  <string name="morphe_collapse_all_comments_title">Pulsante comprimi tutti i commenti</string>
+  <string name="morphe_collapse_all_comments_summary">Mostra un pulsante accanto al conteggio dei commenti di un post che comprime o espande tutti i commenti</string>
+  <string name="morphe_collapse_all_comments_button">Comprimi o espandi tutti i commenti</string>
+  <string name="morphe_collapse_all_comments_scope_title">Cosa comprime il pulsante</string>
+  <string name="morphe_collapse_all_comments_scope_entry_top_comments">Commenti principali (nasconde tutte le risposte)</string>
+  <string name="morphe_collapse_all_comments_scope_entry_replies">Risposte (i commenti principali rimangono aperti)</string>
+  <string name="morphe_collapse_all_comments_scope_entry_nested_replies">Risposte alle risposte (le risposte dirette rimangono aperte)</string>
+  <!-- layout.commentflair.hideCommentFlairsAndBadgesPatch -->
+  <string name="morphe_hide_comment_community_badges_title">Nascondi i badge della community nei commenti</string>
+  <string name="morphe_hide_comment_community_badges_summary">Nasconde il badge dei traguardi della community accanto ai nomi degli autori dei commenti</string>
+  <string name="morphe_hide_comment_user_flairs_title">Nascondi i flair utente nei commenti</string>
+  <string name="morphe_hide_comment_user_flairs_summary">Nasconde il flair accanto ai nomi degli autori dei commenti</string>
+  <!-- layout.commentlines.colorizeCommentIndentLinesPatch -->
+  <string name="morphe_colorize_comment_indent_lines_title">Colora le linee di rientro dei commenti</string>
+  <string name="morphe_colorize_comment_indent_lines_summary">Assegna a ogni livello di risposta un proprio colore di linea, così i thread lunghi sono più facili da seguire</string>
+  <string name="morphe_colorize_comment_indent_lines_palette_title">Colori delle linee</string>
+  <string name="morphe_colorize_comment_indent_lines_palette_entry_rainbow">Arcobaleno (brillante)</string>
+  <string name="morphe_colorize_comment_indent_lines_palette_entry_pastel">Pastello (soft)</string>
+  <string name="morphe_colorize_comment_indent_lines_palette_entry_muted">Tenue (si fonde con la pagina)</string>
+  <!-- layout.communities.hideCommunitiesShelfPatch -->
+  <string name="morphe_hide_communities_shelf_title">Nascondi lo scaffale delle community</string>
+  <string name="morphe_hide_communities_shelf_summary">Nasconde lo scaffale delle community correlate o suggerite nei subreddit</string>
+  <!-- layout.communityhighlights.hideCommunityHighlightsPatch -->
+  <string name="morphe_hide_community_highlights_title">Nascondi highlight della community</string>
+  <string name="morphe_hide_community_highlights_summary">Nasconde la sezione Highlight della community in cima ai subreddit</string>
+  <!-- layout.communitymenu.hideCommunityMenuBadgePatch -->
+  <string name="morphe_hide_community_menu_badge_title">Nascondi il badge del menu community</string>
+  <string name="morphe_hide_community_menu_badge_summary">Nasconde il punto rosso sul pulsante del menu community in alto a sinistra</string>
+  <!-- layout.contenttypefilter.contentTypeFilterPatch -->
+  <string name="morphe_content_type_filter_title">Filtro per tipo di contenuto</string>
+  <string name="morphe_content_type_filter_summary">Mostra solo un tipo di post nei feed Home e Popolari. Le pagine senza post corrispondenti mantengono un post, così il feed continua a caricare. I post nella vista Classica sono sempre mostrati. Le GIF sono conteggiate come video. Trascina verso il basso per aggiornare e applicare</string>
+  <string name="morphe_content_type_filter_entry_all">Tutti i post</string>
+  <string name="morphe_content_type_filter_entry_videos">Video</string>
+  <string name="morphe_content_type_filter_entry_images">Immagini</string>
+  <string name="morphe_content_type_filter_entry_text">Testo</string>
+  <string name="morphe_content_type_filter_entry_links">Link</string>
+  <!-- layout.copytext.copyTextPatch -->
+  <string name="morphe_copy_text_title">Copia testo</string>
+  <string name="morphe_copy_text_summary">Consente di selezionare e copiare il testo nei post e nei commenti</string>
+  <!-- layout.doubletap.doubleTapUpvotePatch -->
+  <string name="morphe_double_tap_upvote_title">Tocca due volte per votare positamente</string>
+  <string name="morphe_double_tap_upvote_summary">Tocca due volte un post nel feed per votarlo positivamente. Un singolo tocco apre il post subito dopo, così i due gesti possono essere distinti</string>
+  <!-- layout.emojireply.commentEmojiReplyPatch -->
+  <string name="morphe_comment_emoji_reply_title">Risposta con emoji con pressione prolungata</string>
+  <string name="morphe_comment_emoji_reply_summary">Tieni premuto un commento per rispondere con un\'emoji. L\'emoji viene pubblicata immediatamente. Alcune community rimuovono le risposte molto brevi</string>
+  <string name="morphe_comment_emoji_reply_failed">Impossibile pubblicare la risposta</string>
+  <string name="morphe_comment_emoji_reply_more">Altre emoji</string>
+  <string name="morphe_comment_emoji_reply_sent">Risposto a %s</string>
+  <!-- layout.feedscroll.keepFeedPositionPatch -->
+  <string name="morphe_keep_feed_position_title">Mantieni la posizione del feed</string>
+  <string name="morphe_keep_feed_position_summary">Mantiene il feed nella stessa posizione dopo aver chiuso un post, un\'immagine o un video, invece di spostare il post aperto in cima</string>
+  <!-- layout.flair.flairFiltersPatch -->
+  <string name="morphe_flair_filters_title">Filtri flair</string>
+  <string name="morphe_flair_filters_summary">Nascondi i post del feed con un flair di una community. La corrispondenza non tiene conto delle maiuscole</string>
+  <string name="morphe_flair_filters_hint">community::flair</string>
+  <string name="morphe_flair_filters_empty">Nessun filtro flair</string>
+  <string name="morphe_flair_filters_invalid">Inserisci una community e un flair, ad esempio gaming::Discussion</string>
+  <string name="morphe_flair_filters_remember_seen_title">Ricorda i flair visti</string>
+  <string name="morphe_flair_filters_remember_seen_summary">Ricorda i flair dei post del feed fino alla chiusura dell\'app, per poterli scegliere come filtri flair</string>
+  <string name="morphe_flair_filters_seen_title">Scegli i flair visti</string>
+  <string name="morphe_flair_filters_seen_summary">Scegli i filtri flair dai flair dei post del feed</string>
+  <string name="morphe_flair_filters_seen_empty">Nessun flair visualizzato finora. Attiva Ricorda flair visualizzati e sfoglia il feed</string>
+  <!-- layout.flair.showFlairsInHomeFeedPatch -->
   <string name="morphe_show_flairs_in_home_feed_title">Mostra i flair nel feed principale</string>
   <string name="morphe_show_flairs_in_home_feed_summary">Mostra i badge dei flair nei post del feed principale</string>
   <string name="morphe_show_flairs_in_home_feed_user_dialog_message">Alcuni elementi del feed potrebbero non mostrare un flair</string>
-  <string name="morphe_see_through_status_bar_title">Barra di stato trasparente</string>
-  <string name="morphe_see_through_status_bar_summary">Il feed della home scorre verso l\'alto sotto la barra di stato e sfuma in essa. Solo per layout telefono</string>
+  <!-- layout.fullwidth.fullWidthFeedMediaPatch -->
+  <string name="morphe_full_width_feed_media_title">Contenuti multimediali del feed a tutta larghezza</string>
+  <string name="morphe_full_width_feed_media_summary">Mostra immagini e video da un bordo all\'altro nel feed e nei dettagli dei post, senza spaziatura laterale e angoli arrotondati</string>
+  <!-- layout.glassnav.glassNavigationBarPatch -->
+  <string name="morphe_glass_navigation_bar_screen_summary_on">Attivo</string>
+  <string name="morphe_glass_navigation_bar_screen_summary_off">Spento</string>
+  <string name="morphe_glass_navigation_bar_category_look">Aspetto</string>
+  <string name="morphe_glass_navigation_bar_category_size">Dimensioni e posizione</string>
+  <string name="morphe_glass_navigation_bar_category_buttons">Pulsanti</string>
+  <string name="morphe_glass_navigation_bar_category_search_tabs">Ricerca e schede</string>
+  <string name="morphe_glass_navigation_bar_title">Stile barra personalizzato</string>
+  <string name="morphe_glass_navigation_bar_summary">Mostra la barra di navigazione come una capsula fluttuante sopra il feed. Sui tablet, la barra laterale ha lo stesso aspetto</string>
+  <string name="morphe_glass_navigation_bar_blur_title">Sfocatura</string>
+  <string name="morphe_glass_navigation_bar_blur_summary">Quanto la pagina dietro la barra sia sfocata quando l\'effetto è Sbrinato (Android 12 e versioni successive). A 0, e prima di Android 12, la barra è tinta</string>
+  <string name="morphe_glass_navigation_bar_color_title">Colore</string>
+  <string name="morphe_glass_navigation_bar_color_entry_auto">Automatico</string>
+  <string name="morphe_glass_navigation_bar_color_entry_light">Chiaro</string>
+  <string name="morphe_glass_navigation_bar_color_entry_dark">Scuro</string>
+  <string name="morphe_glass_navigation_bar_height_title">Altezza</string>
+  <string name="morphe_glass_navigation_bar_height_summary">Altezza della barra sui telefoni</string>
+  <string name="morphe_glass_navigation_bar_label_beside_icon_title">Etichetta accanto all\'icona</string>
+  <string name="morphe_glass_navigation_bar_label_beside_icon_summary_on">Il pulsante selezionato è più largo, con l\'etichetta accanto all\'icona</string>
+  <string name="morphe_glass_navigation_bar_label_beside_icon_summary_off">L\'etichetta del pulsante selezionato si trova sotto l\'icona</string>
+  <string name="morphe_glass_navigation_bar_labels_selected_only_title">Solo pulsante selezionato</string>
+  <string name="morphe_glass_navigation_bar_labels_selected_only_summary_on">Solo il pulsante selezionato mostra l\'etichetta</string>
+  <string name="morphe_glass_navigation_bar_labels_selected_only_summary_off">Tutti i pulsanti mostrano le etichette</string>
+  <string name="morphe_glass_navigation_bar_opacity_title">Opacità</string>
+  <string name="morphe_glass_navigation_bar_opacity_summary">Valori più bassi mostrano maggiormente la pagina dietro la barra di navigazione</string>
+  <string name="morphe_glass_navigation_bar_position_title">Distanza dal basso</string>
+  <string name="morphe_glass_navigation_bar_position_summary">Sposta la barra di navigazione verso l\'alto dal basso dello schermo sui telefoni</string>
+  <string name="morphe_glass_navigation_bar_preset_title">Preset</string>
+  <string name="morphe_glass_navigation_bar_preset_entry_custom">Personalizzato</string>
+  <string name="morphe_glass_navigation_bar_preset_entry_reddit">Predefinito di Reddit</string>
+  <string name="morphe_glass_navigation_bar_preset_entry_ios">iOS Liquid Glass</string>
+  <string name="morphe_glass_navigation_bar_preset_entry_material">Material 3</string>
+  <string name="morphe_glass_navigation_bar_preset_entry_one_ui">One UI</string>
+  <string name="morphe_glass_navigation_bar_preset_entry_color_os">ColorOS</string>
+  <string name="morphe_glass_navigation_bar_round_ends_title">Estremità arrotondate</string>
+  <string name="morphe_glass_navigation_bar_round_ends_summary_on">Le estremità sono completamente arrotondate</string>
+  <string name="morphe_glass_navigation_bar_round_ends_summary_off">Le estremità hanno angoli arrotondati</string>
+  <string name="morphe_glass_navigation_bar_search_button_title">Pulsante di ricerca</string>
+  <string name="morphe_glass_navigation_bar_search_button_summary_on">Cerca è un pulsante rotondo accanto alla barra di navigazione, oppure sotto la barra laterale sui tablet. Per inserirlo nella barra, aggiungi Cerca in Modifica barra di navigazione</string>
+  <string name="morphe_glass_navigation_bar_search_button_summary_off">La ricerca si trova nella parte superiore della Home</string>
+  <string name="morphe_glass_navigation_bar_search_button_label">Cerca</string>
+  <string name="morphe_glass_navigation_bar_show_labels_title">Mostra etichette</string>
+  <string name="morphe_glass_navigation_bar_show_labels_summary_on">I pulsanti mostrano le proprie etichette</string>
+  <string name="morphe_glass_navigation_bar_show_labels_summary_off">I pulsanti mostrano solo le icone</string>
+  <string name="morphe_glass_navigation_bar_strength_title">Contrasto</string>
+  <string name="morphe_glass_navigation_bar_strength_entry_clear">Disattiva</string>
+  <string name="morphe_glass_navigation_bar_strength_entry_balanced">Bilanciato</string>
+  <string name="morphe_glass_navigation_bar_strength_entry_solid">Solido</string>
+  <string name="morphe_glass_navigation_bar_style_title">Effetto</string>
+  <string name="morphe_glass_navigation_bar_style_entry_tinted">Tinto</string>
+  <string name="morphe_glass_navigation_bar_style_entry_frosted">Satinato</string>
+  <string name="morphe_glass_navigation_bar_top_tabs_title">Schede Home nella barra superiore</string>
+  <string name="morphe_glass_navigation_bar_top_tabs_summary_on">Le schede del feed Home si trovano in una capsula tra il menu e l\'avatar</string>
+  <string name="morphe_glass_navigation_bar_top_tabs_summary_off">Le schede del feed Home si trovano sotto la barra superiore</string>
+  <string name="morphe_glass_navigation_bar_top_tabs_glass_title">Schede in vetro</string>
+  <string name="morphe_glass_navigation_bar_top_tabs_glass_summary_on">Le schede Home sono su una capsula di vetro con una pillola sulla scheda selezionata</string>
+  <string name="morphe_glass_navigation_bar_top_tabs_glass_summary_off">Le schede Home sono semplici, con una linea sotto la scheda selezionata</string>
+  <string name="morphe_glass_navigation_bar_top_tabs_height_title">Altezza schede superiori</string>
+  <string name="morphe_glass_navigation_bar_top_tabs_height_summary">Rende il vetro intorno alle schede Home più alto o più basso</string>
+  <string name="morphe_glass_navigation_bar_top_tabs_width_title">Larghezza schede superiori</string>
+  <string name="morphe_glass_navigation_bar_top_tabs_width_summary">Ristringe le schede Home verso il centro</string>
+  <string name="morphe_glass_navigation_bar_width_title">Larghezza</string>
+  <string name="morphe_glass_navigation_bar_width_summary">Larghezza della barra di navigazione e dei relativi pulsanti sui telefoni</string>
+  <!-- layout.hidepost.alwaysShowHidePatch -->
+  <string name="morphe_always_show_hide_title">Mostra sempre Nascondi</string>
+  <string name="morphe_always_show_hide_summary">Mostra \"Nascondi\" nel menu dei post del feed, anche quando Reddit mostra opzioni di raccomandazione come \"Mostra meno post come questo\"</string>
+  <!-- layout.interactive.hideInteractivePostsPatch -->
+  <string name="morphe_hide_interactive_posts_title">Nascondi i post interattivi</string>
+  <string name="morphe_hide_interactive_posts_summary">Nasconde i post di giochi e altre app interattive dal feed home e da altri feed consigliati</string>
+  <!-- layout.keywordfilter.keywordFiltersPatch -->
+  <string name="morphe_keyword_filters_title">Filtri per parole chiave</string>
+  <string name="morphe_keyword_filters_summary">Nascondi i post del feed con un titolo o un testo che corrisponde a un\'espressione regolare. La corrispondenza non tiene conto delle maiuscole e minuscole</string>
+  <string name="morphe_keyword_filters_hint">Espressione regolare</string>
+  <string name="morphe_keyword_filters_empty">Nessun filtro per parole chiave</string>
+  <string name="morphe_keyword_filters_invalid">Espressione regolare non valida: %s</string>
+  <!-- layout.mediaheight.feedMediaMaxHeightPatch -->
+  <string name="morphe_feed_media_max_height_title">Altezza massima dei contenuti multimediali del feed</string>
+  <string name="morphe_feed_media_max_height_summary">Altezza massima di immagini, video e gallerie nel feed, come multiplo della loro larghezza. I contenuti più alti vengono ritagliati. 1,33 è l\'impostazione predefinita di Reddit</string>
+  <!-- layout.mediaviewer.hideMediaViewerComponentsPatch -->
+  <string name="morphe_hide_join_conversation_button_title">Nascondi il pulsante \"Vedi la conversazione\"</string>
+  <string name="morphe_hide_join_conversation_button_summary">Nasconde il pulsante \"Vedi la conversazione\" in fondo al visualizzatore di contenuti multimediali</string>
+  <string name="morphe_hide_media_viewer_overlay_title">Nascondi la sovrapposizione del visualizzatore multimediale</string>
+  <string name="morphe_hide_media_viewer_overlay_summary">Nasconde il titolo, i pulsanti e i controlli video all\'apertura di un\'immagine o di un video. Tocca il contenuto multimediale per mostrarli</string>
+  <!-- layout.mediaviewer.keepMediaViewerInSubredditPatch -->
+  <string name="morphe_keep_media_viewer_in_subreddit_title">Mantieni il visualizzatore di contenuti nel subreddit</string>
+  <string name="morphe_keep_media_viewer_in_subreddit_summary_on">Scorrere nel visualizzatore di contenuti a schermo intero mostra solo i post del subreddit del post aperto. Nei subreddit piccoli l\'elenco termina prima</string>
+  <string name="morphe_keep_media_viewer_in_subreddit_summary_off">Scorrere nel visualizzatore di contenuti a schermo intero può mostrare post di altri subreddit</string>
+  <!-- layout.mediaviewer.mediaViewerBlackBackgroundPatch -->
+  <string name="morphe_media_viewer_black_background_title">Sfondo nero del visualizzatore di contenuti multimediali</string>
+  <string name="morphe_media_viewer_black_background_summary">Utilizza uno sfondo nero dietro le immagini e i video nel visualizzatore di contenuti multimediali, invece del colore di sfondo del tema</string>
+  <!-- layout.mediaviewer.mediaViewerFadePatch -->
+  <string name="morphe_media_viewer_fade_title">Intensità della dissolvenza del visualizzatore multimediale</string>
+  <string name="morphe_media_viewer_fade_summary">Intensità della dissolvenza scura dietro la didascalia quando si visualizzano immagini e video, da 0 (nessuna dissolvenza) a 1 (impostazione predefinita di Reddit)</string>
+  <!-- layout.mediaviewer.swipeUpForCommentsPatch -->
+  <string name="morphe_swipe_up_for_comments_title">Scorri verso l\'alto per i commenti</string>
+  <string name="morphe_swipe_up_for_comments_summary">Scorrendo verso l\'alto nel visualizzatore di contenuti multimediali si aprono i commenti invece del post successivo. Scorri lateralmente per il post successivo</string>
+  <!-- layout.modern.disableModernHomePatch -->
+  <string name="morphe_disable_modern_home_title">Disabilita la schermata principale moderna</string>
+  <!-- layout.modern.hideHomeTabsPatch -->
+  <string name="morphe_hide_following_tab_title">Nascondi scheda Seguiti</string>
+  <string name="morphe_hide_following_tab_summary">Nasconde la scheda Seguiti del feed principale</string>
+  <string name="morphe_hide_for_you_tab_title">Nascondi scheda Per te</string>
+  <string name="morphe_hide_for_you_tab_summary">Nasconde la scheda Per te del feed principale, che può anche essere chiamata Scopri o Esplora</string>
+  <string name="morphe_hide_popular_tab_title">Nascondi scheda Popolari</string>
+  <string name="morphe_hide_popular_tab_summary">Nasconde la scheda Popolari del feed home</string>
+  <!-- layout.modern.homeFeedTabsPatch -->
+  <string name="morphe_disable_home_feed_swipe_title">Disattiva lo scorrimento del feed home</string>
+  <string name="morphe_disable_home_feed_swipe_summary">Cambia le schede del feed home solo toccandole, non scorrendo lateralmente</string>
+  <string name="morphe_home_feed_tabs_title">Schede del feed Home</string>
+  <string name="morphe_home_feed_tabs_summary">Mostra le schede Per te, Seguiti e Popolari nel feed home e consente di scorrere tra di esse. Per Seguiti è necessario un account connesso</string>
+  <!-- layout.navigation.hideNavigationButtonsPatch -->
+  <string name="morphe_navigation_bar_profile_button_title">Pulsante profilo nella barra superiore</string>
+  <string name="morphe_navigation_bar_profile_button_summary_on">Tu è stato rimosso dalla barra di navigazione. Tocca l\'icona del profilo nella barra superiore per aprirlo</string>
+  <string name="morphe_navigation_bar_profile_button_summary_off">Rimuove Tu dalla barra di navigazione e lo mostra come icona nella barra superiore</string>
+  <string name="morphe_navigation_bar_shortcut_chat">Chat</string>
+  <string name="morphe_navigation_bar_shortcut_chat_editor">Chat (scorciatoia)</string>
+  <string name="morphe_navigation_bar_shortcut_custom_feed_hint">Oppure incolla un link a un feed personalizzato</string>
+  <string name="morphe_navigation_bar_shortcut_custom_feed">Feed personalizzato</string>
+  <string name="morphe_navigation_bar_shortcut_custom_feed_empty">I tuoi feed personalizzati appariranno qui dopo aver aperto i Feed personalizzati dal menu laterale di Reddit una volta. Puoi anche incollare il link di un feed, ad es. reddit.com/user/name/m/feed.</string>
+  <string name="morphe_navigation_bar_shortcut_custom_feed_forget">Rimuovi dalla lista</string>
+  <string name="morphe_navigation_bar_shortcut_drafts">Bozze</string>
+  <string name="morphe_navigation_bar_shortcut_explore">Esplora</string>
+  <string name="morphe_navigation_bar_shortcut_favorite_hint">Nome del subreddit, ad es. AndroidApps</string>
+  <string name="morphe_navigation_bar_shortcut_favorite">Preferiti</string>
+  <string name="morphe_navigation_bar_shortcut_favorite_editor">Subreddit preferito</string>
+  <string name="morphe_navigation_bar_shortcut_modqueue">Coda mod</string>
+  <string name="morphe_navigation_bar_shortcut_morphe">Morphe</string>
+  <string name="morphe_navigation_bar_shortcut_morphe_editor">Impostazioni di Morphe</string>
+  <string name="morphe_navigation_bar_shortcut_popular">Popolari</string>
+  <string name="morphe_navigation_bar_shortcut_popular_editor">r/popular</string>
+  <string name="morphe_navigation_bar_shortcut_settings">Impostazioni</string>
+  <string name="morphe_navigation_bar_shortcut_settings_editor">Impostazioni di Reddit</string>
+  <string name="morphe_navigation_bar_tab_answers">Risposte</string>
+  <string name="morphe_navigation_bar_tab_chat">Chat</string>
+  <string name="morphe_navigation_bar_tab_communities">Community</string>
+  <string name="morphe_navigation_bar_tab_create">Crea</string>
+  <string name="morphe_navigation_bar_tab_games">Giochi</string>
+  <string name="morphe_navigation_bar_tab_home">Home</string>
+  <string name="morphe_navigation_bar_tab_inbox">Posta in arrivo</string>
+  <string name="morphe_navigation_bar_tab_profile">Profilo</string>
+  <string name="morphe_navigation_bar_tab_search">Cerca</string>
+  <string name="morphe_navigation_bar_tabs_title">Modifica la barra di navigazione</string>
+  <string name="morphe_navigation_bar_tabs_dialog_summary_profile">Trascina per riordinare. Home non può essere rimossa. La rimozione di Tu lo mostrerà come icona nella barra superiore. Le modifiche verranno applicate dopo il riavvio di Reddit.</string>
+  <string name="morphe_navigation_bar_tabs_dialog_summary">Trascina per riordinare. Home e Tu non possono essere rimossi. Le modifiche verranno applicate dopo il riavvio di Reddit.</string>
+  <string name="morphe_navigation_bar_tabs_full">La barra può contenere fino a %d pulsanti. Rimuovine uno per aggiungerne un altro.</string>
+  <string name="morphe_navigation_bar_tabs_removed">Rimosso</string>
+  <string name="morphe_subreddit_create_button_title">Pulsante Crea nelle community</string>
+  <string name="morphe_subreddit_create_button_summary">Mostra un pulsante Crea post nelle community quando Crea viene rimosso dalla barra di navigazione</string>
+  <string name="morphe_subreddit_create_button_label">Crea post</string>
+  <string name="morphe_subreddit_create_button_description">Crea post in r/%s</string>
+  <!-- layout.peoplealsosearchfor.hidePeopleAlsoSearchForSectionPatch -->
+  <string name="morphe_hide_people_also_search_for_section_title">Nascondi la sezione \'Le persone cercano anche\'</string>
+  <string name="morphe_hide_people_also_search_for_section_summary">Nasconde la sezione \'Le persone cercano anche\' dai risultati di ricerca</string>
+  <!-- layout.playbackspeed.videoPlaybackSpeedPatch -->
+  <string name="morphe_video_playback_speed_controls_title">Velocità di riproduzione video</string>
+  <string name="morphe_video_playback_speed_controls_summary">Aggiunge i controlli della velocità di riproduzione di Reddit (da 0,5× a 2×) al lettore video a schermo intero</string>
+  <string name="morphe_video_playback_speed_controls_entry_default">Predefinita</string>
+  <string name="morphe_video_playback_speed_controls_entry_menu">Menu</string>
+  <string name="morphe_video_playback_speed_controls_entry_menu_and_hold">Menu e tieni premuto per accelerare</string>
+  <!-- layout.post.customizePostLayoutPatch -->
+  <string name="morphe_flip_post_action_bar_title">Inverti la barra delle azioni dei post</string>
+  <string name="morphe_flip_post_action_bar_summary">Sposta i pulsanti di voto e commento dei post sul lato destro e i pulsanti di crosspost e condivisione sul lato sinistro</string>
+  <string name="morphe_swap_post_vote_comment_buttons_title">Scambia i pulsanti di voto e commento</string>
+  <string name="morphe_swap_post_vote_comment_buttons_summary">Mostra il pulsante dei commenti dei post prima dei pulsanti di voto</string>
   <string name="morphe_view_count_title">Conteggio visualizzazioni nei post</string>
   <string name="morphe_view_count_summary">Limitazione: Mostra funziona solo se la risposta dell\'API include il conteggio delle visualizzazioni</string>
   <string name="morphe_view_count_entry_default">Predefinita</string>
   <string name="morphe_view_count_entry_show">Mostra</string>
   <string name="morphe_view_count_entry_hide">Nascondi</string>
-  <string name="morphe_flip_post_action_bar_title">Inverti la barra delle azioni dei post</string>
-  <string name="morphe_flip_post_action_bar_summary">Sposta i pulsanti di voto e commento dei post sul lato destro e i pulsanti di crosspost e condivisione sul lato sinistro</string>
-  <string name="morphe_swap_post_vote_comment_buttons_title">Scambia i pulsanti di voto e commento</string>
-  <string name="morphe_swap_post_vote_comment_buttons_summary">Mostra il pulsante dei commenti dei post prima dei pulsanti di voto</string>
+  <string name="morphe_hide_feed_post_username_title">Nascondi i nomi utente nei feed</string>
+  <string name="morphe_hide_feed_post_username_summary">Nasconde il nome utente e l\'età del post nell\'intestazione dei post nei feed</string>
+  <string name="morphe_hide_feed_post_user_avatar_title">Nascondi gli avatar utente nei feed</string>
+  <string name="morphe_hide_feed_post_user_avatar_summary">Nasconde l\'avatar utente nell\'intestazione dei post nei feed</string>
+  <string name="morphe_hide_feed_post_subreddit_icon_title">Nascondi le icone dei subreddit nei feed</string>
+  <string name="morphe_hide_feed_post_subreddit_icon_summary">Nasconde l\'icona del subreddit nell\'intestazione dei post nei feed</string>
+  <string name="morphe_hide_feed_post_mod_badge_title">Nascondi i badge dei mod nei feed</string>
+  <string name="morphe_hide_feed_post_mod_badge_summary">Nasconde i badge dei moderatori e degli amministratori nell\'intestazione dei post nei feed</string>
+  <string name="morphe_hide_feed_post_header_title">Nascondi l\'intestazione del post nei feed dei subreddit</string>
+  <string name="morphe_hide_feed_post_header_summary">Nasconde l\'intera intestazione, incluso il pulsante del menu, dei post che mostrano l\'autore, come nei feed dei subreddit</string>
+  <!-- layout.postbuttons.hidePostButtonsPatch -->
+  <string name="morphe_hide_post_award_button_title">Nascondi il pulsante Premio</string>
+  <string name="morphe_hide_post_award_button_summary">Nasconde il pulsante Premio nei post e nei commenti</string>
+  <string name="morphe_hide_post_join_button_title">Nascondi il pulsante Abbonati</string>
+  <string name="morphe_hide_post_mod_button_title">Nascondi il pulsante Mod</string>
+  <string name="morphe_hide_post_repost_button_title">Nascondi il pulsante Ripubblica</string>
+  <string name="morphe_hide_post_share_button_title">Nascondi il pulsante Condividi</string>
+  <string name="morphe_hide_post_share_count_title">Nascondi il numero di condivisioni</string>
+  <string name="morphe_hide_post_share_count_summary">Mostra il pulsante Condividi senza il relativo conteggio</string>
+  <string name="morphe_hide_post_vote_buttons_title">Nascondi i pulsanti di voto</string>
+  <string name="morphe_hide_post_vote_buttons_summary">Nasconde i pulsanti Upvote e Downvote</string>
+  <string name="morphe_hide_post_vote_count_title">Nascondi il numero di voti</string>
+  <string name="morphe_hide_post_vote_count_summary">Nasconde il punteggio tra i pulsanti Upvote e Downvote dei post e dei commenti</string>
+  <!-- layout.postswipe.disablePostDetailSwipePatch -->
+  <string name="morphe_disable_post_detail_swipe_title">Disattiva swipe dettagli post</string>
+  <string name="morphe_disable_post_detail_swipe_summary">Scorrere lateralmente in un post non aprirà più il post successivo o precedente</string>
+  <!-- layout.profile.searchHiddenProfilesPatch -->
+  <string name="morphe_search_hidden_profiles_title">Cerca profili nascosti</string>
+  <string name="morphe_search_hidden_profiles_summary">Permette alla ricerca dei profili di trovare i post di profili che nascondono i propri post o commenti</string>
+  <!-- layout.relatedposts.hideRelatedPostsSectionPatch -->
+  <string name="morphe_hide_related_posts_section_title">Nascondi la sezione \'Post correlati\'</string>
+  <string name="morphe_hide_related_posts_section_summary">Nasconde la sezione \'Post correlati\' sotto i commenti di un post</string>
+  <!-- layout.reply.fullScreenReplyPatch -->
+  <string name="morphe_full_screen_reply_title">Risposta a schermo intero</string>
+  <string name="morphe_full_screen_reply_summary">Le risposte si aprono nel vecchio editor a schermo intero, che mostra il commento a cui stai rispondendo. Tocca Cita sotto di esso per citare l\'intero commento, oppure seleziona una parte di esso per citare solo quella. Il ritaglio delle immagini non è disponibile in questa modalità</string>
+  <!-- layout.quickbuttons.quickButtonsPatch -->
+  <string name="morphe_quick_button_1_title">Primo pulsante rapido</string>
+  <string name="morphe_quick_button_1_summary">Il primo dei due pulsanti dopo il pulsante commenta, che nell\'app è Ripubblica</string>
+  <string name="morphe_quick_button_2_title">Secondo pulsante rapido</string>
+  <string name="morphe_quick_button_2_summary">Il secondo dei due pulsanti dopo il pulsante commenta, che nell\'app è Condividi</string>
+  <string name="morphe_quick_button_entry_none">Nessuno (nascondi)</string>
+  <string name="morphe_quick_button_entry_repost">Ripubblica</string>
+  <string name="morphe_quick_button_entry_share">Condividi</string>
+  <string name="morphe_quick_button_entry_download">Scarica</string>
+  <string name="morphe_quick_button_entry_copy_link">Copia link</string>
+  <string name="morphe_quick_button_entry_copy_text">Copia testo</string>
+  <string name="morphe_quick_button_entry_award">Premio</string>
+  <string name="morphe_quick_button_entry_save">Salva</string>
+  <string name="morphe_quick_button_entry_follow">Segui post</string>
+  <string name="morphe_quick_button_entry_hide">Nascondi</string>
+  <!-- layout.screenshotpopup.disableScreenshotPopupPatch -->
+  <string name="morphe_disable_screenshot_popup_title">Disabilita la notifica di salvataggio schermata</string>
+  <string name="morphe_disable_screenshot_popup_summary">Disabilita la notifica che appare quando si esegue la cattura di una schermata</string>
+  <!-- layout.sidebar.customFeedsSidebarRowPatch -->
+  <string name="morphe_custom_feeds_sidebar_row_title">Mostra i Feed personalizzati come riga separata</string>
+  <string name="morphe_custom_feeds_sidebar_row_summary">Sposta i Feed personalizzati fuori dalle Community in una riga separata sopra i Preferiti</string>
+  <!-- layout.sidebar.hideSidebarComponentsPatch -->
+  <string name="morphe_hide_about_shelf_title">Nascondi lo scaffale Informazioni</string>
+  <string name="morphe_hide_discover_communities_shelf_title">Nascondi lo scaffale \"Scopri le community\"</string>
+  <string name="morphe_hide_games_on_reddit_shelf_title">Nascondi lo scaffale \"Giochi su Reddit\"</string>
+  <string name="morphe_hide_latest_shelf_title">Nascondi lo scaffale Recenti</string>
+  <string name="morphe_hide_popular_shelf_title">Nascondi lo scaffale Popolari</string>
+  <string name="morphe_hide_recently_visited_shelf_title">Nascondi lo scaffale \"Visitati di recente\"</string>
+  <string name="morphe_hide_reddit_pro_shelf_title">Nascondi lo scaffale \"Reddit Pro\"</string>
+  <string name="morphe_hide_resources_shelf_title">Nascondi lo scaffale Risorse</string>
+  <string name="morphe_hide_start_a_community_shelf_title">Nascondi lo scaffale \"Crea una community\"</string>
+  <!-- layout.sidebar.settingsInSidebarPatch -->
+  <string name="morphe_settings_in_sidebar_title">Mostra le impostazioni di Morphe</string>
+  <string name="morphe_settings_in_sidebar_summary">Mostra le impostazioni di Morphe nella parte superiore della barra laterale</string>
+  <!-- layout.sidepanel.postSidePanelPatch -->
+  <string name="morphe_post_side_panel_title">Pannello laterale del post</string>
+  <string name="morphe_post_side_panel_summary">Sui tablet con schermo ampio, i post si aprono in un pannello accanto al feed</string>
+  <string name="morphe_post_side_panel_dim_title">Oscuramento feed</string>
+  <string name="morphe_post_side_panel_dim_summary">Quanto diventa scuro il feed dietro il pannello</string>
+  <string name="morphe_post_side_panel_dim_entry_off">Spento</string>
+  <string name="morphe_post_side_panel_dim_entry_light">Chiaro</string>
+  <string name="morphe_post_side_panel_dim_entry_medium">Medio</string>
+  <string name="morphe_post_side_panel_dim_entry_strong">Forte</string>
+  <string name="morphe_post_side_panel_remember_width_title">Ricorda larghezza trascinata</string>
+  <string name="morphe_post_side_panel_remember_width_summary_on">I post si aprono con la larghezza dell\'ultima volta che hai trascinato il bordo del pannello, finché non scegli una larghezza del pannello</string>
+  <string name="morphe_post_side_panel_remember_width_summary_off">I post si aprono con la larghezza del pannello indicata sopra. Trascinare il bordo del pannello ridimensiona solo il post aperto</string>
+  <string name="morphe_post_side_panel_resize_handle">Ridimensiona pannello</string>
+  <string name="morphe_post_side_panel_width_title">Larghezza pannello</string>
+  <string name="morphe_post_side_panel_width_entry_one_third">Un terzo del feed</string>
+  <string name="morphe_post_side_panel_width_entry_two_thirds">Due terzi del feed</string>
+  <!-- layout.statusbar.immersiveModePatch -->
+  <string name="morphe_hide_media_viewer_status_bar_title">Nascondi barra di stato del visualizzatore media</string>
+  <string name="morphe_hide_media_viewer_status_bar_summary">Sfuma l\'apparizione e la scomparsa della barra di stato del sistema insieme al titolo, ai pulsanti e ai controlli video</string>
+  <string name="morphe_immersive_mode_title">Modalità immersiva</string>
+  <string name="morphe_immersive_mode_summary">Nasconde la barra di stato del sistema in tutto Reddit. Scorri verso il basso dall\'alto per rivelarla temporaneamente</string>
+  <!-- layout.statusbar.seeThroughStatusBarPatch -->
+  <string name="morphe_see_through_status_bar_title">Barra di stato trasparente</string>
+  <string name="morphe_see_through_status_bar_summary">Il feed della home scorre verso l\'alto sotto la barra di stato e sfuma in essa. Solo per layout telefono</string>
+  <!-- layout.subredditdialog.removeSubRedditDialogPatch -->
+  <string name="morphe_remove_mature_post_dialog_title">Dialogo rimuovi post per adulti</string>
+  <string name="morphe_remove_mature_post_dialog_summary">Accetta automaticamente l\'avviso sui contenuti per adulti all\'apertura di un post 18+. Richiede che i contenuti per adulti siano abilitati nelle impostazioni di Reddit</string>
+  <string name="morphe_remove_notification_dialog_title">Rimuovi finestra di dialogo dei suggerimenti di notifica</string>
+  <string name="morphe_remove_notification_dialog_summary">Chiude automaticamente la finestra di dialogo del suggerimenti di notifica, che appaiono quando si visita un subreddit</string>
+  <string name="morphe_permanently_disable_nsfw_title">Disattiva permanentemente i contenuti NSFW</string>
+  <string name="morphe_permanently_disable_nsfw_summary">Disattiva i contenuti NSFW e i risultati di ricerca NSFW per tutti gli account e la navigazione in incognito. Questa operazione non può essere annullata</string>
+  <string name="morphe_permanently_disable_nsfw_user_dialog_message">"I contenuti NSFW e i risultati di ricerca NSFW saranno disattivati per tutti gli account e la navigazione in incognito.
+
+Questa opzione non può essere disattivata dall'app. Solo la cancellazione dei dati dell'app può annullare l'operazione."</string>
+  <string name="morphe_nsfw_blocked_title">I contenuti NSFW sono disattivati permanentemente</string>
+  <string name="morphe_nsfw_blocked_message">Questo contenuto non è disponibile perché i contenuti NSFW sono disattivati permanentemente.</string>
   <string name="morphe_remove_nsfw_dialog_title">Rimuovi finestra di dialogo di avviso NSFW</string>
   <string name="morphe_remove_nsfw_dialog_summary">Accetta automaticamente l\'avviso sui contenuti NSFW quando si visualizza un subreddit</string>
+  <!-- layout.suspensionbanner.hideSuspensionBannerPatch -->
+  <string name="morphe_hide_suspension_banner_title">Nascondi banner di sospensione</string>
+  <string name="morphe_hide_suspension_banner_summary">Nasconde il banner nella Home e nella Posta in arrivo mentre il tuo account è sospeso o bannato. La sospensione stessa rimane attiva</string>
+  <!-- layout.tabletgrid.tabletGridFeedPatch -->
   <string name="morphe_tablet_grid_columns_title">Colonne della griglia</string>
   <string name="morphe_tablet_grid_columns_entry_auto">Automatico (2 colonne sui tablet più piccoli, 3 sugli schermi più ampi)</string>
   <string name="morphe_tablet_grid_columns_entry_two">2 colonne</string>
@@ -199,138 +431,198 @@ Per utilizzare una versione precedente, devi &lt;b&gt;disinstallare&lt;/b&gt; Re
   <string name="morphe_tablet_grid_feed_title">Feed a griglia per tablet</string>
   <string name="morphe_tablet_grid_feed_summary_on">I feed sono mostrati come una griglia sui tablet. Gli smartphone rimangono invariati</string>
   <string name="morphe_tablet_grid_feed_summary_off">I feed sono mostrati come un elenco</string>
-  <string name="morphe_screen_miscellaneous_title">Varie</string>
-  <string name="morphe_about_title">A proposito di</string>
-  <string name="morphe_about_summary">Versione patch e link ufficiali</string>
-  <string name="morphe_sanitize_sharing_links_title">Sanifica collegamenti di condivisione</string>
-  <string name="morphe_sanitize_sharing_links_summary">Rimuove i parametri di query utilizzati a scopo di tracciamento dai collegamenti condivisi</string>
-  <string name="morphe_share_post_content_title">Condividi contenuto post</string>
-  <string name="morphe_share_post_content_summary">Le scorciatoie dell\'app e la voce \"Condividi tramite...\" nel menu di condivisione inviano l\'immagine, il video o il testo di un post invece del suo link. Copia link continua a copiare il link</string>
-  <string name="morphe_share_post_content_preparing">Preparazione alla condivisione...</string>
-  <string name="morphe_share_post_content_failed">Impossibile condividere il contenuto multimediale. Condivisione del link invece</string>
+  <!-- layout.theme.themePatch -->
+  <string name="morphe_theme_entry_pure_black">Nero assoluto</string>
+  <string name="morphe_theme_entry_material_you_neutral">Material You (Neutro)</string>
+  <string name="morphe_theme_entry_material_you_primary">Material You (Primario)</string>
+  <string name="morphe_theme_entry_material_you_secondary">Material You (Secondario)</string>
+  <string name="morphe_theme_entry_material_you_tertiary">Material You (Terziario)</string>
+  <string name="morphe_theme_wallpaper_title">Usa i colori dello sfondo</string>
+  <string name="morphe_theme_wallpaper_summary_off">Imposta gli sfondi e il colore d\'accento sui colori del tuo sfondo</string>
+  <string name="morphe_theme_wallpaper_summary_on">I colori del tema seguono lo sfondo</string>
+  <string name="morphe_theme_wallpaper_applied">Tema impostato sui colori dello sfondo</string>
+  <string name="morphe_theme_material_you_strength_title">Intensità colore Material You</string>
+  <string name="morphe_theme_material_you_strength_entry_light">Chiaro</string>
+  <string name="morphe_theme_material_you_strength_entry_medium">Medio</string>
+  <string name="morphe_theme_material_you_strength_entry_vivid">Vivace</string>
+  <string name="morphe_theme_entry_dark_pink">Rosa scuro</string>
+  <string name="morphe_theme_entry_dark_blue">Blu scuro</string>
+  <string name="morphe_theme_entry_dark_green">Verde scuro</string>
+  <string name="morphe_theme_entry_dark_yellow">Giallo scuro</string>
+  <string name="morphe_theme_entry_dark_orange">Arancione scuro</string>
+  <string name="morphe_theme_entry_dark_red">Rosso scuro</string>
+  <string name="morphe_theme_entry_light_pink">Rosa chiaro</string>
+  <string name="morphe_theme_entry_light_blue">Azzurro</string>
+  <string name="morphe_theme_entry_light_green">Verde chiaro</string>
+  <string name="morphe_theme_entry_light_yellow">Giallo chiaro</string>
+  <string name="morphe_theme_entry_light_orange">Arancione chiaro</string>
+  <string name="morphe_theme_entry_light_red">Rosso chiaro</string>
+  <string name="morphe_theme_accent_title">Tonalità in risalto</string>
+  <string name="morphe_theme_accent_summary">Link, evidenziazioni, upvote e pulsanti pieni</string>
+  <string name="morphe_theme_accent_color_title">Colore d\'accento personalizzato</string>
+  <string name="morphe_theme_accent_color_summary">Colore di link, evidenziazioni, l\'arancione dell\'upvote e dei pulsanti pieni</string>
+  <string name="morphe_theme_dark_title">Tema scuro: sfondo principale</string>
+  <string name="morphe_theme_dark_summary">Dietro feed, post e commenti</string>
+  <string name="morphe_theme_dark_color_title">Sfondo scuro personalizzato</string>
+  <string name="morphe_theme_dark_color_summary">Colore di sfondo del tema scuro</string>
+  <string name="morphe_theme_dark_secondary_title">Tema scuro: riquadri e pulsanti</string>
+  <string name="morphe_theme_dark_secondary_summary">Campo di ricerca, pulsanti, schede e altri riquadri in rilievo</string>
+  <string name="morphe_theme_dark_secondary_color_title">Sfondo scuro secondario personalizzato</string>
+  <string name="morphe_theme_dark_secondary_color_summary">Campo di ricerca, pulsanti e riquadri in rilievo del tema scuro</string>
+  <string name="morphe_theme_light_title">Tema chiaro: sfondo principale</string>
+  <string name="morphe_theme_light_summary">Dietro i feed, i post e i commenti</string>
+  <string name="morphe_theme_light_color_title">Sfondo chiaro personalizzato</string>
+  <string name="morphe_theme_light_color_summary">Colore di sfondo del tema chiaro</string>
+  <string name="morphe_theme_light_secondary_title">Tema chiaro: riquadri e pulsanti</string>
+  <string name="morphe_theme_light_secondary_summary">Campo di ricerca, pulsanti, schede e altri riquadri in rilievo</string>
+  <string name="morphe_theme_light_secondary_color_title">Sfondo chiaro secondario personalizzato</string>
+  <string name="morphe_theme_light_secondary_color_summary">Campo di ricerca, pulsanti e riquadri in rilievo del tema chiaro</string>
+  <string name="morphe_theme_logo_title">Colora il logo di Reddit</string>
+  <string name="morphe_theme_logo_summary">Il logo di Reddit utilizza il colore d\'accento invece dell\'arancione. Con un colore d\'accento personalizzato, utilizza il colore primario dello sfondo</string>
+  <!-- layout.trending.hideTrendingShelvesPatch -->
+  <string name="morphe_hide_trending_shelves_title">Nascondi gli scaffali di tendenza</string>
+  <string name="morphe_hide_trending_shelves_summary">Nasconde gli scaffali di tendenza dal feed e dai suggerimenti di ricerca</string>
+  <!-- layout.videopip.videoPipPatch -->
+  <string name="morphe_video_pip_title">Picture-in-picture</string>
+  <string name="morphe_video_pip_summary_on">Se esci dall\'app mentre è in riproduzione un video a schermo intero, questo verrà aperto in una piccola finestra</string>
+  <string name="morphe_video_pip_summary_off">I video a schermo intero si mettono in pausa quando esci dall\'app</string>
+  <string name="morphe_video_background_playback_title">Riproduzione in background</string>
+  <string name="morphe_video_background_playback_summary_on">Quando non viene aperta alcuna piccola finestra, un video a schermo intero in riproduzione mantiene l\'audio dopo l\'uscita dall\'app. Mettilo in pausa dalla notifica</string>
+  <string name="morphe_video_background_playback_summary_off">I video a schermo intero si interrompono quando esci dall\'app</string>
+  <string name="morphe_video_pip_skip_nsfw_title">Salta video NSFW</string>
+  <string name="morphe_video_pip_skip_nsfw_summary_on">I video NSFW si mettono in pausa come di consueto: nessuna piccola finestra e nessuna riproduzione in background</string>
+  <string name="morphe_video_pip_skip_nsfw_summary_off">Anche i video NSFW utilizzano la modalità picture-in-picture e la riproduzione in background</string>
+  <string name="morphe_video_background_channel">Video di sfondo</string>
+  <string name="morphe_video_background_title">Riproduzione in background</string>
+  <string name="morphe_video_background_text">Tocca per tornare al video</string>
+  <string name="morphe_video_background_pause">Pausa</string>
+  <!-- layout.videosforyou.hideVideosForYouShelfPatch -->
+  <string name="morphe_hide_videos_for_you_shelf_title">Nascondi sezione \"Video per te\"</string>
+  <!-- misc.appicon.appIconPatch -->
+  <string name="morphe_app_icon_choose_title">Scegli l\'icona dell\'app</string>
+  <string name="morphe_app_icon_default">Predefinita</string>
+  <string name="morphe_app_icon_unknown">Sconosciuto</string>
+  <!-- misc.autorefresh.disableHomeFeedAutoRefreshPatch -->
+  <string name="morphe_disable_home_feed_auto_refresh_title">Disabilita l\'aggiornamento automatico del feed home</string>
+  <string name="morphe_disable_home_feed_auto_refresh_summary">Ritornando all\'app dopo un po\' di tempo, il feed home non verrà più ricaricato e spostato all\'inizio. L\'aggiornamento tramite trascinamento continua a funzionare</string>
+  <!-- misc.collapsedcomments.rememberCollapsedCommentsPatch -->
+  <string name="morphe_remember_collapsed_comments_title">Ricorda i commenti compressi</string>
+  <string name="morphe_remember_collapsed_comments_summary">I commenti che comprimi restano compressi quando riapri il post</string>
+  <!-- misc.downloadall.downloadAllFromGalleryPatch -->
+  <string name="morphe_download_all_dialog_message">Salvare solo l\'elemento che stai visualizzando o tutti gli elementi della galleria?</string>
+  <string name="morphe_download_all_all">Tutti i %s</string>
+  <string name="morphe_download_all_done">%s elementi salvati</string>
+  <string name="morphe_download_all_failed">Impossibile scaricare la galleria</string>
+  <string name="morphe_download_all_from_gallery_title">Scarica tutto dalla galleria</string>
+  <string name="morphe_download_all_from_gallery_summary">Quando tocchi Scarica su un post della galleria nel foglio di condivisione, scegli tra l\'elemento che stai visualizzando e tutti gli elementi della galleria</string>
+  <string name="morphe_download_all_partial">Salvati %1$s di %2$s elementi</string>
+  <string name="morphe_download_all_started">Download di %s elementi in corso</string>
+  <string name="morphe_download_all_this_one">Solo questo</string>
+  <!-- misc.downloadlocation.downloadLocationPatch -->
+  <string name="morphe_download_location_title">Posizione di download</string>
+  <string name="morphe_download_location_account_anonymous">Anonimo (disconnesso o in modalità incognito)</string>
+  <string name="morphe_download_location_account_current">%s (attuale)</string>
+  <string name="morphe_download_location_account_logged_out">%s (non connesso)</string>
+  <string name="morphe_download_location_all_title">Tutti gli account</string>
+  <string name="morphe_download_location_browse">Sfoglia…</string>
+  <string name="morphe_download_location_default_summary">Predefinito di Reddit: immagini in Pictures/Reddit, video in Download</string>
+  <string name="morphe_download_location_delete_confirm">Eliminare la posizione di download di %s?</string>
+  <string name="morphe_download_location_example_images">Immagini: %s</string>
+  <string name="morphe_download_location_example_videos">Video: %s</string>
+  <string name="morphe_download_location_folder_title">Salva in</string>
+  <string name="morphe_download_location_folder_default">Cartelle predefinite di Reddit</string>
+  <string name="morphe_download_location_folder_default_short">Predefinita</string>
+  <string name="morphe_download_location_folder_unavailable">La cartella di download non è più disponibile. Salvato invece nella cartella predefinita di Reddit</string>
+  <string name="morphe_download_location_invalid_folder">Questa cartella non può essere utilizzata per i download</string>
+  <string name="morphe_download_location_no_picker">Nessun selettore di cartelle disponibile su questo dispositivo</string>
+  <string name="morphe_download_location_own_title">Usa posizione personale</string>
+  <string name="morphe_download_location_pattern_title">Nome file</string>
+  <string name="morphe_download_location_pattern_hint">Nome file di Reddit</string>
+  <string name="morphe_download_location_pattern_default">Nomi file di Reddit</string>
+  <string name="morphe_download_location_pattern_help">Tocca un token per inserirlo. Un / crea una sottocartella. I valori sconosciuti diventano \"unknown\"</string>
+  <string name="morphe_download_location_reset_confirm">Reimpostare la posizione di download di tutti gli account al predefinito di Reddit?</string>
+  <string name="morphe_download_location_save_failed">Impossibile salvare nella posizione di download. Salvato invece nella cartella predefinita di Reddit</string>
+  <string name="morphe_download_location_subfolder_hint">Sottocartella</string>
+  <string name="morphe_download_location_subfolder_tree_hint">Aggiungi sottocartelle usando / nel nome del file</string>
+  <string name="morphe_download_location_summary_folder">Cartella: %s</string>
+  <string name="morphe_download_location_summary_pattern">Nome file: %s</string>
+  <string name="morphe_download_location_uses_all_summary">Utilizza \"Tutti gli account\"</string>
+  <string name="morphe_download_location_video_failed">Impossibile salvare il video scaricato</string>
+  <!-- misc.openlink.openLinksDirectlyPatch -->
   <string name="morphe_open_links_directly_title">Apri i link direttamente</string>
   <string name="morphe_open_links_directly_summary">Aggira gli URL di reindirizzamento aprendo i link esterni</string>
+  <!-- misc.openlink.openLinksExternallyPatch -->
+  <string name="morphe_open_links_externally_title">Apri i link esternamente</string>
+  <string name="morphe_open_links_externally_summary">Apre i link nel browser esterno anzichè in quello in-app</string>
+  <!-- misc.privacy.sanitizeSharingLinksPatch -->
+  <string name="morphe_share_link_custom_domain_title">Dominio personalizzato del link di condivisione</string>
+  <string name="morphe_share_link_custom_domain_summary">Un dominio come example.com</string>
+  <string name="morphe_share_link_domain_title">Dominio link di condivisione</string>
+  <string name="morphe_share_link_domain_summary">Dominio utilizzato per i link condivisi. I domini compatibili con l\'incorporamento mostrano un\'anteprima nelle app di chat come Discord, e i link di condivisione brevi vengono sostituiti dal link completo</string>
+  <string name="morphe_share_link_domain_entry_custom">Personalizzato</string>
+  <!-- misc.privatebrowsing.privateBrowsingModePatch -->
   <string name="morphe_private_browsing_mode_title">Modalità di navigazione privata</string>
   <string name="morphe_private_browsing_mode_summary">Se il selettore dell\'account offra la Navigazione Anonima o in Incognito</string>
   <string name="morphe_private_browsing_mode_entry_default">Predefinita</string>
   <string name="morphe_private_browsing_mode_entry_anonymous_browsing">Navigazione Anonima</string>
   <string name="morphe_private_browsing_mode_entry_incognito">Incognito</string>
-  <string name="morphe_full_width_feed_media_title">Contenuti multimediali del feed a tutta larghezza</string>
-  <string name="morphe_full_width_feed_media_summary">Mostra immagini e video da un bordo all\'altro nel feed e nei dettagli dei post, senza spaziatura laterale e angoli arrotondati</string>
-  <string name="morphe_media_viewer_fade_title">Intensità della dissolvenza del visualizzatore multimediale</string>
-  <string name="morphe_media_viewer_fade_summary">Intensità della dissolvenza scura dietro la didascalia quando si visualizzano immagini e video, da 0 (nessuna dissolvenza) a 1 (impostazione predefinita di Reddit)</string>
-  <string name="morphe_keep_feed_position_title">Mantieni la posizione del feed</string>
-  <string name="morphe_keep_feed_position_summary">Mantiene il feed nella stessa posizione dopo aver chiuso un post, un\'immagine o un video, invece di spostare il post aperto in cima</string>
-  <string name="morphe_disable_home_feed_auto_refresh_title">Disabilita l\'aggiornamento automatico del feed home</string>
-  <string name="morphe_disable_home_feed_auto_refresh_summary">Ritornando all\'app dopo un po\' di tempo, il feed home non verrà più ricaricato e spostato all\'inizio. L\'aggiornamento tramite trascinamento continua a funzionare</string>
-  <string name="morphe_post_side_panel_title">Pannello laterale del post</string>
-  <string name="morphe_post_side_panel_summary">Sui tablet con schermo ampio, i post si aprono in un pannello accanto al feed</string>
-  <string name="morphe_post_side_panel_width_title">Larghezza pannello</string>
-  <string name="morphe_post_side_panel_width_entry_one_third">Un terzo del feed</string>
-  <string name="morphe_post_side_panel_width_entry_two_thirds">Due terzi del feed</string>
-  <string name="morphe_post_side_panel_remember_width_title">Ricorda larghezza trascinata</string>
-  <string name="morphe_post_side_panel_remember_width_summary_on">I post si aprono con la larghezza dell\'ultima volta che hai trascinato il bordo del pannello, finché non scegli una larghezza del pannello</string>
-  <string name="morphe_post_side_panel_remember_width_summary_off">I post si aprono con la larghezza del pannello indicata sopra. Trascinare il bordo del pannello ridimensiona solo il post aperto</string>
-  <string name="morphe_post_side_panel_resize_handle">Ridimensiona pannello</string>
-  <string name="morphe_post_side_panel_dim_title">Oscuramento feed</string>
-  <string name="morphe_post_side_panel_dim_summary">Quanto diventa scuro il feed dietro il pannello</string>
-  <string name="morphe_post_side_panel_dim_entry_off">Spento</string>
-  <string name="morphe_post_side_panel_dim_entry_light">Chiaro</string>
-  <string name="morphe_post_side_panel_dim_entry_medium">Medio</string>
-  <string name="morphe_post_side_panel_dim_entry_strong">Forte</string>
-  <string name="morphe_feed_media_max_height_title">Altezza massima dei contenuti multimediali del feed</string>
-  <string name="morphe_feed_media_max_height_summary">Altezza massima di immagini, video e gallerie nel feed, come multiplo della loro larghezza. I contenuti più alti vengono ritagliati. 1,33 è l\'impostazione predefinita di Reddit</string>
+  <!-- misc.redgifs.redgifsAudioPatch -->
   <string name="morphe_redgifs_audio_title">Riproduci Redgifs con audio</string>
   <string name="morphe_redgifs_audio_summary">Riproduce il video originale di Redgifs invece della copia di Reddit, che spesso non ha audio</string>
   <string name="morphe_redgifs_hd_title">Qualità HD Redgifs</string>
   <string name="morphe_redgifs_hd_summary">Riproduce il video HD di Redgifs. I video HD sono più grandi e possono interrompersi per il caricamento</string>
-  <string name="morphe_download_all_from_gallery_title">Scarica tutto dalla galleria</string>
-  <string name="morphe_download_all_from_gallery_summary">Quando tocchi Scarica su un post della galleria nel foglio di condivisione, scegli tra l\'elemento che stai visualizzando e tutti gli elementi della galleria</string>
-  <string name="morphe_download_all_dialog_title">Scarica</string>
-  <string name="morphe_download_all_dialog_message">Salvare solo l\'elemento che stai visualizzando o tutti gli elementi della galleria?</string>
-  <string name="morphe_download_all_this_one">Solo questo</string>
-  <string name="morphe_download_all_all">Tutti i %s</string>
-  <string name="morphe_download_all_started">Download di %s elementi in corso</string>
-  <string name="morphe_download_all_done">%s elementi salvati</string>
-  <string name="morphe_download_all_partial">Salvati %1$s di %2$s elementi</string>
-  <string name="morphe_download_all_failed">Impossibile scaricare la galleria</string>
-  <string name="morphe_download_location_title">Posizione di download</string>
-  <string name="morphe_download_location_all_title">Tutti gli account</string>
-  <string name="morphe_download_location_default_summary">Predefinito di Reddit: immagini in Pictures/Reddit, video in Download</string>
-  <string name="morphe_download_location_summary_folder">Cartella: %s</string>
-  <string name="morphe_download_location_summary_pattern">Nome file: %s</string>
-  <string name="morphe_download_location_pattern_default">Nomi file di Reddit</string>
-  <string name="morphe_download_location_uses_all_summary">Utilizza \"Tutti gli account\"</string>
-  <string name="morphe_download_location_own_title">Usa posizione personale</string>
-  <string name="morphe_download_location_folder_title">Salva in</string>
-  <string name="morphe_download_location_folder_default">Cartelle predefinite di Reddit</string>
-  <string name="morphe_download_location_folder_default_short">Predefinita</string>
-  <string name="morphe_download_location_subfolder_hint">Sottocartella</string>
-  <string name="morphe_download_location_subfolder_tree_hint">Aggiungi sottocartelle usando / nel nome del file</string>
-  <string name="morphe_download_location_browse">Sfoglia…</string>
-  <string name="morphe_download_location_no_picker">Nessun selettore di cartelle disponibile su questo dispositivo</string>
-  <string name="morphe_download_location_pattern_title">Nome file</string>
-  <string name="morphe_download_location_pattern_hint">Nome file di Reddit</string>
-  <string name="morphe_download_location_pattern_help">Tocca un token per inserirlo. Un / crea una sottocartella. I valori sconosciuti diventano \"unknown\"</string>
-  <string name="morphe_download_location_example_images">Immagini: %s</string>
-  <string name="morphe_download_location_example_videos">Video: %s</string>
-  <string name="morphe_download_location_save">Salva</string>
-  <string name="morphe_download_location_reset">Reimposta</string>
-  <string name="morphe_download_location_delete">Elimina</string>
-  <string name="morphe_download_location_reset_confirm">Reimpostare la posizione di download di tutti gli account al predefinito di Reddit?</string>
-  <string name="morphe_download_location_delete_confirm">Eliminare la posizione di download di %s?</string>
-  <string name="morphe_download_location_save_failed">Impossibile salvare nella posizione di download. Salvato invece nella cartella predefinita di Reddit</string>
-  <string name="morphe_download_location_folder_unavailable">La cartella di download non è più disponibile. Salvato invece nella cartella predefinita di Reddit</string>
-  <string name="morphe_download_location_video_failed">Impossibile salvare il video scaricato</string>
-  <string name="morphe_download_location_invalid_folder">Questa cartella non può essere utilizzata per i download</string>
-  <string name="morphe_download_location_account_current">%s (attuale)</string>
-  <string name="morphe_download_location_account_logged_out">%s (non connesso)</string>
-  <string name="morphe_download_location_account_anonymous">Anonimo (disconnesso o in modalità incognito)</string>
-  <string name="morphe_hide_media_viewer_overlay_title">Nascondi la sovrapposizione del visualizzatore multimediale</string>
-  <string name="morphe_hide_media_viewer_overlay_summary">Nasconde il titolo, i pulsanti e i controlli video all\'apertura di un\'immagine o di un video. Tocca il contenuto multimediale per mostrarli</string>
-  <string name="morphe_hide_join_conversation_button_title">Nascondi il pulsante \"Vedi la conversazione\"</string>
-  <string name="morphe_hide_join_conversation_button_summary">Nasconde il pulsante \"Vedi la conversazione\" in fondo al visualizzatore di contenuti multimediali</string>
-  <string name="morphe_media_viewer_black_background_title">Sfondo nero del visualizzatore di contenuti multimediali</string>
-  <string name="morphe_media_viewer_black_background_summary">Utilizza uno sfondo nero dietro le immagini e i video nel visualizzatore di contenuti multimediali, invece del colore di sfondo del tema</string>
-  <string name="morphe_swipe_up_for_comments_title">Scorri verso l\'alto per i commenti</string>
-  <string name="morphe_swipe_up_for_comments_summary">Scorrendo verso l\'alto nel visualizzatore di contenuti multimediali si aprono i commenti invece del post successivo. Scorri lateralmente per il post successivo</string>
-  <string name="morphe_keep_media_viewer_in_subreddit_title">Mantieni il visualizzatore di contenuti nel subreddit</string>
-  <string name="morphe_keep_media_viewer_in_subreddit_summary_on">Scorrere nel visualizzatore di contenuti a schermo intero mostra solo i post del subreddit del post aperto. Nei subreddit piccoli l\'elenco termina prima</string>
-  <string name="morphe_keep_media_viewer_in_subreddit_summary_off">Scorrere nel visualizzatore di contenuti a schermo intero può mostrare post di altri subreddit</string>
-  <string name="morphe_video_playback_speed_controls_title">Velocità di riproduzione video</string>
-  <string name="morphe_video_playback_speed_controls_summary">Aggiunge i controlli della velocità di riproduzione di Reddit (da 0,5× a 2×) al lettore video a schermo intero</string>
-  <string name="morphe_video_playback_speed_controls_entry_default">Predefinita</string>
-  <string name="morphe_video_playback_speed_controls_entry_menu">Menu</string>
-  <string name="morphe_video_playback_speed_controls_entry_menu_and_hold">Menu e tieni premuto per accelerare</string>
-  <string name="morphe_open_links_externally_title">Apri i link esternamente</string>
-  <string name="morphe_open_links_externally_summary">Apre i link nel browser esterno anzichè in quello in-app</string>
-  <string name="morphe_full_screen_reply_title">Risposta a schermo intero</string>
-  <string name="morphe_full_screen_reply_summary">Le risposte si aprono nel vecchio editor a schermo intero, che mostra il commento a cui stai rispondendo per consentirti di selezionarne e citarne il testo. Il ritaglio delle immagini non è disponibile in questa modalità</string>
-  <string name="morphe_automoderator_comments_title">Commenti di AutoModerator</string>
-  <string name="morphe_automoderator_comments_entry_show">Mostra</string>
-  <string name="morphe_automoderator_comments_entry_collapse">Riduci</string>
-  <string name="morphe_automoderator_comments_entry_hide">Nascondi</string>
-  <string name="morphe_hide_comment_user_flairs_title">Nascondi i flair utente nei commenti</string>
-  <string name="morphe_hide_comment_user_flairs_summary">Nasconde il flair accanto ai nomi degli autori dei commenti</string>
-  <string name="morphe_hide_comment_community_badges_title">Nascondi i badge della community nei commenti</string>
-  <string name="morphe_hide_comment_community_badges_summary">Nasconde il badge dei traguardi della community accanto ai nomi degli autori dei commenti</string>
-  <string name="morphe_collapse_all_comments_title">Pulsante comprimi tutti i commenti</string>
-  <string name="morphe_collapse_all_comments_summary">Mostra un pulsante accanto al conteggio dei commenti di un post che comprime o espande tutti i commenti</string>
-  <string name="morphe_collapse_all_comments_scope_title">Cosa comprime il pulsante</string>
-  <string name="morphe_collapse_all_comments_scope_entry_top_comments">Commenti principali (nasconde tutte le risposte)</string>
-  <string name="morphe_collapse_all_comments_scope_entry_replies">Risposte (i commenti principali rimangono aperti)</string>
-  <string name="morphe_collapse_all_comments_scope_entry_nested_replies">Risposte alle risposte (le risposte dirette rimangono aperte)</string>
-  <string name="morphe_collapse_all_comments_button">Comprimi o espandi tutti i commenti</string>
-  <string name="morphe_colorize_comment_indent_lines_title">Colora le linee di rientro dei commenti</string>
-  <string name="morphe_colorize_comment_indent_lines_summary">Assegna a ogni livello di risposta un proprio colore di linea, così i thread lunghi sono più facili da seguire</string>
-  <string name="morphe_colorize_comment_indent_lines_palette_title">Colori delle linee</string>
-  <string name="morphe_colorize_comment_indent_lines_palette_entry_rainbow">Arcobaleno (brillante)</string>
-  <string name="morphe_colorize_comment_indent_lines_palette_entry_pastel">Pastello (soft)</string>
-  <string name="morphe_colorize_comment_indent_lines_palette_entry_muted">Tenue (si fonde con la pagina)</string>
-  <string name="morphe_remember_collapsed_comments_title">Ricorda i commenti compressi</string>
-  <string name="morphe_remember_collapsed_comments_summary">I commenti che comprimi restano compressi quando riapri il post</string>
-  <string name="morphe_app_icon_title">Icona dell\'app</string>
-  <string name="morphe_app_icon_choose_title">Scegli l\'icona dell\'app</string>
-  <string name="morphe_app_icon_default">Predefinita</string>
-  <string name="morphe_app_icon_unknown">Sconosciuto</string>
+  <!-- misc.settings.settingsPatch -->
+  <string name="morphe_screen_sidebar_title">Barra laterale</string>
+  <string name="morphe_screen_filters_title">Filtri</string>
+  <string name="morphe_about_summary">Versione patch e link ufficiali</string>
+  <string name="morphe_ads_screen_summary">Annunci nel feed e nei commenti</string>
+  <string name="morphe_app_downgrade_dialog_message">"Questa installazione di Reddit è stata degradata da &lt;b&gt;%1$s&lt;/b&gt; a &lt;b&gt;%2$s&lt;/b&gt;
+&lt;br/&gt;&lt;br/&gt;
+I dati dell'app di una versione più recente non funzionano con versioni più vecchie e l'app potrebbe non funzionare correttamente.
+&lt;br/&gt;&lt;br/&gt;
+Per utilizzare una versione precedente, devi &lt;b&gt;disinstallare&lt;/b&gt; Reddit e poi installare la versione precedente."</string>
+  <string name="morphe_app_downgrade_dialog_open_app_info">Apri info app</string>
+  <string name="morphe_app_downgrade_dialog_title">Downgrade non supportato</string>
+  <string name="morphe_comments_screen_title">Commenti</string>
+  <string name="morphe_comments_screen_summary">Bot, flair, ripiegamento e linee di rientro</string>
+  <string name="morphe_feed_screen_title">Feed</string>
+  <string name="morphe_feed_screen_summary">Schede Home, aggiornamento, visualizzazione, scaffali, filtri e ricerca</string>
+  <string name="morphe_feed_section_display_title">Visualizzazione</string>
+  <string name="morphe_feed_section_refresh_title">Aggiornamento e scorrimento</string>
+  <string name="morphe_feed_section_search_title">Cerca</string>
+  <string name="morphe_feed_section_shelves_title">Scaffali ed evidenziati</string>
+  <string name="morphe_feed_section_tabs_title">Schede Home</string>
+  <string name="morphe_general_screen_summary">Tema, caratteri, icona dell\'app, schermata e popup</string>
+  <string name="morphe_general_title">Generale</string>
+  <string name="morphe_general_section_screen_title">Schermata</string>
+  <string name="morphe_general_section_popups_banners_title">Popup e banner</string>
+  <string name="morphe_general_section_theme_fonts_title">Tema e caratteri</string>
+  <string name="morphe_google_signin_not_available_toast">Accesso Google non disponibile. Usa l\'email per accedere.</string>
+  <string name="morphe_layout_media_viewer_title">Visualizzatore media</string>
+  <string name="morphe_media_screen_title">Media</string>
+  <string name="morphe_media_screen_summary">Visualizzatore media, video e download</string>
+  <string name="morphe_media_section_downloads_title">Download</string>
+  <string name="morphe_media_section_video_title">Video</string>
+  <string name="morphe_misc_screen_summary">Importa/esporta, lingua, link, condivisione, privacy e debug</string>
+  <string name="morphe_misc_section_links_title">Link</string>
+  <string name="morphe_misc_section_privacy_title">Privacy</string>
+  <string name="morphe_misc_section_sharing_title">Condivisione</string>
+  <string name="morphe_navigation_screen_title">Navigazione</string>
+  <string name="morphe_navigation_screen_summary">Barra di navigazione, barra superiore e barra laterale</string>
+  <string name="morphe_navigation_bar_category_behavior">Comportamento</string>
+  <string name="morphe_navigation_bar_style_screen_title">Stile barra</string>
+  <string name="morphe_posts_screen_title">Post</string>
+  <string name="morphe_posts_screen_summary">Pulsanti, gesti e lettura</string>
+  <string name="morphe_posts_section_buttons_title">Pulsanti</string>
+  <string name="morphe_posts_section_gestures_title">Gesti</string>
+  <string name="morphe_posts_section_post_page_title">Pagina post</string>
+  <string name="morphe_posts_section_reading_title">Lettura</string>
+  <string name="reddit_privacy_policy">Informativa sulla privacy di Reddit</string>
+  <!-- misc.sharecontent.sharePostContentPatch -->
+  <string name="morphe_share_post_content_title">Condividi contenuto post</string>
+  <string name="morphe_share_post_content_summary">Le scorciatoie dell\'app e la voce \"Condividi tramite...\" nel menu di condivisione inviano l\'immagine, il video o il testo di un post invece del suo link. Copia link continua a copiare il link</string>
+  <string name="morphe_share_post_content_failed">Impossibile condividere il contenuto multimediale. Condivisione del link invece</string>
+  <string name="morphe_share_post_content_preparing">Preparazione alla condivisione...</string>
+  <!-- Shared Reddit strings -->
+  <string name="morphe_filters_saved">Aggiorna il feed per applicare le modifiche</string>
 </resources>

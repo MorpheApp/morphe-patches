@@ -16,13 +16,6 @@ import app.morphe.patcher.opcode
 import app.morphe.patcher.string
 import com.android.tools.smali.dexlib2.Opcode
 
-internal object MdxMediaRouteButtonPerformClickFingerprint : Fingerprint(
-    definingClass = "Lcom/google/android/libraries/youtube/mdx/mediaroute/MdxMediaRouteButton;",
-    name = "performClick",
-    returnType = "Z",
-    parameters = listOf()
-)
-
 private object MediaRouteButtonControllerFingerprint : Fingerprint(
     name = "<clinit>",
     filters = listOf(

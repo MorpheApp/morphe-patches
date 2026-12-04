@@ -13,10 +13,10 @@ package app.morphe.patches.youtube.misc.backgroundplayback
 import app.morphe.patcher.Fingerprint
 import app.morphe.patcher.extensions.InstructionExtensions.addInstruction
 import app.morphe.patcher.extensions.InstructionExtensions.addInstructions
-import app.morphe.patcher.extensions.InstructionExtensions.addInstructionsWithLabels
 import app.morphe.patcher.extensions.InstructionExtensions.getInstruction
 import app.morphe.patcher.extensions.InstructionExtensions.replaceInstruction
 import app.morphe.patcher.patch.patch
+import app.morphe.patcher.util.addInstructionsAtControlFlowLabel
 import app.morphe.patcher.util.addPatchInterface
 import app.morphe.patcher.util.matchAllMethodIndicesForEach
 import app.morphe.patcher.util.proxy.mutableTypes.MutableMethod
@@ -42,7 +42,6 @@ import app.morphe.patches.youtube.shared.BackgroundPlaybackManagerShortsFingerpr
 import app.morphe.patches.youtube.shared.Constants.COMPATIBILITY_YOUTUBE
 import app.morphe.patches.youtube.video.information.onCreateHook
 import app.morphe.patches.youtube.video.information.videoInformationPatch
-import app.morphe.util.addInstructionsAtControlFlowLabel
 import app.morphe.util.findInstructionIndicesReversedOrThrow
 import app.morphe.util.indexOfFirstInstructionOrThrow
 import app.morphe.util.insertLiteralOverride
@@ -76,7 +75,7 @@ val backgroundPlaybackPatch = patch(
             SwitchPreference("morphe_shorts_disable_background_playback")
         )
 
-        PreferenceScreen.MISC.addPreferences(
+        PreferenceScreen.PLAYER_BACKGROUND.addPreferences(
             SwitchPreference("morphe_remove_background_playback_restrictions"),
             ListPreference("morphe_auto_pause_on_screen_lock")
         )
@@ -86,7 +85,7 @@ val backgroundPlaybackPatch = patch(
         fun MutableMethod.addIsPatchEnabledHook() {
             val returnInstruction = if (returnType == "Z") "return v0" else "return-void"
 
-            addInstructionsWithLabels(
+            addInstructions(
                 0,
                 """
                     invoke-static { }, $EXTENSION_CLASS->isPatchEnabled()Z
@@ -160,11 +159,7 @@ val backgroundPlaybackPatch = patch(
                 addPatchInterface(
                     EXTENSION_BACKGROUND_PLAYBACK_SETTING_INTERFACE,
                     "patch_isBackgroundPlaybackAllowed",
-                    """
-                        invoke-virtual { p0 }, ${BackgroundPlaybackSettingFingerprint.method}
-                        move-result v0
-                        return v0
-                    """
+                    BackgroundPlaybackSettingFingerprint.method
                 )
             }
 

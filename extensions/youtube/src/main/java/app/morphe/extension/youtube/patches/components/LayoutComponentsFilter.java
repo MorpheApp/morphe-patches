@@ -10,10 +10,8 @@
 
 package app.morphe.extension.youtube.patches.components;
 
-import android.app.Activity;
 import android.graphics.drawable.Drawable;
 import android.net.Uri;
-import android.support.v7.widget.RecyclerView;
 import android.text.SpannableString;
 import android.text.SpannableStringBuilder;
 import android.text.Spanned;
@@ -31,7 +29,6 @@ import androidx.annotation.Nullable;
 
 import com.google.protobuf.InvalidProtocolBufferException;
 
-import java.lang.ref.WeakReference;
 import java.util.ArrayList;
 import java.util.Arrays;
 import java.util.List;
@@ -47,6 +44,7 @@ import app.morphe.extension.shared.patches.components.BufferAsciiStrings;
 import app.morphe.extension.shared.patches.components.ByteArrayFilterGroup;
 import app.morphe.extension.shared.patches.components.ByteArrayFilterGroupList;
 import app.morphe.extension.shared.patches.components.ContextInterface;
+import app.morphe.extension.shared.patches.components.LithoFilterPatch;
 import app.morphe.extension.shared.patches.components.Filter;
 import app.morphe.extension.shared.patches.components.FilterGroup.FilterGroupResult;
 import app.morphe.extension.shared.patches.components.StringFilterGroup;
@@ -55,7 +53,6 @@ import app.morphe.extension.youtube.innertube.FeedCardLayoutOuterClass.ElementMo
 import app.morphe.extension.youtube.innertube.FeedCardLayoutOuterClass.LockupViewModel;
 import app.morphe.extension.youtube.patches.ChangeHeaderPatch;
 import app.morphe.extension.youtube.patches.FeedViewCountPatch;
-import app.morphe.extension.youtube.patches.VersionCheckPatch;
 import app.morphe.extension.youtube.patches.utils.FeedVideoCardsPatch;
 import app.morphe.extension.youtube.patches.utils.ProtoNode;
 import app.morphe.extension.youtube.settings.Settings;
@@ -65,55 +62,101 @@ import app.morphe.extension.youtube.shared.PlayerType;
 
 @SuppressWarnings("unused")
 public final class LayoutComponentsFilter extends Filter {
-    public static final int CONTAINER_ID = ResourceUtils.getIdentifier(
-            ResourceType.ID, "time_bar_chapter_title_container");
 
-    private static final ByteArrayFilterGroup mixPlaylistUrlBuffer = new ByteArrayFilterGroup(
-            null,
-            "?list=RD",
-            "&list=RD"
-    );
-    private static final ByteArrayFilterGroup mixPlaylistsBuffersExceptions = new ByteArrayFilterGroup(
-            null,
-            "cell_description_body",
-            "channel_profile"
-    );
+    public enum ExpandableCardStyle {
+        SHOW_ALL,
+        HIDE_SUMMARY_ONLY,
+        HIDE_ALL
+    }
 
     /**
-     * Template of the cards of a newer layout, which have no url of the mix.
+     * Item of a menu, such as the items of the popup menus.
      */
-    private static final String LOCKUP_TEMPLATE = "lockup.eml";
-    /**
-     * Part of the name of the mix icon on the thumbnail of a card, such as "yt_outline_experimental_mix_black_24".
-     */
-    private static final String LOCKUP_MIX_ICON = "_mix_";
-    private static final String MIX_PLAYLIST_ID_PREFIX = "RD";
-    private static final int LOCKUP_CONTENT_TYPE_PLAYLIST = 2;
-    private static final byte[] EMPTY_BYTE_ARRAY = new byte[0];
+    public interface FlyoutMenuItem {
+        @Nullable
+        CharSequence patch_getFlyoutMenuItemTitle();
+    }
 
-    private static final List<String> channelTabFilterStrings = Utils.getFilterStrings(Settings.HIDE_CHANNEL_TAB_FILTER_STRINGS);
-    private static final List<String> flyoutMenuFilterStrings = Utils.getFilterStrings(Settings.HIDE_FEED_FLYOUT_MENU_FILTER_STRINGS);
     /**
-     * Texts of the download item of the menus. Newer app versions also have the second text.
+     * Layout of the buttons below the posts.
      */
-    private static final String[] FLYOUT_DOWNLOAD_TEXTS = {"add_video_to_offline", "menu_add_to_offline"};
+    public enum PostButtonsLayout {
+        /**
+         * The layout that the server sends.
+         */
+        SERVER,
+        /**
+         * The grouped layout of the post template, with the comment and share buttons next to the like and dislike
+         * buttons, so every account gets the same buttons and the hidden buttons can be found.
+         * The posts of the wide layout (post_base_wrapper_slim) have no grouped layout and keep their layout.
+         */
+        ENFORCED
+    }
 
-    @Nullable
-    private static List<?> channelTabs;
-    @Nullable
-    private static List<?> originalChannelTabs;
+    /**
+     * Key of the auto-generated chapters in the markers map of the player response.
+     * Chapters written by the creator use the key "DESCRIPTION_CHAPTERS".
+     */
+    private static final String AUTO_CHAPTERS_KEY = "AUTO_CHAPTERS";
+
+    /**
+     * Start of the Base64 entity key of the auto-generated chapters, which encodes
+     * {@link #AUTO_CHAPTERS_KEY}. The full key is "Eg1BVVRPX0NIQVBURVJTIJICKAE%3D".
+     */
+    private static final String AUTO_CHAPTERS_ENTITY_KEY_PREFIX = "Eg1BVVRPX0NIQVBURVJT";
+
+    /**
+     * Field path of the badge of the metadata of a video: badge model, view model holder, badge view model.
+     */
+    private static final int[] BADGE_VIEW_MODEL_PATH = {194476615, 7, 1147};
+    private static final int BADGE_ICON_FIELD = 7;
+
+    /**
+     * Field numbers of the view models of the buttons, in the proto of the elements.
+     */
+    private static final int BUTTON_VIEW_MODEL_FIELD = 461054335;
+    private static final int SUBSCRIBE_BUTTON_VIEW_MODEL_FIELD = 518912898;
+
+    /**
+     * Field numbers of the chips in the channel filter bar element, and of the id of a chip.
+     */
+    private static final int[] CHANNEL_CHIP_PATH = {37117, 1, 2222};
+    private static final int CHANNEL_CHIP_ID_FIELD = 1;
 
     /**
      * Browse id of the community page of a channel, which shows only community posts.
      */
     private static final String COMMUNITY_PAGE_BROWSE_ID = "FEcommunity_page";
 
-    private static final String POST_DETAIL_BROWSE_ID = "FEpost_detail";
+    public static final int CONTAINER_ID = ResourceUtils.getIdentifier(
+            ResourceType.ID, "time_bar_chapter_title_container");
 
     /**
-     * Path of the metadata of a video of a channel page, such as "1M · 2d ago".
+     * Field of the metadata of the cards (lockup.e), whose rows have the parts shown below the title,
+     * such as the channel in the first row, and the view count and the upload time in the second row.
      */
-    private static final String VIDEO_METADATA_CONTENT_PATH = "|metadata_content.e";
+    private static final int CONTENT_METADATA_FIELD = 514549827;
+    private static final int METADATA_ROW_FIELD = 1;
+    private static final int METADATA_PART_FIELD = 1;
+    private static final int METADATA_PART_TEXT_FIELD = 2;
+    private static final int METADATA_PART_TEXT_CONTENT_FIELD = 1;
+    /**
+     * Icon shown before the text of a part, such as the play icon of the view count.
+     */
+    private static final int METADATA_PART_ICON_FIELD = 6;
+    private static final int METADATA_PART_ICON_NAME_FIELD = 1;
+    /**
+     * Icon of the view count of the cards, such as 'yt_outline_experimental_play_black_24'.
+     * The parts after it in its row are the upload time.
+     */
+    private static final String VIEW_COUNT_ICON = "_play_";
+
+    private static final byte[] EMPTY_BYTE_ARRAY = new byte[0];
+
+    private static final FrameLayout.LayoutParams EMPTY_LAYOUT_PARAMS = new FrameLayout.LayoutParams(0, 0);
+    private static final boolean HIDE_SHOW_MORE_BUTTON_ENABLED = Settings.HIDE_SHOW_MORE_BUTTON.get();
+
+    private static final boolean HIDE_YOUTUBE_DOODLES_ENABLED = Settings.HIDE_YOUTUBE_DOODLES.get();
 
     /**
      * Spaces between the view count and the upload time of a feed subtitle with an icon.
@@ -121,10 +164,90 @@ public final class LayoutComponentsFilter extends Filter {
      */
     private static final String ICON_SUBTITLE_SEPARATOR = "  ";
 
+    private static final int LOCKUP_CONTENT_TYPE_PLAYLIST = 2;
+
+    /**
+     * Part of the name of the mix icon on the thumbnail of a card, such as "yt_outline_experimental_mix_black_24".
+     */
+    private static final String LOCKUP_MIX_ICON = "_mix_";
+
+    /**
+     * Template of the cards of a newer layout, which have no url of the mix.
+     */
+    private static final String LOCKUP_TEMPLATE = "lockup.e";
+
+    /**
+     * Icon of the 'Members only' badge of the videos of channel memberships.
+     */
+    private static final String MEMBERS_ONLY_BADGE_ICON = "yt_fill_experimental_star_circle";
+
+    /**
+     * Icon of the 'Members only' badge in older app versions, such as 20.26.
+     */
+    private static final String MEMBERS_ONLY_BADGE_LEGACY_ICON = "yt_fill_memberships_black";
+
+    /**
+     * ID of the 'Members only' chip of the channel filter bar.
+     */
+    private static final String MEMBERS_ONLY_CHIP_ID = "EhAKDgoD6gEACgcaBQoDggEA";
+
+    private static final String MIX_PLAYLIST_ID_PREFIX = "RD";
+
+    private static final String FIRST_CONTAINER_PATH = "|CellType|ContainerType|";
+
+    /**
+     * Data of the buttons below a post, in the model of the post: the like and dislike buttons,
+     * the share button, the comment button, and the field that turns on the grouped layout.
+     * The model is an extension field, which differs between the types of post, such as the images, text,
+     * polls and videos.
+     */
+    private static final int[] POST_BUTTONS_PATH = {1, 1, 5};
+    /**
+     * Lowest field number of the extension fields, such as the models of the posts.
+     */
+    private static final int POST_MODEL_MIN_FIELD = 1 << 20;
+    private static final int POST_LIKE_DISLIKE_BUTTONS_FIELD = 1;
+    private static final int POST_SHARE_BUTTON_FIELD = 2;
+    private static final int POST_COMMENT_BUTTON_FIELD = 3;
+    private static final int POST_GROUPED_LAYOUT_FIELD = 7;
+    /**
+     * The grouped layout field set to 1 (field 7, varint).
+     */
+    private static final byte[] POST_GROUPED_LAYOUT_BYTES = {0x38, 0x01};
+
+    /**
+     * Command of the comment button, which opens the comments panel of the post,
+     * at the same path below the data of the buttons in every layout of the posts.
+     */
+    private static final String POST_COMMENTS_COMMAND_PREFIX = "post-comments-";
+    private static final int[] POST_COMMENTS_COMMAND_PATH = {3, 1, 169495254, 138681778, 10, 3};
+
+    private static final String POST_DETAIL_BROWSE_ID = "FEpost_detail";
+
     /**
      * Delimiters between the sections of a feed subtitle.
      */
     private static final String[] SUBTITLE_DELIMITERS = {" · ", " • "};
+
+    /**
+     * Path of the metadata of a video of a channel page, such as "1M · 2d ago".
+     */
+    private static final String VIDEO_METADATA_CONTENT_PATH = "|metadata_content.e";
+
+    /**
+     * Data of the buttons below a post of the wide layout (post_base_wrapper_slim), such as on tablets:
+     * the like and dislike buttons, and the fields that show the comment and the share buttons.
+     */
+    private static final int[] WIDE_POST_BUTTONS_PATH = {263835042, 4, 1, 3};
+    private static final int WIDE_POST_LIKE_BUTTON_FIELD = 7;
+    private static final int WIDE_POST_DISLIKE_BUTTON_FIELD = 8;
+    private static final int WIDE_POST_SHOW_COMMENT_BUTTON_FIELD = 9;
+    private static final int WIDE_POST_SHOW_SHARE_BUTTON_FIELD = 10;
+
+    private static final List<String> accountMenuFilterStrings = Utils.getFilterStrings(Settings.HIDE_ACCOUNT_MENU_FILTER_STRINGS);
+    private static final int[] accountTopItemDepths = new int[]{3, 2}; // Start from the highest depth to avoid hiding the wrong parent first
+    private static final int[] accountBottomItemModernDepths = new int[]{4, 3}; // Start from the highest depth to avoid hiding the wrong parent first
+    private static final int[] accountBottomItemLegacyDepths = new int[]{3, 2}; // Start from the highest depth to avoid hiding the wrong parent first
 
     /**
      * Browse id of the page that is shown, or empty for the search feed.
@@ -133,55 +256,148 @@ public final class LayoutComponentsFilter extends Filter {
     static volatile String browseId = "";
 
     /**
-     * Injection point.
+     * The ShowMoreButton should not always be hidden.
+     * According to the preference summary, only the ShowMoreButton in search results is hidden.
+     * Since the ShowMoreButton should be visible on other pages, such as channels,
+     * the original values of the Views are saved in fields.
      */
-    public static void setBrowseId(@Nullable String id) {
-        browseId = id == null ? "" : id;
+    private static FrameLayout.LayoutParams cachedLayoutParams;
+    private static int cachedButtonContainerMinimumHeight = -1;
+    private static int cachedPlaceHolderMinimumHeight = -1;
+    private static int cachedRootViewMinimumHeight = -1;
+
+    private static final ByteArrayFilterGroup channelChipBarBuffer = new ByteArrayFilterGroup(
+            null,
+            "channels_chip_bar.e"
+    );
+
+    private static final List<String> channelTabFilterStrings = Utils.getFilterStrings(Settings.HIDE_CHANNEL_TAB_FILTER_STRINGS);
+
+    @Nullable
+    private static List<?> channelTabs;
+
+    private static final List<String> flyoutMenuFilterStrings = Utils.getFilterStrings(Settings.HIDE_FEED_FLYOUT_MENU_FILTER_STRINGS);
+
+    /**
+     * If the spacers between the channel page header buttons are hidden with the subscribe button.
+     */
+    private static volatile boolean hideChannelProfileHeaderSpacers;
+
+    private static final ByteArrayFilterGroup membersOnlyChipIdBuffer = new ByteArrayFilterGroup(
+            null,
+            MEMBERS_ONLY_CHIP_ID
+    );
+
+    private static final ByteArrayFilterGroup mixPlaylistsBuffersExceptions = new ByteArrayFilterGroup(
+            null,
+            "cell_description_body",
+            "channel_profile"
+    );
+
+    private static final ByteArrayFilterGroup mixPlaylistUrlBuffer = new ByteArrayFilterGroup(
+            null,
+            "?list=RD",
+            "&list=RD"
+    );
+
+    @Nullable
+    private static List<?> originalChannelTabs;
+
+    private static final ByteArrayFilterGroup pageHeaderBuffer = new ByteArrayFilterGroup(
+            null,
+            "page_header.e"
+    );
+
+    /**
+     * Ids of the page header buttons: the accessibility ids (such as 'id.sponsor_button'),
+     * or the browse id of the Premium page.
+     */
+    private static final StringFilterGroup[] pageHeaderButtonIds = {
+            new StringFilterGroup(
+                    Settings.HIDE_GET_PREMIUM_BUTTON,
+                    "SPunlimited"
+            ),
+            new StringFilterGroup(
+                    Settings.HIDE_COMMUNITY_BUTTON,
+                    "header_community_button"
+            ),
+            new StringFilterGroup(
+                    Settings.HIDE_JOIN_BUTTON,
+                    "sponsor_button"
+            ),
+            new StringFilterGroup(
+                    Settings.HIDE_STORE_BUTTON,
+                    "header_store_button"
+            )
+    };
+    private static final ByteArrayFilterGroupList pageHeaderButtonIdsBufferGroupList = new ByteArrayFilterGroupList();
+
+    static {
+        for (StringFilterGroup buttonId : pageHeaderButtonIds) {
+            pageHeaderButtonIdsBufferGroupList.addAll(
+                    new ByteArrayFilterGroup(buttonId.setting, buttonId.filters[0].toString())
+            );
+        }
     }
 
     /**
-     * Injection point.
-     * <p>
-     * The search feed is not a browse page.
+     * The root templates of the posts, which differ between accounts and screen sizes,
+     * and the command of the comment button, which every layout of the posts has.
      */
-    public static void clearBrowseId() {
-        browseId = "";
-    }
+    private static final ByteArrayFilterGroup postBuffer = new ByteArrayFilterGroup(
+            null,
+            "_post_root",
+            "_post_responsive_root",
+            "post_base_wrapper",
+            "post_shelf_slim.e",
+            POST_COMMENTS_COMMAND_PREFIX
+    );
+
+    private static final AtomicInteger singleItemInformationPanelIndex = new AtomicInteger(-1);
+
+    /**
+     * Touch and playback speed callbacks all run on the main thread.
+     */
+    private static boolean tapAndHoldActive;
 
     private final StringTrieSearch exceptions = new StringTrieSearch();
 
+    private final StringFilterGroup channelFilterBar;
+    private final StringFilterGroup channelHandle;
     private final StringFilterGroup channelProfileSubscribeButton;
     private final ByteArrayFilterGroup channelProfileSubscribeButtonBuffer;
     private final ByteArrayFilterGroup buttonComponentBuffer;
-    private final StringFilterGroup channelFilterBar;
-    private final StringFilterGroup channelHandle;
     private final StringFilterGroup chipBar;
     private final StringFilterGroup communityPosts;
     private final StringFilterGroup communityPostsNew;
     private final ByteArrayFilterGroup communityPostsNewBuffer;
+    private final StringFilterGroup communityPostsShelf;
+    private final ByteArrayFilterGroup communityPostsShelfBuffer;
     private final StringFilterGroup compactChannel;
-    private final StringFilterGroup compactChannelMusicBanner;
-    private final ByteArrayFilterGroup youtubeMusicChannelLink;
     private final StringFilterGroup compactChannelBarInner;
     private final StringFilterGroup compactChannelBarInnerButton;
     private final ByteArrayFilterGroup joinMembershipButton;
+    private final StringFilterGroup compactChannelMusicBanner;
+    private final ByteArrayFilterGroup youtubeMusicChannelLink;
     private final StringFilterGroup expandableMetadata;
     private final ByteArrayFilterGroup summaryCardBuffer;
     private final StringFilterGroup exploreTopicsShelf;
+    private final StringFilterGroup libraryItem;
+    private final ByteArrayFilterGroupList libraryItemGroupList = new ByteArrayFilterGroupList();
     private final StringFilterGroup linearLayout;
     private final ByteArrayFilterGroupList linearLayoutGroupList = new ByteArrayFilterGroupList();
     private final StringFilterGroup liveStream;
     private final ByteArrayFilterGroup liveStreamBuffer;
-    private final StringFilterGroup libraryItem;
-    private final ByteArrayFilterGroupList libraryItemGroupList = new ByteArrayFilterGroupList();
+    private final StringFilterGroup membersOnlyVideo;
+    private final ByteArrayFilterGroup membersOnlyVideoBuffer;
     private final StringFilterGroup notificationsMenuHeader;
     private final ByteArrayFilterGroup notificationsMenuHeaderBuffer;
     private final StringFilterGroup notifyMe;
     private final StringFilterGroup playables;
     private final StringFilterGroup searchFriction;
+    private final StringFilterGroup shortsLabels;
     private final StringFilterGroup singleItemInformationPanel;
     private final StringFilterGroup subscribedChannelsBarName;
-    private static final AtomicInteger singleItemInformationPanelIndex = new AtomicInteger(-1);
     private final StringFilterGroup surveys;
     private final StringFilterGroup thumbnailOverlayBadge;
     private final ByteArrayFilterGroup thumbnailCommissionBadgeBuffer;
@@ -193,12 +409,6 @@ public final class LayoutComponentsFilter extends Filter {
     private final ByteArrayFilterGroup membersOnlyBadgeIconBuffer;
     private final StringFilterGroup videoMetadataLabels;
     private final StringFilterGroup videoRecommendationLabels;
-
-    public enum ExpandableCardStyle {
-        SHOW_ALL,
-        HIDE_SUMMARY_ONLY,
-        HIDE_ALL
-    }
 
     public LayoutComponentsFilter() {
         exceptions.addPatterns(
@@ -219,50 +429,6 @@ public final class LayoutComponentsFilter extends Filter {
         exploreTopicsShelf = new StringFilterGroup(
                 Settings.HIDE_HORIZONTAL_SHELVES,
                 "chips_shelf"
-        );
-
-        final var liveChatReplay = new StringFilterGroup(
-                Settings.HIDE_LIVE_CHAT_REPLAY_BUTTON,
-                "live_chat_ep_entrypoint.e"
-        );
-
-        // The 'Invite others to message' card of the Messages section shown at the top of
-        // the Notifications tab, wrapped in a linear layout and identified by a unique,
-        // language independent buffer string.
-        //
-        // The 'Messages' shelf header above the card is deliberately not hidden: every
-        // section header of the Notifications tab ('Messages', 'Notifications', 'Today',
-        // 'This week', 'Older') uses the exact same identifier and an otherwise byte
-        // identical buffer, and the title is localized by the server without an app string
-        // resource, so there is no language independent way to match it.
-        linearLayout = new StringFilterGroup(
-                null,
-                "linear_layout.e"
-        );
-
-        linearLayoutGroupList.addAll(
-                new ByteArrayFilterGroup(
-                        Settings.HIDE_INVITE_TO_MESSAGE_CARD,
-                        "connections_inbox_zero_state"
-                ),
-                new ByteArrayFilterGroup(
-                        Settings.HIDE_UNAVAILABLE_VIDEOS_HIDDEN_BANNER,
-                        "basic_content"
-                )
-        );
-
-        // Feed and search result items.
-        liveStream = new StringFilterGroup(
-                Settings.HIDE_LIVE_STREAMS,
-                "video_lockup_with_attachment.e"
-        );
-
-        // Icon of the 'LIVE' thumbnail badge. Only videos that are live now have it,
-        // past streams ('Streamed 2 months ago') do not.
-        liveStreamBuffer = new ByteArrayFilterGroup(
-                null,
-                "yt_outline_live_black",
-                "yt_outline_experimental_live_black"
         );
 
         // Built-in items of the 'You' tab, such as 'Downloads'. They are lockups, so the bottom menu
@@ -298,6 +464,70 @@ public final class LayoutComponentsFilter extends Filter {
                 )
         );
 
+        // The 'Invite others to message' card of the Messages section shown at the top of
+        // the Notifications tab, wrapped in a linear layout and identified by a unique,
+        // language independent buffer string.
+        //
+        // The 'Messages' shelf header above the card is deliberately not hidden: every
+        // section header of the Notifications tab ('Messages', 'Notifications', 'Today',
+        // 'This week', 'Older') uses the exact same identifier and an otherwise byte
+        // identical buffer, and the title is localized by the server without an app string
+        // resource, so there is no language independent way to match it.
+        linearLayout = new StringFilterGroup(
+                null,
+                "linear_layout.e"
+        );
+
+        linearLayoutGroupList.addAll(
+                new ByteArrayFilterGroup(
+                        Settings.HIDE_INVITE_TO_MESSAGE_CARD,
+                        "connections_inbox_zero_state"
+                ),
+                new ByteArrayFilterGroup(
+                        Settings.HIDE_UNAVAILABLE_VIDEOS_HIDDEN_BANNER,
+                        "basic_content"
+                )
+        );
+
+        final var liveChatReplay = new StringFilterGroup(
+                Settings.HIDE_LIVE_CHAT_REPLAY_BUTTON,
+                "live_chat_ep_entrypoint.e"
+        );
+
+        // Feed and search result items.
+        liveStream = new StringFilterGroup(
+                Settings.HIDE_LIVE_STREAMS,
+                "video_lockup_with_attachment.e"
+        );
+
+        // Icon of the 'LIVE' thumbnail badge. Only videos that are live now have it,
+        // past streams ('Streamed 2 months ago') do not.
+        liveStreamBuffer = new ByteArrayFilterGroup(
+                null,
+                "yt_outline_live_black",
+                "yt_outline_experimental_live_black"
+        );
+
+        // Feed, channel page and related video items. The feed cards of the newer layout are lockups,
+        // and the videos of the channel tabs are compact videos.
+        membersOnlyVideo = new StringFilterGroup(
+                Settings.HIDE_MEMBERS_ONLY_VIDEOS,
+                "compact_video.e",
+                "lockup.e",
+                "video_lockup_with_attachment.e"
+        );
+
+        membersOnlyVideoBuffer = new ByteArrayFilterGroup(
+                null,
+                MEMBERS_ONLY_BADGE_ICON,
+                MEMBERS_ONLY_BADGE_LEGACY_ICON
+        );
+
+        final var privacyPolicyToS = new StringFilterGroup(
+                Settings.HIDE_ACCOUNT_MENU_PRIVACY_TOS_FOOTER,
+                "privacy_tos_cell.e"
+        );
+
         // The hint shown in the player during seek gestures. The identifier is versioned.
         final var seekEduOverlay = new StringFilterGroup(
                 Settings.HIDE_PLAYER_GESTURE_HINTS,
@@ -307,10 +537,12 @@ public final class LayoutComponentsFilter extends Filter {
         addIdentifierCallbacks(
                 cellDivider,
                 exploreTopicsShelf,
+                libraryItem,
                 linearLayout,
                 liveChatReplay,
                 liveStream,
-                libraryItem,
+                membersOnlyVideo,
+                privacyPolicyToS,
                 seekEduOverlay
         );
 
@@ -337,6 +569,11 @@ public final class LayoutComponentsFilter extends Filter {
                 "channels_chip_bar.e"
         );
 
+        channelHandle = new StringFilterGroup(
+                Settings.HIDE_HANDLE,
+                "content_metadata.e"
+        );
+
         final var channelLinksPreview = new StringFilterGroup(
                 Settings.HIDE_LINKS_PREVIEW,
                 "attribution.e"
@@ -360,11 +597,6 @@ public final class LayoutComponentsFilter extends Filter {
                 "button.e"
         );
 
-        channelHandle = new StringFilterGroup(
-                Settings.HIDE_HANDLE,
-                "content_metadata.e"
-        );
-
         final var channelWatermark = new StringFilterGroup(
                 Settings.HIDE_CHANNEL_WATERMARK,
                 "featured_channel_watermark_overlay"
@@ -373,49 +605,6 @@ public final class LayoutComponentsFilter extends Filter {
         chipBar = new StringFilterGroup(
                 Settings.HIDE_FILTER_BAR_IN_HISTORY,
                 "chip_bar"
-        );
-
-        final var compactBanner = new StringFilterGroup(
-                Settings.HIDE_COMPACT_BANNER,
-                "compact_banner"
-        );
-
-        compactChannel = new StringFilterGroup(
-                Settings.HIDE_CHANNEL_BUTTONS,
-                "compact_channel.e"
-        );
-
-        // With some device layouts, such as Automotive, the YouTube Music button of a channel
-        // in the search results is a banner below the channel instead of a button of the channel.
-        compactChannelMusicBanner = new StringFilterGroup(
-                Settings.HIDE_CHANNEL_BUTTONS,
-                "button_banner.e"
-        );
-
-        youtubeMusicChannelLink = new ByteArrayFilterGroup(
-                null,
-                "vnd.youtube.music://music.youtube.com/channel/"
-        );
-
-        final var compactChannelBar = new StringFilterGroup(
-                Settings.HIDE_CHANNEL_BAR,
-                "compact_channel_bar"
-        );
-
-        compactChannelBarInner = new StringFilterGroup(
-                Settings.HIDE_JOIN_MEMBERSHIP_BUTTON,
-                "compact_channel_bar_inner",
-                "video_description_header"
-        );
-
-        compactChannelBarInnerButton = new StringFilterGroup(
-                null,
-                "|button.e"
-        );
-
-        joinMembershipButton = new ByteArrayFilterGroup(
-                null,
-                "sponsorships"
         );
 
         communityPosts = new StringFilterGroup(
@@ -448,6 +637,60 @@ public final class LayoutComponentsFilter extends Filter {
         communityPostsNewBuffer = new ByteArrayFilterGroup(
                 null,
                 "FEpost_home"
+        );
+
+        // Shelf of the latest posts of a channel in the search results, such as "Latest posts from ...".
+        communityPostsShelf = new StringFilterGroup(
+                Settings.HIDE_COMMUNITY_POSTS,
+                "horizontal_shelf.e"
+        );
+
+        communityPostsShelfBuffer = new ByteArrayFilterGroup(
+                null,
+                "post_base_wrapper_slim.e"
+        );
+
+        final var compactBanner = new StringFilterGroup(
+                Settings.HIDE_COMPACT_BANNER,
+                "compact_banner"
+        );
+
+        compactChannel = new StringFilterGroup(
+                Settings.HIDE_CHANNEL_BUTTONS,
+                "compact_channel.e"
+        );
+
+        final var compactChannelBar = new StringFilterGroup(
+                Settings.HIDE_CHANNEL_BAR,
+                "compact_channel_bar"
+        );
+
+        compactChannelBarInner = new StringFilterGroup(
+                Settings.HIDE_JOIN_MEMBERSHIP_BUTTON,
+                "compact_channel_bar_inner",
+                "video_description_header"
+        );
+
+        compactChannelBarInnerButton = new StringFilterGroup(
+                null,
+                "|button.e"
+        );
+
+        joinMembershipButton = new ByteArrayFilterGroup(
+                null,
+                "sponsorships"
+        );
+
+        // With some device layouts, such as Automotive, the YouTube Music button of a channel
+        // in the search results is a banner below the channel instead of a button of the channel.
+        compactChannelMusicBanner = new StringFilterGroup(
+                Settings.HIDE_CHANNEL_BUTTONS,
+                "button_banner.e"
+        );
+
+        youtubeMusicChannelLink = new ByteArrayFilterGroup(
+                null,
+                "vnd.youtube.music://music.youtube.com/channel/"
         );
 
         final var crowdfundingBox = new StringFilterGroup(
@@ -507,6 +750,18 @@ public final class LayoutComponentsFilter extends Filter {
                 "mini_game_card.e"
         );
 
+        // The preview of the comments is loaded separately and added to the post, so it's hidden by its component.
+        final var postCommentsPreview = new StringFilterGroup(
+                Settings.HIDE_POST_COMMENTS_PREVIEW,
+                "post_comments_carousel.e"
+        );
+
+        // The like and dislike buttons share their data, so the dislike button alone is hidden by its component.
+        final var postDislikeButton = new StringFilterGroup(
+                Settings.HIDE_POST_DISLIKE_BUTTON,
+                "post_dislike_button.e"
+        );
+
         final var postsShelf = new StringFilterGroup(
                 Settings.HIDE_POSTS_SHELF,
                 "post_shelf"
@@ -515,6 +770,12 @@ public final class LayoutComponentsFilter extends Filter {
         searchFriction = new StringFilterGroup(
                 Settings.HIDE_INFO_PANELS,
                 "search_friction"
+        );
+
+        // Labels such as 'New' and 'Earns commission' on the Shorts cards of the shelves and grids.
+        shortsLabels = new StringFilterGroup(
+                Settings.HIDE_VIDEO_LABELS,
+                "shorts_lockup.e"
         );
 
         singleItemInformationPanel = new StringFilterGroup(
@@ -562,11 +823,6 @@ public final class LayoutComponentsFilter extends Filter {
                 "yt_outline_bag_black"
         );
 
-        final var videoThumbnail = new StringFilterGroup(
-                Settings.HIDE_VIDEO_THUMBNAIL,
-                "video_lockup_thumbnail.e"
-        );
-
         videoLabels = new StringFilterGroup(
                 Settings.HIDE_VIDEO_LABELS,
                 "|ContainerType|ContainerType|ContainerType|ContainerType|"
@@ -600,7 +856,7 @@ public final class LayoutComponentsFilter extends Filter {
         // 'Members only' badge of the videos of channel memberships.
         membersOnlyBadgeIconBuffer = new ByteArrayFilterGroup(
                 null,
-                "yt_fill_experimental_star_circle"
+                MEMBERS_ONLY_BADGE_ICON
         );
 
         // Labels such as 'Auto-dubbed' or 'Hyped' in the metadata of the feed cards of a newer A/B test.
@@ -609,32 +865,25 @@ public final class LayoutComponentsFilter extends Filter {
                 "content_metadata.e"
         );
 
-        final var videoTitle = new StringFilterGroup(
-                Settings.HIDE_VIDEO_TITLE,
-                "player_overlay_video_heading.e"
-        );
-
         videoRecommendationLabels = new StringFilterGroup(
                 Settings.HIDE_VIDEO_LABELS,
                 "endorsement_header_footer.e"
+        );
+
+        final var videoThumbnail = new StringFilterGroup(
+                Settings.HIDE_VIDEO_THUMBNAIL,
+                "video_lockup_thumbnail.e"
+        );
+
+        final var videoTitle = new StringFilterGroup(
+                Settings.HIDE_VIDEO_TITLE,
+                "player_overlay_video_heading.e"
         );
 
         final var webLinkPanel = new StringFilterGroup(
                 Settings.HIDE_WEB_SEARCH_RESULTS,
                 "web_link_panel",
                 "web_result_panel"
-        );
-
-        // The preview of the comments is loaded separately and added to the post, so it's hidden by its component.
-        final var postCommentsPreview = new StringFilterGroup(
-                Settings.HIDE_POST_COMMENTS_PREVIEW,
-                "post_comments_carousel.e"
-        );
-
-        // The like and dislike buttons share their data, so the dislike button alone is hidden by its component.
-        final var postDislikeButton = new StringFilterGroup(
-                Settings.HIDE_POST_DISLIKE_BUTTON,
-                "post_dislike_button.e"
         );
 
         addPathCallbacks(
@@ -647,13 +896,14 @@ public final class LayoutComponentsFilter extends Filter {
                 channelProfileSubscribeButton,
                 channelWatermark,
                 chipBar,
-                compactBanner,
-                compactChannelBar,
-                compactChannel,
-                compactChannelMusicBanner,
-                compactChannelBarInner,
                 communityPosts,
                 communityPostsNew,
+                communityPostsShelf,
+                compactBanner,
+                compactChannel,
+                compactChannelBar,
+                compactChannelBarInner,
+                compactChannelMusicBanner,
                 crowdfundingBox,
                 emergencyBox,
                 expandableMetadata,
@@ -667,6 +917,7 @@ public final class LayoutComponentsFilter extends Filter {
                 postDislikeButton,
                 postsShelf,
                 searchFriction,
+                shortsLabels,
                 singleItemInformationPanel,
                 subscribedChannelsBar,
                 subscribedChannelsBarName,
@@ -674,11 +925,11 @@ public final class LayoutComponentsFilter extends Filter {
                 subscriptionsChipBar,
                 surveys,
                 thumbnailOverlayBadge,
-                videoThumbnail,
                 videoLabels,
                 videoMetadataLabels,
-                videoTitle,
                 videoRecommendationLabels,
+                videoThumbnail,
+                videoTitle,
                 webLinkPanel
         );
     }
@@ -701,6 +952,60 @@ public final class LayoutComponentsFilter extends Filter {
         }
 
         return isSingleButton(buffer) && channelProfileSubscribeButtonBuffer.check(buffer).isFiltered();
+    }
+
+    private static boolean isCommunityPostHidden(ContextInterface contextInterface) {
+        if (isCommunityPostPage()) {
+            return false;
+        }
+
+        return contextInterface.isHomeFeedOrRelatedVideo() || contextInterface.isSubscriptionOrLibrary();
+    }
+
+    /**
+     * YouTube now also shows community posts on a dedicated community page for channels,
+     * and hiding its posts prevents any posts from loading (the page shows a loading
+     * spinner forever) (<a href="https://github.com/MorpheApp/morphe-patches/issues/4101">...</a>).
+     * The page is found by its browse id, as the back button it is navigated with is also
+     * visible on other pages, such as the search results, and on the page below the watch page.
+     * The watch page, with its related videos, comments and other panels, covers the page
+     * below it, also when the video is opened from the community page
+     * (<a href="https://github.com/MorpheApp/morphe-patches/issues/4170">...</a>).
+     *
+     * @return If the community page of a channel or the page of a post is shown,
+     *         where posts must not be hidden.
+     */
+    static boolean isCommunityPostPage() {
+        return (COMMUNITY_PAGE_BROWSE_ID.equals(browseId) || POST_DETAIL_BROWSE_ID.equals(browseId))
+                && !PlayerType.getCurrent().isMaximizedOrFullscreen();
+    }
+
+    /**
+     * @return If the group matches between the start of a badge and its theme.
+     */
+    private static boolean isInBadge(ByteArrayFilterGroup group, byte[] buffer, int badgeStart, int badgeEnd) {
+        final int index = group.check(buffer, badgeStart).getMatchedIndex();
+        return index >= 0 && index < badgeEnd;
+    }
+
+    /**
+     * Only the root lockup holds the whole item buffer. Its nested components share
+     * a common icon list that also contains the LIVE badge, so checking them would
+     * cause false positives.
+     *
+     * @return If the path is the root of a feed item: {@code identifier|hash|CellType|}.
+     */
+    private static boolean isLockupRoot(CharSequence path) {
+        return Utils.endsWith(path, "|CellType|");
+    }
+
+    /**
+     * @return If the path is the first container below the root of the element:
+     *         {@code identifier|CellType|ContainerType|}.
+     */
+    private static boolean isFirstContainer(String identifier, CharSequence path) {
+        return path.length() == identifier.length() + FIRST_CONTAINER_PATH.length()
+                && Utils.endsWith(path, FIRST_CONTAINER_PATH);
     }
 
     /**
@@ -726,6 +1031,28 @@ public final class LayoutComponentsFilter extends Filter {
     private boolean isVideoLabelBadge(byte[] buffer) {
         boolean hasLabelIcon = false;
 
+        // The theme of the badge is before its text and icon in the elements of a newer A/B test,
+        // so the icon is read from its field, and is searched before the theme only without the field.
+        boolean hasBadgeModel = false;
+        List<ProtoNode> element = ProtoNode.parse(buffer);
+        if (element != null) {
+            for (ProtoNode model : ProtoNode.findMessages(element, BADGE_VIEW_MODEL_PATH)) {
+                hasBadgeModel = true;
+                ProtoNode icon = ProtoNode.field(model.children, BADGE_ICON_FIELD);
+                if (icon == null || !icon.isText()) {
+                    continue;
+                }
+                String iconName = icon.getText();
+                if (iconName.startsWith(MEMBERS_ONLY_BADGE_ICON)) {
+                    return false;
+                }
+                hasLabelIcon |= Utils.startsWithAny(iconName, "yt_fill_", "yt_outline_");
+            }
+        }
+        if (hasBadgeModel) {
+            return hasLabelIcon;
+        }
+
         FilterGroupResult badge = videoLabelsBuffer.check(buffer);
         while (badge.isFiltered()) {
             final int badgeStart = badge.getMatchedIndex();
@@ -744,51 +1071,6 @@ public final class LayoutComponentsFilter extends Filter {
         }
 
         return hasLabelIcon;
-    }
-
-    /**
-     * @return If the group matches between the start of a badge and its theme.
-     */
-    private static boolean isInBadge(ByteArrayFilterGroup group, byte[] buffer, int badgeStart, int badgeEnd) {
-        final int index = group.check(buffer, badgeStart).getMatchedIndex();
-        return index >= 0 && index < badgeEnd;
-    }
-
-    /**
-     * Only the root lockup holds the whole item buffer. Its nested components share
-     * a common icon list that also contains the LIVE badge, so checking them would
-     * cause false positives.
-     *
-     * @return If the path is the root of a feed item: {@code identifier|hash|CellType|}.
-     */
-    private static boolean isLockupRoot(CharSequence path) {
-        return Utils.endsWith(path, "|CellType|");
-    }
-
-    /**
-     * YouTube now also shows community posts on a dedicated community page for channels,
-     * and hiding its posts prevents any posts from loading (the page shows a loading
-     * spinner forever) (<a href="https://github.com/MorpheApp/morphe-patches/issues/4101">...</a>).
-     * The page is found by its browse id, as the back button it is navigated with is also
-     * visible on other pages, such as the search results, and on the page below the watch page.
-     * The watch page, with its related videos, comments and other panels, covers the page
-     * below it, also when the video is opened from the community page
-     * (<a href="https://github.com/MorpheApp/morphe-patches/issues/4170">...</a>).
-     *
-     * @return If the community page of a channel or the page of a post is shown,
-     *         where posts must not be hidden.
-     */
-    static boolean isCommunityPostPage() {
-        return (COMMUNITY_PAGE_BROWSE_ID.equals(browseId) || POST_DETAIL_BROWSE_ID.equals(browseId))
-                && !PlayerType.getCurrent().isMaximizedOrFullscreen();
-    }
-
-    private static boolean isCommunityPostHidden(ContextInterface contextInterface) {
-        if (isCommunityPostPage()) {
-            return false;
-        }
-
-        return contextInterface.isHomeFeedOrRelatedVideo() || contextInterface.isSubscriptionOrLibrary();
     }
 
     @Override
@@ -846,12 +1128,17 @@ public final class LayoutComponentsFilter extends Filter {
                     && isCommunityPostHidden(contextInterface);
         }
 
-        if (matchedGroup == compactChannel) {
-            return Utils.contains(path, "button.e");
+        if (matchedGroup == communityPostsShelf) {
+            // The posts of the shelf are in a horizontal list, which is not a context where posts
+            // are hidden, and hiding them would leave the header of the shelf.
+            // Only the root of the shelf holds the buffer of the whole shelf.
+            return isLockupRoot(path)
+                    && NavigationBar.isSearchBarActive()
+                    && communityPostsShelfBuffer.check(buffer).isFiltered();
         }
 
-        if (matchedGroup == compactChannelMusicBanner) {
-            return youtubeMusicChannelLink.check(buffer).isFiltered();
+        if (matchedGroup == compactChannel) {
+            return Utils.contains(path, "button.e");
         }
 
         if (matchedGroup == compactChannelBarInner) {
@@ -859,6 +1146,10 @@ public final class LayoutComponentsFilter extends Filter {
                     // The filter may be broad, but in the context of a compactChannelBarInnerButton,
                     // it's safe to assume that the button is the only thing that should be hidden.
                     && joinMembershipButton.check(buffer).isFiltered();
+        }
+
+        if (matchedGroup == compactChannelMusicBanner) {
+            return youtubeMusicChannelLink.check(buffer).isFiltered();
         }
 
         if (matchedGroup == expandableMetadata) {
@@ -874,6 +1165,13 @@ public final class LayoutComponentsFilter extends Filter {
                     return false;
                 }
             }
+        }
+
+        if (matchedGroup == libraryItem) {
+            // Only check the whole lockup, for the same reason as the live streams.
+            return isLockupRoot(path)
+                    && NavigationButton.getSelectedNavigationButton(contextInterface) == NavigationButton.LIBRARY
+                    && libraryItemGroupList.check(buffer).isFiltered();
         }
 
         if (matchedGroup == linearLayout) {
@@ -901,11 +1199,16 @@ public final class LayoutComponentsFilter extends Filter {
             return isLockupRoot(path) && liveStreamBuffer.check(buffer).isFiltered();
         }
 
-        if (matchedGroup == libraryItem) {
-            // Only check the whole lockup, for the same reason as the live streams.
-            return isLockupRoot(path)
-                    && NavigationButton.getSelectedNavigationButton(contextInterface) == NavigationButton.LIBRARY
-                    && libraryItemGroupList.check(buffer).isFiltered();
+        if (matchedGroup == membersOnlyVideo) {
+            // The text of the badge is localized, so the video is found by the icon of the badge.
+            // Only newer app versions have the icon in the root of the video, but all have it
+            // in the first container below the root, which holds the whole video.
+            if (isFirstContainer(identifier, path) && membersOnlyVideoBuffer.check(buffer).isFiltered()) {
+                // Not the root, so the list item would stay in the list as an empty item.
+                LithoFilterPatch.removeFilteredElementListItem(contextInterface);
+                return true;
+            }
+            return false;
         }
 
         if (matchedGroup == notificationsMenuHeader) {
@@ -926,8 +1229,11 @@ public final class LayoutComponentsFilter extends Filter {
             return false;
         }
 
-        if (matchedGroup == subscribedChannelsBarName) {
-            return Utils.endsWith(path, "|TextType|");
+        if (matchedGroup == shortsLabels) {
+            // Only the container of the badges. Unlike the labels of the other videos, labels of
+            // Shorts such as 'New' have no icon, so all badges are hidden except 'Members only'.
+            return Utils.startsWith(asciiStrings.getStrings(), "badge.e")
+                    && !membersOnlyBadgeIconBuffer.check(buffer).isFiltered();
         }
 
         if (matchedGroup == singleItemInformationPanel) {
@@ -945,6 +1251,10 @@ public final class LayoutComponentsFilter extends Filter {
             return false;
         }
 
+        if (matchedGroup == subscribedChannelsBarName) {
+            return Utils.endsWith(path, "|TextType|");
+        }
+
         if (matchedGroup == thumbnailOverlayBadge) {
             return Utils.contains(path, "thumbnail_overlay_badge.e")
                     && thumbnailCommissionBadgeBuffer.check(buffer).isFiltered();
@@ -954,8 +1264,7 @@ public final class LayoutComponentsFilter extends Filter {
             // Only the container of the label itself, in the metadata of a video. Badges are also used
             // outside the videos, such as in the rows of the menus, where a container that has a badge
             // can be the whole row.
-            return VersionCheckPatch.IS_20_31_OR_GREATER
-                    && Utils.contains(path, "lockup_metadata.e")
+            return Utils.contains(path, "lockup_metadata.e")
                     && videoLabelsBuffer.check(buffer).isFiltered()
                     && Utils.startsWith(asciiStrings.getStrings(), "badge.e")
                     && isVideoLabelBadge(buffer);
@@ -972,6 +1281,15 @@ public final class LayoutComponentsFilter extends Filter {
         }
 
         return true;
+    }
+
+    /**
+     * Injection point.
+     * <p>
+     * The search feed is not a browse page.
+     */
+    public static void clearBrowseId() {
+        browseId = "";
     }
 
     /**
@@ -1008,100 +1326,466 @@ public final class LayoutComponentsFilter extends Filter {
 
     /**
      * Injection point.
-     * Hides the mixes of the card layout (lockup.eml), which have no url of the mix for
-     * {@link #filterMixPlaylists(byte[])}. The bytes of the element are removed, so its list item is
-     * removed when it's created, without the spacing of the list that an empty list item keeps.
+     * <p>
+     * Removing channel tabs shifts the remaining tabs, so the index of the tab to select
+     * (such as the Videos tab opened from a video description) must be remapped.
+     * If the tab to select is hidden, the next visible tab is selected instead.
+     *
+     * @param selectedIndex Index of the tab to select, relative to all channel tabs.
+     * @return Index of the tab to select, relative to the visible channel tabs.
      */
-    public static byte[] hideMixCards(byte[] bytes) {
+    public static int getChannelTabSelectedIndex(int selectedIndex) {
+        List<?> tabs = channelTabs;
+        List<?> originalTabs = originalChannelTabs;
+        channelTabs = null;
+        originalChannelTabs = null;
+
         try {
-            if (Settings.HIDE_MIX_PLAYLISTS.get() && isMixCard(bytes)) {
-                Logger.printDebug(() -> "Hiding mix playlist card");
-                return EMPTY_BYTE_ARRAY;
+            if (tabs == null || originalTabs == null || tabs.isEmpty()
+                    || tabs.size() == originalTabs.size()
+                    || selectedIndex < 0 || selectedIndex >= originalTabs.size()) {
+                return selectedIndex;
+            }
+
+            int visibleIndex = 0;
+            for (int i = 0; i < selectedIndex; i++) {
+                if (tabs.contains(originalTabs.get(i))) {
+                    visibleIndex++;
+                }
+            }
+
+            return Math.min(visibleIndex, tabs.size() - 1);
+        } catch (Exception ex) {
+            Logger.printException(() -> "getChannelTabSelectedIndex failure", ex);
+            return selectedIndex;
+        }
+    }
+
+    /**
+     * Injection point.
+     */
+    public static void hideAccountBottomItemLegacy(View view, CharSequence menuTitleCharSequence) {
+        hideAccountItem(view, menuTitleCharSequence, accountBottomItemLegacyDepths);
+    }
+
+    /**
+     * Injection point.
+     */
+    public static void hideAccountBottomItemModern(View view, CharSequence menuTitleCharSequence) {
+        hideAccountItem(view, menuTitleCharSequence, accountBottomItemModernDepths);
+    }
+
+    /**
+     * Injection point.
+     */
+    public static void hideAccountTopItem(View view, CharSequence menuTitleCharSequence) {
+        hideAccountItem(view, menuTitleCharSequence, accountTopItemDepths);
+    }
+
+    private static void hideAccountItem(View textView, CharSequence menuTitleCharSequence, int[] depths) {
+        try {
+            if (!Settings.HIDE_ACCOUNT_MENU.get() || menuTitleCharSequence == null) return;
+            if (accountMenuFilterStrings.isEmpty()) return;
+
+            String menuTitleString = menuTitleCharSequence.toString();
+
+            boolean matches = false;
+            String menuTitleLower = menuTitleString.toLowerCase(Locale.ROOT);
+            for (String filter : accountMenuFilterStrings) {
+                if (menuTitleLower.contains(filter.toLowerCase(Locale.ROOT))) {
+                    matches = true;
+                    break;
+                }
+            }
+            if (!matches) return;
+
+            // Not all versions have the same depth. So perform a scan
+            // along all available depths, to find the right one.
+            for (int depth : depths) {
+                ViewParent parent = Utils.getParentView(textView, depth);
+                if (parent instanceof View current) {
+                    Utils.hideViewByLayoutParams(current);
+                    current.setVisibility(View.GONE);
+                    if (current.getLayoutParams() instanceof ViewGroup.MarginLayoutParams marginParams) {
+                        marginParams.setMargins(0, 0, 0, 0);
+                        current.setLayoutParams(marginParams);
+                    }
+                }
             }
         } catch (Exception ex) {
-            Logger.printException(() -> "hideMixCards failure", ex);
+            Logger.printException(() -> "hideAccountItem failure", ex);
+        }
+    }
+
+    /**
+     * Injection point.
+     */
+    public static void hideAlbumCard(View view) {
+        Utils.hideViewBy0dpUnderCondition(Settings.HIDE_ALBUM_CARDS, view);
+    }
+
+    /**
+     * Injection point.
+     * <p>
+     * Called before YouTube adds a list of timeline markers, such as chapters.
+     *
+     * @param markersKey Key of the markers list.
+     * @return If the markers are not added.
+     */
+    public static boolean hideAutoGeneratedChapters(@Nullable String markersKey) {
+        return Settings.HIDE_AUTO_GENERATED_CHAPTERS.get()
+                && markersKey != null
+                && (markersKey.equals(AUTO_CHAPTERS_KEY)
+                || markersKey.startsWith(AUTO_CHAPTERS_ENTITY_KEY_PREFIX));
+    }
+
+    /**
+     * Injection point.
+     * Removes the view count and the upload time from the metadata of the cards (lockup.e), such as
+     * "[icon] 1.2M   3d ago", which shows each in a part of its own that is not created by
+     * {@link #modifyFeedSubtitleSpan(SpannableString, float)}. The card lays out the other parts without them.
+     * The view count is also removed if the Feed view count patch shows it on the thumbnail.
+     */
+    public static byte[] hideCardMetadataParts(byte[] bytes) {
+        try {
+            final boolean hideViewCount = Settings.HIDE_VIEW_COUNT.get() || FeedViewCountPatch.ENABLED;
+            final boolean hideUploadTime = Settings.HIDE_UPLOAD_TIME.get();
+            if (!hideViewCount && !hideUploadTime) {
+                return bytes;
+            }
+
+            final String elementText = FeedVideoCardsPatch.getElementText(bytes);
+            if (!elementText.contains(LOCKUP_TEMPLATE) || !elementText.contains(VIEW_COUNT_ICON)) {
+                return bytes;
+            }
+
+            List<ProtoNode> element = ProtoNode.parse(bytes);
+            if (element == null) {
+                return bytes;
+            }
+
+            boolean modified = false;
+            for (ProtoNode row : ProtoNode.findMessages(element, CONTENT_METADATA_FIELD, METADATA_ROW_FIELD)) {
+                List<ProtoNode> fields = row.children;
+                if (fields == null) {
+                    continue;
+                }
+
+                int viewCountIndex = -1;
+                for (int i = 0; i < fields.size(); i++) {
+                    if (isCardViewCountPart(fields.get(i))) {
+                        viewCountIndex = i;
+                        break;
+                    }
+                }
+                if (viewCountIndex < 0) {
+                    continue;
+                }
+
+                List<ProtoNode> removed = new ArrayList<>();
+                if (hideUploadTime) {
+                    for (ProtoNode field : fields.subList(viewCountIndex + 1, fields.size())) {
+                        if (field.getFieldNumber() == METADATA_PART_FIELD) {
+                            removed.add(field);
+                        }
+                    }
+                }
+                if (hideViewCount) {
+                    removed.add(fields.get(viewCountIndex));
+                }
+                for (ProtoNode part : removed) {
+                    part.remove();
+                    modified = true;
+                }
+
+                // A row without parts is still laid out as an empty line.
+                if (fields.isEmpty()) {
+                    row.remove();
+                }
+            }
+
+            if (modified) {
+                Logger.printDebug(() -> "Removed card metadata parts");
+                return ProtoNode.write(element);
+            }
+        } catch (Exception ex) {
+            Logger.printException(() -> "hideCardMetadataParts failure", ex);
         }
 
         return bytes;
     }
 
     /**
-     * @return If the element is a mix of the card layout (lockup.eml), which has the id of the mix
-     *         but no url of the mix.
+     *
+     * Injection point.
+     * <p>
+     * Rather than simply hiding the channel tab view, completely removes channel tab from list.
+     * If a channel tab is removed from the list, users will not be able to open it by swiping.
+     *
+     * @param channelTabText Text assigned to the channel tab, such as "Shorts", "Playlists",
+     *                       "Community", "Store". This text follows the user's language.
+     * @return Whether to remove the channel tab from the list.
      */
-    private static boolean isMixCard(byte[] buffer) throws InvalidProtocolBufferException {
-        // The mix icon is checked first, so that only the few cards with the icon are parsed.
-        final String elementText = FeedVideoCardsPatch.getElementText(buffer);
-        if (!elementText.contains(LOCKUP_TEMPLATE) || !elementText.contains(LOCKUP_MIX_ICON)) {
+    public static boolean hideChannelTab(@Nullable String channelTabText) {
+        if (!Utils.isNotEmpty(channelTabText) || !Settings.HIDE_CHANNEL_TAB.get()
+                || channelTabFilterStrings.isEmpty()) {
             return false;
         }
 
-        ElementModel model = Element.parseFrom(buffer).getType().getComponentType().getModel();
-        if (!model.hasLockupModel()) {
+        // A page without tabs is blank. The last tab is kept, as 21.44+ also shows
+        // the Home feed as a page with a single "Home" tab.
+        List<?> tabs = channelTabs;
+        if (tabs != null && tabs.size() <= 1) {
             return false;
         }
 
-        // A video can have the id of a mix in its tap command, so the content type is checked too.
-        LockupViewModel lockup = model.getLockupModel().getViewModel().getLockupViewModel();
-        return lockup.getContentType() == LOCKUP_CONTENT_TYPE_PLAYLIST
-                && lockup.getContentId().startsWith(MIX_PLAYLIST_ID_PREFIX);
+        for (String filter : channelTabFilterStrings) {
+            if (channelTabText.equalsIgnoreCase(filter)) {
+                return true;
+            }
+        }
+
+        return false;
     }
 
     /**
-     * ID of the 'Members only' chip of the channel filter bar.
+     * Injection point.
      */
-    private static final String MEMBERS_ONLY_CHIP_ID = "EhAKDgoD6gEACgcaBQoDggEA";
-
-    private static final ByteArrayFilterGroup channelChipBarBuffer = new ByteArrayFilterGroup(
-            null,
-            "channels_chip_bar.e"
-    );
-    private static final ByteArrayFilterGroup membersOnlyChipIdBuffer = new ByteArrayFilterGroup(
-            null,
-            MEMBERS_ONLY_CHIP_ID
-    );
+    public static void hideChaptersTimelineButton(View view) {
+        // The button shows either the chapter or 'In this video', so it is removed only if both are hidden.
+        // Otherwise, it is hidden by showTimeBarEntryPoint(boolean, boolean).
+        if (view != null && Settings.HIDE_CHAPTERS_BUTTON.get() && Settings.HIDE_IN_THIS_VIDEO_BUTTON.get()) {
+            Utils.hideViewByLayoutParams(view);
+            view.setVisibility(View.GONE);
+        }
+    }
 
     /**
-     * Field numbers of the chips in the channel filter bar element,
-     * and of the fields of a chip: its id, the group of the chips that exclude each other
-     * (the 'Members only' and 'Public' chips), and its text.
+     * Injection point.
+     * <p>
+     * Some app targets show the chapter title next to the timestamp as its own view, instead
+     * of inside the entry point button hidden by {@link #hideChaptersTimelineButton(View)}.
      */
-    private static final int[] CHANNEL_CHIP_PATH = {37117, 1, 2222};
-    private static final int CHANNEL_CHIP_ID_FIELD = 1;
-    private static final int CHANNEL_CHIP_GROUP_FIELD = 4;
-    private static final int CHANNEL_CHIP_TEXT_FIELD = 7;
-    private static final int CHANNEL_CHIP_TEXT_MODEL_FIELD = 515398970;
-    private static final int CHANNEL_CHIP_TEXT_LABEL_FIELD = 1;
-    private static final int CHANNEL_CHIP_TEXT_SELECTED_FIELD = 3;
+    public static void hideChapterTitle(View view) {
+        if (view == null || !Settings.HIDE_CHAPTERS_BUTTON.get()) {
+            return;
+        }
+
+        try {
+            Utils.hideViewByLayoutParams(view);
+            view.setVisibility(View.GONE);
+
+            // The chip around the title is a separate parent view.
+            if (CONTAINER_ID != 0 && view.getParent() instanceof View parent && parent.getId() == CONTAINER_ID) {
+                Utils.hideViewByLayoutParams(parent);
+                parent.setVisibility(View.GONE);
+            }
+        } catch (Exception ex) {
+            Logger.printException(() -> "hideChapterTitle failure", ex);
+        }
+    }
 
     /**
-     * The 'Public' chip is laid out after its filter bar is loaded, so it's searched again until it's shown.
+     * Injection point.
      */
-    private static final long PUBLIC_CHIP_SEARCH_INTERVAL_MS = 100;
-    private static final int PUBLIC_CHIP_SEARCH_MAX_ATTEMPTS = 30;
+    public static void hideCrowdfundingBox(View view) {
+        Utils.hideViewBy0dpUnderCondition(Settings.HIDE_CROWDFUNDING_BOX, view);
+    }
 
     /**
-     * The list of the channel tab where the 'Public' chip was last selected. Selecting or deselecting
-     * a chip loads the filter bar again in the same list, so the chip is selected only once for each
-     * opened tab, and the user can deselect it.
+     * Injection point.
      */
-    private static WeakReference<View> publicChipSelectedListRef = new WeakReference<>(null);
+    public static boolean hideFloatingMicrophoneButton(final boolean original) {
+        return original || Settings.HIDE_FLOATING_MICROPHONE_BUTTON.get();
+    }
 
     /**
-     * Incremented for each filter bar loaded without the 'Public' chip selected,
-     * so only the search of the last loaded filter bar continues.
+     *
+     * Injection point.
+     * <p>
+     * Hide feed flyout menu for phone
+     *
+     * @param menuTitleCharSequence menu title
      */
-    private static int publicChipSearchId;
+    @Nullable
+    public static CharSequence hideFlyoutMenu(@Nullable CharSequence menuTitleCharSequence) {
+        if (menuTitleCharSequence == null || !Settings.HIDE_FEED_FLYOUT_MENU.get()
+                || flyoutMenuFilterStrings.isEmpty()) {
+            return menuTitleCharSequence;
+        }
+
+        String menuTitleString = menuTitleCharSequence.toString();
+
+        if (isFlyoutMenuFiltered(menuTitleString)) {
+            Logger.printDebug(() -> "Hiding: " + menuTitleString);
+            return null;
+        }
+
+        return menuTitleCharSequence;
+    }
+
+    /**
+     * Injection point.
+     * <p>
+     * hide feed flyout panel for tablet
+     *
+     * @param menuTextView          flyout text view
+     * @param menuTitleCharSequence raw text
+     */
+    public static void hideFlyoutMenu(TextView menuTextView, CharSequence menuTitleCharSequence) {
+        if (menuTitleCharSequence == null || !Settings.HIDE_FEED_FLYOUT_MENU.get()
+                || flyoutMenuFilterStrings.isEmpty()
+                || !(menuTextView.getParent() instanceof View parentView)) {
+            return;
+        }
+
+        String menuTitleString = menuTitleCharSequence.toString();
+
+        if (isFlyoutMenuFiltered(menuTitleString)) {
+            Logger.printDebug(() -> "Hiding: " + menuTitleString);
+            Utils.hideViewByLayoutParams(parentView);
+        }
+    }
+
+    /**
+     * Injection point.
+     * <p>
+     * Hide the items of the toolbar menu, such as the overflow menu of a playlist page.
+     *
+     * @param menu                  toolbar menu
+     * @param menuItemId            id of the item just added to the menu
+     * @param menuTitleCharSequence title of the item
+     */
+    public static void hideFlyoutMenu(Menu menu, int menuItemId, @Nullable CharSequence menuTitleCharSequence) {
+        if (menuTitleCharSequence == null || !Settings.HIDE_FEED_FLYOUT_MENU.get()
+                || flyoutMenuFilterStrings.isEmpty()) {
+            return;
+        }
+
+        String menuTitleString = menuTitleCharSequence.toString();
+
+        if (isFlyoutMenuFiltered(menuTitleString)) {
+            Logger.printDebug(() -> "Hiding toolbar menu item: " + menuTitleString);
+            menu.removeItem(menuItemId);
+        }
+    }
+
+    /**
+     * Injection point.
+     * <p>
+     * Leaves the filtered items out of the items of a popup menu, as the list popup menu
+     * ignores the zero height of a hidden item and only keeps its text hidden.
+     * Also called with the items that replace the placeholder of a conditional item of a menu,
+     * such as the download item, once they are loaded in the background.
+     *
+     * @param menuItems resolved items of one item of the menu
+     */
+    public static Iterable<?> hideFlyoutMenuItems(Iterable<?> menuItems) {
+        if (!Settings.HIDE_FEED_FLYOUT_MENU.get() || flyoutMenuFilterStrings.isEmpty()) {
+            return menuItems;
+        }
+
+        List<Object> shownMenuItems = new ArrayList<>();
+        for (Object menuItem : menuItems) {
+            if (menuItem instanceof FlyoutMenuItem flyoutMenuItem) {
+                CharSequence menuTitleCharSequence = flyoutMenuItem.patch_getFlyoutMenuItemTitle();
+                if (menuTitleCharSequence != null) {
+                    String menuTitleString = menuTitleCharSequence.toString();
+                    if (isFlyoutMenuFiltered(menuTitleString)) {
+                        Logger.printDebug(() -> "Hiding popup menu item: " + menuTitleString);
+                        continue;
+                    }
+                }
+            }
+            shownMenuItems.add(menuItem);
+        }
+
+        return shownMenuItems;
+    }
+
+    /**
+     * Injection point.
+     *
+     * @return If the HaTS survey of the bottom UI container should not be shown.
+     */
+    public static boolean hideHatsSurvey() {
+        return Settings.HIDE_SURVEYS.get();
+    }
+
+    /**
+     * Injection point.
+     * <p>
+     * Called with the measure spec of a row of an app bar menu. The 'Help &amp; feedback' row is
+     * measured at no height, so it takes no space in the menu.
+     */
+    public static int hideHelpFeedbackMenuRow(View row, int heightMeasureSpec) {
+        if (!Settings.HIDE_HELP_FEEDBACK_MENU.get()) {
+            return heightMeasureSpec;
+        }
+
+        try {
+            View title = row.findViewById(ResourceUtils.getIdentifier(ResourceType.ID, "title"));
+            int helpStringId = ResourceUtils.getIdentifier(ResourceType.STRING, "menu_help");
+            if (title instanceof TextView textView && helpStringId != 0
+                    && row.getContext().getString(helpStringId).contentEquals(textView.getText())) {
+                return View.MeasureSpec.makeMeasureSpec(0, View.MeasureSpec.EXACTLY);
+            }
+        } catch (Exception ex) {
+            Logger.printException(() -> "hideHelpFeedbackMenuRow failure", ex);
+        }
+
+        return heightMeasureSpec;
+    }
+
+    /**
+     * Injection point.
+     */
+    public static int hideInFeed(final int height) {
+        return Settings.HIDE_FILTER_BAR_IN_FEED.get()
+                ? 0
+                : height;
+    }
+
+    /**
+     * Injection point.
+     */
+    public static boolean hideInRelatedVideos(boolean original) {
+        return !Settings.HIDE_FILTER_BAR_IN_RELATED_VIDEOS.get() && original;
+    }
+
+    /**
+     * Injection point.
+     */
+    public static void hideInRelatedVideos(@Nullable View view) {
+        if (view == null) return;
+        Utils.hideViewUnderCondition(Settings.HIDE_FILTER_BAR_IN_RELATED_VIDEOS.get(), view);
+    }
+
+    /**
+     * Injection point.
+     */
+    public static int hideInSearch(int height) {
+        return Settings.HIDE_FILTER_BAR_IN_SEARCH.get()
+                ? 0
+                : height;
+    }
+
+    /**
+     * Injection point.
+     */
+    public static void hideLatestVideosButton(View view) {
+        Utils.hideViewUnderCondition(Settings.HIDE_LATEST_VIDEOS_BUTTON.get(), view);
+    }
 
     /**
      * Injection point.
      * Removes the 'Members only' chip from the data of the channel filter bar, so the filter bar lays out
-     * the other chips without the empty space of the hidden chip, and selects the 'Public' chip
-     * so the members only videos that can not be watched are not shown.
+     * the other chips without the empty space of the hidden chip. The chip would only show
+     * an empty list when the members only videos are hidden.
      */
     public static byte[] hideMembersOnlyChip(byte[] bytes) {
         try {
-            if (!Settings.HIDE_MEMBERS_ONLY_CHIP.get()
+            if (!Settings.HIDE_MEMBERS_ONLY_VIDEOS.get()
                     || !channelChipBarBuffer.check(bytes).isFiltered()
                     || !membersOnlyChipIdBuffer.check(bytes).isFiltered()) {
                 return bytes;
@@ -1124,7 +1808,6 @@ public final class LayoutComponentsFilter extends Filter {
                 return bytes;
             }
 
-            String group = chipField(membersOnlyChip, CHANNEL_CHIP_GROUP_FIELD);
             // The chip is the only field of its list item.
             ProtoNode membersOnlyItem = membersOnlyChip.getParent();
             if (membersOnlyItem == null) {
@@ -1132,15 +1815,6 @@ public final class LayoutComponentsFilter extends Filter {
             }
             membersOnlyItem.remove();
             Logger.printDebug(() -> "Removed 'Members only' chip");
-
-            if (group != null) {
-                for (ProtoNode chip : chips) {
-                    if (chip != membersOnlyChip && group.equals(chipField(chip, CHANNEL_CHIP_GROUP_FIELD))) {
-                        selectPublicChip(chip);
-                        break;
-                    }
-                }
-            }
 
             return ProtoNode.write(element);
         } catch (Exception ex) {
@@ -1160,135 +1834,45 @@ public final class LayoutComponentsFilter extends Filter {
     }
 
     /**
-     * Taps the 'Public' chip if it's not selected, once for each opened channel tab.
-     * Selecting a chip loads the filtered videos and then the filter bar again, with the chip selected.
+     * Injection point.
+     * Hides the mixes of the card layout (lockup.e), which have no url of the mix for
+     * {@link #filterMixPlaylists(byte[])}. The bytes of the element are removed, so its list item is
+     * removed when it's created, without the spacing of the list that an empty list item keeps.
      */
-    private static void selectPublicChip(ProtoNode publicChip) {
-        List<ProtoNode> text = ProtoNode.message(publicChip.children,
-                CHANNEL_CHIP_TEXT_FIELD, CHANNEL_CHIP_TEXT_MODEL_FIELD);
-        ProtoNode selected = ProtoNode.field(text, CHANNEL_CHIP_TEXT_SELECTED_FIELD);
-        if (selected != null && Long.valueOf(1).equals(selected.getVarint())) {
-            return;
-        }
-
-        ProtoNode labelField = ProtoNode.field(text, CHANNEL_CHIP_TEXT_LABEL_FIELD);
-        String label = labelField == null ? null : labelField.decodeText();
-        if (label == null) {
-            return;
-        }
-
-        Utils.runOnMainThread(() -> tapPublicChip(label, ++publicChipSearchId, PUBLIC_CHIP_SEARCH_MAX_ATTEMPTS));
-    }
-
-    /**
-     * Taps the 'Public' chip view, which has the chip text as its content description,
-     * unless the chip was already selected in its list.
-     */
-    private static void tapPublicChip(String label, final int searchId, final int attemptsLeft) {
+    public static byte[] hideMixCards(byte[] bytes) {
         try {
-            if (searchId != publicChipSearchId) {
-                return;
+            if (Settings.HIDE_MIX_PLAYLISTS.get() && isMixCard(bytes)) {
+                Logger.printDebug(() -> "Hiding mix playlist card");
+                return EMPTY_BYTE_ARRAY;
             }
-
-            Activity activity = Utils.getActivity();
-            if (activity == null) {
-                return;
-            }
-
-            View chip = Utils.getChildView((ViewGroup) activity.getWindow().getDecorView(), true,
-                    view -> view.isClickable() && view.isShown()
-                            && TextUtils.equals(label, view.getContentDescription()));
-            if (chip == null) {
-                if (attemptsLeft > 1) {
-                    Utils.runOnMainThreadDelayed(() -> tapPublicChip(label, searchId, attemptsLeft - 1),
-                            PUBLIC_CHIP_SEARCH_INTERVAL_MS);
-                } else {
-                    Logger.printDebug(() -> "Could not find chip: " + label);
-                }
-                return;
-            }
-
-            View list = getChannelTabList(chip);
-            if (list == null || list == publicChipSelectedListRef.get()) {
-                Logger.printDebug(() -> "Not selecting chip again in the same list: " + label);
-                return;
-            }
-            publicChipSelectedListRef = new WeakReference<>(list);
-
-            Logger.printDebug(() -> "Selecting chip: " + label);
-            chip.performClick();
         } catch (Exception ex) {
-            Logger.printException(() -> "tapPublicChip failure", ex);
+            Logger.printException(() -> "hideMixCards failure", ex);
         }
+
+        return bytes;
     }
 
     /**
-     * The chips are in a horizontal list, which is an item of the list of the channel tab.
-     * Both lists stay the same when a chip is selected, and are new for each opened tab.
-     *
-     * @return The list of the channel tab, or null if the chip is not inside two lists.
+     * @return If the element is a mix of the card layout (lockup.e), which has the id of the mix
+     *         but no url of the mix.
      */
-    @Nullable
-    private static View getChannelTabList(View chip) {
-        boolean isInChipList = false;
-        for (ViewParent parent = chip.getParent(); parent != null; parent = parent.getParent()) {
-            if (parent instanceof RecyclerView list) {
-                if (isInChipList) {
-                    return list;
-                }
-                isInChipList = true;
-            }
+    private static boolean isMixCard(byte[] buffer) throws InvalidProtocolBufferException {
+        // The mix icon is checked first, so that only the few cards with the icon are parsed.
+        final String elementText = FeedVideoCardsPatch.getElementText(buffer);
+        if (!elementText.contains(LOCKUP_TEMPLATE) || !elementText.contains(LOCKUP_MIX_ICON)) {
+            return false;
         }
-        return null;
-    }
 
-    /**
-     * Field numbers of the view models of the buttons, in the proto of the elements.
-     */
-    private static final int BUTTON_VIEW_MODEL_FIELD = 461054335;
-    private static final int SUBSCRIBE_BUTTON_VIEW_MODEL_FIELD = 518912898;
-
-    private static final ByteArrayFilterGroup pageHeaderBuffer = new ByteArrayFilterGroup(
-            null,
-            "page_header.e"
-    );
-
-    /**
-     * Ids of the page header buttons: the accessibility ids (such as 'id.sponsor_button'),
-     * or the browse id of the Premium page.
-     */
-    private static final StringFilterGroup[] pageHeaderButtonIds = {
-            new StringFilterGroup(
-                    Settings.HIDE_GET_PREMIUM_BUTTON,
-                    "SPunlimited"
-            ),
-            new StringFilterGroup(
-                    Settings.HIDE_COMMUNITY_BUTTON,
-                    "header_community_button"
-            ),
-            new StringFilterGroup(
-                    Settings.HIDE_JOIN_BUTTON,
-                    "sponsor_button"
-            ),
-            new StringFilterGroup(
-                    Settings.HIDE_STORE_BUTTON,
-                    "header_store_button"
-            )
-    };
-    private static final ByteArrayFilterGroupList pageHeaderButtonIdsBufferGroupList = new ByteArrayFilterGroupList();
-
-    static {
-        for (StringFilterGroup buttonId : pageHeaderButtonIds) {
-            pageHeaderButtonIdsBufferGroupList.addAll(
-                    new ByteArrayFilterGroup(buttonId.setting, buttonId.filters[0].toString())
-            );
+        ElementModel model = Element.parseFrom(buffer).getType().getComponentType().getModel();
+        if (!model.hasLockupModel()) {
+            return false;
         }
-    }
 
-    /**
-     * If the spacers between the channel page header buttons are hidden with the subscribe button.
-     */
-    private static volatile boolean hideChannelProfileHeaderSpacers;
+        // A video can have the id of a mix in its tap command, so the content type is checked too.
+        LockupViewModel lockup = model.getLockupModel().getViewModel().getLockupViewModel();
+        return lockup.getContentType() == LOCKUP_CONTENT_TYPE_PLAYLIST
+                && lockup.getContentId().startsWith(MIX_PLAYLIST_ID_PREFIX);
+    }
 
     /**
      * Injection point.
@@ -1383,185 +1967,6 @@ public final class LayoutComponentsFilter extends Filter {
     }
 
     /**
-     * Layout of the buttons below the posts.
-     */
-    public enum PostButtonsLayout {
-        /**
-         * The layout that the server sends.
-         */
-        SERVER,
-        /**
-         * The grouped layout of the post template, with the comment and share buttons next to the like and dislike
-         * buttons, so every account gets the same buttons and the hidden buttons can be found.
-         * The posts of the wide layout (post_base_wrapper_slim) have no grouped layout and keep their layout.
-         */
-        ENFORCED
-    }
-
-    /**
-     * Command of the comment button, which opens the comments panel of the post,
-     * at the same path below the data of the buttons in every layout of the posts.
-     */
-    private static final String POST_COMMENTS_COMMAND_PREFIX = "post-comments-";
-    private static final int[] POST_COMMENTS_COMMAND_PATH = {3, 1, 169495254, 138681778, 10, 3};
-
-    /**
-     * The root templates of the posts, which differ between accounts and screen sizes,
-     * and the command of the comment button, which every layout of the posts has.
-     */
-    private static final ByteArrayFilterGroup postBuffer = new ByteArrayFilterGroup(
-            null,
-            "_post_root",
-            "_post_responsive_root",
-            "post_base_wrapper",
-            "post_shelf_slim.e",
-            POST_COMMENTS_COMMAND_PREFIX
-    );
-
-    /**
-     * Data of the buttons below a post, in the model of the post: the like and dislike buttons,
-     * the share button, the comment button, and the field that turns on the grouped layout.
-     * The model is an extension field, which differs between the types of post, such as the images, text,
-     * polls and videos.
-     */
-    private static final int[] POST_BUTTONS_PATH = {1, 1, 5};
-    /**
-     * Lowest field number of the extension fields, such as the models of the posts.
-     */
-    private static final int POST_MODEL_MIN_FIELD = 1 << 20;
-    private static final int POST_LIKE_DISLIKE_BUTTONS_FIELD = 1;
-    private static final int POST_SHARE_BUTTON_FIELD = 2;
-    private static final int POST_COMMENT_BUTTON_FIELD = 3;
-    private static final int POST_GROUPED_LAYOUT_FIELD = 7;
-    /**
-     * The grouped layout field set to 1 (field 7, varint).
-     */
-    private static final byte[] POST_GROUPED_LAYOUT_BYTES = {0x38, 0x01};
-
-    /**
-     * Data of the buttons below a post of the wide layout (post_base_wrapper_slim), such as on tablets:
-     * the like and dislike buttons, and the fields that show the comment and the share buttons.
-     */
-    private static final int[] WIDE_POST_BUTTONS_PATH = {263835042, 4, 1, 3};
-    private static final int WIDE_POST_LIKE_BUTTON_FIELD = 7;
-    private static final int WIDE_POST_DISLIKE_BUTTON_FIELD = 8;
-    private static final int WIDE_POST_SHOW_COMMENT_BUTTON_FIELD = 9;
-    private static final int WIDE_POST_SHOW_SHARE_BUTTON_FIELD = 10;
-
-    /**
-     * Injection point.
-     * Removes the data of the hidden buttons below the posts, so the post lays out the other buttons
-     * without the space of the hidden ones, and turns on the grouped layout of the buttons.
-     * The template of the post leaves out a button without its data in every layout, also in the layouts of other
-     * accounts, which the paths of the Litho filters may not match
-     * (<a href="https://github.com/MorpheApp/morphe-patches/issues/4367">...</a>).
-     */
-    public static byte[] setPostButtons(byte[] bytes) {
-        try {
-            final boolean enforced = Settings.POST_BUTTONS_LAYOUT.get() == PostButtonsLayout.ENFORCED;
-            final boolean hideLikeDislike = Settings.HIDE_POST_LIKE_DISLIKE_BUTTONS.get();
-            final boolean hideShare = Settings.HIDE_POST_SHARE_BUTTON.get();
-            final boolean hideComment = Settings.HIDE_POST_COMMENT_BUTTON.get();
-            if ((!enforced && !hideLikeDislike && !hideShare && !hideComment)
-                    || !postBuffer.check(bytes).isFiltered()) {
-                return bytes;
-            }
-
-            List<ProtoNode> element = ProtoNode.parse(bytes);
-            if (element == null) {
-                return bytes;
-            }
-
-            // The data of the buttons is found by the command of the comment button, at any depth, such as in the
-            // layouts that wrap another layout of the post. The posts without comments are found by the paths of
-            // the known layouts.
-            List<ProtoNode> postButtons = new ArrayList<>();
-            for (ProtoNode text : ProtoNode.textNodes(element)) {
-                if (text.getText().startsWith(POST_COMMENTS_COMMAND_PREFIX)
-                        && text.pathEndsWith(POST_COMMENTS_COMMAND_PATH)) {
-                    ProtoNode buttons = text;
-                    for (int i = 0; i < POST_COMMENTS_COMMAND_PATH.length && buttons != null; i++) {
-                        buttons = buttons.getParent();
-                    }
-                    if (buttons != null && !postButtons.contains(buttons)) {
-                        postButtons.add(buttons);
-                    }
-                }
-            }
-            for (ProtoNode buttons : ProtoNode.findMessages(element, POST_BUTTONS_PATH)) {
-                assert (buttons.getParent() != null ? buttons.getParent().getParent() : null) != null;
-                ProtoNode model = buttons.getParent().getParent().getParent();
-                // Only the buttons data of a post model, which has the share or the comment button.
-                if (model != null && model.getFieldNumber() >= POST_MODEL_MIN_FIELD && buttons.children != null
-                        && (ProtoNode.field(buttons.children, POST_SHARE_BUTTON_FIELD) != null
-                        || ProtoNode.field(buttons.children, POST_COMMENT_BUTTON_FIELD) != null)
-                        && !postButtons.contains(buttons)) {
-                    postButtons.add(buttons);
-                }
-            }
-            for (ProtoNode buttons : ProtoNode.findMessages(element, WIDE_POST_BUTTONS_PATH)) {
-                if (!postButtons.contains(buttons)) {
-                    postButtons.add(buttons);
-                }
-            }
-
-            boolean modified = false;
-            for (ProtoNode buttons : postButtons) {
-                List<ProtoNode> fields = buttons.children;
-                if (fields == null) {
-                    continue;
-                }
-
-                // The wide layout shows the comment and the share buttons with flags.
-                ProtoNode showComment = ProtoNode.field(fields, WIDE_POST_SHOW_COMMENT_BUTTON_FIELD);
-                ProtoNode showShare = ProtoNode.field(fields, WIDE_POST_SHOW_SHARE_BUTTON_FIELD);
-                if (buttons.pathEndsWith(WIDE_POST_BUTTONS_PATH)
-                        || (showComment != null && showComment.getVarint() != null)
-                        || (showShare != null && showShare.getVarint() != null)) {
-                    for (ProtoNode field : new ArrayList<>(fields)) {
-                        final int fieldNumber = field.getFieldNumber();
-                        if (hideLikeDislike && (fieldNumber == WIDE_POST_LIKE_BUTTON_FIELD
-                                || fieldNumber == WIDE_POST_DISLIKE_BUTTON_FIELD)) {
-                            field.remove();
-                            modified = true;
-                        } else if (((hideComment && fieldNumber == WIDE_POST_SHOW_COMMENT_BUTTON_FIELD)
-                                || (hideShare && fieldNumber == WIDE_POST_SHOW_SHARE_BUTTON_FIELD))
-                                && field.getVarint() != null) {
-                            field.setVarint(0);
-                            modified = true;
-                        }
-                    }
-                    continue;
-                }
-
-                for (ProtoNode field : new ArrayList<>(fields)) {
-                    final int fieldNumber = field.getFieldNumber();
-                    if ((hideLikeDislike && fieldNumber == POST_LIKE_DISLIKE_BUTTONS_FIELD)
-                            || (hideShare && fieldNumber == POST_SHARE_BUTTON_FIELD)
-                            || (hideComment && fieldNumber == POST_COMMENT_BUTTON_FIELD)) {
-                        field.remove();
-                        modified = true;
-                    }
-                }
-
-                if (enforced && ProtoNode.field(fields, POST_GROUPED_LAYOUT_FIELD) == null) {
-                    byte[] data = ProtoNode.write(fields);
-                    byte[] grouped = Arrays.copyOf(data, data.length + POST_GROUPED_LAYOUT_BYTES.length);
-                    System.arraycopy(POST_GROUPED_LAYOUT_BYTES, 0, grouped, data.length, POST_GROUPED_LAYOUT_BYTES.length);
-                    buttons.setPayload(grouped);
-                    modified = true;
-                }
-            }
-
-            return modified ? ProtoNode.write(element) : bytes;
-        } catch (Exception ex) {
-            Logger.printException(() -> "setPostButtons failure", ex);
-        }
-
-        return bytes;
-    }
-
-    /**
      * @return If the button has the id of a hidden button, as the full text or after the id prefix.
      */
     private static boolean isPageHeaderButtonHidden(List<ProtoNode> button) {
@@ -1582,125 +1987,15 @@ public final class LayoutComponentsFilter extends Filter {
     /**
      * Injection point.
      */
-    public static boolean showWatermark() {
-        return !Settings.HIDE_CHANNEL_WATERMARK.get();
-    }
-
-    /**
-     * Injection point.
-     */
-    public static void hideAlbumCard(View view) {
-        Utils.hideViewBy0dpUnderCondition(Settings.HIDE_ALBUM_CARDS, view);
-    }
-
-    /**
-     * Injection point.
-     */
-    public static void hideCrowdfundingBox(View view) {
-        Utils.hideViewBy0dpUnderCondition(Settings.HIDE_CROWDFUNDING_BOX, view);
-    }
-
-    /**
-     * Injection point.
-     *
-     * @return If the HaTS survey of the bottom UI container should not be shown.
-     */
-    public static boolean hideHatsSurvey() {
-        return Settings.HIDE_SURVEYS.get();
-    }
-
-    /**
-     * Injection point.
-     *
-     * @return If every element in a box of the fullscreen engagement panel was filtered,
-     *         so the empty box with its rounded border is collapsed, such as with "Hide channel bar".
-     */
-    public static boolean isEngagementPanelBoxEmpty(ViewGroup box) {
-        final int count = box.getChildCount();
-        if (count == 0) {
-            return false;
-        }
-        for (int i = 0; i < count; i++) {
-            View child = box.getChildAt(i);
-            if (child.getVisibility() != View.GONE && child.getMeasuredHeight() > 0) {
-                return false;
+    public static Uri hideSearchTermThumbnails(View view, Uri uri) {
+        if (Settings.HIDE_SEARCH_TERM_THUMBNAILS.get()) {
+            if (view != null) {
+                Utils.hideViewByLayoutParams(view);
             }
+            return null;
         }
-        return true;
+        return uri;
     }
-
-    /**
-     * Injection point.
-     */
-    public static boolean hideFloatingMicrophoneButton(final boolean original) {
-        return original || Settings.HIDE_FLOATING_MICROPHONE_BUTTON.get();
-    }
-
-    /**
-     * Injection point.
-     */
-    public static void hideLatestVideosButton(View view) {
-        Utils.hideViewUnderCondition(Settings.HIDE_LATEST_VIDEOS_BUTTON.get(), view);
-    }
-
-    /**
-     * Injection point.
-     */
-    public static int hideInFeed(final int height) {
-        return Settings.HIDE_FILTER_BAR_IN_FEED.get()
-                ? 0
-                : height;
-    }
-
-    /**
-     * Injection point.
-     */
-    public static int hideInSearch(int height) {
-        return Settings.HIDE_FILTER_BAR_IN_SEARCH.get()
-                ? 0
-                : height;
-    }
-
-    /**
-     * Injection point.
-     */
-    public static boolean hideInRelatedVideos(boolean original) {
-        return !Settings.HIDE_FILTER_BAR_IN_RELATED_VIDEOS.get() && original;
-    }
-
-    /**
-     * Injection point.
-     */
-    public static void hideInRelatedVideos(@Nullable View view) {
-        if (view == null) return;
-        Utils.hideViewUnderCondition(Settings.HIDE_FILTER_BAR_IN_RELATED_VIDEOS.get(), view);
-    }
-
-    private static final boolean HIDE_YOUTUBE_DOODLES_ENABLED = Settings.HIDE_YOUTUBE_DOODLES.get();
-
-    /**
-     * Injection point.
-     */
-    public static void setDoodleDrawable(ImageView imageView, Drawable original) {
-        Drawable replacement = HIDE_YOUTUBE_DOODLES_ENABLED
-                ? ChangeHeaderPatch.getDrawable(original)
-                : original;
-        imageView.setImageDrawable(replacement);
-    }
-
-    private static final FrameLayout.LayoutParams EMPTY_LAYOUT_PARAMS = new FrameLayout.LayoutParams(0, 0);
-    private static final boolean HIDE_SHOW_MORE_BUTTON_ENABLED = Settings.HIDE_SHOW_MORE_BUTTON.get();
-
-    /**
-     * The ShowMoreButton should not always be hidden.
-     * According to the preference summary, only the ShowMoreButton in search results is hidden.
-     * Since the ShowMoreButton should be visible on other pages, such as channels,
-     * the original values of the Views are saved in fields.
-     */
-    private static FrameLayout.LayoutParams cachedLayoutParams;
-    private static int cachedButtonContainerMinimumHeight = -1;
-    private static int cachedPlaceHolderMinimumHeight = -1;
-    private static int cachedRootViewMinimumHeight = -1;
 
     /**
      * Injection point.
@@ -1795,66 +2090,122 @@ public final class LayoutComponentsFilter extends Filter {
 
     /**
      * Injection point.
-     * <p>
-     * The metadata of the videos of channel pages, such as "1M · 2d ago", which is not created
-     * by {@link #modifyFeedSubtitleSpan(SpannableString, float)}.
      */
-    public static CharSequence modifyVideoMetadataText(ContextInterface context, CharSequence text) {
-        try {
-            final boolean hideViewCount = Settings.HIDE_VIEW_COUNT.get();
-            final boolean hideUploadTime = Settings.HIDE_UPLOAD_TIME.get();
-            if ((!hideViewCount && !hideUploadTime) || text == null
-                    || !Utils.contains(context.patch_getPathBuilder(), VIDEO_METADATA_CONTENT_PATH)) {
-                return text;
-            }
-
-            // Only the view count and the upload time, without the channel name.
-            int[] sections = getDelimitedSubtitleSections(text);
-            if (sections == null || sections[0] != 0) {
-                return text;
-            }
-
-            SpannableStringBuilder builder = removeSubtitleSections(text, sections, hideViewCount, hideUploadTime);
-            if (hideUploadTime && !hideViewCount) {
-                // The app does not show a text of two characters or fewer here, such as "1M",
-                // so a space that is not trimmed is kept.
-                builder.append('\u00A0');
-            }
-
-            Logger.printDebug(() -> "Replacing video metadata: " + text + " with: " + builder);
-            return builder;
-        } catch (Exception ex) {
-            Logger.printException(() -> "modifyVideoMetadataText failure", ex);
-            return text;
-        }
+    public static void hideSyncButton(View view) {
+        Utils.hideViewBy0dpUnderCondition(Settings.HIDE_SYNC_BUTTON, view);
     }
 
     /**
      * Injection point.
-     * <p>
-     * The metadata of the videos of a playlist, such as "1M views • 2 years ago",
-     * which 20.51 and lower show in a text view of its own.
+     *
+     * @return If the player controls should not be shown by a vertical drag.
      */
-    public static void modifyPlaylistVideoMetadata(@Nullable TextView view) {
-        try {
-            final boolean hideViewCount = Settings.HIDE_VIEW_COUNT.get();
-            final boolean hideUploadTime = Settings.HIDE_UPLOAD_TIME.get();
-            if ((!hideViewCount && !hideUploadTime) || view == null) {
-                return;
-            }
+    public static boolean hideTapAndHoldGradient() {
+        return tapAndHoldActive && Settings.HIDE_TAP_AND_HOLD_GRADIENT.get();
+    }
 
-            CharSequence text = view.getText();
-            int[] sections = getDelimitedSubtitleSections(text);
-            if (sections == null || sections[0] != 0) {
-                return;
-            }
+    /**
+     * Injection point.
+     *
+     * @param typedString   Keywords typed in the search bar.
+     * @return              Whether the setting is enabled and the typed string is empty.
+     */
+    public static boolean hideYouMayLikeSection(String typedString) {
+        return Settings.HIDE_YOU_MAY_LIKE_SECTION.get()
+                // The 'You may like' section is only visible when no search terms are entered.
+                // To avoid unnecessary collection traversals, filtering is performed only when the typedString is empty.
+                && Utils.isEmpty(typedString);
+    }
 
-            SpannableStringBuilder builder = removeSubtitleSections(text, sections, hideViewCount, hideUploadTime);
-            Logger.printDebug(() -> "Replacing playlist video metadata: " + text + " with: " + builder);
-            view.setText(builder);
-        } catch (Exception ex) {
-            Logger.printException(() -> "modifyPlaylistVideoMetadata failure", ex);
+    /**
+     * @return If the text is the text of a part of the metadata of a card (lockup.e).
+     */
+    public static boolean isCardMetadataText(ProtoNode text) {
+        return text.pathEndsWith(CONTENT_METADATA_FIELD, METADATA_ROW_FIELD, METADATA_PART_FIELD,
+                METADATA_PART_TEXT_FIELD, METADATA_PART_TEXT_CONTENT_FIELD);
+    }
+
+    /**
+     * @return If the text is the view count of the metadata of a card, which has the play icon.
+     */
+    public static boolean isCardViewCountText(ProtoNode text) {
+        if (!isCardMetadataText(text)) {
+            return false;
         }
+        ProtoNode attributedText = text.getParent();
+        return attributedText != null && isCardViewCountPart(attributedText.getParent());
+    }
+
+    private static boolean isCardViewCountPart(@Nullable ProtoNode part) {
+        if (part == null || part.getFieldNumber() != METADATA_PART_FIELD) {
+            return false;
+        }
+        ProtoNode icon = ProtoNode.field(part.children, METADATA_PART_ICON_FIELD);
+        ProtoNode iconName = icon == null ? null : ProtoNode.field(icon.children, METADATA_PART_ICON_NAME_FIELD);
+        return iconName != null && iconName.isText() && iconName.getText().contains(VIEW_COUNT_ICON);
+    }
+
+    /**
+     * Injection point.
+     *
+     * @return If every element in a box of the fullscreen engagement panel was filtered,
+     *         so the empty box with its rounded border is collapsed, such as with "Hide channel bar".
+     */
+    public static boolean isEngagementPanelBoxEmpty(ViewGroup box) {
+        final int count = box.getChildCount();
+        if (count == 0) {
+            return false;
+        }
+        for (int i = 0; i < count; i++) {
+            View child = box.getChildAt(i);
+            if (child.getVisibility() != View.GONE && child.getMeasuredHeight() > 0) {
+                return false;
+            }
+        }
+        return true;
+    }
+
+    /**
+     * The download item shows a placeholder while the state of the download is loaded in the background,
+     * and the app then replaces the placeholder with the items of that state, such as the download item
+     * or the items of a downloaded video. The placeholder is therefore never filtered, otherwise the menu
+     * leaves it out and never shows the items it is replaced with. Those items are filtered instead.
+     */
+    public static boolean isFlyoutMenuFiltered(String menuTitle) {
+        for (String filter : flyoutMenuFilterStrings) {
+            if (menuTitle.equalsIgnoreCase(filter)) {
+                return true;
+            }
+        }
+
+        return false;
+    }
+
+    /**
+     * @return If the Hide layout components patch is included, so its settings can be changed.
+     */
+    @SuppressWarnings("SameReturnValue")
+    public static boolean isPatchIncluded() {
+        return false; // Modified during patching.
+    }
+
+    /**
+     * Injection point.
+     *
+     * @param searchTerm    This class contains information related to search terms.
+     *                      The {@code toString()} method of this class overrides the search term.
+     * @param endpoint      Endpoint related with the search term.
+     *                      For search history, this value is:
+     *                      '/complete/deleteitems?client=youtube-android-pb&delq=${searchTerm}&deltok=${token}'.
+     *                      For search suggestions, this value is null or empty.
+     * @return              Whether search term is a search history or not.
+     */
+    public static boolean isSearchHistory(Object searchTerm, String endpoint) {
+        boolean isSearchHistory = endpoint != null && endpoint.contains("/delete");
+        if (!isSearchHistory) {
+            Logger.printDebug(() -> "Remove search suggestion: " + searchTerm);
+        }
+        return isSearchHistory;
     }
 
     /**
@@ -1999,171 +2350,88 @@ public final class LayoutComponentsFilter extends Filter {
     }
 
     /**
-     *
      * Injection point.
      * <p>
-     * Hide feed flyout menu for phone
-     *
-     * @param menuTitleCharSequence menu title
+     * The metadata of the videos of a playlist, such as "1M views • 2 years ago",
+     * which 20.51 and lower show in a text view of its own.
      */
-    @Nullable
-    public static CharSequence hideFlyoutMenu(@Nullable CharSequence menuTitleCharSequence) {
-        if (menuTitleCharSequence == null || !Settings.HIDE_FEED_FLYOUT_MENU.get()
-                || flyoutMenuFilterStrings.isEmpty()) {
-            return menuTitleCharSequence;
-        }
-
-        String menuTitleString = menuTitleCharSequence.toString();
-
-        if (isFlyoutMenuFiltered(menuTitleString)) {
-            Logger.printDebug(() -> "Hiding: " + menuTitleString);
-            return null;
-        }
-
-        return menuTitleCharSequence;
-    }
-
-    /**
-     * Injection point.
-     * <p>
-     * hide feed flyout panel for tablet
-     *
-     * @param menuTextView          flyout text view
-     * @param menuTitleCharSequence raw text
-     */
-    public static void hideFlyoutMenu(TextView menuTextView, CharSequence menuTitleCharSequence) {
-        if (menuTitleCharSequence == null || !Settings.HIDE_FEED_FLYOUT_MENU.get()
-                || flyoutMenuFilterStrings.isEmpty()
-                || !(menuTextView.getParent() instanceof View parentView)) {
-            return;
-        }
-
-        String menuTitleString = menuTitleCharSequence.toString();
-
-        if (isFlyoutMenuFiltered(menuTitleString)) {
-            Logger.printDebug(() -> "Hiding: " + menuTitleString);
-            Utils.hideViewByLayoutParams(parentView);
-        }
-    }
-
-    /**
-     * Item of a menu, such as the items of the popup menus.
-     */
-    public interface FlyoutMenuItem {
-        @Nullable
-        CharSequence patch_getFlyoutMenuItemTitle();
-    }
-
-    /**
-     * Injection point.
-     * <p>
-     * Leaves the filtered items out of the items of a popup menu, as the list popup menu
-     * ignores the zero height of a hidden item and only keeps its text hidden.
-     *
-     * @param menuItems resolved items of one item of the menu
-     */
-    public static Iterable<?> hideFlyoutMenuItems(Iterable<?> menuItems) {
-        if (!Settings.HIDE_FEED_FLYOUT_MENU.get() || flyoutMenuFilterStrings.isEmpty()) {
-            return menuItems;
-        }
-
-        List<Object> shownMenuItems = new ArrayList<>();
-        for (Object menuItem : menuItems) {
-            if (menuItem instanceof FlyoutMenuItem flyoutMenuItem) {
-                CharSequence menuTitleCharSequence = flyoutMenuItem.patch_getFlyoutMenuItemTitle();
-                if (menuTitleCharSequence != null) {
-                    String menuTitleString = menuTitleCharSequence.toString();
-                    if (isFlyoutMenuFiltered(menuTitleString)) {
-                        Logger.printDebug(() -> "Hiding popup menu item: " + menuTitleString);
-                        continue;
-                    }
-                }
+    public static void modifyPlaylistVideoMetadata(@Nullable TextView view) {
+        try {
+            final boolean hideViewCount = Settings.HIDE_VIEW_COUNT.get();
+            final boolean hideUploadTime = Settings.HIDE_UPLOAD_TIME.get();
+            if ((!hideViewCount && !hideUploadTime) || view == null) {
+                return;
             }
-            shownMenuItems.add(menuItem);
-        }
 
-        return shownMenuItems;
+            CharSequence text = view.getText();
+            int[] sections = getDelimitedSubtitleSections(text);
+            if (sections == null || sections[0] != 0) {
+                return;
+            }
+
+            SpannableStringBuilder builder = removeSubtitleSections(text, sections, hideViewCount, hideUploadTime);
+            Logger.printDebug(() -> "Replacing playlist video metadata: " + text + " with: " + builder);
+            view.setText(builder);
+        } catch (Exception ex) {
+            Logger.printException(() -> "modifyPlaylistVideoMetadata failure", ex);
+        }
     }
 
     /**
      * Injection point.
      * <p>
-     * Hide the items of the toolbar menu, such as the overflow menu of a playlist page.
-     *
-     * @param menu                  toolbar menu
-     * @param menuItemId            id of the item just added to the menu
-     * @param menuTitleCharSequence title of the item
+     * The metadata of the videos of channel pages, such as "1M · 2d ago", which is not created
+     * by {@link #modifyFeedSubtitleSpan(SpannableString, float)}.
      */
-    public static void hideFlyoutMenu(Menu menu, int menuItemId, @Nullable CharSequence menuTitleCharSequence) {
-        if (menuTitleCharSequence == null || !Settings.HIDE_FEED_FLYOUT_MENU.get()
-                || flyoutMenuFilterStrings.isEmpty()) {
-            return;
-        }
+    public static CharSequence modifyVideoMetadataText(ContextInterface context, CharSequence text) {
+        try {
+            final boolean hideViewCount = Settings.HIDE_VIEW_COUNT.get();
+            final boolean hideUploadTime = Settings.HIDE_UPLOAD_TIME.get();
+            if ((!hideViewCount && !hideUploadTime) || text == null
+                    || !Utils.contains(context.patch_getPathBuilder(), VIDEO_METADATA_CONTENT_PATH)) {
+                return text;
+            }
 
-        String menuTitleString = menuTitleCharSequence.toString();
+            // Only the view count and the upload time, without the channel name.
+            int[] sections = getDelimitedSubtitleSections(text);
+            if (sections == null || sections[0] != 0) {
+                return text;
+            }
 
-        if (isFlyoutMenuFiltered(menuTitleString)) {
-            Logger.printDebug(() -> "Hiding toolbar menu item: " + menuTitleString);
-            menu.removeItem(menuItemId);
+            SpannableStringBuilder builder = removeSubtitleSections(text, sections, hideViewCount, hideUploadTime);
+            if (hideUploadTime && !hideViewCount) {
+                // The app does not show a text of two characters or fewer here, such as "1M",
+                // so a space that is not trimmed is kept.
+                builder.append('\u00A0');
+            }
+
+            Logger.printDebug(() -> "Replacing video metadata: " + text + " with: " + builder);
+            return builder;
+        } catch (Exception ex) {
+            Logger.printException(() -> "modifyVideoMetadataText failure", ex);
+            return text;
         }
     }
 
     /**
-     * The download item shows a placeholder while the state of the download is loaded in the background,
-     * and shows its real text only about a second after the menu opens. A filter of the download text
-     * therefore also hides the placeholder, otherwise the item is shown and then collapses.
-     */
-    public static boolean isFlyoutMenuFiltered(String menuTitle) {
-        final boolean isDownloadPlaceholder = menuTitle.equals(ResourceUtils.getString("menu_offline_placeholder"));
-
-        for (String filter : flyoutMenuFilterStrings) {
-            if (menuTitle.equalsIgnoreCase(filter)) {
-                return true;
-            }
-            if (isDownloadPlaceholder) {
-                for (String downloadText : FLYOUT_DOWNLOAD_TEXTS) {
-                    if (ResourceUtils.getStringIdentifier(downloadText) != 0
-                            && filter.equalsIgnoreCase(ResourceUtils.getString(downloadText))) {
-                        return true;
-                    }
-                }
-            }
-        }
-
-        return false;
-    }
-
-    /**
-     *
      * Injection point.
-     * <p>
-     * Rather than simply hiding the channel tab view, completely removes channel tab from list.
-     * If a channel tab is removed from the list, users will not be able to open it by swiping.
-     *
-     * @param channelTabText Text assigned to the channel tab, such as "Shorts", "Playlists",
-     *                       "Community", "Store". This text follows the user's language.
-     * @return Whether to remove the channel tab from the list.
      */
-    public static boolean hideChannelTab(@Nullable String channelTabText) {
-        if (!Utils.isNotEmpty(channelTabText) || !Settings.HIDE_CHANNEL_TAB.get()
-                || channelTabFilterStrings.isEmpty()) {
-            return false;
-        }
+    public static void onTapAndHoldEnd() {
+        tapAndHoldActive = false;
+    }
 
-        // A page without tabs is blank. The last tab is kept, as 21.44+ also shows
-        // the Home feed as a page with a single "Home" tab.
-        List<?> tabs = channelTabs;
-        if (tabs != null && tabs.size() <= 1) {
-            return false;
-        }
+    /**
+     * Injection point.
+     */
+    public static void onTapAndHoldStart() {
+        tapAndHoldActive = true;
+    }
 
-        for (String filter : channelTabFilterStrings) {
-            if (channelTabText.equalsIgnoreCase(filter)) {
-                return true;
-            }
-        }
-
-        return false;
+    /**
+     * Injection point.
+     */
+    public static void setBrowseId(@Nullable String id) {
+        browseId = id == null ? "" : id;
     }
 
     /**
@@ -2181,157 +2449,137 @@ public final class LayoutComponentsFilter extends Filter {
 
     /**
      * Injection point.
-     * <p>
-     * Removing channel tabs shifts the remaining tabs, so the index of the tab to select
-     * (such as the Videos tab opened from a video description) must be remapped.
-     * If the tab to select is hidden, the next visible tab is selected instead.
-     *
-     * @param selectedIndex Index of the tab to select, relative to all channel tabs.
-     * @return Index of the tab to select, relative to the visible channel tabs.
      */
-    public static int getChannelTabSelectedIndex(int selectedIndex) {
-        List<?> tabs = channelTabs;
-        List<?> originalTabs = originalChannelTabs;
-        channelTabs = null;
-        originalChannelTabs = null;
+    public static void setDoodleDrawable(ImageView imageView, Drawable original) {
+        Drawable replacement = HIDE_YOUTUBE_DOODLES_ENABLED
+                ? ChangeHeaderPatch.getDrawable(original)
+                : original;
+        imageView.setImageDrawable(replacement);
+    }
 
+    /**
+     * Injection point.
+     * Removes the data of the hidden buttons below the posts, so the post lays out the other buttons
+     * without the space of the hidden ones, and turns on the grouped layout of the buttons.
+     * The template of the post leaves out a button without its data in every layout, also in the layouts of other
+     * accounts, which the paths of the Litho filters may not match
+     * (<a href="https://github.com/MorpheApp/morphe-patches/issues/4367">...</a>).
+     */
+    public static byte[] setPostButtons(byte[] bytes) {
         try {
-            if (tabs == null || originalTabs == null || tabs.isEmpty()
-                    || tabs.size() == originalTabs.size()
-                    || selectedIndex < 0 || selectedIndex >= originalTabs.size()) {
-                return selectedIndex;
+            final boolean enforced = Settings.POST_BUTTONS_LAYOUT.get() == PostButtonsLayout.ENFORCED;
+            final boolean hideLikeDislike = Settings.HIDE_POST_LIKE_DISLIKE_BUTTONS.get();
+            final boolean hideShare = Settings.HIDE_POST_SHARE_BUTTON.get();
+            final boolean hideComment = Settings.HIDE_POST_COMMENT_BUTTON.get();
+            if ((!enforced && !hideLikeDislike && !hideShare && !hideComment)
+                    || !postBuffer.check(bytes).isFiltered()) {
+                return bytes;
             }
 
-            int visibleIndex = 0;
-            for (int i = 0; i < selectedIndex; i++) {
-                if (tabs.contains(originalTabs.get(i))) {
-                    visibleIndex++;
-                }
+            List<ProtoNode> element = ProtoNode.parse(bytes);
+            if (element == null) {
+                return bytes;
             }
 
-            return Math.min(visibleIndex, tabs.size() - 1);
-        } catch (Exception ex) {
-            Logger.printException(() -> "getChannelTabSelectedIndex failure", ex);
-            return selectedIndex;
-        }
-    }
-
-    /**
-     * Injection point.
-     */
-    public static Uri hideSearchTermThumbnails(View view, Uri uri) {
-        if (Settings.HIDE_SEARCH_TERM_THUMBNAILS.get()) {
-            if (view != null) {
-                Utils.hideViewByLayoutParams(view);
-            }
-            return null;
-        }
-        return uri;
-    }
-
-    /**
-     * Injection point.
-     *
-     * @param typedString   Keywords typed in the search bar.
-     * @return              Whether the setting is enabled and the typed string is empty.
-     */
-    public static boolean hideYouMayLikeSection(String typedString) {
-        return Settings.HIDE_YOU_MAY_LIKE_SECTION.get()
-                // The 'You may like' section is only visible when no search terms are entered.
-                // To avoid unnecessary collection traversals, filtering is performed only when the typedString is empty.
-                && Utils.isEmpty(typedString);
-    }
-
-    /**
-     * Injection point.
-     *
-     * @param searchTerm    This class contains information related to search terms.
-     *                      The {@code toString()} method of this class overrides the search term.
-     * @param endpoint      Endpoint related with the search term.
-     *                      For search history, this value is:
-     *                      '/complete/deleteitems?client=youtube-android-pb&delq=${searchTerm}&deltok=${token}'.
-     *                      For search suggestions, this value is null or empty.
-     * @return              Whether search term is a search history or not.
-     */
-    public static boolean isSearchHistory(Object searchTerm, String endpoint) {
-        boolean isSearchHistory = endpoint != null && endpoint.contains("/delete");
-        if (!isSearchHistory) {
-            Logger.printDebug(() -> "Remove search suggestion: " + searchTerm);
-        }
-        return isSearchHistory;
-    }
-
-    private static final List<String> accountMenuFilterStrings = Utils.getFilterStrings(Settings.HIDE_ACCOUNT_MENU_FILTER_STRINGS);
-    private static final int[] accountTopItemDepths = new int[]{3, 2}; // Start from the highest depth to avoid hiding the wrong parent first
-    private static final int[] accountBottomItemModernDepths = new int[]{4, 3}; // Start from the highest depth to avoid hiding the wrong parent first
-    private static final int[] accountBottomItemLegacyDepths = new int[]{3, 2}; // Start from the highest depth to avoid hiding the wrong parent first
-
-    /**
-     * Injection point.
-     */
-    public static void hideAccountTopItem(View view, CharSequence menuTitleCharSequence) {
-        hideAccountItem(view, menuTitleCharSequence, accountTopItemDepths);
-    }
-
-    /**
-     * Injection point.
-     */
-    public static void hideAccountBottomItemModern(View view, CharSequence menuTitleCharSequence) {
-        hideAccountItem(view, menuTitleCharSequence, accountBottomItemModernDepths);
-    }
-
-    /**
-     * Injection point.
-     */
-    public static void hideAccountBottomItemLegacy(View view, CharSequence menuTitleCharSequence) {
-        hideAccountItem(view, menuTitleCharSequence, accountBottomItemLegacyDepths);
-    }
-
-    private static void hideAccountItem(View textView, CharSequence menuTitleCharSequence, int[] depths) {
-        try {
-            if (!Settings.HIDE_ACCOUNT_MENU.get() || menuTitleCharSequence == null) return;
-            if (accountMenuFilterStrings.isEmpty()) return;
-
-            String menuTitleString = menuTitleCharSequence.toString();
-
-            boolean matches = false;
-            String menuTitleLower = menuTitleString.toLowerCase(Locale.ROOT);
-            for (String filter : accountMenuFilterStrings) {
-                if (menuTitleLower.contains(filter.toLowerCase(Locale.ROOT))) {
-                    matches = true;
-                    break;
-                }
-            }
-            if (!matches) return;
-
-            // Not all versions have the same depth. So perform a scan
-            // along all available depths, to find the right one.
-            for (int depth : depths) {
-                ViewParent parent = Utils.getParentView(textView, depth);
-                if (parent instanceof View current) {
-                    Utils.hideViewByLayoutParams(current);
-                    current.setVisibility(View.GONE);
-                    if (current.getLayoutParams() instanceof ViewGroup.MarginLayoutParams marginParams) {
-                        marginParams.setMargins(0, 0, 0, 0);
-                        current.setLayoutParams(marginParams);
+            // The data of the buttons is found by the command of the comment button, at any depth, such as in the
+            // layouts that wrap another layout of the post. The posts without comments are found by the paths of
+            // the known layouts.
+            List<ProtoNode> postButtons = new ArrayList<>();
+            for (ProtoNode text : ProtoNode.textNodes(element)) {
+                if (text.getText().startsWith(POST_COMMENTS_COMMAND_PREFIX)
+                        && text.pathEndsWith(POST_COMMENTS_COMMAND_PATH)) {
+                    ProtoNode buttons = text;
+                    for (int i = 0; i < POST_COMMENTS_COMMAND_PATH.length && buttons != null; i++) {
+                        buttons = buttons.getParent();
+                    }
+                    if (buttons != null && !postButtons.contains(buttons)) {
+                        postButtons.add(buttons);
                     }
                 }
             }
+            for (ProtoNode buttons : ProtoNode.findMessages(element, POST_BUTTONS_PATH)) {
+                assert (buttons.getParent() != null ? buttons.getParent().getParent() : null) != null;
+                ProtoNode model = buttons.getParent().getParent().getParent();
+                // Only the buttons data of a post model, which has the share or the comment button.
+                if (model != null && model.getFieldNumber() >= POST_MODEL_MIN_FIELD && buttons.children != null
+                        && (ProtoNode.field(buttons.children, POST_SHARE_BUTTON_FIELD) != null
+                        || ProtoNode.field(buttons.children, POST_COMMENT_BUTTON_FIELD) != null)
+                        && !postButtons.contains(buttons)) {
+                    postButtons.add(buttons);
+                }
+            }
+            for (ProtoNode buttons : ProtoNode.findMessages(element, WIDE_POST_BUTTONS_PATH)) {
+                if (!postButtons.contains(buttons)) {
+                    postButtons.add(buttons);
+                }
+            }
+
+            boolean modified = false;
+            for (ProtoNode buttons : postButtons) {
+                List<ProtoNode> fields = buttons.children;
+                if (fields == null) {
+                    continue;
+                }
+
+                // The wide layout shows the comment and the share buttons with flags.
+                ProtoNode showComment = ProtoNode.field(fields, WIDE_POST_SHOW_COMMENT_BUTTON_FIELD);
+                ProtoNode showShare = ProtoNode.field(fields, WIDE_POST_SHOW_SHARE_BUTTON_FIELD);
+                if (buttons.pathEndsWith(WIDE_POST_BUTTONS_PATH)
+                        || (showComment != null && showComment.getVarint() != null)
+                        || (showShare != null && showShare.getVarint() != null)) {
+                    for (ProtoNode field : new ArrayList<>(fields)) {
+                        final int fieldNumber = field.getFieldNumber();
+                        if (hideLikeDislike && (fieldNumber == WIDE_POST_LIKE_BUTTON_FIELD
+                                || fieldNumber == WIDE_POST_DISLIKE_BUTTON_FIELD)) {
+                            field.remove();
+                            modified = true;
+                        } else if (((hideComment && fieldNumber == WIDE_POST_SHOW_COMMENT_BUTTON_FIELD)
+                                || (hideShare && fieldNumber == WIDE_POST_SHOW_SHARE_BUTTON_FIELD))
+                                && field.getVarint() != null) {
+                            field.setVarint(0);
+                            modified = true;
+                        }
+                    }
+                    continue;
+                }
+
+                for (ProtoNode field : new ArrayList<>(fields)) {
+                    final int fieldNumber = field.getFieldNumber();
+                    if ((hideLikeDislike && fieldNumber == POST_LIKE_DISLIKE_BUTTONS_FIELD)
+                            || (hideShare && fieldNumber == POST_SHARE_BUTTON_FIELD)
+                            || (hideComment && fieldNumber == POST_COMMENT_BUTTON_FIELD)) {
+                        field.remove();
+                        modified = true;
+                    }
+                }
+
+                if (enforced && ProtoNode.field(fields, POST_GROUPED_LAYOUT_FIELD) == null) {
+                    byte[] data = ProtoNode.write(fields);
+                    byte[] grouped = Arrays.copyOf(data, data.length + POST_GROUPED_LAYOUT_BYTES.length);
+                    System.arraycopy(POST_GROUPED_LAYOUT_BYTES, 0, grouped, data.length, POST_GROUPED_LAYOUT_BYTES.length);
+                    buttons.setPayload(grouped);
+                    modified = true;
+                }
+            }
+
+            return modified ? ProtoNode.write(element) : bytes;
         } catch (Exception ex) {
-            Logger.printException(() -> "hideAccountItem failure", ex);
+            Logger.printException(() -> "setPostButtons failure", ex);
         }
+
+        return bytes;
     }
 
     /**
      * Injection point.
+     * <p>
+     * Older app targets always show the button next to the timestamp,
+     * and show the chapter title in it separately.
+     *
+     * @return If the chapter title is shown.
      */
-    public static void hideChaptersTimelineButton(View view) {
-        // The button shows either the chapter or 'In this video', so it is removed only if both are hidden.
-        // Otherwise, it is hidden by showTimeBarEntryPoint(boolean, boolean).
-        if (view != null && Settings.HIDE_CHAPTERS_BUTTON.get() && Settings.HIDE_IN_THIS_VIDEO_BUTTON.get()) {
-            Utils.hideViewByLayoutParams(view);
-            view.setVisibility(View.GONE);
-        }
+    public static boolean showTimeBarChapterTitle(boolean show) {
+        return show && !Settings.HIDE_CHAPTERS_BUTTON.get();
     }
 
     /**
@@ -2357,18 +2605,6 @@ public final class LayoutComponentsFilter extends Filter {
      * Injection point.
      * <p>
      * Older app targets always show the button next to the timestamp,
-     * and show the chapter title in it separately.
-     *
-     * @return If the chapter title is shown.
-     */
-    public static boolean showTimeBarChapterTitle(boolean show) {
-        return show && !Settings.HIDE_CHAPTERS_BUTTON.get();
-    }
-
-    /**
-     * Injection point.
-     * <p>
-     * Older app targets always show the button next to the timestamp,
      * and show 'In this video' in it separately.
      *
      * @return If 'In this video' is shown.
@@ -2379,86 +2615,8 @@ public final class LayoutComponentsFilter extends Filter {
 
     /**
      * Injection point.
-     * <p>
-     * Some app targets show the chapter title next to the timestamp as its own view, instead
-     * of inside the entry point button hidden by {@link #hideChaptersTimelineButton(View)}.
      */
-    public static void hideChapterTitle(View view) {
-        if (view == null || !Settings.HIDE_CHAPTERS_BUTTON.get()) {
-            return;
-        }
-
-        try {
-            Utils.hideViewByLayoutParams(view);
-            view.setVisibility(View.GONE);
-
-            // The chip around the title is a separate parent view.
-            if (CONTAINER_ID != 0 && view.getParent() instanceof View parent && parent.getId() == CONTAINER_ID) {
-                Utils.hideViewByLayoutParams(parent);
-                parent.setVisibility(View.GONE);
-            }
-        } catch (Exception ex) {
-            Logger.printException(() -> "hideChapterTitle failure", ex);
-        }
-    }
-
-    /**
-     * Injection point.
-     * <p>
-     * Called with the measure spec of a row of an app bar menu. The 'Help &amp; feedback' row is
-     * measured at no height, so it takes no space in the menu.
-     */
-    public static int hideHelpFeedbackMenuRow(View row, int heightMeasureSpec) {
-        if (!Settings.HIDE_HELP_FEEDBACK_MENU.get()) {
-            return heightMeasureSpec;
-        }
-
-        try {
-            View title = row.findViewById(ResourceUtils.getIdentifier(ResourceType.ID, "title"));
-            int helpStringId = ResourceUtils.getIdentifier(ResourceType.STRING, "menu_help");
-            if (title instanceof TextView textView && helpStringId != 0
-                    && row.getContext().getString(helpStringId).contentEquals(textView.getText())) {
-                return View.MeasureSpec.makeMeasureSpec(0, View.MeasureSpec.EXACTLY);
-            }
-        } catch (Exception ex) {
-            Logger.printException(() -> "hideHelpFeedbackMenuRow failure", ex);
-        }
-
-        return heightMeasureSpec;
-    }
-
-    /**
-     * Injection point.
-     */
-    public static void hideSyncButton(View view) {
-        Utils.hideViewBy0dpUnderCondition(Settings.HIDE_SYNC_BUTTON, view);
-    }
-
-    /**
-     * Touch and playback speed callbacks all run on the main thread.
-     */
-    private static boolean tapAndHoldActive;
-
-    /**
-     * Injection point.
-     */
-    public static void onTapAndHoldStart() {
-        tapAndHoldActive = true;
-    }
-
-    /**
-     * Injection point.
-     */
-    public static void onTapAndHoldEnd() {
-        tapAndHoldActive = false;
-    }
-
-    /**
-     * Injection point.
-     *
-     * @return If the player controls should not be shown by a vertical drag.
-     */
-    public static boolean hideTapAndHoldGradient() {
-        return tapAndHoldActive && Settings.HIDE_TAP_AND_HOLD_GRADIENT.get();
+    public static boolean showWatermark() {
+        return !Settings.HIDE_CHANNEL_WATERMARK.get();
     }
 }

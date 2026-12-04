@@ -36,6 +36,7 @@ import android.widget.LinearLayout;
 import android.widget.ScrollView;
 import android.widget.TextView;
 
+import androidx.annotation.NonNull;
 import androidx.annotation.Nullable;
 
 import java.io.IOException;
@@ -234,7 +235,7 @@ final class DeArrowVoteDialog {
 
         LinearLayout listLayout = new LinearLayout(context);
         listLayout.setOrientation(LinearLayout.VERTICAL);
-        listLayout.addView(createMessage(context, str("morphe_dearrow_vote_loading"), foregroundColor));
+        listLayout.addView(createMessage(context, str("morphe_loading"), foregroundColor));
 
         ScrollView scrollView = SheetBottomDialog.createCappedScrollView(context);
         scrollView.addView(listLayout);
@@ -252,14 +253,12 @@ final class DeArrowVoteDialog {
 
         // The original title is filled in when fetched.
         final String[] originalTitle = {null};
-        Button newTitleButton = CustomDialog.createButton(context, null,
+        Button newTitleButton = CustomDialog.createAccentButton(context,
                 str("morphe_dearrow_vote_new_title"),
-                () -> showNewTitleDialog(context, dialog, videoId, originalTitle[0], videoLength),
-                true, false);
-        Button newThumbnailButton = CustomDialog.createButton(context, null,
+                () -> showNewTitleDialog(context, dialog, videoId, originalTitle[0], videoLength));
+        Button newThumbnailButton = CustomDialog.createButton(context,
                 str("morphe_dearrow_vote_new_thumbnail"),
-                () -> showNewThumbnailDialog(context, dialog, playerButton, videoId, videoLength),
-                false, false);
+                () -> showNewThumbnailDialog(context, dialog, playerButton, videoId, videoLength));
         // The new thumbnail dialog shows the frame in the player, which is elsewhere while missing frames are copied.
         missingFrames.setDisabledWhileCopying(newThumbnailButton);
 
@@ -498,10 +497,10 @@ final class DeArrowVoteDialog {
             textLayout.addView(detailsView);
         }
 
-        row.addView(createVoteButton(context, UPVOTE_ICON, str("morphe_dearrow_vote_upvote"), foregroundColor,
+        row.addView(createVoteButton(context, UPVOTE_ICON, str("morphe_vote_upvote"), foregroundColor,
                 () -> voteAction.vote(false)));
         if (canDownvote) {
-            row.addView(createVoteButton(context, DOWNVOTE_ICON, str("morphe_dearrow_vote_downvote"), foregroundColor,
+            row.addView(createVoteButton(context, DOWNVOTE_ICON, str("morphe_vote_downvote"), foregroundColor,
                     () -> voteAction.vote(true)));
         }
         return row;
@@ -615,12 +614,10 @@ final class DeArrowVoteDialog {
                 editText.setSelection(editText.length());
             }
 
-            Dialog dialog = CustomDialog.create(context,
-                    str("morphe_dearrow_vote_new_title"),
-                    null,
-                    editText,
-                    str("morphe_dearrow_vote_submit"),
-                    () -> {
+            Dialog dialog = new CustomDialog.Builder(context)
+                    .setTitle(str("morphe_dearrow_vote_new_title"))
+                    .setEditText(editText)
+                    .setOkButton(str("morphe_submit"), () -> {
                         String title = editText.getText().toString().trim();
                         if (title.isEmpty()) {
                             return;
@@ -628,12 +625,9 @@ final class DeArrowVoteDialog {
                         final boolean original = title.equals(originalTitle);
                         vote(context, sheet, videoId, false, () -> DeArrowVoteRequest.voteTitle(
                                 videoId, title, original, false, videoLength));
-                    },
-                    () -> {},
-                    null,
-                    null,
-                    false
-            ).first;
+                    })
+                    .setCancelButton()
+                    .build().getDialog();
             // Shows the keyboard, so the title can be edited right away.
             Window window = dialog.getWindow();
             if (window != null) {
@@ -666,17 +660,13 @@ final class DeArrowVoteDialog {
                     chosen.videoTime = videoTime;
                     chosen.image = image;
 
-                    var dialogPair = CustomDialog.create(context,
-                            str("morphe_dearrow_vote_new_thumbnail"),
-                            null,
-                            null,
-                            str("morphe_dearrow_vote_submit"),
-                            () -> submitFrame(context, sheet, videoId, videoLength, chosen.videoTime, chosen.image),
-                            () -> {},
-                            null,
-                            null,
-                            false
-                    );
+                    CustomDialog dialog = new CustomDialog.Builder(context)
+                            .setTitle(str("morphe_dearrow_vote_new_thumbnail"))
+                            .setOkButton(str("morphe_submit"),
+                                    () -> submitFrame(context, sheet, videoId, videoLength,
+                                            chosen.videoTime, chosen.image))
+                            .setCancelButton()
+                            .build();
 
                     TextView messageView = new TextView(context);
                     messageView.setTextSize(16);
@@ -690,17 +680,7 @@ final class DeArrowVoteDialog {
                             LinearLayout.LayoutParams.MATCH_PARENT, LinearLayout.LayoutParams.WRAP_CONTENT);
                     imageParams.setMargins(0, Dim.dp16, 0, 0);
 
-                    Runnable updateViews = () -> {
-                        String message = str("morphe_dearrow_vote_current_frame_content",
-                                formatTime(chosen.videoTime / 1000.0));
-                        if (VideoState.getCurrent() == VideoState.PLAYING) {
-                            message += "\n\n" + str("morphe_dearrow_vote_current_frame_playing");
-                        }
-                        messageView.setText(message);
-                        imageView.setImageBitmap(chosen.image);
-                        imageView.setVisibility(chosen.image == null ? View.GONE : View.VISIBLE);
-                    };
-                    updateViews.run();
+                    Runnable updateViews = getUpdateViews(chosen, messageView, imageView);
 
                     final long fineStep = Settings.DEARROW_VOTE_TIME_STEP.get();
                     final long[] steps = {-FRAME_STEP_LARGE_MILLISECONDS, -fineStep,
@@ -709,9 +689,8 @@ final class DeArrowVoteDialog {
                     stepRow.setOrientation(LinearLayout.HORIZONTAL);
                     for (int i = 0, count = steps.length; i < count; i++) {
                         final long step = steps[i];
-                        Button button = CustomDialog.createButton(context, null, formatFrameStep(step),
-                                () -> stepFrame(playerButton, chosen, step, videoLength, updateViews),
-                                false, false);
+                        Button button = CustomDialog.createButton(context, formatFrameStep(step),
+                                () -> stepFrame(playerButton, chosen, step, videoLength, updateViews));
                         LinearLayout.LayoutParams buttonParams = new LinearLayout.LayoutParams(0, Dim.dp36, 1.0f);
                         buttonParams.setMargins(i == 0 ? 0 : Dim.dp4, 0, i == count - 1 ? 0 : Dim.dp4, 0);
                         stepRow.addView(button, buttonParams);
@@ -733,12 +712,9 @@ final class DeArrowVoteDialog {
                     scrollView.setOverScrollMode(View.OVER_SCROLL_NEVER);
                     scrollView.addView(contentLayout);
 
-                    // Below the title and above the buttons.
-                    LinearLayout mainLayout = dialogPair.second;
-                    mainLayout.addView(scrollView, mainLayout.getChildCount() - 1,
+                    dialog.addContent(scrollView,
                             new LinearLayout.LayoutParams(LinearLayout.LayoutParams.MATCH_PARENT, 0, 1.0f));
-
-                    dialogPair.first.show();
+                    dialog.show();
                 } catch (Exception ex) {
                     Logger.printException(() -> "showNewThumbnailDialog result failure", ex);
                 }
@@ -746,6 +722,22 @@ final class DeArrowVoteDialog {
         } catch (Exception ex) {
             Logger.printException(() -> "showNewThumbnailDialog failure", ex);
         }
+    }
+
+    @NonNull
+    private static Runnable getUpdateViews(ChosenFrame chosen, TextView messageView, ImageView imageView) {
+        Runnable updateViews = () -> {
+            String message = str("morphe_dearrow_vote_current_frame_content",
+                    formatTime(chosen.videoTime / 1000.0));
+            if (VideoState.getCurrent() == VideoState.PLAYING) {
+                message += "\n\n" + str("morphe_dearrow_vote_current_frame_playing");
+            }
+            messageView.setText(message);
+            imageView.setImageBitmap(chosen.image);
+            imageView.setVisibility(chosen.image == null ? View.GONE : View.VISIBLE);
+        };
+        updateViews.run();
+        return updateViews;
     }
 
     /**
@@ -904,8 +896,11 @@ final class DeArrowVoteDialog {
             // The reason can be about the account of the user, and too long for a snackbar.
             Utils.runOnMainThread(() -> {
                 try {
-                    CustomDialog.create(context, str("morphe_dearrow_vote_title"), error,
-                            null, null, () -> {}, null, null, null, false).first.show();
+                    new CustomDialog.Builder(context)
+                            .setTitle(str("morphe_dearrow_vote_title"))
+                            .setMessage(error)
+                            .setOkButton()
+                            .show();
                 } catch (Exception ex) {
                     Logger.printException(() -> "vote failure", ex);
                 }
@@ -947,7 +942,7 @@ final class DeArrowVoteDialog {
             this.videoLength = videoLength;
         }
 
-        void setDisabledWhileCopying(View view) {
+        void setDisabledWhileCopying(@Nullable View view) {
             disabledWhileCopying = view;
         }
 

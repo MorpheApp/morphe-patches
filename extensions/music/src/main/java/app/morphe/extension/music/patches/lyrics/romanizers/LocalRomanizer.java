@@ -502,6 +502,17 @@ public final class LocalRomanizer {
         return false;
     }
 
+    private static boolean hasKanaOrHangul(List<Word> words) {
+        for (Word word : words) {
+            final String text = word.text();
+            if (ScriptDetector.containsKana(text)
+                    || ScriptDetector.contains(text, Character.UnicodeScript.HANGUL)) {
+                return true;
+            }
+        }
+        return false;
+    }
+
     /** A packed CJK reading is split apart when that makes it fit the words exactly. */
     public static String readingForWords(List<Word> words, @Nullable String reading) {
         if (reading == null || reading.trim().isEmpty() || words.isEmpty()) {
@@ -518,7 +529,8 @@ public final class LocalRomanizer {
             syllables += count;
         }
         if (tokens.length == syllables || tokens.length == carried) return reading;
-        if (!hasCjkWord(words)) return reading;
+        // Mandarin pinyin expansion applies only to Han-only lines, never Japanese or Korean.
+        if (!hasCjkWord(words) || hasKanaOrHangul(words)) return reading;
         final String expanded = expandPinyinReading(reading);
         final int[][] expandedTokens = readingTokens(expanded);
         if (expandedTokens.length == syllables || expandedTokens.length == carried) {
@@ -838,10 +850,13 @@ public final class LocalRomanizer {
                             "UniDict, " + RimeDictionaryStore.dictionaryName())
                             : new Read(text, null);
                 }
-                yield PinyinDictionaryStore.isReady()
-                        ? new Read(PinyinRomanizer.romanize(text),
-                                JiebaSegmentStore.isReady() ? PINYIN + ", jieba" : PINYIN)
-                        : new Read(text, null);
+                if (!PinyinDictionaryStore.isReady()) yield new Read(text, null);
+                // Read polyphones from the covering compound, whose reading can differ from the
+                // reading of the character on its own.
+                final String contextual = line == null
+                        ? null : contextualPinyinSyllableReading(text, line);
+                yield new Read(contextual != null ? contextual : PinyinRomanizer.romanize(text),
+                        JiebaSegmentStore.isReady() ? PINYIN + ", jieba" : PINYIN);
             }
             case JAPANESE -> {
                 if (RubyGenerator.useKuromojiEngine()) {
@@ -1035,6 +1050,56 @@ public final class LocalRomanizer {
                         }
                     }
                 }
+            }
+        }
+        return null;
+    }
+
+    /**
+     /**
+      * Reads a polyphone from the word table's reading of the compound in {@code line}, sliced
+      * down to {@code word} (Chinese counterpart of {@link #contextualSudachiSyllableReading}).
+      */
+    @Nullable
+    static String contextualPinyinSyllableReading(String word, String line) {
+        try (WordReadingTable table = PinyinDictionaryStore.word()) {
+            return contextualPinyinSyllableReading(word, line, table);
+        }
+    }
+
+    /** Same lookup with an injected table, kept for tests without a downloaded dictionary. */
+    @Nullable
+    static String contextualPinyinSyllableReading(String word, String line,
+                                                  @Nullable WordReadingTable table) {
+        if (word == null || line == null || table == null || RimeDictionaryStore.isActive()) {
+            return null;
+        }
+        final String clean = word.trim();
+        if (clean.isEmpty() || !ScriptDetector.contains(clean, Character.UnicodeScript.HAN)) {
+            return null;
+        }
+        final int pos = line.indexOf(clean);
+        if (pos < 0) return null;
+        final int wordEnd = pos + clean.length();
+        final int minStart = Math.max(0, pos - WordReadingTable.MAX_WORD_LENGTH + 1);
+        for (int start = minStart; start <= pos; start++) {
+            if (!ScriptDetector.isHan(line.charAt(start))) continue;
+            final int maxEnd = Math.min(line.length(), start + WordReadingTable.MAX_WORD_LENGTH);
+            for (int end = maxEnd; end >= wordEnd; end--) {
+                // A compound no longer than the word itself gives it no extra context.
+                if (end - start <= clean.length()) continue;
+                final String compound = line.substring(start, end);
+                final String reading = table.reading(compound);
+                if (reading == null) continue;
+                final String[] syllables = reading.trim().split("\\s+");
+                // One syllable per character is the only safe alignment; erhua is left to the word table.
+                if (syllables.length != end - start) continue;
+                final StringBuilder slice = new StringBuilder();
+                for (int k = pos - start; k < wordEnd - start && k < syllables.length; k++) {
+                    if (slice.length() > 0) slice.append(' ');
+                    slice.append(syllables[k]);
+                }
+                if (slice.length() > 0) return slice.toString();
             }
         }
         return null;

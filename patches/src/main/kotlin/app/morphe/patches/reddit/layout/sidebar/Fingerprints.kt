@@ -8,6 +8,7 @@
 package app.morphe.patches.reddit.layout.sidebar
 
 import app.morphe.patcher.Fingerprint
+import app.morphe.patcher.InstructionLocation.MatchAfterImmediately
 import app.morphe.patcher.InstructionLocation.MatchAfterWithin
 import app.morphe.patcher.StringComparisonType
 import app.morphe.patcher.checkCast
@@ -118,8 +119,9 @@ internal object CommunityDrawerBuildListFingerprint : Fingerprint(
 
 /**
  * Presenter method that handles the click of a sidebar item.
+ * It casts the item to the row type of [CtaItemUiModelToStringFingerprint].
  */
-internal class CommunityDrawerItemClickFingerprint(ctaItemType: String) : Fingerprint(
+internal object CommunityDrawerItemClickFingerprint : Fingerprint(
     classFingerprint = CommunityDrawerBuildListFingerprint,
     returnType = "V",
     parameters = listOf("L"),
@@ -129,7 +131,7 @@ internal class CommunityDrawerItemClickFingerprint(ctaItemType: String) : Finger
             definingClass = "this",
             type = COMMUNITY_DRAWER_SCREEN_CLASS
         ),
-        checkCast(ctaItemType),
+        checkCast({ CtaItemUiModelToStringFingerprint.originalClassDef.type }),
         // Closes the sidebar.
         methodCall(
             definingClass = COMMUNITY_DRAWER_SCREEN_CLASS,
@@ -138,6 +140,24 @@ internal class CommunityDrawerItemClickFingerprint(ctaItemType: String) : Finger
         ),
         fieldAccess($$"Lcom/reddit/navdrawer/analytics/CommunityDrawerAnalytics$Noun;->" +
                 $$"REDDIT_RULES:Lcom/reddit/navdrawer/analytics/CommunityDrawerAnalytics$Noun;")
+    )
+)
+
+/**
+ * Activity getter of the screen class that the sidebar screen extends.
+ */
+internal object ScreenGetActivityFingerprint : Fingerprint(
+    definingClass = "Lcom/reddit/navstack/",
+    accessFlags = listOf(AccessFlags.PUBLIC, AccessFlags.FINAL),
+    returnType = "Landroid/app/Activity;",
+    parameters = listOf(),
+    filters = listOf(
+        methodCall(smali = "Landroid/app/Activity;->isDestroyed()Z"),
+        fieldAccess(
+            opcode = Opcode.IGET_OBJECT,
+            definingClass = "this",
+            type = "Lcom/bluelinelabs/conductor/ScreenController;"
+        )
     )
 )
 
@@ -157,5 +177,64 @@ internal object HeaderItemUiModelToStringFingerprint : Fingerprint(
     returnType = "Ljava/lang/String;",
     filters = listOf(
         string("HeaderItemUiModel(uniqueId=")
+    )
+)
+
+/**
+ * Presenter constructor that creates the Custom Feeds row.
+ */
+internal object CustomFeedsRowFieldFingerprint : Fingerprint(
+    classFingerprint = CommunityDrawerBuildListFingerprint,
+    accessFlags = listOf(AccessFlags.PUBLIC, AccessFlags.CONSTRUCTOR),
+    returnType = "V",
+    filters = listOf(
+        fieldAccess(
+            opcode = Opcode.SGET_OBJECT,
+            definingClass = "Lcom/reddit/screens/drawer/community/GenericPredefinedUiModelType;",
+            name = "CUSTOM_FEEDS"
+        ),
+        // Field of the row.
+        fieldAccess(
+            opcode = Opcode.IPUT_OBJECT,
+            definingClass = "this"
+        )
+    )
+)
+
+private val customFeedsRowField = { CustomFeedsRowFieldFingerprint.instructionMatches.last().fieldReference }
+
+/**
+ * Presenter method that adds the Custom Feeds row to the Communities section,
+ * before the communities if the row is a favorite and after them otherwise.
+ */
+internal object CustomFeedsCommunitiesFingerprint : Fingerprint(
+    classFingerprint = CommunityDrawerBuildListFingerprint,
+    returnType = "V",
+    filters = listOf(
+        fieldAccess(reference = customFeedsRowField, opcode = Opcode.IGET_OBJECT),
+        methodCall(smali = "Ljava/util/List;->add(Ljava/lang/Object;)Z", location = MatchAfterImmediately()),
+        fieldAccess(reference = customFeedsRowField, opcode = Opcode.IGET_OBJECT),
+        methodCall(smali = "Ljava/util/List;->add(Ljava/lang/Object;)Z", location = MatchAfterImmediately())
+    )
+)
+
+/**
+ * Presenter method that adds the Favorites section,
+ * with the Custom Feeds row first if the row is a favorite.
+ */
+internal object CustomFeedsFavoritesFingerprint : Fingerprint(
+    classFingerprint = CommunityDrawerBuildListFingerprint,
+    returnType = "V",
+    parameters = listOf(),
+    filters = listOf(
+        fieldAccess(reference = customFeedsRowField, opcode = Opcode.IGET_OBJECT),
+        // Kotlin plus(element, collection), which puts the row first.
+        methodCall(
+            parameters = listOf("Ljava/lang/Object;", "Ljava/util/Collection;"),
+            returnType = "Ljava/util/ArrayList;",
+            location = MatchAfterImmediately()
+        ),
+        // Adds the Favorites section.
+        methodCall(reference = { CommunityDrawerBuilderFingerprint.originalMethod })
     )
 )

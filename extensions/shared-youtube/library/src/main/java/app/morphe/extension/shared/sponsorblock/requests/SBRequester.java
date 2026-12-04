@@ -44,6 +44,7 @@ import app.morphe.extension.shared.sponsorblock.SponsorBlockApi;
 import app.morphe.extension.shared.sponsorblock.SponsorBlockApi.SettingsAdapter;
 import app.morphe.extension.shared.sponsorblock.SponsorBlockHelpers;
 import app.morphe.extension.shared.sponsorblock.objects.SegmentCategory;
+import app.morphe.extension.shared.sponsorblock.objects.SponsorChapter;
 import app.morphe.extension.shared.sponsorblock.objects.SponsorSegment;
 import app.morphe.extension.shared.sponsorblock.objects.SponsorSegment.SegmentVote;
 import app.morphe.extension.shared.sponsorblock.objects.UserStats;
@@ -93,10 +94,20 @@ public class SBRequester {
 
     @NonNull
     public static SponsorSegment[] getSegments(String videoId) {
+        return getSegments(videoId, null);
+    }
+
+    /**
+     * @param chapters If not null, chapters of the video are also fetched and added to this list.
+     */
+    @NonNull
+    public static SponsorSegment[] getSegments(String videoId, @Nullable List<SponsorChapter> chapters) {
         Utils.verifyOffMainThread();
         List<SponsorSegment> segments = new ArrayList<>();
         try {
-            HttpURLConnection connection = getConnectionFromRoute(SBRoutes.GET_SEGMENTS, videoId, SegmentCategory.sponsorBlockAPIFetchCategories);
+            HttpURLConnection connection = chapters == null
+                    ? getConnectionFromRoute(SBRoutes.GET_SEGMENTS, videoId, SegmentCategory.sponsorBlockAPIFetchCategories)
+                    : getConnectionFromRoute(SBRoutes.GET_SEGMENTS_AND_CHAPTERS, videoId, SegmentCategory.sponsorBlockAPIFetchCategoriesWithChapters);
             final int responseCode = connection.getResponseCode();
 
             if (responseCode == HTTP_STATUS_CODE_SUCCESS) {
@@ -113,18 +124,33 @@ public class SBRequester {
 
                     String uuid = obj.getString("UUID");
                     final boolean locked = obj.getInt("locked") == 1;
+                    final int votes = obj.getInt("votes");
+
                     String categoryKey = obj.getString("category");
+                    if (categoryKey.equals(SponsorChapter.API_KEY)) {
+                        if (chapters != null) {
+                            chapters.add(new SponsorChapter(uuid, start, end,
+                                    obj.getString("description"), locked, votes));
+                        }
+                        continue;
+                    }
+
                     SegmentCategory category = SegmentCategory.byCategoryKey(categoryKey);
                     if (category == null) {
                         Logger.printException(() -> "Received unknown category: " + categoryKey); // should never happen
                     } else if ((end - start) >= minSegmentDuration || category == SegmentCategory.HIGHLIGHT) {
-                        segments.add(new SponsorSegment(category, uuid, start, end, locked));
+                        segments.add(new SponsorSegment(category, uuid, start, end, locked, votes));
                     }
                 }
                 Logger.printDebug(() -> {
                     StringBuilder builder = new StringBuilder("Downloaded segments:");
                     for (SponsorSegment segment : segments) {
                         builder.append('\n').append(segment);
+                    }
+                    if (chapters != null) {
+                        for (SponsorChapter chapter : chapters) {
+                            builder.append('\n').append(chapter);
+                        }
                     }
                     return builder.toString();
                 });
@@ -154,22 +180,22 @@ public class SBRequester {
             segments.clear();
             // Test auto-hide skip button:
             // Button should appear only once
-            segments.add(new SponsorSegment(SegmentCategory.INTRO, "debug", 5000, 120000, false));
+            segments.add(new SponsorSegment(SegmentCategory.INTRO, "debug", 5000, 120000, false, 0));
             // Button should appear only once
-            segments.add(new SponsorSegment(SegmentCategory.SELF_PROMO, "debug", 10000, 60000, false));
+            segments.add(new SponsorSegment(SegmentCategory.SELF_PROMO, "debug", 10000, 60000, false, 0));
             // Button should appear only once
-            segments.add(new SponsorSegment(SegmentCategory.INTERACTION, "debug", 15000, 20000, false));
+            segments.add(new SponsorSegment(SegmentCategory.INTERACTION, "debug", 15000, 20000, false, 0));
             // Button should appear _twice_ (at 21s and 27s)
-            segments.add(new SponsorSegment(SegmentCategory.SPONSOR, "debug", 21000, 30000, false));
+            segments.add(new SponsorSegment(SegmentCategory.SPONSOR, "debug", 21000, 30000, false, 0));
             // Button should appear only once
-            segments.add(new SponsorSegment(SegmentCategory.OUTRO, "debug", 24000, 27000, false));
+            segments.add(new SponsorSegment(SegmentCategory.OUTRO, "debug", 24000, 27000, false, 0));
 
 
             // Test seekbar visibility:
             // All three segments should be viewable on the seekbar
-            segments.add(new SponsorSegment(SegmentCategory.MUSIC_OFFTOPIC, "debug", 200000, 300000, false));
-            segments.add(new SponsorSegment(SegmentCategory.SPONSOR, "debug", 200000, 250000, false));
-            segments.add(new SponsorSegment(SegmentCategory.SELF_PROMO, "debug", 200000, 330000, false));
+            segments.add(new SponsorSegment(SegmentCategory.MUSIC_OFFTOPIC, "debug", 200000, 300000, false, 0));
+            segments.add(new SponsorSegment(SegmentCategory.SPONSOR, "debug", 200000, 250000, false, 0));
+            segments.add(new SponsorSegment(SegmentCategory.SELF_PROMO, "debug", 200000, 330000, false, 0));
         }
 
         // Test undo skip functionality.
@@ -181,15 +207,15 @@ public class SBRequester {
             // Skip button should show at 2 seconds, and again at 8 seconds.
             // Self promo at 8 second time should not autoskip.
             segments.clear();
-            segments.add(new SponsorSegment(SegmentCategory.INTRO, "debug", 2000, 12000, false));
-            segments.add(new SponsorSegment(SegmentCategory.SELF_PROMO, "debug", 8000, 15000, false));
+            segments.add(new SponsorSegment(SegmentCategory.INTRO, "debug", 2000, 12000, false, 0));
+            segments.add(new SponsorSegment(SegmentCategory.SELF_PROMO, "debug", 8000, 15000, false, 0));
 
             // Test multiple autoskip dialogs rapidly showing.
             // Only one toast should be shown at any time.
-            segments.add(new SponsorSegment(SegmentCategory.INTRO, "debug", 16000, 17000, false));
-            segments.add(new SponsorSegment(SegmentCategory.INTRO, "debug", 18000, 19000, false));
-            segments.add(new SponsorSegment(SegmentCategory.INTRO, "debug", 20000, 21000, false));
-            segments.add(new SponsorSegment(SegmentCategory.INTRO, "debug", 22000, 23000, false));
+            segments.add(new SponsorSegment(SegmentCategory.INTRO, "debug", 16000, 17000, false, 0));
+            segments.add(new SponsorSegment(SegmentCategory.INTRO, "debug", 18000, 19000, false, 0));
+            segments.add(new SponsorSegment(SegmentCategory.INTRO, "debug", 20000, 21000, false, 0));
+            segments.add(new SponsorSegment(SegmentCategory.INTRO, "debug", 22000, 23000, false, 0));
         }
 
         return segments.toArray(new SponsorSegment[0]);
@@ -274,15 +300,26 @@ public class SBRequester {
     }
 
     public static void voteForSegmentOnBackgroundThread(SponsorSegment segment, SegmentVote voteOption) {
-        voteOrRequestCategoryChange(segment, voteOption, null);
+        voteOrRequestCategoryChange(segment.UUID, segment, voteOption, null, null);
     }
     public static void voteToChangeCategoryOnBackgroundThread(SponsorSegment segment, SegmentCategory categoryToVoteFor) {
-        voteOrRequestCategoryChange(segment, SegmentVote.CATEGORY_CHANGE, categoryToVoteFor);
+        voteOrRequestCategoryChange(segment.UUID, segment, SegmentVote.CATEGORY_CHANGE, categoryToVoteFor, null);
     }
-    private static void voteOrRequestCategoryChange(SponsorSegment segment, SegmentVote voteOption, SegmentCategory categoryToVoteFor) {
+    /**
+     * @param onSuccess Called on the main thread if the vote succeeds.
+     */
+    public static void voteForChapterOnBackgroundThread(SponsorChapter chapter, SegmentVote voteOption,
+                                                        @Nullable Runnable onSuccess) {
+        voteOrRequestCategoryChange(chapter.UUID, chapter, voteOption, null, onSuccess);
+    }
+    /**
+     * @param voteTarget The segment or chapter, used only for logging.
+     */
+    private static void voteOrRequestCategoryChange(String segmentUuid, Object voteTarget, SegmentVote voteOption,
+                                                    @Nullable SegmentCategory categoryToVoteFor,
+                                                    @Nullable Runnable onSuccess) {
         Utils.runOnBackgroundThread(() -> {
             try {
-                String segmentUuid = segment.UUID;
                 String uuid = SponsorBlockHelpers.getOrGenerateSBPrivateUserID();
                 HttpURLConnection connection = (voteOption == SegmentVote.CATEGORY_CHANGE)
                         ? getConnectionFromRoute(SBRoutes.VOTE_ON_SEGMENT_CATEGORY, uuid, segmentUuid, categoryToVoteFor.keyValue)
@@ -292,7 +329,10 @@ public class SBRequester {
                 String userMessage;
                 switch (responseCode) {
                     case HTTP_STATUS_CODE_SUCCESS:
-                        Logger.printDebug(() -> "Vote success for segment: " + segment);
+                        Logger.printDebug(() -> "Vote success for: " + voteTarget);
+                        if (onSuccess != null) {
+                            Utils.runOnMainThread(onSuccess);
+                        }
                         return;
                     case HTTP_STATUS_CODE_FORBIDDEN:
                         userMessage = str("morphe_sb_vote_failed_forbidden",
@@ -354,10 +394,10 @@ public class SBRequester {
             if (responseCode == HTTP_STATUS_CODE_SUCCESS) {
                 return null;
             }
-            return str("morphe_sb_stats_username_change_unknown_error", responseCode, responseMessage);
+            return str("morphe_username_change_unknown_error", responseCode, responseMessage);
         } catch (Exception ex) { // should never happen
             Logger.printInfo(() -> "failed to set username", ex); // do not toast
-            return str("morphe_sb_stats_username_change_unknown_error", 0, ex.getMessage());
+            return str("morphe_username_change_unknown_error", 0, ex.getMessage());
         }
     }
 

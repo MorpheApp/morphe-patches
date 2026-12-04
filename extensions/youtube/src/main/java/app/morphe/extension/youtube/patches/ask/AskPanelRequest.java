@@ -45,24 +45,51 @@ final class AskPanelRequest {
             "next?prettyPrint=false&alt=proto"
     ).compile();
 
+    /**
+     * A turn of the Ask chat. Unlike the watch page, it answers in every country,
+     * and the answer also attaches all the Elements templates that it uses.
+     */
+    private static final Route.CompiledRoute GET_PANEL = new Route(
+            Route.Method.POST,
+            "get_panel?prettyPrint=false&alt=proto"
+    ).compile();
+
     private static final int CONNECTION_TIMEOUT_MILLISECONDS = 10 * 1000;
+
+    /**
+     * The answer is sent only once it's complete, which takes a few seconds.
+     */
+    private static final int ANSWER_TIMEOUT_MILLISECONDS = 60 * 1000;
 
     private AskPanelRequest() {
     }
 
     @Nullable
     static byte[] fetchWatchPage(String videoId) {
+        return fetch(GET_WATCH_PAGE, "videoId", videoId, CONNECTION_TIMEOUT_MILLISECONDS);
+    }
+
+    /**
+     * @param continuation Token of the Ask chat with the question, see {@link AskPanelCommand#createToken}.
+     */
+    @Nullable
+    static byte[] fetchAnswer(String continuation) {
+        return fetch(GET_PANEL, "continuation", continuation, ANSWER_TIMEOUT_MILLISECONDS);
+    }
+
+    @Nullable
+    private static byte[] fetch(Route.CompiledRoute route, String parameter, String value, int readTimeout) {
         Utils.verifyOffMainThread();
 
         if (AuthUtils.isNotLoggedIn()) {
-            Logger.printDebug(() -> "Not fetching the watch page, not signed in");
+            Logger.printDebug(() -> "Not fetching Ask, not signed in");
             return null;
         }
 
         final long startTime = System.currentTimeMillis();
         try {
-            byte[] requestBody = createBody(videoId);
-            HttpURLConnection connection = Requester.getConnectionFromCompiledRoute(YT_API_URL, GET_WATCH_PAGE);
+            byte[] requestBody = createBody(parameter, value);
+            HttpURLConnection connection = Requester.getConnectionFromCompiledRoute(YT_API_URL, route);
             connection.setRequestProperty("Content-Type", "application/json");
             connection.setRequestProperty("User-Agent", getUserAgent());
             for (Map.Entry<String, String> header : AuthUtils.getRequestHeader().entrySet()) {
@@ -73,32 +100,32 @@ final class AskPanelRequest {
             connection.setUseCaches(false);
             connection.setDoOutput(true);
             connection.setConnectTimeout(CONNECTION_TIMEOUT_MILLISECONDS);
-            connection.setReadTimeout(CONNECTION_TIMEOUT_MILLISECONDS);
+            connection.setReadTimeout(readTimeout);
             connection.setFixedLengthStreamingMode(requestBody.length);
             connection.getOutputStream().write(requestBody);
 
             final int responseCode = connection.getResponseCode();
             if (responseCode != Requester.HTTP_STATUS_CODE_SUCCESS) {
-                Logger.printDebug(() -> "Watch page request failed with code: " + responseCode);
+                Logger.printDebug(() -> "Ask request failed with code: " + responseCode);
                 connection.disconnect();
                 return null;
             }
 
-            byte[] watchPage = Requester.parseBytes(connection);
-            Logger.printDebug(() -> "Fetched watch page of video: " + videoId + " size: " + watchPage.length
+            byte[] response = Requester.parseBytes(connection);
+            Logger.printDebug(() -> "Fetched Ask with " + parameter + ": " + value + " size: " + response.length
                     + " took: " + (System.currentTimeMillis() - startTime) + "ms");
-            return watchPage;
+            return response;
         } catch (SocketTimeoutException ex) {
-            Logger.printInfo(() -> "Watch page request timed out", ex);
+            Logger.printInfo(() -> "Ask request timed out", ex);
         } catch (IOException ex) {
-            Logger.printInfo(() -> "Watch page request network error", ex);
+            Logger.printInfo(() -> "Ask request network error", ex);
         } catch (Exception ex) {
-            Logger.printException(() -> "Watch page request failed", ex);
+            Logger.printException(() -> "Ask request failed", ex);
         }
         return null;
     }
 
-    private static byte[] createBody(String videoId) throws Exception {
+    private static byte[] createBody(String parameter, String value) throws Exception {
         Locale locale = Requester.getAppLocale();
         JSONObject client = new JSONObject();
         client.put("clientName", "ANDROID");
@@ -114,7 +141,7 @@ final class AskPanelRequest {
 
         JSONObject body = new JSONObject();
         body.put("context", context);
-        body.put("videoId", videoId);
+        body.put(parameter, value);
         return body.toString().getBytes(StandardCharsets.UTF_8);
     }
 

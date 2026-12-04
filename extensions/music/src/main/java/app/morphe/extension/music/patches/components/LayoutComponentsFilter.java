@@ -25,9 +25,9 @@ import app.morphe.extension.shared.patches.components.StringFilterGroup;
 @SuppressWarnings("unused")
 public final class LayoutComponentsFilter extends Filter {
 
+    private static final String LIST_ITEM_EXTRA_DETAILS_PATH = "music_list_item_extra_details.e";
     private static final String TIMED_LYRICS_IDENTIFIER = "timed_lyrics";
     private static final String TOGGLE_BUTTON_PATH = "toggle_button.e";
-    private static final String LIST_ITEM_EXTRA_DETAILS_PATH = "music_list_item_extra_details.e";
 
     /**
      * Resource id of the search box, resolved on first use.
@@ -39,6 +39,17 @@ public final class LayoutComponentsFilter extends Filter {
     private final StringFilterGroup lyricsTranslateButton;
 
     public LayoutComponentsFilter() {
+        final StringFilterGroup askForMusicShelf = new StringFilterGroup(
+                Settings.HIDE_ASK_FOR_MUSIC_SHELF,
+                "music_suggestion_card_carousel.e"
+        );
+
+        // Download button under the description of a podcast episode in episode lists.
+        downloadButton = new StringFilterGroup(
+                Settings.HIDE_DOWNLOAD_BUTTON_IN_PODCAST,
+                "music_download_button.e"
+        );
+
         final StringFilterGroup exploreShelf = new StringFilterGroup(
                 Settings.HIDE_EXPLORE_SHELF,
                 "entry_point_button_shelf.e"
@@ -77,12 +88,6 @@ public final class LayoutComponentsFilter extends Filter {
                 "music_action_card_shelf.e"
         );
 
-        // Download button under the description of a podcast episode in episode lists.
-        downloadButton = new StringFilterGroup(
-                Settings.HIDE_DOWNLOAD_BUTTON_IN_PODCAST,
-                "music_download_button.e"
-        );
-
         final StringFilterGroup playlistShelves = new StringFilterGroup(
                 Settings.HIDE_PLAYLIST_SHELVES,
                 "music_container_card_shelf.e"
@@ -99,6 +104,7 @@ public final class LayoutComponentsFilter extends Filter {
         );
 
         addPathCallbacks(
+                askForMusicShelf,
                 downloadButton,
                 exploreShelf,
                 gridShelves,
@@ -123,6 +129,10 @@ public final class LayoutComponentsFilter extends Filter {
                               StringFilterGroup matchedGroup,
                               FilterContentType contentType,
                               int contentIndex) {
+        if (matchedGroup == downloadButton) {
+            return Utils.contains(path, LIST_ITEM_EXTRA_DETAILS_PATH);
+        }
+
         if (matchedGroup == lyricsShareButton || matchedGroup == lyricsTranslateButton) {
             if (!identifier.contains(TIMED_LYRICS_IDENTIFIER)) {
                 return false;
@@ -134,10 +144,6 @@ public final class LayoutComponentsFilter extends Filter {
             }
 
             return true;
-        }
-
-        if (matchedGroup == downloadButton) {
-            return Utils.contains(path, LIST_ITEM_EXTRA_DETAILS_PATH);
         }
 
         return true;
@@ -160,8 +166,15 @@ public final class LayoutComponentsFilter extends Filter {
     /**
      * Injection point.
      */
+    public static int getFilterBarHeight(int height) {
+        return Settings.HIDE_FILTER_BAR.get() ? 0 : height;
+    }
+
+    /**
+     * Injection point.
+     */
     public static void hideNewButton(View view) {
-        Utils.hideViewBy0dpUnderCondition(Settings.HIDE_NEW_BUTTON, view);
+        Utils.hideViewByRemovingFromParentUnderCondition(Settings.HIDE_NEW_BUTTON, view);
     }
 
     /**

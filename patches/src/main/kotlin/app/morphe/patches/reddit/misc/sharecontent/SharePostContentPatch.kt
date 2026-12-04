@@ -8,10 +8,9 @@
 package app.morphe.patches.reddit.misc.sharecontent
 
 import app.morphe.patcher.extensions.InstructionExtensions.addInstruction
-import app.morphe.patcher.extensions.InstructionExtensions.addInstructionsWithLabels
+import app.morphe.patcher.extensions.InstructionExtensions.addInstructions
 import app.morphe.patcher.extensions.InstructionExtensions.getInstruction
 import app.morphe.patcher.patch.patch
-import app.morphe.patcher.util.findFreeRegister
 import app.morphe.patcher.util.registersUsed
 import app.morphe.patcher.util.smali.ExternalLabel
 import app.morphe.patches.reddit.misc.settings.settingsPatch
@@ -27,7 +26,7 @@ private const val EXTENSION_CLASS =
 val sharePostContentPatch = patch(
     name = "Share post content",
     description = "Adds an option to share the image, video or text of a post instead of its link " +
-        "when using app shortcuts or \"Share via…\" in the share sheet."
+        "when using app shortcuts or \"Share via...\" in the share sheet."
 ) {
     compatibleWith(COMPATIBILITY_REDDIT)
 
@@ -49,15 +48,14 @@ val sharePostContentPatch = patch(
                 // Launcher (context, intent, package), or Activity.startActivity(intent).
                 val contextRegister = registers[if (is_2026_44_0_or_greater) 1 else 0]
                 val intentRegister = registers[if (is_2026_44_0_or_greater) 2 else 1]
-                val freeRegister = it.method.findFreeRegister(launch.index, contextRegister, intentRegister)
                 val afterLaunch = it.method.getInstruction(launch.index + 1)
 
-                it.method.addInstructionsWithLabels(
+                it.method.addInstructions(
                     launch.index,
                     """
                         invoke-static { v$contextRegister, v$intentRegister }, $EXTENSION_CLASS->onShare(Landroid/content/Context;Landroid/content/Intent;)Z
-                        move-result v$freeRegister
-                        if-nez v$freeRegister, :handled
+                        move-result t0
+                        if-nez t0, :handled
                     """,
                     ExternalLabel("handled", afterLaunch)
                 )

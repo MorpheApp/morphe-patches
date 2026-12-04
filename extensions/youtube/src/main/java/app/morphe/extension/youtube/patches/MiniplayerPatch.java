@@ -39,7 +39,10 @@ import app.morphe.extension.shared.Utils;
 import app.morphe.extension.shared.settings.Setting;
 import app.morphe.extension.shared.settings.preference.SeekBarPreference;
 import app.morphe.extension.shared.ui.Dim;
+import app.morphe.extension.youtube.patches.playback.PlaybackSessionPatch;
+import app.morphe.extension.youtube.patches.playback.RestoredMiniplayerControls;
 import app.morphe.extension.youtube.settings.Settings;
+import app.morphe.extension.youtube.shared.PlayerType;
 
 @SuppressWarnings({"unused", "SpellCheckingInspection"})
 public final class MiniplayerPatch {
@@ -102,9 +105,51 @@ public final class MiniplayerPatch {
         }
     }
 
+    /**
+     * Floating miniplayer controller. Methods are added during patching.
+     */
+    public interface MiniplayerCornerController {
+        /**
+         * @return The rect the miniplayer has now.
+         */
+        Rect patch_getMiniplayerRect();
+
+        /**
+         * @return The rect the miniplayer moves to at the end of its animation,
+         *         or the rect it has now if it is not moving.
+         */
+        Rect patch_getMiniplayerDestinationRect();
+
+        /**
+         * @param corner Index of the corner: top left, top right, bottom left or bottom right.
+         * @return A new rect of the miniplayer at the corner.
+         */
+        Rect patch_getCornerRect(int corner);
+    }
+
+    /**
+     * Corners in the order of the enum YouTube uses.
+     */
+    private static final int CORNER_TOP_LEFT = 0;
+    private static final int CORNER_TOP_RIGHT = 1;
+    private static final int CORNER_BOTTOM_LEFT = 2;
+    private static final int CORNER_BOTTOM_RIGHT = 3;
+
+    /**
+     * How far ahead in seconds a fling is projected, to choose the side and height to snap to.
+     */
+    private static final float FLING_PROJECTION_SECONDS = 0.2f;
+
     private static final int MINIPLAYER_SIZE;
     private static boolean offScreenMiniplayerButtonPressed = false;
     private static int miniplayerOffscreenState = 0;
+    private static float flingVelocityX;
+    private static float flingVelocityY;
+    /**
+     * The corners when the layout or the bottom bar last changed.
+     */
+    @Nullable
+    private static MiniplayerCorners lastCorners;
 
     static {
         // YT appears to use the device screen dip width, plus an unknown fixed horizontal padding size.
@@ -172,6 +217,12 @@ public final class MiniplayerPatch {
     private static final boolean MINIPLAYER_HORIZONTAL_DRAG_ENABLED = DRAG_AND_DROP_ENABLED
             && (MINIMAL_BAR_SELECTED || !Settings.MINIPLAYER_DISABLE_HORIZONTAL_DRAG.get());
 
+    private static final boolean SNAP_TO_SIDES_ENABLED = DRAG_AND_DROP_ENABLED
+            && !MINIMAL_BAR_SELECTED && Settings.MINIPLAYER_SNAP_TO_SIDES.get();
+
+    private static final boolean DISABLE_MOVING_ON_SCROLL = CURRENT_TYPE.isModern()
+            && !MINIMAL_BAR_SELECTED && Settings.MINIPLAYER_DISABLE_AUTO_MOVE_ON_SCROLL.get();
+
     /**
      * Keyed by the content description string name, as resolving the ids here can give 0 for
      * all of them on some installs, and duplicate keys make the map crash the app at launch.
@@ -185,6 +236,9 @@ public final class MiniplayerPatch {
     private static final int OPACITY_LEVEL =
             (SeekBarPreference.clampToRange(Settings.MINIPLAYER_OPACITY) * 255) / 100;
 
+    private static final int MODERN_OVERLAY_ACTION_BUTTON_ID =
+            ResourceUtils.getIdIdentifier("modern_miniplayer_overlay_action_button");
+
     /**
      * Everything about dragging the miniplayer around, which a docked bar does not do.
      */
@@ -194,7 +248,196 @@ public final class MiniplayerPatch {
         return type.isModern() && type != MINIMAL_BAR && type != MINIMAL_BAR_2;
     }
 
-    public static final class MiniplayerDragAndDropAvailability implements Setting.Availability {
+    /**
+     * The corners of a floating miniplayer and the rect it has now.
+     */
+    private static final class MiniplayerCorners {
+        final Rect current;
+        final Rect topLeft;
+        final Rect topRight;
+        final Rect bottomLeft;
+        final Rect bottomRight;
+
+        MiniplayerCorners(MiniplayerCornerController controller) {
+            current = controller.patch_getMiniplayerRect();
+            topLeft = controller.patch_getCornerRect(CORNER_TOP_LEFT);
+            topRight = controller.patch_getCornerRect(CORNER_TOP_RIGHT);
+            bottomLeft = controller.patch_getCornerRect(CORNER_BOTTOM_LEFT);
+            bottomRight = controller.patch_getCornerRect(CORNER_BOTTOM_RIGHT);
+        }
+
+        /**
+         * @return If the miniplayer is shown and is not docked. A docked miniplayer
+         *         has the same rect at every corner.
+         */
+        boolean isFloatingOnScreen() {
+            if (current.isEmpty() || topLeft.equals(topRight) || bottomLeft.equals(bottomRight)) {
+                return false;
+            }
+            final int screenWidth = Utils.getContext().getResources().getDisplayMetrics().widthPixels;
+            return current.right > 0 && current.left < screenWidth;
+        }
+
+        /**
+         * The middle between the two sides, which is not the middle of the
+         * screen if the insets are not the same on both sides.
+         */
+        boolean isLeftSide(int centerX) {
+            return centerX < (topLeft.right + topRight.left) / 2;
+        }
+
+        /**
+         * @return The top limited to between the top and bottom corners of the side.
+         */
+        int clampTop(boolean leftSide, int top) {
+            final int topCornerTop = (leftSide ? topLeft : topRight).top;
+            final int bottomCornerTop = (leftSide ? bottomLeft : bottomRight).top;
+            return clamp(top, Math.min(topCornerTop, bottomCornerTop), Math.max(topCornerTop, bottomCornerTop));
+        }
+    }
+
+    private static int clamp(int value, int min, int max) {
+        return Math.max(min, Math.min(value, max));
+    }
+
+    /**
+     * Injection point.
+     * Called when a fling of the miniplayer starts.
+     */
+    public static void setFlingVelocity(float velocityX, float velocityY) {
+        if (SNAP_TO_SIDES_ENABLED) {
+            flingVelocityX = velocityX;
+            flingVelocityY = velocityY;
+        }
+    }
+
+    /**
+     * Injection point.
+     * Called when a fling of the miniplayer ends, which may not snap the miniplayer.
+     */
+    public static void clearFlingVelocity() {
+        flingVelocityX = 0;
+        flingVelocityY = 0;
+    }
+
+    /**
+     * Injection point.
+     * Moves the miniplayer to the nearest side at the height it was dropped,
+     * instead of to the nearest corner.
+     *
+     * @param target The rect of the corner the miniplayer is about to move to.
+     */
+    public static void snapToSide(MiniplayerCornerController controller, Rect target) {
+        if (!SNAP_TO_SIDES_ENABLED) return;
+
+        try {
+            final float velocityX = flingVelocityX;
+            final float velocityY = flingVelocityY;
+            clearFlingVelocity();
+
+            MiniplayerCorners corners = new MiniplayerCorners(controller);
+            if (!corners.isFloatingOnScreen()) return;
+
+            Rect current = corners.current;
+            final boolean leftSide = corners.isLeftSide(
+                    current.centerX() + Math.round(velocityX * FLING_PROJECTION_SECONDS));
+            final int top = corners.clampTop(leftSide,
+                    current.top + Math.round(velocityY * FLING_PROJECTION_SECONDS));
+
+            target.set(leftSide ? corners.topLeft : corners.topRight);
+            target.offsetTo(target.left, top);
+        } catch (Exception ex) {
+            Logger.printException(() -> "snapToSide failure", ex);
+        }
+    }
+
+    /**
+     * Injection point.
+     * Keeps the miniplayer at its height when the layout changes, such as when scrolling.
+     *
+     * @param bounds The new rect of the miniplayer.
+     */
+    public static void keepPositionOnLayout(MiniplayerCornerController controller, Rect bounds) {
+        if (!DISABLE_MOVING_ON_SCROLL) return;
+
+        try {
+            keepPosition(controller, bounds, false);
+        } catch (Exception ex) {
+            Logger.printException(() -> "keepPositionOnLayout failure", ex);
+        }
+    }
+
+    /**
+     * Injection point.
+     * Keeps the miniplayer at its position when the bottom bar changes, such as when scrolling.
+     *
+     * @param target The rect the miniplayer is about to move to.
+     */
+    public static void keepPositionOnBottomBarChange(MiniplayerCornerController controller, Rect target) {
+        if (!DISABLE_MOVING_ON_SCROLL) return;
+
+        try {
+            keepPosition(controller, target, true);
+        } catch (Exception ex) {
+            Logger.printException(() -> "keepPositionOnBottomBarChange failure", ex);
+        }
+    }
+
+    private static void keepPosition(MiniplayerCornerController controller, Rect bounds,
+                                     boolean keepHorizontalPosition) {
+        // Kept also during the transitions, which place the miniplayer at its corner.
+        MiniplayerCorners corners = new MiniplayerCorners(controller);
+        MiniplayerCorners previousCorners = lastCorners;
+        lastCorners = corners;
+
+        // Fullscreen, picture in picture and the transitions also change the layout.
+        if (PlayerType.getCurrent() != PlayerType.WATCH_WHILE_MINIMIZED) return;
+        if (!corners.isFloatingOnScreen()) return;
+
+        final int width = bounds.width();
+        // A different width is a rotation, a split screen or a size change, and not a scroll.
+        if (width != corners.current.width()) return;
+
+        // Where the miniplayer is going, and not where the animation started by the previous
+        // change of the bottom bar has moved it so far, which also overshoots the corner.
+        // A miniplayer moved above the keyboard is where it was before, as the corners of the
+        // previous change do not know about the keyboard.
+        Rect destination = MinimalMiniplayerPatch.getRestingBounds(
+                controller.patch_getMiniplayerDestinationRect());
+        final int left = keepHorizontalPosition
+                ? clamp(destination.left,
+                        Math.min(corners.topLeft.left, corners.topRight.left),
+                        Math.max(corners.topLeft.left, corners.topRight.left))
+                : bounds.left;
+        final boolean leftSide = corners.isLeftSide(
+                keepHorizontalPosition ? destination.centerX() : bounds.centerX());
+        // A miniplayer at the bottom corner stays at the bottom corner when the navigation bar
+        // hides or shows, as it does without this setting.
+        final boolean atBottomCorner = previousCorners != null
+                && destination.top == (leftSide ? previousCorners.bottomLeft : previousCorners.bottomRight).top;
+        final int top = atBottomCorner
+                ? (leftSide ? corners.bottomLeft : corners.bottomRight).top
+                : corners.clampTop(leftSide, destination.top);
+
+        bounds.offsetTo(left, top);
+    }
+
+    public static final class MiniPlayerDisableResumingAvailability implements Setting.Availability {
+        @Override
+        public boolean isAvailable() {
+            return !PlaybackSessionPatch.isPatchIncluded() || !Settings.MINIPLAYER_RESTORE_SESSION.get();
+        }
+
+        @Override
+        public List<Setting<?>> getParentSettings() {
+            return List.of(Settings.MINIPLAYER_RESTORE_SESSION);
+        }
+    }
+
+    /**
+     * The miniplayer can be moved around and is not docked.
+     */
+    public static final class MiniplayerMovableAvailability implements Setting.Availability {
         @Override
         public boolean isAvailable() {
             return isDraggableMiniplayer();
@@ -206,7 +449,10 @@ public final class MiniplayerPatch {
         }
     }
 
-    public static final class MiniplayerHorizontalDragAvailability implements Setting.Availability {
+    /**
+     * The miniplayer can be dragged.
+     */
+    public static final class MiniplayerDragAndDropEnabledAvailability implements Setting.Availability {
         @Override
         public boolean isAvailable() {
             return isDraggableMiniplayer()
@@ -332,6 +578,9 @@ public final class MiniplayerPatch {
      * Injection point.
      */
     public static boolean disableResumingStartupMiniPlayer() {
+        if (PlaybackSessionPatch.isPatchIncluded() && Settings.MINIPLAYER_RESTORE_SESSION.get()) {
+            return PlaybackSessionPatch.suppressNativeResume();
+        }
         return Settings.MINIPLAYER_DISABLE_RESUMING.get();
     }
 
@@ -691,10 +940,30 @@ public final class MiniplayerPatch {
      */
     public static void hideMiniplayerActionButton(View view) {
         MinimalMiniplayerPatch.setModernOverlayButton(view);
+        if (showRestoredMiniplayerActionButton()) {
+            RestoredMiniplayerControls.bind(view);
+        }
 
         if (CURRENT_TYPE == MODERN_4) {
             Utils.hideViewByRemovingFromParentUnderCondition(HIDE_OVERLAY_BUTTONS_ENABLED, view);
         }
+    }
+
+    /** Injection point for the freshly inflated floating miniplayer overlay. */
+    public static void bindRestoredMiniplayerOverlay(View overlay) {
+        if (!showRestoredMiniplayerActionButton()) return;
+
+        try {
+            View action = overlay.findViewById(MODERN_OVERLAY_ACTION_BUTTON_ID);
+            if (action != null) RestoredMiniplayerControls.bind(action);
+        } catch (Exception ex) {
+            Logger.printException(() -> "bindRestoredMiniplayerOverlay failure", ex);
+        }
+    }
+
+    private static boolean showRestoredMiniplayerActionButton() {
+        return !MINIMAL_BAR_SELECTED && !(CURRENT_TYPE == MODERN_4 && HIDE_OVERLAY_BUTTONS_ENABLED)
+                && PlaybackSessionPatch.isPatchIncluded() && Settings.MINIPLAYER_RESTORE_SESSION.get();
     }
 
     /**

@@ -7,24 +7,19 @@
 
 package app.morphe.patches.youtube.misc.fix.preference
 
-import app.morphe.patcher.extensions.InstructionExtensions.addInstructionsWithLabels
 import app.morphe.patcher.patch.patch
+import app.morphe.patcher.util.addInstructionsAtControlFlowLabel
+import app.morphe.patcher.util.addMethod
 import app.morphe.patcher.util.cloneParameters
-import app.morphe.patcher.util.getFreeRegisterProvider
-import app.morphe.patcher.util.p0Register
 import app.morphe.patcher.util.proxy.mutableTypes.MutableMethod
-import app.morphe.patcher.util.proxy.mutableTypes.MutableMethod.Companion.toMutable
 import app.morphe.patches.youtube.misc.extension.sharedExtensionPatch
 import app.morphe.patches.youtube.misc.playservice.is_21_14_or_greater
 import app.morphe.patches.youtube.misc.playservice.versionCheckPatch
-import app.morphe.util.addInstructionsAtControlFlowLabel
 import app.morphe.util.indexOfFirstInstructionReversedOrThrow
 import com.android.tools.smali.dexlib2.AccessFlags
 import com.android.tools.smali.dexlib2.Opcode
-import com.android.tools.smali.dexlib2.builder.MutableMethodImplementation
 import com.android.tools.smali.dexlib2.iface.reference.FieldReference
 import com.android.tools.smali.dexlib2.iface.reference.MethodReference
-import com.android.tools.smali.dexlib2.immutable.ImmutableMethod
 import java.lang.ref.WeakReference
 
 private const val EXTENSION_CLASS =
@@ -56,30 +51,28 @@ internal val preferenceScreenHookPatch = patch {
 
 /**
  * Adds [instructions] before the settings screen method returns.
- * [instructions] gets the register of the settings screen (not null),
- * and [freeRegisterCount] free registers.
+ * [instructions] gets the temporary register of the settings screen (not null),
+ * and [freeRegisterCount] more temporary registers.
  */
 internal fun addPreferenceScreenHook(
     freeRegisterCount: Int,
-    instructions: (screenRegister: Int, freeRegisters: List<Int>) -> String
+    instructions: (screenRegister: String, freeRegisters: List<String>) -> String
 ) {
     preferenceScreenMethodRef.get()!!.apply {
         val insertIndex = indexOfFirstInstructionReversedOrThrow { opcode == Opcode.RETURN_VOID }
-        val registerProvider = getFreeRegisterProvider(insertIndex, freeRegisterCount + 1, p0Register)
-        val screenRegister = registerProvider.getFreeRegister()
-        val freeRegisters = List(freeRegisterCount) { registerProvider.getFreeRegister() }
+        val freeRegisters = List(freeRegisterCount) { "t${it + 1}" }
 
         addInstructionsAtControlFlowLabel(
             insertIndex,
             """
                 # p0 can be above v15 after the parameters are cloned.
-                move-object/from16 v$screenRegister, p0
-                iget-object v$screenRegister, v$screenRegister, $fragmentField
-                invoke-virtual { v$screenRegister }, $getPreferenceScreenMethod
-                move-result-object v$screenRegister
-                if-eqz v$screenRegister, :morphe_preference_screen_hook_exit
+                move-object/from16 t0, p0
+                iget-object t0, t0, $fragmentField
+                invoke-virtual { t0 }, $getPreferenceScreenMethod
+                move-result-object t0
+                if-eqz t0, :morphe_preference_screen_hook_exit
 
-                ${instructions(screenRegister, freeRegisters)}
+                ${instructions("t0", freeRegisters)}
 
                 :morphe_preference_screen_hook_exit
                 nop
@@ -113,61 +106,50 @@ internal val fixPreferenceIconPatch = patch{
                 .fieldReference
 
             it.classDef.apply {
-                helperMethod = ImmutableMethod(
-                    type,
-                    "patch_removePreferenceIcon",
-                    listOf(),
-                    "V",
-                    AccessFlags.PUBLIC.value or AccessFlags.FINAL.value,
-                    annotations,
-                    null,
-                    MutableMethodImplementation(5),
-                ).toMutable().apply {
-                    addInstructionsWithLabels(
-                        0,
-                        """
-                            invoke-static { }, $EXTENSION_CLASS->removePreferenceIcon()Z
-                            move-result v0
+                helperMethod = addMethod(
+                    name = "patch_removePreferenceIcon",
+                    accessFlags = listOf(AccessFlags.PUBLIC, AccessFlags.FINAL),
+                    smali = """
+                        invoke-static { }, $EXTENSION_CLASS->removePreferenceIcon()Z
+                        move-result v0
 
-                            if-eqz v0, :exit
-                            iget-object v0, p0, $getAllPreferenceField
-                            invoke-interface { v0 }, Ljava/util/List;->iterator()Ljava/util/Iterator;
-                            move-result-object v1
-                            
-                            :loop
-                            invoke-interface { v1 }, Ljava/util/Iterator;->hasNext()Z
-                            move-result v2
+                        if-eqz v0, :exit
+                        iget-object v0, p0, $getAllPreferenceField
+                        invoke-interface { v0 }, Ljava/util/List;->iterator()Ljava/util/Iterator;
+                        move-result-object v1
 
-                            if-eqz v2, :exit
-                            invoke-interface { v1 }, Ljava/util/Iterator;->next()Ljava/lang/Object;
-                            move-result-object v2
-                            instance-of v3, v2, Landroidx/preference/Preference;
+                        :loop
+                        invoke-interface { v1 }, Ljava/util/Iterator;->hasNext()Z
+                        move-result v2
 
-                            if-eqz v3, :loop
-                            check-cast v2, Landroidx/preference/Preference;
+                        if-eqz v2, :exit
+                        invoke-interface { v1 }, Ljava/util/Iterator;->next()Ljava/lang/Object;
+                        move-result-object v2
+                        instance-of v3, v2, Landroidx/preference/Preference;
 
-                            # setIconSpaceReserved(false).
-                            const/4 v3, 0x0
-                            invoke-virtual { v2, v3 }, $setPreferenceIconSpaceReservedMethodCall
+                        if-eqz v3, :loop
+                        check-cast v2, Landroidx/preference/Preference;
 
-                            # setIcon(null).
-                            const/4 v3, 0x0
-                            invoke-virtual { v2, v3 }, $setPreferenceIconMethodCall
+                        # setIconSpaceReserved(false).
+                        const/4 v3, 0x0
+                        invoke-virtual { v2, v3 }, $setPreferenceIconSpaceReservedMethodCall
 
-                            goto :loop
+                        # setIcon(null).
+                        const/4 v3, 0x0
+                        invoke-virtual { v2, v3 }, $setPreferenceIconMethodCall
 
-                            :exit
-                            return-void
-                        """
-                    )
-                }
+                        goto :loop
 
-                methods.add(helperMethod)
+                        :exit
+                        return-void
+                    """
+                )
+
             }
         }
 
         addPreferenceScreenHook(0) { screenRegister, _ ->
-            "invoke-virtual { v$screenRegister }, $helperMethod"
+            "invoke-virtual { $screenRegister }, $helperMethod"
         }
     }
 }

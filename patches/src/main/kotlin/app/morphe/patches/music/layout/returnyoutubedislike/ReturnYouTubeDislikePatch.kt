@@ -10,7 +10,6 @@ package app.morphe.patches.music.layout.returnyoutubedislike
 import app.morphe.patcher.extensions.InstructionExtensions.addInstructions
 import app.morphe.patcher.extensions.InstructionExtensions.getInstruction
 import app.morphe.patcher.patch.patch
-import app.morphe.patcher.util.getFreeRegisterProvider
 import app.morphe.patches.music.misc.settings.PreferenceScreen
 import app.morphe.patches.music.misc.settings.settingsPatch
 import app.morphe.patches.music.shared.Constants.COMPATIBILITY_YOUTUBE_MUSIC
@@ -37,7 +36,7 @@ private val returnYouTubeDislikeResourcePatch = patch {
             SwitchPreference("morphe_ryd_enabled"),
             SwitchPreference("morphe_ryd_dislike_percentage", summary = true),
             SwitchPreference("morphe_ryd_estimated_like", summary = true),
-            SwitchPreference("morphe_ryd_toast_on_connection_error", summary = true),
+            SwitchPreference("morphe_ryd_toast_on_connection_error", titleKey = "morphe_toast_on_connection_error_title", summary = true),
             screenInfoPreferenceCategory(
                 key = "morphe_ryd_about",
                 preferences = setOf(
@@ -88,18 +87,12 @@ val returnYouTubeDislikePatch = patch(
                 val insertIndex = it.instructionMatches[1].index + 1
                 val likeEndpointTargetClassRegister =
                     getInstruction<TwoRegisterInstruction>(insertIndex - 1).registerA
-                val registerProvider = getFreeRegisterProvider(
-                    insertIndex, 2, likeEndpointTargetClassRegister
-                )
-                val endPointServiceNameRegister = registerProvider.getFreeRegister()
-                val videoIdRegister = registerProvider.getFreeRegister()
-
                 addInstructions(
                     insertIndex,
                     """
-                        iget-object v$endPointServiceNameRegister, p0, $endPointServiceNameField
-                        iget-object v$videoIdRegister, v$likeEndpointTargetClassRegister, $videoIdField
-                        invoke-static { v$endPointServiceNameRegister, v$videoIdRegister }, $EXTENSION_CLASS->sendVote(Ljava/lang/String;Ljava/lang/String;)V
+                        iget-object t0, p0, $endPointServiceNameField
+                        iget-object t1, v$likeEndpointTargetClassRegister, $videoIdField
+                        invoke-static { t0, t1 }, $EXTENSION_CLASS->sendVote(Ljava/lang/String;Ljava/lang/String;)V
                     """
                 )
             }

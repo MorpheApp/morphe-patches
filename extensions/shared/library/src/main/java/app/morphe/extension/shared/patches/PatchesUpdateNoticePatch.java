@@ -10,7 +10,6 @@ package app.morphe.extension.shared.patches;
 import static app.morphe.extension.shared.StringRef.str;
 
 import android.app.Activity;
-import android.app.Dialog;
 import android.content.Context;
 import android.content.Intent;
 import android.graphics.Canvas;
@@ -24,9 +23,7 @@ import android.text.style.LeadingMarginSpan;
 import android.text.style.LineBackgroundSpan;
 import android.text.style.RelativeSizeSpan;
 import android.text.style.StyleSpan;
-import android.util.Pair;
 import android.util.TypedValue;
-import android.widget.LinearLayout;
 
 import androidx.annotation.NonNull;
 import androidx.annotation.Nullable;
@@ -389,20 +386,15 @@ public final class PatchesUpdateNoticePatch {
                 message.setSpan(new RelativeSizeSpan(MORE_TEXT_SCALE), start, message.length(), Spanned.SPAN_EXCLUSIVE_EXCLUSIVE);
             }
 
-            Pair<Dialog, LinearLayout> dialogPair = CustomDialog.create(
-                    activity,
-                    str("morphe_patches_update_notice_dialog_title"), // Title.
-                    message, // Message.
-                    null, // No EditText.
-                    str("morphe_patches_update_notice_dialog_update"), // OK button text.
-                    () -> openManager(activity), // OK button action.
-                    null, // No cancel button.
-                    str("morphe_patches_update_notice_dialog_dismiss"), // Neutral button text.
-                    () -> SharedSettings.PATCHES_UPDATE_NOTICE_DISMISSED_VERSION.save(info.latestVersion),
-                    true // Dismiss dialog on Neutral button click.
-            );
+            CustomDialog customDialog = new CustomDialog.Builder(activity)
+                    .setTitle(str("morphe_patches_update_notice_dialog_title"))
+                    .setMessage(message)
+                    .setOkButton(str("morphe_settings_update"), () -> openManager(activity))
+                    .setNeutralButton(str("morphe_patches_update_notice_dialog_dismiss"),
+                            () -> SharedSettings.PATCHES_UPDATE_NOTICE_DISMISSED_VERSION.save(info.latestVersion))
+                    .build();
 
-            Utils.showDialog(activity, dialogPair.first);
+            Utils.showDialog(activity, customDialog.getDialog());
         } catch (Exception ex) {
             Logger.printException(() -> "Failed to show patches update dialog", ex);
         }

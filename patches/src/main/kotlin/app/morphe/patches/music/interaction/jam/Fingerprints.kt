@@ -212,8 +212,8 @@ internal object PalettePublicationFingerprint : Fingerprint(
 )
 
 /** Finds the stable playback-control click callback. */
-internal fun playbackControlsClickFingerprint(controlsType: String) = Fingerprint(
-    definingClass = controlsType,
+internal object PlaybackControlsClickFingerprint : Fingerprint(
+    definingClass = { PlaybackControlViewsFingerprint.originalClassDef.type },
     name = "onClick",
     returnType = "V",
     parameters = listOf(VIEW)
@@ -534,14 +534,18 @@ internal fun clockModelTimestampFingerprint(modelType: String) = Fingerprint(
     returnType = "J"
 )
 
-internal fun clockModelSetterFingerprint(timeBarType: String) = Fingerprint(
-    parameters = listOf("L"),
-    returnType = "V",
-    custom = { method, owner ->
-        owner.type in interfaceClosure(timeBarType) &&
-                owner.fields.any { it.type == method.parameterTypes[0].toString() }
-    }
-)
+internal fun clockModelSetterFingerprint(timeBarType: String): Fingerprint {
+    // Resolved once, as the check runs for every method with this signature.
+    val timeBarTypes = interfaceClosure(timeBarType)
+    return Fingerprint(
+        parameters = listOf("L"),
+        returnType = "V",
+        custom = { method, owner ->
+            owner.type in timeBarTypes &&
+                    owner.fields.any { it.type == method.parameterTypes[0].toString() }
+        }
+    )
+}
 
 internal fun clockDraggingFingerprint(timeBaseType: String) = Fingerprint(
     definingClass = timeBaseType,

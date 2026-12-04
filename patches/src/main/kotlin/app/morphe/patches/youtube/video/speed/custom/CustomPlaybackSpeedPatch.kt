@@ -12,14 +12,15 @@ package app.morphe.patches.youtube.video.speed.custom
 
 import app.morphe.patcher.extensions.InstructionExtensions.addInstruction
 import app.morphe.patcher.extensions.InstructionExtensions.addInstructions
-import app.morphe.patcher.extensions.InstructionExtensions.addInstructionsWithLabels
 import app.morphe.patcher.extensions.InstructionExtensions.getInstruction
-import app.morphe.patcher.extensions.InstructionExtensions.instructions
 import app.morphe.patcher.extensions.InstructionExtensions.replaceInstruction
 import app.morphe.patcher.patch.patch
+import app.morphe.patcher.util.addInstructionsAtControlFlowLabel
+import app.morphe.patcher.util.addMethod
+import app.morphe.patcher.util.addPatchInterface
 import app.morphe.patcher.util.proxy.mutableTypes.MutableField
 import app.morphe.patcher.util.proxy.mutableTypes.MutableField.Companion.toMutable
-import app.morphe.patcher.util.proxy.mutableTypes.MutableMethod.Companion.toMutable
+import app.morphe.patcher.util.registersUsed
 import app.morphe.patcher.util.returnEarly
 import app.morphe.patches.shared.misc.litho.context.conversionContextPatch
 import app.morphe.patches.shared.misc.litho.filter.addLithoFilter
@@ -43,25 +44,24 @@ import app.morphe.patches.youtube.shared.SpeedLimiterFingerprint
 import app.morphe.patches.youtube.shared.SpeedLimiterParentFingerprint
 import app.morphe.patches.youtube.video.speed.settingsMenuVideoSpeedGroup
 import app.morphe.util.ResourceGroup
-import app.morphe.util.addInstructionsAtControlFlowLabel
 import app.morphe.util.copyResources
 import app.morphe.util.findInstructionIndicesReversedOrThrow
 import app.morphe.util.indexOfFirstLiteralInstructionOrThrow
 import app.morphe.util.insertLiteralOverride
 import com.android.tools.smali.dexlib2.AccessFlags
 import com.android.tools.smali.dexlib2.Opcode
-import com.android.tools.smali.dexlib2.builder.MutableMethodImplementation
 import com.android.tools.smali.dexlib2.iface.instruction.OneRegisterInstruction
-import com.android.tools.smali.dexlib2.iface.instruction.TwoRegisterInstruction
 import com.android.tools.smali.dexlib2.iface.reference.MethodReference
 import com.android.tools.smali.dexlib2.immutable.ImmutableField
-import com.android.tools.smali.dexlib2.immutable.ImmutableMethod
 
 internal const val EXTENSION_CLASS =
     "Lapp/morphe/extension/youtube/patches/playback/speed/CustomPlaybackSpeedPatch;"
 
 private const val EXTENSION_FILTER =
     "Lapp/morphe/extension/youtube/patches/components/PlaybackSpeedMenuFilter;"
+
+private const val EXTENSION_OLD_PLAYBACK_SPEED_MENU_INTERFACE =
+    $$"Lapp/morphe/extension/youtube/patches/playback/speed/CustomPlaybackSpeedPatch$OldPlaybackSpeedMenu;"
 
 private val customPlaybackSpeedResourcePatch = patch {
     execute {
@@ -166,44 +166,17 @@ internal val customPlaybackSpeedPatch = patch(
             }
         }
 
-        // Add a static INSTANCE field to the class.
-        // This is later used to call "showOldPlaybackSpeedMenu" on the instance.
-
-        val initializePlaybackSpeedType = InitializePlaybackSpeedValuesFingerprint.originalClassDef.type
-        val instanceField = ImmutableField(
-            initializePlaybackSpeedType,
-            "INSTANCE",
-            initializePlaybackSpeedType,
-            AccessFlags.PUBLIC.value or AccessFlags.STATIC.value,
-            null,
-            null,
-            null,
-        ).toMutable()
-
+        // The extension shows the old playback speed menu with the speed menu last initialized.
         InitializePlaybackSpeedValuesFingerprint.let {
-            it.classDef.staticFields.add(instanceField)
-            // Set the INSTANCE field to the instance of the class.
+            it.classDef.addPatchInterface(
+                EXTENSION_OLD_PLAYBACK_SPEED_MENU_INTERFACE,
+                "patch_showOldPlaybackSpeedMenu",
+                ShowOldPlaybackSpeedMenuFingerprint.method
+            )
             it.method.addInstruction(
                 0,
-                "sput-object p0, $instanceField"
-            )
-        }
-
-        // Get the "showOldPlaybackSpeedMenu" method.
-        // This is later called on the field INSTANCE.
-        val showOldPlaybackSpeedMenuMethod = ShowOldPlaybackSpeedMenuFingerprint.method
-
-        // Insert the call to the "showOldPlaybackSpeedMenu" method on the field INSTANCE.
-        ShowOldPlaybackSpeedMenuExtensionFingerprint.method.apply {
-            addInstructionsWithLabels(
-                instructions.lastIndex,
-                """
-                    sget-object v0, $instanceField
-                    if-nez v0, :not_null
-                    return-void
-                    :not_null
-                    invoke-virtual { v0 }, $showOldPlaybackSpeedMenuMethod
-                """
+                "invoke-static/range { p0 .. p0 }, $EXTENSION_CLASS->" +
+                        "setOldPlaybackSpeedMenu($EXTENSION_OLD_PLAYBACK_SPEED_MENU_INTERFACE)V"
             )
         }
 
@@ -262,57 +235,43 @@ internal val customPlaybackSpeedPatch = patch(
                     val fragmentManagerField = fields.single { field ->
                         field.type == fragmentManagerMethod.definingClass
                     }
-                    val helperMethod = ImmutableMethod(
-                        type,
-                        "patch_showOldPlaybackSpeedMenu",
-                        listOf(),
-                        "V",
-                        AccessFlags.PRIVATE.value or AccessFlags.FINAL.value,
-                        null,
-                        null,
-                        MutableMethodImplementation(4),
-                    ).toMutable().apply {
-                        addInstructions(
-                            0,
-                            """
-                                # Check if the bottom sheet is available.
-                                iget-object v0, p0, $onItemClickField
-                                invoke-virtual { v0 }, $bottomSheetAvailabilityPrimaryMethodCall
-                                move-result v1
-                                if-nez v1, :ignore
+                    val helperMethod = addMethod(
+                        name = "patch_showOldPlaybackSpeedBottomSheet",
+                        accessFlags = listOf(AccessFlags.PRIVATE, AccessFlags.FINAL),
+                        smali = """
+                            # Check if the bottom sheet is available.
+                            iget-object v0, p0, $onItemClickField
+                            invoke-virtual { v0 }, $bottomSheetAvailabilityPrimaryMethodCall
+                            move-result v1
+                            if-nez v1, :ignore
 
-                                # Check if the bottom sheet is available.
-                                invoke-virtual { v0 }, $bottomSheetAvailabilitySecondaryMethodCall
-                                move-result v1
-                                if-nez v1, :ignore
+                            # Check if the bottom sheet is available.
+                            invoke-virtual { v0 }, $bottomSheetAvailabilitySecondaryMethodCall
+                            move-result v1
+                            if-nez v1, :ignore
 
-                                # Check if the fragment ID is not null.
-                                iget-object v2, v0, $fragmentIdField
-                                if-eqz v2, :ignore
+                            # Check if the fragment ID is not null.
+                            iget-object v2, v0, $fragmentIdField
+                            if-eqz v2, :ignore
 
-                                # Shows the bottom sheet dialog.
-                                iget-object v1, p0, $fragmentManagerField
-                                invoke-virtual { v1 }, $fragmentManagerMethod
-                                move-result-object v1
-                                invoke-virtual { v0, v1, v2 }, $bottomSheetBuilderMethodCall
+                            # Shows the bottom sheet dialog.
+                            iget-object v1, p0, $fragmentManagerField
+                            invoke-virtual { v1 }, $fragmentManagerMethod
+                            move-result-object v1
+                            invoke-virtual { v0, v1, v2 }, $bottomSheetBuilderMethodCall
 
-                                :ignore
-                                return-void
-                            """
-                        )
-                    }
-                    methods.add(helperMethod)
+                            :ignore
+                            return-void
+                        """
+                    )
 
                     it.method.apply {
-                        val index = it.instructionMatches.last().index
-                        val register = getInstruction<TwoRegisterInstruction>(index).registerA
-
                         addInstructionsAtControlFlowLabel(
-                            index,
+                            it.instructionMatches.last().index,
                             """
                                 invoke-static { }, $EXTENSION_CLASS->restoreOldPlaybackSpeedMenu()Z
-                                move-result v$register
-                                if-eqz v$register, :ignore
+                                move-result t0
+                                if-eqz t0, :ignore
                                 invoke-direct { p0 }, $helperMethod
                                 return-void
                                 :ignore
@@ -375,6 +334,46 @@ internal val customPlaybackSpeedPatch = patch(
             methodName = "onSeekEduOverlayLoaded",
             overrideSpan = true
         )
+
+        // endregion
+
+        // region Duplicate tap and hold speed overlay.
+
+        // The player keeps one overlay per key in each of its two overlay layers. Online videos add the
+        // overlay that shows the speed while the player is held to the layer the app keeps across videos,
+        // and saved videos played without a connection add their own to the layer cleared for each video.
+        // A saved video played after an online video then shows the speed twice.
+        PlayerOverlayLayersFingerprint.instructionMatches.let { matches ->
+            val firstLayerField = matches[0].fieldReference
+            val secondLayerField = matches[2].fieldReference
+
+            AddPlayerOverlaysFingerprint.let {
+                val containsOverlayMethod = it.classDef.addMethod(
+                    name = "patch_containsOverlay",
+                    accessFlags = listOf(AccessFlags.PRIVATE, AccessFlags.FINAL),
+                    returnType = "Z",
+                    parameters = listOf("Ljava/util/Set;", "Ljava/lang/Object;"),
+                    smali = """
+                        iget-object v0, p0, $firstLayerField
+                        iget-object v1, p0, $secondLayerField
+                        invoke-static { p1, p2, v0, v1 }, $EXTENSION_CLASS->containsOverlay(Ljava/util/Set;Ljava/lang/Object;Ljava/util/Map;Ljava/util/Map;)Z
+                        move-result v0
+                        return v0
+                    """
+                )
+
+                it.method.apply {
+                    val containsMatch = it.instructionMatches.last()
+                    val keysRegister = containsMatch.instruction.registersUsed[0]
+                    val keyRegister = containsMatch.instruction.registersUsed[1]
+
+                    replaceInstruction(
+                        containsMatch.index,
+                        "invoke-direct { p0, v$keysRegister, v$keyRegister }, $containsOverlayMethod"
+                    )
+                }
+            }
+        }
 
         // endregion
 

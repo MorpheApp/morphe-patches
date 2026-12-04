@@ -1,6 +1,8 @@
 <?xml version="1.0" encoding="utf-8"?>
 <!-- Shared with YouTube and YT Music -->
 <!--
+    Copyright 2026 Morphe.
+    https://github.com/MorpheApp/morphe-patches
 
     Strings with new lines must be raw strings where they're wrapped in quotes and new lines are not encoded.
     Raw strings still require escaping embedded double quotes but escaping embedded single quotes is optional.
@@ -24,14 +26,6 @@ Second \"item\" text"</string>
   <string name="morphe_splash_screen_style_entry_3">Morphe Colorato</string>
   <string name="morphe_splash_screen_style_entry_4">Monocromatico</string>
   <string name="morphe_splash_screen_style_entry_5">Morphe Monocromatico</string>
-  <!-- misc.settings.settingsPatch -->
-  <string name="morphe_settings_new_indicator_days_title">Evidenzia nuove impostazioni</string>
-  <string name="morphe_settings_new_indicator_days_summary">Numero di giorni in cui viene mostrato un punto accanto alle impostazioni e opzioni aggiunte tramite un aggiornamento</string>
-  <string name="morphe_settings_new_indicator_days_off">Spento</string>
-  <string name="morphe_settings_new_indicator_clear_title">Segna tutte le impostazioni come viste</string>
-  <string name="morphe_settings_new_indicator_clear_summary">Rimuove il punto da tutte le nuove impostazioni e opzioni</string>
-  <string name="morphe_settings_new_indicator_clear_dialog_title">Segnare tutte le impostazioni come viste?</string>
-  <string name="morphe_settings_new_indicator_clear_dialog_message">Il punto viene rimosso da tutte le nuove impostazioni e opzioni. Le impostazioni aggiunte da futuri aggiornamenti rimarranno comunque evidenziate.</string>
   <!-- misc.initialization.initializationPatch -->
   <string name="morphe_restart_first_run">Riavvia per completare la configurazione</string>
   <!-- layout.branding.baseCustomBrandingPatch -->
@@ -81,7 +75,6 @@ Verifica che il nome del pacchetto sia corretto e che l'app sia installata"</str
   <string name="morphe_offline_video_quality_1440p">Quad HD (1440p)</string>
   <!-- Translations of this should be identical to morphe_custom_branding_icon_entry_7 -->
   <string name="morphe_custom_branding_name_entry_5">Personalizzato</string>
-  <string name="morphe_custom_branding_icon_title">Icona dell\'app</string>
   <string name="morphe_custom_branding_icon_entry_1">Originale</string>
   <string name="morphe_custom_branding_icon_entry_2">Morphe nero</string>
   <string name="morphe_custom_branding_icon_entry_3">Morphe scuro</string>
@@ -107,7 +100,6 @@ Per cambiare l'icona ovunque, esegui di nuovo la patch e modifica l'opzione dell
   <!-- misc.dns.checkWatchHistoryDomainNameResolutionPatch -->
   <string name="morphe_check_watch_history_domain_name_dialog_title">Avviso Morphe</string>
   <string name="morphe_check_watch_history_domain_name_dialog_message">La tua cronologia di visualizzazione non sta venendo salvata.&lt;br&gt;&lt;br&gt;Questo è molto probabilmente causato da un blocco annunci DNS o da un proxy di rete.&lt;br&gt;&lt;br&gt;Per risolvere, inserisci nella whitelist &lt;b&gt;s.youtube.com&lt;/b&gt; o disattiva tutti i blocchi DNS e proxy</string>
-  <string name="morphe_check_watch_history_domain_name_dialog_ignore">Non mostrare più</string>
   <!-- misc.spoof.spoofVideoStreamsPatch -->
   <string name="morphe_spoof_video_streams_screen_title">Falsificazione dei flussi video</string>
   <string name="morphe_spoof_video_streams_screen_summary">Configura un client simulato per prevenire problemi di riproduzione</string>
@@ -116,7 +108,7 @@ Per cambiare l'icona ovunque, esegui di nuovo la patch e modifica l'opzione dell
 Se sei un utente YouTube Premium, questa impostazione potrebbe non essere necessaria."</string>
   <string name="morphe_spoof_video_streams_no_clients_toast">Impossibile recuperare il flusso da qualsiasi client</string>
   <!-- 'Default client' must use the same translation as morphe_spoof_video_streams_client_type_title -->
-  <string name="morphe_spoof_video_streams_client_failing_dialog_title">Client predefinito non funziona</string>
+  <string name="morphe_spoof_video_streams_client_failing_dialog_title">Il client predefinito non funziona</string>
   <string name="morphe_spoof_video_streams_client_failing_dialog_message">"%1$s non ha funzionato diverse volte di seguito, mentre %2$s sì.
 
 Vuoi rendere %2$s il client predefinito?"</string>
@@ -134,7 +126,6 @@ Tocca OK per aprire Android System WebView."</string>
 La riproduzione video potrebbe non funzionare finché Android System WebView non sarà aggiornato all'ultima versione.
 
 Tocca OK per aprire Android System WebView."</string>
-  <string name="morphe_spoof_video_streams_webview_dialog_ignore">Non mostrare più</string>
   <string name="morphe_spoof_video_streams_webview_toast_not_installed">Android System WebView non è installato. Installalo per risolvere i problemi di riproduzione video</string>
   <!-- 'Spoof video streams' must use the same translation as morphe_spoof_video_streams_title.
          "Sign in to Android VR" must use the same translation as morphe_spoof_video_streams_sign_in_android_vr_about_title -->
@@ -142,6 +133,40 @@ Tocca OK per aprire Android System WebView."</string>
   <string name="morphe_spoof_video_streams_client_type_title">Client predefinito</string>
   <string name="morphe_spoof_video_streams_player_js_quack_title">Usa QuackJS</string>
   <string name="morphe_spoof_video_streams_player_js_quack_summary">Usa QuackJS invece di yt-dlp-ejs (WebView) per la deoffuscazione</string>
+  <string name="morphe_spoof_video_streams_player_js_scriptlets_title">Scriptlet del motore JavaScript</string>
+  <string name="morphe_spoof_video_streams_player_js_scriptlets_summary">"Codice JavaScript eseguito nel motore JavaScript di WebView (V8), prima del caricamento del JavaScript del player
+
+Il motore deoffusca solo i flussi video dei client che ne hanno bisogno"</string>
+  <!-- Translate only the lines that start with //, the other lines are code. -->
+  <string name="morphe_spoof_video_streams_player_js_scriptlets_failed">Errore negli scriptlet del motore JavaScript: %s</string>
+  <string name="morphe_spoof_video_streams_website_scriptlets_title">Scriptlet delle pagine del sito web</string>
+  <string name="morphe_spoof_video_streams_website_scriptlets_summary">"Codice JavaScript eseguito nella pagina del sito web che i client Web e Mobile Web aprono per ottenere la sessione di streaming, all'avvio del caricamento della pagina
+
+Un errore può interrompere i flussi video di questi client"</string>
+  <!-- Translate only the lines that start with //, the other lines are code. -->
+  <string name="morphe_spoof_video_streams_website_scriptlets_hint">"// Viene eseguito una volta in ogni pagina, all'avvio del caricamento della pagina, prima del player della pagina
+// Un errore viene mostrato in una notifica. Riavvia l'app dopo una modifica
+
+// Imposta un valore prima che il player della pagina lo legga
+Object.defineProperty(window, 'exampleFlag', { value: false });
+
+// Avvolgi una funzione della pagina, come le sue richieste di rete
+const pageFetch = window.fetch;
+window.fetch = function (input, init) {
+  return pageFetch.apply(this, arguments);
+};
+
+// Cambia i dati che la pagina legge
+const parse = JSON.parse;
+JSON.parse = function (text, reviver) {
+  return parse.apply(this, arguments);
+};
+
+// Esegui il codice una volta caricata la pagina. console.error viene mostrato nel log di debug
+document.addEventListener('DOMContentLoaded', () =&gt; {
+  console.error(document.title);
+});"</string>
+  <string name="morphe_spoof_video_streams_website_scriptlets_failed">Scriptlet della pagina del sito web non riusciti: %s</string>
   <!-- Ensure this translation matches the translation of morphe_spoof_video_streams_no_clients_suggest_vr_toast -->
   <string name="morphe_spoof_video_streams_sign_in_android_vr_about_title">\"Accesso con Android VR\"</string>
   <string name="morphe_spoof_video_streams_sign_in_android_vr_about_summary">\'Android VR\' richiede un accesso separato. Tocca qui per continuare</string>
@@ -204,11 +229,10 @@ Per accedere, premi continua qui sotto"</string>
   <!-- misc.medianotification.mediaNotificationControlsPatch -->
   <string name="morphe_notification_media_screen_title">Controlli multimediali delle notifiche</string>
   <string name="morphe_notification_media_screen_summary">Personalizza i controlli di riproduzione visualizzati nella schermata di blocco e nel pannello delle notifiche</string>
-  <string name="morphe_hide_notification_media_prev_next_title">Nascondi i pulsanti Precedente &amp; Successivo</string>
   <string name="morphe_hide_notification_media_prev_next_summary">Nasconde i pulsanti Precedente e Successivo nelle notifiche multimediali, nella schermata di blocco e per i controlli delle cuffie</string>
   <string name="morphe_disable_notification_media_seekbar_title">Disattiva barra di avanzamento</string>
   <string name="morphe_disable_notification_media_seekbar_summary">Impedisce di trascinare la barra di avanzamento sulla schermata di blocco e nel pannello delle notifiche</string>
-  <string name="morphe_seek_notification_media_prev_next_title">Cerca con pulsanti Precedente &amp; Successivo</string>
+  <string name="morphe_seek_notification_media_prev_next_title">Cerca con pulsanti Precedente e Successivo</string>
   <string name="morphe_seek_notification_media_prev_next_summary">I controlli della notifica multimediale, della schermata di blocco e delle cuffie cercano invece di cambiare video</string>
   <string name="morphe_seek_notification_media_rewind_length_title">Durata riavvolgimento</string>
   <string name="morphe_seek_notification_media_rewind_length_summary">Secondi da retrocedere con il pulsante Precedente</string>
@@ -244,10 +268,8 @@ Per accedere, premi continua qui sotto"</string>
   <string name="morphe_video_effects_custom_restore">Ripristina predefiniti</string>
   <string name="morphe_video_effects_custom_add_title">Nuovo effetto</string>
   <string name="morphe_video_effects_custom_edit_title">Modifica effetto</string>
-  <string name="morphe_video_effects_custom_name_hint">Nome</string>
   <string name="morphe_video_effects_custom_name_empty">Inserisci un nome per l\'effetto</string>
   <string name="morphe_video_effects_custom_name_exists">Esiste già un effetto con questo nome</string>
-  <string name="morphe_video_effects_custom_copy_code">Copia codice</string>
   <string name="morphe_video_effects_custom_error_title">L\'effetto presenta un errore</string>
   <string name="morphe_video_effects_custom_error_message">"I video vengono mostrati senza l'effetto finché il codice non viene corretto. Fornisci questo errore all'IA che ha scritto il codice:
 
@@ -257,7 +279,6 @@ Per accedere, premi continua qui sotto"</string>
 Chiedi all'IA un codice più breve o incolla il codice a parti."</string>
   <string name="morphe_video_effects_custom_copy_error">Copia errore</string>
   <string name="morphe_video_effects_custom_save_anyway">Salva comunque</string>
-  <string name="morphe_video_effects_custom_delete">Elimina</string>
   <string name="morphe_video_effects_custom_delete_title">Eliminare l\'effetto?</string>
   <string name="morphe_video_effects_custom_delete_message">%s verrà eliminato.</string>
   <!-- misc.proxy.networkProxyPatch -->
@@ -285,21 +306,15 @@ Chiedi all'IA un codice più breve o incolla il codice a parti."</string>
           'Android Studio' and 'Android VR Downgraded' must be kept untranslated. -->
   <string name="morphe_force_original_audio_not_available">Per usare questa funzionalità, cambia \'Falsifica i flussi video\' a qualsiasi client eccetto \'Android Studio\' e \'Android VR Downgraded\'</string>
   <!-- misc.privacy.sanitizeSharingLinksPatch -->
-  <string name="morphe_sanitize_sharing_links_title">Sanifica collegamenti di condivisione</string>
-  <string name="morphe_sanitize_sharing_links_summary">Rimuove i parametri di query di tracciamento dai link condivisi</string>
   <string name="morphe_replace_music_with_youtube_title">Cambia i link di condivisione in youtube.com</string>
   <string name="morphe_replace_music_with_youtube_summary">Sostituisce music.youtube.com con youtube.com nei link condivisi.</string>
   <string name="morphe_replace_links_with_shortener_title">Cambia i link di condivisione in youtu.be</string>
   <string name="morphe_replace_links_with_shortener_summary">Forza i video a utilizzare il formato URL abbreviato \'youtu.be\'</string>
   <!-- video.quality.rememberVideoQualityPatch -->
-  <!-- Translations should match the language used in 'morphe_custom_playback_speeds_auto'. -->
-  <string name="morphe_video_quality_default_entry_1">Automatico</string>
   <string name="morphe_remember_video_quality_last_selected_title">Ricorda la qualità del video</string>
   <string name="morphe_remember_video_quality_last_selected_summary">Applica la tua selezione manuale della qualità a tutti i video futuri</string>
   <string name="morphe_remember_video_quality_last_selected_toast_title">Notifiche di modifica della qualità</string>
   <string name="morphe_remember_video_quality_last_selected_toast_summary">Mostra una notifica quando viene salvata una nuova qualità predefinita</string>
-  <string name="morphe_video_quality_default_wifi_title">Qualità video predefinita sulla rete Wi-Fi</string>
-  <string name="morphe_video_quality_default_mobile_title">Qualità video predefinita sulla rete mobile</string>
   <string name="morphe_remember_video_quality_toast_mobile">Qualità predefinita mobile modificata in: %s</string>
   <string name="morphe_remember_video_quality_toast_wifi">Qualità predefinita Wi-Fi modificata in: %s</string>
   <!-- misc.debugging.enableDebuggingPatch -->
@@ -371,7 +386,6 @@ Se in seguito verrà disattivata, si consiglia di cancellare i dati dell'app per
   <string name="morphe_custom_font_type_title">Carattere</string>
   <string name="morphe_custom_font_type_entry_default">Predefinita</string>
   <string name="morphe_custom_font_type_entry_system">Font di sistema del dispositivo</string>
-  <string name="morphe_custom_font_type_entry_custom">File del carattere personalizzato</string>
   <string name="morphe_custom_font_file_title">File del carattere personalizzato</string>
   <string name="morphe_custom_font_file_summary">Scegli un file di font TTF o OTF</string>
   <string name="morphe_custom_font_file_invalid">Il file selezionato non è un font TTF o OTF</string>
@@ -381,7 +395,6 @@ Se in seguito verrà disattivata, si consiglia di cancellare i dati dell'app per
   <string name="morphe_glass_menus_screen_summary">Menu come vetro smerigliato sopra il contenuto sfocato sottostante</string>
   <string name="morphe_glass_menus_title">Abilita menu in vetro</string>
   <string name="morphe_glass_menus_summary">Mostra i menu e i bottom sheet come vetro satinato, con il contenuto sottostante sfocato</string>
-  <string name="morphe_glass_menus_opacity_title">Opacità del vetro</string>
   <string name="morphe_glass_menus_opacity_summary">Quanto il menu copre il contenuto sfocato (0 è trasparente, 100 è opaco)</string>
   <string name="morphe_glass_menus_blur_title">Sfocatura</string>
   <string name="morphe_glass_menus_blur_summary">Quanto il contenuto dietro il menu è sfocato</string>
@@ -402,7 +415,6 @@ Se in seguito verrà disattivata, si consiglia di cancellare i dati dell'app per
   <string name="morphe_ryd_dislike_percentage_summary">Mostra i Non mi piace come percentuale di Mi piace anziché come numero</string>
   <string name="morphe_ryd_estimated_like_title">Mostra \"Mi piace\" stimati</string>
   <string name="morphe_ryd_estimated_like_summary">Mostra un conteggio approssimativo dei Mi piace su video in cui il creatore ha disabilitato i Mi piace</string>
-  <string name="morphe_ryd_toast_on_connection_error_title">Mostra avvisi di errore di connessione</string>
   <string name="morphe_ryd_toast_on_connection_error_summary">Mostra una notifica quando il server Return YouTube Dislike non è disponibile</string>
   <string name="morphe_ryd_attribution_summary">"Return YouTube Dislike ripristina i conteggi dei dislike che YouTube ha nascosto nel 2021. I conteggi provengono da dati archiviati prima della rimozione e sono stimati per i video più recenti in base ai voti degli utenti, quindi sono approssimativi e si aggiornano ogni pochi giorni
 
@@ -424,8 +436,102 @@ L'ID del video che guardi viene inviato all'API di Return YouTube Dislike, e i t
   <string name="morphe_ryd_statistics_getNumberOfRateLimitRequestsEncountered_zero_summary">Nessun limite di frequenza client riscontrato</string>
   <string name="morphe_ryd_statistics_getNumberOfRateLimitRequestsEncountered_non_zero_summary">Limite di frequenza client riscontrato %s volte</string>
   <string name="morphe_ryd_statistics_millisecond_text">%s millisecondi</string>
-  <string name="morphe_navigation_bar_screen_title">Barra di navigazione</string>
   <string name="morphe_navigation_bar_screen_summary">Scegli quali pulsanti visualizzare nella barra di navigazione inferiore</string>
   <string name="morphe_toolbar_screen_title">Barra degli strumenti</string>
   <string name="morphe_toolbar_screen_summary">Scegli quali componenti mostrare nella barra degli strumenti</string>
+  <!-- misc.settings.settingsPatch -->
+  <string name="morphe_settings_group_content_title">Contenuti</string>
+  <string name="morphe_settings_group_playback_title">Riproduzione</string>
+  <string name="morphe_settings_group_integrations_title">Integrazioni</string>
+  <string name="morphe_settings_group_app_title">Applicazione</string>
+  <string name="morphe_comments_screen_title">Commenti</string>
+  <string name="morphe_feed_screen_title">Feed</string>
+  <string name="morphe_player_screen_title">Lettore</string>
+  <string name="morphe_video_screen_title">Video</string>
+  <string name="morphe_general_title">Generale</string>
+  <string name="morphe_navigation_screen_title">Navigazione</string>
+  <string name="morphe_privacy_screen_title">Privacy e link</string>
+  <string name="morphe_morphe_settings_screen_title">Impostazioni e backup</string>
+  <string name="morphe_settings_search_bar_title">Mostra barra di ricerca nelle impostazioni</string>
+  <string name="morphe_settings_search_bar_summary">La schermata delle impostazioni mostra una barra di ricerca con i pulsanti Lingua e Informazioni, invece del nome delle impostazioni e di un pulsante di ricerca</string>
+  <string name="morphe_video_quality_category_title">Qualità</string>
+  <string name="morphe_video_audio_category_title">Audio</string>
+  <string name="morphe_video_picture_category_title">Immagine</string>
+  <!-- Shared strings -->
+  <string name="morphe_duration_1s">1 secondo</string>
+  <string name="morphe_duration_2s">2 secondi</string>
+  <string name="morphe_duration_3s">3 secondi</string>
+  <string name="morphe_duration_4s">4 secondi</string>
+  <string name="morphe_duration_5s">5 secondi</string>
+  <string name="morphe_duration_6s">6 secondi</string>
+  <string name="morphe_duration_7s">7 secondi</string>
+  <string name="morphe_duration_8s">8 secondi</string>
+  <string name="morphe_duration_9s">9 secondi</string>
+  <string name="morphe_duration_10s">10 secondi</string>
+  <string name="morphe_change_start_page_entry_default">Predefinito</string>
+  <string name="morphe_change_start_page_entry_explore">Esplora</string>
+  <string name="morphe_change_start_page_entry_history">Cronologia</string>
+  <string name="morphe_change_start_page_entry_library">Libreria</string>
+  <string name="morphe_change_start_page_entry_playlists">Playlist</string>
+  <string name="morphe_change_start_page_entry_search">Cerca</string>
+  <string name="morphe_change_start_page_entry_subscriptions">Iscrizioni</string>
+  <string name="morphe_change_start_page_title">Pagina iniziale</string>
+  <string name="morphe_action_buttons_screen_title">Pulsanti azione</string>
+  <string name="morphe_flyout_menu_screen_title">Menù a comparsa</string>
+  <string name="morphe_miniplayer_screen_title">Lettore minimizzato</string>
+  <string name="morphe_appearance_title">Aspetto</string>
+  <string name="morphe_cancel">Annulla</string>
+  <string name="morphe_comments_screen_summary">Scegli quali componenti mostrare nella sezione commenti</string>
+  <string name="morphe_copy_code">Copia codice</string>
+  <string name="morphe_corner_radius_title">Raggio d\'angolo</string>
+  <string name="morphe_do_not_show_again">Non mostrare più</string>
+  <string name="morphe_download_force_4k_title">Forza disponibilità download 4K</string>
+  <string name="morphe_glass_opacity_title">Opacità vetro</string>
+  <string name="morphe_header_logo_title">Logo dell\'intestazione</string>
+  <string name="morphe_hide_action_bar_title">Nascondi la barra azione</string>
+  <string name="morphe_hide_cast_button_title">Nascondi pulsante trasmetti</string>
+  <string name="morphe_hide_comments_button_title">Nascondi il pulsante Commenti</string>
+  <string name="morphe_hide_comments_community_guidelines_title">Nascondi le linee guida della community</string>
+  <string name="morphe_hide_comments_emoji_button_title">Nascondi il pulsante Emoji</string>
+  <string name="morphe_hide_comments_gif_button_title">Nascondi pulsante GIF</string>
+  <string name="morphe_hide_comments_gifs_and_images_summary">Nasconde GIF e immagini allegate a commenti e risposte</string>
+  <string name="morphe_hide_comments_gifs_and_images_title">Nascondi GIF e immagini</string>
+  <string name="morphe_hide_comments_info_button_title">Nascondi il pulsante Info</string>
+  <string name="morphe_hide_comments_timestamp_button_title">Nascondi il pulsante Timestamp</string>
+  <string name="morphe_hide_horizontal_shelves_title">Nascondi sezioni orizzontali</string>
+  <string name="morphe_hide_like_dislike_button_title">Nascondi pulsante Mi Piace e Non Mi Piace</string>
+  <string name="morphe_hide_like_dislike_buttons_title">Nascondi pulsanti Mi Piace e Non Mi Piace</string>
+  <string name="morphe_hide_navigation_bar_title">Nascondi la barra di navigazione</string>
+  <string name="morphe_hide_navigation_button_labels_title">Nascondi etichette dei pulsanti di navigazione</string>
+  <string name="morphe_hide_previous_next_buttons_title">Nascondi i pulsanti Precedente e Successivo</string>
+  <string name="morphe_hide_search_button_title">Nascondi pulsante ricerca</string>
+  <string name="morphe_hide_translate_button_title">Nascondi pulsante Traduci</string>
+  <string name="morphe_hide_video_ads_title">Nascondi le pubblicità del video</string>
+  <string name="morphe_loading">Caricamento…</string>
+  <string name="morphe_name">Nome</string>
+  <string name="morphe_navigation_bar_glass_size_button_spacing">Spaziatura pulsanti</string>
+  <string name="morphe_navigation_bar_glass_size_buttons_shown">Pulsanti mostrati: %1$s di %2$s</string>
+  <string name="morphe_navigation_bar_glass_size_height">Altezza</string>
+  <string name="morphe_navigation_bar_glass_size_width">Larghezza massima</string>
+  <string name="morphe_navigation_bar_glass_title">Abilita barra di navigazione in vetro</string>
+  <string name="morphe_positive_number_invalid">Il valore deve essere un numero positivo</string>
+  <string name="morphe_private_user_id_invalid">L\'ID utente privato deve essere lungo almeno 30 caratteri</string>
+  <string name="morphe_private_user_id_title">Il tuo ID utente privato</string>
+  <string name="morphe_rename">Rinomina</string>
+  <string name="morphe_show_settings_button_title">Mostra il pulsante Impostazioni</string>
+  <string name="morphe_show_settings_button_type_title">Azione pulsante Impostazioni</string>
+  <string name="morphe_show_video_effect_menu_title">Mostra menu effetti video</string>
+  <string name="morphe_submit">Invia</string>
+  <string name="morphe_time_adjustment_step_title">Passo di regolazione del tempo</string>
+  <string name="morphe_toast_on_connection_error_title">Mostra avvisi di errore di connessione</string>
+  <string name="morphe_toast_on_skip_title">Mostra notifica di salto</string>
+  <string name="morphe_translated_only">Solo traduzione</string>
+  <string name="morphe_translating">Traduzione in corso…</string>
+  <string name="morphe_translation_language_title">Lingua di traduzione</string>
+  <string name="morphe_username_change_unknown_error">Impossibile modificare il nome utente: Stato: %1$s %2$s</string>
+  <string name="morphe_username_changed">Il tuo nome utente è stato correttamente modificato</string>
+  <string name="morphe_username_html">Il tuo nome utente: &lt;b&gt;%s&lt;/b&gt;</string>
+  <string name="morphe_videos">Video</string>
+  <string name="morphe_vote_downvote">Non mi piace</string>
+  <string name="morphe_vote_upvote">Mi piace</string>
 </resources>

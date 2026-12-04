@@ -11,7 +11,6 @@ import static app.morphe.extension.shared.StringRef.str;
 
 import android.content.Context;
 import android.preference.Preference;
-import android.preference.PreferenceCategory;
 import android.text.Html;
 import android.util.AttributeSet;
 
@@ -28,6 +27,7 @@ import app.morphe.extension.shared.ui.CustomDialog;
 import app.morphe.extension.youtube.patches.dearrow.DeArrowAccountRequest;
 import app.morphe.extension.youtube.patches.dearrow.DeArrowAccountRequest.AccountInfo;
 import app.morphe.extension.youtube.settings.Settings;
+import app.morphe.extension.shared.settings.preference.TitledPreferenceCategory;
 
 /**
  * DeArrow account of the user. The preferences declared by the patch, such as the private user id,
@@ -37,7 +37,7 @@ import app.morphe.extension.youtube.settings.Settings;
  * when the settings first load.
  */
 @SuppressWarnings({"unused", "deprecation"})
-public class DeArrowAccountPreferenceCategory extends PreferenceCategory {
+public class DeArrowAccountPreferenceCategory extends TitledPreferenceCategory {
 
     private static final String SB_BROWSER_USER_URL = "https://sb.ltn.fi/userid/";
 
@@ -70,7 +70,7 @@ public class DeArrowAccountPreferenceCategory extends PreferenceCategory {
             }
 
             Preference loadingPreference = createPreference(getContext());
-            loadingPreference.setTitle(str("morphe_dearrow_account_loading"));
+            loadingPreference.setTitle(str("morphe_loading"));
             loadingPreference.setSelectable(false);
             addAccountPreference(loadingPreference);
 
@@ -109,7 +109,7 @@ public class DeArrowAccountPreferenceCategory extends PreferenceCategory {
     private static ResettableEditTextPreference createUserNamePreference(Context context, String userName) {
         ResettableEditTextPreference preference = new ResettableEditTextPreference(context);
         preference.setSingleLineTitle(false);
-        preference.setTitle(Html.fromHtml(str("morphe_dearrow_account_username", userName),
+        preference.setTitle(Html.fromHtml(str("morphe_username_html", userName),
                 Html.FROM_HTML_MODE_COMPACT));
         preference.setSummary(str("morphe_dearrow_account_username_change"));
         preference.setText(userName);
@@ -120,9 +120,9 @@ public class DeArrowAccountPreferenceCategory extends PreferenceCategory {
                 Utils.runOnMainThread(() -> {
                     try {
                         if (errorMessage == null) {
-                            preference.setTitle(Html.fromHtml(str("morphe_dearrow_account_username", newUserName),
+                            preference.setTitle(Html.fromHtml(str("morphe_username_html", newUserName),
                                     Html.FROM_HTML_MODE_COMPACT));
-                            Utils.showSnackbarLong(str("morphe_dearrow_account_username_changed"));
+                            Utils.showSnackbarLong(str("morphe_username_changed"));
                         } else {
                             preference.setText(userName);
                             showErrorDialog(context, errorMessage);
@@ -165,18 +165,10 @@ public class DeArrowAccountPreferenceCategory extends PreferenceCategory {
     }
 
     private static void showErrorDialog(Context context, String message) {
-        CustomDialog.create(
-                context,
-                null,
-                message,
-                null,
-                null,
-                () -> {},
-                null,
-                null,
-                null,
-                true
-        ).first.show();
+        new CustomDialog.Builder(context)
+                .setMessage(message)
+                .setOkButton()
+                .show();
     }
 
     private void addAccountPreference(Preference preference) {

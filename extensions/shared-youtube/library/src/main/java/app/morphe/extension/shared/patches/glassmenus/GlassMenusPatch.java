@@ -35,6 +35,7 @@ import android.view.ViewOutlineProvider;
 import android.view.ViewTreeObserver;
 import android.view.Window;
 import android.view.WindowManager;
+import android.widget.AbsListView;
 import android.widget.ListPopupWindow;
 import android.widget.PopupWindow;
 
@@ -76,8 +77,8 @@ import app.morphe.extension.shared.ui.Dim;
  * Only the content behind the menu is blurred ({@link BlurRegion}), and the menu is a translucent tint of the app
  * background with a light rim, so the blurred content shows through it. The rest of the screen is only dimmed, as
  * without the glass. The system turns the blur off when the device does not support it or while the battery saver
- * is on. On Android 14 and later the menu then blurs the app behind it itself ({@link AppBackdropDrawable}),
- * otherwise the menu is nearly opaque, so it stays readable.
+ * is on. The menu then blurs the app behind it itself ({@link AppBackdropDrawable}); if that is unavailable,
+ * the menu is nearly opaque, so it stays readable.
  * <p>
  * The content of the menu keeps its views. Backgrounds inside the menu that have the color of the menu are removed,
  * so they do not hide the glass. Items keep their ripples and their selected state.
@@ -90,21 +91,35 @@ public final class GlassMenusPatch {
      */
     static final int MIN_OPACITY_WITHOUT_BLUR = 92;
 
-    private static final int DESIGN_BOTTOM_SHEET = ResourceUtils.getIdentifier(ResourceType.ID, "design_bottom_sheet");
-    // YouTube only.
-    private static final int PLAYLIST_LIST = ResourceUtils.getIdentifier(ResourceType.ID, "list");
-    private static final int PLAYLIST_CLOSE_BAR =
-            ResourceUtils.getIdentifier(ResourceType.ID, "add_to_playlist_bottom_sheet_close_button");
-
     /**
-     * Theme colors the app gives the background of its menus.
+     * Resources of the menus, looked up when the first menu is shown and not when this patch class is loaded:
+     * the hooks of the Litho backgrounds load it at any time, also before the context of the app is set,
+     * and a lookup without the context fails until the app restarts.
      */
-    private static final int[] MENU_COLOR_ATTRIBUTES = {
-            ResourceUtils.getIdentifier(ResourceType.ATTR, "ytRaisedBackground"),
-            ResourceUtils.getIdentifier(ResourceType.ATTR, "ytBaseBackground"),
-            ResourceUtils.getIdentifier(ResourceType.ATTR, "ytMenuBackground"),
-            ResourceUtils.getIdentifier(ResourceType.ATTR, "ytAdditiveBackground"),
-    };
+    private static final class MenuResources {
+        static final int DESIGN_BOTTOM_SHEET = ResourceUtils.getIdentifier(ResourceType.ID, "design_bottom_sheet");
+        // YouTube only.
+        static final int PLAYLIST_LIST = ResourceUtils.getIdentifier(ResourceType.ID, "list");
+        static final int PLAYLIST_CLOSE_BAR =
+                ResourceUtils.getIdentifier(ResourceType.ID, "add_to_playlist_bottom_sheet_close_button");
+
+        /**
+         * Theme colors the app gives the background of its menus.
+         */
+        static final int[] MENU_COLOR_ATTRIBUTES = {
+                ResourceUtils.getIdentifier(ResourceType.ATTR, "ytRaisedBackground"),
+                ResourceUtils.getIdentifier(ResourceType.ATTR, "ytBaseBackground"),
+                ResourceUtils.getIdentifier(ResourceType.ATTR, "ytMenuBackground"),
+                ResourceUtils.getIdentifier(ResourceType.ATTR, "ytAdditiveBackground"),
+        };
+
+        /**
+         * Theme color of the panel of a menu shown over a video, such as the dropdown of the Shorts header.
+         * Unlike the other menu colors, it is translucent.
+         */
+        static final int OVERLAY_MENU_COLOR_ATTRIBUTE =
+                ResourceUtils.getIdentifier(ResourceType.ATTR, "ytOverlayBackgroundMedium");
+    }
 
     /**
      * Corner radius of a menu if its background does not give one.
@@ -193,7 +208,7 @@ public final class GlassMenusPatch {
                 window.setDimAmount(dimAmount());
             }
 
-            View sheet = dialog.findViewById(DESIGN_BOTTOM_SHEET);
+            View sheet = dialog.findViewById(MenuResources.DESIGN_BOTTOM_SHEET);
             if (sheet != null) {
                 // The panel of the sheet is a fill inside it, with a margin at the top and the sides.
                 GlassSurface.apply(sheet, CORNERS_AUTO, true);
@@ -287,11 +302,11 @@ public final class GlassMenusPatch {
         if (root == null || !isEnabled()) return;
 
         try {
-            View list = root.findViewById(PLAYLIST_LIST);
+            View list = root.findViewById(MenuResources.PLAYLIST_LIST);
             if (list != null) {
                 GlassSurface.apply(list, CORNERS_TOP);
             }
-            View closeBar = root.findViewById(PLAYLIST_CLOSE_BAR);
+            View closeBar = root.findViewById(MenuResources.PLAYLIST_CLOSE_BAR);
             if (closeBar != null) {
                 GlassSurface.apply(closeBar, CORNERS_NONE);
             }
@@ -398,7 +413,7 @@ public final class GlassMenusPatch {
      */
     private static List<Integer> menuColors(Context context) {
         List<Integer> colors = new ArrayList<>();
-        for (int attribute : MENU_COLOR_ATTRIBUTES) {
+        for (int attribute : MenuResources.MENU_COLOR_ATTRIBUTES) {
             Integer color = resolveThemeColor(context, attribute);
             if (color != null) colors.add(color);
         }
@@ -472,6 +487,12 @@ public final class GlassMenusPatch {
          */
         private final List<Integer> menuColors = new ArrayList<>();
         /**
+         * Color of the panel of a menu shown over a video, a background of this exact color inside the menu is
+         * also removed.
+         */
+        @Nullable
+        private final Integer overlayMenuColor;
+        /**
          * The background the app gave the menu, until its color is known.
          */
         @Nullable
@@ -518,9 +539,8 @@ public final class GlassMenusPatch {
         @Nullable
         private Drawable blur;
         /**
-         * Blurs the app behind the menu while the system does not. Android 14 and later only.
+         * Blurs the app behind the menu while the system does not.
          */
-        @Nullable
         private final AppBackdropDrawable appBackdrop;
         @Nullable
         private WindowManager windowManager;
@@ -564,12 +584,11 @@ public final class GlassMenusPatch {
 
             originalBackground = background;
             tint = new GlassDrawable(corners == CORNERS_NONE ? 0 : cornerRadiusOf(originalBackground));
-            appBackdrop = Build.VERSION.SDK_INT >= Build.VERSION_CODES.UPSIDE_DOWN_CAKE
-                    ? new AppBackdropDrawable(view, blurRadiusPx())
-                    : null;
+            appBackdrop = new AppBackdropDrawable(view, blurRadiusPx());
             updateOpacity();
 
             menuColors.addAll(menuColors(view.getContext()));
+            overlayMenuColor = resolveThemeColor(view.getContext(), MenuResources.OVERLAY_MENU_COLOR_ATTRIBUTE);
             sampleOriginalBackground();
 
             setBackgroundLayers();
@@ -646,9 +665,7 @@ public final class GlassMenusPatch {
                     blurEnabled = false;
                     setBackgroundLayers();
                 }
-                if (appBackdrop != null) {
-                    appBackdrop.setShown(false);
-                }
+                appBackdrop.setShown(false);
                 updateOpacity();
                 windowManager = null;
             } catch (Throwable ex) {
@@ -662,7 +679,7 @@ public final class GlassMenusPatch {
         private void setBackgroundLayers() {
             List<Drawable> drawables = new ArrayList<>(3);
             if (blur != null) drawables.add(blur);
-            if (appBackdrop != null) drawables.add(appBackdrop);
+            drawables.add(appBackdrop);
             drawables.add(tint);
             layers = new LayerDrawable(drawables.toArray(new Drawable[0]));
             setLayerInsets();
@@ -761,9 +778,7 @@ public final class GlassMenusPatch {
             if (blur != null) {
                 BlurRegion.setBlurRadius(blur, enabled ? blurRadiusPx() : 0);
             }
-            if (appBackdrop != null) {
-                appBackdrop.setShown(!isSystemBlurred() && view.isAttachedToWindow());
-            }
+            appBackdrop.setShown(!isSystemBlurred() && view.isAttachedToWindow());
             updateOpacity();
         }
 
@@ -772,7 +787,7 @@ public final class GlassMenusPatch {
         }
 
         private void updateOpacity() {
-            final boolean blurred = isSystemBlurred() || (appBackdrop != null && appBackdrop.isShown());
+            final boolean blurred = isSystemBlurred() || appBackdrop.isShown();
             tint.setOpacityPercent(blurred
                     ? opacityPercent()
                     : Math.max(opacityPercent(), MIN_OPACITY_WITHOUT_BLUR));
@@ -799,7 +814,7 @@ public final class GlassMenusPatch {
                 removeMenuBackgrounds(anyColor ? view.getRootView() : view);
                 if (scanLitho) hideLithoFills();
                 updatePanel();
-                if (appBackdrop != null) appBackdrop.invalidateIfMoved();
+                appBackdrop.invalidateIfMoved();
             } catch (Throwable ex) {
                 Logger.printException(() -> "GlassSurface onPreDraw failure", ex);
             }
@@ -833,7 +848,9 @@ public final class GlassMenusPatch {
         private void removeMenuBackgrounds(View parent) {
             if (!(parent instanceof ViewGroup group)) return;
 
-            final int minWidth = anyColor ? 0 : view.getWidth() / 2;
+            // The rows of a list are fills of the menu at any width, such as the rows of a choice dialog,
+            // which are only as wide as their text.
+            final int minWidth = anyColor || group instanceof AbsListView ? 0 : view.getWidth() / 2;
             for (int i = 0, count = group.getChildCount(); i < count; i++) {
                 View child = group.getChildAt(i);
                 Drawable background = child.getBackground();
@@ -958,7 +975,7 @@ public final class GlassMenusPatch {
             for (int menu : menuColors) {
                 if (isSimilarOpaqueColor(color, menu)) return true;
             }
-            return false;
+            return overlayMenuColor != null && color == overlayMenuColor;
         }
     }
 

@@ -147,9 +147,8 @@ public class SheetBottomDialog {
         handleContainer.setLayoutParams(containerParams);
         handleContainer.setGravity(Gravity.CENTER_HORIZONTAL | Gravity.BOTTOM);
         View handleBar = new View(context);
-        ShapeDrawable handleBackground = new ShapeDrawable(new RoundRectShape(
-                Dim.roundedCorners(4), null, null));
-        handleBackground.getPaint().setColor(Utils.adjustColorBrightness(color, 0.9f, 1.25f));
+        ShapeDrawable handleBackground = CustomDialog.createRoundedBackground(4,
+                Utils.adjustColorBrightness(color, 0.9f, 1.25f));
         LinearLayout.LayoutParams handleParams = new LinearLayout.LayoutParams(Dim.dp40, Dim.dp4);
         handleBar.setLayoutParams(handleParams);
         handleBar.setBackground(handleBackground);

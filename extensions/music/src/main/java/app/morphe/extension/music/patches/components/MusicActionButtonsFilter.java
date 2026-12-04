@@ -12,8 +12,10 @@ import androidx.annotation.Nullable;
 import java.nio.charset.StandardCharsets;
 import java.util.List;
 
+import app.morphe.extension.music.patches.lyrics.LyricsButtonPatch;
 import app.morphe.extension.music.patches.lyrics.LyricsManager;
 import app.morphe.extension.music.patches.lyrics.ui.LyricsPanelInstaller;
+import app.morphe.extension.music.patches.lyrics.ui.PlayerLiveLyricsView;
 import app.morphe.extension.music.settings.Settings;
 import app.morphe.extension.shared.Logger;
 import app.morphe.extension.shared.Utils;
@@ -38,14 +40,14 @@ public final class MusicActionButtonsFilter extends Filter {
     }
 
     private enum ActionButton {
-        LIKE_DISLIKE(Settings.HIDE_LIKE_DISLIKE_BUTTON),
-        DOWNLOAD(Settings.HIDE_DOWNLOAD_BUTTON),
         COMMENTS(Settings.HIDE_COMMENTS_BUTTON),
+        DOWNLOAD(Settings.HIDE_DOWNLOAD_BUTTON),
+        LIKE_DISLIKE(Settings.HIDE_LIKE_DISLIKE_BUTTON),
         LIVE_CHAT_REPLAY(Settings.HIDE_LIVE_CHAT_REPLAY_BUTTON),
         LYRICS(Settings.HIDE_LYRICS_BUTTON),
-        SHARE(Settings.HIDE_SHARE_BUTTON),
         RADIO(Settings.HIDE_RADIO_BUTTON),
-        SAVE(Settings.HIDE_SAVE_BUTTON);
+        SAVE(Settings.HIDE_SAVE_BUTTON),
+        SHARE(Settings.HIDE_SHARE_BUTTON);
 
         final BooleanSetting setting;
 
@@ -54,37 +56,35 @@ public final class MusicActionButtonsFilter extends Filter {
         }
     }
 
-    private static final String VIDEO_ACTION_BAR_PREFIX = "video_action_bar.e";
-    private static final String VIDEO_ACTION_BUTTON_WRAPPER_PREFIX = "video_action_button_with_vm_input.e";
-
-    // Base names of the litho components / endpoint identifiers used to identify buttons.
-    // Path callbacks append `.e` to bound the match to the litho identifier suffix.
-    private static final String LIKE_BUTTON_MARKER = "like_button";
-    private static final String DISLIKE_BUTTON_MARKER = "dislike_button";
-    private static final String SEGMENTED_LIKE_DISLIKE_MARKER = "segmented_like_dislike_button";
-    private static final String DOWNLOAD_MARKER = "download_button";
-    private static final String MUSIC_DOWNLOAD_MARKER = "music_download_button";
-    // Unique marker for the Download button in the parsed proto buffer - the litho EML
-    // name `music_download_button` is a render-time artifact and is not present in the raw
-    // proto stream that reaches the tree-node hook. Music's offline endpoint identifier
-    // (`offlinelist`) is the only download-specific string that survives into the buffer.
-    private static final String DOWNLOAD_PROTO_MARKER = "offlinelist";
-    private static final String COMMENTS_MARKER = "music-comment-panel";
-    private static final String LIVE_CHAT_REPLAY_MARKER = "live-chat-item-section";
-    private static final String LYRICS_MARKER = "music_watch_lyrics_panel";
-    private static final String SHARE_MARKER = "timestamp_share_switch_button_entity_key";
-    private static final String RADIO_MARKER = "RDAMVM";
-
     // Icon markers used as a fallback when a button is disabled for the current track and
     // therefore has no endpoint id in its proto buffer. Every button still carries its own
     // icon as data, and the icon lives in the first ~500 bytes of the buffer, well before
     // the shared icon catalogue that trails at the end.
     private static final String COMMENTS_ICON = "_text_bubble_";
-    private static final String LIVE_CHAT_REPLAY_ICON = "_bubble_stack_";
-    public static final String LYRICS_ICON = "_quote_";
-    private static final String THUMB_UP_ICON = "_thumb_up_";
-    private static final String THUMB_DOWN_ICON = "_thumb_down_";
+    // Base names of the litho components / endpoint identifiers used to identify buttons.
+    // Path callbacks append `.e` to bound the match to the litho identifier suffix.
+    private static final String COMMENTS_MARKER = "music-comment-panel";
+    private static final String DISLIKE_BUTTON_MARKER = "dislike_button";
+    private static final String DOWNLOAD_MARKER = "download_button";
+    // Unique marker for the Download button in the parsed proto buffer - the litho EML
+    // name `music_download_button` is a render-time artifact and is not present in the raw
+    // proto stream that reaches the tree-node hook. Music's offline endpoint identifier
+    // (`offlinelist`) is the only download-specific string that survives into the buffer.
+    private static final String DOWNLOAD_PROTO_MARKER = "offlinelist";
     private static final int ICON_SCAN_HEAD_LIMIT = 500;
+    private static final String LIKE_BUTTON_MARKER = "like_button";
+    private static final String LIVE_CHAT_REPLAY_ICON = "_bubble_stack_";
+    private static final String LIVE_CHAT_REPLAY_MARKER = "live-chat-item-section";
+    public static final String LYRICS_ICON = "_quote_";
+    private static final String LYRICS_MARKER = "music_watch_lyrics_panel";
+    private static final String MUSIC_DOWNLOAD_MARKER = "music_download_button";
+    private static final String RADIO_MARKER = "RDAMVM";
+    private static final String SEGMENTED_LIKE_DISLIKE_MARKER = "segmented_like_dislike_button";
+    private static final String SHARE_MARKER = "timestamp_share_switch_button_entity_key";
+    private static final String THUMB_DOWN_ICON = "_thumb_down_";
+    private static final String THUMB_UP_ICON = "_thumb_up_";
+    private static final String VIDEO_ACTION_BAR_PREFIX = "video_action_bar.e";
+    private static final String VIDEO_ACTION_BUTTON_WRAPPER_PREFIX = "video_action_button_with_vm_input.e";
 
     private final StringFilterGroup actionBar;
     private final StringFilterGroup genericActionButton;
@@ -96,18 +96,10 @@ public final class MusicActionButtonsFilter extends Filter {
         );
         addIdentifierCallbacks(actionBar);
 
-        addPathCallbacks(
-                new StringFilterGroup(
-                        Settings.HIDE_LIKE_DISLIKE_BUTTON,
-                        LIKE_BUTTON_MARKER + ".e",
-                        DISLIKE_BUTTON_MARKER + ".e",
-                        SEGMENTED_LIKE_DISLIKE_MARKER + ".e"
-                ),
-                new StringFilterGroup(
-                        Settings.HIDE_DOWNLOAD_BUTTON,
-                        DOWNLOAD_MARKER + ".e",
-                        MUSIC_DOWNLOAD_MARKER + ".e"
-                )
+        final StringFilterGroup downloadButton = new StringFilterGroup(
+                Settings.HIDE_DOWNLOAD_BUTTON,
+                DOWNLOAD_MARKER + ".e",
+                MUSIC_DOWNLOAD_MARKER + ".e"
         );
 
         // Comments, Lyrics, Share, Save and Radio all render as generic `button.e` inside
@@ -117,7 +109,15 @@ public final class MusicActionButtonsFilter extends Filter {
                 null,
                 VIDEO_ACTION_BUTTON_WRAPPER_PREFIX
         );
-        addPathCallbacks(genericActionButton);
+
+        final StringFilterGroup likeDislikeButton = new StringFilterGroup(
+                Settings.HIDE_LIKE_DISLIKE_BUTTON,
+                LIKE_BUTTON_MARKER + ".e",
+                DISLIKE_BUTTON_MARKER + ".e",
+                SEGMENTED_LIKE_DISLIKE_MARKER + ".e"
+        );
+
+        addPathCallbacks(downloadButton, genericActionButton, likeDislikeButton);
     }
 
     @Override
@@ -139,8 +139,8 @@ public final class MusicActionButtonsFilter extends Filter {
             }
             // Wrapper- and inner-level renders embed sibling data in their proto buffer, so
             // a single marker would match the whole action bar. Only fire on the leaf-button
-            // render - path contains `|button.eml-fe|` but not the `button_inner` descendant.
-            if (!Utils.contains(path, "|button.eml-fe|") || Utils.contains(path, "button_inner")) {
+            // render - path contains `|button.e` but not the `button_inner` descendant.
+            if (!Utils.contains(path, "|button.e") || Utils.contains(path, "button_inner")) {
                 return false;
             }
             // Dispatch by endpoint marker. Each of the four known buttons has a unique
@@ -189,6 +189,10 @@ public final class MusicActionButtonsFilter extends Filter {
             }
             if (Settings.HIDE_ACTION_BAR.get()) {
                 treeNodeResultList.clear();
+                if (PlayerLiveLyricsView.isLiveLyricsEnabled()) {
+                    LyricsButtonPatch.setLyricsActionBarIndex(-1);
+                    PlayerLiveLyricsView.refreshLaunchAvailability();
+                }
                 return;
             }
             for (int i = treeNodeResultList.size() - 1; i >= 0; i--) {
@@ -203,9 +207,26 @@ public final class MusicActionButtonsFilter extends Filter {
                 if (i == 0 && button == ActionButton.LIKE_DISLIKE) continue;
                 treeNodeResultList.remove(i);
             }
+            if (PlayerLiveLyricsView.isLiveLyricsEnabled()) {
+                LyricsButtonPatch.setLyricsActionBarIndex(indexOfLyricsButton(treeNodeResultList));
+                PlayerLiveLyricsView.refreshLaunchAvailability();
+            }
         } catch (Exception ex) {
             Logger.printException(() -> "onLazilyConvertedElementLoaded failure", ex);
         }
+    }
+
+    /**
+     * @return Index of the remaining Lyrics button in the action bar, or -1 if there is none.
+     */
+    private static int indexOfLyricsButton(List<Object> treeNodeResultList) {
+        for (int i = 0, count = treeNodeResultList.size(); i < count; i++) {
+            byte[] buttonProto = extractButtonProto(treeNodeResultList.get(i));
+            if (buttonProto != null && classify(buttonProto) == ActionButton.LYRICS) {
+                return i;
+            }
+        }
+        return -1;
     }
 
     @Nullable

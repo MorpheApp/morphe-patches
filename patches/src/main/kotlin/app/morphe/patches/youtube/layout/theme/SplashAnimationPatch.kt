@@ -11,13 +11,12 @@ package app.morphe.patches.youtube.layout.theme
 
 import app.morphe.patcher.extensions.InstructionExtensions.addInstruction
 import app.morphe.patcher.extensions.InstructionExtensions.addInstructions
-import app.morphe.patcher.extensions.InstructionExtensions.addInstructionsWithLabels
 import app.morphe.patcher.extensions.InstructionExtensions.getInstruction
 import app.morphe.patcher.extensions.InstructionExtensions.replaceInstruction
 import app.morphe.patcher.literal
 import app.morphe.patcher.methodCall
 import app.morphe.patcher.patch.patch
-import app.morphe.patcher.util.proxy.mutableTypes.MutableMethod.Companion.toMutable
+import app.morphe.patcher.util.addMethod
 import app.morphe.patcher.util.returnEarly
 import app.morphe.patches.shared.layout.branding.startupAnimationResourcePatch
 import app.morphe.patches.shared.misc.debugging.BootstrapStoreReadFingerprint
@@ -46,12 +45,9 @@ import app.morphe.patches.youtube.misc.settings.settingsPatch
 import app.morphe.util.findInstructionIndicesReversedOrThrow
 import app.morphe.util.fiveRegisters
 import app.morphe.util.insertLiteralOverride
-import com.android.tools.smali.dexlib2.AccessFlags
-import com.android.tools.smali.dexlib2.builder.MutableMethodImplementation
 import com.android.tools.smali.dexlib2.iface.instruction.FiveRegisterInstruction
 import com.android.tools.smali.dexlib2.iface.instruction.OneRegisterInstruction
 import com.android.tools.smali.dexlib2.iface.instruction.TwoRegisterInstruction
-import com.android.tools.smali.dexlib2.immutable.ImmutableMethod
 
 private const val EXTENSION_CLASS =
     "Lapp/morphe/extension/youtube/patches/theme/ThemePatch;"
@@ -96,7 +92,7 @@ val splashAnimationPatch = patch {
             )
         }
 
-        PreferenceScreen.GENERAL.addPreferences(
+        PreferenceScreen.APPEARANCE.addPreferences(
             noTitleUnsortedPreferenceCategory(splashPreferences)
         )
 
@@ -212,7 +208,7 @@ val splashAnimationPatch = patch {
             // 21.44+ has a second Rive library that the server can turn on,
             // and the app then shows the Lottie animation instead of the Rive animation.
             if (is_21_44_or_greater) {
-                BootstrapStoreReadFingerprint.method.addInstructionsWithLabels(
+                BootstrapStoreReadFingerprint.method.addInstructions(
                     0,
                     """
                         const v0, $RIVE_V1_LIBRARY_BOOTSTRAP_FLAG
@@ -318,24 +314,13 @@ val splashAnimationPatch = patch {
                 it.classDef.apply {
                     interfaces.add("Ljava/lang/Runnable;")
 
-                    ImmutableMethod(
-                        type,
-                        "run",
-                        emptyList(),
-                        "V",
-                        AccessFlags.PUBLIC.value,
-                        null,
-                        null,
-                        MutableMethodImplementation(1)
-                    ).toMutable().apply {
-                        addInstructions(
-                            0,
-                            """
-                                invoke-virtual { p0 }, ${it.method}
-                                return-void
-                            """
-                        )
-                    }.let(methods::add)
+                    addMethod(
+                        name = "run",
+                        smali = """
+                            invoke-virtual { p0 }, ${it.method}
+                            return-void
+                        """
+                    )
                 }
             }
 
@@ -366,7 +351,7 @@ val splashAnimationPatch = patch {
             val riveAnimationShownField = RiveSplashScreenViewFingerprint.instructionMatches[1]
                 .fieldReference
 
-            SplashScreenOnStartFingerprint.method.addInstructionsWithLabels(
+            SplashScreenOnStartFingerprint.method.addInstructions(
                 0,
                 """
                     iget-boolean v0, p0, $riveAnimationShownField

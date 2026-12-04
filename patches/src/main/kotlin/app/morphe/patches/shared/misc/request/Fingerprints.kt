@@ -8,9 +8,11 @@
 package app.morphe.patches.shared.misc.request
 
 import app.morphe.patcher.Fingerprint
+import app.morphe.patcher.InstructionLocation.MatchAfterImmediately
 import app.morphe.patcher.InstructionLocation.MatchAfterWithin
 import app.morphe.patcher.fieldAccess
 import app.morphe.patcher.methodCall
+import app.morphe.patcher.opcode
 import com.android.tools.smali.dexlib2.AccessFlags
 import com.android.tools.smali.dexlib2.Opcode
 
@@ -85,6 +87,23 @@ internal object NetFetchStartFetchTaskFingerprint : Fingerprint(
     custom = { _, classDef ->
         !classDef.type.endsWith($$"$CppProxy;")
     }
+)
+
+/**
+ * Picks the media request implementation of a video (21.46+).
+ * A config of the server can make it take a native implementation from a factory, instead of the
+ * app's own implementation, which is used when the factory gives none.
+ */
+internal object NativeNetFetchFingerprint : Fingerprint(
+    accessFlags = listOf(AccessFlags.PUBLIC, AccessFlags.FINAL),
+    parameters = listOf("L", "${MEDIA_INTERFACES}Executor;"),
+    filters = listOf(
+        methodCall(
+            returnType = "${MEDIA_INTERFACES}NetFetch;",
+            parameters = listOf("${MEDIA_INTERFACES}Executor;", "I", "I")
+        ),
+        opcode(Opcode.MOVE_RESULT_OBJECT, location = MatchAfterImmediately())
+    )
 )
 
 /**

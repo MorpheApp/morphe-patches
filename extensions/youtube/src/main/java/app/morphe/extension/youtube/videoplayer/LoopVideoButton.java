@@ -16,13 +16,11 @@ import android.app.Dialog;
 import android.content.Context;
 import android.graphics.Color;
 import android.graphics.drawable.ShapeDrawable;
-import android.graphics.drawable.shapes.RoundRectShape;
 import android.text.Editable;
 import android.text.InputType;
 import android.text.Selection;
 import android.text.TextWatcher;
 import android.text.method.DigitsKeyListener;
-import android.util.Pair;
 import android.view.View;
 import android.view.ViewGroup;
 import android.widget.EditText;
@@ -156,29 +154,20 @@ public class LoopVideoButton {
                     str("morphe_loop_video_range_hint_end"),
                     endPrefill);
 
-            Pair<Dialog, LinearLayout> result = CustomDialog.create(
-                    context,
-                    str("morphe_loop_video_range_dialog_title"),
-                    null,
-                    null,
-                    str("morphe_loop_video_range_set"),
-                    () -> applyRange(startField.getText().toString(),
-                            endField.getText().toString(), videoLength),
-                    () -> { /* dismiss only */ },
-                    str("morphe_loop_video_range_clear"),
-                    () -> {
+            CustomDialog customDialog = new CustomDialog.Builder(context)
+                    .setTitle(str("morphe_loop_video_range_dialog_title"))
+                    .setOkButton(str("morphe_set"), () -> applyRange(startField.getText().toString(),
+                            endField.getText().toString(), videoLength))
+                    .setCancelButton(() -> { /* dismiss only */ })
+                    .setNeutralButton(str("morphe_settings_clear"), () -> {
                         LoopVideoPatch.clearRange();
                         Settings.LOOP_VIDEO.save(false);
                         onRangeCleared();
-                    },
-                    true
-            );
+                    })
+                    .build();
 
-            Dialog dialog = result.first;
-            LinearLayout mainLayout = result.second;
-
-            // Insert the two time fields between title (index 0) and buttons (index 1).
-            mainLayout.addView(buildFieldsLayout(context, startField, endField), 1);
+            Dialog dialog = customDialog.getDialog();
+            customDialog.addContent(buildFieldsLayout(context, startField, endField));
 
             dialog.show();
         } catch (Exception ex) {
@@ -401,9 +390,7 @@ public class LoopVideoButton {
         labelParams.setMargins(Dim.dp4, 0, 0, Dim.dp4);
         labelView.setLayoutParams(labelParams);
 
-        ShapeDrawable fieldBackground = new ShapeDrawable(new RoundRectShape(
-                Dim.roundedCorners(10), null, null));
-        fieldBackground.getPaint().setColor(ThemeUtils.getEditTextBackground());
+        ShapeDrawable fieldBackground = CustomDialog.createRoundedBackground(10, ThemeUtils.getEditTextBackground());
 
         LinearLayout fieldBox = new LinearLayout(context);
         fieldBox.setBackground(fieldBackground);

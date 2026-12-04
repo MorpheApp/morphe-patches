@@ -105,6 +105,14 @@ public final class PlaylistQueue {
         return new PlaylistQueue(entries, 0, REPEAT_OFF, null, entries.size(), null);
     }
 
+    static PlaylistQueue fromSavedVideoIds(List<String> videoIds, int selectedIndex, int repeatMode) {
+        List<Entry> entries = new ArrayList<>(videoIds.size());
+        for (String videoId : videoIds) {
+            entries.add(new Entry(videoId, videoId));
+        }
+        return new PlaylistQueue(entries, selectedIndex, repeatMode, null, entries.size(), null);
+    }
+
     PlaylistQueue appendPage(PlaylistPage page, boolean end) {
         if (source == null || source.anchor() == null) {
             throw new IllegalStateException("Queue has no pending playlist page");

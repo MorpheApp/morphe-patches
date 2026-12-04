@@ -11,7 +11,6 @@ import app.morphe.patcher.extensions.InstructionExtensions.addInstructions
 import app.morphe.patcher.extensions.InstructionExtensions.getInstruction
 import app.morphe.patcher.patch.patch
 import app.morphe.patcher.util.addPatchInterface
-import app.morphe.patcher.util.findFreeRegister
 import app.morphe.patcher.util.getReference
 import app.morphe.patches.reddit.misc.settings.settingsPatch
 import app.morphe.patches.reddit.shared.Constants.COMPATIBILITY_REDDIT
@@ -89,10 +88,7 @@ val hideSidebarComponentsPatch = patch(
             fingerprint.classDef.addPatchInterface(
                 EXTENSION_TITLE_ITEM_INTERFACE,
                 "patch_getTitleResId",
-                """
-                    iget v0, p0, $titleResIdField
-                    return v0
-                """
+                titleResIdField
             )
         }
 
@@ -114,15 +110,14 @@ val hideSidebarComponentsPatch = patch(
                 val index = it.instructionMatches.first().index
                 val presenterRegister = getInstruction<TwoRegisterInstruction>(index).registerB
                 val listField = getInstruction<ReferenceInstruction>(index).reference
-                val freeRegister = findFreeRegister(index, presenterRegister)
 
                 addInstructions(
                     index,
                     """
-                        iget-object v$freeRegister, v$presenterRegister, $listField
-                        invoke-static/range { v$freeRegister .. v$freeRegister }, $EXTENSION_CLASS->removeExtraDividers(Ljava/util/List;)Ljava/util/List;
-                        move-result-object v$freeRegister
-                        iput-object v$freeRegister, v$presenterRegister, $listField
+                        iget-object t0, v$presenterRegister, $listField
+                        invoke-static/range { t0 .. t0 }, $EXTENSION_CLASS->removeExtraDividers(Ljava/util/List;)Ljava/util/List;
+                        move-result-object t0
+                        iput-object t0, v$presenterRegister, $listField
                     """
                 )
             }

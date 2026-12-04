@@ -11,7 +11,7 @@ package app.morphe.patches.music.layout.sponsorblock
 import app.morphe.patcher.extensions.InstructionExtensions.addInstruction
 import app.morphe.patcher.extensions.InstructionExtensions.addInstructions
 import app.morphe.patcher.patch.patch
-import app.morphe.patcher.util.findFreeRegister
+import app.morphe.patcher.util.addInstructionsAtControlFlowLabel
 import app.morphe.patcher.util.registersUsed
 import app.morphe.patches.all.misc.resources.addAppResources
 import app.morphe.patches.all.misc.resources.addResourcesPatch
@@ -31,7 +31,6 @@ import app.morphe.patches.shared.misc.settings.preference.SwitchPreference
 import app.morphe.patches.shared.misc.settings.preference.TextPreference
 import app.morphe.patches.shared.misc.settings.preference.screenInfoPreferenceCategory
 import app.morphe.patches.youtube.layout.sponsorblock.categoryPreference
-import app.morphe.util.addInstructionsAtControlFlowLabel
 
 private const val EXTENSION_SEGMENT_PLAYBACK_CONTROLLER_CLASS =
     "Lapp/morphe/extension/music/sponsorblock/MusicSponsorBlockConfig;"
@@ -69,14 +68,13 @@ val musicSponsorBlockPatch = patch(
             .fieldReference
 
         MusicTimeBarDrawFingerprint.method.apply {
-            // Inject right after super.draw() so the overlay runs every frame regardless of
+            // Inject right after 'super.draw()' so the overlay runs every frame regardless of
             // whether the scrubber thumb is visible. p1 is the Canvas.
-            val freeRegister = findFreeRegister(1)
             addInstructions(
                 1,
                 """
-                    iget-object v$freeRegister, p0, $rectField
-                    invoke-static {v$freeRegister}, $EXTENSION_SEGMENT_PLAYBACK_CONTROLLER_CLASS->setSeekbarRectangle(Landroid/graphics/Rect;)V
+                    iget-object t0, p0, $rectField
+                    invoke-static {t0}, $EXTENSION_SEGMENT_PLAYBACK_CONTROLLER_CLASS->setSeekbarRectangle(Landroid/graphics/Rect;)V
                     invoke-static {p1}, $EXTENSION_SEGMENT_PLAYBACK_CONTROLLER_CLASS->drawSegmentTimeBars(Landroid/graphics/Canvas;)V
                 """
             )
@@ -110,7 +108,7 @@ val musicSponsorBlockPatch = patch(
 
         PreferenceScreen.SPONSORBLOCK.addPreferences(
             SwitchPreference("morphe_sb_enabled", summary = true),
-            SwitchPreference("morphe_sb_toast_on_skip", summary = true),
+            SwitchPreference("morphe_sb_toast_on_skip", titleKey = "morphe_toast_on_skip_title", summary = true),
 
             PreferenceCategory(
                 key = "morphe_sb_diff_segments",
@@ -130,10 +128,11 @@ val musicSponsorBlockPatch = patch(
 
             PreferenceCategory(
                 key = "morphe_sb_general",
+                titleKey = "morphe_general_title",
                 sorting = PreferenceScreenPreference.Sorting.UNSORTED,
                 preferences = setOf(
                     SwitchPreference("morphe_sb_offline_segments", summary = true),
-                    SwitchPreference("morphe_sb_toast_on_connection_error", summary = true),
+                    SwitchPreference("morphe_sb_toast_on_connection_error", titleKey = "morphe_toast_on_connection_error_title", summary = true),
                     TextPreference("morphe_sb_api_url")
                 )
             ),

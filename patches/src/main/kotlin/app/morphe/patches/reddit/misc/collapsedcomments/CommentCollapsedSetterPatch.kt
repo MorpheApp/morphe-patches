@@ -7,14 +7,10 @@
 
 package app.morphe.patches.reddit.misc.collapsedcomments
 
-import app.morphe.patcher.extensions.InstructionExtensions.addInstructions
 import app.morphe.patcher.patch.patch
-import app.morphe.patcher.util.proxy.mutableTypes.MutableMethod.Companion.toMutable
+import app.morphe.patcher.util.addMethod
 import app.morphe.util.removeFlags
 import com.android.tools.smali.dexlib2.AccessFlags
-import com.android.tools.smali.dexlib2.builder.MutableMethodImplementation
-import com.android.tools.smali.dexlib2.immutable.ImmutableMethod
-import com.android.tools.smali.dexlib2.immutable.ImmutableMethodParameter
 
 /**
  * Adds Comment.patch_setCollapsed(), shared by patches that collapse comments.
@@ -26,25 +22,14 @@ internal val commentCollapsedSetterPatch = patch {
 
             // Setter, so extensions can mark a comment as collapsed.
             collapsedField.removeFlags(AccessFlags.FINAL)
-            it.classDef.methods.add(
-                ImmutableMethod(
-                    it.classDef.type,
-                    "patch_setCollapsed",
-                    listOf(ImmutableMethodParameter("Z", null, null)),
-                    "V",
-                    AccessFlags.PUBLIC.value or AccessFlags.FINAL.value,
-                    null,
-                    null,
-                    MutableMethodImplementation(2),
-                ).toMutable().apply {
-                    addInstructions(
-                        0,
-                        """
-                            iput-boolean p1, p0, $collapsedField
-                            return-void
-                        """
-                    )
-                }
+            it.classDef.addMethod(
+                name = "patch_setCollapsed",
+                accessFlags = listOf(AccessFlags.PUBLIC, AccessFlags.FINAL),
+                parameters = listOf("Z"),
+                smali = """
+                    iput-boolean p1, p0, $collapsedField
+                    return-void
+                """
             )
         }
     }

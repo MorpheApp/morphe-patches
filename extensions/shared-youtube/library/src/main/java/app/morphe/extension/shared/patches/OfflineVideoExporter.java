@@ -117,6 +117,11 @@ public final class OfflineVideoExporter {
      * Streams saved with another encryption, such as streams of paid content, have a different key type.
      */
     private static final int ENCRYPTION_KEY_TYPE_CACHE = 0;
+    /**
+     * Media status of a video that is no longer in the downloads. The app leaves
+     * these videos out of the downloads, but their streams can stay on the device.
+     */
+    private static final int MEDIA_STATUS_DELETED = -1;
 
     private static final String CACHE_CIPHER = "AES/CTR/NoPadding";
     private static final String INDEX_CIPHER = "AES/CBC/PKCS5Padding";
@@ -623,6 +628,18 @@ public final class OfflineVideoExporter {
 
     @Nullable
     private static List<SavedStream> getSavedStreams(SQLiteDatabase db, String videoId) {
+        try (Cursor cursor = db.query(
+                "videosV2",
+                new String[]{"media_status"},
+                "id = ?",
+                new String[]{videoId},
+                null, null, null)) {
+            if (!cursor.moveToFirst() || cursor.getInt(0) == MEDIA_STATUS_DELETED) {
+                Logger.printDebug(() -> "Video is not in the downloads: " + videoId);
+                return null;
+            }
+        }
+
         List<SavedStream> streams = new ArrayList<>();
 
         try (Cursor cursor = db.query(
@@ -813,7 +830,7 @@ public final class OfflineVideoExporter {
                 String mimeType = webm ? "video/webm" : "video/mp4";
                 OutputFile output = OutputFile.create(folder, fileName, webm ? ".webm" : ".mp4", mimeType);
                 try {
-                    mux(extractors, formats, output.descriptor, muxerFormat, notification);
+                    mux(extractors, formats, output.descriptor, muxerFormat, notification::showProgress);
                     return new ExportResult(output.finish(), output.uri, mimeType);
                 } catch (Exception ex) {
                     output.delete();
@@ -943,12 +960,20 @@ public final class OfflineVideoExporter {
                 : name;
     }
 
+    public interface SampleListener {
+        /**
+         * Called after each written sample. Throw to stop the mux, such as when it is canceled.
+         */
+        void onSample() throws IOException;
+    }
+
     /**
      * Writes the samples of all streams in the order of their time, so the file is interleaved.
+     * The streams are copied as they are, without decoding.
      */
-    private static void mux(List<MediaExtractor> extractors, List<MediaFormat> formats,
-                            ParcelFileDescriptor descriptor, int outputFormat,
-                            ExportNotification notification) throws IOException {
+    public static void mux(List<MediaExtractor> extractors, List<MediaFormat> formats,
+                           ParcelFileDescriptor descriptor, int outputFormat,
+                           SampleListener listener) throws IOException {
         MediaMuxer muxer = new MediaMuxer(descriptor.getFileDescriptor(), outputFormat);
         try {
             final int count = extractors.size();
@@ -983,7 +1008,7 @@ public final class OfflineVideoExporter {
                 info.set(0, size, nextTime, keyFrame ? MediaCodec.BUFFER_FLAG_KEY_FRAME : 0);
                 muxer.writeSampleData(tracks[next], buffer, info);
                 extractor.advance();
-                notification.showProgress();
+                listener.onSample();
             }
 
             muxer.stop();

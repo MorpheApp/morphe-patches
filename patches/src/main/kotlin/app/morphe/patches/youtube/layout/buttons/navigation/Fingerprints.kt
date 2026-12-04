@@ -29,6 +29,7 @@ import app.morphe.patches.youtube.misc.navigation.ImageEnumConstructorFingerprin
 import app.morphe.patches.youtube.shared.ToolBarButtonFingerprint
 import com.android.tools.smali.dexlib2.AccessFlags
 import com.android.tools.smali.dexlib2.Opcode
+import com.android.tools.smali.dexlib2.iface.ClassDef
 
 internal const val PIVOT_BAR_CLASS = "Lcom/google/android/libraries/youtube/rendering/ui/pivotbar/PivotBar;"
 
@@ -151,11 +152,11 @@ internal object BottomUiEnumFingerprint : Fingerprint(
 )
 
 /**
- * Sets the height of one of the views at the bottom of the screen.
+ * Sets the height of one of the views at the bottom of the screen ([BottomUiEnumFingerprint]).
  */
-internal fun setBottomUiHeightFingerprint(bottomUiEnumType: String) = Fingerprint(
+internal object SetBottomUiHeightFingerprint : Fingerprint(
     returnType = "V",
-    parameters = listOf(bottomUiEnumType, "I"),
+    parameters = { listOf(BottomUiEnumFingerprint.originalClassDef.type, "I") },
     filters = listOf(
         methodCall(smali = "Ljava/util/EnumMap;->put(Ljava/lang/Enum;Ljava/lang/Object;)Ljava/lang/Object;")
     )
@@ -167,6 +168,13 @@ internal fun setBottomUiHeightFingerprint(bottomUiEnumType: String) = Fingerprin
  * Before 21.23 the method of the navigation bar for this drag is empty.
  */
 internal object AutoHideNavigationBarOnDismissMiniplayerFingerprint : Fingerprint(
+    classFingerprint = Fingerprint(
+        accessFlags = listOf(AccessFlags.PUBLIC, AccessFlags.CONSTRUCTOR),
+        filters = listOf(
+            resourceLiteral(ResourceType.DIMEN, "pivot_bar_cairo_height"),
+            resourceLiteral(ResourceType.ATTR, "actionBarSize")
+        )
+    ),
     accessFlags = listOf(AccessFlags.PUBLIC, AccessFlags.FINAL),
     returnType = "V",
     parameters = listOf("F"),
@@ -295,6 +303,21 @@ internal object NavigationBarBlurDrawFingerprint : Fingerprint(
     filters = listOf(
         methodCall(smali = "Landroid/graphics/Canvas;->isHardwareAccelerated()Z"),
         opcode(Opcode.MOVE_RESULT, location = MatchAfterImmediately()),
+        methodCall(smali = "Landroid/view/View;->draw(Landroid/graphics/Canvas;)V")
+    )
+)
+
+/**
+ * Every call in [NavigationBarBlurDrawFingerprint] that draws the view behind the navigation bar
+ * into the blur. Newer targets have a second call, used when the app keeps the recorded blur
+ * until the size of the view changes.
+ */
+internal fun navigationBarBlurSourceDrawFingerprint(blurClass: ClassDef) = Fingerprint(
+    definingClass = blurClass.type,
+    name = "draw",
+    returnType = "V",
+    parameters = listOf("Landroid/graphics/Canvas;"),
+    filters = listOf(
         methodCall(smali = "Landroid/view/View;->draw(Landroid/graphics/Canvas;)V")
     )
 )
@@ -795,4 +818,25 @@ internal object ParseWithRegistryFingerprint : Fingerprint(
     accessFlags = listOf(AccessFlags.PRIVATE, AccessFlags.STATIC),
     returnType = "Lcom/google/protobuf/MessageLite;",
     parameters = listOf("Lcom/google/protobuf/MessageLite;", "[B", "Lcom/google/protobuf/ExtensionRegistryLite;")
+)
+
+/**
+ * Builds a proto list from a collection.
+ * It returns the type of the list that [PivotBarRendererListFingerprint] sets.
+ */
+internal object ProtoListFromCollectionFingerprint : Fingerprint(
+    accessFlags = listOf(AccessFlags.PUBLIC, AccessFlags.STATIC),
+    returnType = { PivotBarRendererListFingerprint.instructionMatches[2].fieldReference.type },
+    parameters = listOf("Ljava/util/Collection;")
+)
+
+/**
+ * Enum constant names are obfuscated, so the icon type is found by its value.
+ * The icon type is the third parameter of [PivotBarItemProtoFactoryFingerprint].
+ */
+internal object IconTypeFromValueFingerprint : Fingerprint(
+    definingClass = { PivotBarItemProtoFactoryFingerprint.originalMethod.parameterTypes[2] },
+    isStatic = true,
+    returnType = { PivotBarItemProtoFactoryFingerprint.originalMethod.parameterTypes[2] },
+    parameters = { listOf("I") }
 )

@@ -12,6 +12,8 @@ import app.morphe.patcher.extensions.InstructionExtensions.getInstruction
 import app.morphe.patcher.extensions.InstructionExtensions.replaceInstruction
 import app.morphe.patcher.patch.PatchException
 import app.morphe.patcher.patch.patch
+import app.morphe.patcher.util.addInstructionsAtControlFlowLabel
+import app.morphe.patcher.util.addMethod
 import app.morphe.patcher.util.findFreeRegister
 import app.morphe.patcher.util.getReference
 import app.morphe.patcher.util.registersUsed
@@ -22,7 +24,7 @@ import app.morphe.patches.youtube.misc.playservice.is_21_02_or_greater
 import app.morphe.patches.youtube.misc.playservice.is_21_41_or_greater
 import app.morphe.patches.youtube.misc.playservice.versionCheckPatch
 import app.morphe.patches.youtube.misc.settings.settingsPatch
-import app.morphe.util.addInstructionsAtControlFlowLabel
+import com.android.tools.smali.dexlib2.AccessFlags
 import com.android.tools.smali.dexlib2.iface.instruction.FiveRegisterInstruction
 import com.android.tools.smali.dexlib2.iface.instruction.OneRegisterInstruction
 import com.android.tools.smali.dexlib2.iface.reference.MethodReference
@@ -65,14 +67,13 @@ internal val captionsInPipPatch = patch(
                     val overlayType = overlayCall.getReference<MethodReference>()!!.definingClass
 
                     // Placed on the branch target where isPipActive is set, so it runs for both values.
-                    // Reuses the isPipActive register because some of these methods have no free registers.
                     addInstructionsAtControlFlowLabel(
                         stateIndex,
                         """
                             if-eqz v$pipRegister, :not_pip
                             invoke-interface { v${overlayCall.registerC} }, $overlayType->$overlayNameMethodName()Ljava/lang/String;
-                            move-result-object v$pipRegister
-                            invoke-static/range { v$pipRegister .. v$pipRegister }, $EXTENSION_CLASS->isPipActive(Ljava/lang/String;)Z
+                            move-result-object t0
+                            invoke-static { t0 }, $EXTENSION_CLASS->isPipActive(Ljava/lang/String;)Z
                             move-result v$pipRegister
                             :not_pip
                             nop
@@ -124,10 +125,10 @@ internal val captionsInPipPatch = patch(
             val currentTrackField = it.classDef.fields.single { field -> field.type == trackType }.name
             val setTrackIfChangedMethod = "patch_setCaptionTrackIfChanged"
 
-            it.classDef.addHelperMethod(
-                setTrackIfChangedMethod,
-                "V",
-                listOf(trackType),
+            it.classDef.addMethod(
+                name = setTrackIfChangedMethod,
+                accessFlags = listOf(AccessFlags.PUBLIC, AccessFlags.FINAL),
+                parameters = listOf(trackType),
                 smali = """
                     iget-object v0, p0, $presenterType->$currentTrackField:$trackType
                     invoke-static { p1, v0 }, $EXTENSION_CLASS->isCurrentTrack(Ljava/lang/Object;Ljava/lang/Object;)Z

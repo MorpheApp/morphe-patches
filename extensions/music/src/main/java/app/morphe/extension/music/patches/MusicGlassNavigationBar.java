@@ -60,7 +60,7 @@ import app.morphe.extension.shared.ui.glass.GlassNavigationBarLayout;
  * down to the bottom of the screen, behind the bar, and the lists at the bottom of the page get room
  * below their last item, so it can still be scrolled above the bar. The player is laid out from the top
  * of the miniplayer to the bottom of the screen, so it is cut at the top of the bar, and the background
- * of the miniplayer ends there. The page behind the capsule is blurred on Android 14 and later, like the
+ * of the miniplayer ends there. The page behind the capsule is blurred on Android 12 and later, like the
  * blur of the YouTube navigation bar, and is covered by the background of the page before that.
  * The floating miniplayer of the app (9.39+) is used, with the same room on its sides as the capsule
  * and the page.
@@ -95,7 +95,7 @@ public final class MusicGlassNavigationBar {
     private static float rimScale;
 
     /**
-     * How much the page behind the capsule is blurred, on Android 14 and later. 0 shows the page sharp
+     * How much the page behind the capsule is blurred, on Android 12 and later. 0 shows the page sharp
      * through the glass.
      */
     private static float blurRadius;
@@ -914,11 +914,9 @@ public final class MusicGlassNavigationBar {
     }
 
     /**
-     * Draws the page behind a glass view blurred ({@link GlassBackdrop}), on Android 14 and later with hardware
-     * acceleration. Like the blur of the YouTube navigation bar, it is left out on Android 12 and 13, where a blur
-     * render effect redrawn while the player moves can crash the app. Without the blur, the page is covered by
-     * its background, or the sharp page would show through the clear glass. A blur radius of 0 instead draws
-     * nothing, so the page shows sharp through the glass.
+     * Draws the page behind a glass view blurred ({@link GlassBackdrop}), on Android 12 and later with hardware
+     * acceleration. Without the blur, the page is covered by its background, or the sharp page would show
+     * through the clear glass. A blur radius of 0 instead draws nothing, so the page shows sharp through the glass.
      *
      * @param pagesOnly If only the pages are drawn, not the surrounding layout. The miniplayer is in the layout, and
      *                  a render node that holds the node of the miniplayer, which then holds that node again,
@@ -939,7 +937,7 @@ public final class MusicGlassNavigationBar {
         // over that background, or the blurred text would be mostly clear and the sharp text would show.
         final int background = getPageBackgroundColor(source);
 
-        if (Build.VERSION.SDK_INT < Build.VERSION_CODES.UPSIDE_DOWN_CAKE
+        if (Build.VERSION.SDK_INT < Build.VERSION_CODES.S
                 || !canvas.isHardwareAccelerated()) {
             canvas.drawColor(background);
             return backdrop;

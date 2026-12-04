@@ -9,11 +9,13 @@ package app.morphe.patches.music.interaction.jam
 
 import app.morphe.patcher.extensions.InstructionExtensions.addInstructions
 import app.morphe.patcher.patch.mutableClassDefBy
+import app.morphe.patcher.util.addMethod
 import app.morphe.patcher.util.addPatchInterface
 import app.morphe.patcher.util.cloneParameters
 import app.morphe.patcher.util.getMutableMethod
 import app.morphe.patcher.util.proxy.mutableTypes.MutableClass
 import app.morphe.util.findInstructionIndicesReversedOrThrow
+import com.android.tools.smali.dexlib2.AccessFlags
 import com.android.tools.smali.dexlib2.Opcode
 import com.android.tools.smali.dexlib2.iface.reference.MethodReference
 
@@ -44,13 +46,11 @@ private fun installQueueAccess(queue: JamQueueAbi) {
     val enqueue = queue.enqueue.getMutableMethod()
     val localEnqueue = enqueue.name
     enqueue.setName("patch_jamLocalEnqueue")
-    manager.addBridge(
-        localEnqueue,
-        listOf(queue.command.type),
-        "V",
-        4,
-        enqueue.accessFlags,
-        """
+    manager.addMethod(
+        name = localEnqueue,
+        accessFlags = AccessFlags.getAccessFlagsForMethod(enqueue.accessFlags).toList(),
+        parameters = listOf(queue.command.type),
+        smali = """
             invoke-virtual {p1}, ${queue.command.type}->toByteArray()[B
             move-result-object v0
             invoke-static {p0, v0}, $JAM_UI->offer($ACCESS[B)Z
@@ -215,13 +215,11 @@ private fun installDisplayInterception(display: QueueDisplayAbi) {
     val current = display.currentIndex.getMutableMethod()
     val currentName = current.name
     current.setName("patch_jamLocalCurrent")
-    controller.addBridge(
-        currentName,
-        emptyList(),
-        "I",
-        3,
-        current.accessFlags,
-        """
+    controller.addMethod(
+        name = currentName,
+        accessFlags = AccessFlags.getAccessFlagsForMethod(current.accessFlags).toList(),
+        returnType = "I",
+        smali = """
             iget-object v0, p0, ${display.list}
             invoke-static {v0}, $JAM_MIRROR->current(Ljava/lang/Object;)I
             move-result v0
@@ -236,13 +234,11 @@ private fun installDisplayInterception(display: QueueDisplayAbi) {
     val move = display.commitMove.getMutableMethod()
     val moveName = move.name
     move.setName("patch_jamLocalMove")
-    controller.addBridge(
-        moveName,
-        listOf("I", "I"),
-        "V",
-        5,
-        move.accessFlags,
-        """
+    controller.addMethod(
+        name = moveName,
+        accessFlags = AccessFlags.getAccessFlagsForMethod(move.accessFlags).toList(),
+        parameters = listOf("I", "I"),
+        smali = """
             iget-object v0, p0, ${display.list}
             invoke-static {v0, p1, p2}, $JAM_MIRROR->move(Ljava/lang/Object;II)Z
             move-result v0
@@ -261,13 +257,11 @@ private fun installQueueOperations(manager: MutableClass, queue: JamQueueAbi) {
     val remove = queue.remove.getMutableMethod()
     val removeName = remove.name
     remove.setName("patch_jamLocalRemove")
-    manager.addBridge(
-        removeName,
-        listOf(queue.item.type),
-        "V",
-        3,
-        remove.accessFlags,
-        """
+    manager.addMethod(
+        name = removeName,
+        accessFlags = AccessFlags.getAccessFlagsForMethod(remove.accessFlags).toList(),
+        parameters = listOf(queue.item.type),
+        smali = """
             invoke-static {p1}, $JAM_MIRROR->remove(Ljava/lang/Object;)Z
             move-result v0
             if-nez v0, :done
@@ -279,11 +273,7 @@ private fun installQueueOperations(manager: MutableClass, queue: JamQueueAbi) {
     manager.addPatchInterface(
         ACCESS,
         "patch_jamRemoveItem",
-        """
-            check-cast p1, ${queue.item.type}
-            ${invokeKind(queue.remove)} {p0, p1}, $remove
-            return-void
-        """
+        remove
     )
     manager.addPatchInterface(
         ACCESS,
@@ -344,13 +334,12 @@ private fun installQueueSelection(queue: JamQueueAbi) {
     val local = queue.selection.getMutableMethod()
     val name = local.name
     local.setName("patch_jamLocalSelection")
-    owner.addBridge(
-        name,
-        listOf(queue.item.type, "Z"),
-        "Z",
-        5,
-        local.accessFlags,
-        """
+    owner.addMethod(
+        name = name,
+        accessFlags = AccessFlags.getAccessFlagsForMethod(local.accessFlags).toList(),
+        returnType = "Z",
+        parameters = listOf(queue.item.type, "Z"),
+        smali = """
             invoke-static {p1}, $JAM_MIRROR->selection(Ljava/lang/Object;)I
             move-result v0
             if-gez v0, :done
@@ -394,13 +383,11 @@ private fun installCallbackBridge(
     else
         "invoke-static {p0}, $JAM_COMPLETION->failed(Ljava/lang/Object;)V"
 
-    callback.addBridge(
-        name,
-        reference.parameters(),
-        "V",
-        4,
-        native.accessFlags,
-        """
+    callback.addMethod(
+        name = name,
+        accessFlags = AccessFlags.getAccessFlagsForMethod(native.accessFlags).toList(),
+        parameters = reference.parameters(),
+        smali = """
             ${invokeKind(reference)} {p0, p1}, $native
             $completion
             return-void

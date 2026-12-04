@@ -10,25 +10,29 @@
 
 package app.morphe.patches.youtube.layout.hide.shorts
 
-import app.morphe.patcher.Fingerprint
-import app.morphe.patcher.InstructionLocation.MatchAfterImmediately
 import app.morphe.patcher.extensions.InstructionExtensions.addInstruction
 import app.morphe.patcher.extensions.InstructionExtensions.addInstructions
-import app.morphe.patcher.extensions.InstructionExtensions.addInstructionsWithLabels
 import app.morphe.patcher.extensions.InstructionExtensions.getInstruction
-import app.morphe.patcher.fieldAccess
 import app.morphe.patcher.methodCall
-import app.morphe.patcher.opcode
 import app.morphe.patcher.patch.booleanOption
-import app.morphe.patcher.patch.resourceXml
 import app.morphe.patcher.patch.patch
+import app.morphe.patcher.patch.resourceXml
 import app.morphe.patcher.resource.ResourceType
 import app.morphe.patcher.resourceLiteral
+import app.morphe.patcher.util.addInstructionsAtControlFlowLabel
+import app.morphe.patcher.util.addMethod
 import app.morphe.patcher.util.matchAllMethodIndicesForEach
 import app.morphe.patcher.util.returnLate
+import app.morphe.patches.shared.misc.fix.proto.GET_GENERATED_REGISTRY
+import app.morphe.patches.shared.misc.fix.proto.fixProtoLibraryPatch
+import app.morphe.patches.shared.misc.fix.proto.parseByteArrayWithRegistryMethodRef
+import app.morphe.patches.shared.misc.fix.proto.protoDefaultInstance
 import app.morphe.patches.shared.misc.litho.filter.addLithoFilter
 import app.morphe.patches.shared.misc.settings.preference.PreferenceCategory
 import app.morphe.patches.shared.misc.settings.preference.SwitchPreference
+import app.morphe.patches.shared.misc.textcomponent.hookLithoSpannableString
+import app.morphe.patches.shared.misc.textcomponent.lithoSpannableStringPatch
+import app.morphe.patches.youtube.layout.shortsactionbuttons.shortsActionButtonsLayoutPatch
 import app.morphe.patches.youtube.misc.engagement.engagementPanelHookPatch
 import app.morphe.patches.youtube.misc.extension.sharedExtensionPatch
 import app.morphe.patches.youtube.misc.litho.filter.lithoFilterPatch
@@ -39,14 +43,16 @@ import app.morphe.patches.youtube.misc.playservice.is_20_51_or_greater
 import app.morphe.patches.youtube.misc.playservice.is_21_02_or_greater
 import app.morphe.patches.youtube.misc.playservice.is_21_05_or_greater
 import app.morphe.patches.youtube.misc.playservice.is_21_17_or_greater
+import app.morphe.patches.youtube.misc.playservice.is_21_23_or_greater
 import app.morphe.patches.youtube.misc.playservice.versionCheckPatch
 import app.morphe.patches.youtube.misc.settings.PreferenceScreen
 import app.morphe.patches.youtube.misc.settings.settingsPatch
 import app.morphe.patches.youtube.shared.Constants.COMPATIBILITY_YOUTUBE
 import app.morphe.patches.youtube.shared.PushNotificationReceivedFingerprint
-import app.morphe.util.addInstructionsAtControlFlowLabel
 import app.morphe.util.indexOfFirstInstruction
 import app.morphe.util.indexOfFirstInstructionOrThrow
+import app.morphe.util.setExtensionIsPatchIncluded
+import com.android.tools.smali.dexlib2.AccessFlags
 import com.android.tools.smali.dexlib2.Opcode
 import com.android.tools.smali.dexlib2.iface.instruction.FiveRegisterInstruction
 import com.android.tools.smali.dexlib2.iface.instruction.OneRegisterInstruction
@@ -76,7 +82,24 @@ private val hideShortsComponentsResourcePatch = patch {
         val hideShortsAppShortcut by hideShortsAppShortcutOption
         val hideShortsWidget by hideShortsWidgetOption
 
-        PreferenceScreen.addShortsPlayerPreferences(
+        PreferenceScreen.SHORTS.addPreferences(
+            PreferenceCategory(
+                titleKey = "morphe_shorts_feed_category_title",
+                preferences = buildSet {
+                    // 20.26 has no horizontal carousels of Shorts.
+                    if (is_20_51_or_greater) {
+                        add(SwitchPreference("morphe_disable_shorts_horizontal_swiping"))
+                    }
+                    add(SwitchPreference("morphe_hide_shorts_live_streams", titleKey = "morphe_hide_live_streams_title"))
+                    // 20.26 receives no content type, so posts cannot be found.
+                    if (is_20_51_or_greater) {
+                        add(SwitchPreference("morphe_hide_shorts_posts"))
+                    }
+                }
+            )
+        )
+
+        PreferenceScreen.SHORTS_PLAYER.addPreferences(
 
                 // Shorts player components.
                 // Ideally each group should be ordered similar to how they appear in the UI
@@ -85,7 +108,8 @@ private val hideShortsComponentsResourcePatch = patch {
                 // Like fountain may no longer be used by YT anymore.
                 //SwitchPreference("morphe_hide_shorts_like_fountain"),
                 SwitchPreference("morphe_disable_shorts_double_tap_to_like"),
-                SwitchPreference("morphe_hide_shorts_like_button"),
+                SwitchPreference("morphe_hide_shorts_action_button_labels"),
+                SwitchPreference("morphe_hide_shorts_like_button", titleKey = "morphe_hide_like_button_title"),
                 SwitchPreference("morphe_hide_shorts_comments_button", titleKey = "morphe_hide_comments_button_title"),
                 SwitchPreference("morphe_hide_shorts_save_button", titleKey = "morphe_hide_save_button_title"),
                 SwitchPreference("morphe_hide_shorts_share_button", titleKey = "morphe_hide_share_button_title"),
@@ -107,7 +131,6 @@ private val hideShortsComponentsResourcePatch = patch {
                 SwitchPreference("morphe_hide_shorts_effect_button"),
                 SwitchPreference("morphe_hide_shorts_green_screen_button"),
                 SwitchPreference("morphe_hide_shorts_hashtag_button"),
-                SwitchPreference("morphe_hide_shorts_live_preview"),
                 SwitchPreference("morphe_hide_shorts_new_posts_button"),
                 SwitchPreference("morphe_hide_shorts_shop_button", titleKey = "morphe_hide_shop_button_title"),
                 SwitchPreference("morphe_hide_shorts_tagged_products"),
@@ -131,13 +154,13 @@ private val hideShortsComponentsResourcePatch = patch {
             PreferenceCategory(
                 titleKey = "morphe_hide_shorts_category_title",
                 preferences = setOf(
-                    SwitchPreference("morphe_hide_shorts_channel"),
+                    SwitchPreference("morphe_hide_shorts_channel", titleKey = "morphe_hide_in_channel_page_title"),
                     SwitchPreference("morphe_hide_shorts_home"),
                     SwitchPreference("morphe_hide_shorts_notifications"),
-                    SwitchPreference("morphe_hide_shorts_search"),
+                    SwitchPreference("morphe_hide_shorts_search", titleKey = "morphe_hide_in_search_results_title"),
                     SwitchPreference("morphe_hide_shorts_subscriptions"),
                     SwitchPreference("morphe_hide_shorts_video_description"),
-                    SwitchPreference("morphe_hide_shorts_history")
+                    SwitchPreference("morphe_hide_shorts_history", titleKey = "morphe_hide_in_watch_history_title")
                 )
             ),
 
@@ -170,10 +193,13 @@ val hideShortsComponentsPatch = patch(
 ) {
     dependsOn(
         engagementPanelHookPatch,
+        fixProtoLibraryPatch,
         hideShortsComponentsResourcePatch,
         layoutReloadObserverPatch,
         lithoFilterPatch,
+        lithoSpannableStringPatch,
         navigationBarHookPatch,
+        shortsActionButtonsLayoutPatch,
         sharedExtensionPatch,
         versionCheckPatch,
     )
@@ -185,6 +211,7 @@ val hideShortsComponentsPatch = patch(
 
     execute {
         addLithoFilter(EXTENSION_FILTER)
+        setExtensionIsPatchIncluded(EXTENSION_FILTER)
 
         // region Hide the empty bar below a Short.
 
@@ -218,22 +245,8 @@ val hideShortsComponentsPatch = patch(
         // navigation bar. When "Hide preview comment" hides the comment bar, nothing is shown
         // in place of the navigation bar. The navigation bar is kept for these Shorts.
         ShortsNavigationBarModeFingerprint.let {
-            val navigationBarField = it.instructionMatches.first().fieldReference
-            val navigationBarModeField = it.instructionMatches[3].fieldReference
-
             // Every read of the mode, such as by the Shorts pager and by the page of the Short.
-            Fingerprint(
-                filters = listOf(
-                    fieldAccess(opcode = Opcode.IGET_OBJECT, reference = navigationBarField),
-                    opcode(Opcode.IF_NEZ, location = MatchAfterImmediately()),
-                    opcode(Opcode.SGET_OBJECT, location = MatchAfterImmediately()),
-                    fieldAccess(
-                        opcode = Opcode.IGET,
-                        reference = navigationBarModeField,
-                        location = MatchAfterImmediately()
-                    )
-                )
-            ).matchAll().forEach { match ->
+            ShortsNavigationBarModeReadFingerprint.matchAll().forEach { match ->
                 match.method.apply {
                     val modeIndex = match.instructionMatches.last().index
                     val modeRegister = getInstruction<TwoRegisterInstruction>(modeIndex).registerA
@@ -376,6 +389,52 @@ val hideShortsComponentsPatch = patch(
 
         // endregion
 
+        // region Filter the Shorts sequence.
+
+        // The live streams, posts and surveys are removed from the sequence responses,
+        // because hiding their components would leave empty pages.
+        // Some Shorts of the Shorts sequence are the first page of a carousel of Shorts
+        // that are swiped horizontally. The params of the carousel are removed,
+        // so these Shorts are regular Shorts.
+        val reelSequenceResponseFingerprint = if (is_21_23_or_greater) ReelSequenceResponseFingerprint
+            else ReelSequenceResponseLegacyFingerprint
+
+        reelSequenceResponseFingerprint.method.apply {
+            val responseType = parameterTypes.first().toString()
+
+            // The registry is needed to parse the endpoint extensions of the commands.
+            val filterSequenceResponseMethod = reelSequenceResponseFingerprint.classDef.addMethod(
+                name = "patch_filterSequenceResponse",
+                accessFlags = listOf(AccessFlags.PRIVATE, AccessFlags.STATIC),
+                parameters = listOf(responseType),
+                returnType = responseType,
+                smali = """
+                    invoke-static { p0 }, $EXTENSION_FILTER->filterSequenceResponse(Lcom/google/protobuf/MessageLite;)[B
+                    move-result-object v0
+                    if-eqz v0, :keep_response
+                    sget-object v1, ${protoDefaultInstance(responseType)}
+                    invoke-static { }, $GET_GENERATED_REGISTRY
+                    move-result-object v2
+                    invoke-static { v1, v0, v2 }, ${parseByteArrayWithRegistryMethodRef.get()!!}
+                    move-result-object v0
+                    check-cast v0, $responseType
+                    return-object v0
+                    :keep_response
+                    return-object p0
+                """
+            )
+
+            addInstructions(
+                0,
+                """
+                    invoke-static/range { p1 .. p1 }, $filterSequenceResponseMethod
+                    move-result-object p1
+                """
+            )
+        }
+
+        // endregion
+
         // region Hide Shorts gesture hints.
 
         if (is_21_17_or_greater) {
@@ -401,7 +460,7 @@ val hideShortsComponentsPatch = patch(
 
         // region Hide Shorts push notifications.
 
-        PushNotificationReceivedFingerprint.method.addInstructionsWithLabels(
+        PushNotificationReceivedFingerprint.method.addInstructions(
             0,
             """
                 invoke-static { p2 }, $EXTENSION_FILTER->hideShortsNotification(Lcom/google/protobuf/MessageLite;)Z
@@ -412,6 +471,13 @@ val hideShortsComponentsPatch = patch(
                 nop
             """
         )
+
+        // endregion
+
+        // region Hide action button labels.
+
+        // The action buttons are then moved closer together by shortsActionButtonsLayoutPatch.
+        hookLithoSpannableString(EXTENSION_FILTER)
 
         // endregion
     }

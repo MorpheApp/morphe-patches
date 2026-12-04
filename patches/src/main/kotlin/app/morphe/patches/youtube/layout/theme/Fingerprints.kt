@@ -488,3 +488,42 @@ internal object StatusBarDarkIconsFingerprint : Fingerprint(
         opcode(Opcode.CMPL_DOUBLE, MatchAfterImmediately())
     )
 )
+
+/**
+ * Sets a property of the views of the ambient mode background of the watch page, such as the color of the view
+ * below the ambient mode image.
+ */
+internal object CinematicBackgroundPropertyFingerprint : Fingerprint(
+    returnType = "V",
+    parameters = listOf("L", "Ljava/lang/Object;"),
+    filters = listOf(
+        methodCall(
+            definingClass = "Lcom/google/android/apps/youtube/app/common/ui/cinematics/CinematicImageView;",
+            name = "setImageMatrix"
+        ),
+        methodCall(smali = "Landroid/widget/FrameLayout;->setBackgroundColor(I)V"),
+        methodCall(smali = "Landroid/widget/FrameLayout;->setAlpha(F)V")
+    )
+)
+
+/**
+ * 21.44+ Gives a page, such as the home feed, the background color the server sends for it.
+ */
+internal object PageServerBackgroundColorFeatureFlagFingerprint : Fingerprint(
+    filters = listOf(
+        literal(45874937L)
+    )
+)
+
+/**
+ * Constructor of the linear gradient of an Elements component, which keeps the colors of the gradient. Matches
+ * 2 classes, one for each Elements renderer of the app.
+ */
+internal object ElementsLinearGradientConstructorFingerprint : Fingerprint(
+    name = "<init>",
+    filters = listOf(
+        fieldAccess(opcode = Opcode.IPUT_OBJECT, type = "[I"),
+        fieldAccess(opcode = Opcode.IPUT_OBJECT, type = "[F"),
+        fieldAccess(opcode = Opcode.IPUT_OBJECT, type = "Landroid/graphics/PointF;")
+    )
+)

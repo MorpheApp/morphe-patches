@@ -19,7 +19,6 @@ import android.graphics.drawable.GradientDrawable;
 import android.preference.Preference;
 import android.preference.PreferenceManager;
 import android.util.AttributeSet;
-import android.util.Pair;
 import android.view.Gravity;
 import android.view.ViewGroup;
 import android.view.WindowManager;
@@ -44,8 +43,8 @@ import app.morphe.extension.shared.ui.Dim;
 
 /**
  * Displays total offline lyrics cache usage on the settings row and opens a sectioned dialog to
- * inspect and clear the Lyrics, Translation, Transliteration, AI section and temporary offset
- * caches, or all of them, without touching downloaded romanization dictionaries.
+ * inspect and clear the Lyrics, Translation, Transliteration, AI section, card AI (story/keywords)
+ * and temporary offset caches, or all of them, without touching downloaded romanization dictionaries.
  */
 @SuppressWarnings({"unused", "deprecation"})
 public class LyricsClearCachePreference extends Preference {
@@ -129,36 +128,31 @@ public class LyricsClearCachePreference extends Preference {
             return;
         }
         try {
-            final Pair<Dialog, LinearLayout> dialogPair = CustomDialog.create(
-                    context,
-                    str("morphe_music_lyrics_clear_cache_title"),
-                    null,
-                    null,
-                    str("morphe_music_lyrics_cache_close_action"),
-                    () -> { },
-                    null,
-                    str("morphe_music_lyrics_cache_clear_all_title"),
-                    () -> { },
-                    false
-            );
+            final CustomDialog customDialog = new CustomDialog.Builder(context)
+                    .setTitle(str("morphe_music_lyrics_clear_cache_title"))
+                    .setOkButton(str("morphe_settings_close"))
+                    .setNeutralButton(str("morphe_music_lyrics_cache_clear_all_title"), () -> { })
+                    .keepOpenOnNeutralClick()
+                    .build();
 
-            final Dialog dialog = dialogPair.first;
+            final Dialog dialog = customDialog.getDialog();
             dialog.setOnDismissListener(d -> dialogOpen = false);
-            final LinearLayout mainLayout = dialogPair.second;
 
             final LinearLayout cardsContainer = new LinearLayout(context);
             cardsContainer.setOrientation(LinearLayout.VERTICAL);
 
             final CardViews lyricsCard = addBucketCard(context, cardsContainer,
-                    str("morphe_music_lyrics_cache_lyrics_category_title"), true);
+                    str("morphe_music_lyrics_cache_lyrics_category_title"));
             final CardViews translationCard = addBucketCard(context, cardsContainer,
-                    str("morphe_music_lyrics_cache_translation_category_title"), true);
+                    str("morphe_music_lyrics_cache_translation_category_title"));
             final CardViews transliterationCard = addBucketCard(context, cardsContainer,
-                    str("morphe_music_lyrics_cache_transliteration_category_title"), true);
+                    str("morphe_music_lyrics_cache_transliteration_category_title"));
             final CardViews aiSectionCard = addBucketCard(context, cardsContainer,
-                    str("morphe_music_lyrics_cache_ai_section_category_title"), true);
+                    str("morphe_music_lyrics_cache_ai_section_category_title"));
+            final CardViews cardAiCard = addBucketCard(context, cardsContainer,
+                    str("morphe_music_lyrics_cache_card_ai_category_title"));
             final CardViews offsetCard = addBucketCard(context, cardsContainer,
-                    str("morphe_music_lyrics_cache_offset_category_title"), true);
+                    str("morphe_music_lyrics_cache_offset_category_title"));
             final CardViews totalCard = addTotalCard(context, cardsContainer,
                     str("morphe_music_lyrics_cache_total_category_title"));
 
@@ -168,10 +162,9 @@ public class LyricsClearCachePreference extends Preference {
             scrollView.addView(cardsContainer);
             LinearLayout.LayoutParams scrollParams = new LinearLayout.LayoutParams(
                     ViewGroup.LayoutParams.MATCH_PARENT, 0, 1.0f);
-            mainLayout.addView(scrollView, Math.max(0, mainLayout.getChildCount() - 1), scrollParams);
+            customDialog.addContent(scrollView, scrollParams);
 
-            final Button clearAllBtn = ThemedInput.findButton(
-                    mainLayout, str("morphe_music_lyrics_cache_clear_all_title"));
+            final Button clearAllBtn = customDialog.getNeutralButton();
 
             final CacheStats[] currentStats = {initialStats};
             final boolean[] confirmOpen = {false};
@@ -201,6 +194,10 @@ public class LyricsClearCachePreference extends Preference {
                                 onCleared));
                 bindCard(aiSectionCard, CacheBucket.AI_SECTION, s.aiSection(),
                         () -> confirmAndClear(context, CacheBucket.AI_SECTION,
+                                currentStats[0], confirmOpen, clearingInProgress,
+                                onCleared));
+                bindCard(cardAiCard, CacheBucket.CARD_AI, s.cardAi(),
+                        () -> confirmAndClear(context, CacheBucket.CARD_AI,
                                 currentStats[0], confirmOpen, clearingInProgress,
                                 onCleared));
                 bindCard(offsetCard, CacheBucket.OFFSET, s.offset(),
@@ -250,6 +247,7 @@ public class LyricsClearCachePreference extends Preference {
             case TRANSLATION -> str("morphe_music_lyrics_cache_clear_translation_title");
             case TRANSLITERATION -> str("morphe_music_lyrics_cache_clear_transliteration_title");
             case AI_SECTION -> str("morphe_music_lyrics_cache_clear_ai_section_title");
+            case CARD_AI -> str("morphe_music_lyrics_cache_clear_card_ai_title");
             case OFFSET -> str("morphe_music_lyrics_cache_clear_offset_title");
             case ALL -> str("morphe_music_lyrics_cache_clear_all_title");
         };
@@ -258,18 +256,17 @@ public class LyricsClearCachePreference extends Preference {
             case TRANSLATION -> "morphe_music_lyrics_cache_confirm_translation";
             case TRANSLITERATION -> "morphe_music_lyrics_cache_confirm_transliteration";
             case AI_SECTION -> "morphe_music_lyrics_cache_confirm_ai_section";
+            case CARD_AI -> "morphe_music_lyrics_cache_confirm_card_ai";
             case OFFSET -> "morphe_music_lyrics_cache_confirm_offset";
             case ALL -> "morphe_music_lyrics_cache_confirm_all";
         };
         final String size = megabytes(targetStats.bytes());
         confirmOpen[0] = true;
         try {
-            Dialog confirmDialog = CustomDialog.create(context,
-                    title,
-                    str(confirmKey, size, targetStats.items()),
-                    null,
-                    str("morphe_music_lyrics_cache_clear_action"),
-                    () -> {
+            Dialog confirmDialog = new CustomDialog.Builder(context)
+                    .setTitle(title)
+                    .setMessage(str(confirmKey, size, targetStats.items()))
+                    .setOkButton(str("morphe_settings_clear"), () -> {
                         clearingInProgress[0] = true;
                         Utils.runOnBackgroundThread(() -> {
                             String freed = null;
@@ -299,11 +296,9 @@ public class LyricsClearCachePreference extends Preference {
                                 });
                             }
                         });
-                    },
-                    () -> { },
-                    null,
-                    null,
-                    true).first;
+                    })
+                    .setCancelButton()
+                    .build().getDialog();
             confirmDialog.setOnDismissListener(d -> confirmOpen[0] = false);
             confirmDialog.show();
         } catch (WindowManager.BadTokenException ex) {
@@ -316,7 +311,7 @@ public class LyricsClearCachePreference extends Preference {
     }
 
     private static CardViews addBucketCard(Context context, LinearLayout parent,
-                                           String title, boolean withClearButton) {
+                                           String title) {
         LinearLayout card = new LinearLayout(context);
         card.setOrientation(LinearLayout.HORIZONTAL);
         card.setGravity(Gravity.CENTER_VERTICAL);
@@ -352,18 +347,16 @@ public class LyricsClearCachePreference extends Preference {
         summaryParams.topMargin = Dim.dp(2);
         textCol.addView(summaryView, summaryParams);
 
-        Button clearBtn = null;
-        if (withClearButton) {
-            clearBtn = CustomDialog.createButton(
-                    context, null, str("morphe_music_lyrics_cache_clear_action"),
-                    null, false, false);
-            clearBtn.setTextSize(13);
-            clearBtn.setTypeface(Typeface.DEFAULT_BOLD);
-            clearBtn.setPadding(Dim.dp16, Dim.dp(6), Dim.dp16, Dim.dp(6));
-            LinearLayout.LayoutParams btnParams = new LinearLayout.LayoutParams(
-                    ViewGroup.LayoutParams.WRAP_CONTENT, Dim.dp(34));
-            card.addView(clearBtn, btnParams);
-        }
+        Button clearBtn;
+        clearBtn = CustomDialog.createButton(
+                context, str("morphe_settings_clear"),
+                null);
+        clearBtn.setTextSize(13);
+        clearBtn.setTypeface(Typeface.DEFAULT_BOLD);
+        clearBtn.setPadding(Dim.dp16, Dim.dp(6), Dim.dp16, Dim.dp(6));
+        LinearLayout.LayoutParams btnParams = new LinearLayout.LayoutParams(
+                ViewGroup.LayoutParams.WRAP_CONTENT, Dim.dp(34));
+        card.addView(clearBtn, btnParams);
 
         return new CardViews(summaryView, clearBtn);
     }
@@ -407,6 +400,7 @@ public class LyricsClearCachePreference extends Preference {
             case TRANSLATION -> "morphe_music_lyrics_cache_translation_summary";
             case TRANSLITERATION -> "morphe_music_lyrics_cache_transliteration_summary";
             case AI_SECTION -> "morphe_music_lyrics_cache_ai_section_summary";
+            case CARD_AI -> "morphe_music_lyrics_cache_card_ai_summary";
             case OFFSET -> "morphe_music_lyrics_cache_offset_summary";
             case ALL -> "morphe_music_lyrics_cache_total_summary";
         };

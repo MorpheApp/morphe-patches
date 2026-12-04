@@ -15,25 +15,14 @@ import app.morphe.patcher.InstructionLocation.MatchAfterWithin
 import app.morphe.patcher.fieldAccess
 import app.morphe.patcher.methodCall
 import app.morphe.patcher.opcode
-import app.morphe.patcher.string
+import app.morphe.patches.music.shared.MUSIC_PLAYBACK_CONTROLS_TIME_BAR_CLASS_TYPE
 import com.android.tools.smali.dexlib2.Opcode
-
-internal const val TIME_BAR_CLASS =
-    "Lcom/google/android/apps/youtube/music/watchpage/MusicPlaybackControlsTimeBar;"
-
-internal object MedialibPlayerSeekToFingerprint : Fingerprint(
-    returnType = "V",
-    parameters = listOf("J", "L"),
-    filters = listOf(
-        string("MedialibPlayer.seekTo(positionMillis=%d)")
-    )
-)
 
 /**
  * Sets the scrub thumb position from the touch x coordinate.
  */
 internal object TimeBarSetScrubPositionFingerprint : Fingerprint(
-    definingClass = TIME_BAR_CLASS,
+    definingClass = MUSIC_PLAYBACK_CONTROLS_TIME_BAR_CLASS_TYPE,
     returnType = "V",
     parameters = listOf("F"),
     filters = listOf(
@@ -66,7 +55,7 @@ private fun timeLabelFilters(location: InstructionLocation) = arrayOf(
 )
 
 internal object TimeBarDrawFingerprint : Fingerprint(
-    definingClass = TIME_BAR_CLASS,
+    definingClass = MUSIC_PLAYBACK_CONTROLS_TIME_BAR_CLASS_TYPE,
     name = "draw",
     returnType = "V",
     parameters = listOf("Landroid/graphics/Canvas;"),

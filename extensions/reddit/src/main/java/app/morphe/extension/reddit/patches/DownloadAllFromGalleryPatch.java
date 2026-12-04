@@ -180,18 +180,14 @@ public final class DownloadAllFromGalleryPatch {
             Activity activity = getActivity();
             if (activity != null) {
                 List<String> urls = PostMedia.getGalleryUrls(post);
-                CustomDialog.create(
-                        activity,
-                        str("morphe_download_all_dialog_title"),
-                        str("morphe_download_all_dialog_message"),
-                        null,
-                        str("morphe_download_all_all", urls.size()),
-                        () -> downloadGallery(post, urls),
-                        () -> {},
-                        str("morphe_download_all_this_one"),
-                        () -> handler.patch_launchDownload(block),
-                        true
-                ).first.show();
+                new CustomDialog.Builder(activity)
+                        .setTitle(str("morphe_download"))
+                        .setMessage(str("morphe_download_all_dialog_message"))
+                        .setOkButton(str("morphe_download_all_all", urls.size()), () -> downloadGallery(post, urls))
+                        .setCancelButton()
+                        .setNeutralButton(str("morphe_download_all_this_one"),
+                                () -> handler.patch_launchDownload(block))
+                        .show();
                 return;
             }
         } catch (Exception ex) {

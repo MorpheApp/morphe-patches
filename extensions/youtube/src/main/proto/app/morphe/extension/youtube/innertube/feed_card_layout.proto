@@ -39,28 +39,28 @@ message UriTemplateConfig {
 }
 
 message ElementModel {
-    // Classic feed video (video_lockup_with_attachment.eml).
+    // Classic feed video (video_lockup_with_attachment.e).
     VideoWithContextModel videoWithContextModel = 232954548;
-    // Feed card video (lockup.eml).
+    // Feed card video (lockup.e).
     LockupModel lockupModel = 413471385;
-    // Action bar of the watch page that is not collapsed, such as on tablets (video_action_bar.eml).
+    // Action bar of the watch page that is not collapsed, such as on tablets (video_action_bar.e).
     VideoActionBarModel videoActionBarModel = 389155117;
-    // Channel bar of the watch page, in its own row above the action bar (compact_channel_bar.eml).
+    // Channel bar of the watch page, in its own row above the action bar (compact_channel_bar.e).
     CompactChannelBarModel compactChannelBarModel = 391108665;
-    // Header of the shelves, such as the Shorts shelf (shelf_header.eml).
+    // Header of the shelves, such as the Shorts shelf (shelf_header.e).
     ShelfHeaderModel shelfHeaderModel = 229393850;
-    // Horizontal shelf of videos, with its header (horizontal_shelf.eml).
+    // Horizontal shelf of videos, with its header (horizontal_shelf.e).
     HorizontalShelfModel horizontalShelfModel = 312131490;
-    // Short of the Shorts shelf (shorts_video_cell.eml).
+    // Short of the Shorts shelf (shorts_video_cell.e).
     ShortsVideoCellModel shortsVideoCellModel = 519005951;
-    // Short of the Shorts shelf of the channel home (shorts_pivot_item.eml).
+    // Short of the Shorts shelf of the channel home (shorts_pivot_item.e).
     ShortsPivotItemModel shortsPivotItemModel = 343516017;
-    // Shelf of Shorts in a carousel, with its header (shorts_shelf.eml), such as in the search results.
+    // Shelf of Shorts in a carousel, with its header (shorts_shelf.e), such as in the search results.
     ShortsShelfModel shortsShelfModel = 315733268;
-    // Video of the vertical shelves below a shelf header, such as in the channel home (grid_video_wrapper.eml),
-    // and playlist or podcast of these shelves (grid_video.eml).
+    // Video of the vertical shelves below a shelf header, such as in the channel home (grid_video_wrapper.e),
+    // and playlist or podcast of these shelves (grid_video.e).
     GridVideoModel gridVideoModel = 234662488;
-    // Playlist or podcast in a row of a list, such as in the vertical shelves of the channel home (compact_playlist.eml).
+    // Playlist or podcast in a row of a list, such as in the vertical shelves of the channel home (compact_playlist.e).
     CompactPlaylistModel compactPlaylistModel = 202672916;
 }
 
@@ -97,7 +97,7 @@ message GridVideoMetadata {
 }
 
 message ShortsShelfModel {
-    // Data of the shelf header, which shorts_shelf.eml shows with shelf_header.eml.
+    // Data of the shelf header, which shorts_shelf.e shows with shelf_header.e.
     ShelfHeaderData header = 1;
 }
 
@@ -127,7 +127,7 @@ message HorizontalShelfModel {
 }
 
 message HorizontalShelfData {
-    // Data of the shelf header, which horizontal_shelf_content.eml shows with shelf_header.eml.
+    // Data of the shelf header, which horizontal_shelf_content.e shows with shelf_header.e.
     ShelfHeaderData header = 1;
 }
 
@@ -144,7 +144,7 @@ message ShelfHeaderData {
 }
 
 message ShelfHeaderStyle {
-    // Header of the card layout (modern_type_shelf_header_content.eml), with a bigger title and without the icon.
+    // Header of the card layout (modern_type_shelf_header_content.e), with a bigger title and without the icon.
     bool modernType = 1;
 }
 
@@ -260,9 +260,9 @@ message LockupPadding {
 // View model of the elements with the model of lockupModel, such as the cards.
 message LockupViewModelHolder {
     LockupViewModel lockupViewModel = 8179;
-    // Model of thumbnail_bottom_overlay.eml.
+    // Model of thumbnail_bottom_overlay.e.
     ThumbnailBottomOverlayViewModel thumbnailBottomOverlayViewModel = 1214;
-    // Model of compactify_video_action_bar.eml.
+    // Model of compactify_video_action_bar.e.
     VideoActionBarViewModel videoActionBarViewModel = 2185;
 }
 
@@ -393,7 +393,7 @@ message LockupViewModel {
     RendererContext rendererContext = 997;
 }
 
-// Inline playback of the thumbnail (feed autoplay), read by lockup_thumbnail.eml.
+// Inline playback of the thumbnail (feed autoplay), read by lockup_thumbnail.e.
 message LockupInlinePlayback {
     bytes inlinePlayback = 1; // Same message of the inline playback of the classic layout.
 }
@@ -417,7 +417,7 @@ message ThumbnailViewModel {
 }
 
 message ThumbnailOverlay {
-    // Only the badges are shown by lockup_thumbnail.eml.
+    // Only the badges are shown by lockup_thumbnail.e.
     ThumbnailBottomOverlayViewModel thumbnailBottomOverlayViewModel = 1214;
     ThumbnailOverlayBadgeViewModel thumbnailOverlayBadgeViewModel = 1295; // Badges of playlists and mixes.
     ThumbnailElementOverlay thumbnailElementOverlay = 36905;
@@ -433,13 +433,14 @@ message ThumbnailBottomOverlayViewModel {
     repeated ThumbnailBadge badges = 4;
 }
 
-// Watch progress bar at the bottom of the thumbnail (thumbnail_overlay_progress_bar.eml).
+// Watch progress bar at the bottom of the thumbnail (thumbnail_overlay_progress_bar.e).
 message ThumbnailOverlayProgressBar {
     ThumbnailOverlayProgressBarViewModel thumbnailOverlayProgressBarViewModel = 1222;
 }
 
 message ThumbnailOverlayProgressBarViewModel {
-    float progress = 1; // Watched fraction, from 0 to 1.
+    // Watched fraction, from 0 to 1, or watched percentage, from 0 to 100, in the thumbnail of a card.
+    float progress = 1;
     int32 style = 6; // 3: at the bottom edge of the thumbnail, without the space below.
 }
 
@@ -632,12 +633,36 @@ message AddToPlaylistButtonViewModel {
 
 message InnertubeCommandHolder {
     InnertubeCommand innertubeCommand = 169495254;
+    SerialCommand serialCommand = 170382688;
+}
+
+// Commands that run one after another, such as a log command before the command of a button.
+message SerialCommand {
+    repeated InnertubeCommandHolder commands = 1;
 }
 
 message InnertubeCommand {
     BrowseEndpoint browseEndpoint = 48687626;
+    WatchEndpoint watchEndpoint = 48687757;
     LikeEndpoint likeEndpoint = 63158558;
     OpenPopupAction openPopupAction = 98150882;
+    SignInEndpoint signInEndpoint = 49706687;
+    // Opens the Save to playlist panel of the video.
+    AddToPlaylistEndpoint addToPlaylistEndpoint = 69487224;
+}
+
+message WatchEndpoint {
+    string videoId = 1;
+}
+
+// Command of the buttons that need an account, in a response without the account.
+message SignInEndpoint {
+    // Command that opened the response, such as the watch page of the video.
+    InnertubeCommand nextEndpoint = 2;
+}
+
+message AddToPlaylistEndpoint {
+    string videoId = 1;
 }
 
 // Command of the menu button of the feed videos.
@@ -672,19 +697,26 @@ message ElementContext {
 
 message ElementsExperiments {
     CardLayoutExperiments cardLayoutExperiments = 5;
-    // Experiments read by lockup_metadata_ue.eml.
+    // Experiments read by lockup_metadata_ue.e.
     bytes lockupMetadataExperiments = 26;
-    // Experiments read by lockup.eml and lockup_thumbnail.eml (field 524937), which the shelf headers
+    // Experiments read by lockup.e and lockup_thumbnail.e, which the shelf headers
     // of the same A/B test have too.
-    bytes lockupExperiments = 42;
+    LockupExperiments lockupExperiments = 42;
 }
 
-// Experiments read by the cards and the classic layout. Besides these, lockup_metadata_ue.eml reads
-// 516593 (leaves out the menu button) and 520547, video_lockup_with_attachment.eml 475852 and 513889,
-// video_lockup_attachments.eml 445511.
+message LockupExperiments {
+    // Style of the cards of a newer A/B test, with a gray background.
+    bool enableCardStyle = 524937;
+}
+
+// Experiments read by the cards and the classic layout. Besides these, lockup_metadata_ue.e reads 516593
+// (leaves out the menu button) and 520547, video_lockup_with_attachment.e 475852 and 513889,
+// video_lockup_attachments.e 445511.
 message CardLayoutExperiments {
     // Background in the color sampled from the thumbnail.
     bool enableColorSampledBackground = 491718;
     // Background below the title and the metadata.
     bool enableMetadataBackground = 489259;
+    // Blurred background at the bottom of the cards of a newer A/B test.
+    bool enableBlurredBottomBackground = 500561;
 }

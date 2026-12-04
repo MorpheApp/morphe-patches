@@ -40,7 +40,7 @@ val returnYouTubeUsernamePatch = patch(
     compatibleWith(COMPATIBILITY_YOUTUBE)
 
     execute {
-        PreferenceScreen.GENERAL.addPreferences(
+        PreferenceScreen.COMMENTS.addPreferences(
             PreferenceScreenPreference(
                 key = "morphe_return_youtube_username_screen",
                 sorting = PreferenceScreenPreference.Sorting.UNSORTED,

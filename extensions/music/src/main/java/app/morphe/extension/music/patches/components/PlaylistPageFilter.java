@@ -34,15 +34,14 @@ public final class PlaylistPageFilter extends Filter {
     private static final int MAX_ID_LENGTH = 64;
 
     @Nullable
-    private static volatile String pagePlaylistId;
-
-    @Nullable
     private static volatile String menuPlaylistId;
 
-    private final StringFilterGroup pageHeader = new StringFilterGroup(
+    @Nullable
+    private static volatile String pagePlaylistId;
+
+    private final ByteArrayFilterGroup downloadButton = new ByteArrayFilterGroup(
             null,
-            "music_page_header.",
-            "music_blurred_background_header."
+            "music_download_button."
     );
 
     private final StringFilterGroup menuHeader = new StringFilterGroup(
@@ -50,9 +49,10 @@ public final class PlaylistPageFilter extends Filter {
             "panel_header."
     );
 
-    private final ByteArrayFilterGroup downloadButton = new ByteArrayFilterGroup(
+    private final StringFilterGroup pageHeader = new StringFilterGroup(
             null,
-            "music_download_button."
+            "music_page_header.",
+            "music_blurred_background_header."
     );
 
     public PlaylistPageFilter() {
@@ -61,17 +61,7 @@ public final class PlaylistPageFilter extends Filter {
                 "tile_button_carousel."
         );
 
-        addIdentifierCallbacks(pageHeader, menuHeader, menuCarousel);
-    }
-
-    @Nullable
-    public static String getPagePlaylistId() {
-        return pagePlaylistId;
-    }
-
-    @Nullable
-    public static String getMenuPlaylistId() {
-        return menuPlaylistId;
+        addIdentifierCallbacks(menuCarousel, menuHeader, pageHeader);
     }
 
     @Override
@@ -83,7 +73,10 @@ public final class PlaylistPageFilter extends Filter {
             return false;
         }
 
-        if (matchedGroup == pageHeader) {
+        if (matchedGroup == menuHeader) {
+            // Each menu starts with its header, and the carousel with the ID is optional.
+            menuPlaylistId = null;
+        } else if (matchedGroup == pageHeader) {
             FilterGroupResult result = downloadButton.check(buffer);
             if (!result.isFiltered()) return false;
 
@@ -100,9 +93,6 @@ public final class PlaylistPageFilter extends Filter {
                 Logger.printDebug(() -> "Playlist page: " + finalPlaylistId);
                 pagePlaylistId = playlistId;
             }
-        } else if (matchedGroup == menuHeader) {
-            // Each menu starts with its header, and the carousel with the ID is optional.
-            menuPlaylistId = null;
         } else {
             String playlistId = findPlaylistId(buffer, 1);
             if (playlistId != null && !playlistId.equals(menuPlaylistId)) {
@@ -110,8 +100,18 @@ public final class PlaylistPageFilter extends Filter {
                 menuPlaylistId = playlistId;
             }
         }
-        
+
         return false;
+    }
+
+    @Nullable
+    public static String getMenuPlaylistId() {
+        return menuPlaylistId;
+    }
+
+    @Nullable
+    public static String getPagePlaylistId() {
+        return pagePlaylistId;
     }
 
     @Nullable

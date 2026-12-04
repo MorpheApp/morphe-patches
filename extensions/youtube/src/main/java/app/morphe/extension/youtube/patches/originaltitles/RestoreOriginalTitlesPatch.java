@@ -116,27 +116,27 @@ public final class RestoreOriginalTitlesPatch {
      */
     static final boolean CLEAN_UP_TITLES = DeArrowPatch.cleansUpTitles();
 
-    private static final String DESCRIPTION_IDENTIFIER = "description_rich_text_list.eml";
+    private static final String DESCRIPTION_IDENTIFIER = "description_rich_text_list.e";
     /**
      * Description of the description panel of a Short, which is a single text with its runs.
      */
-    private static final String SHORTS_DESCRIPTION_IDENTIFIER = "cell_description_body.eml";
+    private static final String SHORTS_DESCRIPTION_IDENTIFIER = "cell_description_body.e";
 
     private static final String DESCRIPTION_REDIRECT_PATH = "/redirect";
 
     /**
      * Title of the player overlay, which does not include the video id.
      */
-    private static final String PLAYER_OVERLAY_IDENTIFIER = "player_overlay_video_heading.eml";
+    private static final String PLAYER_OVERLAY_IDENTIFIER = "player_overlay_video_heading.e";
 
     /**
      * Header of the channel page, with the first line of the channel description.
      */
-    private static final String CHANNEL_HEADER_IDENTIFIER = "page_header.eml";
+    private static final String CHANNEL_HEADER_IDENTIFIER = "page_header.e";
     /**
      * Panel opened from the channel header, with the entire channel description.
      */
-    private static final String CHANNEL_ABOUT_IDENTIFIER = "about_channel_view.eml";
+    private static final String CHANNEL_ABOUT_IDENTIFIER = "about_channel_view.e";
 
     /**
      * State of the description body, which is in the component of the title of the opened video
@@ -149,14 +149,14 @@ public final class RestoreOriginalTitlesPatch {
      * Top bar of the Shorts player. Its menu includes the item that opens the description panel,
      * which has the description state, but the top bar does not show the title.
      */
-    private static final String SHORTS_TOP_BAR_IDENTIFIER = "top_bar.eml";
+    private static final String SHORTS_TOP_BAR_IDENTIFIER = "top_bar.e";
 
     /**
      * Video of the card layout, such as the feed videos of a newer A/B test.
      * Its accessibility label is in the renderer context of the view model, two messages below the view model
      * that includes the title, and not a field of the view model as in the other video components.
      */
-    private static final String LOCKUP_IDENTIFIER = "lockup.eml";
+    private static final String LOCKUP_IDENTIFIER = "lockup.e";
 
     /**
      * Messages between the view model of {@link #LOCKUP_IDENTIFIER} and its accessibility label
@@ -379,6 +379,12 @@ public final class RestoreOriginalTitlesPatch {
     private static final Set<TextView> playerTitleViews = Collections.newSetFromMap(new WeakHashMap<>());
 
     /**
+     * View that shows the title of the opened video -> video id of the title that the app set last.
+     * Accessed only on the main thread.
+     */
+    private static final Map<TextView, String> playerTitleViewVideoIds = new WeakHashMap<>();
+
+    /**
      * Translated title -> video ids of the videos with the title, of the titles that are verified.
      * Different videos can have the same title, such as a video and its reupload.
      */
@@ -421,9 +427,9 @@ public final class RestoreOriginalTitlesPatch {
 
     /**
      * Time before the other titles of a text that failed to fetch because of network errors
-     * are fetched again. The text is shown meanwhile, so a failing network does not keep loading.
+     * are fetched again. The text is shown as loading meanwhile, so the time is short.
      */
-    private static final long CANDIDATE_RETRY_MILLISECONDS = 30_000;
+    private static final long CANDIDATE_RETRY_MILLISECONDS = 5000;
 
     /**
      * Time after the time when an original title that failed to fetch can be fetched again,
@@ -435,7 +441,7 @@ public final class RestoreOriginalTitlesPatch {
      * Maximum number of times the other titles of a text that failed to fetch are fetched again
      * without waiting for the element to be loaded again, such as by scrolling.
      */
-    private static final int MAX_CANDIDATE_RETRIES = 3;
+    private static final int MAX_CANDIDATE_RETRIES = 5;
 
     /**
      * Time after a Litho view is measured, such as while scrolling, before the texts whose other titles
@@ -1326,12 +1332,22 @@ public final class RestoreOriginalTitlesPatch {
             // The title is of the video found when the text was set, also when it's fetched after another video
             // was opened, such as a Short opened while the video is in the miniplayer.
             String titleVideoId = videoId == null ? playerTitleVideoId(text.toString()) : videoId;
+            if (videoId == null) {
+                // The app set the text, so a title fetched later for a text set before is not set,
+                // such as the title of the previous video while the title of the new video is loading.
+                if (titleVideoId == null) {
+                    playerTitleViewVideoIds.remove(view);
+                } else {
+                    playerTitleViewVideoIds.put(view, titleVideoId);
+                }
+            }
             if (titleVideoId == null) {
                 return;
             }
             String replacement = playerTitle(text.toString(), titleVideoId, () -> {
                 // The view is set again only if it still shows the loading title of this text.
-                if (view.getText().toString().equals(LOADING_TITLE.toString())) {
+                if (titleVideoId.equals(playerTitleViewVideoIds.get(view))
+                        && view.getText().toString().equals(LOADING_TITLE.toString())) {
                     setPlayerTitle(view, text, titleVideoId);
                 }
             });
@@ -2416,17 +2432,17 @@ public final class RestoreOriginalTitlesPatch {
     }
 
     /**
-     * Fetches again the other titles of a text that failed to fetch, after the requests to the server
-     * are no longer paused and only if the text is shown, so the elements scrolled off-screen do not
-     * fetch at the same time. The text is shown as loading until the title is verified.
-     * After the maximum number of retries, the text shows the title of the app, and the titles are
-     * fetched again only when the element is loaded again.
+     * Fetches again the other titles of a text that failed to fetch, only if the text is shown,
+     * so the elements scrolled off-screen do not fetch at the same time. The text is shown as loading
+     * until the title is verified. After the maximum number of retries, or while the requests to the server
+     * are paused for longer than a retry, such as after too many requests, the text shows the title of the app,
+     * and the titles are fetched again only when the element is loaded again after the pause.
      */
     private static void retryCandidateTitle(String videoId, Set<String> texts, String candidate, int retries,
                                             Map<String, CompletableFuture<String>> requests,
                                             CompletableFuture<String> failedRequest) {
         final long delay = Math.max(CANDIDATE_RETRY_MILLISECONDS, RequestBackoff.pauseRemainingMilliseconds());
-        if (retries >= MAX_CANDIDATE_RETRIES) {
+        if (retries >= MAX_CANDIDATE_RETRIES || delay > CANDIDATE_RETRY_MILLISECONDS) {
             Utils.runOnMainThreadDelayed(() -> requests.remove(candidate, failedRequest), delay);
             return;
         }
@@ -2458,7 +2474,6 @@ public final class RestoreOriginalTitlesPatch {
         if (checkTime == Long.MAX_VALUE) {
             return;
         }
-        checkTime = Math.max(checkTime, System.currentTimeMillis() + RequestBackoff.pauseRemainingMilliseconds());
         if (retryCheckTime != 0 && retryCheckTime <= checkTime) {
             return;
         }
@@ -2469,13 +2484,19 @@ public final class RestoreOriginalTitlesPatch {
 
     /**
      * Fetches again the other titles of the texts that can be fetched again and are shown,
-     * and keeps the others until they are shown again.
+     * and keeps the others until they are shown again. While the requests to the server are paused,
+     * which is longer than a retry, the texts are no longer shown as loading and show the title of the app.
      * Must be called on the main thread.
      */
     private static void checkPendingRetries() {
         retryCheckTime = 0;
         try {
             if (RequestBackoff.isPaused()) {
+                List<CandidateRetry> cancelledRetries = new ArrayList<>(pendingRetries);
+                pendingRetries.clear();
+                for (CandidateRetry retry : cancelledRetries) {
+                    cancelRetry(retry);
+                }
                 return;
             }
             final long now = System.currentTimeMillis();
@@ -2581,7 +2602,7 @@ public final class RestoreOriginalTitlesPatch {
 
     /**
      * Fetches again the other titles of the hidden texts that are shown again.
-     * While the requests are paused, they are fetched again when no longer paused.
+     * While the requests are paused, the texts shown again show the title of the app.
      * Must be called on the main thread.
      */
     private static void checkHiddenRetries() {
@@ -2608,12 +2629,9 @@ public final class RestoreOriginalTitlesPatch {
                 return;
             }
             if (RequestBackoff.isPaused()) {
-                final long retryTime = System.currentTimeMillis() + RequestBackoff.pauseRemainingMilliseconds();
                 for (CandidateRetry retry : shownRetries) {
-                    retry.retryTime = retryTime;
-                    pendingRetries.add(retry);
+                    cancelRetry(retry);
                 }
-                scheduleRetryCheck();
             } else {
                 for (CandidateRetry retry : shownRetries) {
                     Logger.printDebug(() -> "Title of: " + retry.videoId + " is shown again, fetching again");

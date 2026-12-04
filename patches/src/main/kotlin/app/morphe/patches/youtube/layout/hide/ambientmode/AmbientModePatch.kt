@@ -13,16 +13,15 @@ package app.morphe.patches.youtube.layout.hide.ambientmode
 import app.morphe.patcher.Fingerprint
 import app.morphe.patcher.extensions.InstructionExtensions.addInstruction
 import app.morphe.patcher.extensions.InstructionExtensions.addInstructions
-import app.morphe.patcher.extensions.InstructionExtensions.addInstructionsWithLabels
 import app.morphe.patcher.extensions.InstructionExtensions.getInstruction
 import app.morphe.patcher.extensions.InstructionExtensions.replaceInstruction
 import app.morphe.patcher.methodCall
 import app.morphe.patcher.patch.mutableClassDefBy
 import app.morphe.patcher.patch.patch
+import app.morphe.patcher.util.addMethod
 import app.morphe.patcher.util.matchAllMethodIndicesForEach
 import app.morphe.patcher.util.matchSingle
 import app.morphe.patcher.util.proxy.mutableTypes.MutableMethod
-import app.morphe.patcher.util.proxy.mutableTypes.MutableMethod.Companion.toMutable
 import app.morphe.patches.shared.layout.theme.lithoColorHookPatch
 import app.morphe.patches.shared.layout.theme.lithoDrawableColorHook
 import app.morphe.patches.shared.misc.fix.proto.fixProtoLibraryPatch
@@ -50,14 +49,11 @@ import app.morphe.util.indexOfFirstInstructionOrThrow
 import app.morphe.util.insertLiteralOverride
 import com.android.tools.smali.dexlib2.AccessFlags
 import com.android.tools.smali.dexlib2.Opcode
-import com.android.tools.smali.dexlib2.builder.MutableMethodImplementation
 import com.android.tools.smali.dexlib2.iface.instruction.FiveRegisterInstruction
 import com.android.tools.smali.dexlib2.iface.instruction.NarrowLiteralInstruction
 import com.android.tools.smali.dexlib2.iface.instruction.OneRegisterInstruction
 import com.android.tools.smali.dexlib2.iface.instruction.ReferenceInstruction
 import com.android.tools.smali.dexlib2.iface.reference.MethodReference
-import com.android.tools.smali.dexlib2.immutable.ImmutableMethod
-import com.android.tools.smali.dexlib2.immutable.ImmutableMethodParameter
 import com.android.tools.smali.dexlib2.util.MethodUtil
 
 private const val EXTENSION_CLASS =
@@ -276,7 +272,7 @@ val ambientModePatch = patch(
         val rendererClass = CinematicContainerRendererFingerprint.classDef
         val rendererType = rendererClass.type
 
-        val styleMatches = cinematicContainerPresentationStyleFingerprint(rendererType).instructionMatches
+        val styleMatches = CinematicContainerPresentationStyleFingerprint.instructionMatches
         val hasBitsField = styleMatches[0].fieldReference
         val styleHasBitMask = styleMatches[1].getInstruction<NarrowLiteralInstruction>().narrowLiteral
         val styleField = styleMatches[3].fieldReference
@@ -302,106 +298,84 @@ val ambientModePatch = patch(
                         method.parameterTypes.first().toString() == stateType
             }
             val optionalType = constructor.parameterTypes[1].toString()
-            val parameters = listOf(
-                ImmutableMethodParameter(stateType, null, null),
-                ImmutableMethodParameter(optionalType, null, null),
+            val parameters = listOf(stateType, optionalType)
+
+            val forceRendererMethod = addMethod(
+                name = "patch_forceAmbientModeRenderer",
+                accessFlags = listOf(AccessFlags.PUBLIC, AccessFlags.STATIC),
+                returnType = optionalType,
+                parameters = parameters,
+                smali = """
+                    const/4 v0, 0x1
+                    invoke-static { v0 }, $EXTENSION_IS_AMBIENT_MODE_ENABLED
+                    move-result v0
+                    if-nez v0, :enabled
+
+                    # Ambient mode is disabled, so the renderer of the server is not used either.
+                    # 21.43+ has no feature flags that turn ambient mode off.
+                    invoke-static { }, $optionalType->empty()$optionalType
+                    move-result-object p1
+                    return-object p1
+
+                    :enabled
+                    # No /next response yet.
+                    sget-object v0, $waitingStateField
+                    if-eq p0, v0, :keep
+
+                    invoke-virtual { p1 }, $optionalType->isPresent()Z
+                    move-result v0
+                    if-eqz v0, :create
+                    invoke-virtual { p1 }, $optionalType->get()Ljava/lang/Object;
+                    move-result-object v0
+                    check-cast v0, $rendererType
+                    goto :force
+
+                    :create
+                    sget-object v0, $defaultRendererField
+                    const-string v1, "$DEFAULT_CINEMATIC_CONTAINER_RENDERER"
+                    const/4 v2, 0x0
+                    invoke-static { v1, v2 }, Landroid/util/Base64;->decode(Ljava/lang/String;I)[B
+                    move-result-object v1
+                    invoke-static { v0, v1 }, ${parseByteArrayMethodRef.get()!!}
+                    move-result-object v0
+                    check-cast v0, $rendererType
+
+                    :force
+                    iget v1, v0, $hasBitsField
+                    or-int/lit8 v1, v1, $styleHasBitMask
+                    iput v1, v0, $hasBitsField
+                    const/4 v1, $PRESENTATION_STYLE_DYNAMIC_BLURRED
+                    iput v1, v0, $styleField
+
+                    # Only the default: the flyout menu toggle is saved separately and still applies.
+                    iget-object v1, v0, $configField
+                    if-eqz v1, :wrap
+                    const/4 v2, 0x1
+                    iput-boolean v2, v1, $enabledByDefaultField
+
+                    :wrap
+                    invoke-static { v0 }, $optionalType->of(Ljava/lang/Object;)$optionalType
+                    move-result-object p1
+
+                    :keep
+                    return-object p1
+                """
             )
 
-            val forceRendererMethod = ImmutableMethod(
-                type,
-                "patch_forceAmbientModeRenderer",
-                parameters,
-                optionalType,
-                AccessFlags.PUBLIC.value or AccessFlags.STATIC.value,
-                null,
-                null,
-                MutableMethodImplementation(5),
-            ).toMutable().apply {
-                addInstructionsWithLabels(
-                    0,
-                    """
-                        const/4 v0, 0x1
-                        invoke-static { v0 }, $EXTENSION_IS_AMBIENT_MODE_ENABLED
-                        move-result v0
-                        if-nez v0, :enabled
-
-                        # Ambient mode is disabled, so the renderer of the server is not used either.
-                        # 21.43+ has no feature flags that turn ambient mode off.
-                        invoke-static { }, $optionalType->empty()$optionalType
-                        move-result-object p1
-                        return-object p1
-
-                        :enabled
-                        # No /next response yet.
-                        sget-object v0, $waitingStateField
-                        if-eq p0, v0, :keep
-
-                        invoke-virtual { p1 }, $optionalType->isPresent()Z
-                        move-result v0
-                        if-eqz v0, :create
-                        invoke-virtual { p1 }, $optionalType->get()Ljava/lang/Object;
-                        move-result-object v0
-                        check-cast v0, $rendererType
-                        goto :force
-
-                        :create
-                        sget-object v0, $defaultRendererField
-                        const-string v1, "$DEFAULT_CINEMATIC_CONTAINER_RENDERER"
-                        const/4 v2, 0x0
-                        invoke-static { v1, v2 }, Landroid/util/Base64;->decode(Ljava/lang/String;I)[B
-                        move-result-object v1
-                        invoke-static { v0, v1 }, ${parseByteArrayMethodRef.get()!!}
-                        move-result-object v0
-                        check-cast v0, $rendererType
-
-                        :force
-                        iget v1, v0, $hasBitsField
-                        or-int/lit8 v1, v1, $styleHasBitMask
-                        iput v1, v0, $hasBitsField
-                        const/4 v1, $PRESENTATION_STYLE_DYNAMIC_BLURRED
-                        iput v1, v0, $styleField
-
-                        # Only the default: the flyout menu toggle is saved separately and still applies.
-                        iget-object v1, v0, $configField
-                        if-eqz v1, :wrap
-                        const/4 v2, 0x1
-                        iput-boolean v2, v1, $enabledByDefaultField
-
-                        :wrap
-                        invoke-static { v0 }, $optionalType->of(Ljava/lang/Object;)$optionalType
-                        move-result-object p1
-
-                        :keep
-                        return-object p1
-                    """
-                )
-            }
-
-            val rendererStateMethod = ImmutableMethod(
-                type,
-                "patch_getAmbientModeRendererState",
-                parameters,
-                stateType,
-                AccessFlags.PUBLIC.value or AccessFlags.STATIC.value,
-                null,
-                null,
-                MutableMethodImplementation(3),
-            ).toMutable().apply {
-                addInstructionsWithLabels(
-                    0,
-                    """
-                        invoke-virtual { p1 }, $optionalType->isPresent()Z
-                        move-result v0
-                        if-eqz v0, :keep
-                        sget-object p0, $loadedStateField
-                        :keep
-                        return-object p0
-                    """
-                )
-            }
-
-            methods.add(forceRendererMethod)
-            methods.add(rendererStateMethod)
+            val rendererStateMethod = addMethod(
+                name = "patch_getAmbientModeRendererState",
+                accessFlags = listOf(AccessFlags.PUBLIC, AccessFlags.STATIC),
+                returnType = stateType,
+                parameters = parameters,
+                smali = """
+                    invoke-virtual { p1 }, $optionalType->isPresent()Z
+                    move-result v0
+                    if-eqz v0, :keep
+                    sget-object p0, $loadedStateField
+                    :keep
+                    return-object p0
+                """
+            )
 
             // Index 0: p1 and p2 are not written yet, so no free register is needed.
             constructor.addInstructions(

@@ -8,29 +8,24 @@
 package app.morphe.patches.youtube.misc.contexthook
 
 import app.morphe.patcher.Fingerprint
-import app.morphe.patcher.extensions.InstructionExtensions.addInstructionsWithLabels
 import app.morphe.patcher.extensions.InstructionExtensions.getInstruction
-import app.morphe.patcher.fieldAccess
 import app.morphe.patcher.methodCall
 import app.morphe.patcher.patch.patch
+import app.morphe.patcher.util.addInstructionsAtControlFlowLabel
+import app.morphe.patcher.util.addMethod
 import app.morphe.patcher.util.cloneParameters
-import app.morphe.patcher.util.proxy.mutableTypes.MutableMethod.Companion.toMutable
 import app.morphe.patches.youtube.misc.extension.sharedExtensionPatch
 import app.morphe.patches.youtube.misc.playservice.is_20_51_or_greater
 import app.morphe.patches.youtube.misc.playservice.is_21_20_or_greater
 import app.morphe.patches.youtube.misc.playservice.is_21_21_or_greater
 import app.morphe.patches.youtube.misc.playservice.versionCheckPatch
-import app.morphe.patches.youtube.shared.CLIENT_INFO_CLASS
-import app.morphe.util.addInstructionsAtControlFlowLabel
 import app.morphe.util.findInstructionIndicesReversedOrThrow
 import app.morphe.util.indexOfFirstInstructionOrThrow
 import com.android.tools.smali.dexlib2.AccessFlags
 import com.android.tools.smali.dexlib2.Opcode
-import com.android.tools.smali.dexlib2.builder.MutableMethodImplementation
 import com.android.tools.smali.dexlib2.iface.instruction.ReferenceInstruction
 import com.android.tools.smali.dexlib2.iface.reference.FieldReference
 import com.android.tools.smali.dexlib2.iface.reference.MethodReference
-import com.android.tools.smali.dexlib2.immutable.ImmutableMethod
 import java.lang.ref.WeakReference
 
 private lateinit var clientFormFactorFieldRef : WeakReference<FieldReference>
@@ -96,22 +91,22 @@ val clientContextHookPatch = patch(
             }
         }
 
-        val messageLiteBuilderMethod : MethodReference
-        (if (is_21_20_or_greater) AuthenticationChangeListenerFingerprint
-        else AuthenticationChangeListenerLegacyFingerprint).method.apply {
-            val messageLiteBuilderIndex = indexOfFirstInstructionOrThrow(
-                filter = methodCall(
-                    opcode = Opcode.INVOKE_VIRTUAL,
-                    parameters = emptyList(),
-                    returnType = messageLiteBuilderField.definingClass
+        // 20.51 has the listener in both of its request classes, which use the same builder method.
+        val authenticationChangeListeners =
+            if (is_21_20_or_greater) listOf(AuthenticationChangeListenerFingerprint.method)
+            else AuthenticationChangeListenerLegacyFingerprint.matchAll().map { it.method }
+        val messageLiteBuilderMethod = authenticationChangeListeners.map { listener ->
+            listener.getInstruction<ReferenceInstruction>(
+                listener.indexOfFirstInstructionOrThrow(
+                    filter = methodCall(
+                        opcode = Opcode.INVOKE_VIRTUAL,
+                        parameters = emptyList(),
+                        returnType = messageLiteBuilderField.definingClass
+                    )
                 )
-            )
-
-            messageLiteBuilderMethod = getInstruction<ReferenceInstruction>(
-                messageLiteBuilderIndex
             ).reference as MethodReference
-            messageLiteBuilderMethodRef = WeakReference(messageLiteBuilderMethod)
-        }
+        }.distinct().single()
+        messageLiteBuilderMethodRef = WeakReference(messageLiteBuilderMethod)
 
         osNameFieldRef = WeakReference(
             BuildClientContextBodyFingerprint.method.getInstruction<ReferenceInstruction>(
@@ -119,25 +114,9 @@ val clientContextHookPatch = patch(
             ).reference as FieldReference
         )
 
-        val setClientFormFactorFingerprint = Fingerprint(
-            accessFlags = listOf(AccessFlags.PUBLIC, AccessFlags.FINAL),
-            returnType = "V",
-            parameters = listOf("L"),
-            filters = listOf(
-                fieldAccess(
-                    opcode = Opcode.IGET,
-                    definingClass = CLIENT_INFO_CLASS,
-                    type = "I"
-                ),
-                methodCall(
-                    reference = ClientFormFactorEnumOrdinalFingerprint.method
-                )
-            )
-        )
-
         clientFormFactorFieldRef = WeakReference(
-            setClientFormFactorFingerprint.method.getInstruction<ReferenceInstruction>(
-                setClientFormFactorFingerprint.instructionMatches.first().index
+            SetClientFormFactorFingerprint.method.getInstruction<ReferenceInstruction>(
+                SetClientFormFactorFingerprint.instructionMatches.first().index
             ).reference as FieldReference
         )
     }
@@ -164,32 +143,20 @@ val clientContextHookPatch = patch(
                 endpointRequestBodyFingerprint.let {
                     // 21.05+ clobbers p0 register.
                     it.method.cloneParameters().apply {
-                        it.classDef.methods.add(
-                            ImmutableMethod(
-                                definingClass,
-                                helperMethodName,
-                                emptyList(),
-                                "V",
-                                AccessFlags.PRIVATE.value or AccessFlags.FINAL.value,
-                                annotations,
-                                null,
-                                MutableMethodImplementation(5),
-                            ).toMutable().apply {
-                                addInstructionsWithLabels(
-                                    0,
-                                    """
-                                        invoke-virtual { p0 }, $messageLiteBuilderMethod
-                                        move-result-object v0
-                                        iget-object v0, v0, $messageLiteBuilderField
-                                        check-cast v0, ${clientInfoField.definingClass}
-                                        iget-object v1, v0, $clientInfoField
-                                        if-eqz v1, :ignore
-                                        ${endpoint.smaliInstructions}
-                                        :ignore
-                                        return-void
-                                    """
-                                )
-                            }
+                        it.classDef.addMethod(
+                            name = helperMethodName,
+                            accessFlags = listOf(AccessFlags.PRIVATE, AccessFlags.FINAL),
+                            smali = """
+                                invoke-virtual { p0 }, $messageLiteBuilderMethod
+                                move-result-object v0
+                                iget-object v0, v0, $messageLiteBuilderField
+                                check-cast v0, ${clientInfoField.definingClass}
+                                iget-object v1, v0, $clientInfoField
+                                if-eqz v1, :ignore
+                                ${endpoint.smaliInstructions}
+                                :ignore
+                                return-void
+                            """
                         )
 
                         findInstructionIndicesReversedOrThrow(Opcode.RETURN_VOID).forEach { index ->
@@ -239,6 +206,44 @@ fun addBrowseClientFormFactorHook(descriptor: String) {
         """
 
     Endpoint.BROWSE.smaliInstructions += smaliInstructions
+}
+
+/**
+ * Overrides the incognito flag of the user info of the context.
+ * The user info is copied before it is changed, because the app reuses it for other requests.
+ *
+ * @param descriptor Method that takes the incognito flag and returns the flag to use.
+ */
+fun addUserIncognitoHook(endPoint: Endpoint, descriptor: String) {
+    val messageLiteBuilderField = messageLiteBuilderFieldRef.get()!!
+    val messageLiteBuilderClass = messageLiteBuilderField.definingClass
+    val messageLiteClass = messageLiteBuilderField.type
+    val userInfoFingerprint = BuildIncognitoUserInfoFingerprint(clientInfoFieldRef.get()!!.definingClass)
+    val incognitoField = userInfoFingerprint.instructionMatches[1].fieldReference
+    val userInfoField = userInfoFingerprint.instructionMatches.last().fieldReference
+    val userInfoClass = userInfoField.type
+
+    val smaliInstructions = """
+        iget-object v2, v0, $userInfoField
+        if-eqz v2, :skip_user_incognito
+        iget-boolean v3, v2, $incognitoField
+        invoke-static { v3 }, $descriptor
+        move-result v4
+        if-eq v3, v4, :skip_user_incognito
+        invoke-virtual { v2 }, $messageLiteClass->toBuilder()$messageLiteBuilderClass
+        move-result-object v2
+        invoke-virtual { v2 }, $messageLiteBuilderClass->copyOnWrite()V
+        iget-object v3, v2, $messageLiteBuilderField
+        check-cast v3, $userInfoClass
+        iput-boolean v4, v3, $incognitoField
+        invoke-virtual { v2 }, $messageLiteBuilderClass->build()$messageLiteClass
+        move-result-object v2
+        check-cast v2, $userInfoClass
+        iput-object v2, v0, $userInfoField
+        :skip_user_incognito
+        """
+
+    endPoint.smaliInstructions += smaliInstructions
 }
 
 fun addClientVersionHook(endPoint: Endpoint, descriptor: String) {

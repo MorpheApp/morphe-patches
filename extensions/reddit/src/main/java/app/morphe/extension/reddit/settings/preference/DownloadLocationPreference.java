@@ -22,7 +22,6 @@ import android.provider.DocumentsContract;
 import android.text.Editable;
 import android.text.InputType;
 import android.text.TextWatcher;
-import android.util.Pair;
 import android.view.Gravity;
 import android.view.View;
 import android.view.ViewGroup;
@@ -183,6 +182,17 @@ public final class DownloadLocationPreference extends Preference {
             }
         };
 
+        ListView listView = createLocationList(context, locations, adapter);
+
+        new CustomDialog.Builder(context)
+                .setTitle(str("morphe_download_location_title"))
+                .addContent(listView,
+                        new LinearLayout.LayoutParams(LinearLayout.LayoutParams.MATCH_PARENT, 0, 1.0f))
+                .setOkButton()
+                .show();
+    }
+
+    private ListView createLocationList(Context context, List<Location> locations, BaseAdapter adapter) {
         ListView listView = new ListView(context);
         listView.setAdapter(adapter);
         listView.setDivider(null);
@@ -194,23 +204,7 @@ public final class DownloadLocationPreference extends Preference {
                     adapter.notifyDataSetChanged();
                     refreshSummary();
                 }));
-
-        Pair<Dialog, LinearLayout> dialogPair = CustomDialog.create(
-                context,
-                str("morphe_download_location_title"),
-                null,
-                null,
-                null,
-                () -> {},
-                null,
-                null,
-                null,
-                false
-        );
-        LinearLayout mainLayout = dialogPair.second;
-        mainLayout.addView(listView, mainLayout.getChildCount() - 1,
-                new LinearLayout.LayoutParams(LinearLayout.LayoutParams.MATCH_PARENT, 0, 1.0f));
-        dialogPair.first.show();
+        return listView;
     }
 
     private static void showLocationDialog(Context context, Location location, Runnable onSaved) {
@@ -405,57 +399,46 @@ public final class DownloadLocationPreference extends Preference {
                 onFolderPicked));
 
         final Dialog[] locationDialog = {null};
-        Pair<Dialog, LinearLayout> dialogPair = CustomDialog.create(
-                context,
-                location.label,
-                null,
-                null,
-                str("morphe_download_location_save"),
-                () -> {
+        CustomDialog customDialog = new CustomDialog.Builder(context)
+                .setTitle(location.label)
+                .setOkButton(str("morphe_settings_save"), () -> {
                     save(account, tree[0] != null ? tree[0]
                                     : getFolder(rootFolder[0], subfolderInput.getText().toString()),
                             patternInput.getText().toString().trim(), ownLocation.isChecked(), hasOwnOptions);
                     releaseUnusedFolderPermissions();
                     onSaved.run();
-                },
-                () -> {},
-                str(account == null ? "morphe_download_location_reset" : "morphe_download_location_delete"),
-                () -> CustomDialog.create(
-                        context,
-                        str(account == null ? "morphe_download_location_reset" : "morphe_download_location_delete"),
-                        str(account == null
-                                ? "morphe_download_location_reset_confirm"
-                                : "morphe_download_location_delete_confirm", location.label),
-                        null,
-                        null,
-                        () -> {
-                            resetOrDelete(account);
-                            releaseUnusedFolderPermissions();
-                            onSaved.run();
-                            locationDialog[0].dismiss();
-                        },
-                        () -> {},
-                        null,
-                        null,
-                        false
-                ).first.show(),
-                false
-        );
-        locationDialog[0] = dialogPair.first;
+                })
+                .setCancelButton()
+                .setNeutralButton(str(account == null ? "morphe_settings_reset" : "morphe_settings_delete"),
+                        () -> new CustomDialog.Builder(context)
+                                .setTitle(str(account == null ? "morphe_settings_reset" : "morphe_settings_delete"))
+                                .setMessage(str(account == null
+                                        ? "morphe_download_location_reset_confirm"
+                                        : "morphe_download_location_delete_confirm", location.label))
+                                .setOkButton(() -> {
+                                    resetOrDelete(account);
+                                    releaseUnusedFolderPermissions();
+                                    onSaved.run();
+                                    locationDialog[0].dismiss();
+                                })
+                                .setCancelButton()
+                                .show())
+                .keepOpenOnNeutralClick()
+                .build();
+        locationDialog[0] = customDialog.getDialog();
 
         ScrollView scrollView = new ScrollView(context);
         scrollView.addView(content);
-        LinearLayout mainLayout = dialogPair.second;
-        mainLayout.addView(scrollView, mainLayout.getChildCount() - 1,
+        customDialog.addContent(scrollView,
                 new LinearLayout.LayoutParams(LinearLayout.LayoutParams.MATCH_PARENT, 0, 1.0f));
 
-        dialogPair.first.setOnDismissListener(dialog -> {
+        customDialog.getDialog().setOnDismissListener(dialog -> {
             if (pendingFolderPick.get() == onFolderPicked) {
                 pendingFolderPick = new WeakReference<>(null);
             }
             releaseUnusedFolderPermissions();
         });
-        dialogPair.first.show();
+        customDialog.show();
     }
 
     private static void releaseUnusedFolderPermissions() {
@@ -515,7 +498,7 @@ public final class DownloadLocationPreference extends Preference {
     }
 
     private static TextView createChip(Context context, String text) {
-        Button chip = CustomDialog.createButton(context, null, text, null, false, false);
+        Button chip = CustomDialog.createButton(context, text, null);
         LinearLayout.LayoutParams params = new LinearLayout.LayoutParams(
                 LinearLayout.LayoutParams.WRAP_CONTENT, Dim.dp36);
         params.setMarginEnd(Dim.dp8);

@@ -20,6 +20,7 @@ message MenuItem {
 // Also the items that the app adds to the player menu, such as Quality.
 message MenuServiceItemRenderer {
     optional MenuIcon icon = 2;
+    optional MenuCommand serviceEndpoint = 3;
 }
 
 message MenuNavigationItemRenderer {
@@ -36,6 +37,8 @@ message MenuNavigationItemRenderer {
     optional string morpheExportPlaylistId = 536870909;
     // Not a field of the app. Marks the video effect item of the player menu added by Morphe.
     optional bool morpheVideoEffect = 536870908;
+    // Not a field of the app. Marks the Smart loudness item of the player menu added by Morphe.
+    optional bool morpheSmartLoudness = 536870907;
 }
 
 message MenuText {

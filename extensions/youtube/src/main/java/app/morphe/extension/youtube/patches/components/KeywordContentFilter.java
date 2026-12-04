@@ -104,6 +104,8 @@ import app.morphe.extension.youtube.shared.PlayerType;
  * a channel that is live have no handle, so the name and the handle of the channel are found
  * with the channel card that is above the shelf.
  *
+ * The replies of a comment that is hidden are hidden too.
+ *
  * Limitations:
  * - Shorts in the Home and Subscriptions feeds do not show the channel name,
  *   so they are not filtered by channel name.
@@ -143,6 +145,13 @@ public final class KeywordContentFilter extends BufferPhraseFilter {
 
     private static final int MAX_CHANNELS = 100;
 
+    private static final int MAX_HIDDEN_COMMENTS = 200;
+
+    /**
+     * The id of a reply is the id of the comment, followed by this separator and by the id of the reply.
+     */
+    private static final char REPLY_ID_SEPARATOR = '.';
+
     private record Channel(String name, String handle) {
     }
 
@@ -154,9 +163,22 @@ public final class KeywordContentFilter extends BufferPhraseFilter {
     private static final Map<String, Channel> channels = Collections.synchronizedMap(
             Utils.createSizeRestrictedMap(MAX_CHANNELS));
 
+    /** Shared static reference so the UI can query without holding a filter instance. */
+    private static final BufferHideStatsTracker sharedTracker =
+            new BufferHideStatsTracker(Settings.KEYWORD_HIDES_24H);
+
+    /**
+     * Keywords that matched the comments that are hidden, by comment id. The replies of a comment
+     * and the button that shows them are not inside the comment, and are hidden with it.
+     */
+    private static final Map<String, String> hiddenComments = Collections.synchronizedMap(
+            Utils.createSizeRestrictedMap(MAX_HIDDEN_COMMENTS));
+
     private final StringFilterGroup commentsFilter = new StringFilterGroup(
             Settings.HIDE_KEYWORD_CONTENT_COMMENTS,
-            "comment_thread.eml"
+            "comment_thread.e",
+            // Button that shows the replies of a comment, which is not inside the comment.
+            "view_replies_button"
     );
 
     /**
@@ -315,6 +337,7 @@ public final class KeywordContentFilter extends BufferPhraseFilter {
 
         Logger.printDebug(() -> "Search using: (" + search.getEstimatedMemorySize() + " KB) keywords: " + keywords.keySet());
 
+        hiddenComments.clear();
         keywordSearch = search;
         lastKeywordPhrasesParsed = rawKeywords; // Must set last.
     }
@@ -419,8 +442,27 @@ public final class KeywordContentFilter extends BufferPhraseFilter {
                 }
             } else {
                 ElementModel model = findModel(element);
-                if (model == null || !matchesShownTexts(search, model, match)) {
+                if (model == null) {
                     return null;
+                }
+
+                String repliedCommentId = getRepliedCommentId(model);
+                if (repliedCommentId != null) {
+                    String keyword = hiddenComments.get(repliedCommentId);
+                    if (keyword != null) {
+                        return keyword;
+                    }
+                }
+
+                if (!matchesShownTexts(search, model, match)) {
+                    return null;
+                }
+
+                if (model.hasCommentModel()) {
+                    String commentId = model.getCommentModel().getData().getProperties().getCommentId();
+                    if (!commentId.isEmpty()) {
+                        hiddenComments.put(commentId, match.keyword);
+                    }
                 }
             }
 
@@ -448,6 +490,7 @@ public final class KeywordContentFilter extends BufferPhraseFilter {
         if (model.hasVideoWithContextModel()
                 || viewModel.hasLockupViewModel()
                 || viewModel.hasShortsLockupViewModel()
+                || viewModel.hasViewRepliesButtonViewModel()
                 || model.hasCommentModel()
                 || model.hasCompactVideoMetadataModel()
                 || getPost(model) != null
@@ -468,6 +511,22 @@ public final class KeywordContentFilter extends BufferPhraseFilter {
         }
 
         return null;
+    }
+
+    /**
+     * @return The id of the comment whose replies include the reply, or are shown by the button.
+     *         Null if the model is of something else.
+     */
+    @Nullable
+    private static String getRepliedCommentId(ElementModel model) {
+        ViewModelHolder viewModel = model.getYoutubeModel().getViewModel();
+        if (viewModel.hasViewRepliesButtonViewModel()) {
+            return viewModel.getViewRepliesButtonViewModel().getCommentId();
+        }
+
+        String commentId = model.getCommentModel().getData().getProperties().getCommentId();
+        final int separator = commentId.indexOf(REPLY_ID_SEPARATOR);
+        return separator < 0 ? null : commentId.substring(0, separator);
     }
 
     /**
@@ -835,8 +894,4 @@ public final class KeywordContentFilter extends BufferPhraseFilter {
     public static void resetHidesTracker() {
         sharedTracker.reset();
     }
-
-    /** Shared static reference so the UI can query without holding a filter instance. */
-    private static final BufferHideStatsTracker sharedTracker =
-            new BufferHideStatsTracker(Settings.KEYWORD_HIDES_24H);
 }

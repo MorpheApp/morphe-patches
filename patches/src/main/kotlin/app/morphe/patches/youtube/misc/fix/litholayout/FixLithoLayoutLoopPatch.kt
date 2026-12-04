@@ -8,7 +8,7 @@
 package app.morphe.patches.youtube.misc.fix.litholayout
 
 import app.morphe.patcher.extensions.InstructionExtensions.addInstruction
-import app.morphe.patcher.extensions.InstructionExtensions.addInstructionsWithLabels
+import app.morphe.patcher.extensions.InstructionExtensions.addInstructions
 import app.morphe.patcher.extensions.InstructionExtensions.getInstruction
 import app.morphe.patcher.extensions.InstructionExtensions.replaceInstruction
 import app.morphe.patcher.patch.patch
@@ -99,7 +99,7 @@ val fixLithoLayoutLoopPatch = patch(
                 val castIndex = it.instructionMatches.last().index
                 val heightRegister = getInstruction<OneRegisterInstruction>(castIndex).registerA
 
-                addInstructionsWithLabels(
+                addInstructions(
                     castIndex + 1,
                     "if-eqz v$heightRegister, :no_height",
                     ExternalLabel("no_height", noHeightTarget)

@@ -1,6 +1,8 @@
 <?xml version="1.0" encoding="utf-8"?>
 <!-- Shared with YouTube and YT Music -->
 <!--
+    Copyright 2026 Morphe.
+    https://github.com/MorpheApp/morphe-patches
 
     Strings with new lines must be raw strings where they're wrapped in quotes and new lines are not encoded.
     Raw strings still require escaping embedded double quotes but escaping embedded single quotes is optional.
@@ -24,14 +26,6 @@ Second \"item\" text"</string>
   <string name="morphe_splash_screen_style_entry_3">Rangi ya Morphe</string>
   <string name="morphe_splash_screen_style_entry_4">Rangi moja</string>
   <string name="morphe_splash_screen_style_entry_5">Morphe Monochrome</string>
-  <!-- misc.settings.settingsPatch -->
-  <string name="morphe_settings_new_indicator_days_title">Angazia mipangilio mipya</string>
-  <string name="morphe_settings_new_indicator_days_summary">Idadi ya siku ambazo nukta inaonekana kando ya mipangilio na chaguo zilizoongezwa na sasisho</string>
-  <string name="morphe_settings_new_indicator_days_off">Zima</string>
-  <string name="morphe_settings_new_indicator_clear_title">Weka mipangilio yote kama iliyoonekana</string>
-  <string name="morphe_settings_new_indicator_clear_summary">Ondoa nukta kwenye mipangilio na chaguzi zote mpya</string>
-  <string name="morphe_settings_new_indicator_clear_dialog_title">Weka mipangilio yote kama iliyoonekana?</string>
-  <string name="morphe_settings_new_indicator_clear_dialog_message">Nukta imeondolewa kwenye mipangilio na chaguzi zote mpya. Mipangilio iliyoongezwa na sasisho za baadaye bado itaonyeshwa.</string>
   <!-- misc.initialization.initializationPatch -->
   <string name="morphe_restart_first_run">Anzisha upya ili kumalizia usanidi</string>
   <!-- layout.branding.baseCustomBrandingPatch -->
@@ -81,7 +75,6 @@ Hakiki ikiwa jina la kifurushi ni sahihi na programu imesakinishwa"</string>
   <string name="morphe_offline_video_quality_1440p">Quad HD (1440p)</string>
   <!-- Translations of this should be identical to morphe_custom_branding_icon_entry_7 -->
   <string name="morphe_custom_branding_name_entry_5">Maalum</string>
-  <string name="morphe_custom_branding_icon_title">Aikoni ya programu</string>
   <string name="morphe_custom_branding_icon_entry_1">Asilia</string>
   <string name="morphe_custom_branding_icon_entry_2">Morphe nyeusi</string>
   <string name="morphe_custom_branding_icon_entry_3">Morphe nyeusi nzito</string>
@@ -107,7 +100,6 @@ Ili kubadilisha aikoni kila mahali, patch tena na ubadilishe chaguo la patch la 
   <!-- misc.dns.checkWatchHistoryDomainNameResolutionPatch -->
   <string name="morphe_check_watch_history_domain_name_dialog_title">Ilani ya Morphe</string>
   <string name="morphe_check_watch_history_domain_name_dialog_message">Historia yako ya kutazama haihifadhiwi.&lt;br&gt;&lt;br&gt;Hii inasababishwa zaidi na kizuia matangazo cha DNS au proksi ya mtandao.&lt;br&gt;&lt;br&gt;Ili kurekebisha hili, weka &lt;b&gt;s.youtube.com&lt;/b&gt; kwenye orodha nyeupe au zima vizuia DNS na proksi zote</string>
-  <string name="morphe_check_watch_history_domain_name_dialog_ignore">Usionyeshe tena</string>
   <!-- misc.spoof.spoofVideoStreamsPatch -->
   <string name="morphe_spoof_video_streams_screen_title">Ghushi mkondo wa video</string>
   <string name="morphe_spoof_video_streams_screen_summary">Sanidi uigaji wa mteja ili kuzuia matatizo ya uchezaji</string>
@@ -134,7 +126,6 @@ Gusa Sawa ili kufungua Android System WebView."</string>
 Uchezaji wa video unaweza kushindwa hadi Android System WebView itakaposasishwa hadi toleo la hivi karibuni.
 
 Gusa Sawa ili kufungua Android System WebView."</string>
-  <string name="morphe_spoof_video_streams_webview_dialog_ignore">Usionyeshe tena</string>
   <string name="morphe_spoof_video_streams_webview_toast_not_installed">Android System WebView haijasakinishwa. Isakinishe ili kurekebisha uchezaji wa video</string>
   <!-- 'Spoof video streams' must use the same translation as morphe_spoof_video_streams_title.
          "Sign in to Android VR" must use the same translation as morphe_spoof_video_streams_sign_in_android_vr_about_title -->
@@ -142,6 +133,40 @@ Gusa Sawa ili kufungua Android System WebView."</string>
   <string name="morphe_spoof_video_streams_client_type_title">Kliyenti ya kawaida</string>
   <string name="morphe_spoof_video_streams_player_js_quack_title">Tumia QuackJS</string>
   <string name="morphe_spoof_video_streams_player_js_quack_summary">Tumia QuackJS badala ya yt-dlp-ejs (WebView) kwa ajili ya deobfuscation</string>
+  <string name="morphe_spoof_video_streams_player_js_scriptlets_title">Scriptlets za injini ya JavaScript</string>
+  <string name="morphe_spoof_video_streams_player_js_scriptlets_summary">"Kodi ya JavaScript inakimbizwa katika injini ya JavaScript ya WebView (V8), kabla ya JavaScript ya kidirisha cha kuchezea kupakiwa
+
+Injini huondoa uficho wa mitiririko ya video ya wateja wanaohitaji tu"</string>
+  <!-- Translate only the lines that start with //, the other lines are code. -->
+  <string name="morphe_spoof_video_streams_player_js_scriptlets_failed">Scriptlets za injini ya JavaScript zimeshindwa: %s</string>
+  <string name="morphe_spoof_video_streams_website_scriptlets_title">Scriptlet za ukurasa wa tovuti</string>
+  <string name="morphe_spoof_video_streams_website_scriptlets_summary">"Kodi ya JavaScript inayojiendesha kwenye ukurasa wa tovuti ambao wateja wa Web na Mobile Web hufungua ili kupata kikao cha utiririshaji, wakati ukurasa unapoanza kupakia
+
+Kosa linaweza kusimamisha utiririshaji wa video wa wateja hawa"</string>
+  <!-- Translate only the lines that start with //, the other lines are code. -->
+  <string name="morphe_spoof_video_streams_website_scriptlets_hint">"// Inajiendesha mara moja katika kila ukurasa, wakati ukurasa unapoanza kupakia, kabla ya kicheza video cha ukurasa
+// Kosa huonyeshwa kwenye notification. Anzisha upya programu baada ya mabadiliko
+
+// Set a value before the player of the page reads it
+Object.defineProperty(window, 'exampleFlag', { value: false });
+
+// Wrap a function of the page, such as its network requests
+const pageFetch = window.fetch;
+window.fetch = function (input, init) {
+  return pageFetch.apply(this, arguments);
+};
+
+// Change the data the page reads
+const parse = JSON.parse;
+JSON.parse = function (text, reviver) {
+  return parse.apply(this, arguments);
+};
+
+// Run code once the page is loaded. console.error is shown in the debug log
+document.addEventListener('DOMContentLoaded', () =&gt; {
+  console.error(document.title);
+});"</string>
+  <string name="morphe_spoof_video_streams_website_scriptlets_failed">Scriptlets za ukurasa wa tovuti zimeshindwa: %s</string>
   <!-- Ensure this translation matches the translation of morphe_spoof_video_streams_no_clients_suggest_vr_toast -->
   <string name="morphe_spoof_video_streams_sign_in_android_vr_about_title">Kuingia kwa \"Android VR\"</string>
   <string name="morphe_spoof_video_streams_sign_in_android_vr_about_summary">\'Android VR\' inahitaji kuingia kando. Gusa hapa ili kuendelea</string>
@@ -204,7 +229,6 @@ Ili kuingia, bonyeza endelea hapa chini"</string>
   <!-- misc.medianotification.mediaNotificationControlsPatch -->
   <string name="morphe_notification_media_screen_title">Vidhibiti vya vyombo vya habari vya taarifa</string>
   <string name="morphe_notification_media_screen_summary">Badilisha vidhibiti vya uchezaji vinavyoonyeshwa kwenye skrini yako ya kufunga na paneli ya taarifa</string>
-  <string name="morphe_hide_notification_media_prev_next_title">Ficha vitufe vya Nyuma &amp; Inayofuata</string>
   <string name="morphe_hide_notification_media_prev_next_summary">Huficha vitufe vya Nyuma na Inayofuata katika taarifa ya vyombo vya habari, skrini ya kufunga, na vidhibiti vya spika za masikioni</string>
   <string name="morphe_disable_notification_media_seekbar_title">Zima seekbar</string>
   <string name="morphe_disable_notification_media_seekbar_summary">Huzuia kuburuta seekbar kwenye skrini ya kufunga na paneli ya taarifa</string>
@@ -244,10 +268,8 @@ Ili kuingia, bonyeza endelea hapa chini"</string>
   <string name="morphe_video_effects_custom_restore">Rudisha mipangilio ya awali</string>
   <string name="morphe_video_effects_custom_add_title">Efekti mpya</string>
   <string name="morphe_video_effects_custom_edit_title">Hariri efekti</string>
-  <string name="morphe_video_effects_custom_name_hint">Jina</string>
   <string name="morphe_video_effects_custom_name_empty">Ingiza jina la efekti</string>
   <string name="morphe_video_effects_custom_name_exists">Efekti yenye jina hili tayari ipo</string>
-  <string name="morphe_video_effects_custom_copy_code">Nakili msimbo</string>
   <string name="morphe_video_effects_custom_error_title">Efekti ina hitilafu</string>
   <string name="morphe_video_effects_custom_error_message">"Video zinaonyeshwa bila athari hadi kodi itakaporekebishwa. Toa kosa hili kwa AI iliyoandika kodi:
 
@@ -257,7 +279,6 @@ Ili kuingia, bonyeza endelea hapa chini"</string>
 Omba AI kutoa kodi fupi zaidi, au bandika kodi katika sehemu."</string>
   <string name="morphe_video_effects_custom_copy_error">Nakili kosa</string>
   <string name="morphe_video_effects_custom_save_anyway">Hifadhi vyovyote</string>
-  <string name="morphe_video_effects_custom_delete">Futa</string>
   <string name="morphe_video_effects_custom_delete_title">Futa athari?</string>
   <string name="morphe_video_effects_custom_delete_message">%s itafutwa.</string>
   <!-- misc.proxy.networkProxyPatch -->
@@ -285,21 +306,15 @@ Omba AI kutoa kodi fupi zaidi, au bandika kodi katika sehemu."</string>
           'Android Studio' and 'Android VR Downgraded' must be kept untranslated. -->
   <string name="morphe_force_original_audio_not_available">Ili kutumia kipengele hiki, badilisha \'Spoof video streams\' kuwa mteja yeyote isipokuwa \'Android Studio\' na \'Android VR Downgraded\'</string>
   <!-- misc.privacy.sanitizeSharingLinksPatch -->
-  <string name="morphe_sanitize_sharing_links_title">Safisha viungo vya kushiriki</string>
-  <string name="morphe_sanitize_sharing_links_summary">Huondoa vigezo vya ufuatiliaji kutoka kwenye viunganishi vilivyoshirikiwa</string>
   <string name="morphe_replace_music_with_youtube_title">Badilisha viungo vya kushiriki kuwa youtube.com</string>
   <string name="morphe_replace_music_with_youtube_summary">Inabadilisha music.youtube.com kuwa youtube.com katika viungo vilivyoshirikishwa</string>
   <string name="morphe_replace_links_with_shortener_title">Badilisha viunganishi vya kushiriki kuwa youtu.be</string>
   <string name="morphe_replace_links_with_shortener_summary">Inalazimisha video kutumia muundo wa URL mfupi wa \'youtu.be\'</string>
   <!-- video.quality.rememberVideoQualityPatch -->
-  <!-- Translations should match the language used in 'morphe_custom_playback_speeds_auto'. -->
-  <string name="morphe_video_quality_default_entry_1">Kiotomatiki</string>
   <string name="morphe_remember_video_quality_last_selected_title">Kumbuka ubora wa video</string>
   <string name="morphe_remember_video_quality_last_selected_summary">Hutumia uteuzi wako wa ubora wa mwongozo kwa video zote zijazo</string>
   <string name="morphe_remember_video_quality_last_selected_toast_title">Arifa za mabadiliko ya ubora</string>
   <string name="morphe_remember_video_quality_last_selected_toast_summary">Inaonyesha arifa wakati ubora mpya wa chaguo-asili unapohifadhiwa</string>
-  <string name="morphe_video_quality_default_wifi_title">Ubora wa video wa chaguo-asili kwenye mtandao wa Wi-Fi</string>
-  <string name="morphe_video_quality_default_mobile_title">Ubora wa video wa chaguo-asili kwenye mtandao wa simu</string>
   <string name="morphe_remember_video_quality_toast_mobile">Ubora wa chaguo-asili wa simu umebadilishwa kuwa: %s</string>
   <string name="morphe_remember_video_quality_toast_wifi">Ubora wa chaguo-asili wa Wi-Fi umebadilishwa kuwa: %s</string>
   <!-- misc.debugging.enableDebuggingPatch -->
@@ -371,7 +386,6 @@ Ikiwa itazimwa baadaye, inapendekezwa kufuta data ya programu ili kuzuia hitilaf
   <string name="morphe_custom_font_type_title">Fonti</string>
   <string name="morphe_custom_font_type_entry_default">Kawaida</string>
   <string name="morphe_custom_font_type_entry_system">Fonti ya mfumo wa kifaa</string>
-  <string name="morphe_custom_font_type_entry_custom">Faili la fonti maalum</string>
   <string name="morphe_custom_font_file_title">Faili la fonti maalum</string>
   <string name="morphe_custom_font_file_summary">Chagua faili la fonti la TTF au OTF</string>
   <string name="morphe_custom_font_file_invalid">Faili lililochaguliwa si fonti ya TTF au OTF</string>
@@ -381,7 +395,6 @@ Ikiwa itazimwa baadaye, inapendekezwa kufuta data ya programu ili kuzuia hitilaf
   <string name="morphe_glass_menus_screen_summary">Menyu kama kioo cha kigumu juu ya maudhui yaliyofifia nyuma yake</string>
   <string name="morphe_glass_menus_title">Washa menyu ya kioo</string>
   <string name="morphe_glass_menus_summary">Inaonyesha menyu na sehemu za chini kama kioo cha ukungu, huku maudhui yaliyo nyuma yake yakififishwa</string>
-  <string name="morphe_glass_menus_opacity_title">Uwazi wa kioo</string>
   <string name="morphe_glass_menus_opacity_summary">Kiasi ambacho menyu inafunika maudhui yaliyofifishwa (0 ni wazi, 100 ni isiyopitisha mwanga)</string>
   <string name="morphe_glass_menus_blur_title">Fifisha</string>
   <string name="morphe_glass_menus_blur_summary">Kiasi ambacho maudhui yaliyo nyuma ya menyu yamefifishwa</string>
@@ -402,7 +415,6 @@ Ikiwa itazimwa baadaye, inapendekezwa kufuta data ya programu ili kuzuia hitilaf
   <string name="morphe_ryd_dislike_percentage_summary">Inaonyesha kutopenda kama asilimia ya kupenda badala ya namba</string>
   <string name="morphe_ryd_estimated_like_title">Onyesha makadirio ya kupenda</string>
   <string name="morphe_ryd_estimated_like_summary">Inaonyesha makadirio ya idadi ya kupenda kwenye video ambapo muundaji amezima kupenda</string>
-  <string name="morphe_ryd_toast_on_connection_error_title">Onyesha tahadhari za hitilafu ya muunganisho</string>
   <string name="morphe_ryd_toast_on_connection_error_summary">Inaonyesha taarifa wakati seva ya Return YouTube Dislike haipatikani</string>
   <string name="morphe_ryd_attribution_summary">"Return YouTube Dislike hurudisha idadi ya kutopenda ambayo YouTube ilificha mnamo 2021. Idadi hizi zinatokana na data zilizohifadhiwa kabla ya kuondolewa na zinakadiriwa kwa video mpya kutokana na kura za watumiaji wake, hivyo ni za takriban na husasishwa kila baada ya siku chache
 
@@ -424,8 +436,102 @@ ID ya video unayotazama hutumwa kwenye Return YouTube Dislike API, na likes na d
   <string name="morphe_ryd_statistics_getNumberOfRateLimitRequestsEncountered_zero_summary">Hakuna vikomo vya kiwango cha mteja vilivyopatikana</string>
   <string name="morphe_ryd_statistics_getNumberOfRateLimitRequestsEncountered_non_zero_summary">Kikomo cha kiwango cha mteja kimefikiwa mara %s</string>
   <string name="morphe_ryd_statistics_millisecond_text">milisekunde %s</string>
-  <string name="morphe_navigation_bar_screen_title">Upau wa ugesha</string>
   <string name="morphe_navigation_bar_screen_summary">Chagua ni vitufe gani vionekane kwenye upau wa urambazaji wa chini</string>
   <string name="morphe_toolbar_screen_title">Zana za Juu</string>
   <string name="morphe_toolbar_screen_summary">Chagua vipengele gani vionekane kwenye toolbar</string>
+  <!-- misc.settings.settingsPatch -->
+  <string name="morphe_settings_group_content_title">Maudhui</string>
+  <string name="morphe_settings_group_playback_title">Uchezaji</string>
+  <string name="morphe_settings_group_integrations_title">Ujumuishaji</string>
+  <string name="morphe_settings_group_app_title">Programu</string>
+  <string name="morphe_comments_screen_title">Maoni</string>
+  <string name="morphe_feed_screen_title">Feed</string>
+  <string name="morphe_player_screen_title">Kicheza</string>
+  <string name="morphe_video_screen_title">Video</string>
+  <string name="morphe_general_title">Jumla</string>
+  <string name="morphe_navigation_screen_title">Urambazaji</string>
+  <string name="morphe_privacy_screen_title">Faragha &amp; viunganishi</string>
+  <string name="morphe_morphe_settings_screen_title">Mipangilio &amp; nakala</string>
+  <string name="morphe_settings_search_bar_title">Onyesha baa ya utafutaji kwenye mipangilio</string>
+  <string name="morphe_settings_search_bar_summary">Skrini ya mipangilio inaonyesha baa ya utafutaji ikiwa na vitufe vya Lugha na Kuhusu, badala ya jina la mipangilio na kitufe cha utafutaji</string>
+  <string name="morphe_video_quality_category_title">Ubora</string>
+  <string name="morphe_video_audio_category_title">Sauti</string>
+  <string name="morphe_video_picture_category_title">Picha</string>
+  <!-- Shared strings -->
+  <string name="morphe_duration_1s">sekunde 1</string>
+  <string name="morphe_duration_2s">sekunde 2</string>
+  <string name="morphe_duration_3s">sekunde 3</string>
+  <string name="morphe_duration_4s">sekunde 4</string>
+  <string name="morphe_duration_5s">sekunde 5</string>
+  <string name="morphe_duration_6s">sekunde 6</string>
+  <string name="morphe_duration_7s">sekunde 7</string>
+  <string name="morphe_duration_8s">sekunde 8</string>
+  <string name="morphe_duration_9s">sekunde 9</string>
+  <string name="morphe_duration_10s">sekunde 10</string>
+  <string name="morphe_change_start_page_entry_default">Chaguo-msingi</string>
+  <string name="morphe_change_start_page_entry_explore">Gundua</string>
+  <string name="morphe_change_start_page_entry_history">Historia</string>
+  <string name="morphe_change_start_page_entry_library">Maktaba</string>
+  <string name="morphe_change_start_page_entry_playlists">Orodha za nyimbo</string>
+  <string name="morphe_change_start_page_entry_search">Tafuta</string>
+  <string name="morphe_change_start_page_entry_subscriptions">Usajili</string>
+  <string name="morphe_change_start_page_title">Ukurasa wa kuanzia</string>
+  <string name="morphe_action_buttons_screen_title">Vitufe vya vitendo</string>
+  <string name="morphe_flyout_menu_screen_title">Menyu ya pembeni</string>
+  <string name="morphe_miniplayer_screen_title">Kicheza kidogo</string>
+  <string name="morphe_appearance_title">Mwonekano</string>
+  <string name="morphe_cancel">Ghairi</string>
+  <string name="morphe_comments_screen_summary">Chagua vipengele gani vionekane kwenye sehemu ya maoni</string>
+  <string name="morphe_copy_code">Nakili nambari</string>
+  <string name="morphe_corner_radius_title">Kadi ya pembe</string>
+  <string name="morphe_do_not_show_again">Usionyeshe tena</string>
+  <string name="morphe_download_force_4k_title">Lazimisha upatikanaji wa pakua 4K</string>
+  <string name="morphe_glass_opacity_title">Uwazi wa kioo</string>
+  <string name="morphe_header_logo_title">Nembo ya kichwa</string>
+  <string name="morphe_hide_action_bar_title">Ficha upau wa utendaji</string>
+  <string name="morphe_hide_cast_button_title">Ficha kitufe cha Cast</string>
+  <string name="morphe_hide_comments_button_title">Ficha kitufe cha Maoni</string>
+  <string name="morphe_hide_comments_community_guidelines_title">Ficha Mwongozo wa Jumuiya</string>
+  <string name="morphe_hide_comments_emoji_button_title">Ficha kitufe cha Emoji</string>
+  <string name="morphe_hide_comments_gif_button_title">Ficha kitufe cha GIF</string>
+  <string name="morphe_hide_comments_gifs_and_images_summary">Huficha GIF na picha zilizounganishwa kwenye maoni na majibu</string>
+  <string name="morphe_hide_comments_gifs_and_images_title">Ficha GIF na picha</string>
+  <string name="morphe_hide_comments_info_button_title">Ficha kitufe cha Habari</string>
+  <string name="morphe_hide_comments_timestamp_button_title">Ficha kitufe cha Muda</string>
+  <string name="morphe_hide_horizontal_shelves_title">Ficha rafu za mlalo</string>
+  <string name="morphe_hide_like_dislike_button_title">Ficha kitufe cha Kupenda na Kutopenda</string>
+  <string name="morphe_hide_like_dislike_buttons_title">Ficha vitufe vya Kupenda na Kutopenda</string>
+  <string name="morphe_hide_navigation_bar_title">Ficha baa ya urambazaji</string>
+  <string name="morphe_hide_navigation_button_labels_title">Ficha lebo za vitufe vya urambazaji</string>
+  <string name="morphe_hide_previous_next_buttons_title">Ficha vitufe vya Nyuma &amp; Inayofuata</string>
+  <string name="morphe_hide_search_button_title">Ficha kitufe cha Tafuta</string>
+  <string name="morphe_hide_translate_button_title">Ficha kitufe cha Tafsiri</string>
+  <string name="morphe_hide_video_ads_title">Ficha matangazo ya video</string>
+  <string name="morphe_loading">Inapakia…</string>
+  <string name="morphe_name">Jina</string>
+  <string name="morphe_navigation_bar_glass_size_button_spacing">Nafasi ya vitufe</string>
+  <string name="morphe_navigation_bar_glass_size_buttons_shown">Vitufe vinavyoonekana: %1$s kati ya %2$s</string>
+  <string name="morphe_navigation_bar_glass_size_height">Kimo</string>
+  <string name="morphe_navigation_bar_glass_size_width">Upana wa juu</string>
+  <string name="morphe_navigation_bar_glass_title">Washa upau wa urambazaji wa kioo</string>
+  <string name="morphe_positive_number_invalid">Thamani lazima iwe namba chanya</string>
+  <string name="morphe_private_user_id_invalid">ID ya mtumiaji ya siri lazima iwe na angalau herufi 30</string>
+  <string name="morphe_private_user_id_title">ID yako ya mtumiaji ya siri</string>
+  <string name="morphe_rename">Badili jina</string>
+  <string name="morphe_show_settings_button_title">Onyesha kitufe cha Mipangilio</string>
+  <string name="morphe_show_settings_button_type_title">Kitendo cha kitufe cha Mipangilio</string>
+  <string name="morphe_show_video_effect_menu_title">Onyesha menyu ya athari ya Video</string>
+  <string name="morphe_submit">Tuma</string>
+  <string name="morphe_time_adjustment_step_title">Hatua ya marekebisho ya muda</string>
+  <string name="morphe_toast_on_connection_error_title">Onyesha tahadhari za hitilafu ya muunganisho</string>
+  <string name="morphe_toast_on_skip_title">Onyesha taarifa ya kuruka</string>
+  <string name="morphe_translated_only">Zilizotafsiriwa pekee</string>
+  <string name="morphe_translating">Inatafsiri…</string>
+  <string name="morphe_translation_language_title">Lugha ya tafsiri</string>
+  <string name="morphe_username_change_unknown_error">Huwezi kubadilisha jina la mtumiaji: Hali: %1$s %2$s</string>
+  <string name="morphe_username_changed">Jina la mtumiaji limebadilishwa kwa mafanikio</string>
+  <string name="morphe_username_html">Jina lako la mtumiaji: &lt;b&gt;%s&lt;/b&gt;</string>
+  <string name="morphe_videos">Video</string>
+  <string name="morphe_vote_downvote">Punguza kura</string>
+  <string name="morphe_vote_upvote">Ongeza kura</string>
 </resources>

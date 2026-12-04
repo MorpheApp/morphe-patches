@@ -1,22 +1,24 @@
 /*
  * Copyright 2026 Morphe.
- * https://github.com/MorpheApp/morphe-patches
+ *
+ * https://github.com/MorpheApp/morphe-patches/pull/1780
+ * https://github.com/MorpheApp/morphe-patches/pull/5068
+ * https://github.com/MorpheApp/morphe-patches/pull/5730
  *
  * See the included NOTICE file for GPLv3 Section 7 terms that apply to this code.
  */
 
 package app.morphe.patches.youtube.misc.fix.videoactionbar
 
+import app.morphe.patcher.Fingerprint
 import app.morphe.patcher.extensions.InstructionExtensions.addInstruction
 import app.morphe.patcher.extensions.InstructionExtensions.addInstructions
-import app.morphe.patcher.extensions.InstructionExtensions.addInstructionsWithLabels
 import app.morphe.patcher.extensions.InstructionExtensions.getInstruction
 import app.morphe.patcher.methodCall
-import app.morphe.patcher.patch.classDefBy
 import app.morphe.patcher.patch.patch
+import app.morphe.patcher.util.addMethod
 import app.morphe.patcher.util.addPatchInterface
 import app.morphe.patcher.util.getReference
-import app.morphe.patcher.util.proxy.mutableTypes.MutableMethod.Companion.toMutable
 import app.morphe.patcher.util.registersUsed
 import app.morphe.patches.shared.BuildInnerTubeProtoRequestUriFingerprint
 import app.morphe.patches.shared.BuildInnerTubeProtoRequestUriLegacyFingerprint
@@ -27,6 +29,8 @@ import app.morphe.patches.shared.misc.proto.hookElement
 import app.morphe.patches.shared.misc.request.buildRequestPatch
 import app.morphe.patches.shared.misc.request.hookBuildRequest
 import app.morphe.patches.shared.misc.settings.preference.ListPreference
+import app.morphe.patches.shared.misc.settings.preference.SwitchPreference
+import app.morphe.patches.shared.misc.settings.preference.noTitleUnsortedPreferenceCategory
 import app.morphe.patches.shared.misc.spoof.addMediaSessionOverride
 import app.morphe.patches.youtube.interaction.nativeplaylistqueue.parseProtoInstructions
 import app.morphe.patches.youtube.layout.hide.relatedvideos.watchNextResultsFingerprint
@@ -45,14 +49,11 @@ import app.morphe.util.indexOfFirstInstructionReversedOrThrow
 import app.morphe.util.insertLiteralOverride
 import com.android.tools.smali.dexlib2.AccessFlags
 import com.android.tools.smali.dexlib2.Opcode
-import com.android.tools.smali.dexlib2.builder.MutableMethodImplementation
 import com.android.tools.smali.dexlib2.iface.instruction.FiveRegisterInstruction
 import com.android.tools.smali.dexlib2.iface.instruction.OneRegisterInstruction
 import com.android.tools.smali.dexlib2.iface.instruction.ReferenceInstruction
 import com.android.tools.smali.dexlib2.iface.instruction.TwoRegisterInstruction
 import com.android.tools.smali.dexlib2.iface.reference.FieldReference
-import com.android.tools.smali.dexlib2.immutable.ImmutableMethod
-import com.android.tools.smali.dexlib2.immutable.ImmutableMethodParameter
 
 private const val EXTENSION_CLASS =
     "Lapp/morphe/extension/youtube/patches/RestoreOldVideoActionBarPatch;"
@@ -77,16 +78,19 @@ internal val restoreOldVideoActionBarPatch = patch(
 
     execute {
         PreferenceScreen.PLAYER.addPreferences(
-            ListPreference("morphe_video_action_bar_layout")
+            noTitleUnsortedPreferenceCategory(
+                ListPreference("morphe_video_action_bar_layout"),
+                SwitchPreference("morphe_show_full_video_title", summary = true),
+            )
         )
 
         // The layout of the action bar is a field of its element, so the Classic and Minimal layouts
         // do not depend on the layout that the server sends.
         hookElement("$EXTENSION_CLASS->setVideoActionBarLayout")
 
-        // The channel name below the title of the watch page opens the channel
-        // instead of the description, as the rest of the text below the title does.
-        hookElement("$EXTENSION_CLASS->removeSubtitleChannelCommand")
+        // The channel name below the title of the watch page opens the channel instead of the
+        // description, as the rest of the text below the title does. Also shows the full title.
+        hookElement("$EXTENSION_CLASS->setVideoMetadata")
 
         // The two rows of the Classic Two-Rows layout are two elements, and the server sends one.
         watchNextResultsFingerprint(
@@ -98,64 +102,55 @@ internal val restoreOldVideoActionBarPatch = patch(
         ).let {
             val sectionsField = it.instructionMatches.first().fieldReference
             val sectionClass = it.instructionMatches.last().fieldReference.definingClass
-            val makeImmutableMethod = classDefBy(sectionsField.type).methods.single { method ->
-                method.returnType == "V" && method.parameterTypes.isEmpty()
-            }
+            val makeImmutableMethod = Fingerprint(
+                definingClass = sectionsField.type,
+                returnType = "V",
+                parameters = listOf()
+            ).originalMethod
 
             it.method.apply {
-                val helperMethod = ImmutableMethod(
-                    definingClass,
-                    "patch_setTwoRowsSection",
-                    listOf(ImmutableMethodParameter(parameterTypes.first().toString(), null, null)),
-                    "V",
-                    AccessFlags.PRIVATE.value or AccessFlags.FINAL.value,
-                    null,
-                    null,
-                    MutableMethodImplementation(8),
-                ).toMutable().apply {
-                    addInstructionsWithLabels(
-                        0,
-                        """
-                            iget-object v0, p1, $sectionsField
-                            invoke-interface { v0 }, Ljava/util/List;->isEmpty()Z
-                            move-result v1
-                            if-nez v1, :exit
+                val helperMethod = it.classDef.addMethod(
+                    name = "patch_setTwoRowsSection",
+                    accessFlags = listOf(AccessFlags.PRIVATE, AccessFlags.FINAL),
+                    parameters = listOf(parameterTypes.first().toString()),
+                    smali = """
+                        iget-object v0, p1, $sectionsField
+                        invoke-interface { v0 }, Ljava/util/List;->isEmpty()Z
+                        move-result v1
+                        if-nez v1, :exit
 
-                            # The section of the channel and the buttons is the first section.
-                            # The others may have been changed in place by 'Hide related videos',
-                            # and cannot be serialized.
-                            const/4 v2, 0x0
-                            invoke-interface { v0, v2 }, Ljava/util/List;->get(I)Ljava/lang/Object;
-                            move-result-object v3
-                            check-cast v3, Lcom/google/protobuf/MessageLite;
-                            invoke-static { v3 }, $EXTENSION_CLASS->getTwoRowsSection(Lcom/google/protobuf/MessageLite;)[B
-                            move-result-object v3
-                            if-eqz v3, :exit
+                        # The section of the channel and the buttons is the first section.
+                        # The others may have been changed in place by 'Hide related videos',
+                        # and cannot be serialized.
+                        const/4 v2, 0x0
+                        invoke-interface { v0, v2 }, Ljava/util/List;->get(I)Ljava/lang/Object;
+                        move-result-object v3
+                        check-cast v3, Lcom/google/protobuf/MessageLite;
+                        invoke-static { v3 }, $EXTENSION_CLASS->getTwoRowsSection(Lcom/google/protobuf/MessageLite;)[B
+                        move-result-object v3
+                        if-eqz v3, :exit
 
-                            ${parseProtoInstructions(sectionClass, "v3", "v4", "v5")}
-                            check-cast v4, $sectionClass
+                        ${parseProtoInstructions(sectionClass, "v3", "v4", "v5")}
+                        check-cast v4, $sectionClass
 
-                            # The list of a parsed response cannot be modified. 'Hide related videos'
-                            # relies on it, so the new list cannot be modified either.
-                            invoke-interface { v0 }, ${immutableMethodRef.get()!!}
-                            move-result v5
-                            if-nez v5, :set
-                            invoke-static { v0 }, ${mutableCopyMethodRef.get()!!}
-                            move-result-object v0
+                        # The list of a parsed response cannot be modified. 'Hide related videos'
+                        # relies on it, so the new list cannot be modified either.
+                        invoke-interface { v0 }, ${immutableMethodRef.get()!!}
+                        move-result v5
+                        if-nez v5, :set
+                        invoke-static { v0 }, ${mutableCopyMethodRef.get()!!}
+                        move-result-object v0
 
-                            :set
-                            invoke-interface { v0, v2, v4 }, Ljava/util/List;->set(ILjava/lang/Object;)Ljava/lang/Object;
-                            if-nez v5, :exit
-                            invoke-interface { v0 }, $makeImmutableMethod
-                            iput-object v0, p1, $sectionsField
+                        :set
+                        invoke-interface { v0, v2, v4 }, Ljava/util/List;->set(ILjava/lang/Object;)Ljava/lang/Object;
+                        if-nez v5, :exit
+                        invoke-interface { v0 }, $makeImmutableMethod
+                        iput-object v0, p1, $sectionsField
 
-                            :exit
-                            return-void
-                        """
-                    )
-                }
-
-                it.classDef.methods.add(helperMethod)
+                        :exit
+                        return-void
+                    """
+                )
 
                 addInstruction(
                     0,
@@ -227,21 +222,22 @@ internal val restoreOldVideoActionBarPatch = patch(
             }
         }
 
-        val configInfoClass = BuildInnerTubeProtoRequestBodyFingerprint.match(
-            buildInnerTubeFingerprint.originalClassDef
-        ).let {
-            val match = it.instructionMatches.first()
-            val index = match.index
-            val instruction = match.instruction
-            val register = instruction.registersUsed[0]
+        // Each request class sets the config info of its request body, such as both request classes of 20.51.
+        val configInfoClass = buildInnerTubeFingerprint.matchAll().map { uriMatch ->
+            BuildInnerTubeProtoRequestBodyFingerprint.match(uriMatch.originalClassDef).let {
+                val match = it.instructionMatches.first()
+                val index = match.index
+                val instruction = match.instruction
+                val register = instruction.registersUsed[0]
 
-            it.method.addInstructions(
-                index,
-                "invoke-static { v$register }, $EXTENSION_CLASS->fixVideoActionBar($EXTENSION_CONFIG_INFO_INTERFACE)V"
-            )
+                it.method.addInstructions(
+                    index,
+                    "invoke-static { v$register }, $EXTENSION_CLASS->fixVideoActionBar($EXTENSION_CONFIG_INFO_INTERFACE)V"
+                )
 
-            instruction.getReference<FieldReference>()!!.type
-        }
+                instruction.getReference<FieldReference>()!!.type
+            }
+        }.distinct().single()
 
         getConfigInfoFingerprint(configInfoClass).let {
             it.classDef.apply {

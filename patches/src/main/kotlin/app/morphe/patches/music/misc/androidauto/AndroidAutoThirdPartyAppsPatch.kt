@@ -10,7 +10,7 @@
 
 package app.morphe.patches.music.misc.androidauto
 
-import app.morphe.patcher.extensions.InstructionExtensions.addInstructionsWithLabels
+import app.morphe.patcher.extensions.InstructionExtensions.addInstructions
 import app.morphe.patcher.patch.mutableClassDefBy
 import app.morphe.patcher.patch.patch
 import app.morphe.patcher.util.numberOfParameterRegisters
@@ -53,7 +53,7 @@ private fun MutableMethod.alsoAllowThirdPartyApps(packageNameHolderType: String,
     val originalMethod = cloneMutable(name = "patch_${name}_original")
     mutableClassDefBy(definingClass).methods.add(originalMethod)
 
-    addInstructionsWithLabels(
+    addInstructions(
         0,
         """
             invoke-virtual/range { p0 .. p${numberOfParameterRegisters - 1} }, $originalMethod

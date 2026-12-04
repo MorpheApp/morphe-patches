@@ -11,12 +11,11 @@ import app.morphe.patcher.extensions.InstructionExtensions.addInstruction
 import app.morphe.patcher.extensions.InstructionExtensions.getInstruction
 import app.morphe.patcher.patch.Patch
 import app.morphe.patcher.patch.patch
+import app.morphe.patcher.util.addInstructionsAtControlFlowLabel
 import app.morphe.patcher.util.addPatchInterface
-import app.morphe.patcher.util.getFreeRegisterProvider
 import app.morphe.patcher.util.proxy.mutableTypes.MutableClass
 import app.morphe.patcher.util.proxy.mutableTypes.MutableMethod
 import app.morphe.patches.shared.misc.litho.context.EXTENSION_CONTEXT_INTERFACE
-import app.morphe.util.addInstructionsAtControlFlowLabel
 import com.android.tools.smali.dexlib2.iface.instruction.OneRegisterInstruction
 import com.android.tools.smali.dexlib2.iface.reference.FieldReference
 import java.lang.ref.WeakReference
@@ -55,14 +54,11 @@ internal fun createTreeNodeElementHookPatch(
             val insertIndex = implementation!!.instructions.lastIndex
             val listRegister = getInstruction<OneRegisterInstruction>(insertIndex).registerA
 
-            val registerProvider = getFreeRegisterProvider(insertIndex, 1)
-            val freeRegister = registerProvider.getFreeRegister()
-
             addInstructionsAtControlFlowLabel(
                 insertIndex,
                 """
-                    move-object/from16 v$freeRegister, p2
-                    invoke-static { v$freeRegister, v$listRegister }, $EXTENSION_CLASS->onTreeNodeResultLoaded(${EXTENSION_CONTEXT_INTERFACE}Ljava/util/List;)V
+                    move-object/from16 t0, p2
+                    invoke-static { t0, v$listRegister }, $EXTENSION_CLASS->onTreeNodeResultLoaded(${EXTENSION_CONTEXT_INTERFACE}Ljava/util/List;)V
                 """
             )
         }
@@ -81,10 +77,7 @@ internal fun createTreeNodeElementHookPatch(
                 addPatchInterface(
                     EXTENSION_LITHO_CONTAINER_INTERFACE,
                     "patch_getContainer",
-                    """
-                        iget-object v0, p0, $reference
-                        return-object v0
-                    """
+                    reference
                 )
             }
         }

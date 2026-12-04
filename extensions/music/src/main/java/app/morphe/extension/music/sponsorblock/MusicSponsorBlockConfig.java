@@ -177,6 +177,7 @@ public final class MusicSponsorBlockConfig implements Configuration {
         @Override public @Nullable IntegerSetting localTimeSavedNumberSegments(){ return null; }
         @Override public long autoHideSkipButtonDurationMs() { return 4000; }
         @Override public long toastOnSkipDurationMs()        { return 4000; }
+        @Override public boolean fetchChapters()             { return false; }
     };
 
     private static final CategorySettingsProvider MUSIC_CATEGORY_SETTINGS = new CategorySettingsProvider() {

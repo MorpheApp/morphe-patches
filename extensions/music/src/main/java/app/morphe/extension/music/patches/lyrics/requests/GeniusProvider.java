@@ -17,7 +17,6 @@ import java.net.HttpURLConnection;
 import java.util.ArrayList;
 import java.util.Collections;
 import java.util.HashMap;
-import java.util.LinkedHashMap;
 import java.util.List;
 import java.util.Locale;
 import java.util.Map;
@@ -28,6 +27,7 @@ import java.util.concurrent.atomic.AtomicLong;
 import java.util.regex.Matcher;
 import java.util.regex.Pattern;
 
+import app.morphe.extension.music.patches.lyrics.LyricsAvailability;
 import app.morphe.extension.music.patches.lyrics.model.Lyrics;
 import app.morphe.extension.music.patches.lyrics.model.LyricsLine;
 import app.morphe.extension.music.patches.lyrics.model.LyricsMerge;
@@ -73,13 +73,8 @@ public final class GeniusProvider implements LyricsProvider {
     private static final AtomicLong lastRequestTime = new AtomicLong();
 
     private static final int RECORD_CACHE_SIZE = 32;
-    private static final Map<Long, JSONObject> recordCache =
-            Collections.synchronizedMap(new LinkedHashMap<>(RECORD_CACHE_SIZE, 0.75f, true) {
-                @Override
-                protected boolean removeEldestEntry(Map.Entry<Long, JSONObject> eldest) {
-                    return size() > RECORD_CACHE_SIZE;
-                }
-            });
+    private static final Map<Long, JSONObject> recordCache = Collections.synchronizedMap(
+            Utils.createSizeRestrictedMap(RECORD_CACHE_SIZE));
 
     private static final ConcurrentHashMap<Long, Object> recordLocks = new ConcurrentHashMap<>();
 
@@ -145,6 +140,30 @@ public final class GeniusProvider implements LyricsProvider {
         }
         String mapped = LANGUAGE_NAMES.get(trimmed);
         return mapped != null ? mapped : trimmed;
+    }
+
+    @Nullable
+    public static JSONObject storyRecord(TrackInfo track) {
+        try {
+            JSONObject hit = findBestHit(track);
+            if (hit == null) {
+                return null;
+            }
+            JSONObject record = songRecord(hit.optLong("id", 0));
+            if (record == null) {
+                return null;
+            }
+            JSONObject out = new JSONObject();
+            out.put("description", record.optString("description", "").trim());
+            out.put("verified", record.optBoolean("verified", false)
+                    || !record.optString("verified_at", "").trim().isEmpty());
+            List<String> credits = credits(record);
+            out.put("credits", credits == null ? "" : String.join(" · ", credits));
+            return out;
+        } catch (Exception ex) {
+            Logger.printDebug(() -> "Genius story lookup failed", ex);
+            return null;
+        }
     }
 
     /**
@@ -284,7 +303,7 @@ public final class GeniusProvider implements LyricsProvider {
     private static Map<String, List<LyricsLine>> translations(JSONObject record,
                                                               List<LyricsLine> lines, String text,
                                                               int[] slots) {
-        String target = LyricsRequests.primarySubtag(LyricsRequests.translationLanguage());
+        String target = LyricsRequests.primarySubtag(LyricsAvailability.translationLanguage());
         if (target.isEmpty()) {
             return null;
         }

@@ -13,7 +13,6 @@ import android.app.Dialog;
 import android.content.Context;
 import android.preference.Preference;
 import android.text.InputType;
-import android.util.Pair;
 import android.view.View;
 import android.view.ViewGroup;
 import android.widget.ArrayAdapter;
@@ -22,6 +21,7 @@ import android.widget.LinearLayout;
 import android.widget.ListView;
 import android.widget.TextView;
 
+import androidx.annotation.NonNull;
 import androidx.annotation.Nullable;
 
 import java.util.List;
@@ -58,45 +58,45 @@ public final class FlairFiltersPreference extends Preference {
         Context context = getContext();
         List<String> rules = FlairFiltersPatch.getRules(Settings.FLAIR_FILTERS.get());
 
-        Pair<Dialog, LinearLayout> dialogPair = CustomDialog.create(
-                context,
-                str("morphe_flair_filters_title"),
-                rules.isEmpty() ? str("morphe_flair_filters_empty") : null,
-                null,
-                str("morphe_flair_filters_add"),
-                () -> showRuleDialog(rules, NEW_RULE, ""),
-                () -> {},
-                null,
-                null,
-                false
-        );
-        Dialog dialog = dialogPair.first;
+        CustomDialog customDialog = new CustomDialog.Builder(context)
+                .setTitle(str("morphe_flair_filters_title"))
+                .setMessage(rules.isEmpty() ? str("morphe_flair_filters_empty") : null)
+                .setOkButton(str("morphe_settings_add"), () -> showRuleDialog(rules, NEW_RULE, ""))
+                .setCancelButton()
+                .build();
+        Dialog dialog = customDialog.getDialog();
 
         if (!rules.isEmpty()) {
-            ListView listView = new ListView(context);
-            listView.setAdapter(new ArrayAdapter<>(context, 0, rules) {
-                @Override
-                public View getView(int position, @Nullable View convertView, ViewGroup parent) {
-                    TextView row = convertView instanceof TextView textView ? textView : new TextView(context);
-                    row.setText(rules.get(position));
-                    row.setTextSize(16);
-                    row.setTextColor(ThemeUtils.getAppForegroundColor());
-                    row.setPadding(Dim.dp8, Dim.dp12, Dim.dp8, Dim.dp12);
-                    return row;
-                }
-            });
-            listView.setDivider(null);
-            listView.setOnItemClickListener((parent, view, position, id) -> {
-                dialog.dismiss();
-                showRuleDialog(rules, position, rules.get(position));
-            });
+            ListView listView = createListView(context, rules, dialog);
 
-            LinearLayout mainLayout = dialogPair.second;
-            mainLayout.addView(listView, mainLayout.getChildCount() - 1,
+            customDialog.addContent(listView,
                     new LinearLayout.LayoutParams(LinearLayout.LayoutParams.MATCH_PARENT, 0, 1.0f));
         }
 
         dialog.show();
+    }
+
+    @NonNull
+    private ListView createListView(Context context, List<String> rules, Dialog dialog) {
+        ListView listView = new ListView(context);
+        listView.setAdapter(new ArrayAdapter<>(context, 0, rules) {
+            @NonNull
+            @Override
+            public View getView(int position, @Nullable View convertView, @NonNull ViewGroup parent) {
+                TextView row = convertView instanceof TextView textView ? textView : new TextView(context);
+                row.setText(rules.get(position));
+                row.setTextSize(16);
+                row.setTextColor(ThemeUtils.getAppForegroundColor());
+                row.setPadding(Dim.dp8, Dim.dp12, Dim.dp8, Dim.dp12);
+                return row;
+            }
+        });
+        listView.setDivider(null);
+        listView.setOnItemClickListener((parent, view, position, id) -> {
+            dialog.dismiss();
+            showRuleDialog(rules, position, rules.get(position));
+        });
+        return listView;
     }
 
     /**
@@ -112,13 +112,10 @@ public final class FlairFiltersPreference extends Preference {
         editText.setText(text);
         editText.setSelection(text.length());
 
-        CustomDialog.create(
-                context,
-                str("morphe_flair_filters_title"),
-                null,
-                editText,
-                str("morphe_settings_save"),
-                () -> {
+        new CustomDialog.Builder(context)
+                .setTitle(str("morphe_flair_filters_title"))
+                .setEditText(editText)
+                .setOkButton(str("morphe_settings_save"), () -> {
                     String rule = editText.getText().toString().trim();
                     if (rule.isEmpty()) {
                         showRulesDialog();
@@ -138,16 +135,14 @@ public final class FlairFiltersPreference extends Preference {
                     }
                     saveRules(rules);
                     showRulesDialog();
-                },
-                this::showRulesDialog,
-                index == NEW_RULE ? null : str("morphe_flair_filters_remove"),
-                () -> {
+                })
+                .setCancelButton(this::showRulesDialog)
+                .setNeutralButton(index == NEW_RULE ? null : str("morphe_settings_remove"), () -> {
                     rules.remove(index);
                     saveRules(rules);
                     showRulesDialog();
-                },
-                true
-        ).first.show();
+                })
+                .show();
     }
 
     /**
@@ -155,6 +150,6 @@ public final class FlairFiltersPreference extends Preference {
      */
     static void saveRules(List<String> rules) {
         Settings.FLAIR_FILTERS.save(String.join("\n", rules));
-        Utils.showToastShort(str("morphe_flair_filters_saved"));
+        Utils.showToastShort(str("morphe_filters_saved"));
     }
 }

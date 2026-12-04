@@ -12,29 +12,25 @@ package app.morphe.patches.shared.misc.audio.tracks
 
 import app.morphe.patcher.Fingerprint
 import app.morphe.patcher.extensions.InstructionExtensions.addInstruction
-import app.morphe.patcher.extensions.InstructionExtensions.addInstructionsWithLabels
 import app.morphe.patcher.extensions.InstructionExtensions.getInstruction
 import app.morphe.patcher.patch.PatchDefinition
 import app.morphe.patcher.patch.patch
+import app.morphe.patcher.util.addInstructionsAtControlFlowLabel
+import app.morphe.patcher.util.addMethod
 import app.morphe.patcher.util.addPatchInterface
+import app.morphe.patcher.util.cloneParameters
 import app.morphe.patcher.util.proxy.mutableTypes.MutableField.Companion.toMutable
-import app.morphe.patcher.util.proxy.mutableTypes.MutableMethod.Companion.toMutable
 import app.morphe.patches.shared.FormatStreamModelToStringFingerprint
 import app.morphe.patches.shared.misc.settings.preference.BasePreferenceScreen
 import app.morphe.patches.shared.misc.settings.preference.SwitchPreference
-import app.morphe.util.addInstructionsAtControlFlowLabel
-import app.morphe.util.cloneMutable
 import app.morphe.util.findMethodFromToString
 import app.morphe.util.indexOfFirstInstructionReversedOrThrow
 import app.morphe.util.insertLiteralOverride
 import com.android.tools.smali.dexlib2.AccessFlags
 import com.android.tools.smali.dexlib2.Opcode
-import com.android.tools.smali.dexlib2.builder.MutableMethodImplementation
 import com.android.tools.smali.dexlib2.iface.instruction.OneRegisterInstruction
 import com.android.tools.smali.dexlib2.iface.instruction.TwoRegisterInstruction
 import com.android.tools.smali.dexlib2.immutable.ImmutableField
-import com.android.tools.smali.dexlib2.immutable.ImmutableMethod
-import com.android.tools.smali.dexlib2.immutable.ImmutableMethodParameter
 
 private const val EXTENSION_CLASS =
     "Lapp/morphe/extension/shared/patches/ForceOriginalAudioPatch;"
@@ -48,11 +44,12 @@ internal fun forceOriginalAudioPatch(
     block: PatchDefinition.() -> Unit = {},
     executeBlock: () -> Unit = {},
     fixUseLocalizedAudioTrackFlag: () -> Boolean,
+    fixVideoFormatsMaxFrameRateFlag: () -> Boolean = { false },
     forcedServerAdaptiveStreaming: () -> Boolean,
     shortsQualityMenuController: Boolean = false,
     mainActivityOnCreateFingerprint: Fingerprint,
     subclassExtensionClassDescriptor: String,
-    preferenceScreen: BasePreferenceScreen.Screen
+    preferenceScreen: BasePreferenceScreen.PreferenceContainer
 ) = patch(
     name = "Force original audio",
     description = "Adds an option to always use the original audio track.",
@@ -93,48 +90,34 @@ internal fun forceOriginalAudioPatch(
                     ).toMutable()
                 )
 
-                // Clone the method to add additional registers because the
-                // isDefaultAudioTrack() has only 1 or 2 registers and 3 are needed.
-                val clonedMethod = isDefaultAudioTrackMethod.cloneMutable(
-                    additionalRegisters = 4
-                )
-
-                // Replace existing method with cloned with more registers.
-                it.classDef.methods.apply {
-                    remove(isDefaultAudioTrackMethod)
-                    add(clonedMethod)
-                }
-
-                clonedMethod.apply {
-                    // Free registers are added
-                    val free1 = isDefaultAudioTrackMethod.implementation!!.registerCount + 1
-                    val free2 = free1 + 1
+                // The method overwrites its parameter register, so "this" is kept in p0.
+                isDefaultAudioTrackMethod.cloneParameters().apply {
                     val insertIndex = indexOfFirstInstructionReversedOrThrow(Opcode.RETURN)
                     val originalResultRegister = getInstruction<OneRegisterInstruction>(insertIndex).registerA
 
-                    clonedMethod.addInstructionsAtControlFlowLabel(
+                    addInstructionsAtControlFlowLabel(
                         insertIndex,
                         """
-                            iget-object v$free1, p0, $type->$helperFieldName:Ljava/lang/Boolean;
-                            if-eqz v$free1, :call_extension            
-                            invoke-virtual { v$free1 }, Ljava/lang/Boolean;->booleanValue()Z
-                            move-result v$free1
-                            return v$free1
+                            iget-object t0, p0, $type->$helperFieldName:Ljava/lang/Boolean;
+                            if-eqz t0, :call_extension            
+                            invoke-virtual { t0 }, Ljava/lang/Boolean;->booleanValue()Z
+                            move-result t0
+                            return t0
                             
                             :call_extension
                             invoke-virtual { p0 }, $audioTrackIdMethod
-                            move-result-object v$free1
+                            move-result-object t0
                             
                             invoke-virtual { p0 }, $audioTrackDisplayNameMethod
-                            move-result-object v$free2
+                            move-result-object t1
         
-                            invoke-static { v$originalResultRegister, v$free1, v$free2 }, $EXTENSION_CLASS->isDefaultAudioStream(ZLjava/lang/String;Ljava/lang/String;)Z
-                            move-result v$free1
+                            invoke-static { v$originalResultRegister, t0, t1 }, $EXTENSION_CLASS->isDefaultAudioStream(ZLjava/lang/String;Ljava/lang/String;)Z
+                            move-result t0
                             
-                            invoke-static { v$free1 }, Ljava/lang/Boolean;->valueOf(Z)Ljava/lang/Boolean;
-                            move-result-object v$free2
-                            iput-object v$free2, p0, $type->$helperFieldName:Ljava/lang/Boolean;
-                            return v$free1
+                            invoke-static { t0 }, Ljava/lang/Boolean;->valueOf(Z)Ljava/lang/Boolean;
+                            move-result-object t1
+                            iput-object t1, p0, $type->$helperFieldName:Ljava/lang/Boolean;
+                            return t0
                         """
                     )
                 }
@@ -155,14 +138,25 @@ internal fun forceOriginalAudioPatch(
             )
         }
 
+        // Disable feature flag that limits video formats to a max frame rate.
+        // The frame rate can be overridden when the app returns from the background,
+        // and that limits the available video qualities to 480p.
+        if (fixVideoFormatsMaxFrameRateFlag()) {
+            VideoFormatsMaxFrameRateFlagFingerprint.let {
+                it.method.insertLiteralOverride(
+                    it.instructionMatches.first().index,
+                    "$EXTENSION_CLASS->disableVideoFormatsMaxFrameRate(Z)Z"
+                )
+            }
+        }
+
         // If there is no feature flag, the SABR protocol parameter (proto buffer) must be overridden:
         // https://github.com/LuanRT/googlevideo/commit/173a2b0717c19c922e5fb53b170640a9c9d58819
         //
         // Since mapping the proto field and finding the appropriate hooking point is very difficult,
         // 'Default audio track' patches has been implemented (like 'Default video quality' patches).
         if (forcedServerAdaptiveStreaming()) {
-            val audioTrackRecordClass = with(AudioTrackRecordToStringFingerprint) {
-                val definingClass = classDef.type
+            with(AudioTrackRecordToStringFingerprint) {
                 mapOf(
                     0 to "patch_getId",
                     1 to "patch_getDisplayName",
@@ -171,63 +165,40 @@ internal fun forceOriginalAudioPatch(
                     val fieldReference = instructionMatches[matchIndex].fieldReference
                     classDef.addPatchInterface(EXTENSION_AUDIO_TRACK_INTERFACE, methodName, fieldReference)
                 }
-
-                definingClass
             }
 
-            val setAudioTrackMethod =
-                getAudioTrackItemOnClickFingerprint(audioTrackRecordClass)
-                    .instructionMatches.last().methodReference
+            val setAudioTrackMethod = AudioTrackItemOnClickFingerprint.instructionMatches.last().methodReference
 
             val playerControllerClass = setAudioTrackMethod.definingClass
 
             val audioTrackRecordArrayField =
-                getCurrentAudioFormatConstructorFingerprint(audioTrackRecordClass)
-                    .instructionMatches.last().fieldReference
+                CurrentAudioFormatConstructorFingerprint.instructionMatches.last().fieldReference
 
             getSetVideoQualityListFingerprint(
-                audioVideoFormatClass = audioTrackRecordArrayField.definingClass,
-                playerControllerClass = playerControllerClass
+                audioVideoFormatClass = audioTrackRecordArrayField.definingClass
             ).let {
                 it.method.apply {
-                    val helperMethod = ImmutableMethod(
-                        definingClass,
-                        "patch_setAudioTrack",
-                        listOf(
-                            ImmutableMethodParameter(
-                                "Ljava/lang/String;",
-                                null,
-                                null
-                            )
-                        ),
-                        "V",
-                        // Public and not final, so a subclass can override it.
-                        AccessFlags.PUBLIC.value,
-                        null,
-                        null,
-                        MutableMethodImplementation(3),
-                    ).toMutable().apply {
-                        val playerControllerField = it.classDef.fields.single { field ->
-                            field.type == playerControllerClass
-                        }
-                        addInstructionsWithLabels(
-                            0,
-                            """
-                                # Check if the audio track id is null.
-                                if-eqz p1, :ignore
-                                iget-object v0, p0, $playerControllerField
-                                
-                                # Check if the player controller class is null.
-                                if-eqz v0, :ignore
-                                invoke-virtual { v0, p1 }, $setAudioTrackMethod
-                                
-                                :ignore
-                                return-void
-                            """
-                        )
+                    val playerControllerField = it.classDef.fields.single { field ->
+                        field.type == playerControllerClass
                     }
+                    val helperMethod = it.classDef.addMethod(
+                        name = "patch_setAudioTrack",
+                        // Public and not final, so a subclass can override it.
+                        accessFlags = listOf(AccessFlags.PUBLIC),
+                        parameters = listOf("Ljava/lang/String;"),
+                        smali = """
+                            # Check if the audio track id is null.
+                            if-eqz p1, :ignore
+                            iget-object v0, p0, $playerControllerField
 
-                    it.classDef.methods.add(helperMethod)
+                            # Check if the player controller class is null.
+                            if-eqz v0, :ignore
+                            invoke-virtual { v0, p1 }, $setAudioTrackMethod
+
+                            :ignore
+                            return-void
+                        """
+                    )
 
                     if (shortsQualityMenuController) {
                         // The quality menu controller is a subclass that sends the changes to the
@@ -247,53 +218,40 @@ internal fun forceOriginalAudioPatch(
                             field.type == playerControllerClass
                         }
 
-                        shortsQualityMenuControllerClass.methods.add(
-                            ImmutableMethod(
-                                shortsQualityMenuControllerClass.type,
-                                helperMethod.name,
-                                helperMethod.parameters,
-                                helperMethod.returnType,
-                                AccessFlags.PUBLIC.value or AccessFlags.FINAL.value,
-                                null,
-                                null,
-                                MutableMethodImplementation(3),
-                            ).toMutable().apply {
-                                addInstructionsWithLabels(
-                                    0,
-                                    """
-                                        invoke-virtual { p0 }, $isShortsPlayerMethod
-                                        move-result v0
-                                        if-eqz v0, :regular_player
-                                        
-                                        # Check if the audio track id is null.
-                                        if-eqz p1, :ignore
-                                        iget-object v0, p0, $shortsPlayerControllerField
-                                        invoke-virtual { v0, p1 }, $setAudioTrackMethod
-                                        
-                                        :ignore
-                                        return-void
-                                        
-                                        :regular_player
-                                        invoke-super { p0, p1 }, $helperMethod
-                                        return-void
-                                    """
-                                )
-                            }
+                        shortsQualityMenuControllerClass.addMethod(
+                            name = helperMethod.name,
+                            accessFlags = listOf(AccessFlags.PUBLIC, AccessFlags.FINAL),
+                            parameters = helperMethod.parameterTypes.map { type -> type.toString() },
+                            smali = """
+                                invoke-virtual { p0 }, $isShortsPlayerMethod
+                                move-result v0
+                                if-eqz v0, :regular_player
+
+                                # Check if the audio track id is null.
+                                if-eqz p1, :ignore
+                                iget-object v0, p0, $shortsPlayerControllerField
+                                invoke-virtual { v0, p1 }, $setAudioTrackMethod
+
+                                :ignore
+                                return-void
+
+                                :regular_player
+                                invoke-super { p0, p1 }, $helperMethod
+                                return-void
+                            """
                         )
                     }
 
                     val index = it.instructionMatches.first().index
-                    val instruction = getInstruction<TwoRegisterInstruction>(index)
-                    val freeRegister = instruction.registerA
-                    val audioVideoFormatRegister = instruction.registerB
+                    val audioVideoFormatRegister = getInstruction<TwoRegisterInstruction>(index).registerB
 
                     addInstructionsAtControlFlowLabel(
                         index,
                         """
-                            iget-object v$freeRegister, v$audioVideoFormatRegister, $audioTrackRecordArrayField
-                            invoke-static { v$freeRegister }, $EXTENSION_CLASS->getDefaultAudioTrackId([${EXTENSION_AUDIO_TRACK_INTERFACE})Ljava/lang/String;
-                            move-result-object v$freeRegister
-                            invoke-virtual { p0, v$freeRegister }, $helperMethod
+                            iget-object t0, v$audioVideoFormatRegister, $audioTrackRecordArrayField
+                            invoke-static { t0 }, $EXTENSION_CLASS->getDefaultAudioTrackId([${EXTENSION_AUDIO_TRACK_INTERFACE})Ljava/lang/String;
+                            move-result-object t0
+                            invoke-virtual { p0, t0 }, $helperMethod
                         """
                     )
                 }

@@ -1,5 +1,7 @@
 <?xml version="1.0" encoding="utf-8"?>
 <!--
+    Copyright 2026 Morphe.
+    https://github.com/MorpheApp/morphe-patches
 
     Strings with new lines must be raw strings where they're wrapped in quotes and new lines are not encoded.
     Raw strings still require escaping embedded double quotes but escaping embedded single quotes is optional.
@@ -19,7 +21,6 @@ Second \"item\" text"</string>
   <!-- misc.androidauto.androidAutoPatch -->
   <string name="morphe_music_android_auto_last_played">Lần cuối phát</string>
   <string name="morphe_music_android_auto_subscriptions">Kênh đăng ký</string>
-  <string name="morphe_music_android_auto_videos">Video</string>
   <string name="morphe_music_android_auto_other_results">Kết quả khác</string>
   <string name="morphe_music_android_auto_uploaded_songs">Bài hát đã tải lên</string>
   <string name="morphe_music_android_auto_uploaded_albums">Album đã tải lên</string>
@@ -40,7 +41,6 @@ Second \"item\" text"</string>
   <string name="morphe_music_jam_wifi_title">Bật Wi-Fi?</string>
   <string name="morphe_music_jam_wifi_message">Bật Wi-Fi, sau đó thử bắt đầu hoặc tham gia Jam lần nữa</string>
   <string name="morphe_music_jam_wifi_settings">Mở cài đặt Wi-Fi</string>
-  <string name="morphe_music_jam_cancel">Hủy</string>
   <string name="morphe_music_jam_use_package">Sử dụng gói</string>
   <string name="morphe_music_jam_invalid_package">Nhập tên gói Android hợp lệ</string>
   <string name="morphe_music_jam_package_saved">Đã lưu gói. Thiết lập Jam Layer để kết nối</string>
@@ -54,7 +54,6 @@ Second \"item\" text"</string>
   <string name="morphe_music_jam_scan_qr">Quét mã QR</string>
   <string name="morphe_music_jam_invalid_invite">Nhập mã gồm tám ký tự hoặc dán lời mời</string>
   <string name="morphe_music_jam_join_your_jam">Tham gia Jam của bạn</string>
-  <string name="morphe_music_jam_copy_code">Sao chép mã</string>
   <string name="morphe_music_jam_code_clip">Mã Jam</string>
   <string name="morphe_music_jam_show_qr">Hiển thị mã QR</string>
   <string name="morphe_music_jam_done">Xong</string>
@@ -94,7 +93,6 @@ Second \"item\" text"</string>
   <string name="morphe_music_jam_leave_jam">Rời Jam</string>
   <string name="morphe_music_jam_start_jam">Bắt đầu Jam</string>
   <string name="morphe_music_jam_setup_layer">Thiết lập Jam Layer</string>
-  <string name="morphe_music_jam_manage">Quản lý</string>
   <string name="morphe_music_jam_details">Chi tiết</string>
   <string name="morphe_music_jam_open">Mở</string>
   <string name="morphe_music_jam_loading_song_options">Đang tải tùy chọn bài hát…</string>
@@ -114,7 +112,6 @@ Second \"item\" text"</string>
   <string name="morphe_music_jam_queue_changed_gesture">Hàng đợi đã thay đổi; hãy thử lại thao tác</string>
   <!-- layout.branding.customBrandingPatch -->
   <!-- layout.branding.header.changeHeaderPatch -->
-  <string name="morphe_header_logo_title">Logo đầu trang</string>
   <string name="morphe_header_logo_entry_1">Mặc định</string>
   <string name="morphe_header_logo_entry_3">Tùy chỉnh</string>
   <!-- misc.album.albumMusicVideoPatch -->
@@ -130,8 +127,9 @@ Second \"item\" text"</string>
   <!-- 'Download' should be translated using the same localized wording YouTube displays for the menu. -->
   <string name="morphe_external_downloader_menu_title">Sử dụng trình tải xuống bên ngoài cho menu Tải xuống</string>
   <string name="morphe_external_downloader_menu_summary">Tùy chọn Tải xuống trong các menu sẽ mở trình tải xuống bên ngoài của bạn thay thế</string>
-  <string name="morphe_download_force_4k_title">Bắt buộc khả dụng tải xuống 4K</string>
   <string name="morphe_download_force_4k_summary">Lưu các bản tải xuống 1440p và 4K ngay cả khi YouTube Music quyết định thiết bị này không thể phát chúng</string>
+  <string name="morphe_music_sync_in_app_downloads_title">Hiển thị các bài hát đã tải xuống</string>
+  <string name="morphe_music_sync_in_app_downloads_summary">Menu bài hát hiển thị \"Đã tải xuống\" cho các bài hát đã tải xuống, và \"Tải xuống\" yêu cầu xóa một bài hát đã tải xuống</string>
   <string name="morphe_export_download_folder_title">Xuất nội dung tải xuống</string>
   <string name="morphe_export_download_folder_summary">"Xuất các bài hát và video đã lưu trong ứng dụng vào bộ nhớ thiết bị bằng menu flyout tải xuống trong ứng dụng. Nhấn để thay đổi thư mục
 
@@ -151,51 +149,33 @@ Xuất: %s"</string>
   <string name="morphe_music_replace_shuffle_with_loop_button_title">Thay thế nút Phát ngẫu nhiên bằng nút Lặp lại</string>
   <string name="morphe_music_replace_shuffle_with_loop_button_summary">Hiển thị nút Lặp lại thay vì nút Phát ngẫu nhiên trong thông báo phương tiện và màn hình khóa</string>
   <!-- misc.settings.settingsPatch -->
-  <!-- In languages where "About" is ambiguous, translate this as "About Morphe" (i.e., About this app). -->
-  <string name="morphe_settings_music_screen_00_about_title">Giới thiệu</string>
-  <string name="morphe_settings_music_screen_01_ads_title">Quảng cáo</string>
-  <string name="morphe_settings_music_screen_02_feed_title">Trang video</string>
-  <string name="morphe_settings_music_screen_03_general_title">Chung</string>
   <string name="morphe_settings_music_screen_04_lyrics_title">Lời nhạc</string>
-  <string name="morphe_settings_music_screen_05_misc_title">Khác</string>
-  <string name="morphe_settings_music_screen_06_player_title">Trình phát</string>
-  <string name="morphe_settings_music_screen_10_video_title">Video</string>
+  <string name="morphe_advanced_screen_title">Nâng cao</string>
   <string name="morphe_music_app_language_title">Ngôn ngữ YouTube Music</string>
   <string name="morphe_music_app_language_summary_default">Ngôn ngữ hệ thống</string>
   <string name="morphe_music_app_language_summary_unsupported">Yêu cầu Android 13 trở lên</string>
   <!-- ad.hideAdsPatch -->
   <string name="morphe_music_hide_get_premium_label_title">Ẩn menu \"Mua Music Premium\"</string>
   <string name="morphe_music_hide_music_premium_promotions_title">Ẩn quảng cáo khuyến mãi Music Premium</string>
-  <string name="morphe_music_hide_video_ads_title">Ẩn video quảng cáo</string>
   <!-- layout.hide.general.hideLayoutComponentsPatch -->
-  <string name="morphe_music_hide_audio_video_toggle_title">Ẩn nút chuyển đổi Bài hát/Video</string>
+  <string name="morphe_music_hide_ask_for_music_shelf_title">Ẩn kệ \'Yêu cầu nhạc\'</string>
   <string name="morphe_music_hide_podcast_episode_download_button_summary">Ẩn nút tải xuống trong chương trình podcast</string>
   <string name="morphe_music_hide_explore_shelf_title">Ẩn kệ Khám phá</string>
   <string name="morphe_music_hide_filter_bar_title">Ẩn thanh bộ lọc</string>
   <string name="morphe_music_hide_grid_shelves_title">Ẩn kệ dạng lưới</string>
-  <string name="morphe_music_hide_horizontal_shelves_title">Ẩn kệ cá nhân hoá</string>
   <string name="morphe_music_hide_new_button_title">Ẩn nút Mới</string>
   <string name="morphe_music_hide_new_button_summary">Ẩn nút Mới trong tab Thư viện</string>
   <string name="morphe_music_hide_list_shelves_title">Ẩn kệ dạng danh sách</string>
   <string name="morphe_music_hide_lyrics_panel_category_title">Bảng lời nhạc</string>
-  <string name="morphe_music_hide_lyrics_translate_button_title">Ẩn nút Dịch lời nhạc</string>
   <string name="morphe_music_hide_new_from_shelf_title">Ẩn kệ \'Mới từ\'</string>
   <string name="morphe_music_hide_playlist_shelves_title">Ẩn các kệ danh sách phát</string>
-  <string name="morphe_music_hide_repeat_button_title">Ẩn nút Lặp lại</string>
-  <string name="morphe_music_hide_shuffle_button_title">Ẩn nút Trộn bài</string>
   <string name="morphe_music_hide_speed_dial_shelf_title">Ẩn kệ \'Phát nhanh\'</string>
   <string name="morphe_music_hide_you_may_also_like_section_title">Ẩn phần \"Bạn cũng có thể thích\"</string>
   <string name="morphe_music_hide_your_downloads_shelf_title">Ẩn kệ \'Nhạc đã tải về\'</string>
-  <string name="morphe_music_comments_screen_title">Bình luận</string>
-  <string name="morphe_music_comments_screen_summary">Chọn những thành phần sẽ hiển thị trong phần bình luận</string>
-  <string name="morphe_music_hide_comments_community_guidelines_title">Ẩn Nguyên tắc cộng đồng</string>
+  <string name="morphe_music_hide_audio_video_toggle_title">Ẩn nút chuyển đổi Bài hát/Video</string>
+  <string name="morphe_music_hide_repeat_button_title">Ẩn nút Lặp lại</string>
+  <string name="morphe_music_hide_shuffle_button_title">Ẩn nút Trộn bài</string>
   <string name="morphe_music_hide_comments_context_title">Ẩn thông báo hướng dẫn</string>
-  <string name="morphe_music_hide_comments_emoji_button_title">Ẩn nút Biểu tượng cảm xúc</string>
-  <string name="morphe_music_hide_comments_gif_button_title">Ẩn nút GIF</string>
-  <string name="morphe_music_hide_comments_gifs_and_images_title">Ẩn GIF và hình ảnh</string>
-  <string name="morphe_music_hide_comments_gifs_and_images_summary">Ẩn các GIF và hình ảnh đính kèm trong các bình luận và phản hồi</string>
-  <string name="morphe_music_hide_comments_info_button_title">Ẩn nút Thông tin</string>
-  <string name="morphe_music_hide_comments_timestamp_button_title">Ẩn nút Dấu thời gian</string>
   <!-- interaction.crossfade.crossfadePatch -->
   <string name="morphe_music_crossfade_screen_title">Chuyển bài</string>
   <string name="morphe_music_crossfade_screen_summary">Trộn các bài hát với nhau khi chuyển bài</string>
@@ -214,16 +194,6 @@ Xuất: %s"</string>
   <string name="morphe_crossfade_duration_250ms">250 mili giây</string>
   <string name="morphe_crossfade_duration_500ms">500 mili giây</string>
   <string name="morphe_crossfade_duration_750ms">750 mili giây</string>
-  <string name="morphe_crossfade_duration_1000ms">1 giây</string>
-  <string name="morphe_crossfade_duration_2000ms">2 giây</string>
-  <string name="morphe_crossfade_duration_3000ms">3 giây</string>
-  <string name="morphe_crossfade_duration_4000ms">4 giây</string>
-  <string name="morphe_crossfade_duration_5000ms">5 giây</string>
-  <string name="morphe_crossfade_duration_6000ms">6 giây</string>
-  <string name="morphe_crossfade_duration_7000ms">7 giây</string>
-  <string name="morphe_crossfade_duration_8000ms">8 giây</string>
-  <string name="morphe_crossfade_duration_9000ms">9 giây</string>
-  <string name="morphe_crossfade_duration_10000ms">10 giây</string>
   <string name="morphe_crossfade_duration_11000ms">11 giây</string>
   <string name="morphe_crossfade_duration_12000ms">12 giây</string>
   <string name="morphe_music_crossfade_on_skip_title">Hiệu ứng khi chuyển bài thủ công</string>
@@ -240,9 +210,9 @@ Xuất: %s"</string>
   <string name="morphe_music_crossfade_spoof_client_toast">Crossfade không hoạt động với client luồng giả lập này</string>
   <string name="morphe_music_crossfade_cast_unstable_toast">Crossfade bị tắt khi đang phát lên thiết bị khác</string>
   <string name="morphe_music_crossfade_about_how_title">Cơ chế hoạt động</string>
-  <string name="morphe_music_crossfade_about_how_summary">"Crossfade làm cho phần cuối của bài hát này chồng lên phần đầu của bài hát tiếp theo, sử dụng thời lượng và đường cong của bạn
+  <string name="morphe_music_crossfade_about_how_summary">"Hiệu ứng chuyển bài sẽ ghép đoạn cuối của một bài hát với đoạn đầu của bài tiếp theo, sử dụng thời lượng và đường cong hiệu ứng của bạn
 
-Nó chạy khi tự động chuyển tiếp và khi chuyển thủ công, mỗi chế độ có công tắc riêng. Khi tự động chuyển tiếp, quá trình pha trộn bắt đầu vài giây trước khi bài hát kết thúc"</string>
+Tính năng này hoạt động khi tự động chuyển bài và khi bỏ qua bài hát thủ công, mỗi chế độ có một nút bật/tắt riêng. Khi tự động chuyển bài, hiệu ứng hòa trộn sẽ bắt đầu vài giây trước khi bài hát kết thúc"</string>
   <string name="morphe_music_crossfade_about_quirks_title">Hạn chế</string>
   <string name="morphe_music_crossfade_about_quirks_summary">"Video ca nhạc chỉ phát dưới dạng âm thanh khi bật crossfade. Nhấn giữ nút phát ngẫu nhiên để tạm dừng crossfade và xem video
 
@@ -283,7 +253,6 @@ Tạm dừng crossfade để xem video ca nhạc có thể khiến một số vi
   <string name="morphe_music_playback_speed_summary">Tốc độ dùng cho tất cả các bản nhạc. Ở mức 100%, tốc độ của ứng dụng sẽ được dùng, chẳng hạn như tốc độ phát podcast</string>
   <string name="morphe_music_playback_speed_change_pitch_title">Thay đổi cao độ theo tốc độ</string>
   <!-- video.effects.videoEffectsPatch -->
-  <string name="morphe_music_video_effect_menu_title">Hiển thị menu hiệu ứng Video</string>
   <string name="morphe_music_video_effect_menu_summary">Thêm hiệu ứng Video vào menu trình phát khi đang phát video</string>
   <string name="morphe_music_video_effect_next_video">Hiệu ứng sẽ hiển thị từ video tiếp theo</string>
   <!-- layout.captions.disableAutoCaptionsPatch -->
@@ -310,6 +279,9 @@ Tạm dừng crossfade để xem video ca nhạc có thể khiến một số vi
   <string name="morphe_music_ab_loop_toast_start">Điểm bắt đầu vòng lặp được đặt thành %s</string>
   <string name="morphe_music_ab_loop_toast_end">Điểm kết thúc vòng lặp được đặt thành %s</string>
   <string name="morphe_music_ab_loop_toast_cleared">Đã xóa vòng lặp</string>
+  <!-- interaction.automaticmix.noAutomaticMixPatch -->
+  <string name="morphe_music_no_automatic_mix_title">Không trộn tự động</string>
+  <string name="morphe_music_no_automatic_mix_summary">Phát một bài hát duy nhất thay vì bắt đầu một bản mix. Bản mix sẽ phát sau đó nếu chế độ tự động phát được bật</string>
   <!-- interaction.playlisttracktap.playlistTrackTapPatch -->
   <string name="morphe_music_playlist_track_tap_action_title">Hành động khi chạm vào bài hát trong danh sách phát</string>
   <string name="morphe_music_playlist_track_tap_action_entry_default">Phát danh sách phát</string>
@@ -324,17 +296,13 @@ Tạm dừng crossfade để xem video ca nhạc có thể khiến một số vi
   <string name="morphe_music_playlist_tags_summary">Thêm mục Thẻ vào menu của danh sách phát và nút lọc Thẻ bên cạnh nút sắp xếp của Thư viện</string>
   <string name="morphe_music_playlist_tags_manage_title">Quản lý thẻ danh sách phát</string>
   <string name="morphe_music_playlist_tags_manage_summary">Tạo, đổi tên và xóa thẻ, cũng như gắn thẻ cho các danh sách phát trong Thư viện của bạn</string>
-  <!-- Title of the row added to the menu of a playlist. -->
-  <string name="morphe_music_playlist_tags_menu_item">Thẻ</string>
   <string name="morphe_music_playlist_tags_menu_item_none">Không có thẻ</string>
-  <string name="morphe_music_playlist_tags_filter_button">Thẻ</string>
   <!-- %s is the name of the tag. -->
   <string name="morphe_music_playlist_tags_filter_button_only">Thẻ: %s</string>
   <!-- %s is the number of hidden tags. -->
   <string name="morphe_music_playlist_tags_filter_button_hidden">Thẻ (%s bị ẩn)</string>
   <!-- %s is the name of the playlist. -->
   <string name="morphe_music_playlist_tags_assign_title">Thẻ cho %s</string>
-  <string name="morphe_music_playlist_tags_new_tag_hint">Thẻ mới</string>
   <string name="morphe_music_playlist_tags_playlist_count_one">1 danh sách phát</string>
   <!-- %s is the number of playlists that have the tag. -->
   <string name="morphe_music_playlist_tags_playlist_count">%s danh sách phát</string>
@@ -344,22 +312,14 @@ Tạm dừng crossfade để xem video ca nhạc có thể khiến một số vi
   <string name="morphe_music_playlist_tags_filter_show_only">Chỉ hiển thị</string>
   <string name="morphe_music_playlist_tags_filter_all">Tất cả danh sách phát</string>
   <string name="morphe_music_playlist_tags_filter_visible">Các thẻ hiển thị</string>
-  <string name="morphe_music_playlist_tags_manage">Quản lý</string>
   <string name="morphe_music_playlist_tags_none">Chưa có thẻ nào. Nhấn giữ một danh sách phát và chọn Thẻ để tạo mới</string>
-  <string name="morphe_music_playlist_tags_section_tags">Thẻ</string>
   <string name="morphe_music_playlist_tags_section_playlists">Danh sách phát</string>
   <string name="morphe_music_playlist_tags_no_playlists">Hãy mở Thư viện một lần để các danh sách phát xuất hiện ở đây</string>
   <string name="morphe_music_playlist_tags_new_tag">Thẻ mới</string>
   <string name="morphe_music_playlist_tags_edit_tag_title">Chỉnh sửa thẻ</string>
-  <string name="morphe_music_playlist_tags_rename">Đổi tên</string>
-  <string name="morphe_music_playlist_tags_delete">Xoá</string>
   <string name="morphe_music_playlist_tags_hidden">Đã ẩn</string>
   <!-- layout.hide.actionbuttons.hideActionButtonsPatch -->
-  <string name="morphe_music_action_buttons_screen_title">Nút thao tác</string>
   <string name="morphe_music_action_buttons_screen_summary">Chọn các nút sẽ hiển thị bên dưới trình phát</string>
-  <string name="morphe_music_hide_action_bar_title">Ẩn thanh thao tác</string>
-  <string name="morphe_music_hide_like_dislike_button_title">Ẩn nút Thích và Không thích</string>
-  <string name="morphe_music_hide_comments_button_title">Ẩn nút Bình luận</string>
   <!-- 'Live chat replay' should be translated using the same localized wording YouTube Music displays for the button. -->
   <string name="morphe_music_hide_live_chat_replay_button_title">Ẩn nút \"Phát lại cuộc trò chuyện trực tiếp\"</string>
   <!-- 'Lyrics' should be translated using the same localized wording YouTube Music displays for the button. -->
@@ -373,10 +333,8 @@ Tạm dừng crossfade để xem video ca nhạc có thể khiến một số vi
   <!-- 'Start radio' should be translated using the same localized wording YouTube Music displays for the button. -->
   <string name="morphe_music_hide_radio_button_title">Ẩn nút \'Bắt đầu radio\'</string>
   <!-- flyoutmenu.components.hideFlyoutMenuComponentsPatch -->
-  <string name="morphe_music_hide_flyout_menu_components_screen_title">Menu tuỳ chọn</string>
   <string name="morphe_music_hide_flyout_menu_components_screen_summary">Chọn những thành phần được hiển thị trong menu trình phát và danh sách chờ</string>
   <string name="morphe_music_hide_flyout_menu_3_column_component_title">Ẩn 3 ô thao tác nhanh</string>
-  <string name="morphe_music_hide_flyout_menu_like_dislike_title">Ẩn nút Thích và Không thích</string>
   <string name="morphe_music_hide_flyout_menu_taste_match_title">Ẩn menu \"Hoà trộn gu âm nhạc\"</string>
   <string name="morphe_music_hide_flyout_menu_add_to_listen_later_title">Ẩn menu \"Thêm vào danh sách chờ trong Các tập để nghe sau\"</string>
   <string name="morphe_music_hide_flyout_menu_add_to_queue_title">Ẩn menu \"Thêm vào danh sách chờ\"</string>
@@ -410,17 +368,9 @@ Tạm dừng crossfade để xem video ca nhạc có thể khiến một số vi
   <string name="morphe_music_hide_flyout_menu_unpin_from_speed_dial_title">Ẩn menu \"Bỏ ghim khỏi kệ Phát nhanh\"</string>
   <string name="morphe_music_hide_flyout_menu_view_song_credit_title">Ẩn menu \"Xem thông tin ghi công của bài hát\"</string>
   <!-- layout.startpage.changeStartPagePatch -->
-  <string name="morphe_change_start_page_title">Trang bắt đầu</string>
-  <string name="morphe_change_start_page_entry_default">Mặc định</string>
   <string name="morphe_change_start_page_entry_charts">Bảng xếp hạng</string>
   <string name="morphe_change_start_page_entry_episodes_for_later">Tập podcast để thưởng thức sau</string>
-  <string name="morphe_change_start_page_entry_explore">Khám phá</string>
-  <string name="morphe_change_start_page_entry_history">Lịch sử</string>
-  <string name="morphe_change_start_page_entry_library">Thư viện</string>
   <string name="morphe_change_start_page_entry_liked_music">Nhạc đã thích</string>
-  <string name="morphe_change_start_page_entry_playlists">Danh sách phát</string>
-  <string name="morphe_change_start_page_entry_search">Tìm kiếm</string>
-  <string name="morphe_change_start_page_entry_subscriptions">Kênh đăng ký</string>
   <!-- layout.orientation.forcePortraitOrientationPatch -->
   <string name="morphe_music_force_portrait_orientation_title">Luôn giữ hướng dọc</string>
   <string name="morphe_music_force_portrait_orientation_summary">Giữ ứng dụng ở hướng dọc khi thiết bị được xoay</string>
@@ -449,40 +399,25 @@ Tạm dừng crossfade để xem video ca nhạc có thể khiến một số vi
   <string name="morphe_music_hide_navigation_bar_library_button_title">Ẩn nút Thư viện</string>
   <!-- 'Upgrade' should be translated using the same localized wording YouTube Music displays for the tab. -->
   <string name="morphe_music_hide_navigation_bar_upgrade_button_title">Ẩn nút Nâng cấp</string>
-  <string name="morphe_music_show_navigation_bar_settings_button_title">Hiện nút Cài đặt</string>
-  <string name="morphe_music_show_navigation_bar_settings_button_type_title">Thao tác nút cài đặt</string>
   <string name="morphe_music_show_navigation_bar_settings_button_type_summary">Khi bật, bấm sẽ mở Cài đặt Morphe và nhấn giữ sẽ mở Cài đặt YouTube Music, tắt để đổi ngược lại</string>
-  <string name="morphe_music_hide_navigation_bar_title">Ẩn thanh điều hướng</string>
-  <string name="morphe_music_hide_navigation_bar_labels_title">Ẩn tên nút điều hướng</string>
-  <string name="morphe_music_navigation_bar_glass_title">Bật thanh điều hướng dạng kính</string>
   <string name="morphe_music_navigation_bar_glass_summary">Hiển thị thanh điều hướng dưới dạng một viên nang mờ, bo góc và nổi</string>
   <string name="morphe_music_navigation_bar_glass_size_title">Kích thước và kiểu dáng thanh điều hướng kính</string>
   <string name="morphe_music_navigation_bar_glass_size_summary">Điều chỉnh chiều cao, chiều rộng, khoảng cách nút, độ mờ và độ sáng viền của thanh điều hướng kính, kèm theo bản xem trước. Các nút không vừa với chiều rộng màn hình sẽ bị ẩn</string>
-  <string name="morphe_music_navigation_bar_glass_size_height">Chiều cao</string>
-  <string name="morphe_music_navigation_bar_glass_size_width">Chiều rộng tối đa</string>
-  <string name="morphe_music_navigation_bar_glass_size_button_spacing">Khoảng cách nút</string>
-  <string name="morphe_music_navigation_bar_glass_size_buttons_shown">Các nút hiển thị: %1$s trên %2$s</string>
-  <string name="morphe_music_navigation_bar_glass_opacity_title">Độ mờ</string>
-  <string name="morphe_music_navigation_bar_glass_rim_title">Độ sáng viền</string>
   <string name="morphe_music_navigation_bar_glass_blur_title">Độ mờ kính</string>
-  <string name="morphe_music_navigation_bar_glass_blur_summary">Mức độ mờ của trang phía sau thanh điều hướng kính (Android 14 trở lên). Ở mức 0 trang sẽ hiển thị sắc nét, và trước Android 14 trang sẽ bị che khuất</string>
+  <string name="morphe_music_navigation_bar_glass_blur_summary">Mức độ làm mờ của trang phía sau thanh điều hướng dạng kính (Android 12 trở lên). Tại mức 0, trang hiển thị sắc nét, và trước Android 12, trang sẽ bị che khuất</string>
   <string name="morphe_music_navigation_bar_glass_light_title">Kính sáng</string>
   <string name="morphe_music_navigation_bar_glass_light_summary">Nhuộm trắng thanh điều hướng kính thay vì màu tối để có hiệu ứng kính sáng và rõ hơn</string>
   <string name="morphe_music_navigation_bar_glass_album_tint_title">Đổ màu ảnh album</string>
   <string name="morphe_music_navigation_bar_glass_album_tint_summary">Đổ màu thanh điều hướng kính theo màu ảnh album của bài hát đang phát</string>
   <string name="morphe_music_navigation_bar_glass_hide_indicator_title">Ẩn chỉ báo nút đã chọn</string>
   <string name="morphe_music_navigation_bar_glass_hide_indicator_summary">Ẩn phần highlight bo tròn phía sau nút được chọn của thanh điều hướng kính</string>
-  <string name="morphe_music_miniplayer_screen_title">Trình phát thu nhỏ</string>
   <string name="morphe_music_miniplayer_screen_summary">Thay đổi kiểu dáng, các nút và cử chỉ của trình phát thu nhỏ</string>
   <string name="morphe_music_miniplayer_glass_title">Bật hiệu ứng kính</string>
   <string name="morphe_music_miniplayer_glass_summary">Hiển thị trình phát thu nhỏ dạng nổi như một thẻ kính bo tròn, bán trong suốt</string>
   <string name="morphe_music_miniplayer_glass_style_title">Kiểu dáng trình phát thu nhỏ kính</string>
   <string name="morphe_music_miniplayer_glass_style_summary">Điều chỉnh bán kính góc, lề ảnh bìa, độ sáng viền và độ mờ của trình phát thu nhỏ kính, kèm theo bản xem trước</string>
-  <string name="morphe_music_miniplayer_glass_corner_radius_title">Bán kính góc</string>
   <string name="morphe_music_miniplayer_glass_artwork_padding_title">Lề ảnh bìa</string>
-  <string name="morphe_music_miniplayer_glass_rim_title">Độ sáng viền</string>
-  <string name="morphe_music_miniplayer_glass_opacity_title">Độ mờ</string>
-  <string name="morphe_music_miniplayer_glass_blur_summary">Mức độ mờ của trang phía sau trình phát thu nhỏ kính (Android 14 trở lên). Ở mức 0 trang sẽ hiển thị sắc nét, và trước Android 14 trang sẽ bị che khuất</string>
+  <string name="morphe_music_miniplayer_glass_blur_summary">Mức độ làm mờ của trang phía sau trình phát thu nhỏ dạng kính (Android 12 trở lên). Tại mức 0, trang hiển thị sắc nét, và trước Android 12, trang sẽ bị che khuất</string>
   <string name="morphe_music_miniplayer_glass_light_summary">Đổ màu trắng cho trình phát thu nhỏ kính thay vì màu tối, để có hiệu ứng kính sáng và trong hơn</string>
   <string name="morphe_music_miniplayer_glass_album_tint_summary">Đổ màu trình phát thu nhỏ kính theo màu ảnh album của bài hát đang phát</string>
   <string name="morphe_music_miniplayer_glass_spinning_artwork_title">Xoay ảnh bìa</string>
@@ -498,9 +433,7 @@ Tạm dừng crossfade để xem video ca nhạc có thể khiến một số vi
   <string name="morphe_music_hide_activity_button_title">Ẩn nút Hoạt động</string>
   <!-- 'Ask Music' should be translated using the same localized wording YouTube Music displays for the tab. -->
   <string name="morphe_music_hide_ask_music_button_title">Ẩn nút \"Hỏi Music\"</string>
-  <string name="morphe_music_hide_cast_button_title">Ẩn nút Truyền</string>
   <string name="morphe_music_hide_history_button_title">Ẩn nút Lịch sử</string>
-  <string name="morphe_music_hide_search_button_title">Ẩn nút Tìm kiếm</string>
   <string name="morphe_music_hide_voice_search_button_title">Ẩn nút \"Tìm kiếm bằng giọng nói\"</string>
   <string name="morphe_music_hide_sound_search_button_title">Ẩn nút \"Tìm kiếm bằng âm thanh\"</string>
   <!-- interaction.scrobbling.scrobblingPatch -->
@@ -570,7 +503,6 @@ Tạm dừng crossfade để xem video ca nhạc có thể khiến một số vi
   <string name="morphe_music_soundproof_show_button_summary">Hiển thị một nút trên thanh trên cùng của trình phát để xem và bình chọn cùng cộng đồng cho nghệ sĩ hiện tại</string>
   <string name="morphe_music_soundproof_skip_ai_artists_title">Bỏ qua nghệ sĩ AI</string>
   <string name="morphe_music_soundproof_skip_ai_artists_summary">Tự động bỏ qua các bản nhạc có nghệ sĩ đạt ngưỡng AI bên dưới</string>
-  <string name="morphe_music_soundproof_toast_on_skip_title">Hiện thông báo bỏ qua</string>
   <string name="morphe_music_soundproof_toast_on_skip_summary">Hiển thị thông báo khi một bản nhạc bị tự động bỏ qua</string>
   <string name="morphe_music_soundproof_threshold_title">Ngưỡng phát hiện</string>
   <string name="morphe_music_soundproof_minimum_ai_percent_title">Số phiếu AI tối thiểu</string>
@@ -619,12 +551,12 @@ Cơ sở dữ liệu được cấp phép theo Giấy phép Cơ sở Dữ liệu
   <string name="morphe_music_lyrics_section_font_animation_title">Phông chữ và hiệu ứng</string>
   <string name="morphe_music_lyrics_section_text_formatting_title">Định dạng văn bản</string>
   <string name="morphe_music_lyrics_section_visibility_title">Khả năng hiển thị</string>
+  <string name="morphe_music_lyrics_section_cards_and_fullscreen_title">Thẻ và toàn màn hình</string>
   <string name="morphe_music_lyrics_section_sync_title">Đồng bộ</string>
   <string name="morphe_music_lyrics_section_panel_title">Bảng</string>
   <string name="morphe_music_lyrics_source_all_disabled">Tất cả nhà cung cấp bị vô hiệu hóa - lời ca tích hợp và lời nhúng</string>
   <string name="morphe_music_lyrics_source_reset_title">Đặt lại thứ tự nguồn cung cấp?</string>
   <string name="morphe_music_lyrics_source_reset_message">Khôi phục các nguồn cung cấp về thứ tự ưu tiên mặc định.</string>
-  <string name="morphe_music_lyrics_rime_dict_title">Danh sách từ Rime</string>
   <string name="morphe_music_lyrics_rime_dict_empty">"Từ điển Rime cũng cần UniDict: trong nhà cung cấp Từ điển ngoại tuyến, chọn \"Ký tự tiếng Trung và tiếng Quảng Đông (UniDict)\" và để nó hoàn tất việc tải xuống trước. Nếu không có nó, một danh sách chỉ đọc ký tự sẽ không cho kết quả đọc.
 
 Chọn các danh sách mà Từ điển Rime nên đọc, sau đó nhấn Lưu để tải xuống chúng. Một danh sách bạn đã thêm sẽ bị xóa khi bạn bỏ chọn nó.
@@ -634,12 +566,10 @@ Mỗi danh sách là bảng từ-nghe của riêng bạn, một tệp .dict.yaml
 典 din2
 Cột đầu tiên là từ, cột thứ hai là cách đọc; các cột và dòng bổ sung không có tab sẽ bị bỏ qua."</string>
   <string name="morphe_music_lyrics_rime_dict_no_table">Không có danh sách từ Rime nào được chọn cho ngôn ngữ ở trên. Nhấn tên này để chọn một danh sách, hoặc chọn một ngôn ngữ có danh sách</string>
-  <string name="morphe_music_lyrics_rime_dict_add">Thêm</string>
   <string name="morphe_music_lyrics_rime_dict_add_title">Thêm Danh sách từ Rime</string>
   <string name="morphe_music_lyrics_rime_dict_add_hint">Một tệp .dict.yaml, hoặc một tệp zip chứa tệp đó, với các dòng như 字 ham và 典 din2. Danh sách sẽ được tải khi bạn đánh dấu chọn và nhấn Lưu, và bạn có thể tự kiểm tra giấy phép của tệp đó</string>
   <string name="morphe_music_lyrics_rime_dict_field_code">Mã ngôn ngữ</string>
   <string name="morphe_music_lyrics_rime_dict_field_code_hint">Hai hoặc ba chữ cái, như hak hoặc wuu</string>
-  <string name="morphe_music_lyrics_rime_dict_field_label">Tên</string>
   <string name="morphe_music_lyrics_rime_dict_field_label_hint">Hiển thị dưới âm đọc, như Hakka (Meixian)</string>
   <string name="morphe_music_lyrics_rime_dict_field_url">Địa chỉ danh sách từ</string>
   <string name="morphe_music_lyrics_rime_dict_field_url_hint">URL https:// của tệp .dict.yaml hoặc file zip của nó</string>
@@ -676,14 +606,16 @@ Cột đầu tiên là từ, cột thứ hai là cách đọc; các cột và d�
   <string name="morphe_music_lyrics_cache_ai_section_category_title">Bộ nhớ đệm phần AI</string>
   <string name="morphe_music_lyrics_cache_clear_ai_section_title">Xóa Bộ nhớ đệm Phần AI</string>
   <string name="morphe_music_lyrics_cache_ai_section_summary">%1$s MB (%2$d bộ phần)</string>
+  <string name="morphe_music_lyrics_cache_card_ai_category_title">Bộ nhớ đệm AI của thẻ</string>
+  <string name="morphe_music_lyrics_cache_clear_card_ai_title">Xóa bộ nhớ đệm AI của thẻ</string>
+  <string name="morphe_music_lyrics_cache_card_ai_summary">%1$s MB (%2$d mục)</string>
+  <string name="morphe_music_lyrics_cache_confirm_card_ai">Xóa %1$s MB (%2$d mục) bộ nhớ đệm của thẻ từ khóa và câu chuyện được lưu trên thiết bị này?</string>
   <string name="morphe_music_lyrics_cache_offset_category_title">Bộ nhớ đệm Độ lệch Tạm thời</string>
   <string name="morphe_music_lyrics_cache_clear_offset_title">Xóa Bộ nhớ đệm Độ lệch Tạm thời</string>
   <string name="morphe_music_lyrics_cache_offset_summary">%2$d độ lệch bản nhạc đã lưu</string>
   <string name="morphe_music_lyrics_cache_total_category_title">Tổng dung lượng bộ nhớ đệm</string>
   <string name="morphe_music_lyrics_cache_clear_all_title">Xóa tất cả bộ nhớ đệm</string>
   <string name="morphe_music_lyrics_cache_total_summary">%1$s MB (%2$d mục)</string>
-  <string name="morphe_music_lyrics_cache_clear_action">Xóa</string>
-  <string name="morphe_music_lyrics_cache_close_action">Đóng</string>
   <string name="morphe_music_lyrics_cache_confirm_lyrics">Xóa %1$s MB (%2$d bài hát) lời nhạc được lưu trong bộ nhớ đệm trên thiết bị này?</string>
   <string name="morphe_music_lyrics_cache_confirm_translation">Xóa %1$s MB (%2$d bản dịch) được lưu trong bộ nhớ đệm trên thiết bị này?</string>
   <string name="morphe_music_lyrics_cache_confirm_transliteration">Xóa %1$s MB (%2$d bản phiên âm) được lưu trong bộ nhớ đệm trên thiết bị này?</string>
@@ -758,6 +690,9 @@ Cookie bắt buộc: SID, HSID, SSID, SAPISID, __Secure-3PAPISID, __Secure-1PAPI
   <string name="morphe_music_lyrics_show_current_button_summary">Khi cuộn lời nhạc bằng tay, hiển thị một nút để quay lại dòng đang được hát</string>
   <string name="morphe_music_lyrics_show_fullscreen_button_title">Hiển thị nút toàn màn hình</string>
   <string name="morphe_music_lyrics_show_fullscreen_button_summary">Khi cuộn lời bài hát bằng tay, sẽ hiển thị một nút để mở rộng lời bài hát ra toàn màn hình</string>
+  <string name="morphe_music_lyrics_fullscreen_landscape_cover_title">Ảnh bìa ở chế độ toàn màn hình ngang</string>
+  <string name="morphe_music_lyrics_fullscreen_landscape_cover_summary">Hiển thị ảnh bìa album bên cạnh lời bài hát ở chế độ ngang; tắt để lời bài hát sử dụng toàn bộ chiều rộng</string>
+  <string name="morphe_music_lyrics_cover_style_toast">Kiểu ảnh bìa:</string>
   <string name="morphe_music_lyrics_fullscreen_enter">Lời bài hát toàn màn hình</string>
   <string name="morphe_music_lyrics_fullscreen_exit">Thoát toàn màn hình</string>
   <string name="morphe_music_lyrics_allow_transliteration_title">Cho phép phiên âm</string>
@@ -766,7 +701,6 @@ Cookie bắt buộc: SID, HSID, SSID, SAPISID, __Secure-3PAPISID, __Secure-1PAPI
   <string name="morphe_music_lyrics_local_romanization_download_started">Đang tải xuống từ điển âm đọc…</string>
   <string name="morphe_music_lyrics_local_romanization_dict_ready">Cách đọc đã sẵn sàng (%s mục)</string>
   <string name="morphe_music_lyrics_local_romanization_dict_failed">Tải xuống thất bại - hãy tắt và bật lại để thử lại</string>
-  <string name="morphe_music_lyrics_local_romanization_download_confirm_title">Từ điển ngoại tuyến</string>
   <string name="morphe_music_lyrics_local_romanization_dict_ja_parent">Tiếng Nhật</string>
   <string name="morphe_music_lyrics_local_romanization_dict_zh_parent">Tiếng Trung</string>
   <string name="morphe_music_lyrics_local_romanization_dict_kuromoji">Kuromoji (~17 MB) — bộ phân tích hình thái &amp; ruby nhanh</string>
@@ -785,8 +719,6 @@ Cookie bắt buộc: SID, HSID, SSID, SAPISID, __Secure-3PAPISID, __Secure-1PAPI
   <string name="morphe_music_lyrics_custom_font_invalid">Tệp phông chữ không hợp lệ hoặc không được hỗ trợ (yêu cầu .ttf hoặc .otf)</string>
   <string name="morphe_music_lyrics_share_preview_title">Chia sẻ lời bài hát</string>
   <string name="morphe_music_lyrics_share_button">Chia sẻ</string>
-  <string name="morphe_music_lyrics_copy">Sao chép</string>
-  <string name="morphe_music_lyrics_share_cancel">Hủy</string>
   <string name="morphe_music_lyrics_share_select_hint">Nhấn chọn 1–5 dòng</string>
   <string name="morphe_music_lyrics_share_max_lines">Tối đa 5 dòng</string>
   <string name="morphe_music_lyrics_share_failed">Không thể tạo thẻ chia sẻ lời bài hát</string>
@@ -798,7 +730,57 @@ Cookie bắt buộc: SID, HSID, SSID, SAPISID, __Secure-3PAPISID, __Secure-1PAPI
   <string name="morphe_music_lyrics_share_layer_romaji">Romaji</string>
   <string name="morphe_music_lyrics_share_layer_translate">Dịch</string>
   <string name="morphe_music_lyrics_share_layer_bg">Nền</string>
+  <string name="morphe_music_lyrics_share_layer_date">Ngày</string>
+  <string name="morphe_music_lyrics_share_layer_time">Thời gian</string>
+  <string name="morphe_music_lyrics_share_time_clock">Thời gian đồng hồ</string>
+  <string name="morphe_music_lyrics_share_time_period">Khoảng thời gian trong ngày (chiều)</string>
+  <string name="morphe_music_lyrics_share_time_literary">Thời gian văn chương</string>
+  <string name="morphe_music_lyrics_share_time_literary_00_02">Đêm đen</string>
+  <string name="morphe_music_lyrics_share_time_literary_02_04">Đêm muộn</string>
+  <string name="morphe_music_lyrics_share_time_literary_04_06">Hừng đông</string>
+  <string name="morphe_music_lyrics_share_time_literary_06_08">Sáng sớm</string>
+  <string name="morphe_music_lyrics_share_time_literary_08_11">Buổi sáng</string>
+  <string name="morphe_music_lyrics_share_time_literary_11_13">Chính ngọ</string>
+  <string name="morphe_music_lyrics_share_time_literary_13_15">Buổi chiều</string>
+  <string name="morphe_music_lyrics_share_time_literary_15_17">Chiều muộn</string>
+  <string name="morphe_music_lyrics_share_time_literary_17_18">Hoàng hôn</string>
+  <string name="morphe_music_lyrics_share_time_literary_18_19">Buổi tối</string>
+  <string name="morphe_music_lyrics_share_time_literary_19_21">Chạng vạng</string>
+  <string name="morphe_music_lyrics_share_time_literary_21_00">Đêm khuya</string>
+  <string name="morphe_music_lyrics_share_layer_weekday">Ngày trong tuần</string>
+  <string name="morphe_music_lyrics_share_guess">Đoán</string>
+  <string name="morphe_music_lyrics_share_guess_prompt">Đoán xem đây là bài hát nào?</string>
+  <string name="morphe_music_lyrics_share_guess_caption">Đoán tên bài hát! Câu hỏi ở đây.</string>
+  <string name="morphe_music_lyrics_share_mode_lyrics">Lời nhạc</string>
+  <string name="morphe_music_lyrics_share_mode_story">Tin</string>
+  <string name="morphe_music_lyrics_share_mode_word_cloud">Đám mây từ ngữ</string>
+  <string name="morphe_music_lyrics_share_layer_keyword">Từ khóa</string>
+  <string name="morphe_music_lyrics_share_layer_mood">Tâm trạng</string>
+  <string name="morphe_music_lyrics_share_layer_story_text">Tin</string>
+  <string name="morphe_music_lyrics_share_layer_hook">Hook</string>
+  <string name="morphe_music_lyrics_share_layer_source">Nguồn</string>
+  <string name="morphe_music_lyrics_share_layer_background">Nền</string>
+  <string name="morphe_music_lyrics_share_layer_imagery">Hình ảnh</string>
+  <string name="morphe_music_lyrics_share_keyword_loading">Đang trích xuất từ khóa…</string>
+  <string name="morphe_music_lyrics_share_keyword_failed">Không thể trích xuất từ khóa</string>
+  <string name="morphe_music_lyrics_share_word_cloud_loading">Đang xây dựng đám mây từ…</string>
+  <string name="morphe_music_lyrics_share_word_cloud_empty">Không có từ nào để tạo đám mây</string>
+  <string name="morphe_music_lyrics_word_cloud_stopwords_title">Từ dừng của Đám mây từ</string>
+  <string name="morphe_music_lyrics_word_cloud_stopwords_summary">Các từ bị bỏ qua bởi đám mây từ cục bộ. Nhấn để chỉnh sửa</string>
+  <string name="morphe_music_lyrics_word_cloud_stopwords_label">Các từ bị bỏ qua (cách nhau bởi dấu phẩy, khoảng trắng hoặc dòng)</string>
+  <string name="morphe_music_lyrics_word_cloud_proper_nouns_title">Danh từ riêng của Đám mây từ</string>
+  <string name="morphe_music_lyrics_word_cloud_proper_nouns_summary">Các tên bị loại khỏi đám mây từ cục bộ. Nhấn để chỉnh sửa</string>
+  <string name="morphe_music_lyrics_word_cloud_proper_nouns_label">Danh từ riêng (cách nhau bằng dấu phẩy, khoảng trắng hoặc xuống dòng)</string>
+  <string name="morphe_music_lyrics_cover_style_params_title">Thông số Phong cách Ảnh bìa</string>
+  <string name="morphe_music_lyrics_cover_style_params_summary">Tất cả các thông số cài đặt sẵn của ảnh bìa trong một tệp JSON. Nhấn để chỉnh sửa</string>
+  <string name="morphe_music_lyrics_cover_style_params_label">JSON Thông số</string>
+  <string name="morphe_music_lyrics_share_story_loading">Đang tạo story…</string>
+  <string name="morphe_music_lyrics_share_story_failed">Không thể tạo story</string>
+  <string name="morphe_music_lyrics_story_source_lyrics">Hình ảnh lời nhạc</string>
+  <string name="morphe_music_lyrics_share_source_line">Được tạo từ %1$s</string>
+  <string name="morphe_music_lyrics_share_source_ai_line">Được tạo bởi AI</string>
   <string name="morphe_music_lyrics_share_custom_color">Tùy chỉnh màu</string>
+  <string name="morphe_music_lyrics_share_text_color">Màu văn bản lời bài hát</string>
   <string name="morphe_music_lyrics_share_photo_failed">Không thể tải hình ảnh đã chọn</string>
   <string name="morphe_music_lyrics_share_card_cta">Chia sẻ thẻ</string>
   <string name="morphe_music_lyrics_copy_text_cta">Sao chép văn bản</string>
@@ -811,6 +793,8 @@ Cookie bắt buộc: SID, HSID, SSID, SAPISID, __Secure-3PAPISID, __Secure-1PAPI
   <string name="morphe_music_lyrics_local_romanization_dict_chinese">Từ tiếng Trung (pinyin-pro, ~17 MB)</string>
   <string name="morphe_music_lyrics_local_romanization_dict_jieba">Phân đoạn từ tiếng Trung (jieba, ~5 MB)</string>
   <string name="morphe_music_lyrics_local_romanization_dict_cldr">Phiên âm ngôn ngữ Hy Lạp, Cyrillic Slavơ (bao gồm Nga, Ukraina, Bungari, Serbia, Belarus, Macedonia), Georgia, Armenia, Hebrew, Ả Rập, Amharic và Syriac (CLDR, ~0.5 MB)</string>
+  <string name="morphe_music_lyrics_local_romanization_dict_stopwords_iso">Stopwords ISO: các từ chức năng cho 58 ngôn ngữ, được sử dụng bởi word cloud (~0.2 MB)</string>
+  <string name="morphe_music_lyrics_local_romanization_dict_proper_nouns">Danh từ riêng: tên người, địa điểm và tổ chức trong hơn 400 ngôn ngữ, được sử dụng bởi word cloud (~68 MB)</string>
   <string name="morphe_music_lyrics_local_romanization_dict_building">Đang đọc %1$s: %2$s%%</string>
   <string name="morphe_music_lyrics_show_refresh_button_title">Hiển thị nút Làm mới</string>
   <string name="morphe_music_lyrics_show_refresh_button_summary">Chạm để chuyển sang ứng viên lời tiếp theo; nhấn giữ để tìm kiếm lời theo tên bài hát và nghệ sĩ</string>
@@ -824,8 +808,11 @@ Cookie bắt buộc: SID, HSID, SSID, SAPISID, __Secure-3PAPISID, __Secure-1PAPI
   <string name="morphe_music_lyrics_written_by">Viết bởi: %s</string>
   <string name="morphe_music_lyrics_word_sync_title">Đánh dấu các từ hoặc âm tiết đồng bộ</string>
   <string name="morphe_music_lyrics_word_sync_summary">Ưu tiên lời bài hát từng từ khi có sẵn. Khi lời bài hát có thời gian cho từng từ, đánh dấu từng từ hoặc âm tiết theo nhạc</string>
-  <string name="morphe_music_lyrics_word_smooth_sweep_title">Hoạt ảnh từ đồng bộ mượt mà</string>
-  <string name="morphe_music_lyrics_word_smooth_sweep_summary">Làm nổi bật mỗi từ bằng hiệu ứng quét nhẹ, phát sáng và nâng nhẹ khi được hát. Tắt để tiết kiệm pin hoặc để hiển thị sắc nét hơn trên các thiết bị chậm hơn</string>
+  <string name="morphe_music_lyrics_word_animation_mode_title">Kiểu làm nổi bật từ</string>
+  <string name="morphe_music_lyrics_word_anim_smooth">Chuyển tiếp mượt mà và phát sáng</string>
+  <string name="morphe_music_lyrics_word_anim_sharp">Chuyển tiếp sắc nét</string>
+  <string name="morphe_music_lyrics_word_anim_character">Ranh giới ký tự</string>
+  <string name="morphe_music_lyrics_word_anim_karaoke">Karaoke</string>
   <string name="morphe_music_lyrics_spring_scroll_title">Sử dụng cuộn lò xo</string>
   <string name="morphe_music_lyrics_spring_scroll_summary">Cuộn lời nhạc với vật lý lò xo, và di chuyển mỗi dòng một chút sau dòng phía trên. Tắt để tiết kiệm pin trên các thiết bị chậm hơn</string>
   <string name="morphe_music_lyrics_relax_scroll_title">Cuộn thư giãn</string>
@@ -852,6 +839,21 @@ Cookie bắt buộc: SID, HSID, SSID, SAPISID, __Secure-3PAPISID, __Secure-1PAPI
   <string name="morphe_music_lyrics_mediasession_summary">Hiển thị dòng hiện tại trên màn hình khóa, Android Auto và Bluetooth</string>
   <string name="morphe_music_lyrics_miniplayer_title">Hiển thị Lời bài hát trong Miniplayer</string>
   <string name="morphe_music_lyrics_miniplayer_summary">Hiển thị dòng hiện tại trong trình phát nhỏ, với tiêu đề bài hát được chuyển xuống phần phụ đề</string>
+  <string name="morphe_music_lyrics_player_live_title">Hiển thị lời bài hát trực tiếp bên dưới tiêu đề bài hát</string>
+  <string name="morphe_music_lyrics_player_live_summary">Hiển thị bản xem trước karaoke một dòng đồng bộ bên dưới tiêu đề bài hát và nghệ sĩ. Chỉ theo dõi bản dịch đang hoạt động, chỉ phiên âm hoặc chế độ kép</string>
+  <string name="morphe_music_lyrics_player_live_fetching">Đang lấy lời bài hát</string>
+  <string name="morphe_music_lyrics_player_live_gap_intro_1">Bài hát đang bắt đầu</string>
+  <string name="morphe_music_lyrics_player_live_gap_intro_2">Nhạc đang bắt đầu</string>
+  <string name="morphe_music_lyrics_player_live_gap_intro_3">Giới thiệu</string>
+  <string name="morphe_music_lyrics_player_live_gap_intro_4">Sẽ bắt đầu sớm</string>
+  <string name="morphe_music_lyrics_player_live_gap_interlude_1">Nhạc cụ</string>
+  <string name="morphe_music_lyrics_player_live_gap_interlude_2">Đoạn nghỉ nhạc cụ</string>
+  <string name="morphe_music_lyrics_player_live_gap_interlude_3">Đoạn nghỉ nhạc</string>
+  <string name="morphe_music_lyrics_player_live_gap_interlude_4">Nhạc đệm</string>
+  <string name="morphe_music_lyrics_player_live_gap_outro_1">Lời nhạc đã kết thúc</string>
+  <string name="morphe_music_lyrics_player_live_gap_outro_2">Kết thúc lời bài hát</string>
+  <string name="morphe_music_lyrics_player_live_gap_outro_3">Nhạc dạo kết</string>
+  <string name="morphe_music_lyrics_player_live_gap_outro_4">Kết bài</string>
   <string name="morphe_music_lyrics_mini_track_format_title">Định dạng tiêu đề bài hát/nghệ sĩ</string>
   <string name="morphe_music_lyrics_mini_track_format_summary">Định dạng của bản nhạc được hiển thị cùng với lời bài hát trong miniplayer và MediaSession. {t} là tiêu đề, {a} là nghệ sĩ và {v} là phiên bản, chẳng hạn như Acoustic, khi nguồn lời bài hát cung cấp. Văn bản giữa hai dấu hai chấm chỉ được hiển thị khi mọi biến bên trong nó có giá trị; viết \\: cho dấu hai chấm thông thường. Mỗi dòng được hiển thị lần lượt, chuyển tiếp bất cứ khi nào lời bài hát thay đổi</string>
   <string name="morphe_music_lyrics_mini_encapsulation_title">Định dạng dòng lời bài hát</string>
@@ -903,18 +905,15 @@ Nhấn đúp vào bên dưới để ghi lại một phân đoạn SponsorBlock"
   <string name="morphe_music_lyrics_translated_by_google">Được dịch bởi Google</string>
   <string name="morphe_music_lyrics_romanized_by_google">Được chuyển tự bởi Google</string>
   <string name="morphe_music_lyrics_translated_by_ai">Dịch bởi %s</string>
-  <string name="morphe_music_lyrics_romanized_by_ai">Phiên âm bởi %s</string>
-  <string name="morphe_music_lyrics_romanized_by_local">Latin hóa bởi %s</string>
+  <string name="morphe_music_lyrics_romanized_by">La Mã hóa bởi %s</string>
   <string name="morphe_music_lyrics_with_ruby_provider">%1$s (với %2$s)</string>
   <!-- Tappable label under the lyrics that turns the translation on. -->
   <string name="morphe_music_lyrics_translate_hide">Đã dịch</string>
-  <string name="morphe_music_lyrics_translation_language_title">Ngôn ngữ bản dịch</string>
   <string name="morphe_music_lyrics_romanize_language_title">Ngôn ngữ latin hóa hoặc phiên âm</string>
   <string name="morphe_music_lyrics_translation_target_language">"Ngôn ngữ đích của bản dịch:
 %s"</string>
   <string name="morphe_music_lyrics_romanization_target_language">"Ngôn ngữ đích của phiên âm latin hoặc chuyển tự:
 %s"</string>
-  <string name="morphe_music_lyrics_translating">Đang dịch…</string>
   <string name="morphe_music_lyrics_translate_failed">Không thể dịch lời bài hát</string>
   <string name="morphe_music_lyrics_romanize_hide">Đã chuyển tự</string>
   <string name="morphe_romanize_language_DEFAULT">Tự động</string>
@@ -922,7 +921,6 @@ Nhấn đúp vào bên dưới để ghi lại một phân đoạn SponsorBlock"
   <string name="morphe_music_lyrics_romanize_failed">Không thể chuyển tự lời bài hát</string>
   <string name="morphe_music_lyrics_romanize_language_none">Không</string>
   <string name="morphe_music_lyrics_ruby_language_title">Ngôn ngữ Ruby đích</string>
-  <string name="morphe_music_lyrics_translate_only">Chỉ bản dịch</string>
   <string name="morphe_music_lyrics_romanize_only">Chỉ phiên âm</string>
   <string name="morphe_music_lyrics_dual_only">Chế độ kép</string>
   <string name="morphe_music_lyrics_copied">Đã sao chép vào bảng nhớ tạm</string>
@@ -966,6 +964,10 @@ Lời bài hát đến từ các dịch vụ bên thứ ba không liên quan, t�
   <string name="morphe_music_lyrics_romanization_provider_icu">Bộ chuyển tự ICU</string>
   <string name="morphe_music_lyrics_use_ai_section_title">Phát hiện phần bằng AI</string>
   <string name="morphe_music_lyrics_use_ai_section_summary">Chỉ được sử dụng khi nhà cung cấp không gửi nhãn phần như Chorus hoặc Verse, do mô hình tương thích OpenAI của bạn phát hiện. Chỉnh sửa hàng cũng sẽ mở lời nhắc của nó</string>
+  <string name="morphe_music_lyrics_share_use_ai_title">AI cho thẻ chia sẻ</string>
+  <string name="morphe_music_lyrics_share_use_ai_summary">Tóm tắt lời bài hát đã chọn thành một câu chuyện và trích xuất các yếu tố từ khóa cho thẻ Câu chuyện. Chỉnh sửa hàng để cấu hình điểm cuối tương thích với OpenAI dùng chung và hai câu lệnh nhắc của nó</string>
+  <string name="morphe_music_lyrics_ai_config_story_prompt_label">Câu lệnh nhắc Câu chuyện</string>
+  <string name="morphe_music_lyrics_ai_config_keyword_prompt_label">Câu lệnh nhắc Từ khóa</string>
   <string name="morphe_music_lyrics_ai_config_base_url_hint">URL điểm cuối API (ví dụ: https://api.openai.com/v1/chat/completions, https://api.anthropic.com/v1/chat/completions, https://generativelanguage.googleapis.com/v1beta/openai/chat/completions)</string>
   <string name="morphe_music_lyrics_ai_prompt_dialog_hint">Trình giữ chỗ: {task}, {language}, {title}, {artist}, {count}, {lines}. Những trình giữ chỗ không xác định sẽ được giữ nguyên như khi nhập</string>
   <string name="morphe_music_lyrics_ai_prompt_toast_endpoint_invalid">Đã lưu cài đặt, nhưng điểm cuối AI hiện chưa khả dụng</string>
@@ -975,7 +977,7 @@ Lời bài hát đến từ các dịch vụ bên thứ ba không liên quan, t�
   <string name="morphe_music_lyrics_ai_config_status_invalid">Cài đặt chưa đầy đủ hoặc bị nhà cung cấp từ chối</string>
   <string name="morphe_music_lyrics_ai_config_status_validating">Đang kiểm tra kết nối…</string>
   <string name="morphe_music_lyrics_ai_config_status_connected">%1$s: Đã kết nối! (%2$s)</string>
-  <string name="morphe_music_lyrics_ai_config_status_failed">%s: Kết nối thất bại. Hãy kiểm tra cài đặt.</string>
+  <string name="morphe_music_lyrics_ai_config_status_failed_reason">Kết nối thất bại: %s</string>
   <string name="morphe_music_lyrics_ai_config_test_connection">Kiểm tra kết nối</string>
   <string name="morphe_music_lyrics_ai_config_fetching_models">Đang tải các mô hình…</string>
   <string name="morphe_music_lyrics_ai_config_fetch_models">Lấy danh sách mô hình</string>
@@ -1003,4 +1005,96 @@ Lời bài hát đến từ các dịch vụ bên thứ ba không liên quan, t�
   <!-- misc.spoof.appversion.spoofAppVersionPatch -->
   <string name="morphe_music_spoof_app_version_target_entry_8_23_51">8.23.51 - Vô hiệu hóa biểu tượng đậm</string>
   <string name="morphe_music_spoof_app_version_target_entry_9_13_51">9.13.51 - Khôi phục các tab Tiếp theo, Lời nhạc và Liên quan trong trình phát</string>
+  <!-- Shared YouTube Music strings -->
+  <string name="morphe_music_manage">Quản lý</string>
+  <string name="morphe_music_opacity_title">Độ mờ</string>
+  <string name="morphe_music_rim_brightness_title">Độ sáng viền</string>
+  <!-- Title of the row added to playlist menus, the filter button, and the Tags header. -->
+  <string name="morphe_music_tags">Thẻ</string>
+  <string name="morphe_crossfade_duration_1500ms">1.5 giây</string>
+  <string name="morphe_crossfade_duration_150ms">150 mili giây</string>
+  <string name="morphe_crossfade_duration_400ms">400 mili giây</string>
+  <string name="morphe_crossfade_duration_600ms">600 mili giây</string>
+  <string name="morphe_crossfade_duration_800ms">800 mili giây</string>
+  <string name="morphe_music_crossfade_cast_disclaimer_dialog_title">Chuyển bài khi đang truyền</string>
+  <string name="morphe_music_crossfade_cast_disclaimer_message">Hiệu ứng chuyển bài không được hỗ trợ khi đang truyền. Bạn vẫn có thể truyền, và các bài hát sẽ thay đổi mà không có hiệu ứng chuyển bài cho đến khi bạn dừng truyền.</string>
+  <string name="morphe_music_crossfade_on_seek_title">Chuyển bài khi tua</string>
+  <string name="morphe_music_crossfade_on_seek_summary">Hòa âm vào vị trí mới khi bạn tua, thay vì nhảy trực tiếp</string>
+  <string name="morphe_music_crossfade_pause_fade_title">Nhạt dần khi tạm dừng</string>
+  <string name="morphe_music_crossfade_pause_fade_summary">Giảm âm lượng mượt mà trước khi tạm dừng, bao gồm cả khi ứng dụng khác bắt đầu phát âm thanh</string>
+  <string name="morphe_music_crossfade_pause_fade_duration_title">Thời lượng mờ dần khi tạm dừng và tiếp tục</string>
+  <string name="morphe_music_crossfade_resume_fade_title">Hiệu ứng mờ dần khi tiếp tục</string>
+  <string name="morphe_music_crossfade_resume_fade_summary">Tăng âm lượng mượt mà khi tiếp tục phát sau khi tạm dừng</string>
+  <string name="morphe_music_crossfade_seek_duration_title">Thời gian chuyển bài khi tua</string>
+  <string name="morphe_music_crossfade_setup_dialog_message">"Hiệu ứng chuyển bài phát hai bài hát cùng lúc, điều mà trình phát hiện tại không thể thực hiện. Nó yêu cầu bật 'Giả lập luồng video' với trình khách 'TV Simply'.
+
+Bật hiệu ứng chuyển bài sẽ thay đổi các cài đặt này cho bạn. Ứng dụng sẽ khởi động lại khi bạn thoát khỏi cài đặt."</string>
+  <string name="morphe_music_crossfade_setup_dialog_confirm">Bật</string>
+  <string name="morphe_music_crossfade_setup_dialog_potoken">Nhà cung cấp PoToken bên ngoài (PotHelper) sẽ không được sử dụng khi \'Giả lập luồng video\' đang bật.</string>
+  <string name="morphe_music_crossfade_setup_dialog_title">Thiết lập hiệu ứng chuyển bài</string>
+  <string name="morphe_music_crossfade_setup_unavailable_message">Hiệu ứng chuyển bài cần bản vá \'Giả lập luồng video\'. Hãy vá lại ứng dụng cùng với bản vá này.</string>
+  <string name="morphe_music_discord_rpc_screen_title">Discord Rich Presence</string>
+  <string name="morphe_music_discord_rpc_about_summary">"Discord Rich Presence hiển thị bài hát đang phát trên hồ sơ Discord của bạn
+
+Nếu ứng dụng Discord được cài đặt trên thiết bị này, nó sẽ hiển thị bài hát trên tài khoản đang đăng nhập. Nếu không, hãy đăng nhập bằng tài khoản Discord của bạn
+
+Nếu bài hát không hiển thị, hãy bật \"Chia sẻ hoạt động được phát hiện với người khác\" trong cài đặt Quyền riêng tư Hoạt động của Discord
+
+Để duy trì hoạt động trong khi phát trong nền, hãy đặt mức sử dụng pin của YouTube Music thành \"Không hạn chế\""</string>
+  <string name="morphe_music_discord_rpc_account_title">Tài khoản Discord</string>
+  <string name="morphe_music_discord_rpc_account_login_failed">Không thể đăng nhập vào Discord: %s</string>
+  <string name="morphe_music_discord_rpc_account_no_browser">Không thể đăng nhập vào Discord, không có trình duyệt web nào được cài đặt</string>
+  <string name="morphe_music_discord_rpc_account_summary_discord_app">Không cần thiết, ứng dụng Discord trên thiết bị này hiển thị bài hát. Chạm để vẫn đăng nhập</string>
+  <string name="morphe_music_discord_rpc_account_summary_logged_in">Đã đăng nhập với tư cách %s</string>
+  <string name="morphe_music_discord_rpc_account_summary_logged_out">Chưa đăng nhập. Chạm để đăng nhập</string>
+  <string name="morphe_music_discord_rpc_activity_name_title">Tên hoạt động</string>
+  <string name="morphe_music_discord_rpc_activity_name_entry_artist">Nghệ sĩ</string>
+  <string name="morphe_music_discord_rpc_activity_name_entry_song_title">Tiêu đề bài hát</string>
+  <string name="morphe_music_discord_rpc_button_label_title">Nhãn nút</string>
+  <string name="morphe_music_discord_rpc_button_label_summary">Văn bản của nút dùng để mở bài hát</string>
+  <string name="morphe_music_discord_rpc_details_template_title">Dòng đầu tiên</string>
+  <string name="morphe_music_discord_rpc_details_template_summary">Trình giữ chỗ: {song.name}, {artist.name}, {album.name}</string>
+  <string name="morphe_music_discord_rpc_display_category_title">Hiển thị</string>
+  <string name="morphe_music_discord_rpc_enabled_title">Bật Discord Rich Presence</string>
+  <string name="morphe_music_discord_rpc_hide_when_paused_title">Ẩn khi tạm dừng</string>
+  <string name="morphe_music_discord_rpc_hide_when_paused_summary">Xóa bản nhạc khỏi hồ sơ của bạn khi đang tạm dừng phát</string>
+  <string name="morphe_music_discord_rpc_metadata_cleanup_title">Dọn dẹp siêu dữ liệu</string>
+  <string name="morphe_music_discord_rpc_metadata_cleanup_summary">Loại bỏ các nội dung gây nhiễu như \"Official Video\", \"Remastered\" và \"- Topic\"</string>
+  <string name="morphe_music_discord_rpc_show_album_title">Hiển thị tên album</string>
+  <string name="morphe_music_discord_rpc_show_album_summary">Hiển thị tên album cùng với ảnh bìa</string>
+  <string name="morphe_music_discord_rpc_show_buttons_title">Hiển thị nút</string>
+  <string name="morphe_music_discord_rpc_show_buttons_summary">Hiển thị nút mở bản nhạc trong YouTube Music</string>
+  <string name="morphe_music_discord_rpc_show_timestamps_title">Hiện dấu thời gian</string>
+  <string name="morphe_music_discord_rpc_show_timestamps_summary">Hiển thị thời gian đã trôi qua và thời gian còn lại của bản nhạc</string>
+  <string name="morphe_music_discord_rpc_state_template_title">Dòng thứ hai</string>
+  <string name="morphe_music_discord_rpc_state_template_summary">Trình giữ chỗ: {song.name}, {artist.name}, {album.name}</string>
+  <string name="morphe_music_discord_rpc_templates_category_title">Văn bản</string>
+  <string name="morphe_music_lyrics_word_smooth_sweep_title">Hoạt ảnh từ đồng bộ mượt mà</string>
+  <string name="morphe_music_lyrics_word_smooth_sweep_summary">Làm nổi bật mỗi từ bằng hiệu ứng quét nhẹ, phát sáng và nâng nhẹ khi được hát. Tắt để tiết kiệm pin hoặc để hiển thị sắc nét hơn trên các thiết bị chậm hơn</string>
+  <!-- misc.musiclinks.openMusicLinksPatch -->
+  <!-- Name of the share target in the system share sheet. -->
+  <string name="morphe_music_open_music_links_share_label">Phát trên YouTube Music</string>
+  <string name="morphe_music_open_music_links_searching">Đang tìm kiếm trên YouTube Music</string>
+  <string name="morphe_music_open_music_links_not_found">Không tìm thấy trên YouTube Music</string>
+  <string name="morphe_music_open_music_links_no_link">Không tìm thấy liên kết Spotify, Apple Music hoặc Deezer</string>
+  <string name="morphe_music_background_audio_video_search_title">Tìm kiếm trong nền</string>
+  <string name="morphe_music_background_audio_video_search_summary">Tìm kiếm phiên bản khác của mỗi bản nhạc trong khi đang phát để chuyển đổi nhanh hơn và một dấu chấm trên nút chuyển cho biết đã tìm thấy video âm nhạc. Sử dụng nhiều dữ liệu và pin hơn</string>
+  <string name="morphe_music_background_audio_video_wifi_only_title">Chỉ tìm kiếm qua Wi-Fi</string>
+  <string name="morphe_music_background_audio_video_wifi_only_summary">Việc tìm kiếm trong nền bị tạm dừng khi dùng dữ liệu di động. Nhấn vào nút chuyển vẫn sẽ thực hiện tìm kiếm</string>
+  <string name="morphe_music_audio_video_switch_versions">Chọn một phiên bản</string>
+  <string name="morphe_music_audio_video_switch_search_again">Tìm kiếm lại</string>
+  <string name="morphe_music_audio_video_switch_current_picture">Hiện video hiện tại</string>
+  <string name="morphe_music_audio_video_switch_queue_failed">Không thể chuyển đổi phiên bản trong hàng đợi hiện tại</string>
+  <!-- video.audio.loudness.smartLoudnessPatch -->
+  <string name="morphe_music_smart_loudness_title">Kiểm soát độ lớn thông minh</string>
+  <string name="morphe_music_smart_loudness_summary">Thêm kiểm soát độ lớn thông minh vào menu trình phát để thay đổi mục tiêu độ lớn. Không có tác dụng khi phát đến loa Sonos hoặc khi tắt chuẩn hóa độ lớn</string>
+  <!-- LKFS is a unit of loudness. %1$d is a negative number. -->
+  <string name="morphe_music_smart_loudness_target_value">%1$d LKFS</string>
+  <string name="morphe_music_smart_loudness_target_title">Mục tiêu độ lớn</string>
+  <string name="morphe_music_smart_loudness_max_gain">Tăng cường tối đa</string>
+  <string name="morphe_music_smart_loudness_gain_value">+%1$d dB</string>
+  <string name="morphe_music_smart_loudness_gain_warning">Mức tăng trên +3 dB có thể gây biến dạng âm thanh. Mức tăng tối đa hiện tại là +%1$d dB</string>
+  <string name="morphe_music_smart_loudness_auto_limit">Tự động giảm biến dạng</string>
+  <string name="morphe_music_smart_loudness_auto_limit_summary">Giới hạn mức tăng ở +2 dB. Mức tăng cao hơn mức này cần phải được xác nhận</string>
+  <string name="morphe_music_smart_loudness_confirm_gain">Tăng cường các bản nhạc nhỏ lên đến +%1$d dB? Các đoạn âm thanh lớn sẽ được nén và Crossfade sẽ giới hạn các bản nhạc chồng lấp, nhưng âm thanh vẫn có thể bị xén và biến dạng.</string>
 </resources>

@@ -12,6 +12,7 @@ import app.morphe.patcher.extensions.InstructionExtensions.addInstructions
 import app.morphe.patcher.patch.mutableClassDefBy
 import app.morphe.patcher.patch.patch
 import app.morphe.patcher.util.addPatchInterface
+import com.android.tools.smali.dexlib2.iface.instruction.OneRegisterInstruction
 
 private const val EXTENSION_MEDIA_HTTP_REQUEST_INTERFACE =
     "Lapp/morphe/extension/shared/patches/MediaHttpRequest;"
@@ -72,6 +73,16 @@ internal val mediaRequestPatch = patch(
                 .map { match -> match.fieldReference }
             addPatchInterface(EXTENSION_MEDIA_HTTP_HEADER_INTERFACE, "patch_getName", nameField)
             addPatchInterface(EXTENSION_MEDIA_HTTP_HEADER_INTERFACE, "patch_getValue", valueField)
+        }
+
+        // Since 21.46 a config of the server can make the media requests with a native implementation,
+        // whose requests never reach the hooks of the app's own implementation.
+        // The factory of the native one then gives none, so the app uses its own one,
+        // as it does without the config. Older versions and YouTube Music do not have it.
+        NativeNetFetchFingerprint.matchOrNull()?.let { match ->
+            val moveResult = match.instructionMatches.last()
+            val register = moveResult.getInstruction<OneRegisterInstruction>().registerA
+            match.method.addInstruction(moveResult.index + 1, "const/4 v$register, 0x0")
         }
     }
 }

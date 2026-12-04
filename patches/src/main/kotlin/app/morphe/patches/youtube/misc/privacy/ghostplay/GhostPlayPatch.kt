@@ -7,10 +7,13 @@
 
 package app.morphe.patches.youtube.misc.privacy.ghostplay
 
-import app.morphe.patcher.extensions.InstructionExtensions.addInstructionsWithLabels
+import app.morphe.patcher.extensions.InstructionExtensions.addInstructions
 import app.morphe.patcher.patch.patch
+import app.morphe.patcher.patch.resourceXml
 import app.morphe.patcher.util.p0Register
 import app.morphe.patcher.util.proxy.mutableTypes.MutableMethod
+import app.morphe.patches.shared.misc.fix.proto.fixProtoLibraryPatch
+import app.morphe.patches.shared.misc.proto.hookElement
 import app.morphe.patches.shared.misc.request.buildRequestPatch
 import app.morphe.patches.shared.misc.request.hookBuildRequest
 import app.morphe.patches.shared.misc.request.hookMediaRequest
@@ -32,6 +35,7 @@ import app.morphe.patches.youtube.misc.navigation.navigationBarHookPatch
 import app.morphe.patches.youtube.misc.playercontrols.addLegacyBottomControl
 import app.morphe.patches.youtube.misc.playercontrols.initializeLegacyBottomControl
 import app.morphe.patches.youtube.misc.playercontrols.legacyPlayerControlsPatch
+import app.morphe.patches.youtube.misc.proto.elementProtoParserHookPatch
 import app.morphe.patches.youtube.misc.settings.PreferenceScreen
 import app.morphe.patches.youtube.misc.settings.settingsPatch
 import app.morphe.patches.youtube.shared.Constants.COMPATIBILITY_YOUTUBE
@@ -49,6 +53,12 @@ import com.android.tools.smali.dexlib2.iface.reference.FieldReference
 private const val EXTENSION_CLASS =
     "Lapp/morphe/extension/youtube/patches/ghostplay/GhostPlayPatch;"
 
+private const val EXTENSION_EXTERNAL_LINKS_CLASS =
+    "Lapp/morphe/extension/youtube/patches/ghostplay/GhostExternalLinks;"
+
+private const val LINK_ACTIVITY_CLASS_NAME =
+    "app.morphe.extension.youtube.patches.ghostplay.GhostLinkActivity"
+
 private const val EXTENSION_BUTTON =
     "Lapp/morphe/extension/youtube/videoplayer/GhostPlayButton;"
 
@@ -61,7 +71,7 @@ private fun MutableMethod.addStatsGuard(videoIdField: FieldReference? = null) {
     // v0 is free at the start of the method, as long as it is not a parameter.
     require(p0Register > 0) { "No free register in $this" }
 
-    addInstructionsWithLabels(
+    addInstructions(
         0,
         if (videoIdField == null) {
             "const/4 v0, 0x0"
@@ -100,18 +110,21 @@ val ghostPlayPatch = patch(
         playerOverlayButtonsSettingsPatch,
         playerOverlayButtonsHookPatch,
         legacyPlayerControlsPatch,
+        fixProtoLibraryPatch,
+        elementProtoParserHookPatch,
     )
 
     compatibleWith(COMPATIBILITY_YOUTUBE)
 
     execute {
-        PreferenceScreen.GENERAL.addPreferences(
+        PreferenceScreen.PRIVACY.addPreferences(
             PreferenceScreenPreference(
                 key = "morphe_ghost_play_screen",
                 sorting = PreferenceScreenPreference.Sorting.UNSORTED,
                 preferences = setOf(
                     PreferenceCategory(
                         key = "morphe_ghost_play_cat_general",
+                        titleKey = "morphe_general_title",
                         sorting = PreferenceScreenPreference.Sorting.UNSORTED,
                         preferences = setOf(
                             SwitchPreference("morphe_ghost_play_enabled", summary = true),
@@ -136,7 +149,8 @@ val ghostPlayPatch = patch(
                                 tag = "app.morphe.extension.youtube.settings.preference.GhostChannelsPreference"
                             ),
                             SwitchPreference("morphe_ghost_play_auto_shorts", summary = true),
-                            SwitchPreference("morphe_ghost_play_auto_search", summary = true)
+                            SwitchPreference("morphe_ghost_play_auto_search", summary = true),
+                            ListPreference("morphe_ghost_play_external_links")
                         )
                     ),
                     PreferenceCategory(
@@ -182,11 +196,58 @@ val ghostPlayPatch = patch(
                 "morphe_ghost_play_flyout.xml",
                 "morphe_ghost_play_timer.xml",
                 "morphe_ghost_play_power.xml",
-                "morphe_ghost_play_channels.xml"
+                "morphe_ghost_play_channels.xml",
+                "morphe_ghost_play_open_normally.xml"
             )
         )
 
         setExtensionIsPatchIncluded(EXTENSION_CLASS)
+
+        // Video links of other apps: ask how to open them, or open them in Ghost mode.
+        resourceXml("AndroidManifest.xml").use { manifest ->
+            manifest.elements("application").first().appendChild("activity") {
+                setAttribute("android:name", LINK_ACTIVITY_CLASS_NAME)
+                setAttribute("android:exported", "false")
+                setAttribute("android:excludeFromRecents", "true")
+                // The other app stays visible behind the sheet.
+                setAttribute("android:theme", "@android:style/Theme.Translucent.NoTitleBar")
+                setAttribute("android:configChanges", "orientation|screenSize|screenLayout|smallestScreenSize")
+            }
+        }
+
+        // Before the link is resolved, which already requests it, and before the app opens.
+        UrlActivityResolveLinkFingerprint.method.apply {
+            // v0 is free at the start of the method, as long as it is not a parameter.
+            require(p0Register > 0) { "No free register in $this" }
+
+            addInstructions(
+                0,
+                """
+                    invoke-static { p0 }, $EXTENSION_EXTERNAL_LINKS_CLASS->onResolveLink(Landroid/app/Activity;)Z
+                    move-result v0
+                    if-nez v0, :resolve
+                    return v0
+                    :resolve
+                    nop
+                """
+            )
+        }
+
+        UrlActivityStartActivityFingerprint.method.apply {
+            require(p0Register > 0) { "No free register in $this" }
+
+            addInstructions(
+                0,
+                """
+                    invoke-static { p0 }, $EXTENSION_EXTERNAL_LINKS_CLASS->shouldBlockStart(Landroid/app/Activity;)Z
+                    move-result v0
+                    if-eqz v0, :start
+                    return-void
+                    :start
+                    nop
+                """
+            )
+        }
 
         // Before the other hooks, so they also use the headers without the account.
         hookBuildRequest(
@@ -207,6 +268,9 @@ val ghostPlayPatch = patch(
             Hook.VideoId("$EXTENSION_CLASS->onVideoResponse(Ljava/lang/String;Z)V")
         )
         hookVideoStarted("$EXTENSION_CLASS->onVideoStarted()V")
+
+        // The watch page loaded without the account has a Save button that signs in.
+        hookElement("$EXTENSION_CLASS->restoreSaveButton")
 
         // Block the playback, watchtime and delayplay pings and their log events.
         val videoStats2VideoIdField = VideoStats2DocIdFingerprint.instructionMatches[3].fieldReference

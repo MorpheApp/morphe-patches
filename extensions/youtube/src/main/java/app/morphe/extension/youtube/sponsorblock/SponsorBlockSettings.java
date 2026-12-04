@@ -1,11 +1,18 @@
+/*
+ * Copyright 2026 Morphe.
+ * https://github.com/MorpheApp/morphe-patches
+ *
+ * Original hard forked code:
+ * https://github.com/ReVanced/revanced-patches/commit/724e6d61b2ecd868c1a9a37d465a688e83a74799
+ *
+ * See the included NOTICE file for GPLv3 Section 7 terms that apply to Morphe contributions.
+ */
+
 package app.morphe.extension.youtube.sponsorblock;
 
 import static app.morphe.extension.shared.StringRef.str;
 
 import android.app.Activity;
-import android.app.Dialog;
-import android.util.Pair;
-import android.widget.LinearLayout;
 
 import androidx.annotation.NonNull;
 import androidx.annotation.Nullable;
@@ -182,20 +189,13 @@ public class SponsorBlockSettings {
         if (activity != null && SponsorBlockHelpers.userHasSBPrivateID()
                 && !Settings.SB_HIDE_EXPORT_WARNING.get()) {
             // Create the custom dialog.
-            Pair<Dialog, LinearLayout> dialogPair = CustomDialog.create(
-                    activity,
-                    null, // No title.
-                    str("morphe_sb_settings_morphe_export_user_id_warning"), // Message.
-                    null, // No EditText.
-                    null, // OK button text.
-                    () -> {}, // OK button action (dismiss only).
-                    null, // No cancel button action.
-                    str("morphe_sb_settings_morphe_export_user_id_warning_dismiss"), // Neutral button text.
-                    () -> Settings.SB_HIDE_EXPORT_WARNING.save(true), // Neutral button action.
-                    true // Dismiss dialog when onNeutralClick.
-            );
+            CustomDialog customDialog = new CustomDialog.Builder(activity)
+                    .setMessage(str("morphe_sb_settings_morphe_export_user_id_warning"))
+                    .setOkButton()
+                    .setNeutralButton(str("morphe_do_not_show_again"), () -> Settings.SB_HIDE_EXPORT_WARNING.save(true))
+                    .build();
 
-            Utils.showDialog(activity, dialogPair.first, false, null);
+            Utils.showDialog(activity, customDialog.getDialog(), false, null);
         }
     }
 }

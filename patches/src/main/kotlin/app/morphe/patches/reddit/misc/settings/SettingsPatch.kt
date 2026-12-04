@@ -7,23 +7,17 @@
 
 package app.morphe.patches.reddit.misc.settings
 
-import app.morphe.patcher.Fingerprint
 import app.morphe.patcher.extensions.InstructionExtensions.addInstruction
 import app.morphe.patcher.extensions.InstructionExtensions.addInstructions
-import app.morphe.patcher.extensions.InstructionExtensions.addInstructionsWithLabels
 import app.morphe.patcher.extensions.InstructionExtensions.getInstruction
 import app.morphe.patcher.patch.PatchException
 import app.morphe.patcher.patch.listDecodableFiles
 import app.morphe.patcher.patch.mutableClassDefBy
 import app.morphe.patcher.patch.patch
 import app.morphe.patcher.patch.resourceXml
-import app.morphe.patcher.string
+import app.morphe.patcher.util.addMethod
 import app.morphe.patcher.util.addPatchInterface
-import app.morphe.patcher.util.cloneParameters
-import app.morphe.patcher.util.findFreeRegister
-import app.morphe.patcher.util.p0Register
 import app.morphe.patcher.util.proxy.mutableTypes.MutableMethod
-import app.morphe.patcher.util.proxy.mutableTypes.MutableMethod.Companion.toMutable
 import app.morphe.patcher.util.registersUsed
 import app.morphe.patcher.util.returnEarly
 import app.morphe.patches.all.misc.crashlog.crashLogPatch
@@ -45,16 +39,14 @@ import app.morphe.patches.reddit.misc.version.is_2026_40_0_or_greater
 import app.morphe.patches.reddit.misc.version.versionCheckPatch
 import app.morphe.patches.reddit.shared.Constants.COMPATIBILITY_REDDIT
 import app.morphe.patches.shared.misc.announcements.patchesUpdateNoticePatch
-import app.morphe.patches.shared.misc.bridge.addBridge
 import app.morphe.patches.shared.misc.checks.experimentalAppNoticePatch
+import app.morphe.patches.shared.misc.settings.settingsSearchResources
 import app.morphe.util.ResourceGroup
 import app.morphe.util.copyResources
 import com.android.tools.smali.dexlib2.AccessFlags
-import com.android.tools.smali.dexlib2.builder.MutableMethodImplementation
 import com.android.tools.smali.dexlib2.iface.instruction.OneRegisterInstruction
 import com.android.tools.smali.dexlib2.iface.instruction.RegisterRangeInstruction
 import com.android.tools.smali.dexlib2.iface.reference.FieldReference
-import com.android.tools.smali.dexlib2.immutable.ImmutableMethod
 import com.android.tools.smali.dexlib2.util.MethodUtil
 
 internal const val EXTENSION_CLASS =
@@ -111,7 +103,8 @@ val settingsPatch = patch(
                         "morphe_settings_custom_checkmark.xml",
                         "morphe_settings_custom_checkmark_bold.xml",
                         "morphe_settings_icon_reddit.xml"
-                    )
+                    ),
+                    *settingsSearchResources
                 )
             }
         }
@@ -215,14 +208,12 @@ val settingsPatch = patch(
             StartUrlActivityFingerprint.let {
                 val index = it.instructionMatches.last().index
                 it.method.apply {
-                    val p0Register = p0Register
-                    val free = findFreeRegister(index, p0Register + 1, p0Register + 2)
-                    addInstructionsWithLabels(
+                    addInstructions(
                         index,
                         """
                             invoke-static { p1, p2 }, $EXTENSION_CLASS->openMorpheSettings(Landroid/app/Activity;Landroid/net/Uri;)Z
-                            move-result v$free
-                            if-eqz v$free, :ignore
+                            move-result t0
+                            if-eqz t0, :ignore
                             return-void
                             :ignore
                             nop
@@ -270,44 +261,24 @@ val settingsPatch = patch(
         }
 
         PreferenceDestinationLegacyFingerprint.let {
-            // Fragment.requireActivity()
-            val getActivityMethod = Fingerprint(
-                accessFlags = listOf(AccessFlags.PUBLIC, AccessFlags.FINAL),
-                returnType = RedditActivityFingerprint.originalClassDef.type,
-                parameters = listOf(),
-                filters = listOf(
-                    string(" not attached to an activity.")
-                )
-            ).method
+            val getActivityMethod = FragmentRequireActivityFingerprint.method
+            val startActivityMethod = FragmentStartActivityForResultFingerprint.method
 
-            val startActivityMethod = Fingerprint(
-                definingClass = getActivityMethod.definingClass,
-                returnType = "V",
-                parameters = listOf(
-                    "Landroid/content/Intent",
-                    "I",
-                    "Landroid/os/Bundle;"
-                ),
-                filters = listOf(
-                    string(" not attached to Activity"),
-                )
-            ).method
-
-            it.method.cloneParameters().addInstructionsWithLabels(
+            it.method.addInstructions(
                 0,
                 """
                     invoke-static/range { p1 .. p1 }, $EXTENSION_CLASS->isAcknowledgment(Ljava/lang/Enum;)Z
-                    move-result v0
-                    if-eqz v0, :ignore
+                    move-result t0
+                    if-eqz t0, :ignore
 
                     invoke-virtual { p0 }, $getActivityMethod
-                    move-result-object v0
-                    invoke-static { v0 }, $EXTENSION_CLASS->initializeByIntent(Landroid/content/Context;)Landroid/content/Intent;
-                    move-result-object v0
+                    move-result-object t0
+                    invoke-static { t0 }, $EXTENSION_CLASS->initializeByIntent(Landroid/content/Context;)Landroid/content/Intent;
+                    move-result-object t0
 
-                    const/4 v1, -1
-                    const/4 v2, 0x0
-                    invoke-virtual { p0, v0, v1, v2 }, ${getActivityMethod.definingClass}->${startActivityMethod.name}(Landroid/content/Intent;ILandroid/os/Bundle;)V
+                    const/4 t1, -1
+                    const/4 t2, 0x0
+                    invoke-virtual { p0, t0, t1, t2 }, ${getActivityMethod.definingClass}->${startActivityMethod.name}(Landroid/content/Intent;ILandroid/os/Bundle;)V
                     return-void
 
                     :ignore
@@ -319,14 +290,13 @@ val settingsPatch = patch(
         WebBrowserActivityOnCreateFingerprint.let {
             it.method.apply {
                 val insertIndex = it.instructionMatches.first().index
-                val freeRegister = findFreeRegister(insertIndex)
 
-                addInstructionsWithLabels(
+                addInstructions(
                     insertIndex + 1,
                     """
                         invoke-static/range { p0 .. p0 }, $EXTENSION_CLASS->hook(Landroid/app/Activity;)Z
-                        move-result v$freeRegister
-                        if-eqz v$freeRegister, :ignore
+                        move-result t0
+                        if-eqz t0, :ignore
                         return-void
                         :ignore
                         nop
@@ -337,28 +307,17 @@ val settingsPatch = patch(
 
         // Override finish() to show the restart dialog when closing the settings.
         WebBrowserActivityOnCreateFingerprint.classDef.let { activityClass ->
-            ImmutableMethod(
-                activityClass.type,
-                "finish",
-                emptyList(),
-                "V",
-                AccessFlags.PUBLIC.value,
-                null,
-                null,
-                MutableMethodImplementation(2)
-            ).toMutable().apply {
-                addInstructionsWithLabels(
-                    0,
-                    """
-                        invoke-static { p0 }, $EXTENSION_CLASS->handleFinish(Landroid/app/Activity;)Z
-                        move-result v0
-                        if-nez v0, :handled
-                        invoke-super { p0 }, ${activityClass.superclass}->finish()V
-                        :handled
-                        return-void
-                    """
-                )
-            }.let(activityClass.methods::add)
+            activityClass.addMethod(
+                name = "finish",
+                smali = """
+                    invoke-static { p0 }, $EXTENSION_CLASS->handleFinish(Landroid/app/Activity;)Z
+                    move-result v0
+                    if-nez v0, :handled
+                    invoke-super { p0 }, ${activityClass.superclass}->finish()V
+                    :handled
+                    return-void
+                """
+            )
         }
     }
 }
@@ -382,10 +341,7 @@ private fun addComposeSettingRow() {
         addPatchInterface(
             EXTENSION_SETTING_ROW_INTERFACE,
             "patch_getKey",
-            """
-                iget-object v0, p0, $keyField
-                return-object v0
-            """
+            keyField
         )
 
         // A shallow copy keeps the section, the order and the content of the original row.
@@ -423,15 +379,14 @@ private fun addComposeSettingRow() {
             implementSettingIconComposable()
 
             // The class is shared by several rows. Only change the Morphe row.
-            val free = findFreeRegister(callIndex, titleRegister, onClickRegister, iconRegister)
-            addInstructionsWithLabels(
+            addInstructions(
                 callIndex,
                 """
                     invoke-virtual/range { p0 .. p0 }, $definingClass->patch_getKey()Ljava/lang/String;
-                    move-result-object v$free
-                    invoke-static/range { v$free .. v$free }, $EXTENSION_CLASS->isMorpheSettingRow(Ljava/lang/String;)Z
-                    move-result v$free
-                    if-eqz v$free, :original
+                    move-result-object t0
+                    invoke-static/range { t0 .. t0 }, $EXTENSION_CLASS->isMorpheSettingRow(Ljava/lang/String;)Z
+                    move-result t0
+                    if-eqz t0, :original
                     invoke-static { }, $EXTENSION_CLASS->getSettingLabel()Ljava/lang/String;
                     move-result-object v$titleRegister
                     invoke-static/range { v$onClickRegister .. v$onClickRegister }, $EXTENSION_CLASS->getSettingOnClick(Lkotlin/jvm/functions/Function0;)Lkotlin/jvm/functions/Function0;
@@ -476,7 +431,7 @@ private fun MutableMethod.overrideForMorpheRow(
         throw PatchException("No free register in $this")
     }
 
-    addInstructionsWithLabels(
+    addInstructions(
         0,
         """
             iget-object v0, p0, $keyField
@@ -496,7 +451,7 @@ private fun MutableMethod.overrideForMorpheRow(
  */
 private fun implementSettingIconComposable() {
     val iconDataType = IconDataToStringFingerprint.originalClassDef.type
-    val iconComposable = IconComposableFingerprint(iconDataType).originalMethod
+    val iconComposable = IconComposableFingerprint.originalMethod
     val composerType = iconComposable.parameterTypes[5]
 
     mutableClassDefBy(EXTENSION_CLASS).apply {
@@ -504,12 +459,11 @@ private fun implementSettingIconComposable() {
         methods.remove(placeholder)
 
         // Parameters: composer, drawable resource id.
-        addBridge(
-            placeholder.name,
-            listOf("Ljava/lang/Object;", "I"),
-            "V",
-            11,
-            """
+        addMethod(
+            name = placeholder.name,
+            accessFlags = AccessFlags.getAccessFlagsForMethod(placeholder.accessFlags).toList(),
+            parameters = listOf("Ljava/lang/Object;", "I"),
+            smali = """
                 new-instance v0, $iconDataType
                 const-wide v1, $SETTING_ICON_SIZE
                 const/4 v3, 0x0
@@ -527,8 +481,7 @@ private fun implementSettingIconComposable() {
                 const/16 v8, 0x1c
                 invoke-static/range { v0 .. v8 }, $iconComposable
                 return-void
-            """,
-            placeholder.accessFlags
+            """
         )
     }
 }

@@ -23,7 +23,6 @@ import java.io.IOException;
 import java.net.HttpURLConnection;
 import java.nio.charset.StandardCharsets;
 import java.util.Collections;
-import java.util.LinkedHashMap;
 import java.util.List;
 import java.util.Locale;
 import java.util.Map;
@@ -127,12 +126,7 @@ public final class RedgifsAudioPatch {
     }
 
     private static <V> Map<String, V> createCache() {
-        return Collections.synchronizedMap(new LinkedHashMap<>(64, 0.75f, true) {
-            @Override
-            protected boolean removeEldestEntry(Map.Entry<String, V> eldest) {
-                return size() > MAX_CACHE_SIZE;
-            }
-        });
+        return Collections.synchronizedMap(Utils.createSizeRestrictedMap(MAX_CACHE_SIZE, true));
     }
 
     /**
@@ -143,12 +137,16 @@ public final class RedgifsAudioPatch {
         return false;  // Modified during patching.
     }
 
+    private static boolean isAudioEnabled() {
+        return Settings.REDGIFS_AUDIO.get() && !PermanentNsfwPatch.isEnabled();
+    }
+
     /**
      * Injection point. Called when a post is created.
      */
     public static void onLinkCreated(Link link) {
         try {
-            if (!Settings.REDGIFS_AUDIO.get()) return;
+            if (!isAudioEnabled()) return;
 
             String id = getRedgifsId(link.getUrl());
             if (id == null) return;
@@ -178,7 +176,7 @@ public final class RedgifsAudioPatch {
      */
     public static void onFeedMetadataCellCreated(@Nullable String cellId, @Nullable String mediaPath) {
         try {
-            if (!Settings.REDGIFS_AUDIO.get()) return;
+            if (!isAudioEnabled()) return;
             if (cellId == null || mediaPath == null || !mediaPath.contains("redgifs.com/")) return;
 
             String id = getRedgifsId(mediaPath);
@@ -210,7 +208,7 @@ public final class RedgifsAudioPatch {
      */
     public static void onFeedVideoCreated(@Nullable String postId, @Nullable String url) {
         try {
-            if (!Settings.REDGIFS_AUDIO.get() || postId == null) return;
+            if (!isAudioEnabled() || postId == null) return;
 
             String id = postIdToRedgifsId.get(postId);
             if (id != null) {
@@ -228,7 +226,7 @@ public final class RedgifsAudioPatch {
      */
     public static String getPlaybackUrl(@Nullable String url) {
         try {
-            if (url == null || !Settings.REDGIFS_AUDIO.get()) return url;
+            if (url == null || !isAudioEnabled()) return url;
 
             String redditVideoId = getRedditVideoId(url);
             String id = redditVideoId == null ? null : redditVideoIdToRedgifsId.get(redditVideoId);
@@ -265,7 +263,7 @@ public final class RedgifsAudioPatch {
      */
     public static Uri resolvePlaceholderUri(Uri uri) {
         try {
-            if (!Settings.REDGIFS_AUDIO.get() || !PLACEHOLDER_HOST.equals(uri.getHost())) return uri;
+            if (!isAudioEnabled() || !PLACEHOLDER_HOST.equals(uri.getHost())) return uri;
 
             String path = uri.getPath();
             if (path == null || !path.startsWith(PLACEHOLDER_PATH) || !path.endsWith(".mp4")) return uri;
@@ -306,7 +304,7 @@ public final class RedgifsAudioPatch {
 
     private static String getDownloadUrl(String url) {
         try {
-            if (!Settings.REDGIFS_AUDIO.get()) return url;
+            if (!isAudioEnabled()) return url;
 
             String redditVideoId = getRedditVideoId(url);
             String id = redditVideoId == null ? null : redditVideoIdToRedgifsId.get(redditVideoId);

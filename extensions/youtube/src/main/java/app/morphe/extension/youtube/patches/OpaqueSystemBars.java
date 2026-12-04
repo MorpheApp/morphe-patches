@@ -22,6 +22,7 @@ import app.morphe.extension.shared.Logger;
 import app.morphe.extension.shared.ResourceType;
 import app.morphe.extension.shared.ResourceUtils;
 import app.morphe.extension.shared.theme.ThemeUtils;
+import app.morphe.extension.youtube.patches.theme.ThemePatch;
 import app.morphe.extension.youtube.shared.ShortsPlayerState;
 
 /**
@@ -127,13 +128,17 @@ final class OpaqueSystemBars {
 
         view.setForeground(ShortsPlayerState.isOpen() ? shortsForeground : foreground);
 
+        // The icons the app showed before they were changed for the Shorts player.
+        Boolean[] appDarkIcons = {null};
         view.getViewTreeObserver().addOnPreDrawListener(() -> {
-            Drawable expectedForeground =
-                    ShortsPlayerState.isOpen() ? shortsForeground : foreground;
+            final boolean shortsOpen = ShortsPlayerState.isOpen();
+            Drawable expectedForeground = shortsOpen ? shortsForeground : foreground;
 
             if (view.getForeground() != expectedForeground) {
                 view.setForeground(expectedForeground);
             }
+
+            appDarkIcons[0] = ThemePatch.setShortsStatusBarIcons(view, shortsOpen, appDarkIcons[0], Color.BLACK);
 
             return true;
         });

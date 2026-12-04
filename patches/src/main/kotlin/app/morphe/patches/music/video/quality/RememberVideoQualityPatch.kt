@@ -54,10 +54,9 @@ val rememberVideoQualityPatch = patch(
     compatibleWith(COMPATIBILITY_YOUTUBE_MUSIC)
 
     execute {
-        PreferenceScreen.VIDEO.addPreferences(
+        PreferenceScreen.VIDEO_QUALITY.addPreferences(
             // Keep the preferences organized together.
             PreferenceCategory(
-                key = "morphe_01_video_key", // Dummy key to force the quality preferences first.
                 titleKey = null,
                 sorting = Sorting.UNSORTED,
                 tag = "app.morphe.extension.shared.settings.preference.NoTitlePreferenceCategory",
@@ -106,10 +105,7 @@ val rememberVideoQualityPatch = patch(
             addPatchInterface(
                 EXTENSION_VIDEO_QUALITY_INTERFACE,
                 "patch_getResolution",
-                """
-                    iget v0, p0, $resolutionField
-                    return v0
-                """
+                resolutionField
             )
         }
 

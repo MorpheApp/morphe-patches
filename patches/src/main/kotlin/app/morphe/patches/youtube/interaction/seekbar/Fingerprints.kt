@@ -62,10 +62,7 @@ internal object DisableFastForwardGestureFingerprint : Fingerprint(
         Opcode.IF_EQZ,
         Opcode.INVOKE_VIRTUAL,
         Opcode.MOVE_RESULT,
-    ),
-    custom = { methodDef, _ ->
-        methodDef.implementation!!.instructions.count() > 30
-    }
+    )
 )
 
 internal object OnTouchEventHandlerFingerprint : Fingerprint(
@@ -404,5 +401,88 @@ internal object PreciseSeekingRecyclerViewFingerprint : Fingerprint (
     filters = listOf(
         fieldAccess(opcode = Opcode.IPUT_OBJECT, type = "Landroid/support/v7/widget/RecyclerView;"),
         opcode(opcode = Opcode.RETURN_VOID, location = MatchAfterImmediately())
+    )
+)
+
+/**
+ * Where a progress update of the player seekbar copies the played part for drawing.
+ * The first instruction match reads the drawing state of the seekbar,
+ * and the last one sets the copy of the played part.
+ */
+internal object SeekbarCopyPlayedRectFingerprint : Fingerprint(
+    classFingerprint = SeekbarFingerprint,
+    returnType = "V",
+    parameters = listOf(),
+    filters = listOf(
+        fieldAccess(opcode = Opcode.IGET_OBJECT, definingClass = "this"),
+        fieldAccess(
+            opcode = Opcode.IPUT_OBJECT,
+            type = "Landroid/graphics/Rect;",
+            location = MatchAfterImmediately()
+        ),
+        newInstance("Landroid/graphics/Rect;", location = MatchAfterImmediately()),
+        methodCall(
+            smali = "Landroid/graphics/Rect;-><init>(Landroid/graphics/Rect;)V",
+            location = MatchAfterImmediately()
+        ),
+        fieldAccess(
+            opcode = Opcode.IPUT_OBJECT,
+            type = "Landroid/graphics/Rect;",
+            location = MatchAfterImmediately()
+        )
+    )
+)
+
+/**
+ * The player seekbar drawing: where the drawing starts after the checks that skip it,
+ * and the x of the thumb, kept between the ends of the seekbar.
+ */
+internal object SeekbarOnDrawThumbXFingerprint : Fingerprint(
+    classFingerprint = SeekbarFingerprint,
+    name = "onDraw",
+    filters = listOf(
+        methodCall(smali = "Landroid/graphics/Canvas;->save()I"),
+        fieldAccess(opcode = Opcode.IGET, definingClass = "this", type = "I"),
+        methodCall(smali = "Ljava/lang/Math;->max(II)I", location = MatchAfterImmediately()),
+        opcode(Opcode.MOVE_RESULT, location = MatchAfterImmediately()),
+        methodCall(smali = "Ljava/lang/Math;->min(II)I", location = MatchAfterImmediately())
+    )
+)
+
+/**
+ * The progress update of the player seekbar. The second instruction match reads the bounds of the whole seekbar,
+ * the fourth calls the getter of the time of the played part (followed by the getter of the time of the thumb),
+ * the eighth calls the getter of whether the thumb is dragged, which then is at the time of the thumb,
+ * and the last two read the holder of the duration the seekbar stands for and set its duration on change.
+ */
+internal object SeekbarProgressScaleFingerprint : Fingerprint(
+    classFingerprint = SeekbarFingerprint,
+    returnType = "V",
+    parameters = listOf(),
+    filters = listOf(
+        fieldAccess(opcode = Opcode.IGET_OBJECT, definingClass = "this", type = "Landroid/graphics/Rect;"),
+        fieldAccess(
+            opcode = Opcode.IGET_OBJECT,
+            definingClass = "this",
+            type = "Landroid/graphics/Rect;",
+            location = MatchAfterImmediately()
+        ),
+        methodCall(
+            smali = "Landroid/graphics/Rect;->set(Landroid/graphics/Rect;)V",
+            location = MatchAfterImmediately()
+        ),
+        methodCall(parameters = listOf(), returnType = "J"),
+        opcode(Opcode.MOVE_RESULT_WIDE, location = MatchAfterImmediately()),
+        methodCall(parameters = listOf(), returnType = "J", location = MatchAfterImmediately()),
+        opcode(Opcode.MOVE_RESULT_WIDE, location = MatchAfterImmediately()),
+        // Whether the thumb is dragged. Then the thumb is at the time of the thumb, else at the time of the played part.
+        methodCall(opcode = Opcode.INVOKE_VIRTUAL, parameters = listOf(), returnType = "Z"),
+        opcode(Opcode.MOVE_RESULT, location = MatchAfterImmediately()),
+        opcode(Opcode.IF_EQ, location = MatchAfterWithin(1)),
+        fieldAccess(opcode = Opcode.IGET_OBJECT, definingClass = "this"),
+        fieldAccess(opcode = Opcode.IGET_WIDE, type = "J", location = MatchAfterImmediately()),
+        opcode(Opcode.CMP_LONG, location = MatchAfterImmediately()),
+        opcode(Opcode.IF_EQZ, location = MatchAfterImmediately()),
+        fieldAccess(opcode = Opcode.IPUT_WIDE, type = "J", location = MatchAfterImmediately())
     )
 )

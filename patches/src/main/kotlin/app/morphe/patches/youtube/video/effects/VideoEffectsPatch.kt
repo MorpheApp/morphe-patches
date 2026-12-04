@@ -54,11 +54,11 @@ val videoEffectsPatch = videoEffectsPatch(
     },
     // 20.26 has an older video renderer without the passthrough shader.
     targetCompatible = { is_20_51_or_greater },
-    preferenceScreen = PreferenceScreen.VIDEO,
+    preferenceScreen = PreferenceScreen.VIDEO_PICTURE,
     hookVideoId = ::hookVideoId,
     executeBlock = {
         addPlayerFlyoutMenuPreferences(
-            SwitchPreference("morphe_video_effect_button_flyout")
+            SwitchPreference("morphe_video_effect_button_flyout", titleKey = "morphe_show_video_effect_menu_title")
         )
     }
 )

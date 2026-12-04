@@ -10,20 +10,24 @@ package app.morphe.patches.youtube.interaction.commentsearch
 import app.morphe.patcher.extensions.InstructionExtensions.addInstruction
 import app.morphe.patcher.patch.mutableClassDefBy
 import app.morphe.patcher.patch.patch
+import app.morphe.patcher.util.addInstructionsAtControlFlowLabel
 import app.morphe.patcher.util.addPatchInterface
 import app.morphe.patcher.util.cloneParameters
 import app.morphe.patches.all.misc.resources.addResourcesPatch
 import app.morphe.patches.shared.misc.litho.filter.addLithoFilter
+import app.morphe.patches.shared.misc.proto.hookElement
 import app.morphe.patches.shared.misc.settings.preference.SwitchPreference
 import app.morphe.patches.youtube.misc.engagement.engagementPanelHookPatch
 import app.morphe.patches.youtube.misc.extension.sharedExtensionPatch
 import app.morphe.patches.youtube.misc.litho.filter.lithoFilterPatch
+import app.morphe.patches.youtube.misc.proto.elementProtoParserHookPatch
+import app.morphe.patches.youtube.misc.proto.entityPayloadHookPatch
+import app.morphe.patches.youtube.misc.proto.hookEntityPayload
 import app.morphe.patches.youtube.misc.settings.PreferenceScreen
 import app.morphe.patches.youtube.misc.settings.settingsPatch
 import app.morphe.patches.youtube.shared.Constants.COMPATIBILITY_YOUTUBE
 import app.morphe.patches.youtube.video.information.videoInformationPatch
 import app.morphe.util.ResourceGroup
-import app.morphe.util.addInstructionsAtControlFlowLabel
 import app.morphe.util.copyResources
 import app.morphe.util.findInstructionIndicesReversedOrThrow
 import com.android.tools.smali.dexlib2.Opcode
@@ -46,6 +50,8 @@ val commentSearchPatch = patch(
         lithoFilterPatch,
         engagementPanelHookPatch,
         videoInformationPatch,
+        elementProtoParserHookPatch,
+        entityPayloadHookPatch,
         patch {
             execute {
                 copyResources(
@@ -64,11 +70,16 @@ val commentSearchPatch = patch(
     compatibleWith(COMPATIBILITY_YOUTUBE)
 
     execute {
-        PreferenceScreen.GENERAL.addPreferences(
+        PreferenceScreen.COMMENTS.addPreferences(
             SwitchPreference("morphe_comment_search", summary = true)
         )
 
         addLithoFilter(EXTENSION_FILTER)
+
+        // The comments that do not contain the searched words are removed before they are laid out,
+        // from the texts of the entities that their elements refer to.
+        hookEntityPayload("$EXTENSION_FILTER->onEntityLoaded")
+        hookElement("$EXTENSION_FILTER->onElementLoaded")
 
         // The search button is added next to the close button of the panel header. The header
         // of a panel with no subheader, such as the comments of Shorts, is set up without
@@ -95,10 +106,7 @@ val commentSearchPatch = patch(
             addPatchInterface(
                 SECTION_LIST_ACCESS_INTERFACE,
                 "patch_getListView",
-                """
-                    iget-object v0, p0, $listViewField
-                    return-object v0
-                """
+                listViewField
             )
             addPatchInterface(
                 SECTION_LIST_ACCESS_INTERFACE,

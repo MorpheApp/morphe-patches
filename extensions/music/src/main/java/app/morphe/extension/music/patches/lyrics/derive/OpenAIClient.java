@@ -7,14 +7,18 @@
 
 package app.morphe.extension.music.patches.lyrics.derive;
 
+import static app.morphe.extension.shared.StringRef.str;
+
 import androidx.annotation.Nullable;
 
 import org.json.JSONArray;
 import org.json.JSONException;
 import org.json.JSONObject;
+import org.json.JSONTokener;
 
 import java.io.BufferedReader;
 import java.io.IOException;
+import java.io.InputStream;
 import java.io.InputStreamReader;
 import java.io.OutputStream;
 import java.net.HttpURLConnection;
@@ -107,6 +111,63 @@ public final class OpenAIClient {
             - Output ONLY the lines. No reasoning, no explanations.
             
             {lines}""";
+    /** Story-card summary prompt; placeholders are filled by {@link #renderPrompt}. */
+    public static final String STORY_PROMPT = """
+            You are a senior music editor and critic. Using the [METADATA], [EXTERNAL REFERENCES]
+            (possibly empty) and [FULL LYRICS] below, write a concise single-song story card for a
+             listener. Write everything in {language}, except "one_line_hook": keep it in the song's
+             original language, quoted verbatim from [FULL LYRICS], and never translate it.
+             All three long fields ("lyric_story", "background" and "key_metaphor") must be complete
+             passages of at most 80 words.
+
+
+            STRICT RULES:
+            1. Separate facts from interpretation. Only put creation background, real events or
+               sampling sources into "background" when [EXTERNAL REFERENCES] explicitly state them.
+               If references are empty or say nothing usable, "background" MUST be null. Never
+               invent the artist's motives or gossip. Keep it one complete passage of at most 80
+               words; never cut it short or append an ellipsis.
+            2. "lyric_story": using the lyrics together with the references, write ONE complete,
+               self-contained narrative of what the song tells and what it feels like, in at most
+               80 words. Never cut a sentence short or append an ellipsis.
+            3. "key_metaphor": point out one or two core metaphors, double meanings or cultural
+               references in one complete passage of at most 120 words, or null when there is none.
+               Never cut it short or append an ellipsis.
+            4. "mood_tags": 2-3 precise atmosphere words.
+            5. "one_line_hook": ONE short line under 30 characters, copied verbatim from [FULL LYRICS]
+               in the song's original language. Do not translate, paraphrase or write it in
+               {language}; if no line fits, use an empty string.
+            6. "has_verified_bg": true only when a reference explicitly provides verified background.
+
+            Return ONLY the following JSON, with no markdown fence and no extra text:
+            {
+              "has_verified_bg": true/false,
+              "one_line_hook": "hook text",
+              "background": "objective background and release story, or null",
+              "lyric_story": "lyric-based story and emotional core",
+              "key_metaphor": "core imagery or double meaning, or null",
+              "mood_tags": ["tag1", "tag2"]
+            }
+
+            [METADATA]
+            Song: {title} by {artist}
+            {facts}
+
+            [FULL LYRICS]
+            {lines}""";
+    /** Word-cloud keyword prompt; placeholders are filled by {@link #renderPrompt}. */
+    public static final String KEYWORD_PROMPT = """
+            You are a music analyst. Extract the key themes, imagery and emotion keywords from the lyrics below.
+            Song: {title} by {artist}
+
+            Write every keyword in {language}. Output ONLY a numbered list of keyword and weight, one per line, like:
+            1. keyword|5
+            2. another keyword|3
+
+            The weight must be an integer from 5 (most important) down to 1 (least important), assigned in descending order. Aim for 5-12 items. Prefer vivid, meaningful words over filler. No reasoning, no explanations, no sentences.
+
+            {lines}""";
+
     private static final int CONNECT_TIMEOUT_MS = 10_000;
     private static final int READ_TIMEOUT_MS = 45_000;
     private static final int MAX_CHARS = 3000;
@@ -116,6 +177,8 @@ public final class OpenAIClient {
     /** "/v1", "/v1beta/openai", "/compatible-mode/v1" and the like. */
     private static final Pattern VERSION_SEGMENT =
             Pattern.compile("(?:/[^/]+)*/v\\d+(?:[a-z]+)?(?:/[^/]+)*");
+    /** A leading "1." or "1)" a model may put before a line it does not number fully. */
+    private static final Pattern LINE_NUMBER_PREFIX = Pattern.compile("^\\d+[.)\\]:\\-]\\s*");
     private static final Pattern NUMBERED_LINE_PATTERN =
             Pattern.compile("^(?:Line\\s+)?(\\d{1,4})[.)\\]:\\-]\\s*(.*)$", Pattern.CASE_INSENSITIVE);
     private static final Pattern SKIP_TOKEN_PATTERN = Pattern.compile(
@@ -127,20 +190,31 @@ public final class OpenAIClient {
     private OpenAIClient() {
     }
 
+    /** Validates with the stored extra headers and body. */
     public static boolean validateConfig(String baseUrl, String apiToken, String model) {
+        return validationError(baseUrl, apiToken, model,
+                Settings.LYRICS_AI_EXTRA_HEADERS.get(), Settings.LYRICS_AI_EXTRA_BODY.get()) == null;
+    }
+
+    /**
+     * @param extraHeaders The headers to send, which may not be saved yet.
+     * @param extraBody    The body keys to send, which may not be saved yet.
+     * @return Null when the endpoint answers, otherwise why it did not. An endpoint that explains
+     *         its refusal is quoted, so a retired model or a rejected key says so.
+     */
+    @Nullable
+    public static String validationError(String baseUrl, String apiToken, String model,
+                                         String extraHeaders, String extraBody) {
         if (baseUrl == null || baseUrl.trim().isEmpty()
                 || model == null || model.trim().isEmpty()) {
-            return false;
+            return str("morphe_music_lyrics_ai_config_status_invalid");
         }
         HttpURLConnection conn = null;
         try {
-            JSONObject body = new JSONObject();
-            body.put("model", model);
-            body.put("messages", new JSONArray().put(
-                    new JSONObject().put("role", "user").put("content", "hi")));
-            body.put("max_tokens", 1);
-            // Validate with the same body the feature will send, so what works here works there.
-            applyExtraBody(body);
+            // The body the feature sends, so a parameter the model refuses fails here and not
+            // at playback. A token limit is left out for the same reason: reasoning models
+            // refuse max_tokens, and the feature never sends it.
+            JSONObject body = chatBody(model, "hi", extraBody);
 
             conn = (HttpURLConnection) new URL(chatUrl(baseUrl)).openConnection();
             conn.setRequestMethod("POST");
@@ -151,7 +225,7 @@ public final class OpenAIClient {
                 conn.setRequestProperty("Authorization", "Bearer " + apiToken);
             }
             // Applied last, so user headers override defaults.
-            applyExtraHeaders(conn);
+            applyExtraHeaders(conn, extraHeaders);
             conn.setDoOutput(true);
 
             byte[] payload = body.toString().getBytes(StandardCharsets.UTF_8);
@@ -160,10 +234,17 @@ public final class OpenAIClient {
                 stream.write(payload);
             }
 
-            return conn.getResponseCode() == 200;
+            final int code = conn.getResponseCode();
+            if (code == 200) {
+                return null;
+            }
+            final String error = readErrorBody(conn);
+            Logger.printDebug(() -> "AI endpoint validation failed with " + code + ": " + error);
+            return errorMessage(code, error);
         } catch (Exception ex) {
             Logger.printDebug(() -> "Could not validate the AI endpoint", ex);
-            return false;
+            final String message = ex.getMessage();
+            return message == null ? ex.getClass().getSimpleName() : message;
         } finally {
             if (conn != null) {
                 conn.disconnect();
@@ -223,7 +304,7 @@ public final class OpenAIClient {
                 if (apiToken != null && !apiToken.isEmpty()) {
                     conn.setRequestProperty("Authorization", "Bearer " + apiToken);
                 }
-                applyExtraHeaders(conn);
+                applyExtraHeaders(conn, Settings.LYRICS_AI_EXTRA_HEADERS.get());
                 if (conn.getResponseCode() != 200) {
                     return null;
                 }
@@ -409,8 +490,7 @@ public final class OpenAIClient {
      * Adds the headers the endpoint asks for. An empty value removes a header we would otherwise
      * send, so an endpoint that wants its own key instead of a bearer token can drop ours.
      */
-    private static void applyExtraHeaders(HttpURLConnection conn) {
-        final String extra = Settings.LYRICS_AI_EXTRA_HEADERS.get();
+    private static void applyExtraHeaders(HttpURLConnection conn, String extra) {
         final String trimmed = extra.trim();
         if (trimmed.isEmpty()) return;
 
@@ -428,7 +508,7 @@ public final class OpenAIClient {
             }
         } catch (JSONException e) {
             // A header list that will not parse is ignored; it must not take the feature down.
-            Logger.printDebug(() -> "The stored extra request headers are not valid JSON");
+            Logger.printDebug(() -> "The extra request headers are not valid JSON");
         }
     }
 
@@ -436,8 +516,7 @@ public final class OpenAIClient {
      * Two keys stay ours: the model, which has a setting the endpoint was validated against, and the
      * messages, whose length decides where the answer is cut into lines.
      */
-    private static void applyExtraBody(JSONObject body) {
-        final String extra = Settings.LYRICS_AI_EXTRA_BODY.get();
+    private static void applyExtraBody(JSONObject body, String extra) {
         final String trimmed = extra.trim();
         if (trimmed.isEmpty()) return;
 
@@ -452,29 +531,36 @@ public final class OpenAIClient {
             }
         } catch (JSONException e) {
             // An invalid stored body is ignored; it must not take the feature down.
-            Logger.printDebug(() -> "The stored extra request body is not valid JSON");
+            Logger.printDebug(() -> "The extra request body is not valid JSON");
         }
+    }
+
+    /** The chat request body, shared by the feature and the connection test. */
+    private static JSONObject chatBody(String model, String userPrompt, String extraBody)
+            throws JSONException {
+        JSONObject body = new JSONObject();
+        body.put("model", model);
+        final String effort = reasoningEffort();
+        if (!effort.isEmpty()) {
+            body.put("reasoning_effort", effort);
+        }
+
+        JSONArray messages = new JSONArray();
+        messages.put(new JSONObject()
+                .put("role", "user")
+                .put("content", userPrompt));
+        body.put("messages", messages);
+
+        // Applied last, so user body wins even where it disagrees with the effort.
+        applyExtraBody(body, extraBody);
+        return body;
     }
 
     @Nullable
     static String request(String baseUrl, String apiToken, String model,
                           String userPrompt) {
         try {
-            JSONObject body = new JSONObject();
-            body.put("model", model);
-            final String effort = reasoningEffort();
-            if (!effort.isEmpty()) {
-                body.put("reasoning_effort", effort);
-            }
-
-            JSONArray messages = new JSONArray();
-            messages.put(new JSONObject()
-                    .put("role", "user")
-                    .put("content", userPrompt));
-            body.put("messages", messages);
-
-            // Applied last, so user body wins even where it disagrees with the effort.
-            applyExtraBody(body);
+            JSONObject body = chatBody(model, userPrompt, Settings.LYRICS_AI_EXTRA_BODY.get());
 
             byte[] payload = body.toString().getBytes(StandardCharsets.UTF_8);
 
@@ -488,7 +574,7 @@ public final class OpenAIClient {
                 if (apiToken != null && !apiToken.isEmpty()) {
                     conn.setRequestProperty("Authorization", "Bearer " + apiToken);
                 }
-                applyExtraHeaders(conn);
+                applyExtraHeaders(conn, Settings.LYRICS_AI_EXTRA_HEADERS.get());
                 conn.setDoOutput(true);
 
                 try (OutputStream os = conn.getOutputStream()) {
@@ -511,10 +597,61 @@ public final class OpenAIClient {
         }
     }
 
+    /**
+     * The message of an error body, or the status code when the body has none. OpenAI-style
+     * endpoints answer {"error": {"message": ...}}, Gemini wraps that in an array, and some
+     * services put a plain message at the top level.
+     */
+    private static String errorMessage(int code, String body) {
+        final String fallback = "HTTP " + code;
+        if (body.trim().isEmpty()) {
+            return fallback;
+        }
+        String message = "";
+        try {
+            Object root = new JSONTokener(body).nextValue();
+            if (root instanceof JSONArray array && array.length() > 0) {
+                root = array.opt(0);
+            }
+            if (root instanceof JSONObject object) {
+                final Object error = object.opt("error");
+                if (error instanceof JSONObject detail) {
+                    message = detail.optString("message", "");
+                } else if (error instanceof String text) {
+                    message = text;
+                } else {
+                    message = object.optString("message", "");
+                }
+            }
+        } catch (JSONException ex) {
+            Logger.printDebug(() -> "The error body is not JSON", ex);
+        }
+        message = message.trim();
+        return message.isEmpty() ? fallback : message;
+    }
+
+    /** The error body of a failed request, or empty when there is none. */
+    private static String readErrorBody(HttpURLConnection conn) {
+        final InputStream stream = conn.getErrorStream();
+        if (stream == null) {
+            return "";
+        }
+        try {
+            return readStream(stream);
+        } catch (IOException ex) {
+            Logger.printDebug(() -> "Could not read the error body", ex);
+            return "";
+        }
+    }
+
     static String readResponse(HttpURLConnection conn) throws IOException {
+        return readStream(conn.getInputStream());
+    }
+
+    private static String readStream(InputStream stream) throws IOException {
         StringBuilder sb = new StringBuilder(512);
         try (BufferedReader br = new BufferedReader(
-                new InputStreamReader(conn.getInputStream(), StandardCharsets.UTF_8))) {
+                new InputStreamReader(stream, StandardCharsets.UTF_8))) {
             String line;
             while ((line = br.readLine()) != null) {
                 sb.append(line);
@@ -602,6 +739,29 @@ public final class OpenAIClient {
         return t.isEmpty() || SKIP_TOKEN_PATTERN.matcher(t).matches();
     }
 
+    /**
+     * Whether a response is one SKIP for each source line and nothing else. The prompt asks for
+     * SKIP on a line that needs no work, so this answer means the task has nothing to do.
+     */
+    static boolean skipsEveryLine(@Nullable String response, List<String> sourceLines) {
+        if (response == null || sourceLines.isEmpty()) {
+            return false;
+        }
+        int skips = 0;
+        for (String raw : response.split("\n")) {
+            String line = raw.trim();
+            if (line.isEmpty()) {
+                continue;
+            }
+            line = LINE_NUMBER_PREFIX.matcher(line).replaceFirst("").trim();
+            if (line.isEmpty() || !isSkipToken(line)) {
+                return false;
+            }
+            skips++;
+        }
+        return skips == sourceLines.size();
+    }
+
     @Nullable
     private static List<String> parseNumberedLines(String text, int expectedCount) {
         if (text == null || expectedCount <= 0) return null;
@@ -653,7 +813,7 @@ public final class OpenAIClient {
         for (int i = 0; i < end && list.size() < expectedCount; i++) {
             String line = raw[i].trim();
             if (line.isEmpty()) continue;
-            line = line.replaceFirst("^\\d+[.)\\]:\\-]\\s*", "").trim();
+            line = LINE_NUMBER_PREFIX.matcher(line).replaceFirst("").trim();
             if (isSkipToken(line)) {
                 line = "";
             } else {
@@ -672,11 +832,120 @@ public final class OpenAIClient {
         return list;
     }
 
-    private static boolean isNoteOrEmptyLine(String text) {
+    static boolean isNoteOrEmptyLine(@Nullable String text) {
         if (text == null) return true;
         String trimmed = text.trim();
         if (trimmed.isEmpty()) return true;
         return !trimmed.matches(".*\\p{L}.*");
+    }
+
+    /** Parses {@code "N. word"} lines into keywords capped at {@code maxItems}, without padding. */
+    @Nullable
+    public static List<String> parseKeywordList(@Nullable String response, int maxItems) {
+        if (response == null || maxItems <= 0) {
+            return null;
+        }
+        String[] raw = response.split("\n", -1);
+        List<String> out = new ArrayList<>(maxItems);
+        for (String line : raw) {
+            String t = line == null ? "" : line.trim();
+            if (t.isEmpty()) {
+                continue;
+            }
+            Matcher m = NUMBERED_LINE_PATTERN.matcher(t);
+            if (m.matches()) {
+                t = m.group(2) == null ? "" : m.group(2).trim();
+            }
+            t = t.replaceFirst("^[-*•]\\s*", "").trim();
+            if (isSkipToken(t)) {
+                continue;
+            }
+            out.add(t);
+            if (out.size() >= maxItems) {
+                break;
+            }
+        }
+        return out.isEmpty() ? null : out;
+    }
+
+    /** Parses JSON from a fenced model reply; plain prose falls back to lyric_story. */
+    @Nullable
+    public static StoryAiResult parseStoryJson(@Nullable String response, int maxChars) {
+        if (response == null || response.trim().isEmpty()) {
+            return null;
+        }
+        String text = response.trim();
+        int first = text.indexOf('{');
+        int last = text.lastIndexOf('}');
+        if (first >= 0 && last > first) {
+            String candidate = text.substring(first, last + 1);
+            try {
+                JSONObject obj = new JSONObject(candidate);
+                String hook = StoryAiResult.limitHook(obj.optString("one_line_hook", ""));
+                String background = StoryAiResult.normalizeOrNull(
+                        obj.optString("background", ""));
+                String story = StoryAiResult.limitStoryWords(obj.optString("lyric_story", ""));
+                String metaphor = StoryAiResult.normalizeOrNull(
+                        obj.optString("key_metaphor", ""));
+                List<String> moods = new ArrayList<>();
+                JSONArray tags = obj.optJSONArray("mood_tags");
+                if (tags != null) {
+                    for (int i = 0; i < tags.length() && moods.size() < 4; i++) {
+                        String tag = clip(tags.optString(i, ""), 16);
+                        if (!tag.isEmpty()) {
+                            moods.add(tag);
+                        }
+                    }
+                }
+                if (!story.isEmpty() || !hook.isEmpty() || !moods.isEmpty()) {
+                    boolean verified = obj.optBoolean("has_verified_bg", false);
+                    return new StoryAiResult(verified, hook, background,
+                            story, metaphor, moods, null);
+                }
+            } catch (JSONException ex) {
+                Logger.printDebug(() -> "Story reply is not JSON, using it as plain text", ex);
+            }
+        }
+        // Plain-text fallback: keep the legacy prose prompt usable.
+        String plain = StoryAiResult.limitStoryWords(text);
+        if (plain.isEmpty()) {
+            return null;
+        }
+        return new StoryAiResult(false, "", null, plain, null, List.of(), null);
+    }
+
+    private static String clip(String value, int maxChars) {
+        String t = value == null ? "" : value.trim();
+        return t.length() > maxChars ? t.substring(0, maxChars).trim() : t;
+    }
+
+    @Nullable
+    private static String clipOrNull(String value, int maxChars) {
+        String t = value == null ? "" : value.trim();
+        if (t.isEmpty() || "null".equalsIgnoreCase(t) || "none".equalsIgnoreCase(t)) {
+            return null;
+        }
+        return t.length() > maxChars ? t.substring(0, maxChars).trim() : t;
+    }
+
+    /** Sends a raw user prompt to the shared endpoint and returns the assistant content, or null. */
+    @Nullable
+    public static String complete(String baseUrl, String apiToken, String model, String userPrompt) {
+        return request(baseUrl, apiToken, model, userPrompt);
+    }
+
+    @Nullable
+    public static List<String> extractKeywords(String baseUrl, String apiToken, String model,
+                                               String prompt, int maxItems) {
+        return parseKeywordList(request(baseUrl, apiToken, model, prompt), maxItems);
+    }
+
+    @Nullable
+    public static List<WeightedWord> extractWeightedKeywords(String baseUrl, String apiToken,
+                                                             String model, String prompt,
+                                                             int maxItems) {
+        return WordCloudBuilder.parseWeightedKeywords(
+                request(baseUrl, apiToken, model, prompt), maxItems);
     }
 
     @Nullable

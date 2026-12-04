@@ -1,5 +1,7 @@
 <?xml version="1.0" encoding="utf-8"?>
 <!--
+    Copyright 2026 Morphe.
+    https://github.com/MorpheApp/morphe-patches
 
     Strings with new lines must be raw strings where they're wrapped in quotes and new lines are not encoded.
     Raw strings still require escaping embedded double quotes but escaping embedded single quotes is optional.
@@ -19,7 +21,6 @@ Second \"item\" text"</string>
   <!-- misc.androidauto.androidAutoPatch -->
   <string name="morphe_music_android_auto_last_played">Seinnte go deireanach</string>
   <string name="morphe_music_android_auto_subscriptions">Síntiúis</string>
-  <string name="morphe_music_android_auto_videos">Físeáin</string>
   <string name="morphe_music_android_auto_other_results">Torthaí eile</string>
   <string name="morphe_music_android_auto_uploaded_songs">Amhráin uaslódáilte</string>
   <string name="morphe_music_android_auto_uploaded_albums">Albaim uaslódáilte</string>
@@ -40,7 +41,6 @@ Second \"item\" text"</string>
   <string name="morphe_music_jam_wifi_title">Cuir an Wi-Fi ar siúl?</string>
   <string name="morphe_music_jam_wifi_message">Cuir an Wi-Fi ar siúl, ansin déan iarracht an Jam a thosú nó a bheith páirteach ann arís</string>
   <string name="morphe_music_jam_wifi_settings">Oscail socruithe Wi-Fi</string>
-  <string name="morphe_music_jam_cancel">Cealaigh</string>
   <string name="morphe_music_jam_use_package">Úsáid pacáiste</string>
   <string name="morphe_music_jam_invalid_package">Cuir isteach ainm bailí pacáiste Android</string>
   <string name="morphe_music_jam_package_saved">Sábháladh an pacáiste. Socraigh an Sraith Jam chun nascadh</string>
@@ -54,7 +54,6 @@ Second \"item\" text"</string>
   <string name="morphe_music_jam_scan_qr">Scanáil QR</string>
   <string name="morphe_music_jam_invalid_invite">Cuir isteach an cód ocht gcarachtar nó greamaigh cuireadh.</string>
   <string name="morphe_music_jam_join_your_jam">Glac páirt i do Jam</string>
-  <string name="morphe_music_jam_copy_code">Cóipeáil cód</string>
   <string name="morphe_music_jam_code_clip">Cód Jam</string>
   <string name="morphe_music_jam_show_qr">Taispeáin QR</string>
   <string name="morphe_music_jam_done">Déanta</string>
@@ -94,7 +93,6 @@ Second \"item\" text"</string>
   <string name="morphe_music_jam_leave_jam">Fág Jam</string>
   <string name="morphe_music_jam_start_jam">Tosaigh Jam</string>
   <string name="morphe_music_jam_setup_layer">Cumraigh Jam Layer</string>
-  <string name="morphe_music_jam_manage">Bainistigh</string>
   <string name="morphe_music_jam_details">Sonraí</string>
   <string name="morphe_music_jam_open">Oscail</string>
   <string name="morphe_music_jam_loading_song_options">Ag lódáil roghanna an amhráin…</string>
@@ -114,7 +112,6 @@ Second \"item\" text"</string>
   <string name="morphe_music_jam_queue_changed_gesture">Athraíodh an scuab; déan an gotha ​​arís.</string>
   <!-- layout.branding.customBrandingPatch -->
   <!-- layout.branding.header.changeHeaderPatch -->
-  <string name="morphe_header_logo_title">Lógó ceanntásca</string>
   <string name="morphe_header_logo_entry_1">Réamhshocrú</string>
   <string name="morphe_header_logo_entry_3">Saincheaptha</string>
   <!-- misc.album.albumMusicVideoPatch -->
@@ -130,8 +127,9 @@ Second \"item\" text"</string>
   <!-- 'Download' should be translated using the same localized wording YouTube displays for the menu. -->
   <string name="morphe_external_downloader_menu_title">Úsáid íoslódálaí seachtrach don roghchlár Íoslódála</string>
   <string name="morphe_external_downloader_menu_summary">Osclaíonn an rogha Íoslódála sna roghchláir d’íoslódálaí seachtrach ina ionad sin</string>
-  <string name="morphe_download_force_4k_title">Fórsa infhaighteacht íoslódála 4K</string>
   <string name="morphe_download_force_4k_summary">Sábhálann sé íoslódálacha 1440p agus 4K, fiú má chinneann YouTube Music nach féidir leis an bhfeiste seo iad a sheinm</string>
+  <string name="morphe_music_sync_in_app_downloads_title">Taispeáin amhráin íoslódáilte</string>
+  <string name="morphe_music_sync_in_app_downloads_summary">Taispeánann biachláir amhrán Íoslódáilte d’amhráin íoslódáilte, agus iarrann Íoslódáil amhrán íoslódáilte a bhaint</string>
   <string name="morphe_export_download_folder_title">Easpórtáil íoslódálacha</string>
   <string name="morphe_export_download_folder_summary">"Easpórtáil amhráin agus físeáin a sábháladh laistigh den aip chuig stóráil do ghléis, ag baint úsáide as an roghchlár aníos le haghaidh íoslódálacha san aip. Beartaigh chun an t-easpórtáil a athrú.
 
@@ -151,57 +149,39 @@ Fillteán easpórtála: %s"</string>
   <string name="morphe_music_replace_shuffle_with_loop_button_title">Cuir cnaipe Lúb in ionad Suaitheadh</string>
   <string name="morphe_music_replace_shuffle_with_loop_button_summary">Taispeánann sé an cnaipe Lúb in ionad an chnaipe Suaitheadh i bhfógraí meán agus ar an scáileán glasála</string>
   <!-- misc.settings.settingsPatch -->
-  <!-- In languages where "About" is ambiguous, translate this as "About Morphe" (i.e., About this app). -->
-  <string name="morphe_settings_music_screen_00_about_title">Maidir le</string>
-  <string name="morphe_settings_music_screen_01_ads_title">Fógraí</string>
-  <string name="morphe_settings_music_screen_02_feed_title">Fotha</string>
-  <string name="morphe_settings_music_screen_03_general_title">Ginearálta</string>
   <string name="morphe_settings_music_screen_04_lyrics_title">Liricí</string>
-  <string name="morphe_settings_music_screen_05_misc_title">Ilghnéitheach</string>
-  <string name="morphe_settings_music_screen_06_player_title">Seinnteoir</string>
-  <string name="morphe_settings_music_screen_10_video_title">Físeán</string>
+  <string name="morphe_advanced_screen_title">Ardleibhéal</string>
   <string name="morphe_music_app_language_title">Teanga YouTube Music</string>
   <string name="morphe_music_app_language_summary_default">Teanga an chórais</string>
   <string name="morphe_music_app_language_summary_unsupported">Éilíonn Android 13 nó níos déanaí</string>
   <!-- ad.hideAdsPatch -->
   <string name="morphe_music_hide_get_premium_label_title">Folaigh an lipéad \'Faigh Ceoil Préimhe\'</string>
   <string name="morphe_music_hide_music_premium_promotions_title">Folaigh ardú céime Music Premium</string>
-  <string name="morphe_music_hide_video_ads_title">Folaigh fógraí físe</string>
   <!-- layout.hide.general.hideLayoutComponentsPatch -->
-  <string name="morphe_music_hide_audio_video_toggle_title">Folaigh an lascán Fuaime/Físe</string>
+  <string name="morphe_music_hide_ask_for_music_shelf_title">Folaigh seilf \'Iarr ceol\'</string>
   <string name="morphe_music_hide_podcast_episode_download_button_summary">Folaíonn an cnaipe Íoslódáil i seó podchraolta</string>
   <string name="morphe_music_hide_explore_shelf_title">Folaigh an seilf Iniúchta</string>
   <string name="morphe_music_hide_filter_bar_title">Folaigh barra scagaire</string>
   <string name="morphe_music_hide_grid_shelves_title">Folaigh seilfeanna greille</string>
-  <string name="morphe_music_hide_horizontal_shelves_title">Folaigh seilfeanna cothrománacha</string>
   <string name="morphe_music_hide_new_button_title">Folaigh an cnaipe Nua</string>
   <string name="morphe_music_hide_new_button_summary">Folaíonn sé an cnaipe Nua sa chluaisín Leabharlann</string>
   <string name="morphe_music_hide_list_shelves_title">Folaigh seilfeanna liosta</string>
   <string name="morphe_music_hide_lyrics_panel_category_title">Painéal liricí</string>
-  <string name="morphe_music_hide_lyrics_translate_button_title">Folaigh an cnaipe Aistrigh</string>
   <string name="morphe_music_hide_new_from_shelf_title">Folaigh seilf \'Nua ó\'</string>
   <string name="morphe_music_hide_playlist_shelves_title">Folaigh seilfeanna seinmliosta</string>
-  <string name="morphe_music_hide_repeat_button_title">Folaigh an cnaipe Athdhéanamh</string>
-  <string name="morphe_music_hide_shuffle_button_title">Folaigh an cnaipe Suaitheadh</string>
   <string name="morphe_music_hide_speed_dial_shelf_title">Folaigh an seilf \'Diailigh luas\'</string>
   <string name="morphe_music_hide_you_may_also_like_section_title">Folaigh an rannán \'B’fhéadfadh suim a bheith agat ann freisin\'</string>
   <string name="morphe_music_hide_your_downloads_shelf_title">Folaigh an tseilf \'Do chuid íoslódálacha\'</string>
-  <string name="morphe_music_comments_screen_title">Tráchtanna</string>
-  <string name="morphe_music_comments_screen_summary">Roghnaigh cé na comhpháirteanna a thaispeánfar sa chuid tuairimí</string>
-  <string name="morphe_music_hide_comments_community_guidelines_title">Folaigh Treoirlínte an Phobail</string>
+  <string name="morphe_music_hide_audio_video_toggle_title">Folaigh an lascán Fuaime/Físe</string>
+  <string name="morphe_music_hide_repeat_button_title">Folaigh an cnaipe Athdhéanamh</string>
+  <string name="morphe_music_hide_shuffle_button_title">Folaigh an cnaipe Suaitheadh</string>
   <string name="morphe_music_hide_comments_context_title">Folaigh teachtaireacht chomhthéacsúil</string>
-  <string name="morphe_music_hide_comments_emoji_button_title">Cnaipe Folaigh Emoji</string>
-  <string name="morphe_music_hide_comments_gif_button_title">Folaigh an cnaipe GIF</string>
-  <string name="morphe_music_hide_comments_gifs_and_images_title">Folaigh GIFanna agus íomhánna</string>
-  <string name="morphe_music_hide_comments_gifs_and_images_summary">Folaíonn sé GIFanna agus íomhánna atá ceangailte le tráchtanna agus freagraí</string>
-  <string name="morphe_music_hide_comments_info_button_title">Cnaipe Folaigh Faisnéise</string>
-  <string name="morphe_music_hide_comments_timestamp_button_title">Cnaipe Folaigh an Stampa Ama</string>
   <!-- interaction.crossfade.crossfadePatch -->
   <string name="morphe_music_crossfade_screen_title">Traschéimniú</string>
   <string name="morphe_music_crossfade_screen_summary">Cumasc rianta go réidh lena chéile</string>
   <string name="morphe_music_crossfade_enabled_title">Cumasaigh traschéimniú</string>
   <!--- "TV Simply" and "visionOS" must be kept untranslated -->
-  <string name="morphe_music_crossfade_enabled_summary_unavailable">Chun crossfade a úsáid, athraigh \'Default client\' do \'Spoof video streams\' go \'TV Simply\' nó \'visionOS\'</string>
+  <string name="morphe_music_crossfade_enabled_summary_unavailable">Chun traschéimniú a úsáid, athraigh an \'Cliant réamhshocraithe\' de na \'Sruthanna físe spoof\' go \'TV Simply\' nó \'visionOS\'</string>
   <string name="morphe_music_crossfade_curve_title">Cuar céimnithe</string>
   <string name="morphe_music_crossfade_curve_entry_equal_power">Cumhacht chomhionann</string>
   <string name="morphe_music_crossfade_curve_entry_ease_out_cubic">Greim chaolchúiseach</string>
@@ -214,16 +194,6 @@ Fillteán easpórtála: %s"</string>
   <string name="morphe_crossfade_duration_250ms">250 milleasoicind</string>
   <string name="morphe_crossfade_duration_500ms">500 milleasoicind</string>
   <string name="morphe_crossfade_duration_750ms">750 milleasoicind</string>
-  <string name="morphe_crossfade_duration_1000ms">1 soicind</string>
-  <string name="morphe_crossfade_duration_2000ms">2 soicind</string>
-  <string name="morphe_crossfade_duration_3000ms">3 soicind</string>
-  <string name="morphe_crossfade_duration_4000ms">4 soicind</string>
-  <string name="morphe_crossfade_duration_5000ms">5 soicind</string>
-  <string name="morphe_crossfade_duration_6000ms">6 soicind</string>
-  <string name="morphe_crossfade_duration_7000ms">7 soicind</string>
-  <string name="morphe_crossfade_duration_8000ms">8 soicind</string>
-  <string name="morphe_crossfade_duration_9000ms">9 soicind</string>
-  <string name="morphe_crossfade_duration_10000ms">10 soicind</string>
   <string name="morphe_crossfade_duration_11000ms">11 soicind</string>
   <string name="morphe_crossfade_duration_12000ms">12 soicind</string>
   <string name="morphe_music_crossfade_on_skip_title">Traschéimniú ar scipeáil láimhe</string>
@@ -240,9 +210,9 @@ Fillteán easpórtála: %s"</string>
   <string name="morphe_music_crossfade_spoof_client_toast">Ní oibríonn Crossfade leis an gcliant sruthaithe bréige seo</string>
   <string name="morphe_music_crossfade_cast_unstable_toast">Tá croschéimniú as le linn craolta</string>
   <string name="morphe_music_crossfade_about_how_title">Conas a oibríonn sé</string>
-  <string name="morphe_music_crossfade_about_how_summary">"Forluíonn an crosfhádlú deireadh amhráin amháin le tús an chéad cheann eile, ag úsáid do ré agus do chuar
+  <string name="morphe_music_crossfade_about_how_summary">"Forluíonn traschéimniú deireadh amhráin amháin le tús an chéad amhráin eile, ag baint úsáide as do ré agus do chuar.
 
-Ritheann sé ar uathchur chun cinn agus ar scipeáil láimhe, le lasc ar leith do gach ceann. Ar uathchur chun cinn tosaíonn an meascán cúpla soicind sula gcríochnaíonn an t-amhrán"</string>
+Ritheann sé ar uath-ardú agus ar scipeáil láimhe, agus a lasc féin ag gach ceann acu. I gcás dul ar aghaidh go huathoibríoch, tosaíonn an meascadh cúpla soicind sula dtagann deireadh leis an amhrán."</string>
   <string name="morphe_music_crossfade_about_quirks_title">Teorainneacha</string>
   <string name="morphe_music_crossfade_about_quirks_summary">"Seinntear físeáin cheoil mar fhuaim amháin nuair a bhíonn croschéimniú ar siúl. Brúigh fada ar an gcnaipe randamach chun croschéimniú a chur ar sos agus an físeán a fheiceáil
 
@@ -256,7 +226,7 @@ Má chuirtear croschéimniú ar sos chun féachaint ar fhíseán ceoil, d'fhéad
   <string name="morphe_music_crossfade_about_unsupported_title">Gan tacaíocht</string>
   <string name="morphe_music_crossfade_about_unsupported_summary">Fuaime a chraoladh nó a scáthánú (Chromecast, scáthánú scáileáin nó fuaime)</string>
   <string name="morphe_music_crossfade_about_credit_title">Creidmheas</string>
-  <string name="morphe_music_crossfade_about_credit_summary">Gné traschéimnithe le VazerOG</string>
+  <string name="morphe_music_crossfade_about_credit_summary">Gné trasfhedaithe ó VazerOG</string>
   <!-- interaction.remember.repeatstate.rememberRepeatStatePatch-->
   <string name="morphe_music_remember_repeat_state_title">Cuimhnigh ar an staid athrá</string>
   <!-- interaction.remember.shufflestate.rememberShuffleStatePatch -->
@@ -283,7 +253,6 @@ Má chuirtear croschéimniú ar sos chun féachaint ar fhíseán ceoil, d'fhéad
   <string name="morphe_music_playback_speed_summary">An luas a úsáidtear do gach rian. Ag 100%, úsáidtear luas an aip, mar shampla luas athsheinm an phodchraolta.</string>
   <string name="morphe_music_playback_speed_change_pitch_title">Athraigh an airde le luas</string>
   <!-- video.effects.videoEffectsPatch -->
-  <string name="morphe_music_video_effect_menu_title">Taispeáin roghchlár na n-éifeachtaí físe</string>
   <string name="morphe_music_video_effect_menu_summary">Cuireann sé éifeacht físe le roghchlár an imreora fad is atá físeán á sheinm</string>
   <string name="morphe_music_video_effect_next_video">Tá an éifeacht le feiceáil ón gcéad fhíseán eile</string>
   <!-- layout.captions.disableAutoCaptionsPatch -->
@@ -310,6 +279,9 @@ Má chuirtear croschéimniú ar sos chun féachaint ar fhíseán ceoil, d'fhéad
   <string name="morphe_music_ab_loop_toast_start">Tús an lúba socraithe ar %s</string>
   <string name="morphe_music_ab_loop_toast_end">Socraíodh deireadh an lúba go dtí %s</string>
   <string name="morphe_music_ab_loop_toast_cleared">Lúb glanta</string>
+  <!-- interaction.automaticmix.noAutomaticMixPatch -->
+  <string name="morphe_music_no_automatic_mix_title">Gan meascán uathoibríoch</string>
+  <string name="morphe_music_no_automatic_mix_summary">Seinneann amháin amháin amháin in ionad meascán a thosú. Seinneálann an meascán ina dhiaidh amháin má tá uatho-shealladh ionsaí</string>
   <!-- interaction.playlisttracktap.playlistTrackTapPatch -->
   <string name="morphe_music_playlist_track_tap_action_title">Gníomh sconna ar rian seinmliosta</string>
   <string name="morphe_music_playlist_track_tap_action_entry_default">Seinn an seinmliosta</string>
@@ -324,17 +296,13 @@ Má chuirtear croschéimniú ar sos chun féachaint ar fhíseán ceoil, d'fhéad
   <string name="morphe_music_playlist_tags_summary">Cuireann sé mír Clibeanna leis an roghchlár seinmliostaí, agus cnaipe scagaire Clibeanna in aice leis an gcnaipe sórtála sa Leabharlann.</string>
   <string name="morphe_music_playlist_tags_manage_title">Bainistigh clibeanna seinmliosta</string>
   <string name="morphe_music_playlist_tags_manage_summary">Cruthaigh, athainmnigh agus scrios clibeanna, agus cuir clibeanna ar na seinmliostaí atá le feiceáil i do Leabharlann</string>
-  <!-- Title of the row added to the menu of a playlist. -->
-  <string name="morphe_music_playlist_tags_menu_item">Clibeanna</string>
   <string name="morphe_music_playlist_tags_menu_item_none">Gan chlibeanna</string>
-  <string name="morphe_music_playlist_tags_filter_button">Clibeanna</string>
   <!-- %s is the name of the tag. -->
   <string name="morphe_music_playlist_tags_filter_button_only">Clibe: %s</string>
   <!-- %s is the number of hidden tags. -->
   <string name="morphe_music_playlist_tags_filter_button_hidden">Clibeanna (%s i bhfolach)</string>
   <!-- %s is the name of the playlist. -->
   <string name="morphe_music_playlist_tags_assign_title">Clibeanna do %s</string>
-  <string name="morphe_music_playlist_tags_new_tag_hint">Clibe nua</string>
   <string name="morphe_music_playlist_tags_playlist_count_one">1 seinmliosta</string>
   <!-- %s is the number of playlists that have the tag. -->
   <string name="morphe_music_playlist_tags_playlist_count">seinmliostaí %s</string>
@@ -344,22 +312,14 @@ Má chuirtear croschéimniú ar sos chun féachaint ar fhíseán ceoil, d'fhéad
   <string name="morphe_music_playlist_tags_filter_show_only">Taispeáin amháin</string>
   <string name="morphe_music_playlist_tags_filter_all">Gach seinmliosta</string>
   <string name="morphe_music_playlist_tags_filter_visible">Clibeanna infheicthe</string>
-  <string name="morphe_music_playlist_tags_manage">Bainistigh</string>
   <string name="morphe_music_playlist_tags_none">Níl aon chlib ann go fóill. Brúigh fada ar sheinmliosta agus roghnaigh \'Clibeanna\' chun ceann a chruthú.</string>
-  <string name="morphe_music_playlist_tags_section_tags">Clibeanna</string>
   <string name="morphe_music_playlist_tags_section_playlists">Liostaí seinm</string>
   <string name="morphe_music_playlist_tags_no_playlists">Oscail an Leabharlann uair amháin chun go mbeidh do sheinmliostaí le feiceáil anseo</string>
   <string name="morphe_music_playlist_tags_new_tag">Clibe nua</string>
   <string name="morphe_music_playlist_tags_edit_tag_title">Cuir clibe in eagar</string>
-  <string name="morphe_music_playlist_tags_rename">Athainmnigh</string>
-  <string name="morphe_music_playlist_tags_delete">Scrios</string>
   <string name="morphe_music_playlist_tags_hidden">I bhfolach</string>
   <!-- layout.hide.actionbuttons.hideActionButtonsPatch -->
-  <string name="morphe_music_action_buttons_screen_title">Cnaipí gníomhaíochta</string>
   <string name="morphe_music_action_buttons_screen_summary">Roghnaigh cé na cnaipí gníomhaíochta a thaispeántar faoin imreoir</string>
-  <string name="morphe_music_hide_action_bar_title">Folaigh barra gníomhaíochta</string>
-  <string name="morphe_music_hide_like_dislike_button_title">Folaigh an cnaipe Is maith liom agus Ní maith liom</string>
-  <string name="morphe_music_hide_comments_button_title">Cnaipe Folaigh Tráchtanna</string>
   <!-- 'Live chat replay' should be translated using the same localized wording YouTube Music displays for the button. -->
   <string name="morphe_music_hide_live_chat_replay_button_title">Folaigh an cnaipe \'Athsheinm comhrá beo\'</string>
   <!-- 'Lyrics' should be translated using the same localized wording YouTube Music displays for the button. -->
@@ -373,10 +333,8 @@ Má chuirtear croschéimniú ar sos chun féachaint ar fhíseán ceoil, d'fhéad
   <!-- 'Start radio' should be translated using the same localized wording YouTube Music displays for the button. -->
   <string name="morphe_music_hide_radio_button_title">Folaigh an cnaipe \'Tosaigh raidió\'</string>
   <!-- flyoutmenu.components.hideFlyoutMenuComponentsPatch -->
-  <string name="morphe_music_hide_flyout_menu_components_screen_title">Roghchlár Flyout</string>
   <string name="morphe_music_hide_flyout_menu_components_screen_summary">Roghnaigh cé na comhpháirteanna a thaispeántar sna roghchláir eitilte seinnteora agus scuaine</string>
   <string name="morphe_music_hide_flyout_menu_3_column_component_title">Folaigh an chomhpháirt 3-cholún</string>
-  <string name="morphe_music_hide_flyout_menu_like_dislike_title">Folaigh cnaipí Is maith liom agus Ní maith liom</string>
   <string name="morphe_music_hide_flyout_menu_taste_match_title">Folaigh an roghchlár \'Meaitseáil blas\'</string>
   <string name="morphe_music_hide_flyout_menu_add_to_listen_later_title">Folaigh an roghchlár \'Cuir le seinmliosta \'Éist níos déanaí\'</string>
   <string name="morphe_music_hide_flyout_menu_add_to_queue_title">Folaigh an roghchlár \'Cuir leis an scuaine\'</string>
@@ -410,17 +368,9 @@ Má chuirtear croschéimniú ar sos chun féachaint ar fhíseán ceoil, d'fhéad
   <string name="morphe_music_hide_flyout_menu_unpin_from_speed_dial_title">Folaigh an roghchlár \'Díphionáil ó dhiailiú luas\'</string>
   <string name="morphe_music_hide_flyout_menu_view_song_credit_title">Folaigh an roghchlár \'Féach ar chreidiúintí amhrán\'</string>
   <!-- layout.startpage.changeStartPagePatch -->
-  <string name="morphe_change_start_page_title">Leathanach tosaigh</string>
-  <string name="morphe_change_start_page_entry_default">Réamhshocrú</string>
   <string name="morphe_change_start_page_entry_charts">Cairteacha</string>
   <string name="morphe_change_start_page_entry_episodes_for_later">Eipeasóidí le haghaidh níos déanaí</string>
-  <string name="morphe_change_start_page_entry_explore">Taiscéal</string>
-  <string name="morphe_change_start_page_entry_history">Stair</string>
-  <string name="morphe_change_start_page_entry_library">Leabharlann</string>
   <string name="morphe_change_start_page_entry_liked_music">Ceol ar thaitin leat</string>
-  <string name="morphe_change_start_page_entry_playlists">Seinmliostaí</string>
-  <string name="morphe_change_start_page_entry_search">Cuardaigh</string>
-  <string name="morphe_change_start_page_entry_subscriptions">Síntiúis</string>
   <!-- layout.orientation.forcePortraitOrientationPatch -->
   <string name="morphe_music_force_portrait_orientation_title">Cuir treoshuíomh portráide i bhfeidhm</string>
   <string name="morphe_music_force_portrait_orientation_summary">Coinníonn an aip i dtreoshuíomh portráide nuair a rothlaítear an gléas</string>
@@ -449,40 +399,25 @@ Má chuirtear croschéimniú ar sos chun féachaint ar fhíseán ceoil, d'fhéad
   <string name="morphe_music_hide_navigation_bar_library_button_title">Cnaipe Folaigh an Leabharlann</string>
   <!-- 'Upgrade' should be translated using the same localized wording YouTube Music displays for the tab. -->
   <string name="morphe_music_hide_navigation_bar_upgrade_button_title">Folaigh an cnaipe Uasghrádaithe</string>
-  <string name="morphe_music_show_navigation_bar_settings_button_title">Cnaipe Socruithe a thaispeáint</string>
-  <string name="morphe_music_show_navigation_bar_settings_button_type_title">Gníomh an chnaipe socruithe</string>
   <string name="morphe_music_show_navigation_bar_settings_button_type_summary">Nuair a bhíonn sé cumasaithe, osclaíonn sconka socruithe Morphe agus osclaíonn brú fada socruithe YouTube Music; díchumasaigh é chun iad a mhalartú.</string>
-  <string name="morphe_music_hide_navigation_bar_title">Folaigh barra nascleanúna</string>
-  <string name="morphe_music_hide_navigation_bar_labels_title">Folaigh lipéid cnaipí nascleanúna</string>
-  <string name="morphe_music_navigation_bar_glass_title">Cumasaigh barra nascleanúna gloine</string>
   <string name="morphe_music_navigation_bar_glass_summary">Taispeánann sé an barra nascleanúna mar chapsúl ar snámh, cruinn agus tréshoilseach</string>
   <string name="morphe_music_navigation_bar_glass_size_title">Méid agus stíl an bharra loingseoireachta ghloine</string>
   <string name="morphe_music_navigation_bar_glass_size_summary">Coigeartaigh airde, leithead, spásáil na gcnaipe, teimhneacht agus gile imeall an bharra nascleanúna ghloine, agus féach ar réamhamharc. Déantar cnaipí nach n-oireann laistigh de leithead an scáileáin a cheilt</string>
-  <string name="morphe_music_navigation_bar_glass_size_height">Airde</string>
-  <string name="morphe_music_navigation_bar_glass_size_width">Leithead uasta</string>
-  <string name="morphe_music_navigation_bar_glass_size_button_spacing">Spásáil cnaipí</string>
-  <string name="morphe_music_navigation_bar_glass_size_buttons_shown">Cnaipí ar taispeáint: %1$s as %2$s</string>
-  <string name="morphe_music_navigation_bar_glass_opacity_title">Teimhneacht</string>
-  <string name="morphe_music_navigation_bar_glass_rim_title">Gile an imeall</string>
   <string name="morphe_music_navigation_bar_glass_blur_title">Doiléire ghloine</string>
-  <string name="morphe_music_navigation_bar_glass_blur_summary">An méid doiléire a chuirtear ar an leathanach atá taobh thiar den bharra nascleanúna gloine (Android 14 agus níos déanaí). Ag luach 0, feictear an leathanach go soiléir tríd an mbarra; roimh Android 14, áfach, bíonn an leathanach clúdaithe.</string>
+  <string name="morphe_music_navigation_bar_glass_blur_summary">An méid doiléire a chuirtear ar an leathanach atá taobh thiar den bharra nascleanúna gloine (Android 12 agus níos déanaí). Ag 0, feictear an leathanach go soiléir tríd an mbarra; roimh Android 12, áfach, bíonn an leathanach clúdaithe.</string>
   <string name="morphe_music_navigation_bar_glass_light_title">Gloine éadrom</string>
   <string name="morphe_music_navigation_bar_glass_light_summary">Cuireann dath bán, seachas dath dorcha, ar an mbarra nascleanúna gloine, rud a fhágann go bhfuil an ghloine níos gile agus níos soiléire.</string>
   <string name="morphe_music_navigation_bar_glass_album_tint_title">Dathú ealaín an albaim</string>
   <string name="morphe_music_navigation_bar_glass_album_tint_summary">Cuireann sé dath ealaín albaim an amhráin atá á sheinm ar an mbarra nascleanúna gloine.</string>
   <string name="morphe_music_navigation_bar_glass_hide_indicator_title">Folaigh táscaire an chnaipe roghnaithe</string>
   <string name="morphe_music_navigation_bar_glass_hide_indicator_summary">Folaíonn sé an aibhsiú cruinn taobh thiar den chnaipe roghnaithe ar an mbarra nascleanúna gloine</string>
-  <string name="morphe_music_miniplayer_screen_title">Mionimreoir</string>
   <string name="morphe_music_miniplayer_screen_summary">Athraigh stíl, cnaipí agus gothaí an mhini-imreora</string>
   <string name="morphe_music_miniplayer_glass_title">Cumasaigh éifeacht ghloine</string>
   <string name="morphe_music_miniplayer_glass_summary">Taispeánann sé an mionimreoir ar snámh mar chárta gloine tréshoilseach le coirnéil chothromaithe</string>
   <string name="morphe_music_miniplayer_glass_style_title">Stíl mhini-imreora ghloine</string>
   <string name="morphe_music_miniplayer_glass_style_summary">Coigeartaigh ga na gcúinne, an spásáil timpeall an tsaothair ealaíne, gile an imill agus teimhneacht an mhini-imreora ghloine, agus féach ar réamhamharc</string>
-  <string name="morphe_music_miniplayer_glass_corner_radius_title">Ga an chúinne</string>
   <string name="morphe_music_miniplayer_glass_artwork_padding_title">Stuáil saothair ealaíne</string>
-  <string name="morphe_music_miniplayer_glass_rim_title">Gile an imeall</string>
-  <string name="morphe_music_miniplayer_glass_opacity_title">Teimhneacht</string>
-  <string name="morphe_music_miniplayer_glass_blur_summary">An méid doiléire atá ar an leathanach taobh thiar den mion-imreoir gloine (Android 14 agus níos déanaí). Ag 0, feictear an leathanach go soiléir; roimh Android 14, áfach, bíonn an leathanach clúdaithe</string>
+  <string name="morphe_music_miniplayer_glass_blur_summary">An méid doiléire atá ar an leathanach taobh thiar den mhionimreoir atá cosúil le gloine (Android 12 agus níos déanaí). Ag 0, feictear an leathanach go soiléir, agus roimh Android 12, bíonn an leathanach clúdaithe.</string>
   <string name="morphe_music_miniplayer_glass_light_summary">Cuireann dath bán ar an mionimreoir gloine in áit dath dorcha, rud a fhágann go bhfuil an ghloine níos gile agus níos soiléire</string>
   <string name="morphe_music_miniplayer_glass_album_tint_summary">Cuireann dath ealaín albaim an amhráin atá á sheinm ar an mion-imreoir gloine</string>
   <string name="morphe_music_miniplayer_glass_spinning_artwork_title">Saothar ealaíne ag sníomh</string>
@@ -498,9 +433,7 @@ Má chuirtear croschéimniú ar sos chun féachaint ar fhíseán ceoil, d'fhéad
   <string name="morphe_music_hide_activity_button_title">Folaigh an cnaipe Gníomhaíochta</string>
   <!-- 'Ask Music' should be translated using the same localized wording YouTube Music displays for the tab. -->
   <string name="morphe_music_hide_ask_music_button_title">Folaigh an cnaipe \"Iarr Ceol\"</string>
-  <string name="morphe_music_hide_cast_button_title">Folaigh an cnaipe Cast</string>
   <string name="morphe_music_hide_history_button_title">Cnaipe Folaigh Stair</string>
-  <string name="morphe_music_hide_search_button_title">Folaigh an cnaipe Cuardaigh</string>
   <string name="morphe_music_hide_voice_search_button_title">Folaigh an cnaipe \"Cuardaigh gutha\"</string>
   <string name="morphe_music_hide_sound_search_button_title">Folaigh an cnaipe \'Cuardach fuaime\'</string>
   <!-- interaction.scrobbling.scrobblingPatch -->
@@ -570,7 +503,6 @@ Chun a chinntiú go ndéantar sioncronú le linn athsheinm sa chúlra, cinntigh 
   <string name="morphe_music_soundproof_show_button_summary">Taispeánann sé cnaipe i mbarra uachtarach an imreora chun vótaí an phobail don ealaíontóir reatha a fheiceáil agus chun do vóta féin a chaitheamh.</string>
   <string name="morphe_music_soundproof_skip_ai_artists_title">Seachain ealaíontóirí AI</string>
   <string name="morphe_music_soundproof_skip_ai_artists_summary">Léimeann sé thar rianta go huathoibríoch má shroicheann an t-ealaíontóir an tairseach AI thíos</string>
-  <string name="morphe_music_soundproof_toast_on_skip_title">Taispeáin fógra scipeála</string>
   <string name="morphe_music_soundproof_toast_on_skip_summary">Taispeánann sé fógra nuair a sháraítear rian go huathoibríoch</string>
   <string name="morphe_music_soundproof_threshold_title">Tairseach braite</string>
   <string name="morphe_music_soundproof_minimum_ai_percent_title">Íoslíon vótaí AI</string>
@@ -619,12 +551,12 @@ Tá an bunachar sonraí ceadúnaithe faoin ODC Open Database License (ODbL). Tá
   <string name="morphe_music_lyrics_section_font_animation_title">Cló agus beochan</string>
   <string name="morphe_music_lyrics_section_text_formatting_title">Formáidiú téacs</string>
   <string name="morphe_music_lyrics_section_visibility_title">Infheictheacht</string>
+  <string name="morphe_music_lyrics_section_cards_and_fullscreen_title">Cártaí agus lánscáileán</string>
   <string name="morphe_music_lyrics_section_sync_title">Sioncrónú</string>
   <string name="morphe_music_lyrics_section_panel_title">Painéal</string>
   <string name="morphe_music_lyrics_source_all_disabled">Gach soláthraí díchumasaithe — liricí ionsuite agus liricí leabaithe</string>
   <string name="morphe_music_lyrics_source_reset_title">Athshocraigh ord an tsoláthraí?</string>
   <string name="morphe_music_lyrics_source_reset_message">Athchóirigh soláthraithe chuig an ord tosaíochta réamhshocraithe</string>
-  <string name="morphe_music_lyrics_rime_dict_title">Liosta focal Rime</string>
   <string name="morphe_music_lyrics_rime_dict_empty">"Teastaíonn UniDict ó liosta focail Rime freisin: sa sholáthraí dictionary log-offlíne, cuir tic ag \"Carachtair Síneacha agus Chantaise (UniDict)\" agus lig dó deireadh a thabhairt do luchtaigh ar dtús. Gan é, ní thugann liosta léi carachtair aon léamh.
 
 Cuir tic ag na liostaí ba mhaith le liosta Rime a léamh, ansin tapáil Sábháil chun iad a lúchtáil. Baintear liosta a chuir tú leis nuair a bhaineann tú tic uaidh.
@@ -634,12 +566,10 @@ Is clár focal go léitheoireacht féin thú gach liosta, .dict.yaml le línte m
 典 din2
 Is é an chéad cholún an focal, is é an dara ceann a léitheoireacht; déantar colúin breise agus línte gan tab a neamhaird."</string>
   <string name="morphe_music_lyrics_rime_dict_no_table">Níl aon liosta focal Rime tictha don teanga thuas. Cliceáil ar an ainm seo chun ceann a thicáil nó roghnaigh teanga a bhfuil liosta aici</string>
-  <string name="morphe_music_lyrics_rime_dict_add">Cuir leis</string>
   <string name="morphe_music_lyrics_rime_dict_add_title">Cuir Liosta focal Rime leis</string>
   <string name="morphe_music_lyrics_rime_dict_add_hint">Comhad .dict.yaml, nó comhad zip ina bhfuil ceann acu, ina bhfuil línte ar nós 字 ham agus 典 din2. Faightear an liosta nuair a chuireann tú tic leis agus nuair a chliceálann tú \'Sábháil\'; is ortsa atá an fhreagracht a cheadú cén ceadúnas a bhaineann leis.</string>
   <string name="morphe_music_lyrics_rime_dict_field_code">Cód teanga</string>
   <string name="morphe_music_lyrics_rime_dict_field_code_hint">Dá o litreacha nó trí o litreacha, mar shamla hak nó wuu</string>
-  <string name="morphe_music_lyrics_rime_dict_field_label">Ainm</string>
   <string name="morphe_music_lyrics_rime_dict_field_label_hint">Feictear faoin léamh, mar shamla Hakka (Meixian)</string>
   <string name="morphe_music_lyrics_rime_dict_field_url">Seoladh liosta focal</string>
   <string name="morphe_music_lyrics_rime_dict_field_url_hint">Seoladh https:// an chomhaid .dict.yaml nó an chomhaid zip a bhaineann leis</string>
@@ -676,14 +606,16 @@ Is é an chéad cholún an focal, is é an dara ceann a léitheoireacht; déanta
   <string name="morphe_music_lyrics_cache_ai_section_category_title">Taisce Rannóige AI</string>
   <string name="morphe_music_lyrics_cache_clear_ai_section_title">Glan Taisce na Rannóige AI</string>
   <string name="morphe_music_lyrics_cache_ai_section_summary">%1$s MB (%2$d sraith rannán)</string>
+  <string name="morphe_music_lyrics_cache_card_ai_category_title">Taisce AI Cártaí</string>
+  <string name="morphe_music_lyrics_cache_clear_card_ai_title">Taisce Glan Cárta AI</string>
+  <string name="morphe_music_lyrics_cache_card_ai_summary">%1$s MB (%2$d mír)</string>
+  <string name="morphe_music_lyrics_cache_confirm_card_ai">Scrios %1$s MB (%2$d mír) de chártaí scéil agus eochairfhocail atá i dtaisce ar an ngléas seo?</string>
   <string name="morphe_music_lyrics_cache_offset_category_title">Taisce Fhrithchúitimh Shealadach</string>
   <string name="morphe_music_lyrics_cache_clear_offset_title">Glan an Taisce Fhritháirimh Shealadach</string>
   <string name="morphe_music_lyrics_cache_offset_summary">%2$d fritháireamh riain sábháilte</string>
   <string name="morphe_music_lyrics_cache_total_category_title">Úsáid Iomlán Taisce</string>
   <string name="morphe_music_lyrics_cache_clear_all_title">Glan an Taisce ar Fad</string>
   <string name="morphe_music_lyrics_cache_total_summary">%1$s MB (%2$d mír)</string>
-  <string name="morphe_music_lyrics_cache_clear_action">Glan</string>
-  <string name="morphe_music_lyrics_cache_close_action">Dún</string>
   <string name="morphe_music_lyrics_cache_confirm_lyrics">Scrios %1$s MB (%2$d amhrán) de liricí i dtaisce atá stóráilte ar an ngléas seo?</string>
   <string name="morphe_music_lyrics_cache_confirm_translation">Scrios %1$s MB (%2$d aistriúchán) d’aistriúcháin thaisce atá stóráilte ar an ngléas seo?</string>
   <string name="morphe_music_lyrics_cache_confirm_transliteration">Scrios %1$s MB (%2$d traslitriú) de thraslitrithe atá i dtaisce ar an ngléas seo?</string>
@@ -758,6 +690,9 @@ Fianáin riachtanacha: SID, HSID, SSID, SAPISID, __Secure-3PAPISID, __Secure-1PA
   <string name="morphe_music_lyrics_show_current_button_summary">Agus na liricí á scrollú de láimh, taispeántar cnaipe a léimeann ar ais go dtí an líne atá á canadh</string>
   <string name="morphe_music_lyrics_show_fullscreen_button_title">Taispeáin an cnaipe lánscáileáin</string>
   <string name="morphe_music_lyrics_show_fullscreen_button_summary">Agus na liricí á scrollú de láimh, taispeántar cnaipe a leathann na liricí chun an scáileán iomlán a líonadh</string>
+  <string name="morphe_music_lyrics_fullscreen_landscape_cover_title">Clúdach i mód tírdhreacha ar lánscáileán</string>
+  <string name="morphe_music_lyrics_fullscreen_landscape_cover_summary">Taispeánann sé clúdach an albaim in aice leis na liricí i mód tírdhreacha; díchumasaigh é chun ligean do na liricí an leithead iomlán a líonadh.</string>
+  <string name="morphe_music_lyrics_cover_style_toast">Stíl an chlúdaigh:</string>
   <string name="morphe_music_lyrics_fullscreen_enter">Liricí lánscáileáin</string>
   <string name="morphe_music_lyrics_fullscreen_exit">Fág an scáileán iomlán</string>
   <string name="morphe_music_lyrics_allow_transliteration_title">Cumasaigh traslitriú</string>
@@ -766,7 +701,6 @@ Fianáin riachtanacha: SID, HSID, SSID, SAPISID, __Secure-3PAPISID, __Secure-1PA
   <string name="morphe_music_lyrics_local_romanization_download_started">Ag íoslódáil foclóirí léitheoireachta…</string>
   <string name="morphe_music_lyrics_local_romanization_dict_ready">Léamha réidh (%s iontráil)</string>
   <string name="morphe_music_lyrics_local_romanization_dict_failed">Theip ar an íoslódáil — múch é agus athshocraigh chun iarracht eile a dhéanamh</string>
-  <string name="morphe_music_lyrics_local_romanization_download_confirm_title">Foclóir as Líne</string>
   <string name="morphe_music_lyrics_local_romanization_dict_ja_parent">Seapánach</string>
   <string name="morphe_music_lyrics_local_romanization_dict_zh_parent">Sínis</string>
   <string name="morphe_music_lyrics_local_romanization_dict_kuromoji">Kuromoji (~17 MB) — anailíseoir moirfeolaíochta tapa &amp; ruby</string>
@@ -785,8 +719,6 @@ Fianáin riachtanacha: SID, HSID, SSID, SAPISID, __Secure-3PAPISID, __Secure-1PA
   <string name="morphe_music_lyrics_custom_font_invalid">Comhad cló neamhbhailí nó nach dtacaítear leis (ní mór comhad .ttf nó .otf a bheith ann)</string>
   <string name="morphe_music_lyrics_share_preview_title">Comhroinn liricí</string>
   <string name="morphe_music_lyrics_share_button">Comhroinn</string>
-  <string name="morphe_music_lyrics_copy">Cóipeáil</string>
-  <string name="morphe_music_lyrics_share_cancel">Cealaigh</string>
   <string name="morphe_music_lyrics_share_select_hint">Tapáil 1–5 líne</string>
   <string name="morphe_music_lyrics_share_max_lines">Uasmhéid 5 líne</string>
   <string name="morphe_music_lyrics_share_failed">Níorbh fhéidir cárta comhroinnte do na liricí a chruthú</string>
@@ -798,7 +730,57 @@ Fianáin riachtanacha: SID, HSID, SSID, SAPISID, __Secure-3PAPISID, __Secure-1PA
   <string name="morphe_music_lyrics_share_layer_romaji">Romaji</string>
   <string name="morphe_music_lyrics_share_layer_translate">Aistrigh</string>
   <string name="morphe_music_lyrics_share_layer_bg">BG</string>
+  <string name="morphe_music_lyrics_share_layer_date">Dáta</string>
+  <string name="morphe_music_lyrics_share_layer_time">Am</string>
+  <string name="morphe_music_lyrics_share_time_clock">Am cloig</string>
+  <string name="morphe_music_lyrics_share_time_period">Tréimhse an lae (tráthnóna)</string>
+  <string name="morphe_music_lyrics_share_time_literary">Am liteartha</string>
+  <string name="morphe_music_lyrics_share_time_literary_00_02">Meán oíche</string>
+  <string name="morphe_music_lyrics_share_time_literary_02_04">Na hUaireanna Beaga</string>
+  <string name="morphe_music_lyrics_share_time_literary_04_06">An Chéad Solas</string>
+  <string name="morphe_music_lyrics_share_time_literary_06_08">Go luath ar maidin</string>
+  <string name="morphe_music_lyrics_share_time_literary_08_11">Maidin</string>
+  <string name="morphe_music_lyrics_share_time_literary_11_13">Meán Lae</string>
+  <string name="morphe_music_lyrics_share_time_literary_13_15">Tráthnóna</string>
+  <string name="morphe_music_lyrics_share_time_literary_15_17">Deireadh an Tráthnóna</string>
+  <string name="morphe_music_lyrics_share_time_literary_17_18">Cléithe</string>
+  <string name="morphe_music_lyrics_share_time_literary_18_19">Tráthnóna</string>
+  <string name="morphe_music_lyrics_share_time_literary_19_21">Titim na hoíche</string>
+  <string name="morphe_music_lyrics_share_time_literary_21_00">Doimhne na hOíche</string>
+  <string name="morphe_music_lyrics_share_layer_weekday">Lá seachtaine</string>
+  <string name="morphe_music_lyrics_share_guess">Tomhais</string>
+  <string name="morphe_music_lyrics_share_guess_prompt">Tomhais an t-amhrán?</string>
+  <string name="morphe_music_lyrics_share_guess_caption">Tomhais an t-amhrán! Seo an cheist.</string>
+  <string name="morphe_music_lyrics_share_mode_lyrics">Liricí</string>
+  <string name="morphe_music_lyrics_share_mode_story">Scéal</string>
+  <string name="morphe_music_lyrics_share_mode_word_cloud">Scamall Focal</string>
+  <string name="morphe_music_lyrics_share_layer_keyword">Príomhfhocail</string>
+  <string name="morphe_music_lyrics_share_layer_mood">Giúmar</string>
+  <string name="morphe_music_lyrics_share_layer_story_text">Scéal</string>
+  <string name="morphe_music_lyrics_share_layer_hook">Crúca</string>
+  <string name="morphe_music_lyrics_share_layer_source">Foinse</string>
+  <string name="morphe_music_lyrics_share_layer_background">Cúlra</string>
+  <string name="morphe_music_lyrics_share_layer_imagery">Íomhánna</string>
+  <string name="morphe_music_lyrics_share_keyword_loading">Ag baint eochairfhocal amach…</string>
+  <string name="morphe_music_lyrics_share_keyword_failed">Níorbh fhéidir eochairfhocail a bhaint amach</string>
+  <string name="morphe_music_lyrics_share_word_cloud_loading">Ag cruthú scamall focal…</string>
+  <string name="morphe_music_lyrics_share_word_cloud_empty">Gan focail chun scáil a chaitheamh</string>
+  <string name="morphe_music_lyrics_word_cloud_stopwords_title">Focail Stoptha i Néal Focal</string>
+  <string name="morphe_music_lyrics_word_cloud_stopwords_summary">Focail a ndearnadh neamhaird díobh sa scamall focal áitiúil. Tapáil chun eagarthóireacht a dhéanamh</string>
+  <string name="morphe_music_lyrics_word_cloud_stopwords_label">Focail a ndéantar neamhaird díobh (scartha le camóga, spásanna nó línte)</string>
+  <string name="morphe_music_lyrics_word_cloud_proper_nouns_title">Scamall Focal d’Ainmneacha Dílse</string>
+  <string name="morphe_music_lyrics_word_cloud_proper_nouns_summary">Ainmneacha nár cuireadh san áireamh sa scamall focal áitiúil. Tapáil chun eagarthóireacht a dhéanamh</string>
+  <string name="morphe_music_lyrics_word_cloud_proper_nouns_label">Ainmneacha dílse (scartha le camóg, spás nó líne)</string>
+  <string name="morphe_music_lyrics_cover_style_params_title">Paraiméadair Stíl an Chlúdaigh</string>
+  <string name="morphe_music_lyrics_cover_style_params_summary">Gach paraiméadar réamhshocraithe clúdaigh in aon chomhad JSON amháin. Tapáil chun eagarthóireacht a dhéanamh</string>
+  <string name="morphe_music_lyrics_cover_style_params_label">Paraiméadair JSON</string>
+  <string name="morphe_music_lyrics_share_story_loading">Ag tógáil scéil…</string>
+  <string name="morphe_music_lyrics_share_story_failed">Níorbh fhéidir an scéal a thógáil</string>
+  <string name="morphe_music_lyrics_story_source_lyrics">Íomhánna sna liricí</string>
+  <string name="morphe_music_lyrics_share_source_line">Gineadh ó %1$s</string>
+  <string name="morphe_music_lyrics_share_source_ai_line">Gineadh ag AI</string>
   <string name="morphe_music_lyrics_share_custom_color">Dath saincheaptha</string>
+  <string name="morphe_music_lyrics_share_text_color">Dath théacs na liricí</string>
   <string name="morphe_music_lyrics_share_photo_failed">Níorbh fhéidir an íomhá roghnaithe a luchtú</string>
   <string name="morphe_music_lyrics_share_card_cta">Comhroinn cárta</string>
   <string name="morphe_music_lyrics_copy_text_cta">Cóipeáil téacs</string>
@@ -811,6 +793,8 @@ Fianáin riachtanacha: SID, HSID, SSID, SAPISID, __Secure-3PAPISID, __Secure-1PA
   <string name="morphe_music_lyrics_local_romanization_dict_chinese">Focail Shíneacha (pinyin-pro, ~17 MB)</string>
   <string name="morphe_music_lyrics_local_romanization_dict_jieba">Deighilt focal Sínise (jieba, ~5 MB)</string>
   <string name="morphe_music_lyrics_local_romanization_dict_cldr">Traslitriú na Gréigise, na hAibítre Coireallaí Slávaí (lena n-áirítear an Rúisis, an Úcráinis, an Bhulgáiris, an tSeirbis, an Bhealarúisis, an Mhacadóinis), na Seoirsis, na hAirméinise, na hEabhraise, na hAraibise, na hAmharaise agus na Siriaise (CLDR, ~0.5 MB)</string>
+  <string name="morphe_music_lyrics_local_romanization_dict_stopwords_iso">Focail stad ISO: focail fheidhmiúla do 58 teanga, a úsáidtear sa scamall focal (~0.2 MB)</string>
+  <string name="morphe_music_lyrics_local_romanization_dict_proper_nouns">Ainmneacha dílse: ainmneacha daoine, áiteanna agus eagraíochtaí i mbreis agus 400 teanga, arna n-úsáid ag an scamall focal (~68 MB)</string>
   <string name="morphe_music_lyrics_local_romanization_dict_building">Á léamh %1$s: %2$s%%</string>
   <string name="morphe_music_lyrics_show_refresh_button_title">Taispeáin an cnaipe athnuachana</string>
   <string name="morphe_music_lyrics_show_refresh_button_summary">Tapáil chun aistriú go dtí an chéad rogha eile d’fhocail amhráin; brúigh fada chun cuardach a dhéanamh ar fhocail amhráin de réir theideal an amhráin agus an ealaíontóra</string>
@@ -824,8 +808,11 @@ Fianáin riachtanacha: SID, HSID, SSID, SAPISID, __Secure-3PAPISID, __Secure-1PA
   <string name="morphe_music_lyrics_written_by">Scríofa ag: %s</string>
   <string name="morphe_music_lyrics_word_sync_title">Aibhsigh focail nó siollaí sioncronaithe</string>
   <string name="morphe_music_lyrics_word_sync_summary">Tabhair tosaíocht do liricí a chuirtear i láthair focal ar fhocal nuair a bhíonn siad ar fáil. Nuair a bhíonn uainiú focal ag gabháil leis na liricí, déantar gach focal nó siolla a aibhsiú i gcomhthráth leis an gceol</string>
-  <string name="morphe_music_lyrics_word_smooth_sweep_title">Beoigh focail shioncronaithe go réidh</string>
-  <string name="morphe_music_lyrics_word_smooth_sweep_summary">Leagann sé béim ar gach focal trí ghluaiseacht bhog, lonradh, agus ardú beag a dhéanamh air agus é á chanadh. Múch an ghné seo chun ceallraí a shábháil, nó chun líonadh níos géire a fháil ar fheistí atá níos moille.</string>
+  <string name="morphe_music_lyrics_word_animation_mode_title">Stíl aibhsithe focal</string>
+  <string name="morphe_music_lyrics_word_anim_smooth">Aistriú réidh agus lonradh</string>
+  <string name="morphe_music_lyrics_word_anim_sharp">Trasdul géar</string>
+  <string name="morphe_music_lyrics_word_anim_character">Teorainneacha carachtair</string>
+  <string name="morphe_music_lyrics_word_anim_karaoke">Karaoke</string>
   <string name="morphe_music_lyrics_spring_scroll_title">Úsáid scrollú earraigh</string>
   <string name="morphe_music_lyrics_spring_scroll_summary">Scrollaíonn sé na liricí ag baint úsáide as fisic an earraigh, agus bogann sé gach líne beagán i ndiaidh na líne os a cionn. Múch é seo chun ceallraí a shábháil ar fheistí níos moille</string>
   <string name="morphe_music_lyrics_relax_scroll_title">Scrollú suaimhneach</string>
@@ -852,6 +839,21 @@ Fianáin riachtanacha: SID, HSID, SSID, SAPISID, __Secure-3PAPISID, __Secure-1PA
   <string name="morphe_music_lyrics_mediasession_summary">Taispeánann sé an líne reatha ar an scáileán glasála, ar Android Auto agus trí Bluetooth</string>
   <string name="morphe_music_lyrics_miniplayer_title">Taispeáin liricí an mhionimreora</string>
   <string name="morphe_music_lyrics_miniplayer_summary">Taispeánann sé an líne reatha sa mhionsheinnteoir, agus an rian bogtha go dtí an fotheideal</string>
+  <string name="morphe_music_lyrics_player_live_title">Taispeáin liricí beo faoi bhun theideal an riain</string>
+  <string name="morphe_music_lyrics_player_live_summary">Taispeánann sé réamhamharc karaoke aonlíne, sioncronaithe, faoi bhun theideal an amhráin agus an ealaíontóra. Tacaíonn sé leis an aistriúchán gníomhach amháin, leis an rómhánú amháin, nó leis an mód déach.</string>
+  <string name="morphe_music_lyrics_player_live_fetching">Ag fáil lirics</string>
+  <string name="morphe_music_lyrics_player_live_gap_intro_1">Tá an t-amhrán ag tosú</string>
+  <string name="morphe_music_lyrics_player_live_gap_intro_2">Ceol ag tosú</string>
+  <string name="morphe_music_lyrics_player_live_gap_intro_3">Réamhrá</string>
+  <string name="morphe_music_lyrics_player_live_gap_intro_4">Ag tosú go luath</string>
+  <string name="morphe_music_lyrics_player_live_gap_interlude_1">Uirlise</string>
+  <string name="morphe_music_lyrics_player_live_gap_interlude_2">Sos uirlise</string>
+  <string name="morphe_music_lyrics_player_live_gap_interlude_3">Sos ceoil</string>
+  <string name="morphe_music_lyrics_player_live_gap_interlude_4">Eatramh</string>
+  <string name="morphe_music_lyrics_player_live_gap_outro_1">Críoch leis an téacs</string>
+  <string name="morphe_music_lyrics_player_live_gap_outro_2">Deireadh na liricí</string>
+  <string name="morphe_music_lyrics_player_live_gap_outro_3">Deireadh uirlise</string>
+  <string name="morphe_music_lyrics_player_live_gap_outro_4">Críoch</string>
   <string name="morphe_music_lyrics_mini_track_format_title">Formáid teideal an amhráin/an ealaíontóra</string>
   <string name="morphe_music_lyrics_mini_track_format_summary">Format an riana a thaispeántar leis na liricí sa Miniplayer agus sa MediaSession. Is é {t} an teideal, is é {a} an t-artist agus is é {v} an leagan, mar shampla Acoustic, nuair a sholáthraíonn an t-uairceann liricí é. Ní thaispeántar téacs idir beirt gcolóin ach amháin nuair a bhíonn luach ag gach hathraí istigh ann; scríobh \\: le haghaidh colóin shimplí. Taispeántar gach líne in aice lena chéile, ag bogadh air gach uair a athraíonn an liric</string>
   <string name="morphe_music_lyrics_mini_encapsulation_title">Formáid líne lirice</string>
@@ -903,18 +905,15 @@ Tapáil thíos faoi dhó chun deighleog SponsorBlock a thaifeadadh"</string>
   <string name="morphe_music_lyrics_translated_by_google">Aistrithe ag Google</string>
   <string name="morphe_music_lyrics_romanized_by_google">Rómánaithe ag Google</string>
   <string name="morphe_music_lyrics_translated_by_ai">Aistrithe ag %s</string>
-  <string name="morphe_music_lyrics_romanized_by_ai">Rómhánachaithe ag %s</string>
-  <string name="morphe_music_lyrics_romanized_by_local">Rómhánachaithe ag %s</string>
+  <string name="morphe_music_lyrics_romanized_by">Rómhánachaithe ag %s</string>
   <string name="morphe_music_lyrics_with_ruby_provider">%1$s (le %2$s)</string>
   <!-- Tappable label under the lyrics that turns the translation on. -->
   <string name="morphe_music_lyrics_translate_hide">Aistrithe</string>
-  <string name="morphe_music_lyrics_translation_language_title">Teanga aistriúcháin</string>
   <string name="morphe_music_lyrics_romanize_language_title">Teanga romhánaithe nó traslitrithe</string>
   <string name="morphe_music_lyrics_translation_target_language">"Teanga sprioc an aistriúcháin:
 %s"</string>
   <string name="morphe_music_lyrics_romanization_target_language">"Teanga sprice don rómhánú nó don traslitriú:
 %s"</string>
-  <string name="morphe_music_lyrics_translating">Ag aistriú…</string>
   <string name="morphe_music_lyrics_translate_failed">Ní féidir na líricí a aistriú</string>
   <string name="morphe_music_lyrics_romanize_hide">Rómánaithe</string>
   <string name="morphe_romanize_language_DEFAULT">Uathoibríoch</string>
@@ -922,7 +921,6 @@ Tapáil thíos faoi dhó chun deighleog SponsorBlock a thaifeadadh"</string>
   <string name="morphe_music_lyrics_romanize_failed">Níorbh fhéidir na liricí a rómánú.</string>
   <string name="morphe_music_lyrics_romanize_language_none">Dada</string>
   <string name="morphe_music_lyrics_ruby_language_title">Sprioc Ruby</string>
-  <string name="morphe_music_lyrics_translate_only">Aistrithe amháin</string>
   <string name="morphe_music_lyrics_romanize_only">Rómhánú amháin</string>
   <string name="morphe_music_lyrics_dual_only">Mód déach</string>
   <string name="morphe_music_lyrics_copied">Cóipeáilte chuig an ghearrthaisce</string>
@@ -966,6 +964,10 @@ Tagann liricí ó sheirbhísí tríú páirtí nach bhfuil cleamhnaithe le, urra
   <string name="morphe_music_lyrics_romanization_provider_icu">Traslitritheoir ICU</string>
   <string name="morphe_music_lyrics_use_ai_section_title">Aimsigh rannóga le hintleacht shaorga</string>
   <string name="morphe_music_lyrics_use_ai_section_summary">Ní úsáidtear é ach amháin nuair nach seolann an soláthraí lipéid rannóige ar nós Cór nó Véarsa, rud a bhraitheann do mhúnla atá comhoiriúnach le OpenAI ansin. Osclaítear a leid freisin nuair a chuirtear an tsraith in eagar.</string>
+  <string name="morphe_music_lyrics_share_use_ai_title">Intleacht shaorga le haghaidh cártaí comhroinnte</string>
+  <string name="morphe_music_lyrics_share_use_ai_summary">Achoimrigh na liricí roghnaithe i scéal agus bain eilimintí eochairfhocail as na cártaí Scéil. Cumraítear an críochphointe comhroinnte atá comhoiriúnach le OpenAI agus a dhá leid nuair a chuirtear an tsraith in eagar.</string>
+  <string name="morphe_music_lyrics_ai_config_story_prompt_label">Spreagadh Scéil</string>
+  <string name="morphe_music_lyrics_ai_config_keyword_prompt_label">Spreagadh Eochairfhocail</string>
   <string name="morphe_music_lyrics_ai_config_base_url_hint">URL críochphointe API (m.sh. https://api.openai.com/v1/chat/completions, https://api.anthropic.com/v1/chat/completions, https://generativelanguage.googleapis.com/v1beta/openai/chat/completions)</string>
   <string name="morphe_music_lyrics_ai_prompt_dialog_hint">Áitsealbhóirí: {task}, {language}, {title}, {artist}, {count}, {lines}. Fágtar cinn anaithnide mar atá siad clóscríofa.</string>
   <string name="morphe_music_lyrics_ai_prompt_toast_endpoint_invalid">Socruithe sábháilte, ach níl an pointe críochta AI inúsáidte go fóill</string>
@@ -975,7 +977,7 @@ Tagann liricí ó sheirbhísí tríú páirtí nach bhfuil cleamhnaithe le, urra
   <string name="morphe_music_lyrics_ai_config_status_invalid">Socruithe neamhiomlána nó diúltaithe ag an soláthraí</string>
   <string name="morphe_music_lyrics_ai_config_status_validating">Ag fíorú na nascachta…</string>
   <string name="morphe_music_lyrics_ai_config_status_connected">%1$s: Ceangailte! (%2$s)</string>
-  <string name="morphe_music_lyrics_ai_config_status_failed">%s: Theip ar an nasc. Seiceáil na socruithe.</string>
+  <string name="morphe_music_lyrics_ai_config_status_failed_reason">Theip ar an nasc: %s</string>
   <string name="morphe_music_lyrics_ai_config_test_connection">Tástáil an naisc</string>
   <string name="morphe_music_lyrics_ai_config_fetching_models">Ag fáil samhlacha…</string>
   <string name="morphe_music_lyrics_ai_config_fetch_models">Faigh samhlacha</string>
@@ -1003,4 +1005,96 @@ Tagann liricí ó sheirbhísí tríú páirtí nach bhfuil cleamhnaithe le, urra
   <!-- misc.spoof.appversion.spoofAppVersionPatch -->
   <string name="morphe_music_spoof_app_version_target_entry_8_23_51">8.23.51 - Díchumasaigh deilbhíní troma</string>
   <string name="morphe_music_spoof_app_version_target_entry_9_13_51">9.13.51 - Athchóirigh an t-imreoir Ar Aghaidh, Liricí, agus na cluaisíní Gaolmhara</string>
+  <!-- Shared YouTube Music strings -->
+  <string name="morphe_music_manage">Bainistigh</string>
+  <string name="morphe_music_opacity_title">Teimhneacht</string>
+  <string name="morphe_music_rim_brightness_title">Gile an imeall</string>
+  <!-- Title of the row added to playlist menus, the filter button, and the Tags header. -->
+  <string name="morphe_music_tags">Clibeanna</string>
+  <string name="morphe_crossfade_duration_1500ms">1.5 soicind</string>
+  <string name="morphe_crossfade_duration_150ms">150 milleasoicind</string>
+  <string name="morphe_crossfade_duration_400ms">400 milleasoicind</string>
+  <string name="morphe_crossfade_duration_600ms">600 milleasoicind</string>
+  <string name="morphe_crossfade_duration_800ms">800 milleasoicind</string>
+  <string name="morphe_music_crossfade_cast_disclaimer_dialog_title">Trasfhaid le linn teilgthe</string>
+  <string name="morphe_music_crossfade_cast_disclaimer_message">Ní thacaítear le traschéimniú agus teilgean á dhéanamh. Is féidir leat leanúint ar aghaidh ag craoladh, ach athróidh na hamhráin gan trasfháedáil go dtí go stopfaidh tú an craoladh.</string>
+  <string name="morphe_music_crossfade_on_seek_title">Traschéimniú ar chuardach</string>
+  <string name="morphe_music_crossfade_on_seek_summary">Comhtháthaíonn sé leis an bpost nua nuair a bhíonn tú á lorg, in áit a bheith ag léim isteach ann go tobann</string>
+  <string name="morphe_music_crossfade_pause_fade_title">Céimniú amach ar sos</string>
+  <string name="morphe_music_crossfade_pause_fade_summary">Laghdaíonn sé an toirt go réidh sula gcuirtear an t-ábhar ar sos, lena n-áirítear nuair a thosaíonn aip eile ag seinm fuaime</string>
+  <string name="morphe_music_crossfade_pause_fade_duration_title">Fad an chéimnithe agus an próiseas á chur ar sos nó á atosú</string>
+  <string name="morphe_music_crossfade_resume_fade_title">Tosaigh le céimniú isteach</string>
+  <string name="morphe_music_crossfade_resume_fade_summary">Méadaíonn sé an toirt go réidh nuair a atosóidh an athsheinm tar éis sos</string>
+  <string name="morphe_music_crossfade_seek_duration_title">Fad an tras-chéimnithe a shocrú</string>
+  <string name="morphe_music_crossfade_setup_dialog_message">"Seinneann traschéimniú dhá amhrán ag an aon am, rud nach féidir leis an sruthú reatha a dhéanamh. Teastaíonn 'Sruthanna físeáin a mhaimsiú' cur ar siúl leis an gcliant 'TV Simply'.
+
+Athraíonn cur traschéimniú ar siúl na socruithe seo duit. Atógraíonn an app nuair a fhágann tú na socruithe."</string>
+  <string name="morphe_music_crossfade_setup_dialog_confirm">Cuir ar siúl</string>
+  <string name="morphe_music_crossfade_setup_dialog_potoken">Ní úsáidtear an soláthraí seachtrach PoToken (PotHelper) fad is atá \'Spoof video streams\' casta air.</string>
+  <string name="morphe_music_crossfade_setup_dialog_title">Socrú traschéimniú</string>
+  <string name="morphe_music_crossfade_setup_unavailable_message">Teastaíonn an paiste \'Spoof video streams\' ó Crossfade. Cuir an paiste i bhfeidhm ar an aip arís, agus an paiste sin san áireamh.</string>
+  <string name="morphe_music_discord_rpc_screen_title">Discord Rich Presence</string>
+  <string name="morphe_music_discord_rpc_about_summary">"Taispeánann 'Discord Rich Presence' an rian atá á sheinm ar do phróifíl Discord.
+
+Má tá an aip Discord suiteáilte ar an ngléas seo, taispeánfar an rian ar an gcuntas atá logáilte isteach. Seachas sin, logáil isteach le do chuntas Discord
+
+Mura bhfuil an rian le feiceáil, cas ar \"Roinn do ghníomhaíochtaí braite le daoine eile\" i socruithe Príobháideachta Gníomhaíochta Discord
+
+Chun é a choinneáil ag obair le linn athsheinm chúlra, socraigh úsáid ceallraí YouTube Music go \"Gan srian\""</string>
+  <string name="morphe_music_discord_rpc_account_title">Cuntas Discord</string>
+  <string name="morphe_music_discord_rpc_account_login_failed">Níorbh fhéidir logáil isteach i Discord: %s</string>
+  <string name="morphe_music_discord_rpc_account_no_browser">Níorbh fhéidir logáil isteach i Discord; níl brabhsálaí gréasáin ar bith suiteáilte</string>
+  <string name="morphe_music_discord_rpc_account_summary_discord_app">Ní gá; taispeánann an aip Discord ar an ngléas seo an rian. Tapáil chun logáil isteach ar aon nós</string>
+  <string name="morphe_music_discord_rpc_account_summary_logged_in">Logáilte isteach mar %s</string>
+  <string name="morphe_music_discord_rpc_account_summary_logged_out">Níl tú logáilte isteach. Tapáil chun logáil isteach</string>
+  <string name="morphe_music_discord_rpc_activity_name_title">Ainm na gníomhaíochta</string>
+  <string name="morphe_music_discord_rpc_activity_name_entry_artist">Ealaíontóir</string>
+  <string name="morphe_music_discord_rpc_activity_name_entry_song_title">Teideal an amhráin</string>
+  <string name="morphe_music_discord_rpc_button_label_title">Lipéad cnaipe</string>
+  <string name="morphe_music_discord_rpc_button_label_summary">Téacs an chnaipe a osclaíonn an rian</string>
+  <string name="morphe_music_discord_rpc_details_template_title">An chéad líne</string>
+  <string name="morphe_music_discord_rpc_details_template_summary">Áitchoimeádáin: {song.name}, {artist.name}, {album.name}</string>
+  <string name="morphe_music_discord_rpc_display_category_title">Taispeáint</string>
+  <string name="morphe_music_discord_rpc_enabled_title">Cumasaigh Rich Presence Discord</string>
+  <string name="morphe_music_discord_rpc_hide_when_paused_title">Folaigh nuair a bhíonn sé ar sos</string>
+  <string name="morphe_music_discord_rpc_hide_when_paused_summary">Bain an rian ó do phróifíl fad is atá an athsheinm ar sos</string>
+  <string name="morphe_music_discord_rpc_metadata_cleanup_title">Glan suas meiteashonraí</string>
+  <string name="morphe_music_discord_rpc_metadata_cleanup_summary">Bain ábhar nach bhfuil gá leis, ar nós \"Official Video\", \"Remastered\" agus \"- Topic\"</string>
+  <string name="morphe_music_discord_rpc_show_album_title">Taispeáin ainm an albaim</string>
+  <string name="morphe_music_discord_rpc_show_album_summary">Taispeáin ainm an albaim leis an saothar ealaíne</string>
+  <string name="morphe_music_discord_rpc_show_buttons_title">Taispeáin an cnaipe</string>
+  <string name="morphe_music_discord_rpc_show_buttons_summary">Taispeáin cnaipe a osclaíonn an rian in YouTube Music</string>
+  <string name="morphe_music_discord_rpc_show_timestamps_title">Taispeáin stampaí ama</string>
+  <string name="morphe_music_discord_rpc_show_timestamps_summary">Taispeáin an t-am atá caite agus an t-am atá fágtha den rian</string>
+  <string name="morphe_music_discord_rpc_state_template_title">An dara líne</string>
+  <string name="morphe_music_discord_rpc_state_template_summary">Áitchoimeádáin: {song.name}, {artist.name}, {album.name}</string>
+  <string name="morphe_music_discord_rpc_templates_category_title">Téacs</string>
+  <string name="morphe_music_lyrics_word_smooth_sweep_title">Beoigh focail shioncronaithe go réidh</string>
+  <string name="morphe_music_lyrics_word_smooth_sweep_summary">Leagann sé béim ar gach focal trí ghluaiseacht bhog, lonradh, agus ardú beag a dhéanamh air agus é á chanadh. Múch an ghné seo chun ceallraí a shábháil, nó chun líonadh níos géire a fháil ar fheistí atá níos moille.</string>
+  <!-- misc.musiclinks.openMusicLinksPatch -->
+  <!-- Name of the share target in the system share sheet. -->
+  <string name="morphe_music_open_music_links_share_label">Seinn ar YouTube Music</string>
+  <string name="morphe_music_open_music_links_searching">Ag cuardach YouTube Music</string>
+  <string name="morphe_music_open_music_links_not_found">Níor aimsíodh ar YouTube Music</string>
+  <string name="morphe_music_open_music_links_no_link">Níl nasc Spotify, Apple Music nó Deezer aimsithe</string>
+  <string name="morphe_music_background_audio_video_search_title">Cuardaigh sa chúlra</string>
+  <string name="morphe_music_background_audio_video_search_summary">Déanann sé cuardach ar an leagan eile de gach rian fad is atá sé á sheinm; ar an gcaoi sin, bíonn an t-aistriú níos tapúla, agus léiríonn ponc ar an gcnaipe aistrithe go bhfuil físeán ceoil aimsithe. Caitheann sé níos mó sonraí agus cumhacht ceallraí.</string>
+  <string name="morphe_music_background_audio_video_wifi_only_title">Cuardaigh ar Wi-Fi amháin</string>
+  <string name="morphe_music_background_audio_video_wifi_only_summary">Cuirtear an cuardach sa chúlra ar sos nuair a bhaintear úsáid as sonraí móibíleacha. Má dhéantar sconna ar an lasc, déanfar cuardach mar sin féin.</string>
+  <string name="morphe_music_audio_video_switch_versions">Roghnaigh leagan</string>
+  <string name="morphe_music_audio_video_switch_search_again">Cuardaigh arís</string>
+  <string name="morphe_music_audio_video_switch_current_picture">Taispeáin físeán reatha</string>
+  <string name="morphe_music_audio_video_switch_queue_failed">Níorbh fhéidir leaganacha a athrú sa scuaine reatha</string>
+  <!-- video.audio.loudness.smartLoudnessPatch -->
+  <string name="morphe_music_smart_loudness_title">Rialú glaoise cliste</string>
+  <string name="morphe_music_smart_loudness_summary">Cuireann Rialú glaoise cliste le menú an seirbhíse chun sprioc glaoise a athrú. Níl aon effekt aige nuair a bhíonn sruthú go cainteoir Sonos nó nuair a bhíonn normalú glaoise difrámálta</string>
+  <!-- LKFS is a unit of loudness. %1$d is a negative number. -->
+  <string name="morphe_music_smart_loudness_target_value">%1$d LKFS</string>
+  <string name="morphe_music_smart_loudness_target_title">Sprioc glaoise</string>
+  <string name="morphe_music_smart_loudness_max_gain">Uasmhéid buosta</string>
+  <string name="morphe_music_smart_loudness_gain_value">+%1$d dB</string>
+  <string name="morphe_music_smart_loudness_gain_warning">Is féidir le buosta os cionn +3 dB distortiún a chruthú. Is é +%1$d dB an uasmhéid buosta i láthair</string>
+  <string name="morphe_music_smart_loudness_auto_limit">Laghaigh distortiún go huathoibríoch</string>
+  <string name="morphe_music_smart_loudness_auto_limit_summary">Cuireann sé teorainn ar an mbuosta go +2 dB. Caithfear dearbhú ar aon mbuosta níos airde gan é seo</string>
+  <string name="morphe_music_smart_loudness_confirm_gain">Buosta rianta ciúine go dtí +%1$d dB? Tá cnámha láidre giorraithe agus cuireann Crossfade teorainn ar rianta a overlapíonn, ach is féidir leis an bhfuaim fós clip agus distortiún a chruthú.</string>
 </resources>

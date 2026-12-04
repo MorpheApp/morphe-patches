@@ -9,7 +9,6 @@ package app.morphe.patches.shared.misc.proto
 
 import app.morphe.patcher.extensions.InstructionExtensions.addInstruction
 import app.morphe.patcher.extensions.InstructionExtensions.addInstructions
-import app.morphe.patcher.extensions.InstructionExtensions.addInstructionsWithLabels
 import app.morphe.patcher.extensions.InstructionExtensions.replaceInstruction
 import app.morphe.patcher.patch.Patch
 import app.morphe.patcher.patch.PatchDefinition
@@ -87,7 +86,7 @@ internal fun createElementProtoParserHookPatch(
                     // The element converter parses each element for the RenderNext check, and the
                     // converted element parses it again right after. The element hooks are inserted
                     // between these instructions.
-                    addInstructionsWithLabels(
+                    addInstructions(
                         elementprotoParserInsertIndex,
                         """
                             invoke-static { p0 }, $EXTENSION_CLASS->getHookedElement([B)[B
@@ -103,7 +102,7 @@ internal fun createElementProtoParserHookPatch(
                         getReference<MethodReference>()?.name == "setHookedElement"
                     }
 
-                    elementConverterFingerprint(RenderNextEnablementCheckFingerprint.method).let { converter ->
+                    ElementConverterFingerprint.let { converter ->
                         converter.method.addInstruction(
                             converter.instructionMatches.first().index,
                             "invoke-static { }, $EXTENSION_CLASS->onRenderNextCheck()V"

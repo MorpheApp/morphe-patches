@@ -51,9 +51,8 @@ val playbackSpeedPatch = patch(
     execute {
         setExtensionIsPatchIncluded(EXTENSION_CLASS)
 
-        PreferenceScreen.VIDEO.addPreferences(
+        PreferenceScreen.VIDEO_SPEED.addPreferences(
             PreferenceCategory(
-                key = "morphe_zz_video_key", // Dummy key to force the speed settings last.
                 titleKey = null,
                 sorting = Sorting.UNSORTED,
                 tag = "app.morphe.extension.shared.settings.preference.NoTitlePreferenceCategory",

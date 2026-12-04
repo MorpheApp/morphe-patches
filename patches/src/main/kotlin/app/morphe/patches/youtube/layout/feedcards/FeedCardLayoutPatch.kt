@@ -10,13 +10,12 @@ package app.morphe.patches.youtube.layout.feedcards
 
 import app.morphe.patcher.extensions.InstructionExtensions.addInstruction
 import app.morphe.patcher.extensions.InstructionExtensions.addInstructions
-import app.morphe.patcher.extensions.InstructionExtensions.addInstructionsWithLabels
 import app.morphe.patcher.extensions.InstructionExtensions.getInstruction
 import app.morphe.patcher.patch.mutableClassDefBy
 import app.morphe.patcher.patch.patch
+import app.morphe.patcher.util.addMethod
 import app.morphe.patcher.util.addPatchInterface
 import app.morphe.patcher.util.proxy.mutableTypes.MutableClass
-import app.morphe.patcher.util.proxy.mutableTypes.MutableMethod.Companion.toMutable
 import app.morphe.patches.shared.layout.theme.lithoColorHookPatch
 import app.morphe.patches.shared.layout.theme.lithoDrawableColorHook
 import app.morphe.patches.shared.misc.fix.proto.fixProtoLibraryPatch
@@ -25,8 +24,8 @@ import app.morphe.patches.shared.misc.proto.hookElement
 import app.morphe.patches.shared.misc.settings.preference.ListPreference
 import app.morphe.patches.youtube.misc.commandrouter.commandRouterHookPatch
 import app.morphe.patches.youtube.misc.extension.sharedExtensionPatch
-import app.morphe.patches.youtube.misc.playservice.is_21_30_or_greater
 import app.morphe.patches.youtube.misc.playservice.is_21_14_or_greater
+import app.morphe.patches.youtube.misc.playservice.is_21_30_or_greater
 import app.morphe.patches.youtube.misc.playservice.versionCheckPatch
 import app.morphe.patches.youtube.misc.proto.elementProtoParserHookPatch
 import app.morphe.patches.youtube.misc.settings.PreferenceScreen
@@ -34,11 +33,8 @@ import app.morphe.patches.youtube.misc.settings.settingsPatch
 import app.morphe.patches.youtube.shared.Constants.COMPATIBILITY_YOUTUBE
 import app.morphe.patches.youtube.shared.hookVideoIntentInterceptor
 import app.morphe.patches.youtube.shared.openVideoIntentPatch
-import com.android.tools.smali.dexlib2.AccessFlags
-import com.android.tools.smali.dexlib2.builder.MutableMethodImplementation
+import app.morphe.util.setExtensionIsPatchIncluded
 import com.android.tools.smali.dexlib2.iface.instruction.FiveRegisterInstruction
-import com.android.tools.smali.dexlib2.immutable.ImmutableMethod
-import com.android.tools.smali.dexlib2.immutable.ImmutableMethodParameter
 
 private const val EXTENSION_CLASS =
     "Lapp/morphe/extension/youtube/patches/FeedCardLayoutPatch;"
@@ -64,26 +60,14 @@ private fun MutableClass.hookViewGroupMethod(name: String, parameterType: String
         return
     }
 
-    methods.add(
-        ImmutableMethod(
-            type,
-            name,
-            listOf(ImmutableMethodParameter(parameterType, null, null)),
-            "V",
-            AccessFlags.PUBLIC.value,
-            null,
-            null,
-            MutableMethodImplementation(2),
-        ).toMutable().apply {
-            addInstructions(
-                0,
-                """
-                    invoke-super { p0, p1 }, Landroid/view/ViewGroup;->$name($parameterType)V
-                    invoke-static { p0, p1 }, $extensionMethod
-                    return-void
-                """
-            )
-        }
+    addMethod(
+        name = name,
+        parameters = listOf(parameterType),
+        smali = """
+            invoke-super { p0, p1 }, Landroid/view/ViewGroup;->$name($parameterType)V
+            invoke-static { p0, p1 }, $extensionMethod
+            return-void
+        """
     )
 }
 
@@ -108,6 +92,8 @@ val feedCardLayoutPatch = patch(
         PreferenceScreen.FEED.addPreferences(
             ListPreference("morphe_feed_card_layout")
         )
+
+        setExtensionIsPatchIncluded(EXTENSION_CLASS)
 
         // The layout is chosen by the experiments that the server sends in the context of every element.
         hookElement("$EXTENSION_CLASS->setFeedCardLayout")
@@ -155,10 +141,7 @@ val feedCardLayoutPatch = patch(
                     addPatchInterface(
                         EXTENSION_ELEMENT_ITEM_INTERFACE,
                         "patch_getElementBytes",
-                        """
-                            iget-object v0, p0, $elementBytesField
-                            return-object v0
-                        """
+                        elementBytesField
                     )
                 }
             }
@@ -198,7 +181,7 @@ val feedCardLayoutPatch = patch(
                 "${method.definingClass}->${method.name}()Ljava/lang/String;"
             }
 
-            it.method.addInstructionsWithLabels(
+            it.method.addInstructions(
                 0,
                 """
                     invoke-static { p1 }, $EXTENSION_CLASS->isPanelWithoutSurface(Ljava/lang/Enum;)Z

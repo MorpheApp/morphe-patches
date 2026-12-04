@@ -9,10 +9,8 @@ package app.morphe.patches.youtube.interaction.nativeplaylistqueue
 
 import app.morphe.patcher.extensions.InstructionExtensions.addInstruction
 import app.morphe.patcher.patch.mutableClassDefBy
+import app.morphe.patcher.util.addInstructionsAtControlFlowLabel
 import app.morphe.patcher.util.addPatchInterface
-import app.morphe.patcher.util.cloneParameters
-import app.morphe.patcher.util.findFreeRegister
-import app.morphe.util.addInstructionsAtControlFlowLabel
 import app.morphe.util.findInstructionIndicesReversedOrThrow
 import com.android.tools.smali.dexlib2.Opcode
 import com.android.tools.smali.dexlib2.iface.instruction.TwoRegisterInstruction
@@ -43,10 +41,7 @@ internal fun installPlaylistPlayerControls(
     controls.addPatchInterface(
         PLAYER_CONTROLS_INTERFACE,
         "patch_getNavigator",
-        """
-            iget-object v0, p0, $navigatorField
-            return-object v0
-        """
+        navigatorField
     )
 
     // Recompute both cached enablement values, even when native history delegates are present.
@@ -76,12 +71,11 @@ internal fun installPlaylistPlayerControls(
 
         val originalRegister = if (compare.registerA == cached.registerA) compare.registerB else compare.registerA
         val insertIndex = cachedMatch.index
-        val freeRegister = method.findFreeRegister(insertIndex)
         method.addInstructionsAtControlFlowLabel(
             insertIndex,
             """
-                const/4 v$freeRegister, ${if (direction == 0) 1 else 0}
-                invoke-static {p0, v$freeRegister, v$originalRegister}, $EXTENSION_CLASS->playerControlAvailability(${PLAYER_CONTROLS_INTERFACE}ZZ)Z
+                const/4 t0, ${if (direction == 0) 1 else 0}
+                invoke-static {p0, t0, v$originalRegister}, $EXTENSION_CLASS->playerControlAvailability(${PLAYER_CONTROLS_INTERFACE}ZZ)Z
                 move-result v$originalRegister
             """
         )
@@ -89,21 +83,16 @@ internal fun installPlaylistPlayerControls(
         // The delegate read joins both paths of the optional native logging callback.
         // Intercept here so logging runs, but a local queue cannot fall into history/restart.
         val delegateField = match.instructionMatches.first().fieldReference
-        var press = playlistControlPressFingerprint(controlsType, delegateField, request)
-        if (press.method.implementation!!.registerCount <= 1) {
-            press.method.cloneParameters()
-            press = playlistControlPressFingerprint(controlsType, delegateField, request)
-        }
+        val press = playlistControlPressFingerprint(controlsType, delegateField, request)
 
         val pressIndex = press.instructionMatches[1].index
-        val resultRegister = press.method.findFreeRegister(pressIndex)
         val callback = if (direction == 0) "onNextPressed" else "onPreviousPressed"
         press.method.addInstructionsAtControlFlowLabel(
             pressIndex,
             """
                 invoke-static/range {p0 .. p0}, $EXTENSION_CLASS->$callback($PLAYER_CONTROLS_INTERFACE)Z
-                move-result v$resultRegister
-                if-eqz v$resultRegister, :native_press
+                move-result t0
+                if-eqz t0, :native_press
                 return-void
 
                 :native_press

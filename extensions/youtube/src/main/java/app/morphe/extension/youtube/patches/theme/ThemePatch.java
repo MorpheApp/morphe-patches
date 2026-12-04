@@ -21,6 +21,11 @@ import android.content.pm.PackageManager;
 import android.content.res.Resources;
 import android.content.res.TypedArray;
 import android.graphics.Color;
+import android.graphics.ColorMatrixColorFilter;
+import android.graphics.Paint;
+import android.graphics.PointF;
+import android.graphics.PorterDuff;
+import android.graphics.PorterDuffXfermode;
 import android.graphics.Rect;
 import android.graphics.drawable.ColorDrawable;
 import android.graphics.drawable.Drawable;
@@ -31,6 +36,10 @@ import android.util.TypedValue;
 import android.view.View;
 import android.view.ViewGroup;
 import android.view.ViewParent;
+import android.view.ViewTreeObserver;
+import android.view.WindowInsetsController;
+import android.widget.FrameLayout;
+import android.widget.ImageView;
 import android.widget.Spinner;
 
 import androidx.annotation.ColorInt;
@@ -45,7 +54,10 @@ import java.io.InputStream;
 import java.lang.ref.WeakReference;
 import java.nio.ByteBuffer;
 import java.nio.ByteOrder;
+import java.util.Collections;
 import java.util.Map;
+import java.util.Set;
+import java.util.WeakHashMap;
 
 import app.morphe.extension.shared.Logger;
 import app.morphe.extension.shared.ResourceType;
@@ -60,7 +72,11 @@ import app.morphe.extension.shared.settings.preference.SeekBarPreference;
 import app.morphe.extension.shared.theme.BaseThemePatch;
 import app.morphe.extension.shared.theme.ThemeColorPatch;
 import app.morphe.extension.shared.theme.ThemeUtils;
+import app.morphe.extension.youtube.patches.FeedCardLayoutPatch;
+import app.morphe.extension.youtube.patches.NavigationBarPatch.NavigationBarStyle;
 import app.morphe.extension.youtube.settings.Settings;
+import app.morphe.extension.youtube.shared.EngagementPanel;
+import app.morphe.extension.youtube.shared.ShortsPlayerState;
 
 @SuppressWarnings("unused")
 public class ThemePatch extends BaseThemePatch {
@@ -90,6 +106,25 @@ public class ThemePatch extends BaseThemePatch {
     private static final int FEED_ID = ResourceUtils.getIdentifier(ResourceType.ID, "results");
 
     /**
+     * The view the app dims the status bar with, drawn over the Shorts player.
+     */
+    private static final int STATUS_BAR_VIEW_ID = ResourceUtils.getIdentifier(ResourceType.ID, "global_status_bar_view");
+
+    private static final int PIVOT_BAR_ID = ResourceUtils.getIdentifier(ResourceType.ID, "pivot_bar");
+
+    /**
+     * The container of the app below the navigation bar, whose background shows around the system navigation
+     * buttons.
+     */
+    private static final int PLAYER_CONTAINER_ID = ResourceUtils.getIdentifier(ResourceType.ID,
+            "slim_status_bar_player_container");
+
+    /**
+     * The container of the navigation bar whose system bars of the Shorts player are colored.
+     */
+    private static WeakReference<View> shortsSystemBarsContainer = new WeakReference<>(null);
+
+    /**
      * Injection point.
      * <p>
      * Called with the original color of a Litho background drawable, before {@link #getValue(int)}.
@@ -98,9 +133,7 @@ public class ThemePatch extends BaseThemePatch {
     @ColorInt
     public static int getFeedCardColor(Drawable drawable, @ColorInt int color) {
         try {
-            if (color == DARK_CHIP_AND_CARD_COLOR
-                    && !ThemeColorPatch.isAppDefaultColor()
-                    && isFeedItem(drawable)) {
+            if (color == DARK_CHIP_AND_CARD_COLOR && keepsFeedCardColor(drawable)) {
                 // Only exact colors are themed. The lowest bit of green is not visible, and blue is not used
                 // because the feed card layout hook flips its lowest bit, which would undo the change.
                 return color ^ 0x100;
@@ -109,6 +142,460 @@ public class ThemePatch extends BaseThemePatch {
             Logger.printException(() -> "getFeedCardColor failure", ex);
         }
         return color;
+    }
+
+    /**
+     * @return If the drawable is in a feed video card, which keeps its color with a theme color.
+     */
+    private static boolean keepsFeedCardColor(Drawable drawable) {
+        return !ThemeColorPatch.isAppDefaultColor()
+                // A feed without cards has this color only in places that are themed,
+                // such as the header of the Shorts shelf.
+                && (!FeedCardLayoutPatch.isPatchIncluded() || FeedCardLayoutPatch.feedShowsCards())
+                && isFeedItem(drawable);
+    }
+
+    /**
+     * Injection point.
+     * <p>
+     * The Shorts player is always dark, so its status bar and navigation bar get the dark theme color,
+     * whatever theme the app shows. The app draws the player behind the status bar with a black background,
+     * gives the navigation bar a plain color, which with the light theme is a dark color of its own, and
+     * shows the background of the app below the navigation bar, around the system navigation buttons.
+     * The view the app dims the status bar with is empty and drawn over the player, and the app keeps writing
+     * the dimming into its background, so the color is its foreground.
+     * With the dark color of the app, the bars keep the colors of the app.
+     * The icons of the status bar follow the color, see {@link #setShortsStatusBarIcons(View, boolean, Boolean, int)}.
+     * The opaque navigation bar style paints the bars itself.
+     */
+    public static void setShortsSystemBarsColor(View bottomBarContainer) {
+        try {
+            if (Settings.NAVIGATION_BAR_STYLE.get() == NavigationBarStyle.OPAQUE
+                    || bottomBarContainer == shortsSystemBarsContainer.get()) {
+                return;
+            }
+            shortsSystemBarsContainer = new WeakReference<>(bottomBarContainer);
+
+            final boolean appDarkColor = ThemeColorPatch.isAppDefaultDarkColor();
+            final int color = appDarkColor ? Color.BLACK : ThemeUtils.getThemeDarkColor();
+            View root = bottomBarContainer.getRootView();
+
+            View statusBarView = root.findViewById(STATUS_BAR_VIEW_ID);
+            if (statusBarView != null) {
+                Drawable foreground = appDarkColor ? null : new ColorDrawable(color);
+                // The icons the app showed before they were changed for the Shorts player.
+                Boolean[] appDarkIcons = {null};
+                statusBarView.getViewTreeObserver().addOnPreDrawListener(() -> {
+                    final boolean open = ShortsPlayerState.isOpen();
+                    if (foreground != null) {
+                        final Drawable current = statusBarView.getForeground();
+                        if (open && current != foreground) {
+                            statusBarView.setForeground(foreground);
+                        } else if (!open && current == foreground) {
+                            statusBarView.setForeground(null);
+                        }
+                    }
+                    appDarkIcons[0] = setShortsStatusBarIcons(statusBarView, open, appDarkIcons[0], color);
+                    return true;
+                });
+            }
+
+            if (appDarkColor) {
+                return;
+            }
+
+            View pivotBar = bottomBarContainer.findViewById(PIVOT_BAR_ID);
+            if (pivotBar != null) {
+                // Only a plain color, so the background of other navigation bar styles, such as the glass, stays.
+                keepShortsBackground(pivotBar, color, true);
+            }
+
+            View playerContainer = root.findViewById(PLAYER_CONTAINER_ID);
+            if (playerContainer != null) {
+                keepShortsBackground(playerContainer, color, false);
+            }
+        } catch (Exception ex) {
+            Logger.printException(() -> "setShortsSystemBarsColor failure", ex);
+        }
+    }
+
+    /**
+     * Gives a view the dark theme color as its background while the Shorts player is open.
+     *
+     * @param plainColorOnly If only a plain color background of the app is replaced.
+     */
+    private static void keepShortsBackground(View view, @ColorInt int color, boolean plainColorOnly) {
+        Drawable background = new ColorDrawable(color);
+        // The background the app gave the view, put back when the Shorts player closes,
+        // in case the app does not give the view a new one.
+        Drawable[] appBackground = {null};
+        view.getViewTreeObserver().addOnPreDrawListener(() -> {
+            final Drawable current = view.getBackground();
+            if (ShortsPlayerState.isOpen()) {
+                if (current != background && (!plainColorOnly || current instanceof ColorDrawable)) {
+                    appBackground[0] = current;
+                    view.setBackground(background);
+                }
+            } else if (current == background) {
+                view.setBackground(appBackground[0]);
+            }
+            return true;
+        });
+    }
+
+    /**
+     * Gives the status bar the icons with the higher contrast ratio on its color while the Shorts player is open,
+     * as defined by WCAG, and gives it the icons the app showed again when the player closes. The app keeps
+     * the icons of its theme over the player, such as the dark icons of the light theme over the black player.
+     * Also used by the opaque navigation bar style, which paints the status bar black over the Shorts player.
+     *
+     * @param color        The color behind the status bar while the Shorts player is open.
+     * @param appDarkIcons If the app showed dark icons before they were changed for the Shorts player,
+     *                     or null if they were not changed.
+     * @return The value of appDarkIcons for the next call.
+     */
+    @Nullable
+    @SuppressWarnings("deprecation")
+    public static Boolean setShortsStatusBarIcons(View view, boolean shortsOpen, @Nullable Boolean appDarkIcons,
+                                                  @ColorInt int color) {
+        if (!shortsOpen && appDarkIcons == null) {
+            return null;
+        }
+
+        final boolean darkIcons;
+        if (shortsOpen) {
+            // The icons are black or white, and the relative luminance of black is 0.
+            final float background = Color.luminance(color) + 0.05f;
+            darkIcons = background / 0.05f > 1.05f / background;
+        } else {
+            darkIcons = appDarkIcons;
+        }
+
+        final boolean currentDarkIcons;
+        if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.R) {
+            WindowInsetsController controller = view.getWindowInsetsController();
+            if (controller == null) return appDarkIcons;
+
+            final int lightBars = WindowInsetsController.APPEARANCE_LIGHT_STATUS_BARS;
+            currentDarkIcons = (controller.getSystemBarsAppearance() & lightBars) != 0;
+            if (currentDarkIcons != darkIcons) {
+                controller.setSystemBarsAppearance(darkIcons ? lightBars : 0, lightBars);
+            }
+        } else {
+            View decorView = view.getRootView();
+            final int flags = decorView.getSystemUiVisibility();
+            currentDarkIcons = (flags & View.SYSTEM_UI_FLAG_LIGHT_STATUS_BAR) != 0;
+            if (currentDarkIcons != darkIcons) {
+                decorView.setSystemUiVisibility(darkIcons
+                        ? flags | View.SYSTEM_UI_FLAG_LIGHT_STATUS_BAR
+                        : flags & ~View.SYSTEM_UI_FLAG_LIGHT_STATUS_BAR);
+            }
+        }
+
+        if (!shortsOpen) {
+            return null;
+        }
+        // The icons of the app are those before the first change.
+        if (appDarkIcons == null && currentDarkIcons != darkIcons) {
+            return currentDarkIcons;
+        }
+        return appDarkIcons;
+    }
+
+    /**
+     * Screens the ambient mode image and its scrim with the dark theme color, see {@link #getCinematicBackgroundColor}.
+     */
+    @Nullable
+    private static ColorMatrixColorFilter cinematicThemeFilter;
+
+    /**
+     * Injection point.
+     * <p>
+     * The view below the ambient mode image of the watch page is always black. 21.47+ shows it behind the whole
+     * watch page, where older versions show the background of the theme, so it gets the selected dark theme color.
+     * The ambient mode image and its scrim fade to black at their bottom edge, so they are screened with the
+     * same color: black becomes the theme color and light colors stay almost the same, so the ambient light
+     * fades into the background instead of ending at a black edge.
+     */
+    @ColorInt
+    public static int getCinematicBackgroundColor(FrameLayout container, @ColorInt int color) {
+        final boolean themed = color == Color.BLACK && Utils.isDarkModeEnabled()
+                && !ThemeColorPatch.isAppDefaultColor();
+        if (!themed && cinematicThemeFilter == null) {
+            return color;
+        }
+
+        try {
+            if (cinematicThemeFilter == null) {
+                final int theme = ThemeUtils.getThemeDarkColor();
+                final float red = Color.red(theme);
+                final float green = Color.green(theme);
+                final float blue = Color.blue(theme);
+                // Screen blend: channel * (1 - theme / 255) + theme.
+                cinematicThemeFilter = new ColorMatrixColorFilter(new float[]{
+                        1 - red / 255, 0, 0, 0, red,
+                        0, 1 - green / 255, 0, 0, green,
+                        0, 0, 1 - blue / 255, 0, blue,
+                        0, 0, 0, 1, 0
+                });
+            }
+
+            for (int i = 0, count = container.getChildCount(); i < count; i++) {
+                if (container.getChildAt(i) instanceof ImageView image
+                        && (themed || image.getColorFilter() == cinematicThemeFilter)) {
+                    image.setColorFilter(themed ? cinematicThemeFilter : null);
+                }
+            }
+        } catch (Exception ex) {
+            Logger.printException(() -> "getCinematicBackgroundColor failure", ex);
+        }
+
+        return themed ? ThemeUtils.getThemeDarkColor() : color;
+    }
+
+    /**
+     * Injection point.
+     * <p>
+     * The colors of a linear gradient of an Elements component, which the server gives as values and which
+     * are not passed through {@link #getValue(int)} like the colors of the other Litho components.
+     * A gradient that fades into a background of the app, such as the fade at the end of the collapsed text
+     * of a description, then ends in the selected background color. Each color keeps its own alpha.
+     * <p>
+     * Only the gradients made while the description panel is open are changed. Elsewhere the same colors are
+     * the colors of things that keep their own color, such as the gradient over the blurred avatar at the bottom
+     * of the feed video cards, which fades into the color of the card.
+     *
+     * @return The colors, or a new array with the changed colors. The array of the app is not changed,
+     *         because the app can use it elsewhere.
+     */
+    public static int[] getGradientColors(int[] colors) {
+        try {
+            if (colors == null || ThemeColorPatch.isAppDefaultColor() || !EngagementPanel.isDescription()) {
+                return colors;
+            }
+
+            int[] themedColors = null;
+            boolean themedCardColor = false;
+            for (int i = 0; i < colors.length; i++) {
+                final int color = colors[i];
+                final int opaqueColor = color | 0xFF000000;
+                final int themedColor = getValue(opaqueColor);
+                if (themedColor != opaqueColor) {
+                    if (themedColors == null) {
+                        themedColors = colors.clone();
+                    }
+                    themedColors[i] = (color & 0xFF000000) | (themedColor & 0x00FFFFFF);
+                    themedCardColor |= opaqueColor == DARK_CHIP_AND_CARD_COLOR;
+                }
+            }
+            if (themedColors != null) {
+                if (themedCardColor) {
+                    themedCardGradientColors.put(themedColors, colors);
+                }
+                return themedColors;
+            }
+        } catch (Exception ex) {
+            Logger.printException(() -> "getGradientColors failure", ex);
+        }
+        return colors;
+    }
+
+    /**
+     * The colors of {@link #getGradientColors(int[])} that have the themed color of the feed video cards,
+     * with the original colors of each. Gradients are created on any thread.
+     */
+    private static final Map<int[], int[]> themedCardGradientColors =
+            Collections.synchronizedMap(new WeakHashMap<>());
+
+    /**
+     * Linear gradients of Elements components with the themed color of the feed video cards, with their colors,
+     * see {@link #onGradientDraw}.
+     */
+    private static final Map<Object, int[]> themedCardGradients =
+            Collections.synchronizedMap(new WeakHashMap<>());
+
+    /**
+     * Linear gradients of Elements components that fade from transparent into an opaque color, see
+     * {@link #setGradientColors}. Gradients are created on any thread.
+     */
+    private static final Set<Object> backgroundFadeGradients =
+            Collections.synchronizedSet(Collections.newSetFromMap(new WeakHashMap<>()));
+
+    /**
+     * The image views that are composited as an eraser of their parent, with the drawable each one shows then.
+     * Used on the main thread.
+     */
+    private static final Map<ImageView, Drawable> backgroundFadeViews = new WeakHashMap<>();
+
+    /**
+     * Erases what is under the image view with the alpha of its image, inside the layer of the parent.
+     */
+    private static final Paint BACKGROUND_FADE_ERASER_PAINT = new Paint();
+
+    static {
+        BACKGROUND_FADE_ERASER_PAINT.setXfermode(new PorterDuffXfermode(PorterDuff.Mode.DST_OUT));
+    }
+
+    /**
+     * Injection point.
+     * <p>
+     * Called when a linear gradient of an Elements component is created, with the parameters of its constructor
+     * up to its colors, which are the colors of {@link #getGradientColors(int[])}. The parameters before the
+     * colors are only passed along because the registers are passed as a range.
+     *
+     * @param gradient The linear gradient, an app class that is not a {@link android.graphics.Shader}.
+     */
+    public static void setGradientColors(Object gradient, float angle, @Nullable PointF startPoint,
+                                         @Nullable PointF endPoint, int[] colors) {
+        try {
+            // Gradients made elsewhere are not changed, see getGradientColors.
+            if (!EngagementPanel.isDescription()) {
+                return;
+            }
+            if (isBackgroundFade(colors)) {
+                backgroundFadeGradients.add(gradient);
+            }
+            if (colors != null && themedCardGradientColors.containsKey(colors)) {
+                themedCardGradients.put(gradient, colors);
+            }
+        } catch (Exception ex) {
+            Logger.printException(() -> "setGradientColors failure", ex);
+        }
+    }
+
+    /**
+     * @return If the colors fade from transparent into one opaque color, such as the fade at the end of the
+     *         collapsed text of a description into the background of the app.
+     */
+    private static boolean isBackgroundFade(@Nullable int[] colors) {
+        if (colors == null || colors.length < 2 || Color.alpha(colors[0]) != 0
+                || Color.alpha(colors[colors.length - 1]) != 0xFF) {
+            return false;
+        }
+
+        final int rgb = colors[0] & 0x00FFFFFF;
+        for (int color : colors) {
+            if ((color & 0x00FFFFFF) != rgb) {
+                return false;
+            }
+        }
+        return true;
+    }
+
+    /**
+     * @return If a child of the parent that is drawn before the view overlaps it, such as the text that the fade of
+     *         a description is drawn over. A fade that is drawn first, such as the backdrop of a floating button
+     *         that fades out the list below it, covers what is behind its parent, which an eraser cannot do.
+     */
+    @RequiresApi(api = Build.VERSION_CODES.Q)
+    private static boolean isDrawnOverSibling(ViewGroup parent, View view) {
+        for (int i = 0, count = parent.getChildCount(); i < count; i++) {
+            View child = parent.getChildAt(parent.getChildDrawingOrder(i));
+            if (child == view) {
+                return false;
+            }
+            if (child.getVisibility() == View.VISIBLE
+                    && child.getLeft() < view.getRight() && view.getLeft() < child.getRight()
+                    && child.getTop() < view.getBottom() && view.getTop() < child.getBottom()) {
+                return true;
+            }
+        }
+        return false;
+    }
+
+    /**
+     * Injection point.
+     * <p>
+     * Called before an image of an Elements component is drawn, with the linear gradient that is drawn over it.
+     * <p>
+     * The fade at the end of the collapsed text of a description is an image over the text with a gradient into
+     * the opaque background of the app, with a second image over it with a gradient into the translucent tint of
+     * the text box. Painted with a color, the fade only matches a plain background of that color, but the panel
+     * of the description can show the ambient mode light or another background through it, and the fade then
+     * shows as a band. The image of the fade is composited as an eraser into a layer of its parent instead,
+     * so the text fades out to whatever is behind the text box, and the second image puts the tint back.
+     * Until the layers are used, from the next frame, and where the eraser cannot be used, the fade is drawn
+     * with the colors of {@link #getGradientColors(int[])}.
+     * <p>
+     * A gradient in a feed video card made while the description panel is open, such as the gradient over the
+     * blurred avatar at the bottom of the card, keeps the color of the card, which the card keeps as well, see
+     * {@link #getFeedCardColor}. Where the image is drawn is known only now, so the color of the card is put back
+     * into the colors the gradient was made with, and the gradient is made again with them.
+     *
+     * @return If the colors of the gradient changed, and the gradient has to be made again before it is drawn.
+     */
+    public static boolean onGradientDraw(Drawable drawable, @Nullable Object gradient) {
+        if (gradient == null) {
+            return false;
+        }
+
+        try {
+            final int[] colors = themedCardGradients.get(gradient);
+            if (colors != null && keepsFeedCardColor(drawable)) {
+                themedCardGradients.remove(gradient);
+                // It no longer fades into the background, and is not an eraser.
+                backgroundFadeGradients.remove(gradient);
+
+                final int[] originalColors = themedCardGradientColors.remove(colors);
+                if (originalColors != null) {
+                    for (int i = 0; i < colors.length; i++) {
+                        if ((originalColors[i] | 0xFF000000) == DARK_CHIP_AND_CARD_COLOR) {
+                            colors[i] = originalColors[i];
+                        }
+                    }
+                    return true;
+                }
+            }
+        } catch (Exception ex) {
+            Logger.printException(() -> "onGradientDraw card colors failure", ex);
+        }
+
+        if (!backgroundFadeGradients.contains(gradient)) {
+            return false;
+        }
+
+        try {
+            if (Build.VERSION.SDK_INT < Build.VERSION_CODES.Q
+                    || ThemeColorPatch.isAppDefaultColor()
+                    || !(drawable.getCallback() instanceof ImageView view)
+                    || view.getDrawable() != drawable
+                    || backgroundFadeViews.get(view) == drawable
+                    || !(view.getParent() instanceof ViewGroup parent)
+                    || !isDrawnOverSibling(parent, view)) {
+                return false;
+            }
+
+            // The eraser only erases inside the parent if the parent has a layer of its own.
+            final boolean parentLayer = parent.getLayerType() == View.LAYER_TYPE_NONE;
+            if (parentLayer) {
+                parent.setLayerType(View.LAYER_TYPE_HARDWARE, null);
+            }
+            view.setLayerType(View.LAYER_TYPE_HARDWARE, BACKGROUND_FADE_ERASER_PAINT);
+            backgroundFadeViews.put(view, drawable);
+
+            // The image view is used again for other images, and the parent can lose its layer.
+            ViewTreeObserver observer = view.getViewTreeObserver();
+            observer.addOnPreDrawListener(new ViewTreeObserver.OnPreDrawListener() {
+                @Override
+                public boolean onPreDraw() {
+                    if (view.isAttachedToWindow() && view.getDrawable() == drawable
+                            && view.getParent() == parent && parent.getLayerType() != View.LAYER_TYPE_NONE) {
+                        return true;
+                    }
+
+                    view.setLayerType(View.LAYER_TYPE_NONE, null);
+                    if (parentLayer && parent.getLayerType() == View.LAYER_TYPE_HARDWARE) {
+                        parent.setLayerType(View.LAYER_TYPE_NONE, null);
+                    }
+                    backgroundFadeViews.remove(view, drawable);
+                    (observer.isAlive() ? observer : view.getViewTreeObserver()).removeOnPreDrawListener(this);
+                    return true;
+                }
+            });
+        } catch (Exception ex) {
+            Logger.printException(() -> "onGradientDraw failure", ex);
+        }
+        return false;
     }
 
     /**

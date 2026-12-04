@@ -7,7 +7,7 @@
 
 package app.morphe.patches.youtube.layout.playlistautoplay
 
-import app.morphe.patcher.extensions.InstructionExtensions.addInstructionsWithLabels
+import app.morphe.patcher.extensions.InstructionExtensions.addInstructions
 import app.morphe.patcher.patch.patch
 import app.morphe.patches.shared.misc.settings.preference.SwitchPreference
 import app.morphe.patches.youtube.interaction.nativeplaylistqueue.playlistNavigationIntentFingerprint
@@ -44,10 +44,10 @@ internal val reversePlaylistAutoplayHookPatch = patch {
         // A playlist is loaded into the playback queue, which picks the next video for AUTOPLAY and
         // the previous video for PREVIOUS, and repeats the playlist in both directions.
         // Swapping the request only here keeps the rest of the AUTOPLAY handling.
-        queueNavigationItemFingerprint(requestType, enumType).let {
+        QueueNavigationItemFingerprint.let {
             val enumField = it.instructionMatches.first().fieldReference
 
-            it.method.addInstructionsWithLabels(
+            it.method.addInstructions(
                 0,
                 """
                     move-object/from16 v0, p1
@@ -78,7 +78,7 @@ val reversePlaylistAutoplayPatch = patch(
     compatibleWith(COMPATIBILITY_YOUTUBE)
 
     execute {
-        PreferenceScreen.PLAYER.addPreferences(
+        PreferenceScreen.PLAYER_AUTOPLAY.addPreferences(
             SwitchPreference("morphe_reverse_playlist_autoplay", summary = true)
         )
     }

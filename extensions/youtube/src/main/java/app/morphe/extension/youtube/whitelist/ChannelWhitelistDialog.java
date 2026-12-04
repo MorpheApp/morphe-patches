@@ -80,7 +80,7 @@ public final class ChannelWhitelistDialog {
                     context,
                     currentChannelName.isEmpty() ? currentChannelId : currentChannelName,
                     isWhitelisted
-                            ? str("morphe_channel_whitelist_remove")
+                            ? str("morphe_settings_remove")
                             : str("morphe_channel_whitelist_add"),
                     !isWhitelisted,
                     () -> {
@@ -120,7 +120,7 @@ public final class ChannelWhitelistDialog {
             listContainer.addView(createChannelRow(
                     context,
                     channelName.isEmpty() ? channelId : channelName,
-                    str("morphe_channel_whitelist_remove"),
+                    str("morphe_settings_remove"),
                     false,
                     () -> {
                         ChannelWhitelist.removeChannel(type, channelId);
@@ -162,8 +162,9 @@ public final class ChannelWhitelistDialog {
         nameText.setSingleLine(true);
         row.addView(nameText);
 
-        Button button = CustomDialog.createButton(
-                context, null, buttonText, onButtonClick, isButtonPrimary, false);
+        Button button = isButtonPrimary
+                ? CustomDialog.createAccentButton(context, buttonText, onButtonClick)
+                : CustomDialog.createButton(context, buttonText, onButtonClick);
         LinearLayout.LayoutParams buttonParams = new LinearLayout.LayoutParams(
                 LinearLayout.LayoutParams.WRAP_CONTENT, Dim.dp36);
         buttonParams.leftMargin = Dim.dp8;

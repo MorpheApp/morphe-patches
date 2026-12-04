@@ -23,7 +23,7 @@ private const val EXTENSION_CLASS = "Lapp/morphe/extension/shared/patches/SkipSi
 internal fun skipSilencePatch(
     block: PatchDefinition.() -> Unit,
     targetCompatible: PatchDefinition.() -> Boolean = { true },
-    preferenceScreen: BasePreferenceScreen.Screen
+    preferenceScreen: BasePreferenceScreen.PreferenceContainer
 ) = patch(
     name = "Skip silence",
     description = "Adds an option to automatically skip silent pauses in audio playback."

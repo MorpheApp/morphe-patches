@@ -56,8 +56,10 @@ final class LyricsReadingCalc {
         }
         if (perWordRomaji) {
             List<Word> words = readingWords(line, index, romanizedLines);
-            // A word shown as written stands in for a reading only where the line is really read per word.
-            if (!words.isEmpty() && anyReading(words)) {
+            final String wholeLine = lineRomanizationAt(line, index, romanizedLines);
+            // Only join per-word readings when every non-Latin token is covered cleanly without
+            // leaking source script or distorting the line's whole reading.
+            if (!words.isEmpty() && anyReading(words) && !shouldPreferWholeLine(words, wholeLine)) {
                 StringBuilder text = new StringBuilder();
                 List<WordTiming> spans = new ArrayList<>(words.size());
                 String original = LyricsTextUtils.displayLineText(line);
@@ -70,7 +72,8 @@ final class LyricsReadingCalc {
                     Word word = words.get(wIdx);
                     // The line's own spacing tells a word handed over in pieces from one written whole; an
                     // unplaced word keeps the gap.
-                    String own = (secondary ? LyricsBracketSplitter.stripAllBrackets(word.text()) : word.text()).trim();
+                    String own = LyricsTextUtils.stripBidiControls(
+                            secondary ? LyricsBracketSplitter.stripAllBrackets(word.text()) : word.text()).trim();
                     String reading;
                     if (word.romaji() != null && !word.romaji().trim().isEmpty()) {
                         reading = word.romaji();
@@ -80,7 +83,8 @@ final class LyricsReadingCalc {
                     if (secondary) {
                         reading = LyricsBracketSplitter.stripAllBrackets(reading);
                     }
-                    reading = reading.trim();
+                    // Strip bidi controls so a Latin reading keeps its direction.
+                    reading = LyricsTextUtils.stripBidiControls(reading).trim();
                     if (reading.isEmpty()) {
                         continue;
                     }
@@ -218,7 +222,7 @@ final class LyricsReadingCalc {
                     if (trimmed.isEmpty() || (!allowTransliteration && ScriptDetector.containsCjk(trimmed))
                             || trimmed.equalsIgnoreCase(ownWords[i])) {
                         // Fill holes left after slicing mixed Han/Kana ruby words using the slot guide.
-                        String fallback = !hasNativeTimingRomaji ? phoneticGuideFor(ownWords[i], mainText, false) : "";
+                        String fallback = !hasNativeTimingRomaji ? phoneticGuideFor(ownWords[i], mainText) : "";
                         fallback = fallback != null ? fallback.trim() : "";
                         romTexts[i] = (!fallback.isEmpty() && (allowTransliteration || !ScriptDetector.containsCjk(fallback))
                                 && !fallback.equalsIgnoreCase(ownWords[i])) ? fallback : "";
@@ -297,8 +301,8 @@ final class LyricsReadingCalc {
                         : null;
                 final JapaneseMoraSplitter.AlignedChunk[] scriptAligned =
                         jaAligned != null ? jaAligned : koAligned;
+                final String readingKey = readingKey(wholeRoman);
                 if (scriptAligned != null && scriptAligned.length == n) {
-                    final String readingKey = readingKey(wholeRoman);
                     for (int i = 0; i < n; i++) {
                         if (isLatinWord[i]) {
                             romTexts[i] = "";
@@ -334,7 +338,6 @@ final class LyricsReadingCalc {
                         romTrailingSpaces[i] = !chunk.isEmpty() && trailingSpace;
                     }
                 } else {
-                    final String readingKey = readingKey(wholeRoman);
                     String[] aligned = LocalRomanizer.allocateReading(
                             strippedWhole, n, guides,
                             LocalRomanizer.hasCjkWord(ownWords));
@@ -739,10 +742,10 @@ final class LyricsReadingCalc {
                 continue;
             }
             String g = (contextual != null && i < contextual.length) ? contextual[i] : "";
-            if (g == null || g.isEmpty()) {
+            if (Utils.isEmpty(g)) {
                 g = guideFromRubyOrSlot(ownWords[i], ownRuby[i], mainText);
             }
-            guides.add(g != null ? g : "");
+            guides.add(g);
         }
         return guides;
     }
@@ -758,15 +761,12 @@ final class LyricsReadingCalc {
                 }
             }
         }
-        return phoneticGuideFor(ownWord, fullLineText, false);
+        return phoneticGuideFor(ownWord, fullLineText);
     }
 
-    static String phoneticGuideFor(String ownWord, String fullLineText, boolean isLatin) {
-        if (ownWord == null || ownWord.isEmpty()) {
+    static String phoneticGuideFor(String ownWord, String fullLineText) {
+        if (Utils.isEmpty(ownWord)) {
             return "";
-        }
-        if (isLatin) {
-            return ownWord;
         }
         final String reading = LocalRomanizer.syllableReading(ownWord, fullLineText);
         return reading != null ? reading : "";
@@ -782,8 +782,49 @@ final class LyricsReadingCalc {
         if (whole == null || timings == null || timings.isEmpty()) {
             return new Reading(whole, null);
         }
-        List<WordTiming> spans = spreadOverWords(whole, LyricsTextUtils.displayLineText(line), timings);
-        return new Reading(whole, spans != null && !spans.isEmpty() ? closeReadingGaps(spans, line) : null);
+        List<Word> words = wordsAt(LyricsTextUtils.displayLineText(line), timings);
+        if (words.isEmpty()) {
+            return new Reading(whole, null);
+        }
+        // Keep the returned text identical to the string whose offsets `spreadOverWords` measured.
+        String effective = LocalRomanizer.readingForWords(words, whole);
+        List<WordTiming> spans = spreadOverWords(words, effective, isEntirelyAveraged(timings));
+        return new Reading(effective, spans != null && !spans.isEmpty() ? closeReadingGaps(spans, line) : null);
+    }
+
+    private static boolean shouldPreferWholeLine(List<Word> words, @Nullable String wholeLine) {
+        if (wholeLine == null) {
+            return false;
+        }
+        final String trimmedWhole = wholeLine.trim();
+        if (trimmedWhole.isEmpty() || !LyricsRomanizer.isPurelyLatinScript(trimmedWhole)) {
+            return false;
+        }
+        StringBuilder romajiLetters = new StringBuilder();
+        for (Word word : words) {
+            final String own = word.text() != null ? word.text().trim() : "";
+            final String roma = word.romaji() != null ? word.romaji().trim() : "";
+            if (roma.isEmpty()) {
+                if (!own.isEmpty() && !LyricsRomanizer.isPurelyLatinScript(own)) {
+                    return true;
+                }
+                appendNormalizedLetters(romajiLetters, own);
+            } else {
+                appendNormalizedLetters(romajiLetters, roma);
+            }
+        }
+        StringBuilder wholeLetters = new StringBuilder();
+        appendNormalizedLetters(wholeLetters, trimmedWhole);
+        return Utils.isNotEmpty(wholeLetters) && !romajiLetters.toString().equals(wholeLetters.toString());
+    }
+
+    private static void appendNormalizedLetters(StringBuilder out, String source) {
+        for (int i = 0; i < source.length(); i++) {
+            final char c = source.charAt(i);
+            if (Character.isLetterOrDigit(c)) {
+                out.append(Character.toLowerCase(c));
+            }
+        }
     }
 
     static boolean anyReading(List<Word> words) {
@@ -941,22 +982,11 @@ final class LyricsReadingCalc {
      * reading lands one syllable at a time.
      */
     @Nullable
-    static List<WordTiming> spreadOverWords(String whole, String text,
-                                            @Nullable List<WordTiming> lineTimings) {
-        if (lineTimings == null || lineTimings.isEmpty()) {
-            return null;
-        }
-        List<Word> words = wordsAt(text, lineTimings);
-        if (words.isEmpty()) {
-            return null;
-        }
-        // A packed CJK reading is split into syllables when that makes it fit the words.
-        String effective = LocalRomanizer.readingForWords(words, whole);
+    private static List<WordTiming> spreadOverWords(List<Word> words, String effective, boolean averaged) {
         int[][] tokens = LocalRomanizer.readingTokens(effective);
         if (tokens.length == 0) {
             return null;
         }
-        boolean averaged = isEntirelyAveraged(lineTimings);
         int[][] spread = LocalRomanizer.spreadReading(words, effective);
         if (spread == null) {
             return spreadTokensProportionally(words, tokens, averaged);

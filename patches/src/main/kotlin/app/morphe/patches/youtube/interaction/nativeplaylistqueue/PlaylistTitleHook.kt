@@ -9,9 +9,9 @@ package app.morphe.patches.youtube.interaction.nativeplaylistqueue
 
 import app.morphe.patcher.extensions.InstructionExtensions.addInstruction
 import app.morphe.patcher.patch.mutableClassDefBy
+import app.morphe.patcher.util.addInstructionsAtControlFlowLabel
 import app.morphe.patcher.util.addPatchInterface
 import app.morphe.patcher.util.cloneParameters
-import app.morphe.util.addInstructionsAtControlFlowLabel
 import app.morphe.util.findFieldFromToString
 import app.morphe.util.findInstructionIndicesReversedOrThrow
 import com.android.tools.smali.dexlib2.Opcode
@@ -32,19 +32,13 @@ internal fun installPlaylistTitle() {
         addPatchInterface(
             PLAYLIST_TITLE_INTERFACE,
             "patch_getPanel",
-            """
-                iget-object v0, p0, $panel
-                return-object v0
-            """
+            panel
         )
 
         addPatchInterface(
             PLAYLIST_TITLE_INTERFACE,
             "patch_getTitle",
-            """
-                iget-object v0, p0, $title
-                return-object v0
-            """
+            title
         )
     }
 

@@ -7,34 +7,8 @@
 
 package app.morphe.patches.youtube.interaction.nativeplaylistqueue
 
-import app.morphe.patcher.extensions.InstructionExtensions.addInstructionsWithLabels
-import app.morphe.patcher.util.proxy.mutableTypes.MutableClass
-import app.morphe.patcher.util.proxy.mutableTypes.MutableMethod
-import app.morphe.patcher.util.proxy.mutableTypes.MutableMethod.Companion.toMutable
 import app.morphe.patches.shared.misc.fix.proto.ProtobufClassParseByteArrayWithRegistryFingerprint
 import app.morphe.patches.shared.misc.fix.proto.protoDefaultInstanceFingerprint
-import com.android.tools.smali.dexlib2.AccessFlags
-import com.android.tools.smali.dexlib2.builder.MutableMethodImplementation
-import com.android.tools.smali.dexlib2.immutable.ImmutableMethod
-import com.android.tools.smali.dexlib2.immutable.ImmutableMethodParameter
-
-/**
- * Adds a method to an app class. [locals] is the number of v registers
- * before the p registers. All parameters must be single register types.
- */
-internal fun MutableClass.addBridgeMethod(
-    name: String,
-    parameters: List<String>,
-    returnType: String,
-    locals: Int,
-    body: String,
-    accessFlags: Int = AccessFlags.PUBLIC.value or AccessFlags.FINAL.value
-): MutableMethod = ImmutableMethod(
-    type, name, parameters.map { ImmutableMethodParameter(it, null, null) }, returnType,
-    accessFlags, null, null, MutableMethodImplementation(locals + parameters.size + 1)
-).toMutable().apply {
-    addInstructionsWithLabels(0, body)
-}.also { methods.add(it) }
 
 /**
  * Smali that parses the byte array in [bytes] to a new [messageType] instance in [result],

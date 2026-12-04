@@ -33,7 +33,7 @@ private const val EXTENSION_IMAGE_DOWNLOAD_PARAMS_INTERFACE =
 val downloadLocationPatch = patch(
     name = "Download location",
     description = "Adds options to choose the folder and file name of downloaded images and videos, " +
-            "which can use the subreddit, author and account, and can be set per account."
+            "which can use the subreddit, author, post id, index and account, and can be set per account."
 ) {
     compatibleWith(COMPATIBILITY_REDDIT)
 

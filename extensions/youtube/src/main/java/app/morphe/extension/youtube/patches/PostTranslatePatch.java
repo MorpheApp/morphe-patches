@@ -9,7 +9,6 @@ package app.morphe.extension.youtube.patches;
 
 import static app.morphe.extension.shared.StringRef.str;
 
-import android.app.Dialog;
 import android.content.ActivityNotFoundException;
 import android.content.Context;
 import android.content.Intent;
@@ -26,10 +25,8 @@ import android.text.style.ClickableSpan;
 import android.text.style.ForegroundColorSpan;
 import android.text.style.MetricAffectingSpan;
 import android.text.style.ReplacementSpan;
-import android.util.Pair;
 import android.view.View;
 import android.view.ViewParent;
-import android.widget.LinearLayout;
 
 import androidx.annotation.GuardedBy;
 import androidx.annotation.Nullable;
@@ -192,7 +189,7 @@ public final class PostTranslatePatch {
 
     private static boolean isPostText(String text) {
         return text.length() >= MIN_TEXT_LENGTH
-                && !text.contains(".eml")
+                && !FeedVideoCardsPatch.hasTemplate(text)
                 && !text.startsWith("http")
                 && LETTER_PATTERN.matcher(text).find();
     }
@@ -218,7 +215,7 @@ public final class PostTranslatePatch {
      * Called when an element is parsed. The element is not changed.
      */
     public static byte[] onElementLoaded(byte[] bytes) {
-        if (!ENABLED || bytes == null || FeedVideoCardsPatch.emlTextLacks(bytes, POST)) {
+        if (!ENABLED || bytes == null || FeedVideoCardsPatch.templateTextLacks(bytes, POST)) {
             return bytes;
         }
         try {
@@ -248,12 +245,13 @@ public final class PostTranslatePatch {
     }
 
     /**
-     * @return If the texts are of a post element, whose identifier, the first text with ".eml",
+     * @return If the texts are of a post element, whose identifier, the first text with a template name,
      *         includes "post".
      */
+    @SuppressWarnings("BooleanMethodIsAlwaysInverted")
     private static boolean isPostElement(List<String> texts) {
         for (String text : texts) {
-            if (text.contains(".eml")) {
+            if (FeedVideoCardsPatch.hasTemplate(text)) {
                 return text.contains(POST);
             }
         }
@@ -760,7 +758,7 @@ public final class PostTranslatePatch {
         if (!pendingTranslations.add(key)) {
             return;
         }
-        Utils.showToastShort(str("morphe_post_translate_started"));
+        Utils.showToastShort(str("morphe_translating"));
 
         final String original = postText.original();
         final String language = TextTranslator.resolveLanguage(Settings.POST_TRANSLATE_LANGUAGE.get());
@@ -843,19 +841,11 @@ public final class PostTranslatePatch {
 
     private static void showTranslationDialog(Context context, String translation) {
         try {
-            Pair<Dialog, LinearLayout> dialogPair = CustomDialog.create(
-                    context,
-                    str("morphe_post_translate_flyout"), // Title.
-                    translation, // Message.
-                    null, // No EditText.
-                    null, // OK button text.
-                    () -> {}, // OK button action (dismiss only).
-                    null, // No cancel button.
-                    null, // No neutral button.
-                    null, // No neutral button action.
-                    true  // Dismiss dialog when onNeutralClick.
-            );
-            dialogPair.first.show();
+            new CustomDialog.Builder(context)
+                    .setTitle(str("morphe_post_translate_flyout"))
+                    .setMessage(translation)
+                    .setOkButton()
+                    .show();
         } catch (Exception ex) {
             Logger.printException(() -> "Could not show the translation", ex);
         }

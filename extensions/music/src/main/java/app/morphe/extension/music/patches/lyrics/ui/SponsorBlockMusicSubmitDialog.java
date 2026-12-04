@@ -167,8 +167,8 @@ final class SponsorBlockMusicSubmitDialog {
             categoryKeys[i] = CATEGORIES[i].keyValue;
         }
 
-        final Button categoryButton = CustomDialog.createButton(context, null,
-                categoryTitles[selected[0]], null, false, false);
+        final Button categoryButton = CustomDialog.createButton(context,
+                categoryTitles[selected[0]], null);
         categoryButton.setOnClickListener(v -> {
             final Dialog picker = CustomDialogListPreference.createListDialog(
                     context, str("morphe_sb_new_segment_choose_category"),
@@ -207,8 +207,8 @@ final class SponsorBlockMusicSubmitDialog {
                     cleanup.run();
                     dialog.dismissImmediately();
                 }), new LinearLayout.LayoutParams(
-                        LinearLayout.LayoutParams.MATCH_PARENT,
-                        LinearLayout.LayoutParams.WRAP_CONTENT));
+                LinearLayout.LayoutParams.MATCH_PARENT,
+                LinearLayout.LayoutParams.WRAP_CONTENT));
 
         ScrollView scroll = SheetBottomDialog.createCappedScrollView(context, 70);
         scroll.addView(content, new LinearLayout.LayoutParams(
@@ -226,10 +226,10 @@ final class SponsorBlockMusicSubmitDialog {
         LinearLayout buttonRow = new LinearLayout(context);
         buttonRow.setOrientation(LinearLayout.HORIZONTAL);
 
-        Button copyButton = CustomDialog.createButton(context, dialog,
-                str("morphe_sb_settings_copy"), () -> copySpan(context, videoId, times), false, false);
-        Button submitButton = CustomDialog.createButton(context, dialog,
-                str("morphe_sb_new_segment_confirm_submit"),
+        Button copyButton = CustomDialog.createButton(context,
+                str("morphe_settings_copy"), () -> copySpan(context, videoId, times));
+        Button submitButton = CustomDialog.createAccentButton(context,
+                str("morphe_submit"),
                 () -> {
                     final long start = times[0];
                     final long end = times[1];
@@ -243,7 +243,7 @@ final class SponsorBlockMusicSubmitDialog {
                     dialog.dismissImmediately();
                     Utils.runOnBackgroundThread(() -> submitSegment(
                             videoId, category, start, end, videoLength, manager));
-                }, true, false);
+                });
         for (Button button : new Button[]{copyButton, submitButton}) {
             LinearLayout.LayoutParams params = new LinearLayout.LayoutParams(0, Dim.dp36, 1f);
             params.setMargins(Dim.dp4, 0, Dim.dp4, 0);
@@ -330,13 +330,19 @@ final class SponsorBlockMusicSubmitDialog {
         final long[] downSample = new long[1];
         view.setOnTouchListener((v, event) -> {
             if (event.getActionMasked() == MotionEvent.ACTION_DOWN) {
-                downSample[0] = LyricsManager.getInstance().getVideoPositionMs();
+                final long rawVideoTime = VideoInformation.getVideoTime();
+                // A real seek to the start is authoritative. The smoothed clock can still
+                // hold the old position for a moment after the rewind, which made it
+                // impossible to set A to 00:00.000.
+                downSample[0] = rawVideoTime == 0 ? 0
+                        : LyricsManager.getInstance().getVideoPositionMs();
             }
             return false;
         });
         view.setOnLongClickListener(v -> {
-            times[index] = clampTime(downSample[0] + slots[index],
-                    VideoInformation.getVideoLength());
+            // A long press re-anchors this side: drop any offset previously applied to it.
+            slots[index] = 0;
+            times[index] = clampTime(downSample[0], VideoInformation.getVideoLength());
             if (times[0] > times[1]) {
                 swapSides(times, slots);
             }
@@ -363,8 +369,7 @@ final class SponsorBlockMusicSubmitDialog {
     }
 
     private static Button createCircleButton(Context context, String text) {
-        final Button button = CustomDialog.createButton(context, null, text, null,
-                false, false);
+        final Button button = CustomDialog.createButton(context, text, null);
         final GradientDrawable circle = new GradientDrawable();
         circle.setShape(GradientDrawable.OVAL);
         circle.setColor(ThemeUtils.getCancelOrNeutralButtonBackgroundColor());

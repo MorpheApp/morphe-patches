@@ -13,7 +13,6 @@ import app.morphe.patcher.patch.PatchDefinition
 import app.morphe.patcher.patch.patch
 import app.morphe.patcher.util.addPatchInterface
 import app.morphe.patcher.util.cloneParameters
-import app.morphe.patcher.util.findFreeRegister
 import app.morphe.patcher.util.numberOfParameterRegistersLogical
 import app.morphe.patcher.util.proxy.mutableTypes.MutableMethod
 import app.morphe.patches.shared.FormatStreamModelToStringFingerprint
@@ -81,17 +80,16 @@ internal fun videoFormatPatch(
                 val adaptiveFormatsIndex = it.instructionMatches.last().index + matchIndexOffset
                 val adaptiveFormatsRegister = getInstruction<TwoRegisterInstruction>(adaptiveFormatsIndex).registerA
                 val insertIndex = adaptiveFormatsIndex + 1
-                val videoIdRegister = findFreeRegister(insertIndex, adaptiveFormatsRegister)
 
                 addInstructions(
                     insertIndex,
                     """
                         # Get video ID.
-                        move-object/from16 v$videoIdRegister, p0
-                        iget-object v$videoIdRegister, v$videoIdRegister, $videoIdField
+                        move-object/from16 t0, p0
+                        iget-object t0, t0, $videoIdField
                         
                         # Override adaptive formats.
-                        invoke-static { v$videoIdRegister, v$adaptiveFormatsRegister }, $EXTENSION_CLASS->hookAdaptiveFormats(Ljava/lang/String;Ljava/util/List;)Ljava/util/List;
+                        invoke-static { t0, v$adaptiveFormatsRegister }, $EXTENSION_CLASS->hookAdaptiveFormats(Ljava/lang/String;Ljava/util/List;)Ljava/util/List;
                         move-result-object v$adaptiveFormatsRegister
                     """
                 )

@@ -53,6 +53,23 @@ public final class DescriptionComponentsFilter extends Filter {
                 "cell_expandable_metadata.e"
         );
 
+        // 'Ask Gemini' Play Store promo button inside the Ask about this video panel (chat_footer).
+        // Only match button paths so the chat_footer root (which holds the text input) is kept.
+        askGeminiButton = new StringFilterGroup(
+                null,
+                "chat_footer.e"
+        );
+        askGeminiButtonBuffer = new ByteArrayFilterGroup(
+                Settings.HIDE_ASK_GEMINI_BUTTON,
+                "com.google.android.apps.bard"
+        );
+
+        final StringFilterGroup askSection = new StringFilterGroup(
+                Settings.HIDE_ASK_SECTION,
+                "input_composer_button.e",
+                "youchat_entrypoint.e"
+        );
+
         attributesSection = new StringFilterGroup(
                 null,
                 "card.e"
@@ -67,23 +84,6 @@ public final class DescriptionComponentsFilter extends Filter {
         podcastSectionBuffer = new ByteArrayFilterGroup(
                 null,
                 "podcast_hero_card"
-        );
-
-        final StringFilterGroup askSection = new StringFilterGroup(
-                Settings.HIDE_ASK_SECTION,
-                "input_composer_button.e",
-                "youchat_entrypoint.e"
-        );
-
-        // 'Ask Gemini' Play Store promo button inside the Ask about this video panel (chat_footer).
-        // Only match button paths so the chat_footer root (which holds the text input) is kept.
-        askGeminiButton = new StringFilterGroup(
-                null,
-                "chat_footer.e"
-        );
-        askGeminiButtonBuffer = new ByteArrayFilterGroup(
-                Settings.HIDE_ASK_GEMINI_BUTTON,
-                "com.google.android.apps.bard"
         );
 
         final StringFilterGroup correctionsSection = new StringFilterGroup(
@@ -175,6 +175,10 @@ public final class DescriptionComponentsFilter extends Filter {
 
         macroMarkersCarouselGroupList.addAll(
                 new ByteArrayFilterGroup(
+                        Settings.HIDE_AUTO_GENERATED_CHAPTERS,
+                        "auto-chapters"
+                ),
+                new ByteArrayFilterGroup(
                         Settings.HIDE_CHAPTERS_SECTION,
                         "chapters_horizontal_shelf",
                         "auto-chapters",
@@ -213,14 +217,14 @@ public final class DescriptionComponentsFilter extends Filter {
                 "cell_video_attribute.e"
         );
 
-        final StringFilterGroup transcriptSection = new StringFilterGroup(
-                Settings.HIDE_TRANSCRIPT_SECTION,
-                "transcript_section"
-        );
-
         subscribeButton = new StringFilterGroup(
                 Settings.HIDE_SUBSCRIBE_BUTTON,
                 "subscribe_button"
+        );
+
+        final StringFilterGroup transcriptSection = new StringFilterGroup(
+                Settings.HIDE_TRANSCRIPT_SECTION,
+                "transcript_section"
         );
 
         videoDetails = new StringFilterGroup(
@@ -235,9 +239,9 @@ public final class DescriptionComponentsFilter extends Filter {
 
         addPathCallbacks(
                 aiGeneratedVideoSummarySection,
-                attributesSection,
                 askGeminiButton,
                 askSection,
+                attributesSection,
                 correctionsSection,
                 courseProgressSection,
                 featuredSection,

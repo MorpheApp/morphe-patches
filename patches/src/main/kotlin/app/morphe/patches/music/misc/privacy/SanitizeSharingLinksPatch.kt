@@ -39,6 +39,6 @@ val sanitizeSharingLinksPatch = sanitizeSharingLinksPatch(
             }
         }
     },
-    preferenceScreen = PreferenceScreen.MISC,
+    preferenceScreen = PreferenceScreen.PRIVACY,
     replaceMusicLinksWithYouTube = true
 )

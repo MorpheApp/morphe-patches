@@ -579,6 +579,13 @@ internal fun baseThemeResourcePatch(
         // A color that is set while patching is the only color the app can have,
         // so none of the variants and themes below are of any use.
         if (usePatchedThemeColor) {
+            // The color of the app can be a reference to one of the theme colors, such as 'black3'
+            // on 21.06+, which are all replaced with the color of the theme. A theme that is left to
+            // the app would give that color a reference to itself, which crashes the app, so the
+            // theme gets the value the color of the app resolves to.
+            appThemeColorDark = appThemeColorDark?.let { resolveColorValue(it, declaredColors) }
+            appThemeColorLight = appThemeColorLight?.let { resolveColorValue(it, declaredColors) }
+
             replaceColors(
                 colorFiles, styleFiles, declaredColors,
                 styleColorNamesDarkMap, styleColorNamesLightMap, includeLightColor

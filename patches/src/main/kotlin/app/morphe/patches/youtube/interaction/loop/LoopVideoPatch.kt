@@ -44,7 +44,7 @@ val loopVideoPatch = patch(
     compatibleWith(COMPATIBILITY_YOUTUBE)
 
     execute {
-        PreferenceScreen.PLAYER.addPreferences(
+        PreferenceScreen.PLAYER_AUTOPLAY.addPreferences(
             SwitchPreference("morphe_loop_video"),
             SwitchPreference("morphe_do_not_remember_loop_video", summary = true)
         )

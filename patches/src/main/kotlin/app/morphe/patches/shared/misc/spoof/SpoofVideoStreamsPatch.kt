@@ -23,15 +23,14 @@ import app.morphe.patcher.Fingerprint
 import app.morphe.patcher.OpcodesFilter.Companion.opcodesToFilters
 import app.morphe.patcher.extensions.InstructionExtensions.addInstruction
 import app.morphe.patcher.extensions.InstructionExtensions.addInstructions
-import app.morphe.patcher.extensions.InstructionExtensions.addInstructionsWithLabels
 import app.morphe.patcher.extensions.InstructionExtensions.getInstruction
 import app.morphe.patcher.fieldAccess
 import app.morphe.patcher.patch.PatchDefinition
 import app.morphe.patcher.patch.classDefBy
 import app.morphe.patcher.patch.patch
 import app.morphe.patcher.patch.resourceXml
+import app.morphe.patcher.util.addMethod
 import app.morphe.patcher.util.getReference
-import app.morphe.patcher.util.proxy.mutableTypes.MutableMethod.Companion.toMutable
 import app.morphe.patcher.util.registersUsed
 import app.morphe.patches.shared.VideoStreamingDataConstructorFingerprint
 import app.morphe.patches.shared.VideoStreamingDataToStringFingerprint
@@ -50,14 +49,11 @@ import app.morphe.util.insertLiteralOverride
 import app.morphe.util.setExtensionIsPatchIncluded
 import com.android.tools.smali.dexlib2.AccessFlags
 import com.android.tools.smali.dexlib2.Opcode
-import com.android.tools.smali.dexlib2.builder.MutableMethodImplementation
 import com.android.tools.smali.dexlib2.iface.instruction.OneRegisterInstruction
 import com.android.tools.smali.dexlib2.iface.instruction.ReferenceInstruction
 import com.android.tools.smali.dexlib2.iface.instruction.TwoRegisterInstruction
 import com.android.tools.smali.dexlib2.iface.reference.FieldReference
 import com.android.tools.smali.dexlib2.iface.reference.TypeReference
-import com.android.tools.smali.dexlib2.immutable.ImmutableMethod
-import com.android.tools.smali.dexlib2.immutable.ImmutableMethodParameter
 
 private const val EXTENSION_CLASS =
     "Lapp/morphe/extension/shared/spoof/SpoofVideoStreamsPatch;"
@@ -165,7 +161,7 @@ internal fun spoofVideoStreamsPatch(
 
         // The Onesie response of the app cannot be used with replaced SABR streams,
         // and its native check reports an error for each video. YouTube Music may not have it.
-        OnesieResponseCompatibilityFingerprint.methodOrNull?.addInstructionsWithLabels(
+        OnesieResponseCompatibilityFingerprint.methodOrNull?.addInstructions(
             0,
             """
                 invoke-static { p1 }, $EXTENSION_CLASS->skipOnesieCompatibilityCheck(Ljava/lang/String;)Z
@@ -262,91 +258,77 @@ internal fun spoofVideoStreamsPatch(
                     check-cast v5, $playerConfigClass
                 """
 
-                val helperMethod = ImmutableMethod(
-                    it.classDef.type,
-                    "patch_setStreamingData",
-                    listOf(
-                        ImmutableMethodParameter(videoDetailsClass, null, null),
-                        ImmutableMethodParameter(playerProtoClass, null, null)
-                    ),
-                    "V",
-                    AccessFlags.PRIVATE.value or AccessFlags.FINAL.value,
-                    null,
-                    null,
-                    MutableMethodImplementation(11),
-                ).toMutable().apply {
-                    addInstructionsWithLabels(
-                        0,
-                        """
-                            invoke-static { }, $EXTENSION_CLASS->isSpoofingEnabled()Z
-                            move-result v0
-                            if-eqz v0, :disabled
+                val helperMethod = it.classDef.addMethod(
+                    name = "patch_setStreamingData",
+                    accessFlags = listOf(AccessFlags.PRIVATE, AccessFlags.FINAL),
+                    parameters = listOf(videoDetailsClass, playerProtoClass),
+                    smali = """
+                        invoke-static { }, $EXTENSION_CLASS->isSpoofingEnabled()Z
+                        move-result v0
+                        if-eqz v0, :disabled
     
-                            # Get video ID.
-                            iget-object v2, p1, $videoDetailsClass->c:Ljava/lang/String;
-                            if-eqz v2, :disabled
+                        # Get video ID.
+                        iget-object v2, p1, $videoDetailsClass->c:Ljava/lang/String;
+                        if-eqz v2, :disabled
     
-                            # Get streaming data.
-                            invoke-static { v2, p2 }, $EXTENSION_CLASS->getStreamingData(Ljava/lang/String;Ljava/lang/Object;)[B
-                            move-result-object v3
-                            if-eqz v3, :disabled
+                        # Get streaming data.
+                        invoke-static { v2, p2 }, $EXTENSION_CLASS->getStreamingData(Ljava/lang/String;Ljava/lang/Object;)[B
+                        move-result-object v3
+                        if-eqz v3, :disabled
     
-                            # Parse streaming data.
-                            sget-object v4, $playerProtoClass->a:$playerProtoClass
-                            invoke-static { v4, v3 }, ${parseByteArrayMethodRef.get()!!}
-                            move-result-object v5
-                            check-cast v5, $playerProtoClass
+                        # Parse streaming data.
+                        sget-object v4, $playerProtoClass->a:$playerProtoClass
+                        invoke-static { v4, v3 }, ${parseByteArrayMethodRef.get()!!}
+                        move-result-object v5
+                        check-cast v5, $playerProtoClass
     
-                            # Set streaming data.
-                            iget-object v6, v5, $getStreamingDataField
-                            if-eqz v6, :disabled
-                            iput-object v6, p0, $setStreamingDataField
+                        # Set streaming data.
+                        iget-object v6, v5, $getStreamingDataField
+                        if-eqz v6, :disabled
+                        iput-object v6, p0, $setStreamingDataField
 
-                            # Set video length.
-                            $overrideVideoLength
+                        # Set video length.
+                        $overrideVideoLength
 
-                            # Get player config. The app player config tells how the video is played inline.
-                            iget-object v4, p2, $setPlayerConfigField
-                            const/4 v1, 0x0
-                            if-eqz v4, :get_player_config
-                            invoke-virtual { v4 }, $playerConfigClass->toByteArray()[B
-                            move-result-object v1
-                            :get_player_config
-                            invoke-static { v2, v1 }, $EXTENSION_CLASS->getPlayerConfig(Ljava/lang/String;[B)[B
-                            move-result-object v3
-                            if-eqz v3, :disabled
-                            $parsePlayerConfig
+                        # Get player config. The app player config tells how the video is played inline.
+                        iget-object v4, p2, $setPlayerConfigField
+                        const/4 v1, 0x0
+                        if-eqz v4, :get_player_config
+                        invoke-virtual { v4 }, $playerConfigClass->toByteArray()[B
+                        move-result-object v1
+                        :get_player_config
+                        invoke-static { v2, v1 }, $EXTENSION_CLASS->getPlayerConfig(Ljava/lang/String;[B)[B
+                        move-result-object v3
+                        if-eqz v3, :disabled
+                        $parsePlayerConfig
 
-                            # Check if player config contains android media lib config.
-                            invoke-static { v2 }, $EXTENSION_CLASS->hasAndroidMedia(Ljava/lang/String;)Z
-                            move-result v3
-                            if-nez v3, :override_all_player_config
+                        # Check if player config contains android media lib config.
+                        invoke-static { v2 }, $EXTENSION_CLASS->hasAndroidMedia(Ljava/lang/String;)Z
+                        move-result v3
+                        if-nez v3, :override_all_player_config
 
-                            iget-object v6, v5, $mediaCommonConfigField
-                            if-eqz v6, :disabled
-                            iget-object v7, v6, $mediaUstreamerRequestConfig
-                            if-eqz v7, :disabled
+                        iget-object v6, v5, $mediaCommonConfigField
+                        if-eqz v6, :disabled
+                        iget-object v7, v6, $mediaUstreamerRequestConfig
+                        if-eqz v7, :disabled
 
-                            # Set media uStreamer request config in a copy of the app player config.
-                            # The app config may already be serialized, which caches its size,
-                            # and changing it then breaks serializing it again.
-                            if-eqz v1, :disabled
-                            move-object v3, v1
-                            $parsePlayerConfig
-                            iget-object v6, v5, $mediaCommonConfigField
-                            iput-object v7, v6, $mediaUstreamerRequestConfig
+                        # Set media uStreamer request config in a copy of the app player config.
+                        # The app config may already be serialized, which caches its size,
+                        # and changing it then breaks serializing it again.
+                        if-eqz v1, :disabled
+                        move-object v3, v1
+                        $parsePlayerConfig
+                        iget-object v6, v5, $mediaCommonConfigField
+                        iput-object v7, v6, $mediaUstreamerRequestConfig
 
-                            :override_all_player_config
-                            # Set player config.
-                            iput-object v5, p2, $setPlayerConfigField
+                        :override_all_player_config
+                        # Set player config.
+                        iput-object v5, p2, $setPlayerConfigField
 
-                            :disabled
-                            return-void
-                        """
-                    )
-                }
-
-                it.classDef.methods.add(helperMethod)
+                        :disabled
+                        return-void
+                    """
+                )
 
                 addInstruction(
                     videoDetailsIndex + 1,
@@ -411,7 +393,7 @@ internal fun spoofVideoStreamsPatch(
                 """
             )
 
-            it.method.addInstructionsWithLabels(
+            it.method.addInstructions(
                 0,
                 """
                     move-object/from16 v0, p0
@@ -455,45 +437,35 @@ internal fun spoofVideoStreamsPatch(
             val dataSpecType = it.instructionMatches[1].methodReference.parameterTypes[1]
             val dataSpecField = it.classDef.fields.first { field -> field.type == dataSpecType }
 
-            val helperMethod = ImmutableMethod(
-                it.classDef.type,
-                "patch_checkStreamResponse",
-                listOf(ImmutableMethodParameter(it.classDef.type, null, null)),
-                "V",
-                AccessFlags.PRIVATE.value or AccessFlags.STATIC.value,
-                null,
-                null,
-                MutableMethodImplementation(6),
-            ).toMutable().apply {
-                addInstructionsWithLabels(
-                    0,
-                    """
-                        invoke-static { }, $EXTENSION_CLASS->isStreamSabrErrorResponse()Z
-                        move-result v0
-                        if-eqz v0, :check_range
-                        new-instance v0, ${serverErrorExceptionConstructor.definingClass}
-                        const/16 v1, $HTTP_STATUS_SERVICE_UNAVAILABLE
-                        const/4 v2, 0x0
-                        invoke-static { }, Ljava/util/Collections;->emptyMap()Ljava/util/Map;
-                        move-result-object v3
-                        iget-object v4, p0, $dataSpecField
-                        invoke-direct { v0, v1, v2, v3, v4 }, $serverErrorExceptionConstructor
-                        throw v0
-                        :check_range
-                        iget-wide v0, p0, $remainingBytesField
-                        invoke-static { v0, v1 }, $EXTENSION_CLASS->isLimitedStreamRangeFinished(J)Z
-                        move-result v0
-                        if-eqz v0, :keep_reading
-                        new-instance v0, $pauseExceptionType
-                        const/4 v1, 0x0
-                        invoke-direct { v0, v1, v1 }, $pauseExceptionType-><init>(II)V
-                        throw v0
-                        :keep_reading
-                        return-void
-                    """
-                )
-            }
-            it.classDef.methods.add(helperMethod)
+            val helperMethod = it.classDef.addMethod(
+                name = "patch_checkStreamResponse",
+                accessFlags = listOf(AccessFlags.PRIVATE, AccessFlags.STATIC),
+                parameters = listOf(it.classDef.type),
+                smali = """
+                    invoke-static { }, $EXTENSION_CLASS->isStreamSabrErrorResponse()Z
+                    move-result v0
+                    if-eqz v0, :check_range
+                    new-instance v0, ${serverErrorExceptionConstructor.definingClass}
+                    const/16 v1, $HTTP_STATUS_SERVICE_UNAVAILABLE
+                    const/4 v2, 0x0
+                    invoke-static { }, Ljava/util/Collections;->emptyMap()Ljava/util/Map;
+                    move-result-object v3
+                    iget-object v4, p0, $dataSpecField
+                    invoke-direct { v0, v1, v2, v3, v4 }, $serverErrorExceptionConstructor
+                    throw v0
+                    :check_range
+                    iget-wide v0, p0, $remainingBytesField
+                    invoke-static { v0, v1 }, $EXTENSION_CLASS->isLimitedStreamRangeFinished(J)Z
+                    move-result v0
+                    if-eqz v0, :keep_reading
+                    new-instance v0, $pauseExceptionType
+                    const/4 v1, 0x0
+                    invoke-direct { v0, v1, v1 }, $pauseExceptionType-><init>(II)V
+                    throw v0
+                    :keep_reading
+                    return-void
+                """
+            )
 
             // The response is read into a byte array or a buffer, with the index of the match that reads
             // the next part of the response. The buffer read is found with the byte array read, so it is
@@ -588,7 +560,7 @@ internal fun spoofVideoStreamsPatch(
                     method.parameterTypes.size == 2
                             && method.parameterTypes[1].toString() == videoStreamingDataType
                 }
-            ).method.addInstructionsWithLabels(
+            ).method.addInstructions(
                 0,
                 """
                     iget-object v0, p2, $videoIdField
@@ -665,35 +637,18 @@ internal fun spoofVideoStreamsPatch(
                         )
                     ).method
 
-                    methods.add(
-                        ImmutableMethod(
-                            type,
-                            "parseFrom",
-                            listOf(
-                                ImmutableMethodParameter("Ljava/nio/ByteBuffer;", null, null),
-                                ImmutableMethodParameter(
-                                    "Lcom/google/protobuf/ExtensionRegistryLite;",
-                                    null,
-                                    null
-                                )
-                            ),
-                            CUEPOINT_LIST_CLASS,
-                            AccessFlags.PUBLIC.value or AccessFlags.STATIC.value,
-                            null,
-                            null,
-                            MutableMethodImplementation(3),
-                        ).toMutable().apply {
-                            addInstructions(
-                                0,
-                                """    
-                                    sget-object v0, $cueField
-                                    invoke-static { v0, p0, p1 }, $superClass->parseFrom(${superClass}Ljava/nio/ByteBuffer;Lcom/google/protobuf/ExtensionRegistryLite;)$superClass
-                                    move-result-object p0
-                                    check-cast p0, $CUEPOINT_LIST_CLASS
-                                    return-object p0
-                                """
-                            )
-                        }
+                    addMethod(
+                        name = "parseFrom",
+                        accessFlags = listOf(AccessFlags.PUBLIC, AccessFlags.STATIC),
+                        returnType = CUEPOINT_LIST_CLASS,
+                        parameters = listOf("Ljava/nio/ByteBuffer;", "Lcom/google/protobuf/ExtensionRegistryLite;"),
+                        smali = """    
+                            sget-object v0, $cueField
+                            invoke-static { v0, p0, p1 }, $superClass->parseFrom(${superClass}Ljava/nio/ByteBuffer;Lcom/google/protobuf/ExtensionRegistryLite;)$superClass
+                            move-result-object p0
+                            check-cast p0, $CUEPOINT_LIST_CLASS
+                            return-object p0
+                        """
                     )
                 }
             }

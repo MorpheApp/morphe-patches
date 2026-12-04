@@ -15,6 +15,7 @@ import app.morphe.patches.reddit.misc.settings.settingsPatch
 import app.morphe.patches.reddit.shared.Constants.COMPATIBILITY_REDDIT
 import app.morphe.util.setExtensionIsPatchIncluded
 import com.android.tools.smali.dexlib2.iface.instruction.OneRegisterInstruction
+import com.android.tools.smali.dexlib2.iface.instruction.TwoRegisterInstruction
 
 private const val EXTENSION_CLASS =
     "Lapp/morphe/extension/reddit/patches/RemoveSubRedditDialogPatch;"
@@ -22,7 +23,7 @@ private const val EXTENSION_CLASS =
 @Suppress("unused")
 val removeSubRedditDialogPatch = patch(
     name = "Remove subreddit dialog",
-    description = "Adds options to remove the NSFW community warning and notifications suggestion dialogs by dismissing them automatically."
+    description = "Adds options to remove the NSFW community warning, mature post and notifications suggestion dialogs by dismissing them automatically."
 ) {
     compatibleWith(COMPATIBILITY_REDDIT)
 
@@ -64,6 +65,21 @@ val removeSubRedditDialogPatch = patch(
                                 "$EXTENSION_CLASS->dismissNSFWDialog(Ljava/lang/Object;)V"
                     )
                 }
+            }
+        }
+
+        ContinueVerifyNsfwIncognitoFingerprint.let {
+            it.method.apply {
+                val index = it.instructionMatches[0].index
+                val register = getInstruction<TwoRegisterInstruction>(index).registerA
+
+                addInstructions(
+                    index + 1,
+                    """
+                        invoke-static { v$register }, $EXTENSION_CLASS->spoofShownOver18Dialog(Z)Z
+                        move-result v$register
+                    """
+                )
             }
         }
 

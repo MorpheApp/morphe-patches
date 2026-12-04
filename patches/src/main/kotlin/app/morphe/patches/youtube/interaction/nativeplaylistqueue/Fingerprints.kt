@@ -37,13 +37,13 @@ internal object QueueSaveRequestFingerprint : Fingerprint(
 )
 
 /** The picker fragment reads its serialized endpoint from its arguments. */
-internal fun queueSavePickerFingerprint(requestType: String) = Fingerprint(
+internal object QueueSavePickerFingerprint : Fingerprint(
     parameters = listOf("Landroid/os/Bundle;"),
     returnType = "V",
     filters = listOf(
         fieldAccess(type = "Landroid/os/Bundle;", opcode = Opcode.IGET_OBJECT),
         string("navigation_endpoint", location = MatchAfterImmediately()),
-        methodCall(definingClass = requestType, name = "<init>")
+        methodCall(definingClass = { QueueSaveRequestFingerprint.originalClassDef.type }, name = "<init>")
     )
 )
 
@@ -121,8 +121,11 @@ internal object NativeQueueDescriptorFingerprint : Fingerprint(
             returnType = "V",
             location = MatchAfterWithin(1)
         ),
-        // 21.16 concatenates this diagnostic; 21.20+ formats it in one string.
-        string("getNavigationDescriptor for ", StringComparisonType.STARTS_WITH)
+        anyInstruction(
+            // 21.16 concatenates this diagnostic; 21.20+ formats it in one string.
+            string("getNavigationDescriptor for "),
+            string("getNavigationDescriptor for %sreturned NULL")
+        )
     )
 )
 
@@ -777,12 +780,6 @@ internal fun playlistEditEventsFingerprint(videoType: String) = Fingerprint(
     filters = listOf(
         methodCall(opcode = Opcode.INVOKE_INTERFACE, parameters = emptyList(), returnType = videoType)
     )
-)
-
-internal fun playlistNavigationRequestFingerprint(enumType: String) = Fingerprint(
-    name = "<init>",
-    accessFlags = listOf(AccessFlags.PUBLIC, AccessFlags.CONSTRUCTOR),
-    parameters = listOf(enumType, "L", "L")
 )
 
 internal fun playlistNavigationIntentFingerprint(enumType: String, intent: String) = Fingerprint(

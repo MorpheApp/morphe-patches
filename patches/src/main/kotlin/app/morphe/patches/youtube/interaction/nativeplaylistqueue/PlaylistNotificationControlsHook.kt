@@ -9,11 +9,10 @@ package app.morphe.patches.youtube.interaction.nativeplaylistqueue
 
 import app.morphe.patcher.extensions.InstructionExtensions.getInstruction
 import app.morphe.patcher.patch.mutableClassDefBy
+import app.morphe.patcher.util.addInstructionsAtControlFlowLabel
 import app.morphe.patcher.util.addPatchInterface
 import app.morphe.patcher.util.cloneParameters
-import app.morphe.patcher.util.findFreeRegister
 import app.morphe.patcher.util.matchSingle
-import app.morphe.util.addInstructionsAtControlFlowLabel
 import app.morphe.util.findInstructionIndicesReversedOrThrow
 import com.android.tools.smali.dexlib2.Opcode
 import com.android.tools.smali.dexlib2.iface.instruction.FiveRegisterInstruction
@@ -47,10 +46,7 @@ internal fun installPlaylistNotificationControls(ownerType: String) {
         adapter.addPatchInterface(
             NOTIFICATION_CONTROLS_INTERFACE,
             "patch_getQueueMediaControls",
-            """
-                iget-object v0, p0, $owner
-                return-object v0
-            """
+            owner
         )
 
         // Recompute from the original adapter inputs on every refresh. Releasing
@@ -94,15 +90,14 @@ internal fun installPlaylistNotificationControls(ownerType: String) {
         val call = method.getInstruction<FiveRegisterInstruction>(index)
         val previous = call.registerD
         val next = call.registerE
-        val capabilities = method.findFreeRegister(index)
         method.addInstructionsAtControlFlowLabel(
             index,
             """
                 invoke-static/range {p0 .. p0}, $EXTENSION_CLASS->notificationNavigationAvailability($NOTIFICATION_CONTROLS_INTERFACE)I
-                move-result v$capabilities
-                if-ltz v$capabilities, :native_capabilities
-                and-int/lit8 v$previous, v$capabilities, 0x1
-                ushr-int/lit8 v$next, v$capabilities, 0x1
+                move-result t0
+                if-ltz t0, :native_capabilities
+                and-int/lit8 v$previous, t0, 0x1
+                ushr-int/lit8 v$next, t0, 0x1
 
                 :native_capabilities
                 nop

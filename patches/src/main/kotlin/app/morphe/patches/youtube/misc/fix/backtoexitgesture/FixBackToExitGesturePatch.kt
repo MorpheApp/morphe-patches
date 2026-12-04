@@ -11,11 +11,10 @@
 package app.morphe.patches.youtube.misc.fix.backtoexitgesture
 
 import app.morphe.patcher.extensions.InstructionExtensions.addInstruction
-import app.morphe.patcher.extensions.InstructionExtensions.addInstructionsWithLabels
+import app.morphe.patcher.extensions.InstructionExtensions.addInstructions
 import app.morphe.patcher.extensions.InstructionExtensions.getInstruction
 import app.morphe.patcher.methodCall
 import app.morphe.patcher.patch.patch
-import app.morphe.patcher.util.findFreeRegister
 import app.morphe.patcher.util.smali.ExternalLabel
 import app.morphe.patches.shared.misc.settings.preference.SwitchPreference
 import app.morphe.patches.youtube.misc.backgesture.addBackPressedHook
@@ -46,7 +45,7 @@ internal val fixBackToExitGesturePatch = patch(
     )
 
     execute {
-        PreferenceScreen.MISC.addPreferences(
+        PreferenceScreen.NAVIGATION.addPreferences(
             SwitchPreference("morphe_back_button_always_exits_feed", summary = true)
         )
 
@@ -65,16 +64,14 @@ internal val fixBackToExitGesturePatch = patch(
             // one of two navigation controllers, and both ask the feed through this method, which
             // does the scrolling. Returning false skips it, and back then exits as usual.
             RecyclerViewTopScrollingCallingMethodFingerprint.method.apply {
-                val free = findFreeRegister(0)
-
-                addInstructionsWithLabels(
+                addInstructions(
                     0,
                     """
-                        const/4 v$free, 0x1
-                        invoke-static { v$free }, $EXTENSION_CLASS->allowBackButtonToScrollToTopOfFeed(Z)Z
-                        move-result v$free
-                        if-nez v$free, :scroll_to_top
-                        return v$free
+                        const/4 t0, 0x1
+                        invoke-static { t0 }, $EXTENSION_CLASS->allowBackButtonToScrollToTopOfFeed(Z)Z
+                        move-result t0
+                        if-nez t0, :scroll_to_top
+                        return t0
                     """,
                     ExternalLabel("scroll_to_top", getInstruction(0))
                 )

@@ -40,10 +40,9 @@ val videoQualityPatch = patch(
     compatibleWith(COMPATIBILITY_YOUTUBE)
 
     execute {
-        PreferenceScreen.VIDEO.addPreferences(
+        PreferenceScreen.VIDEO_QUALITY.addPreferences(
             // Keep the preferences organized together.
             PreferenceCategory(
-                key = "morphe_01_video_key", // Dummy key to force the quality preferences first.
                 titleKey = null,
                 sorting = Sorting.UNSORTED,
                 tag = "app.morphe.extension.shared.settings.preference.NoTitlePreferenceCategory",
@@ -52,8 +51,7 @@ val videoQualityPatch = patch(
         )
 
         if (is_20_40_or_greater) {
-            // Flag breaks opening advanced quality menu.
-            // Alternatively can be fixed by using a delay when simulating the UI click.
+            // Keep the player menu whose quality item is known to open the advanced quality menu.
             NewFlyoutMenuFeatureFlagFingerprint.matchAll().forEach {
                 it.method.insertLiteralOverride(
                     it.instructionMatches.first().index, false

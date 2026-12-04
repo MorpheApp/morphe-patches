@@ -8,14 +8,15 @@
 package app.morphe.patches.youtube.interaction.nativeplaylistqueue
 
 import app.morphe.patcher.extensions.InstructionExtensions.addInstruction
-import app.morphe.patcher.extensions.InstructionExtensions.addInstructionsWithLabels
+import app.morphe.patcher.extensions.InstructionExtensions.addInstructions
 import app.morphe.patcher.patch.mutableClassDefBy
+import app.morphe.patcher.util.addInstructionsAtControlFlowLabel
+import app.morphe.patcher.util.addMethod
 import app.morphe.patcher.util.addPatchInterface
 import app.morphe.patcher.util.cloneParameters
 import app.morphe.patcher.util.getReference
-import app.morphe.patcher.util.p0Register
 import app.morphe.patcher.util.proxy.mutableTypes.MutableField.Companion.toMutable
-import app.morphe.util.addInstructionsAtControlFlowLabel
+import app.morphe.patches.youtube.layout.playlistautoplay.NavigationRequestFingerprint
 import app.morphe.util.findFieldFromToString
 import app.morphe.util.findInstructionIndicesReversedOrThrow
 import com.android.tools.smali.dexlib2.AccessFlags
@@ -108,26 +109,19 @@ internal fun installNativeQueueEngine(
     mutableClassDefBy(wrapperType).fields.add(localFlag)
     mutableClassDefBy(mutableType).fields.add(localItemsFlag)
 
-    fun bridge(type: String, name: String, parameters: List<String>, result: String, locals: Int, body: String) =
-        mutableClassDefBy(type).addBridgeMethod(name, parameters, result, locals, body)
-
     mutableClassDefBy(wrapperType).addPatchInterface(
         NATIVE_PLAYBACK_INTERFACE,
         "patch_isLocalQueue",
-        """
-            iget-boolean v0, p0, $localFlag
-            return v0
-        """
+        localFlag
     )
 
     // Copy the response envelope. Other native consumers retain the untouched server model.
-    bridge(
-        wrapperType,
-        "patch_localPanel",
-        listOf("[B"),
-        responseType,
-        4,
-        """
+    mutableClassDefBy(wrapperType).addMethod(
+        name = "patch_localPanel",
+        accessFlags = listOf(AccessFlags.PUBLIC, AccessFlags.FINAL),
+        returnType = responseType,
+        parameters = listOf("[B"),
+        smali = """
             iget-object v1, p0, $response
             if-eqz v1, :missing
             iget-object v1, v1, $sourceResponse
@@ -160,13 +154,10 @@ internal fun installNativeQueueEngine(
 
     // Disable only the mutable shuffler, without publishing an intermediate mode.
     // The old index links cannot be used while the accepted rows are replaced.
-    bridge(
-        mutableType,
-        "patch_clearShuffleOrder",
-        emptyList(),
-        "V",
-        1,
-        """
+    mutableClassDefBy(mutableType).addMethod(
+        name = "patch_clearShuffleOrder",
+        accessFlags = listOf(AccessFlags.PUBLIC, AccessFlags.FINAL),
+        smali = """
             const/4 v0, 0x0
             invoke-virtual {p0, v0}, $shuffleSetter
             iput-object v0, p0, ${shuffleLinks[0]}
@@ -249,13 +240,11 @@ internal fun installNativeQueueEngine(
         """
     )
 
-    bridge(
-        queueType,
-        "patch_updateSnapshot",
-        listOf(responseType),
-        "V",
-        0,
-        """
+    mutableClassDefBy(queueType).addMethod(
+        name = "patch_updateSnapshot",
+        accessFlags = listOf(AccessFlags.PUBLIC, AccessFlags.FINAL),
+        parameters = listOf(responseType),
+        smali = """
             iput-object p1, p0, $storedResponse
             return-void
         """
@@ -286,13 +275,12 @@ internal fun installNativeQueueEngine(
         """
     )
 
-    bridge(
-        wrapperType,
-        "patch_ignorePlaylistResponse",
-        listOf(responseType),
-        "Z",
-        1,
-        """
+    mutableClassDefBy(wrapperType).addMethod(
+        name = "patch_ignorePlaylistResponse",
+        accessFlags = listOf(AccessFlags.PUBLIC, AccessFlags.FINAL),
+        returnType = "Z",
+        parameters = listOf(responseType),
+        smali = """
             if-eqz p1, :missing
             iget-object p1, p1, $watchCommand
             invoke-static/range {p0 .. p1}, $EXTENSION_CLASS->shouldIgnorePlaylistResponse(${NATIVE_PLAYBACK_INTERFACE}Lcom/google/protobuf/MessageLite;)Z
@@ -317,7 +305,7 @@ internal fun installNativeQueueEngine(
     }
 
     // Index 0 of the cloned method: no local register is written yet, so v0 is free.
-    receiveMethod.addInstructionsWithLabels(
+    receiveMethod.addInstructions(
         0,
         """
             invoke-virtual/range {p0 .. p1}, $wrapperType->patch_ignorePlaylistResponse($responseType)Z
@@ -346,15 +334,12 @@ internal fun installNativeQueueEngine(
     ).toMutable()
     mutableClassDefBy(wrapperType).fields.add(savedAutoplay)
 
-    var autoplayMethod = autoplay.method
-    // Index 0: no local register is written yet, so v0 is free if the method has local registers.
-    if (autoplayMethod.implementation!!.registerCount <= 2) autoplayMethod = autoplayMethod.cloneParameters()
-    autoplayMethod.addInstructionsWithLabels(
+    autoplay.method.addInstructions(
         0,
         """
             iput-object p1, p0, $savedAutoplay
-            iget-boolean v0, p0, $localFlag
-            if-eqz v0, :server_autoplay
+            iget-boolean t0, p0, $localFlag
+            if-eqz t0, :server_autoplay
             return-void
 
             :server_autoplay
@@ -365,13 +350,10 @@ internal fun installNativeQueueEngine(
     // Queue storage also owns the selected-item listener that loads/unloads playback.
     // Reuse the native transaction guard (used by accept/commit) while disposing;
     // removing the last item must not send that listener a null current video.
-    bridge(
-        queueType,
-        "patch_disposeWithoutPlayback",
-        emptyList(),
-        "V",
-        3,
-        """
+    mutableClassDefBy(queueType).addMethod(
+        name = "patch_disposeWithoutPlayback",
+        accessFlags = listOf(AccessFlags.PUBLIC, AccessFlags.FINAL),
+        smali = """
             invoke-direct {p0}, $beginQueueChange
             move-result-object v0
             iget-object v1, p0, $changeGuard
@@ -456,13 +438,10 @@ internal fun installNativeQueueEngine(
         """
     )
 
-    bridge(
-        queueType,
-        "patch_releaseLocalQueue",
-        emptyList(),
-        "V",
-        2,
-        """
+    mutableClassDefBy(queueType).addMethod(
+        name = "patch_releaseLocalQueue",
+        accessFlags = listOf(AccessFlags.PUBLIC, AccessFlags.FINAL),
+        smali = """
             iget-object v0, p0, $queueOwner
             instance-of v1, v0, $mutableType
             if-eqz v1, :done
@@ -480,30 +459,27 @@ internal fun installNativeQueueEngine(
         "invoke-virtual/range {p0 .. p0}, $queueType->patch_releaseLocalQueue()V"
     )
 
-    val wrapperDispose = nativeQueueWrapperDisposeFingerprint(nativeNavigator, queueDispose.name)
-    // Index 0: no local register is written yet, so v0 is free if the method has local registers.
-    var disposeMethod = wrapperDispose.method
-    if (disposeMethod.p0Register == 0) disposeMethod = disposeMethod.cloneParameters()
-    disposeMethod.addInstructionsWithLabels(
+    nativeQueueWrapperDisposeFingerprint(
+        nativeNavigator, queueDispose.name
+    ).method.addInstructions(
         0,
         """
-            const/4 v0, 0x0
-            iput-boolean v0, p0, $localFlag
-            iput-object v0, p0, $savedAutoplay
+            const/4 t0, 0x0
+            iput-boolean t0, p0, $localFlag
+            iput-object t0, p0, $savedAutoplay
         """
     )
 
     // Local row loads must be JUMP within the native queue, rather than new ordinary playback.
-    val requestConstructor = playlistNavigationRequestFingerprint(enumType).originalMethod
+    val requestConstructor = NavigationRequestFingerprint.originalMethod
     val jump = playlistNavigationIntentFingerprint(enumType, "JUMP")
         .instructionMatches.last().fieldReference
-    bridge(
-        mutableType,
-        "patch_localJump",
-        listOf(descriptorType, requestConstructor.parameterTypes.last().toString()),
-        requestType,
-        2,
-        """
+    mutableClassDefBy(mutableType).addMethod(
+        name = "patch_localJump",
+        accessFlags = listOf(AccessFlags.PUBLIC, AccessFlags.FINAL),
+        returnType = requestType,
+        parameters = listOf(descriptorType, requestConstructor.parameterTypes.last().toString()),
+        smali = """
             new-instance v0, $requestType
             sget-object v1, $jump
             invoke-direct {v0, v1, p1, p2}, $requestConstructor
@@ -511,18 +487,15 @@ internal fun installNativeQueueEngine(
         """
     )
 
-    // Only one native local is needed: the request result occupies it after the flag check.
-    // Index 0 of the cloned method: no local register is written yet, so v0 is free.
-    val insertMethod = localLoad.method.cloneParameters()
     val loadParameters = localLoad.originalMethod.parameterTypes.joinToString("")
-    insertMethod.addInstructionsWithLabels(
+    localLoad.method.addInstructions(
         0,
         """
-            iget-boolean v0, p0, $localItemsFlag
-            if-eqz v0, :account_insert
+            iget-boolean t0, p0, $localItemsFlag
+            if-eqz t0, :account_insert
             invoke-virtual {p0, p1, p2}, $mutableType->patch_localJump($loadParameters)$requestType
-            move-result-object v0
-            return-object v0
+            move-result-object t0
+            return-object t0
 
             :account_insert
             nop

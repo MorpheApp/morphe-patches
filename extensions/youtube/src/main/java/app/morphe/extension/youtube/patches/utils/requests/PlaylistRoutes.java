@@ -115,13 +115,6 @@ public final class PlaylistRoutes {
             Route.Method.POST, "player?fields=playbackTracking&prettyPrint=false"
     ).compile();
 
-    /**
-     * The engagement panels of the watch page of a video, such as the comments panel, as proto.
-     */
-    public static final Route.CompiledRoute GET_ENGAGEMENT_PANELS = new Route(
-            Route.Method.POST, "next?fields=engagementPanels&alt=proto"
-    ).compile();
-
     private PlaylistRoutes() {
     }
 

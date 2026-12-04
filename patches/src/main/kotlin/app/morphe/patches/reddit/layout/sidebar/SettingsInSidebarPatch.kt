@@ -8,17 +8,16 @@
 package app.morphe.patches.reddit.layout.sidebar
 
 import app.morphe.patcher.extensions.InstructionExtensions.addInstructions
-import app.morphe.patcher.extensions.InstructionExtensions.addInstructionsWithLabels
 import app.morphe.patcher.extensions.InstructionExtensions.getInstruction
 import app.morphe.patcher.patch.mutableClassDefBy
 import app.morphe.patcher.patch.patch
+import app.morphe.patcher.util.addMethod
 import app.morphe.patcher.util.addPatchInterface
-import app.morphe.patcher.util.findFreeRegister
 import app.morphe.patcher.util.registersUsed
 import app.morphe.patches.reddit.misc.settings.settingsPatch
 import app.morphe.patches.reddit.shared.Constants.COMPATIBILITY_REDDIT
-import app.morphe.patches.shared.misc.bridge.addBridge
 import app.morphe.util.setExtensionIsPatchIncluded
+import com.android.tools.smali.dexlib2.AccessFlags
 
 private const val EXTENSION_CLASS =
     "Lapp/morphe/extension/reddit/patches/SettingsInSidebarPatch;"
@@ -43,12 +42,12 @@ val settingsInSidebarPatch = patch(
             val placeholder = methods.single { it.name == "createSettingsRow" }
             methods.remove(placeholder)
 
-            addBridge(
-                placeholder.name,
-                listOf("I", "I", "J"), // Title resource id, icon resource id, unique id.
-                "Ljava/lang/Object;",
-                10,
-                """
+            addMethod(
+                name = placeholder.name,
+                accessFlags = AccessFlags.getAccessFlagsForMethod(placeholder.accessFlags).toList(),
+                returnType = "Ljava/lang/Object;",
+                parameters = listOf("I", "I", "J"), // Title resource id, icon resource id, unique id.
+                smali = """
                     # The parameters must be in consecutive registers.
                     new-instance v0, $ctaItemType
                     const/4 v1, 0x0 # Do not show a badge.
@@ -57,14 +56,14 @@ val settingsInSidebarPatch = patch(
                     move-wide v4, p2
                     invoke-direct/range { v0 .. v5 }, $ctaItemType-><init>(ZIIJ)V
                     return-object v0
-                """,
-                placeholder.accessFlags
+                """
             )
         }
 
         // The presenter finds a clicked item by its adapter position in the list field,
         // so the row is added before the list is written to the field.
         CommunityDrawerBuildListFingerprint.let {
+            it.clearMatch() // Fingerprint is shared and indexes may no longer be correct.
             val index = it.instructionMatches.first().index
             it.method.apply {
                 val listRegister = getInstruction(index).registersUsed[0]
@@ -79,32 +78,43 @@ val settingsInSidebarPatch = patch(
             }
         }
 
-        CommunityDrawerItemClickFingerprint(ctaItemType).let {
+        CommunityDrawerItemClickFingerprint.let {
             val screenField = it.instructionMatches[0].fieldReference
             val closeSidebarMethod = it.instructionMatches[2].methodReference
 
-            it.classDef.addPatchInterface(
-                EXTENSION_SIDEBAR_PRESENTER_INTERFACE,
-                "patch_closeSidebar",
-                """
-                    iget-object v0, p0, $screenField
-                    invoke-virtual { v0 }, $closeSidebarMethod
-                    return-void
-                """
-            )
+            it.classDef.apply {
+                addPatchInterface(
+                    EXTENSION_SIDEBAR_PRESENTER_INTERFACE,
+                    "patch_closeSidebar",
+                    """
+                        iget-object v0, p0, $screenField
+                        invoke-virtual { v0 }, $closeSidebarMethod
+                        return-void
+                    """
+                )
+                addPatchInterface(
+                    EXTENSION_SIDEBAR_PRESENTER_INTERFACE,
+                    "patch_getActivity",
+                    """
+                        iget-object v0, p0, $screenField
+                        invoke-virtual { v0 }, ${ScreenGetActivityFingerprint.originalMethod}
+                        move-result-object v0
+                        return-object v0
+                    """
+                )
+            }
 
             it.method.apply {
                 val checkCastIndex = it.instructionMatches[1].index
                 val itemRegister = getInstruction(checkCastIndex).registersUsed[0]
                 val insertIndex = checkCastIndex + 1
-                val freeRegister = findFreeRegister(insertIndex, itemRegister)
 
-                addInstructionsWithLabels(
+                addInstructions(
                     insertIndex,
                     """
                         invoke-static/range { v$itemRegister .. v$itemRegister }, $EXTENSION_CLASS->isSettingsRow(Ljava/lang/Object;)Z
-                        move-result v$freeRegister
-                        if-eqz v$freeRegister, :ignore
+                        move-result t0
+                        if-eqz t0, :ignore
                         invoke-static/range { p0 .. p0 }, $EXTENSION_CLASS->openSettings($EXTENSION_SIDEBAR_PRESENTER_INTERFACE)V
                         return-void
                         :ignore

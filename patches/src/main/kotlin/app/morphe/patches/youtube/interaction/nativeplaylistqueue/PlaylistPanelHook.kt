@@ -9,16 +9,52 @@ package app.morphe.patches.youtube.interaction.nativeplaylistqueue
 
 import app.morphe.patcher.extensions.InstructionExtensions.addInstruction
 import app.morphe.patcher.patch.mutableClassDefBy
+import app.morphe.patcher.util.addInstructionsAtControlFlowLabel
 import app.morphe.patcher.util.addPatchInterface
 import app.morphe.patcher.util.cloneParameters
-import app.morphe.patcher.util.findFreeRegister
 import app.morphe.patcher.util.numberOfParameterRegistersLogical
 import app.morphe.patcher.util.p0Register
-import app.morphe.util.addInstructionsAtControlFlowLabel
 import app.morphe.util.findFieldFromToString
 import app.morphe.util.findInstructionIndicesReversedOrThrow
 import com.android.tools.smali.dexlib2.Opcode
 import com.android.tools.smali.dexlib2.iface.instruction.TwoRegisterInstruction
+
+private const val SESSION = "Lapp/morphe/extension/youtube/patches/playback/PlaybackSessionPatch;"
+private const val SESSION_PLAYLIST_READER =
+    $$"Lapp/morphe/extension/youtube/patches/playback/PlaybackSessionPatch$PlaylistReader;"
+
+/** Capture the stock panel without installing the optional native queue engine. */
+internal fun installPlaybackSessionPlaylistReader() {
+    val description = PlaylistModelDescriptionFingerprint.originalMethod
+    val responseVideoField = description.findFieldFromToString("{videoId=")
+    val panelField = description.findFieldFromToString(", playlistPanel=")
+    val constructor = PlaylistControllerConstructorFingerprint
+    val accept = acceptedPlaylistModelFingerprint(constructor.originalClassDef.type,
+        description.definingClass, responseVideoField)
+    val modelField = accept.instructionMatches.last().fieldReference
+    val activeVideoField = accept.instructionMatches[2].fieldReference
+    constructor.classDef.apply {
+        addPatchInterface(SESSION_PLAYLIST_READER, "patch_sessionPlaylistVideoId", activeVideoField)
+        addPatchInterface(
+            SESSION_PLAYLIST_READER,
+            "patch_sessionPlaylistPanel",
+            """
+                iget-object v0, p0, $modelField
+                if-eqz v0, :return_panel
+                iget-object v0, v0, $panelField
+
+                :return_panel
+                return-object v0
+            """
+        )
+    }
+    val storedModel = accept.instructionMatches.last()
+    val controller = storedModel.getInstruction<TwoRegisterInstruction>().registerB
+    accept.method.addInstruction(
+        storedModel.index + 1,
+        "invoke-static/range {v$controller .. v$controller}, $SESSION->attachPlaylist($SESSION_PLAYLIST_READER)V",
+    )
+}
 
 // The native model factory initializes queueMode to 1 before accepting a watch response.
 // Keep that neutral mode: rows use ordinary watch endpoints, without attaching
@@ -76,10 +112,7 @@ internal fun installPlaylistPanel() {
         addPatchInterface(
             PLAYLIST_MODEL_INTERFACE,
             "patch_getPlaylistId",
-            """
-                iget-object v0, p0, $playlistField
-                return-object v0
-            """
+            playlistField
         )
     }
 
@@ -118,10 +151,7 @@ internal fun installPlaylistPanel() {
     controller.addPatchInterface(
         CONTROLLER_INTERFACE,
         "patch_getModel",
-        """
-            iget-object v0, p0, $modelField
-            return-object v0
-        """
+        modelField
     )
 
     controller.addPatchInterface(
@@ -218,10 +248,6 @@ internal fun installPlaylistPanel() {
     accept.method.cloneParameters().apply {
         // Cloning adjusts match indexes.
         val storeIndex = accept.instructionMatches.last().index + numberOfParameterRegistersLogical
-        val p0Register = p0Register
-        val guardRegister = findFreeRegister(
-            storeIndex, p0Register, p0Register + 1
-        )
         addInstruction(
             storeIndex + 1,
             "invoke-static/range {p0 .. p0}, $EXTENSION_CLASS->onControllerUpdated($CONTROLLER_INTERFACE)V"
@@ -231,8 +257,8 @@ internal fun installPlaylistPanel() {
             storeIndex,
             """
                 invoke-static/range {p0 .. p1}, $EXTENSION_CLASS->shouldIgnorePlaylistModel($CONTROLLER_INTERFACE$PLAYLIST_MODEL_INTERFACE)Z
-                move-result v$guardRegister
-                if-eqz v$guardRegister, :accept_model
+                move-result t0
+                if-eqz t0, :accept_model
                 return-void
        
                 :accept_model

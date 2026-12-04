@@ -24,11 +24,15 @@ internal object NavigationIntentEnumFingerprint : Fingerprint(
         string("AUTOPLAY"),
         string("AUTONAV"),
         string("JUMP"),
+        // Each value also has a value of another enum with the same names.
+        methodCall(
+            opcode = Opcode.INVOKE_DIRECT,
+            definingClass = "this",
+            name = "<init>",
+            parameters = listOf("Ljava/lang/String;", "I", "L")
+        ),
         opcode(Opcode.RETURN_VOID),
-    ),
-    custom = { _, classDef ->
-        classDef.methods.any { it.name == "<init>" && it.parameterTypes.size > 2 }
-    },
+    )
 )
 
 internal object NativeNavigationStateFingerprint : Fingerprint(
@@ -53,16 +57,21 @@ internal object NavigationRequestFingerprint : Fingerprint(
 )
 
 /**
- * Method of the playback queue that picks the queue item for a navigation request.
+ * Method of the playback queue that picks the queue item for a navigation request ([NavigationRequestFingerprint]).
+ * It reads the intent of the request ([NavigationIntentEnumFingerprint]).
  * A playlist from the server is loaded into this queue.
  */
-internal fun queueNavigationItemFingerprint(requestType: String, enumType: String) = Fingerprint(
+internal object QueueNavigationItemFingerprint : Fingerprint(
     accessFlags = listOf(AccessFlags.PROTECTED, AccessFlags.FINAL),
     returnType = "L",
-    parameters = listOf(requestType),
+    parameters = { listOf(NavigationRequestFingerprint.originalClassDef.type) },
     filters = listOf(
-        fieldAccess(opcode = Opcode.IGET_OBJECT, definingClass = requestType, type = enumType),
-        methodCall(definingClass = enumType, name = "ordinal"),
+        fieldAccess(
+            opcode = Opcode.IGET_OBJECT,
+            definingClass = { NavigationRequestFingerprint.originalClassDef.type },
+            type = { NavigationIntentEnumFingerprint.originalClassDef.type }
+        ),
+        methodCall(definingClass = { NavigationIntentEnumFingerprint.originalClassDef.type }, name = "ordinal"),
     )
 )
 
@@ -70,8 +79,8 @@ internal fun queueNavigationItemFingerprint(requestType: String, enumType: Strin
  * Each implementation of the navigation method. These share no common instructions
  * (some are empty or only delegate), so the request parameter is what identifies them.
  */
-internal fun navigationMethodFingerprint(requestType: String) = Fingerprint(
+internal object NavigationMethodFingerprint : Fingerprint(
     accessFlags = listOf(AccessFlags.PUBLIC, AccessFlags.FINAL),
     returnType = "V",
-    parameters = listOf(requestType)
+    parameters = { listOf(NavigationRequestFingerprint.originalClassDef.type) }
 )

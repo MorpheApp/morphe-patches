@@ -25,7 +25,6 @@ import android.graphics.Rect;
 import android.graphics.Typeface;
 import android.graphics.drawable.Drawable;
 import android.graphics.drawable.ShapeDrawable;
-import android.graphics.drawable.shapes.RoundRectShape;
 import android.support.v7.widget.RecyclerView;
 import android.text.TextUtils;
 import android.view.Gravity;
@@ -40,7 +39,10 @@ import android.widget.ScrollView;
 import android.widget.SeekBar;
 import android.widget.TextView;
 
+import java.lang.ref.WeakReference;
 import java.util.Arrays;
+import java.util.Map;
+import java.util.Set;
 import java.util.function.Consumer;
 import java.util.function.Supplier;
 import java.util.function.UnaryOperator;
@@ -51,6 +53,7 @@ import app.morphe.extension.shared.ResourceUtils;
 import app.morphe.extension.shared.Utils;
 import app.morphe.extension.shared.patches.components.ContextInterface;
 import app.morphe.extension.shared.theme.ThemeUtils;
+import app.morphe.extension.shared.ui.CustomDialog;
 import app.morphe.extension.shared.ui.Dim;
 import app.morphe.extension.shared.ui.SheetBottomDialog;
 import app.morphe.extension.shared.ui.ViewAnimations;
@@ -62,6 +65,13 @@ import app.morphe.extension.youtube.videoplayer.LegacyPlayerControlButton;
 
 @SuppressWarnings("unused")
 public class CustomPlaybackSpeedPatch {
+
+    /**
+     * Implemented by the old playback speed menu during patching.
+     */
+    public interface OldPlaybackSpeedMenu {
+        void patch_showOldPlaybackSpeedMenu();
+    }
 
     /**
      * How much +/- speed adjustment buttons change the current speed.
@@ -119,6 +129,11 @@ public class CustomPlaybackSpeedPatch {
     private static final String tapAndHoldEduText = str("speedmaster_edu_text");
 
     /**
+     * Key of the player overlay that shows the playback speed while the player is held.
+     */
+    private static final String HOLD_SPEED_OVERLAY_KEY = "player_overlay_player_seek_edu";
+
+    /**
      * Custom playback speeds.
      */
     public static final float[] customPlaybackSpeeds;
@@ -132,6 +147,11 @@ public class CustomPlaybackSpeedPatch {
      * The last time the playback menu was forcefully called.
      */
     private static volatile long lastTimePlaybackMenuInvoked;
+
+    /**
+     * The old playback speed menu that was last initialized.
+     */
+    private static volatile WeakReference<OldPlaybackSpeedMenu> oldPlaybackSpeedMenuRef = new WeakReference<>(null);
 
     static {
         final float holdSpeed = Settings.SPEED_TAP_AND_HOLD.get();
@@ -221,6 +241,39 @@ public class CustomPlaybackSpeedPatch {
         }
 
         return original;
+    }
+
+    /**
+     * Injection point.
+     * <p>
+     * Called for each overlay the player adds to one of its two overlay layers, which skips the overlays
+     * whose key the layer already has. Online videos add the overlay that shows the speed while the player
+     * is held to the layer the app keeps across videos, and saved videos played without a connection add
+     * their own to the other layer. A saved video played after an online video then shows the speed twice,
+     * so the speed overlay is skipped if either layer has it.
+     *
+     * @param layerKeys           Keys of the overlays of the layer the overlay is added to.
+     * @param key                 Key of the overlay.
+     * @param firstLayerOverlays  Overlays of one layer, by key.
+     * @param secondLayerOverlays Overlays of the other layer, by key.
+     * @return If the overlay is not added.
+     */
+    public static boolean containsOverlay(Set<?> layerKeys, Object key,
+                                          Map<?, ?> firstLayerOverlays, Map<?, ?> secondLayerOverlays) {
+        try {
+            if (layerKeys.contains(key)) {
+                return true;
+            }
+
+            if (HOLD_SPEED_OVERLAY_KEY.equals(key)
+                    && (firstLayerOverlays.containsKey(key) || secondLayerOverlays.containsKey(key))) {
+                Logger.printDebug(() -> "Skipping duplicate hold speed overlay");
+                return true;
+            }
+        } catch (Exception ex) {
+            Logger.printException(() -> "containsOverlay failure", ex);
+        }
+        return false;
     }
 
     private static void showInvalidCustomSpeedToast() {
@@ -351,9 +404,19 @@ public class CustomPlaybackSpeedPatch {
         return true;
     }
 
+    /**
+     * Injection point. Called each time the old playback speed menu initializes its speeds.
+     */
+    public static void setOldPlaybackSpeedMenu(OldPlaybackSpeedMenu menu) {
+        oldPlaybackSpeedMenuRef = new WeakReference<>(menu);
+    }
+
     public static void showOldPlaybackSpeedMenu() {
-        // Rest of the implementation added by patch.
         Logger.printDebug(() -> "showOldPlaybackSpeedMenu");
+        OldPlaybackSpeedMenu menu = oldPlaybackSpeedMenuRef.get();
+        if (menu != null) {
+            menu.patch_showOldPlaybackSpeedMenu();
+        }
     }
 
     /**
@@ -563,13 +626,10 @@ public class CustomPlaybackSpeedPatch {
     }
 
     private static ShapeDrawable createButtonBackground() {
-        ShapeDrawable background = new ShapeDrawable(new RoundRectShape(
-                Dim.roundedCorners(20), null, null));
         // The background color adjusted to the current theme for visual contrast:
         // lightened for dark themes (1.115f), or darkened by 5% for light themes (0.95f).
-        background.getPaint().setColor(Utils.adjustColorBrightness(
+        return CustomDialog.createRoundedBackground(20, Utils.adjustColorBrightness(
                 LegacyPlayerControlButton.getDialogBackgroundColor(), 0.95f, 1.115f));
-        return background;
     }
 
     /**

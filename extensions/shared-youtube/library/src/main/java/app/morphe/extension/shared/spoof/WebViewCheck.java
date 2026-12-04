@@ -17,9 +17,7 @@ import android.content.pm.PackageInfo;
 import android.content.pm.PackageManager;
 import android.net.Uri;
 import android.provider.Settings;
-import android.util.Pair;
 import android.webkit.WebView;
-import android.widget.LinearLayout;
 
 import androidx.annotation.Nullable;
 
@@ -120,28 +118,22 @@ public final class WebViewCheck {
                     ? str("morphe_spoof_video_streams_webview_dialog_message_missing")
                     : str("morphe_spoof_video_streams_webview_dialog_message_outdated", webView.versionName);
 
-            Pair<Dialog, LinearLayout> dialogPair = CustomDialog.create(
-                    activity,
-                    str("morphe_spoof_video_streams_webview_dialog_title"), // Title.
-                    message, // Message.
-                    null, // No EditText.
-                    null, // OK button text.
-                    () -> {
+            CustomDialog customDialog = new CustomDialog.Builder(activity)
+                    .setTitle(str("morphe_spoof_video_streams_webview_dialog_title"))
+                    .setMessage(message)
+                    .setOkButton(() -> {
                         dialogAnswered = true;
                         openWebViewPage(activity, packageName);
-                    }, // OK button action.
-                    null, // No cancel button.
-                    str("morphe_spoof_video_streams_webview_dialog_ignore"), // Neutral button text.
-                    () -> {
+                    })
+                    .setNeutralButton(str("morphe_do_not_show_again"), () -> {
                         dialogAnswered = true;
                         SharedYouTubeSettings.SPOOF_VIDEO_STREAMS_WEBVIEW_DIALOG.save(false);
-                    }, // Neutral button action.
-                    true // Dismiss dialog on Neutral button click.
-            );
+                    })
+                    .build();
 
             // Not shown with Utils.showDialog(), because its dialog fragment crashes
             // when the activity is recreated during startup. The recreated activity shows this again.
-            Dialog dialog = dialogPair.first;
+            Dialog dialog = customDialog.getDialog();
             dialog.setCancelable(false);
             dialog.show();
         } catch (Exception ex) {

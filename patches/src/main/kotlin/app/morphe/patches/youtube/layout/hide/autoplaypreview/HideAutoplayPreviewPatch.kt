@@ -1,6 +1,6 @@
 package app.morphe.patches.youtube.layout.hide.autoplaypreview
 
-import app.morphe.patcher.extensions.InstructionExtensions.addInstructionsWithLabels
+import app.morphe.patcher.extensions.InstructionExtensions.addInstructions
 import app.morphe.patcher.extensions.InstructionExtensions.getInstruction
 import app.morphe.patcher.patch.patch
 import app.morphe.patcher.util.getReference
@@ -16,7 +16,6 @@ import app.morphe.patches.youtube.shared.LayoutConstructorFingerprint
 import app.morphe.util.indexOfFirstInstructionOrThrow
 import app.morphe.util.indexOfFirstResourceIdOrThrow
 import com.android.tools.smali.dexlib2.Opcode
-import com.android.tools.smali.dexlib2.iface.instruction.OneRegisterInstruction
 import com.android.tools.smali.dexlib2.iface.reference.MethodReference
 
 private const val EXTENSION_CLASS =
@@ -35,14 +34,13 @@ val hideAutoplayPreviewPatch = patch(
     compatibleWith(COMPATIBILITY_YOUTUBE)
 
     execute {
-        PreferenceScreen.PLAYER.addPreferences(
+        PreferenceScreen.PLAYER_END_SCREEN.addPreferences(
             SwitchPreference("morphe_hide_autoplay_preview", summary = true)
         )
 
         LayoutConstructorFingerprint.clearMatch()
         LayoutConstructorFingerprint.method.apply {
             val constIndex = indexOfFirstResourceIdOrThrow("autonav_preview_stub")
-            val constRegister = getInstruction<OneRegisterInstruction>(constIndex).registerA
             var gotoIndex = indexOfFirstInstructionOrThrow(constIndex) {
                 val parameterTypes = getReference<MethodReference>()?.parameterTypes
                 opcode == Opcode.INVOKE_VIRTUAL &&
@@ -57,12 +55,12 @@ val hideAutoplayPreviewPatch = patch(
                 }
             }
 
-            addInstructionsWithLabels(
+            addInstructions(
                 constIndex,
                 """
                     invoke-static {}, $EXTENSION_CLASS->hideAutoplayPreview()Z
-                    move-result v$constRegister
-                    if-nez v$constRegister, :hidden
+                    move-result t0
+                    if-nez t0, :hidden
                 """,
                 ExternalLabel("hidden", getInstruction(gotoIndex)),
             )

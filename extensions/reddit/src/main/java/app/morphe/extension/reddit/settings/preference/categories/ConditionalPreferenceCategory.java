@@ -7,22 +7,108 @@
 
 package app.morphe.extension.reddit.settings.preference.categories;
 
+import static app.morphe.extension.shared.StringRef.str;
+
+import android.annotation.SuppressLint;
 import android.content.Context;
+import android.preference.Preference;
 import android.preference.PreferenceCategory;
+import android.preference.PreferenceGroup;
 import android.preference.PreferenceScreen;
+import android.view.View;
+import android.view.ViewGroup;
+
+import androidx.annotation.Nullable;
+
+import java.util.function.Consumer;
+
+import app.morphe.extension.reddit.settings.preference.RedditSettingsStyle;
+import app.morphe.extension.shared.Utils;
 
 @SuppressWarnings("deprecation")
 public abstract class ConditionalPreferenceCategory extends PreferenceCategory {
-    public ConditionalPreferenceCategory(Context context, PreferenceScreen screen) {
+    /**
+     * Page that holds this category with the modern style, otherwise null.
+     * Categories cannot be added to a category, so titled sections go on the page.
+     */
+    @Nullable
+    protected PreferenceScreen page;
+
+    public ConditionalPreferenceCategory(Context context, PreferenceScreen screen,
+                                         String pageKey, String titleKey, String summaryKey) {
         super(context);
 
         if (getSettingsStatus()) {
-            screen.addPreference(this);
+            if (RedditSettingsStyle.isModernStyle()) {
+                page = RedditSettingsStyle.createSubPage(
+                        screen.getPreferenceManager(),
+                        context,
+                        pageKey,
+                        str(titleKey),
+                        str(summaryKey)
+                );
+                screen.addPreference(page);
+                // Distinct layout resource prevents PreferenceGroupAdapter from recycling this zero-height view for titled categories.
+                setLayoutResource(android.R.layout.simple_list_item_1);
+                page.addPreference(this);
+            } else {
+                setTitle(str(titleKey));
+                screen.addPreference(this);
+            }
             addPreferences(context);
+            Utils.setPreferenceTitlesToMultiLine(page != null ? page : this);
         }
+    }
+
+    @Override
+    @SuppressLint("MissingSuperCall")
+    protected View onCreateView(ViewGroup parent) {
+        if (RedditSettingsStyle.isModernStyle()) {
+            View view = new View(getContext());
+            view.setImportantForAccessibility(View.IMPORTANT_FOR_ACCESSIBILITY_NO);
+            return view;
+        }
+        return super.onCreateView(parent);
     }
 
     public abstract boolean getSettingsStatus();
 
     public abstract void addPreferences(Context context);
+
+    /**
+     * Adds the settings of a section in a titled category on the page with the modern style,
+     * otherwise to the flat list of the legacy settings.
+     */
+    protected void addSection(Context context, String titleKey, Consumer<PreferenceGroup> populate) {
+        addSection(context, page, titleKey, populate);
+    }
+
+    /**
+     * Adds the settings of a section in a titled category on {@code targetPage} with the modern style,
+     * otherwise to the flat list of the legacy settings.
+     */
+    protected void addSection(Context context, @Nullable PreferenceGroup targetPage,
+                              String titleKey, Consumer<PreferenceGroup> populate) {
+        if (page == null || targetPage == null) {
+            populate.accept(this);
+            return;
+        }
+
+        PreferenceCategory category = new PreferenceCategory(context);
+        category.setTitle(str(titleKey));
+        // Add to the page first so PreferenceManager is attached while child preferences are added.
+        targetPage.addPreference(category);
+        populate.accept(category);
+        if (category.getPreferenceCount() == 0) {
+            targetPage.removePreference(category);
+        }
+    }
+
+    /**
+     * Adds a child setting of the preference above it, indented with the modern settings style.
+     */
+    protected static void addIndentedPreference(PreferenceGroup group, Preference preference) {
+        RedditSettingsStyle.setIndented(preference);
+        group.addPreference(preference);
+    }
 }
