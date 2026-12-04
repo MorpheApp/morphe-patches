@@ -1,5 +1,7 @@
 <?xml version="1.0" encoding="utf-8"?>
 <!--
+    Copyright 2026 Morphe.
+    https://github.com/MorpheApp/morphe-patches
 
     Strings with new lines must be raw strings where they're wrapped in quotes and new lines are not encoded.
     Raw strings still require escaping embedded double quotes but escaping embedded single quotes is optional.
@@ -156,7 +158,7 @@ Second \"item\" text"</string>
   <string name="morphe_music_hide_get_premium_label_title">\'Get Music Premium\' लेबल लपवा</string>
   <string name="morphe_music_hide_music_premium_promotions_title">संगीत प्रीमियम जाहिराती लपवा</string>
   <!-- layout.hide.general.hideLayoutComponentsPatch -->
-  <string name="morphe_music_hide_audio_video_toggle_title">ऑडिओ / व्हिडिओ टॉगल लपवा</string>
+  <string name="morphe_music_hide_ask_for_music_shelf_title">\'संगीतासाठी विचारा\' शेल्फ लपवा</string>
   <string name="morphe_music_hide_podcast_episode_download_button_summary">पॉडकास्ट शोमधील डाउनलोड बटण लपवते</string>
   <string name="morphe_music_hide_explore_shelf_title">एक्स्प्लोर शेल्फ लपवा</string>
   <string name="morphe_music_hide_filter_bar_title">फिल्टर बार लपवा</string>
@@ -167,11 +169,12 @@ Second \"item\" text"</string>
   <string name="morphe_music_hide_lyrics_panel_category_title">गीतांचे पॅनेल</string>
   <string name="morphe_music_hide_new_from_shelf_title">\'नवीन\' शेल्फ लपवा</string>
   <string name="morphe_music_hide_playlist_shelves_title">प्लेलिस्ट शेल्फ लपवा</string>
-  <string name="morphe_music_hide_repeat_button_title">रीपीट बटण लपवा</string>
-  <string name="morphe_music_hide_shuffle_button_title">शफल बटण लपवा</string>
   <string name="morphe_music_hide_speed_dial_shelf_title">\'स्पीड डायल\' शेल्फ लपवा</string>
   <string name="morphe_music_hide_you_may_also_like_section_title">\'तुम्हाला हे देखील आवडू शकते\' विभाग लपवा</string>
   <string name="morphe_music_hide_your_downloads_shelf_title">\'तुमचे डाउनलोड्स\' शेल्फ लपवा</string>
+  <string name="morphe_music_hide_audio_video_toggle_title">ऑडिओ / व्हिडिओ टॉगल लपवा</string>
+  <string name="morphe_music_hide_repeat_button_title">रीपीट बटण लपवा</string>
+  <string name="morphe_music_hide_shuffle_button_title">शफल बटण लपवा</string>
   <string name="morphe_music_hide_comments_context_title">संदेश संदर्भ लपवा</string>
   <!-- interaction.crossfade.crossfadePatch -->
   <string name="morphe_music_crossfade_screen_title">क्रॉसफेड</string>
@@ -1082,4 +1085,16 @@ SponsorBlock विभाग रेकॉर्ड करण्यासाठ�
   <string name="morphe_music_audio_video_switch_search_again">पुन्हा शोधा</string>
   <string name="morphe_music_audio_video_switch_current_picture">सध्याचा व्हिडिओ दाखवा</string>
   <string name="morphe_music_audio_video_switch_queue_failed">सध्याच्या रांगेत आवृत्त्या बदलता आल्या नाहीत</string>
+  <!-- video.audio.loudness.smartLoudnessPatch -->
+  <string name="morphe_music_smart_loudness_title">स्मार्ट लाउडनेस नियंत्रण</string>
+  <string name="morphe_music_smart_loudness_summary">लाउडनेस लक्ष्य बदलण्यासाठी प्लेयर मेनूमध्ये स्मार्ट लाउडनेस नियंत्रण जोडते. सोनोस स्पीकरवर स्ट्रीमिंग करताना किंवा लाउडनेस नॉर्मलायझेशन बंद असताना याचा कोणताही परिणाम होत नाही</string>
+  <!-- LKFS is a unit of loudness. %1$d is a negative number. -->
+  <string name="morphe_music_smart_loudness_target_value">%1$d LKFS</string>
+  <string name="morphe_music_smart_loudness_target_title">लाउडनेस लक्ष्य</string>
+  <string name="morphe_music_smart_loudness_max_gain">कमाल बूस्ट</string>
+  <string name="morphe_music_smart_loudness_gain_value">+%1$d dB</string>
+  <string name="morphe_music_smart_loudness_gain_warning">+3 dB पेक्षा जास्त बूस्ट केल्यास आवाज विरूपित होऊ शकतो. सध्याचा कमाल बूस्ट +%1$d dB आहे</string>
+  <string name="morphe_music_smart_loudness_auto_limit">विरुपण स्वयंचलितपणे कमी करा</string>
+  <string name="morphe_music_smart_loudness_auto_limit_summary">बूस्ट +2 dB पर्यंत मर्यादित करते. याशिवाय जास्त बूस्टसाठी पुष्टीकरणाची आवश्यकता असते</string>
+  <string name="morphe_music_smart_loudness_confirm_gain">शांत ट्रॅक्स +%1$d dB पर्यंत बूस्ट करायचे? मोठ्या भागांना कॉम्प्रेस केले जाते आणि क्रॉसफेड ओव्हरलॅपिंग ट्रॅक्स मर्यादित करते, तरीही ऑडिओ क्लिप आणि विरूपित होऊ शकतो.</string>
 </resources>

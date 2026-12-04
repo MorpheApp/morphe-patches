@@ -131,7 +131,8 @@ internal object ShareSheetViewModelConstructorFingerprint : Fingerprint(
             definingClass = "this",
             type = { ShareSheetLoadLinkEndFingerprint.instructionMatches.first().fieldReference.type }
         ),
-        opcode(Opcode.RETURN_VOID, location = MatchAfterWithin(5))
+        // 2026.49.0 sets more fields after the event handler.
+        opcode(Opcode.RETURN_VOID)
     )
 )
 

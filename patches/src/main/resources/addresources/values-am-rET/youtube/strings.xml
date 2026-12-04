@@ -1,5 +1,7 @@
 <?xml version="1.0" encoding="utf-8"?>
 <!--
+    Copyright 2026 Morphe.
+    https://github.com/MorpheApp/morphe-patches
 
     Strings with new lines must be raw strings where they're wrapped in quotes and new lines are not encoded.
     Raw strings still require escaping embedded double quotes but escaping embedded single quotes is optional.
@@ -666,7 +668,7 @@ Second \"item\" text"</string>
   <!-- layout.captions.copyTranscriptPatch -->
   <string name="morphe_captions_in_pip_title">በስዕል በስዕል ውስጥ የግርጌ ጽሁፎችን አሳይ</string>
   <string name="morphe_copy_transcript_title">ትራንስክሪፕቱን ኮፒ አድርግ</string>
-  <string name="morphe_copy_transcript_summary">ትራንስክሪፕቱን በንዑስ ርዕሶቹ ቋንቋ ኮፒ የሚያደርግ ቁልፍን ወደ ትራንስክሪፕት ፓነሉ ይጨምራል</string>
+  <string name="morphe_copy_transcript_summary">የጽሁፍ ቅጂው ፓነሉ በሚከፈትበት ቋንቋ ቅጂውን የሚገለብጥ ቁልፍ ወደ የጽሁፍ ቅጂው ፓነል ይጨምራል። የአንድን ቅጂ አማራጮችን እና ቋንቋ ለመቀየር ቁልፉን ለረጅም ጊዜ ተጫኑት</string>
   <string name="morphe_copy_transcript_copied">ትራንስክሪፕቱ ወደ ክሊፕቦርድ ተቀድቷል</string>
   <string name="morphe_copy_transcript_empty">ምንም ትራንስክሪፕት የለም</string>
   <string name="morphe_copy_transcript_error">ትራንስክሪፕቱን መቅዳት አልተቻለም</string>
@@ -674,6 +676,9 @@ Second \"item\" text"</string>
   <string name="morphe_copy_transcript_shorts_flyout_summary">በ Shorts ሜኑዎች ውስጥ ትራንስክሪፕትን ቅዳ የሚል ምርጫን ይጨምራል</string>
   <string name="morphe_copy_transcript_timestamps_title">የጊዜ ምልክቶችን አካትት</string>
   <string name="morphe_copy_transcript_timestamps_summary">የተቀዳው ትራንስክሪፕት እያንዳንዱ መስመር በጊዜው ይጀምራል</string>
+  <string name="morphe_copy_transcript_chapters_title">ምዕራፎችን አካትት</string>
+  <string name="morphe_copy_transcript_chapters_summary">የተቀዳ ትራንስክሪፕት ከመስመሮቹ በፊት የየምዕራፉን ርዕስ ይይዛል</string>
+  <string name="morphe_copy_transcript_language_title">ቋንቋ</string>
   <!-- layout.captions.preferredCaptionLanguagePatch -->
   <string name="morphe_preferred_caption_language_title">የሚመረጥ የግርጌ ጽሁፍ ቋንቋ</string>
   <string name="morphe_preferred_caption_language_summary">ለእያንዳንዱ ቪዲዮ የግርጌ ጽሁፍ ቋንቋን በራስ-ሰር ይመርጣል</string>
@@ -799,7 +804,7 @@ Second \"item\" text"</string>
   <string name="morphe_feed_card_layout_comments">አስተያየቶች</string>
   <!-- layout.feedrefresh.disableAutoFeedRefreshPatch -->
   <string name="morphe_disable_auto_feed_refresh_title">የፊድ አውቶማቲክ ማደስን አጥፋ</string>
-  <string name="morphe_disable_auto_feed_refresh_summary">ፊዶች ጊዜያቸው ካለፈ በኋላ በራሳቸው እንዳይታደሱ ይከላከላል</string>
+  <string name="morphe_disable_auto_feed_refresh_summary">የመነሻ እና የደንበኝነት ምዝገባ ፊዶች ጊዜያቸው ካለፈ በኋላ በራሳቸው እንዳይታደሱ ይከላከላል</string>
   <string name="morphe_disable_home_button_feed_refresh_title">የቤት ቁልፍ የፊድ ማደስን አግድ</string>
   <string name="morphe_disable_home_button_feed_refresh_summary">የቤት ቁልፉን ሁለት ጊዜ ሲጫኑ የቤት ፊድ እንዳይታደስ ይከላከላል። ፊዱ ወደ ላይ ብቻ ነው የሚሸበለው</string>
   <!-- layout.feedviews.feedViewCountPatch -->
@@ -950,6 +955,9 @@ Second \"item\" text"</string>
   <string name="morphe_hide_live_streams_title">የቀጥታ ስርጭቶችን ደብቅ</string>
   <string name="morphe_hide_live_streams_summary">በመነሻ ፊድ እና በፍለጋ ውጤቶች ውስጥ አሁን በቀጥታ ስርጭት ላይ ያሉ ቪዲዮዎችን ይደብቃል</string>
   <string name="morphe_hide_medical_panels_title">የህክምና ፓነሎችን ደብቅ</string>
+  <!-- 'Members only' should be translated using the same localized wording YouTube displays for the badge of the videos. -->
+  <string name="morphe_hide_members_only_videos_title">\'ለአባላት ብቻ\' የሆኑ ቪዲዮዎችን ደብቅ</string>
+  <string name="morphe_hide_members_only_videos_summary">በፊዶች፣ በቻናል ገጾች እና ተዛማጅ ቪዲዮዎች ውስጥ የቻናል አባልነት \'ለአባላት ብቻ\' ምልክት ያላቸውን ቪዲዮዎች እና የቻናሉን ማጣሪያ አሞሌ ላይ ያለውን \'ለአባላት ብቻ\' የሚለውን ምርጫ ይደብቃል</string>
   <string name="morphe_hide_mix_playlists_title">የድብልቅ የሙዚቃ ዝርዝሮችን ደብቅ</string>
   <string name="morphe_hide_movies_section_title">የፊልሞች ክፍሉን ደብቅ</string>
   <!-- 'Notifications' should be translated using the same localized wording YouTube displays for the menu item. -->
@@ -1020,8 +1028,6 @@ Second \"item\" text"</string>
   <string name="morphe_hide_join_button_title">\'ተቀላቀል\' ቁልፍን ደብቅ</string>
   <string name="morphe_hide_links_preview_title">የሊንኮችን ቅድመእይታ ደብቅ</string>
   <string name="morphe_hide_links_preview_summary">በቻናሉ ራስጌ ላይ የሚገኙትን ሊጫኑ የሚችሉ የዌብ ሊንኮችን ይደብቃል</string>
-  <string name="morphe_hide_members_only_chip_title">\'ለአባላት ብቻ\' የሚለውን ምልክት ደብቅ</string>
-  <string name="morphe_hide_members_only_chip_summary">በቻናል ማጣሪያ አሞሌ ውስጥ ያለውን \'ለአባላት ብቻ\' የሚለውን ചിፕ ይደብቃል እና \'ሕዝባዊ\' የሚለውን ചിፕ ይመርጣል</string>
   <string name="morphe_hide_members_shelf_title">የአባላትን መደርደሪያ ደብቅ</string>
   <string name="morphe_hide_members_shelf_summary">የቻናሉ አባላት ዝርዝርን ይደብቃል</string>
   <string name="morphe_hide_posts_shelf_title">የፖስቶች መደርደሪያን ደብቅ</string>

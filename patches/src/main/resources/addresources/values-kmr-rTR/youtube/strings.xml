@@ -1,5 +1,7 @@
 <?xml version="1.0" encoding="utf-8"?>
 <!--
+    Copyright 2026 Morphe.
+    https://github.com/MorpheApp/morphe-patches
 
     Strings with new lines must be raw strings where they're wrapped in quotes and new lines are not encoded.
     Raw strings still require escaping embedded double quotes but escaping embedded single quotes is optional.
@@ -666,7 +668,6 @@ Divê 'Caption cookies' bêne dayîn."</string>
   <!-- layout.captions.copyTranscriptPatch -->
   <string name="morphe_captions_in_pip_title">Binnivîsan di picture-in-picture de nîşan bide</string>
   <string name="morphe_copy_transcript_title">Kopîkirina transkriptê</string>
-  <string name="morphe_copy_transcript_summary">Bi panele transkriptê re bişkekekê lê zêde dike ku transkriptê bi zimanê nivîsên jêrîn kopî dike</string>
   <string name="morphe_copy_transcript_copied">Transcript ser clipboardê hate kopîkirin</string>
   <string name="morphe_copy_transcript_empty">Tu transcript tune ne</string>
   <string name="morphe_copy_transcript_error">Transcript nehatiye kopîkirin</string>
@@ -674,6 +675,8 @@ Divê 'Caption cookies' bêne dayîn."</string>
   <string name="morphe_copy_transcript_shorts_flyout_summary">Îtemek \"Transcript kopî bike\" li menyuyên Shorts zêde dike</string>
   <string name="morphe_copy_transcript_timestamps_title">Demên wextî bisekinîne</string>
   <string name="morphe_copy_transcript_timestamps_summary">Her rêzeka transcriptê ya kopîkirî bi demê xwe dest pê dike</string>
+  <string name="morphe_copy_transcript_chapters_title">Beşên beşên bishînin</string>
+  <string name="morphe_copy_transcript_chapters_summary">Transkriptê kopyakirî, berî rêzên xwe navê her beşekî hildigire</string>
   <!-- layout.captions.preferredCaptionLanguagePatch -->
   <string name="morphe_preferred_caption_language_title">Zimanê nivîsên jêhatî</string>
   <string name="morphe_preferred_caption_language_summary">Ji bo her vîdyoyekî bi awayekî otomatîk zimanê nivîsan dibijêre</string>
@@ -799,7 +802,7 @@ Guherînên ku tê de hene:
   <string name="morphe_feed_card_layout_comments">Şîrove</string>
   <!-- layout.feedrefresh.disableAutoFeedRefreshPatch -->
   <string name="morphe_disable_auto_feed_refresh_title">Nûkirina feed-a otomatîk bêkar bike</string>
-  <string name="morphe_disable_auto_feed_refresh_summary">Nahêle ku feed piştî kevn bûnê bi xweber nû bibin</string>
+  <string name="morphe_disable_auto_feed_refresh_summary">Nahêle ku feedên Malê û Abuneyî piştî kevn bûnê bi xweber nû bibin</string>
   <string name="morphe_disable_home_button_feed_refresh_title">Nûkirina fîda ya bişkoja Sêriê ragire</string>
   <string name="morphe_disable_home_button_feed_refresh_summary">Rê nade ku fîda ya Sêriê nû bibe gava bişkoja Sêriê du caran tê lîkirin. Fîda tenê berbi ser ve tê xwendin</string>
   <!-- layout.feedviews.feedViewCountPatch -->
@@ -950,6 +953,9 @@ Settings → Playback (or Autoplay) → Autoplay next video"</string>
   <string name="morphe_hide_live_streams_title">Weşanên zindî veşêre</string>
   <string name="morphe_hide_live_streams_summary">Vîdyoyên ku niha zindî ne di feeda seretayî û encamên lêgerînê de veşêre</string>
   <string name="morphe_hide_medical_panels_title">Panelên tibbî veşêrin</string>
+  <!-- 'Members only' should be translated using the same localized wording YouTube displays for the badge of the videos. -->
+  <string name="morphe_hide_members_only_videos_title">Vîdyoyên \'Tenê ji bo endaman\' veşêre</string>
+  <string name="morphe_hide_members_only_videos_summary">Vîdyoyên bi nîşana \'Tenê ji bo endaman\' a endamiya kanalê di feedan, rûpelên kanalê û vîdyoyên peywendîdar de, û chipa \'Tenê ji bo endaman\' a şirîta fîltra kanalê veşêre</string>
   <string name="morphe_hide_mix_playlists_title">Lîstikên mix veşêrin</string>
   <string name="morphe_hide_movies_section_title">Beşa fîlm veşêrin</string>
   <!-- 'Notifications' should be translated using the same localized wording YouTube displays for the menu item. -->
@@ -1020,8 +1026,6 @@ Settings → Playback (or Autoplay) → Autoplay next video"</string>
   <string name="morphe_hide_join_button_title">Bişkoja \'Join\' veşêre</string>
   <string name="morphe_hide_links_preview_title">Pêşbîna lingan veşêrin</string>
   <string name="morphe_hide_links_preview_summary">Girêdanên webê yên bitikandî di serê kanalê de veşêre</string>
-  <string name="morphe_hide_members_only_chip_title">Chipa \'Members only\' veşêre</string>
-  <string name="morphe_hide_members_only_chip_summary">Chipa \'Tenê end\' di barê fîlterê yê kanalê de veşêre û chipa \'Gihîştî\' hiltîbe</string>
   <string name="morphe_hide_members_shelf_title">Şerfa endam veşêrin</string>
   <string name="morphe_hide_members_shelf_summary">Lîsteya endamên kanalê veşêre</string>
   <string name="morphe_hide_posts_shelf_title">Beşa postan veşêre</string>

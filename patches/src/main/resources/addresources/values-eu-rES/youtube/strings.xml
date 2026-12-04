@@ -1,5 +1,7 @@
 <?xml version="1.0" encoding="utf-8"?>
 <!--
+    Copyright 2026 Morphe.
+    https://github.com/MorpheApp/morphe-patches
 
     Strings with new lines must be raw strings where they're wrapped in quotes and new lines are not encoded.
     Raw strings still require escaping embedded double quotes but escaping embedded single quotes is optional.
@@ -666,7 +668,7 @@ Konfigurazioa atzitzeko, gaitu Konfigurazio botoia Nabigazioa → Tresna-barra �
   <!-- layout.captions.copyTranscriptPatch -->
   <string name="morphe_captions_in_pip_title">Erakutsi azpitituluak irudian-irudian</string>
   <string name="morphe_copy_transcript_title">Kopiaitu transkripzioa</string>
-  <string name="morphe_copy_transcript_summary">Botoi bat gehitzen du transkripzio panelean, subtituluen hizkuntzan transkripzioa kopiatzeko</string>
+  <string name="morphe_copy_transcript_summary">Transkripzio-panelean botoi bat gehitu, paneleak irekitzen den hizkuntzan transkripzioa kopiatzeko. Lutsu botoia aukerak eta kopia bakarreko hizkuntza aldatzeko</string>
   <string name="morphe_copy_transcript_copied">Transkripzioa arbelean kopiatu da</string>
   <string name="morphe_copy_transcript_empty">Ez dago transkripzioik eskuragarri</string>
   <string name="morphe_copy_transcript_error">Ezin izan da transkripzioa kopiatu</string>
@@ -674,6 +676,9 @@ Konfigurazioa atzitzeko, gaitu Konfigurazio botoia Nabigazioa → Tresna-barra �
   <string name="morphe_copy_transcript_shorts_flyout_summary">Transkripzioa kopiatu elementua gehitzen du Shorts menuetara</string>
   <string name="morphe_copy_transcript_timestamps_title">Inklitu denbora-zigiluak</string>
   <string name="morphe_copy_transcript_timestamps_summary">Kopiatutako transkripzioaren lerro bakoitza denborarekin hasten da</string>
+  <string name="morphe_copy_transcript_chapters_title">Inklitu kapituluak</string>
+  <string name="morphe_copy_transcript_chapters_summary">Kopiatu zen transkripzioak kapitulu bakoitzaren izenburua dauka bere lerroen aurretik</string>
+  <string name="morphe_copy_transcript_language_title">Hizkuntza</string>
   <!-- layout.captions.preferredCaptionLanguagePatch -->
   <string name="morphe_preferred_caption_language_title">Hobetsitako azpitituluen hizkuntza</string>
   <string name="morphe_preferred_caption_language_summary">Automatikoki aukeratzen du azpititulu hizkuntza bat bideo bakoitzeko</string>
@@ -799,7 +804,7 @@ Aldaketen artean daude:
   <string name="morphe_feed_card_layout_comments">Komentarioak</string>
   <!-- layout.feedrefresh.disableAutoFeedRefreshPatch -->
   <string name="morphe_disable_auto_feed_refresh_title">Desaktibatu feed-en eguneraketa automatikoa</string>
-  <string name="morphe_disable_auto_feed_refresh_summary">Feed-ak automatikoki eguneratzea eragozten du, zaharkituta daudenean</string>
+  <string name="morphe_disable_auto_feed_refresh_summary">Home eta Subscriptions feed-ak automatikoki eguneratzea eragozten du, zaharkituta daudenean</string>
   <string name="morphe_disable_home_button_feed_refresh_title">Desaktibatu Home botoiaren feed-eko eguneraketa</string>
   <string name="morphe_disable_home_button_feed_refresh_summary">Home botoia bihiz tapatuenean Home feed-ak eguneratzea ekiditen du. Feed-a goizera soilik mugitzen da</string>
   <!-- layout.feedviews.feedViewCountPatch -->
@@ -950,6 +955,9 @@ Ezarpenak → Erreprodukzioa (edo Autoplay) → Hurrengo bideoa automatikoki err
   <string name="morphe_hide_live_streams_title">Ezkutatu zuzeneko emisioak</string>
   <string name="morphe_hide_live_streams_summary">Hasierako feed-en eta bilaketa emaitzetan orain zuzenekoak diren bideoak ezkutatzen ditu</string>
   <string name="morphe_hide_medical_panels_title">Ezkutatu panel medikoak</string>
+  <!-- 'Members only' should be translated using the same localized wording YouTube displays for the badge of the videos. -->
+  <string name="morphe_hide_members_only_videos_title">Ezkutatu \'Kideentzat soilik\' bideoak</string>
+  <string name="morphe_hide_members_only_videos_summary">Ezkutatzen ditu kanalizazio-kidegoen \'Kideentzat soilik\' badgea duten bideoak feed-etan, kanal-orrietan eta bideo erlazionatuetan, baita kanal-iragazkiaren barreko \'Kideentzat soilik\' txipa ere</string>
   <string name="morphe_hide_mix_playlists_title">Ezkutatu mix zerrendak</string>
   <string name="morphe_hide_movies_section_title">Ezkutatu pelikulen sekzioa</string>
   <!-- 'Notifications' should be translated using the same localized wording YouTube displays for the menu item. -->
@@ -1020,8 +1028,6 @@ Ezarpenak → Erreprodukzioa (edo Autoplay) → Hurrengo bideoa automatikoki err
   <string name="morphe_hide_join_button_title">Ezkutatu Batu botoia</string>
   <string name="morphe_hide_links_preview_title">Ezkutatu estekien aurrebista</string>
   <string name="morphe_hide_links_preview_summary">Kanalaren goiburuan dauden web esteka klikagarriak ezkutatzen ditu</string>
-  <string name="morphe_hide_members_only_chip_title">Ezkutatu \'Kideentzat soilik\' txipa</string>
-  <string name="morphe_hide_members_only_chip_summary">Ezkutatzen du \'Kideentzat soilik\' txipa kanalaren iragazki barran eta hautatzen du \'Publiko\' txipa</string>
   <string name="morphe_hide_members_shelf_title">Kideen estantea ezkutatu</string>
   <string name="morphe_hide_members_shelf_summary">Kanalaren kideen zerrenda ezkutatzen du</string>
   <string name="morphe_hide_posts_shelf_title">Ezkutatu argitalpen atala</string>

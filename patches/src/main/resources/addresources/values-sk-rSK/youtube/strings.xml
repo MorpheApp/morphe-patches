@@ -1,5 +1,7 @@
 <?xml version="1.0" encoding="utf-8"?>
 <!--
+    Copyright 2026 Morphe.
+    https://github.com/MorpheApp/morphe-patches
 
     Strings with new lines must be raw strings where they're wrapped in quotes and new lines are not encoded.
     Raw strings still require escaping embedded double quotes but escaping embedded single quotes is optional.
@@ -666,7 +668,6 @@ Je potrebné poskytnúť 'Cookies pre titulky'"</string>
   <!-- layout.captions.copyTranscriptPatch -->
   <string name="morphe_captions_in_pip_title">Zobraziť titulky v režime obraz v obraze</string>
   <string name="morphe_copy_transcript_title">Kopírovať prepis</string>
-  <string name="morphe_copy_transcript_summary">Do panela prepisu pridá tlačidlo, ktoré skopíruje prepis v jazyku titulkov</string>
   <string name="morphe_copy_transcript_copied">Prepis bol skopírovaný do schránky</string>
   <string name="morphe_copy_transcript_empty">Žiadny prepis nie je k dispozícii</string>
   <string name="morphe_copy_transcript_error">Nepodarilo sa skopírovať prepis</string>
@@ -674,6 +675,8 @@ Je potrebné poskytnúť 'Cookies pre titulky'"</string>
   <string name="morphe_copy_transcript_shorts_flyout_summary">Pridá položku Kopírovať prepis do menu Shorts</string>
   <string name="morphe_copy_transcript_timestamps_title">Zahŕňať časové značky</string>
   <string name="morphe_copy_transcript_timestamps_summary">Každý riadok skopírovaného prepisu začína časovým značníkom</string>
+  <string name="morphe_copy_transcript_chapters_title">Zahrnúť kapitoly</string>
+  <string name="morphe_copy_transcript_chapters_summary">Skopírovaný prepis obsahuje názov každej kapitoly pred jej riadkami</string>
   <!-- layout.captions.preferredCaptionLanguagePatch -->
   <string name="morphe_preferred_caption_language_title">Preferovaný jazyk titulkov</string>
   <string name="morphe_preferred_caption_language_summary">Automaticky vyberie jazyk titulkov pre každé video</string>
@@ -799,7 +802,7 @@ Zmeny zahŕňajú:
   <string name="morphe_feed_card_layout_comments">Komentáre</string>
   <!-- layout.feedrefresh.disableAutoFeedRefreshPatch -->
   <string name="morphe_disable_auto_feed_refresh_title">Zakázať automatické obnovovanie kanála</string>
-  <string name="morphe_disable_auto_feed_refresh_summary">Zabraňuje automatickému obnovovaniu kanálov po tom, čo zastarajú</string>
+  <string name="morphe_disable_auto_feed_refresh_summary">Zabraňuje automatickému obnovovaniu feedov Domov a Odbery po tom, čo zastarajú</string>
   <string name="morphe_disable_home_button_feed_refresh_title">Zakázať obnovenie feedu tlačidlom Domov</string>
   <string name="morphe_disable_home_button_feed_refresh_summary">Zabráni obnoveniu domovského feedu pri dvojitom klepnutí na tlačidlo Domov. Feed sa len posunie na začiatok</string>
   <!-- layout.feedviews.feedViewCountPatch -->
@@ -950,6 +953,9 @@ Nastavenia → Prehrávanie (alebo Automatické prehrávanie) → Automaticky pr
   <string name="morphe_hide_live_streams_title">Skryť živé prenosy</string>
   <string name="morphe_hide_live_streams_summary">Skryje videá, ktoré sú práve naživo v domácom informačnom kanáli a vo výsledkoch vyhľadávania</string>
   <string name="morphe_hide_medical_panels_title">Skryť lekárske panely</string>
+  <!-- 'Members only' should be translated using the same localized wording YouTube displays for the badge of the videos. -->
+  <string name="morphe_hide_members_only_videos_title">Skryť videá \"Len pre členov\"</string>
+  <string name="morphe_hide_members_only_videos_summary">Skryje videá so značkou \"Len pre členov\" z platených členstiev v feedoch, na stránkach kanálov a pri súvisiacich videách, ako aj čip \"Len pre členov\" v lište filtrovania kanála</string>
   <string name="morphe_hide_mix_playlists_title">Skryť mixy</string>
   <string name="morphe_hide_movies_section_title">Skryť sekciu filmov</string>
   <!-- 'Notifications' should be translated using the same localized wording YouTube displays for the menu item. -->
@@ -1020,8 +1026,6 @@ Nastavenia → Prehrávanie (alebo Automatické prehrávanie) → Automaticky pr
   <string name="morphe_hide_join_button_title">Skryť tlačidlo \'Pripojiť sa\'</string>
   <string name="morphe_hide_links_preview_title">Skryť náhľad odkazov</string>
   <string name="morphe_hide_links_preview_summary">Skryje klikateľné webové odkazy v hlavičke kanála</string>
-  <string name="morphe_hide_members_only_chip_title">Skryť štítok \'Len pre členov\'</string>
-  <string name="morphe_hide_members_only_chip_summary">Skryje čip \"Len pre členov\" v lište filtra kanálov a vyberie čip \"Verejné\"</string>
   <string name="morphe_hide_members_shelf_title">Skryť policu členov</string>
   <string name="morphe_hide_members_shelf_summary">Skryje zoznam členov kanála</string>
   <string name="morphe_hide_posts_shelf_title">Skryť poličku príspevkov</string>

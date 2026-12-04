@@ -1,5 +1,7 @@
 <?xml version="1.0" encoding="utf-8"?>
 <!--
+    Copyright 2026 Morphe.
+    https://github.com/MorpheApp/morphe-patches
 
     Strings with new lines must be raw strings where they're wrapped in quotes and new lines are not encoded.
     Raw strings still require escaping embedded double quotes but escaping embedded single quotes is optional.
@@ -156,7 +158,7 @@ Second \"item\" text"</string>
   <string name="morphe_music_hide_get_premium_label_title">წარწერის \"მიიღეთ Music Premium\" დამალვა</string>
   <string name="morphe_music_hide_music_premium_promotions_title">დამალეთ Music Premium-ის აქციები</string>
   <!-- layout.hide.general.hideLayoutComponentsPatch -->
-  <string name="morphe_music_hide_audio_video_toggle_title">დამალეთ აუდიოს / ვიდეოს გადამრთველი</string>
+  <string name="morphe_music_hide_ask_for_music_shelf_title">დამალეთ თარო \"სთხოვეთ მუსიკა\"</string>
   <string name="morphe_music_hide_podcast_episode_download_button_summary">მალავს ჩამოტვირთვის ღილაკს პოდკასთის შოუში</string>
   <string name="morphe_music_hide_explore_shelf_title">დამალეთ Explore-ის თარო</string>
   <string name="morphe_music_hide_filter_bar_title">მოიხსნათ ფილტრების პანელი</string>
@@ -167,11 +169,12 @@ Second \"item\" text"</string>
   <string name="morphe_music_hide_lyrics_panel_category_title">ტექსტების პანელი</string>
   <string name="morphe_music_hide_new_from_shelf_title">დამალეთ თარო „ახალია“</string>
   <string name="morphe_music_hide_playlist_shelves_title">ფლეილისტების თვლების დამალვა</string>
-  <string name="morphe_music_hide_repeat_button_title">გამეორების ღილაკის დამალვა</string>
-  <string name="morphe_music_hide_shuffle_button_title">შემთხვევითი დაკვრის ღილაკის დამალვა</string>
   <string name="morphe_music_hide_speed_dial_shelf_title">\"სწრაფი წვდომის\" თვლის დამალვა</string>
   <string name="morphe_music_hide_you_may_also_like_section_title">დამალეთ სექცია \"შესაძლოა ასევე მოგეწონოთ\"</string>
   <string name="morphe_music_hide_your_downloads_shelf_title">დამალეთ თარო \"თქვენი ჩამოტვირთვები\"</string>
+  <string name="morphe_music_hide_audio_video_toggle_title">დამალეთ აუდიოს / ვიდეოს გადამრთველი</string>
+  <string name="morphe_music_hide_repeat_button_title">გამეორების ღილაკის დამალვა</string>
+  <string name="morphe_music_hide_shuffle_button_title">შემთხვევითი დაკვრის ღილაკის დამალვა</string>
   <string name="morphe_music_hide_comments_context_title">კონტექსტური შეტყობინების დამალვა</string>
   <!-- interaction.crossfade.crossfadePatch -->
   <string name="morphe_music_crossfade_screen_title">კროსფეიდი</string>
@@ -1082,4 +1085,16 @@ Crossfade-ის ჩართვა თქვენთვის შეცვლ�
   <string name="morphe_music_audio_video_switch_search_again">კვლავ მოძებნეთ</string>
   <string name="morphe_music_audio_video_switch_current_picture">აჩვენეთ მიმდინარე ვიდეო</string>
   <string name="morphe_music_audio_video_switch_queue_failed">ვერსიების შეცვლა მიმდინარე რიგში ვერ მოხერხდა</string>
+  <!-- video.audio.loudness.smartLoudnessPatch -->
+  <string name="morphe_music_smart_loudness_title">ხმოვანობის სმარტ კონტროლი</string>
+  <string name="morphe_music_smart_loudness_summary">ამატებს ხმოვანობის სმარტ კონტროლს პლეერის მენიუში ხმოვანობის სამიზნე მნიშვნელობის შესაცვლელად. არ მოქმედებს Sonos დინამიკზე სთრიმინგისას ან ხმოვანობის ნორმალიზაციის გამორთვრისას</string>
+  <!-- LKFS is a unit of loudness. %1$d is a negative number. -->
+  <string name="morphe_music_smart_loudness_target_value">%1$d LKFS</string>
+  <string name="morphe_music_smart_loudness_target_title">ხმოვანობის სამიზნე</string>
+  <string name="morphe_music_smart_loudness_max_gain">მაქსიმალური გაძლიერება</string>
+  <string name="morphe_music_smart_loudness_gain_value">+%1$d დბ</string>
+  <string name="morphe_music_smart_loudness_gain_warning">+3 დბ-ზე მეტმა გაძლიერებამ შესაძლოა გამოიწვიოს დისტორსია. ამჟამინდელი მაქსიმალური გაძლიერებაა +%1$d დბ</string>
+  <string name="morphe_music_smart_loudness_auto_limit">დისტორსიის ავტომატური შემცირება</string>
+  <string name="morphe_music_smart_loudness_auto_limit_summary">ზღუდავს გაძლიერებას +2 დბ-მდე. ამის გარეშე უფრო მაღალი გაძლიერება საჭიროებს დადასტურებას</string>
+  <string name="morphe_music_smart_loudness_confirm_gain">გაძლიერდეს ჩუმად звучаნიანი ტრეკები +%1$d დბ-მდე? ხმამაღალი ნაწილები იკუმშება და Crossfade ზღუდავს გადაფარულ ტრეკებს, თუმცა აუდიოს მაინც შეიძლება ჰქონდეს კლიპინგი და დისტორსია.</string>
 </resources>

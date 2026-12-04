@@ -35,15 +35,15 @@ All modifications made by Morphe, along with their dates, can be found in the Gi
 ## 🩹 Patches list
 
 <!-- PATCHES_START -->
-> **[v2.5.0-dev.11](https://github.com/MorpheApp/morphe-patches/releases/tag/v2.5.0-dev.11)**&nbsp;&nbsp;•&nbsp;&nbsp;`dev`&nbsp;&nbsp;•&nbsp;&nbsp;288 patches total
+> **[v2.5.0](https://github.com/MorpheApp/morphe-patches/releases/tag/v2.5.0)**&nbsp;&nbsp;•&nbsp;&nbsp;`main`&nbsp;&nbsp;•&nbsp;&nbsp;289 patches total
 <details>
-<summary>📦 YouTube Music&nbsp;&nbsp;•&nbsp;&nbsp;66 patches</summary>
+<summary>📦 YouTube Music&nbsp;&nbsp;•&nbsp;&nbsp;67 patches</summary>
 <br>
 
 **🎯 Supported versions:**
 
-| 🧪&nbsp;9.47.52 | 🧪&nbsp;9.46.55 | 🧪&nbsp;9.45.52 | 🧪&nbsp;9.44.52 | 9.30.53 | 9.35.54 | 9.20.53 | 9.15.51 |
-| :---: | :---: | :---: | :---: | :---: | :---: | :---: | :---: |
+| 🧪&nbsp;9.47.52 | 🧪&nbsp;9.46.55 | 🧪&nbsp;9.44.52 | 9.35.54 | 9.30.53 | 9.15.51 |
+| :---: | :---: | :---: | :---: | :---: | :---: |
 
 | 💊&nbsp;Patch | 📜&nbsp;Description | ⚙️&nbsp;Options |
 |----------|----------------|-----------|
@@ -105,6 +105,7 @@ All modifications made by Morphe, along with their dates, can be found in the Gi
 | [Scrobbling](#scrobbling) | Adds options to add played tracks to Last.fm and ListenBrainz. |  |
 | [Settings menu filter](#settings-menu-filter) | Adds an option to hide items on the standard YouTube Music settings screen by their visible name. |  |
 | [Skip silence](#skip-silence) | Adds an option to automatically skip silent pauses in audio playback. |  |
+| [Smart loudness control](#smart-loudness-control) | Adds an option to change the loudness target of loudness normalization from the player menu, and to raise the volume of quiet tracks. |  |
 | [Sonos Cast](#sonos-cast) | Adds an option to stream the audio to Sonos and other UPnP speakers on the same Wi-Fi network from the Cast button. |  |
 | [SoundProof](#soundproof) | Adds an option to skip tracks of artists reported as AI in the SoundProof community database. |  |
 | [SponsorBlock](#sponsorblock) | Adds options to enable and configure SponsorBlock, which can skip non-music segments. |  |
@@ -122,8 +123,8 @@ All modifications made by Morphe, along with their dates, can be found in the Gi
 
 **🎯 Supported versions:**
 
-| 🧪&nbsp;21.47.483 | 🧪&nbsp;21.46.524 | 🧪&nbsp;21.45.90 | 21.35.448 | 21.30.216 | 21.28.208 | 21.23.492 | 20.51.39 | 20.26.46 |
-| :---: | :---: | :---: | :---: | :---: | :---: | :---: | :---: | :---: |
+| 🧪&nbsp;21.47.483 | 🧪&nbsp;21.46.524 | 🧪&nbsp;21.45.90 | 21.35.448 | 21.30.216 | 21.28.208 | 21.23.492 | 20.26.46 |
+| :---: | :---: | :---: | :---: | :---: | :---: | :---: | :---: |
 
 | 💊&nbsp;Patch | 📜&nbsp;Description | ⚙️&nbsp;Options |
 |----------|----------------|-----------|
@@ -155,7 +156,7 @@ All modifications made by Morphe, along with their dates, can be found in the Gi
 | [Disable DRC audio](#disable-drc-audio) | Adds options to disable DRC (Dynamic Range Compression) audio and loudness normalization. |  |
 | [Disable QUIC protocol](#disable-quic-protocol) | Adds an option to disable QUIC (Quick UDP Internet Connections) network protocol. |  |
 | [Disable Shorts resuming on startup](#disable-shorts-resuming-on-startup) | Adds an option to disable Shorts from resuming on app startup when Shorts were last being watched. |  |
-| [Disable auto feed refresh](#disable-auto-feed-refresh) | Adds options to stop feeds from refreshing automatically after they become outdated, and to stop the Home feed from refreshing when the Home button is tapped. |  |
+| [Disable auto feed refresh](#disable-auto-feed-refresh) | Adds options to stop the Home and Subscriptions feeds from refreshing automatically after they become outdated, to keep the watch history when a Short opened from it is closed (YouTube 21.30 and newer), and to stop the Home feed from refreshing when the Home button is tapped. |  |
 | [Disable continue watching prompt](#disable-continue-watching-prompt) | Adds an option to keep autoplay going instead of pausing with a "Continue watching" prompt after a period of inactivity, or to always show the autoplay countdown at the end of the video. |  |
 | [Disable double tap actions](#disable-double-tap-actions) | Adds an option to disable player double tap gestures. |  |
 | [Disable fullscreen gestures](#disable-fullscreen-gestures) | Adds options to selectively disable gestures for entering and exiting fullscreen mode, and to disable pinch-to-zoom. |  |
@@ -269,7 +270,7 @@ All modifications made by Morphe, along with their dates, can be found in the Gi
 
 **🎯 Supported versions:**
 
-| 🧪&nbsp;2026.48.0 | 🧪&nbsp;2026.47.0 | 🧪&nbsp;2026.46.0 | 2026.40.0 | 2026.37.0 | 2026.24.0 | 2026.10.0 |
+| 🧪&nbsp;2026.49.0 | 🧪&nbsp;2026.48.0 | 🧪&nbsp;2026.47.0 | 2026.40.0 | 2026.37.0 | 2026.24.0 | 2026.10.0 |
 | :---: | :---: | :---: | :---: | :---: | :---: | :---: |
 
 | 💊&nbsp;Patch | 📜&nbsp;Description | ⚙️&nbsp;Options |

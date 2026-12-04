@@ -216,11 +216,13 @@ private object NavScreenContentStateToStringFingerprint : Fingerprint(
 
 /**
  * 2026.47.0+
+ *
+ * The first two parameters are showBottomNav and padContentForBottomNav.
+ * 2026.49.0 adds a parameter at the end.
  */
 internal object NavScreenContentStateConstructorFingerprint : Fingerprint(
     classFingerprint = NavScreenContentStateToStringFingerprint,
-    name = "<init>",
-    parameters = listOf("Z", "Z", "Z", "F", "Z")
+    name = "<init>"
 )
 
 /**

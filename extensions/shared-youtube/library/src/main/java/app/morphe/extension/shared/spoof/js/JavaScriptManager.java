@@ -146,6 +146,12 @@ public final class JavaScriptManager {
     @Nullable
     private volatile static PlayerProgram cachedPlayerProgram;
     /**
+     * If QuackJS cannot compile the player, as it does not support every player yet,
+     * and the device has the JavaScript engine yt-dlp-ejs runs in.
+     * The player is then deobfuscated with yt-dlp-ejs instead.
+     */
+    private volatile static boolean quackJsUnsupportedPlayer;
+    /**
      * JavaScript contents.
      */
     @Nullable
@@ -192,9 +198,7 @@ public final class JavaScriptManager {
         Utils.runOnBackgroundThread(() -> {
             try {
                 final long start = System.currentTimeMillis();
-                if (USE_QUACK_JS) {
-                    getPlayerProgram();
-                } else {
+                if (!USE_QUACK_JS || (getPlayerProgram() == null && quackJsUnsupportedPlayer)) {
                     getPlayerDataExtractor();
                 }
                 Logger.printDebug(() -> "JavaScript warm up took: " + (System.currentTimeMillis() - start) + "ms");
@@ -235,13 +239,19 @@ public final class JavaScriptManager {
     @Nullable
     private static PlayerProgram getPlayerProgram() {
         synchronized (EXTRACTOR_LOCK) {
-            if (cachedPlayerProgram == null) {
+            if (cachedPlayerProgram == null && !quackJsUnsupportedPlayer) {
                 String playerJs = getPlayerJs();
                 if (isNotEmpty(playerJs)) {
                     try {
                         cachedPlayerProgram = PlayerProgram.compile(playerJs, getFaradayPlayerHints());
                     } catch (Exception ex) {
-                        Logger.printException(() -> "Failed to compile playerJs", ex);
+                        if (JavaScriptEngineSupport.supportsJavaScriptEngine()) {
+                            quackJsUnsupportedPlayer = true;
+                            Logger.printInfo(() -> "QuackJS cannot compile the player: "
+                                    + cachedPlayerJsHash + ", using yt-dlp-ejs instead", ex);
+                        } else {
+                            Logger.printException(() -> "Failed to compile playerJs", ex);
+                        }
                     }
                 } else if (Utils.isNetworkConnected()) {
                     Logger.printException(() -> "playerJs not found");
@@ -684,20 +694,23 @@ public final class JavaScriptManager {
     @Nullable
     private static Pair<String, List<String>> deobfuscateParameters(String obfuscatedNParameter,
                                                                     List<String> obfuscatedSParameters) {
-        if (USE_QUACK_JS) {
+        if (USE_QUACK_JS && !quackJsUnsupportedPlayer) {
             PlayerProgram playerProgram = getPlayerProgram();
-            if (playerProgram == null) {
-                return null;
+            if (playerProgram != null) {
+                try {
+                    List<String> deobfuscatedSParameters = new ArrayList<>(obfuscatedSParameters.size());
+                    for (String obfuscatedSParameter : obfuscatedSParameters) {
+                        deobfuscatedSParameters.add(playerProgram.decipherSignature(obfuscatedSParameter));
+                    }
+                    return new Pair<>(playerProgram.transformN(obfuscatedNParameter), deobfuscatedSParameters);
+                } catch (Exception ex) {
+                    Logger.printException(() -> "QuackJS failed to deobfuscate", ex);
+                    return null;
+                }
             }
 
-            try {
-                List<String> deobfuscatedSParameters = new ArrayList<>(obfuscatedSParameters.size());
-                for (String obfuscatedSParameter : obfuscatedSParameters) {
-                    deobfuscatedSParameters.add(playerProgram.decipherSignature(obfuscatedSParameter));
-                }
-                return new Pair<>(playerProgram.transformN(obfuscatedNParameter), deobfuscatedSParameters);
-            } catch (Exception ex) {
-                Logger.printException(() -> "QuackJS failed to deobfuscate", ex);
+            // The player is deobfuscated with yt-dlp-ejs below if QuackJS cannot compile it.
+            if (!quackJsUnsupportedPlayer) {
                 return null;
             }
         }

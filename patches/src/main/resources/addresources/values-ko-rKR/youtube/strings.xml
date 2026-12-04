@@ -1,5 +1,7 @@
 <?xml version="1.0" encoding="utf-8"?>
 <!--
+    Copyright 2026 Morphe.
+    https://github.com/MorpheApp/morphe-patches
 
     Strings with new lines must be raw strings where they're wrapped in quotes and new lines are not encoded.
     Raw strings still require escaping embedded double quotes but escaping embedded single quotes is optional.
@@ -668,7 +670,6 @@ Second \"item\" text"</string>
   <!-- layout.captions.copyTranscriptPatch -->
   <string name="morphe_captions_in_pip_title">PIP 모드에 자막 표시하기</string>
   <string name="morphe_copy_transcript_title">스크립트 복사</string>
-  <string name="morphe_copy_transcript_summary">자막 언어로 스크립트를 복사하는 버튼을 스크립트 패널에 추가합니다</string>
   <string name="morphe_copy_transcript_copied">스크립트가 클립보드에 복사되었습니다</string>
   <string name="morphe_copy_transcript_empty">사용 가능한 스크립트가 없습니다</string>
   <string name="morphe_copy_transcript_error">스크립트를 복사할 수 없습니다</string>
@@ -676,6 +677,9 @@ Second \"item\" text"</string>
   <string name="morphe_copy_transcript_shorts_flyout_summary">Shorts 메뉴에 \'스크립트 복사\' 항목을 추가합니다</string>
   <string name="morphe_copy_transcript_timestamps_title">타임스탬프 포함</string>
   <string name="morphe_copy_transcript_timestamps_summary">복사된 스크립트의 각 줄은 시간 정보로 시작합니다</string>
+  <string name="morphe_copy_transcript_chapters_title">챕터 포함</string>
+  <string name="morphe_copy_transcript_chapters_summary">복사된 스크립트의 각 줄 앞에는 챕터 제목이 포함됩니다</string>
+  <string name="morphe_copy_transcript_language_title">언어</string>
   <!-- layout.captions.preferredCaptionLanguagePatch -->
   <string name="morphe_preferred_caption_language_title">선호하는 자막 언어 설정</string>
   <string name="morphe_preferred_caption_language_summary">동영상마다 자막 언어를 자동으로 선택합니다</string>
@@ -801,7 +805,7 @@ Second \"item\" text"</string>
   <string name="morphe_feed_card_layout_comments">댓글</string>
   <!-- layout.feedrefresh.disableAutoFeedRefreshPatch -->
   <string name="morphe_disable_auto_feed_refresh_title">자동 피드 새로고침 비활성화하기</string>
-  <string name="morphe_disable_auto_feed_refresh_summary">피드가 만료된 후 자동으로 새로 고쳐지지 않도록 합니다</string>
+  <string name="morphe_disable_auto_feed_refresh_summary">홈 및 구독 피드가 만료된 후 자동으로 새로 고쳐지지 않도록 합니다</string>
   <string name="morphe_disable_home_button_feed_refresh_title">홈 버튼 피드 새로고침 비활성화</string>
   <string name="morphe_disable_home_button_feed_refresh_summary">홈 버튼을 두 번 탭했을 때 홈 피드가 새로고침되는 것을 방지합니다. 피드는 상단으로 스크롤만 됩니다</string>
   <!-- layout.feedviews.feedViewCountPatch -->
@@ -951,6 +955,9 @@ Second \"item\" text"</string>
   <string name="morphe_hide_live_streams_title">실시간 스트림 숨기기</string>
   <string name="morphe_hide_live_streams_summary">홈 피드 및 검색 결과에서 현재 라이브 중인 동영상을 숨깁니다</string>
   <string name="morphe_hide_medical_panels_title">보건 패널 숨기기</string>
+  <!-- 'Members only' should be translated using the same localized wording YouTube displays for the badge of the videos. -->
+  <string name="morphe_hide_members_only_videos_title">\'회원 전용\' 동영상 숨기기</string>
+  <string name="morphe_hide_members_only_videos_summary">피드, 채널 페이지 및 관련 동영상에서 채널 멤버십의 \'회원 전용\' 배지가 표시된 동영상과 채널 필터 바의 \'회원 전용\' 칩을 숨깁니다</string>
   <string name="morphe_hide_mix_playlists_title">믹스 재생목록 숨기기</string>
   <string name="morphe_hide_movies_section_title">영화 선반 숨기기</string>
   <!-- 'Notifications' should be translated using the same localized wording YouTube displays for the menu item. -->
@@ -1021,8 +1028,6 @@ Second \"item\" text"</string>
   <string name="morphe_hide_join_button_title">가입 버튼 숨기기</string>
   <string name="morphe_hide_links_preview_title">링크 미리보기 숨기기</string>
   <string name="morphe_hide_links_preview_summary">채널 헤더에서 클릭 가능한 웹 링크를 숨깁니다</string>
-  <string name="morphe_hide_members_only_chip_title">\'회원 전용\' 주제 숨기기</string>
-  <string name="morphe_hide_members_only_chip_summary">채널 필터 바에서 \'회원 전용\' 칩을 숨기고 \'공개\' 칩을 선택합니다</string>
   <string name="morphe_hide_members_shelf_title">채널 회원 선반 숨기기</string>
   <string name="morphe_hide_members_shelf_summary">채널 회원 목록을 숨깁니다</string>
   <string name="morphe_hide_posts_shelf_title">게시물 선반 숨기기</string>

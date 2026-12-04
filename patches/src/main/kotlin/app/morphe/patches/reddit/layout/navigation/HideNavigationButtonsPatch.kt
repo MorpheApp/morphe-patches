@@ -23,6 +23,7 @@ import app.morphe.patcher.util.registersUsed
 import app.morphe.patcher.util.returnEarly
 import app.morphe.patches.reddit.layout.autoscroll.ScreenAttachFingerprint
 import app.morphe.patches.reddit.layout.autoscroll.ScreenDetachFingerprint
+import app.morphe.patches.reddit.layout.sidebar.ScreenGetActivityFingerprint
 import app.morphe.patches.reddit.misc.compose.composePatch
 import app.morphe.patches.reddit.misc.settings.settingsPatch
 import app.morphe.patches.reddit.misc.version.is_2026_25_0_or_greater
@@ -45,7 +46,6 @@ import com.android.tools.smali.dexlib2.iface.instruction.OneRegisterInstruction
 import com.android.tools.smali.dexlib2.iface.instruction.RegisterRangeInstruction
 import com.android.tools.smali.dexlib2.iface.instruction.TwoRegisterInstruction
 import com.android.tools.smali.dexlib2.immutable.ImmutableField
-import com.android.tools.smali.dexlib2.immutable.reference.ImmutableFieldReference
 
 private const val EXTENSION_CLASS =
     "Lapp/morphe/extension/reddit/patches/HideNavigationButtonsPatch;"
@@ -71,12 +71,6 @@ private const val EXTENSION_SHORTCUTS_CLASS =
 private const val EXTENSION_SHORTCUT_HIGHLIGHT_CLASS =
     "Lapp/morphe/extension/reddit/patches/NavigationShortcutHighlight;"
 
-private const val EXTENSION_CUSTOM_FEED_CLASS =
-    "Lapp/morphe/extension/reddit/patches/CustomFeedShortcut;"
-
-private const val EXTENSION_CUSTOM_FEED_INTERFACE =
-    $$"Lapp/morphe/extension/reddit/patches/CustomFeedShortcut$CustomFeedInterface;"
-
 private const val EXTENSION_SHORTCUT_ICON_INTERFACE =
     $$"Lapp/morphe/extension/reddit/patches/HideNavigationButtonsPatch$ShortcutIconInterface;"
 
@@ -95,8 +89,6 @@ private const val EXTENSION_SUBREDDIT_CREATE_BUTTON_CLASS =
 private const val EXTENSION_HEADER_STATE_INTERFACE =
     $$"Lapp/morphe/extension/reddit/patches/SubredditCreateButtonPatch$HeaderState;"
 
-private const val MULTIREDDIT_CLASS = "Lcom/reddit/domain/model/Multireddit;"
-
 internal const val COMPOSABLE_LAMBDA_TYPE = "Landroidx/compose/runtime/internal/a;"
 
 @Suppress("unused")
@@ -107,7 +99,7 @@ val hideNavigationButtonsPatch = patch(
 ) {
     compatibleWith(COMPATIBILITY_REDDIT)
 
-    dependsOn(settingsPatch, versionCheckPatch, composePatch)
+    dependsOn(settingsPatch, versionCheckPatch, composePatch, customFeedsListPatch)
 
     execute {
         // region legacy method
@@ -229,6 +221,11 @@ val hideNavigationButtonsPatch = patch(
 
             val clickConstructor = BottomNavTabClickFingerprint.method
             val clickType = clickConstructor.definingClass
+            val profileScreenConstructor = ProfileScreenNavigatorFingerprint.instructionMatches[1].methodReference
+            // Username and destination, then null for the rest (screen referrer, and CUJ intent since 2026.49.0).
+            val profileScreenArguments = (listOf("v1", "v0", "v2") +
+                    List(profileScreenConstructor.parameterTypes.size - 2) { "v3" }).joinToString()
+            val pushScreenMethod = ProfileScreenNavigatorFingerprint.instructionMatches[2].methodReference
 
             BottomNavScreenListBuilderFingerprint.classDef.apply {
                 // Opens a tab as if its navigation bar button was tapped.
@@ -242,6 +239,50 @@ val hideNavigationButtonsPatch = patch(
                         invoke-direct { v0, p0, p1, p2 }, $clickConstructor
                         invoke-virtual { v0 }, $clickType->invoke()Ljava/lang/Object;
                         return-void
+                    """
+                )
+
+                // Builds the signed-in user's profile screen, or returns null while signed out.
+                addPatchInterface(
+                    EXTENSION_NAVIGATION_SCREEN_INTERFACE,
+                    "patch_createProfileScreen",
+                    """
+                        invoke-virtual { p0 }, ${BottomNavScreenSessionFingerprint.method}
+                        move-result-object v0
+                        invoke-interface { v0 }, Lcom/reddit/session/Session;->getMode()Lcom/reddit/session/mode/common/SessionMode;
+                        move-result-object v1
+                        sget-object v2, Lcom/reddit/session/mode/common/SessionMode;->LOGGED_IN:Lcom/reddit/session/mode/common/SessionMode;
+                        if-ne v1, v2, :signed_out
+                        invoke-interface { v0 }, Lcom/reddit/session/Session;->getUsername()Ljava/lang/String;
+                        move-result-object v0
+                        if-eqz v0, :signed_out
+                        new-instance v1, Lcom/reddit/profile/ui/screens/detail/ProfileDetailsScreen;
+                        sget-object v2, Lcom/reddit/profile/navigation/UserProfileDestination;->POSTS:Lcom/reddit/profile/navigation/UserProfileDestination;
+                        const/4 v3, 0x0
+                        invoke-direct { $profileScreenArguments }, $profileScreenConstructor
+                        return-object v1
+                        :signed_out
+                        const/4 v0, 0x0
+                        return-object v0
+                    """
+                )
+
+                // Pushes a screen over the current tab using Reddit's navigator.
+                addPatchInterface(
+                    EXTENSION_NAVIGATION_SCREEN_INTERFACE,
+                    "patch_pushScreen",
+                    """
+                        invoke-virtual { p0 }, ${ScreenGetActivityFingerprint.originalMethod}
+                        move-result-object v0
+                        if-eqz v0, :no_activity
+                        check-cast p1, Lcom/reddit/screen/BaseScreen;
+                        const/4 v1, 0x0
+                        invoke-static { v0, p1, v1 }, $pushScreenMethod
+                        const/4 v0, 0x1
+                        return v0
+                        :no_activity
+                        const/4 v0, 0x0
+                        return v0
                     """
                 )
             }
@@ -519,31 +560,8 @@ val hideNavigationButtonsPatch = patch(
                 }
             }
 
-            // Custom feeds the app loads are offered in the Custom feed picker.
-            mutableClassDefBy(MULTIREDDIT_CLASS).apply {
-                addPatchInterface(
-                    EXTENSION_CUSTOM_FEED_INTERFACE,
-                    "patch_getPath",
-                    ImmutableFieldReference(MULTIREDDIT_CLASS, "path", "Ljava/lang/String;")
-                )
-                addPatchInterface(
-                    EXTENSION_CUSTOM_FEED_INTERFACE,
-                    "patch_getDisplayName",
-                    ImmutableFieldReference(MULTIREDDIT_CLASS, "displayName", "Ljava/lang/String;")
-                )
-            }
-
-            listOf(MyCustomFeedsListFingerprint, MyAuthoredCustomFeedsListFingerprint).forEach {
-                val listingMatch = it.instructionMatches.last()
-                // The first listing constructor argument is the list of custom feeds.
-                val feedsRegister = listingMatch.instruction.registersUsed[1]
-
-                it.method.addInstructions(
-                    listingMatch.index + 1,
-                    "invoke-static/range { v$feedsRegister .. v$feedsRegister }, " +
-                            "$EXTENSION_CUSTOM_FEED_CLASS->rememberFeeds(Ljava/util/List;)V"
-                )
-            }
+            // The Custom feed button offers the custom feeds the app loaded.
+            CustomFeedShortcutIncludedFingerprint.method.returnEarly(true)
 
             // Select the Favorite and Custom feed buttons while their page is shown.
             ScreenAttachFingerprint.method.addInstruction(

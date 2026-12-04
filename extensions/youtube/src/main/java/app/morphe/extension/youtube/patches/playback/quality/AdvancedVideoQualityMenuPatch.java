@@ -12,16 +12,20 @@ package app.morphe.extension.youtube.patches.playback.quality;
 
 import android.app.Activity;
 import android.content.res.Resources;
+import android.support.v7.widget.RecyclerView;
 import android.util.DisplayMetrics;
 import android.view.Gravity;
 import android.view.View;
+import android.view.ViewGroup;
 import android.view.Window;
 import android.view.WindowManager;
 import android.widget.LinearLayout;
 
-import java.io.IOException;
+import androidx.annotation.Nullable;
+
 import java.lang.ref.WeakReference;
 import java.nio.charset.StandardCharsets;
+import java.util.HashMap;
 import java.util.List;
 import java.util.Map;
 import java.util.WeakHashMap;
@@ -29,9 +33,13 @@ import java.util.WeakHashMap;
 import app.morphe.extension.shared.Logger;
 import app.morphe.extension.shared.ResourceType;
 import app.morphe.extension.shared.ResourceUtils;
+import app.morphe.extension.shared.Utils;
+import app.morphe.extension.youtube.patches.CommandRouterPatch;
+import app.morphe.extension.youtube.patches.components.AdvancedVideoQualityMenuFilter;
 import app.morphe.extension.youtube.patches.utils.FeedVideoCardsPatch;
 import app.morphe.extension.youtube.patches.utils.ProtoNode;
 import app.morphe.extension.youtube.settings.Settings;
+import app.morphe.extension.youtube.shared.ShortsPlayerState;
 
 /**
  * This patch contains the logic to always open the advanced video quality menu.
@@ -64,23 +72,26 @@ public final class AdvancedVideoQualityMenuPatch {
     private static final Map<Window, Integer> qualityListWindowWidths = new WeakHashMap<>();
 
     private static final String QUICK_QUALITY_MENU_TEMPLATE = "quick_quality_sheet_content.e";
-
-    private static final int INNERTUBE_COMMAND_FIELD = 169495254;
-    private static final int COMMAND_TRACKING_FIELD = 2;
     private static final int SHOW_SHEET_COMMAND_FIELD = 443434441;
-    private static final int ELEMENTS_COMMAND_FIELD = 204158123;
-    private static final int SERIAL_COMMAND_FIELD = 170382656;
-    private static final int SERIAL_COMMAND_COMMANDS_FIELD = 1;
-    private static final int HIDE_SHEET_COMMAND_FIELD = 225399221;
-    private static final int HIDE_SHEET_ENABLED_FIELD = 1;
     /**
-     * Opens the quality menu of the player that is open, a Short or a regular video.
+     * Model of the quick quality menu, and its field of the player the menu is for.
      */
-    private static final int VIDEO_QUALITY_PICKER_ENDPOINT_FIELD = 77611383;
+    private static final int QUICK_QUALITY_MENU_MODEL_FIELD = 449854123;
+    private static final int QUICK_QUALITY_MENU_PLAYER_FIELD = 7;
     /**
-     * A field that the app does not have, see {@link #replaceQuickQualityMenu(List)}.
+     * Model of the header of the list of the qualities, and its field of the player the header is for.
      */
-    private static final int REPLACED_COMMAND_FIELD = 1;
+    private static final int QUALITY_LIST_HEADER_MODEL_FIELD = 449024803;
+    private static final int QUALITY_LIST_HEADER_PLAYER_FIELD = 2;
+    /**
+     * Player of Shorts in the menus of the player. The player of regular videos is 1.
+     */
+    private static final int SHORTS_PLAYER = 2;
+    /**
+     * Parent of the recycler view of a sheet, such as the quick quality menu, that is the whole sheet.
+     */
+    private static final int SHEET_PARENT_DEPTH = 3;
+
     /**
      * Style of the list of the qualities that shows the current quality above the qualities.
      * The server gives it only to some accounts, the other styles show the qualities alone.
@@ -92,13 +103,59 @@ public final class AdvancedVideoQualityMenuPatch {
     private static final int SHEET_MAX_WIDTH_SCREEN_WIDTH_DP = 600;
 
     /**
+     * Command that shows the quick quality menu for the player of Shorts, or null if no player menu of
+     * regular videos has shown the quick quality menu since the app started.
+     */
+    @Nullable
+    private static volatile byte[] shortsQuickQualityMenuCommand;
+
+    /**
      * Injection point.
      * <p>
-     * The quality item of the player menu of regular videos and Shorts has the command that shows the quick
-     * quality menu. The list of the qualities is a menu of that menu, so the item opens the quality menu
-     * of the player instead, which shows the list with {@link #openAdvancedQualityMenu(boolean)}.
+     * The quality item of the player menu of regular videos, and of Shorts with
+     * {@link #setShortsQuickQualityMenu(byte[])}, shows the quick quality menu.
+     * Its "Advanced" item shows the list of the qualities, which the menu builds from the qualities
+     * of the video, so the quick menu is hidden and the item is tapped.
+     * <p>
+     * The hook is called for every Litho recycler view, such as the feeds and the other sheets,
+     * so the menu is found by having at least the number of items of the quick quality menu.
      */
-    public static byte[] openQualityMenuOfPlayer(byte[] bytes) {
+    public static void onFlyoutMenuCreate(RecyclerView recyclerView) {
+        if (!Settings.ADVANCED_VIDEO_QUALITY_MENU.get()) {
+            return;
+        }
+
+        recyclerView.getViewTreeObserver().addOnDrawListener(() -> {
+            try {
+                final int advancedItemIndex = AdvancedVideoQualityMenuFilter.advancedQualityItemIndex;
+                if (advancedItemIndex < 0
+                        || !(recyclerView.getChildAt(0) instanceof ViewGroup quickQualityMenu)
+                        || quickQualityMenu.getChildCount() < AdvancedVideoQualityMenuFilter.qualityItemCount
+                        || !(Utils.getParentView(recyclerView, SHEET_PARENT_DEPTH) instanceof ViewGroup sheet)) {
+                    return;
+                }
+                AdvancedVideoQualityMenuFilter.advancedQualityItemIndex = -1;
+
+                Logger.printDebug(() -> "Opening the list of the qualities of the quick quality menu, item: "
+                        + advancedItemIndex);
+                sheet.setVisibility(View.GONE);
+                quickQualityMenu.getChildAt(advancedItemIndex).callOnClick();
+            } catch (Exception ex) {
+                Logger.printException(() -> "onFlyoutMenuCreate failure", ex);
+            }
+        });
+    }
+
+    /**
+     * Injection point.
+     * <p>
+     * The server gives the quick quality menu only to some accounts, and only in the player menu of
+     * regular videos. The quality item of Shorts opens the old quick menu of the app instead.
+     * The quick quality menu shows the qualities of the player that its model names, so its command is
+     * kept, with the player of Shorts, for {@link #openAvailableQualityMenu(QualityMenu)}.
+     * The command is kept only until the app closes, as the server can change the menu.
+     */
+    public static byte[] setShortsQuickQualityMenu(byte[] bytes) {
         try {
             if (!Settings.ADVANCED_VIDEO_QUALITY_MENU.get()
                     || !FeedVideoCardsPatch.getElementText(bytes).contains(QUICK_QUALITY_MENU_TEMPLATE)) {
@@ -106,51 +163,40 @@ public final class AdvancedVideoQualityMenuPatch {
             }
 
             List<ProtoNode> element = ProtoNode.parse(bytes);
-            if (element != null && replaceQuickQualityMenu(element)) {
-                Logger.printDebug(() -> "Replaced the quick quality menu");
-                return ProtoNode.write(element);
+            ProtoNode command = element == null ? null : findQuickQualityMenuCommand(element);
+            if (command != null && setPlayer(command.children,
+                    QUICK_QUALITY_MENU_MODEL_FIELD, QUICK_QUALITY_MENU_PLAYER_FIELD)) {
+                // The header shows the current quality of the player.
+                setPlayer(command.children, QUALITY_LIST_HEADER_MODEL_FIELD, QUALITY_LIST_HEADER_PLAYER_FIELD);
+                // The element is returned unchanged, only the copy of the command is for Shorts.
+                shortsQuickQualityMenuCommand = ProtoNode.write(command.children);
+                Logger.printDebug(() -> "Quick quality menu found for Shorts");
             }
         } catch (Exception ex) {
-            Logger.printException(() -> "openQualityMenuOfPlayer failure", ex);
+            Logger.printException(() -> "setShortsQuickQualityMenu failure", ex);
         }
         return bytes;
     }
 
     /**
-     * Replaces the innermost commands that show the quick quality menu, as a command can also show
-     * a player menu with the quality item. The replaced command is kept in the new command,
-     * as the quality item is found by the quick quality menu in its buffer. Only the command that shows
-     * the menu is replaced, as the commands that hold it close the player menu of regular videos.
-     *
-     * @return If a command was replaced.
+     * @return The innermost command that shows the quick quality menu, as a command can also show
+     *         a player menu with the quality item.
      */
-    static boolean replaceQuickQualityMenu(List<ProtoNode> message) throws IOException {
-        boolean replaced = false;
+    @Nullable
+    private static ProtoNode findQuickQualityMenuCommand(List<ProtoNode> message) {
         for (ProtoNode node : message) {
             if (node.children == null) {
                 continue;
             }
-            if (replaceQuickQualityMenu(node.children)) {
-                replaced = true;
-            } else if (showsQuickQualityMenu(node.children)) {
-                ProtoNode tracking = ProtoNode.field(node.children, COMMAND_TRACKING_FIELD);
-                byte[] openMenu = ProtoNode.encodeMessage(INNERTUBE_COMMAND_FIELD,
-                        ProtoNode.encodeMessage(VIDEO_QUALITY_PICKER_ENDPOINT_FIELD,
-                                ProtoNode.encodeMessage(REPLACED_COMMAND_FIELD, node.getPayload())));
-                byte[] hidePlayerMenu = ProtoNode.encodeMessage(HIDE_SHEET_COMMAND_FIELD,
-                        ProtoNode.encode(output -> output.writeBool(HIDE_SHEET_ENABLED_FIELD, true)));
-                byte[] commands = ProtoNode.encodeMessage(ELEMENTS_COMMAND_FIELD,
-                        ProtoNode.encodeMessage(SERIAL_COMMAND_FIELD, ProtoNode.concat(
-                                ProtoNode.encodeMessage(SERIAL_COMMAND_COMMANDS_FIELD, hidePlayerMenu),
-                                ProtoNode.encodeMessage(SERIAL_COMMAND_COMMANDS_FIELD, openMenu))));
-                node.setPayload(tracking == null
-                        ? commands
-                        : ProtoNode.concat(
-                                ProtoNode.encodeMessage(COMMAND_TRACKING_FIELD, tracking.getPayload()), commands));
-                replaced = true;
+            ProtoNode command = findQuickQualityMenuCommand(node.children);
+            if (command != null) {
+                return command;
+            }
+            if (showsQuickQualityMenu(node.children)) {
+                return node;
             }
         }
-        return replaced;
+        return null;
     }
 
     /**
@@ -167,6 +213,23 @@ public final class AdvancedVideoQualityMenuPatch {
     }
 
     /**
+     * Sets the player of the models to the player of Shorts.
+     *
+     * @return If a model has the field of the player.
+     */
+    private static boolean setPlayer(List<ProtoNode> message, int modelField, int playerField) {
+        boolean found = false;
+        for (ProtoNode model : ProtoNode.findMessages(message, modelField)) {
+            ProtoNode player = ProtoNode.field(model.children, playerField);
+            if (player != null && player.getVarint() != null) {
+                player.setVarint(SHORTS_PLAYER);
+                found = true;
+            }
+        }
+        return found;
+    }
+
+    /**
      * Injection point.
      */
     public static void setQualityMenu(QualityMenu menu, Activity activity) {
@@ -179,12 +242,26 @@ public final class AdvancedVideoQualityMenuPatch {
      * YouTube has a quality menu for each kind of player. While it knows neither a regular video nor a Short
      * to be open, a server flag can make it open a menu that never gets the qualities. The other menus
      * all have the qualities of the video that is playing.
+     * <p>
+     * The quality item of Shorts shows the quick quality menu with {@link #setShortsQuickQualityMenu(byte[])}
+     * if a player menu of regular videos has shown it.
      *
-     * @return If the menu that has the qualities was opened instead.
+     * @return If the menu that has the qualities, or the quick quality menu, was opened instead.
      */
     public static boolean openAvailableQualityMenu(QualityMenu menu) {
         try {
-            if (!Settings.ADVANCED_VIDEO_QUALITY_MENU.get() || menu.patch_isAvailable()) {
+            if (!Settings.ADVANCED_VIDEO_QUALITY_MENU.get()) {
+                return false;
+            }
+
+            byte[] command = shortsQuickQualityMenuCommand;
+            if (command != null && ShortsPlayerState.isOpen()
+                    && CommandRouterPatch.executeCommand(command, new HashMap<>())) {
+                Logger.printDebug(() -> "Opening the quick quality menu of Shorts");
+                return true;
+            }
+
+            if (menu.patch_isAvailable()) {
                 return false;
             }
 

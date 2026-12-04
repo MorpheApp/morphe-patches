@@ -455,3 +455,52 @@ internal object MyAuthoredCustomFeedsListFingerprint : Fingerprint(
         )
     )
 )
+
+internal object CustomFeedShortcutIncludedFingerprint : Fingerprint(
+    definingClass = "Lapp/morphe/extension/reddit/patches/CustomFeedShortcut;",
+    name = "isShortcutIncluded",
+    returnType = "Z",
+    parameters = listOf()
+)
+
+/**
+ * Session getter of the bottom navigation screen.
+ */
+internal object BottomNavScreenSessionFingerprint : Fingerprint(
+    definingClass = "Lcom/reddit/launch/bottomnav/BottomNavScreen;",
+    accessFlags = listOf(AccessFlags.PUBLIC, AccessFlags.FINAL),
+    returnType = "Lcom/reddit/session/Session;",
+    parameters = listOf()
+)
+
+/**
+ * Navigates to a user's profile screen, pushing it over the current tab.
+ */
+internal object ProfileScreenNavigatorFingerprint : Fingerprint(
+    returnType = "V",
+    parameters = listOf(
+        "Landroid/content/Context;",
+        "Ljava/lang/String;",
+        "Z",
+        "Lcom/reddit/profile/navigation/UserProfileDestination;",
+        "Lcom/reddit/analytics/goodvisits/screenreferrer/AnalyticsScreenReferrer;",
+        "Z"
+    ),
+    filters = listOf(
+        string("username"),
+        methodCall(
+            opcode = Opcode.INVOKE_DIRECT,
+            definingClass = "Lcom/reddit/profile/ui/screens/detail/ProfileDetailsScreen;",
+            name = "<init>"
+        ),
+        methodCall(
+            opcode = Opcode.INVOKE_STATIC,
+            returnType = "V",
+            parameters = listOf(
+                "Landroid/content/Context;",
+                "Lcom/reddit/screen/BaseScreen;",
+                "L"
+            )
+        )
+    )
+)

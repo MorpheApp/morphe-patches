@@ -1,5 +1,7 @@
 <?xml version="1.0" encoding="utf-8"?>
 <!--
+    Copyright 2026 Morphe.
+    https://github.com/MorpheApp/morphe-patches
 
     Strings with new lines must be raw strings where they're wrapped in quotes and new lines are not encoded.
     Raw strings still require escaping embedded double quotes but escaping embedded single quotes is optional.
@@ -666,7 +668,6 @@ Second \"item\" text"</string>
   <!-- layout.captions.copyTranscriptPatch -->
   <string name="morphe_captions_in_pip_title">แสดงคำบรรยายในภาพซ้อนภาพ</string>
   <string name="morphe_copy_transcript_title">คัดลอกข้อความถอดเสียง</string>
-  <string name="morphe_copy_transcript_summary">เพิ่มปุ่มในแผงข้อความถอดเสียงเพื่อคัดลอกข้อความถอดเสียงในภาษาเดียวกับคำบรรยาย</string>
   <string name="morphe_copy_transcript_copied">คัดลอกคำบรรยายไปยังคลิปบอร์ดแล้ว</string>
   <string name="morphe_copy_transcript_empty">ไม่มีคำบรรยายที่ใช้งานได้</string>
   <string name="morphe_copy_transcript_error">ไม่สามารถคัดลอกคำบรรยายได้</string>
@@ -674,6 +675,8 @@ Second \"item\" text"</string>
   <string name="morphe_copy_transcript_shorts_flyout_summary">เพิ่มรายการคัดลอกคำบรรยายลงในเมนูของ Shorts</string>
   <string name="morphe_copy_transcript_timestamps_title">รวมการประทับเวลา</string>
   <string name="morphe_copy_transcript_timestamps_summary">แต่ละบรรทัดของคำบรรยายที่คัดลอกจะเริ่มต้นด้วยเวลาของบรรทัดนั้น</string>
+  <string name="morphe_copy_transcript_chapters_title">รวมบท</string>
+  <string name="morphe_copy_transcript_chapters_summary">สคริปต์ที่คัดลอกจะมีชื่อของแต่ละบทอยู่ก่อนบรรทัดข้อความ</string>
   <!-- layout.captions.preferredCaptionLanguagePatch -->
   <string name="morphe_preferred_caption_language_title">ภาษาคำบรรยายที่ต้องการ</string>
   <string name="morphe_preferred_caption_language_summary">เลือกภาษาคำบรรยายสำหรับแต่ละวิดีโอโดยอัตโนมัติ</string>
@@ -799,7 +802,7 @@ Second \"item\" text"</string>
   <string name="morphe_feed_card_layout_comments">ความคิดเห็น</string>
   <!-- layout.feedrefresh.disableAutoFeedRefreshPatch -->
   <string name="morphe_disable_auto_feed_refresh_title">ปิดการรีเฟรชฟีดอัตโนมัติ</string>
-  <string name="morphe_disable_auto_feed_refresh_summary">ป้องกันไม่ให้ฟีดรีเฟรชโดยอัตโนมัติหลังจากที่ล้าสมัย</string>
+  <string name="morphe_disable_auto_feed_refresh_summary">ป้องกันไม่ให้ฟีดหน้าแรกและฟีดการติดตามรีเฟรชโดยอัตโนมัติหลังจากข้อมูลล้าสมัย</string>
   <string name="morphe_disable_home_button_feed_refresh_title">ปิดการรีเฟรชฟีดของปุ่มหน้าแรก</string>
   <string name="morphe_disable_home_button_feed_refresh_summary">ป้องกันไม่ให้ฟีดหน้าแรกรีเฟรชเมื่อแตะปุ่มหน้าแรกสองครั้ง โดยฟีดจะเพียงแค่เลื่อนขึ้นไปด้านบนสุดเท่านั้น</string>
   <!-- layout.feedviews.feedViewCountPatch -->
@@ -950,6 +953,9 @@ Second \"item\" text"</string>
   <string name="morphe_hide_live_streams_title">ซ่อนสตรีมสด</string>
   <string name="morphe_hide_live_streams_summary">ซ่อนวิดีโอที่กำลังถ่ายทอดสดในฟีดหน้าแรกและผลการค้นหา</string>
   <string name="morphe_hide_medical_panels_title">ซ่อนแผงทางการแพทย์</string>
+  <!-- 'Members only' should be translated using the same localized wording YouTube displays for the badge of the videos. -->
+  <string name="morphe_hide_members_only_videos_title">ซ่อนวิดีโอ \"สำหรับสมาชิกเท่านั้น\"</string>
+  <string name="morphe_hide_members_only_videos_summary">ซ่อนวิดีโอที่มีป้ายกำกับ \"สำหรับสมาชิกเท่านั้น\" ของการเป็นสมาชิกของช่องในฟีด หน้าช่อง และวิดีโอที่เกี่ยวข้อง รวมถึงชิป \"สำหรับสมาชิกเท่านั้น\" ของแถบตัวกรองช่อง</string>
   <string name="morphe_hide_mix_playlists_title">ซ่อนเพลย์ลิสต์มิกซ์</string>
   <string name="morphe_hide_movies_section_title">ซ่อนส่วน \'ภาพยนตร์\'</string>
   <!-- 'Notifications' should be translated using the same localized wording YouTube displays for the menu item. -->
@@ -1020,8 +1026,6 @@ Second \"item\" text"</string>
   <string name="morphe_hide_join_button_title">ซ่อนปุ่มสมัคร</string>
   <string name="morphe_hide_links_preview_title">ซ่อนตัวอย่างลิงก์</string>
   <string name="morphe_hide_links_preview_summary">ซ่อนลิงก์เว็บที่คลิกได้ในส่วนหัวของช่อง</string>
-  <string name="morphe_hide_members_only_chip_title">ซ่อนป้าย \'สมาชิกเท่านั้น\'</string>
-  <string name="morphe_hide_members_only_chip_summary">ซ่อนชิป \'สำหรับสมาชิกเท่านั้น\' ในแถบตัวกรองช่อง และเลือกชิป \'สาธารณะ\'</string>
   <string name="morphe_hide_members_shelf_title">ซ่อนชั้นวางสมาชิก</string>
   <string name="morphe_hide_members_shelf_summary">ซ่อนรายการสมาชิกช่อง</string>
   <string name="morphe_hide_posts_shelf_title">ซ่อนชั้นวางโพสต์</string>

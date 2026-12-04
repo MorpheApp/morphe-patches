@@ -13,6 +13,7 @@ package app.morphe.patches.youtube.interaction.downloads
 import app.morphe.patcher.Fingerprint
 import app.morphe.patcher.InstructionLocation.MatchAfterImmediately
 import app.morphe.patcher.InstructionLocation.MatchAfterWithin
+import app.morphe.patcher.StringComparisonType
 import app.morphe.patcher.anyInstruction
 import app.morphe.patcher.checkCast
 import app.morphe.patcher.fieldAccess
@@ -76,7 +77,11 @@ internal object PlaybackStartDescriptorIdsFingerprint : Fingerprint(
             parameters = listOf(),
             location = MatchAfterImmediately()
         ),
-        string("PlaybackStartDescriptor:\n  VideoId:%s\n  PlaylistId:%s\n  Index:%d\n  VideoIds:%s")
+        // 21.49+ adds the embedded player mode at the end.
+        string(
+            "PlaybackStartDescriptor:\n  VideoId:%s\n  PlaylistId:%s\n  Index:%d\n  VideoIds:%s",
+            StringComparisonType.STARTS_WITH
+        )
     )
 )
 
@@ -237,11 +242,16 @@ internal fun localDirectorLoadPlayerFingerprint(loadTargetType: String, playerRe
 
 /**
  * Matched against the method that loads the player response,
- * for the start time setter and the call that starts playback.
+ * for the first write of the start time and the call that starts playback.
  */
 internal fun localDirectorStartPlaybackFingerprint(playerType: String) = Fingerprint(
     filters = listOf(
-        methodCall(opcode = Opcode.INVOKE_STATIC, parameters = listOf(playerType, "J"), returnType = "V"),
+        anyInstruction(
+            // Start time setter.
+            methodCall(opcode = Opcode.INVOKE_STATIC, parameters = listOf(playerType, "J"), returnType = "V"),
+            // The setter inlined, such as in 21.49.
+            fieldAccess(opcode = Opcode.IPUT_WIDE, type = "J")
+        ),
         methodCall(definingClass = "this", parameters = listOf("Z", "I", playerType), returnType = "V")
     )
 )

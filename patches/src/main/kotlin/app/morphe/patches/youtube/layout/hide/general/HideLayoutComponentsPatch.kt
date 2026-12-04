@@ -10,6 +10,7 @@
 
 package app.morphe.patches.youtube.layout.hide.general
 
+import app.morphe.patcher.Fingerprint
 import app.morphe.patcher.Match
 import app.morphe.patcher.extensions.InstructionExtensions.addInstruction
 import app.morphe.patcher.extensions.InstructionExtensions.addInstructions
@@ -65,6 +66,7 @@ import app.morphe.patches.youtube.misc.playservice.is_21_20_or_greater
 import app.morphe.patches.youtube.misc.playservice.is_21_23_or_greater
 import app.morphe.patches.youtube.misc.playservice.is_21_25_or_greater
 import app.morphe.patches.youtube.misc.playservice.is_21_46_or_greater
+import app.morphe.patches.youtube.misc.playservice.is_21_49_or_greater
 import app.morphe.patches.youtube.misc.playservice.versionCheckPatch
 import app.morphe.patches.youtube.misc.proto.elementProtoParserHookPatch
 import app.morphe.patches.youtube.misc.proto.entityPayloadHookPatch
@@ -116,14 +118,17 @@ private const val SEARCH_LINKS_FILTER =
     "Lapp/morphe/extension/youtube/patches/spans/SearchLinksFilter;"
 
 /**
- * The method of [ChannelTabBuilderLegacyFingerprint], to find the calls to it.
- * Some versions, such as 20.26 and 20.51, have it in more than one tabs bar. They all implement
- * the same interface method, so the method of any of them is called the same way.
+ * The method of [ChannelTabBuilderFingerprint] or [ChannelTabBuilderLegacyFingerprint], to find the calls to it.
+ * Some versions have it in more than one tabs bar. They all implement the same interface method,
+ * so the method of any of them is called the same way.
  */
-private val channelTabBuilderLegacyMethod: Method
-    get() = ChannelTabBuilderLegacyFingerprint.matchAll().map { it.originalMethod }
+private fun Fingerprint.channelTabBuilderMethod(): Method =
+    matchAll().map { it.originalMethod }
         .distinctBy { method -> method.returnType to method.parameterTypes.map { it.toString() } }
         .single()
+
+private val channelTabBuilderLegacyMethod: Method
+    get() = ChannelTabBuilderLegacyFingerprint.channelTabBuilderMethod()
 
 val hideLayoutComponentsPatch = patch(
     name = "Hide layout components",
@@ -392,7 +397,6 @@ val hideLayoutComponentsPatch = patch(
                     SwitchPreference("morphe_hide_community_button"),
                     SwitchPreference("morphe_hide_join_button"),
                     SwitchPreference("morphe_hide_links_preview", summary = true),
-                    SwitchPreference("morphe_hide_members_only_chip", summary = true),
                     SwitchPreference("morphe_hide_members_shelf", summary = true),
                     SwitchPreference("morphe_hide_posts_shelf"),
                     SwitchPreference("morphe_hide_store_button"),
@@ -432,6 +436,7 @@ val hideLayoutComponentsPatch = patch(
             SwitchPreference("morphe_hide_invite_to_message_card", summary = true),
             SwitchPreference("morphe_hide_latest_videos_button", summary = true),
             SwitchPreference("morphe_hide_live_streams", summary = true),
+            SwitchPreference("morphe_hide_members_only_videos", summary = true),
             SwitchPreference("morphe_hide_mix_playlists"),
             SwitchPreference("morphe_hide_movies_section"),
             SwitchPreference("morphe_hide_notifications_menu_header", summary = true),
@@ -747,12 +752,15 @@ val hideLayoutComponentsPatch = patch(
 
         // region hide crowdfunding box
 
-        CrowdfundingBoxFingerprint.let {
-            it.method.injectHideViewCall(
-                it.instructionMatches.last().index,
-                LAYOUT_COMPONENTS_FILTER,
-                "hideCrowdfundingBox"
-            )
+        // 21.49+ does not have the layout.
+        if (!is_21_49_or_greater) {
+            CrowdfundingBoxFingerprint.let {
+                it.method.injectHideViewCall(
+                    it.instructionMatches.last().index,
+                    LAYOUT_COMPONENTS_FILTER,
+                    "hideCrowdfundingBox"
+                )
+            }
         }
 
         // endregion
@@ -936,7 +944,7 @@ val hideLayoutComponentsPatch = patch(
         // region hide filter bar
 
         arrayOf(
-            if (is_20_31_or_greater) {
+            if (is_20_31_or_greater && !is_21_49_or_greater) {
                 FilterBarHeightFingerprint
             } else {
                 FilterBarHeightLegacyFingerprint
@@ -1162,6 +1170,25 @@ val hideLayoutComponentsPatch = patch(
             }
         }
 
+        // The placeholder of a conditional item, such as the download item, is not filtered,
+        // otherwise the menu leaves it out and never shows the items it is replaced with in the background,
+        // such as the items of a downloaded video. The items it is replaced with are filtered instead.
+        ConditionalMenuItemResolvedFingerprint.let {
+            it.method.apply {
+                val streamIndex = it.instructionMatches.first().index
+                val itemsRegister = getInstruction<FiveRegisterInstruction>(streamIndex).registerC
+
+                addInstructions(
+                    streamIndex,
+                    """
+                        invoke-static/range { v$itemsRegister .. v$itemsRegister }, $LAYOUT_COMPONENTS_FILTER->hideFlyoutMenuItems(Ljava/lang/Iterable;)Ljava/lang/Iterable;
+                        move-result-object v$itemsRegister
+                        check-cast v$itemsRegister, Ljava/util/Collection;
+                    """
+                )
+            }
+        }
+
         ActionBarMenuBuilderFingerprint.let {
             it.method.apply {
                 val addIndex = it.instructionMatches.last().index
@@ -1204,7 +1231,7 @@ val hideLayoutComponentsPatch = patch(
             if (is_21_20_or_greater) {
                 val addMethod = ChannelTabAddFingerprint.method
                 val channelTabBuilderMethod =
-                    if (is_21_25_or_greater) ChannelTabBuilderFingerprint.method
+                    if (is_21_25_or_greater) ChannelTabBuilderFingerprint.channelTabBuilderMethod()
                     else channelTabBuilderLegacyMethod
 
                 val targetIndex = addMethod.indexOfFirstInstructionReversedOrThrow(

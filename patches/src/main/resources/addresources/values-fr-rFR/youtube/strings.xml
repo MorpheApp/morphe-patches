@@ -1,5 +1,7 @@
 <?xml version="1.0" encoding="utf-8"?>
 <!--
+    Copyright 2026 Morphe.
+    https://github.com/MorpheApp/morphe-patches
 
     Strings with new lines must be raw strings where they're wrapped in quotes and new lines are not encoded.
     Raw strings still require escaping embedded double quotes but escaping embedded single quotes is optional.
@@ -494,8 +496,8 @@ Pour corriger cela, activez 'Falsifier les flux vidéo' et définissez 'Client p
   <string name="morphe_swipe_zone_label_volume">Volume</string>
   <string name="morphe_swipe_zone_width_title">Largeur de la zone gauche/droite</string>
   <string name="morphe_swipe_zone_width_summary">Pourcentage de chaque bord de l\'écran réservé aux gestes de balayage vers la gauche et la droite (5-50)</string>
-  <string name="morphe_volume_boost_title">Augmentation de volume</string>
-  <string name="morphe_volume_boost_summary">Balayer vers le haut au-delà du volume maximal augmente le volume, ce qui peut déformer les sons forts</string>
+  <string name="morphe_volume_boost_title">Amplification du volume</string>
+  <string name="morphe_volume_boost_summary">Balayer vers le haut au-delà du volume maximal l\'amplifie, ce qui peut déformer les sons forts</string>
   <!-- layout.animations.forceAnimationsPatch -->
   <string name="morphe_force_animations_title">Forcer les animations</string>
   <string name="morphe_force_animations_entry_default">Par défaut</string>
@@ -666,7 +668,6 @@ Les 'Cookies des sous-titres' doivent être fournis"</string>
   <!-- layout.captions.copyTranscriptPatch -->
   <string name="morphe_captions_in_pip_title">Afficher les sous-titres en mode image dans l\'image</string>
   <string name="morphe_copy_transcript_title">Copier la transcription</string>
-  <string name="morphe_copy_transcript_summary">Ajoute un bouton au panneau de transcription qui copie la transcription dans la langue des sous-titres</string>
   <string name="morphe_copy_transcript_copied">Transcription copiée dans le presse-papiers</string>
   <string name="morphe_copy_transcript_empty">Aucune transcription disponible</string>
   <string name="morphe_copy_transcript_error">Impossible de copier la transcription</string>
@@ -674,6 +675,9 @@ Les 'Cookies des sous-titres' doivent être fournis"</string>
   <string name="morphe_copy_transcript_shorts_flyout_summary">Ajoute un élément Copier la transcription aux menus des Shorts</string>
   <string name="morphe_copy_transcript_timestamps_title">Inclure les horodatages</string>
   <string name="morphe_copy_transcript_timestamps_summary">Chaque ligne d\'une transcription copiée commence par son horodatage</string>
+  <string name="morphe_copy_transcript_chapters_title">Inclure les chapitres</string>
+  <string name="morphe_copy_transcript_chapters_summary">Une transcription copiée comporte le titre de chaque chapitre avant ses lignes</string>
+  <string name="morphe_copy_transcript_language_title">Langue</string>
   <!-- layout.captions.preferredCaptionLanguagePatch -->
   <string name="morphe_preferred_caption_language_title">Langue préférée des sous-titres</string>
   <string name="morphe_preferred_caption_language_summary">Sélectionne automatiquement une langue de sous-titrage pour chaque vidéo</string>
@@ -799,7 +803,7 @@ Les changements incluent :
   <string name="morphe_feed_card_layout_comments">Commentaires</string>
   <!-- layout.feedrefresh.disableAutoFeedRefreshPatch -->
   <string name="morphe_disable_auto_feed_refresh_title">Désactiver l\'actualisation automatique du flux</string>
-  <string name="morphe_disable_auto_feed_refresh_summary">Empêche les flux de s\'actualiser automatiquement après être devenus obsolètes</string>
+  <string name="morphe_disable_auto_feed_refresh_summary">Empêche les flux \'Accueil\' et \'Abonnements\' de s\'actualiser automatiquement après être devenus obsolètes</string>
   <string name="morphe_disable_home_button_feed_refresh_title">Désactiver l\'actualisation du flux via le bouton \'Accueil\'</string>
   <string name="morphe_disable_home_button_feed_refresh_summary">Empêche le flux \'Accueil\' de s\'actualiser lorsque l\'on appuie deux fois sur le bouton \'Accueil\'. Le flux défile uniquement vers le haut</string>
   <!-- layout.feedviews.feedViewCountPatch -->
@@ -951,6 +955,9 @@ Paramètres → Lecture (ou Lecture automatique) → Lecture automatique de la v
   <string name="morphe_hide_live_streams_title">Masquer les diffusions en direct</string>
   <string name="morphe_hide_live_streams_summary">Masque les vidéos actuellement en direct dans le flux d\'accueil et les résultats de recherche</string>
   <string name="morphe_hide_medical_panels_title">Masquer les panneaux d\'infos médicaux</string>
+  <!-- 'Members only' should be translated using the same localized wording YouTube displays for the badge of the videos. -->
+  <string name="morphe_hide_members_only_videos_title">Masquer les vidéos \'Réservé aux membres\'</string>
+  <string name="morphe_hide_members_only_videos_summary">Masque les vidéos portant le badge \'Réservé aux membres\' des souscriptions aux chaînes dans les flux, les pages des chaînes et les vidéos similaires, ainsi que le filtre \'Réservé aux membres\' de la barre de filtres des chaînes</string>
   <string name="morphe_hide_mix_playlists_title">Masquer les playlists mix</string>
   <string name="morphe_hide_movies_section_title">Masquer la section dédiée aux films</string>
   <!-- 'Notifications' should be translated using the same localized wording YouTube displays for the menu item. -->
@@ -1021,8 +1028,6 @@ Paramètres → Lecture (ou Lecture automatique) → Lecture automatique de la v
   <string name="morphe_hide_join_button_title">Masquer le bouton \'Rejoindre\'</string>
   <string name="morphe_hide_links_preview_title">Masquer l\'aperçu des liens</string>
   <string name="morphe_hide_links_preview_summary">Masque les liens web cliquables dans l\'en-tête de la chaîne</string>
-  <string name="morphe_hide_members_only_chip_title">Masque le badge \'Réservé aux membres\'</string>
-  <string name="morphe_hide_members_only_chip_summary">Masque le badge \'Réservé aux membres\' dans la barre de filtres des chaînes et sélectionne le badge \'Public\'</string>
   <string name="morphe_hide_members_shelf_title">Masquer l\'étagère des membres</string>
   <string name="morphe_hide_members_shelf_summary">Masque la liste des membres de la chaîne</string>
   <string name="morphe_hide_posts_shelf_title">Masquer l\'étagère des posts</string>

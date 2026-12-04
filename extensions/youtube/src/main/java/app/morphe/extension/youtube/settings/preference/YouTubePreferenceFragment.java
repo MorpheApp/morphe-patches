@@ -67,6 +67,11 @@ public class YouTubePreferenceFragment extends ToolbarPreferenceFragment {
                         SharedYouTubeSettings.CUSTOM_BRANDING_NAME.key);
             }
 
+            // The search bar of the main screen has an About button instead.
+            if (SharedYouTubeSettings.SETTINGS_SEARCH_BAR.get()) {
+                removePreferences("morphe_about");
+            }
+
             NewSettingsIndicator.markNewPreferences(preferenceScreen);
 
             Activity activity = getActivity();

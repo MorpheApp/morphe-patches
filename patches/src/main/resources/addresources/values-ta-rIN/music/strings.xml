@@ -1,5 +1,7 @@
 <?xml version="1.0" encoding="utf-8"?>
 <!--
+    Copyright 2026 Morphe.
+    https://github.com/MorpheApp/morphe-patches
 
     Strings with new lines must be raw strings where they're wrapped in quotes and new lines are not encoded.
     Raw strings still require escaping embedded double quotes but escaping embedded single quotes is optional.
@@ -53,6 +55,7 @@ Second \"item\" text"</string>
   <string name="morphe_advanced_screen_title">மேம்பட்ட</string>
   <!-- ad.hideAdsPatch -->
   <!-- layout.hide.general.hideLayoutComponentsPatch -->
+  <string name="morphe_music_hide_ask_for_music_shelf_title">\'இசையைக் கேள்\' அலமாரியை மறைக்கவும்</string>
   <string name="morphe_music_hide_new_button_title">புதிய பொத்தானை மறைக்கவும்</string>
   <string name="morphe_music_hide_new_button_summary">Library தாவலில் New பொத்தானை மறைக்கிறது</string>
   <string name="morphe_music_hide_you_may_also_like_section_title">\'உங்களுக்கு இதுவும் பிடிக்கலாம்\' பகுதியை மறைக்கவும்</string>
@@ -633,4 +636,16 @@ Crossfade-ஐ ஆன் செய்வது இந்த அமைப்பு
   <string name="morphe_music_audio_video_switch_search_again">மீண்டும் தேடு</string>
   <string name="morphe_music_audio_video_switch_current_picture">தற்போதைய வீடியோவைக் காட்டு</string>
   <string name="morphe_music_audio_video_switch_queue_failed">தற்போதைய வரிசையில் பதிப்புகளை மாற்ற முடியவில்லை</string>
+  <!-- video.audio.loudness.smartLoudnessPatch -->
+  <string name="morphe_music_smart_loudness_title">ஸ்மார்ட் சத்தக் கட்டுப்பாடு</string>
+  <string name="morphe_music_smart_loudness_summary">சத்தத்தின் இலக்கை மாற்ற பிளேயர் மெனுவில் ஸ்மார்ட் சத்தக் கட்டுப்பாட்டைச் சேர்க்கிறது. Sonos ஸ்பீக்கருக்கு ஸ்ட்ரீமிங் செய்யும்போது அல்லது சத்த இயல்பாக்கம் முடக்கப்பட்டிருக்கும் போது இது எந்த விளைவையும் ஏற்படுத்தாது</string>
+  <!-- LKFS is a unit of loudness. %1$d is a negative number. -->
+  <string name="morphe_music_smart_loudness_target_value">%1$d LKFS</string>
+  <string name="morphe_music_smart_loudness_target_title">சத்தத்தின் இலக்கு</string>
+  <string name="morphe_music_smart_loudness_max_gain">அதிகபட்ச பூஸ்ட்</string>
+  <string name="morphe_music_smart_loudness_gain_value">+%1$d dB</string>
+  <string name="morphe_music_smart_loudness_gain_warning">+3 dB-க்கு மேலான பூஸ்ட் ஒலியை சிதைக்கக்கூடும். தற்போதைய அதிகபட்ச பூஸ்ட் +%1$d dB ஆகும்</string>
+  <string name="morphe_music_smart_loudness_auto_limit">சிதைவை தானாகவே குறைக்கவும்</string>
+  <string name="morphe_music_smart_loudness_auto_limit_summary">பூஸ்ட்டை +2 dB வரை கட்டுப்படுத்துகிறது. இது இல்லாமல் அதிக பூஸ்ட் செய்ய உறுதிப்படுத்தப்பட வேண்டும்</string>
+  <string name="morphe_music_smart_loudness_confirm_gain">குறைந்த ஒலியுடைய டிரேக்குகளை +%1$d dB வரை பூஸ்ட் செய்யவா? உரத்த பகுதிகள் சுருக்கப்படுகின்றன மற்றும் Crossfade ஒன்றோடொன்று மேலாயிருக்கும் டிரேக்குகளைக் கட்டுப்படுத்துகிறது, இருப்பினும் ஆடியோ கிளிப் ஆகி சிதைவடைய வாய்ப்புள்ளது.</string>
 </resources>

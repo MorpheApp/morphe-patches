@@ -400,7 +400,10 @@ public final class MiniplayerPatch {
 
         // Where the miniplayer is going, and not where the animation started by the previous
         // change of the bottom bar has moved it so far, which also overshoots the corner.
-        Rect destination = controller.patch_getMiniplayerDestinationRect();
+        // A miniplayer moved above the keyboard is where it was before, as the corners of the
+        // previous change do not know about the keyboard.
+        Rect destination = MinimalMiniplayerPatch.getRestingBounds(
+                controller.patch_getMiniplayerDestinationRect());
         final int left = keepHorizontalPosition
                 ? clamp(destination.left,
                         Math.min(corners.topLeft.left, corners.topRight.left),

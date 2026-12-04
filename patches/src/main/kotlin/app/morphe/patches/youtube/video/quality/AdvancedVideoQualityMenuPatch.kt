@@ -16,15 +16,23 @@ import app.morphe.patcher.extensions.InstructionExtensions.getInstruction
 import app.morphe.patcher.patch.patch
 import app.morphe.patcher.util.addPatchInterface
 import app.morphe.patcher.util.findFreeRegister
+import app.morphe.patches.shared.misc.litho.filter.addLithoFilter
 import app.morphe.patches.shared.misc.proto.hookElement
 import app.morphe.patches.shared.misc.settings.preference.SwitchPreference
+import app.morphe.patches.youtube.misc.commandrouter.commandRouterHookPatch
 import app.morphe.patches.youtube.misc.extension.sharedExtensionPatch
+import app.morphe.patches.youtube.misc.litho.filter.lithoFilterPatch
+import app.morphe.patches.youtube.misc.playertype.playerTypeHookPatch
 import app.morphe.patches.youtube.misc.proto.elementProtoParserHookPatch
+import app.morphe.patches.youtube.misc.recyclerviewtree.addRecyclerViewTreeHook
+import app.morphe.patches.youtube.misc.recyclerviewtree.recyclerViewTreeHookPatch
 import app.morphe.patches.youtube.misc.settings.settingsPatch
 import com.android.tools.smali.dexlib2.iface.instruction.FiveRegisterInstruction
 import com.android.tools.smali.dexlib2.iface.instruction.OneRegisterInstruction
 import com.android.tools.smali.dexlib2.iface.instruction.TwoRegisterInstruction
 
+private const val EXTENSION_FILTER =
+    "Lapp/morphe/extension/youtube/patches/components/AdvancedVideoQualityMenuFilter;"
 private const val EXTENSION_CLASS =
     "Lapp/morphe/extension/youtube/patches/playback/quality/AdvancedVideoQualityMenuPatch;"
 private const val EXTENSION_QUALITY_MENU_INTERFACE =
@@ -34,7 +42,12 @@ internal val advancedVideoQualityMenuPatch = patch {
     dependsOn(
         sharedExtensionPatch,
         settingsPatch,
+        lithoFilterPatch,
+        recyclerViewTreeHookPatch,
         elementProtoParserHookPatch,
+        commandRouterHookPatch,
+        // The quality item of Shorts uses the state of the Shorts player.
+        playerTypeHookPatch,
     )
 
     execute {
@@ -87,8 +100,12 @@ internal val advancedVideoQualityMenuPatch = patch {
             )
         }
 
-        // The quality item of the player menu opens the quality menu of the player instead of the quick menu.
-        hookElement("$EXTENSION_CLASS->openQualityMenuOfPlayer")
+        // The quick quality menu opens its list of the qualities, which it builds from the qualities of the video.
+        addRecyclerViewTreeHook(EXTENSION_CLASS)
+        addLithoFilter(EXTENSION_FILTER)
+
+        // The quality item of Shorts shows the quick quality menu of the player menu of regular videos.
+        hookElement("$EXTENSION_CLASS->setShortsQuickQualityMenu")
 
         // The list of the qualities shows the current quality above the qualities,
         // which the server gives only to some accounts.

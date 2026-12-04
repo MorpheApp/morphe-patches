@@ -1,5 +1,7 @@
 <?xml version="1.0" encoding="utf-8"?>
 <!--
+    Copyright 2026 Morphe.
+    https://github.com/MorpheApp/morphe-patches
 
     Strings with new lines must be raw strings where they're wrapped in quotes and new lines are not encoded.
     Raw strings still require escaping embedded double quotes but escaping embedded single quotes is optional.
@@ -156,7 +158,7 @@ Eksportavimo aplankas: %s"</string>
   <string name="morphe_music_hide_get_premium_label_title">Slėpti „Gauti „Music Premium“ etiketę</string>
   <string name="morphe_music_hide_music_premium_promotions_title">Slėpti „Music Premium“ reklamas</string>
   <!-- layout.hide.general.hideLayoutComponentsPatch -->
-  <string name="morphe_music_hide_audio_video_toggle_title">Slėpti garso / vaizdo perjungiklį</string>
+  <string name="morphe_music_hide_ask_for_music_shelf_title">Slėpti „Paprašyti muzikos“ lentyną</string>
   <string name="morphe_music_hide_podcast_episode_download_button_summary">Slėpti atsisiuntimo mygtuką tinklalaidės puslapyje</string>
   <string name="morphe_music_hide_explore_shelf_title">Slėpti naršymo lentyną</string>
   <string name="morphe_music_hide_filter_bar_title">Slėpti filtro juostą</string>
@@ -167,11 +169,12 @@ Eksportavimo aplankas: %s"</string>
   <string name="morphe_music_hide_lyrics_panel_category_title">Dainų tekstų skydelis</string>
   <string name="morphe_music_hide_new_from_shelf_title">Slėpti „Nauja iš“ lentyną</string>
   <string name="morphe_music_hide_playlist_shelves_title">Slėpti grojaraščių lentynas</string>
-  <string name="morphe_music_hide_repeat_button_title">Slėpti kartojimo mygtuką</string>
-  <string name="morphe_music_hide_shuffle_button_title">Slėpti maišymo mygtuką</string>
   <string name="morphe_music_hide_speed_dial_shelf_title">Slėpti „Spartusis rinkimas“ lentyną</string>
   <string name="morphe_music_hide_you_may_also_like_section_title">Slėpti skyrių „Jums taip pat gali patikti“</string>
   <string name="morphe_music_hide_your_downloads_shelf_title">Slėpti „Jūsų atsisiuntinimai“ sekciją</string>
+  <string name="morphe_music_hide_audio_video_toggle_title">Slėpti garso / vaizdo perjungiklį</string>
+  <string name="morphe_music_hide_repeat_button_title">Slėpti kartojimo mygtuką</string>
+  <string name="morphe_music_hide_shuffle_button_title">Slėpti maišymo mygtuką</string>
   <string name="morphe_music_hide_comments_context_title">Slėpti kontekstinį pranešimą</string>
   <!-- interaction.crossfade.crossfadePatch -->
   <string name="morphe_music_crossfade_screen_title">Kryžminis išnykimas</string>
@@ -1082,4 +1085,16 @@ Norėdami, kad funkcija veiktų grojant fone, \"YouTube Music\" baterijos naudoj
   <string name="morphe_music_audio_video_switch_search_again">Ieškoti dar kartą</string>
   <string name="morphe_music_audio_video_switch_current_picture">Rodyti dabartinį vaizdo įrašą</string>
   <string name="morphe_music_audio_video_switch_queue_failed">Nepavyko pakeisti versijų dabartinėje eilėje</string>
+  <!-- video.audio.loudness.smartLoudnessPatch -->
+  <string name="morphe_music_smart_loudness_title">Išmanusis garsumo valdymas</string>
+  <string name="morphe_music_smart_loudness_summary">Prideda išmanų garsumo valdymą į žiedinio meniu, kad būtų galima pakeisti tikslinį garsumą. Neturi poveikio srautinio perdavimo į „Sonos“ garsiakalbėlius arba jei garsumo normalizavimas išjungtas</string>
+  <!-- LKFS is a unit of loudness. %1$d is a negative number. -->
+  <string name="morphe_music_smart_loudness_target_value">%1$d LKFS</string>
+  <string name="morphe_music_smart_loudness_target_title">Tikslinis garsumas</string>
+  <string name="morphe_music_smart_loudness_max_gain">Maksimalus stiprinimas</string>
+  <string name="morphe_music_smart_loudness_gain_value">+%1$d dB</string>
+  <string name="morphe_music_smart_loudness_gain_warning">Stiprinimas viršyti +3 dB gali sukelti iškraipymus. Dabartinis maksimalus stiprinimas yra +%1$d dB</string>
+  <string name="morphe_music_smart_loudness_auto_limit">Automatiškai mažinti iškraipymus</string>
+  <string name="morphe_music_smart_loudness_auto_limit_summary">Riboja stiprinimą iki +2 dB. Didesnį stiprinimą be šios funkcijos reikia patvirtinti</string>
+  <string name="morphe_music_smart_loudness_confirm_gain">Stiprinti tylias takis iki +%1$d dB? Garsiosios dalys yra suspaudžiamos, o „Crossfade“ riboja persidengiančius takus, tačiau garsas vis tiek gali būti perkrautas ir iškraipytas.</string>
 </resources>

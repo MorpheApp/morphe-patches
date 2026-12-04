@@ -16,6 +16,8 @@ import app.morphe.patches.youtube.layout.buttons.navigation.translucentNavigatio
 import app.morphe.patches.youtube.misc.engagement.engagementPanelHookPatch
 import app.morphe.patches.youtube.misc.extension.sharedExtensionPatch
 import app.morphe.patches.youtube.misc.playertype.playerTypeHookPatch
+import app.morphe.patches.youtube.misc.playservice.is_21_49_or_greater
+import app.morphe.patches.youtube.misc.playservice.versionCheckPatch
 import app.morphe.patches.youtube.misc.settings.PreferenceScreen
 import app.morphe.patches.youtube.misc.settings.settingsPatch
 import app.morphe.patches.youtube.shared.Constants.COMPATIBILITY_YOUTUBE
@@ -36,6 +38,7 @@ val hideStatusBarPatch = patch(
         settingsPatch,
         playerTypeHookPatch,
         engagementPanelHookPatch,
+        versionCheckPatch,
         // The flags of the translucent navigation bar must be turned off with the edge to edge
         // top bar, also if the Navigation bar patch is not included.
         translucentNavigationBarFeatureFlagsPatch,
@@ -59,12 +62,15 @@ val hideStatusBarPatch = patch(
         // (transparent status bar over Shorts and the player). The flag is turned off only when the
         // status bar is hidden, as it then leaves an empty bar above the player, and when the window
         // is laid out below the status bar, as the room left for the status bar then covers the top bars.
-        EdgeToEdgeTopBarFeatureFlagFingerprint.matchAll().forEach {
-            // Overrides every read of the flag in the method.
-            it.method.insertLiteralOverride(
-                it.instructionMatches.first().index,
-                "$EXTENSION_CLASS->useEdgeToEdgeTopBar(Z)Z"
-            )
+        // 21.49+ always uses the edge to edge top bar.
+        if (!is_21_49_or_greater) {
+            EdgeToEdgeTopBarFeatureFlagFingerprint.matchAll().forEach {
+                // Overrides every read of the flag in the method.
+                it.method.insertLiteralOverride(
+                    it.instructionMatches.first().index,
+                    "$EXTENSION_CLASS->useEdgeToEdgeTopBar(Z)Z"
+                )
+            }
         }
 
         // The status bar color that follows the scrolling top bar needs the edge to edge top bar.

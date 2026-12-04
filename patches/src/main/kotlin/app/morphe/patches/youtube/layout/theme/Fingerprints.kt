@@ -372,19 +372,15 @@ internal object ShowSplashScreenFingerprint : Fingerprint(
             opcode = Opcode.MOVE_RESULT,
             location = MatchAfterImmediately()
         ),
+        // 21.49+ sets the constant of the style before the branch.
         anyInstruction(
             opcode(Opcode.IF_EQZ),
             opcode(Opcode.IF_NEZ),
-            location = MatchAfterImmediately()
-        ),
-        anyInstruction(
-            opcode(Opcode.CONST_4),
-            opcode(Opcode.CONST_16),
-            location = MatchAfterWithin(3)
+            location = MatchAfterWithin(2)
         ),
         opcode(
             opcode = Opcode.IF_NE,
-            location = MatchAfterImmediately()
+            location = MatchAfterWithin(3)
         )
     )
 )

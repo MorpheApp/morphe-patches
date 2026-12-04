@@ -1,5 +1,7 @@
 <?xml version="1.0" encoding="utf-8"?>
 <!--
+    Copyright 2026 Morphe.
+    https://github.com/MorpheApp/morphe-patches
 
     Strings with new lines must be raw strings where they're wrapped in quotes and new lines are not encoded.
     Raw strings still require escaping embedded double quotes but escaping embedded single quotes is optional.
@@ -156,7 +158,7 @@ Second \"item\" text"</string>
   <string name="morphe_music_hide_get_premium_label_title">\'Get Music Premium\' লেবেলটো লুকুৱাওক</string>
   <string name="morphe_music_hide_music_premium_promotions_title">Music Premium প্ৰচাৰসমূহ ঢাকি থোৱক</string>
   <!-- layout.hide.general.hideLayoutComponentsPatch -->
-  <string name="morphe_music_hide_audio_video_toggle_title">অডিও / ভিডিঅ\' টগেলটো লুকুৱাই ৰাখক</string>
+  <string name="morphe_music_hide_ask_for_music_shelf_title">\'সংগীতৰ বাবে অনুৰোধ কৰক\' শ্বেলফটো লুকুৱাওক</string>
   <string name="morphe_music_hide_podcast_episode_download_button_summary">পডকাস্ট শ্ব’ত ডাউনলোড বুটামটো লুকুৱায়</string>
   <string name="morphe_music_hide_explore_shelf_title">Explore শ্বেল্ফটো লুকুৱাই ৰাখক</string>
   <string name="morphe_music_hide_filter_bar_title">ফিল্টাৰ বাৰটো লুকুৱাওক</string>
@@ -167,11 +169,12 @@ Second \"item\" text"</string>
   <string name="morphe_music_hide_lyrics_panel_category_title">লিৰিকছ পেনেল</string>
   <string name="morphe_music_hide_new_from_shelf_title">\'New from\' শ্বেল্ফটো লুকুৱাওক</string>
   <string name="morphe_music_hide_playlist_shelves_title">প্লেলিষ্ট শ্বেল্ফসমূহ লুকুৱাওক</string>
-  <string name="morphe_music_hide_repeat_button_title">ৰিপিট বুটামটো লুকুৱাওক</string>
-  <string name="morphe_music_hide_shuffle_button_title">শ্বাফেল বুটামটো লুকুৱাওক</string>
   <string name="morphe_music_hide_speed_dial_shelf_title">\'স্পীড ডায়েল\' শ্বেল্ফটো লুকুৱাওক</string>
   <string name="morphe_music_hide_you_may_also_like_section_title">\'আপুনি ভাল পাব পাৰে\' অংশটো লুকুৱাওক</string>
   <string name="morphe_music_hide_your_downloads_shelf_title">\'আপোনাৰ ডাউনলোডসমূহ\' শ্বেলটো লুকুৱাওক</string>
+  <string name="morphe_music_hide_audio_video_toggle_title">অডিও / ভিডিঅ\' টগেলটো লুকুৱাই ৰাখক</string>
+  <string name="morphe_music_hide_repeat_button_title">ৰিপিট বুটামটো লুকুৱাওক</string>
+  <string name="morphe_music_hide_shuffle_button_title">শ্বাফেল বুটামটো লুকুৱাওক</string>
   <string name="morphe_music_hide_comments_context_title">প্ৰসংগ বাৰ্তাটো লুকুৱাওক</string>
   <!-- interaction.crossfade.crossfadePatch -->
   <string name="morphe_music_crossfade_screen_title">ক্ৰচফেড</string>
@@ -1082,4 +1085,16 @@ Crossfade অন কৰিলে এই ছেটিঙবোৰ আপোনা
   <string name="morphe_music_audio_video_switch_search_again">পুনৰ সন্ধান কৰক</string>
   <string name="morphe_music_audio_video_switch_current_picture">বৰ্তমানৰ ভিডিঅ\' দেখুৱাওক</string>
   <string name="morphe_music_audio_video_switch_queue_failed">বৰ্তমানৰ কিউৰ সংস্কৰণবোৰ সলনি কৰিব নোৱাৰিল</string>
+  <!-- video.audio.loudness.smartLoudnessPatch -->
+  <string name="morphe_music_smart_loudness_title">স্মাৰ্ট লাউডনেছ নিয়ন্ত্ৰণ</string>
+  <string name="morphe_music_smart_loudness_summary">লাউডনেছ টাৰ্গেট সলনি কৰিবলৈ প্লেয়াৰ মেনুতো স্মাৰ্ট লাউডনেছ নিয়ন্ত্ৰণ যোগ কৰে। Sonos স্পীকাৰলৈ ষ্ট্ৰিমিং কৰোঁতে বা লাউডনেছ নৰ্মেলাইজেশ্বন নিষ্ক্ৰীয় থাকিলে ইয়াৰ কোনো প্ৰভাৱ নাপৰে</string>
+  <!-- LKFS is a unit of loudness. %1$d is a negative number. -->
+  <string name="morphe_music_smart_loudness_target_value">%1$d LKFS</string>
+  <string name="morphe_music_smart_loudness_target_title">লাউডনেছ টাৰ্গেট</string>
+  <string name="morphe_music_smart_loudness_max_gain">সৰ্বোচ্চ বুষ্ট</string>
+  <string name="morphe_music_smart_loudness_gain_value">+%1$d dB</string>
+  <string name="morphe_music_smart_loudness_gain_warning">+3 dB ৰ ওপৰৰ বুষ্টৰ ফলত শব্দ বিকৃত হ\'ব পাৰে। বৰ্তমানৰ সৰ্বোচ্চ বুষ্ট হৈছে +%1$d dB</string>
+  <string name="morphe_music_smart_loudness_auto_limit">স্বয়ংক্রিয়ভাৱে বিকৃতি হ্ৰাস কৰক</string>
+  <string name="morphe_music_smart_loudness_auto_limit_summary">বুষ্টক +2 dB লৈ সীমিত কৰে। ইয়াৰ অবিহনে অধিক বুষ্টৰ বাবে নিশ্চিতকৰণৰ প্ৰয়োজন হ\'ব</string>
+  <string name="morphe_music_smart_loudness_confirm_gain">নিস্তব্ধ ট্ৰেকসমূহক +%1$d dB লৈ বুষ্ট কৰিবনে? ডাঙৰ অংশবোৰ কম্প্ৰেছ কৰা হয় আৰু ক্ৰচফেইডে অভাৰলেপিং ট্ৰেকসমূহ সীমিত কৰে, তথাপিও অডিঅ\' ক্লিপ আৰু বিকৃত হ\'ব পাৰে।</string>
 </resources>

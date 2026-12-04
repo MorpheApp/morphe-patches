@@ -1,5 +1,7 @@
 <?xml version="1.0" encoding="utf-8"?>
 <!--
+    Copyright 2026 Morphe.
+    https://github.com/MorpheApp/morphe-patches
 
     Strings with new lines must be raw strings where they're wrapped in quotes and new lines are not encoded.
     Raw strings still require escaping embedded double quotes but escaping embedded single quotes is optional.
@@ -666,7 +668,6 @@ Second \"item\" text"</string>
   <!-- layout.captions.copyTranscriptPatch -->
   <string name="morphe_captions_in_pip_title">Сүрөттө сүрөттө субтитрлерди көрсөтүү</string>
   <string name="morphe_copy_transcript_title">Транскриптти көчүрүү</string>
-  <string name="morphe_copy_transcript_summary">Транскрипттер панелине субтитрлердин тилиндеги транскриптти көчүрүүчү баскычты кошот</string>
   <string name="morphe_copy_transcript_copied">Транскрипт буферге көчүрүлдү</string>
   <string name="morphe_copy_transcript_empty">Транскрипт жеткиликсиз</string>
   <string name="morphe_copy_transcript_error">Транскриптти көчүрүү мүмкүн болгон жок</string>
@@ -674,6 +675,8 @@ Second \"item\" text"</string>
   <string name="morphe_copy_transcript_shorts_flyout_summary">Shorts менюларына \"Транскриптти көчүрүү\" пунктун кошот</string>
   <string name="morphe_copy_transcript_timestamps_title">Убакыт белгилерин кошуу</string>
   <string name="morphe_copy_transcript_timestamps_summary">Көчүрүлгөн транскрипттин ар бир сабы өзүнүн убактысы менен башталат</string>
+  <string name="morphe_copy_transcript_chapters_title">Бөлүмдөрдү кошуу</string>
+  <string name="morphe_copy_transcript_chapters_summary">Көчүрүлгөн транскриптте ар бир бөлүмдүн саптарынан мурун анын аталышы болот</string>
   <!-- layout.captions.preferredCaptionLanguagePatch -->
   <string name="morphe_preferred_caption_language_title">Субтитрлердин артыкчылыктуу тили</string>
   <string name="morphe_preferred_caption_language_summary">Ар бир видео үчүн субтитрлердин тилин автоматтык түрдө тандайт</string>
@@ -799,7 +802,7 @@ Second \"item\" text"</string>
   <string name="morphe_feed_card_layout_comments">Комментарийлер</string>
   <!-- layout.feedrefresh.disableAutoFeedRefreshPatch -->
   <string name="morphe_disable_auto_feed_refresh_title">Лентаны автоматтык түрдө жаңыртууну өчүрүү</string>
-  <string name="morphe_disable_auto_feed_refresh_summary">Ленталар эскиргенден кийин алардын автоматтык түрдө жаңыртылышын алдын алат</string>
+  <string name="morphe_disable_auto_feed_refresh_summary">Башкы бет жана Жазылуулар ленталары эскиргенден кийин автоматтык түрдө жаңыртылышына тосот</string>
   <string name="morphe_disable_home_button_feed_refresh_title">Башкы баскычтын лентасын жаңыртууну өчүрүү</string>
   <string name="morphe_disable_home_button_feed_refresh_summary">Башкы баскычты эки жолу басканда Башкы лентанын жаңыртылышын алдын алат. Лента жөн гана жогоруга жылдырылат</string>
   <!-- layout.feedviews.feedViewCountPatch -->
@@ -950,6 +953,9 @@ Second \"item\" text"</string>
   <string name="morphe_hide_live_streams_title">Түз эфирлерди жашыруу</string>
   <string name="morphe_hide_live_streams_summary">Башкы лентада жана издөө натыйжаларында учурда түз эфирде болгон видеолорду жашырат</string>
   <string name="morphe_hide_medical_panels_title">Медициналык панелдерди жашыруу</string>
+  <!-- 'Members only' should be translated using the same localized wording YouTube displays for the badge of the videos. -->
+  <string name="morphe_hide_members_only_videos_title">\"Мүчтөр үчүн гана\" видеолорун жашыруу</string>
+  <string name="morphe_hide_members_only_videos_summary">Ленталарда, канал баракчаларында жана байланышкан видеолордо канал мүчөлүгүнүн \"Мүчтөр үчүн гана\" белгиси бар видеолорду, ошондой эле канал фильтр панелинин \"Мүчтөр үчүн гана\" чыпчигин жашырат</string>
   <string name="morphe_hide_mix_playlists_title">Аралаш плейлисттерди жашыруу</string>
   <string name="morphe_hide_movies_section_title">Фильмдер бөлүмүн жашыруу</string>
   <!-- 'Notifications' should be translated using the same localized wording YouTube displays for the menu item. -->
@@ -1020,8 +1026,6 @@ Second \"item\" text"</string>
   <string name="morphe_hide_join_button_title">Кошулуу баскычын жашыруу</string>
   <string name="morphe_hide_links_preview_title">Шилтемелердин алдын көрүүнү жашыруу</string>
   <string name="morphe_hide_links_preview_summary">Каналдын башкы бөлүгүндөгү басыла турган веб-шилтемелерди жашырат</string>
-  <string name="morphe_hide_members_only_chip_title">\'Мүчөлөр үчүн гана\' белгисин жашыруу</string>
-  <string name="morphe_hide_members_only_chip_summary">Каналдардын чыпкалоо панелиндеги \"Мүчөлөр үчүн гана\" чипин жашырат жана \"Ачык\" чипин тандайт</string>
   <string name="morphe_hide_members_shelf_title">Мүчөлөр теккесин жашыруу</string>
   <string name="morphe_hide_members_shelf_summary">Канал мүчөлөрүнүн тизмесин жашырат</string>
   <string name="morphe_hide_posts_shelf_title">Посттор текчесин жашыруу</string>

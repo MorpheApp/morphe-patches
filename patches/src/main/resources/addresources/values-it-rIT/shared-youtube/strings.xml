@@ -1,6 +1,8 @@
 <?xml version="1.0" encoding="utf-8"?>
 <!-- Shared with YouTube and YT Music -->
 <!--
+    Copyright 2026 Morphe.
+    https://github.com/MorpheApp/morphe-patches
 
     Strings with new lines must be raw strings where they're wrapped in quotes and new lines are not encoded.
     Raw strings still require escaping embedded double quotes but escaping embedded single quotes is optional.
@@ -230,7 +232,7 @@ Per accedere, premi continua qui sotto"</string>
   <string name="morphe_hide_notification_media_prev_next_summary">Nasconde i pulsanti Precedente e Successivo nelle notifiche multimediali, nella schermata di blocco e per i controlli delle cuffie</string>
   <string name="morphe_disable_notification_media_seekbar_title">Disattiva barra di avanzamento</string>
   <string name="morphe_disable_notification_media_seekbar_summary">Impedisce di trascinare la barra di avanzamento sulla schermata di blocco e nel pannello delle notifiche</string>
-  <string name="morphe_seek_notification_media_prev_next_title">Cerca con pulsanti Precedente &amp; Successivo</string>
+  <string name="morphe_seek_notification_media_prev_next_title">Cerca con pulsanti Precedente e Successivo</string>
   <string name="morphe_seek_notification_media_prev_next_summary">I controlli della notifica multimediale, della schermata di blocco e delle cuffie cercano invece di cambiare video</string>
   <string name="morphe_seek_notification_media_rewind_length_title">Durata riavvolgimento</string>
   <string name="morphe_seek_notification_media_rewind_length_summary">Secondi da retrocedere con il pulsante Precedente</string>
@@ -448,8 +450,10 @@ L'ID del video che guardi viene inviato all'API di Return YouTube Dislike, e i t
   <string name="morphe_video_screen_title">Video</string>
   <string name="morphe_general_title">Generale</string>
   <string name="morphe_navigation_screen_title">Navigazione</string>
-  <string name="morphe_privacy_screen_title">Privacy e&amp; link</string>
-  <string name="morphe_morphe_settings_screen_title">Impostazioni e&amp; backup</string>
+  <string name="morphe_privacy_screen_title">Privacy e link</string>
+  <string name="morphe_morphe_settings_screen_title">Impostazioni e backup</string>
+  <string name="morphe_settings_search_bar_title">Mostra barra di ricerca nelle impostazioni</string>
+  <string name="morphe_settings_search_bar_summary">La schermata delle impostazioni mostra una barra di ricerca con i pulsanti Lingua e Informazioni, invece del nome delle impostazioni e di un pulsante di ricerca</string>
   <string name="morphe_video_quality_category_title">Qualità</string>
   <string name="morphe_video_audio_category_title">Audio</string>
   <string name="morphe_video_picture_category_title">Immagine</string>
@@ -499,7 +503,7 @@ L'ID del video che guardi viene inviato all'API di Return YouTube Dislike, e i t
   <string name="morphe_hide_like_dislike_buttons_title">Nascondi pulsanti Mi Piace e Non Mi Piace</string>
   <string name="morphe_hide_navigation_bar_title">Nascondi la barra di navigazione</string>
   <string name="morphe_hide_navigation_button_labels_title">Nascondi etichette dei pulsanti di navigazione</string>
-  <string name="morphe_hide_previous_next_buttons_title">Nascondi i pulsanti Precedente &amp; Successivo</string>
+  <string name="morphe_hide_previous_next_buttons_title">Nascondi i pulsanti Precedente e Successivo</string>
   <string name="morphe_hide_search_button_title">Nascondi pulsante ricerca</string>
   <string name="morphe_hide_translate_button_title">Nascondi pulsante Traduci</string>
   <string name="morphe_hide_video_ads_title">Nascondi le pubblicità del video</string>

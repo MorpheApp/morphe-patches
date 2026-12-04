@@ -1,5 +1,7 @@
 <?xml version="1.0" encoding="utf-8"?>
 <!--
+    Copyright 2026 Morphe.
+    https://github.com/MorpheApp/morphe-patches
 
     Strings with new lines must be raw strings where they're wrapped in quotes and new lines are not encoded.
     Raw strings still require escaping embedded double quotes but escaping embedded single quotes is optional.
@@ -666,7 +668,6 @@ Da biste pristupili podešavanjima, omogućite dugme za podešavanja putem Navig
   <!-- layout.captions.copyTranscriptPatch -->
   <string name="morphe_captions_in_pip_title">Prikaži titlove u slici-u-slici</string>
   <string name="morphe_copy_transcript_title">Kopiraj transkript</string>
-  <string name="morphe_copy_transcript_summary">Dodaje dugme u panel transkripta koje kopira transkript na jeziku titlova</string>
   <string name="morphe_copy_transcript_copied">Transkript je kopiran u međuspremnik</string>
   <string name="morphe_copy_transcript_empty">Nema dostupnog transkripta</string>
   <string name="morphe_copy_transcript_error">Nije bilo moguće kopirati transkript</string>
@@ -674,6 +675,8 @@ Da biste pristupili podešavanjima, omogućite dugme za podešavanja putem Navig
   <string name="morphe_copy_transcript_shorts_flyout_summary">Dodaje stavku Kopiraj transkript u menije za Shorts</string>
   <string name="morphe_copy_transcript_timestamps_title">Uključi vremenske oznake</string>
   <string name="morphe_copy_transcript_timestamps_summary">Svaki red kopiranog transkripta počinje svojim vremenskim oznakaom</string>
+  <string name="morphe_copy_transcript_chapters_title">Uključi poglavlja</string>
+  <string name="morphe_copy_transcript_chapters_summary">Kopirani transkript ima naslov svakog poglavlja pre njegovih redova</string>
   <!-- layout.captions.preferredCaptionLanguagePatch -->
   <string name="morphe_preferred_caption_language_title">Preferirani jezik titlova</string>
   <string name="morphe_preferred_caption_language_summary">Automatski bira jezik titlova za svaki video</string>
@@ -799,7 +802,7 @@ Promene uključuju:
   <string name="morphe_feed_card_layout_comments">Komentari</string>
   <!-- layout.feedrefresh.disableAutoFeedRefreshPatch -->
   <string name="morphe_disable_auto_feed_refresh_title">Onemogući automatsko osvežavanje izvora</string>
-  <string name="morphe_disable_auto_feed_refresh_summary">Sprečava da se izvori automatski osvežavaju nakon što zastare</string>
+  <string name="morphe_disable_auto_feed_refresh_summary">Sprečava da se feed-ovi Početna i Pretplatbe automatski osvežavaju nakon što postanu zastareli</string>
   <string name="morphe_disable_home_button_feed_refresh_title">Onemogući osvežavanje feed-a na Home dugmetu</string>
   <string name="morphe_disable_home_button_feed_refresh_summary">Sprečava osvežavanje Home feed-a kada se Home dugme pritisne dva puta. Feed se samo pomera na vrh</string>
   <!-- layout.feedviews.feedViewCountPatch -->
@@ -950,6 +953,9 @@ Postavke → Reprodukcija (ili Automatsko puštanje) → Automatski pusti slede�
   <string name="morphe_hide_live_streams_title">Sakrij strimove uživo</string>
   <string name="morphe_hide_live_streams_summary">Sakriva video snimke koji su trenutno uživo u početnom feed-u i rezultatima pretrage</string>
   <string name="morphe_hide_medical_panels_title">Sakrij okna sa medicinskim informacijama</string>
+  <!-- 'Members only' should be translated using the same localized wording YouTube displays for the badge of the videos. -->
+  <string name="morphe_hide_members_only_videos_title">Sakrij video snimke \"Samo za članove\"</string>
+  <string name="morphe_hide_members_only_videos_summary">Sakriva video snimke sa oznakom \"Samo za članove\" iz članstava kanala u fidovima, na stranicama kanala i povezanim video snimcima, kao i čip \"Samo za članove\" u traci filtera kanala</string>
   <string name="morphe_hide_mix_playlists_title">Sakrij miks plejliste</string>
   <string name="morphe_hide_movies_section_title">Sakrij odeljak za filmove</string>
   <!-- 'Notifications' should be translated using the same localized wording YouTube displays for the menu item. -->
@@ -1020,8 +1026,6 @@ Postavke → Reprodukcija (ili Automatsko puštanje) → Automatski pusti slede�
   <string name="morphe_hide_join_button_title">Sakrij dugme „Učlani me”</string>
   <string name="morphe_hide_links_preview_title">Sakrij pregled linkova</string>
   <string name="morphe_hide_links_preview_summary">Sakriva klikable web linkove u zaglavlju kanala</string>
-  <string name="morphe_hide_members_only_chip_title">Sakrij oznaku \'Samo za članove\'</string>
-  <string name="morphe_hide_members_only_chip_summary">Sakriva čip \"Samo za članove\" u traci filtera kanala i selektuje čip \"Javni\"</string>
   <string name="morphe_hide_members_shelf_title">Sakrij policu članova</string>
   <string name="morphe_hide_members_shelf_summary">Sakriva listu članova kanala</string>
   <string name="morphe_hide_posts_shelf_title">Sakrij policu objava</string>

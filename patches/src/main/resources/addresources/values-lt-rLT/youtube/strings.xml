@@ -1,5 +1,7 @@
 <?xml version="1.0" encoding="utf-8"?>
 <!--
+    Copyright 2026 Morphe.
+    https://github.com/MorpheApp/morphe-patches
 
     Strings with new lines must be raw strings where they're wrapped in quotes and new lines are not encoded.
     Raw strings still require escaping embedded double quotes but escaping embedded single quotes is optional.
@@ -666,7 +668,6 @@ Turi būti pateikti „Subtitrų slapukai“"</string>
   <!-- layout.captions.copyTranscriptPatch -->
   <string name="morphe_captions_in_pip_title">Rodyti antraštes vaizdo režime „vaizdas už vaizdo“</string>
   <string name="morphe_copy_transcript_title">Kopijuoti transkriptą</string>
-  <string name="morphe_copy_transcript_summary">Prideda mygtuką transkriptų skydeliui, kuris kopijuoja transkriptą pasirinkta subtitrų kalba</string>
   <string name="morphe_copy_transcript_copied">Transkriptas nukopijuotas į iškarpinę</string>
   <string name="morphe_copy_transcript_empty">Transkriptas nepasiekiamas</string>
   <string name="morphe_copy_transcript_error">Nepavyko nukopijuoti transkripto</string>
@@ -674,6 +675,8 @@ Turi būti pateikti „Subtitrų slapukai“"</string>
   <string name="morphe_copy_transcript_shorts_flyout_summary">Prideda funkciją „Kopijuoti transkriptą“ į Shorts meniu</string>
   <string name="morphe_copy_transcript_timestamps_title">Įtraukti laiko žymas</string>
   <string name="morphe_copy_transcript_timestamps_summary">Kiekviena nukopijuoto transkripto eilutė prasideda laiko žyma</string>
+  <string name="morphe_copy_transcript_chapters_title">Įtraukti skyriaus</string>
+  <string name="morphe_copy_transcript_chapters_summary">Nukopijuotas transkriptas turi kiekvieno skyriaus pavadinimą prieš jo eilutes</string>
   <!-- layout.captions.preferredCaptionLanguagePatch -->
   <string name="morphe_preferred_caption_language_title">Kirmaujama subtitrų kalba</string>
   <string name="morphe_preferred_caption_language_summary">Kiekvienam vaizdo įrašui automatiškai pasirenka subtitrų kalbą</string>
@@ -799,7 +802,7 @@ Pakeitimai apima:
   <string name="morphe_feed_card_layout_comments">Komentarai</string>
   <!-- layout.feedrefresh.disableAutoFeedRefreshPatch -->
   <string name="morphe_disable_auto_feed_refresh_title">Išjungti automatinį srauto atnaujinimą</string>
-  <string name="morphe_disable_auto_feed_refresh_summary">Neleidžia srautams automatiškai atsinaujinti, kai jie pasensta</string>
+  <string name="morphe_disable_auto_feed_refresh_summary">Neleidžia „Pradžios“ ir „Prenumeratų“ srautams automatiškai atsinaujinti, kai jie pasensta</string>
   <string name="morphe_disable_home_button_feed_refresh_title">Išjungti „Pradžia“ mygtuko srauto atnaujinimą</string>
   <string name="morphe_disable_home_button_feed_refresh_summary">Neleidžia atnaujinti „Pradžios“ srauto, kai „Pradžia“ mygtukas paspaudamas 두 kartus. Srautas tiesiog perkeliama į viršų</string>
   <!-- layout.feedviews.feedViewCountPatch -->
@@ -950,6 +953,9 @@ Nustatymai → Atkūrimas (arba Automatinis atkūrimas) → Automatiškai leisti
   <string name="morphe_hide_live_streams_title">Slėpti tiesiogines transliacijas</string>
   <string name="morphe_hide_live_streams_summary">Paslepia dabar tiesiogiai transliuojamus vaizdo įrašus pagrindiniame kanale ir paieškos rezultatuose</string>
   <string name="morphe_hide_medical_panels_title">Slėpti medicinos skydelius</string>
+  <!-- 'Members only' should be translated using the same localized wording YouTube displays for the badge of the videos. -->
+  <string name="morphe_hide_members_only_videos_title">Slėpti „Tik nariams“ vaizdinius įrašus</string>
+  <string name="morphe_hide_members_only_videos_summary">Slėpia vaizdinius įrašus su kanalo narių ženkla „Tik nariams“ naujienų srautuose, kanalų puslapiuose ir susijusiuose vaizdiniuose, taip pat „Tik nariams“ žymę kanalo filtro juostoje</string>
   <string name="morphe_hide_mix_playlists_title">Slėpti miksų grojaraščius</string>
   <string name="morphe_hide_movies_section_title">Slėpti filmų skiltį</string>
   <!-- 'Notifications' should be translated using the same localized wording YouTube displays for the menu item. -->
@@ -1020,8 +1026,6 @@ Nustatymai → Atkūrimas (arba Automatinis atkūrimas) → Automatiškai leisti
   <string name="morphe_hide_join_button_title">Slėpti mygtuką „Tapti nariu“</string>
   <string name="morphe_hide_links_preview_title">Slėpti nuorodų peržiūrą</string>
   <string name="morphe_hide_links_preview_summary">Paslepia spustelėjamas interneto nuorodas kanalo antraštėje</string>
-  <string name="morphe_hide_members_only_chip_title">Slėpti žymą „Tik nariams“</string>
-  <string name="morphe_hide_members_only_chip_summary">Paslėpia žymą „Tik nariams“ kanalo filtrų juostoje ir pasirinkia žymą „Viešai“</string>
   <string name="morphe_hide_members_shelf_title">Slėpti narių lentyną</string>
   <string name="morphe_hide_members_shelf_summary">Paslepia kanalo narių sąrašą</string>
   <string name="morphe_hide_posts_shelf_title">Slėpti įrašų lentyną</string>

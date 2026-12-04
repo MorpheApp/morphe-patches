@@ -1,5 +1,7 @@
 <?xml version="1.0" encoding="utf-8"?>
 <!--
+    Copyright 2026 Morphe.
+    https://github.com/MorpheApp/morphe-patches
 
     Strings with new lines must be raw strings where they're wrapped in quotes and new lines are not encoded.
     Raw strings still require escaping embedded double quotes but escaping embedded single quotes is optional.
@@ -666,7 +668,6 @@ Jānorāda subtitru sīkfaili"</string>
   <!-- layout.captions.copyTranscriptPatch -->
   <string name="morphe_captions_in_pip_title">Rādīt titrus attēlā attēlā</string>
   <string name="morphe_copy_transcript_title">Kopēt transkriptu</string>
-  <string name="morphe_copy_transcript_summary">Pievieno pogu transkriptu panelei, kas kopē transkriptu titru valodā</string>
   <string name="morphe_copy_transcript_copied">Transkripcija kopēta starpliktuvē</string>
   <string name="morphe_copy_transcript_empty">Transkripcija nav pieejama</string>
   <string name="morphe_copy_transcript_error">Neizdevās kopēt transkripciju</string>
@@ -674,6 +675,8 @@ Jānorāda subtitru sīkfaili"</string>
   <string name="morphe_copy_transcript_shorts_flyout_summary">Pievieno kopēt transkripciju elementu Shorts izvēlnēm</string>
   <string name="morphe_copy_transcript_timestamps_title">Iekļaut laika zīmējumus</string>
   <string name="morphe_copy_transcript_timestamps_summary">Katra kopētas transkripcijas rinda sākas ar tās laika zīmi</string>
+  <string name="morphe_copy_transcript_chapters_title">Iekļaut nodaļas</string>
+  <string name="morphe_copy_transcript_chapters_summary">Kopētajam transkriptam pirms rindām ir norādīts katras nodaļas nosaukums</string>
   <!-- layout.captions.preferredCaptionLanguagePatch -->
   <string name="morphe_preferred_caption_language_title">Preferredtā subtitru valoda</string>
   <string name="morphe_preferred_caption_language_summary">Katrajam video automātiski izvēlas titru valodu</string>
@@ -799,7 +802,7 @@ Izmaiņas ietver:
   <string name="morphe_feed_card_layout_comments">Komentāri</string>
   <!-- layout.feedrefresh.disableAutoFeedRefreshPatch -->
   <string name="morphe_disable_auto_feed_refresh_title">Aizliegt automātisku plūsmes atjaunināšanu</string>
-  <string name="morphe_disable_auto_feed_refresh_summary">Novērš plūsmu automātisku atjaunināšanu, kad tās kļūst novecotušas</string>
+  <string name="morphe_disable_auto_feed_refresh_summary">Novērš Sākuma un abonementu plūsmu automātisku atjaunināšanu pēc to novecošanas</string>
   <string name="morphe_disable_home_button_feed_refresh_title">Atslēgt sākumpogas plūsmas atjaunināšanu</string>
   <string name="morphe_disable_home_button_feed_refresh_summary">Novērš sākumpage plūsmas atjaunināšanu, kad sākumpoga tiek nospiest divreiz. Plūsma tiek vienkārši uznoredzēta līdz augšai</string>
   <!-- layout.feedviews.feedViewCountPatch -->
@@ -950,6 +953,9 @@ Iestatījumi → Atskaņošana (vai Automātiska atskaņošana) → Automātiski
   <string name="morphe_hide_live_streams_title">Slēpt tiešraides</string>
   <string name="morphe_hide_live_streams_summary">Slēpj video, kas šobrīd ir tiešraidē, sākumlapas plūsmā un meklēšanas rezultātos</string>
   <string name="morphe_hide_medical_panels_title">Slēpt medicīnas paneļus</string>
+  <!-- 'Members only' should be translated using the same localized wording YouTube displays for the badge of the videos. -->
+  <string name="morphe_hide_members_only_videos_title">Slēpt video \"Tikai dalībniekiem\"</string>
+  <string name="morphe_hide_members_only_videos_summary">Slēpj video ar kanāla dalības žēmeļu \"Tikai dalībniekiem\" plūsmās, kanālu lapās un saistītos video, kā arī kanāla filtra joslas pogu \"Tikai dalībniekiem\"</string>
   <string name="morphe_hide_mix_playlists_title">Slēpt miksu atskaņošanas sarakstus</string>
   <string name="morphe_hide_movies_section_title">Slēpt filmu sadaļu</string>
   <!-- 'Notifications' should be translated using the same localized wording YouTube displays for the menu item. -->
@@ -1020,8 +1026,6 @@ Iestatījumi → Atskaņošana (vai Automātiska atskaņošana) → Automātiski
   <string name="morphe_hide_join_button_title">Slēpt pogu \"Pievienoties\"</string>
   <string name="morphe_hide_links_preview_title">Slēpt saišu priekšskatījumu</string>
   <string name="morphe_hide_links_preview_summary">Slēpj noklikšķinājamās tīmekļa saites kanāla galvenajā daļā</string>
-  <string name="morphe_hide_members_only_chip_title">Slēpt marķējumu \"Tikai dalībniekiem\"</string>
-  <string name="morphe_hide_members_only_chip_summary">Slēpj iezīmi \'Tikai dalībniekiem\' kanāla filtru joslā un atlasa iezīmi \'Publiski\'</string>
   <string name="morphe_hide_members_shelf_title">Slēpt dalībnieku plauktu</string>
   <string name="morphe_hide_members_shelf_summary">Slēpj kanāla dalībnieku sarakstu</string>
   <string name="morphe_hide_posts_shelf_title">Slēpt ierakstu plakti</string>

@@ -1,5 +1,7 @@
 <?xml version="1.0" encoding="utf-8"?>
 <!--
+    Copyright 2026 Morphe.
+    https://github.com/MorpheApp/morphe-patches
 
     Strings with new lines must be raw strings where they're wrapped in quotes and new lines are not encoded.
     Raw strings still require escaping embedded double quotes but escaping embedded single quotes is optional.
@@ -156,7 +158,7 @@ Cartella di esportazione: %s"</string>
   <string name="morphe_music_hide_get_premium_label_title">Nascondi l\'etichetta \'Ottieni Music Premium\'</string>
   <string name="morphe_music_hide_music_premium_promotions_title">Nascondi le promozioni di Music Premium</string>
   <!-- layout.hide.general.hideLayoutComponentsPatch -->
-  <string name="morphe_music_hide_audio_video_toggle_title">Nascondi attivatore Audio / Video</string>
+  <string name="morphe_music_hide_ask_for_music_shelf_title">Nascondi sezione \"Richiedi musica\"</string>
   <string name="morphe_music_hide_podcast_episode_download_button_summary">Nasconde il pulsante di download nel programma podcast</string>
   <string name="morphe_music_hide_explore_shelf_title">Nascondi sezione Esplora</string>
   <string name="morphe_music_hide_filter_bar_title">Nascondi barra dei filtri</string>
@@ -167,11 +169,12 @@ Cartella di esportazione: %s"</string>
   <string name="morphe_music_hide_lyrics_panel_category_title">Pannello testi</string>
   <string name="morphe_music_hide_new_from_shelf_title">Nascondi sezione \"Nuovi da...\"</string>
   <string name="morphe_music_hide_playlist_shelves_title">Nascondi sezioni playlist</string>
-  <string name="morphe_music_hide_repeat_button_title">Nascondi pulsante Ripeti</string>
-  <string name="morphe_music_hide_shuffle_button_title">Nascondi pulsante Shuffle</string>
   <string name="morphe_music_hide_speed_dial_shelf_title">Nascondi sezione \"Componi velocemente\"</string>
   <string name="morphe_music_hide_you_may_also_like_section_title">Nascondi la sezione \'Potrebbe piacerti\'</string>
   <string name="morphe_music_hide_your_downloads_shelf_title">Nascondi sezione \"I tuoi download\"</string>
+  <string name="morphe_music_hide_audio_video_toggle_title">Nascondi attivatore Audio / Video</string>
+  <string name="morphe_music_hide_repeat_button_title">Nascondi pulsante Ripeti</string>
+  <string name="morphe_music_hide_shuffle_button_title">Nascondi pulsante Shuffle</string>
   <string name="morphe_music_hide_comments_context_title">Nascondi messaggio di contesto</string>
   <!-- interaction.crossfade.crossfadePatch -->
   <string name="morphe_music_crossfade_screen_title">Dissolvenza incrociata</string>
@@ -695,9 +698,9 @@ Cookie richiesti: SID, HSID, SSID, SAPISID, __Secure-3PAPISID, __Secure-1PAPISID
   <string name="morphe_music_lyrics_local_romanization_dict_failed">Scaricamento non riuscito: disattiva e riattiva per riprovare</string>
   <string name="morphe_music_lyrics_local_romanization_dict_ja_parent">Giapponese</string>
   <string name="morphe_music_lyrics_local_romanization_dict_zh_parent">Cinese</string>
-  <string name="morphe_music_lyrics_local_romanization_dict_kuromoji">Kuromoji (~17 MB) — analizzatore morfologico veloce &amp; ruby</string>
+  <string name="morphe_music_lyrics_local_romanization_dict_kuromoji">Kuromoji (~17 MB) — analizzatore morfologico veloce e ruby</string>
   <string name="morphe_music_lyrics_local_romanization_dict_japanese">SudachiDict (~75 MB) — dizionario completo di parole giapponesi</string>
-  <string name="morphe_music_lyrics_japanese_dict_engine_title">Ordine di priorità &amp; fallback</string>
+  <string name="morphe_music_lyrics_japanese_dict_engine_title">Ordine di priorità e fallback</string>
   <string name="morphe_music_lyrics_japanese_engine_kuromoji_first">Priorità Kuromoji (fallback SudachiDict)</string>
   <string name="morphe_music_lyrics_japanese_engine_sudachi_first">Priorità SudachiDict (fallback Kuromoji)</string>
   <string name="morphe_music_lyrics_custom_font_title">Carattere personalizzato per i testi</string>
@@ -1077,4 +1080,16 @@ Per mantenerlo attivo durante la riproduzione in background, imposta l'utilizzo 
   <string name="morphe_music_audio_video_switch_search_again">Cerca di nuovo</string>
   <string name="morphe_music_audio_video_switch_current_picture">Mostra video corrente</string>
   <string name="morphe_music_audio_video_switch_queue_failed">Impossibile cambiare versione nella coda corrente</string>
+  <!-- video.audio.loudness.smartLoudnessPatch -->
+  <string name="morphe_music_smart_loudness_title">Controllo intelligente del volume</string>
+  <string name="morphe_music_smart_loudness_summary">Aggiunge il controllo intelligente del volume al menu del lettore per modificare il target di volume. Non ha effetto durante lo streaming verso un diffusore Sonos o se la normalizzazione del volume è disabilitata</string>
+  <!-- LKFS is a unit of loudness. %1$d is a negative number. -->
+  <string name="morphe_music_smart_loudness_target_value">%1$d LKFS</string>
+  <string name="morphe_music_smart_loudness_target_title">Target di volume</string>
+  <string name="morphe_music_smart_loudness_max_gain">Boost massimo</string>
+  <string name="morphe_music_smart_loudness_gain_value">+%1$d dB</string>
+  <string name="morphe_music_smart_loudness_gain_warning">Un boost superiore a +3 dB può causare distorsione. Il boost massimo attuale è +%1$d dB</string>
+  <string name="morphe_music_smart_loudness_auto_limit">Riduci automaticamente la distorsione</string>
+  <string name="morphe_music_smart_loudness_auto_limit_summary">Limita il boost a +2 dB. Un boost superiore senza questa opzione deve essere confermato</string>
+  <string name="morphe_music_smart_loudness_confirm_gain">Aumentare il volume delle tracce silenziose fino a +%1$d dB? Le parti più forti vengono compresse e il Crossfade limita le tracce sovrapposte, ma l\'audio può comunque andare in clipping e distorcere.</string>
 </resources>

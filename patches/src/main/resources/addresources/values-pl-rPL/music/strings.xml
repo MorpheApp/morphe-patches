@@ -1,5 +1,7 @@
 <?xml version="1.0" encoding="utf-8"?>
 <!--
+    Copyright 2026 Morphe.
+    https://github.com/MorpheApp/morphe-patches
 
     Strings with new lines must be raw strings where they're wrapped in quotes and new lines are not encoded.
     Raw strings still require escaping embedded double quotes but escaping embedded single quotes is optional.
@@ -156,7 +158,7 @@ Second \"item\" text"</string>
   <string name="morphe_music_hide_get_premium_label_title">Ukryj etykietę \"Kup Music Premium\"</string>
   <string name="morphe_music_hide_music_premium_promotions_title">Ukryj promocje Music Premium</string>
   <!-- layout.hide.general.hideLayoutComponentsPatch -->
-  <string name="morphe_music_hide_audio_video_toggle_title">Ukryj przełącznik Utwór / Teledysk</string>
+  <string name="morphe_music_hide_ask_for_music_shelf_title">Ukryj sekcję \"Poproś o muzykę\"</string>
   <string name="morphe_music_hide_podcast_episode_download_button_summary">Ukrywa przycisk Pobierz w podcaście</string>
   <string name="morphe_music_hide_explore_shelf_title">Ukryj sekcję Odkrywaj</string>
   <string name="morphe_music_hide_filter_bar_title">Ukryj pasek filtrów</string>
@@ -167,11 +169,12 @@ Second \"item\" text"</string>
   <string name="morphe_music_hide_lyrics_panel_category_title">Panel tekstu</string>
   <string name="morphe_music_hide_new_from_shelf_title">Ukryj sekcję \"Nowości od\"</string>
   <string name="morphe_music_hide_playlist_shelves_title">Ukryj sekcje playlist</string>
-  <string name="morphe_music_hide_repeat_button_title">Ukryj przycisk Powtórz</string>
-  <string name="morphe_music_hide_shuffle_button_title">Ukryj przycisk \"Odtwarzaj losowo\"</string>
   <string name="morphe_music_hide_speed_dial_shelf_title">Ukryj sekcję \"Szybkie wybieranie\"</string>
   <string name="morphe_music_hide_you_may_also_like_section_title">Ukryj sekcję \"To też może Ci się spodobać\"</string>
   <string name="morphe_music_hide_your_downloads_shelf_title">Ukryj sekcję \"Pobrane utwory\"</string>
+  <string name="morphe_music_hide_audio_video_toggle_title">Ukryj przełącznik Utwór / Teledysk</string>
+  <string name="morphe_music_hide_repeat_button_title">Ukryj przycisk Powtórz</string>
+  <string name="morphe_music_hide_shuffle_button_title">Ukryj przycisk \"Odtwarzaj losowo\"</string>
   <string name="morphe_music_hide_comments_context_title">Ukryj komunikat kontekstowy</string>
   <!-- interaction.crossfade.crossfadePatch -->
   <string name="morphe_music_crossfade_screen_title">Przenikanie</string>
@@ -277,8 +280,8 @@ Wstrzymanie przenikania, aby obejrzeć teledysk, może skutkować czarnym ekrane
   <string name="morphe_music_ab_loop_toast_end">Koniec pętli ustawiono na %s</string>
   <string name="morphe_music_ab_loop_toast_cleared">Wyczyszczono pętlę</string>
   <!-- interaction.automaticmix.noAutomaticMixPatch -->
-  <string name="morphe_music_no_automatic_mix_title">Brak automatycznego miksowania</string>
-  <string name="morphe_music_no_automatic_mix_summary">Odtwarza pojedynczą piosenkę zamiast rozpoczynać miks. Miks zostanie odtworzony po niej tylko wtedy, gdy włączone jest automatyczne odtwarzanie</string>
+  <string name="morphe_music_no_automatic_mix_title">Bez automatycznej składanki</string>
+  <string name="morphe_music_no_automatic_mix_summary">Odtwarza pojedynczy utwór, zamiast uruchamiać składankę. Składanka włączy się po nim tylko wtedy, gdy włączone jest autoodtwarzanie</string>
   <!-- interaction.playlisttracktap.playlistTrackTapPatch -->
   <string name="morphe_music_playlist_track_tap_action_title">Działanie po dotknięciu utworu na playliście</string>
   <string name="morphe_music_playlist_track_tap_action_entry_default">Odtwórz playlistę</string>
@@ -780,7 +783,7 @@ Wymagane ciasteczka: SID, HSID, SSID, SAPISID, __Secure-3PAPISID, __Secure-1PAPI
   <string name="morphe_music_lyrics_share_text_color">Kolor tekstu utworu</string>
   <string name="morphe_music_lyrics_share_photo_failed">Nie udało się wczytać wybranego obrazu</string>
   <string name="morphe_music_lyrics_share_card_cta">Udostępnij kartę</string>
-  <string name="morphe_music_lyrics_copy_text_cta">Kopiuj tekst</string>
+  <string name="morphe_music_lyrics_copy_text_cta">Skopiuj tekst</string>
   <string name="morphe_music_lyrics_share_back">Wróć do wyboru tekstu</string>
   <string name="morphe_music_lyrics_share_loading_photo">Wczytywanie zdjęcia...</string>
   <string name="morphe_music_lyrics_share_preparing">Tworzenie karty...</string>
@@ -1074,12 +1077,24 @@ Teksty pochodzą z zewnętrznych usług, które nie są powiązane z Morphe, prz
   <string name="morphe_music_open_music_links_searching">Wyszukiwanie w YouTube Music</string>
   <string name="morphe_music_open_music_links_not_found">Nie znaleziono w YouTube Music</string>
   <string name="morphe_music_open_music_links_no_link">Nie znaleziono linku Spotify, Apple Music ani Deezer</string>
-  <string name="morphe_music_background_audio_video_search_title">Wyszukiwanie w tle</string>
-  <string name="morphe_music_background_audio_video_search_summary">Szuka drugiej wersji każdego utworu podczas jego odtwarzania, aby przełączanie było szybsze, a kropka na przełączniku informowała o znalezieniu teledysku. Zużywa więcej danych i baterii</string>
-  <string name="morphe_music_background_audio_video_wifi_only_title">Wyszukuj tylko przez Wi-Fi</string>
-  <string name="morphe_music_background_audio_video_wifi_only_summary">Wyszukiwanie w tle jest wstrzymane przy danych komórkowych. Dotknięcie przełącznika nadal uruchamia wyszukiwanie</string>
+  <string name="morphe_music_background_audio_video_search_title">Szukaj w tle</string>
+  <string name="morphe_music_background_audio_video_search_summary">Szuka drugiej wersji każdego utworu podczas jego odtwarzania, dzięki czemu przełączanie jest szybsze, a kropka na przełączniku wskazuje znalezienie teledysku. Zużywa więcej danych i baterii</string>
+  <string name="morphe_music_background_audio_video_wifi_only_title">Szukaj tylko przez Wi-Fi</string>
+  <string name="morphe_music_background_audio_video_wifi_only_summary">Wyszukiwanie w tle jest wstrzymywane przy danych komórkowych. Dotknięcie przełącznika nadal uruchamia wyszukiwanie</string>
   <string name="morphe_music_audio_video_switch_versions">Wybierz wersję</string>
   <string name="morphe_music_audio_video_switch_search_again">Szukaj ponownie</string>
-  <string name="morphe_music_audio_video_switch_current_picture">Pokaż bieżące wideo</string>
+  <string name="morphe_music_audio_video_switch_current_picture">Pokaż bieżący film</string>
   <string name="morphe_music_audio_video_switch_queue_failed">Nie udało się przełączyć wersji w bieżącej kolejce</string>
+  <!-- video.audio.loudness.smartLoudnessPatch -->
+  <string name="morphe_music_smart_loudness_title">Inteligentna kontrola głośności</string>
+  <string name="morphe_music_smart_loudness_summary">Dodaje inteligentną kontrolę głośności do menu odtwarzacza, aby zmienić docelową głośność. Nie działa podczas przesyłania na głośnik Sonos ani przy wyłączonej normalizacji głośności</string>
+  <!-- LKFS is a unit of loudness. %1$d is a negative number. -->
+  <string name="morphe_music_smart_loudness_target_value">%1$d LKFS</string>
+  <string name="morphe_music_smart_loudness_target_title">Docelowa głośność</string>
+  <string name="morphe_music_smart_loudness_max_gain">Maksymalne wzmocnienie</string>
+  <string name="morphe_music_smart_loudness_gain_value">+%1$d dB</string>
+  <string name="morphe_music_smart_loudness_gain_warning">Wzmocnienie powyżej +3 dB może powodować zniekształcenia. Obecne maksymalne wzmocnienie to +%1$d dB</string>
+  <string name="morphe_music_smart_loudness_auto_limit">Automatycznie redukuj zniekształcenia</string>
+  <string name="morphe_music_smart_loudness_auto_limit_summary">Ogranicza wzmocnienie do +2 dB. Wyższe wzmocnienie bez tej opcji wymaga potwierdzenia</string>
+  <string name="morphe_music_smart_loudness_confirm_gain">Wzmocnić ciche utwory do +%1$d dB? Głośne fragmenty są kompresowane, a przenikanie ogranicza nakładające się utwory, ale dźwięk nadal może być przesterowany i zniekształcony.</string>
 </resources>

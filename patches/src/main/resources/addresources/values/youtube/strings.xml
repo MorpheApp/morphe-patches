@@ -1,4 +1,6 @@
 <!--
+    Copyright 2026 Morphe.
+    https://github.com/MorpheApp/morphe-patches
 
     Strings with new lines must be raw strings where they're wrapped in quotes and new lines are not encoded.
     Raw strings still require escaping embedded double quotes but escaping embedded single quotes is optional.
@@ -902,7 +904,7 @@ Discovery sends the video ID, not YouTube cookies or account credentials. Captio
 
 A transcript must be available. SRT and WebVTT use its available timestamps; exported files do not reproduce all visual publisher effects."</string>
     <string name="morphe_copy_transcript_title">Copy transcript</string>
-    <string name="morphe_copy_transcript_summary">Adds a button to the transcript panel that copies the transcript in the language of the captions</string>
+    <string name="morphe_copy_transcript_summary">Adds a button to the transcript panel that copies the transcript in the language the panel opens with. Long press the button to change the options and language of one copy</string>
     <string name="morphe_copy_transcript_copied">Transcript copied to clipboard</string>
     <string name="morphe_copy_transcript_empty">No transcript available</string>
     <string name="morphe_copy_transcript_error">Could not copy transcript</string>
@@ -910,6 +912,10 @@ A transcript must be available. SRT and WebVTT use its available timestamps; exp
     <string name="morphe_copy_transcript_shorts_flyout_summary">Adds a Copy transcript item to the menus of Shorts</string>
     <string name="morphe_copy_transcript_timestamps_title">Include timestamps</string>
     <string name="morphe_copy_transcript_timestamps_summary">Each line of a copied transcript starts with its time</string>
+    <string name="morphe_copy_transcript_chapters_title">Include chapters</string>
+    <string name="morphe_copy_transcript_chapters_summary">A copied transcript has the title of each chapter before its lines</string>
+    <string name="morphe_copy_transcript_language_title">Language</string>
+    <string name="morphe_copy_transcript_auto_generated">%s (auto-generated)</string>
 
     <!-- layout.captions.preferredCaptionLanguagePatch -->
     <string name="morphe_preferred_caption_language_title">Preferred caption language</string>
@@ -1091,7 +1097,7 @@ Changes include:
 
     <!-- layout.feedrefresh.disableAutoFeedRefreshPatch -->
     <string name="morphe_disable_auto_feed_refresh_title">Disable auto feed refresh</string>
-    <string name="morphe_disable_auto_feed_refresh_summary">Prevents feeds from refreshing automatically after they become outdated</string>
+    <string name="morphe_disable_auto_feed_refresh_summary">Prevents the Home and Subscriptions feeds from refreshing automatically after they become outdated</string>
     <string name="morphe_disable_home_button_feed_refresh_title">Disable Home button feed refresh</string>
     <string name="morphe_disable_home_button_feed_refresh_summary">Prevents the Home feed from refreshing when the Home button is tapped twice. The feed is only scrolled to the top</string>
 
@@ -1250,6 +1256,9 @@ Settings → Playback (or Autoplay) → Autoplay next video"</string>
     <string name="morphe_hide_live_streams_title">Hide live streams</string>
     <string name="morphe_hide_live_streams_summary">Hides videos that are live now in the home feed and search results</string>
     <string name="morphe_hide_medical_panels_title">Hide medical panels</string>
+    <!-- 'Members only' should be translated using the same localized wording YouTube displays for the badge of the videos. -->
+    <string name="morphe_hide_members_only_videos_title">Hide \'Members only\' videos</string>
+    <string name="morphe_hide_members_only_videos_summary">Hides videos with the \'Members only\' badge of channel memberships in the feeds, channel pages and related videos, and the \'Members only\' chip of the channel filter bar</string>
     <string name="morphe_hide_mix_playlists_title">Hide mix playlists</string>
     <string name="morphe_hide_movies_section_title">Hide movies section</string>
     <!-- 'Notifications' should be translated using the same localized wording YouTube displays for the menu item. -->
@@ -1321,8 +1330,6 @@ Settings → Playback (or Autoplay) → Autoplay next video"</string>
     <string name="morphe_hide_join_button_title">Hide Join button</string>
     <string name="morphe_hide_links_preview_title">Hide links preview</string>
     <string name="morphe_hide_links_preview_summary">Hides the clickable web links in the channel header</string>
-    <string name="morphe_hide_members_only_chip_title">Hide \'Members only\' chip</string>
-    <string name="morphe_hide_members_only_chip_summary">Hides the \'Members only\' chip in the channel filter bar and selects the \'Public\' chip</string>
     <string name="morphe_hide_members_shelf_title">Hide members shelf</string>
     <string name="morphe_hide_members_shelf_summary">Hides the list of channel members</string>
     <string name="morphe_hide_posts_shelf_title">Hide posts shelf</string>

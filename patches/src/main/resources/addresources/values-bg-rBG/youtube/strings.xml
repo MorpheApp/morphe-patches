@@ -1,5 +1,7 @@
 <?xml version="1.0" encoding="utf-8"?>
 <!--
+    Copyright 2026 Morphe.
+    https://github.com/MorpheApp/morphe-patches
 
     Strings with new lines must be raw strings where they're wrapped in quotes and new lines are not encoded.
     Raw strings still require escaping embedded double quotes but escaping embedded single quotes is optional.
@@ -666,7 +668,6 @@ Second \"item\" text"</string>
   <!-- layout.captions.copyTranscriptPatch -->
   <string name="morphe_captions_in_pip_title">Показване на надписи в режим „картина в картина“</string>
   <string name="morphe_copy_transcript_title">Копиране на транскрипцията</string>
-  <string name="morphe_copy_transcript_summary">Добавя бутон към панела с транскрипция, който копира транскрипцията на езика на субтитрите</string>
   <string name="morphe_copy_transcript_copied">Транскрипцията е копирана в клипборда</string>
   <string name="morphe_copy_transcript_empty">Няма налична транскрипция</string>
   <string name="morphe_copy_transcript_error">Транскрипцията не можа да бъде копирана</string>
@@ -674,6 +675,8 @@ Second \"item\" text"</string>
   <string name="morphe_copy_transcript_shorts_flyout_summary">Добавя елемент „Копиране на транскрипцията“ в менютата на Shorts</string>
   <string name="morphe_copy_transcript_timestamps_title">Включване на времеви отпечатъци</string>
   <string name="morphe_copy_transcript_timestamps_summary">Всеки ред от копираната транскрипция започва с времево menandване</string>
+  <string name="morphe_copy_transcript_chapters_title">Включване на глави</string>
+  <string name="morphe_copy_transcript_chapters_summary">Копираният транскрипт съдържа заглавието на всяка глава преди съответните редове</string>
   <!-- layout.captions.preferredCaptionLanguagePatch -->
   <string name="morphe_preferred_caption_language_title">Предпочитан език за субтитри</string>
   <string name="morphe_preferred_caption_language_summary">Автоматично избира език за субтитрите на всяко видео</string>
@@ -799,7 +802,7 @@ Second \"item\" text"</string>
   <string name="morphe_feed_card_layout_comments">Коментари</string>
   <!-- layout.feedrefresh.disableAutoFeedRefreshPatch -->
   <string name="morphe_disable_auto_feed_refresh_title">Изключване на автоматичното опресняване на емисията</string>
-  <string name="morphe_disable_auto_feed_refresh_summary">Предотвратява автоматичното опресняване на емисиите, след като остареят</string>
+  <string name="morphe_disable_auto_feed_refresh_summary">Предотвратява автоматичното опресняване на фидовете \"Начало\" и \"Абонаменти\", след като те станат остарели</string>
   <string name="morphe_disable_home_button_feed_refresh_title">Деактивиране на опресняването на фийда чрез бутона Начало</string>
   <string name="morphe_disable_home_button_feed_refresh_summary">Предотвратява опресняването на началния фийд, когато бутонът Начало бъде докоснат два пъти. Фийдът само се скролва до най-горе</string>
   <!-- layout.feedviews.feedViewCountPatch -->
@@ -950,6 +953,9 @@ Second \"item\" text"</string>
   <string name="morphe_hide_live_streams_title">Скриване на потоците на живо</string>
   <string name="morphe_hide_live_streams_summary">Скрива видеоклиповете, които са на живо в момента, в началната емисия и в резултатите от търсенето</string>
   <string name="morphe_hide_medical_panels_title">Скриване на медицинските панели</string>
+  <!-- 'Members only' should be translated using the same localized wording YouTube displays for the badge of the videos. -->
+  <string name="morphe_hide_members_only_videos_title">Скрий видеата „Само за спонсори“</string>
+  <string name="morphe_hide_members_only_videos_summary">Скрива видеата с баджа „Само за спонсори“ на членствата в каналите в фидовете, страниците на каналите и свързаните видеа, както и чипа „Само за спонсори“ в лентата с филтри на канала</string>
   <string name="morphe_hide_mix_playlists_title">Скриване на микс плейлист</string>
   <string name="morphe_hide_movies_section_title">Скриване на раздела за филми</string>
   <!-- 'Notifications' should be translated using the same localized wording YouTube displays for the menu item. -->
@@ -1020,8 +1026,6 @@ Second \"item\" text"</string>
   <string name="morphe_hide_join_button_title">Скриване на бутона \'Присъедини се\'</string>
   <string name="morphe_hide_links_preview_title">Скрийте преглед на връзки</string>
   <string name="morphe_hide_links_preview_summary">Скрива кликабилните уеб връзки в горната част на канала</string>
-  <string name="morphe_hide_members_only_chip_title">Скриване на значката „Само за членове“</string>
-  <string name="morphe_hide_members_only_chip_summary">Скрива чипа \"Само за членове\" в лентата с филтри на канала и избира чипа \"Публични\"</string>
   <string name="morphe_hide_members_shelf_title">Скрийте рафта с членове</string>
   <string name="morphe_hide_members_shelf_summary">Скрива списъка с членове на канала</string>
   <string name="morphe_hide_posts_shelf_title">Скриване на рафта с публикации</string>

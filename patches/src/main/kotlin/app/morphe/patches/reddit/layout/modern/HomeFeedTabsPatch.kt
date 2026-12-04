@@ -13,6 +13,7 @@ import app.morphe.patcher.patch.patch
 import app.morphe.patcher.util.addInstructionsAtControlFlowLabel
 import app.morphe.patches.reddit.misc.settings.settingsPatch
 import app.morphe.patches.reddit.misc.version.is_2026_43_0_or_greater
+import app.morphe.patches.reddit.misc.version.is_2026_49_0_or_greater
 import app.morphe.patches.reddit.misc.version.versionCheckPatch
 import app.morphe.patches.reddit.shared.Constants.COMPATIBILITY_REDDIT
 import app.morphe.util.findInstructionIndicesReversedOrThrow
@@ -63,17 +64,33 @@ val homeFeedTabsPatch = patch(
         }
 
         // Show the Popular tab without its experiment flag, and also to signed out users.
-        PopularHomeTabFingerprint.method.addInstructions(
-            0,
-            """
-                invoke-static { }, $EXTENSION_CLASS->showHomeFeedTabs()Z
-                move-result v0
-                if-eqz v0, :tabs_off
-                return v0
-                :tabs_off
-                nop
-            """
-        )
+        if (is_2026_49_0_or_greater) {
+            // The non sticky variant shows the tab, but does not open the app on it.
+            PopularHomeTabVariantFingerprint.method.addInstructions(
+                0,
+                """
+                    invoke-static { }, $EXTENSION_CLASS->showHomeFeedTabs()Z
+                    move-result v0
+                    if-eqz v0, :tabs_off
+                    sget-object v0, $POPULAR_HOME_TAB_VARIANT_CLASS->NON_STICKY:$POPULAR_HOME_TAB_VARIANT_CLASS
+                    return-object v0
+                    :tabs_off
+                    nop
+                """
+            )
+        } else {
+            PopularHomeTabFingerprint.method.addInstructions(
+                0,
+                """
+                    invoke-static { }, $EXTENSION_CLASS->showHomeFeedTabs()Z
+                    move-result v0
+                    if-eqz v0, :tabs_off
+                    return v0
+                    :tabs_off
+                    nop
+                """
+            )
+        }
 
         PagerSwipeEnabledFingerprint.method.apply {
             findInstructionIndicesReversedOrThrow(Opcode.RETURN).forEach { index ->

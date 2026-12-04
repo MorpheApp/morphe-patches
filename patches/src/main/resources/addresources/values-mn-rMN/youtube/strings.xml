@@ -1,5 +1,7 @@
 <?xml version="1.0" encoding="utf-8"?>
 <!--
+    Copyright 2026 Morphe.
+    https://github.com/MorpheApp/morphe-patches
 
     Strings with new lines must be raw strings where they're wrapped in quotes and new lines are not encoded.
     Raw strings still require escaping embedded double quotes but escaping embedded single quotes is optional.
@@ -666,7 +668,6 @@ Second \"item\" text"</string>
   <!-- layout.captions.copyTranscriptPatch -->
   <string name="morphe_captions_in_pip_title">Дүрсэн зураг доторх хадмал гарчгийг харуулах</string>
   <string name="morphe_copy_transcript_title">Тэмдэглэлийг хуулах</string>
-  <string name="morphe_copy_transcript_summary">Тэмдэглэлийн хэсэгт хадгалагдсан хэл дээрх тэмдэглэлийг хуулах товчийг нэмнэ</string>
   <string name="morphe_copy_transcript_copied">Транскрипт хуулах самбарт хуулагдлаа</string>
   <string name="morphe_copy_transcript_empty">Боломжтой транскрипт байхгүй байна</string>
   <string name="morphe_copy_transcript_error">Транскриптыг хуулж чадсангүй</string>
@@ -674,6 +675,8 @@ Second \"item\" text"</string>
   <string name="morphe_copy_transcript_shorts_flyout_summary">Shorts цэснүүдэд \"Транскрипт хуулах\" гэсэн зүйл нэмнэ</string>
   <string name="morphe_copy_transcript_timestamps_title">Цаг хугацааг багтаах</string>
   <string name="morphe_copy_transcript_timestamps_summary">Хуулсан транскриптын мөр бүр цаг хугацаагаараа эхэлнэ</string>
+  <string name="morphe_copy_transcript_chapters_title">Бүлгүүдийг багтаах</string>
+  <string name="morphe_copy_transcript_chapters_summary">Хуулбарласан хэвлэлд бүлэг бүрийн гарчиг мөрүүдийнх нь өмнө байрлана</string>
   <!-- layout.captions.preferredCaptionLanguagePatch -->
   <string name="morphe_preferred_caption_language_title">Тохиромжтой хадмал орчуулгын хэл</string>
   <string name="morphe_preferred_caption_language_summary">Бичлэг бүрт хадмал орчуулгын хэлийг автоматаар сонгоно</string>
@@ -799,7 +802,7 @@ Second \"item\" text"</string>
   <string name="morphe_feed_card_layout_comments">Сэтгэгдэл</string>
   <!-- layout.feedrefresh.disableAutoFeedRefreshPatch -->
   <string name="morphe_disable_auto_feed_refresh_title">Feed-ийн авто шинэчлэлтийг идэвхгүй болгох</string>
-  <string name="morphe_disable_auto_feed_refresh_summary">Feed-үүдийг хуучирсны дараа автоматаар шинэчлэгдэхээс сэргийлнэ</string>
+  <string name="morphe_disable_auto_feed_refresh_summary">Нүүр болон Бүртгэлийн feed-ууд хуучирсны дараа автоматаар шинэчлэгдэхийг зогсооно</string>
   <string name="morphe_disable_home_button_feed_refresh_title">Нүүр хуудасны товчлуур дээрх feed шинэчлэлтийг идэвхгүй болгох</string>
   <string name="morphe_disable_home_button_feed_refresh_summary">Нүүр хуудасны товчлуур дээр хоёр удаа дарах үед Нүүр хуудасны feed шинэчлэгдэхээс сэргийлнэ. Feed зөвхөн дээшээ гүйлгэгдэнэ</string>
   <!-- layout.feedviews.feedViewCountPatch -->
@@ -950,6 +953,9 @@ Second \"item\" text"</string>
   <string name="morphe_hide_live_streams_title">Шууд дамжуулалтыг нуух</string>
   <string name="morphe_hide_live_streams_summary">Нүүр хуудасны фийд болон хайлтын үр дүнгээс одоо шууд дамжуулж буй видеонуудыг нууна</string>
   <string name="morphe_hide_medical_panels_title">Эрүүл мэндийн мэдээллийн хэсгийг нуух</string>
+  <!-- 'Members only' should be translated using the same localized wording YouTube displays for the badge of the videos. -->
+  <string name="morphe_hide_members_only_videos_title">\'Зөвхөн гишүүдэд\' зориулсан видеог нуух</string>
+  <string name="morphe_hide_members_only_videos_summary">Feed, сувгийн хуудас болон холбоотой видеонууд дээрх сувгийн гишүүнчлэлийн \'Зөвхөн гишүүдэд\' тэмдэгтэй видеонууд болон сувгийн шүүлтүүрийн хэсэг дээрх \'Зөвхөн гишүүдэд\' гэсэн чипійг нууна</string>
   <string name="morphe_hide_mix_playlists_title">Микс тоглолтын жагсаалтуудыг нуух</string>
   <string name="morphe_hide_movies_section_title">Кино хэсгийг нуух</string>
   <!-- 'Notifications' should be translated using the same localized wording YouTube displays for the menu item. -->
@@ -1020,8 +1026,6 @@ Second \"item\" text"</string>
   <string name="morphe_hide_join_button_title">Нэгдэх товчийг нуух</string>
   <string name="morphe_hide_links_preview_title">Холбоосын урьдчилан харахыг нуух</string>
   <string name="morphe_hide_links_preview_summary">Сувгийн толгой хэсэгт байх дарж орж болох вэб холбоосуудыг нууна</string>
-  <string name="morphe_hide_members_only_chip_title">\'Зөвхөн гишүүд\'-ийн тэмдэглэгээг нуух</string>
-  <string name="morphe_hide_members_only_chip_summary">Суваг шүүлтүүрийн хэсгээс \"Зөвхөн гишүүдэд\" чипийг нууж, \"Нийтийн\" чипийг сонгоно</string>
   <string name="morphe_hide_members_shelf_title">Гишүүдийн хэсгийг нуух</string>
   <string name="morphe_hide_members_shelf_summary">Сувгийн гишүүдийн жагсаалтыг нууна</string>
   <string name="morphe_hide_posts_shelf_title">Постуудын хэсгийг нуух</string>

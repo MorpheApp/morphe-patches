@@ -1,5 +1,7 @@
 <?xml version="1.0" encoding="utf-8"?>
 <!--
+    Copyright 2026 Morphe.
+    https://github.com/MorpheApp/morphe-patches
 
     Strings with new lines must be raw strings where they're wrapped in quotes and new lines are not encoded.
     Raw strings still require escaping embedded double quotes but escaping embedded single quotes is optional.
@@ -156,7 +158,7 @@ Pasta de exportação: %s"</string>
   <string name="morphe_music_hide_get_premium_label_title">Ocultar o rótulo \"Obter Music Premium\"</string>
   <string name="morphe_music_hide_music_premium_promotions_title">Ocultar promoções Morphe Music Premium</string>
   <!-- layout.hide.general.hideLayoutComponentsPatch -->
-  <string name="morphe_music_hide_audio_video_toggle_title">Ocultar alternância de áudio/vídeo</string>
+  <string name="morphe_music_hide_ask_for_music_shelf_title">Ocultar estante \"Pedir música\"</string>
   <string name="morphe_music_hide_podcast_episode_download_button_summary">Oculta o botão de transferência no podcast</string>
   <string name="morphe_music_hide_explore_shelf_title">Ocultar prateleira Explorar</string>
   <string name="morphe_music_hide_filter_bar_title">Ocultar barra de filtro</string>
@@ -167,11 +169,12 @@ Pasta de exportação: %s"</string>
   <string name="morphe_music_hide_lyrics_panel_category_title">Painel de letras</string>
   <string name="morphe_music_hide_new_from_shelf_title">Ocultar prateleira \'Novo de\'</string>
   <string name="morphe_music_hide_playlist_shelves_title">Ocultar prateleiras de playlist</string>
-  <string name="morphe_music_hide_repeat_button_title">Ocultar botão Repetir</string>
-  <string name="morphe_music_hide_shuffle_button_title">Ocultar botão Aleatório</string>
   <string name="morphe_music_hide_speed_dial_shelf_title">Ocultar prateleira \'Discagem rápida\'</string>
   <string name="morphe_music_hide_you_may_also_like_section_title">Ocultar seção \'Você também pode gostar\'</string>
   <string name="morphe_music_hide_your_downloads_shelf_title">Ocultar estante \"Seus downloads\"</string>
+  <string name="morphe_music_hide_audio_video_toggle_title">Ocultar alternância de áudio/vídeo</string>
+  <string name="morphe_music_hide_repeat_button_title">Ocultar botão Repetir</string>
+  <string name="morphe_music_hide_shuffle_button_title">Ocultar botão Aleatório</string>
   <string name="morphe_music_hide_comments_context_title">Ocultar mensagem de contexto</string>
   <!-- interaction.crossfade.crossfadePatch -->
   <string name="morphe_music_crossfade_screen_title">Desvanecimento em cruz</string>
@@ -1082,4 +1085,16 @@ Para que continue a funcionar durante a reprodução em segundo plano, defina a 
   <string name="morphe_music_audio_video_switch_search_again">Pesquisar novamente</string>
   <string name="morphe_music_audio_video_switch_current_picture">Mostrar vídeo atual</string>
   <string name="morphe_music_audio_video_switch_queue_failed">Não foi possível alternar versões na fila atual</string>
+  <!-- video.audio.loudness.smartLoudnessPatch -->
+  <string name="morphe_music_smart_loudness_title">Controle de volume inteligente</string>
+  <string name="morphe_music_smart_loudness_summary">Adiciona o Controle de volume inteligente ao menu do player para alterar o alvo de volume. Não tem efeito durante a transmissão para um alto-falante Sonos ou com a normalização de volume desativada</string>
+  <!-- LKFS is a unit of loudness. %1$d is a negative number. -->
+  <string name="morphe_music_smart_loudness_target_value">%1$d LKFS</string>
+  <string name="morphe_music_smart_loudness_target_title">Alvo de volume</string>
+  <string name="morphe_music_smart_loudness_max_gain">Aumento máximo</string>
+  <string name="morphe_music_smart_loudness_gain_value">+%1$d dB</string>
+  <string name="morphe_music_smart_loudness_gain_warning">Um aumento acima de +3 dB pode causar distorção. O aumento máximo atual é +%1$d dB</string>
+  <string name="morphe_music_smart_loudness_auto_limit">Reduzir a distorção automaticamente</string>
+  <string name="morphe_music_smart_loudness_auto_limit_summary">Limita o aumento a +2 dB. Um aumento maior sem isso precisa ser confirmado</string>
+  <string name="morphe_music_smart_loudness_confirm_gain">Aumentar faixas silenciosas em até +%1$d dB? Partes altas são comprimidas e o Crossfade limita a sobreposição de faixas, mas o áudio ainda pode clipar e distorcer.</string>
 </resources>

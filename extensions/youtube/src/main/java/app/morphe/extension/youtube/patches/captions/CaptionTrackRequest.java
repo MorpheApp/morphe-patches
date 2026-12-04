@@ -9,6 +9,9 @@
 
 package app.morphe.extension.youtube.patches.captions;
 
+import androidx.annotation.Nullable;
+import static app.morphe.extension.youtube.patches.captions.AutoTranslateCaptionsPatch.getLanguageKey;
+
 import org.json.JSONArray;
 import org.json.JSONException;
 import org.json.JSONObject;
@@ -22,6 +25,7 @@ import java.net.URI;
 import java.nio.charset.StandardCharsets;
 import java.util.ArrayList;
 import java.util.List;
+import java.util.Locale;
 
 import app.morphe.extension.shared.Logger;
 import app.morphe.extension.shared.Utils;
@@ -50,6 +54,9 @@ public final class CaptionTrackRequest {
      * @param translatable If the track can be machine translated with a {@code tlang} parameter.
      */
     public record Track(String url, String languageCode, boolean automatic, boolean translatable) {
+        public Track(String url, String languageCode, boolean automatic) {
+            this(url, languageCode, automatic, false);
+        }
         /**
          * @return If the track is an AI enhanced variant of an auto-generated track.
          */
@@ -64,6 +71,29 @@ public final class CaptionTrackRequest {
     public record Captions(List<Track> tracks, int defaultIndex) {
         public Captions {
             tracks = List.copyOf(tracks);
+        }
+        /**
+         * The track the transcript panel opens with, which YouTube picks on its servers:
+         * an uploaded track of the app language, otherwise the default track.
+         * Auto-generated tracks of the app language are skipped, because AI dubbed videos have
+         * one for every dubbed language while the panel shows the original language.
+         * <p>
+         * A language selected in the panel menu is not followed. The panel then requests the
+         * transcript with only a server token, so the language is not known here.
+         *
+         * @return The track, or null if there are no tracks.
+         */
+        @Nullable
+        public Track transcriptTrack(Locale appLocale) {
+            if (tracks.isEmpty()) return null;
+
+            String appLanguage = getLanguageKey(appLocale.toLanguageTag());
+            for (Track track : tracks) {
+                if (!track.automatic() && appLanguage.equals(getLanguageKey(track.languageCode()))) {
+                    return track;
+                }
+            }
+            return tracks.get(Math.max(defaultIndex, 0));
         }
     }
 
@@ -104,10 +134,15 @@ public final class CaptionTrackRequest {
             try (OutputStream output = connection.getOutputStream()) {
                 output.write(body.toString().getBytes(StandardCharsets.UTF_8));
             }
-            renderer = readJson(connection).optJSONObject("captions");
+            renderer = readJson(connection);
         } finally {
             connection.disconnect();
         }
+        return parseCaptions(renderer);
+    }
+
+    static Captions parseCaptions(JSONObject playerResponse) throws JSONException {
+        JSONObject renderer = playerResponse.optJSONObject("captions");
         if (renderer != null) {
             renderer = renderer.optJSONObject("playerCaptionsTracklistRenderer");
         }
@@ -135,6 +170,9 @@ public final class CaptionTrackRequest {
             JSONObject audioTrack = audioTracks.optJSONObject(renderer.optInt("defaultAudioTrackIndex"));
             if (audioTrack != null && audioTrack.optBoolean("hasDefaultTrack")) {
                 defaultIndex = audioTrack.optInt("defaultCaptionTrackIndex", -1);
+            } else if (audioTrack != null) {
+                JSONArray indices = audioTrack.optJSONArray("captionTrackIndices");
+                if (indices != null) defaultIndex = indices.optInt(0, -1);
             }
         }
 

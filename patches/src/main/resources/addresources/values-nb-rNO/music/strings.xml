@@ -1,5 +1,7 @@
 <?xml version="1.0" encoding="utf-8"?>
 <!--
+    Copyright 2026 Morphe.
+    https://github.com/MorpheApp/morphe-patches
 
     Strings with new lines must be raw strings where they're wrapped in quotes and new lines are not encoded.
     Raw strings still require escaping embedded double quotes but escaping embedded single quotes is optional.
@@ -156,7 +158,7 @@ Eksportmappe: %s"</string>
   <string name="morphe_music_hide_get_premium_label_title">Skjul «Skaff Music Premium»-etikett</string>
   <string name="morphe_music_hide_music_premium_promotions_title">Skjul Music Premium-kampanjer</string>
   <!-- layout.hide.general.hideLayoutComponentsPatch -->
-  <string name="morphe_music_hide_audio_video_toggle_title">Skjul Lyd-/Video-bryter</string>
+  <string name="morphe_music_hide_ask_for_music_shelf_title">Skjul hylle for \"Be om musikk\"</string>
   <string name="morphe_music_hide_podcast_episode_download_button_summary">Skjuler nedlastingsknappen i podkastprogrammet</string>
   <string name="morphe_music_hide_explore_shelf_title">Skjul Utforsk-hyllen</string>
   <string name="morphe_music_hide_filter_bar_title">Skjul filterlinjen</string>
@@ -167,11 +169,12 @@ Eksportmappe: %s"</string>
   <string name="morphe_music_hide_lyrics_panel_category_title">Tekstpanel</string>
   <string name="morphe_music_hide_new_from_shelf_title">Skjul \'Nytt fra\'-hyllen</string>
   <string name="morphe_music_hide_playlist_shelves_title">Skjul spillelistehyller</string>
-  <string name="morphe_music_hide_repeat_button_title">Skjul gjenta-knappen</string>
-  <string name="morphe_music_hide_shuffle_button_title">Skjul bland-knappen</string>
   <string name="morphe_music_hide_speed_dial_shelf_title">Skjul \'Raskt valg\'-hyllen</string>
   <string name="morphe_music_hide_you_may_also_like_section_title">Skjul \"Du vil kanskje også like\"-delen</string>
   <string name="morphe_music_hide_your_downloads_shelf_title">Skjul hyllen \"Dine nedlastinger\"</string>
+  <string name="morphe_music_hide_audio_video_toggle_title">Skjul Lyd-/Video-bryter</string>
+  <string name="morphe_music_hide_repeat_button_title">Skjul gjenta-knappen</string>
+  <string name="morphe_music_hide_shuffle_button_title">Skjul bland-knappen</string>
   <string name="morphe_music_hide_comments_context_title">Skjul kontekstmelding</string>
   <!-- interaction.crossfade.crossfadePatch -->
   <string name="morphe_music_crossfade_screen_title">Overgang</string>
@@ -1082,4 +1085,16 @@ For at dette skal fungere under avspilling i bakgrunnen, må batteribruken for Y
   <string name="morphe_music_audio_video_switch_search_again">Søk igjen</string>
   <string name="morphe_music_audio_video_switch_current_picture">Vis gjeldende video</string>
   <string name="morphe_music_audio_video_switch_queue_failed">Kunne ikke bytte versjoner i gjeldende kø</string>
+  <!-- video.audio.loudness.smartLoudnessPatch -->
+  <string name="morphe_music_smart_loudness_title">Smart lydstyrkekontroll</string>
+  <string name="morphe_music_smart_loudness_summary">Legger til Smart lydstyrkekontroll i spiller-menyen for å endre målet for lydstyrke. Har ingen effekt ved strømming til en Sonos-høyttaler eller når normalisering av lydstyrke er deaktivert</string>
+  <!-- LKFS is a unit of loudness. %1$d is a negative number. -->
+  <string name="morphe_music_smart_loudness_target_value">%1$d LKFS</string>
+  <string name="morphe_music_smart_loudness_target_title">Mål for lydstyrke</string>
+  <string name="morphe_music_smart_loudness_max_gain">Maksimal forsterkning</string>
+  <string name="morphe_music_smart_loudness_gain_value">+%1$d dB</string>
+  <string name="morphe_music_smart_loudness_gain_warning">En forsterkning over +3 dB kan forårsake forvrengning. Gjeldende maksimal forsterkning er +%1$d dB</string>
+  <string name="morphe_music_smart_loudness_auto_limit">Reduser forvrengning automatisk</string>
+  <string name="morphe_music_smart_loudness_auto_limit_summary">Begrenser forsterkningen til +2 dB. En høyere forsterkning uten dette må bekreftes</string>
+  <string name="morphe_music_smart_loudness_confirm_gain">Forsterkne lave spor med opptil +%1$d dB? Høye partier komprimeres og Crossfade begrenser overlappende spor, men lyden kan fortsatt klippe og forvrenges.</string>
 </resources>

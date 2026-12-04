@@ -1,6 +1,8 @@
 <?xml version="1.0" encoding="utf-8"?>
 <!-- Shared with YouTube and YT Music -->
 <!--
+    Copyright 2026 Morphe.
+    https://github.com/MorpheApp/morphe-patches
 
     Strings with new lines must be raw strings where they're wrapped in quotes and new lines are not encoded.
     Raw strings still require escaping embedded double quotes but escaping embedded single quotes is optional.
@@ -450,6 +452,8 @@ Die ID des Videos, das du dir ansiehst, wird an die Return YouTube Dislike-API g
   <string name="morphe_navigation_screen_title">Navigation</string>
   <string name="morphe_privacy_screen_title">Datenschutz &amp; Links</string>
   <string name="morphe_morphe_settings_screen_title">Einstellungen &amp; Backup</string>
+  <string name="morphe_settings_search_bar_title">Suchleiste in den Einstellungen anzeigen</string>
+  <string name="morphe_settings_search_bar_summary">Der Einstellungsbildschirm zeigt eine Suchleiste mit Schaltflächen für Sprache und Über an, anstelle des Einstellungsnamens und einer Suchschaltfläche</string>
   <string name="morphe_video_quality_category_title">Qualität</string>
   <string name="morphe_video_audio_category_title">Audio</string>
   <string name="morphe_video_picture_category_title">Bild</string>

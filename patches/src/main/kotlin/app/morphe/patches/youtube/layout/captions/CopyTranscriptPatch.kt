@@ -12,6 +12,7 @@ import app.morphe.patcher.patch.patch
 import app.morphe.patcher.patch.resourceXml
 import app.morphe.patches.shared.misc.settings.preference.SwitchPreference
 import app.morphe.patches.youtube.layout.flyout.flyoutPatch
+import app.morphe.patches.youtube.misc.chapters.chaptersHookPatch
 import app.morphe.patches.youtube.misc.engagement.engagementPanelHookPatch
 import app.morphe.patches.youtube.misc.extension.sharedExtensionPatch
 import app.morphe.patches.youtube.misc.settings.settingsPatch
@@ -29,6 +30,7 @@ internal val copyTranscriptPatch = patch(
         settingsPatch,
         engagementPanelHookPatch,
         videoInformationPatch,
+        chaptersHookPatch,
         flyoutPatch,
     )
 
@@ -46,6 +48,7 @@ internal val copyTranscriptPatch = patch(
             listOf(
                 SwitchPreference("morphe_copy_transcript", summary = true),
                 SwitchPreference("morphe_copy_transcript_timestamps", summary = true),
+                SwitchPreference("morphe_copy_transcript_chapters", summary = true),
                 SwitchPreference("morphe_copy_transcript_shorts_flyout", summary = true),
             )
         )

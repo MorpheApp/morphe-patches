@@ -1,5 +1,7 @@
 <?xml version="1.0" encoding="utf-8"?>
 <!--
+    Copyright 2026 Morphe.
+    https://github.com/MorpheApp/morphe-patches
 
     Strings with new lines must be raw strings where they're wrapped in quotes and new lines are not encoded.
     Raw strings still require escaping embedded double quotes but escaping embedded single quotes is optional.
@@ -666,7 +668,6 @@ Second \"item\" text"</string>
   <!-- layout.captions.copyTranscriptPatch -->
   <string name="morphe_captions_in_pip_title">Εμφάνιση υποτίτλων σε εικόνα μέσα σε εικόνα</string>
   <string name="morphe_copy_transcript_title">Αντιγραφή μεταγραφής</string>
-  <string name="morphe_copy_transcript_summary">Προσθέτει ένα κουμπί στο πάνελ μεταγραφής που αντιγράφει τη μεταγραφή στη γλώσσα των υπότιτλων</string>
   <string name="morphe_copy_transcript_copied">Η από renders αντιγράφηκε στο πρόχειρο</string>
   <string name="morphe_copy_transcript_empty">Δεν υπάρχει διαθέσιμη από renders</string>
   <string name="morphe_copy_transcript_error">Δεν ήταν δυνατή η αντιγραφή της από renders</string>
@@ -674,6 +675,9 @@ Second \"item\" text"</string>
   <string name="morphe_copy_transcript_shorts_flyout_summary">Προσθέτει ένα στοιχείο Αντιγραφή από renders στα μενού των Shorts</string>
   <string name="morphe_copy_transcript_timestamps_title">Περίληψη χρονικών σημειώσεων</string>
   <string name="morphe_copy_transcript_timestamps_summary">Κάθε γραμμή μιας αντιγραμμένης από renders ξεκινά με τον χρόνο της</string>
+  <string name="morphe_copy_transcript_chapters_title">Περίληψη κεφαλαίων</string>
+  <string name="morphe_copy_transcript_chapters_summary">Μια αντιγραμμένη απόκριση περιλαμβάνει τον τίτλο κάθε κεφαλαίου πριν από τις γραμμές του</string>
+  <string name="morphe_copy_transcript_language_title">Γλώσσα</string>
   <!-- layout.captions.preferredCaptionLanguagePatch -->
   <string name="morphe_preferred_caption_language_title">Προτιμώμενη γλώσσα υπότιτλων</string>
   <string name="morphe_preferred_caption_language_summary">Επιλέγει αυτόματα μια γλώσσα υπότιτλων για κάθε βίντεο</string>
@@ -799,7 +803,7 @@ Second \"item\" text"</string>
   <string name="morphe_feed_card_layout_comments">Σχόλια</string>
   <!-- layout.feedrefresh.disableAutoFeedRefreshPatch -->
   <string name="morphe_disable_auto_feed_refresh_title">Απενεργοποίηση αυτόματης ανανέωσης ροής</string>
-  <string name="morphe_disable_auto_feed_refresh_summary">Αποτρέπει την αυτόματη ανανέωση των ροών όταν αυτές καταστούν ξεπερασμένες</string>
+  <string name="morphe_disable_auto_feed_refresh_summary">Εμποδίζει τις ροές Αρχική και Εγγραφές να ανανεώνονται αυτόματα αφού γίνουν παλιές</string>
   <string name="morphe_disable_home_button_feed_refresh_title">Απενεργοποίηση ανανέωσης feed του κουμπιού Αρχική</string>
   <string name="morphe_disable_home_button_feed_refresh_summary">Εμποδίζει την ανανέωση του feed της Αρχικής όταν το κουμπί Αρχική πατηθεί δύο φορές. Το feed απλώς μετακινείται στην κορυφή</string>
   <!-- layout.feedviews.feedViewCountPatch -->
@@ -950,6 +954,9 @@ Second \"item\" text"</string>
   <string name="morphe_hide_live_streams_title">Απόκρυψη ζωντανών μεταδόσεων</string>
   <string name="morphe_hide_live_streams_summary">Αποκρύπτει βίντεο που είναι ζωντανά τώρα στην αρχική ροή και στα αποτελέσματα αναζήτησης</string>
   <string name="morphe_hide_medical_panels_title">Πάνελ ιατρικών πληροφοριών</string>
+  <!-- 'Members only' should be translated using the same localized wording YouTube displays for the badge of the videos. -->
+  <string name="morphe_hide_members_only_videos_title">Απόκρυψη βίντεο \"Μόνο για μέλη\"</string>
+  <string name="morphe_hide_members_only_videos_summary">Απόκρυψη βίντεο με το σήμα \"Μόνο για μέλη\" των συνδρομών καναλιού στις ροές, στις σελίδες καναλιών και στα σχετικά βίντεο, καθώς και του chip \"Μόνο για μέλη\" στη γραμμή φίλτρου του καναλιού</string>
   <string name="morphe_hide_mix_playlists_title">Απόκρυψη \"Λίστες αναπαραγωγής μίξης\"</string>
   <string name="morphe_hide_movies_section_title">Απόκρυψη \"Ενότητας ταινιών\"</string>
   <!-- 'Notifications' should be translated using the same localized wording YouTube displays for the menu item. -->
@@ -1020,8 +1027,6 @@ Second \"item\" text"</string>
   <string name="morphe_hide_join_button_title">Κουμπί «Συμμετοχή»</string>
   <string name="morphe_hide_links_preview_title">Προεπισκόπηση συνδέσμων</string>
   <string name="morphe_hide_links_preview_summary">Απόκρυψη των συνδέσμων ιστού στην κεφαλίδα του καναλιού</string>
-  <string name="morphe_hide_members_only_chip_title">Απόκρυψη ετικέτας \'Μόνο για μέλη\'</string>
-  <string name="morphe_hide_members_only_chip_summary">Κρύβει το chip \"Μόνο για μέλη\" στη γραμμή φίλτρου καναλιού και επιλέγει το chip \"Δημόσιο\"</string>
   <string name="morphe_hide_members_shelf_title">Ενότητα μελών</string>
   <string name="morphe_hide_members_shelf_summary">Απόκρυψη της λίστας μελών του καναλιού</string>
   <string name="morphe_hide_posts_shelf_title">Απόκρυψη ραφιού δημοσιεύσεων</string>

@@ -1,5 +1,7 @@
 <?xml version="1.0" encoding="utf-8"?>
 <!--
+    Copyright 2026 Morphe.
+    https://github.com/MorpheApp/morphe-patches
 
     Strings with new lines must be raw strings where they're wrapped in quotes and new lines are not encoded.
     Raw strings still require escaping embedded double quotes but escaping embedded single quotes is optional.
@@ -666,7 +668,6 @@ Second \"item\" text"</string>
   <!-- layout.captions.copyTranscriptPatch -->
   <string name="morphe_captions_in_pip_title">სუბტიტრების ჩვენება სურათში-სურათის რეჟიმში</string>
   <string name="morphe_copy_transcript_title">ტრანსკრიპტის კოპირება</string>
-  <string name="morphe_copy_transcript_summary">ამატებს ღილაკს ტრანსკრიპტის პანელზე, რომელიც აკოპირებს ტრანსკრიპტს სუბტიტრების ენაზე</string>
   <string name="morphe_copy_transcript_copied">ტრანსკრიპტი დაკოპირდა ბუფერში</string>
   <string name="morphe_copy_transcript_empty">ტრანსკრიპტი ხელმისაწვდომი არ არის</string>
   <string name="morphe_copy_transcript_error">ტრანსკრიპტის კოპირება ვერ მოხერხდა</string>
@@ -674,6 +675,8 @@ Second \"item\" text"</string>
   <string name="morphe_copy_transcript_shorts_flyout_summary">ამატებს ტრანსკრიპტის კოპირების პუნქტს Shorts-ის მენიებში</string>
   <string name="morphe_copy_transcript_timestamps_title">დროის ნიშნულების ჩართვა</string>
   <string name="morphe_copy_transcript_timestamps_summary">გკოპირებული ტრანსკრიპტის თითოეული ხაზი იწყება მისი დროით</string>
+  <string name="morphe_copy_transcript_chapters_title">თავების ჩართვა</string>
+  <string name="morphe_copy_transcript_chapters_summary">გკოპირებულ ტრანსკრიპტს თითოეული თავის სათაური ახლავს შესაბამის სტრიქონებს</string>
   <!-- layout.captions.preferredCaptionLanguagePatch -->
   <string name="morphe_preferred_caption_language_title">სუბტიტრების სასურველი ენა</string>
   <string name="morphe_preferred_caption_language_summary">ავტომატურად ირჩევს სუბტიტრების ენას თითოეული ვიდეოსთვის</string>
@@ -799,7 +802,7 @@ Second \"item\" text"</string>
   <string name="morphe_feed_card_layout_comments">კომენტარები</string>
   <!-- layout.feedrefresh.disableAutoFeedRefreshPatch -->
   <string name="morphe_disable_auto_feed_refresh_title">გამორთეთ ფიდის ავტომატური განახლება</string>
-  <string name="morphe_disable_auto_feed_refresh_summary">თავიდან აგდებს ფიდების ავტომატურ განახლებას მათი მოძველების შემდეგ</string>
+  <string name="morphe_disable_auto_feed_refresh_summary">თავიდან აცილებს მთავარი გვერდისა და გამოწერებების ფიდების ავტომატურ განახლებას მათი მოძველების შემდეგ</string>
   <string name="morphe_disable_home_button_feed_refresh_title">მთავარი ღილაკით ფიდის განახლების გამორთვა</string>
   <string name="morphe_disable_home_button_feed_refresh_summary">თავიდან აცილებს მთავარი ფიდის განახლებას, როდესაც მთავარ ღილაკს ორჯერ დააჭერთ. ფიდი მხოლოდ ზემოთ სქროლავს</string>
   <!-- layout.feedviews.feedViewCountPatch -->
@@ -950,6 +953,9 @@ Second \"item\" text"</string>
   <string name="morphe_hide_live_streams_title">დამალეთ პირდაპირი ტრანსლაციები</string>
   <string name="morphe_hide_live_streams_summary">მალავს ვიდეოებს, რომლებიც ამჟამად პირდაპირ ეთერშია მთავარ ფიდსა და ძებნის შედეგებში</string>
   <string name="morphe_hide_medical_panels_title">სამედიცინო პანელების დამალვა</string>
+  <!-- 'Members only' should be translated using the same localized wording YouTube displays for the badge of the videos. -->
+  <string name="morphe_hide_members_only_videos_title">숨기기 \'მხოლოდ წევრებისთვის\' ვიდეოები</string>
+  <string name="morphe_hide_members_only_videos_summary">მალავს ვიდეოებს \'მხოლოდ წევრებისთვის\' ნიშნით ფიდებში, არხის გვერდებსა და დაკავშირებულ ვიდეოებში, ასევე არხის ფილტრის პანელის \'მხოლოდ წევრებისთვის\' ჩიპს</string>
   <string name="morphe_hide_mix_playlists_title">მიქს პლეილისტების დამალვა</string>
   <string name="morphe_hide_movies_section_title">ფილმების სექციის დამალვა</string>
   <!-- 'Notifications' should be translated using the same localized wording YouTube displays for the menu item. -->
@@ -1020,8 +1026,6 @@ Second \"item\" text"</string>
   <string name="morphe_hide_join_button_title">გაწევრიანების ღილაკის დამალვა</string>
   <string name="morphe_hide_links_preview_title">ბმულების გადახედვის დამალვა</string>
   <string name="morphe_hide_links_preview_summary">მალავს არხის სათაურში დაწკაპუნებად ვებბმულებს</string>
-  <string name="morphe_hide_members_only_chip_title">\"მხოლოდ წევრებისთვის\" ჩიპის დამალვა</string>
-  <string name="morphe_hide_members_only_chip_summary">მალავს ჩიპს \"მხოლოდ წევრებისთვის\" არხების ფილტრის პანელში და არჩევს ჩიპს \"საჯარო\"</string>
   <string name="morphe_hide_members_shelf_title">წევრების სექციის დამალვა</string>
   <string name="morphe_hide_members_shelf_summary">მალავს არხის წევრების სიას</string>
   <string name="morphe_hide_posts_shelf_title">პოსტების თაროს დამალვა</string>

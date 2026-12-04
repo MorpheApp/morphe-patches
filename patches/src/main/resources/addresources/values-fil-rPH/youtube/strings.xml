@@ -1,5 +1,7 @@
 <?xml version="1.0" encoding="utf-8"?>
 <!--
+    Copyright 2026 Morphe.
+    https://github.com/MorpheApp/morphe-patches
 
     Strings with new lines must be raw strings where they're wrapped in quotes and new lines are not encoded.
     Raw strings still require escaping embedded double quotes but escaping embedded single quotes is optional.
@@ -666,7 +668,6 @@ Dapat ibigay ang 'Caption cookies'"</string>
   <!-- layout.captions.copyTranscriptPatch -->
   <string name="morphe_captions_in_pip_title">Ipakita ang mga caption sa picture-in-picture</string>
   <string name="morphe_copy_transcript_title">Kopyahin ang transcript</string>
-  <string name="morphe_copy_transcript_summary">Nagdaragdag ng button sa transcript panel na kumokopya ng transcript sa wika ng mga caption</string>
   <string name="morphe_copy_transcript_copied">Kinopya ang transcript sa clipboard</string>
   <string name="morphe_copy_transcript_empty">Walang magagamit na transcript</string>
   <string name="morphe_copy_transcript_error">Hindi makopya ang transcript</string>
@@ -674,6 +675,8 @@ Dapat ibigay ang 'Caption cookies'"</string>
   <string name="morphe_copy_transcript_shorts_flyout_summary">Nagdaragdag ng item na Kopyahin ang transcript sa mga menu ng Shorts</string>
   <string name="morphe_copy_transcript_timestamps_title">Isama ang mga timestamp</string>
   <string name="morphe_copy_transcript_timestamps_summary">Ang bawat linya ng kinopyang transcript ay nagsisimula sa oras nito</string>
+  <string name="morphe_copy_transcript_chapters_title">Isama ang mga kabanata</string>
+  <string name="morphe_copy_transcript_chapters_summary">Ang nakopyang transcript ay may pamagat ng bawat kabanata bago ang mga linya nito</string>
   <!-- layout.captions.preferredCaptionLanguagePatch -->
   <string name="morphe_preferred_caption_language_title">Mas pinapaborang wika ng caption</string>
   <string name="morphe_preferred_caption_language_summary">Awtomatikong pumipili ng wika ng caption para sa bawat video</string>
@@ -799,7 +802,7 @@ Kasama sa mga pagbabago ang:
   <string name="morphe_feed_card_layout_comments">Mga Komento</string>
   <!-- layout.feedrefresh.disableAutoFeedRefreshPatch -->
   <string name="morphe_disable_auto_feed_refresh_title">I-disable ang awtomatikong pag-refresh ng feed</string>
-  <string name="morphe_disable_auto_feed_refresh_summary">Pinipigilan ang mga feed na awtomatikong mag-refresh kapag lipas na ang mga ito</string>
+  <string name="morphe_disable_auto_feed_refresh_summary">Pinipigilan ang mga feed ng Home at Subscriptions na awtomatikong mag-refresh kapag luma na ang mga ito</string>
   <string name="morphe_disable_home_button_feed_refresh_title">I-disable ang feed refresh ng Home button</string>
   <string name="morphe_disable_home_button_feed_refresh_summary">Pinipigilan ang Home feed sa pag-refresh kapag ang Home button ay pinindot nang dalawang beses. Ang feed ay i-scroll lamang paitaas</string>
   <!-- layout.feedviews.feedViewCountPatch -->
@@ -950,6 +953,9 @@ Mga Setting → Playback (o Autoplay) → Autoplay ng susunod na video."</string
   <string name="morphe_hide_live_streams_title">Itago ang mga live stream</string>
   <string name="morphe_hide_live_streams_summary">Itinatago ang mga video na live ngayon sa home feed at sa mga resulta ng paghahanap</string>
   <string name="morphe_hide_medical_panels_title">Itago ang mga panel ng medikal</string>
+  <!-- 'Members only' should be translated using the same localized wording YouTube displays for the badge of the videos. -->
+  <string name="morphe_hide_members_only_videos_title">Itago ang mga video na \"Para sa mga member lang\"</string>
+  <string name="morphe_hide_members_only_videos_summary">Itinatago ang mga video na may badge na \"Para sa mga member lang\" ng channel memberships sa mga feed, pahina ng channel at mga kaugnay na video, at ang chip na \"Para sa mga member lang\" ng filter bar ng channel</string>
   <string name="morphe_hide_mix_playlists_title">Itago ang mga nakahalong playlist</string>
   <string name="morphe_hide_movies_section_title">Itago ang seksyon ng mga pelikula</string>
   <!-- 'Notifications' should be translated using the same localized wording YouTube displays for the menu item. -->
@@ -1020,8 +1026,6 @@ Mga Setting → Playback (o Autoplay) → Autoplay ng susunod na video."</string
   <string name="morphe_hide_join_button_title">Itago ang button na Sumali</string>
   <string name="morphe_hide_links_preview_title">Itago ang pasilip sa mga link</string>
   <string name="morphe_hide_links_preview_summary">Itinatago ang mga clickable web link sa header ng channel</string>
-  <string name="morphe_hide_members_only_chip_title">Itago ang chip na \'Members only\'</string>
-  <string name="morphe_hide_members_only_chip_summary">Itinatago ang \'Members only\' chip sa channel filter bar at pinipili ang \'Public\' chip</string>
   <string name="morphe_hide_members_shelf_title">Itago ang mga miyembro shelf</string>
   <string name="morphe_hide_members_shelf_summary">Itinatago ang listahan ng mga miyembro ng channel</string>
   <string name="morphe_hide_posts_shelf_title">Itago ang posts shelf</string>

@@ -1093,8 +1093,11 @@ internal fun notificationNextDispatchFingerprint(next: FieldReference) = Fingerp
     )
 )
 
-/** The service navigator recognizes an ended same-video target before starting playback. */
-internal fun playlistServiceNavigatorFingerprint(wrapperType: String) = Fingerprint(
+/**
+ * The service navigator recognizes an ended same-video target before starting playback.
+ * 21.48 and older.
+ */
+internal fun playlistServiceNavigatorLegacyFingerprint(wrapperType: String) = Fingerprint(
     parameters = listOf(wrapperType),
     returnType = "V",
     filters = listOf(
@@ -1105,6 +1108,55 @@ internal fun playlistServiceNavigatorFingerprint(wrapperType: String) = Fingerpr
         methodCall(opcode = Opcode.INVOKE_INTERFACE, parameters = emptyList(), returnType = "Ljava/lang/String;"),
         methodCall("Landroid/text/TextUtils;->equals(Ljava/lang/CharSequence;Ljava/lang/CharSequence;)Z",
             location = MatchAfterWithin(1))
+    )
+)
+
+/**
+ * Checks if the current player plays the video of a start descriptor.
+ * 21.49+ moves this check of [playlistServiceNavigatorLegacyFingerprint] to the player owner.
+ */
+internal object PlaylistServiceSameVideoCheckFingerprint : Fingerprint(
+    accessFlags = listOf(AccessFlags.PUBLIC, AccessFlags.FINAL),
+    returnType = "Z",
+    parameters = listOf("L"),
+    filters = listOf(
+        fieldAccess(opcode = Opcode.IGET_OBJECT),
+        fieldAccess(opcode = Opcode.IGET_OBJECT, location = MatchAfterImmediately()),
+        opcode(Opcode.IF_EQZ, location = MatchAfterImmediately()),
+        // Player state check. A similar method checks a second state before the video ids.
+        methodCall(opcode = Opcode.INVOKE_INTERFACE, returnType = "Z", location = MatchAfterWithin(3)),
+        opcode(Opcode.MOVE_RESULT, location = MatchAfterImmediately()),
+        opcode(Opcode.IF_EQZ, location = MatchAfterImmediately()),
+        // Video id of the start descriptor.
+        methodCall(opcode = Opcode.INVOKE_VIRTUAL, parameters = emptyList(), returnType = "Ljava/lang/String;",
+            location = MatchAfterImmediately()),
+        // Video id of the player.
+        methodCall(opcode = Opcode.INVOKE_INTERFACE, parameters = emptyList(), returnType = "Ljava/lang/String;",
+            location = MatchAfterWithin(3)),
+        methodCall("Landroid/text/TextUtils;->equals(Ljava/lang/CharSequence;Ljava/lang/CharSequence;)Z",
+            location = MatchAfterWithin(3))
+    )
+)
+
+/**
+ * The service navigator recognizes an ended same-video target before starting playback.
+ * 21.49+
+ */
+internal fun playlistServiceNavigatorFingerprint(wrapperType: String) = Fingerprint(
+    parameters = listOf(wrapperType),
+    returnType = "V",
+    filters = listOf(
+        // The direct queue navigator also calls the check, but does not count the starts.
+        methodCall(smali = "Ljava/util/concurrent/atomic/AtomicInteger;->incrementAndGet()I"),
+        fieldAccess(
+            definingClass = "this",
+            opcode = Opcode.IGET_OBJECT,
+            type = { PlaylistServiceSameVideoCheckFingerprint.originalClassDef.type }
+        ),
+        methodCall(
+            reference = { PlaylistServiceSameVideoCheckFingerprint.originalMethod },
+            location = MatchAfterWithin(5)
+        )
     )
 )
 

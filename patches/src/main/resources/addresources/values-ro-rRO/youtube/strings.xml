@@ -1,5 +1,7 @@
 <?xml version="1.0" encoding="utf-8"?>
 <!--
+    Copyright 2026 Morphe.
+    https://github.com/MorpheApp/morphe-patches
 
     Strings with new lines must be raw strings where they're wrapped in quotes and new lines are not encoded.
     Raw strings still require escaping embedded double quotes but escaping embedded single quotes is optional.
@@ -666,7 +668,6 @@ Trebuie furnizate „Cookie-uri pentru subtitrări”"</string>
   <!-- layout.captions.copyTranscriptPatch -->
   <string name="morphe_captions_in_pip_title">Arată subtitrările în picture-in-picture</string>
   <string name="morphe_copy_transcript_title">Copiază transcrierea</string>
-  <string name="morphe_copy_transcript_summary">Adaugă un buton în panoul de transcriere care copiază transcrierea în limba subtitrărilor</string>
   <string name="morphe_copy_transcript_copied">Transcriere copiată în clipboard</string>
   <string name="morphe_copy_transcript_empty">Nicio transcriere disponibilă</string>
   <string name="morphe_copy_transcript_error">Nu s-a putut copia transcrierea</string>
@@ -674,6 +675,8 @@ Trebuie furnizate „Cookie-uri pentru subtitrări”"</string>
   <string name="morphe_copy_transcript_shorts_flyout_summary">Adaugă un element de Copiere transcriere în meniurile Shorts</string>
   <string name="morphe_copy_transcript_timestamps_title">Include marcajele temporale</string>
   <string name="morphe_copy_transcript_timestamps_summary">Fiecare linie a unei transcrieri copiate începe cu marcajul temporal</string>
+  <string name="morphe_copy_transcript_chapters_title">Include capitolele</string>
+  <string name="morphe_copy_transcript_chapters_summary">O transcriere copiată are titlul fiecărui capitol înainte de liniile sale</string>
   <!-- layout.captions.preferredCaptionLanguagePatch -->
   <string name="morphe_preferred_caption_language_title">Limba preferată pentru subtitrări</string>
   <string name="morphe_preferred_caption_language_summary">Selectează automat o limbă de subtitrare pentru fiecare videoclip</string>
@@ -799,7 +802,7 @@ Modificările includ:
   <string name="morphe_feed_card_layout_comments">Comentarii</string>
   <!-- layout.feedrefresh.disableAutoFeedRefreshPatch -->
   <string name="morphe_disable_auto_feed_refresh_title">Dezactivează reîmprospătarea automată a fluxurilor</string>
-  <string name="morphe_disable_auto_feed_refresh_summary">Împiedică reîmprospătarea automată a fluxurilor după ce acestea devin învechite</string>
+  <string name="morphe_disable_auto_feed_refresh_summary">Previne actualizarea automată a feed-urilor Home și Subscripții după ce acestea devin depășite</string>
   <string name="morphe_disable_home_button_feed_refresh_title">Dezactivează actualizarea fluxului prin butonul Home</string>
   <string name="morphe_disable_home_button_feed_refresh_summary">Previne actualizarea fluxului Home atunci când butonul Home este apăsat de două ori. Fluxul este doar derulat până sus</string>
   <!-- layout.feedviews.feedViewCountPatch -->
@@ -950,6 +953,9 @@ Setări → Redare (sau Redare automată) → Redare automată următorul videoc
   <string name="morphe_hide_live_streams_title">Ascunde transmisiunile live</string>
   <string name="morphe_hide_live_streams_summary">Ascunde videoclipurile care sunt live acum în fluxul de acasă și în rezultatele căutării</string>
   <string name="morphe_hide_medical_panels_title">Ascunde panourile medicale</string>
+  <!-- 'Members only' should be translated using the same localized wording YouTube displays for the badge of the videos. -->
+  <string name="morphe_hide_members_only_videos_title">Ascunde videoclipurile \"Doar pentru membri\"</string>
+  <string name="morphe_hide_members_only_videos_summary">Ascunde videoclipurile cu insigna „Doar pentru membri” a abonamentelor la canal din feed-uri, paginile de canal și videoclipurile recomandate, precum și chip-ul „Doar pentru membri” din bara de filtrare a canalului</string>
   <string name="morphe_hide_mix_playlists_title">Ascunde playlisturile de tip mix</string>
   <string name="morphe_hide_movies_section_title">Ascunde secțiunea de filme</string>
   <!-- 'Notifications' should be translated using the same localized wording YouTube displays for the menu item. -->
@@ -1020,8 +1026,6 @@ Setări → Redare (sau Redare automată) → Redare automată următorul videoc
   <string name="morphe_hide_join_button_title">Ascunde butonul Alătură-te</string>
   <string name="morphe_hide_links_preview_title">Ascunde previzualizarea linkurilor</string>
   <string name="morphe_hide_links_preview_summary">Ascunde legăturile web cu clic în antetul canalului</string>
-  <string name="morphe_hide_members_only_chip_title">Ascunde eticheta \'Doar pentru membri\'</string>
-  <string name="morphe_hide_members_only_chip_summary">Ascunde cipul \"Doar pentru membri\" din bara de filtrare a canalului și selectează cipul \"Public\"</string>
   <string name="morphe_hide_members_shelf_title">Ascunde raftul membrilor</string>
   <string name="morphe_hide_members_shelf_summary">Ascunde lista membrilor canalului</string>
   <string name="morphe_hide_posts_shelf_title">Ascunde raftul postărilor</string>

@@ -12,9 +12,11 @@ import app.morphe.patcher.extensions.InstructionExtensions.addInstructions
 import app.morphe.patcher.patch.mutableClassDefBy
 import app.morphe.patcher.patch.patch
 import app.morphe.patcher.util.addPatchInterface
+import app.morphe.patcher.util.registersUsed
 import app.morphe.patches.reddit.misc.extension.hooks.redditApplicationOnCreateHook
 import app.morphe.patches.reddit.misc.settings.settingsPatch
 import app.morphe.patches.reddit.misc.version.is_2026_40_0_or_greater
+import app.morphe.patches.reddit.misc.version.is_2026_49_0_or_greater
 import app.morphe.patches.reddit.misc.version.versionCheckPatch
 import app.morphe.patches.reddit.shared.Constants.COMPATIBILITY_REDDIT
 import app.morphe.util.setExtensionIsPatchIncluded
@@ -68,13 +70,28 @@ val commentEmojiReplyPatch = patch(
             "invoke-static/range { p0 .. p0 }, $EXTENSION_CLASS->initialize(Landroid/app/Application;)V"
         )
 
-        CommentGestureConstructorFingerprint.method.addInstructions(
-            0,
-            """
-                invoke-static/range { p3 .. p3 }, $EXTENSION_CLASS->wrapLongPress(Lkotlin/jvm/functions/Function0;)Lkotlin/jvm/functions/Function0;
-                move-result-object p3
-            """
-        )
+        if (is_2026_49_0_or_greater) {
+            CommentGestureHandlerFingerprint.let {
+                val handlerMatch = it.instructionMatches.first()
+                val longPressRegister = handlerMatch.instruction.registersUsed[3]
+
+                it.method.addInstructions(
+                    handlerMatch.index,
+                    """
+                        invoke-static/range { v$longPressRegister .. v$longPressRegister }, $EXTENSION_CLASS->wrapLongPress(Lkotlin/jvm/functions/Function0;)Lkotlin/jvm/functions/Function0;
+                        move-result-object v$longPressRegister
+                    """
+                )
+            }
+        } else {
+            CommentGestureConstructorFingerprint.method.addInstructions(
+                0,
+                """
+                    invoke-static/range { p3 .. p3 }, $EXTENSION_CLASS->wrapLongPress(Lkotlin/jvm/functions/Function0;)Lkotlin/jvm/functions/Function0;
+                    move-result-object p3
+                """
+            )
+        }
 
         hookReplyPosting()
         hookCommentAction()

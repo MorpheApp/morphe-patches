@@ -18,6 +18,7 @@ import app.morphe.patches.reddit.misc.settings.IconComposableFingerprint
 import app.morphe.patches.reddit.misc.settings.settingsPatch
 import app.morphe.patches.reddit.misc.version.is_2026_24_0_or_greater
 import app.morphe.patches.reddit.misc.version.is_2026_37_0_or_greater
+import app.morphe.patches.reddit.misc.version.is_2026_49_0_or_greater
 import app.morphe.patches.reddit.misc.version.versionCheckPatch
 import app.morphe.patches.reddit.shared.Constants.COMPATIBILITY_REDDIT
 import app.morphe.util.setExtensionIsPatchIncluded
@@ -119,7 +120,10 @@ private fun addQuoteButton() {
     // 0x19f0 uses the defaults for all other parameters.
     val buttonMethod = ButtonFingerprint.originalMethod
     val buttonParameters = buttonMethod.parameterTypes
-    val secondaryStyleField = ButtonStyleSecondaryFingerprint.instructionMatches[2].fieldReference
+    val secondaryStyleField = (
+        if (is_2026_49_0_or_greater) ButtonStyleSecondaryFingerprint
+        else ButtonStyleSecondaryLegacyFingerprint
+    ).instructionMatches[2].fieldReference
     DrawButtonFingerprint.method.addInstructions(
         0,
         """
