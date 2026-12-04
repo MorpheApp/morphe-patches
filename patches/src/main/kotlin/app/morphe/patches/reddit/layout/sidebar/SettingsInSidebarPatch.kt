@@ -18,6 +18,7 @@ import app.morphe.patches.reddit.misc.settings.settingsPatch
 import app.morphe.patches.reddit.shared.Constants.COMPATIBILITY_REDDIT
 import app.morphe.util.setExtensionIsPatchIncluded
 import com.android.tools.smali.dexlib2.AccessFlags
+import com.android.tools.smali.dexlib2.Opcode
 
 private const val EXTENSION_CLASS =
     "Lapp/morphe/extension/reddit/patches/SettingsInSidebarPatch;"
@@ -98,17 +99,21 @@ val settingsInSidebarPatch = patch(
             }
         }
 
-        CtaItemTitleSetTextFingerprint.let {
-            val setTextMatch = it.instructionMatches.last()
-            val (viewRegister, titleResIdRegister) = setTextMatch.instruction.registersUsed
+        // Show the custom settings name as the title of the Morphe row.
+        CtaItemBindTitleFingerprint.let {
+            val match = it.instructionMatches.last()
+            val setText = match.instruction
+            val (viewRegister, titleRegister) = setText.registersUsed
 
-            val invoke = if (viewRegister < 16 && titleResIdRegister < 16) {
-                "invoke-static { v$viewRegister, v$titleResIdRegister }"
+            // A range call has consecutive registers, so the static call can use the same form.
+            val invoke = if (setText.opcode == Opcode.INVOKE_VIRTUAL_RANGE) {
+                "invoke-static/range { v$viewRegister .. v$titleRegister }"
             } else {
-                "invoke-static/range { v$viewRegister .. v$titleResIdRegister }"
+                "invoke-static { v$viewRegister, v$titleRegister }"
             }
+
             it.method.replaceInstruction(
-                setTextMatch.index,
+                match.index,
                 "$invoke, $EXTENSION_CLASS->setRowTitle(Landroid/widget/TextView;I)V"
             )
         }

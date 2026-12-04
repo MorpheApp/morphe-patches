@@ -82,19 +82,19 @@ public final class SettingsInSidebarPatch {
     }
 
     /**
-     * Injection point. Sets the title of a sidebar call to action row, using the custom settings name for the Morphe row.
+     * Injection point.
+     * <p>
+     * Replaces the call that sets the title of a sidebar row, so the Morphe row shows the custom settings name.
      */
     public static void setRowTitle(TextView view, int titleResId) {
-        view.setText(titleResId);
-        try {
-            if (titleResId == SETTINGS_ROW_TITLE_RES_ID) {
-                String name = SettingsNamePatch.getCustomSettingsName();
-                if (name != null) {
-                    view.setText(name);
-                }
-            }
-        } catch (Exception ex) {
-            Logger.printException(() -> "setRowTitle failure", ex);
+        String customName = titleResId == SETTINGS_ROW_TITLE_RES_ID
+                ? SettingsNamePatch.getCustomSettingsName()
+                : null;
+
+        if (customName != null) {
+            view.setText(customName);
+        } else {
+            view.setText(titleResId);
         }
     }
 
