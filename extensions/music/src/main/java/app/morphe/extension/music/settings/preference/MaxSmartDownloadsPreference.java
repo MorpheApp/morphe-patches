@@ -11,10 +11,15 @@ import static app.morphe.extension.shared.StringRef.str;
 
 import android.app.AlertDialog;
 import android.content.Context;
+import android.graphics.Color;
 import android.preference.ListPreference;
 import android.text.InputType;
 import android.util.AttributeSet;
+import android.view.View;
+import android.view.ViewGroup;
+import android.widget.ArrayAdapter;
 import android.widget.EditText;
+import android.widget.TextView;
 import android.widget.Toast;
 
 import app.morphe.extension.music.patches.smartdownloads.SmartDownloadsManager;
@@ -34,27 +39,60 @@ public class MaxSmartDownloadsPreference extends ListPreference {
     }
 
     @Override
-    protected void onDialogClosed(final boolean positiveResult) {
-        super.onDialogClosed(positiveResult);
-        if (!positiveResult) return;
-
-        String value = getValue();
-        if (CUSTOM_VALUE.equals(value)) {
-            showCustomInputDialog();
-        } else {
-            try {
-                final int parsed = Math.max(SmartDownloadsManager.MIN_CAPACITY, Integer.parseInt(value));
-                Settings.SMART_DOWNLOADS_MAX_SONGS.save(String.valueOf(parsed));
-            } catch (NumberFormatException ex) {
-                Logger.printDebug(() -> "MaxSmartDownloadsPreference: invalid preset value: " + value, ex);
-            }
+    protected void onClick() {
+        Context context = getContext();
+        CharSequence[] entries = getEntries();
+        CharSequence[] entryValues = getEntryValues();
+        if (entries == null || entryValues == null || entries.length == 0) {
+            return;
         }
+
+        int checkedIndex = findIndexOfValue(Settings.SMART_DOWNLOADS_MAX_SONGS.get());
+        if (checkedIndex < 0) {
+            checkedIndex = entries.length - 1;
+        }
+
+        ArrayAdapter<CharSequence> adapter = new ArrayAdapter<>(
+                context, android.R.layout.select_dialog_singlechoice, entries) {
+            @Override
+            public View getView(final int position, View convertView, ViewGroup parent) {
+                View view = super.getView(position, convertView, parent);
+                if (view instanceof TextView tv) {
+                    tv.setTextColor(Color.WHITE);
+                }
+                return view;
+            }
+        };
+
+        new AlertDialog.Builder(context, android.R.style.Theme_DeviceDefault_Dialog_Alert)
+                .setTitle(getTitle())
+                .setSingleChoiceItems(adapter, checkedIndex, (dialog, which) -> {
+                    dialog.dismiss();
+                    if (which < 0 || which >= entryValues.length) return;
+                    String selected = entryValues[which].toString();
+                    if (CUSTOM_VALUE.equals(selected)) {
+                        showCustomInputDialog();
+                    } else {
+                        try {
+                            final int parsed = Math.max(SmartDownloadsManager.MIN_CAPACITY, Integer.parseInt(selected));
+                            String strVal = String.valueOf(parsed);
+                            setValue(strVal);
+                            Settings.SMART_DOWNLOADS_MAX_SONGS.save(strVal);
+                            setSummary(entries[which]);
+                        } catch (NumberFormatException ex) {
+                            Logger.printDebug(() -> "MaxSmartDownloadsPreference: invalid preset value: " + selected, ex);
+                        }
+                    }
+                })
+                .setNegativeButton(android.R.string.cancel, null)
+                .show();
     }
 
     private void showCustomInputDialog() {
         Context context = getContext();
         EditText input = new EditText(context);
         input.setInputType(InputType.TYPE_CLASS_NUMBER);
+        input.setTextColor(Color.WHITE);
         input.setText(String.valueOf(SmartDownloadsManager.getMaxCapacity()));
 
         new AlertDialog.Builder(context, android.R.style.Theme_DeviceDefault_Dialog_Alert)
@@ -70,7 +108,9 @@ public class MaxSmartDownloadsPreference extends ListPreference {
                                     Toast.LENGTH_SHORT).show();
                             val = SmartDownloadsManager.MIN_CAPACITY;
                         }
-                        Settings.SMART_DOWNLOADS_MAX_SONGS.save(String.valueOf(val));
+                        String strVal = String.valueOf(val);
+                        setValue(CUSTOM_VALUE);
+                        Settings.SMART_DOWNLOADS_MAX_SONGS.save(strVal);
                         setSummary(str("morphe_smart_downloads_songs_summary", val));
                     } catch (NumberFormatException ex) {
                         Logger.printDebug(() -> "MaxSmartDownloadsPreference: invalid custom input", ex);
