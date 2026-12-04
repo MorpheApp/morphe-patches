@@ -111,25 +111,21 @@ internal object FeedListPaddingFingerprint : Fingerprint(
 /**
  * Sets the bottom padding of the list of a browse page laid out behind the navigation bar,
  * to the navigation bar height plus the bottom window inset, once the window insets are known.
+ * 21.49+ reads the inset before the padding of the list, older versions after it.
  */
 internal object BrowseListBottomPaddingFingerprint : Fingerprint(
     returnType = "V",
     parameters = listOf("Ljava/lang/Object;"),
     filters = listOf(
-        methodCall(
-            definingClass = "Landroid/support/v7/widget/RecyclerView;",
-            name = "getPaddingRight"
-        ),
         fieldAccess(
             opcode = Opcode.IGET,
             definingClass = "Landroid/graphics/Rect;",
-            name = "bottom",
-            location = MatchAfterWithin(6)
+            name = "bottom"
         ),
         methodCall(
             definingClass = "Landroid/support/v7/widget/RecyclerView;",
             name = "setPadding",
-            location = MatchAfterWithin(6)
+            location = MatchAfterWithin(15)
         )
     )
 )

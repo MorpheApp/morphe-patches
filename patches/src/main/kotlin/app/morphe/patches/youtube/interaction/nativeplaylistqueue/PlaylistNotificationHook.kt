@@ -7,11 +7,13 @@
 
 package app.morphe.patches.youtube.interaction.nativeplaylistqueue
 
+import app.morphe.patcher.Match
 import app.morphe.patcher.patch.mutableClassDefBy
 import app.morphe.patcher.util.addInstructionsAtControlFlowLabel
 import app.morphe.patcher.util.addPatchInterface
 import app.morphe.patcher.util.getReference
 import app.morphe.patches.youtube.misc.playservice.is_21_42_or_greater
+import app.morphe.patches.youtube.misc.playservice.is_21_49_or_greater
 import com.android.tools.smali.dexlib2.iface.reference.FieldReference
 import com.android.tools.smali.dexlib2.iface.reference.MethodReference
 import com.android.tools.smali.dexlib2.iface.reference.TypeReference
@@ -66,12 +68,23 @@ internal fun installPlaylistNotification(
     val getProvider = notification.instructionMatches[3].methodReference
     val serviceType = notification.instructionMatches[5].instruction.getReference<TypeReference>()!!.type
 
-    val service = playlistServiceNavigatorFingerprint(wrapperType).match()
-    val navigatorType = service.originalClassDef.type
-    val playerFields = service.instructionMatches.take(3).map {
-        it.fieldReference
+    val service: Match
+    val playerFields: List<FieldReference>
+    val videoId: MethodReference
+    if (is_21_49_or_greater) {
+        val check = PlaylistServiceSameVideoCheckFingerprint.match()
+        service = playlistServiceNavigatorFingerprint(wrapperType).match()
+        playerFields = listOf(service.instructionMatches[1].fieldReference) +
+                check.instructionMatches.take(2).map { it.fieldReference }
+        videoId = check.instructionMatches[7].methodReference
+    } else {
+        service = playlistServiceNavigatorLegacyFingerprint(wrapperType).match()
+        playerFields = service.instructionMatches.take(3).map {
+            it.fieldReference
+        }
+        videoId = service.instructionMatches[4].methodReference
     }
-    val videoId = service.instructionMatches[4].methodReference
+    val navigatorType = service.originalClassDef.type
     check(playerFields.first().definingClass == navigatorType &&
             playerFields.zipWithNext().all { (parent, child) -> parent.type == child.definingClass }) {
         "Native playlist queue: current player must belong to the playback service"

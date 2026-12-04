@@ -72,8 +72,9 @@ internal object OnTheGoStateConstructorFingerprint : Fingerprint(
 
 /**
  * Returns if On-the-go is active.
+ * 21.48 and older.
  */
-internal object OnTheGoStateGetterFingerprint : Fingerprint(
+internal object OnTheGoStateGetterLegacyFingerprint : Fingerprint(
     definingClass = { OnTheGoSkipToNextActionConstructorFingerprint.originalMethod.parameterTypes.first() },
     accessFlags = listOf(AccessFlags.PUBLIC, AccessFlags.FINAL),
     returnType = "Z",
@@ -81,6 +82,22 @@ internal object OnTheGoStateGetterFingerprint : Fingerprint(
     filters = listOf(
         // Older versions keep the state in a field of type Object, as the class is shared with other code.
         methodCall(smali = "Ljava/util/concurrent/atomic/AtomicBoolean;->get()Z")
+    )
+)
+
+/**
+ * Returns if On-the-go is active.
+ * 21.49+ can also keep the state in an object, with the active field of [OnTheGoStateSetterFingerprint].
+ * Another method returns if it's active and not in another state of that object.
+ */
+internal object OnTheGoStateGetterFingerprint : Fingerprint(
+    definingClass = { OnTheGoSkipToNextActionConstructorFingerprint.originalMethod.parameterTypes.first() },
+    accessFlags = listOf(AccessFlags.PUBLIC, AccessFlags.FINAL),
+    returnType = "Z",
+    parameters = listOf(),
+    filters = listOf(
+        methodCall(smali = "Ljava/util/concurrent/atomic/AtomicBoolean;->get()Z"),
+        fieldAccess(opcode = Opcode.IGET_BOOLEAN, location = MatchAfterWithin(5))
     )
 )
 

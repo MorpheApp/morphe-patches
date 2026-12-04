@@ -20,6 +20,7 @@ import app.morphe.patches.youtube.misc.extension.sharedExtensionPatch
 import app.morphe.patches.youtube.misc.navigation.browseIdHookPatch
 import app.morphe.patches.youtube.misc.playservice.is_21_30_or_greater
 import app.morphe.patches.youtube.misc.playservice.is_21_44_or_greater
+import app.morphe.patches.youtube.misc.playservice.is_21_49_or_greater
 import app.morphe.patches.youtube.misc.playservice.versionCheckPatch
 import app.morphe.patches.youtube.misc.settings.PreferenceScreen
 import app.morphe.patches.youtube.misc.settings.settingsPatch
@@ -159,33 +160,61 @@ val disableAutoFeedRefreshPatch = patch(
             )
 
             val paneFragmentType = PaneFragmentSaveInstanceStateFingerprint.classDef.type
-            paneFragmentOnStartFingerprint(paneFragmentType).let {
-                val currentPageListenerField = it.instructionMatches[0].fieldReference
-                val currentPageListenerMethod = it.instructionMatches[1].methodReference
-                val updatesPageStyleCall = it.instructionMatches[2]
-                val pageStyleProviderField = it.instructionMatches[5].fieldReference
-                val pageStyleProviderMethod = it.instructionMatches[6].methodReference
-                val pageStyleType = it.instructionMatches[8].getInstruction<ReferenceInstruction>().reference
-                val pageStyleMethod = it.instructionMatches[9].methodReference
+            if (is_21_49_or_greater) {
+                paneFragmentOnStartFingerprint(paneFragmentType).let {
+                    val pageStyleProviderField = it.instructionMatches[0].fieldReference
+                    val pageStyleProviderMethod = it.instructionMatches[2].methodReference
+                    val pageStyleType = it.instructionMatches[4].getInstruction<ReferenceInstruction>().reference
+                    val pageStyleMethod = it.instructionMatches[5].methodReference
+                    val currentPageListenerField = it.instructionMatches[6].fieldReference
+                    val currentPageListenerMethod = it.instructionMatches[7].methodReference
 
-                mutableClassDefBy(paneFragmentType).addPatchInterface(
-                    EXTENSION_PANE_FRAGMENT_INTERFACE,
-                    "patch_onShown",
-                    """
-                        iget-object v0, p0, $currentPageListenerField
-                        invoke-interface { v0, p0 }, $currentPageListenerMethod
-                        ${updatesPageStyleCall.instruction.opcode.name} { p0 }, ${updatesPageStyleCall.methodReference}
-                        move-result v0
-                        if-eqz v0, :done
-                        iget-object v0, p0, $pageStyleProviderField
-                        invoke-interface { v0 }, $pageStyleProviderMethod
-                        move-result-object v0
-                        check-cast v0, $pageStyleType
-                        invoke-interface { v0, p0 }, $pageStyleMethod
-                        :done
-                        return-void
-                    """
-                )
+                    mutableClassDefBy(paneFragmentType).addPatchInterface(
+                        EXTENSION_PANE_FRAGMENT_INTERFACE,
+                        "patch_onShown",
+                        """
+                            iget-object v0, p0, $currentPageListenerField
+                            invoke-interface { v0, p0 }, $currentPageListenerMethod
+                            iget-object v0, p0, $pageStyleProviderField
+                            if-eqz v0, :done
+                            invoke-interface { v0 }, $pageStyleProviderMethod
+                            move-result-object v0
+                            check-cast v0, $pageStyleType
+                            invoke-interface { v0, p0 }, $pageStyleMethod
+                            :done
+                            return-void
+                        """
+                    )
+                }
+            } else {
+                paneFragmentOnStartLegacyFingerprint(paneFragmentType).let {
+                    val currentPageListenerField = it.instructionMatches[0].fieldReference
+                    val currentPageListenerMethod = it.instructionMatches[1].methodReference
+                    val updatesPageStyleCall = it.instructionMatches[2]
+                    val pageStyleProviderField = it.instructionMatches[5].fieldReference
+                    val pageStyleProviderMethod = it.instructionMatches[6].methodReference
+                    val pageStyleType = it.instructionMatches[8].getInstruction<ReferenceInstruction>().reference
+                    val pageStyleMethod = it.instructionMatches[9].methodReference
+
+                    mutableClassDefBy(paneFragmentType).addPatchInterface(
+                        EXTENSION_PANE_FRAGMENT_INTERFACE,
+                        "patch_onShown",
+                        """
+                            iget-object v0, p0, $currentPageListenerField
+                            invoke-interface { v0, p0 }, $currentPageListenerMethod
+                            ${updatesPageStyleCall.instruction.opcode.name} { p0 }, ${updatesPageStyleCall.methodReference}
+                            move-result v0
+                            if-eqz v0, :done
+                            iget-object v0, p0, $pageStyleProviderField
+                            invoke-interface { v0 }, $pageStyleProviderMethod
+                            move-result-object v0
+                            check-cast v0, $pageStyleType
+                            invoke-interface { v0, p0 }, $pageStyleMethod
+                            :done
+                            return-void
+                        """
+                    )
+                }
             }
 
             ShortsPaneFragmentOnCreateViewFingerprint.classDef.interfaces.add(
