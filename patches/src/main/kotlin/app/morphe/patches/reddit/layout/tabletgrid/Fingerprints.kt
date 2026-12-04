@@ -8,6 +8,7 @@
 package app.morphe.patches.reddit.layout.tabletgrid
 
 import app.morphe.patcher.Fingerprint
+import app.morphe.patcher.InstructionLocation.MatchAfterWithin
 import app.morphe.patcher.fieldAccess
 import app.morphe.patcher.methodCall
 import app.morphe.patcher.string
@@ -83,4 +84,43 @@ internal object CalculateCrossAxisCellSizesFingerprint : Fingerprint(
             type = "I"
         )
     )
+)
+
+/**
+ * Compose nested-scroll interop connection builder.
+ */
+internal object NestedScrollInteropConnectionFingerprint : Fingerprint(
+    accessFlags = listOf(AccessFlags.PUBLIC, AccessFlags.STATIC, AccessFlags.FINAL),
+    returnType = "L",
+    parameters = listOf("Landroid/view/View;", "L", "I"),
+    filters = listOf(
+        fieldAccess(definingClass = "Landroidx/compose/ui/platform/AndroidCompositionLocals_androidKt;")
+    )
+)
+
+/**
+ * Grid feed content, which builds the feed scroll connection with no parent.
+ */
+internal object GridFeedScrollConnectionFingerprint : Fingerprint(
+    name = "invoke",
+    returnType = "Ljava/lang/Object;",
+    parameters = listOf("Ljava/lang/Object;", "Ljava/lang/Object;"),
+    filters = listOf(
+        fieldAccess(
+            opcode = Opcode.IGET_OBJECT,
+            definingClass = "this"
+        ),
+        methodCall(
+            opcode = Opcode.INVOKE_STATIC_RANGE,
+            definingClass = "Lcom/reddit/feeds/ui/composables/feed/",
+            location = MatchAfterWithin(5)
+        ),
+        methodCall(
+            definingClass = "Landroidx/compose/ui/input/nestedscroll/",
+            location = MatchAfterWithin(4)
+        )
+    ),
+    custom = { _, classDef ->
+        classDef.fields.any { it.type == "Landroidx/compose/foundation/lazy/staggeredgrid/b;" }
+    }
 )

@@ -8,11 +8,14 @@
 package app.morphe.patches.reddit.layout.tabletgrid
 
 import app.morphe.patcher.extensions.InstructionExtensions.addInstructions
+import app.morphe.patcher.extensions.InstructionExtensions.addInstructionsWithLabels
 import app.morphe.patcher.extensions.InstructionExtensions.getInstruction
+import app.morphe.patcher.patch.PatchException
 import app.morphe.patcher.patch.patch
 import app.morphe.patches.reddit.misc.settings.settingsPatch
 import app.morphe.patches.reddit.shared.Constants.COMPATIBILITY_REDDIT
 import app.morphe.util.setExtensionIsPatchIncluded
+import com.android.tools.smali.dexlib2.iface.instruction.RegisterRangeInstruction
 import com.android.tools.smali.dexlib2.iface.instruction.TwoRegisterInstruction
 
 private const val EXTENSION_CLASS =
@@ -85,7 +88,8 @@ val tabletGridFeedPatch = patch(
                 0,
                 """
                     move-object/from16 v0, ${listRegister(FEED_TYPE_CLASS)}
-                    invoke-static { v0 }, $EXTENSION_CLASS->showGridFeed(Ljava/lang/Enum;)Z
+                    move-object/from16 v1, ${listRegister(gridParameters[1])}
+                    invoke-static { v0, v1 }, $EXTENSION_CLASS->showGridFeed(Ljava/lang/Enum;Ljava/lang/Object;)Z
                     move-result v0
                     if-eqz v0, :list_feed
 
@@ -103,6 +107,54 @@ val tabletGridFeedPatch = patch(
                     nop
                 """
             )
+        }
+
+        // Community header is a View AppBar that needs scroll forwarded from the grid, like Reddit's list feed.
+        val gridContentMatch = GridFeedScrollConnectionFingerprint.matchOrNull()
+        val interopMethod = NestedScrollInteropConnectionFingerprint.methodOrNull
+        if (gridContentMatch != null && interopMethod != null) {
+            gridContentMatch.apply {
+                val thisRegister = instructionMatches[0]
+                    .getInstruction<TwoRegisterInstruction>().registerB
+                val callMatch = instructionMatches[1]
+                val callInstruction = callMatch.getInstruction<RegisterRangeInstruction>()
+                val start = callInstruction.startRegister
+                val parentRegister = start + 3
+                val tempRegister = start + 4
+                val composerRegister = start + 5
+                val maskRegister = start + callInstruction.registerCount - 1
+
+                if (thisRegister > 15 || composerRegister > 15) {
+                    throw PatchException("Grid scroll connection registers exceed 4-bit range")
+                }
+
+                val sinkField = classDef.fields.firstOrNull { it.type == gridParameters[1] }
+                    ?: throw PatchException("Missing grid event sink field in ${classDef.type}")
+                val parentType = callMatch.methodReference.parameterTypes[3]
+
+                method.addInstructionsWithLabels(
+                    callMatch.index,
+                    """
+                        iget-object v$parentRegister, v$thisRegister, $sinkField
+                        invoke-static { v$parentRegister }, $EXTENSION_CLASS->isCommunityFeed(Ljava/lang/Object;)Z
+                        move-result v$parentRegister
+                        if-nez v$parentRegister, :community_feed
+                        const/4 v$parentRegister, 0x0
+                        goto :parent_set
+                        :community_feed
+                        const/4 v$parentRegister, 0x0
+                        const/4 v$tempRegister, 0x1
+                        invoke-static { v$parentRegister, v$composerRegister, v$tempRegister }, $interopMethod
+                        move-result-object v$parentRegister
+                        check-cast v$parentRegister, $parentType
+                        const/4 v$tempRegister, 0x0
+                        # Bit 3 of the Compose defaults mask would replace the parent with null.
+                        and-int/lit8 v$maskRegister, v$maskRegister, -0x9
+                        :parent_set
+                        nop
+                    """
+                )
+            }
         }
 
         setExtensionIsPatchIncluded(EXTENSION_CLASS)

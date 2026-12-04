@@ -9,6 +9,10 @@ package app.morphe.extension.reddit.patches;
 
 import androidx.annotation.Nullable;
 
+import java.util.Collections;
+import java.util.Set;
+import java.util.WeakHashMap;
+
 import app.morphe.extension.reddit.settings.Settings;
 import app.morphe.extension.shared.Logger;
 import app.morphe.extension.shared.Utils;
@@ -42,6 +46,9 @@ public final class TabletGridFeedPatch {
      */
     private static final float GRID_TOP_GAP_DP = 8;
 
+    private static final Set<Object> communityFeedSinks =
+            Collections.synchronizedSet(Collections.newSetFromMap(new WeakHashMap<>()));
+
     public static boolean isPatchIncluded() {
         return false; // Modified during patching.
     }
@@ -56,17 +63,48 @@ public final class TabletGridFeedPatch {
      * @return If the feed is shown as a grid instead of a list.
      */
     public static boolean showGridFeed(@Nullable Enum<?> feedType) {
-        try {
-            if (feedType == null || !useGrid()) {
-                return false;
-            }
+        return showGridFeed(feedType, null);
+    }
 
-            return switch (feedType.name()) {
+    /**
+     * Injection point.
+     *
+     * @param feedType Type of feed shown.
+     * @param eventSink Event sink passed to the grid composable.
+     * @return If the feed is shown as a grid instead of a list.
+     */
+    public static boolean showGridFeed(@Nullable Enum<?> feedType, @Nullable Object eventSink) {
+        try {
+            final boolean show = feedType != null && useGrid() && switch (feedType.name()) {
                 case "CUSTOM", "FOLLOWING", "HOME", "LATEST", "NEWS", "POPULAR", "SUBREDDIT" -> true;
                 default -> false;
             };
+
+            if (eventSink != null) {
+                if (show && "SUBREDDIT".equals(feedType.name())) {
+                    communityFeedSinks.add(eventSink);
+                } else {
+                    communityFeedSinks.remove(eventSink);
+                }
+            }
+
+            return show;
         } catch (Exception ex) {
             Logger.printException(() -> "showGridFeed failure", ex);
+            return false;
+        }
+    }
+
+    /**
+     * Injection point.
+     *
+     * @return If the event sink belongs to a community feed.
+     */
+    public static boolean isCommunityFeed(@Nullable Object eventSink) {
+        try {
+            return eventSink != null && communityFeedSinks.contains(eventSink);
+        } catch (Exception ex) {
+            Logger.printException(() -> "isCommunityFeed failure", ex);
             return false;
         }
     }
