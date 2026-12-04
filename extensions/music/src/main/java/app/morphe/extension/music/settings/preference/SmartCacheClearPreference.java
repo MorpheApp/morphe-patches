@@ -1,4 +1,13 @@
+/*
+ * Copyright 2026 Morphe.
+ * https://github.com/MorpheApp/morphe-patches
+ *
+ * See the included NOTICE file for GPLv3 Section 7 terms that apply to Morphe contributions.
+ */
+
 package app.morphe.extension.music.settings.preference;
+
+import static app.morphe.extension.shared.StringRef.str;
 
 import android.app.AlertDialog;
 import android.content.Context;
@@ -11,6 +20,9 @@ import java.util.List;
 import app.morphe.extension.music.patches.smartdownloads.SmartDownloadTrack;
 import app.morphe.extension.music.patches.smartdownloads.SmartDownloadsManager;
 
+/**
+ * Provides manual cleanup preview, song-by-song removal, protection toggles, and cache reset.
+ */
 @SuppressWarnings({"deprecation", "unused"})
 public class SmartCacheClearPreference extends Preference {
 
@@ -23,14 +35,14 @@ public class SmartCacheClearPreference extends Preference {
         super.onClick();
         Context context = getContext();
         String[] options = {
-                "Preview Cleanup Candidates",
-                "Remove Selected Tracks (Song-by-Song)",
-                "Protect / Unprotect Tracks",
-                "Clear All Non-Protected Tracks"
+                str("morphe_smart_downloads_clear_opt_preview"),
+                str("morphe_smart_downloads_clear_opt_select"),
+                str("morphe_smart_downloads_clear_opt_protect"),
+                str("morphe_smart_downloads_clear_opt_all")
         };
 
         new AlertDialog.Builder(context, android.R.style.Theme_DeviceDefault_Dialog_Alert)
-                .setTitle("Cleanup & Cache Controls")
+                .setTitle(str("morphe_smart_downloads_clear_title"))
                 .setItems(options, (d, which) -> {
                     switch (which) {
                         case 0 -> showCleanupPreview(context);
@@ -48,8 +60,8 @@ public class SmartCacheClearPreference extends Preference {
         List<SmartDownloadTrack> candidates = manager.previewCleanupCandidates();
         if (candidates.isEmpty()) {
             new AlertDialog.Builder(context, android.R.style.Theme_DeviceDefault_Dialog_Alert)
-                    .setTitle("Cleanup Preview")
-                    .setMessage("No tracks currently qualify for automatic cleanup.")
+                    .setTitle(str("morphe_smart_downloads_preview_title"))
+                    .setMessage(str("morphe_smart_downloads_preview_empty"))
                     .setPositiveButton(android.R.string.ok, null)
                     .show();
             return;
@@ -57,16 +69,18 @@ public class SmartCacheClearPreference extends Preference {
 
         StringBuilder sb = new StringBuilder();
         for (SmartDownloadTrack t : candidates) {
-            sb.append("• ").append(t.displayName())
-                    .append(" (★").append(t.recommendationScore).append(")\n");
+            sb.append("- ").append(t.displayName())
+                    .append(" (").append(t.recommendationScore).append(")\n");
         }
 
         new AlertDialog.Builder(context, android.R.style.Theme_DeviceDefault_Dialog_Alert)
-                .setTitle("Cleanup Candidates (" + candidates.size() + ")")
+                .setTitle(str("morphe_smart_downloads_preview_candidates_title", candidates.size()))
                 .setMessage(sb.toString())
-                .setPositiveButton("Run Cleanup Now", (d, w) -> {
-                    int removed = manager.runManualCleanupNow();
-                    Toast.makeText(context, "Cleaned " + removed + " track(s)", Toast.LENGTH_SHORT).show();
+                .setPositiveButton(str("morphe_smart_downloads_preview_run"), (d, w) -> {
+                    final int removed = manager.runManualCleanupNow();
+                    Toast.makeText(context,
+                            str("morphe_smart_downloads_preview_cleaned", removed),
+                            Toast.LENGTH_SHORT).show();
                 })
                 .setNegativeButton(android.R.string.cancel, null)
                 .show();
@@ -76,7 +90,7 @@ public class SmartCacheClearPreference extends Preference {
         SmartDownloadsManager manager = SmartDownloadsManager.getInstance();
         List<SmartDownloadTrack> tracks = manager.getAllTracksSorted();
         if (tracks.isEmpty()) {
-            Toast.makeText(context, "No tracks in Smart Cache", Toast.LENGTH_SHORT).show();
+            Toast.makeText(context, str("morphe_smart_downloads_no_tracks"), Toast.LENGTH_SHORT).show();
             return;
         }
 
@@ -84,13 +98,16 @@ public class SmartCacheClearPreference extends Preference {
         boolean[] checked = new boolean[tracks.size()];
         for (int i = 0; i < tracks.size(); i++) {
             SmartDownloadTrack t = tracks.get(i);
-            names[i] = t.displayName() + (t.isPinned ? " 📌" : "") + (t.isProtected ? " 🛡" : "");
+            StringBuilder label = new StringBuilder(t.displayName());
+            if (t.isPinned) label.append(" [").append(str("morphe_smart_downloads_tag_pinned")).append("]");
+            if (t.isProtected) label.append(" [").append(str("morphe_smart_downloads_tag_protected")).append("]");
+            names[i] = label.toString();
         }
 
         new AlertDialog.Builder(context, android.R.style.Theme_DeviceDefault_Dialog_Alert)
-                .setTitle("Remove Selected Tracks")
+                .setTitle(str("morphe_smart_downloads_delete_selected_title"))
                 .setMultiChoiceItems(names, checked, (d, idx, isChecked) -> checked[idx] = isChecked)
-                .setPositiveButton("Delete Selected", (d, w) -> {
+                .setPositiveButton(str("morphe_smart_downloads_delete_selected_btn"), (d, w) -> {
                     int deleted = 0;
                     for (int i = 0; i < tracks.size(); i++) {
                         if (checked[i]) {
@@ -98,7 +115,9 @@ public class SmartCacheClearPreference extends Preference {
                             deleted++;
                         }
                     }
-                    Toast.makeText(context, "Removed " + deleted + " song(s)", Toast.LENGTH_SHORT).show();
+                    Toast.makeText(context,
+                            str("morphe_smart_downloads_removed_count", deleted),
+                            Toast.LENGTH_SHORT).show();
                 })
                 .setNegativeButton(android.R.string.cancel, null)
                 .show();
@@ -108,7 +127,7 @@ public class SmartCacheClearPreference extends Preference {
         SmartDownloadsManager manager = SmartDownloadsManager.getInstance();
         List<SmartDownloadTrack> tracks = manager.getAllTracksSorted();
         if (tracks.isEmpty()) {
-            Toast.makeText(context, "No tracks in Smart Cache", Toast.LENGTH_SHORT).show();
+            Toast.makeText(context, str("morphe_smart_downloads_no_tracks"), Toast.LENGTH_SHORT).show();
             return;
         }
 
@@ -116,12 +135,14 @@ public class SmartCacheClearPreference extends Preference {
         boolean[] checked = new boolean[tracks.size()];
         for (int i = 0; i < tracks.size(); i++) {
             SmartDownloadTrack t = tracks.get(i);
-            names[i] = t.displayName() + (t.isPinned ? " 📌" : "");
+            names[i] = t.isPinned
+                    ? t.displayName() + " [" + str("morphe_smart_downloads_tag_pinned") + "]"
+                    : t.displayName();
             checked[i] = t.isProtected;
         }
 
         new AlertDialog.Builder(context, android.R.style.Theme_DeviceDefault_Dialog_Alert)
-                .setTitle("Protect / Unprotect Tracks")
+                .setTitle(str("morphe_smart_downloads_protect_title"))
                 .setMultiChoiceItems(names, checked, (d, idx, isChecked) -> {
                     SmartDownloadTrack t = tracks.get(idx);
                     if (t.isProtected != isChecked) {
@@ -129,17 +150,17 @@ public class SmartCacheClearPreference extends Preference {
                         t.isProtected = isChecked;
                     }
                 })
-                .setPositiveButton("Done", null)
+                .setPositiveButton(str("morphe_smart_downloads_done"), null)
                 .show();
     }
 
     private void confirmClearAll(Context context) {
         new AlertDialog.Builder(context, android.R.style.Theme_DeviceDefault_Dialog_Alert)
-                .setTitle("Clear All Non-Protected?")
-                .setMessage("Pinned and manually protected songs will be kept safe.")
-                .setPositiveButton("Clear", (d, w) -> {
+                .setTitle(str("morphe_smart_downloads_confirm_clear_title"))
+                .setMessage(str("morphe_smart_downloads_confirm_clear_msg"))
+                .setPositiveButton(str("morphe_smart_downloads_clear_btn"), (d, w) -> {
                     SmartDownloadsManager.getInstance().rePersonalizeNow();
-                    Toast.makeText(context, "Smart Cache cleared", Toast.LENGTH_SHORT).show();
+                    Toast.makeText(context, str("morphe_smart_downloads_cleared_toast"), Toast.LENGTH_SHORT).show();
                 })
                 .setNegativeButton(android.R.string.cancel, null)
                 .show();
