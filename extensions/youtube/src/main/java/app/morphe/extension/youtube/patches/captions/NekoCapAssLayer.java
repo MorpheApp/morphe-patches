@@ -17,6 +17,7 @@ import android.view.View;
 import java.io.IOException;
 
 import app.morphe.extension.shared.Utils;
+import app.morphe.libass.AssSession;
 
 /** Composes real libass image masks. At most one native frame is queued at a time. */
 final class NekoCapAssLayer extends View {
@@ -49,10 +50,10 @@ final class NekoCapAssLayer extends View {
     }
 
     static final class Script implements AutoCloseable {
-        private final io.github.itolkien.captionass.AssSession session;
-        Script(io.github.itolkien.captionass.AssSession session) { this.session = session; }
+        private final AssSession session;
+        Script(AssSession session) { this.session = session; }
         synchronized int frame(long time, Bitmap bitmap, int storageWidth, int storageHeight, boolean redraw) {
-            if (!io.github.itolkien.captionass.AssSession.isAvailable()) return NATIVE_UNAVAILABLE;
+            if (!AssSession.isAvailable()) return NATIVE_UNAVAILABLE;
             if (redraw) session.invalidateFrame();
             return session.render(time, bitmap, storageWidth, storageHeight);
         }
@@ -60,9 +61,9 @@ final class NekoCapAssLayer extends View {
     }
 
     static Script open(Context context, byte[] data) throws IOException {
-        if (!io.github.itolkien.captionass.AssSession.isAvailable())
+        if (!AssSession.isAvailable())
             throw new NekoCap.LoadRejected(NekoCap.Rejection.RAW_FORMAT);
-        return new Script(io.github.itolkien.captionass.AssSession.open(data, new String[0], new byte[0][]));
+        return new Script(AssSession.open(data, new String[0], new byte[0][]));
     }
 
     NekoCapAssLayer(Context context, Script script) {
