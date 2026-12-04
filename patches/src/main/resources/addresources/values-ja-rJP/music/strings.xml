@@ -1,5 +1,7 @@
 <?xml version="1.0" encoding="utf-8"?>
 <!--
+    Copyright 2026 Morphe.
+    https://github.com/MorpheApp/morphe-patches
 
     Strings with new lines must be raw strings where they're wrapped in quotes and new lines are not encoded.
     Raw strings still require escaping embedded double quotes but escaping embedded single quotes is optional.
@@ -156,7 +158,7 @@ Second \"item\" text"</string>
   <string name="morphe_music_hide_get_premium_label_title">「Music Premium に登録」ラベルを非表示</string>
   <string name="morphe_music_hide_music_premium_promotions_title">Music Premium の広告を非表示</string>
   <!-- layout.hide.general.hideLayoutComponentsPatch -->
-  <string name="morphe_music_hide_audio_video_toggle_title">音声と動画の切り替えスイッチを非表示</string>
+  <string name="morphe_music_hide_ask_for_music_shelf_title">「音楽をリクエスト」欄を非表示</string>
   <string name="morphe_music_hide_podcast_episode_download_button_summary">ポッドキャスト内の各エピソードに表示される、ダウンロード アイコンのボタンを非表示にします</string>
   <string name="morphe_music_hide_explore_shelf_title">探索欄を非表示</string>
   <string name="morphe_music_hide_filter_bar_title">フィルタバーを非表示</string>
@@ -167,11 +169,12 @@ Second \"item\" text"</string>
   <string name="morphe_music_hide_lyrics_panel_category_title">歌詞欄</string>
   <string name="morphe_music_hide_new_from_shelf_title">「\"アーティスト名\" の新作」欄を非表示</string>
   <string name="morphe_music_hide_playlist_shelves_title">プレイリスト欄を非表示</string>
-  <string name="morphe_music_hide_repeat_button_title">リピートボタンを非表示</string>
-  <string name="morphe_music_hide_shuffle_button_title">シャッフル ボタンを非表示</string>
   <string name="morphe_music_hide_speed_dial_shelf_title">「クイック アクセス」欄を非表示</string>
   <string name="morphe_music_hide_you_may_also_like_section_title">「おすすめ」セクションを非表示</string>
   <string name="morphe_music_hide_your_downloads_shelf_title">「ダウンロード済み」欄を非表示</string>
+  <string name="morphe_music_hide_audio_video_toggle_title">音声と動画の切り替えスイッチを非表示</string>
+  <string name="morphe_music_hide_repeat_button_title">リピートボタンを非表示</string>
+  <string name="morphe_music_hide_shuffle_button_title">シャッフル ボタンを非表示</string>
   <string name="morphe_music_hide_comments_context_title">コメントの表示方法のヒントを非表示</string>
   <!-- interaction.crossfade.crossfadePatch -->
   <string name="morphe_music_crossfade_screen_title">クロスフェード</string>
@@ -1083,4 +1086,16 @@ Second \"item\" text"</string>
   <string name="morphe_music_audio_video_switch_search_again">再検索</string>
   <string name="morphe_music_audio_video_switch_current_picture">現在の動画を表示</string>
   <string name="morphe_music_audio_video_switch_queue_failed">現在のキュー内でバージョンを切り替えることができませんでした</string>
+  <!-- video.audio.loudness.smartLoudnessPatch -->
+  <string name="morphe_music_smart_loudness_title">スマート・ラウドネス制御</string>
+  <string name="morphe_music_smart_loudness_summary">プレイヤーメニューにスマート・ラウドネス制御を追加し、ラウドネス目標値を変更できるようにします。Sonosスピーカーへのストリーミング中、またはラウドネス正規化が無効な場合は効果がありません</string>
+  <!-- LKFS is a unit of loudness. %1$d is a negative number. -->
+  <string name="morphe_music_smart_loudness_target_value">%1$d LKFS</string>
+  <string name="morphe_music_smart_loudness_target_title">ラウドネス目標値</string>
+  <string name="morphe_music_smart_loudness_max_gain">最大ブースト</string>
+  <string name="morphe_music_smart_loudness_gain_value">+%1$d dB</string>
+  <string name="morphe_music_smart_loudness_gain_warning">+3 dBを超えてブーストすると音が歪む可能性があります。現在の最大ブーストは +%1$d dB です</string>
+  <string name="morphe_music_smart_loudness_auto_limit">歪みを自動的に軽減する</string>
+  <string name="morphe_music_smart_loudness_auto_limit_summary">ブーストを+2 dBに制限します。この設定なしにさらに高いブーストを行う場合は確認が必要です</string>
+  <string name="morphe_music_smart_loudness_confirm_gain">静かなトラックを最大 +%1$d dB までブーストしますか？大きな音の部分は圧縮され、クロスフェードによって重複するトラックが制限されますが、それでもオーディオのクリッピングや歪みが発生する可能性があります。</string>
 </resources>

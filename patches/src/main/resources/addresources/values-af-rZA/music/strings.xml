@@ -1,5 +1,7 @@
 <?xml version="1.0" encoding="utf-8"?>
 <!--
+    Copyright 2026 Morphe.
+    https://github.com/MorpheApp/morphe-patches
 
     Strings with new lines must be raw strings where they're wrapped in quotes and new lines are not encoded.
     Raw strings still require escaping embedded double quotes but escaping embedded single quotes is optional.
@@ -156,7 +158,7 @@ Uitvoergids: %s"</string>
   <string name="morphe_music_hide_get_premium_label_title">Versteek \'Kry Musiek Premium\' beskrywing</string>
   <string name="morphe_music_hide_music_premium_promotions_title">Verberg Musiek Premium-promosies</string>
   <!-- layout.hide.general.hideLayoutComponentsPatch -->
-  <string name="morphe_music_hide_audio_video_toggle_title">Verberg Klank/Video-wisselknoppie</string>
+  <string name="morphe_music_hide_ask_for_music_shelf_title">Steek \'Vra vir musiek\'-rak weg</string>
   <string name="morphe_music_hide_podcast_episode_download_button_summary">Versteek die aflaaiknoppie in die podcast-program</string>
   <string name="morphe_music_hide_explore_shelf_title">Verberg Verken-rak</string>
   <string name="morphe_music_hide_filter_bar_title">Versteek filterbalk</string>
@@ -167,11 +169,12 @@ Uitvoergids: %s"</string>
   <string name="morphe_music_hide_lyrics_panel_category_title">Lirieke paneel</string>
   <string name="morphe_music_hide_new_from_shelf_title">Verberg \'Nuut van\'-rak</string>
   <string name="morphe_music_hide_playlist_shelves_title">Verberg playlist-rakke</string>
-  <string name="morphe_music_hide_repeat_button_title">Verberg Herhaal-knoppie</string>
-  <string name="morphe_music_hide_shuffle_button_title">Verberg Skommel-knoppie</string>
   <string name="morphe_music_hide_speed_dial_shelf_title">Verberg \'Spoedskakel\'-rak</string>
   <string name="morphe_music_hide_you_may_also_like_section_title">Versteek \'Jy hou dalk ook van\'-afdeling</string>
   <string name="morphe_music_hide_your_downloads_shelf_title">Steek \'Jou aflaaiings\'-rak weg</string>
+  <string name="morphe_music_hide_audio_video_toggle_title">Verberg Klank/Video-wisselknoppie</string>
+  <string name="morphe_music_hide_repeat_button_title">Verberg Herhaal-knoppie</string>
+  <string name="morphe_music_hide_shuffle_button_title">Verberg Skommel-knoppie</string>
   <string name="morphe_music_hide_comments_context_title">Versteek konteksboodskap</string>
   <!-- interaction.crossfade.crossfadePatch -->
   <string name="morphe_music_crossfade_screen_title">Kruisverdof</string>
@@ -1082,4 +1085,16 @@ Om dit tydens agtergrondterugspeeling te laat werk, stel die batterygebruik van 
   <string name="morphe_music_audio_video_switch_search_again">Soek weer</string>
   <string name="morphe_music_audio_video_switch_current_picture">Wys huidige video</string>
   <string name="morphe_music_audio_video_switch_queue_failed">Kon nie weergawes in die huidige wachtry skakel nie</string>
+  <!-- video.audio.loudness.smartLoudnessPatch -->
+  <string name="morphe_music_smart_loudness_title">Slimme hardheidbeheer</string>
+  <string name="morphe_music_smart_loudness_summary">Voeg Slim hardheidbeheer by die speler-kieslys om die hardheidteiken te verander. Het geen effek terwyl daar na \'n Sonos-luidspreker gestroom word of as hardheidsnormalisering gedeaktiveer is</string>
+  <!-- LKFS is a unit of loudness. %1$d is a negative number. -->
+  <string name="morphe_music_smart_loudness_target_value">%1$d LKFS</string>
+  <string name="morphe_music_smart_loudness_target_title">Hardheidteiken</string>
+  <string name="morphe_music_smart_loudness_max_gain">Maksimum hupstoot</string>
+  <string name="morphe_music_smart_loudness_gain_value">+%1$d dB</string>
+  <string name="morphe_music_smart_loudness_gain_warning">\'n Hupstoot bo +3 dB kan vervorming veroorsaak. Die huidige maksimum hupstoot is +%1$d dB</string>
+  <string name="morphe_music_smart_loudness_auto_limit">Verminder vervorming outomaties</string>
+  <string name="morphe_music_smart_loudness_auto_limit_summary">Beperk die hupstoot tot +2 dB. \'n Hoër hupstoot sonder dit moet bevestig word</string>
+  <string name="morphe_music_smart_loudness_confirm_gain">Hupstoot stil snitte tot +%1$d dB? Harde dele word saamgepers en Crossfade beperk oorvleuelende snitte, maar die klank kan steeds knip en vervorm.</string>
 </resources>

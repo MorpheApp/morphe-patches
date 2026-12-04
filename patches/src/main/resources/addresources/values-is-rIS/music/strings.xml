@@ -1,5 +1,7 @@
 <?xml version="1.0" encoding="utf-8"?>
 <!--
+    Copyright 2026 Morphe.
+    https://github.com/MorpheApp/morphe-patches
 
     Strings with new lines must be raw strings where they're wrapped in quotes and new lines are not encoded.
     Raw strings still require escaping embedded double quotes but escaping embedded single quotes is optional.
@@ -156,7 +158,7 @@ Second \"item\" text"</string>
   <string name="morphe_music_hide_get_premium_label_title">Fela merkið \'Fá Music Premium\'</string>
   <string name="morphe_music_hide_music_premium_promotions_title">Fela kynningar á Music Premium</string>
   <!-- layout.hide.general.hideLayoutComponentsPatch -->
-  <string name="morphe_music_hide_audio_video_toggle_title">Fela Audio / Video rofann</string>
+  <string name="morphe_music_hide_ask_for_music_shelf_title">Fela \'Beð um tónlist\' röðina</string>
   <string name="morphe_music_hide_podcast_episode_download_button_summary">Felur niðurhalshnappinn í podcastþætti</string>
   <string name="morphe_music_hide_explore_shelf_title">Fela Explore-röðina</string>
   <string name="morphe_music_hide_filter_bar_title">Fela síubjálka</string>
@@ -167,11 +169,12 @@ Second \"item\" text"</string>
   <string name="morphe_music_hide_lyrics_panel_category_title">Textaspjald</string>
   <string name="morphe_music_hide_new_from_shelf_title">Fela \'Nýtt frá\' röðina</string>
   <string name="morphe_music_hide_playlist_shelves_title">Fela spilunarlistaraðir</string>
-  <string name="morphe_music_hide_repeat_button_title">Fela endurtaka-hnappinn</string>
-  <string name="morphe_music_hide_shuffle_button_title">Fela handahófshnappinn</string>
   <string name="morphe_music_hide_speed_dial_shelf_title">Fela \'Speed dial\'-röðina</string>
   <string name="morphe_music_hide_you_may_also_like_section_title">Fela hlutann „Þér gæti líkað“</string>
   <string name="morphe_music_hide_your_downloads_shelf_title">Fela „Þínar niðurhalingar“-hilluna</string>
+  <string name="morphe_music_hide_audio_video_toggle_title">Fela Audio / Video rofann</string>
+  <string name="morphe_music_hide_repeat_button_title">Fela endurtaka-hnappinn</string>
+  <string name="morphe_music_hide_shuffle_button_title">Fela handahófshnappinn</string>
   <string name="morphe_music_hide_comments_context_title">Fela samhengis skilaboð</string>
   <!-- interaction.crossfade.crossfadePatch -->
   <string name="morphe_music_crossfade_screen_title">Krossfade</string>
@@ -1082,4 +1085,16 @@ Til að halda þessu virku við spilun í bakgrunni, stilltu rafhlutunotkun YouT
   <string name="morphe_music_audio_video_switch_search_again">Leita aftur</string>
   <string name="morphe_music_audio_video_switch_current_picture">Sýna núverandi myndband</string>
   <string name="morphe_music_audio_video_switch_queue_failed">Gat ekki skipt um útgáfu í núverandi raðliðun</string>
+  <!-- video.audio.loudness.smartLoudnessPatch -->
+  <string name="morphe_music_smart_loudness_title">Snjall hljóðstýring</string>
+  <string name="morphe_music_smart_loudness_summary">Bætir snjallri hljóðstýringu við valmynd spilara til að breyta hljóðmarkmiðinu. Engin áhrif þegar streymið er sent á Sonos-háttara eða ef hljóðjöfnun er afsett</string>
+  <!-- LKFS is a unit of loudness. %1$d is a negative number. -->
+  <string name="morphe_music_smart_loudness_target_value">%1$d LKFS</string>
+  <string name="morphe_music_smart_loudness_target_title">Hljóðmarkmið</string>
+  <string name="morphe_music_smart_loudness_max_gain">Hámarksaukning</string>
+  <string name="morphe_music_smart_loudness_gain_value">+%1$d dB</string>
+  <string name="morphe_music_smart_loudness_gain_warning">Aukning yfir +3 dB getur valdið sprungu. Núverandi hámarksaukning er +%1$d dB</string>
+  <string name="morphe_music_smart_loudness_auto_limit">Minnka sprungu sjálfkrafa</string>
+  <string name="morphe_music_smart_loudness_auto_limit_summary">Takmarkar aukningu við +2 dB. Hærri aukning án þessa þarf að staðfesta</string>
+  <string name="morphe_music_smart_loudness_confirm_gain">Auka hljóð láttra laga upp í +%1$d dB? Háttum hlutum er þrýst saman og Crossfade takmarkar lag sem overlapast, en hljóðinu getur samt sprungið.</string>
 </resources>

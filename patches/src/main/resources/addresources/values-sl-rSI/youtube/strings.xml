@@ -1,5 +1,7 @@
 <?xml version="1.0" encoding="utf-8"?>
 <!--
+    Copyright 2026 Morphe.
+    https://github.com/MorpheApp/morphe-patches
 
     Strings with new lines must be raw strings where they're wrapped in quotes and new lines are not encoded.
     Raw strings still require escaping embedded double quotes but escaping embedded single quotes is optional.
@@ -666,7 +668,6 @@ Za dostop do nastavitev omogočite gumb Nastavitve prek Navigacija → Orodna vr
   <!-- layout.captions.copyTranscriptPatch -->
   <string name="morphe_captions_in_pip_title">Prikaži podnapise v načinu slika v sliki</string>
   <string name="morphe_copy_transcript_title">Kopiraj prepis</string>
-  <string name="morphe_copy_transcript_summary">V ploščo s prepisom doda gumb, ki kopira prepis v jeziku podnapisov</string>
   <string name="morphe_copy_transcript_copied">Prepis je kopiran v odložišče</string>
   <string name="morphe_copy_transcript_empty">Prepis ni na voljo</string>
   <string name="morphe_copy_transcript_error">Prepisa ni bilo mogoče kopirati</string>
@@ -674,6 +675,8 @@ Za dostop do nastavitev omogočite gumb Nastavitve prek Navigacija → Orodna vr
   <string name="morphe_copy_transcript_shorts_flyout_summary">V menije Shorts doda možnost Kopiraj prepis</string>
   <string name="morphe_copy_transcript_timestamps_title">Vključi časovne žigove</string>
   <string name="morphe_copy_transcript_timestamps_summary">Vsaka vrstica kopiranega prepisa se začne z časovnim žigom</string>
+  <string name="morphe_copy_transcript_chapters_title">Vključi poglavja</string>
+  <string name="morphe_copy_transcript_chapters_summary">Kopiran prepis ima naslov vsakega poglavja pred njegovimi vrsticami</string>
   <!-- layout.captions.preferredCaptionLanguagePatch -->
   <string name="morphe_preferred_caption_language_title">Prednostni jezik podnaslovov</string>
   <string name="morphe_preferred_caption_language_summary">Za vsak videoposnetek samodejno izbere jezik podnaslovov</string>
@@ -799,7 +802,7 @@ Spremembe vključujejo:
   <string name="morphe_feed_card_layout_comments">Komentarji</string>
   <!-- layout.feedrefresh.disableAutoFeedRefreshPatch -->
   <string name="morphe_disable_auto_feed_refresh_title">Onemogoči samodejno osveževanje virov</string>
-  <string name="morphe_disable_auto_feed_refresh_summary">Preprečuje, da se viri samodejno osvežujejo, potem ko postanejo zastareli</string>
+  <string name="morphe_disable_auto_feed_refresh_summary">Preprečuje samodejno osvežitev feedov Domov in Naročnine, ko postanejo zastareli</string>
   <string name="morphe_disable_home_button_feed_refresh_title">Onemogoči osvežitev vira na gumbu Domov</string>
   <string name="morphe_disable_home_button_feed_refresh_summary">Prepreči osvežitev domovga vira, ko gumb Domov zapravite dvakrat. Vir se le pomakne na vrh</string>
   <!-- layout.feedviews.feedViewCountPatch -->
@@ -950,6 +953,9 @@ Nastavitve → Predvajanje (ali Samodejno predvajanje) → Samodejno predvajanje
   <string name="morphe_hide_live_streams_title">Skrij prenose v živo</string>
   <string name="morphe_hide_live_streams_summary">Skrije videoposnetke, ki so trenutno v živo, v domačem viru in rezultatih iskanja</string>
   <string name="morphe_hide_medical_panels_title">Skrij zdravstvene plošče</string>
+  <!-- 'Members only' should be translated using the same localized wording YouTube displays for the badge of the videos. -->
+  <string name="morphe_hide_members_only_videos_title">Skrij videoposnetke \"Samo za člane\"</string>
+  <string name="morphe_hide_members_only_videos_summary">V feedih, na straneh kanalov in pri povezanih videoposnetkih skrije videoposnetke z oznako \"Samo za člane\" za članstva kanalov ter oznako \"Samo za člane\" v vrstici filtrov kanala</string>
   <string name="morphe_hide_mix_playlists_title">Skrij sezname mešanih skladb</string>
   <string name="morphe_hide_movies_section_title">Skrij razdelek s filmi</string>
   <!-- 'Notifications' should be translated using the same localized wording YouTube displays for the menu item. -->
@@ -1020,8 +1026,6 @@ Nastavitve → Predvajanje (ali Samodejno predvajanje) → Samodejno predvajanje
   <string name="morphe_hide_join_button_title">Skrij Gumb \'Pridruži se\'</string>
   <string name="morphe_hide_links_preview_title">Skrij predoglede povezav</string>
   <string name="morphe_hide_links_preview_summary">Skrije klikljive spletne povezave v glavi kanala</string>
-  <string name="morphe_hide_members_only_chip_title">Skrij oznako \'Samo za člane\'</string>
-  <string name="morphe_hide_members_only_chip_summary">Skrije žeton \"Le za člane\" v vrstici filtrov kanala in izbere žeton \"Javna\"</string>
   <string name="morphe_hide_members_shelf_title">Skrij seznam članov</string>
   <string name="morphe_hide_members_shelf_summary">Skrije seznam članov kanala</string>
   <string name="morphe_hide_posts_shelf_title">Skrij polico z objavami</string>

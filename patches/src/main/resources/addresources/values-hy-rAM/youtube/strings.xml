@@ -1,5 +1,7 @@
 <?xml version="1.0" encoding="utf-8"?>
 <!--
+    Copyright 2026 Morphe.
+    https://github.com/MorpheApp/morphe-patches
 
     Strings with new lines must be raw strings where they're wrapped in quotes and new lines are not encoded.
     Raw strings still require escaping embedded double quotes but escaping embedded single quotes is optional.
@@ -666,7 +668,7 @@ Second \"item\" text"</string>
   <!-- layout.captions.copyTranscriptPatch -->
   <string name="morphe_captions_in_pip_title">Ցուցադրել ենթագրերը պատկերը-պատկերի մեջ</string>
   <string name="morphe_copy_transcript_title">Պատճենել տառադարձումը</string>
-  <string name="morphe_copy_transcript_summary">Ավելացնում է կոճակ տառադարձման վահանակին, որը պատճենում է տառադարձումը ենթագրերի լեզվով</string>
+  <string name="morphe_copy_transcript_summary">Ավելացնում է կոճակ տրանսկրիպցիայի վահանակին, որը պատճենում է տրանսկրիպցիան այն լեզվով, որով բացվում է վահանակը: Երկար սեղմեք կոճակը՝ տարբերակները և մեկ պատճենի լեզուն փոխելու համար</string>
   <string name="morphe_copy_transcript_copied">Տրանսկրիբը պատճենվեց սեղմատախտակին</string>
   <string name="morphe_copy_transcript_empty">Տրանսկրիպցիան հասանելի չէ</string>
   <string name="morphe_copy_transcript_error">Չհաջողվեց պատճենել տրանսկրիպցիան</string>
@@ -674,6 +676,9 @@ Second \"item\" text"</string>
   <string name="morphe_copy_transcript_shorts_flyout_summary">Ավելացնում է \"Պատճենել տրանսկրիբը\" կետը Shorts-ի մենյուներին</string>
   <string name="morphe_copy_transcript_timestamps_title">Ներառել ժամանակային նշումները</string>
   <string name="morphe_copy_transcript_timestamps_summary">Պատճենված տրանսկրիբի յուրաքանչյուր տող սկսվում է իր ժամանակային նշումով</string>
+  <string name="morphe_copy_transcript_chapters_title">Ներառել գլուխները</string>
+  <string name="morphe_copy_transcript_chapters_summary">Պատճենված տառադարձման մեջ յուրաքանչյուր գլխի վերնագիրը նշված է տողերից առաջ</string>
+  <string name="morphe_copy_transcript_language_title">Լեզու</string>
   <!-- layout.captions.preferredCaptionLanguagePatch -->
   <string name="morphe_preferred_caption_language_title">Ենթագրերի նախընտրելի լեզուն</string>
   <string name="morphe_preferred_caption_language_summary">Ավտոմատ կերպով ընտրում է ենթագրերի լեզուն յուրաքանչյուր տեսանյութի համար</string>
@@ -799,7 +804,7 @@ Second \"item\" text"</string>
   <string name="morphe_feed_card_layout_comments">Մեկնաբանություններ</string>
   <!-- layout.feedrefresh.disableAutoFeedRefreshPatch -->
   <string name="morphe_disable_auto_feed_refresh_title">Անջատել հոսքի ավտոմատ թարմացումը</string>
-  <string name="morphe_disable_auto_feed_refresh_summary">Կանխում է հոսքերի ավտոմատ թարմացումը, երբ դրանք հնացած են դառնում</string>
+  <string name="morphe_disable_auto_feed_refresh_summary">Կանխում է Գլխավոր էջի և Բաժանորդագրությունների հոսքերի ավտոմատ թարմացումը, երբ դրանք հնացած են դառնում</string>
   <string name="morphe_disable_home_button_feed_refresh_title">Անջատել Գլխավոր էջի կոճակի հոսքի թարմացումը</string>
   <string name="morphe_disable_home_button_feed_refresh_summary">Կանխում է Գլխավոր էջի հոսքի թարմացումը, երբ Գլխավոր էջի կոճակը սեղմվում է երկու անգամ: Հոսքը պարզապես թափառվում է դեպի վերև</string>
   <!-- layout.feedviews.feedViewCountPatch -->
@@ -950,6 +955,9 @@ Second \"item\" text"</string>
   <string name="morphe_hide_live_streams_title">Թաքցնել ուղիղ հեռարձակումները</string>
   <string name="morphe_hide_live_streams_summary">Թաքցնում է այն տեսանյութերը, որոնք այժմ ուղիղ հեռարձակվում են գլխավոր էջում և որոնման արդյունքներում</string>
   <string name="morphe_hide_medical_panels_title">Թաքցնել բժշկական վահանակները</string>
+  <!-- 'Members only' should be translated using the same localized wording YouTube displays for the badge of the videos. -->
+  <string name="morphe_hide_members_only_videos_title">Թաքցնել \"Միայն անդամների համար\" տեսանյութերը</string>
+  <string name="morphe_hide_members_only_videos_summary">Թաքցնում է ալիքի անդամակցության \"Միայն անդամների համար\" նշանով տեսանյութերը ленտաներում, ալիքի էջերում և կապված տեսանյութերի բաժնում, ինչպես նաև ալիքի զտիչների տողի \"Միայն անդամների համար\" կոճակը</string>
   <string name="morphe_hide_mix_playlists_title">Թաքցնել Mix պլեյլիստները</string>
   <string name="morphe_hide_movies_section_title">Թաքցնել ֆիլմերի բաժինը</string>
   <!-- 'Notifications' should be translated using the same localized wording YouTube displays for the menu item. -->
@@ -1020,8 +1028,6 @@ Second \"item\" text"</string>
   <string name="morphe_hide_join_button_title">Թաքցնել «Միանալ» կոճակը</string>
   <string name="morphe_hide_links_preview_title">Թաքցնել հղումների նախադիտումը</string>
   <string name="morphe_hide_links_preview_summary">Թաքցնում է սեղմելի վեբ հղումները ալիքի վերնագրում</string>
-  <string name="morphe_hide_members_only_chip_title">Թաքցնել \"Միայն անդամների համար\" չիպը</string>
-  <string name="morphe_hide_members_only_chip_summary">Թաքցնում է ալիքի զտիչների տողի \"Միայն անդամների համար\" չիպը և ընտրում \"Հանրային\" չիպը</string>
   <string name="morphe_hide_members_shelf_title">Թաքցնել անդամների բաժինը</string>
   <string name="morphe_hide_members_shelf_summary">Թաքցնում է ալիքի անդամների ցուցակը</string>
   <string name="morphe_hide_posts_shelf_title">Թաքցնել գրառումների դարակը</string>

@@ -1,5 +1,7 @@
 <?xml version="1.0" encoding="utf-8"?>
 <!--
+    Copyright 2026 Morphe.
+    https://github.com/MorpheApp/morphe-patches
 
     Strings with new lines must be raw strings where they're wrapped in quotes and new lines are not encoded.
     Raw strings still require escaping embedded double quotes but escaping embedded single quotes is optional.
@@ -666,7 +668,6 @@ Untuk mengakses Tetapan, dayakan butang Tetapan melalui Navigasi → Bar alat �
   <!-- layout.captions.copyTranscriptPatch -->
   <string name="morphe_captions_in_pip_title">Tunjukkan kapsyen dalam gambar-dalam-gambar</string>
   <string name="morphe_copy_transcript_title">Salin transkrip</string>
-  <string name="morphe_copy_transcript_summary">Menambah butang ke panel transkrip yang menyalin transkrip dalam bahasa sari kata</string>
   <string name="morphe_copy_transcript_copied">Transkrip disalin ke papan keratan</string>
   <string name="morphe_copy_transcript_empty">Tiada transkrip tersedia</string>
   <string name="morphe_copy_transcript_error">Tidak dapat menyalin transkrip</string>
@@ -674,6 +675,8 @@ Untuk mengakses Tetapan, dayakan butang Tetapan melalui Navigasi → Bar alat �
   <string name="morphe_copy_transcript_shorts_flyout_summary">Menambah item Salin transkrip ke menu Shorts</string>
   <string name="morphe_copy_transcript_timestamps_title">Sertakan cap masa</string>
   <string name="morphe_copy_transcript_timestamps_summary">Setiap baris transkrip yang disalin bermula dengan masanya</string>
+  <string name="morphe_copy_transcript_chapters_title">Sertakan bab</string>
+  <string name="morphe_copy_transcript_chapters_summary">Transkrip yang disalin mempunyai tajuk setiap bab sebelum barisnya</string>
   <!-- layout.captions.preferredCaptionLanguagePatch -->
   <string name="morphe_preferred_caption_language_title">Bahasa sari kata pilihan</string>
   <string name="morphe_preferred_caption_language_summary">Memilih bahasa sari kata secara automatik untuk setiap video</string>
@@ -799,7 +802,7 @@ Perubahan termasuk:
   <string name="morphe_feed_card_layout_comments">Komen</string>
   <!-- layout.feedrefresh.disableAutoFeedRefreshPatch -->
   <string name="morphe_disable_auto_feed_refresh_title">Nyahaktifkan penyegaran suapan automatik</string>
-  <string name="morphe_disable_auto_feed_refresh_summary">Menghalang suapan daripada disegarkan secara automatik selepas ia menjadi lapuk</string>
+  <string name="morphe_disable_auto_feed_refresh_summary">Menghalang feed Utama dan Langganan daripada dikemas kini secara automatik selepas ia menjadi lapuk</string>
   <string name="morphe_disable_home_button_feed_refresh_title">Nyahaktifkan penyegaran feed butang Utama</string>
   <string name="morphe_disable_home_button_feed_refresh_summary">Menghalang feed Utama daripada disegarkan apabila butang Utama diketuk dua kali. Feed hanya diskrol ke atas</string>
   <!-- layout.feedviews.feedViewCountPatch -->
@@ -950,6 +953,9 @@ Tetapan → Main balik (atau Main automatik) → Main automatik video seterusnya
   <string name="morphe_hide_live_streams_title">Sembunyikan penstriman langsung</string>
   <string name="morphe_hide_live_streams_summary">Menyembunyikan video yang sedang bersiaran langsung dalam suapan utama dan hasil carian</string>
   <string name="morphe_hide_medical_panels_title">Sorokkan panel perubatan</string>
+  <!-- 'Members only' should be translated using the same localized wording YouTube displays for the badge of the videos. -->
+  <string name="morphe_hide_members_only_videos_title">Sembunyikan video \'Keahlian sahaja\'</string>
+  <string name="morphe_hide_members_only_videos_summary">Menyembunyikan video dengan lencana \'Keahlian sahaja\' bagi keahlian saluran dalam feed, halaman saluran dan video berkaitan, serta cip \'Keahlian sahaja\' pada bar penapis saluran</string>
   <string name="morphe_hide_mix_playlists_title">Sorokkan senarai main adun</string>
   <string name="morphe_hide_movies_section_title">Sorokkan bahagian filem</string>
   <!-- 'Notifications' should be translated using the same localized wording YouTube displays for the menu item. -->
@@ -1020,8 +1026,6 @@ Tetapan → Main balik (atau Main automatik) → Main automatik video seterusnya
   <string name="morphe_hide_join_button_title">Sorokkan butang Sertai</string>
   <string name="morphe_hide_links_preview_title">Sorokkan pratonton pautan</string>
   <string name="morphe_hide_links_preview_summary">Menyembunyikan pautan web yang boleh diklik dalam pengepala saluran</string>
-  <string name="morphe_hide_members_only_chip_title">Sembunyikan cip \'Ahli sahaja\'</string>
-  <string name="morphe_hide_members_only_chip_summary">Menyembunyikan cip \'Hanya ahli\' dalam bar penapis saluran dan memilih cip \'Awam\'</string>
   <string name="morphe_hide_members_shelf_title">Sorokkan laci ahli</string>
   <string name="morphe_hide_members_shelf_summary">Menyembunyikan senarai ahli saluran</string>
   <string name="morphe_hide_posts_shelf_title">Sorokkan laci hantaran</string>

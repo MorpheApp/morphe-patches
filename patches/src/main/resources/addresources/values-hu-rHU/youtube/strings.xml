@@ -1,5 +1,7 @@
 <?xml version="1.0" encoding="utf-8"?>
 <!--
+    Copyright 2026 Morphe.
+    https://github.com/MorpheApp/morphe-patches
 
     Strings with new lines must be raw strings where they're wrapped in quotes and new lines are not encoded.
     Raw strings still require escaping embedded double quotes but escaping embedded single quotes is optional.
@@ -666,7 +668,6 @@ A Beállítások eléréséhez aktiválja a Beállítások gombot a Navigáció 
   <!-- layout.captions.copyTranscriptPatch -->
   <string name="morphe_captions_in_pip_title">Feliratok megjelenítése kép a képben módban</string>
   <string name="morphe_copy_transcript_title">Átirat másolása</string>
-  <string name="morphe_copy_transcript_summary">Gombot ad hozzá az átirat panelhez, amely lemásolja az átiratot a feliratok nyelvén</string>
   <string name="morphe_copy_transcript_copied">Az átirat másolva a vágólapra</string>
   <string name="morphe_copy_transcript_empty">Nincs elérhető átirat</string>
   <string name="morphe_copy_transcript_error">Nem sikerült kimásolni az átiratot</string>
@@ -674,6 +675,8 @@ A Beállítások eléréséhez aktiválja a Beállítások gombot a Navigáció 
   <string name="morphe_copy_transcript_shorts_flyout_summary">Hozzáad egy „Átirat másolása” elemet a Shorts menükhöz</string>
   <string name="morphe_copy_transcript_timestamps_title">Időbélyegzők beinclusionálása</string>
   <string name="morphe_copy_transcript_timestamps_summary">A másolt átirathoz minden sor időbélyegzővel kezdődik</string>
+  <string name="morphe_copy_transcript_chapters_title">Fejezetek beinclusionálása</string>
+  <string name="morphe_copy_transcript_chapters_summary">A másolt átirathoz minden fejezet címe szerepel a sorok előtt</string>
   <!-- layout.captions.preferredCaptionLanguagePatch -->
   <string name="morphe_preferred_caption_language_title">Preferált feliratnyelv</string>
   <string name="morphe_preferred_caption_language_summary">Automatikusan választ feliratnyelvet minden videóhoz</string>
@@ -799,7 +802,7 @@ A változások ezeket tartalmazzák:
   <string name="morphe_feed_card_layout_comments">Megjegyzések</string>
   <!-- layout.feedrefresh.disableAutoFeedRefreshPatch -->
   <string name="morphe_disable_auto_feed_refresh_title">Automatikus hírcsatorna-frissítés letiltása</string>
-  <string name="morphe_disable_auto_feed_refresh_summary">Megakadályozza, hogy a hírcsatornák automatikusan frissüljenek, miután elavulttá válnak</string>
+  <string name="morphe_disable_auto_feed_refresh_summary">Megakadályozza a Kezdőlap és az Előfizetések feedek automatikus frissítését, miután azok elavultak</string>
   <string name="morphe_disable_home_button_feed_refresh_title">Kezdőlap gomb feed frissítésének letiltása</string>
   <string name="morphe_disable_home_button_feed_refresh_summary">Megakadályozza a kezdőlap feed frissítését, amikor a kezdőlap gombot kétszer megérintjük. A feed csak a tetejére görgődik</string>
   <!-- layout.feedviews.feedViewCountPatch -->
@@ -950,6 +953,9 @@ Beállítások → Lejátszás (vagy Automatikus lejátszás) → Következő vi
   <string name="morphe_hide_live_streams_title">Élő közvetítések elrejtése</string>
   <string name="morphe_hide_live_streams_summary">Elrejti a jelenleg élő videókat a kezdőlapi hírfolyamban és a keresési találatokban</string>
   <string name="morphe_hide_medical_panels_title">Egészségügyi információs panelek elrejtése</string>
+  <!-- 'Members only' should be translated using the same localized wording YouTube displays for the badge of the videos. -->
+  <string name="morphe_hide_members_only_videos_title">A \"Csak tagoknak\" videók elrejtése</string>
+  <string name="morphe_hide_members_only_videos_summary">Elrejti a csatornatagsághoz tartozó \"Csak tagoknak\" jelzéssel ellátott videókat a hírfolyamokban, a csatornaoldalakon és a kapcsolódó videók között, valamint a csatornaszűrő sáv \"Csak tagoknak\" chipjét</string>
   <string name="morphe_hide_mix_playlists_title">Egyveleg lejátszási listák elrejtése</string>
   <string name="morphe_hide_movies_section_title">Filmek szekció elrejtése</string>
   <!-- 'Notifications' should be translated using the same localized wording YouTube displays for the menu item. -->
@@ -1020,8 +1026,6 @@ Beállítások → Lejátszás (vagy Automatikus lejátszás) → Következő vi
   <string name="morphe_hide_join_button_title">Csatlakozás gomb elrejtése</string>
   <string name="morphe_hide_links_preview_title">Hivatkozások előnézetének elrejtése</string>
   <string name="morphe_hide_links_preview_summary">Elrejti a csatornafejlécben található, kattintható webes linkeket</string>
-  <string name="morphe_hide_members_only_chip_title">A \'Csak tagoknak\' felirat elrejtése</string>
-  <string name="morphe_hide_members_only_chip_summary">Elrejti a \"Csak tagoknak\" feliratot a csatorna szűrősávjában, és kiválasztja a \"Nyilvános\" feliratot</string>
   <string name="morphe_hide_members_shelf_title">Csatornatagok polcának elrejtése</string>
   <string name="morphe_hide_members_shelf_summary">Csatornatagok listájának elrejtése</string>
   <string name="morphe_hide_posts_shelf_title">Bejegyzéspolc elrejtése</string>

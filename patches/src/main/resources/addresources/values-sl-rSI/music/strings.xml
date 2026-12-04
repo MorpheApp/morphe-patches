@@ -1,5 +1,7 @@
 <?xml version="1.0" encoding="utf-8"?>
 <!--
+    Copyright 2026 Morphe.
+    https://github.com/MorpheApp/morphe-patches
 
     Strings with new lines must be raw strings where they're wrapped in quotes and new lines are not encoded.
     Raw strings still require escaping embedded double quotes but escaping embedded single quotes is optional.
@@ -156,7 +158,7 @@ Izvozna mapa: %s"</string>
   <string name="morphe_music_hide_get_premium_label_title">Skrij oznako \'Get Music Premium\'</string>
   <string name="morphe_music_hide_music_premium_promotions_title">Skrij Music Premium promocije</string>
   <!-- layout.hide.general.hideLayoutComponentsPatch -->
-  <string name="morphe_music_hide_audio_video_toggle_title">Skrij Avdio / Video gumb za vklop/izklop</string>
+  <string name="morphe_music_hide_ask_for_music_shelf_title">Skrij polico \'Zahtevaj glasbo\'</string>
   <string name="morphe_music_hide_podcast_episode_download_button_summary">Skrije gumb Prenesi v podkastni oddaji</string>
   <string name="morphe_music_hide_explore_shelf_title">Skrij polico Razišči</string>
   <string name="morphe_music_hide_filter_bar_title">Skrij pas filtrov</string>
@@ -167,11 +169,12 @@ Izvozna mapa: %s"</string>
   <string name="morphe_music_hide_lyrics_panel_category_title">Plošča z besedili</string>
   <string name="morphe_music_hide_new_from_shelf_title">Skrij polico \'Novo od\'</string>
   <string name="morphe_music_hide_playlist_shelves_title">Skrij police s seznami predvajanja</string>
-  <string name="morphe_music_hide_repeat_button_title">Skrij gumb Ponovi</string>
-  <string name="morphe_music_hide_shuffle_button_title">Skrij gumb Naključno</string>
   <string name="morphe_music_hide_speed_dial_shelf_title">Skrij polico \'Hitra izbira\'</string>
   <string name="morphe_music_hide_you_may_also_like_section_title">Skrij razdelek »Morda vam bodo všeč tudi«</string>
   <string name="morphe_music_hide_your_downloads_shelf_title">Skrij polico \"Vaši prenosovi\"</string>
+  <string name="morphe_music_hide_audio_video_toggle_title">Skrij Avdio / Video gumb za vklop/izklop</string>
+  <string name="morphe_music_hide_repeat_button_title">Skrij gumb Ponovi</string>
+  <string name="morphe_music_hide_shuffle_button_title">Skrij gumb Naključno</string>
   <string name="morphe_music_hide_comments_context_title">Skrij kontekst sporočila</string>
   <!-- interaction.crossfade.crossfadePatch -->
   <string name="morphe_music_crossfade_screen_title">Prehod</string>
@@ -1077,4 +1080,16 @@ Da bi funkcija delovala tudi med predvajanjem v ozadju, nastavite porabo baterij
   <string name="morphe_music_audio_video_switch_search_again">Išči ponovno</string>
   <string name="morphe_music_audio_video_switch_current_picture">Prikaži trenutni videoposnetek</string>
   <string name="morphe_music_audio_video_switch_queue_failed">Ni bilo mogoče zamenjati različic v trenutni vrstici</string>
+  <!-- video.audio.loudness.smartLoudnessPatch -->
+  <string name="morphe_music_smart_loudness_title">Pametno upravljanje glasnosti</string>
+  <string name="morphe_music_smart_loudness_summary">V meni predvajalnika doda pametno upravljanje glasnosti za spremembo ciljne glasnosti. Nima učinka med predvajanjem na zvočnik Sonos ali če je normalizacija glasnosti izklopljena</string>
+  <!-- LKFS is a unit of loudness. %1$d is a negative number. -->
+  <string name="morphe_music_smart_loudness_target_value">%1$d LKFS</string>
+  <string name="morphe_music_smart_loudness_target_title">Ciljna glasnost</string>
+  <string name="morphe_music_smart_loudness_max_gain">Maksimalno povečanje</string>
+  <string name="morphe_music_smart_loudness_gain_value">+%1$d dB</string>
+  <string name="morphe_music_smart_loudness_gain_warning">Povečanje nad +3 dB lahko povzroči iz distortion. Trenutno maksimalno povečanje je +%1$d dB</string>
+  <string name="morphe_music_smart_loudness_auto_limit">Samodejno zmanjšaj izkrivitev</string>
+  <string name="morphe_music_smart_loudness_auto_limit_summary">Omeji povečanje na +2 dB. Višje povečanje brez te možnosti zahteva potrditev</string>
+  <string name="morphe_music_smart_loudness_confirm_gain">Povzvrči tihe skladbe do +%1$d dB? Glasovni deli so komprimirani in Crossfade omeji prekrivanje skladb, vendar lahko pride do izrezovanja zvoka in izkrivitev.</string>
 </resources>

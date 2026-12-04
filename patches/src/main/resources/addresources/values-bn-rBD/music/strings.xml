@@ -1,5 +1,7 @@
 <?xml version="1.0" encoding="utf-8"?>
 <!--
+    Copyright 2026 Morphe.
+    https://github.com/MorpheApp/morphe-patches
 
     Strings with new lines must be raw strings where they're wrapped in quotes and new lines are not encoded.
     Raw strings still require escaping embedded double quotes but escaping embedded single quotes is optional.
@@ -156,7 +158,7 @@ Second \"item\" text"</string>
   <string name="morphe_music_hide_get_premium_label_title">\'গেট মিউজিক প্রিমিয়াম\' লেবেল লুকান</string>
   <string name="morphe_music_hide_music_premium_promotions_title">মিউজিক প্রিমিয়াম প্রচার লুকান</string>
   <!-- layout.hide.general.hideLayoutComponentsPatch -->
-  <string name="morphe_music_hide_audio_video_toggle_title">অডিও / ভিডিও টগল লুকান</string>
+  <string name="morphe_music_hide_ask_for_music_shelf_title">\'সংগীতের জন্য জিজ্ঞাসা করুন\' শেল্ফটি লুকান</string>
   <string name="morphe_music_hide_podcast_episode_download_button_summary">পডকাস্ট শোতে ডাউনলোড বোতামটি লুকিয়ে রাখে</string>
   <string name="morphe_music_hide_explore_shelf_title">এক্সপ্লোর শেল্ফ লুকান</string>
   <string name="morphe_music_hide_filter_bar_title">ফিল্টার বার লুকান</string>
@@ -167,11 +169,12 @@ Second \"item\" text"</string>
   <string name="morphe_music_hide_lyrics_panel_category_title">লিরিক্স প্যানেল</string>
   <string name="morphe_music_hide_new_from_shelf_title">\'নতুন\' শেল্ফ লুকান</string>
   <string name="morphe_music_hide_playlist_shelves_title">প্লেলিস্ট শেল্ফগুলো লুকান</string>
-  <string name="morphe_music_hide_repeat_button_title">রিপিট বোতাম লুকান</string>
-  <string name="morphe_music_hide_shuffle_button_title">শাফল বোতাম লুকান</string>
   <string name="morphe_music_hide_speed_dial_shelf_title">\'স্পীড ডায়াল\' শেল্ফ লুকান</string>
   <string name="morphe_music_hide_you_may_also_like_section_title">\'আপনার পছন্দ হতে পারে\' বিভাগটি লুকান</string>
   <string name="morphe_music_hide_your_downloads_shelf_title">\'আপনার ডাউনলোড\' শেল্ফ লুকান</string>
+  <string name="morphe_music_hide_audio_video_toggle_title">অডিও / ভিডিও টগল লুকান</string>
+  <string name="morphe_music_hide_repeat_button_title">রিপিট বোতাম লুকান</string>
+  <string name="morphe_music_hide_shuffle_button_title">শাফল বোতাম লুকান</string>
   <string name="morphe_music_hide_comments_context_title">প্রসঙ্গ বার্তা লুকান</string>
   <!-- interaction.crossfade.crossfadePatch -->
   <string name="morphe_music_crossfade_screen_title">ক্রসফেইড</string>
@@ -1082,4 +1085,16 @@ SponsorBlock সেগমেন্ট রেকর্ড করতে নিচ�
   <string name="morphe_music_audio_video_switch_search_again">আবার খুঁজুন</string>
   <string name="morphe_music_audio_video_switch_current_picture">বর্তমান ভিডিওটি দেখান</string>
   <string name="morphe_music_audio_video_switch_queue_failed">বর্তমান কিউ-তে ভার্সন পরিবর্তন করা সম্ভব হয়নি</string>
+  <!-- video.audio.loudness.smartLoudnessPatch -->
+  <string name="morphe_music_smart_loudness_title">স্মার্ট লাউডনেস কন্ট্রোল</string>
+  <string name="morphe_music_smart_loudness_summary">লাউডনেস টার্গেট পরিবর্তন করার জন্য প্লেয়ার মেনুতে স্মার্ট লাউডনেস কন্ট্রোল যুক্ত করে। Sonos স্পিকারে স্ট্রিমিং করার সময় বা লাউডনেস নরমালাইজেশন নিষ্ক্রিয় থাকলে এর কোনো প্রভাব নেই</string>
+  <!-- LKFS is a unit of loudness. %1$d is a negative number. -->
+  <string name="morphe_music_smart_loudness_target_value">%1$d LKFS</string>
+  <string name="morphe_music_smart_loudness_target_title">লাউডনেস টার্গেট</string>
+  <string name="morphe_music_smart_loudness_max_gain">সর্বোচ্চ বুস্ট</string>
+  <string name="morphe_music_smart_loudness_gain_value">+%1$d dB</string>
+  <string name="morphe_music_smart_loudness_gain_warning">+৩ dB এর বেশি বুস্ট করলে শব্দ বিকৃত হতে পারে। বর্তমান সর্বোচ্চ বুস্ট হলো +%1$d dB</string>
+  <string name="morphe_music_smart_loudness_auto_limit">স্বয়ংক্রিয়ভাবে বিকৃতি হ্রাস করুন</string>
+  <string name="morphe_music_smart_loudness_auto_limit_summary">বুস্টকে +২ dB-তে সীমাবদ্ধ করে। এটি ছাড়া উচ্চতর বুস্টের জন্য নিশ্চিতকরণের প্রয়োজন হয়</string>
+  <string name="morphe_music_smart_loudness_confirm_gain">শান্ত ট্র্যাকগুলোকে +%1$d dB পর্যন্ত বুস্ট করবেন? উচ্চ শব্দযুক্ত অংশগুলো সংকুচিত হয় এবং Crossfade ওভারল্যাপিং ট্র্যাকগুলোকে সীমাবদ্ধ করে, তবে অডিও এখনও ক্লিপ হতে পারে এবং বিকৃত হতে পারে।</string>
 </resources>

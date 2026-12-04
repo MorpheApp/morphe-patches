@@ -1,5 +1,7 @@
 <?xml version="1.0" encoding="utf-8"?>
 <!--
+    Copyright 2026 Morphe.
+    https://github.com/MorpheApp/morphe-patches
 
     Strings with new lines must be raw strings where they're wrapped in quotes and new lines are not encoded.
     Raw strings still require escaping embedded double quotes but escaping embedded single quotes is optional.
@@ -666,7 +668,7 @@ Om Instellings te open, aktiveer die Instellings-knoppie via Navigasie $\rightar
   <!-- layout.captions.copyTranscriptPatch -->
   <string name="morphe_captions_in_pip_title">Wys onderskrifte in prent-in-prent</string>
   <string name="morphe_copy_transcript_title">Kopieer transkripsie</string>
-  <string name="morphe_copy_transcript_summary">Voeg \'n knoppie by die transkripsiepaneel wat die transkripsie in die taal van die onderskrifte kopieer</string>
+  <string name="morphe_copy_transcript_summary">Voeg \'n knoppie by die transkripsiepaneel wat die transkripsie kopieer in die taal waarin die paneel oopmaak. Hou die knoppie lank in om die opsies en taal van een kopie te verander</string>
   <string name="morphe_copy_transcript_copied">Transkripsie gekopieer na knipbord</string>
   <string name="morphe_copy_transcript_empty">Geen transkripsie beskikbaar nie</string>
   <string name="morphe_copy_transcript_error">Kon nie transkripsie kopieer nie</string>
@@ -674,6 +676,9 @@ Om Instellings te open, aktiveer die Instellings-knoppie via Navigasie $\rightar
   <string name="morphe_copy_transcript_shorts_flyout_summary">Voeg \'n Kopieer transkripsie-item by die Shorts-spyskaar</string>
   <string name="morphe_copy_transcript_timestamps_title">Sluit tydstempels in</string>
   <string name="morphe_copy_transcript_timestamps_summary">Elke reël van \'n gekopieerde transkripsie begin met sy tydstempel</string>
+  <string name="morphe_copy_transcript_chapters_title">Sluit hoofstukke in</string>
+  <string name="morphe_copy_transcript_chapters_summary">\'n Gekopieerde transkripsie het die titel van elke hoofstuk voor sy lyne</string>
+  <string name="morphe_copy_transcript_language_title">Taal</string>
   <!-- layout.captions.preferredCaptionLanguagePatch -->
   <string name="morphe_preferred_caption_language_title">Voorkeur ondertiteltaal</string>
   <string name="morphe_preferred_caption_language_summary">Selekteer outomaties \'n ondertitelingspraak vir elke video</string>
@@ -799,7 +804,7 @@ Veranderinge sluit in:
   <string name="morphe_feed_card_layout_comments">Kommentaar</string>
   <!-- layout.feedrefresh.disableAutoFeedRefreshPatch -->
   <string name="morphe_disable_auto_feed_refresh_title">Deaktiveer outomatiese voerverversing</string>
-  <string name="morphe_disable_auto_feed_refresh_summary">Voorkom dat voere outomaties verfris word nadat hulle verouderd geraak het</string>
+  <string name="morphe_disable_auto_feed_refresh_summary">Voorkom dat die Tuis- en Inskrywingsfeeds outomaties verfris nadat hulle verouderd geraak het</string>
   <string name="morphe_disable_home_button_feed_refresh_title">Deaktiveer Tuis-knoppie feed-verfrissing</string>
   <string name="morphe_disable_home_button_feed_refresh_summary">Verhoed dat die Tuis-feed verfris wanneer die Tuis-knoppie twee keer getik word. Die feed word slegs na bo geskrol</string>
   <!-- layout.feedviews.feedViewCountPatch -->
@@ -950,6 +955,9 @@ Instellings → Afspeel (of outoplay) → Speel volgende video outomaties"</stri
   <string name="morphe_hide_live_streams_title">Versteek regstreekse strome</string>
   <string name="morphe_hide_live_streams_summary">Versteek video\'s wat tans regstreeks is in die tuisvoer en soekresultate</string>
   <string name="morphe_hide_medical_panels_title">Verberg mediese panele</string>
+  <!-- 'Members only' should be translated using the same localized wording YouTube displays for the badge of the videos. -->
+  <string name="morphe_hide_members_only_videos_title">Steek \"Video\'s net vir lede\" weg</string>
+  <string name="morphe_hide_members_only_videos_summary">Steek video\'s met die \"Video\'s net vir lede\"-kenteken van kanaallede in die feeds, kanaalbladsye en verwante video\'s, sowel as die \"Video\'s net vir lede\"-skyfie van die kanaalfilterbalk, weg</string>
   <string name="morphe_hide_mix_playlists_title">Verberg mengspeellyste</string>
   <string name="morphe_hide_movies_section_title">Verberg fliekafdeling</string>
   <!-- 'Notifications' should be translated using the same localized wording YouTube displays for the menu item. -->
@@ -1020,8 +1028,6 @@ Instellings → Afspeel (of outoplay) → Speel volgende video outomaties"</stri
   <string name="morphe_hide_join_button_title">Verberg Aansluit-knoppie</string>
   <string name="morphe_hide_links_preview_title">Verberg skakelvoorskou</string>
   <string name="morphe_hide_links_preview_summary">Verberg die klikbare webskakels in die kanaalkop</string>
-  <string name="morphe_hide_members_only_chip_title">Verberg \'Slegs lede\'-skyfie</string>
-  <string name="morphe_hide_members_only_chip_summary">Steek die \'Slegs lede\'-skyfie in die kanaalfiltreerbuis weg en kies die \'Openbaar\'-skyfie</string>
   <string name="morphe_hide_members_shelf_title">Verberg ledemaatrak</string>
   <string name="morphe_hide_members_shelf_summary">Verberg die lys van kanaallede</string>
   <string name="morphe_hide_posts_shelf_title">Verberg plasingsrak</string>

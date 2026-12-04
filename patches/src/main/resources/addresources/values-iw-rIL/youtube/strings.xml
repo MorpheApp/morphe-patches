@@ -1,5 +1,7 @@
 <?xml version="1.0" encoding="utf-8"?>
 <!--
+    Copyright 2026 Morphe.
+    https://github.com/MorpheApp/morphe-patches
 
     Strings with new lines must be raw strings where they're wrapped in quotes and new lines are not encoded.
     Raw strings still require escaping embedded double quotes but escaping embedded single quotes is optional.
@@ -666,7 +668,6 @@ Second \"item\" text"</string>
   <!-- layout.captions.copyTranscriptPatch -->
   <string name="morphe_captions_in_pip_title">הצג כתוביות במצב תמונה בתוך תמונה</string>
   <string name="morphe_copy_transcript_title">העתק תמליל</string>
-  <string name="morphe_copy_transcript_summary">מוסיף כפתור לפאנל התמליל המעתיק את התמליל בשפת הכתוביות</string>
   <string name="morphe_copy_transcript_copied">התמלול הועתק ללוח</string>
   <string name="morphe_copy_transcript_empty">אין תמלול זמין</string>
   <string name="morphe_copy_transcript_error">לא ניתן להעתק את התמלול</string>
@@ -674,6 +675,8 @@ Second \"item\" text"</string>
   <string name="morphe_copy_transcript_shorts_flyout_summary">מוסיף פריט \'העתקת תמלול\' לתפריטי Shorts</string>
   <string name="morphe_copy_transcript_timestamps_title">כלול חותמות זמן</string>
   <string name="morphe_copy_transcript_timestamps_summary">כל שורה של תמלול שהועתק מתחילה בזמן שלה</string>
+  <string name="morphe_copy_transcript_chapters_title">כלול פרקים</string>
+  <string name="morphe_copy_transcript_chapters_summary">בתמלול שהועתק מופיעה הכותרת של כל פרק לפני השורות שלו</string>
   <!-- layout.captions.preferredCaptionLanguagePatch -->
   <string name="morphe_preferred_caption_language_title">שפת כתוביות מועדפת</string>
   <string name="morphe_preferred_caption_language_summary">בוחר באופן אוטומטי שפת כתוביות עבור כל סרטון</string>
@@ -799,7 +802,7 @@ Second \"item\" text"</string>
   <string name="morphe_feed_card_layout_comments">תגובות</string>
   <!-- layout.feedrefresh.disableAutoFeedRefreshPatch -->
   <string name="morphe_disable_auto_feed_refresh_title">השבת רענון אוטומטי של פידים</string>
-  <string name="morphe_disable_auto_feed_refresh_summary">מונע מהפידים להתרענן אוטומטית לאחר שהם מתיישנים</string>
+  <string name="morphe_disable_auto_feed_refresh_summary">מונע מפידי הבית והמינויים להתרענן אוטומטית לאחר שהם מתיישנים</string>
   <string name="morphe_disable_home_button_feed_refresh_title">השבתת רענון פיד בכפתור הבית</string>
   <string name="morphe_disable_home_button_feed_refresh_summary">מונע מהפיד של הבית להתרענן כאשר לוחצים פעמיים על כפתור הבית. הפיד פשוט יגולל למעלה</string>
   <!-- layout.feedviews.feedViewCountPatch -->
@@ -950,6 +953,9 @@ Second \"item\" text"</string>
   <string name="morphe_hide_live_streams_title">הסתר שידורים חיים</string>
   <string name="morphe_hide_live_streams_summary">מסתיר סרטונים שמועברים בשידור חי כעת בפיד הבית ובתוצאות החיפוש</string>
   <string name="morphe_hide_medical_panels_title">הסתר לוחות רפואיים</string>
+  <!-- 'Members only' should be translated using the same localized wording YouTube displays for the badge of the videos. -->
+  <string name="morphe_hide_members_only_videos_title">הסתר סרטונים של \"חברים בלבד\"</string>
+  <string name="morphe_hide_members_only_videos_summary">מסתיר בפידים, בדפי ערוצים ובסרטונים קשורים סרטונים עם תג \"חברים בלבד\" של מנויי ערוץ, וכן את השבב \"חברים בלבד\" של שורת מסנני הערוץ</string>
   <string name="morphe_hide_mix_playlists_title">הסתר פלייליסטים של מיקס</string>
   <string name="morphe_hide_movies_section_title">הסתר את מדור הסרטים</string>
   <!-- 'Notifications' should be translated using the same localized wording YouTube displays for the menu item. -->
@@ -1020,8 +1026,6 @@ Second \"item\" text"</string>
   <string name="morphe_hide_join_button_title">הסתר לחצן הצטרפות</string>
   <string name="morphe_hide_links_preview_title">הסתר תצוגה מקדימה של קישורים</string>
   <string name="morphe_hide_links_preview_summary">מסתיר את קישורי האינטרנט הניתנים ללחיצה בכותרת הערוץ</string>
-  <string name="morphe_hide_members_only_chip_title">הסתר את התווית \'לחברים בלבד\'</string>
-  <string name="morphe_hide_members_only_chip_summary">מסתיר את השבב \"לחברים בלבד\" בסרגל סינון הערוצים ובוחר בשבב \"ציבורי\"</string>
   <string name="morphe_hide_members_shelf_title">הסתר מדף חברים</string>
   <string name="morphe_hide_members_shelf_summary">מסתיר את רשימת חברי הערוץ</string>
   <string name="morphe_hide_posts_shelf_title">הסתר מדף פוסטים</string>

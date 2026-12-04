@@ -1,5 +1,7 @@
 <?xml version="1.0" encoding="utf-8"?>
 <!--
+    Copyright 2026 Morphe.
+    https://github.com/MorpheApp/morphe-patches
 
     Strings with new lines must be raw strings where they're wrapped in quotes and new lines are not encoded.
     Raw strings still require escaping embedded double quotes but escaping embedded single quotes is optional.
@@ -666,7 +668,6 @@ Cần thiết lập \"Cookie phụ đề\""</string>
   <!-- layout.captions.copyTranscriptPatch -->
   <string name="morphe_captions_in_pip_title">Hiển thị phụ đề trong chế độ hình ảnh trong hình</string>
   <string name="morphe_copy_transcript_title">Sao chép bản chép lời</string>
-  <string name="morphe_copy_transcript_summary">Thêm một nút vào bảng bản chép lời để sao chép bản chép lời bằng ngôn ngữ của phụ đề</string>
   <string name="morphe_copy_transcript_copied">Đã sao chép bản chép lời vào bảng nhớ tạm</string>
   <string name="morphe_copy_transcript_empty">Không có sẵn bản chép lời</string>
   <string name="morphe_copy_transcript_error">Không thể sao chép bản chép lời</string>
@@ -674,6 +675,8 @@ Cần thiết lập \"Cookie phụ đề\""</string>
   <string name="morphe_copy_transcript_shorts_flyout_summary">Thêm mục Sao chép bản chép lời vào menu của Shorts</string>
   <string name="morphe_copy_transcript_timestamps_title">Bao gồm mốc thời gian</string>
   <string name="morphe_copy_transcript_timestamps_summary">Mỗi dòng của bản chép lời được sao chép đều bắt đầu bằng mốc thời gian của nó</string>
+  <string name="morphe_copy_transcript_chapters_title">Bao gồm các chương</string>
+  <string name="morphe_copy_transcript_chapters_summary">Bản chép lời được sao chép sẽ có tiêu đề của mỗi chương trước các dòng tương ứng</string>
   <!-- layout.captions.preferredCaptionLanguagePatch -->
   <string name="morphe_preferred_caption_language_title">Ngôn ngữ phụ đề ưu tiên</string>
   <string name="morphe_preferred_caption_language_summary">Tự động chọn ngôn ngữ phụ đề cho mỗi video</string>
@@ -799,7 +802,7 @@ Các thay đổi bao gồm:
   <string name="morphe_feed_card_layout_comments">Bình luận</string>
   <!-- layout.feedrefresh.disableAutoFeedRefreshPatch -->
   <string name="morphe_disable_auto_feed_refresh_title">Tắt tự động làm mới nguồn cấp dữ liệu</string>
-  <string name="morphe_disable_auto_feed_refresh_summary">Ngăn các nguồn cấp dữ liệu tự động làm mới sau khi chúng trở nên lỗi thời</string>
+  <string name="morphe_disable_auto_feed_refresh_summary">Ngăn các feed Trang chủ và Kênh đăng ký tự động làm mới sau khi chúng trở nên lỗi thời</string>
   <string name="morphe_disable_home_button_feed_refresh_title">Tắt làm mới feed nút Trang chủ</string>
   <string name="morphe_disable_home_button_feed_refresh_summary">Ngăn feed Trang chủ làm mới khi nhấn nút Trang chủ hai lần. Feed sẽ chỉ được cuộn lên đầu</string>
   <!-- layout.feedviews.feedViewCountPatch -->
@@ -950,6 +953,9 @@ Cài đặt → Phát (hoặc Tự động phát) → tự động phát video t
   <string name="morphe_hide_live_streams_title">Ẩn video phát trực tiếp</string>
   <string name="morphe_hide_live_streams_summary">Ẩn các video đang phát trực tiếp trong nguồn cấp dữ liệu trang chủ và kết quả tìm kiếm</string>
   <string name="morphe_hide_medical_panels_title">Ẩn bảng thông tin y tế</string>
+  <!-- 'Members only' should be translated using the same localized wording YouTube displays for the badge of the videos. -->
+  <string name="morphe_hide_members_only_videos_title">Ẩn video \"Chỉ dành cho hội viên\"</string>
+  <string name="morphe_hide_members_only_videos_summary">Ẩn các video có huy hiệu \"Chỉ dành cho hội viên\" của hội viên kênh trong các nguồn cấp dữ liệu, trang kênh và video liên quan, cũng như thẻ \"Chỉ dành cho hội viên\" của thanh bộ lọc kênh</string>
   <string name="morphe_hide_mix_playlists_title">Ẩn danh sách phát kết hợp</string>
   <string name="morphe_hide_movies_section_title">Ẩn phần phim</string>
   <!-- 'Notifications' should be translated using the same localized wording YouTube displays for the menu item. -->
@@ -1020,8 +1026,6 @@ Cài đặt → Phát (hoặc Tự động phát) → tự động phát video t
   <string name="morphe_hide_join_button_title">Ẩn nút Tham gia</string>
   <string name="morphe_hide_links_preview_title">Ẩn xem trước liên kết</string>
   <string name="morphe_hide_links_preview_summary">Ẩn các liên kết có thể bấm được ở tiêu đề kênh</string>
-  <string name="morphe_hide_members_only_chip_title">Ẩn huy hiệu \'Chỉ dành cho thành viên\'</string>
-  <string name="morphe_hide_members_only_chip_summary">Ẩn chip \'Chỉ dành cho thành viên\' trong thanh lọc kênh và chọn chip \'Công khai\'</string>
   <string name="morphe_hide_members_shelf_title">Ẩn kệ thành viên</string>
   <string name="morphe_hide_members_shelf_summary">Ẩn danh sách các thành viên kênh</string>
   <string name="morphe_hide_posts_shelf_title">Ẩn kệ bài đăng</string>

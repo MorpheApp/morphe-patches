@@ -1,5 +1,7 @@
 <?xml version="1.0" encoding="utf-8"?>
 <!--
+    Copyright 2026 Morphe.
+    https://github.com/MorpheApp/morphe-patches
 
     Strings with new lines must be raw strings where they're wrapped in quotes and new lines are not encoded.
     Raw strings still require escaping embedded double quotes but escaping embedded single quotes is optional.
@@ -666,7 +668,6 @@ Per accedere alle Impostazioni, abilita il pulsante Impostazioni tramite Navigaz
   <!-- layout.captions.copyTranscriptPatch -->
   <string name="morphe_captions_in_pip_title">Mostra i sottotitoli in picture-in-picture</string>
   <string name="morphe_copy_transcript_title">Copia trascrizione</string>
-  <string name="morphe_copy_transcript_summary">Aggiunge un pulsante al pannello della trascrizione che copia la trascrizione nella lingua dei sottotitoli</string>
   <string name="morphe_copy_transcript_copied">Trascrizione copiata negli appunti</string>
   <string name="morphe_copy_transcript_empty">Nessuna trascrizione disponibile</string>
   <string name="morphe_copy_transcript_error">Impossibile copiare la trascrizione</string>
@@ -674,6 +675,9 @@ Per accedere alle Impostazioni, abilita il pulsante Impostazioni tramite Navigaz
   <string name="morphe_copy_transcript_shorts_flyout_summary">Aggiunge una voce Copia trascrizione ai menu di Shorts</string>
   <string name="morphe_copy_transcript_timestamps_title">Includi timestamp</string>
   <string name="morphe_copy_transcript_timestamps_summary">Ogni riga di una trascrizione copiata inizia con il relativo timestamp</string>
+  <string name="morphe_copy_transcript_chapters_title">Includi capitoli</string>
+  <string name="morphe_copy_transcript_chapters_summary">Una trascrizione copiata presenta il titolo di ogni capitolo prima delle relative righe</string>
+  <string name="morphe_copy_transcript_language_title">Lingua</string>
   <!-- layout.captions.preferredCaptionLanguagePatch -->
   <string name="morphe_preferred_caption_language_title">Lingua preferita per i sottotitoli</string>
   <string name="morphe_preferred_caption_language_summary">Seleziona automaticamente una lingua per i sottotitoli di ogni video</string>
@@ -799,7 +803,7 @@ I cambiamenti riguarderanno:
   <string name="morphe_feed_card_layout_comments">Commenti</string>
   <!-- layout.feedrefresh.disableAutoFeedRefreshPatch -->
   <string name="morphe_disable_auto_feed_refresh_title">Disattiva l\'aggiornamento automatico dei feed</string>
-  <string name="morphe_disable_auto_feed_refresh_summary">Impedisce l\'aggiornamento automatico dei feed dopo che sono diventati obsoleti</string>
+  <string name="morphe_disable_auto_feed_refresh_summary">Impedisce l\'aggiornamento automatico dei feed Home e Iscrizioni quando diventano obsoleti</string>
   <string name="morphe_disable_home_button_feed_refresh_title">Disabilita l\'aggiornamento del feed del pulsante Home</string>
   <string name="morphe_disable_home_button_feed_refresh_summary">Impedisce al feed Home di aggiornarsi quando il pulsante Home viene toccato due volte. Il feed viene solo scorsa verso l\'alto</string>
   <!-- layout.feedviews.feedViewCountPatch -->
@@ -930,7 +934,7 @@ Impostazioni → Riproduzione (o Autoplay) → Riproduci il video successivo aut
   <string name="morphe_hide_get_premium_button_title">Nascondi il pulsante \'Ottieni Premium\'</string>
   <string name="morphe_hide_handle_title">Nascondi handle</string>
   <string name="morphe_hide_handle_summary">Nasconde l\'handle del tuo canale nella scheda \'Tu\'</string>
-  <string name="morphe_hide_help_feedback_menu_summary">Nasconde il menu \'Aiuto &amp; feedback\' quando si usa il pulsante a tre puntini, ad esempio nei risultati di ricerca</string>
+  <string name="morphe_hide_help_feedback_menu_summary">Nasconde il menu \'Aiuto e feedback\' quando si usa il pulsante a tre puntini, ad esempio nei risultati di ricerca</string>
   <string name="morphe_hide_history_shelf_title">Nascondi la sezione Cronologia</string>
   <string name="morphe_hide_horizontal_shelves_summary">Nasconde gli scaffali orizzontali come Notizie dell\'ultima ora, Post della community che potrebbero piacerti, Continua a guardare, Esplora altri canali, Esplora altri argomenti, Per te, Video più recenti, Più rilevanti, Post dalla community del creatore, Shopping e Guarda di nuovo</string>
   <string name="morphe_hide_image_shelf_title">Nascondi sezione immagini</string>
@@ -949,6 +953,9 @@ Impostazioni → Riproduzione (o Autoplay) → Riproduci il video successivo aut
   <string name="morphe_hide_live_streams_title">Nascondi le dirette</string>
   <string name="morphe_hide_live_streams_summary">Nasconde i video in diretta nel feed della home e nei risultati di ricerca</string>
   <string name="morphe_hide_medical_panels_title">Nascondi i pannelli medici</string>
+  <!-- 'Members only' should be translated using the same localized wording YouTube displays for the badge of the videos. -->
+  <string name="morphe_hide_members_only_videos_title">Nascondi video \"Solo membri\"</string>
+  <string name="morphe_hide_members_only_videos_summary">Nasconde i video con il badge \"Solo membri\" degli abbonamenti ai canali nei feed, nelle pagine dei canali e nei video correlati, e il chip \"Solo membri\" della barra dei filtri del canale</string>
   <string name="morphe_hide_mix_playlists_title">Nascondi le playlist miste</string>
   <string name="morphe_hide_movies_section_title">Nascondi la sezione film</string>
   <!-- 'Notifications' should be translated using the same localized wording YouTube displays for the menu item. -->
@@ -1019,8 +1026,6 @@ Impostazioni → Riproduzione (o Autoplay) → Riproduci il video successivo aut
   <string name="morphe_hide_join_button_title">Nascondi il pulsante Abbonati</string>
   <string name="morphe_hide_links_preview_title">Nascondi anteprima link</string>
   <string name="morphe_hide_links_preview_summary">Nasconde i link web cliccabili nell\'intestazione del canale</string>
-  <string name="morphe_hide_members_only_chip_title">Nascondi chip \'Solo membri\'</string>
-  <string name="morphe_hide_members_only_chip_summary">Nasconde il chip \'Solo membri\' nella barra del filtro dei canali e seleziona il chip \'Pubblici\'</string>
   <string name="morphe_hide_members_shelf_title">Nascondi sezione membri</string>
   <string name="morphe_hide_members_shelf_summary">Nasconde l\'elenco dei membri del canale</string>
   <string name="morphe_hide_posts_shelf_title">Nascondi la sezione dei post</string>
@@ -1711,7 +1716,7 @@ L'elenco viene scaricato da GitHub e i video vengono filtrati sul tuo dispositiv
   <string name="morphe_ghost_play_channel_removed_toast">\"%s\" rimosso dai canali auto-ghost</string>
   <string name="morphe_ghost_play_channels_add_current">In riproduzione: %s</string>
   <string name="morphe_ghost_play_channels_added_badge">Aggiunto</string>
-  <string name="morphe_ghost_play_channels_empty">Nessun canale ancora aggiunto. Passa a \"Cerca &amp; Aggiungi\" per trovare canali per nome, @handle o URL.</string>
+  <string name="morphe_ghost_play_channels_empty">Nessun canale ancora aggiunto. Passa a \"Cerca e Aggiungi\" per trovare canali per nome, @handle o URL.</string>
   <string name="morphe_ghost_play_channels_filter_hint">Filtra i canali aggiunti per nome, @handle o argomento…</string>
   <string name="morphe_ghost_play_channels_filter_no_match">Nessun canale aggiunto corrisponde al filtro</string>
   <string name="morphe_ghost_play_channels_loading_details">Caricamento video recenti…</string>
@@ -1724,7 +1729,7 @@ L'elenco viene scaricato da GitHub e i video vengono filtrati sul tuo dispositiv
   <string name="morphe_ghost_play_channels_search_no_results">Nessun canale trovato per quella query</string>
   <string name="morphe_ghost_play_channels_searching">Ricerca canali YouTube in corso…</string>
   <string name="morphe_ghost_play_channels_tab_saved">Aggiunto (%d)</string>
-  <string name="morphe_ghost_play_channels_tab_search">Cerca &amp; aggiungi</string>
+  <string name="morphe_ghost_play_channels_tab_search">Cerca e aggiungi</string>
   <string name="morphe_ghost_play_enabled_title">Attivare la modalità Ghost</string>
   <string name="morphe_ghost_play_enabled_summary">Consente di guardare video selezionati, Shorts, ricerche, canali o intere sessioni senza influire sulla cronologia delle visualizzazioni o sui consigli</string>
   <string name="morphe_ghost_play_external_links_title">Video aperti da altre app</string>

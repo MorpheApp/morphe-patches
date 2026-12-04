@@ -1,5 +1,7 @@
 <?xml version="1.0" encoding="utf-8"?>
 <!--
+    Copyright 2026 Morphe.
+    https://github.com/MorpheApp/morphe-patches
 
     Strings with new lines must be raw strings where they're wrapped in quotes and new lines are not encoded.
     Raw strings still require escaping embedded double quotes but escaping embedded single quotes is optional.
@@ -156,7 +158,7 @@ Ifolder yokuthumela: %s"</string>
   <string name="morphe_music_hide_get_premium_label_title">Fihla ilabeli elithi \'Thola iMusic Premium\'</string>
   <string name="morphe_music_hide_music_premium_promotions_title">Fihla izikhangiso ze-Music Premium</string>
   <!-- layout.hide.general.hideLayoutComponentsPatch -->
-  <string name="morphe_music_hide_audio_video_toggle_title">Fihla ukushintsha phakathi kwe-Audio / Video</string>
+  <string name="morphe_music_hide_ask_for_music_shelf_title">Fihla ishelfu ethi \'Cela umculo\'</string>
   <string name="morphe_music_hide_podcast_episode_download_button_summary">ifihla inkinobho yokulanda ohlelweni lwe-podcast</string>
   <string name="morphe_music_hide_explore_shelf_title">Fihla ishelfu ye-Explore</string>
   <string name="morphe_music_hide_filter_bar_title">Fihla ibha yokuhlunga</string>
@@ -167,11 +169,12 @@ Ifolder yokuthumela: %s"</string>
   <string name="morphe_music_hide_lyrics_panel_category_title">Iphandeli lamazwi omculo</string>
   <string name="morphe_music_hide_new_from_shelf_title">Fihla i-shelf ethi \'Okusha okuvela ku\'</string>
   <string name="morphe_music_hide_playlist_shelves_title">Fihla ama-shelves ohluhwini lwezingoma</string>
-  <string name="morphe_music_hide_repeat_button_title">Fihla inkinobho ye-Repeat</string>
-  <string name="morphe_music_hide_shuffle_button_title">Fihla inkinobho ye-Shuffle</string>
   <string name="morphe_music_hide_speed_dial_shelf_title">Fihla i-shelf ye-\'Speed dial\'</string>
   <string name="morphe_music_hide_you_may_also_like_section_title">Fihla isigaba esithi \'Mhlawumbe ungakuthanda futhi\'</string>
   <string name="morphe_music_hide_your_downloads_shelf_title">Fihla ishelfu ethi \'Okulandishwe kwakho\'</string>
+  <string name="morphe_music_hide_audio_video_toggle_title">Fihla ukushintsha phakathi kwe-Audio / Video</string>
+  <string name="morphe_music_hide_repeat_button_title">Fihla inkinobho ye-Repeat</string>
+  <string name="morphe_music_hide_shuffle_button_title">Fihla inkinobho ye-Shuffle</string>
   <string name="morphe_music_hide_comments_context_title">Fihla umlayezo we-context</string>
   <!-- interaction.crossfade.crossfadePatch -->
   <string name="morphe_music_crossfade_screen_title">Crossfade</string>
@@ -1082,4 +1085,16 @@ Ukuze kuqhubeke nokusebenza ngesikhathi kokudlala ngemuva, beka ukusetshenziswa 
   <string name="morphe_music_audio_video_switch_search_again">Sesha futhi</string>
   <string name="morphe_music_audio_video_switch_current_picture">Khombisa ividiyo yamanje</string>
   <string name="morphe_music_audio_video_switch_queue_failed">Akukwazanga ukushintsha izinguqulo ohlelweni lwesikhathi samanje</string>
+  <!-- video.audio.loudness.smartLoudnessPatch -->
+  <string name="morphe_music_smart_loudness_title">Ukulawula umsindo okuhlakaniphile</string>
+  <string name="morphe_music_smart_loudness_summary">Yengeza ukulawula umsindo okuhlakaniphile ku-menu yomdlali ukuze ushintshe inhloso yomsindo. Ayinayo imiphumela ngenkathi uthumela umsindo ku-speaker ye-Sonos noma ukulungisa umsindo kukhiyiwe</string>
+  <!-- LKFS is a unit of loudness. %1$d is a negative number. -->
+  <string name="morphe_music_smart_loudness_target_value">%1$d LKFS</string>
+  <string name="morphe_music_smart_loudness_target_title">Inhloso yomsindo</string>
+  <string name="morphe_music_smart_loudness_max_gain">Ukuphakama okukhulu</string>
+  <string name="morphe_music_smart_loudness_gain_value">+%1$d dB</string>
+  <string name="morphe_music_smart_loudness_gain_warning">Ukuphakama okungaphezu kwe +3 dB kungadala umsindo ongahlelekile. Ukuphakama okukhulu okwamanje ngu +%1$d dB</string>
+  <string name="morphe_music_smart_loudness_auto_limit">Nciphisa umsindo ongahlelekile ngokuzenzakalelayo</string>
+  <string name="morphe_music_smart_loudness_auto_limit_summary">Kunqanda ukuphakama ku +2 dB. Ukuphakama okukhulu kunalokhu ngaphandle kwalokhu kudinga ukuqinisekiswa</string>
+  <string name="morphe_music_smart_loudness_confirm_gain">Phakama amaculo athule kuze kufike ku +%1$d dB? Izigaba ezikhulu ziyanqandwa futhi iCrossfade inqanda amaculo aqhamukayo, kodwa umsindo usengaba namaphutha futhi ungahleleki.</string>
 </resources>

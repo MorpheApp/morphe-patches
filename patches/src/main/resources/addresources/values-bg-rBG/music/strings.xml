@@ -1,5 +1,7 @@
 <?xml version="1.0" encoding="utf-8"?>
 <!--
+    Copyright 2026 Morphe.
+    https://github.com/MorpheApp/morphe-patches
 
     Strings with new lines must be raw strings where they're wrapped in quotes and new lines are not encoded.
     Raw strings still require escaping embedded double quotes but escaping embedded single quotes is optional.
@@ -156,7 +158,7 @@ Second \"item\" text"</string>
   <string name="morphe_music_hide_get_premium_label_title">Скриване на  \'Получи премиум музика\'</string>
   <string name="morphe_music_hide_music_premium_promotions_title">Скрий промоциите за Music Premium</string>
   <!-- layout.hide.general.hideLayoutComponentsPatch -->
-  <string name="morphe_music_hide_audio_video_toggle_title">Скрий превключвател за аудио/видео</string>
+  <string name="morphe_music_hide_ask_for_music_shelf_title">Скрий рафта \"Поискай музика\"</string>
   <string name="morphe_music_hide_podcast_episode_download_button_summary">Скрива бутона за изтегляне в подкаст предаването</string>
   <string name="morphe_music_hide_explore_shelf_title">Скрий рафт \'Разгледай\'</string>
   <string name="morphe_music_hide_filter_bar_title">Скриване на лентата с филтри</string>
@@ -167,11 +169,12 @@ Second \"item\" text"</string>
   <string name="morphe_music_hide_lyrics_panel_category_title">Панел с текстове</string>
   <string name="morphe_music_hide_new_from_shelf_title">Скрий рафт \'Нови от\'</string>
   <string name="morphe_music_hide_playlist_shelves_title">Скрий плейлист рафтове</string>
-  <string name="morphe_music_hide_repeat_button_title">Скрий бутон \'Повтори\'</string>
-  <string name="morphe_music_hide_shuffle_button_title">Скрий бутон \'Разбъркване\'</string>
   <string name="morphe_music_hide_speed_dial_shelf_title">Скрий рафт \'Бърз набор\'</string>
   <string name="morphe_music_hide_you_may_also_like_section_title">Скриване на секцията „Може също да харесате“</string>
   <string name="morphe_music_hide_your_downloads_shelf_title">Скрий рафта \"Вашите изтегляния\"</string>
+  <string name="morphe_music_hide_audio_video_toggle_title">Скрий превключвател за аудио/видео</string>
+  <string name="morphe_music_hide_repeat_button_title">Скрий бутон \'Повтори\'</string>
+  <string name="morphe_music_hide_shuffle_button_title">Скрий бутон \'Разбъркване\'</string>
   <string name="morphe_music_hide_comments_context_title">Скрий съобщението за контекст</string>
   <!-- interaction.crossfade.crossfadePatch -->
   <string name="morphe_music_crossfade_screen_title">Преливане</string>
@@ -1082,4 +1085,16 @@ Second \"item\" text"</string>
   <string name="morphe_music_audio_video_switch_search_again">Търсене отново</string>
   <string name="morphe_music_audio_video_switch_current_picture">Показване на текущото видео</string>
   <string name="morphe_music_audio_video_switch_queue_failed">Не е възможно да се превключат версиите в текущата опашка</string>
+  <!-- video.audio.loudness.smartLoudnessPatch -->
+  <string name="morphe_music_smart_loudness_title">Интелигентен контрол на силата на звука</string>
+  <string name="morphe_music_smart_loudness_summary">Добавя интелигентен контрол на силата на звука към менюто на плейъра за промяна на целевата сила на звука. Няма ефект при стриминг към високоговорител Sonos или когато нормализирането на силата на звука е изключено</string>
+  <!-- LKFS is a unit of loudness. %1$d is a negative number. -->
+  <string name="morphe_music_smart_loudness_target_value">%1$d LKFS</string>
+  <string name="morphe_music_smart_loudness_target_title">Целева сила на звука</string>
+  <string name="morphe_music_smart_loudness_max_gain">Максимално усилване</string>
+  <string name="morphe_music_smart_loudness_gain_value">+%1$d dB</string>
+  <string name="morphe_music_smart_loudness_gain_warning">Усилването над +3 dB може да причини изкривяване. Текущото максимално усилване е +%1$d dB</string>
+  <string name="morphe_music_smart_loudness_auto_limit">Автоматично намаляване на изкривяването</string>
+  <string name="morphe_music_smart_loudness_auto_limit_summary">Ограничава усилването до +2 dB. По-високо усилване без тази опция изисква потвърждение</string>
+  <string name="morphe_music_smart_loudness_confirm_gain">Да се усилят тихите песни до +%1$d dB? Гласните части се компресират, а Crossfade ограничава застъпването на песните, но аудиото все още може да прелимитира и да се изкриви.</string>
 </resources>

@@ -1,5 +1,7 @@
 <?xml version="1.0" encoding="utf-8"?>
 <!--
+    Copyright 2026 Morphe.
+    https://github.com/MorpheApp/morphe-patches
 
     Strings with new lines must be raw strings where they're wrapped in quotes and new lines are not encoded.
     Raw strings still require escaping embedded double quotes but escaping embedded single quotes is optional.
@@ -666,7 +668,6 @@ For at få adgang til Indstillinger skal du aktivere Indstillinger-knappen via N
   <!-- layout.captions.copyTranscriptPatch -->
   <string name="morphe_captions_in_pip_title">Vis undertekster i billede-i-billede</string>
   <string name="morphe_copy_transcript_title">Kopiér transskription</string>
-  <string name="morphe_copy_transcript_summary">Tilføjer en knap til transskriptionspanelet, der kopierer transskriptionen på underteksternes sprog</string>
   <string name="morphe_copy_transcript_copied">Transkription kopieret til udklipsholder</string>
   <string name="morphe_copy_transcript_empty">Ingen transkription tilgængelig</string>
   <string name="morphe_copy_transcript_error">Kunne ikke kopiere transkription</string>
@@ -674,6 +675,8 @@ For at få adgang til Indstillinger skal du aktivere Indstillinger-knappen via N
   <string name="morphe_copy_transcript_shorts_flyout_summary">Tilføjer et punkt \'Kopiér transkription\' til Shorts-menuerne</string>
   <string name="morphe_copy_transcript_timestamps_title">Inkluder tidsstempler</string>
   <string name="morphe_copy_transcript_timestamps_summary">Hver linje i en kopieret transkription starter med dens tidspunkt</string>
+  <string name="morphe_copy_transcript_chapters_title">Inkluder kapitler</string>
+  <string name="morphe_copy_transcript_chapters_summary">En kopieret transskription har titlen på hvert kapitel før linjerne</string>
   <!-- layout.captions.preferredCaptionLanguagePatch -->
   <string name="morphe_preferred_caption_language_title">Foretrukket sprog for undertekster</string>
   <string name="morphe_preferred_caption_language_summary">Vælger automatisk et sprog for undertekster til hver video</string>
@@ -799,7 +802,7 @@ Nogle server-side layouts kan ikke vende tilbage.
   <string name="morphe_feed_card_layout_comments">Kommentarer</string>
   <!-- layout.feedrefresh.disableAutoFeedRefreshPatch -->
   <string name="morphe_disable_auto_feed_refresh_title">Deaktiver automatisk feedopdatering</string>
-  <string name="morphe_disable_auto_feed_refresh_summary">Forhindrer feeds i automatisk at opdatere, efter at de er forældede</string>
+  <string name="morphe_disable_auto_feed_refresh_summary">Forhindrer at feedet for Hjem og Abonnementer opdateres automatisk, efter at det er blevet forældet</string>
   <string name="morphe_disable_home_button_feed_refresh_title">Deaktiver opdatering af feed ved hjem-knap</string>
   <string name="morphe_disable_home_button_feed_refresh_summary">Forhindrer at hjem-feedet opdateres, når hjem-knappen trykkes to gange. Feedet rulles kun til toppen</string>
   <!-- layout.feedviews.feedViewCountPatch -->
@@ -950,6 +953,9 @@ Indstillinger → Afspilning (eller Automatisk afspilning) → Afspil næste vid
   <string name="morphe_hide_live_streams_title">Skjul live-streams</string>
   <string name="morphe_hide_live_streams_summary">Skjuler videoer, der er live lige nu i hjemmefeeden og søgeresultaterne</string>
   <string name="morphe_hide_medical_panels_title">Skjul medicinske paneler</string>
+  <!-- 'Members only' should be translated using the same localized wording YouTube displays for the badge of the videos. -->
+  <string name="morphe_hide_members_only_videos_title">Skjul videoer kun for medlemmer</string>
+  <string name="morphe_hide_members_only_videos_summary">Skjuler videoer med mærket \"Kun for medlemmer\" fra kanaltilmeldinger i feeds, på kanalsider og i relaterede videoer, samt chippen \"Kun for medlemmer\" i kanalens filterlinje</string>
   <string name="morphe_hide_mix_playlists_title">Skjul mix-playlister</string>
   <string name="morphe_hide_movies_section_title">Skjul filmsektion</string>
   <!-- 'Notifications' should be translated using the same localized wording YouTube displays for the menu item. -->
@@ -1020,8 +1026,6 @@ Indstillinger → Afspilning (eller Automatisk afspilning) → Afspil næste vid
   <string name="morphe_hide_join_button_title">Skjul knappen Deltag</string>
   <string name="morphe_hide_links_preview_title">Skjul forhåndsvisning af links</string>
   <string name="morphe_hide_links_preview_summary">Skjuler de klikbare web links i kanalens header</string>
-  <string name="morphe_hide_members_only_chip_title">Skjul \'Kun medlemmer\'-chip</string>
-  <string name="morphe_hide_members_only_chip_summary">Skjuler chip\'en \"Kun for medlemmer\" i kanalfilterlinjen og vælger chip\'en \"Offentlig\"</string>
   <string name="morphe_hide_members_shelf_title">Skjul medlemshylden</string>
   <string name="morphe_hide_members_shelf_summary">Skjuler listen over kanalmedlemmer</string>
   <string name="morphe_hide_posts_shelf_title">Skjul opslagshylden</string>

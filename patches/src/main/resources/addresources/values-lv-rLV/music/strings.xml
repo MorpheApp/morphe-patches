@@ -1,5 +1,7 @@
 <?xml version="1.0" encoding="utf-8"?>
 <!--
+    Copyright 2026 Morphe.
+    https://github.com/MorpheApp/morphe-patches
 
     Strings with new lines must be raw strings where they're wrapped in quotes and new lines are not encoded.
     Raw strings still require escaping embedded double quotes but escaping embedded single quotes is optional.
@@ -156,7 +158,7 @@ Eksporta mapi: %s"</string>
   <string name="morphe_music_hide_get_premium_label_title">Slēpt etiķeti \'Iegūt Music Premium\'</string>
   <string name="morphe_music_hide_music_premium_promotions_title">Slēpt Music Premium reklāmas</string>
   <!-- layout.hide.general.hideLayoutComponentsPatch -->
-  <string name="morphe_music_hide_audio_video_toggle_title">Slēpt Audio / Video pārslēgumu</string>
+  <string name="morphe_music_hide_ask_for_music_shelf_title">Slēpt plaktu \"Lūgt mūziku\"</string>
   <string name="morphe_music_hide_podcast_episode_download_button_summary">Slēpj lejupielādes pogu podkāstu šovā</string>
   <string name="morphe_music_hide_explore_shelf_title">Slēpt Explore plauktu</string>
   <string name="morphe_music_hide_filter_bar_title">Slēpt filtra joslu</string>
@@ -167,11 +169,12 @@ Eksporta mapi: %s"</string>
   <string name="morphe_music_hide_lyrics_panel_category_title">Dziesmu tekstu panelis</string>
   <string name="morphe_music_hide_new_from_shelf_title">Slēpt plauktu \"Jaunumi no\"</string>
   <string name="morphe_music_hide_playlist_shelves_title">Slēpt atskaņošanas saraksta plauktus</string>
-  <string name="morphe_music_hide_repeat_button_title">Slēpt atkārtošanas pogu</string>
-  <string name="morphe_music_hide_shuffle_button_title">Slēpt nejaušas secības pogu</string>
   <string name="morphe_music_hide_speed_dial_shelf_title">Slēpt plauktu \"Ātrā izvēle\"</string>
   <string name="morphe_music_hide_you_may_also_like_section_title">Slēpt sadaļu \"Jums var patikt arī\"</string>
   <string name="morphe_music_hide_your_downloads_shelf_title">Slēpt plauktu \"Tavas lejupielādētās datnes\"</string>
+  <string name="morphe_music_hide_audio_video_toggle_title">Slēpt Audio / Video pārslēgumu</string>
+  <string name="morphe_music_hide_repeat_button_title">Slēpt atkārtošanas pogu</string>
+  <string name="morphe_music_hide_shuffle_button_title">Slēpt nejaušas secības pogu</string>
   <string name="morphe_music_hide_comments_context_title">Slēpt konteksta ziņojumu</string>
   <!-- interaction.crossfade.crossfadePatch -->
   <string name="morphe_music_crossfade_screen_title">Krosfeids</string>
@@ -1082,4 +1085,16 @@ Lai tas turpinātu darboties fona atskaņošanas laikā, YouTube Music akumulato
   <string name="morphe_music_audio_video_switch_search_again">Meklēt vēlreiz</string>
   <string name="morphe_music_audio_video_switch_current_picture">Rādīt pašreizējo video</string>
   <string name="morphe_music_audio_video_switch_queue_failed">Neizdevās pārslēgt versijas pašreizējā rindā</string>
+  <!-- video.audio.loudness.smartLoudnessPatch -->
+  <string name="morphe_music_smart_loudness_title">Intelligent skaļuma kontrole</string>
+  <string name="morphe_music_smart_loudness_summary">Pievieno intelligentu skaļuma kontroli atskaidnieja izvēlnei, lai mainītu mērķskaļumu. Nav ietekmes, straumojot uz Sonos skaļrunu vai, ja skaļuma normalizācija ir deaktivēta</string>
+  <!-- LKFS is a unit of loudness. %1$d is a negative number. -->
+  <string name="morphe_music_smart_loudness_target_value">%1$d LKFS</string>
+  <string name="morphe_music_smart_loudness_target_title">Mērķskaļums</string>
+  <string name="morphe_music_smart_loudness_max_gain">Maksimālā pastärkums</string>
+  <string name="morphe_music_smart_loudness_gain_value">+%1$d dB</string>
+  <string name="morphe_music_smart_loudness_gain_warning">Pastärkums virs +3 dB var izraisīt kropļojumu. Pašreizējais maksimālais pastärkums ir +%1$d dB</string>
+  <string name="morphe_music_smart_loudness_auto_limit">Automātiski samazināt kropļojumu</string>
+  <string name="morphe_music_smart_loudness_auto_limit_summary">Ierobežo pastärkumu līdz +2 dB. Augstākam pastärkumam bez šīs funkcijas nepieciešams apstiprinājums</string>
+  <string name="morphe_music_smart_loudness_confirm_gain">Pastärkt klusas skaņu ierakstus līdz +%1$d dB? Skaļās daļas tiek komprimētas un Crossfade ierobežo pārklājošos ierakstus, taču audio joprojām var pārpurvuties un kropļoties.</string>
 </resources>

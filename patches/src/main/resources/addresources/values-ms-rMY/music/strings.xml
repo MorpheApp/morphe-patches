@@ -1,5 +1,7 @@
 <?xml version="1.0" encoding="utf-8"?>
 <!--
+    Copyright 2026 Morphe.
+    https://github.com/MorpheApp/morphe-patches
 
     Strings with new lines must be raw strings where they're wrapped in quotes and new lines are not encoded.
     Raw strings still require escaping embedded double quotes but escaping embedded single quotes is optional.
@@ -156,7 +158,7 @@ Folder eksport: %s"</string>
   <string name="morphe_music_hide_get_premium_label_title">Sorokkan label \'Dapatkan Muzik Premium\'</string>
   <string name="morphe_music_hide_music_premium_promotions_title">Sorokkan promosi Music Premium</string>
   <!-- layout.hide.general.hideLayoutComponentsPatch -->
-  <string name="morphe_music_hide_audio_video_toggle_title">Sorokkan suis Audio / Video</string>
+  <string name="morphe_music_hide_ask_for_music_shelf_title">Sembunyikan rak \'Minta muzik\'</string>
   <string name="morphe_music_hide_podcast_episode_download_button_summary">Menyembunyikan butang Muat Turun dalam pertunjukan podcast</string>
   <string name="morphe_music_hide_explore_shelf_title">Sorokkan rak Teroka</string>
   <string name="morphe_music_hide_filter_bar_title">Sorokkan bar penapis</string>
@@ -167,11 +169,12 @@ Folder eksport: %s"</string>
   <string name="morphe_music_hide_lyrics_panel_category_title">Panel lirik</string>
   <string name="morphe_music_hide_new_from_shelf_title">Sorokkan laci \'Baharu daripada\'</string>
   <string name="morphe_music_hide_playlist_shelves_title">Sorokkan laci senarai main</string>
-  <string name="morphe_music_hide_repeat_button_title">Sorokkan butang Ulang</string>
-  <string name="morphe_music_hide_shuffle_button_title">Sorokkan butang Rawak</string>
   <string name="morphe_music_hide_speed_dial_shelf_title">Sorokkan laci \'Dail pantas\'</string>
   <string name="morphe_music_hide_you_may_also_like_section_title">Sembunyikan bahagian \'Anda mungkin juga suka\'</string>
   <string name="morphe_music_hide_your_downloads_shelf_title">Sembunyikan rak \'Muat turun anda\'</string>
+  <string name="morphe_music_hide_audio_video_toggle_title">Sorokkan suis Audio / Video</string>
+  <string name="morphe_music_hide_repeat_button_title">Sorokkan butang Ulang</string>
+  <string name="morphe_music_hide_shuffle_button_title">Sorokkan butang Rawak</string>
   <string name="morphe_music_hide_comments_context_title">Sorokkan mesej konteks</string>
   <!-- interaction.crossfade.crossfadePatch -->
   <string name="morphe_music_crossfade_screen_title">Pudar silang</string>
@@ -1082,4 +1085,16 @@ Untuk memastikan ia terus berfungsi semasa mainan latar belakang, tetapkan pengg
   <string name="morphe_music_audio_video_switch_search_again">Cari lagi</string>
   <string name="morphe_music_audio_video_switch_current_picture">Tunjukkan video semasa</string>
   <string name="morphe_music_audio_video_switch_queue_failed">Tidak dapat menukar versi dalam giliran semasa</string>
+  <!-- video.audio.loudness.smartLoudnessPatch -->
+  <string name="morphe_music_smart_loudness_title">Kawalan kelantangan pintar</string>
+  <string name="morphe_music_smart_loudness_summary">Menambah kawalan kelantangan pintar ke menu pemain untuk menukar sasaran kelantangan. Tiada kesan semasa penstriman ke pembesar suara Sonos atau apabila penormalan kelantangan dinyahaktifkan</string>
+  <!-- LKFS is a unit of loudness. %1$d is a negative number. -->
+  <string name="morphe_music_smart_loudness_target_value">%1$d LKFS</string>
+  <string name="morphe_music_smart_loudness_target_title">Sasaran kelantangan</string>
+  <string name="morphe_music_smart_loudness_max_gain">Peningkatan maksimum</string>
+  <string name="morphe_music_smart_loudness_gain_value">+%1$d dB</string>
+  <string name="morphe_music_smart_loudness_gain_warning">Peningkatan melebihi +3 dB boleh menyebabkan herotan. Peningkatan maksimum semasa ialah +%1$d dB</string>
+  <string name="morphe_music_smart_loudness_auto_limit">Kurangkan herotan secara automatik</string>
+  <string name="morphe_music_smart_loudness_auto_limit_summary">Menghadkan peningkatan kepada +2 dB. Peningkatan yang lebih tinggi tanpa ciri ini perlu disahkan</string>
+  <string name="morphe_music_smart_loudness_confirm_gain">Tingkatkan trek senyap sehingga +%1$d dB? Bahagian yang kuat dimampatkan dan Crossfade mengehadkan trek yang bertindih, tetapi audio masih boleh mengalami kliping dan herotan.</string>
 </resources>

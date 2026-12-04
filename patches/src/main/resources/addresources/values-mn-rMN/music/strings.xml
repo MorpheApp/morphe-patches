@@ -1,5 +1,7 @@
 <?xml version="1.0" encoding="utf-8"?>
 <!--
+    Copyright 2026 Morphe.
+    https://github.com/MorpheApp/morphe-patches
 
     Strings with new lines must be raw strings where they're wrapped in quotes and new lines are not encoded.
     Raw strings still require escaping embedded double quotes but escaping embedded single quotes is optional.
@@ -156,7 +158,7 @@ Second \"item\" text"</string>
   <string name="morphe_music_hide_get_premium_label_title">\'Music Premium авах\' шошгыг нуух</string>
   <string name="morphe_music_hide_music_premium_promotions_title">Music Premium-ийн сурталчилгааг нуух</string>
   <!-- layout.hide.general.hideLayoutComponentsPatch -->
-  <string name="morphe_music_hide_audio_video_toggle_title">Аудио / Видео шилжүүлэгчийг нуух</string>
+  <string name="morphe_music_hide_ask_for_music_shelf_title">\'Хөгжим хүсэх\' тавилтыг нуух</string>
   <string name="morphe_music_hide_podcast_episode_download_button_summary">Подкаст шоуны Татах товчийг нууна</string>
   <string name="morphe_music_hide_explore_shelf_title">Хайгуурын хэсгийг нуух</string>
   <string name="morphe_music_hide_filter_bar_title">Шүүлтүүрийн хэсгийг нуух</string>
@@ -167,11 +169,12 @@ Second \"item\" text"</string>
   <string name="morphe_music_hide_lyrics_panel_category_title">Дууны үгний хэсэг</string>
   <string name="morphe_music_hide_new_from_shelf_title">\'Шинэ\' тавиурыг нуух</string>
   <string name="morphe_music_hide_playlist_shelves_title">Playlist-ийн талбайг нуух</string>
-  <string name="morphe_music_hide_repeat_button_title">Давтах товчийг нуух</string>
-  <string name="morphe_music_hide_shuffle_button_title">Холих товчийг нуух</string>
   <string name="morphe_music_hide_speed_dial_shelf_title">\"Хурдан залгах\" талбайг нуух</string>
   <string name="morphe_music_hide_you_may_also_like_section_title">\'Танд бас таалагдаж магадгүй\' хэсгийг нуух</string>
   <string name="morphe_music_hide_your_downloads_shelf_title">\'Таны татаж авсан файлууд\' хэсгийг нуух</string>
+  <string name="morphe_music_hide_audio_video_toggle_title">Аудио / Видео шилжүүлэгчийг нуух</string>
+  <string name="morphe_music_hide_repeat_button_title">Давтах товчийг нуух</string>
+  <string name="morphe_music_hide_shuffle_button_title">Холих товчийг нуух</string>
   <string name="morphe_music_hide_comments_context_title">Контекст зурвасыг нуух</string>
   <!-- interaction.crossfade.crossfadePatch -->
   <string name="morphe_music_crossfade_screen_title">Кросфейд</string>
@@ -1082,4 +1085,16 @@ Crossfade-ийг идэвхжүүлснээр эдгээр тохиргоог а
   <string name="morphe_music_audio_video_switch_search_again">Дахин хайх</string>
   <string name="morphe_music_audio_video_switch_current_picture">Одоогийн видеог харуулах</string>
   <string name="morphe_music_audio_video_switch_queue_failed">Одоогийн дарааллын хувилбарыг сольж чадсангүй</string>
+  <!-- video.audio.loudness.smartLoudnessPatch -->
+  <string name="morphe_music_smart_loudness_title">Дууны чангаршлын ухаалаг хяналт</string>
+  <string name="morphe_music_smart_loudness_summary">Дууны чангаршлын зорилтот түвшинг өөрчлөх ухаалаг хяналтыг тоглуулагчийн цэсэнд нэмнэ. Sonos чанга яригчаар дамжуулах эсвэл чангаршлыг хэвийнжүүлэлтийг идэвхгүй болгосон үед нөлөөлөхгүй</string>
+  <!-- LKFS is a unit of loudness. %1$d is a negative number. -->
+  <string name="morphe_music_smart_loudness_target_value">%1$d LKFS</string>
+  <string name="morphe_music_smart_loudness_target_title">Чангаршлын зорилтот түвшин</string>
+  <string name="morphe_music_smart_loudness_max_gain">Хамгийн их нэмэгдэл</string>
+  <string name="morphe_music_smart_loudness_gain_value">+%1$d дБ</string>
+  <string name="morphe_music_smart_loudness_gain_warning">+3 дБ-ээс дээш нэмэгдэл нь дууг гажууруулж болзошгүй. Одоогийн хамгийн их нэмэгдэл нь +%1$d дБ байна</string>
+  <string name="morphe_music_smart_loudness_auto_limit">Гажууралтыг автоматаар бууруулах</string>
+  <string name="morphe_music_smart_loudness_auto_limit_summary">Нэмэгдлийг +2 дБ-ээр хязгаарлана. Үүнийгүйгээр илүү их нэмэгдэл хийхэд баталгаашалт шаардлагатай</string>
+  <string name="morphe_music_smart_loudness_confirm_gain">Нам дууг +%1$d дБ хүртэл нэмэх үү? Чанга хэсгүүдийг шахаж, Crossfade нь давхцаж буй трекүүдийг хязгаарлах боловч аудиог clipping хийж, гажууруулах магадлалтай хэвээр байна.</string>
 </resources>

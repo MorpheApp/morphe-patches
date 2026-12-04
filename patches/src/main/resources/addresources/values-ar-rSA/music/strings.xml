@@ -1,5 +1,7 @@
 <?xml version="1.0" encoding="utf-8"?>
 <!--
+    Copyright 2026 Morphe.
+    https://github.com/MorpheApp/morphe-patches
 
     Strings with new lines must be raw strings where they're wrapped in quotes and new lines are not encoded.
     Raw strings still require escaping embedded double quotes but escaping embedded single quotes is optional.
@@ -156,7 +158,7 @@ Second \"item\" text"</string>
   <string name="morphe_music_hide_get_premium_label_title">إخفاء تسمية \'الحصول على Music Premium\'</string>
   <string name="morphe_music_hide_music_premium_promotions_title">إخفاء عروض Premium للموسيقى</string>
   <!-- layout.hide.general.hideLayoutComponentsPatch -->
-  <string name="morphe_music_hide_audio_video_toggle_title">إخفاء زر تبديل الصوت/الفيديو</string>
+  <string name="morphe_music_hide_ask_for_music_shelf_title">إخفاء رف \"طلب الموسيقى\"</string>
   <string name="morphe_music_hide_podcast_episode_download_button_summary">يخفي زر التنزيل في عرض البودكاست</string>
   <string name="morphe_music_hide_explore_shelf_title">إخفاء رف الاستكشاف</string>
   <string name="morphe_music_hide_filter_bar_title">إخفاء شريط التصفية</string>
@@ -167,11 +169,12 @@ Second \"item\" text"</string>
   <string name="morphe_music_hide_lyrics_panel_category_title">لوحة كلمات الأغنية</string>
   <string name="morphe_music_hide_new_from_shelf_title">إخفاء رف \'جديد من\'</string>
   <string name="morphe_music_hide_playlist_shelves_title">إخفاء رفوف قوائم التشغيل</string>
-  <string name="morphe_music_hide_repeat_button_title">إخفاء زر التكرار</string>
-  <string name="morphe_music_hide_shuffle_button_title">إخفاء زر التشغيل العشوائي</string>
   <string name="morphe_music_hide_speed_dial_shelf_title">إخفاء رف \'الاتصال السريع\'</string>
   <string name="morphe_music_hide_you_may_also_like_section_title">إخفاء قسم \"قد يعجبك أيضاً\"</string>
   <string name="morphe_music_hide_your_downloads_shelf_title">إخفاء رف \'تنزيلاتك\'</string>
+  <string name="morphe_music_hide_audio_video_toggle_title">إخفاء زر تبديل الصوت/الفيديو</string>
+  <string name="morphe_music_hide_repeat_button_title">إخفاء زر التكرار</string>
+  <string name="morphe_music_hide_shuffle_button_title">إخفاء زر التشغيل العشوائي</string>
   <string name="morphe_music_hide_comments_context_title">إخفاء رسالة سياق</string>
   <!-- interaction.crossfade.crossfadePatch -->
   <string name="morphe_music_crossfade_screen_title">تلاشي</string>
@@ -1082,4 +1085,16 @@ Second \"item\" text"</string>
   <string name="morphe_music_audio_video_switch_search_again">بحث مرة أخرى</string>
   <string name="morphe_music_audio_video_switch_current_picture">عرض الفيديو الحالي</string>
   <string name="morphe_music_audio_video_switch_queue_failed">تعذر تبديل الإصدارات في قائمة الانتظار الحالية</string>
+  <!-- video.audio.loudness.smartLoudnessPatch -->
+  <string name="morphe_music_smart_loudness_title">التحكم الذكي في مستوى الصوت</string>
+  <string name="morphe_music_smart_loudness_summary">يضيف التحكم الذكي في مستوى الصوت إلى قائمة المشغل لتغيير مستوى الصوت المستهدف. لا يوجد تأثير عند البث إلى مكبر صوت Sonos أو عند تعطيل تسوية مستوى الصوت</string>
+  <!-- LKFS is a unit of loudness. %1$d is a negative number. -->
+  <string name="morphe_music_smart_loudness_target_value">%1$d LKFS</string>
+  <string name="morphe_music_smart_loudness_target_title">مستوى الصوت المستهدف</string>
+  <string name="morphe_music_smart_loudness_max_gain">الحد الأقصى للتعزيز</string>
+  <string name="morphe_music_smart_loudness_gain_value">+%1$d ديسيبل</string>
+  <string name="morphe_music_smart_loudness_gain_warning">التعزيز الذي يتجاوز +3 ديسيبل قد يسبب تشويشاً. الحد الأقصى الحالي للتعزيز هو +%1$d ديسيبل</string>
+  <string name="morphe_music_smart_loudness_auto_limit">تقليل التشويش تلقائياً</string>
+  <string name="morphe_music_smart_loudness_auto_limit_summary">يحدد التعزيز بـ +2 ديسيبل. يتطلب التعزيز الأعلى من ذلك تأكيداً</string>
+  <string name="morphe_music_smart_loudness_confirm_gain">تعزيز المقاطع الهادئة حتى +%1$d ديسيبل؟ يتم ضغط الأجزاء الصاخبة ويقوم التلاشي المتقاطع Crossfade بتحديد المقاطع المتداخلة، ولكن قد يظل الصوت عرضة للقص والتشويش.</string>
 </resources>

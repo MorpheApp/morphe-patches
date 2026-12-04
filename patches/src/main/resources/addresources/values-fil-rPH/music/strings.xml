@@ -1,5 +1,7 @@
 <?xml version="1.0" encoding="utf-8"?>
 <!--
+    Copyright 2026 Morphe.
+    https://github.com/MorpheApp/morphe-patches
 
     Strings with new lines must be raw strings where they're wrapped in quotes and new lines are not encoded.
     Raw strings still require escaping embedded double quotes but escaping embedded single quotes is optional.
@@ -156,7 +158,7 @@ Export folder: %s"</string>
   <string name="morphe_music_hide_get_premium_label_title">Itago ang \'Kumuha ng Music Premium\' na tatak</string>
   <string name="morphe_music_hide_music_premium_promotions_title">Itago ang mga promosyon ng Music Premium</string>
   <!-- layout.hide.general.hideLayoutComponentsPatch -->
-  <string name="morphe_music_hide_audio_video_toggle_title">Itago ang Audio / Video toggle</string>
+  <string name="morphe_music_hide_ask_for_music_shelf_title">Itago ang \"Humingi ng musika\" shelf</string>
   <string name="morphe_music_hide_podcast_episode_download_button_summary">Itinatago ang Download button sa podcast show</string>
   <string name="morphe_music_hide_explore_shelf_title">Itago ang Explore shelf</string>
   <string name="morphe_music_hide_filter_bar_title">Itago ang filter bar</string>
@@ -167,11 +169,12 @@ Export folder: %s"</string>
   <string name="morphe_music_hide_lyrics_panel_category_title">Panel ng liriko</string>
   <string name="morphe_music_hide_new_from_shelf_title">Itago ang \'New from\' shelf</string>
   <string name="morphe_music_hide_playlist_shelves_title">Itago ang mga playlist shelf</string>
-  <string name="morphe_music_hide_repeat_button_title">Itago ang Repeat button</string>
-  <string name="morphe_music_hide_shuffle_button_title">Itago ang Shuffle button</string>
   <string name="morphe_music_hide_speed_dial_shelf_title">Itago ang \'Speed dial\' shelf</string>
   <string name="morphe_music_hide_you_may_also_like_section_title">Itago ang seksyon na \'Baka magustuhan mo rin\'</string>
   <string name="morphe_music_hide_your_downloads_shelf_title">Itago ang \"Your downloads\" shelf</string>
+  <string name="morphe_music_hide_audio_video_toggle_title">Itago ang Audio / Video toggle</string>
+  <string name="morphe_music_hide_repeat_button_title">Itago ang Repeat button</string>
+  <string name="morphe_music_hide_shuffle_button_title">Itago ang Shuffle button</string>
   <string name="morphe_music_hide_comments_context_title">Itago ang mensahe ng konteksto</string>
   <!-- interaction.crossfade.crossfadePatch -->
   <string name="morphe_music_crossfade_screen_title">Crossfade</string>
@@ -1077,4 +1080,16 @@ Upang mapanatili itong gumagana habang naka-playback sa background, i-set ang ba
   <string name="morphe_music_audio_video_switch_search_again">Maghanap muli</string>
   <string name="morphe_music_audio_video_switch_current_picture">Ipakita ang kasalukuyang video</string>
   <string name="morphe_music_audio_video_switch_queue_failed">Hindi makapagpalit ng mga bersyon sa kasalukuyang queue</string>
+  <!-- video.audio.loudness.smartLoudnessPatch -->
+  <string name="morphe_music_smart_loudness_title">Matalinong kontrol sa lakas ng tunog</string>
+  <string name="morphe_music_smart_loudness_summary">Nagdaragdag ng Smart loudness control sa menu ng player para baguhin ang loudness target. Walang epekto habang nag-i-stream sa isang Sonos speaker o kapag naka-disable ang loudness normalization</string>
+  <!-- LKFS is a unit of loudness. %1$d is a negative number. -->
+  <string name="morphe_music_smart_loudness_target_value">%1$d LKFS</string>
+  <string name="morphe_music_smart_loudness_target_title">Target na lakas ng tunog</string>
+  <string name="morphe_music_smart_loudness_max_gain">Maximum boost</string>
+  <string name="morphe_music_smart_loudness_gain_value">+%1$d dB</string>
+  <string name="morphe_music_smart_loudness_gain_warning">Ang boost na lampas sa +3 dB ay maaaring magdulot ng distortion. Ang kasalukuyang maximum boost ay +%1$d dB</string>
+  <string name="morphe_music_smart_loudness_auto_limit">Awtomatikong bawasan ang distortion</string>
+  <string name="morphe_music_smart_loudness_auto_limit_summary">Nililimitahan ang boost sa +2 dB. Ang mas mataas na boost nang wala ito ay kailangang kumpirmahin</string>
+  <string name="morphe_music_smart_loudness_confirm_gain">I-boost ang mga tahimik na track hanggang +%1$d dB? Ang mga malakas na bahagi ay kino-compress at nililimitahan ng Crossfade ang mga overlapping na track, ngunit maaari pa ring mag-clip at mag-distort ang audio.</string>
 </resources>

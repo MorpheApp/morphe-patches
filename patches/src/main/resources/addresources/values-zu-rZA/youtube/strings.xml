@@ -1,5 +1,7 @@
 <?xml version="1.0" encoding="utf-8"?>
 <!--
+    Copyright 2026 Morphe.
+    https://github.com/MorpheApp/morphe-patches
 
     Strings with new lines must be raw strings where they're wrapped in quotes and new lines are not encoded.
     Raw strings still require escaping embedded double quotes but escaping embedded single quotes is optional.
@@ -666,7 +668,6 @@ Kumele kunikezwe ama-'Caption cookies'"</string>
   <!-- layout.captions.copyTranscriptPatch -->
   <string name="morphe_captions_in_pip_title">Khombisa imibhalo efanekisayo ku-picture-in-picture</string>
   <string name="morphe_copy_transcript_title">Kopisha imibhalo</string>
-  <string name="morphe_copy_transcript_summary">Yengeza inkinobho ephandle kwephenela yemibhalo ekopisha imibhalo olimini lwezincazelo</string>
   <string name="morphe_copy_transcript_copied">I-transcript ikopiwe e-clipboard</string>
   <string name="morphe_copy_transcript_empty">Ayikho i-transcript etholakalayo</string>
   <string name="morphe_copy_transcript_error">Kukwazekile ukukopisha i-transcript</string>
@@ -674,6 +675,8 @@ Kumele kunikezwe ama-'Caption cookies'"</string>
   <string name="morphe_copy_transcript_shorts_flyout_summary">Yenge item ye-Copy transcript kumenu ye-Shorts</string>
   <string name="morphe_copy_transcript_timestamps_title">Faka izikhathi</string>
   <string name="morphe_copy_transcript_timestamps_summary">Umline yoholo lwe-transcript elikopiwe iqala ngesikhathi sayo</string>
+  <string name="morphe_copy_transcript_chapters_title">Faka izahluko</string>
+  <string name="morphe_copy_transcript_chapters_summary">Umibhalo okopishwe unesihloko saso sonke isahluko ngaphambi kwemigqa yaso</string>
   <!-- layout.captions.preferredCaptionLanguagePatch -->
   <string name="morphe_preferred_caption_language_title">Ulimi lwezincazelo olukhethile</string>
   <string name="morphe_preferred_caption_language_summary">Ukhetha ngokuzenzakalela ulimi lwezincazelo lwevidiyo ngasinye</string>
@@ -799,7 +802,7 @@ Izinguquko zihlanganisa:
   <string name="morphe_feed_card_layout_comments">Imibono</string>
   <!-- layout.feedrefresh.disableAutoFeedRefreshPatch -->
   <string name="morphe_disable_auto_feed_refresh_title">Vimisa ukuvuselelwa kwe-feed ngokuzenzakalelayo</string>
-  <string name="morphe_disable_auto_feed_refresh_summary">Kuvimbela ama-feed ukuba avuselelwe ngokuzenzakalelayo emva kokuba asendulo</string>
+  <string name="morphe_disable_auto_feed_refresh_summary">Kuvimbela ama-feed eHome kanye ne-Subscriptions ukuba azivuselele ngokuzenzakalela ngemuva kokuba sekudala</string>
   <string name="morphe_disable_home_button_feed_refresh_title">Vimba ukuvuselelwa kwe-feed yenkokiso yaseKhaya</string>
   <string name="morphe_disable_home_button_feed_refresh_summary">Kuvimbela i-feed yaseKhaya ukuba ivuselelwe lapho inkokiso yaseKhaya ichothwe kabili. I-feed iqhutshelwa phezulu kuphela</string>
   <!-- layout.feedviews.feedViewCountPatch -->
@@ -950,6 +953,9 @@ Izilungiselelo → Playback (noma Autoplay) → Autoplay next video"</string>
   <string name="morphe_hide_live_streams_title">Fihla ama-live stream</string>
   <string name="morphe_hide_live_streams_summary">Ifihla amavidiyo aqala manje ku-feed yasendlini kanye nemiphumela yokusesha</string>
   <string name="morphe_hide_medical_panels_title">Fihla amapaneli ezempilo</string>
+  <!-- 'Members only' should be translated using the same localized wording YouTube displays for the badge of the videos. -->
+  <string name="morphe_hide_members_only_videos_title">Fihla amavidiyo \"Amalungu kuphela\"</string>
+  <string name="morphe_hide_members_only_videos_summary">Fihla amavidiyo anemabhaji \"Amalungu kuphela\" okubhalisa kwasechanelini kuma-feed, emakhophi echaneli navidiyo ezihlobene, kanye ne-chip \"Amalungu kuphela\" ebhani loku-filter lasechanelini</string>
   <string name="morphe_hide_mix_playlists_title">Fihla uhlu lwe-mix</string>
   <string name="morphe_hide_movies_section_title">Fihla isigaba sama-movie</string>
   <!-- 'Notifications' should be translated using the same localized wording YouTube displays for the menu item. -->
@@ -1020,8 +1026,6 @@ Izilungiselelo → Playback (noma Autoplay) → Autoplay next video"</string>
   <string name="morphe_hide_join_button_title">Fihla inkinobho ye-Join</string>
   <string name="morphe_hide_links_preview_title">Fihla ukubukelwa kwezixhumanisi</string>
   <string name="morphe_hide_links_preview_summary">Fihla izixhumelo zewebhu ezichofozekayo ekhanda lesiteshi</string>
-  <string name="morphe_hide_members_only_chip_title">Fihla i-chip ethi \'Members only\'</string>
-  <string name="morphe_hide_members_only_chip_summary">Ifihla i-chip ethi \'Amalungu kuphela\' ebhalweni lokuhlunga leshaneli bese ikhetha i-chip ethi \'Public\'</string>
   <string name="morphe_hide_members_shelf_title">Fihla ishelufu yamalungu</string>
   <string name="morphe_hide_members_shelf_summary">Fihla uhlu lwamalungu esiteshini</string>
   <string name="morphe_hide_posts_shelf_title">Fihla ishelufu yezithupha</string>

@@ -1,5 +1,7 @@
 <?xml version="1.0" encoding="utf-8"?>
 <!--
+    Copyright 2026 Morphe.
+    https://github.com/MorpheApp/morphe-patches
 
     Strings with new lines must be raw strings where they're wrapped in quotes and new lines are not encoded.
     Raw strings still require escaping embedded double quotes but escaping embedded single quotes is optional.
@@ -666,7 +668,7 @@ Second \"item\" text"</string>
   <!-- layout.captions.copyTranscriptPatch -->
   <string name="morphe_captions_in_pip_title">পিকচার-ইন-পিকচারে ক্যাপশন দেখান</string>
   <string name="morphe_copy_transcript_title">ট্রান্সক্রিপ্ট কপি করুন</string>
-  <string name="morphe_copy_transcript_summary">ট্রান্সক্রিপ্ট প্যানেলে একটি বোতাম যোগ করে যা ক্যাপশনের ভাষায় ট্রান্সক্রিপ্টটি কপি করে</string>
+  <string name="morphe_copy_transcript_summary">ট্রান্সক্রিপ্ট প্যানেলে একটি বোতাম যোগ করে যা প্যানেলটি যে ভাষায় খোলে সেই ভাষায় ট্রান্সক্রিপ্টটি কপি করে। একটি কপির বিকল্প এবং ভাষা পরিবর্তন করতে বোতামটি লং প্রেস করুন</string>
   <string name="morphe_copy_transcript_copied">ট্রান্সক্রিপ্ট ক্লিপবোর্ডে কপি করা হয়েছে</string>
   <string name="morphe_copy_transcript_empty">কোনো ট্রান্সক্রিপ্ট উপলব্ধ নেই</string>
   <string name="morphe_copy_transcript_error">ট্রান্সক্রিপ্ট কপি করা সম্ভব হয়নি</string>
@@ -674,6 +676,9 @@ Second \"item\" text"</string>
   <string name="morphe_copy_transcript_shorts_flyout_summary">Shorts-এর মেনুগুলিতে একটি \'ট্রান্সক্রিপ্ট কপি করুন\' আইটেম যোগ করে</string>
   <string name="morphe_copy_transcript_timestamps_title">টাইমস্ট্যাম্প অন্তর্ভুক্ত করুন</string>
   <string name="morphe_copy_transcript_timestamps_summary">কপি করা ট্রান্সক্রিপ্টের প্রতিটি লাইন তার সময় দিয়ে শুরু হয়</string>
+  <string name="morphe_copy_transcript_chapters_title">অধ্যায়গুলো অন্তর্ভুক্ত করুন</string>
+  <string name="morphe_copy_transcript_chapters_summary">কপি করা ট্রান্সক্রিপ্টের প্রতিটি লাইনের আগে সংশ্লিষ্ট অধ্যায়ের শিরোনাম থাকে</string>
+  <string name="morphe_copy_transcript_language_title">ভাষা</string>
   <!-- layout.captions.preferredCaptionLanguagePatch -->
   <string name="morphe_preferred_caption_language_title">পছন্দসই ক্যাপশন ভাষা</string>
   <string name="morphe_preferred_caption_language_summary">প্রতিটি ভিডিওর জন্য স্বয়ংক্রিয়ভাবে একটি ক্যাপশন ভাষা নির্বাচন করে</string>
@@ -799,7 +804,7 @@ Second \"item\" text"</string>
   <string name="morphe_feed_card_layout_comments">মন্তব্য</string>
   <!-- layout.feedrefresh.disableAutoFeedRefreshPatch -->
   <string name="morphe_disable_auto_feed_refresh_title">স্বয়ংক্রিয় ফিড রিফ্রেশ নিষ্ক্রিয় করুন</string>
-  <string name="morphe_disable_auto_feed_refresh_summary">ফিড পুরানো হয়ে গেলে সেগুলি স্বয়ংক্রিয়ভাবে রিফ্রেশ হওয়া প্রতিরোধ করে</string>
+  <string name="morphe_disable_auto_feed_refresh_summary">হোম এবং সাবস্ক্রিপশন ফিডগুলি পুরনো হয়ে যাওয়ার পর স্বয়ংক্রিয়ভাবে রিফ্রেশ হওয়া প্রতিরোধ করে</string>
   <string name="morphe_disable_home_button_feed_refresh_title">হোম বোতামের ফিড রিফ্রেশ নিষ্ক্রিয় করুন</string>
   <string name="morphe_disable_home_button_feed_refresh_summary">হোম বোতামটি দুবার ট্যাপ করলে হোম ফিড রিফ্রেশ হওয়া প্রতিরোধ করে। ফিডটি শুধুমাত্র শীর্ষে স্ক্রোল করা হয়</string>
   <!-- layout.feedviews.feedViewCountPatch -->
@@ -950,6 +955,9 @@ Second \"item\" text"</string>
   <string name="morphe_hide_live_streams_title">লাইভ স্ট্রিমগুলো লুকান</string>
   <string name="morphe_hide_live_streams_summary">হোম ফিড এবং অনুসন্ধান ফলাফলে বর্তমানে লাইভ থাকা ভিডিওগুলো লুকায়</string>
   <string name="morphe_hide_medical_panels_title">মেডিকেল প্যানেল লুকান</string>
+  <!-- 'Members only' should be translated using the same localized wording YouTube displays for the badge of the videos. -->
+  <string name="morphe_hide_members_only_videos_title">\'শুধুমাত্র সদস্যদের জন্য\' ভিডিওগুলো লুকাও</string>
+  <string name="morphe_hide_members_only_videos_summary">ফিড, চ্যানেলের পেজ এবং সম্পর্কিত ভিডিওতে চ্যানেল মেম্বারশিপের \'শুধুমাত্র সদস্যদের জন্য\' ব্যাজযুক্ত ভিডিওগুলো এবং চ্যানেল ফিল্টার বারের \'শুধুমাত্র সদস্যদের জন্য\' চিপটি লুকাও</string>
   <string name="morphe_hide_mix_playlists_title">মিক্স প্লেলিস্ট লুকান</string>
   <string name="morphe_hide_movies_section_title">চলচ্চিত্র বিভাগ লুকান</string>
   <!-- 'Notifications' should be translated using the same localized wording YouTube displays for the menu item. -->
@@ -1020,8 +1028,6 @@ Second \"item\" text"</string>
   <string name="morphe_hide_join_button_title">যোগদান বোতাম লুকান</string>
   <string name="morphe_hide_links_preview_title">লিঙ্ক পূর্বরূপ লুকান</string>
   <string name="morphe_hide_links_preview_summary">চ্যানেলের হেডার-এ ক্লিকযোগ্য ওয়েব লিঙ্কগুলি লুকায়</string>
-  <string name="morphe_hide_members_only_chip_title">\'শুধুমাত্র সদস্য\' চিপ লুকান</string>
-  <string name="morphe_hide_members_only_chip_summary">চ্যানেল ফিল্টার বারে \'Members only\' চিপটি হাইড করে এবং \'Public\' চিপটি সিলেক্ট করে</string>
   <string name="morphe_hide_members_shelf_title">সদস্য শেল্ফ লুকান</string>
   <string name="morphe_hide_members_shelf_summary">চ্যানেলের সদস্যের তালিকা লুকায়</string>
   <string name="morphe_hide_posts_shelf_title">পোস্ট শেল্ফ লুকান</string>

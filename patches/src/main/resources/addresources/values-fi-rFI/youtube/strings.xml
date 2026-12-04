@@ -1,5 +1,7 @@
 <?xml version="1.0" encoding="utf-8"?>
 <!--
+    Copyright 2026 Morphe.
+    https://github.com/MorpheApp/morphe-patches
 
     Strings with new lines must be raw strings where they're wrapped in quotes and new lines are not encoded.
     Raw strings still require escaping embedded double quotes but escaping embedded single quotes is optional.
@@ -666,7 +668,6 @@ Päästäksesi asetuksiin, ota Asetukset-painike käyttöön kohdassa Navigointi
   <!-- layout.captions.copyTranscriptPatch -->
   <string name="morphe_captions_in_pip_title">Näytä tekstitykset kuva kuvassa -tilassa</string>
   <string name="morphe_copy_transcript_title">Kopioi transkriptio</string>
-  <string name="morphe_copy_transcript_summary">Lisää transkriptio-paneeliin painike, jolla voi kopioida transkription tekstitysten kielellä</string>
   <string name="morphe_copy_transcript_copied">Tekstitys kopioitu leikepöydälle</string>
   <string name="morphe_copy_transcript_empty">Tekstitystä ei ole saatavilla</string>
   <string name="morphe_copy_transcript_error">Tekstitystä ei voitu kopioida</string>
@@ -674,6 +675,8 @@ Päästäksesi asetuksiin, ota Asetukset-painike käyttöön kohdassa Navigointi
   <string name="morphe_copy_transcript_shorts_flyout_summary">Lisää Kopioi tekstitys -kohta Shorts-valikoihin</string>
   <string name="morphe_copy_transcript_timestamps_title">Sisällytä aikaleimat</string>
   <string name="morphe_copy_transcript_timestamps_summary">Jokainen kopioidun tekstityksen rivi alkaa aikaleimalla</string>
+  <string name="morphe_copy_transcript_chapters_title">Sisällytä luvut</string>
+  <string name="morphe_copy_transcript_chapters_summary">Kopioitu tekstivastine sisältää jokaisen luvun otsikon ennen sen rivejä</string>
   <!-- layout.captions.preferredCaptionLanguagePatch -->
   <string name="morphe_preferred_caption_language_title">Ensisijainen tekstityskieli</string>
   <string name="morphe_preferred_caption_language_summary">Valitsee automaattisesti tekstityskielen jokaiselle videolle</string>
@@ -799,7 +802,7 @@ Muutoksia ovat muun muassa:
   <string name="morphe_feed_card_layout_comments">Kommentit</string>
   <!-- layout.feedrefresh.disableAutoFeedRefreshPatch -->
   <string name="morphe_disable_auto_feed_refresh_title">Poista syötteen automaattinen päivitys käytöstä</string>
-  <string name="morphe_disable_auto_feed_refresh_summary">Estää syötteiden automaattisen päivityksen, kun ne vanhenevat</string>
+  <string name="morphe_disable_auto_feed_refresh_summary">Estää Kotisivun ja Tilauksien syötteiden automaattisen päivityksen niiden vanhentumisen jälkeen</string>
   <string name="morphe_disable_home_button_feed_refresh_title">Poista Kotipainikkeen syötteen päivitys</string>
   <string name="morphe_disable_home_button_feed_refresh_summary">Estää Koti-syötteen päivittymisen, kun Kotipainiketta napautetaan kahdesti. Syöte vain vieritetään ylös</string>
   <!-- layout.feedviews.feedViewCountPatch -->
@@ -950,6 +953,9 @@ Asetukset → Toisto (tai Automaattinen toisto) → Toista seuraava video"</stri
   <string name="morphe_hide_live_streams_title">Piilota suorat lähetykset</string>
   <string name="morphe_hide_live_streams_summary">Piilottaa parhaillaan suorana olevat videot etusivun syötteessä ja hakutuloksissa.</string>
   <string name="morphe_hide_medical_panels_title">Piilota lääketieteelliset paneelit</string>
+  <!-- 'Members only' should be translated using the same localized wording YouTube displays for the badge of the videos. -->
+  <string name="morphe_hide_members_only_videos_title">Piilota \"Vain jäsenille\"-videot</string>
+  <string name="morphe_hide_members_only_videos_summary">Piilottaa syötteistä, kanavasivuilta ja aiheeseen liittyvistä videoista kanavajäsenyyksien \"Vain jäsenille\"-merkillä varustetut videot sekä kanavan suodatinpalkin \"Vain jäsenille\"-sirun</string>
   <string name="morphe_hide_mix_playlists_title">Piilota mix-soittolistat</string>
   <string name="morphe_hide_movies_section_title">Piilota elokuvat-osio</string>
   <!-- 'Notifications' should be translated using the same localized wording YouTube displays for the menu item. -->
@@ -1020,8 +1026,6 @@ Asetukset → Toisto (tai Automaattinen toisto) → Toista seuraava video"</stri
   <string name="morphe_hide_join_button_title">Piilota Liity-painike</string>
   <string name="morphe_hide_links_preview_title">Piilota linkkien esikatselu</string>
   <string name="morphe_hide_links_preview_summary">Piilottaa klikattavat web-linkit kanavan otsikossa</string>
-  <string name="morphe_hide_members_only_chip_title">Piilota \'Vain jäsenille\' -merkki</string>
-  <string name="morphe_hide_members_only_chip_summary">Piilottaa \"Vain jäsenille\"-sirun kanavan suodatinpalkista ja valitsee \"Julkinen\"-sirun</string>
   <string name="morphe_hide_members_shelf_title">Piilota jäsenet-hylly</string>
   <string name="morphe_hide_members_shelf_summary">Piilottaa kanavan jäsenten luettelon</string>
   <string name="morphe_hide_posts_shelf_title">Piilota julkaisujen hylly</string>

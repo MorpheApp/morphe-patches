@@ -1,5 +1,7 @@
 <?xml version="1.0" encoding="utf-8"?>
 <!--
+    Copyright 2026 Morphe.
+    https://github.com/MorpheApp/morphe-patches
 
     Strings with new lines must be raw strings where they're wrapped in quotes and new lines are not encoded.
     Raw strings still require escaping embedded double quotes but escaping embedded single quotes is optional.
@@ -156,7 +158,7 @@ Xuất: %s"</string>
   <string name="morphe_music_hide_get_premium_label_title">Ẩn menu \"Mua Music Premium\"</string>
   <string name="morphe_music_hide_music_premium_promotions_title">Ẩn quảng cáo khuyến mãi Music Premium</string>
   <!-- layout.hide.general.hideLayoutComponentsPatch -->
-  <string name="morphe_music_hide_audio_video_toggle_title">Ẩn nút chuyển đổi Bài hát/Video</string>
+  <string name="morphe_music_hide_ask_for_music_shelf_title">Ẩn kệ \'Yêu cầu nhạc\'</string>
   <string name="morphe_music_hide_podcast_episode_download_button_summary">Ẩn nút tải xuống trong chương trình podcast</string>
   <string name="morphe_music_hide_explore_shelf_title">Ẩn kệ Khám phá</string>
   <string name="morphe_music_hide_filter_bar_title">Ẩn thanh bộ lọc</string>
@@ -167,11 +169,12 @@ Xuất: %s"</string>
   <string name="morphe_music_hide_lyrics_panel_category_title">Bảng lời nhạc</string>
   <string name="morphe_music_hide_new_from_shelf_title">Ẩn kệ \'Mới từ\'</string>
   <string name="morphe_music_hide_playlist_shelves_title">Ẩn các kệ danh sách phát</string>
-  <string name="morphe_music_hide_repeat_button_title">Ẩn nút Lặp lại</string>
-  <string name="morphe_music_hide_shuffle_button_title">Ẩn nút Trộn bài</string>
   <string name="morphe_music_hide_speed_dial_shelf_title">Ẩn kệ \'Phát nhanh\'</string>
   <string name="morphe_music_hide_you_may_also_like_section_title">Ẩn phần \"Bạn cũng có thể thích\"</string>
   <string name="morphe_music_hide_your_downloads_shelf_title">Ẩn kệ \'Nhạc đã tải về\'</string>
+  <string name="morphe_music_hide_audio_video_toggle_title">Ẩn nút chuyển đổi Bài hát/Video</string>
+  <string name="morphe_music_hide_repeat_button_title">Ẩn nút Lặp lại</string>
+  <string name="morphe_music_hide_shuffle_button_title">Ẩn nút Trộn bài</string>
   <string name="morphe_music_hide_comments_context_title">Ẩn thông báo hướng dẫn</string>
   <!-- interaction.crossfade.crossfadePatch -->
   <string name="morphe_music_crossfade_screen_title">Chuyển bài</string>
@@ -1082,4 +1085,16 @@ Nếu bài hát không hiển thị, hãy bật \"Chia sẻ hoạt động đư�
   <string name="morphe_music_audio_video_switch_search_again">Tìm kiếm lại</string>
   <string name="morphe_music_audio_video_switch_current_picture">Hiện video hiện tại</string>
   <string name="morphe_music_audio_video_switch_queue_failed">Không thể chuyển đổi phiên bản trong hàng đợi hiện tại</string>
+  <!-- video.audio.loudness.smartLoudnessPatch -->
+  <string name="morphe_music_smart_loudness_title">Kiểm soát độ lớn thông minh</string>
+  <string name="morphe_music_smart_loudness_summary">Thêm kiểm soát độ lớn thông minh vào menu trình phát để thay đổi mục tiêu độ lớn. Không có tác dụng khi phát đến loa Sonos hoặc khi tắt chuẩn hóa độ lớn</string>
+  <!-- LKFS is a unit of loudness. %1$d is a negative number. -->
+  <string name="morphe_music_smart_loudness_target_value">%1$d LKFS</string>
+  <string name="morphe_music_smart_loudness_target_title">Mục tiêu độ lớn</string>
+  <string name="morphe_music_smart_loudness_max_gain">Tăng cường tối đa</string>
+  <string name="morphe_music_smart_loudness_gain_value">+%1$d dB</string>
+  <string name="morphe_music_smart_loudness_gain_warning">Mức tăng trên +3 dB có thể gây biến dạng âm thanh. Mức tăng tối đa hiện tại là +%1$d dB</string>
+  <string name="morphe_music_smart_loudness_auto_limit">Tự động giảm biến dạng</string>
+  <string name="morphe_music_smart_loudness_auto_limit_summary">Giới hạn mức tăng ở +2 dB. Mức tăng cao hơn mức này cần phải được xác nhận</string>
+  <string name="morphe_music_smart_loudness_confirm_gain">Tăng cường các bản nhạc nhỏ lên đến +%1$d dB? Các đoạn âm thanh lớn sẽ được nén và Crossfade sẽ giới hạn các bản nhạc chồng lấp, nhưng âm thanh vẫn có thể bị xén và biến dạng.</string>
 </resources>

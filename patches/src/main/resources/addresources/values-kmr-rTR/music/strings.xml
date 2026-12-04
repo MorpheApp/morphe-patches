@@ -1,5 +1,7 @@
 <?xml version="1.0" encoding="utf-8"?>
 <!--
+    Copyright 2026 Morphe.
+    https://github.com/MorpheApp/morphe-patches
 
     Strings with new lines must be raw strings where they're wrapped in quotes and new lines are not encoded.
     Raw strings still require escaping embedded double quotes but escaping embedded single quotes is optional.
@@ -156,7 +158,7 @@ Foldera exportê: %s"</string>
   <string name="morphe_music_hide_get_premium_label_title">\'Get Music Premium\' etîketê veşêre</string>
   <string name="morphe_music_hide_music_premium_promotions_title">Şîrketê pêşniyarên Premium-a muzîkê veşêrin</string>
   <!-- layout.hide.general.hideLayoutComponentsPatch -->
-  <string name="morphe_music_hide_audio_video_toggle_title">Veşartina Guhestina Deng/Vîdyoyê</string>
+  <string name="morphe_music_hide_ask_for_music_shelf_title">Rafa \'Jiyana muzîkê\' veşere</string>
   <string name="morphe_music_hide_podcast_episode_download_button_summary">Butona Dadegêşandinê di bernameya podkasta de veşêre</string>
   <string name="morphe_music_hide_explore_shelf_title">Veşartina Refê Explore</string>
   <string name="morphe_music_hide_filter_bar_title">Pêvekirina bara fîltreyê veke</string>
@@ -167,11 +169,12 @@ Foldera exportê: %s"</string>
   <string name="morphe_music_hide_lyrics_panel_category_title">Panela lîrîkê</string>
   <string name="morphe_music_hide_new_from_shelf_title">Veşartina Refa \'Nû ji\'</string>
   <string name="morphe_music_hide_playlist_shelves_title">Veşartina Refên Playlîstê</string>
-  <string name="morphe_music_hide_repeat_button_title">Veşartina Butona Dubarekirinê</string>
-  <string name="morphe_music_hide_shuffle_button_title">Veşartina Butona Karîşkirinê</string>
   <string name="morphe_music_hide_speed_dial_shelf_title">Veşartina Refa \'Hizirsaziya Lez\'</string>
   <string name="morphe_music_hide_you_may_also_like_section_title">Beşa \'You may also like\' veşêre</string>
   <string name="morphe_music_hide_your_downloads_shelf_title">Rafê \'Downloadên we\' veşêre</string>
+  <string name="morphe_music_hide_audio_video_toggle_title">Veşartina Guhestina Deng/Vîdyoyê</string>
+  <string name="morphe_music_hide_repeat_button_title">Veşartina Butona Dubarekirinê</string>
+  <string name="morphe_music_hide_shuffle_button_title">Veşartina Butona Karîşkirinê</string>
   <string name="morphe_music_hide_comments_context_title">Pêveka peyama agahiyê veşêrin</string>
   <!-- interaction.crossfade.crossfadePatch -->
   <string name="morphe_music_crossfade_screen_title">Gerhezkirin</string>
@@ -1082,4 +1085,16 @@ Ji bo ku di lîstinkirina li piştperdeyê de dewam bike, bikaranîna bataryayê
   <string name="morphe_music_audio_video_switch_search_again">Careke bigere</string>
   <string name="morphe_music_audio_video_switch_current_picture">Vîdyoya niha nîşan bide</string>
   <string name="morphe_music_audio_video_switch_queue_failed">Nekir guhertina versiyonan di rêza niha de</string>
+  <!-- video.audio.loudness.smartLoudnessPatch -->
+  <string name="morphe_music_smart_loudness_title">Kontrola ya balandiya ya jîr</string>
+  <string name="morphe_music_smart_loudness_summary">Kontrola balandiya jîr li menyuya dildarê muzîkê zêde dike da ku armanca balandiyê biguherîne. Gava streaming ji bo spîkerê Sonos tê kirin an jî normalîzekirina balandiyê hatî ragirtin, چو bandor nîne</string>
+  <!-- LKFS is a unit of loudness. %1$d is a negative number. -->
+  <string name="morphe_music_smart_loudness_target_value">%1$d LKFS</string>
+  <string name="morphe_music_smart_loudness_target_title">Armanca balandiyê</string>
+  <string name="morphe_music_smart_loudness_max_gain">Zêdekirina herî zêde</string>
+  <string name="morphe_music_smart_loudness_gain_value">+%1$d dB</string>
+  <string name="morphe_music_smart_loudness_gain_warning">Zêdekirineka li ser +3 dB dikare tîraniyê bîne. Zêdekirina herî zêde ya niha +%1$d dB e</string>
+  <string name="morphe_music_smart_loudness_auto_limit">Tîraniyê bi awayekî otomatîk kêm bike</string>
+  <string name="morphe_music_smart_loudness_auto_limit_summary">Zêdekirinê heta +2 dB sînordar dike. Zêdekirineke بلندtir bêyî vê yekê divê bê pejirandin</string>
+  <string name="morphe_music_smart_loudness_confirm_gain">Trackên bêdeng heta +%1$d dB zêde bike? Beşên bilind tên kêmkirin û Crossfade trackên li hevkeftî sînordar dike, lê deng hîn jî dikare biqutîbe û tîran bibe.</string>
 </resources>

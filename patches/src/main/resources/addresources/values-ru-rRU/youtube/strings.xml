@@ -1,5 +1,7 @@
 <?xml version="1.0" encoding="utf-8"?>
 <!--
+    Copyright 2026 Morphe.
+    https://github.com/MorpheApp/morphe-patches
 
     Strings with new lines must be raw strings where they're wrapped in quotes and new lines are not encoded.
     Raw strings still require escaping embedded double quotes but escaping embedded single quotes is optional.
@@ -666,7 +668,6 @@ Second \"item\" text"</string>
   <!-- layout.captions.copyTranscriptPatch -->
   <string name="morphe_captions_in_pip_title">Показывать субтитры в режиме \"картинка в картинке\"</string>
   <string name="morphe_copy_transcript_title">Копировать транскрипт</string>
-  <string name="morphe_copy_transcript_summary">Добавляет в панель транскрипта кнопку для копирования текста на языке субтитров</string>
   <string name="morphe_copy_transcript_copied">Транскрипт скопирован в буфер обмена</string>
   <string name="morphe_copy_transcript_empty">Транскрипт недоступен</string>
   <string name="morphe_copy_transcript_error">Не удалось скопировать транскрипт</string>
@@ -674,6 +675,8 @@ Second \"item\" text"</string>
   <string name="morphe_copy_transcript_shorts_flyout_summary">Добавляет пункт «Копировать транскрипт» в меню Shorts</string>
   <string name="morphe_copy_transcript_timestamps_title">Включить временные метки</string>
   <string name="morphe_copy_transcript_timestamps_summary">Каждая строка скопированного транскрипта начинается с временной метки</string>
+  <string name="morphe_copy_transcript_chapters_title">Включить главы</string>
+  <string name="morphe_copy_transcript_chapters_summary">В скопированной расшифровке перед строками каждого раздела будет указан заголовок главы</string>
   <!-- layout.captions.preferredCaptionLanguagePatch -->
   <string name="morphe_preferred_caption_language_title">Предпочтительный язык субтитров</string>
   <string name="morphe_preferred_caption_language_summary">Автоматически выбирает язык субтитров для каждого видео</string>
@@ -799,7 +802,7 @@ Second \"item\" text"</string>
   <string name="morphe_feed_card_layout_comments">Комментарии</string>
   <!-- layout.feedrefresh.disableAutoFeedRefreshPatch -->
   <string name="morphe_disable_auto_feed_refresh_title">Отключить автоматическое обновление ленты</string>
-  <string name="morphe_disable_auto_feed_refresh_summary">Предотвращает автоматическое обновление лент после их устаревания</string>
+  <string name="morphe_disable_auto_feed_refresh_summary">Предотвращает автоматическое обновление лент \"Главная\" и \"Подписки\" после того, как они устареют</string>
   <string name="morphe_disable_home_button_feed_refresh_title">Отключить обновление ленты при нажатии кнопки «Главная»</string>
   <string name="morphe_disable_home_button_feed_refresh_summary">Предотвращает обновление ленты «Главная» при двойном нажатии кнопки «Главная». Лента просто прокручивается наверх</string>
   <!-- layout.feedviews.feedViewCountPatch -->
@@ -950,6 +953,9 @@ Second \"item\" text"</string>
   <string name="morphe_hide_live_streams_title">Скрывать прямые эфиры</string>
   <string name="morphe_hide_live_streams_summary">Скрывает видео, которые сейчас идут в прямом эфире, в ленте на главной странице и в результатах поиска</string>
   <string name="morphe_hide_medical_panels_title">Скрыть медицинские панели</string>
+  <!-- 'Members only' should be translated using the same localized wording YouTube displays for the badge of the videos. -->
+  <string name="morphe_hide_members_only_videos_title">Скрыть видео «Только для спонсоров»</string>
+  <string name="morphe_hide_members_only_videos_summary">Скрывает видео с бейджем «Только для спонсоров» в лентах, на страницах каналов и в похожих видео, а также фильтр «Только для спонсоров» в панели фильтров канала</string>
   <string name="morphe_hide_mix_playlists_title">Скрыть плейлисты \"Микс\"</string>
   <string name="morphe_hide_movies_section_title">Скрыть раздел фильмов</string>
   <!-- 'Notifications' should be translated using the same localized wording YouTube displays for the menu item. -->
@@ -1020,8 +1026,6 @@ Second \"item\" text"</string>
   <string name="morphe_hide_join_button_title">Скрыть кнопку \"Присоединиться\"</string>
   <string name="morphe_hide_links_preview_title">Скрыть предпросмотр ссылок</string>
   <string name="morphe_hide_links_preview_summary">Скрывает кликабельные веб-ссылки в заголовке канала</string>
-  <string name="morphe_hide_members_only_chip_title">Скрыть чип «Только для участников»</string>
-  <string name="morphe_hide_members_only_chip_summary">Скрывает чип \"Только для спонсоров\" в панели фильтров канала и выбирает чип \"Открытые\"</string>
   <string name="morphe_hide_members_shelf_title">Скрыть секцию участников</string>
   <string name="morphe_hide_members_shelf_summary">Скрывает список участников канала</string>
   <string name="morphe_hide_posts_shelf_title">Скрыть полку с публикациями</string>

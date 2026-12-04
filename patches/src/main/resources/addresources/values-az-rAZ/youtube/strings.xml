@@ -1,5 +1,7 @@
 <?xml version="1.0" encoding="utf-8"?>
 <!--
+    Copyright 2026 Morphe.
+    https://github.com/MorpheApp/morphe-patches
 
     Strings with new lines must be raw strings where they're wrapped in quotes and new lines are not encoded.
     Raw strings still require escaping embedded double quotes but escaping embedded single quotes is optional.
@@ -666,7 +668,7 @@ Tənzimləmələrə daxil olmaq üçün Naviqasiya → Alət Cərgəsi → Tənz
   <!-- layout.captions.copyTranscriptPatch -->
   <string name="morphe_captions_in_pip_title">Şəkil içində şəkildə titrləri göstər</string>
   <string name="morphe_copy_transcript_title">Transkripti köçür</string>
-  <string name="morphe_copy_transcript_summary">Transkript panelinə transkripti titrlərin dilində kopyalayan düymə əlavə edir</string>
+  <string name="morphe_copy_transcript_summary">Transkript panelinə, panelin açıldığı dildə transkripti kopyalayan düymə əlavə edir. Tək kopyalama seçimlərini və dilini dəyişmək üçün düyməni uzun müddət sıxın</string>
   <string name="morphe_copy_transcript_copied">Transkript buferə köçürüldü</string>
   <string name="morphe_copy_transcript_empty">Transkript mövcud deyil</string>
   <string name="morphe_copy_transcript_error">Transkripti kopyalamaq olmadı</string>
@@ -674,6 +676,9 @@ Tənzimləmələrə daxil olmaq üçün Naviqasiya → Alət Cərgəsi → Tənz
   <string name="morphe_copy_transcript_shorts_flyout_summary">Shorts menyularına Transkripti köçür elementi əlavə edir</string>
   <string name="morphe_copy_transcript_timestamps_title">Vaxt möhürlərini daxil et</string>
   <string name="morphe_copy_transcript_timestamps_summary">Kopyalanmış transkriptin hər sətri öz vaxtı ilə başlayır</string>
+  <string name="morphe_copy_transcript_chapters_title">Fəsilləri daxil et</string>
+  <string name="morphe_copy_transcript_chapters_summary">Kopyalanmış transkriptdə hər bir fəsil başlığı öz sətirlərindən əvvəl gəlir</string>
+  <string name="morphe_copy_transcript_language_title">Dil</string>
   <!-- layout.captions.preferredCaptionLanguagePatch -->
   <string name="morphe_preferred_caption_language_title">Üstünlük verilmiş titr dili</string>
   <string name="morphe_preferred_caption_language_summary">Hər video üçün avtomatik altyazı dilini seçir</string>
@@ -799,7 +804,7 @@ Dəyişikliklərə aşağıdakılar daxildir:
   <string name="morphe_feed_card_layout_comments">Şərhlər</string>
   <!-- layout.feedrefresh.disableAutoFeedRefreshPatch -->
   <string name="morphe_disable_auto_feed_refresh_title">Avtomatik axın yeniləməsini qapat</string>
-  <string name="morphe_disable_auto_feed_refresh_summary">Axınların köhnəldikdən sonra avtomatik yenilənməsinin qarşısını alır</string>
+  <string name="morphe_disable_auto_feed_refresh_summary">Ana səhifə və Abunəliklər axınlarının köhnəldikdən sonra avtomatik yenilənməsinin qarşısını alır</string>
   <string name="morphe_disable_home_button_feed_refresh_title">Ev düyməsi axın yeniləməsini qapat</string>
   <string name="morphe_disable_home_button_feed_refresh_summary">Ev düyməsinə iki dəfə toxunulduqda Ev lentinin yenilənməsinin qarşısını alır. Lent yalnız yuxarıya sürüşdürülür</string>
   <!-- layout.feedviews.feedViewCountPatch -->
@@ -950,6 +955,9 @@ Ayarlar→ Oxunuş (və ya Avtomatik oxunuş) → Növbəti videonu avtomatik ox
   <string name="morphe_hide_live_streams_title">Canlı yayımları gizlət</string>
   <string name="morphe_hide_live_streams_summary">Əsas səhifədə və axtarış nəticələrində canlı yayımlanan videoları gizlədir</string>
   <string name="morphe_hide_medical_panels_title">Tibbi lövhələri gizlət</string>
+  <!-- 'Members only' should be translated using the same localized wording YouTube displays for the badge of the videos. -->
+  <string name="morphe_hide_members_only_videos_title">\"Yalnız üzvlər\" videolarını gizlət</string>
+  <string name="morphe_hide_members_only_videos_summary">Lentlərdə, kanal səhifələrində və əlaqəli videolarda kanal üzvlüyünün \"Yalnız üzvlər\" nişanlı videolarını və kanal filtri panelinin \"Yalnız üzvlər\" elementini gizlədir</string>
   <string name="morphe_hide_mix_playlists_title">Mix pleylistlərin gizlət</string>
   <string name="morphe_hide_movies_section_title">Filmlər bölməsini gizlət</string>
   <!-- 'Notifications' should be translated using the same localized wording YouTube displays for the menu item. -->
@@ -1020,8 +1028,6 @@ Ayarlar→ Oxunuş (və ya Avtomatik oxunuş) → Növbəti videonu avtomatik ox
   <string name="morphe_hide_join_button_title">Qoşulun düyməsin gizlət</string>
   <string name="morphe_hide_links_preview_title">Link önizləməsini gizlət</string>
   <string name="morphe_hide_links_preview_summary">Kanal sərlövhəsində kliklənilən veb linkləri gizlədir</string>
-  <string name="morphe_hide_members_only_chip_title">\"Yalnız üzvlər\" elementini gizlət</string>
-  <string name="morphe_hide_members_only_chip_summary">Kanal filtr zolağında \"Yalnız üzvlər üçün\" çipini gizlədir və \"İctimai\" çipini seçir</string>
   <string name="morphe_hide_members_shelf_title">Üzvlər cərgəsini gizlət</string>
   <string name="morphe_hide_members_shelf_summary">Kanal üzvlərinin siyahısını gizlədir</string>
   <string name="morphe_hide_posts_shelf_title">Postlar cərgəsin gizlət</string>

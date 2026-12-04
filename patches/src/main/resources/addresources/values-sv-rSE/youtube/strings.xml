@@ -1,5 +1,7 @@
 <?xml version="1.0" encoding="utf-8"?>
 <!--
+    Copyright 2026 Morphe.
+    https://github.com/MorpheApp/morphe-patches
 
     Strings with new lines must be raw strings where they're wrapped in quotes and new lines are not encoded.
     Raw strings still require escaping embedded double quotes but escaping embedded single quotes is optional.
@@ -666,7 +668,6 @@ För att komma åt Inställningar, aktivera knappen Inställningar via Navigerin
   <!-- layout.captions.copyTranscriptPatch -->
   <string name="morphe_captions_in_pip_title">Visa bild-i-bild-undertexter</string>
   <string name="morphe_copy_transcript_title">Kopiera transkription</string>
-  <string name="morphe_copy_transcript_summary">Lägger till en knapp i transkriptionspanelen som kopierar transkriptionen på det språk som används för undertexterna</string>
   <string name="morphe_copy_transcript_copied">Transkriptionen kopierades till urklipp</string>
   <string name="morphe_copy_transcript_empty">Ingen transkription tillgänglig</string>
   <string name="morphe_copy_transcript_error">Kunde inte kopiera transkriptionen</string>
@@ -674,6 +675,8 @@ För att komma åt Inställningar, aktivera knappen Inställningar via Navigerin
   <string name="morphe_copy_transcript_shorts_flyout_summary">Lägger till ett alternativ för att kopiera transkriptionen i menyerna för Shorts</string>
   <string name="morphe_copy_transcript_timestamps_title">Inkludera tidsstämplar</string>
   <string name="morphe_copy_transcript_timestamps_summary">Varje rad i en kopierad transkription börjar med sin tidstämpel</string>
+  <string name="morphe_copy_transcript_chapters_title">Inkludera kapitel</string>
+  <string name="morphe_copy_transcript_chapters_summary">En kopierad transkription har titeln för varje kapitel före dess rader</string>
   <!-- layout.captions.preferredCaptionLanguagePatch -->
   <string name="morphe_preferred_caption_language_title">Föredraget språk för undertexter</string>
   <string name="morphe_preferred_caption_language_summary">Väljer automatiskt ett språk för undertexter för varje video</string>
@@ -799,7 +802,7 @@ Vissa serverbaserade layouts kanske inte återgår.
   <string name="morphe_feed_card_layout_comments">Kommentarer</string>
   <!-- layout.feedrefresh.disableAutoFeedRefreshPatch -->
   <string name="morphe_disable_auto_feed_refresh_title">Inaktivera automatisk flödesuppdatering</string>
-  <string name="morphe_disable_auto_feed_refresh_summary">Förhindrar att flöden uppdateras automatiskt efter att de blivit inaktuella</string>
+  <string name="morphe_disable_auto_feed_refresh_summary">Förhindrar att flödena för Hem och Prenumerationer uppdateras automatiskt när de blir inaktuella</string>
   <string name="morphe_disable_home_button_feed_refresh_title">Inaktivera uppdatering av flöde via Hem-knappen</string>
   <string name="morphe_disable_home_button_feed_refresh_summary">Förhindrar att hemflödet uppdateras när Hem-knappen trycks två gånger. Flödet scrollas endast till toppen</string>
   <!-- layout.feedviews.feedViewCountPatch -->
@@ -950,6 +953,9 @@ Inställningar → Uppspelning (eller Autouppspelning) → Autouppspela nästa v
   <string name="morphe_hide_live_streams_title">Dölj direktsändningar</string>
   <string name="morphe_hide_live_streams_summary">Döljer videor som sänds live just nu i hemflödet och sökresultaten</string>
   <string name="morphe_hide_medical_panels_title">Dölj medicinska paneler</string>
+  <!-- 'Members only' should be translated using the same localized wording YouTube displays for the badge of the videos. -->
+  <string name="morphe_hide_members_only_videos_title">Dölj videor med \"Endast för medlemmar\"</string>
+  <string name="morphe_hide_members_only_videos_summary">Döljer videor med märket \"Endast för medlemmar\" från kanalmedlemskap i flöden, på kanalsidor och i relaterade videor, samt knappen \"Endast för medlemmar\" i kanalens filterfält</string>
   <string name="morphe_hide_mix_playlists_title">Dölj mix-spellistor</string>
   <string name="morphe_hide_movies_section_title">Dölj filmavsnitt</string>
   <!-- 'Notifications' should be translated using the same localized wording YouTube displays for the menu item. -->
@@ -1020,8 +1026,6 @@ Inställningar → Uppspelning (eller Autouppspelning) → Autouppspela nästa v
   <string name="morphe_hide_join_button_title">Dölj knappen Bli medlem</string>
   <string name="morphe_hide_links_preview_title">Dölj förhandsgranskning av länkar</string>
   <string name="morphe_hide_links_preview_summary">Döljer de klickbara webblänkarna i kanalens sidhuvud</string>
-  <string name="morphe_hide_members_only_chip_title">Dölj chippet \'Endast medlemmar\'</string>
-  <string name="morphe_hide_members_only_chip_summary">Döljer chipsetet \"Endast medlemmar\" i kanalfilterfältet och väljer chipsetet \"Offentlig\"</string>
   <string name="morphe_hide_members_shelf_title">Dölj medlemshylla</string>
   <string name="morphe_hide_members_shelf_summary">Döljer listan med kanalmedlemmar</string>
   <string name="morphe_hide_posts_shelf_title">Dölj inläggshylla</string>
