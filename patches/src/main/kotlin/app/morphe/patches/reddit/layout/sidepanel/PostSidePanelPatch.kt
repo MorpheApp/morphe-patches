@@ -152,8 +152,9 @@ val postSidePanelPatch = patch(
             }
         }
 
-        // Open the full-screen reply editor on top of the panel or bottom sheet, instead of behind it.
-        CommentComposerPresentationFingerprint.methodOrNull?.addInstructions(
+        // Show the full-screen reply editor like the post or profile it is opened from,
+        // so it opens on top of the panel or bottom sheet instead of behind it.
+        CommentComposerPresentationFingerprint.method.addInstructions(
             0,
             presentationHookSmali("useComposerPanel")
         )

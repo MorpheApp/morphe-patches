@@ -149,13 +149,13 @@ public final class PostSidePanelPatch {
             ResourceUtils.getIdIdentifier("tag_on_apply_window_listener");
 
     /**
-     * Post screens and how each is presented. Reddit asks a screen for its presentation
+     * Screens of this patch and how each is presented. Reddit asks a screen for its presentation
      * many times, so the first answer is kept for the lifetime of the screen.
      */
     private static final Map<Object, Presentation> screenPresentations = new WeakHashMap<>();
 
     /**
-     * Views of the screens shown in a panel or bottom sheet that may still be open.
+     * Views of the screens shown in a panel or bottom sheet, and their presentation.
      */
     private static final Map<View, Presentation> panelViews = new WeakHashMap<>();
 
@@ -260,10 +260,25 @@ public final class PostSidePanelPatch {
     }
 
     /**
+     * @return Presentation of a panel or bottom sheet that is still shown, or full screen if none is.
+     */
+    private static Presentation getShownPanelPresentation() {
+        synchronized (panelViews) {
+            // The views of closed screens can remain until they are garbage collected.
+            for (Map.Entry<View, Presentation> entry : panelViews.entrySet()) {
+                if (entry.getKey().isAttachedToWindow()) {
+                    return entry.getValue();
+                }
+            }
+        }
+        return Presentation.FULL_SCREEN;
+    }
+
+    /**
      * Injection point.
      *
      * @return If the comment editor is shown in a panel or a bottom sheet, because a post or
-     *         profile is open in one. Otherwise the editor opens behind it.
+     *         profile is shown in one. Otherwise the editor opens behind it.
      */
     public static boolean useComposerPanel(Object composerScreen) {
         try {
@@ -273,21 +288,10 @@ public final class PostSidePanelPatch {
 
             synchronized (screenPresentations) {
                 Presentation presentation = screenPresentations.get(composerScreen);
-                if (presentation != null) {
-                    return presentation != Presentation.FULL_SCREEN;
+                if (presentation == null) {
+                    presentation = getShownPanelPresentation();
+                    screenPresentations.put(composerScreen, presentation);
                 }
-
-                presentation = Presentation.FULL_SCREEN;
-                synchronized (panelViews) {
-                    for (Map.Entry<View, Presentation> entry : panelViews.entrySet()) {
-                        View view = entry.getKey();
-                        if (view != null && view.isAttachedToWindow()) {
-                            presentation = entry.getValue();
-                            break;
-                        }
-                    }
-                }
-                screenPresentations.put(composerScreen, presentation);
                 return presentation != Presentation.FULL_SCREEN;
             }
         } catch (Exception ex) {
