@@ -598,6 +598,12 @@ The database is licensed under the ODC Open Database License (ODbL). Entries fro
     <!-- layout.applemusicartwork.appleMusicArtworkPatch -->
     <string name="morphe_music_apple_music_artwork_title">Apple Music animated artwork</string>
     <string name="morphe_music_apple_music_artwork_summary">Shows the animated album artwork of Apple Music in the player, if the album has one. The title, artist and album of each song are sent to Apple Music</string>
+    <string name="morphe_music_motion_artwork_about_summary"><![CDATA[<b>Spotify Canvas</b><br>Shows a matched looping Canvas as the full-player background. It uses the Spotify cookie configured in Lyrics settings.<br><br><b>Apple Music artwork</b><br>Searches for animated artwork using the song title, artist, and album.<br><br><b>Source priority</b><br>If both sources have artwork, the selected priority determines which one is tried first. Spotify Canvas is skipped for official music videos.<br><br><b>Disclaimer</b><br>Using Spotify cookies to access Canvas and lyrics is unofficial. Use this feature with caution.<br><br>Built with love by <a href=https://github.com/Archimetrix>Archimetrix</a>.]]></string>
+    <string name="morphe_music_motion_artwork_screen_summary">Configure Spotify Canvas and Apple Music animated artwork.</string>
+    <string name="morphe_music_motion_artwork_screen_title">Spotify &amp; Apple Music Canvas</string>
+    <string name="morphe_music_motion_artwork_priority_title">Animated artwork priority</string>
+    <string name="morphe_music_spotify_canvas_summary">Shows Spotify Canvas as the full player background when available. Requires a Spotify token in the lyrics settings.</string>
+    <string name="morphe_music_spotify_canvas_title">Spotify Canvas</string>
 
     <!-- layout.lyrics.lyricsPatch -->
     <string name="morphe_music_lyrics_device_unavailable">Lyrics are not available for this device file.</string>

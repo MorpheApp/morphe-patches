@@ -317,6 +317,52 @@ public final class SpotifyProvider implements LyricsProvider {
         return "Spotify";
     }
 
+    /** Resolves and fetches the Canvas video for a track using the existing Spotify session. */
+    @Nullable
+    public String findCanvasUrl(String title, String artist) {
+        final String spDc = Settings.SPOTIFY_TOKEN.get();
+        if (spDc == null || spDc.trim().isEmpty()) return null;
+        HttpURLConnection connection = null;
+        try {
+            SearchHit hit = searchTrack(spDc, title, artist);
+            if (hit == null) return null;
+            String accessToken = getAccessToken(spDc);
+            String clientToken = getClientToken(spDc);
+            if (accessToken == null || clientToken == null) return null;
+
+            JSONObject body = new JSONObject()
+                    .put("operationName", "canvas")
+                    .put("variables", new JSONObject().put("trackUri", "spotify:track:" + hit.id()))
+                    .put("extensions", new JSONObject().put("persistedQuery", new JSONObject()
+                            .put("version", 1)
+                            .put("sha256Hash", "575138ab27cd5c1b3e54da54d0a7cc8d85485402de26340c2145f0f6bb5e7a9f")));
+            connection = (HttpURLConnection) new URL("https://api-partner.spotify.com/pathfinder/v2/query").openConnection();
+            connection.setRequestMethod("POST");
+            connection.setConnectTimeout(8000);
+            connection.setReadTimeout(10000);
+            connection.setDoOutput(true);
+            connection.setRequestProperty("Authorization", "Bearer " + accessToken);
+            connection.setRequestProperty("Client-Token", clientToken);
+            connection.setRequestProperty("Content-Type", "application/json");
+            connection.setRequestProperty("User-Agent", USER_AGENT);
+            try (java.io.OutputStream output = connection.getOutputStream()) {
+                output.write(body.toString().getBytes(StandardCharsets.UTF_8));
+            }
+            if (connection.getResponseCode() != 200) return null;
+            JSONObject root = new JSONObject(Requester.parseString(connection));
+            JSONObject data = root.optJSONObject("data");
+            JSONObject track = data == null ? null : data.optJSONObject("trackUnion");
+            JSONObject canvas = track == null ? null : track.optJSONObject("canvas");
+            String url = canvas == null ? null : canvas.optString("url", null);
+            return url == null || url.isEmpty() ? null : url;
+        } catch (Exception ex) {
+            Logger.printDebug(() -> "Could not fetch Spotify Canvas", ex);
+            return null;
+        } finally {
+            if (connection != null) connection.disconnect();
+        }
+    }
+
     @Nullable
     @Override
     public FetchResult fetch(TrackInfo track) throws Exception {

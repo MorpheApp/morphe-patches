@@ -722,6 +722,17 @@ public final class AutoSongVersionPatch {
     }
 
     /** /next flips between OMV and UGC for the same video, /player has been consistent so far. */
+    /** Identifies official music videos so Spotify Canvas is not fetched for video playback. */
+    public static boolean isOfficialMusicVideoForArtwork(String videoId) {
+        if (!isVideoId(videoId)) return false;
+        try {
+            return isOfficialMusicVideo(videoId, "");
+        } catch (Exception ex) {
+            Logger.printInfo(() -> "Could not identify video type for motion artwork", ex);
+            return false;
+        }
+    }
+
     private static boolean isOfficialMusicVideo(String videoId, String videoType) throws Exception {
         if (VIDEO_TYPE.equals(videoType)) return true;
 
