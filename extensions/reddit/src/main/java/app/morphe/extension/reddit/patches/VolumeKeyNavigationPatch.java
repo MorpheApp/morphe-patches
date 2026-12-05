@@ -74,6 +74,8 @@ public final class VolumeKeyNavigationPatch {
         int patch_getIndex();
 
         int patch_getOffset();
+
+        int patch_getSize();
     }
 
     private static final String MAIN_ACTIVITY_CLASS_NAME = "com.reddit.launch.main.MainActivity";
@@ -117,7 +119,7 @@ public final class VolumeKeyNavigationPatch {
         }
     }
 
-    private static final class FeedEntry extends WeakReference<LazyListState> {
+    static final class FeedEntry extends WeakReference<LazyListState> {
         final float contentOffsetTop;
         /**
          * Post pager the feed is shown in (such as related posts), or null for a main feed.
@@ -242,7 +244,7 @@ public final class VolumeKeyNavigationPatch {
      */
     public static void onFeedListState(FeedListStateHolder holder) {
         try {
-            if (!Settings.VOLUME_KEY_NAVIGATION.get()) {
+            if (!Settings.VOLUME_KEY_NAVIGATION.get() && !Settings.SNAP_FEED_SCROLL.get()) {
                 return;
             }
 
@@ -423,6 +425,23 @@ public final class VolumeKeyNavigationPatch {
     private static PagerScreen getVisiblePager() {
         PagerEntry entry = getVisiblePagerEntry();
         return entry == null ? null : entry.get();
+    }
+
+    /**
+     * @return Feed entry of the given list state, or null if it is not a tracked feed.
+     */
+    @Nullable
+    static FeedEntry getFeed(Object state) {
+        synchronized (feeds) {
+            removeEntries(feeds, null);
+            for (int i = feeds.size() - 1; i >= 0; i--) {
+                FeedEntry entry = feeds.get(i);
+                if (entry.get() == state) {
+                    return entry;
+                }
+            }
+        }
+        return null;
     }
 
     /**

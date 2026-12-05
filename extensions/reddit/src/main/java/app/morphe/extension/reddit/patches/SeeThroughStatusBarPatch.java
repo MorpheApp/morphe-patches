@@ -160,6 +160,13 @@ public final class SeeThroughStatusBarPatch {
     }
 
     /**
+     * @return Height of the status bar that the feed is drawn under, or 0 if the feed starts below it.
+     */
+    static int getFeedTopInset() {
+        return isEnabled() ? getStatusBarHeight() : 0;
+    }
+
+    /**
      * Injection point.
      * <p>
      * Called before all other hooks of the home screen.
