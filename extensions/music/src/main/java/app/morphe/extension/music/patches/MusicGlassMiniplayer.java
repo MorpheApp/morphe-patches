@@ -131,6 +131,7 @@ public final class MusicGlassMiniplayer {
     private static final Map<TextView, int[]> textStates = new WeakHashMap<>();
     private static WeakReference<View> clippedTimeBar = new WeakReference<>(null);
     private static final Map<View, Boolean> movedArtworks = new WeakHashMap<>();
+    private static final Map<View, Float> appliedArtworkTranslationYs = new WeakHashMap<>();
     private static final Map<View, Integer> hiddenNavControls = new WeakHashMap<>();
     private static float appliedMiniplayerTranslationY;
     private static WeakReference<View> currentPlayerPage = new WeakReference<>(null);
@@ -189,14 +190,32 @@ public final class MusicGlassMiniplayer {
     }
 
     /**
-     * @return If the miniplayer and navigation bar are actively merged into a single dock.
+     * @return If the merged dock setting is active (both glass effects enabled and merged).
+     *         Remains true across expand/collapse transitions so the UI never falls back
+     *         to the two separate glass capsules mid-animation.
+     */
+    static boolean isMergedDockEnabled() {
+        return ENABLED && mergeGlassDock && MusicGlassNavigationBar.isGlassActive();
+    }
+
+    /**
+     * @return If the miniplayer is currently merged into the bottom dock.
      */
     static boolean isMergedDockActive() {
-        if (!ENABLED || !mergeGlassDock || !styled || !MusicGlassNavigationBar.isGlassActive()) {
-            return false;
-        }
+        if (!isMergedDockEnabled() || !styled) return false;
         View miniplayer = currentMiniplayer.get();
         return miniplayer != null && isAtBottom(miniplayer);
+    }
+
+    /**
+     * @return 0..1 expansion factor of the merged dock above the navigation bar, following the
+     *         miniplayer's alpha during expand/collapse transitions.
+     */
+    static float getMergedDockExpansion() {
+        if (!isMergedDockEnabled() || !styled) return 0f;
+        View miniplayer = currentMiniplayer.get();
+        if (miniplayer == null || !miniplayer.isShown() || !isAtBottom(miniplayer)) return 0f;
+        return Math.max(0f, Math.min(1f, miniplayer.getAlpha()));
     }
 
     /**
@@ -290,7 +309,7 @@ public final class MusicGlassMiniplayer {
         GlassCapsuleDrawable glass = new GlassCapsuleDrawable(miniplayer, host, opacityScale, lightTint, rimScale);
         glass.setTintColor(getTintColor());
         currentGlass = new WeakReference<>(glass);
-        miniplayer.setBackground(glass);
+        miniplayer.setBackground(isMergedDockEnabled() ? null : glass);
 
         Logger.printDebug(() -> "Glass miniplayer applied");
 
@@ -299,7 +318,7 @@ public final class MusicGlassMiniplayer {
         // The page behind the card is blurred, so the glass is drawn again when the page scrolls.
         miniplayer.getViewTreeObserver().addOnScrollChangedListener(() -> {
             if (styled && currentMiniplayer.get() == miniplayer) {
-                if (isMergedDockActive()) {
+                if (isMergedDockEnabled()) {
                     MusicGlassNavigationBar.invalidateMergedDock();
                 } else {
                     miniplayer.invalidate();
@@ -316,7 +335,7 @@ public final class MusicGlassMiniplayer {
             if (styled) {
                 style(miniplayer, getPlayerPage(miniplayer));
             }
-            if (isMergedDockActive()) {
+            if (isMergedDockEnabled()) {
                 MusicGlassNavigationBar.invalidateMergedDock();
             } else {
                 miniplayer.invalidate();
@@ -333,8 +352,8 @@ public final class MusicGlassMiniplayer {
                     restore();
                 }
 
-                final boolean merged = isMergedDockActive();
-                if (merged) {
+                final boolean mergedEnabled = isMergedDockEnabled();
+                if (mergedEnabled) {
                     if (miniplayer.getBackground() != null) {
                         miniplayer.setBackground(null);
                     }
@@ -357,7 +376,7 @@ public final class MusicGlassMiniplayer {
                         : playerPage.getTop() + playerPage.getTranslationY();
                 if (playerPosition != lastPlayerPosition[0]) {
                     lastPlayerPosition[0] = playerPosition;
-                    if (merged) {
+                    if (mergedEnabled) {
                         MusicGlassNavigationBar.invalidateMergedDock();
                     } else {
                         miniplayer.invalidate();
@@ -441,7 +460,8 @@ public final class MusicGlassMiniplayer {
 
     private static boolean isAtBottom(View miniplayer) {
         miniplayer.getLocationInWindow(miniplayerLocation);
-        return miniplayerLocation[1] > miniplayer.getRootView().getHeight() / 2;
+        final float restingTop = miniplayerLocation[1] - appliedMiniplayerTranslationY;
+        return restingTop > miniplayer.getRootView().getHeight() / 2f;
     }
 
     private static boolean isRtl(View view) {
@@ -462,14 +482,15 @@ public final class MusicGlassMiniplayer {
         final int horizontalInset = getHorizontalInset(miniplayer);
         final boolean rtl = isRtl(miniplayer);
 
-        // When merged, translate the collapsed miniplayer down so its bottom meets the nav capsule seamlessly.
+        // When merged at the bottom, translate the collapsed miniplayer down so its bottom meets
+        // the nav capsule seamlessly.
         float targetTranslationY = 0f;
         if (merged) {
-            Rect navRect = MusicGlassNavigationBar.getMergedNavCapsuleInWindow();
-            if (!navRect.isEmpty()) {
+            final int navTop = MusicGlassNavigationBar.getMergedNavCapsuleTopInWindow();
+            if (navTop > 0) {
                 miniplayer.getLocationInWindow(miniplayerLocation);
                 final float unshiftedBottom = miniplayerLocation[1] - appliedMiniplayerTranslationY + height;
-                targetTranslationY = Math.max(0f, navRect.top - unshiftedBottom);
+                targetTranslationY = Math.max(0f, navTop - unshiftedBottom);
             }
         }
         if (Math.abs(miniplayer.getTranslationY() - targetTranslationY) >= 0.5f) {
@@ -538,7 +559,7 @@ public final class MusicGlassMiniplayer {
             View miniplayer, @Nullable View artwork, int horizontalInset, float artworkRadius,
             boolean rtl, boolean merged) {
         if (artwork == null || artwork.getWidth() <= 0) return;
-        fitArtwork(miniplayer, artwork, horizontalInset, rtl, merged);
+        fitArtwork(miniplayer, artwork, horizontalInset, rtl);
         roundArtwork(artwork, artworkRadius, !merged && spinningArtwork);
         raiseArtworkAboveGlass(artwork);
     }
@@ -667,18 +688,18 @@ public final class MusicGlassMiniplayer {
     /**
      * The artwork is made as tall as the card without the padding, and is moved to the padding from the start
      * of the card (left in LTR, right in RTL). It is scaled around its middle, which it also spins around.
+     * Preserves YouTube Music's own vertical translation while shifting down by {@link #appliedMiniplayerTranslationY}
+     * when merged with the navigation bar.
      */
-    private static void fitArtwork(View miniplayer, View artwork, int horizontalInset, boolean rtl, boolean merged) {
+    private static void fitArtwork(View miniplayer, View artwork, int horizontalInset, boolean rtl) {
         final int width = artwork.getWidth();
-        final int height = artwork.getHeight();
         final float scale = Math.min(1, Math.max(Dim.dp(24), miniplayer.getHeight() - 2f * artworkPadding)
-                / height);
+                / artwork.getHeight());
 
         // Where the start of the artwork is without the move, the scale and the spin.
         if (!(artwork.getParent() instanceof View parent)) return;
         parent.getLocationInWindow(location);
         final float unscaledLeft = location[0] + artwork.getLeft();
-        final float unscaledTop = location[1] + artwork.getTop();
         miniplayer.getLocationInWindow(miniplayerLocation);
 
         final float targetScaledLeft = rtl
@@ -687,23 +708,31 @@ public final class MusicGlassMiniplayer {
         final float currentScaledLeftWithoutTranslation = unscaledLeft + width * (1 - scale) / 2f;
         final float translationX = targetScaledLeft - currentScaledLeftWithoutTranslation;
 
-        final float targetScaledTop = miniplayerLocation[1] + (miniplayer.getHeight() - height * scale) / 2f;
-        final float currentScaledTopWithoutTranslation = unscaledTop + height * (1 - scale) / 2f;
-        final float translationY = merged ? (targetScaledTop - currentScaledTopWithoutTranslation) : 0f;
+        final Float prevAppliedY = appliedArtworkTranslationYs.get(artwork);
+        final float previousOffsetY = prevAppliedY == null ? 0f : prevAppliedY;
+        final float desiredOffsetY = appliedMiniplayerTranslationY;
+        final float targetTranslationY = artwork.getTranslationY() - previousOffsetY + desiredOffsetY;
 
-        if (artwork.getScaleX() == scale
-                && Math.abs(artwork.getTranslationX() - translationX) < 0.5f
-                && Math.abs(artwork.getTranslationY() - translationY) < 0.5f) {
-            return;
-        }
+        final boolean xMatches = artwork.getScaleX() == scale
+                && Math.abs(artwork.getTranslationX() - translationX) < 0.5f;
+        final boolean yMatches = previousOffsetY == desiredOffsetY
+                && Math.abs(artwork.getTranslationY() - targetTranslationY) < 0.5f;
+        if (xMatches && yMatches) return;
 
         movedArtworks.put(artwork, true);
         artwork.setPivotX(width / 2f);
-        artwork.setPivotY(height / 2f);
+        artwork.setPivotY(artwork.getHeight() / 2f);
         artwork.setScaleX(scale);
         artwork.setScaleY(scale);
         artwork.setTranslationX(translationX);
-        artwork.setTranslationY(translationY);
+        if (previousOffsetY != desiredOffsetY) {
+            artwork.setTranslationY(targetTranslationY);
+            if (desiredOffsetY == 0f) {
+                appliedArtworkTranslationYs.remove(artwork);
+            } else {
+                appliedArtworkTranslationYs.put(artwork, desiredOffsetY);
+            }
+        }
     }
 
     private static void raiseArtworkAboveGlass(View artwork) {
@@ -787,11 +816,11 @@ public final class MusicGlassMiniplayer {
 
         float targetTy = 0f;
         if (merged) {
-            Rect navRect = MusicGlassNavigationBar.getMergedNavCapsuleInWindow();
-            if (!navRect.isEmpty()) {
+            final int navTop = MusicGlassNavigationBar.getMergedNavCapsuleTopInWindow();
+            if (navTop > 0) {
                 timeBar.getLocationInWindow(location);
                 final float unshiftedCenterY = location[1] - timeBar.getTranslationY() + timeBar.getHeight() / 2f;
-                targetTy = navRect.top - unshiftedCenterY;
+                targetTy = navTop - unshiftedCenterY;
             }
         }
         if (Math.abs(timeBar.getTranslationY() - targetTy) >= 0.5f) {
@@ -836,9 +865,13 @@ public final class MusicGlassMiniplayer {
             artwork.setScaleX(1);
             artwork.setScaleY(1);
             artwork.setTranslationX(0);
-            artwork.setTranslationY(0);
+            Float appliedY = appliedArtworkTranslationYs.remove(artwork);
+            if (appliedY != null && appliedY != 0f) {
+                artwork.setTranslationY(artwork.getTranslationY() - appliedY);
+            }
         }
         movedArtworks.clear();
+        appliedArtworkTranslationYs.clear();
 
         for (Map.Entry<View, Integer> entry : hiddenNavControls.entrySet()) {
             entry.getKey().setVisibility(entry.getValue());
