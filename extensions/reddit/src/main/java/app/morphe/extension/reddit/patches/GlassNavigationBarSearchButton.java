@@ -74,8 +74,10 @@ final class GlassNavigationBarSearchButton extends View {
     private static final int SHADOW_MARGIN = GlassNavigationBarEdge.getShadowMargin();
 
     private static WeakReference<GlassNavigationBarSearchButton> buttonRef = new WeakReference<>(null);
-    // Weak keys ensure a missed detach cannot keep a view here. Views, not a flag, because a link
-    // opens another activity whose navigation bar detaches while this window still shows its own.
+    /**
+     * Attached navigation bar views. A link opens another activity, so there can be more than one window.
+     * Weak keys ensure a missed detach cannot keep a view here.
+     */
     private static final Set<View> bottomNavViews = Collections.newSetFromMap(new WeakHashMap<>());
     // Weak keys ensure a missed detach cannot keep the search button hidden forever.
     private static final Set<Object> openSheets = Collections.newSetFromMap(new WeakHashMap<>());
@@ -206,60 +208,50 @@ final class GlassNavigationBarSearchButton extends View {
         }
     }
 
-    /**
-     * Adds the button to the window of the screen with the navigation bar.
-     */
     static void onBottomNavAttached(@Nullable View bottomNavView) {
         if (bottomNavView != null) {
             bottomNavViews.add(bottomNavView);
+            // The activity can be new.
+            useWindowOf(bottomNavView);
         }
-
-        // The activity can be new.
-        ViewGroup content = bottomNavView == null
-                ? null
-                : bottomNavView.getRootView().findViewById(android.R.id.content);
-        if (content == null) {
-            Logger.printDebug(() -> "No content view");
-        } else {
-            GlassNavigationBarSearchButton button = content.findViewWithTag(BUTTON_TAG);
-            if (button == null) {
-                button = new GlassNavigationBarSearchButton(content.getContext());
-                content.addView(button, new FrameLayout.LayoutParams(0, 0, Gravity.BOTTOM | Gravity.END));
-            }
-            buttonRef = new WeakReference<>(button);
-        }
-
         update();
     }
 
     static void onBottomNavDetached(@Nullable View bottomNavView) {
         if (bottomNavView != null) {
             bottomNavViews.remove(bottomNavView);
-            restoreButtonRef(bottomNavView);
+
+            // A link opens another activity, which takes the button. When it closes,
+            // use the button of a window that still shows its navigation bar again.
+            GlassNavigationBarSearchButton button = buttonRef.get();
+            if (button != null && button.getRootView() == bottomNavView.getRootView()) {
+                for (View view : bottomNavViews) {
+                    if (view.isAttachedToWindow()) {
+                        useWindowOf(view);
+                        break;
+                    }
+                }
+            }
         }
         update();
     }
 
-    private static void restoreButtonRef(View detachedView) {
-        GlassNavigationBarSearchButton button = buttonRef.get();
-        View detachedRoot = detachedView.getRootView();
-        if (button == null || button.getRootView() != detachedRoot) {
+    /**
+     * Uses the button in the window of the navigation bar, and adds it if needed.
+     */
+    private static void useWindowOf(View bottomNavView) {
+        ViewGroup content = bottomNavView.getRootView().findViewById(android.R.id.content);
+        if (content == null) {
+            Logger.printDebug(() -> "No content view");
             return;
         }
 
-        for (View bottomNavView : bottomNavViews) {
-            if (bottomNavView.isAttachedToWindow() && bottomNavView.getRootView() != detachedRoot) {
-                ViewGroup content = bottomNavView.getRootView().findViewById(android.R.id.content);
-                if (content == null) {
-                    continue;
-                }
-                GlassNavigationBarSearchButton other = content.findViewWithTag(BUTTON_TAG);
-                if (other != null) {
-                    buttonRef = new WeakReference<>(other);
-                    return;
-                }
-            }
+        GlassNavigationBarSearchButton button = content.findViewWithTag(BUTTON_TAG);
+        if (button == null) {
+            button = new GlassNavigationBarSearchButton(content.getContext());
+            content.addView(button, new FrameLayout.LayoutParams(0, 0, Gravity.BOTTOM | Gravity.END));
         }
+        buttonRef = new WeakReference<>(button);
     }
 
     static void onBottomSheetAttached(Object sheet) {
