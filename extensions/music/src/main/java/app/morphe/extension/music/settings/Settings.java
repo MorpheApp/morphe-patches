@@ -22,6 +22,7 @@ import app.morphe.extension.music.patches.CrossfadePatch.FadeCurve;
 import app.morphe.extension.music.patches.PlaylistTrackTapPatch.TapAction;
 import app.morphe.extension.music.patches.animatedartwork.AnimatedArtworkPatch.ArtworkSource;
 import app.morphe.extension.music.patches.lyrics.derive.CoverStyleConfig;
+import app.morphe.extension.music.patches.lyrics.derive.GeminiClient;
 import app.morphe.extension.music.patches.lyrics.derive.LyricsTuningConfig;
 import app.morphe.extension.music.patches.lyrics.derive.OpenAIClient;
 import app.morphe.extension.music.patches.lyrics.derive.ProcessingProviders;
@@ -210,6 +211,10 @@ public class Settings extends SharedYouTubeSettings {
     public static final StringSetting LYRICS_AI_EXTRA_BODY = new StringSetting("morphe_music_lyrics_ai_extra_body", "", false, parent(LYRICS_ENABLED));
     /** A JSON object laid over the headers of every AI request; an empty value removes one. */
     public static final StringSetting LYRICS_AI_EXTRA_HEADERS = new StringSetting("morphe_music_lyrics_ai_extra_headers", "", false, parent(LYRICS_ENABLED));
+    public static final BooleanSetting LYRICS_AI_GEMINI_MODE = new BooleanSetting("morphe_music_lyrics_ai_gemini_mode", FALSE, false, parent(LYRICS_ENABLED));
+    public static final StringSetting LYRICS_AI_GEMINI_API_TOKEN = new StringSetting("morphe_music_lyrics_ai_gemini_api_token", "", false, parent(LYRICS_ENABLED));
+    public static final StringSetting LYRICS_AI_GEMINI_MODEL = new StringSetting("morphe_music_lyrics_ai_gemini_model", GeminiClient.DEFAULT_MODEL, false, parent(LYRICS_ENABLED));
+    public static final StringSetting LYRICS_AI_GEMINI_REASONING_EFFORT = new StringSetting("morphe_music_lyrics_ai_gemini_reasoning_effort", "low", false, parent(LYRICS_ENABLED));
     public static final StringSetting LYRICS_AI_TRANSLATION_PROMPT = new StringSetting("morphe_music_lyrics_ai_prompt", OpenAIClient.DEFAULT_PROMPT, false, parentsAll(parent(LYRICS_ENABLED), parent(LYRICS_SHOW_TRANSLATE_BUTTON)));
     public static final StringSetting LYRICS_AI_ROMANIZATION_PROMPT = new StringSetting("morphe_music_lyrics_ai_romanization_prompt", OpenAIClient.DEFAULT_PROMPT, false, parentsAll(parent(LYRICS_ENABLED), parent(LYRICS_SHOW_ROMANIZE_BUTTON)));
     public static final StringSetting LYRICS_AI_SECTION_PROMPT = new StringSetting("morphe_music_lyrics_ai_section_prompt", OpenAIClient.SECTION_PROMPT, false, parent(LYRICS_ENABLED));
