@@ -310,6 +310,8 @@ public class Settings extends BaseSettings {
                 80, 140, 5, "%"));
         SeekBarPreference.register(new SeekBarConfig(GLASS_NAVIGATION_BAR_TOP_TABS_WIDTH,
                 60, 100, 5, "%"));
+        SeekBarPreference.register(new SeekBarConfig(POST_TEXT_IN_FEED_MAX_LINES,
+                1, 20, 1, ""));
 
         // region Migration
 

@@ -44,6 +44,7 @@ import app.morphe.extension.reddit.settings.preference.BooleanSettingPreference;
 import app.morphe.extension.reddit.settings.preference.FlairFiltersPreference;
 import app.morphe.extension.reddit.settings.preference.KeywordFiltersPreference;
 import app.morphe.extension.reddit.settings.preference.NumberSettingPreference;
+import app.morphe.extension.reddit.settings.preference.SeekBarSettingPreference;
 import app.morphe.extension.reddit.settings.preference.SeenFlairsPreference;
 import app.morphe.extension.shared.settings.preference.CustomDialogListPreference;
 
@@ -253,7 +254,7 @@ public class FeedPreferenceCategory extends ConditionalPreferenceCategory {
                     context,
                     Settings.SHOW_POST_TEXT_IN_FEED
             ));
-            addIndentedPreference(group, new NumberSettingPreference(
+            addIndentedPreference(group, new SeekBarSettingPreference(
                     context,
                     Settings.POST_TEXT_IN_FEED_MAX_LINES
             ));
