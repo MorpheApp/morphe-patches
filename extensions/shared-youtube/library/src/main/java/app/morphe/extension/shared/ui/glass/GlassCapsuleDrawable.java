@@ -94,6 +94,24 @@ public final class GlassCapsuleDrawable extends Drawable {
         default float getCornerRadius(RectF capsule) {
             return capsule.height() / 2;
         }
+
+        /**
+         * @return The top edge of the selected tab indicator region, by default {@code capsule.top}.
+         *         When the navigation bar is merged with a miniplayer above it, this restricts the
+         *         full-height pill indicator to the navigation bar section of the dock.
+         */
+        default float getIndicatorTop(RectF capsule) {
+            return capsule.top;
+        }
+
+        /**
+         * @return The ancestor view used to compute the horizontal position of the selected tab,
+         *         or null to use the drawable's host view.
+         */
+        @Nullable
+        default View getTabCoordinateRoot() {
+            return null;
+        }
     }
 
     private static final int STYLE_UNKNOWN = -1;
@@ -587,8 +605,9 @@ public final class GlassCapsuleDrawable extends Drawable {
         View tab = host.getSelectedTabView();
         if (tab == null || tab.getVisibility() != View.VISIBLE || tab.getWidth() <= 0) return;
 
-        // The position of the tab inside the navigation bar.
-        final float tabLeft = GlassNavigationBarLayout.getLeftIn(tab, view);
+        // The position of the tab inside the navigation bar or common container.
+        View root = host.getTabCoordinateRoot();
+        final float tabLeft = GlassNavigationBarLayout.getLeftIn(tab, root != null ? root : view);
         if (Float.isNaN(tabLeft)) return;
 
         final float minLeft = capsule.left + INDICATOR_INSET;
@@ -612,7 +631,8 @@ public final class GlassCapsuleDrawable extends Drawable {
         }
         if (right - left <= 0) return;
 
-        scratch.set(left, capsule.top + INDICATOR_INSET, right, capsule.bottom - INDICATOR_INSET);
+        final float indicatorTop = Math.max(capsule.top, host.getIndicatorTop(capsule));
+        scratch.set(left, indicatorTop + INDICATOR_INSET, right, capsule.bottom - INDICATOR_INSET);
         if (scratch.height() <= 0) return;
         // The corners follow the corners of the capsule, half the height with a round capsule.
         final float radius = getIndicatorRadius(host.getCornerRadius(capsule), scratch.height());
