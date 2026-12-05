@@ -79,7 +79,7 @@ public final class LyricsOrderedListPreference extends Preference {
             "Apple", "LyricsPlus", "LrcRed", "bLyrics", "Lyricify", "Unison",
             "PetitLyrics", "AMLL", "QQ", "SimpMusic", "KuGou", "Musixmatch",
             "YTMusic", "LRCLIB", "NetEase", "Luna", "Kuwo", "LunaBeat",
-            "Captions", "Spotify", "Deezer", "RMM", "Genius");
+            "Captions", "Spotify", "Deezer", "SpicyLyrics", "Genius");
 
     /** Friendlier labels for display; ids not present here are shown verbatim. */
     private static final Map<String, String> PROVIDER_LABELS = new HashMap<>();
@@ -87,7 +87,7 @@ public final class LyricsOrderedListPreference extends Preference {
         PROVIDER_LABELS.put("YTMusic", "YouTube Music");
         PROVIDER_LABELS.put("Captions", "YouTube Captions (Auto) *");
         PROVIDER_LABELS.put("Apple", "Apple Music");
-        PROVIDER_LABELS.put("RMM", "RMM Revival");
+        PROVIDER_LABELS.put("SpicyLyrics", "SpicyLyrics");
         PROVIDER_LABELS.put("Luna", "Soda (Luna)");
         PROVIDER_LABELS.put("bLyrics", "BetterLyrics (bLyrics)");
         PROVIDER_LABELS.put("LyricsPlus", "LyricsPlus");
@@ -110,12 +110,12 @@ public final class LyricsOrderedListPreference extends Preference {
         PROVIDER_URLS.put("PetitLyrics", "https://petitlyrics.com/");
         PROVIDER_URLS.put("bLyrics", "https://betterlyrics.org/");
         PROVIDER_URLS.put("LyricsPlus", "https://lyricsplus.prjktla.my.id/");
-        PROVIDER_URLS.put("Unison", "https://unison.boidu.dev/");
+        PROVIDER_URLS.put("Unison", "https://unison.betterlyrics.org/");
         PROVIDER_URLS.put("SimpMusic", "https://lyrics.simpmusic.org/");
         PROVIDER_URLS.put("AMLL", "https://amlldb.bikonoo.com/");
         PROVIDER_URLS.put("LunaBeat", "https://2755337087.github.io/ttml-hub/");
         PROVIDER_URLS.put("Lyricify", "https://lyricify.app/");
-        PROVIDER_URLS.put("RMM", "https://rmmreviv.al/");
+        PROVIDER_URLS.put("SpicyLyrics", "https://developers.spicylyrics.org/");
         PROVIDER_URLS.put("Genius", "https://genius.com/");
         PROVIDER_URLS.put("LrcRed", "https://lrc.red/");
     }
@@ -586,6 +586,11 @@ public final class LyricsOrderedListPreference extends Preference {
         properNouns.setChecked(chosen[LyricsLocalRomanizationDownloads.PROPER_NOUNS]);
         styleCheckBox(properNouns, fg);
 
+        final CheckBox thai = new CheckBox(context);
+        thai.setText(str("morphe_music_lyrics_local_romanization_dict_thai"));
+        thai.setChecked(chosen[LyricsLocalRomanizationDownloads.THAI]);
+        styleCheckBox(thai, fg);
+
         final LinearLayout content = new LinearLayout(context);
         content.setOrientation(LinearLayout.VERTICAL);
         content.addView(hint);
@@ -596,6 +601,7 @@ public final class LyricsOrderedListPreference extends Preference {
         content.addView(cldr);
         content.addView(stopwordsIso);
         content.addView(properNouns);
+        content.addView(thai);
 
         // Attached here rather than on the dialog so a close in any way detaches it. A watched
         // sink also survives a rebuild: only detach takes it away.
@@ -641,7 +647,7 @@ public final class LyricsOrderedListPreference extends Preference {
             LyricsLocalRomanizationDownloads.saveChoice(
                     saveKuromoji, saveSudachi, zhOn && unidict.isChecked(),
                     zhOn && chinese.isChecked(), cldr.isChecked(), zhOn && jieba.isChecked(),
-                    stopwordsIso.isChecked(), properNouns.isChecked());
+                    stopwordsIso.isChecked(), properNouns.isChecked(), thai.isChecked());
             accepted[0] = true;
             if (switchV == null) {
                 // Opened from the name, so only a row that is already on fetches what is missing.
@@ -847,7 +853,7 @@ public final class LyricsOrderedListPreference extends Preference {
 
     private static boolean hasTokenDialog(String id) {
         return switch (id) {
-            case "Captions", "Apple", "Spotify", "Deezer", "Musixmatch" -> true;
+            case "Captions", "Apple", "Spotify", "Deezer", "Musixmatch", "SpicyLyrics" -> true;
             default -> false;
         };
     }
@@ -861,6 +867,7 @@ public final class LyricsOrderedListPreference extends Preference {
             case "Spotify":     pref = LyricsTokenDialogPreference.spotify(context); break;
             case "Deezer":      pref = LyricsTokenDialogPreference.deezer(context); break;
             case "Musixmatch":  pref = LyricsTokenDialogPreference.musixmatch(context); break;
+            case "SpicyLyrics": pref = LyricsTokenDialogPreference.spicy(context); break;
             default: return;
         }
         pref.showDialog(onTokenSaved);

@@ -125,6 +125,11 @@ public final class CldrTransformsStore {
         if (directory == null) return;
         for (String[] transliteration : TRANSLITERATIONS) {
             Utils.deleteQuietly(new File(directory, tableName(transliteration[1])));
+            Utils.deleteQuietly(new File(directory, transliteration[0] + "_rules.txt"));
+            Utils.deleteQuietly(new File(directory, transliteration[1] + "_rules.txt"));
+        }
+        for (String chained : CHAINED_TRANSFORMS) {
+            Utils.deleteQuietly(new File(directory, chained + "_rules.txt"));
         }
         Utils.deleteQuietly(new File(directory, ARCHIVE));
         Utils.deleteQuietly(new File(directory, ARCHIVE + ".part"));
@@ -202,10 +207,34 @@ public final class CldrTransformsStore {
                     throw new IOException("no " + entry + " in the CLDR archive");
                 }
                 writeTable(directory, transliteration[1], content);
+                // Raw CLDR for the contextual/`::`-chained engine; literal table kept as fallback.
+                writeRawRules(directory, transliteration[0], content);
+                writeRawRules(directory, transliteration[1], content);
                 CHANNEL.onBuilding(50 + done++ * 50 / TRANSLITERATIONS.length);
+            }
+            // Chained sub-transforms referenced by `::Name;` inside `X-Latin` (Indic/Thai), raw.
+            for (String chained : CHAINED_TRANSFORMS) {
+                byte[] c = TarReader.entry(tarBytes, "package/transforms/" + chained + ".txt");
+                if (c != null) writeRawRules(directory, chained, c);
             }
         }
         CHANNEL.onBuilding(100);
+    }
+
+    /** Sub-transforms a `X-Latin` references via `::Name;`, extracted raw for the engine. */
+    private static final String[] CHAINED_TRANSFORMS = {
+            "X-InterIndic", "InterIndic-Latin",
+            "Thai-ThaiSemi", "Thai-ThaiLogical", "ThaiLogical-Latin", "Thai-ThaiLogical",
+    };
+
+    /** Writes a transform's raw CLDR text unchanged for {@link CldrTransliterator}. */
+    private static void writeRawRules(File directory, String name, byte[] content) throws IOException {
+        File built = new File(directory, name + "_rules.txt.building");
+        try (Writer out = new BufferedWriter(new OutputStreamWriter(
+                new FileOutputStream(built), StandardCharsets.UTF_8), 1 << 16)) {
+            out.write(new String(content, StandardCharsets.UTF_8));
+        }
+        RomanizationDictionary.commit(built, new File(directory, name + "_rules.txt"));
     }
 
     /** Writes one script's literal rules, with the overrides folded in. */

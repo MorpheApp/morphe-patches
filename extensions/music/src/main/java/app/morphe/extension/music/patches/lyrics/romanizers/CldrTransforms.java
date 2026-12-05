@@ -74,6 +74,64 @@ final class CldrTransforms {
     /** Forgets the readers so a deleted table is fetched again. */
     static void clear() {
         READERS.clear();
+        TRANSLITERATORS.clear();
+    }
+
+    /** richer contextual/`::`-chained readers, keyed by script/table name. */
+    private static final Map<String, CldrTransliterator> TRANSLITERATORS = new HashMap<>();
+
+    /**
+     * Contextual + `::`-chained transliteration of {@code text} with the full CLDR rule set,
+     * if a raw rule file for {@code script} is available; null otherwise (caller falls back to
+     * the literal {@link #reader}). No ICU.
+     */
+    @Nullable
+    static String transliterate(String script, String text) {
+        CldrTransliterator t = transliterator(script);
+        return t != null ? t.apply(text) : null;
+    }
+
+    @Nullable
+    private static CldrTransliterator transliterator(String script) {
+        CldrTransliterator cached = TRANSLITERATORS.get(script);
+        if (cached != null) return cached;
+        File file = rawRulesFile(script);
+        if (file == null || !file.isFile()) return null;
+        try {
+            String content = new String(java.nio.file.Files.readAllBytes(file.toPath()), StandardCharsets.UTF_8);
+            CldrTransliterator built = CldrTransliterator.parse(content, CldrTransforms::resolveChained);
+            TRANSLITERATORS.put(script, built);
+            return built;
+        } catch (IOException ex) {
+            Logger.printDebug(() -> "Could not read the CLDR rules " + script, ex);
+            return null;
+        }
+    }
+
+    /** `::Name;` sub-transform resolution reading `<name>_rules.txt`. */
+    @Nullable
+    private static CldrTransliterator resolveChained(String name) {
+        String key = name;
+        int arrow = key.indexOf('→');
+        if (arrow >= 0) key = key.substring(0, arrow);
+        else if (key.endsWith("-Latin")) key = key.substring(0, key.length() - "-Latin".length());
+        key = key.trim();
+        for (String candidate : new String[]{name, key, name.replace('→', '-'), name.replace("→", "-")}) {
+            File f = rawRulesFile(candidate);
+            if (f != null && f.isFile()) {
+                try {
+                    String content = new String(java.nio.file.Files.readAllBytes(f.toPath()), StandardCharsets.UTF_8);
+                    return CldrTransliterator.parse(content, CldrTransforms::resolveChained);
+                } catch (IOException ex) { /* try next */ }
+            }
+        }
+        return null;
+    }
+
+    @Nullable
+    private static File rawRulesFile(String name) {
+        File directory = RomanizationDictionary.directory();
+        return directory == null ? null : new File(directory, name + "_rules.txt");
     }
 
     @Nullable

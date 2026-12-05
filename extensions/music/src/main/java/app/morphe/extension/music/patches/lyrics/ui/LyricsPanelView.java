@@ -41,6 +41,7 @@ import android.text.Spanned;
 import android.text.method.LinkMovementMethod;
 import android.text.style.AlignmentSpan;
 import android.text.style.ForegroundColorSpan;
+import android.text.util.Linkify;
 import android.util.SparseArray;
 import android.util.TypedValue;
 import android.view.GestureDetector;
@@ -558,6 +559,7 @@ public final class LyricsPanelView extends FrameLayout
 
         creditView = new TextView(context);
         creditView.setTextSize(TypedValue.COMPLEX_UNIT_SP, FOOTER_TEXT_SIZE_SP);
+        creditView.setMovementMethod(LinkMovementMethod.getInstance());
         creditView.setTextColor(LyricsColors.lineTextColor());
         creditView.setTypeface(LyricsFontManager.regularOrMainTypeface());
         creditView.setIncludeFontPadding(false);
@@ -3034,7 +3036,13 @@ public final class LyricsPanelView extends FrameLayout
         }
 
         if (!lines.isEmpty()) {
-            creditView.setText(buildFooterSpannable(lines));
+            CharSequence creditText = buildFooterSpannable(lines);
+            creditView.setText(creditText);
+            // Community credits carry the source and submitter URLs; SpicyLyrics and Unison
+            // require them to be linked, and the source label uses this same footer area.
+            if (creditText instanceof Spannable spannable) {
+                Linkify.addLinks(spannable, Linkify.WEB_URLS);
+            }
             creditView.setVisibility(Settings.LYRICS_HIDE_INFO.get() ? GONE : VISIBLE);
         } else {
             creditView.setText("");
@@ -4099,6 +4107,11 @@ public final class LyricsPanelView extends FrameLayout
             }
             Lyrics current = lyrics;
             if (current == null) {
+                return;
+            }
+            // SpicyLyrics' terms forbid offering community syncs as a downloadable file.
+            if (current.providerName() != null && current.providerName().startsWith("SpicyLyrics")) {
+                Utils.showToastShort(str("morphe_music_lyrics_save_not_allowed"));
                 return;
             }
             TrackInfo track = LyricsManager.getInstance().getCurrentTrack();

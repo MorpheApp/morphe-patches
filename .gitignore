@@ -39,3 +39,11 @@ google-services.json
 
 # NPM modules
 node_modules/
+
+# Relocated build outputs (symlinks to external drive)
+/.gradle
+/.kotlin
+/build
+/patches/build
+/extensions/*/build
+._*

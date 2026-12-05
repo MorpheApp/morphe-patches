@@ -128,9 +128,10 @@ public class Settings extends SharedYouTubeSettings {
     public static final BooleanSetting LYRICS_ENABLED = new BooleanSetting("morphe_music_lyrics_enabled", TRUE, false);
     public static final BooleanSetting LYRICS_KEEP_SCREEN_ON = new BooleanSetting("morphe_music_lyrics_keep_screen_on", FALSE, false, parent(LYRICS_ENABLED));
     public static final String DEFAULT_LYRICS_ORDER =
-            "YTMusic,-Captions,Apple,LRCLIB,QQ,NetEase,KuGou,-Luna,-Kuwo,-RMM,-PetitLyrics,-bLyrics,-LyricsPlus,-LrcRed,-Unison,-SimpMusic,-AMLL,-LunaBeat,-Lyricify,-Musixmatch,-Spotify,-Deezer,-Genius,";
+            "YTMusic,-Captions,Apple,LRCLIB,QQ,NetEase,KuGou,-Luna,-Kuwo,-SpicyLyrics,-PetitLyrics,-bLyrics,-LyricsPlus,-LrcRed,-Unison,-SimpMusic,-AMLL,-LunaBeat,-Lyricify,-Musixmatch,-Spotify,-Deezer,-Genius,";
     public static final StringSetting LYRICS_SOURCE = new StringSetting("morphe_music_lyrics_source", DEFAULT_LYRICS_ORDER, false, parent(LYRICS_ENABLED));
     public static final StringSetting APPLE_MUSIC_TOKEN = new StringSetting("morphe_music_apple_music_token", "", false, parent(LYRICS_ENABLED));
+    public static final StringSetting SPICYLIRICS_KEY = new StringSetting("morphe_music_spicylyrics_key", "", false, parent(LYRICS_ENABLED));
     public static final StringSetting SPOTIFY_TOKEN = new StringSetting("morphe_music_spotify_token", "", false, parent(LYRICS_ENABLED));
     public static final StringSetting DEEZER_ARL = new StringSetting("morphe_music_deezer_arl", "", false, parent(LYRICS_ENABLED));
     public static final StringSetting MUSIXMATCH_TOKEN = new StringSetting("morphe_music_musixmatch_token", "", false, parent(LYRICS_ENABLED));
@@ -732,18 +733,19 @@ public class Settings extends SharedYouTubeSettings {
     }
 
     /**
-     * The provider was renamed from {@code BiniLyrics} to {@code LyricsPlus}; keep the old stored
-     * position and enabled state, but under the new id.
+     * Keeps stored provider positions and enabled state across renames: {@code BiniLyrics} became
+     * {@code LyricsPlus}, and {@code RMM} became {@code SpicyLyrics}.
      */
     private static void migrateLyricsProviderRename() {
         if (LYRICS_SOURCE.isSetToDefault()) {
             return;
         }
         final String order = LYRICS_SOURCE.get();
-        if (order == null || !order.contains("BiniLyrics")) {
+        if (order == null || (!order.contains("BiniLyrics") && !order.contains("RMM"))) {
             return;
         }
-        final String migrated = order.replace("BiniLyrics", "LyricsPlus");
+        final String migrated = order.replace("BiniLyrics", "LyricsPlus")
+                .replace("RMM", "SpicyLyrics");
         if (migrated.equals(DEFAULT_LYRICS_ORDER)) {
             LYRICS_SOURCE.resetToDefault();
         } else {
