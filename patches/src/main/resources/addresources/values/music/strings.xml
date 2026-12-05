@@ -1158,17 +1158,17 @@ To keep it working during background playback, set the battery usage of YouTube 
     <!-- video.audio.loudness.smartLoudnessPatch -->
     <string name="morphe_music_smart_loudness_title">Smart loudness control</string>
     <string name="morphe_music_smart_loudness_summary">Adds Smart loudness control to the player menu to change the loudness target. Has no effect while streaming to a Sonos speaker or with loudness normalization disabled</string>
-    <!-- LKFS is a unit of loudness. %1$d is a negative number. -->
-    <string name="morphe_music_smart_loudness_target_value">%1$d LKFS</string>
+    <!-- LKFS is a unit of loudness. %s is a negative number. -->
+    <string name="morphe_music_smart_loudness_target_value">%s LKFS</string>
     <string name="morphe_music_smart_loudness_target_title">Loudness target</string>
     <string name="morphe_music_smart_loudness_max_gain">Maximum boost</string>
-    <string name="morphe_music_smart_loudness_gain_value">+%1$d dB</string>
-    <string name="morphe_music_smart_loudness_gain_warning">A boost above +3 dB can distort. The current maximum boost is +%1$d dB</string>
+    <string name="morphe_music_smart_loudness_gain_value">+%s dB</string>
+    <string name="morphe_music_smart_loudness_gain_warning">A boost above +3 dB can distort. The current maximum boost is +%s dB</string>
     <string name="morphe_music_smart_loudness_auto_limit">Reduce distortion automatically</string>
     <string name="morphe_music_smart_loudness_auto_limit_summary">Limits the boost to +2 dB. A higher boost without this needs to be confirmed</string>
-    <string name="morphe_music_smart_loudness_confirm_gain">Boost quiet tracks up to +%1$d dB? Loud parts are compressed and Crossfade limits overlapping tracks, but the audio can still clip and distort.</string>
+    <string name="morphe_music_smart_loudness_confirm_gain">Boost quiet tracks up to +%s dB? Loud parts are compressed and Crossfade limits overlapping tracks, but the audio can still clip and distort.</string>
     <string name="morphe_music_smart_loudness_song_boost">Song volume boost</string>
-    <string name="morphe_music_smart_loudness_song_boost_value">+%1$d%% (+%2$.1f dB)</string>
+    <string name="morphe_music_smart_loudness_song_boost_value">+%1$s%% (+%2$.1f dB)</string>
     <string name="morphe_music_smart_loudness_song_boost_summary">Raises the volume of all songs, up to twice the amplitude (+6 dB). Loud parts are compressed</string>
-    <string name="morphe_music_smart_loudness_song_boost_confirm">Boost all songs by %1$d%%? Loud parts are compressed, but the audio can still distort. High volume can damage your hearing, speakers and headphones.</string>
+    <string name="morphe_music_smart_loudness_song_boost_confirm">Boost all songs by %s%%? Loud parts are compressed, but the audio can still distort. High volume can damage your hearing, speakers and headphones.</string>
 </resources>
