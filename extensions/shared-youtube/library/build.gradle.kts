@@ -7,7 +7,7 @@ plugins {
 
 configure<LibraryExtension> {
     namespace = "app.morphe.extension.shared.youtube"
-    compileSdk = 36
+    compileSdk = 37
 
     defaultConfig {
         minSdk = 26
