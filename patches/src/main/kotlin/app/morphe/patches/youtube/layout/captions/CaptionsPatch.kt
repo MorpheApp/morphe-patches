@@ -61,6 +61,7 @@ val captionsPatch = patch(
     compatibleWith(COMPATIBILITY_YOUTUBE)
 
     execute {
+        val assSupported = is_21_15_or_greater && copyNekoCapAssResources()
         if (is_21_15_or_greater) {
             hookCommunityCaptionMenu()
             resourceXml("res/values/styles.xml").use { styles ->
@@ -138,9 +139,10 @@ val captionsPatch = patch(
         )
         if (is_21_15_or_greater) {
             infoSections += "community"
+            if (assSupported) infoSections += "community_ass"
         }
         infoSections += "export"
-        infoSections += listOf("playback", "limitations", "credit")
+        infoSections += listOf("playback", "limitations")
 
         PreferenceScreen.CAPTIONS.addPreferences(
             screenInfoPreferenceCategory(
@@ -148,7 +150,7 @@ val captionsPatch = patch(
                 preferences = infoSections.mapTo(linkedSetOf()) { section ->
                     NonInteractivePreference(
                         "morphe_captions_about_$section",
-                        titleKey = "morphe_captions_about_${section}_title",
+                        titleKey = if (section == "community_ass") null else "morphe_captions_about_${section}_title",
                     )
                 },
             ),

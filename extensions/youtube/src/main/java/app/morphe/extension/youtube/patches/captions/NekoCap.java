@@ -17,6 +17,7 @@ import org.json.JSONObject;
 import java.io.ByteArrayOutputStream;
 import java.io.IOException;
 import java.net.HttpURLConnection;
+import java.net.URI;
 import java.net.URL;
 import java.nio.charset.StandardCharsets;
 import java.util.ArrayList;
@@ -30,6 +31,7 @@ import app.morphe.extension.shared.Logger;
 import app.morphe.extension.shared.Utils;
 import app.morphe.extension.youtube.patches.VideoInformation;
 import app.morphe.extension.youtube.settings.Settings;
+import app.morphe.libass.AssSession;
 
 /** Anonymous discovery through the same public-facing Cloud functions as the NekoCap client. */
 public final class NekoCap {
@@ -86,7 +88,7 @@ public final class NekoCap {
             List<Track> tracks;
             try {
                 tracks = readTracks(call("findCaptions", new JSONObject().put("videoId", requested)
-                        .put("videoSource", 0)).getJSONArray("result"));
+                        .put("videoSource", 0)).getJSONArray("result"), AssSession.isAvailable());
             } catch (IOException | JSONException ex) {
                 Logger.printInfo(() -> "Could not find community captions", ex);
                 tracks = List.of();
@@ -124,11 +126,15 @@ public final class NekoCap {
         if (load == task) load = null;
     }
 
-    static List<Track> readTracks(JSONArray result) {
+    /**
+     * @param advancedSupported If ASS/SSA can be rendered. Tracks marked advanced use a raw subtitle file.
+     */
+    static List<Track> readTracks(JSONArray result, boolean advancedSupported) {
         var tracks = new LinkedHashMap<String, Track>();
         for (int i = 0; i < Math.min(result.length(), MAX_TRACKS); i++) {
             var row = result.optJSONObject(i);
             if (row == null || !isPublic(row)) continue;
+            if (!advancedSupported && row.optBoolean("advanced")) continue;
             String id = row.optString("id");
             String language = row.optString("languageCode");
             String author = row.optString("captionerName");
@@ -140,12 +146,34 @@ public final class NekoCap {
         return List.copyOf(tracks.values());
     }
 
-    static TimedCaptionCues load(String videoId, Track track) throws IOException, JSONException {
+    record Loaded(@Nullable TimedCaptionCues plain, @Nullable byte[] ass) {}
+
+    static Loaded load(String videoId, Track track) throws IOException, JSONException {
+        checkSession(videoId, track);
+        JSONObject result = call("loadCaption", new JSONObject().put("captionId", track.id)).getJSONObject("result");
+        String rawUrl = result.optString("rawCaptionUrl");
+        if (rawUrl.isEmpty()) return new Loaded(readCaption(result, videoId, track.id), null);
+        validateCaption(result, videoId, track.id);
+        URI uri;
+        try {
+            uri = URI.create(rawUrl);
+        } catch (IllegalArgumentException ex) {
+            throw new LoadRejected(Rejection.RAW_FORMAT);
+        }
+        String type = new JSONObject(result.getString("rawCaption")).optString("type");
+        if (!("ass".equals(type) || "ssa".equals(type)) || !NekoCapAssData.allowedUrl(uri)) {
+            throw new LoadRejected(Rejection.RAW_FORMAT);
+        }
+        // The raw file download is a second request, so the track can be stale by now.
+        if (Thread.currentThread().isInterrupted()) throw new LoadRejected(Rejection.SESSION);
+        checkSession(videoId, track);
+        return new Loaded(null, NekoCapAssData.decode(download(uri)));
+    }
+
+    private static void checkSession(String videoId, Track track) throws LoadRejected {
         if (!tracks(videoId).contains(track) || !videoId.equals(VideoInformation.getVideoId())) {
             throw new LoadRejected(Rejection.SESSION);
         }
-        JSONObject result = call("loadCaption", new JSONObject().put("captionId", track.id)).getJSONObject("result");
-        return readCaption(result, videoId, track.id);
     }
 
     private static JSONObject validateCaption(JSONObject result, String videoId, String captionId)
@@ -191,6 +219,23 @@ public final class NekoCap {
 
     private static boolean isPublic(JSONObject caption) {
         return !caption.has("privacy") || "0".equals(caption.optString("privacy"));
+    }
+
+    private static byte[] download(URI uri) throws IOException {
+        var connection = (HttpURLConnection) uri.toURL().openConnection();
+        try {
+            connection.setInstanceFollowRedirects(false);
+            connection.setConnectTimeout(TIMEOUT_MS);
+            connection.setReadTimeout(TIMEOUT_MS);
+            connection.setRequestProperty("Cookie", "");
+            connection.setUseCaches(false);
+            long start = System.nanoTime();
+            int status = connection.getResponseCode();
+            if (status != 200) throw new IOException("NekoCap raw download failed");
+            return readBody(connection, start);
+        } finally {
+            connection.disconnect();
+        }
     }
 
     private static byte[] readBody(HttpURLConnection connection, long start) throws IOException {

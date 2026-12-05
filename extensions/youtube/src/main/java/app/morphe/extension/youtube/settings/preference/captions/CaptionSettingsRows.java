@@ -73,8 +73,6 @@ public final class CaptionSettingsRows extends BaseAdapter {
             TextView summary = content.findViewById(android.R.id.summary);
             if (summary != null) {
                 summary.setTextSize(13);
-                summary.setMaxLines(2);
-                summary.setEllipsize(android.text.TextUtils.TruncateAt.END);
                 summary.setTextColor(tone(.69f));
             }
         }

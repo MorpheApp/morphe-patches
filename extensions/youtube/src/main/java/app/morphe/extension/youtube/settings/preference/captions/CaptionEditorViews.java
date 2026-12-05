@@ -8,6 +8,7 @@
 
 package app.morphe.extension.youtube.settings.preference.captions;
 
+import android.annotation.SuppressLint;
 import android.content.Context;
 import android.content.res.ColorStateList;
 import android.graphics.Canvas;
@@ -166,6 +167,8 @@ final class CaptionEditorViews {
         return null;
     }
 
+    // The accessibility focus is put back where the user had it before the views were built again.
+    @SuppressLint("AccessibilityFocus")
     static void restoreScrollAndFocus(ScrollView scroll, View root, int y, Focus focus) {
         scroll.post(() -> {
             if (focus.keyboardTag() != null) {

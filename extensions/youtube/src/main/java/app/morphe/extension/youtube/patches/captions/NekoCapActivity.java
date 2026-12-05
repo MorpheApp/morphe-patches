@@ -168,13 +168,15 @@ public final class NekoCapActivity extends Activity {
             try {
                 var loaded = NekoCap.load(communitySession.video(), track);
                 if (Thread.currentThread().isInterrupted()) return null;
-                var cues = loaded.timeline();
-                NekoCap.trace("plain-parsed");
+                var cues = loaded.plain() == null ? null : loaded.plain().timeline();
+                var ass = loaded.ass() == null ? null : NekoCapAssLayer.open(loaded.ass());
+                NekoCap.trace(ass == null ? "plain-parsed" : "ass-parsed");
                 Utils.runOnMainThread(() -> {
                     if (isFinishing() || isDestroyed() || communityLoad.isCancelled()) {
+                        if (ass != null) Utils.runOnBackgroundThread(ass::close);
                         return;
                     }
-                    if (NekoCapPlayback.enable(communitySession, track, cues)) {
+                    if (NekoCapPlayback.enable(communitySession, track, cues, ass)) {
                         NekoCap.trace("independent-timeline-applied");
                         done("morphe_community_captions_ready");
                     } else {

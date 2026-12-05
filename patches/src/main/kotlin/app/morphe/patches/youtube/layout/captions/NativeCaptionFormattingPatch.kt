@@ -9,23 +9,25 @@
 package app.morphe.patches.youtube.layout.captions
 
 import app.morphe.patcher.Fingerprint
+import app.morphe.patcher.InstructionLocation.MatchAfterImmediately
 import app.morphe.patcher.Match
 import app.morphe.patcher.extensions.InstructionExtensions.addInstruction
 import app.morphe.patcher.extensions.InstructionExtensions.addInstructions
 import app.morphe.patcher.extensions.InstructionExtensions.getInstruction
 import app.morphe.patcher.extensions.InstructionExtensions.replaceInstruction
+import app.morphe.patcher.fieldAccess
 import app.morphe.patcher.methodCall
 import app.morphe.patcher.patch.mutableClassDefBy
 import app.morphe.patcher.patch.patch
 import app.morphe.patcher.util.addInstructionsAtControlFlowLabel
 import app.morphe.patcher.util.addPatchInterface
-import app.morphe.patcher.util.p0Register
 import app.morphe.patcher.util.proxy.mutableTypes.MutableField.Companion.toMutable
 import app.morphe.patcher.util.proxy.mutableTypes.MutableMethod
 import app.morphe.patcher.util.proxy.mutableTypes.MutableMethod.Companion.toMutable
 import app.morphe.patches.youtube.misc.extension.sharedExtensionPatch
 import app.morphe.patches.youtube.misc.playservice.is_21_15_or_greater
 import app.morphe.patches.youtube.misc.playservice.is_21_46_or_greater
+import app.morphe.patches.youtube.misc.playservice.is_21_49_or_greater
 import app.morphe.patches.youtube.misc.playservice.versionCheckPatch
 import app.morphe.util.findInstructionIndicesReversedOrThrow
 import app.morphe.util.indexOfFirstInstructionReversedOrThrow
@@ -171,7 +173,11 @@ internal fun installNativeCaptionFormatting() {
     val alternateSetter = getAlternateCaptionWindowSetterFingerprint(cueType, setter.method.name)
     val alternateType = alternateSetter.classDef.type
     val alternateCueField = alternateSetter.instructionMatches[0].fieldReference
-    hookWindowDrawing(alternateSetter.method, alternateSetter.instructionMatches[2], alternateSetter.instructionMatches[3])
+    // In 21.49+ the subclass inherits the final background setter of the regular window, which is already hooked.
+    hookWindowDrawing(
+        alternateSetter.method, alternateSetter.instructionMatches[2], alternateSetter.instructionMatches[3],
+        hookBackground = !is_21_49_or_greater
+    )
     hookAlternateAlignment(alternateType, alternateCueField, settingsField)
 
     // The subclass overrides these methods.
@@ -343,7 +349,9 @@ private fun hookPublisherPen() {
     copyFieldsInCopyConstructor(penType, segmentBackgroundField, rubyField, horizontalGroupField, legacyOpacityField)
 
     // Legacy captions are HTML, which has no italic or foreground opacity without the pen.
-    listOf(
+    if (is_21_49_or_greater) {
+        hookLegacyPenHtml2149(penType, italicField)
+    } else listOf(
         Triple("<I>", italicField, false),
         Triple("</font>", foregroundField, true),
     ).forEach { (tag, field, closes) ->
@@ -394,21 +402,57 @@ private fun hookPublisherPen() {
     hookOutlineSpan()
 
     // Apply the pen after the script offset of the translated pens patch.
-    val parserType = TimedTextSegmentElementFingerprint.instructionMatches[2].getMethodCalled().definingClass
+    // 21.49+ builds the spans in a static method of another class.
     Fingerprint(
-        definingClass = parserType,
-        returnType = "Ljava/lang/CharSequence;",
-        parameters = listOf("Ljava/lang/String;", penType),
         filters = listOf(
-            methodCall(smali = "$EXTENSION_TRANSLATED_PENS_CLASS->applyScriptOffset(Landroid/text/SpannableStringBuilder;I)V"),
+            fieldAccess(reference = offsetField, opcode = Opcode.IGET),
+            methodCall(smali = "$EXTENSION_TRANSLATED_PENS_CLASS->applyScriptOffset(Landroid/text/SpannableStringBuilder;I)V",
+                location = MatchAfterImmediately()),
         ),
     ).let {
-        val builder = it.instructionMatches.first().getInstruction<FiveRegisterInstruction>().registerC
+        val pen = it.instructionMatches.first().getInstruction<TwoRegisterInstruction>().registerB
+        val call = it.instructionMatches.last()
+        val builder = call.getInstruction<FiveRegisterInstruction>().registerC
 
         it.method.addInstruction(
-            it.instructionMatches.first().index + 1,
-            "invoke-static { v$builder, p2 }, $EXTENSION_CLASS->applyPen(Landroid/text/SpannableStringBuilder;Ljava/lang/Object;)V"
+            call.index + 1,
+            "invoke-static { v$builder, v$pen }, $EXTENSION_CLASS->applyPen(Landroid/text/SpannableStringBuilder;Ljava/lang/Object;)V"
         )
+    }
+}
+
+private fun hookLegacyPenHtml2149(penType: String, italicField: FieldReference) {
+    listOf(false, true).forEach { closes ->
+        getLegacyPenHtml2149Fingerprint(penType, italicField, closes).let {
+            val method = it.method
+            val builder = it.instructionMatches[0].getInstruction<OneRegisterInstruction>().registerA
+            val italic = it.instructionMatches[1]
+            val pen = italic.getInstruction<TwoRegisterInstruction>().registerB
+
+            if (closes) {
+                // The italic check overwrites the pen. The parameter register is free after the
+                // builder is created, so it keeps the pen until the color tag is closed.
+                method.addInstructionsAtControlFlowLabel(
+                    it.instructionMatches[3].index,
+                    """
+                        const/4 t0, 0x1
+                        invoke-static { v$builder, p1, t0 }, $EXTENSION_CLASS->appendLegacyEmphasis(Ljava/lang/StringBuilder;Ljava/lang/Object;Z)V
+                    """
+                )
+                method.addInstructionsAtControlFlowLabel(italic.index, "move-object p1, v$pen")
+            } else {
+                method.addInstructionsAtControlFlowLabel(
+                    italic.index,
+                    """
+                        const/4 t0, 0x0
+                        invoke-static { v$builder, v$pen, t0 }, $EXTENSION_CLASS->appendLegacyEmphasis(Ljava/lang/StringBuilder;Ljava/lang/Object;Z)V
+                    """
+                )
+            }
+
+            // The pen can have other styles without a color or italic.
+            method.addInstruction(0, "const/4 p1, 0x0")
+        }
     }
 }
 
@@ -634,6 +678,7 @@ private fun hookWindowDrawing(
     setter: MutableMethod,
     visibleSplit: Match.InstructionMatch,
     fullSplit: Match.InstructionMatch,
+    hookBackground: Boolean = true,
 ) {
     val viewType = setter.definingClass
     val windowColorField = ImmutableField(
@@ -653,22 +698,24 @@ private fun hookWindowDrawing(
         )
     }
 
-    Fingerprint(
-        definingClass = viewType,
-        name = "setBackgroundColor",
-        returnType = "V",
-        parameters = listOf("I"),
-    ).method.addInstructions(
-        0,
-        """
-            invoke-static/range { p0 .. p1 }, $EXTENSION_CLASS->applyWindowBackground(Landroid/view/ViewGroup;I)Z
-            move-result v0
-            if-eqz v0, :stock
-            return-void
-            :stock
-            nop
-        """
-    )
+    if (hookBackground) {
+        Fingerprint(
+            definingClass = viewType,
+            name = "setBackgroundColor",
+            returnType = "V",
+            parameters = listOf("I"),
+        ).method.addInstructions(
+            0,
+            """
+                invoke-static/range { p0 .. p1 }, $EXTENSION_CLASS->applyWindowBackground(Landroid/view/ViewGroup;I)Z
+                move-result v0
+                if-eqz v0, :stock
+                return-void
+                :stock
+                nop
+            """
+        )
+    }
 
     val visibleLines = visibleSplit.getInstruction<FiveRegisterInstruction>().registerC
     val fullLines = fullSplit.getInstruction<FiveRegisterInstruction>().registerC
