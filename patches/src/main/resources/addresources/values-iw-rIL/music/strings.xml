@@ -225,8 +225,6 @@ Second \"item\" text"</string>
 השהיית קרוספייד כדי לצפות בקליפ עלולה להשאיר חלק מהקליפים שחורים. השהיית קרוספייד לפני בחירת השיר מונעת זאת"</string>
   <string name="morphe_music_crossfade_about_unsupported_title">לא נתמך</string>
   <string name="morphe_music_crossfade_about_unsupported_summary">שידור או שיקוף שמע (Chromecast, שיקוף מסך או שמע)</string>
-  <string name="morphe_music_crossfade_about_credit_title">קרדיט</string>
-  <string name="morphe_music_crossfade_about_credit_summary">תכונת ה-Crossfade על ידי VazerOG</string>
   <!-- interaction.remember.repeatstate.rememberRepeatStatePatch-->
   <string name="morphe_music_remember_repeat_state_title">זכור מצב חזרה</string>
   <!-- interaction.remember.shufflestate.rememberShuffleStatePatch -->
@@ -255,6 +253,9 @@ Second \"item\" text"</string>
   <!-- video.effects.videoEffectsPatch -->
   <string name="morphe_music_video_effect_menu_summary">מוסיף אפקט וידאו לתפריט הנגן בזמן שסרטון פועל</string>
   <string name="morphe_music_video_effect_next_video">האפקט יופיע מהסרטון הבא</string>
+  <!-- video.quality.modernVideoQualityMenuPatch -->
+  <string name="morphe_music_modern_video_quality_menu_title">תפריט איכות מודרני</string>
+  <string name="morphe_music_modern_video_quality_menu_summary">מציג את איכויות הסרטון בתפריט בעל סגנון זהה לתפריט הנגן</string>
   <!-- layout.captions.disableAutoCaptionsPatch -->
   <string name="morphe_music_disable_auto_captions_title">השבת כתוביות אוטומטיות</string>
   <string name="morphe_music_disable_auto_captions_summary">כתוביות אינן מופעלות באופן אוטומטי עם תחילת סרטון, כולל כתוביות שמופעלות כברירת מחדל בסרטון</string>
@@ -414,6 +415,8 @@ Second \"item\" text"</string>
   <string name="morphe_music_miniplayer_screen_summary">שנה את הסגנון, הכפתורים והמחוות של המיני-פלייר.</string>
   <string name="morphe_music_miniplayer_glass_title">הפעל אפקט זכוכית</string>
   <string name="morphe_music_miniplayer_glass_summary">מציג את המיני-פלייר הצף ככרטיס זכוכית מעוגל ושקוף.</string>
+  <string name="morphe_music_miniplayer_glass_merge_navigation_bar_title">מיזוג עם סרגל הניווט</string>
+  <string name="morphe_music_miniplayer_glass_merge_navigation_bar_summary">מציג את נגן המינימם מזכוכית ואת סרגל הניווט מזכוכית ככרטיס זכוכית אחד. דורש את סרגל הניווט מזכוכית</string>
   <string name="morphe_music_miniplayer_glass_style_title">סגנון מיני-פלייר זכוכית</string>
   <string name="morphe_music_miniplayer_glass_style_summary">התאם את רדיוס הפינות, את המרווח של העטיפה, את בהירות השוליים ואת השקיפות של מיני-פלייר הזכוכית, כולל תצוגה מקדימה.</string>
   <string name="morphe_music_miniplayer_glass_artwork_padding_title">מרווח עטיפה</string>
@@ -1097,4 +1100,143 @@ Second \"item\" text"</string>
   <string name="morphe_music_smart_loudness_auto_limit">הפחתת עיוות באופן אוטומטי</string>
   <string name="morphe_music_smart_loudness_auto_limit_summary">מגבילה את ההגברה ל-+2 dB. הגברה גבוהה יותר ללא אפשרות זו דורשת אישור</string>
   <string name="morphe_music_smart_loudness_confirm_gain">להגביר רצועות שקטות עד +%1$d dB? חלקים רועשים נדחסים ו-Crossfade מגביל רצועות חופפות, אך הסאונד עדיין עלול להיקטע ולהיעוות.</string>
+  <!-- interaction.downloads.smartDownloadsPatch -->
+  <string name="morphe_music_smart_downloads_screen_title">הורדות חכמות</string>
+  <string name="morphe_music_smart_downloads_screen_summary">הורד באופן אוטומטי את השירים שאתה משמיע לעיתים קרובות</string>
+  <string name="morphe_music_smart_downloads_title">הפעל הורדות חכמות</string>
+  <string name="morphe_music_smart_downloads_summary">שירים יורדו לאחר שהושמעו מספר פעמים, ויוסרו כאשר הם לא מושמעים יותר. שירים שהורדת בעצמך לא יוסרו לעולם</string>
+  <string name="morphe_music_smart_downloads_play_threshold_title">השמעות לפני הורדה</string>
+  <string name="morphe_music_smart_downloads_play_threshold_entry_3">3 השמעות</string>
+  <string name="morphe_music_smart_downloads_play_threshold_entry_4">4 השמעות</string>
+  <string name="morphe_music_smart_downloads_play_threshold_entry_5">5 השמעות</string>
+  <string name="morphe_music_smart_downloads_max_songs_title">מקסימום שירים</string>
+  <string name="morphe_music_smart_downloads_max_songs_summary">מספר השירים המקסימלי שהורדות חכמות שומרות</string>
+  <string name="morphe_music_smart_downloads_max_storage_title">מקסימום אחסון</string>
+  <string name="morphe_music_smart_downloads_max_storage_summary">נפח האחסון המקסימלי ששירים של הורדות חכמות תופסים</string>
+  <string name="morphe_music_smart_downloads_storage_mode_title">מצב אחסון</string>
+  <string name="morphe_music_smart_downloads_storage_mode_entry_save_storage">חיסכון באחסון</string>
+  <string name="morphe_music_smart_downloads_storage_mode_entry_balanced">מאוזן</string>
+  <string name="morphe_music_smart_downloads_storage_mode_entry_keep_more_songs">שמירת יותר שירים</string>
+  <string name="morphe_music_smart_downloads_cleanup_mode_title">ניקוי</string>
+  <string name="morphe_music_smart_downloads_cleanup_mode_entry_automatic">אוטומטי</string>
+  <string name="morphe_music_smart_downloads_cleanup_mode_entry_manual">הסר שירים שאינם פעילים באופן ידני</string>
+  <string name="morphe_music_smart_downloads_cleanup_mode_entry_never">לעולם אל תסיר שירים</string>
+  <string name="morphe_music_smart_downloads_inactivity_days_title">הסר שירים שאינם פעילים</string>
+  <string name="morphe_music_smart_downloads_inactivity_days_entry_7">לאחר 7 ימים ללא השמעה</string>
+  <string name="morphe_music_smart_downloads_inactivity_days_entry_14">לאחר 14 ימים ללא השמעה</string>
+  <string name="morphe_music_smart_downloads_inactivity_days_entry_30">לאחר 30 ימים ללא השמעה</string>
+  <string name="morphe_music_smart_downloads_inactivity_days_entry_never">לעולם לא</string>
+  <string name="morphe_music_smart_downloads_reset_days_title">התחל מחדש מדי פעם</string>
+  <string name="morphe_music_smart_downloads_reset_days_entry_off">כבוי</string>
+  <string name="morphe_music_smart_downloads_reset_days_entry_30">כל 30 ימים</string>
+  <string name="morphe_music_smart_downloads_reset_days_entry_60">כל 60 ימים</string>
+  <string name="morphe_music_smart_downloads_wifi_only_title">Wi-Fi בלבד</string>
+  <string name="morphe_music_smart_downloads_wifi_only_summary">שירים יורדו רק ברשת Wi-Fi ללא הגבלת נתונים</string>
+  <string name="morphe_music_smart_downloads_like_boost_title">הורדת שירים שסומנו בלב</string>
+  <string name="morphe_music_smart_downloads_like_boost_summary">שירים יורדו מיד ברגע שסימנת אותם בלב</string>
+  <string name="morphe_music_smart_downloads_battery_guard_title">השהיה בסוללה נמוכה</string>
+  <string name="morphe_music_smart_downloads_battery_guard_summary">שירים לא יורדו כאשר הסוללה נמוכה מ-15% והמכשיר אינו נטען</string>
+  <string name="morphe_music_smart_downloads_status_title">סטטוס</string>
+  <string name="morphe_music_smart_downloads_status_summary">הצגת השירים והפעילות של הורדות חכמות</string>
+  <string name="morphe_music_smart_downloads_cleanup_title">ניקוי</string>
+  <string name="morphe_music_smart_downloads_cleanup_summary">הסר או הגן על שירים, או הסר את כל השירים שאינם נעוצים או מוגנים</string>
+  <string name="morphe_music_smart_downloads_status_summary_format">%1$s/%2$s שירים - %3$s/%4$s MB - %5$s נעוצים</string>
+  <string name="morphe_music_smart_downloads_error_not_ready">YouTube Music לא הצליחה להתחיל את ההורדה</string>
+  <string name="morphe_music_smart_downloads_remove_unavailable">עדיין לא ניתן להסיר שירים. נגן שיר או פתח את ההורדות שלך, ואז נסה שוב</string>
+  <string name="morphe_music_smart_downloads_activity_score">%s נקודות </string>
+  <string name="morphe_music_smart_downloads_activity_verified">הורד</string>
+  <string name="morphe_music_smart_downloads_activity_removed_user">הוסר על ידיך</string>
+  <string name="morphe_music_smart_downloads_activity_excluded_user">הוחרג על ידיך</string>
+  <string name="morphe_music_smart_downloads_activity_reset_title">התחלה מחדש</string>
+  <string name="morphe_music_smart_downloads_activity_reset_detail">הוסרו כל השירים שאינם נעוצים או מוגנים</string>
+  <string name="morphe_music_smart_downloads_activity_restored_title">הגיבוי שוחזר</string>
+  <string name="morphe_music_smart_downloads_activity_restored_detail">%1$s שירים שוחזרו, %2$s בתור</string>
+  <string name="morphe_music_smart_downloads_reason_removed_in_app">הוסר מההורדות של YouTube Music</string>
+  <string name="morphe_music_smart_downloads_reason_inactive">לא הושמע במשך %s ימים</string>
+  <string name="morphe_music_smart_downloads_reason_limits">חריגה ממספר השירים המקסימלי או מנפח האחסון</string>
+  <string name="morphe_music_smart_downloads_reason_manual">נוקה על ידיך</string>
+  <string name="morphe_music_smart_downloads_toast_queued_like">מוריד את השיר שסומן כאהוב</string>
+  <string name="morphe_music_smart_downloads_menu_pin">נעיץ להורדות חכמות</string>
+  <string name="morphe_music_smart_downloads_menu_unpin">בטל נעיצה מהורדות חכמות</string>
+  <string name="morphe_music_smart_downloads_toast_pinned">נעצב להורדות חכמות</string>
+  <string name="morphe_music_smart_downloads_toast_unpinned">בוטלה נעיצה מהורדות חכמות</string>
+  <string name="morphe_music_smart_downloads_dashboard_title">הורדות חכמות</string>
+  <string name="morphe_music_smart_downloads_header_summary">%1$s - %2$s בתור</string>
+  <string name="morphe_music_smart_downloads_search_hint">חפש כותר או אמן</string>
+  <string name="morphe_music_smart_downloads_sort_prefix">מיון: %s</string>
+  <string name="morphe_music_smart_downloads_sort_score">ניקוד</string>
+  <string name="morphe_music_smart_downloads_sort_plays">השמעות</string>
+  <string name="morphe_music_smart_downloads_sort_recent">אחרונים</string>
+  <string name="morphe_music_smart_downloads_sort_size">גודל</string>
+  <string name="morphe_music_smart_downloads_tab_tracks">שירים</string>
+  <string name="morphe_music_smart_downloads_tab_overview">סקירה כללית</string>
+  <string name="morphe_music_smart_downloads_tab_activity">פעילות</string>
+  <string name="morphe_music_smart_downloads_tab_insights">תובנות</string>
+  <string name="morphe_music_smart_downloads_btn_backup">גיבוי</string>
+  <string name="morphe_music_smart_downloads_btn_restore">שחזור</string>
+  <string name="morphe_music_smart_downloads_btn_close">סגור</string>
+  <string name="morphe_music_smart_downloads_backup_saved">גיבוי נשמר ב-%s</string>
+  <string name="morphe_music_smart_downloads_backup_failed">לא ניתן לשמור את הגיבוי</string>
+  <string name="morphe_music_smart_downloads_restore_ok">%1$s שירים שוחזרו, %2$s בתור</string>
+  <string name="morphe_music_smart_downloads_restore_none">לא נמצא גיבוי</string>
+  <string name="morphe_music_smart_downloads_action_pin">נעיץ</string>
+  <string name="morphe_music_smart_downloads_action_unpin">ביטול נעיצה</string>
+  <string name="morphe_music_smart_downloads_action_protect">הגנה</string>
+  <string name="morphe_music_smart_downloads_action_unprotect">ביטול הגנה</string>
+  <string name="morphe_music_smart_downloads_action_cache_now">הורד כעת</string>
+  <string name="morphe_music_smart_downloads_action_exclude">החרג והסר</string>
+  <string name="morphe_music_smart_downloads_action_delete">הסר</string>
+  <string name="morphe_music_smart_downloads_toast_protected">מוגן</string>
+  <string name="morphe_music_smart_downloads_toast_unprotected">לא מוגן</string>
+  <string name="morphe_music_smart_downloads_toast_queued_critical">מוריד את הבא</string>
+  <string name="morphe_music_smart_downloads_toast_excluded">לא נכלל</string>
+  <string name="morphe_music_smart_downloads_toast_deleted">הוסר</string>
+  <string name="morphe_music_smart_downloads_state_cached">הורד</string>
+  <string name="morphe_music_smart_downloads_state_downloading">מוריד</string>
+  <string name="morphe_music_smart_downloads_state_plays">%1$s/%2$s השמעות</string>
+  <string name="morphe_music_smart_downloads_tag_pinned">נעוץ</string>
+  <string name="morphe_music_smart_downloads_tag_protected">מוגן</string>
+  <string name="morphe_music_smart_downloads_tag_liked">נאהב</string>
+  <string name="morphe_music_smart_downloads_overview_text">"שירים
+- הורדו: %1$s / %2$s
+- במעמד הורדה: %3$s
+- נעצרו: %4$s
+- מוגנים: %5$s
+- אהובים: %6$s
+- בתור: %7$s
+- נכשלו: %8$s
+
+אחסון
+- בשימוש (הערכה): %9$s MB
+- מקסימום: %10$s MB (%11$s)
+- נותר: %12$s MB
+- פנוי במכשיר: %13$s MB
+- ניקוי: %14$s
+- שירים לניקוי: %15$s"</string>
+  <string name="morphe_music_smart_downloads_activity_empty">אין עדיין פעילות</string>
+  <string name="morphe_music_smart_downloads_insights_top">הניגונים ביותר</string>
+  <string name="morphe_music_smart_downloads_insights_approaching">כמעט הגיעו למספר ניגונים מספיק</string>
+  <string name="morphe_music_smart_downloads_insights_none">אין</string>
+  <string name="morphe_music_smart_downloads_insights_queue">תור</string>
+  <string name="morphe_music_smart_downloads_insights_queue_empty">התור ריק</string>
+  <string name="morphe_music_smart_downloads_clear_title">ניקוי</string>
+  <string name="morphe_music_smart_downloads_clear_opt_preview">הצג את השירים לניקוי</string>
+  <string name="morphe_music_smart_downloads_clear_opt_select">הסר שירים</string>
+  <string name="morphe_music_smart_downloads_clear_opt_protect">הגן על שירים</string>
+  <string name="morphe_music_smart_downloads_clear_opt_all">הסר את כל השירים שאינם נעוצים או מוגנים</string>
+  <string name="morphe_music_smart_downloads_preview_title">ניקוי</string>
+  <string name="morphe_music_smart_downloads_preview_empty">אין שירים לניקוי</string>
+  <string name="morphe_music_smart_downloads_preview_candidates_title">שירים לניקוי (%s)</string>
+  <string name="morphe_music_smart_downloads_preview_run">ניקוי</string>
+  <string name="morphe_music_smart_downloads_preview_cleaned">%s שירים הוסרו</string>
+  <string name="morphe_music_smart_downloads_no_tracks">בהורדות חכמות אין עדיין שירים</string>
+  <string name="morphe_music_smart_downloads_delete_selected_title">הסר שירים</string>
+  <string name="morphe_music_smart_downloads_delete_selected_btn">הסר</string>
+  <string name="morphe_music_smart_downloads_removed_count">%s שירים הוסרו</string>
+  <string name="morphe_music_smart_downloads_protect_title">הגן על שירים</string>
+  <string name="morphe_music_smart_downloads_done">בוצע</string>
+  <string name="morphe_music_smart_downloads_confirm_clear_title">להסיר את כל השירים?</string>
+  <string name="morphe_music_smart_downloads_confirm_clear_msg">שירים נעוצים ומוגנים יישמרו.</string>
+  <string name="morphe_music_smart_downloads_clear_btn">הסר</string>
+  <string name="morphe_music_smart_downloads_cleared_toast">השירים הוסרו</string>
 </resources>

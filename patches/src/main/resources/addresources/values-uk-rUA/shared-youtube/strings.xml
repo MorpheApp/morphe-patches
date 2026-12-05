@@ -64,7 +64,7 @@ Second \"item\" text"</string>
   <string name="morphe_external_downloader_package_not_found_warning">"Не вдалося знайти встановлений застосунок з назвою пакета: %s
 
 Перевірте правильність назви пакета та встановлення застосунку"</string>
-  <string name="morphe_external_downloader_empty_warning">Назва пакету не може бути порожньою</string>
+  <string name="morphe_external_downloader_empty_warning">Назва пакета не може бути порожньою</string>
   <string name="morphe_export_download_folder_dialog_title">Тека експорту</string>
   <string name="morphe_export_download_folder_change">Змінити теку</string>
   <string name="morphe_export_download_folder_changed">Теку експорту змінено</string>
@@ -257,7 +257,7 @@ document.addEventListener('DOMContentLoaded', () =&gt; {
   <string name="morphe_skip_silence_title">Пропускати тишу</string>
   <string name="morphe_skip_silence_summary">Автоматично пропускає тихі паузи у звуку відео</string>
   <string name="morphe_skip_silence_minimum_pause_title">Мінімальна тривалість паузи</string>
-  <string name="morphe_skip_silence_minimum_pause_summary">Скорочуються лише паузи, не коротші за це значення. Набуває чинності при запуску наступного відео</string>
+  <string name="morphe_skip_silence_minimum_pause_summary">Скорочуються лише паузи, не коротші за це значення. Набуває чинності під час запуску наступного відео</string>
   <!-- misc.videoeffects.videoEffectsPatch -->
   <string name="morphe_video_effect_title">Відеоефект</string>
   <string name="morphe_video_effect_entry_none">Вимк.</string>
@@ -269,7 +269,7 @@ document.addEventListener('DOMContentLoaded', () =&gt; {
   <string name="morphe_video_effects_custom_add_title">Новий ефект</string>
   <string name="morphe_video_effects_custom_edit_title">Редагувати ефект</string>
   <string name="morphe_video_effects_custom_name_empty">Введіть назву ефекту</string>
-  <string name="morphe_video_effects_custom_name_exists">Ефект із такою назвою вже існує</string>
+  <string name="morphe_video_effects_custom_name_exists">Ефект із такою назвою уже існує</string>
   <string name="morphe_video_effects_custom_error_title">Помилка в ефекті</string>
   <string name="morphe_video_effects_custom_error_message">"Відео показуються без ефекту, доки код не буде виправлено. Передайте цю помилку ШІ, який написав код:
 
@@ -314,7 +314,7 @@ document.addEventListener('DOMContentLoaded', () =&gt; {
   <string name="morphe_remember_video_quality_last_selected_title">Запам\'ятовувати якість відео</string>
   <string name="morphe_remember_video_quality_last_selected_summary">Застосовує вибраний рівень якості до всіх наступних відео</string>
   <string name="morphe_remember_video_quality_last_selected_toast_title">Сповіщення про зміну якості</string>
-  <string name="morphe_remember_video_quality_last_selected_toast_summary">Показує сповіщення при збереженні нової типової якості</string>
+  <string name="morphe_remember_video_quality_last_selected_toast_summary">Показує сповіщення під час збереження нової типової якості</string>
   <string name="morphe_remember_video_quality_toast_mobile">Змінено типову якість для мобільної мережі на: %s</string>
   <string name="morphe_remember_video_quality_toast_wifi">Змінено типову якість для Wi-Fi на: %s</string>
   <!-- misc.debugging.enableDebuggingPatch -->
@@ -352,7 +352,7 @@ document.addEventListener('DOMContentLoaded', () =&gt; {
          'Spoof video streams' must use the same translation as morphe_spoof_video_streams_title -->
   <string name="morphe_external_potoken_provider_unavailable_summary">"Виправляє проблеми з відтворенням за допомогою зовнішнього генератора PoToken (Експериментально)
 
-Щоб використовувати цю функцію, вимкніть \"Підробляти відеопотоки\""</string>
+Щоб використовувати цю функцію, вимкніть \"Підміну відеопотоків\""</string>
   <string name="morphe_external_potoken_provider_user_dialog_message">Якщо це не працює, спробуйте примусово закрити MicroG</string>
   <string name="morphe_external_potoken_provider_settings_summary">Відкрити налаштування PotHelper</string>
   <string name="morphe_external_potoken_provider_about_summary">"Ця функція наразі в розробці та може не працювати
@@ -362,7 +362,7 @@ document.addEventListener('DOMContentLoaded', () =&gt; {
   <!-- 'Spoof video streams' must use the same translation as morphe_spoof_video_streams_title -->
   <string name="morphe_external_potoken_provider_expired_dialog_message">"Токен, вбудований у цю версію PotHelper, більше не працює
 
-Увімкніть \"Підробляти відеопотоки\", щоб виправити відтворення"</string>
+Увімкніть \"Підміну відеопотоків\", щоб виправити відтворення"</string>
   <string name="morphe_external_potoken_provider_expired_dialog_turn_on">Увімкнути</string>
   <!-- misc.spoof.appversion.spoofAppVersionPatch -->
   <string name="morphe_spoof_app_version_title">Підміна версії застосунку</string>
@@ -453,7 +453,7 @@ document.addEventListener('DOMContentLoaded', () =&gt; {
   <string name="morphe_privacy_screen_title">Конфіденційність і посилання</string>
   <string name="morphe_morphe_settings_screen_title">Налаштування та резервне копіювання</string>
   <string name="morphe_settings_search_bar_title">Показувати рядок пошуку в налаштуваннях</string>
-  <string name="morphe_settings_search_bar_summary">Екран налаштувань відображає рядок пошуку з кнопками \"Мова\" та \"Про\", замість назви налаштувань і кнопки пошуку</string>
+  <string name="morphe_settings_search_bar_summary">Екран налаштувань показує рядок пошуку з кнопками \"Мова\" та \"Про\", замість назви налаштувань і кнопки пошуку</string>
   <string name="morphe_video_quality_category_title">Якість</string>
   <string name="morphe_video_audio_category_title">Аудіо</string>
   <string name="morphe_video_picture_category_title">Зображення</string>
@@ -477,7 +477,7 @@ document.addEventListener('DOMContentLoaded', () =&gt; {
   <string name="morphe_change_start_page_entry_subscriptions">Підписки</string>
   <string name="morphe_change_start_page_title">Початкова сторінка</string>
   <string name="morphe_action_buttons_screen_title">Кнопки дій</string>
-  <string name="morphe_flyout_menu_screen_title">Висувне меню</string>
+  <string name="morphe_flyout_menu_screen_title">Спливне меню</string>
   <string name="morphe_miniplayer_screen_title">Міні плеєр</string>
   <string name="morphe_appearance_title">Вигляд</string>
   <string name="morphe_cancel">Скасувати</string>
@@ -499,8 +499,8 @@ document.addEventListener('DOMContentLoaded', () =&gt; {
   <string name="morphe_hide_comments_info_button_title">Приховати кнопку \"Інфо\"</string>
   <string name="morphe_hide_comments_timestamp_button_title">Приховати кнопку позначки часу</string>
   <string name="morphe_hide_horizontal_shelves_title">Приховати горизонтальні полиці</string>
-  <string name="morphe_hide_like_dislike_button_title">Приховати кнопки \"Лайк\" та \"Дизлайк\"</string>
-  <string name="morphe_hide_like_dislike_buttons_title">Приховати кнопки \"Лайк\" та \"Дизлайк\"</string>
+  <string name="morphe_hide_like_dislike_button_title">Приховати кнопки \"Подобається\" та \"Не подобається\"</string>
+  <string name="morphe_hide_like_dislike_buttons_title">Приховати кнопки \"Подобається\" та \"Не подобається\"</string>
   <string name="morphe_hide_navigation_bar_title">Приховати панель навігації</string>
   <string name="morphe_hide_navigation_button_labels_title">Приховати підписи кнопок навігації</string>
   <string name="morphe_hide_previous_next_buttons_title">Приховати кнопки \"Попереднє\" та \"Наступне\"</string>

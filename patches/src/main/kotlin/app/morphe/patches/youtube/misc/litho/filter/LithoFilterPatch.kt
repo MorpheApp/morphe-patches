@@ -34,6 +34,7 @@ val lithoFilterPatch = sharedLithoFilterPatch(
         fixDescriptionCountsPatch,
         fixLithoLayoutLoopPatch,
         fixVerticalScrollPatch,
-        disableRenderNextPatch
+        disableRenderNextPatch,
+        filteredListItemSpacingPatch
     )
 }

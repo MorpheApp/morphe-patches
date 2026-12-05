@@ -1,7 +1,5 @@
 package app.morphe.extension.youtube.settings;
 
-import static java.lang.Boolean.FALSE;
-import static java.lang.Boolean.TRUE;
 import static app.morphe.extension.shared.settings.Setting.migrateOldSettingToNew;
 import static app.morphe.extension.shared.settings.Setting.parent;
 import static app.morphe.extension.shared.settings.Setting.parentNot;
@@ -11,6 +9,8 @@ import static app.morphe.extension.shared.sponsorblock.objects.CategoryBehaviour
 import static app.morphe.extension.shared.sponsorblock.objects.CategoryBehaviour.MANUAL_SKIP;
 import static app.morphe.extension.shared.sponsorblock.objects.CategoryBehaviour.SKIP_AUTOMATICALLY;
 import static app.morphe.extension.shared.sponsorblock.objects.CategoryBehaviour.SKIP_AUTOMATICALLY_ONCE;
+import static java.lang.Boolean.FALSE;
+import static java.lang.Boolean.TRUE;
 
 import android.os.Build;
 import android.util.Pair;
@@ -48,7 +48,6 @@ import app.morphe.extension.youtube.patches.AddToQueuePatch.NativeQueueAvailabil
 import app.morphe.extension.youtube.patches.AddToQueuePatch.NotLocalQueueAvailability;
 import app.morphe.extension.youtube.patches.AddToQueuePatch.QueueType;
 import app.morphe.extension.youtube.patches.AmbientModePatch.DisableFullscreenAmbientModeAvailability;
-import app.morphe.extension.youtube.patches.AutoCaptionsPatch.AutoCaptionsStyle;
 import app.morphe.extension.youtube.patches.AutoplayRule;
 import app.morphe.extension.youtube.patches.BackgroundPlaybackPatch.AutoPauseOnLockMode;
 import app.morphe.extension.youtube.patches.ChangeFormFactorPatch.FormFactor;
@@ -97,6 +96,9 @@ import app.morphe.extension.youtube.patches.RestoreOldVideoActionBarPatch.VideoA
 import app.morphe.extension.youtube.patches.VersionCheckPatch;
 import app.morphe.extension.youtube.patches.WideSearchBarPatch.SearchbarType;
 import app.morphe.extension.youtube.patches.YouTubeGlassNavigationBar.GlassAvailability;
+import app.morphe.extension.youtube.patches.captions.AutoCaptionsPatch.AutoCaptionsStyle;
+import app.morphe.extension.youtube.patches.captions.AutoCaptionsPatch.ManualVisibility;
+import app.morphe.extension.youtube.patches.captions.CaptionViewportPolicy;
 import app.morphe.extension.youtube.patches.components.LayoutComponentsFilter.ExpandableCardStyle;
 import app.morphe.extension.youtube.patches.components.LayoutComponentsFilter.PostButtonsLayout;
 import app.morphe.extension.youtube.patches.components.PlayerFlyoutMenuComponentsFilter.HideAmbientModeFlyoutMenuAvailability;
@@ -272,6 +274,20 @@ public class Settings extends SharedYouTubeSettings {
     public static final BooleanSetting HIDE_POSTS_SHELF = new BooleanSetting("morphe_hide_posts_shelf", TRUE);
     public static final BooleanSetting HIDE_STORE_BUTTON = new BooleanSetting("morphe_hide_store_button", TRUE);
     public static final BooleanSetting HIDE_SUBSCRIBE_BUTTON_IN_CHANNEL_PAGE = new BooleanSetting("morphe_hide_subscribe_button_in_channel_page", FALSE);
+
+    // Watched video filter
+    public static final BooleanSetting HIDE_WATCHED_VIDEOS = new BooleanSetting("morphe_hide_watched_videos", FALSE);
+    public static final BooleanSetting UNWATCHED_VIDEOS_BUTTON = new BooleanSetting("morphe_unwatched_videos_button", FALSE, true);
+    public static final BooleanSetting UNWATCHED_VIDEOS_HOME = new BooleanSetting("morphe_unwatched_videos_home", TRUE,
+            parentsAny(HIDE_WATCHED_VIDEOS, UNWATCHED_VIDEOS_BUTTON));
+    public static final BooleanSetting UNWATCHED_VIDEOS_SUBSCRIPTIONS = new BooleanSetting("morphe_unwatched_videos_subscriptions", TRUE,
+            parentsAny(HIDE_WATCHED_VIDEOS, UNWATCHED_VIDEOS_BUTTON));
+    public static final BooleanSetting UNWATCHED_VIDEOS_SEARCH = new BooleanSetting("morphe_unwatched_videos_search", TRUE,
+            parentsAny(HIDE_WATCHED_VIDEOS, UNWATCHED_VIDEOS_BUTTON));
+    public static final BooleanSetting UNWATCHED_VIDEOS_CHANNELS = new BooleanSetting("morphe_unwatched_videos_channels", TRUE,
+            parentsAny(HIDE_WATCHED_VIDEOS, UNWATCHED_VIDEOS_BUTTON));
+    public static final IntegerSetting WATCHED_VIDEO_PERCENTAGE = new IntegerSetting("morphe_watched_video_percentage", 90,
+            parentsAny(HIDE_WATCHED_VIDEOS, UNWATCHED_VIDEOS_BUTTON));
 
     // Duration filter (Feed)
     public static final BooleanSetting HIDE_VIDEOS_BY_DURATION_HOME = new BooleanSetting("morphe_hide_videos_by_duration_home", FALSE);
@@ -594,7 +610,26 @@ public class Settings extends SharedYouTubeSettings {
 
     // Captions (Player)
     public static final EnumSetting<AutoCaptionsStyle> AUTO_CAPTIONS_STYLE = new EnumSetting<>("morphe_auto_captions_style", AutoCaptionsStyle.DEFAULT, false);
+    public static final EnumSetting<AutoCaptionsStyle> SHORTS_AUTO_CAPTIONS_STYLE =
+            new EnumSetting<>("morphe_shorts_auto_captions_style", AutoCaptionsStyle.INHERIT, false);
+    public static final EnumSetting<ManualVisibility> VIDEO_CAPTION_VISIBILITY =
+            new EnumSetting<>("morphe_video_caption_visibility", ManualVisibility.UNSET, false);
+    public static final EnumSetting<ManualVisibility> SHORTS_CAPTION_VISIBILITY =
+            new EnumSetting<>("morphe_shorts_caption_visibility", ManualVisibility.LEGACY, false);
+    public static final StringSetting CAPTION_KNOWN_AUDIO_LANGUAGES =
+            new StringSetting("morphe_caption_known_audio_languages", "", false);
     public static final StringSetting PREFERRED_CAPTION_LANGUAGE = new StringSetting("morphe_preferred_caption_language", "off", true);
+    public static final StringSetting CAPTION_FALLBACK_LANGUAGE_1 = new StringSetting("morphe_caption_fallback_language_1", "off", true);
+    public static final StringSetting CAPTION_FALLBACK_LANGUAGE_2 = new StringSetting("morphe_caption_fallback_language_2", "off", true);
+    public static final StringSetting CAPTION_LANGUAGE_ORDER =
+            new StringSetting("morphe_caption_language_order", "legacy", true);
+    public static final StringSetting CAPTION_FAVORITES =
+            new StringSetting("morphe_caption_favorites", "legacy");
+    public static final StringSetting CAPTION_FAVORITE_LANGUAGE_1 = new StringSetting("morphe_caption_favorite_language_1", "off", false);
+    public static final StringSetting CAPTION_FAVORITE_LANGUAGE_2 = new StringSetting("morphe_caption_favorite_language_2", "off", false);
+    public static final StringSetting CAPTION_FAVORITE_LANGUAGE_3 = new StringSetting("morphe_caption_favorite_language_3", "off", false);
+    public static final BooleanSetting CAPTION_SHOW_RECENT_LANGUAGES = new BooleanSetting("morphe_caption_show_recent_languages", FALSE);
+    public static final StringSetting CAPTION_RECENT_LANGUAGES = new StringSetting("morphe_caption_recent_languages", "", false, false);
     public static final BooleanSetting AUTO_TRANSLATE_ADDITIONAL_LANGUAGES = new BooleanSetting("morphe_auto_translate_additional_languages", FALSE);
     public static final BooleanSetting SET_CAPTION_COOKIES = new BooleanSetting("morphe_set_caption_cookies", FALSE, true);
     public static final StringSetting CAPTION_COOKIES = new StringSetting("morphe_caption_cookies", "", true, parent(SET_CAPTION_COOKIES));
@@ -606,6 +641,8 @@ public class Settings extends SharedYouTubeSettings {
             new BooleanSetting("morphe_copy_transcript_chapters", FALSE, false, parent(COPY_TRANSCRIPT));
     public static final BooleanSetting COPY_TRANSCRIPT_SHORTS_FLYOUT =
             new BooleanSetting("morphe_copy_transcript_shorts_flyout", FALSE, false, parent(COPY_TRANSCRIPT));
+    public static final BooleanSetting COMMUNITY_CAPTIONS = new BooleanSetting(
+            "morphe_community_captions", FALSE, () -> Build.VERSION.SDK_INT >= Build.VERSION_CODES.Q);
     public static final BooleanSetting CAPTIONS_IN_PIP = new BooleanSetting("morphe_captions_in_pip", FALSE);
     public static final BooleanSetting STABLE_CAPTION_BLOCKS = new BooleanSetting("morphe_stable_caption_blocks", FALSE, true,
             () -> Build.VERSION.SDK_INT >= Build.VERSION_CODES.Q);
@@ -613,6 +650,43 @@ public class Settings extends SharedYouTubeSettings {
     public static final StringSetting SECONDARY_CAPTION_LANGUAGE = new StringSetting("morphe_secondary_caption_language", "off", true,
             () -> Build.VERSION.SDK_INT >= Build.VERSION_CODES.Q);
     public static final IntegerSetting CAPTION_SCALE = new IntegerSetting("morphe_caption_scale", 100, true);
+    // Retain the old key for settings backups. Its dp value cannot be mapped to a viewport percentage.
+    private static final IntegerSetting LEGACY_CAPTION_VERTICAL_OFFSET =
+            new IntegerSetting("morphe_caption_vertical_offset", 0, true);
+    public static final IntegerSetting CAPTION_POSITION = new IntegerSetting("morphe_caption_position", -1);
+
+    private static final IntegerSetting DEPRECATED_CAPTION_WIDTH = new IntegerSetting("morphe_caption_width", 100, true);
+    private static final IntegerSetting DEPRECATED_SAFE_CAPTION_WIDTH =
+            new IntegerSetting("morphe_caption_width_percent", 55, true);
+    public static final IntegerSetting CAPTION_WIDTH = new IntegerSetting("morphe_caption_width_native_percent", 100);
+    public static final IntegerSetting BILINGUAL_CAPTION_SCALE = new IntegerSetting("morphe_bilingual_caption_scale", 100, true);
+    public static final IntegerSetting BILINGUAL_CAPTION_WIDTH = new IntegerSetting("morphe_bilingual_caption_width", 100);
+    // -1 resolves against the presence of the old key, including settings restored from backups.
+    public static final IntegerSetting CAPTION_WIDTH_MODE = new IntegerSetting("morphe_caption_width_mode", -1);
+    public static final IntegerSetting BILINGUAL_CAPTION_WIDTH_MODE =
+            new IntegerSetting("morphe_bilingual_caption_width_mode", -1);
+
+    public static boolean automaticCaptionWidth(boolean bilingual, int mode) {
+        IntegerSetting manual = bilingual ? BILINGUAL_CAPTION_WIDTH : CAPTION_WIDTH;
+        return CaptionViewportPolicy.automaticWidthEnabled(mode,
+                Setting.preferences.preferences.contains(manual.key), manual.get() != manual.defaultValue);
+    }
+
+    public static final IntegerSetting BILINGUAL_CAPTION_POSITION = new IntegerSetting("morphe_bilingual_caption_position", -1);
+    public static final StringSetting CAPTION_STYLE = new StringSetting("morphe_caption_style_profile", "", true);
+    public static final StringSetting BILINGUAL_CAPTION_STYLE = new StringSetting("morphe_bilingual_caption_style_profile", "", true);
+    public static final BooleanSetting BILINGUAL_CAPTION_INDEPENDENT =
+            new BooleanSetting("morphe_bilingual_caption_independent", FALSE);
+    public static final StringSetting BILINGUAL_SECONDARY_CAPTION_STYLE =
+            new StringSetting("morphe_bilingual_secondary_caption_style", "");
+    public static final IntegerSetting BILINGUAL_SECONDARY_CAPTION_SCALE =
+            new IntegerSetting("morphe_bilingual_secondary_caption_scale", -1);
+    public static final IntegerSetting BILINGUAL_CAPTION_GAP =
+            new IntegerSetting("morphe_bilingual_caption_gap", -1);
+    public static final BooleanSetting BILINGUAL_PRIMARY_BELOW =
+            new BooleanSetting("morphe_bilingual_primary_below", FALSE);
+    private static final BooleanSetting CAPTION_APPEARANCE_PROFILES_MIGRATED =
+            new BooleanSetting("morphe_caption_appearance_profiles_migrated", FALSE, false, false);
 
     // Casting (Player)
     public static final BooleanSetting RESTORE_OLD_CAST_BEHAVIOR = new BooleanSetting("morphe_restore_old_cast_behavior", FALSE, true);
@@ -1237,6 +1311,28 @@ public class Settings extends SharedYouTubeSettings {
             DEPRECATED_DISABLE_CONTINUE_WATCHING_PROMPT.resetToDefault();
         }
 
+        // Each old key has its own native-width sentinel. Only migrate explicit limits.
+        if (!DEPRECATED_SAFE_CAPTION_WIDTH.isSetToDefault() || !DEPRECATED_CAPTION_WIDTH.isSetToDefault()) {
+            if (!Setting.preferences.preferences.contains(CAPTION_WIDTH.key) && CAPTION_WIDTH.isSetToDefault()) {
+                int safeWidth = DEPRECATED_SAFE_CAPTION_WIDTH.isSetToDefault()
+                        ? DEPRECATED_CAPTION_WIDTH.get() : DEPRECATED_SAFE_CAPTION_WIDTH.get();
+                CAPTION_WIDTH.save(CaptionViewportPolicy.migrateSafeWidth(safeWidth));
+            }
+            DEPRECATED_SAFE_CAPTION_WIDTH.resetToDefault();
+            DEPRECATED_CAPTION_WIDTH.resetToDefault();
+        }
+        migrateAutoCaptionsDefault();
+        if (!CAPTION_APPEARANCE_PROFILES_MIGRATED.get()) {
+            if (BILINGUAL_CAPTION_SCALE.isSetToDefault()) BILINGUAL_CAPTION_SCALE.save(CAPTION_SCALE.get());
+            if (!Setting.preferences.preferences.contains(BILINGUAL_CAPTION_WIDTH.key)
+                    && BILINGUAL_CAPTION_WIDTH.isSetToDefault() && BILINGUAL_CAPTION_WIDTH_MODE.get() == -1
+                    && !automaticCaptionWidth(false, CAPTION_WIDTH_MODE.get())) {
+                BILINGUAL_CAPTION_WIDTH_MODE.save(0);
+                BILINGUAL_CAPTION_WIDTH.save(CAPTION_WIDTH.get());
+            }
+            if (BILINGUAL_CAPTION_POSITION.isSetToDefault()) BILINGUAL_CAPTION_POSITION.save(CAPTION_POSITION.get());
+            CAPTION_APPEARANCE_PROFILES_MIGRATED.save(TRUE);
+        }
         migrateOldSettingToNew(DEPRECATED_BYPASS_URL_REDIRECTS, BYPASS_LINK_REDIRECTS);
         migrateOldSettingToNew(DEPRECATED_WATCH_LATER_WIDE_DRAG_HANDLES, PLAYLIST_WIDE_DRAG_HANDLES);
         migrateOldSettingToNew(DEPRECATED_WATCH_LATER_HIDE_REMOVAL_SNACKBAR, PLAYLIST_HIDE_REMOVAL_SNACKBAR);
@@ -1311,7 +1407,6 @@ public class Settings extends SharedYouTubeSettings {
         migrateToolbarCastButton();
         migrateCommentsVisitTheCommunity();
         migrateLiveChatButtons();
-        migrateAutoCaptionsDefault();
 
         // SponsorBlock key namespace unification (sb_* -> morphe_sb_*).
         migrateOldSettingToNew(DEPRECATED_SB_ENABLED, SB_ENABLED);
@@ -1599,8 +1694,11 @@ public class Settings extends SharedYouTubeSettings {
         if (AUTO_CAPTIONS_DEFAULT_MIGRATED.get()) {
             return;
         }
-        if (AUTO_CAPTIONS_STYLE.isSetToDefault()
-                && FIRST_TIME_APP_LAUNCHED.get() < AUTO_CAPTIONS_DEFAULT_STYLE_CHANGED) {
+        // Recovery stored an explicit Default even when Always show was its default.
+        // Check the raw key so the migration never overwrites that choice.
+        if (!Setting.preferences.preferences.contains(AUTO_CAPTIONS_STYLE.key)
+                && (CAPTION_APPEARANCE_PROFILES_MIGRATED.get()
+                || FIRST_TIME_APP_LAUNCHED.get() < AUTO_CAPTIONS_DEFAULT_STYLE_CHANGED)) {
             AUTO_CAPTIONS_STYLE.save(AutoCaptionsStyle.BOTH_ENABLED);
         }
         AUTO_CAPTIONS_DEFAULT_MIGRATED.save(true);
@@ -1662,8 +1760,20 @@ public class Settings extends SharedYouTubeSettings {
     // Register SeekBar UI configs so the single shared SeekBarPreference class knows the
     // range, step, unit, integer setting that uses it.
     static {
+        SeekBarPreference.register(new SeekBarConfig(WATCHED_VIDEO_PERCENTAGE,
+                1, 100, 1, "%"));
         SeekBarPreference.register(new SeekBarConfig(CAPTION_SCALE,
                 30, 150, 5, "%"));
+        SeekBarPreference.register(new SeekBarConfig(CAPTION_WIDTH,
+                50, 100, 1, "%"));
+        SeekBarPreference.register(new SeekBarConfig(CAPTION_POSITION,
+                -1, 100, 1, "%", 1, StringRef.sf("morphe_caption_position_automatic"), null));
+        SeekBarPreference.register(new SeekBarConfig(BILINGUAL_CAPTION_SCALE,
+                30, 150, 5, "%"));
+        SeekBarPreference.register(new SeekBarConfig(BILINGUAL_CAPTION_WIDTH,
+                50, 100, 1, "%"));
+        SeekBarPreference.register(new SeekBarConfig(BILINGUAL_CAPTION_POSITION,
+                -1, 100, 1, "%", 1, StringRef.sf("morphe_caption_position_automatic"), null));
         SeekBarPreference.register(new SeekBarConfig(SWIPE_ZONE_WIDTH,
                 5, 50, 1, "%"));
         SeekBarPreference.register(new SeekBarConfig(SWIPE_OVERLAY_OPACITY,

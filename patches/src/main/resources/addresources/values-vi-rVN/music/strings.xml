@@ -225,8 +225,6 @@ Màn hình khóa hoặc thông báo có thể hiển thị trạng thái cũ tro
 Tạm dừng crossfade để xem video ca nhạc có thể khiến một số video bị màn hình đen. Tạm dừng crossfade trước khi chọn bài hát sẽ tránh được điều này"</string>
   <string name="morphe_music_crossfade_about_unsupported_title">Không hỗ trợ</string>
   <string name="morphe_music_crossfade_about_unsupported_summary">Truyền hoặc phản chiếu âm thanh (Chromecast, phản chiếu màn hình hoặc âm thanh)</string>
-  <string name="morphe_music_crossfade_about_credit_title">Đóng góp</string>
-  <string name="morphe_music_crossfade_about_credit_summary">Hiệu ứng chuyển bài do VazerOG phát triển</string>
   <!-- interaction.remember.repeatstate.rememberRepeatStatePatch-->
   <string name="morphe_music_remember_repeat_state_title">Nhớ trạng thái lặp lại</string>
   <!-- interaction.remember.shufflestate.rememberShuffleStatePatch -->
@@ -255,6 +253,9 @@ Tạm dừng crossfade để xem video ca nhạc có thể khiến một số vi
   <!-- video.effects.videoEffectsPatch -->
   <string name="morphe_music_video_effect_menu_summary">Thêm hiệu ứng Video vào menu trình phát khi đang phát video</string>
   <string name="morphe_music_video_effect_next_video">Hiệu ứng sẽ hiển thị từ video tiếp theo</string>
+  <!-- video.quality.modernVideoQualityMenuPatch -->
+  <string name="morphe_music_modern_video_quality_menu_title">Menu chất lượng hiện đại</string>
+  <string name="morphe_music_modern_video_quality_menu_summary">Hiển thị các chất lượng video trong một menu có cùng kiểu dáng với menu trình phát</string>
   <!-- layout.captions.disableAutoCaptionsPatch -->
   <string name="morphe_music_disable_auto_captions_title">Tắt phụ đề tự động</string>
   <string name="morphe_music_disable_auto_captions_summary">Phụ đề sẽ không tự động bật khi video bắt đầu, bao gồm cả những phụ đề mà video tự động bật theo mặc định</string>
@@ -414,6 +415,8 @@ Tạm dừng crossfade để xem video ca nhạc có thể khiến một số vi
   <string name="morphe_music_miniplayer_screen_summary">Thay đổi kiểu dáng, các nút và cử chỉ của trình phát thu nhỏ</string>
   <string name="morphe_music_miniplayer_glass_title">Bật hiệu ứng kính</string>
   <string name="morphe_music_miniplayer_glass_summary">Hiển thị trình phát thu nhỏ dạng nổi như một thẻ kính bo tròn, bán trong suốt</string>
+  <string name="morphe_music_miniplayer_glass_merge_navigation_bar_title">Hợp nhất với thanh điều hướng</string>
+  <string name="morphe_music_miniplayer_glass_merge_navigation_bar_summary">Hiển thị trình phát thu nhỏ dạng kính và thanh điều hướng dạng kính thành một thẻ kính duy nhất. Yêu cầu thanh điều hướng dạng kính</string>
   <string name="morphe_music_miniplayer_glass_style_title">Kiểu dáng trình phát thu nhỏ kính</string>
   <string name="morphe_music_miniplayer_glass_style_summary">Điều chỉnh bán kính góc, lề ảnh bìa, độ sáng viền và độ mờ của trình phát thu nhỏ kính, kèm theo bản xem trước</string>
   <string name="morphe_music_miniplayer_glass_artwork_padding_title">Lề ảnh bìa</string>
@@ -1097,4 +1100,143 @@ Nếu bài hát không hiển thị, hãy bật \"Chia sẻ hoạt động đư�
   <string name="morphe_music_smart_loudness_auto_limit">Tự động giảm biến dạng</string>
   <string name="morphe_music_smart_loudness_auto_limit_summary">Giới hạn mức tăng ở +2 dB. Mức tăng cao hơn mức này cần phải được xác nhận</string>
   <string name="morphe_music_smart_loudness_confirm_gain">Tăng cường các bản nhạc nhỏ lên đến +%1$d dB? Các đoạn âm thanh lớn sẽ được nén và Crossfade sẽ giới hạn các bản nhạc chồng lấp, nhưng âm thanh vẫn có thể bị xén và biến dạng.</string>
+  <!-- interaction.downloads.smartDownloadsPatch -->
+  <string name="morphe_music_smart_downloads_screen_title">Tải xuống thông minh</string>
+  <string name="morphe_music_smart_downloads_screen_summary">Tự động tải xuống những bài hát bạn thường xuyên phát</string>
+  <string name="morphe_music_smart_downloads_title">Bật Tải xuống thông minh</string>
+  <string name="morphe_music_smart_downloads_summary">Các bài hát sẽ được tải xuống sau khi được phát vài lần và bị xóa khi không còn được phát nữa. Những bài hát bạn tự tải xuống sẽ không bao giờ bị xóa</string>
+  <string name="morphe_music_smart_downloads_play_threshold_title">Số lần phát trước khi tải xuống</string>
+  <string name="morphe_music_smart_downloads_play_threshold_entry_3">3 lần phát</string>
+  <string name="morphe_music_smart_downloads_play_threshold_entry_4">4 lần phát</string>
+  <string name="morphe_music_smart_downloads_play_threshold_entry_5">5 lần phát</string>
+  <string name="morphe_music_smart_downloads_max_songs_title">Số bài hát tối đa</string>
+  <string name="morphe_music_smart_downloads_max_songs_summary">Số bài hát tối đa mà Tải xuống thông minh giữ lại</string>
+  <string name="morphe_music_smart_downloads_max_storage_title">Bộ nhớ tối đa</string>
+  <string name="morphe_music_smart_downloads_max_storage_summary">Dung lượng bộ nhớ tối đa mà các bài hát của Tải xuống thông minh sử dụng</string>
+  <string name="morphe_music_smart_downloads_storage_mode_title">Chế độ lưu trữ</string>
+  <string name="morphe_music_smart_downloads_storage_mode_entry_save_storage">Tiết kiệm bộ nhớ</string>
+  <string name="morphe_music_smart_downloads_storage_mode_entry_balanced">Cân bằng</string>
+  <string name="morphe_music_smart_downloads_storage_mode_entry_keep_more_songs">Giữ nhiều bài hát hơn</string>
+  <string name="morphe_music_smart_downloads_cleanup_mode_title">Dọn dẹp</string>
+  <string name="morphe_music_smart_downloads_cleanup_mode_entry_automatic">Tự động</string>
+  <string name="morphe_music_smart_downloads_cleanup_mode_entry_manual">Xóa các bài hát không hoạt động theo cách thủ công</string>
+  <string name="morphe_music_smart_downloads_cleanup_mode_entry_never">Không bao giờ xóa bài hát</string>
+  <string name="morphe_music_smart_downloads_inactivity_days_title">Xóa các bài hát không hoạt động</string>
+  <string name="morphe_music_smart_downloads_inactivity_days_entry_7">Sau 7 ngày không phát</string>
+  <string name="morphe_music_smart_downloads_inactivity_days_entry_14">Sau 14 ngày không phát</string>
+  <string name="morphe_music_smart_downloads_inactivity_days_entry_30">Sau 30 ngày không phát</string>
+  <string name="morphe_music_smart_downloads_inactivity_days_entry_never">Không bao giờ</string>
+  <string name="morphe_music_smart_downloads_reset_days_title">Định kỳ bắt đầu lại</string>
+  <string name="morphe_music_smart_downloads_reset_days_entry_off">Tắt</string>
+  <string name="morphe_music_smart_downloads_reset_days_entry_30">Mỗi 30 ngày</string>
+  <string name="morphe_music_smart_downloads_reset_days_entry_60">Mỗi 60 ngày</string>
+  <string name="morphe_music_smart_downloads_wifi_only_title">Chỉ Wi-Fi</string>
+  <string name="morphe_music_smart_downloads_wifi_only_summary">Các bài hát chỉ được tải xuống trên mạng Wi-Fi không giới hạn dung lượng</string>
+  <string name="morphe_music_smart_downloads_like_boost_title">Tải xuống các bài hát đã thích</string>
+  <string name="morphe_music_smart_downloads_like_boost_summary">Các bài hát sẽ được tải xuống ngay lập tức khi bạn thích chúng</string>
+  <string name="morphe_music_smart_downloads_battery_guard_title">Tạm dừng khi pin yếu</string>
+  <string name="morphe_music_smart_downloads_battery_guard_summary">Các bài hát sẽ không được tải xuống khi pin dưới 15% và không sạc</string>
+  <string name="morphe_music_smart_downloads_status_title">Trạng thái</string>
+  <string name="morphe_music_smart_downloads_status_summary">Hiển thị các bài hát và hoạt động của Tải xuống thông minh</string>
+  <string name="morphe_music_smart_downloads_cleanup_title">Dọn dẹp</string>
+  <string name="morphe_music_smart_downloads_cleanup_summary">Xóa hoặc bảo vệ các bài hát, hoặc xóa tất cả các bài hát không được ghim hoặc bảo vệ</string>
+  <string name="morphe_music_smart_downloads_status_summary_format">%1$s/%2$s bài hát - %3$s/%4$s MB - %5$s được ghim</string>
+  <string name="morphe_music_smart_downloads_error_not_ready">YouTube Music không thể bắt đầu tải về</string>
+  <string name="morphe_music_smart_downloads_remove_unavailable">Hiện chưa thể xóa bài hát. Hãy phát một bài hát hoặc mở mục tải về của bạn, sau đó thử lại</string>
+  <string name="morphe_music_smart_downloads_activity_score">Điểm %s</string>
+  <string name="morphe_music_smart_downloads_activity_verified">Đã tải về</string>
+  <string name="morphe_music_smart_downloads_activity_removed_user">Bạn đã xóa</string>
+  <string name="morphe_music_smart_downloads_activity_excluded_user">Bạn đã loại trừ</string>
+  <string name="morphe_music_smart_downloads_activity_reset_title">Đã bắt đầu lại</string>
+  <string name="morphe_music_smart_downloads_activity_reset_detail">Đã xóa tất cả các bài hát không được ghim hoặc bảo vệ</string>
+  <string name="morphe_music_smart_downloads_activity_restored_title">Đã khôi phục bản sao lưu</string>
+  <string name="morphe_music_smart_downloads_activity_restored_detail">Đã khôi phục %1$s bài hát, %2$s bài hát đang chờ</string>
+  <string name="morphe_music_smart_downloads_reason_removed_in_app">Đã bị xóa khỏi mục tải xuống của YouTube Music</string>
+  <string name="morphe_music_smart_downloads_reason_inactive">Không được phát trong %s ngày</string>
+  <string name="morphe_music_smart_downloads_reason_limits">Vượt quá số lượng bài hát hoặc dung lượng lưu trữ tối đa</string>
+  <string name="morphe_music_smart_downloads_reason_manual">Đã được bạn dọn dẹp</string>
+  <string name="morphe_music_smart_downloads_toast_queued_like">Đang tải xuống bài hát đã thích</string>
+  <string name="morphe_music_smart_downloads_menu_pin">Ghim vào Tải xuống thông minh</string>
+  <string name="morphe_music_smart_downloads_menu_unpin">Bỏ ghim khỏi Tải xuống thông minh</string>
+  <string name="morphe_music_smart_downloads_toast_pinned">Đã ghim vào Tải xuống thông minh</string>
+  <string name="morphe_music_smart_downloads_toast_unpinned">Đã bỏ ghim khỏi Tải xuống thông minh</string>
+  <string name="morphe_music_smart_downloads_dashboard_title">Tải xuống thông minh</string>
+  <string name="morphe_music_smart_downloads_header_summary">%1$s - %2$s đã được đưa vào hàng đợi</string>
+  <string name="morphe_music_smart_downloads_search_hint">Tìm kiếm tiêu đề hoặc nghệ sĩ</string>
+  <string name="morphe_music_smart_downloads_sort_prefix">Sắp xếp: %s</string>
+  <string name="morphe_music_smart_downloads_sort_score">Điểm số</string>
+  <string name="morphe_music_smart_downloads_sort_plays">Số lượt phát</string>
+  <string name="morphe_music_smart_downloads_sort_recent">Gần đây</string>
+  <string name="morphe_music_smart_downloads_sort_size">Kích thước</string>
+  <string name="morphe_music_smart_downloads_tab_tracks">Bài hát</string>
+  <string name="morphe_music_smart_downloads_tab_overview">Tổng quan</string>
+  <string name="morphe_music_smart_downloads_tab_activity">Hoạt động</string>
+  <string name="morphe_music_smart_downloads_tab_insights">Thông tin chi tiết</string>
+  <string name="morphe_music_smart_downloads_btn_backup">Sao lưu</string>
+  <string name="morphe_music_smart_downloads_btn_restore">Khôi phục</string>
+  <string name="morphe_music_smart_downloads_btn_close">Đóng</string>
+  <string name="morphe_music_smart_downloads_backup_saved">Bản sao lưu đã được lưu vào %s</string>
+  <string name="morphe_music_smart_downloads_backup_failed">Không thể lưu bản sao lưu</string>
+  <string name="morphe_music_smart_downloads_restore_ok">Đã khôi phục %1$s bài hát, %2$s bài đã được đưa vào hàng đợi</string>
+  <string name="morphe_music_smart_downloads_restore_none">Không tìm thấy bản sao lưu</string>
+  <string name="morphe_music_smart_downloads_action_pin">Ghim</string>
+  <string name="morphe_music_smart_downloads_action_unpin">Bỏ ghim</string>
+  <string name="morphe_music_smart_downloads_action_protect">Bảo vệ</string>
+  <string name="morphe_music_smart_downloads_action_unprotect">Bỏ bảo vệ</string>
+  <string name="morphe_music_smart_downloads_action_cache_now">Tải xuống ngay</string>
+  <string name="morphe_music_smart_downloads_action_exclude">Loại trừ và xóa</string>
+  <string name="morphe_music_smart_downloads_action_delete">Xóa</string>
+  <string name="morphe_music_smart_downloads_toast_protected">Đã bảo vệ</string>
+  <string name="morphe_music_smart_downloads_toast_unprotected">Không bảo vệ</string>
+  <string name="morphe_music_smart_downloads_toast_queued_critical">Đang tải mục tiếp theo</string>
+  <string name="morphe_music_smart_downloads_toast_excluded">Đã tối ưu</string>
+  <string name="morphe_music_smart_downloads_toast_deleted">Đã xóa</string>
+  <string name="morphe_music_smart_downloads_state_cached">Đã tải về</string>
+  <string name="morphe_music_smart_downloads_state_downloading">Đang tải về</string>
+  <string name="morphe_music_smart_downloads_state_plays">%1$s/%2$s lượt phát</string>
+  <string name="morphe_music_smart_downloads_tag_pinned">Đã ghim</string>
+  <string name="morphe_music_smart_downloads_tag_protected">Được bảo vệ</string>
+  <string name="morphe_music_smart_downloads_tag_liked">Đã thích</string>
+  <string name="morphe_music_smart_downloads_overview_text">"Bài hát
+- Đã tải xuống: %1$s / %2$s
+- Đang tải xuống: %3$s
+- Đã ghim: %4$s
+- Được bảo vệ: %5$s
+- Đã thích: %6$s
+- Đang trong hàng chờ: %7$s
+- Thất bại: %8$s
+
+Bộ nhớ
+- Đã dùng (ước tính): %9$s MB
+- Tối đa: %10$s MB (%11$s)
+- Còn lại: %12$s MB
+- Trống trên thiết bị: %13$s MB
+- Dọn dẹp: %14$s
+- Bài hát cần dọn dẹp: %15$s"</string>
+  <string name="morphe_music_smart_downloads_activity_empty">Chưa có hoạt động nào</string>
+  <string name="morphe_music_smart_downloads_insights_top">Phát nhiều nhất</string>
+  <string name="morphe_music_smart_downloads_insights_approaching">Gần đủ số lần phát</string>
+  <string name="morphe_music_smart_downloads_insights_none">Không có</string>
+  <string name="morphe_music_smart_downloads_insights_queue">Hàng chờ</string>
+  <string name="morphe_music_smart_downloads_insights_queue_empty">Hàng chờ trống</string>
+  <string name="morphe_music_smart_downloads_clear_title">Dọn dẹp</string>
+  <string name="morphe_music_smart_downloads_clear_opt_preview">Hiển thị các bài hát cần dọn dẹp</string>
+  <string name="morphe_music_smart_downloads_clear_opt_select">Xóa bài hát</string>
+  <string name="morphe_music_smart_downloads_clear_opt_protect">Bảo vệ bài hát</string>
+  <string name="morphe_music_smart_downloads_clear_opt_all">Xóa tất cả các bài hát không được ghim hoặc bảo vệ</string>
+  <string name="morphe_music_smart_downloads_preview_title">Dọn dẹp</string>
+  <string name="morphe_music_smart_downloads_preview_empty">Không có bài hát nào để dọn dẹp</string>
+  <string name="morphe_music_smart_downloads_preview_candidates_title">Các bài hát cần dọn dẹp (%s)</string>
+  <string name="morphe_music_smart_downloads_preview_run">Dọn dẹp</string>
+  <string name="morphe_music_smart_downloads_preview_cleaned">Đã xóa %s bài hát</string>
+  <string name="morphe_music_smart_downloads_no_tracks">Tải xuống thông minh chưa có bài hát nào</string>
+  <string name="morphe_music_smart_downloads_delete_selected_title">Xóa bài hát</string>
+  <string name="morphe_music_smart_downloads_delete_selected_btn">Xóa</string>
+  <string name="morphe_music_smart_downloads_removed_count">%s bài hát đã được xóa</string>
+  <string name="morphe_music_smart_downloads_protect_title">Bảo vệ bài hát</string>
+  <string name="morphe_music_smart_downloads_done">Xong</string>
+  <string name="morphe_music_smart_downloads_confirm_clear_title">Xóa tất cả bài hát?</string>
+  <string name="morphe_music_smart_downloads_confirm_clear_msg">Các bài hát được ghim và bảo vệ sẽ được giữ lại.</string>
+  <string name="morphe_music_smart_downloads_clear_btn">Xóa</string>
+  <string name="morphe_music_smart_downloads_cleared_toast">Đã xóa các bài hát</string>
 </resources>

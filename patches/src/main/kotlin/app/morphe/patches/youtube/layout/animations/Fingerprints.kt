@@ -123,3 +123,19 @@ internal fun pageAnimationTypeFingerprint(method: MethodReference) = Fingerprint
         opcode(Opcode.RETURN),
     )
 )
+
+/**
+ * Creates and shows the popup window of a floating menu, such as the menu of a feed video on a tablet.
+ * The popup is created once. Matches 1 method on 20.26 - 21.04 and 2 methods on 21.05+ (a newer version of the menu).
+ */
+internal object FloatingMenuPopupWindowShowFingerprint : Fingerprint(
+    returnType = "V",
+    parameters = listOf(),
+    filters = listOf(
+        methodCall(smali = "Landroid/widget/PopupWindow;-><init>(Landroid/content/Context;)V"),
+        methodCall(smali = "Landroid/widget/PopupWindow;->showAtLocation(Landroid/view/View;III)V"),
+        methodCall(
+            smali = $$"Landroid/widget/PopupWindow;->setOnDismissListener(Landroid/widget/PopupWindow$OnDismissListener;)V"
+        ),
+    )
+)

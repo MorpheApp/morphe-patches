@@ -635,12 +635,28 @@ Para aceder às Definições, ativa o botão de Definições via Navegação →
   <string name="morphe_player_control_buttons_background_opacity_title">Opacidade do fundo dos botões de controlo</string>
   <string name="morphe_player_control_buttons_background_opacity_summary">Ajuste a opacidade do fundo atrás dos botões de controlo do player e da barra de tempo (0 é invisível, 100 é opaco)</string>
   <!-- layout.captions.autoCaptionsPatch -->
-  <string name="morphe_auto_captions_style_title">Visibilidade das legendas automáticas</string>
+  <string name="morphe_auto_captions_style_title">Legendas automáticas</string>
   <string name="morphe_auto_captions_style_entry_default">Predefinido</string>
   <string name="morphe_auto_captions_style_entry_1">Sempre mostrar</string>
   <string name="morphe_auto_captions_style_entry_2">Nunca mostrar</string>
   <string name="morphe_auto_captions_style_entry_3">Mostrar quando não está mudo</string>
   <string name="morphe_auto_captions_style_entry_4">Mostrar quando silenciado</string>
+  <string name="morphe_caption_known_audio_languages_title">Idiomas conhecidos</string>
+  <string name="morphe_caption_known_audio_languages_summary">Ocultar legendas automáticas para idiomas que você entende.</string>
+  <string name="morphe_auto_captions_style_summary">A escolha de um modo o aplica a vídeos e Shorts. Cada um lembra alterações posteriores de legendas separadamente.</string>
+  <string name="morphe_caption_shorts_mode_migrated">Os Shorts agora usam este modo até que você faça uma escolha de legendas.</string>
+  <string name="morphe_shorts_auto_captions_style_title">Visibilidade de legendas automáticas dos Shorts</string>
+  <string name="morphe_shorts_auto_captions_style_entry_inherit">O mesmo que nos vídeos normais</string>
+  <string name="morphe_caption_known_languages_empty">Nenhum idioma conhecido selecionado</string>
+  <string name="morphe_caption_reset_cc_title">Redefinir escolhas manuais de legendas</string>
+  <string name="morphe_caption_reset_cc_summary">Esquecer a escolha salva de ativado ou desativado e retornar ao modo de visibilidade atual</string>
+  <string name="morphe_caption_reset_watch_cc">Esquecer escolha para vídeos</string>
+  <string name="morphe_caption_reset_shorts_cc">Esquecer escolha para Shorts</string>
+  <string name="morphe_caption_visibility_reset_hint">Alterar o modo limpa as escolhas manuais de legendas lembradas para vídeos e Shorts.</string>
+  <string name="morphe_caption_known_picker_hint">Ocultar legendas automáticas quando o áudio estiver em um idioma selecionado aqui.</string>
+  <string name="morphe_caption_reset_cc_empty">Nenhuma escolha manual de legendas salva</string>
+  <string name="morphe_caption_reset_watch_done">Os vídeos usam o modo de visibilidade de legendas atual</string>
+  <string name="morphe_caption_reset_shorts_done">Shorts usam o modo de visibilidade de legendas atual</string>
   <!-- layout.captions.autoTranslateCaptionsPatch -->
   <string name="morphe_auto_translate_additional_languages_title">Idiomas de tradução automática adicionais</string>
   <string name="morphe_auto_translate_additional_languages_summary">Adiciona mais idiomas ao menu de tradução automática</string>
@@ -662,12 +678,162 @@ Para aceder às Definições, ativa o botão de Definições via Navegação →
   <string name="morphe_captions_advanced_summary">Opções de cookies e transcrição</string>
   <string name="morphe_captions_languages_title">Idioma e tradução</string>
   <string name="morphe_captions_presentation_title">Aparência e comportamento</string>
+  <string name="morphe_caption_visibility_group_title">Visibilidade</string>
+  <string name="morphe_caption_languages_group_title">Idiomas</string>
+  <string name="morphe_caption_visibility_explanation">Aplica-se a vídeos e Shorts. As escolhas manuais de CC são lembradas separadamente e têm prioridade até que você altere este modo.</string>
+  <string name="morphe_community_captions_title">Ativar legendas da comunidade</string>
+  <string name="morphe_community_captions_summary">Envia o ID do vídeo atual do YouTube para o NekoCap para encontrar legendas públicas. O conteúdo da legenda é obtido apenas quando você escolhe uma faixa.</string>
+  <string name="morphe_community_captions_provider">NekoCap</string>
+  <string name="morphe_community_captions_track">%1$s · %2$s\n%3$s · %4$d curtidas</string>
+  <string name="morphe_community_captions_unknown_author">Tradutor desconhecido</string>
+  <string name="morphe_community_captions_verified">Verificado</string>
+  <string name="morphe_community_captions_unverified">Não verificado</string>
+  <string name="morphe_community_captions_active">NekoCap · %1$s</string>
+  <string name="morphe_community_captions_selected">Selecionado · %1$s</string>
+  <string name="morphe_community_captions_no_video">Ative as legendas da comunidade e abra um vídeo no player de reprodução.</string>
+  <string name="morphe_community_captions_no_tracks">Ainda não há faixas do NekoCap disponíveis. Aguarde a descoberta e tente novamente.</string>
+  <string name="morphe_community_captions_off">Desativar NekoCap</string>
+  <string name="morphe_community_captions_loading">Carregando legendas da comunidade…</string>
+  <string name="morphe_community_captions_raw_format">Esta faixa do NekoCap usa um formato de arquivo de legendas não suportado. As legendas atuais serão mantidas.</string>
+  <string name="morphe_community_captions_error">Não foi possível carregar as legendas da comunidade. As legendas atuais serão mantidas.</string>
+  <string name="morphe_community_captions_ready">Legendas da comunidade definidas para este vídeo</string>
+  <string name="morphe_captions_about_visibility_title">Visibilidade automática</string>
+  <string name="morphe_captions_about_visibility_summary">"Escolha se as legendas seguem o YouTube, aparecem sempre, permanecem desativadas ou aparecem apenas quando o áudio está mudo ou ativado.
+
+Suas escolhas manuais de CC têm prioridade e são lembradas separadamente para Watch e Shorts. Use Redefinir escolhas manuais de legendas para limpar qualquer escolha salva sem alterar o modo automático. A escolha de um modo diferente limpa ambas as escolhas salvas."</string>
+  <string name="morphe_captions_about_languages_title">Preferências de idioma</string>
+  <string name="morphe_captions_about_languages_summary">"Organize os idiomas preferidos por ordem de prioridade. A primeira opção disponível será utilizada. O idioma do aplicativo segue o idioma atual do app; o idioma original do vídeo segue o vídeo em vez de um idioma fixo.
+
+Idiomas conhecidos ocultam automaticamente as legendas habilitadas quando o idioma do áudio atual é confirmado como um que você entende. Isso inclui áudio dublado compatível.
+
+Use o menu de Tradução automática para organizar os favoritos e escolher se idiomas recentes ou adicionais aparecem. Salve as alterações de idioma antes de sair."</string>
+  <string name="morphe_captions_about_bilingual_title">Legendas bilíngues</string>
+  <string name="morphe_captions_about_bilingual_summary">"Escolha um idioma secundário e, em seguida, ative as Legendas bilíngues no menu de Legendas do vídeo. Ambas as etapas são necessárias para exibir dois idiomas.
+
+Uma faixa carregada ou tradução do YouTube é usada quando disponível. Faixas carregadas mantêm sua temporização e estilos. Um provedor de tradução externo também pode fornecer o segundo idioma; isso envia o texto da legenda para o serviço selecionado.
+
+As mensagens de status informam quando o segundo idioma está sendo preparado ou está indisponível."</string>
+  <string name="morphe_captions_about_stable_title">Blocos de legendas estáveis</string>
+  <string name="morphe_captions_about_stable_summary">"Ative os Blocos de legendas estáveis para ler legendas automáticas compatíveis em blocos completos, em vez de fragmentos que mudam frequentemente. Os blocos seguem a temporização da legenda original, inclusive após uma busca.
+
+Quando a temporização permite, os blocos cabem em duas linhas sem remover texto ou reduzir o tamanho da fonte escolhida. Legendas carregadas mantêm seu layout original."</string>
+  <string name="morphe_captions_about_appearance_title">Aparência e layout</string>
+  <string name="morphe_captions_about_appearance_summary">"Abra Personalizar legendas ou Tamanho e estilo no menu do player. As alterações são salvas automaticamente. Os perfis Simples e Bilíngues são independentes. No modo Bilíngue, use um estilo compartilhado ou personalize o Primário e o Secundário separadamente; o espaçamento e a ordem de exibição permanecem compartilhados.
+
+Ajuste o tamanho, a fonte, as cores, a opacidade, as bordas do texto e os planos de fundo. A largura automática escolhe uma largura legível para blocos Estáveis compatíveis; a largura manual define um máximo. A posição automática mantém o posicionamento do player. A posição manual move legendas comuns dentro da área segura do player, incluindo as barras pretas em tela cheia. Desativar um controle automático restaura seu último valor manual.
+
+As configurações de acessibilidade do Android e o posicionamento deliberado do publicador podem ter prioridade. A opção Redefinir permite escolher o escopo apropriado para o seu perfil."</string>
+  <string name="morphe_captions_about_publisher_title">Formatação do publicador</string>
+  <string name="morphe_captions_about_publisher_summary">"Legendas carregadas compatíveis mantêm suas fontes, tamanhos de texto relativos, cores, transparência, planos de fundo, bordas de texto e posicionamento, incluindo diferenças dentro de uma linha. Leituras Ruby, texto vertical, caracteres rotacionados e texto compactado são preservados para combinações compatíveis.
+
+As alterações de karaoke e animação seguem a temporização fornecida com as legendas. Combinações não compatíveis usam a renderização original do player ou uma alternativa legível."</string>
+  <string name="morphe_captions_about_playback_title">Modos de reprodução</string>
+  <string name="morphe_captions_about_playback_summary">"As legendas acompanham o player quando você busca ou alterna para tela cheia. O suporte ao miniplayer depende da versão do YouTube. Ative as legendas no modo picture-in-picture para reproduções PiP compatíveis.
+
+Um player compacto pode mostrar apenas o idioma principal se ambos os idiomas não couberem."</string>
+  <string name="morphe_captions_about_limitations_title">Limitações</string>
+  <string name="morphe_captions_about_limitations_summary">"A disponibilidade de legendas e traduções depende do vídeo e do serviço selecionado. O segundo idioma pode levar algum tempo para aparecer ou pode estar indisponível.
+
+Blocos estáveis podem exceder duas linhas ou retornar às legendas originais do player quando o tempo, o espaço ou a capacidade da faixa impedem o agrupamento seguro.
+
+Algumas camadas sobrepostas, efeitos de borda, bordas de janela e tipografia avançada são apenas parcialmente suportados. Os recursos disponíveis também dependem da versão do YouTube e do modo de reprodução."</string>
+  <string name="morphe_captions_about_community_title">Legendas da comunidade</string>
+  <string name="morphe_captions_about_community_summary">"Ative as legendas da comunidade para encontrar faixas públicas no NekoCap usando o ID do vídeo atual. Quando faixas são encontradas, o NekoCap aparece no menu de Legendas do vídeo. Verifique o idioma e o tradutor, então selecione uma faixa para baixar e reproduzi-la.
+
+As legendas da comunidade são reproduzidas em sincronia com o vídeo mesmo quando as legendas do YouTube estão desativadas ou nenhuma faixa de legenda do YouTube está disponível. Use Desativado ou Desativar NekoCap para interrompê-las.
+
+A Descoberta envia o ID do vídeo, não cookies ou credenciais de conta do YouTube. O conteúdo da legenda é baixado apenas depois que você seleciona uma faixa. Este recurso experimental é destinado ao player de visualização e depende da disponibilidade do NekoCap."</string>
   <!-- layout.captions.captionViewportPatch -->
   <string name="morphe_caption_scale_title">Tamanho da legenda</string>
   <string name="morphe_caption_scale_summary">Aplica-se a legendas de idioma único e bilíngues</string>
+  <string name="morphe_caption_appearance_group_title">Aparência e comportamento</string>
+  <string name="morphe_caption_appearance_editor_title">Personalizar legendas</string>
+  <string name="morphe_caption_width_title">Largura</string>
+  <string name="morphe_caption_size_slider_title">Tamanho</string>
+  <string name="morphe_caption_position_slider_title">Posição</string>
+  <string name="morphe_caption_position_automatic">YouTube (automático)</string>
+  <string name="morphe_caption_appearance_style">Estilo</string>
+  <string name="morphe_caption_appearance_style_summary">Os estilos de legenda explícitos do Android têm prioridade. A cor e a opacidade podem ser herdadas separadamente.</string>
+  <string name="morphe_caption_appearance_back">Voltar</string>
+  <string name="morphe_caption_appearance_layout">Layout</string>
+  <string name="morphe_caption_appearance_background">Plano de fundo</string>
+  <string name="morphe_caption_appearance_edge">Borda</string>
+  <string name="morphe_caption_appearance_profile_single">Único</string>
+  <string name="morphe_caption_appearance_profile_bilingual">Bilingue</string>
+  <string name="morphe_caption_appearance_primary">Primário</string>
+  <string name="morphe_caption_appearance_secondary">Secundário</string>
+  <string name="morphe_caption_appearance_independent">Personalize cada idioma</string>
+  <string name="morphe_caption_appearance_match_primary">Corresponder às legendas primárias</string>
+  <string name="morphe_caption_appearance_automatic_width">Largura automática</string>
+  <string name="morphe_caption_appearance_automatic_position">Posição automática</string>
+  <string name="morphe_caption_appearance_gap">Espaço entre idiomas (dp)</string>
+  <string name="morphe_caption_appearance_primary_below">Primária abaixo</string>
+  <string name="morphe_caption_appearance_primary_above">Primária acima</string>
+  <string name="morphe_caption_appearance_none">Nenhum</string>
+  <string name="morphe_caption_appearance_accessibility">As preferências de legenda do Android podem substituir suas escolhas aqui.</string>
+  <string name="morphe_caption_menu_appearance_title">Tamanho e estilo</string>
+  <string name="morphe_caption_menu_appearance_summary">Ajuste o tamanho, as cores e o estilo da legenda</string>
+  <string name="morphe_caption_appearance_editor_summary">Ajuste o tamanho, as cores e os estilos bilíngues</string>
+  <string name="morphe_caption_appearance_default_opacity">Usar opacidade padrão</string>
+  <string name="morphe_caption_appearance_opacity">Opacidade</string>
+  <string name="morphe_caption_appearance_shared_layout">Layout compartilhado</string>
+  <string name="morphe_caption_appearance_bottom">Inferior</string>
+  <string name="morphe_caption_appearance_top">Superior</string>
+  <string name="morphe_caption_appearance_accessibility_override">Substituído pelas configurações de legenda do Android.</string>
+  <string name="morphe_caption_appearance_auto_save">As alterações são salvas automaticamente</string>
+  <string name="morphe_caption_appearance_reset_primary">Redefinir estilo primário</string>
+  <string name="morphe_caption_appearance_reset_secondary">Redefinir estilo secundário</string>
+  <string name="morphe_caption_appearance_reset_bilingual">Redefinir perfil bilíngue completo</string>
+  <string name="morphe_caption_appearance_reset_single">Redefinir perfil único</string>
+  <string name="morphe_caption_appearance_reset_primary_detail">Restaure os padrões de texto primário, tamanho, plano de fundo da linha e borda. As configurações compartilhadas e a aparência secundária permanecem como estão.</string>
+  <string name="morphe_caption_appearance_reset_secondary_detail">Restaure os padrões de texto secundário, tamanho, plano de fundo da linha e borda. As configurações compartilhadas e a aparência primária permanecem como estão.</string>
+  <string name="morphe_caption_appearance_reset_profile_detail">Restaure todas as configurações deste perfil para os seus padrões.</string>
+  <string name="morphe_caption_appearance_shared_window">Plano de fundo da janela (compartilhado)</string>
+  <string name="morphe_caption_appearance_matches_primary">Corresponde ao primário (%s)</string>
+  <string name="morphe_caption_appearance_matches_primary_style">Corresponde ao estilo primário</string>
+  <string name="morphe_caption_appearance_edge_default_detail">Padrão (use a borda original)</string>
+  <string name="morphe_caption_appearance_font">Família de fontes</string>
+  <string name="morphe_caption_appearance_text_color">Cor do texto</string>
+  <string name="morphe_caption_appearance_text_opacity">Opacidade do texto</string>
+  <string name="morphe_caption_appearance_line_color">Cor de fundo da linha</string>
+  <string name="morphe_caption_appearance_line_opacity">Opacidade do fundo da linha</string>
+  <string name="morphe_caption_appearance_window_color">Cor de fundo da janela</string>
+  <string name="morphe_caption_appearance_window_opacity">Opacidade do fundo da janela</string>
+  <string name="morphe_caption_appearance_shadow">Efeito de borda</string>
+  <string name="morphe_caption_appearance_shadow_color">Cor da borda</string>
+  <string name="morphe_caption_appearance_outline">Contorno</string>
+  <string name="morphe_caption_appearance_text_group">Texto</string>
+  <string name="morphe_caption_appearance_line_group">Plano de fundo da linha</string>
+  <string name="morphe_caption_appearance_window_group">Plano de fundo da janela</string>
+  <string name="morphe_caption_appearance_edge_group">Borda do texto</string>
+  <string name="morphe_caption_appearance_inherit">Herdar</string>
+  <string name="morphe_caption_appearance_default">Predefinido</string>
+  <string name="morphe_caption_appearance_sans_serif">Sans serif</string>
+  <string name="morphe_caption_appearance_serif">Serif</string>
+  <string name="morphe_caption_appearance_monospace">Monoespaçado</string>
+  <string name="morphe_caption_appearance_condensed">Condensado</string>
+  <string name="morphe_caption_appearance_hard_shadow">Sombra dura</string>
+  <string name="morphe_caption_appearance_soft_shadow">Sombra suave</string>
+  <string name="morphe_caption_appearance_white">Branco</string>
+  <string name="morphe_caption_appearance_black">Preto</string>
+  <string name="morphe_caption_appearance_yellow">Amarelo</string>
+  <string name="morphe_caption_appearance_cyan">Ciano</string>
+  <string name="morphe_caption_appearance_green">Verde</string>
+  <string name="morphe_caption_appearance_red">Vermelho</string>
+  <string name="morphe_caption_appearance_blue">Azul</string>
+  <string name="morphe_caption_appearance_single">Legendas únicas</string>
+  <string name="morphe_caption_preview_primary">O lago está tranquilo esta manhã.</string>
+  <string name="morphe_caption_preview_secondary">O lago está tranquilo esta manhã.</string>
+  <string name="morphe_caption_vertical_offset_title">Deslocamento vertical da legenda</string>
+  <string name="morphe_caption_vertical_offset_summary">Valores positivos elevam as legendas no player normal. Redefinir restaura a posição original</string>
   <!-- layout.captions.copyTranscriptPatch -->
-  <string name="morphe_captions_in_pip_title">Mostrar legendas em modo de imagem sobre imagem</string>
+  <string name="morphe_captions_in_pip_title">Legendas no modo imagem sobre imagem</string>
+  <string name="morphe_captions_about_export_title">Exportação de transcrição</string>
+  <string name="morphe_captions_about_export_summary">"Ative a opção Copiar transcrição em Avançado e, em seguida, abra o painel de transcrição do vídeo. Copiar coloca o texto na área de transferência; Exportar salva em TXT, SRT ou WebVTT usando o seletor de documentos do Android.
+
+Uma transcrição deve estar disponível. SRT e WebVTT usam seus carimbos de data/hora disponíveis; os arquivos exportados não reproduzem todos os efeitos visuais do publicador."</string>
   <string name="morphe_copy_transcript_title">Copiar transcrição</string>
+  <string name="morphe_copy_transcript_summary">Adiciona um botão ao painel de transcrição que copia a transcrição no idioma em que o painel abre. Pressione e segure o botão para alterar as opções e o idioma de uma cópia</string>
   <string name="morphe_copy_transcript_copied">Transcrição copiada para a área de transferência</string>
   <string name="morphe_copy_transcript_empty">Nenhuma transcrição disponível</string>
   <string name="morphe_copy_transcript_error">Não foi possível copiar a transcrição</string>
@@ -677,18 +843,69 @@ Para aceder às Definições, ativa o botão de Definições via Navegação →
   <string name="morphe_copy_transcript_timestamps_summary">Cada linha de uma transcrição copiada começa com o seu tempo</string>
   <string name="morphe_copy_transcript_chapters_title">Incluir capítulos</string>
   <string name="morphe_copy_transcript_chapters_summary">Uma transcrição copiada contém o título de cada capítulo antes de suas linhas</string>
+  <string name="morphe_copy_transcript_language_title">Idioma</string>
+  <string name="morphe_copy_transcript_auto_generated">%s (gerado automaticamente)</string>
   <!-- layout.captions.preferredCaptionLanguagePatch -->
   <string name="morphe_preferred_caption_language_title">Idioma de legenda preferido</string>
-  <string name="morphe_preferred_caption_language_summary">Seleciona automaticamente um idioma de legenda para cada vídeo</string>
+  <string name="morphe_preferred_caption_language_summary">Seleciona uma faixa correspondente quando as legendas estão ativadas. Pode usar a tradução automática se uma faixa correspondente não estiver disponível</string>
   <string name="morphe_preferred_caption_language_entry_off">Desativado</string>
+  <string name="morphe_caption_original_language">Idioma original do vídeo</string>
+  <string name="morphe_caption_video_language">Idioma do vídeo</string>
+  <string name="morphe_caption_fallback_language_1_title">Idioma de segunda prioridade</string>
+  <string name="morphe_caption_fallback_language_2_title">Idioma de terceira prioridade</string>
+  <string name="morphe_caption_fallback_language_summary">Para legendas de idioma único, tente corresponder as faixas na ordem de prioridade antes da tradução automática</string>
+  <string name="morphe_caption_favorite_language_1_title">Primeiro idioma de legenda favorito</string>
+  <string name="morphe_caption_favorite_language_2_title">Segundo idioma de legenda favorito</string>
+  <string name="morphe_caption_favorite_language_3_title">Terceiro idioma de legenda favorito</string>
+  <string name="morphe_caption_favorite_language_summary">Move um idioma disponível para o topo do menu de Tradução automática</string>
+  <string name="morphe_caption_show_recent_languages_title">Mostrar idiomas de legenda selecionados recentemente</string>
+  <string name="morphe_caption_show_recent_languages_summary">Exibe até cinco idiomas selecionados manualmente após os favoritos no menu de Tradução automática</string>
+  <string name="morphe_caption_language_order_title">Idiomas preferidos</string>
+  <string name="morphe_caption_language_order_empty">O YouTube escolhe o idioma</string>
+  <string name="morphe_caption_favorites_title">Idiomas favoritos</string>
+  <string name="morphe_caption_favorites_empty">Nenhum idioma favorito</string>
+  <string name="morphe_caption_language_add">Adicionar idioma</string>
+  <string name="morphe_caption_language_up">Mover para cima</string>
+  <string name="morphe_caption_language_down">Mover para baixo</string>
+  <string name="morphe_caption_language_remove">Remover</string>
+  <string name="morphe_caption_language_separator">", "</string>
+  <string name="morphe_caption_translation_menu_title">Menu de Tradução automática</string>
+  <string name="morphe_caption_translation_menu_summary">Favoritos, idiomas recentes e idiomas adicionais</string>
+  <string name="morphe_caption_translation_menu_options">Opções do menu</string>
+  <string name="morphe_caption_translation_menu_recent">Mostrar idiomas recentes</string>
+  <string name="morphe_caption_translation_menu_additional">Mostrar mais idiomas</string>
+  <string name="morphe_caption_favorites_add">Adicionar aos favoritos</string>
+  <string name="morphe_caption_language_search">Pesquisar idiomas</string>
+  <string name="morphe_caption_language_app">Idioma da aplicação</string>
+  <string name="morphe_caption_language_selected">Idiomas selecionados</string>
+  <string name="morphe_caption_language_no_matches">Nenhum idioma correspondente</string>
+  <string name="morphe_caption_language_drag">Arraste para reordenar %s</string>
+  <string name="morphe_caption_language_action">%1$s: %2$s</string>
+  <string name="morphe_caption_language_priority_hint">O seu primeiro idioma disponível é utilizado.</string>
+  <string name="morphe_caption_language_available">Idiomas disponíveis</string>
+  <string name="morphe_caption_language_limit">Até %d idiomas. Remova um para adicionar outro.</string>
+  <string name="morphe_caption_language_modes">Modos de idioma</string>
+  <string name="morphe_caption_language_priority_row">Prioridade %1$d, %2$s</string>
+  <string name="morphe_caption_language_unsaved_title">Alterações não salvas</string>
+  <string name="morphe_caption_language_unsaved_message">Voltar sem salvar as suas preferências de idioma?</string>
+  <string name="morphe_caption_language_discard">Descartar alterações</string>
+  <string name="morphe_caption_menu_favorites_summary">Favoritos: %s</string>
+  <string name="morphe_caption_menu_recent_enabled">Idiomas recentes ativados</string>
+  <string name="morphe_caption_menu_additional_enabled">Mais idiomas ativados</string>
+  <string name="morphe_caption_menu_default">Menu padrão do YouTube</string>
   <!-- layout.captions.stableCaptionBlocksPatch -->
   <string name="morphe_caption_block_translation_failed">Algumas traduções de legendas não estão disponíveis. A exibir legendas disponíveis.</string>
   <string name="morphe_caption_blocks_too_large">Ambos os idiomas de legenda não cabem neste player. A exibir o idioma principal.</string>
   <string name="morphe_dual_captions_enabled_title">Legendas bilíngues</string>
-  <string name="morphe_secondary_caption_language_title">Idioma de legenda secundário</string>
-  <string name="morphe_secondary_caption_language_summary">Exibe um segundo idioma com as legendas e adiciona uma opção de legendas bilíngues ao menu de legendas</string>
+  <string name="morphe_secondary_caption_language_title">Idioma secundário</string>
+  <string name="morphe_secondary_caption_language_summary">Após escolher um idioma, ative as legendas bilíngues no menu de Legendas do player. As faixas carregadas mantêm sua temporização e estilos. Se um serviço externo traduzir as legendas, o aplicativo enviará o texto da legenda para esse serviço.</string>
   <string name="morphe_stable_caption_blocks_title">Blocos de legendas estáveis</string>
-  <string name="morphe_stable_caption_blocks_summary">Agrupa legendas automáticas de idioma único em blocos estáveis e legíveis. Legendas bilíngues sempre usam blocos. Algumas palavras podem aparecer antes de serem faladas</string>
+  <string name="morphe_stable_caption_blocks_summary">Mostrar legendas automáticas como blocos completos</string>
+  <string name="morphe_caption_secondary_picker_hint">Escolha o segundo idioma de legenda. Durante a reprodução, abra o menu de Legendas do player e ative as legendas bilíngues.</string>
+  <string name="morphe_caption_secondary_status_preparing">Preparando segunda legenda...</string>
+  <string name="morphe_caption_secondary_status_unavailable">As legendas secundárias estão indisponíveis</string>
+  <string name="morphe_caption_secondary_status_retry">A segunda tradução da legenda está temporariamente indisponível</string>
+  <string name="morphe_caption_secondary_menu_hint">Ative as legendas bilíngues no menu do reprodutor.</string>
   <!-- layout.captions.transcriptPatch -->
   <string name="morphe_fix_transcript_title">Corrigir transcrição</string>
   <string name="morphe_fix_transcript_summary">Resolve uma falha na verificação de pré-condição que pode impedir o carregamento da transcrição</string>
@@ -854,14 +1071,8 @@ Layout para automóvel
 • Os Shorts abrem no player regular
 • A barra de ação de vídeo antiga sem colapso é exibida"</string>
   <string name="morphe_change_form_factor_car_display_title">Layout automotivo em telas de carros</string>
-  <string name="morphe_change_form_factor_car_display_summary_on">O layout automotivo é usado quando o YouTube é exibido em uma tela de carro, como por meio do Android Auto ou DriveDeck</string>
-  <string name="morphe_change_form_factor_car_display_summary_off">O layout automotivo não é usado em telas de carros</string>
   <string name="morphe_change_form_factor_car_display_any_title">Usar em qualquer tela externa</string>
-  <string name="morphe_change_form_factor_car_display_any_summary_on">Qualquer tela que não seja a tela do telefone é considerada uma tela de carro, incluindo TVs ou monitores</string>
-  <string name="morphe_change_form_factor_car_display_any_summary_off">"Telas de carros são identificadas pelo Android Auto, nomes de tela e o modo de interface do carro. No Android 15 e versões posteriores, o espelhamento de tela via DriveDeck, Gearslip, graphene-auto ou MyCar também é considerado uma tela de carro"</string>
   <string name="morphe_change_form_factor_car_display_hide_navigation_bar_title">Ocultar automaticamente a barra de navegação em telas de carro</string>
-  <string name="morphe_change_form_factor_car_display_hide_navigation_bar_summary_on">A barra de navegação é ocultada em uma tela de carro após não ser usada por um tempo. Deslize para cima a partir da borda inferior para mostrá-la</string>
-  <string name="morphe_change_form_factor_car_display_hide_navigation_bar_summary_off">A barra de navegação é sempre exibida em telas de carro</string>
   <string name="morphe_change_form_factor_car_display_hide_navigation_bar_delay_title">Atraso para ocultar automaticamente</string>
   <string name="morphe_change_form_factor_car_display_hide_navigation_bar_delay_summary">Quanto tempo a barra de navegação permanece após ser exibida ou tocada</string>
   <!-- layout.hide.ambientmode.ambientModePatch -->
@@ -1148,6 +1359,28 @@ Palavras-chave podem ser qualquer texto exibido nos títulos dos vídeos. A pala
   <string name="morphe_hide_stats_hidden_24h_reset_title">Redefinir contador das últimas 24 horas?</string>
   <string name="morphe_hide_stats_hidden_all_title">Vídeos ocultos, total</string>
   <string name="morphe_hide_stats_hidden_all_reset_title">Redefinir o contador total?</string>
+  <string name="morphe_unwatched_videos_screen_title">Vídeos não assistidos</string>
+  <string name="morphe_unwatched_videos_screen_summary">Filtre os vídeos assistidos e escolha onde mostrar a alternância da barra de ferramentas</string>
+  <string name="morphe_hide_watched_videos_title">Ocultar vídeos assistidos</string>
+  <string name="morphe_hide_watched_videos_summary">Ocultar vídeos cujo progresso de exibição atinja a porcentagem selecionada</string>
+  <string name="morphe_watched_video_percentage_title">Porcentagem assistida</string>
+  <string name="morphe_watched_video_percentage_summary">Progresso mínimo de exibição para que um vídeo seja contado como assistido</string>
+  <string name="morphe_unwatched_videos_button_title">Mostrar alternador da barra de ferramentas</string>
+  <string name="morphe_unwatched_videos_button_summary">Alternar entre todos os vídeos e vídeos não assistidos a partir da barra de ferramentas</string>
+  <string name="morphe_unwatched_videos_screens_title">Mostrar o alternador e ativar o filtro</string>
+  <string name="morphe_unwatched_videos_home_title">Ecrã Principal</string>
+  <string name="morphe_unwatched_videos_subscriptions_title">Subscrições</string>
+  <string name="morphe_unwatched_videos_search_title">Resultados da pesquisa</string>
+  <string name="morphe_unwatched_videos_channels_title">Páginas do canal</string>
+  <string name="morphe_unwatched_videos_about_category_title">Sobre vídeos não assistidos</string>
+  <string name="morphe_unwatched_videos_about_summary">"Vídeos são ocultados pela barra de progresso de exibição de sua miniatura
+Vídeos sem barra de progresso são sempre exibidos. Shorts, playlists e mixes nunca são ocultados
+As telas selecionadas são filtradas e mostram o alternador da barra de ferramentas
+O alternador da barra de ferramentas recarrega a página. Após alterar o filtro aqui, atualize ou reabra a página para filtrá-la novamente"</string>
+  <string name="morphe_unwatched_videos_show_all">Mostrar todos os vídeos</string>
+  <string name="morphe_unwatched_videos_chip">Não assistidos</string>
+  <string name="morphe_unwatched_videos_show_unwatched">Mostrar vídeos não assistidos</string>
+  <string name="morphe_unwatched_videos_refresh">Atualize ou reabra esta página para aplicar o filtro de vídeo</string>
   <string name="morphe_hide_videos_by_duration_screen_title">Filtro de duração</string>
   <string name="morphe_hide_videos_by_duration_screen_summary">Ocultar vídeos nos feeds e na pesquisa que sejam demasiado curtos ou demasiado longos</string>
   <string name="morphe_hide_videos_by_duration_about_summary">"Início / Subscrições / Pesquisa são filtrados para ocultar vídeos pela sua duração
@@ -2213,4 +2446,9 @@ Tocar aqui para abrir OpenRouter.ai"</string>
   <string name="morphe_tablet">Tablet</string>
   <!-- 'Watch later' should be translated using the same localized wording YouTube displays for the playlist. -->
   <string name="morphe_watch_later">Ver mais tarde</string>
+  <string name="morphe_get_caption_cookies_loading">Buscando cookies de legenda…</string>
+  <string name="morphe_export_transcript_title">Salvar transcrição</string>
+  <string name="morphe_export_transcript_saved">Transcrição salva</string>
+  <string name="morphe_export_transcript_error">Não foi possível salvar a transcrição</string>
+  <string name="morphe_captions_about_community_ass_summary">As faixas da comunidade ASS/SSA usam a libass para estilos e animações autorais. O layout delas segue o roteiro em vez dos controles de aparência normais. A ausência de fontes pode alterar o resultado. Se as bibliotecas nativas não puderem ser carregadas, como em algumas instalações com root, essas faixas não serão listadas.</string>
 </resources>

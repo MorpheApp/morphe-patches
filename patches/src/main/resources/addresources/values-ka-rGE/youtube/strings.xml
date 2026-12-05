@@ -635,12 +635,28 @@ Second \"item\" text"</string>
   <string name="morphe_player_control_buttons_background_opacity_title">მართვის ღილაკების ფონის გამჭვირვალობა</string>
   <string name="morphe_player_control_buttons_background_opacity_summary">დაარეგულირეთ ფონის გამჭვირვალობა პლეერის მართვის ღილაკებისა და დროის ზოლის უკან (0 არის უხილავი, 100 არის სრულად გაუმჭვირვალე)</string>
   <!-- layout.captions.autoCaptionsPatch -->
-  <string name="morphe_auto_captions_style_title">ავტომატური სუბტიტრების ხილვადობა</string>
+  <string name="morphe_auto_captions_style_title">ავტომატური სუბტიტრები</string>
   <string name="morphe_auto_captions_style_entry_default">ნაგულისხმები</string>
   <string name="morphe_auto_captions_style_entry_1">ყოველთვის ჩვენება</string>
   <string name="morphe_auto_captions_style_entry_2">არასოდეს აჩვენოს</string>
   <string name="morphe_auto_captions_style_entry_3">ჩვენება ხმის ჩართვისას</string>
   <string name="morphe_auto_captions_style_entry_4">აჩვენოს ხმის გათიშვისას</string>
+  <string name="morphe_caption_known_audio_languages_title">ცნობილი ენები</string>
+  <string name="morphe_caption_known_audio_languages_summary">დამალეთ ავტომატური სუბტიტრები იმ ენებისთვის, რომლებიც გესმით.</string>
+  <string name="morphe_auto_captions_style_summary">რეჟიმის არჩევა ვრცელდება ვიდეოებსა და Shorts-ებზე. თითოეულ მათგანს მოგვიანებით შეცვლილი სუბტიტრები ცალ-ცალკე Remembering-ს აქვს.</string>
+  <string name="morphe_caption_shorts_mode_migrated">Shorts ახლა იყენებს ამ რეჟიმს, სანამ სუბტიტრების შესახებ არჩევანს არ გააკეთებთ.</string>
+  <string name="morphe_shorts_auto_captions_style_title">Shorts-ის ავტომატური სუბტიტრების ხილვადობა</string>
+  <string name="morphe_shorts_auto_captions_style_entry_inherit">ისეთივე, როგორც ჩვეულებრივი ვიდეოებისთვის</string>
+  <string name="morphe_caption_known_languages_empty">ცნობილი ენები არ არის არჩეული</string>
+  <string name="morphe_caption_reset_cc_title">მინიმალური სუბტიტრების არჩევანის განახლება</string>
+  <string name="morphe_caption_reset_cc_summary">წაშალეთ შენახული არჩევანი ჩართვასა და გამორთვას შორის და დაუბრუნდით ხილვადობის მიმდინარე რეჟიმს</string>
+  <string name="morphe_caption_reset_watch_cc">წაშალეთ არჩევანი ვიდეოებისთვის</string>
+  <string name="morphe_caption_reset_shorts_cc">წაშალეთ არჩევანი Shorts-ისთვის</string>
+  <string name="morphe_caption_visibility_reset_hint">რეჟიმის შეცვლა წაშლის ვიდეოებისა და Shorts-ის სუბტიტრების შენახულ მექანიკურ არჩევანს.</string>
+  <string name="morphe_caption_known_picker_hint">დამალეთ ავტომატური სუბტიტრები, როდესაც აუდიო იმ ენაზეა, რომელსაც აქ აირჩევთ.</string>
+  <string name="morphe_caption_reset_cc_empty">სუბტიტრების მექანიკური არჩევანი არ არის შენახული</string>
+  <string name="morphe_caption_reset_watch_done">ვიდეოები იყენებენ სუბტიტრების ხილვადობის მიმდინარე რეჟიმს</string>
+  <string name="morphe_caption_reset_shorts_done">Shorts იყენებს სუბტიტრების ხილვადობის მიმდინარე რეჟიმს</string>
   <!-- layout.captions.autoTranslateCaptionsPatch -->
   <string name="morphe_auto_translate_additional_languages_title">ავტომატური თარგმანის დამატებითი ენები</string>
   <string name="morphe_auto_translate_additional_languages_summary">ამატებს მეტ ენას ავტომატური თარგმანის მენიუში</string>
@@ -662,12 +678,162 @@ Second \"item\" text"</string>
   <string name="morphe_captions_advanced_summary">ქუქი-ფაილების და ტრანსკრიპტის პარამეტრები</string>
   <string name="morphe_captions_languages_title">ენა და თარგმნა</string>
   <string name="morphe_captions_presentation_title">გარეგნობა და ქცევა</string>
+  <string name="morphe_caption_visibility_group_title">ხილვადობა</string>
+  <string name="morphe_caption_languages_group_title">ენები</string>
+  <string name="morphe_caption_visibility_explanation">ვრცელდება ვიდეოებსა და Shorts-ზე. სუბტიტრების მანუალური არჩევანი დამახსოვრდება ცალკე და ექნება პრიორიტეტი, სანამ ამ რეჟიმს შეცვლით.</string>
+  <string name="morphe_community_captions_title">ჩართეთ საზოგადოების სუბტიტრები</string>
+  <string name="morphe_community_captions_summary">გაგზავნეთ YouTube ვიდეოს მიმდინარე ID NekoCap-ზე საჯარო სუბტიტრების მოსაძებნად. სუბტიტრების შინაარსი ჩამოიტვირთება მხოლოდ მას შემდეგ, რაც ტრეკს აირჩევთ.</string>
+  <string name="morphe_community_captions_provider">NekoCap</string>
+  <string name="morphe_community_captions_track">%1$s · %2$s\n%3$s · %4$d მოწონება</string>
+  <string name="morphe_community_captions_unknown_author">უცნობი მთარგმნელი</string>
+  <string name="morphe_community_captions_verified">ვერიფიცირებული</string>
+  <string name="morphe_community_captions_unverified">უვერიფიკატო</string>
+  <string name="morphe_community_captions_active">NekoCap · %1$s</string>
+  <string name="morphe_community_captions_selected">შერჩეული · %1$s</string>
+  <string name="morphe_community_captions_no_video">გააქტიურეთ საზოგადოების სუბტიტრები და გახსენით ვიდეო პლეერში.</string>
+  <string name="morphe_community_captions_no_tracks">NekoCap-ის ტრეკები ჯერჯერობით არ არის ხელმისაწვდომი. დაელოდეთ აღმოჩენას და სცადეთ மீண்டும்.</string>
+  <string name="morphe_community_captions_off">გამორთეთ NekoCap</string>
+  <string name="morphe_community_captions_loading">საზოგადოების სუბტიტრების ჩატვირთვა...</string>
+  <string name="morphe_community_captions_raw_format">ეს NekoCap ტრეკი იყენებს სუბტიტრების የማይაჭერ ფაილის ფორმატს. მიმდინარე სუბტიტრები შენარჩუნდება.</string>
+  <string name="morphe_community_captions_error">საზოგადოების სუბტიტრების ჩატვირთვა ვერ მოხერხდა. მიმდინარე სუბტიტრები შენარჩუნდება.</string>
+  <string name="morphe_community_captions_ready">ამ ვიდეოსთვის დაყენებულია საზოგადოების სუბტიტრები</string>
+  <string name="morphe_captions_about_visibility_title">ავტომატური ხილვადობა</string>
+  <string name="morphe_captions_about_visibility_summary">"აირჩიეთ, სუბტიტრები მიჰყვეს YouTube-ს, ყოველთვის გამოჩნდეს, იყოს გამორთული, თუ გამოჩნდეს მხოლოდ მაშინ, როდესაც აუდიო ჩუმად არის ან ჩართულია.
+
+თქვენი CC-ის მანუალური არჩევანი პრიორიტეტულია და ცალკვევრად ინახება Watch-ისა და Shorts-ისთვის. გამოიყენეთ \"მანუალური სუბტიტრების არჩევანის განახლება\", რათა წაშალოთ ნებისმიერი შენახული არჩევანი ავტომატური რეჟიმის შეცვლის გარეშე. სხვა რეჟიმის არჩევა შლის ორივე შენახულ არჩევანს."</string>
+  <string name="morphe_captions_about_languages_title">ენის პარამეტრები</string>
+  <string name="morphe_captions_about_languages_summary">"მოაწყვეტინეთ სასურველი ენები პრიორიტეტულობის მიხედვით. გამოიყენება პირველი ხელმისაწვდომი არჩევანი. აპლიკაციის ენა მიყვება თქვენი აპლიკაციის მიმდინარე ენას; ვიდეოს ორიგინალი ენა მიყვება ვიდეოს და არა ფიქსირებულ ენას.
+
+ცნობილი ენების შემთხვევაში, ავტომატურად ჩართული სუბტიტრები იმალება, როდესაც დადასტურდება, რომ მიმდინარე აუდიოს ენა არის თქვენთვის გასაგები. ეს მოიცავს მხარდაჭერილა დუბლირებულ აუდიოს.
+
+გამოიყენეთ ავტო-თარგმანის მენიუ ფავორიტების მოსაწყობად და იმის ასარჩევად, გამოჩნდეს თუ არა ბოლოდროინდელი ან დამატებითი ენები. შეინახეთ ენის ცვლილებები გასვლამდე."</string>
+  <string name="morphe_captions_about_bilingual_title">ორენოვანი სუბტიტრები</string>
+  <string name="morphe_captions_about_bilingual_summary">"აირჩიეთ მეორადი ენა, შემდეგ კი ჩართეთ ორენოვანი სუბტიტრები ვიდეოს სუბტიტრების მენიუში. ორივე ნაბიჯია საჭირო ორი ენის საჩვენებლად.
+
+გამოიყენება ატვირთული ტრეკი ან YouTube-ის თარგმანი, თუ ისინი ხელმისაწვდომია. ატვირთული ტრეკები ინარჩუნებენ თავიანთ ტაიმინგსა და სტილებს. მეორე ენის მოწოდება ასევე შეუძლია გარე თარგმანის პროვაიდერს; ამ შემთხვევაში სუბტიტრების ტექსტი იგზავნება არჩეულ სერვისში.
+
+სტატუსის შეტყობინებები გატყობინებთ, როდესაც მეორე ენა მზადდება ან недоступებელია."</string>
+  <string name="morphe_captions_about_stable_title">სუბტიტრების სტაბილური ბლოკები</string>
+  <string name="morphe_captions_about_stable_summary">"ჩართეთ სუბტიტრების სტაბილური ბლოკები, რათა მხარდაჭერილ ავტომატურ სუბტიტრებს სრულ ბლოკებად చაიკითხოთ და არა ხშირად ცვალებად ფრაგმენტებად. ბლოკები მიყვება ორიგინალი სუბტიტრების ტაიმინგს, მათ შორის გადახვევის შემდეგაც.
+
+იქ, სადაც ტაიმინგი ამის საშუალებას იძლევა, ბლოკები თავსდება ორ ხაზში ტექსტის ამოღების ან თქვენ მიერ არჩეული ფონტის ზომის შემცირების გარეშე. ატვირთული სუბტიტრები ინარჩუნებენ თავიანთ ორიგინალ განლაგებას."</string>
+  <string name="morphe_captions_about_appearance_title">გარეგნობა და განლაგება</string>
+  <string name="morphe_captions_about_appearance_summary">"გახსენით სუბტიტრების პერსონალიზაცია, ან ზომა და სტილი პლეერის მენიუში. ცვლილებები ინახება ავტომატურად. ცალმხრივი და ორენოვანი პროფილები დამოუკიდებელია. ორენოვან რეჟიმში გამოიყენეთ საერთო სტილი ან მოახდინეთ პირველადი და მეორადი სტილების ცალკე პერსონალიზაცია; დაცილება და ჩვენების თანამიმდევრობა რჩება საერთო.
+
+მოარგეთ ზომა, ფონტი, ფერები, გამჭვირვალობა, ტექსტის კიდეები და ფონი. ავტომატური სიგანე ერჩევს წაკითხვად სიგანეს მხარდაჭერილ სტაბილურ ბლოკებს; მანუალური სიგანე განსაზღვრავს მაქსიმუმს. ავტომატური პოზიცია ინარჩუნებს პლეერის განლაგებას. მანუალური პოზიციით გადააადგილეთ ჩვეულებრივი სუბტიტრები პლეერის უსაფრთხო არეალში, სრულეკრანიანი შავი ზოლების ჩათვლით. ავტომატური კონტროლის გამორთვა აღადგენს მის ბოლო მანუალურ მნიშვნელობას.
+
+Android-ის ხელმისაწვდომობის პარამეტრებმა და გამომცემლის მიერ განზრახ განსაზღვრულმა განლაგებამ შესაძლოა პრიორიტეტი მიიღოს. განის resets გაძლევთ საშუალებას აირჩიოთ თქვენი პროფილისთვის შესაბამისი მასშტაბი."</string>
+  <string name="morphe_captions_about_publisher_title">გამომცემლის ფორმატირება</string>
+  <string name="morphe_captions_about_publisher_summary">"მხარდაჭერილი ატვირთული სუბტიტრები ინარჩუნებენ თავიანთ ფონტებს, ტექსტის ფარდობით ზომებს, ფერებს, გამჭვირვალობას, ფონებს, ტექსტის კიდეებსა და განლაგებას, მათ შორის განსხვავებებს ერთი ხაზის ფარგლებში. რუბის (Ruby) ჩანაწერები, ვერტიკალური ტექსტი, შეტრიალებული სიმბოლოები და შეკუმშული ტექსტი დაცულია მხარდაჭერილ კომბინაციებში.
+
+კარაოკესა და ანიმაციის ცვლილებები მიყვება სუბტიტრებთან ერთად მოწოდებულ ვადებს. მხარდაჭერილობის არმქონე კომბინაციების შემთხვევაში გამოიყენება პლეერის ორიგინალი რენდერინგი ან წაკითხვადი ალტერნატივა."</string>
+  <string name="morphe_captions_about_playback_title">დაკვრის რეჟიმები</string>
+  <string name="morphe_captions_about_playback_summary">"სუბტიტრები მიყვება პლეერს გადამ winding-ისას ან სრული ეკრანის რეჟიმზე გადართვისას. მინი-პლეერის მხარდაჭერა დამოკიდებულია YouTube-ის ვერსიაზე. ჩართეთ სუბტიტრები სურათის სურათში მხარდაჭერილ PiP დაკვრისას.
+
+კომპაქტური პლეერი შესაძლოა აჩვენებდეს მხოლოდ ძირითად ენას, თუ ორივე ენა არ ეტევა."</string>
+  <string name="morphe_captions_about_limitations_title">შეზღუდვები</string>
+  <string name="morphe_captions_about_limitations_summary">"სუბტიტრებისა და თარგმანის ხელმისაწვდომობა დამოკიდებულია ვიდეოსა და არჩეულ სერვისზე. მეორე ენის გამოჩენას შესაძლოა დასჭირდეს დრო ან ის შეიძლება იყოს მიუწვდომელი.
+
+სტაბილური ბლოკები შესაძლოა გადააჭარბოს ორ ხაზს ან დაუბრუნდეს პლეერის ორიგინალ სუბტიტრებს, როდესაც ტაიმინგი, სივრცე ან ტრეკის მოცულობა ხელს უშლის უსაფრთხო დაჯგუფებას.
+
+ზოგიერთი გადამლაგებული ფენა, კიდის ეფექტები, ფანჯრის ჩარჩოები და გაფართოებული ტიპოგრაფია მხოლოდ ნაწილობრივ არის მხარდაჭერილი. ხელმისაწვდომი ფუნქციები ასევე დამოკიდებულია YouTube-ის ვერსიასა და დაკვრის რეჟიმზე."</string>
+  <string name="morphe_captions_about_community_title">საზოგადოებრივი სუბტიტრები</string>
+  <string name="morphe_captions_about_community_summary">"გააქტიურეთ საზოგადოებრივი სუბტიტრები, რათა ვიდეოს მიმდინარე ID-ის გამოყენებით მოიძიოთ საჯარო ტრეკები NekoCap-ზე. ტრეკების პოვნის შემთხვევაში, NekoCap გამოჩნდება ვიდეოს სუბტიტრების მენიუში. შეამოწმეთ ენა და მთარგმნელი, შემდეგ აირჩიეთ ტრეკი ჩამოსატვირთად და გასაშვებად.
+
+საზოგადოებრივი სუბტიტრები ვიდეოს სინქრონულად ისმის მაშინაც კი, როდესაც YouTube CC გამორთულია ან YouTube-ის სუბტიტრების ტრეკი არ არის ხელმისაწვდომი. მათ გასაჩერებლად გამოიყენეთ გამორთვა (Off) ან გამორთეთ NekoCap.
+
+ძიებისას იგზავნება მხოლოდ ვიდეოს ID და არა YouTube-ის ქუქი-ფაილები ან ანგარიშის მონაცემები. სუბტიტრების შინაარსი ჩამოიტვირთება მხოლოდ მას შემდეგ, რაც აირჩევთ ტრეკს. ეს ექსპერიმენტული ფუნქცია განკუთვნილია Watch პლეერისთვის და დამოკიდებულია NekoCap-ის ხელმისაწვდომობაზე."</string>
   <!-- layout.captions.captionViewportPatch -->
   <string name="morphe_caption_scale_title">სუბტიტრების ზომა</string>
   <string name="morphe_caption_scale_summary">ვრცელდება როგორც ერთენოვან, ისე ორენოვან სუბტიტრებზე</string>
+  <string name="morphe_caption_appearance_group_title">გარეგნობა და ქცევა</string>
+  <string name="morphe_caption_appearance_editor_title">სუბტიტრების პერსონალიზაცია</string>
+  <string name="morphe_caption_width_title">სიგანე</string>
+  <string name="morphe_caption_size_slider_title">ზომა</string>
+  <string name="morphe_caption_position_slider_title">პოზიცია</string>
+  <string name="morphe_caption_position_automatic">YouTube (ავტომატური)</string>
+  <string name="morphe_caption_appearance_style">სტილი</string>
+  <string name="morphe_caption_appearance_style_summary">Android-ის სუბტიტრების სტილები პრიორიტეტულია. ფერი და გამჭვირვალობა შეიძლება ცალკე იქნას მემკვიდრეობით.</string>
+  <string name="morphe_caption_appearance_back">უკან</string>
+  <string name="morphe_caption_appearance_layout">განლაგება</string>
+  <string name="morphe_caption_appearance_background">ფონი</string>
+  <string name="morphe_caption_appearance_edge">კიდე</string>
+  <string name="morphe_caption_appearance_profile_single">ერთი</string>
+  <string name="morphe_caption_appearance_profile_bilingual">ორენოვანი</string>
+  <string name="morphe_caption_appearance_primary">მთავარი</string>
+  <string name="morphe_caption_appearance_secondary">დამხმარე</string>
+  <string name="morphe_caption_appearance_independent">მოარგეთ თითოეული ენა ინდივიდუალურად</string>
+  <string name="morphe_caption_appearance_match_primary">მੁდაბამობა მთავარ სუბტიტრებთან</string>
+  <string name="morphe_caption_appearance_automatic_width">ავტომატური სიგანე</string>
+  <string name="morphe_caption_appearance_automatic_position">ავტომატური პოზიცია</string>
+  <string name="morphe_caption_appearance_gap">დაშორება ენებს შორის (dp)</string>
+  <string name="morphe_caption_appearance_primary_below">მთავარი ქვემოთ</string>
+  <string name="morphe_caption_appearance_primary_above">მთავარი ზემოთ</string>
+  <string name="morphe_caption_appearance_none">არცერთი</string>
+  <string name="morphe_caption_appearance_accessibility">Android-ის სუბტიტრების პარამეტრებმა შესაძლოა გადაფაროს თქვენი არჩევანი.</string>
+  <string name="morphe_caption_menu_appearance_title">ზომა და სტილი</string>
+  <string name="morphe_caption_menu_appearance_summary">სუბტიტრების ზომის, ფერებისა და სტილის შეცვლა</string>
+  <string name="morphe_caption_appearance_editor_summary">ზომის, ფერებისა და ბილინგვალური სტილების შეცვლა</string>
+  <string name="morphe_caption_appearance_default_opacity">გამოიყენეთ ნაგულისხმევი გამჭვირვალობა</string>
+  <string name="morphe_caption_appearance_opacity">გაუმჭვირვალობა</string>
+  <string name="morphe_caption_appearance_shared_layout">გაზიარებული განლაგება</string>
+  <string name="morphe_caption_appearance_bottom">ქვემოთ</string>
+  <string name="morphe_caption_appearance_top">ზემოთ</string>
+  <string name="morphe_caption_appearance_accessibility_override">შეცვლილია Android-ის სუბტიტრების პარამეტრებით.</string>
+  <string name="morphe_caption_appearance_auto_save">ცვლილებები ინახება ავტომატურად</string>
+  <string name="morphe_caption_appearance_reset_primary">ძირითადი სტილის აღდგენა</string>
+  <string name="morphe_caption_appearance_reset_secondary">მეორადული სტილის აღდგენა</string>
+  <string name="morphe_caption_appearance_reset_bilingual">მთლიანი ორენოვანი პროფილის აღდგენა</string>
+  <string name="morphe_caption_appearance_reset_single">ერთი პროფილის აღდგენა</string>
+  <string name="morphe_caption_appearance_reset_primary_detail">აღადგინეთ პირველადი ტექსტის, ზომის, ხაზის ფონისა და კიდის ნაგებად პარამეტრები. საერთო პარამეტრები და მეორადი გარეგნული მხარე უცვლელი რჩება.</string>
+  <string name="morphe_caption_appearance_reset_secondary_detail">აღადგინეთ მეორადი ტექსტის, ზომის, ხაზის ფონისა და კიდის ნაგებად პარამეტრები. საერთო პარამეტრები და პირველადი გარეგნული მხარე უცვლელი რჩება.</string>
+  <string name="morphe_caption_appearance_reset_profile_detail">აღადგინეთ ამ პროფილის ყველა პარამეტრი ნაგებად მნიშვნელობებზე.</string>
+  <string name="morphe_caption_appearance_shared_window">ფანჯრის ფონი (საერთო)</string>
+  <string name="morphe_caption_appearance_matches_primary">ემთხვევა პირველადს (%s)</string>
+  <string name="morphe_caption_appearance_matches_primary_style">ემთხვევა პირველად სტილს</string>
+  <string name="morphe_caption_appearance_edge_default_detail">ნაგებადი (გამოიყენეთ ორიგინალი კიდე)</string>
+  <string name="morphe_caption_appearance_font">ფონტის ოჯახი</string>
+  <string name="morphe_caption_appearance_text_color">ტექსტის ფერი</string>
+  <string name="morphe_caption_appearance_text_opacity">ტექსტის გამჭვირვალობა</string>
+  <string name="morphe_caption_appearance_line_color">ხაზის ფონის ფერი</string>
+  <string name="morphe_caption_appearance_line_opacity">ხაზის ფონის გამჭვირვალობა</string>
+  <string name="morphe_caption_appearance_window_color">ფანჯრის ფონის ფერი</string>
+  <string name="morphe_caption_appearance_window_opacity">ფანჯრის ფონის გამჭვირვალობა</string>
+  <string name="morphe_caption_appearance_shadow">კიდის ეფექტი</string>
+  <string name="morphe_caption_appearance_shadow_color">კიდის ფერი</string>
+  <string name="morphe_caption_appearance_outline">კონტურის ხაზი</string>
+  <string name="morphe_caption_appearance_text_group">ტექსტი</string>
+  <string name="morphe_caption_appearance_line_group">ხაზის ფონი</string>
+  <string name="morphe_caption_appearance_window_group">ფანჯრის ფონი</string>
+  <string name="morphe_caption_appearance_edge_group">ტექსტის კიდი</string>
+  <string name="morphe_caption_appearance_inherit">მემკვიდრეობითობით</string>
+  <string name="morphe_caption_appearance_default">ნაგულისხმები</string>
+  <string name="morphe_caption_appearance_sans_serif">Sans serif</string>
+  <string name="morphe_caption_appearance_serif">Serif</string>
+  <string name="morphe_caption_appearance_monospace">მონოსპეისური</string>
+  <string name="morphe_caption_appearance_condensed">კონდენსირებული</string>
+  <string name="morphe_caption_appearance_hard_shadow">მკვეთრი ჩრდილი</string>
+  <string name="morphe_caption_appearance_soft_shadow">რბილი ჩრდილი</string>
+  <string name="morphe_caption_appearance_white">თეთრი</string>
+  <string name="morphe_caption_appearance_black">შავი</string>
+  <string name="morphe_caption_appearance_yellow">ყვითელი</string>
+  <string name="morphe_caption_appearance_cyan">ციანა</string>
+  <string name="morphe_caption_appearance_green">მწვანე</string>
+  <string name="morphe_caption_appearance_red">წითელი</string>
+  <string name="morphe_caption_appearance_blue">ლურჯი</string>
+  <string name="morphe_caption_appearance_single">ცალკეული სუბტიტრები</string>
+  <string name="morphe_caption_preview_primary">ტბა ამ დილას მშვიდია.</string>
+  <string name="morphe_caption_preview_secondary">ტბა მშვიდია ამ დილას.</string>
+  <string name="morphe_caption_vertical_offset_title">სუბტიტრების ვერტიკალური зміწევა</string>
+  <string name="morphe_caption_vertical_offset_summary">დადებითი მნიშვნელობები სუბტიტრებს ზემოთ სწევს ჩვეულებრივ დამთვრევში. განის resetting აღადგენს საწყის პოზიციას</string>
   <!-- layout.captions.copyTranscriptPatch -->
-  <string name="morphe_captions_in_pip_title">სუბტიტრების ჩვენება სურათში-სურათის რეჟიმში</string>
+  <string name="morphe_captions_in_pip_title">სუბტიტრები სურათში სურათის რეჟიმში</string>
+  <string name="morphe_captions_about_export_title">ტრანსკრიპტის ექსპორტი</string>
+  <string name="morphe_captions_about_export_summary">"გააქტიურეთ \"ტრანსკრიპტის კოპირება\" Advanced განყოფილებაში, შემდეგ გახსენით ვიდეოს ტრანსკრიპტის პანელი. Copy ანაბარზე ანთავსებს ტექსტს; Export კი ინახავს TXT, SRT ან WebVTT ფაილებს Android-ის დოკუმენტების ამ chọn-ის გამოყენებით.
+
+ტრანსკრიპტი ხელმისაწვდომი უნდა იყოს. SRT და WebVTT იყენებენ არსებულ დროის აღნიშვნებს; ექსპორტირებული ფაილები არ აღადგენს გამომტებლის ყველა ვიზუალურ ეფექტს."</string>
   <string name="morphe_copy_transcript_title">ტრანსკრიპტის კოპირება</string>
+  <string name="morphe_copy_transcript_summary">ამატებს ღილაკს ტრანსკრიპტის პანელზე, რომელიც აკოპირებს ტრანსკრიპტს იმ ენაზე, რომლითაც პანელი იხსნება. ღილაკზე გრძელად დაჭერით შეცვალეთ ერთი ასლის ოფციები და ენა</string>
   <string name="morphe_copy_transcript_copied">ტრანსკრიპტი დაკოპირდა ბუფერში</string>
   <string name="morphe_copy_transcript_empty">ტრანსკრიპტი ხელმისაწვდომი არ არის</string>
   <string name="morphe_copy_transcript_error">ტრანსკრიპტის კოპირება ვერ მოხერხდა</string>
@@ -677,18 +843,69 @@ Second \"item\" text"</string>
   <string name="morphe_copy_transcript_timestamps_summary">გკოპირებული ტრანსკრიპტის თითოეული ხაზი იწყება მისი დროით</string>
   <string name="morphe_copy_transcript_chapters_title">თავების ჩართვა</string>
   <string name="morphe_copy_transcript_chapters_summary">გკოპირებულ ტრანსკრიპტს თითოეული თავის სათაური ახლავს შესაბამის სტრიქონებს</string>
+  <string name="morphe_copy_transcript_language_title">ენა</string>
+  <string name="morphe_copy_transcript_auto_generated">%s (ავტომატურად გენერირებული)</string>
   <!-- layout.captions.preferredCaptionLanguagePatch -->
   <string name="morphe_preferred_caption_language_title">სუბტიტრების სასურველი ენა</string>
-  <string name="morphe_preferred_caption_language_summary">ავტომატურად ირჩევს სუბტიტრების ენას თითოეული ვიდეოსთვის</string>
+  <string name="morphe_preferred_caption_language_summary">ერჩევს შესაბამის ტრეკს, როდესაც სუბტიტრები ჩართულია. შეუძლია გამოიყენოს ავტომატური თარგმანი, თუ შესაბამისი ტრეკი недоступებელია</string>
   <string name="morphe_preferred_caption_language_entry_off">გამორთვებული</string>
+  <string name="morphe_caption_original_language">ვიდეოს ორიგინალი ენა</string>
+  <string name="morphe_caption_video_language">ვიდეოს ენა</string>
+  <string name="morphe_caption_fallback_language_1_title">მეორადი პრიორიტეტის ენა</string>
+  <string name="morphe_caption_fallback_language_2_title">მესამე პრიორიტეტის ენა</string>
+  <string name="morphe_caption_fallback_language_summary">ერთენოვანი სუბტიტრებისთვის, სცადეთ შესაბამისი ტრეკების მოძებნა პრიორიტეტების მიხედვით, სანამ ავტომატურ თარგმნას გამოიყენებთ</string>
+  <string name="morphe_caption_favorite_language_1_title">სუბტიტრების პირველი საყვარელი ენა</string>
+  <string name="morphe_caption_favorite_language_2_title">სუბტიტრების მეორე საყვარელი ენა</string>
+  <string name="morphe_caption_favorite_language_3_title">სუბტიტრების მესამე საყვარელი ენა</string>
+  <string name="morphe_caption_favorite_language_summary">გადააქვს ხელმისაწვდომი ენა ავტომატური თარგმანის მენიუს სათავეში</string>
+  <string name="morphe_caption_show_recent_languages_title">სუბტიტრების ახლახან არჩეული ენების ჩვენება</string>
+  <string name="morphe_caption_show_recent_languages_summary">ავტომატური თარგმანის მენიუში, საყვარელი ენების შემდეგ, აჩვენებს ხელით არჩეულ მაქსიმუმ ხუთ ენას</string>
+  <string name="morphe_caption_language_order_title">გირჩეული ენები</string>
+  <string name="morphe_caption_language_order_empty">ენას YouTube ირჩევს</string>
+  <string name="morphe_caption_favorites_title">საყვარელი ენები</string>
+  <string name="morphe_caption_favorites_empty">საყვარელი ენები არ არის</string>
+  <string name="morphe_caption_language_add">ენის დამატება</string>
+  <string name="morphe_caption_language_up">ზემოთ გადატანა</string>
+  <string name="morphe_caption_language_down">ქვემოთ გადატანა</string>
+  <string name="morphe_caption_language_remove">წაშლა</string>
+  <string name="morphe_caption_language_separator">", "</string>
+  <string name="morphe_caption_translation_menu_title">ავტომატური თარგმანის მენიუ</string>
+  <string name="morphe_caption_translation_menu_summary">ფავორიტები, ბოლო გამოყენებული ენები და დამატებითი ენები</string>
+  <string name="morphe_caption_translation_menu_options">მენიუს ოფციები</string>
+  <string name="morphe_caption_translation_menu_recent">ბოლო გამოყენებული ენების ჩვენება</string>
+  <string name="morphe_caption_translation_menu_additional">მეტი ენის ჩვენება</string>
+  <string name="morphe_caption_favorites_add">დამატება ფავორიტებში</string>
+  <string name="morphe_caption_language_search">ენების ძებნა</string>
+  <string name="morphe_caption_language_app">აპლიკაციის ენა</string>
+  <string name="morphe_caption_language_selected">შერჩეული ენები</string>
+  <string name="morphe_caption_language_no_matches">შესაბამისი ენები ვერ მოიძებნა</string>
+  <string name="morphe_caption_language_drag">გადაადგილეთ თანმიმდევრობის შესაცვლელად %s</string>
+  <string name="morphe_caption_language_action">%1$s: %2$s</string>
+  <string name="morphe_caption_language_priority_hint">გამოიყენება თქვენი პირველი ხელმისაწვდომი ენა.</string>
+  <string name="morphe_caption_language_available">ხელმისაწვდომი ენები</string>
+  <string name="morphe_caption_language_limit">მაქსიმუმ %d ენა. წაშალეთ ერთი, რათა დაამატოთ სხვა.</string>
+  <string name="morphe_caption_language_modes">ენის რეჟიმები</string>
+  <string name="morphe_caption_language_priority_row">პრიორიტეტი %1$d, %2$s</string>
+  <string name="morphe_caption_language_unsaved_title">შეუნახავი ცვლილებები</string>
+  <string name="morphe_caption_language_unsaved_message">გსურთ უკან დაბრუნება ენის პარამეტრების შენახვის გარეშე?</string>
+  <string name="morphe_caption_language_discard">ცვლილებების უგულებელყოფა</string>
+  <string name="morphe_caption_menu_favorites_summary">ფავორიტები: %s</string>
+  <string name="morphe_caption_menu_recent_enabled">ბოლო გამოყენებული ენები ჩართულია</string>
+  <string name="morphe_caption_menu_additional_enabled">დამატებითი ენები ჩართულია</string>
+  <string name="morphe_caption_menu_default">YouTube-ის ნაგულისხმევი მენიუ</string>
   <!-- layout.captions.stableCaptionBlocksPatch -->
   <string name="morphe_caption_block_translation_failed">სუბტიტრების ზოგიერთი თარგმანი მიუწვდომელია. ნაჩვენებია ხელმისაწვდომი სუბტიტრები.</string>
   <string name="morphe_caption_blocks_too_large">სუბტიტრების ორივე ენა არ ეტევა ამ პლეიერში. ნაჩვენებია ძირითადი ენა.</string>
   <string name="morphe_dual_captions_enabled_title">ორენოვანი სუბტიტრები</string>
-  <string name="morphe_secondary_caption_language_title">სუბტიტრების მეორადი ენა</string>
-  <string name="morphe_secondary_caption_language_summary">სუბტიტრებთან ერთად აჩვენებს მეორე ენას და სუბტიტრების მენიუში ამატებს ორენოვანი სუბტიტრების გადამრთველს</string>
+  <string name="morphe_secondary_caption_language_title">მეორადი ენა</string>
+  <string name="morphe_secondary_caption_language_summary">ენის არჩევის შემდეგ, ჩართეთ ორენოვანი სუბტიტრები პლეერის სუბტიტრების მენიუში. ატვირთული ტრეკები ინარჩუნებენ თავიანთ ტაიმინგებსა და სტილებს. თუ სუბტიტრებს გითარგმნით გარე სერვისი, აპლიკაცია სუბტიტრების ტექსტს ამ სერვისს გადასცემს.</string>
   <string name="morphe_stable_caption_blocks_title">სუბტიტრების სტაბილური ბლოკები</string>
-  <string name="morphe_stable_caption_blocks_summary">აჯგუფებს ერთენოვან ავტომატურ სუბტიტრებს სტაბილურ, წაკითხვად ბლოკებად. ორენოვანი სუბტიტრები ყოველთვის იყენებენ ბლოკებს. ზოგიერთი სიტყვა შესაძლოა გამოჩნდეს მანამ, სანამ წარმოითქმება</string>
+  <string name="morphe_stable_caption_blocks_summary">ავტომატური სუბტიტრების ჩვენება სრული ბლოკების სახით</string>
+  <string name="morphe_caption_secondary_picker_hint">აირჩიეთ სუბტიტრების მეორე ენა. დაკვრისას გახსენით პლეიერის სუბტიტრების მენიუ და ჩართეთ ორენოვანი სუბტიტრები.</string>
+  <string name="morphe_caption_secondary_status_preparing">მეორე სუბტიტრების მომზადება...</string>
+  <string name="morphe_caption_secondary_status_unavailable">მეორე სუბტიტრები недоступებელია</string>
+  <string name="morphe_caption_secondary_status_retry">სუბტიტრების მეორე თარგმანი დროებით მიუწვდომელია</string>
+  <string name="morphe_caption_secondary_menu_hint">ჩართეთ ორენოვანი სუბტიტრები პლეერის მენიუში.</string>
   <!-- layout.captions.transcriptPatch -->
   <string name="morphe_fix_transcript_title">ტრანსკრიპტის გასწორება</string>
   <string name="morphe_fix_transcript_summary">ასწორებს წინაპირობის შემოწმების შეცდომას, რომელმაც შესაძლოა ტრანსკრიპტის ჩატვირთვა შეაფერხოს</string>
@@ -854,14 +1071,8 @@ Second \"item\" text"</string>
 • Shorts იხსნება ჩვეულებრივ პლეერში
 • ჩანს ვიდეოს ძველი მოქმედებების პანელი, რომელიც არ არის ჩაკეცილი"</string>
   <string name="morphe_change_form_factor_car_display_title">ავტომობილის განლაგება ავტომობილის ეკრანებზეdoFilter</string>
-  <string name="morphe_change_form_factor_car_display_summary_on">ავტომობილის განლაგება გამოიყენება მაშინ, როდესაც YouTube ნაჩვენებია ავტომობილის ეკრანზე, მაგალითად, Android Auto-ს ან DriveDeck-ის მეშვეობით</string>
-  <string name="morphe_change_form_factor_car_display_summary_off">ავტომობილის განლაგება არ გამოიყენება ავტომობილის ეკრანებზე</string>
   <string name="morphe_change_form_factor_car_display_any_title">გამოიყენეთ ნებისმიერ გარე ეკრანზე</string>
-  <string name="morphe_change_form_factor_car_display_any_summary_on">ნებისმიერი ეკრანი, გარდა ტელეფონის ეკრანისა, არის ავტომობილის ეკრანი, მათ შორის ტელევიზორი ან მონიტორი</string>
-  <string name="morphe_change_form_factor_car_display_any_summary_off">"ავტომობილის ეკრანები დგინდება Android Auto-ს, ეკრანის სახელებისა და ავტომობილის UI რეჟიმის მიხედვით. Android 15-სა და უფრო ახალ ვერსიებში, ეკრანის დუბლირება DriveDeck-ის, Gearslip-ის, graphene-auto-ს ან MyCar-ის მეშვეობით ასევე ითვლება ავტომობილის ეკრანად"</string>
   <string name="morphe_change_form_factor_car_display_hide_navigation_bar_title">ნავიგაციის პანელის ავტომატური დამალვა ავტომობილის 디სპლეიზე</string>
-  <string name="morphe_change_form_factor_car_display_hide_navigation_bar_summary_on">ნავიგაციის პანელი ავტომობილის 디სპლეიზე იფარება, თუ მას გარკვეული დროის განმავლობაში არ გამოიყენებთ. მის გამოსაჩენად ქვედა კიდიდან ზემოთ გადაასვით თითი</string>
-  <string name="morphe_change_form_factor_car_display_hide_navigation_bar_summary_off">ნავიგაციის პანელი ავტომობილის 디სპლეიზე ყოველთვის ჩანს</string>
   <string name="morphe_change_form_factor_car_display_hide_navigation_bar_delay_title">ავტომატური დამალვის დაყოვნება</string>
   <string name="morphe_change_form_factor_car_display_hide_navigation_bar_delay_summary">რამდენ ხანს რჩება ნავიგაციის პანელი მისი გამოჩენის ან შეხების შემდეგ</string>
   <!-- layout.hide.ambientmode.ambientModePatch -->
@@ -1148,6 +1359,28 @@ Second \"item\" text"</string>
   <string name="morphe_hide_stats_hidden_24h_reset_title">გსურთ ბოლო 24 საათის მთვლელის განულება?</string>
   <string name="morphe_hide_stats_hidden_all_title">დამალული ვიდეოები, მთელი პერიოდი</string>
   <string name="morphe_hide_stats_hidden_all_reset_title">გსურთ მთელი პერიოდის მთვლელის განულება?</string>
+  <string name="morphe_unwatched_videos_screen_title">უნახავი ვიდეოები</string>
+  <string name="morphe_unwatched_videos_screen_summary">გაფილტრეთ ნანახი ვიდეოები და აირჩიეთ, სად გამოჩნდეს პანელის გადამრთველი</string>
+  <string name="morphe_hide_watched_videos_title">ნანახი ვიდეოების დამალვა</string>
+  <string name="morphe_hide_watched_videos_summary">დამალეთ ვიდეოები, რომელთა ნახვის პროგრესი აღწევს არჩეულ პროცენტს</string>
+  <string name="morphe_watched_video_percentage_title">ნახვის პროცენტი</string>
+  <string name="morphe_watched_video_percentage_summary">ვიდეოს ნახვის მინიმალური პროცენტული მაჩვენებელი, რათა ის ჩაითვალოს ნახულად</string>
+  <string name="morphe_unwatched_videos_button_title">ინსტრუმენტების პანელის გადამრთველის ჩვენება</string>
+  <string name="morphe_unwatched_videos_button_summary">გადართეთ ყველა ვიდეოსა და სანახავ ვიდეოებს შორის ინსტრუმენტების პანელიდან</string>
+  <string name="morphe_unwatched_videos_screens_title">გადამრთველის ჩვენება და ფილტრის ჩართვა</string>
+  <string name="morphe_unwatched_videos_home_title">მთავარი</string>
+  <string name="morphe_unwatched_videos_subscriptions_title">გამოწერები</string>
+  <string name="morphe_unwatched_videos_search_title">ძებნის შედეგები</string>
+  <string name="morphe_unwatched_videos_channels_title">არხების გვერდები</string>
+  <string name="morphe_unwatched_videos_about_category_title">აუნახავი ვიდეოების შესახებ</string>
+  <string name="morphe_unwatched_videos_about_summary">"ვიდეოები იმალება მათი მინიატურის ნახვის პროგრესის ზოლის მიხედვით
+ვიდეოები პროგრესის ზოლის გარეშე ყოველთვის ჩანს. Shorts, ფლეილისტები და მიქსები არასოდეს იმალება
+შერჩეული ეკრანები გაფილტრულია და აჩვენებს ხელსაწყოების პანელის გადამრთველს
+ხელსაწყოების პანელის გადამრთველი ანახლებს გვერდს. აქ ფილტრის შეცვლის შემდეგ, განაახლეთ ან თავიდან გახსენით გვერდი მისი ხელახლა გასაფილტრებლად"</string>
+  <string name="morphe_unwatched_videos_show_all">ყველა ვიდეოს ჩვენება</string>
+  <string name="morphe_unwatched_videos_chip">აუნახავი</string>
+  <string name="morphe_unwatched_videos_show_unwatched">აუნახავი ვიდეოების ჩვენება</string>
+  <string name="morphe_unwatched_videos_refresh">განაახლეთ ან თავიდან გახსენით ეს გვერდი ვიდეო ფილტრის გამოსაყენებლად</string>
   <string name="morphe_hide_videos_by_duration_screen_title">ხანგრძლივობის ფილტრი</string>
   <string name="morphe_hide_videos_by_duration_screen_summary">დამალეთ ფიდებსა და ძებნაში ვიდეოები, რომლებიც ძალიან მოკლე ან ძალიან გრძელია</string>
   <string name="morphe_hide_videos_by_duration_about_summary">"მთავარი / გამოწერები / ძებნა გაფილტრულია ვიდეოების დასამალად მათი ხანგრძლივების მიხედვით
@@ -2213,4 +2446,9 @@ AVC (H.264)
   <string name="morphe_tablet">პლანშეტი</string>
   <!-- 'Watch later' should be translated using the same localized wording YouTube displays for the playlist. -->
   <string name="morphe_watch_later">მოგვიანებით ნახვა</string>
+  <string name="morphe_get_caption_cookies_loading">სუბტიტრების ქუქი-ფაილების ჩამოტვირთვა...</string>
+  <string name="morphe_export_transcript_title">ტრანსკრიპტის შენახვა</string>
+  <string name="morphe_export_transcript_saved">ტრანსკრიპტი შენახულია</string>
+  <string name="morphe_export_transcript_error">ტრანსკრიპტის შენახვა ვერ მოხერხდა</string>
+  <string name="morphe_captions_about_community_ass_summary">ASS/SSA საზოგადოებო ტრეკები იყენებენ libass-ს ავტორისთვის განსაზღვრული სტილებისა და ანიმაციებისთვის. მათი განლაგება მიყვება სკრიპტს და არა ჩვეულ გარეგნულ კონტროლებს. დაკარგვულმა შრიფტებმა შესაძლოა შეცვალოს შედეგი. თუ ნატიური ბიბლიოთეკების ჩატვირთვა შეუძლებელია, მაგალითად, ზოგიერთ root ინსტალაციაზე, ეს ტრეკები სიაში არ ჩნდება.</string>
 </resources>

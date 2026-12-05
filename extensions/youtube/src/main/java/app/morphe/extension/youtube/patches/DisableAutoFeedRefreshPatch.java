@@ -7,6 +7,8 @@
 
 package app.morphe.extension.youtube.patches;
 
+import android.os.SystemClock;
+
 import androidx.annotation.Nullable;
 
 import java.lang.ref.WeakReference;
@@ -100,6 +102,7 @@ public class DisableAutoFeedRefreshPatch {
             String browseId = browsePage.patch_getBrowseId();
             if (HOME_BROWSE_ID.equals(browseId) || SUBSCRIPTIONS_BROWSE_ID.equals(browseId)
                     || HISTORY_BROWSE_ID.equals(browseId)) {
+                Logger.printDebug(() -> "Delaying the feed expiration of: " + browseId);
                 return time + DELAY_MILLIS;
             }
         }
@@ -108,17 +111,66 @@ public class DisableAutoFeedRefreshPatch {
     }
 
     /**
-     * Injection point. Replaces the transaction call that shows a page in place of the current page.
-     * <p>
-     * A page is rebuilt when it is shown again, and the watch history is also loaded again.
-     * The Shorts player is instead shown over the watch history, that is only hidden,
-     * and going back shows the same watch history again.
+     * Back stack entry of the page that the pane navigator shows next.
+     */
+    private static WeakReference<Object> paneEntryRef = new WeakReference<>(null);
+
+    /**
+     * Injection point. Replaces the transaction call of the fragment navigator
+     * that shows a page in place of the current page.
      *
      * @return The page shown.
      */
     public static Object showPage(Object transactionObject, int containerId, Object page,
                                   @Nullable String tag, Object navigator) {
-        FragmentTransaction transaction = (FragmentTransaction) transactionObject;
+        Object entry = null;
+        if (Settings.DISABLE_AUTO_FEED_REFRESH.get()) {
+            try {
+                List<?> backStack = ((FragmentNavigator) navigator).patch_getBackStack();
+                if (!backStack.isEmpty()) {
+                    entry = backStack.get(backStack.size() - 1);
+                }
+            } catch (Exception ex) {
+                Logger.printException(() -> "showPage failure", ex);
+            }
+        }
+
+        return showPageOfEntry((FragmentTransaction) transactionObject, containerId, page, tag, entry, false);
+    }
+
+    /**
+     * Injection point. Called at the start of the methods that call {@link #showPane(Object, int, Object, String)}.
+     *
+     * @param entry Descriptor of the page in the back stack of the pane navigator.
+     */
+    public static void setPaneEntry(Object entry) {
+        paneEntryRef = new WeakReference<>(entry);
+    }
+
+    /**
+     * Injection point. Replaces the transaction call of the pane navigator, which shows the pages
+     * in place of the fragment navigator on some app versions, such as 21.30.
+     *
+     * @return The page shown.
+     */
+    public static Object showPane(Object transactionObject, int containerId, Object page, @Nullable String tag) {
+        Object entry = paneEntryRef.get();
+        paneEntryRef = new WeakReference<>(null);
+        return showPageOfEntry((FragmentTransaction) transactionObject, containerId, page, tag, entry, true);
+    }
+
+    /**
+     * A page is rebuilt when it is shown again, and the watch history is also loaded again.
+     * The Shorts player is instead shown over the watch history, that is only hidden,
+     * and going back shows the same watch history again.
+     *
+     * @param entry         Back stack entry of the page, that tells when the page hidden under
+     *                      the Shorts player is shown again.
+     * @param paneNavigator If the pane navigator shows the page, otherwise the fragment navigator.
+     * @return The page shown.
+     */
+    private static Object showPageOfEntry(FragmentTransaction transaction, int containerId, Object page,
+                                          @Nullable String tag, @Nullable Object entry, boolean paneNavigator) {
         if (!Settings.DISABLE_AUTO_FEED_REFRESH.get()) {
             transaction.patch_replace(containerId, page, tag);
             return page;
@@ -129,43 +181,69 @@ public class DisableAutoFeedRefreshPatch {
         hiddenPageRef = new WeakReference<>(null);
         hiddenPageEntryRef = new WeakReference<>(null);
         Object shownPage = shownPageRef.get();
-        Object entry = null;
         boolean showHiddenPage = false;
         boolean hideShownPage = false;
         try {
-            List<?> backStack = ((FragmentNavigator) navigator).patch_getBackStack();
-            if (!backStack.isEmpty()) {
-                entry = backStack.get(backStack.size() - 1);
-            }
             // The fragment manager check skips pages of an activity that was recreated.
-            showHiddenPage = hiddenPage != null && entry == hiddenPageEntry
+            showHiddenPage = entry != null && hiddenPage != null && entry == hiddenPageEntry
                     && transaction.patch_isAddedToManager(hiddenPage);
-            hideShownPage = !showHiddenPage && page instanceof ShortsPaneFragment
+            hideShownPage = !showHiddenPage && entry != null && page instanceof ShortsPaneFragment
                     && shownPage instanceof NavigationBar.BrowsePage browsePage
                     && HISTORY_BROWSE_ID.equals(browsePage.patch_getBrowseId())
                     && transaction.patch_isAddedToManager(shownPage);
         } catch (Exception ex) {
-            Logger.printException(() -> "showPage failure", ex);
+            Logger.printException(() -> "showPageOfEntry failure", ex);
         }
 
+        final String action;
         if (showHiddenPage) {
             // Replacing with a page that is already added keeps it, and removes the Shorts player.
             page = hiddenPage;
             transaction.patch_replace(containerId, page, tag);
             transaction.patch_show(page);
             transaction.patch_runOnCommit(((PaneFragment) page)::patch_onShown);
+            action = "Showing the hidden page again";
         } else if (hideShownPage) {
             transaction.patch_hide(shownPage);
             transaction.patch_add(containerId, page, tag);
             hiddenPageRef = new WeakReference<>(shownPage);
             hiddenPageEntryRef = shownPageEntryRef;
+            action = "Hiding the watch history under the Shorts player";
         } else {
             transaction.patch_replace(containerId, page, tag);
+            action = "Replacing the page";
+        }
+
+        if (Logger.isDebugEnabled()) {
+            final Object shownPageFinal = page;
+            Logger.printDebug(() -> action + " (" + (paneNavigator ? "pane" : "fragment") + " navigator): "
+                    + getPageName(shownPageFinal) + ", previous page: " + getPageName(shownPage)
+                    + ", hidden page: " + getPageName(hiddenPage) + ", entry: " + (entry != null));
+            // The time until the transaction is executed tells if showing the page is slow.
+            final long startTime = SystemClock.uptimeMillis();
+            transaction.patch_runOnCommit(() -> Logger.printDebug(() -> "Page transaction executed after: "
+                    + (SystemClock.uptimeMillis() - startTime) + "ms"));
         }
 
         shownPageRef = new WeakReference<>(page);
         shownPageEntryRef = new WeakReference<>(entry);
         return page;
+    }
+
+    /**
+     * @return The browse id of the page, or its class name.
+     */
+    private static String getPageName(@Nullable Object page) {
+        if (page == null) {
+            return "none";
+        }
+        if (page instanceof NavigationBar.BrowsePage browsePage) {
+            String browseId = browsePage.patch_getBrowseId();
+            if (browseId != null) {
+                return browseId;
+            }
+        }
+        return page.getClass().getSimpleName();
     }
 
     /**

@@ -401,4 +401,62 @@
         <item>ARTIST</item>
         <item>SONG_TITLE</item>
     </string-array>
+
+    <!-- interaction.downloads.smartDownloadsPatch -->
+    <string-array name="morphe_music_smart_downloads_play_threshold_entries">
+        <item>@string/morphe_music_smart_downloads_play_threshold_entry_3</item>
+        <item>@string/morphe_music_smart_downloads_play_threshold_entry_4</item>
+        <item>@string/morphe_music_smart_downloads_play_threshold_entry_5</item>
+    </string-array>
+    <string-array name="morphe_music_smart_downloads_play_threshold_entry_values">
+        <item>3</item>
+        <item>4</item>
+        <item>5</item>
+    </string-array>
+
+    <string-array name="morphe_music_smart_downloads_storage_mode_entries">
+        <item>@string/morphe_music_smart_downloads_storage_mode_entry_save_storage</item>
+        <item>@string/morphe_music_smart_downloads_storage_mode_entry_balanced</item>
+        <item>@string/morphe_music_smart_downloads_storage_mode_entry_keep_more_songs</item>
+    </string-array>
+    <string-array name="morphe_music_smart_downloads_storage_mode_entry_values">
+        <item>SAVE_STORAGE</item>
+        <item>BALANCED</item>
+        <item>KEEP_MORE_SONGS</item>
+    </string-array>
+
+    <string-array name="morphe_music_smart_downloads_cleanup_mode_entries">
+        <item>@string/morphe_music_smart_downloads_cleanup_mode_entry_automatic</item>
+        <item>@string/morphe_music_smart_downloads_cleanup_mode_entry_manual</item>
+        <item>@string/morphe_music_smart_downloads_cleanup_mode_entry_never</item>
+    </string-array>
+    <string-array name="morphe_music_smart_downloads_cleanup_mode_entry_values">
+        <item>AUTOMATIC</item>
+        <item>MANUAL</item>
+        <item>NEVER</item>
+    </string-array>
+
+    <string-array name="morphe_music_smart_downloads_inactivity_days_entries">
+        <item>@string/morphe_music_smart_downloads_inactivity_days_entry_7</item>
+        <item>@string/morphe_music_smart_downloads_inactivity_days_entry_14</item>
+        <item>@string/morphe_music_smart_downloads_inactivity_days_entry_30</item>
+        <item>@string/morphe_music_smart_downloads_inactivity_days_entry_never</item>
+    </string-array>
+    <string-array name="morphe_music_smart_downloads_inactivity_days_entry_values">
+        <item>7</item>
+        <item>14</item>
+        <item>30</item>
+        <item>0</item>
+    </string-array>
+
+    <string-array name="morphe_music_smart_downloads_reset_days_entries">
+        <item>@string/morphe_music_smart_downloads_reset_days_entry_off</item>
+        <item>@string/morphe_music_smart_downloads_reset_days_entry_30</item>
+        <item>@string/morphe_music_smart_downloads_reset_days_entry_60</item>
+    </string-array>
+    <string-array name="morphe_music_smart_downloads_reset_days_entry_values">
+        <item>0</item>
+        <item>30</item>
+        <item>60</item>
+    </string-array>
 </resources>

@@ -64,6 +64,9 @@ Second \"item\" text"</string>
   <!-- layout.backtoexit.disableRefreshOnBackPatch -->
   <string name="morphe_disable_refresh_on_back_title">Гарахын тулд буцах товчлуур дээрх шинэчлэлтийг идэвхгүй болгох</string>
   <string name="morphe_disable_refresh_on_back_summary">Нүүр хуудасны feed дээр буцах товчийг дарахад дээшээ гүйлгэж, дахин ачаалахгүй болно. Аппликейшнаас гарахын тулд буцах товчийг хоёр удаа дарна уу</string>
+  <!-- layout.exithint.hideExitHintPatch -->
+  <string name="morphe_hide_exit_hint_title">Гарах зааврыг нуух</string>
+  <string name="morphe_hide_exit_hint_summary">Нүүр хуудасны фийд дээр \"гарахын тулд дахин гүйлгэ\" гэсэн заавар дахин харагдахгүй. Аппликейшнаас гарахын тулд буцах товчийг хоёр удаа дарна уу</string>
   <!-- layout.bottombar.disableBottomBarAutoHidePatch -->
   <string name="morphe_disable_bottom_bar_auto_hide_title">Гүйлгэх үед мөрийг харагдахуйц байлгах</string>
   <string name="morphe_disable_bottom_bar_auto_hide_summary">Гүйлгэх үед доод навигацийн мөрийг харагдахуйц байлгана</string>
@@ -144,6 +147,9 @@ Second \"item\" text"</string>
   <!-- layout.fullwidth.fullWidthFeedMediaPatch -->
   <string name="morphe_full_width_feed_media_title">Фийдийн медиаг бүрэн өргөнөөр харуулах</string>
   <string name="morphe_full_width_feed_media_summary">Фийд болон постойн дэлгэрэнгүй хэсэгт зураг, видеог хажуугийн зай болон дугуй булангүйгээр дэлгэцийн ирмэг хүртэл харуулна</string>
+  <!-- layout.collapsedheaders.collapsedHeadersPatch -->
+  <string name="morphe_collapsed_page_headers_title">Хуудасны толгой хэсгийг нуух</string>
+  <string name="morphe_collapsed_page_headers_summary">Хамт олон, тусгайлсан feed болон профайлүүд дээд талын хэсэгт нуугдсан толгой хэсэгтэйгээр нээгдэнэ. Үүнийг харахын тулд дээшээ гүйлгээрэй</string>
   <!-- layout.glassnav.glassNavigationBarPatch -->
   <string name="morphe_glass_navigation_bar_screen_summary_on">Асаалттай</string>
   <string name="morphe_glass_navigation_bar_screen_summary_off">Унтраах一项</string>
@@ -369,6 +375,8 @@ Second \"item\" text"</string>
   <!-- layout.sidebar.customFeedsSidebarRowPatch -->
   <string name="morphe_custom_feeds_sidebar_row_title">Тусгай фийдийг тусдаа мөрөнд харуулах</string>
   <string name="morphe_custom_feeds_sidebar_row_summary">Тусгай фийдийг \"Нийгэмлэг\" хэсгээс гаргаж, \"Дуртай\" хэсгийн дээр тусдаа мөрөнд байрлуулна</string>
+  <string name="morphe_custom_feeds_sidebar_section_title">Заалт хэвлэлтийг тусдаа хэсгээр харуулах</string>
+  <string name="morphe_custom_feeds_sidebar_section_summary">Custom Feeds-ийг Communities хэсгээс гаргаж, Favorites хэсгийн дээр хураах боломжтой тусдаа хэсэгт шилжүүлнэ бөгөөд хэвлэлт бүр нэг мөрөнд харагдана. Жагсаалтыг бөглөхийн тулд Custom Feeds-ийг нэг удаа нээгээрэй</string>
   <!-- layout.sidebar.hideSidebarComponentsPatch -->
   <string name="morphe_hide_about_shelf_title">Тухай хэсгийг нуух</string>
   <string name="morphe_hide_discover_communities_shelf_title">\'Коммюнитиудыг нээх\' талбайг нуух</string>
@@ -383,6 +391,8 @@ Second \"item\" text"</string>
   <string name="morphe_settings_in_sidebar_title">Morphe тохиргоог харуулах</string>
   <string name="morphe_settings_in_sidebar_summary">Хажуугийн цэсний дээд хэсэгт Morphe тохиргоог харуулна</string>
   <!-- layout.sidepanel.postSidePanelPatch -->
+  <string name="morphe_post_bottom_sheet_title">Постын доод талбар</string>
+  <string name="morphe_post_bottom_sheet_summary">Нарийн дэлгэц дээр постууд нь feed-ийн дээр хуудас хэлбэрээр нээгдэнэ. Хаахын тулд постын дээд хэсгийг доош гүйлгэх эсвэл feed дээр товчихтой</string>
   <string name="morphe_post_side_panel_title">Постын хажуугийн самбар</string>
   <string name="morphe_post_side_panel_summary">Өргөн таблет дэлгэц дээр постыг feed-ийн хажууд самбар хэлбэрээр нээнэ</string>
   <string name="morphe_post_side_panel_dim_title">Фид бүдгэрүүлэх</string>
@@ -498,6 +508,9 @@ Second \"item\" text"</string>
   <string name="morphe_video_background_pause">Түр зогсоох</string>
   <!-- layout.videosforyou.hideVideosForYouShelfPatch -->
   <string name="morphe_hide_videos_for_you_shelf_title">\'Танд зориулсан видео\' хэсгийг нуух</string>
+  <!-- layout.volumekeys.volumeKeyNavigationPatch -->
+  <string name="morphe_volume_key_navigation_title">Дууны товчлуурээр навигацилах</string>
+  <string name="morphe_volume_key_navigation_summary">Feed дээр дууг хасах товчлуур дараагийн постыг, дууг нэмэх товчлуур өмнөх постыг руу шилжинэ. Постын хуудсан дээр эдгээр товчлуурууд нь үндсэн сэтгэгдлүүдийн хооронд шилжих бөгөөд аудио эсвэл видео тоглогдож байх үед дууны хэмжээг өөрчилнө</string>
   <!-- misc.appicon.appIconPatch -->
   <string name="morphe_app_icon_choose_title">Апп-ын дүрс сонгох</string>
   <string name="morphe_app_icon_default">Үндсэн</string>

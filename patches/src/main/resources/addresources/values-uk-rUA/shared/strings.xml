@@ -52,7 +52,7 @@ Second \"item\" text"</string>
   <string name="morphe_settings_search_history_title">Показувати історію пошуку налаштувань</string>
   <string name="morphe_settings_name_title">Назва налаштувань Morphe</string>
   <string name="morphe_settings_name_default_item">Типова</string>
-  <string name="morphe_settings_name_entry_2">Екстра налаштування</string>
+  <string name="morphe_settings_name_entry_2">Додатково</string>
   <string name="morphe_settings_name_entry_3">Твіки</string>
   <string name="morphe_settings_name_entry_4">Час морфінгу</string>
   <string name="morphe_settings_name_custom_item">Власна</string>
@@ -73,7 +73,7 @@ Second \"item\" text"</string>
 Щоб перекласти нові мови або покращити наявні переклади, відвідайте morphe.software/translate"</string>
   <string name="morphe_language_DEFAULT">Мова застосунку</string>
   <string name="morphe_pref_import_export_title">Імпорт / Експорт налаштувань</string>
-  <string name="morphe_pref_import_export_summary">Імпортує / Експортує налаштування Morphe</string>
+  <string name="morphe_pref_import_export_summary">Імпорт / Експорт налаштувань Morphe</string>
   <string name="morphe_settings_import_file">Імпорт з файлу</string>
   <string name="morphe_settings_import_file_success">Налаштування успішно імпортовано, натисніть \"Зберегти\" для застосування</string>
   <string name="morphe_settings_import_file_failed">Не вдалося імпортувати налаштування</string>
@@ -83,14 +83,14 @@ Second \"item\" text"</string>
   <!-- Names which part of Morphe the About dialog is about, under the name "Morphe". The Morphe app says "Manager" in the same place -->
   <string name="morphe_settings_about_component">Патчі</string>
   <string name="morphe_settings_about_version">Версія</string>
-  <string name="morphe_settings_about_prerelease">Попередній реліз</string>
+  <string name="morphe_settings_about_prerelease">Передреліз</string>
   <string name="morphe_settings_about_update_available">Доступне оновлення: %s</string>
-  <string name="morphe_settings_about_update_hint">Щоб оновити патчі, скористайтеся Morphe, щоб повторно пропатчити цей застосунок</string>
+  <string name="morphe_settings_about_update_hint">Щоб оновити патчі, перепатчте цей застосунок за допомогою Morphe</string>
   <string name="morphe_settings_about_links_header">Офіційні посилання</string>
   <string name="morphe_settings_about_links_website">Вебсайт</string>
   <string name="morphe_settings_about_links_donate">Підтримати</string>
   <string name="morphe_settings_about_links_translations">Переклади</string>
-  <string name="morphe_settings_about_links_dev_header_up_to_date">В актуальному стані</string>
+  <string name="morphe_settings_about_links_dev_header_up_to_date">Актуальна версія</string>
   <string name="morphe_settings_about_contributors">Учасники</string>
   <!-- Periods the contributors are listed for, picked from a menu in the header -->
   <string name="morphe_settings_about_contributors_all_time">За весь час</string>
@@ -168,7 +168,7 @@ Second \"item\" text"</string>
   <string name="morphe_debug_feature_flags_manager_bisect_start_button">Почати</string>
   <string name="morphe_debug_feature_flags_manager_bisect_no_candidates">"Немає прапорців функцій для пошуку.
 
-У бінарному пошуку можна використовувати лише прапорці, які застосунок вже запитував і які наразі не примусово увімкнені"</string>
+У бінарному пошуку можна використовувати лише прапорці, які застосунок уже запитував і які наразі не примусово увімкнені"</string>
   <string name="morphe_debug_feature_flags_manager_bisect_status">"Крок %1$s
 
 Залишилось прапорців: %2$s, з них заблоковано на цьому кроці: %3$s.
@@ -203,7 +203,7 @@ Second \"item\" text"</string>
 %s
 
 Натисніть, щоб видалити його, потім знову відкрийте цей застосунок і встановіть MicroG RE"</string>
-  <string name="gms_core_dialog_uninstall_text">Деінсталювати</string>
+  <string name="gms_core_dialog_uninstall_text">Видалити</string>
   <!-- "Don't kill my app" should be kept in English and not translated -->
   <string name="gms_core_dialog_not_whitelisted_not_allowed_in_background_message">"MicroG не має дозволу на роботу у фоновому режимі.
 
@@ -211,9 +211,9 @@ Second \"item\" text"</string>
 
 Це необхідно для роботи застосунку"</string>
   <string name="gms_core_dialog_open_website_text">Відкрити вебсайт</string>
-  <string name="gms_core_dialog_not_whitelisted_using_battery_optimizations_message">"Необхідно вимкнути оптимізацію енергії для MicroG GmsCore, щоб запобігти проблемам.
+  <string name="gms_core_dialog_not_whitelisted_using_battery_optimizations_message">"Необхідно вимкнути оптимізацію батареї для MicroG, щоб запобігти проблемам.
 
-Вимкнення оптимізації енергії для MicroG не вплине негативно на час автономної роботи.
+Вимкнення оптимізації батареї для MicroG не вплине негативно на час автономної роботи.
 
 Натисніть кнопку \"Продовжити\" та вимкніть оптимізацію"</string>
   <string name="morphe_gms_core_battery_optimization_dialog_title">Показувати діалог оптимізації батареї MicroG</string>
@@ -230,9 +230,9 @@ Second \"item\" text"</string>
   <string name="morphe_link_handling_title">Керування відкриттям посилань</string>
   <string name="morphe_link_handling_summary">Налаштувати відкриття посилань у цьому застосунку</string>
   <string name="morphe_link_handling_step1_title">Крок 1: Вимкніть посилання оригінального застосунку</string>
-  <string name="morphe_link_handling_step1_message">Відкрийте налаштування оригінального застосунку та вимкніть усі прив’язані домени</string>
-  <string name="morphe_link_handling_step2_title">Крок 2: Увімкніть посилання патченого застосунку</string>
-  <string name="morphe_link_handling_step2_message">Відкрийте налаштування патченого застосунку та увімкніть усі прив’язані домени</string>
+  <string name="morphe_link_handling_step1_message">Відкрийте налаштування оригінального застосунку та вимкніть усі прив\'язані домени</string>
+  <string name="morphe_link_handling_step2_title">Крок 2: Увімкніть посилання пропатченого застосунку</string>
+  <string name="morphe_link_handling_step2_message">Відкрийте налаштування пропатченого застосунку та увімкніть усі прив\'язані домени</string>
   <string name="morphe_link_handling_open">Відкрити налаштування</string>
   <!-- misc.checks.experimentalAppNoticePatch -->
   <string name="morphe_experimental_app_version_dialog_title">🚨 Експериментальне сповіщення 🚨</string>
@@ -274,7 +274,7 @@ Second \"item\" text"</string>
   <string name="morphe_download">Завантажити</string>
   <string name="morphe_hide_create_button_title">Приховати кнопку \"Створити\"</string>
   <string name="morphe_hide_post_comment_button_title">Приховати кнопку \"Коментарі\"</string>
-  <string name="morphe_sanitize_sharing_links_summary">Видаляє параметри відстеження з посилань при поширенні</string>
+  <string name="morphe_sanitize_sharing_links_summary">Видаляє параметри відстеження з посилань під час поширення</string>
   <string name="morphe_sanitize_sharing_links_title">Очищувати посилання для поширення</string>
   <string name="morphe_settings_add">Додати</string>
   <string name="morphe_settings_clear">Очистити</string>

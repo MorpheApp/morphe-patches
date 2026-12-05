@@ -225,8 +225,6 @@ Second \"item\" text"</string>
 クロスフェードを一時停止してミュージックビデオを視聴すると、一部のビデオが黒い画面のままになることがあります。曲を選ぶ前にクロスフェードを一時停止しておけば、これを回避できます"</string>
   <string name="morphe_music_crossfade_about_unsupported_title">非対応</string>
   <string name="morphe_music_crossfade_about_unsupported_summary">オーディオのキャストまたはミラーリング（Chromecast、画面またはオーディオのミラーリング）</string>
-  <string name="morphe_music_crossfade_about_credit_title">クレジット</string>
-  <string name="morphe_music_crossfade_about_credit_summary">VazerOG によるクロスフェード機能</string>
   <!-- interaction.remember.repeatstate.rememberRepeatStatePatch-->
   <string name="morphe_music_remember_repeat_state_title">リピート再生の状態を保存</string>
   <!-- interaction.remember.shufflestate.rememberShuffleStatePatch -->
@@ -253,8 +251,11 @@ Second \"item\" text"</string>
   <string name="morphe_music_playback_speed_summary">すべてのトラックに使用される速度です。100%の場合、ポッドキャストの再生速度など、アプリの速度が使用されます</string>
   <string name="morphe_music_playback_speed_change_pitch_title">速度に合わせてピッチを変更</string>
   <!-- video.effects.videoEffectsPatch -->
-  <string name="morphe_music_video_effect_menu_summary">ビデオ再生中にプレイヤーメニューにビデオエフェクトを追加します</string>
+  <string name="morphe_music_video_effect_menu_summary">動画再生中にプレーヤー メニューに動画エフェクトを追加します</string>
   <string name="morphe_music_video_effect_next_video">エフェクトは次のビデオから適用されます</string>
+  <!-- video.quality.modernVideoQualityMenuPatch -->
+  <string name="morphe_music_modern_video_quality_menu_title">モダンな画質メニュー</string>
+  <string name="morphe_music_modern_video_quality_menu_summary">プレーヤー メニューと同じスタイルのメニューに動画の画質を表示します</string>
   <!-- layout.captions.disableAutoCaptionsPatch -->
   <string name="morphe_music_disable_auto_captions_title">自動字幕表示を無効化</string>
   <string name="morphe_music_disable_auto_captions_summary">ビデオ開始時に字幕が自動的に有効にならなくなります。ビデオでデフォルトで有効に設定されている字幕も含まれます</string>
@@ -262,7 +263,7 @@ Second \"item\" text"</string>
   <string name="morphe_music_disable_audio_ducking_title">オーディオダッキングを無効化</string>
   <string name="morphe_music_disable_audio_ducking_summary">通知などの短い音が他のアプリで再生されたときに、音量が下がらなくなります</string>
   <!-- interaction.likefilter.queueLikeFilterPatch -->
-  <string name="morphe_music_queue_like_filter_title">キューの高評価フィルター</string>
+  <string name="morphe_music_queue_like_filter_title">キューの「高評価」フィルタ</string>
   <string name="morphe_music_queue_like_filter_summary">高評価数が少ない楽曲を、ミックスやラジオから除外します。プレイリスト、アルバム、およびキューに追加した楽曲は変更されません。高評価数は、Return YouTube Dislike に基づいています</string>
   <string name="morphe_music_queue_like_filter_minimum_likes_title">最小高評価数</string>
   <string name="morphe_music_queue_like_filter_minimum_likes_summary">高評価数がこれより少ない曲はキューから削除されます</string>
@@ -271,8 +272,8 @@ Second \"item\" text"</string>
   <string name="morphe_music_disable_dislike_redirection_summary">低評価ボタンを押したときに次の曲にスキップする機能を無効にします</string>
   <!-- interaction.trackswipe.disableSwipeToChangeTrackPatch -->
   <string name="morphe_music_disable_player_swipe_to_change_track_title">スワイプによる曲の切り替えを無効化</string>
-  <string name="morphe_music_disable_player_swipe_to_change_track_summary">プレイヤー上で左右にスワイプして次の曲や前の曲にスキップすることを防ぎます</string>
-  <string name="morphe_music_disable_miniplayer_swipe_to_change_track_summary">ミニプレイヤー上で左右にスワイプして次の曲や前の曲にスキップすることを防ぎます</string>
+  <string name="morphe_music_disable_player_swipe_to_change_track_summary">プレーヤーを左右にスワイプして、次の曲や前の曲へスキップするのを防ぎます</string>
+  <string name="morphe_music_disable_miniplayer_swipe_to_change_track_summary">ミニプレーヤーを左右にスワイプして、次の曲や前の曲へスキップするのを防ぎます</string>
   <!-- interaction.loop.loopVideoPatch -->
   <string name="morphe_music_ab_loop_title">A-Bループ</string>
   <string name="morphe_music_ab_loop_summary">シークバーを長押ししてループの開始点を設定し、もう一度長押しして終了点を設定、さらにもう一度長押しするとループを解除します</string>
@@ -413,11 +414,13 @@ Second \"item\" text"</string>
   <string name="morphe_music_navigation_bar_glass_hide_indicator_summary">ガラス風ナビゲーション バーの選択済みボタンの背後にある丸いハイライトを非表示にします</string>
   <string name="morphe_music_miniplayer_screen_summary">ミニプレーヤーのスタイル、ボタン、ジェスチャを変更します</string>
   <string name="morphe_music_miniplayer_glass_title">グラスエフェクトを有効にする</string>
-  <string name="morphe_music_miniplayer_glass_summary">フローティングミニプレーヤーを、角が丸い半透明のグラスカードとして表示します</string>
-  <string name="morphe_music_miniplayer_glass_style_title">グラスミニプレーヤースタイル</string>
+  <string name="morphe_music_miniplayer_glass_summary">フローティング ミニプレーヤーを、丸みを帯びた半透明のガラスカードとして表示します</string>
+  <string name="morphe_music_miniplayer_glass_merge_navigation_bar_title">ナビゲーション バーと統合</string>
+  <string name="morphe_music_miniplayer_glass_merge_navigation_bar_summary">グラス ミニプレイヤーとグラス ナビゲーション バーを 1 つのグラス カードとして表示します。グラス ナビゲーション バーが必要です</string>
+  <string name="morphe_music_miniplayer_glass_style_title">ガラス風ミニプレーヤーのスタイル</string>
   <string name="morphe_music_miniplayer_glass_style_summary">プレビューを見ながら、グラスミニプレーヤーの角の半径、アートワークのパディング、リムの明るさ、不透明度を調整します</string>
   <string name="morphe_music_miniplayer_glass_artwork_padding_title">アートワークのパディング</string>
-  <string name="morphe_music_miniplayer_glass_blur_summary">ガラス風ミニプレイヤーの背後にあるページのぼかし具合（Android 12 以降）。0 の場合、ページが鮮明に表示されます。Android 12 以前のバージョンではページが覆われます</string>
+  <string name="morphe_music_miniplayer_glass_blur_summary">ガラス風ミニプレーヤーの背後にあるページのぼかし具合（Android 12以降）です。0 の場合、ページが鮮明に表示されます。Android 12 以前のバージョンではページが覆われます</string>
   <string name="morphe_music_miniplayer_glass_light_summary">グラスミニプレーヤーを暗い色ではなく白色に色付けし、より明るくクリアなグラスにします</string>
   <string name="morphe_music_miniplayer_glass_album_tint_summary">再生中の曲のアルバムアートの色でグラスミニプレーヤーを色付けします</string>
   <string name="morphe_music_miniplayer_glass_spinning_artwork_title">回転するアートワーク</string>
@@ -500,7 +503,7 @@ Second \"item\" text"</string>
   <!-- 'SoundProof' must be kept untranslated -->
   <string name="morphe_music_soundproof_screen_summary">コミュニティによってAIであると報告されたアーティストのトラックをスキップします</string>
   <string name="morphe_music_soundproof_show_button_title">SoundProofボタンを表示</string>
-  <string name="morphe_music_soundproof_show_button_summary">プレイヤーの上部バーに、現在のアーティストに対するコミュニティの投票を確認し、投票するためのボタンを表示します</string>
+  <string name="morphe_music_soundproof_show_button_summary">プレーヤーのトップバーに、現在のアーティストに対するコミュニティ投票の確認・投開票を行うボタンを表示します</string>
   <string name="morphe_music_soundproof_skip_ai_artists_title">AIアーティストをスキップ</string>
   <string name="morphe_music_soundproof_skip_ai_artists_summary">アーティストが以下のAIしきい値に達したトラックを自動的にスキップします</string>
   <string name="morphe_music_soundproof_toast_on_skip_summary">トラックが自動的にスキップされたときに通知を表示します</string>
@@ -837,23 +840,23 @@ Second \"item\" text"</string>
   <string name="morphe_music_lyrics_dynamic_background_animated_summary">再生中に背景を移動させ、YouTube Musicにマイク権限がある場合は音楽に合わせてパルスさせます。バッテリー消費を抑えたい場合は、オフにして静止画背景にします</string>
   <string name="morphe_music_lyrics_mediasession_title">ロック画面に MediaSession の歌詞を表示する</string>
   <string name="morphe_music_lyrics_mediasession_summary">ロック画面、Android Auto、およびBluetoothに現在の行を表示します</string>
-  <string name="morphe_music_lyrics_miniplayer_title">ミニプレイヤーの歌詞を表示</string>
-  <string name="morphe_music_lyrics_miniplayer_summary">ミニプレイヤーで現在行を表示し、トラックをサブタイトルに移動</string>
+  <string name="morphe_music_lyrics_miniplayer_title">ミニプレーヤーに歌詞を表示</string>
+  <string name="morphe_music_lyrics_miniplayer_summary">ミニプレーヤーに現在の行を表示し、トラックを字幕の位置に移動します</string>
   <string name="morphe_music_lyrics_player_live_title">トラックタイトルの下にライブ歌詞を表示</string>
-  <string name="morphe_music_lyrics_player_live_summary">曲名とアーティスト名の下に、同期された1行のカラオケプレビューを表示します。有効な翻訳のみ、ローマ字のみ、またはデュアルモードに従います</string>
+  <string name="morphe_music_lyrics_player_live_summary">曲名とアーティスト名の下に、同期した 1 行のカラオケプレビューを表示します。「アクティブ翻訳のみ」、「ローマ字表記のみ」、または「デュアルモード」のいずれかに従います</string>
   <string name="morphe_music_lyrics_player_live_fetching">歌詞を取得中</string>
   <string name="morphe_music_lyrics_player_live_gap_intro_1">曲が始まります</string>
-  <string name="morphe_music_lyrics_player_live_gap_intro_2">音楽を開始しています</string>
-  <string name="morphe_music_lyrics_player_live_gap_intro_3">イントロ</string>
-  <string name="morphe_music_lyrics_player_live_gap_intro_4">まもなく開始します</string>
+  <string name="morphe_music_lyrics_player_live_gap_intro_2">音楽が始まります</string>
+  <string name="morphe_music_lyrics_player_live_gap_intro_3">前奏</string>
+  <string name="morphe_music_lyrics_player_live_gap_intro_4">まもなく始まります</string>
   <string name="morphe_music_lyrics_player_live_gap_interlude_1">インストゥルメンタル</string>
   <string name="morphe_music_lyrics_player_live_gap_interlude_2">間奏中の歌詞表示</string>
-  <string name="morphe_music_lyrics_player_live_gap_interlude_3">音楽ブレイク</string>
+  <string name="morphe_music_lyrics_player_live_gap_interlude_3">歌唱のない音楽区間</string>
   <string name="morphe_music_lyrics_player_live_gap_interlude_4">間奏</string>
   <string name="morphe_music_lyrics_player_live_gap_outro_1">歌詞が終了しました</string>
   <string name="morphe_music_lyrics_player_live_gap_outro_2">歌詞の終わり</string>
-  <string name="morphe_music_lyrics_player_live_gap_outro_3">インストゥルメンタル・アウトロ</string>
-  <string name="morphe_music_lyrics_player_live_gap_outro_4">アウトロ</string>
+  <string name="morphe_music_lyrics_player_live_gap_outro_3">後奏中の歌詞表示</string>
+  <string name="morphe_music_lyrics_player_live_gap_outro_4">後奏</string>
   <string name="morphe_music_lyrics_mini_track_format_title">曲 / アーティスト行のフォーマット</string>
   <string name="morphe_music_lyrics_mini_track_format_summary">ミニプレーヤー / メディア コントロールの歌詞行の隣に、曲情報を一行ずつ表示する機能で使用するフォーマット。{t} は曲名、{a} はアーティスト名、{v} はアコースティックなどのバージョンを表す変数です。バージョンは提供されない場合があり、その場合は \{v\} に値が入りません。2 つのコロンで囲まれたテキストは、その中に含まれるすべての変数に値が入っている場合にのみ表示されます。通常のコロンを表示するには、\\: のように記述してください。複数行のフォーマットを指定した場合または文字数制限により複数行に分割された場合、歌詞行の歌詞が更新されるたびに行を切り替えて巡回しながら、各行を一行ずつ順番に表示します</string>
   <string name="morphe_music_lyrics_mini_encapsulation_title">歌詞行のフォーマット</string>
@@ -1088,7 +1091,7 @@ Second \"item\" text"</string>
   <string name="morphe_music_audio_video_switch_queue_failed">現在のキュー内でバージョンを切り替えることができませんでした</string>
   <!-- video.audio.loudness.smartLoudnessPatch -->
   <string name="morphe_music_smart_loudness_title">スマート・ラウドネス制御</string>
-  <string name="morphe_music_smart_loudness_summary">プレイヤーメニューにスマート・ラウドネス制御を追加し、ラウドネス目標値を変更できるようにします。Sonosスピーカーへのストリーミング中、またはラウドネス正規化が無効な場合は効果がありません</string>
+  <string name="morphe_music_smart_loudness_summary">プレーヤー メニューにスマート ラウドネス制御を追加し、ラウドネスの目標値を変更できるようにします。Sonos スピーカーへのストリーミング中や、ラウドネス正規化が無効な状態では効果はありません</string>
   <!-- LKFS is a unit of loudness. %1$d is a negative number. -->
   <string name="morphe_music_smart_loudness_target_value">%1$d LKFS</string>
   <string name="morphe_music_smart_loudness_target_title">ラウドネス目標値</string>
@@ -1098,4 +1101,143 @@ Second \"item\" text"</string>
   <string name="morphe_music_smart_loudness_auto_limit">歪みを自動的に軽減する</string>
   <string name="morphe_music_smart_loudness_auto_limit_summary">ブーストを+2 dBに制限します。この設定なしにさらに高いブーストを行う場合は確認が必要です</string>
   <string name="morphe_music_smart_loudness_confirm_gain">静かなトラックを最大 +%1$d dB までブーストしますか？大きな音の部分は圧縮され、クロスフェードによって重複するトラックが制限されますが、それでもオーディオのクリッピングや歪みが発生する可能性があります。</string>
+  <!-- interaction.downloads.smartDownloadsPatch -->
+  <string name="morphe_music_smart_downloads_screen_title">スマートダウンロード</string>
+  <string name="morphe_music_smart_downloads_screen_summary">よく再生する曲を自動的にダウンロードします</string>
+  <string name="morphe_music_smart_downloads_title">スマートダウンロードを有効にする</string>
+  <string name="morphe_music_smart_downloads_summary">曲を数回再生すると自動的にダウンロードされ、再生されなくなると削除されます。ご自身でダウンロードした曲が削除されることはありません</string>
+  <string name="morphe_music_smart_downloads_play_threshold_title">ダウンロードまでの再生回数</string>
+  <string name="morphe_music_smart_downloads_play_threshold_entry_3">3回再生</string>
+  <string name="morphe_music_smart_downloads_play_threshold_entry_4">4回再生</string>
+  <string name="morphe_music_smart_downloads_play_threshold_entry_5">5回再生</string>
+  <string name="morphe_music_smart_downloads_max_songs_title">最大曲数</string>
+  <string name="morphe_music_smart_downloads_max_songs_summary">スマートダウンロードで保存しておく最大曲数</string>
+  <string name="morphe_music_smart_downloads_max_storage_title">最大ストレージ容量</string>
+  <string name="morphe_music_smart_downloads_max_storage_summary">スマートダウンロードの曲に使用する最大ストレージ容量</string>
+  <string name="morphe_music_smart_downloads_storage_mode_title">ストレージモード</string>
+  <string name="morphe_music_smart_downloads_storage_mode_entry_save_storage">ストレージを節約</string>
+  <string name="morphe_music_smart_downloads_storage_mode_entry_balanced">バランス</string>
+  <string name="morphe_music_smart_downloads_storage_mode_entry_keep_more_songs">より多くの曲を保存</string>
+  <string name="morphe_music_smart_downloads_cleanup_mode_title">クリーンアップ</string>
+  <string name="morphe_music_smart_downloads_cleanup_mode_entry_automatic">自動</string>
+  <string name="morphe_music_smart_downloads_cleanup_mode_entry_manual">使用していない曲を手動で削除</string>
+  <string name="morphe_music_smart_downloads_cleanup_mode_entry_never">曲を削除しない</string>
+  <string name="morphe_music_smart_downloads_inactivity_days_title">アクティブでない曲を削除</string>
+  <string name="morphe_music_smart_downloads_inactivity_days_entry_7">7日間再生されなかった後</string>
+  <string name="morphe_music_smart_downloads_inactivity_days_entry_14">14日間再生されなかった後</string>
+  <string name="morphe_music_smart_downloads_inactivity_days_entry_30">30日間再生されなかった後</string>
+  <string name="morphe_music_smart_downloads_inactivity_days_entry_never">しない</string>
+  <string name="morphe_music_smart_downloads_reset_days_title">定期的にリセットする</string>
+  <string name="morphe_music_smart_downloads_reset_days_entry_off">オフ</string>
+  <string name="morphe_music_smart_downloads_reset_days_entry_30">30日ごと</string>
+  <string name="morphe_music_smart_downloads_reset_days_entry_60">60日ごと</string>
+  <string name="morphe_music_smart_downloads_wifi_only_title">Wi-Fi のみ</string>
+  <string name="morphe_music_smart_downloads_wifi_only_summary">定額制のWi-Fiネットワークでのみ曲がダウンロードされます</string>
+  <string name="morphe_music_smart_downloads_like_boost_title">お気に入りの曲をダウンロード</string>
+  <string name="morphe_music_smart_downloads_like_boost_summary">曲をお気に入りに登録すると、すぐにダウンロードされます</string>
+  <string name="morphe_music_smart_downloads_battery_guard_title">低バッテリー時に一時停止</string>
+  <string name="morphe_music_smart_downloads_battery_guard_summary">バッテリー残量が15%未満で充電されていない間は、曲はダウンロードされません</string>
+  <string name="morphe_music_smart_downloads_status_title">ステータス</string>
+  <string name="morphe_music_smart_downloads_status_summary">スマートダウンロードの曲とアクティビティを表示</string>
+  <string name="morphe_music_smart_downloads_cleanup_title">クリーンアップ</string>
+  <string name="morphe_music_smart_downloads_cleanup_summary">曲の削除または保護を行うか、ピン留めまたは保護されていないすべての曲を削除します</string>
+  <string name="morphe_music_smart_downloads_status_summary_format">曲 %1$s/%2$s - %3$s/%4$s MB - ピン留め済み %5$s</string>
+  <string name="morphe_music_smart_downloads_error_not_ready">YouTube Musicでダウンロードを開始できませんでした</string>
+  <string name="morphe_music_smart_downloads_remove_unavailable">曲はまだ削除できません。曲を再生するか、ダウンロードを開いてからもう一度お試しください</string>
+  <string name="morphe_music_smart_downloads_activity_score">スコア %s</string>
+  <string name="morphe_music_smart_downloads_activity_verified">ダウンロード済み</string>
+  <string name="morphe_music_smart_downloads_activity_removed_user">ユーザーによって削除済み</string>
+  <string name="morphe_music_smart_downloads_activity_excluded_user">ユーザーによって除外済み</string>
+  <string name="morphe_music_smart_downloads_activity_reset_title">最初からやり直しました</string>
+  <string name="morphe_music_smart_downloads_activity_reset_detail">固定または保護されていないすべての曲を削除しました</string>
+  <string name="morphe_music_smart_downloads_activity_restored_title">バックアップを復元しました</string>
+  <string name="morphe_music_smart_downloads_activity_restored_detail">%1$s曲を復元し、%2$s曲をキューに追加しました</string>
+  <string name="morphe_music_smart_downloads_reason_removed_in_app">YouTube Musicのダウンロードから削除されました</string>
+  <string name="morphe_music_smart_downloads_reason_inactive">%s日間再生されていません</string>
+  <string name="morphe_music_smart_downloads_reason_limits">最大曲数またはストレージ容量を超えています</string>
+  <string name="morphe_music_smart_downloads_reason_manual">ユーザーによってクリーンアップされました</string>
+  <string name="morphe_music_smart_downloads_toast_queued_like">高く評価した曲をダウンロードしています</string>
+  <string name="morphe_music_smart_downloads_menu_pin">スマートダウンロードにピン留め</string>
+  <string name="morphe_music_smart_downloads_menu_unpin">スマートダウンロードからピン留めを解除</string>
+  <string name="morphe_music_smart_downloads_toast_pinned">スマートダウンロードにピン留めしました</string>
+  <string name="morphe_music_smart_downloads_toast_unpinned">スマートダウンロードからピン留めを解除しました</string>
+  <string name="morphe_music_smart_downloads_dashboard_title">スマートダウンロード</string>
+  <string name="morphe_music_smart_downloads_header_summary">%1$s - %2$s 件がキューに追加されました</string>
+  <string name="morphe_music_smart_downloads_search_hint">曲名またはアーティストを検索</string>
+  <string name="morphe_music_smart_downloads_sort_prefix">並べ替え: %s</string>
+  <string name="morphe_music_smart_downloads_sort_score">スコア</string>
+  <string name="morphe_music_smart_downloads_sort_plays">再生回数</string>
+  <string name="morphe_music_smart_downloads_sort_recent">最近</string>
+  <string name="morphe_music_smart_downloads_sort_size">サイズ</string>
+  <string name="morphe_music_smart_downloads_tab_tracks">曲</string>
+  <string name="morphe_music_smart_downloads_tab_overview">概要</string>
+  <string name="morphe_music_smart_downloads_tab_activity">アクティビティ</string>
+  <string name="morphe_music_smart_downloads_tab_insights">インサイト</string>
+  <string name="morphe_music_smart_downloads_btn_backup">バックアップ</string>
+  <string name="morphe_music_smart_downloads_btn_restore">復元</string>
+  <string name="morphe_music_smart_downloads_btn_close">閉じる</string>
+  <string name="morphe_music_smart_downloads_backup_saved">バックアップを %s に保存しました</string>
+  <string name="morphe_music_smart_downloads_backup_failed">バックアップを保存できませんでした</string>
+  <string name="morphe_music_smart_downloads_restore_ok">%1$s曲を復元し、%2$s曲をキューに追加しました</string>
+  <string name="morphe_music_smart_downloads_restore_none">バックアップが見つかりません</string>
+  <string name="morphe_music_smart_downloads_action_pin">固定</string>
+  <string name="morphe_music_smart_downloads_action_unpin">固定解除</string>
+  <string name="morphe_music_smart_downloads_action_protect">保護</string>
+  <string name="morphe_music_smart_downloads_action_unprotect">保護解除</string>
+  <string name="morphe_music_smart_downloads_action_cache_now">今すぐダウンロード</string>
+  <string name="morphe_music_smart_downloads_action_exclude">除外して削除</string>
+  <string name="morphe_music_smart_downloads_action_delete">削除</string>
+  <string name="morphe_music_smart_downloads_toast_protected">保護済み</string>
+  <string name="morphe_music_smart_downloads_toast_unprotected">保護解除済み</string>
+  <string name="morphe_music_smart_downloads_toast_queued_critical">次をダウンロード中</string>
+  <string name="morphe_music_smart_downloads_toast_excluded">除外済み</string>
+  <string name="morphe_music_smart_downloads_toast_deleted">削除</string>
+  <string name="morphe_music_smart_downloads_state_cached">ダウンロード済み</string>
+  <string name="morphe_music_smart_downloads_state_downloading">ダウンロード中</string>
+  <string name="morphe_music_smart_downloads_state_plays">%1$s/%2$s 回再生</string>
+  <string name="morphe_music_smart_downloads_tag_pinned">ピン留め済み</string>
+  <string name="morphe_music_smart_downloads_tag_protected">保護済み</string>
+  <string name="morphe_music_smart_downloads_tag_liked">お気に入り</string>
+  <string name="morphe_music_smart_downloads_overview_text">"楽曲
+- ダウンロード済み: %1$s / %2$s
+- ダウンロード中: %3$s
+- ピン留め済み: %4$s
+- 保護済み: %5$s
+- お気に入り: %6$s
+- キューに追加済み: %7$s
+- 失敗: %8$s
+
+ストレージ
+- 使用量 (推定): %9$s MB
+- 最大: %10$s MB (%11$s)
+- 残量: %12$s MB
+- デバイスの空き容量: %13$s MB
+- クリーンアップ: %14$s
+- クリーンアップする楽曲: %15$s"</string>
+  <string name="morphe_music_smart_downloads_activity_empty">アクティビティはありません</string>
+  <string name="morphe_music_smart_downloads_insights_top">最も再生された曲</string>
+  <string name="morphe_music_smart_downloads_insights_approaching">十分に再生されました</string>
+  <string name="morphe_music_smart_downloads_insights_none">なし</string>
+  <string name="morphe_music_smart_downloads_insights_queue">キュー</string>
+  <string name="morphe_music_smart_downloads_insights_queue_empty">キューが空です</string>
+  <string name="morphe_music_smart_downloads_clear_title">クリーンアップ</string>
+  <string name="morphe_music_smart_downloads_clear_opt_preview">クリーンアップする曲を表示</string>
+  <string name="morphe_music_smart_downloads_clear_opt_select">曲を削除</string>
+  <string name="morphe_music_smart_downloads_clear_opt_protect">曲を保護</string>
+  <string name="morphe_music_smart_downloads_clear_opt_all">ピン留めまたは保護されていないすべての曲を削除</string>
+  <string name="morphe_music_smart_downloads_preview_title">クリーンアップ</string>
+  <string name="morphe_music_smart_downloads_preview_empty">クリーンアップする曲はありません</string>
+  <string name="morphe_music_smart_downloads_preview_candidates_title">クリーンアップする曲 (%s)</string>
+  <string name="morphe_music_smart_downloads_preview_run">クリーンアップ</string>
+  <string name="morphe_music_smart_downloads_preview_cleaned">%s 曲を削除しました</string>
+  <string name="morphe_music_smart_downloads_no_tracks">スマートダウンロードに曲はありません</string>
+  <string name="morphe_music_smart_downloads_delete_selected_title">曲を削除</string>
+  <string name="morphe_music_smart_downloads_delete_selected_btn">削除</string>
+  <string name="morphe_music_smart_downloads_removed_count">%s 曲を削除しました</string>
+  <string name="morphe_music_smart_downloads_protect_title">曲を保護</string>
+  <string name="morphe_music_smart_downloads_done">完了</string>
+  <string name="morphe_music_smart_downloads_confirm_clear_title">すべての曲を削除しますか？</string>
+  <string name="morphe_music_smart_downloads_confirm_clear_msg">固定および保護された曲は保持されます。</string>
+  <string name="morphe_music_smart_downloads_clear_btn">削除</string>
+  <string name="morphe_music_smart_downloads_cleared_toast">曲を削除しました</string>
 </resources>

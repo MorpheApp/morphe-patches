@@ -30,28 +30,11 @@ internal fun allowCastingToAudioOnlyDevices() {
 }
 
 /**
- * On a phone that also has the real Play Services, its MediaRouter2 provider lists every cast
- * device a second time. Picking one of those makes Play Services connect to the device too, next
- * to GmsCore. Its routes and route provider services are filtered out of the app's media router.
+ * On a device that also has the real Play services, its MediaRouter2 provider lists every Cast
+ * device a second time. Its routes are filtered out of the app's media router. The legacy route
+ * provider service of Play services is skipped by GmsCore support.
  */
 internal fun hidePlayServicesCastRoutes() {
-    MediaRouteProviderScanFingerprint.let {
-        it.method.apply {
-            // Last match first, so the earlier index is still valid.
-            listOf(it.instructionMatches[5].index, it.instructionMatches[2].index).forEach { index ->
-                val register = getInstruction<OneRegisterInstruction>(index).registerA
-
-                addInstructions(
-                    index + 1,
-                    """
-                        invoke-static { v$register }, $EXTENSION_CLASS->filterRouteProviderServices(Ljava/util/List;)Ljava/util/List;
-                        move-result-object v$register
-                    """
-                )
-            }
-        }
-    }
-
     MediaRoute2ProviderRefreshRoutesFingerprint.let {
         it.method.apply {
             val index = it.instructionMatches.last().index

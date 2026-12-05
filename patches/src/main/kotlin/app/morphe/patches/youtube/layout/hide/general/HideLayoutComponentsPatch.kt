@@ -71,12 +71,17 @@ import app.morphe.patches.youtube.misc.playservice.versionCheckPatch
 import app.morphe.patches.youtube.misc.proto.elementProtoParserHookPatch
 import app.morphe.patches.youtube.misc.proto.entityPayloadHookPatch
 import app.morphe.patches.youtube.misc.proto.hookEntityPayload
+import app.morphe.patches.youtube.misc.sectionlist.sectionListHookPatch
 import app.morphe.patches.youtube.misc.settings.PreferenceScreen
 import app.morphe.patches.youtube.misc.settings.settingsPatch
+import app.morphe.patches.youtube.misc.toolbar.hookToolBar
+import app.morphe.patches.youtube.misc.toolbar.toolBarHookPatch
 import app.morphe.patches.youtube.shared.Constants.COMPATIBILITY_YOUTUBE
 import app.morphe.patches.youtube.shared.ModernRelateVideoOverlayFingerprint
 import app.morphe.patches.youtube.shared.RelateVideoOverlayLayoutParamFingerprint
 import app.morphe.patches.youtube.video.speed.custom.TapAndHoldSpeedFingerprint
+import app.morphe.util.ResourceGroup
+import app.morphe.util.copyResources
 import app.morphe.util.findInstructionIndicesReversedOrThrow
 import app.morphe.util.fiveRegisters
 import app.morphe.util.indexOfFirstInstructionOrThrow
@@ -108,6 +113,12 @@ private const val VIEW_COUNT_FILTER =
     "Lapp/morphe/extension/youtube/patches/components/ViewCountFilter;"
 private const val VIDEO_DURATION_FILTER =
     "Lapp/morphe/extension/youtube/patches/components/VideoDurationFilter;"
+private const val WATCHED_VIDEO_FILTER =
+    "Lapp/morphe/extension/youtube/patches/components/WatchedVideoFilter;"
+private const val UNWATCHED_VIDEOS_BUTTON =
+    "Lapp/morphe/extension/youtube/patches/UnwatchedVideosButton;"
+private const val UNWATCHED_CHANNEL_BUTTON =
+    "Lapp/morphe/extension/youtube/patches/UnwatchedChannelButton;"
 private const val CUSTOM_FILTER =
     "Lapp/morphe/extension/youtube/patches/components/CustomFilter;"
 private const val KEYWORD_FILTER =
@@ -140,6 +151,8 @@ val hideLayoutComponentsPatch = patch(
         engagementPanelHookPatch,
         navigationBarHookPatch,
         browseIdHookPatch,
+        sectionListHookPatch,
+        toolBarHookPatch,
         versionCheckPatch,
         hideHorizontalShelvesPatch,
         hideUpdateScreenPatch,
@@ -155,6 +168,11 @@ val hideLayoutComponentsPatch = patch(
     compatibleWith(COMPATIBILITY_YOUTUBE)
 
     execute {
+        copyResources(
+            "unwatchedvideos",
+            ResourceGroup("drawable", "morphe_unwatched_videos_button.xml")
+        )
+
         setExtensionIsPatchIncluded(LAYOUT_COMPONENTS_FILTER)
 
         PreferenceScreen.PLAYER.addPreferences(
@@ -298,6 +316,39 @@ val hideLayoutComponentsPatch = patch(
         }
 
         PreferenceScreen.FEED.addPreferences(
+            PreferenceScreenPreference(
+                key = "morphe_unwatched_videos_screen",
+                sorting = Sorting.UNSORTED,
+                preferences = setOf(
+                    SwitchPreference("morphe_hide_watched_videos", summary = true),
+                    NonInteractivePreference(
+                        key = "morphe_watched_video_percentage",
+                        tag = "app.morphe.extension.shared.settings.preference.SeekBarPreference",
+                        selectable = true
+                    ),
+                    SwitchPreference("morphe_unwatched_videos_button", summary = true),
+                    PreferenceCategory(
+                        key = "morphe_unwatched_videos_screens",
+                        sorting = Sorting.UNSORTED,
+                        preferences = setOf(
+                            SwitchPreference("morphe_unwatched_videos_home"),
+                            SwitchPreference("morphe_unwatched_videos_subscriptions"),
+                            SwitchPreference("morphe_unwatched_videos_search"),
+                            SwitchPreference("morphe_unwatched_videos_channels")
+                        )
+                    ),
+                    screenInfoPreferenceCategory(
+                        key = "morphe_unwatched_videos_about_category",
+                        preferences = setOf(
+                            NonInteractivePreference(
+                                key = "morphe_unwatched_videos_about",
+                                titleKey = null,
+                                tag = "app.morphe.extension.shared.settings.preference.BulletPointPreference"
+                            )
+                        )
+                    )
+                )
+            ),
             PreferenceScreenPreference(
                 key = "morphe_hide_keyword_content_screen",
                 sorting = Sorting.UNSORTED,
@@ -534,6 +585,11 @@ val hideLayoutComponentsPatch = patch(
         addLithoFilter(KEYWORD_FILTER)
         addLithoFilter(VIEW_COUNT_FILTER)
         addLithoFilter(VIDEO_DURATION_FILTER)
+        addLithoFilter(WATCHED_VIDEO_FILTER)
+        // The rows of the channel pages have no video in the buffer of their path.
+        hookElement("$WATCHED_VIDEO_FILTER->filterElement")
+        hookToolBar("$UNWATCHED_VIDEOS_BUTTON->onToolbarIcon")
+        hookElement("$UNWATCHED_CHANNEL_BUTTON->onElementLoaded")
         addLithoFilter(CUSTOM_FILTER)
         addSpanFilter(SANITIZE_VIDEO_SUBTITLE_FILTER)
         addSpanFilter(SEARCH_LINKS_FILTER)

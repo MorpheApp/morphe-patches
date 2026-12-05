@@ -160,7 +160,7 @@ internal object HomeTopBarAccountSlotFingerprint : Fingerprint(
 )
 
 /**
- * Icon of the You tab, which shows the user's avatar while signed in.
+ * Icon of the 'You' tab, which shows the user's avatar while signed in.
  */
 internal object ProfileTabAvatarIconFingerprint : Fingerprint(
     filters = listOf(
@@ -216,11 +216,11 @@ internal object SubredditToolbarFingerprint : Fingerprint(
     returnType = "V",
     filters = listOf(
         string("subreddit_toolbar_search_button"),
-        // Modifier testTag.
+        // Modifier testTag. 2026.48.0 moves the modifier to another register in between.
         methodCall(
             parameters = listOf("L", "Ljava/lang/String;"),
             returnType = "L",
-            location = MatchAfterImmediately()
+            location = MatchAfterWithin(2)
         ),
         // Icon button: icon, label, content description, click label, expanded, click,
         // modifier, interaction source, composer, changed flags.
@@ -452,6 +452,55 @@ internal object MyAuthoredCustomFeedsListFingerprint : Fingerprint(
         methodCall(
             definingClass = "Lcom/reddit/domain/model/listing/Listing;",
             name = "<init>"
+        )
+    )
+)
+
+internal object CustomFeedShortcutIncludedFingerprint : Fingerprint(
+    definingClass = "Lapp/morphe/extension/reddit/patches/CustomFeedShortcut;",
+    name = "isShortcutIncluded",
+    returnType = "Z",
+    parameters = listOf()
+)
+
+/**
+ * Session getter of the bottom navigation screen.
+ */
+internal object BottomNavScreenSessionFingerprint : Fingerprint(
+    definingClass = "Lcom/reddit/launch/bottomnav/BottomNavScreen;",
+    accessFlags = listOf(AccessFlags.PUBLIC, AccessFlags.FINAL),
+    returnType = "Lcom/reddit/session/Session;",
+    parameters = listOf()
+)
+
+/**
+ * Navigates to a user's profile screen, pushing it over the current tab.
+ */
+internal object ProfileScreenNavigatorFingerprint : Fingerprint(
+    returnType = "V",
+    parameters = listOf(
+        "Landroid/content/Context;",
+        "Ljava/lang/String;",
+        "Z",
+        "Lcom/reddit/profile/navigation/UserProfileDestination;",
+        "Lcom/reddit/analytics/goodvisits/screenreferrer/AnalyticsScreenReferrer;",
+        "Z"
+    ),
+    filters = listOf(
+        string("username"),
+        methodCall(
+            opcode = Opcode.INVOKE_DIRECT,
+            definingClass = "Lcom/reddit/profile/ui/screens/detail/ProfileDetailsScreen;",
+            name = "<init>"
+        ),
+        methodCall(
+            opcode = Opcode.INVOKE_STATIC,
+            returnType = "V",
+            parameters = listOf(
+                "Landroid/content/Context;",
+                "Lcom/reddit/screen/BaseScreen;",
+                "L"
+            )
         )
     )
 )

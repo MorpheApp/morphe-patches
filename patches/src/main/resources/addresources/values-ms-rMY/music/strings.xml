@@ -225,8 +225,6 @@ Skrin kunci atau pemberitahuan mungkin menunjukkan keadaan lama sebentar semasa 
 Menjeda crossfade untuk menonton video muzik boleh menyebabkan beberapa video menjadi hitam. Menjeda crossfade sebelum anda memilih lagu dapat mengelakkannya"</string>
   <string name="morphe_music_crossfade_about_unsupported_title">Tidak disokong</string>
   <string name="morphe_music_crossfade_about_unsupported_summary">Menghantar atau mencerminkan audio (Chromecast, pencerminan skrin atau audio)</string>
-  <string name="morphe_music_crossfade_about_credit_title">Kredit</string>
-  <string name="morphe_music_crossfade_about_credit_summary">Ciri pudar silang oleh VazerOG</string>
   <!-- interaction.remember.repeatstate.rememberRepeatStatePatch-->
   <string name="morphe_music_remember_repeat_state_title">Ingat keadaan ulangan</string>
   <!-- interaction.remember.shufflestate.rememberShuffleStatePatch -->
@@ -255,6 +253,9 @@ Menjeda crossfade untuk menonton video muzik boleh menyebabkan beberapa video me
   <!-- video.effects.videoEffectsPatch -->
   <string name="morphe_music_video_effect_menu_summary">Menambah kesan Video ke menu pemain semasa video dimainkan</string>
   <string name="morphe_music_video_effect_next_video">Kesan akan dipaparkan bermula dari video seterusnya</string>
+  <!-- video.quality.modernVideoQualityMenuPatch -->
+  <string name="morphe_music_modern_video_quality_menu_title">Menu kualiti moden</string>
+  <string name="morphe_music_modern_video_quality_menu_summary">Menunjukkan kualiti video dalam menu dengan gaya yang sama seperti menu pemain</string>
   <!-- layout.captions.disableAutoCaptionsPatch -->
   <string name="morphe_music_disable_auto_captions_title">Nyahaktifkan sari kata automatik</string>
   <string name="morphe_music_disable_auto_captions_summary">Sari kata tidak diaktifkan secara automatik apabila video bermula, termasuk sari kata yang diaktifkan oleh video secara lalai</string>
@@ -414,6 +415,8 @@ Menjeda crossfade untuk menonton video muzik boleh menyebabkan beberapa video me
   <string name="morphe_music_miniplayer_screen_summary">Tukar gaya, butang dan gerak isyarat pemain mini</string>
   <string name="morphe_music_miniplayer_glass_title">Dayakan kesan kaca</string>
   <string name="morphe_music_miniplayer_glass_summary">Menunjukkan pemain mini terapung sebagai kad kaca lutsinar yang bulat</string>
+  <string name="morphe_music_miniplayer_glass_merge_navigation_bar_title">Gabung dengan bar pandu arah</string>
+  <string name="morphe_music_miniplayer_glass_merge_navigation_bar_summary">Paparkan miniplayer kaca dan bar pandu arah kaca sebagai satu kad kaca. Memerlukan bar pandu arah kaca</string>
   <string name="morphe_music_miniplayer_glass_style_title">Gaya pemain mini kaca</string>
   <string name="morphe_music_miniplayer_glass_style_summary">Laraskan radius bucu, padding karya seni, kecerahan rim dan kelegapan pemain mini kaca, dengan pratonton</string>
   <string name="morphe_music_miniplayer_glass_artwork_padding_title">Padding karya seni</string>
@@ -1097,4 +1100,143 @@ Untuk memastikan ia terus berfungsi semasa mainan latar belakang, tetapkan pengg
   <string name="morphe_music_smart_loudness_auto_limit">Kurangkan herotan secara automatik</string>
   <string name="morphe_music_smart_loudness_auto_limit_summary">Menghadkan peningkatan kepada +2 dB. Peningkatan yang lebih tinggi tanpa ciri ini perlu disahkan</string>
   <string name="morphe_music_smart_loudness_confirm_gain">Tingkatkan trek senyap sehingga +%1$d dB? Bahagian yang kuat dimampatkan dan Crossfade mengehadkan trek yang bertindih, tetapi audio masih boleh mengalami kliping dan herotan.</string>
+  <!-- interaction.downloads.smartDownloadsPatch -->
+  <string name="morphe_music_smart_downloads_screen_title">Muat turun pintar</string>
+  <string name="morphe_music_smart_downloads_screen_summary">Muat turun lagu yang sering anda mainkan secara automatik</string>
+  <string name="morphe_music_smart_downloads_title">Dayakan Muat turun pintar</string>
+  <string name="morphe_music_smart_downloads_summary">Lagu dimuat turun selepas dimainkan beberapa kali, dan dialih keluar apabila tidak lagi dimainkan. Lagu yang anda muat turun sendiri tidak akan dialih keluar</string>
+  <string name="morphe_music_smart_downloads_play_threshold_title">Mainan sebelum muat turun</string>
+  <string name="morphe_music_smart_downloads_play_threshold_entry_3">3 mainan</string>
+  <string name="morphe_music_smart_downloads_play_threshold_entry_4">4 mainan</string>
+  <string name="morphe_music_smart_downloads_play_threshold_entry_5">5 mainan</string>
+  <string name="morphe_music_smart_downloads_max_songs_title">Jumlah lagu maksimum</string>
+  <string name="morphe_music_smart_downloads_max_songs_summary">Jumlah lagu paling banyak yang disimpan oleh Muat turun Pintar</string>
+  <string name="morphe_music_smart_downloads_max_storage_title">Storan maksimum</string>
+  <string name="morphe_music_smart_downloads_max_storage_summary">Jumlah storan paling banyak yang digunakan oleh lagu Muat turun Pintar</string>
+  <string name="morphe_music_smart_downloads_storage_mode_title">Mod storan</string>
+  <string name="morphe_music_smart_downloads_storage_mode_entry_save_storage">Jimat storan</string>
+  <string name="morphe_music_smart_downloads_storage_mode_entry_balanced">Seimbang</string>
+  <string name="morphe_music_smart_downloads_storage_mode_entry_keep_more_songs">Simpan lebih banyak lagu</string>
+  <string name="morphe_music_smart_downloads_cleanup_mode_title">Pembersihan</string>
+  <string name="morphe_music_smart_downloads_cleanup_mode_entry_automatic">Automatik</string>
+  <string name="morphe_music_smart_downloads_cleanup_mode_entry_manual">Alih keluar lagu tidak aktif secara manual</string>
+  <string name="morphe_music_smart_downloads_cleanup_mode_entry_never">Jangan sekali-kali padam lagu</string>
+  <string name="morphe_music_smart_downloads_inactivity_days_title">Padam lagu yang tidak aktif</string>
+  <string name="morphe_music_smart_downloads_inactivity_days_entry_7">Selepas 7 hari tanpa dimainkan</string>
+  <string name="morphe_music_smart_downloads_inactivity_days_entry_14">Selepas 14 hari tanpa dimainkan</string>
+  <string name="morphe_music_smart_downloads_inactivity_days_entry_30">Selepas 30 hari tanpa dimainkan</string>
+  <string name="morphe_music_smart_downloads_inactivity_days_entry_never">Jangan sekali-kali</string>
+  <string name="morphe_music_smart_downloads_reset_days_title">Mulakan semula secara berkala</string>
+  <string name="morphe_music_smart_downloads_reset_days_entry_off">Matikan</string>
+  <string name="morphe_music_smart_downloads_reset_days_entry_30">Setiap 30 hari</string>
+  <string name="morphe_music_smart_downloads_reset_days_entry_60">Setiap 60 hari</string>
+  <string name="morphe_music_smart_downloads_wifi_only_title">Wi-Fi sahaja</string>
+  <string name="morphe_music_smart_downloads_wifi_only_summary">Lagu hanya dimuat turun pada rangkaian Wi-Fi tidak terukur</string>
+  <string name="morphe_music_smart_downloads_like_boost_title">Muat turun lagu yang disukai</string>
+  <string name="morphe_music_smart_downloads_like_boost_summary">Lagu dimuat turun serta-merta apabila anda menyukai lagu tersebut</string>
+  <string name="morphe_music_smart_downloads_battery_guard_title">Jeda apabila bateri lemah</string>
+  <string name="morphe_music_smart_downloads_battery_guard_summary">Lagu tidak dimuat turun apabila bateri di bawah 15% dan tidak sedang dicas</string>
+  <string name="morphe_music_smart_downloads_status_title">Status</string>
+  <string name="morphe_music_smart_downloads_status_summary">Tunjukkan lagu dan aktiviti Muat turun pintar</string>
+  <string name="morphe_music_smart_downloads_cleanup_title">Bersihkan</string>
+  <string name="morphe_music_smart_downloads_cleanup_summary">Alih keluar atau lindungi lagu, atau alih keluar semua lagu yang tidak disematkan atau dilindungi</string>
+  <string name="morphe_music_smart_downloads_status_summary_format">%1$s/%2$s lagu - %3$s/%4$s MB - %5$s disematkan</string>
+  <string name="morphe_music_smart_downloads_error_not_ready">YouTube Music tidak dapat memulakan muat turun</string>
+  <string name="morphe_music_smart_downloads_remove_unavailable">Lagu belum boleh dialih keluar. Mainkan lagu atau buka muat turun anda, kemudian cuba lagi</string>
+  <string name="morphe_music_smart_downloads_activity_score">Markah %s</string>
+  <string name="morphe_music_smart_downloads_activity_verified">Dimuat turun</string>
+  <string name="morphe_music_smart_downloads_activity_removed_user">Dialih keluar oleh anda</string>
+  <string name="morphe_music_smart_downloads_activity_excluded_user">Dikecualikan oleh anda</string>
+  <string name="morphe_music_smart_downloads_activity_reset_title">Bermula semula</string>
+  <string name="morphe_music_smart_downloads_activity_reset_detail">Mengalih keluar semua lagu yang tidak disematkan atau dilindungi</string>
+  <string name="morphe_music_smart_downloads_activity_restored_title">Sandaran dipulihkan</string>
+  <string name="morphe_music_smart_downloads_activity_restored_detail">%1$s lagu dipulihkan, %2$s dalam giliran</string>
+  <string name="morphe_music_smart_downloads_reason_removed_in_app">Dialih keluar daripada muat turun YouTube Music</string>
+  <string name="morphe_music_smart_downloads_reason_inactive">Tidak dimainkan selama %s hari</string>
+  <string name="morphe_music_smart_downloads_reason_limits">Melebihi had maksimum lagu atau storan</string>
+  <string name="morphe_music_smart_downloads_reason_manual">Dibersihkan oleh anda</string>
+  <string name="morphe_music_smart_downloads_toast_queued_like">Memuat turun lagu yang disukai</string>
+  <string name="morphe_music_smart_downloads_menu_pin">Sematkan pada Muat turun Pintar</string>
+  <string name="morphe_music_smart_downloads_menu_unpin">Nyahsematkan daripada Muat turun Pintar</string>
+  <string name="morphe_music_smart_downloads_toast_pinned">Disematkan pada Muat turun Pintar</string>
+  <string name="morphe_music_smart_downloads_toast_unpinned">Dinyahpin daripada muat turun pintar</string>
+  <string name="morphe_music_smart_downloads_dashboard_title">Muat turun pintar</string>
+  <string name="morphe_music_smart_downloads_header_summary">%1$s - %2$s dalam giliran</string>
+  <string name="morphe_music_smart_downloads_search_hint">Cari tajuk atau artis</string>
+  <string name="morphe_music_smart_downloads_sort_prefix">Isih: %s</string>
+  <string name="morphe_music_smart_downloads_sort_score">Markah</string>
+  <string name="morphe_music_smart_downloads_sort_plays">Mainan</string>
+  <string name="morphe_music_smart_downloads_sort_recent">Terbaharu</string>
+  <string name="morphe_music_smart_downloads_sort_size">Saiz</string>
+  <string name="morphe_music_smart_downloads_tab_tracks">Lagu</string>
+  <string name="morphe_music_smart_downloads_tab_overview">Gambaran keseluruhan</string>
+  <string name="morphe_music_smart_downloads_tab_activity">Aktiviti</string>
+  <string name="morphe_music_smart_downloads_tab_insights">Wawasan</string>
+  <string name="morphe_music_smart_downloads_btn_backup">Sandaran</string>
+  <string name="morphe_music_smart_downloads_btn_restore">Pulihkan</string>
+  <string name="morphe_music_smart_downloads_btn_close">Tutup</string>
+  <string name="morphe_music_smart_downloads_backup_saved">Sandaran disimpan ke %s</string>
+  <string name="morphe_music_smart_downloads_backup_failed">Tidak dapat menyimpan sandaran</string>
+  <string name="morphe_music_smart_downloads_restore_ok">%1$s lagu dipulihkan, %2$s dalam giliran</string>
+  <string name="morphe_music_smart_downloads_restore_none">Tiada sandaran ditemui</string>
+  <string name="morphe_music_smart_downloads_action_pin">Semat</string>
+  <string name="morphe_music_smart_downloads_action_unpin">Nyahsemat</string>
+  <string name="morphe_music_smart_downloads_action_protect">Lindungi</string>
+  <string name="morphe_music_smart_downloads_action_unprotect">Batal lindungi</string>
+  <string name="morphe_music_smart_downloads_action_cache_now">Muat turun sekarang</string>
+  <string name="morphe_music_smart_downloads_action_exclude">Kecualikan dan keluarkan</string>
+  <string name="morphe_music_smart_downloads_action_delete">Keluarkan</string>
+  <string name="morphe_music_smart_downloads_toast_protected">Dilindungi</string>
+  <string name="morphe_music_smart_downloads_toast_unprotected">Tidak dilindungi</string>
+  <string name="morphe_music_smart_downloads_toast_queued_critical">Memuat turun seterusnya</string>
+  <string name="morphe_music_smart_downloads_toast_excluded">Dikecualikan</string>
+  <string name="morphe_music_smart_downloads_toast_deleted">Dikeluarkan</string>
+  <string name="morphe_music_smart_downloads_state_cached">Dimuat turun</string>
+  <string name="morphe_music_smart_downloads_state_downloading">Memuat turun</string>
+  <string name="morphe_music_smart_downloads_state_plays">%1$s/%2$s mainan</string>
+  <string name="morphe_music_smart_downloads_tag_pinned">Disematkan</string>
+  <string name="morphe_music_smart_downloads_tag_protected">Dilindungi</string>
+  <string name="morphe_music_smart_downloads_tag_liked">Disukai</string>
+  <string name="morphe_music_smart_downloads_overview_text">"Lagu
+- Dimuat turun: %1$s / %2$s
+- Sedang dimuat turun: %3$s
+- Disematkan: %4$s
+- Dilindungi: %5$s
+- Disukai: %6$s
+- Dalam giliran: %7$s
+- Gagal: %8$s
+
+Storan
+- Digunakan (anggaran): %9$s MB
+- Maksimum: %10$s MB (%11$s)
+- Baki: %12$s MB
+- Percuma pada peranti: %13$s MB
+- Pembersihan: %14$s
+- Lagu untuk dibersihkan: %15$s"</string>
+  <string name="morphe_music_smart_downloads_activity_empty">Tiada aktiviti lagi</string>
+  <string name="morphe_music_smart_downloads_insights_top">Paling banyak dimainkan</string>
+  <string name="morphe_music_smart_downloads_insights_approaching">Hampir cukup dimainkan</string>
+  <string name="morphe_music_smart_downloads_insights_none">Tiada</string>
+  <string name="morphe_music_smart_downloads_insights_queue">Giliran</string>
+  <string name="morphe_music_smart_downloads_insights_queue_empty">Barisan adalah kosong</string>
+  <string name="morphe_music_smart_downloads_clear_title">Bersihkan</string>
+  <string name="morphe_music_smart_downloads_clear_opt_preview">Tunjukkan lagu untuk dibersihkan</string>
+  <string name="morphe_music_smart_downloads_clear_opt_select">Alih keluar lagu</string>
+  <string name="morphe_music_smart_downloads_clear_opt_protect">Lindungi lagu</string>
+  <string name="morphe_music_smart_downloads_clear_opt_all">Alih keluar semua lagu yang tidak disematkan atau dilindungi</string>
+  <string name="morphe_music_smart_downloads_preview_title">Pembersihan</string>
+  <string name="morphe_music_smart_downloads_preview_empty">Tiada lagu untuk dibersihkan</string>
+  <string name="morphe_music_smart_downloads_preview_candidates_title">Lagu untuk dibersihkan (%s)</string>
+  <string name="morphe_music_smart_downloads_preview_run">Bersihkan</string>
+  <string name="morphe_music_smart_downloads_preview_cleaned">%s lagu dialih keluar</string>
+  <string name="morphe_music_smart_downloads_no_tracks">Muat turun pintar belum mempunyai lagu</string>
+  <string name="morphe_music_smart_downloads_delete_selected_title">Alih keluar lagu</string>
+  <string name="morphe_music_smart_downloads_delete_selected_btn">Keluarkan</string>
+  <string name="morphe_music_smart_downloads_removed_count">%s lagu dialih keluar</string>
+  <string name="morphe_music_smart_downloads_protect_title">Lindungi lagu</string>
+  <string name="morphe_music_smart_downloads_done">Selesai</string>
+  <string name="morphe_music_smart_downloads_confirm_clear_title">Alih keluar semua lagu?</string>
+  <string name="morphe_music_smart_downloads_confirm_clear_msg">Lagu yang disematkan dan dilindungi akan disimpan.</string>
+  <string name="morphe_music_smart_downloads_clear_btn">Keluarkan</string>
+  <string name="morphe_music_smart_downloads_cleared_toast">Lagu dialih keluar</string>
 </resources>

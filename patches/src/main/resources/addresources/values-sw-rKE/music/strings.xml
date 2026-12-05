@@ -225,8 +225,6 @@ Skrini ya kufunga au taarifa inaweza kuonyesha hali ya zamani kwa muda mfupi kat
 Kusitisha crossfade ili kutazama video ya muziki kunaweza kuacha baadhi ya video zikiwa nyeusi. Kusitisha crossfade kabla ya kuchagua wimbo kunazuia jambo hili"</string>
   <string name="morphe_music_crossfade_about_unsupported_title">Haiungwi mkono</string>
   <string name="morphe_music_crossfade_about_unsupported_summary">Kurusha au kuakisi sauti (Chromecast, screen or audio mirroring)</string>
-  <string name="morphe_music_crossfade_about_credit_title">Sifa</string>
-  <string name="morphe_music_crossfade_about_credit_summary">Kipengele cha Crossfade na VazerOG</string>
   <!-- interaction.remember.repeatstate.rememberRepeatStatePatch-->
   <string name="morphe_music_remember_repeat_state_title">Kumbuka hali ya kurudia</string>
   <!-- interaction.remember.shufflestate.rememberShuffleStatePatch -->
@@ -255,6 +253,9 @@ Kusitisha crossfade ili kutazama video ya muziki kunaweza kuacha baadhi ya video
   <!-- video.effects.videoEffectsPatch -->
   <string name="morphe_music_video_effect_menu_summary">Huongeza athari za Video kwenye menyu ya kicheza wakati video inapocheza</string>
   <string name="morphe_music_video_effect_next_video">Athari itaonekana kuanzia video inayofuata</string>
+  <!-- video.quality.modernVideoQualityMenuPatch -->
+  <string name="morphe_music_modern_video_quality_menu_title">Menyu ya ubora wa kisasa</string>
+  <string name="morphe_music_modern_video_quality_menu_summary">Inaonyesha ubora wa video katika menyu yenye mtindo sawa na menyu ya kicheza</string>
   <!-- layout.captions.disableAutoCaptionsPatch -->
   <string name="morphe_music_disable_auto_captions_title">Zima maelezo ya kiotomatiki</string>
   <string name="morphe_music_disable_auto_captions_summary">Maelezo hayawezeshwi kiotomatiki video inapoanza, ikiwa ni pamoja na maelezo ambayo video inawasha kama chaguo-msingi</string>
@@ -414,6 +415,8 @@ Kusitisha crossfade ili kutazama video ya muziki kunaweza kuacha baadhi ya video
   <string name="morphe_music_miniplayer_screen_summary">Badilisha mtindo, vitufe na ishara za kicheza-mini</string>
   <string name="morphe_music_miniplayer_glass_title">Washa athari ya kioo</string>
   <string name="morphe_music_miniplayer_glass_summary">Huonyesha kicheza-mini kinachoelea kama kadi ya kioo ya duara na inayopitisha mwanga</string>
+  <string name="morphe_music_miniplayer_glass_merge_navigation_bar_title">Unganisha na baa ya usafiri</string>
+  <string name="morphe_music_miniplayer_glass_merge_navigation_bar_summary">Inaonyesha miniplayer ya kioo na baa ya usafiri ya kioo kama kadi moja ya kioo. Inahitaji baa ya usafiri ya kioo</string>
   <string name="morphe_music_miniplayer_glass_style_title">Mtindo wa kicheza-mini cha kioo</string>
   <string name="morphe_music_miniplayer_glass_style_summary">Rekebisha radius ya kona, nafasi ya picha, mng\'ao wa ukingo na wezeshi wa kicheza-mini cha kioo, pamoja na onyesho la kukagua</string>
   <string name="morphe_music_miniplayer_glass_artwork_padding_title">Nafasi ya picha</string>
@@ -1097,4 +1100,143 @@ Ili kuendelea kufanya kazi wakati wa uchezaji wa nyuma, weka matumizi ya betri y
   <string name="morphe_music_smart_loudness_auto_limit">Punguza mshindo kiotomatiki</string>
   <string name="morphe_music_smart_loudness_auto_limit_summary">Inazuia kuongeza hadi +2 dB. Kuongeza zaidi ya hapo bila hii kunahitaji kuthibitishwa</string>
   <string name="morphe_music_smart_loudness_confirm_gain">Ongeza nyimbo tulivu hadi +%1$d dB? Sehemu zenye sauti kubwa zinasawazishwa na Crossfade inazuia nyimbo zinazopingana, lakini sauti bado inaweza kukatika na kuwa na mshindo.</string>
+  <!-- interaction.downloads.smartDownloadsPatch -->
+  <string name="morphe_music_smart_downloads_screen_title">Vipakuliwa vyenye akili</string>
+  <string name="morphe_music_smart_downloads_screen_summary">Pakua nyimbo unazocheza mara nyingi kiotomatiki</string>
+  <string name="morphe_music_smart_downloads_title">Wezesha Vipakuliwa vyenye akili</string>
+  <string name="morphe_music_smart_downloads_summary">Nyimbo hupakuliwa baada ya kuchezwa mara chache, na huondolewa zinapokuwa hazichezwi tena. Nyimbo unazopakua mwenyewe haziondolewi kamwe</string>
+  <string name="morphe_music_smart_downloads_play_threshold_title">Nyakati za kucheza kabla ya kupakua</string>
+  <string name="morphe_music_smart_downloads_play_threshold_entry_3">Mara 3</string>
+  <string name="morphe_music_smart_downloads_play_threshold_entry_4">Mara 4</string>
+  <string name="morphe_music_smart_downloads_play_threshold_entry_5">Mara 5</string>
+  <string name="morphe_music_smart_downloads_max_songs_title">Kiwango cha juu cha nyimbo</string>
+  <string name="morphe_music_smart_downloads_max_songs_summary">Kiwango cha juu cha nyimbo ambazo Vipakuliwa vyenye akili huweka</string>
+  <string name="morphe_music_smart_downloads_max_storage_title">Kiwango cha juu cha hifadhi</string>
+  <string name="morphe_music_smart_downloads_max_storage_summary">Kiasi cha juu cha hifadhi kinachotumiwa na nyimbo za Vipakuliwa vyenye akili</string>
+  <string name="morphe_music_smart_downloads_storage_mode_title">Hali ya hifadhi</string>
+  <string name="morphe_music_smart_downloads_storage_mode_entry_save_storage">Okoa hifadhi</string>
+  <string name="morphe_music_smart_downloads_storage_mode_entry_balanced">Kiwango</string>
+  <string name="morphe_music_smart_downloads_storage_mode_entry_keep_more_songs">Weka nyimbo nyingi zaidi</string>
+  <string name="morphe_music_smart_downloads_cleanup_mode_title">Kusafisha</string>
+  <string name="morphe_music_smart_downloads_cleanup_mode_entry_automatic">Kiotomatiki</string>
+  <string name="morphe_music_smart_downloads_cleanup_mode_entry_manual">Ondolea nyimbo zisizotumika mwenyewe</string>
+  <string name="morphe_music_smart_downloads_cleanup_mode_entry_never">Usiondoe nyimbo kamwe</string>
+  <string name="morphe_music_smart_downloads_inactivity_days_title">Ondolea nyimbo zisizotumika</string>
+  <string name="morphe_music_smart_downloads_inactivity_days_entry_7">Baada ya siku 7 bila kucheza</string>
+  <string name="morphe_music_smart_downloads_inactivity_days_entry_14">Baada ya siku 14 bila kucheza</string>
+  <string name="morphe_music_smart_downloads_inactivity_days_entry_30">Baada ya siku 30 bila kucheza</string>
+  <string name="morphe_music_smart_downloads_inactivity_days_entry_never">Kamwe</string>
+  <string name="morphe_music_smart_downloads_reset_days_title">Anza upya mara kwa mara</string>
+  <string name="morphe_music_smart_downloads_reset_days_entry_off">Zima</string>
+  <string name="morphe_music_smart_downloads_reset_days_entry_30">Kila baada ya siku 30</string>
+  <string name="morphe_music_smart_downloads_reset_days_entry_60">Kila baada ya siku 60</string>
+  <string name="morphe_music_smart_downloads_wifi_only_title">Wi-Fi pekee</string>
+  <string name="morphe_music_smart_downloads_wifi_only_summary">Nyimbo hupakuliwa tu kwenye mtandao wa Wi-Fi usio na kikomo cha data</string>
+  <string name="morphe_music_smart_downloads_like_boost_title">Pakua nyimbo zilizopendwa</string>
+  <string name="morphe_music_smart_downloads_like_boost_summary">Nyimbo hupakuliwa mara moja unapozipenda</string>
+  <string name="morphe_music_smart_downloads_battery_guard_title">Simbua wakati betri ikiwa chini</string>
+  <string name="morphe_music_smart_downloads_battery_guard_summary">Nyimbo hazipakuliwi wakati betri ikiwa chini ya 15% na haichaji</string>
+  <string name="morphe_music_smart_downloads_status_title">Hali</string>
+  <string name="morphe_music_smart_downloads_status_summary">Onyesha nyimbo na shughuli za Vipakuliwa vyenye akili</string>
+  <string name="morphe_music_smart_downloads_cleanup_title">Safisha</string>
+  <string name="morphe_music_smart_downloads_cleanup_summary">Ondolea au linda nyimbo, au ondoa nyimbo zote ambazo hazijafungwa au kulindwa</string>
+  <string name="morphe_music_smart_downloads_status_summary_format">%1$s/%2$s nyimbo - %3$s/%4$s MB - %5$s zimefungwa</string>
+  <string name="morphe_music_smart_downloads_error_not_ready">YouTube Music haikuweza kuanza kupakua</string>
+  <string name="morphe_music_smart_downloads_remove_unavailable">Nyimbo haziwezi kuondolewa bado. Cheza wimbo au fungua vipakuliwa vyako, kisha jaribu tena</string>
+  <string name="morphe_music_smart_downloads_activity_score">Alama %s</string>
+  <string name="morphe_music_smart_downloads_activity_verified">Imepakuliwa</string>
+  <string name="morphe_music_smart_downloads_activity_removed_user">Umeondoa</string>
+  <string name="morphe_music_smart_downloads_activity_excluded_user">Umetenga</string>
+  <string name="morphe_music_smart_downloads_activity_reset_title">Imeanza upya</string>
+  <string name="morphe_music_smart_downloads_activity_reset_detail">Nyimbo zote ambazo hazijafungwa au kulindwa zimeondolewa</string>
+  <string name="morphe_music_smart_downloads_activity_restored_title">Nakala ya awali imerejeshwa</string>
+  <string name="morphe_music_smart_downloads_activity_restored_detail">Nyimbo %1$s zimerudishwa, %2$s kwenye foleni</string>
+  <string name="morphe_music_smart_downloads_reason_removed_in_app">Imeondolewa kwenye vipakuliwa vya YouTube Music</string>
+  <string name="morphe_music_smart_downloads_reason_inactive">Haikuchezwa kwa siku %s</string>
+  <string name="morphe_music_smart_downloads_reason_limits">Zimezidi kiwango cha juu cha nyimbo au hifadhi</string>
+  <string name="morphe_music_smart_downloads_reason_manual">Umesafisha mwenyewe</string>
+  <string name="morphe_music_smart_downloads_toast_queued_like">Inapakua wimbo uliopendwa</string>
+  <string name="morphe_music_smart_downloads_menu_pin">Funga kwenye Vipakuliwa vyenye akili</string>
+  <string name="morphe_music_smart_downloads_menu_unpin">Fungua kutoka kwenye Vipakuliwa vyenye akili</string>
+  <string name="morphe_music_smart_downloads_toast_pinned">Imefungwa kwenye Vipakuliwa vyenye akili</string>
+  <string name="morphe_music_smart_downloads_toast_unpinned">Imefunguliwa kutoka kwenye Vipakuliwa vyenye akili</string>
+  <string name="morphe_music_smart_downloads_dashboard_title">Vipakuliwa vyenye akili</string>
+  <string name="morphe_music_smart_downloads_header_summary">%1$s - %2$s kwenye foleni</string>
+  <string name="morphe_music_smart_downloads_search_hint">Tafuta kichwa au msanii</string>
+  <string name="morphe_music_smart_downloads_sort_prefix">Panga: %s</string>
+  <string name="morphe_music_smart_downloads_sort_score">Alama</string>
+  <string name="morphe_music_smart_downloads_sort_plays">Nyakati za kucheza</string>
+  <string name="morphe_music_smart_downloads_sort_recent">Hivi karibuni</string>
+  <string name="morphe_music_smart_downloads_sort_size">Ukubwa</string>
+  <string name="morphe_music_smart_downloads_tab_tracks">Nyimbo</string>
+  <string name="morphe_music_smart_downloads_tab_overview">Maelezo ya jumla</string>
+  <string name="morphe_music_smart_downloads_tab_activity">Shughuli</string>
+  <string name="morphe_music_smart_downloads_tab_insights">Uchambuzi</string>
+  <string name="morphe_music_smart_downloads_btn_backup">Hifadhi nakala</string>
+  <string name="morphe_music_smart_downloads_btn_restore">Rejesha</string>
+  <string name="morphe_music_smart_downloads_btn_close">Funga</string>
+  <string name="morphe_music_smart_downloads_backup_saved">Nakala imehifadhiwa kwenye %s</string>
+  <string name="morphe_music_smart_downloads_backup_failed">Hakuweza kuhifadhi nakala</string>
+  <string name="morphe_music_smart_downloads_restore_ok">Nyimbo %1$s zimerudishwa, %2$s kwenye foleni</string>
+  <string name="morphe_music_smart_downloads_restore_none">Hakuna nakala iliyopatikana</string>
+  <string name="morphe_music_smart_downloads_action_pin">Funga</string>
+  <string name="morphe_music_smart_downloads_action_unpin">Ondoa pini</string>
+  <string name="morphe_music_smart_downloads_action_protect">Linda</string>
+  <string name="morphe_music_smart_downloads_action_unprotect">Ondoa ulinzi</string>
+  <string name="morphe_music_smart_downloads_action_cache_now">Pakua sasa</string>
+  <string name="morphe_music_smart_downloads_action_exclude">Tenga na uondoe</string>
+  <string name="morphe_music_smart_downloads_action_delete">Ondoa</string>
+  <string name="morphe_music_smart_downloads_toast_protected">Imelindwa</string>
+  <string name="morphe_music_smart_downloads_toast_unprotected">Haijalindwa</string>
+  <string name="morphe_music_smart_downloads_toast_queued_critical">Inapakua inayofuata</string>
+  <string name="morphe_music_smart_downloads_toast_excluded">Imetengwa</string>
+  <string name="morphe_music_smart_downloads_toast_deleted">Imeondolewa</string>
+  <string name="morphe_music_smart_downloads_state_cached">Imepakuliwa</string>
+  <string name="morphe_music_smart_downloads_state_downloading">Inapakua</string>
+  <string name="morphe_music_smart_downloads_state_plays">nyakati %1$s/%2$s za kucheza</string>
+  <string name="morphe_music_smart_downloads_tag_pinned">Imepigwa pini</string>
+  <string name="morphe_music_smart_downloads_tag_protected">Imelindwa</string>
+  <string name="morphe_music_smart_downloads_tag_liked">Imependwa</string>
+  <string name="morphe_music_smart_downloads_overview_text">"Nyimbo
+- Zilizopakuliwa: %1$s / %2$s
+- Zinapakuliwa: %3$s
+- Zilizopiniwa: %4$s
+- Zinazolindwa: %5$s
+- Zinazopendwa: %6$s
+- Zilizowekwa kwenye folia: %7$s
+- Zilizoshindwa: %8$s
+
+Hifadhi
+- Iliyotumika (makadirio): %9$s MB
+- Ya juu zaidi: %10$s MB (%11$s)
+- Iliyobaki: %12$s MB
+- Nafasi wazi kwenye kifaa: %13$s MB
+- Safisha: %14$s
+- Nyimbo za kusafisha: %15$s"</string>
+  <string name="morphe_music_smart_downloads_activity_empty">Hakuna shughuli bado</string>
+  <string name="morphe_music_smart_downloads_insights_top">Inayochezwa zaidi</string>
+  <string name="morphe_music_smart_downloads_insights_approaching">Karibu itoshe kwa kuchezwa</string>
+  <string name="morphe_music_smart_downloads_insights_none">Haupo</string>
+  <string name="morphe_music_smart_downloads_insights_queue">Foleni</string>
+  <string name="morphe_music_smart_downloads_insights_queue_empty">Foleni iko tupu</string>
+  <string name="morphe_music_smart_downloads_clear_title">Safisha</string>
+  <string name="morphe_music_smart_downloads_clear_opt_preview">Onyesha nyimbo za kusafisha</string>
+  <string name="morphe_music_smart_downloads_clear_opt_select">Ondoa nyimbo</string>
+  <string name="morphe_music_smart_downloads_clear_opt_protect">Linda nyimbo</string>
+  <string name="morphe_music_smart_downloads_clear_opt_all">Ondoa nyimbo zote ambazo hazijapigwa pini au kulindwa</string>
+  <string name="morphe_music_smart_downloads_preview_title">Safisha</string>
+  <string name="morphe_music_smart_downloads_preview_empty">Hakuna nyimbo za kusafisha</string>
+  <string name="morphe_music_smart_downloads_preview_candidates_title">Nyimbo za kusafisha (%s)</string>
+  <string name="morphe_music_smart_downloads_preview_run">Safisha</string>
+  <string name="morphe_music_smart_downloads_preview_cleaned">Nyimbo %s zimeondolewa</string>
+  <string name="morphe_music_smart_downloads_no_tracks">Vipakuliwa vyenye akili havina nyimbo bado</string>
+  <string name="morphe_music_smart_downloads_delete_selected_title">Ondolea nyimbo</string>
+  <string name="morphe_music_smart_downloads_delete_selected_btn">Ondoa</string>
+  <string name="morphe_music_smart_downloads_removed_count">Nyimbo %s zimeondolewa</string>
+  <string name="morphe_music_smart_downloads_protect_title">Linda nyimbo</string>
+  <string name="morphe_music_smart_downloads_done">Kamilika</string>
+  <string name="morphe_music_smart_downloads_confirm_clear_title">Ondolea nyimbo zote?</string>
+  <string name="morphe_music_smart_downloads_confirm_clear_msg">Nyimbo zilizofungwa na kulindwa hubaki.</string>
+  <string name="morphe_music_smart_downloads_clear_btn">Ondoa</string>
+  <string name="morphe_music_smart_downloads_cleared_toast">Nyimbo zimeondolewa</string>
 </resources>

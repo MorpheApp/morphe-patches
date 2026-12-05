@@ -635,12 +635,28 @@ Second \"item\" text"</string>
   <string name="morphe_player_control_buttons_background_opacity_title">控制按钮背景不透明度</string>
   <string name="morphe_player_control_buttons_background_opacity_summary">调整播放器控制按钮和时间栏后面背景的不透明度（0为不可见，100为完全不透明）</string>
   <!-- layout.captions.autoCaptionsPatch -->
-  <string name="morphe_auto_captions_style_title">自动字幕可见性</string>
+  <string name="morphe_auto_captions_style_title">自动字幕</string>
   <string name="morphe_auto_captions_style_entry_default">默认</string>
   <string name="morphe_auto_captions_style_entry_1">始终显示</string>
   <string name="morphe_auto_captions_style_entry_2">从不显示</string>
   <string name="morphe_auto_captions_style_entry_3">取消静音时显示</string>
   <string name="morphe_auto_captions_style_entry_4">显示静音时的字幕</string>
+  <string name="morphe_caption_known_audio_languages_title">已知语言</string>
+  <string name="morphe_caption_known_audio_languages_summary">隐藏您了解的语言的自动字幕。</string>
+  <string name="morphe_auto_captions_style_summary">选择模式将将其应用于视频和 Shorts。每种模式都会单独记录随后的 CC 更改。</string>
+  <string name="morphe_caption_shorts_mode_migrated">在您做出 CC 选择之前，Shorts 现在将使用此模式。</string>
+  <string name="morphe_shorts_auto_captions_style_title">Shorts 自动字幕可见性</string>
+  <string name="morphe_shorts_auto_captions_style_entry_inherit">与常规视频相同</string>
+  <string name="morphe_caption_known_languages_empty">未选择已知的语言</string>
+  <string name="morphe_caption_reset_cc_title">重置手动字幕选择</string>
+  <string name="morphe_caption_reset_cc_summary">忘记已保存的开启或关闭选择，并恢复到当前的可见性模式</string>
+  <string name="morphe_caption_reset_watch_cc">忘记视频的选择</string>
+  <string name="morphe_caption_reset_shorts_cc">忘记 Shorts 的选择</string>
+  <string name="morphe_caption_visibility_reset_hint">更改模式将清除视频和 Shorts 中记住的手动 CC 选择。</string>
+  <string name="morphe_caption_known_picker_hint">当音频为您在此处选择的语言时，隐藏自动字幕。</string>
+  <string name="morphe_caption_reset_cc_empty">未保存手动字幕选择</string>
+  <string name="morphe_caption_reset_watch_done">视频使用当前的字幕可见性模式</string>
+  <string name="morphe_caption_reset_shorts_done">Shorts 使用当前的字幕可见性模式</string>
   <!-- layout.captions.autoTranslateCaptionsPatch -->
   <string name="morphe_auto_translate_additional_languages_title">其他自动翻译语言</string>
   <string name="morphe_auto_translate_additional_languages_summary">在自动翻译菜单中添加更多语言</string>
@@ -662,12 +678,162 @@ Second \"item\" text"</string>
   <string name="morphe_captions_advanced_summary">Cookie 和转录选项</string>
   <string name="morphe_captions_languages_title">语言与翻译</string>
   <string name="morphe_captions_presentation_title">外观与行为</string>
+  <string name="morphe_caption_visibility_group_title">可见性</string>
+  <string name="morphe_caption_languages_group_title">语言</string>
+  <string name="morphe_caption_visibility_explanation">适用于视频和 Shorts。手动 CC 选择将分别被记住，并在您更改此模式之前优先生效。</string>
+  <string name="morphe_community_captions_title">启用社区字幕</string>
+  <string name="morphe_community_captions_summary">将当前的 YouTube 视频 ID 发送到 NekoCap 以查找公开字幕。仅在您选择轨道时才会获取字幕内容。</string>
+  <string name="morphe_community_captions_provider">NekoCap</string>
+  <string name="morphe_community_captions_track">%1$s · %2$s\n%3$s · %4$d 个赞</string>
+  <string name="morphe_community_captions_unknown_author">未知翻译者</string>
+  <string name="morphe_community_captions_verified">已验证</string>
+  <string name="morphe_community_captions_unverified">未验证</string>
+  <string name="morphe_community_captions_active">NekoCap · %1$s</string>
+  <string name="morphe_community_captions_selected">已选 · %1$s</string>
+  <string name="morphe_community_captions_no_video">启用社区字幕并在播放器中打开视频。</string>
+  <string name="morphe_community_captions_no_tracks">目前没有可用的 NekoCap 轨道。请等待发现后再试。</string>
+  <string name="morphe_community_captions_off">关闭 NekoCap</string>
+  <string name="morphe_community_captions_loading">正在加载社区字幕……</string>
+  <string name="morphe_community_captions_raw_format">此 NekoCap 轨道使用了不支持的字幕文件格式。将保留当前字幕。</string>
+  <string name="morphe_community_captions_error">无法加载社区字幕。将保留当前字幕。</string>
+  <string name="morphe_community_captions_ready">已为此视频设置社区字幕</string>
+  <string name="morphe_captions_about_visibility_title">自动可见性</string>
+  <string name="morphe_captions_about_visibility_summary">"选择字幕是跟随 YouTube、始终显示、保持关闭，还是仅在音频静音或取消静音时显示。
+
+您的手动 CC 选择优先，并分别为 Watch 和 Shorts 分别记录。使用“重置手动字幕选择”可清除其中任何一项保存的选择，而不改变自动模式。选择不同的模式将同时清除两项保存的选择。"</string>
+  <string name="morphe_captions_about_languages_title">语言偏好</string>
+  <string name="morphe_captions_about_languages_summary">"按优先级顺序排列首选语言。将使用第一个可用选项。应用语言遵循您当前的应用语言；原始视频语言遵循视频而非固定语言。
+
+当确认当前音频语言为您理解的语言时，“已知语言”将自动隐藏已启用的字幕。这包括支持的配音音频。
+
+使用“自动翻译”菜单来排列收藏项，并选择是否显示最近或其他语言。离开前请保存您的语言更改。"</string>
+  <string name="morphe_captions_about_bilingual_title">双语字幕</string>
+  <string name="morphe_captions_about_bilingual_summary">"选择一种辅助语言，然后在视频的“字幕”菜单中开启“双语字幕”。显示两种语言需要完成这两个步骤。
+
+在可用时将使用上传的轨道或 YouTube 翻译。上传的轨道将保留其时间轴和样式。外部翻译提供商也可以提供第二种语言；这将把字幕文本发送到所选服务。
+
+状态消息会告知您第二种语言正在准备中或不可用。"</string>
+  <string name="morphe_captions_about_stable_title">稳定字幕块</string>
+  <string name="morphe_captions_about_stable_summary">"启用“稳定字幕块”以完整块的形式阅读支持的自动字幕，而不是频繁更改的片段。字幕块遵循原始字幕时间轴，包括在跳转后。
+
+在时间允许的情况下，字幕块将限制在两行以内，而不会删除文本或减小您选择的字体大小。上传的字幕将保留其原始布局。"</string>
+  <string name="morphe_captions_about_appearance_title">外观和布局</string>
+  <string name="morphe_captions_about_appearance_summary">"在播放器菜单中打开“自定义字幕”或“大小和样式”。更改将自动保存。单语和双语配置文件是独立的。在双语模式中，可以使用共享样式，或分别自定义主字幕和次字幕；间距和显示顺序仍然共享。
+
+调整大小、字体、颜色、不透明度、文本边缘和背景。自动宽度会为支持的稳定块选择易读的宽度；手动宽度则设置最大值。自动位置会保持播放器的放置方式。手动位置可将普通字幕移至播放器安全区域内，包括全屏黑边。关闭自动控制将恢复其上次的手动数值。
+
+Android 辅助功能设置和发布商的刻意放置可能会优先生效。通过“重置”可为您的配置文件选择合适的范围。"</string>
+  <string name="morphe_captions_about_publisher_title">发布商格式</string>
+  <string name="morphe_captions_about_publisher_summary">"支持的上传字幕将保留其字体、相对文本大小、颜色、透明度、背景、文本边缘和位置，包括同一行内的差异。对于支持的组合，注音、垂直文本、旋转字符和紧凑文本将被保留。
+
+卡拉 OK 和动画更改遵循字幕随附的时间轴。不支持的组合将使用播放器的原始渲染方式或易读的备选方案。"</string>
+  <string name="morphe_captions_about_playback_title">播放模式</string>
+  <string name="morphe_captions_about_playback_summary">"当您快进或切换到全屏时，字幕会随播放器同步。迷你播放器的支持情况取决于 YouTube 版本。对于支持画中画 (PiP) 播放的内容，请在画中画模式中启用字幕。
+
+如果两种语言无法同时容纳，紧凑播放器可能仅显示主语言。"</string>
+  <string name="morphe_captions_about_limitations_title">限制</string>
+  <string name="morphe_captions_about_limitations_summary">"字幕和翻译的可用性取决于视频和所选服务。第二语言可能需要时间才能出现，或者可能不可用。
+
+当时间、空间或轨道容量无法进行安全分组时，稳定块可能会超过两行，或恢复到播放器的原始字幕。
+
+部分重叠层、边缘效果、窗口边框和高级排版仅得到部分支持。可用功能还取决于 YouTube 版本和播放模式。"</string>
+  <string name="morphe_captions_about_community_title">社区字幕</string>
+  <string name="morphe_captions_about_community_summary">"启用社区字幕，可使用当前视频 ID 在 NekoCap 上查找公开轨道。找到轨道后，NekoCap 将出现在视频的“字幕”菜单中。检查语言和翻译者，然后选择一个轨道进行下载并播放。
+
+即使在 YouTube CC 关闭或没有可用 YouTube 字幕轨道时，社区字幕也会随视频同步播放。使用“关闭”或“关闭 NekoCap”可停止播放。
+
+“发现”功能发送的是视频 ID，而非 YouTube Cookie 或账户凭据。仅在您选择轨道后才会下载字幕内容。此实验性功能旨在用于观看播放器，并取决于 NekoCap 的可用性。"</string>
   <!-- layout.captions.captionViewportPatch -->
   <string name="morphe_caption_scale_title">字幕大小</string>
   <string name="morphe_caption_scale_summary">适用于单语言和双语字幕</string>
+  <string name="morphe_caption_appearance_group_title">外观与行为</string>
+  <string name="morphe_caption_appearance_editor_title">自定义字幕</string>
+  <string name="morphe_caption_width_title">宽度</string>
+  <string name="morphe_caption_size_slider_title">大小</string>
+  <string name="morphe_caption_position_slider_title">位置</string>
+  <string name="morphe_caption_position_automatic">YouTube (自动)</string>
+  <string name="morphe_caption_appearance_style">样式</string>
+  <string name="morphe_caption_appearance_style_summary">明确的 Android 字幕样式具有优先级。颜色和不透明度可以分别继承。</string>
+  <string name="morphe_caption_appearance_back">返回</string>
+  <string name="morphe_caption_appearance_layout">布局</string>
+  <string name="morphe_caption_appearance_background">背景</string>
+  <string name="morphe_caption_appearance_edge">边缘</string>
+  <string name="morphe_caption_appearance_profile_single">单一</string>
+  <string name="morphe_caption_appearance_profile_bilingual">双语</string>
+  <string name="morphe_caption_appearance_primary">主要</string>
+  <string name="morphe_caption_appearance_secondary">次要</string>
+  <string name="morphe_caption_appearance_independent">自定义每种语言</string>
+  <string name="morphe_caption_appearance_match_primary">匹配主要字幕</string>
+  <string name="morphe_caption_appearance_automatic_width">自动宽度</string>
+  <string name="morphe_caption_appearance_automatic_position">自动位置</string>
+  <string name="morphe_caption_appearance_gap">语言之间的间距 (dp)</string>
+  <string name="morphe_caption_appearance_primary_below">主语言在下方</string>
+  <string name="morphe_caption_appearance_primary_above">主语言在上方</string>
+  <string name="morphe_caption_appearance_none">无</string>
+  <string name="morphe_caption_appearance_accessibility">Android 字幕首选项可能会覆盖此处您的选择。</string>
+  <string name="morphe_caption_menu_appearance_title">大小和样式</string>
+  <string name="morphe_caption_menu_appearance_summary">调整字幕大小、颜色和样式</string>
+  <string name="morphe_caption_appearance_editor_summary">调整大小、颜色和双语样式</string>
+  <string name="morphe_caption_appearance_default_opacity">使用默认不透明度</string>
+  <string name="morphe_caption_appearance_opacity">不透明度</string>
+  <string name="morphe_caption_appearance_shared_layout">共享布局</string>
+  <string name="morphe_caption_appearance_bottom">底部</string>
+  <string name="morphe_caption_appearance_top">顶部</string>
+  <string name="morphe_caption_appearance_accessibility_override">由 Android 字幕设置覆盖。</string>
+  <string name="morphe_caption_appearance_auto_save">更改将自动保存</string>
+  <string name="morphe_caption_appearance_reset_primary">重置主样式</string>
+  <string name="morphe_caption_appearance_reset_secondary">重置次要样式</string>
+  <string name="morphe_caption_appearance_reset_bilingual">重置整个双语配置文件</string>
+  <string name="morphe_caption_appearance_reset_single">重置单个配置文件</string>
+  <string name="morphe_caption_appearance_reset_primary_detail">恢复主文本、大小、行背景和边缘的默认设置。共享设置和次要外观将保持不变。</string>
+  <string name="morphe_caption_appearance_reset_secondary_detail">恢复次要文本、大小、行背景和边缘的默认设置。共享设置和主外观将保持不变。</string>
+  <string name="morphe_caption_appearance_reset_profile_detail">将此配置文件的所有设置恢复为默认值。</string>
+  <string name="morphe_caption_appearance_shared_window">窗口背景（共享）</string>
+  <string name="morphe_caption_appearance_matches_primary">与主设置一致 (%s)</string>
+  <string name="morphe_caption_appearance_matches_primary_style">与主样式一致</string>
+  <string name="morphe_caption_appearance_edge_default_detail">默认（使用原始边缘）</string>
+  <string name="morphe_caption_appearance_font">字体系列</string>
+  <string name="morphe_caption_appearance_text_color">文本颜色</string>
+  <string name="morphe_caption_appearance_text_opacity">文本不透明度</string>
+  <string name="morphe_caption_appearance_line_color">行背景颜色</string>
+  <string name="morphe_caption_appearance_line_opacity">行背景不透明度</string>
+  <string name="morphe_caption_appearance_window_color">窗口背景颜色</string>
+  <string name="morphe_caption_appearance_window_opacity">窗口背景不透明度</string>
+  <string name="morphe_caption_appearance_shadow">边缘效果</string>
+  <string name="morphe_caption_appearance_shadow_color">边缘颜色</string>
+  <string name="morphe_caption_appearance_outline">轮廓</string>
+  <string name="morphe_caption_appearance_text_group">文本</string>
+  <string name="morphe_caption_appearance_line_group">行背景</string>
+  <string name="morphe_caption_appearance_window_group">窗口背景</string>
+  <string name="morphe_caption_appearance_edge_group">文本边缘</string>
+  <string name="morphe_caption_appearance_inherit">继承</string>
+  <string name="morphe_caption_appearance_default">默认</string>
+  <string name="morphe_caption_appearance_sans_serif">无衬线</string>
+  <string name="morphe_caption_appearance_serif">衬线</string>
+  <string name="morphe_caption_appearance_monospace">等宽</string>
+  <string name="morphe_caption_appearance_condensed">紧凑</string>
+  <string name="morphe_caption_appearance_hard_shadow">硬阴影</string>
+  <string name="morphe_caption_appearance_soft_shadow">软阴影</string>
+  <string name="morphe_caption_appearance_white">白色</string>
+  <string name="morphe_caption_appearance_black">黑色</string>
+  <string name="morphe_caption_appearance_yellow">黄色</string>
+  <string name="morphe_caption_appearance_cyan">青色</string>
+  <string name="morphe_caption_appearance_green">绿色</string>
+  <string name="morphe_caption_appearance_red">红色</string>
+  <string name="morphe_caption_appearance_blue">蓝色</string>
+  <string name="morphe_caption_appearance_single">单行字幕</string>
+  <string name="morphe_caption_preview_primary">今天早晨湖面平静。</string>
+  <string name="morphe_caption_preview_secondary">今天早晨湖面很平静。</string>
+  <string name="morphe_caption_vertical_offset_title">字幕垂直偏移</string>
+  <string name="morphe_caption_vertical_offset_summary">正值可提高常规播放器中字幕的位置。重置将恢复到原始位置</string>
   <!-- layout.captions.copyTranscriptPatch -->
-  <string name="morphe_captions_in_pip_title">在画中画模式下显示字幕</string>
+  <string name="morphe_captions_in_pip_title">画中画模式下的字幕</string>
+  <string name="morphe_captions_about_export_title">导出转录文本</string>
+  <string name="morphe_captions_about_export_summary">"在“高级”中启用“复制转录文本”，然后打开视频的转录面板。“复制”会将文本放入剪贴板；“导出”将使用 Android 文档选择器保存为 TXT、SRT 或 WebVTT。
+
+必须提供转录文本。SRT 和 WebVTT 使用其可用时间戳；导出文件不会还原所有视觉发布者效果。"</string>
   <string name="morphe_copy_transcript_title">复制文字记录</string>
+  <string name="morphe_copy_transcript_summary">在转录面板中添加一个按钮，用于复制面板打开时所用语言的转录内容。长按该按钮可更改单次复制的选项和语言</string>
   <string name="morphe_copy_transcript_copied">转录文本已复制到剪贴板</string>
   <string name="morphe_copy_transcript_empty">没有可用的转录文本</string>
   <string name="morphe_copy_transcript_error">无法复制转录文本</string>
@@ -678,18 +844,68 @@ Second \"item\" text"</string>
   <string name="morphe_copy_transcript_chapters_title">包含章节</string>
   <string name="morphe_copy_transcript_chapters_summary">复制的转录文本在每行内容之前包含每个章节的标题</string>
   <string name="morphe_copy_transcript_language_title">语言</string>
+  <string name="morphe_copy_transcript_auto_generated">%s (自动生成)</string>
   <!-- layout.captions.preferredCaptionLanguagePatch -->
   <string name="morphe_preferred_caption_language_title">首选字幕语言</string>
-  <string name="morphe_preferred_caption_language_summary">为每个视频自动选择字幕语言</string>
+  <string name="morphe_preferred_caption_language_summary">启用字幕时选择匹配的轨道。如果无法提供匹配轨道，可以使用自动翻译</string>
   <string name="morphe_preferred_caption_language_entry_off">关闭</string>
+  <string name="morphe_caption_original_language">原始视频语言</string>
+  <string name="morphe_caption_video_language">视频语言</string>
+  <string name="morphe_caption_fallback_language_1_title">第二优先级语言</string>
+  <string name="morphe_caption_fallback_language_2_title">第三优先级语言</string>
+  <string name="morphe_caption_fallback_language_summary">对于单语言字幕，在自动翻译之前，尝试按优先级顺序匹配轨道</string>
+  <string name="morphe_caption_favorite_language_1_title">第一首选字幕语言</string>
+  <string name="morphe_caption_favorite_language_2_title">第二首选字幕语言</string>
+  <string name="morphe_caption_favorite_language_3_title">第三首选字幕语言</string>
+  <string name="morphe_caption_favorite_language_summary">将可用语言移至“自动翻译”菜单的顶部</string>
+  <string name="morphe_caption_show_recent_languages_title">显示最近选择的字幕语言</string>
+  <string name="morphe_caption_show_recent_languages_summary">在“自动翻译”菜单的首选语言之后，显示最多五个手动选择的语言</string>
+  <string name="morphe_caption_language_order_title">首选语言</string>
+  <string name="morphe_caption_language_order_empty">YouTube 选择语言</string>
+  <string name="morphe_caption_favorites_title">常用语言</string>
+  <string name="morphe_caption_favorites_empty">没有常用语言</string>
+  <string name="morphe_caption_language_add">添加语言</string>
+  <string name="morphe_caption_language_up">上移</string>
+  <string name="morphe_caption_language_down">下移</string>
+  <string name="morphe_caption_language_remove">移除</string>
+  <string name="morphe_caption_language_separator">", "</string>
+  <string name="morphe_caption_translation_menu_title">自动翻译菜单</string>
+  <string name="morphe_caption_translation_menu_summary">常用语言、最近使用的语言以及其他语言</string>
+  <string name="morphe_caption_translation_menu_options">菜单选项</string>
+  <string name="morphe_caption_translation_menu_recent">显示最近使用的语言</string>
+  <string name="morphe_caption_translation_menu_additional">显示更多语言</string>
+  <string name="morphe_caption_favorites_add">添加至收藏</string>
+  <string name="morphe_caption_language_search">搜索语言</string>
+  <string name="morphe_caption_language_app">应用语言</string>
+  <string name="morphe_caption_language_selected">已选语言</string>
+  <string name="morphe_caption_language_no_matches">没有匹配的语言</string>
+  <string name="morphe_caption_language_drag">拖动以重新排序 %s</string>
+  <string name="morphe_caption_language_action">%1$s: %2$s</string>
+  <string name="morphe_caption_language_priority_hint">将使用您的第一个可用语言。</string>
+  <string name="morphe_caption_language_available">可用语言</string>
+  <string name="morphe_caption_language_limit">最多 %d 种语言。请删除一种以添加另一种。</string>
+  <string name="morphe_caption_language_modes">语言模式</string>
+  <string name="morphe_caption_language_priority_row">优先级 %1$d, %2$s</string>
+  <string name="morphe_caption_language_unsaved_title">未保存的更改</string>
+  <string name="morphe_caption_language_unsaved_message">在不保存语言偏好设置的情况下返回？</string>
+  <string name="morphe_caption_language_discard">放弃更改</string>
+  <string name="morphe_caption_menu_favorites_summary">收藏夹：%s</string>
+  <string name="morphe_caption_menu_recent_enabled">已开启最近语言</string>
+  <string name="morphe_caption_menu_additional_enabled">开启更多语言</string>
+  <string name="morphe_caption_menu_default">默认 YouTube 菜单</string>
   <!-- layout.captions.stableCaptionBlocksPatch -->
   <string name="morphe_caption_block_translation_failed">部分字幕翻译不可用。正在显示可用字幕。</string>
   <string name="morphe_caption_blocks_too_large">两种字幕语言都无法适配此播放器。正在显示主要语言。</string>
   <string name="morphe_dual_captions_enabled_title">双语字幕</string>
-  <string name="morphe_secondary_caption_language_title">次要字幕语言</string>
-  <string name="morphe_secondary_caption_language_summary">在字幕中显示第二种语言，并在字幕菜单中添加“双语字幕”开关</string>
+  <string name="morphe_secondary_caption_language_title">第二语言</string>
+  <string name="morphe_secondary_caption_language_summary">选择语言后，在播放器的“字幕”菜单中开启“双语字幕”。上传的轨道将保留其时间轴和样式。如果使用外部服务翻译字幕，应用会将字幕文本发送至该服务。</string>
   <string name="morphe_stable_caption_blocks_title">稳定字幕块</string>
-  <string name="morphe_stable_caption_blocks_summary">将单语言自动字幕分组为稳定、可读的块。双语字幕始终使用分块。某些单词可能会在说出之前出现</string>
+  <string name="morphe_stable_caption_blocks_summary">将自动字幕显示为完整区块</string>
+  <string name="morphe_caption_secondary_picker_hint">选择第二字幕语言。在播放过程中，打开播放器的“字幕”菜单并开启“双语字幕”。</string>
+  <string name="morphe_caption_secondary_status_preparing">正在准备第二字幕……</string>
+  <string name="morphe_caption_secondary_status_unavailable">第二字幕不可用</string>
+  <string name="morphe_caption_secondary_status_retry">第二字幕翻译暂时不可用</string>
+  <string name="morphe_caption_secondary_menu_hint">请在播放器菜单中开启双语字幕。</string>
   <!-- layout.captions.transcriptPatch -->
   <string name="morphe_fix_transcript_title">修复文本</string>
   <string name="morphe_fix_transcript_summary">解决可能导致文字记录无法加载的前置条件检查失败</string>
@@ -855,14 +1071,8 @@ Second \"item\" text"</string>
 • Shorts 在常规播放器中打开
 • 显示未折叠的旧视频操作栏"</string>
   <string name="morphe_change_form_factor_car_display_title">车载显示屏上的车载布局</string>
-  <string name="morphe_change_form_factor_car_display_summary_on">当 YouTube 在车载显示屏上显示时，例如通过 Android Auto 或 DriveDeck，将使用车载布局</string>
-  <string name="morphe_change_form_factor_car_display_summary_off">车载显示屏上不使用车载布局</string>
   <string name="morphe_change_form_factor_car_display_any_title">在任何外部显示屏上使用</string>
-  <string name="morphe_change_form_factor_car_display_any_summary_on">除手机屏幕外的所有显示屏都被视为车载显示屏，包括电视或显示器</string>
-  <string name="morphe_change_form_factor_car_display_any_summary_off">"Android Auto、显示名称和车载 UI 模式可识别车载显示屏。在 Android 15 及更高版本中，通过 DriveDeck、Gearslip、graphene-auto 或 MyCar 进行的屏幕镜像也被视为车载显示屏"</string>
   <string name="morphe_change_form_factor_car_display_hide_navigation_bar_title">在车载显示屏上自动隐藏导航栏</string>
-  <string name="morphe_change_form_factor_car_display_hide_navigation_bar_summary_on">在车载显示屏上，导航栏在一段时间未被使用后会自动隐藏。从底部边缘向上滑动即可显示</string>
-  <string name="morphe_change_form_factor_car_display_hide_navigation_bar_summary_off">在车载显示屏上始终显示导航栏</string>
   <string name="morphe_change_form_factor_car_display_hide_navigation_bar_delay_title">自动隐藏延迟</string>
   <string name="morphe_change_form_factor_car_display_hide_navigation_bar_delay_summary">导航栏显示或被触摸后保留的时间</string>
   <!-- layout.hide.ambientmode.ambientModePatch -->
@@ -1149,6 +1359,28 @@ Second \"item\" text"</string>
   <string name="morphe_hide_stats_hidden_24h_reset_title">重置过去 24 小时计数？</string>
   <string name="morphe_hide_stats_hidden_all_title">所有时间隐藏的视频</string>
   <string name="morphe_hide_stats_hidden_all_reset_title">重置所有计时器？</string>
+  <string name="morphe_unwatched_videos_screen_title">未观看视频</string>
+  <string name="morphe_unwatched_videos_screen_summary">过滤已观看视频并选择工具栏切换按钮的显示位置</string>
+  <string name="morphe_hide_watched_videos_title">隐藏已观看视频</string>
+  <string name="morphe_hide_watched_videos_summary">隐藏观看进度达到所选百分比的视频</string>
+  <string name="morphe_watched_video_percentage_title">已观看百分比</string>
+  <string name="morphe_watched_video_percentage_summary">视频被计为已观看所需的最低观看进度</string>
+  <string name="morphe_unwatched_videos_button_title">显示工具栏切换开关</string>
+  <string name="morphe_unwatched_videos_button_summary">通过工具栏在所有视频和未观看视频之间切换</string>
+  <string name="morphe_unwatched_videos_screens_title">显示切换开关并开启过滤</string>
+  <string name="morphe_unwatched_videos_home_title">首页</string>
+  <string name="morphe_unwatched_videos_subscriptions_title">订阅</string>
+  <string name="morphe_unwatched_videos_search_title">搜索结果</string>
+  <string name="morphe_unwatched_videos_channels_title">频道页面</string>
+  <string name="morphe_unwatched_videos_about_category_title">关于未观看视频</string>
+  <string name="morphe_unwatched_videos_about_summary">"视频被其缩略图的观看进度条隐藏
+没有进度条的视频将始终显示。Shorts、播放列表和 mixes 永远不会被隐藏
+所选屏幕已过滤并显示工具栏切换开关
+工具栏切换开关会重新加载页面。在此更改过滤器后，请刷新或重新打开页面以再次过滤"</string>
+  <string name="morphe_unwatched_videos_show_all">显示所有视频</string>
+  <string name="morphe_unwatched_videos_chip">未观看</string>
+  <string name="morphe_unwatched_videos_show_unwatched">显示未观看视频</string>
+  <string name="morphe_unwatched_videos_refresh">刷新或重新打开此页面以应用视频过滤器</string>
   <string name="morphe_hide_videos_by_duration_screen_title">时长过滤器</string>
   <string name="morphe_hide_videos_by_duration_screen_summary">在馈送和搜索中隐藏过短或过长的视频</string>
   <string name="morphe_hide_videos_by_duration_about_summary">"首页 / 订阅 / 搜索将通过过滤时长来隐藏视频
@@ -2214,4 +2446,9 @@ AVC (H.264)
   <string name="morphe_tablet">平板电脑</string>
   <!-- 'Watch later' should be translated using the same localized wording YouTube displays for the playlist. -->
   <string name="morphe_watch_later">稍后观看</string>
+  <string name="morphe_get_caption_cookies_loading">正在获取字幕 Cookie……</string>
+  <string name="morphe_export_transcript_title">保存文字记录</string>
+  <string name="morphe_export_transcript_saved">文字记录已保存</string>
+  <string name="morphe_export_transcript_error">无法保存文字记录</string>
+  <string name="morphe_captions_about_community_ass_summary">ASS/SSA 社区轨道使用 libass 来实现自定义样式和动画。其布局遵循脚本而非常规外观控件。缺失字体可能会改变呈现结果。如果无法加载原生库，例如在某些 root 安装环境下，这些轨道将不会被列出。</string>
 </resources>

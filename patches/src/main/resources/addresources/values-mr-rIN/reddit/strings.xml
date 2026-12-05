@@ -64,6 +64,9 @@ Second \"item\" text"</string>
   <!-- layout.backtoexit.disableRefreshOnBackPatch -->
   <string name="morphe_disable_refresh_on_back_title">बाहेर पडण्यासाठी बॅकवर रिफ्रेश बंद करा</string>
   <string name="morphe_disable_refresh_on_back_summary">होम फीडवर बॅक केल्यावर आता वर स्क्रोल होणार नाही आणि रीलोड होणार नाही. ॲपमधून बाहेर पडण्यासाठी दोनदा बॅक दाबा</string>
+  <!-- layout.exithint.hideExitHintPatch -->
+  <string name="morphe_hide_exit_hint_title">एक्झिट हिंट लपवा</string>
+  <string name="morphe_hide_exit_hint_summary">होम फीडवर असताना \"बाहेर पडण्यासाठी पुन्हा स्वाइप करा\" ही हिंट आता दिसणार नाही. ॲपमधून बाहेर पडण्यासाठी बॅक बटन दोनदा दाबा</string>
   <!-- layout.bottombar.disableBottomBarAutoHidePatch -->
   <string name="morphe_disable_bottom_bar_auto_hide_title">स्क्रोल करताना बार दृश्यमान ठेवा</string>
   <string name="morphe_disable_bottom_bar_auto_hide_summary">स्क्रोलिंग करताना बॉटम नेव्हिगेशन बार दिसत राहील</string>
@@ -144,6 +147,9 @@ Second \"item\" text"</string>
   <!-- layout.fullwidth.fullWidthFeedMediaPatch -->
   <string name="morphe_full_width_feed_media_title">पूर्ण रुंदीचे फीड मीडिया</string>
   <string name="morphe_full_width_feed_media_summary">साइड पॅडिंग आणि गोलाकार कोपऱ्यांशिवाय, फीड आणि पोस्ट तपशीलांमध्ये प्रतिमा आणि व्हिडिओ कडेपर्यंत दाखवते</string>
+  <!-- layout.collapsedheaders.collapsedHeadersPatch -->
+  <string name="morphe_collapsed_page_headers_title">संकुचित केलेली पेज हेडर्स</string>
+  <string name="morphe_collapsed_page_headers_summary">कम्युनिटीज, कस्टम फीड्स आणि प्रोफाइल्स टॉप बारमध्ये हेडर संकुचित करून उघडतात. ते पाहण्यासाठी वर स्क्रोल करा</string>
   <!-- layout.glassnav.glassNavigationBarPatch -->
   <string name="morphe_glass_navigation_bar_screen_summary_on">चालू</string>
   <string name="morphe_glass_navigation_bar_screen_summary_off">बंद</string>
@@ -369,6 +375,8 @@ Second \"item\" text"</string>
   <!-- layout.sidebar.customFeedsSidebarRowPatch -->
   <string name="morphe_custom_feeds_sidebar_row_title">Custom Feeds स्वतंत्र ओळ म्हणून दाखवा</string>
   <string name="morphe_custom_feeds_sidebar_row_summary">Custom Feeds ला Communities मधून काढून Favorites च्या वर स्वतंत्र ओळीत हलवते</string>
+  <string name="morphe_custom_feeds_sidebar_section_title">कस्टम फीड्सना स्वतःचा विभाग म्हणून दाखवा</string>
+  <string name="morphe_custom_feeds_sidebar_section_summary">कस्टम फीड्सना समुदायांच्या बाहेर काढून \'फेव्हरेट्स\'च्या वर स्वतःच्या संकुचित करता येण्याजोग्या विभागात हलवते, जिथे तुमच्या प्रत्येक कस्टम फीडसाठी एक ओळ असेल. सूची भरण्यासाठी एकदा कस्टम फीड्स उघडा</string>
   <!-- layout.sidebar.hideSidebarComponentsPatch -->
   <string name="morphe_hide_about_shelf_title">अबाउट शेल्फ लपवा</string>
   <string name="morphe_hide_discover_communities_shelf_title">\'समुदाय शोधा\' शेल्फ लपवा</string>
@@ -383,6 +391,8 @@ Second \"item\" text"</string>
   <string name="morphe_settings_in_sidebar_title">Morphe सेटिंग्ज दाखवा</string>
   <string name="morphe_settings_in_sidebar_summary">साइडबारच्या वरच्या भागात Morphe सेटिंग्ज दाखवते</string>
   <!-- layout.sidepanel.postSidePanelPatch -->
+  <string name="morphe_post_bottom_sheet_title">पोस्ट बॉटम शीट</string>
+  <string name="morphe_post_bottom_sheet_summary">अरुंद स्क्रीनवर, पोस्ट फीडवरील शीटमध्ये उघडतात. पोस्ट बंद करण्यासाठी, पोस्टच्या वरच्या भागातून खाली स्वाइप करा किंवा फीडवर टॅप करा</string>
   <string name="morphe_post_side_panel_title">पोस्ट साइड पॅनेल</string>
   <string name="morphe_post_side_panel_summary">रुंद टॅब्लेट स्क्रीनवर, पोस्ट फीडच्या बाजूला असलेल्या पॅनेलमध्ये उघडतात</string>
   <string name="morphe_post_side_panel_dim_title">फीड डिमिंग</string>
@@ -498,6 +508,9 @@ Second \"item\" text"</string>
   <string name="morphe_video_background_pause">थांबवा</string>
   <!-- layout.videosforyou.hideVideosForYouShelfPatch -->
   <string name="morphe_hide_videos_for_you_shelf_title">\'तुमच्यासाठी व्हिडिओ\' शेल्फ लपवा</string>
+  <!-- layout.volumekeys.volumeKeyNavigationPatch -->
+  <string name="morphe_volume_key_navigation_title">व्हॉल्यूम की नेव्हिगेशन</string>
+  <string name="morphe_volume_key_navigation_summary">फीड्सवर, व्हॉल्यूम डाउन दाबल्यास पुढील पोस्टवर आणि व्हॉल्यूम अप दाबल्यास मागील पोस्टवर जाता येते. पोस्टच्या पेजवर, या कीज टॉप-लेव्हल कमेंट्स दरम्यान स्विच करतात आणि ऑडिओ किंवा व्हिडिओ सुरू असताना व्हॉल्यूम बदलतात</string>
   <!-- misc.appicon.appIconPatch -->
   <string name="morphe_app_icon_choose_title">ॲप आयकॉन निवडा</string>
   <string name="morphe_app_icon_default">डिफॉल्ट</string>

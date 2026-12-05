@@ -12,6 +12,7 @@ import android.preference.PreferenceGroup;
 import android.preference.PreferenceScreen;
 
 import app.morphe.extension.reddit.patches.AlwaysShowHidePatch;
+import app.morphe.extension.reddit.patches.CollapsedHeadersPatch;
 import app.morphe.extension.reddit.patches.ContentTypeFilterPatch;
 import app.morphe.extension.reddit.patches.DisableHomeFeedAutoRefreshPatch;
 import app.morphe.extension.reddit.patches.DisableModernHomePatch;
@@ -24,6 +25,7 @@ import app.morphe.extension.reddit.patches.HideAnswersPreviewPatch;
 import app.morphe.extension.reddit.patches.HideAskButtonPatch;
 import app.morphe.extension.reddit.patches.HideCommunitiesShelfPatch;
 import app.morphe.extension.reddit.patches.HideCommunityHighlightsPatch;
+import app.morphe.extension.reddit.patches.HideExitHintPatch;
 import app.morphe.extension.reddit.patches.HideHomeTabsPatch;
 import app.morphe.extension.reddit.patches.HideInteractivePostsPatch;
 import app.morphe.extension.reddit.patches.HidePeopleAlsoSearchForSectionPatch;
@@ -59,9 +61,11 @@ public class FeedPreferenceCategory extends ConditionalPreferenceCategory {
                 KeepFeedPositionPatch.isPatchIncluded() ||
                 DisableHomeFeedAutoRefreshPatch.isPatchIncluded() ||
                 DisableRefreshOnBackPatch.isPatchIncluded() ||
+                HideExitHintPatch.isPatchIncluded() ||
                 FeedAutoScrollPatch.isPatchIncluded() ||
                 TabletGridFeedPatch.isPatchIncluded() ||
                 FullWidthFeedMediaPatch.isPatchIncluded() ||
+                CollapsedHeadersPatch.isPatchIncluded() ||
                 FeedMediaMaxHeightPatch.isPatchIncluded() ||
                 ShowViewCountPatch.isPatchIncluded() ||
                 HidePostHeaderElementsPatch.isPatchIncluded() ||
@@ -153,6 +157,13 @@ public class FeedPreferenceCategory extends ConditionalPreferenceCategory {
             ));
         }
 
+        if (HideExitHintPatch.isPatchIncluded()) {
+            group.addPreference(new BooleanSettingPreference(
+                    context,
+                    Settings.HIDE_EXIT_HINT
+            ));
+        }
+
         if (FeedAutoScrollPatch.isPatchIncluded()) {
             group.addPreference(new BooleanSettingPreference(
                     context,
@@ -181,6 +192,13 @@ public class FeedPreferenceCategory extends ConditionalPreferenceCategory {
             group.addPreference(new BooleanSettingPreference(
                     context,
                     Settings.FULL_WIDTH_FEED_MEDIA
+            ));
+        }
+
+        if (CollapsedHeadersPatch.isPatchIncluded()) {
+            group.addPreference(new BooleanSettingPreference(
+                    context,
+                    Settings.COLLAPSED_PAGE_HEADERS
             ));
         }
 

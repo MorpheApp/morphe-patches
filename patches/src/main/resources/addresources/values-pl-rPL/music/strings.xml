@@ -225,8 +225,6 @@ Ekran blokady lub powiadomienie może na chwilę pokazać nieaktualny stan w tra
 Wstrzymanie przenikania, aby obejrzeć teledysk, może skutkować czarnym ekranem w niektórych z nich. Wstrzymanie przenikania przed wybraniem utworu pozwala tego uniknąć"</string>
   <string name="morphe_music_crossfade_about_unsupported_title">Nieobsługiwane</string>
   <string name="morphe_music_crossfade_about_unsupported_summary">Przesyłanie lub klonowanie dźwięku (Chromecast, klonowanie ekranu lub dźwięku)</string>
-  <string name="morphe_music_crossfade_about_credit_title">Podziękowanie</string>
-  <string name="morphe_music_crossfade_about_credit_summary">Funkcja przenikania autorstwa VazerOG</string>
   <!-- interaction.remember.repeatstate.rememberRepeatStatePatch-->
   <string name="morphe_music_remember_repeat_state_title">Zapamiętaj stan powtarzania</string>
   <!-- interaction.remember.shufflestate.rememberShuffleStatePatch -->
@@ -255,6 +253,9 @@ Wstrzymanie przenikania, aby obejrzeć teledysk, może skutkować czarnym ekrane
   <!-- video.effects.videoEffectsPatch -->
   <string name="morphe_music_video_effect_menu_summary">Dodaje opcję \"Efekt filmu\" do menu odtwarzacza podczas odtwarzania filmu</string>
   <string name="morphe_music_video_effect_next_video">Efekt będzie widoczny od następnego filmu</string>
+  <!-- video.quality.modernVideoQualityMenuPatch -->
+  <string name="morphe_music_modern_video_quality_menu_title">Nowoczesne menu jakości</string>
+  <string name="morphe_music_modern_video_quality_menu_summary">Wyświetla jakości wideo w menu o tym samym stylu co menu odtwarzacza</string>
   <!-- layout.captions.disableAutoCaptionsPatch -->
   <string name="morphe_music_disable_auto_captions_title">Wyłącz automatyczne napisy</string>
   <string name="morphe_music_disable_auto_captions_summary">Napisy nie są włączane automatycznie po rozpoczęciu filmu, w tym również napisy włączane przez film domyślnie</string>
@@ -414,6 +415,8 @@ Wstrzymanie przenikania, aby obejrzeć teledysk, może skutkować czarnym ekrane
   <string name="morphe_music_miniplayer_screen_summary">Zmień styl, przyciski oraz gesty miniodtwarzacza</string>
   <string name="morphe_music_miniplayer_glass_title">Włącz efekt szkła</string>
   <string name="morphe_music_miniplayer_glass_summary">Wyświetla pływający miniodtwarzacz jako zaokrągloną, półprzezroczystą szklaną kartę</string>
+  <string name="morphe_music_miniplayer_glass_merge_navigation_bar_title">Połącz z paskiem nawigacji</string>
+  <string name="morphe_music_miniplayer_glass_merge_navigation_bar_summary">Wyświetla szklany miniplayer i szklany pasek nawigacji jako jedną szklaną kartę. Wymaga szklanego paska nawigacji</string>
   <string name="morphe_music_miniplayer_glass_style_title">Styl szklanego miniodtwarzacza</string>
   <string name="morphe_music_miniplayer_glass_style_summary">Dostosuj promień zaokrąglenia rogów, odstęp okładki, jasność krawędzi oraz krycie szklanego miniodtwarzacza za pomocą podglądu</string>
   <string name="morphe_music_miniplayer_glass_artwork_padding_title">Odstęp okładki</string>
@@ -1097,4 +1100,141 @@ Teksty pochodzą z zewnętrznych usług, które nie są powiązane z Morphe, prz
   <string name="morphe_music_smart_loudness_auto_limit">Automatycznie redukuj zniekształcenia</string>
   <string name="morphe_music_smart_loudness_auto_limit_summary">Ogranicza wzmocnienie do +2 dB. Wyższe wzmocnienie bez tej opcji wymaga potwierdzenia</string>
   <string name="morphe_music_smart_loudness_confirm_gain">Wzmocnić ciche utwory do +%1$d dB? Głośne fragmenty są kompresowane, a przenikanie ogranicza nakładające się utwory, ale dźwięk nadal może być przesterowany i zniekształcony.</string>
+  <!-- interaction.downloads.smartDownloadsPatch -->
+  <string name="morphe_music_smart_downloads_screen_title">Inteligentne pobieranie</string>
+  <string name="morphe_music_smart_downloads_screen_summary">Automatycznie pobieraj utwory, których często słuchasz</string>
+  <string name="morphe_music_smart_downloads_title">Włącz inteligentne pobieranie</string>
+  <string name="morphe_music_smart_downloads_summary">Utwory są pobierane po kilkukrotnym odtworzeniu i usuwane, gdy przestajesz ich słuchać. Utwory pobrane ręcznie nigdy nie są usuwane</string>
+  <string name="morphe_music_smart_downloads_play_threshold_title">Liczba odtworzeń przed pobraniem</string>
+  <string name="morphe_music_smart_downloads_play_threshold_entry_3">3 odtworzenia</string>
+  <string name="morphe_music_smart_downloads_play_threshold_entry_4">4 odtworzenia</string>
+  <string name="morphe_music_smart_downloads_play_threshold_entry_5">5 odtworzeń</string>
+  <string name="morphe_music_smart_downloads_max_songs_title">Maksymalna liczba utworów</string>
+  <string name="morphe_music_smart_downloads_max_songs_summary">Maksymalna liczba utworów przechowywanych przez Inteligentne pobieranie</string>
+  <string name="morphe_music_smart_downloads_max_storage_title">Maksymalna przestrzeń dyskowa</string>
+  <string name="morphe_music_smart_downloads_max_storage_summary">Maksymalna przestrzeń dyskowa wykorzystywana przez utwory z Inteligentnego pobierania</string>
+  <string name="morphe_music_smart_downloads_storage_mode_title">Tryb pamięci</string>
+  <string name="morphe_music_smart_downloads_storage_mode_entry_save_storage">Oszczędzaj miejsce</string>
+  <string name="morphe_music_smart_downloads_storage_mode_entry_balanced">Zrównoważone</string>
+  <string name="morphe_music_smart_downloads_storage_mode_entry_keep_more_songs">Przechowuj więcej utworów</string>
+  <string name="morphe_music_smart_downloads_cleanup_mode_title">Czyszczenie</string>
+  <string name="morphe_music_smart_downloads_cleanup_mode_entry_automatic">Automatycznie</string>
+  <string name="morphe_music_smart_downloads_cleanup_mode_entry_manual">Ręczne usuwanie nieaktywnych utworów</string>
+  <string name="morphe_music_smart_downloads_cleanup_mode_entry_never">Nigdy nie usuwaj utworów</string>
+  <string name="morphe_music_smart_downloads_inactivity_days_title">Usuwaj nieaktywne utwory</string>
+  <string name="morphe_music_smart_downloads_inactivity_days_entry_7">Po 7 dniach bez odtworzenia</string>
+  <string name="morphe_music_smart_downloads_inactivity_days_entry_14">Po 14 dniach bez odtworzenia</string>
+  <string name="morphe_music_smart_downloads_inactivity_days_entry_30">Po 30 dniach bez odtworzenia</string>
+  <string name="morphe_music_smart_downloads_inactivity_days_entry_never">Nigdy</string>
+  <string name="morphe_music_smart_downloads_reset_days_title">Okresowe resetowanie</string>
+  <string name="morphe_music_smart_downloads_reset_days_entry_off">Wyłączono</string>
+  <string name="morphe_music_smart_downloads_reset_days_entry_30">Co 30 dni</string>
+  <string name="morphe_music_smart_downloads_reset_days_entry_60">Co 60 dni</string>
+  <string name="morphe_music_smart_downloads_wifi_only_title">Tylko Wi-Fi</string>
+  <string name="morphe_music_smart_downloads_wifi_only_summary">Utwory są pobierane tylko w nielimitowanej sieci Wi-Fi</string>
+  <string name="morphe_music_smart_downloads_like_boost_title">Pobieraj polubione utwory</string>
+  <string name="morphe_music_smart_downloads_like_boost_summary">Utwory są pobierane od razu po ich polubieniu</string>
+  <string name="morphe_music_smart_downloads_battery_guard_title">Wstrzymaj przy niskim poziomie baterii</string>
+  <string name="morphe_music_smart_downloads_battery_guard_summary">Utwory nie są pobierane, gdy poziom baterii jest niższy niż 15% i urządzenie nie jest ładowane</string>
+  <string name="morphe_music_smart_downloads_status_title">Status</string>
+  <string name="morphe_music_smart_downloads_status_summary">Pokaż utwory i aktywność inteligentnego pobierania</string>
+  <string name="morphe_music_smart_downloads_cleanup_title">Wyczyść</string>
+  <string name="morphe_music_smart_downloads_cleanup_summary">Usuń lub chroń utwory lub usuń wszystkie utwory, które nie są przypięte ani chronione</string>
+  <string name="morphe_music_smart_downloads_status_summary_format">%1$s/%2$s utworów - %3$s/%4$s MB - %5$s przypiętych</string>
+  <string name="morphe_music_smart_downloads_error_not_ready">YouTube Music nie mógł rozpocząć pobierania</string>
+  <string name="morphe_music_smart_downloads_remove_unavailable">Utworów nie można jeszcze usuwać. Odtwórz utwór lub otwórz pobrane pliki, a następnie spróbuj ponownie</string>
+  <string name="morphe_music_smart_downloads_activity_score">Wynik %s</string>
+  <string name="morphe_music_smart_downloads_activity_verified">Pobrana</string>
+  <string name="morphe_music_smart_downloads_activity_removed_user">Usunięto przez Ciebie</string>
+  <string name="morphe_music_smart_downloads_activity_excluded_user">Wykluczono przez Ciebie</string>
+  <string name="morphe_music_smart_downloads_activity_reset_title">Zaczęto od nowa</string>
+  <string name="morphe_music_smart_downloads_activity_reset_detail">Usunięto wszystkie utwory, które nie są przypięte ani chronione</string>
+  <string name="morphe_music_smart_downloads_activity_restored_title">Przywrócono kopię zapasową</string>
+  <string name="morphe_music_smart_downloads_activity_restored_detail">%1$s utworów przywrócono, %2$s dodano do kolejki</string>
+  <string name="morphe_music_smart_downloads_reason_removed_in_app">Usunięto z pobranych utworów w YouTube Music</string>
+  <string name="morphe_music_smart_downloads_reason_inactive">Nieodtwarzane od %s dni</string>
+  <string name="morphe_music_smart_downloads_reason_limits">Przekroczono maksymalną liczbę utworów lub miejsce w pamięci</string>
+  <string name="morphe_music_smart_downloads_reason_manual">Usunięto ręcznie</string>
+  <string name="morphe_music_smart_downloads_toast_queued_like">Pobieranie polubionego utworu</string>
+  <string name="morphe_music_smart_downloads_menu_pin">Przypnij do inteligentnych pobrań</string>
+  <string name="morphe_music_smart_downloads_menu_unpin">Odprzypnij od inteligentnych pobrań</string>
+  <string name="morphe_music_smart_downloads_toast_pinned">Przypięto do inteligentnych pobrań</string>
+  <string name="morphe_music_smart_downloads_toast_unpinned">Odprzypięto od inteligentnych pobrań</string>
+  <string name="morphe_music_smart_downloads_dashboard_title">Inteligentne pobieranie</string>
+  <string name="morphe_music_smart_downloads_header_summary">%1$s - %2$s w kolejce</string>
+  <string name="morphe_music_smart_downloads_search_hint">Szukaj tytułu lub artysty</string>
+  <string name="morphe_music_smart_downloads_sort_prefix">Sortuj: %s</string>
+  <string name="morphe_music_smart_downloads_sort_score">Wynik</string>
+  <string name="morphe_music_smart_downloads_sort_plays">Odtworzenia</string>
+  <string name="morphe_music_smart_downloads_sort_recent">Ostatnie</string>
+  <string name="morphe_music_smart_downloads_sort_size">Rozmiar</string>
+  <string name="morphe_music_smart_downloads_tab_tracks">Utwory</string>
+  <string name="morphe_music_smart_downloads_tab_overview">Przegląd</string>
+  <string name="morphe_music_smart_downloads_tab_activity">Aktywność</string>
+  <string name="morphe_music_smart_downloads_tab_insights">Analizy</string>
+  <string name="morphe_music_smart_downloads_btn_backup">Utwórz kopię</string>
+  <string name="morphe_music_smart_downloads_btn_restore">Przywróć</string>
+  <string name="morphe_music_smart_downloads_btn_close">Zamknij</string>
+  <string name="morphe_music_smart_downloads_backup_saved">Kopia zapasowa zapisana w %s</string>
+  <string name="morphe_music_smart_downloads_backup_failed">Nie udało się zapisać kopii zapasowej</string>
+  <string name="morphe_music_smart_downloads_restore_ok">%1$s utworów przywrócono, %2$s dodano do kolejki</string>
+  <string name="morphe_music_smart_downloads_restore_none">Nie znaleziono kopii zapasowej</string>
+  <string name="morphe_music_smart_downloads_action_pin">Przypnij</string>
+  <string name="morphe_music_smart_downloads_action_unpin">Odepnij</string>
+  <string name="morphe_music_smart_downloads_action_protect">Chroń</string>
+  <string name="morphe_music_smart_downloads_action_unprotect">Usuń ochronę</string>
+  <string name="morphe_music_smart_downloads_action_cache_now">Pobierz teraz</string>
+  <string name="morphe_music_smart_downloads_action_exclude">Wyklucz i usuń</string>
+  <string name="morphe_music_smart_downloads_action_delete">Usuń</string>
+  <string name="morphe_music_smart_downloads_toast_protected">Chronione</string>
+  <string name="morphe_music_smart_downloads_toast_unprotected">Niechronione</string>
+  <string name="morphe_music_smart_downloads_toast_queued_critical">Kolejne pobieranie</string>
+  <string name="morphe_music_smart_downloads_toast_excluded">Wykluczono</string>
+  <string name="morphe_music_smart_downloads_toast_deleted">Usunięta</string>
+  <string name="morphe_music_smart_downloads_state_cached">Pobrana</string>
+  <string name="morphe_music_smart_downloads_state_downloading">Pobieranie</string>
+  <string name="morphe_music_smart_downloads_state_plays">%1$s/%2$s odtworzeń</string>
+  <string name="morphe_music_smart_downloads_tag_pinned">Przypięte</string>
+  <string name="morphe_music_smart_downloads_tag_protected">Chronione</string>
+  <string name="morphe_music_smart_downloads_tag_liked">Polubione</string>
+  <string name="morphe_music_smart_downloads_overview_text">"Utwory
+- Pobrane: %1$s / %2$s
+- Pobieranie: %3$s
+- Przypięte: %4$s
+- Chronione: %5$s
+- Polubione: %6$s
+- W kolejce: %7$s
+- Niepowodzenia: %8$s
+
+Pamięć
+- Zużyte (szacunkowo): %9$s MB
+- Maksymalnie: %10$s MB (%11$s)
+- Pozostało: %12$s MB
+- Wolne na urządzeniu: %13$s MB
+- Czyszczenie: %14$s
+- Utwory do usunięcia: %15$s"</string>
+  <string name="morphe_music_smart_downloads_activity_empty">Brak aktywności</string>
+  <string name="morphe_music_smart_downloads_insights_top">Najczęściej odtwarzane</string>
+  <string name="morphe_music_smart_downloads_insights_approaching">Prawie wystarczająco odtworzone</string>
+  <string name="morphe_music_smart_downloads_insights_none">Brak</string>
+  <string name="morphe_music_smart_downloads_insights_queue">Kolejka</string>
+  <string name="morphe_music_smart_downloads_insights_queue_empty">Kolejka jest pusta</string>
+  <string name="morphe_music_smart_downloads_clear_title">Wyczyść</string>
+  <string name="morphe_music_smart_downloads_clear_opt_preview">Pokaż utwory do usunięcia</string>
+  <string name="morphe_music_smart_downloads_clear_opt_select">Usuń utwory</string>
+  <string name="morphe_music_smart_downloads_clear_opt_protect">Chroń utwory</string>
+  <string name="morphe_music_smart_downloads_clear_opt_all">Usuń wszystkie utwory, które nie są przypięte ani chronione</string>
+  <string name="morphe_music_smart_downloads_preview_title">Wyczyść</string>
+  <string name="morphe_music_smart_downloads_preview_empty">Brak utworów do usunięcia</string>
+  <string name="morphe_music_smart_downloads_preview_candidates_title">Utwory do usunięcia (%s)</string>
+  <string name="morphe_music_smart_downloads_preview_run">Wyczyść</string>
+  <string name="morphe_music_smart_downloads_no_tracks">Inteligentne pobieranie nie ma jeszcze żadnych utworów</string>
+  <string name="morphe_music_smart_downloads_delete_selected_title">Usuń utwory</string>
+  <string name="morphe_music_smart_downloads_delete_selected_btn">Usuń</string>
+  <string name="morphe_music_smart_downloads_protect_title">Chroń utwory</string>
+  <string name="morphe_music_smart_downloads_done">Gotowe</string>
+  <string name="morphe_music_smart_downloads_confirm_clear_title">Usunąć wszystkie utwory?</string>
+  <string name="morphe_music_smart_downloads_confirm_clear_msg">Przypięte i chronione utwory zostaną zachowane.</string>
+  <string name="morphe_music_smart_downloads_clear_btn">Usuń</string>
+  <string name="morphe_music_smart_downloads_cleared_toast">Usunięto utwory</string>
 </resources>

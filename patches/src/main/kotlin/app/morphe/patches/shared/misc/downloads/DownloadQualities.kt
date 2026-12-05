@@ -56,7 +56,7 @@ internal fun hookDownloadQualities() {
         it.classDef.addPatchInterface(
             EXTENSION_STREAMING_DATA_INTERFACE,
             "patch_getFormatStreams",
-            it.instructionMatches.first().fieldReference
+            it.instructionMatches.last().fieldReference
         )
     }
 }

@@ -35,6 +35,7 @@ import androidx.annotation.Nullable;
 
 import java.lang.ref.WeakReference;
 import java.util.Collections;
+import java.util.Map;
 import java.util.Objects;
 import java.util.Set;
 import java.util.WeakHashMap;
@@ -82,6 +83,38 @@ final class GlassNavigationBarSearchButton extends View {
      * Screens opened from Home are not detected otherwise, because all screens are in one Compose view.
      */
     private static boolean showBottomNav = true;
+
+    /**
+     * Navigation bar state of a screen in the navigation stack.
+     */
+    private static final class ScreenState {
+        final boolean showBottomNav;
+        /**
+         * Higher for states built later, or for screens attached later.
+         */
+        long order;
+        boolean attached = true;
+
+        ScreenState(boolean showBottomNav, long order) {
+            this.showBottomNav = showBottomNav;
+            this.order = order;
+        }
+    }
+
+    /**
+     * During a transition between screens, the app builds the state of both screens,
+     * and the last built state can be of the screen that is closing. The state of the
+     * front screen is then found again when the closing screen is detached.
+     * Weak keys ensure a missed detach cannot keep a screen here.
+     */
+    private static final Map<Object, ScreenState> screenStates = new WeakHashMap<>();
+    private static long stateOrder;
+
+    /**
+     * Screen whose state the app builds next.
+     */
+    @Nullable
+    private static Object composingScreen;
 
     @Nullable
     private static Function0<?> searchAction;
@@ -210,7 +243,51 @@ final class GlassNavigationBarSearchButton extends View {
         update();
     }
 
+    static void setComposingScreen(Object screen) {
+        composingScreen = screen;
+    }
+
     static void setShowBottomNav(boolean show) {
+        Object screen = composingScreen;
+        composingScreen = null;
+        if (screen != null) {
+            screenStates.put(screen, new ScreenState(show, ++stateOrder));
+        }
+
+        applyShowBottomNav(show);
+    }
+
+    static void onScreenAttached(Object screen) {
+        ScreenState state = screenStates.get(screen);
+        if (state != null) {
+            state.attached = true;
+            state.order = ++stateOrder;
+            applyShowBottomNav(state.showBottomNav);
+        }
+    }
+
+    /**
+     * Uses the state of the attached screen that was built or attached last.
+     */
+    static void onScreenDetached(Object screen) {
+        ScreenState detached = screenStates.get(screen);
+        if (detached == null) {
+            return;
+        }
+        detached.attached = false;
+
+        ScreenState latest = null;
+        for (ScreenState state : screenStates.values()) {
+            if (state.attached && (latest == null || state.order > latest.order)) {
+                latest = state;
+            }
+        }
+        if (latest != null) {
+            applyShowBottomNav(latest.showBottomNav);
+        }
+    }
+
+    private static void applyShowBottomNav(boolean show) {
         if (showBottomNav != show) {
             showBottomNav = show;
             update();

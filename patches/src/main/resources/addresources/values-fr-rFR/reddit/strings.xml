@@ -64,6 +64,9 @@ Second \"item\" text"</string>
   <!-- layout.backtoexit.disableRefreshOnBackPatch -->
   <string name="morphe_disable_refresh_on_back_title">Désactiver l\'actualisation au retour pour quitter</string>
   <string name="morphe_disable_refresh_on_back_summary">Le retour sur le flux d\'accueil ne fait plus défiler vers le haut et ne recharge plus. Appuyez deux fois sur retour pour quitter l\'application</string>
+  <!-- layout.exithint.hideExitHintPatch -->
+  <string name="morphe_hide_exit_hint_title">Masquer l\'indication de sortie</string>
+  <string name="morphe_hide_exit_hint_summary">En appuyant sur \'Retour\' depuis le flux d\'accueil n\'affiche plus l\'indication \"balayez à nouveau pour quitter\". Appuyez deux fois sur \'Retour\' pour quitter l\'application.</string>
   <!-- layout.bottombar.disableBottomBarAutoHidePatch -->
   <string name="morphe_disable_bottom_bar_auto_hide_title">Garder la barre visible pendant le défilement</string>
   <string name="morphe_disable_bottom_bar_auto_hide_summary">Maintient la barre de navigation inférieure visible pendant le défilement</string>
@@ -144,6 +147,9 @@ Second \"item\" text"</string>
   <!-- layout.fullwidth.fullWidthFeedMediaPatch -->
   <string name="morphe_full_width_feed_media_title">Médias en pleine largeur dans le flux</string>
   <string name="morphe_full_width_feed_media_summary">Affiche les images et les vidéos bord à bord dans le flux et les détails des publications, sans marge latérale ni coins arrondis</string>
+  <!-- layout.collapsedheaders.collapsedHeadersPatch -->
+  <string name="morphe_collapsed_page_headers_title">En-têtes de page réduits</string>
+  <string name="morphe_collapsed_page_headers_summary">Les communautés, les flux personnalisés et les profils s\'ouvrent avec l\'en-tête réduit dans la barre supérieure. Faites défiler vers le haut pour l\'afficher</string>
   <!-- layout.glassnav.glassNavigationBarPatch -->
   <string name="morphe_glass_navigation_bar_screen_summary_on">Activée</string>
   <string name="morphe_glass_navigation_bar_screen_summary_off">Désactivée</string>
@@ -369,6 +375,8 @@ Second \"item\" text"</string>
   <!-- layout.sidebar.customFeedsSidebarRowPatch -->
   <string name="morphe_custom_feeds_sidebar_row_title">Afficher les \'Flux personnalisé\'  sur leur propre ligne</string>
   <string name="morphe_custom_feeds_sidebar_row_summary">Déplace les \'Flux personnalisés\' hors de \'Communautés\' vers leur propre ligne au-dessus de \'Favoris\'</string>
+  <string name="morphe_custom_feeds_sidebar_section_title">Afficher les \'Flux personnalisés\' dans leur propre section</string>
+  <string name="morphe_custom_feeds_sidebar_section_summary">Déplace les \'Flux personnalisés\' hors de \'Communautés\' vers leur propre section repliable au-dessus de \'Favoris\', avec une ligne pour chacun de vos flux personnalisés. Ouvrez \'Flux personnalisés\' une fois pour remplir la liste</string>
   <!-- layout.sidebar.hideSidebarComponentsPatch -->
   <string name="morphe_hide_about_shelf_title">Masquer l\'étagère \'À propos\'</string>
   <string name="morphe_hide_discover_communities_shelf_title">Masquer l\'étagère \'Découvrir des communautés\'</string>
@@ -383,6 +391,8 @@ Second \"item\" text"</string>
   <string name="morphe_settings_in_sidebar_title">Afficher les paramètres de Morphe</string>
   <string name="morphe_settings_in_sidebar_summary">Affiche les paramètres de Morphe en haut de la barre latérale</string>
   <!-- layout.sidepanel.postSidePanelPatch -->
+  <string name="morphe_post_bottom_sheet_title">Panneau inférieur de publication</string>
+  <string name="morphe_post_bottom_sheet_summary">Sur les écrans plus étroits, les publications s\'ouvrent dans un panneau par-dessus le flux. Balayez vers le bas en haut d\'une publication, ou appuyez sur le flux, pour le fermer</string>
   <string name="morphe_post_side_panel_title">Panneau latéral des publications</string>
   <string name="morphe_post_side_panel_summary">Sur les écrans de tablettes larges, les publications s\'ouvrent dans un panneau à côté du flux</string>
   <string name="morphe_post_side_panel_dim_title">Assombrissement du flux</string>
@@ -498,6 +508,9 @@ Ceci ne peut pas être désactivé dans l'application. Seul l'effacement des don
   <string name="morphe_video_background_pause">Pause</string>
   <!-- layout.videosforyou.hideVideosForYouShelfPatch -->
   <string name="morphe_hide_videos_for_you_shelf_title">Masquer l\'étagère \'Vidéos pour toi\'</string>
+  <!-- layout.volumekeys.volumeKeyNavigationPatch -->
+  <string name="morphe_volume_key_navigation_title">Navigation avec les touches de volume</string>
+  <string name="morphe_volume_key_navigation_summary">Sur les flux, baisser le volume passe à la publication suivante et monter le volume à la précédente. Sur la page d\'une publication, les touches permettent de passer d\'un commentaire de premier niveau à l\'autre, et règlent le volume pendant la lecture d\'un son ou d\'une vidéo</string>
   <!-- misc.appicon.appIconPatch -->
   <string name="morphe_app_icon_choose_title">Choisir l\'icône de l\'application</string>
   <string name="morphe_app_icon_default">Par défaut</string>

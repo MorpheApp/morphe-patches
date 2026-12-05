@@ -635,12 +635,28 @@ Ak chcete pristúpiť k Nastaveniam, povollte tlačidlo Nastavenia cez Navigáci
   <string name="morphe_player_control_buttons_background_opacity_title">Priehľadnosť pozadia ovládacích tlačidiel</string>
   <string name="morphe_player_control_buttons_background_opacity_summary">Upravte nepriehľadnosť pozadia za tlačidlami ovládania prehrávača a za časovou lištou (0 je neviditeľné, 100 je plné)</string>
   <!-- layout.captions.autoCaptionsPatch -->
-  <string name="morphe_auto_captions_style_title">Viditeľnosť automatických titulkov</string>
+  <string name="morphe_auto_captions_style_title">Automatické titulky</string>
   <string name="morphe_auto_captions_style_entry_default">Predvolená</string>
   <string name="morphe_auto_captions_style_entry_1">Vždy zobrazovať</string>
   <string name="morphe_auto_captions_style_entry_2">Nikdy nezobrazovať</string>
   <string name="morphe_auto_captions_style_entry_3">Zobrazovať, keď je zvuk vypnutý</string>
   <string name="morphe_auto_captions_style_entry_4">Zobraziť, keď je zvuk stlmený</string>
+  <string name="morphe_caption_known_audio_languages_title">Známe jazyky</string>
+  <string name="morphe_caption_known_audio_languages_summary">Skryť automatické titulky v jazykoch, ktoré rozumiete.</string>
+  <string name="morphe_auto_captions_style_summary">Vyberte si režim, ktorý sa aplikuje na videá a Shorts. Každý si neskôr zapamätá zmeny titulkov samostatne.</string>
+  <string name="morphe_caption_shorts_mode_migrated">Shorts teraz používajú tento režim, kým si nevyberiete nastavenie titulkov.</string>
+  <string name="morphe_shorts_auto_captions_style_title">Viditeľnosť automatických titulkov v Shorts</string>
+  <string name="morphe_shorts_auto_captions_style_entry_inherit">To isté ako pri bežných videách</string>
+  <string name="morphe_caption_known_languages_empty">Žiadne známe jazyky nie sú vybrané</string>
+  <string name="morphe_caption_reset_cc_title">Resetovať manuálne voľby titulkov</string>
+  <string name="morphe_caption_reset_cc_summary">Zabudnúť zapamätanú voľbu zapnutia alebo vypnutia a vrátiť sa k aktuálnemu režimu viditeľnosti</string>
+  <string name="morphe_caption_reset_watch_cc">Zabudnúť voľbu pre videá</string>
+  <string name="morphe_caption_reset_shorts_cc">Zabudnúť voľbu pre Shorts</string>
+  <string name="morphe_caption_visibility_reset_hint">Zmenou režimu sa vymažú zapamätané manuálne voľby titulkov pre videá a Shorts.</string>
+  <string name="morphe_caption_known_picker_hint">Skryť automatické titulky, keď je zvuk v jazyku, ktorý tu vyberiete.</string>
+  <string name="morphe_caption_reset_cc_empty">Neboli uložené žiadne manuálne voľby titulkov</string>
+  <string name="morphe_caption_reset_watch_done">Videá používajú aktuálny režim viditeľnosti titulkov</string>
+  <string name="morphe_caption_reset_shorts_done">Shorts používajú aktuálny režim viditeľnosti titulkov</string>
   <!-- layout.captions.autoTranslateCaptionsPatch -->
   <string name="morphe_auto_translate_additional_languages_title">Ďalšie jazyky pre automatický preklad</string>
   <string name="morphe_auto_translate_additional_languages_summary">Pridá viac jazykov do ponuky automatického prekladu</string>
@@ -662,12 +678,162 @@ Je potrebné poskytnúť 'Cookies pre titulky'"</string>
   <string name="morphe_captions_advanced_summary">Možnosti cookies a prepisov</string>
   <string name="morphe_captions_languages_title">Jazyk a preklad</string>
   <string name="morphe_captions_presentation_title">Vzhľad a správanie</string>
+  <string name="morphe_caption_visibility_group_title">Viditeľnosť</string>
+  <string name="morphe_caption_languages_group_title">Jazyky</string>
+  <string name="morphe_caption_visibility_explanation">Platí pre videá a Shorts. Manuálne voľby titulkov sa zapamätajú samostatne a majú prednosť, kým tento režim nezmeníte.</string>
+  <string name="morphe_community_captions_title">Povoliť titulky od komunity</string>
+  <string name="morphe_community_captions_summary">Odošle aktuálne ID videa z YouTube do NekoCap na vyhľadanie verejných titulkov. Obsah titulkov sa načíta až vtedy, keď si vyberiete stopu.</string>
+  <string name="morphe_community_captions_provider">NekoCap</string>
+  <string name="morphe_community_captions_track">%1$s · %2$s\n%3$s · %4$d páči sa</string>
+  <string name="morphe_community_captions_unknown_author">Neznámy prekladateľ</string>
+  <string name="morphe_community_captions_verified">Overené</string>
+  <string name="morphe_community_captions_unverified">Neoverené</string>
+  <string name="morphe_community_captions_active">NekoCap · %1$s</string>
+  <string name="morphe_community_captions_selected">Vybrané · %1$s</string>
+  <string name="morphe_community_captions_no_video">Povoleňte titulky komunity a otvorte video v prehrávači.</string>
+  <string name="morphe_community_captions_no_tracks">Zatiaľ nie sú k dispozícii žiadne stopy NekoCap. Počkajte na vyhľadanie a skúste to znova.</string>
+  <string name="morphe_community_captions_off">Vypnúť NekoCap</string>
+  <string name="morphe_community_captions_loading">Načítavanie titulkov komunity…</string>
+  <string name="morphe_community_captions_raw_format">Táto stopa NekoCap používa nepodporovaný formát súboru titulkov. Aktuálne titulky zostanú zachované.</string>
+  <string name="morphe_community_captions_error">Titulky komunity sa nepodarilo načítať. Aktuálne titulky zostanú zachované.</string>
+  <string name="morphe_community_captions_ready">Pre toto video sú nastavené titulky komunity</string>
+  <string name="morphe_captions_about_visibility_title">Automatická viditeľnosť</string>
+  <string name="morphe_captions_about_visibility_summary">"Vyberte si, či sa titulky majú prispasobiť nastaveniam YouTube, zobraziť vždy, nezobrazovať vôbec alebo zobraziť len v prípade, keď je zvuk stíšený alebo zapnutý.
+
+Vaše manuálne voľby titulkov majú prednosť a ukladajú sa samostatne pre videá Watch a Shorts. Na vymazanie uložených volôb bez zmeny automatického režimu použite možnosť Resetovať manuálne voľby titulkov. Výber iného režimu vymaže obe uložené voľby."</string>
+  <string name="morphe_captions_about_languages_title">Preferencie jazyka</string>
+  <string name="morphe_captions_about_languages_summary">"Uporiadnite preferované jazyky podľa priority. Použije sa prvá dostupná voľba. Jazyk aplikácie nasleduje aktuálny jazyk aplikácie; pôvodný jazyk videa nasleduje video namiesto pevného jazyka.
+
+Možnosť Známe jazyky automaticky skryje zapnuté titulky, keď je potvrdené, že aktuálny jazyk zvuku je taký, ktorému rozumiete. To zahŕňa aj podporovaný dabovaný zvuk.
+
+Na usporiadanie obľúbených položiek a výber zobrazenia nedávnych alebo ďalších jazykov použite ponuku Automatický preklad. Pred odchodom uložte zmeny jazyka."</string>
+  <string name="morphe_captions_about_bilingual_title">Bilingválne titulky</string>
+  <string name="morphe_captions_about_bilingual_summary">"Vyberte si sekundárny jazyk a potom zapnite dvojjazykové titulky v menu Titulky vo videu. Na zobrazenie dvoch jazykov sú potrebné oba kroky.
+
+Ak je to možné, použije sa nahraná stopa alebo preklad z YouTube. Nahrané stopy si zachovávajú načasovanie a štýly. Druhý jazyk môže poskytnúť aj externý poskytovateľ prekladu; v takom prípade sa text titulkov odovzdá vybranej službe.
+
+Stavy vám oznámi, keď sa druhý jazyk pripravuje alebo nie je k dispozícii."</string>
+  <string name="morphe_captions_about_stable_title">Stabilné bloky titulkov</string>
+  <string name="morphe_captions_about_stable_summary">"Povoleňte stabilné bloky titulkov, aby ste mohli čítať podporované automatické titulky v celých blokoch namiesto častý changing fragmentov. Bloky sledujú pôvodné načasovanie titulkov, vrátane času po presunutí v videu.
+
+Ak to načasovanie dovoľuje, bloky sa zmestia do dvoch riadkov bez toho, aby sa odstránil text alebo zmenila zvolená veľkosť písma. Nahrané titulky si zachovávajú pôvodné rozloženie."</string>
+  <string name="morphe_captions_about_appearance_title">Vzhľad a rozloženie</string>
+  <string name="morphe_captions_about_appearance_summary">"Otvorte Prispôsobiť titulky alebo Veľkosť a štýl v menu prehrávača. Zmeny sa ukladajú automaticky. Jednojazyčné a dvojjazyčné profily sú nezávislé. V dvojjazyčnom profile použite spoločný štýl alebo prispôsobte Primárny a Sekundárny samostatne; rozostupy a poradie zobrazenia zostávajú spoločné.
+
+Upravte veľkosť, písmo, farby, priehľadnosť, okraje textu a pozadia. Automatická šírka vyberie čitateľnú šírku pre podporované Stable bloky; manuálna šírka nastaví maximum. Automatická pozícia zachová umiestnenie prehrávača. Manuálna pozícia presunie bežné titulky v rámci bezpečnej oblasti prehrávača, vrátane celobildovných čiernych pásov. Vypnutie automatického ovládania obnoví poslednú manuálnu hodnotu.
+
+Nastavenia prístupnosti systému Android a úmyselné umiestnenie vydavateľom môžu mať prednosť. Reset vám umožní vybrať vhodný rozsah pre váš profil."</string>
+  <string name="morphe_captions_about_publisher_title">Formátovanie vydavateľa</string>
+  <string name="morphe_captions_about_publisher_summary">"Podporované nahrané titulky si zachovávajú svoje písma, relatívne veľkosti textu, farby, priehľadnosť, pozadia, okraje textu a umiestnenie, vrátane rozdielov v rámci jedného riadku. Ruby čítania, vertikálny text, otočené znaky a zkomprimovaný text sú zachované pre podporované kombinácie.
+
+Zmeny v karaoke a animáciách nasledujú časovanie dodané s titulkami. Nepodporované kombinácie používajú pôvodné vykresľovanie prehrávača alebo čitateľnú náhradnú možnosť."</string>
+  <string name="morphe_captions_about_playback_title">Režimy prehrávania</string>
+  <string name="morphe_captions_about_playback_summary">"Titulky sledujú prehrávač pri presúvaní alebo prepnutí do celoobrazového režimu. Podpora mini-prehrávača závisí od verzie YouTube. Povoleňte titulky v režime obraz v obraze pre podporované prehrávanie PiP.
+
+Kompaktný prehrávač môže zobraziť iba primárny jazyk, ak sa oba jazyky nezmestia."</string>
+  <string name="morphe_captions_about_limitations_title">Obmedzenia</string>
+  <string name="morphe_captions_about_limitations_summary">"Dostupnosť titulkov a prekladov závisí od videa a vybraného služby. Druhý jazyk môže trvať, kým sa zobrazí, alebo nemusí byť dostupný.
+
+Stabilné bloky môžu presiahnuť dva riadky alebo sa vrátiť k pôvodným titulkom prehrávača, ak časovanie, priestor alebo kapacita stopy znemožňujú bezpečné gruppovanie.
+
+Niektoré prekryvné vrstvy, efektov okrajov, hranice okien a pokročilá typografia sú podporované len čiastočne. Dostupné funkcie závisia taktiež od verzie YouTube a režimu prehrávania."</string>
+  <string name="morphe_captions_about_community_title">Komunitné titulky</string>
+  <string name="morphe_captions_about_community_summary">"Povoleňte titulky komunity, aby ste mohli hľadať verejné stopy v NekoCap pomocou aktuálneho ID videa. Keď sa stopy nájdu, NekoCap sa zobrazí v menu Titulky videa. Skontrolujte jazyk a prekladateľa, potom vyberte stopu na stiahnutie a prehratie.
+
+Titulky komunity sa prehrávajú v súlade s videom aj vtedy, keď sú titulky YouTube vypnuté alebo nie je k dispozícii žiadna stopa titulkov YouTube. Na ich zastavenie použite Vypnúť alebo Vypnúť NekoCap.
+
+Vyhľadávanie odosiela ID videa, nie súbory cookie YouTube alebo údaje účtu. Obsah titulkov sa sťahuje až po výbere stopy. Táto experimentálna funkcia je určená pre prehrávač Watch a závisí od dostupnosti NekoCap."</string>
   <!-- layout.captions.captionViewportPatch -->
   <string name="morphe_caption_scale_title">Veľkosť titulkov</string>
   <string name="morphe_caption_scale_summary">Platí pre jednojazyčné aj dvojjazyčné titulky</string>
+  <string name="morphe_caption_appearance_group_title">Vzhľad a správanie</string>
+  <string name="morphe_caption_appearance_editor_title">Prispôsobiť titulky</string>
+  <string name="morphe_caption_width_title">Šírka</string>
+  <string name="morphe_caption_size_slider_title">Veľkosť</string>
+  <string name="morphe_caption_position_slider_title">Pozícia</string>
+  <string name="morphe_caption_position_automatic">YouTube (automaticky)</string>
+  <string name="morphe_caption_appearance_style">Štýl</string>
+  <string name="morphe_caption_appearance_style_summary">Explicitné štýly titulkov Android majú prednosť. Farba a priehľadnosť sa môžu dediť samostatne.</string>
+  <string name="morphe_caption_appearance_back">Späť</string>
+  <string name="morphe_caption_appearance_layout">Rozloženie</string>
+  <string name="morphe_caption_appearance_background">Pozadie</string>
+  <string name="morphe_caption_appearance_edge">Hrana</string>
+  <string name="morphe_caption_appearance_profile_single">Jednyjazyčné</string>
+  <string name="morphe_caption_appearance_profile_bilingual">Dvojjazyčné</string>
+  <string name="morphe_caption_appearance_primary">Primárne</string>
+  <string name="morphe_caption_appearance_secondary">Sekundárne</string>
+  <string name="morphe_caption_appearance_independent">Prispôsobiť každý jazyk</string>
+  <string name="morphe_caption_appearance_match_primary">Zhodiť s primárnymi titulkami</string>
+  <string name="morphe_caption_appearance_automatic_width">Automatická šírka</string>
+  <string name="morphe_caption_appearance_automatic_position">Automatická pozícia</string>
+  <string name="morphe_caption_appearance_gap">Medzera medzi jazykmi (dp)</string>
+  <string name="morphe_caption_appearance_primary_below">Primárny pod</string>
+  <string name="morphe_caption_appearance_primary_above">Primárny nad</string>
+  <string name="morphe_caption_appearance_none">Žiadna</string>
+  <string name="morphe_caption_appearance_accessibility">Preferencie titulkov Androidu môžu zrušiť vaše voľby v tomto menu.</string>
+  <string name="morphe_caption_menu_appearance_title">Veľkosť a štýl</string>
+  <string name="morphe_caption_menu_appearance_summary">Upravte veľkosť, farby a štýl titulkov</string>
+  <string name="morphe_caption_appearance_editor_summary">Upravte veľkosť, farby a dvojjazyčné štýly</string>
+  <string name="morphe_caption_appearance_default_opacity">Použiť predvolenú nepriehľadnosť</string>
+  <string name="morphe_caption_appearance_opacity">Priehľadnosť</string>
+  <string name="morphe_caption_appearance_shared_layout">Zdieľané rozloženie</string>
+  <string name="morphe_caption_appearance_bottom">Spodok</string>
+  <string name="morphe_caption_appearance_top">Horná časť</string>
+  <string name="morphe_caption_appearance_accessibility_override">Prewrittené nastaveniami titulkov Androidu.</string>
+  <string name="morphe_caption_appearance_auto_save">Zmeny sa uložia automaticky</string>
+  <string name="morphe_caption_appearance_reset_primary">Resetovať primárny štýl</string>
+  <string name="morphe_caption_appearance_reset_secondary">Resetovať sekundárny štýl</string>
+  <string name="morphe_caption_appearance_reset_bilingual">Resetovať celý bilingválny profil</string>
+  <string name="morphe_caption_appearance_reset_single">Resetovať jeden profil</string>
+  <string name="morphe_caption_appearance_reset_primary_detail">Obnovte predvolený primárny text, veľkosť, pozadie riadkov a okraje. Spoločné nastavenia a sekundárny vzhľad zostanú nezmenené.</string>
+  <string name="morphe_caption_appearance_reset_secondary_detail">Obnovte predvolený sekundárny text, veľkosť, pozadie riadkov a okraje. Spoločné nastavenia a primárny vzhľad zostanú nezmenené.</string>
+  <string name="morphe_caption_appearance_reset_profile_detail">Obnovte všetky nastavenia tohto profilu na ich predvolené hodnoty.</string>
+  <string name="morphe_caption_appearance_shared_window">Pozadie okna (zdieľané)</string>
+  <string name="morphe_caption_appearance_matches_primary">Zodpovedá primárnej farbe (%s)</string>
+  <string name="morphe_caption_appearance_matches_primary_style">Zodpovedá primárnemu štýlu</string>
+  <string name="morphe_caption_appearance_edge_default_detail">Predvolené (použiť pôvodný okraj)</string>
+  <string name="morphe_caption_appearance_font">Rodina písma</string>
+  <string name="morphe_caption_appearance_text_color">Farba textu</string>
+  <string name="morphe_caption_appearance_text_opacity">Nepriehľadnosť textu</string>
+  <string name="morphe_caption_appearance_line_color">Farba pozadia riadku</string>
+  <string name="morphe_caption_appearance_line_opacity">Nepriehľadnosť pozadia riadku</string>
+  <string name="morphe_caption_appearance_window_color">Farba pozadia okna</string>
+  <string name="morphe_caption_appearance_window_opacity">Nepriehľadnosť pozadia okna</string>
+  <string name="morphe_caption_appearance_shadow">Efekt okrajov</string>
+  <string name="morphe_caption_appearance_shadow_color">Farba hrany</string>
+  <string name="morphe_caption_appearance_outline">Obrys</string>
+  <string name="morphe_caption_appearance_text_group">Text</string>
+  <string name="morphe_caption_appearance_line_group">Pozadie riadkov</string>
+  <string name="morphe_caption_appearance_window_group">Pozadie okna</string>
+  <string name="morphe_caption_appearance_edge_group">Hrana textu</string>
+  <string name="morphe_caption_appearance_inherit">Dediť</string>
+  <string name="morphe_caption_appearance_default">Predvolená</string>
+  <string name="morphe_caption_appearance_sans_serif">Bezpatkové písmo</string>
+  <string name="morphe_caption_appearance_serif">Patkové písmo</string>
+  <string name="morphe_caption_appearance_monospace">Monospaced písmo</string>
+  <string name="morphe_caption_appearance_condensed">Kondenzované</string>
+  <string name="morphe_caption_appearance_hard_shadow">Tvrdý tieň</string>
+  <string name="morphe_caption_appearance_soft_shadow">Mäkký tieň</string>
+  <string name="morphe_caption_appearance_white">Biela</string>
+  <string name="morphe_caption_appearance_black">Čierna</string>
+  <string name="morphe_caption_appearance_yellow">Žltá</string>
+  <string name="morphe_caption_appearance_cyan">Kyan</string>
+  <string name="morphe_caption_appearance_green">Zelená</string>
+  <string name="morphe_caption_appearance_red">Červená</string>
+  <string name="morphe_caption_appearance_blue">Modrá</string>
+  <string name="morphe_caption_appearance_single">Jednoduché titulky</string>
+  <string name="morphe_caption_preview_primary">Jezero je dnes ráno pokojné.</string>
+  <string name="morphe_caption_preview_secondary">Toto ráno je jazero pokojné.</string>
+  <string name="morphe_caption_vertical_offset_title">Vertikálny posun titulkov</string>
+  <string name="morphe_caption_vertical_offset_summary">Kladné hodnoty posunú titulky v bežnom prehrávači vyššie. Reset obnoví pôvodnú polohu</string>
   <!-- layout.captions.copyTranscriptPatch -->
-  <string name="morphe_captions_in_pip_title">Zobraziť titulky v režime obraz v obraze</string>
+  <string name="morphe_captions_in_pip_title">Titulky v režime obraz v obraze</string>
+  <string name="morphe_captions_about_export_title">Export prepisu</string>
+  <string name="morphe_captions_about_export_summary">"V časti Advanced povoleňte možnosť Kopírovať prepis a následne otvorte panel s prepisom videa. Funkcia Kopírovať vloží text do schránky; Export uloží súbor vo formáte TXT, SRT alebo WebVTT pomocou Androidovského vyberača dokumentov.
+
+Prepis musí byť k dispozícii. Formáty SRT a WebVTT využívajú dostupné časové značky; exportované súbory nereprodukujú všetky vizuálne efekty vydavateľa."</string>
   <string name="morphe_copy_transcript_title">Kopírovať prepis</string>
+  <string name="morphe_copy_transcript_summary">Pridá do panela s prepisom tlačidlo, ktoré skopíruje prepis v jazyku, v ktorom sa panel otvoril. Tlačidlo podržte dlho, aby ste zmenili možnosti a jazyk jednej kópie</string>
   <string name="morphe_copy_transcript_copied">Prepis bol skopírovaný do schránky</string>
   <string name="morphe_copy_transcript_empty">Žiadny prepis nie je k dispozícii</string>
   <string name="morphe_copy_transcript_error">Nepodarilo sa skopírovať prepis</string>
@@ -677,18 +843,69 @@ Je potrebné poskytnúť 'Cookies pre titulky'"</string>
   <string name="morphe_copy_transcript_timestamps_summary">Každý riadok skopírovaného prepisu začína časovým značníkom</string>
   <string name="morphe_copy_transcript_chapters_title">Zahrnúť kapitoly</string>
   <string name="morphe_copy_transcript_chapters_summary">Skopírovaný prepis obsahuje názov každej kapitoly pred jej riadkami</string>
+  <string name="morphe_copy_transcript_language_title">Jazyk</string>
+  <string name="morphe_copy_transcript_auto_generated">%s (automaticky vygenerované)</string>
   <!-- layout.captions.preferredCaptionLanguagePatch -->
   <string name="morphe_preferred_caption_language_title">Preferovaný jazyk titulkov</string>
-  <string name="morphe_preferred_caption_language_summary">Automaticky vyberie jazyk titulkov pre každé video</string>
+  <string name="morphe_preferred_caption_language_summary">Vyberie zodpovedajúcu stopu, keď sú zapnuté titulky. Ak zodpovedajúca stopa nie je k dispozícii, môže použiť automatický preklad</string>
   <string name="morphe_preferred_caption_language_entry_off">Vypnuté</string>
+  <string name="morphe_caption_original_language">Pôvodný jazyk videa</string>
+  <string name="morphe_caption_video_language">Jazyk videa</string>
+  <string name="morphe_caption_fallback_language_1_title">Jazyk s druhou prioritou</string>
+  <string name="morphe_caption_fallback_language_2_title">Jazyk s tretou prioritou</string>
+  <string name="morphe_caption_fallback_language_summary">V prípade titulkov v jednom jazyku skúšajte zodpovedajúce stopy v poradí priority pred automatickým prekladom</string>
+  <string name="morphe_caption_favorite_language_1_title">Prvý obľúbený jazyk titulkov</string>
+  <string name="morphe_caption_favorite_language_2_title">Druhý obľúbený jazyk titulkov</string>
+  <string name="morphe_caption_favorite_language_3_title">Tretí obľúbený jazyk titulkov</string>
+  <string name="morphe_caption_favorite_language_summary">Presunie dostupný jazyk na začiatok ponuky Automatický preklad</string>
+  <string name="morphe_caption_show_recent_languages_title">Zobrazovať nedávno vybrané jazyky titulkov</string>
+  <string name="morphe_caption_show_recent_languages_summary">V ponuke Automatický preklad zobrazí až päť ručne vybraných jazykov po obľúbených</string>
+  <string name="morphe_caption_language_order_title">Preferované jazyky</string>
+  <string name="morphe_caption_language_order_empty">Jazyk vyberie YouTube</string>
+  <string name="morphe_caption_favorites_title">Obľúbené jazyky</string>
+  <string name="morphe_caption_favorites_empty">Žiadne obľúbené jazyky</string>
+  <string name="morphe_caption_language_add">Pridať jazyk</string>
+  <string name="morphe_caption_language_up">Presunúť hore</string>
+  <string name="morphe_caption_language_down">Presunúť dole</string>
+  <string name="morphe_caption_language_remove">Odstrániť</string>
+  <string name="morphe_caption_language_separator">", "</string>
+  <string name="morphe_caption_translation_menu_title">Menu automatického prekladu</string>
+  <string name="morphe_caption_translation_menu_summary">Obľúbené, nedávno použité jazyky a ďalšie jazyky</string>
+  <string name="morphe_caption_translation_menu_options">Možnosti menu</string>
+  <string name="morphe_caption_translation_menu_recent">Zobraziť nedávno použité jazyky</string>
+  <string name="morphe_caption_translation_menu_additional">Zobraziť viac jazykov</string>
+  <string name="morphe_caption_favorites_add">Pridať do obľúbených</string>
+  <string name="morphe_caption_language_search">Vyhľadať jazyky</string>
+  <string name="morphe_caption_language_app">Jazyk aplikácie</string>
+  <string name="morphe_caption_language_selected">Vybrané jazyky</string>
+  <string name="morphe_caption_language_no_matches">Žiadne zodpovedajúce jazyky</string>
+  <string name="morphe_caption_language_drag">Pre poradie %s ťahajte</string>
+  <string name="morphe_caption_language_action">%1$s: %2$s</string>
+  <string name="morphe_caption_language_priority_hint">Používa sa váš prvý dostupný jazyk.</string>
+  <string name="morphe_caption_language_available">Dostupné jazyky</string>
+  <string name="morphe_caption_language_limit">Maximálne %d jazykov. Ak chcete pridať ďalší, odstráňte jeden z existujúcich.</string>
+  <string name="morphe_caption_language_modes">Režimy jazykov</string>
+  <string name="morphe_caption_language_priority_row">Priorita %1$d, %2$s</string>
+  <string name="morphe_caption_language_unsaved_title">Neuložené zmeny</string>
+  <string name="morphe_caption_language_unsaved_message">Chcete sa vrátiť bez uloženia preferencií jazyka?</string>
+  <string name="morphe_caption_language_discard">Zahodiť zmeny</string>
+  <string name="morphe_caption_menu_favorites_summary">Obľúbené: %s</string>
+  <string name="morphe_caption_menu_recent_enabled">Nedávno používané jazyky zapnuté</string>
+  <string name="morphe_caption_menu_additional_enabled">Ďalšie jazyky zapnuté</string>
+  <string name="morphe_caption_menu_default">Predvolené menu YouTube</string>
   <!-- layout.captions.stableCaptionBlocksPatch -->
   <string name="morphe_caption_block_translation_failed">Niektoré preklady titulkov nie sú k dispozícii. Zobrazujú sa dostupné titulky.</string>
   <string name="morphe_caption_blocks_too_large">Oba jazyky titulkov sa do tohto prehrávača neviazia. Zobrazuje sa primárny jazyk.</string>
   <string name="morphe_dual_captions_enabled_title">Dvojjazyčné titulky</string>
-  <string name="morphe_secondary_caption_language_title">Sekundárny jazyk titulkov</string>
-  <string name="morphe_secondary_caption_language_summary">Zobrazuje spolu s titulkami druhý jazyk a do menu titulkov pridáva prepínač pre dvojjazyčné titulky</string>
+  <string name="morphe_secondary_caption_language_title">Sekundárny jazyk</string>
+  <string name="morphe_secondary_caption_language_summary">Po výbere jazyka zapnite dvojjazykové titulky v menu Titulky prehrávača. Nahraté stopy si zachovávajú načasovanie a štýly. Ak titulky prekladá externá služba, aplikácia text titulkov do danej služby odovzdá.</string>
   <string name="morphe_stable_caption_blocks_title">Stabilné bloky popisov</string>
-  <string name="morphe_stable_caption_blocks_summary">Zoskupuje jednojazyčné automatické titulky do stabilných, čitateľných blokov. Dvojjazyčné titulky vždy používajú bloky. Niektoré slová sa môžu zobraziť skôr, než sú vyslovené</string>
+  <string name="morphe_stable_caption_blocks_summary">Zobrazovať automatické titulky ako celé bloky</string>
+  <string name="morphe_caption_secondary_picker_hint">Vyberte druhý jazyk titulkov. Po spustení prehrávania otvorte menu Titulky v prehrávači a zapnite Bilingválne titulky.</string>
+  <string name="morphe_caption_secondary_status_preparing">Pripravia sa druhé titulky…</string>
+  <string name="morphe_caption_secondary_status_unavailable">Druhé titulky nie sú k dispozícii</string>
+  <string name="morphe_caption_secondary_status_retry">Preklad druhých titulkov je dočasne nedostupný</string>
+  <string name="morphe_caption_secondary_menu_hint">Zapnite dvojjazyčné titulky v menu prehrávača.</string>
   <!-- layout.captions.transcriptPatch -->
   <string name="morphe_fix_transcript_title">Opraviť prepis</string>
   <string name="morphe_fix_transcript_summary">Rieši zlyhanie kontroly predpokladov, ktoré môže zabrániť načítaniu prepisu</string>
@@ -854,14 +1071,8 @@ Rozloženie pre automobil
 • Shorts sa otvárajú v bežnom prehrávači
 • Zobrazuje sa nezbalený starý panel akcií videa"</string>
   <string name="morphe_change_form_factor_car_display_title">Automobilové rozloženie na displejoch automobilov</string>
-  <string name="morphe_change_form_factor_car_display_summary_on">Automobilové rozloženie sa používa, keď sa YouTube zobrazuje na displeji automobilu, napríklad prostredníctvom Android Auto alebo DriveDeck</string>
-  <string name="morphe_change_form_factor_car_display_summary_off">Automobilové rozloženie sa na displejoch automobilov nepoužíva</string>
   <string name="morphe_change_form_factor_car_display_any_title">Používať na akomkoľvek externom displeji</string>
-  <string name="morphe_change_form_factor_car_display_any_summary_on">Každý displej okrem obrazovky telefónu sa považuje za displej automobilu, vrátane televízora alebo monitora</string>
-  <string name="morphe_change_form_factor_car_display_any_summary_off">"Displeje automobilov sú zisťované prostredníctvom Android Auto, názvov displejov a režimu používateľského rozhrania automobilu. V systéme Android 15 a novších je zrkadlenie obrazovky prostredníctvom DriveDeck, Gearslip, graphene-auto alebo MyCar takisto považované za displej automobilu"</string>
   <string name="morphe_change_form_factor_car_display_hide_navigation_bar_title">Automaticky skrývať navigačný panel na displejoch automobilov</string>
-  <string name="morphe_change_form_factor_car_display_hide_navigation_bar_summary_on">Navigačný panel sa na displeji automobilu po určitom čase nečinnosti skryje. Pre jeho zobrazenie potiahnite prstom nahor od spodného okraja</string>
-  <string name="morphe_change_form_factor_car_display_hide_navigation_bar_summary_off">Navigačný panel sa na displejoch automobilov zobrazuje vždy</string>
   <string name="morphe_change_form_factor_car_display_hide_navigation_bar_delay_title">Odklad automatického skrytia</string>
   <string name="morphe_change_form_factor_car_display_hide_navigation_bar_delay_summary">Ako dlho zostane navigačný panel po zobrazení alebo dotyku</string>
   <!-- layout.hide.ambientmode.ambientModePatch -->
@@ -1148,6 +1359,28 @@ Kľúčové slová môžu byť akýkoľvek text zobrazený v názvoch videí. K�
   <string name="morphe_hide_stats_hidden_24h_reset_title">Resetovať posledných 24 hodín?</string>
   <string name="morphe_hide_stats_hidden_all_title">Skryté videá, všetko</string>
   <string name="morphe_hide_stats_hidden_all_reset_title">Resetovať celkové počítadlo?</string>
+  <string name="morphe_unwatched_videos_screen_title">Neprehliadnuté videá</string>
+  <string name="morphe_unwatched_videos_screen_summary">Filtrujte prehliadnuté videá a vyberte, kde sa má zobraziť prepínač nástrojového panela</string>
+  <string name="morphe_hide_watched_videos_title">Skryť prehliadnuté videá</string>
+  <string name="morphe_hide_watched_videos_summary">Skryť videá, u ktorých pokrok sledovania dosiahne vybrané percento</string>
+  <string name="morphe_watched_video_percentage_title">Percentum prehliadnutia</string>
+  <string name="morphe_watched_video_percentage_summary">Minimálny pokrok sledovania videa, aby sa započítalo ako pozreté</string>
+  <string name="morphe_unwatched_videos_button_title">Zobraziť prepínač v nástrojnom paneli</string>
+  <string name="morphe_unwatched_videos_button_summary">Prepínajte medzi všetkými videami a nepozretými videami z nástrojného panela</string>
+  <string name="morphe_unwatched_videos_screens_title">Zobraziť prepínač a zapnúť filter</string>
+  <string name="morphe_unwatched_videos_home_title">Domov</string>
+  <string name="morphe_unwatched_videos_subscriptions_title">Odbery</string>
+  <string name="morphe_unwatched_videos_search_title">Výsledky vyhľadávania</string>
+  <string name="morphe_unwatched_videos_channels_title">Stránky kanálov</string>
+  <string name="morphe_unwatched_videos_about_category_title">O nepozretých videách</string>
+  <string name="morphe_unwatched_videos_about_summary">"Videá sú skryté podľa lišty pokroku sledovania na ich náhľade
+Videá bez lišty pokroku sa vždy zobrazia. Shorts, zoznamy 된다 a mixy sa nikdy neskryjú
+Vybrané obrazovky sú filtrované a zobrazujú prepínač v nástrojnom paneli
+Prepínač v nástrojnom paneli stránku obnoví. Po zmene filtra tu obnovte alebo znova otvorte stránku, aby ste ju znova filtrovali"</string>
+  <string name="morphe_unwatched_videos_show_all">Zobraziť všetky videá</string>
+  <string name="morphe_unwatched_videos_chip">Neprehliadnuté</string>
+  <string name="morphe_unwatched_videos_show_unwatched">Zobraziť neprehliadnuté videá</string>
+  <string name="morphe_unwatched_videos_refresh">Ak chcete aplikovať filter videí, aktualizujte alebo znova otvorte túto stránku</string>
   <string name="morphe_hide_videos_by_duration_screen_title">Filter trvania</string>
   <string name="morphe_hide_videos_by_duration_screen_summary">Skryť videá vo feedoch a vo vyhľadávaní, ktoré sú príliš krátke alebo príliš dlhé</string>
   <string name="morphe_hide_videos_by_duration_about_summary">"Domov / Odbery / Vyhľadávanie sú filtrované tak, aby sa skryli videá podľa ich dĺžky
@@ -2213,4 +2446,9 @@ Ak chcete pokračovať v používaní prekladov, prepnite sa na iného poskytova
   <string name="morphe_tablet">Tablet</string>
   <!-- 'Watch later' should be translated using the same localized wording YouTube displays for the playlist. -->
   <string name="morphe_watch_later">Pozrieť neskôr</string>
+  <string name="morphe_get_caption_cookies_loading">Získavanie súborov cookie s titulkami…</string>
+  <string name="morphe_export_transcript_title">Uložiť prepis</string>
+  <string name="morphe_export_transcript_saved">Prepis bol uložený</string>
+  <string name="morphe_export_transcript_error">Prepis sa nepodarilo uložiť</string>
+  <string name="morphe_captions_about_community_ass_summary">Komunitné stopy ASS/SSA používajú libass pre autorské štýly a animácie. Ich rozloženie nasleduje skript, nie bežné ovládacie prvky vzhľadu. Chýbajúce písma môžu zmeniť výsledok. Ak sa natívne knižnice nedajú načítať, ako napríklad pri niektorých root inštaláciách, tieto stopy sa neuvádzajú.</string>
 </resources>

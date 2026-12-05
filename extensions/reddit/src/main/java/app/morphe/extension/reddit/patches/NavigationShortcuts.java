@@ -10,6 +10,7 @@ package app.morphe.extension.reddit.patches;
 import static app.morphe.extension.shared.StringRef.str;
 
 import android.app.Activity;
+import android.content.ComponentName;
 import android.content.Intent;
 import android.net.Uri;
 
@@ -26,7 +27,6 @@ import app.morphe.extension.reddit.settings.RedditActivityHook;
 import app.morphe.extension.reddit.settings.Settings;
 import app.morphe.extension.shared.Logger;
 import app.morphe.extension.shared.ResourceUtils;
-import app.morphe.extension.shared.Utils;
 import kotlin.jvm.functions.Function2;
 
 /**
@@ -43,6 +43,12 @@ public final class NavigationShortcuts {
      * Compose group key of the first shortcut icon. Each shortcut adds its index.
      */
     private static final int ICON_COMPOSABLE_KEY = 0x62300000;
+
+    private static final String MAIN_ACTIVITY_CLASS_NAME = "com.reddit.launch.main.MainActivity";
+    /**
+     * Marks the links that shortcuts open.
+     */
+    private static final String EXTRA_SHORTCUT_LINK = "morphe_shortcut_link";
 
     private static final Pattern SUBREDDIT_PATTERN = Pattern.compile("[A-Za-z0-9_]{2,21}");
 
@@ -251,7 +257,7 @@ public final class NavigationShortcuts {
             link = shortcut.link;
         }
 
-        Activity activity = Utils.getActivity();
+        Activity activity = RedditActivityHook.getFrontActivity();
         if (link == null || activity == null) {
             Logger.printDebug(() -> "Cannot open shortcut: " + shortcut.id);
             return true;
@@ -260,6 +266,7 @@ public final class NavigationShortcuts {
         try {
             Intent intent = new Intent(Intent.ACTION_VIEW, Uri.parse(link));
             intent.setPackage(activity.getPackageName());
+            intent.putExtra(EXTRA_SHORTCUT_LINK, true);
             activity.startActivity(intent);
             NavigationShortcutHighlight.expectPage(shortcut.labelId, shortcut.screenClasses);
         } catch (Exception ex) {
@@ -267,6 +274,28 @@ public final class NavigationShortcuts {
             Logger.printException(() -> "Failed to open shortcut: " + shortcut.id, ex);
         }
         return true;
+    }
+
+    /**
+     * Injection point. Called by the deep link activity before it starts the screen of a link.
+     * <p>
+     * The app opens the page of a link in a new MainActivity on top of the current one.
+     * After going back from it, the app and Morphe keep using the closed MainActivity,
+     * so buttons such as the profile button and the Morphe settings stop responding.
+     * Shortcut links open in the current MainActivity instead.
+     */
+    public static void onDeepLinkStartActivity(Activity deepLinkActivity, Intent intent) {
+        try {
+            if (!deepLinkActivity.getIntent().getBooleanExtra(EXTRA_SHORTCUT_LINK, false)) {
+                return;
+            }
+            ComponentName component = intent.getComponent();
+            if (component != null && MAIN_ACTIVITY_CLASS_NAME.equals(component.getClassName())) {
+                intent.addFlags(Intent.FLAG_ACTIVITY_CLEAR_TOP | Intent.FLAG_ACTIVITY_SINGLE_TOP);
+            }
+        } catch (Exception ex) {
+            Logger.printException(() -> "onDeepLinkStartActivity failure", ex);
+        }
     }
 
     /**

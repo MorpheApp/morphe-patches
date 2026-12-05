@@ -118,6 +118,11 @@ public final class FeedViewCountPatch {
     private static final float ESTIMATED_DURATION_TEXT_SP = 12f;
     private static final int ESTIMATED_DURATION_PADDING_DP = 5;
     private static final String ESTIMATED_DURATION_TEXT = "00:00";
+    /**
+     * Largest space between an estimated duration badge and an icon before its text in the same badge,
+     * such as the music note of a music video.
+     */
+    private static final int ESTIMATED_DURATION_ICON_GAP_DP = 8;
     /** Thumbnails of the rows of a list, which have the duration badge closer to their edges. */
     private static final int SMALL_THUMBNAIL_WIDTH_DP = 240;
     private static final int SMALL_THUMBNAIL_MARGIN_DP = 6;
@@ -126,8 +131,6 @@ public final class FeedViewCountPatch {
     /** Space between the edges of the badge and its content. */
     public static final int PADDING_DP = 5;
     private static final int GAP_DP = 3;
-    /** Same as the like count badge, close to the corners of the duration badge. */
-    private static final int RADIUS_DP = 8;
     /** As large as the text of the duration badge. */
     private static final float TEXT_SP = 12.5f;
     private static final float ICON_STROKE_DP = 1.4f;
@@ -1339,6 +1342,10 @@ public final class FeedViewCountPatch {
                 duration = estimateDurationBadge(host, thumbnail, info.rowBadgeText);
             }
         }
+        if (duration == null && info.hasDuration && thumbnail == null && isThumbnailHost(host)) {
+            // The host is the thumbnail and draws the duration, such as of a row of a playlist.
+            thumbnail = new Rect(0, 0, host.getWidth(), host.getHeight());
+        }
         if (duration == null && info.hasDuration && thumbnail != null) {
             // The host of the whole thumbnail draws the duration, such as on the small thumbnails of the
             // rows of a playlist, so where it is estimated, and the badges do not overlap it.
@@ -1349,7 +1356,8 @@ public final class FeedViewCountPatch {
 
     /**
      * Estimates where the duration badge of a thumbnail is, if it can not be found.
-     * Its size is estimated from its text, with the font size of the app, a little larger than it is.
+     * Its size is estimated from its text, with the font size of the app, a little larger than it is,
+     * and from the icons before its text.
      *
      * @param text The text of the duration badge, or null if not known.
      */
@@ -1369,7 +1377,51 @@ public final class FeedViewCountPatch {
                 ? SMALL_THUMBNAIL_MARGIN_DP : FALLBACK_MARGIN_DP) * density);
         final int bottom = thumbnail.bottom - margin;
         final int left = isRtl(view) ? thumbnail.left + margin : thumbnail.right - margin - width;
-        return new Rect(left, bottom - height, left + width, bottom);
+        Rect badge = new Rect(left, bottom - height, left + width, bottom);
+        if (view instanceof ViewGroup group) {
+            addBadgeIcons(group, badge);
+        }
+        return badge;
+    }
+
+    /**
+     * @return If the host is only a 16:9 thumbnail, such as of a row of a playlist.
+     */
+    private static boolean isThumbnailHost(ComponentHost host) {
+        final float density = host.getResources().getDisplayMetrics().density;
+        return host.getWidth() > 0 && Math.abs(host.getHeight()
+                - host.getWidth() * FeedVideoCardsPatch.THUMBNAIL_RATIO) <= TOLERANCE_DP * density;
+    }
+
+    /**
+     * Extends an estimated duration badge over the icons before its text, such as the music note
+     * of a music video, which are images of the thumbnail in the row of the badge.
+     */
+    private static void addBadgeIcons(ViewGroup thumbnail, Rect badge) {
+        final float density = thumbnail.getResources().getDisplayMetrics().density;
+        final int maxGap = Math.round(ESTIMATED_DURATION_ICON_GAP_DP * density);
+        final int padding = Math.round(ESTIMATED_DURATION_PADDING_DP * density);
+        final boolean rtl = isRtl(thumbnail);
+        Rect icon = new Rect();
+        for (int i = 0, count = thumbnail.getChildCount(); i < count; i++) {
+            View child = thumbnail.getChildAt(i);
+            if (!(child instanceof ImageView) || child.getVisibility() != View.VISIBLE) {
+                continue;
+            }
+            icon.set(0, 0, child.getWidth(), child.getHeight());
+            thumbnail.offsetDescendantRectToMyCoords(child, icon);
+            if (icon.isEmpty() || icon.height() > badge.height()
+                    || icon.centerY() < badge.top || icon.centerY() > badge.bottom) {
+                continue;
+            }
+            if (rtl) {
+                if (icon.right > badge.right && icon.left <= badge.right + maxGap) {
+                    badge.right = icon.right + padding;
+                }
+            } else if (icon.left < badge.left && icon.right >= badge.left - maxGap) {
+                badge.left = icon.left - padding;
+            }
+        }
     }
 
     /**
@@ -1856,7 +1908,8 @@ public final class FeedViewCountPatch {
             iconPaint.setAlpha(alpha);
 
             Rect bounds = getBounds();
-            final float radius = px(RADIUS_DP);
+            // A pill, as the duration badge.
+            final float radius = bounds.height() / 2f;
             rect.set(bounds);
             if (joined) {
                 // The like count badge continues the badge on the joined side.

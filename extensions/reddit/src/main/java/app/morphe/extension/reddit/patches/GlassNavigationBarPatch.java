@@ -18,6 +18,7 @@ import android.content.Context;
 import android.content.res.Resources;
 import android.graphics.Canvas;
 import android.graphics.Color;
+import android.graphics.Path;
 import android.os.Build;
 import android.view.View;
 
@@ -211,6 +212,53 @@ public final class GlassNavigationBarPatch {
     }
 
     /**
+     * Keeps the touch ripple of a bottom bar button inside the glass. The button itself is not clipped,
+     * since the notification badge reaches above it.
+     */
+    private static final class BarButtonClipDraw implements Function1<ContentDrawScope, Object> {
+        private static final BarButtonClipDraw INSTANCE = new BarButtonClipDraw();
+
+        private final Path path = new Path();
+
+        private BarButtonClipDraw() {
+        }
+
+        @Override
+        public Object invoke(ContentDrawScope scope) {
+            Canvas canvas = null;
+            int saveCount = 0;
+
+            try {
+                if (barCapsuleHeightPx > 0) {
+                    final long size = scope.patch_getSize();
+                    final float width = unpackFirst(size);
+                    // Content that fits in the button or the badge room is never clipped,
+                    // even if the glass is shorter.
+                    final float top = Math.min(barCapsuleTopPx, -BAR_BUTTON_BADGE_ROOM_DP * getDensity());
+                    final float bottom = Math.max(barCapsuleTopPx + barCapsuleHeightPx, unpackSecond(size));
+                    // The first and last buttons end where the glass ends.
+                    final float radius = Math.min(barCapsuleRadiusPx, Math.min(width, bottom - top) / 2);
+
+                    path.rewind();
+                    path.addRoundRect(0, top, width, bottom, radius, radius, Path.Direction.CW);
+                    canvas = scope.patch_getCanvas().patch_getNativeCanvas();
+                    saveCount = canvas.save();
+                    canvas.clipPath(path);
+                }
+            } catch (Exception ex) {
+                Logger.printException(() -> "BarButtonClipDraw failure", ex);
+            }
+
+            scope.patch_drawContent();
+
+            if (canvas != null) {
+                canvas.restoreToCount(saveCount);
+            }
+            return null;
+        }
+    }
+
+    /**
      * Click action of the hidden search field.
      */
     private static final class NoClick implements Function0<Object> {
@@ -269,7 +317,10 @@ public final class GlassNavigationBarPatch {
     private static final float BAR_CAPSULE_HEIGHT_DP = 60;
     private static final float BAR_CAPSULE_INSET_DP = 20;
     private static final float BAR_PILL_INSET_DP = 6;
-    private static final float BAR_PILL_ROUND_CORNER_RADIUS_DP = 100;
+    /**
+     * Room kept above a bottom bar button, where Reddit draws the top of the notification badge.
+     */
+    private static final float BAR_BUTTON_BADGE_ROOM_DP = 4;
     private static final float LABEL_GAP_DP = 6;
     /**
      * Black at 7% opacity.
@@ -369,8 +420,12 @@ public final class GlassNavigationBarPatch {
     private static float topBarButtonGlassHeightPx;
     private static float railWidthPx;
 
-    @Nullable
-    private static Object barButtonShape;
+    /**
+     * Glass of the bottom bar, in pixels from the top of the bar.
+     */
+    private static float barCapsuleTopPx;
+    private static float barCapsuleHeightPx;
+    private static float barCapsuleRadiusPx;
     /**
      * Changed to make the bottom bars measure their buttons again, used by label beside icon.
      */
@@ -648,23 +703,9 @@ public final class GlassNavigationBarPatch {
             return drawn;
         }
 
-        try {
-            if (barButtonShape == null) {
-                barButtonShape = GlassNavigationBarTopTabs.newRoundedCornerShape(
-                        Settings.GLASS_NAVIGATION_BAR_ROUND_ENDS.get()
-                                ? BAR_PILL_ROUND_CORNER_RADIUS_DP
-                                : CORNER_RADIUS_DP - BAR_PILL_INSET_DP
-                );
-            }
-
-            if (barButtonShape != null && drawn instanceof Modifier drawnModifier) {
-                return drawnModifier.patch_clip(barButtonShape);
-            }
-        } catch (Exception ex) {
-            Logger.printException(() -> "getBarButtonModifier failure", ex);
-        }
-
-        return drawn;
+        return drawn instanceof Modifier drawnModifier
+                ? drawnModifier.patch_drawWithContent(BarButtonClipDraw.INSTANCE)
+                : drawn;
     }
 
     /**
@@ -881,6 +922,8 @@ public final class GlassNavigationBarPatch {
                 GlassNavigationBarSearchButton.onBottomNavAttached(view);
             } else if (screen instanceof ComposeBottomSheetScreen) {
                 GlassNavigationBarSearchButton.onBottomSheetAttached(screen);
+            } else {
+                GlassNavigationBarSearchButton.onScreenAttached(screen);
             }
         } catch (Exception ex) {
             Logger.printException(() -> "onScreenAttached failure", ex);
@@ -900,9 +943,29 @@ public final class GlassNavigationBarPatch {
                 GlassNavigationBarSearchButton.onBottomNavDetached();
             } else if (screen instanceof ComposeBottomSheetScreen) {
                 GlassNavigationBarSearchButton.onBottomSheetDetached(screen);
+            } else {
+                GlassNavigationBarSearchButton.onScreenDetached(screen);
             }
         } catch (Exception ex) {
             Logger.printException(() -> "onScreenDetached failure", ex);
+        }
+    }
+
+    /**
+     * Injection point.
+     *
+     * @param screen Screen of the navigation stack that the app builds the state of,
+     *               before {@link #setShowBottomNav(boolean)} is called with its state.
+     */
+    public static void setComposingScreen(Object screen) {
+        if (!SEARCH_BUTTON_ENABLED) {
+            return;
+        }
+
+        try {
+            GlassNavigationBarSearchButton.setComposingScreen(screen);
+        } catch (Exception ex) {
+            Logger.printException(() -> "setComposingScreen failure", ex);
         }
     }
 
@@ -1144,6 +1207,10 @@ public final class GlassNavigationBarPatch {
             }
         }
 
+        barCapsuleTopPx = top;
+        barCapsuleHeightPx = height;
+        barCapsuleRadiusPx = getCapsuleRadius(capsuleWidth, height, density);
+
         drawCapsule(scope, left, top, capsuleWidth, height, density, true);
     }
 
@@ -1195,6 +1262,12 @@ public final class GlassNavigationBarPatch {
         );
     }
 
+    private static float getCapsuleRadius(float width, float height, float density) {
+        return Settings.GLASS_NAVIGATION_BAR_ROUND_ENDS.get()
+                ? Math.min(width, height) / 2
+                : CORNER_RADIUS_DP * density;
+    }
+
     /**
      * @param hasPageBehind If the page is behind the capsule, and not only a plain color.
      */
@@ -1204,9 +1277,7 @@ public final class GlassNavigationBarPatch {
             return;
         }
 
-        final float radius = Settings.GLASS_NAVIGATION_BAR_ROUND_ENDS.get()
-                ? Math.min(width, height) / 2
-                : CORNER_RADIUS_DP * density;
+        final float radius = getCapsuleRadius(width, height, density);
         final boolean dark = isGlassDark();
         Canvas canvas = scope.patch_getCanvas().patch_getNativeCanvas();
 

@@ -225,8 +225,6 @@ Pantaila blokeoak edo jakinarazpenek egoera zaharkitua erakuts dezakete trantsiz
 Crossfade pausatzeak musika bideo bat ikusteko zenbait bideo beltz utz ditzake. Abestia aukeratu aurretik crossfade pausatzeak hau saihesten du"</string>
   <string name="morphe_music_crossfade_about_unsupported_title">Ez dago supportatua</string>
   <string name="morphe_music_crossfade_about_unsupported_summary">Audioa transmititzea edo mirror-atzea (Chromecast, pantaila edo audio mirror-atzea)</string>
-  <string name="morphe_music_crossfade_about_credit_title">Kredituak</string>
-  <string name="morphe_music_crossfade_about_credit_summary">Crossfade ezintasuna VazerOG-ren esker</string>
   <!-- interaction.remember.repeatstate.rememberRepeatStatePatch-->
   <string name="morphe_music_remember_repeat_state_title">Gogoratu errepikazio-egoera</string>
   <!-- interaction.remember.shufflestate.rememberShuffleStatePatch -->
@@ -255,6 +253,9 @@ Crossfade pausatzeak musika bideo bat ikusteko zenbait bideo beltz utz ditzake. 
   <!-- video.effects.videoEffectsPatch -->
   <string name="morphe_music_video_effect_menu_summary">Bideo bat erreproduzitzen den bitartean, bideo-efektua gehitzen du sehailairen menuera</string>
   <string name="morphe_music_video_effect_next_video">Efektua hurrengo bideotik agertuko da</string>
+  <!-- video.quality.modernVideoQualityMenuPatch -->
+  <string name="morphe_music_modern_video_quality_menu_title">Kalitate-menu modernoa</string>
+  <string name="morphe_music_modern_video_quality_menu_summary">Bideo-kalitateak erakutsi playback-menuko estilo bereko menu batean</string>
   <!-- layout.captions.disableAutoCaptionsPatch -->
   <string name="morphe_music_disable_auto_captions_title">Desaktibatu bertakarizko azpianarriak</string>
   <string name="morphe_music_disable_auto_captions_summary">Bideo bat hasten denean azpianarriak automatikoki aktibatuko ez dira, bideoak lehenetsi izaten dituen azpianarriak barne</string>
@@ -414,6 +415,8 @@ Crossfade pausatzeak musika bideo bat ikusteko zenbait bideo beltz utz ditzake. 
   <string name="morphe_music_miniplayer_screen_summary">Aldatu miniplayerraren estiloa, botoiak eta kezturak</string>
   <string name="morphe_music_miniplayer_glass_title">Gaitu beiramen efektua</string>
   <string name="morphe_music_miniplayer_glass_summary">Flotante miniplayer-a beiramen txerto birribil eta garduna gisa erakusten du</string>
+  <string name="morphe_music_miniplayer_glass_merge_navigation_bar_title">Batu nabigazio barrarekin</string>
+  <string name="morphe_music_miniplayer_glass_merge_navigation_bar_summary">Miniplayer beirazkoa eta nabigazio barra beirazkoa txikitu beirazko txikitu batean erakutsi. Nabigazio barra beirazkoa behar du</string>
   <string name="morphe_music_miniplayer_glass_style_title">Beiramen miniplayer-aren estiloa</string>
   <string name="morphe_music_miniplayer_glass_style_summary">Doitu beiramen miniplayer-aren gaineko ertzen raioa, artelanaren padding-a, ertzaren argitasuna eta opazitatea, aurbikusi batekin</string>
   <string name="morphe_music_miniplayer_glass_artwork_padding_title">Artelanaren padding-a</string>
@@ -1097,4 +1100,143 @@ Atzealdean erreproduzitzen ari den bitartean funtzionatzen jarraitzeko, YouTube 
   <string name="morphe_music_smart_loudness_auto_limit">Murriztu distorsioa automatikoki</string>
   <string name="morphe_music_smart_loudness_auto_limit_summary">Indarkorea +2 dB-ra mugatzen du. Aukera honek gabe indarkora handiago bat izateko konfirmazioa behar da</string>
   <string name="morphe_music_smart_loudness_confirm_gain">Kantu ahosteak +%1$d dB-ra arte indartu? Atal okerrak konprimatzen dira eta Crossfade-k track gaindituen overlappinga mugatzen du, baina audiok oraindik clip egin eta distortatu daiteke.</string>
+  <!-- interaction.downloads.smartDownloadsPatch -->
+  <string name="morphe_music_smart_downloads_screen_title">Deskargak pintarrak</string>
+  <string name="morphe_music_smart_downloads_screen_summary">Automatikoki deskargatu sarri joko zuen kantuak</string>
+  <string name="morphe_music_smart_downloads_title">Gaitu deskargak pintarrak</string>
+  <string name="morphe_music_smart_downloads_summary">Kantuak deskargatzen dira gutxi batzuetan joko dituenean, eta ezabatzen dira joko ez oldukenean. Zuk deskargatutako kantuak ez dira inoiz ezabatuko</string>
+  <string name="morphe_music_smart_downloads_play_threshold_title">Deskargatu aurreko erreprodukzioak</string>
+  <string name="morphe_music_smart_downloads_play_threshold_entry_3">3 erreprodukzio</string>
+  <string name="morphe_music_smart_downloads_play_threshold_entry_4">4 erreprodukzio</string>
+  <string name="morphe_music_smart_downloads_play_threshold_entry_5">5 erreprodukzio</string>
+  <string name="morphe_music_smart_downloads_max_songs_title">Gehienezko abestiak</string>
+  <string name="morphe_music_smart_downloads_max_songs_summary">Deskarga Pintzoek deskargatuta mantentzen dituen abestien kopuru gehiena</string>
+  <string name="morphe_music_smart_downloads_max_storage_title">Gehienezko gordailua</string>
+  <string name="morphe_music_smart_downloads_max_storage_summary">Deskarga Pintzoko abestiek erabiltzen duten gordailu gehiena</string>
+  <string name="morphe_music_smart_downloads_storage_mode_title">Gordailu modua</string>
+  <string name="morphe_music_smart_downloads_storage_mode_entry_save_storage">Gorde gordailua</string>
+  <string name="morphe_music_smart_downloads_storage_mode_entry_balanced">Kesea</string>
+  <string name="morphe_music_smart_downloads_storage_mode_entry_keep_more_songs">Mantendu abestu gehiago</string>
+  <string name="morphe_music_smart_downloads_cleanup_mode_title">Garbitu thanked</string>
+  <string name="morphe_music_smart_downloads_cleanup_mode_entry_automatic">Automatikoa</string>
+  <string name="morphe_music_smart_downloads_cleanup_mode_entry_manual">Kendu abestu inaktiboak eskuz</string>
+  <string name="morphe_music_smart_downloads_cleanup_mode_entry_never">Ez kentzu inoiz abestuak</string>
+  <string name="morphe_music_smart_downloads_inactivity_days_title">Kendu abestu inaktiboak</string>
+  <string name="morphe_music_smart_downloads_inactivity_days_entry_7">7 egun 재생 gabe</string>
+  <string name="morphe_music_smart_downloads_inactivity_days_entry_14">14 egun 재생 gabe</string>
+  <string name="morphe_music_smart_downloads_inactivity_days_entry_30">30 egun 재생 gabe</string>
+  <string name="morphe_music_smart_downloads_inactivity_days_entry_never">Inoiz ez</string>
+  <string name="morphe_music_smart_downloads_reset_days_title">Hasi berriz aldizkaoki</string>
+  <string name="morphe_music_smart_downloads_reset_days_entry_off">Itzalita</string>
+  <string name="morphe_music_smart_downloads_reset_days_entry_30">30 egun guztiz</string>
+  <string name="morphe_music_smart_downloads_reset_days_entry_60">60 egun guztiz</string>
+  <string name="morphe_music_smart_downloads_wifi_only_title">Wi-Fi soilik</string>
+  <string name="morphe_music_smart_downloads_wifi_only_summary">Abestuak bidegabe Wi-Fi sare batean bakarrik deskargatzen dira</string>
+  <string name="morphe_music_smart_downloads_like_boost_title">Gogoko abestuak deskargatu</string>
+  <string name="morphe_music_smart_downloads_like_boost_summary">Abestuak berehala deskargatzen dira gustatzen zaizkizutenean</string>
+  <string name="morphe_music_smart_downloads_battery_guard_title">Bertatu bateria baxu dagoenean</string>
+  <string name="morphe_music_smart_downloads_battery_guard_summary">Abestuak ez dira deskargatzen bateria %15tik behera dagoenean eta kargatzen ez denean</string>
+  <string name="morphe_music_smart_downloads_status_title">Estadoa</string>
+  <string name="morphe_music_smart_downloads_status_summary">Erakutsi abestak eta Deskarga intelligentskoaren jarduerak</string>
+  <string name="morphe_music_smart_downloads_cleanup_title">Garbitu</string>
+  <string name="morphe_music_smart_downloads_cleanup_summary">Kendu edo babestu abestak, edo finkatuta edo babestuta ez dauden abestu guztiak kendu</string>
+  <string name="morphe_music_smart_downloads_status_summary_format">%1$s/%2$s abestu - %3$s/%4$s MB - %5$s finkatuta</string>
+  <string name="morphe_music_smart_downloads_error_not_ready">YouTube Music-ek ezin du deskarga hasi</string>
+  <string name="morphe_music_smart_downloads_remove_unavailable">Abestuak oraindik ezin dira kendu. Play egin abestu bat edo ireki zure deskargak, eta gero saiatu berriro</string>
+  <string name="morphe_music_smart_downloads_activity_score">Puntuazioa %s</string>
+  <string name="morphe_music_smart_downloads_activity_verified">Deskargatua</string>
+  <string name="morphe_music_smart_downloads_activity_removed_user">Zuk kendu dituzu</string>
+  <string name="morphe_music_smart_downloads_activity_excluded_user">Zuk kanpo utzi dituzu</string>
+  <string name="morphe_music_smart_downloads_activity_reset_title">Hasi berriro</string>
+  <string name="morphe_music_smart_downloads_activity_reset_detail">Fiksatuta edo babestuta ez dauden abestu guztiak kendu dira</string>
+  <string name="morphe_music_smart_downloads_activity_restored_title">Babeskopia berrezarnya</string>
+  <string name="morphe_music_smart_downloads_activity_restored_detail">%1$s abestu berrezarnya, %2$s txanda egina</string>
+  <string name="morphe_music_smart_downloads_reason_removed_in_app">YouTube Music-en deskargatuek kendu dute</string>
+  <string name="morphe_music_smart_downloads_reason_inactive">%s egunetatik ez da erreproduzitu</string>
+  <string name="morphe_music_smart_downloads_reason_limits">Abestuen edo biltegi gehieneko muga gainditu da</string>
+  <string name="morphe_music_smart_downloads_reason_manual">Zuk garbitu zuk</string>
+  <string name="morphe_music_smart_downloads_toast_queued_like">Gustuko abestua deskargatzen</string>
+  <string name="morphe_music_smart_downloads_menu_pin">Kutsatu deskarga inteligentzean</string>
+  <string name="morphe_music_smart_downloads_menu_unpin">Kutsatu ez deskarga inteligentzean</string>
+  <string name="morphe_music_smart_downloads_toast_pinned">Deskarga inteligentzean kutsatuta</string>
+  <string name="morphe_music_smart_downloads_toast_unpinned">Deskarga inteligentzean kutsatu ez</string>
+  <string name="morphe_music_smart_downloads_dashboard_title">Deskarga inteligentzeak</string>
+  <string name="morphe_music_smart_downloads_header_summary">%1$s - %2$s txandoran</string>
+  <string name="morphe_music_smart_downloads_search_hint">Bilatu izenburua edo artista</string>
+  <string name="morphe_music_smart_downloads_sort_prefix">Ordenar: %s</string>
+  <string name="morphe_music_smart_downloads_sort_score">Puntuazioa</string>
+  <string name="morphe_music_smart_downloads_sort_plays">Erreproduzkizun oak</string>
+  <string name="morphe_music_smart_downloads_sort_recent">Berrienak</string>
+  <string name="morphe_music_smart_downloads_sort_size">Tamaina</string>
+  <string name="morphe_music_smart_downloads_tab_tracks">Abestuak</string>
+  <string name="morphe_music_smart_downloads_tab_overview">Ikuspila</string>
+  <string name="morphe_music_smart_downloads_tab_activity">Jarduera</string>
+  <string name="morphe_music_smart_downloads_tab_insights">Analisiak</string>
+  <string name="morphe_music_smart_downloads_btn_backup">Backup egin</string>
+  <string name="morphe_music_smart_downloads_btn_restore">Berreskuratu</string>
+  <string name="morphe_music_smart_downloads_btn_close">Itxi</string>
+  <string name="morphe_music_smart_downloads_backup_saved">Backupa %s-n gorde da</string>
+  <string name="morphe_music_smart_downloads_backup_failed">Ezin izan da backupa gorde</string>
+  <string name="morphe_music_smart_downloads_restore_ok">%1$s abestuak berreskuratu dira, %2$s ilaran daude</string>
+  <string name="morphe_music_smart_downloads_restore_none">Ez da backupik aurkitu</string>
+  <string name="morphe_music_smart_downloads_action_pin">Gernika</string>
+  <string name="morphe_music_smart_downloads_action_unpin">Despin</string>
+  <string name="morphe_music_smart_downloads_action_protect">Babestu</string>
+  <string name="morphe_music_smart_downloads_action_unprotect">Babestu ez</string>
+  <string name="morphe_music_smart_downloads_action_cache_now">Deskargatu orain</string>
+  <string name="morphe_music_smart_downloads_action_exclude">Kanpo utzi eta kendu</string>
+  <string name="morphe_music_smart_downloads_action_delete">Kendu</string>
+  <string name="morphe_music_smart_downloads_toast_protected">Babestua</string>
+  <string name="morphe_music_smart_downloads_toast_unprotected">Babestua ez</string>
+  <string name="morphe_music_smart_downloads_toast_queued_critical">Hurrekoa deskargatzen ari da</string>
+  <string name="morphe_music_smart_downloads_toast_excluded">Baztertuta</string>
+  <string name="morphe_music_smart_downloads_toast_deleted">Kendu da</string>
+  <string name="morphe_music_smart_downloads_state_cached">Deskargatua</string>
+  <string name="morphe_music_smart_downloads_state_downloading">Deskargatzen ari da</string>
+  <string name="morphe_music_smart_downloads_state_plays">%1$s/%2$s erreprodu imbued</string>
+  <string name="morphe_music_smart_downloads_tag_pinned">Finkatuta</string>
+  <string name="morphe_music_smart_downloads_tag_protected">Babestua</string>
+  <string name="morphe_music_smart_downloads_tag_liked">Gustukoa</string>
+  <string name="morphe_music_smart_downloads_overview_text">"Abestuak
+- Deskargatutakoak: %1$s / %2$s
+- Deskargatzen ari direnak: %3$s
+- Fikatuak: %4$s
+- Babestuak: %5$s
+- Gustukoak: %6$s
+- Herenak: %7$s
+- huts egin dutenak: %8$s
+
+Biltegia
+- Erabilitakoa (estimatua): %9$s MB
+- Maximoa: %10$s MB (%11$s)
+- Geratzen dena: %12$s MB
+- Gailuan libre dena: %13$s MB
+- Garbiketa: %14$s
+- Garbitu beharko diren abestuak: %15$s"</string>
+  <string name="morphe_music_smart_downloads_activity_empty">Oraindik ez dago activity-ik</string>
+  <string name="morphe_music_smart_downloads_insights_top">Gehien erreproduzituak</string>
+  <string name="morphe_music_smart_downloads_insights_approaching">Nahiz eta nahikoa erreproduzitu</string>
+  <string name="morphe_music_smart_downloads_insights_none">Bat ere ez</string>
+  <string name="morphe_music_smart_downloads_insights_queue">Ilara</string>
+  <string name="morphe_music_smart_downloads_insights_queue_empty">Ilara hutsik dago</string>
+  <string name="morphe_music_smart_downloads_clear_title">Garbitu</string>
+  <string name="morphe_music_smart_downloads_clear_opt_preview">Erakutsi garbitu beharadun abestuak</string>
+  <string name="morphe_music_smart_downloads_clear_opt_select">Kendu abestuak</string>
+  <string name="morphe_music_smart_downloads_clear_opt_protect">Babestu abestuak</string>
+  <string name="morphe_music_smart_downloads_clear_opt_all">Kendu finkatuta edo babestuta ez dauden wszystkie abestuak</string>
+  <string name="morphe_music_smart_downloads_preview_title">Garbitu</string>
+  <string name="morphe_music_smart_downloads_preview_empty">Garbitzeko ez dago nessun abestua</string>
+  <string name="morphe_music_smart_downloads_preview_candidates_title">Garbitu beharadun abestuak (%s)</string>
+  <string name="morphe_music_smart_downloads_preview_run">Garbitu</string>
+  <string name="morphe_music_smart_downloads_preview_cleaned">%s abestuak kenduta</string>
+  <string name="morphe_music_smart_downloads_no_tracks">Deskarga pintarrak ez ditu abezurik orainik</string>
+  <string name="morphe_music_smart_downloads_delete_selected_title">Kendu abestziak</string>
+  <string name="morphe_music_smart_downloads_delete_selected_btn">Kendu</string>
+  <string name="morphe_music_smart_downloads_removed_count">%s abestziak kendu dira</string>
+  <string name="morphe_music_smart_downloads_protect_title">Babestu abestziak</string>
+  <string name="morphe_music_smart_downloads_done">Eginda</string>
+  <string name="morphe_music_smart_downloads_confirm_clear_title">Kendu abestziak guztiak?</string>
+  <string name="morphe_music_smart_downloads_confirm_clear_msg">Fikatu eta babestutako abestziak gordetzen dira.</string>
+  <string name="morphe_music_smart_downloads_clear_btn">Kendu</string>
+  <string name="morphe_music_smart_downloads_cleared_toast">Abestuak kenduta</string>
 </resources>

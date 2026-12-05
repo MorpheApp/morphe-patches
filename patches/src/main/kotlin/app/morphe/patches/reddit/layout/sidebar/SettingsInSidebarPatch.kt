@@ -9,21 +9,19 @@ package app.morphe.patches.reddit.layout.sidebar
 
 import app.morphe.patcher.extensions.InstructionExtensions.addInstructions
 import app.morphe.patcher.extensions.InstructionExtensions.getInstruction
+import app.morphe.patcher.extensions.InstructionExtensions.replaceInstruction
 import app.morphe.patcher.patch.mutableClassDefBy
 import app.morphe.patcher.patch.patch
 import app.morphe.patcher.util.addMethod
-import app.morphe.patcher.util.addPatchInterface
 import app.morphe.patcher.util.registersUsed
 import app.morphe.patches.reddit.misc.settings.settingsPatch
 import app.morphe.patches.reddit.shared.Constants.COMPATIBILITY_REDDIT
 import app.morphe.util.setExtensionIsPatchIncluded
 import com.android.tools.smali.dexlib2.AccessFlags
+import com.android.tools.smali.dexlib2.Opcode
 
 private const val EXTENSION_CLASS =
     "Lapp/morphe/extension/reddit/patches/SettingsInSidebarPatch;"
-
-private const val EXTENSION_SIDEBAR_PRESENTER_INTERFACE =
-    $$"Lapp/morphe/extension/reddit/patches/SettingsInSidebarPatch$SidebarPresenterInterface;"
 
 @Suppress("unused")
 val settingsInSidebarPatch = patch(
@@ -32,7 +30,7 @@ val settingsInSidebarPatch = patch(
 ) {
     compatibleWith(COMPATIBILITY_REDDIT)
 
-    dependsOn(settingsPatch)
+    dependsOn(settingsPatch, sidebarPresenterPatch)
 
     execute {
         val ctaItemType = CtaItemUiModelToStringFingerprint.originalClassDef.type
@@ -79,30 +77,7 @@ val settingsInSidebarPatch = patch(
         }
 
         CommunityDrawerItemClickFingerprint.let {
-            val screenField = it.instructionMatches[0].fieldReference
-            val closeSidebarMethod = it.instructionMatches[2].methodReference
-
-            it.classDef.apply {
-                addPatchInterface(
-                    EXTENSION_SIDEBAR_PRESENTER_INTERFACE,
-                    "patch_closeSidebar",
-                    """
-                        iget-object v0, p0, $screenField
-                        invoke-virtual { v0 }, $closeSidebarMethod
-                        return-void
-                    """
-                )
-                addPatchInterface(
-                    EXTENSION_SIDEBAR_PRESENTER_INTERFACE,
-                    "patch_getActivity",
-                    """
-                        iget-object v0, p0, $screenField
-                        invoke-virtual { v0 }, ${ScreenGetActivityFingerprint.originalMethod}
-                        move-result-object v0
-                        return-object v0
-                    """
-                )
-            }
+            it.clearMatch() // Fingerprint is shared and indexes may no longer be correct.
 
             it.method.apply {
                 val checkCastIndex = it.instructionMatches[1].index
@@ -122,6 +97,25 @@ val settingsInSidebarPatch = patch(
                     """
                 )
             }
+        }
+
+        // Show the custom settings name as the title of the Morphe row.
+        CtaItemBindTitleFingerprint.let {
+            val match = it.instructionMatches.last()
+            val setText = match.instruction
+            val (viewRegister, titleRegister) = setText.registersUsed
+
+            // A range call has consecutive registers, so the static call can use the same form.
+            val invoke = if (setText.opcode == Opcode.INVOKE_VIRTUAL_RANGE) {
+                "invoke-static/range { v$viewRegister .. v$titleRegister }"
+            } else {
+                "invoke-static { v$viewRegister, v$titleRegister }"
+            }
+
+            it.method.replaceInstruction(
+                match.index,
+                "$invoke, $EXTENSION_CLASS->setRowTitle(Landroid/widget/TextView;I)V"
+            )
         }
 
         setExtensionIsPatchIncluded(EXTENSION_CLASS)

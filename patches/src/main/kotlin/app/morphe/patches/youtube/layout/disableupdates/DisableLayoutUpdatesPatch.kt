@@ -14,6 +14,9 @@ import app.morphe.patches.youtube.misc.extension.sharedExtensionPatch
 import app.morphe.patches.youtube.misc.settings.PreferenceScreen
 import app.morphe.patches.youtube.misc.settings.settingsPatch
 import app.morphe.patches.youtube.shared.Constants.COMPATIBILITY_YOUTUBE
+import app.morphe.patches.youtube.shared.ModernRelateVideoOverlayFingerprint
+import app.morphe.patches.youtube.shared.RelateVideoOverlayLayoutParamFingerprint
+import app.morphe.util.insertLiteralOverride
 
 private const val EXTENSION_CLASS =
     "Lapp/morphe/extension/youtube/patches/DisableLayoutUpdatesPatch;"
@@ -44,6 +47,21 @@ val disableLayoutUpdatesPatch = patch(
                         invoke-static { p1, p2 }, $EXTENSION_CLASS->disableLayoutUpdates(Ljava/lang/String;Ljava/lang/String;)Ljava/lang/String;
                         move-result-object p2
                     """
+                )
+            }
+        }
+
+        // Without the cold config data, the server sends the related videos of fullscreen for an older layout,
+        // and the modern related video overlay is then shown half open over the seekbar (#5871).
+        listOf(
+            ModernRelateVideoOverlayFingerprint,
+            RelateVideoOverlayLayoutParamFingerprint
+        ).forEach { fingerprint ->
+            fingerprint.clearMatch()
+            fingerprint.matchAll().forEach {
+                it.method.insertLiteralOverride(
+                    it.instructionMatches.first().index,
+                    "$EXTENSION_CLASS->fixRelatedVideoOverlay(Z)Z"
                 )
             }
         }

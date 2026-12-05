@@ -635,12 +635,28 @@ Ji bo gihîştina Mîhengên, bi rêya Navîgasyon → Toolbar → Buttona Mîhe
   <string name="morphe_player_control_buttons_background_opacity_title">Şeffafiya paşxana bişkojên kontrolê</string>
   <string name="morphe_player_control_buttons_background_opacity_summary">Şeffafiya paşxana li pişt bişkojên kontrolên lîstikvanê û barê demê saz bike (0 nedîyar e, 100 tije ye)</string>
   <!-- layout.captions.autoCaptionsPatch -->
-  <string name="morphe_auto_captions_style_title">Xuyabûna binnivîsên otomatîk</string>
+  <string name="morphe_auto_captions_style_title">Kaptiyonên otomatîk</string>
   <string name="morphe_auto_captions_style_entry_default">Bixweber</string>
   <string name="morphe_auto_captions_style_entry_1">Her tim nîşan bide</string>
   <string name="morphe_auto_captions_style_entry_2">Qet nîşan nede</string>
   <string name="morphe_auto_captions_style_entry_3">Dema deng vedibe nîşan bide</string>
   <string name="morphe_auto_captions_style_entry_4">Dema bêdeng be nîşan bide</string>
+  <string name="morphe_caption_known_audio_languages_title">Zimanên naskirî</string>
+  <string name="morphe_caption_known_audio_languages_summary">Binnivîsên otomatîk ji bo zimanên ku tu dizanî veşere.</string>
+  <string name="morphe_auto_captions_style_summary">Hêlbartina modê wê li ser vîdyoyan û Shorts bibe. Her yek ji wan guherînên CC yên paşre bi awayekî cuda bi bîr tîne.</string>
+  <string name="morphe_caption_shorts_mode_migrated">Shorts niha vê modê bikar tîne heta ku tu bijardeyek CC bikî.</string>
+  <string name="morphe_shorts_auto_captions_style_title">Xuyabûna binnivîsên otomatîk ên Shorts</string>
+  <string name="morphe_shorts_auto_captions_style_entry_inherit">Wek vîdyoyên asayî</string>
+  <string name="morphe_caption_known_languages_empty">Tujevanî nayên nasîn hatin hilbijartin</string>
+  <string name="morphe_caption_reset_cc_title">Bijarteyên nivîsên destan veguherîne</string>
+  <string name="morphe_caption_reset_cc_summary">Bijarteya vekirin an girtin a hat savekirin ji bîr bike û vegere moda xuyabûna niha</string>
+  <string name="morphe_caption_reset_watch_cc">Bijarteya vîdyoyan ji bîr bike</string>
+  <string name="morphe_caption_reset_shorts_cc">Bijarteya Shortsan ji bîr bike</string>
+  <string name="morphe_caption_visibility_reset_hint">Guhertina modê bijarteyên nivîsên destan ên ji bîr kirî yên ji bo vîdyoyan û Shortsan paqij dike.</string>
+  <string name="morphe_caption_known_picker_hint">Dema ku deng bi zimanekî be ku te li vir hilbijartiye, nivîsên otomatîk veşêre.</string>
+  <string name="morphe_caption_reset_cc_empty">Tu bijarteyên nivîsên destan tune ne</string>
+  <string name="morphe_caption_reset_watch_done">Vîdyoyên we moda diyarkirina nivîsên xwarînê ya niha bikar tînin</string>
+  <string name="morphe_caption_reset_shorts_done">Shorts moda diyarkirina nivîsên xwarînê ya niha bikar tînin</string>
   <!-- layout.captions.autoTranslateCaptionsPatch -->
   <string name="morphe_auto_translate_additional_languages_title">Zimanên auto-wergerê yên zêde</string>
   <string name="morphe_auto_translate_additional_languages_summary">Zimanên zêdetir li menuya auto-translate zêde dike</string>
@@ -662,12 +678,162 @@ Divê 'Caption cookies' bêne dayîn."</string>
   <string name="morphe_captions_advanced_summary">Veçarkên kuşkî û nivîsên axaftinê</string>
   <string name="morphe_captions_languages_title">Ziman û werger</string>
   <string name="morphe_captions_presentation_title">Dexarûn û tevger</string>
+  <string name="morphe_caption_visibility_group_title">Diyarkirin</string>
+  <string name="morphe_caption_languages_group_title">Ziman</string>
+  <string name="morphe_caption_visibility_explanation">Ji bo vîdyoyan û Shorts tê bikaranîn. Hilbijartinên CC yên destgiran bi taybetî tên bîranîn û heta hûn vê modê biguherînin, pêşîn tên.</string>
+  <string name="morphe_community_captions_title">Nivîsên xwarînê yên civakê çalak bike</string>
+  <string name="morphe_community_captions_summary">ID ya vîdyoya YouTube ya niha bişîne NekoCap da ku nivîsên xwarînê yên giştî bibîne. Naveroka nivîsên xwarînê tenê gava hûn şirekê hilbijêrin tê kişandin.</string>
+  <string name="morphe_community_captions_provider">NekoCap</string>
+  <string name="morphe_community_captions_track">%1$s · %2$s\n%3$s · %4$d ecibê</string>
+  <string name="morphe_community_captions_unknown_author">Wergera nediyar</string>
+  <string name="morphe_community_captions_verified">Hat pişkirin</string>
+  <string name="morphe_community_captions_unverified">Nehatiye piştrastkirin</string>
+  <string name="morphe_community_captions_active">NekoCap · %1$s</string>
+  <string name="morphe_community_captions_selected">Hilbijartî · %1$s</string>
+  <string name="morphe_community_captions_no_video">Captionsên civakê çalak bike û vîdyoyekê di playerê de veke.</string>
+  <string name="morphe_community_captions_no_tracks">Hîna tu trackên NekoCap tune ne. Li benda dîtinê be û dîsa biceribîne.</string>
+  <string name="morphe_community_captions_off">NekoCap veguherîne</string>
+  <string name="morphe_community_captions_loading">Subtitlesên civakê têne barkirin…</string>
+  <string name="morphe_community_captions_raw_format">Ev şuta NekoCap formateke pelê binnivîsên nepesendî bikar dike. Binnivîsên niha dê bimînin.</string>
+  <string name="morphe_community_captions_error">Binnivîsên civakê nehatin barkirin. Binnivîsên niha dê bimînin.</string>
+  <string name="morphe_community_captions_ready">Binnivîsên civakê ji bo vê vîdyoyê hatin danîn</string>
+  <string name="morphe_captions_about_visibility_title">Xuyabûna otomatîk</string>
+  <string name="morphe_captions_about_visibility_summary">"Bijêre ka binnivîs li YouTube bisekinin, her tim xuyabin, girtî bin, an tenê gava deng hatiye bêdengkirin an vekirin xuyabin.
+
+Bijartoyên we yên CC yên destê pêşînî digirin û ji bo Watch û Shorts bi awayekî cuda tên bîranîn. Ji bo paqijkirina her du bijartoyên savekirî bêyî guhertina moda otomatîk, \"Bijartoyên binnivîsên destê reset bike\" bikar bîne. Bijartina modeke cuda, her du bijartoyên savekirî paqij dike."</string>
+  <string name="morphe_captions_about_languages_title">Preferansên ziman</string>
+  <string name="morphe_captions_about_languages_summary">"Zimanên Prefered li gorî rêza pêşînîyê birêkûrin. Hilbijartina yekem a berdest tê bikaranîn. Zimana App li gorî zimana current a appê ye; zimana vîdyoya orîjînal li gorî vîdyoyê ye ne li gorî zimanekî fiks.
+
+Zimanên naskirî captionsên otomatikî yên aktîf dişopînin gava ku zimana audio ya current wekî zimanekî ku hûn têgehiştî tê piştrastkirin. Ev audioyên dubbed ên piştrgir kirî jî dihewîne.
+
+Menuyê Auto-translate bikaranin da ku favorite birêkûrin û hilbijêrin ka zimanên nêzîk an zimanên zêde derkevin. Berî ku hûn derkevin, guhertinên zimana xwe save bikin."</string>
+  <string name="morphe_captions_about_bilingual_title">Captionsên bilingual</string>
+  <string name="morphe_captions_about_bilingual_summary">"Zimanekî Secondary hilbijêrin, paşê captionsên Bilingual di menuyê Captions ê vîdyoyê de vekin. Her du gav jî pêwîst in da ku du ziman derkevin.
+
+Trackekî uploadkirî an wergera YouTube li wir tê bikaranîn ku berdest be. Trackên uploadkirî timing û styleyên xwe diparêzin. Dabinkerekî wergera derve jî dikare zimana duyemîn dabîn bike; ev teksta captionê bi xizmeta hatî hilbijartin re dişîne.
+
+Namên statusê agahdariya we dikin gava ku zimana duyemîn tê amadekirin an berdest nîn e."</string>
+  <string name="morphe_captions_about_stable_title">Blokên captionê yên stable</string>
+  <string name="morphe_captions_about_stable_summary">"Blokên captionê yên Stable aktîf bikin da ku captionsên otomatikî yên piştrgir kirî di blokên temam de bixwînin li şûmê parçeyên ku zûzû diguherin. Blok timingê captionê yê orîjînal dişopînin, di nav wan de piştî seekekê.
+
+Gava timing rê dide, blok di nav du xetan de difitin bêyî ku tekstan rakejin an qebareya fonta we ya hilbijartî kêm bikin. Captionsên uploadkirî layouta xwe ya orîjînal diparêzin."</string>
+  <string name="morphe_captions_about_appearance_title">Dersxistin û layout</string>
+  <string name="morphe_captions_about_appearance_summary">"Customize captions, an jî Size and style di menyuya lêyerîner de veke. Guherîn bi xwe ve tên savekirin. Profilên Single û Bilingual serbixwe ne. Di Bilingual de, şêwazek hevpar bikar bîne an jî Primary û Secondary bi vekî customize bike; spacing û rêza nîşandanê hevpar dimînin.
+
+Mezinahî, fônt, reng, opacity, kenarên nivîsê û backgroundan rast bike. Width-a otomatîk ji bo blokên Stable yên piştgirîkirî width-ek xwendinê dijmîne; width-a destî maximum-ekê diyar dike. Position-a otomatîk cihê lêyerînerê diparêze. Position-a destî captionên asayî di nav herêma ewledar a lêyerînerê de, bi tevba dîwarên reş ên fullscreen, bicih dike. Guhertina kontroleke otomatîk ji xistina wê, bhajê destî yê dawî vedigere.
+
+Setingên accessibility yên Android û cihê weşanderê dikarin pêşîn bin. Reset rê dide ku tu scope-a guncav ji bo profîla xwe hilbijêrî."</string>
+  <string name="morphe_captions_about_publisher_title">Formatkirina weşander</string>
+  <string name="morphe_captions_about_publisher_summary">"Captionên uploadkirî yên piştgirîkirî fônt, mezinahiyên nivîsê yên relatîf, reng, şefafî, background, kenarên nivîsê û cihê xwe diparêzin, bi tevba cudahiyên di nav xetê de. Xwendinên Ruby, nivîsên vertîkal, karakterên rotatekirî û nivîsên packed ji bo kombinasyonên piştgirîkirî tên parastin.
+
+Guherînên Karaoke û animation li gorî timing-a bi captionan re hatî peyda kirin tên kirin. Kombinasyonên nepiştgirî rendering-a orîjînal a lêyerînerê an jî fallback-ek xwendinê bikar tînin."</string>
+  <string name="morphe_captions_about_playback_title">Modên lêdanê</string>
+  <string name="morphe_captions_about_playback_summary">"Dema hûn lêdigerin yan jî derbasî ekrana tam dibin, nivîsên binê li pey lîstkerê tên. Piştgiriya lîstkera biçûk li gorî versiyona YouTubeê ye. Ji bo lîstana PiP a piştgirîkirî, Nivîsên binê di wêneyê nav wêneyî de çalak bikin.
+
+Lîstkereke kompak dibe ku tenê zimanê sereke nîşan bide heke her du zimanan nebesin."</string>
+  <string name="morphe_captions_about_limitations_title">Sînorkirn</string>
+  <string name="morphe_captions_about_limitations_summary">"Berhembûna nivîsên binê û wergerê li gorî vîdyoyê û xizmetkirîna hatî hilbijartinê ye. Dibe ku zimanê duyem demek bigire heta derkeve yan jî dibe ku neberhem be.
+
+Blokên îsebat dibe ku ji du rêyan zêdetir bin yan jî vegere nivîsên binê yên lîstkerê yên orîjînal, gava dem, cih an şiyana şineyê rê li ber komkirina ewle dixin.
+
+Hinek çapên li ser hev, bandorên kenaran, sînorên pencereyê û tîpografyaya pêşkeftî tenê bibeşekî wan tê piştgirîkirin. Taybetmendiyên berhem jî li gorî versiyona YouTubeê û moda lîstanê ne."</string>
+  <string name="morphe_captions_about_community_title">Kaptîyonên civakê</string>
+  <string name="morphe_captions_about_community_summary">"Kaptîyonên civakê çalak bike da ku bi karanîdana ID-ya vîdyoyê ya niha, şopên giştî li ser NekoCap bibîne. Gava şop tên dîtin, NekoCap di menyuya Kaptîyonên vîdyoyê de derdikeve. Ziman û wergerê kontrol bike, piştre şopekê hilbijêre da ku wê daxîn bike û lê bibe.
+
+Kaptîyonên civakê li gorî wextê vîdyoyê dimeşin, her çend CC-ya YouTube xistibe navê an jî tu şopa kaptîyonên YouTube tune bin. Ji bo rawestandina wan, \"Off\" an \"Turn off NekoCap\" bikar bîne.
+
+Discovery tenê ID-ya vîdyoyê dişîne, ne kûkiyên YouTube an agahiyên hesabê. Naveroka kaptîyonan tenê piştî ku tu şopekê hilbijêrî tê daxînin. Ev taybetmendiya eksperîmental ji bo lîstera Watch hatiye çêkirin û li gorî berhembûna NekoCap e."</string>
   <!-- layout.captions.captionViewportPatch -->
   <string name="morphe_caption_scale_title">Mezinahiya nivîsên jêrîn</string>
   <string name="morphe_caption_scale_summary">Ji bo nivîsên jêrîn ên bi yek ziman û du zimanan tê sepandin</string>
+  <string name="morphe_caption_appearance_group_title">Dexarûn û tevger</string>
+  <string name="morphe_caption_appearance_editor_title">Kaptîyonan kesane bike</string>
+  <string name="morphe_caption_width_title">Berfirehî</string>
+  <string name="morphe_caption_size_slider_title">Mezinahî</string>
+  <string name="morphe_caption_position_slider_title">Pozîsyon</string>
+  <string name="morphe_caption_position_automatic">YouTube (otomatîk)</string>
+  <string name="morphe_caption_appearance_style">Stîl</string>
+  <string name="morphe_caption_appearance_style_summary">Stîlên nivîsên Android ên eşkere pêşîn dibin. Reng û şeffafiyeta wan dikare bi awayekî cuda werin wergerandin.</string>
+  <string name="morphe_caption_appearance_back">Vegere</string>
+  <string name="morphe_caption_appearance_layout">Sêwiran</string>
+  <string name="morphe_caption_appearance_background">Paşzemîn</string>
+  <string name="morphe_caption_appearance_edge">Kînor</string>
+  <string name="morphe_caption_appearance_profile_single">Tek</string>
+  <string name="morphe_caption_appearance_profile_bilingual">Du-zimanî</string>
+  <string name="morphe_caption_appearance_primary">Sereke</string>
+  <string name="morphe_caption_appearance_secondary">Sîngeh</string>
+  <string name="morphe_caption_appearance_independent">Her zimanekî bidastkirin</string>
+  <string name="morphe_caption_appearance_match_primary">Li gorî nivîsên sereke bikin</string>
+  <string name="morphe_caption_appearance_automatic_width">Berê otomatîk</string>
+  <string name="morphe_caption_appearance_automatic_position">Pozîsiyona otomatîk</string>
+  <string name="morphe_caption_appearance_gap">Boşa di navbera zimanan de (dp)</string>
+  <string name="morphe_caption_appearance_primary_below">Sereke li jêr</string>
+  <string name="morphe_caption_appearance_primary_above">Sereke li jor</string>
+  <string name="morphe_caption_appearance_none">Tune</string>
+  <string name="morphe_caption_appearance_accessibility">Mînasên nivîsên Android dibe ku bijardeyên we li vir guhertin.</string>
+  <string name="morphe_caption_menu_appearance_title">Mezinahî û şêwaz</string>
+  <string name="morphe_caption_menu_appearance_summary">Mezinahî, reng û şêwaza nivîsê rast bike</string>
+  <string name="morphe_caption_appearance_editor_summary">Mezinahî, reng û şêwazên duzimanî rast bike</string>
+  <string name="morphe_caption_appearance_default_opacity">Opasîteya pêşniyarkir rast bike</string>
+  <string name="morphe_caption_appearance_opacity">Opasîte</string>
+  <string name="morphe_caption_appearance_shared_layout">Sêwirana hevpar</string>
+  <string name="morphe_caption_appearance_bottom">Jêr</string>
+  <string name="morphe_caption_appearance_top">Ser</string>
+  <string name="morphe_caption_appearance_accessibility_override">Ji hêla mîhengên nivîsên Android ve hatine guhertin.</string>
+  <string name="morphe_caption_appearance_auto_save">Guhertin bi xweve tên savekirin</string>
+  <string name="morphe_caption_appearance_reset_primary">Şêwaza sereke vegerîne</string>
+  <string name="morphe_caption_appearance_reset_secondary">Şêwaza ducan vegerîne</string>
+  <string name="morphe_caption_appearance_reset_bilingual">Profila duzimanî ya tevahî vegerîne</string>
+  <string name="morphe_caption_appearance_reset_single">Profilê yekî reset bike</string>
+  <string name="morphe_caption_appearance_reset_primary_detail">Têkstê sereke, mezinahî, paşbingehê xetê û defaultên kenarê vegerîne. Mîhengên hevpar û xuyabûna ducan wekî xwe dimînin.</string>
+  <string name="morphe_caption_appearance_reset_secondary_detail">Têkstê ducan, mezinahî, paşbingehê xetê û defaultên kenarê vegerîne. Mîhengên hevpar û xuyabûna sereke wekî xwe dimînin.</string>
+  <string name="morphe_caption_appearance_reset_profile_detail">Hemû mîhengên vê profilê vegerîne defaultên wan.</string>
+  <string name="morphe_caption_appearance_shared_window">Paşbingehê pencereyê (hevpar)</string>
+  <string name="morphe_caption_appearance_matches_primary">Li guncavî ya sereke (%s)</string>
+  <string name="morphe_caption_appearance_matches_primary_style">Li guncavî ya şêwazê sereke</string>
+  <string name="morphe_caption_appearance_edge_default_detail">Default (kenarê orjînal bikar bîne)</string>
+  <string name="morphe_caption_appearance_font">Malbata fontan</string>
+  <string name="morphe_caption_appearance_text_color">Rengê nivîsê</string>
+  <string name="morphe_caption_appearance_text_opacity">Şeffafiya nivîsê</string>
+  <string name="morphe_caption_appearance_line_color">Rengê paşzemînê xetê</string>
+  <string name="morphe_caption_appearance_line_opacity">Şeffafiya paşzemînê xetê</string>
+  <string name="morphe_caption_appearance_window_color">Rengê paşzemînê pencereyê</string>
+  <string name="morphe_caption_appearance_window_opacity">Şeffafiya paşzemînê pencereyê</string>
+  <string name="morphe_caption_appearance_shadow">Bandora kenarê</string>
+  <string name="morphe_caption_appearance_shadow_color">Rengê kenarî</string>
+  <string name="morphe_caption_appearance_outline">Kêrçik</string>
+  <string name="morphe_caption_appearance_text_group">Nivîs</string>
+  <string name="morphe_caption_appearance_line_group">Paşbingehê xetê</string>
+  <string name="morphe_caption_appearance_window_group">Paşbingehê pencereyê</string>
+  <string name="morphe_caption_appearance_edge_group">Kenarê nivîsê</string>
+  <string name="morphe_caption_appearance_inherit">Werbigire</string>
+  <string name="morphe_caption_appearance_default">Bixweber</string>
+  <string name="morphe_caption_appearance_sans_serif">Sans serif</string>
+  <string name="morphe_caption_appearance_serif">Serif</string>
+  <string name="morphe_caption_appearance_monospace">Monospace</string>
+  <string name="morphe_caption_appearance_condensed">Kondensê</string>
+  <string name="morphe_caption_appearance_hard_shadow">Sîbera dijwar</string>
+  <string name="morphe_caption_appearance_soft_shadow">Sîbera nerm</string>
+  <string name="morphe_caption_appearance_white">Spî</string>
+  <string name="morphe_caption_appearance_black">Reş</string>
+  <string name="morphe_caption_appearance_yellow">Zer</string>
+  <string name="morphe_caption_appearance_cyan">Siyan</string>
+  <string name="morphe_caption_appearance_green">Kesk</string>
+  <string name="morphe_caption_appearance_red">Sor</string>
+  <string name="morphe_caption_appearance_blue">Şîn</string>
+  <string name="morphe_caption_appearance_single">Kaptiyonên tek</string>
+  <string name="morphe_caption_preview_primary">îm sibeh gêl bêdeng e.</string>
+  <string name="morphe_caption_preview_secondary">Derya îro sibeh aram e.</string>
+  <string name="morphe_caption_vertical_offset_title">Offseta vertîkal a binnivîsan</string>
+  <string name="morphe_caption_vertical_offset_summary">Bihayên pozîtîf binnivîsan di dərpêkerê asayî de bilind dikin. Resetkirin pozîsiyona orîjînal vedigere</string>
   <!-- layout.captions.copyTranscriptPatch -->
-  <string name="morphe_captions_in_pip_title">Binnivîsan di picture-in-picture de nîşan bide</string>
+  <string name="morphe_captions_in_pip_title">Binnivîs di picture-in-picture de</string>
+  <string name="morphe_captions_about_export_title">Eksporta transkrîptê</string>
+  <string name="morphe_captions_about_export_summary">"Di beşa Advanced de 'Copy transcript' çalak bike, piştre panela transkrîpta vîdyoyê veke. Copy nivîsê di clipboard-ê de dixe; Export bi karanîna hilbijêra dokümanên Android, TXT, SRT an WebVTT save dike.
+
+Divê transkrîptek hebe. SRT û WebVTT timestampên wan ên berdest bikar tînin; dosyeyên eksportkirî ne hemû efektên vîzuel ên weşanderê nîşan didin."</string>
   <string name="morphe_copy_transcript_title">Kopîkirina transkriptê</string>
+  <string name="morphe_copy_transcript_summary">Bişkokeyekê li panela transkrîptê zêde dike ku transkrîptê bi zimanê ku panel pê vedibe kopî dike. Ji bo guhertina vebijark û zimanê kopiyekê, bi dirêjî li bişkokeyê bitikîne</string>
   <string name="morphe_copy_transcript_copied">Transcript ser clipboardê hate kopîkirin</string>
   <string name="morphe_copy_transcript_empty">Tu transcript tune ne</string>
   <string name="morphe_copy_transcript_error">Transcript nehatiye kopîkirin</string>
@@ -677,18 +843,69 @@ Divê 'Caption cookies' bêne dayîn."</string>
   <string name="morphe_copy_transcript_timestamps_summary">Her rêzeka transcriptê ya kopîkirî bi demê xwe dest pê dike</string>
   <string name="morphe_copy_transcript_chapters_title">Beşên beşên bishînin</string>
   <string name="morphe_copy_transcript_chapters_summary">Transkriptê kopyakirî, berî rêzên xwe navê her beşekî hildigire</string>
+  <string name="morphe_copy_transcript_language_title">Ziman</string>
+  <string name="morphe_copy_transcript_auto_generated">%s (bixweber hatiye çêkirin)</string>
   <!-- layout.captions.preferredCaptionLanguagePatch -->
   <string name="morphe_preferred_caption_language_title">Zimanê nivîsên jêhatî</string>
-  <string name="morphe_preferred_caption_language_summary">Ji bo her vîdyoyekî bi awayekî otomatîk zimanê nivîsan dibijêre</string>
+  <string name="morphe_preferred_caption_language_summary">Gava binnivîs hatine çalakkirin, şineka guncav dibijêre. Ger şineka guncav nebe, dikare wergera otomatîk bikar bîne</string>
   <string name="morphe_preferred_caption_language_entry_off">Dabe</string>
+  <string name="morphe_caption_original_language">Zimanê vîdyoyê yê orjînal</string>
+  <string name="morphe_caption_video_language">Zimanê vîdyoyê</string>
+  <string name="morphe_caption_fallback_language_1_title">Zimanê pêşînîya duyem</string>
+  <string name="morphe_caption_fallback_language_2_title">Zimanê pêşînîya sêyem</string>
+  <string name="morphe_caption_fallback_language_summary">Ji bo captionên zimanekî, berî wergera otomatîk, hewl bidin ku trackan li gorî rêza pêşînîyê bigihînerin</string>
+  <string name="morphe_caption_favorite_language_1_title">Zimanê captionê yê favorite yê yekem</string>
+  <string name="morphe_caption_favorite_language_2_title">Zimanê captionê yê favorite yê duyem</string>
+  <string name="morphe_caption_favorite_language_3_title">Zimanê captionê yê favorite yê sêyem</string>
+  <string name="morphe_caption_favorite_language_summary">Zimanekî berdest dikeve serê menyuya Auto-translate</string>
+  <string name="morphe_caption_show_recent_languages_title">Zimanên nivîskên nêzîkî yên hilbijartî nîşan bide</string>
+  <string name="morphe_caption_show_recent_languages_summary">Di menyuya Wergera-otomatîk de, heta pênc zimanên bi destan hatine hilbijartin piştî hezkiriyên nîşan dide</string>
+  <string name="morphe_caption_language_order_title">Zimanên tercîhkirî</string>
+  <string name="morphe_caption_language_order_empty">YouTube ziman dijibe</string>
+  <string name="morphe_caption_favorites_title">Zimanên hezkirî</string>
+  <string name="morphe_caption_favorites_empty">Tu zimanên hezkirî tune ne</string>
+  <string name="morphe_caption_language_add">Ziman zêde bike</string>
+  <string name="morphe_caption_language_up">Jor bibe</string>
+  <string name="morphe_caption_language_down">Jêr bibe</string>
+  <string name="morphe_caption_language_remove">Jê bibe</string>
+  <string name="morphe_caption_language_separator">", "</string>
+  <string name="morphe_caption_translation_menu_title">Menyuya Wergera-otomatîk</string>
+  <string name="morphe_caption_translation_menu_summary">Hezkirî, zimanên nêzîkî û zimanên zêde</string>
+  <string name="morphe_caption_translation_menu_options">Vebijarkên menyuyê</string>
+  <string name="morphe_caption_translation_menu_recent">Zimanên dawî nîşan bide</string>
+  <string name="morphe_caption_translation_menu_additional">Zimanên din nîşan bide</string>
+  <string name="morphe_caption_favorites_add">Zêdekirina hezkirî</string>
+  <string name="morphe_caption_language_search">Li zimanan bigere</string>
+  <string name="morphe_caption_language_app">Zimanê aplikasyonê</string>
+  <string name="morphe_caption_language_selected">Zimanên hilbijartî</string>
+  <string name="morphe_caption_language_no_matches">Tu zimanên hawirdar tune ne</string>
+  <string name="morphe_caption_language_drag">Ji bo rêzkirina %s bikşîne</string>
+  <string name="morphe_caption_language_action">%1$s: %2$s</string>
+  <string name="morphe_caption_language_priority_hint">Zimanê we yê yekem ê berdest tê bikaranîn.</string>
+  <string name="morphe_caption_language_available">Zimanên berdest</string>
+  <string name="morphe_caption_language_limit">Heta %d ziman. Yekê jê bibe da ku tu yê din lê zêde bikî.</string>
+  <string name="morphe_caption_language_modes">Modên ziman</string>
+  <string name="morphe_caption_language_priority_row">Priorîte %1$d, %2$s</string>
+  <string name="morphe_caption_language_unsaved_title">Guherînên nehatine savekirin</string>
+  <string name="morphe_caption_language_unsaved_message">Bêyî savekirina tercîhên zimanê xwe vegerî?</string>
+  <string name="morphe_caption_language_discard">Guherînan avêje</string>
+  <string name="morphe_caption_menu_favorites_summary">Hesbikir: %s</string>
+  <string name="morphe_caption_menu_recent_enabled">Zimanên dawî vekirî ne</string>
+  <string name="morphe_caption_menu_additional_enabled">Zimanên din vekirî ne</string>
+  <string name="morphe_caption_menu_default">Menûya YouTube a pêkhate</string>
   <!-- layout.captions.stableCaptionBlocksPatch -->
   <string name="morphe_caption_block_translation_failed">Hinek wergera kaptîyonan tune ne. Kaptîyonên heye tên nîşandan.</string>
   <string name="morphe_caption_blocks_too_large">Her du zimanên kaptîyonan di vê playerê de nayên guncankirin. Zimanê sereke tê nîşandan.</string>
   <string name="morphe_dual_captions_enabled_title">Kaptîyonên duzimanî</string>
-  <string name="morphe_secondary_caption_language_title">Zimanê kaptîyonê yê ducî</string>
-  <string name="morphe_secondary_caption_language_summary">Zimanekî ducî ligel kaptîyonan nîşan dide, û guhertoyekê ya kaptîyonên duzimanî li menuya kaptîyonan zêde dike</string>
+  <string name="morphe_secondary_caption_language_title">Zimanê duyem</string>
+  <string name="morphe_secondary_caption_language_summary">Piştî ku zimanekî hilbijêrî, di menûya Captions a playerde captionên Bilingual veke. Trackên barkirî dem û şêwazên xwe diparêzin. Ger xizmeteke derve captionan wergerîne, app nivîsa captionê bi wê xizmetê re parve dike.</string>
   <string name="morphe_stable_caption_blocks_title">Blokên nivîsên jêrîn ên stabîl</string>
-  <string name="morphe_stable_caption_blocks_summary">Kaptîyonên otomatîk ên zimanê tekî di blokanên îsek û xwendbare de kom bike. Kaptîyonên duzimanî her tim blokan bikar tînin. Dibe ku hinek peyv berî ku werin gotin derkevin</string>
+  <string name="morphe_stable_caption_blocks_summary">Captionên otomatîk wekî blokên temam nîşan bide</string>
+  <string name="morphe_caption_secondary_picker_hint">Zimanê duyem ê subtitle-an hilbijêre. Di dema lêdanê de, menûya Captions a player veke û captionên Bilingual veke.</string>
+  <string name="morphe_caption_secondary_status_preparing">Amadekirina captionên duyem...</string>
+  <string name="morphe_caption_secondary_status_unavailable">Binnivîsên duyem nayên dîtin</string>
+  <string name="morphe_caption_secondary_status_retry">Wergera binnivîsên duyem demekî nayên dîtin</string>
+  <string name="morphe_caption_secondary_menu_hint">Binnivîsên دوzimanî di menyuya lîstkerî de veke.</string>
   <!-- layout.captions.transcriptPatch -->
   <string name="morphe_fix_transcript_title">Transkriptê serast bike</string>
   <string name="morphe_fix_transcript_summary">Kontrola pêşî ya ku dikare barkirina transkriptê asteng bike çareser dike</string>
@@ -854,14 +1071,8 @@ Layouta otomotîvê
 • Shorts di lîstikvana asayî de vedibin
 • Barê çalakiyên vîdyoya kevn ya ne-kolapskirî tê nîşandan"</string>
   <string name="morphe_change_form_factor_car_display_title">Layoutê otomotîvê li ser ekranên otomobîlan</string>
-  <string name="morphe_change_form_factor_car_display_summary_on">Layoutê otomotîvê tê bikaranîn gava YouTube li ser ekrana otomobîlekê tê nîşandan, wekî bi rêya Android Auto an DriveDeck</string>
-  <string name="morphe_change_form_factor_car_display_summary_off">Layoutê otomotîvê li ser ekranên otomobîlan nayê bikaranîn</string>
   <string name="morphe_change_form_factor_car_display_any_title">Li ser her ekrana derve bikar bîne</string>
-  <string name="morphe_change_form_factor_car_display_any_summary_on">Her ekranek ji bilî ekrana telefonê ekrana otomobîlekê ye, tevî TV yan monitor</string>
-  <string name="morphe_change_form_factor_car_display_any_summary_off">"Ekranên otomobîlan bi rêya Android Auto, navên ekranan û moda UI ya otomobîlan tên dîtin. Li ser Android 15 û paşê, nîşandana ekrana DriveDeck, Gearslip, graphene-auto yan MyCar jî ekrana otomobîlekê ye"</string>
   <string name="morphe_change_form_factor_car_display_hide_navigation_bar_title">Şirîta navbareyê li ser ekranên otomobîlan bi xweve veşêre</string>
-  <string name="morphe_change_form_factor_car_display_hide_navigation_bar_summary_on">Şirîta navbareyê li ser ekrana otomobîlan piştî ku一段时间ekê nehatiye bikaranîn veşêre. Ji bo nîşandana wê ji ownêyê ya jêrîn ber bi jor ve bikişîne</string>
-  <string name="morphe_change_form_factor_car_display_hide_navigation_bar_summary_off">Şirîta navbareyê li ser ekranên otomobîlan her tim tê nîşandan</string>
   <string name="morphe_change_form_factor_car_display_hide_navigation_bar_delay_title">Derengiya veşandina otomatîk</string>
   <string name="morphe_change_form_factor_car_display_hide_navigation_bar_delay_summary">Kaç saniyanê şirîta navîgasyonê piştî ku hat nîşandan an hat lêdan dimîne</string>
   <!-- layout.hide.ambientmode.ambientModePatch -->
@@ -1148,6 +1359,28 @@ Peyvên sereke dikarin her nivîseke ku di naڤê vîdyoyan de hebe bin. Peyva s
   <string name="morphe_hide_stats_hidden_24h_reset_title">Hejmara 24 demjimêrên dawî ji nû ve bide destpêkirin?</string>
   <string name="morphe_hide_stats_hidden_all_title">Vîdyoyên veşartî, her dem</string>
   <string name="morphe_hide_stats_hidden_all_reset_title">Hejmara hemû demê ji nû ve bide destpêkirin?</string>
+  <string name="morphe_unwatched_videos_screen_title">Vîdyoyên nehatine temaşekirin</string>
+  <string name="morphe_unwatched_videos_screen_summary">Vîdyoyên hatine temaşekirin fîltre bike û bijêre ku guhdariya toolbarê li ku xuya bibe</string>
+  <string name="morphe_hide_watched_videos_title">Vîdyoyên hatine temaşekirin veşêre</string>
+  <string name="morphe_hide_watched_videos_summary">Vîdyoyên ku pêşkeftina temaşekirina wan digihîje dijminaya hat bijartin veşêre</string>
+  <string name="morphe_watched_video_percentage_title">Dijminaya temaşekirinê</string>
+  <string name="morphe_watched_video_percentage_summary">Pêşikefta herî kêm a temaşekirina vîdyoyekê da ku wekî temaşakirî bê hesibandin</string>
+  <string name="morphe_unwatched_videos_button_title">Switchê toolbarê nîşan bide</string>
+  <string name="morphe_unwatched_videos_button_summary">Di toolbarê de di navbera hemû vîdyoyan û vîdyoyên ne-temaşakirî de biguherê</string>
+  <string name="morphe_unwatched_videos_screens_title">Swith û fîltreyê nîşan bide û veke</string>
+  <string name="morphe_unwatched_videos_home_title">Malper</string>
+  <string name="morphe_unwatched_videos_subscriptions_title">Aboneman</string>
+  <string name="morphe_unwatched_videos_search_title">Encamên lêgerîganê</string>
+  <string name="morphe_unwatched_videos_channels_title">Rûpelên kanalan</string>
+  <string name="morphe_unwatched_videos_about_category_title">Derbarê vîdyoyên ne-temaşakirî de</string>
+  <string name="morphe_unwatched_videos_about_summary">"Vîdyoy ji hêla şirîtê pêşkefta temaşekirina thumbnailê wan ve veşartî ne
+Vîdyoyên bê şirîtê pêşkeftê herDEMî tên nîşandan. Shorts, playlist û mix her qet nayên veşartin
+Rûpelên hatine hilbijartin hatine fîltrekirin û switchê toolbarê nîşan didin
+Switchê toolbarê rûpelê ownête. Piştî guherandina fîltreyê li vir, rûpelê ownête an jî ji nû ve veke da ku careke din fîltre bike"</string>
+  <string name="morphe_unwatched_videos_show_all">Hemû vîdyoyan nîşan bide</string>
+  <string name="morphe_unwatched_videos_chip">Ne-temaşakirî</string>
+  <string name="morphe_unwatched_videos_show_unwatched">Vîdyoyên ne-temaşakirî nîşan bide</string>
+  <string name="morphe_unwatched_videos_refresh">Vê rûpelê ownête an jî ji nû ve veke da ku fîltreyê vîdyoyan bi belge bikî</string>
   <string name="morphe_hide_videos_by_duration_screen_title">Fîltreya dirêjiyê</string>
   <string name="morphe_hide_videos_by_duration_screen_summary">Vîdyoyên di feedan û lêgerînê de yên ku pir kurt an pir dirêj in veşêre</string>
   <string name="morphe_hide_videos_by_duration_about_summary">"Sêrupelên Home / Subscriptions / Search tên filtrekirin da ku vîdyo bi dirêjiyê veşêrin
@@ -2213,4 +2446,9 @@ Ji bo vekirina OpenRouter.ai vê bitikîne"</string>
   <string name="morphe_tablet">Tablet</string>
   <!-- 'Watch later' should be translated using the same localized wording YouTube displays for the playlist. -->
   <string name="morphe_watch_later">Watch later</string>
+  <string name="morphe_get_caption_cookies_loading">Cookieyên binnivîsan têne hîştin…</string>
+  <string name="morphe_export_transcript_title">Transkriptê tomar bike</string>
+  <string name="morphe_export_transcript_saved">Transkript hat tomar kirin</string>
+  <string name="morphe_export_transcript_error">Transkript nehat tomar kirin</string>
+  <string name="morphe_captions_about_community_ass_summary">Rêyên civakê yên ASS/SSA ji bo şêwaz û animateyên nivîsî libassê bikar tînin. Layouta wan li şûmê kontrolên asayî yên xuyandinê, li gorî skriptê ye. Fontên winda dibe ku encamê biguherînin. Ger librariyên xwerûyî nekarin bên barkirin, wekî di hin sazkirinên root de, ev rêyên civakê nayên listkirin.</string>
 </resources>

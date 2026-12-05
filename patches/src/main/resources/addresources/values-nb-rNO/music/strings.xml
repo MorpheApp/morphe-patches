@@ -225,8 +225,6 @@ Låseskjermen eller varselet kan kort vise en utdatert tilstand midt i en overga
 Å pause crossfade for å se en musikkvideo kan føre til at noen videoer forblir svarte. Hvis du pauser crossfade før du velger sangen, unngår du det"</string>
   <string name="morphe_music_crossfade_about_unsupported_title">Støttes ikke</string>
   <string name="morphe_music_crossfade_about_unsupported_summary">Casting eller speiling av lyd (Chromecast, skjerm- eller lydspeiling)</string>
-  <string name="morphe_music_crossfade_about_credit_title">Kreditering</string>
-  <string name="morphe_music_crossfade_about_credit_summary">Crossfade-funksjon av VazerOG</string>
   <!-- interaction.remember.repeatstate.rememberRepeatStatePatch-->
   <string name="morphe_music_remember_repeat_state_title">Husk gjenta-status</string>
   <!-- interaction.remember.shufflestate.rememberShuffleStatePatch -->
@@ -255,6 +253,9 @@ Låseskjermen eller varselet kan kort vise en utdatert tilstand midt i en overga
   <!-- video.effects.videoEffectsPatch -->
   <string name="morphe_music_video_effect_menu_summary">Legger til videoeffekt i spillermenyen mens en video spilles av</string>
   <string name="morphe_music_video_effect_next_video">Effekten vises fra neste video</string>
+  <!-- video.quality.modernVideoQualityMenuPatch -->
+  <string name="morphe_music_modern_video_quality_menu_title">Moderne kvalitetsmeny</string>
+  <string name="morphe_music_modern_video_quality_menu_summary">Viser videokvaliteter i en meny med samme stil som spiller-menyen</string>
   <!-- layout.captions.disableAutoCaptionsPatch -->
   <string name="morphe_music_disable_auto_captions_title">Deaktiver automatiske tekstinger</string>
   <string name="morphe_music_disable_auto_captions_summary">Tekstinger aktiveres ikke automatisk når en video starter, inkludert tekstinger som videoen aktiverer som standard</string>
@@ -414,6 +415,8 @@ Låseskjermen eller varselet kan kort vise en utdatert tilstand midt i en overga
   <string name="morphe_music_miniplayer_screen_summary">Endre stil, knapper og gester for minispilleren</string>
   <string name="morphe_music_miniplayer_glass_title">Aktiver glasseffekt</string>
   <string name="morphe_music_miniplayer_glass_summary">Viser den flytende minispilleren som et avrundet, gjennomsiktig glasskort</string>
+  <string name="morphe_music_miniplayer_glass_merge_navigation_bar_title">Slå sammen med navigasjonsfelt</string>
+  <string name="morphe_music_miniplayer_glass_merge_navigation_bar_summary">Viser glass-minispilleren og glass-navigasjonsfeltet som ett glasskort. Krever glass-navigasjonsfelt</string>
   <string name="morphe_music_miniplayer_glass_style_title">Stil for glassminispiller</string>
   <string name="morphe_music_miniplayer_glass_style_summary">Juster hjørneradius, polstring for albumkunst, kantlyshet og gjennomsiktighet for glassminispilleren, med en forhåndsvisning</string>
   <string name="morphe_music_miniplayer_glass_artwork_padding_title">Polstring for albumkunst</string>
@@ -1097,4 +1100,143 @@ For at dette skal fungere under avspilling i bakgrunnen, må batteribruken for Y
   <string name="morphe_music_smart_loudness_auto_limit">Reduser forvrengning automatisk</string>
   <string name="morphe_music_smart_loudness_auto_limit_summary">Begrenser forsterkningen til +2 dB. En høyere forsterkning uten dette må bekreftes</string>
   <string name="morphe_music_smart_loudness_confirm_gain">Forsterkne lave spor med opptil +%1$d dB? Høye partier komprimeres og Crossfade begrenser overlappende spor, men lyden kan fortsatt klippe og forvrenges.</string>
+  <!-- interaction.downloads.smartDownloadsPatch -->
+  <string name="morphe_music_smart_downloads_screen_title">Smarte nedlastinger</string>
+  <string name="morphe_music_smart_downloads_screen_summary">Last ned sangene du spiller ofte automatisk</string>
+  <string name="morphe_music_smart_downloads_title">Aktiver smarte nedlastinger</string>
+  <string name="morphe_music_smart_downloads_summary">Sanger lastes ned etter at de har blitt spilt noen få ganger, og fjernes når de ikke lenger blir spilt. Sanger du laster ned selv, blir aldri fjernet</string>
+  <string name="morphe_music_smart_downloads_play_threshold_title">Avspillinger før nedlasting</string>
+  <string name="morphe_music_smart_downloads_play_threshold_entry_3">3 avspillinger</string>
+  <string name="morphe_music_smart_downloads_play_threshold_entry_4">4 avspillinger</string>
+  <string name="morphe_music_smart_downloads_play_threshold_entry_5">5 avspillinger</string>
+  <string name="morphe_music_smart_downloads_max_songs_title">Maksimalt antall sanger</string>
+  <string name="morphe_music_smart_downloads_max_songs_summary">Maksimalt antall sanger smarte nedlastinger beholder</string>
+  <string name="morphe_music_smart_downloads_max_storage_title">Maksimal lagringsplass</string>
+  <string name="morphe_music_smart_downloads_max_storage_summary">Maksimal lagringsplass sangene i smarte nedlastinger bruker</string>
+  <string name="morphe_music_smart_downloads_storage_mode_title">Lagringsmodus</string>
+  <string name="morphe_music_smart_downloads_storage_mode_entry_save_storage">Spar lagringsplass</string>
+  <string name="morphe_music_smart_downloads_storage_mode_entry_balanced">Balanse</string>
+  <string name="morphe_music_smart_downloads_storage_mode_entry_keep_more_songs">Behold flere sanger</string>
+  <string name="morphe_music_smart_downloads_cleanup_mode_title">Opprydding</string>
+  <string name="morphe_music_smart_downloads_cleanup_mode_entry_automatic">Automatisk</string>
+  <string name="morphe_music_smart_downloads_cleanup_mode_entry_manual">Fjern inaktive sanger manuelt</string>
+  <string name="morphe_music_smart_downloads_cleanup_mode_entry_never">Fjern aldri sanger</string>
+  <string name="morphe_music_smart_downloads_inactivity_days_title">Fjern inaktive sanger</string>
+  <string name="morphe_music_smart_downloads_inactivity_days_entry_7">Etter 7 dager uten avspilling</string>
+  <string name="morphe_music_smart_downloads_inactivity_days_entry_14">Etter 14 dager uten avspilling</string>
+  <string name="morphe_music_smart_downloads_inactivity_days_entry_30">Etter 30 dager uten avspilling</string>
+  <string name="morphe_music_smart_downloads_inactivity_days_entry_never">Aldri</string>
+  <string name="morphe_music_smart_downloads_reset_days_title">Start på nytt med jevne mellomrom</string>
+  <string name="morphe_music_smart_downloads_reset_days_entry_off">Av</string>
+  <string name="morphe_music_smart_downloads_reset_days_entry_30">Hver 30. dag</string>
+  <string name="morphe_music_smart_downloads_reset_days_entry_60">Hver 60. dag</string>
+  <string name="morphe_music_smart_downloads_wifi_only_title">Kun Wi-Fi</string>
+  <string name="morphe_music_smart_downloads_wifi_only_summary">Sanger lastes kun ned via et Wi-Fi-nettverk uten databegrensning</string>
+  <string name="morphe_music_smart_downloads_like_boost_title">Last ned likte sanger</string>
+  <string name="morphe_music_smart_downloads_like_boost_summary">Sanger lastes ned med en gang du liker dem</string>
+  <string name="morphe_music_smart_downloads_battery_guard_title">Pause ved lavt batterinivå</string>
+  <string name="morphe_music_smart_downloads_battery_guard_summary">Sanger lastes ikke ned når batteriet er under 15 % og ikke lades</string>
+  <string name="morphe_music_smart_downloads_status_title">Status</string>
+  <string name="morphe_music_smart_downloads_status_summary">Vis sanger og aktivitet for smarte nedlastinger</string>
+  <string name="morphe_music_smart_downloads_cleanup_title">Rydd opp</string>
+  <string name="morphe_music_smart_downloads_cleanup_summary">Fjern eller beskytt sanger, eller fjern alle sanger som ikke er fastlåste eller beskyttet</string>
+  <string name="morphe_music_smart_downloads_status_summary_format">%1$s/%2$s sanger - %3$s/%4$s MB - %5$s fastlåst</string>
+  <string name="morphe_music_smart_downloads_error_not_ready">YouTube Music kunne ikke starte nedlastingen</string>
+  <string name="morphe_music_smart_downloads_remove_unavailable">Sanger kan ikke fjernes ennå. Spill en sang eller åpne nedlastingene dine, og prøv på nytt</string>
+  <string name="morphe_music_smart_downloads_activity_score">Poengsum %s</string>
+  <string name="morphe_music_smart_downloads_activity_verified">Nedlastet</string>
+  <string name="morphe_music_smart_downloads_activity_removed_user">Fjernet av deg</string>
+  <string name="morphe_music_smart_downloads_activity_excluded_user">Ekskludert av deg</string>
+  <string name="morphe_music_smart_downloads_activity_reset_title">Startet på nytt</string>
+  <string name="morphe_music_smart_downloads_activity_reset_detail">Fjernet alle sanger som ikke er fastlåste eller beskyttet</string>
+  <string name="morphe_music_smart_downloads_activity_restored_title">Sikkerhetskopi gjenopprettet</string>
+  <string name="morphe_music_smart_downloads_activity_restored_detail">%1$s sanger gjenopprettet, %2$s i kø</string>
+  <string name="morphe_music_smart_downloads_reason_removed_in_app">Fjernet fra nedlastingene i YouTube Music</string>
+  <string name="morphe_music_smart_downloads_reason_inactive">Ikke spilt på %s dager</string>
+  <string name="morphe_music_smart_downloads_reason_limits">Over maksimalt antall sanger eller lagringsplass</string>
+  <string name="morphe_music_smart_downloads_reason_manual">Ryddet opp av deg</string>
+  <string name="morphe_music_smart_downloads_toast_queued_like">Laster ned likt sang</string>
+  <string name="morphe_music_smart_downloads_menu_pin">Lås til smarte nedlastinger</string>
+  <string name="morphe_music_smart_downloads_menu_unpin">Lås opp fra smarte nedlastinger</string>
+  <string name="morphe_music_smart_downloads_toast_pinned">Låst til smarte nedlastinger</string>
+  <string name="morphe_music_smart_downloads_toast_unpinned">Låst opp fra smarte nedlastinger</string>
+  <string name="morphe_music_smart_downloads_dashboard_title">Smarte nedlastinger</string>
+  <string name="morphe_music_smart_downloads_header_summary">%1$s - %2$s i kø</string>
+  <string name="morphe_music_smart_downloads_search_hint">Søk på tittel eller artist</string>
+  <string name="morphe_music_smart_downloads_sort_prefix">Sorter etter: %s</string>
+  <string name="morphe_music_smart_downloads_sort_score">Poengsum</string>
+  <string name="morphe_music_smart_downloads_sort_plays">Avspillinger</string>
+  <string name="morphe_music_smart_downloads_sort_recent">Siste</string>
+  <string name="morphe_music_smart_downloads_sort_size">Størrelse</string>
+  <string name="morphe_music_smart_downloads_tab_tracks">Sanger</string>
+  <string name="morphe_music_smart_downloads_tab_overview">Oversikt</string>
+  <string name="morphe_music_smart_downloads_tab_activity">Aktivitet</string>
+  <string name="morphe_music_smart_downloads_tab_insights">Innsikt</string>
+  <string name="morphe_music_smart_downloads_btn_backup">Sikkerhetskopier</string>
+  <string name="morphe_music_smart_downloads_btn_restore">Gjenopprett</string>
+  <string name="morphe_music_smart_downloads_btn_close">Lukk</string>
+  <string name="morphe_music_smart_downloads_backup_saved">Sikkerhetskopi lagret i %s</string>
+  <string name="morphe_music_smart_downloads_backup_failed">Kunne ikke lagre sikkerhetskopien</string>
+  <string name="morphe_music_smart_downloads_restore_ok">%1$s sanger gjenopprettet, %2$s i kø</string>
+  <string name="morphe_music_smart_downloads_restore_none">Ingen sikkerhetskopi funnet</string>
+  <string name="morphe_music_smart_downloads_action_pin">Lås</string>
+  <string name="morphe_music_smart_downloads_action_unpin">Lås opp</string>
+  <string name="morphe_music_smart_downloads_action_protect">Beskytt</string>
+  <string name="morphe_music_smart_downloads_action_unprotect">Avbeskytt</string>
+  <string name="morphe_music_smart_downloads_action_cache_now">Last ned nå</string>
+  <string name="morphe_music_smart_downloads_action_exclude">Ekskluder og fjern</string>
+  <string name="morphe_music_smart_downloads_action_delete">Fjern</string>
+  <string name="morphe_music_smart_downloads_toast_protected">Beskyttet</string>
+  <string name="morphe_music_smart_downloads_toast_unprotected">Ikke beskyttet</string>
+  <string name="morphe_music_smart_downloads_toast_queued_critical">Laster ned neste</string>
+  <string name="morphe_music_smart_downloads_toast_excluded">Ekskludert</string>
+  <string name="morphe_music_smart_downloads_toast_deleted">Fjernet</string>
+  <string name="morphe_music_smart_downloads_state_cached">Nedlastet</string>
+  <string name="morphe_music_smart_downloads_state_downloading">Laster ned</string>
+  <string name="morphe_music_smart_downloads_state_plays">%1$s/%2$s avspillinger</string>
+  <string name="morphe_music_smart_downloads_tag_pinned">Fastlåst</string>
+  <string name="morphe_music_smart_downloads_tag_protected">Beskyttet</string>
+  <string name="morphe_music_smart_downloads_tag_liked">Likt</string>
+  <string name="morphe_music_smart_downloads_overview_text">"Sanger
+- Nedlastet: %1$s / %2$s
+- Laster ned: %3$s
+- Festet: %4$s
+- Beskyttet: %5$s
+- Likt: %6$s
+- I kø: %7$s
+- Mislyktes: %8$s
+
+Lagring
+- Brukt (estimert): %9$s MB
+- Maksimum: %10$s MB (%11$s)
+- Gjenstående: %12$s MB
+- Ledig på enheten: %13$s MB
+- Opprydding: %14$s
+- Sanger som skal ryddes: %15$s"</string>
+  <string name="morphe_music_smart_downloads_activity_empty">Ingen aktivitet ennå</string>
+  <string name="morphe_music_smart_downloads_insights_top">Mest spilte</string>
+  <string name="morphe_music_smart_downloads_insights_approaching">Nesten spilt nok</string>
+  <string name="morphe_music_smart_downloads_insights_none">Ingen</string>
+  <string name="morphe_music_smart_downloads_insights_queue">Kø</string>
+  <string name="morphe_music_smart_downloads_insights_queue_empty">Køen er tom</string>
+  <string name="morphe_music_smart_downloads_clear_title">Rydd opp</string>
+  <string name="morphe_music_smart_downloads_clear_opt_preview">Vis sangene som skal ryddes opp</string>
+  <string name="morphe_music_smart_downloads_clear_opt_select">Fjern sanger</string>
+  <string name="morphe_music_smart_downloads_clear_opt_protect">Beskytt sanger</string>
+  <string name="morphe_music_smart_downloads_clear_opt_all">Fjern alle sanger som ikke er fastlåste eller beskyttet</string>
+  <string name="morphe_music_smart_downloads_preview_title">Rydd opp</string>
+  <string name="morphe_music_smart_downloads_preview_empty">Ingen sanger å rydde opp i</string>
+  <string name="morphe_music_smart_downloads_preview_candidates_title">Sanger som skal ryddes opp (%s)</string>
+  <string name="morphe_music_smart_downloads_preview_run">Rydd opp</string>
+  <string name="morphe_music_smart_downloads_preview_cleaned">%s sanger fjernet</string>
+  <string name="morphe_music_smart_downloads_no_tracks">Smarte nedlastinger har ingen sanger ennå</string>
+  <string name="morphe_music_smart_downloads_delete_selected_title">Fjern sanger</string>
+  <string name="morphe_music_smart_downloads_delete_selected_btn">Fjern</string>
+  <string name="morphe_music_smart_downloads_removed_count">%s sanger fjernet</string>
+  <string name="morphe_music_smart_downloads_protect_title">Beskytt sanger</string>
+  <string name="morphe_music_smart_downloads_done">Ferdig</string>
+  <string name="morphe_music_smart_downloads_confirm_clear_title">Fjerne alle sanger?</string>
+  <string name="morphe_music_smart_downloads_confirm_clear_msg">Fastlåste og beskyttede sanger beholdes.</string>
+  <string name="morphe_music_smart_downloads_clear_btn">Fjern</string>
+  <string name="morphe_music_smart_downloads_cleared_toast">Sanger fjernet</string>
 </resources>

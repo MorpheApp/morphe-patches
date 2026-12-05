@@ -64,6 +64,9 @@ Second \"item\" text"</string>
   <!-- layout.backtoexit.disableRefreshOnBackPatch -->
   <string name="morphe_disable_refresh_on_back_title">Onemogući osvježavanje pri povratku za izlazak</string>
   <string name="morphe_disable_refresh_on_back_summary">Povratak na početni feed više ne pomiče sadržaj na vrh i ne ponovno učitava. Pritisnite natrag dva puta za izlazak iz aplikacije</string>
+  <!-- layout.exithint.hideExitHintPatch -->
+  <string name="morphe_hide_exit_hint_title">Sakrij napomenu za izlazak</string>
+  <string name="morphe_hide_exit_hint_summary">Povratak na početni feed više ne prikazuje napomenu \"ponovno povucite za izlazak\". Pritisnite natrag dvaput za napuštanje aplikacije</string>
   <!-- layout.bottombar.disableBottomBarAutoHidePatch -->
   <string name="morphe_disable_bottom_bar_auto_hide_title">Održavaj traku vidljivom tijekom pomicanja</string>
   <string name="morphe_disable_bottom_bar_auto_hide_summary">Donja navigacijska traka ostaje vidljiva tijekom pomicanja</string>
@@ -144,6 +147,9 @@ Second \"item\" text"</string>
   <!-- layout.fullwidth.fullWidthFeedMediaPatch -->
   <string name="morphe_full_width_feed_media_title">Medijski sadržaj pune širine u feedu</string>
   <string name="morphe_full_width_feed_media_summary">Prikazuje slike i videozapise od ruba do ruba u feedu i pojedinostima objave, bez bočnih razmaka i zaobljenih kutova</string>
+  <!-- layout.collapsedheaders.collapsedHeadersPatch -->
+  <string name="morphe_collapsed_page_headers_title">Skupljeni zaglavlja stranica</string>
+  <string name="morphe_collapsed_page_headers_summary">Zajednice, prilagođeni feedovi i profili otvaraju se sa zaglavljem skupljenim u gornju traku. Pomaknite se prema gore kako biste ga prikazali</string>
   <!-- layout.glassnav.glassNavigationBarPatch -->
   <string name="morphe_glass_navigation_bar_screen_summary_on">Uključeno</string>
   <string name="morphe_glass_navigation_bar_screen_summary_off">Isključeno</string>
@@ -369,6 +375,8 @@ Second \"item\" text"</string>
   <!-- layout.sidebar.customFeedsSidebarRowPatch -->
   <string name="morphe_custom_feeds_sidebar_row_title">Prikaži prilagođene feedove kao zaseban redak</string>
   <string name="morphe_custom_feeds_sidebar_row_summary">Pomiče prilagođene feedove iz Zajednica u zaseban redak iznad Favorita</string>
+  <string name="morphe_custom_feeds_sidebar_section_title">Prikaži prilagođene feedove kao zaseban odjeljak</string>
+  <string name="morphe_custom_feeds_sidebar_section_summary">Pomiče prilagođene feedove iz zajednica u zaseban skupljivi odjeljak iznad Favorita, s redkom za svaki od vaših prilagođenih feedova. Otvorite prilagođene feedove jednom kako biste popunili popis</string>
   <!-- layout.sidebar.hideSidebarComponentsPatch -->
   <string name="morphe_hide_about_shelf_title">Sakrij policu O</string>
   <string name="morphe_hide_discover_communities_shelf_title">Sakrij policu \"Otkrij zajednice\"</string>
@@ -383,6 +391,8 @@ Second \"item\" text"</string>
   <string name="morphe_settings_in_sidebar_title">Prikaži Morphe postavke</string>
   <string name="morphe_settings_in_sidebar_summary">Prikazuje Morphe postavke na vrhu bočne trake</string>
   <!-- layout.sidepanel.postSidePanelPatch -->
+  <string name="morphe_post_bottom_sheet_title">Donji list objave</string>
+  <string name="morphe_post_bottom_sheet_summary">Na užim ekranima objave se otvaraju u listu preko feeda. Povucite prema dolje na vrhu objave ili dodirnite feed kako biste je zatvorili</string>
   <string name="morphe_post_side_panel_title">Bočna ploča objave</string>
   <string name="morphe_post_side_panel_summary">Na širokim zaslonima tableta, objave se otvaraju u ploči pokraj feeda</string>
   <string name="morphe_post_side_panel_dim_title">Zatamnjivanje feeda</string>
@@ -498,6 +508,9 @@ Ovo se ne može isključiti u aplikaciji. Samo brisanje podataka aplikacije poni
   <string name="morphe_video_background_pause">Pauziraj</string>
   <!-- layout.videosforyou.hideVideosForYouShelfPatch -->
   <string name="morphe_hide_videos_for_you_shelf_title">Sakrij policu \"Videozapritebno\"</string>
+  <!-- layout.volumekeys.volumeKeyNavigationPatch -->
+  <string name="morphe_volume_key_navigation_title">Navigacija tipkama za glasnoću</string>
+  <string name="morphe_volume_key_navigation_summary">U feedovima, tipka za smanjenje glasnoće vodi do sljedeće objave, a tipka za povećanje do prethodne. Na stranici objave, tipke skaču između komentara na vrhovnoj razini i mijenjaju glasnoću tijekom reprodukcije zvuka ili videa</string>
   <!-- misc.appicon.appIconPatch -->
   <string name="morphe_app_icon_choose_title">Odaberi ikonu aplikacije</string>
   <string name="morphe_app_icon_default">Zadano</string>

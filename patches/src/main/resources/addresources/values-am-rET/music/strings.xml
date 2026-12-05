@@ -225,8 +225,6 @@ Second \"item\" text"</string>
 የሙዚቃ ቪዲዮ ለማየት Crossfade-ን ማቆም አንዳንድ ቪዲዮዎች ጥቁር እንዲሆኑ ሊያደርግ ይችላል። ዘፈኑን ከመምረጥዎ በፊት Crossfade-ን ማቆም ይህንን ያስቀረዋል"</string>
   <string name="morphe_music_crossfade_about_unsupported_title">የማይደገፍ</string>
   <string name="morphe_music_crossfade_about_unsupported_summary">ድምጽን ማስተላለፍ ወይም ማንጸባረቅ (Chromecast፣ ስክሪን ወይም የድምጽ ማንጸባረቅ)</string>
-  <string name="morphe_music_crossfade_about_credit_title">ክሬዲት</string>
-  <string name="morphe_music_crossfade_about_credit_summary">የክሮስፌድ ባህሪ በ VazerOG የተሰራ</string>
   <!-- interaction.remember.repeatstate.rememberRepeatStatePatch-->
   <string name="morphe_music_remember_repeat_state_title">የድጋሚ ማጫወቻ ሁኔታን አስታውስ</string>
   <!-- interaction.remember.shufflestate.rememberShuffleStatePatch -->
@@ -255,6 +253,9 @@ Second \"item\" text"</string>
   <!-- video.effects.videoEffectsPatch -->
   <string name="morphe_music_video_effect_menu_summary">ቪዲዮ በሚጫወትበት ጊዜ በተጫዋቹ ሜኑ ላይ የቪዲዮ ውጤትን ይጨምራል</string>
   <string name="morphe_music_video_effect_next_video">ውጤቱ ከሚቀጥለው ቪዲዮ ጀምሮ ይታያል</string>
+  <!-- video.quality.modernVideoQualityMenuPatch -->
+  <string name="morphe_music_modern_video_quality_menu_title">ዘመናዊ የጥራት ዝርዝር</string>
+  <string name="morphe_music_modern_video_quality_menu_summary">የቪዲዮ ጥራቶችን ከተጫዋች ዝርዝር ጋር ተመሳሳይ በሆነ ስታይል በዝርዝር ያሳያል</string>
   <!-- layout.captions.disableAutoCaptionsPatch -->
   <string name="morphe_music_disable_auto_captions_title">ራስ-ሰር የግርጌ ማስታወሻዎችን አጥፋ</string>
   <string name="morphe_music_disable_auto_captions_summary">ቪዲዮ ሲጀምር የግርጌ ማስታወሻዎች በራስ-ሰር አይነቁም፣ ይህም ቪዲዮው በነባሪ የሚያነቃቸውን የግርጌ ማስታወሻዎችን ይጨምራል</string>
@@ -414,6 +415,8 @@ Second \"item\" text"</string>
   <string name="morphe_music_miniplayer_screen_summary">የሚኒፕሌየሩን ስታይል፣ ቁልፎች እና የምልክት ትዕዛዞችን ይቀይሩ</string>
   <string name="morphe_music_miniplayer_glass_title">የመስተዋት ውጤትን አግብር</string>
   <string name="morphe_music_miniplayer_glass_summary">ተንሳፋፊውን ሚኒፕሌየር እንደ ክብ፣ ግልጽ የብርጭቆ ካርድ አድርጎ ያሳየዋል</string>
+  <string name="morphe_music_miniplayer_glass_merge_navigation_bar_title">ከናቪጌሽን ባር ጋር አቀላቅል</string>
+  <string name="morphe_music_miniplayer_glass_merge_navigation_bar_summary">የግላስ ሚኒፕሌየሩን እና የግላስ ናቪጌሽን ባሩን እንደ አንድ የግላስ ካርድ ያሳያል። የግላስ ናቪጌሽን ባርን ይጠይቃል</string>
   <string name="morphe_music_miniplayer_glass_style_title">የብርጭቆ ሚኒፕሌየር ስታይል</string>
   <string name="morphe_music_miniplayer_glass_style_summary">የብርጭቆ ሚኒፕሌየሩን የጥግ ክብነት፣ የጥበብ ስራ ክፍተት፣ የጠርዝ ብርሃን እና ግልጽነት በቅድመ እይታ ያስተካክሉ</string>
   <string name="morphe_music_miniplayer_glass_artwork_padding_title">የጥበብ ስራ ክፍተት</string>
@@ -1097,4 +1100,143 @@ crossfade ማብራት እነዚህን ቅንብሮች ለእርስዎ ይቀይ
   <string name="morphe_music_smart_loudness_auto_limit">የድምፅ መዛባትን በራስ-ሰር ይቀንሱ</string>
   <string name="morphe_music_smart_loudness_auto_limit_summary">ማሳደጊያውን ወደ +2 dB ይገድባል። ያለዚህ ከዚህ በላይ ማሳደግ ማረጋገጫ ይፈልጋል</string>
   <string name="morphe_music_smart_loudness_confirm_gain">ዝቅተኛ ድምፅ ያላቸውን ትራኮች እስከ +%1$d dB ድረስ ላሳድግ? ከፍተኛ ድምፅ ያላቸው ክፍሎች ይጨመቃሉ እንዲሁም Crossfade የሚደራረቡ ትራኮችን ይገድባል፣ ነገር ግን ኦዲዮው አሁንም ሊቆርጥ እና ሊዛባ ይችላል።</string>
+  <!-- interaction.downloads.smartDownloadsPatch -->
+  <string name="morphe_music_smart_downloads_screen_title">ብልጥ ውርዶች</string>
+  <string name="morphe_music_smart_downloads_screen_summary">ብዙ ጊዜ የሚጫወቷቸውን ዘፈኖች በራስ-ሰር ያውርዱ</string>
+  <string name="morphe_music_smart_downloads_title">ብልጥ ውርዶችን ያብሩ</string>
+  <string name="morphe_music_smart_downloads_summary">ዘፈኖች ጥቂት ጊዜ ከተጫወቱ በኋላ ይወርዳሉ፣ እና መጫወት ሲያቆሙ ይወገዳሉ። እርስዎ በራስዎ ያወረዷቸው ዘፈኖች በፍጹም አይወገዱም</string>
+  <string name="morphe_music_smart_downloads_play_threshold_title">ከመውረዱ በፊት የሚጫወቱት ብዛት</string>
+  <string name="morphe_music_smart_downloads_play_threshold_entry_3">3 ጊዜያት</string>
+  <string name="morphe_music_smart_downloads_play_threshold_entry_4">4 ጊዜያት</string>
+  <string name="morphe_music_smart_downloads_play_threshold_entry_5">5 ጊዜያት</string>
+  <string name="morphe_music_smart_downloads_max_songs_title">ከፍተኛው የዘፈኖች ብዛት</string>
+  <string name="morphe_music_smart_downloads_max_songs_summary">ስማርት ዳውንሎድስ አውርዶ የሚያስቀምጣቸው ከፍተኛው የዘፈኖች ብዛት</string>
+  <string name="morphe_music_smart_downloads_max_storage_title">ከፍተኛው የማከማቻ መጠን</string>
+  <string name="morphe_music_smart_downloads_max_storage_summary">የስማርት ዳውንሎድስ ዘፈኖች የሚጠቀሙት ከፍተኛው የማከማቻ መጠን</string>
+  <string name="morphe_music_smart_downloads_storage_mode_title">የማከማቻ ሁኔታ</string>
+  <string name="morphe_music_smart_downloads_storage_mode_entry_save_storage">ማከማቻን ቆጥብ</string>
+  <string name="morphe_music_smart_downloads_storage_mode_entry_balanced">የተመጣጠነ</string>
+  <string name="morphe_music_smart_downloads_storage_mode_entry_keep_more_songs">ተጨማሪ ዘፈኖችን አስቀምጥ</string>
+  <string name="morphe_music_smart_downloads_cleanup_mode_title">ማጽዳት</string>
+  <string name="morphe_music_smart_downloads_cleanup_mode_entry_automatic">ራስ-ሰርብ</string>
+  <string name="morphe_music_smart_downloads_cleanup_mode_entry_manual">ያልተጫወቱ ዘፈኖችን በእጅ ያስወግዱ</string>
+  <string name="morphe_music_smart_downloads_cleanup_mode_entry_never">ዘፈኖችን በፍጹም አያስወግዱ</string>
+  <string name="morphe_music_smart_downloads_inactivity_days_title">ያልተጫወቱ ዘፈኖችን ያስወግዱ</string>
+  <string name="morphe_music_smart_downloads_inactivity_days_entry_7">ለ7 ቀናት ሳይጫወቱ ከቆዩ በኋላ</string>
+  <string name="morphe_music_smart_downloads_inactivity_days_entry_14">ለ14 ቀናት ሳይጫወቱ ከቆዩ በኋላ</string>
+  <string name="morphe_music_smart_downloads_inactivity_days_entry_30">ለ30 ቀናት ሳይጫወቱ ከቆዩ በኋላ</string>
+  <string name="morphe_music_smart_downloads_inactivity_days_entry_never">በፍጹም</string>
+  <string name="morphe_music_smart_downloads_reset_days_title">በየጊዜው እንደገና ይጀምሩ</string>
+  <string name="morphe_music_smart_downloads_reset_days_entry_off">ጠፍቷል</string>
+  <string name="morphe_music_smart_downloads_reset_days_entry_30">በየ30 ቀኑ</string>
+  <string name="morphe_music_smart_downloads_reset_days_entry_60">በየ 60 ቀኑ</string>
+  <string name="morphe_music_smart_downloads_wifi_only_title">Wi-Fi ብቻ</string>
+  <string name="morphe_music_smart_downloads_wifi_only_summary">ዘፈኖች የሚወርዱት ያልተገደበ በሆነ የWi-Fi ኔትወርክ ላይ ብቻ ነው</string>
+  <string name="morphe_music_smart_downloads_like_boost_title">የተወደዱ ዘፈኖችን አውርድ</string>
+  <string name="morphe_music_smart_downloads_like_boost_summary">ዘፈኖችን ሲወዱ ወዲያውኑ ይወርዳሉ</string>
+  <string name="morphe_music_smart_downloads_battery_guard_title">ባትሪው ዝቅ ሲል አቁም</string>
+  <string name="morphe_music_smart_downloads_battery_guard_summary">ባትሪው ከ 15% በታች ሆኖ ቻርጅ እየተደረገ በማይሆንበት ጊዜ ዘፈኖች አይወርዱም</string>
+  <string name="morphe_music_smart_downloads_status_title">ሁኔታ</string>
+  <string name="morphe_music_smart_downloads_status_summary">የስማርት ዳውንሎድስ ዘፈኖችን እና እንቅስቃሴዎችን አሳይ</string>
+  <string name="morphe_music_smart_downloads_cleanup_title">ጽዳት</string>
+  <string name="morphe_music_smart_downloads_cleanup_summary">ዘፈኖችን አስወግድ ወይም ጠብቅ፣ ወይም ያልተሰኩ ወይም ያልተጠበቁ ሁሉንም ዘፈኖች አስወግድ</string>
+  <string name="morphe_music_smart_downloads_status_summary_format">%1$s/%2$s ዘፈኖች - %3$s/%4$s MB - %5$s ተሰክተዋል</string>
+  <string name="morphe_music_smart_downloads_error_not_ready">YouTube Music ማውረዱን መጀመር አልቻለም</string>
+  <string name="morphe_music_smart_downloads_remove_unavailable">ዘፈኖችን አሁንም ማስወገድ አይቻልም። ዘፈን ያጫውቱ ወይም የወረዱትን ፋይሎች ይክፈቱ፣ ከዚያ እንደገና ይሞክሩ</string>
+  <string name="morphe_music_smart_downloads_activity_score">ውጤት %s</string>
+  <string name="morphe_music_smart_downloads_activity_verified">የወረደ</string>
+  <string name="morphe_music_smart_downloads_activity_removed_user">በእርስዎ የተሰረዘ</string>
+  <string name="morphe_music_smart_downloads_activity_excluded_user">በእርስዎ የተገለለ</string>
+  <string name="morphe_music_smart_downloads_activity_reset_title">ከመጀመሪያው ተጀመረ</string>
+  <string name="morphe_music_smart_downloads_activity_reset_detail">ያልተሰኩ ወይም ጥበቃ ያልተደረገላቸውን ዘፈኖች ሁሉ አስወግዷል</string>
+  <string name="morphe_music_smart_downloads_activity_restored_title">የመጠባበቂያ ቅጂ ተመልሷል</string>
+  <string name="morphe_music_smart_downloads_activity_restored_detail">%1$s ዘፈኖች ተመልሰዋል፣ %2$s በቅደም ተከተል ተቀምጠዋል</string>
+  <string name="morphe_music_smart_downloads_reason_removed_in_app">ከYouTube Music ዳውንሎድ ተሰርዟል</string>
+  <string name="morphe_music_smart_downloads_reason_inactive">ለ %s ቀናት አልተጫወተም</string>
+  <string name="morphe_music_smart_downloads_reason_limits">ከፍተኛው የዘፈኖች ብዛት ወይም የማከማቻ መጠን አልፏል</string>
+  <string name="morphe_music_smart_downloads_reason_manual">በእርስዎ ተሰርዟል</string>
+  <string name="morphe_music_smart_downloads_toast_queued_like">የተወደደው ዘፈን እየወረደ ነው</string>
+  <string name="morphe_music_smart_downloads_menu_pin">ወደ ስማርት ዳውንሎድ ፒን አድርግ</string>
+  <string name="morphe_music_smart_downloads_menu_unpin">ከስማርት ዳውንሎድ ፒን አውጣ</string>
+  <string name="morphe_music_smart_downloads_toast_pinned">በስማርት ውርዶች ላይ ተሰክቷል</string>
+  <string name="morphe_music_smart_downloads_toast_unpinned">በስማርት ውርዶች ላይ ተሰናቅሏል</string>
+  <string name="morphe_music_smart_downloads_dashboard_title">ስማርት ውርዶች</string>
+  <string name="morphe_music_smart_downloads_header_summary">%1$s - %2$s በቅደም ተከተል ውስጥ ነው</string>
+  <string name="morphe_music_smart_downloads_search_hint">ርዕስን ወይም አርቲስትን ይፈልጉ</string>
+  <string name="morphe_music_smart_downloads_sort_prefix">ደራጅ፦ %s</string>
+  <string name="morphe_music_smart_downloads_sort_score">ውጤት</string>
+  <string name="morphe_music_smart_downloads_sort_plays">የተጫወቱት ብዛት</string>
+  <string name="morphe_music_smart_downloads_sort_recent">የቅርብ ጊዜ</string>
+  <string name="morphe_music_smart_downloads_sort_size">መጠን</string>
+  <string name="morphe_music_smart_downloads_tab_tracks">ዘፈኖች</string>
+  <string name="morphe_music_smart_downloads_tab_overview">አጠቃላይ እይታ</string>
+  <string name="morphe_music_smart_downloads_tab_activity">እንቅስቃሴ</string>
+  <string name="morphe_music_smart_downloads_tab_insights">ግንዛቤዎች</string>
+  <string name="morphe_music_smart_downloads_btn_backup">ባክአፕ አድርግ</string>
+  <string name="morphe_music_smart_downloads_btn_restore">ወደነበረበት መልስ</string>
+  <string name="morphe_music_smart_downloads_btn_close">ዝጋ</string>
+  <string name="morphe_music_smart_downloads_backup_saved">ባክአፑ በ %s ተቀምጧል</string>
+  <string name="morphe_music_smart_downloads_backup_failed">ባክአፑን ማስቀመጥ አልተቻለም</string>
+  <string name="morphe_music_smart_downloads_restore_ok">%1$s ዘፈኖች ተመልሰዋል፣ %2$s በ очередь ውስጥ ናቸው</string>
+  <string name="morphe_music_smart_downloads_restore_none">ምንም ባክአፕ አልተገኘም</string>
+  <string name="morphe_music_smart_downloads_action_pin">ፒን አድርግ</string>
+  <string name="morphe_music_smart_downloads_action_unpin">ፒን አውጣ</string>
+  <string name="morphe_music_smart_downloads_action_protect">ጠብቅ</string>
+  <string name="morphe_music_smart_downloads_action_unprotect">ጥበቃ አውጣ</string>
+  <string name="morphe_music_smart_downloads_action_cache_now">አሁኑኑ አውርድ</string>
+  <string name="morphe_music_smart_downloads_action_exclude">አውጣ እና አስወግድ</string>
+  <string name="morphe_music_smart_downloads_action_delete">አስወግድ</string>
+  <string name="morphe_music_smart_downloads_toast_protected">የተጠበቀ</string>
+  <string name="morphe_music_smart_downloads_toast_unprotected">ጥበቃ የሌለው</string>
+  <string name="morphe_music_smart_downloads_toast_queued_critical">ቀጣዩን በማውረድ ላይ</string>
+  <string name="morphe_music_smart_downloads_toast_excluded">ተቀናሽ</string>
+  <string name="morphe_music_smart_downloads_toast_deleted">ተወግዷል</string>
+  <string name="morphe_music_smart_downloads_state_cached">የወረደ</string>
+  <string name="morphe_music_smart_downloads_state_downloading">በማውረድ ላይ</string>
+  <string name="morphe_music_smart_downloads_state_plays">%1$s/%2$s ጊዜያት ተጫውቷል</string>
+  <string name="morphe_music_smart_downloads_tag_pinned">የተሰካ</string>
+  <string name="morphe_music_smart_downloads_tag_protected">የተጠበቀ</string>
+  <string name="morphe_music_smart_downloads_tag_liked">የተወደደ</string>
+  <string name="morphe_music_smart_downloads_overview_text">"ዘፈኖች
+- የተጫኑ: %1$s / %2$s
+- እየተጫኑ ያሉ: %3$s
+- የተሰኩ: %4$s
+- የተጠበቁ: %5$s
+- የተወደዱ: %6$s
+- ተራ የያዙ: %7$s
+- ያልተሳኩ: %8$s
+
+ማከማቻ
+- ጥቅም ላይ የዋለ (ግምት): %9$s MB
+- ከፍተኛው: %10$s MB (%11$s)
+- ቀሪ: %12$s MB
+- በስልኩ ላይ ክፍት የሆነ: %13$s MB
+- ማጽዳት: %14$s
+- የሚጽዳዱ ዘፈኖች: %15$s"</string>
+  <string name="morphe_music_smart_downloads_activity_empty">እስካሁን ምንም እንቅስቃሴ የለም</string>
+  <string name="morphe_music_smart_downloads_insights_top">በብዛት የተጫወቱ</string>
+  <string name="morphe_music_smart_downloads_insights_approaching">በቂ ደረጃ ላይ ደርሷል</string>
+  <string name="morphe_music_smart_downloads_insights_none">ምንም</string>
+  <string name="morphe_music_smart_downloads_insights_queue">ተራ</string>
+  <string name="morphe_music_smart_downloads_insights_queue_empty">ተርታው ባዶ ነው</string>
+  <string name="morphe_music_smart_downloads_clear_title">ጽዳት</string>
+  <string name="morphe_music_smart_downloads_clear_opt_preview">የሚጠፉትን ዘፈኖች አሳይ</string>
+  <string name="morphe_music_smart_downloads_clear_opt_select">ዘፈኖችን አስወግድ</string>
+  <string name="morphe_music_smart_downloads_clear_opt_protect">ዘፈኖችን ጠብቅ</string>
+  <string name="morphe_music_smart_downloads_clear_opt_all">ያልተሰኩ ወይም ያልተጠበቁ ሁሉንም ዘፈኖች አስወግድ</string>
+  <string name="morphe_music_smart_downloads_preview_title">ጽዳት</string>
+  <string name="morphe_music_smart_downloads_preview_empty">የሚጠፉ ዘፈኖች የሉም</string>
+  <string name="morphe_music_smart_downloads_preview_candidates_title">የሚጠፉ ዘፈኖች (%s)</string>
+  <string name="morphe_music_smart_downloads_preview_run">ጽዳት</string>
+  <string name="morphe_music_smart_downloads_preview_cleaned">%s ዘፈኖች ተወግደዋል</string>
+  <string name="morphe_music_smart_downloads_no_tracks">ስማርት ዳውንሎድ እስካሁን ምንም ዘፈኖች የሉትም</string>
+  <string name="morphe_music_smart_downloads_delete_selected_title">ዘፈኖችን አስወግድ</string>
+  <string name="morphe_music_smart_downloads_delete_selected_btn">አስወግድ</string>
+  <string name="morphe_music_smart_downloads_removed_count">%s ዘፈኖች ተወግደዋል</string>
+  <string name="morphe_music_smart_downloads_protect_title">ዘፈኖችን ጠብቅ</string>
+  <string name="morphe_music_smart_downloads_done">ተጠናቅቋል</string>
+  <string name="morphe_music_smart_downloads_confirm_clear_title">ሁሉንም ዘፈኖች ላስወግድ?</string>
+  <string name="morphe_music_smart_downloads_confirm_clear_msg">የተሰኩ እና የተጠበቁ ዘፈኖች ይቆያሉ።</string>
+  <string name="morphe_music_smart_downloads_clear_btn">አስወግድ</string>
+  <string name="morphe_music_smart_downloads_cleared_toast">ዘፈኖች ተወግደዋል</string>
 </resources>

@@ -64,6 +64,9 @@ Second \"item\" text"</string>
   <!-- layout.backtoexit.disableRefreshOnBackPatch -->
   <string name="morphe_disable_refresh_on_back_title">종료 시 뒤로 가기 새로고침 비활성화</string>
   <string name="morphe_disable_refresh_on_back_summary">홈 피드에서 뒤로 가기를 눌러도 더 이상 상단으로 스크롤하거나 다시 로드하지 않습니다. 앱을 종료하려면 뒤로 가기를 두 번 누르세요</string>
+  <!-- layout.exithint.hideExitHintPatch -->
+  <string name="morphe_hide_exit_hint_title">종료 힌트 숨기기</string>
+  <string name="morphe_hide_exit_hint_summary">홈 피드에서 뒤로 가기를 눌러도 더 이상 \"종료하려면 다시 스와이프하세요\" 힌트가 표시되지 않습니다. 앱을 종료하려면 뒤로 가기를 두 번 누르세요</string>
   <!-- layout.bottombar.disableBottomBarAutoHidePatch -->
   <string name="morphe_disable_bottom_bar_auto_hide_title">스크롤 중에도 바를 계속 표시</string>
   <string name="morphe_disable_bottom_bar_auto_hide_summary">스크롤하는 동안 하단 탐색바를 계속 표시합니다</string>
@@ -144,6 +147,9 @@ Second \"item\" text"</string>
   <!-- layout.fullwidth.fullWidthFeedMediaPatch -->
   <string name="morphe_full_width_feed_media_title">전체 너비 피드 미디어</string>
   <string name="morphe_full_width_feed_media_summary">피드와 게시물 상세 화면에서 이미지와 동영상을 좌우 여백이나 둥근 모서리 없이 화면 너비에 꽉 차게 표시합니다</string>
+  <!-- layout.collapsedheaders.collapsedHeadersPatch -->
+  <string name="morphe_collapsed_page_headers_title">접힌 페이지 헤더</string>
+  <string name="morphe_collapsed_page_headers_summary">커뮤니티, 맞춤 피드 및 프로필이 상단 바로 접힌 헤더 상태로 열립니다. 위로 스크롤하여 헤더를 표시하세요</string>
   <!-- layout.glassnav.glassNavigationBarPatch -->
   <string name="morphe_glass_navigation_bar_screen_summary_on">켜짐</string>
   <string name="morphe_glass_navigation_bar_screen_summary_off">사용 안함</string>
@@ -369,6 +375,8 @@ Second \"item\" text"</string>
   <!-- layout.sidebar.customFeedsSidebarRowPatch -->
   <string name="morphe_custom_feeds_sidebar_row_title">맞춤 피드를 별도의 행으로 표시</string>
   <string name="morphe_custom_feeds_sidebar_row_summary">맞춤 피드를 커뮤니티에서 분리하여 즐겨찾기 위의 별도 행으로 이동합니다</string>
+  <string name="morphe_custom_feeds_sidebar_section_title">커스텀 피드를 별도 섹션으로 표시</string>
+  <string name="morphe_custom_feeds_sidebar_section_summary">커스텀 피드를 커뮤니티에서 분리하여 즐겨찾기 위의 별도 접기 가능한 섹션으로 이동시키며, 각 커스텀 피드별로 한 줄씩 표시합니다. 목록을 채우려면 커스텀 피드를 한 번 열어주세요</string>
   <!-- layout.sidebar.hideSidebarComponentsPatch -->
   <string name="morphe_hide_about_shelf_title">정보 선반 숨기기</string>
   <string name="morphe_hide_discover_communities_shelf_title">\'커뮤니티 발견\' 선반 숨기기</string>
@@ -383,6 +391,8 @@ Second \"item\" text"</string>
   <string name="morphe_settings_in_sidebar_title">Morphe 설정 표시하기</string>
   <string name="morphe_settings_in_sidebar_summary">사이드바 상단에 Morphe 설정을 표시합니다</string>
   <!-- layout.sidepanel.postSidePanelPatch -->
+  <string name="morphe_post_bottom_sheet_title">게시물 바텀 시트</string>
+  <string name="morphe_post_bottom_sheet_summary">화면 너비가 좁은 경우, 게시물이 피드 위에 시트 형태로 열립니다. 게시물 상단을 아래로 스와이프하거나 피드를 탭하여 닫으세요</string>
   <string name="morphe_post_side_panel_title">게시물 사이드 패널</string>
   <string name="morphe_post_side_panel_summary">와이드 태블릿 화면에서는 게시물이 피드 옆의 패널에서 열립니다</string>
   <string name="morphe_post_side_panel_dim_title">피드 어둡게 하기</string>
@@ -498,6 +508,9 @@ Second \"item\" text"</string>
   <string name="morphe_video_background_pause">일시 정지</string>
   <!-- layout.videosforyou.hideVideosForYouShelfPatch -->
   <string name="morphe_hide_videos_for_you_shelf_title">\'맞춤 동영상\' 선반 숨기기</string>
+  <!-- layout.volumekeys.volumeKeyNavigationPatch -->
+  <string name="morphe_volume_key_navigation_title">볼륨 키 탐색</string>
+  <string name="morphe_volume_key_navigation_summary">피드에서는 볼륨 낮추기 키로 다음 게시물로 이동하고, 볼륨 높이기 키로 이전 게시물로 이동합니다. 게시물 페이지에서는 키를 사용하여 최상위 댓글 간에 이동하며, 오디오나 비디오 재생 중에는 볼륨을 조절합니다</string>
   <!-- misc.appicon.appIconPatch -->
   <string name="morphe_app_icon_choose_title">앱 아이콘 선택</string>
   <string name="morphe_app_icon_default">기본값</string>

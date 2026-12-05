@@ -64,6 +64,9 @@ Second \"item\" text"</string>
   <!-- layout.backtoexit.disableRefreshOnBackPatch -->
   <string name="morphe_disable_refresh_on_back_title">बाहर निकलने के लिए बैक पर रिफ्रेश अक्षम करें</string>
   <string name="morphe_disable_refresh_on_back_summary">होम फीड पर बैक करने से अब यह ऊपर स्क्रॉल नहीं होगा और न ही रीलोड होगा। ऐप छोड़ने के लिए दो बार बैक दबाएं</string>
+  <!-- layout.exithint.hideExitHintPatch -->
+  <string name="morphe_hide_exit_hint_title">एक्जिट हिंट छिपाएं</string>
+  <string name="morphe_hide_exit_hint_summary">होम फीड पर बैक करने पर अब \"बाहर निकलने के लिए फिर से स्वाइप करें\" हिंट नहीं दिखाई देगा। ऐप छोड़ने के लिए दो बार बैक दबाएं</string>
   <!-- layout.bottombar.disableBottomBarAutoHidePatch -->
   <string name="morphe_disable_bottom_bar_auto_hide_title">स्क्रॉल करते समय बार को दिखाई देता रखें</string>
   <string name="morphe_disable_bottom_bar_auto_hide_summary">स्क्रॉल करते समय बॉटम नेविगेशन बार को दिखाई देता रखता है</string>
@@ -144,6 +147,9 @@ Second \"item\" text"</string>
   <!-- layout.fullwidth.fullWidthFeedMediaPatch -->
   <string name="morphe_full_width_feed_media_title">फ़ीड मीडिया की पूर्ण चौड़ाई</string>
   <string name="morphe_full_width_feed_media_summary">बिना साइड पैडिंग और गोल कोनों के, फ़ीड और पोस्ट विवरण में छवियों और वीडियो को किनारे से किनारे तक दिखाता है</string>
+  <!-- layout.collapsedheaders.collapsedHeadersPatch -->
+  <string name="morphe_collapsed_page_headers_title">Collapsed पेज हेडर</string>
+  <string name="morphe_collapsed_page_headers_summary">कम्युनिटीज़, कस्टम फ़ीड और प्रोफ़ाइल टॉप बार में हेडर के सिमटने के साथ खुलते हैं। इसे देखने के लिए ऊपर स्क्रॉल करें</string>
   <!-- layout.glassnav.glassNavigationBarPatch -->
   <string name="morphe_glass_navigation_bar_screen_summary_on">चालू करें</string>
   <string name="morphe_glass_navigation_bar_screen_summary_off">बंद</string>
@@ -369,6 +375,8 @@ Second \"item\" text"</string>
   <!-- layout.sidebar.customFeedsSidebarRowPatch -->
   <string name="morphe_custom_feeds_sidebar_row_title">कस्टम फीड्स को अपनी अलग पंक्ति के रूप में दिखाएं</string>
   <string name="morphe_custom_feeds_sidebar_row_summary">कस्टम फीड्स को समुदायों से हटाकर पसंदीदा के ऊपर अपनी अलग पंक्ति में ले जाता है</string>
+  <string name="morphe_custom_feeds_sidebar_section_title">Custom Feeds को इसके अपने सेक्शन के रूप में दिखाएं</string>
+  <string name="morphe_custom_feeds_sidebar_section_summary">Custom Feeds को Communities से हटाकर Favorites के ऊपर इसके अपने कोलैप्सिबल सेक्शन में ले जाता है, जिसमें आपके प्रत्येक कस्टम फीड के लिए एक रो होती है। लिस्ट को भरने के लिए एक बार Custom Feeds खोलें</string>
   <!-- layout.sidebar.hideSidebarComponentsPatch -->
   <string name="morphe_hide_about_shelf_title">अबाउट शेल्फ़ छिपाएँ</string>
   <string name="morphe_hide_discover_communities_shelf_title">\'कम्युनिटीज़ खोजें\' शेल्फ़ छिपाएँ</string>
@@ -383,6 +391,8 @@ Second \"item\" text"</string>
   <string name="morphe_settings_in_sidebar_title">Morphe सेटिंग्स दिखाएँ</string>
   <string name="morphe_settings_in_sidebar_summary">साइडबार के शीर्ष पर Morphe सेटिंग्स दिखाता है</string>
   <!-- layout.sidepanel.postSidePanelPatch -->
+  <string name="morphe_post_bottom_sheet_title">पोस्ट बॉटम शीट</string>
+  <string name="morphe_post_bottom_sheet_summary">संकीर्ण स्क्रीन पर, पोस्ट फ़ीड के ऊपर एक शीट में खुलते हैं। इसे बंद करने के लिए, पोस्ट के शीर्ष पर नीचे की ओर स्वाइप करें, या फ़ीड पर टैप करें</string>
   <string name="morphe_post_side_panel_title">पोस्ट साइड पैनल</string>
   <string name="morphe_post_side_panel_summary">चौड़ी टैबलेट स्क्रीन पर, पोस्ट फ़ीड के बगल में एक पैनल में खुलते हैं</string>
   <string name="morphe_post_side_panel_dim_title">फ़ीड डिमिंग</string>
@@ -498,6 +508,9 @@ Second \"item\" text"</string>
   <string name="morphe_video_background_pause">रोकें</string>
   <!-- layout.videosforyou.hideVideosForYouShelfPatch -->
   <string name="morphe_hide_videos_for_you_shelf_title">\'आपके लिए वीडियो\' शेल्फ छुपाएं</string>
+  <!-- layout.volumekeys.volumeKeyNavigationPatch -->
+  <string name="morphe_volume_key_navigation_title">वॉल्यूम की नेविगेशन</string>
+  <string name="morphe_volume_key_navigation_summary">फीड्स पर, वॉल्यूम डाउन अगले पोस्ट पर जाता है और वॉल्यूम अप पिछले पोस्ट पर। पोस्ट के पेज पर, ये कीज़ टॉप-लेवल कमेंट्स के बीच जंप करती हैं, और ऑडियो या वीडियो चलने के दौरान वॉल्यूम बदलती हैं</string>
   <!-- misc.appicon.appIconPatch -->
   <string name="morphe_app_icon_choose_title">ऐप आइकन चुनें</string>
   <string name="morphe_app_icon_default">डिफ़ॉल्ट</string>

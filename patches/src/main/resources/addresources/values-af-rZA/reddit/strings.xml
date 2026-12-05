@@ -64,6 +64,9 @@ Second \"item\" text"</string>
   <!-- layout.backtoexit.disableRefreshOnBackPatch -->
   <string name="morphe_disable_refresh_on_back_title">Deaktiveer verfris by terug om uit te gaan</string>
   <string name="morphe_disable_refresh_on_back_summary">Terug op die tuisvoerblad skuif nie meer na bo en herlaai nie. Druk terug twee keer om die toepassing te verlaat</string>
+  <!-- layout.exithint.hideExitHintPatch -->
+  <string name="morphe_hide_exit_hint_title">Versteek uitgangswenk</string>
+  <string name="morphe_hide_exit_hint_summary">Terug op die tuisvoerlys wys nie meer die \"vee weer om uit te gaan\"-wenk nie. Druk terug twee keer om die toepassing te verlaat</string>
   <!-- layout.bottombar.disableBottomBarAutoHidePatch -->
   <string name="morphe_disable_bottom_bar_auto_hide_title">Hou balk sigbaar terwyl jy rollees</string>
   <string name="morphe_disable_bottom_bar_auto_hide_summary">Hou die onderste navigasiebalk sigbaar terwyl jy rollees</string>
@@ -144,6 +147,9 @@ Second \"item\" text"</string>
   <!-- layout.fullwidth.fullWidthFeedMediaPatch -->
   <string name="morphe_full_width_feed_media_title">Volle breedte-voermedia</string>
   <string name="morphe_full_width_feed_media_summary">Wys beelde en video\'s van rand tot rand in die voer en posbesonderhede, sonder sy-opvulling en afgeronde hoeke</string>
+  <!-- layout.collapsedheaders.collapsedHeadersPatch -->
+  <string name="morphe_collapsed_page_headers_title">Ingeklapte bladsy-opskrifte</string>
+  <string name="morphe_collapsed_page_headers_summary">Gemeenskappe, pasgemaakte feeds en profiele open met die opskrif ingeklap in die boonste balk. Rول op om dit te wys</string>
   <!-- layout.glassnav.glassNavigationBarPatch -->
   <string name="morphe_glass_navigation_bar_screen_summary_on">Aan</string>
   <string name="morphe_glass_navigation_bar_screen_summary_off">Af</string>
@@ -369,6 +375,8 @@ Second \"item\" text"</string>
   <!-- layout.sidebar.customFeedsSidebarRowPatch -->
   <string name="morphe_custom_feeds_sidebar_row_title">Wys Pasgemaakte Feeds as sy eie ry</string>
   <string name="morphe_custom_feeds_sidebar_row_summary">Skuif Pasgemaakte Feeds uit Gemeenskappe na sy eie ry bo Gunstelinge</string>
+  <string name="morphe_custom_feeds_sidebar_section_title">Wys Pasgemaakte Voere as sy eie afdeling</string>
+  <string name="morphe_custom_feeds_sidebar_section_summary">Skuif Pasgemaakte Voere uit Gemeenskappe na sy eie inklapbare afdeling bokant Gunstelinge, met \'n ry vir elk van jou pasgemaakte voere. Maak Pasgemaakte Voere een keer oop om die lys te vul</string>
   <!-- layout.sidebar.hideSidebarComponentsPatch -->
   <string name="morphe_hide_about_shelf_title">Verberg Inligting-rak</string>
   <string name="morphe_hide_discover_communities_shelf_title">Verberg \"Ontdek gemeenskappe\" rak</string>
@@ -383,6 +391,8 @@ Second \"item\" text"</string>
   <string name="morphe_settings_in_sidebar_title">Wys Morphe-instellings</string>
   <string name="morphe_settings_in_sidebar_summary">Wys die Morphe-instellings bo-aan die sybalk</string>
   <!-- layout.sidepanel.postSidePanelPatch -->
+  <string name="morphe_post_bottom_sheet_title">Plasing-onderblad</string>
+  <string name="morphe_post_bottom_sheet_summary">Op nouer skerms open plasings in \'n blad bo-oor die feed. Vee afwaarts by die bokant van \'n plasing, of tik op die feed, om dit te sluit</string>
   <string name="morphe_post_side_panel_title">Plasing sypaneel</string>
   <string name="morphe_post_side_panel_summary">Op wye tablet-skerms open plasings in \'n paneel langs die feed</string>
   <string name="morphe_post_side_panel_dim_title">Voer-dimming</string>
@@ -498,6 +508,9 @@ Dit kan nie in die toepassing afgeskakel word nie. Slegs die skoonmaak van toepa
   <string name="morphe_video_background_pause">Pause</string>
   <!-- layout.videosforyou.hideVideosForYouShelfPatch -->
   <string name="morphe_hide_videos_for_you_shelf_title">Steek \'Video s vir jou\'-rak weg</string>
+  <!-- layout.volumekeys.volumeKeyNavigationPatch -->
+  <string name="morphe_volume_key_navigation_title">Volume-sleutelnavigasie</string>
+  <string name="morphe_volume_key_navigation_summary">Op feeds gaan volume-af na die volgende plasing en volume-op na die vorige een. Op \'n plasing se bladsy spring die sleutels tussen topvlak-kommentare, en verander die volume terwyl oudio of video speel</string>
   <!-- misc.appicon.appIconPatch -->
   <string name="morphe_app_icon_choose_title">Kies program-ikoon</string>
   <string name="morphe_app_icon_default">Verstek</string>
