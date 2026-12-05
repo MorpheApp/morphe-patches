@@ -132,6 +132,7 @@ public final class MusicGlassMiniplayer {
     private static WeakReference<View> clippedTimeBar = new WeakReference<>(null);
     private static final Map<View, Boolean> movedArtworks = new WeakHashMap<>();
     private static final Map<View, Float> appliedArtworkTranslationYs = new WeakHashMap<>();
+    private static final Map<ViewGroup, Boolean> clippedParents = new WeakHashMap<>();
     private static float appliedMiniplayerTranslationY;
     private static WeakReference<View> currentPlayerPage = new WeakReference<>(null);
     private static final Rect playerClip = new Rect();
@@ -467,6 +468,26 @@ public final class MusicGlassMiniplayer {
         return view.getLayoutDirection() == View.LAYOUT_DIRECTION_RTL;
     }
 
+    private static void disableParentClipping(View miniplayer, @Nullable View playerPage) {
+        int depth = 0;
+        for (ViewParent parent = miniplayer.getParent();
+             parent instanceof ViewGroup group && depth < 4;
+             parent = group.getParent(), depth++) {
+            if (group.getClipChildren()) {
+                clippedParents.put(group, Boolean.TRUE);
+                group.setClipChildren(false);
+            }
+            if (group == playerPage) break;
+        }
+    }
+
+    private static void restoreParentClipping() {
+        for (Map.Entry<ViewGroup, Boolean> entry : clippedParents.entrySet()) {
+            entry.getKey().setClipChildren(entry.getValue());
+        }
+        clippedParents.clear();
+    }
+
     /**
      * Styles the artwork, the buttons and the progress bar for the collapsed player.
      */
@@ -480,6 +501,12 @@ public final class MusicGlassMiniplayer {
         final float artworkRadius = getArtworkRadius(cardRadius, artworkPadding);
         final int horizontalInset = getHorizontalInset(miniplayer);
         final boolean rtl = isRtl(miniplayer);
+
+        if (merged) {
+            disableParentClipping(miniplayer, playerPage);
+        } else {
+            restoreParentClipping();
+        }
 
         // When merged at the bottom, translate the collapsed miniplayer down so its bottom meets
         // the nav capsule seamlessly.
@@ -818,6 +845,8 @@ public final class MusicGlassMiniplayer {
     private static void restore() {
         if (!styled) return;
         styled = false;
+
+        restoreParentClipping();
 
         for (Map.Entry<View, ViewOutlineProvider> entry : artworkOutlines.entrySet()) {
             View artwork = entry.getKey();
