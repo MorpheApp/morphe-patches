@@ -7,7 +7,7 @@
 
 package app.morphe.patches.reddit.font
 
-import app.morphe.patcher.extensions.InstructionExtensions.addInstructionsWithLabels
+import app.morphe.patcher.extensions.InstructionExtensions.addInstructions
 import app.morphe.patcher.patch.patch
 import app.morphe.patches.reddit.misc.settings.settingsPatch
 import app.morphe.patches.reddit.shared.Constants.COMPATIBILITY_REDDIT
@@ -31,7 +31,7 @@ val customFontPatch = patch(
     execute {
         val targetMethod = resolveTypefaceCompatCreateFromResourcesFontFileTarget()
 
-        targetMethod.method.addInstructionsWithLabels(
+        targetMethod.method.addInstructions(
             0,
             when (targetMethod.variant) {
                 TypefaceCompatCreateFromResourcesFontFileVariant.LEGACY_STATIC ->

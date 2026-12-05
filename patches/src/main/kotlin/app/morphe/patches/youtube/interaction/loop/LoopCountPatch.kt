@@ -9,7 +9,6 @@ package app.morphe.patches.youtube.interaction.loop
 
 import app.morphe.patcher.extensions.InstructionExtensions.addInstruction
 import app.morphe.patcher.extensions.InstructionExtensions.addInstructions
-import app.morphe.patcher.extensions.InstructionExtensions.addInstructionsWithLabels
 import app.morphe.patcher.patch.patch
 import app.morphe.patcher.util.addPatchInterface
 import app.morphe.patches.shared.misc.settings.preference.NonInteractivePreference
@@ -50,7 +49,7 @@ val loopCountPatch = patch(
     compatibleWith(COMPATIBILITY_YOUTUBE)
 
     execute {
-        PreferenceScreen.PLAYER.addPreferences(
+        PreferenceScreen.PLAYER_AUTOPLAY.addPreferences(
             // A screen of its own, so the loop count settings are not sorted between the loop video settings.
             PreferenceScreenPreference(
                 key = "morphe_loop_count_screen",
@@ -87,7 +86,7 @@ val loopCountPatch = patch(
                 it.originalMethod
             )
 
-            it.method.addInstructionsWithLabels(
+            it.method.addInstructions(
                 0,
                 """
                     invoke-static { p0 }, $EXTENSION_CLASS->closeMenu($EXTENSION_MENU_INTERFACE)Z

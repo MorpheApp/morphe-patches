@@ -156,7 +156,7 @@ final class BottomBarSwipeGesture implements WindowTouchInterceptor.TouchHandler
         View view = viewRef.get();
         if (view == null || !view.isShown()
                 // Wide windows have a side rail instead of a bottom bar.
-                || GlassNavigationBarPatch.getScreenWidthDp() >= GlassNavigationBarPatch.SIDE_RAIL_MIN_WIDTH_DP
+                || GlassNavigationBarPatch.isWideWindow()
                 || !DisableBottomBarAutoHidePatch.isBottomNavShownOnScreen()
                 || DisableBottomBarAutoHidePatch.getLastShownFraction()
                 < DisableBottomBarAutoHidePatch.NAV_BAR_FULLY_SHOWN) {

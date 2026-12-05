@@ -1,6 +1,8 @@
 <?xml version="1.0" encoding="utf-8"?>
 <!-- Shared with YouTube and YT Music -->
 <!--
+    Copyright 2026 Morphe.
+    https://github.com/MorpheApp/morphe-patches
 
     Strings with new lines must be raw strings where they're wrapped in quotes and new lines are not encoded.
     Raw strings still require escaping embedded double quotes but escaping embedded single quotes is optional.
@@ -131,6 +133,40 @@ Second \"item\" text"</string>
   <string name="morphe_spoof_video_streams_client_type_title">ໄຄລຽນເລີ່ມຕົ້ນ</string>
   <string name="morphe_spoof_video_streams_player_js_quack_title">ໃຊ້ QuackJS</string>
   <string name="morphe_spoof_video_streams_player_js_quack_summary">ໃຊ້ QuackJS ແທນ yt-dlp-ejs (WebView) ສຳລັບການຖອດລະຫັດ</string>
+  <string name="morphe_spoof_video_streams_player_js_scriptlets_title">ສະຄຣິບເລັດຂອງ JavaScript engine</string>
+  <string name="morphe_spoof_video_streams_player_js_scriptlets_summary">"ໂຄ້ດ JavaScript ທີ່ເຮັດວຽກໃນ JavaScript engine ຂອງ WebView (V8), ກ່ອນທີ່ JavaScript ຂອງເຄື່ອງຫຼິ້ນຈະຖືກໂຫລດ
+
+Engine ຈະຖອດລະຫັດພຽງແຕ່ສະຕີມວິດີໂອຂອງລູກຄ້າທີ່ຕ້ອງການເທົ່ານັ້ນ"</string>
+  <!-- Translate only the lines that start with //, the other lines are code. -->
+  <string name="morphe_spoof_video_streams_player_js_scriptlets_failed">ສະຄຣິບເລັດຂອງ JavaScript engine ລົ້ມເຫຼວ: %s</string>
+  <string name="morphe_spoof_video_streams_website_scriptlets_title">ສະຄຣິບເລັດຂອງໜ້າເວັບໄຊ</string>
+  <string name="morphe_spoof_video_streams_website_scriptlets_summary">"ໂຄ້ດ JavaScript ທີ່ເຮັດວຽກໃນໜ້າເວັບໄຊທີ່ໄຄລຽນ Web ແລະ Mobile Web ເປີດເພື່ອຮັບເຊດຊັນການສະຕີມ, ເມື່ອໜ້າເວັບເລີ່ມໂຫຼດ
+
+ຂໍ້ຜິດພາດສາມາດເຮັດໃຫ້ການສະຕີມວິດີໂອຂອງໄຄລຽນເຫຼົ່ານີ້ຢຸດລົງ"</string>
+  <!-- Translate only the lines that start with //, the other lines are code. -->
+  <string name="morphe_spoof_video_streams_website_scriptlets_hint">"// ເຮັດວຽກຄັ້ງດຽວໃນແຕ່ລະໜ້າ, ເມື່ອໜ້າເວັບເລີ່ມໂຫຼດ, ກ່ອນເຄື່ອງຫຼິ້ນຂອງໜ້າເວັບ
+// ຂໍ້ຜິດພາດຈະຖືກສະແດງໃນການແຈ້ງເຕືອນແບບ toast. ໃຫ້ເລີ່ມແອັບໃໝ່ຫຼັງຈາກການປ່ຽນແປງ
+
+// Set a value before the player of the page reads it
+Object.defineProperty(window, 'exampleFlag', { value: false });
+
+// Wrap a function of the page, such as its network requests
+const pageFetch = window.fetch;
+window.fetch = function (input, init) {
+  return pageFetch.apply(this, arguments);
+};
+
+// Change the data the page reads
+const parse = JSON.parse;
+JSON.parse = function (text, reviver) {
+  return parse.apply(this, arguments);
+};
+
+// Run code once the page is loaded. console.error is shown in the debug log
+document.addEventListener('DOMContentLoaded', () =&gt; {
+  console.error(document.title);
+});"</string>
+  <string name="morphe_spoof_video_streams_website_scriptlets_failed">ສະຄຣິບເລັດຂອງໜ້າເວັບໄຊລົ້ມເຫຼວ: %s</string>
   <!-- Ensure this translation matches the translation of morphe_spoof_video_streams_no_clients_suggest_vr_toast -->
   <string name="morphe_spoof_video_streams_sign_in_android_vr_about_title">ການລົງຊື່ເຂົ້າໃຊ້ \'Android VR\'</string>
   <string name="morphe_spoof_video_streams_sign_in_android_vr_about_summary">\'Android VR\' ຮຽກຮ້ອງໃຫ້ມີການລົງຊື່ເຂົ້າໃຊ້ແຍກຕ່າງຫາກ. ແຕະບ່ອນນີ້ເພື່ອດຳເນີນການຕໍ່</string>
@@ -403,6 +439,24 @@ ID ຂອງວິດີໂອທີ່ທ່ານເບິ່ງຈະຖື�
   <string name="morphe_navigation_bar_screen_summary">ເລືອກປຸ່ມທີ່ຈະໃຫ້ສະແດງໃນແຖບນຳທາງດ້ານລຸ່ມ</string>
   <string name="morphe_toolbar_screen_title">ແຖບເຄື່ອງມື</string>
   <string name="morphe_toolbar_screen_summary">ເລືອກສ່ວນປະກອບທີ່ຈະໃຫ້ສະແດງໃນແຖບເຄື່ອງມື</string>
+  <!-- misc.settings.settingsPatch -->
+  <string name="morphe_settings_group_content_title">ເນື້ອຫາ</string>
+  <string name="morphe_settings_group_playback_title">ການຫຼິ້ນ</string>
+  <string name="morphe_settings_group_integrations_title">ການເຊື່ອມຕໍ່</string>
+  <string name="morphe_settings_group_app_title">ແອັບ</string>
+  <string name="morphe_comments_screen_title">ຄວາມຄິດເຫັນ</string>
+  <string name="morphe_feed_screen_title">ຟີດ</string>
+  <string name="morphe_player_screen_title">ເຄື່ອງຫຼິ້ນ</string>
+  <string name="morphe_video_screen_title">ວິດີໂອ</string>
+  <string name="morphe_general_title">ທົ່ວໄປ</string>
+  <string name="morphe_navigation_screen_title">ການນຳທາງ</string>
+  <string name="morphe_privacy_screen_title">ຄວາມເປັນສ່ວນຕົວ &amp; ລິ້ງ</string>
+  <string name="morphe_morphe_settings_screen_title">ການຕັ້ງຄ່າ &amp; ການສຳຮອງຂໍ້ມູນ</string>
+  <string name="morphe_settings_search_bar_title">ສະແດງແຖບຄົ້ນຫາໃນການຕັ້ງຄ່າ</string>
+  <string name="morphe_settings_search_bar_summary">ໜ້າການຕັ້ງຄ່າຈະສະແດງແຖບຄົ້ນຫາພ້ອມກັບປຸ່ມ ພາສາ ແລະ ກ່ຽວກັບ, ແທນທີ່ຈະເປັນຊື່ການຕັ້ງຄ່າ ແລະ ປຸ່ມຄົ້ນຫາ</string>
+  <string name="morphe_video_quality_category_title">ຄຸນນະພາບ</string>
+  <string name="morphe_video_audio_category_title">ສຽງ</string>
+  <string name="morphe_video_picture_category_title">ຮູບພາບ</string>
   <!-- Shared strings -->
   <string name="morphe_duration_1s">1 ວິນາທີ</string>
   <string name="morphe_duration_2s">2 ວິນາທີ</string>
@@ -423,13 +477,8 @@ ID ຂອງວິດີໂອທີ່ທ່ານເບິ່ງຈະຖື�
   <string name="morphe_change_start_page_entry_subscriptions">ການຕິດຕາມ</string>
   <string name="morphe_change_start_page_title">ໜ້າເລີ່ມຕົ້ນ</string>
   <string name="morphe_action_buttons_screen_title">ປຸ່ມການເຮັດວຽກ</string>
-  <string name="morphe_comments_screen_title">ຄວາມຄິດເຫັນ</string>
-  <string name="morphe_feed_screen_title">ຟີດ</string>
   <string name="morphe_flyout_menu_screen_title">ເມນູ Flyout</string>
-  <string name="morphe_general_title">ທົ່ວໄປ</string>
   <string name="morphe_miniplayer_screen_title">ເຄື່ອງຫຼິ້ນຂະໜາດນ້ອຍ</string>
-  <string name="morphe_player_screen_title">ເຄື່ອງຫຼິ້ນ</string>
-  <string name="morphe_video_screen_title">ວິດີໂອ</string>
   <string name="morphe_appearance_title">ຮູບລັກສະນະ</string>
   <string name="morphe_cancel">ຍົກເລີກ</string>
   <string name="morphe_comments_screen_summary">ເລືອກສ່ວນປະກອບທີ່ຈະໃຫ້ສະແດງໃນພາກສ່ວນຄຳຄິດເຫັນ</string>

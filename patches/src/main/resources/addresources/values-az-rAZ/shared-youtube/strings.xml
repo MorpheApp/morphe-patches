@@ -1,6 +1,8 @@
 <?xml version="1.0" encoding="utf-8"?>
 <!-- Shared with YouTube and YT Music -->
 <!--
+    Copyright 2026 Morphe.
+    https://github.com/MorpheApp/morphe-patches
 
     Strings with new lines must be raw strings where they're wrapped in quotes and new lines are not encoded.
     Raw strings still require escaping embedded double quotes but escaping embedded single quotes is optional.
@@ -131,6 +133,40 @@ YouTube Premium istifadəçisisinizsə, bu tənzimləmə tələb olunmaya bilər
   <string name="morphe_spoof_video_streams_client_type_title">İlkin qəbuledici</string>
   <string name="morphe_spoof_video_streams_player_js_quack_title">QuackJS İstifadə Et</string>
   <string name="morphe_spoof_video_streams_player_js_quack_summary">Deobfuscation üçün yt-dlp-ejs (WebView) əvəzinə QuackJS istifadə et</string>
+  <string name="morphe_spoof_video_streams_player_js_scriptlets_title">JavaScript mühərriki skriptletləri</string>
+  <string name="morphe_spoof_video_streams_player_js_scriptlets_summary">"Player-in JavaScript faylı yüklənməzdən əvvəl WebView-in JavaScript mühərrikində (V8) işləyən JavaScript kodu
+
+Mühərrik yalnız buna ehtiyacı olan müştərilərin video axınlarını obfuskasiyadan təmizləyir"</string>
+  <!-- Translate only the lines that start with //, the other lines are code. -->
+  <string name="morphe_spoof_video_streams_player_js_scriptlets_failed">JavaScript mühərriki skriptletləri uğursuz oldu: %s</string>
+  <string name="morphe_spoof_video_streams_website_scriptlets_title">Veb-sayt səhifə skriptletləri</string>
+  <string name="morphe_spoof_video_streams_website_scriptlets_summary">"Veb və Mobil Veb kliyentləri strim sessiyasını əldə etmək üçün açdıqları vebsayt səhifəsində, səhifə yüklənməyə başlayanda icra olunan JavaScript kodu
+
+Xəta bu kliyentlərin video axınlarını dayandıra bilər"</string>
+  <!-- Translate only the lines that start with //, the other lines are code. -->
+  <string name="morphe_spoof_video_streams_website_scriptlets_hint">"// Səhifə yüklənməyə başlayanda, səhifənin pleyerindən əvvəl hər səhifədə bir dəfə icra olunur
+// Xəta bildirişdə göstərilir. Dəyişiklikdən sonra tətbiqi yenidən başladın
+
+// Səhifənin pleyeri onu oxumazdan əvvəl dəyər təyin edin
+Object.defineProperty(window, 'exampleFlag', { value: false });
+
+// Səhifənin funksiyasını, məsələn, şəbəkə sorğularını bükün
+const pageFetch = window.fetch;
+window.fetch = function (input, init) {
+  return pageFetch.apply(this, arguments);
+};
+
+// Səhifənin oxuduğu məlumatları dəyişdirin
+const parse = JSON.parse;
+JSON.parse = function (text, reviver) {
+  return parse.apply(this, arguments);
+};
+
+// Səhifə yükləndikdən sonra kodu icra edin. console.error sazlama loqunda göstərilir
+document.addEventListener('DOMContentLoaded', () =&gt; {
+  console.error(document.title);
+});"</string>
+  <string name="morphe_spoof_video_streams_website_scriptlets_failed">Vebsayt səhifəsi skriptletləri uğursuz oldu: %s</string>
   <!-- Ensure this translation matches the translation of morphe_spoof_video_streams_no_clients_suggest_vr_toast -->
   <string name="morphe_spoof_video_streams_sign_in_android_vr_about_title">\'Android VR\' girişi</string>
   <string name="morphe_spoof_video_streams_sign_in_android_vr_about_summary">\'Android VR\' ayrıca giriş tələb edir. Davam etmək üçün buraya toxun</string>
@@ -403,6 +439,24 @@ Sonradan qapadılarsa, UI səhvlərin önləmək üçün tətbiq məlumatların 
   <string name="morphe_navigation_bar_screen_summary">Aşağı fəaliyyət zolağında hansı düymələr görünür seç</string>
   <string name="morphe_toolbar_screen_title">Alət cərgəsi</string>
   <string name="morphe_toolbar_screen_summary">Alət cərgəsində hansı elementlər görünür seç</string>
+  <!-- misc.settings.settingsPatch -->
+  <string name="morphe_settings_group_content_title">Məzmun</string>
+  <string name="morphe_settings_group_playback_title">Oxutma</string>
+  <string name="morphe_settings_group_integrations_title">İnteqrasiyalar</string>
+  <string name="morphe_settings_group_app_title">Tətbiq</string>
+  <string name="morphe_comments_screen_title">Şərhlər</string>
+  <string name="morphe_feed_screen_title">Axın</string>
+  <string name="morphe_player_screen_title">Oynadıcı</string>
+  <string name="morphe_video_screen_title">Video</string>
+  <string name="morphe_general_title">Ümumi</string>
+  <string name="morphe_navigation_screen_title">Naviqasiya</string>
+  <string name="morphe_privacy_screen_title">Məxfilik &amp; keçidlər</string>
+  <string name="morphe_morphe_settings_screen_title">Ayarlar &amp; nüsxələmə</string>
+  <string name="morphe_settings_search_bar_title">Ayarlarda axtarış panelini göstər</string>
+  <string name="morphe_settings_search_bar_summary">Ayarlar ekranında tənzimləmələrin adı və axtarış düyməsi əvəzinə, Dil və Haqqında düymələri olan axtarış paneli göstərilir</string>
+  <string name="morphe_video_quality_category_title">Keyfiyyət</string>
+  <string name="morphe_video_audio_category_title">Səs</string>
+  <string name="morphe_video_picture_category_title">Şəkil</string>
   <!-- Shared strings -->
   <string name="morphe_duration_1s">1 saniyə</string>
   <string name="morphe_duration_2s">2 saniyə</string>
@@ -423,13 +477,8 @@ Sonradan qapadılarsa, UI səhvlərin önləmək üçün tətbiq məlumatların 
   <string name="morphe_change_start_page_entry_subscriptions">Abunəliklər</string>
   <string name="morphe_change_start_page_title">Başlanğıc səhifəsi</string>
   <string name="morphe_action_buttons_screen_title">Fəaliyyət düymələri</string>
-  <string name="morphe_comments_screen_title">Şərhlər</string>
-  <string name="morphe_feed_screen_title">Axın</string>
   <string name="morphe_flyout_menu_screen_title">Açılan pəncərə menyusu</string>
-  <string name="morphe_general_title">Ümumi</string>
   <string name="morphe_miniplayer_screen_title">Kiçik oynadıcı</string>
-  <string name="morphe_player_screen_title">Oynadıcı</string>
-  <string name="morphe_video_screen_title">Video</string>
   <string name="morphe_appearance_title">Görünüş</string>
   <string name="morphe_cancel">Ləğv et</string>
   <string name="morphe_comments_screen_summary">Şərhlər bölməsində hansı elementlər görünür seç</string>

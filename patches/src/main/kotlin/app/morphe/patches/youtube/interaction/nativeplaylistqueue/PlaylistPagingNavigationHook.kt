@@ -9,11 +9,9 @@ package app.morphe.patches.youtube.interaction.nativeplaylistqueue
 
 import app.morphe.patcher.patch.classDefBy
 import app.morphe.patcher.patch.mutableClassDefBy
+import app.morphe.patcher.util.addInstructionsAtControlFlowLabel
 import app.morphe.patcher.util.addMethod
 import app.morphe.patcher.util.addPatchInterface
-import app.morphe.patcher.util.cloneParameters
-import app.morphe.patcher.util.findFreeRegister
-import app.morphe.util.addInstructionsAtControlFlowLabel
 import com.android.tools.smali.dexlib2.AccessFlags
 import com.android.tools.smali.dexlib2.iface.reference.FieldReference
 import com.android.tools.smali.dexlib2.iface.reference.MethodReference
@@ -43,17 +41,15 @@ internal fun installPlaylistPagingNavigation(
         "patch_resumePlaylistNavigation",
         navigate
     )
-    var dispatch = owner.methods.single { it.name == navigate.name && it.parameterTypes == navigate.parameterTypes }
+    val dispatch = owner.methods.single { it.name == navigate.name && it.parameterTypes == navigate.parameterTypes }
     // Shared autoplay/loop hooks can also prepend guards. Replaying the original
     // method rechecks those settings; this hook never substitutes a manual intent.
-    dispatch = dispatch.cloneParameters()
-    val result = dispatch.findFreeRegister(0)
     dispatch.addInstructionsAtControlFlowLabel(
         0,
         """
             invoke-static/range {p0 .. p1}, $EXTENSION_CLASS->deferPlaylistNavigation(${NAVIGATOR}Ljava/lang/Object;)Z
-            move-result v$result
-            if-eqz v$result, :native_navigation
+            move-result t0
+            if-eqz t0, :native_navigation
             return-void
 
             :native_navigation
@@ -95,17 +91,15 @@ internal fun installPlaylistPagingSequence(
         """
     )
     for ((method, returnsAvailability) in listOf(descriptor to false, commit to false, availability to true)) {
-        val target = method.cloneParameters()
-        val result = target.findFreeRegister(0)
         // Use a small bridge so the original receiver/request survive register reuse.
-        target.addInstructionsAtControlFlowLabel(
+        method.addInstructionsAtControlFlowLabel(
             0,
             """
                 invoke-virtual/range {p0 .. p1}, $queueType->patch_isPlaylistBoundary($requestType)Z
-                move-result v$result
-                if-eqz v$result, :native_target
-                const/4 v$result, ${if (returnsAvailability) "0x2" else "0x0"}
-                ${if (returnsAvailability) "return" else "return-object"} v$result
+                move-result t0
+                if-eqz t0, :native_target
+                const/4 t0, ${if (returnsAvailability) "0x2" else "0x0"}
+                ${if (returnsAvailability) "return" else "return-object"} t0
 
                 :native_target
                 nop

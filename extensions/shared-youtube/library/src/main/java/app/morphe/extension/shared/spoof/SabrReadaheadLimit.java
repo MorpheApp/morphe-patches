@@ -33,15 +33,17 @@ import app.morphe.extension.shared.Logger;
  * the media that is received, and is never more than the readahead of the player config of the app.
  */
 final class SabrReadaheadLimit {
-    private static final int PART_MEDIA_HEADER = 20;
-    private static final int PART_NEXT_REQUEST_POLICY = 35;
+    static final int PART_MEDIA_HEADER = 20;
+    static final int PART_NEXT_REQUEST_POLICY = 35;
 
-    private static final int MEDIA_HEADER_ITAG_FIELD = 3;
-    private static final int MEDIA_HEADER_DURATION_MS_FIELD = 12;
+    static final int MEDIA_HEADER_ITAG_FIELD = 3;
+    static final int MEDIA_HEADER_START_MS_FIELD = 11;
+    static final int MEDIA_HEADER_DURATION_MS_FIELD = 12;
     private static final int MEDIA_HEADER_CONTENT_LENGTH_FIELD = 14;
 
-    private static final int POLICY_TARGET_AUDIO_READAHEAD_MS_FIELD = 1;
-    private static final int POLICY_TARGET_VIDEO_READAHEAD_MS_FIELD = 2;
+    static final int POLICY_TARGET_AUDIO_READAHEAD_MS_FIELD = 1;
+    static final int POLICY_TARGET_VIDEO_READAHEAD_MS_FIELD = 2;
+    static final int POLICY_BACKOFF_TIME_MS_FIELD = 4;
 
     /**
      * Memory that the media buffered ahead can use: a part of the maximum heap size, up to 100 MB,

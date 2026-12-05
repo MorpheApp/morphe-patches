@@ -26,8 +26,10 @@ import java.util.List;
 
 import app.morphe.extension.shared.Logger;
 import app.morphe.extension.shared.Utils;
-import app.morphe.extension.shared.settings.Setting;
 import app.morphe.extension.shared.patches.VideoFormat.FormatInterface;
+import app.morphe.extension.shared.settings.Setting;
+import app.morphe.extension.youtube.patches.captions.CaptionViewportPatch;
+import app.morphe.extension.youtube.patches.captions.CaptionViewportPolicy;
 import app.morphe.extension.youtube.settings.Settings;
 import app.morphe.extension.youtube.shared.PlayerType;
 import app.morphe.extension.youtube.shared.ShortsPlayerState;
@@ -202,9 +204,9 @@ public class FullscreenVideoScalePatch {
         try {
             View target = resolvePlayerView();
 
-            if (!shouldApplyTransform()) {
+            if (!ownsFullscreenTransform()) {
                 detachPreDraw();
-                restoreDefaultTransform(target);
+                restoreDefaultTransform();
                 return;
             }
 
@@ -274,11 +276,12 @@ public class FullscreenVideoScalePatch {
         float translationX = displayW / 2f - centerX;
         float translationY = displayH / 2f - centerY;
 
+        Rect videoBounds = getLaidOutVideoBounds(view);
         switch (Settings.FULLSCREEN_VIDEO_SCALE.get()) {
             case DEFAULT -> {
                 translationX = 0;
                 translationY = Settings.FULLSCREEN_VIDEO_ALIGNMENT.get().direction
-                        * getAlignmentSpace(view, centerY, displayH, videoAR, scaleY);
+                        * getAlignmentSpace(view, videoBounds, centerY, displayH, videoAR, scaleY);
             }
             case STRETCH -> {
                 scaleX *= displayW / contentW;
@@ -291,12 +294,15 @@ public class FullscreenVideoScalePatch {
             }
         }
 
-        view.setPivotX(viewW / 2f);
-        view.setPivotY(viewH / 2f);
-        view.setScaleX(scaleX);
-        view.setScaleY(scaleY);
-        view.setTranslationX(translationX);
-        view.setTranslationY(translationY);
+        CaptionViewportPolicy.Bounds content = videoBounds == null
+                ? CaptionViewportPolicy.fit(viewW, viewH, videoAR)
+                : CaptionViewportPolicy.fit(videoBounds.width(), videoBounds.height(), videoAR);
+        if (videoBounds != null && content != null) {
+            content = new CaptionViewportPolicy.Bounds(
+                    videoBounds.left + content.left(), videoBounds.top + content.top(),
+                    videoBounds.left + content.right(), videoBounds.top + content.bottom());
+        }
+        applyTransform(view, viewW, viewH, scaleX, scaleY, translationX, translationY, content);
     }
 
     /**
@@ -305,19 +311,12 @@ public class FullscreenVideoScalePatch {
      *
      * @param viewCenterY Center of the player view in the window.
      */
-    private static float getAlignmentSpace(View playerView, float viewCenterY, int displayH,
-                                           float videoAR, float scale) {
+    private static float getAlignmentSpace(View playerView, @Nullable Rect bounds,
+                                           float viewCenterY, int displayH, float videoAR, float scale) {
         float contentCenterY = viewCenterY;
         float contentH = Math.min(playerView.getHeight(), playerView.getWidth() / videoAR);
 
-        View videoView = playerView instanceof PlayerViewInterface player
-                ? player.patch_getVideoView()
-                : null;
-        // The app lays out the video view inside the player view.
-        if (videoView != null && videoView != playerView && videoView.getHeight() > 0
-                && playerView instanceof ViewGroup group) {
-            Rect bounds = new Rect(0, 0, videoView.getWidth(), videoView.getHeight());
-            group.offsetDescendantRectToMyCoords(videoView, bounds);
+        if (bounds != null) {
             contentCenterY += (bounds.exactCenterY() - playerView.getHeight() / 2f) * scale;
             contentH = Math.min(bounds.height(), bounds.width() / videoAR);
         }
@@ -326,6 +325,20 @@ public class FullscreenVideoScalePatch {
         final float spaceAbove = contentCenterY - halfHeight;
         final float spaceBelow = displayH - contentCenterY - halfHeight;
         return Math.max(0, Math.min(spaceAbove, spaceBelow));
+    }
+
+    @Nullable
+    private static Rect getLaidOutVideoBounds(View playerView) {
+        View videoView = playerView instanceof PlayerViewInterface player
+                ? player.patch_getVideoView()
+                : null;
+        if (videoView == null || videoView == playerView || videoView.getWidth() <= 0
+                || videoView.getHeight() <= 0 || !(playerView instanceof ViewGroup group)) {
+            return null;
+        }
+        Rect bounds = new Rect(0, 0, videoView.getWidth(), videoView.getHeight());
+        group.offsetDescendantRectToMyCoords(videoView, bounds);
+        return bounds;
     }
 
     /**
@@ -351,8 +364,8 @@ public class FullscreenVideoScalePatch {
         final float videoAR = getVideoAspectRatio(playerView,
                 playerView.getWidth(), playerView.getHeight());
         final float pinchScale = DisableFullscreenGesturesPatch.getPinchScale();
-        final float freeSpace = getAlignmentSpace(playerView, centerY, displayH,
-                videoAR, pinchScale);
+        final float freeSpace = getAlignmentSpace(playerView, getLaidOutVideoBounds(playerView),
+                centerY, displayH, videoAR, pinchScale);
         final float minimumSpace = 8f * playerView.getResources().getDisplayMetrics().density;
         return freeSpace > minimumSpace;
     }
@@ -457,12 +470,8 @@ public class FullscreenVideoScalePatch {
         return size;
     }
 
-    private static void restoreDefaultTransform(@Nullable View playerView) {
-        resetViewTransform(playerView);
-        View previous = scaledViewRef.get();
-        if (previous != playerView) {
-            resetViewTransform(previous);
-        }
+    private static void restoreDefaultTransform() {
+        resetViewTransform(scaledViewRef.get());
         scaledViewRef = new WeakReference<>(null);
         restoreClipping();
     }
@@ -471,12 +480,27 @@ public class FullscreenVideoScalePatch {
         if (view == null) {
             return;
         }
-        view.setPivotX(view.getWidth() / 2f);
-        view.setPivotY(view.getHeight() / 2f);
-        view.setScaleX(1);
-        view.setScaleY(1);
-        view.setTranslationX(0);
-        view.setTranslationY(0);
+        applyTransform(view, view.getWidth(), view.getHeight(), 1f, 1f, 0f, 0f, null);
+    }
+
+    private static void applyTransform(View view, int width, int height, float scaleX, float scaleY,
+                                       float translationX, float translationY,
+                                       @Nullable CaptionViewportPolicy.Bounds content) {
+        float pivotX = width / 2f;
+        float pivotY = height / 2f;
+        boolean changed = view.getPivotX() != pivotX || view.getPivotY() != pivotY
+                || view.getScaleX() != scaleX || view.getScaleY() != scaleY
+                || view.getTranslationX() != translationX || view.getTranslationY() != translationY;
+        if (changed) {
+            view.setPivotX(pivotX);
+            view.setPivotY(pivotY);
+            view.setScaleX(scaleX);
+            view.setScaleY(scaleY);
+            view.setTranslationX(translationX);
+            view.setTranslationY(translationY);
+        }
+        // Bounds are local to the player. CaptionViewportPatch applies the final matrix once.
+        CaptionViewportPatch.onVideoTransform(view, content, changed);
     }
 
     private static void attachPreDraw(View host) {
@@ -492,13 +516,9 @@ public class FullscreenVideoScalePatch {
 
         preDrawListener = () -> {
             try {
-                if (!shouldApplyTransform()) {
-                    View target = scaledViewRef.get();
-                    if (target == null) {
-                        target = resolvePlayerView();
-                    }
+                if (!ownsFullscreenTransform()) {
                     detachPreDraw();
-                    restoreDefaultTransform(target);
+                    restoreDefaultTransform();
                     return true;
                 }
                 View target = scaledViewRef.get();
@@ -555,7 +575,7 @@ public class FullscreenVideoScalePatch {
      * @see <a href="https://github.com/MorpheApp/morphe-patches/issues/2652">#2652</a>
      */
     @SuppressWarnings("BooleanMethodIsAlwaysInverted")
-    private static boolean shouldApplyTransform() {
+    static boolean ownsFullscreenTransform() {
         return PlayerType.getCurrent() == PlayerType.WATCH_WHILE_FULLSCREEN
                 && (Settings.FULLSCREEN_VIDEO_SCALE.get() != VideoScaleMode.DEFAULT
                 || Settings.FULLSCREEN_VIDEO_ALIGNMENT.get() != VideoVerticalAlignment.CENTER);

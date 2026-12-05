@@ -60,6 +60,22 @@ internal object ShortsNavigationBarModeFingerprint : Fingerprint(
     )
 )
 
+/**
+ * Sets up the Shorts player when its layout is created. The first parameter is the layout.
+ */
+internal object ShortsPlayerViewCreatedFingerprint : Fingerprint(
+    accessFlags = listOf(AccessFlags.PUBLIC, AccessFlags.FINAL),
+    returnType = "V",
+    parameters = listOf("Landroid/view/View;", "Landroid/os/Bundle;"),
+    filters = listOf(
+        string("r_pfvc")
+    )
+)
+
+/**
+ * Reads the height of the navigation bar, the bottom bar container, for the room below the Shorts player.
+ * 21.48 and older read it in the method of [ShortsPlayerViewCreatedFingerprint].
+ */
 internal object ShortsBottomBarContainerFingerprint : Fingerprint(
     accessFlags = listOf(AccessFlags.PUBLIC, AccessFlags.FINAL),
     returnType = "V",
@@ -69,6 +85,20 @@ internal object ShortsBottomBarContainerFingerprint : Fingerprint(
         resourceLiteral(ResourceType.ID, "bottom_bar_container"),
         methodCall(name = "getHeight"),
         opcode(Opcode.MOVE_RESULT)
+    )
+)
+
+/**
+ * 21.49+ reads the height of [ShortsBottomBarContainerFingerprint] in its own method.
+ */
+internal object ShortsBottomBarContainerHeightFingerprint : Fingerprint(
+    classFingerprint = ShortsPlayerViewCreatedFingerprint,
+    returnType = "I",
+    parameters = listOf(),
+    filters = listOf(
+        resourceLiteral(ResourceType.ID, "bottom_bar_container"),
+        methodCall(name = "getHeight", location = MatchAfterWithin(5)),
+        opcode(Opcode.MOVE_RESULT, location = MatchAfterImmediately())
     )
 )
 

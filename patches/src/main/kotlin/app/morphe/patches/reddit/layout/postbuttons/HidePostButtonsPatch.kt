@@ -9,11 +9,10 @@ package app.morphe.patches.reddit.layout.postbuttons
 
 import app.morphe.patcher.Fingerprint
 import app.morphe.patcher.extensions.InstructionExtensions.addInstructions
-import app.morphe.patcher.extensions.InstructionExtensions.addInstructionsWithLabels
 import app.morphe.patcher.extensions.InstructionExtensions.getInstruction
 import app.morphe.patcher.patch.patch
+import app.morphe.patcher.util.addInstructionsAtControlFlowLabel
 import app.morphe.patcher.util.addPatchInterface
-import app.morphe.patcher.util.findFreeRegister
 import app.morphe.patcher.util.proxy.mutableTypes.MutableClass
 import app.morphe.patcher.util.proxy.mutableTypes.MutableField.Companion.toMutable
 import app.morphe.patcher.util.proxy.mutableTypes.MutableMethod
@@ -26,7 +25,6 @@ import app.morphe.patches.reddit.misc.version.is_2026_37_0_or_greater
 import app.morphe.patches.reddit.misc.version.is_2026_39_0_or_greater
 import app.morphe.patches.reddit.misc.version.versionCheckPatch
 import app.morphe.patches.reddit.shared.Constants.COMPATIBILITY_REDDIT
-import app.morphe.util.addInstructionsAtControlFlowLabel
 import app.morphe.util.findInstructionIndicesReversedOrThrow
 import app.morphe.util.setExtensionIsPatchIncluded
 import com.android.tools.smali.dexlib2.AccessFlags
@@ -66,14 +64,13 @@ val hidePostButtonsPatch = patch(
                 it.method.apply {
                     val index = it.instructionMatches.first().index
                     val hideTarget = getInstruction<BuilderInstruction21t>(index).target.location.instruction!!
-                    val register = findFreeRegister(index)
 
                     addInstructionsAtControlFlowLabel(
                         index,
                         """
                             $hideJoinButtonCondition
-                            move-result v$register
-                            if-nez v$register, :hide
+                            move-result t0
+                            if-nez t0, :hide
                         """,
                         ExternalLabel("hide", hideTarget)
                     )
@@ -87,14 +84,13 @@ val hidePostButtonsPatch = patch(
             PostDetailJoinButtonLegacyFingerprint.let {
                 it.method.apply {
                     val index = it.instructionMatches.last().index
-                    val register = findFreeRegister(index)
 
                     addInstructionsAtControlFlowLabel(
                         index,
                         """
                             $hideJoinButtonCondition
-                            move-result v$register
-                            if-nez v$register, :hide
+                            move-result t0
+                            if-nez t0, :hide
                         """,
                         ExternalLabel("hide", getInstruction(index + 1))
                     )
@@ -123,13 +119,12 @@ val hidePostButtonsPatch = patch(
  * [condition] returns true.
  */
 private fun MutableMethod.returnEarlyIf(condition: String) {
-    val register = findFreeRegister(0)
-    addInstructionsWithLabels(
+    addInstructions(
         0,
         """
             $condition
-            move-result v$register
-            if-eqz v$register, :show
+            move-result t0
+            if-eqz t0, :show
             return-void
             :show
             nop
@@ -236,8 +231,6 @@ private fun hideActionBarButtons() {
             // Takes the buttons that can be null, from the first to the last.
             val hideActionBarParameters = "Ljava/lang/Object;".repeat(modIndex - firstButtonIndex + 1)
 
-            val freeRegister = findFreeRegister(actionBarIndex, registers)
-
             // Mark the hidden vote and comment buttons, remove the other hidden buttons,
             // and don't show the action bar if all of its buttons are hidden.
             addInstructionsAtControlFlowLabel(
@@ -251,8 +244,8 @@ private fun hideActionBarButtons() {
                     ${hideButton(repostIndex + 1, "getShareButton", actionType)}
                     ${hideButton(modIndex, "getModButton", actionType)}
                     invoke-static/range { v${registers[firstButtonIndex]} .. v${registers[modIndex]} }, $EXTENSION_CLASS->hideActionBar($hideActionBarParameters)Z
-                    move-result v$freeRegister
-                    if-nez v$freeRegister, :hide_action_bar
+                    move-result t0
+                    if-nez t0, :hide_action_bar
                 """,
                 ExternalLabel("hide_action_bar", getInstruction(actionBarIndex + 1))
             )

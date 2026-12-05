@@ -29,6 +29,7 @@ jobs:
         with:
           sparse-checkout: .github/scripts/issue-triage
           sparse-checkout-cone-mode: false
+          persist-credentials: false
 
       - name: Wrap screenshots
         uses: actions/github-script@v9

@@ -1,6 +1,8 @@
 <?xml version="1.0" encoding="utf-8"?>
 <!-- Shared with YouTube and YT Music -->
 <!--
+    Copyright 2026 Morphe.
+    https://github.com/MorpheApp/morphe-patches
 
     Strings with new lines must be raw strings where they're wrapped in quotes and new lines are not encoded.
     Raw strings still require escaping embedded double quotes but escaping embedded single quotes is optional.
@@ -131,6 +133,40 @@ Ji bo vekirina Android System WebView li OK bitikîne."</string>
   <string name="morphe_spoof_video_streams_client_type_title">Klyenta xwerû</string>
   <string name="morphe_spoof_video_streams_player_js_quack_title">QuackJS bikar bîne</string>
   <string name="morphe_spoof_video_streams_player_js_quack_summary">Ji bo deobfuscation-ê, li şûma yt-dlp-ejs (WebView) QuackJS bikar bîne</string>
+  <string name="morphe_spoof_video_streams_player_js_scriptlets_title">Skrîptletên motora JavaScript</string>
+  <string name="morphe_spoof_video_streams_player_js_scriptlets_summary">"Koda JavaScript di motora JavaScript a WebView (V8) de tên xebitandin, berî ku JavaScript a playerî were barkirin
+
+Motor tenê streamên vîdyoyê yên wan klîyentan deobfuscate dike ku hewcedariya wan bi vê yekê heye"</string>
+  <!-- Translate only the lines that start with //, the other lines are code. -->
+  <string name="morphe_spoof_video_streams_player_js_scriptlets_failed">Skrîptletên motora JavaScript bi ser neketin: %s</string>
+  <string name="morphe_spoof_video_streams_website_scriptlets_title">Skriptletên rûpela malperê</string>
+  <string name="morphe_spoof_video_streams_website_scriptlets_summary">"Koda JavaScript di rûpela websaytê de ku klîyentên Web û Mobile Web vedikin ji bo girtina şansê streaming, gava rûpel dest bi barkirinê dike, tê xebitandin
+
+Xeletek dikare streamingên vîdyoyê yên van klîyentan rawestîne"</string>
+  <!-- Translate only the lines that start with //, the other lines are code. -->
+  <string name="morphe_spoof_video_streams_website_scriptlets_hint">"// Di her rûpelê de carekê, gava rûpel dest bi barkirinê dike, berî playerê rûpelî tê xebitandin
+// Xeletek di notificationekê de tê nîşandan. Piştî guhertinekê appê dubare veke
+
+// Set a value before the player of the page reads it
+Object.defineProperty(window, 'exampleFlag', { value: false });
+
+// Wrap a function of the page, such as its network requests
+const pageFetch = window.fetch;
+window.fetch = function (input, init) {
+  return pageFetch.apply(this, arguments);
+};
+
+// Change the data the page reads
+const parse = JSON.parse;
+JSON.parse = function (text, reviver) {
+  return parse.apply(this, arguments);
+};
+
+// Run code once the page is loaded. console.error is shown in the debug log
+document.addEventListener('DOMContentLoaded', () =&gt; {
+  console.error(document.title);
+});"</string>
+  <string name="morphe_spoof_video_streams_website_scriptlets_failed">Scriptletên rûpela websaytê bi ser neketin: %s</string>
   <!-- Ensure this translation matches the translation of morphe_spoof_video_streams_no_clients_suggest_vr_toast -->
   <string name="morphe_spoof_video_streams_sign_in_android_vr_about_title">Têketina \'Android VR\'</string>
   <string name="morphe_spoof_video_streams_sign_in_android_vr_about_summary">\'Android VR\' têketineke cuda dixwaze. Ji bo berdewamkirinê li vir bitikîne</string>
@@ -403,6 +439,24 @@ ID'ya vîdyoya ku hûn temaşe dikin ji bo Return YouTube Dislike API tê şandi
   <string name="morphe_navigation_bar_screen_summary">Hilbijêre kîjan bişkojan di barê navîgasyonê yê jêrîn de xuya bibin</string>
   <string name="morphe_toolbar_screen_title">Toolbar</string>
   <string name="morphe_toolbar_screen_summary">Hilbijêre kîjan pêkhate di toolbarê de xuya bibin</string>
+  <!-- misc.settings.settingsPatch -->
+  <string name="morphe_settings_group_content_title">Naverok</string>
+  <string name="morphe_settings_group_playback_title">Dudan</string>
+  <string name="morphe_settings_group_integrations_title">Entegraksyon</string>
+  <string name="morphe_settings_group_app_title">App</string>
+  <string name="morphe_comments_screen_title">Şîrove</string>
+  <string name="morphe_feed_screen_title">Fîd</string>
+  <string name="morphe_player_screen_title">Yarîker</string>
+  <string name="morphe_video_screen_title">Vîdyo</string>
+  <string name="morphe_general_title">Giştî</string>
+  <string name="morphe_navigation_screen_title">Navîgasyon</string>
+  <string name="morphe_privacy_screen_title">Parastin &amp; girêdan</string>
+  <string name="morphe_morphe_settings_screen_title">Sazkirin &amp; backup</string>
+  <string name="morphe_settings_search_bar_title">Şirîta lêgeranê di mîhengên de nîşan bide</string>
+  <string name="morphe_settings_search_bar_summary">Rûyê mîhengan şirîteke lêgeranê bi bişkokên Ziman û Derbarê bi, li şûna navê mîhengan û bişkokeke lêgeranê nîşan dide</string>
+  <string name="morphe_video_quality_category_title">Kalîte</string>
+  <string name="morphe_video_audio_category_title">Deng</string>
+  <string name="morphe_video_picture_category_title">Wêne</string>
   <!-- Shared strings -->
   <string name="morphe_duration_1s">1 sekund</string>
   <string name="morphe_duration_2s">2 sekund</string>
@@ -423,13 +477,8 @@ ID'ya vîdyoya ku hûn temaşe dikin ji bo Return YouTube Dislike API tê şandi
   <string name="morphe_change_start_page_entry_subscriptions">Aboneman</string>
   <string name="morphe_change_start_page_title">Rûpela destpêkê</string>
   <string name="morphe_action_buttons_screen_title">Bişkojên çalakiyê</string>
-  <string name="morphe_comments_screen_title">Şîrove</string>
-  <string name="morphe_feed_screen_title">Fîd</string>
   <string name="morphe_flyout_menu_screen_title">Menuya flyout</string>
-  <string name="morphe_general_title">Giştî</string>
   <string name="morphe_miniplayer_screen_title">Minilîstik</string>
-  <string name="morphe_player_screen_title">Yarîker</string>
-  <string name="morphe_video_screen_title">Vîdyo</string>
   <string name="morphe_appearance_title">Xuyanî</string>
   <string name="morphe_cancel">Betalkirin</string>
   <string name="morphe_comments_screen_summary">Hilbijêre kîjan pêkhate di beşa şîroveyan de xuya bibin</string>

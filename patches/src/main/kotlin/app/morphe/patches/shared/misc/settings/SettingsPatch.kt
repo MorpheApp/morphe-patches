@@ -42,12 +42,16 @@ fun overrideThemeColors(lightThemeColorString: String?, darkThemeColorString: St
 }
 
 /**
- * Resources of the settings search, in the "settings" resource directory.
+ * Resources of the settings search and the settings toolbar, in the "settings" resource directory.
  */
 internal val settingsSearchResources = arrayOf(
     ResourceGroup("drawable",
         "morphe_settings_arrow_time.xml",
         "morphe_settings_arrow_time_bold.xml",
+        "morphe_settings_language.xml",
+        "morphe_settings_language_bold.xml",
+        // Loading indicator of the About dialog.
+        "morphe_settings_logo.xml",
         "morphe_settings_search_icon.xml",
         "morphe_settings_search_icon_bold.xml",
         "morphe_settings_search_remove.xml",
@@ -80,10 +84,12 @@ private val settingsColorPatch = patch {
  * @param rootPreferences List of intent preferences and the name of the fragment file to add it to.
  *                        File names that do not exist are ignored and not processed.
  * @param preferences A set of preferences to add to the Morphe fragment.
+ * @param legacyScreenKeys Former keys of renamed screens, mapped to their current keys.
  */
 fun settingsPatch (
     rootPreferences: List<Pair<BasePreference, String>>? = null,
     preferences: Set<BasePreference>,
+    legacyScreenKeys: Map<String, String> = emptyMap(),
 ) = patch {
     dependsOn(
         addResourcesPatch,
@@ -97,9 +103,7 @@ fun settingsPatch (
         copyResources(
             "settings",
             ResourceGroup("xml",
-                "morphe_prefs.xml",
-                "morphe_prefs_icons.xml",
-                "morphe_prefs_icons_bold.xml"
+                "morphe_prefs.xml"
             ),
             ResourceGroup("drawable",
                 // CustomListPreference resources.
@@ -114,11 +118,21 @@ fun settingsPatch (
             ),
             *settingsSearchResources
         )
+
+        // The variants with icons start from the same empty screen.
+        arrayOf("morphe_prefs_icons.xml", "morphe_prefs_icons_bold.xml").forEach { fileName ->
+            resourceFile("res/xml/morphe_prefs.xml").copyTo(resourceFile("res/xml/$fileName"), overwrite = true)
+        }
     }
 
     finalize {
         fun XmlElement.addPreference(preference: BasePreference) {
             preference.serialize(this, 0) { _ -> }
+        }
+
+        // Appended in order, since the Morphe screen shows its sections in the order they are added.
+        fun XmlElement.appendPreference(preference: BasePreference) {
+            preference.serialize(this, children.size) { _ -> }
         }
 
         // Add the root preference to an existing fragment if needed.
@@ -138,7 +152,7 @@ fun settingsPatch (
         // Add all preferences to the Morphe fragment.
         resourceXml("res/xml/morphe_prefs_icons.xml").use { xml ->
             val morphePreferenceScreen = xml.elements("PreferenceScreen").first()
-            preferences.forEach { morphePreferenceScreen.addPreference(it) }
+            preferences.forEach { morphePreferenceScreen.appendPreference(it) }
         }
 
         // Because the icon preferences require declaring a layout resource,
@@ -165,20 +179,20 @@ fun settingsPatch (
         removeIconsAndLayout(preferences, false)
         resourceXml("res/xml/morphe_prefs_icons_bold.xml").use { xml ->
             val morphePreferenceScreen = xml.elements("PreferenceScreen").first()
-            preferences.forEach { morphePreferenceScreen.addPreference(it) }
+            preferences.forEach { morphePreferenceScreen.appendPreference(it) }
         }
 
         removeIconsAndLayout(preferences, true)
 
         resourceXml("res/xml/morphe_prefs.xml").use { xml ->
             val morphePreferenceScreen = xml.elements("PreferenceScreen").first()
-            preferences.forEach { morphePreferenceScreen.addPreference(it) }
+            preferences.forEach { morphePreferenceScreen.appendPreference(it) }
         }
 
         // Add-on bundles are loaded in their own class loader and cannot use the preference
         // classes of this bundle, so they declare their preferences as plain XML instead.
         // This runs last, because the screens an add-on adds to are created above.
-        mergeAddOnPreferences()
+        mergeAddOnPreferences(legacyScreenKeys)
     }
 }
 
@@ -217,7 +231,7 @@ private class AddOnPreferences(
  *     <screen after="morphe_vot_screen">
  *         <PreferenceScreen android:key="..." android:title="@string/..." />
  *     </screen>
- *     <screen key="morphe_settings_screen_12_video">
+ *     <screen key="morphe_video_screen">
  *         <SwitchPreference android:key="..." android:title="@string/..." />
  *     </screen>
  * </morphe-add-on-preferences>
@@ -227,16 +241,20 @@ private class AddOnPreferences(
  * that do not exist, are added to the root screen. Screens that sort their preferences do so
  * by key, so an add-on that wants to stay next to a preference must also use a key that sorts next
  * to it. Icons are not supported, since the same nodes are used for all preference file variants.
+ *
+ * @param legacyScreenKeys Former keys of renamed screens, so add-ons that use them still find the screen.
  */
-private fun mergeAddOnPreferences() {
+private fun mergeAddOnPreferences(legacyScreenKeys: Map<String, String>) {
     resourceXmlOrNull(ADD_ON_PREFERENCES_FILE_PATH)?.use { declarations ->
         val declarationsNode = declarations.root.takeIf { it.tag == "morphe-add-on-preferences" }
             ?: throw PatchException("Invalid add-on preference declaration: $ADD_ON_PREFERENCES_FILE_PATH")
 
         val addOnPreferences = declarationsNode.children.map { screen ->
             AddOnPreferences(
-                screenKey = screen.attribute("key")?.takeIf { it.isNotEmpty() },
-                afterKey = screen.attribute("after")?.takeIf { it.isNotEmpty() },
+                screenKey = screen.attribute("key")?.takeIf { it.isNotEmpty() }
+                    ?.let { legacyScreenKeys[it] ?: it },
+                afterKey = screen.attribute("after")?.takeIf { it.isNotEmpty() }
+                    ?.let { legacyScreenKeys[it] ?: it },
                 preferences = screen.children,
             )
         }

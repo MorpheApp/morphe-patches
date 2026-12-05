@@ -7,6 +7,9 @@
 
 package app.morphe.extension.reddit.patches;
 
+import android.app.Activity;
+import android.widget.TextView;
+
 import java.util.ArrayList;
 import java.util.List;
 
@@ -14,27 +17,23 @@ import app.morphe.extension.reddit.settings.RedditActivityHook;
 import app.morphe.extension.reddit.settings.Settings;
 import app.morphe.extension.shared.Logger;
 import app.morphe.extension.shared.ResourceUtils;
+import app.morphe.extension.shared.patches.SettingsNamePatch;
 
 @SuppressWarnings("unused")
 public final class SettingsInSidebarPatch {
-    /**
-     * Interface to use obfuscated methods of the sidebar presenter (CommunityDrawerPresenter).
-     */
-    public interface SidebarPresenterInterface {
-        // Methods are added during patching.
-        void patch_closeSidebar();
-    }
-
     /**
      * Unique id of the row. The ids of the app rows come from a counter.
      */
     private static final long SETTINGS_ROW_ID = Long.MIN_VALUE;
 
+    private static final int SETTINGS_ROW_TITLE_RES_ID =
+            ResourceUtils.getStringIdentifier("morphe_settings_title");
+
     /**
      * The rows of the app are immutable, so one row can be used for all sidebar lists.
      */
     private static final Object SETTINGS_ROW = createSettingsRow(
-            ResourceUtils.getStringIdentifier("morphe_settings_title"),
+            SETTINGS_ROW_TITLE_RES_ID,
             ResourceUtils.getDrawableIdentifier("morphe_settings_icon_reddit"),
             SETTINGS_ROW_ID
     );
@@ -84,11 +83,29 @@ public final class SettingsInSidebarPatch {
 
     /**
      * Injection point.
+     * <p>
+     * Replaces the call that sets the title of a sidebar row, so the Morphe row shows the custom settings name.
      */
-    public static void openSettings(SidebarPresenterInterface presenter) {
+    public static void setRowTitle(TextView view, int titleResId) {
+        String customName = titleResId == SETTINGS_ROW_TITLE_RES_ID
+                ? SettingsNamePatch.getCustomSettingsName()
+                : null;
+
+        if (customName != null) {
+            view.setText(customName);
+        } else {
+            view.setText(titleResId);
+        }
+    }
+
+    /**
+     * Injection point.
+     */
+    public static void openSettings(SidebarPresenter presenter) {
         try {
+            Activity activity = presenter.patch_getActivity();
             presenter.patch_closeSidebar();
-            RedditActivityHook.openSettings();
+            RedditActivityHook.openSettings(activity);
         } catch (Exception ex) {
             Logger.printException(() -> "openSettings failure", ex);
         }

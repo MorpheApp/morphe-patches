@@ -24,7 +24,7 @@ internal const val EXTENSION_CLASS =
 
 internal fun mediaNotificationControlsPatch(
     block: PatchDefinition.() -> Unit,
-    preferenceScreen: BasePreferenceScreen.Screen,
+    preferenceScreen: BasePreferenceScreen.PreferenceContainer,
     additionalPreferences: Set<BasePreference> = emptySet(),
     executeBlock: () -> Unit = {},
 ) = patch(

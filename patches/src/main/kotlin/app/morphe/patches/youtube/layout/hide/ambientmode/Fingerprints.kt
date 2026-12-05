@@ -182,19 +182,17 @@ internal object IntentActionBroadcastReceiverFingerprint : Fingerprint(
     filters = listOf(
         string(POWER_SAVE_MODE_CHANGED),
         methodCall(smali = GET_ACTION_METHOD_CALL),
-        opcode(Opcode.INVOKE_DIRECT)
-    ),
-    custom = { _, classDef ->
-        // There are two classes that inherit [BroadcastReceiver].
-        // Check the method count to find the correct class.
-        classDef.methods.count() == 2
-    }
+        opcode(Opcode.INVOKE_DIRECT),
+        // The power manager is read as an Optional. Another receiver of the same action has no Optional.
+        methodCall(definingClass = $$"Lj$/util/Optional;")
+    )
 )
 
 /**
  * YT 21.02+
  */
 internal object IntentActionBroadcastReceiverAlternativeFingerprint : Fingerprint(
+    superclass = "Landroid/content/BroadcastReceiver;",
     name = "onReceive",
     returnType = "V",
     parameters = listOf(
@@ -204,14 +202,10 @@ internal object IntentActionBroadcastReceiverAlternativeFingerprint : Fingerprin
     filters = listOf(
         methodCall(smali = GET_ACTION_METHOD_CALL),
         string(POWER_SAVE_MODE_CHANGED),
-        opcode(Opcode.INVOKE_DIRECT)
-    ),
-    superclass = "Landroid/content/BroadcastReceiver;",
-    custom = { _, classDef ->
-        // There are two classes that inherit [BroadcastReceiver].
-        // Check the method count to find the correct class.
-        classDef.methods.count() == 2
-    }
+        opcode(Opcode.INVOKE_DIRECT),
+        // The power manager is read as an Optional. Another receiver of the same action has no Optional.
+        methodCall(definingClass = $$"Lj$/util/Optional;")
+    )
 )
 
 internal object IntentActionSyntheticFingerprint : Fingerprint(

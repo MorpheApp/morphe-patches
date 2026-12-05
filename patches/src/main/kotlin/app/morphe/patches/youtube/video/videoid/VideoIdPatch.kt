@@ -13,9 +13,7 @@ package app.morphe.patches.youtube.video.videoid
 import app.morphe.patcher.extensions.InstructionExtensions.addInstruction
 import app.morphe.patcher.extensions.InstructionExtensions.addInstructions
 import app.morphe.patcher.extensions.InstructionExtensions.getInstruction
-import app.morphe.patcher.patch.PatchException
 import app.morphe.patcher.patch.patch
-import app.morphe.patcher.util.findFreeRegister
 import app.morphe.patcher.util.proxy.mutableTypes.MutableMethod
 import app.morphe.patches.youtube.misc.addon.EXTENSION_ADD_ON_API_CLASS_DESCRIPTOR
 import app.morphe.patches.youtube.misc.extension.sharedExtensionPatch
@@ -77,14 +75,13 @@ fun hookBackgroundPlayVideoId(
             it.method.apply {
                 val titleMatch = it.instructionMatches.first()
                 val videoRegister = titleMatch.getInstruction<FiveRegisterInstruction>().registerC
-                val videoIdRegister = findFreeRegister(titleMatch.index, videoRegister)
 
                 addInstructions(
                     titleMatch.index,
                     """
                         invoke-interface { v$videoRegister }, $videoStageVideoIdMethod
-                        move-result-object v$videoIdRegister
-                        invoke-static { v$videoIdRegister }, $methodDescriptor
+                        move-result-object t0
+                        invoke-static { t0 }, $methodDescriptor
                     """
                 )
             }
@@ -186,21 +183,21 @@ val videoIdPatch = patch(
         VideoIdBackgroundPlayFingerprint.let {
             it.method.apply {
                 backgroundPlaybackMethodRef = WeakReference(this)
-                val index = it.instructionMatches.first().index
+                val index = it.instructionMatches[1].index
                 backgroundPlaybackVideoIdRegister = getInstruction<OneRegisterInstruction>(index + 1).registerA
                 backgroundPlaybackInsertIndex = index + 2
 
                 videoStageEventType = parameterTypes.first().toString()
                 // Video id of the video of the event.
-                videoStageVideoIdMethod = it.instructionMatches.first().methodReference.toString()
+                videoStageVideoIdMethod = it.instructionMatches[1].methodReference.toString()
             }
         }
 
-        mediaSessionMethods = mediaSessionVideoStageFingerprint(videoStageEventType).matchAll().map {
+        mediaSessionMethods = mediaSessionVideoStageFingerprint(
+            videoStageEventType,
+            videoStageVideoIdMethod.substringBefore("->")
+        ).matchAll().map {
             val titleMethod = it.instructionMatches.first().methodReference
-            if (titleMethod.definingClass != videoStageVideoIdMethod.substringBefore("->")) {
-                throw PatchException("Unexpected video of the media session: $titleMethod")
-            }
             MediaSessionMethod(it.method.definingClass, it.method.name, titleMethod.toString())
         }
 

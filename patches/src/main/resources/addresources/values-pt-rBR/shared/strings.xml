@@ -1,5 +1,7 @@
 <?xml version="1.0" encoding="utf-8"?>
 <!--
+    Copyright 2026 Morphe.
+    https://github.com/MorpheApp/morphe-patches
 
     Strings with new lines must be raw strings where they're wrapped in quotes and new lines are not encoded.
     Raw strings still require escaping embedded double quotes but escaping embedded single quotes is optional.
@@ -79,11 +81,11 @@ Para traduzir novos idiomas ou melhorar as traduções existentes, visite morphe
   <string name="morphe_settings_export_file_success">Configurações exportadas com sucesso</string>
   <string name="morphe_settings_export_file_failed">Falha ao exportar as configurações</string>
   <!-- Names which part of Morphe the About dialog is about, under the name "Morphe". The Morphe app says "Manager" in the same place -->
-  <string name="morphe_settings_about_component">Patches</string>
+  <string name="morphe_settings_about_component">Modificações</string>
   <string name="morphe_settings_about_version">Versão</string>
   <string name="morphe_settings_about_prerelease">Pré-lançamento</string>
   <string name="morphe_settings_about_update_available">Atualização disponível: %s</string>
-  <string name="morphe_settings_about_update_hint">Para atualizar seus patches, use o Morphe para aplicar os patches novamente neste app</string>
+  <string name="morphe_settings_about_update_hint">Para atualizar suas modificações, use o Morphe para modificar novamente este aplicativo</string>
   <string name="morphe_settings_about_links_header">Links oficiais</string>
   <string name="morphe_settings_about_links_website">Site</string>
   <string name="morphe_settings_about_links_donate">Doar</string>
@@ -229,25 +231,25 @@ Se as otimizações de bateria não forem alteradas, você poderá ter:
   <string name="morphe_link_handling_summary">Configurar links para abrir neste aplicativo</string>
   <string name="morphe_link_handling_step1_title">Etapa 1: Desative links do aplicativo original</string>
   <string name="morphe_link_handling_step1_message">Abra as configurações do aplicativo original e desative todos os links de domínio</string>
-  <string name="morphe_link_handling_step2_title">Passo 2: Ative links do aplicativo patcheado</string>
-  <string name="morphe_link_handling_step2_message">Abra as configurações do aplicativo patcheado e ative todos os links de domínio</string>
+  <string name="morphe_link_handling_step2_title">Passo 2: Ative links do aplicativo modificado</string>
+  <string name="morphe_link_handling_step2_message">Abra as configurações do aplicativo modificado e ative todos os links de domínio</string>
   <string name="morphe_link_handling_open">Abrir configurações</string>
   <!-- misc.checks.experimentalAppNoticePatch -->
   <string name="morphe_experimental_app_version_dialog_title">🚨 Alerta Experimental 🚨</string>
   <string name="morphe_experimental_app_version_dialog_message">"Você está usando uma versão experimental do aplicativo ⚠️ &lt;b&gt;%1$s&lt;/b&gt;
 &lt;br/&gt;&lt;br/&gt;
-🔧 Espere comportamentos inesperados no aplicativo ou bugs não identificados enquanto ajustamos os patches para esta versão do aplicativo.
+🔧 Espere comportamentos inesperados no aplicativo ou bugs não identificados enquanto ajustamos as modificações para esta versão do aplicativo.
 &lt;br/&gt;&lt;br/&gt;
-Se quiser uma experiência com menos problemas, então &lt;b&gt;desinstale&lt;/b&gt; esta versão e aplique os patches na versão recomendada do aplicativo ✅ &lt;b&gt;%2$s&lt;/b&gt;"</string>
+Se quiser uma experiência com menos problemas, então &lt;b&gt;desinstale&lt;/b&gt; esta versão e aplique as modificações na versão recomendada do aplicativo ✅ &lt;b&gt;%2$s&lt;/b&gt;"</string>
   <string name="morphe_experimental_app_version_dialog_confirm">⚠️ Quero experimental</string>
   <string name="morphe_experimental_app_version_dialog_open_homepage">✅ Quero estável</string>
   <!-- misc.announcements.patchesUpdateNoticePatch -->
-  <string name="morphe_patches_update_notice_title">Mostrar notificação no app para atualizações de patches</string>
+  <string name="morphe_patches_update_notice_title">Mostrar notificação no aplicativo para atualizações de modificações</string>
   <string name="morphe_patches_update_notice_entry_off">Desativado</string>
   <string name="morphe_patches_update_notice_entry_stable">Versões estáveis</string>
   <string name="morphe_patches_update_notice_entry_dev">Versões estáveis e de desenvolvimento</string>
-  <string name="morphe_patches_update_notice_dialog_title">Novos patches disponíveis</string>
-  <string name="morphe_patches_update_notice_dialog_message">Morphe Patches &lt;b&gt;%1$s&lt;/b&gt; (atual: %2$s)</string>
+  <string name="morphe_patches_update_notice_dialog_title">Novas modificações disponíveis</string>
+  <string name="morphe_patches_update_notice_dialog_message">Modificações do Morphe &lt;b&gt;%1$s&lt;/b&gt; (atual: %2$s)</string>
   <string name="morphe_patches_update_notice_dialog_features">✨ Novos recursos</string>
   <string name="morphe_patches_update_notice_dialog_fixes">🐛 Correções de bugs</string>
   <string name="morphe_patches_update_notice_dialog_other">🚀 Outras alterações</string>

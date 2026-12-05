@@ -10,12 +10,9 @@ package app.morphe.extension.reddit.patches;
 import static app.morphe.extension.shared.StringRef.str;
 
 import android.app.Activity;
-import android.app.Dialog;
 import android.content.Intent;
 import android.net.Uri;
 import android.text.Html;
-import android.util.Pair;
-import android.widget.LinearLayout;
 
 import app.morphe.extension.reddit.settings.Settings;
 import app.morphe.extension.shared.Logger;
@@ -47,26 +44,20 @@ public class AppDowngradeNoticePatch {
 
             Logger.printInfo(() -> "App was downgraded from: " + highestAppVersion + " to: " + appVersionName);
 
-            Pair<Dialog, LinearLayout> dialogPair = CustomDialog.create(
-                    activity,
-                    str("morphe_app_downgrade_dialog_title"), // Title.
-                    Html.fromHtml(str("morphe_app_downgrade_dialog_message", highestAppVersion, appVersionName), Html.FROM_HTML_MODE_LEGACY), // Message.
-                    null, // No EditText.
-                    str("morphe_app_downgrade_dialog_open_app_info"), // OK button text.
-                    () -> {
+            CustomDialog dialog = new CustomDialog.Builder(activity)
+                    .setTitle(str("morphe_app_downgrade_dialog_title"))
+                    .setMessage(Html.fromHtml(str("morphe_app_downgrade_dialog_message",
+                            highestAppVersion, appVersionName), Html.FROM_HTML_MODE_LEGACY))
+                    .setOkButton(str("morphe_app_downgrade_dialog_open_app_info"), () -> {
                         Intent intent = new Intent(android.provider.Settings.ACTION_APPLICATION_DETAILS_SETTINGS,
                                 Uri.fromParts("package", activity.getPackageName(), null));
                         intent.addFlags(Intent.FLAG_ACTIVITY_NEW_TASK);
                         activity.startActivity(intent);
                         activity.finishAndRemoveTask();
-                    }, // OK button action.
-                    null, // No cancel button.
-                    null, // No neutral button.
-                    null, // No neutral button action.
-                    true // Dismiss dialog on Neutral button click.
-            );
+                    })
+                    .build();
 
-            Utils.showDialog(activity, dialogPair.first, false, null);
+            Utils.showDialog(activity, dialog.getDialog(), false, null);
         } catch (Exception ex) {
             Logger.printException(() -> "showDowngradeNoticeIfNeeded failure", ex);
         }

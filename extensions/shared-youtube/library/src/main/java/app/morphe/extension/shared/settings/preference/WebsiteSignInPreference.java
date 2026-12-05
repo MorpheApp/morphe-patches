@@ -142,40 +142,25 @@ public abstract class WebsiteSignInPreference extends Preference implements Pref
         WebsiteSignIn signIn = WebsiteSignIn.of(getWebClient());
         final boolean signedIn = signIn.isSignedIn();
 
-        CustomDialog.create(
-                getContext(),
-                // Title.
-                str(signedIn
+        new CustomDialog.Builder(getContext())
+                .setTitle(str(signedIn
                         ? "morphe_spoof_video_streams_sign_in_mweb_about_summary_signed_in"
-                        : "morphe_spoof_video_streams_sign_in_mweb_dialog_title"),
-                // Message.
-                BulletPointPreference.formatIntoBulletPoints(str(signedIn
+                        : "morphe_spoof_video_streams_sign_in_mweb_dialog_title"))
+                .setMessage(BulletPointPreference.formatIntoBulletPoints(str(signedIn
                         ? "morphe_spoof_video_streams_sign_in_mweb_success_dialog_message"
-                        : "morphe_spoof_video_streams_sign_in_mweb_dialog_not_signed_in_message")),
-                // No EditText.
-                null,
-                // OK button text.
-                str(signedIn
+                        : "morphe_spoof_video_streams_sign_in_mweb_dialog_not_signed_in_message")))
+                .setOkButton(str(signedIn
                         ? "morphe_spoof_video_streams_sign_in_android_vr_dialog_reset"
-                        : "morphe_settings_continue"),
-                // OK button action.
-                signedIn
+                        : "morphe_settings_continue"), signedIn
                         ? () -> {
                             signIn.signOut();
                             // After the cookie store has handled the removed cookies.
                             Utils.runOnMainThread(this::updateUI);
                         }
-                        : () -> showSignInDialog(getWebClient()),
-                // Cancel button action.
-                () -> {
-                },
-                // Neutral button text.
-                null,
-                // Neutral button action.
-                null,
-                // Dismiss dialog when onNeutralClick.
-                true
-        ).first.show();
+                        : () -> showSignInDialog(getWebClient()))
+                .setCancelButton(() -> {
+                })
+                .show();
 
         return true;
     }
@@ -342,30 +327,14 @@ public abstract class WebsiteSignInPreference extends Preference implements Pref
         dismissSignInDialog();
         updateUI();
 
-        CustomDialog.create(
-                getContext(),
-                // Title.
-                str("morphe_spoof_video_streams_sign_in_android_vr_success_dialog_title"),
-                // Message.
-                BulletPointPreference.formatIntoBulletPoints(
+        new CustomDialog.Builder(getContext())
+                .setTitle(str("morphe_spoof_video_streams_sign_in_android_vr_success_dialog_title"))
+                .setMessage(BulletPointPreference.formatIntoBulletPoints(
                         str("morphe_spoof_video_streams_sign_in_mweb_success_dialog_message")
-                ),
-                // No EditText.
-                null,
-                // OK button text.
-                null,
-                // OK button action.
-                () -> {
-                },
-                // Cancel button action.
-                null,
-                // Neutral button text.
-                null,
-                // Neutral button action.
-                null,
-                // Dismiss dialog when onNeutralClick.
-                true
-        ).first.show();
+                ))
+                .setOkButton(() -> {
+                })
+                .show();
         return true;
     }
 }

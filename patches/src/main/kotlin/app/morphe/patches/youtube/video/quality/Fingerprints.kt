@@ -480,6 +480,12 @@ internal object SampleHolderDiscardBufferBeforeSegmentLegacyFingerprint : Finger
  * with the parameters: time, playback time and size of the media kept before the playback time.
  */
 internal object SampleHolderDiscardBufferBeforeSegmentFingerprint : Fingerprint(
+    classFingerprint = Fingerprint(
+        strings = listOf(
+            "SampleHolder: timestamp regression on incoming segment push: " +
+                    "incomingStartUs=%d, lastBufferedEndTimeUs=%d"
+        )
+    ),
     returnType = "V",
     parameters = listOf("J", "J", "J"),
     filters = listOf(
@@ -747,6 +753,21 @@ internal object QualityListMenuViewFingerprint : Fingerprint(
 )
 
 /**
+ * Sets the size of the window of a sheet, such as the list of the qualities ([QualityListMenuFingerprint]),
+ * when the sheet is shown. The class is a superclass of the sheets.
+ */
+internal object SheetWindowLayoutFingerprint : Fingerprint(
+    returnType = "V",
+    parameters = listOf(),
+    filters = listOf(
+        methodCall(smali = "Landroid/app/Dialog;->getWindow()Landroid/view/Window;"),
+        methodCall(smali = "Landroid/content/res/TypedArray;->getDimension(IF)F"),
+        methodCall(smali = "Landroid/view/Window;->setLayout(II)V"),
+        methodCall(smali = "Landroid/view/Window;->setBackgroundDrawable(Landroid/graphics/drawable/Drawable;)V")
+    )
+)
+
+/**
  * Sets the style of the list of the qualities ([QualityListMenuFingerprint]), which comes from the server,
  * and creates the view of that style: with the current quality above the qualities, or without it.
  */
@@ -764,5 +785,64 @@ internal object QualityListStyleFingerprint : Fingerprint(
         opcode(Opcode.IF_NE, location = MatchAfterImmediately()),
         opcode(Opcode.NEW_INSTANCE, location = MatchAfterImmediately()),
         opcode(Opcode.NEW_INSTANCE, location = MatchAfterWithin(4))
+    )
+)
+
+/**
+ * Method of the player response loader that adds the offline copy of a video to the player response
+ * of the video loaded online. It creates the uri of an offline stream, which expires 5 hours later.
+ */
+internal object OfflineVideoStreamUriFingerprint : Fingerprint(
+    filters = listOf(
+        literal(45368475),
+        literal(18000000) // 5 hours.
+    )
+)
+
+/**
+ * Loads the offline copy of a video, if there is one, for the player response of the video loaded online.
+ */
+internal object OfflineVideoLookupFingerprint : Fingerprint(
+    classFingerprint = OfflineVideoStreamUriFingerprint,
+    // The last parameter is the video id. 21.49+ has another parameter before it.
+    filters = listOf(
+        methodCall(
+            smali = "Lcom/google/common/util/concurrent/ListenableFuture;->get(JLjava/util/concurrent/TimeUnit;)Ljava/lang/Object;"
+        )
+    )
+)
+
+/**
+ * Replaces the formats of the player response of the video loaded online with the streams
+ * of its offline copy ([OfflineVideoLookupFingerprint]).
+ */
+internal fun offlineVideoPlayerResponseFingerprint(lookupMethod: MethodReference) = Fingerprint(
+    classFingerprint = OfflineVideoStreamUriFingerprint,
+    filters = listOf(
+        methodCall(reference = lookupMethod),
+        opcode(Opcode.MOVE_RESULT_OBJECT, location = MatchAfterImmediately())
+    )
+)
+
+/**
+ * Enum of how an offline copy of a video was saved, by the user or by YouTube itself.
+ */
+internal object OfflineVideoOriginFingerprint : Fingerprint(
+    name = "<clinit>",
+    strings = listOf("AUTO_OFFLINE", "EMERGENCY_BUFFER")
+)
+
+/**
+ * Constructor of the offline copy of a video, which saves how it was saved ([OfflineVideoOriginFingerprint]).
+ */
+internal fun offlineVideoConstructorFingerprint(offlineVideoClass: String) = Fingerprint(
+    definingClass = offlineVideoClass,
+    name = "<init>",
+    filters = listOf(
+        fieldAccess(
+            opcode = Opcode.IPUT_OBJECT,
+            definingClass = "this",
+            type = { OfflineVideoOriginFingerprint.originalClassDef.type }
+        )
     )
 )

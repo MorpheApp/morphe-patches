@@ -43,7 +43,7 @@ val liveChatTranslatePatch = patch(
     )
 
     execute {
-        PreferenceScreen.PLAYER.addPreferences(
+        PreferenceScreen.COMMENTS.addPreferences(
             PreferenceScreenPreference(
                 key = "morphe_live_chat_translate_screen",
                 sorting = PreferenceScreenPreference.Sorting.UNSORTED,

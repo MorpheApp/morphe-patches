@@ -1,6 +1,8 @@
 <?xml version="1.0" encoding="utf-8"?>
 <!-- Shared with YouTube and YT Music -->
 <!--
+    Copyright 2026 Morphe.
+    https://github.com/MorpheApp/morphe-patches
 
     Strings with new lines must be raw strings where they're wrapped in quotes and new lines are not encoded.
     Raw strings still require escaping embedded double quotes but escaping embedded single quotes is optional.
@@ -131,6 +133,40 @@ Second \"item\" text"</string>
   <string name="morphe_spoof_video_streams_client_type_title">Подрачјуван клиент</string>
   <string name="morphe_spoof_video_streams_player_js_quack_title">Користете QuackJS</string>
   <string name="morphe_spoof_video_streams_player_js_quack_summary">Користете QuackJS наместо yt-dlp-ejs (WebView) за деобфускација</string>
+  <string name="morphe_spoof_video_streams_player_js_scriptlets_title">Скриплети за JavaScript моторот</string>
+  <string name="morphe_spoof_video_streams_player_js_scriptlets_summary">"JavaScript код кој се извршува во JavaScript моторот на WebView (V8), пред да се вчита JavaScript-от на плејерот
+
+Моторот ги деобфусцира само видео стримовите на клиентите на кои им е потребно"</string>
+  <!-- Translate only the lines that start with //, the other lines are code. -->
+  <string name="morphe_spoof_video_streams_player_js_scriptlets_failed">Скриплетите за JavaScript моторот не успеаа: %s</string>
+  <string name="morphe_spoof_video_streams_website_scriptlets_title">Скриптови делови на веб-страницата</string>
+  <string name="morphe_spoof_video_streams_website_scriptlets_summary">"JavaScript код што се извршува на веб-страницата што ја отвораат Web и Mobile Web клиентите за да ја добијат сесијата за стриминг, кога страницата почнува да се вчитува
+
+Грешката може да ги запре видео стримовите на овие клиенти"</string>
+  <!-- Translate only the lines that start with //, the other lines are code. -->
+  <string name="morphe_spoof_video_streams_website_scriptlets_hint">"// Се извршува еднаш во секоја страница, кога страницата почнува да се вчитува, пред плеерот на страницата
+// Грешката се прикажува во известување. Рестартирајте ја апликацијата по промена
+
+// Set a value before the player of the page reads it
+Object.defineProperty(window, 'exampleFlag', { value: false });
+
+// Wrap a function of the page, such as its network requests
+const pageFetch = window.fetch;
+window.fetch = function (input, init) {
+  return pageFetch.apply(this, arguments);
+};
+
+// Change the data the page reads
+const parse = JSON.parse;
+JSON.parse = function (text, reviver) {
+  return parse.apply(this, arguments);
+};
+
+// Run code once the page is loaded. console.error is shown in the debug log
+document.addEventListener('DOMContentLoaded', () =&gt; {
+  console.error(document.title);
+});"</string>
+  <string name="morphe_spoof_video_streams_website_scriptlets_failed">Скриплетите на веб-страницата не успеале: %s</string>
   <!-- Ensure this translation matches the translation of morphe_spoof_video_streams_no_clients_suggest_vr_toast -->
   <string name="morphe_spoof_video_streams_sign_in_android_vr_about_title">Најава за \"Android VR\"</string>
   <string name="morphe_spoof_video_streams_sign_in_android_vr_about_summary">За \'Android VR\' е потребна посебна најава. Допрете овде за да продолжите</string>
@@ -403,6 +439,24 @@ ID-то на видеото што го гледате се испраќа до 
   <string name="morphe_navigation_bar_screen_summary">Изберете кои копчиња ќе се појавуваат во долната навигациска лента</string>
   <string name="morphe_toolbar_screen_title">Лента со алатки</string>
   <string name="morphe_toolbar_screen_summary">Изберете кои компоненти ќе се појавуваат во лентата со алатки</string>
+  <!-- misc.settings.settingsPatch -->
+  <string name="morphe_settings_group_content_title">Содржина</string>
+  <string name="morphe_settings_group_playback_title">Воспроизведување</string>
+  <string name="morphe_settings_group_integrations_title">Интеграции</string>
+  <string name="morphe_settings_group_app_title">Апликација</string>
+  <string name="morphe_comments_screen_title">Коментари</string>
+  <string name="morphe_feed_screen_title">Содржини</string>
+  <string name="morphe_player_screen_title">Плеер</string>
+  <string name="morphe_video_screen_title">Видео</string>
+  <string name="morphe_general_title">Општо</string>
+  <string name="morphe_navigation_screen_title">Навигација</string>
+  <string name="morphe_privacy_screen_title">Приватност &amp; линкови</string>
+  <string name="morphe_morphe_settings_screen_title">Подесувања &amp; резервна копија</string>
+  <string name="morphe_settings_search_bar_title">Прикажи ја лентата за пребарување во поставките</string>
+  <string name="morphe_settings_search_bar_summary">Екранот за поставки прикажува лента за пребарување со копчиња за Јазик и За, наместо името на поставките и копче за пребарување</string>
+  <string name="morphe_video_quality_category_title">Квалитет</string>
+  <string name="morphe_video_audio_category_title">Аудио</string>
+  <string name="morphe_video_picture_category_title">Слика</string>
   <!-- Shared strings -->
   <string name="morphe_duration_1s">1 секунда</string>
   <string name="morphe_duration_2s">2 секунди</string>
@@ -423,13 +477,8 @@ ID-то на видеото што го гледате се испраќа до 
   <string name="morphe_change_start_page_entry_subscriptions">Претплати</string>
   <string name="morphe_change_start_page_title">Почетна страница</string>
   <string name="morphe_action_buttons_screen_title">Копчиња за акција</string>
-  <string name="morphe_comments_screen_title">Коментари</string>
-  <string name="morphe_feed_screen_title">Содржини</string>
   <string name="morphe_flyout_menu_screen_title">Искакувачко мени</string>
-  <string name="morphe_general_title">Општо</string>
   <string name="morphe_miniplayer_screen_title">Мини-плеер</string>
-  <string name="morphe_player_screen_title">Плеер</string>
-  <string name="morphe_video_screen_title">Видео</string>
   <string name="morphe_appearance_title">Изглед</string>
   <string name="morphe_cancel">Откажи</string>
   <string name="morphe_comments_screen_summary">Изберете кои компоненти ќе се појавуваат во делот за коментари</string>

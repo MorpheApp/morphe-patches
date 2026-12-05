@@ -18,7 +18,6 @@ import android.os.Bundle;
 import android.preference.ListPreference;
 import android.preference.PreferenceManager;
 import android.util.AttributeSet;
-import android.util.Pair;
 import android.view.Gravity;
 import android.view.View;
 import android.view.ViewGroup;
@@ -285,7 +284,7 @@ public class CustomDialogListPreference extends ListPreference implements Settin
 
     @Override
     protected boolean persistString(String value) {
-        if (!savesSetting) {
+        if (!savesSetting || setting == null) {
             return super.persistString(value);
         }
 
@@ -371,29 +370,21 @@ public class CustomDialogListPreference extends ListPreference implements Settin
         }
 
         // Create the custom dialog without OK button.
-        Pair<Dialog, LinearLayout> dialogPair = CustomDialog.create(
-                context,
-                title,
-                null,
-                null,
-                null,
-                null,
-                () -> {}, // Cancel button action.
-                neutralText,
-                neutralClick,
-                true
-        );
+        CustomDialog customDialog = new CustomDialog.Builder(context)
+                .setTitle(title)
+                .setCancelButton()
+                .setNeutralButton(neutralText, neutralClick)
+                .build();
 
-        Dialog dialog = dialogPair.first;
+        Dialog dialog = customDialog.getDialog();
 
         // Add the ListView to the main layout.
-        LinearLayout mainLayout = dialogPair.second;
         LinearLayout.LayoutParams listViewParams = new LinearLayout.LayoutParams(
                 LinearLayout.LayoutParams.MATCH_PARENT,
                 0,
                 1.0f
         );
-        mainLayout.addView(listView, mainLayout.getChildCount() - 1, listViewParams);
+        customDialog.addContent(listView, listViewParams);
 
         // Handle item click to select value and dismiss dialog.
         listView.setOnItemClickListener((parent, view, position, id) -> {

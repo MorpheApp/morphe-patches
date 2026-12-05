@@ -55,6 +55,12 @@ public class RememberVideoQualityPatch {
     private static final int VIDEO_QUALITY_SETTING_ADVANCED_MENU = 3;
 
     /**
+     * How the offline copies that YouTube saved by itself, not downloaded by the user, were saved.
+     */
+    private static final String OFFLINE_VIDEO_ORIGIN_AUTO = "AUTO_OFFLINE";
+    private static final String OFFLINE_VIDEO_ORIGIN_EMERGENCY_BUFFER = "EMERGENCY_BUFFER";
+
+    /**
      * ID of the regular video whose quality was selected by the user, and the resolution selected.
      * The video ID is used, because a player reload starts the same video again.
      */
@@ -1027,6 +1033,34 @@ public class RememberVideoQualityPatch {
      */
     public static boolean useAdvancedVideoQualitySetting() {
         return isDefaultQualitySet();
+    }
+
+    /**
+     * Injection point.
+     * <p>
+     * When a video loaded online has an offline copy, the player plays only the streams of the copy,
+     * so the quality menu has only the quality of the copy and the default quality is not used.
+     * YouTube also saves offline copies by itself, without the user downloading the video,
+     * such as some Shorts that then play with only one quality.
+     *
+     * @param origin How the offline copy of the video was saved.
+     * @return If the offline copy is not used for the video loaded online.
+     */
+    public static boolean ignoreOfflineVideo(@Nullable Enum<?> origin) {
+        try {
+            if (origin == null) {
+                return false;
+            }
+            final String name = origin.name();
+            final boolean ignore = OFFLINE_VIDEO_ORIGIN_AUTO.equals(name)
+                    || OFFLINE_VIDEO_ORIGIN_EMERGENCY_BUFFER.equals(name);
+            Logger.printDebug(() -> "Offline copy of the video loaded, saved as: " + name
+                    + (ignore ? ", not used" : ""));
+            return ignore;
+        } catch (Exception ex) {
+            Logger.printException(() -> "ignoreOfflineVideo failure", ex);
+            return false;
+        }
     }
 
     /**

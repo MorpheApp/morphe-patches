@@ -19,29 +19,6 @@ import com.android.tools.smali.dexlib2.Opcode
 /** Server flag that replaces the queue move sent to the cast receiver with a server side edit. */
 internal const val MDX_QUEUE_MOVE_SERVER_EDIT_FLAG = 45418016L
 
-private val queryIntentServicesFilter
-    get() = methodCall(
-        definingClass = "Landroid/content/pm/PackageManager;",
-        name = "queryIntentServices"
-    )
-
-/**
- * androidx RegisteredMediaRouteProviderWatcher.scan(), with the MediaRouter2
- * and legacy route provider service queries.
- */
-internal object MediaRouteProviderScanFingerprint : Fingerprint(
-    returnType = "V",
-    parameters = listOf(),
-    filters = listOf(
-        string("android.media.MediaRoute2ProviderService"),
-        queryIntentServicesFilter,
-        opcode(Opcode.MOVE_RESULT_OBJECT, location = MatchAfterImmediately()),
-        string("android.media.MediaRouteProviderService"),
-        queryIntentServicesFilter,
-        opcode(Opcode.MOVE_RESULT_OBJECT, location = MatchAfterImmediately()),
-    )
-)
-
 /**
  * androidx MediaRoute2Provider.refreshRoutes(). MediaRouter2.getRoutes() is called through an
  * R8 API outline that takes the router.

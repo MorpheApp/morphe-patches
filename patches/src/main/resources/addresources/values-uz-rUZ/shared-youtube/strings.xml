@@ -1,6 +1,8 @@
 <?xml version="1.0" encoding="utf-8"?>
 <!-- Shared with YouTube and YT Music -->
 <!--
+    Copyright 2026 Morphe.
+    https://github.com/MorpheApp/morphe-patches
 
     Strings with new lines must be raw strings where they're wrapped in quotes and new lines are not encoded.
     Raw strings still require escaping embedded double quotes but escaping embedded single quotes is optional.
@@ -131,6 +133,40 @@ Android System WebView’ni ochish uchun OK tugmasini bosing."</string>
   <string name="morphe_spoof_video_streams_client_type_title">Standart mijoz</string>
   <string name="morphe_spoof_video_streams_player_js_quack_title">QuackJS dan foydalanish</string>
   <string name="morphe_spoof_video_streams_player_js_quack_summary">Deobfuskatsiya uchun yt-dlp-ejs (WebView) o\'rniga QuackJS dan foydalanish</string>
+  <string name="morphe_spoof_video_streams_player_js_scriptlets_title">JavaScript dvigatelining skriptletlari</string>
+  <string name="morphe_spoof_video_streams_player_js_scriptlets_summary">"WebView (V8) JavaScript dvigatelida, pleyer JavaScript-i yuklanishidan oldin ishlaydigan JavaScript kodi
+
+Dvigatel faqat buni talab qiladigan mijozlarning video oqimlarini deobfuskatsiya qiladi"</string>
+  <!-- Translate only the lines that start with //, the other lines are code. -->
+  <string name="morphe_spoof_video_streams_player_js_scriptlets_failed">JavaScript dvigateli skriptletlari ishlamadi: %s</string>
+  <string name="morphe_spoof_video_streams_website_scriptlets_title">Veb-sayt sahifasi skriptletlari</string>
+  <string name="morphe_spoof_video_streams_website_scriptlets_summary">"Web va Mobil Web mijozlari striming sessiyasini olish uchun ochgan veb-sayt sahifasida, sahifa yuklanishni boshlaganda ishga tushadigan JavaScript kodi
+
+Xatolik ushbu mijozlarning video striminglarini to'xtatishi mumkin"</string>
+  <!-- Translate only the lines that start with //, the other lines are code. -->
+  <string name="morphe_spoof_video_streams_website_scriptlets_hint">"// Har bir sahifada, sahifa yuklanishni boshlaganda, sahifa pleyeridan oldin bir marta ishga tushadi
+// Xatolik bildirishnoma ko'rinishida ko'rsatiladi. O'zgarishdan so'ng ilovani qayta ishga tushiring
+
+// Sahifa pleyeri uni o'qishidan oldin qiymatni belgilang
+Object.defineProperty(window, 'exampleFlag', { value: false });
+
+// Sahifa funksiyasini, masalan, uning tarmoq so'rovlarini o'rab oling
+const pageFetch = window.fetch;
+window.fetch = function (input, init) {
+  return pageFetch.apply(this, arguments);
+};
+
+// Sahifa o'qiydigan ma'lumotlarni o'zgartiring
+const parse = JSON.parse;
+JSON.parse = function (text, reviver) {
+  return parse.apply(this, arguments);
+};
+
+// Sahifa yuklangandan so'ng kodni ishga tushiring. console.error debug logida ko'rsatiladi
+document.addEventListener('DOMContentLoaded', () =&gt; {
+  console.error(document.title);
+});"</string>
+  <string name="morphe_spoof_video_streams_website_scriptlets_failed">Veb-sayt sahifasi skriptletlari ishlamadi: %s</string>
   <!-- Ensure this translation matches the translation of morphe_spoof_video_streams_no_clients_suggest_vr_toast -->
   <string name="morphe_spoof_video_streams_sign_in_android_vr_about_title">\"Android VR\"ga kirish</string>
   <string name="morphe_spoof_video_streams_sign_in_android_vr_about_summary">\'Android VR\' alohida tizimga kirishni talab qiladi. Davom etish uchun bu yerni bosing</string>
@@ -403,6 +439,24 @@ Siz tomosha qilayotgan videoning ID-si Return YouTube Dislike API-ga yuboriladi,
   <string name="morphe_navigation_bar_screen_summary">Pastki navigatsiya panelida qaysi tugmalar ko\'rinishini tanlang</string>
   <string name="morphe_toolbar_screen_title">Asboblar paneli</string>
   <string name="morphe_toolbar_screen_summary">Asboblar panelida qaysi komponentlar ko\'rinishini tanlang</string>
+  <!-- misc.settings.settingsPatch -->
+  <string name="morphe_settings_group_content_title">Kontent</string>
+  <string name="morphe_settings_group_playback_title">Ijro</string>
+  <string name="morphe_settings_group_integrations_title">Integratsiyalar</string>
+  <string name="morphe_settings_group_app_title">Ilova</string>
+  <string name="morphe_comments_screen_title">Izohlar</string>
+  <string name="morphe_feed_screen_title">Lenta</string>
+  <string name="morphe_player_screen_title">Player</string>
+  <string name="morphe_video_screen_title">Video</string>
+  <string name="morphe_general_title">Umumiy</string>
+  <string name="morphe_navigation_screen_title">Navigatsiya</string>
+  <string name="morphe_privacy_screen_title">Maxfiylik &amp; havolalar</string>
+  <string name="morphe_morphe_settings_screen_title">Sozlamalar &amp; zaxira nusxalash</string>
+  <string name="morphe_settings_search_bar_title">Sozlamalarda qidiruv satrini ko\'rsatish</string>
+  <string name="morphe_settings_search_bar_summary">Sozlamalar ekranda sozlamalar nomi va qidiruv tugmasi o\'rniga Til va Haqqida tugmalari bo\'lgan qidiruv satri ko\'rsatiladi</string>
+  <string name="morphe_video_quality_category_title">Sifat</string>
+  <string name="morphe_video_audio_category_title">Audio</string>
+  <string name="morphe_video_picture_category_title">Tasvir</string>
   <!-- Shared strings -->
   <string name="morphe_duration_1s">1 sekund</string>
   <string name="morphe_duration_2s">2 soniya</string>
@@ -423,13 +477,8 @@ Siz tomosha qilayotgan videoning ID-si Return YouTube Dislike API-ga yuboriladi,
   <string name="morphe_change_start_page_entry_subscriptions">Obunalar</string>
   <string name="morphe_change_start_page_title">Boshlang\'ich sahifa</string>
   <string name="morphe_action_buttons_screen_title">Amallar tugmalari</string>
-  <string name="morphe_comments_screen_title">Izohlar</string>
-  <string name="morphe_feed_screen_title">Lenta</string>
   <string name="morphe_flyout_menu_screen_title">Yon menyu</string>
-  <string name="morphe_general_title">Umumiy</string>
   <string name="morphe_miniplayer_screen_title">Mini-pleer</string>
-  <string name="morphe_player_screen_title">Player</string>
-  <string name="morphe_video_screen_title">Video</string>
   <string name="morphe_appearance_title">Tashqi ko\'rinish</string>
   <string name="morphe_cancel">Bekor qilish</string>
   <string name="morphe_comments_screen_summary">Izohlar bo\'limida qaysi komponentlar ko\'rinishini tanlang</string>

@@ -41,7 +41,8 @@ val channelWhitelistPatch = patch(
                 key = "morphe_ads_channel_whitelist",
                 tag = PREFERENCE_CLASS,
                 selectable = true
-            )
+            ),
+            SwitchPreference("morphe_ads_channel_whitelist_flyout_menu", summary = true)
         )
 
         settingsMenuVideoSpeedGroup.add(
@@ -51,9 +52,7 @@ val channelWhitelistPatch = patch(
                 selectable = true
             )
         )
-
-        PreferenceScreen.FEED.addPreferences(
-            SwitchPreference("morphe_ads_channel_whitelist_flyout_menu", summary = true),
+        settingsMenuVideoSpeedGroup.add(
             SwitchPreference("morphe_playback_speed_channel_whitelist_flyout_menu", summary = true)
         )
 

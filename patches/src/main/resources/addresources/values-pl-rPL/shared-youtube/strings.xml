@@ -1,6 +1,8 @@
 <?xml version="1.0" encoding="utf-8"?>
 <!-- Shared with YouTube and YT Music -->
 <!--
+    Copyright 2026 Morphe.
+    https://github.com/MorpheApp/morphe-patches
 
     Strings with new lines must be raw strings where they're wrapped in quotes and new lines are not encoded.
     Raw strings still require escaping embedded double quotes but escaping embedded single quotes is optional.
@@ -131,6 +133,40 @@ Ustawić %2$s jako domyślnego klienta?"</string>
   <string name="morphe_spoof_video_streams_client_type_title">Domyślny klient</string>
   <string name="morphe_spoof_video_streams_player_js_quack_title">Użyj QuackJS</string>
   <string name="morphe_spoof_video_streams_player_js_quack_summary">Używa QuackJS zamiast yt-dlp-ejs (WebView) do deobfuskacji</string>
+  <string name="morphe_spoof_video_streams_player_js_scriptlets_title">Skrypty silnika JS</string>
+  <string name="morphe_spoof_video_streams_player_js_scriptlets_summary">"Kod JS uruchamiany w silniku JS komponentu WebView (V8) przed załadowaniem kodu JS odtwarzacza
+
+​Silnik deobfuskuje strumienie filmów tylko dla klientów, którzy tego wymagają"</string>
+  <!-- Translate only the lines that start with //, the other lines are code. -->
+  <string name="morphe_spoof_video_streams_player_js_scriptlets_failed">Błąd skryptów silnika JS: %s</string>
+  <string name="morphe_spoof_video_streams_website_scriptlets_title">Skrypty strony internetowej</string>
+  <string name="morphe_spoof_video_streams_website_scriptlets_summary">"Kod JS uruchamiany na stronie internetowej otwieranej przez klientów Web i Mobile Web w celu uzyskania sesji strumieniowania, w momencie rozpoczęcia ładowania strony
+
+​Błąd może zatrzymać strumienie filmów tych klientów"</string>
+  <!-- Translate only the lines that start with //, the other lines are code. -->
+  <string name="morphe_spoof_video_streams_website_scriptlets_hint">"// Uruchamiany raz na każdej stronie w momencie rozpoczęcia jej ładowania, przed odtwarzaczem strony
+// Błąd jest wyświetlany w dymku. Uruchom ponownie aplikację po wprowadzeniu zmian
+
+// Ustaw wartość, zanim odtwarzacz strony ją odczyta
+Object.defineProperty(window, 'exampleFlag', { value: false });
+
+// Owiń funkcję strony, np. jej żądania sieciowe
+const pageFetch = window.fetch;
+window.fetch = function (input, init) {
+  return pageFetch.apply(this, arguments);
+};
+
+// Zmień dane odczytywane przez stronę
+const parse = JSON.parse;
+JSON.parse = function (text, reviver) {
+  return parse.apply(this, arguments);
+};
+
+// Uruchom kod po załadowaniu strony. console.error jest widoczne w dzienniku debugowania
+document.addEventListener('DOMContentLoaded', () =&gt; {
+  console.error(document.title);
+});"</string>
+  <string name="morphe_spoof_video_streams_website_scriptlets_failed">Błąd skryptów strony internetowej: %s</string>
   <!-- Ensure this translation matches the translation of morphe_spoof_video_streams_no_clients_suggest_vr_toast -->
   <string name="morphe_spoof_video_streams_sign_in_android_vr_about_title">Logowanie \"Android VR\"</string>
   <string name="morphe_spoof_video_streams_sign_in_android_vr_about_summary">\"Android VR\" wymaga osobnego logowania. Dotknij tutaj, aby kontynuować</string>
@@ -403,6 +439,24 @@ Identyfikator oglądanego filmu jest wysyłany do API Return YouTube Dislike, a 
   <string name="morphe_navigation_bar_screen_summary">Zdecyduj, które przyciski będą wyświetlane na dolnym pasku nawigacji</string>
   <string name="morphe_toolbar_screen_title">Pasek narzędzi</string>
   <string name="morphe_toolbar_screen_summary">Zdecyduj, które elementy będą wyświetlane na pasku narzędzi</string>
+  <!-- misc.settings.settingsPatch -->
+  <string name="morphe_settings_group_content_title">Treści</string>
+  <string name="morphe_settings_group_playback_title">Odtwarzanie</string>
+  <string name="morphe_settings_group_integrations_title">Integracje</string>
+  <string name="morphe_settings_group_app_title">Aplikacja</string>
+  <string name="morphe_comments_screen_title">Komentarze</string>
+  <string name="morphe_feed_screen_title">Strona główna</string>
+  <string name="morphe_player_screen_title">Odtwarzacz</string>
+  <string name="morphe_video_screen_title">Film</string>
+  <string name="morphe_general_title">Ogólne</string>
+  <string name="morphe_navigation_screen_title">Nawigacja</string>
+  <string name="morphe_privacy_screen_title">Prywatność i linki</string>
+  <string name="morphe_morphe_settings_screen_title">Ustawienia i kopia zapasowa</string>
+  <string name="morphe_settings_search_bar_title">Pokaż pasek wyszukiwania w ustawieniach</string>
+  <string name="morphe_settings_search_bar_summary">Ekran ustawień wyświetla pasek wyszukiwania z przyciskami \"Język\" i \"O aplikacji\" zamiast nazwy ustawień i przycisku wyszukiwania</string>
+  <string name="morphe_video_quality_category_title">Jakość</string>
+  <string name="morphe_video_audio_category_title">Dźwięk</string>
+  <string name="morphe_video_picture_category_title">Obraz</string>
   <!-- Shared strings -->
   <string name="morphe_duration_1s">1 sekunda</string>
   <string name="morphe_duration_2s">2 sekundy</string>
@@ -423,13 +477,8 @@ Identyfikator oglądanego filmu jest wysyłany do API Return YouTube Dislike, a 
   <string name="morphe_change_start_page_entry_subscriptions">Subskrypcje</string>
   <string name="morphe_change_start_page_title">Strona startowa</string>
   <string name="morphe_action_buttons_screen_title">Przyciski akcji</string>
-  <string name="morphe_comments_screen_title">Komentarze</string>
-  <string name="morphe_feed_screen_title">Strona główna</string>
   <string name="morphe_flyout_menu_screen_title">Menu wysuwane</string>
-  <string name="morphe_general_title">Ogólne</string>
   <string name="morphe_miniplayer_screen_title">Miniodtwarzacz</string>
-  <string name="morphe_player_screen_title">Odtwarzacz</string>
-  <string name="morphe_video_screen_title">Film</string>
   <string name="morphe_appearance_title">Wygląd</string>
   <string name="morphe_cancel">Anuluj</string>
   <string name="morphe_comments_screen_summary">Zdecyduj, które elementy będą wyświetlane w sekcji komentarzy</string>

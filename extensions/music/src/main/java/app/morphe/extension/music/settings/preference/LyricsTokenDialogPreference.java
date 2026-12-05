@@ -14,7 +14,6 @@ import android.app.Dialog;
 import android.content.Context;
 import android.preference.Preference;
 import android.text.InputType;
-import android.util.Pair;
 import android.util.TypedValue;
 import android.view.WindowManager;
 import android.widget.Button;
@@ -239,13 +238,9 @@ public class LyricsTokenDialogPreference extends Preference {
             content.addView(belowHint, belowHintParams);
         }
 
-        Pair<Dialog, LinearLayout> dialogPair = CustomDialog.create(
-                context,
-                str(titleRes),
-                null,
-                null,
-                str("morphe_settings_save"),
-                () -> {
+        CustomDialog customDialog = new CustomDialog.Builder(context)
+                .setTitle(str(titleRes))
+                .setOkButton(str("morphe_settings_save"), () -> {
                     String token = tokenInput.getText().toString().trim();
                     if (token.isEmpty()) {
                         clearToken();
@@ -270,25 +265,20 @@ public class LyricsTokenDialogPreference extends Preference {
                         Utils.showToastShort(str(toastSavedRes));
                         if (onDismissed != null) onDismissed.run();
                     }
-                },
-                null,
-                str("morphe_music_scrobbling_log_out"),
-                configured ? () -> {
+                })
+                .setNeutralButton(str("morphe_music_scrobbling_log_out"), configured ? () -> {
                     clearToken();
                     Utils.showToastShort(str(toastClearedRes));
                     if (onDismissed != null) onDismissed.run();
-                } : null,
-                true
-        );
+                } : null)
+                .build();
 
-        Dialog dialog = dialogPair.first;
-        LinearLayout mainLayout = dialogPair.second;
+        Dialog dialog = customDialog.getDialog();
 
         if (getTokenUrl != null) {
-            Button getTokenBtn = CustomDialog.createButton(context, null,
+            Button getTokenBtn = CustomDialog.createButton(context,
                     str("morphe_music_token_dialog_get_token"),
-                    () -> ThemedInput.openInBrowser(context, getTokenUrl, "Get token button"),
-                    false, false);
+                    () -> ThemedInput.openInBrowser(context, getTokenUrl, "Get token button"));
 
             LinearLayout.LayoutParams getTokenParams = new LinearLayout.LayoutParams(
                     LinearLayout.LayoutParams.MATCH_PARENT, Dim.dp36);
@@ -296,7 +286,7 @@ public class LyricsTokenDialogPreference extends Preference {
             content.addView(getTokenBtn, getTokenParams);
         }
 
-        mainLayout.addView(content, mainLayout.getChildCount() - 1,
+        customDialog.addContent(content,
                 new LinearLayout.LayoutParams(
                         LinearLayout.LayoutParams.MATCH_PARENT,
                         LinearLayout.LayoutParams.WRAP_CONTENT));

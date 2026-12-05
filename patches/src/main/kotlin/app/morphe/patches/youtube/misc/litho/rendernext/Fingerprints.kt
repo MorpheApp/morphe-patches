@@ -36,24 +36,12 @@ internal object RenderNextFeatureFlagFingerprint : Fingerprint(
 
 /**
  * Provides ElementsServices to the section list, if the RenderNext flag is enabled.
- * 21.30+ the flag is inlined here instead of using [RenderNextFeatureFlagFingerprint].
+ * 21.30 - 21.48 the flag is inlined here instead of using [RenderNextFeatureFlagFingerprint].
  */
 internal object RenderNextPresentContextFeatureFlagFingerprint : Fingerprint(
     filters = listOf(
         literal(RenderNextFlagLiteral),
         checkCast("Lcom/google/android/libraries/multiplatform/elements/ElementsServices;")
-    )
-)
-
-/**
- * Presents an element with RenderNext if it's a RenderNext element, otherwise with Litho.
- */
-internal object HybridElementPresenterFingerprint : Fingerprint(
-    returnType = "V",
-    filters = listOf(
-        // RenderNext element check.
-        opcode(Opcode.INSTANCE_OF),
-        string("HybridElementPresenter: ElementsServices not provided through builder or PresentContext.")
     )
 )
 
@@ -65,6 +53,36 @@ internal object RenderNextEnablementCheckFingerprint : Fingerprint(
     returnType = "Z",
     filters = listOf(
         string("Failed to read Element proto passed in to RenderNextEnablementCheck: ")
+    )
+)
+
+/**
+ * Callers of the enablement check, if it reads a proto reader. They create the reader
+ * from the bytes of the element and pass it to the check.
+ */
+internal object RenderNextEnablementCheckCallerFingerprint : Fingerprint(
+    filters = listOf(
+        opcode(Opcode.ARRAY_LENGTH),
+        methodCall(
+            opcode = Opcode.INVOKE_STATIC,
+            parameters = listOf("[B", "I", "I", "Z"),
+            location = MatchAfterWithin(1)
+        ),
+        opcode(Opcode.MOVE_RESULT_OBJECT, location = MatchAfterImmediately()),
+        methodCall(
+            reference = { RenderNextEnablementCheckFingerprint.method },
+            location = MatchAfterImmediately()
+        )
+    )
+)
+
+/**
+ * Callers of the enablement check, if it reads the bytes of the element, such as in 20.51 and 21.45.
+ * They pass the bytes to the check.
+ */
+internal object RenderNextEnablementCheckBytesCallerFingerprint : Fingerprint(
+    filters = listOf(
+        methodCall(reference = { RenderNextEnablementCheckFingerprint.method })
     )
 )
 
@@ -99,6 +117,7 @@ internal object RenderNextConfigFieldReadFingerprint : Fingerprint(
 /**
  * Checks if a component identifier is in the comma separated list of the flag 45661551
  * ("template" or "parentTemplate:template"). If true, the Litho component is converted to RenderNext.
+ * 20.29 - 21.48.
  */
 internal object RenderNextTemplateCheckFingerprint : Fingerprint(
     accessFlags = listOf(AccessFlags.STATIC),

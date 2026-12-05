@@ -1,6 +1,8 @@
 <?xml version="1.0" encoding="utf-8"?>
 <!-- Shared with YouTube and YT Music -->
 <!--
+    Copyright 2026 Morphe.
+    https://github.com/MorpheApp/morphe-patches
 
     Strings with new lines must be raw strings where they're wrapped in quotes and new lines are not encoded.
     Raw strings still require escaping embedded double quotes but escaping embedded single quotes is optional.
@@ -131,6 +133,40 @@ Beartaigh OK chun Android System WebView a oscailt."</string>
   <string name="morphe_spoof_video_streams_client_type_title">Cliant réamhshocraithe</string>
   <string name="morphe_spoof_video_streams_player_js_quack_title">Úsáid QuackJS</string>
   <string name="morphe_spoof_video_streams_player_js_quack_summary">Úsáid QuackJS in ionad yt-dlp-ejs (WebView) chun dí-ofuscú a dhéanamh</string>
+  <string name="morphe_spoof_video_streams_player_js_scriptlets_title">Scriptlets innill JavaScript</string>
+  <string name="morphe_spoof_video_streams_player_js_scriptlets_summary">"Ritheann cód JavaScript in inneall JavaScript WebView (V8), sula luchtú an cód JavaScript don seinnteoir.
+
+Ní dhéanann an t-inneall na sruthanna físe a dhíchriptiú shoiléiriú ach amháin do na cliaint a dteastaíonn sé uathu."</string>
+  <!-- Translate only the lines that start with //, the other lines are code. -->
+  <string name="morphe_spoof_video_streams_player_js_scriptlets_failed">Theip ar scriptlets an innill JavaScript: %s</string>
+  <string name="morphe_spoof_video_streams_website_scriptlets_title">Scripteanna beaga do leathanaigh ghréasáin</string>
+  <string name="morphe_spoof_video_streams_website_scriptlets_summary">"Ritheann cód JavaScript ar leathanach an tsuímh ghréasáin a osclaíonn na cliaint Ghréasáin agus Ghréasáin Shoghluaiste chun an seisiún sruthú a fháil, nuair a thosaíonn an leathanach ag luchtú
+
+Is féidir le hearráid sruthú físe na gcliant seo a stopadh"</string>
+  <!-- Translate only the lines that start with //, the other lines are code. -->
+  <string name="morphe_spoof_video_streams_website_scriptlets_hint">"// Ritheann uair amháin in each leathanach, nuair a thosaíonn an leathanach ag luchtú, roimh phríomhphléirear na leathanaigh
+// Taispeántar earráid i nfógra gearr. Atosaigh an app tar éis athruithe
+
+// Set a value before the player of the page reads it
+Object.defineProperty(window, 'exampleFlag', { value: false });
+
+// Wrap a function of the page, such as its network requests
+const pageFetch = window.fetch;
+window.fetch = function (input, init) {
+  return pageFetch.apply(this, arguments);
+};
+
+// Change the data the page reads
+const parse = JSON.parse;
+JSON.parse = function (text, reviver) {
+  return parse.apply(this, arguments);
+};
+
+// Run code once the page is loaded. console.error is shown in the debug log
+document.addEventListener('DOMContentLoaded', () =&gt; {
+  console.error(document.title);
+});"</string>
+  <string name="morphe_spoof_video_streams_website_scriptlets_failed">Theip ar scriptlets leathanach suímh ghréasáin: %s</string>
   <!-- Ensure this translation matches the translation of morphe_spoof_video_streams_no_clients_suggest_vr_toast -->
   <string name="morphe_spoof_video_streams_sign_in_android_vr_about_title">Logáil isteach ar \'Android VR\'</string>
   <string name="morphe_spoof_video_streams_sign_in_android_vr_about_summary">Teastaíonn logáil isteach ar leith le haghaidh \'Android VR\'. Tapáil anseo chun leanúint ar aghaidh</string>
@@ -403,6 +439,24 @@ Seoltar ID an fhíseáin a fhéachann tú chuig API Return YouTube Dislike, agus
   <string name="morphe_navigation_bar_screen_summary">Roghnaigh na cnaipí a thaispeánfar sa bharra nascleanúna ag bun an scáileáin</string>
   <string name="morphe_toolbar_screen_title">Barra uirlisí</string>
   <string name="morphe_toolbar_screen_summary">Roghnaigh na comhpháirteanna a thaispeánfar sa bharra uirlisí</string>
+  <!-- misc.settings.settingsPatch -->
+  <string name="morphe_settings_group_content_title">Ábhar</string>
+  <string name="morphe_settings_group_playback_title">Athsheinm</string>
+  <string name="morphe_settings_group_integrations_title">Comhtháthúithe</string>
+  <string name="morphe_settings_group_app_title">Aip</string>
+  <string name="morphe_comments_screen_title">Tráchtanna</string>
+  <string name="morphe_feed_screen_title">Fotha</string>
+  <string name="morphe_player_screen_title">Seinnteoir</string>
+  <string name="morphe_video_screen_title">Físeán</string>
+  <string name="morphe_general_title">Ginearálta</string>
+  <string name="morphe_navigation_screen_title">Nascleanúint</string>
+  <string name="morphe_privacy_screen_title">Príobháideachas &amp; naisc</string>
+  <string name="morphe_morphe_settings_screen_title">Socruithe &amp; cúltacaí</string>
+  <string name="morphe_settings_search_bar_title">Taispeáin barra cuardaigh i socruithe</string>
+  <string name="morphe_settings_search_bar_summary">Taispeánann scréen socruithe barra cuardaigh le cnaipí Teanga agus Faigh an Eolas, in ionad ainm na socruithe agus cnaip cuardaigh</string>
+  <string name="morphe_video_quality_category_title">Cáilíocht</string>
+  <string name="morphe_video_audio_category_title">Fuaim</string>
+  <string name="morphe_video_picture_category_title">Pictiúr</string>
   <!-- Shared strings -->
   <string name="morphe_duration_1s">1 soicind</string>
   <string name="morphe_duration_2s">2 soicind</string>
@@ -423,13 +477,8 @@ Seoltar ID an fhíseáin a fhéachann tú chuig API Return YouTube Dislike, agus
   <string name="morphe_change_start_page_entry_subscriptions">Síntiúis</string>
   <string name="morphe_change_start_page_title">Leathanach tosaigh</string>
   <string name="morphe_action_buttons_screen_title">Cnaipí gníomhaíochta</string>
-  <string name="morphe_comments_screen_title">Tráchtanna</string>
-  <string name="morphe_feed_screen_title">Fotha</string>
   <string name="morphe_flyout_menu_screen_title">Roghchlár eitilte amach</string>
-  <string name="morphe_general_title">Ginearálta</string>
   <string name="morphe_miniplayer_screen_title">Mionimreoir</string>
-  <string name="morphe_player_screen_title">Seinnteoir</string>
-  <string name="morphe_video_screen_title">Físeán</string>
   <string name="morphe_appearance_title">Dealramh</string>
   <string name="morphe_cancel">Cealaigh</string>
   <string name="morphe_comments_screen_summary">Roghnaigh cé na comhpháirteanna a thaispeánfar sa chuid tuairimí</string>

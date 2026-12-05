@@ -11,7 +11,6 @@ import static app.morphe.extension.shared.StringRef.str;
 
 import android.content.Context;
 import android.preference.Preference;
-import android.preference.PreferenceCategory;
 import android.text.Html;
 import android.util.AttributeSet;
 
@@ -28,6 +27,7 @@ import app.morphe.extension.shared.ui.CustomDialog;
 import app.morphe.extension.youtube.patches.dearrow.DeArrowAccountRequest;
 import app.morphe.extension.youtube.patches.dearrow.DeArrowAccountRequest.AccountInfo;
 import app.morphe.extension.youtube.settings.Settings;
+import app.morphe.extension.shared.settings.preference.TitledPreferenceCategory;
 
 /**
  * DeArrow account of the user. The preferences declared by the patch, such as the private user id,
@@ -37,7 +37,7 @@ import app.morphe.extension.youtube.settings.Settings;
  * when the settings first load.
  */
 @SuppressWarnings({"unused", "deprecation"})
-public class DeArrowAccountPreferenceCategory extends PreferenceCategory {
+public class DeArrowAccountPreferenceCategory extends TitledPreferenceCategory {
 
     private static final String SB_BROWSER_USER_URL = "https://sb.ltn.fi/userid/";
 
@@ -165,18 +165,10 @@ public class DeArrowAccountPreferenceCategory extends PreferenceCategory {
     }
 
     private static void showErrorDialog(Context context, String message) {
-        CustomDialog.create(
-                context,
-                null,
-                message,
-                null,
-                null,
-                () -> {},
-                null,
-                null,
-                null,
-                true
-        ).first.show();
+        new CustomDialog.Builder(context)
+                .setMessage(message)
+                .setOkButton()
+                .show();
     }
 
     private void addAccountPreference(Preference preference) {

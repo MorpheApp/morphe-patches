@@ -17,6 +17,7 @@ import app.morphe.patcher.methodCall
 import app.morphe.patcher.opcode
 import app.morphe.patcher.resource.ResourceType
 import app.morphe.patcher.resourceLiteral
+import com.android.tools.smali.dexlib2.AccessFlags
 import com.android.tools.smali.dexlib2.Opcode
 
 internal object AudioVideoSwitchPillContainerFingerprint : Fingerprint(
@@ -37,6 +38,25 @@ internal object ChipCloudFingerprint : Fingerprint(
         opcode(Opcode.CONST_4, location = MatchAfterImmediately()),
         opcode(Opcode.INVOKE_STATIC, location = MatchAfterImmediately()),
         opcode(Opcode.MOVE_RESULT_OBJECT, location = MatchAfterImmediately())
+    )
+)
+
+/**
+ * Sets the height of the chip cloud layout. Pull to refresh calls this with wrap content.
+ */
+internal object ChipCloudSetHeightFingerprint : Fingerprint(
+    classFingerprint = ChipCloudFingerprint,
+    accessFlags = listOf(AccessFlags.PUBLIC, AccessFlags.FINAL),
+    returnType = "V",
+    parameters = listOf("I"),
+    filters = listOf(
+        methodCall(definingClass = "Landroid/widget/RelativeLayout;", name = "getLayoutParams"),
+        fieldAccess(
+            opcode = Opcode.IPUT,
+            definingClass = $$"Landroid/view/ViewGroup$LayoutParams;",
+            name = "height"
+        ),
+        methodCall(definingClass = "Landroid/widget/RelativeLayout;", name = "setLayoutParams")
     )
 )
 

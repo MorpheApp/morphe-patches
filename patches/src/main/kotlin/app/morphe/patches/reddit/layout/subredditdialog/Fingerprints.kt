@@ -74,11 +74,7 @@ internal object NSFWAlertEmitFingerprint : Fingerprint(
             Opcode.IF_NEZ,
             location = MatchAfterWithin(8)
         ),
-        string("nsfwAlertDelegate"),
-        methodCall(
-            opcode = Opcode.INVOKE_INTERFACE,
-            smali = "Lcom/reddit/session/Session;->isIncognito()Z"
-        )
+        string("nsfwAlertDelegate")
     )
 )
 

@@ -9,6 +9,7 @@ package app.morphe.patches.youtube.layout.miniplayer
 
 import app.morphe.patcher.extensions.InstructionExtensions.addInstruction
 import app.morphe.patcher.extensions.InstructionExtensions.getInstruction
+import app.morphe.patcher.util.addInstructionsAtControlFlowLabel
 import app.morphe.patcher.util.addPatchInterface
 import app.morphe.patcher.util.p0Register
 import app.morphe.patches.youtube.interaction.nativeplaylistqueue.hookUserMiniplayerDismissal
@@ -28,7 +29,6 @@ import app.morphe.patches.youtube.video.information.videoTimeHook
 import app.morphe.patches.youtube.video.series.MediaSessionFingerprint
 import app.morphe.patches.youtube.video.series.hookCurrentAccountProvider
 import app.morphe.patches.youtube.video.series.resolveNativeAccountContract
-import app.morphe.util.addInstructionsAtControlFlowLabel
 import app.morphe.util.setExtensionIsPatchIncluded
 import com.android.tools.smali.dexlib2.iface.instruction.FiveRegisterInstruction
 import com.android.tools.smali.dexlib2.iface.instruction.OneRegisterInstruction

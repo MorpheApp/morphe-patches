@@ -1,6 +1,8 @@
 <?xml version="1.0" encoding="utf-8"?>
 <!-- Shared with YouTube and YT Music -->
 <!--
+    Copyright 2026 Morphe.
+    https://github.com/MorpheApp/morphe-patches
 
     Strings with new lines must be raw strings where they're wrapped in quotes and new lines are not encoded.
     Raw strings still require escaping embedded double quotes but escaping embedded single quotes is optional.
@@ -56,6 +58,40 @@ Android System WebView-ஐத் திறக்க OK-வைத் தட்ட
          "Sign in to Android VR" must use the same translation as morphe_spoof_video_streams_sign_in_android_vr_about_title -->
   <string name="morphe_spoof_video_streams_player_js_quack_title">QuackJS-ஐப் பயன்படுத்தவும்</string>
   <string name="morphe_spoof_video_streams_player_js_quack_summary">Deobfuscation-க்காக yt-dlp-ejs (WebView)-க்கு பதிலாக QuackJS-ஐப் பயன்படுத்தவும்</string>
+  <string name="morphe_spoof_video_streams_player_js_scriptlets_title">JavaScript எஞ்சின் ஸ்கிரிப்லெட்டுகள்</string>
+  <string name="morphe_spoof_video_streams_player_js_scriptlets_summary">"பிளேயர் JavaScript ஏற்றப்படுவதற்கு முன்னதாக, WebView-இன் JavaScript எஞ்சினில் (V8) இயங்கும் JavaScript குறியீடு
+
+தேவைப்படும் கிளையண்டுகளின் வீடியோ ஸ்ட்ரீம்களை மட்டுமே எஞ்சின் டீ-ஆபஸ்கேட் செய்கிறது"</string>
+  <!-- Translate only the lines that start with //, the other lines are code. -->
+  <string name="morphe_spoof_video_streams_player_js_scriptlets_failed">JavaScript எஞ்சின் ஸ்கிரிப்லெட்டுகள் தோல்வியுற்றது: %s</string>
+  <string name="morphe_spoof_video_streams_website_scriptlets_title">இணையதளப் பக்க ஸ்கிரிப்ட்லெட்டுகள்</string>
+  <string name="morphe_spoof_video_streams_website_scriptlets_summary">"ஸ்ட்ரீமிங் அமர்வைப் பெற Web மற்றும் Mobile Web கிளையண்டுகள் திறக்கும் இணையதளப் பக்கத்தில், பக்கம் ஏற்றத் தொடங்கும் போது JavaScript குறியீடு இயங்கும்
+
+ஒரு பிழை இந்த கிளையண்டுகளின் வீடியோ ஸ்ட்ரீம்களை நிறுத்தக்கூடும்"</string>
+  <!-- Translate only the lines that start with //, the other lines are code. -->
+  <string name="morphe_spoof_video_streams_website_scriptlets_hint">"// பக்கம் ஏற்றத் தொடங்கும் போது, பக்கத்தின் பிளேயருக்கு முன்னதாக ஒவ்வொரு பக்கத்திலும் ஒருமுறை இயங்கும்
+// ஒரு பிழை அறிவிப்பு மூலம் காட்டப்படும். மாற்றத்திற்குப் பிறகு செயலியை மீண்டும் தொடங்கவும்
+
+// Set a value before the player of the page reads it
+Object.defineProperty(window, 'exampleFlag', { value: false });
+
+// Wrap a function of the page, such as its network requests
+const pageFetch = window.fetch;
+window.fetch = function (input, init) {
+  return pageFetch.apply(this, arguments);
+};
+
+// Change the data the page reads
+const parse = JSON.parse;
+JSON.parse = function (text, reviver) {
+  return parse.apply(this, arguments);
+};
+
+// Run code once the page is loaded. console.error is shown in the debug log
+document.addEventListener('DOMContentLoaded', () =&gt; {
+  console.error(document.title);
+});"</string>
+  <string name="morphe_spoof_video_streams_website_scriptlets_failed">இணையதளப் பக்க ஸ்கிரிப்ட்லெட்டுகள் தோல்வியுற்றன: %s</string>
   <!-- Ensure this translation matches the translation of morphe_spoof_video_streams_no_clients_suggest_vr_toast -->
   <string name="morphe_spoof_video_streams_sign_in_android_vr_about_title">\'Android VR\' உள்நுழைவு</string>
   <string name="morphe_spoof_video_streams_sign_in_android_vr_about_summary">\'Android VR\'-க்கு தனி உள்நுழைவு தேவை. தொடர இங்கே தட்டவும்</string>
@@ -182,6 +218,24 @@ AI-யிடம் குறுகிய குறியீட்டைக் �
   <string name="morphe_navigation_bar_screen_summary">கீழ் வழிசெலுத்தல் பட்டையில் எந்த பொத்தான்கள் தோன்ற வேண்டும் என்பதைத் தேர்ந்தெடுக்கவும்</string>
   <string name="morphe_toolbar_screen_title">டூல்பார்</string>
   <string name="morphe_toolbar_screen_summary">டூல்பாரில் எந்தக் கூறுகள் தோன்ற வேண்டும் என்பதைத் தேர்ந்தெடுக்கவும்</string>
+  <!-- misc.settings.settingsPatch -->
+  <string name="morphe_settings_group_content_title">உள்ளடக்கம்</string>
+  <string name="morphe_settings_group_playback_title">இயக்கமுறை</string>
+  <string name="morphe_settings_group_integrations_title">ஒருங்கிணைப்புகள்</string>
+  <string name="morphe_settings_group_app_title">செயலி</string>
+  <string name="morphe_comments_screen_title">கருத்துகள்</string>
+  <string name="morphe_feed_screen_title">ஃபீடு</string>
+  <string name="morphe_player_screen_title">பிளேயர்</string>
+  <string name="morphe_video_screen_title">வீடியோ</string>
+  <string name="morphe_general_title">பொதுவானவை</string>
+  <string name="morphe_navigation_screen_title">வழிசெலுத்தல்</string>
+  <string name="morphe_privacy_screen_title">தனியுரிமை &amp; இணைப்புகள்</string>
+  <string name="morphe_morphe_settings_screen_title">அமைப்புகள் &amp; காப்புப்பிரதி</string>
+  <string name="morphe_settings_search_bar_title">அமைப்புகளில் தேடல் பட்டையைக் காட்டு</string>
+  <string name="morphe_settings_search_bar_summary">அமைப்புகள் திரையில் அமைப்புகளின் பெயர் மற்றும் தேடல் பொத்தானுக்குப் பதிலாக, மொழி மற்றும் இதைப் பற்றி ஆகிய பொத்தான்களுடன் கூடிய தேடல் பட்டை காட்டப்படும்</string>
+  <string name="morphe_video_quality_category_title">தரம்</string>
+  <string name="morphe_video_audio_category_title">ஆடியோ</string>
+  <string name="morphe_video_picture_category_title">படம்</string>
   <!-- Shared strings -->
   <string name="morphe_duration_1s">1 வினாடி</string>
   <string name="morphe_duration_2s">2 வினாடிகள்</string>
@@ -202,13 +256,8 @@ AI-யிடம் குறுகிய குறியீட்டைக் �
   <string name="morphe_change_start_page_entry_subscriptions">சந்தாக்கள்</string>
   <string name="morphe_change_start_page_title">தொடக்கப் பக்கம்</string>
   <string name="morphe_action_buttons_screen_title">செயல் பொத்தான்கள்</string>
-  <string name="morphe_comments_screen_title">கருத்துகள்</string>
-  <string name="morphe_feed_screen_title">ஃபீடு</string>
   <string name="morphe_flyout_menu_screen_title">பிளைஅவுட் மெனு</string>
-  <string name="morphe_general_title">பொதுவானவை</string>
   <string name="morphe_miniplayer_screen_title">மினிப்ளேயர்</string>
-  <string name="morphe_player_screen_title">பிளேயர்</string>
-  <string name="morphe_video_screen_title">வீடியோ</string>
   <string name="morphe_appearance_title">தோற்றம்</string>
   <string name="morphe_cancel">ரத்துசெய்</string>
   <string name="morphe_comments_screen_summary">கருத்துக்கள் பகுதியில் எந்தக் கூறுகள் தோன்ற வேண்டும் என்பதைத் தேர்ந்தெடுக்கவும்</string>

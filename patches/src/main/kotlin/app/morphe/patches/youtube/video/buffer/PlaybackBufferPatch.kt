@@ -34,7 +34,7 @@ val playbackBufferPatch = patch( // TODO: Make this an internal patch of "Video 
     compatibleWith(COMPATIBILITY_YOUTUBE)
 
     execute {
-        PreferenceScreen.VIDEO.addPreferences(
+        PreferenceScreen.VIDEO_PLAYBACK.addPreferences(
             ListPreference("morphe_playback_buffer_size")
         )
 

@@ -1,6 +1,8 @@
 <?xml version="1.0" encoding="utf-8"?>
 <!-- Shared with YouTube and YT Music -->
 <!--
+    Copyright 2026 Morphe.
+    https://github.com/MorpheApp/morphe-patches
 
     Strings with new lines must be raw strings where they're wrapped in quotes and new lines are not encoded.
     Raw strings still require escaping embedded double quotes but escaping embedded single quotes is optional.
@@ -131,6 +133,40 @@ Dodirnite OK da otvorite Android System WebView."</string>
   <string name="morphe_spoof_video_streams_client_type_title">Podrazumevani klijent</string>
   <string name="morphe_spoof_video_streams_player_js_quack_title">Koristi QuackJS</string>
   <string name="morphe_spoof_video_streams_player_js_quack_summary">Koristi QuackJS umesto yt-dlp-ejs (WebView) za deobfuskaciju</string>
+  <string name="morphe_spoof_video_streams_player_js_scriptlets_title">Skriptleti JavaScript engine-a</string>
+  <string name="morphe_spoof_video_streams_player_js_scriptlets_summary">"JavaScript kod koji se izvršava u JavaScript engine-u WebView-a (V8), pre nego što se učita JavaScript plejera
+
+Engine deobfuskira video strimove samo klijenata kojima je to potrebno"</string>
+  <!-- Translate only the lines that start with //, the other lines are code. -->
+  <string name="morphe_spoof_video_streams_player_js_scriptlets_failed">Skriptleti JavaScript engine-a su neuspeli: %s</string>
+  <string name="morphe_spoof_video_streams_website_scriptlets_title">Skriptleti veb stranice</string>
+  <string name="morphe_spoof_video_streams_website_scriptlets_summary">"JavaScript kod koji se izvršava na veb-stranici koju Web i Mobile Web klijenti otvaraju kako bi dobili sesiju strimovanja, kada stranica počne da se učitava
+
+Greška može zaustaviti video strimove ovih klijenata"</string>
+  <!-- Translate only the lines that start with //, the other lines are code. -->
+  <string name="morphe_spoof_video_streams_website_scriptlets_hint">"// Pokreće se jednom na svakoj stranici, kada stranica počne da se učitava, pre plejera na stranici
+// Greška se prikazuje u obliku obaveštenja. Ponovo pokrenite aplikaciju nakon promene
+
+// Set a value before the player of the page reads it
+Object.defineProperty(window, 'exampleFlag', { value: false });
+
+// Wrap a function of the page, such as its network requests
+const pageFetch = window.fetch;
+window.fetch = function (input, init) {
+  return pageFetch.apply(this, arguments);
+};
+
+// Change the data the page reads
+const parse = JSON.parse;
+JSON.parse = function (text, reviver) {
+  return parse.apply(this, arguments);
+};
+
+// Run code once the page is loaded. console.error is shown in the debug log
+document.addEventListener('DOMContentLoaded', () =&gt; {
+  console.error(document.title);
+});"</string>
+  <string name="morphe_spoof_video_streams_website_scriptlets_failed">Skriptleti veb-stranice su neuspešni: %s</string>
   <!-- Ensure this translation matches the translation of morphe_spoof_video_streams_no_clients_suggest_vr_toast -->
   <string name="morphe_spoof_video_streams_sign_in_android_vr_about_title">Prijava za \"Android VR\"</string>
   <string name="morphe_spoof_video_streams_sign_in_android_vr_about_summary">Za \'Android VR\' je potrebna zasebna prijava. Dodirnite ovde da nastavite</string>
@@ -402,6 +438,24 @@ ID video zapisa koji gledate šalje se Return YouTube Dislike API-ju, a vaši la
   <string name="morphe_navigation_bar_screen_summary">Izaberite koja dugmad se pojavljuju u donjoj traci za navigaciju</string>
   <string name="morphe_toolbar_screen_title">Alatna traka</string>
   <string name="morphe_toolbar_screen_summary">Izaberite koje komponente se pojavljuju u traci sa alatkama</string>
+  <!-- misc.settings.settingsPatch -->
+  <string name="morphe_settings_group_content_title">Sadržaj</string>
+  <string name="morphe_settings_group_playback_title">Reprodukcija</string>
+  <string name="morphe_settings_group_integrations_title">Integracije</string>
+  <string name="morphe_settings_group_app_title">Aplikacija</string>
+  <string name="morphe_comments_screen_title">Komentari</string>
+  <string name="morphe_feed_screen_title">Feed</string>
+  <string name="morphe_player_screen_title">Plejer</string>
+  <string name="morphe_video_screen_title">Video snimci</string>
+  <string name="morphe_general_title">Opšte</string>
+  <string name="morphe_navigation_screen_title">Navigacija</string>
+  <string name="morphe_privacy_screen_title">Privatnost &amp; linkovi</string>
+  <string name="morphe_morphe_settings_screen_title">Podešavanja &amp; rezervna kopija</string>
+  <string name="morphe_settings_search_bar_title">Prikaži traku za pretragu u podešavanjima</string>
+  <string name="morphe_settings_search_bar_summary">Ekran sa podešavanjima prikazuje traku za pretragu sa dugmadima Jezik i O aplikaciji, umesto naziva podešavanja i dugmeta za pretragu</string>
+  <string name="morphe_video_quality_category_title">Kvalitet</string>
+  <string name="morphe_video_audio_category_title">Audio</string>
+  <string name="morphe_video_picture_category_title">Slika</string>
   <!-- Shared strings -->
   <string name="morphe_duration_1s">1 sekunda</string>
   <string name="morphe_duration_2s">2 sekunde</string>
@@ -422,13 +476,8 @@ ID video zapisa koji gledate šalje se Return YouTube Dislike API-ju, a vaši la
   <string name="morphe_change_start_page_entry_subscriptions">Praćenja</string>
   <string name="morphe_change_start_page_title">Početna stranica</string>
   <string name="morphe_action_buttons_screen_title">Dugmad radnji</string>
-  <string name="morphe_comments_screen_title">Komentari</string>
-  <string name="morphe_feed_screen_title">Feed</string>
   <string name="morphe_flyout_menu_screen_title">Padajući meni</string>
-  <string name="morphe_general_title">Opšte</string>
   <string name="morphe_miniplayer_screen_title">Mini-plejer</string>
-  <string name="morphe_player_screen_title">Plejer</string>
-  <string name="morphe_video_screen_title">Video snimci</string>
   <string name="morphe_appearance_title">Izgled</string>
   <string name="morphe_cancel">Otkaži</string>
   <string name="morphe_comments_screen_summary">Izaberite koje komponente se pojavljuju u odeljku sa komentarima</string>

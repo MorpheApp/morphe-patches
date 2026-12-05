@@ -7,12 +7,10 @@
 
 package app.morphe.extension.shared.settings.preference;
 
-import android.app.Dialog;
 import android.content.Context;
 import android.content.res.ColorStateList;
 import android.preference.Preference;
 import android.util.AttributeSet;
-import android.util.Pair;
 import android.util.TypedValue;
 import android.view.Gravity;
 import android.widget.LinearLayout;
@@ -199,34 +197,26 @@ public class SeekBarPreference extends Preference {
                 LinearLayout.LayoutParams.MATCH_PARENT,
                 LinearLayout.LayoutParams.WRAP_CONTENT);
 
-        Pair<Dialog, LinearLayout> dialogPair = CustomDialog.create(
-                context,
-                getTitle() != null ? getTitle().toString() : "",
-                null,
-                null,
-                null,
-                () -> {
+        new CustomDialog.Builder(context)
+                .setTitle(getTitle() != null ? getTitle().toString() : "")
+                .addContent(content)
+                .setOkButton(() -> {
                     if (pending[0] != config.setting.get()) {
                         config.setting.save(pending[0]);
                         if (config.setting.rebootApp) {
                             AbstractPreferenceFragment.setRestartNeeded();
                         }
                     }
-                },
-                () -> {},
-                StringRef.str("morphe_settings_reset"),
-                () -> {
+                })
+                .setCancelButton()
+                .setNeutralButton(StringRef.str("morphe_settings_reset"), () -> {
                     Integer defaultValue = config.setting.defaultValue;
                     pending[0] = defaultValue;
                     seekBar.setProgress(valueToProgress(config, defaultValue));
                     updateLabel(currentLabel, defaultValue, config);
-                },
-                false
-        );
-
-        // Insert content between title (index 0) and buttons (index 1).
-        dialogPair.second.addView(content, 1);
-        dialogPair.first.show();
+                })
+                .keepOpenOnNeutralClick()
+                .show();
     }
 
     private static void updateLabel(TextView label, int value, SeekBarConfig config) {

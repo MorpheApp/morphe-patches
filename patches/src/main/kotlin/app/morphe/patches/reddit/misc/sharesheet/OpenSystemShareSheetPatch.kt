@@ -13,7 +13,6 @@ import app.morphe.patcher.patch.PatchException
 import app.morphe.patcher.patch.mutableClassDefBy
 import app.morphe.patcher.patch.patch
 import app.morphe.patcher.util.addPatchInterface
-import app.morphe.patcher.util.getFreeRegisterProvider
 import app.morphe.patcher.util.p0Register
 import app.morphe.patcher.util.registersUsed
 import app.morphe.patches.reddit.misc.settings.settingsPatch
@@ -178,16 +177,13 @@ val openSystemShareSheetPatch = patch(
         // without sending the event that loads the content of a share sheet.
         HandleShareSheetActionFingerprint.method.apply {
             val actionRegister = p0Register + 1
-            val registerProvider = getFreeRegisterProvider(0, 2, actionRegister)
-            val openShareSheetRegister = registerProvider.getFreeRegister()
-            val shareViaRegister = registerProvider.getFreeRegister()
 
             addInstructions(
                 0,
                 """
-                    sget-object v$openShareSheetRegister, ${OpenShareSheetActionNameFingerprint.getActionField()}
-                    sget-object v$shareViaRegister, $shareViaField
-                    invoke-static { v$actionRegister, v$openShareSheetRegister, v$shareViaRegister }, $EXTENSION_CLASS->getShareSheetAction(Ljava/lang/Object;Ljava/lang/Object;Ljava/lang/Object;)Ljava/lang/Object;
+                    sget-object t0, ${OpenShareSheetActionNameFingerprint.getActionField()}
+                    sget-object t1, $shareViaField
+                    invoke-static { v$actionRegister, t0, t1 }, $EXTENSION_CLASS->getShareSheetAction(Ljava/lang/Object;Ljava/lang/Object;Ljava/lang/Object;)Ljava/lang/Object;
                     move-result-object v$actionRegister
                     check-cast v$actionRegister, ${parameterTypes.first()}
                 """

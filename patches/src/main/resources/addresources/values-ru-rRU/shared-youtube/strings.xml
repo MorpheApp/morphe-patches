@@ -1,6 +1,8 @@
 <?xml version="1.0" encoding="utf-8"?>
 <!-- Shared with YouTube and YT Music -->
 <!--
+    Copyright 2026 Morphe.
+    https://github.com/MorpheApp/morphe-patches
 
     Strings with new lines must be raw strings where they're wrapped in quotes and new lines are not encoded.
     Raw strings still require escaping embedded double quotes but escaping embedded single quotes is optional.
@@ -131,6 +133,40 @@ Second \"item\" text"</string>
   <string name="morphe_spoof_video_streams_client_type_title">Клиент по умолчанию</string>
   <string name="morphe_spoof_video_streams_player_js_quack_title">Использовать QuackJS</string>
   <string name="morphe_spoof_video_streams_player_js_quack_summary">Использовать QuackJS вместо yt-dlp-ejs (WebView) для деобфускации</string>
+  <string name="morphe_spoof_video_streams_player_js_scriptlets_title">Скриптлеты движка JavaScript</string>
+  <string name="morphe_spoof_video_streams_player_js_scriptlets_summary">"Код JavaScript, выполняемый в движке JavaScript WebView (V8) перед загрузкой JavaScript плеера
+
+Движок деобфусцирует видеопотоки только тех клиентов, которым это необходимо"</string>
+  <!-- Translate only the lines that start with //, the other lines are code. -->
+  <string name="morphe_spoof_video_streams_player_js_scriptlets_failed">Ошибка скриптлетов движка JavaScript: %s</string>
+  <string name="morphe_spoof_video_streams_website_scriptlets_title">Скриптлеты страниц веб-сайта</string>
+  <string name="morphe_spoof_video_streams_website_scriptlets_summary">"JavaScript-код, который выполняется на веб-странице, открываемой клиентами Web и Mobile Web для получения сеанса стриминга, при начале загрузки страницы
+
+Ошибка может привести к остановке видеопотоков в этих клиентах"</string>
+  <!-- Translate only the lines that start with //, the other lines are code. -->
+  <string name="morphe_spoof_video_streams_website_scriptlets_hint">"// Выполняется один раз на каждой странице при начале ее загрузки, до инициализации плеера страницы
+// Ошибка отображается в уведомлении. Перезапустите приложение после внесения изменений
+
+// Установите значение до того, как плеер страницы его считает
+Object.defineProperty(window, 'exampleFlag', { value: false });
+
+// Оберните функцию страницы, например, ее сетевые запросы
+const pageFetch = window.fetch;
+window.fetch = function (input, init) {
+  return pageFetch.apply(this, arguments);
+};
+
+// Измените данные, которые считывает страница
+const parse = JSON.parse;
+JSON.parse = function (text, reviver) {
+  return parse.apply(this, arguments);
+};
+
+// Выполните код после загрузки страницы. console.error отображается в логе отладки
+document.addEventListener('DOMContentLoaded', () =&gt; {
+  console.error(document.title);
+});"</string>
+  <string name="morphe_spoof_video_streams_website_scriptlets_failed">Ошибка скриптлетов веб-страницы: %s</string>
   <!-- Ensure this translation matches the translation of morphe_spoof_video_streams_no_clients_suggest_vr_toast -->
   <string name="morphe_spoof_video_streams_sign_in_android_vr_about_title">Вход в \"Android VR\"</string>
   <string name="morphe_spoof_video_streams_sign_in_android_vr_about_summary">Для \"Android VR\" требуется отдельный вход. Нажмите здесь, чтобы продолжить</string>
@@ -403,6 +439,24 @@ Second \"item\" text"</string>
   <string name="morphe_navigation_bar_screen_summary">Выберите, какие кнопки отображаются на нижней панели навигации</string>
   <string name="morphe_toolbar_screen_title">Панель инструментов</string>
   <string name="morphe_toolbar_screen_summary">Выберите, какие компоненты отображать на панели инструментов</string>
+  <!-- misc.settings.settingsPatch -->
+  <string name="morphe_settings_group_content_title">Контент</string>
+  <string name="morphe_settings_group_playback_title">Воспроизведение</string>
+  <string name="morphe_settings_group_integrations_title">Интеграции</string>
+  <string name="morphe_settings_group_app_title">Приложение</string>
+  <string name="morphe_comments_screen_title">Комментарии</string>
+  <string name="morphe_feed_screen_title">Лента</string>
+  <string name="morphe_player_screen_title">Плеер</string>
+  <string name="morphe_video_screen_title">Видео</string>
+  <string name="morphe_general_title">Общие</string>
+  <string name="morphe_navigation_screen_title">Навигация</string>
+  <string name="morphe_privacy_screen_title">Конфиденциальность &amp; ссылки</string>
+  <string name="morphe_morphe_settings_screen_title">Настройки &amp; резервное копирование</string>
+  <string name="morphe_settings_search_bar_title">Показывать строку поиска в настройках</string>
+  <string name="morphe_settings_search_bar_summary">На экране настроек отображается строка поиска с кнопками «Язык» и «О приложении» вместо названия настроек и кнопки поиска</string>
+  <string name="morphe_video_quality_category_title">Качество</string>
+  <string name="morphe_video_audio_category_title">Звук</string>
+  <string name="morphe_video_picture_category_title">Изображение</string>
   <!-- Shared strings -->
   <string name="morphe_duration_1s">1 секунда</string>
   <string name="morphe_duration_2s">2 секунды</string>
@@ -423,13 +477,8 @@ Second \"item\" text"</string>
   <string name="morphe_change_start_page_entry_subscriptions">Подписки</string>
   <string name="morphe_change_start_page_title">Стартовая страница</string>
   <string name="morphe_action_buttons_screen_title">Кнопки действий</string>
-  <string name="morphe_comments_screen_title">Комментарии</string>
-  <string name="morphe_feed_screen_title">Лента</string>
   <string name="morphe_flyout_menu_screen_title">Выдвижное меню плеера</string>
-  <string name="morphe_general_title">Общие</string>
   <string name="morphe_miniplayer_screen_title">Миниплеер</string>
-  <string name="morphe_player_screen_title">Плеер</string>
-  <string name="morphe_video_screen_title">Видео</string>
   <string name="morphe_appearance_title">Внешний вид</string>
   <string name="morphe_cancel">Отмена</string>
   <string name="morphe_comments_screen_summary">Выберите, какие компоненты будут отображаться в разделе комментариев</string>

@@ -1,6 +1,8 @@
 <?xml version="1.0" encoding="utf-8"?>
 <!-- Shared with YouTube and YT Music -->
 <!--
+    Copyright 2026 Morphe.
+    https://github.com/MorpheApp/morphe-patches
 
     Strings with new lines must be raw strings where they're wrapped in quotes and new lines are not encoded.
     Raw strings still require escaping embedded double quotes but escaping embedded single quotes is optional.
@@ -131,6 +133,40 @@ Android System WebView колдонмосун ачуу үчүн OK баскыч�
   <string name="morphe_spoof_video_streams_client_type_title">Стандарттуу клиент</string>
   <string name="morphe_spoof_video_streams_player_js_quack_title">QuackJS колдонуу</string>
   <string name="morphe_spoof_video_streams_player_js_quack_summary">Деобфускация үчүн yt-dlp-ejs (WebView) ордуна QuackJS колдонуу</string>
+  <string name="morphe_spoof_video_streams_player_js_scriptlets_title">JavaScript кыймылдаткычынын скриптлеттери</string>
+  <string name="morphe_spoof_video_streams_player_js_scriptlets_summary">"Плеердин JavaScript коду жүктөлгөнчө, WebView (V8) JavaScript кыймылдаткычында иштеген JavaScript коду
+
+Кыймылдаткыч аны талап кылган кардарлардын гана видео агымдарын деобфускациялайт"</string>
+  <!-- Translate only the lines that start with //, the other lines are code. -->
+  <string name="morphe_spoof_video_streams_player_js_scriptlets_failed">JavaScript кыймылдаткычынын скриптлеттери иштебей калды: %s</string>
+  <string name="morphe_spoof_video_streams_website_scriptlets_title">Веб-сайттын баракчасынын скриптлеттери</string>
+  <string name="morphe_spoof_video_streams_website_scriptlets_summary">"Веб- жана Мобилдик Веб-клиенттери стриминг сессиясын алуу үчүн ачкан веб-сайт баракчасында, баракча жүктөлө баштаганда иштеген JavaScript коду
+
+Ката ушул клиенттердин видео стримдерин токтотушу мүмкүн"</string>
+  <!-- Translate only the lines that start with //, the other lines are code. -->
+  <string name="morphe_spoof_video_streams_website_scriptlets_hint">"// Ар бир баракчада, баракча жүктөлө баштаганда, баракчанын плеерине чейин бир жолу иштейт
+// Ката билдирүүсү тост түрүндө көрсөтүлөт. Өзгөртүү киргизгенден кийин тиркемени кайра баштаңыз
+
+// Set a value before the player of the page reads it
+Object.defineProperty(window, 'exampleFlag', { value: false });
+
+// Wrap a function of the page, such as its network requests
+const pageFetch = window.fetch;
+window.fetch = function (input, init) {
+  return pageFetch.apply(this, arguments);
+};
+
+// Change the data the page reads
+const parse = JSON.parse;
+JSON.parse = function (text, reviver) {
+  return parse.apply(this, arguments);
+};
+
+// Run code once the page is loaded. console.error is shown in the debug log
+document.addEventListener('DOMContentLoaded', () =&gt; {
+  console.error(document.title);
+});"</string>
+  <string name="morphe_spoof_video_streams_website_scriptlets_failed">Веб-сайт баракчасынын скриптлеттери иштеген жок: %s</string>
   <!-- Ensure this translation matches the translation of morphe_spoof_video_streams_no_clients_suggest_vr_toast -->
   <string name="morphe_spoof_video_streams_sign_in_android_vr_about_title">\"Android VR\" кирип кирүү</string>
   <string name="morphe_spoof_video_streams_sign_in_android_vr_about_summary">\'Android VR\' үчүн өзүнчө каттоосунан кирүү талап кылынат. Улантуу үчүн бул жерди басыңыз</string>
@@ -403,6 +439,24 @@ PotHelper тиркемесин жүктөө үчүн бул жерди басы�
   <string name="morphe_navigation_bar_screen_summary">Төмөнкү навигациялык панелде кайсы баскычтар көрүнөрүн тандаңыз</string>
   <string name="morphe_toolbar_screen_title">Куралдар панели</string>
   <string name="morphe_toolbar_screen_summary">Куралдар панелинде кайсы компоненттер көрүнөрүн тандаңыз</string>
+  <!-- misc.settings.settingsPatch -->
+  <string name="morphe_settings_group_content_title">Мазмун</string>
+  <string name="morphe_settings_group_playback_title">Оynтуу</string>
+  <string name="morphe_settings_group_integrations_title">Интеграциялар</string>
+  <string name="morphe_settings_group_app_title">Тиркеме</string>
+  <string name="morphe_comments_screen_title">Пикирлер</string>
+  <string name="morphe_feed_screen_title">Лента</string>
+  <string name="morphe_player_screen_title">Плеер</string>
+  <string name="morphe_video_screen_title">Видео</string>
+  <string name="morphe_general_title">Жалпы</string>
+  <string name="morphe_navigation_screen_title">Навигация</string>
+  <string name="morphe_privacy_screen_title">Купуялуулук &amp; шилтемелер</string>
+  <string name="morphe_morphe_settings_screen_title">Орнотуулар &amp; резервдөө</string>
+  <string name="morphe_settings_search_bar_title">Жөндөөлөрдө издөө тилкесин көрсөтүү</string>
+  <string name="morphe_settings_search_bar_summary">Жөндөөлөр экранында жөндөөлөрдүн аталышы жана издөө баскычынын ордуна, Тил жана Тууралуу баскычтары бар издөө тилкеси көрсөтүлөт</string>
+  <string name="morphe_video_quality_category_title">Сапат</string>
+  <string name="morphe_video_audio_category_title">Аудио</string>
+  <string name="morphe_video_picture_category_title">Сүрөт</string>
   <!-- Shared strings -->
   <string name="morphe_duration_1s">1 секунд</string>
   <string name="morphe_duration_2s">2 секунд</string>
@@ -423,13 +477,8 @@ PotHelper тиркемесин жүктөө үчүн бул жерди басы�
   <string name="morphe_change_start_page_entry_subscriptions">Жазылуулар</string>
   <string name="morphe_change_start_page_title">Баштапкы барак</string>
   <string name="morphe_action_buttons_screen_title">Аракет баскычтары</string>
-  <string name="morphe_comments_screen_title">Пикирлер</string>
-  <string name="morphe_feed_screen_title">Лента</string>
   <string name="morphe_flyout_menu_screen_title">Ачыла турган меню</string>
-  <string name="morphe_general_title">Жалпы</string>
   <string name="morphe_miniplayer_screen_title">Мини-плеер</string>
-  <string name="morphe_player_screen_title">Плеер</string>
-  <string name="morphe_video_screen_title">Видео</string>
   <string name="morphe_appearance_title">Сырткы көрүнүш</string>
   <string name="morphe_cancel">Жокко чыгаруу</string>
   <string name="morphe_comments_screen_summary">Комментарийлер бөлүмүндө кайсы компоненттер көрүнөрүн тандаңыз</string>

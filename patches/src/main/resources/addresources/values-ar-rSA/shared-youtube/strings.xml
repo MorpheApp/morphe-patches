@@ -1,6 +1,8 @@
 <?xml version="1.0" encoding="utf-8"?>
 <!-- Shared with YouTube and YT Music -->
 <!--
+    Copyright 2026 Morphe.
+    https://github.com/MorpheApp/morphe-patches
 
     Strings with new lines must be raw strings where they're wrapped in quotes and new lines are not encoded.
     Raw strings still require escaping embedded double quotes but escaping embedded single quotes is optional.
@@ -131,6 +133,40 @@ Second \"item\" text"</string>
   <string name="morphe_spoof_video_streams_client_type_title">العميل الافتراضي</string>
   <string name="morphe_spoof_video_streams_player_js_quack_title">استخدام QuackJS</string>
   <string name="morphe_spoof_video_streams_player_js_quack_summary">استخدام QuackJS بدلًا من yt-dlp-ejs (WebView) لإزالة التشويش</string>
+  <string name="morphe_spoof_video_streams_player_js_scriptlets_title">برمجيات JavaScript engine الصغيره</string>
+  <string name="morphe_spoof_video_streams_player_js_scriptlets_summary">"كود JavaScript يتم تشغيله في محرك JavaScript الخاص بـ WebView (V8)، قبل تحميل JavaScript الخاص بالمشغل
+
+يقوم المحرك فقط بفك تشفير تدفقات الفيديو للعملاء الذين يحتاجون ذلك"</string>
+  <!-- Translate only the lines that start with //, the other lines are code. -->
+  <string name="morphe_spoof_video_streams_player_js_scriptlets_failed">فشلت برمجيات JavaScript engine الصغيرة: %s</string>
+  <string name="morphe_spoof_video_streams_website_scriptlets_title">سكربتات صفحات الموقع الإلكتروني</string>
+  <string name="morphe_spoof_video_streams_website_scriptlets_summary">"يتم تشغيل كود JavaScript في صفحة الموقع الإلكتروني التي يفتحها عملاء الويب والويب للجوّال للحصول على جلسة البث، عند بدء تحميل الصفحة
+
+يمكن أن يتسبب حدوث خطأ في إيقاف تدفقات الفيديو لهؤلاء العملاء"</string>
+  <!-- Translate only the lines that start with //, the other lines are code. -->
+  <string name="morphe_spoof_video_streams_website_scriptlets_hint">"// يتم التشغيل مرة واحدة في كل صفحة، عند بدء تحميل الصفحة، وقبل مشغل الصفحة
+// يتم عرض الخطأ في إشعار. أعد تشغيل التطبيق بعد إجراء أي تغيير
+
+// قم بتعيين قيمة قبل أن يقرأها مشغل الصفحة
+Object.defineProperty(window, 'exampleFlag', { value: false });
+
+// قم بتغليف دالة الصفحة، مثل طلباتها الشبكية
+const pageFetch = window.fetch;
+window.fetch = function (input, init) {
+  return pageFetch.apply(this, arguments);
+};
+
+// تغيير البيانات التي تقوم الصفحة بقراءتها
+const parse = JSON.parse;
+JSON.parse = function (text, reviver) {
+  return parse.apply(this, arguments);
+};
+
+// شغّل الكود بمجرد تحميل الصفحة. يتم عرض console.error في سجل التصحيح
+document.addEventListener('DOMContentLoaded', () =&gt; {
+  console.error(document.title);
+});"</string>
+  <string name="morphe_spoof_video_streams_website_scriptlets_failed">فشلت سكربتات صفحة الموقع الإلكتروني: %s</string>
   <!-- Ensure this translation matches the translation of morphe_spoof_video_streams_no_clients_suggest_vr_toast -->
   <string name="morphe_spoof_video_streams_sign_in_android_vr_about_title">تسجيل الدخول إلى \'Android VR\'</string>
   <string name="morphe_spoof_video_streams_sign_in_android_vr_about_summary">يتطلب \'Android VR\' تسجيل دخول منفصل. انقر هنا للمتابعة</string>
@@ -403,6 +439,24 @@ Second \"item\" text"</string>
   <string name="morphe_navigation_bar_screen_summary">اختر الأزرار التي تظهر في شريط التنقل السفلي</string>
   <string name="morphe_toolbar_screen_title">شريط الأدوات</string>
   <string name="morphe_toolbar_screen_summary">اختر المكونات التي تظهر في شريط الأدوات</string>
+  <!-- misc.settings.settingsPatch -->
+  <string name="morphe_settings_group_content_title">المحتوى</string>
+  <string name="morphe_settings_group_playback_title">التشغيل</string>
+  <string name="morphe_settings_group_integrations_title">التكاملات</string>
+  <string name="morphe_settings_group_app_title">التطبيق</string>
+  <string name="morphe_comments_screen_title">التعليقات</string>
+  <string name="morphe_feed_screen_title">الخلاصة</string>
+  <string name="morphe_player_screen_title">المشغل</string>
+  <string name="morphe_video_screen_title">الفيديو</string>
+  <string name="morphe_general_title">عام</string>
+  <string name="morphe_navigation_screen_title">التنقل</string>
+  <string name="morphe_privacy_screen_title">الخصوصية &amp; الروابط</string>
+  <string name="morphe_morphe_settings_screen_title">الإعدادات &amp; النسخ الاحتياطي</string>
+  <string name="morphe_settings_search_bar_title">عرض شريط البحث في الإعدادات</string>
+  <string name="morphe_settings_search_bar_summary">تعرض شاشة الإعدادات شريط بحث مع زري اللغة ولمحة، بدلًا من اسم الإعدادات وزر البحث</string>
+  <string name="morphe_video_quality_category_title">الجودة</string>
+  <string name="morphe_video_audio_category_title">الصوت</string>
+  <string name="morphe_video_picture_category_title">الصورة</string>
   <!-- Shared strings -->
   <string name="morphe_duration_1s">1 ثانية</string>
   <string name="morphe_duration_2s">2 ثانية</string>
@@ -423,13 +477,8 @@ Second \"item\" text"</string>
   <string name="morphe_change_start_page_entry_subscriptions">الاشتراكات</string>
   <string name="morphe_change_start_page_title">صفحة البدء</string>
   <string name="morphe_action_buttons_screen_title">أزرار الإجراء</string>
-  <string name="morphe_comments_screen_title">التعليقات</string>
-  <string name="morphe_feed_screen_title">الخلاصة</string>
   <string name="morphe_flyout_menu_screen_title">القائمة المنبثقة</string>
-  <string name="morphe_general_title">عام</string>
   <string name="morphe_miniplayer_screen_title">المشغل المصغر</string>
-  <string name="morphe_player_screen_title">المشغل</string>
-  <string name="morphe_video_screen_title">الفيديو</string>
   <string name="morphe_appearance_title">المظهر</string>
   <string name="morphe_cancel">إلغاء</string>
   <string name="morphe_comments_screen_summary">اختر المكونات التي تظهر في قسم التعليقات</string>

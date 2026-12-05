@@ -29,4 +29,14 @@ public class DisableLayoutUpdatesPatch {
 
         return value;
     }
+
+    /**
+     * Injection point.
+     * <p>
+     * The modern related video overlay of fullscreen is turned off, as the server sends
+     * the related videos for an older layout without the cold config data.
+     */
+    public static boolean fixRelatedVideoOverlay(boolean original) {
+        return !DISABLE_LAYOUT_UPDATES && original;
+    }
 }

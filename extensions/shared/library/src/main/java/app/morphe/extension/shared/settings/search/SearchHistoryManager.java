@@ -5,7 +5,6 @@ import static app.morphe.extension.shared.StringRef.str;
 import android.app.Activity;
 import android.app.Dialog;
 import android.content.Context;
-import android.util.Pair;
 import android.view.Gravity;
 import android.view.LayoutInflater;
 import android.view.View;
@@ -257,20 +256,14 @@ public class SearchHistoryManager {
      * @param confirmAction    The action to perform when the dialog is confirmed.
      */
     protected void createAndShowDialog(String title, String message, Runnable confirmAction) {
-        Pair<Dialog, LinearLayout> dialogPair = CustomDialog.create(
-                activity,
-                title,
-                message,
-                null,
-                null,
-                confirmAction,
-                () -> {},
-                null,
-                null,
-                false
-        );
+        CustomDialog customDialog = new CustomDialog.Builder(activity)
+                .setTitle(title)
+                .setMessage(message)
+                .setOkButton(confirmAction)
+                .setCancelButton()
+                .build();
 
-        Dialog dialog = dialogPair.first;
+        Dialog dialog = customDialog.getDialog();
         dialog.setCancelable(true);
         dialog.show();
     }

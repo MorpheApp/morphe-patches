@@ -35,7 +35,7 @@ val openPostImagesFullscreenPatch = patch(
     compatibleWith(COMPATIBILITY_YOUTUBE)
 
     execute {
-        PreferenceScreen.FEED.addPreferences(
+        PreferenceScreen.FEED_POSTS.addPreferences(
             SwitchPreference("morphe_open_post_images_fullscreen", summary = true),
         )
 

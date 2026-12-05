@@ -1,6 +1,8 @@
 <?xml version="1.0" encoding="utf-8"?>
 <!-- Shared with YouTube and YT Music -->
 <!--
+    Copyright 2026 Morphe.
+    https://github.com/MorpheApp/morphe-patches
 
     Strings with new lines must be raw strings where they're wrapped in quotes and new lines are not encoded.
     Raw strings still require escaping embedded double quotes but escaping embedded single quotes is optional.
@@ -131,6 +133,40 @@ Second \"item\" text"</string>
   <string name="morphe_spoof_video_streams_client_type_title">ไคลเอ็นต์เริ่มต้น</string>
   <string name="morphe_spoof_video_streams_player_js_quack_title">ใช้ QuackJS</string>
   <string name="morphe_spoof_video_streams_player_js_quack_summary">ใช้ QuackJS แทน yt-dlp-ejs (WebView) สำหรับการถอดรหัส</string>
+  <string name="morphe_spoof_video_streams_player_js_scriptlets_title">สคริปต์เล็กของเอนจิน JavaScript</string>
+  <string name="morphe_spoof_video_streams_player_js_scriptlets_summary">"รหัส JavaScript ที่ทำงานในเอนจิน JavaScript ของ WebView (V8) ก่อนที่จะโหลด JavaScript ของเครื่องเล่น
+
+เอนจินจะถอดรหัสสตรีมวิดีโอของไคลเอนต์ที่จำเป็นเท่านั้น"</string>
+  <!-- Translate only the lines that start with //, the other lines are code. -->
+  <string name="morphe_spoof_video_streams_player_js_scriptlets_failed">สคริปต์เล็กของเอนจิน JavaScript ล้มเหลว: %s</string>
+  <string name="morphe_spoof_video_streams_website_scriptlets_title">สคริปต์หน้าเว็บไซต์</string>
+  <string name="morphe_spoof_video_streams_website_scriptlets_summary">"รหัส JavaScript ที่รันในหน้าเว็บไซต์ที่ไคลเอนต์ Web และ Mobile Web เปิดเพื่อรับเซสชันการสตรีม เมื่อหน้าเว็บเริ่มโหลด
+
+ข้อผิดพลาดอาจทำให้การสตรีมวิดีโอของไคลเอนต์เหล่านี้หยุดทำงานได้"</string>
+  <!-- Translate only the lines that start with //, the other lines are code. -->
+  <string name="morphe_spoof_video_streams_website_scriptlets_hint">"// รันหนึ่งครั้งในแต่ละหน้า เมื่อหน้าเว็บเริ่มโหลด ก่อนที่โปรแกรมเล่นของหน้าเว็บจะทำงาน
+// จะแสดงข้อผิดพลาดในรูปแบบ toast ให้รีสตาร์ทแอปหลังการเปลี่ยนแปลง
+
+// ตั้งค่าก่อนที่โปรแกรมเล่นของหน้าเว็บจะอ่านค่า
+Object.defineProperty(window, 'exampleFlag', { value: false });
+
+// ครอบฟังก์ชันของหน้าเว็บ เช่น การส่งคำขอเครือข่าย
+const pageFetch = window.fetch;
+window.fetch = function (input, init) {
+  return pageFetch.apply(this, arguments);
+};
+
+// เปลี่ยนแปลงข้อมูลที่หน้าเว็บอ่าน
+const parse = JSON.parse;
+JSON.parse = function (text, reviver) {
+  return parse.apply(this, arguments);
+};
+
+// รันโค้ดเมื่อหน้าเว็บโหลดเสร็จแล้ว console.error จะแสดงในบันทึกการดีบั็ก
+document.addEventListener('DOMContentLoaded', () =&gt; {
+  console.error(document.title);
+});"</string>
+  <string name="morphe_spoof_video_streams_website_scriptlets_failed">สคริปต์เล็ตของหน้าเว็บไซต์ล้มเหลว: %s</string>
   <!-- Ensure this translation matches the translation of morphe_spoof_video_streams_no_clients_suggest_vr_toast -->
   <string name="morphe_spoof_video_streams_sign_in_android_vr_about_title">การลงชื่อเข้าใช้ \'Android VR\'</string>
   <string name="morphe_spoof_video_streams_sign_in_android_vr_about_summary">\'Android VR\' ต้องมีการลงชื่อเข้าใช้แยกต่างหาก แตะที่นี่เพื่อดำเนินการต่อ</string>
@@ -403,6 +439,24 @@ Second \"item\" text"</string>
   <string name="morphe_navigation_bar_screen_summary">เลือกปุ่มที่จะปรากฏในแถบนำทางด้านล่าง</string>
   <string name="morphe_toolbar_screen_title">แถบเครื่องมือ</string>
   <string name="morphe_toolbar_screen_summary">เลือกส่วนประกอบที่จะปรากฏในแถบเครื่องมือ</string>
+  <!-- misc.settings.settingsPatch -->
+  <string name="morphe_settings_group_content_title">เนื้อหา</string>
+  <string name="morphe_settings_group_playback_title">การเล่น</string>
+  <string name="morphe_settings_group_integrations_title">การรวมการทำงาน</string>
+  <string name="morphe_settings_group_app_title">แอป</string>
+  <string name="morphe_comments_screen_title">ความคิดเห็น</string>
+  <string name="morphe_feed_screen_title">ฟีด</string>
+  <string name="morphe_player_screen_title">เครื่องเล่น</string>
+  <string name="morphe_video_screen_title">วิดีโอ</string>
+  <string name="morphe_general_title">ทั่วไป</string>
+  <string name="morphe_navigation_screen_title">การนำทาง</string>
+  <string name="morphe_privacy_screen_title">ความเป็นส่วนตัว &amp; ลิงก์</string>
+  <string name="morphe_morphe_settings_screen_title">การตั้งค่า &amp; การสำรองข้อมูล</string>
+  <string name="morphe_settings_search_bar_title">แสดงแถบค้นหาในการตั้งค่า</string>
+  <string name="morphe_settings_search_bar_summary">หน้าจอการตั้งค่าจะแสดงแถบค้นหาพร้อมปุ่มภาษาและเกี่ยวกับ แทนที่จะเป็นชื่อการตั้งค่าและปุ่มค้นหา</string>
+  <string name="morphe_video_quality_category_title">คุณภาพ</string>
+  <string name="morphe_video_audio_category_title">เสียง</string>
+  <string name="morphe_video_picture_category_title">ภาพ</string>
   <!-- Shared strings -->
   <string name="morphe_duration_1s">1 วินาที</string>
   <string name="morphe_duration_2s">2 วินาที</string>
@@ -423,13 +477,8 @@ Second \"item\" text"</string>
   <string name="morphe_change_start_page_entry_subscriptions">การติดตาม</string>
   <string name="morphe_change_start_page_title">หน้าเริ่มต้น</string>
   <string name="morphe_action_buttons_screen_title">ปุ่มการกระทำ</string>
-  <string name="morphe_comments_screen_title">ความคิดเห็น</string>
-  <string name="morphe_feed_screen_title">ฟีด</string>
   <string name="morphe_flyout_menu_screen_title">เมนูแบบเลื่อนออก</string>
-  <string name="morphe_general_title">ทั่วไป</string>
   <string name="morphe_miniplayer_screen_title">มินิเพลเยอร์</string>
-  <string name="morphe_player_screen_title">เครื่องเล่น</string>
-  <string name="morphe_video_screen_title">วิดีโอ</string>
   <string name="morphe_appearance_title">หน้าตา</string>
   <string name="morphe_cancel">ยกเลิก</string>
   <string name="morphe_comments_screen_summary">เลือกส่วนประกอบที่จะปรากฏในส่วนความคิดเห็น</string>

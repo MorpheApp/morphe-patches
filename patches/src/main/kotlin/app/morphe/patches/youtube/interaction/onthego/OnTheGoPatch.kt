@@ -9,7 +9,7 @@
 package app.morphe.patches.youtube.interaction.onthego
 
 import app.morphe.patcher.extensions.InstructionExtensions.addInstruction
-import app.morphe.patcher.extensions.InstructionExtensions.addInstructionsWithLabels
+import app.morphe.patcher.extensions.InstructionExtensions.addInstructions
 import app.morphe.patcher.patch.patch
 import app.morphe.patcher.util.addPatchInterface
 import app.morphe.patches.shared.misc.litho.filter.addLithoFilter
@@ -21,6 +21,7 @@ import app.morphe.patches.youtube.misc.extension.sharedExtensionPatch
 import app.morphe.patches.youtube.misc.litho.filter.lithoFilterPatch
 import app.morphe.patches.youtube.misc.playertype.playerTypeHookPatch
 import app.morphe.patches.youtube.misc.playservice.is_21_05_or_greater
+import app.morphe.patches.youtube.misc.playservice.is_21_49_or_greater
 import app.morphe.patches.youtube.misc.playservice.versionCheckPatch
 import app.morphe.patches.youtube.misc.proto.elementProtoParserHookPatch
 import app.morphe.patches.youtube.misc.settings.PreferenceScreen
@@ -62,7 +63,11 @@ internal val onTheGoStateHookPatch = patch {
             )
         }
 
-        val stateGetter = OnTheGoStateGetterFingerprint.method
+        val stateGetter = if (is_21_49_or_greater) {
+            OnTheGoStateGetterFingerprint
+        } else {
+            OnTheGoStateGetterLegacyFingerprint
+        }.method
 
         OnTheGoStateSetterFingerprint.let {
             it.classDef.apply {
@@ -117,7 +122,7 @@ val onTheGoPatch = patch(
         addLithoFilter(EXTENSION_FILTER)
 
         // Commands of Elements components, such as of the menu item, are run by the command router.
-        CommandRouterExecuteCommandFingerprint.method.addInstructionsWithLabels(
+        CommandRouterExecuteCommandFingerprint.method.addInstructions(
             0,
             """
                 invoke-static/range { p1 .. p1 }, $EXTENSION_CLASS->onCommand(Lcom/google/protobuf/MessageLite;)Z

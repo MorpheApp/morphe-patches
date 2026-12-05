@@ -12,14 +12,14 @@ package app.morphe.patches.youtube.layout.hide.shorts
 
 import app.morphe.patcher.extensions.InstructionExtensions.addInstruction
 import app.morphe.patcher.extensions.InstructionExtensions.addInstructions
-import app.morphe.patcher.extensions.InstructionExtensions.addInstructionsWithLabels
 import app.morphe.patcher.extensions.InstructionExtensions.getInstruction
 import app.morphe.patcher.methodCall
 import app.morphe.patcher.patch.booleanOption
-import app.morphe.patcher.patch.resourceXml
 import app.morphe.patcher.patch.patch
+import app.morphe.patcher.patch.resourceXml
 import app.morphe.patcher.resource.ResourceType
 import app.morphe.patcher.resourceLiteral
+import app.morphe.patcher.util.addInstructionsAtControlFlowLabel
 import app.morphe.patcher.util.addMethod
 import app.morphe.patcher.util.matchAllMethodIndicesForEach
 import app.morphe.patcher.util.returnLate
@@ -44,12 +44,12 @@ import app.morphe.patches.youtube.misc.playservice.is_21_02_or_greater
 import app.morphe.patches.youtube.misc.playservice.is_21_05_or_greater
 import app.morphe.patches.youtube.misc.playservice.is_21_17_or_greater
 import app.morphe.patches.youtube.misc.playservice.is_21_23_or_greater
+import app.morphe.patches.youtube.misc.playservice.is_21_49_or_greater
 import app.morphe.patches.youtube.misc.playservice.versionCheckPatch
 import app.morphe.patches.youtube.misc.settings.PreferenceScreen
 import app.morphe.patches.youtube.misc.settings.settingsPatch
 import app.morphe.patches.youtube.shared.Constants.COMPATIBILITY_YOUTUBE
 import app.morphe.patches.youtube.shared.PushNotificationReceivedFingerprint
-import app.morphe.util.addInstructionsAtControlFlowLabel
 import app.morphe.util.indexOfFirstInstruction
 import app.morphe.util.indexOfFirstInstructionOrThrow
 import app.morphe.util.setExtensionIsPatchIncluded
@@ -100,7 +100,7 @@ private val hideShortsComponentsResourcePatch = patch {
             )
         )
 
-        PreferenceScreen.addShortsPlayerPreferences(
+        PreferenceScreen.SHORTS_PLAYER.addPreferences(
 
                 // Shorts player components.
                 // Ideally each group should be ordered similar to how they appear in the UI
@@ -332,7 +332,11 @@ val hideShortsComponentsPatch = patch(
             )
 
         // Hide the bottom bar container of the Shorts player.
-        ShortsBottomBarContainerFingerprint.let {
+        (if (is_21_49_or_greater) {
+            ShortsBottomBarContainerHeightFingerprint
+        } else {
+            ShortsBottomBarContainerFingerprint
+        }).let {
             it.method.apply {
                 val targetIndex = it.instructionMatches.last().index
                 val heightRegister = getInstruction<OneRegisterInstruction>(targetIndex).registerA
@@ -461,7 +465,7 @@ val hideShortsComponentsPatch = patch(
 
         // region Hide Shorts push notifications.
 
-        PushNotificationReceivedFingerprint.method.addInstructionsWithLabels(
+        PushNotificationReceivedFingerprint.method.addInstructions(
             0,
             """
                 invoke-static { p2 }, $EXTENSION_FILTER->hideShortsNotification(Lcom/google/protobuf/MessageLite;)Z

@@ -12,14 +12,12 @@ package app.morphe.patches.youtube.ad
 
 import app.morphe.patcher.extensions.InstructionExtensions.addInstruction
 import app.morphe.patcher.extensions.InstructionExtensions.addInstructions
-import app.morphe.patcher.extensions.InstructionExtensions.addInstructionsWithLabels
 import app.morphe.patcher.extensions.InstructionExtensions.getInstruction
 import app.morphe.patcher.extensions.InstructionExtensions.replaceInstruction
 import app.morphe.patcher.patch.patch
 import app.morphe.patcher.resource.ResourceType
 import app.morphe.patcher.resourceLiteral
 import app.morphe.patcher.util.addMethod
-import app.morphe.patcher.util.findFreeRegister
 import app.morphe.patcher.util.matchAllMethodIndicesForEach
 import app.morphe.patcher.util.proxy.mutableTypes.MutableMethod
 import app.morphe.patcher.util.registersUsed
@@ -36,16 +34,20 @@ import app.morphe.patches.youtube.misc.engagement.engagementPanelHookPatch
 import app.morphe.patches.youtube.misc.extension.sharedExtensionPatch
 import app.morphe.patches.youtube.misc.litho.filter.lithoFilterPatch
 import app.morphe.patches.youtube.misc.playservice.is_21_25_or_greater
+import app.morphe.patches.youtube.misc.playservice.is_21_43_or_greater
+import app.morphe.patches.youtube.misc.playservice.is_21_49_or_greater
 import app.morphe.patches.youtube.misc.playservice.versionCheckPatch
 import app.morphe.patches.youtube.misc.proto.elementProtoParserHookPatch
 import app.morphe.patches.youtube.misc.settings.PreferenceScreen
 import app.morphe.patches.youtube.misc.settings.settingsPatch
 import app.morphe.patches.youtube.shared.BuildClientContextBodyConstructorFingerprint
 import app.morphe.patches.youtube.shared.Constants.COMPATIBILITY_YOUTUBE
+import app.morphe.util.setExtensionIsPatchIncluded
 import com.android.tools.smali.dexlib2.AccessFlags
 import com.android.tools.smali.dexlib2.Opcode
 import com.android.tools.smali.dexlib2.iface.instruction.FiveRegisterInstruction
 import com.android.tools.smali.dexlib2.iface.instruction.OneRegisterInstruction
+import com.android.tools.smali.dexlib2.iface.instruction.TwoRegisterInstruction
 
 private const val EXTENSION_CLASS = "Lapp/morphe/extension/youtube/patches/components/AdsFilter;"
 
@@ -99,9 +101,11 @@ val hideAdsPatch = patch(
     compatibleWith(COMPATIBILITY_YOUTUBE)
 
     execute {
+        setExtensionIsPatchIncluded(EXTENSION_CLASS)
+
         // Hide video ads
 
-        PlayerBytesAdLayoutFingerprint.method.addInstructionsWithLabels(
+        PlayerBytesAdLayoutFingerprint.method.addInstructions(
             0,
             """
                 invoke-static { }, $EXTENSION_CLASS->hideVideoAds()Z
@@ -164,7 +168,7 @@ val hideAdsPatch = patch(
         // scheduled. The hooks above stop the slot from ever being scheduled, so the
         // deferral is never released and the video never starts. Skip the deferral.
         if (is_21_25_or_greater) {
-            PlayerBytesAdSchedulingFingerprint.method.addInstructionsWithLabels(
+            PlayerBytesAdSchedulingFingerprint.method.addInstructions(
                 0,
                 """
                     invoke-static { }, $EXTENSION_CLASS->hideVideoAds()Z
@@ -218,48 +222,55 @@ val hideAdsPatch = patch(
 
         // Hide get premium
 
-        GetPremiumViewFingerprint.let {
-            val setMeasuredDimension = it.instructionMatches.first()
-            val index = setMeasuredDimension.index
-            val measuredWidthRegister = setMeasuredDimension.instruction.registersUsed[1]
-            val measuredHeightRegister = setMeasuredDimension.instruction.registersUsed[2]
-            val tempRegister = it.method.findFreeRegister(index, measuredWidthRegister, measuredHeightRegister)
+        // 21.49+ does not have the view.
+        if (!is_21_49_or_greater) {
+            GetPremiumViewFingerprint.let {
+                val setMeasuredDimension = it.instructionMatches.first()
+                val index = setMeasuredDimension.index
+                val measuredWidthRegister = setMeasuredDimension.instruction.registersUsed[1]
+                val measuredHeightRegister = setMeasuredDimension.instruction.registersUsed[2]
 
-            it.method.addInstructionsWithLabels(
-                index,
-                """
-                    # Override the internal measurement of the layout with zero values.
-                    invoke-static {}, $EXTENSION_CLASS->hideGetPremiumView()Z
-                    move-result v$tempRegister
-                    if-eqz v$tempRegister, :allow
-                    const/4 v$measuredWidthRegister, 0x0
-                    const/4 v$measuredHeightRegister, 0x0
-                    :allow
-                    nop
-                    # Layout width/height is then passed to a protected class method.
-                """
-            )
+                it.method.addInstructions(
+                    index,
+                    """
+                        # Override the internal measurement of the layout with zero values.
+                        invoke-static {}, $EXTENSION_CLASS->hideGetPremiumView()Z
+                        move-result t0
+                        if-eqz t0, :allow
+                        const/4 v$measuredWidthRegister, 0x0
+                        const/4 v$measuredHeightRegister, 0x0
+                        :allow
+                        nop
+                        # Layout width/height is then passed to a protected class method.
+                    """
+                )
+            }
         }
 
         // Hide player overlay view. This can be hidden with a regular litho filter
-        // but an empty space remains.
+        // but an empty space remains. The layouts of the timely shelf are skipped
+        // where the timely shelf reads them, also when an A/B flag skips the layout id check.
 
         PlayerOverlayTimelyShelfFingerprint.let {
-            it.method.apply {
-                val index = it.instructionMatches.last().index
-                val register = getInstruction<OneRegisterInstruction>(index).registerA
+            val timelyShelfLayoutField = it.instructionMatches.last().getFieldAccessed()
+            val hookFingerprints = buildList {
+                add(it)
+                if (is_21_43_or_greater) add(playerOverlayTimelyShelvesFingerprint(timelyShelfLayoutField))
+            }
 
-                addInstructionsWithLabels(
-                    index + 1,
-                    """
-                        invoke-static { v$register }, $EXTENSION_CLASS->allowAds(Z)Z
-                        move-result v$register
-                        if-nez v$register, :show
-                        return-void
-                        :show
-                        nop
-                    """
-                )
+            hookFingerprints.forEach { fingerprint ->
+                fingerprint.method.apply {
+                    val index = fingerprint.instructionMatches.last().index
+                    val register = getInstruction<TwoRegisterInstruction>(index).registerA
+
+                    addInstructions(
+                        index + 1,
+                        """
+                            invoke-static { v$register }, $EXTENSION_CLASS->allowAds(Z)Z
+                            move-result v$register
+                        """
+                    )
+                }
             }
         }
 

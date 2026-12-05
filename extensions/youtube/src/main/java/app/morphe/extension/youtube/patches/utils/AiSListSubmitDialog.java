@@ -10,10 +10,7 @@ package app.morphe.extension.youtube.patches.utils;
 import static app.morphe.extension.shared.StringRef.str;
 
 import android.app.Activity;
-import android.app.Dialog;
 import android.graphics.drawable.Drawable;
-import android.util.Pair;
-import android.widget.LinearLayout;
 
 import app.morphe.extension.shared.Logger;
 import app.morphe.extension.shared.ResourceUtils;
@@ -114,21 +111,15 @@ public final class AiSListSubmitDialog {
             return;
         }
 
-        Pair<Dialog, LinearLayout> dialogPair = CustomDialog.create(
-                activity,
-                str("morphe_aislist_submit_title"),
-                BulletPointPreference.formatIntoBulletPoints(
-                        str("morphe_aislist_submit_dialog_message", handle)),
-                null,                                    // No EditText.
-                str("morphe_aislist_submit_dialog_confirm"), // OK button text.
-                () -> submit(videoId, handle, username),         // OK button action.
-                () -> {},                                        // Cancel button action (dismiss only).
-                null,                                            // No Neutral button text.
-                null,                                            // No Neutral button action.
-                false                                            // Do not dismiss dialog when onNeutralClick.
-        );
+        CustomDialog dialog = new CustomDialog.Builder(activity)
+                .setTitle(str("morphe_aislist_submit_title"))
+                .setMessage(BulletPointPreference.formatIntoBulletPoints(
+                        str("morphe_aislist_submit_dialog_message", handle)))
+                .setOkButton(str("morphe_aislist_submit_dialog_confirm"), () -> submit(videoId, handle, username))
+                .setCancelButton()
+                .build();
 
-        Utils.showDialog(activity, dialogPair.first, false, null);
+        Utils.showDialog(activity, dialog.getDialog(), false, null);
     }
 
     private static void submit(String videoId, String handle, String username) {

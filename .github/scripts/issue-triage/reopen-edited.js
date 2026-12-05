@@ -54,7 +54,7 @@ module.exports = async ({ github, context, core }) => {
     return;
   }
 
-  const problems = await checkVersions({ github, core, owner, repo, issue });
+  const { problems } = await checkVersions({ github, core, owner, repo, issue });
   if (problems.length > 0) {
     core.info(`#${issue.number} still has version problems, leaving it closed`);
     return;

@@ -9,10 +9,8 @@ package app.morphe.extension.music.settings.preference;
 
 import static app.morphe.extension.shared.StringRef.str;
 
-import android.app.Dialog;
 import android.content.Context;
 import android.text.InputType;
-import android.util.Pair;
 import android.widget.EditText;
 import android.widget.LinearLayout;
 import android.widget.ScrollView;
@@ -73,20 +71,20 @@ final class LyricsFieldsDialog {
     }
 
     void show(String titleKey, Runnable onSave, Runnable onReset) {
-        Pair<Dialog, LinearLayout> pair = CustomDialog.create(context,
-                str(titleKey), null, null,
-                str("morphe_settings_save"), onSave,
-                () -> {},
-                str("morphe_settings_reset"), onReset,
-                true);
+        CustomDialog customDialog = new CustomDialog.Builder(context)
+                .setTitle(str(titleKey))
+                .setOkButton(str("morphe_settings_save"), onSave)
+                .setCancelButton()
+                .setNeutralButton(str("morphe_settings_reset"), onReset)
+                .build();
         ScrollView scroll = new ScrollView(context);
         scroll.addView(content);
         // Sizing to content would push the buttons off a short screen.
         LinearLayout.LayoutParams scrollParams = new LinearLayout.LayoutParams(
                 LinearLayout.LayoutParams.MATCH_PARENT, 0, 1.0f);
         scrollParams.bottomMargin = Dim.dp12;
-        pair.second.addView(scroll, Math.max(0, pair.second.getChildCount() - 1), scrollParams);
-        pair.first.show();
+        customDialog.addContent(scroll, scrollParams);
+        customDialog.show();
     }
 
     static String text(EditText input) {

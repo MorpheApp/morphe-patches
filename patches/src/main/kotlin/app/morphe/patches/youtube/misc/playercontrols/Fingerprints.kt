@@ -159,6 +159,9 @@ internal object AutonavEndscreenOverlayFingerprint : Fingerprint(
     strings = listOf("player_overlay_player_autonav_endscreen")
 )
 
+/**
+ * 20.31 - 21.48.
+ */
 internal object PlayerSeekbarFeatureFlagFingerprint : Fingerprint(
     filters = listOf(
         literal(45698813)

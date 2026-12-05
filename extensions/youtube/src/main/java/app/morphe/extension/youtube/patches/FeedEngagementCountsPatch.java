@@ -1142,8 +1142,8 @@ public final class FeedEngagementCountsPatch {
          */
         private void drawRow(Canvas canvas, boolean loading) {
             Rect bounds = getBounds();
-            // Same corners as the view count badge, which this row continues on the joined side.
-            final float radius = px(CORNER_RADIUS_DP);
+            // A pill, as the view count badge, which this row continues on the joined side.
+            final float radius = bounds.height() / 2f;
             final float leftRadius = joined && !joinedAtRight ? 0 : radius;
             final float rightRadius = joined && joinedAtRight ? 0 : radius;
             radii[0] = radii[1] = leftRadius;

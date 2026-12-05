@@ -44,6 +44,7 @@ import app.morphe.extension.shared.Logger;
 import app.morphe.extension.shared.ResourceType;
 import app.morphe.extension.shared.ResourceUtils;
 import app.morphe.extension.shared.Utils;
+import app.morphe.extension.shared.patches.SettingsNamePatch;
 import app.morphe.extension.shared.settings.preference.AbstractPreferenceFragment;
 import kotlin.jvm.functions.Function0;
 import kotlin.jvm.functions.Function2;
@@ -95,7 +96,8 @@ public class RedditActivityHook {
      * Injection point.
      */
     public static String getSettingLabel() {
-        return MORPHE_LABEL;
+        String customName = SettingsNamePatch.getCustomSettingsName();
+        return customName != null ? customName : MORPHE_LABEL;
     }
 
     /**
@@ -269,11 +271,7 @@ public class RedditActivityHook {
         return new Function0<>() {
             @Override
             public Object invoke() {
-                Activity activity = rowActivity;
-                if (activity == null || activity.isFinishing() || activity.isDestroyed()) {
-                    activity = Utils.getActivity();
-                }
-                showSettingsDialog(activity);
+                showSettingsDialog(activityOrLastCreated(rowActivity));
                 return null;
             }
         };
@@ -317,10 +315,30 @@ public class RedditActivityHook {
     }
 
     /**
+     * @return The given activity, or the last created activity if the given one is null or gone.
+     *         The last created activity can be destroyed, such as after backing out of a link
+     *         that was opened in a second MainActivity.
+     */
+    @Nullable
+    private static Activity activityOrLastCreated(@Nullable Activity activity) {
+        if (activity == null || activity.isFinishing() || activity.isDestroyed()) {
+            return Utils.getActivity();
+        }
+        return activity;
+    }
+
+    /**
      * Opens the Morphe settings from app code that has no activity.
      */
     public static void openSettings() {
-        Activity activity = Utils.getActivity();
+        openSettings(null);
+    }
+
+    /**
+     * Opens the Morphe settings on the given activity, or on the last created activity if it is gone.
+     */
+    public static void openSettings(@Nullable Activity preferred) {
+        Activity activity = activityOrLastCreated(preferred);
         if (RedditSettingsStyle.isModernStyle()) {
             showSettingsDialog(activity);
         } else if (activity != null) { // 2026.24.0 and older.
@@ -461,7 +479,7 @@ public class RedditActivityHook {
             toolbarParent.setBackgroundColor(appBackgroundColor);
             RedditSettingsStyle.applyToolbarElevation(toolbarParent);
 
-            Toolbar toolbar = RedditSettingsStyle.createToolbar(activity, MORPHE_LABEL, this::closeSettings);
+            Toolbar toolbar = RedditSettingsStyle.createToolbar(activity, getSettingLabel(), this::closeSettings);
             toolbarParent.addView(toolbar);
 
             FrameLayout searchContainer = (FrameLayout) inflater.inflate(

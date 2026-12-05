@@ -27,5 +27,5 @@ val glassMenusPatch = glassMenusPatch(
         compatibleWith(COMPATIBILITY_YOUTUBE_MUSIC)
     },
     useModernLithoColorHook = { is_9_30_or_greater },
-    preferenceScreen = PreferenceScreen.GENERAL,
+    preferenceScreen = PreferenceScreen.APPEARANCE,
 )

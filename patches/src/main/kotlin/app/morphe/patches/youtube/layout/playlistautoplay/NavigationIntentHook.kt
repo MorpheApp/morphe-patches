@@ -9,11 +9,9 @@ package app.morphe.patches.youtube.layout.playlistautoplay
 
 import app.morphe.patcher.Fingerprint
 import app.morphe.patcher.InstructionLocation.MatchAfterWithin
-import app.morphe.patcher.extensions.InstructionExtensions.addInstructionsWithLabels
+import app.morphe.patcher.extensions.InstructionExtensions.addInstructions
 import app.morphe.patcher.methodCall
 import app.morphe.patcher.patch.patch
-import app.morphe.patcher.util.cloneParameters
-import app.morphe.patcher.util.numberOfParameterRegisters
 import app.morphe.patcher.util.proxy.mutableTypes.MutableMethod
 import com.android.tools.smali.dexlib2.AccessFlags
 
@@ -56,20 +54,15 @@ internal fun navigationIntentHook(
     val wrapperType = wrapperClassDef.type
     val enumField = wrapperClassDef.fields.first { it.type == enumType }
 
-    fun hook(original: MutableMethod): MutableMethod {
-        var method = original
-        if (method.implementation!!.registerCount <= method.numberOfParameterRegisters) {
-            method = method.cloneParameters()
-        }
-
-        method.addInstructionsWithLabels(
+    fun hook(method: MutableMethod): MutableMethod {
+        method.addInstructions(
             0,
             """
-                move-object/from16 v0, p1
-                iget-object v0, v0, $enumField
-                invoke-static { v0 }, $extensionClass->$extensionMethod(Ljava/lang/Enum;)Z
-                move-result v0
-                if-eqz v0, :continue
+                move-object/from16 t0, p1
+                iget-object t0, t0, $enumField
+                invoke-static { t0 }, $extensionClass->$extensionMethod(Ljava/lang/Enum;)Z
+                move-result t0
+                if-eqz t0, :continue
                 return-void
                 :continue
                 nop

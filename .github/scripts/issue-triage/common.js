@@ -5,6 +5,7 @@ const LABEL_WAITING_ON_AUTHOR = 'waiting on author';
 const LABEL_QUESTION = 'question';
 const LABEL_BUG = 'bug';
 const LABEL_FEATURE = 'feature';
+const LABEL_EXPERIMENTAL = 'experimental';
 
 const LABEL_COLORS = {
   [LABEL_POSSIBLE_DUPLICATE]: 'cfd3d7',
@@ -154,6 +155,7 @@ module.exports = {
   LABEL_QUESTION,
   LABEL_BUG,
   LABEL_FEATURE,
+  LABEL_EXPERIMENTAL,
   MISSING_INFO_MARKER,
   VERSION_CLOSE_MARKER,
   POSSIBLE_DUPLICATE_PREFIX,

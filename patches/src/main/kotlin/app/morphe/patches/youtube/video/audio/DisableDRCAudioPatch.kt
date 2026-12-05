@@ -26,7 +26,7 @@ val disableDRCAudioPatch = disableDRCAudioPatch(
 
         compatibleWith(COMPATIBILITY_YOUTUBE)
     },
-    preferenceScreen = PreferenceScreen.VIDEO,
+    preferenceScreen = PreferenceScreen.VIDEO_AUDIO,
     useLegacyNormalizationFlag = { !is_21_17_or_greater },
     useNormalizationFlag = { is_21_19_or_greater }
 )

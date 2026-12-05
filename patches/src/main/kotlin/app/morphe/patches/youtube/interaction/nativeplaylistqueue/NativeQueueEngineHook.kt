@@ -8,15 +8,15 @@
 package app.morphe.patches.youtube.interaction.nativeplaylistqueue
 
 import app.morphe.patcher.extensions.InstructionExtensions.addInstruction
-import app.morphe.patcher.extensions.InstructionExtensions.addInstructionsWithLabels
+import app.morphe.patcher.extensions.InstructionExtensions.addInstructions
 import app.morphe.patcher.patch.mutableClassDefBy
+import app.morphe.patcher.util.addInstructionsAtControlFlowLabel
 import app.morphe.patcher.util.addMethod
 import app.morphe.patcher.util.addPatchInterface
 import app.morphe.patcher.util.cloneParameters
 import app.morphe.patcher.util.getReference
-import app.morphe.patcher.util.p0Register
 import app.morphe.patcher.util.proxy.mutableTypes.MutableField.Companion.toMutable
-import app.morphe.util.addInstructionsAtControlFlowLabel
+import app.morphe.patches.youtube.layout.playlistautoplay.NavigationRequestFingerprint
 import app.morphe.util.findFieldFromToString
 import app.morphe.util.findInstructionIndicesReversedOrThrow
 import com.android.tools.smali.dexlib2.AccessFlags
@@ -305,7 +305,7 @@ internal fun installNativeQueueEngine(
     }
 
     // Index 0 of the cloned method: no local register is written yet, so v0 is free.
-    receiveMethod.addInstructionsWithLabels(
+    receiveMethod.addInstructions(
         0,
         """
             invoke-virtual/range {p0 .. p1}, $wrapperType->patch_ignorePlaylistResponse($responseType)Z
@@ -334,15 +334,12 @@ internal fun installNativeQueueEngine(
     ).toMutable()
     mutableClassDefBy(wrapperType).fields.add(savedAutoplay)
 
-    var autoplayMethod = autoplay.method
-    // Index 0: no local register is written yet, so v0 is free if the method has local registers.
-    if (autoplayMethod.implementation!!.registerCount <= 2) autoplayMethod = autoplayMethod.cloneParameters()
-    autoplayMethod.addInstructionsWithLabels(
+    autoplay.method.addInstructions(
         0,
         """
             iput-object p1, p0, $savedAutoplay
-            iget-boolean v0, p0, $localFlag
-            if-eqz v0, :server_autoplay
+            iget-boolean t0, p0, $localFlag
+            if-eqz t0, :server_autoplay
             return-void
 
             :server_autoplay
@@ -462,21 +459,19 @@ internal fun installNativeQueueEngine(
         "invoke-virtual/range {p0 .. p0}, $queueType->patch_releaseLocalQueue()V"
     )
 
-    val wrapperDispose = nativeQueueWrapperDisposeFingerprint(nativeNavigator, queueDispose.name)
-    // Index 0: no local register is written yet, so v0 is free if the method has local registers.
-    var disposeMethod = wrapperDispose.method
-    if (disposeMethod.p0Register == 0) disposeMethod = disposeMethod.cloneParameters()
-    disposeMethod.addInstructionsWithLabels(
+    nativeQueueWrapperDisposeFingerprint(
+        nativeNavigator, queueDispose.name
+    ).method.addInstructions(
         0,
         """
-            const/4 v0, 0x0
-            iput-boolean v0, p0, $localFlag
-            iput-object v0, p0, $savedAutoplay
+            const/4 t0, 0x0
+            iput-boolean t0, p0, $localFlag
+            iput-object t0, p0, $savedAutoplay
         """
     )
 
     // Local row loads must be JUMP within the native queue, rather than new ordinary playback.
-    val requestConstructor = playlistNavigationRequestFingerprint(enumType).originalMethod
+    val requestConstructor = NavigationRequestFingerprint.originalMethod
     val jump = playlistNavigationIntentFingerprint(enumType, "JUMP")
         .instructionMatches.last().fieldReference
     mutableClassDefBy(mutableType).addMethod(
@@ -492,18 +487,15 @@ internal fun installNativeQueueEngine(
         """
     )
 
-    // Only one native local is needed: the request result occupies it after the flag check.
-    // Index 0 of the cloned method: no local register is written yet, so v0 is free.
-    val insertMethod = localLoad.method.cloneParameters()
     val loadParameters = localLoad.originalMethod.parameterTypes.joinToString("")
-    insertMethod.addInstructionsWithLabels(
+    localLoad.method.addInstructions(
         0,
         """
-            iget-boolean v0, p0, $localItemsFlag
-            if-eqz v0, :account_insert
+            iget-boolean t0, p0, $localItemsFlag
+            if-eqz t0, :account_insert
             invoke-virtual {p0, p1, p2}, $mutableType->patch_localJump($loadParameters)$requestType
-            move-result-object v0
-            return-object v0
+            move-result-object t0
+            return-object t0
 
             :account_insert
             nop

@@ -18,6 +18,7 @@ import app.morphe.patcher.fieldAccess
 import app.morphe.patcher.literal
 import app.morphe.patcher.methodCall
 import app.morphe.patcher.opcode
+import app.morphe.patches.youtube.video.information.PlayerStatusEnumFingerprint
 import com.android.tools.smali.dexlib2.AccessFlags
 import com.android.tools.smali.dexlib2.Opcode
 
@@ -58,6 +59,11 @@ internal object VideoIdBackgroundPlayFingerprint : Fingerprint(
     returnType = "V",
     parameters = listOf("L"),
     filters = listOf(
+        // Player status of the video stage event.
+        fieldAccess(
+            opcode = Opcode.SGET_OBJECT,
+            definingClass = { PlayerStatusEnumFingerprint.originalClassDef.type }
+        ),
         methodCall(opcode = Opcode.INVOKE_INTERFACE, returnType = "Ljava/lang/String;"),
         opcode(Opcode.MOVE_RESULT_OBJECT, location = MatchAfterImmediately()),
         fieldAccess(
@@ -67,12 +73,7 @@ internal object VideoIdBackgroundPlayFingerprint : Fingerprint(
         ),
         opcode(Opcode.MONITOR_EXIT),
         opcode(Opcode.RETURN_VOID, location = MatchAfterImmediately())
-    ),
-    custom = { method, classDef ->
-        method.implementation != null &&
-                (classDef.methods.count() == 17 // 20.39 and lower.
-                        || classDef.methods.count() == 16) // 20.40+
-    }
+    )
 )
 
 /**
@@ -81,13 +82,18 @@ internal object VideoIdBackgroundPlayFingerprint : Fingerprint(
  * The media session has two implementations since 20.51, which the app chooses between.
  *
  * @param videoStageEventType The type of the video stage event.
+ * @param videoType The type of the video of the event.
  */
-internal fun mediaSessionVideoStageFingerprint(videoStageEventType: String) = Fingerprint(
+internal fun mediaSessionVideoStageFingerprint(videoStageEventType: String, videoType: String) = Fingerprint(
     returnType = "V",
     parameters = listOf(videoStageEventType),
     filters = listOf(
         // Title of the video.
-        methodCall(opcode = Opcode.INVOKE_INTERFACE, returnType = "Ljava/lang/String;"),
+        methodCall(
+            opcode = Opcode.INVOKE_INTERFACE,
+            definingClass = videoType,
+            returnType = "Ljava/lang/String;"
+        ),
         opcode(Opcode.MOVE_RESULT_OBJECT, location = MatchAfterImmediately()),
         anyInstruction(
             // Title and artist.

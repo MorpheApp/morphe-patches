@@ -10,6 +10,7 @@
  *
  * See the repository LICENSE and NOTICE files.
  */
+
 package app.morphe.extension.youtube.patches.voiceovertranslation;
 
 import java.nio.charset.StandardCharsets;

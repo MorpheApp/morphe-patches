@@ -1,6 +1,8 @@
 <?xml version="1.0" encoding="utf-8"?>
 <!-- Shared with YouTube and YT Music -->
 <!--
+    Copyright 2026 Morphe.
+    https://github.com/MorpheApp/morphe-patches
 
     Strings with new lines must be raw strings where they're wrapped in quotes and new lines are not encoded.
     Raw strings still require escaping embedded double quotes but escaping embedded single quotes is optional.
@@ -131,6 +133,40 @@ Tocca OK per aprire Android System WebView."</string>
   <string name="morphe_spoof_video_streams_client_type_title">Client predefinito</string>
   <string name="morphe_spoof_video_streams_player_js_quack_title">Usa QuackJS</string>
   <string name="morphe_spoof_video_streams_player_js_quack_summary">Usa QuackJS invece di yt-dlp-ejs (WebView) per la deoffuscazione</string>
+  <string name="morphe_spoof_video_streams_player_js_scriptlets_title">Scriptlet del motore JavaScript</string>
+  <string name="morphe_spoof_video_streams_player_js_scriptlets_summary">"Codice JavaScript eseguito nel motore JavaScript di WebView (V8), prima del caricamento del JavaScript del player
+
+Il motore deoffusca solo i flussi video dei client che ne hanno bisogno"</string>
+  <!-- Translate only the lines that start with //, the other lines are code. -->
+  <string name="morphe_spoof_video_streams_player_js_scriptlets_failed">Errore negli scriptlet del motore JavaScript: %s</string>
+  <string name="morphe_spoof_video_streams_website_scriptlets_title">Scriptlet delle pagine del sito web</string>
+  <string name="morphe_spoof_video_streams_website_scriptlets_summary">"Codice JavaScript eseguito nella pagina del sito web che i client Web e Mobile Web aprono per ottenere la sessione di streaming, all'avvio del caricamento della pagina
+
+Un errore può interrompere i flussi video di questi client"</string>
+  <!-- Translate only the lines that start with //, the other lines are code. -->
+  <string name="morphe_spoof_video_streams_website_scriptlets_hint">"// Viene eseguito una volta in ogni pagina, all'avvio del caricamento della pagina, prima del player della pagina
+// Un errore viene mostrato in una notifica. Riavvia l'app dopo una modifica
+
+// Imposta un valore prima che il player della pagina lo legga
+Object.defineProperty(window, 'exampleFlag', { value: false });
+
+// Avvolgi una funzione della pagina, come le sue richieste di rete
+const pageFetch = window.fetch;
+window.fetch = function (input, init) {
+  return pageFetch.apply(this, arguments);
+};
+
+// Cambia i dati che la pagina legge
+const parse = JSON.parse;
+JSON.parse = function (text, reviver) {
+  return parse.apply(this, arguments);
+};
+
+// Esegui il codice una volta caricata la pagina. console.error viene mostrato nel log di debug
+document.addEventListener('DOMContentLoaded', () =&gt; {
+  console.error(document.title);
+});"</string>
+  <string name="morphe_spoof_video_streams_website_scriptlets_failed">Scriptlet della pagina del sito web non riusciti: %s</string>
   <!-- Ensure this translation matches the translation of morphe_spoof_video_streams_no_clients_suggest_vr_toast -->
   <string name="morphe_spoof_video_streams_sign_in_android_vr_about_title">\"Accesso con Android VR\"</string>
   <string name="morphe_spoof_video_streams_sign_in_android_vr_about_summary">\'Android VR\' richiede un accesso separato. Tocca qui per continuare</string>
@@ -196,7 +232,7 @@ Per accedere, premi continua qui sotto"</string>
   <string name="morphe_hide_notification_media_prev_next_summary">Nasconde i pulsanti Precedente e Successivo nelle notifiche multimediali, nella schermata di blocco e per i controlli delle cuffie</string>
   <string name="morphe_disable_notification_media_seekbar_title">Disattiva barra di avanzamento</string>
   <string name="morphe_disable_notification_media_seekbar_summary">Impedisce di trascinare la barra di avanzamento sulla schermata di blocco e nel pannello delle notifiche</string>
-  <string name="morphe_seek_notification_media_prev_next_title">Cerca con pulsanti Precedente &amp; Successivo</string>
+  <string name="morphe_seek_notification_media_prev_next_title">Cerca con pulsanti Precedente e Successivo</string>
   <string name="morphe_seek_notification_media_prev_next_summary">I controlli della notifica multimediale, della schermata di blocco e delle cuffie cercano invece di cambiare video</string>
   <string name="morphe_seek_notification_media_rewind_length_title">Durata riavvolgimento</string>
   <string name="morphe_seek_notification_media_rewind_length_summary">Secondi da retrocedere con il pulsante Precedente</string>
@@ -403,6 +439,24 @@ L'ID del video che guardi viene inviato all'API di Return YouTube Dislike, e i t
   <string name="morphe_navigation_bar_screen_summary">Scegli quali pulsanti visualizzare nella barra di navigazione inferiore</string>
   <string name="morphe_toolbar_screen_title">Barra degli strumenti</string>
   <string name="morphe_toolbar_screen_summary">Scegli quali componenti mostrare nella barra degli strumenti</string>
+  <!-- misc.settings.settingsPatch -->
+  <string name="morphe_settings_group_content_title">Contenuti</string>
+  <string name="morphe_settings_group_playback_title">Riproduzione</string>
+  <string name="morphe_settings_group_integrations_title">Integrazioni</string>
+  <string name="morphe_settings_group_app_title">Applicazione</string>
+  <string name="morphe_comments_screen_title">Commenti</string>
+  <string name="morphe_feed_screen_title">Feed</string>
+  <string name="morphe_player_screen_title">Lettore</string>
+  <string name="morphe_video_screen_title">Video</string>
+  <string name="morphe_general_title">Generale</string>
+  <string name="morphe_navigation_screen_title">Navigazione</string>
+  <string name="morphe_privacy_screen_title">Privacy e link</string>
+  <string name="morphe_morphe_settings_screen_title">Impostazioni e backup</string>
+  <string name="morphe_settings_search_bar_title">Mostra barra di ricerca nelle impostazioni</string>
+  <string name="morphe_settings_search_bar_summary">La schermata delle impostazioni mostra una barra di ricerca con i pulsanti Lingua e Informazioni, invece del nome delle impostazioni e di un pulsante di ricerca</string>
+  <string name="morphe_video_quality_category_title">Qualità</string>
+  <string name="morphe_video_audio_category_title">Audio</string>
+  <string name="morphe_video_picture_category_title">Immagine</string>
   <!-- Shared strings -->
   <string name="morphe_duration_1s">1 secondo</string>
   <string name="morphe_duration_2s">2 secondi</string>
@@ -423,13 +477,8 @@ L'ID del video che guardi viene inviato all'API di Return YouTube Dislike, e i t
   <string name="morphe_change_start_page_entry_subscriptions">Iscrizioni</string>
   <string name="morphe_change_start_page_title">Pagina iniziale</string>
   <string name="morphe_action_buttons_screen_title">Pulsanti azione</string>
-  <string name="morphe_comments_screen_title">Commenti</string>
-  <string name="morphe_feed_screen_title">Feed</string>
   <string name="morphe_flyout_menu_screen_title">Menù a comparsa</string>
-  <string name="morphe_general_title">Generale</string>
   <string name="morphe_miniplayer_screen_title">Lettore minimizzato</string>
-  <string name="morphe_player_screen_title">Lettore</string>
-  <string name="morphe_video_screen_title">Video</string>
   <string name="morphe_appearance_title">Aspetto</string>
   <string name="morphe_cancel">Annulla</string>
   <string name="morphe_comments_screen_summary">Scegli quali componenti mostrare nella sezione commenti</string>
@@ -454,7 +503,7 @@ L'ID del video che guardi viene inviato all'API di Return YouTube Dislike, e i t
   <string name="morphe_hide_like_dislike_buttons_title">Nascondi pulsanti Mi Piace e Non Mi Piace</string>
   <string name="morphe_hide_navigation_bar_title">Nascondi la barra di navigazione</string>
   <string name="morphe_hide_navigation_button_labels_title">Nascondi etichette dei pulsanti di navigazione</string>
-  <string name="morphe_hide_previous_next_buttons_title">Nascondi i pulsanti Precedente &amp; Successivo</string>
+  <string name="morphe_hide_previous_next_buttons_title">Nascondi i pulsanti Precedente e Successivo</string>
   <string name="morphe_hide_search_button_title">Nascondi pulsante ricerca</string>
   <string name="morphe_hide_translate_button_title">Nascondi pulsante Traduci</string>
   <string name="morphe_hide_video_ads_title">Nascondi le pubblicità del video</string>

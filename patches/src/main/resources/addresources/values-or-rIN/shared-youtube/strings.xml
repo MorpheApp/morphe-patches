@@ -1,6 +1,8 @@
 <?xml version="1.0" encoding="utf-8"?>
 <!-- Shared with YouTube and YT Music -->
 <!--
+    Copyright 2026 Morphe.
+    https://github.com/MorpheApp/morphe-patches
 
     Strings with new lines must be raw strings where they're wrapped in quotes and new lines are not encoded.
     Raw strings still require escaping embedded double quotes but escaping embedded single quotes is optional.
@@ -32,6 +34,8 @@ Second \"item\" text"</string>
   <!-- "Android System WebView" is the name of the Android app and should not be translated. -->
   <!-- 'Spoof video streams' must use the same translation as morphe_spoof_video_streams_title.
          "Sign in to Android VR" must use the same translation as morphe_spoof_video_streams_sign_in_android_vr_about_title -->
+  <!-- Translate only the lines that start with //, the other lines are code. -->
+  <!-- Translate only the lines that start with //, the other lines are code. -->
   <!-- Ensure this translation matches the translation of morphe_spoof_video_streams_no_clients_suggest_vr_toast -->
   <!-- "Default client" must be the same translated text as morphe_spoof_video_streams_client_type_title -->
   <!-- "Open website" must use the same translation as gms_core_dialog_open_website_text -->
@@ -69,10 +73,11 @@ Second \"item\" text"</string>
   <!-- Brief notification (toast) shown if network connection times out. Translations of this should not be longer than the original English text, otherwise the text can be clipped and not entirely shown. -->
   <!-- Video likes have been set to hidden by the video uploader. -->
   <!-- Statistic strings are shown in the settings only when Morphe debug mode is enabled. Typical users will never see these. -->
+  <!-- misc.settings.settingsPatch -->
+  <string name="morphe_player_screen_title">ପ୍ଲେୟର୍</string>
   <!-- Shared strings -->
   <string name="morphe_action_buttons_screen_title">ଆକ୍ସନ୍ ବଟନ୍ ଗୁଡ଼ିକ</string>
   <string name="morphe_flyout_menu_screen_title">ଫ୍ଲାଇଆଉଟ୍ ମେନ୍ୟୁ</string>
-  <string name="morphe_player_screen_title">ପ୍ଲେୟର୍</string>
   <string name="morphe_hide_comments_button_title">କମେଣ୍ଟ୍ ଲୁଚାନ୍ତୁ ବଟନ୍</string>
   <string name="morphe_hide_like_dislike_button_title">Like ଏବଂ Dislike ବଟନକୁ ଲୁଚାନ୍ତୁ</string>
   <string name="morphe_toast_on_connection_error_title">କନେକ୍ସନ ଏରର ଆଲର୍ଟ ଦେଖାନ୍ତୁ</string>

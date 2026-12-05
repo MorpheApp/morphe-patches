@@ -28,7 +28,7 @@ val disableDoubleTapActionsPatch = patch(
     compatibleWith(COMPATIBILITY_YOUTUBE)
 
     execute {
-        PreferenceScreen.PLAYER.addPreferences(
+        PreferenceScreen.GESTURES.addPreferences(
             SwitchPreference("morphe_disable_chapter_skip_double_tap", summary = true),
         )
 

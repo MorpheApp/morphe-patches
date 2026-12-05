@@ -71,4 +71,12 @@ public final class Link extends ILink {
     public String getLinkFlairBackgroundColor() {
         throw new UnsupportedOperationException("Stub");
     }
+
+    public boolean getSaved() {
+        throw new UnsupportedOperationException("Stub");
+    }
+
+    public boolean getFollowed() {
+        throw new UnsupportedOperationException("Stub");
+    }
 }

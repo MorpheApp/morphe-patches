@@ -235,9 +235,14 @@ internal val playerChainField: Field
 internal object PlayerChainDelegateFingerprint : Fingerprint(
     interfaces = { listOf(playerChainField.type) },
     name = "<init>",
-    custom = { _, classDef ->
-        classDef.fields.any { it.type == playerChainField.type }
-    }
+    filters = listOf(
+        // The wrapped player of the chain.
+        fieldAccess(
+            opcode = Opcode.IPUT_OBJECT,
+            definingClass = "this",
+            type = { playerChainField.type }
+        )
+    )
 )
 
 /**
@@ -331,21 +336,34 @@ internal val analyticsCollectorClassType: String
 
 // region ExoPlayer listeners
 
+private val listenerSetConstructorParameters = listOf(
+    COPY_ON_WRITE_SET_TYPE,
+    "Landroid/os/Looper;",
+    "Ljava/lang/Thread;",
+    "L",
+    "L",
+    "Z"
+)
+
+/**
+ * The ExoPlayerImpl constructor, which creates the ListenerSet.
+ */
+private object ExoPlayerImplConstructorFingerprint : Fingerprint(
+    classFingerprint = ExoPlayerImplFingerprint,
+    name = "<init>",
+    filters = listOf(
+        methodCall(name = "<init>", parameters = listenerSetConstructorParameters)
+    )
+)
+
 /**
  * ExoPlayer's ListenerSet. 9.28+ merges it with unrelated classes and types the set field
  * as AbstractCollection, so only its (CopyOnWriteArraySet, Looper, Thread, ...) constructor is stable.
  */
 internal object ListenerSetConstructorFingerprint : Fingerprint(
+    definingClass = { ExoPlayerImplConstructorFingerprint.instructionMatches.first().methodReference.definingClass },
     name = "<init>",
-    custom = { method, classDef ->
-        val parameters = method.parameterTypes.map { it.toString() }
-        parameters.firstOrNull() == COPY_ON_WRITE_SET_TYPE
-                && "Landroid/os/Looper;" in parameters
-                && "Ljava/lang/Thread;" in parameters
-                && ExoPlayerImplFingerprint.originalClassDef.fields.any {
-            !it.isStatic() && it.type == classDef.type
-        }
-    }
+    parameters = listenerSetConstructorParameters
 )
 
 /**
@@ -499,11 +517,14 @@ internal object ExoPlayerReleasePostsAnalyticsFingerprint : Fingerprint(
 
 /**
  * PlaybackInfo. The interface check rules out the internal player, which has similar fields.
+ * Its constructor takes a parameter for each field (20 in 9.15, 21 in 9.47),
+ * which is checked first so the other checks run on few constructors.
  */
 internal object PlaybackInfoConstructorFingerprint : Fingerprint(
     name = "<init>",
-    custom = { _, classDef ->
-        classDef.interfaces.isEmpty()
+    custom = { method, classDef ->
+        method.parameterTypes.size >= 20
+                && classDef.interfaces.isEmpty()
                 && classDef.fields.count { it.type == "I" } >= 3
                 && classDef.fields.count { it.type == "J" } >= 1
                 && classHierarchy(ExoPlayerImplFingerprint.originalClassDef.type).any { exoClass ->

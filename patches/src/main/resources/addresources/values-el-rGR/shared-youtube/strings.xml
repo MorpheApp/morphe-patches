@@ -1,6 +1,8 @@
 <?xml version="1.0" encoding="utf-8"?>
 <!-- Shared with YouTube and YT Music -->
 <!--
+    Copyright 2026 Morphe.
+    https://github.com/MorpheApp/morphe-patches
 
     Strings with new lines must be raw strings where they're wrapped in quotes and new lines are not encoded.
     Raw strings still require escaping embedded double quotes but escaping embedded single quotes is optional.
@@ -131,6 +133,40 @@ Second \"item\" text"</string>
   <string name="morphe_spoof_video_streams_client_type_title">Προεπιλεγμένο πρόγραμμα αναπαραγωγής</string>
   <string name="morphe_spoof_video_streams_player_js_quack_title">Χρήση QuackJS</string>
   <string name="morphe_spoof_video_streams_player_js_quack_summary">Χρήση του QuackJS αντί για το yt-dlp-ejs (WebView) για την απο-ασάφεια</string>
+  <string name="morphe_spoof_video_streams_player_js_scriptlets_title">Scriptlets μηχανής JavaScript</string>
+  <string name="morphe_spoof_video_streams_player_js_scriptlets_summary">"Κώδικας JavaScript που εκτελείται στη μηχανή JavaScript του WebView (V8), πριν φορτωθεί το JavaScript του προγράμματος αναπαραγωγής
+
+Η μηχανή αφαιρεί την αస్పράνεια μόνο των ροών βίντεο των πελατών που το απαιτούν"</string>
+  <!-- Translate only the lines that start with //, the other lines are code. -->
+  <string name="morphe_spoof_video_streams_player_js_scriptlets_failed">Αποτυχία scriptlets μηχανής JavaScript: %s</string>
+  <string name="morphe_spoof_video_streams_website_scriptlets_title">Scriptlets σελίδας ιστότοπου</string>
+  <string name="morphe_spoof_video_streams_website_scriptlets_summary">"Κώδικας JavaScript που εκτελείται στη σελίδα του ιστότοπου την οποία ανοίγουν οι πελάτες Web και Mobile Web για να λάβουν τη συνεδρία streaming, όταν η σελίδα αρχίζει να φορτώνει
+
+Ένα σφάλμα μπορεί να σταματήσει τις ροές βίντεο αυτών των πελατών"</string>
+  <!-- Translate only the lines that start with //, the other lines are code. -->
+  <string name="morphe_spoof_video_streams_website_scriptlets_hint">"// Εκτελείται μία φορά σε κάθε σελίδα, όταν η σελίδα αρχίζει να φορτώνει, πριν από τον player της σελίδας
+// Ένα σφάλμα εμφανίζεται σε μια ειδοποίηση toast. Επανεκκινήστε την εφαρμογή μετά από μια αλλαγή·
+
+// Set a value before the player of the page reads it
+Object.defineProperty(window, 'exampleFlag', { value: false });
+
+// Wrap a function of the page, such as its network requests
+const pageFetch = window.fetch;
+window.fetch = function (input, init) {
+  return pageFetch.apply(this, arguments);
+};
+
+// Change the data the page reads
+const parse = JSON.parse;
+JSON.parse = function (text, reviver) {
+  return parse.apply(this, arguments);
+};
+
+// Run code once the page is loaded. console.error is shown in the debug log
+document.addEventListener('DOMContentLoaded', () =&gt; {
+  console.error(document.title);
+});"</string>
+  <string name="morphe_spoof_video_streams_website_scriptlets_failed">Αποτυχία scriptlets σελίδας ιστότοπου: %s</string>
   <!-- Ensure this translation matches the translation of morphe_spoof_video_streams_no_clients_suggest_vr_toast -->
   <string name="morphe_spoof_video_streams_sign_in_android_vr_about_title">Είσοδος με \"Android VR\"</string>
   <string name="morphe_spoof_video_streams_sign_in_android_vr_about_summary">Το \'Android VR\' απαιτεί ξεχωριστή είσοδο. Πατήστε εδώ για να συνεχίσετε</string>
@@ -403,6 +439,24 @@ Second \"item\" text"</string>
   <string name="morphe_navigation_bar_screen_summary">Επιλέξτε ποια κουμπιά εμφανίζονται στην κάτω γραμμή πλοήγησης</string>
   <string name="morphe_toolbar_screen_title">Γραμμή εργαλείων</string>
   <string name="morphe_toolbar_screen_summary">Επιλέξτε ποια στοιχεία εμφανίζονται στη γραμμή εργαλείων</string>
+  <!-- misc.settings.settingsPatch -->
+  <string name="morphe_settings_group_content_title">Περιεχόμενο</string>
+  <string name="morphe_settings_group_playback_title">Αναπαραγωγή</string>
+  <string name="morphe_settings_group_integrations_title">Ενσωματώσεις</string>
+  <string name="morphe_settings_group_app_title">Εφαρμογή</string>
+  <string name="morphe_comments_screen_title">Σχόλια</string>
+  <string name="morphe_feed_screen_title">Ροή</string>
+  <string name="morphe_player_screen_title">Πρόγραμμα αναπαραγωγής</string>
+  <string name="morphe_video_screen_title">Βίντεο</string>
+  <string name="morphe_general_title">Γενικά</string>
+  <string name="morphe_navigation_screen_title">Πλοήγηση</string>
+  <string name="morphe_privacy_screen_title">Απόρρητο &amp; σύνδεσμοι</string>
+  <string name="morphe_morphe_settings_screen_title">Ρυθμίσεις &amp; αντίγραφα ασφαλείας</string>
+  <string name="morphe_settings_search_bar_title">Εμφάνιση μπάρας αναζήτησης στις ρυθμίσεις</string>
+  <string name="morphe_settings_search_bar_summary">Η οθόνη ρυθμίσεων εμφανίζει μια μπάρα αναζήτησης με κουμπιά Γλώσσα και เกี่ยว με, αντί για το όνομα των ρυθμίσεων και ένα κουμπί αναζήτησης</string>
+  <string name="morphe_video_quality_category_title">Ποιότητα</string>
+  <string name="morphe_video_audio_category_title">Ήχος</string>
+  <string name="morphe_video_picture_category_title">Εικόνα</string>
   <!-- Shared strings -->
   <string name="morphe_duration_1s">1 δευτερόλεπτο</string>
   <string name="morphe_duration_2s">2 δευτερόλεπτα</string>
@@ -423,13 +477,8 @@ Second \"item\" text"</string>
   <string name="morphe_change_start_page_entry_subscriptions">Συνδρομές</string>
   <string name="morphe_change_start_page_title">Αρχική σελίδα</string>
   <string name="morphe_action_buttons_screen_title">Κουμπιά ενεργειών</string>
-  <string name="morphe_comments_screen_title">Σχόλια</string>
-  <string name="morphe_feed_screen_title">Ροή</string>
   <string name="morphe_flyout_menu_screen_title">Αναδυόμενο μενού</string>
-  <string name="morphe_general_title">Γενικά</string>
   <string name="morphe_miniplayer_screen_title">Ελαχιστοποιημένη οθόνη αναπαραγωγής</string>
-  <string name="morphe_player_screen_title">Πρόγραμμα αναπαραγωγής</string>
-  <string name="morphe_video_screen_title">Βίντεο</string>
   <string name="morphe_appearance_title">Εμφάνιση</string>
   <string name="morphe_cancel">Ακύρωση</string>
   <string name="morphe_comments_screen_summary">Επιλέξτε ποια στοιχεία εμφανίζονται στην ενότητα σχολίων</string>

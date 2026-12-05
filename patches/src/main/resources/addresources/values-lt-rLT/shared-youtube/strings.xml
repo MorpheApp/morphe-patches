@@ -1,6 +1,8 @@
 <?xml version="1.0" encoding="utf-8"?>
 <!-- Shared with YouTube and YT Music -->
 <!--
+    Copyright 2026 Morphe.
+    https://github.com/MorpheApp/morphe-patches
 
     Strings with new lines must be raw strings where they're wrapped in quotes and new lines are not encoded.
     Raw strings still require escaping embedded double quotes but escaping embedded single quotes is optional.
@@ -131,6 +133,40 @@ Bakstelėkite „OK“, kad atidarytumėte \"Android System WebView\"."</string>
   <string name="morphe_spoof_video_streams_client_type_title">Numatytasis klientas</string>
   <string name="morphe_spoof_video_streams_player_js_quack_title">Naudoti QuackJS</string>
   <string name="morphe_spoof_video_streams_player_js_quack_summary">Deobfuskacijai naudoti QuackJS vietoj yt-dlp-ejs (WebView)</string>
+  <string name="morphe_spoof_video_streams_player_js_scriptlets_title">JavaScript variklio skriptai</string>
+  <string name="morphe_spoof_video_streams_player_js_scriptlets_summary">"JavaScript kodas, vykdomas WebView (V8) JavaScript variklyje prieš įkrantant grotuvo JavaScript
+
+Variklis atšifruoja tik tų klientų vaizdo srautus, kuriems to reikia"</string>
+  <!-- Translate only the lines that start with //, the other lines are code. -->
+  <string name="morphe_spoof_video_streams_player_js_scriptlets_failed">JavaScript variklio skriptai nepavyko: %s</string>
+  <string name="morphe_spoof_video_streams_website_scriptlets_title">Tinklalapio puslapio skriptai</string>
+  <string name="morphe_spoof_video_streams_website_scriptlets_summary">"JavaScript kodas, vykdomas svetainės puslapyje, kurį Web ir Mobile Web klientai atidaro gauti srautų sesiją, kai puslapis pradeda krautis
+
+Klaida gali sustabdyti šių klientų vaizdo srautus"</string>
+  <!-- Translate only the lines that start with //, the other lines are code. -->
+  <string name="morphe_spoof_video_streams_website_scriptlets_hint">"// Vykdoma vieną kartą kiekviename puslapyje, kai puslapis pradeda krautis, prieš puslapio grotuvą
+// Klaida rodoma pranešime. Po pakeitimų perkraukite programėlę
+
+// Set a value before the player of the page reads it
+Object.defineProperty(window, 'exampleFlag', { value: false });
+
+// Wrap a function of the page, such as its network requests
+const pageFetch = window.fetch;
+window.fetch = function (input, init) {
+  return pageFetch.apply(this, arguments);
+};
+
+// Change the data the page reads
+const parse = JSON.parse;
+JSON.parse = function (text, reviver) {
+  return parse.apply(this, arguments);
+};
+
+// Run code once the page is loaded. console.error is shown in the debug log
+document.addEventListener('DOMContentLoaded', () =&gt; {
+  console.error(document.title);
+});"</string>
+  <string name="morphe_spoof_video_streams_website_scriptlets_failed">Svetainės puslapio skriptletų klaida: %s</string>
   <!-- Ensure this translation matches the translation of morphe_spoof_video_streams_no_clients_suggest_vr_toast -->
   <string name="morphe_spoof_video_streams_sign_in_android_vr_about_title">„Android VR“ prisijungimas</string>
   <string name="morphe_spoof_video_streams_sign_in_android_vr_about_summary">„Android VR“ reikia atskiro prisijungimo. Bakstelėkite čia, kad tęstumėte</string>
@@ -403,6 +439,24 @@ Jei vėliau išjungiate, rekomenduojama išvalyti programos duomenis, kad būtų
   <string name="morphe_navigation_bar_screen_summary">Pasirinkite, kokie mygtukai turėtų būti rodomi apatinėje naršymo juostoje</string>
   <string name="morphe_toolbar_screen_title">Įrankių juosta</string>
   <string name="morphe_toolbar_screen_summary">Pasirinkite, kokie komponentai turėtų būti rodomi įrankių juostoje</string>
+  <!-- misc.settings.settingsPatch -->
+  <string name="morphe_settings_group_content_title">Turinys</string>
+  <string name="morphe_settings_group_playback_title">Atgrojimas</string>
+  <string name="morphe_settings_group_integrations_title">Integracijos</string>
+  <string name="morphe_settings_group_app_title">Programėlė</string>
+  <string name="morphe_comments_screen_title">Komentarai</string>
+  <string name="morphe_feed_screen_title">Srautas</string>
+  <string name="morphe_player_screen_title">Grotuvas</string>
+  <string name="morphe_video_screen_title">Vaizdo įrašai</string>
+  <string name="morphe_general_title">Bendra</string>
+  <string name="morphe_navigation_screen_title">Naršymas</string>
+  <string name="morphe_privacy_screen_title">Privatumas &amp; nuorodos</string>
+  <string name="morphe_morphe_settings_screen_title">Nustatymai &amp; atsarginės kopijos</string>
+  <string name="morphe_settings_search_bar_title">Rodyti paieškos juostą nustatymuose</string>
+  <string name="morphe_settings_search_bar_summary">Nustatymų ekrane rodoma paieškos juosta su mygtukais „Kalba“ ir „Apie“, vietoj nustatymų pavadinimo ir paieškos mygtuko</string>
+  <string name="morphe_video_quality_category_title">Kokybė</string>
+  <string name="morphe_video_audio_category_title">Garsas</string>
+  <string name="morphe_video_picture_category_title">Vaizdas</string>
   <!-- Shared strings -->
   <string name="morphe_duration_1s">1 sekunde</string>
   <string name="morphe_duration_2s">2 sekundės</string>
@@ -423,13 +477,8 @@ Jei vėliau išjungiate, rekomenduojama išvalyti programos duomenis, kad būtų
   <string name="morphe_change_start_page_entry_subscriptions">Prenumeratos</string>
   <string name="morphe_change_start_page_title">Pradinis puslapis</string>
   <string name="morphe_action_buttons_screen_title">Veiksmo mygtukai</string>
-  <string name="morphe_comments_screen_title">Komentarai</string>
-  <string name="morphe_feed_screen_title">Srautas</string>
   <string name="morphe_flyout_menu_screen_title">Išskleidžiamas meniu</string>
-  <string name="morphe_general_title">Bendra</string>
   <string name="morphe_miniplayer_screen_title">Miniplayeris</string>
-  <string name="morphe_player_screen_title">Grotuvas</string>
-  <string name="morphe_video_screen_title">Vaizdo įrašai</string>
   <string name="morphe_appearance_title">Išvaizda</string>
   <string name="morphe_cancel">Atšaukti</string>
   <string name="morphe_comments_screen_summary">Pasirinkite, kurie komponentai turėtų būti rodomi komentarų skiltyje</string>

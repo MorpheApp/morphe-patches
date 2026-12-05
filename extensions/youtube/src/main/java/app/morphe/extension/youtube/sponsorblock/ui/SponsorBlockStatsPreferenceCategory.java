@@ -12,16 +12,12 @@ package app.morphe.extension.youtube.sponsorblock.ui;
 
 import static app.morphe.extension.shared.StringRef.str;
 
-import android.app.Dialog;
 import android.content.Context;
 import android.content.Intent;
 import android.net.Uri;
 import android.preference.Preference;
-import android.preference.PreferenceCategory;
 import android.text.Html;
 import android.util.AttributeSet;
-import android.util.Pair;
-import android.widget.LinearLayout;
 
 import androidx.annotation.Nullable;
 
@@ -34,6 +30,7 @@ import app.morphe.extension.shared.sponsorblock.requests.SBRequester;
 import app.morphe.extension.shared.ui.CustomDialog;
 import app.morphe.extension.youtube.settings.Settings;
 import app.morphe.extension.youtube.sponsorblock.SponsorBlockUtils;
+import app.morphe.extension.shared.settings.preference.TitledPreferenceCategory;
 
 /**
  * User skip stats.
@@ -43,7 +40,7 @@ import app.morphe.extension.youtube.sponsorblock.SponsorBlockUtils;
  * preferences are not available to collect for search when the settings first load.
  */
 @SuppressWarnings({"unused", "deprecation"})
-public class SponsorBlockStatsPreferenceCategory extends PreferenceCategory {
+public class SponsorBlockStatsPreferenceCategory extends TitledPreferenceCategory {
 
     public SponsorBlockStatsPreferenceCategory(Context context, AttributeSet attrs, int defStyleAttr, int defStyleRes) {
         super(context, attrs, defStyleAttr, defStyleRes);
@@ -215,26 +212,19 @@ public class SponsorBlockStatsPreferenceCategory extends PreferenceCategory {
         updateStatsSelfSaved.run();
 
         preference.setOnPreferenceClickListener(preference1 -> {
-            Pair<Dialog, LinearLayout> dialogPair = CustomDialog.create(
-                    preference.getContext(),
-                    str("morphe_sb_stats_self_saved_reset_title"), // Title.
-                    null, // No message.
-                    null, // No EditText.
-                    null, // OK button text.
-                    () -> {
+            CustomDialog customDialog = new CustomDialog.Builder(preference.getContext())
+                    .setTitle(str("morphe_sb_stats_self_saved_reset_title"))
+                    .setOkButton(() -> {
                         // OK button action.
                         Settings.SB_LOCAL_TIME_SAVED_NUMBER_SEGMENTS.resetToDefault();
                         Settings.SB_LOCAL_TIME_SAVED_MILLISECONDS.resetToDefault();
                         updateStatsSelfSaved.run();
-                    },
-                    () -> {}, // Cancel button action (dismiss only).
-                    null, // No neutral button.
-                    null, // No neutral button action.
-                    true  // Dismiss dialog when onNeutralClick.
-            );
+                    })
+                    .setCancelButton()
+                    .build();
 
             // Show the dialog.
-            dialogPair.first.show();
+            customDialog.show();
             return true;
         });
 

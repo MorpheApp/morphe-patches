@@ -46,7 +46,8 @@ import app.morphe.extension.youtube.settings.Settings;
  * Adds buttons to the Shorts player: the clear screen of the Shorts player menu, and a download button.
  * <p>
  * The buttons are views on top of the overlay of the Short, placed above the topmost action button (like)
- * and styled like the action buttons.
+ * and styled like the action buttons. When all action buttons are hidden, they are placed where the
+ * action buttons would be, at the bottom of the footer with the channel and title.
  * <p>
  * When {@link ShortsFilter#isHideShortsActionButtonLabelsEnabled()} is enabled, the added buttons omit their labels
  * and the built-in action buttons are moved closer together.
@@ -96,11 +97,13 @@ public final class ShortsActionButtonsPatch {
     );
 
     /**
-     * Size of the icons until the action buttons are found. The icons are then as large as theirs,
-     * which are 24dp or 32dp depending on the app version and the style of the like button.
+     * Size of the icons until the action buttons are found, and while all are hidden. The icons are then as
+     * large as theirs, which are 24dp or 32dp depending on the app version and the style of the like button.
      */
     private static final int ICON_SIZE = dp(24);
     private static final int MIN_CELL_WIDTH = dp(48);
+    /** Width of the cells while all action buttons are hidden, the width of the action buttons. */
+    private static final int HIDDEN_ACTION_BUTTONS_CELL_WIDTH = dp(64);
     private static final int LABEL_TOP_MARGIN = dp(4);
     private static final int LABEL_TEXT_SIZE_SP = 12;
     private static final int LABEL_SHADOW_RADIUS = dp(2);
@@ -116,7 +119,10 @@ public final class ShortsActionButtonsPatch {
     private static final int MAX_ACTION_BUTTON_HEIGHT = dp(140);
     /** The action buttons are in the lower part of the Short. */
     private static final float ACTION_BUTTONS_MIN_TOP_FRACTION = 0.25f;
-    /** Like, dislike, comment, share, remix and sound: other views on the right side are fewer. */
+    /**
+     * Like, dislike, comment, share, remix and sound: other views on the right side are fewer.
+     * Fewer action buttons, such as when the others are hidden, are only found in the footer.
+     */
     private static final int MIN_ACTION_BUTTONS = 3;
 
     /** The action buttons are also found again after each layout, when the app adds or replaces them. */
@@ -126,6 +132,8 @@ public final class ShortsActionButtonsPatch {
     private static final float MIN_VISIBLE_ALPHA = 0.01f;
 
     private static final int OVERLAY_CONTAINER_ID = ResourceUtils.getIdIdentifier("reel_player_overlay_container");
+    /** The bottom of the overlay with the channel, title and action buttons of the Short. */
+    private static final int FOOTER_CONTAINER_ID = ResourceUtils.getIdIdentifier("reel_player_footer_container");
 
     private static final boolean HIDE_LABELS = ShortsFilter.isHideShortsActionButtonLabelsEnabled();
 
@@ -269,6 +277,23 @@ public final class ShortsActionButtonsPatch {
         }
     }
 
+    @Nullable
+    private static View findFooter(ViewGroup group) {
+        for (int i = 0, count = group.getChildCount(); i < count; i++) {
+            View child = group.getChildAt(i);
+            if (child.getId() == FOOTER_CONTAINER_ID) {
+                return child;
+            }
+            if (child instanceof ViewGroup childGroup) {
+                View footer = findFooter(childGroup);
+                if (footer != null) {
+                    return footer;
+                }
+            }
+        }
+        return null;
+    }
+
     private static boolean isButton(View view) {
         return view.isClickable() || Utils.isNotEmpty(view.getContentDescription());
     }
@@ -280,20 +305,39 @@ public final class ShortsActionButtonsPatch {
 
     /**
      * @return The first image view in the view, or the view itself if it has none.
+     *         If the image view extends past its parent, then its parent.
      */
     private static View findIcon(View view) {
+        View image = findImage(view);
+        // Liking some Shorts plays their own like animation, in an image view that is larger than
+        // the icon and centered on it. Its parent has the size and position of the icon.
+        if (image != view && image.getParent() instanceof View parent && extendsPastParent(image, parent)) {
+            return parent;
+        }
+        return image;
+    }
+
+    /**
+     * @return The first image view in the view, or the view itself if it has none.
+     */
+    private static View findImage(View view) {
         if (view instanceof ImageView) {
             return view;
         }
         if (view instanceof ViewGroup group) {
             for (int i = 0, count = group.getChildCount(); i < count; i++) {
-                View icon = findIcon(group.getChildAt(i));
-                if (icon instanceof ImageView) {
-                    return icon;
+                View image = findImage(group.getChildAt(i));
+                if (image instanceof ImageView) {
+                    return image;
                 }
             }
         }
         return view;
+    }
+
+    private static boolean extendsPastParent(View view, View parent) {
+        return view.getLeft() < 0 || view.getTop() < 0
+                || view.getRight() > parent.getWidth() || view.getBottom() > parent.getHeight();
     }
 
     private static void enterClearScreen() {
@@ -325,6 +369,8 @@ public final class ShortsActionButtonsPatch {
         private List<WeakReference<View>> buttonRefs = new ArrayList<>();
         /** Icon of the topmost action button, which the added buttons are placed above. */
         private WeakReference<View> topIconRef = new WeakReference<>(null);
+        /** The footer of the overlay found by the last scan, which the added buttons are placed in without action buttons. */
+        private WeakReference<View> footerRef = new WeakReference<>(null);
         /**
          * Children of the parent of the action buttons with the buttons above the sound button,
          * from top to bottom. Without labels, they are moved down closer together.
@@ -446,20 +492,18 @@ public final class ShortsActionButtonsPatch {
             }
 
             List<View> buttons = getButtons(overlay);
-            if (scan || buttons.isEmpty()) {
+            View footer = footerRef.get();
+            if (scan || buttons == null || (buttons.isEmpty() && (footer == null || !isDescendant(overlay, footer)))) {
                 // The buttons are found where the app placed them.
                 restore();
-                List<View> found = findActionButtons(overlay);
+                footer = findFooter(overlay);
+                footerRef = new WeakReference<>(footer);
+                List<View> found = findActionButtons(overlay, footer);
                 // If no buttons are found, such as while the app animates them, the last ones are kept.
-                if (!found.isEmpty()) {
+                if (!found.isEmpty() || buttons == null) {
                     buttons = found;
                 }
                 setButtons(overlay, buttons);
-            }
-
-            if (buttons.isEmpty()) {
-                hideLayout();
-                return;
             }
 
             for (int i = 0, count = cellRefs.size(); i < count; i++) {
@@ -472,19 +516,40 @@ public final class ShortsActionButtonsPatch {
             if (layout == null) {
                 return;
             }
+            if (buttons.isEmpty()) {
+                if (footer == null || !ShortsFilter.areAllShortsActionButtonsHidden()) {
+                    hideLayout();
+                    return;
+                }
+                // Where the action buttons would be: at the side, ending at the bottom of the footer
+                // above the seekbar, the same as the bottommost action button.
+                setCellSizes(HIDDEN_ACTION_BUTTONS_CELL_WIDTH, 0, ICON_SIZE);
+                final float y = Math.round(getPositionInOverlay(overlay, footer)[1]
+                        + footer.getHeight() - layout.getHeight());
+                show(overlay.getWidth() - layout.getWidth(), y, getVisibleAlpha(overlay, footer));
+                return;
+            }
+
             View topButton = buttons.get(0);
             View topIcon = topIconRef.get();
-            final float alpha = getVisibleAlpha(overlay, topButton);
-            if (topIcon == null || alpha <= MIN_VISIBLE_ALPHA || !layout.isLaidOut()) {
+            if (topIcon == null) {
                 hideLayout();
                 return;
             }
 
             // Cells as wide as the action buttons, so the labels end the same distance from the side,
             // and at least as high as the distance between them while still growing for wrapped labels.
-            final int cellWidth = Math.max(MIN_CELL_WIDTH, topButton.getWidth());
-            final int minCellHeight = Math.max(0, pitch);
-            final int iconSize = topIcon.getHeight() > 0 ? topIcon.getHeight() : ICON_SIZE;
+            setCellSizes(Math.max(MIN_CELL_WIDTH, topButton.getWidth()), Math.max(0, pitch),
+                    topIcon.getHeight() > 0 ? topIcon.getHeight() : ICON_SIZE);
+
+            // Above the icon of the topmost action button, where it is drawn now.
+            float[] iconPosition = getPositionInOverlay(overlay, topIcon);
+            final float x = Math.round(iconPosition[0] + (topIcon.getWidth() - layout.getWidth()) / 2f);
+            final float y = Math.round(iconPosition[1] - (pitch > 0 || !HIDE_LABELS ? 0 : BUTTON_GAP) - layout.getHeight());
+            show(x, y, getVisibleAlpha(overlay, topButton));
+        }
+
+        private void setCellSizes(int cellWidth, int minCellHeight, int iconSize) {
             for (int i = 0, count = layout.getChildCount(); i < count; i++) {
                 ViewGroup cell = (ViewGroup) layout.getChildAt(i);
                 if (cell.getMinimumHeight() != minCellHeight) {
@@ -504,12 +569,10 @@ public final class ShortsActionButtonsPatch {
                     icon.setLayoutParams(iconParams);
                 }
             }
+        }
 
-            // Above the icon of the topmost action button, where it is drawn now.
-            float[] iconPosition = getPositionInOverlay(overlay, topIcon);
-            final float x = Math.round(iconPosition[0] + (topIcon.getWidth() - layout.getWidth()) / 2f);
-            final float y = Math.round(iconPosition[1] - (pitch > 0 || !HIDE_LABELS ? 0 : BUTTON_GAP) - layout.getHeight());
-            if (y < 0) {
+        private void show(float x, float y, float alpha) {
+            if (alpha <= MIN_VISIBLE_ALPHA || !layout.isLaidOut() || y < 0) {
                 hideLayout();
                 return;
             }
@@ -534,16 +597,26 @@ public final class ShortsActionButtonsPatch {
         }
 
         /**
-         * @return The action buttons of the last scan, or an empty list if any is no longer in the overlay.
+         * @return The action buttons of the last scan, or null if any is no longer in the overlay
+         *         or the icon of the topmost one was replaced.
          */
+        @Nullable
         private List<View> getButtons(ViewGroup overlay) {
             List<View> buttons = new ArrayList<>(buttonRefs.size());
             for (WeakReference<View> ref : buttonRefs) {
                 View button = ref.get();
                 if (button == null || !isDescendant(overlay, button)) {
-                    return new ArrayList<>();
+                    return null;
                 }
                 buttons.add(button);
+            }
+            if (!buttons.isEmpty()) {
+                // The app replaces the icon of the like button when it is liked or unliked.
+                View topButton = buttons.get(0);
+                View topIcon = topIconRef.get();
+                if (topIcon == null || (topIcon != topButton && !isDescendant(topButton, topIcon))) {
+                    return null;
+                }
             }
             return buttons;
         }
@@ -687,7 +760,7 @@ public final class ShortsActionButtonsPatch {
         /**
          * @return The action buttons from top to bottom, or an empty list if they are not found.
          */
-        private List<View> findActionButtons(ViewGroup overlay) {
+        private List<View> findActionButtons(ViewGroup overlay, @Nullable View footer) {
             List<View> buttons = new ArrayList<>();
             final int overlayWidth = overlay.getWidth();
             final int overlayHeight = overlay.getHeight();
@@ -695,7 +768,7 @@ public final class ShortsActionButtonsPatch {
                 return buttons;
             }
             collectActionButtons(overlay, 0, 0, overlayWidth, overlayHeight, buttons);
-            if (buttons.size() < MIN_ACTION_BUTTONS) {
+            if (buttons.size() < MIN_ACTION_BUTTONS && !isInFooter(footer, buttons)) {
                 buttons.clear();
                 return buttons;
             }
@@ -736,9 +809,21 @@ public final class ShortsActionButtonsPatch {
                     && isButton(view);
         }
 
-        private static boolean isDescendant(View overlay, View view) {
+        private static boolean isInFooter(@Nullable View footer, List<View> buttons) {
+            if (footer == null || buttons.isEmpty()) {
+                return false;
+            }
+            for (View button : buttons) {
+                if (!isDescendant(footer, button)) {
+                    return false;
+                }
+            }
+            return true;
+        }
+
+        private static boolean isDescendant(View ancestor, View view) {
             for (View parent = getParentView(view); parent != null; parent = getParentView(parent)) {
-                if (parent == overlay) {
+                if (parent == ancestor) {
                     return true;
                 }
             }

@@ -84,7 +84,7 @@ val videoDelayPatch = patch(
     compatibleWith(COMPATIBILITY_YOUTUBE)
 
     execute {
-        PreferenceScreen.VIDEO.addPreferences(
+        PreferenceScreen.VIDEO_AUDIO.addPreferences(
             NonInteractivePreference(
                 key = "morphe_video_delay",
                 tag = "app.morphe.extension.shared.settings.preference.SeekBarPreference"

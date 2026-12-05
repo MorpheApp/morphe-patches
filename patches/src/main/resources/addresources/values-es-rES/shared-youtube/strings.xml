@@ -1,6 +1,8 @@
 <?xml version="1.0" encoding="utf-8"?>
 <!-- Shared with YouTube and YT Music -->
 <!--
+    Copyright 2026 Morphe.
+    https://github.com/MorpheApp/morphe-patches
 
     Strings with new lines must be raw strings where they're wrapped in quotes and new lines are not encoded.
     Raw strings still require escaping embedded double quotes but escaping embedded single quotes is optional.
@@ -131,6 +133,40 @@ Toca Aceptar para abrir Android System WebView."</string>
   <string name="morphe_spoof_video_streams_client_type_title">Cliente predeterminado</string>
   <string name="morphe_spoof_video_streams_player_js_quack_title">Usar QuackJS</string>
   <string name="morphe_spoof_video_streams_player_js_quack_summary">Usar QuackJS en lugar de yt-dlp-ejs (WebView) para la desofuscación</string>
+  <string name="morphe_spoof_video_streams_player_js_scriptlets_title">Scriptlets del motor JavaScript</string>
+  <string name="morphe_spoof_video_streams_player_js_scriptlets_summary">"Código JavaScript ejecutado en el motor JavaScript de WebView (V8), antes de que se cargue el JavaScript del reproductor
+
+El motor solo desofusca los flujos de vídeo de los clientes que lo requieran"</string>
+  <!-- Translate only the lines that start with //, the other lines are code. -->
+  <string name="morphe_spoof_video_streams_player_js_scriptlets_failed">Error en los scriptlets del motor JavaScript: %s</string>
+  <string name="morphe_spoof_video_streams_website_scriptlets_title">Scriptlets de la página del sitio web</string>
+  <string name="morphe_spoof_video_streams_website_scriptlets_summary">"Código JavaScript ejecutado en la página del sitio web que abren los clientes Web y Mobile Web para obtener la sesión de streaming, cuando la página comienza a cargar
+
+Un error puede detener los flujos de video de estos clientes"</string>
+  <!-- Translate only the lines that start with //, the other lines are code. -->
+  <string name="morphe_spoof_video_streams_website_scriptlets_hint">"// Se ejecuta una vez en cada página, cuando la página comienza a cargar, antes del reproductor de la página
+// Se muestra un error en una notificación. Reinicie la aplicación después de un cambio
+
+// Set a value before the player of the page reads it
+Object.defineProperty(window, 'exampleFlag', { value: false });
+
+// Wrap a function of the page, such as its network requests
+const pageFetch = window.fetch;
+window.fetch = function (input, init) {
+  return pageFetch.apply(this, arguments);
+};
+
+// Change the data the page reads
+const parse = JSON.parse;
+JSON.parse = function (text, reviver) {
+  return parse.apply(this, arguments);
+};
+
+// Run code once the page is loaded. console.error is shown in the debug log
+document.addEventListener('DOMContentLoaded', () =&gt; {
+  console.error(document.title);
+});"</string>
+  <string name="morphe_spoof_video_streams_website_scriptlets_failed">Error en los scriptlets de la página del sitio web: %s</string>
   <!-- Ensure this translation matches the translation of morphe_spoof_video_streams_no_clients_suggest_vr_toast -->
   <string name="morphe_spoof_video_streams_sign_in_android_vr_about_title">Inicio de sesión de \"Android VR\"</string>
   <string name="morphe_spoof_video_streams_sign_in_android_vr_about_summary">\'Android VR\' requiere un inicio de sesión independiente. Toca aquí para continuar</string>
@@ -403,6 +439,24 @@ El ID del vídeo que ves se envía a la API de Return YouTube Dislike, y tus me 
   <string name="morphe_navigation_bar_screen_summary">Elige qué botones aparecen en la barra de navegación inferior</string>
   <string name="morphe_toolbar_screen_title">Barra de herramientas</string>
   <string name="morphe_toolbar_screen_summary">Elige qué componentes aparecen en la barra de herramientas</string>
+  <!-- misc.settings.settingsPatch -->
+  <string name="morphe_settings_group_content_title">Contenido</string>
+  <string name="morphe_settings_group_playback_title">Reproducción</string>
+  <string name="morphe_settings_group_integrations_title">Integraciones</string>
+  <string name="morphe_settings_group_app_title">Aplicación</string>
+  <string name="morphe_comments_screen_title">Comentarios</string>
+  <string name="morphe_feed_screen_title">Feed</string>
+  <string name="morphe_player_screen_title">Reproductor</string>
+  <string name="morphe_video_screen_title">Vídeo</string>
+  <string name="morphe_general_title">General</string>
+  <string name="morphe_navigation_screen_title">Navegación</string>
+  <string name="morphe_privacy_screen_title">Privacidad &amp; enlaces</string>
+  <string name="morphe_morphe_settings_screen_title">Ajustes &amp; copia de seguridad</string>
+  <string name="morphe_settings_search_bar_title">Mostrar barra de búsqueda en ajustes</string>
+  <string name="morphe_settings_search_bar_summary">La pantalla de ajustes muestra una barra de búsqueda con los botones de Idioma y Acerca de, en lugar del nombre de los ajustes y un botón de búsqueda</string>
+  <string name="morphe_video_quality_category_title">Calidad</string>
+  <string name="morphe_video_audio_category_title">Audio</string>
+  <string name="morphe_video_picture_category_title">Imagen</string>
   <!-- Shared strings -->
   <string name="morphe_duration_1s">1 segundo</string>
   <string name="morphe_duration_2s">2 segundos</string>
@@ -423,13 +477,8 @@ El ID del vídeo que ves se envía a la API de Return YouTube Dislike, y tus me 
   <string name="morphe_change_start_page_entry_subscriptions">Suscripciones</string>
   <string name="morphe_change_start_page_title">Página de inicio</string>
   <string name="morphe_action_buttons_screen_title">Botones de acción</string>
-  <string name="morphe_comments_screen_title">Comentarios</string>
-  <string name="morphe_feed_screen_title">Feed</string>
   <string name="morphe_flyout_menu_screen_title">Menú flotante</string>
-  <string name="morphe_general_title">General</string>
   <string name="morphe_miniplayer_screen_title">Reproductor en miniatura</string>
-  <string name="morphe_player_screen_title">Reproductor</string>
-  <string name="morphe_video_screen_title">Vídeo</string>
   <string name="morphe_appearance_title">Apariencia</string>
   <string name="morphe_cancel">Cancelar</string>
   <string name="morphe_comments_screen_summary">Elige qué componentes aparecen en la sección de comentarios</string>

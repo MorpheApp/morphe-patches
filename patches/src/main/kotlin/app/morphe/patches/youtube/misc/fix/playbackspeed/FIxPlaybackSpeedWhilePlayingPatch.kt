@@ -10,10 +10,9 @@
 
 package app.morphe.patches.youtube.misc.fix.playbackspeed
 
-import app.morphe.patcher.extensions.InstructionExtensions.addInstructionsWithLabels
+import app.morphe.patcher.extensions.InstructionExtensions.addInstructions
 import app.morphe.patcher.extensions.InstructionExtensions.getInstruction
 import app.morphe.patcher.patch.patch
-import app.morphe.patcher.util.findFreeRegister
 import app.morphe.patcher.util.smali.ExternalLabel
 import app.morphe.patches.youtube.misc.extension.sharedExtensionPatch
 import app.morphe.patches.youtube.misc.playertype.playerTypeHookPatch
@@ -49,14 +48,13 @@ val fixPlaybackSpeedWhilePlayingPatch = patch{
                 val playbackSpeedRegister = getInstruction<TwoRegisterInstruction>(playbackSpeedIndex).registerA
                 val returnIndex = indexOfFirstInstructionOrThrow(playbackSpeedIndex, Opcode.RETURN_VOID)
                 val insertIndex = playbackSpeedIndex + 1
-                val freeRegister = findFreeRegister(insertIndex, playbackSpeedRegister)
 
-                addInstructionsWithLabels(
+                addInstructions(
                     insertIndex,
                     """
                         invoke-static { v$playbackSpeedRegister }, $EXTENSION_CLASS->playbackSpeedChanged(F)Z
-                        move-result v$freeRegister
-                        if-nez v$freeRegister, :do_not_change
+                        move-result t0
+                        if-nez t0, :do_not_change
                     """,
                     ExternalLabel("do_not_change", getInstruction(returnIndex))
                 )

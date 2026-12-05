@@ -1,6 +1,8 @@
 <?xml version="1.0" encoding="utf-8"?>
 <!-- Shared with YouTube and YT Music -->
 <!--
+    Copyright 2026 Morphe.
+    https://github.com/MorpheApp/morphe-patches
 
     Strings with new lines must be raw strings where they're wrapped in quotes and new lines are not encoded.
     Raw strings still require escaping embedded double quotes but escaping embedded single quotes is optional.
@@ -131,6 +133,40 @@ Second \"item\" text"</string>
   <string name="morphe_spoof_video_streams_client_type_title">کلاینتی بنەڕەت</string>
   <string name="morphe_spoof_video_streams_player_js_quack_title">بەکارهێنانی QuackJS</string>
   <string name="morphe_spoof_video_streams_player_js_quack_summary">بۆ لادانی تەڵخکردن، QuackJS بەکاربهێنە لەجیاتی yt-dlp-ejs (WebView)</string>
+  <string name="morphe_spoof_video_streams_player_js_scriptlets_title">سکریپتڵەتی بزوێنەری JavaScript</string>
+  <string name="morphe_spoof_video_streams_player_js_scriptlets_summary">"کۆدی JavaScript لە بزوێنەری JavaScriptی WebView (V8)دا کار دەکات، پێش ئەوەی JavaScriptی پلەیەرەکە بارببێت
+
+بزوێنەرەکە تەنها ستریمەکانی ڤیدیۆی ئەو کلاینتانە دەگۆڕێت کە پێویستیان پێی بێت"</string>
+  <!-- Translate only the lines that start with //, the other lines are code. -->
+  <string name="morphe_spoof_video_streams_player_js_scriptlets_failed">سکریپتڵەتی بزوێنەری JavaScript سەرکەوتوو نەبوو: %s</string>
+  <string name="morphe_spoof_video_streams_website_scriptlets_title">سکریپتۆلەتەکانی لاپەڕەی وێب سایت</string>
+  <string name="morphe_spoof_video_streams_website_scriptlets_summary">"کۆدی JavaScript لە لاپەڕەی وێبەکەدا ڕێدەکرێت کە کلاینتەکانی Web و Mobile Web دەیانکەنەوە بۆ بەدەستهێنانی دانیشتنی ستریمینگ، کاتێک لاپەڕەکە دەست دەکات بە بارکردن
+
+هەڵەیەک ڕەنگە بواتە هۆی ڕاوستانی ستریمەکانی ڤیدیۆی ئەم کلاینتانە"</string>
+  <!-- Translate only the lines that start with //, the other lines are code. -->
+  <string name="morphe_spoof_video_streams_website_scriptlets_hint">"// یەکجار لە هەر لاپەڕەیەکدا ڕێدەکرێت، کاتێک لاپەڕەکە دەست دەکات بە بارکردن، پێش پلەیەری لاپەڕەکە
+// هەڵەیەک لە ئاگادارکەرەوەیەکی کورت دەردەکەوێت. دوای هەر گۆڕانکارییەک ئەپەکە دووبارە پێداگێڕانەوە
+
+// Set a value before the player of the page reads it
+Object.defineProperty(window, 'exampleFlag', { value: false });
+
+// Wrap a function of the page, such as its network requests
+const pageFetch = window.fetch;
+window.fetch = function (input, init) {
+  return pageFetch.apply(this, arguments);
+};
+
+// Change the data the page reads
+const parse = JSON.parse;
+JSON.parse = function (text, reviver) {
+  return parse.apply(this, arguments);
+};
+
+// Run code once the page is loaded. console.error is shown in the debug log
+document.addEventListener('DOMContentLoaded', () =&gt; {
+  console.error(document.title);
+});"</string>
+  <string name="morphe_spoof_video_streams_website_scriptlets_failed">سکریپتڵەتی لاپەڕەی وێبەکە شکستیان هێنا: %s</string>
   <!-- Ensure this translation matches the translation of morphe_spoof_video_streams_no_clients_suggest_vr_toast -->
   <string name="morphe_spoof_video_streams_sign_in_android_vr_about_title">چوونەژوورەوە بۆ \'Android VR\'</string>
   <string name="morphe_spoof_video_streams_sign_in_android_vr_about_summary">\'Android VR\' پێویستی بە چوونەژوورەوەیەکی سەربەخۆ هەیە. لێرە کلیک بکە بۆ بەردەوامبوون</string>
@@ -403,6 +439,24 @@ Second \"item\" text"</string>
   <string name="morphe_navigation_bar_screen_summary">هەڵبژێرە کام دوگمەیە دەردەکەوێت لە شریتی گەشتکردن</string>
   <string name="morphe_toolbar_screen_title">شریتی ئامرازەکان</string>
   <string name="morphe_toolbar_screen_summary">دیاریکە کام پێکهاتەکان لە تولبارەکەدا دەردەکەون</string>
+  <!-- misc.settings.settingsPatch -->
+  <string name="morphe_settings_group_content_title">ناوەڕۆک</string>
+  <string name="morphe_settings_group_playback_title">دووبارە لایەن</string>
+  <string name="morphe_settings_group_integrations_title">تێکەڵکردنەکان</string>
+  <string name="morphe_settings_group_app_title">ئەپ</string>
+  <string name="morphe_comments_screen_title">کۆمێنتەکان</string>
+  <string name="morphe_feed_screen_title">پێشهات</string>
+  <string name="morphe_player_screen_title">لێدەر</string>
+  <string name="morphe_video_screen_title">ڤیدێۆ</string>
+  <string name="morphe_general_title">گشتی</string>
+  <string name="morphe_navigation_screen_title">ناڤیگەیشن</string>
+  <string name="morphe_privacy_screen_title">پاراستنی نهێنی و لینکەکان</string>
+  <string name="morphe_morphe_settings_screen_title">ڕێکخستنەکان و پشتەنگ</string>
+  <string name="morphe_settings_search_bar_title">نیشاندانی شریتی گەڕان لە ڕێکخستنەکاندا</string>
+  <string name="morphe_settings_search_bar_summary">لاپەڕەی ڕێکخستنەکان شریتێکی گەڕانی نیشان دەدات لەگەڵ دوگمەی زمان و دەربارەی، لە جیاتی ناوی ڕێکخستنەکان و دوگمەی گەڕان</string>
+  <string name="morphe_video_quality_category_title">کوالێتی</string>
+  <string name="morphe_video_audio_category_title">دەنگ</string>
+  <string name="morphe_video_picture_category_title">وێنە</string>
   <!-- Shared strings -->
   <string name="morphe_duration_1s">1 چرکە</string>
   <string name="morphe_duration_2s">2 چرکە</string>
@@ -423,13 +477,8 @@ Second \"item\" text"</string>
   <string name="morphe_change_start_page_entry_subscriptions">بەشداربوونەکان</string>
   <string name="morphe_change_start_page_title">Start page</string>
   <string name="morphe_action_buttons_screen_title">دووگمەکانی کردار</string>
-  <string name="morphe_comments_screen_title">کۆمێنتەکان</string>
-  <string name="morphe_feed_screen_title">پێشهات</string>
   <string name="morphe_flyout_menu_screen_title">مەنیوی فلاین ئاوت</string>
-  <string name="morphe_general_title">گشتی</string>
   <string name="morphe_miniplayer_screen_title">مینیپڵەیەر</string>
-  <string name="morphe_player_screen_title">لێدەر</string>
-  <string name="morphe_video_screen_title">ڤیدێۆ</string>
   <string name="morphe_appearance_title">ڕووکار</string>
   <string name="morphe_cancel">پاشگەز</string>
   <string name="morphe_comments_screen_summary">Choose which components appear in the comments section</string>

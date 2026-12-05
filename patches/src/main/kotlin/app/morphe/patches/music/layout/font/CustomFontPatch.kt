@@ -16,7 +16,7 @@ import app.morphe.patches.shared.layout.font.baseCustomFontPatch
 
 @Suppress("unused")
 val customFontPatch = baseCustomFontPatch(
-    preferenceScreen = PreferenceScreen.GENERAL,
+    preferenceScreen = PreferenceScreen.APPEARANCE,
     applicationInitFingerprint = YouTubeMusicApplicationInitFingerprint,
     block = {
         dependsOn(

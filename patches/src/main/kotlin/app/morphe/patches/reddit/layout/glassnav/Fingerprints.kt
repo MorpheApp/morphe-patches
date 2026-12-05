@@ -216,11 +216,13 @@ private object NavScreenContentStateToStringFingerprint : Fingerprint(
 
 /**
  * 2026.47.0+
+ *
+ * The first two parameters are showBottomNav and padContentForBottomNav.
+ * 2026.49.0 adds a parameter at the end.
  */
 internal object NavScreenContentStateConstructorFingerprint : Fingerprint(
     classFingerprint = NavScreenContentStateToStringFingerprint,
-    name = "<init>",
-    parameters = listOf("Z", "Z", "Z", "F", "Z")
+    name = "<init>"
 )
 
 /**
@@ -350,24 +352,26 @@ internal object HomeTopBarFingerprint : Fingerprint(
     )
 )
 
+private val homeTabBarParameters = listOf(
+    "L",
+    "L",
+    "Lkotlin/jvm/functions/Function1;",
+    "Z",
+    "Z",
+    "Lcom/reddit/listing/model/sort/SortType;",
+    "Lkotlin/jvm/functions/Function2;",
+    "F",
+    "L",
+    "I"
+)
+
 /**
  * Home feed tab row (For You, Following, Popular), 2026.45.0+
  */
 internal object HomeTabBarFingerprint : Fingerprint(
     accessFlags = listOf(AccessFlags.PUBLIC, AccessFlags.STATIC, AccessFlags.FINAL),
     returnType = "V",
-    parameters = listOf(
-        "L",
-        "L",
-        "Lkotlin/jvm/functions/Function1;",
-        "Z",
-        "Z",
-        "Lcom/reddit/listing/model/sort/SortType;",
-        "Lkotlin/jvm/functions/Function2;",
-        "F",
-        "L",
-        "I"
-    ),
+    parameters = homeTabBarParameters,
     filters = listOf(
         string("home_tab_bar"),
         methodCall(
@@ -535,6 +539,21 @@ internal object HomeTabBarHeightCallerFingerprint : Fingerprint(
         opcode(Opcode.MOVE_RESULT, location = MatchAfterImmediately())
     ),
     custom = { _, classDef -> classDef.type != HomeTabBarFingerprint.originalClassDef.type }
+)
+
+/**
+ * Height of the home feed tab row header ([HomeTabBarHeightFingerprint]) used by the tab bar
+ * ([HomeTabBarFingerprint]) itself, 2026.45.0+
+ */
+internal object HomeTabBarOwnHeightFingerprint : Fingerprint(
+    classFingerprint = HomeTabBarFingerprint,
+    accessFlags = listOf(AccessFlags.PUBLIC, AccessFlags.STATIC, AccessFlags.FINAL),
+    returnType = "V",
+    parameters = homeTabBarParameters,
+    filters = listOf(
+        methodCall(reference = { HomeTabBarHeightFingerprint.originalMethod }),
+        opcode(Opcode.MOVE_RESULT, location = MatchAfterImmediately())
+    )
 )
 
 internal object NewRoundedCornerShapeFingerprint : Fingerprint(
