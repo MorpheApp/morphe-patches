@@ -62,6 +62,8 @@ public final class CustomDialog {
     private final LinearLayout mainLayout;
     private final LinearLayout buttonContainer;
     @Nullable
+    private TextView titleView;
+    @Nullable
     private Button okButton;
     @Nullable
     private Button cancelButton;
@@ -331,6 +333,14 @@ public final class CustomDialog {
     }
 
     /**
+     * @return The title view, or null if the dialog has none.
+     */
+    @Nullable
+    public TextView getTitleView() {
+        return titleView;
+    }
+
+    /**
      * @return The OK button, or null if the dialog has none.
      */
     @Nullable
@@ -383,6 +393,7 @@ public final class CustomDialog {
         if (Utils.isEmpty(title)) return;
 
         TextView titleView = new TextView(context);
+        this.titleView = titleView;
         titleView.setText(title);
         titleView.setTypeface(Typeface.DEFAULT_BOLD);
         titleView.setTextSize(18);
