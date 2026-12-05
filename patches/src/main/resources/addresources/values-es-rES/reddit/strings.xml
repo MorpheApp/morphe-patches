@@ -64,6 +64,9 @@ Second \"item\" text"</string>
   <!-- layout.backtoexit.disableRefreshOnBackPatch -->
   <string name="morphe_disable_refresh_on_back_title">Desactivar actualizar al volver para salir</string>
   <string name="morphe_disable_refresh_on_back_summary">Al volver atrás en el feed de inicio, ya no se desplaza hacia arriba ni se recarga. Pulsa atrás dos veces para salir de la aplicación</string>
+  <!-- layout.exithint.hideExitHintPatch -->
+  <string name="morphe_hide_exit_hint_title">Ocultar sugerencia de salida</string>
+  <string name="morphe_hide_exit_hint_summary">Al volver atrás en el feed de inicio ya no se mostrará la sugerencia \"desliza de nuevo para salir\". Presiona atrás dos veces para salir de la aplicación</string>
   <!-- layout.bottombar.disableBottomBarAutoHidePatch -->
   <string name="morphe_disable_bottom_bar_auto_hide_title">Mantener la barra visible al hacer scroll</string>
   <string name="morphe_disable_bottom_bar_auto_hide_summary">Mantiene la barra de navegación inferior visible al hacer scroll</string>
@@ -144,6 +147,9 @@ Second \"item\" text"</string>
   <!-- layout.fullwidth.fullWidthFeedMediaPatch -->
   <string name="morphe_full_width_feed_media_title">Medios del feed en ancho completo</string>
   <string name="morphe_full_width_feed_media_summary">Muestra imágenes y vídeos de borde a borde en el feed y en los detalles de las publicaciones, sin márgenes laterales ni esquinas redondeadas</string>
+  <!-- layout.collapsedheaders.collapsedHeadersPatch -->
+  <string name="morphe_collapsed_page_headers_title">Encabezados de página contraídos</string>
+  <string name="morphe_collapsed_page_headers_summary">Las comunidades, los feeds personalizados y los perfiles se abren con el encabezado contraído en la barra superior. Desplázate hacia arriba para mostrarlo</string>
   <!-- layout.glassnav.glassNavigationBarPatch -->
   <string name="morphe_glass_navigation_bar_screen_summary_on">Activado</string>
   <string name="morphe_glass_navigation_bar_screen_summary_off">Desactivado</string>
@@ -369,6 +375,8 @@ Second \"item\" text"</string>
   <!-- layout.sidebar.customFeedsSidebarRowPatch -->
   <string name="morphe_custom_feeds_sidebar_row_title">Mostrar Feeds personalizados como una fila propia</string>
   <string name="morphe_custom_feeds_sidebar_row_summary">Mueve los feeds personalizados fuera de las comunidades a su propia fila encima de Favoritos</string>
+  <string name="morphe_custom_feeds_sidebar_section_title">Mostrar feeds personalizados como sección propia</string>
+  <string name="morphe_custom_feeds_sidebar_section_summary">Mueve los feeds personalizados fuera de las comunidades a su propia sección colapsable sobre Favoritos, con una fila para cada uno de tus feeds personalizados. Abre los feeds personalizados una vez para completar la lista</string>
   <!-- layout.sidebar.hideSidebarComponentsPatch -->
   <string name="morphe_hide_about_shelf_title">Ocultar estantería \'Acerca de\'</string>
   <string name="morphe_hide_discover_communities_shelf_title">Ocultar estantería \"Descubrir comunidades\"</string>
@@ -383,6 +391,8 @@ Second \"item\" text"</string>
   <string name="morphe_settings_in_sidebar_title">Mostrar ajustes de Morphe</string>
   <string name="morphe_settings_in_sidebar_summary">Muestra los ajustes de Morphe en la parte superior de la barra lateral</string>
   <!-- layout.sidepanel.postSidePanelPatch -->
+  <string name="morphe_post_bottom_sheet_title">Hoja inferior de la publicación</string>
+  <string name="morphe_post_bottom_sheet_summary">En pantallas más estrechas, las publicaciones se abren en una hoja sobre el feed. Desliza hacia abajo en la parte superior de una publicación, o toca el feed, para cerrarla</string>
   <string name="morphe_post_side_panel_title">Panel lateral de publicación</string>
   <string name="morphe_post_side_panel_summary">En pantallas de tabletas anchas, las publicaciones se abren en un panel junto al feed</string>
   <string name="morphe_post_side_panel_dim_title">Atenuación del feed</string>
@@ -498,6 +508,9 @@ Esto no se puede desactivar en la aplicación. Solo borrar los datos de la aplic
   <string name="morphe_video_background_pause">Pausar</string>
   <!-- layout.videosforyou.hideVideosForYouShelfPatch -->
   <string name="morphe_hide_videos_for_you_shelf_title">Ocultar sección \"Videos para ti\"</string>
+  <!-- layout.volumekeys.volumeKeyNavigationPatch -->
+  <string name="morphe_volume_key_navigation_title">Navegación con teclas de volumen</string>
+  <string name="morphe_volume_key_navigation_summary">En los feeds, bajar volumen pasa a la siguiente publicación y subir volumen a la anterior. En la página de una publicación, las teclas saltan entre comentarios de nivel superior y cambian el volumen mientras se reproduce audio o video</string>
   <!-- misc.appicon.appIconPatch -->
   <string name="morphe_app_icon_choose_title">Elegir icono de la aplicación</string>
   <string name="morphe_app_icon_default">Predeterminado</string>

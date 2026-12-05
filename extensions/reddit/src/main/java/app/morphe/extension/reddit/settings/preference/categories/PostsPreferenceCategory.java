@@ -21,6 +21,7 @@ import app.morphe.extension.reddit.patches.HideRelatedPostsSectionPatch;
 import app.morphe.extension.reddit.patches.PostSidePanelPatch;
 import app.morphe.extension.reddit.patches.QuickButtonsPatch;
 import app.morphe.extension.reddit.patches.SwipeUpForCommentsPatch;
+import app.morphe.extension.reddit.patches.VolumeKeyNavigationPatch;
 import app.morphe.extension.reddit.settings.Settings;
 import app.morphe.extension.reddit.settings.preference.BooleanSettingPreference;
 import app.morphe.extension.reddit.settings.preference.PostSidePanelWidthPreference;
@@ -44,6 +45,7 @@ public class PostsPreferenceCategory extends ConditionalPreferenceCategory {
                 PostSidePanelPatch.isPatchIncluded() ||
                 FullScreenReplyPatch.isPatchIncluded() ||
                 CopyTextPatch.isPatchIncluded() ||
+                VolumeKeyNavigationPatch.isPatchIncluded() ||
                 HideRelatedPostsSectionPatch.isPatchIncluded();
     }
 
@@ -161,6 +163,17 @@ public class PostsPreferenceCategory extends ConditionalPreferenceCategory {
             addIndentedPreference(group, new CustomDialogListPreference(
                     context,
                     Settings.POST_SIDE_PANEL_DIM
+            ));
+            group.addPreference(new BooleanSettingPreference(
+                    context,
+                    Settings.POST_BOTTOM_SHEET
+            ));
+        }
+
+        if (VolumeKeyNavigationPatch.isPatchIncluded()) {
+            group.addPreference(new BooleanSettingPreference(
+                    context,
+                    Settings.VOLUME_KEY_NAVIGATION
             ));
         }
 

@@ -10,6 +10,8 @@ package app.morphe.extension.reddit.patches;
 import static app.morphe.extension.shared.StringRef.str;
 
 import android.annotation.SuppressLint;
+import android.app.Activity;
+import android.content.Context;
 import android.graphics.Color;
 import android.graphics.Outline;
 import android.graphics.drawable.GradientDrawable;
@@ -18,16 +20,24 @@ import android.os.Build;
 import android.view.Gravity;
 import android.view.MotionEvent;
 import android.view.View;
+import android.view.ViewConfiguration;
 import android.view.ViewGroup;
 import android.view.ViewOutlineProvider;
+import android.view.Window;
+import android.view.WindowInsets;
+import android.view.WindowInsetsController;
 import android.view.animation.DecelerateInterpolator;
 import android.widget.FrameLayout;
 
+import androidx.annotation.Nullable;
+
 import com.reddit.screen.dialog.ModalBackdropView;
 
+import java.lang.ref.WeakReference;
 import java.util.Map;
 import java.util.WeakHashMap;
 
+import app.morphe.extension.reddit.settings.RedditActivityHook;
 import app.morphe.extension.reddit.settings.Settings;
 import app.morphe.extension.shared.Logger;
 import app.morphe.extension.shared.ResourceUtils;
@@ -65,6 +75,12 @@ public final class PostSidePanelPatch {
         FeedDim(float alpha) {
             this.alpha = alpha;
         }
+    }
+
+    private enum Presentation {
+        FULL_SCREEN,
+        PANEL,
+        SHEET
     }
 
     /**
@@ -106,11 +122,24 @@ public final class PostSidePanelPatch {
     /**
      * Alpha of the visible handle pill, from 0 to 255.
      */
-    private static final int HANDLE_ALPHA = 115;
+    static final int HANDLE_ALPHA = 115;
+
+    /**
+     * Gap between the status bar and the top of the bottom sheet.
+     */
+    private static final int SHEET_TOP_GAP_DP = 40;
+
+    /**
+     * Corner radius of the top of the bottom sheet.
+     */
+    private static final int SHEET_CORNER_RADIUS_DP = 32;
 
     private static final long SLIDE_IN_DURATION_MS = 250;
 
     private static final int MODAL_CONTAINER_ID = ResourceUtils.getIdIdentifier("screen_modal_container");
+
+    private static final int MODAL_BOTTOM_SHEET_LAYOUT_ID =
+            ResourceUtils.getIdIdentifier("screen_modal_bottomsheet_layout");
 
     /**
      * Before Android 11, the androidx insets dispatch that Reddit uses calls the
@@ -120,10 +149,26 @@ public final class PostSidePanelPatch {
             ResourceUtils.getIdIdentifier("tag_on_apply_window_listener");
 
     /**
-     * Post screens and if each is shown in a panel. Reddit asks a screen for its
-     * presentation many times, so the first answer is kept for the lifetime of the screen.
+     * Screens of this patch and how each is presented. Reddit asks a screen for its presentation
+     * many times, so the first answer is kept for the lifetime of the screen.
      */
-    private static final Map<Object, Boolean> panelScreens = new WeakHashMap<>();
+    private static final Map<Object, Presentation> screenPresentations = new WeakHashMap<>();
+
+    /**
+     * Views of the screens shown in a panel or bottom sheet, and their presentation.
+     */
+    private static final Map<View, Presentation> panelViews = new WeakHashMap<>();
+
+    /**
+     * Profile screens opened from the top bar profile button.
+     */
+    private static final Map<Object, Boolean> profileButtonScreens = new WeakHashMap<>();
+
+    /**
+     * View of the profile shown in a panel or bottom sheet.
+     */
+    @Nullable
+    private static WeakReference<View> profilePanelView;
 
     /**
      * @return If this patch was included during patching.
@@ -133,47 +178,178 @@ public final class PostSidePanelPatch {
         return false; // Modified during patching.
     }
 
+    private static Presentation getPresentation(Object screen) {
+        final boolean sidePanel = Settings.POST_SIDE_PANEL.get();
+        final boolean bottomSheet = Settings.POST_BOTTOM_SHEET.get();
+        if (!sidePanel && !bottomSheet) {
+            return Presentation.FULL_SCREEN;
+        }
+
+        synchronized (screenPresentations) {
+            Presentation presentation = screenPresentations.get(screen);
+            if (presentation == null) {
+                if (sidePanel && Utils.isTablet() && Utils.getContext().getResources()
+                        .getConfiguration().screenWidthDp >= MIN_WINDOW_WIDTH_DP) {
+                    presentation = Presentation.PANEL;
+                } else if (bottomSheet) {
+                    presentation = Presentation.SHEET;
+                } else {
+                    presentation = Presentation.FULL_SCREEN;
+                }
+                screenPresentations.put(screen, presentation);
+            }
+            return presentation;
+        }
+    }
+
     /**
      * Injection point.
      *
-     * @return If the post screen is shown in a panel instead of full screen.
+     * @return If the post screen is shown in a panel or a bottom sheet instead of full screen.
      */
     public static boolean usePanel(Object postScreen) {
         try {
-            if (!Settings.POST_SIDE_PANEL.get()) {
-                return false;
-            }
-
-            synchronized (panelScreens) {
-                Boolean usePanel = panelScreens.get(postScreen);
-                if (usePanel == null) {
-                    usePanel = Utils.isTablet() && Utils.getContext().getResources()
-                            .getConfiguration().screenWidthDp >= MIN_WINDOW_WIDTH_DP;
-                    panelScreens.put(postScreen, usePanel);
-                }
-                return usePanel;
-            }
+            return getPresentation(postScreen) != Presentation.FULL_SCREEN;
         } catch (Exception ex) {
             Logger.printException(() -> "usePanel failure", ex);
             return false;
         }
     }
 
-    private static boolean isPanelScreen(Object screen) {
-        synchronized (panelScreens) {
-            return Boolean.TRUE.equals(panelScreens.get(screen));
+    /**
+     * Injection point.
+     *
+     * @return If the post screen is shown in a bottom sheet instead of full screen.
+     */
+    public static boolean useSheet(Object postScreen) {
+        try {
+            return getPresentation(postScreen) == Presentation.SHEET;
+        } catch (Exception ex) {
+            Logger.printException(() -> "useSheet failure", ex);
+            return false;
+        }
+    }
+
+    /**
+     * Marks a profile screen opened from the top bar profile button of "Hide navigation buttons".
+     */
+    public static void setOpenedFromProfileButton(Object profileScreen) {
+        synchronized (profileButtonScreens) {
+            profileButtonScreens.put(profileScreen, Boolean.TRUE);
+        }
+    }
+
+    private static boolean isOpenedFromProfileButton(Object screen) {
+        synchronized (profileButtonScreens) {
+            return Boolean.TRUE.equals(profileButtonScreens.get(screen));
         }
     }
 
     /**
      * Injection point.
      *
-     * @param screenView View of any screen. A post screen in a panel is shown as a dialog,
-     *                   which is a backdrop with the screen in a container.
+     * @return If the profile screen is shown in a panel or a bottom sheet instead of full screen.
+     */
+    public static boolean useProfilePanel(Object profileScreen) {
+        try {
+            return isOpenedFromProfileButton(profileScreen) && usePanel(profileScreen);
+        } catch (Exception ex) {
+            Logger.printException(() -> "useProfilePanel failure", ex);
+            return false;
+        }
+    }
+
+    /**
+     * @return Presentation of a panel or bottom sheet that is still shown, or full screen if none is.
+     */
+    private static Presentation getShownPanelPresentation() {
+        synchronized (panelViews) {
+            // The views of closed screens can remain until they are garbage collected.
+            for (Map.Entry<View, Presentation> entry : panelViews.entrySet()) {
+                if (entry.getKey().isAttachedToWindow()) {
+                    return entry.getValue();
+                }
+            }
+        }
+        return Presentation.FULL_SCREEN;
+    }
+
+    /**
+     * Injection point.
+     *
+     * @return If the comment editor is shown in a panel or a bottom sheet, because a post or
+     *         profile is shown in one. Otherwise the editor opens behind it.
+     */
+    public static boolean useComposerPanel(Object composerScreen) {
+        try {
+            if (!Settings.POST_SIDE_PANEL.get() && !Settings.POST_BOTTOM_SHEET.get()) {
+                return false;
+            }
+
+            synchronized (screenPresentations) {
+                Presentation presentation = screenPresentations.get(composerScreen);
+                if (presentation == null) {
+                    presentation = getShownPanelPresentation();
+                    screenPresentations.put(composerScreen, presentation);
+                }
+                return presentation != Presentation.FULL_SCREEN;
+            }
+        } catch (Exception ex) {
+            Logger.printException(() -> "useComposerPanel failure", ex);
+            return false;
+        }
+    }
+
+    /**
+     * Injection point.
+     *
+     * @return If the screen is pushed as the main screen. False while the profile panel is shown,
+     *         so the screen opens on top of it.
+     */
+    public static boolean pushAsMainScreen(boolean main) {
+        try {
+            WeakReference<View> panelViewRef = profilePanelView;
+            if (!main || panelViewRef == null) {
+                return main;
+            }
+            View panelView = panelViewRef.get();
+            return panelView == null || !panelView.isAttachedToWindow();
+        } catch (Exception ex) {
+            Logger.printException(() -> "pushAsMainScreen failure", ex);
+            return main;
+        }
+    }
+
+    @Nullable
+    private static Presentation getStoredPresentation(Object screen) {
+        synchronized (screenPresentations) {
+            return screenPresentations.get(screen);
+        }
+    }
+
+    /**
+     * Injection point.
+     *
+     * @param screenView View of any screen. A post screen in a panel or bottom sheet is shown as
+     *                   a modal backdrop with the screen in a container.
      */
     public static void onScreenViewCreated(Object screen, View screenView) {
         try {
-            if (!Settings.POST_SIDE_PANEL.get() || !isPanelScreen(screen)) {
+            Presentation presentation = getStoredPresentation(screen);
+            if (presentation == null || presentation == Presentation.FULL_SCREEN) {
+                return;
+            }
+
+            synchronized (panelViews) {
+                panelViews.put(screenView, presentation);
+            }
+
+            if (isOpenedFromProfileButton(screen)) {
+                profilePanelView = new WeakReference<>(screenView);
+            }
+
+            if (presentation == Presentation.SHEET) {
+                setupBottomSheet((ModalBackdropView) screenView);
                 return;
             }
 
@@ -368,5 +544,163 @@ public final class PostSidePanelPatch {
         }
 
         return windowWidth - (int) (feedWidth * Settings.POST_SIDE_PANEL_WIDTH.get().fraction);
+    }
+
+    @SuppressLint("ClickableViewAccessibility")
+    private static void setupBottomSheet(ModalBackdropView root) {
+        View sheet = root.findViewById(MODAL_BOTTOM_SHEET_LAYOUT_ID);
+        ViewGroup container = root.findViewById(MODAL_CONTAINER_ID);
+        View content = container.getChildAt(0);
+
+        Activity activity = RedditActivityHook.unwrapActivity(root.getContext());
+        Window window = activity != null ? activity.getWindow() : null;
+        if (window != null) {
+            final boolean lightStatusBar = isLightStatusBar(window);
+            // The feed stays attached behind the sheet, so it does not restore the icon colour that the post changed.
+            root.addOnAttachStateChangeListener(new View.OnAttachStateChangeListener() {
+                @Override
+                public void onViewAttachedToWindow(View v) {
+                }
+
+                @Override
+                public void onViewDetachedFromWindow(View v) {
+                    v.removeOnAttachStateChangeListener(this);
+                    setLightStatusBar(window, lightStatusBar);
+                }
+            });
+        }
+
+        Context context = root.getContext();
+        final int topGap = Dim.dp(SHEET_TOP_GAP_DP);
+        if (root.isAttachedToWindow()) {
+            applyBottomSheetTopGap(root, sheet, topGap);
+        } else {
+            root.addOnAttachStateChangeListener(new View.OnAttachStateChangeListener() {
+                @Override
+                public void onViewAttachedToWindow(View v) {
+                    v.removeOnAttachStateChangeListener(this);
+                    applyBottomSheetTopGap(v, sheet, topGap);
+                }
+
+                @Override
+                public void onViewDetachedFromWindow(View v) {
+                }
+            });
+        }
+
+        final int cornerRadius = Dim.dp(SHEET_CORNER_RADIUS_DP);
+        sheet.setOutlineProvider(new ViewOutlineProvider() {
+            @Override
+            public void getOutline(View view, Outline outline) {
+                outline.setRoundRect(0, 0, view.getWidth(), view.getHeight() + cornerRadius, cornerRadius);
+            }
+        });
+        sheet.setClipToOutline(true);
+        sheet.invalidateOutline();
+
+        sheet.addOnLayoutChangeListener((v, left, top, right, bottom,
+                                         oldLeft, oldTop, oldRight, oldBottom) -> {
+            if (v.getPaddingBottom() != 0) {
+                v.post(() -> v.setPadding(v.getPaddingLeft(), v.getPaddingTop(), v.getPaddingRight(), 0));
+            }
+        });
+
+        container.removeView(content);
+        PostSheetDragLayout wrapper = new PostSheetDragLayout(context, sheet);
+        wrapper.addView(
+                content,
+                ViewGroup.LayoutParams.MATCH_PARENT,
+                ViewGroup.LayoutParams.MATCH_PARENT
+        );
+        container.addView(
+                wrapper,
+                ViewGroup.LayoutParams.MATCH_PARENT,
+                ViewGroup.LayoutParams.MATCH_PARENT
+        );
+
+        final int touchSlop = ViewConfiguration.get(context).getScaledTouchSlop();
+        float[] downX = new float[1];
+        float[] downY = new float[1];
+        root.setOnTouchListener((v, event) -> {
+            final int action = event.getActionMasked();
+            if (action == MotionEvent.ACTION_DOWN) {
+                downX[0] = event.getX();
+                downY[0] = event.getY();
+                return true;
+            }
+            if (action == MotionEvent.ACTION_UP) {
+                final float x = event.getX();
+                final float y = event.getY();
+                final float dx = x - downX[0];
+                final float dy = y - downY[0];
+                final boolean movedLessThanSlop = dx * dx + dy * dy < (float) touchSlop * touchSlop;
+                final boolean outsideSheet = y < sheet.getTop() + sheet.getTranslationY()
+                        || x < sheet.getLeft()
+                        || x > sheet.getRight();
+                if (movedLessThanSlop && outsideSheet) {
+                    wrapper.dismissAnimated();
+                }
+                return true;
+            }
+            return false;
+        });
+    }
+
+    private static void applyBottomSheetTopGap(View root, View sheet, int topGap) {
+        WindowInsets insets = root.getRootWindowInsets();
+        int top = 0;
+        if (insets != null) {
+            if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.R) {
+                top = insets.getInsets(WindowInsets.Type.statusBars()).top;
+            } else {
+                top = insets.getSystemWindowInsetTop();
+            }
+        }
+        root.setPadding(
+                root.getPaddingLeft(),
+                top + topGap,
+                root.getPaddingRight(),
+                root.getPaddingBottom()
+        );
+        sheet.setPadding(
+                sheet.getPaddingLeft(),
+                sheet.getPaddingTop(),
+                sheet.getPaddingRight(),
+                0
+        );
+    }
+
+    @SuppressWarnings("deprecation")
+    private static boolean isLightStatusBar(Window window) {
+        if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.R) {
+            WindowInsetsController controller = window.getInsetsController();
+            return controller != null
+                    && (controller.getSystemBarsAppearance()
+                    & WindowInsetsController.APPEARANCE_LIGHT_STATUS_BARS) != 0;
+        }
+        return (window.getDecorView().getSystemUiVisibility()
+                & View.SYSTEM_UI_FLAG_LIGHT_STATUS_BAR) != 0;
+    }
+
+    @SuppressWarnings("deprecation")
+    private static void setLightStatusBar(Window window, boolean light) {
+        if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.R) {
+            WindowInsetsController controller = window.getInsetsController();
+            if (controller != null) {
+                controller.setSystemBarsAppearance(
+                        light ? WindowInsetsController.APPEARANCE_LIGHT_STATUS_BARS : 0,
+                        WindowInsetsController.APPEARANCE_LIGHT_STATUS_BARS
+                );
+            }
+            return;
+        }
+        View decorView = window.getDecorView();
+        int visibility = decorView.getSystemUiVisibility();
+        if (light) {
+            visibility |= View.SYSTEM_UI_FLAG_LIGHT_STATUS_BAR;
+        } else {
+            visibility &= ~View.SYSTEM_UI_FLAG_LIGHT_STATUS_BAR;
+        }
+        decorView.setSystemUiVisibility(visibility);
     }
 }

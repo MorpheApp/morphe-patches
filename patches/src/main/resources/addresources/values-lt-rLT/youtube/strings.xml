@@ -635,12 +635,28 @@ Norėdami pasiekti Nustatymus, įjunkite Nustatymų mygtuką per Navigacija → 
   <string name="morphe_player_control_buttons_background_opacity_title">Valdymo mygtukų fono nepermatomumas</string>
   <string name="morphe_player_control_buttons_background_opacity_summary">Sureguliuokite fono, esančio už grotuvo valdymo mygtukų ir laiko juostos, nepermatomumą (0 – nematomas, 100 – vientisas)</string>
   <!-- layout.captions.autoCaptionsPatch -->
-  <string name="morphe_auto_captions_style_title">Automatinių subtitrų matomumas</string>
+  <string name="morphe_auto_captions_style_title">Automatiniai subtitrai</string>
   <string name="morphe_auto_captions_style_entry_default">Numatytasis</string>
   <string name="morphe_auto_captions_style_entry_1">Visada rodyti</string>
   <string name="morphe_auto_captions_style_entry_2">Niekada nerodyti</string>
   <string name="morphe_auto_captions_style_entry_3">Rodyti, kai garsas įjungtas</string>
   <string name="morphe_auto_captions_style_entry_4">Rodyti, kai garsas išjungtas</string>
+  <string name="morphe_caption_known_audio_languages_title">Žinomos kalbos</string>
+  <string name="morphe_caption_known_audio_languages_summary">Slėpkite automatinis subtitrus kalbomis, kurias suprantate.</string>
+  <string name="morphe_auto_captions_style_summary">Pasirinktas režimas taikomas vaizdo įrašams ir „Shorts“. Kiekvienas jų vėliau atsimena CC pakeitimus atskirai.</string>
+  <string name="morphe_caption_shorts_mode_migrated">„Shorts“ dabar naudoja šį režimą, kol pasirinksite CC nustatymus.</string>
+  <string name="morphe_shorts_auto_captions_style_title">„Shorts“ automatinių subtitrų matomumas</string>
+  <string name="morphe_shorts_auto_captions_style_entry_inherit">Taip pat kaip ir įprastuose vaizdo įrašuose</string>
+  <string name="morphe_caption_known_languages_empty">Žinomų kalbų pasirinkta nėra</string>
+  <string name="morphe_caption_reset_cc_title">Atkurti rankinius subtitrų pasirinkimus</string>
+  <string name="morphe_caption_reset_cc_summary">Pamiršti išsaugotą pasirinkimą „įjungti“ arba „išjungti“ ir grįžti prie dabartinio matomumo režimo</string>
+  <string name="morphe_caption_reset_watch_cc">Pamiršti pasirinkimą vaizdo įrašams</string>
+  <string name="morphe_caption_reset_shorts_cc">Pamiršti pasirinkimą „Shorts“</string>
+  <string name="morphe_caption_visibility_reset_hint">Keičiant režimą ištrinami prisiminti rankiniai subtitrų pasirinkimai vaizdo įrašams ir „Shorts“.</string>
+  <string name="morphe_caption_known_picker_hint">Slėpti automatinis subtitrus, kai garsas yra kalba, kurią pasirinksite čia.</string>
+  <string name="morphe_caption_reset_cc_empty">Rankinių subtitrų pasirinkimų neišsaugota</string>
+  <string name="morphe_caption_reset_watch_done">Vaizdo įrašams naudojamas dabartinis subtitrų matomumo režimas</string>
+  <string name="morphe_caption_reset_shorts_done">Shorts naudojamas dabartinis subtitrų matomumo režimas</string>
   <!-- layout.captions.autoTranslateCaptionsPatch -->
   <string name="morphe_auto_translate_additional_languages_title">Papildomos automatinio vertimo kalbos</string>
   <string name="morphe_auto_translate_additional_languages_summary">Prideda daugiau kalbų į automatinio vertimo meniu</string>
@@ -662,12 +678,162 @@ Turi būti pateikti „Subtitrų slapukai“"</string>
   <string name="morphe_captions_advanced_summary">Slapukų ir transkripcijos parinktys</string>
   <string name="morphe_captions_languages_title">Kalba ir vertimas</string>
   <string name="morphe_captions_presentation_title">Išvaizda ir elgesys</string>
+  <string name="morphe_caption_visibility_group_title">Matomumas</string>
+  <string name="morphe_caption_languages_group_title">Kalbos</string>
+  <string name="morphe_caption_visibility_explanation">Taikoma vaizdo įrašams ir Shorts. Rankstiniai CC pasirinkimai įsimenama atskirai ir turi prioriteto, kol pakeisite šį režimą.</string>
+  <string name="morphe_community_captions_title">Įjungti bendruomenės subtitrus</string>
+  <string name="morphe_community_captions_summary">Siunčia dabartinę „YouTube“ vaizdo įrašo ID į NekoCap, kad būtų rasti viešai prieinami subtitrai. Subtitrų turinys gaunamas tik pasirinkus takelį.</string>
+  <string name="morphe_community_captions_provider">NekoCap</string>
+  <string name="morphe_community_captions_track">%1$s · %2$s\n%3$s · %4$d patinkimų</string>
+  <string name="morphe_community_captions_unknown_author">Nežinomas vertėjas</string>
+  <string name="morphe_community_captions_verified">Patvirtinta</string>
+  <string name="morphe_community_captions_unverified">Nepatvirtinta</string>
+  <string name="morphe_community_captions_active">NekoCap · %1$s</string>
+  <string name="morphe_community_captions_selected">Pasirinkta · %1$s</string>
+  <string name="morphe_community_captions_no_video">Įjunkite bendruomenės subtitrus ir atidarykite vaizdo įrašą per peržiūros grotuvę.</string>
+  <string name="morphe_community_captions_no_tracks">NekoCap takelių kol kas nėra. Palaukite jų aptikimo ir pabandykite vėl.</string>
+  <string name="morphe_community_captions_off">Išjungti NekoCap</string>
+  <string name="morphe_community_captions_loading">Kraunami bendruomenės subtitrai…</string>
+  <string name="morphe_community_captions_raw_format">Šis \"NekoCap\" takelis naudoja nepalaikomo subtitrų failo formato. Bus išlaikyti dabartiniai subtitrai.</string>
+  <string name="morphe_community_captions_error">Nepavyko įkrauti bendruomenės subtitrų. Bus išlaikyti dabartiniai subtitrai.</string>
+  <string name="morphe_community_captions_ready">Šiam vaizdo įrašui nustatyti bendruomenės subtitrai</string>
+  <string name="morphe_captions_about_visibility_title">Automatinis matomumas</string>
+  <string name="morphe_captions_about_visibility_summary">"Pasirinkite, ar subtitrai turi laikytis „YouTube“ nustatymų, visada būti rodomi, būti išjungti, ar pasirodyti tik tada, kai garsas yra prislengtas arba įjungtas.
+
+Jūsų rankiniai CC pasirinkimai turi prioriteto ir yra įsimenami atskirai „Watch“ ir „Shorts“ skiltims. Norėdami išvalyti bet kurį iš išsaugotų pasirinkimų, nekeičiant automatinio režimo, naudokite funkciją „Reset manual caption choices“. Pasirinkus kitą režimą, abu išsaugoti pasirinkimai bus išvalyti."</string>
+  <string name="morphe_captions_about_languages_title">Kalbos nuostatypos</string>
+  <string name="morphe_captions_about_languages_summary">"Susitvarkykite pageidėmas kalbų prioritetus. Bus naudojamas pirmasis prieinamas pasirinkimas. Programėlės kalbos nustatymams taikoma jūsų dabartinė programėlės kalba; originali vaizdo įrašo kalba priklauso nuo paties vaizdo įrašo, o ne nuo fiksuotos kalbos.
+
+Žinomos kalbos automatiškai paslepia įjungtus subtitrus, kai patvirtinta, kad dabartinė audio kalba yra tokia, kurią suprantate. Taip pat įskaitomas palaikomas dubliavimas.
+
+Naudokite „Automatinio vertimo“ meniu, kad sutvarkytumėte mėgstamas kalbas ir pasirinktumėte, ar rodyti naujausias arba papildomas kalbas. Išeidami išsaugokite kalbos pakeitimus."</string>
+  <string name="morphe_captions_about_bilingual_title">Dviaukščių subtitrų</string>
+  <string name="morphe_captions_about_bilingual_summary">"Pasirinkite antrinę kalbą, tada įjunkite dviaukščius subtitrus vaizdo įrašo subtitrų meniu. Norint rodyti dvi kalbas, būtina atlikti abu veiksmus.
+
+Jei prieinama, naudojama įkelta takelio versija arba „YouTube“ vertimas. Įkelti takeliai išsaugo savo laiką ir stilius. Antrąją kalbą gali pateikti ir išorinis vertimo teikėjas; tokiu atveju subtitrų tekstas siunčiamas į pasirinktą paslaugą.
+
+Būs rodomos būsenos žinutės, informuojančios, kai antroji kalba ruošiamasi arba yra neprieinama."</string>
+  <string name="morphe_captions_about_stable_title">Stabilių subtitrų blokai</string>
+  <string name="morphe_captions_about_stable_summary">"Įjunkite stabiliustekstų blokus, kad palaikomi automatiniai subtitrai būtų skaitomi pilnais blokais, o ne dažnai besikeičiančiais fragmentais. Blokai atitinka originalų subtitrų laiką, įskaitant perkėlę laiką.
+
+Kai leidžia laikas, blokai tilpinami į dvi eilutes, nešalinant teksto ir nemažinant pasirinkto šrifto dydžio. Įkeltų subtitrų išdėstymas išlieka originalus."</string>
+  <string name="morphe_captions_about_appearance_title">Išvaizda ir išdėstymas</string>
+  <string name="morphe_captions_about_appearance_summary">"Atsidarykite „Tinkinkite subtitrus“ arba „Dydis ir stilius“ grotuvo meniu. Pokyčiai išsaugo automatiškai. Vieno ir dvikalbių profilių nustatymai yra nepriklausomi. Dvikalbiame režime naudokite bendrą stilių arba tinkinkite pagrindinį ir papildomą stilius atskirai; tarpai ir rodymo tvarka išlieka bendri.
+
+Tinkinkite dydį, šriftą, spalvas, skaidrumą, teksto kraštus ir fonus. Naudojant automatinį plotį, palaikomiems stabiliems blokams pasirenkamas įskaitomas plotis; rankinis plotis nustato maksimalų plotį. Automatinė pozicija išlaiko grotuvo išdėstymą. Rankine pozicija galima perkelti įprastus subtitrus į saugią grotuvo zoną, įskaitant visą ekraną užpildančias juodas juostas. Išjungus automatine kontrolę, grįžta į paskutinę rankinę reikšmę.
+
+Android prieinamumo nustatymai ir tyčia nustatyta leidėjo pozicija gali būti prioritetiniai. Perstygiavę galite pasirinkti tinkamą savo profilio apimtį."</string>
+  <string name="morphe_captions_about_publisher_title">Leidėjo formatavimas</string>
+  <string name="morphe_captions_about_publisher_summary">"Palaikomi įkelti subtitrai išlaiko savo šriftus, santykinį teksto dydį, spalvas, skaidrumą, fonus, teksto kraštus ir pozicijas, įskaitant skirtumus vienoje eilutėje. Palaikomoms kombinacijoms išsaudomi „Ruby“ skaitymai, vertikalus tekstas, pasukti simboliai ir suspaustas tekstas.
+
+Karaokės ir animacijos pokyčiai atitinka kartu su subtitrais pateiktą laiką. Nepalaikomos kombinacijos naudoja originalų grotuvo renderiavimą arba įskaitomą alternatyvą."</string>
+  <string name="morphe_captions_about_playback_title">Atkūrimo režimai</string>
+  <string name="morphe_captions_about_playback_summary">"Subtitrai seka grotuvą, kai perwindingate arba perjungiate į visą ekraną. Miniotiu grotuvo palaikymas priklauso nuo „YouTube“ versijos. Įjungkite subtitrus vaizdo leidime ekrane ekrane palaikomiems PiP atkūrimams.
+
+Kompaktiškame grotuve gali būti rodoma tik pagrindinė kalba, jei abi kalbos netelpa."</string>
+  <string name="morphe_captions_about_limitations_title">Apribojimai</string>
+  <string name="morphe_captions_about_limitations_summary">"Subtitles ir vertimų prieinamumas priklauso nuo vaizdo įrašo ir pasirinktos paslaugos. Gali prireikti šiek tiek laiko, kol atsiras antra kalba, arba ji gali būti neprieinama.
+
+Stabilii blokai gali viršyti dvi eilutes arba grįžti į originalius grotuvo subtitles, kai laikymas, erdvė arba takelio talpa neleidžia saugiai grupavoti.
+
+Kai kurie persidengiantys sluoksniai, kraštų efektai, langų rėmai ir pažangi tipografija yra palaikomi tik iš dalies. Galimos funkcijos taip pat priklauso nuo „YouTube“ versijos ir atkūrimo režimo."</string>
+  <string name="morphe_captions_about_community_title">Bendruomenės subtitrai</string>
+  <string name="morphe_captions_about_community_summary">"Įjunkite bendruomenės subtitrus, kad naudodami dabartinį vaizdo įrašo ID rastumėte viešus takelius „NekoCap“. Rastus takelius „NekoCap“ parodys vaizdo įrašo subtitrų meniu. Patikrinkite kalbą ir vertėją, tada pasirinkite takelį, kurį norite atsisiųsti ir paleisti.
+
+Bendruomenės subtitrai grojamas sinchronizuotai su vaizdo įrašu net ir tada, kai YouTube subtitrai yra išjungti arba YouTube subtitrų takelių nėra. Norėdami juos sustabdyti, pasirinkite „Išjungti“ arba „Išjungti NekoCap“.
+
+Paieška siunčia vaizdo įrašo ID, o ne YouTube slaptaus raktą ar paskyros duomenis. Subtitrų turinys atsisiunčiamas tik pasirinkus takelį. Ši eksperimentinė funkcija skirta „Watch“ grotuvui ir priklauso nuo „NekoCap“ pasiekiamumo."</string>
   <!-- layout.captions.captionViewportPatch -->
   <string name="morphe_caption_scale_title">Subtitrų dydis</string>
   <string name="morphe_caption_scale_summary">Taikoma vienos kalbos ir dvilaugių subtitrams</string>
+  <string name="morphe_caption_appearance_group_title">Išvaizda ir elgesys</string>
+  <string name="morphe_caption_appearance_editor_title">Pritaikyti subtitrus</string>
+  <string name="morphe_caption_width_title">Plotis</string>
+  <string name="morphe_caption_size_slider_title">Dydis</string>
+  <string name="morphe_caption_position_slider_title">Pozicija</string>
+  <string name="morphe_caption_position_automatic">YouTube (automatiškai)</string>
+  <string name="morphe_caption_appearance_style">Stilius</string>
+  <string name="morphe_caption_appearance_style_summary">Explicitūs „Android“ subtitrų stiliai turi prioriteto. Spalva ir permatumas gali būti paveldoti atskirai.</string>
+  <string name="morphe_caption_appearance_back">Atgal</string>
+  <string name="morphe_caption_appearance_layout">Išdėstymas</string>
+  <string name="morphe_caption_appearance_background">Fonas</string>
+  <string name="morphe_caption_appearance_edge">Kraštas</string>
+  <string name="morphe_caption_appearance_profile_single">Vienakalbis</string>
+  <string name="morphe_caption_appearance_profile_bilingual">Dvieju kalbomis</string>
+  <string name="morphe_caption_appearance_primary">Pagrindinis</string>
+  <string name="morphe_caption_appearance_secondary">Papildomas</string>
+  <string name="morphe_caption_appearance_independent">Pritaikykite kiekvieną kalbą</string>
+  <string name="morphe_caption_appearance_match_primary">Sutapatinti su pagrindiniais subtitlais</string>
+  <string name="morphe_caption_appearance_automatic_width">Automatinis plotis</string>
+  <string name="morphe_caption_appearance_automatic_position">Automatinė pozicija</string>
+  <string name="morphe_caption_appearance_gap">Atstumas tarp kalbų (dp)</string>
+  <string name="morphe_caption_appearance_primary_below">Pagrindiniai žemiau</string>
+  <string name="morphe_caption_appearance_primary_above">Pagrindiniai viršuje</string>
+  <string name="morphe_caption_appearance_none">Nieko</string>
+  <string name="morphe_caption_appearance_accessibility">„Android“ subtit lų nuostatypos gali perrašyti čia pasirinktus nustatymus.</string>
+  <string name="morphe_caption_menu_appearance_title">Dydis ir stilius</string>
+  <string name="morphe_caption_menu_appearance_summary">Koreguokite subtit lų dydį, spalvas ir stilių</string>
+  <string name="morphe_caption_appearance_editor_summary">Pakoreguokite dydį, spalvas ir dvikalbių stilius</string>
+  <string name="morphe_caption_appearance_default_opacity">Naudoti standartinį skaidrumą</string>
+  <string name="morphe_caption_appearance_opacity">Kylumas</string>
+  <string name="morphe_caption_appearance_shared_layout">Bendras išdėstymas</string>
+  <string name="morphe_caption_appearance_bottom">Apačia</string>
+  <string name="morphe_caption_appearance_top">Viršuje</string>
+  <string name="morphe_caption_appearance_accessibility_override">Perrašyta „Android“ subtitrų nustatymų.</string>
+  <string name="morphe_caption_appearance_auto_save">Klaidios išsaugo automatiškai</string>
+  <string name="morphe_caption_appearance_reset_primary">Atstatyti pagrindinį stilių</string>
+  <string name="morphe_caption_appearance_reset_secondary">Atstatyti antrinį stilių</string>
+  <string name="morphe_caption_appearance_reset_bilingual">Atstatyti visą dvikalbio profilį</string>
+  <string name="morphe_caption_appearance_reset_single">Atstatyti vieną profilį</string>
+  <string name="morphe_caption_appearance_reset_primary_detail">Atstatyti pagrindinį tekstą, dydį, eilutės foną ir kraštų nustatymus. Bendri nustatymai ir papildoma išvaizda išlieka nepakeiti.</string>
+  <string name="morphe_caption_appearance_reset_secondary_detail">Atstatyti papildomą tekstą, dydį, eilutės foną ir kraštų nustatymus. Bendri nustatymai ir pagrindinė išvaizda išlieka nepakeiti.</string>
+  <string name="morphe_caption_appearance_reset_profile_detail">Atstatyti visus šio profilio nustatymus į standartinius.</string>
+  <string name="morphe_caption_appearance_shared_window">Langų fonas (bendras)</string>
+  <string name="morphe_caption_appearance_matches_primary">Sutampa su pagrindiniu (%s)</string>
+  <string name="morphe_caption_appearance_matches_primary_style">Sutampa su pagrindiniu stiliumi</string>
+  <string name="morphe_caption_appearance_edge_default_detail">Standartinis (naudoti originalų kraštą)</string>
+  <string name="morphe_caption_appearance_font">Šriftų šeima</string>
+  <string name="morphe_caption_appearance_text_color">Teksto spalva</string>
+  <string name="morphe_caption_appearance_text_opacity">Teksto skaidrumas</string>
+  <string name="morphe_caption_appearance_line_color">Eilutės fono spalva</string>
+  <string name="morphe_caption_appearance_line_opacity">Eilutės fono skaidrumas</string>
+  <string name="morphe_caption_appearance_window_color">Langų fono spalva</string>
+  <string name="morphe_caption_appearance_window_opacity">Langų fono skaidrumas</string>
+  <string name="morphe_caption_appearance_shadow">Kraštų efektas</string>
+  <string name="morphe_caption_appearance_shadow_color">Kraštų spalva</string>
+  <string name="morphe_caption_appearance_outline">Kontūras</string>
+  <string name="morphe_caption_appearance_text_group">Tekstas</string>
+  <string name="morphe_caption_appearance_line_group">Eilutės fonas</string>
+  <string name="morphe_caption_appearance_window_group">Langų fonas</string>
+  <string name="morphe_caption_appearance_edge_group">Teksto kraštas</string>
+  <string name="morphe_caption_appearance_inherit">Paveldėti</string>
+  <string name="morphe_caption_appearance_default">Numatytasis</string>
+  <string name="morphe_caption_appearance_sans_serif">Be serifų</string>
+  <string name="morphe_caption_appearance_serif">Su serifais</string>
+  <string name="morphe_caption_appearance_monospace">Monospace</string>
+  <string name="morphe_caption_appearance_condensed">Sutrumpintas</string>
+  <string name="morphe_caption_appearance_hard_shadow">Kietas šešėlis</string>
+  <string name="morphe_caption_appearance_soft_shadow">Švelnus šešėlis</string>
+  <string name="morphe_caption_appearance_white">Balta</string>
+  <string name="morphe_caption_appearance_black">Juoda</string>
+  <string name="morphe_caption_appearance_yellow">Geltona</string>
+  <string name="morphe_caption_appearance_cyan">Cianuro</string>
+  <string name="morphe_caption_appearance_green">Žalia</string>
+  <string name="morphe_caption_appearance_red">Raudona</string>
+  <string name="morphe_caption_appearance_blue">Mėlyna</string>
+  <string name="morphe_caption_appearance_single">Vienutiniai subtitrai</string>
+  <string name="morphe_caption_preview_primary">Šį rytą ežeras yra ramus.</string>
+  <string name="morphe_caption_preview_secondary">El lago está tranquilo esta mañana.</string>
+  <string name="morphe_caption_vertical_offset_title">Subtitrų vertikalus poslinkis</string>
+  <string name="morphe_caption_vertical_offset_summary">Teigiamose reikšmėse subtitrai įprastame grotuve keliami aukščiau. Atstatymas grąžina pradinę poziciją</string>
   <!-- layout.captions.copyTranscriptPatch -->
-  <string name="morphe_captions_in_pip_title">Rodyti antraštes vaizdo režime „vaizdas už vaizdo“</string>
+  <string name="morphe_captions_in_pip_title">Subtitrai vaizdo leidime ekrane ekrane</string>
+  <string name="morphe_captions_about_export_title">Transkripto eksportavimas</string>
+  <string name="morphe_captions_about_export_summary">"Skirtume „Advanced“ įjunkite funkciją „Copy transcript“, tada atidarykite vaizdo įrašo transkripto skiltį. Funkcija „Copy“ nukopijuoja tekstą į iškliuvą; „Export“ išsaugo TXT, SRT arba WebVTT failą naudojant „Android“ dokumentų rinkiklį.
+
+Transkriptas turi būti prieinamas. SRT ir WebVTT naudojami esami laiko žymenys; eksportuoti failai neperkuria visų vizualinių leidėjo efektų."</string>
   <string name="morphe_copy_transcript_title">Kopijuoti transkriptą</string>
+  <string name="morphe_copy_transcript_summary">Prideda mygtuką į transkripcijos skiltį, kuris nukopijuoja transkripciją tuo kalba, kuria atsidaro skiltis. Ilgai paspauskite mygtuką, kad pakeistumėte kopijavimo parinktis ir kalbą</string>
   <string name="morphe_copy_transcript_copied">Transkriptas nukopijuotas į iškarpinę</string>
   <string name="morphe_copy_transcript_empty">Transkriptas nepasiekiamas</string>
   <string name="morphe_copy_transcript_error">Nepavyko nukopijuoti transkripto</string>
@@ -677,18 +843,69 @@ Turi būti pateikti „Subtitrų slapukai“"</string>
   <string name="morphe_copy_transcript_timestamps_summary">Kiekviena nukopijuoto transkripto eilutė prasideda laiko žyma</string>
   <string name="morphe_copy_transcript_chapters_title">Įtraukti skyriaus</string>
   <string name="morphe_copy_transcript_chapters_summary">Nukopijuotas transkriptas turi kiekvieno skyriaus pavadinimą prieš jo eilutes</string>
+  <string name="morphe_copy_transcript_language_title">Kalba</string>
+  <string name="morphe_copy_transcript_auto_generated">%s (automatiškai sugeneruota)</string>
   <!-- layout.captions.preferredCaptionLanguagePatch -->
   <string name="morphe_preferred_caption_language_title">Kirmaujama subtitrų kalba</string>
-  <string name="morphe_preferred_caption_language_summary">Kiekvienam vaizdo įrašui automatiškai pasirenka subtitrų kalbą</string>
+  <string name="morphe_preferred_caption_language_summary">Įjungus subtitrus, pasirinkiamas atitinkamas takelis. Jei atitinkamo takelio nėra, galima naudoti automatinį vertimą</string>
   <string name="morphe_preferred_caption_language_entry_off">Išjungta</string>
+  <string name="morphe_caption_original_language">Originali vaizdo įrašo kalba</string>
+  <string name="morphe_caption_video_language">Vaizdo įrašo kalba</string>
+  <string name="morphe_caption_fallback_language_1_title">Antrojo prioriteto kalba</string>
+  <string name="morphe_caption_fallback_language_2_title">Trečiojo prioriteto kalba</string>
+  <string name="morphe_caption_fallback_language_summary">Jei subtitrai yra tik viena kalba, prieš naudojant automatinį vertimą bandoma rasti atitinkamus takelius pagal prioriteto tvarką</string>
+  <string name="morphe_caption_favorite_language_1_title">Pirma mėgstama subtitrų kalba</string>
+  <string name="morphe_caption_favorite_language_2_title">Antra mėgstama subtitrų kalba</string>
+  <string name="morphe_caption_favorite_language_3_title">Trečia mėgstama subtitrų kalba</string>
+  <string name="morphe_caption_favorite_language_summary">Perkelia galimą kalbą į „Automatinio vertimo“ meniu viršų</string>
+  <string name="morphe_caption_show_recent_languages_title">Rodyti neseniai pasirinktas subtitrų kalbas</string>
+  <string name="morphe_caption_show_recent_languages_summary">„Automatinio vertimo“ meniu po mėgstamų kalbų rodomos iki penkių rankomis pasirinktų kalbų</string>
+  <string name="morphe_caption_language_order_title"> pageidaujamos kalbos</string>
+  <string name="morphe_caption_language_order_empty">Kalbą renkasi „YouTube“</string>
+  <string name="morphe_caption_favorites_title">Mėgstamos kalbos</string>
+  <string name="morphe_caption_favorites_empty">Nėra mėgstamų kalbų</string>
+  <string name="morphe_caption_language_add">Pridėti kalbą</string>
+  <string name="morphe_caption_language_up">Kelti aukštyn</string>
+  <string name="morphe_caption_language_down">Kelti žemyn</string>
+  <string name="morphe_caption_language_remove">Šalinti</string>
+  <string name="morphe_caption_language_separator">", "</string>
+  <string name="morphe_caption_translation_menu_title">Automatinio vertimo meniu</string>
+  <string name="morphe_caption_translation_menu_summary">Mėgstamos, naujausios ir papildomos kalbos</string>
+  <string name="morphe_caption_translation_menu_options">Meniu parinktys</string>
+  <string name="morphe_caption_translation_menu_recent">Rodyti naujausias kalbas</string>
+  <string name="morphe_caption_translation_menu_additional">Rodyti daugiau kalbų</string>
+  <string name="morphe_caption_favorites_add">Pridėti į mėgstamas</string>
+  <string name="morphe_caption_language_search">Ieškoti kalbų</string>
+  <string name="morphe_caption_language_app">Programėlės kalba</string>
+  <string name="morphe_caption_language_selected">Pasirinktos kalbos</string>
+  <string name="morphe_caption_language_no_matches">Tinkamų kalbų nerasta</string>
+  <string name="morphe_caption_language_drag">Nutempkite, kad pertvarkytumėte %s</string>
+  <string name="morphe_caption_language_action">%1$s: %2$s</string>
+  <string name="morphe_caption_language_priority_hint">Naudojama pirmoji prieinama kalba.</string>
+  <string name="morphe_caption_language_available">Prieinamos kalbos</string>
+  <string name="morphe_caption_language_limit">Iki %d kalbų. Norėdami pridėti kitą, pašalinkite vieną.</string>
+  <string name="morphe_caption_language_modes">Kalbos režimai</string>
+  <string name="morphe_caption_language_priority_row">Prioritetas %1$d, %2$s</string>
+  <string name="morphe_caption_language_unsaved_title">Išsaugotymi pakeitimai</string>
+  <string name="morphe_caption_language_unsaved_message">Grįžti nesaugodami kalbos nuostatų?</string>
+  <string name="morphe_caption_language_discard">Atmesti pakeitimus</string>
+  <string name="morphe_caption_menu_favorites_summary">Mėgstamos: %s</string>
+  <string name="morphe_caption_menu_recent_enabled">Naujausios kalbos įjungtos</string>
+  <string name="morphe_caption_menu_additional_enabled">Papildomos kalbos įjungtos</string>
+  <string name="morphe_caption_menu_default">Standartinis \"YouTube\" meniu</string>
   <!-- layout.captions.stableCaptionBlocksPatch -->
   <string name="morphe_caption_block_translation_failed">Kai kurie subtitrų vertimai nepriedaugiami. Rodomi prieinami subtitrai.</string>
   <string name="morphe_caption_blocks_too_large">Abi subtitrų kalbos netelpa šiame spustyklituje. Rodoma pagrindinė kalba.</string>
   <string name="morphe_dual_captions_enabled_title">Dvilaugiu subtitrai</string>
-  <string name="morphe_secondary_caption_language_title">Antrinė subtitrų kalba</string>
-  <string name="morphe_secondary_caption_language_summary">Su subtitrais rodo antrą kalbą ir subtitrų meniu prideda dvilaugių subtitrųjungiklį</string>
+  <string name="morphe_secondary_caption_language_title">Antrinė kalba</string>
+  <string name="morphe_secondary_caption_language_summary">Pasirinkę kalbą, įjunkite dvikalbes subtitrus grotuvo subtitrų meniu. Įkeltos takelio laikai ir stiliai išlieka. Jei subtitrus vertėrengia išorinė tarnyba, programėlė siunčia subtitrų tekstą į tą tarnybą.</string>
   <string name="morphe_stable_caption_blocks_title">Stabilių aprašymų blokai</string>
-  <string name="morphe_stable_caption_blocks_summary">Grupuoja vienos kalbos automatinis subtitrus į stabilius, lengvai skaitomus blokus. Dvilaugių subtitrai visada naudojasi blokais. Kai kurie žodžiai gali pasirodyti prieš juos ištarius</string>
+  <string name="morphe_stable_caption_blocks_summary">Rodyti automatinis subtitrus kaip vientisus blokus</string>
+  <string name="morphe_caption_secondary_picker_hint">Pasirinkite antrą subtitrų kalbą. Per atkūrimą atidarykite grotuvo subtitrų meniu ir įjunkite dvikalbes subtitrus.</string>
+  <string name="morphe_caption_secondary_status_preparing">Ruošiami antri subtitrai…</string>
+  <string name="morphe_caption_secondary_status_unavailable">Antri subtitrai neprieikiami</string>
+  <string name="morphe_caption_secondary_status_retry">Antrasio subtitrų vertimo laikinai nepateikta</string>
+  <string name="morphe_caption_secondary_menu_hint">Įjungkite dvikalbius subtitrus grotuvo meniu.</string>
   <!-- layout.captions.transcriptPatch -->
   <string name="morphe_fix_transcript_title">Pataisyti transkripciją</string>
   <string name="morphe_fix_transcript_summary">Išsprendžia išankstinės sąlygos patikros gedimą, kuris gali neleisti įkelti transkripcijos</string>
@@ -854,14 +1071,8 @@ Automobilio išdėstymas
 • „Shorts“ atidaromi reguliariame grotuve
 • Rodo nesutrauktą senosios veiksmų juostos vaizdo įrašo"</string>
   <string name="morphe_change_form_factor_car_display_title">Automobilių išdėstymas automobilio ekranuose</string>
-  <string name="morphe_change_form_factor_car_display_summary_on">Automobilių išdėstymas naudojamas, kai „YouTube“ rodomas automobilio ekrane, pavyzdžiui, per „Android Auto“ arba „DriveDeck“</string>
-  <string name="morphe_change_form_factor_car_display_summary_off">Automobilių išdėstymas automobilio ekranuose nėra naudojamas</string>
   <string name="morphe_change_form_factor_car_display_any_title">Naudoti bet kuriame išoriniame ekrane</string>
-  <string name="morphe_change_form_factor_car_display_any_summary_on">Kiekvienas kitas ekranas, ne telefono ekranas, yra laikomas automobilio ekranu, įskaitant televizorių ar monitorį</string>
-  <string name="morphe_change_form_factor_car_display_any_summary_off">"Automobilio ekranai nustatomi pagal „Android Auto“, ekranų pavadinimus ir automobilio vartotojo sąsajos režimą. „Android 15“ ir naujesnėse versijose ekrano kopijavimas per „DriveDeck“, „Gearslip“, „graphene-auto“ arba „MyCar“ taip pat laikomas automobilio ekranu"</string>
   <string name="morphe_change_form_factor_car_display_hide_navigation_bar_title">Automatinis navigacijos juostos slėpimas automobilių ekranuose</string>
-  <string name="morphe_change_form_factor_car_display_hide_navigation_bar_summary_on">Navigacijos juosta automobilių ekrane yra slėpiama, kai ji kurį laiką nėra naudojama. Norėdami ją parodyti, braukite į viršų nuo apatinio krašto</string>
-  <string name="morphe_change_form_factor_car_display_hide_navigation_bar_summary_off">Navigacijos juosta automobilių ekranuose visada yra rodoma</string>
   <string name="morphe_change_form_factor_car_display_hide_navigation_bar_delay_title">Automatinio slėpimo vėlavimas</string>
   <string name="morphe_change_form_factor_car_display_hide_navigation_bar_delay_summary">Kiek laiko navigacijos juosta išlieka matoma po to, kai ji pasirodo arba į ją paliečiama</string>
   <!-- layout.hide.ambientmode.ambientModePatch -->
@@ -1148,6 +1359,28 @@ Raktiniai žodžiai gali būti bet koks tekstas, rodomas vaizdo įrašų pavadin
   <string name="morphe_hide_stats_hidden_24h_reset_title">Atstatyti paskutinių 24 valandų skaitiklį?</string>
   <string name="morphe_hide_stats_hidden_all_title">Paslėpta vaizdo įrašų per visą laiką</string>
   <string name="morphe_hide_stats_hidden_all_reset_title">Atstatyti visų laikų skaitiklį?</string>
+  <string name="morphe_unwatched_videos_screen_title">Neperžiūrėti vaizdo įrašai</string>
+  <string name="morphe_unwatched_videos_screen_summary">Filtruokite peržiūrėtus vaizdo įrašus ir pasirinkite, kur rodyti įrankių juostos perjungiklį</string>
+  <string name="morphe_hide_watched_videos_title">Slėpti peržiūrėtus vaizdo įrašus</string>
+  <string name="morphe_hide_watched_videos_summary">Slėpti vaizdo įrašus, kurių peržiūrėjimo pažanga pasiekia pasirinktą procentą</string>
+  <string name="morphe_watched_video_percentage_title">Peržiūrėjimo procentas</string>
+  <string name="morphe_watched_video_percentage_summary">Minimalus vaizdo įrašų peržiūrėjimo progresas, kad jis būtų laikomas peržiūrėtu</string>
+  <string name="morphe_unwatched_videos_button_title">Rodyti įrankių juostos perjungiklį</string>
+  <string name="morphe_unwatched_videos_button_summary">Įrankių juostoje perjunkite tarp visų vaizdo įrašų ir neperžiūrėtų vaizdo įrašų</string>
+  <string name="morphe_unwatched_videos_screens_title">Rodyti perjungiklį ir įjungti filtrą</string>
+  <string name="morphe_unwatched_videos_home_title">Pradžia</string>
+  <string name="morphe_unwatched_videos_subscriptions_title">Prenumeratos</string>
+  <string name="morphe_unwatched_videos_search_title">Paieškos rezultatai</string>
+  <string name="morphe_unwatched_videos_channels_title">Kanalų puslapiai</string>
+  <string name="morphe_unwatched_videos_about_category_title">Apie neperžiūrėtus vaizdo įrašus</string>
+  <string name="morphe_unwatched_videos_about_summary">"Vaizdo įrašai yra paslėpti pagal jų miniatures stebėjimo eigos juostą
+Vaizdo įrašai be eigos juostos visada rodomi. Shorts, groslistės ir miksai niekada nėra paslėpti
+Pasirinkti ekranai yra filtruojami ir rodo įrankių juostos perjungiklį
+Įrankių juostos perjungiklis perkrauna puslapį. Pakeitus filtrą čia, atnaujinkite arba vėl atidarykite puslapį, kad jis būtų vėl antifiltruotas"</string>
+  <string name="morphe_unwatched_videos_show_all">Rodyti visus vaizdo įrašus</string>
+  <string name="morphe_unwatched_videos_chip">Neperžiūrėti</string>
+  <string name="morphe_unwatched_videos_show_unwatched">Rodyti neperžiūrėtus vaizdo įrašus</string>
+  <string name="morphe_unwatched_videos_refresh">Atnaujinkite arba vėl atidarykite šį puslapį, kad pritaikytumėte vaizdo įrašų filtrą</string>
   <string name="morphe_hide_videos_by_duration_screen_title">Trumėties filtras</string>
   <string name="morphe_hide_videos_by_duration_screen_summary">Slėpti per trumpus arba per ilgus vaizdo įrašus Tecastuose ir paieškoje</string>
   <string name="morphe_hide_videos_by_duration_about_summary">"Pagrindinis / Prenumeratos / Paieška filtrai slėpia vaizdo įrašus pagal jų trukmę
@@ -2213,4 +2446,9 @@ Spustelėkite čia, kad atidarytumėte OpenRouter.ai"</string>
   <string name="morphe_tablet">Planšetė</string>
   <!-- 'Watch later' should be translated using the same localized wording YouTube displays for the playlist. -->
   <string name="morphe_watch_later">Žiūrėti vėliau</string>
+  <string name="morphe_get_caption_cookies_loading">Gaunami subtitrų slapukai...</string>
+  <string name="morphe_export_transcript_title">Išsaugoti transkriptą</string>
+  <string name="morphe_export_transcript_saved">Transkriptas išsaugotas</string>
+  <string name="morphe_export_transcript_error">Nepavyko išsaugoti transkripto</string>
+  <string name="morphe_captions_about_community_ass_summary">ASS/SSA bendruomenės takeliuose naudojama \"libass\" autoriaus stiliai ir animacijos. Jų išdėstymas laikosi skripto, o ne įprastų išvaizdos valdymo nustatymų. Trūkstami šriftai gali pakeisti rezultatą. Jei nepavyksta įkrauti vietinių bibliotekų (pavyzdžiui, kai įdiegiama root teisėmis), šie takeliai nėra rodomi.</string>
 </resources>

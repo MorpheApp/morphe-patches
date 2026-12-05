@@ -635,12 +635,28 @@ Lai piekļūtu iestatījumiem, iespējojiet iestatījumu pogu sadaļā Navigāci
   <string name="morphe_player_control_buttons_background_opacity_title">Pārvaldības pogu fona caurspīdums</string>
   <string name="morphe_player_control_buttons_background_opacity_summary">Pielāgojiet vadības pogu un laika joslas fona caurspīdīgumu (0 ir neredzams, 100 ir pilnībā necaurspīdīgs)</string>
   <!-- layout.captions.autoCaptionsPatch -->
-  <string name="morphe_auto_captions_style_title">Automātiskie subtitri - redzamība</string>
+  <string name="morphe_auto_captions_style_title">Automātiskie titri</string>
   <string name="morphe_auto_captions_style_entry_default">Noklusējuma</string>
   <string name="morphe_auto_captions_style_entry_1">Rādīt vienmēr</string>
   <string name="morphe_auto_captions_style_entry_2">Nekad nerādīt</string>
   <string name="morphe_auto_captions_style_entry_3">Rādīt, kad skaņa ir ieslēgta</string>
   <string name="morphe_auto_captions_style_entry_4">Rādīt, ja skaņa ir izslēgta</string>
+  <string name="morphe_caption_known_audio_languages_title">Zināmas valodas</string>
+  <string name="morphe_caption_known_audio_languages_summary">Slēpt automātiskos titrus valodām, kuras pāskarstaties.</string>
+  <string name="morphe_auto_captions_style_summary">Izvēlētais režīms tiks piemērots videoklipiem un Shorts. Katrs no tiem vēlāk veiktās CC izmaiņas atceras atsevišķi.</string>
+  <string name="morphe_caption_shorts_mode_migrated">Shorts tagad izmanto šo režīmu, līdz izvēlsiet CC iestatījumus.</string>
+  <string name="morphe_shorts_auto_captions_style_title">Shorts automātisko titru redzamība</string>
+  <string name="morphe_shorts_auto_captions_style_entry_inherit">Tāds pats kā parastajiem videoklipiem</string>
+  <string name="morphe_caption_known_languages_empty">Neviena pazīstama valoda nav atlasīta</string>
+  <string name="morphe_caption_reset_cc_title">Atiestatīt manuālas titru izvēles</string>
+  <string name="morphe_caption_reset_cc_summary">Aizmirst izvēli \"ieslēgt\" vai \"izslēgt\" un atgriezties pie pašreizējā redzamības režīma</string>
+  <string name="morphe_caption_reset_watch_cc">Aizmirst izvēli video</string>
+  <string name="morphe_caption_reset_shorts_cc">Aizmirst izvēli Shorts</string>
+  <string name="morphe_caption_visibility_reset_hint">Mainot režīmu, tiek dzēstas atcerētas manuālās CC izvēles video un Shorts.</string>
+  <string name="morphe_caption_known_picker_hint">Slēpt automātiskos titrus, ja audio ir jūsu šeit izvēlētajā valodā.</string>
+  <string name="morphe_caption_reset_cc_empty">Tādas manuālas titru izvēles nav saglabātas</string>
+  <string name="morphe_caption_reset_watch_done">Video izmanto pašreizējo titru redzamības režīmu</string>
+  <string name="morphe_caption_reset_shorts_done">Shorts izmanto pašreizējo titru redzamības režīmu</string>
   <!-- layout.captions.autoTranslateCaptionsPatch -->
   <string name="morphe_auto_translate_additional_languages_title">Papildu automātiskā tulkojuma valodas</string>
   <string name="morphe_auto_translate_additional_languages_summary">Pievieno vairāk valodas automātiskās tulkošanas izvēlnei</string>
@@ -662,12 +678,162 @@ Jānorāda subtitru sīkfaili"</string>
   <string name="morphe_captions_advanced_summary">Sīkfailu un transkriptu iespējas</string>
   <string name="morphe_captions_languages_title">Valoda un tulkojums</string>
   <string name="morphe_captions_presentation_title">Izskats un darbība</string>
+  <string name="morphe_caption_visibility_group_title">Redzamība</string>
+  <string name="morphe_caption_languages_group_title">Valodas</string>
+  <string name="morphe_caption_visibility_explanation">Piemērojams video un Shorts. Manuālās CC izvēles tiek atcerētas atsevišķi un ir prioritāras, līdz mainīsiet šo režīmu.</string>
+  <string name="morphe_community_captions_title">I iespējot kopienas titrus</string>
+  <string name="morphe_community_captions_summary">Nosūtīt pašreizējo YouTube video ID uz NekoCap, lai meklētu publiskus subtitrus. Subtitru saturs tiek saņemts tikai tad, ja izvēlaties izspuri.</string>
+  <string name="morphe_community_captions_provider">NekoCap</string>
+  <string name="morphe_community_captions_track">%1$s · %2$s\n%3$s · %4$d patika</string>
+  <string name="morphe_community_captions_unknown_author">Nezināms tulkotājs</string>
+  <string name="morphe_community_captions_verified">Apstiprināts</string>
+  <string name="morphe_community_captions_unverified">Neapstiprināti</string>
+  <string name="morphe_community_captions_active">NekoCap · %1$s</string>
+  <string name="morphe_community_captions_selected">Atlasīts · %1$s</string>
+  <string name="morphe_community_captions_no_video">Iespējojiet kopienas titrus un atveriet video skatītājā.</string>
+  <string name="morphe_community_captions_no_tracks">NekoCap izsekumi vēl nav pieejami. Uzgaidiet to atklāšanu un mēģiniet vēlreiz.</string>
+  <string name="morphe_community_captions_off">Izslēgt NekoCap</string>
+  <string name="morphe_community_captions_loading">Ielādē kopienas subtitrus…</string>
+  <string name="morphe_community_captions_raw_format">Šis NekoCap izserums izmanto neatbalstītu subtitru faila formātu. Pašreizējie subtitri tiks saglabāti.</string>
+  <string name="morphe_community_captions_error">Neizdevās ielādēt kopienas subtitrus. Pašreizējie subtitri tiks saglabāti.</string>
+  <string name="morphe_community_captions_ready">Šim video ir izvēlēti kopienas subtitri</string>
+  <string name="morphe_captions_about_visibility_title">Automātiskā redzamība</string>
+  <string name="morphe_captions_about_visibility_summary">"Izvēlieties, vai subtitri jāseko YouTube iestatījumiem, jāparāda vienmēr, jāizslēdz vai jāparāda tikai tad, ja audio ir izslēgts vai ieslēgts.
+
+Jūsu manuālās CC izvēles ir prioritāras un tās tiek atcerētas atsevišķi videoklipiem Watch un Shorts. Lai dzēsitu jebkuru saglabāto izvēli, nemainot automātisko režīmu, izmantojiet Reset manual caption choices. Izvēloties citu režīmu, tiek dzēstas abas saglabātās izvēles."</string>
+  <string name="morphe_captions_about_languages_title">Valodas preferences</string>
+  <string name="morphe_captions_about_languages_summary">"Sakārtojiet preferred valodas prioritātes secībā. Tiek izmantota pirmā pieejamā izvēle. App language sekot līdzi jūsu pašreizējai lietotnes valodai; Original video language sekot līdzi video, nevis fiksētai valodai.
+
+Known languages automātiski slēdz nodalītos subtitrus, ja pašreizējā audio valoda ir apstiprināta kā tāda, kuru jūs saprotat. Tas ietver arī atbalstītu dublāto audio.
+
+Izmantojiet Auto-translate izvēlni, lai sakārtojiet izlūkotes un izvēlētos, vai parādīt nesenās vai papildu valodas. Pirms iziešanas saglabājiet valodas izmaiņas."</string>
+  <string name="morphe_captions_about_bilingual_title">Divvalodu subtitri</string>
+  <string name="morphe_captions_about_bilingual_summary">"Izvēlieties otro valodu, pēc tam video Titru izvēlnē iespējojiet Divvalodu titrus. Lai rādītu divas valodas, ir jāveic abi šie soļi.
+
+Ja tie ir pieejami, tiek izmantots augšupielādēts izvele vai YouTube tulkojums. Augšupielādētie izvele saglabā savu izkārtojumu un stilus. Otro valodu var nodrošināt arī ārējais tulkošanas pakalpojums; šajā gadījumā titru teksts tiek nosūtīts izvēlētajam pakalpojumam.
+
+Statusa ziņojumi informē jūs, kad otrā valoda tiek sagatavota vai ja tā nav pieejama."</string>
+  <string name="morphe_captions_about_stable_title">Stabili titru bloki</string>
+  <string name="morphe_captions_about_stable_summary">"Iespējojiet Stabili titru bloki, lai lasītu atbalstītus automātiskos titrus pilnos blokos, nevis bieži mainīgos fragmentos. Bloki ievēro oriģinālo titru izkārtojumu laika ziņā, pat pēc pārvirzīšanās uz citu video posmu.
+
+Ja laika ierobežojumi to ļauj, bloki iekļaujas divās rindās, neizdzēšot tekstu un nesamazinot izvēlēto fonta izmēru. Augšupielādētie titri saglabā savu oriģinālo izkārtojumu."</string>
+  <string name="morphe_captions_about_appearance_title">Izskats un izkārtojums</string>
+  <string name="morphe_captions_about_appearance_summary">"Atveriet pielāgošanu titruiem vai Izmēru un stilu izvēlni atskaņotāja izvēlnē. Izmaiņas tiek saglabātas automātiski. Vienvalodīgo un divvalodīgo profilu iestatījumi ir neatkarīgi. Divvalodīgajā režīm izmantojiet kopīgu stilu vai pielāgojiet primāro un sekundāro atsevišķi; izstāšanās attālums un rādīšanas secība joprojām ir kopīga.
+
+Pielāgojiet izmēru, fontu, krāsas, caurspīdumu, teksta malas un fonu. Automātiskais platums izvēlas lasām platumam atbalstītiem Stable blokiem; manuālais platums nosaka maksimālo platumu. Automātiskā pozīcija saglabā atskaņotāja novietojumu. Manuālā pozīcija pārvieto parastus titrus atskaņotāja drošās zonā, ieskaitot pilnas ekrāna melnās joslas. Izslēdzot automātisko vadību, tiek atjaunota pēdējā manuālā vērtība.
+
+Android pieejamības iestatījumi un izdevēja noteiktā novietojuma prioritāte var būt augstāka. Atiestatīšana ļauj izvēlēties atbilstošu apjomu jūsu profilam."</string>
+  <string name="morphe_captions_about_publisher_title">Izdevēja formatēšana</string>
+  <string name="morphe_captions_about_publisher_summary">"Atbalstīti augšupielādētie titri saglabā savus fontus, relatīvos teksta izmērus, krāsas, caurspīdumu, fonu, teksta malas un novietojumu, ieskaitot atšķirības vienas rindas ietvaros. Ruby rakstzīmes, vertikāls teksts, rotētas rakstzīmes un blīvi izvietots teksts tiek saglabāti atbalstītiem kombinācijām.
+
+Karaoke un animācijas izmaiņas seko titru laiknošanai. Neatbalstītās kombinācijas izmanto atskaņotāja sākotnējo renderēšanu vai lasāmu alternatīvu."</string>
+  <string name="morphe_captions_about_playback_title">Atskaņošanas režīmi</string>
+  <string name="morphe_captions_about_playback_summary">"Titri seko spēlētāju, kad pārvietojat laiklīniju vai pārslēdzaties uz piln ekrāna režīmu. Atbalsts minimizētam spēlētājam ir atkarīgs no YouTube versijas. Atbalstītai PiP atskaņošanai iespējojiet titrus attēla attēlā.
+
+Kompaktā spēlētāja režīmā var tikt rādīta tikai galvenā valoda, ja abas valodas neietilpst ekrānā."</string>
+  <string name="morphe_captions_about_limitations_title">Ierobežojumi</string>
+  <string name="morphe_captions_about_limitations_summary">"Titru un tulkojumu pieejamība ir atkarīga no video un izvēlētajā pakalpojuma. Otrajai valodai var būt nepieciešams laiks, lai parādītos, vai tā var būt nepieejama.
+
+Stabili bloki var pārsniegt divas rindas vai atgriezties pie spēlētāja oriģinālajiem titriem, ja nolīcinājums, vieta vai izsegas apjoms neļauj drošu grupēšanu.
+
+Daži pārklājuma slāņi, malas efekti, logu robežas un uzlabota tipogrāfija tiek atbalstīti tikai daļēji. Pieejamās funkcijas ir atkarīgas arī no YouTube versijas un atskaņošanas režīma."</string>
+  <string name="morphe_captions_about_community_title">Kopienas titri</string>
+  <string name="morphe_captions_about_community_summary">"Ienable kopienas titrus, lai meklētu publiskos trekus NekoCap, izmantojot pašreizējo video ID. Ja treki tiek atrasti, NekoCap parādās video titru izvēlnē. Pārbaudiet valodu un tulkotāju, pēc tam izvēlieties treku, lai to lejupielādētu un atskañotu.
+
+Kopienas titri tiek atskaņoti sinkronizēti ar video pat tad, ja YouTube CC ir izslēgts vai YouTube titru treks nav pieejams. Izmantojiet \"Izslēgt\" vai \"Izslēgt NekoCap\", lai tos apturētu.
+
+Meklēšana nosūta video ID, nevis YouTube sīkfailus vai konta datus. Titru saturs tiek lejupielādāts tikai pēc tam, kad esat izvēlējies treku. Šī eksperimentālā funkcija ir paredzēta skatīšanas plejerim un ir atkarīga no NekoCap pieejamības."</string>
   <!-- layout.captions.captionViewportPatch -->
   <string name="morphe_caption_scale_title">Subtitru izmērs</string>
   <string name="morphe_caption_scale_summary">Attiecas uz vienvalodīgiem un divvalodīgiem subtitriem</string>
+  <string name="morphe_caption_appearance_group_title">Izskats un uzvedība</string>
+  <string name="morphe_caption_appearance_editor_title">Pielāgot titrus</string>
+  <string name="morphe_caption_width_title">Platums</string>
+  <string name="morphe_caption_size_slider_title">Izmērs</string>
+  <string name="morphe_caption_position_slider_title">Pozīcija</string>
+  <string name="morphe_caption_position_automatic">YouTube (automātiski)</string>
+  <string name="morphe_caption_appearance_style">Stils</string>
+  <string name="morphe_caption_appearance_style_summary">Explicitie Android titru stili ir prioritāri. Krāsa un caurspīdums var tikt mantoti atsevišķi.</string>
+  <string name="morphe_caption_appearance_back">Atpakaļ</string>
+  <string name="morphe_caption_appearance_layout">Izkārtojums</string>
+  <string name="morphe_caption_appearance_background">Fons</string>
+  <string name="morphe_caption_appearance_edge">Mala</string>
+  <string name="morphe_caption_appearance_profile_single">Viena valoda</string>
+  <string name="morphe_caption_appearance_profile_bilingual">Divvalodīgs</string>
+  <string name="morphe_caption_appearance_primary">Primārais</string>
+  <string name="morphe_caption_appearance_secondary">Sekundārais</string>
+  <string name="morphe_caption_appearance_independent">Pielāgot katru valodu</string>
+  <string name="morphe_caption_appearance_match_primary">Saskaņot ar primārajiem titriem</string>
+  <string name="morphe_caption_appearance_automatic_width">Automātiskais platums</string>
+  <string name="morphe_caption_appearance_automatic_position">Automātiskā pozīcija</string>
+  <string name="morphe_caption_appearance_gap">Atstatums starp valodām (dp)</string>
+  <string name="morphe_caption_appearance_primary_below">Primārais apakšā</string>
+  <string name="morphe_caption_appearance_primary_above">Primārais augšā</string>
+  <string name="morphe_caption_appearance_none">Nav</string>
+  <string name="morphe_caption_appearance_accessibility">Android etiķetes preferences var pārrakstīt šeit veiktās izvēles.</string>
+  <string name="morphe_caption_menu_appearance_title">Izmērs un stils</string>
+  <string name="morphe_caption_menu_appearance_summary">Adjust etiķetes izmēru, krāsas un stilu</string>
+  <string name="morphe_caption_appearance_editor_summary">Adjust izmēru, krāsas un divvalodu stilus</string>
+  <string name="morphe_caption_appearance_default_opacity">Izmantot noklūstīgo caurspīdumu</string>
+  <string name="morphe_caption_appearance_opacity">Caurspīdīgums</string>
+  <string name="morphe_caption_appearance_shared_layout">Kopīgs izkārtojums</string>
+  <string name="morphe_caption_appearance_bottom">Apakšdaļa</string>
+  <string name="morphe_caption_appearance_top">Augšdaļa</string>
+  <string name="morphe_caption_appearance_accessibility_override">Pārrakstīts ar Android titru iestatījumiem.</string>
+  <string name="morphe_caption_appearance_auto_save">Izmaiņas tiek saglabātas automātiski</string>
+  <string name="morphe_caption_appearance_reset_primary">Atiestatīt galveno stilu</string>
+  <string name="morphe_caption_appearance_reset_secondary">Atiestatīt sekundāro stilu</string>
+  <string name="morphe_caption_appearance_reset_bilingual">Atiestatīt visu divvalodu profilu</string>
+  <string name="morphe_caption_appearance_reset_single">Atiestatīt vienu profilu</string>
+  <string name="morphe_caption_appearance_reset_primary_detail">Atjaunot galvenā teksta, izmēra, rindu fona un malas noklājuma noklājuma vērtības. Kopīgie iestatījumi un sekundārais izskats paliek nemainīti.</string>
+  <string name="morphe_caption_appearance_reset_secondary_detail">Atjaunojiet sekundārā teksta, izmēra, rindas fona un malas noklājuma privātkumus. Kopīgie iestatījumi un primārais izskats paliek nemainīti.</string>
+  <string name="morphe_caption_appearance_reset_profile_detail">Atjaunojiet visus šī profila iestatījumus uz noklājuma vērtībām.</string>
+  <string name="morphe_caption_appearance_shared_window">Loga fons (kopīgs)</string>
+  <string name="morphe_caption_appearance_matches_primary">Saskanīgs ar primāro (%s)</string>
+  <string name="morphe_caption_appearance_matches_primary_style">Saskanīgs ar primāro stilu</string>
+  <string name="morphe_caption_appearance_edge_default_detail">Noklājums (izmantot oriģinālo malu)</string>
+  <string name="morphe_caption_appearance_font">Fontu grupa</string>
+  <string name="morphe_caption_appearance_text_color">Teksta krāsa</string>
+  <string name="morphe_caption_appearance_text_opacity">Teksta caurspīdums</string>
+  <string name="morphe_caption_appearance_line_color">Līnijas fona krāsa</string>
+  <string name="morphe_caption_appearance_line_opacity">Līnijas fona caurskumstums</string>
+  <string name="morphe_caption_appearance_window_color">Loga fona krāsa</string>
+  <string name="morphe_caption_appearance_window_opacity">Loga fona caurskumstums</string>
+  <string name="morphe_caption_appearance_shadow">Malas efekts</string>
+  <string name="morphe_caption_appearance_shadow_color">Malas krāsa</string>
+  <string name="morphe_caption_appearance_outline">Kontūra</string>
+  <string name="morphe_caption_appearance_text_group">Teksts</string>
+  <string name="morphe_caption_appearance_line_group">Līnijas fons</string>
+  <string name="morphe_caption_appearance_window_group">Loga fons</string>
+  <string name="morphe_caption_appearance_edge_group">Teksta mala</string>
+  <string name="morphe_caption_appearance_inherit">Mantīt</string>
+  <string name="morphe_caption_appearance_default">Noklusējuma</string>
+  <string name="morphe_caption_appearance_sans_serif">Bez serifiem</string>
+  <string name="morphe_caption_appearance_serif">Ar serifiem</string>
+  <string name="morphe_caption_appearance_monospace">Monospace</string>
+  <string name="morphe_caption_appearance_condensed">Kondensēts</string>
+  <string name="morphe_caption_appearance_hard_shadow">Asa ēna</string>
+  <string name="morphe_caption_appearance_soft_shadow">Mīksta ēna</string>
+  <string name="morphe_caption_appearance_white">Balta</string>
+  <string name="morphe_caption_appearance_black">Mēla</string>
+  <string name="morphe_caption_appearance_yellow">Dzeltena</string>
+  <string name="morphe_caption_appearance_cyan">Cjāna</string>
+  <string name="morphe_caption_appearance_green">Zaļa</string>
+  <string name="morphe_caption_appearance_red">Sarkana</string>
+  <string name="morphe_caption_appearance_blue">Zila</string>
+  <string name="morphe_caption_appearance_single">Vienas subtitles</string>
+  <string name="morphe_caption_preview_primary">Ezers šovakar ir mierigs.</string>
+  <string name="morphe_caption_preview_secondary">Ezers šovakar ir mierigs.</string>
+  <string name="morphe_caption_vertical_offset_title">Titru vertikālais novikšana</string>
+  <string name="morphe_caption_vertical_offset_summary">Pozitīvās vērtības paceļ titrus parastajā s يرātājā. Atiestatīšana atgriezen oriģinālo pozīciju</string>
   <!-- layout.captions.copyTranscriptPatch -->
-  <string name="morphe_captions_in_pip_title">Rādīt titrus attēlā attēlā</string>
+  <string name="morphe_captions_in_pip_title">Titri attēlā attēla režīmB</string>
+  <string name="morphe_captions_about_export_title">Transkripta eksportēšana</string>
+  <string name="morphe_captions_about_export_summary">"Sadaļā \"Kārtība\" iespējojiet \"Kopēt transkriptu\", pēc tam atveriet video transkriptu paneli. \"Kopēt\" novieto tekstu starukopētāja plātnē; \"Eksportēt\" saglabā TXT, SRT vai WebVTT failu, izmantojot Android dokumentu izvēles logu.
+
+Transkripts jābūt pieejamam. SRT un WebVTT izmanto pieejamos laika zīmju intervālus; eksportētie faili neat reproducing visus vizuālos izdevēja efektus."</string>
   <string name="morphe_copy_transcript_title">Kopēt transkriptu</string>
+  <string name="morphe_copy_transcript_summary">Pievieno pogu transkriptu panelei, kas kopē transkriptu tajā valodā, kurā panele tiek atvērta. Lai mainītu kopēšanas iespējas un valodu, ilgi nospiediet pogu</string>
   <string name="morphe_copy_transcript_copied">Transkripcija kopēta starpliktuvē</string>
   <string name="morphe_copy_transcript_empty">Transkripcija nav pieejama</string>
   <string name="morphe_copy_transcript_error">Neizdevās kopēt transkripciju</string>
@@ -677,18 +843,69 @@ Jānorāda subtitru sīkfaili"</string>
   <string name="morphe_copy_transcript_timestamps_summary">Katra kopētas transkripcijas rinda sākas ar tās laika zīmi</string>
   <string name="morphe_copy_transcript_chapters_title">Iekļaut nodaļas</string>
   <string name="morphe_copy_transcript_chapters_summary">Kopētajam transkriptam pirms rindām ir norādīts katras nodaļas nosaukums</string>
+  <string name="morphe_copy_transcript_language_title">Valoda</string>
+  <string name="morphe_copy_transcript_auto_generated">%s (automātiski ģenerēts)</string>
   <!-- layout.captions.preferredCaptionLanguagePatch -->
   <string name="morphe_preferred_caption_language_title">Preferredtā subtitru valoda</string>
-  <string name="morphe_preferred_caption_language_summary">Katrajam video automātiski izvēlas titru valodu</string>
+  <string name="morphe_preferred_caption_language_summary">Izvēlas atbilstošu izspuri, ja titri ir iespējoti. Ja atbilstoša izspure nav pieejama, var izmantot automātisko tulkošanu</string>
   <string name="morphe_preferred_caption_language_entry_off">Izslēgts</string>
+  <string name="morphe_caption_original_language">Oriģinālā video valoda</string>
+  <string name="morphe_caption_video_language">Video valoda</string>
+  <string name="morphe_caption_fallback_language_1_title">Otrās prioritātes valoda</string>
+  <string name="morphe_caption_fallback_language_2_title">Trešās prioritātes valoda</string>
+  <string name="morphe_caption_fallback_language_summary">Vienvalodīgiem tituliem mēģiniet atrast atbilstošas izsegas prioritātes secībā pirms automātiskā tulkošanas</string>
+  <string name="morphe_caption_favorite_language_1_title">Pirmā iecienītākā titulu valoda</string>
+  <string name="morphe_caption_favorite_language_2_title">Otrā iecienītākā titulu valoda</string>
+  <string name="morphe_caption_favorite_language_3_title">Trešā iecienītākā titulu valoda</string>
+  <string name="morphe_caption_favorite_language_summary">Pārvieto pieejamo valodu uz Auto-tulkošanas izvēlnes augšgalā</string>
+  <string name="morphe_caption_show_recent_languages_title">Rādīt nesen izvēlētās titulu valodas</string>
+  <string name="morphe_caption_show_recent_languages_summary">Auto-tulkošanas izvēlnē pēc iecienītākajām valodām rāda līdz pat piecim manuāli izvēlētām valodām</string>
+  <string name="morphe_caption_language_order_title">Preferred valodas</string>
+  <string name="morphe_caption_language_order_empty">Valodu izvēlas YouTube</string>
+  <string name="morphe_caption_favorites_title">Mīļākās valodas</string>
+  <string name="morphe_caption_favorites_empty">Nav mīļāko valodu</string>
+  <string name="morphe_caption_language_add">Pievienot valodu</string>
+  <string name="morphe_caption_language_up">Pārvietot uz augšu</string>
+  <string name="morphe_caption_language_down">Pārvietot uz leju</string>
+  <string name="morphe_caption_language_remove">Noņemt</string>
+  <string name="morphe_caption_language_separator">", "</string>
+  <string name="morphe_caption_translation_menu_title">Autotulkošanas izvēlne</string>
+  <string name="morphe_caption_translation_menu_summary">Mīļākās, nesen izmantotas un papildu valodas</string>
+  <string name="morphe_caption_translation_menu_options">Izvēlnes opcijas</string>
+  <string name="morphe_caption_translation_menu_recent">Rādīt nesen izmantotas valodas</string>
+  <string name="morphe_caption_translation_menu_additional">Rādīt vairāk valodu</string>
+  <string name="morphe_caption_favorites_add">Pievienot izlasei</string>
+  <string name="morphe_caption_language_search">Meklēt valodas</string>
+  <string name="morphe_caption_language_app">Lietotnes valoda</string>
+  <string name="morphe_caption_language_selected">Atlasītie valodas</string>
+  <string name="morphe_caption_language_no_matches">Nekādas atbilstošas valodas</string>
+  <string name="morphe_caption_language_drag">Velciet, lai mainītu %s secību</string>
+  <string name="morphe_caption_language_action">%1$s: %2$s</string>
+  <string name="morphe_caption_language_priority_hint">Tiek izmantota jūsu pirmā pieejamā valoda.</string>
+  <string name="morphe_caption_language_available">Pieejamās valodas</string>
+  <string name="morphe_caption_language_limit">Līdz %d valodām. Noņemiet vienu, lai pievienotu citu.</string>
+  <string name="morphe_caption_language_modes">Valodas režīmi</string>
+  <string name="morphe_caption_language_priority_row">Prioritāte %1$d, %2$s</string>
+  <string name="morphe_caption_language_unsaved_title">Nesaglābātas izmaiņas</string>
+  <string name="morphe_caption_language_unsaved_message">Atgriezties, neglabājot savas valodas preferences?</string>
+  <string name="morphe_caption_language_discard">Atmest izmaiņas</string>
+  <string name="morphe_caption_menu_favorites_summary">Favorīti: %s</string>
+  <string name="morphe_caption_menu_recent_enabled">Jaunākās valodas ieslēgtas</string>
+  <string name="morphe_caption_menu_additional_enabled">Citi valodas ieslēgtas</string>
+  <string name="morphe_caption_menu_default">Standarta YouTube izvēlne</string>
   <!-- layout.captions.stableCaptionBlocksPatch -->
   <string name="morphe_caption_block_translation_failed">Daži titru tulkojumi nav pieejami. Rāda pieejamos titrus.</string>
   <string name="morphe_caption_blocks_too_large">Abas titru valodas neiekļaujas šajā atskaņotājā. Rāda galveno valodu.</string>
   <string name="morphe_dual_captions_enabled_title">Divvalodīgi titri</string>
-  <string name="morphe_secondary_caption_language_title">Sekundārā titru valoda</string>
-  <string name="morphe_secondary_caption_language_summary">Rāda otru valodu kopā ar titriem un pievieno divvalodīgu titru pārslēgēju titru izvēlnei</string>
+  <string name="morphe_secondary_caption_language_title">Sekundārā valoda</string>
+  <string name="morphe_secondary_caption_language_summary">Izvēloties valodu, ieslēdziet divvalodu titrus spēlētāja Titru izvēlnē. Augšupielādētie trekā saglabā savu izvietojumu un stilus. Ja titrus tulko ārējs pakalpojums, lietotne nosūta titru tekstu šim pakalpojumam.</string>
   <string name="morphe_stable_caption_blocks_title">Stabili titru bloki</string>
-  <string name="morphe_stable_caption_blocks_summary">Grupēt vienvalodīgus automātiskos titrus stabilos, lasāmos blokos. Divvalodīgi titri vienmēr izmanto blokus. Daži vārdi var parādīties pirms to izrunāšanas</string>
+  <string name="morphe_stable_caption_blocks_summary">Rādīt automātiskos titrus kā pilnus blokus</string>
+  <string name="morphe_caption_secondary_picker_hint">Izvēlieties otro subtitru valodu. Atskaite laikā atveriet spelēkļa izvēlni \"Titri\" un ieslēdziet divvalodīgus titrus.</string>
+  <string name="morphe_caption_secondary_status_preparing">Sagatavojam otrus titrus…</string>
+  <string name="morphe_caption_secondary_status_unavailable">Otri titri nav pieejami</string>
+  <string name="morphe_caption_secondary_status_retry">Otrā titru tulkojuma pašlaik nav pieejams</string>
+  <string name="morphe_caption_secondary_menu_hint">Iesaɪcinājuma izvēlnē ieslēdz divvalodīgos titrus.</string>
   <!-- layout.captions.transcriptPatch -->
   <string name="morphe_fix_transcript_title">Labot transkriptu</string>
   <string name="morphe_fix_transcript_summary">Novērš priekšnosacību pārbaudes kļūdu, kas var traucēt transkripcijas ielādei</string>
@@ -854,14 +1071,8 @@ Automašīnas izkārtojums
 • Shorts tiek atvērti parastajā atskaņotājā
 • Tiek rādīta vecā video rīkjosla, kas nav salocīta"</string>
   <string name="morphe_change_form_factor_car_display_title">Autolatvuma izkārtojums automašīnu displejos</string>
-  <string name="morphe_change_form_factor_car_display_summary_on">Autolatvuma izkārtojums tiek izmantots, ja YouTube tiek rādīts automašīnas displejā, piemēram, izmantojot Android Auto vai DriveDeck</string>
-  <string name="morphe_change_form_factor_car_display_summary_off">Autolatvuma izkārtojums automašīnu displejos netiek izmantots</string>
   <string name="morphe_change_form_factor_car_display_any_title">Izmantot jebkurā ārējā displejā</string>
-  <string name="morphe_change_form_factor_car_display_any_summary_on">Jebkurš cits displejs, izņemot tālruņa ekrānu, tiek uzskatīts par automašīnas displeju, ieskaitot televizoru vai monitoru</string>
-  <string name="morphe_change_form_factor_car_display_any_summary_off">"Automašīnas displejus Android Auto atpazīst pēc displeja vārdiem un automašīnas lietotāja saskarnes režīma. Android 15 un jaunākajās versijās arī ekrāna spoguļošana, ko nodrošina DriveDeck, Gearslip, graphene-auto vai MyCar, tiek uzskatīta par automašīnas displeju"</string>
   <string name="morphe_change_form_factor_car_display_hide_navigation_bar_title">Automātiski slēpt navigācijas joslu automašīnas displenos</string>
-  <string name="morphe_change_form_factor_car_display_hide_navigation_bar_summary_on">Navigācijas josla automašīnas displenā tiek slēpta, ja tā kādu brīdi netiek izmantota. Lai to rādītu, velciet uz augšu no apakšējās malas</string>
-  <string name="morphe_change_form_factor_car_display_hide_navigation_bar_summary_off">Navigācijas josla automašīnas displenos vienmēr ir redzama</string>
   <string name="morphe_change_form_factor_car_display_hide_navigation_bar_delay_title">Automātiskā slēgšanas aizture</string>
   <string name="morphe_change_form_factor_car_display_hide_navigation_bar_delay_summary">Cik ilgi navigācijas josla paliek redzama pēc tās parādīšanās vai pieskaršanās</string>
   <!-- layout.hide.ambientmode.ambientModePatch -->
@@ -1148,6 +1359,28 @@ Atslēgvārdi var būt jebkurš teksts, kas redzams video nosaukumos. Atslēgvā
   <string name="morphe_hide_stats_hidden_24h_reset_title">Atstatīt pēdējo 24 stundu skaitītāju?</string>
   <string name="morphe_hide_stats_hidden_all_title">Slēpti video, kopā</string>
   <string name="morphe_hide_stats_hidden_all_reset_title">Atstatīt visu laika skaitītāju?</string>
+  <string name="morphe_unwatched_videos_screen_title">Neskatīti video</string>
+  <string name="morphe_unwatched_videos_screen_summary">Filtrēt skatītos video un izvēlēties, kur rādīt rīkjoslējas pārslēgēju</string>
+  <string name="morphe_hide_watched_videos_title">Slēpt skatītos video</string>
+  <string name="morphe_hide_watched_videos_summary">Slēpt video, whose skatīšanās progress sasniedz izvēlēto procentu</string>
+  <string name="morphe_watched_video_percentage_title">Skatīto procentu</string>
+  <string name="morphe_watched_video_percentage_summary">Minimālais skatīšanas progress, lai video tiktu uzskaitīts kā noskatīts</string>
+  <string name="morphe_unwatched_videos_button_title">Rādīt rīkspane toggle</string>
+  <string name="morphe_unwatched_videos_button_summary">Pārslēdzieties starp visiem video un neskatītiem video no rīkspanes</string>
+  <string name="morphe_unwatched_videos_screens_title">Rādīt pārslēdzēju un iespaigot filtrēšanu</string>
+  <string name="morphe_unwatched_videos_home_title">Sākums</string>
+  <string name="morphe_unwatched_videos_subscriptions_title">Abonementi</string>
+  <string name="morphe_unwatched_videos_search_title">Meklēšanas rezultāti</string>
+  <string name="morphe_unwatched_videos_channels_title">Kanālu lapas</string>
+  <string name="morphe_unwatched_videos_about_category_title">Par neskatītiem video</string>
+  <string name="morphe_unwatched_videos_about_summary">"Video tiek slēpti pēc to miniaturu skatīšanas progressa sūkrīša
+Video bez progressa sūkrīša vienmēr tiek rādīti. Shorts, saraksti un miksi netiek slēgti
+Atlasītie ekrāni ir filtrēti un rāda rīkspanes pārslēdzēju
+Rīkspanes pārslēdzējs pārlādē lapu. Pēc filtra maiņas šeit atsvaidziniet vai atveriet lapu pårlēni, lai to filtrētu"</string>
+  <string name="morphe_unwatched_videos_show_all">Rādīt visus video</string>
+  <string name="morphe_unwatched_videos_chip">Neskatīti</string>
+  <string name="morphe_unwatched_videos_show_unwatched">Rādīt neskatītus video</string>
+  <string name="morphe_unwatched_videos_refresh">Atsvaidziniet vai atveriet šo lapu no jauna, lai pielidētu video filtru</string>
   <string name="morphe_hide_videos_by_duration_screen_title">Ilguma filtrs</string>
   <string name="morphe_hide_videos_by_duration_screen_summary">Slēpt video plūsmēs un meklēšanā, kas ir pārāk īsi vai pārāk gari</string>
   <string name="morphe_hide_videos_by_duration_about_summary">"Sākums / Abonementi / Meklēšana tiek filtrēti, lai slēptu video pēc to ilguma
@@ -2213,4 +2446,9 @@ Pieskarieties šeit, lai atvērtu OpenRouter.ai"</string>
   <string name="morphe_tablet">Planše</string>
   <!-- 'Watch later' should be translated using the same localized wording YouTube displays for the playlist. -->
   <string name="morphe_watch_later">Skatīt vēlāk</string>
+  <string name="morphe_get_caption_cookies_loading">Tiek izvietoti titru sīkfaili…</string>
+  <string name="morphe_export_transcript_title">Saglabāt transkriptu</string>
+  <string name="morphe_export_transcript_saved">Transkripts saglabāts</string>
+  <string name="morphe_export_transcript_error">Transkriptu neizdevās saglabāt</string>
+  <string name="morphe_captions_about_community_ass_summary">ASS/SSA kopienas izseki izmanto libass autora veidotiem stiliem un animācijām. To izkārtojums seko skriptam, nevis parastajām izskata vadības ierīcēm. Trūkstoši fonti var mainīt rezultātu. Ja natīvās bibliotēkas nevar ielādēt, piemēram, dažnās root instalācijās, šīs izsekes netiek uzskaitītas.</string>
 </resources>

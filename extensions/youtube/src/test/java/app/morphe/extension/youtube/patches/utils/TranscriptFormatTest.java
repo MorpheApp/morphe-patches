@@ -14,7 +14,7 @@ import org.junit.Test;
 import java.util.List;
 
 import app.morphe.extension.youtube.patches.utils.TranscriptFormat.Chapter;
-import app.morphe.extension.youtube.patches.utils.requests.CaptionTrackRequest.Line;
+import app.morphe.extension.youtube.patches.captions.CaptionTrackRequest.Line;
 
 public class TranscriptFormatTest {
 

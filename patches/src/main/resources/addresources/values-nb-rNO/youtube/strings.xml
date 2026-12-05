@@ -635,12 +635,28 @@ For å få tilgang til Innstillinger, aktiver Innstillinger-knappen via Navigasj
   <string name="morphe_player_control_buttons_background_opacity_title">Bakgrunnsopasitet for kontrollknapper</string>
   <string name="morphe_player_control_buttons_background_opacity_summary">Juster opasiteten til bakgrunnen bak avspillerens kontrollknapper og tidslinjen (0 er usynlig, 100 er solid)</string>
   <!-- layout.captions.autoCaptionsPatch -->
-  <string name="morphe_auto_captions_style_title">Automatisk undertekst-synlighet</string>
+  <string name="morphe_auto_captions_style_title">Automatiske undertekster</string>
   <string name="morphe_auto_captions_style_entry_default">Standard</string>
   <string name="morphe_auto_captions_style_entry_1">Alltid vis</string>
   <string name="morphe_auto_captions_style_entry_2">Aldri vis</string>
   <string name="morphe_auto_captions_style_entry_3">Vis når den er dempet</string>
   <string name="morphe_auto_captions_style_entry_4">Vises når dempet</string>
+  <string name="morphe_caption_known_audio_languages_title">Kjente språk</string>
+  <string name="morphe_caption_known_audio_languages_summary">Skjul automatiske tekstinger for språk du forstår.</string>
+  <string name="morphe_auto_captions_style_summary">Valg av modus gjelder for både videoer og Shorts. Hver av dem husker senere endringer i teksting separat.</string>
+  <string name="morphe_caption_shorts_mode_migrated">Shorts bruker nå denne modusen frem til du gjør et valg om teksting.</string>
+  <string name="morphe_shorts_auto_captions_style_title">Synlighet for automatiske tekstinger i Shorts</string>
+  <string name="morphe_shorts_auto_captions_style_entry_inherit">Det samme som for vanlige videoer</string>
+  <string name="morphe_caption_known_languages_empty">Ingen kjente språk er valgt</string>
+  <string name="morphe_caption_reset_cc_title">Tilbakestill manuelle valg for teksting</string>
+  <string name="morphe_caption_reset_cc_summary">Glem det lagrede valget for på eller av, og gå tilbake til gjeldende synlighetsmodus</string>
+  <string name="morphe_caption_reset_watch_cc">Glem valg for videoer</string>
+  <string name="morphe_caption_reset_shorts_cc">Glem valg for Shorts</string>
+  <string name="morphe_caption_visibility_reset_hint">Ved å endre modusen slettes lagrede manuelle valg for teksting for videoer og Shorts.</string>
+  <string name="morphe_caption_known_picker_hint">Skjul automatiske tekstinger når lyden er på et språk du velger her.</string>
+  <string name="morphe_caption_reset_cc_empty">Ingen manuelle valg for teksting er lagret</string>
+  <string name="morphe_caption_reset_watch_done">Videoer bruker gjeldende synlighetsmodus for teksting</string>
+  <string name="morphe_caption_reset_shorts_done">Shorts bruker gjeldende synlighetsmodus for teksting</string>
   <!-- layout.captions.autoTranslateCaptionsPatch -->
   <string name="morphe_auto_translate_additional_languages_title">Ytterligere språk for automatisk oversettelse</string>
   <string name="morphe_auto_translate_additional_languages_summary">Legger til flere språk i menyen for automatisk oversettelse</string>
@@ -662,12 +678,162 @@ For å få tilgang til Innstillinger, aktiver Innstillinger-knappen via Navigasj
   <string name="morphe_captions_advanced_summary">Alternativer for informasjonskapsler og transkripsjon</string>
   <string name="morphe_captions_languages_title">Språk og oversettelse</string>
   <string name="morphe_captions_presentation_title">Utseende og oppførsel</string>
+  <string name="morphe_caption_visibility_group_title">Synlighet</string>
+  <string name="morphe_caption_languages_group_title">Språk</string>
+  <string name="morphe_caption_visibility_explanation">Gjelder for videoer og Shorts. Manuelle CC-valg huskes separat og har prioritet frem til du endrer denne modusen.</string>
+  <string name="morphe_community_captions_title">Aktiver fellesteksting</string>
+  <string name="morphe_community_captions_summary">Sender gjeldende YouTube-video-ID til NekoCap for å finne offentlige undertekster. Undertekstinnhold hentes kun når du velger et spor.</string>
+  <string name="morphe_community_captions_provider">NekoCap</string>
+  <string name="morphe_community_captions_track">%1$s · %2$s\n%3$s · %4$d liker</string>
+  <string name="morphe_community_captions_unknown_author">Ukjent oversetter</string>
+  <string name="morphe_community_captions_verified">Verifisert</string>
+  <string name="morphe_community_captions_unverified">Uverifisert</string>
+  <string name="morphe_community_captions_active">NekoCap · %1$s</string>
+  <string name="morphe_community_captions_selected">Valgt · %1$s</string>
+  <string name="morphe_community_captions_no_video">Aktiver fellesskapsteksting og åpne en video i videospilleren.</string>
+  <string name="morphe_community_captions_no_tracks">Ingen NekoCap-spor er tilgjengelige ennå. Vent på oppdagelse og prøv igjen.</string>
+  <string name="morphe_community_captions_off">Slå av NekoCap</string>
+  <string name="morphe_community_captions_loading">Laster fellesskapstekster…</string>
+  <string name="morphe_community_captions_raw_format">Dette NekoCap-sporet bruker et understøttet filformat for undertekster. De gjeldende undertekstene vil bli beholdt.</string>
+  <string name="morphe_community_captions_error">Kunne ikke laste inn fellesskapsundertekster. De gjeldende undertekstene vil bli beholdt.</string>
+  <string name="morphe_community_captions_ready">Fellesskapsundertekster er angitt for denne videoen</string>
+  <string name="morphe_captions_about_visibility_title">Automatisk synlighet</string>
+  <string name="morphe_captions_about_visibility_summary">"Velg om undertekster skal følge YouTube, alltid vises, holdes av, eller kun vises når lyden er dempet eller lyden er på.
+
+Dine manuelle CC-valg har prioritet og huskes separat for Watch og Shorts. Bruk Tilbakestill manuelle undertekstvalg for å slette et av de lagrede valgene uten å endre den automatiske modusen. Ved å velge en annen modus slettes begge lagrede valgene."</string>
+  <string name="morphe_captions_about_languages_title">Språkinnstillinger</string>
+  <string name="morphe_captions_about_languages_summary">"Sorter foretrukne språk etter prioritet. Det første tilgjengelige valget brukes. App-språket følger gjeldende app-språk; originalt videospråk følger videoen i stedet for et fast språk.
+
+Kjente språk skjuler automatisk aktiverte undertekster når det gjeldende lydspråket bekreftes som et språk du forstår. Dette inkluderer støttet dubbet lyd.
+
+Bruk menyen for auto-oversettelse for å sortere favoritter og velge om nylige eller ytterligere språk skal vises. Lagre språkendringene dine før du går ut."</string>
+  <string name="morphe_captions_about_bilingual_title">Tospråklige undertekster</string>
+  <string name="morphe_captions_about_bilingual_summary">"Velg et sekundært språk, og slå deretter på tospråklige undertekster i videoens meny for undertekster. Begge trinnene er nødvendige for å vise to språk.
+
+Et opplastet spor eller en YouTube-oversettelse brukes der det er tilgjengelig. Opplastede spor beholder timingen og stilene sine. En ekstern oversettelsesleverandør kan også levere det andre språket; dette sender undertekstteksten til den valgte tjenesten.
+
+Statusmeldinger gir deg beskjed når det andre språket klargjøres eller ikke er tilgjengelig."</string>
+  <string name="morphe_captions_about_stable_title">Stabile undertekstblokker</string>
+  <string name="morphe_captions_about_stable_summary">"Aktiver stabile undertekstblokker for å lese støttede automatiske undertekster i komplette blokker i stedet for fragmenter som endres ofte. Blokker følger den opprinnelige timingen for undertekstene, også etter spoling.
+
+Der timingen tillater det, får blokkene plass på to linjer uten at tekst fjernes eller den valgte skriftstørrelsen reduseres. Opplastede undertekster beholder sitt opprinnelige oppsett."</string>
+  <string name="morphe_captions_about_appearance_title">Utseende og oppsett</string>
+  <string name="morphe_captions_about_appearance_summary">"Åpne Tilpass undertekster, eller Størrelse og stil i avspillerstien. Endringer lagres automatisk. Enkelt- og tospråklige profiler er uavhengige. I tospråklig modus kan du bruke en felles stil eller tilpasse primær og sekundær hver for seg; avstand og visningsrekkefølge forblir felles.
+
+Juster størrelse, skrifttype, farger, ugjennomsiktighet, tekstkanter og bakgrunner. Automatisk bredde velger en lesbar bredde for støttede stabile blokker; manuell bredde angir en maksimumsbredde. Automatisk posisjon opprettholder avspillerens plassering. Manuell posisjon flytter vanlige undertekster innenfor avspillerens trygge område, inkludert svarte stolper i fullskjerm. Ved å slå av en automatisk kontroll gjenopprettes den siste manuelle verdien.
+
+Androids tilgjengelighetsinnstillinger og bevisst plassering fra utgiveren kan ha prioritet. Tilbakestill lar deg velge riktig omfang for profilen din."</string>
+  <string name="morphe_captions_about_publisher_title">Utgivers formatering</string>
+  <string name="morphe_captions_about_publisher_summary">"Støttede opplastede undertekster beholder skrifttyper, relative tekststørrelser, farger, gjennomsiktighet, bakgrunner, tekstkanter og plassering, inkludert forskjeller innenfor en linje. Ruby-lesinger, vertikal tekst, roterte tegn og tettpakket tekst bevares for støttede kombinasjoner.
+
+Karaoke- og animasjonsendringer følger tidspunktet som er oppgitt med undertekstene. Kombinasjoner som ikke støttes, bruker avspillerens opprinnelige gjengivelse eller et lesbart alternativ."</string>
+  <string name="morphe_captions_about_playback_title">Avspillingsmoduser</string>
+  <string name="morphe_captions_about_playback_summary">"Undertekster følger spilleren når du spoler eller bytter til fullskjerm. Støtte for minispiller avhenger av YouTube-versjonen. Aktiver undertekster i bilde-i-bilde for støttet PiP-avspilling.
+
+En kompakt spiller viser kanskje bare det primære språket hvis begge språkene ikke får plass."</string>
+  <string name="morphe_captions_about_limitations_title">Begrensninger</string>
+  <string name="morphe_captions_about_limitations_summary">"Tilgjengeligheten av undertekster og oversettelser avhenger av videoen og den valgte tjenesten. Det andre språket kan bruke tid på å vises, eller kan være utilgjengelig.
+
+Stabile blokker kan overstige to linjer eller gå tilbake til spillerens originale undertekster når timing, plass eller spor-kapasitet hindrer trygg gruppering.
+
+Noen overlappende lag, kanteffekter, vindusrammer og avansert typografi er bare delvis støttet. Tilgjengelige funksjoner avhenger også av YouTube-versjonen og avspillingsmodus."</string>
+  <string name="morphe_captions_about_community_title">Undertekster fra fellesskapet</string>
+  <string name="morphe_captions_about_community_summary">"Aktiver undertekster fra fellesskapet for å finne offentlige spor på NekoCap ved hjelp av gjeldende video-ID. Når spor blir funnet, vises NekoCap i videoens meny for undertekster. Sjekk språk og oversetter, og velg deretter et spor for å laste det ned og spille det av.
+
+Undertekster fra fellesskapet spilles av i takt med videoen selv når YouTube CC er av eller ingen YouTube-undertekstspor er tilgjengelig. Bruk Av eller Slå av NekoCap for å stoppe dem.
+
+Oppdagingsfunksjonen sender video-ID-en, ikke YouTube-informasjonskapsler eller kontoopplysninger. Undertekstinnhold lastes bare ned etter at du har valgt et spor. Denne eksperimentelle funksjonen er beregnet for Watch-spilleren og avhenger av tilgjengeligheten til NekoCap."</string>
   <!-- layout.captions.captionViewportPatch -->
   <string name="morphe_caption_scale_title">Tekstingsstørrelse</string>
   <string name="morphe_caption_scale_summary">Gjelder for teksting på ett eller to språk</string>
+  <string name="morphe_caption_appearance_group_title">Utseende og oppførsel</string>
+  <string name="morphe_caption_appearance_editor_title">Tilpass undertekster</string>
+  <string name="morphe_caption_width_title">Bredde</string>
+  <string name="morphe_caption_size_slider_title">Størrelse</string>
+  <string name="morphe_caption_position_slider_title">Posisjon</string>
+  <string name="morphe_caption_position_automatic">YouTube (automatisk)</string>
+  <string name="morphe_caption_appearance_style">Stil</string>
+  <string name="morphe_caption_appearance_style_summary">Eksplisitte Android-tekstingsstiler prioriteres. Farge og gjennomsiktighet kan arves separat.</string>
+  <string name="morphe_caption_appearance_back">Tilbake</string>
+  <string name="morphe_caption_appearance_layout">Oppsett</string>
+  <string name="morphe_caption_appearance_background">Bakgrunn</string>
+  <string name="morphe_caption_appearance_edge">Kant</string>
+  <string name="morphe_caption_appearance_profile_single">Enkelt</string>
+  <string name="morphe_caption_appearance_profile_bilingual">Tospråklig</string>
+  <string name="morphe_caption_appearance_primary">Primær</string>
+  <string name="morphe_caption_appearance_secondary">Sekundær</string>
+  <string name="morphe_caption_appearance_independent">Tilpass hvert språk</string>
+  <string name="morphe_caption_appearance_match_primary">Samsvar med primære undertekster</string>
+  <string name="morphe_caption_appearance_automatic_width">Automatisk bredde</string>
+  <string name="morphe_caption_appearance_automatic_position">Automatisk posisjon</string>
+  <string name="morphe_caption_appearance_gap">Mellomrom mellom språk (dp)</string>
+  <string name="morphe_caption_appearance_primary_below">Primær under</string>
+  <string name="morphe_caption_appearance_primary_above">Primær over</string>
+  <string name="morphe_caption_appearance_none">Ingen</string>
+  <string name="morphe_caption_appearance_accessibility">Androids preferanser for undertekster kan overstyre valgene dine her.</string>
+  <string name="morphe_caption_menu_appearance_title">Størrelse og stil</string>
+  <string name="morphe_caption_menu_appearance_summary">Juster størrelse, farger og stil på undertekster</string>
+  <string name="morphe_caption_appearance_editor_summary">Juster størrelse, farger og tospråklige stiler</string>
+  <string name="morphe_caption_appearance_default_opacity">Bruk standard gjennomsiktighet</string>
+  <string name="morphe_caption_appearance_opacity">Opasitet</string>
+  <string name="morphe_caption_appearance_shared_layout">Delt layout</string>
+  <string name="morphe_caption_appearance_bottom">Bunn</string>
+  <string name="morphe_caption_appearance_top">Topp</string>
+  <string name="morphe_caption_appearance_accessibility_override">Overstyres av Android-innstillinger for teksting.</string>
+  <string name="morphe_caption_appearance_auto_save">Endringer lagres automatisk</string>
+  <string name="morphe_caption_appearance_reset_primary">Nullstill primærstil</string>
+  <string name="morphe_caption_appearance_reset_secondary">Nullstill sekundærstil</string>
+  <string name="morphe_caption_appearance_reset_bilingual">Nullstill hele tospråklig profil</string>
+  <string name="morphe_caption_appearance_reset_single">Nullstill enkeltprofil</string>
+  <string name="morphe_caption_appearance_reset_primary_detail">Gjenopprett standardverdier for primærtekst, størrelse, linjebakgrunn og kant. Delte innstillinger og sekundært utseende forblir som de er.</string>
+  <string name="morphe_caption_appearance_reset_secondary_detail">Gjenopprett standardverdier for sekundærtekst, størrelse, linjebakgrunn og kant. Delte innstillinger og primært utseende forblir som de er.</string>
+  <string name="morphe_caption_appearance_reset_profile_detail">Gjenopprett alle innstillinger for denne profilen til standardverdiene.</string>
+  <string name="morphe_caption_appearance_shared_window">Vindusbakgrunn (delt)</string>
+  <string name="morphe_caption_appearance_matches_primary">Samsvarer med primær (%s)</string>
+  <string name="morphe_caption_appearance_matches_primary_style">Samsvarer med primær stil</string>
+  <string name="morphe_caption_appearance_edge_default_detail">Standard (bruk den opprinnelige kanten)</string>
+  <string name="morphe_caption_appearance_font">Skrifttypefamilie</string>
+  <string name="morphe_caption_appearance_text_color">Tekstfarge</string>
+  <string name="morphe_caption_appearance_text_opacity">Tekstopasitet</string>
+  <string name="morphe_caption_appearance_line_color">Bakgrunnsfarge for linje</string>
+  <string name="morphe_caption_appearance_line_opacity">Bakgrunnsopasitet for linje</string>
+  <string name="morphe_caption_appearance_window_color">Bakgrunnsfarge for vindu</string>
+  <string name="morphe_caption_appearance_window_opacity">Bakgrunnsopasitet for vindu</string>
+  <string name="morphe_caption_appearance_shadow">Kanteffekt</string>
+  <string name="morphe_caption_appearance_shadow_color">Kantfarge</string>
+  <string name="morphe_caption_appearance_outline">Omriss</string>
+  <string name="morphe_caption_appearance_text_group">Tekst</string>
+  <string name="morphe_caption_appearance_line_group">Linjebakgrunn</string>
+  <string name="morphe_caption_appearance_window_group">Vindusbakgrunn</string>
+  <string name="morphe_caption_appearance_edge_group">Tekstkant</string>
+  <string name="morphe_caption_appearance_inherit">Arv</string>
+  <string name="morphe_caption_appearance_default">Standard</string>
+  <string name="morphe_caption_appearance_sans_serif">Sans serif</string>
+  <string name="morphe_caption_appearance_serif">Serif</string>
+  <string name="morphe_caption_appearance_monospace">Monospace</string>
+  <string name="morphe_caption_appearance_condensed">Kondensert</string>
+  <string name="morphe_caption_appearance_hard_shadow">Hard skygge</string>
+  <string name="morphe_caption_appearance_soft_shadow">Myk skygge</string>
+  <string name="morphe_caption_appearance_white">Hvit</string>
+  <string name="morphe_caption_appearance_black">Svart</string>
+  <string name="morphe_caption_appearance_yellow">Gul</string>
+  <string name="morphe_caption_appearance_cyan">Cyan</string>
+  <string name="morphe_caption_appearance_green">Grønn</string>
+  <string name="morphe_caption_appearance_red">Rød</string>
+  <string name="morphe_caption_appearance_blue">Blå</string>
+  <string name="morphe_caption_appearance_single">Enkelte bildetekster</string>
+  <string name="morphe_caption_preview_primary">Innsjøen er blikkstille i morges.</string>
+  <string name="morphe_caption_preview_secondary">Innsjøen er rolig denne morgenen.</string>
+  <string name="morphe_caption_vertical_offset_title">Vertikal forskyvning av bildetekst</string>
+  <string name="morphe_caption_vertical_offset_summary">Positive verdier hever undertekster i den vanlige spilleren. Tilbakestill gjenoppretter den opprinnelige posisjonen</string>
   <!-- layout.captions.copyTranscriptPatch -->
-  <string name="morphe_captions_in_pip_title">Vis undertekster i bilde-i-bilde</string>
+  <string name="morphe_captions_in_pip_title">Undertekster i bilde-i-bilde</string>
+  <string name="morphe_captions_about_export_title">Eksporter transkripsjon</string>
+  <string name="morphe_captions_about_export_summary">"Aktiver Kopier transkripsjon under Avansert, og åpne deretter videoens transkripsjonspanel. Kopier legger tekst i utklippstavlen; Eksporter lagrer TXT, SRT eller WebVTT ved hjelp av Androids dokumentvelger.
+
+En transkripsjon må være tilgjengelig. SRT og WebVTT bruker tilgjengelige tidsstempler; eksporterte filer gjenskaper ikke alle visuelle utgivereffekter."</string>
   <string name="morphe_copy_transcript_title">Kopier transkripsjon</string>
+  <string name="morphe_copy_transcript_summary">Legger til en knapp i transkripsjonspanelet som kopierer transkripsjonen på det språket panelet åpnes med. Hold knappen nede for å endre alternativene og språket for én kopi</string>
   <string name="morphe_copy_transcript_copied">Transkripsjon kopiert til utklippstavlen</string>
   <string name="morphe_copy_transcript_empty">Ingen transkripsjon tilgjengelig</string>
   <string name="morphe_copy_transcript_error">Kunne ikke kopiere transkripsjon</string>
@@ -677,18 +843,69 @@ For å få tilgang til Innstillinger, aktiver Innstillinger-knappen via Navigasj
   <string name="morphe_copy_transcript_timestamps_summary">Hver linje i en kopiert transkripsjon starter med tidsstempel</string>
   <string name="morphe_copy_transcript_chapters_title">Inkluder kapitler</string>
   <string name="morphe_copy_transcript_chapters_summary">En kopiert transkripsjon har tittelen på hvert kapittel før linjene</string>
+  <string name="morphe_copy_transcript_language_title">Språk</string>
+  <string name="morphe_copy_transcript_auto_generated">%s (autogenerert)</string>
   <!-- layout.captions.preferredCaptionLanguagePatch -->
   <string name="morphe_preferred_caption_language_title">Foretrukket undertekstspråk</string>
-  <string name="morphe_preferred_caption_language_summary">Velger automatisk et språk for undertekster for hver video</string>
+  <string name="morphe_preferred_caption_language_summary">Velger et samsvarende spor når undertekster er aktivert. Kan bruke automatisk oversettelse hvis et samsvarende spor ikke er tilgjengelig</string>
   <string name="morphe_preferred_caption_language_entry_off">Av</string>
+  <string name="morphe_caption_original_language">Opprinnelig videospråk</string>
+  <string name="morphe_caption_video_language">Videospråk</string>
+  <string name="morphe_caption_fallback_language_1_title">Språk med andre prioritet</string>
+  <string name="morphe_caption_fallback_language_2_title">Tredje prioritetsspråk</string>
+  <string name="morphe_caption_fallback_language_summary">For undertekster på ett språk, prøv å matche spor i prioritert rekkefølge før automatisk oversettelse</string>
+  <string name="morphe_caption_favorite_language_1_title">Første foretrukne undertekstspråk</string>
+  <string name="morphe_caption_favorite_language_2_title">Andre foretrukne undertekstspråk</string>
+  <string name="morphe_caption_favorite_language_3_title">Tredje foretrukne undertekstspråk</string>
+  <string name="morphe_caption_favorite_language_summary">Flytter et tilgjengelig språk til toppen av menyen for automatisk oversettelse</string>
+  <string name="morphe_caption_show_recent_languages_title">Vis nylig valgte undertekstspråk</string>
+  <string name="morphe_caption_show_recent_languages_summary">Viser opptil fem manuelt valgte språk etter favoritter i menyen for automatisk oversettelse</string>
+  <string name="morphe_caption_language_order_title">Foretrukne språk</string>
+  <string name="morphe_caption_language_order_empty">YouTube velger språket</string>
+  <string name="morphe_caption_favorites_title">Favorittspråk</string>
+  <string name="morphe_caption_favorites_empty">Ingen favorittspråk</string>
+  <string name="morphe_caption_language_add">Legg til språk</string>
+  <string name="morphe_caption_language_up">Flytt opp</string>
+  <string name="morphe_caption_language_down">Flytt ned</string>
+  <string name="morphe_caption_language_remove">Fjern</string>
+  <string name="morphe_caption_language_separator">", "</string>
+  <string name="morphe_caption_translation_menu_title">Meny for automatisk oversettelse</string>
+  <string name="morphe_caption_translation_menu_summary">Favoritter, nylige språk og tilleggsspråk</string>
+  <string name="morphe_caption_translation_menu_options">Menyvalg</string>
+  <string name="morphe_caption_translation_menu_recent">Vis nylige språk</string>
+  <string name="morphe_caption_translation_menu_additional">Vis flere språk</string>
+  <string name="morphe_caption_favorites_add">Legg til favoritt</string>
+  <string name="morphe_caption_language_search">Søk etter språk</string>
+  <string name="morphe_caption_language_app">App-språk</string>
+  <string name="morphe_caption_language_selected">Valgte språk</string>
+  <string name="morphe_caption_language_no_matches">Ingen samsvarende språk</string>
+  <string name="morphe_caption_language_drag">Dra for å endre rekkefølge på %s</string>
+  <string name="morphe_caption_language_action">%1$s: %2$s</string>
+  <string name="morphe_caption_language_priority_hint">Det første tilgjengelige språket brukes.</string>
+  <string name="morphe_caption_language_available">Tilgjengelige språk</string>
+  <string name="morphe_caption_language_limit">Opptil %d språk. Fjern ett for å legge til et annet.</string>
+  <string name="morphe_caption_language_modes">Språkmoduser</string>
+  <string name="morphe_caption_language_priority_row">Prioritet %1$d, %2$s</string>
+  <string name="morphe_caption_language_unsaved_title">Ulagrede endringer</string>
+  <string name="morphe_caption_language_unsaved_message">Gå tilbake uten å lagre språkinnstillingene dine?</string>
+  <string name="morphe_caption_language_discard">Forkast endringer</string>
+  <string name="morphe_caption_menu_favorites_summary">Favoritter: %s</string>
+  <string name="morphe_caption_menu_recent_enabled">Nylige språk på</string>
+  <string name="morphe_caption_menu_additional_enabled">Flere språk på</string>
+  <string name="morphe_caption_menu_default">Standard YouTube-meny</string>
   <!-- layout.captions.stableCaptionBlocksPatch -->
   <string name="morphe_caption_block_translation_failed">Noen tekstoversettelser er utilgjengelige. Viser tilgjengelige tekstinger.</string>
   <string name="morphe_caption_blocks_too_large">Begge tekstingsspråkene får ikke plass i denne spilleren. Viser primærspråket.</string>
   <string name="morphe_dual_captions_enabled_title">Tospråklig teksting</string>
-  <string name="morphe_secondary_caption_language_title">Sekundært språk for teksting</string>
-  <string name="morphe_secondary_caption_language_summary">Viser et andre språk sammen med tekstingen, og legger til en bryter for tospråklig teksting i tekstingsmenyen</string>
+  <string name="morphe_secondary_caption_language_title">Sekundærspråk</string>
+  <string name="morphe_secondary_caption_language_summary">Etter at du har valgt et språk, slår du på tospråklige undertekster i spillerens meny for undertekster. Opplastede spor beholder timing og stil. Hvis en ekstern tjeneste oversetter undertekstene, sender appen undertekstteksten til den tjenesten.</string>
   <string name="morphe_stable_caption_blocks_title">Stabile tekstingsblokker</string>
-  <string name="morphe_stable_caption_blocks_summary">Grupperer automatiske tekstinger på ett språk i stabile, lesbare blokker. Tospråklige tekstinger bruker alltid blokker. Noen ord kan dukke opp før de blir sagt</string>
+  <string name="morphe_stable_caption_blocks_summary">Vis automatiske undertekster som komplette blokker</string>
+  <string name="morphe_caption_secondary_picker_hint">Velg det andre språket for undertekster. Under avspilling åpner du spillerens meny for undertekster og slår på tospråklige undertekster.</string>
+  <string name="morphe_caption_secondary_status_preparing">Forbereder andre undertekster…</string>
+  <string name="morphe_caption_secondary_status_unavailable">Andre undertekster er utilgjengelige</string>
+  <string name="morphe_caption_secondary_status_retry">Oversettelse av andre undertekster er midlertidig utilgjengelig</string>
+  <string name="morphe_caption_secondary_menu_hint">Slå på tospråklige undertekster i spillermenyen.</string>
   <!-- layout.captions.transcriptPatch -->
   <string name="morphe_fix_transcript_title">Fiks transkripsjon</string>
   <string name="morphe_fix_transcript_summary">Løser en forhåndsvilkårsjekkfeil som kan hindre transkripsjonen i å lastes inn</string>
@@ -854,14 +1071,8 @@ Bilvisning
 • Shorts åpnes i vanlig spiller
 • Den ikke sammenfalte, gamle-handlingslinjen for video vises"</string>
   <string name="morphe_change_form_factor_car_display_title">Automobilt layout på bildiskplayer</string>
-  <string name="morphe_change_form_factor_car_display_summary_on">Automobilt layout brukes når YouTube vises på en bildisplay, for eksempel via Android Auto eller DriveDeck</string>
-  <string name="morphe_change_form_factor_car_display_summary_off">Automobilt layout brukes ikke på bildisplayer</string>
   <string name="morphe_change_form_factor_car_display_any_title">Bruk på alle eksterne skjermer</string>
-  <string name="morphe_change_form_factor_car_display_any_summary_on">Alle skjermer bortsett fra telefonskjermen regnes som bildisplayer, inkludert TV-er eller monitorer</string>
-  <string name="morphe_change_form_factor_car_display_any_summary_off">"Bildisplayer gjenkjennes av Android Auto, skjermnavn og bilens brukergrensesnittmodus. I Android 15 og nyere er også skjermspeiling via DriveDeck, Gearslip, graphene-auto eller MyCar en bildisplay"</string>
   <string name="morphe_change_form_factor_car_display_hide_navigation_bar_title">Skjul navigasjonsfeltet automatisk på bildeskjermer</string>
-  <string name="morphe_change_form_factor_car_display_hide_navigation_bar_summary_on">Navigasjonsfeltet skjules på en bildeskjerm etter at det ikke har vært i bruk en stund. Sveip opp fra nederkanten for å vise det</string>
-  <string name="morphe_change_form_factor_car_display_hide_navigation_bar_summary_off">Navigasjonsfeltet vises alltid på bildeskjermer</string>
   <string name="morphe_change_form_factor_car_display_hide_navigation_bar_delay_title">Forsinkelse for automatisk skjuling</string>
   <string name="morphe_change_form_factor_car_display_hide_navigation_bar_delay_summary">Hvor lenge navigasjonsfeltet forblir synlig etter at det vises eller berøres</string>
   <!-- layout.hide.ambientmode.ambientModePatch -->
@@ -1148,6 +1359,28 @@ Nøkkelord kan være hvilken som helst tekst som vises i videotitler. @Brukernav
   <string name="morphe_hide_stats_hidden_24h_reset_title">Tilbakestille teller for siste 24 timer?</string>
   <string name="morphe_hide_stats_hidden_all_title">Videoer skjult, totalt</string>
   <string name="morphe_hide_stats_hidden_all_reset_title">Tilbakestill telleren for alle tider?</string>
+  <string name="morphe_unwatched_videos_screen_title">Usette videoer</string>
+  <string name="morphe_unwatched_videos_screen_summary">Filtrer sette videoer og velg hvor verktøylinjen skal vises</string>
+  <string name="morphe_hide_watched_videos_title">Skjul sette videoer</string>
+  <string name="morphe_hide_watched_videos_summary">Skjul videoer der fremdriften når den valgte prosentandelen</string>
+  <string name="morphe_watched_video_percentage_title">Sett prosentandel</string>
+  <string name="morphe_watched_video_percentage_summary">Minimum fremgang i avspilling for at en video skal telle som sett</string>
+  <string name="morphe_unwatched_videos_button_title">Vis bryter i verktøylinjen</string>
+  <string name="morphe_unwatched_videos_button_summary">Bytt mellom alle videoer og ikke-sette videoer fra verktøylinjen</string>
+  <string name="morphe_unwatched_videos_screens_title">Vis bryteren og aktiver filteret</string>
+  <string name="morphe_unwatched_videos_home_title">Hjem</string>
+  <string name="morphe_unwatched_videos_subscriptions_title">Abonnementer</string>
+  <string name="morphe_unwatched_videos_search_title">Søkeresultater</string>
+  <string name="morphe_unwatched_videos_channels_title">Kanalsider</string>
+  <string name="morphe_unwatched_videos_about_category_title">Om ikke-sette videoer</string>
+  <string name="morphe_unwatched_videos_about_summary">"Videoer skjules av fremdriftslinjen for visning i miniatyrbildet
+Videoer uten fremdriftslinje vises alltid. Shorts, spillelister og mikser skjules aldri
+De valgte skjermene er filtrert og viser bryteren i verktøylinjen
+Bryteren i verktøylinjen laster siden på nytt. Etter at filteret er endret her, oppdater eller åpne siden på nytt for å filtrere den igjen"</string>
+  <string name="morphe_unwatched_videos_show_all">Vis alle videoer</string>
+  <string name="morphe_unwatched_videos_chip">Ikke sett</string>
+  <string name="morphe_unwatched_videos_show_unwatched">Vis ikke-sette videoer</string>
+  <string name="morphe_unwatched_videos_refresh">Oppdater eller åpne denne siden på nytt for å bruke videofilteret</string>
   <string name="morphe_hide_videos_by_duration_screen_title">Varighetsfilter</string>
   <string name="morphe_hide_videos_by_duration_screen_summary">Skjul videoer i feeder og søk som er for korte eller for lange</string>
   <string name="morphe_hide_videos_by_duration_about_summary">"Hjem / Abonnementer / Søk filtreres for å skjule videoer basert på varighet
@@ -2213,4 +2446,9 @@ Trykk her for å åpne OpenRouter.ai"</string>
   <string name="morphe_tablet">Nettbrett</string>
   <!-- 'Watch later' should be translated using the same localized wording YouTube displays for the playlist. -->
   <string name="morphe_watch_later">Se senere</string>
+  <string name="morphe_get_caption_cookies_loading">Henter informasjonskapsler for teksting…</string>
+  <string name="morphe_export_transcript_title">Lagre transkripsjon</string>
+  <string name="morphe_export_transcript_saved">Transkripsjon lagret</string>
+  <string name="morphe_export_transcript_error">Kunne ikke lagre transkripsjon</string>
+  <string name="morphe_captions_about_community_ass_summary">ASS/SSA-fellesskapspor bruker libass for forfattede stiler og animasjoner. Oppsettet følger skriptet heller enn normale utseende-kontroller. Manglende fonter kan endre resultatet. Hvis de native bibliotekene ikke kan lastes, som på noen root-installasjoner, blir ikke disse sporene oppført.</string>
 </resources>

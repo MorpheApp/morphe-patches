@@ -71,8 +71,6 @@ Second \"item\" text"</string>
 
 இது தானியங்கி முன்னேற்றம் மற்றும் கைமுறை 건너뛰தல் ஆகியவற்றில் இயங்குகிறது, ஒவ்வொன்றிற்கும் தனித்தனி மாற்றும் பொத்தான்கள் உள்ளன. தானியங்கி முன்னேற்றத்தில், பாடல் முடிவதற்கு சில வினாடிகளுக்கு முன்னரே கலவை தொடங்குகிறது"</string>
   <string name="morphe_music_crossfade_about_unsupported_summary">ஆடியோவை कास्ट செய்தல் அல்லது மிர்ரரிங் செய்தல் (Chromecast, ஸ்கிரீன் அல்லது ஆடியோ மிர்ரரிங்)</string>
-  <string name="morphe_music_crossfade_about_credit_title">கடன்</string>
-  <string name="morphe_music_crossfade_about_credit_summary">VazerOG உருவாக்கிய Crossfade அம்சம்</string>
   <!-- interaction.remember.repeatstate.rememberRepeatStatePatch-->
   <!-- interaction.remember.shufflestate.rememberShuffleStatePatch -->
   <!-- interaction.pausewhenmuted.pauseWhenMutedPatch -->
@@ -96,6 +94,9 @@ Second \"item\" text"</string>
   <!-- video.effects.videoEffectsPatch -->
   <string name="morphe_music_video_effect_menu_summary">வீடியோ இயங்கும்போது பிளேயர் மெனுவில் வீடியோ எஃபெக்டைச் சேர்க்கிறது</string>
   <string name="morphe_music_video_effect_next_video">அடுத்த வீடியோவில் இருந்து எஃபெக்ட் காட்டப்படும்</string>
+  <!-- video.quality.modernVideoQualityMenuPatch -->
+  <string name="morphe_music_modern_video_quality_menu_title">நவீன தரத் தேர்வு மெனு</string>
+  <string name="morphe_music_modern_video_quality_menu_summary">பிளேயர் மெனுவின் அதே பாணியில் வீடியோ தரங்களை ஒரு மெனுவில் காண்பிக்கிறது</string>
   <!-- layout.captions.disableAutoCaptionsPatch -->
   <string name="morphe_music_disable_auto_captions_title">தானியங்கி தலைப்புகளை முடக்கவும்</string>
   <string name="morphe_music_disable_auto_captions_summary">வீடியோ இயங்கும்போது, வீடியோவில் இயல்பாகவே இருக்கும் தலைப்புகள் உட்பட, தலைப்புகள் தானாகவே இயக்கப்படாது</string>
@@ -191,6 +192,8 @@ Second \"item\" text"</string>
   <string name="morphe_music_miniplayer_screen_summary">மினிப்ளேயரின் ஸ்டைல், பட்டன்கள் மற்றும் ஜஸ்டர்களை மாற்றவும்</string>
   <string name="morphe_music_miniplayer_glass_title">கிளாஸ் விளைவை இயக்கு</string>
   <string name="morphe_music_miniplayer_glass_summary">மிதக்கும் மினிப்ளேயரை வட்ட வடிவ, ஒளிஊடுருவும் கிளாஸ் கார்டாகக் காண்பிக்கிறது</string>
+  <string name="morphe_music_miniplayer_glass_merge_navigation_bar_title">நேவிகேஷன் பாருடன் இணைக்கவும்</string>
+  <string name="morphe_music_miniplayer_glass_merge_navigation_bar_summary">கிளாஸ் மினிபிளேயர் மற்றும் கிளாஸ் நேவிகேஷன் பாரை ஒரே கிளாஸ் கார்டாகக் காட்டுகிறது. இதற்கு கிளாஸ் நேவிகேஷன் பார் தேவை</string>
   <string name="morphe_music_miniplayer_glass_style_title">கிளாஸ் மினிபிளேயர் ஸ்டைல்</string>
   <string name="morphe_music_miniplayer_glass_style_summary">கிளாஸ் மினிபிளேயரின் மூலை ஆரம், கலைப்படைப்பு இடைவெளி, விளிம்பு பிரகாசம் மற்றும் ஒளிபுகும் தன்மை ஆகியவற்றை முன்னோட்டத்துடன் சரிசெய்யவும்</string>
   <string name="morphe_music_miniplayer_glass_artwork_padding_title">கலைப்படைப்பு இடைவெளி</string>
@@ -648,4 +651,143 @@ Crossfade-ஐ ஆன் செய்வது இந்த அமைப்பு
   <string name="morphe_music_smart_loudness_auto_limit">சிதைவை தானாகவே குறைக்கவும்</string>
   <string name="morphe_music_smart_loudness_auto_limit_summary">பூஸ்ட்டை +2 dB வரை கட்டுப்படுத்துகிறது. இது இல்லாமல் அதிக பூஸ்ட் செய்ய உறுதிப்படுத்தப்பட வேண்டும்</string>
   <string name="morphe_music_smart_loudness_confirm_gain">குறைந்த ஒலியுடைய டிரேக்குகளை +%1$d dB வரை பூஸ்ட் செய்யவா? உரத்த பகுதிகள் சுருக்கப்படுகின்றன மற்றும் Crossfade ஒன்றோடொன்று மேலாயிருக்கும் டிரேக்குகளைக் கட்டுப்படுத்துகிறது, இருப்பினும் ஆடியோ கிளிப் ஆகி சிதைவடைய வாய்ப்புள்ளது.</string>
+  <!-- interaction.downloads.smartDownloadsPatch -->
+  <string name="morphe_music_smart_downloads_screen_title">ஸ்மார்ட் பதிவிறக்கங்கள்</string>
+  <string name="morphe_music_smart_downloads_screen_summary">நீங்கள் அடிக்கடி இயக்கும் பாடல்களைத் தானாகவே பதிவிறக்கவும்</string>
+  <string name="morphe_music_smart_downloads_title">ஸ்மார்ட் பதிவிறக்கங்களைச் செயல்படுத்தவும்</string>
+  <string name="morphe_music_smart_downloads_summary">பாடல்கள் சில முறை இயக்கப்பட்ட பிறகு பதிவிறக்கம் செய்யப்படும், மேலும் அவை இனி இயக்கப்படாதபோது நீக்கப்படும். நீங்களே பதிவிறக்கிய பாடல்கள் ஒருபோதும் நீக்கப்படாது</string>
+  <string name="morphe_music_smart_downloads_play_threshold_title">பதிவிறக்குவதற்கு முன் இயக்கும் முறை</string>
+  <string name="morphe_music_smart_downloads_play_threshold_entry_3">3 முறை இயக்கம்</string>
+  <string name="morphe_music_smart_downloads_play_threshold_entry_4">4 முறை இயக்கம்</string>
+  <string name="morphe_music_smart_downloads_play_threshold_entry_5">5 முறை இயக்கம்</string>
+  <string name="morphe_music_smart_downloads_max_songs_title">அதிகபட்ச பாடல்கள்</string>
+  <string name="morphe_music_smart_downloads_max_songs_summary">ஸ்மார்ட் பதிவிறக்கங்கள் வைத்திருக்க வேண்டிய அதிகபட்ச பாடல்கள்</string>
+  <string name="morphe_music_smart_downloads_max_storage_title">அதிகபட்ச சேமிப்பு</string>
+  <string name="morphe_music_smart_downloads_max_storage_summary">ஸ்மார்ட் பதிவிறக்க பாடல்கள் பயன்படுத்தும் அதிகபட்ச சேமிப்பு</string>
+  <string name="morphe_music_smart_downloads_storage_mode_title">சேமிப்பு முறை</string>
+  <string name="morphe_music_smart_downloads_storage_mode_entry_save_storage">சேமிப்பகத்தைச் சேமிக்கவும்</string>
+  <string name="morphe_music_smart_downloads_storage_mode_entry_balanced">சமநிலைப்படுத்தப்பட்டது</string>
+  <string name="morphe_music_smart_downloads_storage_mode_entry_keep_more_songs">கூடுதல் பாடல்களை வைத்திருக்கவும்</string>
+  <string name="morphe_music_smart_downloads_cleanup_mode_title">சுத்தப்படுத்துதல்</string>
+  <string name="morphe_music_smart_downloads_cleanup_mode_entry_automatic">தானியங்கி</string>
+  <string name="morphe_music_smart_downloads_cleanup_mode_entry_manual">செயல்படாத பாடல்களை கைமுறையாக நீக்கவும்</string>
+  <string name="morphe_music_smart_downloads_cleanup_mode_entry_never">பாடல்களை ஒருபோதும் நீக்க வேண்டாம்</string>
+  <string name="morphe_music_smart_downloads_inactivity_days_title">செயல்படாத பாடல்களை நீக்கவும்</string>
+  <string name="morphe_music_smart_downloads_inactivity_days_entry_7">7 நாட்களாக இயக்கப்படாத பிறகு</string>
+  <string name="morphe_music_smart_downloads_inactivity_days_entry_14">14 நாட்களாக இயக்கப்படாத பிறகு</string>
+  <string name="morphe_music_smart_downloads_inactivity_days_entry_30">30 நாட்களாக இயக்கப்படாத பிறகு</string>
+  <string name="morphe_music_smart_downloads_inactivity_days_entry_never">ஒருபோதும் இல்லை</string>
+  <string name="morphe_music_smart_downloads_reset_days_title">காலமுறைப்படி மீண்டும் தொடங்கவும்</string>
+  <string name="morphe_music_smart_downloads_reset_days_entry_off">அணைக்கப்பட்டது</string>
+  <string name="morphe_music_smart_downloads_reset_days_entry_30">ஒவ்வொரு 30 நாட்களுக்கும்</string>
+  <string name="morphe_music_smart_downloads_reset_days_entry_60">ஒவ்வொரு 60 நாட்களுக்கும்</string>
+  <string name="morphe_music_smart_downloads_wifi_only_title">Wi-Fi மட்டும்</string>
+  <string name="morphe_music_smart_downloads_wifi_only_summary">கட்டணமில்லா Wi-Fi நெட்வொர்க்கில் மட்டுமே பாடல்கள் பதிவிறக்கப்படும்</string>
+  <string name="morphe_music_smart_downloads_like_boost_title">பிடித்த பாடல்களைப் பதிவிறக்கவும்</string>
+  <string name="morphe_music_smart_downloads_like_boost_summary">நீங்கள் பாடல்களை விரும்பும்போது அவை உடனடியாகப் பதிவிறக்கப்படும்</string>
+  <string name="morphe_music_smart_downloads_battery_guard_title">குறைந்த பேட்டரியின் போது நிறுத்தி வை</string>
+  <string name="morphe_music_smart_downloads_battery_guard_summary">பேட்டரி 15%-க்குக் கீழ் இருக்கும்போதும் மற்றும் சார்ஜ் செய்யப்படாதபோதும் பாடல்கள் பதிவிறக்கப்படாது</string>
+  <string name="morphe_music_smart_downloads_status_title">நிலை</string>
+  <string name="morphe_music_smart_downloads_status_summary">ஸ்மார்ட் பதிவிறக்கங்களின் பாடல்கள் மற்றும் செயல்பாட்டைக் காட்டவும்</string>
+  <string name="morphe_music_smart_downloads_cleanup_title">சுத்தம் செய்</string>
+  <string name="morphe_music_smart_downloads_cleanup_summary">பாடல்களை நீக்கவும் அல்லது பாதுகாக்கவும், அல்லது பின் செய்யப்படாத அல்லது பாதுகாக்கப்படாத அனைத்துப் பாடல்களையும் நீக்கவும்</string>
+  <string name="morphe_music_smart_downloads_status_summary_format">%1$s/%2$s பாடல்கள் - %3$s/%4$s MB - %5$s பின் செய்யப்பட்டுள்ளது</string>
+  <string name="morphe_music_smart_downloads_error_not_ready">YouTube Music-ஆல் பதிவிறக்கத்தைத் தொடங்க முடியவில்லை</string>
+  <string name="morphe_music_smart_downloads_remove_unavailable">பாடல்களை இன்னும் நீக்க முடியாது. ஒரு பாடலை இயக்கவும் அல்லது உங்கள் பதிவிறக்கங்களைத் திறக்கவும், பிறகு மீண்டும் முயற்சிக்கவும்</string>
+  <string name="morphe_music_smart_downloads_activity_score">மதிப்பெண் %s</string>
+  <string name="morphe_music_smart_downloads_activity_verified">பதிவிறக்கப்பட்டது</string>
+  <string name="morphe_music_smart_downloads_activity_removed_user">உங்களால் நீக்கப்பட்டது</string>
+  <string name="morphe_music_smart_downloads_activity_excluded_user">உங்களால் விலக்கப்பட்டது</string>
+  <string name="morphe_music_smart_downloads_activity_reset_title">மீண்டும் தொடங்கப்பட்டது</string>
+  <string name="morphe_music_smart_downloads_activity_reset_detail">பின் செய்யப்படாத அல்லது பாதுகாக்கப்படாத அனைத்துப் பாடல்களும் நீக்கப்பட்டன</string>
+  <string name="morphe_music_smart_downloads_activity_restored_title">காப்புப்பிரதி மீட்டெடுக்கப்பட்டது</string>
+  <string name="morphe_music_smart_downloads_activity_restored_detail">%1$s பாடல்கள் மீட்டெடுக்கப்பட்டன, %2$s வரிசைப்படுத்தப்பட்டன</string>
+  <string name="morphe_music_smart_downloads_reason_removed_in_app">YouTube Music பதிவிறக்கங்களிலிருந்து நீக்கப்பட்டது</string>
+  <string name="morphe_music_smart_downloads_reason_inactive">%s நாட்களாக இயக்கப்படவில்லை</string>
+  <string name="morphe_music_smart_downloads_reason_limits">அதிகபட்ச பாடல்கள் அல்லது சேமிப்பக அளவைத் தாண்டியது</string>
+  <string name="morphe_music_smart_downloads_reason_manual">உங்களால் சுத்தம் செய்யப்பட்டது</string>
+  <string name="morphe_music_smart_downloads_toast_queued_like">பிடித்த பாடல் பதிவிறக்கம் செய்யப்படுகிறது</string>
+  <string name="morphe_music_smart_downloads_menu_pin">ஸ்மார்ட் பதிவிறக்கங்களில் பின் செய்யவும்</string>
+  <string name="morphe_music_smart_downloads_menu_unpin">ஸ்மார்ட் பதிவிறக்கங்களிலிருந்து அன்பின் செய்யவும்</string>
+  <string name="morphe_music_smart_downloads_toast_pinned">ஸ்மார்ட் பதிவிறக்கங்களில் பின் செய்யப்பட்டது</string>
+  <string name="morphe_music_smart_downloads_toast_unpinned">ஸ்மார்ட் பதிவிறக்கங்களிலிருந்து நீக்கப்பட்டது</string>
+  <string name="morphe_music_smart_downloads_dashboard_title">ஸ்மார்ட் பதிவிறக்கங்கள்</string>
+  <string name="morphe_music_smart_downloads_header_summary">%1$s - %2$s வரிசைப்படுத்தப்பட்டது</string>
+  <string name="morphe_music_smart_downloads_search_hint">தலைப்பு அல்லது கலைஞரைத் தேடுக</string>
+  <string name="morphe_music_smart_downloads_sort_prefix">வரிசைப்படுத்து: %s</string>
+  <string name="morphe_music_smart_downloads_sort_score">மதிப்பெண்</string>
+  <string name="morphe_music_smart_downloads_sort_plays">இயக்கங்கள்</string>
+  <string name="morphe_music_smart_downloads_sort_recent">சமீபத்தியவை</string>
+  <string name="morphe_music_smart_downloads_sort_size">அளவு</string>
+  <string name="morphe_music_smart_downloads_tab_tracks">பாடல்கள்</string>
+  <string name="morphe_music_smart_downloads_tab_overview">மேலோட்டம்</string>
+  <string name="morphe_music_smart_downloads_tab_activity">செயல்பாடு</string>
+  <string name="morphe_music_smart_downloads_tab_insights">உள்நுழைவுகள்</string>
+  <string name="morphe_music_smart_downloads_btn_backup">காப்புப்பிரதி எடு</string>
+  <string name="morphe_music_smart_downloads_btn_restore">மீட்டெடு</string>
+  <string name="morphe_music_smart_downloads_btn_close">மூடு</string>
+  <string name="morphe_music_smart_downloads_backup_saved">காப்புப்பிரதி %s இல் சேமிக்கப்பட்டது</string>
+  <string name="morphe_music_smart_downloads_backup_failed">காப்புப்பிரதியைச் சேமிக்க முடியவில்லை</string>
+  <string name="morphe_music_smart_downloads_restore_ok">%1$s பாடல்கள் மீட்டெடுக்கப்பட்டன, %2$s வரிசைப்படுத்தப்பட்டன</string>
+  <string name="morphe_music_smart_downloads_restore_none">காப்புப்பிரதி எதுவும் காணப்படவில்லை</string>
+  <string name="morphe_music_smart_downloads_action_pin">பின் செய்யவும்</string>
+  <string name="morphe_music_smart_downloads_action_unpin">பின் நீக்கு</string>
+  <string name="morphe_music_smart_downloads_action_protect">பாதுகாக்கவும்</string>
+  <string name="morphe_music_smart_downloads_action_unprotect">பாதுகாப்பை நீக்கவும்</string>
+  <string name="morphe_music_smart_downloads_action_cache_now">இப்போதே பதிவிறக்கவும்</string>
+  <string name="morphe_music_smart_downloads_action_exclude">விலக்கி நீக்கவும்</string>
+  <string name="morphe_music_smart_downloads_action_delete">நீக்கு</string>
+  <string name="morphe_music_smart_downloads_toast_protected">பாதுகாக்கப்பட்டது</string>
+  <string name="morphe_music_smart_downloads_toast_unprotected">பாதுகாப்பு நீக்கப்பட்டது</string>
+  <string name="morphe_music_smart_downloads_toast_queued_critical">அடுத்தது பதிவிறக்கம் ஆகிறது</string>
+  <string name="morphe_music_smart_downloads_toast_excluded">விலக்கப்பட்டது</string>
+  <string name="morphe_music_smart_downloads_toast_deleted">நீக்கப்பட்டது</string>
+  <string name="morphe_music_smart_downloads_state_cached">பதிவிறக்கப்பட்டது</string>
+  <string name="morphe_music_smart_downloads_state_downloading">பதிவிறக்கம் செய்யப்படுகிறது</string>
+  <string name="morphe_music_smart_downloads_state_plays">%1$s/%2$s முறை இயக்கப்பட்டது</string>
+  <string name="morphe_music_smart_downloads_tag_pinned">பின் செய்யப்பட்டது</string>
+  <string name="morphe_music_smart_downloads_tag_protected">பாதுகாக்கப்பட்டது</string>
+  <string name="morphe_music_smart_downloads_tag_liked">பிடித்தது</string>
+  <string name="morphe_music_smart_downloads_overview_text">"பாடல்கள்
+- பதிவிறக்கப்பட்டவை: %1$s / %2$s
+- பதிவிறக்கம் ஆகிக்கொண்டிருப்பவை: %3$s
+- பின் செய்யப்பட்டவை: %4$s
+- பாதுகாக்கப்பட்டவை: %5$s
+- விருப்பமானவை: %6$s
+- வரிசையில் உள்ளவை: %7$s
+- தோல்வியுற்றவை: %8$s
+
+சேமிப்பகம்
+- பயன்படுத்தப்பட்டது (மதிப்பீடு): %9$s MB
+- அதிகபட்சம்: %10$s MB (%11$s)
+- மீதமுள்ளது: %12$s MB
+- சாதனத்தில் உள்ள காலியிடம்: %13$s MB
+- சுத்தப்படுத்துதல்: %14$s
+- சுத்தப்படுத்த வேண்டிய பாடல்கள்: %15$s"</string>
+  <string name="morphe_music_smart_downloads_activity_empty">இன்னும் செயல்பாடுகள் எதுவுமில்லை</string>
+  <string name="morphe_music_smart_downloads_insights_top">அதிகமாக இயக்கப்பட்டவை</string>
+  <string name="morphe_music_smart_downloads_insights_approaching">ஏறக்குறைய போதுமான அளவு இயக்கப்பட்டது</string>
+  <string name="morphe_music_smart_downloads_insights_none">எதுவுமில்லை</string>
+  <string name="morphe_music_smart_downloads_insights_queue">வரிசை</string>
+  <string name="morphe_music_smart_downloads_insights_queue_empty">வரிசை காலியாக உள்ளது</string>
+  <string name="morphe_music_smart_downloads_clear_title">சுத்தம் செய்</string>
+  <string name="morphe_music_smart_downloads_clear_opt_preview">சுத்தப்படுத்த வேண்டிய பாடல்களைக் காட்டு</string>
+  <string name="morphe_music_smart_downloads_clear_opt_select">பாடல்களை நீக்கு</string>
+  <string name="morphe_music_smart_downloads_clear_opt_protect">பாடல்களைப் பாதுகாக்கவும்</string>
+  <string name="morphe_music_smart_downloads_clear_opt_all">பின் செய்யப்படாத அல்லது பாதுகாக்கப்படாத அனைத்துப் பாடல்களையும் நீக்கு</string>
+  <string name="morphe_music_smart_downloads_preview_title">சுத்தம் செய்</string>
+  <string name="morphe_music_smart_downloads_preview_empty">சுத்தப்படுத்த பாடல்கள் ஏதுமில்லை</string>
+  <string name="morphe_music_smart_downloads_preview_candidates_title">சுத்தப்படுத்த வேண்டிய பாடல்கள் (%s)</string>
+  <string name="morphe_music_smart_downloads_preview_run">சுத்தப்படுத்து</string>
+  <string name="morphe_music_smart_downloads_preview_cleaned">%s பாடல்கள் நீக்கப்பட்டன</string>
+  <string name="morphe_music_smart_downloads_no_tracks">ஸ்மார்ட் பதிவிறக்கங்களில் இன்னும் பாடல்கள் இல்லை</string>
+  <string name="morphe_music_smart_downloads_delete_selected_title">பாடல்களை நீக்கு</string>
+  <string name="morphe_music_smart_downloads_delete_selected_btn">நீக்கு</string>
+  <string name="morphe_music_smart_downloads_removed_count">%s பாடல்கள் நீக்கப்பட்டன</string>
+  <string name="morphe_music_smart_downloads_protect_title">பாடல்களைப் பாதுகாக்கவும்</string>
+  <string name="morphe_music_smart_downloads_done">முடிந்தது</string>
+  <string name="morphe_music_smart_downloads_confirm_clear_title">அனைத்து பாடல்களையும் நீக்க வேண்டுமா?</string>
+  <string name="morphe_music_smart_downloads_confirm_clear_msg">பின் செய்யப்பட்ட மற்றும் பாதுகாக்கப்பட்ட பாடல்கள் அப்படியே இருக்கும்.</string>
+  <string name="morphe_music_smart_downloads_clear_btn">நீக்கு</string>
+  <string name="morphe_music_smart_downloads_cleared_toast">பாடல்கள் நீக்கப்பட்டன</string>
 </resources>

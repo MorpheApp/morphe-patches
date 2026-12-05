@@ -225,8 +225,6 @@ Die sluitskerm of kennisgewing kan kortliks 'n verouderde status tydens die oorg
 As jy oorgangsvervaging onderbreek om 'n musiekvideo te kyk, kan sommige video's swart bly. Onderbreek oorgangsvervaging voordat jy die liedjie kies om dit te voorkom"</string>
   <string name="morphe_music_crossfade_about_unsupported_title">Nie ondersteun nie</string>
   <string name="morphe_music_crossfade_about_unsupported_summary">Uitsending of spieëling van oudio (Chromecast, skerm- of oudiospieëling)</string>
-  <string name="morphe_music_crossfade_about_credit_title">Erkenning</string>
-  <string name="morphe_music_crossfade_about_credit_summary">Oorgangsvervaging-funksie deur VazerOG</string>
   <!-- interaction.remember.repeatstate.rememberRepeatStatePatch-->
   <string name="morphe_music_remember_repeat_state_title">Onthou herhalingsstatus</string>
   <!-- interaction.remember.shufflestate.rememberShuffleStatePatch -->
@@ -255,6 +253,9 @@ As jy oorgangsvervaging onderbreek om 'n musiekvideo te kyk, kan sommige video's
   <!-- video.effects.videoEffectsPatch -->
   <string name="morphe_music_video_effect_menu_summary">Voeg Video-effek by die speler-menu terwyl \'n video speel</string>
   <string name="morphe_music_video_effect_next_video">Die effek word vanaf die volgende video gewys</string>
+  <!-- video.quality.modernVideoQualityMenuPatch -->
+  <string name="morphe_music_modern_video_quality_menu_title">Moderne kwaliteit-menu</string>
+  <string name="morphe_music_modern_video_quality_menu_summary">Wys die videokwaliteite in \'n menu met dieselfde styl as die speler-menu</string>
   <!-- layout.captions.disableAutoCaptionsPatch -->
   <string name="morphe_music_disable_auto_captions_title">Deaktiveer outomatiese onderskrifte</string>
   <string name="morphe_music_disable_auto_captions_summary">Onderskrifte word nie outomaties geaktiveer wanneer \'n video begin nie, insluitend onderskrifte wat die video by verstaan geaktiveer</string>
@@ -414,6 +415,8 @@ As jy oorgangsvervaging onderbreek om 'n musiekvideo te kyk, kan sommige video's
   <string name="morphe_music_miniplayer_screen_summary">Verander die styl, die knoppies en die gebare van die mini-speler</string>
   <string name="morphe_music_miniplayer_glass_title">Aktiveer glas-effek</string>
   <string name="morphe_music_miniplayer_glass_summary">Wys die drywende mini-speler as \'n afgeronde, deursigtige glaskaart</string>
+  <string name="morphe_music_miniplayer_glass_merge_navigation_bar_title">Voeg saam met navigasiebalk</string>
+  <string name="morphe_music_miniplayer_glass_merge_navigation_bar_summary">Wys die glas-minispeler en die glas-navigasiebalk as een glaskaart. Vereis die glas-navigasiebalk</string>
   <string name="morphe_music_miniplayer_glass_style_title">Glas mini-speler styl</string>
   <string name="morphe_music_miniplayer_glass_style_summary">Pas die hoekradius, die kunswerk-padding, die randhelderheid en die opasiteit van die glas mini-speler aan, met \'n voorbehoud</string>
   <string name="morphe_music_miniplayer_glass_artwork_padding_title">Kunswerk-padding</string>
@@ -1097,4 +1100,143 @@ Om dit tydens agtergrondterugspeeling te laat werk, stel die batterygebruik van 
   <string name="morphe_music_smart_loudness_auto_limit">Verminder vervorming outomaties</string>
   <string name="morphe_music_smart_loudness_auto_limit_summary">Beperk die hupstoot tot +2 dB. \'n Hoër hupstoot sonder dit moet bevestig word</string>
   <string name="morphe_music_smart_loudness_confirm_gain">Hupstoot stil snitte tot +%1$d dB? Harde dele word saamgepers en Crossfade beperk oorvleuelende snitte, maar die klank kan steeds knip en vervorm.</string>
+  <!-- interaction.downloads.smartDownloadsPatch -->
+  <string name="morphe_music_smart_downloads_screen_title">Slimte aflaaiings</string>
+  <string name="morphe_music_smart_downloads_screen_summary">Laai outomaties die liedjies wat jy dikwels speel af</string>
+  <string name="morphe_music_smart_downloads_title">Aktiveer Slimte aflaaiings</string>
+  <string name="morphe_music_smart_downloads_summary">Liedjies word afgelaai nadat hulle \'n paar keer gespeel is, en verwyder wanneer hulle nie meer gespeel word nie. Liedjies wat jy self aflaai, word nooit verwyder nie</string>
+  <string name="morphe_music_smart_downloads_play_threshold_title">Speelbeurte voor aflaaiing</string>
+  <string name="morphe_music_smart_downloads_play_threshold_entry_3">3 speelbeurte</string>
+  <string name="morphe_music_smart_downloads_play_threshold_entry_4">4 speelbeurte</string>
+  <string name="morphe_music_smart_downloads_play_threshold_entry_5">5 speelbeurte</string>
+  <string name="morphe_music_smart_downloads_max_songs_title">Maksimum liedjies</string>
+  <string name="morphe_music_smart_downloads_max_songs_summary">Die maksimum aantal liedjies wat Slim-aflaai\'s afgelaai hou</string>
+  <string name="morphe_music_smart_downloads_max_storage_title">Maksimum stoorplek</string>
+  <string name="morphe_music_smart_downloads_max_storage_summary">Die maksimum stoorplek wat Slim-aflaai-liedjies gebruik</string>
+  <string name="morphe_music_smart_downloads_storage_mode_title">Stoorstand</string>
+  <string name="morphe_music_smart_downloads_storage_mode_entry_save_storage">Bespaar stoorplek</string>
+  <string name="morphe_music_smart_downloads_storage_mode_entry_balanced">Gebalanseerd</string>
+  <string name="morphe_music_smart_downloads_storage_mode_entry_keep_more_songs">Hou meer liedjies</string>
+  <string name="morphe_music_smart_downloads_cleanup_mode_title">Skoonmaak</string>
+  <string name="morphe_music_smart_downloads_cleanup_mode_entry_automatic">Outomaties</string>
+  <string name="morphe_music_smart_downloads_cleanup_mode_entry_manual">Verwyder onaktiewe liedjies handmatig</string>
+  <string name="morphe_music_smart_downloads_cleanup_mode_entry_never">Verwyder nooit liedjies nie</string>
+  <string name="morphe_music_smart_downloads_inactivity_days_title">Verwyder onaktiewe liedjies</string>
+  <string name="morphe_music_smart_downloads_inactivity_days_entry_7">Na 7 dae sonder \'n speel</string>
+  <string name="morphe_music_smart_downloads_inactivity_days_entry_14">Na 14 dae sonder \'n speel</string>
+  <string name="morphe_music_smart_downloads_inactivity_days_entry_30">Na 30 dae sonder \'n speel</string>
+  <string name="morphe_music_smart_downloads_inactivity_days_entry_never">Nooit</string>
+  <string name="morphe_music_smart_downloads_reset_days_title">Begin periodiek van voor af</string>
+  <string name="morphe_music_smart_downloads_reset_days_entry_off">Af</string>
+  <string name="morphe_music_smart_downloads_reset_days_entry_30">Elke 30 dae</string>
+  <string name="morphe_music_smart_downloads_reset_days_entry_60">Elke 60 dae</string>
+  <string name="morphe_music_smart_downloads_wifi_only_title">Slegs Wi-Fi</string>
+  <string name="morphe_music_smart_downloads_wifi_only_summary">Liedjies word slegs op \'n onbeperkte Wi-Fi-netwerk afgelaai</string>
+  <string name="morphe_music_smart_downloads_like_boost_title">Laai gegunstigde liedjies af</string>
+  <string name="morphe_music_smart_downloads_like_boost_summary">Liedjies word onmiddellik afgelaai wanneer jy hulle gunsteling maak</string>
+  <string name="morphe_music_smart_downloads_battery_guard_title">Pouseer by lae battery</string>
+  <string name="morphe_music_smart_downloads_battery_guard_summary">Liedjies word nie afgelaai terwyl die battery onder 15% is en nie gelaai word nie</string>
+  <string name="morphe_music_smart_downloads_status_title">Status</string>
+  <string name="morphe_music_smart_downloads_status_summary">Wys die liedjies en die aktiwiteit van Slim aflaaie</string>
+  <string name="morphe_music_smart_downloads_cleanup_title">Maak skoon</string>
+  <string name="morphe_music_smart_downloads_cleanup_summary">Verwyder of beskerm liedjies, of verwyder alle liedjies wat nie vasgepen of beskerm is nie</string>
+  <string name="morphe_music_smart_downloads_status_summary_format">%1$s/%2$s liedjies - %3$s/%4$s MB - %5$s vasgepen</string>
+  <string name="morphe_music_smart_downloads_error_not_ready">YouTube Music kon nie die aflaai begin nie</string>
+  <string name="morphe_music_smart_downloads_remove_unavailable">Liedjies kan nog nie verwyder word nie. Speel \'n liedjie of maak jou aflaaiings oop, en probeer dan weer</string>
+  <string name="morphe_music_smart_downloads_activity_score">Telling %s</string>
+  <string name="morphe_music_smart_downloads_activity_verified">Afgelaai</string>
+  <string name="morphe_music_smart_downloads_activity_removed_user">Deur jou verwyder</string>
+  <string name="morphe_music_smart_downloads_activity_excluded_user">Deur jou uitgesluit</string>
+  <string name="morphe_music_smart_downloads_activity_reset_title">Oorbegin</string>
+  <string name="morphe_music_smart_downloads_activity_reset_detail">Alle liedjies wat nie vasgesteek of beskerm is nie, is verwyder</string>
+  <string name="morphe_music_smart_downloads_activity_restored_title">Rugsteun herstel</string>
+  <string name="morphe_music_smart_downloads_activity_restored_detail">%1$s liedjies herstel, %2$s in tou</string>
+  <string name="morphe_music_smart_downloads_reason_removed_in_app">Verwyder uit die aflaaiings van YouTube Music</string>
+  <string name="morphe_music_smart_downloads_reason_inactive">Nie vir %s dae gespeel nie</string>
+  <string name="morphe_music_smart_downloads_reason_limits">Oor die maksimum liedjies of stoorplek</string>
+  <string name="morphe_music_smart_downloads_reason_manual">Deur jou skoongemaak</string>
+  <string name="morphe_music_smart_downloads_toast_queued_like">Laai die houlike liedjie af</string>
+  <string name="morphe_music_smart_downloads_menu_pin">Vastemaak aan Slim aflaai-opsies</string>
+  <string name="morphe_music_smart_downloads_menu_unpin">Ontheg van Slim aflaai-opsies</string>
+  <string name="morphe_music_smart_downloads_toast_pinned">Vasgemaak aan Slim aflaai-opsies</string>
+  <string name="morphe_music_smart_downloads_toast_unpinned">Ontheg van Slim aflaai-opsies</string>
+  <string name="morphe_music_smart_downloads_dashboard_title">Slim aflaai-opsies</string>
+  <string name="morphe_music_smart_downloads_header_summary">%1$s - %2$s in tou</string>
+  <string name="morphe_music_smart_downloads_search_hint">Soek titel of kunstenaar</string>
+  <string name="morphe_music_smart_downloads_sort_prefix">Sorteer: %s</string>
+  <string name="morphe_music_smart_downloads_sort_score">Telpunt</string>
+  <string name="morphe_music_smart_downloads_sort_plays">Afspeelbeurte</string>
+  <string name="morphe_music_smart_downloads_sort_recent">Onlangse</string>
+  <string name="morphe_music_smart_downloads_sort_size">Grootte</string>
+  <string name="morphe_music_smart_downloads_tab_tracks">Liedjies</string>
+  <string name="morphe_music_smart_downloads_tab_overview">Oorsig</string>
+  <string name="morphe_music_smart_downloads_tab_activity">Aktiwiteit</string>
+  <string name="morphe_music_smart_downloads_tab_insights">Insigte</string>
+  <string name="morphe_music_smart_downloads_btn_backup">Kopieer</string>
+  <string name="morphe_music_smart_downloads_btn_restore">Herstel</string>
+  <string name="morphe_music_smart_downloads_btn_close">Sluit</string>
+  <string name="morphe_music_smart_downloads_backup_saved">Rugsteun gestoor na %s</string>
+  <string name="morphe_music_smart_downloads_backup_failed">Kon nie die rugsteun stoor nie</string>
+  <string name="morphe_music_smart_downloads_restore_ok">%1$s liedjies herstel, %2$s in tou</string>
+  <string name="morphe_music_smart_downloads_restore_none">Geen rugsteun gevind nie</string>
+  <string name="morphe_music_smart_downloads_action_pin">Vastel</string>
+  <string name="morphe_music_smart_downloads_action_unpin">Ontvastel</string>
+  <string name="morphe_music_smart_downloads_action_protect">Beskerm</string>
+  <string name="morphe_music_smart_downloads_action_unprotect">Ontbeskerm</string>
+  <string name="morphe_music_smart_downloads_action_cache_now">Laai nou af</string>
+  <string name="morphe_music_smart_downloads_action_exclude">Sluit uit en verwyder</string>
+  <string name="morphe_music_smart_downloads_action_delete">Verwyder</string>
+  <string name="morphe_music_smart_downloads_toast_protected">Beskerm</string>
+  <string name="morphe_music_smart_downloads_toast_unprotected">Onbeskermd</string>
+  <string name="morphe_music_smart_downloads_toast_queued_critical">Laai volgende af</string>
+  <string name="morphe_music_smart_downloads_toast_excluded">Uitgesluit</string>
+  <string name="morphe_music_smart_downloads_toast_deleted">Verwyder</string>
+  <string name="morphe_music_smart_downloads_state_cached">Afgelaai</string>
+  <string name="morphe_music_smart_downloads_state_downloading">Laai af</string>
+  <string name="morphe_music_smart_downloads_state_plays">%1$s/%2$s speelbeurte</string>
+  <string name="morphe_music_smart_downloads_tag_pinned">Vastgesit</string>
+  <string name="morphe_music_smart_downloads_tag_protected">Beskermd</string>
+  <string name="morphe_music_smart_downloads_tag_liked">Hou van</string>
+  <string name="morphe_music_smart_downloads_overview_text">"Lieders
+- Afgelaai: %1$s / %2$s
+- Laai af: %3$s
+- Vasgespen: %4$s
+- Beskermd: %5$s
+- Houd van: %6$s
+- In tou: %7$s
+- Misluk: %8$s
+
+Stoorplek
+- Gebruik (geskat): %9$s MB
+- Maksimum: %10$s MB (%11$s)
+- Oorblywend: %12$s MB
+- Vry op die toestel: %13$s MB
+- Skoonmaak: %14$s
+- Lieders om skoon te maak: %15$s"</string>
+  <string name="morphe_music_smart_downloads_activity_empty">Geen aktiwiteit nog nie</string>
+  <string name="morphe_music_smart_downloads_insights_top">Meeste gespeel</string>
+  <string name="morphe_music_smart_downloads_insights_approaching">Byna genoeg gespeel</string>
+  <string name="morphe_music_smart_downloads_insights_none">Geen</string>
+  <string name="morphe_music_smart_downloads_insights_queue">Waglys</string>
+  <string name="morphe_music_smart_downloads_insights_queue_empty">Die waglys is leeg</string>
+  <string name="morphe_music_smart_downloads_clear_title">Maak skoon</string>
+  <string name="morphe_music_smart_downloads_clear_opt_preview">Wys liedjies om skoon te maak</string>
+  <string name="morphe_music_smart_downloads_clear_opt_select">Verwyder liedjies</string>
+  <string name="morphe_music_smart_downloads_clear_opt_protect">Beskerm liedjies</string>
+  <string name="morphe_music_smart_downloads_clear_opt_all">Verwyder alle liedjies wat nie vasgesteek of beskerm is nie</string>
+  <string name="morphe_music_smart_downloads_preview_title">Maak skoon</string>
+  <string name="morphe_music_smart_downloads_preview_empty">Geen liedjies om skoon te maak nie</string>
+  <string name="morphe_music_smart_downloads_preview_candidates_title">Liedjies om op te ruim (%s)</string>
+  <string name="morphe_music_smart_downloads_preview_run">Ruim op</string>
+  <string name="morphe_music_smart_downloads_preview_cleaned">%s liedjies verwyder</string>
+  <string name="morphe_music_smart_downloads_no_tracks">Slim aflaai het nog geen liedjies nie</string>
+  <string name="morphe_music_smart_downloads_delete_selected_title">Verwyder liedjies</string>
+  <string name="morphe_music_smart_downloads_delete_selected_btn">Verwyder</string>
+  <string name="morphe_music_smart_downloads_removed_count">%s liedjies verwyder</string>
+  <string name="morphe_music_smart_downloads_protect_title">Beskerm liedjies</string>
+  <string name="morphe_music_smart_downloads_done">Klaar</string>
+  <string name="morphe_music_smart_downloads_confirm_clear_title">Alle liedjies verwyder?</string>
+  <string name="morphe_music_smart_downloads_confirm_clear_msg">Vasgesteekde en beskermde liedjies word behou.</string>
+  <string name="morphe_music_smart_downloads_clear_btn">Verwyder</string>
+  <string name="morphe_music_smart_downloads_cleared_toast">Liedjies verwyder</string>
 </resources>

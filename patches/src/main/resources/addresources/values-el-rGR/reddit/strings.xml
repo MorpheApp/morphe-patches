@@ -64,6 +64,9 @@ Second \"item\" text"</string>
   <!-- layout.backtoexit.disableRefreshOnBackPatch -->
   <string name="morphe_disable_refresh_on_back_title">Απενεργοποίηση ανανέωσης κατά την επιστροφή για έξοδο</string>
   <string name="morphe_disable_refresh_on_back_summary">Η επιστροφή στο feed της αρχικής σελίδας δεν μετακινεί πλέον την οθόνη στην κορυφή και δεν ανανεώνει το περιεχόμενο. Πατήστε την επιστροφή δύο φορές για να εξέρθετε από την εφαρμογή</string>
+  <!-- layout.exithint.hideExitHintPatch -->
+  <string name="morphe_hide_exit_hint_title">Απόκρυψη υποpowiedής εξόδου</string>
+  <string name="morphe_hide_exit_hint_summary">Η επιστροφή στο feed της αρχικής σελίδας δεν εμφανίζει πλέον την υποpowiedή \"σύρετε ξανά για έξοδο\". Πατήστε την επιστροφή δύο φορές για να φύγετε από την εφαρμογή</string>
   <!-- layout.bottombar.disableBottomBarAutoHidePatch -->
   <string name="morphe_disable_bottom_bar_auto_hide_title">Διατήρηση της γραμμής ορατής κατά την κύλιση</string>
   <string name="morphe_disable_bottom_bar_auto_hide_summary">Διατηρεί τη κάτω γραμμή πλοήγησης ορατή κατά την κύλιση</string>
@@ -144,6 +147,9 @@ Second \"item\" text"</string>
   <!-- layout.fullwidth.fullWidthFeedMediaPatch -->
   <string name="morphe_full_width_feed_media_title">Πολυμέσα πλήρους πλάτους στη ροή</string>
   <string name="morphe_full_width_feed_media_summary">Εμφανίζει εικόνες και βίντεο από άκρη σε άκρη στη ροή και στις λεπτομέρειες αναρτήσεων, χωρίς πλευρικά περιθώρια και στρογγυλεμένες γωνίες</string>
+  <!-- layout.collapsedheaders.collapsedHeadersPatch -->
+  <string name="morphe_collapsed_page_headers_title">Συμπτυγμένες κεφαλίδες σελίδας</string>
+  <string name="morphe_collapsed_page_headers_summary">Οι κοινότητες, τα προσαρμοσμένα feeds και τα προφίλ ανοίγουν με την κεφαλίδα συμπτυγμένη στη γραμμή εργαλείων στο πάνω μέρος. Κυλήστε προς τα πάνω για να την εμφανίσετε</string>
   <!-- layout.glassnav.glassNavigationBarPatch -->
   <string name="morphe_glass_navigation_bar_screen_summary_on">Ενεργό</string>
   <string name="morphe_glass_navigation_bar_screen_summary_off">Ανενεργό</string>
@@ -369,6 +375,8 @@ Second \"item\" text"</string>
   <!-- layout.sidebar.customFeedsSidebarRowPatch -->
   <string name="morphe_custom_feeds_sidebar_row_title">Εμφάνιση των Προσαρμοσμένων Feed σε δική τους γραμμή</string>
   <string name="morphe_custom_feeds_sidebar_row_summary">Μετακινεί τα Προσαρμοσμένα Feed έξω από τις Κοινότητες σε δική τους γραμμή πάνω από τα Αγαπημένα</string>
+  <string name="morphe_custom_feeds_sidebar_section_title">Εμφάνιση των Προσαρμοσμένων Feeds ως δική τους ενότητα</string>
+  <string name="morphe_custom_feeds_sidebar_section_summary">Μεταφέρει τα Προσαρμοσμένα Feeds από τις Κοινότητες σε μια δική τους αναπτυσσόμενη ενότητα πάνω από τα Αγαπημένα, με μια γραμμή για κάθε ένα από τα προσαρμοσμένα feeds σας. Ανοίξτε τα Προσαρμοσμένα Feeds μία φορά για να συμπληρωθεί η λίστα</string>
   <!-- layout.sidebar.hideSidebarComponentsPatch -->
   <string name="morphe_hide_about_shelf_title">Απόκρυψη ραφιού \"Σχετικά με\"</string>
   <string name="morphe_hide_discover_communities_shelf_title">Απόκρυψη ραφιού «Ανακάλυψε κοινότητες»</string>
@@ -383,6 +391,8 @@ Second \"item\" text"</string>
   <string name="morphe_settings_in_sidebar_title">Εμφάνιση ρυθμίσεων Morphe</string>
   <string name="morphe_settings_in_sidebar_summary">Εμφανίζει τις ρυθμίσεις του Morphe στο πάνω μέρος της πλευρικής γραμμής</string>
   <!-- layout.sidepanel.postSidePanelPatch -->
+  <string name="morphe_post_bottom_sheet_title">Κάτω φύλλο ανάρτησης</string>
+  <string name="morphe_post_bottom_sheet_summary">Σε στενότερες οθόνες, οι αναρτήσεις ανοίγουν σε ένα φύλλο πάνω από το feed. Σύρετε προς τα κάτω στο πάνω μέρος μιας ανάρτησης ή πατήστε το feed για να το κλείσετε</string>
   <string name="morphe_post_side_panel_title">Πλευρικό πάνελ ανάρτησης</string>
   <string name="morphe_post_side_panel_summary">Σε οθόνες μεγάλων tablet, οι αναρτήσεις ανοίγουν σε ένα πάνελ δίπλα στο feed</string>
   <string name="morphe_post_side_panel_dim_title">Σκότωμα feed</string>
@@ -498,6 +508,9 @@ Second \"item\" text"</string>
   <string name="morphe_video_background_pause">Παύση</string>
   <!-- layout.videosforyou.hideVideosForYouShelfPatch -->
   <string name="morphe_hide_videos_for_you_shelf_title">Απόκρυψη ραφιού «Βίντεο για εσάς»</string>
+  <!-- layout.volumekeys.volumeKeyNavigationPatch -->
+  <string name="morphe_volume_key_navigation_title">Πλοήγηση με τα πλήκτρα έντασης</string>
+  <string name="morphe_volume_key_navigation_summary">Στις ροές, η μείωση της έντασης μεταφέρει στην επόμενη ανάρτηση και η αύξηση στην προηγούμενη. Στη σελίδα μιας ανάρτησης, τα πλήκτρα μεταπηδούν μεταξύ των σχολίων hàng đầu και αλλάζουν την ένταση κατά την αναπαραγωγή ήχου ή βίντεο</string>
   <!-- misc.appicon.appIconPatch -->
   <string name="morphe_app_icon_choose_title">Επιλέξτε εικονίδιο εφαρμογής</string>
   <string name="morphe_app_icon_default">Προεπιλογή</string>

@@ -158,7 +158,7 @@ Fillteán easpórtála: %s"</string>
   <string name="morphe_music_hide_get_premium_label_title">Folaigh an lipéad \'Faigh Ceoil Préimhe\'</string>
   <string name="morphe_music_hide_music_premium_promotions_title">Folaigh ardú céime Music Premium</string>
   <!-- layout.hide.general.hideLayoutComponentsPatch -->
-  <string name="morphe_music_hide_ask_for_music_shelf_title">Folaigh seilf \'Iarr ceol\'</string>
+  <string name="morphe_music_hide_ask_for_music_shelf_title">Folaigh an tseilf \'Iarr ceol\'</string>
   <string name="morphe_music_hide_podcast_episode_download_button_summary">Folaíonn an cnaipe Íoslódáil i seó podchraolta</string>
   <string name="morphe_music_hide_explore_shelf_title">Folaigh an seilf Iniúchta</string>
   <string name="morphe_music_hide_filter_bar_title">Folaigh barra scagaire</string>
@@ -225,8 +225,6 @@ D'fhéadfadh an scáileán glasála nó an fógra staid atá as dáta a thaispe�
 Má chuirtear croschéimniú ar sos chun féachaint ar fhíseán ceoil, d'fhéadfadh sé roinnt físeán a fhágáil dubh. Má chuirtear croschéimniú ar sos sula roghnaíonn tú an t-amhrán, seachnaítear é"</string>
   <string name="morphe_music_crossfade_about_unsupported_title">Gan tacaíocht</string>
   <string name="morphe_music_crossfade_about_unsupported_summary">Fuaime a chraoladh nó a scáthánú (Chromecast, scáthánú scáileáin nó fuaime)</string>
-  <string name="morphe_music_crossfade_about_credit_title">Creidmheas</string>
-  <string name="morphe_music_crossfade_about_credit_summary">Gné trasfhedaithe ó VazerOG</string>
   <!-- interaction.remember.repeatstate.rememberRepeatStatePatch-->
   <string name="morphe_music_remember_repeat_state_title">Cuimhnigh ar an staid athrá</string>
   <!-- interaction.remember.shufflestate.rememberShuffleStatePatch -->
@@ -255,6 +253,9 @@ Má chuirtear croschéimniú ar sos chun féachaint ar fhíseán ceoil, d'fhéad
   <!-- video.effects.videoEffectsPatch -->
   <string name="morphe_music_video_effect_menu_summary">Cuireann sé éifeacht físe le roghchlár an imreora fad is atá físeán á sheinm</string>
   <string name="morphe_music_video_effect_next_video">Tá an éifeacht le feiceáil ón gcéad fhíseán eile</string>
+  <!-- video.quality.modernVideoQualityMenuPatch -->
+  <string name="morphe_music_modern_video_quality_menu_title">Roghchlár cáilíochta nua-aimseartha</string>
+  <string name="morphe_music_modern_video_quality_menu_summary">Taispeánann cáilíochtaí an físeáin i roghchlár leis an stíl chéanna leis an roghchlár seirbhíseora</string>
   <!-- layout.captions.disableAutoCaptionsPatch -->
   <string name="morphe_music_disable_auto_captions_title">Díchumasaigh fotheidil uathoibríocha</string>
   <string name="morphe_music_disable_auto_captions_summary">Ní chuirtear fotheidil ar siúl go huathoibríoch nuair a thosaíonn físeán, lena n-áirítear fotheidil a chuireann an físeán ar siúl de réir réamhshocraithe</string>
@@ -280,8 +281,8 @@ Má chuirtear croschéimniú ar sos chun féachaint ar fhíseán ceoil, d'fhéad
   <string name="morphe_music_ab_loop_toast_end">Socraíodh deireadh an lúba go dtí %s</string>
   <string name="morphe_music_ab_loop_toast_cleared">Lúb glanta</string>
   <!-- interaction.automaticmix.noAutomaticMixPatch -->
-  <string name="morphe_music_no_automatic_mix_title">Gan meascán uathoibríoch</string>
-  <string name="morphe_music_no_automatic_mix_summary">Seinneann amháin amháin amháin in ionad meascán a thosú. Seinneálann an meascán ina dhiaidh amháin má tá uatho-shealladh ionsaí</string>
+  <string name="morphe_music_no_automatic_mix_title">Gan mheascadh uathoibríoch</string>
+  <string name="morphe_music_no_automatic_mix_summary">Seinntear amhrán amháin ina aonar in áit tús a chur le meascán. Ní sheinnfear an meascán ina dhiaidh sin ach amháin má tá an seinm uathoibríoch casta air.</string>
   <!-- interaction.playlisttracktap.playlistTrackTapPatch -->
   <string name="morphe_music_playlist_track_tap_action_title">Gníomh sconna ar rian seinmliosta</string>
   <string name="morphe_music_playlist_track_tap_action_entry_default">Seinn an seinmliosta</string>
@@ -414,6 +415,8 @@ Má chuirtear croschéimniú ar sos chun féachaint ar fhíseán ceoil, d'fhéad
   <string name="morphe_music_miniplayer_screen_summary">Athraigh stíl, cnaipí agus gothaí an mhini-imreora</string>
   <string name="morphe_music_miniplayer_glass_title">Cumasaigh éifeacht ghloine</string>
   <string name="morphe_music_miniplayer_glass_summary">Taispeánann sé an mionimreoir ar snámh mar chárta gloine tréshoilseach le coirnéil chothromaithe</string>
+  <string name="morphe_music_miniplayer_glass_merge_navigation_bar_title">Ceangail leis an mbarra nascleanúna</string>
+  <string name="morphe_music_miniplayer_glass_merge_navigation_bar_summary">Taispeánann sé an miniplayer gloine agus an barra nascleanúna gloine mar aon cheard gloine amháin. Teastaíonn an barra nascleanúna gloine</string>
   <string name="morphe_music_miniplayer_glass_style_title">Stíl mhini-imreora ghloine</string>
   <string name="morphe_music_miniplayer_glass_style_summary">Coigeartaigh ga na gcúinne, an spásáil timpeall an tsaothair ealaíne, gile an imill agus teimhneacht an mhini-imreora ghloine, agus féach ar réamhamharc</string>
   <string name="morphe_music_miniplayer_glass_artwork_padding_title">Stuáil saothair ealaíne</string>
@@ -1086,15 +1089,154 @@ Chun é a choinneáil ag obair le linn athsheinm chúlra, socraigh úsáid ceall
   <string name="morphe_music_audio_video_switch_current_picture">Taispeáin físeán reatha</string>
   <string name="morphe_music_audio_video_switch_queue_failed">Níorbh fhéidir leaganacha a athrú sa scuaine reatha</string>
   <!-- video.audio.loudness.smartLoudnessPatch -->
-  <string name="morphe_music_smart_loudness_title">Rialú glaoise cliste</string>
-  <string name="morphe_music_smart_loudness_summary">Cuireann Rialú glaoise cliste le menú an seirbhíse chun sprioc glaoise a athrú. Níl aon effekt aige nuair a bhíonn sruthú go cainteoir Sonos nó nuair a bhíonn normalú glaoise difrámálta</string>
+  <string name="morphe_music_smart_loudness_title">Rialú cliste ar an airde fuaime</string>
+  <string name="morphe_music_smart_loudness_summary">Cuireann sé rialú cliste ar an leibhéal fuaime le roghchlár an tseinnteora, rud a ligeann duit an spriocleibhéal fuaime a athrú. Ní bhíonn aon éifeacht aige agus ábhar á shruthú chuig cainteoir Sonos, ná nuair a bhíonn gnáthú an leibhéil fuaime díchumasaithe.</string>
   <!-- LKFS is a unit of loudness. %1$d is a negative number. -->
   <string name="morphe_music_smart_loudness_target_value">%1$d LKFS</string>
-  <string name="morphe_music_smart_loudness_target_title">Sprioc glaoise</string>
-  <string name="morphe_music_smart_loudness_max_gain">Uasmhéid buosta</string>
+  <string name="morphe_music_smart_loudness_target_title">Sprioc-airde fuaime</string>
+  <string name="morphe_music_smart_loudness_max_gain">An treisiú uasta</string>
   <string name="morphe_music_smart_loudness_gain_value">+%1$d dB</string>
-  <string name="morphe_music_smart_loudness_gain_warning">Is féidir le buosta os cionn +3 dB distortiún a chruthú. Is é +%1$d dB an uasmhéid buosta i láthair</string>
-  <string name="morphe_music_smart_loudness_auto_limit">Laghaigh distortiún go huathoibríoch</string>
-  <string name="morphe_music_smart_loudness_auto_limit_summary">Cuireann sé teorainn ar an mbuosta go +2 dB. Caithfear dearbhú ar aon mbuosta níos airde gan é seo</string>
-  <string name="morphe_music_smart_loudness_confirm_gain">Buosta rianta ciúine go dtí +%1$d dB? Tá cnámha láidre giorraithe agus cuireann Crossfade teorainn ar rianta a overlapíonn, ach is féidir leis an bhfuaim fós clip agus distortiún a chruthú.</string>
+  <string name="morphe_music_smart_loudness_gain_warning">D’fhéadfadh saobhadh tarlú má ardaítear os cionn +3 dB é. Is é +%1$d dB an t-uasardú reatha.</string>
+  <string name="morphe_music_smart_loudness_auto_limit">Laghdaigh saobhadh go huathoibríoch</string>
+  <string name="morphe_music_smart_loudness_auto_limit_summary">Cuireann sé teorainn leis an treisiú go +2 dB. Má theastaíonn treisiú níos airde ná sin, ní mór é sin a dheimhniú.</string>
+  <string name="morphe_music_smart_loudness_confirm_gain">An méadóidh tú rianta ciúine suas go dtí +%1$d dB? Déantar codanna arda a chomhbhrú agus cuireann Crossfade teorainn le rianta forluiteacha, ach is féidir leis an bhfuaim bearradh agus saobhadh a dhéanamh fós.</string>
+  <!-- interaction.downloads.smartDownloadsPatch -->
+  <string name="morphe_music_smart_downloads_screen_title">Íoslódálacha cliste</string>
+  <string name="morphe_music_smart_downloads_screen_summary">Íoslódáil na hamhrán an-cheastaithe agat go huathoibríoch</string>
+  <string name="morphe_music_smart_downloads_title">Cuir Íoslódálacha cliste i bhfeidhm</string>
+  <string name="morphe_music_smart_downloads_summary">Íoslódáiltear amhráin tar éis iad a sheinnáil cúpla uair, agus baintear iad nuair nachnseannáiltear iad a thuilleadh. Nár bhaintear riamh amhráin a íoslódálann tú féin</string>
+  <string name="morphe_music_smart_downloads_play_threshold_title">Seinnálacha sula tógfar</string>
+  <string name="morphe_music_smart_downloads_play_threshold_entry_3">3 seinnáil</string>
+  <string name="morphe_music_smart_downloads_play_threshold_entry_4">4 seinnáil</string>
+  <string name="morphe_music_smart_downloads_play_threshold_entry_5">5 seinnáil</string>
+  <string name="morphe_music_smart_downloads_max_songs_title">Uasmhéid amhrán tagName</string>
+  <string name="morphe_music_smart_downloads_max_songs_summary">An líon is mó amhrán a choinneann Íoslódáil Chléas íoslódáilte</string>
+  <string name="morphe_music_smart_downloads_max_storage_title">Uasmhéid stórála</string>
+  <string name="morphe_music_smart_downloads_max_storage_summary">An méid stórála is mó a úsáideann amhráin Íoslódála Chléas</string>
+  <string name="morphe_music_smart_downloads_storage_mode_title">Mód stórála</string>
+  <string name="morphe_music_smart_downloads_storage_mode_entry_save_storage">Sábháil stórála</string>
+  <string name="morphe_music_smart_downloads_storage_mode_entry_balanced">Cothrom</string>
+  <string name="morphe_music_smart_downloads_storage_mode_entry_keep_more_songs">Coinneal níos mó amhrán</string>
+  <string name="morphe_music_smart_downloads_cleanup_mode_title">Glantachas</string>
+  <string name="morphe_music_smart_downloads_cleanup_mode_entry_automatic">Uathoibríoch</string>
+  <string name="morphe_music_smart_downloads_cleanup_mode_entry_manual">Bain amach amhráin ghéarghráinneach go láimheach</string>
+  <string name="morphe_music_smart_downloads_cleanup_mode_entry_never">Ná bain amhráin amach riamh</string>
+  <string name="morphe_music_smart_downloads_inactivity_days_title">Bain amach amhráin ghéarghráinneacha</string>
+  <string name="morphe_music_smart_downloads_inactivity_days_entry_7">Tar éis 7 lá gan súil</string>
+  <string name="morphe_music_smart_downloads_inactivity_days_entry_14">Tar éis 14 lá gan súil</string>
+  <string name="morphe_music_smart_downloads_inactivity_days_entry_30">Tar éis 30 lá gan súil</string>
+  <string name="morphe_music_smart_downloads_inactivity_days_entry_never">Ná déan riamh</string>
+  <string name="morphe_music_smart_downloads_reset_days_title">Tosaigh arís go tréigheadach</string>
+  <string name="morphe_music_smart_downloads_reset_days_entry_off">As</string>
+  <string name="morphe_music_smart_downloads_reset_days_entry_30">Gach 30 lá</string>
+  <string name="morphe_music_smart_downloads_reset_days_entry_60">Gach 60 lá</string>
+  <string name="morphe_music_smart_downloads_wifi_only_title">Wi-Fi amháin</string>
+  <string name="morphe_music_smart_downloads_wifi_only_summary">Ní downloadable amhráin ach ar líonra Wi-Fi gan theorainn</string>
+  <string name="morphe_music_smart_downloads_like_boost_title">Íoslódáil amhránanna is féachta</string>
+  <string name="morphe_music_smart_downloads_like_boost_summary">Íoslódálann sé amhránanna láithreach nuair a thugann tú féachaint orthu</string>
+  <string name="morphe_music_smart_downloads_battery_guard_title">Stop nuair atá an bataraí íseal</string>
+  <string name="morphe_music_smart_downloads_battery_guard_summary">Ní íoslódálann sé amhránanna nuair a bhíonn an bataraí faoi 15% agus nach bhfuil sé ag ladainn</string>
+  <string name="morphe_music_smart_downloads_status_title">Stádas</string>
+  <string name="morphe_music_smart_downloads_status_summary">Taispeáin na hamhránanna agus gníomhaíochtaí Íoslódálacha Cliste</string>
+  <string name="morphe_music_smart_downloads_cleanup_title">Glan suas</string>
+  <string name="morphe_music_smart_downloads_cleanup_summary">Bain amhránanna ar an liosta nó cosain iad, nó bain gach amhrán a nicht pinnte nó cosanta</string>
+  <string name="morphe_music_smart_downloads_status_summary_format">%1$s/%2$s amhrán - %3$s/%4$s MB - %5$s pinnte</string>
+  <string name="morphe_music_smart_downloads_error_not_ready">Ní bhfuil YouTube Music in ann an íoslódáil a thosú</string>
+  <string name="morphe_music_smart_downloads_remove_unavailable">Ní féidir amhráin a bhaint fós. Seinn amhrán nó oscail do íoslódálacha, ansin déan iarracht arís</string>
+  <string name="morphe_music_smart_downloads_activity_score">Scór %s</string>
+  <string name="morphe_music_smart_downloads_activity_verified">Íoslódáilte</string>
+  <string name="morphe_music_smart_downloads_activity_removed_user">Bainte agat</string>
+  <string name="morphe_music_smart_downloads_activity_excluded_user">Seachnaithe agat</string>
+  <string name="morphe_music_smart_downloads_activity_reset_title">Tosaigh arís</string>
+  <string name="morphe_music_smart_downloads_activity_reset_detail">Bainte gach amhrán nach bhfuil pinnithe nó cosanta</string>
+  <string name="morphe_music_smart_downloads_activity_restored_title">Athchóirithe an cúltaca</string>
+  <string name="morphe_music_smart_downloads_activity_restored_detail">%1$s amhráin athkurtha, %2$s curtha in aiséarter</string>
+  <string name="morphe_music_smart_downloads_reason_removed_in_app">Bainte as íoslódálacha YouTube Music</string>
+  <string name="morphe_music_smart_downloads_reason_inactive">Ní seinnear le %s lá</string>
+  <string name="morphe_music_smart_downloads_reason_limits">Os cionn an íoslódála uasach amhrán nó stórála</string>
+  <string name="morphe_music_smart_downloads_reason_manual">Glantarst an t-uisce agat</string>
+  <string name="morphe_music_smart_downloads_toast_queued_like">Ag íoslódáil an amhráin is fearr leat</string>
+  <string name="morphe_music_smart_downloads_menu_pin">Pináil go hÍoslódálacha Cliste</string>
+  <string name="morphe_music_smart_downloads_menu_unpin">Dípináil ó Íoslódálacha Cliste</string>
+  <string name="morphe_music_smart_downloads_toast_pinned">Pinálta go hÍoslódálacha Cliste</string>
+  <string name="morphe_music_smart_downloads_toast_unpinned">Dípinálta ó Íoslódálacha Cliste</string>
+  <string name="morphe_music_smart_downloads_dashboard_title">Íoslódálacha Cliste</string>
+  <string name="morphe_music_smart_downloads_header_summary">%1$s - %2$s curtha in aonach</string>
+  <string name="morphe_music_smart_downloads_search_hint">Cuardaigh teideal nó ealaíontóir</string>
+  <string name="morphe_music_smart_downloads_sort_prefix">Sórtaigh: %s</string>
+  <string name="morphe_music_smart_downloads_sort_score">Scór</string>
+  <string name="morphe_music_smart_downloads_sort_plays">Seinnte</string>
+  <string name="morphe_music_smart_downloads_sort_recent">Leis na láithreach</string>
+  <string name="morphe_music_smart_downloads_sort_size">Méid</string>
+  <string name="morphe_music_smart_downloads_tab_tracks">Amhráin</string>
+  <string name="morphe_music_smart_downloads_tab_overview">Forbhreathnas</string>
+  <string name="morphe_music_smart_downloads_tab_activity">Gníomhaíocht</string>
+  <string name="morphe_music_smart_downloads_tab_insights">Inisigh</string>
+  <string name="morphe_music_smart_downloads_btn_backup">Cúltaca</string>
+  <string name="morphe_music_smart_downloads_btn_restore">Athchóirigh</string>
+  <string name="morphe_music_smart_downloads_btn_close">Dún</string>
+  <string name="morphe_music_smart_downloads_backup_saved">Sábháilte an tátáil chuig %s</string>
+  <string name="morphe_music_smart_downloads_backup_failed">Níorbh fhéidir an tátáil a shábháil</string>
+  <string name="morphe_music_smart_downloads_restore_ok">%1$s amhráin athkurtha, %2$s curtha in aiséarter</string>
+  <string name="morphe_music_smart_downloads_restore_none">Níor aimsíodh aon tátáil</string>
+  <string name="morphe_music_smart_downloads_action_pin">Pináil</string>
+  <string name="morphe_music_smart_downloads_action_unpin">Dípináil</string>
+  <string name="morphe_music_smart_downloads_action_protect">Cosain</string>
+  <string name="morphe_music_smart_downloads_action_unprotect">Díchosaint thanked</string>
+  <string name="morphe_music_smart_downloads_action_cache_now">Íoslódáil anois</string>
+  <string name="morphe_music_smart_downloads_action_exclude">Ssanamh agus bainte</string>
+  <string name="morphe_music_smart_downloads_action_delete">Bain</string>
+  <string name="morphe_music_smart_downloads_toast_protected">Cosanta</string>
+  <string name="morphe_music_smart_downloads_toast_unprotected">Ní cosanta</string>
+  <string name="morphe_music_smart_downloads_toast_queued_critical">Ag íoslódáil an chéad an bhfuil</string>
+  <string name="morphe_music_smart_downloads_toast_excluded">Eiscthe</string>
+  <string name="morphe_music_smart_downloads_toast_deleted">Bainte</string>
+  <string name="morphe_music_smart_downloads_state_cached">Íoslódáilte</string>
+  <string name="morphe_music_smart_downloads_state_downloading">Á íoslódáil</string>
+  <string name="morphe_music_smart_downloads_state_plays">%1$s/%2$s seinn</string>
+  <string name="morphe_music_smart_downloads_tag_pinned">Bioraithe</string>
+  <string name="morphe_music_smart_downloads_tag_protected">Cosanta</string>
+  <string name="morphe_music_smart_downloads_tag_liked">Is maith liom</string>
+  <string name="morphe_music_smart_downloads_overview_text">"Amhráin
+- Íoslódáilte: %1$s / %2$s
+- Ag íoslódáil: %3$s
+- Pinnithe: %4$s
+- Cosanta: %5$s
+- Is maith leat: %6$s
+- In aiséarter: %7$s
+- Éagartha: %8$s
+
+Stóráil
+- Úsáidte (meastáil): %9$s MB
+- Uascha: %10$s MB (%11$s)
+- Fágtha: %12$s MB
+- Saor ar an ggléas: %13$s MB
+- Glantáil: %14$s
+- Amhráin le glantáil: %15$s"</string>
+  <string name="morphe_music_smart_downloads_activity_empty">Níl aon ghníomhacht agat go henüz</string>
+  <string name="morphe_music_smart_downloads_insights_top">An chuid is mó d’athsheinm</string>
+  <string name="morphe_music_smart_downloads_insights_approaching">Beirthear go leor seinnte</string>
+  <string name="morphe_music_smart_downloads_insights_none">Dada</string>
+  <string name="morphe_music_smart_downloads_insights_queue">Scuaine</string>
+  <string name="morphe_music_smart_downloads_insights_queue_empty">Tá an scuaine folamh</string>
+  <string name="morphe_music_smart_downloads_clear_title">Glan suas</string>
+  <string name="morphe_music_smart_downloads_clear_opt_preview">Taispeáin na hamhráin le glantáil</string>
+  <string name="morphe_music_smart_downloads_clear_opt_select">Bain amach amhráin</string>
+  <string name="morphe_music_smart_downloads_clear_opt_protect">Cosain amhráin</string>
+  <string name="morphe_music_smart_downloads_clear_opt_all">Bain amach gach amhrán nach bhfuil pinnithe nó cosanta</string>
+  <string name="morphe_music_smart_downloads_preview_title">Glan suas</string>
+  <string name="morphe_music_smart_downloads_preview_empty">Níl aon amhráin le glanadh</string>
+  <string name="morphe_music_smart_downloads_preview_candidates_title">Amhráin le glanadh (%s)</string>
+  <string name="morphe_music_smart_downloads_preview_run">Glan suas</string>
+  <string name="morphe_music_smart_downloads_preview_cleaned">%s amhrán bainte</string>
+  <string name="morphe_music_smart_downloads_no_tracks">Níl aon amhráin ag íoslódáil chléir go henüz</string>
+  <string name="morphe_music_smart_downloads_delete_selected_title">Bain amach amhrán</string>
+  <string name="morphe_music_smart_downloads_delete_selected_btn">Bain</string>
+  <string name="morphe_music_smart_downloads_removed_count">%s amhrán bainte</string>
+  <string name="morphe_music_smart_downloads_protect_title">Cosain amhráin</string>
+  <string name="morphe_music_smart_downloads_done">Déanta</string>
+  <string name="morphe_music_smart_downloads_confirm_clear_title">Bain gach amhrán amach?</string>
+  <string name="morphe_music_smart_downloads_confirm_clear_msg">Coinnítear amhráin pináilte agus cosanta.</string>
+  <string name="morphe_music_smart_downloads_clear_btn">Bain</string>
+  <string name="morphe_music_smart_downloads_cleared_toast">Amhráin bainte</string>
 </resources>

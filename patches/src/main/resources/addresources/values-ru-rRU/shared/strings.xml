@@ -31,7 +31,7 @@ Second \"item\" text"</string>
   <string name="morphe_settings_import_reset">Настройки Morphe восстановлены до значений по умолчанию</string>
   <string name="morphe_settings_import_success">Импортировано %s настроек</string>
   <string name="morphe_settings_import_failure_parse">Ошибка импорта: %s</string>
-  <string name="morphe_settings_navigate_up">Перейти вверх</string>
+  <string name="morphe_settings_navigate_up">Назад</string>
   <string name="morphe_settings_search_hint">Поиск настроек</string>
   <string name="morphe_settings_screen_info_title">Информация</string>
   <string name="morphe_settings_search_no_results_title">По запросу \"%s\" ничего не найдено</string>
@@ -57,7 +57,7 @@ Second \"item\" text"</string>
   <string name="morphe_settings_name_entry_4">Время перевоплощения</string>
   <string name="morphe_settings_name_custom_item">Пользовательское</string>
   <string name="morphe_settings_name_custom_item_hint">Укажите название</string>
-  <string name="morphe_settings_name_empty_warning">Поле имени не может быть пустым</string>
+  <string name="morphe_settings_name_empty_warning">Название не может быть пустым</string>
   <string name="morphe_settings_new_indicator_days_title">Подсвечивать новые настройки</string>
   <string name="morphe_settings_new_indicator_days_summary">Количество дней, в течение которых точка отображается рядом с настройками и опциями, добавленными в обновлении</string>
   <string name="morphe_settings_new_indicator_days_off">Выключено</string>
@@ -65,7 +65,7 @@ Second \"item\" text"</string>
   <string name="morphe_settings_new_indicator_clear_summary">Удалить точку из всех новых настроек и опций</string>
   <string name="morphe_settings_new_indicator_clear_dialog_title">Отметить все настройки как просмотренные?</string>
   <string name="morphe_settings_new_indicator_clear_dialog_message">Точка будет удалена из всех новых настроек и опций. Настройки, добавленные в будущих обновлениях, по-прежнему будут выделены.</string>
-  <string name="morphe_show_menu_icons_title">Показать иконки в настройках Morphe</string>
+  <string name="morphe_show_menu_icons_title">Показывать значки в настройках Morphe</string>
   <string name="morphe_settings_menu_copy_path">Скопировано: %s</string>
   <string name="morphe_language_title">Язык настроек Morphe</string>
   <string name="morphe_language_user_dialog_message">"Переводы для некоторых языков могут быть неполными или отсутствовать.
@@ -101,9 +101,9 @@ Second \"item\" text"</string>
   <!-- Under the title of the contributors, how many are listed for the period picked. %s is the number -->
   <string name="morphe_settings_about_contributors_count">%s пользователей</string>
   <!-- People who donate to Morphe -->
-  <string name="morphe_settings_about_supporters">Сторонники</string>
+  <string name="morphe_settings_about_supporters">Спонсоры</string>
   <string name="morphe_settings_about_supporters_summary">Спонсоры на Open Collective</string>
-  <string name="morphe_settings_about_supporters_become">Стать сторонником</string>
+  <string name="morphe_settings_about_supporters_become">Стать спонсором</string>
   <!-- Row under a list of people, leading to the rest of them. %s is how many more there are -->
   <string name="morphe_settings_about_people_more">И ещё %s</string>
   <string name="morphe_settings_about_people_unavailable">Не удалось загрузить список</string>
@@ -135,11 +135,11 @@ Second \"item\" text"</string>
   <string name="morphe_debug_logs_copied_to_clipboard">Журналы отладки скопированы</string>
   <string name="morphe_debug_logs_failed_to_export">Не удалось экспортировать журналы отладки: %s</string>
   <string name="morphe_debug_logs_clear_toast">Журналы отладки очищены</string>
-  <string name="morphe_debug_feature_flags_manager_title">Флаги функций Manager</string>
+  <string name="morphe_debug_feature_flags_manager_title">Менеджер флагов функций</string>
   <string name="morphe_debug_feature_flags_manager_summary">Управление логическими флагами функций</string>
   <string name="morphe_debug_feature_flags_manager_search_hint">Поиск флагов функций…</string>
   <!-- Keep short, four of these are shown in one row. -->
-  <string name="morphe_debug_feature_flags_manager_filter_inactive">Отключено (%s)</string>
+  <string name="morphe_debug_feature_flags_manager_filter_inactive">Неактивные (%s)</string>
   <!-- Keep short, four of these are shown in one row. -->
   <string name="morphe_debug_feature_flags_manager_filter_active">Включено (%s)</string>
   <!-- Keep short, four of these are shown in one row. -->
@@ -157,7 +157,7 @@ Second \"item\" text"</string>
   <string name="morphe_debug_feature_flags_manager_import_failed">Флаги функций не найдены</string>
   <string name="morphe_debug_feature_flags_manager_export_file_success">Флаги функций успешно экспортированы</string>
   <string name="morphe_debug_feature_flags_manager_export_file_failed">Не удалось экспортировать флаги функций</string>
-  <string name="morphe_debug_feature_flags_manager_import_file_success">Флаги загружены, нажмите Сохранить для применения</string>
+  <string name="morphe_debug_feature_flags_manager_import_file_success">Флаги загружены, нажмите \"Сохранить\" для применения</string>
   <string name="morphe_debug_feature_flags_manager_import_file_failed">Не удалось прочитать файл</string>
   <string name="morphe_debug_feature_flags_manager_bisect_title">Бинарный поиск</string>
   <string name="morphe_debug_feature_flags_manager_bisect_start_message">"Позволяет найти, какой флаг функции вызывает поведение приложения.
@@ -207,7 +207,7 @@ Second \"item\" text"</string>
   <!-- "Don't kill my app" should be kept in English and not translated -->
   <string name="gms_core_dialog_not_whitelisted_not_allowed_in_background_message">"У MicroG нет разрешения на работу в фоновом режиме.
 
-Следуйте руководству «Don't kill my app» для вашего телефона и примените инструкции к установке MicroG.
+Следуйте руководству \"Don't kill my app\" для вашего телефона и примените инструкции к установке MicroG.
 
 Это необходимо для работы приложения"</string>
   <string name="gms_core_dialog_open_website_text">Открыть веб-сайт</string>
@@ -215,7 +215,7 @@ Second \"item\" text"</string>
 
 Отключение оптимизации батареи для MicroG не повлияет на расход заряда.
 
-Нажмите кнопку «Продолжить» и разрешите изменения оптимизации"</string>
+Нажмите кнопку \"Продолжить\" и разрешите изменения оптимизации"</string>
   <string name="morphe_gms_core_battery_optimization_dialog_title">Показать диалоговое окно оптимизации батареи MicroG</string>
   <string name="morphe_gms_core_battery_optimization_dialog_user_dialog_message">"Выключение этой функции скроет запрос оптимизации батареи MicroG.
 
@@ -229,22 +229,22 @@ Second \"item\" text"</string>
   <!-- misc.gms.linkHandlingPatch -->
   <string name="morphe_link_handling_title">Обработка ссылок в приложении</string>
   <string name="morphe_link_handling_summary">Настроить открытие ссылок в этом приложении</string>
-  <string name="morphe_link_handling_step1_title">Шаг 1: Отключите исходные ссылки приложений</string>
+  <string name="morphe_link_handling_step1_title">Шаг 1: Отключите ссылки оригинального приложения</string>
   <string name="morphe_link_handling_step1_message">Откройте настройки исходного приложения и отключите все доменные ссылки</string>
-  <string name="morphe_link_handling_step2_title">Шаг 2: Включите пропатченные ссылки приложений</string>
+  <string name="morphe_link_handling_step2_title">Шаг 2: Включите ссылки пропатченного приложения</string>
   <string name="morphe_link_handling_step2_message">Откройте настройки пропатченного приложения и включите все доменные ссылки</string>
   <string name="morphe_link_handling_open">Открыть настройки</string>
   <!-- misc.checks.experimentalAppNoticePatch -->
-  <string name="morphe_experimental_app_version_dialog_title">🚨 Экспериментальное предупреждение 🚨</string>
-  <string name="morphe_experimental_app_version_dialog_message">"Вы используете экспериментальную версию программы⚠️ &lt;b&gt;%1$s&lt;/b&gt;
+  <string name="morphe_experimental_app_version_dialog_title">🚨 Предупреждение об экспериментальной версии 🚨</string>
+  <string name="morphe_experimental_app_version_dialog_message">"Вы используете экспериментальную версию приложения ⚠️ &lt;b&gt;%1$s&lt;/b&gt;
 &lt;br/&gt;&lt;br/&gt;
-🔧 Ожидайте странного поведения программы или необнаруженных ошибок, пока мы усовершенствуем патчи для этой версии программы.
+🔧 Возможны странности в работе приложения и неизвестные ошибки, пока мы дорабатываем патчи для этой версии.
 &lt;br/&gt;&lt;br/&gt;
-Если вы хотите получить максимально беспроблемный опыт, тогда &lt;b&gt;удалите&lt;/b&gt; это и пропатчите рекомендованную версию программы ✅ &lt;b&gt;%2$s&lt;/b&gt;"</string>
+Чтобы избежать проблем, &lt;b&gt;удалите&lt;/b&gt; это приложение и пропатчите рекомендуемую версию ✅ &lt;b&gt;%2$s&lt;/b&gt;"</string>
   <string name="morphe_experimental_app_version_dialog_confirm">⚠️ Я хочу экспериментальную</string>
   <string name="morphe_experimental_app_version_dialog_open_homepage">✅ Я хочу стабильную</string>
   <!-- misc.announcements.patchesUpdateNoticePatch -->
-  <string name="morphe_patches_update_notice_title">Показывать внутриигровые уведомления об обновлениях патчей</string>
+  <string name="morphe_patches_update_notice_title">Показывать в приложении уведомления об обновлениях патчей</string>
   <string name="morphe_patches_update_notice_entry_off">Выключено</string>
   <string name="morphe_patches_update_notice_entry_stable">Стабильные релизы</string>
   <string name="morphe_patches_update_notice_entry_dev">Стабильные и dev-релизы</string>
@@ -253,14 +253,14 @@ Second \"item\" text"</string>
   <string name="morphe_patches_update_notice_dialog_features">✨ Новые функции</string>
   <string name="morphe_patches_update_notice_dialog_fixes">🐛 Исправления ошибок</string>
   <string name="morphe_patches_update_notice_dialog_other">🚀 Другие изменения</string>
-  <string name="morphe_patches_update_notice_dialog_more">…и еще %s</string>
+  <string name="morphe_patches_update_notice_dialog_more">…и ещё %s</string>
   <string name="morphe_patches_update_notice_dialog_dismiss">Закрыть</string>
   <!-- misc.crashlog.crashLogPatch -->
   <string name="morphe_crash_log_saved_documents">Журнал сбоев сохранён в документах пользователя: %s</string>
   <string name="morphe_crash_log_saved">Журнал сбоев сохранён: %s</string>
   <!-- Default video quality of YouTube, YouTube Music and Reddit -->
   <!-- Translations should match the language used in 'morphe_custom_playback_speeds_auto'. -->
-  <string name="morphe_video_quality_default_entry_1">Автоматически</string>
+  <string name="morphe_video_quality_default_entry_1">Авто</string>
   <string name="morphe_video_quality_default_wifi_title">Качество видео по умолчанию в Wi-Fi сети</string>
   <string name="morphe_video_quality_default_mobile_title">Качество видео по умолчанию в мобильной сети</string>
   <!-- Shared strings -->
@@ -270,7 +270,7 @@ Second \"item\" text"</string>
   <string name="morphe_misc_screen_title">Прочие</string>
   <string name="morphe_navigation_bar_screen_title">Панель навигации</string>
   <string name="morphe_post_buttons_screen_title">Кнопки публикации</string>
-  <string name="morphe_custom_branding_icon_title">Иконка приложения</string>
+  <string name="morphe_custom_branding_icon_title">Значок приложения</string>
   <string name="morphe_download">Скачать</string>
   <string name="morphe_hide_create_button_title">Скрыть кнопку \"Создать\"</string>
   <string name="morphe_hide_post_comment_button_title">Скрыть кнопку \"Комментировать\"</string>

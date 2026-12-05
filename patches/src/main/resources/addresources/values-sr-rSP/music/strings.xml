@@ -225,8 +225,6 @@ Second \"item\" text"</string>
 Паузирање кросфејда ради гледања музичког спота може довести до тога да неки спотови буду црни. Паузирање кросфејда пре него што изаберете песму то спречава"</string>
   <string name="morphe_music_crossfade_about_unsupported_title">Није подржано</string>
   <string name="morphe_music_crossfade_about_unsupported_summary">Пренос или рефлектовање аудио записа (Chromecast, рефлектовање екрана или аудио записа)</string>
-  <string name="morphe_music_crossfade_about_credit_title">Заслуге</string>
-  <string name="morphe_music_crossfade_about_credit_summary">Функција Crossfade од VazerOG</string>
   <!-- interaction.remember.repeatstate.rememberRepeatStatePatch-->
   <string name="morphe_music_remember_repeat_state_title">Запамти стање понављања</string>
   <!-- interaction.remember.shufflestate.rememberShuffleStatePatch -->
@@ -255,6 +253,9 @@ Second \"item\" text"</string>
   <!-- video.effects.videoEffectsPatch -->
   <string name="morphe_music_video_effect_menu_summary">Додаје видео ефекат у мени плејера док се видео пушта</string>
   <string name="morphe_music_video_effect_next_video">Ефекат се приказује од следећег видеа</string>
+  <!-- video.quality.modernVideoQualityMenuPatch -->
+  <string name="morphe_music_modern_video_quality_menu_title">Модерни мени квалитета</string>
+  <string name="morphe_music_modern_video_quality_menu_summary">Приказује квалитете видеа у менију са истим стилом као мени плејера</string>
   <!-- layout.captions.disableAutoCaptionsPatch -->
   <string name="morphe_music_disable_auto_captions_title">Онемогући аутоматски титл</string>
   <string name="morphe_music_disable_auto_captions_summary">Титлови се не омогућавају аутоматски када видео почне, укључујући и титлове које видео омогућава по подразумеваним подешавањима</string>
@@ -305,6 +306,7 @@ Second \"item\" text"</string>
   <string name="morphe_music_playlist_tags_assign_title">Ознаке за %s</string>
   <string name="morphe_music_playlist_tags_playlist_count_one">1 плејлиста</string>
   <!-- %s is the number of playlists that have the tag. -->
+  <string name="morphe_music_playlist_tags_playlist_count">%s плејлисти</string>
   <!-- %s is the name of the tag. -->
   <string name="morphe_music_playlist_tags_tag_exists">Ознака под називом %s већ постоји</string>
   <string name="morphe_music_playlist_tags_filter_title">Филтрирај по ознаци</string>
@@ -413,6 +415,8 @@ Second \"item\" text"</string>
   <string name="morphe_music_miniplayer_screen_summary">Промените стил, дугмад и гестове миниплеера</string>
   <string name="morphe_music_miniplayer_glass_title">Омогући стаклени ефекат</string>
   <string name="morphe_music_miniplayer_glass_summary">Приказује плутајући миниплеер као заобиљену, полупровидну стаклену картицу</string>
+  <string name="morphe_music_miniplayer_glass_merge_navigation_bar_title">Споји са траком за навигацију</string>
+  <string name="morphe_music_miniplayer_glass_merge_navigation_bar_summary">Приказује стаклени миниплејер и стаклену траку за навигацију као једну стаклену картицу. Захтева стаклену траку за навигацију</string>
   <string name="morphe_music_miniplayer_glass_style_title">Стил стакленог миниплеера</string>
   <string name="morphe_music_miniplayer_glass_style_summary">Прилагодите радијус ивица, размак омотача, осветљење ивице и провидност стакленог миниплеера, уз преглед</string>
   <string name="morphe_music_miniplayer_glass_artwork_padding_title">Размак омотача</string>
@@ -518,7 +522,9 @@ Second \"item\" text"</string>
   <string name="morphe_music_soundproof_sheet_percent_human">%s%% човек</string>
   <string name="morphe_music_soundproof_sheet_one_vote">1 глас</string>
   <!-- Total number of votes, always more than one. Example: 44 votes -->
+  <string name="morphe_music_soundproof_sheet_votes">%s гласава</string>
   <!-- Number of votes saying the artist is human. Example: 3 human -->
+  <string name="morphe_music_soundproof_sheet_human_votes">%s људ</string>
   <!-- Number of votes saying the artist is AI. Example: 41 AI -->
   <string name="morphe_music_soundproof_sheet_ai_votes">%s AI</string>
   <string name="morphe_music_soundproof_sheet_no_votes_title">Још увек нема гласова за овог уметника</string>
@@ -1094,4 +1100,143 @@ Second \"item\" text"</string>
   <string name="morphe_music_smart_loudness_auto_limit">Аутоматски смањи изкривљење</string>
   <string name="morphe_music_smart_loudness_auto_limit_summary">Ограничава појачање на +2 dB. Више појачање без ове опције захтева потврду</string>
   <string name="morphe_music_smart_loudness_confirm_gain">Појачати тихе траке до +%1$d dB? Гласни делови се компримују, а Crossfade ограничава преклапање трака, али аудио и даље може да клипује и да буде изкривљен.</string>
+  <!-- interaction.downloads.smartDownloadsPatch -->
+  <string name="morphe_music_smart_downloads_screen_title">Паметна преузимања</string>
+  <string name="morphe_music_smart_downloads_screen_summary">Аутоматски преузмите песме које често пуштате</string>
+  <string name="morphe_music_smart_downloads_title">Омогући паметна преузимања</string>
+  <string name="morphe_music_smart_downloads_summary">Песме се преузимају након што се пусте неколико пута, и уклоње када се више не пуштају. Песме које преузмете сами никада се не уклањају</string>
+  <string name="morphe_music_smart_downloads_play_threshold_title">Пуштања пре преузимања</string>
+  <string name="morphe_music_smart_downloads_play_threshold_entry_3">3 пуштања</string>
+  <string name="morphe_music_smart_downloads_play_threshold_entry_4">4 пуштања</string>
+  <string name="morphe_music_smart_downloads_play_threshold_entry_5">5 пуштања</string>
+  <string name="morphe_music_smart_downloads_max_songs_title">Максимално број песма</string>
+  <string name="morphe_music_smart_downloads_max_songs_summary">Максималан број песма које Паметно преузимање задржава</string>
+  <string name="morphe_music_smart_downloads_max_storage_title">Максимални простор</string>
+  <string name="morphe_music_smart_downloads_max_storage_summary">Максималан простор који заузимају песме из Паметног преузимања</string>
+  <string name="morphe_music_smart_downloads_storage_mode_title">Режим складиште</string>
+  <string name="morphe_music_smart_downloads_storage_mode_entry_save_storage">Уштеда простора</string>
+  <string name="morphe_music_smart_downloads_storage_mode_entry_balanced">Уравнотежено</string>
+  <string name="morphe_music_smart_downloads_storage_mode_entry_keep_more_songs">Задржи више песма</string>
+  <string name="morphe_music_smart_downloads_cleanup_mode_title">Чишћење</string>
+  <string name="morphe_music_smart_downloads_cleanup_mode_entry_automatic">Автоматски</string>
+  <string name="morphe_music_smart_downloads_cleanup_mode_entry_manual">Ручно уклоните неактивне песме</string>
+  <string name="morphe_music_smart_downloads_cleanup_mode_entry_never">Никада не уклањајте песме</string>
+  <string name="morphe_music_smart_downloads_inactivity_days_title">Уклоните неактивне песме</string>
+  <string name="morphe_music_smart_downloads_inactivity_days_entry_7">Након 7 дана без пуштања</string>
+  <string name="morphe_music_smart_downloads_inactivity_days_entry_14">Након 14 дана без пуштања</string>
+  <string name="morphe_music_smart_downloads_inactivity_days_entry_30">Након 30 дана без пуштања</string>
+  <string name="morphe_music_smart_downloads_inactivity_days_entry_never">Никада</string>
+  <string name="morphe_music_smart_downloads_reset_days_title">Периодично почни од почетка</string>
+  <string name="morphe_music_smart_downloads_reset_days_entry_off">Искључено</string>
+  <string name="morphe_music_smart_downloads_reset_days_entry_30">Сваких 30 дана</string>
+  <string name="morphe_music_smart_downloads_reset_days_entry_60">Сваких 60 дана</string>
+  <string name="morphe_music_smart_downloads_wifi_only_title">Само Wi-Fi</string>
+  <string name="morphe_music_smart_downloads_wifi_only_summary">Песме се преузимају само на Wi-Fi мрежи без ограничења података</string>
+  <string name="morphe_music_smart_downloads_like_boost_title">Преузми омиљене песме</string>
+  <string name="morphe_music_smart_downloads_like_boost_summary">Песме се преузимају одмах након што их означите као омиљене</string>
+  <string name="morphe_music_smart_downloads_battery_guard_title">Паузирај при ниском нивоу батерије</string>
+  <string name="morphe_music_smart_downloads_battery_guard_summary">Песме се не преузимају док је ниво батерије испод 15% и она није на пуњењу</string>
+  <string name="morphe_music_smart_downloads_status_title">Статус</string>
+  <string name="morphe_music_smart_downloads_status_summary">Прикажите песме и активност Паметног преузимања</string>
+  <string name="morphe_music_smart_downloads_cleanup_title">Чишћење</string>
+  <string name="morphe_music_smart_downloads_cleanup_summary">Уклоните или заштитите песме, или уклоните све песме које нису причвршћене или заштићене</string>
+  <string name="morphe_music_smart_downloads_status_summary_format">%1$s/%2$s песама - %3$s/%4$s MB - %5$s причвршћено</string>
+  <string name="morphe_music_smart_downloads_error_not_ready">YouTube Music није могао да покрене преузимање</string>
+  <string name="morphe_music_smart_downloads_remove_unavailable">Песме још увек не могу бити уклоњене. Пустите песму или отворите преузете садржаје, а затим покушајте поново</string>
+  <string name="morphe_music_smart_downloads_activity_score">Резултат %s</string>
+  <string name="morphe_music_smart_downloads_activity_verified">Преузето</string>
+  <string name="morphe_music_smart_downloads_activity_removed_user">Ви сте уклонили</string>
+  <string name="morphe_music_smart_downloads_activity_excluded_user">Искључено од стране вас</string>
+  <string name="morphe_music_smart_downloads_activity_reset_title">Поново покренуто</string>
+  <string name="morphe_music_smart_downloads_activity_reset_detail">Уклоњене све песме које нису заковане или заштићене</string>
+  <string name="morphe_music_smart_downloads_activity_restored_title">Резервна копија враћена</string>
+  <string name="morphe_music_smart_downloads_activity_restored_detail">%1$s песама враћено, %2$s у реду</string>
+  <string name="morphe_music_smart_downloads_reason_removed_in_app">Уклоњено из преузимања на YouTube Music</string>
+  <string name="morphe_music_smart_downloads_reason_inactive">Није пуштено %s дана</string>
+  <string name="morphe_music_smart_downloads_reason_limits">Преко максималног броја песама или простора за складиште</string>
+  <string name="morphe_music_smart_downloads_reason_manual">Почистили сте</string>
+  <string name="morphe_music_smart_downloads_toast_queued_like">Преузимање омиљене песме</string>
+  <string name="morphe_music_smart_downloads_menu_pin">Прикачи на Паметна преузимања</string>
+  <string name="morphe_music_smart_downloads_menu_unpin">Одкачи са Паметна преузимања</string>
+  <string name="morphe_music_smart_downloads_toast_pinned">Прикачено на Паметна преузимања</string>
+  <string name="morphe_music_smart_downloads_toast_unpinned">Откачено са Паметна преузимања</string>
+  <string name="morphe_music_smart_downloads_dashboard_title">Паметна преузимања</string>
+  <string name="morphe_music_smart_downloads_header_summary">%1$s - %2$s је у реду</string>
+  <string name="morphe_music_smart_downloads_search_hint">Претрага по наслову или извођачу</string>
+  <string name="morphe_music_smart_downloads_sort_prefix">Сортирај: %s</string>
+  <string name="morphe_music_smart_downloads_sort_score">Рејтинг</string>
+  <string name="morphe_music_smart_downloads_sort_plays">Пуштања</string>
+  <string name="morphe_music_smart_downloads_sort_recent">Недавно</string>
+  <string name="morphe_music_smart_downloads_sort_size">Величина</string>
+  <string name="morphe_music_smart_downloads_tab_tracks">Песме</string>
+  <string name="morphe_music_smart_downloads_tab_overview">Преглед</string>
+  <string name="morphe_music_smart_downloads_tab_activity">Активност</string>
+  <string name="morphe_music_smart_downloads_tab_insights">Увиди</string>
+  <string name="morphe_music_smart_downloads_btn_backup">Резервна копија</string>
+  <string name="morphe_music_smart_downloads_btn_restore">Враћање</string>
+  <string name="morphe_music_smart_downloads_btn_close">Затвори</string>
+  <string name="morphe_music_smart_downloads_backup_saved">Резервна копија сачувана у %s</string>
+  <string name="morphe_music_smart_downloads_backup_failed">Резервна копија није могла да се сачува</string>
+  <string name="morphe_music_smart_downloads_restore_ok">%1$s песама враћено, %2$s у реди</string>
+  <string name="morphe_music_smart_downloads_restore_none">Резервна копија није пронађена</string>
+  <string name="morphe_music_smart_downloads_action_pin">Причаклај</string>
+  <string name="morphe_music_smart_downloads_action_unpin">Откини причаклај</string>
+  <string name="morphe_music_smart_downloads_action_protect">Заштити</string>
+  <string name="morphe_music_smart_downloads_action_unprotect">Уклони заштиту</string>
+  <string name="morphe_music_smart_downloads_action_cache_now">Преузми сада</string>
+  <string name="morphe_music_smart_downloads_action_exclude">Искључи и уклони</string>
+  <string name="morphe_music_smart_downloads_action_delete">Уклони</string>
+  <string name="morphe_music_smart_downloads_toast_protected">Заштићено</string>
+  <string name="morphe_music_smart_downloads_toast_unprotected">Незаштићено</string>
+  <string name="morphe_music_smart_downloads_toast_queued_critical">Преузимање следећег</string>
+  <string name="morphe_music_smart_downloads_toast_excluded">Искључено</string>
+  <string name="morphe_music_smart_downloads_toast_deleted">Уклоњено</string>
+  <string name="morphe_music_smart_downloads_state_cached">Преузето</string>
+  <string name="morphe_music_smart_downloads_state_downloading">Преузимање</string>
+  <string name="morphe_music_smart_downloads_state_plays">%1$s/%2$s пуштања</string>
+  <string name="morphe_music_smart_downloads_tag_pinned">Закачено</string>
+  <string name="morphe_music_smart_downloads_tag_protected">Заштићено</string>
+  <string name="morphe_music_smart_downloads_tag_liked">Свиђа ми се</string>
+  <string name="morphe_music_smart_downloads_overview_text">"Песме
+- Преузетo: %1$s / %2$s
+- Преузимање: %3$s
+- Зацвеклано: %4$s
+- Заштићено: %5$s
+- Омиљени: %6$s
+- У реди: %7$s
+- Неуспешно: %8$s
+
+Складиште
+- Коришћено (процењено): %9$s MB
+- Максимум: %10$s MB (%11$s)
+- Преостало: %12$s MB
+- Слободно на уређају: %13$s MB
+- Чишћење: %14$s
+- Песме за чишћење: %15$s"</string>
+  <string name="morphe_music_smart_downloads_activity_empty">Још нема активности</string>
+  <string name="morphe_music_smart_downloads_insights_top">Највише пуштано</string>
+  <string name="morphe_music_smart_downloads_insights_approaching">Скоро довољно пуштено</string>
+  <string name="morphe_music_smart_downloads_insights_none">Нема</string>
+  <string name="morphe_music_smart_downloads_insights_queue">Ред</string>
+  <string name="morphe_music_smart_downloads_insights_queue_empty">Ред је празан</string>
+  <string name="morphe_music_smart_downloads_clear_title">Чишћење</string>
+  <string name="morphe_music_smart_downloads_clear_opt_preview">Прикажи песме за чишћење</string>
+  <string name="morphe_music_smart_downloads_clear_opt_select">Уклони песме</string>
+  <string name="morphe_music_smart_downloads_clear_opt_protect">Заштити песме</string>
+  <string name="morphe_music_smart_downloads_clear_opt_all">Уклони све песме које нису причвршћене или заштићене</string>
+  <string name="morphe_music_smart_downloads_preview_title">Чишћење</string>
+  <string name="morphe_music_smart_downloads_preview_empty">Нема песама за чишћење</string>
+  <string name="morphe_music_smart_downloads_preview_candidates_title">Песме за чишћење (%s)</string>
+  <string name="morphe_music_smart_downloads_preview_run">Чисти</string>
+  <string name="morphe_music_smart_downloads_preview_cleaned">%s песме уклоњене</string>
+  <string name="morphe_music_smart_downloads_no_tracks">Паметно преузимање још увек нема песма</string>
+  <string name="morphe_music_smart_downloads_delete_selected_title">Уклони песме</string>
+  <string name="morphe_music_smart_downloads_delete_selected_btn">Уклони</string>
+  <string name="morphe_music_smart_downloads_removed_count">%s песме уклоњене</string>
+  <string name="morphe_music_smart_downloads_protect_title">Заштити песме</string>
+  <string name="morphe_music_smart_downloads_done">Готово</string>
+  <string name="morphe_music_smart_downloads_confirm_clear_title">Уклонити све песме?</string>
+  <string name="morphe_music_smart_downloads_confirm_clear_msg">Зацвякане и заштићене песме се задржавају.</string>
+  <string name="morphe_music_smart_downloads_clear_btn">Уклони</string>
+  <string name="morphe_music_smart_downloads_cleared_toast">Песме су уклоњене</string>
 </resources>

@@ -64,6 +64,9 @@ Second \"item\" text"</string>
   <!-- layout.backtoexit.disableRefreshOnBackPatch -->
   <string name="morphe_disable_refresh_on_back_title">ปิดการรีเฟรชเมื่อย้อนกลับเพื่อออก</string>
   <string name="morphe_disable_refresh_on_back_summary">การย้อนกลับในฟีดหน้าแรกจะไม่เลื่อนขึ้นไปด้านบนและโหลดใหม่ ให้กดปุ่มย้อนกลับสองครั้งเพื่อออกจากแอป</string>
+  <!-- layout.exithint.hideExitHintPatch -->
+  <string name="morphe_hide_exit_hint_title">ซ่อนคำแนะนำในการออก</string>
+  <string name="morphe_hide_exit_hint_summary">เมื่อกดกลับที่หน้าฟีดหลัก จะไม่แสดงคำแนะนำ \"ปัดอีกครั้งเพื่อออก\" อีกต่อไป ให้กดกลับสองครั้งเพื่อออกจากแอป</string>
   <!-- layout.bottombar.disableBottomBarAutoHidePatch -->
   <string name="morphe_disable_bottom_bar_auto_hide_title">แสดงแถบไว้ตลอดเวลาขณะเลื่อน</string>
   <string name="morphe_disable_bottom_bar_auto_hide_summary">ทำให้แถบนำทางด้านล่างมองเห็นได้ในขณะที่เลื่อน</string>
@@ -144,6 +147,9 @@ Second \"item\" text"</string>
   <!-- layout.fullwidth.fullWidthFeedMediaPatch -->
   <string name="morphe_full_width_feed_media_title">สื่อในฟีดแบบเต็มความกว้าง</string>
   <string name="morphe_full_width_feed_media_summary">แสดงรูปภาพและวิดีโอแบบจรดขอบถึงขอบในฟีดและหน้ารายละเอียดโพสต์ โดยไม่มีการเว้นระยะด้านข้างและมุมโค้งมน</string>
+  <!-- layout.collapsedheaders.collapsedHeadersPatch -->
+  <string name="morphe_collapsed_page_headers_title">ส่วนหัวของหน้าที่ยุบลง</string>
+  <string name="morphe_collapsed_page_headers_summary">ชุมชน, ฟีดที่กำหนดเอง และโปรไฟล์จะเปิดขึ้นโดยมีส่วนหัวยุบรวมอยู่ในแถบด้านบน เลื่อนขึ้นเพื่อแสดงส่วนหัว</string>
   <!-- layout.glassnav.glassNavigationBarPatch -->
   <string name="morphe_glass_navigation_bar_screen_summary_on">เปิด</string>
   <string name="morphe_glass_navigation_bar_screen_summary_off">ปิด</string>
@@ -369,6 +375,8 @@ Second \"item\" text"</string>
   <!-- layout.sidebar.customFeedsSidebarRowPatch -->
   <string name="morphe_custom_feeds_sidebar_row_title">แสดง Custom Feeds เป็นแถวแยกต่างหาก</string>
   <string name="morphe_custom_feeds_sidebar_row_summary">ย้าย Custom Feeds ออกจาก Communities ไปยังแถวของตัวเองเหนือรายการโปรด</string>
+  <string name="morphe_custom_feeds_sidebar_section_title">แสดงฟีดที่กำหนดเองเป็นส่วนแยกต่างหาก</string>
+  <string name="morphe_custom_feeds_sidebar_section_summary">ย้ายฟีดที่กำหนดเองออกจากชุมชนไปยังส่วนที่พับเก็บได้แยกต่างหากเหนือรายการโปรด โดยจะมีแถวสำหรับแต่ละฟีดที่กำหนดเองของคุณ เปิดฟีดที่กำหนดเองหนึ่งครั้งเพื่อเติมรายการให้เต็ม</string>
   <!-- layout.sidebar.hideSidebarComponentsPatch -->
   <string name="morphe_hide_about_shelf_title">ซ่อนชั้นวางเกี่ยวกับ</string>
   <string name="morphe_hide_discover_communities_shelf_title">ซ่อนชั้นวาง \'ค้นพบชุมชน\'</string>
@@ -383,6 +391,8 @@ Second \"item\" text"</string>
   <string name="morphe_settings_in_sidebar_title">แสดงการตั้งค่า Morphe</string>
   <string name="morphe_settings_in_sidebar_summary">แสดงการตั้งค่า Morphe ที่ด้านบนของแถบด้านข้าง</string>
   <!-- layout.sidepanel.postSidePanelPatch -->
+  <string name="morphe_post_bottom_sheet_title">แผ่นด้านล่างของโพสต์</string>
+  <string name="morphe_post_bottom_sheet_summary">สำหรับหน้าจอที่แคบกว่า โพสต์จะเปิดในแผ่นซ้อนทับบนฟีด ปัดลงที่ด้านบนของโพสต์ หรือแตะที่ฟีดเพื่อปิด</string>
   <string name="morphe_post_side_panel_title">แผงด้านข้างของโพสต์</string>
   <string name="morphe_post_side_panel_summary">บนหน้าจอแท็บเล็ตขนาดกว้าง โพสต์จะเปิดในแผงข้างฟีด</string>
   <string name="morphe_post_side_panel_dim_title">การทำให้ฟีดมืดลง</string>
@@ -498,6 +508,9 @@ Second \"item\" text"</string>
   <string name="morphe_video_background_pause">หยุดชั่วคราว</string>
   <!-- layout.videosforyou.hideVideosForYouShelfPatch -->
   <string name="morphe_hide_videos_for_you_shelf_title">ซ่อนชั้นวาง \'วิดีโอสำหรับคุณ\'</string>
+  <!-- layout.volumekeys.volumeKeyNavigationPatch -->
+  <string name="morphe_volume_key_navigation_title">การนำทางด้วยปุ่มปรับระดับเสียง</string>
+  <string name="morphe_volume_key_navigation_summary">ในฟีด ปุ่มลดระดับเสียงจะเลื่อนไปยังโพสต์ถัดไป และปุ่มเพิ่มระดับเสียงจะเลื่อนไปยังโพสต์ก่อนหน้า ในหน้าของโพสต์ ปุ่มเหล่านี้จะใช้สำหรับกระโดดข้ามระหว่างความคิดเห็นระดับบนสุด และเปลี่ยนระดับเสียงขณะเล่นเสียงหรือวิดีโอ</string>
   <!-- misc.appicon.appIconPatch -->
   <string name="morphe_app_icon_choose_title">เลือกไอคอนแอป</string>
   <string name="morphe_app_icon_default">ค่าเริ่มต้น</string>

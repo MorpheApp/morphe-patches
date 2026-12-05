@@ -15,40 +15,11 @@ import app.morphe.patcher.fieldAccess
 import app.morphe.patcher.methodCall
 import app.morphe.patcher.opcode
 import app.morphe.patcher.string
+import app.morphe.patches.youtube.misc.litho.filter.DividerInfoLookupFingerprint
 import app.morphe.patches.youtube.shared.EngagementPanelControllerFingerprint
 import com.android.tools.smali.dexlib2.AccessFlags
 import com.android.tools.smali.dexlib2.Opcode
 import com.android.tools.smali.dexlib2.iface.reference.MethodReference
-
-/**
- * toString of the spacing above and below a list item, which the lists add with an item decoration.
- * Not available on 20.29 and older.
- */
-internal object DividerInfoToStringFingerprint : Fingerprint(
-    accessFlags = listOf(AccessFlags.PUBLIC, AccessFlags.FINAL),
-    returnType = "Ljava/lang/String;",
-    parameters = listOf(),
-    filters = listOf(
-        string("DividerInfo(topPadding=")
-    )
-)
-
-/**
- * Returns the spacing of a list item, or null if the item has no spacing.
- *
- * @param dividerInfoType Class of [DividerInfoToStringFingerprint].
- */
-internal class DividerInfoLookupFingerprint(dividerInfoType: String) : Fingerprint(
-    accessFlags = listOf(AccessFlags.PUBLIC, AccessFlags.FINAL),
-    returnType = dividerInfoType,
-    parameters = listOf("Ljava/lang/Object;"),
-    filters = listOf(
-        methodCall(
-            definingClass = "Ljava/util/HashMap;",
-            name = "get"
-        )
-    )
-)
 
 /**
  * Sets the spacing above and below the view of a list item, which is looked up with the item of the view.

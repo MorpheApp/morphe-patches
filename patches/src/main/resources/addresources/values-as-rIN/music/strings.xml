@@ -225,8 +225,6 @@ Second \"item\" text"</string>
 মিউজিক ভিডিঅ’ এটা চাবলৈ ক্ৰচফেইড পজ কৰিলে কিছুমান ভিডিঅ’ ক’লা হৈ থাকিব পাৰে। গানটো বাছনি কৰাৰ আগতে ক্ৰচফেইড পজ কৰিলে ইয়াৰ পৰিহাৰ কৰিব পাৰি"</string>
   <string name="morphe_music_crossfade_about_unsupported_title">সমৰ্থন কৰা হোৱা নাই</string>
   <string name="morphe_music_crossfade_about_unsupported_summary">অডিঅ\' কেষ্টিং বা মিৰৰিং (Chromecast, স্ক্ৰীন বা অডিঅ\' মিৰৰিং)</string>
-  <string name="morphe_music_crossfade_about_credit_title">কৃতিত্ব</string>
-  <string name="morphe_music_crossfade_about_credit_summary">VazerOG-ৰ দ্বাৰা ক্ৰছফেইড বৈশিষ্ট্য</string>
   <!-- interaction.remember.repeatstate.rememberRepeatStatePatch-->
   <string name="morphe_music_remember_repeat_state_title">ৰিপিট অৱস্থাটো মনত ৰাখক</string>
   <!-- interaction.remember.shufflestate.rememberShuffleStatePatch -->
@@ -255,6 +253,9 @@ Second \"item\" text"</string>
   <!-- video.effects.videoEffectsPatch -->
   <string name="morphe_music_video_effect_menu_summary">ভিডিঅ’ এটা চলি থকাৰ সময়ত প্লেয়াৰ মেনুতো ভিডিঅ’ এফেক্ট যোগ কৰে</string>
   <string name="morphe_music_video_effect_next_video">পৰৱৰ্তী ভিডিঅ’ৰ পৰা এফেক্টটো দেখা যাব</string>
+  <!-- video.quality.modernVideoQualityMenuPatch -->
+  <string name="morphe_music_modern_video_quality_menu_title">আধুনিক গুণগত মানৰ মেনু</string>
+  <string name="morphe_music_modern_video_quality_menu_summary">প্লেয়াৰ মেনুৰ সৈতে একেই শৈলীৰ মেনু এটাৰ ভিতৰত ভিডিঅ’ৰ গুণগত মানসমূহ দেখুৱায়</string>
   <!-- layout.captions.disableAutoCaptionsPatch -->
   <string name="morphe_music_disable_auto_captions_title">অটো কেপচনসমূহ বন্ধ কৰক</string>
   <string name="morphe_music_disable_auto_captions_summary">ভিডিঅ\' আৰম্ভ হোৱাৰ সময়ত কেপচনসমূহ স্বয়ংক্ৰিয়াকৈ সক্ৰিয় নহয়, ইয়াৰ ভিতৰত ভিডিঅ\'টোৱে ডিফল্টৰূপে সক্ৰিয় কৰা কেপচনসমূহো অন্তৰ্ভুক্ত</string>
@@ -414,6 +415,8 @@ Second \"item\" text"</string>
   <string name="morphe_music_miniplayer_screen_summary">মিনিপ্লেয়াৰৰ শৈলী, বুটাম আৰু জেচ্চাৰবোৰ সলনি কৰক</string>
   <string name="morphe_music_miniplayer_glass_title">গ্লাছ ইফেক্ট সক্ৰিয় কৰক</string>
   <string name="morphe_music_miniplayer_glass_summary">ফ্লোটিং মিনিপ্লেয়াৰটোক এটা গোলাকাৰ, অৰ্ধ-স্বচ্ছ গ্লাছ কাৰ্ড হিচাপে দেখুৱায়</string>
+  <string name="morphe_music_miniplayer_glass_merge_navigation_bar_title">নেভিগেচন বাৰৰ সৈতে মিলাওক</string>
+  <string name="morphe_music_miniplayer_glass_merge_navigation_bar_summary">গ্লাছ মিনিপ্লেয়াৰ আৰু গ্লাছ নেভিগেচন বাৰক এটা গ্লাছ কাৰ্ড হিচাপে দেখুৱায়। ইয়াৰ বাবে গ্লাছ নেভিগেচন বাৰৰ প্ৰয়োজন</string>
   <string name="morphe_music_miniplayer_glass_style_title">গ্লাছ মিনিপ্লেয়াৰ শৈলী</string>
   <string name="morphe_music_miniplayer_glass_style_summary">প্ৰিভিউৰ সৈতে গ্লাছ মিনিপ্লেয়াৰৰ কৰ্ণাৰ ৰেডিয়াছ, আৰ্টৱৰ্ক পেডিং, ৰিম ব্ৰাইটনেছ আৰু অপাসিটি সামঞ্জস্য কৰক</string>
   <string name="morphe_music_miniplayer_glass_artwork_padding_title">আৰ্টৱৰ্ক পেডিং</string>
@@ -1097,4 +1100,143 @@ Crossfade অন কৰিলে এই ছেটিঙবোৰ আপোনা
   <string name="morphe_music_smart_loudness_auto_limit">স্বয়ংক্রিয়ভাৱে বিকৃতি হ্ৰাস কৰক</string>
   <string name="morphe_music_smart_loudness_auto_limit_summary">বুষ্টক +2 dB লৈ সীমিত কৰে। ইয়াৰ অবিহনে অধিক বুষ্টৰ বাবে নিশ্চিতকৰণৰ প্ৰয়োজন হ\'ব</string>
   <string name="morphe_music_smart_loudness_confirm_gain">নিস্তব্ধ ট্ৰেকসমূহক +%1$d dB লৈ বুষ্ট কৰিবনে? ডাঙৰ অংশবোৰ কম্প্ৰেছ কৰা হয় আৰু ক্ৰচফেইডে অভাৰলেপিং ট্ৰেকসমূহ সীমিত কৰে, তথাপিও অডিঅ\' ক্লিপ আৰু বিকৃত হ\'ব পাৰে।</string>
+  <!-- interaction.downloads.smartDownloadsPatch -->
+  <string name="morphe_music_smart_downloads_screen_title">স্মাৰ্ট ডাউনলোডস</string>
+  <string name="morphe_music_smart_downloads_screen_summary">আপুনি প্ৰায়ে শুনোৱা গানবোৰ স্বয়ংক্ৰিয়ভাৱে ডাউনলোড কৰক</string>
+  <string name="morphe_music_smart_downloads_title">স্মাৰ্ট ডাউনলোডস সক্ৰিয় কৰক</string>
+  <string name="morphe_music_smart_downloads_summary">গানবোৰ কেইবাৰমান শুনোৱাৰ পিছত ডাউনলোড হয় আৰু আৰু নুশুনাৰ পিছত আঁতৰাই দিয়া হয়। আপুনি নিজেই ডাউনলোড কৰা গানবোৰ কেতিয়াও আঁতৰাই দিয়া নহয়</string>
+  <string name="morphe_music_smart_downloads_play_threshold_title">ডাউনলোড কৰাৰ আগতে শুনাব পৰাবাৰ</string>
+  <string name="morphe_music_smart_downloads_play_threshold_entry_3">৩ বাৰ শুনোৱা</string>
+  <string name="morphe_music_smart_downloads_play_threshold_entry_4">৪ বাৰ শুনোৱা</string>
+  <string name="morphe_music_smart_downloads_play_threshold_entry_5">৫ বাৰ শুনোৱা</string>
+  <string name="morphe_music_smart_downloads_max_songs_title">সৰ্বাধিক গান</string>
+  <string name="morphe_music_smart_downloads_max_songs_summary">স্মাৰ্ট ডাউনলোডসমূহে সৰ্বাধিক কিমান গান ডাউনলোড কৰি ৰাখিব</string>
+  <string name="morphe_music_smart_downloads_max_storage_title">সৰ্বাধিক ষ্ট\'ৰেজ</string>
+  <string name="morphe_music_smart_downloads_max_storage_summary">স্মাৰ্ট ডাউনলোডৰ গানসমূহে সৰ্বাধিক কিমান ষ্ট\'ৰেজ ব্যৱহাৰ কৰিব</string>
+  <string name="morphe_music_smart_downloads_storage_mode_title">ষ্ট\'ৰেজ মোড</string>
+  <string name="morphe_music_smart_downloads_storage_mode_entry_save_storage">ষ্ট\'ৰেজ সংৰক্ষণ কৰক</string>
+  <string name="morphe_music_smart_downloads_storage_mode_entry_balanced">সুষম</string>
+  <string name="morphe_music_smart_downloads_storage_mode_entry_keep_more_songs">অধিক গান ৰাখক</string>
+  <string name="morphe_music_smart_downloads_cleanup_mode_title">ক্লিনআপ</string>
+  <string name="morphe_music_smart_downloads_cleanup_mode_entry_automatic">স্বয়ংক্রিয়</string>
+  <string name="morphe_music_smart_downloads_cleanup_mode_entry_manual">নিষ্ক্ৰিয় গানবোৰ হাতেৰে আঁতৰ কৰক</string>
+  <string name="morphe_music_smart_downloads_cleanup_mode_entry_never">গানবোৰ কেতিয়াও আঁতৰ নকৰিব</string>
+  <string name="morphe_music_smart_downloads_inactivity_days_title">নিষ্ক্ৰিয় গানবোৰ আঁতৰ কৰক</string>
+  <string name="morphe_music_smart_downloads_inactivity_days_entry_7">প্ৰবৰ্তন নকৰা ৭ দিনৰ পিছত</string>
+  <string name="morphe_music_smart_downloads_inactivity_days_entry_14">প্ৰবৰ্তন নকৰা ১৪ দিনৰ পিছত</string>
+  <string name="morphe_music_smart_downloads_inactivity_days_entry_30">প্ৰবৰ্তন নকৰা ৩০ দিনৰ পিছত</string>
+  <string name="morphe_music_smart_downloads_inactivity_days_entry_never">কেতিয়াও নহয়</string>
+  <string name="morphe_music_smart_downloads_reset_days_title">মাজে মাজে পুনৰ আৰম্ভ কৰক</string>
+  <string name="morphe_music_smart_downloads_reset_days_entry_off">বন্ধ</string>
+  <string name="morphe_music_smart_downloads_reset_days_entry_30">প্ৰতি ৩০ দিনে</string>
+  <string name="morphe_music_smart_downloads_reset_days_entry_60">প্ৰতি ৬০ দিনত</string>
+  <string name="morphe_music_smart_downloads_wifi_only_title">কেৱল Wi-Fi</string>
+  <string name="morphe_music_smart_downloads_wifi_only_summary">গানবোৰ কেৱল এটা আনমিটাৰ্ড Wi-Fi নেটৱৰ্কত ডাউনলোড কৰা হয়</string>
+  <string name="morphe_music_smart_downloads_like_boost_title">পচন্দ কৰা গানবোৰ ডাউনলোড কৰক</string>
+  <string name="morphe_music_smart_downloads_like_boost_summary">আপুনি গানবোৰ পচন্দ কৰাৰ লগে লগে সেইবোৰ ডাউনলোড কৰা হয়</string>
+  <string name="morphe_music_smart_downloads_battery_guard_title">বেটাৰী কম থাকিলে সাময়িকভাৱে বন্ধ কৰক</string>
+  <string name="morphe_music_smart_downloads_battery_guard_summary">বেটাৰী ১৫% ৰ তলত থাকিলে আৰু চার্জিংত নাথাকিলে গানবোৰ ডাউনলোড নহয়</string>
+  <string name="morphe_music_smart_downloads_status_title">স্থিতি</string>
+  <string name="morphe_music_smart_downloads_status_summary">স্মাৰ্ট ডাউনলোডৰ গান আৰু কাৰ্যকলাপসমূহ দেখুৱাওক</string>
+  <string name="morphe_music_smart_downloads_cleanup_title">চাফা কৰক</string>
+  <string name="morphe_music_smart_downloads_cleanup_summary">গানবোৰ আঁতৰ কৰক বা সুৰক্ষিত কৰক, অথবা পিন কৰা বা সুৰক্ষিত নোহোৱা সকলো গান আঁতৰ কৰক</string>
+  <string name="morphe_music_smart_downloads_status_summary_format">%1$s/%2$s গান - %3$s/%4$s MB - %5$s পিন কৰা হৈছে</string>
+  <string name="morphe_music_smart_downloads_error_not_ready">YouTube Music-এ ডাউনলোড আৰম্ভ কৰিব নোৱাৰিলে</string>
+  <string name="morphe_music_smart_downloads_remove_unavailable">গানবোৰ এতিয়াও আঁতৰাব নোৱাৰি। এটা গান বজাওক বা আপোনাৰ ডাউনলোডসমূহ খোলক, তাৰ পিছত পুনৰ চেষ্টা কৰক</string>
+  <string name="morphe_music_smart_downloads_activity_score">স্কোৰ %s</string>
+  <string name="morphe_music_smart_downloads_activity_verified">ডাউনলোড কৰা হৈছে</string>
+  <string name="morphe_music_smart_downloads_activity_removed_user">আপুনি আঁতৰাইছে</string>
+  <string name="morphe_music_smart_downloads_activity_excluded_user">আপুনি বাদ দিছে</string>
+  <string name="morphe_music_smart_downloads_activity_reset_title">আৰম্ভৰে পৰা আৰম্ভ কৰা হৈছে</string>
+  <string name="morphe_music_smart_downloads_activity_reset_detail">পিন কৰা বা সুৰক্ষিত নোহোৱা সকলো গান আঁতৰাই দিয়া হৈছে</string>
+  <string name="morphe_music_smart_downloads_activity_restored_title">বেকআপ পুনৰুদ্ধ কৰা হৈছে</string>
+  <string name="morphe_music_smart_downloads_activity_restored_detail">%1$s টা গান পুনৰুদ্ধ কৰা হৈছে, %2$s টা কিউ কৰা হৈছে</string>
+  <string name="morphe_music_smart_downloads_reason_removed_in_app">YouTube Music-ৰ ডাউনলোডৰ পৰা আঁতৰ কৰা হৈছে</string>
+  <string name="morphe_music_smart_downloads_reason_inactive">%s দিনৰ বাবে বজোৱা হোৱা নাই</string>
+  <string name="morphe_music_smart_downloads_reason_limits">গানৰ সৰ্বাধিক সংখ্যা বা ষ্টোৰেজৰ সীমা অতিক্ৰম কৰিছে</string>
+  <string name="morphe_music_smart_downloads_reason_manual">আপুনি নিজেই পৰিষ্কাৰ কৰিছে</string>
+  <string name="morphe_music_smart_downloads_toast_queued_like">পচন্দ কৰা গানটো ডাউনলোড কৰা হৈছে</string>
+  <string name="morphe_music_smart_downloads_menu_pin">স্মাৰ্ট ডাউনলোডলৈ পিন কৰক</string>
+  <string name="morphe_music_smart_downloads_menu_unpin">স্মাৰ্ট ডাউনলোডৰ পৰা আনপিন কৰক</string>
+  <string name="morphe_music_smart_downloads_toast_pinned">স্মাৰ্ট ডাউনলোডত পিন কৰা হৈছে</string>
+  <string name="morphe_music_smart_downloads_toast_unpinned">স্মাৰ্ট ডাউনলোডৰ পৰা আনপিন কৰা হৈছে</string>
+  <string name="morphe_music_smart_downloads_dashboard_title">স্মাৰ্ট ডাউনলোডস</string>
+  <string name="morphe_music_smart_downloads_header_summary">%1$s - %2$s কিউ কৰা হৈছে</string>
+  <string name="morphe_music_smart_downloads_search_hint">শীৰ্ষক বা শিল্পীৰ নাম বিচাৰক</string>
+  <string name="morphe_music_smart_downloads_sort_prefix">সৰ্ট: %s</string>
+  <string name="morphe_music_smart_downloads_sort_score">স্কৰ</string>
+  <string name="morphe_music_smart_downloads_sort_plays">প্লেজ</string>
+  <string name="morphe_music_smart_downloads_sort_recent">শেহতীয়া</string>
+  <string name="morphe_music_smart_downloads_sort_size">আকাৰ</string>
+  <string name="morphe_music_smart_downloads_tab_tracks">গানসমূহ</string>
+  <string name="morphe_music_smart_downloads_tab_overview">সামৰিক আভাস</string>
+  <string name="morphe_music_smart_downloads_tab_activity">সক্ৰিয়তা</string>
+  <string name="morphe_music_smart_downloads_tab_insights">অন্তৰদৃষ্টি</string>
+  <string name="morphe_music_smart_downloads_btn_backup">বেক আপ</string>
+  <string name="morphe_music_smart_downloads_btn_restore">পুনৰুদ্ধাৰ</string>
+  <string name="morphe_music_smart_downloads_btn_close">বন্ধ কৰক</string>
+  <string name="morphe_music_smart_downloads_backup_saved">বেকআপ %s ত সংৰক্ষিত হৈছে</string>
+  <string name="morphe_music_smart_downloads_backup_failed">বেকআপ সংৰক্ষণ কৰিব নোৱাৰিল</string>
+  <string name="morphe_music_smart_downloads_restore_ok">%1$s টা গান পুনৰুদ্ধাৰ কৰা হৈছে, %2$s টা কিউত আছে</string>
+  <string name="morphe_music_smart_downloads_restore_none">কোনো বেকআপ পোৱা নগ\'ল</string>
+  <string name="morphe_music_smart_downloads_action_pin">পিন</string>
+  <string name="morphe_music_smart_downloads_action_unpin">আনপিন</string>
+  <string name="morphe_music_smart_downloads_action_protect">সুৰক্ষিত কৰক</string>
+  <string name="morphe_music_smart_downloads_action_unprotect">অসুৰক্ষিত কৰক</string>
+  <string name="morphe_music_smart_downloads_action_cache_now">এতিয়াই ডাউনলোড কৰক</string>
+  <string name="morphe_music_smart_downloads_action_exclude">বাদ দিয়ক আৰু আঁতৰ কৰক</string>
+  <string name="morphe_music_smart_downloads_action_delete">আঁতৰাওক</string>
+  <string name="morphe_music_smart_downloads_toast_protected">সুৰক্ষিত</string>
+  <string name="morphe_music_smart_downloads_toast_unprotected">অসুৰক্ষিত</string>
+  <string name="morphe_music_smart_downloads_toast_queued_critical">পিছৰটো ডাউনলোড হৈছে</string>
+  <string name="morphe_music_smart_downloads_toast_excluded">বৰ্জিত</string>
+  <string name="morphe_music_smart_downloads_toast_deleted">আঁতৰোৱা হৈছে</string>
+  <string name="morphe_music_smart_downloads_state_cached">ডাউনলোড কৰা হৈছে</string>
+  <string name="morphe_music_smart_downloads_state_downloading">ডাউনলোড হৈছে</string>
+  <string name="morphe_music_smart_downloads_state_plays">%1$s/%2$s বাৰ বজোৱা হৈছে</string>
+  <string name="morphe_music_smart_downloads_tag_pinned">পিন কৰা হৈছে</string>
+  <string name="morphe_music_smart_downloads_tag_protected">সংৰক্ষিত</string>
+  <string name="morphe_music_smart_downloads_tag_liked">পছন্দ কৰা হৈছে</string>
+  <string name="morphe_music_smart_downloads_overview_text">"গীতসমূহ
+- ডাউনলোড কৰা হৈছে: %1$s / %2$s
+- ডাউনলোড হৈ আছে: %3$s
+- পিন কৰা হৈছে: %4$s
+- সুৰক্ষিত: %5$s
+- পছন্দ কৰা হৈছে: %6$s
+- কিউত আছে: %7$s
+- বিফল হৈছে: %8$s
+
+ষ্টোৰেজ
+- ব্যৱহৃত (অনুমানিত): %9$s MB
+- সৰ্বোচ্চ: %10$s MB (%11$s)
+- বাকী: %12$s MB
+- ডিভাইচত খালী ঠাই: %13$s MB
+- পৰিষ্কাৰ কৰক: %14$s
+- পৰিষ্কাৰ কৰিবলগীয়া গীতসমূহ: %15$s"</string>
+  <string name="morphe_music_smart_downloads_activity_empty">এতিয়ালৈকে কোনো কাৰ্যকলাপ নাই</string>
+  <string name="morphe_music_smart_downloads_insights_top">আটাইতকৈ বেছি বজোৱা</string>
+  <string name="morphe_music_smart_downloads_insights_approaching">প্ৰায় যথেষ্ট পৰিমাণে বজাইছে</string>
+  <string name="morphe_music_smart_downloads_insights_none">কোনো নাই</string>
+  <string name="morphe_music_smart_downloads_insights_queue">কিউ</string>
+  <string name="morphe_music_smart_downloads_insights_queue_empty">কিউটো খালী হৈ আছে</string>
+  <string name="morphe_music_smart_downloads_clear_title">চাফা কৰক</string>
+  <string name="morphe_music_smart_downloads_clear_opt_preview">চাফা কৰিবলগীয়া গানবোৰ দেখুৱাওক</string>
+  <string name="morphe_music_smart_downloads_clear_opt_select">গানবোৰ আঁতৰাওক</string>
+  <string name="morphe_music_smart_downloads_clear_opt_protect">গানবোৰ সুৰক্ষিত কৰক</string>
+  <string name="morphe_music_smart_downloads_clear_opt_all">পিন কৰা বা সুৰক্ষিত নোহোৱা সকলো গান আঁতৰাওক</string>
+  <string name="morphe_music_smart_downloads_preview_title">চাফা কৰক</string>
+  <string name="morphe_music_smart_downloads_preview_empty">চাফা কৰিবলৈ কোনো গান নাই</string>
+  <string name="morphe_music_smart_downloads_preview_candidates_title">চাফা কৰিবলগীয়া গান (%s)</string>
+  <string name="morphe_music_smart_downloads_preview_run">চাফা কৰক</string>
+  <string name="morphe_music_smart_downloads_preview_cleaned">%s গান আঁতৰাই দিয়া হৈছে</string>
+  <string name="morphe_music_smart_downloads_no_tracks">স্মাৰ্ট ডাউনলোডত এতিয়াও কোনো গান নাই</string>
+  <string name="morphe_music_smart_downloads_delete_selected_title">গানবোৰ আঁতৰাওক</string>
+  <string name="morphe_music_smart_downloads_delete_selected_btn">আঁতৰাওক</string>
+  <string name="morphe_music_smart_downloads_removed_count">%s গান আঁতৰাই দিয়া হৈছে</string>
+  <string name="morphe_music_smart_downloads_protect_title">গানবোৰ সুৰক্ষিত কৰক</string>
+  <string name="morphe_music_smart_downloads_done">সম্পন্ন</string>
+  <string name="morphe_music_smart_downloads_confirm_clear_title">সকলো গান আঁতৰাব নেকি?</string>
+  <string name="morphe_music_smart_downloads_confirm_clear_msg">পিন কৰা আৰু সুৰক্ষিত গানবোৰ ৰাখা হয়।</string>
+  <string name="morphe_music_smart_downloads_clear_btn">আঁতৰাওক</string>
+  <string name="morphe_music_smart_downloads_cleared_toast">গানবোৰ আঁতৰাই দিয়া হৈছে</string>
 </resources>

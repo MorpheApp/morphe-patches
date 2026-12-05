@@ -14,6 +14,11 @@ import android.content.Context;
 import android.graphics.Typeface;
 import android.preference.Preference;
 import android.preference.PreferenceCategory;
+import android.text.Html;
+import android.text.SpannableString;
+import android.text.Spanned;
+import android.text.method.LinkMovementMethod;
+import android.text.style.URLSpan;
 import android.util.AttributeSet;
 import android.view.View;
 import android.view.ViewGroup;
@@ -113,6 +118,27 @@ public class ScreenInfoCategory extends PreferenceCategory {
 
         if (Utils.isNotEmpty(summary)) {
             TextView summaryView = new TextView(context);
+            // Inline links retain the TextView theme's link color and accessibility behavior.
+            if (summary.toString().contains("<a ")) {
+                summary = Html.fromHtml(summary.toString());
+            }
+            if (summary instanceof Spanned spanned) {
+                SpannableString links = new SpannableString(summary);
+                for (URLSpan link : spanned.getSpans(0, spanned.length(), URLSpan.class)) {
+                    int start = spanned.getSpanStart(link);
+                    int end = spanned.getSpanEnd(link);
+                    int flags = spanned.getSpanFlags(link);
+                    links.removeSpan(link);
+                    links.setSpan(new URLSpan(link.getURL()) {
+                        @Override
+                        public void onClick(View widget) {
+                            Utils.openLink(getURL());
+                        }
+                    }, start, end, flags);
+                }
+                summary = links;
+                summaryView.setMovementMethod(LinkMovementMethod.getInstance());
+            }
             summaryView.setText(summary);
             summaryView.setTextSize(14);
             summaryView.setTextColor(ThemeUtils.getAppForegroundColor());

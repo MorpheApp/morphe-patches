@@ -225,8 +225,6 @@ Second \"item\" text"</string>
 Η διακοπή του crossfade για να δείτε ένα μουσικό βίντεο μπορεί να αφήσει μερικά βίντεο με μαύρη οθόνη. Διακόψτε το crossfade πριν επιλέξετε το τραγούδι για να το αποφύγετε"</string>
   <string name="morphe_music_crossfade_about_unsupported_title">Δεν υποστηρίζεται</string>
   <string name="morphe_music_crossfade_about_unsupported_summary">Μετάδοση ή αντικατοπτρισμός ήχου (Chromecast, αντικατοπτρισμός οθόνης ή ήχου)</string>
-  <string name="morphe_music_crossfade_about_credit_title">Πιστώσεις</string>
-  <string name="morphe_music_crossfade_about_credit_summary">Δυνατότητα Crossfade από τον VazerOG</string>
   <!-- interaction.remember.repeatstate.rememberRepeatStatePatch-->
   <string name="morphe_music_remember_repeat_state_title">Απομνημόνευση κατάστασης επανάληψης</string>
   <!-- interaction.remember.shufflestate.rememberShuffleStatePatch -->
@@ -255,6 +253,9 @@ Second \"item\" text"</string>
   <!-- video.effects.videoEffectsPatch -->
   <string name="morphe_music_video_effect_menu_summary">Προσθέτει εφέ βίντεο στο μενού του παίκτη κατά την αναπαραγωγή βίντεο</string>
   <string name="morphe_music_video_effect_next_video">Το εφέ εμφανίζεται από το επόμενο βίντεο</string>
+  <!-- video.quality.modernVideoQualityMenuPatch -->
+  <string name="morphe_music_modern_video_quality_menu_title">Σύγχρονο μενού ποιότητας</string>
+  <string name="morphe_music_modern_video_quality_menu_summary">Εμφανίζει τις ποιότητες βίντεο σε ένα μενού με το ίδιο στυλ με το μενού του παίκτη</string>
   <!-- layout.captions.disableAutoCaptionsPatch -->
   <string name="morphe_music_disable_auto_captions_title">Απενεργοποίηση αυτόματων υπότιτλων</string>
   <string name="morphe_music_disable_auto_captions_summary">Οι υπότιτλοι δεν ενεργοποιούνται αυτόματα όταν ξεκινά ένα βίντεο, συμπεριλαμβανομένων των υπότιτλων που ενεργοποιεί το βίντεο εξ الاρχής</string>
@@ -414,6 +415,8 @@ Second \"item\" text"</string>
   <string name="morphe_music_miniplayer_screen_summary">Αλλαγή του στυλ, των κουμπιών και των κινήσεων του miniplayer</string>
   <string name="morphe_music_miniplayer_glass_title">Ενεργοποίηση γυάλινου εφέ</string>
   <string name="morphe_music_miniplayer_glass_summary">Εμφανίζει το πλωτό miniplayer ως μια στρογγυλεμένη, ημιδιαφανής γυάλινη κάρτα</string>
+  <string name="morphe_music_miniplayer_glass_merge_navigation_bar_title">Συγχώνευση με τη γραμμή πλοήγησης</string>
+  <string name="morphe_music_miniplayer_glass_merge_navigation_bar_summary">Εμφανίζει τον γυάλινο miniplayer και τη γυάλινη γραμμή πλοήγησης ως μία γυάλινη κάρτα. Απαιτείται η γυάλινη γραμμή πλοήγησης</string>
   <string name="morphe_music_miniplayer_glass_style_title">Στυλ γυάλινου miniplayer</string>
   <string name="morphe_music_miniplayer_glass_style_summary">Προσαρμόστε την ακτίνα γωνίας, την απόσταση του εξώφυλλου, τη φωτεινότητα του περιγράμματος και τη διαφάνεια του γυάλινου miniplayer, με προεπισκόπηση</string>
   <string name="morphe_music_miniplayer_glass_artwork_padding_title">Απόσταση εξώφυλλου</string>
@@ -1097,4 +1100,143 @@ Second \"item\" text"</string>
   <string name="morphe_music_smart_loudness_auto_limit">Μείωση της παραμόρφωσης αυτόματα</string>
   <string name="morphe_music_smart_loudness_auto_limit_summary">Περιορίζει την ενίσχυση στα +2 dB. Μια υψηλότερη ενίσχυση χωρίς αυτή τη ρύθμιση απαιτεί επιβεβαίωση</string>
   <string name="morphe_music_smart_loudness_confirm_gain">Ενίσχυση ήσυχων κομμάτων έως +%1$d dB; Τα δυνατά μέρη συμπιέζονται και το Crossfade περιορίζει τα κομμάτια που επικαλύπτονται, αλλά ο ήχος μπορεί ακόμα να παρουσιάσει clipping και παραμόρφωση.</string>
+  <!-- interaction.downloads.smartDownloadsPatch -->
+  <string name="morphe_music_smart_downloads_screen_title">Έξυπνες λήψεις</string>
+  <string name="morphe_music_smart_downloads_screen_summary">Λήψη αυτόματη των τραγουδιών που αναπαράγετε συχνά</string>
+  <string name="morphe_music_smart_downloads_title">Ενεργοποίηση Έξυπνων λήψεων</string>
+  <string name="morphe_music_smart_downloads_summary">Τα τραγούδια λήνονται αφού αναπαραχθούν μερικές φορές και αφαιρούνται όταν δεν αναπαράγονται πλέον. Τα τραγούδια που λήνετε εσείς δεν αφαιρούνται ποτέ</string>
+  <string name="morphe_music_smart_downloads_play_threshold_title">Αναπαραγωγές πριν από τη λήψη</string>
+  <string name="morphe_music_smart_downloads_play_threshold_entry_3">3 αναπαραγωγές</string>
+  <string name="morphe_music_smart_downloads_play_threshold_entry_4">4 αναπαραγωγές</string>
+  <string name="morphe_music_smart_downloads_play_threshold_entry_5">5 αναπαραγωγές</string>
+  <string name="morphe_music_smart_downloads_max_songs_title">Μέγιστος αριθμός τραγουδιών</string>
+  <string name="morphe_music_smart_downloads_max_songs_summary">Ο μέγιστος αριθμός τραγουδιών που διατηρούν οι Έξυπνες λήψεις</string>
+  <string name="morphe_music_smart_downloads_max_storage_title">Μέγιστος αποθηκευτικός χώρος</string>
+  <string name="morphe_music_smart_downloads_max_storage_summary">Ο μέγιστος αποθηκευτικός χώρος που χρησιμοποιούν τα τραγούδια των Έξυπνων λήψεων</string>
+  <string name="morphe_music_smart_downloads_storage_mode_title">Λειτουργία αποθήκευσης</string>
+  <string name="morphe_music_smart_downloads_storage_mode_entry_save_storage">Εξοικονόμηση χώρου</string>
+  <string name="morphe_music_smart_downloads_storage_mode_entry_balanced">Ισορροπημένη</string>
+  <string name="morphe_music_smart_downloads_storage_mode_entry_keep_more_songs">Διατήρηση περισσότερων τραγουδιών</string>
+  <string name="morphe_music_smart_downloads_cleanup_mode_title">Καθαρισμός</string>
+  <string name="morphe_music_smart_downloads_cleanup_mode_entry_automatic">Αυτόματο</string>
+  <string name="morphe_music_smart_downloads_cleanup_mode_entry_manual">Αφαίρεση ανενεργών τραγουδιών χειροκίνητα</string>
+  <string name="morphe_music_smart_downloads_cleanup_mode_entry_never">Μην αφαιρείτε ποτέ τραγούδια</string>
+  <string name="morphe_music_smart_downloads_inactivity_days_title">Αφαίρεση ανενεργών τραγουδιών</string>
+  <string name="morphe_music_smart_downloads_inactivity_days_entry_7">Μετά από 7 ημέρες χωρίς αναπαραγωγή</string>
+  <string name="morphe_music_smart_downloads_inactivity_days_entry_14">Μετά από 14 ημέρες χωρίς αναπαραγωγή</string>
+  <string name="morphe_music_smart_downloads_inactivity_days_entry_30">Μετά από 30 ημέρες χωρίς αναπαραγωγή</string>
+  <string name="morphe_music_smart_downloads_inactivity_days_entry_never">Ποτέ</string>
+  <string name="morphe_music_smart_downloads_reset_days_title">Επανεκκίνηση περιοδικά</string>
+  <string name="morphe_music_smart_downloads_reset_days_entry_off">Ανενεργό</string>
+  <string name="morphe_music_smart_downloads_reset_days_entry_30">Κάθε 30 ημέρες</string>
+  <string name="morphe_music_smart_downloads_reset_days_entry_60">Κάθε 60 ημέρες</string>
+  <string name="morphe_music_smart_downloads_wifi_only_title">Μόνο μέσω Wi-Fi</string>
+  <string name="morphe_music_smart_downloads_wifi_only_summary">Τα τραγούδια αποφορτώνονται μόνο σε δίκτυο Wi-Fi χωρίς χρεώσεις</string>
+  <string name="morphe_music_smart_downloads_like_boost_title">Λήψη αγαπημένων τραγουδιών</string>
+  <string name="morphe_music_smart_downloads_like_boost_summary">Τα τραγούδια αποφορτώνονται αμέσως μόλις τα προσθέσετε στα αγαπημένα</string>
+  <string name="morphe_music_smart_downloads_battery_guard_title">Ανανóstico σε χαμηλή μπαταρία</string>
+  <string name="morphe_music_smart_downloads_battery_guard_summary">Τα τραγούδια δεν αποφορτώνονται όταν η μπαταρία είναι κάτω από 15% και δεν φορτίζει</string>
+  <string name="morphe_music_smart_downloads_status_title">Κατάσταση</string>
+  <string name="morphe_music_smart_downloads_status_summary">Εμφάνιση των τραγουδιών και της δραστηριότητας των Έξυπνων λήψεων</string>
+  <string name="morphe_music_smart_downloads_cleanup_title">Καθαρισμός</string>
+  <string name="morphe_music_smart_downloads_cleanup_summary">Αφαιρέστε ή προστατεύστε τραγούδια, ή αφαιρέστε όλα τα τραγούδια που δεν είναι καρφιτσωμένα ή προστατευμένα</string>
+  <string name="morphe_music_smart_downloads_status_summary_format">%1$s/%2$s τραγούδια - %3$s/%4$s MB - %5$s καρφιτσωμένα</string>
+  <string name="morphe_music_smart_downloads_error_not_ready">Το YouTube Music δεν μπόρεσε να ξεκινήσει τη λήψη</string>
+  <string name="morphe_music_smart_downloads_remove_unavailable">Τα τραγούδια δεν μπορούν να αφαιρεθούν ακόμα. Αναπαράගьте ένα τραγούδι ή ανοίξτε τις λήψεις σας και δοκιμάστε ξανά</string>
+  <string name="morphe_music_smart_downloads_activity_score">Βαθμολογία %s</string>
+  <string name="morphe_music_smart_downloads_activity_verified">Η λήψη ολοκληρώθηκε</string>
+  <string name="morphe_music_smart_downloads_activity_removed_user">Αφαιρέθηκε από εσάς</string>
+  <string name="morphe_music_smart_downloads_activity_excluded_user">Εξαίρεται από εσάς</string>
+  <string name="morphe_music_smart_downloads_activity_reset_title">Ξεκίνησε από την αρχή</string>
+  <string name="morphe_music_smart_downloads_activity_reset_detail">Αφαιρέθηκαν όλα τα τραγούδια που δεν είναι καρφιτσωμένα ή προστατευμένα</string>
+  <string name="morphe_music_smart_downloads_activity_restored_title">Το αντίγραφο ασφαλείας αποκαταστάθηκε</string>
+  <string name="morphe_music_smart_downloads_activity_restored_detail">Αποκαταστάθηκαν %1$s τραγούδια, %2$s σε αναμονή</string>
+  <string name="morphe_music_smart_downloads_reason_removed_in_app">Αφαιρέθηκε από τα λήψιμα του YouTube Music</string>
+  <string name="morphe_music_smart_downloads_reason_inactive">Δεν αναπαράχθηκε για %s ημέρες</string>
+  <string name="morphe_music_smart_downloads_reason_limits">Υπερβλήθηκε ο μέγιστος αριθμός τραγουδιών ή η αποθήκευση</string>
+  <string name="morphe_music_smart_downloads_reason_manual">Καθαρίστηκε από εσάς</string>
+  <string name="morphe_music_smart_downloads_toast_queued_like">Λήψη του αγαπημένου τραγουδιού</string>
+  <string name="morphe_music_smart_downloads_menu_pin">Καρφίτσω στις Έξυπνες λήψεις</string>
+  <string name="morphe_music_smart_downloads_menu_unpin">Ξεκαρφίτσω από τις Έξυπνες λήψεις</string>
+  <string name="morphe_music_smart_downloads_toast_pinned">Καρφίτσωκε στις Έξυπνες λήψεις</string>
+  <string name="morphe_music_smart_downloads_toast_unpinned">Ξεκαρφίτσωκε από τις Έξυπνες λήψεις</string>
+  <string name="morphe_music_smart_downloads_dashboard_title">Έξυπνες λήψεις</string>
+  <string name="morphe_music_smart_downloads_header_summary">%1$s - %2$s προστέθηκε στην ουρά</string>
+  <string name="morphe_music_smart_downloads_search_hint">Αναζήτηση τίτλου ή καλλιτέχνη</string>
+  <string name="morphe_music_smart_downloads_sort_prefix">Ταξινόμηση: %s</string>
+  <string name="morphe_music_smart_downloads_sort_score">Βαθμολογία</string>
+  <string name="morphe_music_smart_downloads_sort_plays">Αναπαραγωγές</string>
+  <string name="morphe_music_smart_downloads_sort_recent">Πρόσφατα</string>
+  <string name="morphe_music_smart_downloads_sort_size">Μέγεθος</string>
+  <string name="morphe_music_smart_downloads_tab_tracks">Τραγούδια</string>
+  <string name="morphe_music_smart_downloads_tab_overview">Επισκόπηση</string>
+  <string name="morphe_music_smart_downloads_tab_activity">Δραστηριότητα</string>
+  <string name="morphe_music_smart_downloads_tab_insights">Ανάλυση</string>
+  <string name="morphe_music_smart_downloads_btn_backup">Αντίγραφο ασφαλείας</string>
+  <string name="morphe_music_smart_downloads_btn_restore">Επαναφορά</string>
+  <string name="morphe_music_smart_downloads_btn_close">Κλείσιμο</string>
+  <string name="morphe_music_smart_downloads_backup_saved">Το αντίγραφο ασφαλείας αποθηκεύτηκε στο %s</string>
+  <string name="morphe_music_smart_downloads_backup_failed">Δεν ήταν δυνατή η αποθήκευση του αντιγράφου ασφαλείας</string>
+  <string name="morphe_music_smart_downloads_restore_ok">%1$s τραγούδια επαναφέρθηκαν, %2$s προστέθηκαν στην ουρά</string>
+  <string name="morphe_music_smart_downloads_restore_none">Δεν βρέθηκε αντίγραφο ασφαλείας</string>
+  <string name="morphe_music_smart_downloads_action_pin">Καρφίτσωμα</string>
+  <string name="morphe_music_smart_downloads_action_unpin">Ξεκαρφίτσωμα</string>
+  <string name="morphe_music_smart_downloads_action_protect">Προστασία</string>
+  <string name="morphe_music_smart_downloads_action_unprotect">Αποπροστασία</string>
+  <string name="morphe_music_smart_downloads_action_cache_now">Λήψη τώρα</string>
+  <string name="morphe_music_smart_downloads_action_exclude">Εξαίρεση και αφαίρεση</string>
+  <string name="morphe_music_smart_downloads_action_delete">Αφαίρεση</string>
+  <string name="morphe_music_smart_downloads_toast_protected">Προστατευμένο</string>
+  <string name="morphe_music_smart_downloads_toast_unprotected">Μη προστατευμένο</string>
+  <string name="morphe_music_smart_downloads_toast_queued_critical">Λήψη επόμενου</string>
+  <string name="morphe_music_smart_downloads_toast_excluded">Εξαιρέθηκε</string>
+  <string name="morphe_music_smart_downloads_toast_deleted">Αφαιρέθηκε</string>
+  <string name="morphe_music_smart_downloads_state_cached">Η λήψη ολοκληρώθηκε</string>
+  <string name="morphe_music_smart_downloads_state_downloading">Λήψη</string>
+  <string name="morphe_music_smart_downloads_state_plays">%1$s/%2$s αναπαραγωγές</string>
+  <string name="morphe_music_smart_downloads_tag_pinned">Καρφιτσωμένο</string>
+  <string name="morphe_music_smart_downloads_tag_protected">Προστατευμένα</string>
+  <string name="morphe_music_smart_downloads_tag_liked">Συμπαθείς</string>
+  <string name="morphe_music_smart_downloads_overview_text">"Τραγούδια
+- Ληφθέντα: %1$s / %2$s
+- Λήψη σε εξέλιξη: %3$s
+- Αγκυρωμένα: %4$s
+- Προστατευμένα: %5$s
+- Επιλεγμένα: %6$s
+- Στην ουρά: %7$s
+- Αποτυχημένα: %8$s
+
+Αποθηκευτικός χώρος
+- Χρήση (εκτίμηση): %9$s MB
+- Μέγιστο: %10$s MB (%11$s)
+- Υπόλοιπο: %12$s MB
+- Ελεύθερος χώρος στη συσκευή: %13$s MB
+- Καθαρισμός: %14$s
+- Τραγούδια προς καθαρισμό: %15$s"</string>
+  <string name="morphe_music_smart_downloads_activity_empty">Δεν υπάρχει ακόμα δραστηριότητα</string>
+  <string name="morphe_music_smart_downloads_insights_top">Πιο συχνά αναπαραγόμενα</string>
+  <string name="morphe_music_smart_downloads_insights_approaching">Σχεδόν αναπαραγήχθηκαν αρκετά</string>
+  <string name="morphe_music_smart_downloads_insights_none">Καμία</string>
+  <string name="morphe_music_smart_downloads_insights_queue">Ουρά</string>
+  <string name="morphe_music_smart_downloads_insights_queue_empty">Η ουρά είναι κενή</string>
+  <string name="morphe_music_smart_downloads_clear_title">Καθαρισμός</string>
+  <string name="morphe_music_smart_downloads_clear_opt_preview">Εμφάνιση τραγουδιών για καθαρισμό</string>
+  <string name="morphe_music_smart_downloads_clear_opt_select">Αφαίρεση τραγουδιών</string>
+  <string name="morphe_music_smart_downloads_clear_opt_protect">Προστασία τραγουδιών</string>
+  <string name="morphe_music_smart_downloads_clear_opt_all">Αφαίρεση όλων των τραγουδιών που δεν είναι καρφιτσωμένα ή προστατευμένα</string>
+  <string name="morphe_music_smart_downloads_preview_title">Καθαρισμός</string>
+  <string name="morphe_music_smart_downloads_preview_empty">Δεν υπάρχουν τραγούδια για καθαρισμό</string>
+  <string name="morphe_music_smart_downloads_preview_candidates_title">Τραγούδια για καθαρισμό (%s)</string>
+  <string name="morphe_music_smart_downloads_preview_run">Καθαρισμός</string>
+  <string name="morphe_music_smart_downloads_preview_cleaned">Αφαιρέθηκαν %s τραγούδια</string>
+  <string name="morphe_music_smart_downloads_no_tracks">Οι έξυπνες λήψεις δεν έχουν ακόμα τραγούδια</string>
+  <string name="morphe_music_smart_downloads_delete_selected_title">Αφαίρεση τραγουδιών</string>
+  <string name="morphe_music_smart_downloads_delete_selected_btn">Αφαίρεση</string>
+  <string name="morphe_music_smart_downloads_removed_count">Αφαιρέθηκαν %s τραγούδια</string>
+  <string name="morphe_music_smart_downloads_protect_title">Προστασία τραγουδιών</string>
+  <string name="morphe_music_smart_downloads_done">Τέλος</string>
+  <string name="morphe_music_smart_downloads_confirm_clear_title">Αφαίρεση όλων των τραγουδιών;</string>
+  <string name="morphe_music_smart_downloads_confirm_clear_msg">Τα καρφιτσωμένα και προστατευμένα τραγούδια διατηρούνται.</string>
+  <string name="morphe_music_smart_downloads_clear_btn">Αφαίρεση</string>
+  <string name="morphe_music_smart_downloads_cleared_toast">Τα τραγούδια αφαιρέθηκαν</string>
 </resources>

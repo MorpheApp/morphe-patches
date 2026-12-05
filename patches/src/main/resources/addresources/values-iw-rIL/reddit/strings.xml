@@ -64,6 +64,9 @@ Second \"item\" text"</string>
   <!-- layout.backtoexit.disableRefreshOnBackPatch -->
   <string name="morphe_disable_refresh_on_back_title">ביטול רענון בעת חזרה כדי לצאת</string>
   <string name="morphe_disable_refresh_on_back_summary">לחיצה על חזור בפיד הבית לא תגרום יותר לגלילה למעלה ולטעינה מחדש. לחץ על חזור פעמיים כדי לצאת מהאפליקציה</string>
+  <!-- layout.exithint.hideExitHintPatch -->
+  <string name="morphe_hide_exit_hint_title">הסתר רמז יציאה</string>
+  <string name="morphe_hide_exit_hint_summary">לחיצה על \'חזור\' בפיד הבית לא תציג יותר את הרמז \"החלק שוב כדי לצאת\". לחץ על חזור פעמיים כדי לעזוב את האפליקציה</string>
   <!-- layout.bottombar.disableBottomBarAutoHidePatch -->
   <string name="morphe_disable_bottom_bar_auto_hide_title">שמור על הסרגל גלוי בזמן גלילה</string>
   <string name="morphe_disable_bottom_bar_auto_hide_summary">שומר על סרגל הניווט התחתון גלוי בזמן גלילה</string>
@@ -144,6 +147,9 @@ Second \"item\" text"</string>
   <!-- layout.fullwidth.fullWidthFeedMediaPatch -->
   <string name="morphe_full_width_feed_media_title">מדיה בפיד ברוחב מלא</string>
   <string name="morphe_full_width_feed_media_summary">מציג תמונות וסרטונים מקצה לקצה בפיד ובפרטי הפוסט, ללא ריפוד צדדי ופינות מעוגלות</string>
+  <!-- layout.collapsedheaders.collapsedHeadersPatch -->
+  <string name="morphe_collapsed_page_headers_title">כותרות דפים מקופלות</string>
+  <string name="morphe_collapsed_page_headers_summary">קהילות, פידים מותאמים אישית ופרופילים נפתחים כאשר הכותרת מקופלת לתוך הסרגל העליון. גללו למעלה כדי להציג אותה</string>
   <!-- layout.glassnav.glassNavigationBarPatch -->
   <string name="morphe_glass_navigation_bar_screen_summary_on">מופעל</string>
   <string name="morphe_glass_navigation_bar_screen_summary_off">כבוי</string>
@@ -369,6 +375,8 @@ Second \"item\" text"</string>
   <!-- layout.sidebar.customFeedsSidebarRowPatch -->
   <string name="morphe_custom_feeds_sidebar_row_title">הצג פידים מותאמים אישית כשורה נפרדת</string>
   <string name="morphe_custom_feeds_sidebar_row_summary">מעביר את הפידים המותאמים אישית מתוך \'קהילות\' לשורה נפרדת מעל \'מועדפים\'</string>
+  <string name="morphe_custom_feeds_sidebar_section_title">הצג פידים מותאמים אישית כסעיף נפרד</string>
+  <string name="morphe_custom_feeds_sidebar_section_summary">מעביר את הפידים המותאמים אישית מתוך \'קהילות\' לסעיף נפתח נפרד מעל \'מועדפים\', עם שורה לכל אחד מהפידים המותאמים אישית שלך. פתח את \'פידים מותאמים אישית\' פעם אחת כדי למלא את הרשימה</string>
   <!-- layout.sidebar.hideSidebarComponentsPatch -->
   <string name="morphe_hide_about_shelf_title">הסתרת מדף מידע</string>
   <string name="morphe_hide_discover_communities_shelf_title">הסתר מדף \"גלה קהילות\"</string>
@@ -383,6 +391,8 @@ Second \"item\" text"</string>
   <string name="morphe_settings_in_sidebar_title">הצג הגדרות Morphe</string>
   <string name="morphe_settings_in_sidebar_summary">מציג את הגדרות Morphe בחלקו העליון של סרגל הצד</string>
   <!-- layout.sidepanel.postSidePanelPatch -->
+  <string name="morphe_post_bottom_sheet_title">גיליון תחתון של פוסט</string>
+  <string name="morphe_post_bottom_sheet_summary">במסכים צרים יותר, פוסטים נפתחים בגיליון מעל הפיד. החלק למטה בחלק העליון של פוסט, או הקש על הפיד, כדי לסגור אותו</string>
   <string name="morphe_post_side_panel_title">פאנל צד של פוסט</string>
   <string name="morphe_post_side_panel_summary">במסכי טאבלט רחבים, פוסטים נפתחים בפאנל לצד הפיד</string>
   <string name="morphe_post_side_panel_dim_title">החשכה של הפיד</string>
@@ -498,6 +508,9 @@ Second \"item\" text"</string>
   <string name="morphe_video_background_pause">השהה</string>
   <!-- layout.videosforyou.hideVideosForYouShelfPatch -->
   <string name="morphe_hide_videos_for_you_shelf_title">הסתר מדף \'סרטונים בשבילך\'</string>
+  <!-- layout.volumekeys.volumeKeyNavigationPatch -->
+  <string name="morphe_volume_key_navigation_title">ניווט באמצעות מקשי עוצמה</string>
+  <string name="morphe_volume_key_navigation_summary">בפידים, הנמכת עוצמה עוברת לפוסט הבא והגברת עוצמה לפוסט הקודם. בדף של פוסט, המקשים קופצים בין תגובות ברמה העליונה, ומשנים את עוצמת השמע בזמן שווידאו או אודיו פועלים</string>
   <!-- misc.appicon.appIconPatch -->
   <string name="morphe_app_icon_choose_title">בחר אייקון אפליקציה</string>
   <string name="morphe_app_icon_default">ברירת מחדל</string>

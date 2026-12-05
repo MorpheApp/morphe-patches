@@ -64,6 +64,9 @@ Second \"item\" text"</string>
   <!-- layout.backtoexit.disableRefreshOnBackPatch -->
   <string name="morphe_disable_refresh_on_back_title">Оневозможи го освежувањето при враќање за да излезеш</string>
   <string name="morphe_disable_refresh_on_back_summary">Враќањето на почетниот фид повеќе не скрола до врвот и не презаредува. Притиснете врати двапати за да ја напуштите апликацијата</string>
+  <!-- layout.exithint.hideExitHintPatch -->
+  <string name="morphe_hide_exit_hint_title">Скриј го нагласот за излегување</string>
+  <string name="morphe_hide_exit_hint_summary">Назад на почетниот feed повеќе не го прикажува нагласот \"повлечете повторно за да излезете\". Притиснете назад двапати за да ја напуштите апликацијата</string>
   <!-- layout.bottombar.disableBottomBarAutoHidePatch -->
   <string name="morphe_disable_bottom_bar_auto_hide_title">Одржувај ја лентата видлива при скролање</string>
   <string name="morphe_disable_bottom_bar_auto_hide_summary">Ја одржува долната导航 лента видлива додека скролате</string>
@@ -144,6 +147,9 @@ Second \"item\" text"</string>
   <!-- layout.fullwidth.fullWidthFeedMediaPatch -->
   <string name="morphe_full_width_feed_media_title">Медиуми во фидот со цела ширина</string>
   <string name="morphe_full_width_feed_media_summary">Прикажува слики и видеа од работ до работ во фидот и во деталите на објавата, без странични маргини и заоблени аголи</string>
+  <!-- layout.collapsedheaders.collapsedHeadersPatch -->
+  <string name="morphe_collapsed_page_headers_title">Склопени заглавија на страници</string>
+  <string name="morphe_collapsed_page_headers_summary">Заедниците, прилагодените фидови и профилите се отвораат со заглавието склопено во горната лента. Скролајте нагоре за да го прикажете</string>
   <!-- layout.glassnav.glassNavigationBarPatch -->
   <string name="morphe_glass_navigation_bar_screen_summary_on">Вклучено</string>
   <string name="morphe_glass_navigation_bar_screen_summary_off">Исклучено</string>
@@ -369,6 +375,8 @@ Second \"item\" text"</string>
   <!-- layout.sidebar.customFeedsSidebarRowPatch -->
   <string name="morphe_custom_feeds_sidebar_row_title">Прикажи ги прилагодените фидови како посебен ред</string>
   <string name="morphe_custom_feeds_sidebar_row_summary">Ги преместува прилагодените фидови од заедниците во посебен ред над омилените</string>
+  <string name="morphe_custom_feeds_sidebar_section_title">Прикажи ги прилагодените фидови како посебна секција</string>
+  <string name="morphe_custom_feeds_sidebar_section_summary">Ги преместува прилагодените фидови од Заедниците во нивна сопствена секција што се собира над Омилени, со ред за секој од вашите прилагодени фидови. Отворете ги прилагодените фидови еднаш за да се пополни листата</string>
   <!-- layout.sidebar.hideSidebarComponentsPatch -->
   <string name="morphe_hide_about_shelf_title">Скриј полица „За“</string>
   <string name="morphe_hide_discover_communities_shelf_title">Скриј ја полицата „Откриј заедници“</string>
@@ -383,6 +391,8 @@ Second \"item\" text"</string>
   <string name="morphe_settings_in_sidebar_title">Прикажи ги поставките на Morphe</string>
   <string name="morphe_settings_in_sidebar_summary">Ги прикажува поставките на Morphe на врвот на страничната лента</string>
   <!-- layout.sidepanel.postSidePanelPatch -->
+  <string name="morphe_post_bottom_sheet_title">Долен лист за објава</string>
+  <string name="morphe_post_bottom_sheet_summary">На потесни екрани, објавите се отвораат во лист над фидот. Повлечете надолу на врвот на објавата или допрете го фидот за да ја затворите</string>
   <string name="morphe_post_side_panel_title">Страничен панел за објава</string>
   <string name="morphe_post_side_panel_summary">На широки екрани на таблети, објавите се отвораат во панел до фидот</string>
   <string name="morphe_post_side_panel_dim_title">Затемнување на фидот</string>
@@ -498,6 +508,9 @@ Second \"item\" text"</string>
   <string name="morphe_video_background_pause">Пауза</string>
   <!-- layout.videosforyou.hideVideosForYouShelfPatch -->
   <string name="morphe_hide_videos_for_you_shelf_title">Скриј ја полицата \"Видео за вас\"</string>
+  <!-- layout.volumekeys.volumeKeyNavigationPatch -->
+  <string name="morphe_volume_key_navigation_title">Навигација со копчиња за звук</string>
+  <string name="morphe_volume_key_navigation_summary">Во фидовите, намалувањето на звукот оди до следната објава, а зголемувањето до претходната. На страницата на објавата, копчињата прескокнуваат помеѓу коментарите на највисоко ниво и го менуваат звукот додека се репродуцира аудио или видео</string>
   <!-- misc.appicon.appIconPatch -->
   <string name="morphe_app_icon_choose_title">Изберете икона на апликацијата</string>
   <string name="morphe_app_icon_default">Стандардно</string>

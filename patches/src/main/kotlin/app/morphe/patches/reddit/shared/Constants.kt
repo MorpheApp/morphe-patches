@@ -20,7 +20,7 @@ internal object Constants {
                 isExperimental = true
             ),
             AppTarget(
-                version = "2026.48.0",
+                version = "2026.48.2",
                 minSdk = 32,
                 isExperimental = true
             ),

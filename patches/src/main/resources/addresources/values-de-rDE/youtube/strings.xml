@@ -635,12 +635,28 @@ Um auf die Einstellungen zuzugreifen, aktiviere den Einstellungen-Button über N
   <string name="morphe_player_control_buttons_background_opacity_title">Hintergrundtransparenz der Steuertasten</string>
   <string name="morphe_player_control_buttons_background_opacity_summary">Deckkraft des Hintergrunds hinter den Player-Steuertasten und der Zeitleiste anpassen (0 = unsichtbar, 100 = deckend)</string>
   <!-- layout.captions.autoCaptionsPatch -->
-  <string name="morphe_auto_captions_style_title">Sichtbarkeit automatischer Untertitel</string>
+  <string name="morphe_auto_captions_style_title">Automatische Untertitel</string>
   <string name="morphe_auto_captions_style_entry_default">Standard</string>
   <string name="morphe_auto_captions_style_entry_1">Immer anzeigen</string>
   <string name="morphe_auto_captions_style_entry_2">Nie anzeigen</string>
   <string name="morphe_auto_captions_style_entry_3">Bei Stummschaltung anzeigen</string>
   <string name="morphe_auto_captions_style_entry_4">Bei Stummschaltung anzeigen</string>
+  <string name="morphe_caption_known_audio_languages_title">Bekannte Sprachen</string>
+  <string name="morphe_caption_known_audio_languages_summary">Automatische Untertitel für Sprachen ausblenden, die Sie verstehen.</string>
+  <string name="morphe_auto_captions_style_summary">Die Wahl eines Modus wendet diesen auf Videos und Shorts an. Jeder merkt sich spätere Änderungen an den Untertiteln separat.</string>
+  <string name="morphe_caption_shorts_mode_migrated">Shorts verwenden jetzt diesen Modus, bis Sie eine Auswahl für die Untertitel treffen.</string>
+  <string name="morphe_shorts_auto_captions_style_title">Sichtbarkeit automatischer Untertitel für Shorts</string>
+  <string name="morphe_shorts_auto_captions_style_entry_inherit">Wie bei normalen Videos</string>
+  <string name="morphe_caption_known_languages_empty">Keine bekannten Sprachen ausgewählt</string>
+  <string name="morphe_caption_reset_cc_title">Manuelle Auswahl der Untertitel zurücksetzen</string>
+  <string name="morphe_caption_reset_cc_summary">Die gespeicherte Auswahl Ein oder Aus wird vergessen und zum aktuellen Sichtbarkeitsmodus zurückgekehrt</string>
+  <string name="morphe_caption_reset_watch_cc">Auswahl für Videos vergessen</string>
+  <string name="morphe_caption_reset_shorts_cc">Auswahl für Shorts vergessen</string>
+  <string name="morphe_caption_visibility_reset_hint">Durch Ändern des Modus werden gespeicherte manuelle CC-Auswahlen für Videos und Shorts gelöscht.</string>
+  <string name="morphe_caption_known_picker_hint">Automatische Untertitel ausblenden, wenn das Audio in einer hier ausgewählten Sprache ist.</string>
+  <string name="morphe_caption_reset_cc_empty">Keine manuellen Untertitelauswahlen gespeichert</string>
+  <string name="morphe_caption_reset_watch_done">Videos verwenden den aktuellen Sichtbarkeitsmodus für Untertitel</string>
+  <string name="morphe_caption_reset_shorts_done">Shorts verwenden den aktuellen Modus für die Sichtbarkeit von Untertiteln</string>
   <!-- layout.captions.autoTranslateCaptionsPatch -->
   <string name="morphe_auto_translate_additional_languages_title">Zusätzliche Sprachen für die automatische Übersetzung</string>
   <string name="morphe_auto_translate_additional_languages_summary">Fügt weitere Sprachen zum Menü für die automatische Übersetzung hinzu</string>
@@ -662,12 +678,162 @@ Um auf die Einstellungen zuzugreifen, aktiviere den Einstellungen-Button über N
   <string name="morphe_captions_advanced_summary">Cookie- und Transkriptoptionen</string>
   <string name="morphe_captions_languages_title">Sprache und Übersetzung</string>
   <string name="morphe_captions_presentation_title">Erscheinungsbild und Verhalten</string>
+  <string name="morphe_caption_visibility_group_title">Sichtbarkeit</string>
+  <string name="morphe_caption_languages_group_title">Sprachen</string>
+  <string name="morphe_caption_visibility_explanation">Gilt für Videos und Shorts. Manuelle CC-Auswahlen werden separat gespeichert und haben Vorrang, bis Sie diesen Modus ändern.</string>
+  <string name="morphe_community_captions_title">Community-Untertitel aktivieren</string>
+  <string name="morphe_community_captions_summary">Sendet die aktuelle YouTube-Video-ID an NekoCap, um öffentliche Untertitel zu finden. Der Inhalt der Untertitel wird nur abgerufen, wenn Sie eine Spur auswählen.</string>
+  <string name="morphe_community_captions_provider">NekoCap</string>
+  <string name="morphe_community_captions_track">%1$s · %2$s\n%3$s · %4$d Likes</string>
+  <string name="morphe_community_captions_unknown_author">Unbekannter Übersetzer</string>
+  <string name="morphe_community_captions_verified">Verifiziert</string>
+  <string name="morphe_community_captions_unverified">Unbestätigt</string>
+  <string name="morphe_community_captions_active">NekoCap · %1$s</string>
+  <string name="morphe_community_captions_selected">Ausgewählt · %1$s</string>
+  <string name="morphe_community_captions_no_video">Aktiviere Community-Untertitel und öffne ein Video im Player.</string>
+  <string name="morphe_community_captions_no_tracks">Es sind noch keine NekoCap-Tracks verfügbar. Bitte warte auf die Erkennung und versuche es erneut.</string>
+  <string name="morphe_community_captions_off">NekoCap ausschalten</string>
+  <string name="morphe_community_captions_loading">Community-Untertitel werden geladen…</string>
+  <string name="morphe_community_captions_raw_format">Dieser NekoCap-Track verwendet ein nicht unterstütztes Untertiteldateiformat. Die aktuellen Untertitel bleiben erhalten.</string>
+  <string name="morphe_community_captions_error">Community-Untertitel konnten nicht geladen werden. Die aktuellen Untertitel bleiben erhalten.</string>
+  <string name="morphe_community_captions_ready">Community-Untertitel für dieses Video festgelegt</string>
+  <string name="morphe_captions_about_visibility_title">Sichtbarkeit automatischer Untertitel</string>
+  <string name="morphe_captions_about_visibility_summary">"Wählen Sie aus, ob Untertitel YouTube folgen, immer erscheinen, deaktiviert bleiben oder nur erscheinen, wenn der Ton stummgeschaltet oder aktiviert ist.
+
+Ihre manuellen CC-Einstellungen haben Vorrang und werden separat für Watch und Shorts gespeichert. Verwenden Sie \"Manuelle Untertiteleinstellungen zurücksetzen\", um eine der gespeicherten Einstellungen zu löschen, ohne den automatischen Modus zu ändern. Das Auswählen eines anderen Modus löscht beide gespeicherten Einstellungen."</string>
+  <string name="morphe_captions_about_languages_title">Spracheinstellungen</string>
+  <string name="morphe_captions_about_languages_summary">"Ordnen Sie die bevorzugten Sprachen nach Priorität. Die erste verfügbare Option wird verwendet. Die App-Sprache folgt Ihrer aktuellen App-Sprache; die Originalvideosprache folgt dem Video und nicht einer festgelegten Sprache.
+
+Bekannte Sprachen blenden automatisch aktivierte Untertitel aus, wenn bestätigt wird, dass die aktuelle Audiosprache eine ist, die Sie verstehen. Dies schließt unterstützte synchronisierte Audiospuren ein.
+
+Verwenden Sie das Menü „Auto-Übersetzung“, um Favoriten zu ordnen und auszuwählen, ob kürzlich verwendete oder zusätzliche Sprachen angezeigt werden. Speichern Sie Ihre Sprachänderungen, bevor Sie die Seite verlassen."</string>
+  <string name="morphe_captions_about_bilingual_title">Zweisprachige Untertitel</string>
+  <string name="morphe_captions_about_bilingual_summary">"Wählen Sie eine sekundäre Sprache und aktivieren Sie dann die zweisprachigen Untertitel im Untertitel-Menü des Videos. Beide Schritte sind erforderlich, um zwei Sprachen anzuzeigen.
+
+Ein hochgeladener Track oder eine YouTube-Übersetzung wird verwendet, sofern verfügbar. Hochgeladene Tracks behalten ihr Timing und ihren Stil bei. Ein externer Übersetzungsanbieter kann ebenfalls die zweite Sprache bereitstellen; hierzu wird der Untertiteltext an den ausgewählten Dienst gesendet.
+
+Statusmeldungen informieren Sie darüber, wenn die zweite Sprache vorbereitet wird oder nicht verfügbar ist."</string>
+  <string name="morphe_captions_about_stable_title">Stabile Untertitelblöcke</string>
+  <string name="morphe_captions_about_stable_summary">"Aktivieren Sie stabile Untertitelblöcke, um unterstützte automatische Untertitel in vollständigen Blöcken statt in häufig wechselnden Fragmenten zu lesen. Die Blöcke folgen dem Timing der Originaluntertitel, auch nach einem Sprung im Video.
+
+Sofern es das Timing zulässt, passen die Blöcke in zwei Zeilen, ohne Text zu entfernen oder die gewählte Schriftgröße zu reduzieren. Hochgeladene Untertitel behalten ihr ursprüngliches Layout bei."</string>
+  <string name="morphe_captions_about_appearance_title">Aussehen und Layout</string>
+  <string name="morphe_captions_about_appearance_summary">"Öffnen Sie „Untertitel anpassen“ oder „Größe und Stil“ im Player-Menü. Änderungen werden automatisch gespeichert. Einzel- und zweisprachige Profile sind unabhängig. Verwenden Sie bei zweisprachigen Profilen einen gemeinsamen Stil oder passen Sie primäre und sekundäre Untertitel separat an; Abstände und Anzeige Reihenfolge bleiben gemeinsam.
+
+Passen Sie Größe, Schriftart, Farben, Deckkraft, Textkanten und Hintergründe an. Die automatische Breite wählt eine lesbare Breite für unterstützte stabile Blöcke; die manuelle Breite legt ein Maximum fest. Die automatische Position beibehält die Platzierung des Players. Die manuelle Position verschiebt gewöhnliche Untertitel innerhalb des sicheren Player-Bereichs, einschließlich der schwarzen Balken im Vollbildmodus. Durch das Deaktivieren einer automatischen Steuerung wird der letzte manuelle Wert wiederhergestellt.
+
+Android-Barrierefreiheitseinstellungen und eine bewusste Platzierung durch den Herausgeber können Vorrang haben. Über „Zurücksetzen“ können Sie den entsprechenden Umfang für Ihr Profil wählen."</string>
+  <string name="morphe_captions_about_publisher_title">Formatierung des Herausgebers</string>
+  <string name="morphe_captions_about_publisher_summary">"Unterstützte hochgeladene Untertitel behalten ihre Schriftarten, relativen Textgrößen, Farben, Transparenz, Hintergründe, Textkanten und Platzierung bei, einschließlich Unterschieden innerhalb einer Zeile. Ruby-Lesungen, vertikaler Text, gedrehte Zeichen und gepackter Text werden für unterstützte Kombinationen beibehalten.
+
+Karaoke- und Animationsänderungen folgen dem mit den Untertiteln gelieferten Timing. Nicht unterstützte Kombinationen verwenden die ursprüngliche Darstellung des Players oder einen lesbaren Ersatz."</string>
+  <string name="morphe_captions_about_playback_title">Wiedergabemodi</string>
+  <string name="morphe_captions_about_playback_summary">"Untertitel folgen dem Player, wenn Sie spulen oder in den Vollbildmodus wechseln. Die Unterstützung des Miniplayers hängt von der YouTube-Version ab. Aktivieren Sie Untertitel im Bild-in-Bild-Modus für unterstützte PiP-Wiedergaben.
+
+Ein kompakter Player zeigt möglicherweise nur die Primärsprache an, wenn beide Sprachen nicht nebeneinander passen."</string>
+  <string name="morphe_captions_about_limitations_title">Einschränkungen</string>
+  <string name="morphe_captions_about_limitations_summary">"Die Verfügbarkeit von Untertiteln und Übersetzungen hängt vom Video und dem ausgewählten Dienst ab. Es kann eine Weile dauern, bis die zweite Sprache erscheint, oder sie ist möglicherweise nicht verfügbar.
+
+Stabile Blöcke können zwei Zeilen überschreiten oder zu den ursprünglichen Untertiteln des Players zurückkehren, wenn Timing, Platz oder die Kapazität der Spur eine sichere Gruppierung verhindern.
+
+Einige überlappende Ebenen, Kanteneffekte, Fensterrahmen und fortgeschrittene Typografie werden nur teilweise unterstützt. Verfügbare Funktionen hängen zudem von der YouTube-Version und dem Wiedergabemodus ab."</string>
+  <string name="morphe_captions_about_community_title">Community-Untertitel</string>
+  <string name="morphe_captions_about_community_summary">"Aktiviere Community-Untertitel, um öffentliche Spuren auf NekoCap mithilfe der aktuellen Video-ID zu finden. Wenn Spuren gefunden werden, erscheint NekoCap im Untertitel-Menü des Videos. Überprüfe die Sprache und den Übersetzer und wähle dann eine Spur aus, um sie herunterzuladen und abzuspielen.
+
+Community-Untertitel werden synchron zum Video abgespielt, selbst wenn die YouTube-CC deaktiviert ist oder keine YouTube-Untertitelspur verfügbar ist. Verwende \"Aus\" oder \"NekoCap deaktivieren\", um sie zu stoppen.
+
+Die Suche sendet die Video-ID, nicht YouTube-Cookies oder Kontodaten. Untertitelinhalte werden erst heruntergeladen, nachdem du eine Spur ausgewählt hast. Diese experimentelle Funktion ist für den Watch-Player gedacht und hängt von der Verfügbarkeit von NekoCap ab."</string>
   <!-- layout.captions.captionViewportPatch -->
   <string name="morphe_caption_scale_title">Untertitelgröße</string>
   <string name="morphe_caption_scale_summary">Gilt für einsprachige und zweisprachige Untertitel</string>
+  <string name="morphe_caption_appearance_group_title">Aussehen und Verhalten</string>
+  <string name="morphe_caption_appearance_editor_title">Untertitel anpassen</string>
+  <string name="morphe_caption_width_title">Breite</string>
+  <string name="morphe_caption_size_slider_title">Größe</string>
+  <string name="morphe_caption_position_slider_title">Position</string>
+  <string name="morphe_caption_position_automatic">YouTube (automatisch)</string>
+  <string name="morphe_caption_appearance_style">Stil</string>
+  <string name="morphe_caption_appearance_style_summary">Explizite Android-Untertitelstile haben Vorrang. Farbe und Deckkraft können separat vererbt werden.</string>
+  <string name="morphe_caption_appearance_back">Zurück</string>
+  <string name="morphe_caption_appearance_layout">Layout</string>
+  <string name="morphe_caption_appearance_background">Hintergrund</string>
+  <string name="morphe_caption_appearance_edge">Kante</string>
+  <string name="morphe_caption_appearance_profile_single">Einfach</string>
+  <string name="morphe_caption_appearance_profile_bilingual">Zweisprachig</string>
+  <string name="morphe_caption_appearance_primary">Primär</string>
+  <string name="morphe_caption_appearance_secondary">Sekundär</string>
+  <string name="morphe_caption_appearance_independent">Jede Sprache individuell anpassen</string>
+  <string name="morphe_caption_appearance_match_primary">Primäre Untertitel übernehmen</string>
+  <string name="morphe_caption_appearance_automatic_width">Automatische Breite</string>
+  <string name="morphe_caption_appearance_automatic_position">Automatische Position</string>
+  <string name="morphe_caption_appearance_gap">Abstand zwischen den Sprachen (dp)</string>
+  <string name="morphe_caption_appearance_primary_below">Primär unten</string>
+  <string name="morphe_caption_appearance_primary_above">Primär oben</string>
+  <string name="morphe_caption_appearance_none">Keine</string>
+  <string name="morphe_caption_appearance_accessibility">Die Android-Untertiteleinstellungen können Ihre hier getroffenen Auswahlen überschreiben.</string>
+  <string name="morphe_caption_menu_appearance_title">Größe und Stil</string>
+  <string name="morphe_caption_menu_appearance_summary">Größe, Farben und Stil der Untertitel anpassen</string>
+  <string name="morphe_caption_appearance_editor_summary">Größe, Farben und zweisprachige Stile anpassen</string>
+  <string name="morphe_caption_appearance_default_opacity">Standard-Deckkraft verwenden</string>
+  <string name="morphe_caption_appearance_opacity">Deckkraft</string>
+  <string name="morphe_caption_appearance_shared_layout">Gemeinsames Layout</string>
+  <string name="morphe_caption_appearance_bottom">Unten</string>
+  <string name="morphe_caption_appearance_top">Oben</string>
+  <string name="morphe_caption_appearance_accessibility_override">Von Android-Untertitel-Einstellungen überschrieben.</string>
+  <string name="morphe_caption_appearance_auto_save">Änderungen werden automatisch gespeichert</string>
+  <string name="morphe_caption_appearance_reset_primary">Primären Stil zurücksetzen</string>
+  <string name="morphe_caption_appearance_reset_secondary">Sekundären Stil zurücksetzen</string>
+  <string name="morphe_caption_appearance_reset_bilingual">Gesamtes zweisprachiges Profil zurücksetzen</string>
+  <string name="morphe_caption_appearance_reset_single">Einzelnes Profil zurücksetzen</string>
+  <string name="morphe_caption_appearance_reset_primary_detail">Stellen Sie den primären Text, die Größe, den Zeilenhintergrund und die Standardwerte für die Kante wieder her. Gemeinsame Einstellungen und das sekundäre Erscheinungsbild bleiben unverändert.</string>
+  <string name="morphe_caption_appearance_reset_secondary_detail">Stellen Sie den sekundären Text, die Größe, den Zeilenhintergrund und die Standardwerte für die Kante wieder her. Gemeinsame Einstellungen und das primäre Erscheinungsbild bleiben unverändert.</string>
+  <string name="morphe_caption_appearance_reset_profile_detail">Setzen Sie alle Einstellungen für dieses Profil auf die Standardwerte zurück.</string>
+  <string name="morphe_caption_appearance_shared_window">Fensterhintergrund (gemeinsam)</string>
+  <string name="morphe_caption_appearance_matches_primary">Entspricht primär (%s)</string>
+  <string name="morphe_caption_appearance_matches_primary_style">Entspricht primärem Stil sprachlich</string>
+  <string name="morphe_caption_appearance_edge_default_detail">Standard (originale Kante verwenden)</string>
+  <string name="morphe_caption_appearance_font">Schriftfamilie</string>
+  <string name="morphe_caption_appearance_text_color">Textfarbe</string>
+  <string name="morphe_caption_appearance_text_opacity">Textdeckkraft</string>
+  <string name="morphe_caption_appearance_line_color">Linienhintergrundfarbe</string>
+  <string name="morphe_caption_appearance_line_opacity">Linienhintergrunddeckkraft</string>
+  <string name="morphe_caption_appearance_window_color">Fensterhintergrundfarbe</string>
+  <string name="morphe_caption_appearance_window_opacity">Fensterhintergrunddeckkraft</string>
+  <string name="morphe_caption_appearance_shadow">Kanten-Effekt</string>
+  <string name="morphe_caption_appearance_shadow_color">Kantenfarbe</string>
+  <string name="morphe_caption_appearance_outline">Umriss</string>
+  <string name="morphe_caption_appearance_text_group">Text</string>
+  <string name="morphe_caption_appearance_line_group">Zeilenhintergrund</string>
+  <string name="morphe_caption_appearance_window_group">Fensterhintergrund</string>
+  <string name="morphe_caption_appearance_edge_group">Textkante</string>
+  <string name="morphe_caption_appearance_inherit">Vererben</string>
+  <string name="morphe_caption_appearance_default">Standard</string>
+  <string name="morphe_caption_appearance_sans_serif">Sans Serif</string>
+  <string name="morphe_caption_appearance_serif">Serifen</string>
+  <string name="morphe_caption_appearance_monospace">Monospace</string>
+  <string name="morphe_caption_appearance_condensed">Kondensiert</string>
+  <string name="morphe_caption_appearance_hard_shadow">Harter Schatten</string>
+  <string name="morphe_caption_appearance_soft_shadow">Weicher Schatten</string>
+  <string name="morphe_caption_appearance_white">Weiß</string>
+  <string name="morphe_caption_appearance_black">Schwarz</string>
+  <string name="morphe_caption_appearance_yellow">Gelb</string>
+  <string name="morphe_caption_appearance_cyan">Cyan</string>
+  <string name="morphe_caption_appearance_green">Grün</string>
+  <string name="morphe_caption_appearance_red">Rot</string>
+  <string name="morphe_caption_appearance_blue">Blau</string>
+  <string name="morphe_caption_appearance_single">Einzelne Untertitel</string>
+  <string name="morphe_caption_preview_primary">Der See ist heute Morgen ruhig.</string>
+  <string name="morphe_caption_preview_secondary">Der See ist heute Morgen ruhig.</string>
+  <string name="morphe_caption_vertical_offset_title">Vertikaler Versatz der Untertitel</string>
+  <string name="morphe_caption_vertical_offset_summary">Positive Werte verschieben die Untertitel im regulären Player nach oben. Zurücksetzen stellt die ursprüngliche Position wieder her</string>
   <!-- layout.captions.copyTranscriptPatch -->
-  <string name="morphe_captions_in_pip_title">Untertitel im Bild-im-Bild-Modus anzeigen</string>
+  <string name="morphe_captions_in_pip_title">Untertitel im Bild-im-Bild-Modus</string>
+  <string name="morphe_captions_about_export_title">Transkript-Export</string>
+  <string name="morphe_captions_about_export_summary">"Aktivieren Sie „Transkript kopieren“ unter Erweitert und öffnen Sie dann das Transkript-Panel des Videos. „Kopieren“ legt den Text in die Zwischenablage; „Exportieren“ speichert TXT, SRT oder WebVTT über den Android-Dokumentenauswähler.
+
+Ein Transkript muss verfügbar sein. SRT und WebVTT verwenden die verfügbaren Zeitstempel; exportierte Dateien bilden nicht alle visuellen Effekte des Herausgebers wieder."</string>
   <string name="morphe_copy_transcript_title">Transkript kopieren</string>
+  <string name="morphe_copy_transcript_summary">Fügt dem Transkript-Panel eine Schaltfläche hinzu, die das Transkript in der Sprache kopiert, in der das Panel geöffnet wird. Halten Sie die Schaltfläche gedrückt, um die Optionen und die Sprache einer einzelnen Kopie zu ändern</string>
   <string name="morphe_copy_transcript_copied">Transkript in Zwischenablage kopiert</string>
   <string name="morphe_copy_transcript_empty">Kein Transkript verfügbar</string>
   <string name="morphe_copy_transcript_error">Transkript konnte nicht kopiert werden</string>
@@ -677,18 +843,69 @@ Um auf die Einstellungen zuzugreifen, aktiviere den Einstellungen-Button über N
   <string name="morphe_copy_transcript_timestamps_summary">Jede Zeile eines kopierten Transkripts beginnt mit ihrem Zeitstempel</string>
   <string name="morphe_copy_transcript_chapters_title">Kapitel einschließen</string>
   <string name="morphe_copy_transcript_chapters_summary">Ein kopiertes Transkript enthält den Titel jedes Kapitels vor den entsprechenden Zeilen</string>
+  <string name="morphe_copy_transcript_language_title">Sprache</string>
+  <string name="morphe_copy_transcript_auto_generated">%s (automatisch generiert)</string>
   <!-- layout.captions.preferredCaptionLanguagePatch -->
   <string name="morphe_preferred_caption_language_title">Bevorzugte Sprache für Untertitel</string>
-  <string name="morphe_preferred_caption_language_summary">Wählt automatisch eine Sprache für die Untertitel für jedes Video aus</string>
+  <string name="morphe_preferred_caption_language_summary">Wählt eine passende Spur aus, wenn Untertitel aktiviert sind. Kann die automatische Übersetzung verwenden, wenn keine passende Spur verfügbar ist</string>
   <string name="morphe_preferred_caption_language_entry_off">Aus</string>
+  <string name="morphe_caption_original_language">Originalsprache des Videos</string>
+  <string name="morphe_caption_video_language">Videosprache</string>
+  <string name="morphe_caption_fallback_language_1_title">Zweitpriorisierte Sprache</string>
+  <string name="morphe_caption_fallback_language_2_title">Drittpriorisierte Sprache</string>
+  <string name="morphe_caption_fallback_language_summary">Bei einsprachigen Untertiteln wird versucht, passende Spuren in der Prioritätsreihenfolge zu finden, bevor die automatische Übersetzung erfolgt</string>
+  <string name="morphe_caption_favorite_language_1_title">Erste bevorzugte Untertitel-Sprache</string>
+  <string name="morphe_caption_favorite_language_2_title">Zweite bevorzugte Untertitel-Sprache</string>
+  <string name="morphe_caption_favorite_language_3_title">Dritte bevorzugte Untertitel-Sprache</string>
+  <string name="morphe_caption_favorite_language_summary">Verschiebt eine verfügbare Sprache an die Spitze des Menüs für automatische Übersetzung</string>
+  <string name="morphe_caption_show_recent_languages_title">Zuletzt ausgewählte Untertitel-Sprachen anzeigen</string>
+  <string name="morphe_caption_show_recent_languages_summary">Zeigt bis zu fünf manuell ausgewählte Sprachen nach den Favoriten im Menü für die automatische Übersetzung an</string>
+  <string name="morphe_caption_language_order_title">Bevorzugte Sprachen</string>
+  <string name="morphe_caption_language_order_empty">YouTube wählt die Sprache aus</string>
+  <string name="morphe_caption_favorites_title">Favoritensprachen</string>
+  <string name="morphe_caption_favorites_empty">Keine Favoritensprachen</string>
+  <string name="morphe_caption_language_add">Sprache hinzufügen</string>
+  <string name="morphe_caption_language_up">Nach oben verschieben</string>
+  <string name="morphe_caption_language_down">Nach unten verschieben</string>
+  <string name="morphe_caption_language_remove">Entfernen</string>
+  <string name="morphe_caption_language_separator">", "</string>
+  <string name="morphe_caption_translation_menu_title">Menü für automatische Übersetzung</string>
+  <string name="morphe_caption_translation_menu_summary">Favoriten, kürzlich verwendete Sprachen und weitere Sprachen</string>
+  <string name="morphe_caption_translation_menu_options">Menüoptionen</string>
+  <string name="morphe_caption_translation_menu_recent">Kürzlich verwendete Sprachen anzeigen</string>
+  <string name="morphe_caption_translation_menu_additional">Weitere Sprachen anzeigen</string>
+  <string name="morphe_caption_favorites_add">Zu Favoriten hinzufügen</string>
+  <string name="morphe_caption_language_search">Sprachen suchen</string>
+  <string name="morphe_caption_language_app">App-Sprache</string>
+  <string name="morphe_caption_language_selected">Ausgewählte Sprachen</string>
+  <string name="morphe_caption_language_no_matches">Keine passenden Sprachen gefunden</string>
+  <string name="morphe_caption_language_drag">Zum Umordnen von %s ziehen</string>
+  <string name="morphe_caption_language_action">%1$s: %2$s</string>
+  <string name="morphe_caption_language_priority_hint">Ihre erste verfügbare Sprache wird verwendet.</string>
+  <string name="morphe_caption_language_available">Verfügbare Sprachen</string>
+  <string name="morphe_caption_language_limit">Bis zu %d Sprachen. Entfernen Sie eine, um eine weitere hinzuzufügen.</string>
+  <string name="morphe_caption_language_modes">Sprachmodi</string>
+  <string name="morphe_caption_language_priority_row">Priorität %1$d, %2$s</string>
+  <string name="morphe_caption_language_unsaved_title">Ungespeicherte Änderungen</string>
+  <string name="morphe_caption_language_unsaved_message">Ohne Speichern Ihrer Spracheinstellungen zurückkehren?</string>
+  <string name="morphe_caption_language_discard">Änderungen verwerfen</string>
+  <string name="morphe_caption_menu_favorites_summary">Favoriten: %s</string>
+  <string name="morphe_caption_menu_recent_enabled">Kürzlich verwendete Sprachen aktiviert</string>
+  <string name="morphe_caption_menu_additional_enabled">Weitere Sprachen aktiviert</string>
+  <string name="morphe_caption_menu_default">Standard-YouTube-Menü</string>
   <!-- layout.captions.stableCaptionBlocksPatch -->
   <string name="morphe_caption_block_translation_failed">Einige Untertitel-Übersetzungen sind nicht verfügbar. Verfügbare Untertitel werden angezeigt.</string>
   <string name="morphe_caption_blocks_too_large">Beide Untertitel-Sprachen passen nicht in diesen Player. Die Primärsprache wird angezeigt.</string>
   <string name="morphe_dual_captions_enabled_title">Zweisprachige Untertitel</string>
-  <string name="morphe_secondary_caption_language_title">Sekundäre Untertitel-Sprache</string>
-  <string name="morphe_secondary_caption_language_summary">Zeigt eine zweite Sprache bei den Untertiteln an und fügt dem Untertitelmenü einen Umschalter für zweisprachige Untertitel hinzu</string>
+  <string name="morphe_secondary_caption_language_title">Sekundärsprache</string>
+  <string name="morphe_secondary_caption_language_summary">Nach Auswahl einer Sprache aktivieren Sie die zweisprachigen Untertitel im Untertitel-Menü des Players. Hochgeladene Spuren behalten ihr Timing und ihre Formatierung bei. Wenn ein externer Dienst die Untertitel übersetzt, sendet die App den Untertiteltext an diesen Dienst.</string>
   <string name="morphe_stable_caption_blocks_title">Stabile Untertitelblöcke</string>
-  <string name="morphe_stable_caption_blocks_summary">Gruppiert einsprachige automatische Untertitel in stabilen, lesbaren Blöcken. Zweisprachige Untertitel verwenden immer Blöcke. Einige Wörter können erscheinen, bevor sie gesprochen werden</string>
+  <string name="morphe_stable_caption_blocks_summary">Automatische Untertitel als vollständige Blöcke anzeigen</string>
+  <string name="morphe_caption_secondary_picker_hint">Wählen Sie die zweite Untertitel-Sprache aus. Öffnen Sie während der Wiedergabe das Untertitel-Menü des Players und aktivieren Sie die zweisprachigen Untertitel.</string>
+  <string name="morphe_caption_secondary_status_preparing">Zweite Untertitel werden vorbereitet…</string>
+  <string name="morphe_caption_secondary_status_unavailable">Zweite Untertitel sind nicht verfügbar</string>
+  <string name="morphe_caption_secondary_status_retry">Zweite Untertitel-Übersetzung ist vorübergehend nicht verfügbar</string>
+  <string name="morphe_caption_secondary_menu_hint">Aktivieren Sie zweisprachige Untertitel im Player-Menü.</string>
   <!-- layout.captions.transcriptPatch -->
   <string name="morphe_fix_transcript_title">Transkript reparieren</string>
   <string name="morphe_fix_transcript_summary">Behebt einen Fehler bei der Vorbedingungsprüfung, der das Laden des Transkripts verhindern kann.</string>
@@ -854,14 +1071,8 @@ Automobil-Layout
 • Shorts öffnen sich im regulären Player
 • Nicht zusammengeklappte alte Video-Aktionsleiste wird angezeigt"</string>
   <string name="morphe_change_form_factor_car_display_title">Automotive-Layout auf Autodisplays</string>
-  <string name="morphe_change_form_factor_car_display_summary_on">Das Automotive-Layout wird verwendet, wenn YouTube auf einem Autodisplay angezeigt wird, z. B. über Android Auto oder DriveDeck</string>
-  <string name="morphe_change_form_factor_car_display_summary_off">Automotive-Layout wird auf Autodisplays nicht verwendet</string>
   <string name="morphe_change_form_factor_car_display_any_title">Auf jedem externen Display verwenden</string>
-  <string name="morphe_change_form_factor_car_display_any_summary_on">Jedes Display außer dem Telefondisplay wird als Autodisplay behandelt, einschließlich eines Fernsehers oder Monitors</string>
-  <string name="morphe_change_form_factor_car_display_any_summary_off">"Autodisplays werden über Android Auto, Displaynamen und den Auto-UI-Modus erkannt. Ab Android 15 gilt auch die Bildschirmspiegelung durch DriveDeck, Gearslip, graphene-auto oder MyCar als Autodisplay"</string>
   <string name="morphe_change_form_factor_car_display_hide_navigation_bar_title">Navigationsleiste auf Autodisplays automatisch ausblenden</string>
-  <string name="morphe_change_form_factor_car_display_hide_navigation_bar_summary_on">Die Navigationsleiste wird auf einem Autodisplay ausgeblendet, wenn sie eine Zeit lang nicht verwendet wird. Wischen Sie vom unteren Rand nach oben, um sie anzuzeigen</string>
-  <string name="morphe_change_form_factor_car_display_hide_navigation_bar_summary_off">Navigationsleiste wird auf Autodisplays immer angezeigt</string>
   <string name="morphe_change_form_factor_car_display_hide_navigation_bar_delay_title">Verzögerung des automatischen Ausblendens</string>
   <string name="morphe_change_form_factor_car_display_hide_navigation_bar_delay_summary">Wie lange die Navigationsleiste angezeigt bleibt, nachdem sie eingeblendet oder berührt wurde</string>
   <!-- layout.hide.ambientmode.ambientModePatch -->
@@ -1148,6 +1359,28 @@ Schlüsselwörter können beliebige Texte sein, die in Videotiteln angezeigt wer
   <string name="morphe_hide_stats_hidden_24h_reset_title">Zähler der letzten 24 Stunden zurücksetzen?</string>
   <string name="morphe_hide_stats_hidden_all_title">Ausgeblendete Videos, insgesamt</string>
   <string name="morphe_hide_stats_hidden_all_reset_title">Zähler für den gesamten Zeitraum zurücksetzen?</string>
+  <string name="morphe_unwatched_videos_screen_title">Nicht angesehene Videos</string>
+  <string name="morphe_unwatched_videos_screen_summary">Gesehene Videos filtern und festlegen, wo die Toolbar-Umschaltung angezeigt werden soll</string>
+  <string name="morphe_hide_watched_videos_title">Gesehene Videos ausblenden</string>
+  <string name="morphe_hide_watched_videos_summary">Videos ausblenden, deren Wiedergabefortschritt den ausgewählten Prozentsatz erreicht</string>
+  <string name="morphe_watched_video_percentage_title">Gesehener Prozentsatz</string>
+  <string name="morphe_watched_video_percentage_summary">Mindestfortschritt eines Videos, damit es als angesehen gilt</string>
+  <string name="morphe_unwatched_videos_button_title">Umschalter in der Symbolleiste anzeigen</string>
+  <string name="morphe_unwatched_videos_button_summary">Über die Symbolleiste zwischen allen Videos und nicht angesehenen Videos wechseln</string>
+  <string name="morphe_unwatched_videos_screens_title">Umschalter anzeigen und Filter aktivieren</string>
+  <string name="morphe_unwatched_videos_home_title">Startseite</string>
+  <string name="morphe_unwatched_videos_subscriptions_title">Abonnements</string>
+  <string name="morphe_unwatched_videos_search_title">Suchergebnisse</string>
+  <string name="morphe_unwatched_videos_channels_title">Kanalseiten</string>
+  <string name="morphe_unwatched_videos_about_category_title">Über nicht angesehene Videos</string>
+  <string name="morphe_unwatched_videos_about_summary">"Videos werden durch den Fortschrittsbalken ihres Vorschaubildes ausgeblendet
+Videos ohne Fortschrittsbalken werden immer angezeigt. Shorts, Playlists und Mixe werden niemals ausgeblendet
+Die ausgewählten Bildschirme werden gefiltert und zeigen den Toolbar-Schalter
+Der Toolbar-Schalter lädt die Seite neu. Nachdem Sie den Filter hier geändert haben, aktualisieren oder öffnen Sie eine Seite erneut, um sie wieder zu filtern"</string>
+  <string name="morphe_unwatched_videos_show_all">Alle Videos anzeigen</string>
+  <string name="morphe_unwatched_videos_chip">Ungesehen</string>
+  <string name="morphe_unwatched_videos_show_unwatched">Ungesehene Videos anzeigen</string>
+  <string name="morphe_unwatched_videos_refresh">Aktualisieren Sie diese Seite oder öffnen Sie sie erneut, um den Videofilter anzuwenden</string>
   <string name="morphe_hide_videos_by_duration_screen_title">Dauer-Filter</string>
   <string name="morphe_hide_videos_by_duration_screen_summary">Videos in Feeds und Suche ausblenden, die zu kurz oder zu lang sind</string>
   <string name="morphe_hide_videos_by_duration_about_summary">"Startseite / Abos / Suche werden gefiltert, um Videos nach ihrer Dauer auszublenden
@@ -2213,4 +2446,9 @@ Tippe hier, um OpenRouter.ai zu öffnen"</string>
   <string name="morphe_tablet">Tablet</string>
   <!-- 'Watch later' should be translated using the same localized wording YouTube displays for the playlist. -->
   <string name="morphe_watch_later">Später ansehen</string>
+  <string name="morphe_get_caption_cookies_loading">Untertitel-Cookies werden abgerufen…</string>
+  <string name="morphe_export_transcript_title">Transkript speichern</string>
+  <string name="morphe_export_transcript_saved">Transkript gespeichert</string>
+  <string name="morphe_export_transcript_error">Transkript konnte nicht gespeichert werden</string>
+  <string name="morphe_captions_about_community_ass_summary">ASS/SSA-Community-Tracks verwenden libass für erstellte Stile und Animationen. Ihr Layout folgt dem Skript und nicht den normalen Erscheinungsbild-Steuerungen. Fehlende Schriftarten können das Ergebnis verändern. Wenn die nativen Bibliotheken nicht geladen werden können, wie etwa bei einigen Root-Installationen, werden diese Tracks nicht aufgeführt.</string>
 </resources>

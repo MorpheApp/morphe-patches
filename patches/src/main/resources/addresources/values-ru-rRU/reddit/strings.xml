@@ -23,19 +23,19 @@ Second \"item\" text"</string>
   <string name="morphe_hide_post_ads_title">Скрыть рекламу в ленте</string>
   <!-- font.customFontPatch -->
   <string name="morphe_custom_font_title">Пользовательский шрифт</string>
-  <string name="morphe_custom_font_summary">Загрузить пользовательский файл шрифта TTF или OTF из указанного пути. Включение этой опции также отключает использование системного шрифта.</string>
+  <string name="morphe_custom_font_summary">Загрузить свой файл шрифта TTF или OTF из указанного пути. Включение этой опции также отключает использование системного шрифта</string>
   <string name="morphe_custom_font_failed_to_load">Не удалось загрузить шрифт. Выберите другой файл</string>
   <string name="morphe_custom_font_file_path_title">Файл пользовательского шрифта</string>
   <string name="morphe_custom_font_file_path_summary">Нажмите, чтобы выбрать файл шрифта TTF или OTF</string>
-  <string name="morphe_custom_font_invalid_file">Пожалуйста, выберите файл шрифта .ttf или .otf.</string>
-  <string name="morphe_custom_font_pick_file_first">Сначала выберите файл шрифта.</string>
-  <string name="morphe_custom_font_selected_font">Выбранный шрифт – %s</string>
+  <string name="morphe_custom_font_invalid_file">Выберите файл шрифта .ttf или .otf</string>
+  <string name="morphe_custom_font_pick_file_first">Сначала выберите файл шрифта</string>
+  <string name="morphe_custom_font_selected_font">Выбранный шрифт - %s</string>
   <!-- font.finerTextSizePatch -->
   <string name="morphe_finer_text_size_title">Более точная настройка размера текста</string>
   <string name="morphe_finer_text_size_summary">Настройки → Спец. возможности → Увеличение размера текста теперь работает с более точным шагом в диапазоне от 85% до 200%</string>
   <!-- font.forceSystemFontPatch -->
   <string name="morphe_force_system_font_title">Использовать системный шрифт</string>
-  <string name="morphe_force_system_font_summary">Использовать системный шрифт устройства вместо Reddit Sans или Roboto. Включение этой опции также отключает пользовательский шрифт.</string>
+  <string name="morphe_force_system_font_summary">Использовать системный шрифт устройства вместо Reddit Sans или Roboto. Включение этой опции также отключает свой шрифт</string>
   <!-- layout.answers.hideAnswersPreviewPatch -->
   <string name="morphe_hide_answers_preview_title">Скрыть предпросмотр ответов</string>
   <string name="morphe_hide_answers_preview_summary">Скрывает предпросмотр ответов Reddit в верхней части результатов поиска</string>
@@ -62,8 +62,11 @@ Second \"item\" text"</string>
   <string name="morphe_high_quality_avatars_title">Высокое качество аватаров</string>
   <string name="morphe_high_quality_avatars_summary">Отображать аватары пользователей в полном разрешении</string>
   <!-- layout.backtoexit.disableRefreshOnBackPatch -->
-  <string name="morphe_disable_refresh_on_back_title">Отключить обновление при возврате для выхода</string>
+  <string name="morphe_disable_refresh_on_back_title">Отключить обновление при нажатии \"Назад\" для выхода</string>
   <string name="morphe_disable_refresh_on_back_summary">Возврат на главной ленте больше не прокручивает страницу вверх и не перезагружает её. Нажмите \"Назад\" дважды, чтобы выйти из приложения</string>
+  <!-- layout.exithint.hideExitHintPatch -->
+  <string name="morphe_hide_exit_hint_title">Скрыть подсказку о выходе</string>
+  <string name="morphe_hide_exit_hint_summary">При возврате в ленту главной страницы больше не будет отображаться подсказка \"смахните еще раз для выхода\". Нажимайте кнопку назад дважды, чтобы покинуть приложение</string>
   <!-- layout.bottombar.disableBottomBarAutoHidePatch -->
   <string name="morphe_disable_bottom_bar_auto_hide_title">Оставлять панель видимой при прокрутке</string>
   <string name="morphe_disable_bottom_bar_auto_hide_summary">Оставляет нижнюю панель навигации видимой при прокрутке</string>
@@ -75,7 +78,7 @@ Second \"item\" text"</string>
   <string name="morphe_high_contrast_navigation_buttons_title">Высококонтрастные кнопки</string>
   <string name="morphe_high_contrast_navigation_buttons_summary">Отображает невыбранные кнопки панели навигации и верхние вкладки черным цветом в светлом режиме и белым в темном вместо серого</string>
   <!-- layout.collapseall.collapseAllCommentsPatch -->
-  <string name="morphe_collapse_all_comments_title">Кнопка «Свернуть все комментарии»</string>
+  <string name="morphe_collapse_all_comments_title">Кнопка \"Свернуть все комментарии\"</string>
   <string name="morphe_collapse_all_comments_summary">Показывает кнопку рядом с количеством комментариев к посту, которая сворачивает или разворачивает все комментарии</string>
   <string name="morphe_collapse_all_comments_button">Свернуть или развернуть все комментарии</string>
   <string name="morphe_collapse_all_comments_scope_title">Что сворачивает кнопка</string>
@@ -85,8 +88,8 @@ Second \"item\" text"</string>
   <!-- layout.commentflair.hideCommentFlairsAndBadgesPatch -->
   <string name="morphe_hide_comment_community_badges_title">Скрыть значки сообщества в комментариях</string>
   <string name="morphe_hide_comment_community_badges_summary">Скрывает значок достижений сообщества рядом с именами авторов комментариев</string>
-  <string name="morphe_hide_comment_user_flairs_title">Скрыть особенности пользователя в комментариях</string>
-  <string name="morphe_hide_comment_user_flairs_summary">Скрывает значок рядом с именами авторов комментариев</string>
+  <string name="morphe_hide_comment_user_flairs_title">Скрыть флейры пользователей в комментариях</string>
+  <string name="morphe_hide_comment_user_flairs_summary">Скрывает флейр рядом с именами авторов комментариев</string>
   <!-- layout.commentlines.colorizeCommentIndentLinesPatch -->
   <string name="morphe_colorize_comment_indent_lines_title">Раскрасить линии отступа комментариев</string>
   <string name="morphe_colorize_comment_indent_lines_summary">Присваивает каждому уровню ответов свой цвет линии, чтобы в длинных ветках было проще ориентироваться</string>
@@ -98,14 +101,14 @@ Second \"item\" text"</string>
   <string name="morphe_hide_communities_shelf_title">Скрыть блок сообществ</string>
   <string name="morphe_hide_communities_shelf_summary">Скрывает блок связанных или предлагаемых сообществ в сабреддитах</string>
   <!-- layout.communityhighlights.hideCommunityHighlightsPatch -->
-  <string name="morphe_hide_community_highlights_title">Скрыть основные моменты сообщества</string>
-  <string name="morphe_hide_community_highlights_summary">Скрывает раздел основных моментов сообщества в верхней части сабреддитов</string>
+  <string name="morphe_hide_community_highlights_title">Скрыть избранное сообщества</string>
+  <string name="morphe_hide_community_highlights_summary">Скрывает раздел избранного сообщества в верхней части сабреддитов</string>
   <!-- layout.communitymenu.hideCommunityMenuBadgePatch -->
   <string name="morphe_hide_community_menu_badge_title">Скрыть значок меню сообщества</string>
   <string name="morphe_hide_community_menu_badge_summary">Скрывает красную точку на кнопке меню сообщества в верхнем левом углу</string>
   <!-- layout.contenttypefilter.contentTypeFilterPatch -->
   <string name="morphe_content_type_filter_title">Фильтр по типу контента</string>
-  <string name="morphe_content_type_filter_summary">Показывать только один тип постов в лентах «Главная» и «Популярное». Страницы без подходящих постов сохраняют один пост, чтобы лента продолжала загружаться. Посты в классическом виде отображаются всегда. GIF считаются видео. Потяните вниз для обновления, чтобы применить</string>
+  <string name="morphe_content_type_filter_summary">Показывать только один тип постов в лентах \"Главная\" и \"Популярное\". Страницы без подходящих постов сохраняют один пост, чтобы лента продолжала загружаться. Посты в классическом виде отображаются всегда. GIF считаются видео. Потяните вниз для обновления, чтобы применить</string>
   <string name="morphe_content_type_filter_entry_all">Все посты</string>
   <string name="morphe_content_type_filter_entry_videos">Видео</string>
   <string name="morphe_content_type_filter_entry_images">Изображения</string>
@@ -115,8 +118,8 @@ Second \"item\" text"</string>
   <string name="morphe_copy_text_title">Скопировать текст</string>
   <string name="morphe_copy_text_summary">Позволяет выделять и копировать текст в постах и комментариях</string>
   <!-- layout.doubletap.doubleTapUpvotePatch -->
-  <string name="morphe_double_tap_upvote_title">Двойное нажатие для апвоута</string>
-  <string name="morphe_double_tap_upvote_summary">Дважды нажмите на пост в ленте, чтобы поставить апвоут. Одиночное нажатие открывает пост чуть позже, поэтому их можно отличить друг от друга</string>
+  <string name="morphe_double_tap_upvote_title">Двойное нажатие для голоса \"за\"</string>
+  <string name="morphe_double_tap_upvote_summary">Дважды нажмите на пост в ленте, чтобы проголосовать \"за\". Одиночное нажатие открывает пост чуть позже, поэтому их можно отличить друг от друга</string>
   <!-- layout.emojireply.commentEmojiReplyPatch -->
   <string name="morphe_comment_emoji_reply_title">Ответ эмодзи при долгом нажатии</string>
   <string name="morphe_comment_emoji_reply_summary">Нажмите и удерживайте комментарий, чтобы ответить эмодзи. Эмодзи будет опубликован сразу. Некоторые сообщества удаляют слишком короткие ответы</string>
@@ -136,7 +139,7 @@ Second \"item\" text"</string>
   <string name="morphe_flair_filters_remember_seen_summary">Запоминать флейры постов в ленте до закрытия приложения, чтобы выбирать фильтры флейров из них</string>
   <string name="morphe_flair_filters_seen_title">Выбрать увиденные флейры</string>
   <string name="morphe_flair_filters_seen_summary">Выберите фильтры флейров из флейров постов ленты</string>
-  <string name="morphe_flair_filters_seen_empty">Флейры пока не найдены. Включите «Запоминать просмотренные флейры» и пролистайте ленту</string>
+  <string name="morphe_flair_filters_seen_empty">Флейры пока не найдены. Включите \"Запоминать просмотренные флейры\" и пролистайте ленту</string>
   <!-- layout.flair.showFlairsInHomeFeedPatch -->
   <string name="morphe_show_flairs_in_home_feed_title">Показывать флейры в ленте \"Главная\"</string>
   <string name="morphe_show_flairs_in_home_feed_summary">Показывает значки флейров постов в ленте \"Главная\"</string>
@@ -144,6 +147,9 @@ Second \"item\" text"</string>
   <!-- layout.fullwidth.fullWidthFeedMediaPatch -->
   <string name="morphe_full_width_feed_media_title">Медиа в ленте во всю ширину</string>
   <string name="morphe_full_width_feed_media_summary">Показывает изображения и видео от края до края в ленте и в деталях поста, без боковых отступов и скруглённых углов</string>
+  <!-- layout.collapsedheaders.collapsedHeadersPatch -->
+  <string name="morphe_collapsed_page_headers_title">Свернутые заголовки страниц</string>
+  <string name="morphe_collapsed_page_headers_summary">Сообщества, пользовательские ленты и профили открываются со свернутым в верхнюю панель заголовком. Прокрутите вверх, чтобы показать его</string>
   <!-- layout.glassnav.glassNavigationBarPatch -->
   <string name="morphe_glass_navigation_bar_screen_summary_on">Включено</string>
   <string name="morphe_glass_navigation_bar_screen_summary_off">Выключено</string>
@@ -156,14 +162,14 @@ Second \"item\" text"</string>
   <string name="morphe_glass_navigation_bar_blur_title">Размытие</string>
   <string name="morphe_glass_navigation_bar_blur_summary">Насколько сильно размывается страница за панелью, когда эффект установлен на \"Матовое стекло\" (Android 12 и новее). При значении 0, а также в версиях до Android 12, панель просто окрашивается</string>
   <string name="morphe_glass_navigation_bar_color_title">Цветной</string>
-  <string name="morphe_glass_navigation_bar_color_entry_auto">Автоматически</string>
+  <string name="morphe_glass_navigation_bar_color_entry_auto">Авто</string>
   <string name="morphe_glass_navigation_bar_color_entry_light">Светлая</string>
   <string name="morphe_glass_navigation_bar_color_entry_dark">Тёмная</string>
   <string name="morphe_glass_navigation_bar_height_title">Высота</string>
   <string name="morphe_glass_navigation_bar_height_summary">Высота панели на телефонах</string>
-  <string name="morphe_glass_navigation_bar_label_beside_icon_title">Подпись рядом с иконкой</string>
-  <string name="morphe_glass_navigation_bar_label_beside_icon_summary_on">Выбранная кнопка шире, а её подпись находится рядом с иконкой</string>
-  <string name="morphe_glass_navigation_bar_label_beside_icon_summary_off">Подпись выбранной кнопки находится под иконкой</string>
+  <string name="morphe_glass_navigation_bar_label_beside_icon_title">Подпись рядом со значком</string>
+  <string name="morphe_glass_navigation_bar_label_beside_icon_summary_on">Выбранная кнопка шире, а её подпись находится рядом со значком</string>
+  <string name="morphe_glass_navigation_bar_label_beside_icon_summary_off">Подпись выбранной кнопки находится под значком</string>
   <string name="morphe_glass_navigation_bar_labels_selected_only_title">Только выбранная кнопка</string>
   <string name="morphe_glass_navigation_bar_labels_selected_only_summary_on">Подпись отображается только у выбранной кнопки</string>
   <string name="morphe_glass_navigation_bar_labels_selected_only_summary_off">Подписи отображаются у всех кнопок</string>
@@ -182,7 +188,7 @@ Second \"item\" text"</string>
   <string name="morphe_glass_navigation_bar_round_ends_summary_on">Края полностью закруглены</string>
   <string name="morphe_glass_navigation_bar_round_ends_summary_off">Края имеют закругленные углы</string>
   <string name="morphe_glass_navigation_bar_search_button_title">Кнопка поиска</string>
-  <string name="morphe_glass_navigation_bar_search_button_summary_on">Поиск представляет собой круглую кнопку рядом с навигационной панелью или под боковой панелью на планшетах. Чтобы поместить её внутрь панели, добавьте «Поиск» в разделе «Изменить навигационную панель»</string>
+  <string name="morphe_glass_navigation_bar_search_button_summary_on">Поиск представляет собой круглую кнопку рядом с навигационной панелью или под боковой панелью на планшетах. Чтобы поместить её внутрь панели, добавьте \"Поиск\" в разделе \"Изменить навигационную панель\"</string>
   <string name="morphe_glass_navigation_bar_search_button_summary_off">Поиск находится в верхней части главного экрана</string>
   <string name="morphe_glass_navigation_bar_search_button_label">Поиск</string>
   <string name="morphe_glass_navigation_bar_show_labels_title">Показывать подписи</string>
@@ -193,14 +199,14 @@ Second \"item\" text"</string>
   <string name="morphe_glass_navigation_bar_strength_entry_balanced">Сбалансированный</string>
   <string name="morphe_glass_navigation_bar_strength_entry_solid">Сплошной</string>
   <string name="morphe_glass_navigation_bar_style_title">Эффект</string>
-  <string name="morphe_glass_navigation_bar_style_entry_tinted">Оттеночный</string>
+  <string name="morphe_glass_navigation_bar_style_entry_tinted">Тонированный</string>
   <string name="morphe_glass_navigation_bar_style_entry_frosted">Матовое стекло</string>
-  <string name="morphe_glass_navigation_bar_top_tabs_title">Главные вкладки в верхней панели</string>
-  <string name="morphe_glass_navigation_bar_top_tabs_summary_on">Вкладки ленты «Главная» находятся в капсуле между меню и аватаром</string>
-  <string name="morphe_glass_navigation_bar_top_tabs_summary_off">Вкладки ленты «Главная» находятся под верхней панелью</string>
+  <string name="morphe_glass_navigation_bar_top_tabs_title">Вкладки главной ленты в верхней панели</string>
+  <string name="morphe_glass_navigation_bar_top_tabs_summary_on">Вкладки ленты \"Главная\" находятся в капсуле между меню и аватаром</string>
+  <string name="morphe_glass_navigation_bar_top_tabs_summary_off">Вкладки ленты \"Главная\" находятся под верхней панелью</string>
   <string name="morphe_glass_navigation_bar_top_tabs_glass_title">Стеклянные вкладки</string>
-  <string name="morphe_glass_navigation_bar_top_tabs_glass_summary_on">Вкладки «Главная» расположены на стеклянной капсуле с индикатором в виде таблетки на выбранной вкладке</string>
-  <string name="morphe_glass_navigation_bar_top_tabs_glass_summary_off">Вкладки «Главная» обычные, с линией под выбранной вкладкой</string>
+  <string name="morphe_glass_navigation_bar_top_tabs_glass_summary_on">Вкладки \"Главная\" расположены на стеклянной капсуле с индикатором в виде таблетки на выбранной вкладке</string>
+  <string name="morphe_glass_navigation_bar_top_tabs_glass_summary_off">Вкладки \"Главная\" обычные, с линией под выбранной вкладкой</string>
   <string name="morphe_glass_navigation_bar_top_tabs_height_title">Высота верхних вкладок</string>
   <string name="morphe_glass_navigation_bar_top_tabs_height_summary">Делает стеклянную панель вокруг вкладок главной страницы выше или ниже</string>
   <string name="morphe_glass_navigation_bar_top_tabs_width_title">Ширина верхних вкладок</string>
@@ -208,11 +214,11 @@ Second \"item\" text"</string>
   <string name="morphe_glass_navigation_bar_width_title">Ширина</string>
   <string name="morphe_glass_navigation_bar_width_summary">Ширина панели навигации и её кнопок на телефонах</string>
   <!-- layout.hidepost.alwaysShowHidePatch -->
-  <string name="morphe_always_show_hide_title">Всегда показывать «Скрыть»</string>
-  <string name="morphe_always_show_hide_summary">Показывает «Скрыть» в меню постов ленты, а также когда Reddit показывает варианты рекомендаций, такие как «Показывать меньше подобных постов»</string>
+  <string name="morphe_always_show_hide_title">Всегда показывать \"Скрыть\"</string>
+  <string name="morphe_always_show_hide_summary">Показывает \"Скрыть\" в меню постов ленты, а также когда Reddit показывает варианты рекомендаций, такие как \"Показывать меньше подобных постов\"</string>
   <!-- layout.interactive.hideInteractivePostsPatch -->
   <string name="morphe_hide_interactive_posts_title">Скрыть интерактивные публикации</string>
-  <string name="morphe_hide_interactive_posts_summary">Скрывает публикации игр и других интерактивных приложений из ленты главных и других рекомендуемых лент</string>
+  <string name="morphe_hide_interactive_posts_summary">Скрывает публикации с играми и другими интерактивными приложениями из главной и других рекомендуемых лент</string>
   <!-- layout.keywordfilter.keywordFiltersPatch -->
   <string name="morphe_keyword_filters_title">Фильтры по ключевым словам</string>
   <string name="morphe_keyword_filters_summary">Скрывать посты ленты, заголовок или текст которых соответствует регулярному выражению. Регистр не учитывается</string>
@@ -221,16 +227,16 @@ Second \"item\" text"</string>
   <string name="morphe_keyword_filters_invalid">Некорректное регулярное выражение: %s</string>
   <!-- layout.mediaheight.feedMediaMaxHeightPatch -->
   <string name="morphe_feed_media_max_height_title">Максимальная высота медиа в ленте</string>
-  <string name="morphe_feed_media_max_height_summary">Максимальная высота изображений, видео и галерей в ленте как кратное их ширине. Более высокие медиа обрезаются. 1.33 — значение по умолчанию в Reddit</string>
+  <string name="morphe_feed_media_max_height_summary">Максимальная высота изображений, видео и галерей в ленте как кратное их ширине. Более высокие медиа обрезаются. 1.33 - значение по умолчанию в Reddit</string>
   <!-- layout.mediaviewer.hideMediaViewerComponentsPatch -->
-  <string name="morphe_hide_join_conversation_button_title">Скрыть кнопку «Смотреть обсуждение»</string>
-  <string name="morphe_hide_join_conversation_button_summary">Скрывает кнопку «Смотреть обсуждение» в нижней части просмотрщика медиафайлов</string>
+  <string name="morphe_hide_join_conversation_button_title">Скрыть кнопку \"Смотреть обсуждение\"</string>
+  <string name="morphe_hide_join_conversation_button_summary">Скрывает кнопку \"Смотреть обсуждение\" в нижней части просмотрщика медиафайлов</string>
   <string name="morphe_hide_media_viewer_overlay_title">Скрывать наложение просмотрщика медиа</string>
   <string name="morphe_hide_media_viewer_overlay_summary">Скрывает заголовок, кнопки и элементы управления видео при открытии изображения или видео. Коснитесь медиафайла, чтобы показать их</string>
   <!-- layout.mediaviewer.keepMediaViewerInSubredditPatch -->
   <string name="morphe_keep_media_viewer_in_subreddit_title">Оставаться в сабреддите при просмотре медиа</string>
-  <string name="morphe_keep_media_viewer_in_subreddit_summary_on">При свайпе в полноэкранном режиме просмотра медиа отображаются только посты из сабреддита, в котором был открыт пост. В маленьких сабреддитах список заканчивается быстрее</string>
-  <string name="morphe_keep_media_viewer_in_subreddit_summary_off">При свайпе в полноэкранном режиме просмотра медиа могут отображаться посты из других сабреддитов</string>
+  <string name="morphe_keep_media_viewer_in_subreddit_summary_on">При смахивании в полноэкранном просмотре медиа показываются только посты из сабреддита, в котором был открыт пост. В небольших сабреддитах список заканчивается быстрее</string>
+  <string name="morphe_keep_media_viewer_in_subreddit_summary_off">При смахивании в полноэкранном просмотре медиа могут показываться посты из других сабреддитов</string>
   <!-- layout.mediaviewer.mediaViewerBlackBackgroundPatch -->
   <string name="morphe_media_viewer_black_background_title">Чёрный фон в просмотрщике медиафайлов</string>
   <string name="morphe_media_viewer_black_background_summary">Использует чёрный фон за изображениями и видео в просмотрщике медиафайлов вместо цвета фона темы</string>
@@ -238,8 +244,8 @@ Second \"item\" text"</string>
   <string name="morphe_media_viewer_fade_title">Сила затемнения в просмотрщике медиа</string>
   <string name="morphe_media_viewer_fade_summary">Сила тёмного затемнения за подписью при просмотре изображений и видео: от 0 (без затемнения) до 1 (по умолчанию Reddit)</string>
   <!-- layout.mediaviewer.swipeUpForCommentsPatch -->
-  <string name="morphe_swipe_up_for_comments_title">Свайп вверх для комментариев</string>
-  <string name="morphe_swipe_up_for_comments_summary">Свайп вверх в просмотрщике медиа открывает комментарии вместо следующего поста. Для перехода к следующему посту свайпайте в сторону</string>
+  <string name="morphe_swipe_up_for_comments_title">Смахивание вверх для комментариев</string>
+  <string name="morphe_swipe_up_for_comments_summary">Смахивание вверх в просмотрщике медиа открывает комментарии вместо следующего поста. Для перехода к следующему посту смахивайте в сторону</string>
   <!-- layout.modern.disableModernHomePatch -->
   <string name="morphe_disable_modern_home_title">Отключить современный интерфейс главного экрана</string>
   <!-- layout.modern.hideHomeTabsPatch -->
@@ -250,19 +256,19 @@ Second \"item\" text"</string>
   <string name="morphe_hide_popular_tab_title">Скрыть вкладку \"Популярное\"</string>
   <string name="morphe_hide_popular_tab_summary">Скрывает вкладку \"Популярное\" в ленте главной страницы</string>
   <!-- layout.modern.homeFeedTabsPatch -->
-  <string name="morphe_disable_home_feed_swipe_title">Выключить свайп главной ленты</string>
-  <string name="morphe_disable_home_feed_swipe_summary">Переключайте вкладки ленты главного экрана только нажатием, а не свайпами в стороны</string>
+  <string name="morphe_disable_home_feed_swipe_title">Отключить смахивание в главной ленте</string>
+  <string name="morphe_disable_home_feed_swipe_summary">Переключать вкладки главной ленты только нажатием, а не смахиванием в стороны</string>
   <string name="morphe_home_feed_tabs_title">Вкладки ленты главного экрана</string>
-  <string name="morphe_home_feed_tabs_summary">Показывает вкладки \"Для вас\", \"Подписки\" и \"Популярное\" в ленте на главной странице и позволяет переключаться между ними с помощью свайпа. Для работы вкладки \"Подписки\" необходимо войти в аккаунт</string>
+  <string name="morphe_home_feed_tabs_summary">Показывает вкладки \"Для вас\", \"Подписки\" и \"Популярное\" в главной ленте и позволяет переключаться между ними смахиванием. Для вкладки \"Подписки\" нужно войти в аккаунт</string>
   <!-- layout.navigation.hideNavigationButtonsPatch -->
   <string name="morphe_navigation_bar_profile_button_title">Кнопка профиля в верхней панели</string>
-  <string name="morphe_navigation_bar_profile_button_summary_on">Вкладка «Вы» удалена из панели навигации. Нажмите на иконку профиля в верхней панели, чтобы открыть её</string>
-  <string name="morphe_navigation_bar_profile_button_summary_off">Удаляет вкладку «Вы» из панели навигации и отображает её в виде иконки в верхней панели</string>
+  <string name="morphe_navigation_bar_profile_button_summary_on">Вкладка \"Вы\" убрана из панели навигации. Чтобы открыть её, нажмите на значок профиля на верхней панели</string>
+  <string name="morphe_navigation_bar_profile_button_summary_off">Убирает вкладку \"Вы\" из панели навигации и показывает её значком на верхней панели</string>
   <string name="morphe_navigation_bar_shortcut_chat">Чат</string>
   <string name="morphe_navigation_bar_shortcut_chat_editor">Чат (ярлык)</string>
   <string name="morphe_navigation_bar_shortcut_custom_feed_hint">Или вставьте ссылку на пользовательскую ленту</string>
-  <string name="morphe_navigation_bar_shortcut_custom_feed">Кастомная лента</string>
-  <string name="morphe_navigation_bar_shortcut_custom_feed_empty">Ваши пользовательские ленты появятся здесь после того, как вы один раз откроете «Пользовательские ленты» в боковом меню Reddit. Вы также можете вставить ссылку на ленту, например, reddit.com/user/name/m/feed.</string>
+  <string name="morphe_navigation_bar_shortcut_custom_feed">Своя лента</string>
+  <string name="morphe_navigation_bar_shortcut_custom_feed_empty">Ваши пользовательские ленты появятся здесь после того, как вы один раз откроете \"Пользовательские ленты\" в боковом меню Reddit. Вы также можете вставить ссылку на ленту, например, reddit.com/user/name/m/feed.</string>
   <string name="morphe_navigation_bar_shortcut_custom_feed_forget">Удалить из списка</string>
   <string name="morphe_navigation_bar_shortcut_drafts">Черновики</string>
   <string name="morphe_navigation_bar_shortcut_explore">Навигатор</string>
@@ -286,12 +292,12 @@ Second \"item\" text"</string>
   <string name="morphe_navigation_bar_tab_profile">Профиль</string>
   <string name="morphe_navigation_bar_tab_search">Поиск</string>
   <string name="morphe_navigation_bar_tabs_title">Редактировать панель навигации</string>
-  <string name="morphe_navigation_bar_tabs_dialog_summary_profile">Перетаскивайте для изменения порядка. «Главную» нельзя удалить. Если удалить вкладку «Вы», она отобразится в виде иконки в верхней панели. Изменения вступят в силу после перезапуска Reddit.</string>
-  <string name="morphe_navigation_bar_tabs_dialog_summary">Перетаскивайте для изменения порядка. «Главная» и «Вы» нельзя удалить. Изменения вступят в силу после перезапуска Reddit.</string>
+  <string name="morphe_navigation_bar_tabs_dialog_summary_profile">Перетаскивайте, чтобы изменить порядок. Вкладку \"Главная\" удалить нельзя. Если удалить вкладку \"Вы\", она будет показана значком на верхней панели. Изменения вступят в силу после перезапуска Reddit.</string>
+  <string name="morphe_navigation_bar_tabs_dialog_summary">Перетаскивайте, чтобы изменить порядок. Вкладки \"Главная\" и \"Вы\" удалить нельзя. Изменения вступят в силу после перезапуска Reddit.</string>
   <string name="morphe_navigation_bar_tabs_full">Панель вмещает до %d кнопок. Удалите одну, чтобы добавить другую.</string>
   <string name="morphe_navigation_bar_tabs_removed">Удалено</string>
   <string name="morphe_subreddit_create_button_title">Кнопка \"Создать\" в сообществах</string>
-  <string name="morphe_subreddit_create_button_summary">Показывает кнопку создания поста в сообществах, если пункт «Создать» удален из панели навигации</string>
+  <string name="morphe_subreddit_create_button_summary">Показывает кнопку создания поста в сообществах, если пункт \"Создать\" удален из панели навигации</string>
   <string name="morphe_subreddit_create_button_label">Создать пост</string>
   <string name="morphe_subreddit_create_button_description">Создать пост в r/%s</string>
   <!-- layout.peoplealsosearchfor.hidePeopleAlsoSearchForSectionPatch -->
@@ -299,34 +305,34 @@ Second \"item\" text"</string>
   <string name="morphe_hide_people_also_search_for_section_summary">Скрывает раздел \"Люди также ищут\" из результатов поиска</string>
   <!-- layout.playbackspeed.videoPlaybackSpeedPatch -->
   <string name="morphe_video_playback_speed_controls_title">Скорость воспроизведения видео</string>
-  <string name="morphe_video_playback_speed_controls_summary">Добавляет элементы управления скоростью воспроизведения Reddit (от 0.5× до 2×) в полноэкранный видеоплеер</string>
+  <string name="morphe_video_playback_speed_controls_summary">Добавляет элементы управления скоростью воспроизведения Reddit (от 0.5× до 2×) в полноэкранный видеопроигрыватель</string>
   <string name="morphe_video_playback_speed_controls_entry_default">По умолчанию</string>
   <string name="morphe_video_playback_speed_controls_entry_menu">Меню</string>
   <string name="morphe_video_playback_speed_controls_entry_menu_and_hold">Меню и удержание для ускорения</string>
   <!-- layout.post.customizePostLayoutPatch -->
   <string name="morphe_flip_post_action_bar_title">Перевернуть панель действий поста</string>
-  <string name="morphe_flip_post_action_bar_summary">Перемещает кнопки голосования и комментариев постов в правую сторону, а кнопки кросспостинга и «Поделиться» — в левую</string>
+  <string name="morphe_flip_post_action_bar_summary">Перемещает кнопки голосования и комментариев постов в правую сторону, а кнопки кросспостинга и \"Поделиться\" - в левую</string>
   <string name="morphe_swap_post_vote_comment_buttons_title">Поменять местами кнопки голосования и комментариев</string>
   <string name="morphe_swap_post_vote_comment_buttons_summary">Показывает кнопку комментариев постов перед кнопками голосования</string>
   <string name="morphe_view_count_title">Счётчик просмотров постов</string>
-  <string name="morphe_view_count_summary">Ограничение: Опция «Показать» работает только в том случае, если ответ API содержит количество просмотров</string>
+  <string name="morphe_view_count_summary">Ограничение: Опция \"Показать\" работает только в том случае, если ответ API содержит количество просмотров</string>
   <string name="morphe_view_count_entry_default">По умолчанию</string>
   <string name="morphe_view_count_entry_show">Показать</string>
   <string name="morphe_view_count_entry_hide">Скрыть</string>
   <string name="morphe_hide_feed_post_username_title">Скрыть имена пользователей в лентах новостей</string>
-  <string name="morphe_hide_feed_post_username_summary">Скрывает имя пользователя и дату публикации в заголовке сообщений в ленте</string>
+  <string name="morphe_hide_feed_post_username_summary">Скрывает имя пользователя и возраст поста в заголовках постов в лентах</string>
   <string name="morphe_hide_feed_post_user_avatar_title">Скрыть аватары пользователей в лентах</string>
   <string name="morphe_hide_feed_post_user_avatar_summary">Скрывает аватар пользователя в заголовке постов в лентах</string>
-  <string name="morphe_hide_feed_post_subreddit_icon_title">Скрыть иконки сабреддитов в лентах</string>
-  <string name="morphe_hide_feed_post_subreddit_icon_summary">Скрывает иконку сабреддита в заголовке постов в лентах новостей</string>
+  <string name="morphe_hide_feed_post_subreddit_icon_title">Скрыть значки сабреддитов в лентах</string>
+  <string name="morphe_hide_feed_post_subreddit_icon_summary">Скрывает значок сабреддита в заголовках постов в лентах</string>
   <string name="morphe_hide_feed_post_mod_badge_title">Скрыть значки модераторов в лентах новостей</string>
   <string name="morphe_hide_feed_post_mod_badge_summary">Скрывает значки модераторов и администраторов в заголовке постов в лентах новостей</string>
-  <string name="morphe_hide_feed_post_header_title">Скрыть заголовок поста в лентах новостей сабреддитов</string>
+  <string name="morphe_hide_feed_post_header_title">Скрыть заголовок поста в лентах сабреддитов</string>
   <string name="morphe_hide_feed_post_header_summary">Скрывает весь заголовок, включая кнопку меню, в постах, где отображается автор, например, в лентах сабреддитов</string>
   <!-- layout.postbuttons.hidePostButtonsPatch -->
   <string name="morphe_hide_post_award_button_title">Скрыть кнопку \"Награда\"</string>
   <string name="morphe_hide_post_award_button_summary">Скрывает кнопку наград в постах и комментариях</string>
-  <string name="morphe_hide_post_join_button_title">Скрыть кнопку \"Присоединиться\"</string>
+  <string name="morphe_hide_post_join_button_title">Скрыть кнопку \"Спонсировать\"</string>
   <string name="morphe_hide_post_mod_button_title">Скрыть кнопку модератора</string>
   <string name="morphe_hide_post_repost_button_title">Скрыть кнопку \"Репост\"</string>
   <string name="morphe_hide_post_share_button_title">Скрыть кнопку \"Поделиться\"</string>
@@ -337,8 +343,8 @@ Second \"item\" text"</string>
   <string name="morphe_hide_post_vote_count_title">Скрыть количество голосов</string>
   <string name="morphe_hide_post_vote_count_summary">Скрывает оценку между кнопками \"За\" и \"Против\" в публикациях и комментариях</string>
   <!-- layout.postswipe.disablePostDetailSwipePatch -->
-  <string name="morphe_disable_post_detail_swipe_title">Выключить свайп в деталях поста</string>
-  <string name="morphe_disable_post_detail_swipe_summary">Свайп в стороны в посте больше не открывает следующий или предыдущий пост</string>
+  <string name="morphe_disable_post_detail_swipe_title">Отключить смахивание в открытом посте</string>
+  <string name="morphe_disable_post_detail_swipe_summary">Смахивание в стороны внутри поста больше не открывает следующий или предыдущий пост</string>
   <!-- layout.profile.searchHiddenProfilesPatch -->
   <string name="morphe_search_hidden_profiles_title">Поиск скрытых профилей</string>
   <string name="morphe_search_hidden_profiles_summary">Позволяет поиску по профилям находить посты пользователей, которые скрывают свои публикации или комментарии</string>
@@ -347,7 +353,7 @@ Second \"item\" text"</string>
   <string name="morphe_hide_related_posts_section_summary">Скрывает раздел \"Похожие публикации\" под комментариями к посту</string>
   <!-- layout.reply.fullScreenReplyPatch -->
   <string name="morphe_full_screen_reply_title">Полноэкранный ответ</string>
-  <string name="morphe_full_screen_reply_summary">Ответы открываются в старом полноэкранном редакторе, в котором отображается комментарий, на который вы отвечаете. Нажмите «Цитировать» под ним, чтобы процитировать весь комментарий, или выберите его часть, чтобы процитировать только её. Обрезка изображений там недоступна</string>
+  <string name="morphe_full_screen_reply_summary">Ответы открываются в старом полноэкранном редакторе, в котором отображается комментарий, на который вы отвечаете. Нажмите \"Цитировать\" под ним, чтобы процитировать весь комментарий, или выберите его часть, чтобы процитировать только её. Обрезка изображений там недоступна</string>
   <!-- layout.quickbuttons.quickButtonsPatch -->
   <string name="morphe_quick_button_1_title">Первая кнопка быстрого доступа</string>
   <string name="morphe_quick_button_1_summary">Первая из двух кнопок после кнопки комментария, которая в приложении отвечает за репост</string>
@@ -368,21 +374,25 @@ Second \"item\" text"</string>
   <string name="morphe_disable_screenshot_popup_summary">Отключает всплывающее окно, которое появляется при создании снимка экрана</string>
   <!-- layout.sidebar.customFeedsSidebarRowPatch -->
   <string name="morphe_custom_feeds_sidebar_row_title">Показывать пользовательские ленты отдельной строкой</string>
-  <string name="morphe_custom_feeds_sidebar_row_summary">Переносит пользовательские ленты из раздела «Сообщества» в отдельную строку над «Избранным»</string>
+  <string name="morphe_custom_feeds_sidebar_row_summary">Переносит пользовательские ленты из раздела \"Сообщества\" в отдельную строку над \"Избранным\"</string>
+  <string name="morphe_custom_feeds_sidebar_section_title">Показывать пользовательские ленты в отдельном разделе</string>
+  <string name="morphe_custom_feeds_sidebar_section_summary">Переносит пользовательские ленты из раздела \"Сообщества\" в отдельный сворачиваемый раздел над \"Избранным\", с отдельной строкой для каждой из ваших пользовательских лент. Откройте \"Пользовательские ленты\" один раз, чтобы заполнить список</string>
   <!-- layout.sidebar.hideSidebarComponentsPatch -->
-  <string name="morphe_hide_about_shelf_title">Скрыть полку \"О проекте\"</string>
-  <string name="morphe_hide_discover_communities_shelf_title">Скрыть секцию \"Поиск сообществ\"</string>
-  <string name="morphe_hide_games_on_reddit_shelf_title">Скрыть секцию \"Игры на Reddit\"</string>
-  <string name="morphe_hide_latest_shelf_title">Скрыть секцию \"Последнее\"</string>
-  <string name="morphe_hide_popular_shelf_title">Скрыть секцию \"Популярное\"</string>
-  <string name="morphe_hide_recently_visited_shelf_title">Скрыть секцию \"Недавно посещенные\"</string>
-  <string name="morphe_hide_reddit_pro_shelf_title">Скрыть секцию \"Reddit Pro\"</string>
-  <string name="morphe_hide_resources_shelf_title">Скрыть полку \"Ресурсы\"</string>
-  <string name="morphe_hide_start_a_community_shelf_title">Скрыть секцию \"Создать сообщество\"</string>
+  <string name="morphe_hide_about_shelf_title">Скрыть раздел \"О сообществе\"</string>
+  <string name="morphe_hide_discover_communities_shelf_title">Скрыть раздел \"Поиск сообществ\"</string>
+  <string name="morphe_hide_games_on_reddit_shelf_title">Скрыть раздел \"Игры на Reddit\"</string>
+  <string name="morphe_hide_latest_shelf_title">Скрыть раздел \"Последнее\"</string>
+  <string name="morphe_hide_popular_shelf_title">Скрыть раздел \"Популярное\"</string>
+  <string name="morphe_hide_recently_visited_shelf_title">Скрыть раздел \"Недавно посещенные\"</string>
+  <string name="morphe_hide_reddit_pro_shelf_title">Скрыть раздел \"Reddit Pro\"</string>
+  <string name="morphe_hide_resources_shelf_title">Скрыть раздел \"Ресурсы\"</string>
+  <string name="morphe_hide_start_a_community_shelf_title">Скрыть раздел \"Создать сообщество\"</string>
   <!-- layout.sidebar.settingsInSidebarPatch -->
   <string name="morphe_settings_in_sidebar_title">Показать настройки Morphe</string>
   <string name="morphe_settings_in_sidebar_summary">Показывает настройки Morphe в верхней части боковой панели</string>
   <!-- layout.sidepanel.postSidePanelPatch -->
+  <string name="morphe_post_bottom_sheet_title">Нижняя панель поста</string>
+  <string name="morphe_post_bottom_sheet_summary">На узких экранах посты открываются в панели поверх ленты. Чтобы закрыть пост, смахните вниз в верхней части поста или нажмите на ленту</string>
   <string name="morphe_post_side_panel_title">Боковая панель поста</string>
   <string name="morphe_post_side_panel_summary">На широких экранах планшетов посты открываются в панели рядом с лентой</string>
   <string name="morphe_post_side_panel_dim_title">Затемнение ленты</string>
@@ -407,16 +417,16 @@ Second \"item\" text"</string>
   <string name="morphe_see_through_status_bar_title">Прозрачная строка состояния</string>
   <string name="morphe_see_through_status_bar_summary">Лента главной страницы прокручивается вверх под строку состояния и плавно в нее переходит. Только для телефонного макета</string>
   <!-- layout.subredditdialog.removeSubRedditDialogPatch -->
-  <string name="morphe_remove_mature_post_dialog_title">Диалог удаления поста с пометкой \"для взрослых\"</string>
+  <string name="morphe_remove_mature_post_dialog_title">Убрать окно о контенте для взрослых</string>
   <string name="morphe_remove_mature_post_dialog_summary">Автоматически принимает предупреждение о контенте для взрослых при открытии поста 18+. Требуется, чтобы контент для взрослых был разрешен в настройках Reddit</string>
   <string name="morphe_remove_notification_dialog_title">Удалить диалоговое окно предложения уведомлений</string>
   <string name="morphe_remove_notification_dialog_summary">Автоматически закрывает диалоговое окно с предложением уведомления при посещении сабреддита</string>
-  <string name="morphe_permanently_disable_nsfw_title">Безвозвратно отключить контент NSFW</string>
+  <string name="morphe_permanently_disable_nsfw_title">Отключить NSFW-контент навсегда</string>
   <string name="morphe_permanently_disable_nsfw_summary">Отключает контент NSFW и результаты поиска NSFW для всех аккаунтов и анонимного просмотра. Это действие нельзя отменить</string>
   <string name="morphe_permanently_disable_nsfw_user_dialog_message">"Контент NSFW и результаты поиска NSFW будут отключены для всех аккаунтов и анонимного просмотра.
 
 Эту настройку нельзя изменить в приложении. Отменить действие можно только путем очистки данных приложения."</string>
-  <string name="morphe_nsfw_blocked_title">Контент NSFW отключен безвозвратно</string>
+  <string name="morphe_nsfw_blocked_title">NSFW-контент отключён навсегда</string>
   <string name="morphe_nsfw_blocked_message">Этот контент недоступен, так как контент NSFW отключен безвозвратно.</string>
   <string name="morphe_remove_nsfw_dialog_title">Удалить диалоговое окно предупреждения о NSFW</string>
   <string name="morphe_remove_nsfw_dialog_summary">Автоматически принимает предупреждение о контенте для взрослых при посещении сабреддита</string>
@@ -458,9 +468,9 @@ Second \"item\" text"</string>
   <string name="morphe_theme_entry_light_orange">Светло-оранжевый</string>
   <string name="morphe_theme_entry_light_red">Светло-красный</string>
   <string name="morphe_theme_accent_title">Акцентный цвет</string>
-  <string name="morphe_theme_accent_summary">Ссылки, выделения, апвоуты и закрашенные кнопки</string>
+  <string name="morphe_theme_accent_summary">Ссылки, выделения, голоса \"за\" и закрашенные кнопки</string>
   <string name="morphe_theme_accent_color_title">Пользовательский акцентный цвет</string>
-  <string name="morphe_theme_accent_color_summary">Цвет ссылок, выделений, оранжевого цвета лайков и заполненных кнопок</string>
+  <string name="morphe_theme_accent_color_summary">Цвет ссылок, выделений, оранжевых голосов \"за\" и закрашенных кнопок</string>
   <string name="morphe_theme_dark_title">Темная тема: основной фон</string>
   <string name="morphe_theme_dark_summary">За лентами, постами и комментариями</string>
   <string name="morphe_theme_dark_color_title">Пользовательский тёмный фон</string>
@@ -480,8 +490,8 @@ Second \"item\" text"</string>
   <string name="morphe_theme_logo_title">Раскрасить логотип Reddit</string>
   <string name="morphe_theme_logo_summary">В логотипе Reddit вместо оранжевого используется акцентный цвет. При использовании пользовательского акцентного цвета используется основной цвет ваших обоев</string>
   <!-- layout.trending.hideTrendingShelvesPatch -->
-  <string name="morphe_hide_trending_shelves_title">Скрыть полки \"В тренде\"</string>
-  <string name="morphe_hide_trending_shelves_summary">Скрывает полки \"В тренде\" из ленты и предложений поиска</string>
+  <string name="morphe_hide_trending_shelves_title">Скрыть разделы \"В тренде\"</string>
+  <string name="morphe_hide_trending_shelves_summary">Скрывает разделы \"В тренде\" из ленты и поисковых подсказок</string>
   <!-- layout.videopip.videoPipPatch -->
   <string name="morphe_video_pip_title">Картинка в картинке</string>
   <string name="morphe_video_pip_summary_on">При выходе из приложения во время воспроизведения полноэкранного видео оно откроется в маленьком окне</string>
@@ -491,13 +501,16 @@ Second \"item\" text"</string>
   <string name="morphe_video_background_playback_summary_off">Полноэкранные видео останавливаются при выходе из приложения</string>
   <string name="morphe_video_pip_skip_nsfw_title">Пропускать NSFW-видео</string>
   <string name="morphe_video_pip_skip_nsfw_summary_on">NSFW-видео ставятся на паузу как обычно: без маленького окна и фонового воспроизведения</string>
-  <string name="morphe_video_pip_skip_nsfw_summary_off">Для NSFW-видео также используются режим «картинка в картинке» и фоновое воспроизведение</string>
+  <string name="morphe_video_pip_skip_nsfw_summary_off">Для NSFW-видео также используются режим \"картинка в картинке\" и фоновое воспроизведение</string>
   <string name="morphe_video_background_channel">Фоновое видео</string>
   <string name="morphe_video_background_title">Воспроизведение в фоновом режиме</string>
   <string name="morphe_video_background_text">Нажмите, чтобы вернуться к видео</string>
   <string name="morphe_video_background_pause">Пауза</string>
   <!-- layout.videosforyou.hideVideosForYouShelfPatch -->
-  <string name="morphe_hide_videos_for_you_shelf_title">Скрыть секцию \"Видео для вас\"</string>
+  <string name="morphe_hide_videos_for_you_shelf_title">Скрыть раздел \"Видео для вас\"</string>
+  <!-- layout.volumekeys.volumeKeyNavigationPatch -->
+  <string name="morphe_volume_key_navigation_title">Навигация клавишами громкости</string>
+  <string name="morphe_volume_key_navigation_summary">В лентах клавиша уменьшения громкости переключает на следующий пост, а увеличения - на предыдущий. На странице поста клавиши позволяют перемещаться между комментариями верхнего уровня и изменять громкость при воспроизведении аудио или видео</string>
   <!-- misc.appicon.appIconPatch -->
   <string name="morphe_app_icon_choose_title">Выберите значок приложения</string>
   <string name="morphe_app_icon_default">По умолчанию</string>
@@ -511,12 +524,12 @@ Second \"item\" text"</string>
   <!-- misc.downloadall.downloadAllFromGalleryPatch -->
   <string name="morphe_download_all_dialog_message">Сохранить только текущий объект или все объекты из галереи?</string>
   <string name="morphe_download_all_all">Все %s</string>
-  <string name="morphe_download_all_done">%s сохраненные предметы</string>
+  <string name="morphe_download_all_done">Сохранено объектов: %s</string>
   <string name="morphe_download_all_failed">Не удалось загрузить галерею</string>
   <string name="morphe_download_all_from_gallery_title">Скачать всё из галереи</string>
-  <string name="morphe_download_all_from_gallery_summary">Когда вы нажимаете «Загрузить» в посте-галерее в меню «Поделиться», выберите, что сохранить: только текущий объект или все объекты из галереи</string>
+  <string name="morphe_download_all_from_gallery_summary">Когда вы нажимаете \"Загрузить\" в посте-галерее в меню \"Поделиться\", выберите, что сохранить: только текущий объект или все объекты из галереи</string>
   <string name="morphe_download_all_partial">Сохранено %1$s из %2$s объектов</string>
-  <string name="morphe_download_all_started">Загрузка %s предметов</string>
+  <string name="morphe_download_all_started">Загрузка объектов: %s</string>
   <string name="morphe_download_all_this_one">Только этот</string>
   <!-- misc.downloadlocation.downloadLocationPatch -->
   <string name="morphe_download_location_title">Папка для загрузки</string>
@@ -539,14 +552,14 @@ Second \"item\" text"</string>
   <string name="morphe_download_location_pattern_title">Имя файла</string>
   <string name="morphe_download_location_pattern_hint">Имя файла по умолчанию в Reddit</string>
   <string name="morphe_download_location_pattern_default">Имена файлов по умолчанию в Reddit</string>
-  <string name="morphe_download_location_pattern_help">Нажмите на токен для вставки. Символ / создаёт подпапку. Неизвестные значения заменяются на «unknown»</string>
+  <string name="morphe_download_location_pattern_help">Нажмите на токен для вставки. Символ / создаёт подпапку. Неизвестные значения заменяются на \"unknown\"</string>
   <string name="morphe_download_location_reset_confirm">Сбросить расположение для загрузки всех аккаунтов на стандартное значение в Reddit?</string>
   <string name="morphe_download_location_save_failed">Не удалось сохранить в указанное расположение. Сохранено в стандартную папку Reddit</string>
   <string name="morphe_download_location_subfolder_hint">Подпапка</string>
   <string name="morphe_download_location_subfolder_tree_hint">Добавлять подпапки с помощью / в имени файла</string>
   <string name="morphe_download_location_summary_folder">Папка: %s</string>
   <string name="morphe_download_location_summary_pattern">Имя файла: %s</string>
-  <string name="morphe_download_location_uses_all_summary">Использует «Все аккаунты»</string>
+  <string name="morphe_download_location_uses_all_summary">Использует \"Все аккаунты\"</string>
   <string name="morphe_download_location_video_failed">Не удалось сохранить загруженное видео</string>
   <!-- misc.openlink.openLinksDirectlyPatch -->
   <string name="morphe_open_links_directly_title">Открывать ссылки напрямую</string>
@@ -562,7 +575,7 @@ Second \"item\" text"</string>
   <string name="morphe_share_link_domain_entry_custom">Пользовательское</string>
   <!-- misc.privatebrowsing.privateBrowsingModePatch -->
   <string name="morphe_private_browsing_mode_title">Режим приватного просмотра</string>
-  <string name="morphe_private_browsing_mode_summary">Определяет, будет ли переключатель аккаунтов предлагать «Анонимный просмотр» или «Инкогнито»</string>
+  <string name="morphe_private_browsing_mode_summary">Определяет, будет ли переключатель аккаунтов предлагать \"Анонимный просмотр\" или \"Инкогнито\"</string>
   <string name="morphe_private_browsing_mode_entry_default">По умолчанию</string>
   <string name="morphe_private_browsing_mode_entry_anonymous_browsing">Анонимный просмотр</string>
   <string name="morphe_private_browsing_mode_entry_incognito">Инкогнито</string>
@@ -576,28 +589,28 @@ Second \"item\" text"</string>
   <string name="morphe_screen_filters_title">Фильтры</string>
   <string name="morphe_about_summary">Версия и официальные ссылки</string>
   <string name="morphe_ads_screen_summary">Реклама в ленте и комментариях</string>
-  <string name="morphe_app_downgrade_dialog_message">"Эта установка Reddit была понижена с &lt;b&gt;%1$s&lt;/b&gt; до &lt;b&gt;%2$s&lt;/b&gt;
+  <string name="morphe_app_downgrade_dialog_message">"Reddit был понижен с версии &lt;b&gt;%1$s&lt;/b&gt; до &lt;b&gt;%2$s&lt;/b&gt;
 &lt;br/&gt;&lt;br/&gt;
-Данные программы по более поздней версии не работают с более старыми версиями, и приложение может работать неправильно.
+Данные приложения от более новой версии не подходят старым версиям, поэтому приложение может работать неправильно.
 &lt;br/&gt;&lt;br/&gt;
-Чтобы использовать более старую версию, необходимо &lt;b&gt;деинсталлировать&lt;/b&gt; Reddit, а затем установите более старую версию."</string>
-  <string name="morphe_app_downgrade_dialog_open_app_info">Open app info</string>
+Чтобы использовать старую версию, нужно &lt;b&gt;удалить&lt;/b&gt; Reddit, а затем установить старую версию."</string>
+  <string name="morphe_app_downgrade_dialog_open_app_info">Открыть сведения о приложении</string>
   <string name="morphe_app_downgrade_dialog_title">Понижение версии не поддерживается</string>
   <string name="morphe_comments_screen_title">Комментарии</string>
   <string name="morphe_comments_screen_summary">Боты, флейры, сворачивание и линии отступа</string>
   <string name="morphe_feed_screen_title">Лента</string>
-  <string name="morphe_feed_screen_summary">Вкладки главной страницы, обновление, отображение, полки, фильтры и поиск</string>
+  <string name="morphe_feed_screen_summary">Вкладки главной ленты, обновление, отображение, разделы, фильтры и поиск</string>
   <string name="morphe_feed_section_display_title">Отображение</string>
   <string name="morphe_feed_section_refresh_title">Обновление и прокрутка</string>
   <string name="morphe_feed_section_search_title">Поиск</string>
-  <string name="morphe_feed_section_shelves_title">Полки и избранное</string>
-  <string name="morphe_feed_section_tabs_title">Вкладки \"Главная\"</string>
-  <string name="morphe_general_screen_summary">Тема, шрифты, иконка приложения, экран и всплывающие окна</string>
+  <string name="morphe_feed_section_shelves_title">Разделы и подборки</string>
+  <string name="morphe_feed_section_tabs_title">Вкладки на \"Главной\"</string>
+  <string name="morphe_general_screen_summary">Тема, шрифты, значок приложения, экран и всплывающие окна</string>
   <string name="morphe_general_title">Общие</string>
   <string name="morphe_general_section_screen_title">Экран</string>
   <string name="morphe_general_section_popups_banners_title">Всплывающие окна и баннеры</string>
   <string name="morphe_general_section_theme_fonts_title">Тема и шрифты</string>
-  <string name="morphe_google_signin_not_available_toast">Вход через Google недоступен. Используйте электронную почту для входа.</string>
+  <string name="morphe_google_signin_not_available_toast">Вход через Google недоступен. Используйте для входа электронную почту</string>
   <string name="morphe_layout_media_viewer_title">Просмотр медиа</string>
   <string name="morphe_media_screen_title">Медиа</string>
   <string name="morphe_media_screen_summary">Просмотр медиа, видео и загрузки</string>
@@ -611,7 +624,7 @@ Second \"item\" text"</string>
   <string name="morphe_navigation_screen_summary">Панель навигации, верхняя панель и боковая панель</string>
   <string name="morphe_navigation_bar_category_behavior">Поведение</string>
   <string name="morphe_navigation_bar_style_screen_title">Стиль панели</string>
-  <string name="morphe_posts_screen_title">Посты</string>
+  <string name="morphe_posts_screen_title">Публикации</string>
   <string name="morphe_posts_screen_summary">Кнопки, жесты и чтение</string>
   <string name="morphe_posts_section_buttons_title">Кнопки</string>
   <string name="morphe_posts_section_gestures_title">Жесты</string>

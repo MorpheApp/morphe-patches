@@ -819,8 +819,8 @@ public class FeedCardLayoutPatch {
     public static byte[] setFeedCardLayout(byte[] bytes) {
         if (LAYOUT == FeedCardLayout.DEFAULT) {
             // The default layout shows the elements as YouTube sends them, and only checks if YouTube sends
-            // the cards of a newer A/B test, see feedShowsCards(). The cards only lose the blurred background
-            // at the bottom.
+            // the cards of a newer A/B test, see feedShowsCards(). The cards only get the avatar glow
+            // instead of the blurred background at the bottom.
             if ((!newServerCardsShown && defaultLayoutSearch.matches(bytes))
                     || blurredBottomBackgroundSearch.matches(bytes)) {
                 try {
@@ -841,8 +841,10 @@ public class FeedCardLayoutPatch {
 
                     // The cards of a newer A/B test have a blurred background at the bottom, which RenderNext draws
                     // as a fade into the card. The app is always rendered with Litho, which draws it as a panel with
-                    // rounded corners that show light arcs on the card, so the background is removed, and the rest
-                    // of the style of the server is kept, such as the rounded corners.
+                    // rounded corners that show light arcs on the card, so the cards get the avatar glow of the
+                    // layouts with the avatar glow instead, a background that fades from the colors of the avatar
+                    // of the channel into the card, as the fade of RenderNext. The rest of the style of the server
+                    // is kept, such as the rounded corners.
                     LockupModel card = model.getLockupModel();
                     ElementsExperiments experiments = card.getContext().getElementsExperiments();
                     CardLayoutExperiments cardExperiments = experiments.getCardLayoutExperiments();
@@ -853,7 +855,9 @@ public class FeedCardLayoutPatch {
                                                 .setContext(card.getContext().toBuilder()
                                                         .setElementsExperiments(experiments.toBuilder()
                                                                 .setCardLayoutExperiments(cardExperiments.toBuilder()
-                                                                        .clearEnableBlurredBottomBackground())))))))
+                                                                        .clearEnableBlurredBottomBackground()
+                                                                        .setEnableColorSampledBackground(true)
+                                                                        .setEnableMetadataBackground(true))))))))
                                 .build()
                                 .toByteArray();
                     }
@@ -3094,7 +3098,8 @@ public class FeedCardLayoutPatch {
      * rounded corners that show light arcs on the card. With the card layouts, the cards get the style of the
      * converted cards instead, such as the search results converted to cards: only the experiments of
      * setCardExperiments() and the theme and capabilities subscriptions, so a new style of the server does not
-     * change the cards. The default layout keeps the style of the server, without the blurred background.
+     * change the cards. The default layout keeps the style of the server, with the avatar glow instead of the
+     * blurred background.
      * The elements without the experiments of the cards, which YouTube does not show as cards, are not changed.
      *
      * @return The card with the style of the converted cards, or null if the card is not changed.

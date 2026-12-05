@@ -64,6 +64,9 @@ Second \"item\" text"</string>
   <!-- layout.backtoexit.disableRefreshOnBackPatch -->
   <string name="morphe_disable_refresh_on_back_title">Díchumasaigh athnuachan agus tú ag filleadh chun imeacht</string>
   <string name="morphe_disable_refresh_on_back_summary">Nuair a fhilltear ar an bhfotha baile, ní théann sé ar ais go dtí an barr ná ní athlódálann sé a thuilleadh. Brúigh an cnaipe \'ar ais\' faoi dhó chun an aip a fhágáil.</string>
+  <!-- layout.exithint.hideExitHintPatch -->
+  <string name="morphe_hide_exit_hint_title">Folaigh leidean exit</string>
+  <string name="morphe_hide_exit_hint_summary">Ní thaispeánann \'ar ais\' ar an bhfotha baile an leidean \"sléibh arís chun exit a dhéanamh\" a thuilleadh. Brúigh ar ais faoi dhó chun an aip a fhágáil</string>
   <!-- layout.bottombar.disableBottomBarAutoHidePatch -->
   <string name="morphe_disable_bottom_bar_auto_hide_title">Coinnigh an barra le feiceáil agus tú ag scrollú</string>
   <string name="morphe_disable_bottom_bar_auto_hide_summary">Coinníonn an barra nascleanúna bun feiceálach agus tú ag scrollú</string>
@@ -144,6 +147,9 @@ Second \"item\" text"</string>
   <!-- layout.fullwidth.fullWidthFeedMediaPatch -->
   <string name="morphe_full_width_feed_media_title">Meáin fotha ar leithead iomlán</string>
   <string name="morphe_full_width_feed_media_summary">Taispeánann sé íomhánna agus físeáin ó chiumhais go ciumhais san fhotha agus i sonraí na bpost, gan stuáil taobh ná coirnéil chruinne</string>
+  <!-- layout.collapsedheaders.collapsedHeadersPatch -->
+  <string name="morphe_collapsed_page_headers_title">Ceanntásca leathanaigh laghdaithe</string>
+  <string name="morphe_collapsed_page_headers_summary">Osclaíonn pobail, fothaí saincheaptha agus próifílí agus an ceanntásc fillte isteach sa bharra uachtarach. Scrollaigh suas chun é a thaispeáint.</string>
   <!-- layout.glassnav.glassNavigationBarPatch -->
   <string name="morphe_glass_navigation_bar_screen_summary_on">Ar</string>
   <string name="morphe_glass_navigation_bar_screen_summary_off">As</string>
@@ -369,6 +375,8 @@ Second \"item\" text"</string>
   <!-- layout.sidebar.customFeedsSidebarRowPatch -->
   <string name="morphe_custom_feeds_sidebar_row_title">Taispeáin Fothaí Saincheaptha mar shraith ar leith</string>
   <string name="morphe_custom_feeds_sidebar_row_summary">Bogann sé Fothaí Saincheaptha amach as Pobail go dtí a shraith féin os cionn na gCeann is Fearr leat</string>
+  <string name="morphe_custom_feeds_sidebar_section_title">Taispeáin Fothaí Saincheaptha mar rannán ar leith</string>
+  <string name="morphe_custom_feeds_sidebar_section_summary">Bogann sé seo Fothaí Saincheaptha as Pobail go dtí a rannóg infhillte féin os cionn na gCeantar is Ansa leat, le sraith do gach ceann de do fhothaí saincheaptha. Oscail Fothaí Saincheaptha uair amháin chun an liosta a líonadh.</string>
   <!-- layout.sidebar.hideSidebarComponentsPatch -->
   <string name="morphe_hide_about_shelf_title">Folaigh seilf Maidir Linn</string>
   <string name="morphe_hide_discover_communities_shelf_title">Folaigh an tseilf \'Faigh amach pobail\'</string>
@@ -383,6 +391,8 @@ Second \"item\" text"</string>
   <string name="morphe_settings_in_sidebar_title">Taispeáin socruithe Morphe</string>
   <string name="morphe_settings_in_sidebar_summary">Taispeánann sé socruithe Morphe ag barr an bharra taoibh</string>
   <!-- layout.sidepanel.postSidePanelPatch -->
+  <string name="morphe_post_bottom_sheet_title">Bileog bhun an phoist</string>
+  <string name="morphe_post_bottom_sheet_summary">Ar scáileáin níos cúinge, osclaítear postálacha i bpainéal os cionn an fhotha. Sleamhnaigh síos ag barr postála, nó tapáil an fotha, chun é a dhúnadh.</string>
   <string name="morphe_post_side_panel_title">Painéal taobh an phoist</string>
   <string name="morphe_post_side_panel_summary">Ar scáileáin leathana táibléid, osclaíonn postálacha i bpainéal in aice leis an bhfotha</string>
   <string name="morphe_post_side_panel_dim_title">Maolú an tsoláthair</string>
@@ -498,6 +508,9 @@ Ní féidir é seo a mhúchadh san aip. Ní féidir é a chur ar ceal ach trí s
   <string name="morphe_video_background_pause">Sos</string>
   <!-- layout.videosforyou.hideVideosForYouShelfPatch -->
   <string name="morphe_hide_videos_for_you_shelf_title">Folaigh an tseilf \'Físeáin duit\'</string>
+  <!-- layout.volumekeys.volumeKeyNavigationPatch -->
+  <string name="morphe_volume_key_navigation_title">Nascleanúint trí eochracha toirte</string>
+  <string name="morphe_volume_key_navigation_summary">I bhfothaí, téann an cnaipe chun an toirt a laghdú chuig an bpostáil eile, agus téann an cnaipe chun an toirt a mhéadú chuig an bpostáil roimhe sin. Ar leathanach postála, léimeann na cnaipí idir tuairimí ag an leibhéal uachtarach, agus athraíonn siad an toirt fad is atá fuaim nó físeán á sheinm.</string>
   <!-- misc.appicon.appIconPatch -->
   <string name="morphe_app_icon_choose_title">Roghnaigh deilbhín an aip</string>
   <string name="morphe_app_icon_default">Réamhshocrú</string>

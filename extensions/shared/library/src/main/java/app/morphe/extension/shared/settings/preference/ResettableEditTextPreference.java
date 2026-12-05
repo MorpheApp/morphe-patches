@@ -101,6 +101,11 @@ public class ResettableEditTextPreference extends EditTextPreference implements 
         }
     }
 
+    @Nullable
+    protected CharSequence confirmationButtonText() {
+        return null;
+    }
+
     @Override
     protected void showDialog(Bundle state) {
         try {
@@ -121,7 +126,7 @@ public class ResettableEditTextPreference extends EditTextPreference implements 
             CustomDialog customDialog = new CustomDialog.Builder(context)
                     .setTitle(getTitle() != null ? getTitle().toString() : "")
                     .setEditText(editText)
-                    .setOkButton(() -> {
+                    .setOkButton(confirmationButtonText(), () -> {
                         // OK button action. Persist the EditText value when OK is clicked.
                         String newValue = editText.getText().toString();
                         if (callChangeListener(newValue)) {

@@ -64,6 +64,9 @@ Second \"item\" text"</string>
   <!-- layout.backtoexit.disableRefreshOnBackPatch -->
   <string name="morphe_disable_refresh_on_back_title">Вимкнути оновлення після \"Назад\" для виходу</string>
   <string name="morphe_disable_refresh_on_back_summary">Кнопка \"Назад\" на головній стрічці більше не прокручує вгору й не перезавантажує її. Натисніть \"Назад\" двічі, щоб вийти із застосунку</string>
+  <!-- layout.exithint.hideExitHintPatch -->
+  <string name="morphe_hide_exit_hint_title">Приховати підказку про вихід</string>
+  <string name="morphe_hide_exit_hint_summary">Кнопка \"Назад\" на головній стрічці більше не показує підказку \"виконайте жест ще раз, щоб вийти\". Натисніть \"Назад\" двічі, щоб вийти із застосунку</string>
   <!-- layout.bottombar.disableBottomBarAutoHidePatch -->
   <string name="morphe_disable_bottom_bar_auto_hide_title">Залишати панель видимою під час прокручування</string>
   <string name="morphe_disable_bottom_bar_auto_hide_summary">Залишає нижню панель навігації видимою під час прокручування</string>
@@ -96,7 +99,7 @@ Second \"item\" text"</string>
   <string name="morphe_colorize_comment_indent_lines_palette_entry_muted">Приглушені (зливаються зі сторінкою)</string>
   <!-- layout.communities.hideCommunitiesShelfPatch -->
   <string name="morphe_hide_communities_shelf_title">Приховати панель спільнот</string>
-  <string name="morphe_hide_communities_shelf_summary">Приховує панель пов\'язаних або рекомендованих спільнот у сабредітах</string>
+  <string name="morphe_hide_communities_shelf_summary">Приховує панель пов\'язаних або рекомендованих спільнот у сабреддітах</string>
   <!-- layout.communityhighlights.hideCommunityHighlightsPatch -->
   <string name="morphe_hide_community_highlights_title">Приховати виділені дописи спільноти</string>
   <string name="morphe_hide_community_highlights_summary">Приховує розділ \"Виділені дописи спільноти\" угорі сабреддітів</string>
@@ -138,12 +141,15 @@ Second \"item\" text"</string>
   <string name="morphe_flair_filters_seen_summary">Виберіть фільтри флейрів зі флейрів дописів стрічки</string>
   <string name="morphe_flair_filters_seen_empty">Побачених флейрів поки немає. Увімкніть \"Запам\'ятовувати побачені флейри\" та перегляньте стрічку</string>
   <!-- layout.flair.showFlairsInHomeFeedPatch -->
-  <string name="morphe_show_flairs_in_home_feed_title">Показувати мітки в головній стрічці</string>
-  <string name="morphe_show_flairs_in_home_feed_summary">Показує позначки дописів у головній стрічці</string>
-  <string name="morphe_show_flairs_in_home_feed_user_dialog_message">Деякі елементи стрічки можуть не показувати мітку</string>
+  <string name="morphe_show_flairs_in_home_feed_title">Показувати флейри в головній стрічці</string>
+  <string name="morphe_show_flairs_in_home_feed_summary">Показує флейри дописів у головній стрічці</string>
+  <string name="morphe_show_flairs_in_home_feed_user_dialog_message">Деякі елементи стрічки можуть не показувати флейр</string>
   <!-- layout.fullwidth.fullWidthFeedMediaPatch -->
   <string name="morphe_full_width_feed_media_title">Медіа на всю ширину в стрічці</string>
   <string name="morphe_full_width_feed_media_summary">Показує зображення та відео від краю до краю в стрічці та деталях допису, без бічних відступів і заокруглених кутів</string>
+  <!-- layout.collapsedheaders.collapsedHeadersPatch -->
+  <string name="morphe_collapsed_page_headers_title">Згорнуті заголовки сторінок</string>
+  <string name="morphe_collapsed_page_headers_summary">Спільноти, власні стрічки та профілі відкриваються із заголовком, згорнутим у верхній панелі. Прокрутіть угору, щоб показати його</string>
   <!-- layout.glassnav.glassNavigationBarPatch -->
   <string name="morphe_glass_navigation_bar_screen_summary_on">Увімк.</string>
   <string name="morphe_glass_navigation_bar_screen_summary_off">Вимк.</string>
@@ -154,7 +160,7 @@ Second \"item\" text"</string>
   <string name="morphe_glass_navigation_bar_title">Власний стиль панелі</string>
   <string name="morphe_glass_navigation_bar_summary">Показує панель навігації як плаваючу капсулу поверх стрічки. На планшетах бічна панель має такий самий вигляд</string>
   <string name="morphe_glass_navigation_bar_blur_title">Розмиття</string>
-  <string name="morphe_glass_navigation_bar_blur_summary">Наскільки розмита сторінка за панеллю, коли ефект \"Матове скло\" (Android 12 і новіше). При значенні 0 та в Android до 12 панель тонується</string>
+  <string name="morphe_glass_navigation_bar_blur_summary">Наскільки розмита сторінка за панеллю, коли ефект \"Матове скло\" (Android 12 і новіше). За значення 0 та в Android до 12 панель тонується</string>
   <string name="morphe_glass_navigation_bar_color_title">Колір</string>
   <string name="morphe_glass_navigation_bar_color_entry_auto">Авто</string>
   <string name="morphe_glass_navigation_bar_color_entry_light">Світле</string>
@@ -226,7 +232,7 @@ Second \"item\" text"</string>
   <string name="morphe_hide_join_conversation_button_title">Приховати кнопку \"Переглянути обговорення\"</string>
   <string name="morphe_hide_join_conversation_button_summary">Приховує кнопку \"Переглянути обговорення\" внизу переглядача медіа</string>
   <string name="morphe_hide_media_viewer_overlay_title">Приховати накладку переглядача медіа</string>
-  <string name="morphe_hide_media_viewer_overlay_summary">Приховує заголовок, кнопки та елементи керування відео під час відкриття зображення чи відео. Торкніться медіа, щоб показувати їх</string>
+  <string name="morphe_hide_media_viewer_overlay_summary">Приховує заголовок, кнопки та елементи керування відео під час відкриття зображення чи відео. Натисніть на медіа, щоб показати їх</string>
   <!-- layout.mediaviewer.keepMediaViewerInSubredditPatch -->
   <string name="morphe_keep_media_viewer_in_subreddit_title">Залишатися в сабреддіті у переглядачі медіа</string>
   <string name="morphe_keep_media_viewer_in_subreddit_summary_on">Жести у повноекранному переглядачі медіа показують лише дописи з сабреддіта допису, який ви відкрили. У малих сабреддітах список закінчується раніше</string>
@@ -268,7 +274,7 @@ Second \"item\" text"</string>
   <string name="morphe_navigation_bar_shortcut_explore">Огляд</string>
   <string name="morphe_navigation_bar_shortcut_favorite_hint">Назва сабреддіту, наприклад AndroidApps</string>
   <string name="morphe_navigation_bar_shortcut_favorite">Обране</string>
-  <string name="morphe_navigation_bar_shortcut_favorite_editor">Улюблений сабреддіт</string>
+  <string name="morphe_navigation_bar_shortcut_favorite_editor">Обраний сабреддіт</string>
   <string name="morphe_navigation_bar_shortcut_modqueue">Черга модерації</string>
   <string name="morphe_navigation_bar_shortcut_morphe">Morphe</string>
   <string name="morphe_navigation_bar_shortcut_morphe_editor">Налаштування Morphe</string>
@@ -322,11 +328,11 @@ Second \"item\" text"</string>
   <string name="morphe_hide_feed_post_mod_badge_title">Приховати значки модераторів у стрічках</string>
   <string name="morphe_hide_feed_post_mod_badge_summary">Приховує значки модераторів та адміністраторів у заголовку дописів у стрічках</string>
   <string name="morphe_hide_feed_post_header_title">Приховати заголовок допису в стрічках сабреддітів</string>
-  <string name="morphe_hide_feed_post_header_summary">Приховує весь заголовок, включно з кнопкою меню, у дописів, які показують автора, наприклад у стрічках сабреддітів</string>
+  <string name="morphe_hide_feed_post_header_summary">Приховує весь заголовок, включно з кнопкою меню, дописів, які показують автора, наприклад у стрічках сабреддітів</string>
   <!-- layout.postbuttons.hidePostButtonsPatch -->
   <string name="morphe_hide_post_award_button_title">Приховати кнопку \"Нагорода\"</string>
   <string name="morphe_hide_post_award_button_summary">Приховує кнопку \"Нагорода\" в дописах і коментарях</string>
-  <string name="morphe_hide_post_join_button_title">Приховати кнопку \"Підписатися +\"</string>
+  <string name="morphe_hide_post_join_button_title">Приховати кнопку \"Приєднатися\"</string>
   <string name="morphe_hide_post_mod_button_title">Приховати кнопку \"Модерація\"</string>
   <string name="morphe_hide_post_repost_button_title">Приховати кнопку \"Репост\"</string>
   <string name="morphe_hide_post_share_button_title">Приховати кнопку \"Поділитися\"</string>
@@ -364,11 +370,13 @@ Second \"item\" text"</string>
   <string name="morphe_quick_button_entry_follow">Стежити за дописом</string>
   <string name="morphe_quick_button_entry_hide">Приховати</string>
   <!-- layout.screenshotpopup.disableScreenshotPopupPatch -->
-  <string name="morphe_disable_screenshot_popup_title">Вимкнути спливаюче вікно знімку екрана</string>
+  <string name="morphe_disable_screenshot_popup_title">Вимкнути спливаюче вікно знімка екрана</string>
   <string name="morphe_disable_screenshot_popup_summary">Вимикає спливаюче вікно, яке з\'являється під час створення знімка екрана</string>
   <!-- layout.sidebar.customFeedsSidebarRowPatch -->
   <string name="morphe_custom_feeds_sidebar_row_title">Показувати \"Власні стрічки\" окремим рядком</string>
   <string name="morphe_custom_feeds_sidebar_row_summary">Переміщує \"Власні стрічки\" з розділу \"Спільноти\" в окремий рядок над \"Обраним\"</string>
+  <string name="morphe_custom_feeds_sidebar_section_title">Показувати \"Власні стрічки\" окремим розділом</string>
+  <string name="morphe_custom_feeds_sidebar_section_summary">Переносить \"Власні стрічки\" з розділу \"Спільноти\" в окремий згортуваний розділ над \"Обраним\", де кожна з ваших власних стрічок показується окремим рядком. Відкрийте \"Власні стрічки\" один раз, щоб заповнити список</string>
   <!-- layout.sidebar.hideSidebarComponentsPatch -->
   <string name="morphe_hide_about_shelf_title">Приховати панель \"Інформація\"</string>
   <string name="morphe_hide_discover_communities_shelf_title">Приховати панель \"Знайти спільноти\"</string>
@@ -383,6 +391,8 @@ Second \"item\" text"</string>
   <string name="morphe_settings_in_sidebar_title">Показувати налаштування Morphe</string>
   <string name="morphe_settings_in_sidebar_summary">Показує налаштування Morphe у верхній частині бічної панелі</string>
   <!-- layout.sidepanel.postSidePanelPatch -->
+  <string name="morphe_post_bottom_sheet_title">Нижня панель допису</string>
+  <string name="morphe_post_bottom_sheet_summary">На вужчих екранах дописи відкриваються в панелі поверх стрічки. Проведіть вниз у верхній частині допису або натисніть стрічку, щоб закрити його</string>
   <string name="morphe_post_side_panel_title">Бічна панель допису</string>
   <string name="morphe_post_side_panel_summary">На широких екранах планшетів дописи відкриваються в панелі поруч зі стрічкою</string>
   <string name="morphe_post_side_panel_dim_title">Затемнення стрічки</string>
@@ -410,7 +420,7 @@ Second \"item\" text"</string>
   <string name="morphe_remove_mature_post_dialog_title">Прибрати діалог про дописи для дорослих</string>
   <string name="morphe_remove_mature_post_dialog_summary">Автоматично приймає попередження про контент для дорослих під час відкриття допису 18+. Потребує ввімкненого контенту для дорослих у налаштуваннях Reddit</string>
   <string name="morphe_remove_notification_dialog_title">Видалити діалог пропозиції сповіщень</string>
-  <string name="morphe_remove_notification_dialog_summary">Автоматично закриває діалог пропозиції сповіщень при відвідуванні субредіту</string>
+  <string name="morphe_remove_notification_dialog_summary">Автоматично закриває діалог пропозиції сповіщень під час відвідування сабреддіту</string>
   <string name="morphe_permanently_disable_nsfw_title">Назавжди вимкнути контент NSFW</string>
   <string name="morphe_permanently_disable_nsfw_summary">Вимикає контент NSFW та результати пошуку NSFW для всіх облікових записів і анонімного перегляду. Цю дію неможливо скасувати</string>
   <string name="morphe_permanently_disable_nsfw_user_dialog_message">"Контент NSFW та результати пошуку NSFW будуть вимкнені для всіх облікових записів і анонімного перегляду.
@@ -419,7 +429,7 @@ Second \"item\" text"</string>
   <string name="morphe_nsfw_blocked_title">Контент NSFW вимкнено назавжди</string>
   <string name="morphe_nsfw_blocked_message">Цей контент недоступний, оскільки контент NSFW вимкнено назавжди.</string>
   <string name="morphe_remove_nsfw_dialog_title">Видалити діалог попередження NSFW</string>
-  <string name="morphe_remove_nsfw_dialog_summary">Автоматично підтверджує попередження про контент для дорослих при відвідуванні субредіту</string>
+  <string name="morphe_remove_nsfw_dialog_summary">Автоматично підтверджує попередження про контент для дорослих під час відвідування сабреддіту</string>
   <!-- layout.suspensionbanner.hideSuspensionBannerPatch -->
   <string name="morphe_hide_suspension_banner_title">Приховати банер про блокування облікового запису</string>
   <string name="morphe_hide_suspension_banner_summary">Приховує банер на головному екрані та у \"Вхідних\", поки ваш обліковий запис заблоковано або забанено. Саме блокування все одно діє</string>
@@ -498,6 +508,9 @@ Second \"item\" text"</string>
   <string name="morphe_video_background_pause">Пауза</string>
   <!-- layout.videosforyou.hideVideosForYouShelfPatch -->
   <string name="morphe_hide_videos_for_you_shelf_title">Приховати панель \"Відео для вас\"</string>
+  <!-- layout.volumekeys.volumeKeyNavigationPatch -->
+  <string name="morphe_volume_key_navigation_title">Навігація клавішами гучності</string>
+  <string name="morphe_volume_key_navigation_summary">У стрічках клавіша зменшення гучності переводить до наступного допису, а клавіша збільшення гучності до попереднього. На сторінці допису клавіші дозволяють перемикатися між коментарями верхнього рівня та змінювати гучність під час відтворення аудіо чи відео</string>
   <!-- misc.appicon.appIconPatch -->
   <string name="morphe_app_icon_choose_title">Вибрати значок застосунку</string>
   <string name="morphe_app_icon_default">Типовий</string>
@@ -507,7 +520,7 @@ Second \"item\" text"</string>
   <string name="morphe_disable_home_feed_auto_refresh_summary">Повернення до застосунку через деякий час більше не перезавантажує головну стрічку й не прокручує її вгору. Оновлення потягуванням вниз і далі працює</string>
   <!-- misc.collapsedcomments.rememberCollapsedCommentsPatch -->
   <string name="morphe_remember_collapsed_comments_title">Запам\'ятовувати згорнуті коментарі</string>
-  <string name="morphe_remember_collapsed_comments_summary">Коментарі, які ви згорнули, залишаються згорнутими при повторному відкритті допису</string>
+  <string name="morphe_remember_collapsed_comments_summary">Коментарі, які ви згорнули, залишаються згорнутими під час повторного відкриття допису</string>
   <!-- misc.downloadall.downloadAllFromGalleryPatch -->
   <string name="morphe_download_all_dialog_message">Зберегти лише елемент, який ви переглядаєте, чи всі елементи галереї?</string>
   <string name="morphe_download_all_all">Усі %s</string>
@@ -536,8 +549,8 @@ Second \"item\" text"</string>
   <string name="morphe_download_location_invalid_folder">Ця тека не може використовуватися для завантажень</string>
   <string name="morphe_download_location_no_picker">На цьому пристрої немає засобу вибору теки</string>
   <string name="morphe_download_location_own_title">Використовувати власне розташування</string>
-  <string name="morphe_download_location_pattern_title">Ім’я файлу</string>
-  <string name="morphe_download_location_pattern_hint">Ім’я файлу Reddit</string>
+  <string name="morphe_download_location_pattern_title">Ім\'я файлу</string>
+  <string name="morphe_download_location_pattern_hint">Ім\'я файлу Reddit</string>
   <string name="morphe_download_location_pattern_default">Імена файлів Reddit</string>
   <string name="morphe_download_location_pattern_help">Натисніть токен, щоб вставити його. Символ / створює підтеку. Невідомі значення стають \"unknown\"</string>
   <string name="morphe_download_location_reset_confirm">Скинути розташування завантажень для всіх облікових записів до типового налаштування Reddit?</string>
@@ -545,12 +558,12 @@ Second \"item\" text"</string>
   <string name="morphe_download_location_subfolder_hint">Підтека</string>
   <string name="morphe_download_location_subfolder_tree_hint">Додавайте підтеки за допомогою / в назві файлу</string>
   <string name="morphe_download_location_summary_folder">Тека: %s</string>
-  <string name="morphe_download_location_summary_pattern">Ім’я файлу: %s</string>
+  <string name="morphe_download_location_summary_pattern">Ім\'я файлу: %s</string>
   <string name="morphe_download_location_uses_all_summary">Використовує \"Усі облікові записи\"</string>
   <string name="morphe_download_location_video_failed">Не вдалося зберегти завантажене відео</string>
   <!-- misc.openlink.openLinksDirectlyPatch -->
   <string name="morphe_open_links_directly_title">Відкривати посилання напряму</string>
-  <string name="morphe_open_links_directly_summary">Оминає URL-адреси переспрямування при відкритті зовнішніх посилань</string>
+  <string name="morphe_open_links_directly_summary">Оминає URL-адреси переспрямування під час відкриття зовнішніх посилань</string>
   <!-- misc.openlink.openLinksExternallyPatch -->
   <string name="morphe_open_links_externally_title">Відкривати посилання ззовні</string>
   <string name="morphe_open_links_externally_summary">Відкриває посилання у браузері замість вбудованого браузера застосунку</string>

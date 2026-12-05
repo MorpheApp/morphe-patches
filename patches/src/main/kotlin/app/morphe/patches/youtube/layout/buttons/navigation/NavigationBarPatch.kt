@@ -17,7 +17,6 @@ import app.morphe.patcher.extensions.InstructionExtensions.addInstructions
 import app.morphe.patcher.extensions.InstructionExtensions.getInstruction
 import app.morphe.patcher.extensions.InstructionExtensions.instructions
 import app.morphe.patcher.extensions.InstructionExtensions.replaceInstruction
-import app.morphe.patcher.methodCall
 import app.morphe.patcher.patch.PatchException
 import app.morphe.patcher.patch.booleanOption
 import app.morphe.patcher.patch.mutableClassDefBy
@@ -27,6 +26,7 @@ import app.morphe.patcher.util.addFreeRegisters
 import app.morphe.patcher.util.addInstructionsAtControlFlowLabel
 import app.morphe.patcher.util.addMethod
 import app.morphe.patcher.util.addPatchInterface
+import app.morphe.patcher.util.cloneParameters
 import app.morphe.patcher.util.getReference
 import app.morphe.patcher.util.matchAllMethodIndicesForEach
 import app.morphe.patcher.util.registersUsed
@@ -41,7 +41,7 @@ import app.morphe.patches.shared.misc.settings.preference.PreferenceScreenPrefer
 import app.morphe.patches.shared.misc.settings.preference.PreferenceScreenPreference.Sorting
 import app.morphe.patches.shared.misc.settings.preference.SwitchPreference
 import app.morphe.patches.youtube.layout.hide.general.MoreCommentsIconFingerprint
-import app.morphe.patches.youtube.layout.hide.shorts.ShortsBottomBarContainerFingerprint
+import app.morphe.patches.youtube.layout.hide.shorts.ShortsPlayerViewCreatedFingerprint
 import app.morphe.patches.youtube.misc.commandrouter.commandRouterHookPatch
 import app.morphe.patches.youtube.misc.contexthook.Endpoint
 import app.morphe.patches.youtube.misc.contexthook.addOSNameHook
@@ -568,7 +568,7 @@ val navigationBarPatch = patch(
         // navigation buttons. If the navigation bar is hidden in the Shorts player, nothing makes
         // that room, so the Shorts player makes it itself. The first parameter is the layout
         // of the Shorts player fragment.
-        ShortsBottomBarContainerFingerprint.method.apply {
+        ShortsPlayerViewCreatedFingerprint.method.apply {
             addInstruction(
                 0,
                 "invoke-static { p1 }, $EXTENSION_CLASS->setShortsPlayerBottomInset(Landroid/view/View;)V"
@@ -577,14 +577,21 @@ val navigationBarPatch = patch(
             // The height of the navigation bar is passed to the object that reserves that room below
             // the Shorts player, right after the view. Other patches can change the height after
             // it's read, so the room is replaced where it's passed.
-            val getHeightIndex = indexOfFirstInstructionOrThrow(methodCall(name = "getHeight"))
-            val reserveRoomIndex = indexOfFirstInstructionOrThrow(getHeightIndex, Opcode.INVOKE_DIRECT_RANGE)
+            // The index of the height parameter, or null if the method has no view and height parameters.
+            fun MethodReference.heightParameterIndex(): Int? {
+                val parameterTypes = parameterTypes.map { it.toString() }
+                return parameterTypes.indices.firstOrNull { index ->
+                    parameterTypes[index] == "Landroid/view/View;" && parameterTypes.getOrNull(index + 1) == "I"
+                }?.plus(1)
+            }
+
+            val reserveRoomIndex = indexOfFirstInstructionOrThrow {
+                opcode == Opcode.INVOKE_DIRECT_RANGE &&
+                        getReference<MethodReference>()!!.heightParameterIndex() != null
+            }
             val reserveRoomInstruction = getInstruction<RegisterRangeInstruction>(reserveRoomIndex)
-            val parameterTypes = reserveRoomInstruction.getReference<MethodReference>()!!
-                .parameterTypes.map { it.toString() }
-            val heightParameterIndex = parameterTypes.indices.first { index ->
-                parameterTypes[index] == "Landroid/view/View;" && parameterTypes.getOrNull(index + 1) == "I"
-            } + 1
+            val heightParameterIndex = reserveRoomInstruction.getReference<MethodReference>()!!
+                .heightParameterIndex()!!
             // The first register is the instance.
             val heightRegister = reserveRoomInstruction.startRegister + 1 + heightParameterIndex
 
@@ -1061,7 +1068,9 @@ val navigationBarPatch = patch(
                 getButtonMethod
             )
 
-            castButtonSelection.method.apply {
+            // The method returns the button in the register of its first parameter,
+            // so the parameters are cloned to keep the provider of the Cast button in p0.
+            castButtonSelection.method.cloneParameters().apply {
                 instructions.withIndex()
                     .filter { (_, instruction) -> instruction.opcode == Opcode.RETURN_OBJECT }
                     .map { (index, _) -> index }

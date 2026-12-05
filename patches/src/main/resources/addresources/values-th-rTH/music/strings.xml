@@ -177,56 +177,54 @@ Second \"item\" text"</string>
   <string name="morphe_music_hide_shuffle_button_title">ซ่อนปุ่มสุ่ม</string>
   <string name="morphe_music_hide_comments_context_title">ซ่อนข้อความบริบท</string>
   <!-- interaction.crossfade.crossfadePatch -->
-  <string name="morphe_music_crossfade_screen_title">Crossfade</string>
+  <string name="morphe_music_crossfade_screen_title">การจางไขว้</string>
   <string name="morphe_music_crossfade_screen_summary">ผสมแทร็กต่างๆ เข้าด้วยกันอย่างราบรื่น</string>
-  <string name="morphe_music_crossfade_enabled_title">เปิดใช้งาน Crossfade</string>
+  <string name="morphe_music_crossfade_enabled_title">เปิดใช้งานการจางไขว้</string>
   <!--- "TV Simply" and "visionOS" must be kept untranslated -->
-  <string name="morphe_music_crossfade_enabled_summary_unavailable">หากต้องการใช้ crossfade ให้เปลี่ยน \'Default client\' ของ \'Spoof video streams\' เป็น \'TV Simply\' หรือ \'visionOS\'</string>
-  <string name="morphe_music_crossfade_curve_title">เส้นโค้ง Fade</string>
+  <string name="morphe_music_crossfade_enabled_summary_unavailable">หากต้องการใช้การจางไขว้ ให้เปลี่ยน \'ไคลเอนต์เริ่มต้น\' ของ \'ปลอมแปลงสตรีมวิดีโอ\' เป็น \'TV Simply\' หรือ \'visionOS\'</string>
+  <string name="morphe_music_crossfade_curve_title">เส้นโค้งการจาง</string>
   <string name="morphe_music_crossfade_curve_entry_equal_power">พลังงานเท่ากัน</string>
-  <string name="morphe_music_crossfade_curve_entry_ease_out_cubic">การลดระดับเสียงที่ละเอียดอ่อน</string>
-  <string name="morphe_music_crossfade_curve_entry_ease_out_quad">การผ่อนคลายที่นุ่มนวล</string>
-  <string name="morphe_music_crossfade_curve_entry_smoothstep">เส้นโค้ง S ที่ราบรื่น</string>
+  <string name="morphe_music_crossfade_curve_entry_ease_out_cubic">ยั้งไว้อย่างละเอียดอ่อน</string>
+  <string name="morphe_music_crossfade_curve_entry_ease_out_quad">ผ่อนลงอย่างอ่อนโยน</string>
+  <string name="morphe_music_crossfade_curve_entry_smoothstep">เส้นโค้ง S อย่างราบรื่น</string>
   <!-- Empty string because custom preference handles the title itself -->
   <string name="morphe_music_crossfade_curve_preview_outgoing">ขาออก</string>
   <string name="morphe_music_crossfade_curve_preview_incoming">ขาเข้า</string>
-  <string name="morphe_music_crossfade_duration_title">ระยะเวลา Fade</string>
+  <string name="morphe_music_crossfade_duration_title">ระยะเวลาการจางไขว้</string>
   <string name="morphe_crossfade_duration_250ms">250 มิลลิวินาที</string>
   <string name="morphe_crossfade_duration_500ms">500 มิลลิวินาที</string>
   <string name="morphe_crossfade_duration_750ms">750 มิลลิวินาที</string>
   <string name="morphe_crossfade_duration_11000ms">11 วินาที</string>
   <string name="morphe_crossfade_duration_12000ms">12 วินาที</string>
-  <string name="morphe_music_crossfade_on_skip_title">เลือนเมื่อข้ามเพลงด้วยตนเอง</string>
-  <string name="morphe_music_crossfade_on_skip_summary">ใช้เอฟเฟกต์การผสมผสานเสียงเมื่อคุณข้ามไปยังแทร็กถัดไปด้วยตนเอง</string>
-  <string name="morphe_music_crossfade_on_auto_advance_title">เลือนเมื่อเปิดใช้งาน Auto-Advance</string>
-  <string name="morphe_music_crossfade_on_auto_advance_summary">ใช้เอฟเฟกต์การผสมผสานเสียงเมื่อเพลงสิ้นสุดลงตามธรรมชาติ</string>
+  <string name="morphe_music_crossfade_on_skip_title">จางไขว้เมื่อข้ามเพลงด้วยตนเอง</string>
+  <string name="morphe_music_crossfade_on_skip_summary">ใช้เอฟเฟกต์การจางไขว้เมื่อคุณข้ามไปยังแทร็กถัดไปด้วยตนเอง</string>
+  <string name="morphe_music_crossfade_on_auto_advance_title">จางไขว้เมื่อเปิด Auto-Advance</string>
+  <string name="morphe_music_crossfade_on_auto_advance_summary">ใช้เอฟเฟกต์การจางไขว้เมื่อเพลงสิ้นสุดลงตามธรรมชาติ</string>
   <string name="morphe_music_crossfade_session_control_title">การควบคุมเซสชัน</string>
-  <string name="morphe_music_crossfade_session_control_summary">แตะค้างที่ปุ่มสุ่มเพื่อหยุดหรือเล่นต่อการผสมผสานเสียง</string>
-  <string name="morphe_music_crossfade_paused_toast">การเปลี่ยนเพลงแบบค่อยๆ จางหายถูกพักไว้สำหรับเซสชันนี้</string>
-  <string name="morphe_music_crossfade_resumed_toast">การเปลี่ยนเพลงแบบค่อยๆ จางหายกลับมาทำงานต่อ</string>
-  <string name="morphe_music_crossfade_video_mode_disabled_toast">โหมดวิดีโอไม่สามารถใช้ได้ขณะเปิดใช้งานการเปลี่ยนเพลงแบบค่อยๆ จางหาย</string>
+  <string name="morphe_music_crossfade_session_control_summary">แตะค้างที่ปุ่มสุ่มเพื่อหยุดหรือเล่นต่อการจางไขว้</string>
+  <string name="morphe_music_crossfade_paused_toast">การจางไขว้ถูกพักไว้สำหรับเซสชันนี้</string>
+  <string name="morphe_music_crossfade_resumed_toast">การจางไขว้กลับมาทำงานต่อ</string>
+  <string name="morphe_music_crossfade_video_mode_disabled_toast">โหมดวิดีโอไม่สามารถใช้ได้ขณะเปิดใช้งานการจางไขว้</string>
   <!--- "TV Simply" and "visionOS" must be kept untranslated -->
-  <string name="morphe_music_crossfade_visionos_toast">การเฟดข้ามไม่ทำงานกับ \'visionOS\' ให้เปลี่ยน \'Default client\' ของ \'Spoof video streams\' เป็น \'TV Simply\'</string>
-  <string name="morphe_music_crossfade_spoof_client_toast">Crossfade ไม่ทำงานกับไคลเอนต์ spoof สตรีมนี้</string>
-  <string name="morphe_music_crossfade_cast_unstable_toast">ครอสเฟดถูกปิดขณะแคสต์</string>
+  <string name="morphe_music_crossfade_visionos_toast">การจางไขว้ไม่ทำงานกับ \'visionOS\' ให้เปลี่ยน \'ไคลเอนต์เริ่มต้น\' ของ \'ปลอมแปลงสตรีมวิดีโอ\' เป็น \'TV Simply\'</string>
+  <string name="morphe_music_crossfade_spoof_client_toast">การจางไขว้ไม่ทำงานกับไคลเอนต์ปลอมแปลงสตรีมนี้</string>
+  <string name="morphe_music_crossfade_cast_unstable_toast">การจางไขว้ถูกปิดขณะแคสต์</string>
   <string name="morphe_music_crossfade_about_how_title">วิธีการทำงาน</string>
-  <string name="morphe_music_crossfade_about_how_summary">"Crossfade จะทำให้ช่วงท้ายของเพลงหนึ่งซ้อนทับกับช่วงเริ่มต้นของเพลงถัดไป โดยใช้ระยะเวลาและเส้นโค้งที่คุณกำหนด
+  <string name="morphe_music_crossfade_about_how_summary">"การจางไขว้จะทำให้ช่วงท้ายของเพลงหนึ่งซ้อนทับกับช่วงเริ่มต้นของเพลงถัดไป โดยใช้ระยะเวลาและเส้นโค้งที่คุณกำหนด
 
 ฟีเจอร์นี้จะทำงานเมื่อเลื่อนเพลงอัตโนมัติและเมื่อกดข้ามด้วยตนเอง ซึ่งแต่ละแบบจะมีปุ่มเปิด-ปิดแยกกัน สำหรับการเลื่อนเพลงอัตโนมัติ การผสมเสียงจะเริ่มขึ้นไม่กี่วินาทีก่อนที่เพลงจะจบ"</string>
   <string name="morphe_music_crossfade_about_quirks_title">ข้อจำกัด</string>
-  <string name="morphe_music_crossfade_about_quirks_summary">"เมื่อเปิดครอสเฟด มิวสิกวิดีโอจะเล่นเป็นเสียงเท่านั้น กดปุ่มสุ่มค้างไว้เพื่อหยุดครอสเฟดชั่วคราวและดูวิดีโอ
+  <string name="morphe_music_crossfade_about_quirks_summary">"เมื่อเปิดการจางไขว้ มิวสิกวิดีโอจะเล่นเป็นเสียงเท่านั้น กดปุ่มสุ่มค้างไว้เพื่อหยุดครอสเฟดชั่วคราวและดูวิดีโอ
 
 มิวสิกวิดีโอที่เริ่มเล่นจะอยู่ในโหมดวิดีโอจนกว่าจะถึงเพลงถัดไป
 
-เพลงที่สั้นกว่าระยะเวลาครอสเฟดจะไม่ถูกครอสเฟด
+เพลงที่สั้นกว่าระยะเวลาการจางจะไม่ถูกจางไขว้
 
 หน้าจอล็อกหรือการแจ้งเตือนอาจแสดงสถานะค้างชั่วครู่ระหว่างการเปลี่ยนเพลง
 
-การหยุดครอสเฟดชั่วคราวเพื่อดูมิวสิกวิดีโออาจทำให้บางวิดีโอเป็นหน้าดำได้ การหยุดครอสเฟดชั่วคราวก่อนเลือกเพลงจะช่วยหลีกเลี่ยงปัญหานี้"</string>
+การหยุดการจางไขว้ชั่วคราวเพื่อดูมิวสิกวิดีโออาจทำให้บางวิดีโอเป็นหน้าดำได้ การหยุดการจางไขว้ชั่วคราวก่อนเลือกเพลงจะช่วยหลีกเลี่ยงปัญหานี้"</string>
   <string name="morphe_music_crossfade_about_unsupported_title">ไม่รองรับ</string>
   <string name="morphe_music_crossfade_about_unsupported_summary">การแคสต์หรือการสะท้อนเสียง (Chromecast, การสะท้อนหน้าจอ หรือการสะท้อนเสียง)</string>
-  <string name="morphe_music_crossfade_about_credit_title">เครดิต</string>
-  <string name="morphe_music_crossfade_about_credit_summary">ฟีเจอร์ Crossfade โดย VazerOG</string>
   <!-- interaction.remember.repeatstate.rememberRepeatStatePatch-->
   <string name="morphe_music_remember_repeat_state_title">จำสถานะการเล่นซ้ำ</string>
   <!-- interaction.remember.shufflestate.rememberShuffleStatePatch -->
@@ -236,7 +234,7 @@ Second \"item\" text"</string>
   <string name="morphe_music_pause_when_muted_summary">หยุดการเล่นเมื่อปิดเสียงระบบ และเล่นต่อเมื่อเพิ่มระดับเสียง</string>
   <!-- interaction.sonos.sonosCastPatch -->
   <string name="morphe_music_sonos_cast_title">Sonos Cast</string>
-  <string name="morphe_music_sonos_cast_summary">ปุ่ม Cast ยังสามารถสตรีมไปยัง Sonos และลำโพง UPnP อื่นๆ ในเครือข่าย Wi-Fi ของคุณได้ด้วย</string>
+  <string name="morphe_music_sonos_cast_summary">ปุ่มแคสต์ยังสามารถสตรีมไปยัง Sonos และลำโพง UPnP อื่นๆ ในเครือข่าย Wi-Fi ของคุณได้ด้วย</string>
   <string name="morphe_music_sonos_cast_sheet_title">เชื่อมต่อกับอุปกรณ์</string>
   <string name="morphe_music_sonos_cast_searching">กำลังค้นหาลำโพงในเครือข่าย Wi-Fi ของคุณ…</string>
   <string name="morphe_music_sonos_cast_choose_speaker">เลือกลำโพงในเครือข่าย Wi-Fi ของคุณ</string>
@@ -255,6 +253,9 @@ Second \"item\" text"</string>
   <!-- video.effects.videoEffectsPatch -->
   <string name="morphe_music_video_effect_menu_summary">เพิ่มเอฟเฟกต์วิดีโอลงในเมนูเครื่องเล่นขณะที่วิดีโอกำลังเล่น</string>
   <string name="morphe_music_video_effect_next_video">เอฟเฟกต์จะแสดงตั้งแต่ในวิดีโอถัดไป</string>
+  <!-- video.quality.modernVideoQualityMenuPatch -->
+  <string name="morphe_music_modern_video_quality_menu_title">เมนูคุณภาพแบบทันสมัย</string>
+  <string name="morphe_music_modern_video_quality_menu_summary">แสดงคุณภาพวิดีโอในเมนูที่มีรูปแบบเดียวกับเมนูของเครื่องเล่น</string>
   <!-- layout.captions.disableAutoCaptionsPatch -->
   <string name="morphe_music_disable_auto_captions_title">ปิดใช้งานคำบรรยายอัตโนมัติ</string>
   <string name="morphe_music_disable_auto_captions_summary">คำบรรยายจะไม่ถูกเปิดใช้งานโดยอัตโนมัติเมื่อวิดีโอเริ่มเล่น รวมถึงคำบรรยายที่วิดีโอเปิดใช้งานเป็นค่าเริ่มต้นด้วย</string>
@@ -411,19 +412,21 @@ Second \"item\" text"</string>
   <string name="morphe_music_navigation_bar_glass_album_tint_summary">ย้อมสีแถบนำทางแบบกระจกด้วยสีของหน้าปกอัลบั้มของเพลงที่กำลังเล่น</string>
   <string name="morphe_music_navigation_bar_glass_hide_indicator_title">ซ่อนตัวบ่งชี้ปุ่มที่เลือก</string>
   <string name="morphe_music_navigation_bar_glass_hide_indicator_summary">ซ่อนไฮไลต์ทรงมนด้านหลังปุ่มที่ถูกเลือกของแถบนำทางแบบกระจก</string>
-  <string name="morphe_music_miniplayer_screen_summary">เปลี่ยนสไตล์ ปุ่ม และท่าทางสัมผัสของเครื่องเล่นจิ๋ว</string>
+  <string name="morphe_music_miniplayer_screen_summary">เปลี่ยนสไตล์ ปุ่ม และท่าทางสัมผัสของมินิเพลเยอร์</string>
   <string name="morphe_music_miniplayer_glass_title">เปิดใช้เอฟเฟกต์กระจก</string>
-  <string name="morphe_music_miniplayer_glass_summary">แสดงเครื่องเล่นจิ๋วแบบลอยตัวเป็นแผ่นกระจกทรงมนโปร่งแสง</string>
-  <string name="morphe_music_miniplayer_glass_style_title">สไตล์เครื่องเล่นจิ๋วแบบกระจก</string>
-  <string name="morphe_music_miniplayer_glass_style_summary">ปรับรัศมีมุม ระยะห่างของรูปหน้าปก ความสว่างของขอบ และความโปร่งใสของเครื่องเล่นจิ๋วแบบกระจก พร้อมตัวอย่างแสดงผล</string>
+  <string name="morphe_music_miniplayer_glass_summary">แสดงมินิเพลเยอร์แบบลอยตัวเป็นแผ่นกระจกทรงมนโปร่งแสง</string>
+  <string name="morphe_music_miniplayer_glass_merge_navigation_bar_title">ผสานกับแถบนำทาง</string>
+  <string name="morphe_music_miniplayer_glass_merge_navigation_bar_summary">แสดงมินิเพลเยอร์แบบกระจกและแถบนำทางแบบกระจกเป็นหนึ่งการ์ดกระจก ต้องใช้แถบนำทางแบบกระจก</string>
+  <string name="morphe_music_miniplayer_glass_style_title">สไตล์มินิเพลเยอร์แบบกระจก</string>
+  <string name="morphe_music_miniplayer_glass_style_summary">ปรับรัศมีมุม ระยะห่างของรูปหน้าปก ความสว่างของขอบ และความโปร่งใสของมินิเพลเยอร์แบบกระจก พร้อมตัวอย่างแสดงผล</string>
   <string name="morphe_music_miniplayer_glass_artwork_padding_title">ระยะห่างของรูปหน้าปก</string>
-  <string name="morphe_music_miniplayer_glass_blur_summary">ระดับความเบลอของหน้าเพจที่อยู่หลัง miniplayer แบบกระจก (Android 12 และรุ่นที่ใหม่กว่า) หากตั้งค่าเป็น 0 หน้าเพจจะแสดงผลอย่างชัดเจน และสำหรับเวอร์ชันก่อน Android 12 หน้าเพจจะถูกปิดทับ</string>
-  <string name="morphe_music_miniplayer_glass_light_summary">ย้อมสีเครื่องเล่นจิ๋วแบบกระจกเป็นสีขาวแทนสีเข้ม เพื่อให้ได้กระจกที่ดูสว่างและใสยิ่งขึ้น</string>
-  <string name="morphe_music_miniplayer_glass_album_tint_summary">ย้อมสีเครื่องเล่นจิ๋วแบบกระจกด้วยสีของหน้าปกอัลบั้มของเพลงที่กำลังเล่น</string>
+  <string name="morphe_music_miniplayer_glass_blur_summary">ระดับความเบลอของหน้าเพจที่อยู่หลังมินิเพลเยอร์แบบกระจก (Android 12 และรุ่นที่ใหม่กว่า) หากตั้งค่าเป็น 0 หน้าเพจจะแสดงผลอย่างชัดเจน และสำหรับเวอร์ชันก่อน Android 12 หน้าเพจจะถูกปิดทับ</string>
+  <string name="morphe_music_miniplayer_glass_light_summary">ย้อมสีมินิเพลเยอร์แบบกระจกเป็นสีขาวแทนสีเข้ม เพื่อให้ได้กระจกที่ดูสว่างและใสยิ่งขึ้น</string>
+  <string name="morphe_music_miniplayer_glass_album_tint_summary">ย้อมสีมินิเพลเยอร์แบบกระจกด้วยสีของหน้าปกอัลบั้มของเพลงที่กำลังเล่น</string>
   <string name="morphe_music_miniplayer_glass_spinning_artwork_title">รูปหน้าปกหมุนได้</string>
-  <string name="morphe_music_miniplayer_glass_spinning_artwork_summary">ทำให้รูปหน้าปกของเครื่องเล่นจิ๋วแบบกระจกเป็นทรงกลม และหมุนเหมือนแผ่นเสียงขณะเล่นเพลง</string>
+  <string name="morphe_music_miniplayer_glass_spinning_artwork_summary">ทำให้รูปหน้าปกของมินิเพลเยอร์แบบกระจกเป็นทรงกลม และหมุนเหมือนแผ่นเสียงขณะเล่นเพลง</string>
   <string name="morphe_music_miniplayer_glass_hide_progress_bar_title">ซ่อนแถบความคืบหน้า</string>
-  <string name="morphe_music_miniplayer_glass_hide_progress_bar_summary">ซ่อนแถบความคืบหน้าด้านล่างของเครื่องเล่นจิ๋วแบบกระจก</string>
+  <string name="morphe_music_miniplayer_glass_hide_progress_bar_summary">ซ่อนแถบความคืบหน้าด้านล่างของมินิเพลเยอร์แบบกระจก</string>
   <!-- Labels of the preview, shown before the navigation bar was seen. Use the same localized wording YouTube Music displays for the tabs. -->
   <string name="morphe_music_navigation_bar_glass_preview_home">หน้าแรก</string>
   <string name="morphe_music_navigation_bar_glass_preview_samples">ตัวอย่าง</string>
@@ -855,9 +858,9 @@ Second \"item\" text"</string>
   <string name="morphe_music_lyrics_player_live_gap_outro_3">ท่อนจบแบบบรรเลง</string>
   <string name="morphe_music_lyrics_player_live_gap_outro_4">ท่อนจบ</string>
   <string name="morphe_music_lyrics_mini_track_format_title">รูปแบบชื่อเพลง/ศิลปิน</string>
-  <string name="morphe_music_lyrics_mini_track_format_summary">รูปแบบของแทร็กที่แสดงพร้อมกับเนื้อเพลงใน Miniplayer และ MediaSession โดย {t} คือชื่อเพลง, {a} คือศิลปิน และ {v} คือเวอร์ชัน เช่น Acoustic เมื่อแหล่งที่มาของเนื้อเพลงมีระบุไว้ ข้อความที่อยู่ระหว่างเครื่องหมายโคลอนสองตัวจะแสดงก็ต่อเมื่อตัวแปรทุกตัวภายในนั้นมีค่า ให้ใช้ \\: สำหรับเครื่องหมายโคลอนทั่วไป แต่ละบรรทัดจะแสดงผลสลับกันไปเมื่อเนื้อเพลงเปลี่ยน</string>
+  <string name="morphe_music_lyrics_mini_track_format_summary">รูปแบบของแทร็กที่แสดงพร้อมกับเนื้อเพลงในมินิเพลเยอร์และ MediaSession โดย {t} คือชื่อเพลง, {a} คือศิลปิน และ {v} คือเวอร์ชัน เช่น Acoustic เมื่อแหล่งที่มาของเนื้อเพลงมีระบุไว้ ข้อความที่อยู่ระหว่างเครื่องหมายโคลอนสองตัวจะแสดงก็ต่อเมื่อตัวแปรทุกตัวภายในนั้นมีค่า ให้ใช้ \\: สำหรับเครื่องหมายโคลอนทั่วไป แต่ละบรรทัดจะแสดงผลสลับกันไปเมื่อเนื้อเพลงเปลี่ยน</string>
   <string name="morphe_music_lyrics_mini_encapsulation_title">รูปแบบบรรทัดเนื้อเพลง</string>
-  <string name="morphe_music_lyrics_mini_encapsulation_summary">รูปแบบของบรรทัดเนื้อเพลงใน miniplayer และ MediaSession โดย {lrc} คือบรรทัดเนื้อเพลง และ {n} คือจำนวนครั้งที่ร้องซ้ำติดต่อกัน ข้อความที่อยู่ระหว่างเครื่องหมายโคลอนจะแสดงก็ต่อเมื่อบรรทัดนั้นมีการร้องซ้ำ ให้ใช้ \\: สำหรับเครื่องหมายโคลอน</string>
+  <string name="morphe_music_lyrics_mini_encapsulation_summary">รูปแบบของบรรทัดเนื้อเพลงในมินิเพลเยอร์และ MediaSession โดย {lrc} คือบรรทัดเนื้อเพลง และ {n} คือจำนวนครั้งที่ร้องซ้ำติดต่อกัน ข้อความที่อยู่ระหว่างเครื่องหมายโคลอนจะแสดงก็ต่อเมื่อบรรทัดนั้นมีการร้องซ้ำ ให้ใช้ \\: สำหรับเครื่องหมายโคลอน</string>
   <string name="morphe_music_lyrics_mini_encapsulation_invalid">รูปแบบต้องมี {lrc}</string>
   <string name="morphe_music_lyrics_mini_track_format_menu_summary">เทมเพลตบรรทัดศิลปินและจังหวะแอนิเมชัน</string>
   <string name="morphe_music_lyrics_mini_artist_min_label">เวลาแสดงบนหน้าจอขั้นต่ำ (มิลลิวินาที)</string>
@@ -1016,23 +1019,23 @@ Second \"item\" text"</string>
   <string name="morphe_crossfade_duration_400ms">400 มิลลิวินาที</string>
   <string name="morphe_crossfade_duration_600ms">600 มิลลิวินาที</string>
   <string name="morphe_crossfade_duration_800ms">800 มิลลิวินาที</string>
-  <string name="morphe_music_crossfade_cast_disclaimer_dialog_title">การเฟดเสียงขณะแคส</string>
-  <string name="morphe_music_crossfade_cast_disclaimer_message">ไม่รองรับการเฟดเสียงขณะแคส คุณยังคงสามารถแคสได้ และเพลงจะเปลี่ยนโดยไม่มีการเฟดเสียงจนกว่าคุณจะหยุดแคส</string>
-  <string name="morphe_music_crossfade_on_seek_title">Crossfade เมื่อเลื่อนตำแหน่ง</string>
+  <string name="morphe_music_crossfade_cast_disclaimer_dialog_title">การจางไขว้ขณะแคสต์</string>
+  <string name="morphe_music_crossfade_cast_disclaimer_message">ไม่รองรับการจางไขว้ขณะแคสต์ คุณยังคงสามารถแคสต์ได้ และเพลงจะเปลี่ยนโดยไม่มีการจางไขว้จนกว่าคุณจะหยุดแคสต์</string>
+  <string name="morphe_music_crossfade_on_seek_title">จางไขว้เมื่อเลื่อนตำแหน่ง</string>
   <string name="morphe_music_crossfade_on_seek_summary">จะค่อยๆ เปลี่ยนเสียงไปยังตำแหน่งใหม่เมื่อคุณเลื่อนหา แทนที่จะตัดเปลี่ยนทันที</string>
-  <string name="morphe_music_crossfade_pause_fade_title">เฟดออกเมื่อหยุดชั่วคราว</string>
+  <string name="morphe_music_crossfade_pause_fade_title">จางออกเมื่อหยุดชั่วคราว</string>
   <string name="morphe_music_crossfade_pause_fade_summary">ลดระดับเสียงลงอย่างนุ่มนวลก่อนหยุดชั่วคราว รวมถึงเมื่อแอปอื่นเริ่มเล่นเสียง</string>
-  <string name="morphe_music_crossfade_pause_fade_duration_title">ระยะเวลาการเฟดเมื่อหยุดชั่วคราวและเล่นต่อ</string>
-  <string name="morphe_music_crossfade_resume_fade_title">เฟดเข้าเมื่อเล่นต่อ</string>
+  <string name="morphe_music_crossfade_pause_fade_duration_title">ระยะเวลาการจางเมื่อหยุดชั่วคราวและเล่นต่อ</string>
+  <string name="morphe_music_crossfade_resume_fade_title">จางเข้าเมื่อเล่นต่อ</string>
   <string name="morphe_music_crossfade_resume_fade_summary">เพิ่มระดับเสียงขึ้นอย่างนุ่มนวลเมื่อเริ่มเล่นเพลงต่อหลังจากหยุดชั่วคราว</string>
-  <string name="morphe_music_crossfade_seek_duration_title">ระยะเวลาการเฟดเมื่อเลื่อนหา</string>
-  <string name="morphe_music_crossfade_setup_dialog_message">"Crossfade จะเล่นเพลงสองเพลงพร้อมกัน ซึ่งการสตรีมในปัจจุบันไม่สามารถทำได้ จำเป็นต้องเปิด 'จำลองสตรีมวิดีโอ' ด้วยไคลเอนต์ 'TV Simply'
+  <string name="morphe_music_crossfade_seek_duration_title">ระยะเวลาการจางเมื่อเลื่อนหา</string>
+  <string name="morphe_music_crossfade_setup_dialog_message">"การจางไขว้จะเล่นเพลงสองเพลงพร้อมกัน ซึ่งการสตรีมในปัจจุบันไม่สามารถทำได้ จำเป็นต้องเปิด 'ปลอมแปลงสตรีมวิดีโอ' ด้วยไคลเอนต์ 'TV Simply'
 
-การเปิด crossfade จะเปลี่ยนการตั้งค่าเหล่านี้ให้คุณ แอปจะรีสตาร์ทเมื่อคุณออกจากหน้าการตั้งค่า"</string>
+การเปิดการจางไขว้จะเปลี่ยนการตั้งค่าเหล่านี้ให้คุณ แอปจะรีสตาร์ทเมื่อคุณออกจากหน้าการตั้งค่า"</string>
   <string name="morphe_music_crossfade_setup_dialog_confirm">เปิด</string>
-  <string name="morphe_music_crossfade_setup_dialog_potoken">ผู้ให้บริการ PoToken ภายนอก (PotHelper) จะไม่ถูกใช้งานในขณะที่เปิด \'จำลองสตรีมวิดีโอ\' อยู่</string>
-  <string name="morphe_music_crossfade_setup_dialog_title">ตั้งค่า crossfade</string>
-  <string name="morphe_music_crossfade_setup_unavailable_message">Crossfade จำเป็นต้องใช้แพตช์ \'Spoof video streams\' กรุณาแพตช์แอปอีกครั้งโดยรวมแพตช์นี้เข้าด้วยกัน</string>
+  <string name="morphe_music_crossfade_setup_dialog_potoken">ผู้ให้บริการ PoToken ภายนอก (PotHelper) จะไม่ถูกใช้งานในขณะที่เปิด \'ปลอมแปลงสตรีมวิดีโอ\' อยู่</string>
+  <string name="morphe_music_crossfade_setup_dialog_title">ตั้งค่าการจางไขว้</string>
+  <string name="morphe_music_crossfade_setup_unavailable_message">การจางไขว้จำเป็นต้องใช้แพตช์ \'ปลอมแปลงสตรีมวิดีโอ\' กรุณาแพตช์แอปอีกครั้งโดยรวมแพตช์นี้เข้าด้วยกัน</string>
   <string name="morphe_music_discord_rpc_screen_title">Discord Rich Presence</string>
   <string name="morphe_music_discord_rpc_about_summary">"Discord Rich Presence จะแสดงแทร็กที่กำลังเล่นบนโปรไฟล์ Discord ของคุณ
 
@@ -1097,4 +1100,143 @@ Second \"item\" text"</string>
   <string name="morphe_music_smart_loudness_auto_limit">ลดการผิดเพี้ยนของเสียงโดยอัตโนมัติ</string>
   <string name="morphe_music_smart_loudness_auto_limit_summary">จำกัดระดับบูสต์ไว้ที่ +2 dB หากต้องการบูสต์ให้สูงกว่านี้โดยไม่มีตัวเลือกนี้ จำเป็นต้องได้รับการยืนยัน</string>
   <string name="morphe_music_smart_loudness_confirm_gain">บูสต์แทร็กที่เบาขึ้นสูงสุด +%1$d dB หรือไม่? ส่วนที่ดังจะถูกบีบอัดและ Crossfade จะจำกัดแทร็กที่ซ้อนทับกัน แต่เสียงอาจยังคงเกิดการคลิปและผิดเพี้ยนได้</string>
+  <!-- interaction.downloads.smartDownloadsPatch -->
+  <string name="morphe_music_smart_downloads_screen_title">การดาวน์โหลดอัจฉริยะ</string>
+  <string name="morphe_music_smart_downloads_screen_summary">ดาวน์โหลดเพลงที่คุณเล่นบ่อยโดยอัตโนมัติ</string>
+  <string name="morphe_music_smart_downloads_title">เปิดใช้งานการดาวน์โหลดอัจฉริยะ</string>
+  <string name="morphe_music_smart_downloads_summary">เพลงจะถูกดาวน์โหลดหลังจากเล่นไปไม่กี่ครั้ง และจะถูกนำออกเมื่อไม่ได้เล่นอีกต่อไป เพลงที่คุณดาวน์โหลดเองจะไม่ถูกนำออก</string>
+  <string name="morphe_music_smart_downloads_play_threshold_title">จำนวนครั้งที่เล่นก่อนดาวน์โหลด</string>
+  <string name="morphe_music_smart_downloads_play_threshold_entry_3">เล่น 3 ครั้ง</string>
+  <string name="morphe_music_smart_downloads_play_threshold_entry_4">เล่น 4 ครั้ง</string>
+  <string name="morphe_music_smart_downloads_play_threshold_entry_5">เล่น 5 ครั้ง</string>
+  <string name="morphe_music_smart_downloads_max_songs_title">จำนวนเพลงสูงสุด</string>
+  <string name="morphe_music_smart_downloads_max_songs_summary">จำนวนเพลงสูงสุดที่การดาวน์โหลดอัจฉริยะจะเก็บไว้</string>
+  <string name="morphe_music_smart_downloads_max_storage_title">พื้นที่จัดเก็บสูงสุด</string>
+  <string name="morphe_music_smart_downloads_max_storage_summary">พื้นที่จัดเก็บสูงสุดที่เพลงของการดาวน์โหลดอัจฉริยะใช้</string>
+  <string name="morphe_music_smart_downloads_storage_mode_title">โหมดพื้นที่จัดเก็บ</string>
+  <string name="morphe_music_smart_downloads_storage_mode_entry_save_storage">ประหยัดพื้นที่จัดเก็บ</string>
+  <string name="morphe_music_smart_downloads_storage_mode_entry_balanced">สมดุล</string>
+  <string name="morphe_music_smart_downloads_storage_mode_entry_keep_more_songs">เก็บเพลงไว้มากขึ้น</string>
+  <string name="morphe_music_smart_downloads_cleanup_mode_title">การล้างข้อมูล</string>
+  <string name="morphe_music_smart_downloads_cleanup_mode_entry_automatic">อัตโนมัติ</string>
+  <string name="morphe_music_smart_downloads_cleanup_mode_entry_manual">นำเพลงที่ไม่มีการเคลื่อนไหวออกด้วยตนเอง</string>
+  <string name="morphe_music_smart_downloads_cleanup_mode_entry_never">ไม่นำเพลงออกเลย</string>
+  <string name="morphe_music_smart_downloads_inactivity_days_title">นำเพลงที่ไม่มีการเคลื่อนไหวออก</string>
+  <string name="morphe_music_smart_downloads_inactivity_days_entry_7">หลังจากไม่มีการเล่น 7 วัน</string>
+  <string name="morphe_music_smart_downloads_inactivity_days_entry_14">หลังจากไม่มีการเล่น 14 วัน</string>
+  <string name="morphe_music_smart_downloads_inactivity_days_entry_30">หลังจากไม่มีการเล่น 30 วัน</string>
+  <string name="morphe_music_smart_downloads_inactivity_days_entry_never">ไม่มีเลย</string>
+  <string name="morphe_music_smart_downloads_reset_days_title">เริ่มใหม่เป็นระยะ</string>
+  <string name="morphe_music_smart_downloads_reset_days_entry_off">ปิด</string>
+  <string name="morphe_music_smart_downloads_reset_days_entry_30">ทุกๆ 30 วัน</string>
+  <string name="morphe_music_smart_downloads_reset_days_entry_60">ทุกๆ 60 วัน</string>
+  <string name="morphe_music_smart_downloads_wifi_only_title">Wi-Fi เท่านั้น</string>
+  <string name="morphe_music_smart_downloads_wifi_only_summary">เพลงจะถูกดาวน์โหลดบนเครือข่าย Wi-Fi ที่ไม่จำกัดปริมาณข้อมูลเท่านั้น</string>
+  <string name="morphe_music_smart_downloads_like_boost_title">ดาวน์โหลดเพลงที่ชอบ</string>
+  <string name="morphe_music_smart_downloads_like_boost_summary">เพลงจะถูกดาวน์โหลดทันทีเมื่อคุณกดชอบ</string>
+  <string name="morphe_music_smart_downloads_battery_guard_title">หยุดชั่วคราวเมื่อแบตเตอรี่ต่ำ</string>
+  <string name="morphe_music_smart_downloads_battery_guard_summary">เพลงจะไม่ถูกดาวน์โหลดในขณะที่แบตเตอรี่ต่ำกว่า 15% และไม่ได้ชาร์จ</string>
+  <string name="morphe_music_smart_downloads_status_title">สถานะ</string>
+  <string name="morphe_music_smart_downloads_status_summary">แสดงเพลงและกิจกรรมของการดาวน์โหลดอัจฉริยะ</string>
+  <string name="morphe_music_smart_downloads_cleanup_title">ล้างข้อมูล</string>
+  <string name="morphe_music_smart_downloads_cleanup_summary">นำเพลงออกหรือปกป้องเพลง หรือนำเพลงทั้งหมดที่ไม่ได้ปักหมุดหรือปกป้องออก</string>
+  <string name="morphe_music_smart_downloads_status_summary_format">เพลง %1$s/%2$s - %3$s/%4$s MB - ปักหมุดไว้ %5$s</string>
+  <string name="morphe_music_smart_downloads_error_not_ready">YouTube Music ไม่สามารถเริ่มการดาวน์โหลดได้</string>
+  <string name="morphe_music_smart_downloads_remove_unavailable">ยังไม่สามารถนำเพลงออกได้ ให้เล่นเพลงหรือเปิดรายการดาวน์โหลดของคุณแล้วลองอีกครั้ง</string>
+  <string name="morphe_music_smart_downloads_activity_score">คะแนน %s</string>
+  <string name="morphe_music_smart_downloads_activity_verified">ดาวน์โหลดแล้ว</string>
+  <string name="morphe_music_smart_downloads_activity_removed_user">คุณนำออกแล้ว</string>
+  <string name="morphe_music_smart_downloads_activity_excluded_user">คุณยกเว้นแล้ว</string>
+  <string name="morphe_music_smart_downloads_activity_reset_title">เริ่มใหม่แล้ว</string>
+  <string name="morphe_music_smart_downloads_activity_reset_detail">นำเพลงทั้งหมดที่ไม่ได้ปักหมุดหรือปกป้องออกแล้ว</string>
+  <string name="morphe_music_smart_downloads_activity_restored_title">คืนค่าการสำรองข้อมูลแล้ว</string>
+  <string name="morphe_music_smart_downloads_activity_restored_detail">คืนค่าเพลง %1$s เพลง, รอคิว %2$s เพลง</string>
+  <string name="morphe_music_smart_downloads_reason_removed_in_app">นำออกจากรายการดาวน์โหลดของ YouTube Music</string>
+  <string name="morphe_music_smart_downloads_reason_inactive">ไม่มีการเล่นเป็นเวลา %s วัน</string>
+  <string name="morphe_music_smart_downloads_reason_limits">เกินจำนวนเพลงหรือพื้นที่จัดเก็บสูงสุด</string>
+  <string name="morphe_music_smart_downloads_reason_manual">คุณล้างข้อมูลแล้ว</string>
+  <string name="morphe_music_smart_downloads_toast_queued_like">กำลังดาวน์โหลดเพลงที่ชอบ</string>
+  <string name="morphe_music_smart_downloads_menu_pin">ปักหมุดในการดาวน์โหลดอัจฉริยะ</string>
+  <string name="morphe_music_smart_downloads_menu_unpin">เลิกปักหมุดจากการดาวน์โหลดอัจฉริยะ</string>
+  <string name="morphe_music_smart_downloads_toast_pinned">ปักหมุดในการดาวน์โหลดอัจฉริยะแล้ว</string>
+  <string name="morphe_music_smart_downloads_toast_unpinned">เลิกปักหมุดจากการดาวน์โหลดอัจฉริยะแล้ว</string>
+  <string name="morphe_music_smart_downloads_dashboard_title">การดาวน์โหลดอัจฉริยะ</string>
+  <string name="morphe_music_smart_downloads_header_summary">%1$s - รอคิว %2$s</string>
+  <string name="morphe_music_smart_downloads_search_hint">ค้นหาชื่อเพลงหรือศิลปิน</string>
+  <string name="morphe_music_smart_downloads_sort_prefix">จัดเรียงตาม: %s</string>
+  <string name="morphe_music_smart_downloads_sort_score">คะแนน</string>
+  <string name="morphe_music_smart_downloads_sort_plays">การเล่น</string>
+  <string name="morphe_music_smart_downloads_sort_recent">ล่าสุด</string>
+  <string name="morphe_music_smart_downloads_sort_size">ขนาด</string>
+  <string name="morphe_music_smart_downloads_tab_tracks">เพลง</string>
+  <string name="morphe_music_smart_downloads_tab_overview">ภาพรวม</string>
+  <string name="morphe_music_smart_downloads_tab_activity">กิจกรรม</string>
+  <string name="morphe_music_smart_downloads_tab_insights">ข้อมูลเชิงลึก</string>
+  <string name="morphe_music_smart_downloads_btn_backup">สำรองข้อมูล</string>
+  <string name="morphe_music_smart_downloads_btn_restore">คืนค่า</string>
+  <string name="morphe_music_smart_downloads_btn_close">ปิด</string>
+  <string name="morphe_music_smart_downloads_backup_saved">บันทึกการสำรองข้อมูลไปยัง %s แล้ว</string>
+  <string name="morphe_music_smart_downloads_backup_failed">ไม่สามารถบันทึกการสำรองข้อมูลได้</string>
+  <string name="morphe_music_smart_downloads_restore_ok">คืนค่าเพลง %1$s เพลง, รอคิว %2$s เพลง</string>
+  <string name="morphe_music_smart_downloads_restore_none">ไม่พบการสำรองข้อมูล</string>
+  <string name="morphe_music_smart_downloads_action_pin">ปักหมุด</string>
+  <string name="morphe_music_smart_downloads_action_unpin">เลิกปักหมุด</string>
+  <string name="morphe_music_smart_downloads_action_protect">ปกป้อง</string>
+  <string name="morphe_music_smart_downloads_action_unprotect">ยกเลิกการปกป้อง</string>
+  <string name="morphe_music_smart_downloads_action_cache_now">ดาวน์โหลดตอนนี้</string>
+  <string name="morphe_music_smart_downloads_action_exclude">ยกเว้นและนำออก</string>
+  <string name="morphe_music_smart_downloads_action_delete">นำออก</string>
+  <string name="morphe_music_smart_downloads_toast_protected">ปกป้องแล้ว</string>
+  <string name="morphe_music_smart_downloads_toast_unprotected">ยกเลิกการปกป้องแล้ว</string>
+  <string name="morphe_music_smart_downloads_toast_queued_critical">กำลังดาวน์โหลดลำดับถัดไป</string>
+  <string name="morphe_music_smart_downloads_toast_excluded">ยกเว้นแล้ว</string>
+  <string name="morphe_music_smart_downloads_toast_deleted">นำออกแล้ว</string>
+  <string name="morphe_music_smart_downloads_state_cached">ดาวน์โหลดแล้ว</string>
+  <string name="morphe_music_smart_downloads_state_downloading">กำลังดาวน์โหลด</string>
+  <string name="morphe_music_smart_downloads_state_plays">เล่น %1$s/%2$s ครั้ง</string>
+  <string name="morphe_music_smart_downloads_tag_pinned">ปักหมุดแล้ว</string>
+  <string name="morphe_music_smart_downloads_tag_protected">ปกป้องแล้ว</string>
+  <string name="morphe_music_smart_downloads_tag_liked">ชอบแล้ว</string>
+  <string name="morphe_music_smart_downloads_overview_text">"เพลง
+- ดาวน์โหลดแล้ว: %1$s / %2$s
+- กำลังดาวน์โหลด: %3$s
+- ปักหมุดแล้ว: %4$s
+- ปกป้องแล้ว: %5$s
+- ชอบแล้ว: %6$s
+- รอคิว: %7$s
+- ล้มเหลว: %8$s
+
+พื้นที่จัดเก็บ
+- ที่ใช้ (โดยประมาณ): %9$s MB
+- สูงสุด: %10$s MB (%11$s)
+- คงเหลือ: %12$s MB
+- พื้นที่ว่างในอุปกรณ์: %13$s MB
+- การล้างข้อมูล: %14$s
+- เพลงที่ต้องล้างข้อมูล: %15$s"</string>
+  <string name="morphe_music_smart_downloads_activity_empty">ยังไม่มีกิจกรรม</string>
+  <string name="morphe_music_smart_downloads_insights_top">เล่นบ่อยที่สุด</string>
+  <string name="morphe_music_smart_downloads_insights_approaching">เกือบจะเล่นถึงเกณฑ์แล้ว</string>
+  <string name="morphe_music_smart_downloads_insights_none">ไม่มี</string>
+  <string name="morphe_music_smart_downloads_insights_queue">คิว</string>
+  <string name="morphe_music_smart_downloads_insights_queue_empty">คิวว่างเปล่า</string>
+  <string name="morphe_music_smart_downloads_clear_title">ล้างข้อมูล</string>
+  <string name="morphe_music_smart_downloads_clear_opt_preview">แสดงเพลงที่ต้องล้างข้อมูล</string>
+  <string name="morphe_music_smart_downloads_clear_opt_select">นำเพลงออก</string>
+  <string name="morphe_music_smart_downloads_clear_opt_protect">ปกป้องเพลง</string>
+  <string name="morphe_music_smart_downloads_clear_opt_all">นำเพลงทั้งหมดที่ไม่ได้ปักหมุดหรือปกป้องออก</string>
+  <string name="morphe_music_smart_downloads_preview_title">ล้างข้อมูล</string>
+  <string name="morphe_music_smart_downloads_preview_empty">ไม่มีเพลงที่ต้องล้างข้อมูล</string>
+  <string name="morphe_music_smart_downloads_preview_candidates_title">เพลงที่ต้องล้างข้อมูล (%s)</string>
+  <string name="morphe_music_smart_downloads_preview_run">ล้างข้อมูล</string>
+  <string name="morphe_music_smart_downloads_preview_cleaned">นำเพลงออกแล้ว %s เพลง</string>
+  <string name="morphe_music_smart_downloads_no_tracks">การดาวน์โหลดอัจฉริยะยังไม่มีเพลง</string>
+  <string name="morphe_music_smart_downloads_delete_selected_title">นำเพลงออก</string>
+  <string name="morphe_music_smart_downloads_delete_selected_btn">นำออก</string>
+  <string name="morphe_music_smart_downloads_removed_count">นำเพลงออกแล้ว %s เพลง</string>
+  <string name="morphe_music_smart_downloads_protect_title">ปกป้องเพลง</string>
+  <string name="morphe_music_smart_downloads_done">เสร็จสิ้น</string>
+  <string name="morphe_music_smart_downloads_confirm_clear_title">นำเพลงทั้งหมดออกใช่หรือไม่</string>
+  <string name="morphe_music_smart_downloads_confirm_clear_msg">เพลงที่ปักหมุดและปกป้องจะยังคงอยู่</string>
+  <string name="morphe_music_smart_downloads_clear_btn">นำออก</string>
+  <string name="morphe_music_smart_downloads_cleared_toast">นำเพลงออกแล้ว</string>
 </resources>

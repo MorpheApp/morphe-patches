@@ -7,11 +7,24 @@
 
 package app.morphe.extension.youtube.patches;
 
+import android.animation.Animator;
+import android.animation.AnimatorListenerAdapter;
+import android.animation.ObjectAnimator;
+import android.animation.PropertyValuesHolder;
+import android.transition.TransitionValues;
+import android.transition.Visibility;
+import android.view.View;
+import android.view.ViewGroup;
+import android.view.animation.DecelerateInterpolator;
+import android.widget.PopupWindow;
+
 import androidx.annotation.Nullable;
 
 import java.util.Objects;
 
 import app.morphe.extension.shared.Logger;
+import app.morphe.extension.shared.ResourceType;
+import app.morphe.extension.shared.ResourceUtils;
 import app.morphe.extension.youtube.settings.Settings;
 
 @SuppressWarnings("unused")
@@ -97,5 +110,60 @@ public final class ForceAnimationsPatch {
      */
     public static boolean useAnimationDecision(boolean original) {
         return original || Settings.FORCE_ANIMATIONS.get() != AnimationsMode.DEFAULT;
+    }
+
+    /**
+     * Fades and zooms in the menu of a floating menu when it opens, with the views of the popup window.
+     * The popup window moves when its menu changes size, such as when an item is added after the menu opens,
+     * and that stops an animation of the window itself.
+     */
+    private static final class FloatingMenuEnterTransition extends Visibility {
+        private static final long DURATION_MS = 200;
+        private static final float START_SCALE = 0.9f;
+
+        FloatingMenuEnterTransition() {
+            setMode(MODE_IN);
+            setDuration(DURATION_MS);
+            setInterpolator(new DecelerateInterpolator());
+        }
+
+        @Override
+        public Animator onAppear(ViewGroup sceneRoot, View view,
+                                 TransitionValues startValues, TransitionValues endValues) {
+            Animator animator = ObjectAnimator.ofPropertyValuesHolder(view,
+                    PropertyValuesHolder.ofFloat(View.ALPHA, 0, 1),
+                    PropertyValuesHolder.ofFloat(View.SCALE_X, START_SCALE, 1),
+                    PropertyValuesHolder.ofFloat(View.SCALE_Y, START_SCALE, 1));
+            animator.addListener(new AnimatorListenerAdapter() {
+                @Override
+                public void onAnimationEnd(Animator animation) {
+                    // Also when the menu closes before the animation ends.
+                    view.setAlpha(1);
+                    view.setScaleX(1);
+                    view.setScaleY(1);
+                }
+            });
+            return animator;
+        }
+    }
+
+    /**
+     * Injection point.
+     * <p>
+     * The popup window of a floating menu, such as the menu of a feed video on a tablet, right after it is
+     * created. The app shows it without an animation. When the animations are always on, it fades and zooms in
+     * when it opens, and fades and zooms out when it closes.
+     */
+    public static void setFloatingMenuAnimation(PopupWindow popupWindow) {
+        try {
+            if (Settings.FORCE_ANIMATIONS.get() == AnimationsMode.ALWAYS_ON) {
+                popupWindow.setEnterTransition(new FloatingMenuEnterTransition());
+                // The window is removed as soon as the menu closes, and the system animates it out.
+                popupWindow.setAnimationStyle(ResourceUtils.getIdentifierOrThrow(
+                        ResourceType.STYLE, "morphe_floating_menu_animation"));
+            }
+        } catch (Exception ex) {
+            Logger.printException(() -> "setFloatingMenuAnimation failure", ex);
+        }
     }
 }

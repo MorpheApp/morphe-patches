@@ -702,6 +702,27 @@ val themePatch = baseThemePatch(
             }
         }
 
+        // A transparent top bar and tabs bar of a channel page show the previous page through them
+        // while the channel page slides in over it. They keep the background of the theme instead.
+        // The transparent top bar itself is kept, as the gradient at the top of the 'You' tab goes on below it.
+        if (is_21_35_or_greater) {
+            // The header of a page, such as the one of a channel, gets the background of the theme
+            // only while the page transition flag is off. The channel flag (21.41+) is not found in older targets.
+            listOf(
+                PageTransitionTopBarBackgroundFeatureFlagFingerprint,
+                ChannelHeaderBelowTopBarFeatureFlagFingerprint
+            ).forEach { fingerprint ->
+                fingerprint.matchAllMethodIndicesForEach(requireMatches = false) { index ->
+                    insertLiteralOverride(index, false)
+                }
+            }
+
+            // The tabs bar of a page is left without a background while the transparent top bar is on.
+            TabsBarTransparentTopBarFeatureFlagFingerprint.matchOrNull()?.let {
+                it.method.insertLiteralOverride(it.instructionMatches.last().index, false)
+            }
+        }
+
         // Popup background of drop-down menus (Spinners) falls back to the Android OS
         // default, which remains gray and does not go with a custom theme color.
         SpinnerThemeHookFingerprint.matchAll().forEach { match ->

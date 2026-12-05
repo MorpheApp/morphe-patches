@@ -17,6 +17,7 @@ import app.morphe.patches.youtube.misc.fix.imagegradient.fixImageGradientEdgesPa
 import app.morphe.patches.youtube.misc.playservice.is_20_29_or_greater
 import app.morphe.patches.youtube.misc.playservice.is_21_30_or_greater
 import app.morphe.patches.youtube.misc.playservice.is_21_35_or_greater
+import app.morphe.patches.youtube.misc.playservice.is_21_49_or_greater
 import app.morphe.patches.youtube.misc.playservice.versionCheckPatch
 import app.morphe.util.insertLiteralOverride
 import com.android.tools.smali.dexlib2.iface.instruction.FiveRegisterInstruction
@@ -42,15 +43,18 @@ val disableRenderNextPatch = patch(
     execute {
         // Do not provide ElementsServices to the section list, required to convert Litho components.
         // The flag is inlined in 21.30+, so it's overridden only where the section list uses it.
-        (if (is_21_30_or_greater) {
-            RenderNextPresentContextFeatureFlagFingerprint
-        } else {
-            RenderNextFeatureFlagFingerprint
-        }).let {
-            it.method.insertLiteralOverride(
-                it.instructionMatches.first().index,
-                false
-            )
+        // 21.49+ never provides ElementsServices to the section list.
+        if (!is_21_49_or_greater) {
+            (if (is_21_30_or_greater) {
+                RenderNextPresentContextFeatureFlagFingerprint
+            } else {
+                RenderNextFeatureFlagFingerprint
+            }).let {
+                it.method.insertLiteralOverride(
+                    it.instructionMatches.first().index,
+                    false
+                )
+            }
         }
 
         // Do not present elements with RenderNext, even if the server enables it.
@@ -97,8 +101,9 @@ val disableRenderNextPatch = patch(
             }
         }
 
-        if (is_20_29_or_greater) {
+        if (is_20_29_or_greater && !is_21_49_or_greater) {
             // Do not convert Litho components to RenderNext.
+            // 21.49+ no longer converts them.
             RenderNextTemplateCheckFingerprint.method.returnEarly(false)
         }
 

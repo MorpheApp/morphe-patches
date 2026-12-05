@@ -635,12 +635,28 @@ Za dostop do nastavitev omogočite gumb Nastavitve prek Navigacija → Orodna vr
   <string name="morphe_player_control_buttons_background_opacity_title">Prosojnost kontrolnih gumbov</string>
   <string name="morphe_player_control_buttons_background_opacity_summary">Prilagodi motnost ozadja za gumbe za upravljanje predvajalnika in časovno vrstico (0 je nevidno, 100 je neprozorno)</string>
   <!-- layout.captions.autoCaptionsPatch -->
-  <string name="morphe_auto_captions_style_title">Vidnost samodejnih podnapisov</string>
+  <string name="morphe_auto_captions_style_title">Samodejni podnapisi</string>
   <string name="morphe_auto_captions_style_entry_default">Privzeto</string>
   <string name="morphe_auto_captions_style_entry_1">Vedno prikaži</string>
   <string name="morphe_auto_captions_style_entry_2">Nikoli ne prikazuj</string>
   <string name="morphe_auto_captions_style_entry_3">Prikaži, ko je izključen zvok</string>
   <string name="morphe_auto_captions_style_entry_4">Pokaži, ko je izklopljen zvok</string>
+  <string name="morphe_caption_known_audio_languages_title">Znani jeziki</string>
+  <string name="morphe_caption_known_audio_languages_summary">Skrij samodejne podnapise za jezike, ki jih razumeš.</string>
+  <string name="morphe_auto_captions_style_summary">Izbira načina ga uporabi za videoposnetke in Shorts. Vsak od njih si kasnejše spremembe podnapisov zapomni posebej.</string>
+  <string name="morphe_caption_shorts_mode_migrated">Shorts zdaj uporabljajo ta način, dokler ne izbereš možnosti za podnapise.</string>
+  <string name="morphe_shorts_auto_captions_style_title">Vidnost samodejnih podnapisov v Shorts</string>
+  <string name="morphe_shorts_auto_captions_style_entry_inherit">Enako kot pri običajnih videoposnetkih</string>
+  <string name="morphe_caption_known_languages_empty">Izbrani jeziki niso znani</string>
+  <string name="morphe_caption_reset_cc_title">Ponastavi ročne izbire podnapisov</string>
+  <string name="morphe_caption_reset_cc_summary">Pozabi shranjeno izbiro vklopa ali izklopa in se vrni v trenutni način vidnosti</string>
+  <string name="morphe_caption_reset_watch_cc">Pozabi izbiro za videoposnetke</string>
+  <string name="morphe_caption_reset_shorts_cc">Pozabi izbiro za Shorts</string>
+  <string name="morphe_caption_visibility_reset_hint">Zmena načina počisti zapomnjene ročne izbire podnapisov za videoposnetke in Shorts.</string>
+  <string name="morphe_caption_known_picker_hint">Skrij samodejne podnapise, ko je zvok v jeziku, ki ga izberete tukaj.</string>
+  <string name="morphe_caption_reset_cc_empty">Ni shranjenih ročnih izbir podnapisov</string>
+  <string name="morphe_caption_reset_watch_done">Videoposnetki uporabljajo trenutni način vidnosti podnapisov</string>
+  <string name="morphe_caption_reset_shorts_done">Shorts uporabljajo trenutni način vidnosti podnaslovov</string>
   <!-- layout.captions.autoTranslateCaptionsPatch -->
   <string name="morphe_auto_translate_additional_languages_title">Dodatni jeziki za samodejni prevod</string>
   <string name="morphe_auto_translate_additional_languages_summary">Doda več jezikov v meni za samodejni prevod</string>
@@ -662,12 +678,162 @@ Za dostop do nastavitev omogočite gumb Nastavitve prek Navigacija → Orodna vr
   <string name="morphe_captions_advanced_summary">Možnosti za piškotke in prepise</string>
   <string name="morphe_captions_languages_title">Jezik in prevajanje</string>
   <string name="morphe_captions_presentation_title">Videz in vedenje</string>
+  <string name="morphe_caption_visibility_group_title">Vidnost</string>
+  <string name="morphe_caption_languages_group_title">Jeziki</string>
+  <string name="morphe_caption_visibility_explanation">Velja za videoposnetke in Shorts. Ročne izbire CC se shranijo posebej in imajo prednost, dokler tega načina ne spremenite.</string>
+  <string name="morphe_community_captions_title">Omogoči skupnostne podnaslove</string>
+  <string name="morphe_community_captions_summary">Pošlji trenutni ID videoposnetka YouTube v NekoCap, da najde javne podnaslove. Vsebina podnaslovov se pridobi le, ko izberete skladbo.</string>
+  <string name="morphe_community_captions_provider">NekoCap</string>
+  <string name="morphe_community_captions_track">%1$s · %2$s\n%3$s · %4$d všečkov</string>
+  <string name="morphe_community_captions_unknown_author">Neznan prevajalnik</string>
+  <string name="morphe_community_captions_verified">Preverjeno</string>
+  <string name="morphe_community_captions_unverified">Nepotrjen</string>
+  <string name="morphe_community_captions_active">NekoCap · %1$s</string>
+  <string name="morphe_community_captions_selected">Izbrano · %1$s</string>
+  <string name="morphe_community_captions_no_video">Omogočite skupnostne podnapise in odprite video v predvajalniku.</string>
+  <string name="morphe_community_captions_no_tracks">Zase NekoCap zapisov še ni na voljo. Počakajte na iskanje in poskusite znova.</string>
+  <string name="morphe_community_captions_off">Izklopi NekoCap</string>
+  <string name="morphe_community_captions_loading">Nalaganje skupnostnih podnapisov…</string>
+  <string name="morphe_community_captions_raw_format">Ta NekoCap zapis uporablja nepodprto oblikovanje datoteke podnapisov. Trenutni podnapisi bodo ohranjeni.</string>
+  <string name="morphe_community_captions_error">Skupnostnih podnapisov ni bilo mogoče naložiti. Trenutni podnapisi bodo ohranjeni.</string>
+  <string name="morphe_community_captions_ready">Za ta videoposnetek so nastavljeni skupnostni podnapisov</string>
+  <string name="morphe_captions_about_visibility_title">Vidnost samodejnih podnapisov</string>
+  <string name="morphe_captions_about_visibility_summary">"Izberite, ali naj podnapisovi sledijo nastavitvam YouTube, naj bodo vedno vidni, izklopljeni ali pa vidni le, ko je zvok prtljen ali vklopljen.
+
+Vaše ročne izbire CC imajo prednost in se shranjujejo posebej za vsebini Watch in Shorts. Uporabite Ponastavi ročne izbire podnapisov, da počistite katero koli shranjeno izbiro, ne da bi spremenili samodejni način. Izbira drugega načina počisti obe shranjeni izbiri."</string>
+  <string name="morphe_captions_about_languages_title">Nastavitve jezika</string>
+  <string name="morphe_captions_about_languages_summary">"Uredite prednostne jezike po vrstvu prioritete. Uporabljena bo prva razpoložljiva izbira. Jezik aplikacije sledi trenutnemu jeziku aplikacije; izvirni jezik videoposnetka pa sledi videoposnetku namesto fiksnemu jeziku.
+
+Znani jeziki samodejno skrijejo omogočene podnapise, ko je trenutni jezik zvoka potrjen kot jezik, ki ga razumete. To vključuje tudi podprte posnejavljene zvočne posnetke.
+
+Uporabite meni Samodejno prevajanje za urejanje priljubljenih in izbiro, ali naj se prikažejo nedavni ali dodatni jeziki. Pred odhodom shranite spremembe jezika."</string>
+  <string name="morphe_captions_about_bilingual_title">Dvojezična podpisanja</string>
+  <string name="morphe_captions_about_bilingual_summary">"Izberite sekundarni jezik, nato pa v meniju Podpisanja v videoposnetku vklopite Dvojezična podpisanja. Za prikaz jezikov sta potrebna oba koraka.
+
+Če sta na voljo, se uporabi naložena skladba ali prevod v storitvi YouTube. Naložene skladbe ohranijo svoj časovni razred in sloge. Drugi jezik lahko zagotovi tudi zunanji ponudnik prevodov; v tem primeru se besedilo podpisov pošlje izbranemu storitveni ponudniku.
+
+Statusna sporočila vas obvestijo, ko se drugi jezik pripravlja ali pa ko ni na voljo."</string>
+  <string name="morphe_captions_about_stable_title">Stabilni bloki podpisov</string>
+  <string name="morphe_captions_about_stable_summary">"Omogočite Stabilne bloke podpisov, da lahko podprte samodejne podpise berete v celotnih blokih namesto v pogosto spreminjajočih se fragmentih. Bloki sledijo originalnemu časovnemu razredu podpisov, tudi po iskanju.
+
+Če časovni razred dovoljuje, se bloki namestijo v dve vrtici, ne da bi bilo treba odstraniti besedilo ali zmanjšati izbrano velikost pisave. Naložena podpisanja ohranijo prvotni razpored."</string>
+  <string name="morphe_captions_about_appearance_title">Videz in razpored</string>
+  <string name="morphe_captions_about_appearance_summary">"Odprite Prilagodi podnapise ali Velikost in slog v meniju predvajalnika. Spremembe se shranijo samodejno. Enojni in dvojezični profili so neodvisni. V dvojezičnem načinu uporabite skupni slog ali pa prilagodite primarni in sekundarni slog posebej; razmik in vrstni red prikaza ostajata skupna.
+
+Prilagodite velikost, pisavo, barve, prozornost, robove besedila in ozadja. Samodejna širina izbere berljivo širino za podprte stabilne bloke; ročna širina določi najvišjo mejo. Samodejni položaj ohrani postavitev predvajalnika. Ročni položaj premika običajne podnapise znotraj varnega območja predvajalnika, vključno s črnimi vrstami v polnoznačnem zaslonu. Izklop samodejnega nadzora povrne njegovo zadnjo ročno vrednost.
+
+Nastavitve dostopnosti Androida in namerno nameščanje izdajatelja imajo lahko prednost. Ponastavi vam omogoči izbrati ustrezen obseg za vaš profil."</string>
+  <string name="morphe_captions_about_publisher_title">Oblikovanje izdajatelja</string>
+  <string name="morphe_captions_about_publisher_summary">"Podprti naloženi podnapisi ohranjajo svoje pisave, relativne velikosti besedila, barve, prozornost, ozadja, robove besedila in postavitev, vključno z razlikami znotraj vrstice. Ruby-berišča, besedilo na navpično, zavrte znake in stisnjeno besedilo so ohranjeni za podprte kombinacije.
+
+Spremembe karaokejev in animacij sledijo časovnim razmerjem, ki so priložene podnapisom. Nepodprte kombinacije uporabijo prvotno renderiranje predvajalnika ali berljivo nadomestilo."</string>
+  <string name="morphe_captions_about_playback_title">Načini predvajanja</string>
+  <string name="morphe_captions_about_playback_summary">"Podnapisi sledijo predvajalniku, ko iščete vsebino ali preklopite v polnoznačni zaslon. Podpora za minimizirani predvajalnik je odvisna od različice YouTube. Omogočite podnapise v sliki v sliki za podprto predvajanje v načinu PiP.
+
+Kompaktni predvajalnik morda prikazuje samo primarni jezik, če oba jezika ne skupaj ne pripadata."</string>
+  <string name="morphe_captions_about_limitations_title">Omejitve</string>
+  <string name="morphe_captions_about_limitations_summary">"Razpoložljivost podnapisov in prevodov je odvisna od videa in izbranega storitvenega programa. Drugi jezik morda potrebuje čas, da se pojavi, ali pa morda ni na voljo.
+
+Stabilni bloki morda presegajo dve vrtici ali pa se vrnejo k izvirnim podnapisom predvajalnika, če časovna razporeditev, prostor ali kapaciteta tira preprečuje varno 그룹iranje.
+
+Nekatere prekrivajoče plasti, robovni učinki, robovi oken in napredna tipografija so podprti le deloma. Razpoložljive funkcije so odvisne tudi od različice YouTube in načina predvajanja."</string>
+  <string name="morphe_captions_about_community_title">Skupnostni podpisi</string>
+  <string name="morphe_captions_about_community_summary">"Omogočite skupnostne podpise, da po trenutni ID-ju videa poiščete javne zapise v NekoCap. Če so zapisi najdeni, se NekoCap pojavi v meniju Podpisi videa. Preverite jezik in prevajalca, nato izberite zapis za prenos in predvajanje.
+
+Skupnostni podpisi se predvajajo sinhronizirano z videom, tudi če je YouTube CC izklopljen ali če ni na voljo noben YouTube zapisov. Za njihov ustavitev uporabite možnost Izklopi ali Izklopi NekoCap.
+
+Iskanje pošlje ID videa, ne pa YouTube piškotkov ali poverilnic računa. Vsebina podpisov se prenese šele, ko izberete zapis. Ta eksperimentalna funkcija je namenjena predvajalniku Watch in je odvisna od razpoložljivosti NekoCap."</string>
   <!-- layout.captions.captionViewportPatch -->
   <string name="morphe_caption_scale_title">Velikost podnapisov</string>
   <string name="morphe_caption_scale_summary">Velja za podnapise v enem jeziku in dvojazikodne podnapise</string>
+  <string name="morphe_caption_appearance_group_title">Videz in vedenje</string>
+  <string name="morphe_caption_appearance_editor_title">Prilagodi podpise</string>
+  <string name="morphe_caption_width_title">Širina</string>
+  <string name="morphe_caption_size_slider_title">Velikost</string>
+  <string name="morphe_caption_position_slider_title">Količina</string>
+  <string name="morphe_caption_position_automatic">YouTube (avtomatsko)</string>
+  <string name="morphe_caption_appearance_style">Slog</string>
+  <string name="morphe_caption_appearance_style_summary">Izrecni slogovi podnapisov Androida imajo prednost. Barvo in prozornost lahko prevzameta posebej.</string>
+  <string name="morphe_caption_appearance_back">Nazaj</string>
+  <string name="morphe_caption_appearance_layout">Postavitev</string>
+  <string name="morphe_caption_appearance_background">Ozadje</string>
+  <string name="morphe_caption_appearance_edge">Rob</string>
+  <string name="morphe_caption_appearance_profile_single">Enojen</string>
+  <string name="morphe_caption_appearance_profile_bilingual">Dvojezični</string>
+  <string name="morphe_caption_appearance_primary">Primarni</string>
+  <string name="morphe_caption_appearance_secondary">Sekundarni</string>
+  <string name="morphe_caption_appearance_independent">Prilagodi vsak jezik</string>
+  <string name="morphe_caption_appearance_match_primary">Uskladi z primarnimi podnapisy</string>
+  <string name="morphe_caption_appearance_automatic_width">Samodejna širina</string>
+  <string name="morphe_caption_appearance_automatic_position">Samodejni položaj</string>
+  <string name="morphe_caption_appearance_gap">Razmak med jeziki (dp)</string>
+  <string name="morphe_caption_appearance_primary_below">Primarni spodaj</string>
+  <string name="morphe_caption_appearance_primary_above">Primarni zgoraj</string>
+  <string name="morphe_caption_appearance_none">None</string>
+  <string name="morphe_caption_appearance_accessibility">Nastavitve podnapisov Androida lahko nadpis prevedejo vaše izbire tukaj.</string>
+  <string name="morphe_caption_menu_appearance_title">Velikost in slog</string>
+  <string name="morphe_caption_menu_appearance_summary">Prilagodite velikost, barve in slog podnapisov</string>
+  <string name="morphe_caption_appearance_editor_summary">Prilagodite velikost, barve in sloge za dva jezika</string>
+  <string name="morphe_caption_appearance_default_opacity">Uporabi privzeto prozornost</string>
+  <string name="morphe_caption_appearance_opacity">Neprozornost</string>
+  <string name="morphe_caption_appearance_shared_layout">Skupno razporeditev</string>
+  <string name="morphe_caption_appearance_bottom">Spodaj</string>
+  <string name="morphe_caption_appearance_top">Zgoraj</string>
+  <string name="morphe_caption_appearance_accessibility_override">Prekrivajo ga nastavitve podnapisov Androida.</string>
+  <string name="morphe_caption_appearance_auto_save">Spremembe se shranijo samodejno</string>
+  <string name="morphe_caption_appearance_reset_primary">Ponastavi primarni slog</string>
+  <string name="morphe_caption_appearance_reset_secondary">Ponastavi sekundarni slog</string>
+  <string name="morphe_caption_appearance_reset_bilingual">Ponastavi celoten dvojezični profil</string>
+  <string name="morphe_caption_appearance_reset_single">Ponastavi posamezen profil</string>
+  <string name="morphe_caption_appearance_reset_primary_detail">Vnovi privzete vrednosti za primarno besedilo, velikost, ozadje vrstice in robove. Skupne nastavitve in sekundarni videz ostanejo nespremenjeni.</string>
+  <string name="morphe_caption_appearance_reset_secondary_detail">Ponovimo privzete vrednosti za sekundarno besedilo, velikost, ozadje vrstice in rob. Skupne nastavitve in primarni videz ostanejo nespremenjeni.</string>
+  <string name="morphe_caption_appearance_reset_profile_detail">Ponovimo vse privzete nastavitve za ta profil.</string>
+  <string name="morphe_caption_appearance_shared_window">Ozadje okna (skupno)</string>
+  <string name="morphe_caption_appearance_matches_primary">Usklajeno s primarnim (%s)</string>
+  <string name="morphe_caption_appearance_matches_primary_style">Usklajeno s primarnim slogom</string>
+  <string name="morphe_caption_appearance_edge_default_detail">Privzeto (uporabi originalni rob)</string>
+  <string name="morphe_caption_appearance_font">Družina pisav</string>
+  <string name="morphe_caption_appearance_text_color">Barva besedila</string>
+  <string name="morphe_caption_appearance_text_opacity">Prosojnost besedila</string>
+  <string name="morphe_caption_appearance_line_color">Barva ozadja vrstice</string>
+  <string name="morphe_caption_appearance_line_opacity">Nezaznost ozadja vrstice</string>
+  <string name="morphe_caption_appearance_window_color">Barva ozadja okna</string>
+  <string name="morphe_caption_appearance_window_opacity">Nezaznost ozadja okna</string>
+  <string name="morphe_caption_appearance_shadow">Robni učinek</string>
+  <string name="morphe_caption_appearance_shadow_color">Barva roba</string>
+  <string name="morphe_caption_appearance_outline">Obrob</string>
+  <string name="morphe_caption_appearance_text_group">Besedilo</string>
+  <string name="morphe_caption_appearance_line_group">Ozadje vrstice</string>
+  <string name="morphe_caption_appearance_window_group">Ozadje okna</string>
+  <string name="morphe_caption_appearance_edge_group">Rob besedila</string>
+  <string name="morphe_caption_appearance_inherit">Podedi</string>
+  <string name="morphe_caption_appearance_default">Privzeto</string>
+  <string name="morphe_caption_appearance_sans_serif">Sans serif</string>
+  <string name="morphe_caption_appearance_serif">Serif</string>
+  <string name="morphe_caption_appearance_monospace">Monospace</string>
+  <string name="morphe_caption_appearance_condensed">Kondenzirano</string>
+  <string name="morphe_caption_appearance_hard_shadow">Trda sena</string>
+  <string name="morphe_caption_appearance_soft_shadow">Mehka sena</string>
+  <string name="morphe_caption_appearance_white">Bela</string>
+  <string name="morphe_caption_appearance_black">Črna</string>
+  <string name="morphe_caption_appearance_yellow">Rumena</string>
+  <string name="morphe_caption_appearance_cyan">Cijan</string>
+  <string name="morphe_caption_appearance_green">Zelena</string>
+  <string name="morphe_caption_appearance_red">Rdeča</string>
+  <string name="morphe_caption_appearance_blue">Modra</string>
+  <string name="morphe_caption_appearance_single">Enostni podnapisi</string>
+  <string name="morphe_caption_preview_primary">Jezero je tokjutro mirno.</string>
+  <string name="morphe_caption_preview_secondary">Jezero je ta morning mirno.</string>
+  <string name="morphe_caption_vertical_offset_title">Vertikalni pomik podnapisa</string>
+  <string name="morphe_caption_vertical_offset_summary">Pozitivne vrednosti dvignijo podpise v običajnem predvajalniku. Ponastavitev povrne prvobitni položaj</string>
   <!-- layout.captions.copyTranscriptPatch -->
-  <string name="morphe_captions_in_pip_title">Prikaži podnapise v načinu slika v sliki</string>
+  <string name="morphe_captions_in_pip_title">Podpisi v načinu slika v sliki</string>
+  <string name="morphe_captions_about_export_title">Izvoz prepisa</string>
+  <string name="morphe_captions_about_export_summary">"Omogočite Kopiraj prepis pod Naprednim, nato odprite panel s prepisom videoposnetka. Kopiraj besedilo doda v pomnilnik; Izvoz shrani v obliki TXT, SRT ali WebVTT z uporabo Androidove izbire dokumentov.
+
+Prepis mora biti na voljo. SRT in WebVTT uporabljata razpoložljive časovne žigove; izvožene datoteke ne reproducirajo vseh vizualnih učinkov izdajalca."</string>
   <string name="morphe_copy_transcript_title">Kopiraj prepis</string>
+  <string name="morphe_copy_transcript_summary">K panelu s prepisom doda gumb, ki kopira prepis v jeziku, v katerem se panel odpre. Z dolgim pritiskom na gumb spremenite možnosti in jezik ene kopije</string>
   <string name="morphe_copy_transcript_copied">Prepis je kopiran v odložišče</string>
   <string name="morphe_copy_transcript_empty">Prepis ni na voljo</string>
   <string name="morphe_copy_transcript_error">Prepisa ni bilo mogoče kopirati</string>
@@ -677,18 +843,69 @@ Za dostop do nastavitev omogočite gumb Nastavitve prek Navigacija → Orodna vr
   <string name="morphe_copy_transcript_timestamps_summary">Vsaka vrstica kopiranega prepisa se začne z časovnim žigom</string>
   <string name="morphe_copy_transcript_chapters_title">Vključi poglavja</string>
   <string name="morphe_copy_transcript_chapters_summary">Kopiran prepis ima naslov vsakega poglavja pred njegovimi vrsticami</string>
+  <string name="morphe_copy_transcript_language_title">Jezik</string>
+  <string name="morphe_copy_transcript_auto_generated">%s (avtomatsko generirano)</string>
   <!-- layout.captions.preferredCaptionLanguagePatch -->
   <string name="morphe_preferred_caption_language_title">Prednostni jezik podnaslovov</string>
-  <string name="morphe_preferred_caption_language_summary">Za vsak videoposnetek samodejno izbere jezik podnaslovov</string>
+  <string name="morphe_preferred_caption_language_summary">Izbere ujemajočo sled, ko so podpisi omogočeni. Lahko uporabi samodejni prevod, če ujemajoča sled ni na voljo</string>
   <string name="morphe_preferred_caption_language_entry_off">Izklopljeno</string>
+  <string name="morphe_caption_original_language">Izvirni jezik videoposnetka</string>
+  <string name="morphe_caption_video_language">Jezik videoposnetka</string>
+  <string name="morphe_caption_fallback_language_1_title">Jezik z drugo prioriteto</string>
+  <string name="morphe_caption_fallback_language_2_title">Tretji prednostni jezik</string>
+  <string name="morphe_caption_fallback_language_summary">Za podnapise v enem jeziku poskusite ujemiti zapise v vrstnem redu prednosti pred samodejnim prevajanjem</string>
+  <string name="morphe_caption_favorite_language_1_title">Prvi najljubši jezik podnapisov</string>
+  <string name="morphe_caption_favorite_language_2_title">Drugi najljubši jezik podnapisov</string>
+  <string name="morphe_caption_favorite_language_3_title">Tretji najljubši jezik podnapisov</string>
+  <string name="morphe_caption_favorite_language_summary">Premakne razpoložljiv jezik na vrh menija Samodejno prevajanje</string>
+  <string name="morphe_caption_show_recent_languages_title">Prikaži nedavno izbrane jezike podnapisov</string>
+  <string name="morphe_caption_show_recent_languages_summary">V meniju Samodejno prevajanje prikaže do petih ročno izbranih jezikov po najljubših</string>
+  <string name="morphe_caption_language_order_title">Prednostni jeziki</string>
+  <string name="morphe_caption_language_order_empty">Jezik izbere YouTube</string>
+  <string name="morphe_caption_favorites_title">Priljubljeni jeziki</string>
+  <string name="morphe_caption_favorites_empty">Ni priljubljenih jezikov</string>
+  <string name="morphe_caption_language_add">Dodaj jezik</string>
+  <string name="morphe_caption_language_up">Premakni navzgor</string>
+  <string name="morphe_caption_language_down">Premakni navzdol</string>
+  <string name="morphe_caption_language_remove">Odstrani</string>
+  <string name="morphe_caption_language_separator">", "</string>
+  <string name="morphe_caption_translation_menu_title">Meni za samodejni prevod</string>
+  <string name="morphe_caption_translation_menu_summary">Priljubljeni, nedavni in dodatni jeziki</string>
+  <string name="morphe_caption_translation_menu_options">Možnosti menija</string>
+  <string name="morphe_caption_translation_menu_recent">Prikaži nedavne jezike</string>
+  <string name="morphe_caption_translation_menu_additional">Prikaži več jezikov</string>
+  <string name="morphe_caption_favorites_add">Dodaj med priljubljene</string>
+  <string name="morphe_caption_language_search">Išči jezike</string>
+  <string name="morphe_caption_language_app">Jezik aplikacije</string>
+  <string name="morphe_caption_language_selected">Izbrani jeziki</string>
+  <string name="morphe_caption_language_no_matches">Ni ujemajočih jezikov</string>
+  <string name="morphe_caption_language_drag">Povleci za spremembo vrstnega reda %s</string>
+  <string name="morphe_caption_language_action">%1$s: %2$s</string>
+  <string name="morphe_caption_language_priority_hint">Uporabljen je vaš prvi razpoložljivi jezik.</string>
+  <string name="morphe_caption_language_available">Razpoložljivi jeziki</string>
+  <string name="morphe_caption_language_limit">Do %d jezikov. Odstranite enega, da dodate drugega.</string>
+  <string name="morphe_caption_language_modes">Načini jezika</string>
+  <string name="morphe_caption_language_priority_row">Prioriteta %1$d, %2$s</string>
+  <string name="morphe_caption_language_unsaved_title">Neshranjene spremembe</string>
+  <string name="morphe_caption_language_unsaved_message">Želite se vrniti brez shranjevanja nastavitev jezika?</string>
+  <string name="morphe_caption_language_discard">Zavrni spremembe</string>
+  <string name="morphe_caption_menu_favorites_summary">Priljubljeno: %s</string>
+  <string name="morphe_caption_menu_recent_enabled">Nedavne jezike vklopljeno</string>
+  <string name="morphe_caption_menu_additional_enabled">Več jezikov vklopljeno</string>
+  <string name="morphe_caption_menu_default">Privzeti meni YouTube</string>
   <!-- layout.captions.stableCaptionBlocksPatch -->
   <string name="morphe_caption_block_translation_failed">Nekateri prevodi podnapisov niso na voljo. Prikažemo razpoložljive podnapise.</string>
   <string name="morphe_caption_blocks_too_large">Oba jezika podnapisov se ne prikažeta v tem predvajalniku. Prikažemo primarni jezik.</string>
   <string name="morphe_dual_captions_enabled_title">Dvojazikodni podnapisi</string>
-  <string name="morphe_secondary_caption_language_title">Drugi jezik podnapisov</string>
-  <string name="morphe_secondary_caption_language_summary">Z podnapisi prikaže drugi jezik in v meni podnapisov doda stikalnik za dvojazikodne podnapise</string>
+  <string name="morphe_secondary_caption_language_title">Sekundarni jezik</string>
+  <string name="morphe_secondary_caption_language_summary">Po izbiri jezika vključite dvojezične podnapise v meniju Podnapisi v predvajalniku. Naložene sledi ohranijo svoj časovni razred in sloge. Če podnapise prevaja zunanja služba, aplikacija besedilo podnapisa pošlje tej službi.</string>
   <string name="morphe_stable_caption_blocks_title">Stabilni bloki podnapisov</string>
-  <string name="morphe_stable_caption_blocks_summary">Samodejne podnapise v enem jeziku združi v stabilne, berljive bloke. Dvojazikodni podnapisi vedno uporabljajo bloke. Nekatere besede se morda pojavijo, preden so izgovorene</string>
+  <string name="morphe_stable_caption_blocks_summary">Prikaži samodejne podpise kot celotne bloke</string>
+  <string name="morphe_caption_secondary_picker_hint">Izberite drugi jezik podnaslovov. Med predvajanjem odprite meni Podpisi v predvajalniku in vklopite Dvojezične podpise.</string>
+  <string name="morphe_caption_secondary_status_preparing">Priprava drugih podpisov...</string>
+  <string name="morphe_caption_secondary_status_unavailable">Drugi podpisi niso na voljo</string>
+  <string name="morphe_caption_secondary_status_retry">Drugi prevod podnapisa je začasno nedostopen</string>
+  <string name="morphe_caption_secondary_menu_hint">V meniju predvajalnika vklopite dvojezične podnapise.</string>
   <!-- layout.captions.transcriptPatch -->
   <string name="morphe_fix_transcript_title">Popravi prepis</string>
   <string name="morphe_fix_transcript_summary">Odpravlja preverjanje pogojev, ki lahko prepreči nalaganje transkripcije</string>
@@ -854,14 +1071,8 @@ Razporeditev za avtomobile
 • Shorts se odprejo v običajnem predvajalniku
 • Prikaže se nekompaktirana stara vrstica dejanj za videoposnetke"</string>
   <string name="morphe_change_form_factor_car_display_title">Avtomobilski razpored na zaslonih avtomobilov</string>
-  <string name="morphe_change_form_factor_car_display_summary_on">Avtomobilski razpored se uporablja, ko je YouTube prikazan na zaslonu avtomobila, na primer prek Android Auto ali DriveDeck</string>
-  <string name="morphe_change_form_factor_car_display_summary_off">Avtomobilski razpored se ne uporablja na zaslonih avtomobilov</string>
   <string name="morphe_change_form_factor_car_display_any_title">Uporaba na katerem koli zunanjem zaslonu</string>
-  <string name="morphe_change_form_factor_car_display_any_summary_on">Vsak zaslon razen zaslona telefona je zaslon avtomobila, vključno s televizorjem ali monitorjem</string>
-  <string name="morphe_change_form_factor_car_display_any_summary_off">"Zaslone avtomobilov prepoznajo Android Auto, imena zaslonov in način uporabniškega vmesika avtomobila. V različici Android 15 in novejših je zaslon avtomobila tudi zrcaljenje zaslona prek DriveDeck, Gearslip, graphene-auto ali MyCar"</string>
   <string name="morphe_change_form_factor_car_display_hide_navigation_bar_title">Samodejno skrivanje navigacijske vrstice na zaslonih vozil</string>
-  <string name="morphe_change_form_factor_car_display_hide_navigation_bar_summary_on">Navigacijska vrstica se na zaslonu vozila skrije, če se za nekaj časa ne uporabi. Povlecite navzgor od spodnjega roba, da jo prikažete</string>
-  <string name="morphe_change_form_factor_car_display_hide_navigation_bar_summary_off">Navigacijska vrstica je na zaslonih vozil vedno prikazana</string>
   <string name="morphe_change_form_factor_car_display_hide_navigation_bar_delay_title">Zakasnitev samodejnega skrivanja</string>
   <string name="morphe_change_form_factor_car_display_hide_navigation_bar_delay_summary">Koliko časa navigacijska vrstica ostane vidna, potem ko je prikazana ali dotaknjena</string>
   <!-- layout.hide.ambientmode.ambientModePatch -->
@@ -1148,6 +1359,28 @@ Ključne besede lahko vključujejo kateri koli besedilo, ki se prikaže v naslov
   <string name="morphe_hide_stats_hidden_24h_reset_title">Ponastaviti števec zadnjih 24 ur?</string>
   <string name="morphe_hide_stats_hidden_all_title">Skriti videoposnetki, vsi časi</string>
   <string name="morphe_hide_stats_hidden_all_reset_title">Ponastaviti vse števce?</string>
+  <string name="morphe_unwatched_videos_screen_title">Nepregledani videoposnetki</string>
+  <string name="morphe_unwatched_videos_screen_summary">Filtrirajte ogledane videoposnetke in izberite, kje naj bo prikazan preklop nástavne vrstice</string>
+  <string name="morphe_hide_watched_videos_title">Skrij ogledane videoposnetke</string>
+  <string name="morphe_hide_watched_videos_summary">Skrij videoposnetke, katerih napredek ogleda doseže izbrani odstotek</string>
+  <string name="morphe_watched_video_percentage_title">Odstotek ogleda</string>
+  <string name="morphe_watched_video_percentage_summary">Minimalni napredek ogleda videa, da se šteje za ogledan</string>
+  <string name="morphe_unwatched_videos_button_title">Prikaži preklop na vrstici z orodji</string>
+  <string name="morphe_unwatched_videos_button_summary">Preklapljanje med vsemi videi in neogledanimi videi iz vrstice z orodji</string>
+  <string name="morphe_unwatched_videos_screens_title">Prikaži preklop in vklopi filter</string>
+  <string name="morphe_unwatched_videos_home_title">Domov</string>
+  <string name="morphe_unwatched_videos_subscriptions_title">Naročnine</string>
+  <string name="morphe_unwatched_videos_search_title">Rezultati iskanja</string>
+  <string name="morphe_unwatched_videos_channels_title">Strani kanalov</string>
+  <string name="morphe_unwatched_videos_about_category_title">O neogledanih videih</string>
+  <string name="morphe_unwatched_videos_about_summary">"Videoposnetke so skrite s vrčico napredka ogleda na njihovi sličici
+Videoposnetki brez vrčice napredka se vedno prikažijo. Shorts, seznami predvajanja in mešanice niso nikoli skriti
+Izbrani zasloni so filtrirani in prikazujejo preklopno stikalo nástavnega pasička
+Preklopno stikalo nástavnega pasička ponovno naloži stran. Po spremembi filtra tukaj stran osvežite ali ponovno odprite, da jo ponovno filtrirate"</string>
+  <string name="morphe_unwatched_videos_show_all">Prikaži vse videoposnetke</string>
+  <string name="morphe_unwatched_videos_chip">Nepregledano</string>
+  <string name="morphe_unwatched_videos_show_unwatched">Prikaži nepregledane videoposnetke</string>
+  <string name="morphe_unwatched_videos_refresh">Osvežite ali ponovno odprite to stran, da uporabite filter videoposnetkov</string>
   <string name="morphe_hide_videos_by_duration_screen_title">Filter trajanja</string>
   <string name="morphe_hide_videos_by_duration_screen_summary">Skrij prekrati ali predolge videoposnetke v feedih in iskanju</string>
   <string name="morphe_hide_videos_by_duration_about_summary">"Domov / Naročnine / Iskanje so filtrirani, da skrijejo videoposnetke glede na njihovo trajanje
@@ -2213,4 +2446,9 @@ Tapnite tukaj, da odprete OpenRouter.ai"</string>
   <string name="morphe_tablet">Tablica</string>
   <!-- 'Watch later' should be translated using the same localized wording YouTube displays for the playlist. -->
   <string name="morphe_watch_later">Glej pozneje</string>
+  <string name="morphe_get_caption_cookies_loading">Pridobivanje piškotkov za podnapise…</string>
+  <string name="morphe_export_transcript_title">Shrani prepis</string>
+  <string name="morphe_export_transcript_saved">Prepis shranjen</string>
+  <string name="morphe_export_transcript_error">Prepisa ni bilo mogoče shraniti</string>
+  <string name="morphe_captions_about_community_ass_summary">Skupnostne podnice ASS/SSA uporabljajo libass za avtorske sloge in animacije. Njihov razpored sledi skripti namesto običajnih kontrol videza. Manjkajoče pisave lahko spremenijo rezultat. Če nativnih knjižnic ni mogoče naložiti, kot je primer v nekaterih root instalacijah, te podnice niso navedene.</string>
 </resources>

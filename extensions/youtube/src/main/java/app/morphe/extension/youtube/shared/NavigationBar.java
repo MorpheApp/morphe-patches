@@ -37,6 +37,7 @@ import app.morphe.extension.shared.Utils;
 import app.morphe.extension.shared.patches.components.ContextInterface;
 import app.morphe.extension.shared.spoof.SpoofAppVersionPatch;
 import app.morphe.extension.youtube.patches.ClassicSubscriptionsLayoutPatch;
+import app.morphe.extension.youtube.patches.UnwatchedVideosButton;
 import app.morphe.extension.youtube.patches.VersionCheckPatch;
 import app.morphe.extension.youtube.patches.ghostplay.GhostPlayPatch;
 import app.morphe.extension.youtube.patches.ghostplay.GhostPlayToolbarButton;
@@ -58,6 +59,21 @@ public final class NavigationBar {
     public interface BrowsePage {
         @Nullable
         String patch_getBrowseId();
+
+        /**
+         * Calls the hooks of the browse id with the browse id of this page, as when the page is opened.
+         */
+        void patch_showBrowseId();
+    }
+
+    /**
+     * Implemented on the fragment of the search results.
+     */
+    public interface SearchResultsPage {
+        /**
+         * Calls the hooks of the search results, as when the search results are opened.
+         */
+        void patch_showSearchResults();
     }
 
     /**
@@ -102,6 +118,7 @@ public final class NavigationBar {
     public static void searchBarResultsViewLoaded(View searchbarResults) {
         searchBarResultsRef = new WeakReference<>(searchbarResults);
         isSearchBarAttached = searchbarResults.isAttachedToWindow();
+        UnwatchedVideosButton.refresh();
 
         searchbarResults.addOnAttachStateChangeListener(new View.OnAttachStateChangeListener() {
             @Override
@@ -112,6 +129,7 @@ public final class NavigationBar {
                 }
                 if (view == searchBarResultsRef.get()) {
                     isSearchBarAttached = true;
+                    UnwatchedVideosButton.refresh();
                     Logger.printVerbose(() -> "Search bar shown");
                 }
             }
@@ -125,6 +143,7 @@ public final class NavigationBar {
                 if (view == searchBarResultsRef.get()) {
                     // View#isShown() is still true while the detach listeners are called.
                     isSearchBarAttached = false;
+                    UnwatchedVideosButton.refresh();
                     Logger.printVerbose(() -> "Search bar hidden");
                 }
             }

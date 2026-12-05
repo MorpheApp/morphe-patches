@@ -27,8 +27,8 @@ import app.morphe.extension.shared.Utils;
 import app.morphe.extension.shared.settings.Setting;
 
 /**
- * Applies a loudness target on top of the loudness normalization of the app.
- * Quieter targets lower the volume of the AudioTrack. Louder targets raise quiet tracks
+ * Applies a loudness target and the song volume boost on top of the loudness normalization
+ * of the app. A net reduction lowers the volume of the AudioTrack. A net gain raises the track
  * with a {@link LoudnessEnhancer}, which compresses peaks.
  */
 @SuppressWarnings("unused")
@@ -63,6 +63,16 @@ public final class SmartLoudnessPatch {
     static final int[] MAX_GAIN_OPTIONS_DB = {DEFAULT_MAX_GAIN_DB, MEDIUM_MAX_GAIN_DB, MAX_GAIN_DB};
 
     /**
+     * Song volume boost that doubles the amplitude (+6 dB).
+     */
+    static final int MAX_SONG_BOOST_PERCENT = 100;
+
+    /**
+     * Song volume boost above which raising it needs to be confirmed.
+     */
+    static final int SONG_BOOST_CONFIRM_PERCENT = 20;
+
+    /**
      * Gain cap with automatic distortion protection. The player has no true peak of the
      * decoded audio, so the headroom of a track is unknown.
      */
@@ -94,6 +104,7 @@ public final class SmartLoudnessPatch {
                 || Settings.SMART_LOUDNESS_MAX_GAIN.key.equals(key)
                 || Settings.SMART_LOUDNESS_AUTO_LIMIT.key.equals(key)
                 || Settings.SMART_LOUDNESS_CONFIRMED_GAIN.key.equals(key)
+                || Settings.SMART_LOUDNESS_SONG_BOOST.key.equals(key)
                 || Settings.CROSSFADE_ENABLED.key.equals(key)
                 || Settings.DISABLE_LOUDNESS_NORMALIZATION.key.equals(key)
                 || Settings.SONOS_CAST.key.equals(key)) {
@@ -116,6 +127,17 @@ public final class SmartLoudnessPatch {
 
     public static int target() {
         return Math.max(MIN_TARGET, Math.min(MAX_TARGET, Settings.SMART_LOUDNESS_TARGET.get()));
+    }
+
+    static int songBoostPercent() {
+        return Math.max(0, Math.min(MAX_SONG_BOOST_PERCENT, Settings.SMART_LOUDNESS_SONG_BOOST.get()));
+    }
+
+    /**
+     * @return The gain of a song volume boost that raises the amplitude by the percentage.
+     */
+    static float songBoostDb(int percent) {
+        return (float) (20.0 * Math.log10(1.0 + percent / 100.0));
     }
 
     private static boolean isGainOption(int gain) {
@@ -458,7 +480,8 @@ public final class SmartLoudnessPatch {
                 return;
             }
 
-            final float adjustmentDb = compensationDb(target(), loudness, nativeGain, mode);
+            final float adjustmentDb = compensationDb(target(), loudness, nativeGain, mode)
+                    + songBoostDb(songBoostPercent());
             if (adjustmentDb <= 0.0f) {
                 releaseEffect();
                 volumeScale = (float) Math.pow(10.0, adjustmentDb / 20.0);

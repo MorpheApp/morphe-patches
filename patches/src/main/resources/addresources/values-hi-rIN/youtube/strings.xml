@@ -635,12 +635,28 @@ Second \"item\" text"</string>
   <string name="morphe_player_control_buttons_background_opacity_title">नियंत्रण बटनों की पृष्ठभूमि अपारदर्शिता</string>
   <string name="morphe_player_control_buttons_background_opacity_summary">प्लेयर नियंत्रण बटन और टाइम बार के पीछे की पृष्ठभूमि की अपारदर्शिता समायोजित करें (0 अदृश्य है, 100 अपारदर्शी है)</string>
   <!-- layout.captions.autoCaptionsPatch -->
-  <string name="morphe_auto_captions_style_title">ऑटो कैप्शंस दृश्यता</string>
+  <string name="morphe_auto_captions_style_title">ऑटोमैटिक कैप्शन</string>
   <string name="morphe_auto_captions_style_entry_default">डिफ़ॉल्ट</string>
   <string name="morphe_auto_captions_style_entry_1">हमेशा दिखाएं</string>
   <string name="morphe_auto_captions_style_entry_2">कभी भी नहीं दिखाएं</string>
   <string name="morphe_auto_captions_style_entry_3">जब अनम्यूट पर दिखाएं</string>
   <string name="morphe_auto_captions_style_entry_4">म्यूट होने पर दिखाएं</string>
+  <string name="morphe_caption_known_audio_languages_title">ज्ञात भाषाएं</string>
+  <string name="morphe_caption_known_audio_languages_summary">उन भाषाओं के लिए ऑटोमैटिक कैप्शन छिपाएं जिन्हें आप समझते हैं।</string>
+  <string name="morphe_auto_captions_style_summary">मोड चुनने पर यह वीडियो और Shorts पर लागू होता है। प्रत्येक बाद के CC बदलावों को अलग से याद रखता है।</string>
+  <string name="morphe_caption_shorts_mode_migrated">अब Shorts इस मोड का उपयोग करेंगे जब तक कि आप CC विकल्प नहीं चुन लेते।</string>
+  <string name="morphe_shorts_auto_captions_style_title">Shorts ऑटोमैटिक कैप्शन विज़िबिलिटी</string>
+  <string name="morphe_shorts_auto_captions_style_entry_inherit">सामान्य वीडियो जैसा ही</string>
+  <string name="morphe_caption_known_languages_empty">कोई ज्ञात भाषा नहीं चुनी गई</string>
+  <string name="morphe_caption_reset_cc_title">मैनुअल कैप्शन विकल्पों को रीसेट करें</string>
+  <string name="morphe_caption_reset_cc_summary">सहेजे गए ऑन या ऑफ़ विकल्प को भूल जाएँ और वर्तमान विज़िबिलिटी मोड पर वापस जाएँ</string>
+  <string name="morphe_caption_reset_watch_cc">वीडियो के लिए विकल्प भूल जाएँ</string>
+  <string name="morphe_caption_reset_shorts_cc">Shorts के लिए विकल्प भूल जाएँ</string>
+  <string name="morphe_caption_visibility_reset_hint">मोड बदलने से वीडियो और Shorts के लिए याद रखे गए मैनुअल CC विकल्प साफ़ हो जाते हैं।</string>
+  <string name="morphe_caption_known_picker_hint">जब ऑडियो उस भाषा में हो जिसे आप यहाँ चुनते हैं, तो ऑटोमैटिक कैप्शन छिपाएँ।</string>
+  <string name="morphe_caption_reset_cc_empty">कोई मैनुअल कैप्शन विकल्प सहेजे नहीं गए हैं</string>
+  <string name="morphe_caption_reset_watch_done">वीडियो वर्तमान कैप्शन विज़िबिलिटी मोड का उपयोग करते हैं</string>
+  <string name="morphe_caption_reset_shorts_done">Shorts वर्तमान कैप्शन विज़िबिलिटी मोड का उपयोग करते हैं</string>
   <!-- layout.captions.autoTranslateCaptionsPatch -->
   <string name="morphe_auto_translate_additional_languages_title">अतिरिक्त ऑटो-ट्रांसलेट भाषाएं</string>
   <string name="morphe_auto_translate_additional_languages_summary">ऑटो-ट्रांसलेट मेनू में और भाषाएं जोड़ता है</string>
@@ -662,12 +678,162 @@ Second \"item\" text"</string>
   <string name="morphe_captions_advanced_summary">कुकी और ट्रांसक्रिप्ट विकल्प</string>
   <string name="morphe_captions_languages_title">भाषा और अनुवाद</string>
   <string name="morphe_captions_presentation_title">दिखावट और व्यवहार</string>
+  <string name="morphe_caption_visibility_group_title">विज़िबिलिटी</string>
+  <string name="morphe_caption_languages_group_title">भाषाएं</string>
+  <string name="morphe_caption_visibility_explanation">वीडियो और Shorts पर लागू होता है। मैनुअल CC विकल्पों को अलग से याद रखा जाता है और जब तक आप इस मोड को नहीं बदलते तब तक वे प्राथमिकता लेते हैं।</string>
+  <string name="morphe_community_captions_title">कम्युनिटी कैप्शन सक्षम करें</string>
+  <string name="morphe_community_captions_summary">सार्वजनिक सबटाइटल खोजने के लिए वर्तमान YouTube वीडियो ID को NekoCap पर भेजें। सबटाइटल कंटेंट केवल तब लिया जाता है जब आप एक ट्रैक चुनते हैं।</string>
+  <string name="morphe_community_captions_provider">NekoCap</string>
+  <string name="morphe_community_captions_track">%1$s · %2$s\n%3$s · %4$d लाइक</string>
+  <string name="morphe_community_captions_unknown_author">अज्ञात अनुवादक</string>
+  <string name="morphe_community_captions_verified">सत्यापित</string>
+  <string name="morphe_community_captions_unverified">अनवेरिफ़ाइड</string>
+  <string name="morphe_community_captions_active">NekoCap · %1$s</string>
+  <string name="morphe_community_captions_selected">चुना गया · %1$s</string>
+  <string name="morphe_community_captions_no_video">कम्युनिटी कैप्शन सक्षम करें और वॉच प्लेयर में वीडियो खोलें।</string>
+  <string name="morphe_community_captions_no_tracks">अभी तक कोई NekoCap ट्रैक उपलब्ध नहीं हैं। खोज होने तक प्रतीक्षा करें और पुन: प्रयास करें।</string>
+  <string name="morphe_community_captions_off">NekoCap बंद करें</string>
+  <string name="morphe_community_captions_loading">कम्युनिटी सबटाइटल लोड हो रहे हैं…</string>
+  <string name="morphe_community_captions_raw_format">यह NekoCap ट्रैक एक असमर्थित सबटाइटल फ़ाइल स्वरूप का उपयोग करता है। वर्तमान सबटाइटल रखे जाएंगे।</string>
+  <string name="morphe_community_captions_error">कम्युनिटी सबटाइटल्स लोड नहीं किए जा सके। वर्तमान सबटाइटल्स रखे जाएंगे।</string>
+  <string name="morphe_community_captions_ready">इस वीडियो के लिए कम्युनिटी सबटाइटल्स सेट किए गए हैं</string>
+  <string name="morphe_captions_about_visibility_title">ऑटोमैटिक विज़िबिलिटी</string>
+  <string name="morphe_captions_about_visibility_summary">"चुनें कि कैप्शन YouTube का पालन करें, हमेशा दिखाई दें, बंद रहें, या केवल तब दिखाई दें जब ऑडियो म्यूट या अनम्यूट हो।
+
+आपके मैन्युअल CC विकल्प प्राथमिकता लेते हैं और Watch और Shorts के लिए अलग से याद रखे जाते हैं। ऑटोमैटिक मोड को बदले बिना किसी भी सहेजे गए विकल्प को हटाने के लिए 'Reset manual caption choices' का उपयोग करें। कोई अलग मोड चुनने से दोनों सहेजे गए विकल्प हट जाते हैं।"</string>
+  <string name="morphe_captions_about_languages_title">भाषा प्राथमिकताएं</string>
+  <string name="morphe_captions_about_languages_summary">"पसंदीदा भाषाओं को प्राथमिकता क्रम में व्यवस्थित करें। पहले उपलब्ध विकल्प का उपयोग किया जाता है। ऐप भाषा आपकी वर्तमान ऐप भाषा का पालन करती है; मूल वीडियो भाषा किसी निश्चित भाषा के बजाय वीडियो का पालन करती है।
+
+'Known languages' ऑटोमैटिक रूप से सक्षम कैप्शन को तब छिपा देता है जब वर्तमान ऑडियो भाषा की पुष्टि उस भाषा के रूप में हो जाती है जिसे आप समझते हैं। इसमें समर्थित डब किया गया ऑडियो भी शामिल है।
+
+पसंदीदा को व्यवस्थित करने और यह चुनने के लिए कि हाल की या अतिरिक्त भाषाएं दिखाई दें या नहीं, ऑटो-ट्रांसलेट मेनू का उपयोग करें। बाहर निकलने से पहले अपने भाषा परिवर्तनों को सहेजें।"</string>
+  <string name="morphe_captions_about_bilingual_title">द्विभाषी कैप्शन</string>
+  <string name="morphe_captions_about_bilingual_summary">"एक माध्यमिक भाषा चुनें, फिर वीडियो के कैप्शन मेनू में द्विभाषी कैप्शन चालू करें। दो भाषाएँ दिखाने के लिए दोनों चरण आवश्यक हैं।
+
+जहाँ उपलब्ध हो, अपलोड किए गए ट्रैक या YouTube अनुवाद का उपयोग किया जाता है। अपलोड किए गए ट्रैक अपना समय और स्टाइल बनाए रखते हैं। एक बाहरी अनुवाद प्रदाता भी दूसरी भाषा प्रदान कर सकता है; यह कैप्शन टेक्स्ट को चयनित सेवा पर भेजता है।
+
+स्टेटस मैसेज आपको बताते हैं कि दूसरी भाषा तैयार की जा रही है या अनुपलब्ध है।"</string>
+  <string name="morphe_captions_about_stable_title">स्थिर कैप्शन ब्लॉक</string>
+  <string name="morphe_captions_about_stable_summary">"बार-बार बदलने वाले अंशों के बजाय पूर्ण ब्लॉकों में समर्थित स्वचालित कैप्शन पढ़ने के लिए स्थिर कैप्शन ब्लॉक सक्षम करें। ब्लॉक मूल कैप्शन समय का पालन करते हैं, जिसमें सीक करने के बाद का समय भी शामिल है।
+
+जहाँ समय अनुमति देता है, ब्लॉक बिना टेक्स्ट हटाए या आपके द्वारा चुने गए फ़ॉन्ट आकार को कम किए बिना दो लाइनों के भीतर फिट होते हैं। अपलोड किए गए कैप्शन अपना मूल लेआउट बनाए रखते हैं।"</string>
+  <string name="morphe_captions_about_appearance_title">दिखावट और लेआउट</string>
+  <string name="morphe_captions_about_appearance_summary">"प्लेयर मेनू में Customize captions, या Size and style खोलें। बदलाव अपने आप सेव हो जाते हैं। Single और Bilingual प्रोफाइल स्वतंत्र हैं। Bilingual में, एक साझा स्टाइल का उपयोग करें या Primary और Secondary को अलग-अलग कस्टमाइज़ करें; स्पेसिंग और डिस्प्ले ऑर्डर साझा रहते हैं।
+
+साइज़, फ़ॉन्ट, रंग, ओपेसिटी, टेक्स्ट किनारों और बैकग्राउंड को एडजस्ट करें। Automatic width समर्थित Stable ब्लॉक्स के लिए एक पठनीय चौड़ाई चुनती है; manual width एक अधिकतम सीमा निर्धारित करती है। Automatic position प्लेयर की प्लेसमेंट को बनाए रखती है। Manual position साधारण कैप्शन को सुरक्षित प्लेयर क्षेत्र के भीतर ले जाती है, जिसमें फुलस्क्रीन ब्लैक बार भी शामिल हैं। किसी ऑटोमैटिक कंट्रोल को बंद करने से उसका पिछला मैनुअल मान बहाल हो जाता है।
+
+Android एक्सेसिबिलिटी सेटिंग्स और पब्लिशर की जानबूझकर की गई प्लेसमेंट को प्राथमिकता मिल सकती है। Reset आपको अपने प्रोफाइल के लिए उपयुक्त स्कोप चुनने देता है।"</string>
+  <string name="morphe_captions_about_publisher_title">पब्लिशर फ़ॉर्मेटिंग</string>
+  <string name="morphe_captions_about_publisher_summary">"समर्थित अपलोड किए गए कैप्शन अपने फ़ॉन्ट, सापेक्ष टेक्स्ट साइज़, रंग, पारदर्शिता, बैकग्राउंड, टेक्स्ट किनारों और प्लेसमेंट को बनाए रखते हैं, जिसमें एक लाइन के भीतर के अंतर भी शामिल हैं। समर्थित संयोजनों के लिए Ruby रीडिंग, वर्टिकल टेक्स्ट, रोटेटेड कैरेक्टर्स और पैक्ड टेक्स्ट सुरक्षित रखे जाते हैं।
+
+कराओके और एनिमेशन के बदलाव कैप्शन के साथ दिए गए टाइमिंग का पालन करते हैं। असमर्थित संयोजनों के लिए प्लेयर की मूल रेंडरिंग या एक पठनीय विकल्प का उपयोग किया जाता है।"</string>
+  <string name="morphe_captions_about_playback_title">प्लेबैक मोड</string>
+  <string name="morphe_captions_about_playback_summary">"जब आप सीक करते हैं या फुलस्क्रीन पर स्विच करते हैं, तो कैप्शन प्लेयर के साथ चलते हैं। मिनीप्लेयर का सपोर्ट YouTube वर्शन पर निर्भर करता है। समर्थित PiP प्लेबैक के लिए पिक्चर-इन-पिक्चर में कैप्शन सक्षम करें।
+
+यदि दोनों भाषाएं फिट नहीं होती हैं, तो एक कॉम्पैक्ट प्लेयर केवल प्राथमिक भाषा दिखा सकता है।"</string>
+  <string name="morphe_captions_about_limitations_title">सीमाएं</string>
+  <string name="morphe_captions_about_limitations_summary">"कैप्शन और अनुवाद की उपलब्धता वीडियो और चुनी गई सेवा पर निर्भर करती है। दूसरी भाषा को दिखाई देने में समय लग सकता है या वह अनुपलब्ध हो सकती है।
+
+स्थिर ब्लॉक दो लाइनों से अधिक हो सकते हैं या प्लेयर के मूल कैप्शन पर वापस जा सकते हैं जब टाइमिंग, स्पेस या ट्रैक क्षमता सुरक्षित ग्रुपिंग को रोकती है।
+
+कुछ ओवरलैपिंग लेयर्स, एज इफेक्ट्स, विंडो बॉर्डर्स और उन्नत टाइपोग्राफी केवल आंशिक रूप से समर्थित हैं। उपलब्ध फीचर्स YouTube वर्शन और प्लेबैक मोड पर भी निर्भर करते हैं।"</string>
+  <string name="morphe_captions_about_community_title">कम्युनिटी कैप्शन</string>
+  <string name="morphe_captions_about_community_summary">"वर्तमान वीडियो ID का उपयोग करके NekoCap पर सार्वजनिक ट्रैक खोजने के लिए कम्युनिटी कैप्शन सक्षम करें। जब ट्रैक मिलते हैं, तो NekoCap वीडियो के कैप्शन मेनू में दिखाई देता है। भाषा और अनुवादक की जाँच करें, फिर डाउनलोड करने और चलाने के लिए एक ट्रैक चुनें।
+
+कम्युनिटी कैप्शन वीडियो के समय के साथ चलते हैं, भले ही YouTube CC बंद हो या कोई YouTube कैप्शन ट्रैक उपलब्ध न हो। उन्हें रोकने के लिए Off या Turn off NekoCap का उपयोग करें।
+
+डिस्कवरी वीडियो ID भेजता है, YouTube कुकीज़ या अकाउंट क्रेडेंशियल्स नहीं। कैप्शन सामग्री केवल आपके द्वारा ट्रैक चुनने के बाद डाउनलोड की जाती है। यह प्रयोगात्मक सुविधा वॉच प्लेयर के लिए है और NekoCap की उपलब्धता पर निर्भर करती है।"</string>
   <!-- layout.captions.captionViewportPatch -->
   <string name="morphe_caption_scale_title">कैप्शन का आकार</string>
   <string name="morphe_caption_scale_summary">एकल-भाषा और द्विभाषी कैप्शन पर लागू होता है</string>
+  <string name="morphe_caption_appearance_group_title">दिखावट और व्यवहार</string>
+  <string name="morphe_caption_appearance_editor_title">कैप्शन कस्टमाइज़ करें</string>
+  <string name="morphe_caption_width_title">चौड़ाई</string>
+  <string name="morphe_caption_size_slider_title">आकार</string>
+  <string name="morphe_caption_position_slider_title">स्थिति</string>
+  <string name="morphe_caption_position_automatic">YouTube (स्वचालित)</string>
+  <string name="morphe_caption_appearance_style">स्टाइल</string>
+  <string name="morphe_caption_appearance_style_summary">स्पष्ट Android कैप्शन स्टाइल प्राथमिकता लेते हैं। रंग और ओपेसिटी अलग से विरासत में मिल सकते हैं।</string>
+  <string name="morphe_caption_appearance_back">पीछे</string>
+  <string name="morphe_caption_appearance_layout">लेआउट</string>
+  <string name="morphe_caption_appearance_background">बैकग्राउंड</string>
+  <string name="morphe_caption_appearance_edge">एज</string>
+  <string name="morphe_caption_appearance_profile_single">एकल</string>
+  <string name="morphe_caption_appearance_profile_bilingual">द्विभाषी</string>
+  <string name="morphe_caption_appearance_primary">प्राथमिक</string>
+  <string name="morphe_caption_appearance_secondary">द्वितीयक</string>
+  <string name="morphe_caption_appearance_independent">प्रत्येक भाषा को कस्टमाइज़ करें</string>
+  <string name="morphe_caption_appearance_match_primary">प्राथमिक कैप्शन से मिलाएँ</string>
+  <string name="morphe_caption_appearance_automatic_width">ऑटोमैटिक चौड़ाई</string>
+  <string name="morphe_caption_appearance_automatic_position">ऑटोमैटिक स्थिति</string>
+  <string name="morphe_caption_appearance_gap">भाषाओं के बीच की जगह (dp)</string>
+  <string name="morphe_caption_appearance_primary_below">प्राइमरी नीचे</string>
+  <string name="morphe_caption_appearance_primary_above">प्राइमरी ऊपर</string>
+  <string name="morphe_caption_appearance_none">कोई नहीं</string>
+  <string name="morphe_caption_appearance_accessibility">Android कैप्शन प्राथमिकताएं आपकी यहां की पसंद को ओवरराइड कर सकती हैं।</string>
+  <string name="morphe_caption_menu_appearance_title">आकार और स्टाइल</string>
+  <string name="morphe_caption_menu_appearance_summary">कैप्शन का आकार, रंग और स्टाइल बदलें</string>
+  <string name="morphe_caption_appearance_editor_summary">आकार, रंग और द्विभाषी स्टाइल बदलें</string>
+  <string name="morphe_caption_appearance_default_opacity">डिफ़ॉल्ट ओपेसिटी का उपयोग करें</string>
+  <string name="morphe_caption_appearance_opacity">अपारदर्शिता</string>
+  <string name="morphe_caption_appearance_shared_layout">साझा लेआउट</string>
+  <string name="morphe_caption_appearance_bottom">नीचे</string>
+  <string name="morphe_caption_appearance_top">ऊपर</string>
+  <string name="morphe_caption_appearance_accessibility_override">Android कैप्शन सेटिंग द्वारा ओवरराइड किया गया।</string>
+  <string name="morphe_caption_appearance_auto_save">बदलाव अपने आप सेव हो जाते हैं</string>
+  <string name="morphe_caption_appearance_reset_primary">प्राथमिक स्टाइल रीसेट करें</string>
+  <string name="morphe_caption_appearance_reset_secondary">सेकेंडरी स्टाइल रीसेट करें</string>
+  <string name="morphe_caption_appearance_reset_bilingual">पूरा द्विभाषी प्रोफ़ाइल रीसेट करें</string>
+  <string name="morphe_caption_appearance_reset_single">एकल प्रोफ़ाइल रीसेट करें</string>
+  <string name="morphe_caption_appearance_reset_primary_detail">प्राथमिक टेक्स्ट, आकार, लाइन बैकग्राउंड और एज डिफ़ॉल्ट को रिस्टोर करें। साझा सेटिंग्स और सेकेंडरी अपीयरेंस वैसे ही रहेंगे।</string>
+  <string name="morphe_caption_appearance_reset_secondary_detail">सेकेंडरी टेक्स्ट, आकार, लाइन बैकग्राउंड और एज डिफ़ॉल्ट को रिस्टोर करें। साझा सेटिंग्स और प्राथमिक अपीयरेंस वैसे ही रहेंगे।</string>
+  <string name="morphe_caption_appearance_reset_profile_detail">इस प्रोफ़ाइल की सभी सेटिंग्स को उनके डिफ़ॉल्ट पर रिस्टोर करें।</string>
+  <string name="morphe_caption_appearance_shared_window">विंडो बैकग्राउंड (साझा)</string>
+  <string name="morphe_caption_appearance_matches_primary">प्राथमिक (%s) से मेल खाता है</string>
+  <string name="morphe_caption_appearance_matches_primary_style">प्राथमिक स्टाइल से मेल खाता है</string>
+  <string name="morphe_caption_appearance_edge_default_detail">डिफ़ॉल्ट (मूल एज का उपयोग करें)</string>
+  <string name="morphe_caption_appearance_font">फ़ॉन्ट फैमिली</string>
+  <string name="morphe_caption_appearance_text_color">टेक्स्ट का रंग</string>
+  <string name="morphe_caption_appearance_text_opacity">टेक्स्ट ओपेसिटी</string>
+  <string name="morphe_caption_appearance_line_color">लाइन बैकग्राउंड रंग</string>
+  <string name="morphe_caption_appearance_line_opacity">लाइन बैकग्राउंड अपारदर्शिता</string>
+  <string name="morphe_caption_appearance_window_color">विंडो बैकग्राउंड रंग</string>
+  <string name="morphe_caption_appearance_window_opacity">विंडो बैकग्राउंड अपारदर्शिता</string>
+  <string name="morphe_caption_appearance_shadow">एज इफेक्ट</string>
+  <string name="morphe_caption_appearance_shadow_color">एज कलर</string>
+  <string name="morphe_caption_appearance_outline">आउटलाइन</string>
+  <string name="morphe_caption_appearance_text_group">टेक्स्ट</string>
+  <string name="morphe_caption_appearance_line_group">लाइन बैकग्राउंड</string>
+  <string name="morphe_caption_appearance_window_group">विंडो बैकग्राउंड</string>
+  <string name="morphe_caption_appearance_edge_group">टेक्स्ट एज</string>
+  <string name="morphe_caption_appearance_inherit">इनहेरिट</string>
+  <string name="morphe_caption_appearance_default">डिफ़ॉल्ट</string>
+  <string name="morphe_caption_appearance_sans_serif">सैन्स सेरिफ़</string>
+  <string name="morphe_caption_appearance_serif">सेरिफ़</string>
+  <string name="morphe_caption_appearance_monospace">मोनोस्पेस</string>
+  <string name="morphe_caption_appearance_condensed">कंडेंस्ड</string>
+  <string name="morphe_caption_appearance_hard_shadow">हार्ड शैडो</string>
+  <string name="morphe_caption_appearance_soft_shadow">सॉफ्ट शैडो</string>
+  <string name="morphe_caption_appearance_white">सफ़ेद</string>
+  <string name="morphe_caption_appearance_black">काला</string>
+  <string name="morphe_caption_appearance_yellow">पीला</string>
+  <string name="morphe_caption_appearance_cyan">स्यान</string>
+  <string name="morphe_caption_appearance_green">हरा</string>
+  <string name="morphe_caption_appearance_red">लाल</string>
+  <string name="morphe_caption_appearance_blue">नीला</string>
+  <string name="morphe_caption_appearance_single">एकल कैप्शन</string>
+  <string name="morphe_caption_preview_primary">आज सुबह झील शांत है।</string>
+  <string name="morphe_caption_preview_secondary">आज सुबह झील शांत है।</string>
+  <string name="morphe_caption_vertical_offset_title">कैप्शन वर्टिकल ऑफ़सेट</string>
+  <string name="morphe_caption_vertical_offset_summary">पॉज़िटिव वैल्यूज़ रेगुलर प्लेयर में कैप्शन को ऊपर उठाती हैं। रीसेट करने पर मूल स्थिति बहाल हो जाती है</string>
   <!-- layout.captions.copyTranscriptPatch -->
-  <string name="morphe_captions_in_pip_title">पिक्चर-इन-पिक्चर में सबटाइटल्स दिखाएं</string>
+  <string name="morphe_captions_in_pip_title">पिक्चर-इन-पिक्चर में कैप्शन</string>
+  <string name="morphe_captions_about_export_title">ट्रांसक्रिप्ट एक्सपोर्ट</string>
+  <string name="morphe_captions_about_export_summary">"Advanced के तहत Copy transcript को सक्षम करें, फिर वीडियो का ट्रांसक्रिप्ट पैनल खोलें। Copy टेक्स्ट को क्लिपबोर्ड पर रखता है; Export एंड्रॉइड डॉक्यूमेंट पिकर का उपयोग करके TXT, SRT या WebVTT सहेजता है।
+
+एक ट्रांसक्रिप्ट उपलब्ध होना चाहिए। SRT और WebVTT इसके उपलब्ध टाइमस्टैम्प का उपयोग करते हैं; एक्सपोर्ट की गई फाइलें सभी विजुअल पब्लिशर इफेक्ट्स को दोबारा नहीं बनाती हैं।"</string>
   <string name="morphe_copy_transcript_title">ट्रांसक्रिप्ट कॉपी करें</string>
+  <string name="morphe_copy_transcript_summary">ट्रांसक्रिप्ट पैनल में एक बटन जोड़ता है जो उस भाषा में ट्रांसक्रिप्ट कॉपी करता है जिसमें पैनल खुलता है। एक कॉपी के विकल्पों और भाषा को बदलने के लिए बटन को देर तक दबाएं</string>
   <string name="morphe_copy_transcript_copied">ट्रांसक्रिप्ट क्लिपबोर्ड पर कॉपी किया गया</string>
   <string name="morphe_copy_transcript_empty">कोई ट्रांसक्रिप्ट उपलब्ध नहीं है</string>
   <string name="morphe_copy_transcript_error">ट्रांसक्रिप्ट कॉपी नहीं किया जा सका</string>
@@ -677,18 +843,69 @@ Second \"item\" text"</string>
   <string name="morphe_copy_transcript_timestamps_summary">कॉपी किए गए ट्रांसक्रिप्ट की प्रत्येक पंक्ति उसके समय के साथ शुरू होती है</string>
   <string name="morphe_copy_transcript_chapters_title">अध्यायों को शामिल करें</string>
   <string name="morphe_copy_transcript_chapters_summary">कॉपी किए गए ट्रांसक्रिप्ट में उसकी लाइनों से पहले प्रत्येक अध्याय का शीर्षक होता है</string>
+  <string name="morphe_copy_transcript_language_title">भाषा</string>
+  <string name="morphe_copy_transcript_auto_generated">%s (स्वचालित रूप से जनरेट किया गया)</string>
   <!-- layout.captions.preferredCaptionLanguagePatch -->
   <string name="morphe_preferred_caption_language_title">पसंदीदा कैप्शन भाषा</string>
-  <string name="morphe_preferred_caption_language_summary">प्रत्येक वीडियो के लिए स्वचालित रूप से एक कैप्शन भाषा चुनता है</string>
+  <string name="morphe_preferred_caption_language_summary">कैप्शन सक्षम होने पर एक मैचिंग ट्रैक चुनता है। यदि मैचिंग ट्रैक उपलब्ध नहीं है तो ऑटोमैटिक ट्रांसलेशन का उपयोग कर सकता है</string>
   <string name="morphe_preferred_caption_language_entry_off">बंद</string>
+  <string name="morphe_caption_original_language">मूल वीडियो भाषा</string>
+  <string name="morphe_caption_video_language">वीडियो भाषा</string>
+  <string name="morphe_caption_fallback_language_1_title">दूसरी प्राथमिकता वाली भाषा</string>
+  <string name="morphe_caption_fallback_language_2_title">तीसरी प्राथमिकता वाली भाषा</string>
+  <string name="morphe_caption_fallback_language_summary">एकल-भाषा कैप्शन के लिए, ऑटोमैटिक ट्रांसलेशन से पहले प्राथमिकता क्रम में मैचिंग ट्रैक आज़माएँ</string>
+  <string name="morphe_caption_favorite_language_1_title">पहली पसंदीदा कैप्शन भाषा</string>
+  <string name="morphe_caption_favorite_language_2_title">दूसरी पसंदीदा कैप्शन भाषा</string>
+  <string name="morphe_caption_favorite_language_3_title">तीसरी पसंदीदा कैप्शन भाषा</string>
+  <string name="morphe_caption_favorite_language_summary">एक उपलब्ध भाषा को ऑटो-ट्रांसलेट मेनू के सबसे ऊपर ले जाता है</string>
+  <string name="morphe_caption_show_recent_languages_title">हाल ही में चुनी गई कैप्शन भाषाएं दिखाएं</string>
+  <string name="morphe_caption_show_recent_languages_summary">ऑटो-ट्रांसलेट मेनू में पसंदीदा भाषाओं के बाद पांच तक मैन्युअल रूप से चुनी गई भाषाएं दिखाता है</string>
+  <string name="morphe_caption_language_order_title">पसंदीदा भाषाएं</string>
+  <string name="morphe_caption_language_order_empty">YouTube भाषा चुनता है</string>
+  <string name="morphe_caption_favorites_title">पसंदीदा भाषाएं</string>
+  <string name="morphe_caption_favorites_empty">कोई पसंदीदा भाषा नहीं है</string>
+  <string name="morphe_caption_language_add">भाषा जोड़ें</string>
+  <string name="morphe_caption_language_up">ऊपर ले जाएं</string>
+  <string name="morphe_caption_language_down">नीचे ले जाएं</string>
+  <string name="morphe_caption_language_remove">हटाएँ</string>
+  <string name="morphe_caption_language_separator">", "</string>
+  <string name="morphe_caption_translation_menu_title">ऑटो-ट्रांसलेट मेनू</string>
+  <string name="morphe_caption_translation_menu_summary">पसंदीदा, हालिया भाषाएं और अतिरिक्त भाषाएं</string>
+  <string name="morphe_caption_translation_menu_options">मेनू विकल्प</string>
+  <string name="morphe_caption_translation_menu_recent">हालिया भाषाएं दिखाएं</string>
+  <string name="morphe_caption_translation_menu_additional">और अधिक भाषाएं दिखाएं</string>
+  <string name="morphe_caption_favorites_add">पसंदीदा जोड़ें</string>
+  <string name="morphe_caption_language_search">भाषाएं खोजें</string>
+  <string name="morphe_caption_language_app">ऐप की भाषा</string>
+  <string name="morphe_caption_language_selected">चुनी गई भाषाएं</string>
+  <string name="morphe_caption_language_no_matches">कोई मिलती-जुलती भाषा नहीं मिली</string>
+  <string name="morphe_caption_language_drag">%s का क्रम बदलने के लिए खींचें</string>
+  <string name="morphe_caption_language_action">%1$s: %2$s</string>
+  <string name="morphe_caption_language_priority_hint">आपकी पहली उपलब्ध भाषा का उपयोग किया गया है।</string>
+  <string name="morphe_caption_language_available">उपलब्ध भाषाएँ</string>
+  <string name="morphe_caption_language_limit">%d भाषाओं तक। दूसरा जोड़ने के लिए एक को हटाएँ।</string>
+  <string name="morphe_caption_language_modes">भाषा मोड</string>
+  <string name="morphe_caption_language_priority_row">प्राथमिकता %1$d, %2$s</string>
+  <string name="morphe_caption_language_unsaved_title">अनसेव्ड बदलाव</string>
+  <string name="morphe_caption_language_unsaved_message">क्या आप अपनी भाषा प्राथमिकताएं सेव किए बिना वापस जाना चाहते हैं?</string>
+  <string name="morphe_caption_language_discard">बदलावों को छोड़ें</string>
+  <string name="morphe_caption_menu_favorites_summary">पसंदीदा: %s</string>
+  <string name="morphe_caption_menu_recent_enabled">हाल की भाषाएं चालू हैं</string>
+  <string name="morphe_caption_menu_additional_enabled">अधिक भाषाएं चालू हैं</string>
+  <string name="morphe_caption_menu_default">डिफ़ॉल्ट YouTube मेनू</string>
   <!-- layout.captions.stableCaptionBlocksPatch -->
   <string name="morphe_caption_block_translation_failed">कुछ कैप्शन अनुवाद उपलब्ध नहीं हैं। उपलब्ध कैप्शन दिखाए जा रहे हैं।</string>
   <string name="morphe_caption_blocks_too_large">दोनों कैप्शन भाषाएँ इस प्लेयर में फिट नहीं होती हैं। प्राथमिक भाषा दिखाई जा रही है।</string>
   <string name="morphe_dual_captions_enabled_title">द्विभाषी कैप्शन</string>
-  <string name="morphe_secondary_caption_language_title">द्वितीयक कैप्शन भाषा</string>
-  <string name="morphe_secondary_caption_language_summary">कैप्शन के साथ एक दूसरी भाषा दिखाता है, और कैप्शन मेनू में एक द्विभाषी कैप्शन टॉगल जोड़ता है</string>
+  <string name="morphe_secondary_caption_language_title">द्वितीयक भाषा</string>
+  <string name="morphe_secondary_caption_language_summary">भाषा चुनने के बाद, प्लेयर के कैप्शन मेनू में द्विभाषी कैप्शन चालू करें। अपलोड किए गए ट्रैक अपनी टाइमिंग और स्टाइल बनाए रखते हैं। यदि कोई बाहरी सेवा कैप्शन का अनुवाद करती है, तो ऐप कैप्शन टेक्स्ट उस सेवा को भेजता है।</string>
   <string name="morphe_stable_caption_blocks_title">स्थिर कैप्शन ब्लॉक</string>
-  <string name="morphe_stable_caption_blocks_summary">एकल-भाषा स्वचालित कैप्शन को स्थिर, पठनीय ब्लॉकों में समूहित करें। द्विभाषी कैप्शन हमेशा ब्लॉक का उपयोग करते हैं। कुछ शब्द बोले जाने से पहले दिखाई दे सकते हैं</string>
+  <string name="morphe_stable_caption_blocks_summary">ऑटोमैटिक कैप्शन को पूर्ण ब्लॉक के रूप में दिखाएं</string>
+  <string name="morphe_caption_secondary_picker_hint">दूसरी सबटाइटल्स भाषा चुनें। प्लेबैक के दौरान, प्लेयर का कैप्शन मेनू खोलें और द्विभाषी कैप्शन चालू करें।</string>
+  <string name="morphe_caption_secondary_status_preparing">दूसरे कैप्शन तैयार किए जा रहे हैं…</string>
+  <string name="morphe_caption_secondary_status_unavailable">दूसरे कैप्शन उपलब्ध नहीं हैं</string>
+  <string name="morphe_caption_secondary_status_retry">दूसरा कैप्शन अनुवाद अस्थायी रूप से अनुपलब्ध है</string>
+  <string name="morphe_caption_secondary_menu_hint">प्लेयर मेनू में द्विभाषी कैप्शन चालू करें।</string>
   <!-- layout.captions.transcriptPatch -->
   <string name="morphe_fix_transcript_title">ट्रांसक्रिप्ट को ठीक करें</string>
   <string name="morphe_fix_transcript_summary">एक पूर्व शर्त जांच विफलता को हल करता है जो ट्रांसक्रिप्ट को लोड होने से रोक सकता है</string>
@@ -854,14 +1071,8 @@ Second \"item\" text"</string>
 • शॉर्ट्स नियमित प्लेयर में खुलते हैं
 • गैर-संक्षिप्त पुराना वीडियो एक्शन बार दिखाया जाता है"</string>
   <string name="morphe_change_form_factor_car_display_title">कार डिस्प्ले पर ऑटोमोटिव लेआउट</string>
-  <string name="morphe_change_form_factor_car_display_summary_on">ऑटोमोटिव लेआउट का उपयोग तब किया जाता है जब YouTube को कार डिस्प्ले पर दिखाया जाता है, जैसे कि Android Auto या DriveDeck द्वारा</string>
-  <string name="morphe_change_form_factor_car_display_summary_off">कार डिस्प्ले पर ऑटोमोटिव लेआउट का उपयोग नहीं किया जाता है</string>
   <string name="morphe_change_form_factor_car_display_any_title">किसी भी बाहरी डिस्प्ले पर उपयोग करें</string>
-  <string name="morphe_change_form_factor_car_display_any_summary_on">फोन स्क्रीन के अलावा हर डिस्प्ले एक कार डिस्प्ले है, जिसमें टीवी या मॉनिटर भी शामिल हैं</string>
-  <string name="morphe_change_form_factor_car_display_any_summary_off">"कार डिस्प्ले को Android Auto, डिस्प्ले नाम और कार UI मोड द्वारा पहचाना जाता है। Android 15 और उसके बाद के वर्ज़न में, DriveDeck, Gearslip, graphene-auto या MyCar द्वारा स्क्रीन मिररिंग भी एक कार डिस्प्ले है"</string>
   <string name="morphe_change_form_factor_car_display_hide_navigation_bar_title">कार डिस्प्ले पर नेविगेशन बार को ऑटो-हाइड करें</string>
-  <string name="morphe_change_form_factor_car_display_hide_navigation_bar_summary_on">कुछ समय तक उपयोग न करने के बाद कार डिस्प्ले पर नेविगेशन बार छिप जाता है। इसे दिखाने के लिए नीचे के किनारे से ऊपर की ओर स्वाइप करें</string>
-  <string name="morphe_change_form_factor_car_display_hide_navigation_bar_summary_off">कार डिस्प्ले पर नेविगेशन बार हमेशा दिखाई देता है</string>
   <string name="morphe_change_form_factor_car_display_hide_navigation_bar_delay_title">ऑटो-हाइड विलंब</string>
   <string name="morphe_change_form_factor_car_display_hide_navigation_bar_delay_summary">नेविगेशन बार दिखने या उसे छूने के बाद वह कितनी देर तक रहता है</string>
   <!-- layout.hide.ambientmode.ambientModePatch -->
@@ -1148,6 +1359,28 @@ Second \"item\" text"</string>
   <string name="morphe_hide_stats_hidden_24h_reset_title">पिछले 24 घंटों के काउंटर को रीसेट करें?</string>
   <string name="morphe_hide_stats_hidden_all_title">सभी समय के लिए छिपे हुए वीडियो</string>
   <string name="morphe_hide_stats_hidden_all_reset_title">क्या सभी समय काउंटर रीसेट करें?</string>
+  <string name="morphe_unwatched_videos_screen_title">बिना देखे गए वीडियो</string>
+  <string name="morphe_unwatched_videos_screen_summary">देखे गए वीडियो को फ़िल्टर करें और चुनें कि टूलबार टॉगल कहाँ दिखाना है</string>
+  <string name="morphe_hide_watched_videos_title">देखे गए वीडियो छिपाएं</string>
+  <string name="morphe_hide_watched_videos_summary">उन वीडियो को छिपाएं जिनकी देखने की प्रगति चयनित प्रतिशत तक पहुँच गई है</string>
+  <string name="morphe_watched_video_percentage_title">देखे गए प्रतिशत</string>
+  <string name="morphe_watched_video_percentage_summary">किसी वीडियो को देखे गए के रूप में गिनने के लिए न्यूनतम वॉच प्रोग्रेस</string>
+  <string name="morphe_unwatched_videos_button_title">टूलबार टॉगल दिखाएँ</string>
+  <string name="morphe_unwatched_videos_button_summary">टूलबार से सभी वीडियो और अनदेखे वीडियो के बीच स्विच करें</string>
+  <string name="morphe_unwatched_videos_screens_title">टॉगल दिखाएँ और फ़िल्टर ऑन करें</string>
+  <string name="morphe_unwatched_videos_home_title">होम</string>
+  <string name="morphe_unwatched_videos_subscriptions_title">सदस्यताएँ</string>
+  <string name="morphe_unwatched_videos_search_title">खोज परिणाम</string>
+  <string name="morphe_unwatched_videos_channels_title">चैनल पेज</string>
+  <string name="morphe_unwatched_videos_about_category_title">अनदेखे वीडियो के बारे में</string>
+  <string name="morphe_unwatched_videos_about_summary">"वीडियो उनके थंबनेल के वॉच प्रोग्रेस बार द्वारा छिपा दिए जाते हैं
+बिना प्रोग्रेस बार वाले वीडियो हमेशा दिखाए जाते हैं। Shorts, प्लेलिस्ट और मिक्स कभी नहीं छिपाए जाते
+चुनी गई स्क्रीन फ़िल्टर की जाती हैं और टूलबार टॉगल दिखाती हैं
+टूलबार टॉगल पेज को रीलोड करता है। यहाँ फ़िल्टर बदलने के बाद, इसे फिर से फ़िल्टर करने के लिए पेज को रिफ्रेश करें या दोबारा खोलें"</string>
+  <string name="morphe_unwatched_videos_show_all">सभी वीडियो दिखाएँ</string>
+  <string name="morphe_unwatched_videos_chip">अनदेखे</string>
+  <string name="morphe_unwatched_videos_show_unwatched">अनदेखे वीडियो दिखाएँ</string>
+  <string name="morphe_unwatched_videos_refresh">वीडियो फ़िल्टर लागू करने के लिए इस पेज को रिफ्रेश करें या दोबारा खोलें</string>
   <string name="morphe_hide_videos_by_duration_screen_title">अवधि फ़िल्टर</string>
   <string name="morphe_hide_videos_by_duration_screen_summary">फ़ीड और खोज में उन वीडियो को छुपाएं जो बहुत छोटे या बहुत लंबे हैं</string>
   <string name="morphe_hide_videos_by_duration_about_summary">"होम / सदस्यता / खोज को उनकी अवधि के आधार पर वीडियो छुपाने के लिए फ़िल्टर किया गया है
@@ -2213,4 +2446,9 @@ OpenRouter.ai खोलने के लिए यहां टैप करे�
   <string name="morphe_tablet">टैबलेट</string>
   <!-- 'Watch later' should be translated using the same localized wording YouTube displays for the playlist. -->
   <string name="morphe_watch_later">बाद में देखें</string>
+  <string name="morphe_get_caption_cookies_loading">कैप्शन कुकीज़ प्राप्त की जा रही हैं…</string>
+  <string name="morphe_export_transcript_title">ट्रांसक्रिप्ट सेव करें</string>
+  <string name="morphe_export_transcript_saved">ट्रांसक्रिप्ट सेव हो गया</string>
+  <string name="morphe_export_transcript_error">ट्रांसक्रिप्ट सेव नहीं किया जा सका</string>
+  <string name="morphe_captions_about_community_ass_summary">ASS/SSA कम्युनिटी ट्रैक ऑथर्ड स्टाइल और एनिमेशन के लिए libass का उपयोग करते हैं। उनका लेआउट सामान्य अपीयरेंस कंट्रोल के बजाय स्क्रिप्ट का पालन करता है। अनुपस्थित फ़ॉन्ट परिणाम को बदल सकते हैं। यदि नेटिव लाइब्रेरी लोड नहीं की जा सकती हैं, जैसा कि कुछ रूट इंस्टॉल पर होता है, तो ये ट्रैक सूचीबद्ध नहीं होते हैं।</string>
 </resources>

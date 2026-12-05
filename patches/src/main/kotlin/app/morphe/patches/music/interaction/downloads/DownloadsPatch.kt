@@ -370,70 +370,83 @@ val downloadsPatch = patch(
         // region Export to device.
 
         // Add the export items to the menus of the songs and videos the app saved.
-        MusicMenuBottomSheetItemsFingerprint.let {
-            val menuField = it.instructionMatches.first().fieldReference
-            val menuItemType = it.instructionMatches[3].instruction.getReference<TypeReference>()!!.type
-            val addItemMethod = it.instructionMatches.last().methodReference
-            val itemsType = addItemMethod.definingClass
-
-            val addExportMenuItemMethod = it.classDef.addMethod(
-                name = "patch_addExportMenuItems",
-                accessFlags = listOf(AccessFlags.PRIVATE, AccessFlags.STATIC),
-                parameters = listOf(itemsType, "Ljava/lang/Object;"),
-                smali = """
-                    invoke-static { p1 }, $EXPORT_MENU_ITEM->getExportMenuItems(Ljava/lang/Object;)[[B
-                    move-result-object v0
-                    array-length v1, v0
-                    const/4 v2, 0x0
-                    sget-object v3, ${protoDefaultInstance(menuItemType)}
-                    :next_item
-                    if-ge v2, v1, :no_more_items
-                    aget-object v4, v0, v2
-                    invoke-static { v3, v4 }, ${parseByteArrayMethodRef.get()!!}
-                    move-result-object v4
-                    invoke-virtual { p0, v4 }, $addItemMethod
-                    add-int/lit8 v2, v2, 0x1
-                    goto :next_item
-                    :no_more_items
-                    return-void
-                """
-            )
-
-            // The method overwrites the register of the fragment, which is needed for the menu renderer.
-            it.method.cloneParameters().apply {
-                findInstructionIndicesReversedOrThrow(Opcode.RETURN_OBJECT).forEach { index ->
-                    val itemsRegister = getInstruction<OneRegisterInstruction>(index).registerA
-
-                    // The loop jumps to the return when it ends, so the code goes at its label.
-                    addInstructionsAtControlFlowLabel(
-                        index,
-                        """
-                            iget-object t0, p0, $menuField
-                            invoke-static { v$itemsRegister, t0 }, $addExportMenuItemMethod
-                        """
-                    )
-                }
-            }
-        }
-
-        // The export items have no command, so the app only closes the menu when one is clicked.
-        MenuItemClickFingerprint.let {
-            val menuItemField = it.instructionMatches.first().fieldReference
-
-            it.method.apply {
-                addInstructions(
-                    0,
-                    """
-                        iget-object t0, p0, $menuItemField
-                        invoke-static { t0 }, $EXPORT_MENU_ITEM->onMenuItemClick(Ljava/lang/Object;)V
-                    """
-                )
-            }
-        }
+        addMenuBottomSheetItems(EXPORT_MENU_ITEM, "Export")
 
         // endregion
 
         // The resolver of the offline video endpoint has all its methods added by now.
         hookInAppDownloadState()
+    }
+}
+
+/**
+ * Adds the items of an extension to the menu bottom sheet of songs and videos,
+ * such as the menus of the downloads list.
+ *
+ * The extension class has these injection points:
+ * - `byte[][] get<name>MenuItems(Object)`: the menu item renderers to add for the menu renderer.
+ * - `void onMenuItemClick(Object)`: called with the item renderer of every clicked native menu item.
+ */
+internal fun addMenuBottomSheetItems(extensionClass: String, name: String) {
+    MusicMenuBottomSheetItemsFingerprint.let {
+        // Another extension can have added its items already.
+        it.clearMatch()
+
+        val menuField = it.instructionMatches.first().fieldReference
+        val menuItemType = it.instructionMatches[3].instruction.getReference<TypeReference>()!!.type
+        val addItemMethod = it.instructionMatches.last().methodReference
+        val itemsType = addItemMethod.definingClass
+
+        val addMenuItemsMethod = it.classDef.addMethod(
+            name = "patch_add${name}MenuItems",
+            accessFlags = listOf(AccessFlags.PRIVATE, AccessFlags.STATIC),
+            parameters = listOf(itemsType, "Ljava/lang/Object;"),
+            smali = """
+                invoke-static { p1 }, $extensionClass->get${name}MenuItems(Ljava/lang/Object;)[[B
+                move-result-object v0
+                array-length v1, v0
+                const/4 v2, 0x0
+                sget-object v3, ${protoDefaultInstance(menuItemType)}
+                :next_item
+                if-ge v2, v1, :no_more_items
+                aget-object v4, v0, v2
+                invoke-static { v3, v4 }, ${parseByteArrayMethodRef.get()!!}
+                move-result-object v4
+                invoke-virtual { p0, v4 }, $addItemMethod
+                add-int/lit8 v2, v2, 0x1
+                goto :next_item
+                :no_more_items
+                return-void
+            """
+        )
+
+        // The method overwrites the register of the fragment, which is needed for the menu renderer.
+        it.method.cloneParameters().apply {
+            findInstructionIndicesReversedOrThrow(Opcode.RETURN_OBJECT).forEach { index ->
+                val itemsRegister = getInstruction<OneRegisterInstruction>(index).registerA
+
+                // The loop jumps to the return when it ends, so the code goes at its label.
+                addInstructionsAtControlFlowLabel(
+                    index,
+                    """
+                        iget-object t0, p0, $menuField
+                        invoke-static { v$itemsRegister, t0 }, $addMenuItemsMethod
+                    """
+                )
+            }
+        }
+    }
+
+    // The items have no command, so the app only closes the menu when one is clicked.
+    MenuItemClickFingerprint.let {
+        val menuItemField = it.instructionMatches.first().fieldReference
+
+        it.method.addInstructions(
+            0,
+            """
+                iget-object t0, p0, $menuItemField
+                invoke-static { t0 }, $extensionClass->onMenuItemClick(Ljava/lang/Object;)V
+            """
+        )
     }
 }

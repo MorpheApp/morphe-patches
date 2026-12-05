@@ -64,6 +64,9 @@ Second \"item\" text"</string>
   <!-- layout.backtoexit.disableRefreshOnBackPatch -->
   <string name="morphe_disable_refresh_on_back_title">Išjungti atnaujinimą grįžus, kad būtų galima išeiti</string>
   <string name="morphe_disable_refresh_on_back_summary">Grįžimas pagrindinėje naujienų srauto juostoje nebereikš perkėlimo į viršų ir perkraukimo. Norėdami palikti programėlę, paspauskite grįžimo mygtuką duas kartus</string>
+  <!-- layout.exithint.hideExitHintPatch -->
+  <string name="morphe_hide_exit_hint_title">Slėpti išėjimo užuominą</string>
+  <string name="morphe_hide_exit_hint_summary">Grįžiant į pagrindinę aktualijų srautą nebebus rodoma užuomina \"dar kartą braukite, kad išeitumėte\". Norėdami palikti programėlę, paspauskite grįžimo mygtuką 두 kartus</string>
   <!-- layout.bottombar.disableBottomBarAutoHidePatch -->
   <string name="morphe_disable_bottom_bar_auto_hide_title">Laikyti juostą matomą tekstuose scrolluojant</string>
   <string name="morphe_disable_bottom_bar_auto_hide_summary">Slankstant puslapiu apatinė navigacijos juosta išlieka matoma</string>
@@ -144,6 +147,9 @@ Second \"item\" text"</string>
   <!-- layout.fullwidth.fullWidthFeedMediaPatch -->
   <string name="morphe_full_width_feed_media_title">Viso pločio srauto medija</string>
   <string name="morphe_full_width_feed_media_summary">Rodo paveikslėlius ir vaizdo įrašus nuo krašto iki krašto sraute ir įrašo išsamiame rodinyje, be šoninių tarpų ir užapvalintų kampų</string>
+  <!-- layout.collapsedheaders.collapsedHeadersPatch -->
+  <string name="morphe_collapsed_page_headers_title">Sutraukti puslapio antraštes</string>
+  <string name="morphe_collapsed_page_headers_summary">Bendruomenės, pasirinkti feed\'ai ir profiliai atsidaro su į viršutinį juostą sutraukta antrašte. Norėdami ją pamatyti, ritink aukštyn</string>
   <!-- layout.glassnav.glassNavigationBarPatch -->
   <string name="morphe_glass_navigation_bar_screen_summary_on">Įjungta</string>
   <string name="morphe_glass_navigation_bar_screen_summary_off">Išjungta</string>
@@ -369,6 +375,8 @@ Second \"item\" text"</string>
   <!-- layout.sidebar.customFeedsSidebarRowPatch -->
   <string name="morphe_custom_feeds_sidebar_row_title">Rodyti pasirinktus naujienų srautus atskiroje eilutėje</string>
   <string name="morphe_custom_feeds_sidebar_row_summary">Perkelia pasirinktus naujienų srautus iš bendruomenių į atskirą eilutę virš \"Mėgiamų\"</string>
+  <string name="morphe_custom_feeds_sidebar_section_title">Rodyti pranimate feeds kaip atskirą skiltį</string>
+  <string name="morphe_custom_feeds_sidebar_section_summary">Perkelia pranimate feeds iš bendruomenių į atskirą išskleidžiamą skiltį virš \"Mėgiamų\", kur kiekviena jūsų pranimate feed užima vieną eilutę. Atidarykite pranimate feeds vieną kartą, kad užpildytumėte sąrašą</string>
   <!-- layout.sidebar.hideSidebarComponentsPatch -->
   <string name="morphe_hide_about_shelf_title">Paslepti Apie lentyną</string>
   <string name="morphe_hide_discover_communities_shelf_title">Paslepti lentyną „Atrasti bendruomenes“</string>
@@ -383,6 +391,8 @@ Second \"item\" text"</string>
   <string name="morphe_settings_in_sidebar_title">Rodyti \"Morphe\" nustatymus</string>
   <string name="morphe_settings_in_sidebar_summary">Rodyti \"Morphe\" nustatymus šoninio meniu viršuje</string>
   <!-- layout.sidepanel.postSidePanelPatch -->
+  <string name="morphe_post_bottom_sheet_title">Įrašo apatinis langas</string>
+  <string name="morphe_post_bottom_sheet_summary"> siauresniuose ekranuose įrašai atsidaro langame virš naujienų srautės. Norėdami uždaryti, braukite žemyn įrašo viršuje arba bakstelėkite naujienų srautę</string>
   <string name="morphe_post_side_panel_title">Įrašo šoninis skiltelis</string>
   <string name="morphe_post_side_panel_summary">Plačiuose planšetečių ekranuose įrašai atsidaro skiltelyje šalia naujienų srauto</string>
   <string name="morphe_post_side_panel_dim_title">Srauto prigęsinimas</string>
@@ -498,6 +508,9 @@ Programėlėje šios funkcijos įjungti nebebus galima. Galima atkurti tik išva
   <string name="morphe_video_background_pause">Pristabdyti</string>
   <!-- layout.videosforyou.hideVideosForYouShelfPatch -->
   <string name="morphe_hide_videos_for_you_shelf_title">Slėpti „Vaizdo įrašai jums“ sekciją</string>
+  <!-- layout.volumekeys.volumeKeyNavigationPatch -->
+  <string name="morphe_volume_key_navigation_title">Garsumo klavišų navigacija</string>
+  <string name="morphe_volume_key_navigation_summary">Ties srautais garsumo mažinimo klavišas nukreipia į kitą įrašą, o garsumo didinimo – į ankstesnį. Įrašo puslapyje klavišai leidžia šoktelėti tarp pagrindinių komentarų ir keisti garsumą atkuriant garsą arba vaizdo įrašą</string>
   <!-- misc.appicon.appIconPatch -->
   <string name="morphe_app_icon_choose_title">Pasirinkite programos piktogramą</string>
   <string name="morphe_app_icon_default">Numatytasis</string>
@@ -511,9 +524,12 @@ Programėlėje šios funkcijos įjungti nebebus galima. Galima atkurti tik išva
   <!-- misc.downloadall.downloadAllFromGalleryPatch -->
   <string name="morphe_download_all_dialog_message">Išsaugoti tik peržiūrimą elementą ar visus galerijos elementus?</string>
   <string name="morphe_download_all_all">Visus %s</string>
+  <string name="morphe_download_all_done">%s elementų išsaugėta</string>
   <string name="morphe_download_all_failed">Nepavyko atsisiųsti galerijos</string>
   <string name="morphe_download_all_from_gallery_title">Atsisiųsti viską iš galerijos</string>
   <string name="morphe_download_all_from_gallery_summary">Paspaudę „Atsisiųsti“ galerijos įraše bendrinimo ekrane, pasirinkite tarp peržiūrimo elemento ir visų galerijos elementų</string>
+  <string name="morphe_download_all_partial">Išsaugėta %1$s iš %2$s elementų</string>
+  <string name="morphe_download_all_started">Atsiunčiamas %s elementų</string>
   <string name="morphe_download_all_this_one">Tik šį</string>
   <!-- misc.downloadlocation.downloadLocationPatch -->
   <string name="morphe_download_location_title">Atsisiuntimo vieta</string>

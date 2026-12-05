@@ -238,9 +238,10 @@ public final class YouTubeGlassNavigationBar {
         }
 
         // The app can round the room it adds differently from the padding, such as 109 for a padding of 110.
+        // While the app animates the height, the room grows up to the room it adds, so the largest room is kept.
         final int base = baseHeight;
         final int room = height - base;
-        if (base > 0 && padding > 0 && isAppRoom(room, padding) && (seenAppRoom != room || !seenAppRoomKnown)) {
+        if (base > 0 && padding > 0 && isAppRoom(room, padding) && (room > seenAppRoom || !seenAppRoomKnown)) {
             seenAppRoom = room;
             seenAppRoomKnown = true;
             Logger.printDebug(() -> "Glass navigation bar room added by the app: " + room + " padding: " + padding);
@@ -497,6 +498,17 @@ public final class YouTubeGlassNavigationBar {
         return reference == null ? null : reference.get();
     }
 
+    /**
+     * @return The room the app adds to the height of this bar for the system navigation buttons. Not the stored
+     *         room, which can be the room of a previous bar, such as after switching between gesture and
+     *         3-button navigation.
+     */
+    private static int getSystemButtonsRoom(View pivotBar) {
+        return pivotBar instanceof NavigationBarPatch.PivotBarAccess access
+                ? Math.max(0, access.patch_getSystemButtonsRoom())
+                : appRoom;
+    }
+
     static void apply(View bottomBarContainer) {
         View pivotBar = bottomBarContainer.findViewById(PIVOT_BAR);
         if (pivotBar == null || pivotBar == currentPivotBar.get()) return;
@@ -508,11 +520,7 @@ public final class YouTubeGlassNavigationBar {
 
         // The height the app gives the bar, without the room below the buttons.
         ViewGroup.LayoutParams params = pivotBar.getLayoutParams();
-        // The room of this bar, not the stored room, which can be the room of a previous bar,
-        // such as after switching between gesture and 3-button navigation.
-        final int barRoom = pivotBar instanceof NavigationBarPatch.PivotBarAccess access
-                ? Math.max(0, access.patch_getSystemButtonsRoom())
-                : appRoom;
+        final int barRoom = getSystemButtonsRoom(pivotBar);
         baseHeight = params != null && params.height > 0 ? params.height - barRoom : 0;
         Logger.printDebug(() -> "Glass navigation bar base height: " + baseHeight + " app room: " + barRoom);
 
@@ -529,8 +537,20 @@ public final class YouTubeGlassNavigationBar {
         pivotBar.getViewTreeObserver().addOnPreDrawListener(() -> {
             boolean layoutChanged = false;
             try {
+                // The app shows the bar again by animating its height up from nothing, such as when going back
+                // from the search. Until the bar has the height the app gives it, its size does not tell a bar
+                // from a navigation rail, and the buttons are laid out in a shorter bar for that frame only,
+                // so laying the capsule out on them would move the buttons and redraw the bar on every frame.
+                // The room the app adds to the height is its room for the system navigation buttons, or the room
+                // seen added another way, see updateSeenAppRoom().
+                ViewGroup.LayoutParams barParams = pivotBar.getLayoutParams();
+                final int addedRoom = Math.max(getSystemButtonsRoom(pivotBar),
+                        seenAppRoomKnown && pivotBar.getPaddingBottom() == seenAppRoomPadding ? seenAppRoom : 0);
+                final boolean heightAnimated = baseHeight > 0 && barParams != null && barParams.height >= 0
+                        && barParams.height < baseHeight + addedRoom;
+
                 Drawable background = pivotBar.getBackground();
-                if (GlassNavigationBarLayout.isHorizontalBottomBar(pivotBar)) {
+                if (heightAnimated || GlassNavigationBarLayout.isHorizontalBottomBar(pivotBar)) {
                     if (background != glass) {
                         appBackground[0] = background;
                         pivotBar.setBackground(glass);
@@ -576,7 +596,7 @@ public final class YouTubeGlassNavigationBar {
                     // The size of the buttons comes from their content, the icon and the label, so it follows
                     // the density, the font size and the language, and the buttons that do not fit in the width
                     // of the bar are hidden.
-                    if (pivotBar instanceof ViewGroup bar && bar.getChildCount() > 0
+                    if (!heightAnimated && pivotBar instanceof ViewGroup bar && bar.getChildCount() > 0
                             && bar.getChildAt(0) instanceof ViewGroup tabs) {
                         GlassNavigationBarLayout.Buttons buttons = GlassNavigationBarLayout.measureButtons(
                                 tabs, BUTTON_ICONS, BUTTON_LABEL, hiddenButtons);

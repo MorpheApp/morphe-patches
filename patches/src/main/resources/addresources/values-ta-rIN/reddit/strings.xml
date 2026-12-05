@@ -50,6 +50,9 @@ Second \"item\" text"</string>
   <!-- layout.backtoexit.disableRefreshOnBackPatch -->
   <string name="morphe_disable_refresh_on_back_title">வெளியேற பின்னால் செல்லும்போது புதுப்பிப்பதைத் முடக்கவும்</string>
   <string name="morphe_disable_refresh_on_back_summary">ஹோம் ஃபீடிற்குத் திரும்பும்போது இனி மேலே ஸ்க்ரோல் செய்து மீண்டும் ஏற்றப்படாது. செயலியை விட்டு வெளியேற இரண்டு முறை பின்னால் அழுத்தவும்</string>
+  <!-- layout.exithint.hideExitHintPatch -->
+  <string name="morphe_hide_exit_hint_title">வெளியேறும் குறிப்பை மறைக்கவும்</string>
+  <string name="morphe_hide_exit_hint_summary">முகப்பு ஃபீடில் பின்னோக்கிச் செல்லும்போது \"வெளியேற மீண்டும் ஸ்வைப் செய்யவும்\" என்ற குறிப்பு இனி தோன்றாது. செயலியை விட்டு வெளியேற பின்னோக்கி இரண்டு முறை அழுத்தவும்</string>
   <!-- layout.bottombar.disableBottomBarAutoHidePatch -->
   <string name="morphe_disable_bottom_bar_auto_hide_title">ஸ்க்ரோலிங் செய்யும்போது பாரைத் தெரியும்படி வைத்திருங்கள்</string>
   <string name="morphe_disable_bottom_bar_auto_hide_summary">ஸ்க்ரோல் செய்யும்போது கீழ் வழிசெலுத்தல் பட்டையைத் தெரியும்படி வைத்திருக்கும்</string>
@@ -123,6 +126,9 @@ Second \"item\" text"</string>
   <string name="morphe_show_flairs_in_home_feed_summary">முகப்பு ஃபீடில் பதிவின் ஃபிளயர் பேட்ஜ்களைக் காட்டும்</string>
   <string name="morphe_show_flairs_in_home_feed_user_dialog_message">சில ஃபீட் உருப்படிகளில் ஃபிளயர் தெரியாமல் இருக்கலாம்</string>
   <!-- layout.fullwidth.fullWidthFeedMediaPatch -->
+  <!-- layout.collapsedheaders.collapsedHeadersPatch -->
+  <string name="morphe_collapsed_page_headers_title">சுருக்கப்பட்ட பக்கத் தலைப்புகள்</string>
+  <string name="morphe_collapsed_page_headers_summary">சமூகங்கள், தனிப்பயன் ஃபீட்கள் மற்றும் சுயவிவரங்கள் மேல் பட்டியில் தலைப்பு சுருக்கப்பட்ட நிலையில் திறக்கப்படும். அதைக் காண்பிக்க மேல்நோக்கி நகர்த்தவும்</string>
   <!-- layout.glassnav.glassNavigationBarPatch -->
   <string name="morphe_glass_navigation_bar_screen_summary_on">ஆன்</string>
   <string name="morphe_glass_navigation_bar_screen_summary_off">ஆஃப்</string>
@@ -331,6 +337,8 @@ Second \"item\" text"</string>
   <!-- layout.sidebar.customFeedsSidebarRowPatch -->
   <string name="morphe_custom_feeds_sidebar_row_title">தனி வரிசையாக தனிப்பயன் ஃபீடுகளைக் காட்டு</string>
   <string name="morphe_custom_feeds_sidebar_row_summary">தனிப்பயன் ஃபீடுகளை சமூகங்களிலிருந்து மாற்றி, விருப்பப் பட்டியலுக்கு மேலே உள்ள தனி வரிசைக்கு நகர்த்துகிறது</string>
+  <string name="morphe_custom_feeds_sidebar_section_title">தனிப்பயன் ஃபீட்களை ஒரு தனிப் பிரிவாகக் காட்டு</string>
+  <string name="morphe_custom_feeds_sidebar_section_summary">தனிப்பயன் ஃபீட்களைக் குழுக்களிலிருந்து நகர்த்தி, விருப்பங்களுக்கு மேலே சுருக்கக்கூடிய ஒரு தனிப் பிரிவில் வைக்கிறது, இதில் உங்களது ஒவ்வொரு தனிப்பயன் ஃபீடிற்கும் ஒரு வரி இருக்கும். பட்டியலைப் பூர்த்தி செய்ய தனிப்பயன் ஃபீட்களை ஒருமுறை திறக்கவும்</string>
   <!-- layout.sidebar.hideSidebarComponentsPatch -->
   <string name="morphe_hide_discover_communities_shelf_title">\'சமூகங்களைக் கண்டறியுங்கள்\' அடுக்கு மறைக்கவும்</string>
   <string name="morphe_hide_games_on_reddit_shelf_title">\'Games on Reddit\' அலமாரியை மறைக்கவும்</string>
@@ -343,6 +351,8 @@ Second \"item\" text"</string>
   <string name="morphe_settings_in_sidebar_title">Morphe அமைப்புகளைக் காட்டு</string>
   <string name="morphe_settings_in_sidebar_summary">சைட்பாரின் மேற்பகுதியில் Morphe அமைப்புகளைக் காட்டுகிறது</string>
   <!-- layout.sidepanel.postSidePanelPatch -->
+  <string name="morphe_post_bottom_sheet_title">பதிவு அடிப் பகுதித் தாள்</string>
+  <string name="morphe_post_bottom_sheet_summary">குறுகிய திரைகளில், பதிவுகள் ஃபீடிற்கு மேல் ஒரு தாளில் திறக்கும். அதை மூட, பதிவின் மேற்புறத்தில் கீழ்நோக்கி நகர்த்தவும் அல்லது ஃபீடைத் தட்டவும்</string>
   <string name="morphe_post_side_panel_title">பதிவு பக்கப் பலகை</string>
   <string name="morphe_post_side_panel_summary">அகலமான டேப்லெட் திரைகளில், பதிவுகள் ஃபீடிற்கு அருகில் உள்ள ஒரு பலகையில் திறக்கும்</string>
   <string name="morphe_post_side_panel_dim_title">ஃபீடை மங்கலாக்குதல்</string>
@@ -452,6 +462,9 @@ Second \"item\" text"</string>
   <string name="morphe_video_background_pause">இடைநிறுத்து</string>
   <!-- layout.videosforyou.hideVideosForYouShelfPatch -->
   <string name="morphe_hide_videos_for_you_shelf_title">\'உங்களுக்கான வீடியோக்கள்\' அலமாரியை மறைக்கவும்</string>
+  <!-- layout.volumekeys.volumeKeyNavigationPatch -->
+  <string name="morphe_volume_key_navigation_title">வால்யூம் கீ நேவிகேஷன்</string>
+  <string name="morphe_volume_key_navigation_summary">ஃபீட்களில், வால்யூம் டவுன் அடுத்த பதிவிற்கு செல்லும் மற்றும் வால்யூம் அப் முந்தைய பதிவிற்கு செல்லும். ஒரு பதிவின் பக்கத்தில், இந்த கீகள் முதன்மை கருத்துக்களுக்கு இடையே தாவும், மற்றும் ஆடியோ அல்லது வீடியோ இயங்கும்போது வால்யூமை மாற்றும்</string>
   <!-- misc.appicon.appIconPatch -->
   <string name="morphe_app_icon_choose_title">செயலி ஐகானைத் தேர்வு செய்யவும்</string>
   <string name="morphe_app_icon_default">இயல்பானது</string>

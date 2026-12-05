@@ -16,6 +16,8 @@ import app.morphe.patcher.util.registersUsed
 import app.morphe.patches.all.misc.resources.addAppResources
 import app.morphe.patches.all.misc.resources.addResourcesPatch
 import app.morphe.patches.music.interaction.downloads.MusicOfflineVideoEndpointFingerprint
+import app.morphe.patches.music.interaction.downloads.MusicRemoveOfflineTrackActionFingerprint
+import app.morphe.patches.music.interaction.downloads.MusicRemoveOfflineTrackFingerprint
 import app.morphe.patches.music.misc.extension.sharedExtensionPatch
 import app.morphe.patches.music.misc.settings.PreferenceScreen
 import app.morphe.patches.music.misc.settings.settingsPatch

@@ -17,10 +17,22 @@ import app.morphe.patcher.methodCall
 import app.morphe.patcher.newInstance
 import app.morphe.patcher.parametersMatch
 import app.morphe.patcher.string
+import app.morphe.patches.reddit.misc.settings.IconComposableFingerprint
 import com.android.tools.smali.dexlib2.AccessFlags
 import com.android.tools.smali.dexlib2.Opcode
 
 internal const val HEADER_ITEM_CLASS = "Lcom/reddit/screens/drawer/community/HeaderItem;"
+
+internal const val COMMUNITY_ICON_CLASS = "Lcom/reddit/presentation/subreddit/view/CommunityIcon;"
+
+internal const val SUBREDDIT_ICON_URL_CLASS =
+    $$"Lcom/reddit/presentation/subreddit/view/SubredditIcon$Url;"
+
+internal const val SUBREDDIT_ICON_DEFAULT_CLASS =
+    $$"Lcom/reddit/presentation/subreddit/view/SubredditIcon$Default;"
+
+internal const val CREATE_CUSTOM_FEED_SCREEN_CLASS =
+    "Lcom/reddit/screen/customfeed/create/compose/CreateCustomFeedScreen;"
 
 private const val COMMUNITY_DRAWER_SCREEN_CLASS =
     "Lcom/reddit/screens/drawer/community/CommunityDrawerScreen;"
@@ -236,5 +248,189 @@ internal object CustomFeedsFavoritesFingerprint : Fingerprint(
         ),
         // Adds the Favorites section.
         methodCall(reference = { CommunityDrawerBuilderFingerprint.originalMethod })
+    )
+)
+
+/**
+ * Constructor of a sidebar section type, which is private.
+ */
+internal object HeaderItemConstructorFingerprint : Fingerprint(
+    definingClass = HEADER_ITEM_CLASS,
+    name = "<init>",
+    returnType = "V",
+    parameters = listOf("Ljava/lang/String;", "I", "Ljava/lang/String;", "I")
+)
+
+/**
+ * Constructor of the section header row: unique id, section type, is collapsed,
+ * badge count and show badge when expanded.
+ */
+internal object HeaderItemUiModelConstructorFingerprint : Fingerprint(
+    classFingerprint = HeaderItemUiModelToStringFingerprint,
+    name = "<init>",
+    returnType = "V",
+    parameters = listOf("J", HEADER_ITEM_CLASS, "Z", "Ljava/lang/String;", "Z")
+)
+
+/**
+ * Creates the divider row before a section.
+ */
+internal object DividerItemUiModelConstructorFingerprint : Fingerprint(
+    classFingerprint = CommunityDrawerBuilderParentFingerprint,
+    accessFlags = listOf(AccessFlags.PUBLIC, AccessFlags.STATIC),
+    returnType = "V",
+    filters = listOf(
+        methodCall("Ljava/util/Collection;->isEmpty()Z"),
+        newInstance({ DividerItemUiModelToStringFingerprint.originalClassDef.type }),
+        methodCall(opcode = Opcode.INVOKE_DIRECT, name = "<init>", location = MatchAfterImmediately())
+    )
+)
+
+internal object SubredditItemUiModelToStringFingerprint : Fingerprint(
+    name = "toString",
+    returnType = "Ljava/lang/String;",
+    filters = listOf(
+        string("SubredditItemUiModel(uniqueId=")
+    )
+)
+
+/**
+ * Parameters of the community row constructor: unique id, icon, prefixed display name, name, id,
+ * kind with id, is favorite, is user, handle, verification status, accessibility name and removable.
+ */
+internal val subredditItemUiModelParameters = listOf(
+    "J",
+    COMMUNITY_ICON_CLASS,
+    "Ljava/lang/String;",
+    "Ljava/lang/String;",
+    "Ljava/lang/String;",
+    "Ljava/lang/String;",
+    "Ljava/lang/Boolean;",
+    "Z",
+    "L",
+    "Lcom/reddit/useridentity/ProfileVerificationStatus;",
+    "Ljava/lang/String;",
+    "Z"
+)
+
+/**
+ * Constructor of a community row. Before 2026.47.0 it has the Kotlin default arguments flags
+ * as last parameter.
+ */
+internal object SubredditItemUiModelConstructorFingerprint : Fingerprint(
+    classFingerprint = SubredditItemUiModelToStringFingerprint,
+    name = "<init>",
+    returnType = "V",
+    custom = { method, _ ->
+        parametersMatch(method.parameters, subredditItemUiModelParameters) ||
+                parametersMatch(method.parameters, subredditItemUiModelParameters + "I")
+    }
+)
+
+internal object SubredditIconUrlConstructorFingerprint : Fingerprint(
+    definingClass = SUBREDDIT_ICON_URL_CLASS,
+    name = "<init>",
+    returnType = "V",
+    parameters = listOf("Ljava/lang/Integer;", "Ljava/lang/String;")
+)
+
+internal object SubredditIconDefaultConstructorFingerprint : Fingerprint(
+    definingClass = SUBREDDIT_ICON_DEFAULT_CLASS,
+    name = "<init>",
+    returnType = "V",
+    parameters = listOf("Z", "Ljava/lang/Integer;")
+)
+
+/**
+ * Presenter method that handles the click of a sidebar item.
+ * The first matched instruction gets the clicked item from the list.
+ */
+internal object CommunityDrawerItemClickedFingerprint : Fingerprint(
+    classFingerprint = CommunityDrawerBuildListFingerprint,
+    returnType = "V",
+    parameters = listOf("L"),
+    filters = listOf(
+        methodCall(smali = "Ljava/util/List;->get(I)Ljava/lang/Object;"),
+        // Base class of the sidebar items.
+        checkCast(
+            { HeaderItemUiModelToStringFingerprint.originalClassDef.superclass!! },
+            location = MatchAfterWithin(5)
+        ),
+        checkCast({ CtaItemUiModelToStringFingerprint.originalClassDef.type })
+    )
+)
+
+/**
+ * Composable that draws a sidebar section header: title, is collapsed, modifier, ...
+ */
+internal object SidebarSectionHeaderFingerprint : Fingerprint(
+    accessFlags = listOf(AccessFlags.PUBLIC, AccessFlags.STATIC, AccessFlags.FINAL),
+    returnType = "V",
+    parameters = listOf("Ljava/lang/String;", "Z", "L", "Z", "Ljava/lang/String;", "Z", "L", "I"),
+    filters = listOf(
+        // Test tag made from the title.
+        methodCall(smali = "Ljava/lang/String;->toLowerCase(Ljava/util/Locale;)Ljava/lang/String;"),
+        string(" "),
+        string("_"),
+        // startReplaceGroup(key) of the empty badge group.
+        methodCall(
+            opcode = Opcode.INVOKE_VIRTUAL,
+            parameters = listOf("I"),
+            returnType = "V"
+        ),
+        // endReplaceGroup()
+        methodCall(
+            opcode = Opcode.INVOKE_VIRTUAL,
+            parameters = listOf("Z"),
+            returnType = "V",
+            location = MatchAfterImmediately()
+        ),
+        checkCast("Lcom/reddit/ui/compose/icons/IconStyle;"),
+        // Draws the expand or collapse icon.
+        methodCall(reference = { IconComposableFingerprint.originalMethod })
+    )
+)
+
+/**
+ * Opens the Create Custom Feed screen from the user's custom feeds screen.
+ */
+internal object CreateCustomFeedNavigatorFingerprint : Fingerprint(
+    definingClass = "Lcom/reddit/screen/customfeed/mine/",
+    filters = listOf(
+        newInstance(CREATE_CUSTOM_FEED_SCREEN_CLASS),
+        string("initial_subreddit_name"),
+        methodCall(
+            opcodes = listOf(Opcode.INVOKE_STATIC, Opcode.INVOKE_STATIC_RANGE),
+            returnType = "V",
+            parameters = listOf("Landroid/content/Context;", "Lcom/reddit/screen/BaseScreen;", "L")
+        )
+    )
+)
+
+internal object SectionIncludedFingerprint : Fingerprint(
+    definingClass = "Lapp/morphe/extension/reddit/patches/CustomFeedsSidebarRowPatch;",
+    name = "isSectionIncluded",
+    returnType = "Z",
+    parameters = listOf()
+)
+
+/**
+ * Bind method that sets the title of a row of [CtaItemUiModelToStringFingerprint].
+ * This is the adapter bind method, or the view holder bind method with 2026.40.0 and lower.
+ */
+internal object CtaItemBindTitleFingerprint : Fingerprint(
+    returnType = "V",
+    filters = listOf(
+        // Title resource id.
+        fieldAccess(
+            opcode = Opcode.IGET,
+            reference = { CtaItemUiModelToStringFingerprint.instructionMatches.last().fieldReference }
+        ),
+        methodCall(
+            definingClass = "Landroid/widget/TextView;",
+            name = "setText",
+            parameters = listOf("I"),
+            location = MatchAfterWithin(5)
+        )
     )
 )
