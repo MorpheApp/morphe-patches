@@ -55,7 +55,7 @@ final class AssistantCatalog {
         final String optionsText;
         @Nullable
         final String parentKey;
-        final String how;
+        final String aiHint;
         @Nullable
         String parentTitle;
 
@@ -73,7 +73,7 @@ final class AssistantCatalog {
                 String currentValue,
                 String optionsText,
                 String parentKey,
-                String how) {
+                String aiHint) {
             this.searchItem = searchItem;
             this.key = key;
             this.title = title;
@@ -87,7 +87,7 @@ final class AssistantCatalog {
             this.currentValue = currentValue;
             this.optionsText = optionsText;
             this.parentKey = parentKey;
-            this.how = how;
+            this.aiHint = aiHint;
         }
 
         boolean matchesScreenKeys(Set<String> targetKeys) {
@@ -231,7 +231,9 @@ final class AssistantCatalog {
             }
         }
 
-        String how = optionalString(key + "_how");
+        // Optional words people use to describe what the setting does or the problem it fixes.
+        // Only AI search reads it, so it can say what the title and summary don't.
+        String aiHint = optionalString(key + "_ai_hint");
 
         return new SettingEntry(
                 prefItem,
@@ -247,7 +249,7 @@ final class AssistantCatalog {
                 currentValue,
                 optionsText,
                 parentKey,
-                how);
+                aiHint);
     }
 
     private static String resolveCurrentSummary(Preference pref) {
@@ -442,8 +444,8 @@ final class AssistantCatalog {
             }
         }
 
-        if (!entry.how.isEmpty()) {
-            sb.append("\nhow: ").append(sanitizeField(entry.how));
+        if (!entry.aiHint.isEmpty()) {
+            sb.append("\ndetails: ").append(sanitizeField(entry.aiHint));
         }
 
         return sb.toString();

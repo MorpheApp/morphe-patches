@@ -15,6 +15,10 @@
         <string name="summary_key">"First 'item' text
 Second \"item\" text"</string>
 
+    Optional <setting key>_ai_hint strings are only read by the AI settings search and are never
+    shown in the app. Use them to describe what a setting does, or the problem it fixes, in
+    everyday words that are not already in the title or summary.
+
 -->
 <resources>
     <!-- misc.settings.settingsResourcePatch -->
@@ -70,6 +74,7 @@ Second \"item\" text"</string>
     <string name="morphe_show_menu_icons_title">Show Morphe setting icons</string>
     <string name="morphe_settings_menu_copy_path">Copied: %s</string>
     <string name="morphe_language_title">Morphe language</string>
+    <string name="morphe_language_ai_hint">Use the app in a different language than the phone</string>
     <string name="morphe_language_user_dialog_message">"Translations for some languages may be missing or incomplete.
 
 To translate new languages or improve the existing translations, visit morphe.software/translate"</string>

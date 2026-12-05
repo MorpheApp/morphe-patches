@@ -15,6 +15,10 @@
         <string name="summary_key">"First 'item' text
 Second \"item\" text"</string>
 
+    Optional <setting key>_ai_hint strings are only read by the AI settings search and are never
+    shown in the app. Use them to describe what a setting does, or the problem it fixes, in
+    everyday words that are not already in the title or summary.
+
 -->
 <resources>
     <!-- ad.hideAdsPatch -->
@@ -735,6 +739,6 @@ To use an older version, you must &lt;b>uninstall&lt;/b> Reddit and then install
     <!-- misc.assistant.settingsAssistantPatch -->
     <string name="morphe_settings_assistant_hint">e.g. make the bottom bar see-through, stop videos autoplaying</string>
     <string name="morphe_settings_assistant_offtopic_note">I only find settings to customise and mod the %1$s app. Try something like \"hide promoted posts\" or \"make the bar see-through\".</string>
-    <string name="morphe_navigation_bar_tabs_how">Opens an editor: drag buttons to reorder, tap Remove to hide one, use Add to bring back Search, Chat, Create or Inbox, or add a community shortcut. Restart Reddit after saving.</string>
-    <string name="morphe_finer_text_size_how">Opens Reddit\'s text size slider with finer steps from 85% to 200%.</string>
+    <string name="morphe_navigation_bar_tabs_ai_hint">Opens an editor: drag buttons to reorder, tap Remove to hide one, use Add to bring back Search, Chat, Create or Inbox, or add a community shortcut. Restart Reddit after saving.</string>
+    <string name="morphe_finer_text_size_ai_hint">Opens Reddit\'s text size slider with finer steps from 85% to 200%.</string>
 </resources>

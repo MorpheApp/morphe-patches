@@ -486,10 +486,16 @@ final class AssistantKeywords {
 
     /**
      * @return The text the search model reads besides the title: summaries, choices, the words
-     * of the key, the page the setting is on and synonyms of the words it uses.
+     * of the key, the optional AI hint, the page the setting is on and synonyms of the
+     * words it uses.
      */
     static String buildSearchText(SettingEntry entry) {
         List<String> parts = collectDescriptionParts(entry);
+        // Only the search model reads this text. Keyword search ignores it, because a match
+        // on text the user can't see would look wrong.
+        if (!entry.aiHint.isEmpty()) {
+            parts.add(entry.aiHint);
+        }
         if (!entry.pagePath.isEmpty()) {
             parts.add(entry.pagePath);
         }
