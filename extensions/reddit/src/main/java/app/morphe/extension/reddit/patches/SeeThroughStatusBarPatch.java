@@ -52,6 +52,9 @@ public final class SeeThroughStatusBarPatch {
         @Override
         public Object invoke(ContentDrawScope scope) {
             scope.patch_drawContent();
+            if (!Settings.SEE_THROUGH_STATUS_BAR_FADE.get()) {
+                return null;
+            }
 
             try {
                 final int height = getStatusBarHeight();
