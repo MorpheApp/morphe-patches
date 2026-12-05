@@ -702,6 +702,20 @@ val themePatch = baseThemePatch(
             }
         }
 
+        // A transparent top bar and tabs bar of a channel page show the previous page through them
+        // while the channel page slides in over it. They keep the background of the theme instead.
+        if (is_21_35_or_greater) {
+            listOf(
+                PageTransitionTopBarBackgroundFeatureFlagFingerprint,
+                TransparentTopBarFeatureFlagFingerprint,
+                ChannelHeaderBelowTopBarFeatureFlagFingerprint
+            ).forEach { fingerprint ->
+                fingerprint.matchAllMethodIndicesForEach(requireMatches = false) { index ->
+                    insertLiteralOverride(index, false)
+                }
+            }
+        }
+
         // Popup background of drop-down menus (Spinners) falls back to the Android OS
         // default, which remains gray and does not go with a custom theme color.
         SpinnerThemeHookFingerprint.matchAll().forEach { match ->

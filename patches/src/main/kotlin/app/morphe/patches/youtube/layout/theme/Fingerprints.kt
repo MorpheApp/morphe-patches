@@ -512,6 +512,35 @@ internal object PageServerBackgroundColorFeatureFlagFingerprint : Fingerprint(
 )
 
 /**
+ * 21.35+ While a page opens or closes, gives the top bar the background of the theme
+ * until the page is in place, as a transparent top bar shows the pages that move below it.
+ */
+internal object PageTransitionTopBarBackgroundFeatureFlagFingerprint : Fingerprint(
+    filters = listOf(
+        literal(45826171L)
+    )
+)
+
+/**
+ * 21.35+ Makes the top bar transparent, and the page goes on below it.
+ */
+internal object TransparentTopBarFeatureFlagFingerprint : Fingerprint(
+    filters = listOf(
+        literal(45830993L)
+    )
+)
+
+/**
+ * 21.41+ Makes the top bar and the tabs bar of a channel page transparent,
+ * so the header of the channel page goes on below them.
+ */
+internal object ChannelHeaderBelowTopBarFeatureFlagFingerprint : Fingerprint(
+    filters = listOf(
+        literal(45850330L)
+    )
+)
+
+/**
  * Constructor of the linear gradient of an Elements component, which keeps the colors of the gradient. Matches
  * 2 classes, one for each Elements renderer of the app.
  */
