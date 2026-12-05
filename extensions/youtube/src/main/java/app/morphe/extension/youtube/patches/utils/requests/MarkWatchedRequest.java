@@ -41,6 +41,11 @@ public final class MarkWatchedRequest {
 
     private static final int CONNECTION_TIMEOUT_MILLISECONDS = 10 * 1000;
 
+    /**
+     * Length used if neither the report url nor the player response has one.
+     */
+    private static final double FALLBACK_LENGTH_SECONDS = 1.5;
+
     private static final SecureRandom random = new SecureRandom();
 
     private MarkWatchedRequest() {
@@ -96,9 +101,9 @@ public final class MarkWatchedRequest {
                 return false;
             }
 
-            // The report urls of some clients carry no length ('len'), and a report at its fallback
-            // left the video near its start in Continue watching.
-            final double videoLength = getVideoLength(player);
+            // The report urls carry no length ('len'), so the reports use the length of the video.
+            JSONObject videoDetails = player.optJSONObject("videoDetails");
+            final double videoLength = videoDetails == null ? 0 : videoDetails.optDouble("lengthSeconds", 0);
             // Both reports belong to the same playback.
             String cpn = createCpn();
 
@@ -112,22 +117,6 @@ public final class MarkWatchedRequest {
             Logger.printInfo(() -> "Mark as watched failed: " + videoId, ex);
         }
         return false;
-    }
-
-    /**
-     * @return The length of the video in seconds, or 0 if unknown.
-     */
-    private static double getVideoLength(JSONObject player) {
-        JSONObject videoDetails = player.optJSONObject("videoDetails");
-        if (videoDetails == null) {
-            return 0;
-        }
-        try {
-            // A string in the response.
-            return Math.max(0, Double.parseDouble(videoDetails.optString("lengthSeconds", "0")));
-        } catch (NumberFormatException ex) {
-            return 0;
-        }
     }
 
     @Nullable
@@ -156,16 +145,13 @@ public final class MarkWatchedRequest {
         }
 
         // Right before the end of the video.
-        double length = videoLength > 0 ? videoLength : 1.5;
+        double length = videoLength > 0 ? videoLength : FALLBACK_LENGTH_SECONDS;
         try {
             String lengthParameter = parameters.get("len");
             if (lengthParameter != null) {
                 length = Double.parseDouble(lengthParameter);
             }
         } catch (NumberFormatException ignored) {
-        }
-        if (length <= 0) {
-            length = videoLength > 0 ? videoLength : 1.5;
         }
         String position = String.valueOf(Math.max(0, length - 1));
 
