@@ -24,9 +24,12 @@ import android.widget.TextView;
 import androidx.annotation.Nullable;
 
 import java.lang.ref.WeakReference;
+import java.util.Locale;
 
 import app.morphe.extension.shared.Logger;
 import app.morphe.extension.shared.Utils;
+import app.morphe.extension.shared.settings.preference.SeekBarPreference;
+import app.morphe.extension.shared.settings.preference.SeekBarPreference.SeekBarConfig;
 import app.morphe.extension.shared.theme.ThemeUtils;
 import app.morphe.extension.shared.ui.CustomDialog;
 import app.morphe.extension.shared.ui.Dim;
@@ -41,9 +44,14 @@ import app.morphe.extension.youtube.shared.PipDismissHelper;
 @SuppressWarnings("unused")
 public class MuteVideoButton {
 
-    private static final int MAX_PERCENT = 100;
-    private static final int VOLUME_STEP = 5;
-    private static final int SLIDER_MAX = MAX_PERCENT / VOLUME_STEP;
+    private static final int VIDEO_VOLUME_MIN = 0;
+    private static final int VIDEO_VOLUME_MAX = 100;
+    private static final int VIDEO_VOLUME_STEP = 5;
+    private static final int VIDEO_SLIDER_MAX =
+            (VIDEO_VOLUME_MAX - VIDEO_VOLUME_MIN) / VIDEO_VOLUME_STEP;
+    private static final float FULL_VOLUME = 1.0f;
+    private static final int TITLE_TEXT_SIZE_SP = 16;
+    private static final int LABEL_TEXT_SIZE_SP = 14;
 
     @Nullable
     private static LegacyPlayerControlButton legacy;
@@ -60,19 +68,22 @@ public class MuteVideoButton {
                 return;
             }
 
-            // YouTube shows its own mute button to some accounts; keep ours visible when audio
-            // mixer mode is enabled since YouTube's mute button cannot open the audio popup.
+            // YouTube shows its own mute button to some accounts; PlayerOverlayButton.getShownMuteButton()
+            // hides it while audio controls popup mode is active so both never appear together.
             overlayButtonRef = new WeakReference<>(PlayerOverlayButton.addButton(
                     controlsView,
                     getIconName(),
-                    () -> Settings.MUTE_VIDEO_BUTTON_AUDIO_MIXER.get()
-                            || PlayerOverlayButton.getShownMuteButton() == null,
+                    () -> PlayerOverlayButton.getShownMuteButton() == null,
                     MuteVideoButton::onButtonClick,
                     MuteVideoButton::onButtonLongClick
             ));
         } catch (Exception ex) {
             Logger.printException(() -> "initializeButton failure", ex);
         }
+    }
+
+    static boolean replacesNativeMuteButton() {
+        return overlayButtonRef.get() != null && Settings.MUTE_VIDEO_BUTTON_AUDIO_MIXER.get();
     }
 
     /**
@@ -104,7 +115,7 @@ public class MuteVideoButton {
      * Video mute and per-video volume are not persisted, since forgotten silence looks like broken audio.
      */
     public static void resetMuteButton() {
-        if (!PlayerVolumePatch.isMuted() && PlayerVolumePatch.getUserVolume() == 1.0f) return;
+        if (!PlayerVolumePatch.isMuted() && PlayerVolumePatch.getUserVolume() == FULL_VOLUME) return;
 
         Utils.runOnMainThread(() -> {
             try {
@@ -144,7 +155,9 @@ public class MuteVideoButton {
     private static void showAudioMixerDialog(Context context) {
         try {
             final int foregroundColor = ThemeUtils.getAppForegroundColor();
-            final boolean hasMusicReduction = ReduceBackgroundMusicPatch.isPatchIncluded();
+            SeekBarConfig musicConfig = ReduceBackgroundMusicPatch.isPatchIncluded()
+                    ? SeekBarPreference.configFor(Settings.BACKGROUND_MUSIC_VOLUME)
+                    : null;
 
             SheetBottomDialog.DraggableLinearLayout mainLayout =
                     SheetBottomDialog.createMainLayout(context, LegacyPlayerControlButton.getDialogBackgroundColor());
@@ -156,7 +169,7 @@ public class MuteVideoButton {
             TextView titleView = new TextView(context);
             titleView.setText(str("morphe_audio_mixer_dialog_title"));
             titleView.setTextColor(foregroundColor);
-            titleView.setTextSize(16);
+            titleView.setTextSize(TITLE_TEXT_SIZE_SP);
             titleView.setTypeface(Typeface.DEFAULT_BOLD);
             titleView.setGravity(Gravity.CENTER);
             LinearLayout.LayoutParams titleParams = new LinearLayout.LayoutParams(
@@ -166,12 +179,14 @@ public class MuteVideoButton {
             contentLayout.addView(titleView);
 
             // Video audio level controls.
-            final int initialVideoPercent = Math.round(PlayerVolumePatch.getUserVolume() * MAX_PERCENT);
-            TextView videoValueView = createValueLabel(context, foregroundColor, formatPercent(initialVideoPercent));
+            final int initialVideoPercent = getCurrentVideoPercent();
+            TextView videoValueView = createValueLabel(
+                    context, foregroundColor, formatVideoPercent(initialVideoPercent));
             contentLayout.addView(createSectionHeader(
                     context, str("morphe_audio_mixer_video_audio_label"), videoValueView, foregroundColor));
 
-            SeekBar videoSlider = createStyledSeekBar(context, foregroundColor, initialVideoPercent);
+            SeekBar videoSlider = createStyledSeekBar(
+                    context, foregroundColor, VIDEO_SLIDER_MAX, videoPercentToProgress(initialVideoPercent));
             Button videoMinusButton = CustomPlaybackSpeedPatch.createStyledButton(context, false);
             Button videoPlusButton = CustomPlaybackSpeedPatch.createStyledButton(context, true);
             contentLayout.addView(createSliderRow(context, videoMinusButton, videoSlider, videoPlusButton));
@@ -179,13 +194,17 @@ public class MuteVideoButton {
             // Background music level controls (shown when Reduce background music patch is included).
             SeekBar musicSlider = null;
             TextView musicValueView = null;
-            if (hasMusicReduction) {
-                final int initialMusicPercent = getEffectiveMusicPercent();
-                musicValueView = createValueLabel(context, foregroundColor, formatPercent(initialMusicPercent));
+            if (musicConfig != null) {
+                final int initialMusicPercent = getEffectiveMusicPercent(musicConfig);
+                musicValueView = createValueLabel(
+                        context, foregroundColor, SeekBarPreference.formatLabel(initialMusicPercent, musicConfig));
                 contentLayout.addView(createSectionHeader(
                         context, str("morphe_audio_mixer_background_music_label"), musicValueView, foregroundColor));
 
-                musicSlider = createStyledSeekBar(context, foregroundColor, initialMusicPercent);
+                final int musicSliderMax = (musicConfig.max() - musicConfig.min()) / musicConfig.step();
+                musicSlider = createStyledSeekBar(
+                        context, foregroundColor, musicSliderMax,
+                        SeekBarPreference.valueToProgress(musicConfig, initialMusicPercent));
                 Button musicMinusButton = CustomPlaybackSpeedPatch.createStyledButton(context, false);
                 Button musicPlusButton = CustomPlaybackSpeedPatch.createStyledButton(context, true);
                 contentLayout.addView(createSliderRow(context, musicMinusButton, musicSlider, musicPlusButton));
@@ -196,7 +215,11 @@ public class MuteVideoButton {
                     @Override
                     public void onProgressChanged(SeekBar seekBar, int progress, boolean fromUser) {
                         if (!fromUser) return;
-                        applyMusicPercent(progress * VOLUME_STEP, activeMusicValueView);
+                        applyMusicPercent(
+                                SeekBarPreference.progressToValue(musicConfig, progress),
+                                musicConfig,
+                                activeMusicValueView
+                        );
                     }
 
                     @Override
@@ -207,41 +230,45 @@ public class MuteVideoButton {
                 });
 
                 musicMinusButton.setOnClickListener(v -> {
-                    final int next = Math.max(0, getEffectiveMusicPercent() - VOLUME_STEP);
-                    activeMusicSlider.setProgress(percentToProgress(next));
-                    applyMusicPercent(next, activeMusicValueView);
+                    final int next = Math.max(
+                            musicConfig.min(),
+                            getEffectiveMusicPercent(musicConfig) - musicConfig.step()
+                    );
+                    activeMusicSlider.setProgress(SeekBarPreference.valueToProgress(musicConfig, next));
+                    applyMusicPercent(next, musicConfig, activeMusicValueView);
                 });
                 musicPlusButton.setOnClickListener(v -> {
-                    final int next = Math.min(MAX_PERCENT, getEffectiveMusicPercent() + VOLUME_STEP);
-                    activeMusicSlider.setProgress(percentToProgress(next));
-                    applyMusicPercent(next, activeMusicValueView);
+                    final int next = Math.min(
+                            musicConfig.max(),
+                            getEffectiveMusicPercent(musicConfig) + musicConfig.step()
+                    );
+                    activeMusicSlider.setProgress(SeekBarPreference.valueToProgress(musicConfig, next));
+                    applyMusicPercent(next, musicConfig, activeMusicValueView);
                 });
             }
 
             // Bottom action buttons: Mute/Unmute and Reset.
-            Button[] muteButtonHolder = new Button[1];
-            Button muteButton = CustomDialog.createButton(context, getMuteButtonLabel(), () -> {
+            Button muteButton = CustomDialog.createButton(context, getMuteButtonLabel(), null);
+            muteButton.setOnClickListener(v -> {
                 toggleMute();
-                final int currentVideoPercent = Math.round(PlayerVolumePatch.getUserVolume() * MAX_PERCENT);
-                videoSlider.setProgress(percentToProgress(currentVideoPercent));
-                videoValueView.setText(formatPercent(currentVideoPercent));
-                if (muteButtonHolder[0] != null) {
-                    muteButtonHolder[0].setText(getMuteButtonLabel());
-                }
+                final int currentVideoPercent = getCurrentVideoPercent();
+                videoSlider.setProgress(videoPercentToProgress(currentVideoPercent));
+                videoValueView.setText(formatVideoPercent(currentVideoPercent));
+                muteButton.setText(getMuteButtonLabel());
             });
-            muteButtonHolder[0] = muteButton;
 
             SeekBar resetMusicSlider = musicSlider;
             TextView resetMusicValueView = musicValueView;
             Button resetButton = CustomDialog.createButton(context, str("morphe_settings_reset"), () -> {
                 PlayerVolumePatch.resetUserVolume();
                 updateButtonIcon();
-                videoSlider.setProgress(SLIDER_MAX);
-                videoValueView.setText(formatPercent(MAX_PERCENT));
+                videoSlider.setProgress(VIDEO_SLIDER_MAX);
+                videoValueView.setText(formatVideoPercent(VIDEO_VOLUME_MAX));
                 muteButton.setText(getMuteButtonLabel());
-                if (hasMusicReduction && resetMusicSlider != null && resetMusicValueView != null) {
-                    resetMusicSlider.setProgress(SLIDER_MAX);
-                    applyMusicPercent(MAX_PERCENT, resetMusicValueView);
+                if (musicConfig != null && resetMusicSlider != null && resetMusicValueView != null) {
+                    resetMusicSlider.setProgress(
+                            SeekBarPreference.valueToProgress(musicConfig, musicConfig.max()));
+                    applyMusicPercent(musicConfig.max(), musicConfig, resetMusicValueView);
                 }
             });
 
@@ -249,7 +276,8 @@ public class MuteVideoButton {
                 @Override
                 public void onProgressChanged(SeekBar seekBar, int progress, boolean fromUser) {
                     if (!fromUser) return;
-                    applyVideoPercent(progress * VOLUME_STEP, videoValueView, muteButton);
+                    applyVideoPercent(
+                            VIDEO_VOLUME_MIN + progress * VIDEO_VOLUME_STEP, videoValueView, muteButton);
                 }
 
                 @Override
@@ -260,15 +288,13 @@ public class MuteVideoButton {
             });
 
             videoMinusButton.setOnClickListener(v -> {
-                final int current = Math.round(PlayerVolumePatch.getUserVolume() * MAX_PERCENT);
-                final int next = Math.max(0, current - VOLUME_STEP);
-                videoSlider.setProgress(percentToProgress(next));
+                final int next = Math.max(VIDEO_VOLUME_MIN, getCurrentVideoPercent() - VIDEO_VOLUME_STEP);
+                videoSlider.setProgress(videoPercentToProgress(next));
                 applyVideoPercent(next, videoValueView, muteButton);
             });
             videoPlusButton.setOnClickListener(v -> {
-                final int current = Math.round(PlayerVolumePatch.getUserVolume() * MAX_PERCENT);
-                final int next = Math.min(MAX_PERCENT, current + VOLUME_STEP);
-                videoSlider.setProgress(percentToProgress(next));
+                final int next = Math.min(VIDEO_VOLUME_MAX, getCurrentVideoPercent() + VIDEO_VOLUME_STEP);
+                videoSlider.setProgress(videoPercentToProgress(next));
                 applyVideoPercent(next, videoValueView, muteButton);
             });
 
@@ -292,38 +318,46 @@ public class MuteVideoButton {
     }
 
     private static void applyVideoPercent(int percent, TextView valueView, Button muteButton) {
-        final int clamped = clampPercent(percent);
-        PlayerVolumePatch.setUserVolume(clamped / (float) MAX_PERCENT);
-        valueView.setText(formatPercent(clamped));
+        final int clamped = clampVideoPercent(percent);
+        PlayerVolumePatch.setUserVolume(clamped / (float) VIDEO_VOLUME_MAX);
+        valueView.setText(formatVideoPercent(clamped));
         muteButton.setText(getMuteButtonLabel());
         updateButtonIcon();
     }
 
-    private static void applyMusicPercent(int percent, TextView valueView) {
-        final int clamped = clampPercent(percent);
-        Settings.BACKGROUND_MUSIC_VOLUME.save(clamped);
-        Settings.REDUCE_BACKGROUND_MUSIC.save(clamped < MAX_PERCENT);
-        valueView.setText(formatPercent(clamped));
-    }
-
-    private static int getEffectiveMusicPercent() {
-        if (!Settings.REDUCE_BACKGROUND_MUSIC.get()) {
-            return MAX_PERCENT;
+    private static void applyMusicPercent(int percent, SeekBarConfig config, TextView valueView) {
+        final int clamped = Math.max(config.min(), Math.min(config.max(), percent));
+        if (clamped >= config.max()) {
+            // Keep the Settings reduction level intact if the user toggles the master switch later.
+            Settings.REDUCE_BACKGROUND_MUSIC.save(false);
+        } else {
+            Settings.BACKGROUND_MUSIC_VOLUME.save(clamped);
+            Settings.REDUCE_BACKGROUND_MUSIC.save(true);
         }
-        return clampPercent(Settings.BACKGROUND_MUSIC_VOLUME.get());
+        valueView.setText(SeekBarPreference.formatLabel(clamped, config));
     }
 
-    private static int clampPercent(int percent) {
-        if (percent <= 0) return 0;
-        return Math.min(MAX_PERCENT, percent);
+    private static int getEffectiveMusicPercent(SeekBarConfig config) {
+        if (!Settings.REDUCE_BACKGROUND_MUSIC.get()) {
+            return config.max();
+        }
+        return SeekBarPreference.clampToRange(Settings.BACKGROUND_MUSIC_VOLUME);
     }
 
-    private static int percentToProgress(int percent) {
-        return Math.round(clampPercent(percent) / (float) VOLUME_STEP);
+    private static int getCurrentVideoPercent() {
+        return Math.round(PlayerVolumePatch.getUserVolume() * VIDEO_VOLUME_MAX);
     }
 
-    private static String formatPercent(int percent) {
-        return percent + "%";
+    private static int clampVideoPercent(int percent) {
+        return Math.max(VIDEO_VOLUME_MIN, Math.min(VIDEO_VOLUME_MAX, percent));
+    }
+
+    private static int videoPercentToProgress(int percent) {
+        return (clampVideoPercent(percent) - VIDEO_VOLUME_MIN) / VIDEO_VOLUME_STEP;
+    }
+
+    private static String formatVideoPercent(int percent) {
+        return String.format(Locale.ROOT, "%d%%", percent);
     }
 
     private static String getMuteButtonLabel() {
@@ -336,7 +370,7 @@ public class MuteVideoButton {
         TextView valueView = new TextView(context);
         valueView.setText(text);
         valueView.setTextColor(foregroundColor);
-        valueView.setTextSize(14);
+        valueView.setTextSize(LABEL_TEXT_SIZE_SP);
         valueView.setTypeface(Typeface.DEFAULT_BOLD);
         return valueView;
     }
@@ -352,7 +386,7 @@ public class MuteVideoButton {
         TextView labelView = new TextView(context);
         labelView.setText(label);
         labelView.setTextColor(foregroundColor);
-        labelView.setTextSize(14);
+        labelView.setTextSize(LABEL_TEXT_SIZE_SP);
         labelView.setLayoutParams(new LinearLayout.LayoutParams(
                 0, LinearLayout.LayoutParams.WRAP_CONTENT, 1f));
 
@@ -361,10 +395,11 @@ public class MuteVideoButton {
         return header;
     }
 
-    private static SeekBar createStyledSeekBar(Context context, int foregroundColor, int initialPercent) {
+    private static SeekBar createStyledSeekBar(Context context, int foregroundColor,
+                                               int maxProgress, int initialProgress) {
         SeekBar slider = new SeekBar(context);
-        slider.setMax(SLIDER_MAX);
-        slider.setProgress(percentToProgress(initialPercent));
+        slider.setMax(maxProgress);
+        slider.setProgress(initialProgress);
         slider.getProgressDrawable().setColorFilter(
                 new PorterDuffColorFilter(foregroundColor, PorterDuff.Mode.SRC_IN));
         slider.getThumb().setColorFilter(

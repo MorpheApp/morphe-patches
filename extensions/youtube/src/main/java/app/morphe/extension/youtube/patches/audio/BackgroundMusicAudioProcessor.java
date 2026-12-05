@@ -1,5 +1,6 @@
 /*
  * Copyright 2026 Morphe.
+ * https://github.com/MorpheApp/morphe-patches
  *
  * See the included NOTICE file for GPLv3 Section 7 terms that apply to this code.
  */
@@ -24,6 +25,10 @@ final class BackgroundMusicAudioProcessor {
     static final int ENCODING_PCM_16BIT = 2;
     static final int ENCODING_PCM_FLOAT = 4;
 
+    private static final int BYTES_PER_PCM16_SAMPLE = 2;
+    private static final int BYTES_PER_FLOAT_SAMPLE = 4;
+    private static final int MIN_CHANNELS = 1;
+    private static final int MAX_CHANNELS = 2;
     private static final int MODEL_SAMPLE_RATE = UlunasMusicSeparator.SAMPLE_RATE;
     private static final int FRAME_SIZE = UlunasMusicSeparator.FRAME_SIZE;
     private static final int MIN_SAMPLE_RATE = 8000;
@@ -67,7 +72,6 @@ final class BackgroundMusicAudioProcessor {
     private final float[] ringR = new float[RING_CAPACITY];
     private int ringReadPos;
     private int ringWritePos;
-    private int ringCount;
 
     BackgroundMusicAudioProcessor(UlunasModel model) {
         this.separator = new UlunasMusicSeparator(model);
@@ -79,7 +83,7 @@ final class BackgroundMusicAudioProcessor {
     static boolean isSupportedFormat(int sampleRate, int channelCount, int encoding) {
         return sampleRate >= MIN_SAMPLE_RATE
                 && sampleRate <= MAX_SAMPLE_RATE
-                && (channelCount == 1 || channelCount == 2)
+                && (channelCount == MIN_CHANNELS || channelCount == MAX_CHANNELS)
                 && (encoding == ENCODING_PCM_16BIT || encoding == ENCODING_PCM_FLOAT);
     }
 
@@ -127,7 +131,6 @@ final class BackgroundMusicAudioProcessor {
                 ? FRAME_SIZE
                 : FRAME_SIZE + RESAMPLE_PREFILL_MARGIN;
         ringWritePos = prefill & RING_MASK;
-        ringCount = prefill;
     }
 
     /**
@@ -148,7 +151,7 @@ final class BackgroundMusicAudioProcessor {
         output.clear();
 
         final boolean isFloat = encoding == ENCODING_PCM_FLOAT;
-        final int bytesPerSample = isFloat ? 4 : 2;
+        final int bytesPerSample = isFloat ? BYTES_PER_FLOAT_SAMPLE : BYTES_PER_PCM16_SAMPLE;
         final int bytesPerFrame = bytesPerSample * channelCount;
         final int frameCount = sizeInBytes / bytesPerFrame;
         final boolean swapInputBytes = input.order() != ByteOrder.LITTLE_ENDIAN;
@@ -157,7 +160,7 @@ final class BackgroundMusicAudioProcessor {
         int inPos = inputOffset;
         int outPos = 0;
 
-        if (channelCount == 1) {
+        if (channelCount == MIN_CHANNELS) {
             for (int i = 0; i < frameCount; i++) {
                 final float sampleIn = readSample(input, inPos, isFloat, swapInputBytes);
                 inPos += bytesPerSample;
@@ -185,7 +188,6 @@ final class BackgroundMusicAudioProcessor {
                     final float leftOut = ringL[readIdx];
                     final float rightOut = ringR[readIdx];
                     ringReadPos = (readIdx + 1) & RING_MASK;
-                    ringCount--;
                     writeSample(output, outPos, leftOut, isFloat);
                     writeSample(output, outPos + bytesPerSample, rightOut, isFloat);
                 } else {
@@ -272,7 +274,6 @@ final class BackgroundMusicAudioProcessor {
             downCurrL = ringL[readIdx];
             downCurrR = ringR[readIdx];
             ringReadPos = (readIdx + 1) & RING_MASK;
-            ringCount--;
         }
 
         writeSample(output, outPos, leftOut, isFloat);
@@ -287,7 +288,6 @@ final class BackgroundMusicAudioProcessor {
             System.arraycopy(src, firstPart, ringL, 0, secondPart);
         }
         ringWritePos = (ringWritePos + FRAME_SIZE) & RING_MASK;
-        ringCount += FRAME_SIZE;
     }
 
     private void appendRingStereo(float[] srcL, float[] srcR) {
@@ -300,13 +300,11 @@ final class BackgroundMusicAudioProcessor {
             System.arraycopy(srcR, firstPart, ringR, 0, secondPart);
         }
         ringWritePos = (ringWritePos + FRAME_SIZE) & RING_MASK;
-        ringCount += FRAME_SIZE;
     }
 
     private float pop48kLeft() {
         final float value = ringL[ringReadPos];
         ringReadPos = (ringReadPos + 1) & RING_MASK;
-        ringCount--;
         return value;
     }
 

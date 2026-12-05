@@ -1,5 +1,6 @@
 /*
  * Copyright 2026 Morphe.
+ * https://github.com/MorpheApp/morphe-patches
  *
  * Adapted from Xiaobin Rong's UL-UNAS (MIT License):
  * Copyright (c) 2026 Xiaobin Rong.
@@ -33,10 +34,36 @@ final class UlunasModel {
     static final int BOTTLENECK_WIDTH = 33;
     static final int EXPECTED_BYTE_SIZE = 317_304;
 
+    private static final int HEADER_BYTES = 4;
     private static final byte MAGIC_0 = 'U';
     private static final byte MAGIC_1 = 'L';
     private static final byte MAGIC_2 = 'U';
     private static final byte MAGIC_3 = '1';
+
+    private static final int FP16_MASK = 0xFFFF;
+    private static final int FP16_SIGN_MASK = 0x8000;
+    private static final int FP16_SIGN_SHIFT = 16;
+    private static final int FP16_EXP_SHIFT = 10;
+    private static final int FP16_EXP_MASK = 0x1F;
+    private static final int FP16_MANT_MASK = 0x03FF;
+    private static final float FP16_SUBNORMAL_SCALE = 1.0f / (1 << 24);
+    private static final int FP16_EXP_INF_NAN = 31;
+    private static final int FP16_EXP_BIAS_DIFF = 112;
+    private static final int FP32_EXP_SHIFT = 23;
+    private static final int FP32_MANT_SHIFT = 13;
+    private static final int FP32_INF_NAN_BITS = 0x7F800000;
+
+    private static final int ERB_NFFT = 512;
+    private static final float ERB_SAMPLE_RATE = 16000.0f;
+    private static final float ERB_HIGH_HZ = 8000.0f;
+    private static final double ERB_SCALE = 21.4;
+    private static final double ERB_HZ_COEFF = 0.00437;
+    private static final double ERB_EPS = 1e-12;
+
+    private static final float SIGMOID_CLAMP = 20.0f;
+    private static final int GRU_GATE_COUNT = 3;
+    private static final int CTFA_GROUP_WIDTH = 4;
+    private static final int CTFA_BI_WIDTH = 8;
 
     // Analytical ERB filterbank mapping 192 upper linear bins (2-8 kHz) <-> 64 ERB bands.
     static final float[] ERB_FILTERS = buildErbFilterBank();
@@ -87,7 +114,7 @@ final class UlunasModel {
         if (raw[0] != MAGIC_0 || raw[1] != MAGIC_1 || raw[2] != MAGIC_2 || raw[3] != MAGIC_3) {
             return null;
         }
-        ShortBuffer reader = ByteBuffer.wrap(raw, 4, EXPECTED_BYTE_SIZE - 4)
+        ShortBuffer reader = ByteBuffer.wrap(raw, HEADER_BYTES, EXPECTED_BYTE_SIZE - HEADER_BYTES)
                 .order(ByteOrder.LITTLE_ENDIAN)
                 .asShortBuffer();
         UlunasModel model = new UlunasModel(reader);
@@ -110,54 +137,52 @@ final class UlunasModel {
      * unit tests without framework dependencies.
      */
     static float fp16ToFloat(short h) {
-        final int bits = h & 0xFFFF;
-        final int sign = (bits & 0x8000) << 16;
-        final int exp = (bits >>> 10) & 0x1F;
-        final int mant = bits & 0x03FF;
+        final int bits = h & FP16_MASK;
+        final int sign = (bits & FP16_SIGN_MASK) << FP16_SIGN_SHIFT;
+        final int exp = (bits >>> FP16_EXP_SHIFT) & FP16_EXP_MASK;
+        final int mant = bits & FP16_MANT_MASK;
         if (exp == 0) {
             if (mant == 0) {
                 return Float.intBitsToFloat(sign);
             }
-            float val = mant * (1.0f / (1 << 24));
+            final float val = mant * FP16_SUBNORMAL_SCALE;
             return sign != 0 ? -val : val;
         }
-        if (exp == 31) {
-            return Float.intBitsToFloat(sign | 0x7F800000 | (mant << 13));
+        if (exp == FP16_EXP_INF_NAN) {
+            return Float.intBitsToFloat(sign | FP32_INF_NAN_BITS | (mant << FP32_MANT_SHIFT));
         }
-        return Float.intBitsToFloat(sign | ((exp + 112) << 23) | (mant << 13));
+        return Float.intBitsToFloat(
+                sign | ((exp + FP16_EXP_BIAS_DIFF) << FP32_EXP_SHIFT) | (mant << FP32_MANT_SHIFT));
     }
 
     private static float[] buildErbFilterBank() {
-        final int nfft = 512;
-        final float fs = 16000.0f;
-        final float highLim = 8000.0f;
         final int highBins = LOW_FREQ_BINS - ERB_LOW_BINS; // 192
-        final double lowLim = (double) ERB_LOW_BINS / nfft * fs;
-        final double erbLow = 21.4 * Math.log10(0.00437 * lowLim + 1.0);
-        final double erbHigh = 21.4 * Math.log10(0.00437 * highLim + 1.0);
+        final double lowLim = (double) ERB_LOW_BINS / ERB_NFFT * ERB_SAMPLE_RATE;
+        final double erbLow = ERB_SCALE * Math.log10(ERB_HZ_COEFF * lowLim + 1.0);
+        final double erbHigh = ERB_SCALE * Math.log10(ERB_HZ_COEFF * ERB_HIGH_HZ + 1.0);
 
         int[] bins = new int[ERB_HIGH_BANDS];
         for (int i = 0; i < ERB_HIGH_BANDS; i++) {
             final double erb = erbLow + (erbHigh - erbLow) * i / (ERB_HIGH_BANDS - 1);
-            final double hz = (Math.pow(10.0, erb / 21.4) - 1.0) / 0.00437;
-            bins[i] = (int) Math.round(hz / fs * nfft);
+            final double hz = (Math.pow(10.0, erb / ERB_SCALE) - 1.0) / ERB_HZ_COEFF;
+            bins[i] = (int) Math.round(hz / ERB_SAMPLE_RATE * ERB_NFFT);
         }
 
         float[][] full = new float[ERB_HIGH_BANDS][LOW_FREQ_BINS];
         final int b0 = bins[0];
         final int b1 = bins[1];
         for (int k = b0; k < b1; k++) {
-            full[0][k] = (float) ((b1 - k + 1e-12) / (b1 - b0 + 1e-12));
+            full[0][k] = (float) ((b1 - k + ERB_EPS) / (b1 - b0 + ERB_EPS));
         }
         for (int i = 0; i < ERB_HIGH_BANDS - 2; i++) {
             final int left = bins[i];
             final int center = bins[i + 1];
             final int right = bins[i + 2];
             for (int k = left; k < center; k++) {
-                full[i + 1][k] = (float) ((k - left + 1e-12) / (center - left + 1e-12));
+                full[i + 1][k] = (float) ((k - left + ERB_EPS) / (center - left + ERB_EPS));
             }
             for (int k = center; k < right; k++) {
-                full[i + 1][k] = (float) ((right - k + 1e-12) / (right - center + 1e-12));
+                full[i + 1][k] = (float) ((right - k + ERB_EPS) / (right - center + ERB_EPS));
             }
         }
         final int prev = bins[ERB_HIGH_BANDS - 2];
@@ -177,8 +202,8 @@ final class UlunasModel {
     }
 
     static float sigmoid(float x) {
-        if (x <= -20.0f) return 0.0f;
-        if (x >= 20.0f) return 1.0f;
+        if (x <= -SIGMOID_CLAMP) return 0.0f;
+        if (x >= SIGMOID_CLAMP) return 1.0f;
         return 1.0f / (1.0f + (float) Math.exp(-x));
     }
 
@@ -249,8 +274,8 @@ final class UlunasModel {
         GruWeights(ShortBuffer reader, int inputSize, int hiddenSize) {
             this.inputSize = inputSize;
             this.hiddenSize = hiddenSize;
-            this.wIh = readFp16Array(reader, 3 * hiddenSize * inputSize);
-            this.wHh = readFp16Array(reader, 3 * hiddenSize * hiddenSize);
+            this.wIh = readFp16Array(reader, GRU_GATE_COUNT * hiddenSize * inputSize);
+            this.wHh = readFp16Array(reader, GRU_GATE_COUNT * hiddenSize * hiddenSize);
             this.bR = readFp16Array(reader, hiddenSize);
             this.bZ = readFp16Array(reader, hiddenSize);
             this.bIn = readFp16Array(reader, hiddenSize);
@@ -262,10 +287,10 @@ final class UlunasModel {
             final int hidSz = hiddenSize;
             final int irBase = 0;
             final int izBase = hidSz * inSz;
-            final int inBase = 2 * hidSz * inSz;
+            final int inBase = (GRU_GATE_COUNT - 1) * hidSz * inSz;
             final int hrBase = 0;
             final int hzBase = hidSz * hidSz;
-            final int hnBase = 2 * hidSz * hidSz;
+            final int hnBase = (GRU_GATE_COUNT - 1) * hidSz * hidSz;
 
             for (int j = 0; j < hidSz; j++) {
                 float sumR = bR[j];
@@ -342,14 +367,14 @@ final class UlunasModel {
         CtfaWeights(ShortBuffer reader, int channels, int width) {
             this.channels = channels;
             this.width = width;
-            final int rem = width % 4;
-            this.paddedWidth = rem == 0 ? width : width + (4 - rem);
-            this.numGroups = paddedWidth / 4;
+            final int rem = width % CTFA_GROUP_WIDTH;
+            this.paddedWidth = rem == 0 ? width : width + (CTFA_GROUP_WIDTH - rem);
+            this.numGroups = paddedWidth / CTFA_GROUP_WIDTH;
             this.taGru = new GruWeights(reader, channels, channels * 2);
             this.taFc = new LinearWeights(reader, channels * 2, channels);
-            this.faGruFwd = new GruWeights(reader, 4, 4);
-            this.faGruRev = new GruWeights(reader, 4, 4);
-            this.faFc = new LinearWeights(reader, 8, 4);
+            this.faGruFwd = new GruWeights(reader, CTFA_GROUP_WIDTH, CTFA_GROUP_WIDTH);
+            this.faGruRev = new GruWeights(reader, CTFA_GROUP_WIDTH, CTFA_GROUP_WIDTH);
+            this.faFc = new LinearWeights(reader, CTFA_BI_WIDTH, CTFA_GROUP_WIDTH);
         }
     }
 

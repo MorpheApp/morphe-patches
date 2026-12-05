@@ -1,5 +1,6 @@
 /*
  * Copyright 2026 Morphe.
+ * https://github.com/MorpheApp/morphe-patches
  *
  * Adapted from Xiaobin Rong's UL-UNAS (MIT License):
  * Copyright (c) 2026 Xiaobin Rong.
@@ -45,8 +46,34 @@ final class UlunasMusicSeparator {
     private static final float PCM16_RESTORE = 32768.0f;
     private static final float STFT_48K_TO_16K_SCALE = 1.0f / 3.0f;
     private static final float INV_LN10 = (float) (1.0 / Math.log(10.0));
+    private static final float MAG_EPS = 1e-12f;
+    private static final float COHERENCE_EPS = 1e-12f;
+    private static final double LAYER_NORM_EPS = 1e-8;
+    private static final float STEREO_MID_BASE = 0.35f;
+    private static final float STEREO_MID_COH_WEIGHT = 0.65f;
+    private static final float STEREO_SIDE_SCALE = 0.20f;
+    private static final int PRESENCE_PERCENTILE = 85;
+    private static final int PERCENT_DENOM = 100;
+    private static final float PRESENCE_ATTACK_PREV = 0.60f;
+    private static final float PRESENCE_ATTACK_CURR = 0.40f;
+    private static final float PRESENCE_RELEASE_PREV = 0.88f;
+    private static final float PRESENCE_RELEASE_CURR = 0.12f;
+    private static final float GATE_THRESHOLD = 0.12f;
+    private static final float GATE_SPAN = 0.25f;
     private static final float MASK_SHARPEN_EXTRA = 0.35f;
     private static final float GATE_FLOOR = 0.015f;
+
+    private static final int WIDTH_65 = UlunasModel.ERB_LOW_BINS;
+    private static final int WIDTH_33 = UlunasModel.BOTTLENECK_WIDTH;
+    private static final int CH_12 = 12;
+    private static final int CH_16 = UlunasModel.BOTTLENECK_CHANNELS;
+    private static final int CH_24 = 24;
+    private static final int CH_32 = 32;
+    private static final int MAX_GRU_HIDDEN = 64;
+    private static final int CTFA_GROUP_WIDTH = 4;
+    private static final int CTFA_BI_WIDTH = 8;
+    private static final int CTFA_MAX_PADDED_WIDTH = 132;
+    private static final int DP_QUARTER_CHANNELS = CH_16 / 4;
 
     private static final float[] ANALYSIS_WINDOW = new float[WINDOW_SIZE];
     private static final float[] SYNTHESIS_WINDOW = new float[WINDOW_SIZE];
@@ -75,30 +102,30 @@ final class UlunasMusicSeparator {
     private float smoothPresence;
 
     // Temporal convolution state caches matching StreamULUNAS.CONV_CACHE_SHAPES.
-    private final float[] cE0Prev0 = new float[129];
-    private final float[] cE0Prev1 = new float[129];
-    private final float[] cE1Prev = new float[24 * 65];
-    private final float[] cE2Prev = new float[24 * 33];
-    private final float[] cD2Prev = new float[24 * 33];
-    private final float[] cD3Prev = new float[12 * 33];
-    private final float[] cD4Prev0 = new float[12 * 65];
-    private final float[] cD4Prev1 = new float[12 * 65];
+    private final float[] cE0Prev0 = new float[ERB_TOTAL];
+    private final float[] cE0Prev1 = new float[ERB_TOTAL];
+    private final float[] cE1Prev = new float[CH_24 * WIDTH_65];
+    private final float[] cE2Prev = new float[CH_24 * WIDTH_33];
+    private final float[] cD2Prev = new float[CH_24 * WIDTH_33];
+    private final float[] cD3Prev = new float[CH_12 * WIDTH_33];
+    private final float[] cD4Prev0 = new float[CH_12 * WIDTH_65];
+    private final float[] cD4Prev1 = new float[CH_12 * WIDTH_65];
 
     // Causal time-frequency attention (cTFA) GRU states.
-    private final float[] tfaState0 = new float[24];
-    private final float[] tfaState1 = new float[48];
-    private final float[] tfaState2 = new float[48];
-    private final float[] tfaState3 = new float[64];
-    private final float[] tfaState4 = new float[32];
-    private final float[] tfaState5 = new float[64];
-    private final float[] tfaState6 = new float[48];
-    private final float[] tfaState7 = new float[48];
-    private final float[] tfaState8 = new float[24];
+    private final float[] tfaState0 = new float[CH_24];
+    private final float[] tfaState1 = new float[CH_24 * 2];
+    private final float[] tfaState2 = new float[CH_24 * 2];
+    private final float[] tfaState3 = new float[MAX_GRU_HIDDEN];
+    private final float[] tfaState4 = new float[CH_32];
+    private final float[] tfaState5 = new float[MAX_GRU_HIDDEN];
+    private final float[] tfaState6 = new float[CH_24 * 2];
+    private final float[] tfaState7 = new float[CH_24 * 2];
+    private final float[] tfaState8 = new float[CH_24];
     private final float[] tfaState9 = new float[2];
 
     // Dual-path grouped RNN inter-frame states (33 * 16).
-    private final float[] interState0 = new float[33 * 16];
-    private final float[] interState1 = new float[33 * 16];
+    private final float[] interState0 = new float[WIDTH_33 * CH_16];
+    private final float[] interState1 = new float[WIDTH_33 * CH_16];
 
     // Preallocated STFT & stereo scratch buffers.
     private final float[] windowBuf = new float[WINDOW_SIZE];
@@ -118,38 +145,38 @@ final class UlunasMusicSeparator {
     // Preallocated U-Net layer activation buffers.
     private final float[] logMag257 = new float[LOW_BINS];
     private final float[] erbFeat = new float[ERB_TOTAL];
-    private final float[] enOut0 = new float[12 * 65];
-    private final float[] enOut1 = new float[24 * 33];
-    private final float[] enOut2 = new float[24 * 33];
-    private final float[] enOut3 = new float[32 * 33];
-    private final float[] enOut4 = new float[16 * 33];
-    private final float[] dpBuf0 = new float[16 * 33];
-    private final float[] dpBuf1 = new float[16 * 33];
-    private final float[] skipIn = new float[32 * 65];
-    private final float[] workA = new float[32 * 65];
-    private final float[] workB = new float[32 * 65];
-    private final float[] workC = new float[32 * 65];
-    private final float[] deOut0 = new float[32 * 33];
-    private final float[] deOut1 = new float[24 * 33];
-    private final float[] deOut2 = new float[24 * 33];
-    private final float[] deOut3 = new float[12 * 65];
+    private final float[] enOut0 = new float[CH_12 * WIDTH_65];
+    private final float[] enOut1 = new float[CH_24 * WIDTH_33];
+    private final float[] enOut2 = new float[CH_24 * WIDTH_33];
+    private final float[] enOut3 = new float[CH_32 * WIDTH_33];
+    private final float[] enOut4 = new float[CH_16 * WIDTH_33];
+    private final float[] dpBuf0 = new float[CH_16 * WIDTH_33];
+    private final float[] dpBuf1 = new float[CH_16 * WIDTH_33];
+    private final float[] skipIn = new float[CH_32 * WIDTH_65];
+    private final float[] workA = new float[CH_32 * WIDTH_65];
+    private final float[] workB = new float[CH_32 * WIDTH_65];
+    private final float[] workC = new float[CH_32 * WIDTH_65];
+    private final float[] deOut0 = new float[CH_32 * WIDTH_33];
+    private final float[] deOut1 = new float[CH_24 * WIDTH_33];
+    private final float[] deOut2 = new float[CH_24 * WIDTH_33];
+    private final float[] deOut3 = new float[CH_12 * WIDTH_65];
     private final float[] deOut4 = new float[ERB_TOTAL];
 
     // Scratch buffers for cTFA and DPGRNN.
-    private final float[] gruNextScratch = new float[64];
-    private final float[] ctfaZt = new float[32];
-    private final float[] ctfaAt = new float[32];
-    private final float[] ctfaFreqEnergy = new float[132];
-    private final float[] ctfaFaFwdH = new float[4];
-    private final float[] ctfaFaRevH = new float[4];
-    private final float[] ctfaFaBi = new float[33 * 8];
-    private final float[] ctfaAf = new float[132];
-    private final float[] dpXfc = new float[33 * 16];
-    private final float[] dpBiOut = new float[33 * 16];
-    private final float[] dpLinearOut = new float[33 * 16];
-    private final float[] dpIntraOut = new float[33 * 16];
-    private final float[] dpGruH1 = new float[4];
-    private final float[] dpGruH2 = new float[4];
+    private final float[] gruNextScratch = new float[MAX_GRU_HIDDEN];
+    private final float[] ctfaZt = new float[CH_32];
+    private final float[] ctfaAt = new float[CH_32];
+    private final float[] ctfaFreqEnergy = new float[CTFA_MAX_PADDED_WIDTH];
+    private final float[] ctfaFaFwdH = new float[CTFA_GROUP_WIDTH];
+    private final float[] ctfaFaRevH = new float[CTFA_GROUP_WIDTH];
+    private final float[] ctfaFaBi = new float[WIDTH_33 * CTFA_BI_WIDTH];
+    private final float[] ctfaAf = new float[CTFA_MAX_PADDED_WIDTH];
+    private final float[] dpXfc = new float[WIDTH_33 * CH_16];
+    private final float[] dpBiOut = new float[WIDTH_33 * CH_16];
+    private final float[] dpLinearOut = new float[WIDTH_33 * CH_16];
+    private final float[] dpIntraOut = new float[WIDTH_33 * CH_16];
+    private final float[] dpGruH1 = new float[DP_QUARTER_CHANNELS];
+    private final float[] dpGruH2 = new float[DP_QUARTER_CHANNELS];
 
     UlunasMusicSeparator(UlunasModel model) {
         this.model = model;
@@ -282,11 +309,11 @@ final class UlunasMusicSeparator {
                 final float ri = mi - si;
 
                 final float crossRe = lr * rr + li * ri;
-                final float avgPower = 0.5f * (lr * lr + li * li + rr * rr + ri * ri) + 1e-12f;
+                final float avgPower = 0.5f * (lr * lr + li * li + rr * rr + ri * ri) + COHERENCE_EPS;
                 final float coh = clamp01(crossRe / avgPower);
 
-                final float isoMid = baseMask * (0.35f + 0.65f * coh);
-                final float isoSide = baseMask * coh * coh * 0.20f;
+                final float isoMid = baseMask * (STEREO_MID_BASE + STEREO_MID_COH_WEIGHT * coh);
+                final float isoSide = baseMask * coh * coh * STEREO_SIDE_SCALE;
                 final float gMid = alpha + reduction * isoMid;
                 final float gSide = alpha + reduction * isoSide;
 
@@ -317,7 +344,7 @@ final class UlunasMusicSeparator {
         for (int k = 0; k < LOW_BINS; k++) {
             final float r = specRe257[k];
             final float im = specIm257[k];
-            final float mag = Math.max((float) Math.sqrt(r * r + im * im), 1e-12f);
+            final float mag = Math.max((float) Math.sqrt(r * r + im * im), MAG_EPS);
             logMag257[k] = (float) Math.log(mag) * INV_LN10;
         }
 
@@ -345,19 +372,19 @@ final class UlunasMusicSeparator {
         runDpgrnn(dpBuf0, dpBuf1, interState1, model.dpgrnn1);
 
         // 5-stage U-Net decoder with additive skip connections.
-        addVectors(dpBuf1, enOut4, skipIn, 16 * 33);
+        addVectors(dpBuf1, enOut4, skipIn, CH_16 * WIDTH_33);
         runXdws(skipIn, deOut0, null, tfaState5, model.de0);
 
-        addVectors(deOut0, enOut3, skipIn, 32 * 33);
+        addVectors(deOut0, enOut3, skipIn, CH_32 * WIDTH_33);
         runXmb(skipIn, deOut1, null, tfaState6, model.de1);
 
-        addVectors(deOut1, enOut2, skipIn, 24 * 33);
+        addVectors(deOut1, enOut2, skipIn, CH_24 * WIDTH_33);
         runXdws(skipIn, deOut2, cD2Prev, tfaState7, model.de2);
 
-        addVectors(deOut2, enOut1, skipIn, 24 * 33);
+        addVectors(deOut2, enOut1, skipIn, CH_24 * WIDTH_33);
         runXmb(skipIn, deOut3, cD3Prev, tfaState8, model.de3);
 
-        addVectors(deOut3, enOut0, skipIn, 12 * 65);
+        addVectors(deOut3, enOut0, skipIn, CH_12 * WIDTH_65);
         runXConv(skipIn, deOut4, cD4Prev0, cD4Prev1, tfaState9, model.de4);
 
         for (int i = 0; i < ERB_TOTAL; i++) {
@@ -397,17 +424,17 @@ final class UlunasMusicSeparator {
     private float updateSpeechPresence(float[] mask257) {
         System.arraycopy(mask257, PRESENCE_START_BIN, presenceScratch, 0, PRESENCE_COUNT);
         Arrays.sort(presenceScratch);
-        final float p85 = presenceScratch[(PRESENCE_COUNT * 85) / 100];
+        final float p85 = presenceScratch[(PRESENCE_COUNT * PRESENCE_PERCENTILE) / PERCENT_DENOM];
         if (p85 > smoothPresence) {
-            smoothPresence = 0.60f * smoothPresence + 0.40f * p85;
+            smoothPresence = PRESENCE_ATTACK_PREV * smoothPresence + PRESENCE_ATTACK_CURR * p85;
         } else {
-            smoothPresence = 0.88f * smoothPresence + 0.12f * p85;
+            smoothPresence = PRESENCE_RELEASE_PREV * smoothPresence + PRESENCE_RELEASE_CURR * p85;
         }
         return smoothPresence;
     }
 
     private static float computeSpeechGate(float presence) {
-        final float g = (presence - 0.12f) / 0.25f;
+        final float g = (presence - GATE_THRESHOLD) / GATE_SPAN;
         if (g <= GATE_FLOOR) return GATE_FLOOR;
         return Math.min(1.0f, g);
     }
@@ -619,124 +646,126 @@ final class UlunasMusicSeparator {
     }
 
     private void evalCtfa(float[] x, float[] taState, UlunasModel.CtfaWeights w) {
-        final int C = w.channels;
-        final int F = w.width;
-        final float invF = 1.0f / F;
-        final float invC = 1.0f / C;
+        final int channels = w.channels;
+        final int width = w.width;
+        final float invWidth = 1.0f / width;
+        final float invChannels = 1.0f / channels;
 
         // Temporal branch: pool mean(x^2) across frequency -> GRU -> Linear -> Sigmoid.
-        for (int c = 0; c < C; c++) {
+        for (int c = 0; c < channels; c++) {
             float sum = 0.0f;
-            final int row = c * F;
-            for (int f = 0; f < F; f++) {
+            final int row = c * width;
+            for (int f = 0; f < width; f++) {
                 final float v = x[row + f];
                 sum += v * v;
             }
-            ctfaZt[c] = sum * invF;
+            ctfaZt[c] = sum * invWidth;
         }
         w.taGru.step(ctfaZt, 0, taState, 0, gruNextScratch);
         w.taFc.apply(taState, 0, ctfaAt, 0);
-        for (int c = 0; c < C; c++) {
+        for (int c = 0; c < channels; c++) {
             ctfaAt[c] = UlunasModel.sigmoid(ctfaAt[c]);
         }
 
         // Frequency branch: pool mean(x^2) across channels -> BiGRU(4) -> Linear(8->4) -> Sigmoid.
         Arrays.fill(ctfaFreqEnergy, 0, w.paddedWidth, 0.0f);
-        for (int f = 0; f < F; f++) {
+        for (int f = 0; f < width; f++) {
             float sum = 0.0f;
-            for (int c = 0; c < C; c++) {
-                final float v = x[c * F + f];
+            for (int c = 0; c < channels; c++) {
+                final float v = x[c * width + f];
                 sum += v * v;
             }
-            ctfaFreqEnergy[f] = sum * invC;
+            ctfaFreqEnergy[f] = sum * invChannels;
         }
 
-        final int H = w.numGroups;
+        final int numGroups = w.numGroups;
         Arrays.fill(ctfaFaFwdH, 0.0f);
         Arrays.fill(ctfaFaRevH, 0.0f);
-        for (int g = 0; g < H; g++) {
-            w.faGruFwd.step(ctfaFreqEnergy, g * 4, ctfaFaFwdH, 0, gruNextScratch);
-            System.arraycopy(ctfaFaFwdH, 0, ctfaFaBi, g * 8, 4);
+        for (int g = 0; g < numGroups; g++) {
+            w.faGruFwd.step(ctfaFreqEnergy, g * CTFA_GROUP_WIDTH, ctfaFaFwdH, 0, gruNextScratch);
+            System.arraycopy(ctfaFaFwdH, 0, ctfaFaBi, g * CTFA_BI_WIDTH, CTFA_GROUP_WIDTH);
         }
-        for (int g = H - 1; g >= 0; g--) {
-            w.faGruRev.step(ctfaFreqEnergy, g * 4, ctfaFaRevH, 0, gruNextScratch);
-            System.arraycopy(ctfaFaRevH, 0, ctfaFaBi, g * 8 + 4, 4);
+        for (int g = numGroups - 1; g >= 0; g--) {
+            w.faGruRev.step(ctfaFreqEnergy, g * CTFA_GROUP_WIDTH, ctfaFaRevH, 0, gruNextScratch);
+            System.arraycopy(
+                    ctfaFaRevH, 0, ctfaFaBi, g * CTFA_BI_WIDTH + CTFA_GROUP_WIDTH, CTFA_GROUP_WIDTH);
         }
-        for (int g = 0; g < H; g++) {
-            w.faFc.apply(ctfaFaBi, g * 8, ctfaAf, g * 4);
+        for (int g = 0; g < numGroups; g++) {
+            w.faFc.apply(ctfaFaBi, g * CTFA_BI_WIDTH, ctfaAf, g * CTFA_GROUP_WIDTH);
         }
-        for (int f = 0; f < F; f++) {
+        for (int f = 0; f < width; f++) {
             ctfaAf[f] = UlunasModel.sigmoid(ctfaAf[f]);
         }
 
-        for (int c = 0; c < C; c++) {
+        for (int c = 0; c < channels; c++) {
             final float at = ctfaAt[c];
-            final int row = c * F;
-            for (int f = 0; f < F; f++) {
+            final int row = c * width;
+            for (int f = 0; f < width; f++) {
                 x[row + f] *= at * ctfaAf[f];
             }
         }
     }
 
     private void runDpgrnn(float[] inCF, float[] outCF, float[] interState, UlunasModel.DpgrnnWeights w) {
-        final int C = w.channels; // 16
-        final int F = w.width; // 33
-        final int halfC = C / 2; // 8
-        final int quarterC = C / 4; // 4
+        final int channels = w.channels; // 16
+        final int width = w.width; // 33
+        final int halfChannels = channels / 2; // 8
+        final int quarterChannels = channels / 4; // 4
 
         // Transpose (C, F) -> (F, C).
-        for (int f = 0; f < F; f++) {
-            final int dst = f * C;
-            for (int c = 0; c < C; c++) {
-                dpXfc[dst + c] = inCF[c * F + f];
+        for (int f = 0; f < width; f++) {
+            final int dst = f * channels;
+            for (int c = 0; c < channels; c++) {
+                dpXfc[dst + c] = inCF[c * width + f];
             }
         }
 
         // Intra-frame bidirectional grouped GRU across frequency.
         Arrays.fill(dpGruH1, 0.0f);
         Arrays.fill(dpGruH2, 0.0f);
-        for (int f = 0; f < F; f++) {
-            final int xOff = f * C;
-            final int yOff = f * C;
+        for (int f = 0; f < width; f++) {
+            final int xOff = f * channels;
+            final int yOff = f * channels;
             w.intraFwd1.step(dpXfc, xOff, dpGruH1, 0, gruNextScratch);
-            w.intraFwd2.step(dpXfc, xOff + halfC, dpGruH2, 0, gruNextScratch);
-            System.arraycopy(dpGruH1, 0, dpBiOut, yOff, quarterC);
-            System.arraycopy(dpGruH2, 0, dpBiOut, yOff + halfC, quarterC);
+            w.intraFwd2.step(dpXfc, xOff + halfChannels, dpGruH2, 0, gruNextScratch);
+            System.arraycopy(dpGruH1, 0, dpBiOut, yOff, quarterChannels);
+            System.arraycopy(dpGruH2, 0, dpBiOut, yOff + halfChannels, quarterChannels);
         }
 
         Arrays.fill(dpGruH1, 0.0f);
         Arrays.fill(dpGruH2, 0.0f);
-        for (int f = F - 1; f >= 0; f--) {
-            final int xOff = f * C;
-            final int yOff = f * C;
+        for (int f = width - 1; f >= 0; f--) {
+            final int xOff = f * channels;
+            final int yOff = f * channels;
             w.intraRev1.step(dpXfc, xOff, dpGruH1, 0, gruNextScratch);
-            w.intraRev2.step(dpXfc, xOff + halfC, dpGruH2, 0, gruNextScratch);
-            System.arraycopy(dpGruH1, 0, dpBiOut, yOff + quarterC, quarterC);
-            System.arraycopy(dpGruH2, 0, dpBiOut, yOff + halfC + quarterC, quarterC);
+            w.intraRev2.step(dpXfc, xOff + halfChannels, dpGruH2, 0, gruNextScratch);
+            System.arraycopy(dpGruH1, 0, dpBiOut, yOff + quarterChannels, quarterChannels);
+            System.arraycopy(
+                    dpGruH2, 0, dpBiOut, yOff + halfChannels + quarterChannels, quarterChannels);
         }
 
-        for (int f = 0; f < F; f++) {
-            w.intraFc.apply(dpBiOut, f * C, dpLinearOut, f * C);
+        for (int f = 0; f < width; f++) {
+            w.intraFc.apply(dpBiOut, f * channels, dpLinearOut, f * channels);
         }
-        applyLayerNorm(dpLinearOut, w.intraLnWeight, w.intraLnBias, F * C);
-        for (int i = 0; i < F * C; i++) {
+        applyLayerNorm(dpLinearOut, w.intraLnWeight, w.intraLnBias, width * channels);
+        for (int i = 0; i < width * channels; i++) {
             dpIntraOut[i] = dpXfc[i] + dpLinearOut[i];
         }
 
         // Inter-frame causal grouped GRU across time per frequency bin.
-        for (int f = 0; f < F; f++) {
-            final int off = f * C;
+        for (int f = 0; f < width; f++) {
+            final int off = f * channels;
             w.interGru1.step(dpIntraOut, off, interState, off, gruNextScratch);
-            w.interGru2.step(dpIntraOut, off + halfC, interState, off + halfC, gruNextScratch);
+            w.interGru2.step(dpIntraOut, off + halfChannels, interState, off + halfChannels, gruNextScratch);
             w.interFc.apply(interState, off, dpLinearOut, off);
         }
-        applyLayerNorm(dpLinearOut, w.interLnWeight, w.interLnBias, F * C);
+        applyLayerNorm(dpLinearOut, w.interLnWeight, w.interLnBias, width * channels);
 
         // Residual + transpose (F, C) -> (C, F).
-        for (int f = 0; f < F; f++) {
-            final int src = f * C;
-            for (int c = 0; c < C; c++) {
-                outCF[c * F + f] = dpIntraOut[src + c] + dpLinearOut[src + c];
+        for (int f = 0; f < width; f++) {
+            final int src = f * channels;
+            for (int c = 0; c < channels; c++) {
+                outCF[c * width + f] = dpIntraOut[src + c] + dpLinearOut[src + c];
             }
         }
     }
@@ -752,7 +781,7 @@ final class UlunasMusicSeparator {
             final float d = x[i] - mean;
             varSum += (double) d * d;
         }
-        final float invStd = (float) (1.0 / Math.sqrt(varSum / len + 1e-8));
+        final float invStd = (float) (1.0 / Math.sqrt(varSum / len + LAYER_NORM_EPS));
         for (int i = 0; i < len; i++) {
             x[i] = (x[i] - mean) * invStd * weight[i] + bias[i];
         }

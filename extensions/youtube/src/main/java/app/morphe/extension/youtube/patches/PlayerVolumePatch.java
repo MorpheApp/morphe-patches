@@ -9,6 +9,8 @@ package app.morphe.extension.youtube.patches;
 
 import android.media.AudioTrack;
 
+import androidx.annotation.Nullable;
+
 import java.util.concurrent.atomic.AtomicReference;
 
 import app.morphe.extension.shared.Logger;
@@ -50,7 +52,7 @@ public final class PlayerVolumePatch {
      * calls before writing volume to AudioTrack. Runs on the ExoPlayer audio thread.
      */
     public static float getAudioMultiplier(float volume) {
-        float clamped = clamp01(volume);
+        final float clamped = clamp01(volume);
         lastBaseVolume = clamped;
         return clamp01(clamped * effectiveMultiplier());
     }
@@ -62,7 +64,7 @@ public final class PlayerVolumePatch {
      * volume-adjusted directly when the multiplier changes without waiting for ExoPlayer
      * to call {@code setVolume} again.
      */
-    public static void setAudioTrack(AudioTrack track) {
+    public static void setAudioTrack(@Nullable AudioTrack track) {
         if (track == null) return;
         lastAudioTrackRef.set(track);
         applyMultiplier();

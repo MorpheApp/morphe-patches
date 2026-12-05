@@ -1,5 +1,6 @@
 /*
  * Copyright 2026 Morphe.
+ * https://github.com/MorpheApp/morphe-patches
  *
  * See the included NOTICE file for GPLv3 Section 7 terms that apply to this code.
  */
@@ -17,7 +18,9 @@ final class Fft1536 {
     static final int WINDOW_SIZE = 1536;
     static final int FREQ_SIZE = WINDOW_SIZE / 2 + 1;
 
-    private static final int N2 = 512;
+    private static final int RADIX_3 = 3;
+    private static final int LOG2_N2 = 9;
+    private static final int N2 = 1 << LOG2_N2; // 512
     private static final float INV_WINDOW_SIZE = 1.0f / WINDOW_SIZE;
     private static final float COS_2PI_3 = -0.5f;
     private static final float SIN_2PI_3 = 0.8660254037844386f;
@@ -34,7 +37,7 @@ final class Fft1536 {
         for (int i = 0; i < N2; i++) {
             int rev = 0;
             int v = i;
-            for (int b = 0; b < 9; b++) {
+            for (int b = 0; b < LOG2_N2; b++) {
                 rev = (rev << 1) | (v & 1);
                 v >>= 1;
             }
@@ -71,7 +74,7 @@ final class Fft1536 {
     void forward(float[] timeIn, float[] outRe, float[] outIm) {
         for (int m = 0; m < N2; m++) {
             final int rev = BITREV512[m];
-            final int base = 3 * rev;
+            final int base = RADIX_3 * rev;
             y0Re[m] = timeIn[base];
             y0Im[m] = 0.0f;
             y1Re[m] = timeIn[base + 1];
@@ -138,7 +141,7 @@ final class Fft1536 {
 
         for (int m = 0; m < N2; m++) {
             final int rev = BITREV512[m];
-            final int base = 3 * rev;
+            final int base = RADIX_3 * rev;
             y0Re[m] = fullRe[base];
             y0Im[m] = fullIm[base];
             y1Re[m] = fullRe[base + 1];
@@ -174,7 +177,8 @@ final class Fft1536 {
 
             timeOut[k] = (a0r + sumR) * INV_WINDOW_SIZE;
             timeOut[N2 + k] = (a0r + COS_2PI_3 * sumR + SIN_2PI_3 * diffI) * INV_WINDOW_SIZE;
-            timeOut[2 * N2 + k] = (a0r + COS_2PI_3 * sumR - SIN_2PI_3 * diffI) * INV_WINDOW_SIZE;
+            timeOut[(RADIX_3 - 1) * N2 + k] =
+                    (a0r + COS_2PI_3 * sumR - SIN_2PI_3 * diffI) * INV_WINDOW_SIZE;
         }
     }
 

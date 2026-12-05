@@ -17,6 +17,8 @@ import app.morphe.patcher.string
 import app.morphe.patches.shared.misc.audio.tracks.VideoFormatsMaxFrameRateFlagFingerprint
 import com.android.tools.smali.dexlib2.Opcode
 
+private const val AUDIO_TRACK = "Landroid/media/AudioTrack;"
+
 /**
  * Media3 DefaultAudioSink, where the audio session id of a newly created AudioTrack is read.
  */
@@ -27,7 +29,7 @@ internal object AudioTrackSessionIdFingerprint : Fingerprint(
         )
     ),
     filters = listOf(
-        methodCall(smali = "Landroid/media/AudioTrack;->getAudioSessionId()I"),
+        methodCall(smali = "$AUDIO_TRACK->getAudioSessionId()I"),
         opcode(Opcode.MOVE_RESULT, location = MatchAfterImmediately())
     )
 )
@@ -59,7 +61,7 @@ internal object VideoFormatsMaxFrameRateGetterFingerprint : Fingerprint(
  */
 internal object AudioTrackWriteFingerprint : Fingerprint(
     filters = listOf(
-        methodCall(smali = "Landroid/media/AudioTrack;->write(Ljava/nio/ByteBuffer;II)I")
+        methodCall(smali = "$AUDIO_TRACK->write(Ljava/nio/ByteBuffer;II)I")
     ),
     custom = { _, classDef ->
         !classDef.type.startsWith("Lapp/morphe/")
@@ -71,10 +73,9 @@ internal object AudioTrackWriteFingerprint : Fingerprint(
  */
 internal object AudioTrackFlushFingerprint : Fingerprint(
     filters = listOf(
-        methodCall(smali = "Landroid/media/AudioTrack;->flush()V")
+        methodCall(smali = "$AUDIO_TRACK->flush()V")
     ),
     custom = { _, classDef ->
         !classDef.type.startsWith("Lapp/morphe/")
     }
 )
-

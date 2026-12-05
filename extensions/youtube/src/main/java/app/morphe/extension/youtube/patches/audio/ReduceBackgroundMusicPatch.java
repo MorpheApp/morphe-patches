@@ -1,5 +1,6 @@
 /*
  * Copyright 2026 Morphe.
+ * https://github.com/MorpheApp/morphe-patches
  *
  * See the included NOTICE file for GPLv3 Section 7 terms that apply to this code.
  */
@@ -14,6 +15,7 @@ import app.morphe.extension.shared.Logger;
 import app.morphe.extension.shared.ResourceType;
 import app.morphe.extension.shared.ResourceUtils;
 import app.morphe.extension.shared.Utils;
+import app.morphe.extension.shared.settings.preference.SeekBarPreference;
 import app.morphe.extension.youtube.settings.Settings;
 
 import java.io.InputStream;
@@ -28,6 +30,7 @@ import java.nio.ByteOrder;
  * When disabled (the default), this class performs no allocations, does not load model weights,
  * and delegates directly to {@link AudioTrack#write(ByteBuffer, int, int)}.
  */
+@SuppressWarnings("unused")
 public final class ReduceBackgroundMusicPatch {
     private static final String WEIGHTS_RESOURCE_NAME = "morphe_ulunas_weights";
     private static final int MAX_VOLUME_PERCENT = 100;
@@ -61,18 +64,13 @@ public final class ReduceBackgroundMusicPatch {
     }
 
     static int musicVolumePercent() {
-        final int value = Settings.BACKGROUND_MUSIC_VOLUME.get();
-        if (value <= 0) {
-            return 0;
-        }
-        return Math.min(MAX_VOLUME_PERCENT, value);
+        return SeekBarPreference.clampToRange(Settings.BACKGROUND_MUSIC_VOLUME);
     }
 
     /**
      * Injection point. Replaces {@link AudioTrack#write(ByteBuffer, int, int)} in ExoPlayer's
      * audio sink.
      */
-    @SuppressWarnings("unused")
     public static int writeAudio(AudioTrack track, @Nullable ByteBuffer buffer,
                                  int sizeInBytes, int writeMode) {
         if (!Settings.REDUCE_BACKGROUND_MUSIC.get()) {
@@ -169,7 +167,6 @@ public final class ReduceBackgroundMusicPatch {
      * Injection point. Replaces {@link AudioTrack#flush()} so seek/flush immediately clears
      * overlap-add and RNN state.
      */
-    @SuppressWarnings("unused")
     public static void flushAudio(AudioTrack track) {
         if (processorActive) {
             try {
@@ -190,13 +187,17 @@ public final class ReduceBackgroundMusicPatch {
     }
 
     private static void resetOnDisable() {
-        synchronized (LOCK) {
-            clearPendingBuffer();
-            if (processor != null) {
-                processor.reset();
+        try {
+            synchronized (LOCK) {
+                clearPendingBuffer();
+                if (processor != null) {
+                    processor.reset();
+                }
+                lastTrackRef = null;
+                processorActive = false;
             }
-            lastTrackRef = null;
-            processorActive = false;
+        } catch (Exception ex) {
+            Logger.printException(() -> "resetOnDisable failure", ex);
         }
     }
 

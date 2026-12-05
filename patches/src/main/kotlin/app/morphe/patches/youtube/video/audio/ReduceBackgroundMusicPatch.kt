@@ -1,5 +1,6 @@
 /*
  * Copyright 2026 Morphe.
+ * https://github.com/MorpheApp/morphe-patches
  *
  * See the included NOTICE file for GPLv3 Section 7 terms that apply to this code.
  */
@@ -21,12 +22,11 @@ import app.morphe.patches.youtube.shared.Constants.COMPATIBILITY_YOUTUBE
 import app.morphe.util.ResourceGroup
 import app.morphe.util.copyResources
 import app.morphe.util.setExtensionIsPatchIncluded
-import com.android.tools.smali.dexlib2.Opcode
+import com.android.tools.smali.dexlib2.iface.instruction.RegisterRangeInstruction
 
 private const val EXTENSION_CLASS =
     "Lapp/morphe/extension/youtube/patches/audio/ReduceBackgroundMusicPatch;"
 
-@Suppress("unused")
 val reduceBackgroundMusicPatch = patch(
     name = "Reduce background music",
     description = "Adds an option to reduce or mute background music in videos while keeping speech clear."
@@ -64,7 +64,7 @@ val reduceBackgroundMusicPatch = patch(
         AudioTrackWriteFingerprint.matchAllMethodIndicesForEach { index ->
             val instruction = getInstruction(index)
             val registers = instruction.registersUsed
-            val invoke = if (instruction.opcode == Opcode.INVOKE_VIRTUAL_RANGE) {
+            val invoke = if (instruction is RegisterRangeInstruction) {
                 "invoke-static/range { v${registers.first()} .. v${registers.last()} }"
             } else {
                 "invoke-static { ${registers.joinToString(", ") { "v$it" }} }"
@@ -76,18 +76,15 @@ val reduceBackgroundMusicPatch = patch(
             )
         }
 
+        // Older ExoPlayer builds recreate the AudioTrack on seek instead of calling flush(),
+        // in which case writeAudio resets processor state on track change.
         AudioTrackFlushFingerprint.matchAllMethodIndicesForEach(requireMatches = false) { index ->
-            val instruction = getInstruction(index)
-            val trackRegister = instruction.registersUsed.single()
-            val invoke = if (instruction.opcode == Opcode.INVOKE_VIRTUAL_RANGE) {
-                "invoke-static/range { v$trackRegister .. v$trackRegister }"
-            } else {
-                "invoke-static { v$trackRegister }"
-            }
+            val trackRegister = getInstruction(index).registersUsed.single()
 
             replaceInstruction(
                 index,
-                "$invoke, $EXTENSION_CLASS->flushAudio(Landroid/media/AudioTrack;)V"
+                "invoke-static/range { v$trackRegister .. v$trackRegister }, " +
+                        "$EXTENSION_CLASS->flushAudio(Landroid/media/AudioTrack;)V"
             )
         }
     }
