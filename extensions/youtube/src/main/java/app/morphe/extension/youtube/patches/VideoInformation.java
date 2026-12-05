@@ -48,6 +48,8 @@ public final class VideoInformation extends BaseVideoInformation {
         boolean patch_seekTo(long videoTime);
         void patch_seekToRelative(long videoTimeOffset);
         long patch_getVideoTime();
+        default Object patch_getCaptionSession() { return null; }
+        default android.view.View patch_getCaptionHostView() { return null; }
     }
 
     /**

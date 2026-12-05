@@ -12,6 +12,9 @@ import app.morphe.patcher.Fingerprint
 import app.morphe.patcher.extensions.InstructionExtensions.addInstructions
 import app.morphe.patcher.patch.mutableClassDefBy
 import app.morphe.patcher.patch.patch
+import app.morphe.patcher.util.addFreeRegisters
+import app.morphe.patcher.util.addInstructionsAtControlFlowLabel
+import app.morphe.patcher.util.numberOfParameterRegisters
 import app.morphe.patcher.util.addMethod
 import app.morphe.patcher.util.addPatchInterface
 import app.morphe.patcher.util.getReference
@@ -24,12 +27,19 @@ import app.morphe.patches.youtube.misc.playservice.versionCheckPatch
 import app.morphe.patches.youtube.misc.settings.settingsPatch
 import app.morphe.patches.youtube.shared.hookVideoStarted
 import app.morphe.patches.youtube.shared.startVideoInformerPatch
+import app.morphe.patches.youtube.misc.playertype.ReelWatchPagerFingerprint
+import app.morphe.patches.youtube.shared.PlayerTypeFingerprint
+import app.morphe.patches.youtube.video.information.PlayerInitFingerprint
 import app.morphe.patches.youtube.video.information.onCreateHook
 import app.morphe.patches.youtube.video.information.videoInformationPatch
+import com.android.tools.smali.dexlib2.Opcode
 import com.android.tools.smali.dexlib2.AccessFlags
 import com.android.tools.smali.dexlib2.iface.instruction.FiveRegisterInstruction
 import com.android.tools.smali.dexlib2.iface.instruction.OneRegisterInstruction
 import com.android.tools.smali.dexlib2.iface.instruction.TwoRegisterInstruction
+import com.android.tools.smali.dexlib2.iface.reference.FieldReference
+import com.android.tools.smali.dexlib2.iface.reference.MethodReference
+import com.android.tools.smali.dexlib2.iface.reference.TypeReference
 import com.android.tools.smali.dexlib2.iface.reference.Reference
 
 private const val EXTENSION_CLASS =
@@ -335,9 +345,14 @@ internal val preferredCaptionLanguagePatch = patch(
             )
         }
 
+        val normalizeReason = if (SetSubtitleTrackFingerprint.method.parameterTypes.getOrNull(2)?.toString() == "I") """
+            invoke-static { p3 }, $EXTENSION_CLASS->normalizeSelectionReason(I)I
+            move-result p3
+        """ else ""
         SetSubtitleTrackFingerprint.method.addInstructions(
             0,
             """
+                $normalizeReason
                 invoke-static { p0, p1, p2 }, $EXTENSION_CLASS->onSetSubtitleTrack($EXTENSION_SUBTITLE_MANAGER_INTERFACE${EXTENSION_CAPTION_TRACK_INTERFACE}Ljava/lang/Enum;)$EXTENSION_CAPTION_TRACK_INTERFACE
                 move-result-object p1
                 check-cast p1, $trackType
@@ -375,5 +390,201 @@ internal val preferredCaptionLanguagePatch = patch(
                 """
             )
         }
+
+        // Resolve host identities before modifying either native readiness path.
+        val managerClass = DefaultCaptionTrackFingerprint.classDef
+        if (managerClass.interfaces.any { it.endsWith("KnownCaptionLanguages\$Dispatcher;") }) {
+            installCaptionPlayerScope()
+        }
+        // Apply the automatic default first; an existing saved-session OFF must still win.
+        val gates = listOf(SubtitleManagerDefaultTrackGateFingerprint, SubtitleManagerManifestTrackGateFingerprint)
+        val callback = gates.first().method
+        check(gates.all { it.method == callback } && !AccessFlags.STATIC.isSet(callback.accessFlags))
+        val playback = mutableClassDefBy(callback.definingClass).fields.single {
+            !AccessFlags.STATIC.isSet(it.accessFlags) && it.type.startsWith("L") &&
+                    it.type != "Ljava/lang/String;" && it.type in callback.parameterTypes
+        }
+        val argument = 1 + callback.parameterTypes.takeWhile { it.toString() != playback.type }
+            .sumOf { if (it.toString() in setOf("J", "D")) 2 else 1 }
+        val code = callback.implementation!!.instructions.toList()
+        val sites = gates.map { gate ->
+            val consumer = gate.instructionMatches.last().instruction.getReference<MethodReference>()
+            val index = code.indices.single {
+                it >= 2 && code[it].getReference<MethodReference>() == consumer &&
+                        code[it - 1].opcode == Opcode.NEW_INSTANCE && code[it - 2].opcode == Opcode.IF_EQZ
+            } - 2
+            val enabled = code[index] as OneRegisterInstruction
+            check(code[index - 1].opcode == Opcode.MOVE_RESULT &&
+                    (code[index - 1] as OneRegisterInstruction).registerA == enabled.registerA)
+            val policy = code.getOrNull(index - 2)?.getReference<MethodReference>()
+            val insertion = if (policy?.definingClass ==
+                "Lapp/morphe/extension/youtube/patches/playback/PlaybackSessionPatch;" &&
+                policy.name == "restoreCaptionPreference") index - 2 else index
+            insertion to enabled.registerA
+        }
+        // The helper copies parameters into the original register slots. Reserving their full
+        // width keeps the real pX arguments intact when native code reuses those original slots.
+        val (ownedCallback, prologue) = callback.addFreeRegisters(callback.numberOfParameterRegisters)
+        for ((index, enabled) in sites.sortedByDescending { it.first }) {
+            ownedCallback.addInstructionsAtControlFlowLabel(index + prologue, """
+                move-object/from16 t0, p0
+                iget-object t1, t0, $playback
+                if-eqz t1, :unchanged
+                move-object/from16 t2, p$argument
+                if-ne t1, t2, :unchanged
+                move/from16 t3, v$enabled
+                invoke-static { t3, t0 }, Lapp/morphe/extension/youtube/patches/captions/AutoCaptionsPatch;->enableRememberedCaptions(ZLjava/lang/Object;)Z
+                move-result v$enabled
+                :unchanged
+                nop
+            """)
+        }
     }
+}
+
+/** Read-only bridges from a native caption session to its owning player surface. */
+private fun installCaptionPlayerScope() {
+    val controller = PlayerInitFingerprint.classDef
+    val manager = DefaultCaptionTrackFingerprint.classDef
+    val nonceBridge = manager.methods.single { it.name == "patch_captionPlaybackNonce" }
+    val nonceCall = nonceBridge.implementation!!.instructions.mapNotNull { it.getReference<MethodReference>() }.single()
+    val nonceGetter = manager.methods.single {
+        it.name == nonceCall.name && it.parameterTypes.isEmpty() && it.returnType == nonceCall.returnType
+    }
+    val session = nonceGetter.implementation!!.instructions.mapNotNull { it.getReference<FieldReference>() }.single()
+    val ownerGetter = controller.methods.single {
+        AccessFlags.PUBLIC.isSet(it.accessFlags) && !AccessFlags.STATIC.isSet(it.accessFlags) &&
+                !it.name.startsWith("patch_") &&
+                it.parameterTypes.isEmpty() && it.returnType == session.type
+    }
+    // Both concrete app views inherit the same native PlayerView/surface contract.
+    val watch = PlayerTypeFingerprint.classDef
+    var playerView = watch
+    fun surfaceField(type: String) = mutableClassDefBy(type).fields.filter { field ->
+        field.type.startsWith("L") && !field.type.startsWith("Landroid/") &&
+                mutableClassDefBy(field.type).methods.let { methods ->
+                    methods.any { it.returnType == "Landroid/view/Surface;" } &&
+                            methods.any { it.returnType == "Landroid/view/ViewGroup;" }
+                }
+    }.also { check(it.size <= 1) { "Ambiguous native player surface: $type" } }.singleOrNull()
+    while (surfaceField(playerView.type) == null) {
+        val parent = playerView.superclass!!
+        check(!parent.startsWith("Landroid/")) { "Missing native player surface" }
+        playerView = mutableClassDefBy(parent)
+    }
+    val surface = surfaceField(playerView.type)!!
+    fun isPlayerView(type: String): Boolean {
+        var current = type
+        while (current.startsWith("L") && !current.startsWith("Landroid/") && !current.startsWith("Ljava/")) {
+            if (current == playerView.type) return true
+            current = mutableClassDefBy(current).superclass ?: return false
+        }
+        return false
+    }
+    val reelType = ReelWatchPagerFingerprint.classDef.fields.map { it.type }.filter(::isPlayerView).distinct().single()
+    check(reelType != watch.type)
+    val surfaceClass = mutableClassDefBy(surface.type)
+    check(AccessFlags.INTERFACE.isSet(surfaceClass.accessFlags))
+    val viewGetter = surfaceClass.methods.single {
+        AccessFlags.PUBLIC.isSet(it.accessFlags) && !AccessFlags.STATIC.isSet(it.accessFlags) &&
+                it.parameterTypes.isEmpty() && it.returnType == "Landroid/view/ViewGroup;"
+    }
+    val modalities = controller.fields.filter { field ->
+        field.type.startsWith("L") && !field.type.startsWith("Ljava/") &&
+                mutableClassDefBy(field.type).fields.any { it.type == surface.type }
+    }
+    val modality = modalities.single()
+    val peer = mutableClassDefBy(modality.type).fields.single { it.type == surface.type }
+    for (field in listOf(session, modality, peer)) {
+        check(mutableClassDefBy(field.definingClass).fields.single { it.name == field.name }
+            .let { AccessFlags.PUBLIC.isSet(it.accessFlags) && !AccessFlags.STATIC.isSet(it.accessFlags) })
+    }
+
+    val sessionClasses = Fingerprint(name = "<init>", interfaces = listOf(session.type)).matchAll()
+        .map { it.classDef }.distinctBy { it.type }
+    check(sessionClasses.isNotEmpty())
+    val ownerFields = sessionClasses.associateWith { type ->
+        type.fields.filter { it.type in controller.interfaces && AccessFlags.PUBLIC.isSet(it.accessFlags)
+                && !AccessFlags.STATIC.isSet(it.accessFlags) }
+    }
+    val wrappers = ownerFields.filterValues { it.isEmpty() }.keys
+    // Newer native sessions have immutable wrappers. Reuse their own canonicalizer.
+    val canonicalizer = if (wrappers.isEmpty()) null else {
+        val candidates = wrappers.map { wrapper ->
+            wrapper.methods.single { it.name == "<init>" && it.parameterTypes == listOf(session.type) }
+                .implementation!!.instructions.filter { it.opcode == Opcode.INVOKE_STATIC }
+                .mapNotNull { it.getReference<MethodReference>() }
+                .filter { it.parameterTypes == listOf(session.type) && it.returnType == session.type }.distinct().single()
+        }.distinct()
+        val canonical = candidates.single()
+        val method = mutableClassDefBy(canonical.definingClass).methods.single {
+            it.name == canonical.name && it.parameterTypes == canonical.parameterTypes && it.returnType == canonical.returnType
+        }
+        check(AccessFlags.STATIC.isSet(method.accessFlags) && AccessFlags.PUBLIC.isSet(method.accessFlags))
+        val types = method.implementation!!.instructions.mapNotNull { it.getReference<TypeReference>()?.type }.toSet()
+        check(wrappers.all { it.type in types }) { "Native canonicalizer does not cover all session wrappers" }
+        canonical
+    }
+    val canonicalize = canonicalizer?.let { """
+        if-eqz v0, :empty
+        invoke-static { v0 }, $it
+        move-result-object v0
+        :empty
+        nop
+    """ } ?: ""
+    check(ownerFields.values.any { it.isNotEmpty() }) { "Native sessions have no controller back-reference" }
+
+    val playerInterface = $$"Lapp/morphe/extension/youtube/patches/VideoInformation$PlaybackController;"
+    val hostInterface = $$"Lapp/morphe/extension/youtube/patches/captions/AutoCaptionsPatch$CaptionHost;"
+    // All contracts above are validated before adding any scope bridge.
+    manager.addPatchInterface(EXTENSION_SUBTITLE_MANAGER_INTERFACE, "patch_getCaptionNativeSession", """
+        iget-object v0, p0, $session
+        $canonicalize
+        return-object v0
+    """)
+    controller.addPatchInterface(playerInterface, "patch_getCaptionSession", """
+        invoke-virtual { p0 }, $ownerGetter
+        move-result-object v0
+        $canonicalize
+        return-object v0
+    """)
+    val sessionInterface = $$"Lapp/morphe/extension/youtube/patches/captions/AutoCaptionsPatch$CaptionSession;"
+    for ((type, fields) in ownerFields.filterValues { it.isNotEmpty() }) {
+        // Callback interfaces may alias the same controller. Reject conflicting concrete owners.
+        val aliases = fields.mapIndexed { index, field -> """
+            iget-object v1, p0, $field
+            instance-of v2, v1, ${controller.type}
+            if-eqz v2, :next_$index
+            if-eqz v0, :owner_$index
+            if-ne v0, v1, :empty
+            :owner_$index
+            move-object v0, v1
+            :next_$index
+            nop
+        """ }.joinToString("\n")
+        type.addPatchInterface(sessionInterface, "patch_getCaptionPlayer", """
+            const/4 v0, 0x0
+            $aliases
+            if-eqz v0, :empty
+            check-cast v0, ${controller.type}
+            return-object v0
+            :empty
+            const/4 v0, 0x0
+            return-object v0
+        """)
+    }
+    controller.addPatchInterface(playerInterface, "patch_getCaptionHostView", """
+        iget-object v0, p0, $modality
+        if-eqz v0, :empty
+        iget-object v0, v0, $peer
+        if-eqz v0, :empty
+        invoke-interface { v0 }, $viewGetter
+        move-result-object v0
+        return-object v0
+        :empty
+        const/4 v0, 0x0
+        return-object v0
+    """)
+    watch.addPatchInterface(hostInterface, "patch_isShortsCaptionHost", "const/4 v0, 0x0\nreturn v0")
+    mutableClassDefBy(reelType).addPatchInterface(hostInterface, "patch_isShortsCaptionHost", "const/4 v0, 0x1\nreturn v0")
 }

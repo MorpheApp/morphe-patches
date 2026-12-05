@@ -86,8 +86,7 @@ public final class CaptionAppearanceActivity extends Activity {
         requestWindowFeature(Window.FEATURE_NO_TITLE);
         full = Build.VERSION.SDK_INT >= Build.VERSION_CODES.Q && CaptionAppearancePreference.isPatchIncluded();
         styling = full && CaptionAppearanceStyle.isPatchIncluded();
-        dual = full && (state == null ? Settings.DUAL_CAPTIONS_ENABLED.get()
-                && !"off".equals(Settings.SECONDARY_CAPTION_LANGUAGE.get()) : state.getBoolean("dual"));
+        dual = full && state != null && state.getBoolean("dual");
         secondary = state != null && state.getBoolean("secondary");
         tab = styling && state != null ? state.getInt("tab") : 0;
 
