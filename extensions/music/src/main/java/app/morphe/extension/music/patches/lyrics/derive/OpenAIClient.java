@@ -262,7 +262,7 @@ public final class OpenAIClient {
                 || lower.contains("quota")
                 || lower.contains("resource_exhausted")
                 || lower.contains("too many requests")) {
-            return "API rate limit or quota exceeded. Please wait a moment and try again.";
+            return "API rate limit or quota exceeded. Please wait a moment and try again or switch to another model";
         }
         if (code == 401 || code == 403
                 || lower.contains("api_key_invalid")
