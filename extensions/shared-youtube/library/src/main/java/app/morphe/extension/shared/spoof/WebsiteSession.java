@@ -46,6 +46,7 @@ import java.nio.ByteBuffer;
 import java.util.ArrayDeque;
 import java.util.Arrays;
 import java.util.Collections;
+import java.util.HashMap;
 import java.util.Iterator;
 import java.util.Map;
 import java.util.Set;
@@ -497,15 +498,16 @@ public final class WebsiteSession {
             + JS_INTERFACE + ".onSabrRequest(url,b64(u8),pageVideoId(),playerVideoId(),responseVideoId(r),responseStreamId(r),adShowing(),visitorData(),"
             + "window.__morpheAdRule||'',window.__morpheDesktop?pageState():'');}catch(e){"
             + JS_INTERFACE + ".onLog('send failed: '+e);}}"
-            // The media response of the page is given to Java while it streams in, until it has the stream status,
-            // and its end.
+            // The media response of the page is given to Java while it streams in, until Java has read its stream
+            // status, and its end.
             + "function watch(f){return f.then(function(r){try{if(r.body&&" + JS_INTERFACE + ".watchesResponse()){"
             + "var rd=r.clone().body.getReader(),parts=[],n=0;var step=function(){rd.read().then(function(x){"
             + "if(x.done||!" + JS_INTERFACE + ".watchesResponse()){rd.cancel().catch(function(){});"
             + "if(x.done)" + JS_INTERFACE + ".onPageResponseEnd();return;}"
             + "parts.push(x.value);n+=x.value.length;var all=new Uint8Array(n),o=0;"
             + "for(var i=0;i<parts.length;i++){all.set(parts[i],o);o+=parts[i].length;}"
-            + JS_INTERFACE + ".onPageResponse(b64(all));step();}).catch(function(){});};step();}}"
+            + "if(!" + JS_INTERFACE + ".onPageResponse(b64(all))){rd.cancel().catch(function(){});return;}"
+            + "step();}).catch(function(){});};step();}}"
             + "catch(e){}return r;});}"
             + "function plays(){if(!" + JS_INTERFACE + ".playsUntilAttested())return false;"
             + "window.__morphePlay=true;try{var p=player();if(p&&p.mute)p.mute();}catch(e){}return true;}"
@@ -585,6 +587,10 @@ public final class WebsiteSession {
      * is given only when the media responses of the page have an OK stream protection status,
      * and otherwise the page fails, and another page is opened. The page also fails if it gives no status
      * in this time, unless the server waits for the ads of the session, see {@link Bridge#onPageResponseEnd()}.
+     * <p>
+     * The first media responses of a stream can have the pending status, which turns OK once the player
+     * has sent the attestation of the playback ({@link #ATTESTATION_REPORT_PATH}), one second after the playback
+     * has started. So after a pending status the page keeps playing, and fails if the status is not OK in this time.
      */
     private static final long PAGE_STREAM_STATUS_TIMEOUT_MILLISECONDS = 5000;
 
@@ -1366,6 +1372,21 @@ public final class WebsiteSession {
         }
     }
 
+    /**
+     * @return The value of a header of a request, whatever the case of its name, or null if it has none.
+     */
+    @Nullable
+    private static String getHeader(@Nullable Map<String, String> headers, String name) {
+        if (headers != null) {
+            for (Map.Entry<String, String> header : headers.entrySet()) {
+                if (name.equalsIgnoreCase(header.getKey())) {
+                    return header.getValue();
+                }
+            }
+        }
+        return null;
+    }
+
     private static boolean isBlocked(String url) {
         for (String part : BLOCKED_URL_PARTS) {
             if (url.contains(part)) {
@@ -1400,6 +1421,17 @@ public final class WebsiteSession {
          */
         @Nullable
         volatile Session unconfirmedSession;
+
+        /**
+         * If a media response of the page gave the pending stream protection status for {@link #unconfirmedSession},
+         * so the page plays until the server attests its playback, see {@link #PAGE_STREAM_STATUS_TIMEOUT_MILLISECONDS}.
+         */
+        volatile boolean attestationPending;
+
+        /**
+         * If the page has sent the attestation of the playback for {@link #unconfirmedSession}, for the logs.
+         */
+        volatile boolean attestationReportSent;
 
         /**
          * The ad rule of the player request of the last session of the page, or empty.
@@ -1643,6 +1675,7 @@ public final class WebsiteSession {
                 public WebResourceResponse shouldInterceptRequest(WebView v, WebResourceRequest request) {
                     String url = request.getUrl().toString();
                     if (client == ClientType.WEB && url.contains(ATTESTATION_REPORT_PATH)) {
+                        attestationReportSent = true;
                         Logger.printDebug(() -> "Website session: " + logName() + ": attestation report sent,"
                                 + " plays until attested: " + playsUntilAttested);
                         if (playsUntilAttested) {
@@ -1653,10 +1686,28 @@ public final class WebsiteSession {
                     }
                     if (isBlocked(url)) {
                         blockedRequests.incrementAndGet();
-                        // The page can fetch them from its own origin, so the empty response allows it.
+                        // The page fetches some of them from its own origin, with credentials, such as the ad id
+                        // request that the desktop website makes to find adblockers, and the browser refuses
+                        // the wildcard origin for them: the request then fails as if an adblocker blocked it.
+                        // So the empty response allows the origin of the request, its credentials, and the method
+                        // and headers of its preflight. A request redirected from another origin has the origin
+                        // 'null', which is allowed as well.
+                        Map<String, String> requestHeaders = request.getRequestHeaders();
+                        String origin = getHeader(requestHeaders, "Origin");
+                        String method = getHeader(requestHeaders, "Access-Control-Request-Method");
+                        String headers = getHeader(requestHeaders, "Access-Control-Request-Headers");
+                        Map<String, String> responseHeaders = new HashMap<>();
+                        responseHeaders.put("Access-Control-Allow-Origin",
+                                origin == null ? client.getWebsiteOrigin() : origin);
+                        responseHeaders.put("Access-Control-Allow-Credentials", "true");
+                        responseHeaders.put("Access-Control-Allow-Methods",
+                                method == null ? request.getMethod() : method);
+                        if (headers != null) {
+                            responseHeaders.put("Access-Control-Allow-Headers", headers);
+                        }
+                        responseHeaders.put("Vary", "Origin");
                         return new WebResourceResponse("text/plain", "utf-8", 204, "No Content",
-                                Collections.singletonMap("Access-Control-Allow-Origin", "*"),
-                                new ByteArrayInputStream(new byte[0]));
+                                responseHeaders, new ByteArrayInputStream(new byte[0]));
                     }
                     return null;
                 }
@@ -1717,6 +1768,7 @@ public final class WebsiteSession {
             adShown = false;
             playsUntilAttested = false;
             unconfirmedSession = null;
+            attestationPending = false;
             pageResponseBackoffMs = 0;
             sessionBackoffMs = 0;
             String[] adRules = getAdRules(client);
@@ -1822,6 +1874,7 @@ public final class WebsiteSession {
             }
             adRule = next;
             unconfirmedSession = null;
+            attestationPending = false;
             playsUntilAttested = false;
             mainHandler.removeCallbacks(giveUnconfirmedSession);
             Logger.printDebug(() -> "Website session: " + reason + " with the ad rule " + failedAdRule
@@ -1843,6 +1896,7 @@ public final class WebsiteSession {
             mainHandler.removeCallbacks(watchdog);
             mainHandler.removeCallbacks(giveUnconfirmedSession);
             unconfirmedSession = null;
+            attestationPending = false;
             pending = null;
             pendingVideoId = null;
             if (rendererGone) {
@@ -1863,10 +1917,19 @@ public final class WebsiteSession {
         private void onPageStreamStatusTimeout() {
             Session session = unconfirmedSession;
             CompletableFuture<Session> future = pending;
+            final boolean wasPending = attestationPending;
             unconfirmedSession = null;
+            attestationPending = false;
             if (session != null && future != null) {
-                Logger.printDebug(() -> "Website session: the page gave no stream protection status");
                 playsUntilAttested = false;
+                if (wasPending) {
+                    Logger.printDebug(() -> "Website session: " + logName()
+                            + ": the server did not attest the playback of the page in time, attestation report sent: "
+                            + attestationReportSent);
+                    future.completeExceptionally(new PageFailedException("The playback of the page is not attested"));
+                    return;
+                }
+                Logger.printDebug(() -> "Website session: the page gave no stream protection status");
                 future.completeExceptionally(new PageFailedException("The page gave no stream protection status"));
             }
         }
@@ -1978,7 +2041,14 @@ public final class WebsiteSession {
                         return;
                     }
                     if (page.client == ClientType.WEB) {
+                        if (page.attestationPending && page.unconfirmedSession != null) {
+                            // The page plays until the server attests its playback, and its requests are of the
+                            // same stream: the session is the one of the request that got the pending status.
+                            return;
+                        }
                         // The request is made, and the session is given with the first media response of the page.
+                        page.attestationPending = false;
+                        page.attestationReportSent = false;
                         page.unconfirmedSession = session;
                         page.unconfirmedSessionTime = SystemClock.elapsedRealtime();
                         page.unconfirmedSessionState = pageState;
@@ -2056,13 +2126,16 @@ public final class WebsiteSession {
             /**
              * A media response of the page of the desktop website, which gives the session of the page
              * if the server attests its playback, see {@link #PAGE_STREAM_STATUS_TIMEOUT_MILLISECONDS}.
+             *
+             * @return If more of the response is wanted: the response has no stream protection status yet.
+             *         Once it has one, the page stops reading it, and the next media responses give the next status.
              */
             @JavascriptInterface
-            public void onPageResponse(String bodyBase64) {
+            public boolean onPageResponse(String bodyBase64) {
                 Session session = page.unconfirmedSession;
                 CompletableFuture<Session> future = page.pending;
                 if (session == null || future == null || future.isDone()) {
-                    return;
+                    return false;
                 }
                 final long[] backoffMs = {0};
                 final int status = new SabrResponseReader((partType, part) -> {
@@ -2084,14 +2157,37 @@ public final class WebsiteSession {
                 if (status < 0) {
                     // The status is in a later response, or after the server has waited for the ads of the session.
                     page.pageResponseBackoffMs = backoffMs[0];
-                    return;
+                    return true;
+                }
+                final boolean wasPending = page.attestationPending;
+                if (status == WebsiteStream.STATUS_ATTESTATION_PENDING) {
+                    if (wasPending) {
+                        return false;
+                    }
+                    // The status turns OK once the player has sent the attestation of the playback,
+                    // so the page keeps playing, and its next media responses are watched.
+                    logPageState(session, status);
+                    Logger.printDebug(() -> "Website session: " + page.logName()
+                            + ": the attestation of the playback is pending, the page plays until it is attested");
+                    page.attestationPending = true;
+                    mainHandler.removeCallbacks(page.giveUnconfirmedSession);
+                    mainHandler.postDelayed(page.giveUnconfirmedSession, PAGE_STREAM_STATUS_TIMEOUT_MILLISECONDS);
+                    return false;
                 }
                 page.unconfirmedSession = null;
+                page.attestationPending = false;
                 mainHandler.removeCallbacks(page.giveUnconfirmedSession);
-                logPageState(session, status);
+                if (wasPending) {
+                    final long attestedMs = SystemClock.elapsedRealtime() - page.unconfirmedSessionTime;
+                    Logger.printDebug(() -> "Website session: " + page.logName()
+                            + ": stream protection status: " + status + " after the pending status, "
+                            + attestedMs + " ms after the request of the session");
+                } else {
+                    logPageState(session, status);
+                }
                 if (status == WebsiteStream.STATUS_OK) {
                     future.complete(session);
-                    return;
+                    return false;
                 }
                 Logger.printDebug(() -> "Website session: " + page.logName()
                         + ": the server does not attest the playback of the page,"
@@ -2102,6 +2198,7 @@ public final class WebsiteSession {
                 // so the video is not loaded again in the page with the next one: another page makes the session.
                 page.playsUntilAttested = false;
                 future.completeExceptionally(new PageFailedException("The playback of the page is not attested"));
+                return false;
             }
 
             /**
@@ -2117,7 +2214,9 @@ public final class WebsiteSession {
                 Session session = page.unconfirmedSession;
                 CompletableFuture<Session> future = page.pending;
                 final long backoffMs = page.pageResponseBackoffMs;
-                if (session == null || future == null || future.isDone() || backoffMs <= 0) {
+                // A pending status was given, so the server did not wait for ads.
+                if (session == null || future == null || future.isDone() || backoffMs <= 0
+                        || page.attestationPending) {
                     return;
                 }
                 // Without an ad rule, the server puts ads in nearly every session.

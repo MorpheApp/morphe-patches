@@ -65,7 +65,7 @@ public final class WebsiteStream {
 
     // StreamProtectionStatus.status.
     static final int STATUS_OK = 1;
-    private static final int STATUS_ATTESTATION_PENDING = 2;
+    static final int STATUS_ATTESTATION_PENDING = 2;
     private static final int STATUS_ATTESTATION_REQUIRED = 3;
 
     /**
