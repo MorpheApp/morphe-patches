@@ -133,6 +133,7 @@ val ambientModePatch = patch(
                         tag = "app.morphe.extension.shared.settings.preference.SeekBarPreference",
                         selectable = true
                     ),
+                    SwitchPreference("morphe_shorts_ambient_mode", summary = true),
                     SwitchPreference("morphe_bypass_ambient_mode_restrictions", summary = true),
                     SwitchPreference("morphe_disable_ambient_mode"),
                     SwitchPreference("morphe_disable_fullscreen_ambient_mode"),
@@ -185,12 +186,8 @@ val ambientModePatch = patch(
         }
 
         //
-        // Ambient colors of Shorts.
+        // Shorts ambient mode.
         //
-        PreferenceScreen.SHORTS_PLAYER.addPreferences(
-            SwitchPreference("morphe_shorts_ambient_mode", summary = true)
-        )
-
         MainActivityOnCreateFingerprint.method.addInstruction(
             0,
             "invoke-static { }, $EXTENSION_SHORTS_AMBIENT_COLORS_CLASS->initialize()V"

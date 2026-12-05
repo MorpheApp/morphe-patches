@@ -33,6 +33,7 @@ import app.morphe.extension.shared.settings.preference.SeekBarPreference;
 import app.morphe.extension.shared.ui.Dim;
 import app.morphe.extension.shared.ui.glass.GlassCapsuleDrawable;
 import app.morphe.extension.shared.ui.glass.GlassNavigationBarLayout;
+import app.morphe.extension.youtube.ambientlight.ShortsAmbientColors;
 import app.morphe.extension.youtube.patches.NavigationBarPatch.NavigationBarStyle;
 import app.morphe.extension.youtube.settings.Settings;
 import app.morphe.extension.youtube.shared.NavigationBar;
@@ -750,7 +751,7 @@ public final class YouTubeGlassNavigationBar {
         public void drawDarkPlayerBar(Canvas canvas, Rect bounds, int color) {
             canvas.drawColor(color);
             // The glow of the colors of the Short, when Shorts ambient mode is on.
-            app.morphe.extension.youtube.ambientlight.ShortsAmbientColors.drawBarGlow(host, canvas, bounds);
+            ShortsAmbientColors.drawBarGlow(host, canvas, bounds);
         }
 
         @Override
