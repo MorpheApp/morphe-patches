@@ -11,7 +11,6 @@ import app.morphe.patcher.patch.patch
 import app.morphe.patches.music.misc.settings.PreferenceScreen
 import app.morphe.patches.music.misc.settings.settingsPatch
 import app.morphe.patches.music.shared.Constants.COMPATIBILITY_YOUTUBE_MUSIC
-import app.morphe.patches.shared.misc.assistant.settingsAssistantDownloadableModelsOption
 import app.morphe.patches.shared.misc.assistant.settingsAssistantManifestPatch
 import app.morphe.patches.shared.misc.settings.preference.NonInteractivePreference
 
@@ -23,12 +22,9 @@ val settingsAssistantPatch = patch(
 ) {
     compatibleWith(COMPATIBILITY_YOUTUBE_MUSIC)
 
-    val downloadableModelsOption = settingsAssistantDownloadableModelsOption()
-    downloadableModelsOption()
-
     dependsOn(
         settingsPatch,
-        settingsAssistantManifestPatch(downloadableModelsOption)
+        settingsAssistantManifestPatch()
     )
 
     extendWith("extensions/assistant.mpe")

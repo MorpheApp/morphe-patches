@@ -10,7 +10,6 @@ package app.morphe.patches.reddit.misc.assistant
 import app.morphe.patcher.patch.patch
 import app.morphe.patches.reddit.misc.settings.settingsPatch
 import app.morphe.patches.reddit.shared.Constants.COMPATIBILITY_REDDIT
-import app.morphe.patches.shared.misc.assistant.settingsAssistantDownloadableModelsOption
 import app.morphe.patches.shared.misc.assistant.settingsAssistantManifestPatch
 import app.morphe.util.setExtensionIsPatchIncluded
 
@@ -25,12 +24,9 @@ val settingsAssistantPatch = patch(
 ) {
     compatibleWith(COMPATIBILITY_REDDIT)
 
-    val downloadableModelsOption = settingsAssistantDownloadableModelsOption()
-    downloadableModelsOption()
-
     dependsOn(
         settingsPatch,
-        settingsAssistantManifestPatch(downloadableModelsOption)
+        settingsAssistantManifestPatch()
     )
 
     extendWith("extensions/assistant.mpe")

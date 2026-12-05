@@ -300,7 +300,6 @@ public final class SettingsAssistant {
             ui.adapter = null;
             if (currentUi == ui) {
                 currentUi = null;
-                AssistantLocalModel.setDownloadListener(null);
             }
             if (onDismissed != null) {
                 onDismissed.run();
@@ -330,14 +329,11 @@ public final class SettingsAssistant {
             }
         });
 
-        if (AssistantLocalModel.isRuntimeAvailable()) {
-            AssistantLocalModel.setDownloadListener(createDownloadListener());
-        }
         prepareModel(ui);
     }
 
     private static void prepareModel(AssistantUi ui) {
-        if (AssistantLocalModel.isRuntimeAvailable() && AssistantLocalModel.isDownloading()) {
+        if (AssistantLocalModel.isDownloading()) {
             showDownloadStatus(ui);
             return;
         }
@@ -373,7 +369,7 @@ public final class SettingsAssistant {
             return;
         }
         Activity activity = ui.host.getActivity();
-        if (!AssistantLocalModel.isRuntimeAvailable()
+        if (!AssistantLocalModel.isSupported()
                 || AssistantLocalModel.isSearchFailed()
                 || !AssistantLocalModel.isModelInstalled(activity)) {
             showUnavailable(ui);
@@ -388,36 +384,41 @@ public final class SettingsAssistant {
         if (AssistantLocalModel.isSearchPreparing()) {
             return;
         }
-        AssistantLocalModel.prepareSearch(activity, buildSearchDocuments(ui.entries),
-                new AssistantLocalModel.PrepareListener() {
-                    // The dialog may be closed and opened again while settings are indexed,
-                    // so these update the dialog that is showing now.
-                    @Override
-                    public void onProgress(int percent) {
-                        AssistantUi active = currentUi;
-                        if (active != null && active.isActive()) {
-                            showSearchPrepareStatus(active);
-                        }
-                    }
-
-                    @Override
-                    public void onReady() {
-                        AssistantUi active = currentUi;
-                        if (active != null && active.isActive()) {
-                            active.statusView.setVisibility(View.GONE);
-                            updateModelButton(active);
-                        }
-                    }
-
-                    @Override
-                    public void onFailed() {
-                        AssistantUi active = currentUi;
-                        if (active != null) {
-                            showUnavailable(active);
-                        }
-                    }
-                });
+        AssistantLocalModel.prepareSearch(
+                activity, buildSearchDocuments(ui.entries), PREPARE_LISTENER);
     }
+
+    /**
+     * Settings may be indexed while the assistant is closed and opened again, so this updates
+     * the dialog that is showing when an event comes.
+     */
+    private static final AssistantLocalModel.PrepareListener PREPARE_LISTENER =
+            new AssistantLocalModel.PrepareListener() {
+                @Override
+                public void onProgress(int percent) {
+                    AssistantUi active = currentUi;
+                    if (active != null && active.isActive()) {
+                        showSearchPrepareStatus(active);
+                    }
+                }
+
+                @Override
+                public void onReady() {
+                    AssistantUi active = currentUi;
+                    if (active != null && active.isActive()) {
+                        active.statusView.setVisibility(View.GONE);
+                        updateModelButton(active);
+                    }
+                }
+
+                @Override
+                public void onFailed() {
+                    AssistantUi active = currentUi;
+                    if (active != null) {
+                        showUnavailable(active);
+                    }
+                }
+            };
 
     private static List<AssistantLocalModel.SearchDocument> buildSearchDocuments(
             List<SettingEntry> entries) {
@@ -439,7 +440,13 @@ public final class SettingsAssistant {
         updateModelButton(ui);
     }
 
-    private static AssistantLocalModel.DownloadListener createDownloadListener() {
+    /**
+     * @param documents Settings to index as soon as the download is done, even if the assistant
+     *                  is closed by then, so it is ready the next time it opens.
+     */
+    private static AssistantLocalModel.DownloadListener createDownloadListener(
+            Context context, List<AssistantLocalModel.SearchDocument> documents) {
+        Context appContext = context.getApplicationContext();
         return new AssistantLocalModel.DownloadListener() {
             @Override
             public void onProgress(int percent) {
@@ -460,9 +467,10 @@ public final class SettingsAssistant {
             @Override
             public void onCompleted() {
                 AssistantLocalModel.resetSearch();
+                AssistantLocalModel.prepareSearch(appContext, documents, PREPARE_LISTENER);
                 AssistantUi ui = currentUi;
                 if (ui != null && ui.isActive()) {
-                    prepareLocalSearch(ui);
+                    showSearchPrepareStatus(ui);
                 }
             }
 
@@ -503,7 +511,7 @@ public final class SettingsAssistant {
             return;
         }
         Button button = ui.modelButton;
-        if (!AssistantModel.isUnavailable() || !AssistantLocalModel.isRuntimeAvailable()) {
+        if (!AssistantModel.isUnavailable() || !AssistantLocalModel.isSupported()) {
             button.setVisibility(View.GONE);
             return;
         }
@@ -525,14 +533,16 @@ public final class SettingsAssistant {
         if (activity == null || activity.isFinishing() || activity.isDestroyed()) {
             return;
         }
-        String size = AssistantLocalModel.formatSize(activity, AssistantLocalModel.MODEL.sizeBytes);
+        String size = AssistantLocalModel.formatSize(
+                activity, AssistantLocalModel.getDownloadSizeBytes());
         new CustomDialog.Builder(activity)
                 .setTitle(str("morphe_settings_assistant_model_download_title"))
                 .setMessage(String.format(Locale.getDefault(),
                         str("morphe_settings_assistant_model_download_message"), size))
                 .setOkButton(str("morphe_settings_assistant_model_download_confirm"), () -> {
                     AssistantLocalModel.resetSearch();
-                    AssistantLocalModel.startDownload(activity);
+                    AssistantLocalModel.startDownload(activity,
+                            createDownloadListener(activity, buildSearchDocuments(ui.entries)));
                     if (ui.isActive()) {
                         showDownloadStatus(ui);
                     }
@@ -546,7 +556,8 @@ public final class SettingsAssistant {
         if (activity == null || activity.isFinishing() || activity.isDestroyed()) {
             return;
         }
-        String size = AssistantLocalModel.formatSize(activity, AssistantLocalModel.MODEL.sizeBytes);
+        String size = AssistantLocalModel.formatSize(
+                activity, AssistantLocalModel.getDownloadSizeBytes());
         new CustomDialog.Builder(activity)
                 .setTitle(str("morphe_settings_assistant_model_remove_title"))
                 .setMessage(String.format(Locale.getDefault(),
@@ -588,7 +599,7 @@ public final class SettingsAssistant {
             return;
         }
         String key;
-        if (!AssistantLocalModel.isRuntimeAvailable()) {
+        if (!AssistantLocalModel.isSupported()) {
             key = "morphe_settings_assistant_unavailable";
         } else if (AssistantLocalModel.isSearchFailed()) {
             key = "morphe_settings_assistant_model_failed";
@@ -725,7 +736,7 @@ public final class SettingsAssistant {
     }
 
     private static boolean isLocalSearchReady() {
-        return AssistantLocalModel.isRuntimeAvailable() && AssistantLocalModel.isSearchReady();
+        return AssistantLocalModel.isSearchReady();
     }
 
     /**

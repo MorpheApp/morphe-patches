@@ -145,10 +145,8 @@ final class AssistantModel {
                 Logger.printException(() -> "close failure", ex);
             }
         }
-        if (AssistantLocalModel.isRuntimeAvailable()) {
-            AssistantLocalModel.resetSearch();
-            AssistantLocalModel.closeEngine();
-        }
+        AssistantLocalModel.resetSearch();
+        AssistantLocalModel.closeEngine();
     }
 
     private static void ensureModel(Context context) {

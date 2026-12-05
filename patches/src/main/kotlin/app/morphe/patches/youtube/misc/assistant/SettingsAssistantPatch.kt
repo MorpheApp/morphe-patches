@@ -8,7 +8,6 @@
 package app.morphe.patches.youtube.misc.assistant
 
 import app.morphe.patcher.patch.patch
-import app.morphe.patches.shared.misc.assistant.settingsAssistantDownloadableModelsOption
 import app.morphe.patches.shared.misc.assistant.settingsAssistantManifestPatch
 import app.morphe.patches.shared.misc.settings.preference.NonInteractivePreference
 import app.morphe.patches.youtube.misc.settings.PreferenceScreen
@@ -23,12 +22,9 @@ val settingsAssistantPatch = patch(
 ) {
     compatibleWith(COMPATIBILITY_YOUTUBE)
 
-    val downloadableModelsOption = settingsAssistantDownloadableModelsOption()
-    downloadableModelsOption()
-
     dependsOn(
         settingsPatch,
-        settingsAssistantManifestPatch(downloadableModelsOption)
+        settingsAssistantManifestPatch()
     )
 
     extendWith("extensions/assistant.mpe")

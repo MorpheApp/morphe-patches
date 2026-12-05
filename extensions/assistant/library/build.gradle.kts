@@ -23,7 +23,7 @@ dependencies {
         exclude(group = "androidx.appcompat")
     }
     implementation(libs.concurrent.futures)
-    // The native libraries of these are added to the app by the patch, not by the extension.
+    // The native libraries are downloaded with the search model, see AssistantLocalModel.
     implementation(libs.litertlm.android) {
         // Only used for function calling tools, which the assistant does not pass.
         exclude(group = "org.jetbrains.kotlin", module = "kotlin-reflect")

@@ -10,6 +10,7 @@ package app.morphe.extension.assistant;
 import static app.morphe.extension.shared.StringRef.str;
 
 import android.content.Context;
+import android.os.Build;
 import android.text.format.Formatter;
 
 import androidx.annotation.Nullable;
@@ -38,11 +39,17 @@ import java.security.MessageDigest;
 import java.util.ArrayList;
 import java.util.Collections;
 import java.util.HashMap;
+import java.util.HashSet;
 import java.util.List;
 import java.util.Locale;
 import java.util.Map;
+import java.util.Set;
 import java.util.concurrent.ExecutorService;
 import java.util.concurrent.Executors;
+import java.util.function.Consumer;
+import java.util.function.IntConsumer;
+import java.util.zip.ZipEntry;
+import java.util.zip.ZipFile;
 
 import app.morphe.extension.shared.Logger;
 import app.morphe.extension.shared.Utils;
@@ -52,40 +59,89 @@ import app.morphe.extension.shared.settings.StringSetting;
 /**
  * Search that finds settings by meaning, for phones without Gemini Nano. An embedding model the
  * user downloads turns each setting and each query into a vector, run with LiteRT-LM, and the
- * settings with the closest vectors are the results.
- * The patch adds the LiteRT-LM native libraries only if its option is on, so
- * {@link #isRuntimeAvailable()} must be checked before anything else is used.
+ * settings with the closest vectors are the results. The LiteRT-LM native libraries are
+ * downloaded with the model, so they add nothing to the app for users who never download it.
  */
 final class AssistantLocalModel {
 
-    static final class ModelOption {
-        final String id;
+    /**
+     * A file to download, checked against its SHA-256.
+     */
+    private static final class DownloadFile {
         final String url;
         final String fileName;
         final long sizeBytes;
         final String sha256;
+        /**
+         * Native library to take out of the downloaded AAR, or null if the file is used as is.
+         */
+        @Nullable
+        final String libraryName;
 
-        ModelOption(String id, String repo, String revision, String fileName,
-                    long sizeBytes, String sha256) {
-            this.id = id;
-            this.url = "https://huggingface.co/" + repo + "/resolve/" + revision + "/" + fileName;
+        DownloadFile(String url, String fileName, long sizeBytes, String sha256,
+                     @Nullable String libraryName) {
+            this.url = url;
             this.fileName = fileName;
             this.sizeBytes = sizeBytes;
             this.sha256 = sha256;
+            this.libraryName = libraryName;
+        }
+
+        boolean isLibrary() {
+            return libraryName != null;
         }
     }
+
+    private static final String MAVEN_URL = "https://dl.google.com/android/maven2/";
+
+    /**
+     * LiteRT-LM of the same version as the Java classes the extension is built with
+     * (litertlm in libs.versions.toml).
+     */
+    private static final DownloadFile LITERT_LM_LIBRARY = new DownloadFile(
+            MAVEN_URL + "com/google/ai/edge/litertlm/litertlm-android/0.20.1/litertlm-android-0.20.1.aar",
+            "litertlm-android-0.20.1.aar",
+            10_069_733L,
+            "39aadcadd85b1e3b21059b283b91f27bd61e0c27554ef224f97378523f927c6d",
+            "liblitertlm_jni.so");
+
+    /**
+     * The LiteRT runtime LiteRT-LM depends on.
+     */
+    private static final DownloadFile LITERT_LIBRARY = new DownloadFile(
+            MAVEN_URL + "com/google/ai/edge/litert/litert/2.4.1/litert-2.4.1.aar",
+            "litert-2.4.1.aar",
+            8_120_238L,
+            "0d49ab9546289cba4fd3124fcb4fdec000b782735e666bed4941968e26e73373",
+            "libLiteRt.so");
 
     /**
      * Ungated Apache 2.0 model of the LiteRT community, pinned to a revision and checked against
      * the SHA-256 Hugging Face lists for the file. It knows many languages.
      */
-    static final ModelOption MODEL = new ModelOption(
-            "embeddinggemma-2-text-270m",
-            "litert-community/embeddinggemma-2-text-270m-litert-lm",
-            "9be6e8b90982095dc05c2bd162e4b954ee4dbac7",
+    private static final DownloadFile MODEL = new DownloadFile(
+            "https://huggingface.co/litert-community/embeddinggemma-2-text-270m-litert-lm/resolve/"
+                    + "9be6e8b90982095dc05c2bd162e4b954ee4dbac7/embeddinggemma-2-text-270m.litertlm",
             "embeddinggemma-2-text-270m.litertlm",
             164_626_432L,
-            "2d079ee2f6f066b1f368e8d7c819f55214eaef1d0513b312321901f30ab286fb");
+            "2d079ee2f6f066b1f368e8d7c819f55214eaef1d0513b312321901f30ab286fb",
+            null);
+
+    /**
+     * Downloaded in this order. libLiteRt.so is loaded first, as liblitertlm_jni.so links to it.
+     */
+    private static final DownloadFile[] DOWNLOAD_FILES = {LITERT_LIBRARY, LITERT_LM_LIBRARY, MODEL};
+
+    /**
+     * Saved once everything is downloaded. Changes when any download file changes, so an older
+     * download is replaced.
+     */
+    private static final String INSTALL_ID = "embeddinggemma-2-text-270m/litertlm-0.20.1";
+
+    /**
+     * ABIs the LiteRT-LM AAR has native libraries for.
+     */
+    private static final String[] SUPPORTED_ABIS = {"arm64-v8a", "x86_64"};
 
     /**
      * A setting to find. The text is what the model reads, and the key is given back in results.
@@ -149,10 +205,18 @@ final class AssistantLocalModel {
     private static final String MODELS_DIRECTORY = "assistant_models";
     private static final String INDEX_FILE = "assistant_search_index.bin";
     private static final int INDEX_FILE_VERSION = 1;
+    /**
+     * New vectors are saved after this many, so indexing that is cut short does not start over.
+     */
+    private static final int INDEX_SAVE_INTERVAL = 100;
     private static final String PARTIAL_SUFFIX = ".part";
+    /**
+     * Room for the unpacked native libraries and for the phone to keep working.
+     */
     private static final long FREE_SPACE_RESERVE_BYTES = 100L * 1024 * 1024;
     private static final int CONNECT_TIMEOUT_MS = 15_000;
     private static final int READ_TIMEOUT_MS = 30_000;
+    private static final int DOWNLOAD_BUFFER_BYTES = 256 * 1024;
     private static final int MAX_SEARCH_HITS = 20;
 
     // Prompts EmbeddingGemma was trained with for search.
@@ -163,13 +227,10 @@ final class AssistantLocalModel {
     private static final ExecutorService DOWNLOAD_EXECUTOR =
             Executors.newSingleThreadExecutor(runnable -> newDaemonThread(runnable, "assistant-download"));
     /**
-     * Engine creation, indexing and searches run here, one at a time.
+     * Loading the libraries, engine creation, indexing and searches run here, one at a time.
      */
     private static final ExecutorService ENGINE_EXECUTOR =
             Executors.newSingleThreadExecutor(runnable -> newDaemonThread(runnable, "assistant-model"));
-
-    @Nullable
-    private static Boolean runtimeAvailable;
 
     // Download state. Written on the download thread, read on the main thread.
     private static volatile boolean downloading;
@@ -184,8 +245,13 @@ final class AssistantLocalModel {
     private static boolean searchPreparing;
     private static boolean searchFailed;
     private static int searchPreparePercent = -1;
+    /**
+     * Changed by {@link #resetSearch()}, so a preparation started before it is ignored.
+     */
+    private static int searchGeneration;
 
     // Only used on the engine thread.
+    private static boolean runtimeLoaded;
     @Nullable
     private static EmbeddingEngine engine;
     /**
@@ -206,43 +272,58 @@ final class AssistantLocalModel {
     }
 
     /**
-     * @return If the patch added the LiteRT-LM native libraries for this phone's ABI.
+     * @return The ABI of the native libraries to download, or null if LiteRT-LM has none for
+     * this phone.
      */
-    static synchronized boolean isRuntimeAvailable() {
-        if (runtimeAvailable == null) {
-            boolean available;
-            try {
-                System.loadLibrary("litertlm_jni");
-                Engine.Companion.setNativeMinLogSeverity(LogSeverity.ERROR);
-                available = true;
-            } catch (UnsatisfiedLinkError error) {
-                // Patched without the option, or a 32-bit phone.
-                Logger.printInfo(() -> "LiteRT-LM native library is not available");
-                available = false;
+    @Nullable
+    private static String getAbi() {
+        for (String abi : Build.SUPPORTED_ABIS) {
+            for (String supported : SUPPORTED_ABIS) {
+                if (supported.equals(abi)) {
+                    return abi;
+                }
             }
-            runtimeAvailable = available;
         }
-        return runtimeAvailable;
+        return null;
     }
 
     /**
-     * @return If the model is downloaded and checked.
+     * @return If this phone can run the search model.
+     */
+    static boolean isSupported() {
+        return getAbi() != null;
+    }
+
+    /**
+     * @return If everything is downloaded and checked.
      */
     static boolean isModelInstalled(Context context) {
-        if (!MODEL.id.equals(INSTALLED_MODEL.get())) {
+        if (!hasInstalledModelSetting()) {
             return false;
         }
-        File file = getModelFile(context);
-        if (file.length() != MODEL.sizeBytes) {
-            Logger.printInfo(() -> "Downloaded model file is missing: " + file);
-            INSTALLED_MODEL.save("");
-            return false;
+        for (DownloadFile file : DOWNLOAD_FILES) {
+            if (!isFileDone(context, file)) {
+                Logger.printInfo(() -> "Downloaded file is missing: " + file.fileName);
+                INSTALLED_MODEL.save("");
+                return false;
+            }
         }
         return true;
     }
 
     static boolean hasInstalledModelSetting() {
-        return MODEL.id.equals(INSTALLED_MODEL.get());
+        return INSTALL_ID.equals(INSTALLED_MODEL.get());
+    }
+
+    /**
+     * @return Size of everything the download fetches.
+     */
+    static long getDownloadSizeBytes() {
+        long total = 0;
+        for (DownloadFile file : DOWNLOAD_FILES) {
+            total += file.sizeBytes;
+        }
+        return total;
     }
 
     static String formatSize(Context context, long bytes) {
@@ -253,8 +334,17 @@ final class AssistantLocalModel {
         return new File(context.getNoBackupFilesDir(), MODELS_DIRECTORY);
     }
 
-    private static File getModelFile(Context context) {
-        return new File(getModelsDirectory(context), MODEL.fileName);
+    /**
+     * @return The model file, or the native library taken out of an AAR.
+     */
+    private static File getOutputFile(Context context, DownloadFile file) {
+        return new File(getModelsDirectory(context),
+                file.libraryName != null ? file.libraryName : file.fileName);
+    }
+
+    private static boolean isFileDone(Context context, DownloadFile file) {
+        File output = getOutputFile(context, file);
+        return file.isLibrary() ? output.isFile() : output.length() == file.sizeBytes;
     }
 
     private static File getIndexFile(Context context) {
@@ -276,22 +366,23 @@ final class AssistantLocalModel {
     }
 
     /**
-     * @param listener Called on the main thread. Replaces the previous listener.
+     * @param listener Called on the main thread, also after the assistant is closed.
      */
-    static void setDownloadListener(@Nullable DownloadListener listener) {
-        downloadListener = listener;
-    }
-
-    static void startDownload(Context context) {
+    static void startDownload(Context context, DownloadListener listener) {
         if (downloading) {
             return;
         }
+        String abi = getAbi();
+        if (abi == null) {
+            return;
+        }
         Context appContext = context.getApplicationContext();
+        downloadListener = listener;
         downloading = true;
         downloadCancelRequested = false;
         downloadPercent = 0;
         downloadVerifying = false;
-        DOWNLOAD_EXECUTOR.execute(() -> runDownload(appContext));
+        DOWNLOAD_EXECUTOR.execute(() -> runDownload(appContext, abi));
     }
 
     static void cancelDownload() {
@@ -300,10 +391,8 @@ final class AssistantLocalModel {
         }
     }
 
-    private static void runDownload(Context context) {
+    private static void runDownload(Context context, String abi) {
         File directory = getModelsDirectory(context);
-        File partial = new File(directory, MODEL.fileName + PARTIAL_SUFFIX);
-        File target = getModelFile(context);
         String failure;
         try {
             if (!directory.isDirectory() && !directory.mkdirs()) {
@@ -312,45 +401,41 @@ final class AssistantLocalModel {
             deleteOtherFiles(directory);
             deleteWeightCaches(context);
 
-            long downloaded = partial.length();
-            if (downloaded > MODEL.sizeBytes) {
-                deleteFile(partial);
-                downloaded = 0;
+            long remaining = 0;
+            for (DownloadFile file : DOWNLOAD_FILES) {
+                if (!isFileDone(context, file)) {
+                    remaining += file.sizeBytes - getPartialFile(directory, file).length();
+                }
             }
             // LiteRT-LM writes a weight cache about the size of the model to the cache directory
             // the first time the engine starts.
-            long needed = MODEL.sizeBytes - downloaded + MODEL.sizeBytes;
-            if (directory.getUsableSpace() < needed + FREE_SPACE_RESERVE_BYTES) {
-                String size = formatSize(context, needed + FREE_SPACE_RESERVE_BYTES);
+            long needed = remaining + MODEL.sizeBytes + FREE_SPACE_RESERVE_BYTES;
+            if (directory.getUsableSpace() < needed) {
                 finishDownload(String.format(Locale.getDefault(),
-                        str("morphe_settings_assistant_model_no_space"), size));
+                        str("morphe_settings_assistant_model_no_space"), formatSize(context, needed)));
                 return;
             }
 
-            if (downloaded < MODEL.sizeBytes && !downloadRemaining(partial, downloaded)) {
-                deleteFile(partial);
-                finishDownload(null);
-                return;
+            long totalBytes = getDownloadSizeBytes();
+            long doneBytes = 0;
+            for (DownloadFile file : DOWNLOAD_FILES) {
+                if (!isFileDone(context, file)) {
+                    if (!downloadFile(context, directory, file, abi, doneBytes, totalBytes)) {
+                        finishDownload(downloadCancelRequested
+                                ? null
+                                : str("morphe_settings_assistant_model_download_failed"));
+                        return;
+                    }
+                }
+                doneBytes += file.sizeBytes;
             }
 
-            downloadVerifying = true;
-            postDownloadEvent(DownloadListener::onVerifying);
-            String sha256 = sha256(partial);
-            if (!MODEL.sha256.equalsIgnoreCase(sha256)) {
-                Logger.printException(() -> "Downloaded model does not match its checksum: " + sha256);
-                deleteFile(partial);
-                finishDownload(str("morphe_settings_assistant_model_download_failed"));
-                return;
-            }
-            if (!partial.renameTo(target)) {
-                throw new IOException("Could not rename " + partial);
-            }
-            Logger.printInfo(() -> "Downloaded model " + MODEL.id);
-            Utils.runOnMainThread(() -> INSTALLED_MODEL.save(MODEL.id));
+            Logger.printInfo(() -> "Downloaded search model " + INSTALL_ID);
+            Utils.runOnMainThread(() -> INSTALLED_MODEL.save(INSTALL_ID));
             finishDownload("");
             return;
         } catch (IOException ex) {
-            // Network errors are expected. The partial file is kept so the next try resumes.
+            // Network errors are expected. Partial files are kept so the next try resumes.
             Logger.printInfo(() -> "Model download failed", ex);
             failure = str("morphe_settings_assistant_model_download_failed");
         } catch (Exception ex) {
@@ -360,11 +445,57 @@ final class AssistantLocalModel {
         finishDownload(failure);
     }
 
+    private static File getPartialFile(File directory, DownloadFile file) {
+        return new File(directory, file.fileName + PARTIAL_SUFFIX);
+    }
+
+    /**
+     * Downloads and checks one file, and takes the native library out of it if it is an AAR.
+     *
+     * @return False if the user canceled or the file does not match its checksum.
+     */
+    private static boolean downloadFile(Context context, File directory, DownloadFile file,
+                                        String abi, long doneBytes, long totalBytes)
+            throws Exception {
+        File partial = getPartialFile(directory, file);
+        long downloaded = partial.length();
+        if (downloaded > file.sizeBytes) {
+            deleteFile(partial);
+            downloaded = 0;
+        }
+        if (downloaded < file.sizeBytes
+                && !downloadRemaining(file, partial, downloaded, doneBytes, totalBytes)) {
+            deleteFile(partial);
+            return false;
+        }
+
+        if (file == MODEL) {
+            downloadVerifying = true;
+            postDownloadEvent(DownloadListener::onVerifying);
+        }
+        String sha256 = sha256(partial);
+        if (!file.sha256.equalsIgnoreCase(sha256)) {
+            Logger.printException(() -> file.fileName + " does not match its checksum: " + sha256);
+            deleteFile(partial);
+            return false;
+        }
+
+        File output = getOutputFile(context, file);
+        if (file.libraryName != null) {
+            extractLibrary(partial, "jni/" + abi + "/" + file.libraryName, output);
+            deleteFile(partial);
+        } else if (!partial.renameTo(output)) {
+            throw new IOException("Could not rename " + partial);
+        }
+        return true;
+    }
+
     /**
      * @return False if the user canceled.
      */
-    private static boolean downloadRemaining(File partial, long downloaded) throws IOException {
-        HttpURLConnection connection = Requester.openConnection(MODEL.url);
+    private static boolean downloadRemaining(DownloadFile file, File partial, long downloaded,
+                                             long doneBytes, long totalBytes) throws IOException {
+        HttpURLConnection connection = Requester.openConnection(file.url);
         try {
             connection.setConnectTimeout(CONNECT_TIMEOUT_MS);
             connection.setReadTimeout(READ_TIMEOUT_MS);
@@ -379,12 +510,12 @@ final class AssistantLocalModel {
                 append = false;
                 downloaded = 0;
             } else {
-                throw new IOException("Model download response code: " + code);
+                throw new IOException(file.fileName + " download response code: " + code);
             }
 
             try (InputStream in = connection.getInputStream();
                  OutputStream out = new FileOutputStream(partial, append)) {
-                byte[] buffer = new byte[256 * 1024];
+                byte[] buffer = new byte[DOWNLOAD_BUFFER_BYTES];
                 int read;
                 while ((read = in.read(buffer)) != -1) {
                     if (downloadCancelRequested) {
@@ -392,22 +523,48 @@ final class AssistantLocalModel {
                     }
                     out.write(buffer, 0, read);
                     downloaded += read;
-                    if (downloaded > MODEL.sizeBytes) {
-                        throw new IOException("Model download is larger than expected");
+                    if (downloaded > file.sizeBytes) {
+                        throw new IOException(file.fileName + " is larger than expected");
                     }
-                    int percent = (int) (downloaded * 100 / MODEL.sizeBytes);
+                    int percent = (int) ((doneBytes + downloaded) * 100 / totalBytes);
                     if (percent != downloadPercent) {
                         downloadPercent = percent;
                         postDownloadEvent(listener -> listener.onProgress(percent));
                     }
                 }
             }
-            if (downloaded != MODEL.sizeBytes) {
-                throw new IOException("Model download ended early at " + downloaded);
+            if (downloaded != file.sizeBytes) {
+                throw new IOException(file.fileName + " download ended early at " + downloaded);
             }
             return true;
         } finally {
             connection.disconnect();
+        }
+    }
+
+    private static void extractLibrary(File archive, String entryName, File output)
+            throws IOException {
+        File partial = new File(output.getPath() + PARTIAL_SUFFIX);
+        try (ZipFile zip = new ZipFile(archive)) {
+            ZipEntry entry = zip.getEntry(entryName);
+            if (entry == null) {
+                throw new IOException(archive.getName() + " has no " + entryName);
+            }
+            try (InputStream in = zip.getInputStream(entry);
+                 OutputStream out = new FileOutputStream(partial)) {
+                byte[] buffer = new byte[DOWNLOAD_BUFFER_BYTES];
+                int read;
+                while ((read = in.read(buffer)) != -1) {
+                    out.write(buffer, 0, read);
+                }
+            }
+        }
+        // Android 17 and newer refuse to load native libraries from writable files.
+        if (!partial.setReadOnly()) {
+            throw new IOException("Could not make " + partial + " read only");
+        }
+        if (!partial.renameTo(output)) {
+            throw new IOException("Could not rename " + partial);
         }
     }
 
@@ -421,6 +578,7 @@ final class AssistantLocalModel {
             downloadPercent = -1;
             downloadVerifying = false;
             DownloadListener listener = downloadListener;
+            downloadListener = null;
             if (listener == null) {
                 return;
             }
@@ -432,15 +590,11 @@ final class AssistantLocalModel {
         });
     }
 
-    private interface DownloadEvent {
-        void send(DownloadListener listener);
-    }
-
-    private static void postDownloadEvent(DownloadEvent event) {
+    private static void postDownloadEvent(Consumer<DownloadListener> event) {
         Utils.runOnMainThread(() -> {
             DownloadListener listener = downloadListener;
             if (listener != null) {
-                event.send(listener);
+                event.accept(listener);
             }
         });
     }
@@ -448,7 +602,7 @@ final class AssistantLocalModel {
     private static String sha256(File file) throws Exception {
         MessageDigest digest = MessageDigest.getInstance("SHA-256");
         try (InputStream in = new FileInputStream(file)) {
-            byte[] buffer = new byte[1024 * 1024];
+            byte[] buffer = new byte[DOWNLOAD_BUFFER_BYTES];
             int read;
             while ((read = in.read(buffer)) != -1) {
                 digest.update(buffer, 0, read);
@@ -462,16 +616,20 @@ final class AssistantLocalModel {
     }
 
     /**
-     * Deletes files of other models, such as an older version of the model.
+     * Deletes files that are not part of the current download, such as an older model.
      */
     private static void deleteOtherFiles(File directory) {
         File[] files = directory.listFiles();
         if (files == null) {
             return;
         }
+        Set<String> keep = new HashSet<>();
+        for (DownloadFile file : DOWNLOAD_FILES) {
+            keep.add(file.fileName + PARTIAL_SUFFIX);
+            keep.add(file.libraryName != null ? file.libraryName : file.fileName);
+        }
         for (File file : files) {
-            String name = file.getName();
-            if (!name.equals(MODEL.fileName) && !name.equals(MODEL.fileName + PARTIAL_SUFFIX)) {
+            if (!keep.contains(file.getName())) {
                 deleteFile(file);
             }
         }
@@ -500,7 +658,8 @@ final class AssistantLocalModel {
     }
 
     /**
-     * Closes the engine and deletes the downloaded model and the search index.
+     * Closes the engine and deletes the downloaded files and the search index.
+     * Native libraries that are loaded stay loaded until the app restarts.
      */
     static void deleteModel(Context context) {
         INSTALLED_MODEL.save("");
@@ -517,10 +676,6 @@ final class AssistantLocalModel {
                 return;
             }
             for (File file : files) {
-                // A download that is still running writes its partial file and removes it itself.
-                if (downloading && file.getName().equals(MODEL.fileName + PARTIAL_SUFFIX)) {
-                    continue;
-                }
                 deleteFile(file);
             }
         });
@@ -559,6 +714,7 @@ final class AssistantLocalModel {
      * Forgets the search state, so the next {@link #prepareSearch} starts over.
      */
     static void resetSearch() {
+        searchGeneration++;
         searchReady = false;
         searchPreparing = false;
         searchFailed = false;
@@ -574,29 +730,38 @@ final class AssistantLocalModel {
      */
     static void prepareSearch(Context context, List<SearchDocument> documents,
                               PrepareListener listener) {
-        if (!isRuntimeAvailable() || !isModelInstalled(context)) {
+        if (!isModelInstalled(context)) {
             listener.onFailed();
             return;
         }
         searchPreparing = true;
-        String modelPath = getModelFile(context).getPath();
+        final int generation = searchGeneration;
+        File directory = getModelsDirectory(context);
+        String modelPath = getOutputFile(context, MODEL).getPath();
         String cacheDir = context.getCacheDir().getPath();
         File indexFile = getIndexFile(context);
         ENGINE_EXECUTOR.execute(() -> {
             boolean ready;
             try {
+                loadRuntime(directory);
                 buildIndex(modelPath, cacheDir, indexFile, documents, percent ->
                         Utils.runOnMainThread(() -> {
-                            searchPreparePercent = percent;
-                            listener.onProgress(percent);
+                            if (generation == searchGeneration) {
+                                searchPreparePercent = percent;
+                                listener.onProgress(percent);
+                            }
                         }));
                 ready = true;
-            } catch (Exception ex) {
+            } catch (Throwable ex) {
                 Logger.printException(() -> "prepareSearch failure", ex);
                 ready = false;
             }
             final boolean searchIsReady = ready;
             Utils.runOnMainThread(() -> {
+                if (generation != searchGeneration) {
+                    Logger.printDebug(() -> "Search was reset while it was prepared");
+                    return;
+                }
                 searchPreparing = false;
                 searchPreparePercent = -1;
                 searchReady = searchIsReady;
@@ -610,12 +775,22 @@ final class AssistantLocalModel {
         });
     }
 
-    private interface ProgressCallback {
-        void onProgress(int percent);
+    /**
+     * Loads the downloaded native libraries. LiteRT-LM then finds its library loaded and does
+     * not look for it in the app.
+     */
+    private static void loadRuntime(File directory) {
+        if (runtimeLoaded) {
+            return;
+        }
+        System.load(new File(directory, LITERT_LIBRARY.libraryName).getPath());
+        System.load(new File(directory, LITERT_LM_LIBRARY.libraryName).getPath());
+        Engine.Companion.setNativeMinLogSeverity(LogSeverity.ERROR);
+        runtimeLoaded = true;
     }
 
     private static void buildIndex(String modelPath, String cacheDir, File indexFile,
-                                   List<SearchDocument> documents, ProgressCallback progress)
+                                   List<SearchDocument> documents, IntConsumer progress)
             throws IOException {
         EmbeddingEngine current = getEngine(modelPath, cacheDir);
         Map<String, float[]> known = vectorsByText;
@@ -639,7 +814,10 @@ final class AssistantLocalModel {
                 int percent = (i + 1) * 100 / missing.size();
                 if (percent != lastPercent) {
                     lastPercent = percent;
-                    progress.onProgress(percent);
+                    progress.accept(percent);
+                }
+                if ((i + 1) % INDEX_SAVE_INTERVAL == 0 && i + 1 < missing.size()) {
+                    writeIndexFile(indexFile, known);
                 }
             }
             Logger.printDebug(() -> "Indexed " + missing.size() + " settings in "
@@ -776,7 +954,7 @@ final class AssistantLocalModel {
         Map<String, float[]> vectors = new HashMap<>();
         try (DataInputStream in = new DataInputStream(
                 new BufferedInputStream(new FileInputStream(file)))) {
-            if (in.readInt() != INDEX_FILE_VERSION || !MODEL.id.equals(in.readUTF())) {
+            if (in.readInt() != INDEX_FILE_VERSION || !MODEL.fileName.equals(in.readUTF())) {
                 Logger.printInfo(() -> "Search index is from another version, rebuilding it");
                 return vectors;
             }
@@ -803,7 +981,7 @@ final class AssistantLocalModel {
         try (DataOutputStream out = new DataOutputStream(
                 new BufferedOutputStream(new FileOutputStream(partial)))) {
             out.writeInt(INDEX_FILE_VERSION);
-            out.writeUTF(MODEL.id);
+            out.writeUTF(MODEL.fileName);
             out.writeInt(vectors.size());
             for (Map.Entry<String, float[]> entry : vectors.entrySet()) {
                 out.writeUTF(entry.getKey());
