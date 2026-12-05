@@ -48,7 +48,7 @@ public final class SettingsAssistant {
      * or until this many searches used AI.
      */
     private static final long GUIDE_DURATION_MS = 2 * 24 * 60 * 60 * 1000L;
-    private static final int GUIDE_SEARCHES = 5;
+    private static final int GUIDE_SEARCHES = 20;
 
     /**
      * Set if the user removed or canceled the download, so it is not downloaded by itself again.
@@ -180,6 +180,7 @@ public final class SettingsAssistant {
             if (AssistantLocalModel.hasInstalledModelSetting()) {
                 AssistantLocalModel.deleteModel(activity);
             }
+            resetGuide();
         }
     }
 
@@ -398,7 +399,7 @@ public final class SettingsAssistant {
      * starts them.
      */
     static boolean isGuidePeriod() {
-        if (SharedSettings.SETTINGS_AI_SEARCH_GUIDE_DONE.get()) {
+        if (!isEnabled() || SharedSettings.SETTINGS_AI_SEARCH_GUIDE_DONE.get()) {
             return false;
         }
         long firstShown = GUIDE_FIRST_SHOWN.get();
@@ -412,6 +413,15 @@ public final class SettingsAssistant {
             return false;
         }
         return true;
+    }
+
+    /**
+     * Shows the guide again for its full time once AI search is turned back on.
+     */
+    private static void resetGuide() {
+        SharedSettings.SETTINGS_AI_SEARCH_GUIDE_DONE.resetToDefault();
+        GUIDE_FIRST_SHOWN.resetToDefault();
+        AI_SEARCH_COUNT.resetToDefault();
     }
 
     static void onAiSearchDone() {
