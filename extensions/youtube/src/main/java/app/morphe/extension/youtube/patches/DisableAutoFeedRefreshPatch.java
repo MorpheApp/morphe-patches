@@ -12,6 +12,7 @@ import android.os.SystemClock;
 import androidx.annotation.Nullable;
 
 import java.lang.ref.WeakReference;
+import java.util.ArrayList;
 import java.util.List;
 import java.util.concurrent.TimeUnit;
 
@@ -31,6 +32,8 @@ public class DisableAutoFeedRefreshPatch {
         void patch_replace(int containerId, Object fragment, @Nullable String tag);
 
         void patch_hide(Object fragment);
+
+        void patch_remove(Object fragment);
 
         void patch_show(Object fragment);
 
@@ -71,6 +74,12 @@ public class DisableAutoFeedRefreshPatch {
     public interface ShortsPaneFragment {
     }
 
+    /**
+     * Page of the search results.
+     */
+    public interface SearchResultsPaneFragment {
+    }
+
     private static final long DELAY_MILLIS = TimeUnit.DAYS.toMillis(365);
 
     private static final String HOME_BROWSE_ID = "FEwhat_to_watch";
@@ -86,10 +95,22 @@ public class DisableAutoFeedRefreshPatch {
     private static WeakReference<Object> shownPageEntryRef = new WeakReference<>(null);
 
     /**
-     * Watch history hidden under the Shorts player, and its back stack entry.
+     * Page hidden under the page opened from it, and its back stack entry.
      */
-    private static WeakReference<Object> hiddenPageRef = new WeakReference<>(null);
-    private static WeakReference<Object> hiddenPageEntryRef = new WeakReference<>(null);
+    private static final class HiddenPage {
+        final WeakReference<Object> pageRef;
+        final WeakReference<Object> entryRef;
+
+        HiddenPage(Object page, Object entry) {
+            pageRef = new WeakReference<>(page);
+            entryRef = new WeakReference<>(entry);
+        }
+    }
+
+    /**
+     * Pages hidden under the page shown, from the first page hidden to the last.
+     */
+    private static final List<HiddenPage> hiddenPages = new ArrayList<>();
 
     /**
      * Injection point.
@@ -124,18 +145,40 @@ public class DisableAutoFeedRefreshPatch {
     public static Object showPage(Object transactionObject, int containerId, Object page,
                                   @Nullable String tag, Object navigator) {
         Object entry = null;
-        if (Settings.DISABLE_AUTO_FEED_REFRESH.get()) {
-            try {
-                List<?> backStack = ((FragmentNavigator) navigator).patch_getBackStack();
-                if (!backStack.isEmpty()) {
-                    entry = backStack.get(backStack.size() - 1);
-                }
-            } catch (Exception ex) {
-                Logger.printException(() -> "showPage failure", ex);
+        List<?> backStack = null;
+        try {
+            backStack = ((FragmentNavigator) navigator).patch_getBackStack();
+            if (!backStack.isEmpty()) {
+                entry = backStack.get(backStack.size() - 1);
             }
+        } catch (Exception ex) {
+            Logger.printException(() -> "showPage failure", ex);
         }
 
-        return showPageOfEntry((FragmentTransaction) transactionObject, containerId, page, tag, entry, false);
+        return showPageOfEntry((FragmentTransaction) transactionObject, containerId, page, tag, entry, backStack);
+    }
+
+    /**
+     * Fragment navigator of the next page shown with {@link #showPage(Object, int, Object)}.
+     */
+    private static WeakReference<Object> navigatorRef = new WeakReference<>(null);
+
+    /**
+     * Injection point. Called when the method that calls {@link #showPage(Object, int, Object)}
+     * gets the fragment manager of the transaction from the navigator.
+     */
+    public static void setNavigator(Object navigator) {
+        navigatorRef = new WeakReference<>(navigator);
+    }
+
+    /**
+     * Injection point. Same as {@link #showPage(Object, int, Object, String, Object)}, before 21.30,
+     * when the fragment navigator shows the pages with a transaction call without a tag.
+     */
+    public static Object showPage(Object transactionObject, int containerId, Object page) {
+        Object navigator = navigatorRef.get();
+        navigatorRef = new WeakReference<>(null);
+        return showPage(transactionObject, containerId, page, null, navigator);
     }
 
     /**
@@ -156,78 +199,138 @@ public class DisableAutoFeedRefreshPatch {
     public static Object showPane(Object transactionObject, int containerId, Object page, @Nullable String tag) {
         Object entry = paneEntryRef.get();
         paneEntryRef = new WeakReference<>(null);
-        return showPageOfEntry((FragmentTransaction) transactionObject, containerId, page, tag, entry, true);
+        return showPageOfEntry((FragmentTransaction) transactionObject, containerId, page, tag, entry, null);
     }
 
     /**
-     * A page is rebuilt when it is shown again, and the watch history is also loaded again.
-     * The Shorts player is instead shown over the watch history, that is only hidden,
-     * and going back shows the same watch history again.
+     * A page is rebuilt when it is shown again, which takes long and loses its scroll position.
+     * Home, Subscriptions and the search results are instead only hidden under the page opened from them,
+     * and the watch history under the Shorts player, and going back shows the same page again.
+     * The pages opened from them replace each other above them.
      *
-     * @param entry         Back stack entry of the page, that tells when the page hidden under
-     *                      the Shorts player is shown again.
-     * @param paneNavigator If the pane navigator shows the page, otherwise the fragment navigator.
+     * @param entry     Back stack entry of the page, that tells when a hidden page is shown again.
+     * @param backStack Back stack entries of the fragment navigator, that tell which hidden pages can still
+     *                  be shown again, or null if the pane navigator shows the page. The pane navigator does not
+     *                  give its back stack, so it keeps only the last page hidden, which every other page replaces.
      * @return The page shown.
      */
     private static Object showPageOfEntry(FragmentTransaction transaction, int containerId, Object page,
-                                          @Nullable String tag, @Nullable Object entry, boolean paneNavigator) {
-        if (!Settings.DISABLE_AUTO_FEED_REFRESH.get()) {
-            transaction.patch_replace(containerId, page, tag);
-            return page;
-        }
-
-        Object hiddenPage = hiddenPageRef.get();
-        Object hiddenPageEntry = hiddenPageEntryRef.get();
-        hiddenPageRef = new WeakReference<>(null);
-        hiddenPageEntryRef = new WeakReference<>(null);
+                                          @Nullable String tag, @Nullable Object entry, @Nullable List<?> backStack) {
         Object shownPage = shownPageRef.get();
-        boolean showHiddenPage = false;
-        boolean hideShownPage = false;
+        Object shownPageEntry = shownPageEntryRef.get();
+        Object pageShown = page;
+        String action;
         try {
-            // The fragment manager check skips pages of an activity that was recreated.
-            showHiddenPage = entry != null && hiddenPage != null && entry == hiddenPageEntry
-                    && transaction.patch_isAddedToManager(hiddenPage);
-            hideShownPage = !showHiddenPage && entry != null && page instanceof ShortsPaneFragment
-                    && shownPage instanceof NavigationBar.BrowsePage browsePage
-                    && HISTORY_BROWSE_ID.equals(browsePage.patch_getBrowseId())
-                    && transaction.patch_isAddedToManager(shownPage);
+            // The fragment manager check skips the pages of an activity that was recreated.
+            // A hidden page whose entry left the back stack can no longer be shown again.
+            for (int i = hiddenPages.size() - 1; i >= 0; i--) {
+                HiddenPage hidden = hiddenPages.get(i);
+                Object hiddenPage = hidden.pageRef.get();
+                if (hiddenPage == null || !transaction.patch_isAddedToManager(hiddenPage)) {
+                    hiddenPages.remove(i);
+                    continue;
+                }
+                if (backStack != null) {
+                    Object hiddenEntry = hidden.entryRef.get();
+                    boolean inBackStack = false;
+                    for (Object backStackEntry : backStack) {
+                        if (backStackEntry == hiddenEntry) {
+                            inBackStack = true;
+                            break;
+                        }
+                    }
+                    if (!inBackStack) {
+                        transaction.patch_remove(hiddenPage);
+                        hiddenPages.remove(i);
+                    }
+                }
+            }
+
+            int hiddenIndex = -1;
+            for (int i = 0; entry != null && i < hiddenPages.size(); i++) {
+                if (hiddenPages.get(i).entryRef.get() == entry) {
+                    hiddenIndex = i;
+                    break;
+                }
+            }
+
+            final boolean shownPageAdded = shownPage != null && transaction.patch_isAddedToManager(shownPage);
+            final boolean keepShownPage = entry != null && shownPageEntry != null && shownPageAdded
+                    && (isKeptBrowsePage(shownPage, HOME_BROWSE_ID)
+                    || isKeptBrowsePage(shownPage, SUBSCRIPTIONS_BROWSE_ID)
+                    || shownPage instanceof SearchResultsPaneFragment
+                    || (page instanceof ShortsPaneFragment && isKeptBrowsePage(shownPage, HISTORY_BROWSE_ID)));
+
+            if (hiddenIndex >= 0) {
+                // The pages hidden after it were opened from it.
+                for (int i = hiddenPages.size() - 1; i > hiddenIndex; i--) {
+                    Object hiddenPage = hiddenPages.remove(i).pageRef.get();
+                    if (hiddenPage != null) {
+                        transaction.patch_remove(hiddenPage);
+                    }
+                }
+                pageShown = hiddenPages.remove(hiddenIndex).pageRef.get();
+                if (shownPageAdded && shownPage != pageShown) {
+                    transaction.patch_remove(shownPage);
+                }
+                transaction.patch_show(pageShown);
+                transaction.patch_runOnCommit(((PaneFragment) pageShown)::patch_onShown);
+                action = "Showing the hidden page again";
+            } else if (keepShownPage) {
+                if (backStack == null) {
+                    for (HiddenPage hidden : hiddenPages) {
+                        Object hiddenPage = hidden.pageRef.get();
+                        if (hiddenPage != null) {
+                            transaction.patch_remove(hiddenPage);
+                        }
+                    }
+                    hiddenPages.clear();
+                }
+                transaction.patch_hide(shownPage);
+                transaction.patch_add(containerId, page, tag);
+                hiddenPages.add(new HiddenPage(shownPage, shownPageEntry));
+                action = "Hiding the previous page under the page";
+            } else if (backStack != null && !hiddenPages.isEmpty()) {
+                // Replacing the page would also remove the hidden pages.
+                if (shownPageAdded) {
+                    transaction.patch_remove(shownPage);
+                }
+                transaction.patch_add(containerId, page, tag);
+                action = "Replacing the page above the hidden pages";
+            } else {
+                transaction.patch_replace(containerId, page, tag);
+                hiddenPages.clear();
+                action = "Replacing the page";
+            }
         } catch (Exception ex) {
             Logger.printException(() -> "showPageOfEntry failure", ex);
-        }
-
-        final String action;
-        if (showHiddenPage) {
-            // Replacing with a page that is already added keeps it, and removes the Shorts player.
-            page = hiddenPage;
+            // Replacing removes every other page, so the page is shown as usual.
+            pageShown = page;
             transaction.patch_replace(containerId, page, tag);
-            transaction.patch_show(page);
-            transaction.patch_runOnCommit(((PaneFragment) page)::patch_onShown);
-            action = "Showing the hidden page again";
-        } else if (hideShownPage) {
-            transaction.patch_hide(shownPage);
-            transaction.patch_add(containerId, page, tag);
-            hiddenPageRef = new WeakReference<>(shownPage);
-            hiddenPageEntryRef = shownPageEntryRef;
-            action = "Hiding the watch history under the Shorts player";
-        } else {
-            transaction.patch_replace(containerId, page, tag);
-            action = "Replacing the page";
+            hiddenPages.clear();
+            action = "Replacing the page after a failure";
         }
 
         if (Logger.isDebugEnabled()) {
-            final Object shownPageFinal = page;
-            Logger.printDebug(() -> action + " (" + (paneNavigator ? "pane" : "fragment") + " navigator): "
-                    + getPageName(shownPageFinal) + ", previous page: " + getPageName(shownPage)
-                    + ", hidden page: " + getPageName(hiddenPage) + ", entry: " + (entry != null));
+            final Object pageShownFinal = pageShown;
+            final String actionFinal = action;
+            final int hiddenCount = hiddenPages.size();
+            Logger.printDebug(() -> actionFinal + " (" + (backStack == null ? "pane" : "fragment") + " navigator): "
+                    + getPageName(pageShownFinal) + ", previous page: " + getPageName(shownPage)
+                    + ", hidden pages: " + hiddenCount + ", entry: " + (entry != null));
             // The time until the transaction is executed tells if showing the page is slow.
             final long startTime = SystemClock.uptimeMillis();
             transaction.patch_runOnCommit(() -> Logger.printDebug(() -> "Page transaction executed after: "
                     + (SystemClock.uptimeMillis() - startTime) + "ms"));
         }
 
-        shownPageRef = new WeakReference<>(page);
+        shownPageRef = new WeakReference<>(pageShown);
         shownPageEntryRef = new WeakReference<>(entry);
-        return page;
+        return pageShown;
+    }
+
+    private static boolean isKeptBrowsePage(Object page, String browseId) {
+        return page instanceof NavigationBar.BrowsePage browsePage && browseId.equals(browsePage.patch_getBrowseId());
     }
 
     /**

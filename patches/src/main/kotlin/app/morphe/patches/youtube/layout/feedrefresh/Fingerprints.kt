@@ -86,6 +86,13 @@ internal object FragmentTransactionShowFingerprint : Fingerprint(
     )
 )
 
+internal object FragmentTransactionRemoveFingerprint : Fingerprint(
+    returnType = "V",
+    filters = listOf(
+        string("Cannot remove Fragment attached to a different FragmentManager. Fragment ")
+    )
+)
+
 /**
  * Adds an operation of a fragment to a fragment transaction, such as add or replace.
  */
@@ -140,6 +147,23 @@ internal fun fragmentNavigatorShowPageFingerprint(fragmentType: String) = Finger
 )
 
 /**
+ * Before 21.30, shows a page of the navigation with a replace call without a tag, in a transaction
+ * of the fragment manager that it gets from the navigator. Before 21.07, this is a lambda.
+ */
+internal fun fragmentNavigatorShowPageLegacyFingerprint(fragmentManagerType: String, fragmentType: String) =
+    Fingerprint(
+        filters = listOf(
+            methodCall(returnType = fragmentManagerType, parameters = listOf()),
+            methodCall(
+                parameters = listOf("I", fragmentType),
+                returnType = "V",
+                location = InstructionLocation.MatchAfterWithin(20)
+            ),
+            string("FragmentNavigator.save() was not followed by a push() or restore().")
+        )
+    )
+
+/**
  * Shows a page of the pane navigator in place of the current page, which the pane navigator
  * does in place of the fragment navigator on some app versions, such as 21.30.
  * The first parameter is the descriptor of the page in the back stack.
@@ -158,11 +182,20 @@ internal fun paneNavigatorShowPaneFingerprint(fragmentType: String) = Fingerprin
  */
 internal fun paneNavigatorShowPaneWithEndpointFingerprint(fragmentType: String) = Fingerprint(
     returnType = "V",
-    parameters = listOf("L", "L", "Ljava/lang/Object;", "Ljava/lang/String;", "Z", "Z", "L", "Lj$/util/Optional;"),
     filters = listOf(
         string("PaneFragment"),
         fragmentTransactionReplaceCall(fragmentType)
-    )
+    ),
+    // The parameters are the descriptor of the page, its saved state, the endpoint, the tag, two flags
+    // and the command, and on some app versions also an optional value at the end.
+    custom = { method, _ ->
+        val parameters = method.parameterTypes
+        parameters.size in 7..8 &&
+                parameters[2] == "Ljava/lang/Object;" &&
+                parameters[3] == "Ljava/lang/String;" &&
+                parameters[4] == "Z" &&
+                parameters[5] == "Z"
+    }
 )
 
 /**
@@ -191,14 +224,40 @@ internal fun fragmentNavigatorBackStackFingerprint(navigatorType: String, fragme
 )
 
 /**
+ * Before 21.30, the back stack of the navigator is read to find the last entry, before the page is shown.
+ */
+internal fun fragmentNavigatorBackStackLegacyFingerprint(
+    showPageClassType: String,
+    showPageMethodName: String,
+    navigatorType: String
+) = Fingerprint(
+    definingClass = showPageClassType,
+    name = showPageMethodName,
+    filters = listOf(
+        fieldAccess(opcode = Opcode.IGET_OBJECT, type = navigatorType),
+        fieldAccess(
+            opcode = Opcode.IGET_OBJECT,
+            definingClass = navigatorType,
+            type = "Ljava/lang/Object;",
+            location = InstructionLocation.MatchAfterImmediately()
+        ),
+        opcode(Opcode.CHECK_CAST, location = InstructionLocation.MatchAfterImmediately()),
+        methodCall(
+            returnType = "Ljava/lang/Object;",
+            parameters = listOf(),
+            location = InstructionLocation.MatchAfterImmediately()
+        )
+    )
+)
+
+/**
  * Base fragment of the pages.
  */
 internal object PaneFragmentSaveInstanceStateFingerprint : Fingerprint(
     returnType = "V",
     parameters = listOf("Landroid/os/Bundle;"),
     filters = listOf(
-        string("PANE_STATE_HOLDER_KEY"),
-        string("PaneFragment.RETAINED_STATE_INDEX_KEY")
+        string("[TransactionTooLargeHandler] fragment bundle exceeds MAX_PARCEL_SIZE, clearing. Size (bytes): ")
     )
 )
 
@@ -232,6 +291,78 @@ internal fun paneFragmentOnStartFingerprint(paneFragmentType: String) = Fingerpr
             opcode = Opcode.INVOKE_INTERFACE,
             parameters = listOf(paneFragmentType),
             returnType = "V",
+            location = InstructionLocation.MatchAfterImmediately()
+        )
+    )
+)
+
+/**
+ * Before 20.51, when the page starts, it updates the page style if it has a page style provider.
+ */
+internal fun paneFragmentOnStartBefore2051Fingerprint(paneFragmentType: String) = Fingerprint(
+    definingClass = paneFragmentType,
+    returnType = "V",
+    parameters = listOf(),
+    filters = listOf(
+        methodCall(definingClass = "this", returnType = "Z", parameters = listOf()),
+        opcode(Opcode.MOVE_RESULT, location = InstructionLocation.MatchAfterImmediately()),
+        opcode(Opcode.IF_EQZ, location = InstructionLocation.MatchAfterImmediately()),
+        fieldAccess(
+            opcode = Opcode.IGET_OBJECT,
+            definingClass = "this",
+            location = InstructionLocation.MatchAfterImmediately()
+        ),
+        methodCall(
+            opcode = Opcode.INVOKE_INTERFACE,
+            returnType = "Ljava/lang/Object;",
+            parameters = listOf(),
+            location = InstructionLocation.MatchAfterImmediately()
+        ),
+        opcode(Opcode.MOVE_RESULT_OBJECT, location = InstructionLocation.MatchAfterImmediately()),
+        methodCall(
+            opcode = Opcode.INVOKE_VIRTUAL,
+            parameters = listOf(),
+            location = InstructionLocation.MatchAfterImmediately()
+        ),
+        opcode(Opcode.MOVE_RESULT_OBJECT, location = InstructionLocation.MatchAfterImmediately()),
+        methodCall(
+            opcode = Opcode.INVOKE_INTERFACE,
+            returnType = "V",
+            location = InstructionLocation.MatchAfterImmediately()
+        )
+    )
+)
+
+/**
+ * Before 20.51, when the page resumes, it tells the listeners of the navigator that it is the current page,
+ * unless it is the Shorts player.
+ */
+internal fun paneFragmentOnResumeBefore2051Fingerprint(paneFragmentType: String) = Fingerprint(
+    definingClass = paneFragmentType,
+    returnType = "V",
+    parameters = listOf(),
+    filters = listOf(
+        string("reel_watch_pager_fragment"),
+        // The navigator.
+        fieldAccess(
+            opcode = Opcode.IGET_OBJECT,
+            definingClass = "this",
+            location = InstructionLocation.MatchAfterWithin(5)
+        ),
+        // The listeners of the current page.
+        fieldAccess(opcode = Opcode.IGET_OBJECT, location = InstructionLocation.MatchAfterImmediately()),
+        methodCall(
+            opcode = Opcode.INVOKE_VIRTUAL,
+            returnType = "V",
+            parameters = listOf("Ljava/lang/Object;"),
+            location = InstructionLocation.MatchAfterImmediately()
+        ),
+        // The observers of the current page.
+        fieldAccess(opcode = Opcode.IGET_OBJECT, location = InstructionLocation.MatchAfterImmediately()),
+        methodCall(
+            opcode = Opcode.INVOKE_VIRTUAL,
+            returnType = "V",
+            parameters = listOf("Ljava/lang/Object;"),
             location = InstructionLocation.MatchAfterImmediately()
         )
     )
@@ -291,5 +422,16 @@ internal object ShortsPaneFragmentOnCreateViewFingerprint : Fingerprint(
     parameters = listOf("Landroid/view/LayoutInflater;", "Landroid/view/ViewGroup;", "Landroid/os/Bundle;"),
     filters = listOf(
         string("r_pfcv")
+    )
+)
+
+/**
+ * Page of the search results.
+ */
+internal object SearchResultsPaneFragmentOnCreateViewFingerprint : Fingerprint(
+    returnType = "Landroid/view/View;",
+    parameters = listOf("Landroid/view/LayoutInflater;", "Landroid/view/ViewGroup;", "Landroid/os/Bundle;"),
+    filters = listOf(
+        string("search_cache_key")
     )
 )
