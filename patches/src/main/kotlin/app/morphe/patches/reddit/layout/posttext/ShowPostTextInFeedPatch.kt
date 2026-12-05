@@ -16,7 +16,9 @@ import app.morphe.patches.reddit.layout.flair.FeedPostSectionConstructorFingerpr
 import app.morphe.patches.reddit.layout.flair.FeedPostSectionMapperFingerprint
 import app.morphe.patches.reddit.layout.flair.FeedPostSectionToStringFingerprint
 import app.morphe.patches.reddit.layout.flair.PostFlairsElementMapperFingerprint
+import app.morphe.patches.reddit.layout.keywordfilter.FeedElementGetLinkIdFingerprint
 import app.morphe.patches.reddit.layout.keywordfilter.PreviewTextElementConstructorFingerprint
+import app.morphe.patches.reddit.misc.compose.composePatch
 import app.morphe.patches.reddit.misc.settings.settingsPatch
 import app.morphe.patches.reddit.misc.version.is_2026_24_0_or_greater
 import app.morphe.patches.reddit.misc.version.versionCheckPatch
@@ -32,6 +34,8 @@ private const val EXTENSION_CLASS =
     "Lapp/morphe/extension/reddit/patches/ShowPostTextInFeedPatch;"
 private const val POST_SECTION_INTERFACE =
     $$"Lapp/morphe/extension/reddit/patches/ShowPostTextInFeedPatch$PostSection;"
+private const val PREVIEW_TEXT_SECTION_INTERFACE =
+    $$"Lapp/morphe/extension/reddit/patches/ShowPostTextInFeedPatch$PreviewTextSection;"
 
 /**
  * Register of the new preview text element. Its constructor arguments follow it, so the arguments
@@ -48,7 +52,7 @@ val showPostTextInFeedPatch = patch(
 ) {
     compatibleWith(COMPATIBILITY_REDDIT)
 
-    dependsOn(settingsPatch, versionCheckPatch)
+    dependsOn(settingsPatch, versionCheckPatch, composePatch)
 
     execute {
         if (!is_2026_24_0_or_greater) {
@@ -239,6 +243,39 @@ val showPostTextInFeedPatch = patch(
                     invoke-static/range { v$sectionRegister .. v$sectionRegister }, $EXTENSION_CLASS->showPostText(Ljava/lang/Object;)Ljava/lang/Object;
                     move-result-object v$sectionRegister
                     check-cast v$sectionRegister, $feedPostType
+                """
+            )
+        }
+
+        //
+        // Add space between the media and the added text. Reddit copies the preview text element
+        // when a post is read or translated, but keeps its link id, which tells the added texts apart.
+        //
+
+        PreviewTextSectionToStringFingerprint.classDef.addPatchInterface(
+            PREVIEW_TEXT_SECTION_INTERFACE,
+            "patch_getPreviewTextLinkId",
+            """
+                iget-object v0, p0, ${PreviewTextSectionConstructorFingerprint.instructionMatches.first().fieldReference}
+                invoke-virtual { v0 }, ${FeedElementGetLinkIdFingerprint.originalMethod}
+                move-result-object v0
+                return-object v0
+            """
+        )
+
+        PreviewTextSectionContentFingerprint.let {
+            val modifierType = it.instructionMatches[1].methodReference.returnType
+            val moveResultMatch = it.instructionMatches[2]
+            val modifierRegister = moveResultMatch.getInstruction<OneRegisterInstruction>().registerA
+
+            it.method.addInstructions(
+                moveResultMatch.index + 1,
+                """
+                    move-object/from16 t0, p0
+                    move-object/from16 t1, v$modifierRegister
+                    invoke-static { t0, t1 }, $EXTENSION_CLASS->addPostTextTopPadding(Ljava/lang/Object;Ljava/lang/Object;)Ljava/lang/Object;
+                    move-result-object v$modifierRegister
+                    check-cast v$modifierRegister, $modifierType
                 """
             )
         }

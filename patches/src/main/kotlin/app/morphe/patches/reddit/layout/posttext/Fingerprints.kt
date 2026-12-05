@@ -8,8 +8,14 @@
 package app.morphe.patches.reddit.layout.posttext
 
 import app.morphe.patcher.Fingerprint
+import app.morphe.patcher.InstructionLocation.MatchAfterImmediately
+import app.morphe.patcher.InstructionLocation.MatchAfterWithin
+import app.morphe.patcher.fieldAccess
+import app.morphe.patcher.methodCall
+import app.morphe.patcher.opcode
 import app.morphe.patcher.string
 import app.morphe.patches.reddit.layout.keywordfilter.PreviewTextElementConstructorFingerprint
+import com.android.tools.smali.dexlib2.Opcode
 
 /**
  * Section that shows the preview text of text posts.
@@ -26,7 +32,33 @@ internal object PreviewTextSectionToStringFingerprint : Fingerprint(
 internal object PreviewTextSectionConstructorFingerprint : Fingerprint(
     classFingerprint = PreviewTextSectionToStringFingerprint,
     name = "<init>",
-    parameters = { listOf(PreviewTextElementConstructorFingerprint.originalClassDef.type) }
+    parameters = { listOf(PreviewTextElementConstructorFingerprint.originalClassDef.type) },
+    filters = listOf(
+        // Preview text element.
+        fieldAccess(
+            opcode = Opcode.IPUT_OBJECT,
+            definingClass = "this"
+        )
+    )
+)
+
+/**
+ * Shows the preview text section. The text is padded at the sides and below,
+ * but not above, as in text posts it follows the title.
+ */
+internal object PreviewTextSectionContentFingerprint : Fingerprint(
+    classFingerprint = PreviewTextSectionToStringFingerprint,
+    returnType = "V",
+    filters = listOf(
+        // Test tag of the text modifier, which returns the modifier.
+        string("post_preview_text"),
+        methodCall(
+            parameters = listOf("L", "Ljava/lang/String;"),
+            returnType = "L",
+            location = MatchAfterWithin(3)
+        ),
+        opcode(Opcode.MOVE_RESULT_OBJECT, MatchAfterImmediately())
+    )
 )
 
 /**

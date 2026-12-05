@@ -12,9 +12,11 @@ import androidx.annotation.Nullable;
 import com.reddit.domain.model.Link;
 
 import java.lang.ref.WeakReference;
+import java.util.Collections;
 import java.util.LinkedHashMap;
 import java.util.List;
 import java.util.Map;
+import java.util.Set;
 import java.util.concurrent.ConcurrentHashMap;
 import java.util.concurrent.ConcurrentMap;
 import java.util.concurrent.CopyOnWriteArrayList;
@@ -22,6 +24,7 @@ import java.util.regex.Matcher;
 import java.util.regex.Pattern;
 
 import app.morphe.extension.reddit.settings.Settings;
+import app.morphe.extension.reddit.utils.ComposeUtils;
 import app.morphe.extension.shared.Logger;
 
 /**
@@ -56,6 +59,13 @@ public final class ShowPostTextInFeedPatch {
          *         or already shows a text.
          */
         boolean patch_addPostText(String text, int maxLines);
+    }
+
+    /**
+     * Added to Reddit's preview text section during patching.
+     */
+    public interface PreviewTextSection {
+        String patch_getPreviewTextLinkId();
     }
 
     /**
@@ -104,6 +114,11 @@ public final class ShowPostTextInFeedPatch {
     private static final int MAX_LINES = 20;
 
     /**
+     * Space between the media and the added text, in dp.
+     */
+    private static final float POST_TEXT_TOP_PADDING_DP = 6;
+
+    /**
      * Post text by post id, most recently used last.
      */
     private static final Map<String, PostText> TEXTS = new LinkedHashMap<>(MAX_POSTS, 0.75f, true) {
@@ -112,6 +127,17 @@ public final class ShowPostTextInFeedPatch {
             return size() > MAX_POSTS;
         }
     };
+
+    /**
+     * Ids of the posts that the text was added to, most recently added last.
+     */
+    private static final Set<String> POSTS_WITH_ADDED_TEXT = Collections.newSetFromMap(
+            new LinkedHashMap<String, Boolean>(MAX_POSTS, 0.75f, true) {
+                @Override
+                protected boolean removeEldestEntry(Map.Entry<String, Boolean> eldest) {
+                    return size() > MAX_POSTS;
+                }
+            });
 
     /**
      * Feed posts shown before their text was available, by post id.
@@ -201,6 +227,31 @@ public final class ShowPostTextInFeedPatch {
     }
 
     /**
+     * Injection point. Called when a preview text section is shown.
+     *
+     * @return The modifier of the text, with space above it if this patch added the text
+     *         below the media of the post.
+     */
+    public static Object addPostTextTopPadding(Object section, Object modifier) {
+        if (!Settings.SHOW_POST_TEXT_IN_FEED.get()) return modifier;
+        try {
+            if (!(section instanceof PreviewTextSection previewText)) return modifier;
+
+            String postId = previewText.patch_getPreviewTextLinkId();
+            if (postId == null || postId.isEmpty()) return modifier;
+
+            synchronized (POSTS_WITH_ADDED_TEXT) {
+                if (!POSTS_WITH_ADDED_TEXT.contains(getFullId(postId))) return modifier;
+            }
+
+            return ((ComposeUtils.Modifier) modifier).patch_padding(0, POST_TEXT_TOP_PADDING_DP, 0, 0);
+        } catch (Exception ex) {
+            Logger.printException(() -> "addPostTextTopPadding failure", ex);
+            return modifier;
+        }
+    }
+
+    /**
      * Adds the text if it is available, otherwise keeps the post until the text arrives.
      */
     private static void showText(PostSection post) {
@@ -266,6 +317,11 @@ public final class ShowPostTextInFeedPatch {
 
         String plainText = text.getPlainText();
         if (plainText.isEmpty()) return;
+
+        // Saved before the text is added, as the feed can show the post right after.
+        synchronized (POSTS_WITH_ADDED_TEXT) {
+            POSTS_WITH_ADDED_TEXT.add(fullId);
+        }
 
         final boolean added = post.patch_addPostText(plainText, getMaxLines());
         Logger.printDebug(() -> fullId + (added
