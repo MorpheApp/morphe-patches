@@ -84,7 +84,7 @@ public final class SectionDetector {
 
                 String baseUrl = Settings.LYRICS_AI_BASE_URL.get();
                 String apiToken = Settings.LYRICS_AI_API_TOKEN.get();
-                String model = Settings.LYRICS_AI_MODEL.get();
+                String model = OpenAIClient.activeModel();
                 List<String> detected = aiDetect(texts, track.title(), track.artist(),
                         baseUrl, apiToken, model);
                 if (hasAnySection(detected)) {
