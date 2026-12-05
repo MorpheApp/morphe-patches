@@ -245,6 +245,19 @@ val glassNavigationBarPatch = patch(
                     move-result p2
                 """
             )
+
+            // The state of the screen being composed. During a transition between screens,
+            // the app builds the state of both screens.
+            NavScreenContentFingerprint.let {
+                val checkCastMatch = it.instructionMatches.first()
+                val screenRegister = checkCastMatch.instruction.registersUsed[0]
+
+                it.method.addInstruction(
+                    checkCastMatch.index + 1,
+                    "invoke-static/range { v$screenRegister .. v$screenRegister }, " +
+                            "$EXTENSION_CLASS->setComposingScreen(Ljava/lang/Object;)V"
+                )
+            }
         }
 
         BottomNavBarPlacementFingerprint.let {
