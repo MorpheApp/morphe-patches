@@ -18,6 +18,7 @@ import app.morphe.patcher.patch.patch
 import app.morphe.patcher.patch.resourceXml
 import app.morphe.patcher.util.addInstructionsAtControlFlowLabel
 import app.morphe.patcher.util.addMethod
+import app.morphe.patcher.xml.XmlElement
 import app.morphe.patches.all.misc.clone.setOrGetFallbackPackageName
 import app.morphe.patches.all.misc.crashlog.crashLogPatch
 import app.morphe.patches.all.misc.fix.openurllinks.removeLinkVerification
@@ -48,6 +49,7 @@ import app.morphe.patches.shared.misc.settings.preference.SwitchPreference
 import app.morphe.patches.shared.misc.settings.preference.TextPreference
 import app.morphe.patches.shared.misc.settings.preference.noTitleUnsortedPreferenceCategory
 import app.morphe.patches.shared.misc.settings.settingsPatch
+import app.morphe.patches.util.resource.BaseResource
 import app.morphe.patches.youtube.misc.commandrouter.commandRouterHookPatch
 import app.morphe.patches.youtube.misc.extension.sharedExtensionPatch
 import app.morphe.patches.youtube.misc.fix.accessibility.fixCaptionsAccessibilityPatch
@@ -68,6 +70,7 @@ import app.morphe.patches.youtube.misc.fix.preference.preferenceScreenHookPatch
 import app.morphe.patches.youtube.misc.fix.searchfocus.fixSearchFocusPatch
 import app.morphe.patches.youtube.misc.playservice.is_20_31_or_greater
 import app.morphe.patches.youtube.misc.playservice.is_21_30_or_greater
+import app.morphe.patches.youtube.misc.playservice.is_21_45_or_greater
 import app.morphe.patches.youtube.misc.playservice.versionCheckPatch
 import app.morphe.patches.youtube.shared.Constants.COMPATIBILITY_YOUTUBE
 import app.morphe.patches.youtube.shared.YouTubeActivityOnCreateFingerprint
@@ -83,11 +86,14 @@ import com.android.tools.smali.dexlib2.util.MethodUtil
 private const val BASE_ACTIVITY_HOOK_CLASS = "Lapp/morphe/extension/shared/settings/BaseActivityHook;"
 private const val YOUTUBE_ACTIVITY_HOOK_CLASS = "Lapp/morphe/extension/youtube/settings/YouTubeActivityHook;"
 private const val NATIVE_SNACKBAR_CLASS = "Lapp/morphe/extension/youtube/patches/NativeSnackbarPatch;"
+private const val TITLED_PREFERENCE_CATEGORY_CLASS =
+    "Lapp/morphe/extension/shared/settings/preference/TitledPreferenceCategory;"
 
 private val preferences = mutableSetOf<BasePreference>()
 
 private val settingsResourcePatch = patch {
     dependsOn(
+        versionCheckPatch,
         settingsPatch(
             rootPreferences = listOf(
                 // The Cairo layout shows the Morphe name as the category of the entry,
@@ -99,7 +105,7 @@ private val settingsResourcePatch = patch {
                     intent = newIntent(MORPHE_SETTINGS_INTENT)
                 ) to "settings_fragment",
 
-                PreferenceCategory(
+                object : PreferenceCategory(
                     titleKey = "morphe_settings_title",
                     layout = "@layout/preference_group_title",
                     // A screen of the app, which cannot use the classes of the Morphe screens.
@@ -115,7 +121,17 @@ private val settingsResourcePatch = patch {
                             intent = newIntent(MORPHE_SETTINGS_INTENT)
                         )
                     )
-                ) to "settings_fragment_cairo"
+                ) {
+                    // 21.45+ shows the titles of its sections in its own font with its own section class.
+                    // The app version is only known once the patches execute, before this is serialized.
+                    override fun serialize(
+                        parent: XmlElement,
+                        index: Int,
+                        resourceCallback: (BaseResource) -> Unit
+                    ) = super.serialize(parent, index, resourceCallback).apply {
+                        if (is_21_45_or_greater) tag = SETTINGS_SECTION_HEADER_CATEGORY_CLASS
+                    }
+                } to "settings_fragment_cairo"
             ),
             preferences = preferences,
             legacyScreenKeys = PreferenceScreen.legacyScreenKeys
@@ -300,6 +316,52 @@ val settingsPatch = patch(
                 it.method.insertLiteralOverride(
                     it.instructionMatches.first().index,
                     "$YOUTUBE_ACTIVITY_HOOK_CLASS->useBoldIcons(Z)Z"
+                )
+            }
+        }
+
+        // Show the section titles of the Morphe settings in the font of the app section titles.
+        if (is_21_45_or_greater) {
+            SettingsSectionHeaderCategoryBindFingerprint.let {
+                val headerClass = it.classDef.type
+                val fontField = it.instructionMatches[1].fieldReference
+                val styleField = it.instructionMatches[2].fieldReference
+                val setFontMethod = it.instructionMatches[3].methodReference
+
+                // A new section of the app chooses the font as for the sections of the app settings.
+                it.classDef.addMethod(
+                    name = "patch_getTitleTypeface",
+                    accessFlags = listOf(AccessFlags.PUBLIC, AccessFlags.STATIC),
+                    returnType = "Landroid/graphics/Typeface;",
+                    parameters = listOf("Landroid/content/Context;"),
+                    smali = """
+                        new-instance v0, $headerClass
+                        invoke-direct { v0, p0 }, $headerClass-><init>(Landroid/content/Context;)V
+                        iget-object v0, v0, $fontField
+                        if-eqz v0, :no_font
+                        new-instance v1, $YOUTUBE_TEXT_VIEW_CLASS
+                        invoke-direct { v1, p0 }, $YOUTUBE_TEXT_VIEW_CLASS-><init>(Landroid/content/Context;)V
+                        sget-object v2, $styleField
+                        invoke-virtual { v0, v2, p0, v1 }, $setFontMethod
+                        invoke-virtual { v1 }, Landroid/widget/TextView;->getTypeface()Landroid/graphics/Typeface;
+                        move-result-object v0
+                        return-object v0
+                        :no_font
+                        const/4 v0, 0x0
+                        return-object v0
+                    """
+                )
+
+                Fingerprint(
+                    definingClass = TITLED_PREFERENCE_CATEGORY_CLASS,
+                    name = "getAppTitleTypeface"
+                ).method.addInstructions(
+                    0,
+                    """
+                        invoke-static { p0 }, $headerClass->patch_getTitleTypeface(Landroid/content/Context;)Landroid/graphics/Typeface;
+                        move-result-object p0
+                        return-object p0
+                    """
                 )
             }
         }
