@@ -16,7 +16,7 @@ import org.junit.Test;
 import java.util.List;
 import java.util.Locale;
 
-/** Selection of an auto-translated track that is already in the menu. */
+/** Preferred caption track selection and translation fallback. */
 public class PreferredCaptionRoutingTest {
     @SuppressWarnings("ClassCanBeRecord")
     private static final class Track implements PreferredCaptionLanguagePatch.CaptionTrackInterface {
@@ -99,15 +99,18 @@ public class PreferredCaptionRoutingTest {
         assertEquals(List.of(), CaptionLanguage.orderedTargets(Locale.ENGLISH, "off", "fr", "tr"));
     }
 
-    @Test public void firstTargetTranslationPrecedesTheNextTargetDirectTrack() {
+    @Test public void prioritizesExistingTracksOverTranslation() {
         Track fallback = new Track("fr", ".fr");
-        Track first = new Track("tr", "t.en.tr");
-        Track authored = new Track("tr", ".tr");
-        Track asr = new Track("tr", "a.tr");
-        assertSame(first, PreferredCaptionLanguagePatch.findOrderedTrack(List.of("tr", "fr"),
+        Track first = new Track("it", "t.en.it");
+        Track authored = new Track("it", ".it");
+        Track asr = new Track("it", "a.it");
+        assertSame(fallback, PreferredCaptionLanguagePatch.findOrderedTrack(List.of("it", "fr"),
                 target -> target.equals("fr") ? fallback : null,
-                target -> target.equals("tr") ? first : null));
-        assertSame(authored, PreferredCaptionLanguagePatch.findOrderedTrack(List.of("tr", "fr"),
+                target -> target.equals("it") ? first : null));
+        assertSame(first, PreferredCaptionLanguagePatch.findOrderedTrack(List.of("it", "fr"),
+                target -> null,
+                target -> target.equals("it") ? first : null));
+        assertSame(authored, PreferredCaptionLanguagePatch.findOrderedTrack(List.of("it", "fr"),
                 target -> PreferredCaptionLanguagePatch.findBestLanguageTrack(List.of(asr, authored, fallback), target, true),
                 target -> { throw new AssertionError("Direct track must take priority"); }));
         assertSame(fallback, PreferredCaptionLanguagePatch.findOrderedTrack(List.of("video", "fr"),
@@ -115,40 +118,51 @@ public class PreferredCaptionRoutingTest {
                 target -> null));
     }
 
-    @Test public void dualKeepsTurkishPrimaryAheadOfEnglishDirectTrack() {
+    @Test public void dualPrioritizesExistingTracksOverTranslation() {
         for (boolean asr : List.of(false, true)) {
             String url = "https://www.youtube.com/api/timedtext?v=8mAITcNt710&lang=en"
                     + (asr ? "&kind=asr" : "");
-            Source english = new Source("en", url, asr ? "a.en" : ".en");
-            Source turkish = new Source("tr", url + "&tlang=tr", "t" + english.vss + ".tr");
+            Source direct = new Source("en", url, asr ? "a.en" : ".en");
+            Source translated = new Source("it", url + "&tlang=it", "t" + direct.vss + ".it");
             var manager = new PreferredCaptionLanguagePatch.SubtitleManagerInterface() {
                 public List<PreferredCaptionLanguagePatch.CaptionTrackInterface> patch_getDirectCaptionTracks() {
-                    return List.of(english);
+                    return List.of(direct);
                 }
                 public List<PreferredCaptionLanguagePatch.CaptionTrackInterface> patch_getAllCaptionTracks() {
-                    return List.of(english, turkish);
+                    return List.of(direct, translated);
                 }
                 public List<PreferredCaptionLanguagePatch.CaptionTrackInterface> patch_getAutoTranslateCaptionTracks() {
-                    return List.of(turkish);
+                    return List.of(translated);
                 }
                 public PreferredCaptionLanguagePatch.CaptionTrackInterface patch_getCaptionTranslationSource() {
-                    return english;
+                    return direct;
                 }
                 public PreferredCaptionLanguagePatch.CaptionTrackInterface patch_getCurrentAudioCaptionSource() {
-                    return english;
+                    return direct;
                 }
             };
             var outputs = new java.util.ArrayList<String>();
-            assertSame(english, PreferredCaptionLanguagePatch.preferredDualTrack(manager, turkish,
-                    List.of("tr", "en"), Locale.ENGLISH, (source, output) -> {
-                        assertSame(english, source);
+            assertSame(direct, PreferredCaptionLanguagePatch.preferredDualTrack(manager, translated,
+                    List.of("it", "en"), Locale.ENGLISH, (source, output) -> {
+                        assertSame(direct, source);
                         outputs.add(output);
                         return true;
                     }));
-            assertEquals(List.of("tr"), outputs);
-            // If the exact provider route is unavailable, keep the native Turkish translation.
-            assertSame(turkish, PreferredCaptionLanguagePatch.preferredDualTrack(manager, turkish,
-                    List.of("tr", "en"), Locale.ENGLISH, (source, output) -> false));
+            assertEquals(List.of("en"), outputs);
+            // Provider availability must not change direct track priority.
+            assertSame(direct, PreferredCaptionLanguagePatch.preferredDualTrack(manager, translated,
+                    List.of("it", "en"), Locale.ENGLISH, (source, output) -> false));
+            // Without a preferred direct track, translation remains available.
+            outputs.clear();
+            assertSame(direct, PreferredCaptionLanguagePatch.preferredDualTrack(manager, translated,
+                    List.of("it"), Locale.ENGLISH, (source, output) -> {
+                        assertSame(direct, source);
+                        outputs.add(output);
+                        return true;
+                    }));
+            assertEquals(List.of("it"), outputs);
+            assertSame(translated, PreferredCaptionLanguagePatch.preferredDualTrack(manager, translated,
+                    List.of("it"), Locale.ENGLISH, (source, output) -> false));
         }
     }
 
@@ -280,7 +294,7 @@ public class PreferredCaptionRoutingTest {
         assertSame(german, PreferredCaptionLanguagePatch.blockTranslationSource(manager, german));
     }
 
-    @Test public void selectedTurkishSourceWinsOverEnglishTranslationSource() {
+    @Test public void selectedSourceWinsOverDefaultTranslationSource() {
         Source english = new Source("en", "https://www.youtube.com/api/timedtext?v=sleuwTieVeE&lang=en&kind=asr", "a.en");
         Source turkish = new Source("tr", "https://www.youtube.com/api/timedtext?v=sleuwTieVeE&lang=tr&kind=asr", "a.tr");
         var manager = new PreferredCaptionLanguagePatch.SubtitleManagerInterface() {
