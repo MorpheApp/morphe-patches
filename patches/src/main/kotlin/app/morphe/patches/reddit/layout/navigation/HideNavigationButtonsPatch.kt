@@ -344,6 +344,11 @@ val hideNavigationButtonsPatch = patch(
                 val buttonMatch = it.instructionMatches.last()
                 val buttonMethod = buttonMatch.methodReference
                 val buttonParameters = buttonMethod.parameterTypes
+                // Any style of the class with the Brand style, from which the extension finds the Brand style.
+                val brandStyleClass = BrandButtonStyleToStringFingerprint.originalClassDef
+                val brandClassStyleField = brandStyleClass.staticFields.first { field ->
+                    field.type == brandStyleClass.type
+                }
 
                 // Draws an icon-only Brand style XSmall button, like the app's own top bar buttons.
                 // 0xc30, 0x6 and 0x19f4 are the Compose changed and default flags for the arguments passed here.
@@ -369,7 +374,8 @@ val hideNavigationButtonsPatch = patch(
                         const/4 v8, 0x0
                         const/4 v9, 0x0
                         sget-object v10, $plainStyleField
-                        invoke-static { v10 }, $EXTENSION_PROFILE_BUTTON_CLASS->getBrandStyle(Ljava/lang/Object;)Ljava/lang/Object;
+                        sget-object v11, $brandClassStyleField
+                        invoke-static { v10, v11 }, $EXTENSION_PROFILE_BUTTON_CLASS->getBrandStyle(Ljava/lang/Object;Ljava/lang/Object;)Ljava/lang/Object;
                         move-result-object v10
                         check-cast v10, ${buttonParameters[9]}
                         sget-object v11, Lcom/reddit/ui/compose/ds/ButtonSize;->XSmall:Lcom/reddit/ui/compose/ds/ButtonSize;

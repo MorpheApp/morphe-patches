@@ -17,7 +17,7 @@ import app.morphe.extension.shared.Logger;
 import kotlin.jvm.functions.Function0;
 
 /**
- * Shows the You tab as an icon button in the Home top bar while it is removed from the navigation bar.
+ * Shows the 'You' tab as an icon button in the Home top bar while it is removed from the navigation bar.
  */
 @SuppressWarnings("unused")
 public final class NavigationProfileButtonPatch {
@@ -41,17 +41,13 @@ public final class NavigationProfileButtonPatch {
 
     // Must use anonymous declaration.
     // Using a lambda creates a different bytecode that throws AbstractMethodError when clicked.
-    // noinspection Convert2Lambda
-    private static final Function0<Object> OPEN_PROFILE_CLICK = new Function0<>() {
-        @Override
-        public Object invoke() {
-            try {
-                HideNavigationButtonsPatch.openProfileScreen();
-            } catch (Exception ex) {
-                Logger.printException(() -> "Profile button click failure", ex);
-            }
-            return null;
+    private static final Function0<Object> OPEN_PROFILE_CLICK = () -> {
+        try {
+            HideNavigationButtonsPatch.openProfileScreen();
+        } catch (Exception ex) {
+            Logger.printException(() -> "Profile button click failure", ex);
         }
+        return null;
     };
 
     /**
@@ -102,13 +98,15 @@ public final class NavigationProfileButtonPatch {
     /**
      * Injection point.
      *
+     * @param plainStyle      Plain button style.
+     * @param brandClassStyle Any button style of the class that has the Brand style.
      * @return The Brand button style, or the given Plain style if it can't be found.
      */
-    public static Object getBrandStyle(Object plainStyle) {
+    public static Object getBrandStyle(Object plainStyle, Object brandClassStyle) {
         if (!brandStyleLookedUp) {
             brandStyleLookedUp = true;
             try {
-                for (Field field : plainStyle.getClass().getDeclaredFields()) {
+                for (Field field : brandClassStyle.getClass().getDeclaredFields()) {
                     if (!Modifier.isStatic(field.getModifiers())) {
                         continue;
                     }

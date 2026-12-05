@@ -103,6 +103,22 @@ internal object BottomNavTabFactoryListFingerprint : Fingerprint(
 )
 
 /**
+ * toString of the design system button style with the Brand style. The style classes extend the type
+ * of the style parameter of the button that [HomeTopBarAccountSlotFingerprint] matches.
+ * 2026.48.0 and lower have the Brand style in the class of the Plain style, 2026.49.0 in a class
+ * of its own.
+ */
+internal object BrandButtonStyleToStringFingerprint : Fingerprint(
+    superclass = { HomeTopBarAccountSlotFingerprint.instructionMatches.last().methodReference.parameterTypes[9] },
+    name = "toString",
+    returnType = "Ljava/lang/String;",
+    parameters = listOf(),
+    filters = listOf(
+        string("Brand")
+    )
+)
+
+/**
  * Constructor of the click handler a navigation bar tab runs when tapped.
  */
 internal object BottomNavTabClickFingerprint : Fingerprint(
