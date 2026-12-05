@@ -225,8 +225,6 @@ Lukitusnäyttö tai ilmoitus voi näyttää hetkellisesti vanhentuneen tilan kes
 Crossfaden keskeyttäminen musiikkivideon katsomiseksi voi jättää jotkin videot mustiksi. Crossfaden keskeyttäminen ennen kappaleen valitsemista välttää tämän"</string>
   <string name="morphe_music_crossfade_about_unsupported_title">Ei tuettu</string>
   <string name="morphe_music_crossfade_about_unsupported_summary">Äänen striimaus tai peilaus (Chromecast, näytön tai äänen peilaus)</string>
-  <string name="morphe_music_crossfade_about_credit_title">Tekijät</string>
-  <string name="morphe_music_crossfade_about_credit_summary">Crossfade-ominaisuuden on toteuttanut VazerOG</string>
   <!-- interaction.remember.repeatstate.rememberRepeatStatePatch-->
   <string name="morphe_music_remember_repeat_state_title">Muista toiston tila</string>
   <!-- interaction.remember.shufflestate.rememberShuffleStatePatch -->
@@ -255,6 +253,9 @@ Crossfaden keskeyttäminen musiikkivideon katsomiseksi voi jättää jotkin vide
   <!-- video.effects.videoEffectsPatch -->
   <string name="morphe_music_video_effect_menu_summary">Lisää videotehosteen soittimen valikkoon videon toiston aikana</string>
   <string name="morphe_music_video_effect_next_video">Tehoste näkyy seuraavasta videosta alkaen</string>
+  <!-- video.quality.modernVideoQualityMenuPatch -->
+  <string name="morphe_music_modern_video_quality_menu_title">Moderni laatuvalikko</string>
+  <string name="morphe_music_modern_video_quality_menu_summary">Näyttää videolaadut valikossa, jossa on sama tyyli kuin soittimen valikossa</string>
   <!-- layout.captions.disableAutoCaptionsPatch -->
   <string name="morphe_music_disable_auto_captions_title">Poista automaattiset tekstitykset käytöstä</string>
   <string name="morphe_music_disable_auto_captions_summary">Kuvatekstejä ei oteta käyttöön automaattisesti videon alkaessa, mukaan lukien videot, joissa kuvatekstit ovat oletuksena käytössä</string>
@@ -414,6 +415,8 @@ Crossfaden keskeyttäminen musiikkivideon katsomiseksi voi jättää jotkin vide
   <string name="morphe_music_miniplayer_screen_summary">Muuta minisoittimen tyyliä, painikkeita ja eleitä</string>
   <string name="morphe_music_miniplayer_glass_title">Ota lasiefekti käyttöön</string>
   <string name="morphe_music_miniplayer_glass_summary">Näyttää kelluvan minisoittimen pyöristettynä, läpinäkyvänä lasikorttina</string>
+  <string name="morphe_music_miniplayer_glass_merge_navigation_bar_title">Yhdistä navigointipalkkiin</string>
+  <string name="morphe_music_miniplayer_glass_merge_navigation_bar_summary">Näyttää lasiminiplayerin ja lasinavigointipalkin yhtenä lasikorttina. Edellyttää lasinavigointipalkkia</string>
   <string name="morphe_music_miniplayer_glass_style_title">Lasisen minisoittimen tyyli</string>
   <string name="morphe_music_miniplayer_glass_style_summary">Säädä lasisen minisoittimen kulmien pyöristystä, kansikuvan sisäreunusta, reunan kirkkautta ja läpinäkyvyyttä esikatselun avulla</string>
   <string name="morphe_music_miniplayer_glass_artwork_padding_title">Kansikuvan sisäreunustus</string>
@@ -1097,4 +1100,143 @@ Jotta toiminto pysyy käytössä taustatoiston aikana, aseta YouTube Musicin aku
   <string name="morphe_music_smart_loudness_auto_limit">Vähennä säröä automaattisesti</string>
   <string name="morphe_music_smart_loudness_auto_limit_summary">Rajoittaa vahvistuksen +2 dB:iin. Suurempi vahvistus ilman tätä asetusta on vahvistettava</string>
   <string name="morphe_music_smart_loudness_confirm_gain">Vahvistetaanko hiljaiset raidat jopa +%1$d dB? Kovat kohdat kompressioidaan ja Crossfade rajoittaa päällekkäisiä raitoja, mutta ääni voi silti leikata ja säröillä.</string>
+  <!-- interaction.downloads.smartDownloadsPatch -->
+  <string name="morphe_music_smart_downloads_screen_title">Älykkäät lataukset</string>
+  <string name="morphe_music_smart_downloads_screen_summary">Lataa automaattisesti usein soittamasi kappaleet</string>
+  <string name="morphe_music_smart_downloads_title">Ota älykkäät lataukset käyttöön</string>
+  <string name="morphe_music_smart_downloads_summary">Kappaleet ladataan, kun niitä on soitettu muutaman kerran, ja ne poistetaan, kun niitä ei enää soiteta. Itse lataamiasi kappaleita ei koskaan poisteta</string>
+  <string name="morphe_music_smart_downloads_play_threshold_title">Toistoja ennen latausta</string>
+  <string name="morphe_music_smart_downloads_play_threshold_entry_3">3 toistoa</string>
+  <string name="morphe_music_smart_downloads_play_threshold_entry_4">4 toistoa</string>
+  <string name="morphe_music_smart_downloads_play_threshold_entry_5">5 toistoa</string>
+  <string name="morphe_music_smart_downloads_max_songs_title">Enimmäismäärä kappaleita</string>
+  <string name="morphe_music_smart_downloads_max_songs_summary">Enimmäismäärä kappaleita, jotka Smart-lataukset pitävät ladattuina</string>
+  <string name="morphe_music_smart_downloads_max_storage_title">Enimmäistallennustila</string>
+  <string name="morphe_music_smart_downloads_max_storage_summary">Enimmäistallennustila, jonka Smart-latausten kappaleet käyttävät</string>
+  <string name="morphe_music_smart_downloads_storage_mode_title">Tallennustilan tila</string>
+  <string name="morphe_music_smart_downloads_storage_mode_entry_save_storage">Säästä tallennustilaa</string>
+  <string name="morphe_music_smart_downloads_storage_mode_entry_balanced">Tasapainoinen</string>
+  <string name="morphe_music_smart_downloads_storage_mode_entry_keep_more_songs">Säilytä enemmän kappaleita</string>
+  <string name="morphe_music_smart_downloads_cleanup_mode_title">Siivous</string>
+  <string name="morphe_music_smart_downloads_cleanup_mode_entry_automatic">Automaattinen</string>
+  <string name="morphe_music_smart_downloads_cleanup_mode_entry_manual">Poista passiiviset kappaleet manuaalisesti</string>
+  <string name="morphe_music_smart_downloads_cleanup_mode_entry_never">Älä koskaan poista kappaleita</string>
+  <string name="morphe_music_smart_downloads_inactivity_days_title">Poista passiiviset kappaleet</string>
+  <string name="morphe_music_smart_downloads_inactivity_days_entry_7">7 päivän kuunteluttomuuden jälkeen</string>
+  <string name="morphe_music_smart_downloads_inactivity_days_entry_14">14 päivän kuunteluttomuuden jälkeen</string>
+  <string name="morphe_music_smart_downloads_inactivity_days_entry_30">30 päivän kuunteluttomuuden jälkeen</string>
+  <string name="morphe_music_smart_downloads_inactivity_days_entry_never">Ei koskaan</string>
+  <string name="morphe_music_smart_downloads_reset_days_title">Aloita alusta säännöllisesti</string>
+  <string name="morphe_music_smart_downloads_reset_days_entry_off">Pois</string>
+  <string name="morphe_music_smart_downloads_reset_days_entry_30">Joka 30. päivä</string>
+  <string name="morphe_music_smart_downloads_reset_days_entry_60">Joka 60. päivä</string>
+  <string name="morphe_music_smart_downloads_wifi_only_title">Vain Wi-Fi</string>
+  <string name="morphe_music_smart_downloads_wifi_only_summary">Kappaleet ladataan vain rajoittamattomassa Wi-Fi-verkossa</string>
+  <string name="morphe_music_smart_downloads_like_boost_title">Lataa tykätyt kappaleet</string>
+  <string name="morphe_music_smart_downloads_like_boost_summary">Kappaleet ladataan heti, kun tykkäät niistä</string>
+  <string name="morphe_music_smart_downloads_battery_guard_title">Keskeytä alhaisen akun aikana</string>
+  <string name="morphe_music_smart_downloads_battery_guard_summary">Kappaleita ei ladata, kun akun varaus on alle 15 % eikä akkua ladata</string>
+  <string name="morphe_music_smart_downloads_status_title">Tila</string>
+  <string name="morphe_music_smart_downloads_status_summary">Näytä Älykkäiden latausten kappaleet ja toiminta</string>
+  <string name="morphe_music_smart_downloads_cleanup_title">Siivoa</string>
+  <string name="morphe_music_smart_downloads_cleanup_summary">Poista tai suojaa kappaleita tai poista kaikki kappaleet, jotka eivät ole kiinnitettyjä tai suojattuja</string>
+  <string name="morphe_music_smart_downloads_status_summary_format">%1$s/%2$s kappaletta - %3$s/%4$s Mt - %5$s kiinnitettyä</string>
+  <string name="morphe_music_smart_downloads_error_not_ready">YouTube Music ei voinut aloittaa latausta</string>
+  <string name="morphe_music_smart_downloads_remove_unavailable">Kappaleita ei voi vielä poistaa. Toista kappale tai avaa lataukset ja yritä uudelleen</string>
+  <string name="morphe_music_smart_downloads_activity_score">Pisteet %s</string>
+  <string name="morphe_music_smart_downloads_activity_verified">Ladattu</string>
+  <string name="morphe_music_smart_downloads_activity_removed_user">Sinun poistamasi</string>
+  <string name="morphe_music_smart_downloads_activity_excluded_user">Sinun poissulkemasi</string>
+  <string name="morphe_music_smart_downloads_activity_reset_title">Aloitettu alusta</string>
+  <string name="morphe_music_smart_downloads_activity_reset_detail">Poistettu kaikki kappaleet, jotka eivät ole kiinnitettyjä tai suojattuja</string>
+  <string name="morphe_music_smart_downloads_activity_restored_title">Varmuuskopio palautettu</string>
+  <string name="morphe_music_smart_downloads_activity_restored_detail">%1$s kappaletta palautettu, %2$s jonossa</string>
+  <string name="morphe_music_smart_downloads_reason_removed_in_app">Poistettu YouTube Musicin latauksista</string>
+  <string name="morphe_music_smart_downloads_reason_inactive">Ei soitettu %s päivään</string>
+  <string name="morphe_music_smart_downloads_reason_limits">Kappaleiden tai tallennustilan enimmäismäärä ylittynyt</string>
+  <string name="morphe_music_smart_downloads_reason_manual">Käyttäjän poistama</string>
+  <string name="morphe_music_smart_downloads_toast_queued_like">Ladataan tykätty kappale</string>
+  <string name="morphe_music_smart_downloads_menu_pin">Kiinnitä älykkäisiin latauksiin</string>
+  <string name="morphe_music_smart_downloads_menu_unpin">Irrota älykkäistä latauksista</string>
+  <string name="morphe_music_smart_downloads_toast_pinned">Kiinnitetty älykkäisiin latauksiin</string>
+  <string name="morphe_music_smart_downloads_toast_unpinned">Irrotettu älykkäistä latauksista</string>
+  <string name="morphe_music_smart_downloads_dashboard_title">Älykkäät lataukset</string>
+  <string name="morphe_music_smart_downloads_header_summary">%1$s - %2$s jonossa</string>
+  <string name="morphe_music_smart_downloads_search_hint">Hae kappaleen nimen tai artistin perusteella</string>
+  <string name="morphe_music_smart_downloads_sort_prefix">Lajittelu: %s</string>
+  <string name="morphe_music_smart_downloads_sort_score">Pistemäärä</string>
+  <string name="morphe_music_smart_downloads_sort_plays">Toistot</string>
+  <string name="morphe_music_smart_downloads_sort_recent">Uusimmat</string>
+  <string name="morphe_music_smart_downloads_sort_size">Koko</string>
+  <string name="morphe_music_smart_downloads_tab_tracks">Kappaleet</string>
+  <string name="morphe_music_smart_downloads_tab_overview">Yleiskatsaus</string>
+  <string name="morphe_music_smart_downloads_tab_activity">Aktiviteetti</string>
+  <string name="morphe_music_smart_downloads_tab_insights">Tiedot</string>
+  <string name="morphe_music_smart_downloads_btn_backup">Varmuuskopioi</string>
+  <string name="morphe_music_smart_downloads_btn_restore">Palauta</string>
+  <string name="morphe_music_smart_downloads_btn_close">Sulje</string>
+  <string name="morphe_music_smart_downloads_backup_saved">Varmuuskopio tallennettu kohteeseen %s</string>
+  <string name="morphe_music_smart_downloads_backup_failed">Varmuuskopiota ei voitu tallentaa</string>
+  <string name="morphe_music_smart_downloads_restore_ok">%1$s kappaletta palautettu, %2$s jonossa</string>
+  <string name="morphe_music_smart_downloads_restore_none">Varmuuskopiota ei löytynyt</string>
+  <string name="morphe_music_smart_downloads_action_pin">Kiinnitä</string>
+  <string name="morphe_music_smart_downloads_action_unpin">Irrota</string>
+  <string name="morphe_music_smart_downloads_action_protect">Suojaa</string>
+  <string name="morphe_music_smart_downloads_action_unprotect">Poista suojaus</string>
+  <string name="morphe_music_smart_downloads_action_cache_now">Lataa nyt</string>
+  <string name="morphe_music_smart_downloads_action_exclude">Sulje pois ja poista</string>
+  <string name="morphe_music_smart_downloads_action_delete">Poista</string>
+  <string name="morphe_music_smart_downloads_toast_protected">Suojattu</string>
+  <string name="morphe_music_smart_downloads_toast_unprotected">Suojaamaton</string>
+  <string name="morphe_music_smart_downloads_toast_queued_critical">Ladataan seuraavaksi</string>
+  <string name="morphe_music_smart_downloads_toast_excluded">Suljettu pois</string>
+  <string name="morphe_music_smart_downloads_toast_deleted">Poistettu</string>
+  <string name="morphe_music_smart_downloads_state_cached">Ladattu</string>
+  <string name="morphe_music_smart_downloads_state_downloading">Ladataan</string>
+  <string name="morphe_music_smart_downloads_state_plays">%1$s/%2$s toistoa</string>
+  <string name="morphe_music_smart_downloads_tag_pinned">Kiinnitetty</string>
+  <string name="morphe_music_smart_downloads_tag_protected">Suojattu</string>
+  <string name="morphe_music_smart_downloads_tag_liked">Tykätty</string>
+  <string name="morphe_music_smart_downloads_overview_text">"Kappaleet
+- Ladattu: %1$s / %2$s
+- Ladataan: %3$s
+- Kiinnitetyt: %4$s
+- Suojatut: %5$s
+- Tykätyt: %6$s
+- Jonossa: %7$s
+- Epäonnistuneet: %8$s
+
+Tallennustila
+- Käytössä (arvio): %9$s MB
+- Enimmäismäärä: %10$s MB (%11$s)
+- Jäljellä: %12$s MB
+- Vapaana laitteella: %13$s MB
+- Siivous: %14$s
+- Siivottavat kappaleet: %15$s"</string>
+  <string name="morphe_music_smart_downloads_activity_empty">Ei vielä toimintaa</string>
+  <string name="morphe_music_smart_downloads_insights_top">Kuunnelluimmat</string>
+  <string name="morphe_music_smart_downloads_insights_approaching">Melkein riittävästi kuunneltu</string>
+  <string name="morphe_music_smart_downloads_insights_none">Ei mitään</string>
+  <string name="morphe_music_smart_downloads_insights_queue">Jono</string>
+  <string name="morphe_music_smart_downloads_insights_queue_empty">Jono on tyhjä</string>
+  <string name="morphe_music_smart_downloads_clear_title">Siivoa</string>
+  <string name="morphe_music_smart_downloads_clear_opt_preview">Näytä siivottavat kappaleet</string>
+  <string name="morphe_music_smart_downloads_clear_opt_select">Poista kappaleet</string>
+  <string name="morphe_music_smart_downloads_clear_opt_protect">Suojaa kappaleet</string>
+  <string name="morphe_music_smart_downloads_clear_opt_all">Poista kaikki kappaleet, jotka eivät ole kiinnitettyjä tai suojattuja</string>
+  <string name="morphe_music_smart_downloads_preview_title">Siivous</string>
+  <string name="morphe_music_smart_downloads_preview_empty">Ei siivottavia kappaleita</string>
+  <string name="morphe_music_smart_downloads_preview_candidates_title">Siivottavat kappaleet (%s)</string>
+  <string name="morphe_music_smart_downloads_preview_run">Siivoa</string>
+  <string name="morphe_music_smart_downloads_preview_cleaned">%s kappaletta poistettu</string>
+  <string name="morphe_music_smart_downloads_no_tracks">Älykkäissä latauksissa ei ole vielä kappaleita</string>
+  <string name="morphe_music_smart_downloads_delete_selected_title">Poista kappaleet</string>
+  <string name="morphe_music_smart_downloads_delete_selected_btn">Poista</string>
+  <string name="morphe_music_smart_downloads_removed_count">%s kappaletta poistettu</string>
+  <string name="morphe_music_smart_downloads_protect_title">Suojaa kappaleet</string>
+  <string name="morphe_music_smart_downloads_done">Valmis</string>
+  <string name="morphe_music_smart_downloads_confirm_clear_title">Poistetaanko kaikki kappaleet?</string>
+  <string name="morphe_music_smart_downloads_confirm_clear_msg">Kiinnitetyt ja suojatut kappaleet säilytetään.</string>
+  <string name="morphe_music_smart_downloads_clear_btn">Poista</string>
+  <string name="morphe_music_smart_downloads_cleared_toast">Kappaleet poistettu</string>
 </resources>

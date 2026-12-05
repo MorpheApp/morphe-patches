@@ -64,6 +64,9 @@ Second \"item\" text"</string>
   <!-- layout.backtoexit.disableRefreshOnBackPatch -->
   <string name="morphe_disable_refresh_on_back_title">Chiqish uchun orqaga qaytishda yangilashni o\'chirish</string>
   <string name="morphe_disable_refresh_on_back_summary">Bosh sahifa lentasida orqaga qaytish endi tepaga ko\'tarilmaydi va qayta yuklanmaydi. Ilovadan chiqish uchun orqaga qaytish tugmasini ikki marta bosing</string>
+  <!-- layout.exithint.hideExitHintPatch -->
+  <string name="morphe_hide_exit_hint_title">Chiqish yordamini yashirish</string>
+  <string name="morphe_hide_exit_hint_summary">Bosh sahifa lentasida endi \"chiqish uchun yana bir marta suring\" yordami ko\'rsatilmaydi. Ilovadan chiqish uchun orqaga tugmasini ikki marta bosing</string>
   <!-- layout.bottombar.disableBottomBarAutoHidePatch -->
   <string name="morphe_disable_bottom_bar_auto_hide_title">Sayohat paytida panelni ko\'rinadigan holda saqlash</string>
   <string name="morphe_disable_bottom_bar_auto_hide_summary">Sahifani aylantirish paytida pastki navigatsiya paneli ko\'rinib turadi</string>
@@ -144,6 +147,9 @@ Second \"item\" text"</string>
   <!-- layout.fullwidth.fullWidthFeedMediaPatch -->
   <string name="morphe_full_width_feed_media_title">Lenta media fayllarining to\'liq kengligi</string>
   <string name="morphe_full_width_feed_media_summary">Lenta va post tafsilotlarida tasvirlar va videolarni yon tomondagi bo\'shliqlar va yumaloq burchaklarsiz, chetma-chet ko\'rsatadi</string>
+  <!-- layout.collapsedheaders.collapsedHeadersPatch -->
+  <string name="morphe_collapsed_page_headers_title">Yig‘ilgan sahifa sarlavhalari</string>
+  <string name="morphe_collapsed_page_headers_summary">Hamjamiyatlar, maxsus lentalar va profillar sarlavhasi yuqori panelga yig‘ilgan holda ochiladi. Uni ko‘rish uchun tepaga aylantiring</string>
   <!-- layout.glassnav.glassNavigationBarPatch -->
   <string name="morphe_glass_navigation_bar_screen_summary_on">Yoq</string>
   <string name="morphe_glass_navigation_bar_screen_summary_off">O\"chirilgan</string>
@@ -369,6 +375,8 @@ Second \"item\" text"</string>
   <!-- layout.sidebar.customFeedsSidebarRowPatch -->
   <string name="morphe_custom_feeds_sidebar_row_title">Maxsus lentalarni alohida qator sifatida ko\'rsatish</string>
   <string name="morphe_custom_feeds_sidebar_row_summary">Maxsus lentalarni \"Communities\" bo\'limidan chiqarib, \"Favorites\" ustidagi alohida qatorga ko\'chiradi</string>
+  <string name="morphe_custom_feeds_sidebar_section_title">Maxsus lentalarni alohida bo\"lim sifatida ko\"rsatish</string>
+  <string name="morphe_custom_feeds_sidebar_section_summary">Maxsus lentalarni Hamjamiyatlar bo\"limidan chiqarib, Sevimlilar ustidagi alohida yig\'iluvchi bo\"limga ko\'chiradi, bunda har bir maxsus lenta uchun alohida qator ajratiladi. Ro\'yxatni to\'ldirish uchun Maxsus lentalarni bir marta oching</string>
   <!-- layout.sidebar.hideSidebarComponentsPatch -->
   <string name="morphe_hide_about_shelf_title">\"Haqida\" javoni yashirish</string>
   <string name="morphe_hide_discover_communities_shelf_title">\"Hamjamiyatlarni kashf eting\" javonini yashirish</string>
@@ -383,6 +391,8 @@ Second \"item\" text"</string>
   <string name="morphe_settings_in_sidebar_title">Morphe sozlamalarini ko\'rsatish</string>
   <string name="morphe_settings_in_sidebar_summary">Yon panelning yuqori qismida Morphe sozlamalarini ko\'rsatadi</string>
   <!-- layout.sidepanel.postSidePanelPatch -->
+  <string name="morphe_post_bottom_sheet_title">Post pastki varag\'i</string>
+  <string name="morphe_post_bottom_sheet_summary">Torroq ekranlarda postlar feed ustidagi varaqda ochiladi. Uni yopish uchun postning yuqori qismidan pastga suring yoki feed ustiga bosing</string>
   <string name="morphe_post_side_panel_title">Postning yon paneli</string>
   <string name="morphe_post_side_panel_summary">Keng planshet ekranlarida postlar lentaning yonidagi panelda ochiladi</string>
   <string name="morphe_post_side_panel_dim_title">Lentani xiralashtirish</string>
@@ -498,6 +508,9 @@ Buni ilova ichida qayta yoqib bo\"lmaydi. Faqat ilova ma\"lumotlarini tozalash o
   <string name="morphe_video_background_pause">Tanaqlash</string>
   <!-- layout.videosforyou.hideVideosForYouShelfPatch -->
   <string name="morphe_hide_videos_for_you_shelf_title">\"Siz uchun videolar\" javonini yashirish</string>
+  <!-- layout.volumekeys.volumeKeyNavigationPatch -->
+  <string name="morphe_volume_key_navigation_title">Ovoz tugmalari orqali navigatsiya</string>
+  <string name="morphe_volume_key_navigation_summary">Feedlarda ovozni pasaytirish tugmasi keyingi postga, ovozni ko\'tarish tugmasi esa oldingi postga o\'tkazadi. Post sahifasida tugmalar yuqori darajali izohlar orasida harakatlanadi va audio yoki video ijro etilayotganda ovoz balandligini o\'zgartiradi</string>
   <!-- misc.appicon.appIconPatch -->
   <string name="morphe_app_icon_choose_title">Ilova belgisini tanlang</string>
   <string name="morphe_app_icon_default">Standart</string>

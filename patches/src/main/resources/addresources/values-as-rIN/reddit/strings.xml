@@ -64,6 +64,9 @@ Second \"item\" text"</string>
   <!-- layout.backtoexit.disableRefreshOnBackPatch -->
   <string name="morphe_disable_refresh_on_back_title">বাহিৰলৈ যাবলৈ পিছলৈ গলে ৰিফ্ৰেচ নিষ্ক্ৰিয় কৰক</string>
   <string name="morphe_disable_refresh_on_back_summary">হোম ফিডত পিছলৈ গ’লে এতিয়া ওপৰলৈ স্ক্ৰল নহয় আৰু ৰিলোড নহয়। এপৰ পৰা বাহিৰলৈ যাবলৈ দুবাৰ পিছলৈ বুটামটো টিপক</string>
+  <!-- layout.exithint.hideExitHintPatch -->
+  <string name="morphe_hide_exit_hint_title">বাহিৰ হোৱাৰ সংকেতটো লুকুৱাওক</string>
+  <string name="morphe_hide_exit_hint_summary">হোম ফিডত পিছেলৈ গ\'লে এতিয়া \"বাহিৰ হ\'বলৈ পুনৰ সোয়াইপ কৰক\" সংকেতটো দেখুৱাব নালাগে। এপৰ পৰা বাহিৰ হ\'বলৈ দুবাৰ পিছেলৈ বুটামটো টিপক</string>
   <!-- layout.bottombar.disableBottomBarAutoHidePatch -->
   <string name="morphe_disable_bottom_bar_auto_hide_title">স্ক্ৰলিং কৰাৰ সময়ত বাৰটো দৃশ্যমান ৰাখক</string>
   <string name="morphe_disable_bottom_bar_auto_hide_summary">স্ক্ৰলিং কৰাৰ সময়ত তলৰ নেভিগেচন বাৰটো দৃশ্যমান কৰি ৰাখে</string>
@@ -144,6 +147,9 @@ Second \"item\" text"</string>
   <!-- layout.fullwidth.fullWidthFeedMediaPatch -->
   <string name="morphe_full_width_feed_media_title">পূৰ্ণ প্ৰস্থৰ ফিড মিডিয়া</string>
   <string name="morphe_full_width_feed_media_summary">ফিড আৰু পোষ্টৰ সবিশেষত ছবি আৰু ভিডিঅ\'সমূহ কাষৰ ফাঁক আৰু গোলাকৃতি কোণ অবিহনে এৰাৰ পৰা শেহলৈকে দেখুৱায়</string>
+  <!-- layout.collapsedheaders.collapsedHeadersPatch -->
+  <string name="morphe_collapsed_page_headers_title">সংকুচিত পৃষ্ঠা হেডৰ</string>
+  <string name="morphe_collapsed_page_headers_summary">কমিউনিটি, কাস্টম ফিড আৰু প্ৰফাইলসমূহৰ হেডৰটো টপ বাৰত সংকুচিত হৈ খোল খাই থাকে। ইয়াক দেখুৱাবলৈ ওপৰলৈ স্ক্ৰল কৰক</string>
   <!-- layout.glassnav.glassNavigationBarPatch -->
   <string name="morphe_glass_navigation_bar_screen_summary_on">অন</string>
   <string name="morphe_glass_navigation_bar_screen_summary_off">বন্ধ</string>
@@ -369,6 +375,8 @@ Second \"item\" text"</string>
   <!-- layout.sidebar.customFeedsSidebarRowPatch -->
   <string name="morphe_custom_feeds_sidebar_row_title">Custom Feeds-ক ইয়াৰ নিজাকৈ এটা row হিচাপে দেখুৱাওক</string>
   <string name="morphe_custom_feeds_sidebar_row_summary">Custom Feeds-ক Communities-ৰ পৰা Favorites-ৰ ওপৰত ইয়াৰ নিজাকৈ এটা row-লৈ স্থানান্তৰ কৰে</string>
+  <string name="morphe_custom_feeds_sidebar_section_title">Custom Feeds-ক নিজৰ বিভাগ হিচাপে দেখুওক</string>
+  <string name="morphe_custom_feeds_sidebar_section_summary">Custom Feeds-ক Communities-ৰ পৰা Favorites-ৰ ওপৰত থকা নিজৰ এটা collapsible বিভাগলৈ স্থানান্তৰ কৰে, য\'ত আপোনাৰ প্ৰতিটো custom feed-ৰ বাবে এটা ৰো থাকিব। তালিকাখন পূৰণ কৰিবলৈ এবাৰ Custom Feeds খোলক</string>
   <!-- layout.sidebar.hideSidebarComponentsPatch -->
   <string name="morphe_hide_about_shelf_title">About শ্বেলফটো লুকুৱাওক</string>
   <string name="morphe_hide_discover_communities_shelf_title">\'Discover communities\' শ্বেল্ফটো লুকুৱাওক</string>
@@ -383,6 +391,8 @@ Second \"item\" text"</string>
   <string name="morphe_settings_in_sidebar_title">Morphe ছেটিংছ দেখুওৱক</string>
   <string name="morphe_settings_in_sidebar_summary">চাইডবাৰৰ একেবাৰে ওপৰত Morphe ছেটিংছ দেখুৱায়</string>
   <!-- layout.sidepanel.postSidePanelPatch -->
+  <string name="morphe_post_bottom_sheet_title">পোষ্ট বটম শ্বিট</string>
+  <string name="morphe_post_bottom_sheet_summary">সৰু স্ক্ৰীনত, পোষ্টবোৰ ফিডৰ ওপৰত এখন শ্বিটত খোল খাই থাকে। ইয়াক বন্ধ কৰিবলৈ পোষ্টৰ ওপৰত তললৈ সোয়াইপ কৰক, অথবা ফিডত টেপ কৰক</string>
   <string name="morphe_post_side_panel_title">পোষ্ট চাইড পেনেল</string>
   <string name="morphe_post_side_panel_summary">বহল টেবলেট স্ক্ৰীনত, ফিডৰ কাষৰ এখন পেনেলত পোষ্টবোৰ খোল খাই থাকে</string>
   <string name="morphe_post_side_panel_dim_title">ফীড ড্যামিং</string>
@@ -498,6 +508,9 @@ Second \"item\" text"</string>
   <string name="morphe_video_background_pause">পজ কৰক</string>
   <!-- layout.videosforyou.hideVideosForYouShelfPatch -->
   <string name="morphe_hide_videos_for_you_shelf_title">\'আপোনাৰ বাবে ভিডিঅ\'\' শ্বেলফটো লুকুৱাওক</string>
+  <!-- layout.volumekeys.volumeKeyNavigationPatch -->
+  <string name="morphe_volume_key_navigation_title">ভলিউম কী নেভিগেচন</string>
+  <string name="morphe_volume_key_navigation_summary">ফিডত, ভলিউম ডাউন বোতামটোৱে পৰৱৰ্তী প’ষ্টলৈ আৰু ভলিউম আপ বোতামটোৱে পূৰ্বৰ প’ষ্টলৈ লৈ যায়। এটা প’ষ্টৰ পেজত, এই কীসমূহে ওপৰৰ স্তৰৰ কমেণ্টবোৰৰ মাজত যাতায়াত কৰে, আৰু অডিঅ’ বা ভিডিঅ’ চলি থকাৰ সময়ত ভলিউম সলায়</string>
   <!-- misc.appicon.appIconPatch -->
   <string name="morphe_app_icon_choose_title">এপ আইকন বাছনি কৰক</string>
   <string name="morphe_app_icon_default">ডিফল্ট</string>

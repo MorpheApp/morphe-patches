@@ -225,8 +225,6 @@ Fade-ի տևողությունից կարճ երգերը չեն crossfade-վու
 Crossfade-ի դադարեցումը տեսահոլովակը դիտելու համար կարող է որոշ տեսանյութեր դարձնել սև: Crossfade-ի դադարեցումը նախքան երգն ընտրելը կխուսափեցնի դրանից"</string>
   <string name="morphe_music_crossfade_about_unsupported_title">Չի աջակցվի</string>
   <string name="morphe_music_crossfade_about_unsupported_summary">Աուդիոյի տրանսլյացիա կամ հայելային արտացոլում (Chromecast, էկրանի կամ աուդիոյի արտացոլում)</string>
-  <string name="morphe_music_crossfade_about_credit_title">Հեղինակ</string>
-  <string name="morphe_music_crossfade_about_credit_summary">Crossfade ֆունկցիան  տրամադրել է VazerOG-ն</string>
   <!-- interaction.remember.repeatstate.rememberRepeatStatePatch-->
   <string name="morphe_music_remember_repeat_state_title">Հիշել կրկնության վիճակը</string>
   <!-- interaction.remember.shufflestate.rememberShuffleStatePatch -->
@@ -255,6 +253,9 @@ Crossfade-ի դադարեցումը տեսահոլովակը դիտելու հա
   <!-- video.effects.videoEffectsPatch -->
   <string name="morphe_music_video_effect_menu_summary">Ավելացնում է տեսանյութի էֆեկտը նվագարկիչի մենյուին տեսանյութի ընթացքում</string>
   <string name="morphe_music_video_effect_next_video">Էֆեկտը կցուցադրվի հաջորդ տեսանյութից սկսած</string>
+  <!-- video.quality.modernVideoQualityMenuPatch -->
+  <string name="morphe_music_modern_video_quality_menu_title">Որակի ժամանակակից մենյու</string>
+  <string name="morphe_music_modern_video_quality_menu_summary">Ցուցադրում է տեսանյութերի որակները մենյուում, որն ունի նույն ոճը, ինչ նվագարկիչի մենյուն</string>
   <!-- layout.captions.disableAutoCaptionsPatch -->
   <string name="morphe_music_disable_auto_captions_title">Անջատել ավտոմատ սուբտիտրերը</string>
   <string name="morphe_music_disable_auto_captions_summary">Տեսանյութի սկզբնության պահին սուբտիտրերը չեն միացվում ավտոմատ կերպով, ներառյալ այն սուբտիտրերը, որոնք տեսանյութը միացնում է լռելյայն</string>
@@ -414,6 +415,8 @@ Crossfade-ի դադարեցումը տեսահոլովակը դիտելու հա
   <string name="morphe_music_miniplayer_screen_summary">Փոխել մինի-նվագարկիչի ոճը, կոճակները և ժեստերը</string>
   <string name="morphe_music_miniplayer_glass_title">Միացնել ապակու էֆեկտը</string>
   <string name="morphe_music_miniplayer_glass_summary">Ցուցադրում է լողացող մինի-նվագարկիչը որպես կլորացված, կիսաթափանցիկ ապակե քարտ</string>
+  <string name="morphe_music_miniplayer_glass_merge_navigation_bar_title">Միացնել նավիգացիայի շերտի հետ</string>
+  <string name="morphe_music_miniplayer_glass_merge_navigation_bar_summary">Ցուցադրում է ապակե մինիպլեյերը և ապակե նավիգացիայի շերտը որպես մեկ ապակե քարտ: Պահանջվում է ապակե նավիգացիայի շերտ</string>
   <string name="morphe_music_miniplayer_glass_style_title">Ապակե մինի-նվագարկիչի ոճը</string>
   <string name="morphe_music_miniplayer_glass_style_summary">Կարգավորեք ապակե մինի-նվագարկիչի անկյունների շառកությունը, շապիկի ներդիրը, եզրերի պայծառությունը և թափանցիկությունը՝ նախնական դիտման հնարավորությամբ</string>
   <string name="morphe_music_miniplayer_glass_artwork_padding_title">Շապիկի ներդիր</string>
@@ -1097,4 +1100,143 @@ Crossfade-ի միացումը փոխում է այս կարգավորումնե�
   <string name="morphe_music_smart_loudness_auto_limit">Աղավաղումը նվազեցնել ավտոմատ կերպով</string>
   <string name="morphe_music_smart_loudness_auto_limit_summary">Սահմանափակում է ուժեղացումը մինչև +2 դԲ։ Առանց սրա ավելի բարձր ուժեղացումը պահանջում է հաստատում</string>
   <string name="morphe_music_smart_loudness_confirm_gain">Ուժեղացնե՞լ թույլ տրեկները մինչև +%1$d դԲ։ Բարձր հատվածները սեղմվում են, իսկ Crossfade-ը սահմանափակում է համընկնող տրեկները, սակայն ձայնը դեռ կարող է կտրվել և աղավաղվել։</string>
+  <!-- interaction.downloads.smartDownloadsPatch -->
+  <string name="morphe_music_smart_downloads_screen_title">Խելացի ներբեռնումներ</string>
+  <string name="morphe_music_smart_downloads_screen_summary">Ավտոմատ կերպով ներբեռնեք այն երգերը, որոնք հաճախ եք լսում</string>
+  <string name="morphe_music_smart_downloads_title">Միացնել խելացի ներբեռնումները</string>
+  <string name="morphe_music_smart_downloads_summary">Երգերը ներբեռնվում են մի քանի անգամ լսելուց հետո և հեռացվում են, երբ այլևս չեն լսվում: Ձեր կողմից ներբեռնված երգերը երբեք չեն հեռացվում</string>
+  <string name="morphe_music_smart_downloads_play_threshold_title">Լսումների քանակը նախքան ներբեռնումը</string>
+  <string name="morphe_music_smart_downloads_play_threshold_entry_3">3 լսում</string>
+  <string name="morphe_music_smart_downloads_play_threshold_entry_4">4 լսում</string>
+  <string name="morphe_music_smart_downloads_play_threshold_entry_5">5 լսում</string>
+  <string name="morphe_music_smart_downloads_max_songs_title">Երգերի առավելագույն քանակը</string>
+  <string name="morphe_music_smart_downloads_max_songs_summary">Ամենաշատ երգերը, որոնք Smart ներբեռնումները պահում են ներբեռնված</string>
+  <string name="morphe_music_smart_downloads_max_storage_title">Պահեստի առավելագույն չափը</string>
+  <string name="morphe_music_smart_downloads_max_storage_summary">Պահեստի առավելագույն չափը, որն օգտագործում են Smart ներբեռնումների երգերը</string>
+  <string name="morphe_music_smart_downloads_storage_mode_title">Պահեստի ռեժիմ</string>
+  <string name="morphe_music_smart_downloads_storage_mode_entry_save_storage">Խնայել պահեստը</string>
+  <string name="morphe_music_smart_downloads_storage_mode_entry_balanced">Հավասարակշռված</string>
+  <string name="morphe_music_smart_downloads_storage_mode_entry_keep_more_songs">Պահել ավելի շատ երգեր</string>
+  <string name="morphe_music_smart_downloads_cleanup_mode_title">Մաքրում</string>
+  <string name="morphe_music_smart_downloads_cleanup_mode_entry_automatic">Ավտոմատ</string>
+  <string name="morphe_music_smart_downloads_cleanup_mode_entry_manual">Հեռացնել ոչ ակտիվ երգերը ձեռքով</string>
+  <string name="morphe_music_smart_downloads_cleanup_mode_entry_never">Երբեք չհեռացնել երգերը</string>
+  <string name="morphe_music_smart_downloads_inactivity_days_title">Հեռացնել ոչ ակտիվ երգերը</string>
+  <string name="morphe_music_smart_downloads_inactivity_days_entry_7">7 օր լսไม่ելուց հետո</string>
+  <string name="morphe_music_smart_downloads_inactivity_days_entry_14">14 օր լսไม่ելուց հետո</string>
+  <string name="morphe_music_smart_downloads_inactivity_days_entry_30">30 օր լսไม่ելուց հետո</string>
+  <string name="morphe_music_smart_downloads_inactivity_days_entry_never">Երբեք</string>
+  <string name="morphe_music_smart_downloads_reset_days_title">Պարբերաբար վերսկսել</string>
+  <string name="morphe_music_smart_downloads_reset_days_entry_off">Անջատված</string>
+  <string name="morphe_music_smart_downloads_reset_days_entry_30">Յուրաքանչյուր 30 օրը</string>
+  <string name="morphe_music_smart_downloads_reset_days_entry_60">Յուրաքանչյուր 60 օրը</string>
+  <string name="morphe_music_smart_downloads_wifi_only_title">Միայն Wi-Fi</string>
+  <string name="morphe_music_smart_downloads_wifi_only_summary">Երգերը ներբեռնվում են միայն անսահմանափակ Wi-Fi ցանցի միջոցով</string>
+  <string name="morphe_music_smart_downloads_like_boost_title">Ներբեռնել հավանած երգերը</string>
+  <string name="morphe_music_smart_downloads_like_boost_summary">Երգերը ներբեռնվում են անմիջապես, երբ դուք հավանում եք դրանք</string>
+  <string name="morphe_music_smart_downloads_battery_guard_title">Դադարեցնել ցածր մարտկոցի դեպքում</string>
+  <string name="morphe_music_smart_downloads_battery_guard_summary">Երգերը չեն ներբեռնվում, երբ մարտկոցի մակարդակը ցածր է 15%-ից և այն լիցքավորված չէ</string>
+  <string name="morphe_music_smart_downloads_status_title">Կարգավիճակ</string>
+  <string name="morphe_music_smart_downloads_status_summary">Ցուցադրել երգերը և Smart ներբեռնումների գործողությունները</string>
+  <string name="morphe_music_smart_downloads_cleanup_title">Մաքրել</string>
+  <string name="morphe_music_smart_downloads_cleanup_summary">Հեռացրեք կամ պաշտպանեք երգերը, կամ հեռացրեք բոլոր այն երգերը, որոնք ամրացված կամ պաշտպանված չեն</string>
+  <string name="morphe_music_smart_downloads_status_summary_format">%1$s/%2$s երգ - %3$s/%4$s ՄԲ - %5$s ամրացված</string>
+  <string name="morphe_music_smart_downloads_error_not_ready">YouTube Music-ը չկարողացավ սկսել ներբեռնումը</string>
+  <string name="morphe_music_smart_downloads_remove_unavailable">Երգերը դեռ հնարավոր չէ հեռացնել: Նվագեք մի երգ կամ բացեք ձեր ներբեռնումները, ապա փորձեք նորից</string>
+  <string name="morphe_music_smart_downloads_activity_score">Միավոր %s</string>
+  <string name="morphe_music_smart_downloads_activity_verified">Ներբեռնված է</string>
+  <string name="morphe_music_smart_downloads_activity_removed_user">Հեռացված է ձեր կողմից</string>
+  <string name="morphe_music_smart_downloads_activity_excluded_user">Բացառվել է ձեր կողմից</string>
+  <string name="morphe_music_smart_downloads_activity_reset_title">Վերսկսվել է</string>
+  <string name="morphe_music_smart_downloads_activity_reset_detail">Հեռացվել են բոլոր երգերը, որոնք ամրացված կամ պաշտպանված չեն</string>
+  <string name="morphe_music_smart_downloads_activity_restored_title">Պահուստային պատճենը վերականգնվել է</string>
+  <string name="morphe_music_smart_downloads_activity_restored_detail">%1$s երգեր վերականգնվել է, %2$s-ը հերթագրվել է</string>
+  <string name="morphe_music_smart_downloads_reason_removed_in_app">Հեռացվել է YouTube Music-ի ներբեռնումներից</string>
+  <string name="morphe_music_smart_downloads_reason_inactive">Չի նվագվել %s օր</string>
+  <string name="morphe_music_smart_downloads_reason_limits">Գերազանցել է երգերի կամ պահեստի առավելագույն քանակը</string>
+  <string name="morphe_music_smart_downloads_reason_manual">Մաքրվել է ձեր կողմից</string>
+  <string name="morphe_music_smart_downloads_toast_queued_like">Ներբեռնվում է նշված երգը</string>
+  <string name="morphe_music_smart_downloads_menu_pin">Ամրացնել խելացի ներբեռնումներում</string>
+  <string name="morphe_music_smart_downloads_menu_unpin">Հեռացնել ամրացումը խելացի ներբեռնումներից</string>
+  <string name="morphe_music_smart_downloads_toast_pinned">Ամրացված է խելացի ներբեռնումներում</string>
+  <string name="morphe_music_smart_downloads_toast_unpinned">Հեռացված է ամրացումը խելացի ներբեռնումներից</string>
+  <string name="morphe_music_smart_downloads_dashboard_title">Խելացի ներբեռնումներ</string>
+  <string name="morphe_music_smart_downloads_header_summary">%1$s - %2$s հերթագրված է</string>
+  <string name="morphe_music_smart_downloads_search_hint">Փնտրել վերնագրով կամ կատարողով</string>
+  <string name="morphe_music_smart_downloads_sort_prefix">Տեսակավորում՝ %s</string>
+  <string name="morphe_music_smart_downloads_sort_score">Միավոր</string>
+  <string name="morphe_music_smart_downloads_sort_plays">Նվագումներ</string>
+  <string name="morphe_music_smart_downloads_sort_recent">Վերջերս</string>
+  <string name="morphe_music_smart_downloads_sort_size">Չափսը</string>
+  <string name="morphe_music_smart_downloads_tab_tracks">Երգեր</string>
+  <string name="morphe_music_smart_downloads_tab_overview">Ակնարկ</string>
+  <string name="morphe_music_smart_downloads_tab_activity">Ակտիվություն</string>
+  <string name="morphe_music_smart_downloads_tab_insights">Վերլուծություն</string>
+  <string name="morphe_music_smart_downloads_btn_backup">Պահպանել</string>
+  <string name="morphe_music_smart_downloads_btn_restore">Վերականգնել</string>
+  <string name="morphe_music_smart_downloads_btn_close">Փակել</string>
+  <string name="morphe_music_smart_downloads_backup_saved">Պահպանման պատճենը պահպանված է %s-ում</string>
+  <string name="morphe_music_smart_downloads_backup_failed">Չհաջողվեց պահպանել and պահեստային պատճենը</string>
+  <string name="morphe_music_smart_downloads_restore_ok">%1$s երգ վերականգնված է, %2$s-ը հերթում է</string>
+  <string name="morphe_music_smart_downloads_restore_none">Պահեստային պատճեն չի գտնվել</string>
+  <string name="morphe_music_smart_downloads_action_pin">Ամրացնել</string>
+  <string name="morphe_music_smart_downloads_action_unpin">Հեռացնել ամրացումը</string>
+  <string name="morphe_music_smart_downloads_action_protect">Պաշտպանել</string>
+  <string name="morphe_music_smart_downloads_action_unprotect">Հեռացնել պաշտպանությունը</string>
+  <string name="morphe_music_smart_downloads_action_cache_now">Ներբեռնել հիմա</string>
+  <string name="morphe_music_smart_downloads_action_exclude">Բացառել և հեռացնել</string>
+  <string name="morphe_music_smart_downloads_action_delete">Հեռացնել</string>
+  <string name="morphe_music_smart_downloads_toast_protected">Պաշտպանված</string>
+  <string name="morphe_music_smart_downloads_toast_unprotected">Չպաշտպանված</string>
+  <string name="morphe_music_smart_downloads_toast_queued_critical">Ներբեռնում է հաջորդը</string>
+  <string name="morphe_music_smart_downloads_toast_excluded">Բացառված</string>
+  <string name="morphe_music_smart_downloads_toast_deleted">Հեռացված</string>
+  <string name="morphe_music_smart_downloads_state_cached">Ներբեռնված</string>
+  <string name="morphe_music_smart_downloads_state_downloading">Ներբեռնում է</string>
+  <string name="morphe_music_smart_downloads_state_plays">%1$s/%2$s լսում</string>
+  <string name="morphe_music_smart_downloads_tag_pinned">Ամրացված</string>
+  <string name="morphe_music_smart_downloads_tag_protected">Պաշտպանված</string>
+  <string name="morphe_music_smart_downloads_tag_liked">Հավանեցված</string>
+  <string name="morphe_music_smart_downloads_overview_text">"Երգեր
+- Ներբեռնված՝ %1$s / %2$s
+- Ներբեռնվում է՝ %3$s
+- Ամրացված՝ %4$s
+- Պաշտպանված՝ %5$s
+- Հավանած՝ %6$s
+- Հերթում՝ %7$s
+- Ձախողված՝ %8$s
+
+Պահոց
+- Օգտագործված (մոտավոր)՝ %9$s ՄԲ
+- Առավելագույնը՝ %10$s ՄԲ (%11$s)
+- Մնացած՝ %12$s ՄԲ
+- Ազատ սարքի վրա՝ %13$s ՄԲ
+- Մաքրում՝ %14$s
+- Մաքրելու երգեր՝ %15$s"</string>
+  <string name="morphe_music_smart_downloads_activity_empty">Դեռևս գործողություն չկա</string>
+  <string name="morphe_music_smart_downloads_insights_top">Ամենաշատ նվագվողները</string>
+  <string name="morphe_music_smart_downloads_insights_approaching">Գրեթե բավարար նվագվել է</string>
+  <string name="morphe_music_smart_downloads_insights_none">Ոչ մի</string>
+  <string name="morphe_music_smart_downloads_insights_queue">Հերթ</string>
+  <string name="morphe_music_smart_downloads_insights_queue_empty">Հերթը դատարկ է</string>
+  <string name="morphe_music_smart_downloads_clear_title">Մաքրել</string>
+  <string name="morphe_music_smart_downloads_clear_opt_preview">Ցույց տալ մաքրվող երգերը</string>
+  <string name="morphe_music_smart_downloads_clear_opt_select">Հեռացնել երգերը</string>
+  <string name="morphe_music_smart_downloads_clear_opt_protect">Պաշտպանել երգերը</string>
+  <string name="morphe_music_smart_downloads_clear_opt_all">Հեռացնել բոլոր երգերը, որոնք ամրացված կամ պաշտպանված չեն</string>
+  <string name="morphe_music_smart_downloads_preview_title">Մաքրել</string>
+  <string name="morphe_music_smart_downloads_preview_empty">Չկան մաքրվող երգեր</string>
+  <string name="morphe_music_smart_downloads_preview_candidates_title">Մաքրվող երգեր (%s)</string>
+  <string name="morphe_music_smart_downloads_preview_run">Մաքրել</string>
+  <string name="morphe_music_smart_downloads_preview_cleaned">%s երգ հեռացվեց</string>
+  <string name="morphe_music_smart_downloads_no_tracks">Խելացի ներբեռնումները դեռ չունեն երգեր</string>
+  <string name="morphe_music_smart_downloads_delete_selected_title">Հեռացնել երգերը</string>
+  <string name="morphe_music_smart_downloads_delete_selected_btn">Հեռացնել</string>
+  <string name="morphe_music_smart_downloads_removed_count">%s երգ հեռացվեց</string>
+  <string name="morphe_music_smart_downloads_protect_title">Պաշտպանել երգերը</string>
+  <string name="morphe_music_smart_downloads_done">Պատրաստ է</string>
+  <string name="morphe_music_smart_downloads_confirm_clear_title">Հեռացնե՞լ բոլոր երգերը։</string>
+  <string name="morphe_music_smart_downloads_confirm_clear_msg">Ամրացված և պաշտպանված երգերը կպահպանվեն:</string>
+  <string name="morphe_music_smart_downloads_clear_btn">Հեռացնել</string>
+  <string name="morphe_music_smart_downloads_cleared_toast">Երգերը հեռացվեցին</string>
 </resources>

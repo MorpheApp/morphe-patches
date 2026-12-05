@@ -635,12 +635,28 @@ Second \"item\" text"</string>
   <string name="morphe_player_control_buttons_background_opacity_title">شفافیت پس‌زمینهٔ دکمه‌های کنترل</string>
   <string name="morphe_player_control_buttons_background_opacity_summary">شفافیت پس‌زمینهٔ پشت دکمه‌های کنترل پخش‌کننده و نوار زمان را تنظیم کنید (۰ نامرئی و ۱۰۰ یک‌دست است)</string>
   <!-- layout.captions.autoCaptionsPatch -->
-  <string name="morphe_auto_captions_style_title">قابل‌مشاهده‌بودن زیرنویس خودکار</string>
+  <string name="morphe_auto_captions_style_title">زیرنویس‌های خودکار</string>
   <string name="morphe_auto_captions_style_entry_default">پیش‌فرض</string>
   <string name="morphe_auto_captions_style_entry_1">همیشه نمایش بده</string>
   <string name="morphe_auto_captions_style_entry_2">هرگز نمایش نده</string>
   <string name="morphe_auto_captions_style_entry_3">هنگام بی‌صدا نبودن نمایش بده</string>
   <string name="morphe_auto_captions_style_entry_4">هنگام بی‌صدا بودن نمایش بده</string>
+  <string name="morphe_caption_known_audio_languages_title">زبان‌های شناخته‌شده</string>
+  <string name="morphe_caption_known_audio_languages_summary">زیرنویس‌های خودکار را برای زبان‌هایی که می‌شناسید مخفی کنید.</string>
+  <string name="morphe_auto_captions_style_summary">انتخاب یک حالت، آن را بر روی ویدیوها و Shorts اعمال می‌کند. هر کدام تغییرات بعدی CC را به‌طور جداگانه به‌خاطر می‌سپارند.</string>
+  <string name="morphe_caption_shorts_mode_migrated">Shorts اکنون از این حالت استفاده می‌کنند تا زمانی که شما انتخابی برای CC داشته باشید.</string>
+  <string name="morphe_shorts_auto_captions_style_title">قابل‌مشاهده‌بودن زیرنویس خودکار Shorts</string>
+  <string name="morphe_shorts_auto_captions_style_entry_inherit">مشابه ویدیوهای معمولی</string>
+  <string name="morphe_caption_known_languages_empty">هیچ زبان شناخته‌شده‌ای انتخاب نشده است</string>
+  <string name="morphe_caption_reset_cc_title">بازنشانی انتخاب‌های دستی زیرنویس</string>
+  <string name="morphe_caption_reset_cc_summary">فراموش کردن انتخاب ذخیره‌شده برای روشن یا خاموش بودن و بازگشت به حالت نمایش فعلی</string>
+  <string name="morphe_caption_reset_watch_cc">فراموش کردن انتخاب برای ویدیوها</string>
+  <string name="morphe_caption_reset_shorts_cc">فراموش کردن انتخاب برای Shorts</string>
+  <string name="morphe_caption_visibility_reset_hint">تغییر حالت، انتخاب‌های دستی به‌خاطر سپرده‌شده برای CC در ویدیوها و Shorts را پاک می‌کند.</string>
+  <string name="morphe_caption_known_picker_hint">پنهان کردن زیرنویس‌های خودکار زمانی که صدا به زبانی است که در اینجا انتخاب می‌کنید.</string>
+  <string name="morphe_caption_reset_cc_empty">هیچ انتخاب دستی برای زیرنویس ذخیره نشده است</string>
+  <string name="morphe_caption_reset_watch_done">ویدیوها از حالت نمایش فعلی زیرنویس استفاده می‌کنند</string>
+  <string name="morphe_caption_reset_shorts_done">Shorts از حالت نمایش فعلی زیرنویس استفاده می‌کنند</string>
   <!-- layout.captions.autoTranslateCaptionsPatch -->
   <string name="morphe_auto_translate_additional_languages_title">زبان‌های ترجمه خودکار اضافی</string>
   <string name="morphe_auto_translate_additional_languages_summary">زبان‌های بیشتری را به منوی ترجمه خودکار اضافه می‌کند</string>
@@ -662,12 +678,162 @@ Second \"item\" text"</string>
   <string name="morphe_captions_advanced_summary">گزینه‌های کوکی و متن پیاده</string>
   <string name="morphe_captions_languages_title">زبان و ترجمه</string>
   <string name="morphe_captions_presentation_title">ظاهر و رفتار</string>
+  <string name="morphe_caption_visibility_group_title">قابلیت مشاهده</string>
+  <string name="morphe_caption_languages_group_title">زبان‌ها</string>
+  <string name="morphe_caption_visibility_explanation">اعمال روی ویدیوها و Shorts می‌شود. انتخاب‌های دستی CC به‌طور جداگانه به خاطر سپرده می‌شوند و تا زمانی که این حالت را تغییر دهید، اولویت دارند.</string>
+  <string name="morphe_community_captions_title">فعال‌سازی زیرنویس‌های جامعه</string>
+  <string name="morphe_community_captions_summary">ارسال شناسه فعلی ویدیوی YouTube به NekoCap برای یافتن زیرنویس‌های عمومی. محتوای زیرنویس تنها زمانی دریافت می‌شود که یک ترک را انتخاب کنید.</string>
+  <string name="morphe_community_captions_provider">NekoCap</string>
+  <string name="morphe_community_captions_track">%1$s · %2$s\n%3$s · %4$d لایک</string>
+  <string name="morphe_community_captions_unknown_author">مترجم ناشناخته</string>
+  <string name="morphe_community_captions_verified">تأیید شده</string>
+  <string name="morphe_community_captions_unverified">تأییدنشده</string>
+  <string name="morphe_community_captions_active">NekoCap · %1$s</string>
+  <string name="morphe_community_captions_selected">انتخاب‌شده · %1$s</string>
+  <string name="morphe_community_captions_no_video">زیرنویس‌های جامعه را فعال کرده و یک ویدیو را در پخش‌کننده تماشا باز کنید.</string>
+  <string name="morphe_community_captions_no_tracks">هنوز هیچ تراک NekoCap در دسترس نیست. منتظر بمانید تا شناسایی شوند و دوباره تلاش کنید.</string>
+  <string name="morphe_community_captions_off">خاموش کردن NekoCap</string>
+  <string name="morphe_community_captions_loading">در حال بارگذاری زیرنویس‌های جامعه...</string>
+  <string name="morphe_community_captions_raw_format">این ترک NekoCap از قالب فایل زیرنویسی استفاده می‌کند که پشتیبانی نمی‌شود. زیرنویس‌های فعلی حفظ خواهند شد.</string>
+  <string name="morphe_community_captions_error">بارگذاری زیرنویس‌های جامعه امکان‌پذیر نبود. زیرنویس‌های فعلی حفظ خواهند شد.</string>
+  <string name="morphe_community_captions_ready">زیرنویس‌های جامعه برای این ویدیو تنظیم شد</string>
+  <string name="morphe_captions_about_visibility_title">قابل‌مشاهده‌بودن خودکار</string>
+  <string name="morphe_captions_about_visibility_summary">"انتخاب کنید که زیرنویس‌ها از YouTube پیروی کنند، همیشه نمایش داده شوند، خاموش بمانند، یا فقط هنگام بی‌صدا یا فعال بودن صدا ظاهر شوند.
+
+انتخاب‌های دستی CC شما اولویت دارند و به‌طور جداگانه برای Watch و Shorts به‌خاطر سپرده می‌شوند. برای پاک کردن هر یک از انتخاب‌های ذخیره‌شده بدون تغییر حالت خودکار، از «بازنشانی انتخاب‌های دستی زیرنویس» استفاده کنید. انتخاب یک حالت متفاوت، هر دو انتخاب ذخیره‌شده را پاک می‌کند."</string>
+  <string name="morphe_captions_about_languages_title">ترجیحات زبان</string>
+  <string name="morphe_captions_about_languages_summary">"زبان‌های ترجیحی را به ترتیب اولویت مرتب کنید. اولین گزینه موجود استفاده می‌شود. زبان برنامه از زبان فعلی برنامه شما پیروی می‌کند؛ زبان اصلی ویدیو به جای یک زبان ثابت، از ویدیو پیروی می‌کند.
+
+وقتی تایید شود که زبان صوتی فعلی زبانی است که شما می‌فهمید، زبان‌های شناخته‌شده به طور خودکار زیرنویس‌های فعال را پنهان می‌کنند. این شامل صدای دوبله شده پشتیبانی شده نیز می‌شود.
+
+از منوی ترجمه خودکار برای مرتب‌سازی موارد مورد علاقه و انتخاب اینکه آیا زبان‌های اخیر یا اضافی نمایش داده شوند یا خیر، استفاده کنید. قبل از خروج، تغییرات زبان خود را ذخیره کنید."</string>
+  <string name="morphe_captions_about_bilingual_title">زیرنویس‌های دوزبانه</string>
+  <string name="morphe_captions_about_bilingual_summary">"یک زبان ثانویه انتخاب کنید، سپس زیرنویس‌های دوزبانه را در منوی زیرنویس‌های ویدیو فعال کنید. برای نمایش دو زبان، هر دو مرحله لازم است.
+
+در صورت موجود بودن، از یک ترک آپلود شده یا ترجمه YouTube استفاده می‌شود. ترک‌های آپلود شده زمان‌بندی و استایل‌های خود را حفظ می‌کنند. یک ارائه‌دهنده ترجمه خارجی نیز می‌تواند زبان دوم را تامین کند؛ این کار متن زیرنویس را به سرویس انتخاب شده ارسال می‌کند.
+
+پیام‌های وضعیت به شما اطلاع می‌دهند که چه زمانی زبان دوم در حال آماده‌سازی است یا در دسترس نیست."</string>
+  <string name="morphe_captions_about_stable_title">بلاک‌های زیرنویس ثابت</string>
+  <string name="morphe_captions_about_stable_summary">"بلاک‌های کپشن پایدار را فعال کنید تا کپشن‌های خودکار پشتیبانی‌شده را به‌جای قطعاتی که مدام تغییر می‌کنند، در بلاک‌های کامل بخوانید. بلاک‌ها از زمان‌بندی اصلی کپشن، از جمله پس از جستجو، پیروی می‌کنند.
+
+در جایی که زمان‌بندی اجازه دهد، بلاک‌ها بدون حذف متن یا کاهش اندازه فونت انتخابی شما، در دو خط جای می‌گیرند. کپشن‌های آپلودشده چیدمان اصلی خود را حفظ می‌کنند."</string>
+  <string name="morphe_captions_about_appearance_title">ظاهر و چیدمان</string>
+  <string name="morphe_captions_about_appearance_summary">"منوی «سفارشی‌سازی کپشن‌ها» یا «اندازه و استایل» را در منوی پلیر باز کنید. تغییرات به‌طور خودکار ذخیره می‌شوند. پروفایل‌های تک‌زبانه و دوزبانه مستقل هستند. در حالت دوزبانه، از یک استایل مشترک استفاده کنید یا استایل‌های اصلی و ثانویه را به‌طور جداگانه سفارشی کنید؛ فاصله و ترتیب نمایش مشترک می‌مانند.
+
+اندازه، فونت، رنگ‌ها، شفافیت، لبه‌های متن و پس‌زمینه را تنظیم کنید. عرض خودکار، عرضی خوانا را برای بلاک‌های پایدار پشتیبانی‌شده انتخاب می‌کند؛ عرض دستی، یک حداکثر را تعیین می‌کند. موقعیت خودکار، جایگذاری پلیر را حفظ می‌کند. موقعیت دستی، کپشن‌های معمولی را در محدوده امن پلیر، از جمله نوارهای سیاه صفحه کامل، جابه‌جا می‌کند. خاموش کردن یک کنترل خودکار، آخرین مقدار دستی آن را بازیابی می‌کند.
+
+تنظیمات دسترسی‌پذیری اندروید و جایگذاری تعمدی ناشر ممکن است اولویت داشته باشند. بازنشانی به شما اجازه می‌دهد محدوده مناسب را برای پروفایل خود انتخاب کنید."</string>
+  <string name="morphe_captions_about_publisher_title">فرمت‌بندی ناشر</string>
+  <string name="morphe_captions_about_publisher_summary">"کپشن‌های آپلودشده پشتیبانی‌شده، فونت‌ها، اندازه‌های نسبی متن، رنگ‌ها، شفافیت، پس‌زمینه‌ها، لبه‌های متن و جایگذاری، از جمله تفاوت‌ها در یک خط را حفظ می‌کنند. خوانش‌های روبی، متن عمودی، کاراکترهای چرخانده شده و متن‌های فشرده برای ترکیبات پشتیبانی‌شده حفظ می‌شوند.
+
+تغییرات کارائوکه و انیمیشن از زمان‌بندی ارائه شده همراه با کپشن‌ها پیروی می‌کنند. ترکیبات پشتیبانی‌نشده از رندرینگ اصلی پلیر یا یک جایگزین خوانا استفاده می‌کنند."</string>
+  <string name="morphe_captions_about_playback_title">حالت‌های پخش</string>
+  <string name="morphe_captions_about_playback_summary">"هنگام جست‌وجو یا تغییر به حالت تمام‌صفحه، زیرنویس‌ها پخش‌کننده را دنبال می‌کنند. پشتیبانی از پخش‌کننده کوچک به نسخه YouTube بستگی دارد. برای پخش‌های PiP پشتیبانی‌شده، زیرنویس‌ها را در حالت تصویر-در-تصویر فعال کنید.
+
+در صورتی که هر دو زبان جا نشوند، یک پخش‌کننده فشرده ممکن است فقط زبان اصلی را نمایش دهد."</string>
+  <string name="morphe_captions_about_limitations_title">محدودیت‌ها</string>
+  <string name="morphe_captions_about_limitations_summary">"در دسترس بودن زیرنویس و ترجمه به ویدیو و سرویس انتخاب‌شده بستگی دارد. ممکن است نمایش زبان دوم زمان‌بر باشد یا در دسترس نباشد.
+
+در مواردی که زمان‌بندی، فضا یا ظرفیت ترک مانع از گروه‌بندی ایمن شود، بلوک‌های پایدار ممکن است از دو خط بیشتر شوند یا به زیرنویس‌های اصلی پخش‌کننده بازگردند.
+
+برخی از لایه‌های هم‌پوشان، جلوه‌های لبه، حاشیه پنجره‌ها و تایپوگرافی پیشرفته تنها به طور جزئی پشتیبانی می‌شوند. قابلیت‌های موجود همچنین به نسخه YouTube و حالت پخش بستگی دارد."</string>
+  <string name="morphe_captions_about_community_title">زیرنویس‌های جامعه</string>
+  <string name="morphe_captions_about_community_summary">"زیرنویس‌های جامعه را فعال کنید تا تراک‌های عمومی در NekoCap را با استفاده از شناسه ویدیو فعلی پیدا کنید. در صورت یافتن تراک‌ها، NekoCap در منوی زیرنویس‌های ویدیو ظاهر می‌شود. زبان و مترجم را بررسی کرده، سپس یک تراک را برای دانلود و پخش انتخاب کنید.
+
+زیرنویس‌های جامعه حتی زمانی که CC یوتیوب خاموش است یا هیچ تراک زیرنویس یوتیوبی در دسترس نیست، همزمان با ویدیو پخش می‌شوند. برای متوقف کردن آن‌ها از گزینه Off یا Turn off NekoCap استفاده کنید.
+
+Discovery تنها شناسه ویدیو را ارسال می‌کند و کوکی‌های YouTube یا اطلاعات حساب کاربری را نمی‌فرستد. محتوای زیرنویس تنها پس از انتخاب تراک دانلود می‌شود. این قابلیت آزمایشی برای پخش‌کننده Watch در نظر گرفته شده و به در دسترس بودن NekoCap بستگی دارد."</string>
   <!-- layout.captions.captionViewportPatch -->
   <string name="morphe_caption_scale_title">اندازهٔ زیرنویس</string>
   <string name="morphe_caption_scale_summary">برای زیرنویس‌های تک‌زبانه و دو زبانه اعمال می‌شود</string>
+  <string name="morphe_caption_appearance_group_title">ظاهر و رفتار</string>
+  <string name="morphe_caption_appearance_editor_title">سفارشی‌سازی زیرنویس‌ها</string>
+  <string name="morphe_caption_width_title">عرض</string>
+  <string name="morphe_caption_size_slider_title">اندازه</string>
+  <string name="morphe_caption_position_slider_title">موقعیت</string>
+  <string name="morphe_caption_position_automatic">YouTube (خودکار)</string>
+  <string name="morphe_caption_appearance_style">استایل</string>
+  <string name="morphe_caption_appearance_style_summary">استایل‌های زیرنویس صریح اندروید اولویت دارند. رنگ و شفافیت می‌توانند به‌طور جداگانه به ارث برده شوند.</string>
+  <string name="morphe_caption_appearance_back">بازگشت</string>
+  <string name="morphe_caption_appearance_layout">طرح‌بندی</string>
+  <string name="morphe_caption_appearance_background">پس‌زمینه</string>
+  <string name="morphe_caption_appearance_edge">لبه</string>
+  <string name="morphe_caption_appearance_profile_single">تک‌زبانه</string>
+  <string name="morphe_caption_appearance_profile_bilingual">دوزبانه</string>
+  <string name="morphe_caption_appearance_primary">اصلی</string>
+  <string name="morphe_caption_appearance_secondary">ثانویه</string>
+  <string name="morphe_caption_appearance_independent">سفارشی‌سازی هر زبان</string>
+  <string name="morphe_caption_appearance_match_primary">مطابق با زیرنویس‌های اصلی</string>
+  <string name="morphe_caption_appearance_automatic_width">عرض خودکار</string>
+  <string name="morphe_caption_appearance_automatic_position">موقعیت خودکار</string>
+  <string name="morphe_caption_appearance_gap">فاصله‌ بین زبان‌ها (dp)</string>
+  <string name="morphe_caption_appearance_primary_below">اصلی در پایین</string>
+  <string name="morphe_caption_appearance_primary_above">اصلی در بالا</string>
+  <string name="morphe_caption_appearance_none">هیچ‌کدام</string>
+  <string name="morphe_caption_appearance_accessibility">تنظیمات زیرنویس اندروید ممکن است اولویت بیشتری نسبت به انتخاب‌های شما در اینجا داشته باشد.</string>
+  <string name="morphe_caption_menu_appearance_title">اندازه و استایل</string>
+  <string name="morphe_caption_menu_appearance_summary">تنظیم اندازه، رنگ‌ها و استایل زیرنویس</string>
+  <string name="morphe_caption_appearance_editor_summary">تنظیم اندازه، رنگ‌ها و استایل‌های دوزبانه</string>
+  <string name="morphe_caption_appearance_default_opacity">استفاده از شفافیت پیش‌فرض</string>
+  <string name="morphe_caption_appearance_opacity">شفافیت</string>
+  <string name="morphe_caption_appearance_shared_layout">چیدمان مشترک</string>
+  <string name="morphe_caption_appearance_bottom">پایین</string>
+  <string name="morphe_caption_appearance_top">بالا</string>
+  <string name="morphe_caption_appearance_accessibility_override">توسط تنظیمات زیرنویس اندروید بازنویسی شده است.</string>
+  <string name="morphe_caption_appearance_auto_save">تغییرات به‌طور خودکار ذخیره می‌شوند</string>
+  <string name="morphe_caption_appearance_reset_primary">بازنشانی استایل اصلی</string>
+  <string name="morphe_caption_appearance_reset_secondary">بازنشانی استایل ثانویه</string>
+  <string name="morphe_caption_appearance_reset_bilingual">بازنشانی کل پروفایل دوزبانه</string>
+  <string name="morphe_caption_appearance_reset_single">بازنشانی تک پروفایل</string>
+  <string name="morphe_caption_appearance_reset_primary_detail">بازگرداندن متن اصلی، اندازه، پس‌زمینه خط و پیش‌فرض‌های لبه. تنظیمات مشترک و ظاهر ثانویه بدون تغییر باقی می‌مانند.</string>
+  <string name="morphe_caption_appearance_reset_secondary_detail">متن ثانویه، اندازه، پس‌زمینه خط و پیش‌فرض‌های لبه را بازیابی کنید. تنظیمات مشترک و ظاهر اصلی بدون تغییر باقی می‌مانند.</string>
+  <string name="morphe_caption_appearance_reset_profile_detail">تمام تنظیمات این پروفایل را به حالت پیش‌فرض بازگردانید.</string>
+  <string name="morphe_caption_appearance_shared_window">پس‌زمینه پنجره (مشترک)</string>
+  <string name="morphe_caption_appearance_matches_primary">مطابق با اصلی (%s)</string>
+  <string name="morphe_caption_appearance_matches_primary_style">مطابق با استایل اصلی</string>
+  <string name="morphe_caption_appearance_edge_default_detail">پیش‌فرض (استفاده از لبه اصلی)</string>
+  <string name="morphe_caption_appearance_font">خانواده فونت</string>
+  <string name="morphe_caption_appearance_text_color">رنگ متن</string>
+  <string name="morphe_caption_appearance_text_opacity">شفافیت متن</string>
+  <string name="morphe_caption_appearance_line_color">رنگ پس‌زمینه خط</string>
+  <string name="morphe_caption_appearance_line_opacity">شفافیت پس‌زمینه خط</string>
+  <string name="morphe_caption_appearance_window_color">رنگ پس‌زمینه پنجره</string>
+  <string name="morphe_caption_appearance_window_opacity">شفافیت پس‌زمینه پنجره</string>
+  <string name="morphe_caption_appearance_shadow">افکت لبه</string>
+  <string name="morphe_caption_appearance_shadow_color">رنگ لبه</string>
+  <string name="morphe_caption_appearance_outline">خط دور</string>
+  <string name="morphe_caption_appearance_text_group">متن</string>
+  <string name="morphe_caption_appearance_line_group">پس‌زمینه خط</string>
+  <string name="morphe_caption_appearance_window_group">پس‌زمینه پنجره</string>
+  <string name="morphe_caption_appearance_edge_group">لبه متن</string>
+  <string name="morphe_caption_appearance_inherit">به‌ارث‌بری</string>
+  <string name="morphe_caption_appearance_default">پیش‌فرض</string>
+  <string name="morphe_caption_appearance_sans_serif">بدون سریف</string>
+  <string name="morphe_caption_appearance_serif">سریف</string>
+  <string name="morphe_caption_appearance_monospace">تک‌فاصله</string>
+  <string name="morphe_caption_appearance_condensed">فشرده</string>
+  <string name="morphe_caption_appearance_hard_shadow">سایه سخت</string>
+  <string name="morphe_caption_appearance_soft_shadow">سایه نرم</string>
+  <string name="morphe_caption_appearance_white">سفید</string>
+  <string name="morphe_caption_appearance_black">مشکی</string>
+  <string name="morphe_caption_appearance_yellow">زرد</string>
+  <string name="morphe_caption_appearance_cyan">فیروزه‌ای</string>
+  <string name="morphe_caption_appearance_green">سبز</string>
+  <string name="morphe_caption_appearance_red">قرمز</string>
+  <string name="morphe_caption_appearance_blue">آبی</string>
+  <string name="morphe_caption_appearance_single">زیرنویس‌های تک</string>
+  <string name="morphe_caption_preview_primary">دریاچه امروز صبح آرام است.</string>
+  <string name="morphe_caption_preview_secondary">دریاچه امروز صبح آرام است.</string>
+  <string name="morphe_caption_vertical_offset_title">آفست عمودی زیرنویس</string>
+  <string name="morphe_caption_vertical_offset_summary">مقادیر مثبت، زیرنویس‌ها را در پخش‌کننده معمولی بالا می‌برند. بازنشانی، موقعیت اصلی را بازیابی می‌کند</string>
   <!-- layout.captions.copyTranscriptPatch -->
-  <string name="morphe_captions_in_pip_title">نمایش زیرنویس‌ها در تصویر در تصویر</string>
+  <string name="morphe_captions_in_pip_title">زیرنویس‌ها در حالت تصویر در تصویر</string>
+  <string name="morphe_captions_about_export_title">خروجی متن پیاده‌شده</string>
+  <string name="morphe_captions_about_export_summary">"گزینه کپی متن پیاده‌شده را در بخش پیشرفته فعال کنید، سپس پنل متن پیاده‌شده ویدیو را باز کنید. کپی، متن را در کلیپ‌بورد قرار می‌دهد؛ خروجی، فایل‌های TXT، SRT یا WebVTT را با استفاده از انتخاب‌کننده اسناد اندروید ذخیره می‌کند.
+
+متن پیاده‌شده باید در دسترس باشد. SRT و WebVTT از برچسب‌های زمانی موجود استفاده می‌کنند؛ فایل‌های خروجی تمام جلوه‌های بصری ناشر را بازتولید نمی‌کنند."</string>
   <string name="morphe_copy_transcript_title">کپی متن پیاده‌شده</string>
+  <string name="morphe_copy_transcript_summary">دکمه‌ای را به پنل متن پیاده‌شده اضافه می‌کند که متن را به زبانی که پنل با آن باز شده است، کپی می‌کند. برای تغییر گزینه‌ها و زبان تک کپی، دکمه را فشار دهید و نگه دارید</string>
   <string name="morphe_copy_transcript_copied">متن در کلیپ‌بورد کپی شد</string>
   <string name="morphe_copy_transcript_empty">هیچ متنی در دسترس نیست</string>
   <string name="morphe_copy_transcript_error">امکان کپی متن وجود نداشت</string>
@@ -678,18 +844,68 @@ Second \"item\" text"</string>
   <string name="morphe_copy_transcript_chapters_title">شامل فصل‌ها شود</string>
   <string name="morphe_copy_transcript_chapters_summary">در متن کپی‌شده، عنوان هر فصل پیش از خطوط مربوط به آن قرار می‌گیرد</string>
   <string name="morphe_copy_transcript_language_title">زبان</string>
+  <string name="morphe_copy_transcript_auto_generated">%s (تولید شده به‌صورت خودکار)</string>
   <!-- layout.captions.preferredCaptionLanguagePatch -->
   <string name="morphe_preferred_caption_language_title">زبان ترجیحی زیرنویس</string>
-  <string name="morphe_preferred_caption_language_summary">به طور خودکار یک زبان زیرنویس برای هر ویدیو انتخاب می‌کند</string>
+  <string name="morphe_preferred_caption_language_summary">زمانی که زیرنویس‌ها فعال هستند، یک ترک منطبق را انتخاب می‌کند. در صورت عدم دسترسی به ترک منطبق، می‌تواند از ترجمه خودکار استفاده کند</string>
   <string name="morphe_preferred_caption_language_entry_off">خاموش</string>
+  <string name="morphe_caption_original_language">زبان اصلی ویدیو</string>
+  <string name="morphe_caption_video_language">زبان ویدیو</string>
+  <string name="morphe_caption_fallback_language_1_title">زبان اولویت دوم</string>
+  <string name="morphe_caption_fallback_language_2_title">زبان اولویت سوم</string>
+  <string name="morphe_caption_fallback_language_summary">برای زیرنویس‌های تک‌زبانه، پیش از ترجمه خودکار، تطبیق ترک‌ها را به ترتیب اولویت امتحان کنید</string>
+  <string name="morphe_caption_favorite_language_1_title">اولین زبان مورد علاقه برای زیرنویس</string>
+  <string name="morphe_caption_favorite_language_2_title">دومین زبان مورد علاقه برای زیرنویس</string>
+  <string name="morphe_caption_favorite_language_3_title">سومین زبان مورد علاقه برای زیرنویس</string>
+  <string name="morphe_caption_favorite_language_summary">یک زبان موجود را به بالای منوی ترجمه خودکار منتقل می‌کند</string>
+  <string name="morphe_caption_show_recent_languages_title">نمایش زبان‌های زیرنویس اخیراً انتخاب‌شده</string>
+  <string name="morphe_caption_show_recent_languages_summary">تا پنج زبان که به‌صورت دستی انتخاب شده‌اند را پس از علاقه‌مندی‌ها در منوی ترجمه خودکار نمایش می‌دهد</string>
+  <string name="morphe_caption_language_order_title">زبان‌های ترجیحی</string>
+  <string name="morphe_caption_language_order_empty">YouTube زبان را انتخاب می‌کند</string>
+  <string name="morphe_caption_favorites_title">زبان‌های علاقه‌مندی</string>
+  <string name="morphe_caption_favorites_empty">هیچ زبان علاقه‌مندی وجود ندارد</string>
+  <string name="morphe_caption_language_add">افزودن زبان</string>
+  <string name="morphe_caption_language_up">حرکت به بالا</string>
+  <string name="morphe_caption_language_down">حرکت به پایین</string>
+  <string name="morphe_caption_language_remove">حذف</string>
+  <string name="morphe_caption_language_separator">"، "</string>
+  <string name="morphe_caption_translation_menu_title">منوی ترجمه خودکار</string>
+  <string name="morphe_caption_translation_menu_summary">علاقمندی‌ها، زبان‌های اخیر و زبان‌های اضافی</string>
+  <string name="morphe_caption_translation_menu_options">گزینه‌های منو</string>
+  <string name="morphe_caption_translation_menu_recent">نمایش زبان‌های اخیر</string>
+  <string name="morphe_caption_translation_menu_additional">نمایش زبان‌های بیشتر</string>
+  <string name="morphe_caption_favorites_add">افزودن به علاقمندی‌ها</string>
+  <string name="morphe_caption_language_search">جستجوی زبان‌ها</string>
+  <string name="morphe_caption_language_app">زبان برنامه</string>
+  <string name="morphe_caption_language_selected">زبان‌های منتخب</string>
+  <string name="morphe_caption_language_no_matches">هیچ زبان مطابق پیدا نشد</string>
+  <string name="morphe_caption_language_drag">برای مرتب‌سازی دوباره %s را بکشید</string>
+  <string name="morphe_caption_language_action">%1$s: %2$s</string>
+  <string name="morphe_caption_language_priority_hint">اولین زبان موجود شما استفاده شده است.</string>
+  <string name="morphe_caption_language_available">زبان‌های موجود</string>
+  <string name="morphe_caption_language_limit">تا %d زبان. برای افزودن زبان جدید، یکی را حذف کنید.</string>
+  <string name="morphe_caption_language_modes">حالت‌های زبان</string>
+  <string name="morphe_caption_language_priority_row">اولویت %1$d، %2$s</string>
+  <string name="morphe_caption_language_unsaved_title">تغییرات ذخیره نشده</string>
+  <string name="morphe_caption_language_unsaved_message">بدون ذخیره کردن ترجیحات زبان خود بازگردید؟</string>
+  <string name="morphe_caption_language_discard">نادیده گرفتن تغییرات</string>
+  <string name="morphe_caption_menu_favorites_summary">علاقه‌مندی‌ها: %s</string>
+  <string name="morphe_caption_menu_recent_enabled">زبان‌های اخیر فعال است</string>
+  <string name="morphe_caption_menu_additional_enabled">زبان‌های بیشتر فعال است</string>
+  <string name="morphe_caption_menu_default">منوی پیش‌فرض YouTube</string>
   <!-- layout.captions.stableCaptionBlocksPatch -->
   <string name="morphe_caption_block_translation_failed">برخی ترجمه‌های زیرنویس در دسترس نیستند. نمایش زیرنویس‌های موجود.</string>
   <string name="morphe_caption_blocks_too_large">هر دو زبان زیرنویس در این پخش‌کننده جا نمی‌شوند. نمایش زبان اصلی.</string>
   <string name="morphe_dual_captions_enabled_title">زیرنویس‌های دو زبانه</string>
-  <string name="morphe_secondary_caption_language_title">زبان ثانویهٔ زیرنویس</string>
-  <string name="morphe_secondary_caption_language_summary">زبان دومی را همراه با زیرنویس‌ها نمایش می‌دهد و یک سوئیچ «زیرنویس‌های دو زبانه» به منوی زیرنویس‌ها اضافه می‌کند</string>
+  <string name="morphe_secondary_caption_language_title">زبان ثانویه</string>
+  <string name="morphe_secondary_caption_language_summary">پس از انتخاب یک زبان، زیرنویس‌های دوزبانه را در منوی زیرنویس‌های پخش‌کننده فعال کنید. ترک‌های آپلود شده زمان‌بندی و استایل‌های خود را حفظ می‌کنند. اگر یک سرویس خارجی زیرنویس‌ها را ترجمه کند، برنامه متن زیرنویس را به آن سرویس ارسال می‌کند.</string>
   <string name="morphe_stable_caption_blocks_title">بلاک‌های کپشن پایدار</string>
-  <string name="morphe_stable_caption_blocks_summary">زیرنویس‌های خودکار تک‌زبانه را در بلوک‌های پایدار و خواندنی گروه‌بندی می‌کند. زیرنویس‌های دو زبانه همیشه از بلوک‌ها استفاده می‌کنند. برخی کلمات ممکن است پیش از گفته شدن ظاهر شوند</string>
+  <string name="morphe_stable_caption_blocks_summary">نمایش زیرنویس‌های خودکار به صورت بلوک‌های کامل</string>
+  <string name="morphe_caption_secondary_picker_hint">زبان دوم زیرنویس را انتخاب کنید. هنگام پخش، منوی Captions پخش‌کننده را باز کرده و Bilingual captions را فعال کنید.</string>
+  <string name="morphe_caption_secondary_status_preparing">در حال آماده‌سازی زیرنویس دوم…</string>
+  <string name="morphe_caption_secondary_status_unavailable">زیرنویس دوم در دسترس نیست</string>
+  <string name="morphe_caption_secondary_status_retry">ترجمه زیرنویس دوم موقتاً در دسترس نیست</string>
+  <string name="morphe_caption_secondary_menu_hint">زیرنویس‌های دو زبانه را در منوی پخش‌کننده فعال کنید.</string>
   <!-- layout.captions.transcriptPatch -->
   <string name="morphe_fix_transcript_title">رفع متن پیاده‌شده</string>
   <string name="morphe_fix_transcript_summary">شکست بررسی پیش‌شرطی را که می‌تواند مانع بارگذاری متن پیاده‌شده شود رفع می‌کند</string>
@@ -854,14 +1070,8 @@ Second \"item\" text"</string>
 • Shorts در پخش‌کنندهٔ معمولی باز می‌شود
 • نوار عملیات قدیمی ویدیو به‌صورت بازشده نمایش داده می‌شود"</string>
   <string name="morphe_change_form_factor_car_display_title">چیدمان خودرویی در نمایشگرهای ماشین</string>
-  <string name="morphe_change_form_factor_car_display_summary_on">چیدمان خودرویی زمانی استفاده می‌شود که YouTube روی نمایشگر ماشین، مثلاً توسط Android Auto یا DriveDeck، نمایش داده شود</string>
-  <string name="morphe_change_form_factor_car_display_summary_off">چیدمان خودرویی در نمایشگرهای ماشین استفاده نمی‌شود</string>
   <string name="morphe_change_form_factor_car_display_any_title">استفاده در هر نمایشگر خارجی</string>
-  <string name="morphe_change_form_factor_car_display_any_summary_on">هر نمایشگری به‌جز صفحه گوشی، از جمله تلویزیون یا مانیتور، یک نمایشگر ماشین محسوب می‌شود</string>
-  <string name="morphe_change_form_factor_car_display_any_summary_off">"نمایشگرهای ماشین توسط Android Auto، نام‌های نمایشگر و حالت رابط کاربری ماشین شناسایی می‌شوند. در اندروید ۱۵ و نسخه‌های جدیدتر، mirroring صفحه توسط DriveDeck، Gearslip، graphene-auto یا MyCar نیز یک نمایشگر ماشین محسوب می‌شود"</string>
   <string name="morphe_change_form_factor_car_display_hide_navigation_bar_title">مخفی‌سازی خودکار نوار ناوبری در نمایشگرهای خودرو</string>
-  <string name="morphe_change_form_factor_car_display_hide_navigation_bar_summary_on">نوار ناوبری در نمایشگر خودرو پس از مدتی عدم استفاده، مخفی می‌شود. برای نمایش آن، از لبه پایین به بالا بکشید</string>
-  <string name="morphe_change_form_factor_car_display_hide_navigation_bar_summary_off">نوار ناوبری همیشه در نمایشگرهای خودرو نمایش داده می‌شود</string>
   <string name="morphe_change_form_factor_car_display_hide_navigation_bar_delay_title">تأخیر مخفی‌سازی خودکار</string>
   <string name="morphe_change_form_factor_car_display_hide_navigation_bar_delay_summary">مدت زمانی که نوار ناوبری پس از نمایش یا لمس، باقی می‌ماند</string>
   <!-- layout.hide.ambientmode.ambientModePatch -->
@@ -1148,6 +1358,28 @@ Second \"item\" text"</string>
   <string name="morphe_hide_stats_hidden_24h_reset_title">شمارندهٔ ۲۴ ساعت گذشته بازنشانی شود؟</string>
   <string name="morphe_hide_stats_hidden_all_title">ویدئوهای پنهان‌شده در همهٔ زمان‌ها</string>
   <string name="morphe_hide_stats_hidden_all_reset_title">شمارندهٔ همهٔ زمان‌ها بازنشانی شود؟</string>
+  <string name="morphe_unwatched_videos_screen_title">ویدئوهای تماشا نشده</string>
+  <string name="morphe_unwatched_videos_screen_summary">ویدئوهای تماشا شده را فیلتر کنید و مکان نمایش دکمه تغییر وضعیت نوار ابزار را انتخاب کنید</string>
+  <string name="morphe_hide_watched_videos_title">پنهان‌کردن ویدئوهای تماشا شده</string>
+  <string name="morphe_hide_watched_videos_summary">پنهان کردن ویدئوهایی که درصد پیشرفت تماشای آن‌ها به مقدار انتخاب شده می‌رسد</string>
+  <string name="morphe_watched_video_percentage_title">درصد تماشا شده</string>
+  <string name="morphe_watched_video_percentage_summary">حداقل پیشرفت تماشای یک ویدیو برای اینکه به‌عنوان تماشا شده محسوب شود</string>
+  <string name="morphe_unwatched_videos_button_title">نمایش دکمه تغییر وضعیت نوار ابزار</string>
+  <string name="morphe_unwatched_videos_button_summary">تغییر بین نمایش همه ویدیوها و ویدیوهای تماشا نشده از طریق نوار ابزار</string>
+  <string name="morphe_unwatched_videos_screens_title">نمایش دکمه تغییر وضعیت و فعال کردن فیلتر</string>
+  <string name="morphe_unwatched_videos_home_title">خانه</string>
+  <string name="morphe_unwatched_videos_subscriptions_title">عضویت‌ها</string>
+  <string name="morphe_unwatched_videos_search_title">نتایج جست‌وجو</string>
+  <string name="morphe_unwatched_videos_channels_title">صفحات کانال</string>
+  <string name="morphe_unwatched_videos_about_category_title">درباره ویدیوهای تماشا نشده</string>
+  <string name="morphe_unwatched_videos_about_summary">"ویدیوها بر اساس نوار پیشرفت تماشای تصویر بندانگشتی‌شان پنهان می‌شوند
+ویدیوهای بدون نوار پیشرفت همیشه نمایش داده می‌شوند. Shorts، لیست‌های پخش و میکس‌ها هرگز پنهان نمی‌شوند
+صفحات انتخاب‌شده فیلتر می‌شوند و دکمه تغییر وضعیت نوار ابزار را نمایش می‌دهند
+دکمه تغییر وضعیت نوار ابزار صفحه را دوباره بارگذاری می‌کند. پس از تغییر فیلتر در اینجا، برای اعمال مجدد فیلتر، صفحه را رفرش کرده یا دوباره باز کنید"</string>
+  <string name="morphe_unwatched_videos_show_all">نمایش همه ویدیوها</string>
+  <string name="morphe_unwatched_videos_chip">تماشا نشده</string>
+  <string name="morphe_unwatched_videos_show_unwatched">نمایش ویدیوهای تماشا نشده</string>
+  <string name="morphe_unwatched_videos_refresh">برای اعمال فیلتر ویدیو، این صفحه را رفرش کرده یا دوباره باز کنید</string>
   <string name="morphe_hide_videos_by_duration_screen_title">فیلتر مدت‌زمان</string>
   <string name="morphe_hide_videos_by_duration_screen_summary">پنهان‌کردن ویدئوهایی که بیش از حد کوتاه یا بلند هستند در فیدها و جست‌وجو</string>
   <string name="morphe_hide_videos_by_duration_about_summary">"بخش‌های خانه / اشتراک‌ها / جستجو فیلتر شده‌اند تا ویدئوها را بر اساس مدت‌زمانشان پنهان کنند
@@ -2213,4 +2445,9 @@ AVC (H.264)
   <string name="morphe_tablet">تبلت</string>
   <!-- 'Watch later' should be translated using the same localized wording YouTube displays for the playlist. -->
   <string name="morphe_watch_later">بعداً تماشا می‌کنم</string>
+  <string name="morphe_get_caption_cookies_loading">در حال دریافت کوکی‌های زیرنویس...</string>
+  <string name="morphe_export_transcript_title">ذخیره متن پیاده‌شده</string>
+  <string name="morphe_export_transcript_saved">متن پیاده‌شده ذخیره شد</string>
+  <string name="morphe_export_transcript_error">امکان ذخیره متن پیاده‌شده وجود نداشت</string>
+  <string name="morphe_captions_about_community_ass_summary">ترک‌های جامعه ASS/SSA برای استایل‌ها و انیمیشن‌های طراحی‌شده از libass استفاده می‌کنند. چیدمان آن‌ها به جای کنترل‌های ظاهری معمول، از اسکریپت پیروی می‌کند. نبود فونت‌های مورد نیاز ممکن است نتیجه را تغییر دهد. اگر کتابخانه‌های بومی قابل بارگذاری نباشند، مانند برخی از نصب‌های روت، این ترک‌ها فهرست نمی‌شوند.</string>
 </resources>

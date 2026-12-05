@@ -635,12 +635,28 @@ Second \"item\" text"</string>
   <string name="morphe_player_control_buttons_background_opacity_title">Удирдлагын товчнуудын арын дэвсгэрийн тунгалаг байдал</string>
   <string name="morphe_player_control_buttons_background_opacity_summary">Тоглуулах удирдлагын товчлуур болон хугацааны зурхын ард байгаа дэвсгэрийн тунгалаг байдлыг тохируулах (0 нь үл үзэгдэх, 100 нь бүрэн харагдах)</string>
   <!-- layout.captions.autoCaptionsPatch -->
-  <string name="morphe_auto_captions_style_title">Автомат хадмалтын харагдац</string>
+  <string name="morphe_auto_captions_style_title">Автомат хадмалга</string>
   <string name="morphe_auto_captions_style_entry_default">Үндсэн</string>
   <string name="morphe_auto_captions_style_entry_1">Үргэлж харуулах</string>
   <string name="morphe_auto_captions_style_entry_2">Хэзээ ч харуулахгүй</string>
   <string name="morphe_auto_captions_style_entry_3">Дууг нээхэд харуулах</string>
   <string name="morphe_auto_captions_style_entry_4">Дууг хаасан үед харуулах</string>
+  <string name="morphe_caption_known_audio_languages_title">Мэдэх хэлнүүд</string>
+  <string name="morphe_caption_known_audio_languages_summary">Таны мэддэг хэлнүүдийн автоматаар үүсгэх хадмал хучуулгыг нуух.</string>
+  <string name="morphe_auto_captions_style_summary">Төлөв сонгох нь видео болон Shorts-д хамаарна. Төлөв бүр нь дараах CC өөрчлөлтүүдийг тус бүртээ хадгална.</string>
+  <string name="morphe_caption_shorts_mode_migrated">Та CC сонголт хийх хүртэл Shorts одоо энэ төлөвийг ашиглана.</string>
+  <string name="morphe_shorts_auto_captions_style_title">Shorts-ийн автоматаар үүсгэх хадмал хучуулгын харагдах байдал</string>
+  <string name="morphe_shorts_auto_captions_style_entry_inherit">Энгийн видеотой адил</string>
+  <string name="morphe_caption_known_languages_empty">Мэддэг хэл сонгоогүй байна</string>
+  <string name="morphe_caption_reset_cc_title">Гар аргаар сонгосон хадмал орчуулгыг сэргээх</string>
+  <string name="morphe_caption_reset_cc_summary">Хадгалагдсан асаах эсвэл унтраах сонголтыг устгаж, одоогийн харагдах горим руу буцнаа</string>
+  <string name="morphe_caption_reset_watch_cc">Видеоны сонголтыг устгах</string>
+  <string name="morphe_caption_reset_shorts_cc">Shorts-ийн сонголтыг устгах</string>
+  <string name="morphe_caption_visibility_reset_hint">Горимыг өөрчлөхөд видео болон Shorts-ийн гар аргаар сонгосон хадмал орчуулгын тохиргоонууд устана.</string>
+  <string name="morphe_caption_known_picker_hint">Аудио нь таны энд сонгосон хэл дээр байх үед автомат хадмал орчуулгыг нуух.</string>
+  <string name="morphe_caption_reset_cc_empty">Гар аргаар сонгосон хадмал орчуулгын тохиргоо хадгалагдаагүй байна</string>
+  <string name="morphe_caption_reset_watch_done">Видеонууд хадмал орчуулгын одоогийн харагдах горимыг ашиглана</string>
+  <string name="morphe_caption_reset_shorts_done">Shorts нь хадгалагдсан хадмал орчуулгын харагдах горимыг ашиглана</string>
   <!-- layout.captions.autoTranslateCaptionsPatch -->
   <string name="morphe_auto_translate_additional_languages_title">Нэмэлт авто-орчуулгын хэлнүүд</string>
   <string name="morphe_auto_translate_additional_languages_summary">Автоматаар орчуулах цэсэнд илүү олон хэл нэмнэ</string>
@@ -662,12 +678,162 @@ Second \"item\" text"</string>
   <string name="morphe_captions_advanced_summary">Cookie болон бичвэрийн сонголтууд</string>
   <string name="morphe_captions_languages_title">Хэл болон орчуулга</string>
   <string name="morphe_captions_presentation_title">Гадаж харагдах байдал болон зан төлөв</string>
+  <string name="morphe_caption_visibility_group_title">Харагдах байдал</string>
+  <string name="morphe_caption_languages_group_title">Хэлнүүд</string>
+  <string name="morphe_caption_visibility_explanation">Видео болон Shorts-д хамаарна. Гар аргаар сонгосон CC тохиргоог тусдаа санаж, та энэ горимыг өөрчлөх хүртэл тэдгээр нь давуу эрхтэй байна.</string>
+  <string name="morphe_community_captions_title">Олон нийтийн хадмал орчуулгыг идэвхжүүлэх</string>
+  <string name="morphe_community_captions_summary">Нитийн хадмал орчуулгыг хайхын тулд YouTube видеоны ID-г NekoCap руу илгээнэ. Хадмал орчуулгын агуулгыг зөвхөн та трек сонгох үед татаж авна.</string>
+  <string name="morphe_community_captions_provider">NekoCap</string>
+  <string name="morphe_community_captions_track">%1$s · %2$s\n%3$s · %4$d лайк</string>
+  <string name="morphe_community_captions_unknown_author">Үл мэдэгдэх орчуулагч</string>
+  <string name="morphe_community_captions_verified">Баталгаажсан</string>
+  <string name="morphe_community_captions_unverified">Баталгаажаагүй</string>
+  <string name="morphe_community_captions_active">NekoCap · %1$s</string>
+  <string name="morphe_community_captions_selected">Сонгогдсон · %1$s</string>
+  <string name="morphe_community_captions_no_video">Нийгэмлэгийн хадмал гарчгийг идэвхжүүлж, видеог тоглуулагчаар нээгээрэй.</string>
+  <string name="morphe_community_captions_no_tracks">NekoCap-ийн трек одоогоор боломжгүй байна. Хайж олохыг хүлээгээд дахин оролдоно уу.</string>
+  <string name="morphe_community_captions_off">NekoCap-ийг унтраах</string>
+  <string name="morphe_community_captions_loading">Олон нийтийн хадмал орчуулга ачаалж байна…</string>
+  <string name="morphe_community_captions_raw_format">Энэхүү NekoCap трек нь дэмжигдээгүй хадмал орчуулгын файлын форматыг ашиглаж байна. Одоогийн хадмал орчуулга хэвээр үлдэх болно.</string>
+  <string name="morphe_community_captions_error">Олон нийтийн хадмал орчуулгыг ачаалж чадсангүй. Одоогийн хадмал орчуулга хэвээр үлдэх болно.</string>
+  <string name="morphe_community_captions_ready">Энэхүү видеод олон нийтийн хадмал орчуулга тохируулав</string>
+  <string name="morphe_captions_about_visibility_title">Автомат харагдах байдал</string>
+  <string name="morphe_captions_about_visibility_summary">"Хадмал орчуулга нь YouTube-ийг дагах уу, үргэлж харагдах уу, унтраах уу, эсвэл зөвхөн дууг хаах эсвэл нээх үед харагдах уу гэдгийг сонгоно уу.
+
+Таны гараар сонгосон CC тохиргоо нь тэргүүлэх бөгөөд Watch болон Shorts-д тус бүрдээ хадгалагдана. Автомат горимыг өөрчлөхгүйгээр хадгалсан сонголтыг устгахын тулд \"Гараар сонгосон хадмал орчуулгыг шинэчлэх\" функцийг ашиглана уу. Өөр горим сонгосноор хадгалсан хоёр сонголт хоёулаа устана."</string>
+  <string name="morphe_captions_about_languages_title">Хэлний сонголт</string>
+  <string name="morphe_captions_about_languages_summary">"Гол хэлнүүдийг тэргүүлэх дарааллаар нь эрэмбэлнэ. Боломжтой эхний сонголтыг ашиглана. Аппликейшний хэл нь таны одоогийн аппликейшний хэлийг дагана; Видеоны эх хэл нь тогтмол хэлээс илүү видеог дагаж тохируулагддаг.
+
+Одоогийн аудио хэл нь таны ойлгох хэл гэдгийг баталгаажуулсан тохиолдолд \"Мэдсэн хэлнүүд\" нь автоматаар идэвхжүүлсэн хадмал орчуулгыг нуух болно. Үүнд дэмжигдсэн дуу оруулалт орно.
+
+Дуртай хэлнүүдээ эрэмбэлэхийн тулд болон сүүлийн үеийн эсвэл нэмэлт хэлнүүдийг харуулах эсэхээ сонгохын тулд \"Автоматаар орчуулах\" цэсийг ашиглана. Гарахын өмнө хэлний өөрчлөлтөө хадгалаарай."</string>
+  <string name="morphe_captions_about_bilingual_title">Хоёр хэлтэй хадмал орчуулга</string>
+  <string name="morphe_captions_about_bilingual_summary">"Туслах хэл сонгоод, дараа нь видеоны Хадмал орчуулгын цэснээс Хоёр хэлтэй хадмал орчуулгыг идэвхжүүлнэ. Хоёр хэлийг харуулахын тулд эдгээр хоёр алхмыг хийх шаардлагатай.
+
+Боломжтой тохиолдолд хуулсан трек эсвэл YouTube орчуулгыг ашиглана. Хуулсан трекүүд нь өөрийн цаг хугацаа болон загвараа хадгална. Гадны орчуулгын үйлчилгээ үзүүлэгч мөн хоёр дахь хэлийг нийлүүлж болно; энэ нь хадмал орчуулгын текстийг сонгосон үйлчилгээ рүү илгээнэ.
+
+Төлөвийн мэдээллүүд нь хоёр дахь хэлийг бэлдэж байгаа эсвэл боломжгүй байгааг танд мэдэгдэнэ."</string>
+  <string name="morphe_captions_about_stable_title">Тогтвортой хадмал орчуулгын блокууд</string>
+  <string name="morphe_captions_about_stable_summary">"Дэмжигдсэн автомат хадмал орчуулгыг байнга өөрчлөгддөг хэсгүүдийн оронд бүрэн блокуудаар уншихын тулд Тогтвортой хадмал орчуулгын блокуудыг идэвхжүүлнэ. Блокууд нь хайлт хийсний дараа ч эх хадмал орчуулгын цаг хугацааг дагана.
+
+Цаг хугацаа нь боломжтой тохиолдолд блокууд нь текстийг устгахгүй эсвэл сонгосон фонтын хэмжээг багасгахгүйгээр хоёр мөрэнд багтана. Хуулсан хадмал орчуулгууд нь өөрийн эх бүтцийг хадгална."</string>
+  <string name="morphe_captions_about_appearance_title">Гадаргаа ба бүтэц</string>
+  <string name="morphe_captions_about_appearance_summary">"Тоглуулагчийн цэснээс Хадмал орчуулгыг тохируулах эсвэл Хэмжээ ба загвар хэсгийг нээнэ. Өөрчлөлтүүд автоматаар хадгалагдана. Ганц болон Хоёр хэлтэй профайлүүд нь бие биенээсээ хамааралгүй. Хоёр хэлтэй тохиргоонд дундын загвар ашиглах эсвэл Үндсэн болон Туслах загварыг тус бүрээр нь тохируулах боломжтой; зай болон харуулах дараалал нь дундын хэвээр байна.
+
+Хэмжээ, фонт, өнгө, тунгалаг байдал, текстийн ирмэг болон арын дэвсгэрийг тохируулна. Автомат өргөн нь дэмжигдсэн Stable блокуудад уншигдахуйц өргөнийг сонгох бөгөөд гараар тохируулах үед дээд хэмжээг тогтооно. Автомат байршил нь тоглуулагчийн байршлыг хэвээр хадгална. Гараар байршуулах нь ердийн хадмал орчуулгыг дүүрэн дэлгэцийн хар хэсгийг оролцуулаад тоглуулагчийн аюулгүй хэсэгт шилжүүлнэ. Автомат удирдлагыг унтраах нь түүний хамгийн сүүлийн гараар тохируулсан утгыг сэргээнэ.
+
+Android-ын хүртээмжтэй байдлын тохиргоо болон нийтлэгчийн зориулалттай байршил нь тэргүүлэх эрхтэй байж болно. Сэргээх товчлуур нь таны профайд тохирох хүрээг сонгох боломжийг олгоно."</string>
+  <string name="morphe_captions_about_publisher_title">Нийтлэгчийн формат</string>
+  <string name="morphe_captions_about_publisher_summary">"Дэмжигдсэн хуулагдсан хадмал орчуулгууд нь фонт, текстийн харьцангуй хэмжээ, өнгө, тунгалаг байдал, арын дэвсгэр, текстийн ирмэг болон байршил, тэр дундаа нэг мөр доторх ялгааг хадгалах болно. Дэмжигдсэн хослолуудын хувьд Ruby уншилт, босоо текст, эргэсэн тэмдэгтүүд болон нягтруулсан текстүүдийг хэвээр үлдээх болно.
+
+Караоке болон хөдөлгөөний өөрчлөлтүүд нь хадмал орчуулгын хамт supplied болсон цаг хугацааг дагана. Дэмжигдээгүй хослолууд нь тоглуулагчийн анхны дүрслэл эсвэл уншигдахуйц сэлгэц ашиглана."</string>
+  <string name="morphe_captions_about_playback_title">Тоглуулах горимууд</string>
+  <string name="morphe_captions_about_playback_summary">"Та видеог урагшлуулж, хойшлуулах эсвэл бүтэн дэлгэц рүү шилжүүлэхэд хадмал хуулбарууд тоглогчийн дагаж гарна. Жижиг тоглогчийн дэмжлэг нь YouTube-ийн хувилбараас хамаарна. Дэмжигдсэн PiP тоглолтын үеэр дүрстэй дүрэн дэх хадмал хуулбарыг идэвхжүүлнэ үү.
+
+Хоёр хэл зэрэг багтахгүй бол авцтай тоглогч нь зөвхөн үндсэн хэлийг харуулж болно."</string>
+  <string name="morphe_captions_about_limitations_title">Хязгаарлалт</string>
+  <string name="morphe_captions_about_limitations_summary">"Хадмал хуулбар болон орчуулгын боломж нь видео болон сонгосон үйлчилгээнээс хамаарна. Хоёр дахь хэл гарч ирэхэд хугацаа шаардлагатай байж болно, эсвэл боломжгүй байж болно.
+
+Цаг хугацаа, зай эсвэл трекийн багтаамж нь найдвартай бүлэглэхэд саад болсон тохиолдолд тогтвортой блокууд нь хоёр мөрөөс давж эсвэл тоглогчийн анхны хадмал хуулбар руу буцаж болно.
+
+Зарим давхарласан давхарга, ирмэгийн эффект, цонхны хүрээ болон дэвшилтэт типографик нь зөвхөн хэсэгчлэн дэмжигдэнэ. Боломжит функцууд нь мөн YouTube-ийн хувилбар болон тоглолтын горимоос хамаарна."</string>
+  <string name="morphe_captions_about_community_title">Олон нийтийн хадмал орчуулга</string>
+  <string name="morphe_captions_about_community_summary">"Одоогийн видео ID-г ашиглан NekoCap-аас нийтийн трекүүдийг хайхын тулд олон нийтийн хадмал орчуулгыг идэвхжүүлнэ. Трек олдсон тохиолдолд NekoCap нь видеоны Хадмал орчуулга цэсэнд гарч ирнэ. Хэл болон орчуулагчийг шалгаад, татаж аваад тоглуулах трекийг сонгоно уу.
+
+YouTube CC унтраасан эсвэл YouTube-ийн хадмал орчуулга байхгүй байсан ч олон нийтийн хадмал орчуулга нь видеоны явцтай зэрэгцэж тоглогдоно. Тэдгээрийг зогсоохын тулд Унтраах эсвэл NekoCap-ийг унтраах сонголтыг ашиглана уу.
+
+Discovery нь YouTube-ийн cookie эсвэл бүртгэлийн мэдээллийг бус, зөвхөн видео ID-г илгээнэ. Хадмал орчуулгын агуулга нь зөвхөн та трек сонгосны дараа татагдана. Энэхүү туршилтын функц нь Watch тоглуулагчид зориулагдсан бөгөөд NekoCap-ийн боломжоос хамаарна."</string>
   <!-- layout.captions.captionViewportPatch -->
   <string name="morphe_caption_scale_title">Хадмал орчуулгын хэмжээ</string>
   <string name="morphe_caption_scale_summary">Нэг хэлтэй болон хоёр хэлтэй хадмал орчуулгад хамаарна</string>
+  <string name="morphe_caption_appearance_group_title">Гадажлал ба зан төлөв</string>
+  <string name="morphe_caption_appearance_editor_title">Хадмал орчуулгыг тохируулах</string>
+  <string name="morphe_caption_width_title">Өргөн</string>
+  <string name="morphe_caption_size_slider_title">Хэмжээ</string>
+  <string name="morphe_caption_position_slider_title">Байршил</string>
+  <string name="morphe_caption_position_automatic">YouTube (автоматаар)</string>
+  <string name="morphe_caption_appearance_style">Загвар</string>
+  <string name="morphe_caption_appearance_style_summary">Android-ийн хадмал орчуулгын тохиргоо давуу эрхтэй байна. Өнгө болон тунгалаг байдлыг тус бүрт нь удаах боломжтой.</string>
+  <string name="morphe_caption_appearance_back">Буцах</string>
+  <string name="morphe_caption_appearance_layout">Байршил</string>
+  <string name="morphe_caption_appearance_background">Ар backgrounds</string>
+  <string name="morphe_caption_appearance_edge">Ирмэг</string>
+  <string name="morphe_caption_appearance_profile_single">Ганц хэл</string>
+  <string name="morphe_caption_appearance_profile_bilingual">Хоёр хэл</string>
+  <string name="morphe_caption_appearance_primary">Үндсэн</string>
+  <string name="morphe_caption_appearance_secondary">Нэмэлт</string>
+  <string name="morphe_caption_appearance_independent">Хэл бүрийг тус бүрт нь тохируулах</string>
+  <string name="morphe_caption_appearance_match_primary">Үндсэн хадмалтай тохируулах</string>
+  <string name="morphe_caption_appearance_automatic_width">Өргөнийг автоматаар тохируулах</string>
+  <string name="morphe_caption_appearance_automatic_position">Байршлыг автоматаар тохируулах</string>
+  <string name="morphe_caption_appearance_gap">Хэл хоорондын зай (dp)</string>
+  <string name="morphe_caption_appearance_primary_below">Үндсэн хадмал доор</string>
+  <string name="morphe_caption_appearance_primary_above">Үндсэн хадмал дээр</string>
+  <string name="morphe_caption_appearance_none">Байхгүй болгох</string>
+  <string name="morphe_caption_appearance_accessibility">Android-ийн хадмал тохиргоо нь эндхийн сонголтыг дагаж магадгүй юм.</string>
+  <string name="morphe_caption_menu_appearance_title">Хэмжээ ба загвар</string>
+  <string name="morphe_caption_menu_appearance_summary">Хадмалны хэмжээ, өнгө, загварыг тохируулах</string>
+  <string name="morphe_caption_appearance_editor_summary">Хэмжээ, өнгө болон хоёр хэлний загварыг тохируулах</string>
+  <string name="morphe_caption_appearance_default_opacity">Анхны тунгалаг байдлыг ашиглах</string>
+  <string name="morphe_caption_appearance_opacity">Тунгалаг байдал</string>
+  <string name="morphe_caption_appearance_shared_layout">Хуваалцсан бүтэц</string>
+  <string name="morphe_caption_appearance_bottom">Доод хэсэг</string>
+  <string name="morphe_caption_appearance_top">Дээд хэсэг</string>
+  <string name="morphe_caption_appearance_accessibility_override">Android-ын хадмал бичгийн тохиргоогоор сольсон.</string>
+  <string name="morphe_caption_appearance_auto_save">Өөрчлөлтүүд автоматаар хадгалагдана</string>
+  <string name="morphe_caption_appearance_reset_primary">Үндсэн загварыг сэргээх</string>
+  <string name="morphe_caption_appearance_reset_secondary">Нэмэлт загварыг сэргээх</string>
+  <string name="morphe_caption_appearance_reset_bilingual">Хоёр хэлний профилыг бүхэлд нь сэргээх</string>
+  <string name="morphe_caption_appearance_reset_single">Нэг профилыг сэргээх</string>
+  <string name="morphe_caption_appearance_reset_primary_detail">Үндсэн текст, хэмжээ, мөрийн дэвсгэр болон ирмэгийн утгыг анхны төлөвт нь оруулна. Хуваалцсан тохиргоо болон туслах харагдах байдал хэвээр үлдэнэ.</string>
+  <string name="morphe_caption_appearance_reset_secondary_detail">Туслах текст, хэмжээ, мөрийн дэвсгэр болон ирмэгийн утгыг анхны төлөвт нь оруулна. Хуваалцсан тохиргоо болон үндсэн харагдах байдал хэвээр үлдэнэ.</string>
+  <string name="morphe_caption_appearance_reset_profile_detail">Энэхүү профайл дээрх бүх тохиргоог анхны төлөвт нь оруулна.</string>
+  <string name="morphe_caption_appearance_shared_window">Цонхны дэвсгэр (хуваалцсан)</string>
+  <string name="morphe_caption_appearance_matches_primary">Үндсэн утгатай (%s) таарна</string>
+  <string name="morphe_caption_appearance_matches_primary_style">Үндсэн загвартай таарна</string>
+  <string name="morphe_caption_appearance_edge_default_detail">Анхны (эх alkuур ирмэгийг ашиглах)</string>
+  <string name="morphe_caption_appearance_font">Фонтны төрөл</string>
+  <string name="morphe_caption_appearance_text_color">Текстийн өнгө</string>
+  <string name="morphe_caption_appearance_text_opacity">Текстийн тунгалаг байдал</string>
+  <string name="morphe_caption_appearance_line_color">Мөрний арын өнгө</string>
+  <string name="morphe_caption_appearance_line_opacity">Мөрний арын тунгалаг байдал</string>
+  <string name="morphe_caption_appearance_window_color">Цонхны арын өнгө</string>
+  <string name="morphe_caption_appearance_window_opacity">Цонхны арын тунгалаг байдал</string>
+  <string name="morphe_caption_appearance_shadow">Ирмэгийн эффект</string>
+  <string name="morphe_caption_appearance_shadow_color">Ирмэгийн өнгө</string>
+  <string name="morphe_caption_appearance_outline">Гадна хүрээ</string>
+  <string name="morphe_caption_appearance_text_group">Текст</string>
+  <string name="morphe_caption_appearance_line_group">Мөрний арын дэвсгэр</string>
+  <string name="morphe_caption_appearance_window_group">Цонхны арын дэвсгэр</string>
+  <string name="morphe_caption_appearance_edge_group">Текстийн ирмэг</string>
+  <string name="morphe_caption_appearance_inherit">Унагах</string>
+  <string name="morphe_caption_appearance_default">Үндсэн</string>
+  <string name="morphe_caption_appearance_sans_serif">Sans serif</string>
+  <string name="morphe_caption_appearance_serif">Serif</string>
+  <string name="morphe_caption_appearance_monospace">Monospace</string>
+  <string name="morphe_caption_appearance_condensed">Шахагдсан</string>
+  <string name="morphe_caption_appearance_hard_shadow">Хатуу сүүдэр</string>
+  <string name="morphe_caption_appearance_soft_shadow">Зөөлөн сүүдэр</string>
+  <string name="morphe_caption_appearance_white">Цагаан</string>
+  <string name="morphe_caption_appearance_black">Хар</string>
+  <string name="morphe_caption_appearance_yellow">Шар</string>
+  <string name="morphe_caption_appearance_cyan">Цайвар цэнхэр</string>
+  <string name="morphe_caption_appearance_green">Ногоон</string>
+  <string name="morphe_caption_appearance_red">Улаан</string>
+  <string name="morphe_caption_appearance_blue">Цэнхэр</string>
+  <string name="morphe_caption_appearance_single">Нэгэн хаяг</string>
+  <string name="morphe_caption_preview_primary">Өглөө нуур тайван байна.</string>
+  <string name="morphe_caption_preview_secondary">Өглөөгөөс нуур тайван байна.</string>
+  <string name="morphe_caption_vertical_offset_title">Хаягийн босоо зөрсөн зай</string>
+  <string name="morphe_caption_vertical_offset_summary">Эерэг утгууд нь энгийн тоглуулагчийн хадмал өгүүлбэрийг дээшлүүлнэ. Сэргээх товч нь анхны байрлалыг сэргээнэ</string>
   <!-- layout.captions.copyTranscriptPatch -->
-  <string name="morphe_captions_in_pip_title">Дүрсэн зураг доторх хадмал гарчгийг харуулах</string>
+  <string name="morphe_captions_in_pip_title">Дүрсийг дүрсеэр харах (PiP) горимын хадмал өгүүлбэр</string>
+  <string name="morphe_captions_about_export_title">Тэмдэглэлийг экспортлох</string>
+  <string name="morphe_captions_about_export_summary">"\"Advanced\" хэсгээс \"Copy transcript\"-ийг идэвхжүүлээд, видеоны тэмдэглэлийн хэсгийг нээнэ. \"Copy\" нь текстийг санах ой руу хуулна; \"Export\" нь Android-ын баримт сонгогчийг ашиглан TXT, SRT эсвэл WebVTT хэлбэрээр хадгална.
+
+Тэмдэглэл бэлэн байх ёстой. SRT болон WebVTT нь бэлэн байгаа цаг хугацааны тэмдэглэгээг ашиглах бөгөөд экспорт хийсэн файлууд нь нийтлэгчийн бүх харааны эффектүүдийг дахин дүрслэхгүй."</string>
   <string name="morphe_copy_transcript_title">Тэмдэглэлийг хуулах</string>
+  <string name="morphe_copy_transcript_summary">Тэмдэглэлийн хэсэг нээгдсэн хэлээр тэмдэглэлийг хуулдаг товчийг нэмнэ. Товчлуур дээр удаан дарж хуулбарын сонголт болон хэлийг өөрчилнө</string>
   <string name="morphe_copy_transcript_copied">Транскрипт хуулах самбарт хуулагдлаа</string>
   <string name="morphe_copy_transcript_empty">Боломжтой транскрипт байхгүй байна</string>
   <string name="morphe_copy_transcript_error">Транскриптыг хуулж чадсангүй</string>
@@ -677,18 +843,69 @@ Second \"item\" text"</string>
   <string name="morphe_copy_transcript_timestamps_summary">Хуулсан транскриптын мөр бүр цаг хугацаагаараа эхэлнэ</string>
   <string name="morphe_copy_transcript_chapters_title">Бүлгүүдийг багтаах</string>
   <string name="morphe_copy_transcript_chapters_summary">Хуулбарласан хэвлэлд бүлэг бүрийн гарчиг мөрүүдийнх нь өмнө байрлана</string>
+  <string name="morphe_copy_transcript_language_title">Хэл</string>
+  <string name="morphe_copy_transcript_auto_generated">%s (автоматаар үүсгэсэн)</string>
   <!-- layout.captions.preferredCaptionLanguagePatch -->
   <string name="morphe_preferred_caption_language_title">Тохиромжтой хадмал орчуулгын хэл</string>
-  <string name="morphe_preferred_caption_language_summary">Бичлэг бүрт хадмал орчуулгын хэлийг автоматаар сонгоно</string>
+  <string name="morphe_preferred_caption_language_summary">Хадмал өгүүлбэр идэвхжсэн үед тохирох трекийг сонгоно. Тохирох трек байхгүй бол автоматаар орчуулга ашиглах боломжтой</string>
   <string name="morphe_preferred_caption_language_entry_off">Унтраах</string>
+  <string name="morphe_caption_original_language">Видеоны эх хэл</string>
+  <string name="morphe_caption_video_language">Видеоны хэл</string>
+  <string name="morphe_caption_fallback_language_1_title">Хоёр дахь эрэмбийн хэл</string>
+  <string name="morphe_caption_fallback_language_2_title">Гурав дахь эрэмбэийн хэл</string>
+  <string name="morphe_caption_fallback_language_summary">Нэг хэлтэй хадмал орчуулгын хувьд, автомат орчуулга хийхээс өмнө эрэмбэийн дагуу тохирох трекийг хайхыг оролдоно</string>
+  <string name="morphe_caption_favorite_language_1_title">Хадмал орчуулгын хамгийн дуртай эхний хэл</string>
+  <string name="morphe_caption_favorite_language_2_title">Хадмал орчуулгын хамгийн дуртай хоёр дахь хэл</string>
+  <string name="morphe_caption_favorite_language_3_title">Хадмал орчуулгын хамгийн дуртай гурав дахь хэл</string>
+  <string name="morphe_caption_favorite_language_summary">Боломжтой хэлийг Автоматаар орчуулах цэсний хамгийн дээр гаргана</string>
+  <string name="morphe_caption_show_recent_languages_title">Сүүлд сонгосон хадмал орчуулгын хэлнүүдийг харуулах</string>
+  <string name="morphe_caption_show_recent_languages_summary">Автоматаар орчуулах цэсний дуртай хэлнүүдийн дараа гараар сонгосон дээд тал нь таван хэлийг харуулна</string>
+  <string name="morphe_caption_language_order_title">Тохиромжтой хэлнүүд</string>
+  <string name="morphe_caption_language_order_empty">YouTube хэлийг сонгоно</string>
+  <string name="morphe_caption_favorites_title">Дуртай хэлнүүд</string>
+  <string name="morphe_caption_favorites_empty">Дуртай хэл байхгүй байна</string>
+  <string name="morphe_caption_language_add">Хэл нэмэх</string>
+  <string name="morphe_caption_language_up">Дээшлүүлэх</string>
+  <string name="morphe_caption_language_down">Доошлуулах</string>
+  <string name="morphe_caption_language_remove">Устгах</string>
+  <string name="morphe_caption_language_separator">", "</string>
+  <string name="morphe_caption_translation_menu_title">Автоматаар орчуулах цэс</string>
+  <string name="morphe_caption_translation_menu_summary">Дуртай, сүүлд ашигласан болон нэмэлт хэлнүүд</string>
+  <string name="morphe_caption_translation_menu_options">Цэсний сонголтууд</string>
+  <string name="morphe_caption_translation_menu_recent">Сүүлийн үеийн хэлнүүдийг харуулах</string>
+  <string name="morphe_caption_translation_menu_additional">Илүү олон хэл харуулах</string>
+  <string name="morphe_caption_favorites_add">Дуртай хэсэгт нэмэх</string>
+  <string name="morphe_caption_language_search">Хэл хайх</string>
+  <string name="morphe_caption_language_app">Аппликейшны хэл</string>
+  <string name="morphe_caption_language_selected">Сонгосон хэлнүүд</string>
+  <string name="morphe_caption_language_no_matches">Тохирох хэл олдсонгүй</string>
+  <string name="morphe_caption_language_drag">%s-ийг чирж дарааллыг өөрчлөх</string>
+  <string name="morphe_caption_language_action">%1$s: %2$s</string>
+  <string name="morphe_caption_language_priority_hint">Таны боломжтой эхний хэлийг ашиглаж байна.</string>
+  <string name="morphe_caption_language_available">Боломжтой хэлнүүд</string>
+  <string name="morphe_caption_language_limit">%d хэл хүртэл. Өөр хэл нэмэхийн тулд нэгийг нь хас.</string>
+  <string name="morphe_caption_language_modes">Хэлний горимууд</string>
+  <string name="morphe_caption_language_priority_row">Дараалал %1$d, %2$s</string>
+  <string name="morphe_caption_language_unsaved_title">Хадгалаагүй өөрчлөлтүүд</string>
+  <string name="morphe_caption_language_unsaved_message">Хэлний тохиргоогоо хадгалахгүйгээр буцах уу?</string>
+  <string name="morphe_caption_language_discard">Өөрчлөлтийг цуцлах</string>
+  <string name="morphe_caption_menu_favorites_summary">Дуртай хэлнүүд: %s</string>
+  <string name="morphe_caption_menu_recent_enabled">Сүүлийн үеийн хэлнүүд идэвхтэй</string>
+  <string name="morphe_caption_menu_additional_enabled">Нэмэлт хэлнүүд идэвхтэй</string>
+  <string name="morphe_caption_menu_default">YouTube-ийн үндсэн цэс</string>
   <!-- layout.captions.stableCaptionBlocksPatch -->
   <string name="morphe_caption_block_translation_failed">Хадмал орчуулгын зарим орчуулга боломжгүй байна. Боломжтой хадмал орчуулгуудыг харуулж байна.</string>
   <string name="morphe_caption_blocks_too_large">Хадмал орчуулгын хоёр хэл энэ тоглуулагчид багтахгүй байна. Үндсэн хэлийг харуулж байна.</string>
   <string name="morphe_dual_captions_enabled_title">Хоёр хэлтэй хадмал орчуулга</string>
-  <string name="morphe_secondary_caption_language_title">Хадмал орчуулгын туслах хэл</string>
-  <string name="morphe_secondary_caption_language_summary">Хадмал орчуулгатай хамт хоёр дахь хэлийг харуулах бөгөөд хадмал орчуулгын цэсэнд \"Хоёр хэлтэй хадмал орчуулга\" товчлуурыг нэмнэ</string>
+  <string name="morphe_secondary_caption_language_title">Туслах хэл</string>
+  <string name="morphe_secondary_caption_language_summary">Хэл сонгосны дараа тоглуулагчийн Хадмал цэснээс Хоёр хэлтэй хадмал функцийг асаана уу. Хуулсан трекүүд нь хугацаа болон загвараа хадгална. Хэрэв гадаад үйлчилгээ хадмалыг орчуулдаг бол апп нь хадмал текстийг тухайн үйлчилгээ рүү илгээнэ.</string>
   <string name="morphe_stable_caption_blocks_title">Тогтвортой хадмал текстийн блокууд</string>
-  <string name="morphe_stable_caption_blocks_summary">Нэг хэлтэй автоматаар үүсгэсэн хадмал орчуулгаг тогтвортой, уншихад хялбар хэсгүүдэд бүлэглэнэ. Хоёр хэлтэй хадмал орчуулга нь үргэлж хэсгүүдийг ашигладаг. Зарим үг хэлэгдэхээс өмнө гарч ирж болно</string>
+  <string name="morphe_stable_caption_blocks_summary">Автомат хадмалыг бүрэн блок хэлбэрээр харуулах</string>
+  <string name="morphe_caption_secondary_picker_hint">Хадмалын хоёр дахь хэлийг сонгоно уу. Тоглуулах явцад тоглуулагчийн Хадмал цэсийг нээгээд Хоёр хэлтэй хадмал функцийг асаана уу.</string>
+  <string name="morphe_caption_secondary_status_preparing">Хоёр дахь хадмалыг бэлтгэж байна…</string>
+  <string name="morphe_caption_secondary_status_unavailable">Хоёр дахь хадмал боломжгүй байна</string>
+  <string name="morphe_caption_secondary_status_retry">Хоёр дахь хадмал орчуулга түр зуур боломжгүй байна</string>
+  <string name="morphe_caption_secondary_menu_hint">Тоглуулагчийн цэснээс Хоёр хэлтэй хадмалыг идэвхжүүлнэ үү.</string>
   <!-- layout.captions.transcriptPatch -->
   <string name="morphe_fix_transcript_title">Тэмдэглэлийг засах</string>
   <string name="morphe_fix_transcript_summary">Тэмдэглэлийг ачаалахад саад болдог урьдчилсан шалгалтын алдааг засна</string>
@@ -854,14 +1071,8 @@ Second \"item\" text"</string>
 • Shorts-ыг ердийн тоглуулагчаар нээх
 • Хуучин видеоны үйлдэлний бариул нь нуугдаагүй хэвээр харагдана"</string>
   <string name="morphe_change_form_factor_car_display_title">Автомашины дэлгэц дээрх автомашины бүтэц</string>
-  <string name="morphe_change_form_factor_car_display_summary_on">Android Auto эсвэл DriveDeck зэрэг автомашины дэлгэц дээр YouTube-ийг харуулах үед автомашины бүтцийг ашигладаг</string>
-  <string name="morphe_change_form_factor_car_display_summary_off">Автомашины дэлгэц дээр автомашины бүтцийг ашиглахгүй</string>
   <string name="morphe_change_form_factor_car_display_any_title">Дурын гадны дэлгэц дээр ашиглах</string>
-  <string name="morphe_change_form_factor_car_display_any_summary_on">Утасны дэлгэцээс бусад бүх дэлгэц, тэр дундаа зурагт эсвэл мониторыг автомашины дэлгэц гэж үзнэ</string>
-  <string name="morphe_change_form_factor_car_display_any_summary_off">"Автомашины дэлгэцийг Android Auto, дэлгэцийн нэр болон автомашины UI горимоор илрүүлдэг. Android 15 болон түүнээс хойш хувилбарт DriveDeck, Gearslip, graphene-auto эсвэл MyCar-аар дэлгэц толилуулахыг мөн автомашины дэлгэц гэж үзнэ"</string>
   <string name="morphe_change_form_factor_car_display_hide_navigation_bar_title">Автомашины дэлгэц дээрх навигацийн мэнюг автоматаар нуух</string>
-  <string name="morphe_change_form_factor_car_display_hide_navigation_bar_summary_on">Автомашины дэлгэц дээр навигацийн мэнюг хэсэг хугацаанд ашиглаагүй тохиолдолд автоматаар нууна. Харахын тулд доод ирмэгээс дээшээ гүйлгээрэй</string>
-  <string name="morphe_change_form_factor_car_display_hide_navigation_bar_summary_off">Автомашины дэлгэц дээр навигацийн мэнюг үргэлж харуулна</string>
   <string name="morphe_change_form_factor_car_display_hide_navigation_bar_delay_title">Автоматаар нуух хоцролт</string>
   <string name="morphe_change_form_factor_car_display_hide_navigation_bar_delay_summary">Навигацийн самбар гарсан эсвэл түүнд хүрсний дараа хэр удаан харагдахыг тохируулна</string>
   <!-- layout.hide.ambientmode.ambientModePatch -->
@@ -1148,6 +1359,28 @@ Second \"item\" text"</string>
   <string name="morphe_hide_stats_hidden_24h_reset_title">Сүүлийн 24 цагийн тоолуурыг тэглэх үү?</string>
   <string name="morphe_hide_stats_hidden_all_title">Бүх цаг үеийн нуугдсан видеонууд</string>
   <string name="morphe_hide_stats_hidden_all_reset_title">Нийт хугацааны тоолуурыг тэглэх үү?</string>
+  <string name="morphe_unwatched_videos_screen_title">Үзээгүй видеонууд</string>
+  <string name="morphe_unwatched_videos_screen_summary">Үзсэн видеонуудыг шүүж, хэрэгслийн самбарын шилжүүлэгчийг хаана харуулахыг сонгоно уу</string>
+  <string name="morphe_hide_watched_videos_title">Үзсэн видеонуудыг нуух</string>
+  <string name="morphe_hide_watched_videos_summary">Үзсэн хувь нь сонгосон хувиас хүрсэн видеонуудыг нуух</string>
+  <string name="morphe_watched_video_percentage_title">Үзсэн хувь</string>
+  <string name="morphe_watched_video_percentage_summary">Видеог үзсэн гэж тооцох хамгийн бага үзэлтийн хувь</string>
+  <string name="morphe_unwatched_videos_button_title">Баруун дээд хэсгийн хэрэгслийн самбарын товчлуурыг харуулах</string>
+  <string name="morphe_unwatched_videos_button_summary">Хэрэгслийн самбараас бүх видео болон үзээгүй видеонуудын хооронд шилжих</string>
+  <string name="morphe_unwatched_videos_screens_title">Шүүлтүүрийг харуулах ба идэвхжүүлэх</string>
+  <string name="morphe_unwatched_videos_home_title">Нүүр</string>
+  <string name="morphe_unwatched_videos_subscriptions_title">Бүртгэлтэй сувгууд</string>
+  <string name="morphe_unwatched_videos_search_title">Хайлтын үр дүн</string>
+  <string name="morphe_unwatched_videos_channels_title">Сувгийн хуудсууд</string>
+  <string name="morphe_unwatched_videos_about_category_title">Үзээгүй видеонууд kuhusu</string>
+  <string name="morphe_unwatched_videos_about_summary">"Видеонуудыг тэдгээрийн miniature-ийн үзсэн хувийг тэмдэглэгчээр нуух болно
+Үзсэн хувийг тэмдэглэгчгүй видеонууд үргэлж харагдана. Shorts, тоглоц болон холимог видеонууд хэзээ ч нуугдахгүй
+Сонгосон дэлгэцүүд шүүгдэж, хэрэгслийн зурвасын шилжүүлэгч харагдана
+Хэрэгслийн зурвасын шилжүүлэгч хуудас руу дахин орно. Энд шүүлтүүрийг өөрчилсний дараа, шүүлтүүрийг дахин хэрэглэхийн тулд хуудсаа сэргээх эсвэл дахин нээнэ"</string>
+  <string name="morphe_unwatched_videos_show_all">Бүх видеог харуулах</string>
+  <string name="morphe_unwatched_videos_chip">Үзээгүй</string>
+  <string name="morphe_unwatched_videos_show_unwatched">Үзээгүй видеонуудыг харуулах</string>
+  <string name="morphe_unwatched_videos_refresh">Видео шүүлтүүрийг хэрэглэхийн тулд энэ хуудсыг сэргээх эсвэл дахин нээнэ</string>
   <string name="morphe_hide_videos_by_duration_screen_title">Үргэлжлэх хугацааны шүүлтүүр</string>
   <string name="morphe_hide_videos_by_duration_screen_summary">Feed болон хайлтаас хэт богино эсвэл хэт урт видеог нуух</string>
   <string name="morphe_hide_videos_by_duration_about_summary">"Нүүр / Бүртгэлтэй сувгууд / Хайлт хэсгүүдэд видеонуудыг хугацаагаар нь шүүж нуух тохиргоо идэвхжлээ
@@ -2213,4 +2446,9 @@ OpenRouter.ai сайтыг нээхээр энд дарна уу"</string>
   <string name="morphe_tablet">Таблет</string>
   <!-- 'Watch later' should be translated using the same localized wording YouTube displays for the playlist. -->
   <string name="morphe_watch_later">Дараа үзэх</string>
+  <string name="morphe_get_caption_cookies_loading">Хадмалын кукиг татаж байна…</string>
+  <string name="morphe_export_transcript_title">Тэмдэглэлийг хадгалах</string>
+  <string name="morphe_export_transcript_saved">Тэмдэглэл хадгалагдлаа</string>
+  <string name="morphe_export_transcript_error">Тэмдэглэлийг хадгалах боломжгүй боллоо</string>
+  <string name="morphe_captions_about_community_ass_summary">ASS/SSA хамт олны трекүүд нь зохиогчийн загвар болон хөдөлгөөнд libass-ийг ашигладаг. Тэдгээрийн бүтэц нь ердийн харагдах байдлын тохиргооноос илүүтэйгээр скриптийг дагадаг. Фонт дутуу байвал үр дүн нь өөрчлөгдөж болно. Хэрэв зарим root суулгалт шиг үндсэн сангуудыг ачаалах боломжгүй бол эдгээр трекүүд жагсаалтад гарахгүй.</string>
 </resources>

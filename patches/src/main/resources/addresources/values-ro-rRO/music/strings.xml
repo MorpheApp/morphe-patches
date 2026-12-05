@@ -225,8 +225,6 @@ Ecranul de blocare sau notificarea pot afișa temporar o stare învechită în t
 Întreruperea crossfade-ului pentru a viziona un videoclip muzical poate lăsa unele videoclipuri pe ecran negru. Întreruperea crossfade-ului înainte de a alege melodia previne acest lucru"</string>
   <string name="morphe_music_crossfade_about_unsupported_title">Neacceptat</string>
   <string name="morphe_music_crossfade_about_unsupported_summary">Transmitere sau oglindire audio (Chromecast, oglindire ecran sau audio)</string>
-  <string name="morphe_music_crossfade_about_credit_title">Credite</string>
-  <string name="morphe_music_crossfade_about_credit_summary">Funcția Crossfade creată de VazerOG</string>
   <!-- interaction.remember.repeatstate.rememberRepeatStatePatch-->
   <string name="morphe_music_remember_repeat_state_title">Reține starea de repetare</string>
   <!-- interaction.remember.shufflestate.rememberShuffleStatePatch -->
@@ -255,6 +253,9 @@ Ecranul de blocare sau notificarea pot afișa temporar o stare învechită în t
   <!-- video.effects.videoEffectsPatch -->
   <string name="morphe_music_video_effect_menu_summary">Adaugă efectul video în meniul playerului în timp ce se redă un videoclip</string>
   <string name="morphe_music_video_effect_next_video">Efectul va fi afișat începând cu următorul videoclip</string>
+  <!-- video.quality.modernVideoQualityMenuPatch -->
+  <string name="morphe_music_modern_video_quality_menu_title">Meniu de calitate modern</string>
+  <string name="morphe_music_modern_video_quality_menu_summary">Afișează calitățile video într-un meniu cu același stil ca meniul playerului</string>
   <!-- layout.captions.disableAutoCaptionsPatch -->
   <string name="morphe_music_disable_auto_captions_title">Dezactivează subtitrările automate</string>
   <string name="morphe_music_disable_auto_captions_summary">Subtitrările nu sunt activate automat la începutul unui videoclip, inclusiv subtitrările activate implicit de acesta</string>
@@ -414,6 +415,8 @@ Ecranul de blocare sau notificarea pot afișa temporar o stare învechită în t
   <string name="morphe_music_miniplayer_screen_summary">Schimbă stilul, butoanele și gesturile miniplayerului</string>
   <string name="morphe_music_miniplayer_glass_title">Activează efectul de sticlă</string>
   <string name="morphe_music_miniplayer_glass_summary">Afișează miniplayerul plutitor ca pe un card de sticlă rotunjit și translucid</string>
+  <string name="morphe_music_miniplayer_glass_merge_navigation_bar_title">Fusionare cu bara de navigare</string>
+  <string name="morphe_music_miniplayer_glass_merge_navigation_bar_summary">Afișează miniplayer-ul de sticlă și bara de navigare de sticlă ca un singur card de sticlă. Necesită bara de navigare de sticlă</string>
   <string name="morphe_music_miniplayer_glass_style_title">Stil miniplayer din sticlă</string>
   <string name="morphe_music_miniplayer_glass_style_summary">Ajustează raza colțurilor, padding-ul copertii, luminozitatea marginii și opacitatea miniplayerului din sticlă, cu o previzualizare</string>
   <string name="morphe_music_miniplayer_glass_artwork_padding_title">Padding copertă</string>
@@ -1092,4 +1095,143 @@ Activarea crossfade modifică aceste setări pentru tine. Aplicația va reporni 
   <string name="morphe_music_smart_loudness_auto_limit">Reducerea automată a distorsiunilor</string>
   <string name="morphe_music_smart_loudness_auto_limit_summary">Limitează boost-ul la +2 dB. Un boost mai ridicat fără această setare trebuie confirmat</string>
   <string name="morphe_music_smart_loudness_confirm_gain">Să boosteze melodiile liniștite până la +%1$d dB? Părțile zgomotoase sunt comprimate, iar Crossfade limitează suprapunerea melodiilor, însă audio-ul poate prezenta în continuare clipping și distorsiuni.</string>
+  <!-- interaction.downloads.smartDownloadsPatch -->
+  <string name="morphe_music_smart_downloads_screen_title">Descărcări inteligente</string>
+  <string name="morphe_music_smart_downloads_screen_summary">Descarcă automat melodiile pe care le asculți des</string>
+  <string name="morphe_music_smart_downloads_title">Activează Descărcările inteligente</string>
+  <string name="morphe_music_smart_downloads_summary">Melodiile sunt descărcate după ce au fost redate de câteva ori și sunt eliminate când nu mai sunt ascultate. Melodiile pe care le descarci manual nu sunt niciodată eliminate</string>
+  <string name="morphe_music_smart_downloads_play_threshold_title">Redări înainte de descărcare</string>
+  <string name="morphe_music_smart_downloads_play_threshold_entry_3">3 redări</string>
+  <string name="morphe_music_smart_downloads_play_threshold_entry_4">4 redări</string>
+  <string name="morphe_music_smart_downloads_play_threshold_entry_5">5 redări</string>
+  <string name="morphe_music_smart_downloads_max_songs_title">Maximum de melodii</string>
+  <string name="morphe_music_smart_downloads_max_songs_summary">Numărul maxim de melodii pe care Smart downloads le păstrează descărcate</string>
+  <string name="morphe_music_smart_downloads_max_storage_title">Stocare maximă</string>
+  <string name="morphe_music_smart_downloads_max_storage_summary">Spațiul maxim de stocare utilizat de melodiile Smart downloads</string>
+  <string name="morphe_music_smart_downloads_storage_mode_title">Mod de stocare</string>
+  <string name="morphe_music_smart_downloads_storage_mode_entry_save_storage">Economisește spațiu</string>
+  <string name="morphe_music_smart_downloads_storage_mode_entry_balanced">Echilibrat</string>
+  <string name="morphe_music_smart_downloads_storage_mode_entry_keep_more_songs">Păstrează mai multe melodii</string>
+  <string name="morphe_music_smart_downloads_cleanup_mode_title">Curățare</string>
+  <string name="morphe_music_smart_downloads_cleanup_mode_entry_automatic">Automat</string>
+  <string name="morphe_music_smart_downloads_cleanup_mode_entry_manual">Elimină manual melodiile inactive</string>
+  <string name="morphe_music_smart_downloads_cleanup_mode_entry_never">Nu șterge niciodată melodiile</string>
+  <string name="morphe_music_smart_downloads_inactivity_days_title">Șterge melodiile inactive</string>
+  <string name="morphe_music_smart_downloads_inactivity_days_entry_7">După 7 zile fără redare</string>
+  <string name="morphe_music_smart_downloads_inactivity_days_entry_14">După 14 zile fără redare</string>
+  <string name="morphe_music_smart_downloads_inactivity_days_entry_30">După 30 de zile fără redare</string>
+  <string name="morphe_music_smart_downloads_inactivity_days_entry_never">Niciodată</string>
+  <string name="morphe_music_smart_downloads_reset_days_title">Reîncepe periodic</string>
+  <string name="morphe_music_smart_downloads_reset_days_entry_off">Oprit</string>
+  <string name="morphe_music_smart_downloads_reset_days_entry_30">La fiecare 30 de zile</string>
+  <string name="morphe_music_smart_downloads_reset_days_entry_60">La fiecare 60 de zile</string>
+  <string name="morphe_music_smart_downloads_wifi_only_title">Doar Wi-Fi</string>
+  <string name="morphe_music_smart_downloads_wifi_only_summary">Melodiile sunt descărcate doar pe o rețea Wi-Fi nelimitată</string>
+  <string name="morphe_music_smart_downloads_like_boost_title">Descărcați melodiile apreciate</string>
+  <string name="morphe_music_smart_downloads_like_boost_summary">Melodiile sunt descărcate imediat ce le marcați ca apreciate</string>
+  <string name="morphe_music_smart_downloads_battery_guard_title">Pauză la baterie descărcată</string>
+  <string name="morphe_music_smart_downloads_battery_guard_summary">Melodiile nu sunt descărcate când bateria este sub 15% și nu este în proces de încărcare</string>
+  <string name="morphe_music_smart_downloads_status_title">Stare</string>
+  <string name="morphe_music_smart_downloads_status_summary">Afișați melodiile și activitatea Descărcărilor inteligente</string>
+  <string name="morphe_music_smart_downloads_cleanup_title">Curățare</string>
+  <string name="morphe_music_smart_downloads_cleanup_summary">Elimină sau protejează melodii, sau elimină toate melodiile care nu sunt fixate sau protejate</string>
+  <string name="morphe_music_smart_downloads_status_summary_format">%1$s/%2$s melodii - %3$s/%4$s MB - %5$s fixate</string>
+  <string name="morphe_music_smart_downloads_error_not_ready">YouTube Music nu a putut începe descărcarea</string>
+  <string name="morphe_music_smart_downloads_remove_unavailable">Melodiile nu pot fi eliminate încă. Redu o melodie sau deschide descărcările tale, apoi încearcă din nou</string>
+  <string name="morphe_music_smart_downloads_activity_score">Scor %s</string>
+  <string name="morphe_music_smart_downloads_activity_verified">Descărcat</string>
+  <string name="morphe_music_smart_downloads_activity_removed_user">Eliminat de tine</string>
+  <string name="morphe_music_smart_downloads_activity_excluded_user">Exclus de tine</string>
+  <string name="morphe_music_smart_downloads_activity_reset_title">Repornire</string>
+  <string name="morphe_music_smart_downloads_activity_reset_detail">Au fost eliminate toate melodiile care nu sunt fixate sau protejate</string>
+  <string name="morphe_music_smart_downloads_activity_restored_title">Copie de rezervă restaurată</string>
+  <string name="morphe_music_smart_downloads_activity_restored_detail">%1$s melodii restaurate, %2$s în coadă</string>
+  <string name="morphe_music_smart_downloads_reason_removed_in_app">Eliminat din descărcările YouTube Music</string>
+  <string name="morphe_music_smart_downloads_reason_inactive">Nu a fost redată de %s zile</string>
+  <string name="morphe_music_smart_downloads_reason_limits">Depășirea numărului maxim de melodii sau a spațiului de stocare</string>
+  <string name="morphe_music_smart_downloads_reason_manual">Curățat de către tine</string>
+  <string name="morphe_music_smart_downloads_toast_queued_like">Se descarcă melodia marcată cu „îmi place”</string>
+  <string name="morphe_music_smart_downloads_menu_pin">Fixați la Descărcări inteligente</string>
+  <string name="morphe_music_smart_downloads_menu_unpin">Detashați de la Descărcări inteligente</string>
+  <string name="morphe_music_smart_downloads_toast_pinned">Fixat la Descărcări inteligente</string>
+  <string name="morphe_music_smart_downloads_toast_unpinned">Detashat de la Descărcări inteligente</string>
+  <string name="morphe_music_smart_downloads_dashboard_title">Descărcări inteligente</string>
+  <string name="morphe_music_smart_downloads_header_summary">%1$s - %2$s în coadă</string>
+  <string name="morphe_music_smart_downloads_search_hint">Căutare titlu sau artist</string>
+  <string name="morphe_music_smart_downloads_sort_prefix">Sortare: %s</string>
+  <string name="morphe_music_smart_downloads_sort_score">Scor</string>
+  <string name="morphe_music_smart_downloads_sort_plays">Redări</string>
+  <string name="morphe_music_smart_downloads_sort_recent">Recente</string>
+  <string name="morphe_music_smart_downloads_sort_size">Dimensiune</string>
+  <string name="morphe_music_smart_downloads_tab_tracks">Cântece</string>
+  <string name="morphe_music_smart_downloads_tab_overview">Prezentare generală</string>
+  <string name="morphe_music_smart_downloads_tab_activity">Activitate</string>
+  <string name="morphe_music_smart_downloads_tab_insights">Analize</string>
+  <string name="morphe_music_smart_downloads_btn_backup">Copiere de rezervă</string>
+  <string name="morphe_music_smart_downloads_btn_restore">Restaurare</string>
+  <string name="morphe_music_smart_downloads_btn_close">Închide</string>
+  <string name="morphe_music_smart_downloads_backup_saved">Copierea de rezervă a fost salvată în %s</string>
+  <string name="morphe_music_smart_downloads_backup_failed">Nu s-a putut salva copia de rezervă</string>
+  <string name="morphe_music_smart_downloads_restore_ok">%1$s cântece restaurate, %2$s în coadă</string>
+  <string name="morphe_music_smart_downloads_restore_none">Nu a fost găsită nicio copie de rezervă</string>
+  <string name="morphe_music_smart_downloads_action_pin">Fixare</string>
+  <string name="morphe_music_smart_downloads_action_unpin">Defixare</string>
+  <string name="morphe_music_smart_downloads_action_protect">Protejare</string>
+  <string name="morphe_music_smart_downloads_action_unprotect">Eliminare protejare</string>
+  <string name="morphe_music_smart_downloads_action_cache_now">Descarcă acum</string>
+  <string name="morphe_music_smart_downloads_action_exclude">Excludere și eliminare</string>
+  <string name="morphe_music_smart_downloads_action_delete">Elimină</string>
+  <string name="morphe_music_smart_downloads_toast_protected">Protejat</string>
+  <string name="morphe_music_smart_downloads_toast_unprotected">Neprotejat</string>
+  <string name="morphe_music_smart_downloads_toast_queued_critical">Se descarcă următorul</string>
+  <string name="morphe_music_smart_downloads_toast_excluded">Exclus</string>
+  <string name="morphe_music_smart_downloads_toast_deleted">Eliminat</string>
+  <string name="morphe_music_smart_downloads_state_cached">Descărcat</string>
+  <string name="morphe_music_smart_downloads_state_downloading">Se descarcă</string>
+  <string name="morphe_music_smart_downloads_state_plays">%1$s/%2$s redări</string>
+  <string name="morphe_music_smart_downloads_tag_pinned">Fixat</string>
+  <string name="morphe_music_smart_downloads_tag_protected">Protejat</string>
+  <string name="morphe_music_smart_downloads_tag_liked">Plăcut</string>
+  <string name="morphe_music_smart_downloads_overview_text">"Piese
+- Descărcate: %1$s / %2$s
+- În curs de descărcare: %3$s
+- Fixate: %4$s
+- Protejate: %5$s
+- Favorite: %6$s
+- În coadă: %7$s
+- Eșuate: %8$s
+
+Stocare
+- Utilizat (estimat): %9$s MB
+- Maximum: %10$s MB (%11$s)
+- Rămas: %12$s MB
+- Liber pe dispozitiv: %13$s MB
+- Curățare: %14$s
+- Piese de curățat: %15$s"</string>
+  <string name="morphe_music_smart_downloads_activity_empty">Nu există activitate încă</string>
+  <string name="morphe_music_smart_downloads_insights_top">Cele mai redate</string>
+  <string name="morphe_music_smart_downloads_insights_approaching">Aproape redate suficient</string>
+  <string name="morphe_music_smart_downloads_insights_none">Niciunul</string>
+  <string name="morphe_music_smart_downloads_insights_queue">Coecă</string>
+  <string name="morphe_music_smart_downloads_insights_queue_empty">Coeca este goală</string>
+  <string name="morphe_music_smart_downloads_clear_title">Curățare</string>
+  <string name="morphe_music_smart_downloads_clear_opt_preview">Afișează melodiile de curățat</string>
+  <string name="morphe_music_smart_downloads_clear_opt_select">Elimină melodiile</string>
+  <string name="morphe_music_smart_downloads_clear_opt_protect">Protejează melodiile</string>
+  <string name="morphe_music_smart_downloads_clear_opt_all">Elimină toate melodiile care nu sunt fixate sau protejate</string>
+  <string name="morphe_music_smart_downloads_preview_title">Curățare</string>
+  <string name="morphe_music_smart_downloads_preview_empty">Nu există melodii de curățat</string>
+  <string name="morphe_music_smart_downloads_preview_candidates_title">Melodii de curățat (%s)</string>
+  <string name="morphe_music_smart_downloads_preview_run">Curăță</string>
+  <string name="morphe_music_smart_downloads_preview_cleaned">%s melodii eliminate</string>
+  <string name="morphe_music_smart_downloads_no_tracks">Descărcările inteligente nu au încă melodii</string>
+  <string name="morphe_music_smart_downloads_delete_selected_title">Elimină melodiile</string>
+  <string name="morphe_music_smart_downloads_delete_selected_btn">Elimină</string>
+  <string name="morphe_music_smart_downloads_removed_count">%s piesene eliminate</string>
+  <string name="morphe_music_smart_downloads_protect_title">Protejați cântecele</string>
+  <string name="morphe_music_smart_downloads_done">Gata</string>
+  <string name="morphe_music_smart_downloads_confirm_clear_title">Eliminați toate cântecele?</string>
+  <string name="morphe_music_smart_downloads_confirm_clear_msg">Cântecele fixate și protejate sunt păstrate.</string>
+  <string name="morphe_music_smart_downloads_clear_btn">Elimină</string>
+  <string name="morphe_music_smart_downloads_cleared_toast">Cântece eliminate</string>
 </resources>

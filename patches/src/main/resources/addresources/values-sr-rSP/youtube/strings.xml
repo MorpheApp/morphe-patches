@@ -635,12 +635,28 @@ Second \"item\" text"</string>
   <string name="morphe_player_control_buttons_background_opacity_title">Непрозирност позадине контролних дугмади</string>
   <string name="morphe_player_control_buttons_background_opacity_summary">Подесите непрозирност позадине иза дугмади за контролу плејера и временске траке (0 је невидљиво, 100 је потпуно непрозирно)</string>
   <!-- layout.captions.autoCaptionsPatch -->
-  <string name="morphe_auto_captions_style_title">Видљивост аутоматских титлова</string>
+  <string name="morphe_auto_captions_style_title">Аутоматски титлови</string>
   <string name="morphe_auto_captions_style_entry_default">Подразумевано</string>
   <string name="morphe_auto_captions_style_entry_1">Увек прикажи</string>
   <string name="morphe_auto_captions_style_entry_2">Никада не приказуј</string>
   <string name="morphe_auto_captions_style_entry_3">Прикажи када је звук искључен</string>
   <string name="morphe_auto_captions_style_entry_4">Прикажи када је звук искључен</string>
+  <string name="morphe_caption_known_audio_languages_title">Познати језици</string>
+  <string name="morphe_caption_known_audio_languages_summary">Сакријте аутоматске титлове за језике које разумете.</string>
+  <string name="morphe_auto_captions_style_summary">Избором режима он се примењује на видео снимке и Shorts. Сваки од њих посебно памти касније измене CC-а.</string>
+  <string name="morphe_caption_shorts_mode_migrated">Shorts сада користе овај режим све док не направите избор CC-а.</string>
+  <string name="morphe_shorts_auto_captions_style_title">Видљивост аутоматских титлова за Shorts</string>
+  <string name="morphe_shorts_auto_captions_style_entry_inherit">Исто као за обичне видео снимке</string>
+  <string name="morphe_caption_known_languages_empty">Није изабран ниједан познат језик</string>
+  <string name="morphe_caption_reset_cc_title">Ресетуј ручне изборе за титлове</string>
+  <string name="morphe_caption_reset_cc_summary">Заборави сачуван избор укључивања или искључивања и врати се на тренутни режим видљивости</string>
+  <string name="morphe_caption_reset_watch_cc">Заборави избор за видео снимке</string>
+  <string name="morphe_caption_reset_shorts_cc">Заборави избор за Shorts</string>
+  <string name="morphe_caption_visibility_reset_hint">Промена режима брише запамћење ручних избора за титлове за видео снимке и Shorts.</string>
+  <string name="morphe_caption_known_picker_hint">Сакриј аутоматске титлове када је аудио на језику који овде изаберете.</string>
+  <string name="morphe_caption_reset_cc_empty">Није сачуван ниједан ручни избор за титлове</string>
+  <string name="morphe_caption_reset_watch_done">Видео снимци користе тренутни режим видљивости титлова</string>
+  <string name="morphe_caption_reset_shorts_done">Shorts користе тренутни режим видљивости титлова</string>
   <!-- layout.captions.autoTranslateCaptionsPatch -->
   <string name="morphe_auto_translate_additional_languages_title">Додатни језици за аутоматски превод</string>
   <string name="morphe_auto_translate_additional_languages_summary">Додаје више језика у мени за аутоматски превод</string>
@@ -662,12 +678,162 @@ Second \"item\" text"</string>
   <string name="morphe_captions_advanced_summary">Опције за колачиће и транскрипте</string>
   <string name="morphe_captions_languages_title">Језик и превод</string>
   <string name="morphe_captions_presentation_title">Изглед и понашање</string>
+  <string name="morphe_caption_visibility_group_title">Видљивост</string>
+  <string name="morphe_caption_languages_group_title">Језици</string>
+  <string name="morphe_caption_visibility_explanation">Примењује се на видео снимке и Shorts. Ручни избори CC-а се памте одвојено и имају приоритет док не промените овај режим.</string>
+  <string name="morphe_community_captions_title">Омогући заједничке титлове</string>
+  <string name="morphe_community_captions_summary">Пошаљи тренутни YouTube ID видео снимка у NekoCap да пронађеш јавне титлове. Садржај титлова се преузима само када изабереш траку.</string>
+  <string name="morphe_community_captions_provider">NekoCap</string>
+  <string name="morphe_community_captions_track">%1$s · %2$s\n%3$s · %4$d свиђања</string>
+  <string name="morphe_community_captions_unknown_author">Непознат преводилац</string>
+  <string name="morphe_community_captions_verified">Верификовано</string>
+  <string name="morphe_community_captions_unverified">Неверификовано</string>
+  <string name="morphe_community_captions_active">NekoCap · %1$s</string>
+  <string name="morphe_community_captions_selected">Изабрано · %1$s</string>
+  <string name="morphe_community_captions_no_video">Омогући заједничке титлове и отвори видео у плејеру за гледање.</string>
+  <string name="morphe_community_captions_no_tracks">NekoCap траке још нису доступне. Сачекајте откривање и покушајте поново.</string>
+  <string name="morphe_community_captions_off">Искључи NekoCap</string>
+  <string name="morphe_community_captions_loading">Учитавање заједничких титлова…</string>
+  <string name="morphe_community_captions_raw_format">Овај NekoCap трака користи неподржан формат датотеке титлова. Тренутни титлови ће бити задржани.</string>
+  <string name="morphe_community_captions_error">Није било могућности да се учитају заједнички титлови. Тренутни титлови ће бити задржани.</string>
+  <string name="morphe_community_captions_ready">Заједнички титлови су постављени за овај видео снимак</string>
+  <string name="morphe_captions_about_visibility_title">Видљивост аутоматских титлова</string>
+  <string name="morphe_captions_about_visibility_summary">"Изаберите да ли ће титлови пратити YouTube, увек бити видљиви, бити искључени или се појављивати само када је звук искључен или укључен.
+
+Ваши ручни избори за CC имају приоритет и памте се одвојено за Watch и Shorts. Користите „Ресетуј ручне изборе титлова” да обришете било који сачувани избор без промене аутоматског режима. Избором другог режима бришу се оба сачувана избора."</string>
+  <string name="morphe_captions_about_languages_title">Подешавања језика</string>
+  <string name="morphe_captions_about_languages_summary">"Поређајте жељене језике по приоритету. Користи се први доступни избор. Језик апликације прати ваш тренутни језик апликације; оригинални језик видео записа прати видео, а не фиксиран језик.
+
+Познати језици аутоматски скривају омогућене титлове када се потврди да је тренутни језик аудио записа језик који разумете. Ово укључује подржани синкронизовани аудио запис.
+
+Користите мени за аутоматски превод да поређате омиљене језике и изаберете да ли ће се приказивати недавно коришћени или додатни језици. Сачувајте измене језика пре изласка."</string>
+  <string name="morphe_captions_about_bilingual_title">Двојезични титлови</string>
+  <string name="morphe_captions_about_bilingual_summary">"Изаберите помоћни језик, а затим укључите двојезичне титлове у менију за титлове видео записа. Оба корака су неопходна за приказивање два језика.
+
+Користи се отпремљени трака или YouTube превод где су доступни. Отпремљени тракови задржавају своје тајминг и стилове. Екстерни провајдер превода такође може обезбедити други језик; ово шаље текст титлова изабраној служби.
+
+Поруке о статусу вас обавештавају када се други језик припрема или када није доступан."</string>
+  <string name="morphe_captions_about_stable_title">Стабилни блокови титлова</string>
+  <string name="morphe_captions_about_stable_summary">"Омогућите стабилне блокове титлова да бисте читали подржане аутоматске титлове у комплетним блоковима уместо фрагмената који се често мењају. Блокови прате оригинални тајминг титлова, укључујући и период након претраживања.
+
+Тамо где тајминг дозвољава, блокови се уклапају у две линије без уклањања текста или смањивања изабране величине fonte-а. Отпремљени титлови задржавају свој оригинални распоред."</string>
+  <string name="morphe_captions_about_appearance_title">Изглед и распоред</string>
+  <string name="morphe_captions_about_appearance_summary">"Отворите Прилагоди титлове или Величина и стил у менију плејера. Измене се чувају аутоматски. Једнојезични и двојезични профили су независни. У двојезичном режиму користите заједнички стил или прилагодите примарни и секундарни стил одвојено; размак и редослед приказа остају заједнички.
+
+Прилагодите величину, фонт, боје, непрозирност, ивице текста и позадине. Аутоматска ширина бира читљиву ширину за подржане стабилне блокове; ручна ширина поставља максимум. Аутоматска позиција задржава распоред плејера. Ручна позиција помера обичне титлове унутар сигурне области плејера, укључујући црне траке у пуном екрану. Искиључивање аутоматске контроле враћа њену последњу ручну вредност.
+
+Подешавања приступачности на Android-у и намерно постављање издавача могу имати приоритет. Ресетујте да бисте изабрали одговарајући обим за свој профил."</string>
+  <string name="morphe_captions_about_publisher_title">Форматирање издавача</string>
+  <string name="morphe_captions_about_publisher_summary">"Подржани отпремљени титлови задржавају своје фонтове, релативне величине текста, боје, провидност, позадине, ивице текста и постављање, укључујући разлике унутар једне линије. Ruby читања, вертикални текст, ротирани карактери и збијени текст се чувају за подржане комбинације.
+
+Измене у караокеу и анимацијама прате време наведено уз титлове. Неподржане комбинације користе оригинално рендеровање плејера или читљиву алтернативу."</string>
+  <string name="morphe_captions_about_playback_title">Режими репродукције</string>
+  <string name="morphe_captions_about_playback_summary">"Титлови прате плејер када претраживате или пребаците на цео екран. Подршка за минимизирани плејер зависи од верзије YouTube-а. Омогућите титлове у режиму слика-у-слици за подржано PiP пуштање.
+
+Компактан плејер може приказивати само примарни језик ако оба језика не стају."</string>
+  <string name="morphe_captions_about_limitations_title">Ограничења</string>
+  <string name="morphe_captions_about_limitations_summary">"Доступност титлова и превода зависи од видео снимка и изабране услуге. Може проћи одређено време пре него што се појави други језик или он може бити недоступан.
+
+Стабилни блокови могу прећи две линије или се вратити на оригиналне титлове плејера када тајминг, простор или капацитет траке спречавају безбедно груписање.
+
+Неки преклапајући слојеви, ефекти на ивицама, оквири прозора и напредна типографија су само делимично подржани. Доступне функције такође зависе од верзије YouTube-а и режима пуштања."</string>
+  <string name="morphe_captions_about_community_title">Титлови заједнице</string>
+  <string name="morphe_captions_about_community_summary">"Омогућите титлове заједнице како бисте пронашли јавне траке на NekoCap-у помоћу тренутног ID-а видеа. Када се траке пронађу, NekoCap се појављује у менију „Титлови“ видеа. Проверите језик и преводиоца, затим изаберите траку за преузимање и пуштање.
+
+Титлови заједнице се пуштају синхронизовано са видеом чак и када је YouTube CC искључен или када није доступна ниједна YouTube трака титлова. Користите „Искључи“ или „Искључи NekoCap“ да их зауставите.
+
+Претрага шаље ID видеа, а не YouTube колачиће или податке о налогу. Садржај титлова се преузима тек након што изаберете траку. Ова експериментална функција је намењена за Watch плејер и зависи од доступности NekoCap-а."</string>
   <!-- layout.captions.captionViewportPatch -->
   <string name="morphe_caption_scale_title">Величина титлова</string>
   <string name="morphe_caption_scale_summary">Примењује се на једнојезичне и двојезичне титлове</string>
+  <string name="morphe_caption_appearance_group_title">Изглед и понашање</string>
+  <string name="morphe_caption_appearance_editor_title">Прилагодите титлове</string>
+  <string name="morphe_caption_width_title">Ширина</string>
+  <string name="morphe_caption_size_slider_title">Величина</string>
+  <string name="morphe_caption_position_slider_title">Позиција</string>
+  <string name="morphe_caption_position_automatic">YouTube (automatski)</string>
+  <string name="morphe_caption_appearance_style">Стил</string>
+  <string name="morphe_caption_appearance_style_summary">Експлицитни стилови titlova на Android-у имају приоритет. Боја и провидност се могу наследити одвојено.</string>
+  <string name="morphe_caption_appearance_back">Назад</string>
+  <string name="morphe_caption_appearance_layout">Изглед</string>
+  <string name="morphe_caption_appearance_background">Позадина</string>
+  <string name="morphe_caption_appearance_edge">Ивица</string>
+  <string name="morphe_caption_appearance_profile_single">Језични</string>
+  <string name="morphe_caption_appearance_profile_bilingual">Двојезични</string>
+  <string name="morphe_caption_appearance_primary">Примарни</string>
+  <string name="morphe_caption_appearance_secondary">Секундарни</string>
+  <string name="morphe_caption_appearance_independent">Прилагодите сваки језик посебно</string>
+  <string name="morphe_caption_appearance_match_primary">Подудари примарне титлове</string>
+  <string name="morphe_caption_appearance_automatic_width">Аутоматска ширина</string>
+  <string name="morphe_caption_appearance_automatic_position">Аутоматска позиција</string>
+  <string name="morphe_caption_appearance_gap">Размак између језика (dp)</string>
+  <string name="morphe_caption_appearance_primary_below">Примарни испод</string>
+  <string name="morphe_caption_appearance_primary_above">Примарни изнад</string>
+  <string name="morphe_caption_appearance_none">Нема</string>
+  <string name="morphe_caption_appearance_accessibility">Подешавања титлова у Android-у могу надjačati ваше изборе овде.</string>
+  <string name="morphe_caption_menu_appearance_title">Величина и стил</string>
+  <string name="morphe_caption_menu_appearance_summary">Прилагодите величину, боје и стил титлова</string>
+  <string name="morphe_caption_appearance_editor_summary">Прилагодите величину, боје и стилове за два језика</string>
+  <string name="morphe_caption_appearance_default_opacity">Користи подразмевану непрозрачност</string>
+  <string name="morphe_caption_appearance_opacity">Непрозирност</string>
+  <string name="morphe_caption_appearance_shared_layout">Заједнички распоред</string>
+  <string name="morphe_caption_appearance_bottom">Доле</string>
+  <string name="morphe_caption_appearance_top">Горе</string>
+  <string name="morphe_caption_appearance_accessibility_override">Прекривено Android подешавањима за титлове.</string>
+  <string name="morphe_caption_appearance_auto_save">Измене се чувају аутоматски</string>
+  <string name="morphe_caption_appearance_reset_primary">Ресетуј примарни стил</string>
+  <string name="morphe_caption_appearance_reset_secondary">Ресетуј секундарни стил</string>
+  <string name="morphe_caption_appearance_reset_bilingual">Ресетуј цео двојезични профил</string>
+  <string name="morphe_caption_appearance_reset_single">Ресетуј појединачни профил</string>
+  <string name="morphe_caption_appearance_reset_primary_detail">Вратите примарни текст, величину, позадину линије и ивице на подешавања по освежавању. Заједничка подешавања и секундарни изглед остају непромењени.</string>
+  <string name="morphe_caption_appearance_reset_secondary_detail">Вратите секундарни текст, величину, позадину линије и ивице на подешавања по освежавању. Заједничка подешавања и примарни изглед остају непромењени.</string>
+  <string name="morphe_caption_appearance_reset_profile_detail">Вратите сва подешавања за овај профил на подешавања по освежавању.</string>
+  <string name="morphe_caption_appearance_shared_window">Позадина прозора (заједничка)</string>
+  <string name="morphe_caption_appearance_matches_primary">Одговара примарном (%s)</string>
+  <string name="morphe_caption_appearance_matches_primary_style">Одговара примарном стилу</string>
+  <string name="morphe_caption_appearance_edge_default_detail">Подразмевано (користите оригиналну ивицу)</string>
+  <string name="morphe_caption_appearance_font">Семејица фонта</string>
+  <string name="morphe_caption_appearance_text_color">Боја текста</string>
+  <string name="morphe_caption_appearance_text_opacity">Непрозирност текста</string>
+  <string name="morphe_caption_appearance_line_color">Боја позадине линије</string>
+  <string name="morphe_caption_appearance_line_opacity">Непрозирност позадине линије</string>
+  <string name="morphe_caption_appearance_window_color">Боја позадине прозора</string>
+  <string name="morphe_caption_appearance_window_opacity">Непрозирност позадине прозора</string>
+  <string name="morphe_caption_appearance_shadow">Ефекат ивице</string>
+  <string name="morphe_caption_appearance_shadow_color">Боја ивице</string>
+  <string name="morphe_caption_appearance_outline">Контур</string>
+  <string name="morphe_caption_appearance_text_group">Текст</string>
+  <string name="morphe_caption_appearance_line_group">Позадина линије</string>
+  <string name="morphe_caption_appearance_window_group">Позадина прозора</string>
+  <string name="morphe_caption_appearance_edge_group">Ивица текста</string>
+  <string name="morphe_caption_appearance_inherit">Наследи</string>
+  <string name="morphe_caption_appearance_default">Подразумевано</string>
+  <string name="morphe_caption_appearance_sans_serif">Без серифа</string>
+  <string name="morphe_caption_appearance_serif">Сериф</string>
+  <string name="morphe_caption_appearance_monospace">Моноспациран</string>
+  <string name="morphe_caption_appearance_condensed">Кондензовано</string>
+  <string name="morphe_caption_appearance_hard_shadow">Оштра сенка</string>
+  <string name="morphe_caption_appearance_soft_shadow">Мека сенка</string>
+  <string name="morphe_caption_appearance_white">Бела</string>
+  <string name="morphe_caption_appearance_black">Црна</string>
+  <string name="morphe_caption_appearance_yellow">Жута</string>
+  <string name="morphe_caption_appearance_cyan">Цијан</string>
+  <string name="morphe_caption_appearance_green">Зелена</string>
+  <string name="morphe_caption_appearance_red">Црвена</string>
+  <string name="morphe_caption_appearance_blue">Плава</string>
+  <string name="morphe_caption_appearance_single">Појединачни титлови</string>
+  <string name="morphe_caption_preview_primary">Језеро је мирно овог јутра.</string>
+  <string name="morphe_caption_preview_secondary">Језеро је мирно ово јутро.</string>
+  <string name="morphe_caption_vertical_offset_title">Вертикални одмакај титлова</string>
+  <string name="morphe_caption_vertical_offset_summary">Позитивне вредности подижу титлове у регуларном плејеру. Ресетовање враћа их на оригиналну позицију</string>
   <!-- layout.captions.copyTranscriptPatch -->
-  <string name="morphe_captions_in_pip_title">Прикажи титлове унутар слике-у-слици</string>
+  <string name="morphe_captions_in_pip_title">Титлови у режиму слика-у-слици</string>
+  <string name="morphe_captions_about_export_title">Извоз транскрипта</string>
+  <string name="morphe_captions_about_export_summary">"Омогући опцију Копирај транскрипт у подешавањима Напред, а затим отвори панел транскрипта видео записа. Копирање поставља текст у меморију; Извоз чува TXT, SRT или WebVTT фајлове помоћу Android селектора докумената.
+
+Транскрипт мора бити доступан. SRT и WebVTT користе доступне временске ознаке; извезени фајлови не репродукују све визуелне ефекте издавача."</string>
   <string name="morphe_copy_transcript_title">Копирај транскрипт</string>
+  <string name="morphe_copy_transcript_summary">Додаје дугме у панел транскрипта које копира транскрипт на језику на којем се панел отвара. Дуго притисните дугме да промените опције и језик једне копије</string>
   <string name="morphe_copy_transcript_copied">Транскрипт је копиран у привремену меморију</string>
   <string name="morphe_copy_transcript_empty">Транскрипт није доступан</string>
   <string name="morphe_copy_transcript_error">Није било могућности да се копира транскрипт</string>
@@ -677,18 +843,69 @@ Second \"item\" text"</string>
   <string name="morphe_copy_transcript_timestamps_summary">Свака линија копираног транскрипта почиње својим временом</string>
   <string name="morphe_copy_transcript_chapters_title">Укључи поглавља</string>
   <string name="morphe_copy_transcript_chapters_summary">Копирани транскрипт има наслов сваког поглавља испред његових редова</string>
+  <string name="morphe_copy_transcript_language_title">Језик</string>
+  <string name="morphe_copy_transcript_auto_generated">%s (автоматички генерисано)</string>
   <!-- layout.captions.preferredCaptionLanguagePatch -->
   <string name="morphe_preferred_caption_language_title">Преферирани језик титлова</string>
-  <string name="morphe_preferred_caption_language_summary">Аутоматски бира језик титлова за svaki видео</string>
+  <string name="morphe_preferred_caption_language_summary">Бира одговарајућу траку када су титлови омогућени. Може користити аутоматски превод ако одговарајућа трака није доступна</string>
   <string name="morphe_preferred_caption_language_entry_off">Искључено</string>
+  <string name="morphe_caption_original_language">Оригинални језик видеа</string>
+  <string name="morphe_caption_video_language">Језик видеа</string>
+  <string name="morphe_caption_fallback_language_1_title">Језик другог приоритета</string>
+  <string name="morphe_caption_fallback_language_2_title">Језик трећег приоритета</string>
+  <string name="morphe_caption_fallback_language_summary">За титлове на једном језику, покушајте да уклопите траке по редоследу приоритета пре аутоматског превода</string>
+  <string name="morphe_caption_favorite_language_1_title">Први омиљени језик титлова</string>
+  <string name="morphe_caption_favorite_language_2_title">Други омиљени језик титлова</string>
+  <string name="morphe_caption_favorite_language_3_title">Трећи омиљени језик титлова</string>
+  <string name="morphe_caption_favorite_language_summary">Помератће доступни језик на врх менија за аутоматски превод</string>
+  <string name="morphe_caption_show_recent_languages_title">Прикажи недавно одабране језике титлова</string>
+  <string name="morphe_caption_show_recent_languages_summary">Приказује до пет ручно одабраних језика након омиљених у менију за аутоматски превод</string>
+  <string name="morphe_caption_language_order_title">Предпочтани језици</string>
+  <string name="morphe_caption_language_order_empty">YouTube бира језик</string>
+  <string name="morphe_caption_favorites_title">Омиљени језици</string>
+  <string name="morphe_caption_favorites_empty">Нема омиљених језика</string>
+  <string name="morphe_caption_language_add">Додај језик</string>
+  <string name="morphe_caption_language_up">Помери нагоре</string>
+  <string name="morphe_caption_language_down">Померите надоле</string>
+  <string name="morphe_caption_language_remove">Уклони</string>
+  <string name="morphe_caption_language_separator">", "</string>
+  <string name="morphe_caption_translation_menu_title">Мени за ауто-превод</string>
+  <string name="morphe_caption_translation_menu_summary">Омиљени, недавно коришћени и додатни језици</string>
+  <string name="morphe_caption_translation_menu_options">Опције менија</string>
+  <string name="morphe_caption_translation_menu_recent">Прикажи недавно коришћене језике</string>
+  <string name="morphe_caption_translation_menu_additional">Прикажи више језика</string>
+  <string name="morphe_caption_favorites_add">Додај у омиљене</string>
+  <string name="morphe_caption_language_search">Претражи језике</string>
+  <string name="morphe_caption_language_app">Језик апликације</string>
+  <string name="morphe_caption_language_selected">Изабрани језици</string>
+  <string name="morphe_caption_language_no_matches">Нема одговарајућих језика</string>
+  <string name="morphe_caption_language_drag">Превуците за промену редоследа %s</string>
+  <string name="morphe_caption_language_action">%1$s: %2$s</string>
+  <string name="morphe_caption_language_priority_hint">Користи се ваш први доступни језик.</string>
+  <string name="morphe_caption_language_available">Доступни језици</string>
+  <string name="morphe_caption_language_limit">До %d језика. Уклоните један да бисте додали други.</string>
+  <string name="morphe_caption_language_modes">Режими језика</string>
+  <string name="morphe_caption_language_priority_row">Приоритет %1$d, %2$s</string>
+  <string name="morphe_caption_language_unsaved_title">Несачувани измене</string>
+  <string name="morphe_caption_language_unsaved_message">Вратите се без чувања ваших подешавања језика?</string>
+  <string name="morphe_caption_language_discard">Одбаци измене</string>
+  <string name="morphe_caption_menu_favorites_summary">Омиљени: %s</string>
+  <string name="morphe_caption_menu_recent_enabled">Недавни језици укључено</string>
+  <string name="morphe_caption_menu_additional_enabled">Више језика укључено</string>
+  <string name="morphe_caption_menu_default">Подразмевани YouTube мени</string>
   <!-- layout.captions.stableCaptionBlocksPatch -->
   <string name="morphe_caption_block_translation_failed">Неки преводи титлова нису доступни. Приказују се доступни титлови.</string>
   <string name="morphe_caption_blocks_too_large">Оба језика титлова не стају у овај плејер. Приказује се примарни језик.</string>
   <string name="morphe_dual_captions_enabled_title">Двојезични титлови</string>
-  <string name="morphe_secondary_caption_language_title">Секундарни језик титлова</string>
-  <string name="morphe_secondary_caption_language_summary">Приказује други језик уз титлове и додаје прекибач за двојезичне титлове у мени титлова</string>
+  <string name="morphe_secondary_caption_language_title">Секундарни језик</string>
+  <string name="morphe_secondary_caption_language_summary">Након обирања језика, укључите Двојезични титлови у мениу Титлови у плејеру. Преузеті тракови задржавају своје време и стилове. Ако спољни сервис преводи титлове, апликација шаље текст титла том сервису.</string>
   <string name="morphe_stable_caption_blocks_title">Стабилни блокови титлова</string>
-  <string name="morphe_stable_caption_blocks_summary">Групише једнојезичне аутоматске титлове у стабилне, читаве блокове. Двојезични титлови увек користе блокове. Неке речи се могу појавити пре него што буду изговорене</string>
+  <string name="morphe_stable_caption_blocks_summary">Прикажи аутоматске титлове као комплетне блокове</string>
+  <string name="morphe_caption_secondary_picker_hint">Изаберите други језик титлова. Током репродукције отворите мени „Титлови“ у плејеру и укључите двојезичне титлове.</string>
+  <string name="morphe_caption_secondary_status_preparing">Припрема се други титови…</string>
+  <string name="morphe_caption_secondary_status_unavailable">Други титлови нису доступни</string>
+  <string name="morphe_caption_secondary_status_retry">Превод другог титла је привремено недоступен</string>
+  <string name="morphe_caption_secondary_menu_hint">Укључите двојезичне титлове у менију плејера.</string>
   <!-- layout.captions.transcriptPatch -->
   <string name="morphe_fix_transcript_title">Поправи транскрипт</string>
   <string name="morphe_fix_transcript_summary">Решава проблем са претпоставком која може да спречи учитавање транскрипта.</string>
@@ -854,14 +1071,8 @@ Second \"item\" text"</string>
 • Shorts се отварају у редовном плејеру
 • Приказује се стара трака са радњама за видео снимке која није скупљена"</string>
   <string name="morphe_change_form_factor_car_display_title">Automobilски изглед на екранима у аутомобилима</string>
-  <string name="morphe_change_form_factor_car_display_summary_on">Automobilски изглед се користи када се YouTube приказује на екрану у аутомобилу, као што је то случај са Android Auto или DriveDeck</string>
-  <string name="morphe_change_form_factor_car_display_summary_off">Automobilски изглед се не користи на екранима у аутомобилима</string>
   <string name="morphe_change_form_factor_car_display_any_title">Користи на било ком спољашњем екрану</string>
-  <string name="morphe_change_form_factor_car_display_any_summary_on">Сваки екран осим екрана телефона се сматра екраном у аутомобилу, укључујући телевизор или монитор</string>
-  <string name="morphe_change_form_factor_car_display_any_summary_off">"Екрани у аутомобилима се препознају путем Android Auto, назива екрана и режима корисничког интерфејса аутомобила. На Android 15 и новијим верзијама, рефлектовање екрана путем DriveDeck, Gearslip, graphene-auto или MyCar такође се сматра екраном у аутомобилу"</string>
   <string name="morphe_change_form_factor_car_display_hide_navigation_bar_title">Аутоматски сакрий навигациону траку на екранима у аутомобилима</string>
-  <string name="morphe_change_form_factor_car_display_hide_navigation_bar_summary_on">Навигациона трака се сакрива на екрану у аутомобилу након што се не користи одређено време. Превуци прстом нагоре са доње ивице да је прикажеш</string>
-  <string name="morphe_change_form_factor_car_display_hide_navigation_bar_summary_off">Навигациона трака се увек приказује на екранима у аутомобилима</string>
   <string name="morphe_change_form_factor_car_display_hide_navigation_bar_delay_title">Кашњење аутоматског скривања</string>
   <string name="morphe_change_form_factor_car_display_hide_navigation_bar_delay_summary">Колико дуго навигациона трака остаје након што се прикаже или дотакне</string>
   <!-- layout.hide.ambientmode.ambientModePatch -->
@@ -1148,6 +1359,28 @@ Second \"item\" text"</string>
   <string name="morphe_hide_stats_hidden_24h_reset_title">Ресетовати бројач за последњих 24 сата?</string>
   <string name="morphe_hide_stats_hidden_all_title">Видео снимци су сакривени, укупно</string>
   <string name="morphe_hide_stats_hidden_all_reset_title">Ресетовати бројач за све време?</string>
+  <string name="morphe_unwatched_videos_screen_title">Негледани видео снимци</string>
+  <string name="morphe_unwatched_videos_screen_summary">Филтрирај гледане видео снимке и изабери где ће се приказивати прекључник алатке</string>
+  <string name="morphe_hide_watched_videos_title">Сакриј гледане видео снимке</string>
+  <string name="morphe_hide_watched_videos_summary">Сакриј видео снимке чији напредак гледања достигне изабрани проценат</string>
+  <string name="morphe_watched_video_percentage_title">Проценат гледања</string>
+  <string name="morphe_watched_video_percentage_summary">Минимални напредак гледања видео снимка да би се сматрао гледаним</string>
+  <string name="morphe_unwatched_videos_button_title">Прикажи прекључник на алтки</string>
+  <string name="morphe_unwatched_videos_button_summary">Пребацујте између свих видео снимака и неголяних видео снимака путем алтке</string>
+  <string name="morphe_unwatched_videos_screens_title">Прикажи прекључник и укључи филтер</string>
+  <string name="morphe_unwatched_videos_home_title">Почетна</string>
+  <string name="morphe_unwatched_videos_subscriptions_title">Праћења</string>
+  <string name="morphe_unwatched_videos_search_title">Резултати претраге</string>
+  <string name="morphe_unwatched_videos_channels_title">Странице канала</string>
+  <string name="morphe_unwatched_videos_about_category_title">О негледаним видео снимцима</string>
+  <string name="morphe_unwatched_videos_about_summary">"Видео снимци су скривени траком напретка гледања њихове слике
+Видео снимци без траке напретка се увек приказују. Shorts, plejлисте и миксови се никада не крију
+Изабрани екрани су филтрирани и приказују прекључник alatke
+Прекључник alatke поново учита страницу. Након промене филтера овде, освежите или поново отворите страницу да бисте је поново филтрирали"</string>
+  <string name="morphe_unwatched_videos_show_all">Прикажи све видео снимке</string>
+  <string name="morphe_unwatched_videos_chip">Негледано</string>
+  <string name="morphe_unwatched_videos_show_unwatched">Прикажи негледане видео снимке</string>
+  <string name="morphe_unwatched_videos_refresh">Освежите или поново отворите ову страницу да бисте применили филтер за видео снимке</string>
   <string name="morphe_hide_videos_by_duration_screen_title">Филтер трајања</string>
   <string name="morphe_hide_videos_by_duration_screen_summary">Сакриј видео записе у фидовима и претрази који су прекратки или предуги</string>
   <string name="morphe_hide_videos_by_duration_about_summary">"Почетна / Праћења / Претрага су филтриране како би се сакрили видео записи према њиховом трајању
@@ -2213,4 +2446,9 @@ AVC (H.264)
   <string name="morphe_tablet">Таблет</string>
   <!-- 'Watch later' should be translated using the same localized wording YouTube displays for the playlist. -->
   <string name="morphe_watch_later">За касније</string>
+  <string name="morphe_get_caption_cookies_loading">Преузимање колачића за титлове…</string>
+  <string name="morphe_export_transcript_title">Сачувај транскрипт</string>
+  <string name="morphe_export_transcript_saved">Транскрипт је сачуван</string>
+  <string name="morphe_export_transcript_error">Транскрипт није moguće сачувати</string>
+  <string name="morphe_captions_about_community_ass_summary">ASS/SSA заједничке траке користе libass за ауторске стилове и анимације. Њихов распоред прати скрипту уместо уобичајених контрола изгледа. Недостајући фонтови могу променити резултат. Ако се нативне библиотеке не могу учитати, као што је случај код неких root инсталација, ове траке се не приказују.</string>
 </resources>

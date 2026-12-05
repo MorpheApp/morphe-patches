@@ -635,12 +635,28 @@ Om Instellings te open, aktiveer die Instellings-knoppie via Navigasie $\rightar
   <string name="morphe_player_control_buttons_background_opacity_title">Agtergronddeursigtigheid van kontroleknoppies</string>
   <string name="morphe_player_control_buttons_background_opacity_summary">Pas die opasiteit van die agtergrond agter die speler se beheerknoppies en die tydbalk aan (0 is onsigbaar, 100 is ondeursigtig)</string>
   <!-- layout.captions.autoCaptionsPatch -->
-  <string name="morphe_auto_captions_style_title">Sigbaarheid van outo-onderskrifte</string>
+  <string name="morphe_auto_captions_style_title">Outomatiese onderskrifte</string>
   <string name="morphe_auto_captions_style_entry_default">Verstek</string>
   <string name="morphe_auto_captions_style_entry_1">Wys altyd</string>
   <string name="morphe_auto_captions_style_entry_2">Nooit wys nie</string>
   <string name="morphe_auto_captions_style_entry_3">Wys wanneer ontdemp</string>
   <string name="morphe_auto_captions_style_entry_4">Wys wanneer gedemp</string>
+  <string name="morphe_caption_known_audio_languages_title">Bekende tale</string>
+  <string name="morphe_caption_known_audio_languages_summary">Steek outomatiese onderskrifte vir tale wat jy verstaan, weg.</string>
+  <string name="morphe_auto_captions_style_summary">Die keuse van \'n modus pas dit op video\'s en Shorts toe. Elke een onthou latere CC-veranderings apart.</string>
+  <string name="morphe_caption_shorts_mode_migrated">Shorts gebruik nou hierdie modus totdat jy \'n CC-keuse maak.</string>
+  <string name="morphe_shorts_auto_captions_style_title">Sigbaarheid van outomatiese onderskrifte vir Shorts</string>
+  <string name="morphe_shorts_auto_captions_style_entry_inherit">Dieselfde as gewone video\'s</string>
+  <string name="morphe_caption_known_languages_empty">Geen bekende tale is gekies nie</string>
+  <string name="morphe_caption_reset_cc_title">Stel handmatige onderskrifkeuses terug</string>
+  <string name="morphe_caption_reset_cc_summary">Vergeet die gestoorde aan- of af-keuse en keer terug na die huidige sigbaarheidsmodus</string>
+  <string name="morphe_caption_reset_watch_cc">Vergeet keuse vir video\'s</string>
+  <string name="morphe_caption_reset_shorts_cc">Vergeet keuse vir Shorts</string>
+  <string name="morphe_caption_visibility_reset_hint">Die verandering van die modus maak onthoude handmatige CC-keuses vir video\'s en Shorts skoon.</string>
+  <string name="morphe_caption_known_picker_hint">Steek outomatiese onderskrifte weg wanneer die klank in \'n taal is wat jy hier kies.</string>
+  <string name="morphe_caption_reset_cc_empty">Geen handmatige onderskrifkeuses is gestoor nie</string>
+  <string name="morphe_caption_reset_watch_done">Video\'s gebruik die huidige onderskrif-sigbaarheidsmodus</string>
+  <string name="morphe_caption_reset_shorts_done">Shorts gebruik die huidige onderskrifsigbaarheidsmodus</string>
   <!-- layout.captions.autoTranslateCaptionsPatch -->
   <string name="morphe_auto_translate_additional_languages_title">Bykomende outo-vertaal tale</string>
   <string name="morphe_auto_translate_additional_languages_summary">Voeg meer tale by die outomatiese vertaal-kieslys</string>
@@ -662,11 +678,160 @@ Om Instellings te open, aktiveer die Instellings-knoppie via Navigasie $\rightar
   <string name="morphe_captions_advanced_summary">Koekie- en transkripsieopsies</string>
   <string name="morphe_captions_languages_title">Taal en vertaling</string>
   <string name="morphe_captions_presentation_title">Verskyning en gedrag</string>
+  <string name="morphe_caption_visibility_group_title">Sigbaarheid</string>
+  <string name="morphe_caption_languages_group_title">Tale</string>
+  <string name="morphe_caption_visibility_explanation">Kryk toepassing op video\'s en Shorts. Handmatige CC-keuses word apart onthou en het prioriteit totdat jy hierdie modus verander.</string>
+  <string name="morphe_community_captions_title">Aktiveer gemeenskapsonderskrifte</string>
+  <string name="morphe_community_captions_summary">Stuur die huidige YouTube-video-ID na NekoCap om openbare onderskrifte te vind. Onderskrifinhoud word slegs gehaal wanneer jy \'n snit kies.</string>
+  <string name="morphe_community_captions_provider">NekoCap</string>
+  <string name="morphe_community_captions_track">%1$s · %2$s\n%3$s · %4$d houers</string>
+  <string name="morphe_community_captions_unknown_author">Onbekende vertaler</string>
+  <string name="morphe_community_captions_verified">Geverifieer</string>
+  <string name="morphe_community_captions_unverified">Ongeverifieer</string>
+  <string name="morphe_community_captions_active">NekoCap · %1$s</string>
+  <string name="morphe_community_captions_selected">Gekies · %1$s</string>
+  <string name="morphe_community_captions_no_video">Aktiveer gemeenskapsondertitels en maak \'n video in die kykspeler oop.</string>
+  <string name="morphe_community_captions_no_tracks">Geen NekoCap-snare is nog beskikbaar nie. Wag vir ontdekking en probeer weer.</string>
+  <string name="morphe_community_captions_off">Skakel NekoCap af</string>
+  <string name="morphe_community_captions_loading">Laai gemeenskapsonderskrifte...</string>
+  <string name="morphe_community_captions_raw_format">Hierdie NekoCap-sporing gebruik \'n onondersteunde onderskriflêerformaat. Die huidige onderskrifte sal behou word.</string>
+  <string name="morphe_community_captions_error">Kon nie gemeenskapsonderskrifte laai nie. Die huidige onderskrifte sal behou word.</string>
+  <string name="morphe_community_captions_ready">Gemeenskapsonderskrifte is gestel vir hierdie video</string>
+  <string name="morphe_captions_about_visibility_title">Outomatiese sigbaarheid</string>
+  <string name="morphe_captions_about_visibility_summary">"Kies of onderskrifte YouTube volg, altyd verskyn, af bly, of slegs verskyn wanneer klank gedemp of ongedemp is.
+
+Jou handmatige CC-keuses kry prioriteit en word apart onthou vir Watch en Shorts. Gebruik Stel handmatige onderskrifkeuses terug om enige van die gestorde keuses uit te vee sonder om die outomatiese modus te verander. Die keuse van 'n ander modus vee beide gestorde keuses uit."</string>
+  <string name="morphe_captions_about_languages_title">Taalvoorkeure</string>
+  <string name="morphe_captions_about_languages_summary">"Rangskik voorkeurtale in prioriteitsvolgorde. Die eerste beskikbare keuse word gebruik. Toepassingstaal volg jou huidige toepassingstaal; oorspronklike videotale volg die video eerder as 'n vaste taal.
+
+Bekende tale versteek outomaties geaktiveerde onderskrifte wanneer die huidige oudio-taal bevestig word as een wat jy verstaan. Dit sluit ondersteunde nasingesing-oudio in.
+
+Gebruik die Auto-vertaal-kieslys om gunstelinge te rangskik en kies of onlangse of addisionele tale verskyn. Stoor jou taalveranderings voordat jy vertrek."</string>
+  <string name="morphe_captions_about_bilingual_title">Tweetalige onderskrifte</string>
+  <string name="morphe_captions_about_bilingual_summary">"Kies 'n sekondêre taal, en skakel dan Tweetalige onderskrifte aan in die video se Onderskrifte-kieslys. Albei stappe is nodig om twee tale te wys.
+
+'n Opgelaaide snit of YouTube-vertaling word gebruik waar beskikbaar. Opgelaaide snitte behou hul tydsberekening en style. 'n Eksterne vertalingsverskaffer kan ook die tweede taal verskaf; dit stuur onderskrifteks na die gekose diens.
+
+Statusboodskappe laat jou weet wanneer die tweede taal voorberei word of nie beskikbaar is nie."</string>
+  <string name="morphe_captions_about_stable_title">Stabiele ondertitelblokke</string>
+  <string name="morphe_captions_about_stable_summary">"Aktiveer Stabiele onderskrifblokke om ondersteunde outomatiese onderskrifte in volledige blokke te lees in plaas van fragmente wat gereeld verander. Blokke volg die oorspronklike onderskriftydberekening, insluitend na 'n soek.
+
+Waar tydsberekening dit toelaat, pas blokke binne twee lyne sonder om teks te verwyder of jou gekose lettergrootte te verminder. Opgelaaide onderskrifte behou hul oorspronklike uitleg."</string>
+  <string name="morphe_captions_about_appearance_title">Voorkoms en uitleg</string>
+  <string name="morphe_captions_about_appearance_summary">"Maak Pas onderskrifte aan, of Grootte en styl in die speler-kieslys oop. Veranderings word outomaties gestoor. Enkelvoudige en Tweetalige profiele is onafhanklik. In Tweetalig, gebruik 'n gedeelde styl of pas Primêre en Sekondêre apart aan; spasiëring en vertoonvolgorde bly gedeel.
+
+Pas grootte, font, kleure, opasiteit, teksrande en agtergronde aan. Outomatiese breedte kies 'n leesbare breedte vir ondersteunde Stable-blokke; handmatige breedte stel 'n maksimum. Outomatiese posisie behou die speler se plasing. Handmatige posisie skuif gewone onderskrifte binne die veilige spelerarea, insluitend volle skerm swartbalke. Om 'n outomatiese beheer af te skakel, herstel die laaste handmatige waarde.
+
+Android-toeganklikheidsinstellings en doelbewuste plasing deur die uitgewer mag voorkeur geniet. Herstel stel jou in staat om die toepaslike omvang vir jou profiel te kies."</string>
+  <string name="morphe_captions_about_publisher_title">Uitgewer-formatering</string>
+  <string name="morphe_captions_about_publisher_summary">"Ondersteunde opgelaaide onderskrifte behou hul fonte, relatiewe teksgroottes, kleure, deursigtigheid, agtergronde, teksrande en plasing, insluitend verskille binne 'n reël. Ruby-leesings, vertikale teks, gedraaide karakters en gepakte teks word behou vir ondersteunde kombinasies.
+
+Karaoke- en animasieveranderings volg die tydsberekening wat saam met die onderskrifte verskaf word. Onondersteunde kombinasies gebruik die speler se oorspronklike weergawing of 'n leesbare alternatief."</string>
+  <string name="morphe_captions_about_playback_title">Afspeelmodusse</string>
+  <string name="morphe_captions_about_playback_summary">"Onderskrifte volg die speler wanneer jy soek of na volle skerm skakel. Ondersteuning vir die geminimaliseerde speler hang af van die YouTube-weergawe. Aktiveer onderskrifte in beeld-in-beeld vir ondersteunde PiP-terugplayback.
+
+'n Kompakte speler mag slegs die primêre taal wys as beide tale nie pas nie."</string>
+  <string name="morphe_captions_about_limitations_title">Beperkings</string>
+  <string name="morphe_captions_about_limitations_summary">"Die beskikbaarheid van onderskrifte en vertalings hang af van die video en die gekose diens. Die tweede taal mag tyd neem om te verskyn of mag nie beskikbaar wees nie.
+
+Stabiele blokke mag twee lyne oorskry of terugkeer na die speler se oorspronklike onderskrifte wanneer tydsberekening, spasie of snuifkapasiteit veilige groepering verhoed.
+
+Sommige oorvleuelaag, randeffekte, vensterrande en gevorderde tipografie word slegs gedeeltelik ondersteun. Beskikbare kenmerke hang ook af van die YouTube-weergawe en terugplayback-modus."</string>
+  <string name="morphe_captions_about_community_title">Gemeenskapsonderskrifte</string>
+  <string name="morphe_captions_about_community_summary">"Aktiveer gemeenskapsonderskrifte om openbare spore op NekoCap te vind deur gebruik te maak van die huidige video-ID. Wanneer spore gevind word, verskyn NekoCap in die video se Onderskrifte-kieslys. Kontroleer die taal en vertaler, en kies dan 'n spoor om dit af te laai en te speel.
+
+Gemeenskapsonderskrifte speel tydens die video, selfs wanneer YouTube CC af is of geen YouTube-onderskrifspoor beskikbaar is nie. Gebruik Af of Skakel NekoCap af om dit te stop.
+
+Ontdekking stuur die video-ID, nie YouTube-koekies of rekeningbesonderhede nie. Onderskrifinhoud word slegs afgelaai nadat jy 'n spoor gekies het. Hierdie eksperimentele funksie is bedoel vir die Kyk-speler en hang af van NekoCap-beskikbaarheid."</string>
   <!-- layout.captions.captionViewportPatch -->
   <string name="morphe_caption_scale_title">Ondertitelgrootte</string>
   <string name="morphe_caption_scale_summary">Geld vir enkeltalige en tweetalige ondertitels</string>
+  <string name="morphe_caption_appearance_group_title">Voorkoms en gedrag</string>
+  <string name="morphe_caption_appearance_editor_title">Pas onderskrifte aan</string>
+  <string name="morphe_caption_width_title">Breedte</string>
+  <string name="morphe_caption_size_slider_title">Grootte</string>
+  <string name="morphe_caption_position_slider_title">Posisie</string>
+  <string name="morphe_caption_position_automatic">YouTube (outomaties)</string>
+  <string name="morphe_caption_appearance_style">Styl</string>
+  <string name="morphe_caption_appearance_style_summary">Eksplisiete Android-onderskrifstyle kry prioriteit. Kleur en opasiteit kan apart oorerf word.</string>
+  <string name="morphe_caption_appearance_back">Terug</string>
+  <string name="morphe_caption_appearance_layout">Uitleg</string>
+  <string name="morphe_caption_appearance_background">Agtergrond</string>
+  <string name="morphe_caption_appearance_edge">Kant</string>
+  <string name="morphe_caption_appearance_profile_single">Enkel</string>
+  <string name="morphe_caption_appearance_profile_bilingual">Tweetalig</string>
+  <string name="morphe_caption_appearance_primary">Primêre</string>
+  <string name="morphe_caption_appearance_secondary">Sekondêre</string>
+  <string name="morphe_caption_appearance_independent">Pas elke taal aan</string>
+  <string name="morphe_caption_appearance_match_primary">Pas primêre onderskrifte aan</string>
+  <string name="morphe_caption_appearance_automatic_width">Outomatiese breedte</string>
+  <string name="morphe_caption_appearance_automatic_position">Outomatiese posisie</string>
+  <string name="morphe_caption_appearance_gap">Spasie tussen tale (dp)</string>
+  <string name="morphe_caption_appearance_primary_below">Primêre onder</string>
+  <string name="morphe_caption_appearance_primary_above">Primêre bo</string>
+  <string name="morphe_caption_appearance_none">Geen</string>
+  <string name="morphe_caption_appearance_accessibility">Android-onderskrifvoorkeure mag jou keuses hier oorskryf.</string>
+  <string name="morphe_caption_menu_appearance_title">Grootte en styl</string>
+  <string name="morphe_caption_menu_appearance_summary">Pas onderskrifgrootte, kleure en styl aan</string>
+  <string name="morphe_caption_appearance_editor_summary">Pas grootte, kleure en tweetalige style aan</string>
+  <string name="morphe_caption_appearance_default_opacity">Gebruik verstek-opasiteit</string>
+  <string name="morphe_caption_appearance_opacity">Dekking</string>
+  <string name="morphe_caption_appearance_shared_layout">Gedeelde uitleg</string>
+  <string name="morphe_caption_appearance_bottom">Onder</string>
+  <string name="morphe_caption_appearance_top">Bo</string>
+  <string name="morphe_caption_appearance_accessibility_override">Oorskryf deur Android-onderskrifinstellings.</string>
+  <string name="morphe_caption_appearance_auto_save">Veranderings word outomaties gestoor</string>
+  <string name="morphe_caption_appearance_reset_primary">Stel primêre styl terug</string>
+  <string name="morphe_caption_appearance_reset_secondary">Stel sekondêre styl terug</string>
+  <string name="morphe_caption_appearance_reset_bilingual">Stel volledige tweetalige profiel terug</string>
+  <string name="morphe_caption_appearance_reset_single">Stel enkele profiel terug</string>
+  <string name="morphe_caption_appearance_reset_primary_detail">Herstel die primêre teks, grootte, lynagtergrond en rand-standaardinstellings. Gedeelde instellings en die sekondêre voorkoms bly soos hulle is.</string>
+  <string name="morphe_caption_appearance_reset_secondary_detail">Herstel die sekondêre teks, grootte, lynagtergrond en rand-standaardinstellings. Gedeelde instellings en die primêre voorkoms bly soos hulle is.</string>
+  <string name="morphe_caption_appearance_reset_profile_detail">Herstel alle instellings vir hierdie profiel na hul standaardinstellings.</string>
+  <string name="morphe_caption_appearance_shared_window">Vensteragtergrond (gedeeld)</string>
+  <string name="morphe_caption_appearance_matches_primary">Ooreenstem met primêre (%s)</string>
+  <string name="morphe_caption_appearance_matches_primary_style">Ooreenstem met primêre styl</string>
+  <string name="morphe_caption_appearance_edge_default_detail">Standaard (gebruik die oorspronklike rand)</string>
+  <string name="morphe_caption_appearance_font">Lettertipfamilie</string>
+  <string name="morphe_caption_appearance_text_color">Teksleur</string>
+  <string name="morphe_caption_appearance_text_opacity">Teksdeursigtigheid</string>
+  <string name="morphe_caption_appearance_line_color">Lynagtergrondkleur</string>
+  <string name="morphe_caption_appearance_line_opacity">Lynagtergrondondeursigtigheid</string>
+  <string name="morphe_caption_appearance_window_color">Vensteragtergrondkleur</string>
+  <string name="morphe_caption_appearance_window_opacity">Vensteragtergrondondeursigtigheid</string>
+  <string name="morphe_caption_appearance_shadow">Randeffek</string>
+  <string name="morphe_caption_appearance_shadow_color">Randkleur</string>
+  <string name="morphe_caption_appearance_outline">Omtrek</string>
+  <string name="morphe_caption_appearance_text_group">Teks</string>
+  <string name="morphe_caption_appearance_line_group">Lynagtergrond</string>
+  <string name="morphe_caption_appearance_window_group">Vensteragtergrond</string>
+  <string name="morphe_caption_appearance_edge_group">Teksrand</string>
+  <string name="morphe_caption_appearance_inherit">Erf</string>
+  <string name="morphe_caption_appearance_default">Verstek</string>
+  <string name="morphe_caption_appearance_sans_serif">Sonder serief</string>
+  <string name="morphe_caption_appearance_serif">Serief</string>
+  <string name="morphe_caption_appearance_monospace">Monospasiering</string>
+  <string name="morphe_caption_appearance_condensed">Gekondenseerd</string>
+  <string name="morphe_caption_appearance_hard_shadow">Harde skaduwee</string>
+  <string name="morphe_caption_appearance_soft_shadow">Sagte skaduwee</string>
+  <string name="morphe_caption_appearance_white">Wit</string>
+  <string name="morphe_caption_appearance_black">Swart</string>
+  <string name="morphe_caption_appearance_yellow">Geel</string>
+  <string name="morphe_caption_appearance_cyan">Siaan</string>
+  <string name="morphe_caption_appearance_green">Groen</string>
+  <string name="morphe_caption_appearance_red">Rooi</string>
+  <string name="morphe_caption_appearance_blue">Blou</string>
+  <string name="morphe_caption_appearance_single">Enkelvoudige onderskrifte</string>
+  <string name="morphe_caption_preview_primary">Die meer is stil vanmorgen.</string>
+  <string name="morphe_caption_preview_secondary">Die meer is stil vanoggend.</string>
+  <string name="morphe_caption_vertical_offset_title">Vertikale verspringing van onderskrifte</string>
+  <string name="morphe_caption_vertical_offset_summary">Positiewe waardes skuif onderskrifte op in die gewone speler. Herstel bring dit terug na die oorspronklike posisie</string>
   <!-- layout.captions.copyTranscriptPatch -->
-  <string name="morphe_captions_in_pip_title">Wys onderskrifte in prent-in-prent</string>
+  <string name="morphe_captions_in_pip_title">Onderskrifte in prent-in-prent</string>
+  <string name="morphe_captions_about_export_title">Uitvoer van transkripsie</string>
+  <string name="morphe_captions_about_export_summary">"Aktiveer Kopieer transkripsie onder Gevorderd, en maak dan die video se transkripsiepaneel oop. Kopieer plaas teks op die knipbord; Uitvoer stoor TXT, SRT of WebVTT deur die Android-dokumentkeuzer te gebruik.
+
+'n Transkripsie moet beskikbaar wees. SRT en WebVTT gebruik die beskikbare tydstempels; uitgevoerde lêers herproduseer nie alle visuele uitgewereffekte nie."</string>
   <string name="morphe_copy_transcript_title">Kopieer transkripsie</string>
   <string name="morphe_copy_transcript_summary">Voeg \'n knoppie by die transkripsiepaneel wat die transkripsie kopieer in die taal waarin die paneel oopmaak. Hou die knoppie lank in om die opsies en taal van een kopie te verander</string>
   <string name="morphe_copy_transcript_copied">Transkripsie gekopieer na knipbord</string>
@@ -679,18 +844,68 @@ Om Instellings te open, aktiveer die Instellings-knoppie via Navigasie $\rightar
   <string name="morphe_copy_transcript_chapters_title">Sluit hoofstukke in</string>
   <string name="morphe_copy_transcript_chapters_summary">\'n Gekopieerde transkripsie het die titel van elke hoofstuk voor sy lyne</string>
   <string name="morphe_copy_transcript_language_title">Taal</string>
+  <string name="morphe_copy_transcript_auto_generated">%s (outomaties gegenereer)</string>
   <!-- layout.captions.preferredCaptionLanguagePatch -->
   <string name="morphe_preferred_caption_language_title">Voorkeur ondertiteltaal</string>
-  <string name="morphe_preferred_caption_language_summary">Selekteer outomaties \'n ondertitelingspraak vir elke video</string>
+  <string name="morphe_preferred_caption_language_summary">Kies \'n ooreenstemmende spoor wanneer onderskrifte geaktiveer is. Kan outomatiese vertaling gebruik as \'n ooreenstemmende spoor nie beskikbaar is nie</string>
   <string name="morphe_preferred_caption_language_entry_off">Af</string>
+  <string name="morphe_caption_original_language">Oorspronklike video-taal</string>
+  <string name="morphe_caption_video_language">Videotaal</string>
+  <string name="morphe_caption_fallback_language_1_title">Tweede prioriteitstaal</string>
+  <string name="morphe_caption_fallback_language_2_title">Derde prioriteitstaal</string>
+  <string name="morphe_caption_fallback_language_summary">Vir enkel-taal ondertitels, probeer om spore in prioriteitsvolgorde te pas voordat outomatiese vertaling plaasvind</string>
+  <string name="morphe_caption_favorite_language_1_title">Eerste gunsteling ondertiteltaal</string>
+  <string name="morphe_caption_favorite_language_2_title">Tweede gunsteling ondertiteltaal</string>
+  <string name="morphe_caption_favorite_language_3_title">Derde gunsteling ondertiteltaal</string>
+  <string name="morphe_caption_favorite_language_summary">Skuif \'n beskikbare taal na die bokant van die Auto-vertaal-kieslys</string>
+  <string name="morphe_caption_show_recent_languages_title">Wys onlangs geselekteerde onderskrif-tale</string>
+  <string name="morphe_caption_show_recent_languages_summary">Wys tot vyf handmatig geselekteerde tale na gunstelinge in die Auto-vertaal-kieslys</string>
+  <string name="morphe_caption_language_order_title">Voorkeur-tale</string>
+  <string name="morphe_caption_language_order_empty">YouTube kies die taal</string>
+  <string name="morphe_caption_favorites_title">Gunstelingtale</string>
+  <string name="morphe_caption_favorites_empty">Geen gunstelingtale nie</string>
+  <string name="morphe_caption_language_add">Voeg taal by</string>
+  <string name="morphe_caption_language_up">Skuif op</string>
+  <string name="morphe_caption_language_down">Skuif af</string>
+  <string name="morphe_caption_language_remove">Verwyder</string>
+  <string name="morphe_caption_language_separator">", "</string>
+  <string name="morphe_caption_translation_menu_title">Outomatiese vertalingskerm</string>
+  <string name="morphe_caption_translation_menu_summary">Gunstelinge, onlangse tale, en addisionele tale</string>
+  <string name="morphe_caption_translation_menu_options">Kiesmenu-opsies</string>
+  <string name="morphe_caption_translation_menu_recent">Wys onlangse tale</string>
+  <string name="morphe_caption_translation_menu_additional">Wys meer tale</string>
+  <string name="morphe_caption_favorites_add">Voeg gunsteling by</string>
+  <string name="morphe_caption_language_search">Soek tale</string>
+  <string name="morphe_caption_language_app">App-taal</string>
+  <string name="morphe_caption_language_selected">Gekose tale</string>
+  <string name="morphe_caption_language_no_matches">Geen ooreenstemmende tale nie</string>
+  <string name="morphe_caption_language_drag">Sleep om %s te herrangskik</string>
+  <string name="morphe_caption_language_action">%1$s: %2$s</string>
+  <string name="morphe_caption_language_priority_hint">Jou eerste beskikbare taal word gebruik.</string>
+  <string name="morphe_caption_language_available">Beskikbare tale</string>
+  <string name="morphe_caption_language_limit">Tot %d tale. Verwyder een om \'n ander by te voeg.</string>
+  <string name="morphe_caption_language_modes">Taalmodusse</string>
+  <string name="morphe_caption_language_priority_row">Prioriteit %1$d, %2$s</string>
+  <string name="morphe_caption_language_unsaved_title">Ongestoorde wysigings</string>
+  <string name="morphe_caption_language_unsaved_message">Gaan terug sonder om jou taalvoorkeure te stoor?</string>
+  <string name="morphe_caption_language_discard">Gooi veranderings weg</string>
+  <string name="morphe_caption_menu_favorites_summary">Favoriete: %s</string>
+  <string name="morphe_caption_menu_recent_enabled">Onlangse tale aan</string>
+  <string name="morphe_caption_menu_additional_enabled">Meer tale aan</string>
+  <string name="morphe_caption_menu_default">Standaard YouTube-spyskaart</string>
   <!-- layout.captions.stableCaptionBlocksPatch -->
   <string name="morphe_caption_block_translation_failed">Sommige ondertitelvertalings is nie beskikbaar nie. Wys beskikbare ondertitels.</string>
   <string name="morphe_caption_blocks_too_large">Beide ondertiteltale pas nie in hierdie speler nie. Wys die primêre taal.</string>
   <string name="morphe_dual_captions_enabled_title">Bilinguale ondertitels</string>
-  <string name="morphe_secondary_caption_language_title">Sekondêre ondertiteltaal</string>
-  <string name="morphe_secondary_caption_language_summary">Wys \'n tweede taal saam met die ondertitels, en voeg \'n bilinguale ondertitelskakelaar by die ondertitelmenu</string>
+  <string name="morphe_secondary_caption_language_title">Sekondêre taal</string>
+  <string name="morphe_secondary_caption_language_summary">Nadat jy \'n taal gekies het, skakel Tweetalige ondertitels in die speler se Ondertitels-spyskaart aan. Opgelaaide spore behou hul tydsberekening en style. Indien \'n eksterne diens ondertitels vertaal, stuur die toepassing die ondertitelteks na daardie diens.</string>
   <string name="morphe_stable_caption_blocks_title">Stabiele ondertitelblokke</string>
-  <string name="morphe_stable_caption_blocks_summary">Groepeer enkeltalige outomatiese ondertitels in stabiele, leesbare blokke. Tweetalige ondertitels gebruik altyd blokke. Sommige woorde kan verskyn voordat hulle uitgespreek word</string>
+  <string name="morphe_stable_caption_blocks_summary">Wys outomatiese ondertitels as volledige blokke</string>
+  <string name="morphe_caption_secondary_picker_hint">Kies die tweede ondertiteltaal. Maak tydens terugspeel die speler se Onderskrifte-kieslys oop en skakel Tweetalige onderskrifte aan.</string>
+  <string name="morphe_caption_secondary_status_preparing">Berei tweede onderskrifte voor…</string>
+  <string name="morphe_caption_secondary_status_unavailable">Tweede onderskrifte is nie beskikbaar nie</string>
+  <string name="morphe_caption_secondary_status_retry">Tweede onderskrifvertaling is tydelik nie beskikbaar nie</string>
+  <string name="morphe_caption_secondary_menu_hint">Skakel Tweetalige onderskrifte in die speler-kieslys aan.</string>
   <!-- layout.captions.transcriptPatch -->
   <string name="morphe_fix_transcript_title">Herstel transkripsie</string>
   <string name="morphe_fix_transcript_summary">Los \'n vooraf-kontrolfout op wat verhoed dat die transkripsie laai</string>
@@ -856,14 +1071,8 @@ Automotive-uitleg
 • Shorts maak oop in die gewone speler
 • Nie-ingeklapte ou video-aksiebalk word vertoon"</string>
   <string name="morphe_change_form_factor_car_display_title">Automotiewe uitleg op motorvertonings</string>
-  <string name="morphe_change_form_factor_car_display_summary_on">Automotiewe uitleg word gebruik wanneer YouTube op \'n motorvertoning getoon word, soos deur Android Auto of DriveDeck</string>
-  <string name="morphe_change_form_factor_car_display_summary_off">Automotiewe uitleg word nie op motorvertonings gebruik nie</string>
   <string name="morphe_change_form_factor_car_display_any_title">Gebruik op enige eksterne vertoning</string>
-  <string name="morphe_change_form_factor_car_display_any_summary_on">Elke vertoning behalwe die foonskerm is \'n motorvertoning, insluitend \'n TV of \'n monitor</string>
-  <string name="morphe_change_form_factor_car_display_any_summary_off">"Motorvertonings word gevind deur Android Auto, vertoningsname en die motor-UI-modus. In Android 15 en later is skermspieëling deur DriveDeck, Gearslip, graphene-auto of MyCar ook 'n motorvertoning"</string>
   <string name="morphe_change_form_factor_car_display_hide_navigation_bar_title">Skakel navigasiebalk outomaties weg op motorvertonings</string>
-  <string name="morphe_change_form_factor_car_display_hide_navigation_bar_summary_on">Navigasiebalk word weggesteek op \'n motorvertoning nadat dit vir \'n rukkie nie gebruik is nie. Veeg op vanaf die onderste rand om dit te wys</string>
-  <string name="morphe_change_form_factor_car_display_hide_navigation_bar_summary_off">Navigasiebalk word altyd op motorvertonings gewys</string>
   <string name="morphe_change_form_factor_car_display_hide_navigation_bar_delay_title">Outomatiese wegsteek-vertraging</string>
   <string name="morphe_change_form_factor_car_display_hide_navigation_bar_delay_summary">Hoe lank die navigasiebalk bly nadat dit gewys of aangeraak is</string>
   <!-- layout.hide.ambientmode.ambientModePatch -->
@@ -1150,6 +1359,28 @@ Sleutelwoorde kan enige teks wees wat in videotitels verskyn. Die @Gebruikersnaa
   <string name="morphe_hide_stats_hidden_24h_reset_title">Laaste 24 uur teller terugstel?</string>
   <string name="morphe_hide_stats_hidden_all_title">Video\'s versteek, altyd</string>
   <string name="morphe_hide_stats_hidden_all_reset_title">Stel die teller vir alle tyd terug?</string>
+  <string name="morphe_unwatched_videos_screen_title">Ongekykte video\'s</string>
+  <string name="morphe_unwatched_videos_screen_summary">Filter gekykte video\'s en kies waar om die hulpbalk-skakelaar te wys</string>
+  <string name="morphe_hide_watched_videos_title">Verberg gekykte video\'s</string>
+  <string name="morphe_hide_watched_videos_summary">Verberg video\'s waarvan die kykvordering die geselekteerde persentasie bereik</string>
+  <string name="morphe_watched_video_percentage_title">Gekykte persentasie</string>
+  <string name="morphe_watched_video_percentage_summary">Minimum kykvoortgang vir \'n video om as gekyk te tel</string>
+  <string name="morphe_unwatched_videos_button_title">Wys werksbalk-skakelaar</string>
+  <string name="morphe_unwatched_videos_button_summary">Skakel tussen alle video\'s en ongekykte video\'s vanaf die werksbalk</string>
+  <string name="morphe_unwatched_videos_screens_title">Wys die skakelaar en filter dit aan</string>
+  <string name="morphe_unwatched_videos_home_title">Tuis</string>
+  <string name="morphe_unwatched_videos_subscriptions_title">Intekeninge</string>
+  <string name="morphe_unwatched_videos_search_title">Soekresultate</string>
+  <string name="morphe_unwatched_videos_channels_title">Kanaalbladsye</string>
+  <string name="morphe_unwatched_videos_about_category_title">Oor ongekykte video\'s</string>
+  <string name="morphe_unwatched_videos_about_summary">"Video's word deur die kykvoortgangbalk van hul miniature
+Video's sonder 'n voortgangbalk word altyd gewys. Shorts, speellyste en mengsels word nooit versteek nie
+Die geselekteerde skerms word gefiltreer en wys die werkbalk-skakelaar
+Die werkbalk-skakelaar herlaai die bladsy. Nadat jy die filter hier verander het, verfris of maak 'n bladsy oop om dit weer te filtreer"</string>
+  <string name="morphe_unwatched_videos_show_all">Wys alle video\'s</string>
+  <string name="morphe_unwatched_videos_chip">Onkyk</string>
+  <string name="morphe_unwatched_videos_show_unwatched">Wys onkyk video\'s</string>
+  <string name="morphe_unwatched_videos_refresh">Verfris of maak hierdie bladsy oop om die videofilter toe te pas</string>
   <string name="morphe_hide_videos_by_duration_screen_title">Duurasie-filter</string>
   <string name="morphe_hide_videos_by_duration_screen_summary">Verberg video\'s in feeds en soektogte wat te kort of te lank is</string>
   <string name="morphe_hide_videos_by_duration_about_summary">"Tuis / Inskrywings / Soek word gefiltreer om video's volgens hul duur te verberg
@@ -2215,4 +2446,9 @@ Tik hier om OpenRouter.ai oop te maak"</string>
   <string name="morphe_tablet">Tablet</string>
   <!-- 'Watch later' should be translated using the same localized wording YouTube displays for the playlist. -->
   <string name="morphe_watch_later">Kyk later</string>
+  <string name="morphe_get_caption_cookies_loading">Haal onderskrif-koekies op…</string>
+  <string name="morphe_export_transcript_title">Stoor transkripsie</string>
+  <string name="morphe_export_transcript_saved">Transkripsie gestoor</string>
+  <string name="morphe_export_transcript_error">Kon nie transkripsie stoor nie</string>
+  <string name="morphe_captions_about_community_ass_summary">ASS/SSA-gemeenskapsnande gebruik libass vir outeursstyle en animasies. Hul uitleg volg die skrip eerder as normale voorkomsbeheermaatreëls. Ontbrekende lettertipes kan die resultaat verander. Indien die inheemse biblioteke nie gelaai kan word nie, soos by sommige root-installasies, word hierdie nande nie gelys nie.</string>
 </resources>

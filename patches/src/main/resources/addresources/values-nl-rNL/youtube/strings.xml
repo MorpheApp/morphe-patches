@@ -635,12 +635,28 @@ Om toegang te krijgen tot Instellingen, schakel de Instellingen-knop in via Navi
   <string name="morphe_player_control_buttons_background_opacity_title">Achtergronddekking bedieningsknoppen</string>
   <string name="morphe_player_control_buttons_background_opacity_summary">Pas de dekking van de achtergrond achter de bedieningsknoppen van de speler en de tijdbalk aan (0 is onzichtbaar, 100 is volledig dekkend).</string>
   <!-- layout.captions.autoCaptionsPatch -->
-  <string name="morphe_auto_captions_style_title">Zichtbaarheid van automatische ondertitels</string>
+  <string name="morphe_auto_captions_style_title">Automatische ondertiteling</string>
   <string name="morphe_auto_captions_style_entry_default">Standaard</string>
   <string name="morphe_auto_captions_style_entry_1">Altijd weergeven</string>
   <string name="morphe_auto_captions_style_entry_2">Nooit tonen</string>
   <string name="morphe_auto_captions_style_entry_3">Weergeven wanneer gedempt</string>
   <string name="morphe_auto_captions_style_entry_4">Weergeven wanneer gedempt</string>
+  <string name="morphe_caption_known_audio_languages_title">Bekende talen</string>
+  <string name="morphe_caption_known_audio_languages_summary">Verberg automatische ondertitels voor talen die je begrijpt.</string>
+  <string name="morphe_auto_captions_style_summary">Door een modus te kiezen, wordt deze toegepast op video\'s en Shorts. Elke categorie onthoudt latere wijzigingen aan de CC afzonderlijk.</string>
+  <string name="morphe_caption_shorts_mode_migrated">Shorts gebruiken nu deze modus totdat je een CC-keuze maakt.</string>
+  <string name="morphe_shorts_auto_captions_style_title">Zichtbaarheid van automatische ondertitels voor Shorts</string>
+  <string name="morphe_shorts_auto_captions_style_entry_inherit">Hetzelfde als bij gewone video\'s</string>
+  <string name="morphe_caption_known_languages_empty">Geen bekende talen geselecteerd</string>
+  <string name="morphe_caption_reset_cc_title">Handmatige keuzes voor ondertiteling resetten</string>
+  <string name="morphe_caption_reset_cc_summary">Vergeet de opgeslagen keuze voor aan of uit en keer terug naar de huidige zichtbaarheidsmodus</string>
+  <string name="morphe_caption_reset_watch_cc">Keuze voor video\'s vergeten</string>
+  <string name="morphe_caption_reset_shorts_cc">Keuze voor Shorts vergeten</string>
+  <string name="morphe_caption_visibility_reset_hint">Door de modus te wijzigen, worden onthouden handmatige CC-keuzes voor video\'s en Shorts gewist.</string>
+  <string name="morphe_caption_known_picker_hint">Verberg automatische ondertiteling wanneer de audio in een taal is die je hier selecteert.</string>
+  <string name="morphe_caption_reset_cc_empty">Geen handmatige keuzes voor ondertiteling opgeslagen</string>
+  <string name="morphe_caption_reset_watch_done">Video\'s gebruiken de huidige zichtbaarheidsmodus voor ondertitels</string>
+  <string name="morphe_caption_reset_shorts_done">Shorts gebruiken de huidige zichtbaarheidsmodus voor ondertitels</string>
   <!-- layout.captions.autoTranslateCaptionsPatch -->
   <string name="morphe_auto_translate_additional_languages_title">Extra talen voor automatische vertaling</string>
   <string name="morphe_auto_translate_additional_languages_summary">Voegt meer talen toe aan het menu voor automatische vertaling</string>
@@ -662,12 +678,162 @@ Om toegang te krijgen tot Instellingen, schakel de Instellingen-knop in via Navi
   <string name="morphe_captions_advanced_summary">Opties voor cookies en transcripties</string>
   <string name="morphe_captions_languages_title">Taal en vertaling</string>
   <string name="morphe_captions_presentation_title">Uiterlijk en gedrag</string>
+  <string name="morphe_caption_visibility_group_title">Zichtbaarheid</string>
+  <string name="morphe_caption_languages_group_title">Talen</string>
+  <string name="morphe_caption_visibility_explanation">Van toepassing op video\'s en Shorts. Handmatige CC-keuzes worden apart onthouden en hebben prioriteit totdat u deze modus wijzigt.</string>
+  <string name="morphe_community_captions_title">Community-ondertitels inschakelen</string>
+  <string name="morphe_community_captions_summary">Verzend de huidige YouTube-video-ID naar NekoCap om openbare ondertitels te vinden. De inhoud van de ondertitels wordt alleen opgehaald wanneer u een track kiest.</string>
+  <string name="morphe_community_captions_provider">NekoCap</string>
+  <string name="morphe_community_captions_track">%1$s · %2$s\n%3$s · %4$d likes</string>
+  <string name="morphe_community_captions_unknown_author">Onbekende vertaler</string>
+  <string name="morphe_community_captions_verified">Geverifieerd</string>
+  <string name="morphe_community_captions_unverified">Niet geverifieerd</string>
+  <string name="morphe_community_captions_active">NekoCap · %1$s</string>
+  <string name="morphe_community_captions_selected">Geselecteerd · %1$s</string>
+  <string name="morphe_community_captions_no_video">Schakel community-ondertitels in en open een video in de videospeler.</string>
+  <string name="morphe_community_captions_no_tracks">Er zijn nog geen NekoCap-tracks beschikbaar. Wacht tot ze zijn ontdekt en probeer het opnieuw.</string>
+  <string name="morphe_community_captions_off">Zet NekoCap uit</string>
+  <string name="morphe_community_captions_loading">Community-ondertitels worden geladen…</string>
+  <string name="morphe_community_captions_raw_format">Dit NekoCap-spoor gebruikt een niet-ondersteund bestandsformaat voor ondertitels. De huidige ondertitels worden behouden.</string>
+  <string name="morphe_community_captions_error">Community-ondertitels konden niet worden geladen. De huidige ondertitels worden behouden.</string>
+  <string name="morphe_community_captions_ready">Community-ondertitels zijn ingesteld voor deze video</string>
+  <string name="morphe_captions_about_visibility_title">Zichtbaarheid van automatische ondertitels</string>
+  <string name="morphe_captions_about_visibility_summary">"Kies of ondertitels YouTube volgen, altijd verschijnen, uit blijven of alleen verschijnen wanneer het geluid gedempt of ongedempt is.
+
+Je handmatige CC-keuzes hebben voorrang en worden afzonderlijk onthouden voor Watch en Shorts. Gebruik 'Handmatige ondertitelkeuzes resetten' om een van de opgeslagen keuzes te wissen zonder de automatische modus te wijzigen. Als je een andere modus kiest, worden beide opgeslagen keuzes gewist."</string>
+  <string name="morphe_captions_about_languages_title">Taalvoorkeuren</string>
+  <string name="morphe_captions_about_languages_summary">"Rangschik de voorkeurstalen op volgorde van prioriteit. De eerste beschikbare keuze wordt gebruikt. De app-taal volgt je huidige app-taal; de oorspronkelijke videotaal volgt de video in plaats van een vaste taal.
+
+Bekende talen verbergt automatisch ingeschakelde ondertitels wanneer de huidige audiotaal is bevestigd als een taal die je begrijpt. Dit omvat ondersteunde nagesynchroniseerde audio.
+
+Gebruik het menu 'Automatisch vertalen' om favorieten te rangschikken en te kiezen of recente of aanvullende talen verschijnen. Sla je taalwijzigingen op voordat je het scherm verlaat."</string>
+  <string name="morphe_captions_about_bilingual_title">Tweetalige ondertitels</string>
+  <string name="morphe_captions_about_bilingual_summary">"Kies een secundaire taal en schakel vervolgens tweetalige ondertiteling in via het menu Ondertiteling van de video. Beide stappen zijn nodig om twee talen weer te geven.
+
+Een geüploade track of YouTube-vertaling wordt gebruikt waar beschikbaar. Geüploade tracks behouden hun timing en stijlen. Een externe vertaalprovider kan ook de tweede taal leveren; dit verzendt de tekst van de ondertiteling naar de geselecteerde service.
+
+Statusberichten laten u weten wanneer de tweede taal wordt voorbereid of niet beschikbaar is."</string>
+  <string name="morphe_captions_about_stable_title">Stabiele blokken ondertiteling</string>
+  <string name="morphe_captions_about_stable_summary">"Schakel stabiele blokken ondertiteling in om ondersteunde automatische ondertitels te lezen in volledige blokken in plaats van fragmenten die vaak veranderen. Blokken volgen de oorspronkelijke timing van de ondertiteling, ook na het zoeken.
+
+Waar de timing dat toelaat, passen blokken binnen twee regels zonder tekst te verwijderen of de door u gekozen lettergrootte te verkleinen. Geüploade ondertitels behouden hun oorspronkelijke lay-out."</string>
+  <string name="morphe_captions_about_appearance_title">Uiterlijk en lay-out</string>
+  <string name="morphe_captions_about_appearance_summary">"Open Ondertiteling aanpassen of Grootte en stijl in het spelermenu. Wijzigingen worden automatisch opgeslagen. Enkele en tweetalige profielen zijn onafhankelijk. Gebruik bij Tweetalig een gedeelde stijl of pas Primaire en Secundaire ondertiteling afzonderlijk aan; spatiëring en weergavevolgorde blijven gedeeld.
+
+Pas grootte, lettertype, kleuren, ondoorzichtigheid, tekstranden en achtergronden aan. Automatische breedte kiest een leesbare breedte voor ondersteunde Stable-blokken; handmatige breedte stelt een maximum in. Automatische positie behoudt de plaatsing van de speler. Handmatige positie verplaatst gewone ondertiteling binnen het veilige spelersgebied, inclusief de zwarte balken bij volledig scherm. Het uitschakelen van een automatische bediening herstelt de laatste handmatige waarde.
+
+Android-toegankelijkheidsinstellingen en bewuste plaatsing door de uitgever kunnen prioriteit krijgen. Met Herstellen kun je de juiste reikwijdte voor je profiel kiezen."</string>
+  <string name="morphe_captions_about_publisher_title">Opmaak van uitgever</string>
+  <string name="morphe_captions_about_publisher_summary">"Ondersteunde geüploade ondertitelingen behouden hun lettertypen, relatieve tekstgroottes, kleuren, transparantie, achtergronden, tekstranden en plaatsing, inclusief verschillen binnen een regel. Ruby-tekens, verticale tekst, gedraaide tekens en compacte tekst worden bewaard voor ondersteunde combinaties.
+
+Wijzigingen in karaoke en animatie volgen de timing die bij de ondertiteling is meegeleverd. Niet-ondersteunde combinaties gebruiken de oorspronkelijke rendering van de speler of een leesbaar alternatief."</string>
+  <string name="morphe_captions_about_playback_title">Afspeelmodi</string>
+  <string name="morphe_captions_about_playback_summary">"Ondertiteling volgt de speler wanneer u spoelt of overschakelt naar volledig scherm. Ondersteuning voor de geminimaliseerde speler hangt af van de YouTube-versie. Schakel ondertiteling in beeld-in-beeld in voor ondersteunde PiP-weergave.
+
+Een compacte speler kan mogelijk alleen de primaire taal weergeven als beide talen niet passen."</string>
+  <string name="morphe_captions_about_limitations_title">Beperkingen</string>
+  <string name="morphe_captions_about_limitations_summary">"De beschikbaarheid van ondertiteling en vertaling hangt af van de video en de geselecteerde service. De tweede taal kan tijd nodig hebben om te verschijnen of kan niet beschikbaar zijn.
+
+Stabiele blokken kunnen twee regels overschrijden of terugkeren naar de oorspronkelijke ondertiteling van de speler wanneer timing, ruimte of trackcapaciteit veilige groepering verhindert.
+
+Sommige overlappende lagen, randeffecten, venstergrenzen en geavanceerde typografie worden slechts gedeeltelijk ondersteund. Beschikbare functies hangen ook af van de YouTube-versie en de weergavemodus."</string>
+  <string name="morphe_captions_about_community_title">Community-ondertiteling</string>
+  <string name="morphe_captions_about_community_summary">"Schakel community-ondertiteling in om openbare tracks op NekoCap te vinden met behulp van de huidige video-ID. Wanneer er tracks worden gevonden, verschijnt NekoCap in het menu Ondertiteling van de video. Controleer de taal en de vertaler en selecteer vervolgens een track om deze te downloaden en af te spelen.
+
+Community-ondertiteling wordt synchroon met de video afgespeeld, zelfs als YouTube CC is uitgeschakeld of er geen YouTube-ondertiteling beschikbaar is. Gebruik 'Uit' of 'NekoCap uitschakelen' om ze te stoppen.
+
+Discovery verzendt de video-ID, geen YouTube-cookies of accountgegevens. Ondertitelingsinhoud wordt pas gedownload nadat u een track hebt geselecteerd. Deze experimentele functie is bedoeld voor de Watch-speler en is afhankelijk van de beschikbaarheid van NekoCap."</string>
   <!-- layout.captions.captionViewportPatch -->
   <string name="morphe_caption_scale_title">Grootte ondertiteling</string>
   <string name="morphe_caption_scale_summary">Van toepassing op enkelings- en tweetalige ondertitelingen</string>
+  <string name="morphe_caption_appearance_group_title">Uiterlijk en gedrag</string>
+  <string name="morphe_caption_appearance_editor_title">Ondertiteling aanpassen</string>
+  <string name="morphe_caption_width_title">Breedte</string>
+  <string name="morphe_caption_size_slider_title">Grootte</string>
+  <string name="morphe_caption_position_slider_title">Positie</string>
+  <string name="morphe_caption_position_automatic">YouTube (automatisch)</string>
+  <string name="morphe_caption_appearance_style">Stijl</string>
+  <string name="morphe_caption_appearance_style_summary">Expliciete Android-ondertitelstijlen hebben prioriteit. Kleur en opaciteit kunnen afzonderlijk worden overgenomen.</string>
+  <string name="morphe_caption_appearance_back">Terug</string>
+  <string name="morphe_caption_appearance_layout">Indeling</string>
+  <string name="morphe_caption_appearance_background">Achtergrond</string>
+  <string name="morphe_caption_appearance_edge">Rand</string>
+  <string name="morphe_caption_appearance_profile_single">Enkelvoudig</string>
+  <string name="morphe_caption_appearance_profile_bilingual">Tweetalig</string>
+  <string name="morphe_caption_appearance_primary">Primair</string>
+  <string name="morphe_caption_appearance_secondary">Secundair</string>
+  <string name="morphe_caption_appearance_independent">Pas elke taal aan</string>
+  <string name="morphe_caption_appearance_match_primary">Primaire ondertiteling overeen laten komen</string>
+  <string name="morphe_caption_appearance_automatic_width">Automatische breedte</string>
+  <string name="morphe_caption_appearance_automatic_position">Automatische positie</string>
+  <string name="morphe_caption_appearance_gap">Afstand tussen talen (dp)</string>
+  <string name="morphe_caption_appearance_primary_below">Primair eronder</string>
+  <string name="morphe_caption_appearance_primary_above">Primair erboven</string>
+  <string name="morphe_caption_appearance_none">Geen</string>
+  <string name="morphe_caption_appearance_accessibility">De instellingen voor ondertiteling van Android kunnen uw keuzes hier overschrijven.</string>
+  <string name="morphe_caption_menu_appearance_title">Grootte en stijl</string>
+  <string name="morphe_caption_menu_appearance_summary">Pas de grootte, kleuren en stijl van de ondertiteling aan</string>
+  <string name="morphe_caption_appearance_editor_summary">Pas grootte, kleuren en tweetalige stijlen aan</string>
+  <string name="morphe_caption_appearance_default_opacity">Gebruik standaardopaciteit</string>
+  <string name="morphe_caption_appearance_opacity">Ondoorzichtigheid</string>
+  <string name="morphe_caption_appearance_shared_layout">Gedeelde lay-out</string>
+  <string name="morphe_caption_appearance_bottom">Onder</string>
+  <string name="morphe_caption_appearance_top">Boven</string>
+  <string name="morphe_caption_appearance_accessibility_override">Overschreven door Android-ondertitelinstellingen.</string>
+  <string name="morphe_caption_appearance_auto_save">Wijzigingen worden automatisch opgeslagen</string>
+  <string name="morphe_caption_appearance_reset_primary">Primaire stijl herstellen</string>
+  <string name="morphe_caption_appearance_reset_secondary">Secundaire stijl herstellen</string>
+  <string name="morphe_caption_appearance_reset_bilingual">Volledig tweetalig profiel herstellen</string>
+  <string name="morphe_caption_appearance_reset_single">Enkel profiel herstellen</string>
+  <string name="morphe_caption_appearance_reset_primary_detail">Herstel de standaardwaarden voor de primaire tekst, grootte, regelachtergrond en rand. Gedeelde instellingen en het secundaire uiterlijk blijven ongewijzigd.</string>
+  <string name="morphe_caption_appearance_reset_secondary_detail">Herstel de standaardwaarden voor de secundaire tekst, grootte, regelachtergrond en rand. Gedeelde instellingen en het primaire uiterlijk blijven ongewijzigd.</string>
+  <string name="morphe_caption_appearance_reset_profile_detail">Herstel alle instellingen voor dit profiel naar hun standaardwaarden.</string>
+  <string name="morphe_caption_appearance_shared_window">Vensterachtergrond (gedeeld)</string>
+  <string name="morphe_caption_appearance_matches_primary">Komt overeen met primair (%s)</string>
+  <string name="morphe_caption_appearance_matches_primary_style">Komt overeen met primaire stijl</string>
+  <string name="morphe_caption_appearance_edge_default_detail">Standaard (gebruik de oorspronkelijke rand)</string>
+  <string name="morphe_caption_appearance_font">Lettertypefamilie</string>
+  <string name="morphe_caption_appearance_text_color">Tekstkleur</string>
+  <string name="morphe_caption_appearance_text_opacity">Tekstdekking</string>
+  <string name="morphe_caption_appearance_line_color">Achtergrondkleur van de regel</string>
+  <string name="morphe_caption_appearance_line_opacity">Achtergronddekking van de regel</string>
+  <string name="morphe_caption_appearance_window_color">Achtergrondkleur van het venster</string>
+  <string name="morphe_caption_appearance_window_opacity">Achtergronddekking van het venster</string>
+  <string name="morphe_caption_appearance_shadow">Randeffect</string>
+  <string name="morphe_caption_appearance_shadow_color">Randkleur</string>
+  <string name="morphe_caption_appearance_outline">Omtrek</string>
+  <string name="morphe_caption_appearance_text_group">Tekst</string>
+  <string name="morphe_caption_appearance_line_group">Lijnachtergrond</string>
+  <string name="morphe_caption_appearance_window_group">Vensterachtergrond</string>
+  <string name="morphe_caption_appearance_edge_group">Tekstrand</string>
+  <string name="morphe_caption_appearance_inherit">Overerven</string>
+  <string name="morphe_caption_appearance_default">Standaard</string>
+  <string name="morphe_caption_appearance_sans_serif">Schreefloos</string>
+  <string name="morphe_caption_appearance_serif">Schreef</string>
+  <string name="morphe_caption_appearance_monospace">Monospace</string>
+  <string name="morphe_caption_appearance_condensed">Gecondenseerd</string>
+  <string name="morphe_caption_appearance_hard_shadow">Harde schaduw</string>
+  <string name="morphe_caption_appearance_soft_shadow">Zachte schaduw</string>
+  <string name="morphe_caption_appearance_white">Wit</string>
+  <string name="morphe_caption_appearance_black">Zwart</string>
+  <string name="morphe_caption_appearance_yellow">Geel</string>
+  <string name="morphe_caption_appearance_cyan">Cyaan</string>
+  <string name="morphe_caption_appearance_green">Groen</string>
+  <string name="morphe_caption_appearance_red">Rood</string>
+  <string name="morphe_caption_appearance_blue">Blauw</string>
+  <string name="morphe_caption_appearance_single">Enkelvoudige ondertitels</string>
+  <string name="morphe_caption_preview_primary">Het meer is vanmorgen kalm.</string>
+  <string name="morphe_caption_preview_secondary">El lago está tranquilo esta mañana.</string>
+  <string name="morphe_caption_vertical_offset_title">Verticale verschuiving van ondertitels</string>
+  <string name="morphe_caption_vertical_offset_summary">Positieve waarden verhogen de ondertitels in de gewone speler. Reset herstelt de oorspronkelijke positie</string>
   <!-- layout.captions.copyTranscriptPatch -->
-  <string name="morphe_captions_in_pip_title">Bijschriften weergeven in picture-in-picture</string>
+  <string name="morphe_captions_in_pip_title">Ondertiteling in beeld-in-beeld</string>
+  <string name="morphe_captions_about_export_title">Transcript exporteren</string>
+  <string name="morphe_captions_about_export_summary">"Schakel 'Transcript kopiëren' in onder Geavanceerd en open daarna het transcriptpaneel van de video. Kopiëren plaatst de tekst op het klembord; Exporteren slaat TXT, SRT of WebVTT op via de documentkiezer van Android.
+
+Er moet een transcript beschikbaar zijn. SRT en WebVTT maken gebruik van de beschikbare tijdstempels; geëxporteerde bestanden reproduceren niet alle visuele effecten van de uitgever."</string>
   <string name="morphe_copy_transcript_title">Transcript kopiëren</string>
+  <string name="morphe_copy_transcript_summary">Voegt een knop toe aan het transcriptiepaneel waarmee het transcript in de taal waarin het paneel wordt geopend, kan worden gekopieerd. Houd de knop lang ingedrukt om de opties en de taal van één kopie te wijzigen</string>
   <string name="morphe_copy_transcript_copied">Transcript gekopieerd naar klembord</string>
   <string name="morphe_copy_transcript_empty">Geen transcript beschikbaar</string>
   <string name="morphe_copy_transcript_error">Transcript kon niet worden gekopieerd</string>
@@ -677,18 +843,69 @@ Om toegang te krijgen tot Instellingen, schakel de Instellingen-knop in via Navi
   <string name="morphe_copy_transcript_timestamps_summary">Elke regel van een gekopieerd transcript begint met de tijdstempel</string>
   <string name="morphe_copy_transcript_chapters_title">Hoofdstukken opnemen</string>
   <string name="morphe_copy_transcript_chapters_summary">Een gekopieerd transcript bevat de titel van elk hoofdstuk voor de bijbehorende regels</string>
+  <string name="morphe_copy_transcript_language_title">Taal</string>
+  <string name="morphe_copy_transcript_auto_generated">%s (automatisch gegenereerd)</string>
   <!-- layout.captions.preferredCaptionLanguagePatch -->
   <string name="morphe_preferred_caption_language_title">Voorkeurstaal voor ondertiteling</string>
-  <string name="morphe_preferred_caption_language_summary">Selecteert automatisch een taal voor ondertiteling voor elke video</string>
+  <string name="morphe_preferred_caption_language_summary">Selecteert een overeenkomend spoor wanneer ondertiteling is ingeschakeld. Kan automatische vertaling gebruiken als er geen overeenkomend spoor beschikbaar is</string>
   <string name="morphe_preferred_caption_language_entry_off">Uit</string>
+  <string name="morphe_caption_original_language">Originele videotall</string>
+  <string name="morphe_caption_video_language">Videotaal</string>
+  <string name="morphe_caption_fallback_language_1_title">Taal met tweede prioriteit</string>
+  <string name="morphe_caption_fallback_language_2_title">Taal met derde prioriteit</string>
+  <string name="morphe_caption_fallback_language_summary">Probeer bij ondertitelingen in één taal eerst overeenkomende tracks in volgorde van prioriteit voordat u automatische vertaling gebruikt</string>
+  <string name="morphe_caption_favorite_language_1_title">Eerste favoriete taal voor ondertiteling</string>
+  <string name="morphe_caption_favorite_language_2_title">Tweede favoriete taal voor ondertiteling</string>
+  <string name="morphe_caption_favorite_language_3_title">Derde favoriete taal voor ondertiteling</string>
+  <string name="morphe_caption_favorite_language_summary">Verplaatst een beschikbare taal naar de bovenkant van het menu Automatisch vertalen</string>
+  <string name="morphe_caption_show_recent_languages_title">Recent geselecteerde talen voor ondertiteling weergeven</string>
+  <string name="morphe_caption_show_recent_languages_summary">Toont tot vijf handmatig geselecteerde talen na de favorieten in het menu Automatisch vertalen</string>
+  <string name="morphe_caption_language_order_title">Voorkeurstalen</string>
+  <string name="morphe_caption_language_order_empty">YouTube kiest de taal</string>
+  <string name="morphe_caption_favorites_title">Favoriete talen</string>
+  <string name="morphe_caption_favorites_empty">Geen favoriete talen</string>
+  <string name="morphe_caption_language_add">Taal toevoegen</string>
+  <string name="morphe_caption_language_up">Omhoog verplaatsen</string>
+  <string name="morphe_caption_language_down">Omlaag verplaatsen</string>
+  <string name="morphe_caption_language_remove">Verwijderen</string>
+  <string name="morphe_caption_language_separator">", "</string>
+  <string name="morphe_caption_translation_menu_title">Menu voor automatische vertaling</string>
+  <string name="morphe_caption_translation_menu_summary">Favorieten, recente talen en aanvullende talen</string>
+  <string name="morphe_caption_translation_menu_options">Menu-opties</string>
+  <string name="morphe_caption_translation_menu_recent">Toon recente talen</string>
+  <string name="morphe_caption_translation_menu_additional">Toon meer talen</string>
+  <string name="morphe_caption_favorites_add">Favoriet toevoegen</string>
+  <string name="morphe_caption_language_search">Zoek talen</string>
+  <string name="morphe_caption_language_app">App-taal</string>
+  <string name="morphe_caption_language_selected">Geselecteerde talen</string>
+  <string name="morphe_caption_language_no_matches">Geen overeenkomende talen</string>
+  <string name="morphe_caption_language_drag">Sleep %s om de volgorde te wijzigen</string>
+  <string name="morphe_caption_language_action">%1$s: %2$s</string>
+  <string name="morphe_caption_language_priority_hint">Je eerste beschikbare taal wordt gebruikt.</string>
+  <string name="morphe_caption_language_available">Beschikbare talen</string>
+  <string name="morphe_caption_language_limit">Maximaal %d talen. Verwijder er één om een andere toe te voegen.</string>
+  <string name="morphe_caption_language_modes">Talenmodi</string>
+  <string name="morphe_caption_language_priority_row">Prioriteit %1$d, %2$s</string>
+  <string name="morphe_caption_language_unsaved_title">Niet-opgeslagen wijzigingen</string>
+  <string name="morphe_caption_language_unsaved_message">Teruggaan zonder je taalvoorkeuren op te slaan?</string>
+  <string name="morphe_caption_language_discard">Wijzigingen negeren</string>
+  <string name="morphe_caption_menu_favorites_summary">Favorieten: %s</string>
+  <string name="morphe_caption_menu_recent_enabled">Recente talen aan</string>
+  <string name="morphe_caption_menu_additional_enabled">Meer talen aan</string>
+  <string name="morphe_caption_menu_default">Standaard YouTube-menu</string>
   <!-- layout.captions.stableCaptionBlocksPatch -->
   <string name="morphe_caption_block_translation_failed">Sommige vertalingen van ondertitelingen zijn niet beschikbaar. Beschikbare ondertitelingen worden getoond.</string>
   <string name="morphe_caption_blocks_too_large">Beide talen van de ondertiteling passen niet in deze player. De primaire taal wordt getoond.</string>
   <string name="morphe_dual_captions_enabled_title">Tweetalige ondertitelingen</string>
-  <string name="morphe_secondary_caption_language_title">Secundaire taal voor ondertiteling</string>
-  <string name="morphe_secondary_caption_language_summary">Toont een tweede taal bij de ondertitelingen en voegt een schakelaar voor tweetalige ondertiteling toe aan het menu voor ondertitelingen</string>
+  <string name="morphe_secondary_caption_language_title">Secundaire taal</string>
+  <string name="morphe_secondary_caption_language_summary">Schakel na het kiezen van een taal tweetalige ondertiteling in het menu Ondertiteling van de speler in. Geüploade tracks behouden hun timing en stijlen. Als een externe service ondertiteling vertaalt, stuurt de app de tekst van de ondertiteling naar die service.</string>
   <string name="morphe_stable_caption_blocks_title">Stabiele bijschriftblokken</string>
-  <string name="morphe_stable_caption_blocks_summary">Groepeert automatische enkelings-taalondertitelingen in stabiele, leesbare blokken. Tweetalige ondertitelingen maken altijd gebruik van blokken. Sommige woorden kunnen verschijnen voordat ze worden uitgesproken</string>
+  <string name="morphe_stable_caption_blocks_summary">Toon automatische ondertiteling als volledige blokken</string>
+  <string name="morphe_caption_secondary_picker_hint">Kies de tweede taal voor ondertiteling. Open tijdens het afspelen het menu Ondertiteling van de speler en schakel tweetalige ondertiteling in.</string>
+  <string name="morphe_caption_secondary_status_preparing">Tweede ondertiteling wordt voorbereid…</string>
+  <string name="morphe_caption_secondary_status_unavailable">Tweede ondertiteling is niet beschikbaar</string>
+  <string name="morphe_caption_secondary_status_retry">Vertaling van tweede ondertitel is tijdelijk niet beschikbaar</string>
+  <string name="morphe_caption_secondary_menu_hint">Schakel tweetalige ondertiteling in via het menu van de speler.</string>
   <!-- layout.captions.transcriptPatch -->
   <string name="morphe_fix_transcript_title">Transcriptie corrigeren</string>
   <string name="morphe_fix_transcript_summary">Lost een fout in de voorwaardecontrole op die kan voorkomen dat het transcript wordt geladen</string>
@@ -854,14 +1071,8 @@ Auto-indeling
 • Shorts worden geopend in de reguliere speler
 • Niet ingeklapte oude actiebalk voor video's wordt weergegeven"</string>
   <string name="morphe_change_form_factor_car_display_title">Automotive-indeling op autodisplays</string>
-  <string name="morphe_change_form_factor_car_display_summary_on">Automotive-indeling wordt gebruikt wanneer YouTube wordt weergegeven op een autodisplay, bijvoorbeeld via Android Auto of DriveDeck</string>
-  <string name="morphe_change_form_factor_car_display_summary_off">Automotive-indeling wordt niet gebruikt op autodisplays</string>
   <string name="morphe_change_form_factor_car_display_any_title">Gebruiken op elk extern display</string>
-  <string name="morphe_change_form_factor_car_display_any_summary_on">Elk display behalve het telefoonscherm is een autodisplay, inclusief een tv of een monitor</string>
-  <string name="morphe_change_form_factor_car_display_any_summary_off">"Autodisplays worden gevonden via Android Auto, displaynamen en de auto-UI-modus. Op Android 15 en later is schermspiegeling via DriveDeck, Gearslip, graphene-auto of MyCar ook een autodisplay"</string>
   <string name="morphe_change_form_factor_car_display_hide_navigation_bar_title">Navigatiebalk automatisch verbergen op autodisplays</string>
-  <string name="morphe_change_form_factor_car_display_hide_navigation_bar_summary_on">De navigatiebalk wordt verborgen op een autodisplay nadat deze een tijd niet is gebruikt. Veeg vanaf de onderrand omhoog om deze weer te geven</string>
-  <string name="morphe_change_form_factor_car_display_hide_navigation_bar_summary_off">Navigatiebalk wordt altijd weergegeven op autodisplays</string>
   <string name="morphe_change_form_factor_car_display_hide_navigation_bar_delay_title">Vertraging automatisch verbergen</string>
   <string name="morphe_change_form_factor_car_display_hide_navigation_bar_delay_summary">Hoe lang de navigatiebalk zichtbaar blijft nadat deze is getoond of aangeraakt</string>
   <!-- layout.hide.ambientmode.ambientModePatch -->
@@ -1148,6 +1359,28 @@ Trefwoorden kunnen elke tekst zijn die in videotitels wordt weergegeven. Het tre
   <string name="morphe_hide_stats_hidden_24h_reset_title">Teller afgelopen 24 uur resetten?</string>
   <string name="morphe_hide_stats_hidden_all_title">Video\'s verborgen, ooit</string>
   <string name="morphe_hide_stats_hidden_all_reset_title">Alle tijdtellers resetten?</string>
+  <string name="morphe_unwatched_videos_screen_title">Onbekeken video\'s</string>
+  <string name="morphe_unwatched_videos_screen_summary">Filter bekeken video\'s en kies waar de schakelaar van de werkbalk moet worden weergegeven</string>
+  <string name="morphe_hide_watched_videos_title">Bekeken video\'s verbergen</string>
+  <string name="morphe_hide_watched_videos_summary">Verberg video\'s waarvan de voortgang van het kijken het geselecteerde percentage bereikt</string>
+  <string name="morphe_watched_video_percentage_title">Bekeken percentage</string>
+  <string name="morphe_watched_video_percentage_summary">Minimale voortgang van het kijken naar een video om deze als bekeken te tellen</string>
+  <string name="morphe_unwatched_videos_button_title">Toon werkbalk-schakelaar</string>
+  <string name="morphe_unwatched_videos_button_summary">Wissel via de werkbalk tussen alle video\'s en onbekeken video\'s</string>
+  <string name="morphe_unwatched_videos_screens_title">Toon de schakelaar en filter in</string>
+  <string name="morphe_unwatched_videos_home_title">Home</string>
+  <string name="morphe_unwatched_videos_subscriptions_title">Abonnementen</string>
+  <string name="morphe_unwatched_videos_search_title">Zoekresultaten</string>
+  <string name="morphe_unwatched_videos_channels_title">Kanaalpagina\'s</string>
+  <string name="morphe_unwatched_videos_about_category_title">Over onbekeken video\'s</string>
+  <string name="morphe_unwatched_videos_about_summary">"Video's worden verborgen door de voortgangsbalk van hun miniatuurafbeelding
+Video's zonder voortgangsbalk worden altijd getoond. Shorts, afspeellijsten en mixes worden nooit verborgen
+De geselecteerde schermen worden gefilterd en tonen de werkbalk-schakelaar
+De werkbalk-schakelaar laadt de pagina opnieuw. Vernieuw of open na het wijzigen van het filter hier een pagina opnieuw om deze opnieuw te filteren"</string>
+  <string name="morphe_unwatched_videos_show_all">Toon alle video\'s</string>
+  <string name="morphe_unwatched_videos_chip">Onbekeken</string>
+  <string name="morphe_unwatched_videos_show_unwatched">Toon onbekeken video\'s</string>
+  <string name="morphe_unwatched_videos_refresh">Vernieuw of open deze pagina opnieuw om het videofilter toe te passen</string>
   <string name="morphe_hide_videos_by_duration_screen_title">Duurfilter</string>
   <string name="morphe_hide_videos_by_duration_screen_summary">Verberg video\'s in feeds en zoekopdrachten die te kort of te lang zijn</string>
   <string name="morphe_hide_videos_by_duration_about_summary">"Home / Abonnementen / Zoeken worden gefilterd om video's op basis van hun duur te verbergen
@@ -1722,6 +1955,7 @@ De lijst wordt gedownload van GitHub en video's worden op uw apparaat gefilterd"
   <string name="morphe_ghost_play_channels_loading_details">Recente video\'s laden…</string>
   <string name="morphe_ghost_play_channels_no_recent_videos">Geen recente video\'s gevonden (tik om opnieuw te proberen)</string>
   <string name="morphe_ghost_play_channels_recent_videos">Recente video\'s</string>
+  <string name="morphe_ghost_play_channels_search_count">%d kanalen gevonden — tik op Toevoegen om auto-ghost in te schakelen</string>
   <string name="morphe_ghost_play_channels_search_error">Zoeken mislukt. Controleer je verbinding en probeer het opnieuw.</string>
   <string name="morphe_ghost_play_channels_search_guide">Voer een kanaalnaam, @handle of YouTube-kanaal-URL in en tik op Zoeken</string>
   <string name="morphe_ghost_play_channels_search_hint">Kanaalnaam, @handle of URL…</string>
@@ -1760,16 +1994,19 @@ De lijst wordt gedownload van GitHub en video's worden op uw apparaat gefilterd"
   <string name="morphe_ghost_play_history_limit_unlimited">Onbeperkt</string>
   <string name="morphe_ghost_play_history_no_match">Geen overeenkomende video\'s in lokale Ghost-geschiedenis</string>
   <string name="morphe_ghost_play_history_search_hint">Filter op videotitel of kanaal…</string>
+  <string name="morphe_ghost_play_history_subtitle_size">%d video\'s (%s) · tik om te hervatten in Ghost-modus, houd vast om te verwijderen</string>
   <string name="morphe_ghost_play_local_history_title">Lokale Ghost-geschiedenis bewaren</string>
   <string name="morphe_ghost_play_local_history_summary">Onthoudt Ghost-modus video\'s en afspeelposities alleen op dit apparaat (worden nooit naar YouTube verzonden)</string>
   <string name="morphe_ghost_play_manage_channels_title">Auto-ghost kanalen</string>
   <string name="morphe_ghost_play_manage_channels_summary">Zoek, voeg toe, inspecteer en beheer kanalen die altijd in Ghost-modus worden afgespeeld</string>
+  <string name="morphe_ghost_play_manage_channels_summary_count">%d kanalen geconfigureerd — tik om te zoeken, te inspecteren of te verwijderen</string>
   <string name="morphe_ghost_play_mode_active_title">Ghost-modus actief</string>
   <string name="morphe_ghost_play_mode_active_summary">Wanneer AAN, wordt elke video die je normaal gesproken opent vanuit feeds, gerelateerde video\'s of zoeken afgespeeld in Ghost-modus zonder het menu met drie puntjes te gebruiken, en worden zoekopdrachten niet opgeslagen in de zoekgeschiedenis</string>
   <string name="morphe_ghost_play_persist_mode_title">Onthoud Ghost-modus na herstarts</string>
   <string name="morphe_ghost_play_persist_mode_summary">Houdt Ghost-modus AAN, zelfs na het sluiten en opnieuw openen van YouTube</string>
   <string name="morphe_ghost_play_player_button_title">Knop voor Ghost-modus weergeven</string>
   <string name="morphe_ghost_play_player_button_summary">Toont een schakelknop voor Ghost-modus in de videospeler (houd lang ingedrukt voor snelle bediening)</string>
+  <string name="morphe_ghost_play_quick_channel_count">%d kanalen geconfigureerd</string>
   <string name="morphe_ghost_play_quick_channel_manage_btn">Lijst (%d)</string>
   <string name="morphe_ghost_play_quick_channel_state_off">Auto-ghost UIT voor dit kanaal</string>
   <string name="morphe_ghost_play_quick_channel_state_on">Auto-ghost AAN voor dit kanaal</string>
@@ -2209,4 +2446,9 @@ Tik hier om OpenRouter.ai te openen"</string>
   <string name="morphe_tablet">Tablet</string>
   <!-- 'Watch later' should be translated using the same localized wording YouTube displays for the playlist. -->
   <string name="morphe_watch_later">Later bekijken</string>
+  <string name="morphe_get_caption_cookies_loading">Ondertitelcookies ophalen…</string>
+  <string name="morphe_export_transcript_title">Transcript opslaan</string>
+  <string name="morphe_export_transcript_saved">Transcript opgeslagen</string>
+  <string name="morphe_export_transcript_error">Transcript kon niet worden opgeslagen</string>
+  <string name="morphe_captions_about_community_ass_summary">ASS/SSA-communitysporen gebruiken libass voor aangepaste stijlen en animaties. De lay-out volgt het script in plaats van de normale weergavebediening. Ontbrekende lettertypen kunnen het resultaat beïnvloeden. Als de native bibliotheken niet kunnen worden geladen, zoals bij sommige root-installaties, worden deze sporen niet vermeld.</string>
 </resources>

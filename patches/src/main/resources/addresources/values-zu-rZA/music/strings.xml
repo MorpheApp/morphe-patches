@@ -225,8 +225,6 @@ Isikrin samakhala noma isaziso singabonisa isimo esidala kancane phakathi kokush
 Ukumisa i-crossfade ukuze ubuke ividiyo yomculo kungashiye amanye amavidiyo emnyama. Ukumisa i-crossfade ngaphambi kokuba ukhethe ingoma kuvimbela lokhu"</string>
   <string name="morphe_music_crossfade_about_unsupported_title">Akusekelwa</string>
   <string name="morphe_music_crossfade_about_unsupported_summary">Ukuthumela noma ukukopisha umsindo (Chromecast, ukukopisha isikrins noma umsindo)</string>
-  <string name="morphe_music_crossfade_about_credit_title">Ukubonga</string>
-  <string name="morphe_music_crossfade_about_credit_summary">Isici se-Crossfade sika VazerOG</string>
   <!-- interaction.remember.repeatstate.rememberRepeatStatePatch-->
   <string name="morphe_music_remember_repeat_state_title">Khumbula isimo sokuphinda</string>
   <!-- interaction.remember.shufflestate.rememberShuffleStatePatch -->
@@ -255,6 +253,9 @@ Ukumisa i-crossfade ukuze ubuke ividiyo yomculo kungashiye amanye amavidiyo emny
   <!-- video.effects.videoEffectsPatch -->
   <string name="morphe_music_video_effect_menu_summary">Yengeza umphumela weVidio emenywini womdlali ngenkathi idlala ividio</string>
   <string name="morphe_music_video_effect_next_video">Umphumela ubonakala kusukela kuvidio elandelayo</string>
+  <!-- video.quality.modernVideoQualityMenuPatch -->
+  <string name="morphe_music_modern_video_quality_menu_title">Imenyu yesimanjemanayo yezinga</string>
+  <string name="morphe_music_modern_video_quality_menu_summary">Ikhombisa amazinga evidiyo emenywini enesitayela esifanayo nomenyu womdlali</string>
   <!-- layout.captions.disableAutoCaptionsPatch -->
   <string name="morphe_music_disable_auto_captions_title">Vala izincazelo zezwi ezizenzayo</string>
   <string name="morphe_music_disable_auto_captions_summary">Izincazelo zezwi azivulwa ngokuzenzakalelayo lapho ividiyo iqala, kuhlanganise nezincazelo zezwi ividiyo evula ngokumiselwe</string>
@@ -414,6 +415,8 @@ Ukumisa i-crossfade ukuze ubuke ividiyo yomculo kungashiye amanye amavidiyo emny
   <string name="morphe_music_miniplayer_screen_summary">Shintsha isitayela, izinkinobho nemigesto ze-miniplayer</string>
   <string name="morphe_music_miniplayer_glass_title">Vula umphumela weglasi</string>
   <string name="morphe_music_miniplayer_glass_summary">Khombisa i-miniplayer ephuma phezulu njamekhadi yegilasi eyiziyingwana necacile</string>
+  <string name="morphe_music_miniplayer_glass_merge_navigation_bar_title">Hlanganisa nebha yokuzulazula</string>
+  <string name="morphe_music_miniplayer_glass_merge_navigation_bar_summary">Ikhombisa iminiplayer yegilasi nebha yokuzulazula yegilasi njkekhikhadi eyodwa yegilasi. Idinga ibha yokuzulazula yegilasi</string>
   <string name="morphe_music_miniplayer_glass_style_title">Isitayela se-miniplayer yegilasi</string>
   <string name="morphe_music_miniplayer_glass_style_summary">Lungisa u-corner radius, i-artwork padding, ukhanya kwemicimbi nokucaca kwe-miniplayer yegilasi, ngokubona isibonelo</string>
   <string name="morphe_music_miniplayer_glass_artwork_padding_title">Isixwayo somdwebo</string>
@@ -1097,4 +1100,143 @@ Ukuze kuqhubeke nokusebenza ngesikhathi kokudlala ngemuva, beka ukusetshenziswa 
   <string name="morphe_music_smart_loudness_auto_limit">Nciphisa umsindo ongahlelekile ngokuzenzakalelayo</string>
   <string name="morphe_music_smart_loudness_auto_limit_summary">Kunqanda ukuphakama ku +2 dB. Ukuphakama okukhulu kunalokhu ngaphandle kwalokhu kudinga ukuqinisekiswa</string>
   <string name="morphe_music_smart_loudness_confirm_gain">Phakama amaculo athule kuze kufike ku +%1$d dB? Izigaba ezikhulu ziyanqandwa futhi iCrossfade inqanda amaculo aqhamukayo, kodwa umsindo usengaba namaphutha futhi ungahleleki.</string>
+  <!-- interaction.downloads.smartDownloadsPatch -->
+  <string name="morphe_music_smart_downloads_screen_title">Ukulanda okuhlakaniphile</string>
+  <string name="morphe_music_smart_downloads_screen_summary">Landa ngokuzenzakalelayo izingoma ozidlala njalo</string>
+  <string name="morphe_music_smart_downloads_title">Vumela ukulanda okuhlakaniphile</string>
+  <string name="morphe_music_smart_downloads_summary">Izingoma zilandwa ngemuva kokuba zidlale izikhathi ezimbalwa, futhi zisuswe lapho zingasadlali. Izingoma ozilanda wena ngokwakho azisuswa neze</string>
+  <string name="morphe_music_smart_downloads_play_threshold_title">Ukudlalwa ngaphambi kokulanda</string>
+  <string name="morphe_music_smart_downloads_play_threshold_entry_3">Ukudlalwa okungama-3</string>
+  <string name="morphe_music_smart_downloads_play_threshold_entry_4">Ukudlalwa okungama-4</string>
+  <string name="morphe_music_smart_downloads_play_threshold_entry_5">Ukudlalwa okungama-5</string>
+  <string name="morphe_music_smart_downloads_max_songs_title">Isibalo esiphezulu sezingoma</string>
+  <string name="morphe_music_smart_downloads_max_songs_summary">Iningi lezingoma i-Smart downloads elizigcine zihleliwe</string>
+  <string name="morphe_music_smart_downloads_max_storage_title">Isikhala esiphezulu sokugcina</string>
+  <string name="morphe_music_smart_downloads_max_storage_summary">Isikhala esiphezulu esisetshenziswa yizingoma ze-Smart downloads</string>
+  <string name="morphe_music_smart_downloads_storage_mode_title">Indlela yokugcina</string>
+  <string name="morphe_music_smart_downloads_storage_mode_entry_save_storage">Londoloza isikhala</string>
+  <string name="morphe_music_smart_downloads_storage_mode_entry_balanced">Okulinganayo</string>
+  <string name="morphe_music_smart_downloads_storage_mode_entry_keep_more_songs">Gcina izingoma eziningi</string>
+  <string name="morphe_music_smart_downloads_cleanup_mode_title">Hlanza</string>
+  <string name="morphe_music_smart_downloads_cleanup_mode_entry_automatic">Ngokuzenzakalela</string>
+  <string name="morphe_music_smart_downloads_cleanup_mode_entry_manual">Susa amaculo angasebenziswayo ngokuzimela</string>
+  <string name="morphe_music_smart_downloads_cleanup_mode_entry_never">Ungasusa amaculo</string>
+  <string name="morphe_music_smart_downloads_inactivity_days_title">Susa amaculo angasebenziswayo</string>
+  <string name="morphe_music_smart_downloads_inactivity_days_entry_7">Ngemuva kwezinsuku ezi-7 zingadlali</string>
+  <string name="morphe_music_smart_downloads_inactivity_days_entry_14">Ngemuva kwezinsuku ezi-14 zingadlali</string>
+  <string name="morphe_music_smart_downloads_inactivity_days_entry_30">Ngemuva kwezinsuku ezi-30 zingadlali</string>
+  <string name="morphe_music_smart_downloads_inactivity_days_entry_never">Akukaze kube njalo</string>
+  <string name="morphe_music_smart_downloads_reset_days_title">Qala kabusha ngezikhathi ezithile</string>
+  <string name="morphe_music_smart_downloads_reset_days_entry_off">Valiwe</string>
+  <string name="morphe_music_smart_downloads_reset_days_entry_30">Njalo ngemva kwezinsuku ezi-30</string>
+  <string name="morphe_music_smart_downloads_reset_days_entry_60">Zinsuku zonke ezingu-60</string>
+  <string name="morphe_music_smart_downloads_wifi_only_title">I-Wi-Fi kuphela</string>
+  <string name="morphe_music_smart_downloads_wifi_only_summary">Izingoma zilayishwa kuphela kunetwork ye-Wi-Fi engenalo ikhizelo</string>
+  <string name="morphe_music_smart_downloads_like_boost_title">Layisha izingoma ozithandayo</string>
+  <string name="morphe_music_smart_downloads_like_boost_summary">Izingoma zilayishwa ngokushesha lapho uzithanda</string>
+  <string name="morphe_music_smart_downloads_battery_guard_title">Yema ebhathri ephansi</string>
+  <string name="morphe_music_smart_downloads_battery_guard_summary">Izingoma azilayishwa ngenkathi ibhathri ingaphansi kwe-15% futhi ingashajwa</string>
+  <string name="morphe_music_smart_downloads_status_title">Isimo</string>
+  <string name="morphe_music_smart_downloads_status_summary">Khombisa izingoma nomsebenzi we-Smart downloads</string>
+  <string name="morphe_music_smart_downloads_cleanup_title">Hlanza</string>
+  <string name="morphe_music_smart_downloads_cleanup_summary">Susa noma uvikele amahubo, noma ususe zonke izihubo ezinganamatheliswanga noma ezingavikelwe</string>
+  <string name="morphe_music_smart_downloads_status_summary_format">%1$s/%2$s amahubo - %3$s/%4$s MB - %5$s anamathelisiwe</string>
+  <string name="morphe_music_smart_downloads_error_not_ready">YouTube Music ayikwazanga ukuqala ukulanda</string>
+  <string name="morphe_music_smart_downloads_remove_unavailable">Amahubo awukwazi ukususwa manje. Dlala iculo noma uvule okulandwe kwakho, bese uzama futhi</string>
+  <string name="morphe_music_smart_downloads_activity_score">Amaphuzu %s</string>
+  <string name="morphe_music_smart_downloads_activity_verified">Kulandwe</string>
+  <string name="morphe_music_smart_downloads_activity_removed_user">Kususwe nguwe</string>
+  <string name="morphe_music_smart_downloads_activity_excluded_user">Kukhiyiwe nguwe</string>
+  <string name="morphe_music_smart_downloads_activity_reset_title">Kuqalile kabusha</string>
+  <string name="morphe_music_smart_downloads_activity_reset_detail">Kususwe zonke izingoma ezingabinamatheliswanga noma ezingavikelwe</string>
+  <string name="morphe_music_smart_downloads_activity_restored_title">I-Backup ibuyiswe</string>
+  <string name="morphe_music_smart_downloads_activity_restored_detail">Izingoma ezi-%1$s zibuyiswe, ezi-%2$s zifakwe ohlwini</string>
+  <string name="morphe_music_smart_downloads_reason_removed_in_app">Kususwe kumadawunilodha e-YouTube Music</string>
+  <string name="morphe_music_smart_downloads_reason_inactive">Ayidlaliwe izinsuku ezi-%s</string>
+  <string name="morphe_music_smart_downloads_reason_limits">Idlule emkhawulweni wezingoma noma wesikhala sokugcina</string>
+  <string name="morphe_music_smart_downloads_reason_manual">Kuhlanjiwe nguwe</string>
+  <string name="morphe_music_smart_downloads_toast_queued_like">Kulandwa iculo elithandwayo</string>
+  <string name="morphe_music_smart_downloads_menu_pin">Namathisela ekulandelweni okuhlakaniphile</string>
+  <string name="morphe_music_smart_downloads_menu_unpin">Susa ukunamathiselwa ekulandelweni okuhlakaniphile</string>
+  <string name="morphe_music_smart_downloads_toast_pinned">Kunamathiselwe ekulandelweni okuhlakaniphile</string>
+  <string name="morphe_music_smart_downloads_toast_unpinned">Kususiwe ekulandelweni okuhlakaniphile</string>
+  <string name="morphe_music_smart_downloads_dashboard_title">Ukulandelwa okuhlakaniphile</string>
+  <string name="morphe_music_smart_downloads_header_summary">%1$s - %2$s ibekwe ohlelweni</string>
+  <string name="morphe_music_smart_downloads_search_hint">Funa isihloko noma umculi</string>
+  <string name="morphe_music_smart_downloads_sort_prefix">Hlela: %s</string>
+  <string name="morphe_music_smart_downloads_sort_score">Amaphuzu</string>
+  <string name="morphe_music_smart_downloads_sort_plays">Ukudlalwa</string>
+  <string name="morphe_music_smart_downloads_sort_recent">Kwesikhashana</string>
+  <string name="morphe_music_smart_downloads_sort_size">Usayizi</string>
+  <string name="morphe_music_smart_downloads_tab_tracks">Icingo</string>
+  <string name="morphe_music_smart_downloads_tab_overview">Ukuphiwa</string>
+  <string name="morphe_music_smart_downloads_tab_activity">Umsebenzi</string>
+  <string name="morphe_music_smart_downloads_tab_insights">Imibono</string>
+  <string name="morphe_music_smart_downloads_btn_backup">Bhaka upu</string>
+  <string name="morphe_music_smart_downloads_btn_restore">Buyisela</string>
+  <string name="morphe_music_smart_downloads_btn_close">Vala</string>
+  <string name="morphe_music_smart_downloads_backup_saved">I-Backup igcinwe ku %s</string>
+  <string name="morphe_music_smart_downloads_backup_failed">Kukwazi ukugcina i-backup</string>
+  <string name="morphe_music_smart_downloads_restore_ok">Icingo %1$s buyiswe, %2$s zifakiwe ohlelweni</string>
+  <string name="morphe_music_smart_downloads_restore_none">Ayikho i-backup etholakele</string>
+  <string name="morphe_music_smart_downloads_action_pin">Namathisela</string>
+  <string name="morphe_music_smart_downloads_action_unpin">Susa i-pin</string>
+  <string name="morphe_music_smart_downloads_action_protect">Vikela</string>
+  <string name="morphe_music_smart_downloads_action_unprotect">Susa ukuvikela</string>
+  <string name="morphe_music_smart_downloads_action_cache_now">Landa manje</string>
+  <string name="morphe_music_smart_downloads_action_exclude">Khipha bese ususa</string>
+  <string name="morphe_music_smart_downloads_action_delete">Susa</string>
+  <string name="morphe_music_smart_downloads_toast_protected">Vikelawe</string>
+  <string name="morphe_music_smart_downloads_toast_unprotected">Angavikelawe</string>
+  <string name="morphe_music_smart_downloads_toast_queued_critical">Kulandwa okulandelayo</string>
+  <string name="morphe_music_smart_downloads_toast_excluded">Kukhishwe</string>
+  <string name="morphe_music_smart_downloads_toast_deleted">Kususwe</string>
+  <string name="morphe_music_smart_downloads_state_cached">Kulandwe</string>
+  <string name="morphe_music_smart_downloads_state_downloading">Kulandwa</string>
+  <string name="morphe_music_smart_downloads_state_plays">%1$s/%2$s okudlalwayo</string>
+  <string name="morphe_music_smart_downloads_tag_pinned">Namathiselwe</string>
+  <string name="morphe_music_smart_downloads_tag_protected">Vikizwe</string>
+  <string name="morphe_music_smart_downloads_tag_liked">Kuthandwa</string>
+  <string name="morphe_music_smart_downloads_overview_text">"Izingoma
+- Ezilandwe: %1$s / %2$s
+- Ezilandwa: %3$s
+- Ezibekwe: %4$s
+- Ezivikelekile: %5$s
+- Ezithandwayo: %6$s
+- Ezilindile: %7$s
+- Ezihlebelekile: %8$s
+
+Isimo Sokugcina
+- Esisetshenzisiwe (ukukiswa): %9$s MB
+- Isibalo Esikhulu: %10$s MB (%11$s)
+- Esishodayo: %12$s MB
+- Isikhala esikhululekile kudivayisi: %13$s MB
+- Hlanza: %14$s
+- Izingoma zokuhlanza: %15$s"</string>
+  <string name="morphe_music_smart_downloads_activity_empty">Akukho sishoshaphansi okwamanje</string>
+  <string name="morphe_music_smart_downloads_insights_top">Kudlalwe kakhulu</string>
+  <string name="morphe_music_smart_downloads_insights_approaching">Sekuzodlalwa ngokwanele</string>
+  <string name="morphe_music_smart_downloads_insights_none">Akukho</string>
+  <string name="morphe_music_smart_downloads_insights_queue">Uhlu lokulandelana</string>
+  <string name="morphe_music_smart_downloads_insights_queue_empty">Uhlu lokulinda alunalutho</string>
+  <string name="morphe_music_smart_downloads_clear_title">Hlanza</string>
+  <string name="morphe_music_smart_downloads_clear_opt_preview">Khombisa amahubo okuhlanza</string>
+  <string name="morphe_music_smart_downloads_clear_opt_select">Susa amaculo</string>
+  <string name="morphe_music_smart_downloads_clear_opt_protect">Vikela amaculo</string>
+  <string name="morphe_music_smart_downloads_clear_opt_all">Susa wonke amaculo angabinamaphini noma angavikelawe</string>
+  <string name="morphe_music_smart_downloads_preview_title">Hlanza</string>
+  <string name="morphe_music_smart_downloads_preview_empty">Alikho iculo okumele lihlanzwe</string>
+  <string name="morphe_music_smart_downloads_preview_candidates_title">Amaculo okuhlanza (%s)</string>
+  <string name="morphe_music_smart_downloads_preview_run">Hlanza</string>
+  <string name="morphe_music_smart_downloads_preview_cleaned">Izingoma ezi-%s zisuswe</string>
+  <string name="morphe_music_smart_downloads_no_tracks">Ukulanda okuhlakaniphile akunazo izingoma okwamanje</string>
+  <string name="morphe_music_smart_downloads_delete_selected_title">Susa amaculo</string>
+  <string name="morphe_music_smart_downloads_delete_selected_btn">Susa</string>
+  <string name="morphe_music_smart_downloads_removed_count">Icingo %s zisuswe</string>
+  <string name="morphe_music_smart_downloads_protect_title">Vikela izingo</string>
+  <string name="morphe_music_smart_downloads_done">Kuqedwe</string>
+  <string name="morphe_music_smart_downloads_confirm_clear_title">Susa zonke izingo?</string>
+  <string name="morphe_music_smart_downloads_confirm_clear_msg">Izingo ezibekwe futhi ezivikelekile zigcinwe.</string>
+  <string name="morphe_music_smart_downloads_clear_btn">Susa</string>
+  <string name="morphe_music_smart_downloads_cleared_toast">Izingo zisuswe</string>
 </resources>

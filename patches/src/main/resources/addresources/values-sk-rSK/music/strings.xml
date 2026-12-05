@@ -225,8 +225,6 @@ Zámková obrazovka alebo upozornenie môže uprostred prechodu krátko zobrazi�
 Pozastavenie crossfade kvôli sledovaniu hudobného videa môže spôsobiť, že niektoré videá zostanú čierne. Pozastavenie crossfade pred výberom skladby tomu predíde"</string>
   <string name="morphe_music_crossfade_about_unsupported_title">Nepodporované</string>
   <string name="morphe_music_crossfade_about_unsupported_summary">Prenášanie alebo zrkadlenie zvuku (Chromecast, zrkadlenie obrazovky alebo zvuku)</string>
-  <string name="morphe_music_crossfade_about_credit_title">Poďakovanie</string>
-  <string name="morphe_music_crossfade_about_credit_summary">Funkciu plavného prelialovania vytvoril VazerOG</string>
   <!-- interaction.remember.repeatstate.rememberRepeatStatePatch-->
   <string name="morphe_music_remember_repeat_state_title">Zapamätať si stav opakovania</string>
   <!-- interaction.remember.shufflestate.rememberShuffleStatePatch -->
@@ -255,6 +253,9 @@ Pozastavenie crossfade kvôli sledovaniu hudobného videa môže spôsobiť, že
   <!-- video.effects.videoEffectsPatch -->
   <string name="morphe_music_video_effect_menu_summary">Pridá efekt videa do ponuky prehrávača počas prehrávania videa</string>
   <string name="morphe_music_video_effect_next_video">Efekt sa zobrazí od nasledujúceho videa</string>
+  <!-- video.quality.modernVideoQualityMenuPatch -->
+  <string name="morphe_music_modern_video_quality_menu_title">Moderná ponuka kvality</string>
+  <string name="morphe_music_modern_video_quality_menu_summary">Zobrazuje kvality videa v ponuke v rovnakom štýle ako ponuka prehrávača</string>
   <!-- layout.captions.disableAutoCaptionsPatch -->
   <string name="morphe_music_disable_auto_captions_title">Zakázat automatické titulky</string>
   <string name="morphe_music_disable_auto_captions_summary">Titulky sa pri spustení videa neaktivujú automaticky, vrátane titulkov, ktoré video aktivuje predvolene</string>
@@ -414,6 +415,8 @@ Pozastavenie crossfade kvôli sledovaniu hudobného videa môže spôsobiť, že
   <string name="morphe_music_miniplayer_screen_summary">Zmeňte štýl, tlačidlá a gestá miniprehrávača</string>
   <string name="morphe_music_miniplayer_glass_title">Povoliť sklenený efekt</string>
   <string name="morphe_music_miniplayer_glass_summary">Zobrazuje plávajúci miniprehrávač ako zaoblenú, polopriehľadnú sklenenú kartu</string>
+  <string name="morphe_music_miniplayer_glass_merge_navigation_bar_title">Kombinovať s navigačným panelom</string>
+  <string name="morphe_music_miniplayer_glass_merge_navigation_bar_summary">Zobrazuje sklenený miniplayer a sklenený navigačný panel ako jednu sklenenú kartu. Vyžaduje sklenený navigačný panel</string>
   <string name="morphe_music_miniplayer_glass_style_title">Štýl skleného miniprehrávača</string>
   <string name="morphe_music_miniplayer_glass_style_summary">Upravte polomer rohov, odsadenie obalu, jas okrajov a nepriehľadnosť skleného miniprehrávača s náhľadom</string>
   <string name="morphe_music_miniplayer_glass_artwork_padding_title">Odsadenie obalu</string>
@@ -1097,4 +1100,143 @@ Aby funkcia fungovala aj pri prehrávaní na pozadí, nastavte používanie bat�
   <string name="morphe_music_smart_loudness_auto_limit">Automaticky znižovať skreslenie</string>
   <string name="morphe_music_smart_loudness_auto_limit_summary">Obmedzuje zosilnenie na +2 dB. Vyššie zosilnenie bez tejto možnosti vyžaduje potvrdenie</string>
   <string name="morphe_music_smart_loudness_confirm_gain">Zosilniť tiché skladby až o +%1$d dB? Hlasné časti sú komprimované a Crossfade obmedzuje prekrývajúce sa skladby, ale audio môže stále klipovať a skresľovať.</string>
+  <!-- interaction.downloads.smartDownloadsPatch -->
+  <string name="morphe_music_smart_downloads_screen_title">Inteligentné sťahovanie</string>
+  <string name="morphe_music_smart_downloads_screen_summary">Automaticky sťahujte skladby, ktoré často prehrávate</string>
+  <string name="morphe_music_smart_downloads_title">Povoliť inteligentné sťahovanie</string>
+  <string name="morphe_music_smart_downloads_summary">Skladby sa stiahnu po tom, čo sa prehrajú niekoľkokrát, a odstrania sa, keď sa už neprehrávajú. Skladby, ktoré si stiahnete sami, sa nikdy neodstrania</string>
+  <string name="morphe_music_smart_downloads_play_threshold_title">Počet prehratí pred sťahovaním</string>
+  <string name="morphe_music_smart_downloads_play_threshold_entry_3">3 prehratia</string>
+  <string name="morphe_music_smart_downloads_play_threshold_entry_4">4 prehratia</string>
+  <string name="morphe_music_smart_downloads_play_threshold_entry_5">5 prehratí</string>
+  <string name="morphe_music_smart_downloads_max_songs_title">Maximálny počet skladieb</string>
+  <string name="morphe_music_smart_downloads_max_songs_summary">Maximálny počet skladieb, ktoré zostanú s inteligentným sťahovaním</string>
+  <string name="morphe_music_smart_downloads_max_storage_title">Maximálne úložisko</string>
+  <string name="morphe_music_smart_downloads_max_storage_summary">Maximálne úložisko, ktoré skladby s inteligentným sťahovaním využijú</string>
+  <string name="morphe_music_smart_downloads_storage_mode_title">Režim úložiska</string>
+  <string name="morphe_music_smart_downloads_storage_mode_entry_save_storage">Šetriť úložisko</string>
+  <string name="morphe_music_smart_downloads_storage_mode_entry_balanced">Vyvážený</string>
+  <string name="morphe_music_smart_downloads_storage_mode_entry_keep_more_songs">Uchovať viac skladieb</string>
+  <string name="morphe_music_smart_downloads_cleanup_mode_title">Vyčistenie</string>
+  <string name="morphe_music_smart_downloads_cleanup_mode_entry_automatic">Automaticky</string>
+  <string name="morphe_music_smart_downloads_cleanup_mode_entry_manual">Ručne odstraňovať neaktívne skladby</string>
+  <string name="morphe_music_smart_downloads_cleanup_mode_entry_never">Nikdy neodstraňovať skladby</string>
+  <string name="morphe_music_smart_downloads_inactivity_days_title">Odstrániť neaktívne skladby</string>
+  <string name="morphe_music_smart_downloads_inactivity_days_entry_7">Po 7 dňoch bez prehrania</string>
+  <string name="morphe_music_smart_downloads_inactivity_days_entry_14">Po 14 dňoch bez prehrania</string>
+  <string name="morphe_music_smart_downloads_inactivity_days_entry_30">Po 30 dňoch bez prehrania</string>
+  <string name="morphe_music_smart_downloads_inactivity_days_entry_never">Nikdy</string>
+  <string name="morphe_music_smart_downloads_reset_days_title">Periodicky začať odznova</string>
+  <string name="morphe_music_smart_downloads_reset_days_entry_off">Vypnuté</string>
+  <string name="morphe_music_smart_downloads_reset_days_entry_30">Každých 30 dní</string>
+  <string name="morphe_music_smart_downloads_reset_days_entry_60">Každých 60 dní</string>
+  <string name="morphe_music_smart_downloads_wifi_only_title">Len Wi-Fi</string>
+  <string name="morphe_music_smart_downloads_wifi_only_summary">Skladby sa sťahujú len v neplatených Wi-Fi sieťach</string>
+  <string name="morphe_music_smart_downloads_like_boost_title">Sťahovať obľúbené skladby</string>
+  <string name="morphe_music_smart_downloads_like_boost_summary">Skladby sa sťahujú okamžite po tom, čo si ich pridáte medzi obľúbené</string>
+  <string name="morphe_music_smart_downloads_battery_guard_title">Poznať pri nízkej úrovni batérie</string>
+  <string name="morphe_music_smart_downloads_battery_guard_summary">Skladby sa nesťahujú, keď je úroveň batérie nižšia ako 15 % a zariadenie sa nenabíja</string>
+  <string name="morphe_music_smart_downloads_status_title">Stav</string>
+  <string name="morphe_music_smart_downloads_status_summary">Zobraziť skladby a aktivitu inteligentného sťahovania</string>
+  <string name="morphe_music_smart_downloads_cleanup_title">Vyčistiť</string>
+  <string name="morphe_music_smart_downloads_cleanup_summary">Odstráňte alebo chráňte skladby, alebo odstráňte všetky skladby, ktoré nie sú pripnuté alebo chránené</string>
+  <string name="morphe_music_smart_downloads_status_summary_format">%1$s/%2$s skladieb - %3$s/%4$s MB - %5$s pripnutých</string>
+  <string name="morphe_music_smart_downloads_error_not_ready">YouTube Music nemohlo spustiť sťahovanie</string>
+  <string name="morphe_music_smart_downloads_remove_unavailable">Skladby ešte nemožno odstrániť. Prehrajte skladbu alebo otvorte sťahované súbory a skúste to znova</string>
+  <string name="morphe_music_smart_downloads_activity_score">Skóre %s</string>
+  <string name="morphe_music_smart_downloads_activity_verified">Stiahnuté</string>
+  <string name="morphe_music_smart_downloads_activity_removed_user">Odstránili ste</string>
+  <string name="morphe_music_smart_downloads_activity_excluded_user">Vyznačili ste ako vylúčené</string>
+  <string name="morphe_music_smart_downloads_activity_reset_title">Zahnuté odznova</string>
+  <string name="morphe_music_smart_downloads_activity_reset_detail">Odstránené všetky skladby, ktoré nie sú pripnuté alebo chránené</string>
+  <string name="morphe_music_smart_downloads_activity_restored_title">Záloha obnovená</string>
+  <string name="morphe_music_smart_downloads_activity_restored_detail">%1$s skladieb obnovených, %2$s v poradí</string>
+  <string name="morphe_music_smart_downloads_reason_removed_in_app">Odstránené z sťahovaní aplikácie YouTube Music</string>
+  <string name="morphe_music_smart_downloads_reason_inactive">Neprehrávané %s dní</string>
+  <string name="morphe_music_smart_downloads_reason_limits">Prekročený maximum počet skladieb alebo úložisko</string>
+  <string name="morphe_music_smart_downloads_reason_manual">Vyčistené vami</string>
+  <string name="morphe_music_smart_downloads_toast_queued_like">Sťahujem obľúbenú skladbu</string>
+  <string name="morphe_music_smart_downloads_menu_pin">Pridať do inteligentných sťahovaní</string>
+  <string name="morphe_music_smart_downloads_menu_unpin">Odaľ z inteligentných sťahovaní</string>
+  <string name="morphe_music_smart_downloads_toast_pinned">Pridané do inteligentných sťahovaní</string>
+  <string name="morphe_music_smart_downloads_toast_unpinned">Odané z inteligentných sťahovaní</string>
+  <string name="morphe_music_smart_downloads_dashboard_title">Inteligentné sťahovania</string>
+  <string name="morphe_music_smart_downloads_header_summary">%1$s - %2$s v poradí</string>
+  <string name="morphe_music_smart_downloads_search_hint">Hľadať názov alebo Künstnika</string>
+  <string name="morphe_music_smart_downloads_sort_prefix">Zoradiť podľa: %s</string>
+  <string name="morphe_music_smart_downloads_sort_score">Skóre</string>
+  <string name="morphe_music_smart_downloads_sort_plays">Počet prehratí</string>
+  <string name="morphe_music_smart_downloads_sort_recent">Nedávno</string>
+  <string name="morphe_music_smart_downloads_sort_size">Veľkosť</string>
+  <string name="morphe_music_smart_downloads_tab_tracks">Skladby</string>
+  <string name="morphe_music_smart_downloads_tab_overview">Prehľad</string>
+  <string name="morphe_music_smart_downloads_tab_activity">Aktivita</string>
+  <string name="morphe_music_smart_downloads_tab_insights">Analýzy</string>
+  <string name="morphe_music_smart_downloads_btn_backup">Zálohovanie</string>
+  <string name="morphe_music_smart_downloads_btn_restore">Obnoviť</string>
+  <string name="morphe_music_smart_downloads_btn_close">Zatvoriť</string>
+  <string name="morphe_music_smart_downloads_backup_saved">Záloha bola uložená do %s</string>
+  <string name="morphe_music_smart_downloads_backup_failed">Zálohu sa nepodarilo uložiť</string>
+  <string name="morphe_music_smart_downloads_restore_ok">%1$s skladieb obnovených, %2$s v poradí</string>
+  <string name="morphe_music_smart_downloads_restore_none">Žiadna záloha nebola nájdená</string>
+  <string name="morphe_music_smart_downloads_action_pin">Pripniť</string>
+  <string name="morphe_music_smart_downloads_action_unpin">Odpinúť</string>
+  <string name="morphe_music_smart_downloads_action_protect">Chrániť</string>
+  <string name="morphe_music_smart_downloads_action_unprotect">Zrušiť ochranu</string>
+  <string name="morphe_music_smart_downloads_action_cache_now">Stiahnuť teraz</string>
+  <string name="morphe_music_smart_downloads_action_exclude">Vylúčiť a odstrániť</string>
+  <string name="morphe_music_smart_downloads_action_delete">Vymazať</string>
+  <string name="morphe_music_smart_downloads_toast_protected">Chránené</string>
+  <string name="morphe_music_smart_downloads_toast_unprotected">Nechránené</string>
+  <string name="morphe_music_smart_downloads_toast_queued_critical">Sťahujem ďalšie</string>
+  <string name="morphe_music_smart_downloads_toast_excluded">Vylúčené</string>
+  <string name="morphe_music_smart_downloads_toast_deleted">Odstránené</string>
+  <string name="morphe_music_smart_downloads_state_cached">Stiahnuté</string>
+  <string name="morphe_music_smart_downloads_state_downloading">Sťahovanie</string>
+  <string name="morphe_music_smart_downloads_state_plays">%1$s/%2$s prehratí</string>
+  <string name="morphe_music_smart_downloads_tag_pinned">Knižnica</string>
+  <string name="morphe_music_smart_downloads_tag_protected">Chránené</string>
+  <string name="morphe_music_smart_downloads_tag_liked">Páči sa mi</string>
+  <string name="morphe_music_smart_downloads_overview_text">"Skladby
+- Stiahnuté: %1$s / %2$s
+- Sťahovanie: %3$s
+- Pripnuté: %4$s
+- Chránené: %5$s
+- Obľúbené: %6$s
+- V poradí: %7$s
+- Zlyhali: %8$s
+
+Úložisko
+- Použité (odhad): %9$s MB
+- Maximum: %10$s MB (%11$s)
+- Zvyšné: %12$s MB
+- Voľné v zariadení: %13$s MB
+- Vyčistenie: %14$s
+- Skladby na vyčistenie: %15$s"</string>
+  <string name="morphe_music_smart_downloads_activity_empty">Zatiaľ žiadna aktivita</string>
+  <string name="morphe_music_smart_downloads_insights_top">Najviac prehrávané</string>
+  <string name="morphe_music_smart_downloads_insights_approaching">Takmer dostatočne prehrané</string>
+  <string name="morphe_music_smart_downloads_insights_none">Žiadna</string>
+  <string name="morphe_music_smart_downloads_insights_queue">Fronta</string>
+  <string name="morphe_music_smart_downloads_insights_queue_empty">Fronta je prázdna</string>
+  <string name="morphe_music_smart_downloads_clear_title">Vyčistiť</string>
+  <string name="morphe_music_smart_downloads_clear_opt_preview">Zobraziť skladby na vyčistenie</string>
+  <string name="morphe_music_smart_downloads_clear_opt_select">Odstrániť skladby</string>
+  <string name="morphe_music_smart_downloads_clear_opt_protect">Chrániť skladby</string>
+  <string name="morphe_music_smart_downloads_clear_opt_all">Odstrániť všetky skladby, ktoré nie sú pripnuté alebo chránené</string>
+  <string name="morphe_music_smart_downloads_preview_title">Vyčistiť</string>
+  <string name="morphe_music_smart_downloads_preview_empty">Žiadne skladby na vyčistenie</string>
+  <string name="morphe_music_smart_downloads_preview_candidates_title">Skladby na vyčistenie (%s)</string>
+  <string name="morphe_music_smart_downloads_preview_run">Vyčistiť</string>
+  <string name="morphe_music_smart_downloads_preview_cleaned">%s skladieb odstránených</string>
+  <string name="morphe_music_smart_downloads_no_tracks">Inteligentné sťahovanie zatiaľ neobsahuje žiadne pesničky</string>
+  <string name="morphe_music_smart_downloads_delete_selected_title">Odstrániť pesničky</string>
+  <string name="morphe_music_smart_downloads_delete_selected_btn">Odstrániť</string>
+  <string name="morphe_music_smart_downloads_removed_count">%s skladieb odstránených</string>
+  <string name="morphe_music_smart_downloads_protect_title">Chrániť pesničky</string>
+  <string name="morphe_music_smart_downloads_done">Hotovo</string>
+  <string name="morphe_music_smart_downloads_confirm_clear_title">Odstrániť všetky pesničky?</string>
+  <string name="morphe_music_smart_downloads_confirm_clear_msg">Uchytené a chránené pesničky zostanú zachované.</string>
+  <string name="morphe_music_smart_downloads_clear_btn">Vymazať</string>
+  <string name="morphe_music_smart_downloads_cleared_toast">Pesničky boli odstránené</string>
 </resources>

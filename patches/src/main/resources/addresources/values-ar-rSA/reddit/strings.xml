@@ -64,6 +64,9 @@ Second \"item\" text"</string>
   <!-- layout.backtoexit.disableRefreshOnBackPatch -->
   <string name="morphe_disable_refresh_on_back_title">تعطيل التحديث عند الرجوع للخروج</string>
   <string name="morphe_disable_refresh_on_back_summary">لن يؤدي الرجوع في موجز الصفحة الرئيسية إلى التمرير للأعلى وإعادة التحميل بعد الآن. اضغط على زر الرجوع مرتين لمغادرة التطبيق</string>
+  <!-- layout.exithint.hideExitHintPatch -->
+  <string name="morphe_hide_exit_hint_title">إخفاء تلميح الخروج</string>
+  <string name="morphe_hide_exit_hint_summary">لن يؤدي الرجوع في خلاصة الصفحة الرئيسية بعد الآن إلى إظهار تلميح \"اسحب مرة أخرى للخروج\". اضغط على زر الرجوع مرتين لمغادرة التطبيق</string>
   <!-- layout.bottombar.disableBottomBarAutoHidePatch -->
   <string name="morphe_disable_bottom_bar_auto_hide_title">إبقاء الشريط مرئيًا أثناء التمرير</string>
   <string name="morphe_disable_bottom_bar_auto_hide_summary">يُبقي شريط التنقل السفلي مرئيًا أثناء التمرير</string>
@@ -144,6 +147,9 @@ Second \"item\" text"</string>
   <!-- layout.fullwidth.fullWidthFeedMediaPatch -->
   <string name="morphe_full_width_feed_media_title">وسائط الخلاصة بعرض كامل</string>
   <string name="morphe_full_width_feed_media_summary">يعرض الصور والفيديوهات من الحافة إلى الحافة في الخلاصة وتفاصيل المنشور، بدون حشوة جانبية وزوايا دائرية</string>
+  <!-- layout.collapsedheaders.collapsedHeadersPatch -->
+  <string name="morphe_collapsed_page_headers_title">رؤوس صفحات مطوية</string>
+  <string name="morphe_collapsed_page_headers_summary">تفتح المجتمعات والخلاصات المخصصة والملفات الشخصية مع طي الرأس في الشريط العلوي. قم بالتمرير لأعلى لإظهاره</string>
   <!-- layout.glassnav.glassNavigationBarPatch -->
   <string name="morphe_glass_navigation_bar_screen_summary_on">تشغيل</string>
   <string name="morphe_glass_navigation_bar_screen_summary_off">متوقف</string>
@@ -369,6 +375,8 @@ Second \"item\" text"</string>
   <!-- layout.sidebar.customFeedsSidebarRowPatch -->
   <string name="morphe_custom_feeds_sidebar_row_title">إظهار الخلاصات المخصصة كصف مستقل</string>
   <string name="morphe_custom_feeds_sidebar_row_summary">ينقل الخلاصات المخصصة من المجتمعات إلى صف مستقل فوق المفضلة</string>
+  <string name="morphe_custom_feeds_sidebar_section_title">عرض الخلاصات المخصصة كقسم مستقل</string>
+  <string name="morphe_custom_feeds_sidebar_section_summary">ينقل الخلاصات المخصصة من المجتمعات إلى قسم قابل للطي خاص بها فوق المفضلة، مع صف لكل من خلاصاتك المخصصة. افتح الخلاصات المخصصة مرة واحدة لملء القائمة</string>
   <!-- layout.sidebar.hideSidebarComponentsPatch -->
   <string name="morphe_hide_about_shelf_title">إخفاء رف \"حول\"</string>
   <string name="morphe_hide_discover_communities_shelf_title">إخفاء رف \"اكتشف المجتمعات\"</string>
@@ -383,6 +391,8 @@ Second \"item\" text"</string>
   <string name="morphe_settings_in_sidebar_title">عرض إعدادات Morphe</string>
   <string name="morphe_settings_in_sidebar_summary">عرض إعدادات Morphe في أعلى الشريط الجانبي</string>
   <!-- layout.sidepanel.postSidePanelPatch -->
+  <string name="morphe_post_bottom_sheet_title">الورقة السفلية للمنشور</string>
+  <string name="morphe_post_bottom_sheet_summary">في الشاشات الأصغر، تفتح المنشورات في ورقة فوق الموجز. اسحب لأسفل في أعلى المنشور، أو انقر على الموجز لإغلاقه</string>
   <string name="morphe_post_side_panel_title">اللوحة الجانبية للمنشور</string>
   <string name="morphe_post_side_panel_summary">في شاشات الأجهزة اللوحية العريضة، تُفتح المنشورات في لوحة بجانب الخلاصة</string>
   <string name="morphe_post_side_panel_dim_title">تعتيم الموجز</string>
@@ -498,6 +508,9 @@ Second \"item\" text"</string>
   <string name="morphe_video_background_pause">إيقاف</string>
   <!-- layout.videosforyou.hideVideosForYouShelfPatch -->
   <string name="morphe_hide_videos_for_you_shelf_title">إخفاء رف \"فيديوهات مقترحة لك\"</string>
+  <!-- layout.volumekeys.volumeKeyNavigationPatch -->
+  <string name="morphe_volume_key_navigation_title">التنقل باستخدام مفتاح مستوى الصوت</string>
+  <string name="morphe_volume_key_navigation_summary">في الخلاصات، ينتقل مفتاح خفض مستوى الصوت إلى المنشور التالي ومفتاح رفع مستوى الصوت إلى المنشور السابق. وفي صفحة المنشور، تقفز المفاتيح بين التعليقات الرئيسية، وتغير مستوى الصوت أثناء تشغيل الصوت أو الفيديو</string>
   <!-- misc.appicon.appIconPatch -->
   <string name="morphe_app_icon_choose_title">اختر أيقونة التطبيق</string>
   <string name="morphe_app_icon_default">الافتراضي</string>

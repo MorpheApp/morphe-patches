@@ -64,6 +64,9 @@ Second \"item\" text"</string>
   <!-- layout.backtoexit.disableRefreshOnBackPatch -->
   <string name="morphe_disable_refresh_on_back_title">Tắt làm mới khi quay lại để thoát</string>
   <string name="morphe_disable_refresh_on_back_summary">Nhấn quay lại trên bảng tin chính sẽ không còn cuộn lên đầu và tải lại. Nhấn quay lại hai lần để thoát ứng dụng</string>
+  <!-- layout.exithint.hideExitHintPatch -->
+  <string name="morphe_hide_exit_hint_title">Ẩn gợi ý thoát</string>
+  <string name="morphe_hide_exit_hint_summary">Nhấn quay lại trên feed trang chủ sẽ không còn hiển thị gợi ý \"vuốt lần nữa để thoát\". Nhấn quay lại hai lần để thoát ứng dụng</string>
   <!-- layout.bottombar.disableBottomBarAutoHidePatch -->
   <string name="morphe_disable_bottom_bar_auto_hide_title">Giữ thanh hiển thị khi cuộn</string>
   <string name="morphe_disable_bottom_bar_auto_hide_summary">Giữ thanh điều hướng dưới cùng luôn hiển thị khi cuộn</string>
@@ -144,6 +147,9 @@ Second \"item\" text"</string>
   <!-- layout.fullwidth.fullWidthFeedMediaPatch -->
   <string name="morphe_full_width_feed_media_title">Media toàn chiều rộng trên bảng tin</string>
   <string name="morphe_full_width_feed_media_summary">Hiển thị hình ảnh và video tràn sát mép trong bảng tin và trang chi tiết bài đăng, không có khoảng đệm hai bên và góc bo tròn</string>
+  <!-- layout.collapsedheaders.collapsedHeadersPatch -->
+  <string name="morphe_collapsed_page_headers_title">Thu gọn tiêu đề trang</string>
+  <string name="morphe_collapsed_page_headers_summary">Các cộng đồng, nguồn cấp dữ liệu tùy chỉnh và hồ sơ sẽ mở với tiêu đề được thu gọn vào thanh trên cùng. Cuộn lên để hiển thị tiêu đề</string>
   <!-- layout.glassnav.glassNavigationBarPatch -->
   <string name="morphe_glass_navigation_bar_screen_summary_on">Bật</string>
   <string name="morphe_glass_navigation_bar_screen_summary_off">Tắt</string>
@@ -369,6 +375,8 @@ Second \"item\" text"</string>
   <!-- layout.sidebar.customFeedsSidebarRowPatch -->
   <string name="morphe_custom_feeds_sidebar_row_title">Hiển thị Nguồn cấp tùy chỉnh thành một hàng riêng</string>
   <string name="morphe_custom_feeds_sidebar_row_summary">Di chuyển Nguồn cấp tùy chỉnh ra khỏi Cộng đồng để thành một hàng riêng phía trên Mục yêu thích</string>
+  <string name="morphe_custom_feeds_sidebar_section_title">Hiển thị Nguồn cấp tùy chỉnh thành một mục riêng biệt</string>
+  <string name="morphe_custom_feeds_sidebar_section_summary">Di chuyển Nguồn cấp tùy chỉnh ra khỏi Cộng đồng thành một mục có thể thu gọn riêng nằm trên Mục yêu thích, với một hàng cho mỗi nguồn cấp tùy chỉnh của bạn. Hãy mở Nguồn cấp tùy chỉnh một lần để điền đầy danh sách</string>
   <!-- layout.sidebar.hideSidebarComponentsPatch -->
   <string name="morphe_hide_about_shelf_title">Ẩn kệ Giới thiệu</string>
   <string name="morphe_hide_discover_communities_shelf_title">Ẩn kệ \"Khám phá cộng đồng\"</string>
@@ -383,6 +391,8 @@ Second \"item\" text"</string>
   <string name="morphe_settings_in_sidebar_title">Hiển thị cài đặt Morphe</string>
   <string name="morphe_settings_in_sidebar_summary">Hiển thị cài đặt Morphe ở đầu thanh bên</string>
   <!-- layout.sidepanel.postSidePanelPatch -->
+  <string name="morphe_post_bottom_sheet_title">Bảng dưới bài viết</string>
+  <string name="morphe_post_bottom_sheet_summary">Trên màn hình hẹp hơn, các bài viết sẽ mở trong một bảng phía trên feed. Vuốt xuống ở đầu bài viết hoặc chạm vào feed để đóng</string>
   <string name="morphe_post_side_panel_title">Bảng bên bài viết</string>
   <string name="morphe_post_side_panel_summary">Trên màn hình máy tính bảng rộng, các bài viết sẽ mở trong một bảng bên cạnh nguồn cấp dữ liệu</string>
   <string name="morphe_post_side_panel_dim_title">Làm mờ bảng tin</string>
@@ -498,6 +508,9 @@ Second \"item\" text"</string>
   <string name="morphe_video_background_pause">Tạm dừng</string>
   <!-- layout.videosforyou.hideVideosForYouShelfPatch -->
   <string name="morphe_hide_videos_for_you_shelf_title">Ẩn kệ \'Video dành cho bạn\'</string>
+  <!-- layout.volumekeys.volumeKeyNavigationPatch -->
+  <string name="morphe_volume_key_navigation_title">Điều hướng bằng phím âm lượng</string>
+  <string name="morphe_volume_key_navigation_summary">Trên các feed, phím giảm âm lượng sẽ chuyển đến bài đăng tiếp theo và phím tăng âm lượng chuyển đến bài đăng trước đó. Tại trang của một bài đăng, các phím này sẽ nhảy giữa các bình luận cấp cao nhất, và thay đổi âm lượng khi đang phát âm thanh hoặc video</string>
   <!-- misc.appicon.appIconPatch -->
   <string name="morphe_app_icon_choose_title">Chọn biểu tượng ứng dụng</string>
   <string name="morphe_app_icon_default">Mặc định</string>

@@ -225,8 +225,6 @@ Užrakintame ekrane arba pranešime perėjimo metu trumpam gali būti rodoma pas
 Pristabdžius crossfade norint žiūrėti muzikinį vaizdo įrašą, kai kurie vaizdo įrašai gali likti juodi. Pristabdžius crossfade prieš pasirenkant dainą to išvengiama"</string>
   <string name="morphe_music_crossfade_about_unsupported_title">Nepalaikoma</string>
   <string name="morphe_music_crossfade_about_unsupported_summary">Garso transliacija arba atkūrimas (Chromecast, ekrano arba garso atkūrimas)</string>
-  <string name="morphe_music_crossfade_about_credit_title">Kūrėjas</string>
-  <string name="morphe_music_crossfade_about_credit_summary">Crossfade funkcija sukūrė VazerOG</string>
   <!-- interaction.remember.repeatstate.rememberRepeatStatePatch-->
   <string name="morphe_music_remember_repeat_state_title">Įsiminti kartojimo būseną</string>
   <!-- interaction.remember.shufflestate.rememberShuffleStatePatch -->
@@ -255,6 +253,9 @@ Pristabdžius crossfade norint žiūrėti muzikinį vaizdo įrašą, kai kurie v
   <!-- video.effects.videoEffectsPatch -->
   <string name="morphe_music_video_effect_menu_summary">Prideda vaizdo efektą į grotuvo meniu vaizdo įrašo paleidimo metu</string>
   <string name="morphe_music_video_effect_next_video">Efektas bus rodomas nuo kito vaizdo įrašo</string>
+  <!-- video.quality.modernVideoQualityMenuPatch -->
+  <string name="morphe_music_modern_video_quality_menu_title">Šiuolaikinis kokybės meniu</string>
+  <string name="morphe_music_modern_video_quality_menu_summary">Rodo vaizdo kokybes meniu, kurio stilius sutampa su grotuvo meniu</string>
   <!-- layout.captions.disableAutoCaptionsPatch -->
   <string name="morphe_music_disable_auto_captions_title">Išjungti automatiniustekstus</string>
   <string name="morphe_music_disable_auto_captions_summary">Pradėjus grotą vaizdo įrašą, tekstai nebus įjungti automatiškai, įskaitant ir intuos tekstus, kuriuos vaizdo įrašas įjungia pagal nutirstus nustatymus</string>
@@ -414,6 +415,8 @@ Pristabdžius crossfade norint žiūrėti muzikinį vaizdo įrašą, kai kurie v
   <string name="morphe_music_miniplayer_screen_summary">Keiskite mini grotuvo stilių, mygtukus ir gestus</string>
   <string name="morphe_music_miniplayer_glass_title">Įjungti stiklo efektą</string>
   <string name="morphe_music_miniplayer_glass_summary">Rodo plauriančią mini grotuvą kaip apvalią, pusiau skaidrią stiklo kortelę</string>
+  <string name="morphe_music_miniplayer_glass_merge_navigation_bar_title">Sujungti su naršymo juostą</string>
+  <string name="morphe_music_miniplayer_glass_merge_navigation_bar_summary">Rodo stiklinį miniplayerį ir stiklinę naršymo juostą kaip vieną stikliną kortelę. Reikia stiklinės naršymo juostos</string>
   <string name="morphe_music_miniplayer_glass_style_title">Stiklo mini grotuvo stilius</string>
   <string name="morphe_music_miniplayer_glass_style_summary">Sureguliuokite stiklo mini grotuvo kampų radius, viršelio atstumus, kraštų ryškumą ir skaidrumą su peržiūra</string>
   <string name="morphe_music_miniplayer_glass_artwork_padding_title">Viršelio atstumai</string>
@@ -1097,4 +1100,143 @@ Norėdami, kad funkcija veiktų grojant fone, \"YouTube Music\" baterijos naudoj
   <string name="morphe_music_smart_loudness_auto_limit">Automatiškai mažinti iškraipymus</string>
   <string name="morphe_music_smart_loudness_auto_limit_summary">Riboja stiprinimą iki +2 dB. Didesnį stiprinimą be šios funkcijos reikia patvirtinti</string>
   <string name="morphe_music_smart_loudness_confirm_gain">Stiprinti tylias takis iki +%1$d dB? Garsiosios dalys yra suspaudžiamos, o „Crossfade“ riboja persidengiančius takus, tačiau garsas vis tiek gali būti perkrautas ir iškraipytas.</string>
+  <!-- interaction.downloads.smartDownloadsPatch -->
+  <string name="morphe_music_smart_downloads_screen_title">Išmanie atsisiuntimai</string>
+  <string name="morphe_music_smart_downloads_screen_summary">Automatiškai atsisiunkti dainas, kurias dažnai grojate</string>
+  <string name="morphe_music_smart_downloads_title">Įjungti išmanius atsisiuntimus</string>
+  <string name="morphe_music_smart_downloads_summary">Dainos yra atsisiunčiamos, kai jos būna pergrožtos kelis kartus, ir pašalinamos, kai jų nebebe grojate. Savarankiškai atsisiunčiamos dainos niekada nėra pašalinamos</string>
+  <string name="morphe_music_smart_downloads_play_threshold_title">Grojimų skaičius prieš atsisiunčiant</string>
+  <string name="morphe_music_smart_downloads_play_threshold_entry_3">3 grojimai</string>
+  <string name="morphe_music_smart_downloads_play_threshold_entry_4">4 grojimai</string>
+  <string name="morphe_music_smart_downloads_play_threshold_entry_5">5 grojimai</string>
+  <string name="morphe_music_smart_downloads_max_songs_title">Maksimalus dainų skaičius</string>
+  <string name="morphe_music_smart_downloads_max_songs_summary">Maksimalus „Išmanaus atsisiuntimo“ dainų kiekis, kuris išlieka atsisiuntus</string>
+  <string name="morphe_music_smart_downloads_max_storage_title">Maksimali talpa</string>
+  <string name="morphe_music_smart_downloads_max_storage_summary">Maksimali talpa, kurią užima „Išmanaus atsisiuntimo“ dainos</string>
+  <string name="morphe_music_smart_downloads_storage_mode_title">Saugyklos režimas</string>
+  <string name="morphe_music_smart_downloads_storage_mode_entry_save_storage">Taupyti talpą</string>
+  <string name="morphe_music_smart_downloads_storage_mode_entry_balanced">Subalansuotas</string>
+  <string name="morphe_music_smart_downloads_storage_mode_entry_keep_more_songs">Išlaikyti daugiau dainų</string>
+  <string name="morphe_music_smart_downloads_cleanup_mode_title">Valymas</string>
+  <string name="morphe_music_smart_downloads_cleanup_mode_entry_automatic">Automatinis</string>
+  <string name="morphe_music_smart_downloads_cleanup_mode_entry_manual">Rinkiškai pašalinti neaktyvias dainas</string>
+  <string name="morphe_music_smart_downloads_cleanup_mode_entry_never">Niekada nešalinti dainų</string>
+  <string name="morphe_music_smart_downloads_inactivity_days_title">Šalinti neaktyvias dainas</string>
+  <string name="morphe_music_smart_downloads_inactivity_days_entry_7">Po 7 dienų be grojimo</string>
+  <string name="morphe_music_smart_downloads_inactivity_days_entry_14">Po 14 dienų be grojimo</string>
+  <string name="morphe_music_smart_downloads_inactivity_days_entry_30">Po 30 dienų be grojimo</string>
+  <string name="morphe_music_smart_downloads_inactivity_days_entry_never">Niekada</string>
+  <string name="morphe_music_smart_downloads_reset_days_title">Periodiškai pradėti iš naujo</string>
+  <string name="morphe_music_smart_downloads_reset_days_entry_off">Išjungta</string>
+  <string name="morphe_music_smart_downloads_reset_days_entry_30">Kas 30 dienas</string>
+  <string name="morphe_music_smart_downloads_reset_days_entry_60">Kas 60 dienas</string>
+  <string name="morphe_music_smart_downloads_wifi_only_title">Tik per Wi-Fi</string>
+  <string name="morphe_music_smart_downloads_wifi_only_summary">Dainos atsisiunčiama tik per nemokamą Wi-Fi tinklą</string>
+  <string name="morphe_music_smart_downloads_like_boost_title">Atsisiųsti patinkamas dainas</string>
+  <string name="morphe_music_smart_downloads_like_boost_summary">Dainos yra atsisiunčiamo iškart, kai jas pažymite kaip patinkamas</string>
+  <string name="morphe_music_smart_downloads_battery_guard_title">Klaustu mažai baterijos</string>
+  <string name="morphe_music_smart_downloads_battery_guard_summary">Dainos nėra atsisiunčiamas, kai baterijos įkrovimas yra mažesnis nei 15 % ir ji nėra kraunama</string>
+  <string name="morphe_music_smart_downloads_status_title">Būsenas</string>
+  <string name="morphe_music_smart_downloads_status_summary">Rodyti dainas ir „Išmanaus atsisiunčiamų“ veiklą</string>
+  <string name="morphe_music_smart_downloads_cleanup_title">Valyti</string>
+  <string name="morphe_music_smart_downloads_cleanup_summary">Pašalinti arba apsaugoti dainas arba pašalinti visas dainas, kurios nėra pritvirtintos ar apsaugotos</string>
+  <string name="morphe_music_smart_downloads_status_summary_format">%1$s/%2$s dainų - %3$s/%4$s MB - %5$s pritvirtinta</string>
+  <string name="morphe_music_smart_downloads_error_not_ready">\"YouTube Music\" nepatekojo pradėti atsisiuntimo</string>
+  <string name="morphe_music_smart_downloads_remove_unavailable">Dainu dar galima pašalinti. Paleiskite dainą arba atidarykite atsisiuntimus ir pabandykite dar kartą</string>
+  <string name="morphe_music_smart_downloads_activity_score">Taškai %s</string>
+  <string name="morphe_music_smart_downloads_activity_verified">Atsisiųsta</string>
+  <string name="morphe_music_smart_downloads_activity_removed_user">Pašalinta jūsų</string>
+  <string name="morphe_music_smart_downloads_activity_excluded_user">Išimta jūsų</string>
+  <string name="morphe_music_smart_downloads_activity_reset_title">Pradėta iš naujo</string>
+  <string name="morphe_music_smart_downloads_activity_reset_detail">Pašalintos visos dainos, kurios nėra pritvirtintos arba apsaugotos</string>
+  <string name="morphe_music_smart_downloads_activity_restored_title">Atsarginė kopija atkūrinama</string>
+  <string name="morphe_music_smart_downloads_activity_restored_detail">Atstatyta %1$s dainų, %2$s įdėta į eilę</string>
+  <string name="morphe_music_smart_downloads_reason_removed_in_app">Pašalinta iš „YouTube Music“ atsisiuntimų</string>
+  <string name="morphe_music_smart_downloads_reason_inactive">Neskaitoma %s dienų</string>
+  <string name="morphe_music_smart_downloads_reason_limits">Viršyta maksimali dainų arba atminties riba</string>
+  <string name="morphe_music_smart_downloads_reason_manual">Išvalyta jūsų</string>
+  <string name="morphe_music_smart_downloads_toast_queued_like">Atsisiunčiama patinkama daina</string>
+  <string name="morphe_music_smart_downloads_menu_pin">Prisegti prie išmaniųjų atsisiuntimų</string>
+  <string name="morphe_music_smart_downloads_menu_unpin">Atsegti nuo išmaniųjų atsisiuntimų</string>
+  <string name="morphe_music_smart_downloads_toast_pinned">Prisegta prie „Išmanių atsisiuntimų“</string>
+  <string name="morphe_music_smart_downloads_toast_unpinned">Atsegta nuo „Išmanių atsisiuntimų“</string>
+  <string name="morphe_music_smart_downloads_dashboard_title">Išmanūs atsisiuntimai</string>
+  <string name="morphe_music_smart_downloads_header_summary">%1$s – %2$s įdėta į eilę</string>
+  <string name="morphe_music_smart_downloads_search_hint">Ieškokite pavadinimo arba atlikėjo</string>
+  <string name="morphe_music_smart_downloads_sort_prefix">Rūšiavimas: %s</string>
+  <string name="morphe_music_smart_downloads_sort_score">Balai</string>
+  <string name="morphe_music_smart_downloads_sort_plays">Leidimai</string>
+  <string name="morphe_music_smart_downloads_sort_recent">Naujausi</string>
+  <string name="morphe_music_smart_downloads_sort_size">Dydis</string>
+  <string name="morphe_music_smart_downloads_tab_tracks">Dainos</string>
+  <string name="morphe_music_smart_downloads_tab_overview">Apžvalga</string>
+  <string name="morphe_music_smart_downloads_tab_activity">Veikla</string>
+  <string name="morphe_music_smart_downloads_tab_insights">Įžvalgos</string>
+  <string name="morphe_music_smart_downloads_btn_backup">Atsarginė kopija</string>
+  <string name="morphe_music_smart_downloads_btn_restore">Atstatyti</string>
+  <string name="morphe_music_smart_downloads_btn_close">Užverti</string>
+  <string name="morphe_music_smart_downloads_backup_saved">Atsarginė kopija išsaugota į %s</string>
+  <string name="morphe_music_smart_downloads_backup_failed">Nepavyko išsaugoti atsarginės kopijos</string>
+  <string name="morphe_music_smart_downloads_restore_ok">%1$s dainų atstatyta, %2$s eilėje</string>
+  <string name="morphe_music_smart_downloads_restore_none">Atsarginių kopijų nerasta</string>
+  <string name="morphe_music_smart_downloads_action_pin"> Caisuoti</string>
+  <string name="morphe_music_smart_downloads_action_unpin">Atkabinti</string>
+  <string name="morphe_music_smart_downloads_action_protect">Apsaugoti</string>
+  <string name="morphe_music_smart_downloads_action_unprotect">Atšaukti apsaugą</string>
+  <string name="morphe_music_smart_downloads_action_cache_now">Atsisiųsti dabar</string>
+  <string name="morphe_music_smart_downloads_action_exclude">Išimti ir pašalinti</string>
+  <string name="morphe_music_smart_downloads_action_delete">Šalinti</string>
+  <string name="morphe_music_smart_downloads_toast_protected">Apsaugota</string>
+  <string name="morphe_music_smart_downloads_toast_unprotected">Neapsaugota</string>
+  <string name="morphe_music_smart_downloads_toast_queued_critical">Atsisiunka kitas</string>
+  <string name="morphe_music_smart_downloads_toast_excluded">Išimikta</string>
+  <string name="morphe_music_smart_downloads_toast_deleted">Pašalinta</string>
+  <string name="morphe_music_smart_downloads_state_cached">Atsisiųsta</string>
+  <string name="morphe_music_smart_downloads_state_downloading">Atsisiunka</string>
+  <string name="morphe_music_smart_downloads_state_plays">%1$s/%2$s paleidimų</string>
+  <string name="morphe_music_smart_downloads_tag_pinned">Pritvirtinta</string>
+  <string name="morphe_music_smart_downloads_tag_protected">Saugoma</string>
+  <string name="morphe_music_smart_downloads_tag_liked">Patinkėta</string>
+  <string name="morphe_music_smart_downloads_overview_text">"Dainios
+- Atsisiųstos: %1$s / %2$s
+- Siunčiamos: %3$s
+- Pritvirtintos: %4$s
+- Saugomos: %5$s
+- Patinkusios: %6$s
+-s Eilėje: %7$s
+- Neklaidos: %8$s
+
+Kaina
+- Naudojama (estimuota): %9$s MB
+- Maksimali: %10$s MB (%11$s)
+- Likusio: %12$s MB
+- Laisva įrenginyje: %13$s MB
+- Išvalyti: %14$s
+- Dainios, kurias reikia išvalyti: %15$s"</string>
+  <string name="morphe_music_smart_downloads_activity_empty">Kol kas veiklos nėra</string>
+  <string name="morphe_music_smart_downloads_insights_top">Dažniausiai klausomos</string>
+  <string name="morphe_music_smart_downloads_insights_approaching">Beveik pakankamai klausoma</string>
+  <string name="morphe_music_smart_downloads_insights_none">Nieko</string>
+  <string name="morphe_music_smart_downloads_insights_queue">Eilė</string>
+  <string name="morphe_music_smart_downloads_insights_queue_empty">Eilė tuščia</string>
+  <string name="morphe_music_smart_downloads_clear_title">Išvalyti</string>
+  <string name="morphe_music_smart_downloads_clear_opt_preview">Rodyti dainas, kurias reikia išvalyti</string>
+  <string name="morphe_music_smart_downloads_clear_opt_select">Pašalinti dainas</string>
+  <string name="morphe_music_smart_downloads_clear_opt_protect">Apsaugoti dainas</string>
+  <string name="morphe_music_smart_downloads_clear_opt_all">Pašalinti visas dainas, kurios nėra pritvirtintos arba apsaugotos</string>
+  <string name="morphe_music_smart_downloads_preview_title">Išvalyti</string>
+  <string name="morphe_music_smart_downloads_preview_empty">Nėra dainų, kurias reikėtų išvalyti</string>
+  <string name="morphe_music_smart_downloads_preview_candidates_title">Dainos, kurias reikia išvalyti (%s)</string>
+  <string name="morphe_music_smart_downloads_preview_run">Išvalyti</string>
+  <string name="morphe_music_smart_downloads_preview_cleaned">Pašalinta %s dainų</string>
+  <string name="morphe_music_smart_downloads_no_tracks">Išmaniuose atsisiuntimuose dar nėra dainų</string>
+  <string name="morphe_music_smart_downloads_delete_selected_title">Pašalinti dainas</string>
+  <string name="morphe_music_smart_downloads_delete_selected_btn">Šalinti</string>
+  <string name="morphe_music_smart_downloads_removed_count">Pašalinta %s dainų</string>
+  <string name="morphe_music_smart_downloads_protect_title">Apsaugoti dainas</string>
+  <string name="morphe_music_smart_downloads_done">Baigta</string>
+  <string name="morphe_music_smart_downloads_confirm_clear_title">Pašalinti visas dainas?</string>
+  <string name="morphe_music_smart_downloads_confirm_clear_msg">Caisuotos ir apsaugotos dainos išlieka.</string>
+  <string name="morphe_music_smart_downloads_clear_btn">Šalinti</string>
+  <string name="morphe_music_smart_downloads_cleared_toast">Dainos pašalintos</string>
 </resources>
