@@ -303,12 +303,16 @@ public class PreferredCaptionLanguagePatch {
             BiPredicate<AutoTranslateCaptionsPatch.CaptionTrackInterface, String> requestOutput) {
         if (targets.isEmpty()) return null;
         List<CaptionTrackInterface> directTracks = manager.patch_getDirectCaptionTracks();
-        // Apply the same language order to direct and translated routes. A later direct
-        // track must not replace the primary target when bilingual captions are enabled.
+        // Existing tracks in any preferred language take priority over translation.
         for (String target : targets) {
             CaptionTrackInterface direct = preferredDirectTrack(manager, originalTrack, directTracks, target);
-            if (direct instanceof AutoTranslateCaptionsPatch.CaptionTrackInterface source
-                    && requestOutput.test(source, direct.patch_getLanguageCode())) return direct;
+            if (direct != null) {
+                if (direct instanceof AutoTranslateCaptionsPatch.CaptionTrackInterface source)
+                    requestOutput.test(source, direct.patch_getLanguageCode());
+                return direct;
+            }
+        }
+        for (String target : targets) {
             if (CaptionOriginalLanguage.isVideoLanguage(target)) continue;
 
             CaptionTrackInterface translated = findAutoTranslatedTrack(directTracks,
@@ -668,7 +672,9 @@ public class PreferredCaptionLanguagePatch {
         for (String target : targets) {
             CaptionTrackInterface track = direct.apply(target);
             if (track != null) return track;
-            track = translated.apply(target);
+        }
+        for (String target : targets) {
+            CaptionTrackInterface track = translated.apply(target);
             if (track != null) return track;
         }
         return null;
