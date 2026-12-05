@@ -1,11 +1,12 @@
 /*
  * Copyright 2026 Morphe.
  * https://github.com/MorpheApp/morphe-patches/pull/5082
+ * https://github.com/MorpheApp/morphe-patches/pull/5858
  *
  * See the included NOTICE file for GPLv3 Section 7 terms that apply to this code.
  */
 
-package app.morphe.extension.music.patches.applemusicartwork;
+package app.morphe.extension.music.patches.animatedartwork;
 
 import androidx.annotation.Nullable;
 
@@ -23,15 +24,20 @@ import java.util.regex.Matcher;
 import java.util.regex.Pattern;
 
 import app.morphe.extension.shared.Logger;
+import app.morphe.extension.shared.requests.Requester;
 import app.morphe.extension.shared.Utils;
 
 /**
- * Downloads an HLS motion artwork into one local MP4 file (init segment and media segments),
- * as MediaPlayer is unreliable with the fragmented MP4 HLS streams of Apple Music.
+ * Downloads an artwork video into one local MP4 file. An HLS motion artwork is joined into one
+ * file (init segment and media segments), as MediaPlayer is unreliable with the fragmented MP4
+ * HLS streams of Apple Music.
  */
 final class HlsDownloader {
 
     private static final long MAX_ARTWORK_BYTES = 48L * 1024 * 1024;
+
+    private static final int CONNECT_TIMEOUT_MILLISECONDS = 10_000;
+    private static final int READ_TIMEOUT_MILLISECONDS = 20_000;
 
     /**
      * Taller variants are not preferred, as the player artwork is never that large.
@@ -133,16 +139,48 @@ final class HlsDownloader {
      */
     static void download(String mediaPlaylistUrl, File file) throws IOException {
         String playlist = AppleMusicCatalog.getString(mediaPlaylistUrl);
-        File partFile = new File(file.getPath() + ".part");
+        writeFile(file, output -> {
+            if (!playlist.contains(SEGMENT_TAG)) {
+                // Not a playlist, but the video itself.
+                write(mediaPlaylistUrl, null, output, 0);
+            } else {
+                writeSegments(mediaPlaylistUrl, playlist, output);
+            }
+        });
+    }
 
+    /**
+     * Downloads a video file that is not part of a playlist.
+     */
+    static void downloadVideo(String url, File file) throws IOException {
+        writeFile(file, output -> {
+            HttpURLConnection connection = Requester.openConnection(url);
+            try {
+                connection.setConnectTimeout(CONNECT_TIMEOUT_MILLISECONDS);
+                connection.setReadTimeout(READ_TIMEOUT_MILLISECONDS);
+                final int responseCode = connection.getResponseCode();
+                if (responseCode / 100 != 2) {
+                    throw new IOException("HTTP " + responseCode + ": " + url);
+                }
+                copy(connection, output, 0, url);
+            } finally {
+                connection.disconnect();
+            }
+        });
+    }
+
+    private interface OutputWriter {
+        void write(OutputStream output) throws IOException;
+    }
+
+    /**
+     * Writes to a temporary file, and renames it to the file once it is complete.
+     */
+    private static void writeFile(File file, OutputWriter writer) throws IOException {
+        File partFile = new File(file.getPath() + ".part");
         try {
             try (OutputStream output = new FileOutputStream(partFile)) {
-                if (!playlist.contains(SEGMENT_TAG)) {
-                    // Not a playlist, but the video itself.
-                    write(mediaPlaylistUrl, null, output, 0);
-                } else {
-                    writeSegments(mediaPlaylistUrl, playlist, output);
-                }
+                writer.write(output);
             }
 
             if (!partFile.renameTo(file)) {
@@ -202,6 +240,18 @@ final class HlsDownloader {
             throws IOException {
         HttpURLConnection connection = AppleMusicCatalog.connect(url, null,
                 range == null ? null : range.toHttpRange());
+        try {
+            return copy(connection, output, totalBytes, url);
+        } finally {
+            connection.disconnect();
+        }
+    }
+
+    /**
+     * @return The total number of bytes written.
+     */
+    private static long copy(HttpURLConnection connection, OutputStream output, long totalBytes, String url)
+            throws IOException {
         try (InputStream input = connection.getInputStream()) {
             byte[] buffer = new byte[16384];
             int read;
@@ -212,8 +262,6 @@ final class HlsDownloader {
                 }
                 output.write(buffer, 0, read);
             }
-        } finally {
-            connection.disconnect();
         }
         return totalBytes;
     }

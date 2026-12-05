@@ -1,11 +1,12 @@
 /*
  * Copyright 2026 Morphe.
  * https://github.com/MorpheApp/morphe-patches/pull/5082
+ * https://github.com/MorpheApp/morphe-patches/pull/5858
  *
  * See the included NOTICE file for GPLv3 Section 7 terms that apply to this code.
  */
 
-package app.morphe.extension.music.patches.applemusicartwork;
+package app.morphe.extension.music.patches.animatedartwork;
 
 import android.content.Context;
 import android.content.SharedPreferences;
@@ -14,7 +15,10 @@ import android.media.session.PlaybackState;
 import android.view.View;
 import android.widget.ImageView;
 
+import androidx.annotation.NonNull;
 import androidx.annotation.Nullable;
+
+import org.json.JSONException;
 
 import java.io.File;
 import java.io.IOException;
@@ -29,23 +33,46 @@ import java.util.List;
 import java.util.concurrent.ExecutorService;
 import java.util.concurrent.Executors;
 
+import app.morphe.extension.music.patches.lyrics.requests.SpotifyProvider;
 import app.morphe.extension.music.settings.Settings;
 import app.morphe.extension.shared.Logger;
 import app.morphe.extension.shared.Utils;
 
 /**
- * Shows the animated album artwork of Apple Music over the player artwork.
+ * Shows the Spotify Canvas of a song as the background of the player,
+ * or the animated album artwork of Apple Music over the player artwork.
  */
 @SuppressWarnings("unused")
-public final class AppleMusicArtworkPatch {
+public final class AnimatedArtworkPatch {
 
-    private static final boolean ENABLED = Settings.APPLE_MUSIC_ARTWORK.get();
+    public enum ArtworkSource {
+        SPOTIFY_CANVAS("_spotify"),
+        APPLE_MUSIC("");
+
+        /**
+         * Added to the song id for the cached file and the variant preference.
+         * Empty for Apple Music, which was the only source in earlier versions.
+         */
+        final String songIdSuffix;
+
+        ArtworkSource(String songIdSuffix) {
+            this.songIdSuffix = songIdSuffix;
+        }
+
+        boolean isEnabled() {
+            return this == SPOTIFY_CANVAS
+                    ? Settings.SPOTIFY_CANVAS.get()
+                    : Settings.APPLE_MUSIC_ARTWORK.get();
+        }
+    }
+
+    private static final boolean ENABLED = Settings.SPOTIFY_CANVAS.get() || Settings.APPLE_MUSIC_ARTWORK.get();
 
     private static final String CACHE_FOLDER_NAME = "apple_music_artwork";
     private static final int MAX_CACHED_ARTWORKS = 40;
 
     /**
-     * Index of the stream variant used for each song, after a variant failed to play.
+     * Index of the stream variant used for each song and source, after a variant failed to play.
      */
     private static final String VARIANT_PREFERENCES_NAME = "apple_music_artwork";
 
@@ -57,20 +84,34 @@ public final class AppleMusicArtworkPatch {
     private static final class Song {
         final String title;
         final String artist;
+        /**
+         * The app first sets the metadata of a song without the album, or with the album of the
+         * previous song, and sets the album shortly after. A change of only the album updates this
+         * field and does not start another search.
+         */
         @Nullable
-        final String album;
+        volatile String album;
+        /**
+         * Identifies the song, without the album.
+         */
         final String key;
+        /**
+         * If Apple Music was searched before the album was set and had no artwork.
+         * The album makes the search more exact, so it is searched again once the album is set.
+         */
+        volatile boolean appleSearchedWithoutAlbum;
 
         Song(String title, String artist, @Nullable String album) {
             this.title = title;
             this.artist = artist;
             this.album = album;
-            this.key = title + '|' + artist + '|' + album;
+            this.key = title + '|' + artist;
         }
 
+        @NonNull
         @Override
         public String toString() {
-            return key;
+            return key + '|' + album;
         }
     }
 
@@ -91,6 +132,11 @@ public final class AppleMusicArtworkPatch {
     private static File artworkFile;
 
     /**
+     * Source of the artwork file.
+     */
+    private static ArtworkSource artworkSource = ArtworkSource.APPLE_MUSIC;
+
+    /**
      * If the artwork of the current song already failed to play once.
      */
     private static boolean artworkRetried;
@@ -105,6 +151,7 @@ public final class AppleMusicArtworkPatch {
         void onArtworkFileChanged(@Nullable File file);
     }
 
+    /** Must be accessed on main thread. */
     private static final List<WeakReference<ArtworkFileListener>> artworkFileListeners = new ArrayList<>();
 
     public static void addArtworkFileListener(ArtworkFileListener listener) {
@@ -117,7 +164,7 @@ public final class AppleMusicArtworkPatch {
     }
 
     private static void notifyArtworkFileChanged() {
-        Utils.runOnMainThread(() -> {
+        Utils.runOnMainThreadNowOrLater(() -> {
             List<ArtworkFileListener> targets = new ArrayList<>();
             for (WeakReference<ArtworkFileListener> ref : artworkFileListeners) {
                 ArtworkFileListener listener = ref.get();
@@ -156,6 +203,7 @@ public final class AppleMusicArtworkPatch {
         File file = currentArtworkFile();
         if (file == null) return null;
         try {
+            Utils.verifyOnMainThread();
             AnimatedArtworkView view = AnimatedArtworkView.addAbove(thumbnail, file);
             extraArtworkViews.add(new WeakReference<>(view));
             view.updatePlayback();
@@ -168,6 +216,7 @@ public final class AppleMusicArtworkPatch {
 
     public static void detachAnimatedArtwork(@Nullable View view) {
         if (!(view instanceof AnimatedArtworkView animated)) return;
+        Utils.verifyOnMainThread();
         extraArtworkViews.removeIf(ref -> ref.get() == animated);
         animated.remove();
     }
@@ -185,7 +234,7 @@ public final class AppleMusicArtworkPatch {
             if (title == null || artist == null) return;
 
             Song song = new Song(title, artist, getMetadataString(metadata, MediaMetadata.METADATA_KEY_ALBUM));
-            Utils.runOnMainThread(() -> setCurrentSong(song));
+            Utils.runOnMainThreadNowOrLater(() -> setCurrentSong(song));
         } catch (Exception ex) {
             Logger.printException(() -> "onSetMetadata failure", ex);
         }
@@ -201,7 +250,7 @@ public final class AppleMusicArtworkPatch {
         musicPlaying = playbackState == PlaybackState.STATE_PLAYING
                 || playbackState == PlaybackState.STATE_BUFFERING;
 
-        Utils.runOnMainThread(() -> {
+        Utils.runOnMainThreadNowOrLater(() -> {
             AnimatedArtworkView artworkView = artworkViewRef.get();
             if (artworkView != null) {
                 artworkView.updatePlayback();
@@ -230,7 +279,18 @@ public final class AppleMusicArtworkPatch {
 
     private static void setCurrentSong(Song song) {
         Song previousSong = currentSong;
-        if (previousSong != null && previousSong.key.equals(song.key)) return;
+        if (previousSong != null && previousSong.key.equals(song.key)) {
+            String album = song.album;
+            if (album != null && !album.equals(previousSong.album)) {
+                Logger.printDebug(() -> "Album changed: " + album + " for: " + previousSong.key);
+                previousSong.album = album;
+                if (previousSong.appleSearchedWithoutAlbum && artworkFile == null) {
+                    previousSong.appleSearchedWithoutAlbum = false;
+                    executor.execute(() -> findArtwork(previousSong, List.of(ArtworkSource.APPLE_MUSIC)));
+                }
+            }
+            return;
+        }
 
         Logger.printDebug(() -> "Song changed: " + song);
         currentSong = song;
@@ -246,17 +306,21 @@ public final class AppleMusicArtworkPatch {
      * Adds, replaces or removes the artwork view to match the current artwork and player.
      */
     private static void updateArtworkView() {
+        Utils.verifyOnMainThread();
         ImageView thumbnail = thumbnailRef.get();
         File file = artworkFile;
+        final boolean playerBackground = artworkSource == ArtworkSource.SPOTIFY_CANVAS;
 
         AnimatedArtworkView artworkView = artworkViewRef.get();
-        if (artworkView != null && !artworkView.shows(thumbnail, file)) {
+        if (artworkView != null && !artworkView.shows(thumbnail, file, playerBackground)) {
             artworkView.remove();
             artworkView = null;
         }
 
         if (artworkView == null && thumbnail != null && file != null) {
-            artworkView = AnimatedArtworkView.addAbove(thumbnail, file);
+            artworkView = playerBackground
+                    ? AnimatedArtworkView.addPlayerBackground(thumbnail, file)
+                    : AnimatedArtworkView.addAbove(thumbnail, file);
         }
 
         artworkViewRef = new WeakReference<>(artworkView);
@@ -271,6 +335,19 @@ public final class AppleMusicArtworkPatch {
         artworkView.remove();
         artworkViewRef = new WeakReference<>(null);
 
+        File missingFile = artworkFile;
+        if (missingFile != null && !missingFile.exists()) {
+            // The system or the app cleared the cache. The file is downloaded again.
+            Logger.printDebug(() -> "Artwork file was deleted, downloading again: " + missingFile);
+            artworkFile = null;
+            notifyArtworkFileChanged();
+            Song song = currentSong;
+            if (song != null) {
+                executor.execute(() -> findArtwork(song));
+            }
+            return;
+        }
+
         if (!artworkRetried) {
             Logger.printDebug(() -> "Artwork failed to play, trying again");
             artworkRetried = true;
@@ -280,6 +357,7 @@ public final class AppleMusicArtworkPatch {
 
         Song song = currentSong;
         File file = artworkFile;
+        ArtworkSource source = artworkSource;
         artworkFile = null;
         notifyArtworkFileChanged();
         if (song == null || file == null) return;
@@ -288,8 +366,8 @@ public final class AppleMusicArtworkPatch {
             try {
                 Logger.printDebug(() -> "Artwork failed to play, using the next variant");
                 SharedPreferences preferences = getVariantPreferences();
-                String songId = getSongId(song);
-                preferences.edit().putInt(songId, preferences.getInt(songId, 0) + 1).apply();
+                String variantKey = getSongId(song) + source.songIdSuffix;
+                preferences.edit().putInt(variantKey, preferences.getInt(variantKey, 0) + 1).apply();
                 Utils.deleteQuietly(file);
 
                 findArtwork(song);
@@ -300,50 +378,106 @@ public final class AppleMusicArtworkPatch {
     }
 
     private static void findArtwork(Song song) {
+        findArtwork(song, getEnabledSources());
+    }
+
+    private static void findArtwork(Song song, List<ArtworkSource> sources) {
         try {
-            if (song != currentSong) return;
-
-            Context context = Utils.getContext();
             String songId = getSongId(song);
-            final int variant = getVariantPreferences().getInt(songId, 0);
-            File folder = new File(context.getCacheDir(), CACHE_FOLDER_NAME);
-            File file = new File(folder, songId + "_" + variant + ".mp4");
+            File folder = new File(Utils.getContext().getCacheDir(), CACHE_FOLDER_NAME);
 
-            if (!file.exists()) {
-                String playlistUrl = AppleMusicCatalog.findMotionArtwork(song.title, song.artist, song.album);
-                if (playlistUrl == null) {
-                    Logger.printDebug(() -> "No animated artwork for: " + song);
-                    return;
-                }
+            for (ArtworkSource source : sources) {
                 if (song != currentSong) return;
 
-                List<String> variantUrls = HlsDownloader.getVariantUrls(playlistUrl);
-                if (variant >= variantUrls.size()) {
-                    Logger.printDebug(() -> "No artwork variant could be played for: " + song);
-                    return;
+                File file;
+                try {
+                    file = findArtwork(song, songId, source, folder);
+                } catch (IOException | JSONException ex) {
+                    Logger.printInfo(() -> "Could not get the " + source + " artwork of: " + song, ex);
+                    continue;
                 }
+                if (file == null) continue;
 
-                if (!folder.isDirectory() && !folder.mkdirs()) {
-                    throw new IOException("Could not create folder: " + folder);
-                }
-                HlsDownloader.download(variantUrls.get(variant), file);
-                Logger.printDebug(() -> "Downloaded artwork variant " + variant + " of "
-                        + variantUrls.size() + " (" + file.length() + " bytes) for: " + song);
-
-                trimCache(folder);
+                Utils.runOnMainThreadNowOrLater(() -> {
+                    if (song != currentSong) return;
+                    artworkFile = file;
+                    artworkSource = source;
+                    updateArtworkView();
+                    notifyArtworkFileChanged();
+                });
+                return;
             }
 
-            Utils.runOnMainThread(() -> {
-                if (song != currentSong) return;
-                artworkFile = file;
-                updateArtworkView();
-                notifyArtworkFileChanged();
-            });
-        } catch (IOException ex) {
-            Logger.printInfo(() -> "Could not get the artwork of: " + song, ex);
+            Logger.printDebug(() -> "No animated artwork for: " + song);
         } catch (Exception ex) {
             Logger.printException(() -> "findArtwork failure", ex);
         }
+    }
+
+    /**
+     * @return The preferred source first.
+     */
+    private static List<ArtworkSource> getEnabledSources() {
+        ArtworkSource preferred = Settings.ANIMATED_ARTWORK_PRIORITY.get();
+        List<ArtworkSource> sources = new ArrayList<>();
+        if (preferred.isEnabled()) sources.add(preferred);
+        for (ArtworkSource source : ArtworkSource.values()) {
+            if (source != preferred && source.isEnabled()) sources.add(source);
+        }
+        return sources;
+    }
+
+    /**
+     * @return The cached or downloaded artwork of the source, or null if it has none.
+     */
+    @Nullable
+    private static File findArtwork(Song song, String songId, ArtworkSource source, File folder)
+            throws Exception {
+        String variantKey = songId + source.songIdSuffix;
+        final int variant = getVariantPreferences().getInt(variantKey, 0);
+        File file = new File(folder, variantKey + "_" + variant + ".mp4");
+        if (file.exists()) {
+            // Keeps the artworks that are played again when the oldest ones are deleted.
+            if (!file.setLastModified(System.currentTimeMillis())) {
+                Logger.printDebug(() -> "Could not update the modified time of: " + file);
+            }
+            return file;
+        }
+
+        List<String> variantUrls;
+        if (source == ArtworkSource.SPOTIFY_CANVAS) {
+            String url = new SpotifyProvider().findCanvasUrl(song.title, song.artist);
+            variantUrls = url == null ? List.of() : List.of(url);
+        } else {
+            String album = song.album;
+            String playlistUrl = AppleMusicCatalog.findMotionArtwork(song.title, song.artist, album);
+            if (playlistUrl == null && album == null) {
+                album = song.album;
+                if (album == null) {
+                    song.appleSearchedWithoutAlbum = true;
+                } else if (song == currentSong) {
+                    // The album was set during the search.
+                    playlistUrl = AppleMusicCatalog.findMotionArtwork(song.title, song.artist, album);
+                }
+            }
+            variantUrls = playlistUrl == null ? List.of() : HlsDownloader.getVariantUrls(playlistUrl);
+        }
+        if (variant >= variantUrls.size() || song != currentSong) return null;
+
+        if (!folder.isDirectory() && !folder.mkdirs()) {
+            throw new IOException("Could not create folder: " + folder);
+        }
+        String url = variantUrls.get(variant);
+        if (source == ArtworkSource.SPOTIFY_CANVAS) {
+            HlsDownloader.downloadVideo(url, file);
+        } else {
+            HlsDownloader.download(url, file);
+        }
+        Logger.printDebug(() -> "Downloaded " + source + " artwork variant " + variant + " of "
+                + variantUrls.size() + " (" + file.length() + " bytes) for: " + song);
+
+        trimCache(folder);
+        return file;
     }
 
     private static SharedPreferences getVariantPreferences() {

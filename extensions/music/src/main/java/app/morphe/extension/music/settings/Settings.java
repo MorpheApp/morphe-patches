@@ -20,6 +20,7 @@ import app.morphe.extension.music.patches.CrossfadePatch.CrossFadeDuration;
 import app.morphe.extension.music.patches.CrossfadePatch.CrossfadeAvailability;
 import app.morphe.extension.music.patches.CrossfadePatch.FadeCurve;
 import app.morphe.extension.music.patches.PlaylistTrackTapPatch.TapAction;
+import app.morphe.extension.music.patches.animatedartwork.AnimatedArtworkPatch.ArtworkSource;
 import app.morphe.extension.music.patches.lyrics.derive.CoverStyleConfig;
 import app.morphe.extension.music.patches.lyrics.derive.LyricsTuningConfig;
 import app.morphe.extension.music.patches.lyrics.derive.OpenAIClient;
@@ -369,6 +370,8 @@ public class Settings extends SharedYouTubeSettings {
     // Player
     public static final BooleanSetting AB_LOOP = new BooleanSetting("morphe_music_ab_loop", FALSE);
     public static final BooleanSetting APPLE_MUSIC_ARTWORK = new BooleanSetting("morphe_music_apple_music_artwork", FALSE, true);
+    public static final BooleanSetting SPOTIFY_CANVAS = new BooleanSetting("morphe_music_spotify_canvas", FALSE, true);
+    public static final EnumSetting<ArtworkSource> ANIMATED_ARTWORK_PRIORITY = new EnumSetting<>("morphe_music_animated_artwork_priority", ArtworkSource.SPOTIFY_CANVAS, parentsAll(parent(SPOTIFY_CANVAS), parent(APPLE_MUSIC_ARTWORK)));
     public static final BooleanSetting AUTO_SONG_VERSION = new BooleanSetting("morphe_music_auto_song_version", FALSE);
     public static final BooleanSetting DISABLE_AUDIO_DUCKING = new BooleanSetting("morphe_music_disable_audio_ducking", FALSE, true);
     public static final BooleanSetting DISABLE_AUTO_CAPTIONS = new BooleanSetting("morphe_music_disable_auto_captions", FALSE);

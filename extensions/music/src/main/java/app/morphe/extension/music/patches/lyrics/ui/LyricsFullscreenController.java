@@ -46,7 +46,7 @@ import java.io.File;
 import java.util.List;
 import java.util.Objects;
 
-import app.morphe.extension.music.patches.applemusicartwork.AppleMusicArtworkPatch;
+import app.morphe.extension.music.patches.animatedartwork.AnimatedArtworkPatch;
 import app.morphe.extension.music.patches.lyrics.LyricsManager;
 import app.morphe.extension.music.patches.lyrics.derive.CoverStyleConfig;
 import app.morphe.extension.music.settings.Settings;
@@ -97,7 +97,7 @@ final class LyricsFullscreenController {
     private String shownArtist;
     @Nullable
     private Bitmap shownArtwork;
-    private final AppleMusicArtworkPatch.ArtworkFileListener artworkFileListener =
+    private final AnimatedArtworkPatch.ArtworkFileListener artworkFileListener =
             this::onArtworkFileChanged;
     private final View.OnTouchListener coverTouchListener = (v, event) -> {
         if (onCoverTouch(v, event) && !v.performClick()) {
@@ -257,7 +257,7 @@ final class LyricsFullscreenController {
         applyFullscreenBackground();
         if (splitActive && coverEnabled()) {
             refreshTrackInfo();
-            File file = AppleMusicArtworkPatch.currentArtworkFile();
+            File file = AnimatedArtworkPatch.currentArtworkFile();
             if (file == null) {
                 unbindArtworkOverlay();
                 startCoverAnimator();
@@ -738,7 +738,7 @@ final class LyricsFullscreenController {
             panel.addView(root, 1, new FrameLayout.LayoutParams(
                     FrameLayout.LayoutParams.MATCH_PARENT, FrameLayout.LayoutParams.MATCH_PARENT));
             if (withCover) {
-                AppleMusicArtworkPatch.addArtworkFileListener(artworkFileListener);
+                AnimatedArtworkPatch.addArtworkFileListener(artworkFileListener);
                 trackInfoVisible = true;
                 refreshTrackInfo();
                 bindArtworkOverlay();
@@ -746,7 +746,7 @@ final class LyricsFullscreenController {
         } else {
             // Unregister first: a queued notification must not re-enter a half-dismantled split.
             splitActive = false;
-            AppleMusicArtworkPatch.removeArtworkFileListener(artworkFileListener);
+            AnimatedArtworkPatch.removeArtworkFileListener(artworkFileListener);
             unbindArtworkOverlay();
             if (splitRoot != null) {
                 panel.removeView(splitRoot);
@@ -971,7 +971,7 @@ final class LyricsFullscreenController {
             startCoverAnimator();
             return;
         }
-        animatedArtworkView = AppleMusicArtworkPatch.attachAnimatedArtwork(artworkView);
+        animatedArtworkView = AnimatedArtworkPatch.attachAnimatedArtwork(artworkView);
         if (animatedArtworkView != null) {
             animatedArtworkView.setOutlineProvider(artOutline);
             animatedArtworkView.setClipToOutline(true);
@@ -984,7 +984,7 @@ final class LyricsFullscreenController {
 
     private void unbindArtworkOverlay() {
         if (animatedArtworkView != null) {
-            AppleMusicArtworkPatch.detachAnimatedArtwork(animatedArtworkView);
+            AnimatedArtworkPatch.detachAnimatedArtwork(animatedArtworkView);
             animatedArtworkView = null;
         }
         if (coverAnimator != null) {
