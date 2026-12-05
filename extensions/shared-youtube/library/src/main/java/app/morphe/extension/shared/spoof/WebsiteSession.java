@@ -823,11 +823,15 @@ public final class WebsiteSession {
                     }
                     page.warmUp = false;
                     page.finishLoad();
+                    // A page that is only slow, as on a slow device, has started BotGuard and its player,
+                    // so the next video is loaded in it. A new page would start the renderer of the WebView again,
+                    // which can take most of the time the session of the video is waited for.
+                    final boolean keep = ex == null || ex instanceof TimeoutException;
                     if (ex != null) {
                         Logger.printInfo(() -> "Website session: the page made while the app starts"
-                                + " gave no session: " + ex);
+                                + " gave no session: " + ex + (keep ? ", the page is kept for the next video" : ""));
                     }
-                    addToFreePagesOrClose(page, ex == null);
+                    addToFreePagesOrClose(page, keep);
                     if (client == ClientType.WEB && ex instanceof PageFailedException
                             && attempt < MAX_PAGE_ATTEMPTS && page.generation == generation.get()) {
                         warmUp(client, attempt + 1);
@@ -1163,16 +1167,18 @@ public final class WebsiteSession {
      * The frame that the desktop website adds to its pages is added to a page of the desktop website made here,
      * and the frame rotates the cookies in the cookie store of the WebView. It does not wait for the rotation,
      * and the next requests use the rotated cookies.
+     * <p>
+     * The web sign in is checked on the main thread: off it, the cookies are read only after the main thread
+     * has found the profile of the WebView, which can take too long while the app starts,
+     * and the cookies were then rotated by the first video, while its page makes the session.
      */
     @SuppressLint("SetJavaScriptEnabled")
     static void rotateCookiesIfDue() {
-        if (!WebsiteSignIn.of(ClientType.WEB).isSignedIn()) {
-            return;
-        }
         Utils.runOnMainThread(() -> {
             final long start = SystemClock.elapsedRealtime();
             final WebView activeView = cookieRotationViewRef != null ? cookieRotationViewRef.get() : null;
-            if (activeView != null || start - lastCookieRotationTime < ROTATE_COOKIES_INTERVAL_MILLISECONDS) {
+            if (activeView != null || start - lastCookieRotationTime < ROTATE_COOKIES_INTERVAL_MILLISECONDS
+                    || !WebsiteSignIn.of(ClientType.WEB).isSignedIn()) {
                 return;
             }
             lastCookieRotationTime = start;
