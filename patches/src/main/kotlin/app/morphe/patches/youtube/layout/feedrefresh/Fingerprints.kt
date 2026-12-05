@@ -16,7 +16,6 @@ import app.morphe.patcher.literal
 import app.morphe.patcher.methodCall
 import app.morphe.patcher.opcode
 import app.morphe.patcher.string
-import com.android.tools.smali.dexlib2.AccessFlags
 import com.android.tools.smali.dexlib2.Opcode
 
 /**
@@ -53,9 +52,7 @@ internal object FeedExpirationFingerprint : Fingerprint(
  * If the Home feed is refreshed when the Home button is tapped while the feed is scrolled to the top.
  */
 internal object HomeButtonRefreshFeatureFlagFingerprint : Fingerprint(
-    accessFlags = listOf(AccessFlags.PRIVATE, AccessFlags.FINAL),
     returnType = "Z",
-    parameters = listOf(),
     filters = listOf(
         literal(45870802L)
     )
