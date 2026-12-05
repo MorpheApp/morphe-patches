@@ -17,12 +17,12 @@ import android.graphics.BlendMode;
 import android.graphics.BlendModeColorFilter;
 import android.graphics.Insets;
 import android.graphics.PorterDuff;
-import android.graphics.drawable.ColorDrawable;
 import android.graphics.drawable.Drawable;
 import android.os.Build;
 import android.os.Bundle;
 import android.util.TypedValue;
 import android.view.View;
+import android.view.ViewGroup;
 import android.view.Window;
 import android.view.WindowInsets;
 import android.widget.TextView;
@@ -36,6 +36,7 @@ import app.morphe.extension.assistant.SettingsAssistantHost;
 import app.morphe.extension.music.settings.MusicActivityHook;
 import app.morphe.extension.music.settings.preference.MusicPreferenceFragment;
 import app.morphe.extension.shared.Utils;
+import app.morphe.extension.shared.patches.BaseAppRefreshRatePatch;
 import app.morphe.extension.shared.settings.BaseActivityHook;
 import app.morphe.extension.shared.settings.preference.ToolbarPreferenceFragment;
 import app.morphe.extension.shared.settings.search.BaseSearchViewController;
@@ -187,10 +188,14 @@ final class MusicSettingsAssistantHost implements SettingsAssistantHost {
         Window window = dialog.getWindow();
         if (window != null) {
             ToolbarPreferenceFragment.setNavigationBarColor(window);
-            window.setBackgroundDrawable(new ColorDrawable(getBackgroundColor()));
+            BaseAppRefreshRatePatch.setWindowRefreshRate(dialog.getContext(), window);
+        }
+
+        View contentView = dialog.findViewById(android.R.id.content);
+        if (contentView != null && contentView.getParent() instanceof ViewGroup rootView) {
+            rootView.setBackgroundColor(getBackgroundColor());
             if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.R) {
-                View decorView = window.getDecorView();
-                decorView.setOnApplyWindowInsetsListener((v, insets) -> {
+                rootView.setOnApplyWindowInsetsListener((v, insets) -> {
                     Insets statusInsets = insets.getInsets(WindowInsets.Type.statusBars());
                     Insets navInsets = insets.getInsets(WindowInsets.Type.navigationBars());
                     Insets cutoutInsets = insets.getInsets(WindowInsets.Type.displayCutout());
@@ -201,7 +206,8 @@ final class MusicSettingsAssistantHost implements SettingsAssistantHost {
                             cutoutInsets.right,
                             navInsets.bottom
                     );
-                    return insets;
+                    // Consume so root's fitsSystemWindows doesn't apply the top inset a second time.
+                    return WindowInsets.CONSUMED;
                 });
             }
         }
