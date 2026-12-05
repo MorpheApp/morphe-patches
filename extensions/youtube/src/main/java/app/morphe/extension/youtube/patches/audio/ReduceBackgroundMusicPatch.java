@@ -55,6 +55,11 @@ public final class ReduceBackgroundMusicPatch {
     private ReduceBackgroundMusicPatch() {
     }
 
+    @SuppressWarnings("SameReturnValue")
+    public static boolean isPatchIncluded() {
+        return false; // Modified during patching.
+    }
+
     static int musicVolumePercent() {
         final int value = Settings.BACKGROUND_MUSIC_VOLUME.get();
         if (value <= 0) {

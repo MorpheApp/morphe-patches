@@ -9,6 +9,7 @@ package app.morphe.patches.youtube.layout.player.buttons
 
 import app.morphe.patcher.patch.patch
 import app.morphe.patches.shared.misc.settings.preference.SwitchPreference
+import app.morphe.patches.shared.misc.settings.preference.noTitleUnsortedPreferenceCategory
 import app.morphe.patches.youtube.layout.buttons.overlay.addPlayerOverlayPreferences
 import app.morphe.patches.youtube.layout.buttons.overlay.playerOverlayButtonsSettingsPatch
 import app.morphe.patches.youtube.layout.player.icons.copyPlayerButtonIcons
@@ -40,7 +41,7 @@ private val muteVideoButtonResourcePatch = patch {
 
 val muteVideoButtonPatch = patch(
     name = "Mute button",
-    description = "Adds an option to show a player button that mutes the video audio.",
+    description = "Adds an option to show a player button that mutes the video audio or opens an audio controls popup.",
 ) {
     dependsOn(
         sharedExtensionPatch,
@@ -57,7 +58,10 @@ val muteVideoButtonPatch = patch(
 
     execute {
         addPlayerOverlayPreferences(
-            SwitchPreference("morphe_mute_video_button")
+            noTitleUnsortedPreferenceCategory(
+                SwitchPreference("morphe_mute_video_button"),
+                SwitchPreference("morphe_mute_video_button_audio_mixer", summary = true)
+            )
         )
 
         addPlayerBottomButton(EXTENSION_BUTTON)

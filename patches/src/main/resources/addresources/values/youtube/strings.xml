@@ -1779,6 +1779,13 @@ To show the \'Audio Track\' menu, change \'Spoof video streams\' to any client e
 
     <!-- layout.player.buttons.muteVideoButtonPatch -->
     <string name="morphe_mute_video_button_title">Show Mute button</string>
+    <string name="morphe_mute_video_button_audio_mixer_title">Open audio controls popup</string>
+    <string name="morphe_mute_video_button_audio_mixer_summary">Tapping the Mute button opens a popup to adjust video audio and background music levels instead of muting immediately. Tap and hold to mute</string>
+    <string name="morphe_audio_mixer_dialog_title">Audio controls</string>
+    <string name="morphe_audio_mixer_video_audio_label">Video audio</string>
+    <string name="morphe_audio_mixer_background_music_label">Background music</string>
+    <string name="morphe_audio_mixer_mute_button">Mute</string>
+    <string name="morphe_audio_mixer_unmute_button">Unmute</string>
 
     <!-- layout.player.fullscreen.disableFullscreenGesturesPatch -->
     <string name="morphe_disable_fullscreen_dragged_down_gesture_title">Disable landscape swipe-down gesture</string>

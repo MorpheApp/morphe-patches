@@ -20,6 +20,7 @@ import app.morphe.patches.youtube.misc.settings.settingsPatch
 import app.morphe.patches.youtube.shared.Constants.COMPATIBILITY_YOUTUBE
 import app.morphe.util.ResourceGroup
 import app.morphe.util.copyResources
+import app.morphe.util.setExtensionIsPatchIncluded
 import com.android.tools.smali.dexlib2.Opcode
 
 private const val EXTENSION_CLASS =
@@ -53,6 +54,8 @@ val reduceBackgroundMusicPatch = patch(
                 )
             )
         )
+
+        setExtensionIsPatchIncluded(EXTENSION_CLASS)
     }
 
     finalize {

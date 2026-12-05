@@ -28,6 +28,7 @@ public final class PlayerVolumePatch {
     private static final long MUTE_ENFORCE_INTERVAL_MS = 500;
 
     private static volatile float duckMultiplier = 1.0f;
+    private static volatile float userVolumeMultiplier = 1.0f;
     private static volatile boolean muted;
     private static volatile float lastBaseVolume = 1.0f;
     private static volatile boolean enforceScheduled;
@@ -39,7 +40,7 @@ public final class PlayerVolumePatch {
     }
 
     private static float effectiveMultiplier() {
-        return muted ? 0f : duckMultiplier;
+        return muted ? 0f : duckMultiplier * userVolumeMultiplier;
     }
 
     /**
@@ -82,6 +83,41 @@ public final class PlayerVolumePatch {
      */
     public static void clearDuckMultiplier() {
         setDuckMultiplier(1.0f);
+    }
+
+    /**
+     * Sets the user-controlled video audio volume multiplier (0..1), independent of ducking.
+     * Setting volume to 0 mutes the video while preserving the previous non-zero volume for unmute;
+     * raising it above 0 unmutes the video.
+     */
+    public static void setUserVolume(float volume) {
+        final float clamped = clamp01(volume);
+        if (clamped == 0f) {
+            if (muted) return;
+            muted = true;
+        } else {
+            if (!muted && clamped == userVolumeMultiplier) return;
+            userVolumeMultiplier = clamped;
+            muted = false;
+        }
+        applyMultiplier();
+    }
+
+    /**
+     * Returns the current user-controlled video audio volume multiplier (0..1).
+     */
+    public static float getUserVolume() {
+        return muted ? 0f : userVolumeMultiplier;
+    }
+
+    /**
+     * Resets user video volume and mute back to full volume (1.0), without affecting ducking.
+     */
+    public static void resetUserVolume() {
+        if (!muted && userVolumeMultiplier == 1.0f) return;
+        muted = false;
+        userVolumeMultiplier = 1.0f;
+        applyMultiplier();
     }
 
     /**
