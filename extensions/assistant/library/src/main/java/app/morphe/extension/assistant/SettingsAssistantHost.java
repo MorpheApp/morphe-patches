@@ -42,4 +42,8 @@ public interface SettingsAssistantHost {
     List<String> getExtraAppWords();
 
     List<String> getExtraStopWords();
+
+    String getInputHint();
+
+    String getOffTopicNote();
 }

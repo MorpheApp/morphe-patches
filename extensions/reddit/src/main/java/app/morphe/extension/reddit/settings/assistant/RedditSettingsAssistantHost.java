@@ -7,6 +7,8 @@
 
 package app.morphe.extension.reddit.settings.assistant;
 
+import static app.morphe.extension.shared.StringRef.str;
+
 import android.app.Activity;
 import android.app.Dialog;
 import android.view.Window;
@@ -14,6 +16,7 @@ import android.widget.Toolbar;
 
 import java.util.Collections;
 import java.util.List;
+import java.util.Locale;
 import java.util.Set;
 
 import app.morphe.extension.assistant.SettingsAssistant;
@@ -107,5 +110,18 @@ public final class RedditSettingsAssistantHost implements SettingsAssistantHost 
     @Override
     public List<String> getExtraStopWords() {
         return Collections.emptyList();
+    }
+
+    @Override
+    public String getInputHint() {
+        return str("morphe_settings_assistant_hint");
+    }
+
+    @Override
+    public String getOffTopicNote() {
+        String noteFmt = str("morphe_settings_assistant_offtopic_note");
+        return !noteFmt.isEmpty()
+                ? String.format(Locale.getDefault(), noteFmt, APP_NAME)
+                : "";
     }
 }

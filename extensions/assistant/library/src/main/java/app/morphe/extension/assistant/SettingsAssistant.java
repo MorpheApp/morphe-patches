@@ -128,6 +128,9 @@ public final class SettingsAssistant {
         if (activity == null || activity.isFinishing() || activity.isDestroyed()) {
             return;
         }
+        if (host.getSearchController() == null) {
+            return;
+        }
         if (currentUi != null && currentUi.dialog.isShowing()) {
             currentUi.dialog.dismiss();
         }
@@ -184,7 +187,7 @@ public final class SettingsAssistant {
         input.setMaxLines(4);
         input.setGravity(Gravity.TOP | Gravity.START);
         input.setImeOptions(EditorInfo.IME_ACTION_SEND);
-        input.setHint(str("morphe_settings_assistant_hint"));
+        input.setHint(host.getInputHint());
         input.setTextSize(TypedValue.COMPLEX_UNIT_SP, 15);
         input.setPaddingRelative(Dim.dp12, Dim.dp12, Dim.dp12, Dim.dp12);
         input.setBackground(buildTintedBackground(activity, host, 12f, false, 18));
@@ -766,10 +769,8 @@ public final class SettingsAssistant {
             noteParams.topMargin = Dim.dp(6);
         }
         noteView.setLayoutParams(noteParams);
-        String noteFmt = str("morphe_settings_assistant_offtopic_note");
-        noteView.setText(!noteFmt.isEmpty()
-                ? String.format(Locale.getDefault(), noteFmt, host.getAppName())
-                : "");
+        String note = host.getOffTopicNote();
+        noteView.setText(note != null ? note : "");
         noteView.setTextSize(TypedValue.COMPLEX_UNIT_SP, 13);
         if (host.getSecondaryTextColor() != 0) {
             noteView.setTextColor(host.getSecondaryTextColor());
