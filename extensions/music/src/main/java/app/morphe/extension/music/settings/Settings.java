@@ -321,6 +321,8 @@ public class Settings extends SharedYouTubeSettings {
     public static final StringSetting LYRICS_CAPTION_COOKIES = new StringSetting("morphe_music_lyrics_caption_cookies", "", false, parent(LYRICS_ENABLED));
     /** Preferred offline Japanese analyzer ("kuromoji" or "sudachi") when both are downloaded. */
     public static final StringSetting LYRICS_JAPANESE_DICT_ENGINE = new StringSetting("morphe_music_lyrics_japanese_dict_engine", "kuromoji", false, parentsAll(parent(LYRICS_ENABLED), parent(LYRICS_SHOW_ROMANIZE_BUTTON)));
+    /** CLDR reading style: "bgn" for a plain non-native reading, "standard" for the academic table. */
+    public static final StringSetting LYRICS_CLDR_READING_STYLE = new StringSetting("morphe_music_lyrics_cldr_reading_style", "bgn", false, parentsAll(parent(LYRICS_ENABLED), parent(LYRICS_SHOW_ROMANIZE_BUTTON)));
     /** Display name of the user-imported custom lyrics font file, or empty when using system font. */
     public static final StringSetting LYRICS_CUSTOM_FONT = new StringSetting("morphe_music_lyrics_custom_font", "", false, parent(LYRICS_ENABLED));
     /** Remembered state for showing or hiding footer branding inside the Share Lyrics editor. */

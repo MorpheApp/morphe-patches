@@ -3757,6 +3757,7 @@ public final class LyricsPanelView extends FrameLayout
                 + '|' + Settings.LYRICS_RUBY_LANGUAGE.get()
                 + '|' + Settings.LYRICS_ALLOW_TRANSLITERATION.get()
                 + '|' + Settings.LYRICS_JAPANESE_DICT_ENGINE.get()
+                + '|' + Settings.LYRICS_CLDR_READING_STYLE.get()
                 + '|' + RubyGenerator.activeJapaneseDictionaryName()
                 + '|' + RimeDictionaryStore.isActive()
                 + '|' + RimeDictionaryStore.isReady()

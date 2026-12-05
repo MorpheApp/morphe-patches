@@ -39,6 +39,7 @@ import java.util.Set;
 import app.morphe.extension.music.patches.lyrics.model.LyricsLine;
 import app.morphe.extension.music.patches.lyrics.derive.LyricsTuningConfig;
 import app.morphe.extension.music.patches.lyrics.romanizers.ScriptDetector;
+import app.morphe.extension.music.patches.lyrics.romanizers.ThaiCharacterCluster;
 import app.morphe.extension.music.settings.Settings;
 import app.morphe.extension.shared.Utils;
 
@@ -625,6 +626,20 @@ public final class WordAnimationUtils {
                 || ((int) c >= 0xAC00 && (int) c <= 0xD7AF);
     }
 
+    /**
+     * {@return true when {@code offset} is a legal wrap point inside a Thai run: both sides are
+     * Thai and the offset is a Thai character cluster boundary, so a vowel/tone sign never gets
+     * separated from its base consonant. Non-Thai offsets return false without allocating.
+     */
+    private static boolean isThaiClusterBoundary(String text, int offset) {
+        if (offset <= 0 || offset >= text.length()) return false;
+        if (!ScriptDetector.isThai(text.charAt(offset - 1))
+                || !ScriptDetector.isThai(text.charAt(offset))) {
+            return false;
+        }
+        return ThaiCharacterCluster.endPositions(text).contains(offset);
+    }
+
     public static boolean isProhibitedLineStart(char c) {
         return switch (c) {
             case '、', '。', '！', '？', ')', ']', '}', '”', '’', '…', '—', '）', '】', '』', '」', '≫',
@@ -641,17 +656,19 @@ public final class WordAnimationUtils {
         Character at = (rawBreakAt >= 0 && rawBreakAt < mainText.length())
                 ? mainText.charAt(rawBreakAt) : null;
 
+        boolean atThaiBoundary = at != null && isThaiClusterBoundary(mainText, rawBreakAt);
         boolean atCjkBoundary =
                 (before == null || before == ' ' || isCJKChar(before))
                         && (at == null || at == ' ' || isCJKChar(at) || (before != null && isCJKChar(before)));
 
         int candidate = rawBreakAt;
-        if (!atCjkBoundary) {
+        if (!atCjkBoundary && !atThaiBoundary) {
             int i = rawBreakAt;
             do {
                 char c = mainText.charAt(i - 1);
                 Character next = (i < mainText.length()) ? mainText.charAt(i) : null;
-                if (c == ' ' || isCJKChar(c) || (next != null && isCJKChar(next))) {
+                if (c == ' ' || isCJKChar(c) || (next != null && isCJKChar(next))
+                        || isThaiClusterBoundary(mainText, i)) {
                     candidate = i;
                     break;
                 }
@@ -666,7 +683,8 @@ public final class WordAnimationUtils {
             do {
                 candidate--;
             } while (candidate > lineStartOffset
-                    && !(mainText.charAt(candidate - 1) == ' ' || isCJKChar(mainText.charAt(candidate - 1))));
+                    && !(mainText.charAt(candidate - 1) == ' ' || isCJKChar(mainText.charAt(candidate - 1))
+                    || isThaiClusterBoundary(mainText, candidate)));
         }
 
         return (candidate > lineStartOffset) ? candidate : null;

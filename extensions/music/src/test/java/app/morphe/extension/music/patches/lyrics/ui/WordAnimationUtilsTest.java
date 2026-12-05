@@ -32,6 +32,42 @@ public class WordAnimationUtilsTest {
     }
 
     @Test
+    public void thaiBreakFallsOnCharacterClusterBoundary() {
+        // Thai has no spaces, so the wrap finder must accept a TCC boundary as a legal line break;
+        // otherwise no break is inserted and the expanded romaji runs off the right edge.
+        String text = "สวัสดีภาษาไทย";
+        java.util.Set<Integer> ends = app.morphe.extension.music.patches.lyrics.romanizers.ThaiCharacterCluster
+                .endPositions(text);
+        Integer brk = WordAnimationUtils.findSafeBreakOffsetOrNull(text, 4, 0);
+        Assert.assertNotNull(brk);
+        Assert.assertTrue(brk > 0);
+        Assert.assertTrue("break must land on a TCC boundary, not inside a vowel/tone cluster",
+                ends.contains(brk));
+    }
+
+    @Test
+    public void thaiBreakWalksBackToPreviousClusterBoundary() {
+        // A raw break at a non-boundary must move back to the nearest legal Thai boundary.
+        String text = "กรุงเทพมหานคร";
+        java.util.Set<Integer> ends = app.morphe.extension.music.patches.lyrics.romanizers.ThaiCharacterCluster
+                .endPositions(text);
+        Integer brk = WordAnimationUtils.findSafeBreakOffsetOrNull(text, 3, 0);
+        Assert.assertNotNull(brk);
+        Assert.assertTrue(brk > 0);
+        Assert.assertTrue(ends.contains(brk));
+    }
+
+    @Test
+    public void cjkAndSpaceBreaksAreUnchanged() {
+        Integer cjk = WordAnimationUtils.findSafeBreakOffsetOrNull("你好世界", 2, 0);
+        Assert.assertNotNull(cjk);
+        Assert.assertEquals(Integer.valueOf(2), cjk);
+        Integer spaced = WordAnimationUtils.findSafeBreakOffsetOrNull("hello world", 6, 0);
+        Assert.assertNotNull(spaced);
+        Assert.assertEquals(Integer.valueOf(6), spaced);
+    }
+
+    @Test
     public void shapingWordRangesKeepDifferentWordGroupsSeparate() {
         // Thai syllables are written without spaces, so a shaping pass that only looked at
         // whitespace used to merge them and erase their ICU word ids.
