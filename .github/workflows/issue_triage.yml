@@ -35,13 +35,25 @@ jobs:
           sparse-checkout-cone-mode: false
           persist-credentials: false
 
+      # Deleting issues needs the Administration permission, which the workflow token cannot have.
+      # The Morphe app deletes them, so the deletion is not shown as done by a maintainer.
+      # If the token cannot be created, issues are closed with the workflow token instead.
+      - name: Generate issue delete token
+        id: app-token
+        continue-on-error: true
+        uses: actions/create-github-app-token@v3
+        with:
+          client-id: ${{ vars.MORPHE_AAMATT_APP_ID }}
+          private-key: ${{ secrets.WEBSITE_DISPATCH_TOKEN }}
+          permission-administration: write
+          permission-issues: write
+
       - name: Delete issues not created with a form
         id: check
         uses: actions/github-script@v9
         env:
-          # Deleting issues needs a token from an account with admin access to the repository.
-          # It is only used for deleting. Without it, issues are closed instead.
-          ISSUE_ADMIN_TOKEN: ${{ secrets.ISSUE_ADMIN_TOKEN }}
+          # Only used for deleting. Without it, issues are closed instead.
+          ISSUE_ADMIN_TOKEN: ${{ steps.app-token.outputs.token }}
         with:
           script: |
             const run = require('./.github/scripts/issue-triage/check-template.js');
@@ -97,6 +109,19 @@ jobs:
           sparse-checkout-cone-mode: false
           persist-credentials: false
 
+      # Deleting issues needs the Administration permission, which the workflow token cannot have.
+      # The Morphe app deletes them, so the deletion is not shown as done by a maintainer.
+      # If the token cannot be created, issues are closed with the workflow token instead.
+      - name: Generate issue delete token
+        id: app-token
+        continue-on-error: true
+        uses: actions/create-github-app-token@v3
+        with:
+          client-id: ${{ vars.MORPHE_AAMATT_APP_ID }}
+          private-key: ${{ secrets.WEBSITE_DISPATCH_TOKEN }}
+          permission-administration: write
+          permission-issues: write
+
       - name: Apply triage
         uses: actions/github-script@v9
         env:
@@ -107,7 +132,7 @@ jobs:
           # Changes are only applied when this repository variable is "live".
           # Otherwise, the planned changes are only written to the job summary.
           TRIAGE_MODE: ${{ vars.ISSUE_TRIAGE_MODE }}
-          ISSUE_ADMIN_TOKEN: ${{ secrets.ISSUE_ADMIN_TOKEN }}
+          ISSUE_ADMIN_TOKEN: ${{ steps.app-token.outputs.token }}
         with:
           script: |
             const run = require('./.github/scripts/issue-triage/apply.js');
