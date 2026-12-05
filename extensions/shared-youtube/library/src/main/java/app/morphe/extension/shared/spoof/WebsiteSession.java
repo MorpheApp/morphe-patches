@@ -46,6 +46,7 @@ import java.nio.ByteBuffer;
 import java.util.ArrayDeque;
 import java.util.Arrays;
 import java.util.Collections;
+import java.util.Iterator;
 import java.util.Map;
 import java.util.Set;
 import java.util.concurrent.CompletableFuture;
@@ -215,7 +216,10 @@ public final class WebsiteSession {
     private static final long STARTED_FETCH_MAX_AGE_MILLISECONDS = 60 * 1000;
 
     /**
-     * Pages not used for this long are closed.
+     * Pages not used for this long are closed, unless the server has attested a stream of the page.
+     * The server does not attest most new pages, but once it has attested one, the videos loaded in its player
+     * are attested as well, and start at once, so that page is kept until a session of it fails,
+     * or its renderer is gone.
      */
     private static final long IDLE_CLOSE_MILLISECONDS = 5 * 60 * 1000;
 
@@ -694,7 +698,7 @@ public final class WebsiteSession {
 
     private static final Handler mainHandler = new Handler(Looper.getMainLooper());
 
-    private static final Runnable closeIdlePages = WebsiteSession::closeFreePages;
+    private static final Runnable closeIdlePages = WebsiteSession::closeUnattestedFreePages;
 
     /**
      * Pages that are open and not used.
@@ -1041,6 +1045,21 @@ public final class WebsiteSession {
     }
 
     /**
+     * Called when the server attests the stream of a session, so the page that made it is kept,
+     * see {@link #IDLE_CLOSE_MILLISECONDS}.
+     */
+    static void onSessionAttested(Session session) {
+        Utils.runOnMainThread(() -> {
+            Page page = session.page.get();
+            if (page != null && !page.attested) {
+                Logger.printDebug(() -> "Website session: the server attests the streams of "
+                        + page.logName() + ", the page is kept");
+                page.attested = true;
+            }
+        });
+    }
+
+    /**
      * Called when the server waits for the ads of the session of a stream before it sends any media,
      * so it did not honor the ad rule of the session. A page of the mobile website gives its session
      * without a media response, so this is how it finds that out.
@@ -1057,11 +1076,21 @@ public final class WebsiteSession {
      */
     private static Page takePage(ClientType client) {
         mainHandler.removeCallbacks(closeIdlePages);
-        Page page;
+        Page page = null;
         synchronized (freePages) {
-            // The renderer is shared by all pages, so pages that are not used can be gone as well.
-            while ((page = freePages.poll()) != null && page.rendererGone) {
-                page.close();
+            for (Iterator<Page> iterator = freePages.iterator(); iterator.hasNext(); ) {
+                Page free = iterator.next();
+                // The renderer is shared by all pages, so pages that are not used can be gone as well.
+                if (free.rendererGone) {
+                    iterator.remove();
+                    free.close();
+                } else if (page == null || (free.attested && !page.attested)) {
+                    // A page whose streams the server attests is used first.
+                    page = free;
+                }
+            }
+            if (page != null) {
+                freePages.remove(page);
             }
         }
         if (page == null) {
@@ -1126,6 +1155,22 @@ public final class WebsiteSession {
                 page.close();
             }
         });
+    }
+
+    /**
+     * Closes the pages that are not used, except those whose streams the server attests,
+     * see {@link #IDLE_CLOSE_MILLISECONDS}. Main thread only.
+     */
+    private static void closeUnattestedFreePages() {
+        synchronized (freePages) {
+            for (Iterator<Page> iterator = freePages.iterator(); iterator.hasNext(); ) {
+                Page page = iterator.next();
+                if (!page.attested || page.rendererGone) {
+                    iterator.remove();
+                    page.close();
+                }
+            }
+        }
     }
 
     /**
@@ -1436,6 +1481,12 @@ public final class WebsiteSession {
          * If the page has made a session, so its player can load the next video. Main thread only.
          */
         boolean madeSession;
+
+        /**
+         * If the server has attested a stream of a session of the page, see {@link #IDLE_CLOSE_MILLISECONDS}.
+         * Main thread only.
+         */
+        boolean attested;
 
         /**
          * If the stream of a session of the page could not be played, so the page is not used again.

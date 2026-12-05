@@ -283,6 +283,9 @@ public final class WebsiteStream {
         if (previous < 0 && !adsInSession) {
             WebsiteSession.onSessionStatus(session, status == STATUS_OK);
         }
+        if (status == STATUS_OK && previous != STATUS_OK) {
+            WebsiteSession.onSessionAttested(session);
+        }
         if (status == STATUS_ATTESTATION_REQUIRED) {
             onFailure("attestation required");
         } else if (status == STATUS_ATTESTATION_PENDING && previous < 0) {
