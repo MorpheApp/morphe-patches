@@ -335,6 +335,7 @@ public final class DualCaptionOverlay extends LinearLayout {
     /**
      * Drawing each language independently preserves per-paragraph wrapping and direction.
      */
+    @SuppressLint("ViewConstructor")
     static final class Part extends View {
         private final TextPaint paint = new TextPaint();
         private final Paint background = new Paint(Paint.ANTI_ALIAS_FLAG);
@@ -476,7 +477,8 @@ public final class DualCaptionOverlay extends LinearLayout {
         }
 
         @SuppressWarnings("deprecation")
-        @SuppressLint("WrongConstant")
+        // The layouts are built again only when the text or the width changes.
+        @SuppressLint({"WrongConstant", "DrawAllocation"})
         @Override
         protected void onMeasure(int widthSpec, int heightSpec) {
             final int width = Math.max(1, MeasureSpec.getSize(widthSpec) - Math.round(padding * 2));

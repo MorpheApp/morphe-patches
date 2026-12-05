@@ -11,6 +11,7 @@ package app.morphe.extension.youtube.settings.preference.captions;
 import static app.morphe.extension.shared.StringRef.str;
 import static app.morphe.extension.youtube.settings.preference.captions.CaptionEditorViews.*;
 
+import android.annotation.SuppressLint;
 import android.app.Activity;
 import android.content.res.Configuration;
 import android.graphics.Color;
@@ -686,6 +687,7 @@ public final class CaptionAppearanceActivity extends Activity {
     private static final class EdgeSample extends TextView {
         private final int effect;
         private final int edgeColor = 0xFF212121;
+        @SuppressLint("SetTextI18n")
         EdgeSample(Activity context, int effect) {
             super(context);
             this.effect = effect;

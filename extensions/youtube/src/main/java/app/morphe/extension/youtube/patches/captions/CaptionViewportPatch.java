@@ -402,7 +402,7 @@ public final class CaptionViewportPatch {
     }
 
     private static boolean isCaptionPictureInPicture() {
-        if (!Settings.CAPTIONS_IN_PIP.get() || Build.VERSION.SDK_INT < Build.VERSION_CODES.O) return false;
+        if (!Settings.CAPTIONS_IN_PIP.get()) return false;
         Activity activity = Utils.getActivity();
         return activity != null && activity.isInPictureInPictureMode();
     }

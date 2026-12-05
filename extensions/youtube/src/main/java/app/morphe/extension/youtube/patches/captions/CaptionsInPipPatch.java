@@ -8,7 +8,6 @@
 package app.morphe.extension.youtube.patches.captions;
 
 import android.app.Activity;
-import android.os.Build;
 import android.view.View;
 
 import androidx.annotation.Nullable;
@@ -47,8 +46,7 @@ public class CaptionsInPipPatch {
         boolean allowed = nativeAllowed;
         if (!allowed && PlayerType.getCurrent() == PlayerType.WATCH_WHILE_MINIMIZED) {
             Activity activity = Utils.getActivity();
-            allowed = Build.VERSION.SDK_INT < Build.VERSION_CODES.O
-                    || activity != null && !activity.isInPictureInPictureMode();
+            allowed = activity != null && !activity.isInPictureInPictureMode();
         }
         CaptionPlaybackTrace.miniplayerGate(overlay, nativeAllowed, allowed);
         return allowed;
