@@ -27,6 +27,7 @@ import java.nio.charset.StandardCharsets;
 import java.util.ArrayList;
 import java.util.Iterator;
 import java.util.List;
+import java.util.Locale;
 import java.util.Objects;
 import java.util.regex.Matcher;
 import java.util.regex.Pattern;
@@ -168,6 +169,8 @@ public final class OpenAIClient {
 
             {lines}""";
 
+    public static final String[] DEFAULT_REASONING_EFFORTS = {"low", "medium", "high", "xhigh"};
+
     private static final int CONNECT_TIMEOUT_MS = 10_000;
     private static final int READ_TIMEOUT_MS = 45_000;
     private static final int MAX_CHARS = 3000;
@@ -190,10 +193,48 @@ public final class OpenAIClient {
     private OpenAIClient() {
     }
 
+    public static boolean isGeminiMode() {
+        return Settings.LYRICS_AI_GEMINI_MODE.get();
+    }
+
+    public static String activeModel() {
+        return isGeminiMode()
+                ? GeminiClient.normalizeModel(Settings.LYRICS_AI_GEMINI_MODEL.get())
+                : Settings.LYRICS_AI_MODEL.get();
+    }
+
+    public static boolean supportsExtraHigh(@Nullable String model, @Nullable String[] endpointSupported) {
+        if (endpointSupported != null && endpointSupported.length > 0) {
+            for (String s : endpointSupported) {
+                if ("xhigh".equalsIgnoreCase(s)) {
+                    return true;
+                }
+            }
+            return false;
+        }
+        if (model == null) {
+            return false;
+        }
+        String lower = model.trim().toLowerCase(Locale.ROOT);
+        return lower.contains("hydrogen")
+                || lower.contains("neon")
+                || lower.contains("gpt-5")
+                || lower.contains("gpt-6")
+                || lower.contains("o3")
+                || lower.contains("o4")
+                || lower.contains("grok-4");
+    }
+
     /** Validates with the stored extra headers and body. */
     public static boolean validateConfig(String baseUrl, String apiToken, String model) {
+        if (isGeminiMode()) {
+            return GeminiClient.validateConfig(
+                    Settings.LYRICS_AI_GEMINI_API_TOKEN.get(),
+                    Settings.LYRICS_AI_GEMINI_MODEL.get());
+        }
         return validationError(baseUrl, apiToken, model,
-                Settings.LYRICS_AI_EXTRA_HEADERS.get(), Settings.LYRICS_AI_EXTRA_BODY.get()) == null;
+                Settings.LYRICS_AI_EXTRA_HEADERS.get(), Settings.LYRICS_AI_EXTRA_BODY.get(),
+                reasoningEffort()) == null;
     }
 
     /**
@@ -205,16 +246,47 @@ public final class OpenAIClient {
     @Nullable
     public static String validationError(String baseUrl, String apiToken, String model,
                                          String extraHeaders, String extraBody) {
+        return validationError(baseUrl, apiToken, model, extraHeaders, extraBody, reasoningEffort());
+    }
+
+    @Nullable
+    public static String validationError(String baseUrl, String apiToken, String model,
+                                         String extraHeaders, String extraBody,
+                                         String effort) {
         if (baseUrl == null || baseUrl.trim().isEmpty()
                 || model == null || model.trim().isEmpty()) {
             return str("morphe_music_lyrics_ai_config_status_invalid");
         }
+        String sentEffort = effort == null ? "" : effort.trim();
+        String firstError = sendValidation(baseUrl, apiToken, model, extraHeaders, extraBody, sentEffort);
+        if (firstError == null) {
+            return null;
+        }
+        if (!sentEffort.isEmpty() && isReasoningRejected(firstError)) {
+            if ("xhigh".equalsIgnoreCase(sentEffort)) {
+                String highError = sendValidation(baseUrl, apiToken, model, extraHeaders, extraBody, "high");
+                if (highError == null) {
+                    return null;
+                }
+            }
+            String noEffortError = sendValidation(baseUrl, apiToken, model, extraHeaders, extraBody, "");
+            if (noEffortError == null) {
+                return null;
+            }
+            return noEffortError;
+        }
+        return firstError;
+    }
+
+    @Nullable
+    private static String sendValidation(String baseUrl, String apiToken, String model,
+                                         String extraHeaders, String extraBody, String effort) {
         HttpURLConnection conn = null;
         try {
             // The body the feature sends, so a parameter the model refuses fails here and not
             // at playback. A token limit is left out for the same reason: reasoning models
             // refuse max_tokens, and the feature never sends it.
-            JSONObject body = chatBody(model, "hi", extraBody);
+            JSONObject body = chatBody(model, "hi", extraBody, effort);
 
             conn = (HttpURLConnection) new URL(chatUrl(baseUrl)).openConnection();
             conn.setRequestMethod("POST");
@@ -250,6 +322,18 @@ public final class OpenAIClient {
                 conn.disconnect();
             }
         }
+    }
+
+    private static boolean isReasoningRejected(@Nullable String errorText) {
+        if (errorText == null) {
+            return false;
+        }
+        String lower = errorText.toLowerCase(Locale.ROOT);
+        return lower.contains("reasoning")
+                || lower.contains("xhigh")
+                || lower.contains("unsupported")
+                || lower.contains("unknown field")
+                || lower.contains("extra inputs are not permitted");
     }
 
     public static String[] fetchReasoningEfforts(String baseUrl, String apiToken, String model) {
@@ -536,13 +620,12 @@ public final class OpenAIClient {
     }
 
     /** The chat request body, shared by the feature and the connection test. */
-    private static JSONObject chatBody(String model, String userPrompt, String extraBody)
-            throws JSONException {
+    private static JSONObject chatBody(String model, String userPrompt,
+                                       String extraBody, String effort) throws JSONException {
         JSONObject body = new JSONObject();
         body.put("model", model);
-        final String effort = reasoningEffort();
-        if (!effort.isEmpty()) {
-            body.put("reasoning_effort", effort);
+        if (effort != null && !effort.trim().isEmpty()) {
+            body.put("reasoning_effort", effort.trim());
         }
 
         JSONArray messages = new JSONArray();
@@ -559,41 +642,63 @@ public final class OpenAIClient {
     @Nullable
     static String request(String baseUrl, String apiToken, String model,
                           String userPrompt) {
+        if (isGeminiMode()) {
+            return GeminiClient.request(
+                    Settings.LYRICS_AI_GEMINI_API_TOKEN.get(),
+                    Settings.LYRICS_AI_GEMINI_MODEL.get(),
+                    userPrompt);
+        }
+        final String effort = reasoningEffort();
+        String response = executeChatRequest(baseUrl, apiToken, model, userPrompt, effort);
+        if (response == null && !effort.isEmpty()) {
+            if ("xhigh".equalsIgnoreCase(effort)) {
+                response = executeChatRequest(baseUrl, apiToken, model, userPrompt, "high");
+            }
+            if (response == null) {
+                response = executeChatRequest(baseUrl, apiToken, model, userPrompt, "");
+            }
+        }
+        return response;
+    }
+
+    @Nullable
+    private static String executeChatRequest(String baseUrl, String apiToken, String model,
+                                             String userPrompt, String effort) {
+        HttpURLConnection conn = null;
         try {
-            JSONObject body = chatBody(model, userPrompt, Settings.LYRICS_AI_EXTRA_BODY.get());
+            JSONObject body = chatBody(model, userPrompt, Settings.LYRICS_AI_EXTRA_BODY.get(), effort);
 
             byte[] payload = body.toString().getBytes(StandardCharsets.UTF_8);
 
             URL url = new URL(chatUrl(baseUrl));
-            HttpURLConnection conn = (HttpURLConnection) url.openConnection();
-            try {
-                conn.setRequestMethod("POST");
-                conn.setConnectTimeout(CONNECT_TIMEOUT_MS);
-                conn.setReadTimeout(READ_TIMEOUT_MS);
-                conn.setRequestProperty("Content-Type", "application/json");
-                if (apiToken != null && !apiToken.isEmpty()) {
-                    conn.setRequestProperty("Authorization", "Bearer " + apiToken);
-                }
-                applyExtraHeaders(conn, Settings.LYRICS_AI_EXTRA_HEADERS.get());
-                conn.setDoOutput(true);
-
-                try (OutputStream os = conn.getOutputStream()) {
-                    os.write(payload);
-                }
-
-                int code = conn.getResponseCode();
-                if (code != 200) {
-                    conn.disconnect();
-                    return null;
-                }
-
-                return parseContentFromChoices(readResponse(conn));
-            } finally {
-                conn.disconnect();
+            conn = (HttpURLConnection) url.openConnection();
+            conn.setRequestMethod("POST");
+            conn.setConnectTimeout(CONNECT_TIMEOUT_MS);
+            conn.setReadTimeout(READ_TIMEOUT_MS);
+            conn.setRequestProperty("Content-Type", "application/json");
+            if (apiToken != null && !apiToken.isEmpty()) {
+                conn.setRequestProperty("Authorization", "Bearer " + apiToken);
             }
+            applyExtraHeaders(conn, Settings.LYRICS_AI_EXTRA_HEADERS.get());
+            conn.setDoOutput(true);
+
+            try (OutputStream os = conn.getOutputStream()) {
+                os.write(payload);
+            }
+
+            int code = conn.getResponseCode();
+            if (code != 200) {
+                return null;
+            }
+
+            return parseContentFromChoices(readResponse(conn));
         } catch (Exception e) {
             Logger.printDebug(() -> "OpenAI request failed", e);
             return null;
+        } finally {
+            if (conn != null) {
+                conn.disconnect();
+            }
         }
     }
 
@@ -602,7 +707,7 @@ public final class OpenAIClient {
      * endpoints answer {"error": {"message": ...}}, Gemini wraps that in an array, and some
      * services put a plain message at the top level.
      */
-    private static String errorMessage(int code, String body) {
+    static String errorMessage(int code, String body) {
         final String fallback = "HTTP " + code;
         if (body.trim().isEmpty()) {
             return fallback;
@@ -631,7 +736,7 @@ public final class OpenAIClient {
     }
 
     /** The error body of a failed request, or empty when there is none. */
-    private static String readErrorBody(HttpURLConnection conn) {
+    static String readErrorBody(HttpURLConnection conn) {
         final InputStream stream = conn.getErrorStream();
         if (stream == null) {
             return "";
