@@ -373,7 +373,7 @@ final class AnimatedArtworkView extends TextureView
 
     /**
      * Scales the video to fill the view, like the center crop of the player artwork.
-     * A player background is fit into the view instead, to show all of the video.
+     * Canvas backgrounds may be cropped at the edges when their aspect ratio differs from the player.
      */
     private void applyCenterCrop() {
         final int width = getWidth();
@@ -382,9 +382,7 @@ final class AnimatedArtworkView extends TextureView
 
         final float widthScale = (float) width / videoWidth;
         final float heightScale = (float) height / videoHeight;
-        final float scale = playerBackground
-                ? Math.min(widthScale, heightScale)
-                : Math.max(widthScale, heightScale);
+        final float scale = Math.max(widthScale, heightScale);
         Matrix matrix = new Matrix();
         matrix.setScale(videoWidth * scale / width, videoHeight * scale / height, width / 2f, height / 2f);
         setTransform(matrix);
