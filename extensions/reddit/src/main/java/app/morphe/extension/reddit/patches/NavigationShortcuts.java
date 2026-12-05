@@ -38,6 +38,7 @@ public final class NavigationShortcuts {
     public static final String FAVORITE_ID = "ShortcutFavorite";
     public static final String CUSTOM_FEED_ID = "ShortcutCustomFeed";
     private static final String MORPHE_ID = "ShortcutMorphe";
+    private static final String SAVED_ID = "ShortcutSaved";
 
     /**
      * Compose group key of the first shortcut icon. Each shortcut adds its index.
@@ -110,6 +111,12 @@ public final class NavigationShortcuts {
                     "morphe_navigation_bar_shortcut_popular_editor",
                     "popular",
                     "reddit://reddit/r/popular"),
+            new Shortcut(SAVED_ID,
+                    "morphe_navigation_bar_shortcut_saved",
+                    "morphe_navigation_bar_shortcut_saved_editor",
+                    "save",
+                    null,
+                    "com.reddit.profile.ui.screens.detail.ProfileDetailsScreen"),
             new Shortcut("ShortcutDrafts",
                     "morphe_navigation_bar_shortcut_drafts",
                     "morphe_navigation_bar_shortcut_drafts",
@@ -244,6 +251,13 @@ public final class NavigationShortcuts {
 
         if (MORPHE_ID.equals(shortcut.id)) {
             RedditActivityHook.openSettings();
+            return true;
+        }
+        if (SAVED_ID.equals(shortcut.id)) {
+            NavigationShortcutHighlight.expectPage(shortcut.labelId, shortcut.screenClasses);
+            if (!HideNavigationButtonsPatch.openProfileScreen("SAVED")) {
+                NavigationShortcutHighlight.expectPage(shortcut.labelId, new String[0]);
+            }
             return true;
         }
 
