@@ -9,7 +9,7 @@ dependencies {
 
 configure<ApplicationExtension> {
     namespace = "app.morphe.extension"
-    compileSdk = 36
+    compileSdk = 37
 
     defaultConfig {
         minSdk = 26
