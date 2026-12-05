@@ -14,6 +14,8 @@ import android.os.Build;
 import android.os.Handler;
 import android.os.Looper;
 
+import androidx.annotation.Nullable;
+
 import com.google.common.util.concurrent.ListenableFuture;
 import com.google.mlkit.common.internal.CommonComponentRegistrar;
 import com.google.mlkit.common.sdkinternal.MlKitContext;
@@ -76,7 +78,9 @@ final class AssistantModel {
 
     private static final Handler MAIN_HANDLER = new Handler(Looper.getMainLooper());
 
+    @Nullable
     private static GenerativeModel generativeModel;
+    @Nullable
     private static GenerativeModelFutures modelFutures;
     private static boolean mlKitInitialized;
     private static boolean downloadInProgress;
@@ -292,47 +296,32 @@ final class AssistantModel {
     }
 
     static void generateSteady(Context context, String prompt, TextReplyListener listener) {
-        if (modelFutures == null) {
-            listener.onError();
-            return;
-        }
-        try {
-            GenerateContentRequest.Builder builder =
-                    GenerateContentRequest.Companion.builder(new TextPart(prompt));
-            builder.setTemperature(STEADY_TEMPERATURE);
-            ListenableFuture<GenerateContentResponse> future =
-                    modelFutures.generateContent(builder.build());
-            future.addListener(() -> {
-                String text;
-                try {
-                    text = extractResponseText(future.get());
-                } catch (Throwable ex) {
-                    Logger.printException(() -> "generateContent failure", ex);
-                    listener.onError();
-                    return;
-                }
-                listener.onReply(text);
-            }, mainExecutor(context));
-        } catch (Throwable ex) {
-            Logger.printException(() -> "generateContent failure", ex);
-            listener.onError();
-        }
+        GenerateContentRequest.Builder builder =
+                GenerateContentRequest.Companion.builder(new TextPart(prompt));
+        builder.setTemperature(STEADY_TEMPERATURE);
+        generate(context, builder, listener);
     }
 
     static void generateQuip(Context context, String prompt, TextReplyListener listener) {
-        if (modelFutures == null) {
+        GenerateContentRequest.Builder builder =
+                GenerateContentRequest.Companion.builder(new TextPart(prompt));
+        builder.setTemperature(QUIP_TEMPERATURE);
+        builder.setTopK(QUIP_TOP_K);
+        builder.setSeed(QUIP_RANDOM.nextInt());
+        builder.setMaxOutputTokens(QUIP_MAX_OUTPUT_TOKENS);
+        generate(context, builder, listener);
+    }
+
+    private static void generate(Context context, GenerateContentRequest.Builder builder,
+                                 TextReplyListener listener) {
+        GenerativeModelFutures futures = modelFutures;
+        if (futures == null) {
             listener.onError();
             return;
         }
         try {
-            GenerateContentRequest.Builder builder =
-                    GenerateContentRequest.Companion.builder(new TextPart(prompt));
-            builder.setTemperature(QUIP_TEMPERATURE);
-            builder.setTopK(QUIP_TOP_K);
-            builder.setSeed(QUIP_RANDOM.nextInt());
-            builder.setMaxOutputTokens(QUIP_MAX_OUTPUT_TOKENS);
             ListenableFuture<GenerateContentResponse> future =
-                    modelFutures.generateContent(builder.build());
+                    futures.generateContent(builder.build());
             future.addListener(() -> {
                 String text;
                 try {
@@ -451,7 +440,7 @@ final class AssistantModel {
         String stripped = firstLine
                 .replaceFirst("(?i)^Request:.*?->\\s*", "")
                 .replaceFirst("(?i)^Line:\\s*", "")
-                .replaceFirst("^.*?(?:->|\u2192)\\s*", "")
+                .replaceFirst("^.*?(?:->|→)\\s*", "")
                 .replaceFirst("(?i)^Line:\\s*", "");
         String quip = cleanQuip(stripped);
         return isRejectedQuip(quip, rejectRepeats) ? "" : quip;
@@ -491,7 +480,7 @@ final class AssistantModel {
         if (s.length() > MAX_QUIP_LENGTH) {
             int space = s.lastIndexOf(' ', MAX_QUIP_LENGTH - 1);
             int cut = space > 0 ? space : MAX_QUIP_LENGTH - 1;
-            s = s.substring(0, cut).trim() + "\u2026";
+            s = s.substring(0, cut).trim() + "…";
         }
         return s;
     }

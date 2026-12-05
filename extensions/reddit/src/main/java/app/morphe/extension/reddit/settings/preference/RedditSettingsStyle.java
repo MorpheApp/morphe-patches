@@ -884,7 +884,7 @@ public final class RedditSettingsStyle {
     private static final float CHECK_STROKE_WIDTH = dpToPx(1.08f);
 
     // Toggle colors of the app if available, otherwise of the active palette.
-    public static int trackCheckedColor() {
+    private static int trackCheckedColor() {
         AppToggleColors app = appToggleColors();
         return app != null ? app.trackChecked : palette().trackChecked;
     }

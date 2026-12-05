@@ -30,5 +30,7 @@ dependencies {
     }
     compileOnly(libs.annotation)
     compileOnly(project(":extensions:shared:library"))
+    // Only for ToolbarSettingsAssistantHost, which only the YouTube and YouTube Music hosts use.
+    compileOnly(project(":extensions:shared-youtube:library"))
     compileOnly(libs.morphe.extensions.library)
 }

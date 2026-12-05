@@ -69,6 +69,7 @@ public final class SettingsAssistant {
     private static final int LOCAL_SEARCH_MORE_RESULTS = 5;
 
     private static int activeRequestId;
+    @Nullable
     private static AssistantUi currentUi;
 
     private static final class AssistantUi {
@@ -81,6 +82,7 @@ public final class SettingsAssistant {
         final ProgressBar progressBar;
         final LinearLayout resultsContainer;
         List<SettingEntry> entries;
+        @Nullable
         AssistantResultsAdapter adapter;
         SharedPreferences.OnSharedPreferenceChangeListener preferenceListener;
 
@@ -766,13 +768,12 @@ public final class SettingsAssistant {
                 // Every query has a closest setting, so a weak match with no keyword or app word
                 // is taken as a request that has nothing to do with the app.
                 boolean weak = hits.isEmpty() || hits.get(0).score < LOCAL_SEARCH_MIN_SCORE;
+                setLoading(ui, false);
                 if (closest.isEmpty() || (weak && scored.isEmpty()
                         && !AssistantKeywords.hasAppWord(host, query))) {
-                    setLoading(ui, false);
                     renderOffTopic(ui, AssistantModel.pickCannedQuip(host.getAppName(), query));
                     return;
                 }
-                setLoading(ui, false);
                 int split = Math.min(AssistantKeywords.MAX_RESULTS, closest.size());
                 List<MatchResult> top = AssistantKeywords.addLinkedSettings(
                         ui.entries, closest.subList(0, split));

@@ -9,6 +9,8 @@ package app.morphe.extension.assistant;
 
 import static app.morphe.extension.shared.StringRef.str;
 
+import androidx.annotation.Nullable;
+
 import java.util.ArrayList;
 import java.util.Arrays;
 import java.util.Collections;
@@ -64,10 +66,19 @@ final class AssistantKeywords {
             "layout", "colour", "color"
     };
 
+    /**
+     * Matches autoplay requests to video settings in keyword search. Not used as synonyms for
+     * the search model, as it would make every setting that mentions videos look like an
+     * autoplay setting.
+     */
+    private static final String[] AUTOPLAY_GROUP = {
+            "autoplay", "auto play", "plays automatically", "playback", "video", "videos"
+    };
+
     private static final String[][] CONCEPT_GROUPS = {
             {"transparent", "transparency", "see through", "seethrough", "translucent", "clear", "opacity", "opaque", "solid"},
             {"bottom bar", "toolbar", "tab bar", "navbar", "nav", "navigation", "dock", "navigation bar"},
-            {"autoplay", "auto play", "plays automatically", "playback", "video", "videos"},
+            AUTOPLAY_GROUP,
             {"blur", "blurry", "frosted", "glass"},
             {"hide", "remove", "disable", "turn off", "get rid"},
             {"bigger", "larger", "smaller", "size", "height", "width", "font", "text size"},
@@ -82,9 +93,10 @@ final class AssistantKeywords {
 
     static final class MatchResult {
         final SettingEntry entry;
+        @Nullable
         final String reason;
 
-        MatchResult(SettingEntry entry, String reason) {
+        MatchResult(SettingEntry entry, @Nullable String reason) {
             this.entry = entry;
             this.reason = reason;
         }
@@ -469,37 +481,27 @@ final class AssistantKeywords {
     }
 
     private static String buildSecondaryText(SettingEntry entry) {
-        StringBuilder sb = new StringBuilder();
-        if (!entry.allSummaryText.isEmpty()) {
-            sb.append(entry.allSummaryText);
-        }
-        if (entry.choiceLabels != null) {
-            for (String choiceLabel : entry.choiceLabels) {
-                if (choiceLabel != null && !choiceLabel.isEmpty()) {
-                    if (sb.length() > 0) {
-                        sb.append('\n');
-                    }
-                    sb.append(choiceLabel);
-                }
-            }
-        }
-        // Setting keys use words the titles may not, such as "splash" for the startup animation.
-        // The settings search matches them too.
-        String keyWords = keyToWords(entry.key);
-        if (!keyWords.isEmpty()) {
-            if (sb.length() > 0) {
-                sb.append('\n');
-            }
-            sb.append(keyWords);
-        }
-        return normalizeText(sb.toString());
+        return normalizeText(String.join("\n", collectDescriptionParts(entry)));
     }
 
     /**
      * @return The text the search model reads besides the title: summaries, choices, the words
-     * of the key and the page the setting is on.
+     * of the key, the page the setting is on and synonyms of the words it uses.
      */
     static String buildSearchText(SettingEntry entry) {
+        List<String> parts = collectDescriptionParts(entry);
+        if (!entry.pagePath.isEmpty()) {
+            parts.add(entry.pagePath);
+        }
+        String text = String.join(". ", parts);
+        String synonyms = buildSynonymText(entry.title + " " + text);
+        return synonyms.isEmpty() ? text : text + ". " + synonyms;
+    }
+
+    /**
+     * @return Summaries, choice labels and the words of the key.
+     */
+    private static List<String> collectDescriptionParts(SettingEntry entry) {
         List<String> parts = new ArrayList<>();
         if (!entry.allSummaryText.isEmpty()) {
             parts.add(entry.allSummaryText);
@@ -511,16 +513,13 @@ final class AssistantKeywords {
                 }
             }
         }
+        // Setting keys use words the titles may not, such as "splash" for the startup animation.
+        // The settings search matches them too.
         String keyWords = keyToWords(entry.key);
         if (!keyWords.isEmpty()) {
             parts.add(keyWords);
         }
-        if (entry.pagePath != null && !entry.pagePath.isEmpty()) {
-            parts.add(entry.pagePath);
-        }
-        String text = String.join(". ", parts);
-        String synonyms = buildSynonymText(entry.title + " " + text);
-        return synonyms.isEmpty() ? text : text + ". " + synonyms;
+        return parts;
     }
 
     /**
@@ -531,6 +530,9 @@ final class AssistantKeywords {
         String normalized = normalizeText(text);
         Set<String> extra = new LinkedHashSet<>();
         for (String[] group : CONCEPT_GROUPS) {
+            if (group == AUTOPLAY_GROUP) {
+                continue;
+            }
             boolean mentioned = false;
             for (String term : group) {
                 if (matchesWholeTerm(normalized, term)) {

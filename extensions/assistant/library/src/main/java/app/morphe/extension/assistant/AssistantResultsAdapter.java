@@ -124,8 +124,8 @@ final class AssistantResultsAdapter extends SearchResultsAdapter {
         }
 
         breadcrumb.setVisibility(View.VISIBLE);
-        String displayPath = navPath.replace(" > ", " \u203A ");
-        breadcrumb.setText(displayPath + " \u203A");
+        String displayPath = navPath.replace(" > ", " › ");
+        breadcrumb.setText(displayPath + " ›");
         int accent = host.getAccentColor();
         if (accent != 0) {
             breadcrumb.setTextColor(accent);

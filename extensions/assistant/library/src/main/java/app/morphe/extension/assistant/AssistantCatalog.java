@@ -13,6 +13,8 @@ import android.preference.ListPreference;
 import android.preference.Preference;
 import android.preference.TwoStatePreference;
 
+import androidx.annotation.Nullable;
+
 import java.util.ArrayList;
 import java.util.Collections;
 import java.util.HashMap;
@@ -43,14 +45,18 @@ final class AssistantCatalog {
         final String summary;
         final String allSummaryText;
         final String pageId;
+        @Nullable
         final String groupId;
         final String pagePath;
         final Set<String> screenKeys;
+        @Nullable
         final String[] choiceLabels;
         final String currentValue;
         final String optionsText;
+        @Nullable
         final String parentKey;
         final String how;
+        @Nullable
         String parentTitle;
 
         SettingEntry(
@@ -193,10 +199,10 @@ final class AssistantCatalog {
             if (config != null) {
                 currentValue = SeekBarPreference.formatLabel(intSetting.get(), config);
                 if (config.divisor() == 1 && config.minLabel() == null && config.maxLabel() == null) {
-                    optionsText = config.min() + "\u2013" + config.max() + sanitizeField(config.unit());
+                    optionsText = config.min() + "–" + config.max() + sanitizeField(config.unit());
                 } else {
                     optionsText = sanitizeField(SeekBarPreference.formatLabel(config.min(), config))
-                            + "\u2013"
+                            + "–"
                             + sanitizeField(SeekBarPreference.formatLabel(config.max(), config));
                 }
             }
@@ -321,32 +327,38 @@ final class AssistantCatalog {
         return sb.toString();
     }
 
+    /**
+     * Drops titles from the end of the longest lists until the page map fits the cap.
+     */
     private static void trimPageMapToCap(
             List<String> ids,
             Map<String, String> pageLabels,
             List<List<String>> titleLists,
             boolean[] truncated) {
-        while (computePageMapLength(ids, pageLabels, titleLists, truncated) > MAX_PAGE_MAP_CHARS) {
+        int count = ids.size();
+        int[] lineLengths = new int[count];
+        int total = Math.max(0, count - 1); // Line breaks.
+        for (int i = 0; i < count; i++) {
+            lineLengths[i] = getPageLineLength(ids, pageLabels, titleLists, truncated, i);
+            total += lineLengths[i];
+        }
+        while (total > MAX_PAGE_MAP_CHARS) {
             int bestIdx = -1;
             int maxCount = 1;
-            for (int i = 0; i < titleLists.size(); i++) {
-                int count = titleLists.get(i).size();
-                if (count > maxCount) {
-                    maxCount = count;
+            for (int i = 0; i < count; i++) {
+                int titleCount = titleLists.get(i).size();
+                if (titleCount > maxCount) {
+                    maxCount = titleCount;
                     bestIdx = i;
                 }
             }
             if (bestIdx < 0) {
-                // Fall back to dropping the sole title on the longest line if single-item lines still exceed cap.
+                // Lines with one title still exceed the cap, so drop the title of the longest.
                 int longestLineLen = -1;
-                for (int i = 0; i < titleLists.size(); i++) {
-                    if (!titleLists.get(i).isEmpty()) {
-                        StringBuilder line = new StringBuilder();
-                        appendPageLine(line, ids.get(i), pageLabels.get(ids.get(i)), titleLists.get(i), truncated[i]);
-                        if (line.length() > longestLineLen) {
-                            longestLineLen = line.length();
-                            bestIdx = i;
-                        }
+                for (int i = 0; i < count; i++) {
+                    if (!titleLists.get(i).isEmpty() && lineLengths[i] > longestLineLen) {
+                        longestLineLen = lineLengths[i];
+                        bestIdx = i;
                     }
                 }
             }
@@ -356,22 +368,22 @@ final class AssistantCatalog {
             List<String> list = titleLists.get(bestIdx);
             list.remove(list.size() - 1);
             truncated[bestIdx] = true;
+            int newLength = getPageLineLength(ids, pageLabels, titleLists, truncated, bestIdx);
+            total += newLength - lineLengths[bestIdx];
+            lineLengths[bestIdx] = newLength;
         }
     }
 
-    private static int computePageMapLength(
+    private static int getPageLineLength(
             List<String> ids,
             Map<String, String> pageLabels,
             List<List<String>> titleLists,
-            boolean[] truncated) {
-        StringBuilder sb = new StringBuilder();
-        for (int i = 0; i < ids.size(); i++) {
-            if (sb.length() > 0) {
-                sb.append('\n');
-            }
-            appendPageLine(sb, ids.get(i), pageLabels.get(ids.get(i)), titleLists.get(i), truncated[i]);
-        }
-        return sb.length();
+            boolean[] truncated,
+            int index) {
+        StringBuilder line = new StringBuilder();
+        String id = ids.get(index);
+        appendPageLine(line, id, pageLabels.get(id), titleLists.get(index), truncated[index]);
+        return line.length();
     }
 
     private static void appendPageLine(
@@ -380,10 +392,10 @@ final class AssistantCatalog {
         if (!titles.isEmpty()) {
             sb.append(String.join(", ", titles));
             if (isTruncated) {
-                sb.append(", \u2026");
+                sb.append(", …");
             }
         } else if (isTruncated) {
-            sb.append('\u2026');
+            sb.append('…');
         }
     }
 
@@ -457,7 +469,8 @@ final class AssistantCatalog {
         return linked;
     }
 
-    static SettingEntry findEntry(List<SettingEntry> entries, String key) {
+    @Nullable
+    static SettingEntry findEntry(List<SettingEntry> entries, @Nullable String key) {
         if (key == null) {
             return null;
         }
