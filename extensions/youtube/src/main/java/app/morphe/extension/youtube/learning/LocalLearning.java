@@ -86,6 +86,9 @@ public final class LocalLearning {
     static {
         if (ENABLED) {
             VideoState.getOnChange().addObserver(LocalLearning::videoStateChanged);
+            Logger.printDebug(() -> "Local learning enabled: hiding=" + Settings.LOCAL_LEARNING_HIDE_HOME.get()
+                    + " strictness=" + Settings.LOCAL_LEARNING_STRICTNESS.get()
+                    + " minVideos=" + Settings.LOCAL_LEARNING_MIN_VIDEOS.get());
         }
     }
 
@@ -214,6 +217,11 @@ public final class LocalLearning {
     private static final int SAVE_EVERY_OBSERVATIONS = 25;
     private static int unsavedObservations;
 
+    /** Debug-only counters so "ran, found nothing" is distinguishable from "never ran". */
+    private static int evaluations;
+    private static int hides;
+    private static final int EVALUATION_LOG_EVERY = 100;
+
     private static final class Decision {
         final boolean hide;
         final long expires;
@@ -237,32 +245,47 @@ public final class LocalLearning {
      * @param contextText The line below the title of a video, which shows the channel.
      */
     static boolean shouldHide(String title, String contextText) {
-        final long now = System.currentTimeMillis();
-        final String key = title + '\u0000' + contextText;
-        synchronized (LOCK) {
-            ensureLoaded();
-            final Decision cached = decisions.get(key);
-            if (cached != null && cached.expires > now) {
-                return cached.hide;
-            }
+        try {
+            final long now = System.currentTimeMillis();
+            final String key = title + '\u0000' + contextText;
+            synchronized (LOCK) {
+                ensureLoaded();
+                final Decision cached = decisions.get(key);
+                if (cached != null && cached.expires > now) {
+                    return cached.hide;
+                }
 
-            // First time this card is seen. Count its words so that words found in every title,
-            // in any language, stop counting as interests.
-            engine.observe(title);
-            final double score = engine.score(title, contextText, currentTimeBucket(), now);
-            // A blocked channel is hidden right away, with no minimum of watched videos.
-            final boolean hide = engine.isBlocked(contextText)
-                    || engine.shouldHide(score, Settings.LOCAL_LEARNING_STRICTNESS.get(),
-                    Settings.LOCAL_LEARNING_MIN_VIDEOS.get());
-            decisions.put(key, new Decision(hide, now + DECISION_TTL_MILLISECONDS));
-            if (hide) {
-                Logger.printDebug(() -> "Hid video, score: " + score + " title: " + title);
+                // First time this card is seen. Count its words so that words found in every title,
+                // in any language, stop counting as interests.
+                engine.observe(title);
+                final double score = engine.score(title, contextText, currentTimeBucket(), now);
+                // A blocked channel is hidden right away, with no minimum of watched videos.
+                final boolean hide = engine.isBlocked(contextText)
+                        || engine.shouldHide(score, Settings.LOCAL_LEARNING_STRICTNESS.get(),
+                        Settings.LOCAL_LEARNING_MIN_VIDEOS.get());
+                decisions.put(key, new Decision(hide, now + DECISION_TTL_MILLISECONDS));
+
+                evaluations++;
+                if (hide) {
+                    hides++;
+                    Logger.printDebug(() -> "Hid video, score: " + score + " title: " + title);
+                }
+                // Heartbeat so a working filter with nothing to hide is not mistaken for one that
+                // never ran. The per-card line stays on hides only; this is every EVALUATION_LOG_EVERY cards.
+                if (evaluations % EVALUATION_LOG_EVERY == 0) {
+                    Logger.printDebug(() -> "Local learning evaluated " + evaluations + " cards, hid " + hides);
+                }
+
+                if (++unsavedObservations >= SAVE_EVERY_OBSERVATIONS) {
+                    unsavedObservations = 0;
+                    scheduleSave();
+                }
+                return hide;
             }
-            if (++unsavedObservations >= SAVE_EVERY_OBSERVATIONS) {
-                unsavedObservations = 0;
-                scheduleSave();
-            }
-            return hide;
+        } catch (Exception ex) {
+            // Fail open: a scoring failure must show the card, never hide it.
+            Logger.printException(() -> "shouldHide failure", ex);
+            return false;
         }
     }
 
@@ -372,7 +395,8 @@ public final class LocalLearning {
     // region Persistence
 
     private static File getFile() {
-        return new File(Utils.getContext().getFilesDir(), FILE_NAME);
+        // noBackupFilesDir keeps the profile out of Auto Backup and device transfer.
+        return new File(Utils.getContext().getNoBackupFilesDir(), FILE_NAME);
     }
 
     /**
@@ -401,6 +425,9 @@ public final class LocalLearning {
             final String data = new String(Files.readAllBytes(file.toPath()), StandardCharsets.UTF_8);
             if (!engine.deserialize(data)) {
                 Logger.printException(() -> "Learning data is not valid and was reset");
+            } else {
+                Logger.printDebug(() -> "Learning data loaded: entries=" + engine.getEntryCount()
+                        + " events=" + engine.getEventCount());
             }
         } catch (IOException ex) {
             Logger.printException(() -> "Could not read learning data", ex);

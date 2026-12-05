@@ -52,16 +52,16 @@ public final class LocalLearningFilter extends BufferPhraseFilter {
         if (!LocalLearningAccess.isHidingEnabled()) {
             return false;
         }
-        // Must check player type first, as search bar can be active behind the player.
+        // Home feed only. The related videos below the player, search results and the other
+        // tabs are never touched, so the patch cannot hide something the user did not opt into.
         if (PlayerType.getCurrent().isMaximizedOrFullscreen()) {
-            return true; // Videos below the player are treated as the home feed.
+            return false;
         }
         if (NavigationBar.isSearchBarActive()) {
-            return false; // Search results are never hidden.
+            return false;
         }
-        NavigationBar.NavigationButton selected =
-                NavigationBar.NavigationButton.getSelectedNavigationButton(contextInterface);
-        return selected == null || selected == NavigationBar.NavigationButton.HOME;
+        return NavigationBar.NavigationButton.getSelectedNavigationButton(contextInterface)
+                == NavigationBar.NavigationButton.HOME;
     }
 
     @Nullable
@@ -87,10 +87,6 @@ public final class LocalLearningFilter extends BufferPhraseFilter {
                 LockupMetadataViewModel lockup = video.getLockupMetadata().getLockupMetadataViewModel();
                 title = metadata.getTitle().isEmpty() ? lockup.getTitle().getContent() : metadata.getTitle();
                 context = metadata.getByline() + ' ' + lockupText(lockup);
-            } else if (model.hasCompactVideoMetadataModel()) {
-                // Videos below the player.
-                title = model.getCompactVideoMetadataModel().getMetadata().getTitle();
-                context = "";
             } else if (model.getYoutubeModel().getViewModel().hasLockupViewModel()) {
                 // Card layout.
                 LockupViewModel lockupView = model.getYoutubeModel().getViewModel().getLockupViewModel();
@@ -108,7 +104,8 @@ public final class LocalLearningFilter extends BufferPhraseFilter {
                 return null;
             }
             return LocalLearningAccess.shouldHide(title, context) ? HIDDEN_MATCH : null;
-        } catch (IllegalArgumentException | InvalidProtocolBufferException ex) {
+        } catch (InvalidProtocolBufferException | RuntimeException ex) {
+            // Fail open: a parse failure shows the card.
             Logger.printException(() -> "matchBuffer failure", ex);
             return null;
         }
