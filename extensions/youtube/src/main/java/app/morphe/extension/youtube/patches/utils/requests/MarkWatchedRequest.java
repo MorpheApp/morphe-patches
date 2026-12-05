@@ -89,16 +89,22 @@ public final class MarkWatchedRequest {
                 return false;
             }
 
-            JSONObject playbackTracking = Requester.parseJSONObjectAndDisconnect(connection)
-                    .optJSONObject("playbackTracking");
+            JSONObject player = Requester.parseJSONObjectAndDisconnect(connection);
+            JSONObject playbackTracking = player.optJSONObject("playbackTracking");
             if (playbackTracking == null) {
                 Logger.printInfo(() -> "No playback tracking: " + videoId);
                 return false;
             }
 
+            // The report urls of some clients carry no length ('len'), and a report at its fallback
+            // left the video near its start in Continue watching.
+            final double videoLength = getVideoLength(player);
+            // Both reports belong to the same playback.
+            String cpn = createCpn();
+
             // The playback report starts the playback, the watch time report adds it to the watch history.
-            if (sendReport(getBaseUrl(playbackTracking, "videostatsPlaybackUrl"), false, authHeaders)
-                    && sendReport(getBaseUrl(playbackTracking, "videostatsWatchtimeUrl"), true, authHeaders)) {
+            if (sendReport(getBaseUrl(playbackTracking, "videostatsPlaybackUrl"), false, cpn, videoLength, authHeaders)
+                    && sendReport(getBaseUrl(playbackTracking, "videostatsWatchtimeUrl"), true, cpn, videoLength, authHeaders)) {
                 Logger.printDebug(() -> "Marked as watched: " + videoId);
                 return true;
             }
@@ -106,6 +112,22 @@ public final class MarkWatchedRequest {
             Logger.printInfo(() -> "Mark as watched failed: " + videoId, ex);
         }
         return false;
+    }
+
+    /**
+     * @return The length of the video in seconds, or 0 if unknown.
+     */
+    private static double getVideoLength(JSONObject player) {
+        JSONObject videoDetails = player.optJSONObject("videoDetails");
+        if (videoDetails == null) {
+            return 0;
+        }
+        try {
+            // A string in the response.
+            return Math.max(0, Double.parseDouble(videoDetails.optString("lengthSeconds", "0")));
+        } catch (NumberFormatException ex) {
+            return 0;
+        }
     }
 
     @Nullable
@@ -116,10 +138,12 @@ public final class MarkWatchedRequest {
 
     /**
      * @param isWatchTime If the report is the watch time report, which needs the watched range.
+     * @param cpn         The playback nonce, the same for both reports.
+     * @param videoLength The length of the video in seconds from the player response, or 0 if unknown.
      * @return If the report was sent.
      */
-    private static boolean sendReport(@Nullable String baseUrl, boolean isWatchTime,
-                                      Map<String, String> authHeaders) throws Exception {
+    private static boolean sendReport(@Nullable String baseUrl, boolean isWatchTime, String cpn,
+                                      double videoLength, Map<String, String> authHeaders) throws Exception {
         if (baseUrl == null || baseUrl.isEmpty()) {
             Logger.printInfo(() -> "No report url, watch time: " + isWatchTime);
             return false;
@@ -132,7 +156,7 @@ public final class MarkWatchedRequest {
         }
 
         // Right before the end of the video.
-        double length = 1.5;
+        double length = videoLength > 0 ? videoLength : 1.5;
         try {
             String lengthParameter = parameters.get("len");
             if (lengthParameter != null) {
@@ -140,10 +164,13 @@ public final class MarkWatchedRequest {
             }
         } catch (NumberFormatException ignored) {
         }
+        if (length <= 0) {
+            length = videoLength > 0 ? videoLength : 1.5;
+        }
         String position = String.valueOf(Math.max(0, length - 1));
 
         parameters.put("ver", "2");
-        parameters.put("cpn", createCpn());
+        parameters.put("cpn", cpn);
         parameters.put("cmt", position);
         // Otherwise the playback is reported as a Short.
         parameters.put("el", "detailpage");
