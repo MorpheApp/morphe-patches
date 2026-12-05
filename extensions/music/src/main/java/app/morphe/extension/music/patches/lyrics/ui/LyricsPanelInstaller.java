@@ -286,6 +286,7 @@ public final class LyricsPanelInstaller {
                 || Settings.LYRICS_ALLOW_TRANSLITERATION.key.equals(key)
                 || Settings.LYRICS_LOCAL_DICTIONARIES.key.equals(key)
                 || Settings.LYRICS_JAPANESE_DICT_ENGINE.key.equals(key)
+                || Settings.LYRICS_CLDR_READING_STYLE.key.equals(key)
                 || Settings.LYRICS_RIME_CUSTOM_DICTS.key.equals(key)
                 || Settings.LYRICS_RIME_BUILTIN_SELECTED.key.equals(key)
                 || Settings.LYRICS_DEEPL_API_KEY.key.equals(key)

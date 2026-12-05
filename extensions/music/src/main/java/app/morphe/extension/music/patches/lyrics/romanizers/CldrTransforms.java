@@ -49,6 +49,15 @@ final class CldrTransforms {
         STRIP_ACCENTS.put("arabic", Boolean.FALSE);
         STRIP_ACCENTS.put("amharic", Boolean.FALSE);
         STRIP_ACCENTS.put("syriac", Boolean.FALSE);
+        STRIP_ACCENTS.put("devanagari", Boolean.FALSE);
+        STRIP_ACCENTS.put("bengali", Boolean.FALSE);
+        STRIP_ACCENTS.put("gujarati", Boolean.FALSE);
+        STRIP_ACCENTS.put("gurmukhi", Boolean.FALSE);
+        STRIP_ACCENTS.put("kannada", Boolean.FALSE);
+        STRIP_ACCENTS.put("malayalam", Boolean.FALSE);
+        STRIP_ACCENTS.put("oriya", Boolean.FALSE);
+        STRIP_ACCENTS.put("tamil", Boolean.FALSE);
+        STRIP_ACCENTS.put("telugu", Boolean.FALSE);
     }
 
     private CldrTransforms() {
@@ -74,6 +83,95 @@ final class CldrTransforms {
     /** Forgets the readers so a deleted table is fetched again. */
     static void clear() {
         READERS.clear();
+        TRANSLITERATORS.clear();
+    }
+
+    /** richer contextual/`::`-chained readers, keyed by script/table name. */
+    private static final Map<String, CldrTransliterator> TRANSLITERATORS = new HashMap<>();
+
+    /**
+     * Contextual + `::`-chained transliteration of {@code text} with the full CLDR rule set,
+     * if a raw rule file for {@code script} is available; null otherwise (caller falls back to
+     * the literal {@link #reader}). No ICU.
+     */
+    @Nullable
+    static String transliterate(String script, String text) {
+        // A BGN/PCGN reading spells a lyric the way a non-native reader says it, with no academic
+        // diacritics; the plain CLDR table stays the fallback in either preference order.
+        boolean preferBgn = "bgn".equalsIgnoreCase(app.morphe.extension.music.settings.Settings.LYRICS_CLDR_READING_STYLE.get());
+        String bgn = preferBgn ? CldrTransformsStore.bgnTransform(script) : null;
+        if (bgn != null) {
+            CldrTransliterator t = transliterator(bgn);
+            if (t != null) {
+                String reading = t.apply(text);
+                // A BGN table can leave a letter unread (e.g. an unpointed Hebrew shin). When
+                // that happens the standard table is the better fallback than raw script.
+                Character.UnicodeScript source = sourceScript(script);
+                if (source == null || !ScriptDetector.contains(reading, source)) return reading;
+            }
+        }
+        CldrTransliterator standard = transliterator(script);
+        return standard != null ? standard.apply(text) : null;
+    }
+
+    @Nullable
+    private static Character.UnicodeScript sourceScript(String script) {
+        return switch (script) {
+            case "greek" -> Character.UnicodeScript.GREEK;
+            case "georgian" -> Character.UnicodeScript.GEORGIAN;
+            case "hebrew" -> Character.UnicodeScript.HEBREW;
+            case "arabic" -> Character.UnicodeScript.ARABIC;
+            default -> null;
+        };
+    }
+
+    @Nullable
+    private static CldrTransliterator transliterator(String script) {
+        CldrTransliterator cached = TRANSLITERATORS.get(script);
+        if (cached != null) return cached;
+        File file = rawRulesFile(script);
+        if (file == null || !file.isFile()) return null;
+        try {
+            String content = new String(java.nio.file.Files.readAllBytes(file.toPath()), StandardCharsets.UTF_8);
+            CldrTransliterator built = CldrTransliterator.parse(content, CldrTransforms::resolveChained);
+            TRANSLITERATORS.put(script, built);
+            return built;
+        } catch (IOException ex) {
+            Logger.printDebug(() -> "Could not read the CLDR rules " + script, ex);
+            return null;
+        }
+    }
+
+    /** `::Name;` sub-transform resolution reading `<name>_rules.txt`. */
+    @Nullable
+    private static CldrTransliterator resolveChained(String name) {
+        String key = name;
+        int arrow = key.indexOf('→');
+        if (arrow >= 0) key = key.substring(0, arrow);
+        else if (key.endsWith("-Latin")) key = key.substring(0, key.length() - "-Latin".length());
+        key = key.trim();
+        for (String candidate : new String[]{name, key, name.replace('→', '-'), name.replace("→", "-")}) {
+            File f = rawRulesFile(candidate);
+            if (f != null && f.isFile()) {
+                try {
+                    String content = new String(java.nio.file.Files.readAllBytes(f.toPath()), StandardCharsets.UTF_8);
+                    return CldrTransliterator.parse(content, CldrTransforms::resolveChained);
+                } catch (IOException ex) { /* try next */ }
+            }
+        }
+        return null;
+    }
+
+    @Nullable
+    private static File rawRulesFile(String name) {
+        File directory = RomanizationDictionary.directory();
+        return directory == null ? null : new File(directory, name + "_rules.txt");
+    }
+
+    /** Whether the raw CLDR rules for {@code name} have been downloaded. */
+    static boolean hasRawRules(String name) {
+        File file = rawRulesFile(name);
+        return file != null && file.isFile();
     }
 
     @Nullable
@@ -118,6 +216,8 @@ final class CldrTransforms {
             case "arabic" -> ScriptDetector::isArabic;
             case "amharic" -> ScriptDetector::isEthiopic;
             case "syriac" -> ScriptDetector::isSyriac;
+            case "devanagari", "bengali", "gujarati", "gurmukhi", "kannada", "malayalam",
+                 "oriya", "tamil", "telugu" -> ScriptDetector::isIndic;
             default -> c -> false;
         };
     }

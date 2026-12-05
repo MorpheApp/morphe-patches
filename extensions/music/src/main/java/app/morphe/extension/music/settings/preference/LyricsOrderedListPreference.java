@@ -576,6 +576,46 @@ public final class LyricsOrderedListPreference extends Preference {
         cldr.setChecked(chosen[LyricsLocalRomanizationDownloads.CLDR]);
         styleCheckBox(cldr, fg);
 
+        // The BGN and standard CLDR tables are both downloaded; pick which reading is tried first.
+        final LinearLayout cldrStyleBox = new LinearLayout(context);
+        cldrStyleBox.setOrientation(LinearLayout.VERTICAL);
+        cldrStyleBox.setPadding(Dim.dp24, 0, 0, Dim.dp6);
+        final TextView cldrStyleLabel = new TextView(context);
+        cldrStyleLabel.setText(str("morphe_music_lyrics_cldr_style_title"));
+        cldrStyleLabel.setTextSize(13);
+        cldrStyleLabel.setTextColor(withAlpha(fg, 0xBB));
+        cldrStyleBox.addView(cldrStyleLabel);
+        final RadioGroup cldrStyleGroup = new RadioGroup(context);
+        cldrStyleGroup.setOrientation(RadioGroup.VERTICAL);
+        final RadioButton bgnFirstRadio = new RadioButton(context);
+        bgnFirstRadio.setId(View.generateViewId());
+        bgnFirstRadio.setText(str("morphe_music_lyrics_cldr_style_bgn_first"));
+        styleCheckBox(bgnFirstRadio, fg);
+        final RadioButton standardFirstRadio = new RadioButton(context);
+        standardFirstRadio.setId(View.generateViewId());
+        standardFirstRadio.setText(str("morphe_music_lyrics_cldr_style_standard_first"));
+        styleCheckBox(standardFirstRadio, fg);
+        cldrStyleGroup.addView(bgnFirstRadio);
+        cldrStyleGroup.addView(standardFirstRadio);
+        final boolean preferBgn = "bgn".equalsIgnoreCase(
+                Settings.LYRICS_CLDR_READING_STYLE.get());
+        cldrStyleGroup.check(preferBgn ? bgnFirstRadio.getId() : standardFirstRadio.getId());
+        cldrStyleBox.addView(cldrStyleGroup);
+        cldrStyleBox.setVisibility(cldr.isChecked() ? View.VISIBLE : View.GONE);
+        cldr.setOnCheckedChangeListener((b, checked) ->
+                cldrStyleBox.setVisibility(checked ? View.VISIBLE : View.GONE));
+
+        final CheckBox wordCloudParent = new CheckBox(context);
+        wordCloudParent.setText(str("morphe_music_lyrics_share_mode_word_cloud"));
+        wordCloudParent.setChecked(chosen[LyricsLocalRomanizationDownloads.STOPWORDS_ISO]
+                || chosen[LyricsLocalRomanizationDownloads.PROPER_NOUNS]);
+        styleCheckBox(wordCloudParent, fg);
+
+        final LinearLayout wordCloudOptionsBox = new LinearLayout(context);
+        wordCloudOptionsBox.setOrientation(LinearLayout.VERTICAL);
+        wordCloudOptionsBox.setPadding(Dim.dp24, 0, 0, Dim.dp4);
+
+
         final CheckBox stopwordsIso = new CheckBox(context);
         stopwordsIso.setText(str("morphe_music_lyrics_local_romanization_dict_stopwords_iso"));
         stopwordsIso.setChecked(chosen[LyricsLocalRomanizationDownloads.STOPWORDS_ISO]);
@@ -586,6 +626,11 @@ public final class LyricsOrderedListPreference extends Preference {
         properNouns.setChecked(chosen[LyricsLocalRomanizationDownloads.PROPER_NOUNS]);
         styleCheckBox(properNouns, fg);
 
+        final CheckBox thai = new CheckBox(context);
+        thai.setText(str("morphe_music_lyrics_local_romanization_dict_thai"));
+        thai.setChecked(chosen[LyricsLocalRomanizationDownloads.THAI]);
+        styleCheckBox(thai, fg);
+
         final LinearLayout content = new LinearLayout(context);
         content.setOrientation(LinearLayout.VERTICAL);
         content.addView(hint);
@@ -593,7 +638,9 @@ public final class LyricsOrderedListPreference extends Preference {
         content.addView(jaOptionsBox);
         content.addView(zhParent);
         content.addView(zhOptionsBox);
+        content.addView(thai);
         content.addView(cldr);
+        content.addView(cldrStyleBox);
         content.addView(stopwordsIso);
         content.addView(properNouns);
 
@@ -636,12 +683,17 @@ public final class LyricsOrderedListPreference extends Preference {
             } else if (saveKuromoji) {
                 Settings.LYRICS_JAPANESE_DICT_ENGINE.save("kuromoji");
             }
+            if (cldr.isChecked()) {
+                Settings.LYRICS_CLDR_READING_STYLE.save(
+                        cldrStyleGroup.getCheckedRadioButtonId() == bgnFirstRadio.getId()
+                                ? "bgn" : "standard");
+            }
             // Saving with nothing ticked is a choice of its own: the rules alone.
             final boolean zhOn = zhParent.isChecked();
             LyricsLocalRomanizationDownloads.saveChoice(
                     saveKuromoji, saveSudachi, zhOn && unidict.isChecked(),
                     zhOn && chinese.isChecked(), cldr.isChecked(), zhOn && jieba.isChecked(),
-                    stopwordsIso.isChecked(), properNouns.isChecked());
+                    stopwordsIso.isChecked(), properNouns.isChecked(), thai.isChecked());
             accepted[0] = true;
             if (switchV == null) {
                 // Opened from the name, so only a row that is already on fetches what is missing.
