@@ -1,6 +1,6 @@
 /*
  * Copyright 2026 Morphe.
- * https://github.com/MorpheApp/morphe-patches
+ * https://github.com/MorpheApp/morphe-patches/pull/5927
  *
  * See the included NOTICE file for GPLv3 Section 7 terms that apply to this code.
  */
@@ -15,6 +15,7 @@ import java.util.Collections;
 import java.util.HashMap;
 import java.util.HashSet;
 import java.util.List;
+import java.util.LinkedHashSet;
 import java.util.Locale;
 import java.util.Map;
 import java.util.Set;
@@ -482,7 +483,78 @@ final class AssistantKeywords {
                 }
             }
         }
+        // Setting keys use words the titles may not, such as "splash" for the startup animation.
+        // The settings search matches them too.
+        String keyWords = keyToWords(entry.key);
+        if (!keyWords.isEmpty()) {
+            if (sb.length() > 0) {
+                sb.append('\n');
+            }
+            sb.append(keyWords);
+        }
         return normalizeText(sb.toString());
+    }
+
+    /**
+     * @return The text the search model reads besides the title: summaries, choices, the words
+     * of the key and the page the setting is on.
+     */
+    static String buildSearchText(SettingEntry entry) {
+        List<String> parts = new ArrayList<>();
+        if (!entry.allSummaryText.isEmpty()) {
+            parts.add(entry.allSummaryText);
+        }
+        if (entry.choiceLabels != null) {
+            for (String choiceLabel : entry.choiceLabels) {
+                if (choiceLabel != null && !choiceLabel.isEmpty()) {
+                    parts.add(choiceLabel);
+                }
+            }
+        }
+        String keyWords = keyToWords(entry.key);
+        if (!keyWords.isEmpty()) {
+            parts.add(keyWords);
+        }
+        if (entry.pagePath != null && !entry.pagePath.isEmpty()) {
+            parts.add(entry.pagePath);
+        }
+        String text = String.join(". ", parts);
+        String synonyms = buildSynonymText(entry.title + " " + text);
+        return synonyms.isEmpty() ? text : text + ". " + synonyms;
+    }
+
+    /**
+     * Words of every concept group the text mentions that the text does not already contain,
+     * so the search model also matches settings described with other words.
+     */
+    private static String buildSynonymText(String text) {
+        String normalized = normalizeText(text);
+        Set<String> extra = new LinkedHashSet<>();
+        for (String[] group : CONCEPT_GROUPS) {
+            boolean mentioned = false;
+            for (String term : group) {
+                if (matchesWholeTerm(normalized, term)) {
+                    mentioned = true;
+                    break;
+                }
+            }
+            if (!mentioned) {
+                continue;
+            }
+            for (String term : group) {
+                if (!matchesWholeTerm(normalized, term)) {
+                    extra.add(term);
+                }
+            }
+        }
+        return String.join(", ", extra);
+    }
+
+    private static String keyToWords(String key) {
+        if (key == null) {
+            return "";
+        }
+        return key.replaceFirst("^morphe_", "").replace('_', ' ').trim();
     }
 
     static String normalizeText(String text) {

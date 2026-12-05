@@ -1,6 +1,6 @@
 /*
  * Copyright 2026 Morphe.
- * https://github.com/MorpheApp/morphe-patches
+ * https://github.com/MorpheApp/morphe-patches/pull/5927
  *
  * See the included NOTICE file for GPLv3 Section 7 terms that apply to this code.
  */
@@ -12,14 +12,9 @@ import static app.morphe.extension.shared.StringRef.str;
 import android.app.Activity;
 import android.app.Dialog;
 import android.content.Context;
-import android.content.Intent;
 import android.content.SharedPreferences;
-import android.content.pm.PackageInfo;
-import android.content.pm.PackageManager;
 import android.graphics.Color;
 import android.graphics.drawable.GradientDrawable;
-import android.net.Uri;
-import android.os.Build;
 import android.text.InputType;
 import android.util.TypedValue;
 import android.view.Gravity;
@@ -40,7 +35,10 @@ import android.widget.ScrollView;
 import android.widget.TextView;
 import android.widget.Toolbar;
 
+import androidx.annotation.Nullable;
+
 import java.util.ArrayList;
+import java.util.HashMap;
 import java.util.HashSet;
 import java.util.List;
 import java.util.Locale;
@@ -50,17 +48,25 @@ import java.util.Set;
 import app.morphe.extension.assistant.AssistantCatalog.SettingEntry;
 import app.morphe.extension.assistant.AssistantKeywords.KeywordCandidate;
 import app.morphe.extension.assistant.AssistantKeywords.MatchResult;
+import app.morphe.extension.shared.Logger;
 import app.morphe.extension.shared.Utils;
 import app.morphe.extension.shared.settings.Setting;
 import app.morphe.extension.shared.settings.search.BaseSearchResultItem;
 import app.morphe.extension.shared.theme.ThemeUtils;
+import app.morphe.extension.shared.ui.CustomDialog;
 import app.morphe.extension.shared.ui.Dim;
 
 public final class SettingsAssistant {
-    private static final String GITHUB_NEW_ISSUE_URL =
-            "https://github.com/MorpheApp/morphe-patches/issues/new";
-    private static final String ISSUE_TEMPLATE = "feature_request.yml";
-    private static final int MAX_TITLE_LENGTH = 80;
+    /**
+     * Lowest search model score of a setting that fits the query. Requests that have nothing to
+     * do with the app score below it, but so do a few vague requests that do, so it is only used
+     * if keyword search finds nothing either.
+     */
+    private static final float LOCAL_SEARCH_MIN_SCORE = 0.68f;
+    /**
+     * Next closest settings shown under the best results.
+     */
+    private static final int LOCAL_SEARCH_MORE_RESULTS = 5;
 
     private static int activeRequestId;
     private static AssistantUi currentUi;
@@ -71,6 +77,7 @@ public final class SettingsAssistant {
         final EditText input;
         final ImageButton sendButton;
         final TextView statusView;
+        final Button modelButton;
         final ProgressBar progressBar;
         final LinearLayout resultsContainer;
         List<SettingEntry> entries;
@@ -83,6 +90,7 @@ public final class SettingsAssistant {
                 EditText input,
                 ImageButton sendButton,
                 TextView statusView,
+                Button modelButton,
                 ProgressBar progressBar,
                 LinearLayout resultsContainer,
                 List<SettingEntry> entries) {
@@ -91,6 +99,7 @@ public final class SettingsAssistant {
             this.input = input;
             this.sendButton = sendButton;
             this.statusView = statusView;
+            this.modelButton = modelButton;
             this.progressBar = progressBar;
             this.resultsContainer = resultsContainer;
             this.entries = entries;
@@ -115,8 +124,11 @@ public final class SettingsAssistant {
     }
 
     static String getCardSummary() {
-        return str(AssistantModel.hasGeminiLastStatus()
-                ? "morphe_settings_assistant_summary_gemini"
+        if (AssistantModel.hasGeminiLastStatus()) {
+            return str("morphe_settings_assistant_summary_gemini");
+        }
+        return str(AssistantLocalModel.hasInstalledModelSetting()
+                ? "morphe_settings_assistant_summary_local"
                 : "morphe_settings_assistant_summary_search");
     }
 
@@ -229,6 +241,23 @@ public final class SettingsAssistant {
         statusView.setVisibility(View.GONE);
         contentLayout.addView(statusView);
 
+        Button modelButton = new Button(activity, null, android.R.attr.borderlessButtonStyle);
+        LinearLayout.LayoutParams modelButtonParams = new LinearLayout.LayoutParams(
+                ViewGroup.LayoutParams.WRAP_CONTENT,
+                ViewGroup.LayoutParams.WRAP_CONTENT);
+        modelButtonParams.setMarginStart(Dim.dp16);
+        modelButton.setLayoutParams(modelButtonParams);
+        modelButton.setAllCaps(false);
+        modelButton.setMinimumHeight(0);
+        modelButton.setMinimumWidth(0);
+        modelButton.setPaddingRelative(0, Dim.dp4, Dim.dp8, Dim.dp4);
+        modelButton.setTextSize(TypedValue.COMPLEX_UNIT_SP, 13);
+        if (host.getAccentColor() != 0) {
+            modelButton.setTextColor(host.getAccentColor());
+        }
+        modelButton.setVisibility(View.GONE);
+        contentLayout.addView(modelButton);
+
         ProgressBar progressBar = new ProgressBar(
                 activity, null, android.R.attr.progressBarStyleHorizontal);
         LinearLayout.LayoutParams progressParams = new LinearLayout.LayoutParams(
@@ -252,8 +281,8 @@ public final class SettingsAssistant {
         dialog.setContentView(root);
 
         List<SettingEntry> entries = AssistantCatalog.loadEntries(host);
-        AssistantUi ui = new AssistantUi(
-                host, dialog, input, sendButton, statusView, progressBar, resultsContainer, entries);
+        AssistantUi ui = new AssistantUi(host, dialog, input, sendButton, statusView,
+                modelButton, progressBar, resultsContainer, entries);
         currentUi = ui;
 
         ui.preferenceListener = (prefs, key) -> Utils.runOnMainThread(() -> {
@@ -271,6 +300,7 @@ public final class SettingsAssistant {
             ui.adapter = null;
             if (currentUi == ui) {
                 currentUi = null;
+                AssistantLocalModel.setDownloadListener(null);
             }
             if (onDismissed != null) {
                 onDismissed.run();
@@ -300,30 +330,233 @@ public final class SettingsAssistant {
             }
         });
 
-        if (AssistantModel.isUnavailable()) {
+        if (AssistantLocalModel.isRuntimeAvailable()) {
+            AssistantLocalModel.setDownloadListener(createDownloadListener());
+        }
+        prepareModel(ui);
+    }
+
+    private static void prepareModel(AssistantUi ui) {
+        if (AssistantLocalModel.isRuntimeAvailable() && AssistantLocalModel.isDownloading()) {
+            showDownloadStatus(ui);
+            return;
+        }
+        AssistantModel.prepare(ui.host.getActivity(), new AssistantModel.StatusListener() {
+            @Override
+            public void onReady() {
+                if (ui.isActive()) {
+                    ui.statusView.setVisibility(View.GONE);
+                    updateModelButton(ui);
+                }
+            }
+
+            @Override
+            public void onStatusMessage(String message) {
+                if (ui.isActive()) {
+                    showStatusText(ui, message);
+                    updateModelButton(ui);
+                }
+            }
+
+            @Override
+            public void onUnavailable() {
+                prepareLocalSearch(ui);
+            }
+        });
+    }
+
+    /**
+     * Starts the downloaded search model, if there is one, as Gemini Nano is not available.
+     */
+    private static void prepareLocalSearch(AssistantUi ui) {
+        if (!ui.isActive()) {
+            return;
+        }
+        Activity activity = ui.host.getActivity();
+        if (!AssistantLocalModel.isRuntimeAvailable()
+                || AssistantLocalModel.isSearchFailed()
+                || !AssistantLocalModel.isModelInstalled(activity)) {
             showUnavailable(ui);
-        } else if (!AssistantModel.isReady()) {
-            AssistantModel.checkStatus(activity, new AssistantModel.StatusListener() {
-                @Override
-                public void onReady() {
-                    if (ui.isActive()) {
-                        ui.statusView.setVisibility(View.GONE);
+            return;
+        }
+        if (AssistantLocalModel.isSearchReady()) {
+            ui.statusView.setVisibility(View.GONE);
+            updateModelButton(ui);
+            return;
+        }
+        showSearchPrepareStatus(ui);
+        if (AssistantLocalModel.isSearchPreparing()) {
+            return;
+        }
+        AssistantLocalModel.prepareSearch(activity, buildSearchDocuments(ui.entries),
+                new AssistantLocalModel.PrepareListener() {
+                    // The dialog may be closed and opened again while settings are indexed,
+                    // so these update the dialog that is showing now.
+                    @Override
+                    public void onProgress(int percent) {
+                        AssistantUi active = currentUi;
+                        if (active != null && active.isActive()) {
+                            showSearchPrepareStatus(active);
+                        }
                     }
-                }
 
-                @Override
-                public void onStatusMessage(String message) {
-                    if (ui.isActive()) {
-                        showStatusText(ui, message);
+                    @Override
+                    public void onReady() {
+                        AssistantUi active = currentUi;
+                        if (active != null && active.isActive()) {
+                            active.statusView.setVisibility(View.GONE);
+                            updateModelButton(active);
+                        }
                     }
-                }
 
-                @Override
-                public void onUnavailable() {
+                    @Override
+                    public void onFailed() {
+                        AssistantUi active = currentUi;
+                        if (active != null) {
+                            showUnavailable(active);
+                        }
+                    }
+                });
+    }
+
+    private static List<AssistantLocalModel.SearchDocument> buildSearchDocuments(
+            List<SettingEntry> entries) {
+        List<AssistantLocalModel.SearchDocument> documents = new ArrayList<>(entries.size());
+        for (SettingEntry entry : entries) {
+            documents.add(new AssistantLocalModel.SearchDocument(entry.key,
+                    AssistantLocalModel.buildDocumentText(
+                            entry.title, AssistantKeywords.buildSearchText(entry))));
+        }
+        return documents;
+    }
+
+    private static void showSearchPrepareStatus(AssistantUi ui) {
+        int percent = AssistantLocalModel.getSearchPreparePercent();
+        showStatusText(ui, percent < 0
+                ? str("morphe_settings_assistant_model_loading")
+                : String.format(Locale.getDefault(),
+                        str("morphe_settings_assistant_model_indexing"), percent));
+        updateModelButton(ui);
+    }
+
+    private static AssistantLocalModel.DownloadListener createDownloadListener() {
+        return new AssistantLocalModel.DownloadListener() {
+            @Override
+            public void onProgress(int percent) {
+                AssistantUi ui = currentUi;
+                if (ui != null && ui.isActive()) {
+                    showDownloadStatus(ui);
+                }
+            }
+
+            @Override
+            public void onVerifying() {
+                AssistantUi ui = currentUi;
+                if (ui != null && ui.isActive()) {
+                    showDownloadStatus(ui);
+                }
+            }
+
+            @Override
+            public void onCompleted() {
+                AssistantLocalModel.resetSearch();
+                AssistantUi ui = currentUi;
+                if (ui != null && ui.isActive()) {
+                    prepareLocalSearch(ui);
+                }
+            }
+
+            @Override
+            public void onFailed(@Nullable String message) {
+                AssistantUi ui = currentUi;
+                if (ui == null || !ui.isActive()) {
+                    return;
+                }
+                if (message != null) {
+                    showStatusText(ui, message);
+                    updateModelButton(ui);
+                } else {
                     showUnavailable(ui);
                 }
-            });
+            }
+        };
+    }
+
+    private static void showDownloadStatus(AssistantUi ui) {
+        if (!AssistantLocalModel.isDownloading()) {
+            return;
         }
+        String text = AssistantLocalModel.isDownloadVerifying()
+                ? str("morphe_settings_assistant_model_verifying")
+                : String.format(Locale.getDefault(), str("morphe_settings_assistant_model_downloading"),
+                        Math.max(0, AssistantLocalModel.getDownloadPercent()));
+        showStatusText(ui, text);
+        updateModelButton(ui);
+    }
+
+    /**
+     * Shows the button that downloads, cancels or removes the search model,
+     * if Gemini Nano is not available.
+     */
+    private static void updateModelButton(AssistantUi ui) {
+        if (!ui.isActive()) {
+            return;
+        }
+        Button button = ui.modelButton;
+        if (!AssistantModel.isUnavailable() || !AssistantLocalModel.isRuntimeAvailable()) {
+            button.setVisibility(View.GONE);
+            return;
+        }
+        if (AssistantLocalModel.isDownloading()) {
+            button.setText(str("morphe_settings_assistant_model_cancel"));
+            button.setOnClickListener(v -> AssistantLocalModel.cancelDownload());
+        } else if (AssistantLocalModel.hasInstalledModelSetting()) {
+            button.setText(str("morphe_settings_assistant_model_remove"));
+            button.setOnClickListener(v -> showRemoveModelDialog(ui));
+        } else {
+            button.setText(str("morphe_settings_assistant_model_download"));
+            button.setOnClickListener(v -> showDownloadModelDialog(ui));
+        }
+        button.setVisibility(View.VISIBLE);
+    }
+
+    private static void showDownloadModelDialog(AssistantUi ui) {
+        Activity activity = ui.host.getActivity();
+        if (activity == null || activity.isFinishing() || activity.isDestroyed()) {
+            return;
+        }
+        String size = AssistantLocalModel.formatSize(activity, AssistantLocalModel.MODEL.sizeBytes);
+        new CustomDialog.Builder(activity)
+                .setTitle(str("morphe_settings_assistant_model_download_title"))
+                .setMessage(String.format(Locale.getDefault(),
+                        str("morphe_settings_assistant_model_download_message"), size))
+                .setOkButton(str("morphe_settings_assistant_model_download_confirm"), () -> {
+                    AssistantLocalModel.resetSearch();
+                    AssistantLocalModel.startDownload(activity);
+                    if (ui.isActive()) {
+                        showDownloadStatus(ui);
+                    }
+                })
+                .setCancelButton()
+                .show();
+    }
+
+    private static void showRemoveModelDialog(AssistantUi ui) {
+        Activity activity = ui.host.getActivity();
+        if (activity == null || activity.isFinishing() || activity.isDestroyed()) {
+            return;
+        }
+        String size = AssistantLocalModel.formatSize(activity, AssistantLocalModel.MODEL.sizeBytes);
+        new CustomDialog.Builder(activity)
+                .setTitle(str("morphe_settings_assistant_model_remove_title"))
+                .setMessage(String.format(Locale.getDefault(),
+                        str("morphe_settings_assistant_model_remove_message"), size))
+                .setOkButton(str("morphe_settings_assistant_model_remove_confirm"), () -> {
+                    AssistantLocalModel.deleteModel(activity);
+                    showUnavailable(ui);
+                })
+                .setCancelButton()
+                .show();
     }
 
     public static void closeModel() {
@@ -351,9 +584,19 @@ public final class SettingsAssistant {
     }
 
     private static void showUnavailable(AssistantUi ui) {
-        if (ui.isActive()) {
-            showStatusText(ui, str("morphe_settings_assistant_unavailable"));
+        if (!ui.isActive()) {
+            return;
         }
+        String key;
+        if (!AssistantLocalModel.isRuntimeAvailable()) {
+            key = "morphe_settings_assistant_unavailable";
+        } else if (AssistantLocalModel.isSearchFailed()) {
+            key = "morphe_settings_assistant_model_failed";
+        } else {
+            key = "morphe_settings_assistant_unavailable_download";
+        }
+        showStatusText(ui, str(key));
+        updateModelButton(ui);
     }
 
     private static void showStatusText(AssistantUi ui, String text) {
@@ -365,7 +608,7 @@ public final class SettingsAssistant {
     }
 
     private static void hideLookingStatus(AssistantUi ui) {
-        if (ui.isActive() && AssistantModel.isReady()) {
+        if (ui.isActive() && (AssistantModel.isReady() || isLocalSearchReady())) {
             ui.statusView.setVisibility(View.GONE);
         }
     }
@@ -385,6 +628,9 @@ public final class SettingsAssistant {
         if (AssistantModel.isReady()) {
             setLoading(ui, true);
             runModelQuery(ui, query, reqId);
+        } else if (isLocalSearchReady()) {
+            setLoading(ui, true);
+            runLocalSearch(ui, query, reqId);
         } else {
             renderKeywordResults(ui, query, reqId, false);
         }
@@ -465,7 +711,7 @@ public final class SettingsAssistant {
                 List<MatchResult> more = AssistantKeywords.filterOutSeen(
                         matches,
                         AssistantKeywords.selectMoreKeywords(host, ui.entries, query, null, false));
-                renderResults(ui, query, matches, more);
+                renderResults(ui, matches, more);
             }
 
             @Override
@@ -474,6 +720,63 @@ public final class SettingsAssistant {
                     return;
                 }
                 renderKeywordResults(ui, query, reqId, true);
+            }
+        });
+    }
+
+    private static boolean isLocalSearchReady() {
+        return AssistantLocalModel.isRuntimeAvailable() && AssistantLocalModel.isSearchReady();
+    }
+
+    /**
+     * Shows the settings closest in meaning to the query, then the ones keyword search finds.
+     */
+    private static void runLocalSearch(AssistantUi ui, String query, int reqId) {
+        AssistantLocalModel.search(query, new AssistantLocalModel.SearchListener() {
+            @Override
+            public void onResults(List<AssistantLocalModel.SearchHit> hits) {
+                if (reqId != activeRequestId || !ui.isActive()) {
+                    return;
+                }
+                SettingsAssistantHost host = ui.host;
+                Map<String, SettingEntry> entriesByKey = new HashMap<>();
+                for (SettingEntry entry : ui.entries) {
+                    entriesByKey.put(entry.key, entry);
+                }
+                List<MatchResult> closest = new ArrayList<>(hits.size());
+                for (AssistantLocalModel.SearchHit hit : hits) {
+                    SettingEntry entry = entriesByKey.get(hit.key);
+                    if (entry != null) {
+                        closest.add(new MatchResult(entry, null));
+                    }
+                }
+                List<KeywordCandidate> scored =
+                        AssistantKeywords.scoreKeywordCandidates(host, ui.entries, query);
+                // Every query has a closest setting, so a weak match with no keyword or app word
+                // is taken as a request that has nothing to do with the app.
+                boolean weak = hits.isEmpty() || hits.get(0).score < LOCAL_SEARCH_MIN_SCORE;
+                if (closest.isEmpty() || (weak && scored.isEmpty()
+                        && !AssistantKeywords.hasAppWord(host, query))) {
+                    setLoading(ui, false);
+                    renderOffTopic(ui, AssistantModel.pickCannedQuip(host.getAppName(), query));
+                    return;
+                }
+                setLoading(ui, false);
+                int split = Math.min(AssistantKeywords.MAX_RESULTS, closest.size());
+                List<MatchResult> top = AssistantKeywords.addLinkedSettings(
+                        ui.entries, closest.subList(0, split));
+                List<MatchResult> more = new ArrayList<>(closest.subList(split,
+                        Math.min(closest.size(), split + LOCAL_SEARCH_MORE_RESULTS)));
+                more.addAll(AssistantKeywords.selectMoreKeywords(host, ui.entries, query, scored, false));
+                renderResults(ui, top, AssistantKeywords.filterOutSeen(top, more));
+            }
+
+            @Override
+            public void onError() {
+                if (reqId != activeRequestId || !ui.isActive()) {
+                    return;
+                }
+                renderKeywordResults(ui, query, reqId, false);
             }
         });
     }
@@ -496,7 +799,7 @@ public final class SettingsAssistant {
                 }
                 AssistantModel.recordRecentQuip(quip);
                 setLoading(ui, false);
-                renderOffTopic(ui, query, quip);
+                renderOffTopic(ui, quip);
             }
 
             @Override
@@ -516,7 +819,7 @@ public final class SettingsAssistant {
             return;
         }
         setLoading(ui, false);
-        renderOffTopic(ui, query, AssistantModel.pickCannedQuip(ui.host.getAppName(), query));
+        renderOffTopic(ui, AssistantModel.pickCannedQuip(ui.host.getAppName(), query));
     }
 
     private static CandidateBundle buildCandidateDetails(
@@ -590,7 +893,7 @@ public final class SettingsAssistant {
                 runQuipQuery(ui, query, reqId, 0);
             } else {
                 setLoading(ui, false);
-                renderOffTopic(ui, query, AssistantModel.pickCannedQuip(host.getAppName(), query));
+                renderOffTopic(ui, AssistantModel.pickCannedQuip(host.getAppName(), query));
             }
             return;
         }
@@ -602,7 +905,7 @@ public final class SettingsAssistant {
         top = AssistantKeywords.addLinkedSettings(ui.entries, top);
         List<MatchResult> more = AssistantKeywords.filterOutSeen(
                 top, AssistantKeywords.selectMoreKeywords(host, ui.entries, query, scored, weakOnly));
-        renderResults(ui, query, top, more);
+        renderResults(ui, top, more);
     }
 
     private static void setLoading(AssistantUi ui, boolean loading) {
@@ -613,7 +916,6 @@ public final class SettingsAssistant {
 
     private static void renderResults(
             AssistantUi ui,
-            String query,
             List<MatchResult> matches,
             List<MatchResult> moreMatches) {
         if (!ui.isActive()) {
@@ -625,7 +927,7 @@ public final class SettingsAssistant {
 
         Context context = ui.host.getActivity();
         if (matches.isEmpty()) {
-            ui.resultsContainer.addView(buildNoMatchBanner(context, ui.host, query));
+            ui.resultsContainer.addView(buildNoMatchBanner(context, ui.host));
             return;
         }
 
@@ -684,29 +986,16 @@ public final class SettingsAssistant {
             }
         }
 
-        LinearLayout footer = new LinearLayout(context);
-        LinearLayout.LayoutParams footerParams = new LinearLayout.LayoutParams(
-                ViewGroup.LayoutParams.MATCH_PARENT,
-                ViewGroup.LayoutParams.WRAP_CONTENT);
-        footerParams.topMargin = Dim.dp8;
-        footer.setLayoutParams(footerParams);
-        footer.setOrientation(LinearLayout.VERTICAL);
-        footer.setPaddingRelative(Dim.dp16, Dim.dp4, Dim.dp16, Dim.dp8);
-
-        footer.addView(buildGitHubTextButton(
-                context, ui.host, str("morphe_settings_assistant_request_other"), query));
-        footer.addView(buildGitHubHelpText(context, ui.host, 0));
-        ui.resultsContainer.addView(footer);
     }
 
-    private static void renderOffTopic(AssistantUi ui, String query, String quip) {
+    private static void renderOffTopic(AssistantUi ui, String quip) {
         if (!ui.isActive()) {
             return;
         }
         hideLookingStatus(ui);
         ui.resultsContainer.removeAllViews();
         ui.adapter = null;
-        ui.resultsContainer.addView(buildOffTopicBanner(ui.host.getActivity(), ui.host, query, quip));
+        ui.resultsContainer.addView(buildOffTopicBanner(ui.host.getActivity(), ui.host, quip));
     }
 
     private static LinearLayout buildBannerCard(
@@ -736,30 +1025,12 @@ public final class SettingsAssistant {
         return banner;
     }
 
-    private static View buildNoMatchBanner(
-            Context context, SettingsAssistantHost host, String query) {
-        LinearLayout banner = buildBannerCard(
-                context, host, str("morphe_settings_assistant_no_match"));
-
-        Button ctaButton = buildGitHubTextButton(
-                context, host, str("morphe_settings_assistant_request_cta"), query);
-        LinearLayout.LayoutParams ctaParams = (LinearLayout.LayoutParams) ctaButton.getLayoutParams();
-        ctaParams.topMargin = Dim.dp8;
-        ctaButton.setLayoutParams(ctaParams);
-        banner.addView(ctaButton);
-
-        banner.addView(buildGitHubHelpText(context, host, Dim.dp2));
-        return banner;
+    private static View buildNoMatchBanner(Context context, SettingsAssistantHost host) {
+        return buildBannerCard(context, host, str("morphe_settings_assistant_no_match"));
     }
 
     private static View buildOffTopicBanner(
-            Context context, SettingsAssistantHost host, String query, String quip) {
-        LinearLayout wrapper = new LinearLayout(context);
-        wrapper.setLayoutParams(new LinearLayout.LayoutParams(
-                ViewGroup.LayoutParams.MATCH_PARENT,
-                ViewGroup.LayoutParams.WRAP_CONTENT));
-        wrapper.setOrientation(LinearLayout.VERTICAL);
-
+            Context context, SettingsAssistantHost host, String quip) {
         LinearLayout banner = buildBannerCard(context, host, quip);
         TextView noteView = new TextView(context);
         LinearLayout.LayoutParams noteParams = new LinearLayout.LayoutParams(
@@ -776,121 +1047,7 @@ public final class SettingsAssistant {
             noteView.setTextColor(host.getSecondaryTextColor());
         }
         banner.addView(noteView);
-        wrapper.addView(banner);
-
-        String githubFmt = str("morphe_settings_assistant_offtopic_github");
-        String githubLabel = !githubFmt.isEmpty()
-                ? String.format(Locale.getDefault(), githubFmt, host.getAppName())
-                : "";
-        Button githubButton = buildGitHubTextButton(context, host, githubLabel, query);
-        githubButton.setTextSize(TypedValue.COMPLEX_UNIT_SP, 13);
-        if (host.getSecondaryTextColor() != 0) {
-            githubButton.setTextColor(host.getSecondaryTextColor());
-        }
-        LinearLayout.LayoutParams btnParams = (LinearLayout.LayoutParams) githubButton.getLayoutParams();
-        btnParams.setMarginStart(Dim.dp16);
-        btnParams.setMarginEnd(Dim.dp16);
-        githubButton.setLayoutParams(btnParams);
-        wrapper.addView(githubButton);
-
-        return wrapper;
-    }
-
-    private static Button buildGitHubTextButton(
-            Context context, SettingsAssistantHost host, String label, String query) {
-        Button button = new Button(context, null, android.R.attr.borderlessButtonStyle);
-        button.setLayoutParams(new LinearLayout.LayoutParams(
-                ViewGroup.LayoutParams.WRAP_CONTENT,
-                ViewGroup.LayoutParams.WRAP_CONTENT));
-        button.setAllCaps(false);
-        button.setMinimumHeight(0);
-        button.setMinimumWidth(0);
-        button.setPaddingRelative(0, Dim.dp(6), Dim.dp8, Dim.dp(6));
-        button.setText(label);
-        button.setTextSize(TypedValue.COMPLEX_UNIT_SP, 14);
-        if (host.getAccentColor() != 0) {
-            button.setTextColor(host.getAccentColor());
-        } else if (host.getTextColor() != 0) {
-            button.setTextColor(host.getTextColor());
-        }
-        button.setOnClickListener(v -> openGitHubRequest(context, host, query));
-        return button;
-    }
-
-    private static TextView buildGitHubHelpText(
-            Context context, SettingsAssistantHost host, int topMarginPx) {
-        TextView helpView = new TextView(context);
-        LinearLayout.LayoutParams params = new LinearLayout.LayoutParams(
-                ViewGroup.LayoutParams.WRAP_CONTENT,
-                ViewGroup.LayoutParams.WRAP_CONTENT);
-        params.topMargin = topMarginPx;
-        helpView.setLayoutParams(params);
-        helpView.setText(str("morphe_settings_assistant_github_help"));
-        helpView.setTextSize(TypedValue.COMPLEX_UNIT_SP, 12);
-        if (host.getSecondaryTextColor() != 0) {
-            helpView.setTextColor(host.getSecondaryTextColor());
-        }
-        return helpView;
-    }
-
-    private static void openGitHubRequest(
-            Context context, SettingsAssistantHost host, String query) {
-        String title = buildIssueTitle(host.getAppName(), query);
-        String description = buildIssueDescription(context, host.getAppName(), query);
-        Uri uri = Uri.parse(GITHUB_NEW_ISSUE_URL)
-                .buildUpon()
-                .appendQueryParameter("template", ISSUE_TEMPLATE)
-                .appendQueryParameter("title", title)
-                .appendQueryParameter("app", host.getGitHubAppValue())
-                .appendQueryParameter("description", description)
-                .build();
-        Intent intent = new Intent(Intent.ACTION_VIEW, uri);
-        Activity activity = host.getActivity();
-        try {
-            if (activity != null && !activity.isFinishing() && !activity.isDestroyed()) {
-                activity.startActivity(intent);
-            } else {
-                intent.addFlags(Intent.FLAG_ACTIVITY_NEW_TASK);
-                context.startActivity(intent);
-            }
-        } catch (Exception ignored) {
-        }
-    }
-
-    private static String buildIssueTitle(String appName, String query) {
-        String prefix = "feat(" + appName + "): ";
-        String normalized = query != null ? query.trim().replaceAll("\\s+", " ") : "";
-        String full = prefix + normalized;
-        if (full.length() <= MAX_TITLE_LENGTH) {
-            return full;
-        }
-        int limit = MAX_TITLE_LENGTH - 1;
-        int space = full.lastIndexOf(' ', limit);
-        int cut = space > prefix.length() ? space : limit;
-        return full.substring(0, cut) + "\u2026";
-    }
-
-    private static String buildIssueDescription(
-            Context context, String appName, String query) {
-        String trimmed = query != null ? query.trim() : "";
-        String footer = "Asked in the Settings assistant (" + appName + " "
-                + getAppVersionName(context) + ").";
-        return trimmed.isEmpty() ? footer : trimmed + "\n\n" + footer;
-    }
-
-    private static String getAppVersionName(Context context) {
-        try {
-            PackageManager pm = context.getPackageManager();
-            String pkg = context.getPackageName();
-            PackageInfo info = Build.VERSION.SDK_INT >= Build.VERSION_CODES.TIRAMISU
-                    ? pm.getPackageInfo(pkg, PackageManager.PackageInfoFlags.of(0))
-                    : pm.getPackageInfo(pkg, 0);
-            if (info != null && info.versionName != null) {
-                return info.versionName;
-            }
-        } catch (Exception ignored) {
-        }
-        return "";
+        return banner;
     }
 
     static GradientDrawable buildTintedBackground(

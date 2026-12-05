@@ -23,8 +23,6 @@ public interface SettingsAssistantHost {
 
     String getAppName();
 
-    String getGitHubAppValue();
-
     int getTextColor();
 
     int getSecondaryTextColor();

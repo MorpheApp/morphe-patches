@@ -1,6 +1,6 @@
 /*
  * Copyright 2026 Morphe.
- * https://github.com/MorpheApp/morphe-patches
+ * https://github.com/MorpheApp/morphe-patches/pull/5927
  *
  * See the included NOTICE file for GPLv3 Section 7 terms that apply to this code.
  */
@@ -41,6 +41,7 @@ import java.util.concurrent.Executor;
 
 import app.morphe.extension.assistant.AssistantCatalog.SettingEntry;
 import app.morphe.extension.assistant.AssistantKeywords.MatchResult;
+import app.morphe.extension.shared.Logger;
 import app.morphe.extension.shared.settings.StringSetting;
 
 final class AssistantModel {
@@ -112,8 +113,21 @@ final class AssistantModel {
         return modelReady && !modelUnavailable && modelFutures != null;
     }
 
+    /**
+     * @return If Gemini Nano is not available, so the downloaded search model is used instead.
+     */
     static boolean isUnavailable() {
         return modelUnavailable;
+    }
+
+    static void prepare(Context context, StatusListener listener) {
+        if (isReady()) {
+            listener.onReady();
+        } else if (modelUnavailable) {
+            listener.onUnavailable();
+        } else {
+            checkStatus(context, listener);
+        }
     }
 
     static void closeQuietly() {
@@ -127,8 +141,13 @@ final class AssistantModel {
         if (model != null) {
             try {
                 model.close();
-            } catch (Throwable ignored) {
+            } catch (Throwable ex) {
+                Logger.printException(() -> "close failure", ex);
             }
+        }
+        if (AssistantLocalModel.isRuntimeAvailable()) {
+            AssistantLocalModel.resetSearch();
+            AssistantLocalModel.closeEngine();
         }
     }
 
@@ -145,7 +164,7 @@ final class AssistantModel {
         }
     }
 
-    static void checkStatus(Context context, StatusListener listener) {
+    private static void checkStatus(Context context, StatusListener listener) {
         GenerativeModelFutures futures = null;
         try {
             ensureModel(context);
@@ -160,7 +179,8 @@ final class AssistantModel {
                 try {
                     Integer value = statusFuture.get();
                     status = value != null ? value : FeatureStatus.UNAVAILABLE;
-                } catch (Throwable ignored) {
+                } catch (Throwable ex) {
+                    Logger.printInfo(() -> "Gemini Nano status check failed: " + ex);
                     markUnavailable(listener);
                     return;
                 }
@@ -185,7 +205,9 @@ final class AssistantModel {
                     markUnavailable(listener);
                 }
             }, mainExecutor(context));
-        } catch (Throwable ignored) {
+        } catch (Throwable ex) {
+            // ML Kit throws here on phones without AICore.
+            Logger.printInfo(() -> "Gemini Nano is not available: " + ex);
             if (futures != null && futures != modelFutures) {
                 return;
             }
@@ -248,6 +270,7 @@ final class AssistantModel {
 
                 @Override
                 public void onDownloadFailed(GenAiException e) {
+                    Logger.printInfo(() -> "Gemini Nano download failed", e);
                     MAIN_HANDLER.post(() -> {
                         downloadInProgress = false;
                         lastDownloadPercent = -1;
@@ -255,7 +278,8 @@ final class AssistantModel {
                     });
                 }
             });
-        } catch (Throwable ignored) {
+        } catch (Throwable ex) {
+            Logger.printException(() -> "startDownload failure", ex);
             downloadInProgress = false;
             lastDownloadPercent = -1;
         }
@@ -284,13 +308,15 @@ final class AssistantModel {
                 String text;
                 try {
                     text = extractResponseText(future.get());
-                } catch (Throwable ignored) {
+                } catch (Throwable ex) {
+                    Logger.printException(() -> "generateContent failure", ex);
                     listener.onError();
                     return;
                 }
                 listener.onReply(text);
             }, mainExecutor(context));
-        } catch (Throwable ignored) {
+        } catch (Throwable ex) {
+            Logger.printException(() -> "generateContent failure", ex);
             listener.onError();
         }
     }
@@ -313,13 +339,15 @@ final class AssistantModel {
                 String text;
                 try {
                     text = extractResponseText(future.get());
-                } catch (Throwable ignored) {
+                } catch (Throwable ex) {
+                    Logger.printException(() -> "generateContent failure", ex);
                     listener.onError();
                     return;
                 }
                 listener.onReply(text);
             }, mainExecutor(context));
-        } catch (Throwable ignored) {
+        } catch (Throwable ex) {
+            Logger.printException(() -> "generateContent failure", ex);
             listener.onError();
         }
     }

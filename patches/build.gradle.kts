@@ -246,6 +246,26 @@ val libassResources = tasks.register<Sync>("libassResources") {
 }
 sourceSets.main { resources.srcDir(libassResources) }
 
+// LiteRT-LM native libraries for the Settings assistant's downloadable search model. Their license
+// texts are in LicensesDialog. LiteRT-LM has no 32-bit builds, and x86_64 is left out to keep the
+// patches file small, so only arm64-v8a is bundled. The model runs on the CPU, so the GPU
+// accelerator of LiteRT is not bundled either.
+val litertNative: Configuration by configurations.creating { isTransitive = false }
+dependencies {
+    litertNative(libs.litertlm.android) { artifact { type = "aar" } }
+    litertNative(libs.litert) { artifact { type = "aar" } }
+}
+
+val litertResources = tasks.register<Sync>("litertResources") {
+    val archives = litertNative
+    from({ archives.map { zipTree(it) } })
+    include("jni/arm64-v8a/*.so")
+    eachFile { path = "settings-assistant/lib/${path.removePrefix("jni/")}" }
+    includeEmptyDirs = false
+    into(layout.buildDirectory.dir("generated/litert"))
+}
+sourceSets.main { resources.srcDir(litertResources) }
+
 // Release builds recompress the patches file with Zopfli. Its deflate data is about 4% smaller
 // than the default compression level and any zip reader opens it, but it takes minutes, so only
 // the release workflow sets this property. buildAndroid adds classes.dex and signs the patches

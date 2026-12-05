@@ -23,6 +23,12 @@ dependencies {
         exclude(group = "androidx.appcompat")
     }
     implementation(libs.concurrent.futures)
+    // The native libraries of these are added to the app by the patch, not by the extension.
+    implementation(libs.litertlm.android) {
+        // Only used for function calling tools, which the assistant does not pass.
+        exclude(group = "org.jetbrains.kotlin", module = "kotlin-reflect")
+    }
+    compileOnly(libs.annotation)
     compileOnly(project(":extensions:shared:library"))
     compileOnly(libs.morphe.extensions.library)
 }

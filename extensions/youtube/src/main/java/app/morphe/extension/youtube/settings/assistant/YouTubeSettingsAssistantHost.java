@@ -124,11 +124,6 @@ final class YouTubeSettingsAssistantHost implements SettingsAssistantHost {
     }
 
     @Override
-    public String getGitHubAppValue() {
-        return APP_NAME;
-    }
-
-    @Override
     public int getTextColor() {
         return ThemeUtils.getAppForegroundColor();
     }

@@ -58,11 +58,6 @@ public final class RedditSettingsAssistantHost implements SettingsAssistantHost 
     }
 
     @Override
-    public String getGitHubAppValue() {
-        return APP_NAME;
-    }
-
-    @Override
     public int getTextColor() {
         return RedditSettingsStyle.getTextColor();
     }
