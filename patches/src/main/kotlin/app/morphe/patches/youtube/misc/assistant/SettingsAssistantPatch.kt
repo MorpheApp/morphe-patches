@@ -25,7 +25,8 @@ private const val EXTENSION_CLASS = "Lapp/morphe/extension/youtube/settings/assi
 @Suppress("unused")
 val settingsAssistantPatch = patch(
     name = "Settings assistant",
-    description = "Adds AI search to the settings search: describe what you want to do, and on-device Gemini Nano or a downloaded AI model finds the settings.",
+    description = "Adds AI search to the settings search: describe what you want to do, " +
+            "and on-device Gemini Nano or a downloaded AI model finds the settings.",
     default = true
 ) {
     compatibleWith(COMPATIBILITY_YOUTUBE)
@@ -42,7 +43,11 @@ val settingsAssistantPatch = patch(
 
         PreferenceScreen.MORPHE_SETTINGS.addPreferences(
             noTitleUnsortedPreferenceCategory(
-                SwitchPreference("morphe_settings_ai_search", summary = true),
+                SwitchPreference(
+                    key = "morphe_settings_ai_search",
+                    summary = true,
+                    tag = "app.morphe.extension.assistant.AiSearchSwitchPreference"
+                ),
                 NonInteractivePreference(
                     key = "morphe_settings_ai_search_remove",
                     titleKey = "morphe_settings_assistant_model_remove",

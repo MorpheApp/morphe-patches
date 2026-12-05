@@ -59,6 +59,7 @@ import app.morphe.extension.shared.Logger;
 import app.morphe.extension.shared.Utils;
 import app.morphe.extension.shared.requests.Requester;
 import app.morphe.extension.shared.settings.StringSetting;
+import app.morphe.extension.shared.settings.search.AiSearchAvailability;
 
 /**
  * Search that finds settings by meaning, for phones without Gemini Nano. An embedding model the
@@ -128,11 +129,6 @@ final class AssistantLocalModel {
      * download is replaced.
      */
     private static final String INSTALL_ID = "embeddinggemma-2-text-270m/litertlm-0.19.1";
-
-    /**
-     * ABIs the LiteRT-LM AAR has native libraries for.
-     */
-    private static final String[] SUPPORTED_ABIS = {"arm64-v8a", "x86_64"};
 
     /**
      * A setting to find. The text is what the model reads, and the key is given back in results.
@@ -288,26 +284,10 @@ final class AssistantLocalModel {
     }
 
     /**
-     * @return The ABI of the native library to download, or null if LiteRT-LM has none for
-     * this phone.
-     */
-    @Nullable
-    private static String getAbi() {
-        for (String abi : Build.SUPPORTED_ABIS) {
-            for (String supported : SUPPORTED_ABIS) {
-                if (supported.equals(abi)) {
-                    return abi;
-                }
-            }
-        }
-        return null;
-    }
-
-    /**
      * @return If this phone can run the search model.
      */
     static boolean isSupported() {
-        return getAbi() != null;
+        return AiSearchAvailability.isSupported();
     }
 
     /**
@@ -433,7 +413,8 @@ final class AssistantLocalModel {
         if (downloading) {
             return;
         }
-        String abi = getAbi();
+        // The ABI of the native library to download.
+        String abi = AiSearchAvailability.getSupportedAbi();
         if (abi == null) {
             return;
         }

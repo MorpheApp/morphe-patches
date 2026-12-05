@@ -64,7 +64,7 @@ public class MiscellaneousPreferenceCategory extends ConditionalPreferenceCatego
         addPreference(clearNewIndicator);
 
         if (RedditSettingsStyle.isModernStyle() && SettingsAssistantPatch.isPatchIncluded()) {
-            addPreference(new BooleanSettingPreference(context, SharedSettings.SETTINGS_AI_SEARCH));
+            addPreference(RedditSettingsAssistantHost.createSwitchPreference(context));
             addPreference(RedditSettingsAssistantHost.createRemovePreference(context));
         }
 

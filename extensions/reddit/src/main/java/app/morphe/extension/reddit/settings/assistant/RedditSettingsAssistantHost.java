@@ -20,11 +20,13 @@ import java.util.List;
 import java.util.Locale;
 import java.util.Set;
 
+import app.morphe.extension.assistant.AiSearchSwitchPreference;
 import app.morphe.extension.assistant.RemoveAiSearchPreference;
 import app.morphe.extension.assistant.SettingsAssistant;
 import app.morphe.extension.assistant.SettingsAssistantHost;
 import app.morphe.extension.reddit.settings.RedditActivityHook;
 import app.morphe.extension.reddit.settings.preference.RedditSettingsStyle;
+import app.morphe.extension.shared.settings.SharedSettings;
 import app.morphe.extension.shared.settings.search.BaseSearchViewController;
 
 public final class RedditSettingsAssistantHost implements SettingsAssistantHost {
@@ -50,6 +52,14 @@ public final class RedditSettingsAssistantHost implements SettingsAssistantHost 
     public static void attach(BaseSearchViewController controller) {
         controller.setSearchAssistant(SettingsAssistant.createSearchAssistant(
                 new RedditSettingsAssistantHost()));
+    }
+
+    public static Preference createSwitchPreference(Context context) {
+        AiSearchSwitchPreference preference =
+                new AiSearchSwitchPreference(context, SharedSettings.SETTINGS_AI_SEARCH);
+        preference.setTitle(str("morphe_settings_ai_search_title"));
+        preference.setSummary(str("morphe_settings_ai_search_summary"));
+        return preference;
     }
 
     public static Preference createRemovePreference(Context context) {

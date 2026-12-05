@@ -82,7 +82,7 @@ public final class SettingsAssistant {
     }
 
     static boolean isEnabled() {
-        return SharedSettings.SETTINGS_AI_SEARCH.get();
+        return SharedSettings.SETTINGS_AI_SEARCH.get() && SharedSettings.SETTINGS_AI_SEARCH.isAvailable();
     }
 
     // region Lifecycle
