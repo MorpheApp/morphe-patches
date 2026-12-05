@@ -424,6 +424,8 @@ public final class LayoutComponentsFilter extends Filter {
     private final ByteArrayFilterGroup membersOnlyBadgeIconBuffer;
     private final StringFilterGroup videoMetadataLabels;
     private final StringFilterGroup videoRecommendationLabels;
+    private final StringFilterGroup videoSubtitleBadge;
+    private final ByteArrayFilterGroup videoSubtitleAiLabelBuffer;
 
     public LayoutComponentsFilter() {
         exceptions.addPatterns(
@@ -899,6 +901,17 @@ public final class LayoutComponentsFilter extends Filter {
                 "endorsement_header_footer.e"
         );
 
+        videoSubtitleBadge = new StringFilterGroup(
+                Settings.SANITIZE_VIDEO_SUBTITLE,
+                "video_subtitle.e"
+        );
+
+        videoSubtitleAiLabelBuffer = new ByteArrayFilterGroup(
+                null,
+                "yt_outline_experimental_info_circle",
+                "yt_outline_info_circle"
+        );
+
         final var videoThumbnail = new StringFilterGroup(
                 Settings.HIDE_VIDEO_THUMBNAIL,
                 "video_lockup_thumbnail.e"
@@ -957,6 +970,7 @@ public final class LayoutComponentsFilter extends Filter {
                 videoLabels,
                 videoMetadataLabels,
                 videoRecommendationLabels,
+                videoSubtitleBadge,
                 videoThumbnail,
                 videoTitle,
                 webLinkPanel
@@ -1329,6 +1343,13 @@ public final class LayoutComponentsFilter extends Filter {
 
         if (matchedGroup == videoRecommendationLabels) {
             return NavigationBar.isSearchBarActive();
+        }
+
+        if (matchedGroup == videoSubtitleBadge) {
+            // Only the elements inside the badge. The containers of the subtitle that hold the badge
+            // also hold the channel name, and their buffers list the icons of the whole page.
+            return Utils.contains(path, "|badge.e")
+                    && videoSubtitleAiLabelBuffer.check(buffer).isFiltered();
         }
 
         return true;
