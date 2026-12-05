@@ -26,6 +26,7 @@ import java.util.regex.Pattern;
 import app.morphe.extension.reddit.settings.Settings;
 import app.morphe.extension.reddit.utils.ComposeUtils;
 import app.morphe.extension.shared.Logger;
+import app.morphe.extension.shared.settings.preference.SeekBarPreference;
 
 /**
  * Shows the text of image, gallery and video posts below the media in the feed,
@@ -109,9 +110,6 @@ public final class ShowPostTextInFeedPatch {
      * Number of waiting post ids, after which posts that no longer exist are removed.
      */
     private static final int WAITING_POSTS_CLEANUP_SIZE = 500;
-
-    private static final int MIN_LINES = 1;
-    private static final int MAX_LINES = 20;
 
     /**
      * Space between the media and the added text, in dp.
@@ -202,7 +200,7 @@ public final class ShowPostTextInFeedPatch {
             String markdown = link.getSelftext();
             if (markdown == null || markdown.isEmpty()) return;
             if (markdown.length() > MAX_MARKDOWN_LENGTH) {
-                markdown = markdown.substring(0, MAX_MARKDOWN_LENGTH);
+                markdown = truncateMarkdown(markdown);
             }
 
             onText(getFullId(postId), markdown);
@@ -323,15 +321,29 @@ public final class ShowPostTextInFeedPatch {
             POSTS_WITH_ADDED_TEXT.add(fullId);
         }
 
-        final boolean added = post.patch_addPostText(plainText, getMaxLines());
+        final boolean added;
+        // The feed and the background load can both add the text to the same post.
+        synchronized (post) {
+            added = post.patch_addPostText(plainText,
+                    SeekBarPreference.clampToRange(Settings.POST_TEXT_IN_FEED_MAX_LINES));
+        }
         Logger.printDebug(() -> fullId + (added
                 ? " post text added"
                 : " already shows a text, not added"));
     }
 
-    private static int getMaxLines() {
-        final int lines = Settings.POST_TEXT_IN_FEED_MAX_LINES.get();
-        return Math.max(MIN_LINES, Math.min(MAX_LINES, lines));
+    /**
+     * Cuts the Markdown to {@link #MAX_MARKDOWN_LENGTH}. A spoiler that the cut leaves
+     * without its closing mark is removed, as an unclosed spoiler is shown as plain text.
+     */
+    private static String truncateMarkdown(String markdown) {
+        String truncated = markdown.substring(0, MAX_MARKDOWN_LENGTH);
+        final int spoilerStart = truncated.lastIndexOf(">!");
+        if (spoilerStart >= 0 && truncated.indexOf("!<", spoilerStart) < 0
+                && markdown.indexOf("!<", spoilerStart) >= 0) {
+            truncated = truncated.substring(0, spoilerStart);
+        }
+        return truncated;
     }
 
     private static String getFullId(String postId) {
