@@ -895,8 +895,8 @@ final class CoverStyleDrawable extends Drawable {
 
     private int resolveDiscColor(String token, int fallback, float darkenAmount) {
         if (token != null && token.equalsIgnoreCase("auto")) {
-            int base = LyricsTextColor.resolve(Settings.LYRICS_TEXT_COLOR_SLOT.get(),
-                    Settings.LYRICS_FULLSCREEN_TEXT_COLOR.get());
+            int slot = LyricsBackgroundStyle.savedTextColorSlot(true);
+            int base = LyricsTextColor.resolve(slot, LyricsBackgroundStyle.savedCustomTextColor(true));
             return darken(base, darkenAmount);
         }
         return CoverStyleConfig.color(token, fallback);

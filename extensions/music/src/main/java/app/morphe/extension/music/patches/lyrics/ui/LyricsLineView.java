@@ -2255,7 +2255,7 @@ final class LyricsLineView extends TextView {
                 final float trail = cachedWordTrailX[i];
                 final boolean isMainWord = romaStart < 0 || s < romaStart;
                 // Reading spans light themselves: mirroring a main word's window misses unmatched groups.
-                if (karaokeMode && !allSung && !isMainWord
+                if (karaokeMode && activeLine && !allSung && !isMainWord
                         && currentPos >= timing.startMs() && currentPos < timing.endMs()) {
                     final boolean readingRtl = isRightToLeftLine(layout, lineNum);
                     lineKaraokeStartX[lineNum] = readingRtl ? trail : lead;
@@ -2278,7 +2278,7 @@ final class LyricsLineView extends TextView {
                 // Karaoke lights only the word being sung; earlier words fall back to the
                 // unsung span underneath. The snapped edge above removes the in-word sweep.
                 // Stepped progress is 0/1, so use the word's time window to find the singing word.
-                if (karaokeMode && !allSung
+                if (karaokeMode && activeLine && !allSung
                         && currentPos >= timing.startMs() && currentPos < timing.endMs()) {
                     final boolean lnRtl = isRightToLeftLine(layout, lineNum);
                     lineKaraokeStartX[lineNum] = lnRtl ? trail : lead;
@@ -2315,6 +2315,11 @@ final class LyricsLineView extends TextView {
                         lineEdge = lineLeft + (reach - lineLeft) * lineProgress;
                     }
                     lineMaxSungX[ln] = extendSung(lineMaxSungX[ln], lineEdge, isLnRtl);
+                    if (karaokeMode && activeLine && !allSung
+                            && currentPos >= timing.startMs() && currentPos < timing.endMs()) {
+                        lineKaraokeStartX[ln] = isLnRtl ? reach : lineLeft;
+                        lineKaraokeEndX[ln] = isLnRtl ? lineRight : reach;
+                    }
                 }
             }
 
@@ -3299,8 +3304,8 @@ final class LyricsLineView extends TextView {
         long livePos = hasAnimatedWordSweep ? getLiveClockPositionMs() : 0L;
         float speed = LyricsManager.getInstance().getPlaybackSpeed();
         boolean playing = LyricsManager.getInstance().isPlaying();
-        // A freshly built line may be drawn before the next panel tick; fall back to the real clock.
-        long nowUptimeMs = animationTickMs > 0L ? animationTickMs : SystemClock.uptimeMillis();
+        // Never fall back to a stale handler tick timestamp between Choreographer frames, or spring dt clamps to 0.001f.
+        long nowUptimeMs = Math.max(animationTickMs, SystemClock.uptimeMillis());
 
         final boolean effectiveActive = hasAnimatedWordSweep && activeLine;
 
@@ -3487,17 +3492,28 @@ final class LyricsLineView extends TextView {
 
     /** Whether the words are being swept now, or the line is still fading out of it. */
     private boolean hasWordSweep() {
-        return unsungColor != 0 && !wordTimings.isEmpty() && sweepEnabled && !allSung
-                && (activeLine || lineLookAnimator != null);
+        return LyricsViewSupport.shouldDimBaseForWordSweep(
+                unsungColor,
+                !wordTimings.isEmpty(),
+                sweepEnabled,
+                allSung,
+                activeLine,
+                lineLookAnimator != null,
+                Settings.isWordAnimKaraoke());
     }
 
     /** {@return the alpha of the main text where it is not sung yet} */
     private float unsungMainAlpha(boolean hasWordSweep) {
-        if (lineLookInitialized) {
-            return hasWordSweep ? lookCurUnsungAlpha : lookCurAlpha;
-        }
-        final boolean dimMain = unsungColor != 0 && !wordTimings.isEmpty() && sweepEnabled && !allSung;
-        return (dimMain ? LyricsColors.UNSUNG_ALPHA : baseTextAlpha / 255f) * lineAlpha;
+        final boolean dimMain = unsungColor != 0 && !wordTimings.isEmpty() && sweepEnabled
+                && (!allSung || Settings.isWordAnimKaraoke());
+        return LyricsViewSupport.resolveUnsungMainAlpha(
+                lineLookInitialized,
+                hasWordSweep,
+                lookCurUnsungAlpha,
+                lookCurAlpha,
+                dimMain,
+                baseTextAlpha,
+                lineAlpha);
     }
 
     private float translationAlpha() {

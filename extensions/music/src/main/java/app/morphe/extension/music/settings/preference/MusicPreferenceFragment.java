@@ -37,6 +37,8 @@ public class MusicPreferenceFragment extends ToolbarPreferenceFragment {
         super.onActivityResult(requestCode, resultCode, data);
         if (requestCode == LyricsCustomFontPreference.PICK_FONT_REQUEST_CODE) {
             LyricsCustomFontPreference.handleActivityResult(getContext(), resultCode, data);
+        } else if (requestCode == LyricsBackgroundPreference.PICK_BG_PHOTO_REQUEST_CODE) {
+            LyricsBackgroundPreference.handleActivityResult(getContext(), resultCode, data);
         }
     }
 

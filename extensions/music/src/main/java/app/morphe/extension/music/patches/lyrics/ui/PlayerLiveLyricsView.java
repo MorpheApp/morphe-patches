@@ -62,9 +62,11 @@ import app.morphe.extension.music.patches.lyrics.ui.PlayerLiveLyricsSupport.GapK
 import app.morphe.extension.music.patches.lyrics.ui.PlayerLiveLyricsSupport.LiveTextPlan;
 import app.morphe.extension.music.patches.lyrics.ui.PlayerLiveLyricsSupport.LiveTextSource;
 import app.morphe.extension.music.patches.lyrics.ui.PlayerLiveLyricsSupport.StateSnapshot;
+import app.morphe.extension.music.patches.lyrics.ui.PlayerLiveLyricsSupport.WordPaintState;
 import app.morphe.extension.music.patches.lyrics.ui.WordAnimationUtils.WipeResult;
 import app.morphe.extension.music.patches.lyrics.ui.WordSweepAnimator.EmphasisSample;
 import app.morphe.extension.music.settings.Settings;
+import app.morphe.extension.music.settings.Settings.WordHighlightMode;
 import app.morphe.extension.shared.Logger;
 import app.morphe.extension.shared.ResourceUtils;
 import app.morphe.extension.shared.Utils;
@@ -1699,7 +1701,8 @@ public final class PlayerLiveLyricsView extends View
                 : canvas.save();
         canvas.clipRect(0, 0, viewportWidth, layerHeight);
 
-        final boolean smoothSweep = Settings.isWordAnimSmooth();
+        final WordHighlightMode highlightMode = Settings.wordHighlightMode();
+        final boolean smoothSweep = highlightMode == WordHighlightMode.SMOOTH;
         final boolean anyGlow = stepWordMotions(positionMs, now, smoothSweep);
 
         canvas.save();
@@ -1714,9 +1717,11 @@ public final class PlayerLiveLyricsView extends View
                 drawMaskedHeavyGlow(canvas, cache, layout.getHeight());
             }
             if (lineMotionOff) {
-                drawMaskedWholeLine(canvas, cache, layout, sweepX, sungColor, unsungColor, smoothSweep);
+                drawMaskedWholeLine(canvas, cache, layout, highlightMode, positionMs, sweepX,
+                        sungColor, unsungColor);
             } else {
-                drawMaskedWords(canvas, cache, layout.getHeight(), sweepX, sungColor, unsungColor);
+                drawMaskedWords(canvas, cache, layout.getHeight(), highlightMode, positionMs, sweepX,
+                        sungColor, unsungColor);
             }
         } else {
             textPaint.setShader(null);
@@ -1807,36 +1812,75 @@ public final class PlayerLiveLyricsView extends View
     }
 
     private void drawMaskedWholeLine(Canvas canvas, ClusterMaskCache cache, StaticLayout layout,
-                                     float sweepX, int sungColor, int unsungColor, boolean smoothSweep) {
+                                     WordHighlightMode mode, long positionMs, float sweepX,
+                                     int sungColor, int unsungColor) {
         Bitmap lineMask = cache.obtain(0, layout);
         if (lineMask == null) {
             return;
         }
-        final float halfEdge = sweepSoftEdgePx * 0.5f;
+        final boolean smoothSweep = mode == WordHighlightMode.SMOOTH;
+        final float maskScale = cache.scaleOf(0);
         final float liftY = smoothSweep ? -lineElevateLift() : 0f;
-        final float maskSweep = sweepX + lineLeftPx;
-        final boolean notStartedYet = hasWordSweep
-                && (lineIsRtl ? sweepX >= totalTextWidth : sweepX <= 0f);
+        final float maskMinX = -maskPadPx;
+        final float maskMaxX = layout.getWidth() + maskPadPx;
+        final float maskMinY = -maskPadPx;
+        final float maskMaxY = layout.getHeight() + maskPadPx;
+        ColorFilter pastFilter = cache.pastTint.get(sungColor);
+        ColorFilter unlitFilter = cache.unlitTint.get(unsungColor);
+
         canvas.save();
         canvas.translate(-lineLeftPx, liftY);
+        if (mode == WordHighlightMode.KARAOKE) {
+            cache.drawMaskTinted(canvas, lineMask, maskScale, unlitFilter, 1f, false);
+            for (int k = 0; k < wordCount; k++) {
+                if (PlayerLiveLyricsSupport.isKaraokeWordLit(wordStartMs[k], wordEndMs[k], positionMs)) {
+                    float clipL = wordVisualL[k] <= 0.5f ? maskMinX : (wordVisualL[k] + lineLeftPx);
+                    float clipR = wordVisualR[k] >= totalTextWidth - 0.5f
+                            ? maskMaxX : (wordVisualR[k] + lineLeftPx);
+                    cache.drawClippedMask(canvas, lineMask, maskScale, pastFilter,
+                            Math.max(maskMinX, clipL), maskMinY, Math.min(maskMaxX, clipR), maskMaxY);
+                }
+            }
+            canvas.restore();
+            return;
+        }
+
+        final float activeSweep = mode == WordHighlightMode.CHARACTER
+                ? PlayerLiveLyricsSupport.computeSteppedSweepX(
+                        wordEndX, wordStartMs, wordCount, totalTextWidth, positionMs, lineIsRtl)
+                : sweepX;
+        final boolean notStartedYet = hasWordSweep
+                && (lineIsRtl ? activeSweep >= totalTextWidth : activeSweep <= 0f);
+        final boolean allFinished = hasWordSweep
+                && (lineIsRtl ? activeSweep <= 0f : activeSweep >= totalTextWidth);
+
         if (notStartedYet) {
-            cache.drawMaskTinted(canvas, lineMask, cache.scaleOf(0),
-                    cache.unlitTint.get(unsungColor), 1f, false);
-        } else {
+            cache.drawMaskTinted(canvas, lineMask, maskScale, unlitFilter, 1f, false);
+        } else if (allFinished) {
+            cache.drawMaskTinted(canvas, lineMask, maskScale, pastFilter, 1f, false);
+        } else if (smoothSweep) {
+            final float halfEdge = sweepSoftEdgePx * 0.5f;
+            final float maskSweep = activeSweep + lineLeftPx;
             wipeScratch.bandStart = lineIsRtl ? (maskSweep + halfEdge) : (maskSweep - halfEdge);
             wipeScratch.bandEnd = lineIsRtl ? (maskSweep - halfEdge) : (maskSweep + halfEdge);
-            cache.drawMaskBand(canvas, lineMask, cache.scaleOf(0), wipeScratch, sungColor, unsungColor);
+            cache.drawMaskBand(canvas, lineMask, maskScale, wipeScratch, sungColor, unsungColor);
+        } else {
+            final float maskSweep = activeSweep + lineLeftPx;
+            cache.drawCrispSplit(canvas, lineMask, maskScale, maskSweep, lineIsRtl,
+                    maskMinX, maskMaxX, maskMinY, maskMaxY, pastFilter, unlitFilter);
         }
         canvas.restore();
     }
 
     private void drawMaskedWords(Canvas canvas, ClusterMaskCache cache, int layoutHeight,
-                                 float sweepX, int sungColor, int unsungColor) {
+                                 WordHighlightMode mode, long positionMs, float sweepX,
+                                 int sungColor, int unsungColor) {
         ColorFilter pastFilter = cache.pastTint.get(sungColor);
         ColorFilter unlitFilter = cache.unlitTint.get(unsungColor);
         final float halfEdge = sweepSoftEdgePx * 0.5f;
         final float pivotY = layoutHeight * 0.5f;
-        final boolean notStartedYet = hasWordSweep
+        final boolean notStartedYet = mode == WordHighlightMode.SMOOTH
+                && hasWordSweep
                 && (lineIsRtl ? sweepX >= totalTextWidth : sweepX <= 0f);
 
         for (int k = 0; k < wordCount; k++) {
@@ -1849,20 +1893,32 @@ public final class PlayerLiveLyricsView extends View
             if (mask == null) {
                 continue;
             }
+            final float scale = cache.scaleOf(idx);
             final float wL = wordVisualL[idx];
             final float wR = wordVisualR[idx];
+            final WordPaintState state = notStartedYet
+                    ? WordPaintState.UNLIT
+                    : PlayerLiveLyricsSupport.resolveWordPaintState(
+                            mode, wordStartMs[idx], wordEndMs[idx], positionMs,
+                            sweepX, wL, wR, halfEdge);
 
             canvas.save();
             applyWordTransform(canvas, idx, pivotY);
-            if (notStartedYet || sweepX <= wL - halfEdge) {
-                cache.drawMaskTinted(canvas, mask, cache.scaleOf(idx), unlitFilter, 1f, false);
-            } else if (sweepX >= wR + halfEdge) {
-                cache.drawMaskTinted(canvas, mask, cache.scaleOf(idx), pastFilter, 1f, false);
-            } else {
+            if (state == WordPaintState.UNLIT) {
+                cache.drawMaskTinted(canvas, mask, scale, unlitFilter, 1f, false);
+            } else if (state == WordPaintState.LIT) {
+                cache.drawMaskTinted(canvas, mask, scale, pastFilter, 1f, false);
+            } else if (mode == WordHighlightMode.SMOOTH) {
                 final float localSweep = sweepX - wL;
                 wipeScratch.bandStart = localSweep - halfEdge;
                 wipeScratch.bandEnd = localSweep + halfEdge;
-                cache.drawMaskBand(canvas, mask, cache.scaleOf(idx), wipeScratch, sungColor, unsungColor);
+                cache.drawMaskBand(canvas, mask, scale, wipeScratch, sungColor, unsungColor);
+            } else {
+                final float localSweep = sweepX - wL;
+                cache.drawCrispSplit(canvas, mask, scale, localSweep, false,
+                        -maskPadPx, wLayout.getWidth() + maskPadPx,
+                        -maskPadPx, wLayout.getHeight() + maskPadPx,
+                        pastFilter, unlitFilter);
             }
             canvas.restore();
         }

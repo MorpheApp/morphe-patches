@@ -185,7 +185,7 @@ public final class LyricsPanelView extends FrameLayout
 
     private final DynamicBackgroundView dynamicBackgroundView;
     @Nullable
-    private Bitmap customBackgroundPhoto;
+    private Bitmap lastBackgroundArtwork;
 
     int getDynamicBackgroundVisibility() {
         return dynamicBackgroundView.getVisibility();
@@ -195,14 +195,68 @@ public final class LyricsPanelView extends FrameLayout
         dynamicBackgroundView.setVisibility(visibility);
     }
 
-    @Nullable
-    Bitmap getCustomBackgroundPhoto() {
-        return customBackgroundPhoto;
+    void setDynamicBackgroundFullscreen(boolean fullscreen) {
+        dynamicBackgroundView.setFullscreenSurface(fullscreen);
     }
 
-    void setCustomBackgroundPhoto(@Nullable Bitmap bitmap) {
-        customBackgroundPhoto = bitmap;
-        if (isFullscreen()) fullscreenController.applyFullscreenBackground();
+    boolean hasLightSolidBackground() {
+        boolean fullscreen = isFullscreen();
+        if (LyricsBackgroundStyle.savedSurfaceMode(fullscreen) != LyricsShareCardRenderer.BackgroundMode.SOLID_COLOR) {
+            return false;
+        }
+        return LyricsBackgroundStyle.isLightColor(
+                LyricsBackgroundStyle.surfaceSolidColor(fullscreen, ThemeUtils.getAppBackgroundColor()));
+    }
+
+    void applyBackground() {
+        Bitmap artwork = LyricsManager.getInstance().getCurrentArtworkBitmap();
+        lastBackgroundArtwork = artwork;
+        if (isFullscreen()) {
+            fullscreenController.applyFullscreenBackground();
+            return;
+        }
+        dynamicBackgroundView.setFullscreenSurface(false);
+        Bitmap photo = LyricsBackgroundStyle.getCachedSurfacePhoto(getContext(), false);
+        boolean showBlurMesh = LyricsBackgroundStyle.usesSurfaceBlurMeshFallback(false, artwork, photo);
+        if (showBlurMesh) {
+            setBackground(null);
+            dynamicBackgroundView.setVisibility(
+                    LyricsBackgroundStyle.shouldShowSurfaceDynamicBlur(false, artwork, photo) ? VISIBLE : GONE);
+        } else {
+            setBackground(LyricsBackgroundStyle.createSurfaceBackground(false, artwork, photo));
+            dynamicBackgroundView.setVisibility(GONE);
+        }
+    }
+
+    private void refreshBackgroundIfArtworkChanged() {
+        if (LyricsBackgroundStyle.savedSurfaceMode(isFullscreen()) == LyricsShareCardRenderer.BackgroundMode.ALBUM_COVER
+                && LyricsManager.getInstance().getCurrentArtworkBitmap() != lastBackgroundArtwork) {
+            applyBackground();
+        }
+    }
+
+    private void applyTextColorOverrideForCurrentState() {
+        if (isFullscreen()) {
+            fullscreenController.applyTextColorOverride();
+            return;
+        }
+        Integer override = null;
+        int slot = LyricsBackgroundStyle.savedTextColorSlot(false);
+        if (slot != LyricsTextColor.DEFAULT_SLOT) {
+            override = LyricsTextColor.resolve(slot, LyricsBackgroundStyle.savedCustomTextColor(false));
+        } else if (hasLightSolidBackground()) {
+            override = 0xFF141416;
+        }
+        LyricsColors.applyFullscreenOverride(override);
+    }
+
+    void applyTextColorForCurrentState() {
+        if (isFullscreen()) {
+            fullscreenController.applyTextColorSetting();
+            return;
+        }
+        applyTextColorOverrideForCurrentState();
+        applyLyricColors();
     }
 
     private final ScrollView scrollView;
@@ -497,6 +551,7 @@ public final class LyricsPanelView extends FrameLayout
                 // The cached answer is kept here, since ticks carry no news of their own.
                 applyOverlayVisibility();
                 fullscreenController.onTick();
+                refreshBackgroundIfArtworkChanged();
             } catch (Exception ex) {
                 Logger.printDebug(() -> "Could not update lyrics panel view", ex);
             }
@@ -827,12 +882,8 @@ public final class LyricsPanelView extends FrameLayout
 
         fullscreenController = new LyricsFullscreenController(this);
         LyricsBackgroundStyle.setStyleChangedListener(() -> {
-            if (isFullscreen()) {
-                fullscreenController.applyFullscreenBackground();
-                fullscreenController.applyCoverStyleSetting();
-                // The auto text-colour slot is white; refresh the album palette for card/background swatches.
-                fullscreenController.applyTextColorSetting();
-            }
+            applyDynamicBackgroundSettings();
+            fullscreenController.applyCoverStyleSetting();
         });
 
         offsetRulerView = new OffsetRulerView(context);
@@ -1214,6 +1265,8 @@ public final class LyricsPanelView extends FrameLayout
         try {
             LyricsManager.getInstance().addListener(this);
             scrollEngine.attach();
+            applyBackground();
+            applyTextColorForCurrentState();
             handler.removeCallbacks(ticker);
             handler.post(ticker);
         } catch (Exception ex) {
@@ -1601,7 +1654,7 @@ public final class LyricsPanelView extends FrameLayout
             resetTransientModes();
         }
 
-        if (!(getParent() instanceof ViewGroup parent)) {
+        if (!(getParent() instanceof ViewGroup parent) || isFullscreen()) {
             return;
         }
 
@@ -1736,10 +1789,10 @@ public final class LyricsPanelView extends FrameLayout
     }
 
     public void applyFullscreenTextColorSetting() {
-        fullscreenController.applyTextColorSetting();
+        applyTextColorForCurrentState();
     }
 
-    public void applyLyricColors() {
+    private void applyChromeColors() {
         LyricsColors.invalidate();
         final int color = LyricsColors.lineTextColor();
         creditView.setTextColor(color);
@@ -1752,14 +1805,24 @@ public final class LyricsPanelView extends FrameLayout
         retintButton(copyView);
         retintButton(refreshView);
         retintButton(jumpToCurrentView);
+        if (isFullscreen()) {
+            fullscreenController.applyChromeColors();
+        }
+    }
+
+    public void applyLyricColors() {
+        applyChromeColors();
         applyLyricLayoutSettings();
     }
 
-    /** Default/reset keeps the app background; an explicit card background colour can be used. */
-    private static int activeButtonForeground() {
-        return LyricsBackgroundStyle.savedColorSlot() == 0
-                ? ThemeUtils.getAppBackgroundColor()
-                : LyricsBackgroundStyle.solidColor(ThemeUtils.getAppBackgroundColor());
+    /** Default/reset keeps the app background; an explicit surface solid background colour can be used. */
+    private int activeButtonForeground() {
+        boolean fullscreen = isFullscreen();
+        boolean solidActive = LyricsBackgroundStyle.savedSurfaceMode(fullscreen) == LyricsShareCardRenderer.BackgroundMode.SOLID_COLOR
+                && LyricsBackgroundStyle.savedSurfaceColorSlot(fullscreen) != 0;
+        return solidActive
+                ? LyricsBackgroundStyle.surfaceSolidColor(fullscreen, ThemeUtils.getAppBackgroundColor())
+                : ThemeUtils.getAppBackgroundColor();
     }
 
     private void retintButton(@Nullable TextView button) {
@@ -1776,7 +1839,10 @@ public final class LyricsPanelView extends FrameLayout
 
     private void showLyrics(Lyrics newLyrics) {
         try {
+            applyBackground();
+            applyTextColorOverrideForCurrentState();
             buildLyrics(newLyrics);
+            applyChromeColors();
             fullscreenController.onLyricsChanged();
         } catch (Throwable ex) {
             Logger.printExceptionIfDebug(() -> "Debug: buildLyrics failure", ex);
@@ -5673,16 +5739,17 @@ public final class LyricsPanelView extends FrameLayout
             Set<Integer> newActiveSet = inGapBreak
                     ? Collections.emptySet()
                     : computeActiveLines(pos);
-            if (!inGapBreak && hasPendingSeek && seekState.pendingSeekMainIndex() >= 0) {
-                final int pending = seekState.pendingSeekMainIndex();
+            final int pinnedTapped = seekState.pinnedTappedMainIndex(pos, manager.isPlaying());
+            if (!inGapBreak && pinnedTapped >= 0 && pinnedTapped < retimedLyrics.size()) {
+                final long cutoffPos = Math.max(pos, retimedLyrics.get(pinnedTapped).startMs());
                 newActiveSet = new TreeSet<>(newActiveSet);
                 // A tap-to-seek pins playback at the new line's start. Retiming extends the
                 // previous line's end up to this start, so without this it stays lit alongside
-                // the tapped line (and brighter, since the tapped line's progress is zero).
-                newActiveSet.removeIf(idx -> idx != pending
+                // the tapped line while paused or while the seek settles.
+                newActiveSet.removeIf(idx -> idx != pinnedTapped
                         && idx >= 0 && idx < retimedLyrics.size()
-                        && retimedLyrics.get(idx).actualEndTimeMs() < pos);
-                newActiveSet.add(pending);
+                        && retimedLyrics.get(idx).actualEndTimeMs() <= cutoffPos);
+                newActiveSet.add(pinnedTapped);
             }
 
             int newPrimary;
@@ -5690,8 +5757,8 @@ public final class LyricsPanelView extends FrameLayout
                 newPrimary = -1;
             } else if (activeGi != null && pos < activeGi.nextStartMs()) {
                 newPrimary = Math.max(0, Math.min(activeGi.beforeLineIndex(), lineViews.size() - 1));
-            } else if (hasPendingSeek && seekState.pendingSeekMainIndex() >= 0) {
-                newPrimary = seekState.pendingSeekMainIndex();
+            } else if (pinnedTapped >= 0) {
+                newPrimary = pinnedTapped;
             } else if (!retimedLyrics.isEmpty() && (pos + LyricsRetiming.SCROLL_LOOK_AHEAD_MIN_MS) < retimedLyrics.get(0).startMs()) {
                 newPrimary = 0;
             } else {
@@ -6940,8 +7007,8 @@ public final class LyricsPanelView extends FrameLayout
                             initialTransOn,
                             swapTransRoma,
                             forceCenter,
-                            getCustomBackgroundPhoto(),
-                            LyricsPanelView.this::setCustomBackgroundPhoto,
+                            null,
+                            null,
                             this::exitShareSelectionMode,
                             () -> {
                                 shareExportInProgress = false;
@@ -7178,9 +7245,9 @@ public final class LyricsPanelView extends FrameLayout
     }
 
     public void applyDynamicBackgroundSettings() {
-        dynamicBackgroundView.setVisibility(Settings.LYRICS_DYNAMIC_BACKGROUND.get() ? VISIBLE : GONE);
+        applyBackground();
+        applyTextColorForCurrentState();
         dynamicBackgroundView.onSettingsChanged();
-        fullscreenController.applyFullscreenBackground();
     }
 
     public void applyLineOverlaySettings() {
