@@ -74,7 +74,9 @@ final class GlassNavigationBarSearchButton extends View {
     private static final int SHADOW_MARGIN = GlassNavigationBarEdge.getShadowMargin();
 
     private static WeakReference<GlassNavigationBarSearchButton> buttonRef = new WeakReference<>(null);
-    private static boolean isBottomNavAttached;
+    // Weak keys ensure a missed detach cannot keep a view here. Views, not a flag, because a link
+    // opens another activity whose navigation bar detaches while this window still shows its own.
+    private static final Set<View> bottomNavViews = Collections.newSetFromMap(new WeakHashMap<>());
     // Weak keys ensure a missed detach cannot keep the search button hidden forever.
     private static final Set<Object> openSheets = Collections.newSetFromMap(new WeakHashMap<>());
 
@@ -208,7 +210,9 @@ final class GlassNavigationBarSearchButton extends View {
      * Adds the button to the window of the screen with the navigation bar.
      */
     static void onBottomNavAttached(@Nullable View bottomNavView) {
-        isBottomNavAttached = true;
+        if (bottomNavView != null) {
+            bottomNavViews.add(bottomNavView);
+        }
 
         // The activity can be new.
         ViewGroup content = bottomNavView == null
@@ -228,9 +232,34 @@ final class GlassNavigationBarSearchButton extends View {
         update();
     }
 
-    static void onBottomNavDetached() {
-        isBottomNavAttached = false;
+    static void onBottomNavDetached(@Nullable View bottomNavView) {
+        if (bottomNavView != null) {
+            bottomNavViews.remove(bottomNavView);
+            restoreButtonRef(bottomNavView);
+        }
         update();
+    }
+
+    private static void restoreButtonRef(View detachedView) {
+        GlassNavigationBarSearchButton button = buttonRef.get();
+        View detachedRoot = detachedView.getRootView();
+        if (button == null || button.getRootView() != detachedRoot) {
+            return;
+        }
+
+        for (View bottomNavView : bottomNavViews) {
+            if (bottomNavView.isAttachedToWindow() && bottomNavView.getRootView() != detachedRoot) {
+                ViewGroup content = bottomNavView.getRootView().findViewById(android.R.id.content);
+                if (content == null) {
+                    continue;
+                }
+                GlassNavigationBarSearchButton other = content.findViewWithTag(BUTTON_TAG);
+                if (other != null) {
+                    buttonRef = new WeakReference<>(other);
+                    return;
+                }
+            }
+        }
     }
 
     static void onBottomSheetAttached(Object sheet) {
@@ -421,6 +450,19 @@ final class GlassNavigationBarSearchButton extends View {
         return insets.getSystemWindowInsetBottom();
     }
 
+    /**
+     * If a navigation bar is attached to the window of the button.
+     */
+    private static boolean isBottomNavInWindow(View button) {
+        View root = button.getRootView();
+        for (View bottomNavView : bottomNavViews) {
+            if (bottomNavView.isAttachedToWindow() && bottomNavView.getRootView() == root) {
+                return true;
+            }
+        }
+        return false;
+    }
+
     static void update() {
         GlassNavigationBarSearchButton button = buttonRef.get();
         if (button == null) {
@@ -429,7 +471,7 @@ final class GlassNavigationBarSearchButton extends View {
 
         final boolean show = GlassNavigationBarPatch.isSearchButtonShown()
                 && buttonSize > 0
-                && isBottomNavAttached
+                && isBottomNavInWindow(button)
                 && showBottomNav
                 && !isBarHidden
                 && openSheets.isEmpty();
