@@ -37,6 +37,7 @@ import app.morphe.extension.reddit.patches.KeepFeedPositionPatch;
 import app.morphe.extension.reddit.patches.KeywordFiltersPatch;
 import app.morphe.extension.reddit.patches.ShowFlairsInHomeFeedPatch;
 import app.morphe.extension.reddit.patches.ShowViewCountPatch;
+import app.morphe.extension.reddit.patches.SnapFeedScrollPatch;
 import app.morphe.extension.reddit.patches.TabletGridFeedPatch;
 import app.morphe.extension.reddit.settings.Settings;
 import app.morphe.extension.reddit.settings.preference.BooleanSettingPreference;
@@ -63,6 +64,7 @@ public class FeedPreferenceCategory extends ConditionalPreferenceCategory {
                 DisableRefreshOnBackPatch.isPatchIncluded() ||
                 HideExitHintPatch.isPatchIncluded() ||
                 FeedAutoScrollPatch.isPatchIncluded() ||
+                SnapFeedScrollPatch.isPatchIncluded() ||
                 TabletGridFeedPatch.isPatchIncluded() ||
                 FullWidthFeedMediaPatch.isPatchIncluded() ||
                 CollapsedHeadersPatch.isPatchIncluded() ||
@@ -172,6 +174,13 @@ public class FeedPreferenceCategory extends ConditionalPreferenceCategory {
             addIndentedPreference(group, new CustomDialogListPreference(
                     context,
                     Settings.FEED_AUTO_SCROLL_SPEED
+            ));
+        }
+
+        if (SnapFeedScrollPatch.isPatchIncluded()) {
+            group.addPreference(new BooleanSettingPreference(
+                    context,
+                    Settings.SNAP_FEED_SCROLL
             ));
         }
     }

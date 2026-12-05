@@ -223,6 +223,7 @@ val volumeKeyNavigationPatch = patch(
             mutableClassDefBy(itemOffsetField.definingClass).apply {
                 addPatchInterface(LAZY_LIST_ITEM_INTERFACE, "patch_getIndex", it.instructionMatches[8].fieldReference)
                 addPatchInterface(LAZY_LIST_ITEM_INTERFACE, "patch_getOffset", itemOffsetField)
+                addPatchInterface(LAZY_LIST_ITEM_INTERFACE, "patch_getSize", it.instructionMatches[9].fieldReference)
             }
 
             it.method.addInstruction(
