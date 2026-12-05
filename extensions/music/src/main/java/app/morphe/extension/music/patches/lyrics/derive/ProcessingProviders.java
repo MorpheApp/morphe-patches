@@ -174,7 +174,7 @@ public final class ProcessingProviders {
         if (!OPENAI_COMPATIBLE.equals(provider)) {
             return null;
         }
-        final String model = Settings.LYRICS_AI_MODEL.get();
+        final String model = OpenAIClient.activeModel();
         if (!OpenAIClient.fitsOneRequest(lines)) {
             return null;
         }
