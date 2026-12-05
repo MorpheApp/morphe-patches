@@ -65,11 +65,7 @@ module.exports = async ({ github, getOctokit, context, core }) => {
     owner,
     repo,
     issue,
-    comment: [
-      'This issue was deleted because it was not created with the bug report or feature request form.',
-      '',
-      `To report a bug or request a feature, open a new issue and choose one of the forms: https://github.com/${owner}/${repo}/issues/new/choose`,
-    ].join('\n'),
+    comment: `To report a bug or request a feature, open a new issue and choose one of the forms: https://github.com/${owner}/${repo}/issues/new/choose`,
   });
 
   core.setOutput('triage', 'false');
