@@ -2312,6 +2312,12 @@ AVC (H.264)
     <!-- 'Spoof video streams' should be the same translation used for 'morphe_spoof_video_streams_screen_title'. -->
     <string name="morphe_video_codec_avc_not_available">To force AVC, change \'Spoof video streams\' to \'Android Studio\', \'Android VR\' or \'visionOS\'</string>
 
+    <!-- video.audio.reduceBackgroundMusicPatch -->
+    <string name="morphe_reduce_background_music_title">Reduce background music</string>
+    <string name="morphe_reduce_background_music_summary">Isolates speech and lowers background music and ambient noise during video playback</string>
+    <string name="morphe_background_music_volume_title">Background music volume</string>
+    <string name="morphe_background_music_volume_summary">Amount of background music to keep (0 removes as much music as possible, 100 keeps original audio)</string>
+
     <!-- video.delay.videoDelayPatch -->
     <string name="morphe_video_delay_title">Video delay</string>
     <string name="morphe_video_delay_summary">Delays the video to keep it in sync with laggy audio, such as Bluetooth headphones (0-5000 ms)</string>

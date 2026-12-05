@@ -1122,6 +1122,8 @@ public class Settings extends SharedYouTubeSettings {
     public static final IntegerSetting SWIPE_ZONE_WIDTH = new IntegerSetting("morphe_swipe_zone_width", 37, true, new SideSwipeZonesAvailability());
 
     // Video
+    public static final BooleanSetting REDUCE_BACKGROUND_MUSIC = new BooleanSetting("morphe_reduce_background_music", FALSE);
+    public static final IntegerSetting BACKGROUND_MUSIC_VOLUME = new IntegerSetting("morphe_background_music_volume", 0, parent(REDUCE_BACKGROUND_MUSIC));
     public static final EnumSetting<PlaybackBufferSize> PLAYBACK_BUFFER_SIZE = new EnumSetting<>("morphe_playback_buffer_size", PlaybackBufferSize.DEFAULT, true);
     public static final IntegerSetting VIDEO_DELAY = new IntegerSetting("morphe_video_delay", 0);
     public static final BooleanSetting VIDEO_DELAY_BLUETOOTH_ONLY = new BooleanSetting("morphe_video_delay_bluetooth_only", TRUE);
@@ -1855,5 +1857,7 @@ public class Settings extends SharedYouTubeSettings {
         SeekBarPreference.register(new SeekBarConfig(LIVE_CHAT_TRANSLATE_MAX_LENGTH,
                 20, LIVE_CHAT_TRANSLATE_MAX_LENGTH_NO_LIMIT, 20, "", 1,
                 StringRef.sf("morphe_no_limit")));
+        SeekBarPreference.register(new SeekBarConfig(BACKGROUND_MUSIC_VOLUME,
+                0, 100, 5, "%"));
     }
 }

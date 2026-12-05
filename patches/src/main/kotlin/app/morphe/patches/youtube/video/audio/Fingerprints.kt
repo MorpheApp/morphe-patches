@@ -53,3 +53,28 @@ internal object VideoFormatsMaxFrameRateGetterFingerprint : Fingerprint(
         )
     )
 )
+
+/**
+ * All calls to AudioTrack.write(ByteBuffer, int, int) outside of the Morphe extension.
+ */
+internal object AudioTrackWriteFingerprint : Fingerprint(
+    filters = listOf(
+        methodCall(smali = "Landroid/media/AudioTrack;->write(Ljava/nio/ByteBuffer;II)I")
+    ),
+    custom = { _, classDef ->
+        !classDef.type.startsWith("Lapp/morphe/")
+    }
+)
+
+/**
+ * All calls to AudioTrack.flush() outside of the Morphe extension.
+ */
+internal object AudioTrackFlushFingerprint : Fingerprint(
+    filters = listOf(
+        methodCall(smali = "Landroid/media/AudioTrack;->flush()V")
+    ),
+    custom = { _, classDef ->
+        !classDef.type.startsWith("Lapp/morphe/")
+    }
+)
+
