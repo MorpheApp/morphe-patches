@@ -515,9 +515,16 @@ public final class DownloadsPatch extends BaseInAppDownloadsPatch {
         }
         if (isInAppDownloadMode()) {
             InAppDownloadState.onDownloadTapped(videoId);
-            return saveVideoCommand(videoId, List.of()).toByteArray();
+            return saveVideoCommand(videoId);
         }
         return null;
+    }
+
+    /**
+     * @return A command of the offline video endpoint that saves the song or video with the default formats.
+     */
+    public static byte[] saveVideoCommand(String videoId) {
+        return saveVideoCommand(videoId, List.of()).toByteArray();
     }
 
     /**

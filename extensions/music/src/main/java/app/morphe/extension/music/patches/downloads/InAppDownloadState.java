@@ -196,6 +196,14 @@ public final class InAppDownloadState {
     }
 
     /**
+     * @return The resolver of the offline video endpoint, or null if the app has not created it yet.
+     */
+    @Nullable
+    public static EndpointResolver getEndpointResolver() {
+        return endpointResolverRef.get();
+    }
+
+    /**
      * Injection point.
      * Called when a track store is created.
      */
