@@ -12,6 +12,8 @@ import static app.morphe.extension.shared.StringRef.str;
 import android.app.Dialog;
 import android.content.Context;
 import android.graphics.Typeface;
+import android.text.Spanned;
+import android.text.method.LinkMovementMethod;
 import android.preference.Preference;
 import android.preference.PreferenceCategory;
 import android.text.Html;
@@ -142,6 +144,9 @@ public class ScreenInfoCategory extends PreferenceCategory {
             summaryView.setText(summary);
             summaryView.setTextSize(14);
             summaryView.setTextColor(ThemeUtils.getAppForegroundColor());
+            if (summary instanceof Spanned) {
+                summaryView.setMovementMethod(LinkMovementMethod.getInstance());
+            }
             if (hasTitle) {
                 summaryView.setPadding(0, Dim.dp4, 0, 0);
             }

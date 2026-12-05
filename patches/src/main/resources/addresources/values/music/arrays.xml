@@ -459,4 +459,13 @@
         <item>30</item>
         <item>60</item>
     </string-array>
+
+    <string-array name="morphe_music_animated_artwork_priority_entries">
+        <item>@string/morphe_music_animated_artwork_priority_entry_spotify_canvas</item>
+        <item>@string/morphe_music_animated_artwork_priority_entry_apple_music</item>
+    </string-array>
+    <string-array name="morphe_music_animated_artwork_priority_entry_values">
+        <item>SPOTIFY_CANVAS</item>
+        <item>APPLE_MUSIC</item>
+    </string-array>
 </resources>
