@@ -65,7 +65,7 @@ public final class WebsiteStream {
 
     // StreamProtectionStatus.status.
     static final int STATUS_OK = 1;
-    private static final int STATUS_ATTESTATION_PENDING = 2;
+    static final int STATUS_ATTESTATION_PENDING = 2;
     private static final int STATUS_ATTESTATION_REQUIRED = 3;
 
     /**
@@ -282,6 +282,9 @@ public final class WebsiteStream {
         }
         if (previous < 0 && !adsInSession) {
             WebsiteSession.onSessionStatus(session, status == STATUS_OK);
+        }
+        if (status == STATUS_OK && previous != STATUS_OK) {
+            WebsiteSession.onSessionAttested(session);
         }
         if (status == STATUS_ATTESTATION_REQUIRED) {
             onFailure("attestation required");

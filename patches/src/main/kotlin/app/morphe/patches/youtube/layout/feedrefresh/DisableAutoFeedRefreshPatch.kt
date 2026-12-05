@@ -30,6 +30,7 @@ import app.morphe.patches.youtube.misc.settings.settingsPatch
 import app.morphe.patches.youtube.shared.Constants.COMPATIBILITY_YOUTUBE
 import app.morphe.util.indexOfFirstInstructionReversedOrThrow
 import app.morphe.util.insertLiteralOverride
+import com.android.tools.smali.dexlib2.AccessFlags
 import com.android.tools.smali.dexlib2.Opcode
 import com.android.tools.smali.dexlib2.iface.instruction.FiveRegisterInstruction
 import com.android.tools.smali.dexlib2.iface.instruction.OneRegisterInstruction
@@ -51,8 +52,8 @@ private const val EXTENSION_PANE_FRAGMENT_INTERFACE =
 private const val EXTENSION_SHORTS_PANE_FRAGMENT_INTERFACE =
     $$"Lapp/morphe/extension/youtube/patches/DisableAutoFeedRefreshPatch$ShortsPaneFragment;"
 
-private const val EXTENSION_SEARCH_RESULTS_PANE_FRAGMENT_INTERFACE =
-    $$"Lapp/morphe/extension/youtube/patches/DisableAutoFeedRefreshPatch$SearchResultsPaneFragment;"
+private const val EXTENSION_TABS_BAR_INTERFACE =
+    $$"Lapp/morphe/extension/youtube/patches/DisableAutoFeedRefreshPatch$TabsBar;"
 
 /**
  * Keeps a page that a page is opened from, so going back shows it as it was left.
@@ -150,6 +151,171 @@ internal val keepPagesPatch = patch(
         }
 
         val paneFragmentType = PaneFragmentSaveInstanceStateFingerprint.classDef.type
+
+        // The page tells the toolbar when it resumes, and the toolbar then shows the buttons of the page.
+        // A page shown again was not paused under the other page, so it tells the toolbar when it is shown,
+        // after the page above it was paused.
+        val paneFragmentOnResume = paneFragmentOnResumeFingerprint(
+            paneFragmentType,
+            if (is_20_51_or_greater) {
+                fieldAccess(
+                    opcode = Opcode.SGET_OBJECT,
+                    reference = FragmentOnResumeTraceEventFingerprint.instructionMatches[1].fieldReference
+                )
+            } else {
+                val resumeMethod = fragmentResumeLegacyFingerprint(fragmentType)
+                    .instructionMatches.first().methodReference
+                methodCall(
+                    opcode = Opcode.INVOKE_SUPER,
+                    definingClass = resumeMethod.definingClass,
+                    name = resumeMethod.name,
+                    parameters = listOf(),
+                    returnType = "V"
+                )
+            }
+        )
+        val toolbarFlagCall = paneFragmentOnResume.instructionMatches[1]
+        val toolbarProviderField = paneFragmentOnResume.instructionMatches[4].fieldReference
+        val toolbarProviderCall = paneFragmentOnResume.instructionMatches[5]
+        val viewLifecycleOwnerMethod = paneFragmentOnResume.instructionMatches[7].methodReference
+        val toolbarOnResumeMethod = paneFragmentOnResume.instructionMatches[9].methodReference
+        val toolbarType = toolbarOnResumeMethod.definingClass
+
+        // The page tells the toolbar when it resumes, and the toolbar then shows the buttons of the page.
+        // A page shown again was not paused under the other page, so it tells the toolbar when it is shown,
+        // after the page above it was paused.
+        val showsToolbarButtons = """
+            ${toolbarFlagCall.instruction.opcode.name} { p0 }, ${toolbarFlagCall.methodReference}
+            move-result v0
+            if-eqz v0, :toolbar_done
+            iget-object v0, p0, $toolbarProviderField
+            ${toolbarProviderCall.instruction.opcode.name} { v0 }, ${toolbarProviderCall.methodReference}
+            move-result-object v0
+            invoke-virtual { p0 }, $viewLifecycleOwnerMethod
+            move-result-object v1
+            invoke-interface { v0, v1 }, $toolbarOnResumeMethod
+            :toolbar_done
+        """
+
+        // The pages share the bar of the tabs under the toolbar, and the page opened from a page
+        // puts its own tabs in it. A page shown again puts its tabs back, as it does when it is created.
+        mutableClassDefBy(paneFragmentType).apply {
+            listOf(
+                "patch_getTabsBar" to toolbarTabsBarFingerprint(toolbarType).method,
+                "patch_getTabsBarContainer" to toolbarTabsBarContainerFingerprint(toolbarType).method
+            ).forEach { (name, toolbarMethod) ->
+                addPatchInterface(
+                    EXTENSION_PANE_FRAGMENT_INTERFACE,
+                    name,
+                    """
+                        ${toolbarFlagCall.instruction.opcode.name} { p0 }, ${toolbarFlagCall.methodReference}
+                        move-result v0
+                        if-eqz v0, :no_toolbar
+                        iget-object v0, p0, $toolbarProviderField
+                        ${toolbarProviderCall.instruction.opcode.name} { v0 }, ${toolbarProviderCall.methodReference}
+                        move-result-object v0
+                        check-cast v0, $toolbarType
+                        invoke-interface { v0 }, $toolbarMethod
+                        move-result-object v0
+                        return-object v0
+                        :no_toolbar
+                        const/4 v0, 0x0
+                        return-object v0
+                    """
+                )
+            }
+        }
+
+        mutableClassDefBy(DEFAULT_TABS_BAR_CLASS).apply {
+            val clearTabs = tabsBarClearTabsFingerprint(superclass!!)
+            val tabsLayoutField = clearTabs.instructionMatches[0].fieldReference
+            val tabsField = clearTabs.instructionMatches[2].fieldReference
+            val selectedTabField = clearTabs.instructionMatches[5].fieldReference
+            // The other fields that the pages set are the listeners of the tabs.
+            val listenerFields = clearTabs.classDef.fields.filter { field ->
+                AccessFlags.PUBLIC.isSet(field.accessFlags)
+                        && !AccessFlags.STATIC.isSet(field.accessFlags)
+                        && !AccessFlags.FINAL.isSet(field.accessFlags)
+                        && field.type.startsWith("L")
+                        && field.name != tabsLayoutField.name
+                        && field.name != tabsField.name
+            }
+            val clearIndicator = tabsBarClearIndicatorFingerprint(clearTabs.method)
+            val indicatorTabField = clearIndicator.instructionMatches[1].fieldReference
+            val indicatorOffsetField = clearIndicator.instructionMatches[2].fieldReference
+
+            addPatchInterface(EXTENSION_TABS_BAR_INTERFACE, "patch_clearTabs", clearIndicator.method)
+            addPatchInterface(EXTENSION_TABS_BAR_INTERFACE, "patch_getTabs", tabsField)
+            addPatchInterface(
+                EXTENSION_TABS_BAR_INTERFACE,
+                "patch_addTab",
+                """
+                    iget-object v0, p0, $tabsField
+                    invoke-virtual { v0, p1 }, Ljava/util/ArrayList;->add(Ljava/lang/Object;)Z
+                    iget-object v0, p0, $tabsLayoutField
+                    invoke-virtual { v0, p1 }, Landroid/widget/LinearLayout;->addView(Landroid/view/View;)V
+                    return-void
+                """
+            )
+            addPatchInterface(EXTENSION_TABS_BAR_INTERFACE, "patch_getSelectedTab", selectedTabField)
+            addPatchInterface(
+                EXTENSION_TABS_BAR_INTERFACE,
+                "patch_selectTab",
+                """
+                    if-ltz p1, :done
+                    iput p1, p0, $selectedTabField
+                    const/4 v0, 0x1
+                    invoke-virtual { p0, p1, v0 }, ${tabsBarShowTabSelectedFingerprint(superclass!!).method}
+                    :done
+                    return-void
+                """
+            )
+            addPatchInterface(EXTENSION_TABS_BAR_INTERFACE, "patch_getIndicatorTab", indicatorTabField)
+            addPatchInterface(EXTENSION_TABS_BAR_INTERFACE, "patch_getIndicatorOffset", indicatorOffsetField)
+            addPatchInterface(
+                EXTENSION_TABS_BAR_INTERFACE,
+                "patch_moveIndicator",
+                """
+                    const/4 v0, 0x1
+                    invoke-virtual { p0, p1, p2, v0 }, ${tabsBarMoveIndicatorFingerprint(indicatorTabField, indicatorOffsetField).method}
+                    return-void
+                """
+            )
+            addPatchInterface(
+                EXTENSION_TABS_BAR_INTERFACE,
+                "patch_getListeners",
+                listenerFields.withIndex().joinToString(
+                    separator = "\n",
+                    prefix = """
+                        const/16 v0, ${listenerFields.size}
+                        new-array v0, v0, [Ljava/lang/Object;
+                    """,
+                    postfix = "\nreturn-object v0"
+                ) { (index, field) ->
+                    """
+                        const/16 v1, $index
+                        iget-object v2, p0, $field
+                        aput-object v2, v0, v1
+                    """
+                }
+            )
+            addPatchInterface(
+                EXTENSION_TABS_BAR_INTERFACE,
+                "patch_setListeners",
+                listenerFields.withIndex().joinToString(
+                    separator = "\n",
+                    postfix = "\nreturn-void"
+                ) { (index, field) ->
+                    """
+                        const/16 v0, $index
+                        aget-object v1, p1, v0
+                        check-cast v1, ${field.type}
+                        iput-object v1, p0, $field
+                    """
+                }
+            )
+        }
+
         if (is_21_49_or_greater) {
             paneFragmentOnStartFingerprint(paneFragmentType).let {
                 val pageStyleProviderField = it.instructionMatches[0].fieldReference
@@ -172,6 +338,7 @@ internal val keepPagesPatch = patch(
                         check-cast v0, $pageStyleType
                         invoke-interface { v0, p0 }, $pageStyleMethod
                         :done
+                        $showsToolbarButtons
                         return-void
                     """
                 )
@@ -201,6 +368,7 @@ internal val keepPagesPatch = patch(
                         check-cast v0, $pageStyleType
                         invoke-interface { v0, p0 }, $pageStyleMethod
                         :done
+                        $showsToolbarButtons
                         return-void
                     """
                 )
@@ -239,6 +407,7 @@ internal val keepPagesPatch = patch(
                         move-result-object v1
                         invoke-interface { v0, v1 }, $pageStyleMethod
                         :done
+                        $showsToolbarButtons
                         return-void
                     """
                 )
@@ -247,9 +416,6 @@ internal val keepPagesPatch = patch(
 
         ShortsPaneFragmentOnCreateViewFingerprint.classDef.interfaces.add(
             EXTENSION_SHORTS_PANE_FRAGMENT_INTERFACE
-        )
-        SearchResultsPaneFragmentOnCreateViewFingerprint.classDef.interfaces.add(
-            EXTENSION_SEARCH_RESULTS_PANE_FRAGMENT_INTERFACE
         )
 
         if (showPageMatch != null) {

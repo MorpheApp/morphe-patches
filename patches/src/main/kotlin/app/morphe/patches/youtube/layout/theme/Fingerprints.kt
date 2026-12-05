@@ -522,10 +522,12 @@ internal object PageTransitionTopBarBackgroundFeatureFlagFingerprint : Fingerpri
 )
 
 /**
- * 21.35+ Makes the top bar transparent, and the page goes on below it.
+ * 21.35+ Sets the background of the tabs bar of a page, which is left transparent when the flag
+ * of the transparent top bar is on, so the page goes on below the tabs bar.
  */
-internal object TransparentTopBarFeatureFlagFingerprint : Fingerprint(
+internal object TabsBarTransparentTopBarFeatureFlagFingerprint : Fingerprint(
     filters = listOf(
+        methodCall(definingClass = "Lcom/google/android/libraries/youtube/rendering/ui/tabs/DefaultTabsBar;"),
         literal(45830993L)
     )
 )

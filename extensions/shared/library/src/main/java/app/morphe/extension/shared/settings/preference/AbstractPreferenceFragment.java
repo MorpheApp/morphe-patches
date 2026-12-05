@@ -57,6 +57,9 @@ import android.widget.TextView;
 import androidx.annotation.NonNull;
 import androidx.annotation.Nullable;
 
+import org.json.JSONException;
+import org.json.JSONObject;
+
 import java.io.BufferedWriter;
 import java.io.ByteArrayOutputStream;
 import java.io.IOException;
@@ -70,9 +73,13 @@ import java.text.Collator;
 import java.text.SimpleDateFormat;
 import java.util.ArrayList;
 import java.util.Collection;
+import java.util.Comparator;
 import java.util.Date;
+import java.util.HashMap;
+import java.util.Iterator;
 import java.util.List;
 import java.util.Locale;
+import java.util.Map;
 import java.util.function.Consumer;
 
 import app.morphe.extension.shared.Logger;
@@ -277,6 +284,11 @@ public abstract class AbstractPreferenceFragment extends PreferenceFragment {
 
     private String existingSettings = "";
 
+    /**
+     * Settings text longer than this is not fully copied by some keyboards, such as Gboard.
+     */
+    private static final int SETTINGS_CLIPBOARD_MAX_LENGTH = 20_000;
+
     private Collection<String> pendingLinesToExport = null;
     private Consumer<Boolean> pendingTextExportResult = null;
     private Consumer<String> pendingTextImportResult = null;
@@ -463,7 +475,7 @@ public abstract class AbstractPreferenceFragment extends PreferenceFragment {
                     .setCancelButton()
                     // Show the user the settings in JSON format.
                     .setNeutralButton(str("morphe_settings_copy"),
-                            () -> Utils.setClipboard(currentImportExportEditText.getText().toString()))
+                            () -> copySettingsText(currentImportExportEditText.getText().toString()))
                     .build();
 
             currentImportExportDialog = customDialog.getDialog();
@@ -521,13 +533,115 @@ public abstract class AbstractPreferenceFragment extends PreferenceFragment {
     }
 
     public void exportActivity() {
-        String textToExport = currentImportExportEditText != null
+        exportSettingsText(currentImportExportEditText != null
                 ? currentImportExportEditText.getText().toString()
-                : existingSettings;
+                : existingSettings);
+    }
 
+    private void exportSettingsText(String textToExport) {
         exportTextActivity(exportFileName("Settings"), textToExport, success -> showLocalizedToast(
                 success ? "morphe_settings_export_file_success" : "morphe_settings_export_file_failed",
                 success ? "Settings exported successfully" : "Failed to export settings"));
+    }
+
+    /**
+     * Copies the settings text to the clipboard. If the text is too large for some keyboards
+     * to copy, then the user is asked to export to a file or copy only part of the settings.
+     */
+    private void copySettingsText(String settingsText) {
+        try {
+            if (settingsText.length() <= SETTINGS_CLIPBOARD_MAX_LENGTH) {
+                Utils.setClipboard(settingsText);
+                return;
+            }
+
+            // Only offer a partial copy if the text can be parsed.
+            JSONObject json = parseSettingsText(settingsText);
+
+            CustomDialog.Builder builder = new CustomDialog.Builder(getActivity())
+                    .setTitle(str("morphe_settings_copy_too_large_title"))
+                    .setMessage(str("morphe_settings_copy_too_large_message"))
+                    .setOkButton(str("morphe_settings_export_file"),
+                            () -> exportSettingsText(settingsText))
+                    .setCancelButton();
+            if (json != null) {
+                builder.setNeutralButton(str("morphe_settings_copy_without_large"),
+                        () -> copySettingsWithoutLargest(json));
+            }
+            builder.build().show();
+        } catch (Exception ex) {
+            Logger.printException(() -> "copySettingsText failure", ex);
+        }
+    }
+
+    /**
+     * Removes the largest settings, from largest to smallest, until the text
+     * fits the clipboard limit, then copies the remaining settings.
+     */
+    private static void copySettingsWithoutLargest(JSONObject json) {
+        try {
+            Map<String, Integer> keySizes = new HashMap<>();
+            for (Iterator<String> it = json.keys(); it.hasNext(); ) {
+                String key = it.next();
+                keySizes.put(key, new JSONObject().put(key, json.get(key)).toString().length());
+            }
+            List<String> keysSortedBySize = new ArrayList<>(keySizes.keySet());
+            keysSortedBySize.sort(Comparator.comparing(keySizes::get, Comparator.reverseOrder()));
+
+            List<String> excludedKeys = new ArrayList<>();
+            String text = formatSettingsJson(json);
+            for (String key : keysSortedBySize) {
+                if (text.length() <= SETTINGS_CLIPBOARD_MAX_LENGTH) {
+                    break;
+                }
+                json.remove(key);
+                excludedKeys.add(key);
+                text = formatSettingsJson(json);
+            }
+
+            Utils.setClipboard(text);
+            Utils.showToastLong(str("morphe_settings_copy_without_large_success",
+                    TextUtils.join(", ", excludedKeys)));
+        } catch (Exception ex) {
+            Logger.printException(() -> "copySettingsWithoutLargest failure", ex);
+        }
+    }
+
+    /**
+     * @return The settings text as JSON, or null if the text is not valid JSON.
+     */
+    @Nullable
+    private static JSONObject parseSettingsText(String settingsText) {
+        // Same parsing as Setting.importFromJSON(), which accepts the text without outer braces.
+        String text = settingsText.trim();
+        if (text.endsWith(",")) {
+            text = text.substring(0, text.length() - 1);
+        }
+        if (!text.startsWith("{")) {
+            text = "{\n" + text + "\n}";
+        }
+
+        try {
+            return new JSONObject(text);
+        } catch (JSONException ex) {
+            Logger.printInfo(() -> "Settings text is not valid JSON", ex);
+            return null;
+        }
+    }
+
+    /**
+     * @return The JSON in the same format as Setting.exportToJson().
+     */
+    private static String formatSettingsJson(JSONObject json) throws JSONException {
+        if (json.length() == 0) {
+            return "";
+        }
+
+        String text = json.toString(0);
+        if (text.startsWith("{") && text.endsWith("}")) {
+            text = text.substring(1, text.length() - 1);
+        }
+        return text.replaceAll("^\\n+", "").replaceAll("\\n+$", "") + ",";
     }
 
     public void importActivity() {

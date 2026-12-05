@@ -81,6 +81,13 @@ To translate new languages or improve the existing translations, visit morphe.so
     <string name="morphe_settings_export_file">Export to file</string>
     <string name="morphe_settings_export_file_success">Settings exported successfully</string>
     <string name="morphe_settings_export_file_failed">Failed to export settings</string>
+    <string name="morphe_settings_copy_too_large_title">Settings too large to copy</string>
+    <string name="morphe_settings_copy_too_large_message">"Your settings are too large for some keyboards to copy, and part of the settings may be lost.
+
+Export the settings to a file to save all of them, or copy without the largest settings."</string>
+    <string name="morphe_settings_copy_without_large">Copy without largest</string>
+    <!-- %s is a comma separated list of the setting keys that were not copied -->
+    <string name="morphe_settings_copy_without_large_success">Settings copied, excluding: %s</string>
 
     <!-- Names which part of Morphe the About dialog is about, under the name "Morphe". The Morphe app says "Manager" in the same place -->
     <string name="morphe_settings_about_component">Patches</string>

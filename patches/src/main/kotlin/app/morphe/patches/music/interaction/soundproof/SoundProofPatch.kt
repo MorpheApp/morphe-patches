@@ -17,10 +17,12 @@ import app.morphe.patches.music.misc.playservice.versionCheckPatch
 import app.morphe.patches.music.misc.settings.PreferenceScreen
 import app.morphe.patches.music.misc.settings.settingsPatch
 import app.morphe.patches.music.shared.Constants.COMPATIBILITY_YOUTUBE_MUSIC
+import app.morphe.patches.shared.misc.settings.preference.InputType
 import app.morphe.patches.shared.misc.settings.preference.NonInteractivePreference
 import app.morphe.patches.shared.misc.settings.preference.PreferenceCategory
 import app.morphe.patches.shared.misc.settings.preference.PreferenceScreenPreference
 import app.morphe.patches.shared.misc.settings.preference.SwitchPreference
+import app.morphe.patches.shared.misc.settings.preference.TextPreference
 import app.morphe.patches.shared.misc.settings.preference.screenInfoPreferenceCategory
 import app.morphe.util.ResourceGroup
 import app.morphe.util.copyResources
@@ -50,6 +52,7 @@ private val soundProofButtonResourcePatch = patch(
                 "morphe_soundproof_shield.xml",
                 "morphe_soundproof_shield_alert.xml",
                 "morphe_soundproof_shield_check.xml",
+                "morphe_soundproof_shield_off.xml",
                 "morphe_soundproof_shield_question.xml"
             )
         )
@@ -106,6 +109,7 @@ val soundProofPatch = patch(
                     SwitchPreference("morphe_music_soundproof_show_button", summary = true),
                     SwitchPreference("morphe_music_soundproof_skip_ai_artists", summary = true),
                     SwitchPreference("morphe_music_soundproof_toast_on_skip", titleKey = "morphe_toast_on_skip_title", summary = true),
+                    TextPreference("morphe_music_soundproof_artist_whitelist", inputType = InputType.TEXT_MULTI_LINE),
                     PreferenceCategory(
                         key = "morphe_music_soundproof_threshold",
                         sorting = PreferenceScreenPreference.Sorting.UNSORTED,
