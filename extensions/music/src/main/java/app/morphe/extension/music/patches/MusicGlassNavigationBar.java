@@ -1,6 +1,7 @@
 /*
  * Copyright 2026 Morphe.
  * https://github.com/MorpheApp/morphe-patches/pull/4542
+ * https://github.com/MorpheApp/morphe-patches/pull/5893
  *
  * See the included NOTICE file for GPLv3 Section 7 terms that apply to this code.
  */
@@ -165,6 +166,12 @@ public final class MusicGlassNavigationBar {
     private static final int TOP_ROOM = Dim.dp2;
 
     /**
+     * Room below the merged miniplayer where the player is still drawn, so the progress bar
+     * at the bottom of the miniplayer is not cut.
+     */
+    private static final int MERGED_PLAYER_ROOM = Dim.dp4;
+
+    /**
      * The least room between the ends of the capsule and the edges of the screen, the same as the room
      * of the pages ({@code item_large_spacing}), so the capsule lines up with the content of the page
      * and with the floating miniplayer.
@@ -182,8 +189,17 @@ public final class MusicGlassNavigationBar {
      */
     private static WeakReference<View> currentPivotBar = new WeakReference<>(null);
     private static WeakReference<GlassCapsuleDrawable> currentGlass = new WeakReference<>(null);
+
+    /**
+     * The view that draws the glass miniplayer and the glass navigation bar as one card, behind the player
+     * and the bar, and its glass.
+     */
     private static WeakReference<View> currentDockView = new WeakReference<>(null);
     private static WeakReference<GlassCapsuleDrawable> currentDockGlass = new WeakReference<>(null);
+
+    /**
+     * Where the capsule is in the navigation bar, empty if no capsule is drawn.
+     */
     private static final Rect mergedNavCapsuleInBar = new Rect();
     private static final Rect lastMergedDockRect = new Rect();
     private static final int[] windowLocation = new int[2];
@@ -273,6 +289,8 @@ public final class MusicGlassNavigationBar {
      * Called when the color of the album art changes, or the player is closed.
      */
     public static void onAlbumColorChanged() {
+        if (currentGlass.get() == null && currentDockGlass.get() == null) return;
+
         Utils.runOnMainThread(() -> {
             GlassCapsuleDrawable glass = currentGlass.get();
             if (glass != null) {
@@ -289,8 +307,11 @@ public final class MusicGlassNavigationBar {
         return albumTint ? getAlbumColor() : 0;
     }
 
+    /**
+     * The merged card is tinted with the color of the album art if either glass is.
+     */
     private static int getMergedTintColor() {
-        return (albumTint || MusicGlassMiniplayer.albumTint) ? getAlbumColor() : 0;
+        return albumTint || MusicGlassMiniplayer.albumTint ? getAlbumColor() : 0;
     }
 
     /**
@@ -598,12 +619,15 @@ public final class MusicGlassNavigationBar {
         pivotBar.getLocationInWindow(location);
         final int barTop = location[1];
         playerPage.getLocationInWindow(location);
-        final boolean merged = MusicGlassMiniplayer.isMergedDockEnabled();
         final int collapsedBottom = MusicGlassMiniplayer.getCollapsedBottom(playerPage);
-        // Leave a small margin below the seam when merged so the centered progress line is not bisected.
-        final int bottom = merged
-                ? (collapsedBottom == Integer.MAX_VALUE ? Integer.MAX_VALUE : collapsedBottom + Dim.dp4)
-                : Math.min(barTop - location[1], collapsedBottom);
+        final int bottom;
+        if (MusicGlassMiniplayer.isMergedDockEnabled()) {
+            // The merged miniplayer is moved down onto the bar, so the player is not cut at the top of the bar.
+            bottom = collapsedBottom == Integer.MAX_VALUE ? Integer.MAX_VALUE : collapsedBottom + MERGED_PLAYER_ROOM;
+        } else {
+            // The glass miniplayer is a card with room below it, where the page shows as well.
+            bottom = Math.min(barTop - location[1], collapsedBottom);
+        }
 
         if (bottom >= playerPage.getHeight() || pivotBar.getVisibility() != View.VISIBLE) {
             if (playerPage.getClipBounds() != null) playerPage.setClipBounds(null);
@@ -733,15 +757,10 @@ public final class MusicGlassNavigationBar {
         pivotBar.getViewTreeObserver().addOnWindowFocusChangeListener(hasFocus -> {
             if (!hasFocus || currentPivotBar.get() != pivotBar) return;
             readSettings();
+            // The merged card uses the style of the glass miniplayer, set when the bar is drawn.
             MusicGlassMiniplayer.readSettings();
             glass.setStyle(opacityScale, lightTint, rimScale);
             glass.setTintColor(getTintColor());
-            GlassCapsuleDrawable dockGlass = currentDockGlass.get();
-            if (dockGlass != null) {
-                dockGlass.setStyle(MusicGlassMiniplayer.opacityScale,
-                        MusicGlassMiniplayer.lightTint, MusicGlassMiniplayer.rimScale);
-                dockGlass.setTintColor(getMergedTintColor());
-            }
             pivotBar.requestLayout();
         });
 
@@ -759,6 +778,7 @@ public final class MusicGlassNavigationBar {
                     final boolean mergedEnabled = MusicGlassMiniplayer.isMergedDockEnabled();
 
                     if (mergedEnabled) {
+                        // The merged card is drawn by the dock view instead.
                         if (background != null) {
                             if (background != glass) {
                                 appBackground[0] = background;
@@ -808,10 +828,10 @@ public final class MusicGlassNavigationBar {
                     if (buttons.isValid() && laidOutButton != null) {
                         // The width of the buttons comes from their content, and the buttons that do not fit
                         // in the width of the bar are hidden from the end, but never the selected one.
-                        final int effectiveWidthPercent = mergedEnabled ? 100 : widthPercent;
+                        // The merged card is as wide as the miniplayer.
                         final int[] layout = GlassNavigationBarLayout.getButtonsLayout(pivotBar.getWidth(),
-                                buttons.views.size(), buttons.contentWidth, buttons.minWidth, effectiveWidthPercent,
-                                buttonSpacing, MARGIN_HORIZONTAL);
+                                buttons.views.size(), buttons.contentWidth, buttons.minWidth,
+                                mergedEnabled ? 100 : widthPercent, buttonSpacing, MARGIN_HORIZONTAL);
                         final int shown = layout[0];
                         if (GlassNavigationBarLayout.fitButtons(buttons.views, shown, selected, hiddenButtons)) {
                             layoutChanged = true;
@@ -849,8 +869,7 @@ public final class MusicGlassNavigationBar {
                         final int capsuleHeight = GlassNavigationBarLayout.getCapsuleHeight(
                                 buttonsHeight, contentHeight, heightPercent);
                         final int capsuleTopInButtons = contentTop - (capsuleHeight - contentHeight) / 2;
-                        final int topRoom = mergedEnabled ? 0 : TOP_ROOM;
-                        final int paddingTop = Math.max(0, topRoom - capsuleTopInButtons);
+                        final int paddingTop = Math.max(0, (mergedEnabled ? 0 : TOP_ROOM) - capsuleTopInButtons);
                         final int capsuleTop = paddingTop + capsuleTopInButtons;
                         final int capsuleBottom = capsuleTop + capsuleHeight;
 
@@ -861,10 +880,10 @@ public final class MusicGlassNavigationBar {
                         final int roomBelowBar = getRoomBelow(pivotBar);
                         final int paddingBottom = Math.max(0, neededRoom - roomBelowButtons - roomBelowBar);
 
-                        final int capLeft = tabs.getLeft() + horizontalPadding;
-                        final int capRight = tabs.getRight() - horizontalPadding;
-                        capsuleHost.set(capLeft, capsuleTop, capRight, capsuleBottom);
-                        mergedNavCapsuleInBar.set(capLeft, capsuleTop, capRight, capsuleBottom);
+                        final int capsuleLeft = tabs.getLeft() + horizontalPadding;
+                        final int capsuleRight = tabs.getRight() - horizontalPadding;
+                        capsuleHost.set(capsuleLeft, capsuleTop, capsuleRight, capsuleBottom);
+                        mergedNavCapsuleInBar.set(capsuleLeft, capsuleTop, capsuleRight, capsuleBottom);
 
                         if (pivotBar.getPaddingTop() != paddingTop || pivotBar.getPaddingBottom() != paddingBottom) {
                             Logger.printDebug(() -> "Glass navigation bar padding: " + paddingTop + "/" + paddingBottom
@@ -900,7 +919,7 @@ public final class MusicGlassNavigationBar {
                             pivotBar.invalidate();
                         }
                     }
-                } else if (background == glass || currentDockView.get() != null) {
+                } else if (glassActive) {
                     updateMergedDockView(pivotBar, false);
                     glass.setAppBackground(null);
                     pivotBar.setBackground(appBackground[0]);
@@ -931,6 +950,9 @@ public final class MusicGlassNavigationBar {
         });
     }
 
+    /**
+     * @return The top of the navigation bar capsule in the window, or 0 if no capsule is drawn.
+     */
     static int getMergedNavCapsuleTopInWindow() {
         View pivotBar = currentPivotBar.get();
         if (pivotBar == null || mergedNavCapsuleInBar.isEmpty()) return 0;
@@ -945,6 +967,10 @@ public final class MusicGlassNavigationBar {
         }
     }
 
+    /**
+     * Shows the dock view, added to the layout the pages are in, between the pages and the player,
+     * or hides it if the miniplayer and the navigation bar are not merged.
+     */
     private static void updateMergedDockView(ViewGroup pivotBar, boolean mergedEnabled) {
         View dockView = currentDockView.get();
         if (!mergedEnabled) {
@@ -969,17 +995,11 @@ public final class MusicGlassNavigationBar {
             newDockView.setImportantForAccessibility(View.IMPORTANT_FOR_ACCESSIBILITY_NO);
 
             MergedDockHost host = new MergedDockHost(newDockView, container, pivotBar);
-            GlassCapsuleDrawable dockGlass = new GlassCapsuleDrawable(
-                    newDockView,
-                    host,
-                    MusicGlassMiniplayer.opacityScale,
-                    MusicGlassMiniplayer.lightTint,
-                    MusicGlassMiniplayer.rimScale
-            );
-            dockGlass.setTintColor(getMergedTintColor());
+            GlassCapsuleDrawable dockGlass = new GlassCapsuleDrawable(newDockView, host,
+                    MusicGlassMiniplayer.opacityScale, MusicGlassMiniplayer.lightTint, MusicGlassMiniplayer.rimScale);
             newDockView.setBackground(dockGlass);
 
-            // Insert after browse content and before player_page and pivot_bar.
+            // Above the pages, below the player and the navigation bar.
             int insertIndex = container.getChildCount();
             for (int i = 0, count = container.getChildCount(); i < count; i++) {
                 View child = container.getChildAt(i);
@@ -1027,12 +1047,16 @@ public final class MusicGlassNavigationBar {
         }
     }
 
-    private static boolean isAncestorOf(View candidate, View target) {
-        if (candidate == target) return true;
-        for (ViewParent p = target.getParent(); p instanceof View v; p = v.getParent()) {
-            if (v == candidate) return true;
+    /**
+     * @return If the ancestor holds the view, or is the view.
+     */
+    private static boolean isAncestorOf(View ancestor, View view) {
+        View current = view;
+        while (current != ancestor) {
+            if (!(current.getParent() instanceof View parent)) return false;
+            current = parent;
         }
-        return false;
+        return true;
     }
 
     /**
@@ -1077,9 +1101,8 @@ public final class MusicGlassNavigationBar {
     }
 
     /**
-     * Draws the unified dock capsule spanning from the top of the collapsed miniplayer
-     * down to the bottom of the navigation capsule without clipping to pivotBar's bounds.
-     * Smoothly collapses to the navigation capsule alone as the miniplayer fades out.
+     * One card from the top of the collapsed miniplayer down to the bottom of the navigation bar capsule,
+     * drawn by a view outside the bar. It shrinks to the capsule alone while the miniplayer fades out.
      */
     private static final class MergedDockHost implements GlassCapsuleDrawable.Host {
         private final View dockView;
