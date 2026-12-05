@@ -213,7 +213,7 @@ public final class LyricsTranslator {
         if (hasTranslation(aiCached, lines)) {
             // The cache key includes the model that produced it; DeepL has no model.
             return new ProviderTranslation(sanitizeTranslation(aiCached), false, true,
-                    deepl ? "DeepL" : Settings.LYRICS_AI_MODEL.get());
+                    deepl ? "DeepL" : OpenAIClient.activeModel());
         }
         if (isSameAsSource(aiCached, lines)) {
             return UNCHANGED;
