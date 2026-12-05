@@ -320,4 +320,41 @@ public class CrossfadeBehaviorTest {
             throw new AssertionError(e);
         }
     }
+
+    // region Next track load
+
+    private static boolean idleLoadFailed(long nowMs) {
+        return (boolean) call("idleLoadFailed", new Class<?>[]{int.class, long.class}, 1 /* IDLE */, nowMs);
+    }
+
+    @Test
+    public void dismissedQueueIsGivenUpAfterTwoSeconds() {
+        assertFalse(idleLoadFailed(1_000));
+        assertFalse(idleLoadFailed(2_900));
+        assertTrue(idleLoadFailed(3_000));
+    }
+
+    @Test
+    public void slowStreamFetchIsNotTakenForADismissedQueue() {
+        // The next song's streams took 3.2 s to fetch, and its load only follows the fetch.
+        set("streamFetchCheck", (java.util.function.BooleanSupplier) () -> true);
+        assertFalse(idleLoadFailed(1_000));
+        assertFalse(idleLoadFailed(3_000));
+        assertFalse(idleLoadFailed(4_200));
+
+        // Once the fetch is done, a load that still does not come counts from then.
+        set("streamFetchCheck", (java.util.function.BooleanSupplier) () -> false);
+        assertFalse(idleLoadFailed(4_300));
+        assertFalse(idleLoadFailed(6_200));
+        assertTrue(idleLoadFailed(6_300));
+    }
+
+    @Test
+    public void issuedLoadIsNeverGivenUpEarly() {
+        set("pendingLoadIssued", true);
+        assertFalse(idleLoadFailed(1_000));
+        assertFalse(idleLoadFailed(9_000));
+    }
+
+    // endregion
 }
