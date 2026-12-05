@@ -8,7 +8,6 @@
 package app.morphe.patches.reddit.layout.snapscroll
 
 import app.morphe.patcher.extensions.InstructionExtensions.addInstructions
-import app.morphe.patcher.patch.PatchException
 import app.morphe.patcher.patch.mutableClassDefBy
 import app.morphe.patcher.patch.patch
 import app.morphe.patcher.util.addMethod
@@ -47,7 +46,7 @@ val snapFeedScrollPatch = patch(
     )
 
     execute {
-        // Feed tracking of 'Volume key navigation' needs 2026.37.0 or newer.
+        // 'Volume key navigation' tracks the feeds only with 2026.37.0 and newer.
         if (!is_2026_37_0_or_greater) {
             return@execute Logger.getLogger(this::class.java.name).warning(
                 "'Snap feed scrolling' does not work with Reddit 2026.36.0 and earlier"
@@ -56,26 +55,8 @@ val snapFeedScrollPatch = patch(
 
         FlingAnimationFingerprint.let {
             val this0Field = it.instructionMatches[0].fieldReference
-            val flingCall = it.instructionMatches[1]
-            val registers = flingCall.instruction.registersUsed
-            val behaviorRegister = registers[0]
-            val velocityRegister = registers[2]
-            val lambdaRegister = registers[3]
-
-            if (behaviorRegister >= 16 || velocityRegister >= 16 || lambdaRegister >= 16) {
-                throw PatchException(
-                    "Fling registers exceed 4-bit limit: behavior=v$behaviorRegister, " +
-                        "velocity=v$velocityRegister, lambda=v$lambdaRegister"
-                )
-            }
-
-            if (ScrollingLogicConstructorFingerprint.originalClassDef.type != this0Field.type) {
-                throw PatchException(
-                    "ScrollingLogic class mismatch: ${ScrollingLogicConstructorFingerprint.originalClassDef.type} != ${this0Field.type}"
-                )
-            }
-
             val scrollableStateField = ScrollingLogicConstructorFingerprint.instructionMatches[1].fieldReference
+
             it.classDef.addPatchInterface(
                 FLING_ANIMATION_INTERFACE,
                 "patch_getScrollableState",
@@ -86,24 +67,28 @@ val snapFeedScrollPatch = patch(
                 """
             )
 
+            val flingCall = it.instructionMatches[1]
+            // performFling(scope, velocity, continuation) on the fling behavior.
+            val registers = flingCall.instruction.registersUsed
+            val behaviorRegister = registers[0]
+            val velocityRegister = registers[2]
+            val lambdaRegister = registers[3]
+
             it.method.addInstructions(
                 flingCall.index,
                 """
-                    invoke-static { v$lambdaRegister, v$behaviorRegister, v$velocityRegister }, $EXTENSION_CLASS->getFlingBehavior(${FLING_ANIMATION_INTERFACE}Ljava/lang/Object;F)Ljava/lang/Object;
+                    move-object/from16 t0, v$lambdaRegister
+                    move-object/from16 t1, v$behaviorRegister
+                    move/from16 t2, v$velocityRegister
+                    invoke-static { t0, t1, t2 }, $EXTENSION_CLASS->getFlingBehavior(${FLING_ANIMATION_INTERFACE}Ljava/lang/Object;F)Ljava/lang/Object;
                     move-result-object v$behaviorRegister
                     check-cast v$behaviorRegister, ${flingCall.methodReference.definingClass}
                 """
             )
         }
 
-        val approachMethod = SnapFlingResultFingerprint.instructionMatches[0].methodReference
-        val snapMethod = SnapFlingResultFingerprint.instructionMatches[1].methodReference
-        if (approachMethod.definingClass != snapMethod.definingClass) {
-            throw PatchException(
-                "SnapLayoutInfoProvider mismatch: ${approachMethod.definingClass} != ${snapMethod.definingClass}"
-            )
-        }
-
+        val approachMethod = SnapFlingResultFingerprint.instructionMatches[1].methodReference
+        val snapMethod = SnapFlingResultFingerprint.instructionMatches[2].methodReference
         val providerInterface = approachMethod.definingClass
         val snapFlingConstructor = SnapFlingBehaviorConstructorFingerprint.originalMethod
         val snapSpecInterface = snapFlingConstructor.parameterTypes[2].toString()

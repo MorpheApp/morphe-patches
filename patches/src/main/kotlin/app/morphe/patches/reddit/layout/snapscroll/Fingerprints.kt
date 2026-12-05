@@ -9,7 +9,6 @@ package app.morphe.patches.reddit.layout.snapscroll
 
 import app.morphe.patcher.Fingerprint
 import app.morphe.patcher.InstructionLocation.MatchAfterImmediately
-import app.morphe.patcher.InstructionLocation.MatchFirst
 import app.morphe.patcher.fieldAccess
 import app.morphe.patcher.literal
 import app.morphe.patcher.methodCall
@@ -34,54 +33,44 @@ internal object FlingAnimationFingerprint : Fingerprint(
 )
 
 /**
- * ScrollingLogic constructor, storing the scrollable state, fling behavior and orientation.
+ * ScrollingLogic constructor. The first field it stores is the scrollable state.
  */
 internal object ScrollingLogicConstructorFingerprint : Fingerprint(
-    definingClass = "Landroidx/compose/foundation/gestures/",
+    definingClass = { FlingAnimationFingerprint.instructionMatches[0].fieldReference.type },
     name = "<init>",
     filters = listOf(
-        methodCall(smali = "Ljava/lang/Object;-><init>()V", location = MatchFirst()),
+        methodCall(smali = "Ljava/lang/Object;-><init>()V"),
         fieldAccess(opcode = Opcode.IPUT_OBJECT, definingClass = "this", location = MatchAfterImmediately()),
         fieldAccess(
             opcode = Opcode.IPUT_OBJECT,
             definingClass = "this",
             type = { FlingAnimationFingerprint.instructionMatches[1].methodReference.definingClass }
-        ),
-        fieldAccess(
-            opcode = Opcode.IPUT_OBJECT,
-            definingClass = "this",
-            type = "Landroidx/compose/foundation/gestures/Orientation;",
-            location = MatchAfterImmediately()
         )
     )
 )
 
 /**
- * Coroutine of SnapFlingBehavior.fling, which calls SnapLayoutInfoProvider methods.
+ * Coroutine of SnapFlingBehavior.fling, which calls the SnapLayoutInfoProvider methods
+ * calculateApproachOffset(velocity, decayOffset) and calculateSnapOffset(velocity).
  */
 internal object SnapFlingResultFingerprint : Fingerprint(
     definingClass = $$"Landroidx/compose/foundation/gestures/snapping/SnapFlingBehavior$fling$result$1;",
     name = "invokeSuspend",
     filters = listOf(
+        fieldAccess(opcode = Opcode.IGET_OBJECT, definingClass = "this", name = $$"this$0"),
         methodCall(opcode = Opcode.INVOKE_INTERFACE, returnType = "F", parameters = listOf("F", "F")),
         methodCall(opcode = Opcode.INVOKE_INTERFACE, returnType = "F", parameters = listOf("F"))
     )
 )
 
 /**
- * SnapFlingBehavior constructor taking provider, decay spec and snap animation spec.
+ * SnapFlingBehavior constructor taking the snap layout info provider, decay animation spec
+ * and snap animation spec.
  */
 internal object SnapFlingBehaviorConstructorFingerprint : Fingerprint(
-    definingClass = "Landroidx/compose/foundation/gestures/snapping/",
+    definingClass = { SnapFlingResultFingerprint.instructionMatches[0].fieldReference.type },
     name = "<init>",
-    parameters = listOf("L", "L", "L"),
-    filters = listOf(
-        fieldAccess(
-            opcode = Opcode.IPUT_OBJECT,
-            definingClass = "this",
-            type = { SnapFlingResultFingerprint.instructionMatches[0].methodReference.definingClass }
-        )
-    )
+    parameters = listOf("L", "L", "L")
 )
 
 /**

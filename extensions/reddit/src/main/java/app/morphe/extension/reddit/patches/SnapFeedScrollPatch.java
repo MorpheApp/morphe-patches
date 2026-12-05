@@ -39,16 +39,26 @@ public final class SnapFeedScrollPatch {
     public static final class SnapLayoutProvider {
     }
 
+    /**
+     * Item sizes and spacing of a feed, to find the top of a previous post that is no longer visible.
+     */
+    private static final class FeedLayout {
+        final SparseIntArray itemSizes = new SparseIntArray();
+        int itemSpacing;
+    }
+
     private static final float FLICK_MIN_VELOCITY_DP = 400f;
     private static final float SNAP_DAMPING_RATIO = 1f;
     private static final float SNAP_STIFFNESS = 400f;
     private static final int FEED_ALIGNMENT_TOLERANCE_PX = 1;
 
     private static final Map<Object, Object> snapBehaviors = new WeakHashMap<>();
-    private static final Map<Object, SparseIntArray> itemSizes = new WeakHashMap<>();
-    private static final Map<Object, Integer> itemSpacings = new WeakHashMap<>();
+    private static final Map<LazyListState, FeedLayout> feedLayouts = new WeakHashMap<>();
     private static final SnapLayoutProvider provider = new SnapLayoutProvider();
 
+    /**
+     * Distance to the target post of the fling that is starting.
+     */
     private static float pendingSnapOffset;
 
     @SuppressWarnings("SameReturnValue")
@@ -67,130 +77,111 @@ public final class SnapFeedScrollPatch {
      * Injection point.
      */
     public static float getApproachOffset(float velocity, float decayOffset) {
-        // No decay coasting; snap directly to the target post.
+        // No decay coasting, snap directly to the target post.
         return 0f;
     }
 
     /**
      * Injection point.
+     *
+     * @return The fling behavior to use, a snap fling behavior if the fling is on a feed.
      */
     public static Object getFlingBehavior(FlingAnimation fling, Object behavior, float velocity) {
         try {
-            if (!Settings.SNAP_FEED_SCROLL.get() || !(behavior instanceof DefaultFlingBehavior)) {
+            if (!Settings.SNAP_FEED_SCROLL.get() || !(behavior instanceof DefaultFlingBehavior defaultBehavior)) {
                 return behavior;
             }
 
             final float density = Resources.getSystem().getDisplayMetrics().density;
-            if (density <= 0f || !(Math.abs(velocity) >= FLICK_MIN_VELOCITY_DP * density)) {
+            if (Math.abs(velocity) < FLICK_MIN_VELOCITY_DP * density) {
                 return behavior;
             }
 
-            Object stateObject = fling.patch_getScrollableState();
-            FeedEntry feed = stateObject == null ? null : VolumeKeyNavigationPatch.getFeed(stateObject);
+            FeedEntry feed = VolumeKeyNavigationPatch.getFeed(fling.patch_getScrollableState());
             LazyListState state = feed == null ? null : feed.get();
             if (state == null) {
                 return behavior;
             }
 
             List<?> items = state.patch_getVisibleItems();
-            if (items == null || items.isEmpty()) {
+            if (items.isEmpty()) {
                 return behavior;
             }
 
             final int viewportStart = state.patch_getViewportStart();
+            // Top of a post when the top bar is shown, and when it is hidden.
             final int shownTop = viewportStart + Math.round(feed.contentOffsetTop * density);
             final int hiddenTop = viewportStart + SeeThroughStatusBarPatch.getFeedTopInset();
 
-            SparseIntArray sizes = itemSizes.get(state);
-            if (sizes == null) {
-                sizes = new SparseIntArray();
-                itemSizes.put(state, sizes);
+            FeedLayout layout = feedLayouts.get(state);
+            if (layout == null) {
+                layout = new FeedLayout();
+                feedLayouts.put(state, layout);
             }
 
-            boolean hasCurrent = false;
-            int currentIndex = 0;
-            int currentOffset = Integer.MIN_VALUE;
-            int currentSize = 0;
-
-            boolean hasPrev = false;
-            int prevItemIndex = 0;
-            int prevItemOffset = 0;
-            int prevItemSize = 0;
-
+            // Current post: the last item that starts at or above the top.
+            LazyListItem current = null;
+            LazyListItem previous = null;
             for (Object object : items) {
                 LazyListItem item = (LazyListItem) object;
                 final int index = item.patch_getIndex();
                 final int offset = item.patch_getOffset();
-                final int size = item.patch_getSize();
-                sizes.put(index, size);
+                layout.itemSizes.put(index, item.patch_getSize());
 
-                if (hasPrev && index == prevItemIndex + 1) {
-                    itemSpacings.put(state, offset - (prevItemOffset + prevItemSize));
+                if (previous != null && index == previous.patch_getIndex() + 1) {
+                    layout.itemSpacing = offset - (previous.patch_getOffset() + previous.patch_getSize());
                 }
-                hasPrev = true;
-                prevItemIndex = index;
-                prevItemOffset = offset;
-                prevItemSize = size;
+                previous = item;
 
                 if (offset <= shownTop + FEED_ALIGNMENT_TOLERANCE_PX
-                        && (!hasCurrent || offset > currentOffset
-                                || (offset == currentOffset && index > currentIndex))) {
-                    hasCurrent = true;
-                    currentIndex = index;
-                    currentOffset = offset;
-                    currentSize = size;
+                        && (current == null || offset > current.patch_getOffset()
+                        || (offset == current.patch_getOffset() && index > current.patch_getIndex()))) {
+                    current = item;
                 }
             }
 
-            if (!hasCurrent) {
+            if (current == null) {
                 return behavior;
             }
 
-            Integer storedSpacing = itemSpacings.get(state);
-            final int spacing = storedSpacing != null ? storedSpacing : 0;
-
+            final int currentIndex = current.patch_getIndex();
+            final int currentOffset = current.patch_getOffset();
             final int snapDistance;
             if (velocity > 0f) {
                 LazyListItem nextItem = findItem(items, currentIndex + 1);
                 final int nextTop = nextItem != null
                         ? nextItem.patch_getOffset()
-                        : currentOffset + currentSize + spacing;
-                // Forward flick hides Reddit's top bar, so stop below the status bar (when see-through
-                // status bar is on, the feed is drawn under the status bar).
+                        : currentOffset + current.patch_getSize() + layout.itemSpacing;
+                // A forward flick hides the top bar, so stop at the top of the feed.
                 snapDistance = nextTop - hiddenTop;
             } else if (currentOffset < hiddenTop - FEED_ALIGNMENT_TOLERANCE_PX) {
-                // Current post is partly scrolled above the viewport; snap to its top under the shown bar.
+                // The current post is partly scrolled out of view: snap to its top below the shown top bar.
                 snapDistance = currentOffset - shownTop;
             } else if (currentIndex == 0) {
                 return behavior;
             } else {
-                final int prevIndex = currentIndex - 1;
-                LazyListItem prevItem = findItem(items, prevIndex);
-                if (prevItem != null) {
-                    snapDistance = prevItem.patch_getOffset() - shownTop;
+                final int previousIndex = currentIndex - 1;
+                LazyListItem previousItem = findItem(items, previousIndex);
+                final int sizeIndex = layout.itemSizes.indexOfKey(previousIndex);
+                if (previousItem != null) {
+                    snapDistance = previousItem.patch_getOffset() - shownTop;
+                } else if (sizeIndex >= 0) {
+                    final int previousTop = currentOffset - layout.itemSpacing - layout.itemSizes.valueAt(sizeIndex);
+                    snapDistance = previousTop - shownTop;
                 } else {
-                    final int cachedSizeIndex = sizes.indexOfKey(prevIndex);
-                    if (cachedSizeIndex >= 0) {
-                        final int prevTop = currentOffset - spacing - sizes.valueAt(cachedSizeIndex);
-                        snapDistance = prevTop - shownTop;
-                    } else {
-                        state.patch_requestScrollToItem(prevIndex, -shownTop);
-                        snapDistance = 0;
-                    }
+                    // Size of the previous post is unknown: jump to it.
+                    state.patch_requestScrollToItem(previousIndex, -shownTop);
+                    snapDistance = 0;
                 }
             }
 
-            pendingSnapOffset = (velocity > 0f && snapDistance <= 0) || (velocity < 0f && snapDistance >= 0)
-                    ? 0
-                    : snapDistance;
+            // Never snap against the direction of the flick.
+            pendingSnapOffset = (velocity > 0f) == (snapDistance > 0) ? snapDistance : 0;
 
             Object snapBehavior = snapBehaviors.get(behavior);
             if (snapBehavior == null) {
-                snapBehavior = ((DefaultFlingBehavior) behavior).patch_newSnapFlingBehavior(
+                snapBehavior = defaultBehavior.patch_newSnapFlingBehavior(
                         provider, SNAP_DAMPING_RATIO, SNAP_STIFFNESS);
-                if (snapBehavior == null) {
-                    return behavior;
-                }
                 snapBehaviors.put(behavior, snapBehavior);
             }
             return snapBehavior;
@@ -201,10 +192,10 @@ public final class SnapFeedScrollPatch {
     }
 
     @Nullable
-    private static LazyListItem findItem(List<?> items, int targetIndex) {
+    private static LazyListItem findItem(List<?> items, int index) {
         for (Object object : items) {
             LazyListItem item = (LazyListItem) object;
-            if (item.patch_getIndex() == targetIndex) {
+            if (item.patch_getIndex() == index) {
                 return item;
             }
         }
