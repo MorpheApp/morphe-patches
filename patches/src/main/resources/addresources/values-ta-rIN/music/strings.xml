@@ -223,6 +223,8 @@ Second \"item\" text"</string>
   <!-- 'scrobble' must be kept untranslated -->
   <!-- 'scrobble' must be kept untranslated -->
   <!-- 'scrobbling' must be kept untranslated -->
+  <string name="morphe_music_listenbrainz_api_url_title">சர்வர் URL</string>
+  <string name="morphe_music_listenbrainz_api_url_summary">ListenBrainz API முகவரி. Maloja அல்லது Koito போன்ற ListenBrainz-க்கு இணக்கமான சுய-ஹோஸ்டட் சர்வரைப் பயன்படுத்த இதை மாற்றவும். உதாரணம்: https://example.com/apis/listenbrainz</string>
   <!-- 'scrobbling' must be kept untranslated -->
   <!-- interaction.soundproof.soundProofPatch -->
   <!-- 'SoundProof' must be kept untranslated -->
@@ -313,33 +315,33 @@ Rime Wordlist வாசிக்க வேண்டிய பட்டியல�
   <string name="morphe_music_lyrics_cache_loading_summary">தேக்க நினைவக அளவு கணக்கிடப்படுகிறது…</string>
   <string name="morphe_music_lyrics_cache_lyrics_category_title">பாடல்களின் தேக்க நினைவகம்</string>
   <string name="morphe_music_lyrics_cache_clear_lyrics_title">பாடல்களின் தேக்க நினைவகத்தை நீக்கு</string>
-  <string name="morphe_music_lyrics_cache_lyrics_summary">%1$s MB (%2$d பாடல்கள்)</string>
+  <string name="morphe_music_lyrics_cache_lyrics_summary">%1$s MB (%2$s பாடல்கள்)</string>
   <string name="morphe_music_lyrics_cache_translation_category_title">மொழிபெயர்ப்பு கேச்</string>
   <string name="morphe_music_lyrics_cache_clear_translation_title">மொழிபெயர்ப்பு கேச்சை நீக்கு</string>
-  <string name="morphe_music_lyrics_cache_translation_summary">%1$s MB (%2$d மொழிபெயர்ப்புகள்)</string>
+  <string name="morphe_music_lyrics_cache_translation_summary">%1$s MB (%2$s மொழிபெயர்ப்புகள்)</string>
   <string name="morphe_music_lyrics_cache_transliteration_category_title">லிபியரசேஷன் கேச்</string>
   <string name="morphe_music_lyrics_cache_clear_transliteration_title">லிபியரசேஷன் கேச்சை நீக்கு</string>
-  <string name="morphe_music_lyrics_cache_transliteration_summary">%1$s MB (%2$d லிபியரசேஷன்கள்)</string>
+  <string name="morphe_music_lyrics_cache_transliteration_summary">%1$s MB (%2$s ஒலிபெயர்ப்புகள்)</string>
   <string name="morphe_music_lyrics_cache_ai_section_category_title">AI பிரிவு தற்காலிக சேமிப்பு</string>
   <string name="morphe_music_lyrics_cache_clear_ai_section_title">AI பிரிவு தற்காலிக சேமிப்பை அழிக்கவும்</string>
-  <string name="morphe_music_lyrics_cache_ai_section_summary">%1$s MB (%2$d பிரிவு தொகுப்புகள்)</string>
+  <string name="morphe_music_lyrics_cache_ai_section_summary">%1$s MB (%2$s பிரிவு தொகுப்புகள்)</string>
   <string name="morphe_music_lyrics_cache_card_ai_category_title">கார்டு AI சேமிப்பு</string>
   <string name="morphe_music_lyrics_cache_clear_card_ai_title">கார்டு AI சேமிப்பை நீக்கு</string>
-  <string name="morphe_music_lyrics_cache_card_ai_summary">%1$s MB (%2$d உருப்படிகள்)</string>
-  <string name="morphe_music_lyrics_cache_confirm_card_ai">இந்தக் கருவியில் சேமிக்கப்பட்டுள்ள %1$s MB (%2$d உருப்படிகள்) கதை மற்றும் முக்கியச்சொல் கார்டுகளின் சேமிப்பை நீக்க வேண்டுமா?</string>
+  <string name="morphe_music_lyrics_cache_card_ai_summary">%1$s MB (%2$s உருப்படிகள்)</string>
+  <string name="morphe_music_lyrics_cache_confirm_card_ai">இந்தக் கருவியில் சேமிக்கப்பட்டுள்ள %1$s MB (%2$s உருப்படிகள்) அளவுள்ள கதைகள் மற்றும் முக்கிய வார்த்தை கார்டுகளின் தற்காலிக நினைவகத்தை நீக்க வேண்டுமா?</string>
   <string name="morphe_music_lyrics_cache_offset_category_title">தற்காலிக ஆஃப்செட் தற்காலிக சேமிப்பு</string>
   <string name="morphe_music_lyrics_cache_clear_offset_title">தற்காலிக ஆஃப்செட் தற்காலிக சேமிப்பை அழிக்கவும்</string>
-  <string name="morphe_music_lyrics_cache_offset_summary">%2$d சேமிக்கப்பட்ட டிராக் ஆஃப்செட்கள்</string>
+  <string name="morphe_music_lyrics_cache_offset_summary">%2$s சேமிக்கப்பட்ட டிராக் ஆஃப்செட்டுகள்</string>
   <string name="morphe_music_lyrics_cache_total_category_title">மொத்த கேச் பயன்பாடு</string>
   <string name="morphe_music_lyrics_cache_clear_all_title">அனைத்து கேச்சையும் நீக்கு</string>
-  <string name="morphe_music_lyrics_cache_total_summary">%1$s MB (%2$d உருப்படிகள்)</string>
-  <string name="morphe_music_lyrics_cache_confirm_lyrics">இந்தக் கருவியில் சேமிக்கப்பட்ட %1$s MB (%2$d பாடல்கள்) பாடல் வரிகளை நீக்க வேண்டுமா?</string>
-  <string name="morphe_music_lyrics_cache_confirm_translation">இந்தக் கருவியில் சேமிக்கப்பட்ட %1$s MB (%2$d மொழிபெயர்ப்புகள்) மொழிபெயர்ப்புகளை நீக்க வேண்டுமா?</string>
-  <string name="morphe_music_lyrics_cache_confirm_transliteration">இந்தக் கருவியில் சேமிக்கப்பட்ட %1$s MB (%2$d ஒலிபெயர்ப்புகள்) ஒலிபெயர்ப்புகளை நீக்க வேண்டுமா?</string>
-  <string name="morphe_music_lyrics_cache_confirm_ai_section">இந்தக் கருவியில் சேமிக்கப்பட்டுள்ள %1$s MB (%2$d பிரிவு தொகுப்புகள்) AI பிரிவு லேபிள்களின் தற்காலிக சேமிப்பை நீக்க வேண்டுமா?</string>
-  <string name="morphe_music_lyrics_cache_confirm_offset">இந்தக் கருவியில் சேமிக்கப்பட்டுள்ள %2$d சேமிக்கப்பட்ட டிராக் ஆஃப்செட்களை நீக்க வேண்டுமா?</string>
+  <string name="morphe_music_lyrics_cache_total_summary">%1$s MB (%2$s உருப்படிகள்)</string>
+  <string name="morphe_music_lyrics_cache_confirm_lyrics">இந்தக் கருவியில் சேமிக்கப்பட்டுள்ள %1$s MB (%2$s பாடல்கள்) அளவுள்ள பாடல் வரிகளின் தற்காலிக நினைவகத்தை நீக்க வேண்டுமா?</string>
+  <string name="morphe_music_lyrics_cache_confirm_translation">இந்தக் கருவியில் சேமிக்கப்பட்டுள்ள %1$s MB (%2$s மொழிபெயர்ப்புகள்) அளவு தற்காலிக சேமிப்பு மொழிபெயர்ப்புகளை நீக்க வேண்டுமா?</string>
+  <string name="morphe_music_lyrics_cache_confirm_transliteration">இந்தக் கருவியில் சேமிக்கப்பட்டுள்ள %1$s MB (%2$s ஒலிபெயர்ப்புகள்) அளவு தற்காலிக சேமிப்பு ஒலிபெயர்ப்புகளை நீக்க வேண்டுமா?</string>
+  <string name="morphe_music_lyrics_cache_confirm_ai_section">இந்தக் கருவியில் சேமிக்கப்பட்டுள்ள %1$s MB (%2$s பிரிவு தொகுப்புகள்) அளவு தற்காலிக சேமிப்பு AI பிரிவு லேபிள்களை நீக்க வேண்டுமா?</string>
+  <string name="morphe_music_lyrics_cache_confirm_offset">இந்தக் கருவியில் சேமிக்கப்பட்டுள்ள %2$s சேமிக்கப்பட்ட டிராக் ஆஃப்செட்களை நீக்க வேண்டுமா?</string>
   <string name="morphe_music_lyrics_cache_offsets_cleared">தற்காலிக ஆஃப்செட்கள் அழிக்கப்பட்டன</string>
-  <string name="morphe_music_lyrics_cache_confirm_all">இந்தக் கருவியில் சேமிக்கப்பட்ட அனைத்து பாடல் வரிகளின் தரவுகளையும் (%1$s MB, %2$d உருப்படிகள்) நீக்க வேண்டுமா?</string>
+  <string name="morphe_music_lyrics_cache_confirm_all">இந்தக் கருவியில் சேமிக்கப்பட்டுள்ள அனைத்து தற்காலிக சேமிப்பு பாடல் வரிகள் தரவுகளான %1$s MB (%2$s உருப்படிகளை) நீக்க வேண்டுமா?</string>
   <string name="morphe_music_lyrics_tap_to_seek_summary">பாடலின் அந்த குறிப்பிட்ட பகுதிக்குச் செல்ல ஒரு வரியைத் தட்டுங்கள். நீண்ட நேரம் அழுத்தினால் உங்கள் விரலுக்குக் கீழ் உள்ள வார்த்தை, அல்லது வார்த்தை இல்லாத இடத்தில் அழுத்தினால் முழு வரியும் நகலெடுக்கப்படும்; அல்லது \'பாடல் வரிகளைத் தேர்ந்தெடுக்க நீண்ட நேரம் அழுத்தவும்\' வசதி ஆன் செய்யப்பட்டிருந்தால் வரித் தேர்வுத் திரை திறக்கும். ஆஃப் செய்தால் இந்த இரண்டு செயல்களும் நீக்கப்படும்</string>
   <string name="morphe_music_lyrics_show_copy_button_title">நகல் பொத்தானைக் காட்டு</string>
   <string name="morphe_music_lyrics_show_copy_button_summary">காட்டப்படும் பாடல் வரிகளை நகலெடுக்க தட்டுங்கள், மூலக் கோப்பு மற்றும் TTML கோப்பைச் சேமிக்க நீண்ட நேரம் அழுத்தவும்</string>
@@ -448,7 +450,7 @@ Rime Wordlist வாசிக்க வேண்டிய பட்டியல�
   <string name="morphe_music_lyrics_share_back">பாடலின் வரிகளைத் தேர்ந்தெடுக்கும் பகுதிக்குத் திரும்பவும்</string>
   <string name="morphe_music_lyrics_share_loading_photo">படம் ஏற்றப்படுகிறது...</string>
   <string name="morphe_music_lyrics_share_preparing">கார்டு உருவாக்கப்படுகிறது...</string>
-  <string name="morphe_music_lyrics_share_color_swatch">நிறத் தேர்வு %d</string>
+  <string name="morphe_music_lyrics_share_color_swatch">நிறத் தட்டு %s</string>
   <string name="morphe_music_lyrics_share_unknown_track">தெரியாத பாடல்</string>
   <string name="morphe_music_lyrics_local_romanization_dict_unidict">சீன மற்றும் காண்டனீஸ் எழுத்துக்கள் (UniDict, ~8 MB)</string>
   <string name="morphe_music_lyrics_local_romanization_dict_chinese">சீன வார்த்தைகள் (pinyin-pro, ~17 MB)</string>
@@ -642,15 +644,19 @@ Crossfade-ஐ ஆன் செய்வது இந்த அமைப்பு
   <!-- video.audio.loudness.smartLoudnessPatch -->
   <string name="morphe_music_smart_loudness_title">ஸ்மார்ட் சத்தக் கட்டுப்பாடு</string>
   <string name="morphe_music_smart_loudness_summary">சத்தத்தின் இலக்கை மாற்ற பிளேயர் மெனுவில் ஸ்மார்ட் சத்தக் கட்டுப்பாட்டைச் சேர்க்கிறது. Sonos ஸ்பீக்கருக்கு ஸ்ட்ரீமிங் செய்யும்போது அல்லது சத்த இயல்பாக்கம் முடக்கப்பட்டிருக்கும் போது இது எந்த விளைவையும் ஏற்படுத்தாது</string>
-  <!-- LKFS is a unit of loudness. %1$d is a negative number. -->
-  <string name="morphe_music_smart_loudness_target_value">%1$d LKFS</string>
+  <!-- LKFS is a unit of loudness. %s is a negative number. -->
+  <string name="morphe_music_smart_loudness_target_value">%s LKFS</string>
   <string name="morphe_music_smart_loudness_target_title">சத்தத்தின் இலக்கு</string>
   <string name="morphe_music_smart_loudness_max_gain">அதிகபட்ச பூஸ்ட்</string>
-  <string name="morphe_music_smart_loudness_gain_value">+%1$d dB</string>
-  <string name="morphe_music_smart_loudness_gain_warning">+3 dB-க்கு மேலான பூஸ்ட் ஒலியை சிதைக்கக்கூடும். தற்போதைய அதிகபட்ச பூஸ்ட் +%1$d dB ஆகும்</string>
+  <string name="morphe_music_smart_loudness_gain_value">+%s dB</string>
+  <string name="morphe_music_smart_loudness_gain_warning">+3 dB-க்கு மேல் அதிகரிப்பது ஒலியை சிதைக்கக்கூடும். தற்போதைய அதிகபட்ச அதிகரிப்பு +%s dB ஆகும்</string>
   <string name="morphe_music_smart_loudness_auto_limit">சிதைவை தானாகவே குறைக்கவும்</string>
   <string name="morphe_music_smart_loudness_auto_limit_summary">பூஸ்ட்டை +2 dB வரை கட்டுப்படுத்துகிறது. இது இல்லாமல் அதிக பூஸ்ட் செய்ய உறுதிப்படுத்தப்பட வேண்டும்</string>
-  <string name="morphe_music_smart_loudness_confirm_gain">குறைந்த ஒலியுடைய டிரேக்குகளை +%1$d dB வரை பூஸ்ட் செய்யவா? உரத்த பகுதிகள் சுருக்கப்படுகின்றன மற்றும் Crossfade ஒன்றோடொன்று மேலாயிருக்கும் டிரேக்குகளைக் கட்டுப்படுத்துகிறது, இருப்பினும் ஆடியோ கிளிப் ஆகி சிதைவடைய வாய்ப்புள்ளது.</string>
+  <string name="morphe_music_smart_loudness_confirm_gain">மெதுவான பாடல்களை +%s dB வரை அதிகரிக்க வேண்டுமா? உரத்த பகுதிகள் சுருக்கப்படும் மற்றும் Crossfade ஒன்றன் மேல் ஒன்று வரும் பாடல்களைக் கட்டுப்படுத்தும், இருப்பினும் ஆடியோ கிளிப் ஆகி சிதைக்கப்பட வாய்ப்புள்ளது.</string>
+  <string name="morphe_music_smart_loudness_song_boost">பாடலின் ஒலியை அதிகரித்தல்</string>
+  <string name="morphe_music_smart_loudness_song_boost_summary">அனைத்து பாடல்களின் ஒலியையும், வீச்சின் இரு மடங்கு (+6 dB) வரை உயர்த்துகிறது. உரத்த பகுதிகள் சுருக்கப்படும்</string>
+  <string name="morphe_music_smart_loudness_song_boost_confirm">அனைத்து பாடல்களையும் %s%% அதிகரிக்க வேண்டுமா? உரத்த பகுதிகள் சுருக்கப்படும், இருப்பினும் ஆடியோ சிதைக்கப்பட வாய்ப்புள்ளது. அதிக ஒலி உங்கள் செவித்திறன், ஸ்பீக்கர்கள் மற்றும் ஹெட்ஃபோன்களைப் பாதிக்கும்.</string>
+  <string name="morphe_music_smart_loudness_confirm_gain">குறைந்த ஒலி கொண்ட டிரக்குகளை +%1$s dB வரை அதிகரிக்க வேண்டுமா? உரத்த பகுதிகள் அழுத்தப்படும் மற்றும் Crossfade ஒன்றுடன் ஒன்று இணையும் டிரக்குகளைக் கட்டுப்படுத்தும், இருப்பினும் ஆடியோ கிளிப் ஆகவோ அல்லது சிதைவோ ஏற்பட வாய்ப்பு உள்ளது.</string>
   <!-- interaction.downloads.smartDownloadsPatch -->
   <string name="morphe_music_smart_downloads_screen_title">ஸ்மார்ட் பதிவிறக்கங்கள்</string>
   <string name="morphe_music_smart_downloads_screen_summary">நீங்கள் அடிக்கடி இயக்கும் பாடல்களைத் தானாகவே பதிவிறக்கவும்</string>
