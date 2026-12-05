@@ -55,6 +55,7 @@ import app.morphe.extension.shared.settings.Setting;
 import app.morphe.extension.shared.settings.SharedYouTubeSettings;
 import app.morphe.extension.shared.spoof.ClientType;
 import app.morphe.extension.shared.spoof.SpoofVideoStreamsPatch;
+import app.morphe.extension.shared.spoof.requests.StreamingDataRequest;
 import app.morphe.extension.shared.ui.CustomDialog;
 
 /**
@@ -634,6 +635,13 @@ public class CrossfadePatch {
                 final boolean isAutoAdvanceFinal = isAutoAdvance;
                 logWarn(() -> "Could not read position/duration, assuming "
                         + (isAutoAdvanceFinal ? "auto-advance" : "manual skip"), e);
+            }
+
+            if (isAutoAdvance) {
+                // The skip the monitor asked for has arrived. MEDIA_NEXT does not always pass
+                // through playNext, which also clears it, and a flag left set skips every later
+                // pause fade.
+                monitorTriggeredSkip = false;
             }
 
             if (isAutoAdvance && (!Settings.CROSSFADE_ON_AUTO_ADVANCE.get() || sleepTimerEndOfTrack)) {
@@ -2343,6 +2351,29 @@ public class CrossfadePatch {
      */
     private static volatile boolean pendingLoadIssued = false;
 
+    /**
+     * Replaced by unit tests. The load of the next track only reaches onBeforeLoadVideo once its
+     * streams are fetched, which can take several seconds.
+     */
+    private static BooleanSupplier streamFetchCheck = StreamingDataRequest::isPlaybackFetchInProgress;
+
+    /**
+     * A queue that was dismissed or ended never loads, so the pending player is given up early
+     * instead of waiting for the full timeout (#1671). Streams still being fetched are a load on
+     * its way, so a slow fetch does not count as a dismissed queue.
+     */
+    private static boolean idleLoadFailed(int state, long nowMs) {
+        if (state != STATE_IDLE || pendingLoadIssued || streamFetchCheck.getAsBoolean()) {
+            pollIdleStreakStartMs = 0;
+            return false;
+        }
+        if (pollIdleStreakStartMs == 0) {
+            pollIdleStreakStartMs = nowMs;
+            return false;
+        }
+        return nowMs - pollIdleStreakStartMs >= IDLE_LOAD_FAIL_MS;
+    }
+
     private static void pollForNewTrackReady(final ExoPlayerAccess newPlayer) {
         final long deadline = System.currentTimeMillis() + READY_TIMEOUT_MS;
         // A seek shadow plays the same song as the outgoing, so the app's volume reaching it is
@@ -2382,19 +2413,11 @@ public class CrossfadePatch {
                         return;
                     }
 
-                    // A queue that was dismissed or ended never loads, so recover early
-                    // instead of waiting for the full timeout (#1671).
-                    if (state == STATE_IDLE && !pendingLoadIssued) {
-                        if (pollIdleStreakStartMs == 0) {
-                            pollIdleStreakStartMs = System.currentTimeMillis();
-                        } else if (System.currentTimeMillis() - pollIdleStreakStartMs >= IDLE_LOAD_FAIL_MS) {
-                            logInfo(() -> "Pending player stuck IDLE, queue dismissed/ended; "
-                                    + "recovering " + dumpState());
-                            recoverFailedLoad();
-                            return;
-                        }
-                    } else {
-                        pollIdleStreakStartMs = 0;
+                    if (idleLoadFailed(state, System.currentTimeMillis())) {
+                        logInfo(() -> "Pending player stuck IDLE, queue dismissed/ended; "
+                                + "recovering " + dumpState());
+                        recoverFailedLoad();
+                        return;
                     }
 
                     if (state != lastPollState) {
@@ -2903,6 +2926,7 @@ public class CrossfadePatch {
         crossfadeInProgress = false;
         autoAdvanceCrossfadeActive = false;
         queueAdvancedByMonitor = false;
+        monitorTriggeredSkip = false;
         outgoingFadePreStarted = false;
         outgoingAwaitingLoad = null;
         currentFadeInVolume = 0.0f;

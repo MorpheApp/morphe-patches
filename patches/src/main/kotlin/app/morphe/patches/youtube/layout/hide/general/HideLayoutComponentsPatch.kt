@@ -131,7 +131,7 @@ private const val SEARCH_LINKS_FILTER =
 /**
  * The method of [ChannelTabBuilderFingerprint] or [ChannelTabBuilderLegacyFingerprint], to find the calls to it.
  * Some versions have it in more than one tabs bar. They all implement the same interface method,
- * so the method of any of them is called the same way.
+ * so the call is the same for all of them.
  */
 private fun Fingerprint.channelTabBuilderMethod(): Method =
     matchAll().map { it.originalMethod }
@@ -531,7 +531,15 @@ val hideLayoutComponentsPatch = patch(
         )
 
         PreferenceScreen.FEED_POSTS.addPreferences(
-            SwitchPreference("morphe_hide_community_posts"),
+            PreferenceScreenPreference(
+                key = "morphe_hide_community_posts_screen",
+                titleKey = "morphe_hide_community_posts_title",
+                preferences = setOf(
+                    SwitchPreference("morphe_hide_community_posts_channel", titleKey = "morphe_hide_in_channel_page_title"),
+                    SwitchPreference("morphe_hide_community_posts_home", titleKey = "morphe_hide_shorts_home_title"),
+                    SwitchPreference("morphe_hide_community_posts_subscriptions", titleKey = "morphe_hide_shorts_subscriptions_title")
+                )
+            ),
             PreferenceScreenPreference(
                 key = "morphe_post_buttons_screen",
                 sorting = Sorting.UNSORTED,
@@ -1226,8 +1234,8 @@ val hideLayoutComponentsPatch = patch(
             }
         }
 
-        // The placeholder of a conditional item, such as the download item, is not filtered,
-        // otherwise the menu leaves it out and never shows the items it is replaced with in the background,
+        // The placeholder of a conditional item, such as the download item, is not filtered.
+        // Otherwise, the menu leaves it out and never shows the items it is replaced with in the background,
         // such as the items of a downloaded video. The items it is replaced with are filtered instead.
         ConditionalMenuItemResolvedFingerprint.let {
             it.method.apply {
@@ -1312,14 +1320,14 @@ val hideLayoutComponentsPatch = patch(
 
                 val protoInstruction = getInstruction<TwoRegisterInstruction>(protoObjectIndex)
                 val protoRegister = protoInstruction.registerA
-                val auluRegister = protoInstruction.registerB
-                val auluFieldRef = getInstruction<ReferenceInstruction>(
+                val tabRegister = protoInstruction.registerB
+                val protoFieldRef = getInstruction<ReferenceInstruction>(
                     protoObjectIndex
                 ).reference as FieldReference
 
                 // Some versions (21.36 - 21.41, 21.47+) read the tab proto from a typed field.
                 // Others read an Object field and cast it.
-                val isTypedProtoField = auluFieldRef.type != "Ljava/lang/Object;"
+                val isTypedProtoField = protoFieldRef.type != "Ljava/lang/Object;"
 
                 val insertIndex = if (isTypedProtoField) {
                     protoObjectIndex + 1
@@ -1345,7 +1353,7 @@ val hideLayoutComponentsPatch = patch(
                         invoke-interface { v$iteratorRegister }, Ljava/util/Iterator;->remove()V
                         goto :next_iterator
                         :ignore
-                        iget-object v$protoRegister, v$auluRegister, $auluFieldRef
+                        iget-object v$protoRegister, v$tabRegister, $protoFieldRef
                         $checkCastInstruction
                     """,
                     ExternalLabel("next_iterator", getInstruction(iteratorIndex))

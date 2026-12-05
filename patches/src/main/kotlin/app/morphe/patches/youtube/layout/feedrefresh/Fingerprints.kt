@@ -8,6 +8,7 @@
 package app.morphe.patches.youtube.layout.feedrefresh
 
 import app.morphe.patcher.Fingerprint
+import app.morphe.patcher.InstructionFilter
 import app.morphe.patcher.InstructionLocation
 import app.morphe.patcher.anyInstruction
 import app.morphe.patcher.checkCast
@@ -18,6 +19,8 @@ import app.morphe.patcher.opcode
 import app.morphe.patcher.string
 import com.android.tools.smali.dexlib2.AccessFlags
 import com.android.tools.smali.dexlib2.Opcode
+import com.android.tools.smali.dexlib2.iface.reference.FieldReference
+import com.android.tools.smali.dexlib2.iface.reference.MethodReference
 
 /**
  * Stores when the loaded feed expires (the first field) and when the feed refresh is scheduled
@@ -53,9 +56,7 @@ internal object FeedExpirationFingerprint : Fingerprint(
  * If the Home feed is refreshed when the Home button is tapped while the feed is scrolled to the top.
  */
 internal object HomeButtonRefreshFeatureFlagFingerprint : Fingerprint(
-    accessFlags = listOf(AccessFlags.PRIVATE, AccessFlags.FINAL),
     returnType = "Z",
-    parameters = listOf(),
     filters = listOf(
         literal(45870802L)
     )
@@ -83,6 +84,13 @@ internal object FragmentTransactionShowFingerprint : Fingerprint(
     returnType = "V",
     filters = listOf(
         string("Cannot show Fragment attached to a different FragmentManager. Fragment ")
+    )
+)
+
+internal object FragmentTransactionRemoveFingerprint : Fingerprint(
+    returnType = "V",
+    filters = listOf(
+        string("Cannot remove Fragment attached to a different FragmentManager. Fragment ")
     )
 )
 
@@ -140,6 +148,23 @@ internal fun fragmentNavigatorShowPageFingerprint(fragmentType: String) = Finger
 )
 
 /**
+ * Before 21.30, shows a page of the navigation with a replace call without a tag, in a transaction
+ * of the fragment manager that it gets from the navigator. Before 21.07, this is a lambda.
+ */
+internal fun fragmentNavigatorShowPageLegacyFingerprint(fragmentManagerType: String, fragmentType: String) =
+    Fingerprint(
+        filters = listOf(
+            methodCall(returnType = fragmentManagerType, parameters = listOf()),
+            methodCall(
+                parameters = listOf("I", fragmentType),
+                returnType = "V",
+                location = InstructionLocation.MatchAfterWithin(20)
+            ),
+            string("FragmentNavigator.save() was not followed by a push() or restore().")
+        )
+    )
+
+/**
  * Shows a page of the pane navigator in place of the current page, which the pane navigator
  * does in place of the fragment navigator on some app versions, such as 21.30.
  * The first parameter is the descriptor of the page in the back stack.
@@ -158,11 +183,20 @@ internal fun paneNavigatorShowPaneFingerprint(fragmentType: String) = Fingerprin
  */
 internal fun paneNavigatorShowPaneWithEndpointFingerprint(fragmentType: String) = Fingerprint(
     returnType = "V",
-    parameters = listOf("L", "L", "Ljava/lang/Object;", "Ljava/lang/String;", "Z", "Z", "L", "Lj$/util/Optional;"),
     filters = listOf(
         string("PaneFragment"),
         fragmentTransactionReplaceCall(fragmentType)
-    )
+    ),
+    // The parameters are the descriptor of the page, its saved state, the endpoint, the tag, two flags
+    // and the command, and on some app versions also an optional value at the end.
+    custom = { method, _ ->
+        val parameters = method.parameterTypes
+        parameters.size in 7..8 &&
+                parameters[2] == "Ljava/lang/Object;" &&
+                parameters[3] == "Ljava/lang/String;" &&
+                parameters[4] == "Z" &&
+                parameters[5] == "Z"
+    }
 )
 
 /**
@@ -191,14 +225,40 @@ internal fun fragmentNavigatorBackStackFingerprint(navigatorType: String, fragme
 )
 
 /**
+ * Before 21.30, the back stack of the navigator is read to find the last entry, before the page is shown.
+ */
+internal fun fragmentNavigatorBackStackLegacyFingerprint(
+    showPageClassType: String,
+    showPageMethodName: String,
+    navigatorType: String
+) = Fingerprint(
+    definingClass = showPageClassType,
+    name = showPageMethodName,
+    filters = listOf(
+        fieldAccess(opcode = Opcode.IGET_OBJECT, type = navigatorType),
+        fieldAccess(
+            opcode = Opcode.IGET_OBJECT,
+            definingClass = navigatorType,
+            type = "Ljava/lang/Object;",
+            location = InstructionLocation.MatchAfterImmediately()
+        ),
+        opcode(Opcode.CHECK_CAST, location = InstructionLocation.MatchAfterImmediately()),
+        methodCall(
+            returnType = "Ljava/lang/Object;",
+            parameters = listOf(),
+            location = InstructionLocation.MatchAfterImmediately()
+        )
+    )
+)
+
+/**
  * Base fragment of the pages.
  */
 internal object PaneFragmentSaveInstanceStateFingerprint : Fingerprint(
     returnType = "V",
     parameters = listOf("Landroid/os/Bundle;"),
     filters = listOf(
-        string("PANE_STATE_HOLDER_KEY"),
-        string("PaneFragment.RETAINED_STATE_INDEX_KEY")
+        string("[TransactionTooLargeHandler] fragment bundle exceeds MAX_PARCEL_SIZE, clearing. Size (bytes): ")
     )
 )
 
@@ -232,6 +292,78 @@ internal fun paneFragmentOnStartFingerprint(paneFragmentType: String) = Fingerpr
             opcode = Opcode.INVOKE_INTERFACE,
             parameters = listOf(paneFragmentType),
             returnType = "V",
+            location = InstructionLocation.MatchAfterImmediately()
+        )
+    )
+)
+
+/**
+ * Before 20.51, when the page starts, it updates the page style if it has a page style provider.
+ */
+internal fun paneFragmentOnStartBefore2051Fingerprint(paneFragmentType: String) = Fingerprint(
+    definingClass = paneFragmentType,
+    returnType = "V",
+    parameters = listOf(),
+    filters = listOf(
+        methodCall(definingClass = "this", returnType = "Z", parameters = listOf()),
+        opcode(Opcode.MOVE_RESULT, location = InstructionLocation.MatchAfterImmediately()),
+        opcode(Opcode.IF_EQZ, location = InstructionLocation.MatchAfterImmediately()),
+        fieldAccess(
+            opcode = Opcode.IGET_OBJECT,
+            definingClass = "this",
+            location = InstructionLocation.MatchAfterImmediately()
+        ),
+        methodCall(
+            opcode = Opcode.INVOKE_INTERFACE,
+            returnType = "Ljava/lang/Object;",
+            parameters = listOf(),
+            location = InstructionLocation.MatchAfterImmediately()
+        ),
+        opcode(Opcode.MOVE_RESULT_OBJECT, location = InstructionLocation.MatchAfterImmediately()),
+        methodCall(
+            opcode = Opcode.INVOKE_VIRTUAL,
+            parameters = listOf(),
+            location = InstructionLocation.MatchAfterImmediately()
+        ),
+        opcode(Opcode.MOVE_RESULT_OBJECT, location = InstructionLocation.MatchAfterImmediately()),
+        methodCall(
+            opcode = Opcode.INVOKE_INTERFACE,
+            returnType = "V",
+            location = InstructionLocation.MatchAfterImmediately()
+        )
+    )
+)
+
+/**
+ * Before 20.51, when the page resumes, it tells the listeners of the navigator that it is the current page,
+ * unless it is the Shorts player.
+ */
+internal fun paneFragmentOnResumeBefore2051Fingerprint(paneFragmentType: String) = Fingerprint(
+    definingClass = paneFragmentType,
+    returnType = "V",
+    parameters = listOf(),
+    filters = listOf(
+        string("reel_watch_pager_fragment"),
+        // The navigator.
+        fieldAccess(
+            opcode = Opcode.IGET_OBJECT,
+            definingClass = "this",
+            location = InstructionLocation.MatchAfterWithin(5)
+        ),
+        // The listeners of the current page.
+        fieldAccess(opcode = Opcode.IGET_OBJECT, location = InstructionLocation.MatchAfterImmediately()),
+        methodCall(
+            opcode = Opcode.INVOKE_VIRTUAL,
+            returnType = "V",
+            parameters = listOf("Ljava/lang/Object;"),
+            location = InstructionLocation.MatchAfterImmediately()
+        ),
+        // The observers of the current page.
+        fieldAccess(opcode = Opcode.IGET_OBJECT, location = InstructionLocation.MatchAfterImmediately()),
+        methodCall(
+            opcode = Opcode.INVOKE_VIRTUAL,
+            returnType = "V",
+            parameters = listOf("Ljava/lang/Object;"),
             location = InstructionLocation.MatchAfterImmediately()
         )
     )
@@ -281,6 +413,213 @@ internal fun paneFragmentOnStartLegacyFingerprint(paneFragmentType: String) = Fi
             location = InstructionLocation.MatchAfterImmediately()
         )
     )
+)
+
+/**
+ * Trace event of the fragment resume, which the pages read when they resume. 20.51+
+ */
+internal object FragmentOnResumeTraceEventFingerprint : Fingerprint(
+    name = "<clinit>",
+    filters = listOf(
+        string("FRAGMENT_ON_RESUME"),
+        fieldAccess(
+            opcode = Opcode.SPUT_OBJECT,
+            definingClass = "this",
+            location = InstructionLocation.MatchAfterWithin(5)
+        )
+    )
+)
+
+/**
+ * Before 20.51, the fragment manager calls the resume method of the fragment (first match),
+ * then sends the resume event of the lifecycle.
+ */
+internal fun fragmentResumeLegacyFingerprint(fragmentType: String) = Fingerprint(
+    filters = listOf(
+        methodCall(
+            opcode = Opcode.INVOKE_VIRTUAL,
+            definingClass = fragmentType,
+            parameters = listOf(),
+            returnType = "V"
+        ),
+        fieldAccess(
+            opcode = Opcode.SGET_OBJECT,
+            name = "ON_RESUME",
+            location = InstructionLocation.MatchAfterWithin(10)
+        )
+    )
+)
+
+/**
+ * When the page resumes, it tells the toolbar (last interface call) if a flag is on, and the toolbar
+ * then shows the buttons of the page. The pause method does the same, so the first filter
+ * tells the resume method apart.
+ */
+internal fun paneFragmentOnResumeFingerprint(paneFragmentType: String, resumeFilter: InstructionFilter) =
+    Fingerprint(
+        definingClass = paneFragmentType,
+        returnType = "V",
+        parameters = listOf(),
+        filters = listOf(
+            resumeFilter,
+            methodCall(definingClass = "this", returnType = "Z", parameters = listOf()),
+            opcode(Opcode.MOVE_RESULT, location = InstructionLocation.MatchAfterImmediately()),
+            opcode(Opcode.IF_EQZ, location = InstructionLocation.MatchAfterImmediately()),
+            fieldAccess(
+                opcode = Opcode.IGET_OBJECT,
+                definingClass = "this",
+                location = InstructionLocation.MatchAfterImmediately()
+            ),
+            // The toolbar, from its provider.
+            methodCall(
+                returnType = "Ljava/lang/Object;",
+                parameters = listOf(),
+                location = InstructionLocation.MatchAfterImmediately()
+            ),
+            opcode(Opcode.MOVE_RESULT_OBJECT, location = InstructionLocation.MatchAfterImmediately()),
+            // The lifecycle owner of the view of the page.
+            methodCall(
+                opcode = Opcode.INVOKE_VIRTUAL,
+                parameters = listOf(),
+                location = InstructionLocation.MatchAfterImmediately()
+            ),
+            opcode(Opcode.MOVE_RESULT_OBJECT, location = InstructionLocation.MatchAfterImmediately()),
+            methodCall(
+                opcode = Opcode.INVOKE_INTERFACE,
+                returnType = "V",
+                location = InstructionLocation.MatchAfterImmediately()
+            )
+        )
+    )
+
+internal const val DEFAULT_TABS_BAR_CLASS = "Lcom/google/android/libraries/youtube/rendering/ui/tabs/DefaultTabsBar;"
+
+/**
+ * Method of the page that gives the toolbar that the page uses, as when the page puts its tabs in the bar of the tabs.
+ */
+internal fun paneFragmentToolbarFingerprint(paneFragmentType: String, toolbarType: String) = Fingerprint(
+    definingClass = paneFragmentType,
+    accessFlags = listOf(AccessFlags.PUBLIC, AccessFlags.FINAL),
+    returnType = toolbarType,
+    parameters = listOf()
+)
+
+/**
+ * Method of the toolbar that gives the bar of the tabs under the toolbar, which the pages share.
+ */
+internal fun toolbarTabsBarFingerprint(toolbarType: String) = Fingerprint(
+    definingClass = toolbarType,
+    accessFlags = listOf(AccessFlags.PUBLIC, AccessFlags.ABSTRACT),
+    returnType = DEFAULT_TABS_BAR_CLASS,
+    parameters = listOf()
+)
+
+/**
+ * Method of the toolbar that gives the view that holds the bar of the tabs.
+ */
+internal fun toolbarTabsBarContainerFingerprint(toolbarType: String) = Fingerprint(
+    definingClass = toolbarType,
+    accessFlags = listOf(AccessFlags.PUBLIC, AccessFlags.ABSTRACT),
+    returnType = "Landroid/view/ViewGroup;",
+    parameters = listOf()
+)
+
+/**
+ * Removes the tabs of the bar of the tabs (first and third fields) and unselects its tab (last field).
+ */
+internal fun tabsBarClearTabsFingerprint(tabsBarType: String) = Fingerprint(
+    definingClass = tabsBarType,
+    returnType = "V",
+    parameters = listOf(),
+    filters = listOf(
+        fieldAccess(
+            opcode = Opcode.IGET_OBJECT,
+            definingClass = "this",
+            type = "Landroid/widget/LinearLayout;"
+        ),
+        methodCall(
+            definingClass = "Landroid/widget/LinearLayout;",
+            name = "removeAllViews",
+            location = InstructionLocation.MatchAfterImmediately()
+        ),
+        fieldAccess(
+            opcode = Opcode.IGET_OBJECT,
+            definingClass = "this",
+            type = "Ljava/util/ArrayList;",
+            location = InstructionLocation.MatchAfterImmediately()
+        ),
+        methodCall(
+            definingClass = "Ljava/util/ArrayList;",
+            name = "clear",
+            location = InstructionLocation.MatchAfterImmediately()
+        ),
+        literal(-1, location = InstructionLocation.MatchAfterImmediately()),
+        fieldAccess(
+            opcode = Opcode.IPUT,
+            definingClass = "this",
+            type = "I",
+            location = InstructionLocation.MatchAfterImmediately()
+        )
+    )
+)
+
+/**
+ * Removes the tabs of the bar of the tabs, and moves the line under the selected tab
+ * to the first tab (first field) with no offset (second field).
+ */
+internal fun tabsBarClearIndicatorFingerprint(clearTabsMethod: MethodReference) = Fingerprint(
+    definingClass = DEFAULT_TABS_BAR_CLASS,
+    returnType = "V",
+    parameters = listOf(),
+    filters = listOf(
+        methodCall(
+            opcode = Opcode.INVOKE_SUPER,
+            definingClass = clearTabsMethod.definingClass,
+            name = clearTabsMethod.name,
+            parameters = listOf(),
+            returnType = "V"
+        ),
+        fieldAccess(
+            opcode = Opcode.IPUT,
+            definingClass = "this",
+            type = "I",
+            location = InstructionLocation.MatchAfterWithin(2)
+        ),
+        fieldAccess(
+            opcode = Opcode.IPUT,
+            definingClass = "this",
+            type = "F",
+            location = InstructionLocation.MatchAfterWithin(2)
+        )
+    )
+)
+
+/**
+ * Moves the line under the selected tab to a tab with an offset, as the pages of the tabs scroll.
+ */
+internal fun tabsBarMoveIndicatorFingerprint(indicatorTabField: FieldReference, indicatorOffsetField: FieldReference) =
+    Fingerprint(
+        definingClass = DEFAULT_TABS_BAR_CLASS,
+        returnType = "V",
+        parameters = listOf("I", "F", "Z"),
+        filters = listOf(
+            fieldAccess(opcode = Opcode.IPUT, reference = indicatorTabField),
+            fieldAccess(
+                opcode = Opcode.IPUT,
+                reference = indicatorOffsetField,
+                location = InstructionLocation.MatchAfterImmediately()
+            )
+        )
+    )
+
+/**
+ * Shows a tab of the bar of the tabs as selected or not.
+ */
+internal fun tabsBarShowTabSelectedFingerprint(tabsBarType: String) = Fingerprint(
+    definingClass = tabsBarType,
+    accessFlags = listOf(AccessFlags.PROTECTED, AccessFlags.ABSTRACT),
+    returnType = "V",
+    parameters = listOf("I", "Z")
 )
 
 /**

@@ -21,6 +21,7 @@ import android.util.TypedValue;
 import android.view.Gravity;
 import android.view.View;
 import android.view.ViewGroup;
+import android.widget.CompoundButton;
 import android.widget.FrameLayout;
 import android.widget.ImageView;
 import android.widget.LinearLayout;
@@ -43,7 +44,7 @@ import app.morphe.extension.shared.ui.SheetBottomDialog;
 
 /**
  * Bottom sheet with the community votes for the artist of the current track, the vote buttons,
- * and a switch for the automatic skip.
+ * a switch to whitelist the artist, and a switch for the automatic skip.
  * <p>
  * It follows the current track while open. The player is always dark, so the colors are fixed.
  */
@@ -67,6 +68,10 @@ final class SoundProofSheet implements SoundProofManager.StateListener {
     private final Dialog dialog;
     /** Artist and votes, rebuilt for each assessment. */
     private final LinearLayout content;
+    /** Hidden while there is no artist to whitelist. */
+    private final View whitelistRow;
+    /** Kept out of {@link #content}, like {@link #skipSwitch}. */
+    private final Switch whitelistSwitch;
     /** Kept out of {@link #content}, so that rebuilding it does not cut the switch animation. */
     private final Switch skipSwitch;
 
@@ -82,12 +87,20 @@ final class SoundProofSheet implements SoundProofManager.StateListener {
         this.context = context;
 
         content = verticalLayout();
-        skipSwitch = skipSwitch();
+        whitelistSwitch = toggleSwitch((button, isChecked) ->
+                SoundProofManager.getInstance().setArtistWhitelisted(isChecked));
+        whitelistRow = switchRow(str("morphe_music_soundproof_sheet_never_skip_artist"), whitelistSwitch);
+        skipSwitch = toggleSwitch((button, isChecked) ->
+                SoundProofManager.getInstance().setSkipEnabled(isChecked));
+
+        LinearLayout switches = verticalLayout();
+        switches.addView(whitelistRow, matchWidth());
+        switches.addView(switchRow(str("morphe_music_soundproof_skip_ai_artists_title"), skipSwitch), matchWidth());
 
         LinearLayout sheet = SheetBottomDialog.createMainLayout(context, SHEET_COLOR);
         sheet.setPadding(dp(24), 0, dp(24), dp(24));
         sheet.addView(content, withTopMargin(dp(16)));
-        sheet.addView(skipRow(skipSwitch), withTopMargin(dp(20)));
+        sheet.addView(switches, withTopMargin(dp(20)));
         sheet.addView(text(str("morphe_music_soundproof_sheet_source"), 12, TERTIARY_TEXT_COLOR, false),
                 withTopMargin(dp(16)));
 
@@ -106,8 +119,10 @@ final class SoundProofSheet implements SoundProofManager.StateListener {
     @Override
     public void onStateChanged() {
         SoundProofManager manager = SoundProofManager.getInstance();
-        // Does nothing when the switch was the one that changed.
+        // Each does nothing when its switch was the one that changed.
         skipSwitch.setChecked(manager.isSkipEnabled());
+        whitelistSwitch.setChecked(manager.isArtistWhitelisted());
+        whitelistRow.setVisibility(manager.getVoteTarget().isPresent() ? View.VISIBLE : View.GONE);
         // Also follows the track while the sheet is open.
         manager.loadLiveStatus();
 
@@ -303,21 +318,20 @@ final class SoundProofSheet implements SoundProofManager.StateListener {
         return button;
     }
 
-    private Switch skipSwitch() {
+    private Switch toggleSwitch(CompoundButton.OnCheckedChangeListener listener) {
         Switch toggle = new Switch(context);
         int[][] states = {{android.R.attr.state_checked}, {}};
         toggle.setThumbTintList(new ColorStateList(states, new int[]{StatusAppearance.HUMAN_COLOR, SWITCH_OFF_THUMB_COLOR}));
         toggle.setTrackTintList(new ColorStateList(states, new int[]{StatusAppearance.HUMAN_COLOR, SWITCH_OFF_TRACK_COLOR}));
-        toggle.setOnCheckedChangeListener((button, isChecked) ->
-                SoundProofManager.getInstance().setSkipEnabled(isChecked));
+        toggle.setOnCheckedChangeListener(listener);
         return toggle;
     }
 
-    private View skipRow(Switch toggle) {
+    private View switchRow(String title, Switch toggle) {
         LinearLayout row = horizontalLayout();
         row.setGravity(Gravity.CENTER_VERTICAL);
         row.setMinimumHeight(dp(48));
-        TextView label = text(str("morphe_music_soundproof_skip_ai_artists_title"), 16, PRIMARY_TEXT_COLOR, false);
+        TextView label = text(title, 16, PRIMARY_TEXT_COLOR, false);
         // The whole row toggles, not only the small switch.
         label.setOnClickListener(view -> toggle.toggle());
         row.addView(label, new LinearLayout.LayoutParams(0, ViewGroup.LayoutParams.WRAP_CONTENT, 1));

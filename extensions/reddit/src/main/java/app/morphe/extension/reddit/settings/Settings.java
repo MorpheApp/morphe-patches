@@ -220,6 +220,10 @@ public class Settings extends BaseSettings {
     public static final EnumSetting<GlassStyle> GLASS_NAVIGATION_BAR_STYLE = new EnumSetting<>("morphe_glass_navigation_bar_style", GlassStyle.TINTED, true, parent(GLASS_NAVIGATION_BAR));
     public static final EnumSetting<GlassStrength> GLASS_NAVIGATION_BAR_STRENGTH = new EnumSetting<>("morphe_glass_navigation_bar_strength", GlassStrength.CLEAR, true, parent(GLASS_NAVIGATION_BAR));
     public static final IntegerSetting GLASS_NAVIGATION_BAR_BLUR = new IntegerSetting("morphe_glass_navigation_bar_blur", 60, true, new FrostedGlassAvailability());
+    public static final IntegerSetting GLASS_NAVIGATION_BAR_READABILITY = new IntegerSetting("morphe_glass_navigation_bar_readability", 0, true, new FrostedGlassAvailability());
+    public static final IntegerSetting GLASS_NAVIGATION_BAR_REFRACTION = new IntegerSetting("morphe_glass_navigation_bar_refraction", 0, true, new FrostedGlassAvailability());
+    public static final IntegerSetting GLASS_NAVIGATION_BAR_SHINE = new IntegerSetting("morphe_glass_navigation_bar_shine", 0, true, parent(GLASS_NAVIGATION_BAR));
+    public static final IntegerSetting GLASS_NAVIGATION_BAR_GRAIN = new IntegerSetting("morphe_glass_navigation_bar_grain", 0, true, parent(GLASS_NAVIGATION_BAR));
     public static final IntegerSetting GLASS_NAVIGATION_BAR_OPACITY = new IntegerSetting("morphe_glass_navigation_bar_opacity", 70, true, parent(GLASS_NAVIGATION_BAR));
     public static final BooleanSetting GLASS_NAVIGATION_BAR_ROUND_ENDS = new BooleanSetting("morphe_glass_navigation_bar_round_ends", TRUE, true, parent(GLASS_NAVIGATION_BAR));
     public static final IntegerSetting GLASS_NAVIGATION_BAR_HEIGHT = new IntegerSetting("morphe_glass_navigation_bar_height", 100, true, parent(GLASS_NAVIGATION_BAR));
@@ -228,6 +232,7 @@ public class Settings extends BaseSettings {
     public static final BooleanSetting GLASS_NAVIGATION_BAR_SHOW_LABELS = new BooleanSetting("morphe_glass_navigation_bar_show_labels", TRUE, true, parent(GLASS_NAVIGATION_BAR));
     public static final BooleanSetting GLASS_NAVIGATION_BAR_LABELS_SELECTED_ONLY = new BooleanSetting("morphe_glass_navigation_bar_labels_selected_only", FALSE, true, parentsAll(parent(GLASS_NAVIGATION_BAR), parent(GLASS_NAVIGATION_BAR_SHOW_LABELS)));
     public static final BooleanSetting GLASS_NAVIGATION_BAR_LABEL_BESIDE_ICON = new BooleanSetting("morphe_glass_navigation_bar_label_beside_icon", FALSE, true, parentsAll(parent(GLASS_NAVIGATION_BAR), parent(GLASS_NAVIGATION_BAR_SHOW_LABELS), parent(GLASS_NAVIGATION_BAR_LABELS_SELECTED_ONLY)));
+    public static final BooleanSetting GLASS_NAVIGATION_BAR_SLIDING_SELECTION = new BooleanSetting("morphe_glass_navigation_bar_sliding_selection", FALSE, true, parent(GLASS_NAVIGATION_BAR));
     public static final BooleanSetting GLASS_NAVIGATION_BAR_SEARCH_BUTTON = new BooleanSetting("morphe_glass_navigation_bar_search_button", FALSE, true, parent(GLASS_NAVIGATION_BAR));
     public static final BooleanSetting GLASS_NAVIGATION_BAR_TOP_TABS = new BooleanSetting("morphe_glass_navigation_bar_top_tabs", TRUE, true, parentsAll(parent(GLASS_NAVIGATION_BAR), parent(GLASS_NAVIGATION_BAR_SEARCH_BUTTON)));
     public static final BooleanSetting GLASS_NAVIGATION_BAR_TOP_TABS_GLASS = new BooleanSetting("morphe_glass_navigation_bar_top_tabs_glass", TRUE, true,
@@ -297,6 +302,14 @@ public class Settings extends BaseSettings {
     static {
         SeekBarPreference.register(new SeekBarConfig(GLASS_NAVIGATION_BAR_BLUR,
                 0, 100, 5, "%"));
+        SeekBarPreference.register(new SeekBarConfig(GLASS_NAVIGATION_BAR_READABILITY,
+                0, 100, 10, "%"));
+        SeekBarPreference.register(new SeekBarConfig(GLASS_NAVIGATION_BAR_REFRACTION,
+                0, 100, 10, "%"));
+        SeekBarPreference.register(new SeekBarConfig(GLASS_NAVIGATION_BAR_SHINE,
+                0, 100, 10, "%"));
+        SeekBarPreference.register(new SeekBarConfig(GLASS_NAVIGATION_BAR_GRAIN,
+                0, 100, 10, "%"));
         SeekBarPreference.register(new SeekBarConfig(GLASS_NAVIGATION_BAR_OPACITY,
                 0, 100, 5, "%"));
         SeekBarPreference.register(new SeekBarConfig(GLASS_NAVIGATION_BAR_HEIGHT,

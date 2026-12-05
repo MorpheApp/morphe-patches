@@ -59,6 +59,21 @@ public final class NavigationBar {
     public interface BrowsePage {
         @Nullable
         String patch_getBrowseId();
+
+        /**
+         * Calls the hooks of the browse id with the browse id of this page, as when the page is opened.
+         */
+        void patch_showBrowseId();
+    }
+
+    /**
+     * Implemented on the fragment of the search results.
+     */
+    public interface SearchResultsPage {
+        /**
+         * Calls the hooks of the search results, as when the search results are opened.
+         */
+        void patch_showSearchResults();
     }
 
     /**
