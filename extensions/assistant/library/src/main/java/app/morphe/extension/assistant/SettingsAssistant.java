@@ -516,7 +516,7 @@ public final class SettingsAssistant {
             return;
         }
         setLoading(ui, false);
-        renderOffTopic(ui, query, "");
+        renderOffTopic(ui, query, AssistantModel.pickCannedQuip(ui.host.getAppName(), query));
     }
 
     private static CandidateBundle buildCandidateDetails(
