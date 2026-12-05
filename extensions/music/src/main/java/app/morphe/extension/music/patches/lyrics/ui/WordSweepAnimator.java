@@ -1867,10 +1867,11 @@ public final class WordSweepAnimator {
         boolean romaForcePast = shouldForceRomanPast(
                 allSung, isActiveLine, reachedLineEnd, isFinishing, isDeactivatingFade);
         if (!smoothSweep) {
+            int restLineColor = isKaraoke ? inactiveColor : lineColor;
             drawSimple(
                     canvas, showWipe, shiftActive, shiftProgress, wipeSylIdx, wipeLineIdx, curGX,
                     effLastOfLine, effSylProgress,
-                    pastColor, unlitColor, litColor, lineColor, expressiveAccent,
+                    pastColor, unlitColor, litColor, restLineColor, expressiveAccent,
                     romaPosMs, romaForcePast, romaCompletionFlash);
             transitionAnimating = isFinishing || isDeactivatingFade
                     || isColorStateConverging(currentPosition, isActiveLine, allSung);

@@ -227,7 +227,8 @@ public final class LyricsPanelInstaller {
                 LyricsTuningConfig.reload(Settings.LYRICS_TUNING_PARAMS.get());
                 panelView.applyTuningSettings();
             } else if (Settings.LYRICS_TEXT_COLOR_SLOT.key.equals(key)
-                    || Settings.LYRICS_FULLSCREEN_TEXT_COLOR.key.equals(key)) {
+                    || Settings.LYRICS_FULLSCREEN_TEXT_COLOR.key.equals(key)
+                    || Settings.LYRICS_TEXT_COLOR_SCOPE.key.equals(key)) {
                 panelView.applyFullscreenTextColorSetting();
             } else if (Settings.LYRICS_TEXT_SIZE.key.equals(key)
                     || Settings.LYRICS_LINE_SCALE.key.equals(key)) {
@@ -258,7 +259,11 @@ public final class LyricsPanelInstaller {
                     || Settings.LYRICS_HIDE_UNPLAYED.key.equals(key)) {
                 panelView.applyLineOverlaySettings();
             } else if (Settings.LYRICS_DYNAMIC_BACKGROUND.key.equals(key)
-                    || Settings.LYRICS_DYNAMIC_BACKGROUND_ANIMATED.key.equals(key)) {
+                    || Settings.LYRICS_DYNAMIC_BACKGROUND_ANIMATED.key.equals(key)
+                    || Settings.LYRICS_PANEL_BG_MODE.key.equals(key)
+                    || Settings.LYRICS_PANEL_BG_COLOR.key.equals(key)
+                    || Settings.LYRICS_PANEL_BG_COLOR_SLOT.key.equals(key)
+                    || Settings.LYRICS_PANEL_BG_SCOPE.key.equals(key)) {
                 panelView.applyDynamicBackgroundSettings();
             }
         } catch (Throwable ex) {
