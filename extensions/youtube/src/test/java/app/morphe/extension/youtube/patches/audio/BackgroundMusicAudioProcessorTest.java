@@ -24,14 +24,14 @@ import java.nio.ByteOrder;
 import java.util.Random;
 
 public class BackgroundMusicAudioProcessorTest {
-    private static RnnoiseModel model;
+    private static UlunasModel model;
 
     @BeforeClass
     public static void loadModel() throws IOException {
-        File weightsFile = RnnoiseDenoiserTest.locateWeightsFile();
+        File weightsFile = UlunasMusicSeparatorTest.locateWeightsFile();
         assertNotNull(weightsFile);
         try (InputStream stream = new FileInputStream(weightsFile)) {
-            model = RnnoiseModel.load(stream);
+            model = UlunasModel.load(stream);
         }
         assertNotNull(model);
     }
@@ -103,7 +103,7 @@ public class BackgroundMusicAudioProcessorTest {
         BackgroundMusicAudioProcessor processor = new BackgroundMusicAudioProcessor(model);
         processor.configure(48000, 1, BackgroundMusicAudioProcessor.ENCODING_PCM_FLOAT);
 
-        final int frames = 1440;
+        final int frames = 3072;
         final int bytes = frames * 4;
         // Put little-endian float bytes into a BIG_ENDIAN ByteBuffer to exercise byte-swap path.
         ByteBuffer leBuilder = ByteBuffer.allocate(bytes).order(ByteOrder.LITTLE_ENDIAN);
@@ -115,7 +115,7 @@ public class BackgroundMusicAudioProcessorTest {
         assertEquals(ByteOrder.BIG_ENDIAN, input.order());
 
         ByteBuffer output = ByteBuffer.allocate(bytes);
-        processor.process(input, 0, bytes, output, 0.25f);
+        processor.process(input, 0, bytes, output, 0.5f);
 
         assertEquals(ByteOrder.BIG_ENDIAN, input.order());
         assertEquals(0, input.position());
@@ -136,7 +136,7 @@ public class BackgroundMusicAudioProcessorTest {
         BackgroundMusicAudioProcessor processor = new BackgroundMusicAudioProcessor(model);
         processor.configure(44100, 2, BackgroundMusicAudioProcessor.ENCODING_PCM_16BIT);
 
-        final int frames = 960;
+        final int frames = 2304;
         final int bytes = frames * 4;
         ByteBuffer input = ByteBuffer.allocate(bytes).order(ByteOrder.LITTLE_ENDIAN);
         for (int i = 0; i < frames; i++) {

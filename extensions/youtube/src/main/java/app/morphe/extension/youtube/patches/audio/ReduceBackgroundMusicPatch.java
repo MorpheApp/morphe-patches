@@ -23,13 +23,13 @@ import java.nio.ByteOrder;
 
 /**
  * Intercepts decoded PCM audio written to ExoPlayer's {@link AudioTrack} to isolate speech and
- * attenuate background music using RNNoise plus stereo Mid-Side separation.
+ * attenuate background music using UL-UNAS plus stereo coherence separation.
  * <p>
  * When disabled (the default), this class performs no allocations, does not load model weights,
  * and delegates directly to {@link AudioTrack#write(ByteBuffer, int, int)}.
  */
 public final class ReduceBackgroundMusicPatch {
-    private static final String WEIGHTS_RESOURCE_NAME = "morphe_rnnoise_weights";
+    private static final String WEIGHTS_RESOURCE_NAME = "morphe_ulunas_weights";
     private static final int MAX_VOLUME_PERCENT = 100;
 
     private static final Object LOCK = new Object();
@@ -37,7 +37,7 @@ public final class ReduceBackgroundMusicPatch {
     private static volatile boolean processorActive;
 
     @Nullable
-    private static RnnoiseModel model;
+    private static UlunasModel model;
     private static boolean modelLoadFailed;
 
     @Nullable
@@ -223,23 +223,23 @@ public final class ReduceBackgroundMusicPatch {
             return null;
         }
 
-        RnnoiseModel loaded = model;
+        UlunasModel loaded = model;
         if (loaded == null) {
             final int resId = ResourceUtils.getIdentifier(ResourceType.RAW, WEIGHTS_RESOURCE_NAME);
             if (resId == 0) {
-                Logger.printException(() -> "RNNoise weights raw resource not found: " + WEIGHTS_RESOURCE_NAME);
+                Logger.printException(() -> "UL-UNAS weights raw resource not found: " + WEIGHTS_RESOURCE_NAME);
                 modelLoadFailed = true;
                 return null;
             }
             try (InputStream stream = Utils.getContext().getResources().openRawResource(resId)) {
-                loaded = RnnoiseModel.load(stream);
+                loaded = UlunasModel.load(stream);
             } catch (Exception ex) {
-                Logger.printException(() -> "Failed to load RNNoise weights", ex);
+                Logger.printException(() -> "Failed to load UL-UNAS weights", ex);
                 modelLoadFailed = true;
                 return null;
             }
             if (loaded == null) {
-                Logger.printException(() -> "RNNoise weights resource truncated");
+                Logger.printException(() -> "UL-UNAS weights resource invalid or truncated");
                 modelLoadFailed = true;
                 return null;
             }

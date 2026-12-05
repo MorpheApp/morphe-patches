@@ -11,10 +11,10 @@ import java.nio.ByteOrder;
 import java.util.Arrays;
 
 /**
- * Streaming PCM audio processor that wraps {@link RnnoiseDenoiser} to isolate speech and
+ * Streaming PCM audio processor that wraps {@link UlunasMusicSeparator} to isolate speech and
  * attenuate background music at any supported sample rate, channel count, and PCM encoding.
  * <p>
- * Maintains a fixed 10 ms (480-sample at 48 kHz) algorithmic framing delay so every call to
+ * Maintains a fixed 16 ms (768-sample at 48 kHz) algorithmic framing delay so every call to
  * {@link #process} produces the exact same number of output bytes as input bytes, regardless of
  * incoming chunk size. Non-48 kHz streams are resampled using exact integer-ratio linear
  * interpolation so input and output sample counts never drift.
@@ -24,11 +24,11 @@ final class BackgroundMusicAudioProcessor {
     static final int ENCODING_PCM_16BIT = 2;
     static final int ENCODING_PCM_FLOAT = 4;
 
-    private static final int MODEL_SAMPLE_RATE = RnnoiseDenoiser.SAMPLE_RATE;
-    private static final int FRAME_SIZE = RnnoiseDenoiser.FRAME_SIZE;
+    private static final int MODEL_SAMPLE_RATE = UlunasMusicSeparator.SAMPLE_RATE;
+    private static final int FRAME_SIZE = UlunasMusicSeparator.FRAME_SIZE;
     private static final int MIN_SAMPLE_RATE = 8000;
     private static final int MAX_SAMPLE_RATE = 192000;
-    private static final int RING_CAPACITY = 2048;
+    private static final int RING_CAPACITY = 4096;
     private static final int RING_MASK = RING_CAPACITY - 1;
     private static final int RESAMPLE_PREFILL_MARGIN = 4;
     private static final float PCM16_SCALE = 32768.0f;
@@ -36,7 +36,7 @@ final class BackgroundMusicAudioProcessor {
     private static final float PCM16_MIN = -32768.0f;
     private static final float PCM16_MAX = 32767.0f;
 
-    private final RnnoiseDenoiser denoiser;
+    private final UlunasMusicSeparator separator;
 
     private int sampleRate;
     private int channelCount;
@@ -69,8 +69,8 @@ final class BackgroundMusicAudioProcessor {
     private int ringWritePos;
     private int ringCount;
 
-    BackgroundMusicAudioProcessor(RnnoiseModel model) {
-        this.denoiser = new RnnoiseDenoiser(model);
+    BackgroundMusicAudioProcessor(UlunasModel model) {
+        this.separator = new UlunasMusicSeparator(model);
     }
 
     /**
@@ -106,10 +106,10 @@ final class BackgroundMusicAudioProcessor {
     }
 
     /**
-     * Clears all buffering, resampling, and denoiser state (called on seek, flush, or track switch).
+     * Clears all buffering, resampling, and separator state (called on seek, flush, or track switch).
      */
     void reset() {
-        denoiser.reset();
+        separator.reset();
         inFill = 0;
         upAcc = 0;
         downAcc = 0;
@@ -208,7 +208,7 @@ final class BackgroundMusicAudioProcessor {
     private void push48kMono(float sample, float musicVolume) {
         inFrameL[inFill++] = sample;
         if (inFill == FRAME_SIZE) {
-            denoiser.processMonoFrame(inFrameL, outFrameL, musicVolume);
+            separator.processMonoFrame(inFrameL, outFrameL, musicVolume);
             appendRingMono(outFrameL);
             inFill = 0;
         }
@@ -219,7 +219,7 @@ final class BackgroundMusicAudioProcessor {
         inFrameR[inFill] = right;
         inFill++;
         if (inFill == FRAME_SIZE) {
-            denoiser.processStereoFrame(inFrameL, inFrameR, outFrameL, outFrameR, musicVolume);
+            separator.processStereoFrame(inFrameL, inFrameR, outFrameL, outFrameR, musicVolume);
             appendRingStereo(outFrameL, outFrameR);
             inFill = 0;
         }

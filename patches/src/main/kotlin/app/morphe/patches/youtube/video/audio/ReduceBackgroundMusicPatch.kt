@@ -41,7 +41,7 @@ val reduceBackgroundMusicPatch = patch(
     execute {
         copyResources(
             "musicreduction",
-            ResourceGroup("raw", "morphe_rnnoise_weights.bin")
+            ResourceGroup("raw", "morphe_ulunas_weights.bin")
         )
 
         PreferenceScreen.VIDEO_AUDIO.addPreferences(
