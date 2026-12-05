@@ -317,11 +317,16 @@ public final class LithoFilterPatch {
             if (identifierSearchTree.matches(identifier, parameter)
                     || pathSearchTree.matches(pathBuilder, parameter)) {
                 // The root component of the element, such as 'identifier|CellType|',
-                // means that the whole element is hidden.
+                // means that the whole element is hidden. The root of some elements,
+                // such as the in-feed surveys, is a template without a component type: 'identifier|'.
                 final int identifierLength = identifier.length();
-                if (pathBuilder.length() > identifierLength + 1
+                final int pathLength = pathBuilder.length();
+                final int nextSeparatorIndex = pathBuilder.indexOf("|", identifierLength + 1);
+                if (pathLength > identifierLength
                         && pathBuilder.charAt(identifierLength) == '|'
-                        && pathBuilder.indexOf("|", identifierLength + 1) == pathBuilder.length() - 1
+                        && (nextSeparatorIndex < 0
+                            ? pathLength == identifierLength + 1
+                            : nextSeparatorIndex == pathLength - 1)
                         && Utils.startsWith(pathBuilder, identifier)) {
                     removeFilteredElementListItem(contextInterface);
                 }
