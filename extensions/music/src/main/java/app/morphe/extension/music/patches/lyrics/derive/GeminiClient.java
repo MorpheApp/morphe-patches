@@ -31,8 +31,6 @@ public final class GeminiClient {
     public static final String[] REASONING_EFFORTS = {"low", "medium", "high", "xhigh"};
 
     private static final String API_BASE = "https://generativelanguage.googleapis.com/v1beta";
-    private static final int CONNECT_TIMEOUT_MS = 10_000;
-    private static final int READ_TIMEOUT_MS = 45_000;
 
     private GeminiClient() {
     }
@@ -89,14 +87,15 @@ public final class GeminiClient {
             return str("morphe_music_lyrics_ai_config_status_invalid");
         }
         final String cleanEffort = sanitizeEffort(effort, cleanModel);
+        final int timeoutMs = OpenAIClient.TEST_READ_TIMEOUT_MS;
         final ResponseResult first = executeGenerate(
-                apiToken.trim(), cleanModel, "hi", cleanEffort, true);
+                apiToken.trim(), cleanModel, "hi", cleanEffort, true, timeoutMs);
         if (first.code == 200) {
             return null;
         }
         if (shouldRetryWithoutThinking(first.code, first.errorBody)) {
             final ResponseResult fallback = executeGenerate(
-                    apiToken.trim(), cleanModel, "hi", cleanEffort, false);
+                    apiToken.trim(), cleanModel, "hi", cleanEffort, false, timeoutMs);
             if (fallback.code == 200) {
                 return null;
             }
@@ -109,25 +108,38 @@ public final class GeminiClient {
     public static String request(String apiToken, String model, String userPrompt) {
         final String cleanModel = normalizeModel(model);
         if (apiToken == null || apiToken.trim().isEmpty() || cleanModel.isEmpty()) {
+            OpenAIClient.setLastError("Invalid or missing API key. Please check your AI settings.");
             return null;
         }
         final String effort = sanitizeEffort(
                 Settings.LYRICS_AI_GEMINI_REASONING_EFFORT.get(), cleanModel);
+        final int readTimeoutMs = OpenAIClient.readTimeoutForEffort(effort);
 
         ResponseResult result = executeGenerate(
-                apiToken.trim(), cleanModel, userPrompt, effort, true);
+                apiToken.trim(), cleanModel, userPrompt, effort, true, readTimeoutMs);
         if (shouldRetryWithoutThinking(result.code, result.errorBody)) {
             Logger.printDebug(() -> "Retrying Gemini request without thinkingConfig");
             result = executeGenerate(
-                    apiToken.trim(), cleanModel, userPrompt, effort, false);
+                    apiToken.trim(), cleanModel, userPrompt, effort, false, readTimeoutMs);
         }
         if (result.code != 200 || result.body == null) {
+            if (result.exception != null) {
+                OpenAIClient.recordExceptionError(result.exception);
+            } else {
+                OpenAIClient.recordHttpError(result.code, result.errorBody);
+            }
             return null;
         }
         try {
-            return extractText(result.body);
+            String extracted = extractText(result.body);
+            if (extracted == null) {
+                OpenAIClient.setLastError(
+                        "AI returned an empty or blocked response. Please try again.");
+            }
+            return extracted;
         } catch (JSONException ex) {
             Logger.printDebug(() -> "Failed to parse Gemini response", ex);
+            OpenAIClient.setLastError("AI returned an unexpected response format. Try again.");
             return null;
         }
     }
@@ -142,8 +154,8 @@ public final class GeminiClient {
             URL url = new URL(API_BASE + "/models?pageSize=100");
             conn = (HttpURLConnection) url.openConnection();
             conn.setRequestMethod("GET");
-            conn.setConnectTimeout(CONNECT_TIMEOUT_MS);
-            conn.setReadTimeout(READ_TIMEOUT_MS);
+            conn.setConnectTimeout(OpenAIClient.CONNECT_TIMEOUT_MS);
+            conn.setReadTimeout(OpenAIClient.TEST_READ_TIMEOUT_MS);
             conn.setRequestProperty("x-goog-api-key", apiToken.trim());
             if (conn.getResponseCode() != 200) {
                 return ids;
@@ -188,7 +200,7 @@ public final class GeminiClient {
 
     private static ResponseResult executeGenerate(String apiToken, String cleanModel,
                                                 String prompt, String effort,
-                                                boolean includeThinking) {
+                                                boolean includeThinking, int readTimeoutMs) {
         HttpURLConnection conn = null;
         try {
             JSONObject body = buildRequestBody(cleanModel, prompt, effort, includeThinking);
@@ -197,8 +209,8 @@ public final class GeminiClient {
             URL url = new URL(API_BASE + "/models/" + cleanModel + ":generateContent");
             conn = (HttpURLConnection) url.openConnection();
             conn.setRequestMethod("POST");
-            conn.setConnectTimeout(CONNECT_TIMEOUT_MS);
-            conn.setReadTimeout(READ_TIMEOUT_MS);
+            conn.setConnectTimeout(OpenAIClient.CONNECT_TIMEOUT_MS);
+            conn.setReadTimeout(readTimeoutMs);
             conn.setRequestProperty("Content-Type", "application/json");
             conn.setRequestProperty("x-goog-api-key", apiToken);
             conn.setDoOutput(true);
@@ -253,13 +265,11 @@ public final class GeminiClient {
     private static JSONObject buildThinkingConfig(String cleanModel, String effort)
             throws JSONException {
         String lower = cleanModel.toLowerCase(Locale.ROOT);
-        // Legacy non-thinking models
         if (lower.contains("gemini-1.") || lower.contains("gemini-2.0") || lower.startsWith("gemma")) {
             return null;
         }
         JSONObject config = new JSONObject();
         config.put("includeThoughts", false);
-        // Gemini 2.5 uses thinkingBudget instead of thinkingLevel
         if (lower.contains("gemini-2.5")) {
             int budget = switch (effort) {
                 case "medium" -> 4096;
@@ -269,7 +279,6 @@ public final class GeminiClient {
             config.put("thinkingBudget", budget);
             return config;
         }
-        // Gemini 3, Gemini 4 (hydrogen/neon/carbon/argon), and newer aliases use thinkingLevel
         String level = switch (effort) {
             case "medium" -> "MEDIUM";
             case "high" -> "HIGH";
@@ -322,11 +331,7 @@ public final class GeminiClient {
     private record ResponseResult(int code, @Nullable String body,
                                   String errorBody, @Nullable Exception exception) {
         String formattedError() {
-            if (exception != null) {
-                String msg = exception.getMessage();
-                return msg == null ? exception.getClass().getSimpleName() : msg;
-            }
-            return OpenAIClient.errorMessage(code, errorBody);
+            return OpenAIClient.friendlyErrorMessage(code, errorBody, exception);
         }
     }
 }
