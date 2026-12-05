@@ -245,7 +245,8 @@ val hideNavigationButtonsPatch = patch(
                     """
                 )
 
-                // Builds the signed-in user's profile screen, or returns null while signed out.
+                // Builds the signed-in user's profile screen opened at the destination named by the parameter,
+                // or returns null while signed out.
                 addPatchInterface(
                     EXTENSION_NAVIGATION_SCREEN_INTERFACE,
                     "patch_createProfileScreen",
@@ -260,7 +261,8 @@ val hideNavigationButtonsPatch = patch(
                         move-result-object v0
                         if-eqz v0, :signed_out
                         new-instance v1, Lcom/reddit/profile/ui/screens/detail/ProfileDetailsScreen;
-                        sget-object v2, Lcom/reddit/profile/navigation/UserProfileDestination;->POSTS:Lcom/reddit/profile/navigation/UserProfileDestination;
+                        invoke-static { p1 }, Lcom/reddit/profile/navigation/UserProfileDestination;->valueOf(Ljava/lang/String;)Lcom/reddit/profile/navigation/UserProfileDestination;
+                        move-result-object v2
                         const/4 v3, 0x0
                         invoke-direct { $profileScreenArguments }, $profileScreenConstructor
                         return-object v1
