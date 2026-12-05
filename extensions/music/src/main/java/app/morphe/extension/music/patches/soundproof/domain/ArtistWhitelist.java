@@ -75,11 +75,11 @@ public final class ArtistWhitelist {
      *         The other lines are kept as written.
      */
     public static String remove(String lines, VoteTarget target) {
-        String targetNameId = ArtistNameNormalizer.toArtistId(target.name());
         StringBuilder otherLines = new StringBuilder();
         for (String line : lines.split(LINE_SEPARATOR)) {
             String artistId = ArtistNameNormalizer.toArtistId(line);
-            if (artistId.isEmpty() || artistId.equals(target.id()) || artistId.equals(targetNameId)) {
+            // Same match as contains(), one line at a time.
+            if (artistId.isEmpty() || new ArtistWhitelist(Set.of(artistId)).contains(target)) {
                 continue;
             }
             if (otherLines.length() > 0) {
