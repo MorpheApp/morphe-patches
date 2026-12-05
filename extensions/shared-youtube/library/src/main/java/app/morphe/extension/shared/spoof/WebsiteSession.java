@@ -12,6 +12,7 @@ import static app.morphe.extension.shared.StringRef.str;
 
 import android.annotation.SuppressLint;
 import android.app.Activity;
+import android.content.pm.PackageInfo;
 import android.graphics.Bitmap;
 import android.net.Uri;
 import android.os.Handler;
@@ -335,7 +336,7 @@ public final class WebsiteSession {
      * The ways the player requests of the desktop website ask for no ads (the ad rules), in the order they are tried.
      * Adblockers of the website ask for no ads the same ways. An ad rule only makes the stream start sooner,
      * and the server can honor one and not another, or stop honoring one: it then puts ads in the session,
-     * or refuses the stream (the playback of the page is not attested, or the video is unplayable).
+     * or refuses the stream (the stream is not attested, or the video is unplayable).
      * So the next rule is tried, and the last one that worked is used first, see {@link #adRuleIndexes}.
      * After all were tried the video is loaded without one, which plays the stream as the website does,
      * after the server waits for its ads. The ad rules are then left out until the app is restarted,
@@ -381,6 +382,22 @@ public final class WebsiteSession {
      * How long after the video was loaded again it is loaded once more, if the player has not sent the PoToken.
      */
     private static final long BOTGUARD_DONE_RETRY_MILLISECONDS = 1500;
+
+    /**
+     * State of a page of the desktop website when it makes the request of a session, logged with the stream
+     * protection status of the session. It has no identifier of the visitor or of the account.
+     */
+    private static final String PAGE_STATE_FUNCTION = "function pageState(){var o={};"
+            + "try{o.loggedIn=ytcfg.get('LOGGED_IN');o.dataSyncId=!!ytcfg.get('DATASYNC_ID');"
+            + "o.clientVersion=ytcfg.get('INNERTUBE_CLIENT_VERSION');"
+            + "var j=ytcfg.get('PLAYER_JS_URL')||'';var m=j.match(/\\/player\\/(\\w+)\\//);o.playerJs=m?m[1]:j?'?':'';}catch(e){o.ytcfg=String(e);}"
+            + "try{var p=player();o.playerState=p&&p.getPlayerState?p.getPlayerState():'none';"
+            + "var r=p&&p.getPlayerResponse&&p.getPlayerResponse();"
+            + "o.playability=r&&r.playabilityStatus?r.playabilityStatus.status:'';o.attestation=!!(r&&r.attestation);"
+            + "o.sabr=!!(r&&r.streamingData&&r.streamingData.serverAbrStreamingUrl);}catch(e){o.player=String(e);}"
+            + "o.visibility=document.visibilityState;o.focus=document.hasFocus();o.window=innerWidth+'x'+innerHeight;"
+            + "var c=navigator.userAgent.match(/Chrome\\/(\\d+)/);o.chrome=c?c[1]:'';"
+            + "return JSON.stringify(o);}";
 
     /**
      * Wraps fetch and XMLHttpRequest of the page, and sends its SABR requests to Java.
@@ -458,6 +475,9 @@ public final class WebsiteSession {
             + JS_INTERFACE + ".onLog('BotGuard has run, loading the video again');}"
             + "if(retries>0)setTimeout(function(){loadAfterBotGuard(retries-1);}," + BOTGUARD_DONE_RETRY_MILLISECONDS + ");}"
             + "function botGuardDone(){setTimeout(function(){loadAfterBotGuard(1);}," + BOTGUARD_DONE_DELAY_MILLISECONDS + ");}"
+            // The status of the request that ends BotGuard is logged: without it the page cannot make the PoToken.
+            + "function botGuardResult(url,s,ok){" + JS_INTERFACE + ".onLog('BotGuard request '"
+            + "+(String(url).match(/" + BOTGUARD_DONE_REQUEST_PATTERN + "/)||[''])[0]+' status: '+s);if(ok)botGuardDone();}"
             + "function adShowing(){var p=player();return !!(p&&p.classList&&(p.classList.contains('ad-showing')||p.classList.contains('ad-interrupting')));}"
             + "function playerVideoId(){try{var p=player();var d=p&&p.getVideoData&&p.getVideoData();return (d&&d.video_id)||'';}catch(e){return '';}}"
             + "function playerResponse(){var p=player();if(!p||!p.getPlayerResponse)return undefined;"
@@ -467,10 +487,11 @@ public final class WebsiteSession {
             + "function responseStreamId(r){try{var u=r&&r.streamingData&&r.streamingData.serverAbrStreamingUrl;"
             + "return u?(new URL(u).searchParams.get('id')||''):'';}catch(e){return '';}}"
             + "function visitorData(){try{return ytcfg.get('INNERTUBE_CONTEXT').client.visitorData||'';}catch(e){return '';}}"
+            + PAGE_STATE_FUNCTION
             + "function send(url,body){try{var u8=body instanceof Uint8Array?body:new Uint8Array(body instanceof ArrayBuffer?body:body.buffer);"
             + "var r=playerResponse();"
             + JS_INTERFACE + ".onSabrRequest(url,b64(u8),pageVideoId(),playerVideoId(),responseVideoId(r),responseStreamId(r),adShowing(),visitorData(),"
-            + "window.__morpheAdRule||'');}catch(e){"
+            + "window.__morpheAdRule||'',window.__morpheDesktop?pageState():'');}catch(e){"
             + JS_INTERFACE + ".onLog('send failed: '+e);}}"
             // The media response of the page is given to Java while it streams in, until it has the stream status,
             // and its end.
@@ -500,7 +521,7 @@ public final class WebsiteSession {
             + "return refuse();}"
             + "if(isPlayerRequest(url)){return of.apply(this,arguments).then(withoutAds);}"
             + "if(isBotGuardDoneRequest(url)){var t=of.apply(this,arguments);"
-            + "t.then(function(r){if(r.ok)botGuardDone();},function(){});return t;}"
+            + "t.then(function(r){botGuardResult(url,r.status,r.ok);},function(e){botGuardResult(url,'failed: '+e,false);});return t;}"
             + "return of.apply(this,arguments);};"
             + "var oo=XMLHttpRequest.prototype.open,os=XMLHttpRequest.prototype.send;"
             + "XMLHttpRequest.prototype.open=function(m,url){this.__u=String(url);return oo.apply(this,arguments);};"
@@ -508,7 +529,8 @@ public final class WebsiteSession {
             + "if(window.__morphePlay&&!window.__morpheHold){return os.apply(this,arguments);}"
             + "if(window.__morpheHold){var x=this;window.__morpheHeld.push(function(){x.abort();});}"
             + "else{if(body){send(this.__u,body);if(plays()){return os.apply(this,arguments);}}this.abort();}return;}"
-            + "if(isBotGuardDoneRequest(this.__u)){this.addEventListener('load',function(){if(this.status===200)botGuardDone();});}"
+            + "if(isBotGuardDoneRequest(this.__u)){var bu=this.__u;this.addEventListener('load',function(){botGuardResult(bu,this.status,this.status===200);});"
+            + "this.addEventListener('error',function(){botGuardResult(bu,'failed',false);});}"
             + "return os.apply(this,arguments);};"
             + JS_INTERFACE + ".onLog('hook installed');"
             + "})();";
@@ -701,6 +723,32 @@ public final class WebsiteSession {
      * {@link SystemClock#elapsedRealtime()} when the cookies were last rotated. Main thread only.
      */
     private static long lastCookieRotationTime = -ROTATE_COOKIES_INTERVAL_MILLISECONDS;
+
+    /**
+     * The number of the last page made, which names the page in the logs.
+     */
+    private static final AtomicInteger pageCount = new AtomicInteger();
+
+    /**
+     * The visitor of the last page of a web client that gave a stream protection status, as a hash that is never
+     * logged, so the logs tell if a new page has another visitor.
+     */
+    private record PageVisitor(int pageNumber, int visitorHash) {
+    }
+
+    private static final Map<ClientType, PageVisitor> lastPageVisitors = new ConcurrentHashMap<>();
+
+    /**
+     * @return The package and version of the WebView of the device, for the logs.
+     */
+    private static String getWebViewVersion() {
+        try {
+            PackageInfo info = WebView.getCurrentWebViewPackage();
+            return info == null ? "none" : info.packageName + " " + info.versionName;
+        } catch (Exception ex) {
+            return "unknown";
+        }
+    }
 
     private WebsiteSession() {
     }
@@ -899,6 +947,8 @@ public final class WebsiteSession {
                 final boolean inPage = page.loadedInPage;
                 final String adRule = session.adRule;
                 final long backoffMs = page.sessionBackoffMs;
+                final String pageName = page.logName();
+                final int pageAttempt = attempt;
                 Logger.printDebug(() -> "Website session of " + videoId + " in "
                         + (System.currentTimeMillis() - start) + " ms" + (inPage ? " (loaded in the page)" : "")
                         + ", PoToken bytes: "
@@ -907,7 +957,7 @@ public final class WebsiteSession {
                         + ", client: " + (session.clientInfo != null)
                         + ", ad rule: " + (adRule.isEmpty() ? "none" : adRule)
                         + (backoffMs > 0 ? ", server waits for ads: " + backoffMs + " ms" : "")
-                        + ", blocked page requests: " + blocked);
+                        + ", blocked page requests: " + blocked + ", " + pageName + ", attempt: " + pageAttempt);
                 return session;
             } catch (Exception ex) {
                 Logger.printInfo(() -> "The website gave no session for " + videoId + " in "
@@ -930,7 +980,9 @@ public final class WebsiteSession {
                             Utils.runOnMainThread(() -> releasePage(pageLoad.page, false)));
                 }
             }
-            Logger.printDebug(() -> "Website session: loading the video again for " + videoId);
+            final int nextAttempt = attempt + 1;
+            Logger.printDebug(() -> "Website session: loading the video again for " + videoId + ", attempt: "
+                    + nextAttempt + ", time left: " + (TIMEOUT_MILLISECONDS - (System.currentTimeMillis() - start)) + " ms");
         }
     }
 
@@ -1145,12 +1197,44 @@ public final class WebsiteSession {
                         // Never leave the website, for example to open the app.
                         return !"https".equals(request.getUrl().getScheme());
                     }
+
+                    @Nullable
+                    @Override
+                    public WebResourceResponse shouldInterceptRequest(WebView v, WebResourceRequest request) {
+                        Uri uri = request.getUrl();
+                        if (isCookieRotationUrl(uri)) {
+                            // Only the host and the path, since the query can name the account.
+                            Logger.printDebug(() -> "Cookie rotation request: " + uri.getHost() + uri.getPath()
+                                    + " after " + (SystemClock.elapsedRealtime() - start) + " ms");
+                        }
+                        return null;
+                    }
+
+                    @Override
+                    public void onReceivedHttpError(WebView v, WebResourceRequest request,
+                                                    WebResourceResponse response) {
+                        Uri uri = request.getUrl();
+                        if (isCookieRotationUrl(uri)) {
+                            Logger.printDebug(() -> "Cookie rotation: HTTP status " + response.getStatusCode()
+                                    + " of " + uri.getHost() + uri.getPath());
+                        }
+                    }
+
+                    @Override
+                    public void onReceivedError(WebView v, WebResourceRequest request, WebResourceError error) {
+                        Uri uri = request.getUrl();
+                        if (isCookieRotationUrl(uri)) {
+                            Logger.printDebug(() -> "Cookie rotation: error " + error.getErrorCode()
+                                    + " of " + uri.getHost() + uri.getPath());
+                        }
+                    }
                 });
                 attachToCurrentActivity(webView);
                 cookieRotationViewRef = new WeakReference<>(webView);
 
                 String cookiesBefore = getRotatedCookies();
-                Logger.printDebug(() -> "Rotating the cookies of the web sign in");
+                Logger.printDebug(() -> "Rotating the cookies of the web sign in, cookies present: "
+                        + getRotatedCookieNames());
                 webView.loadDataWithBaseURL(ClientType.WEB.getWebsiteOrigin() + "/", ROTATE_COOKIES_PAGE,
                         "text/html", "utf-8", null);
                 mainHandler.postDelayed(new Runnable() {
@@ -1187,6 +1271,28 @@ public final class WebsiteSession {
     }
 
     /**
+     * @return The names of the cookies that are rotated that the web sign in has, for the logs.
+     */
+    private static String getRotatedCookieNames() {
+        String cookies = WebsiteSignIn.of(ClientType.WEB).getCookies();
+        StringBuilder names = new StringBuilder();
+        for (String name : ROTATED_COOKIES) {
+            if (WebsiteSignIn.getCookieValue(cookies, name) != null) {
+                names.append(names.length() == 0 ? "" : ", ").append(name);
+            }
+        }
+        return names.length() == 0 ? "none" : names.toString();
+    }
+
+    /**
+     * @return If a request of the page that rotates the cookies is logged: the requests of the accounts site.
+     */
+    private static boolean isCookieRotationUrl(Uri uri) {
+        String host = uri.getHost();
+        return host != null && host.startsWith("accounts.");
+    }
+
+    /**
      * Main thread only.
      */
     private static void finishCookieRotation(WebView webView, boolean rotated) {
@@ -1194,9 +1300,11 @@ public final class WebsiteSession {
             return;
         }
         cookieRotationViewRef = null;
-        Logger.printDebug(() -> rotated
+        final long elapsed = SystemClock.elapsedRealtime() - lastCookieRotationTime;
+        Logger.printDebug(() -> (rotated
                 ? "Cookies of the web sign in rotated"
-                : "Cookies of the web sign in were not rotated");
+                : "Cookies of the web sign in were not rotated") + " after " + elapsed + " ms,"
+                + " cookies present: " + getRotatedCookieNames());
         if (webView.getParent() instanceof ViewGroup parent) {
             parent.removeView(webView);
         }
@@ -1350,6 +1458,26 @@ public final class WebsiteSession {
         final Runnable watchdog = this::checkPlayer;
 
         /**
+         * The number of the page and {@link SystemClock#elapsedRealtime()} when it was made, for the logs.
+         */
+        final int number = pageCount.incrementAndGet();
+        final long madeTime = SystemClock.elapsedRealtime();
+
+        /**
+         * {@link SystemClock#elapsedRealtime()} when the page made the request of its unconfirmed session,
+         * and the state of the page then, for the logs.
+         */
+        volatile long unconfirmedSessionTime;
+        volatile String unconfirmedSessionState = "";
+
+        /**
+         * @return The page in the logs: its number, and how long ago it was made.
+         */
+        String logName() {
+            return "page " + number + " (" + (SystemClock.elapsedRealtime() - madeTime) + " ms)";
+        }
+
+        /**
          * Main thread only.
          */
         @SuppressLint({"SetJavaScriptEnabled", "AddJavascriptInterface"})
@@ -1357,6 +1485,11 @@ public final class WebsiteSession {
             this.generation = generation;
             this.client = client;
             hookScript = client == ClientType.WEB ? DESKTOP_PAGE_SCRIPT + HOOK_SCRIPT : HOOK_SCRIPT;
+            final boolean rotatingCookies = cookieRotationViewRef != null && cookieRotationViewRef.get() != null;
+            final long sinceRotation = SystemClock.elapsedRealtime() - lastCookieRotationTime;
+            Logger.printDebug(() -> "Website session: made page " + number + ", client: " + client
+                    + ", WebView: " + getWebViewVersion() + ", rotating the cookies: " + rotatingCookies
+                    + ", cookies last rotated: " + sinceRotation + " ms ago");
             webView = new WebView(Utils.getContext());
             WebViewProfiles.setProfile(webView, client);
             WebSettings settings = webView.getSettings();
@@ -1384,9 +1517,15 @@ public final class WebsiteSession {
                 public void onPageStarted(WebView v, String url, Bitmap favicon) {
                     // Only the host and the path, since the query can name the account.
                     Uri uri = Uri.parse(url);
-                    Logger.printDebug(() -> "Website session: page " + uri.getHost() + uri.getPath());
+                    Logger.printDebug(() -> "Website session: " + logName() + ": loading " + uri.getHost() + uri.getPath());
                     v.evaluateJavascript(hookScript, null);
                     runScriptlets(v, false);
+                }
+
+                @Override
+                public void onPageFinished(WebView v, String url) {
+                    Uri uri = Uri.parse(url);
+                    Logger.printDebug(() -> "Website session: " + logName() + ": loaded " + uri.getHost() + uri.getPath());
                 }
 
                 @Override
@@ -1447,6 +1586,8 @@ public final class WebsiteSession {
                 public WebResourceResponse shouldInterceptRequest(WebView v, WebResourceRequest request) {
                     String url = request.getUrl().toString();
                     if (client == ClientType.WEB && url.contains(ATTESTATION_REPORT_PATH)) {
+                        Logger.printDebug(() -> "Website session: " + logName() + ": attestation report sent,"
+                                + " plays until attested: " + playsUntilAttested);
                         if (playsUntilAttested) {
                             Logger.printDebug(() -> "Website session: the playback of the page is attested");
                             mainHandler.post(holdAfterAttestation);
@@ -1691,7 +1832,7 @@ public final class WebsiteSession {
          * Main thread only.
          */
         void close() {
-            Logger.printDebug(() -> "Website session: closing a page");
+            Logger.printDebug(() -> "Website session: closing " + logName());
             mainHandler.removeCallbacks(watchdog);
             mainHandler.removeCallbacks(holdAfterAttestation);
             mainHandler.removeCallbacks(giveUnconfirmedSession);
@@ -1715,11 +1856,13 @@ public final class WebsiteSession {
              * @param adShowing        If the player of the page shows an ad.
              * @param visitorData      The visitor of the page, or empty.
              * @param adRule           The ad rule of the last player request of the page, or empty.
+             * @param pageState        The state of a page of the desktop website for the logs, or empty,
+             *                         see {@link #PAGE_STATE_FUNCTION}.
              */
             @JavascriptInterface
             public void onSabrRequest(String url, String bodyBase64, String pageVideoId, String playerVideoId,
                                       String responseVideoId, String responseStreamId, boolean adShowing,
-                                      String visitorData, String adRule) {
+                                      String visitorData, String adRule, String pageState) {
                 CompletableFuture<Session> future = page.pending;
                 String videoId = page.pendingVideoId;
                 if (future == null || future.isDone() || videoId == null) {
@@ -1773,13 +1916,15 @@ public final class WebsiteSession {
                         // No PoToken, or the placeholder that a new page sends until BotGuard makes the PoToken.
                         // The player sends the PoToken with the next requests,
                         // which it makes again since the media requests fail.
-                        Logger.printDebug(() -> "Website session: waiting for the PoToken, request PoToken bytes: "
-                                + poTokenLength);
+                        Logger.printDebug(() -> "Website session: " + page.logName()
+                                + ": waiting for the PoToken, request PoToken bytes: " + poTokenLength);
                         return;
                     }
                     if (page.client == ClientType.WEB) {
                         // The request is made, and the session is given with the first media response of the page.
                         page.unconfirmedSession = session;
+                        page.unconfirmedSessionTime = SystemClock.elapsedRealtime();
+                        page.unconfirmedSessionState = pageState;
                         page.pageResponseBackoffMs = 0;
                         page.playsUntilAttested = true;
                         mainHandler.postDelayed(page.giveUnconfirmedSession, PAGE_STREAM_STATUS_TIMEOUT_MILLISECONDS);
@@ -1886,17 +2031,18 @@ public final class WebsiteSession {
                 }
                 page.unconfirmedSession = null;
                 mainHandler.removeCallbacks(page.giveUnconfirmedSession);
+                logPageState(session, status);
                 if (status == WebsiteStream.STATUS_OK) {
                     future.complete(session);
                     return;
                 }
-                Logger.printDebug(() -> "Website session: the server does not attest the playback of the page,"
+                Logger.printDebug(() -> "Website session: " + page.logName()
+                        + ": the server does not attest the playback of the page,"
                         + " stream protection status: " + status + ", PoToken bytes: "
                         + (session.poToken == null ? 0 : session.poToken.length)
                         + ", ad rule: " + session.adRule);
-                if (page.loadWithNextAdRule(session.adRule, "the server does not attest the playback of the page", false)) {
-                    return;
-                }
+                // The server does not attest a page whatever its ad rule is, with each of them and without one,
+                // so the video is not loaded again in the page with the next one: another page makes the session.
                 page.playsUntilAttested = false;
                 future.completeExceptionally(new PageFailedException("The playback of the page is not attested"));
             }
@@ -1930,9 +2076,27 @@ public final class WebsiteSession {
                 future.complete(session);
             }
 
+            /**
+             * Logs the stream protection status of the page, with the state of the page and if its visitor
+             * is the one of the last page, as the server attests some pages and not others.
+             */
+            private void logPageState(Session session, int status) {
+                final long statusMs = SystemClock.elapsedRealtime() - page.unconfirmedSessionTime;
+                final int visitorHash = session.visitorData == null ? 0 : session.visitorData.hashCode();
+                PageVisitor last = lastPageVisitors.put(page.client, new PageVisitor(page.number, visitorHash));
+                final String visitor = (session.visitorData == null ? "none" : "present")
+                        + (last == null || last.pageNumber == page.number ? ""
+                        : ", same as page " + last.pageNumber + ": " + (last.visitorHash == visitorHash));
+                final String state = page.unconfirmedSessionState;
+                Logger.printDebug(() -> "Website session: " + page.logName()
+                        + ": stream protection status: " + status + " after " + statusMs + " ms"
+                        + ", loaded in the page: " + page.loadedInPage + ", visitor: " + visitor
+                        + ", page state: " + state);
+            }
+
             @JavascriptInterface
             public void onLog(String message) {
-                Logger.printDebug(() -> "Website session: " + message);
+                Logger.printDebug(() -> "Website session: " + page.logName() + ": " + message);
             }
         }
 }
