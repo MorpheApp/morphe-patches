@@ -151,7 +151,9 @@ public final class VideoBookmarkButton {
                             item.optString("title", ""), item.optString("label", "")));
                 }
             }
-        } catch (JSONException ignored) {}
+        } catch (JSONException ex) {
+            app.morphe.extension.shared.Logger.printException(() -> "Could not read video bookmarks for " + id, ex);
+        }
         Collections.sort(result, Comparator.comparingLong(b -> b.timeMs));
         return result;
     }
@@ -166,7 +168,9 @@ public final class VideoBookmarkButton {
                 item.put("title", b.videoTitle);
                 item.put("label", b.label);
                 array.put(item);
-            } catch (JSONException ignored) {}
+            } catch (JSONException ex) {
+                app.morphe.extension.shared.Logger.printException(() -> "Could not serialize video bookmark", ex);
+            }
         }
         prefs().edit().putString(key(id), array.toString()).apply();
     }
