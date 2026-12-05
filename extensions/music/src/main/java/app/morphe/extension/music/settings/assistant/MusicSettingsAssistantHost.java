@@ -7,23 +7,20 @@
 
 package app.morphe.extension.music.settings.assistant;
 
-import android.content.Context;
-import android.graphics.BlendMode;
-import android.graphics.BlendModeColorFilter;
-import android.graphics.PorterDuff;
-import android.graphics.drawable.Drawable;
-import android.os.Build;
+import android.app.Activity;
 
 import java.util.List;
 import java.util.Set;
 
-import app.morphe.extension.assistant.ToolbarSettingsAssistantHost;
-import app.morphe.extension.music.settings.MusicActivityHook;
-import app.morphe.extension.music.settings.preference.MusicPreferenceFragment;
-import app.morphe.extension.shared.settings.search.BaseSearchViewController;
-import app.morphe.extension.shared.theme.ThemeUtils;
+import androidx.annotation.Nullable;
 
-final class MusicSettingsAssistantHost extends ToolbarSettingsAssistantHost {
+import app.morphe.extension.assistant.ActivitySettingsAssistantHost;
+import app.morphe.extension.assistant.SettingsAssistant;
+import app.morphe.extension.music.settings.MusicActivityHook;
+import app.morphe.extension.shared.settings.SharedYouTubeSettings;
+import app.morphe.extension.shared.settings.search.BaseSearchViewController;
+
+public final class MusicSettingsAssistantHost extends ActivitySettingsAssistantHost {
     private static final String APP_NAME = "YouTube Music";
 
     private static final Set<String> LOOK_SCREEN_KEYS = Set.of(
@@ -41,23 +38,27 @@ final class MusicSettingsAssistantHost extends ToolbarSettingsAssistantHost {
 
     private static final List<String> EXTRA_STOP_WORDS = List.of("youtube", "music");
 
-    MusicSettingsAssistantHost(Context context) {
-        super(context);
+    /**
+     * Injection point.
+     */
+    public static void onMainActivityCreated(Activity activity) {
+        SettingsAssistant.onMainActivityCreated(activity,
+                !SharedYouTubeSettings.SETTINGS_INITIALIZED.get());
     }
 
-    @Override
-    @SuppressWarnings("deprecation")
-    protected Drawable getBackButtonDrawable() {
-        Drawable navigationIcon = MusicPreferenceFragment.getBackButtonDrawable();
-        int color = ThemeUtils.getAppForegroundColor();
-        if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.Q) {
-            navigationIcon.setColorFilter(new BlendModeColorFilter(color, BlendMode.SRC_IN));
-        } else {
-            navigationIcon.setColorFilter(color, PorterDuff.Mode.SRC_IN);
-        }
-        return navigationIcon;
+    /**
+     * Adds the assistant to the search bar of the settings.
+     */
+    public static void attach(Activity activity, BaseSearchViewController controller) {
+        controller.setSearchAssistant(SettingsAssistant.createSearchAssistant(
+                new MusicSettingsAssistantHost(activity)));
     }
 
+    private MusicSettingsAssistantHost(Activity activity) {
+        super(activity);
+    }
+
+    @Nullable
     @Override
     public BaseSearchViewController getSearchController() {
         return MusicActivityHook.searchViewController;

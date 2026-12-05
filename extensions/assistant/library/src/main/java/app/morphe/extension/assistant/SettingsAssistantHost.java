@@ -8,17 +8,22 @@
 package app.morphe.extension.assistant;
 
 import android.app.Activity;
-import android.app.Dialog;
-import android.widget.Toolbar;
+
+import androidx.annotation.Nullable;
 
 import java.util.List;
 import java.util.Set;
 
 import app.morphe.extension.shared.settings.search.BaseSearchViewController;
 
+/**
+ * What the settings assistant needs to know about the app whose settings it searches.
+ */
 public interface SettingsAssistantHost {
+    @Nullable
     Activity getActivity();
 
+    @Nullable
     BaseSearchViewController getSearchController();
 
     String getAppName();
@@ -29,18 +34,15 @@ public interface SettingsAssistantHost {
 
     int getAccentColor();
 
-    int getBackgroundColor();
-
-    Toolbar createToolbar(Dialog dialog, String title, Runnable onBack);
-
-    void styleDialog(Dialog dialog);
-
     Set<String> getLookScreenKeys();
 
     List<String> getExtraAppWords();
 
     List<String> getExtraStopWords();
 
+    /**
+     * @return Examples of what to type, shown in the guide under the search bar.
+     */
     String getInputHint();
 
     String getOffTopicNote();

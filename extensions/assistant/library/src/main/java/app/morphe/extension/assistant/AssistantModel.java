@@ -485,15 +485,6 @@ final class AssistantModel {
         return s;
     }
 
-    static String pickCannedQuip(String appName, String query) {
-        int hash = query.trim().toLowerCase(Locale.ROOT).hashCode();
-        int index = (hash == Integer.MIN_VALUE ? 0 : Math.abs(hash)) % 5 + 1;
-        String template = str("morphe_settings_assistant_quip_" + index);
-        return !template.isEmpty()
-                ? String.format(Locale.getDefault(), template, appName)
-                : "";
-    }
-
     static Map<String, String> parsePageTitles(String pageMap) {
         if (pageMap == null || pageMap.isEmpty()) {
             return Collections.emptyMap();

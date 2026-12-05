@@ -18,9 +18,9 @@ junit-jupiter = "6.1.3"
 kotlinx-coroutines = "1.11.0"
 kxml2 = "2.3.0"
 libass-jni = "0.1.2"
-# AssistantLocalModel downloads the native libraries of this version and of its LiteRT
-# dependency. Update the URLs and checksums there with it.
-litertlm = "0.20.1"
+# AssistantLocalModel downloads the native library of this version. Update the URL and checksum
+# there with it. 0.20 and newer are built for Java 25 and do not compile with JDK 21.
+litertlm = "0.19.1"
 mlkit-genai-prompt = "1.0.0-beta5"
 morphe-patcher = "2.8.2"
 morphe-patches-library = "2.3.3"

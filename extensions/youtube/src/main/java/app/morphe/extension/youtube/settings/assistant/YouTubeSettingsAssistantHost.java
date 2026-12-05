@@ -7,20 +7,20 @@
 
 package app.morphe.extension.youtube.settings.assistant;
 
-import android.app.Dialog;
-import android.content.Context;
-import android.graphics.drawable.Drawable;
+import android.app.Activity;
 
 import java.util.List;
 import java.util.Set;
 
-import app.morphe.extension.assistant.ToolbarSettingsAssistantHost;
-import app.morphe.extension.shared.settings.search.BaseSearchViewController;
-import app.morphe.extension.youtube.patches.HideStatusBarPatch;
-import app.morphe.extension.youtube.settings.YouTubeActivityHook;
-import app.morphe.extension.youtube.settings.preference.YouTubePreferenceFragment;
+import androidx.annotation.Nullable;
 
-final class YouTubeSettingsAssistantHost extends ToolbarSettingsAssistantHost {
+import app.morphe.extension.assistant.ActivitySettingsAssistantHost;
+import app.morphe.extension.assistant.SettingsAssistant;
+import app.morphe.extension.shared.settings.SharedYouTubeSettings;
+import app.morphe.extension.shared.settings.search.BaseSearchViewController;
+import app.morphe.extension.youtube.settings.YouTubeActivityHook;
+
+public final class YouTubeSettingsAssistantHost extends ActivitySettingsAssistantHost {
     private static final String APP_NAME = "YouTube";
 
     private static final Set<String> LOOK_SCREEN_KEYS = Set.of(
@@ -39,15 +39,27 @@ final class YouTubeSettingsAssistantHost extends ToolbarSettingsAssistantHost {
 
     private static final List<String> EXTRA_STOP_WORDS = List.of("youtube");
 
-    YouTubeSettingsAssistantHost(Context context) {
-        super(context);
+    /**
+     * Injection point.
+     */
+    public static void onMainActivityCreated(Activity activity) {
+        SettingsAssistant.onMainActivityCreated(activity,
+                !SharedYouTubeSettings.SETTINGS_INITIALIZED.get());
     }
 
-    @Override
-    protected Drawable getBackButtonDrawable() {
-        return YouTubePreferenceFragment.getBackButtonDrawable();
+    /**
+     * Adds the assistant to the search bar of the settings.
+     */
+    public static void attach(Activity activity, BaseSearchViewController controller) {
+        controller.setSearchAssistant(SettingsAssistant.createSearchAssistant(
+                new YouTubeSettingsAssistantHost(activity)));
     }
 
+    private YouTubeSettingsAssistantHost(Activity activity) {
+        super(activity);
+    }
+
+    @Nullable
     @Override
     public BaseSearchViewController getSearchController() {
         return YouTubeActivityHook.searchViewController;
@@ -56,12 +68,6 @@ final class YouTubeSettingsAssistantHost extends ToolbarSettingsAssistantHost {
     @Override
     public String getAppName() {
         return APP_NAME;
-    }
-
-    @Override
-    public void styleDialog(Dialog dialog) {
-        super.styleDialog(dialog);
-        HideStatusBarPatch.hideStatusBar(dialog);
     }
 
     @Override

@@ -39,7 +39,6 @@ import java.util.LinkedHashSet;
 import java.util.Objects;
 import java.util.Set;
 
-import app.morphe.extension.reddit.patches.SettingsAssistantPatch;
 import app.morphe.extension.reddit.settings.assistant.RedditSettingsAssistantHost;
 import app.morphe.extension.reddit.settings.preference.RedditPreferenceFragment;
 import app.morphe.extension.reddit.settings.preference.RedditSettingsStyle;
@@ -49,6 +48,7 @@ import app.morphe.extension.shared.Logger;
 import app.morphe.extension.shared.ResourceType;
 import app.morphe.extension.shared.ResourceUtils;
 import app.morphe.extension.shared.Utils;
+import app.morphe.extension.shared.patches.SettingsAssistantPatch;
 import app.morphe.extension.shared.patches.SettingsNamePatch;
 import app.morphe.extension.shared.settings.preference.AbstractPreferenceFragment;
 import kotlin.jvm.functions.Function0;
@@ -576,6 +576,9 @@ public class RedditActivityHook {
                     searchContainer, fragmentContainer, fragment, this::closeSettings);
             currentSearchViewController = new WeakReference<>(searchViewController);
             fragment.setSearchViewController(searchViewController);
+            if (SettingsAssistantPatch.isPatchIncluded()) {
+                RedditSettingsAssistantHost.attach(searchViewController);
+            }
 
             return linearLayout;
         }

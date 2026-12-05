@@ -10,7 +10,11 @@ package app.morphe.extension.assistant;
 import static app.morphe.extension.shared.StringRef.str;
 
 import android.content.Context;
+import android.net.ConnectivityManager;
+import android.net.Network;
+import android.net.NetworkCapabilities;
 import android.os.Build;
+import android.os.Process;
 import android.text.format.Formatter;
 
 import androidx.annotation.Nullable;
@@ -59,8 +63,8 @@ import app.morphe.extension.shared.settings.StringSetting;
 /**
  * Search that finds settings by meaning, for phones without Gemini Nano. An embedding model the
  * user downloads turns each setting and each query into a vector, run with LiteRT-LM, and the
- * settings with the closest vectors are the results. The LiteRT-LM native libraries are
- * downloaded with the model, so they add nothing to the app for users who never download it.
+ * settings with the closest vectors are the results. The LiteRT-LM native library is
+ * downloaded with the model, so it adds nothing to the app for users who never download it.
  */
 final class AssistantLocalModel {
 
@@ -96,24 +100,14 @@ final class AssistantLocalModel {
 
     /**
      * LiteRT-LM of the same version as the Java classes the extension is built with
-     * (litertlm in libs.versions.toml).
+     * (litertlm in libs.versions.toml). Its native library includes the LiteRT runtime.
      */
     private static final DownloadFile LITERT_LM_LIBRARY = new DownloadFile(
-            MAVEN_URL + "com/google/ai/edge/litertlm/litertlm-android/0.20.1/litertlm-android-0.20.1.aar",
-            "litertlm-android-0.20.1.aar",
-            10_069_733L,
-            "39aadcadd85b1e3b21059b283b91f27bd61e0c27554ef224f97378523f927c6d",
+            MAVEN_URL + "com/google/ai/edge/litertlm/litertlm-android/0.19.1/litertlm-android-0.19.1.aar",
+            "litertlm-android-0.19.1.aar",
+            21_200_360L,
+            "341f66349ac962e0b6733b8da419b045a4834fca2f7db0bd13e049ce1cfcca72",
             "liblitertlm_jni.so");
-
-    /**
-     * The LiteRT runtime LiteRT-LM depends on.
-     */
-    private static final DownloadFile LITERT_LIBRARY = new DownloadFile(
-            MAVEN_URL + "com/google/ai/edge/litert/litert/2.4.1/litert-2.4.1.aar",
-            "litert-2.4.1.aar",
-            8_120_238L,
-            "0d49ab9546289cba4fd3124fcb4fdec000b782735e666bed4941968e26e73373",
-            "libLiteRt.so");
 
     /**
      * Ungated Apache 2.0 model of the LiteRT community, pinned to a revision and checked against
@@ -127,16 +121,13 @@ final class AssistantLocalModel {
             "2d079ee2f6f066b1f368e8d7c819f55214eaef1d0513b312321901f30ab286fb",
             null);
 
-    /**
-     * Downloaded in this order. libLiteRt.so is loaded first, as liblitertlm_jni.so links to it.
-     */
-    private static final DownloadFile[] DOWNLOAD_FILES = {LITERT_LIBRARY, LITERT_LM_LIBRARY, MODEL};
+    private static final DownloadFile[] DOWNLOAD_FILES = {LITERT_LM_LIBRARY, MODEL};
 
     /**
      * Saved once everything is downloaded. Changes when any download file changes, so an older
      * download is replaced.
      */
-    private static final String INSTALL_ID = "embeddinggemma-2-text-270m/litertlm-0.20.1";
+    private static final String INSTALL_ID = "embeddinggemma-2-text-270m/litertlm-0.19.1";
 
     /**
      * ABIs the LiteRT-LM AAR has native libraries for.
@@ -177,6 +168,12 @@ final class AssistantLocalModel {
          * @param message Error text to show, or null if the user canceled.
          */
         void onFailed(@Nullable String message);
+
+        /**
+         * An automatic download stopped because the phone left its unmetered network.
+         * What is downloaded so far is kept for the next try.
+         */
+        void onPaused();
     }
 
     interface PrepareListener {
@@ -185,6 +182,9 @@ final class AssistantLocalModel {
          */
         void onProgress(int percent);
 
+        /**
+         * Search is ready, or for {@link #indexInBackground} every setting is in the index.
+         */
         void onReady();
 
         void onFailed();
@@ -206,12 +206,22 @@ final class AssistantLocalModel {
     private static final String INDEX_FILE = "assistant_search_index.bin";
     private static final int INDEX_FILE_VERSION = 1;
     /**
+     * The settings last given to {@link #indexInBackground}, so indexing can go on at the next
+     * app start without the settings being open.
+     */
+    private static final String DOCUMENTS_FILE = "assistant_search_settings.bin";
+    private static final int DOCUMENTS_FILE_VERSION = 1;
+    /**
+     * Bytes an automatic download fetches between checks that the network is still unmetered.
+     */
+    private static final long NETWORK_CHECK_INTERVAL_BYTES = 4L * 1024 * 1024;
+    /**
      * New vectors are saved after this many, so indexing that is cut short does not start over.
      */
     private static final int INDEX_SAVE_INTERVAL = 100;
     private static final String PARTIAL_SUFFIX = ".part";
     /**
-     * Room for the unpacked native libraries and for the phone to keep working.
+     * Room for the unpacked native library and for the phone to keep working.
      */
     private static final long FREE_SPACE_RESERVE_BYTES = 100L * 1024 * 1024;
     private static final int CONNECT_TIMEOUT_MS = 15_000;
@@ -237,6 +247,11 @@ final class AssistantLocalModel {
     private static volatile boolean downloadCancelRequested;
     private static volatile int downloadPercent = -1;
     private static volatile boolean downloadVerifying;
+    /**
+     * If the download stops when the phone leaves its unmetered network.
+     */
+    private static volatile boolean downloadAutomatic;
+    private static volatile boolean downloadPaused;
     @Nullable
     private static DownloadListener downloadListener;
 
@@ -245,6 +260,7 @@ final class AssistantLocalModel {
     private static boolean searchPreparing;
     private static boolean searchFailed;
     private static int searchPreparePercent = -1;
+    private static boolean backgroundIndexing;
     /**
      * Changed by {@link #resetSearch()}, so a preparation started before it is ignored.
      */
@@ -272,7 +288,7 @@ final class AssistantLocalModel {
     }
 
     /**
-     * @return The ABI of the native libraries to download, or null if LiteRT-LM has none for
+     * @return The ABI of the native library to download, or null if LiteRT-LM has none for
      * this phone.
      */
     @Nullable
@@ -335,11 +351,17 @@ final class AssistantLocalModel {
     }
 
     /**
-     * @return The model file, or the native library taken out of an AAR.
+     * @return The model file, or the native library taken out of an AAR. A library is named after
+     * its AAR, so one of another version is never taken as downloaded.
      */
     private static File getOutputFile(Context context, DownloadFile file) {
-        return new File(getModelsDirectory(context),
-                file.libraryName != null ? file.libraryName : file.fileName);
+        return new File(getModelsDirectory(context), getOutputName(file));
+    }
+
+    private static String getOutputName(DownloadFile file) {
+        return file.isLibrary()
+                ? file.fileName.replace(".aar", ".so")
+                : file.fileName;
     }
 
     private static boolean isFileDone(Context context, DownloadFile file) {
@@ -349,6 +371,40 @@ final class AssistantLocalModel {
 
     private static File getIndexFile(Context context) {
         return new File(context.getNoBackupFilesDir(), INDEX_FILE);
+    }
+
+    private static File getDocumentsFile(Context context) {
+        return new File(context.getNoBackupFilesDir(), DOCUMENTS_FILE);
+    }
+
+    /**
+     * @return If the active network is unmetered and not roaming, such as most Wi-Fi.
+     */
+    static boolean isOnUnmeteredNetwork(Context context) {
+        ConnectivityManager manager = context.getSystemService(ConnectivityManager.class);
+        if (manager == null) {
+            return false;
+        }
+        try {
+            Network network = manager.getActiveNetwork();
+            NetworkCapabilities capabilities = network != null
+                    ? manager.getNetworkCapabilities(network)
+                    : null;
+            if (capabilities == null
+                    || !capabilities.hasCapability(NetworkCapabilities.NET_CAPABILITY_INTERNET)) {
+                return false;
+            }
+            boolean unmetered = capabilities.hasCapability(NetworkCapabilities.NET_CAPABILITY_NOT_METERED)
+                    || (Build.VERSION.SDK_INT >= Build.VERSION_CODES.R && capabilities.hasCapability(
+                            NetworkCapabilities.NET_CAPABILITY_TEMPORARILY_NOT_METERED));
+            boolean notRoaming = Build.VERSION.SDK_INT < Build.VERSION_CODES.P
+                    || capabilities.hasCapability(NetworkCapabilities.NET_CAPABILITY_NOT_ROAMING);
+            return unmetered && notRoaming;
+        } catch (SecurityException ex) {
+            // The app has no network state permission.
+            Logger.printException(() -> "isOnUnmeteredNetwork failure", ex);
+            return false;
+        }
     }
 
     // region Download
@@ -365,10 +421,15 @@ final class AssistantLocalModel {
         return downloadVerifying;
     }
 
+    static boolean isDownloadAutomatic() {
+        return downloadAutomatic;
+    }
+
     /**
-     * @param listener Called on the main thread, also after the assistant is closed.
+     * @param automatic If the download stops when the phone leaves its unmetered network.
+     * @param listener  Called on the main thread, also after the settings are closed.
      */
-    static void startDownload(Context context, DownloadListener listener) {
+    static void startDownload(Context context, boolean automatic, DownloadListener listener) {
         if (downloading) {
             return;
         }
@@ -382,6 +443,8 @@ final class AssistantLocalModel {
         downloadCancelRequested = false;
         downloadPercent = 0;
         downloadVerifying = false;
+        downloadAutomatic = automatic;
+        downloadPaused = false;
         DOWNLOAD_EXECUTOR.execute(() -> runDownload(appContext, abi));
     }
 
@@ -421,7 +484,7 @@ final class AssistantLocalModel {
             for (DownloadFile file : DOWNLOAD_FILES) {
                 if (!isFileDone(context, file)) {
                     if (!downloadFile(context, directory, file, abi, doneBytes, totalBytes)) {
-                        finishDownload(downloadCancelRequested
+                        finishDownload(downloadCancelRequested || downloadPaused
                                 ? null
                                 : str("morphe_settings_assistant_model_download_failed"));
                         return;
@@ -464,8 +527,10 @@ final class AssistantLocalModel {
             downloaded = 0;
         }
         if (downloaded < file.sizeBytes
-                && !downloadRemaining(file, partial, downloaded, doneBytes, totalBytes)) {
-            deleteFile(partial);
+                && !downloadRemaining(context, file, partial, downloaded, doneBytes, totalBytes)) {
+            if (!downloadPaused) {
+                deleteFile(partial);
+            }
             return false;
         }
 
@@ -491,10 +556,11 @@ final class AssistantLocalModel {
     }
 
     /**
-     * @return False if the user canceled.
+     * @return False if the user canceled, or an automatic download left the unmetered network.
      */
-    private static boolean downloadRemaining(DownloadFile file, File partial, long downloaded,
-                                             long doneBytes, long totalBytes) throws IOException {
+    private static boolean downloadRemaining(Context context, DownloadFile file, File partial,
+                                             long downloaded, long doneBytes, long totalBytes)
+            throws IOException {
         HttpURLConnection connection = Requester.openConnection(file.url);
         try {
             connection.setConnectTimeout(CONNECT_TIMEOUT_MS);
@@ -516,10 +582,20 @@ final class AssistantLocalModel {
             try (InputStream in = connection.getInputStream();
                  OutputStream out = new FileOutputStream(partial, append)) {
                 byte[] buffer = new byte[DOWNLOAD_BUFFER_BYTES];
+                long nextNetworkCheck = downloaded + NETWORK_CHECK_INTERVAL_BYTES;
                 int read;
                 while ((read = in.read(buffer)) != -1) {
                     if (downloadCancelRequested) {
                         return false;
+                    }
+                    if (downloadAutomatic && downloaded >= nextNetworkCheck) {
+                        nextNetworkCheck = downloaded + NETWORK_CHECK_INTERVAL_BYTES;
+                        if (!isOnUnmeteredNetwork(context)) {
+                            Logger.printInfo(() -> "Network is metered, pausing the download");
+                            downloadPaused = true;
+                            out.write(buffer, 0, read);
+                            return false;
+                        }
                     }
                     out.write(buffer, 0, read);
                     downloaded += read;
@@ -574,9 +650,12 @@ final class AssistantLocalModel {
      */
     private static void finishDownload(@Nullable String failure) {
         Utils.runOnMainThread(() -> {
+            boolean paused = downloadPaused;
             downloading = false;
             downloadPercent = -1;
             downloadVerifying = false;
+            downloadAutomatic = false;
+            downloadPaused = false;
             DownloadListener listener = downloadListener;
             downloadListener = null;
             if (listener == null) {
@@ -584,6 +663,8 @@ final class AssistantLocalModel {
             }
             if (failure != null && failure.isEmpty()) {
                 listener.onCompleted();
+            } else if (paused) {
+                listener.onPaused();
             } else {
                 listener.onFailed(failure);
             }
@@ -626,7 +707,7 @@ final class AssistantLocalModel {
         Set<String> keep = new HashSet<>();
         for (DownloadFile file : DOWNLOAD_FILES) {
             keep.add(file.fileName + PARTIAL_SUFFIX);
-            keep.add(file.libraryName != null ? file.libraryName : file.fileName);
+            keep.add(getOutputName(file));
         }
         for (File file : files) {
             if (!keep.contains(file.getName())) {
@@ -670,6 +751,7 @@ final class AssistantLocalModel {
             closeEngineOnEngineThread();
             vectorsByText = null;
             deleteFile(getIndexFile(appContext));
+            deleteFile(getDocumentsFile(appContext));
             deleteWeightCaches(appContext);
             File[] files = directory.listFiles();
             if (files == null) {
@@ -704,7 +786,14 @@ final class AssistantLocalModel {
     }
 
     /**
-     * @return Percent of the settings indexed so far, or -1 if indexing has not started.
+     * @return If settings are added to the index while search is not used.
+     */
+    static boolean isBackgroundIndexing() {
+        return backgroundIndexing;
+    }
+
+    /**
+     * @return Percent of the settings indexed so far, or -1 if nothing is indexed right now.
      */
     static int getSearchPreparePercent() {
         return searchPreparePercent;
@@ -743,6 +832,8 @@ final class AssistantLocalModel {
         ENGINE_EXECUTOR.execute(() -> {
             boolean ready;
             try {
+                // Someone is waiting to search.
+                Process.setThreadPriority(Process.THREAD_PRIORITY_DEFAULT);
                 loadRuntime(directory);
                 buildIndex(modelPath, cacheDir, indexFile, documents, percent ->
                         Utils.runOnMainThread(() -> {
@@ -776,35 +867,133 @@ final class AssistantLocalModel {
     }
 
     /**
-     * Loads the downloaded native libraries. LiteRT-LM then finds its library loaded and does
+     * Loads the downloaded native library. LiteRT-LM then finds it loaded and does
      * not look for it in the app.
      */
     private static void loadRuntime(File directory) {
         if (runtimeLoaded) {
             return;
         }
-        System.load(new File(directory, LITERT_LIBRARY.libraryName).getPath());
-        System.load(new File(directory, LITERT_LM_LIBRARY.libraryName).getPath());
+        System.load(new File(directory, getOutputName(LITERT_LM_LIBRARY)).getPath());
         Engine.Companion.setNativeMinLogSeverity(LogSeverity.ERROR);
         runtimeLoaded = true;
+    }
+
+    /**
+     * Adds settings to the index on a low priority thread, without making search ready.
+     * The engine is closed again if this started it, so it takes no memory while search is not
+     * used. Does nothing if the search model is not downloaded.
+     *
+     * @param documents Every setting search can find, or null for the settings of the last call,
+     *                  such as at app start.
+     * @param listener  Called on the main thread.
+     */
+    static void indexInBackground(Context context, @Nullable List<SearchDocument> documents,
+                                  PrepareListener listener) {
+        if (backgroundIndexing || searchPreparing || !isModelInstalled(context)) {
+            return;
+        }
+        backgroundIndexing = true;
+        File directory = getModelsDirectory(context);
+        String modelPath = getOutputFile(context, MODEL).getPath();
+        String cacheDir = context.getCacheDir().getPath();
+        File indexFile = getIndexFile(context);
+        File documentsFile = getDocumentsFile(context);
+        ENGINE_EXECUTOR.execute(() -> {
+            boolean success;
+            try {
+                Process.setThreadPriority(Process.THREAD_PRIORITY_BACKGROUND);
+                List<SearchDocument> current = documents;
+                if (current != null) {
+                    writeDocumentsFile(documentsFile, current);
+                } else {
+                    current = readDocumentsFile(documentsFile);
+                }
+                if (!getMissing(getKnownVectors(indexFile), current).isEmpty()) {
+                    loadRuntime(directory);
+                    boolean startedEngine = engine == null;
+                    try {
+                        addMissingVectors(getEngine(modelPath, cacheDir), indexFile, current,
+                                percent -> Utils.runOnMainThread(() -> {
+                                    if (backgroundIndexing) {
+                                        searchPreparePercent = percent;
+                                        listener.onProgress(percent);
+                                    }
+                                }));
+                    } finally {
+                        if (startedEngine) {
+                            closeEngineOnEngineThread();
+                        }
+                    }
+                }
+                success = true;
+            } catch (Throwable ex) {
+                Logger.printException(() -> "indexInBackground failure", ex);
+                success = false;
+            } finally {
+                Process.setThreadPriority(Process.THREAD_PRIORITY_DEFAULT);
+            }
+            final boolean indexed = success;
+            Utils.runOnMainThread(() -> {
+                backgroundIndexing = false;
+                if (!searchPreparing) {
+                    searchPreparePercent = -1;
+                }
+                if (indexed) {
+                    listener.onReady();
+                } else {
+                    listener.onFailed();
+                }
+            });
+        });
     }
 
     private static void buildIndex(String modelPath, String cacheDir, File indexFile,
                                    List<SearchDocument> documents, IntConsumer progress)
             throws IOException {
-        EmbeddingEngine current = getEngine(modelPath, cacheDir);
+        Map<String, float[]> known = addMissingVectors(
+                getEngine(modelPath, cacheDir), indexFile, documents, progress);
+        List<String> keys = new ArrayList<>(documents.size());
+        float[][] vectors = new float[documents.size()][];
+        for (int i = 0; i < documents.size(); i++) {
+            SearchDocument document = documents.get(i);
+            keys.add(document.key);
+            vectors[i] = known.get(document.text);
+        }
+        indexKeys = keys;
+        indexVectors = vectors;
+    }
+
+    private static Map<String, float[]> getKnownVectors(File indexFile) {
         Map<String, float[]> known = vectorsByText;
         if (known == null) {
             known = readIndexFile(indexFile);
             vectorsByText = known;
         }
+        return known;
+    }
 
+    private static List<SearchDocument> getMissing(Map<String, float[]> known,
+                                                   List<SearchDocument> documents) {
         List<SearchDocument> missing = new ArrayList<>();
         for (SearchDocument document : documents) {
             if (!known.containsKey(document.text)) {
                 missing.add(document);
             }
         }
+        return missing;
+    }
+
+    /**
+     * Makes the vectors of settings that are not in the index file yet, and saves them.
+     *
+     * @return Vectors by setting text, including every document.
+     */
+    private static Map<String, float[]> addMissingVectors(
+            EmbeddingEngine current, File indexFile, List<SearchDocument> documents,
+            IntConsumer progress) throws IOException {
+        Map<String, float[]> known = getKnownVectors(indexFile);
+        List<SearchDocument> missing = getMissing(known, documents);
         if (!missing.isEmpty()) {
             final long start = System.currentTimeMillis();
             int lastPercent = -1;
@@ -832,16 +1021,7 @@ final class AssistantLocalModel {
             vectorsByText = known;
             writeIndexFile(indexFile, known);
         }
-
-        List<String> keys = new ArrayList<>(documents.size());
-        float[][] vectors = new float[documents.size()][];
-        for (int i = 0; i < documents.size(); i++) {
-            SearchDocument document = documents.get(i);
-            keys.add(document.key);
-            vectors[i] = known.get(document.text);
-        }
-        indexKeys = keys;
-        indexVectors = vectors;
+        return known;
     }
 
     /**
@@ -851,6 +1031,7 @@ final class AssistantLocalModel {
         ENGINE_EXECUTOR.execute(() -> {
             List<SearchHit> hits;
             try {
+                Process.setThreadPriority(Process.THREAD_PRIORITY_DEFAULT);
                 EmbeddingEngine current = engine;
                 if (current == null) {
                     throw new IllegalStateException("Engine is closed");
@@ -974,6 +1155,40 @@ final class AssistantLocalModel {
             vectors.clear();
         }
         return vectors;
+    }
+
+    private static List<SearchDocument> readDocumentsFile(File file) throws IOException {
+        List<SearchDocument> documents = new ArrayList<>();
+        try (DataInputStream in = new DataInputStream(
+                new BufferedInputStream(new FileInputStream(file)))) {
+            if (in.readInt() != DOCUMENTS_FILE_VERSION) {
+                return documents;
+            }
+            int count = in.readInt();
+            for (int i = 0; i < count; i++) {
+                documents.add(new SearchDocument(in.readUTF(), in.readUTF()));
+            }
+        } catch (FileNotFoundException ex) {
+            Logger.printDebug(() -> "No saved search settings yet");
+        }
+        return documents;
+    }
+
+    private static void writeDocumentsFile(File file, List<SearchDocument> documents)
+            throws IOException {
+        File partial = new File(file.getPath() + PARTIAL_SUFFIX);
+        try (DataOutputStream out = new DataOutputStream(
+                new BufferedOutputStream(new FileOutputStream(partial)))) {
+            out.writeInt(DOCUMENTS_FILE_VERSION);
+            out.writeInt(documents.size());
+            for (SearchDocument document : documents) {
+                out.writeUTF(document.key);
+                out.writeUTF(document.text);
+            }
+        }
+        if (!partial.renameTo(file)) {
+            throw new IOException("Could not rename " + partial);
+        }
     }
 
     private static void writeIndexFile(File file, Map<String, float[]> vectors) throws IOException {

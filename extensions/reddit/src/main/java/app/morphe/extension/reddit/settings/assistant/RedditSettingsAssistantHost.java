@@ -10,15 +10,17 @@ package app.morphe.extension.reddit.settings.assistant;
 import static app.morphe.extension.shared.StringRef.str;
 
 import android.app.Activity;
-import android.app.Dialog;
-import android.view.Window;
-import android.widget.Toolbar;
+import android.content.Context;
+import android.preference.Preference;
+
+import androidx.annotation.Nullable;
 
 import java.util.Collections;
 import java.util.List;
 import java.util.Locale;
 import java.util.Set;
 
+import app.morphe.extension.assistant.RemoveAiSearchPreference;
 import app.morphe.extension.assistant.SettingsAssistant;
 import app.morphe.extension.assistant.SettingsAssistantHost;
 import app.morphe.extension.reddit.settings.RedditActivityHook;
@@ -34,10 +36,31 @@ public final class RedditSettingsAssistantHost implements SettingsAssistantHost 
             "morphe_glass_navigation_bar_screen"
     );
 
+    /**
+     * Injection point.
+     */
+    public static void onMainActivityCreated(Activity activity) {
+        // Reddit does not restart after the first launch, so the download can start right away.
+        SettingsAssistant.onMainActivityCreated(activity, false);
+    }
+
+    /**
+     * Adds the assistant to the search bar of the settings.
+     */
+    public static void attach(BaseSearchViewController controller) {
+        controller.setSearchAssistant(SettingsAssistant.createSearchAssistant(
+                new RedditSettingsAssistantHost()));
+    }
+
+    public static Preference createRemovePreference(Context context) {
+        return new RemoveAiSearchPreference(context);
+    }
+
     public static void closeAssistant() {
         SettingsAssistant.closeModel();
     }
 
+    @Nullable
     @Override
     public Activity getActivity() {
         BaseSearchViewController controller = getSearchController();
@@ -47,6 +70,7 @@ public final class RedditSettingsAssistantHost implements SettingsAssistantHost 
         return RedditActivityHook.getFrontActivity();
     }
 
+    @Nullable
     @Override
     public BaseSearchViewController getSearchController() {
         return RedditActivityHook.MorpheSettingsDialog.getCurrentSearchViewController();
@@ -70,26 +94,6 @@ public final class RedditSettingsAssistantHost implements SettingsAssistantHost 
     @Override
     public int getAccentColor() {
         return RedditSettingsStyle.headerColor();
-    }
-
-    @Override
-    public int getBackgroundColor() {
-        return RedditSettingsStyle.getSettingsBackgroundColor();
-    }
-
-    @Override
-    public Toolbar createToolbar(Dialog dialog, String title, Runnable onBack) {
-        Toolbar toolbar = RedditSettingsStyle.createToolbar(dialog.getContext(), title, onBack);
-        RedditSettingsStyle.applyToolbarElevation(toolbar);
-        return toolbar;
-    }
-
-    @Override
-    public void styleDialog(Dialog dialog) {
-        Window window = dialog.getWindow();
-        if (window != null) {
-            RedditSettingsStyle.styleWindow(window);
-        }
     }
 
     @Override
