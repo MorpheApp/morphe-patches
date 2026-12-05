@@ -11,6 +11,7 @@ import static app.morphe.extension.shared.StringRef.str;
 
 import android.content.Context;
 import android.content.SharedPreferences;
+import android.os.Build;
 import android.preference.Preference;
 import android.preference.PreferenceGroup;
 import android.preference.PreferenceScreen;
@@ -121,6 +122,16 @@ public class NavigationBarPreferenceCategory extends ConditionalPreferenceCatego
                     context,
                     Settings.GLASS_NAVIGATION_BAR_BLUR
             ));
+            addIndentedPreference(look, new SeekBarSettingPreference(
+                    context,
+                    Settings.GLASS_NAVIGATION_BAR_READABILITY
+            ));
+            if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.TIRAMISU) {
+                addIndentedPreference(look, new SeekBarSettingPreference(
+                        context,
+                        Settings.GLASS_NAVIGATION_BAR_REFRACTION
+                ));
+            }
             look.addPreference(new CustomDialogListPreference(
                     context,
                     Settings.GLASS_NAVIGATION_BAR_STRENGTH
@@ -128,6 +139,14 @@ public class NavigationBarPreferenceCategory extends ConditionalPreferenceCatego
             look.addPreference(new SeekBarSettingPreference(
                     context,
                     Settings.GLASS_NAVIGATION_BAR_OPACITY
+            ));
+            look.addPreference(new SeekBarSettingPreference(
+                    context,
+                    Settings.GLASS_NAVIGATION_BAR_SHINE
+            ));
+            look.addPreference(new SeekBarSettingPreference(
+                    context,
+                    Settings.GLASS_NAVIGATION_BAR_GRAIN
             ));
             look.addPreference(new BooleanSettingPreference(
                     context,
@@ -145,6 +164,10 @@ public class NavigationBarPreferenceCategory extends ConditionalPreferenceCatego
                 look.addPreference(new BooleanSettingPreference(
                         context,
                         Settings.GLASS_NAVIGATION_BAR_LABEL_BESIDE_ICON
+                ));
+                look.addPreference(new BooleanSettingPreference(
+                        context,
+                        Settings.GLASS_NAVIGATION_BAR_SLIDING_SELECTION
                 ));
             }
         });
