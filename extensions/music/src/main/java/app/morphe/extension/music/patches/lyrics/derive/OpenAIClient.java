@@ -155,16 +155,16 @@ public final class OpenAIClient {
 
     public static final String[] DEFAULT_REASONING_EFFORTS = {"low", "medium", "high", "xhigh"};
 
-    static final int CONNECT_TIMEOUT_MS = 15_000;
-    static final int TEST_READ_TIMEOUT_MS = 15_000;
-    private static final int READ_TIMEOUT_LOW_MS = 45_000;
-    private static final int READ_TIMEOUT_MEDIUM_MS = 90_000;
-    private static final int READ_TIMEOUT_HIGH_MS = 150_000;
+    static final int CONNECT_TIMEOUT_MS = 20_000;
+    static final int TEST_READ_TIMEOUT_MS = 20_000;
+    private static final int READ_TIMEOUT_LOW_MS = 75_000;
+    private static final int READ_TIMEOUT_MEDIUM_MS = 120_000;
+    private static final int READ_TIMEOUT_HIGH_MS = 180_000;
     private static final int READ_TIMEOUT_XHIGH_MS = 240_000;
 
     private static final ThreadLocal<String> LAST_ERROR = new ThreadLocal<>();
 
-    private static final int MAX_CHARS = 3000;
+    private static final int MAX_CHARS = 17000;
     private static final String MODELS_PATH_SUFFIX = "/models";
     private static final String CHAT_PATH = "/chat/completions";
     private static final String COMPLETIONS_PATH = "/completions";
