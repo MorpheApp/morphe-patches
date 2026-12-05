@@ -132,7 +132,6 @@ public final class MusicGlassMiniplayer {
     private static WeakReference<View> clippedTimeBar = new WeakReference<>(null);
     private static final Map<View, Boolean> movedArtworks = new WeakHashMap<>();
     private static final Map<View, Float> appliedArtworkTranslationYs = new WeakHashMap<>();
-    private static final Map<View, Integer> hiddenNavControls = new WeakHashMap<>();
     private static float appliedMiniplayerTranslationY;
     private static WeakReference<View> currentPlayerPage = new WeakReference<>(null);
     private static final Rect playerClip = new Rect();
@@ -498,27 +497,6 @@ public final class MusicGlassMiniplayer {
         }
         appliedMiniplayerTranslationY = targetTranslationY;
 
-        // Hide previous/next buttons when merged so only play/pause remains on the right.
-        for (int i = 0; i < BUTTONS.length; i++) {
-            final int id = BUTTONS[i];
-            View button = id == 0 ? null : miniplayer.findViewById(id);
-            if (button == null) continue;
-            final boolean isPrevOrNext = i == 0 || i == 2;
-            if (merged && isPrevOrNext) {
-                if (!hiddenNavControls.containsKey(button)) {
-                    hiddenNavControls.put(button, button.getVisibility());
-                }
-                if (button.getVisibility() != View.GONE) {
-                    button.setVisibility(View.GONE);
-                }
-            } else if (hiddenNavControls.containsKey(button)) {
-                Integer originalVisibility = hiddenNavControls.remove(button);
-                if (originalVisibility != null && button.getVisibility() != originalVisibility) {
-                    button.setVisibility(originalVisibility);
-                }
-            }
-        }
-
         // The buttons stay away from the rounded end of the card (right in LTR, left in RTL).
         final float shift = (rtl ? 1f : -1f) * (horizontalInset + BUTTONS_END_ROOM);
         int buttonEdge = Integer.MIN_VALUE;
@@ -538,29 +516,28 @@ public final class MusicGlassMiniplayer {
         if (playerPage == null) {
             View root = miniplayer.getRootView();
             for (int id : ARTWORKS) {
-                if (id != 0) styleArtwork(miniplayer, root.findViewById(id), horizontalInset, artworkRadius, rtl, merged);
+                if (id != 0) styleArtwork(miniplayer, root.findViewById(id), horizontalInset, artworkRadius, rtl);
             }
         }
 
         miniplayer.getLocationInWindow(miniplayerLocation);
         styleContents(playerPage != null ? playerPage : miniplayer, miniplayer, horizontalInset, artworkRadius,
-                buttonEdge, rtl, merged);
+                buttonEdge, rtl);
 
         updateSpinning();
 
         View timeBar = getTimeBar(miniplayer);
         if (timeBar != null) {
-            final float barInset = merged ? horizontalInset + Dim.dp(12) : horizontalInset + cardRadius;
-            clipTimeBar(miniplayer, timeBar, barInset, merged);
+            final float barInset = merged ? horizontalInset + Dim.dp(8) : horizontalInset + cardRadius;
+            clipTimeBar(miniplayer, timeBar, barInset);
         }
     }
 
     private static void styleArtwork(
-            View miniplayer, @Nullable View artwork, int horizontalInset, float artworkRadius,
-            boolean rtl, boolean merged) {
+            View miniplayer, @Nullable View artwork, int horizontalInset, float artworkRadius, boolean rtl) {
         if (artwork == null || artwork.getWidth() <= 0) return;
         fitArtwork(miniplayer, artwork, horizontalInset, rtl);
-        roundArtwork(artwork, artworkRadius, !merged && spinningArtwork);
+        roundArtwork(artwork, artworkRadius, spinningArtwork);
         raiseArtworkAboveGlass(artwork);
     }
 
@@ -569,11 +546,10 @@ public final class MusicGlassMiniplayer {
      * shifted buttons with a soft end fade, and hides horizontal text-fade scrims.
      */
     private static void styleContents(
-            View view, View miniplayer, int horizontalInset, float artworkRadius, int buttonEdge,
-            boolean rtl, boolean merged) {
+            View view, View miniplayer, int horizontalInset, float artworkRadius, int buttonEdge, boolean rtl) {
         final int id = view.getId();
         if (contains(ARTWORKS, id)) {
-            styleArtwork(miniplayer, view, horizontalInset, artworkRadius, rtl, merged);
+            styleArtwork(miniplayer, view, horizontalInset, artworkRadius, rtl);
             return;
         }
         if (contains(BUTTONS, id) || view instanceof TimeBar) return;
@@ -585,7 +561,7 @@ public final class MusicGlassMiniplayer {
 
         if (view instanceof ViewGroup group) {
             for (int i = 0, count = group.getChildCount(); i < count; i++) {
-                styleContents(group.getChildAt(i), miniplayer, horizontalInset, artworkRadius, buttonEdge, rtl, merged);
+                styleContents(group.getChildAt(i), miniplayer, horizontalInset, artworkRadius, buttonEdge, rtl);
             }
             return;
         }
@@ -617,7 +593,7 @@ public final class MusicGlassMiniplayer {
                     && Math.abs(width - height) <= Dim.dp(8)
                     && location[0] + width >= miniplayerLocation[0] - screenWidth
                     && location[0] <= miniplayerLocation[0] + miniplayer.getWidth() + screenWidth) {
-                roundArtwork(imageView, artworkRadius, !merged && spinningArtwork);
+                roundArtwork(imageView, artworkRadius, spinningArtwork);
                 return;
             }
         }
@@ -783,9 +759,8 @@ public final class MusicGlassMiniplayer {
         View artwork = miniplayer == null || ARTWORKS[0] == 0 ? null : miniplayer.getRootView().findViewById(ARTWORKS[0]);
         if (artwork == null) return;
 
-        final boolean allowSpin = styled && spinningArtwork && !isMergedDockActive();
         ObjectAnimator animator = spinAnimators.get(artwork);
-        if (allowSpin && playing) {
+        if (styled && spinningArtwork && playing) {
             if (animator == null) {
                 animator = ObjectAnimator.ofFloat(artwork, View.ROTATION, 0, 360);
                 animator.setDuration(SPIN_MILLISECONDS);
@@ -797,7 +772,7 @@ public final class MusicGlassMiniplayer {
                 animator.resume();
             }
         } else if (animator != null) {
-            if (allowSpin) {
+            if (styled && spinningArtwork) {
                 // Paused songs keep the artwork where it stopped.
                 animator.pause();
             } else {
@@ -810,21 +785,14 @@ public final class MusicGlassMiniplayer {
 
     /**
      * The progress bar of the player ends before the rounded corners of the card, or is hidden.
+     * Follows {@link #appliedMiniplayerTranslationY} so the bar sits along the bottom seam of
+     * the merged miniplayer.
      */
-    private static void clipTimeBar(View miniplayer, View timeBar, float inset, boolean merged) {
+    private static void clipTimeBar(View miniplayer, View timeBar, float inset) {
         clippedTimeBar = new WeakReference<>(timeBar);
 
-        float targetTy = 0f;
-        if (merged) {
-            final int navTop = MusicGlassNavigationBar.getMergedNavCapsuleTopInWindow();
-            if (navTop > 0) {
-                timeBar.getLocationInWindow(location);
-                final float unshiftedCenterY = location[1] - timeBar.getTranslationY() + timeBar.getHeight() / 2f;
-                targetTy = navTop - unshiftedCenterY;
-            }
-        }
-        if (Math.abs(timeBar.getTranslationY() - targetTy) >= 0.5f) {
-            timeBar.setTranslationY(targetTy);
+        if (Math.abs(timeBar.getTranslationY() - appliedMiniplayerTranslationY) >= 0.5f) {
+            timeBar.setTranslationY(appliedMiniplayerTranslationY);
         }
 
         if (!progressBarShown) {
@@ -872,11 +840,6 @@ public final class MusicGlassMiniplayer {
         }
         movedArtworks.clear();
         appliedArtworkTranslationYs.clear();
-
-        for (Map.Entry<View, Integer> entry : hiddenNavControls.entrySet()) {
-            entry.getKey().setVisibility(entry.getValue());
-        }
-        hiddenNavControls.clear();
 
         for (Map.Entry<View, float[]> entry : hiddenScrims.entrySet()) {
             View scrim = entry.getKey();
