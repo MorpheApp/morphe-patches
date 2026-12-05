@@ -9,6 +9,7 @@ package app.morphe.extension.music.patches.smartdownloads;
 
 import static app.morphe.extension.shared.StringRef.str;
 
+import android.annotation.SuppressLint;
 import android.content.Context;
 import android.net.ConnectivityManager;
 import android.net.Network;
@@ -212,6 +213,7 @@ public final class SmartDownloadWorker {
         }
     }
 
+    @SuppressLint("MissingPermission")
     private static boolean isOnUnmeteredWifi() {
         Context context = Utils.getContext();
         ConnectivityManager manager = context.getSystemService(ConnectivityManager.class);
