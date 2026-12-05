@@ -35,7 +35,7 @@ private const val EXTENSION_CLASS =
 @Suppress("unused")
 val seeThroughStatusBarPatch = patch(
     name = "See-through status bar",
-    description = "Adds an option to let the home feed scroll up under the status bar and fade into it. " +
+    description = "Adds an option to let the home feed scroll up under the status bar, with an optional fade. " +
         "This patch works with Reddit 2026.43.0 and newer."
 ) {
     compatibleWith(COMPATIBILITY_REDDIT)

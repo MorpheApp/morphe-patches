@@ -155,6 +155,10 @@ public class GeneralPreferenceCategory extends ConditionalPreferenceCategory {
                     context,
                     Settings.SEE_THROUGH_STATUS_BAR
             ));
+            addIndentedPreference(group, new BooleanSettingPreference(
+                    context,
+                    Settings.SEE_THROUGH_STATUS_BAR_FADE
+            ));
         }
     }
 
