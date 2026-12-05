@@ -198,7 +198,9 @@ public final class GlassNavigationBarPatch {
         public Object invoke(ContentDrawScope scope) {
             try {
                 if (isBarPillActive()) {
-                    drawNavPill(scope);
+                    if (!GlassNavigationBarSlidingPill.isReady()) {
+                        drawNavPill(scope);
+                    }
                 } else {
                     drawRailPill(scope);
                 }
@@ -308,7 +310,7 @@ public final class GlassNavigationBarPatch {
     /**
      * Corner radius if the ends are not round.
      */
-    private static final float CORNER_RADIUS_DP = 18;
+    static final float CORNER_RADIUS_DP = 18;
 
     /**
      * Height of the row of buttons. The bar also covers the system navigation bar below it.
@@ -316,7 +318,7 @@ public final class GlassNavigationBarPatch {
     private static final float BAR_ROW_HEIGHT_DP = 50;
     private static final float BAR_CAPSULE_HEIGHT_DP = 60;
     private static final float BAR_CAPSULE_INSET_DP = 20;
-    private static final float BAR_PILL_INSET_DP = 6;
+    static final float BAR_PILL_INSET_DP = 6;
     /**
      * Room kept above a bottom bar button, where Reddit draws the top of the notification badge.
      */
@@ -358,7 +360,7 @@ public final class GlassNavigationBarPatch {
      */
     private static final float MIN_TOP_BAR_BUTTON_DP = 12;
 
-    private static final boolean GLASS_ENABLED = Settings.GLASS_NAVIGATION_BAR.get();
+    static final boolean GLASS_ENABLED = Settings.GLASS_NAVIGATION_BAR.get();
     static final GlassStrength STRENGTH = GLASS_ENABLED
             ? Settings.GLASS_NAVIGATION_BAR_STRENGTH.get()
             : GlassStrength.CLEAR;
@@ -384,6 +386,9 @@ public final class GlassNavigationBarPatch {
     private static final boolean LABEL_BESIDE_ICON = SELECTED_LABEL_ONLY
             && isLabelBesideIconSupported()
             && Settings.GLASS_NAVIGATION_BAR_LABEL_BESIDE_ICON.get();
+    private static final boolean SLIDING_SELECTION = GLASS_ENABLED
+            && isLabelBesideIconSupported()
+            && Settings.GLASS_NAVIGATION_BAR_SLIDING_SELECTION.get();
     private static final boolean SEARCH_BUTTON_ENABLED = GLASS_ENABLED
             && isSearchButtonSupported()
             && Settings.GLASS_NAVIGATION_BAR_SEARCH_BUTTON.get();
@@ -557,6 +562,26 @@ public final class GlassNavigationBarPatch {
     /**
      * Injection point.
      *
+     * @param modifier Modifier of the row of buttons in the bottom navigation bar.
+     */
+    @Nullable
+    public static Object getBarRowModifier(@Nullable Modifier modifier) {
+        if (modifier == null || !SLIDING_SELECTION) {
+            return modifier;
+        }
+
+        try {
+            return modifier.patch_drawWithContent(GlassNavigationBarSlidingPill.RowDraw.INSTANCE);
+        } catch (Exception ex) {
+            Logger.printException(() -> "getBarRowModifier failure", ex);
+        }
+
+        return modifier;
+    }
+
+    /**
+     * Injection point.
+     *
      * @param modifier Modifier of everything that is behind the navigation bar.
      */
     public static Object getContentModifier(Modifier modifier) {
@@ -645,6 +670,24 @@ public final class GlassNavigationBarPatch {
      */
     public static boolean showLabel(boolean original) {
         return original && !HIDE_LABELS;
+    }
+
+    /**
+     * Injection point.
+     *
+     * @param label    Label item of the bottom bar button.
+     * @param selected If the bottom bar button is selected.
+     */
+    public static void onBarButton(BarLabel label, boolean selected) {
+        if (!SLIDING_SELECTION || !selected) {
+            return;
+        }
+
+        try {
+            GlassNavigationBarSlidingPill.onSelected(label.patch_getLabel());
+        } catch (Exception ex) {
+            Logger.printException(() -> "onBarButton failure", ex);
+        }
     }
 
     /**
@@ -768,6 +811,9 @@ public final class GlassNavigationBarPatch {
      * @param items  Tab items of the bottom bar.
      */
     public static void setBarItemWidths(int[] widths, int total, List<?> items) {
+        if (SLIDING_SELECTION) {
+            GlassNavigationBarSlidingPill.setWidths(widths);
+        }
         barItemWidths = null;
         measuringBar = null;
 
@@ -839,6 +885,24 @@ public final class GlassNavigationBarPatch {
 
         final int[] widths = barItemWidths;
         return widths == null ? original : widths[measured.size()];
+    }
+
+    /**
+     * Injection point.
+     *
+     * @param positions X position of each bottom bar button in the row, filled after this call.
+     * @param items     Tab items of the bottom bar.
+     */
+    public static void setBarItemPositions(int[] positions, List<?> items) {
+        if (!SLIDING_SELECTION) {
+            return;
+        }
+
+        try {
+            GlassNavigationBarSlidingPill.onRowLayout(positions, items);
+        } catch (Exception ex) {
+            Logger.printException(() -> "setBarItemPositions failure", ex);
+        }
     }
 
     /**
@@ -1033,7 +1097,7 @@ public final class GlassNavigationBarPatch {
         return isSearchButtonActive() && !SEARCH_TAB_ADDED;
     }
 
-    private static boolean isBarPillActive() {
+    static boolean isBarPillActive() {
         return GLASS_ENABLED && !isRailShown && !isWideWindow();
     }
 
@@ -1354,7 +1418,7 @@ public final class GlassNavigationBarPatch {
         return (BAR_ROW_HEIGHT_DP + BAR_ROW_EXTRA_HEIGHT_DP) * density;
     }
 
-    private static float getBarCapsuleHeightPx(float density) {
+    static float getBarCapsuleHeightPx(float density) {
         return BAR_CAPSULE_HEIGHT_DP * density * HEIGHT_PERCENT / 100;
     }
 

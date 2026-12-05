@@ -38,6 +38,7 @@ import app.morphe.patches.reddit.misc.version.versionCheckPatch
 import app.morphe.patches.reddit.shared.Constants.COMPATIBILITY_REDDIT
 import app.morphe.util.setExtensionIsPatchIncluded
 import com.android.tools.smali.dexlib2.AccessFlags
+import com.android.tools.smali.dexlib2.Opcode
 import com.android.tools.smali.dexlib2.iface.instruction.NarrowLiteralInstruction
 import com.android.tools.smali.dexlib2.iface.instruction.OneRegisterInstruction
 import com.android.tools.smali.dexlib2.iface.instruction.TwoRegisterInstruction
@@ -182,6 +183,29 @@ val glassNavigationBarPatch = patch(
                         move-result-object v$drawRegister
                     """
                 )
+            }
+        }
+
+        if (is_2026_47_0_or_greater) {
+            BottomNavRowHeightFingerprint.let {
+                it.method.apply {
+                    val heightCallMatch = it.instructionMatches[2]
+                    val moveResultIndex = heightCallMatch.index + 1
+                    val moveResultInstruction = getInstruction(moveResultIndex)
+                    if (moveResultInstruction.opcode != Opcode.MOVE_RESULT_OBJECT) {
+                        throw PatchException("Expected move-result-object after Modifier.height")
+                    }
+                    val register = (moveResultInstruction as OneRegisterInstruction).registerA
+
+                    addInstructionsAtControlFlowLabel(
+                        moveResultIndex + 1,
+                        """
+                            invoke-static/range { v$register .. v$register }, $EXTENSION_CLASS->getBarRowModifier($MODIFIER_INTERFACE)Ljava/lang/Object;
+                            move-result-object v$register
+                            check-cast v$register, ${heightCallMatch.methodReference.returnType}
+                        """
+                    )
+                }
             }
         }
 
@@ -643,6 +667,7 @@ val glassNavigationBarPatch = patch(
                 parameters = listOf("Z"),
                 returnType = type,
                 smali = """
+                    invoke-static { p0, p1 }, $EXTENSION_CLASS->onBarButton($BAR_LABEL_INTERFACE${"Z"})V
                     iget-boolean v0, p0, $labelShownField
                     if-eqz v0, :original
                     invoke-static { p0, p1 }, $EXTENSION_CLASS->showBarButtonLabel($BAR_LABEL_INTERFACE${"Z"})Z
@@ -709,11 +734,14 @@ val glassNavigationBarPatch = patch(
                     val positionsMatch = it.instructionMatches[5]
                     val totalRegister = positionsMatch.instruction.registersUsed[0]
                     val widthsRegister = positionsMatch.instruction.registersUsed[1]
+                    val positionsRegister = positionsMatch.instruction.registersUsed[2]
 
-                    addInstruction(
+                    addInstructions(
                         it.instructionMatches[4].index + 1,
-                        "invoke-static { v$widthsRegister, v$totalRegister, v$itemsRegister }, " +
-                            "$EXTENSION_CLASS->setBarItemWidths([IILjava/util/List;)V"
+                        """
+                            invoke-static { v$widthsRegister, v$totalRegister, v$itemsRegister }, $EXTENSION_CLASS->setBarItemWidths([IILjava/util/List;)V
+                            invoke-static { v$positionsRegister, v$itemsRegister }, $EXTENSION_CLASS->setBarItemPositions([ILjava/util/List;)V
+                        """
                     )
                 }
             }

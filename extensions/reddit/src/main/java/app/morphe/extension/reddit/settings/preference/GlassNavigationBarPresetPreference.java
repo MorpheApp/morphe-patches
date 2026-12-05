@@ -60,7 +60,12 @@ public final class GlassNavigationBarPresetPreference extends Preference {
                 value(Settings.GLASS_NAVIGATION_BAR_OPACITY, 60),
                 value(Settings.GLASS_NAVIGATION_BAR_WIDTH, 90),
                 value(Settings.GLASS_NAVIGATION_BAR_POSITION, 16),
-                value(Settings.GLASS_NAVIGATION_BAR_SEARCH_BUTTON, true)
+                value(Settings.GLASS_NAVIGATION_BAR_SEARCH_BUTTON, true),
+                value(Settings.GLASS_NAVIGATION_BAR_SHINE, 70),
+                value(Settings.GLASS_NAVIGATION_BAR_READABILITY, 40),
+                value(Settings.GLASS_NAVIGATION_BAR_GRAIN, 10),
+                value(Settings.GLASS_NAVIGATION_BAR_REFRACTION, 60),
+                value(Settings.GLASS_NAVIGATION_BAR_SLIDING_SELECTION, true)
         ),
         MATERIAL(
                 value(Settings.GLASS_NAVIGATION_BAR, true),
@@ -68,6 +73,7 @@ public final class GlassNavigationBarPresetPreference extends Preference {
                 value(Settings.GLASS_NAVIGATION_BAR_STRENGTH, GlassStrength.SOLID),
                 value(Settings.GLASS_NAVIGATION_BAR_ROUND_ENDS, false),
                 value(Settings.GLASS_NAVIGATION_BAR_HEIGHT, 115),
+                value(Settings.GLASS_NAVIGATION_BAR_SLIDING_SELECTION, true),
                 value(Settings.HIGH_CONTRAST_NAVIGATION_BUTTONS, true)
         ),
         ONE_UI(
@@ -76,7 +82,9 @@ public final class GlassNavigationBarPresetPreference extends Preference {
                 value(Settings.GLASS_NAVIGATION_BAR_OPACITY, 80),
                 value(Settings.GLASS_NAVIGATION_BAR_STRENGTH, GlassStrength.BALANCED),
                 value(Settings.GLASS_NAVIGATION_BAR_BLUR, 80),
-                value(Settings.GLASS_NAVIGATION_BAR_ROUND_ENDS, false)
+                value(Settings.GLASS_NAVIGATION_BAR_ROUND_ENDS, false),
+                value(Settings.GLASS_NAVIGATION_BAR_SHINE, 30),
+                value(Settings.GLASS_NAVIGATION_BAR_READABILITY, 30)
         ),
         COLOR_OS(
                 value(Settings.GLASS_NAVIGATION_BAR, true),
@@ -87,7 +95,11 @@ public final class GlassNavigationBarPresetPreference extends Preference {
                 value(Settings.GLASS_NAVIGATION_BAR_HEIGHT, 90),
                 value(Settings.GLASS_NAVIGATION_BAR_WIDTH, 85),
                 value(Settings.GLASS_NAVIGATION_BAR_POSITION, 12),
-                value(Settings.GLASS_NAVIGATION_BAR_SHOW_LABELS, false)
+                value(Settings.GLASS_NAVIGATION_BAR_SHOW_LABELS, false),
+                value(Settings.GLASS_NAVIGATION_BAR_SHINE, 40),
+                value(Settings.GLASS_NAVIGATION_BAR_READABILITY, 30),
+                value(Settings.GLASS_NAVIGATION_BAR_REFRACTION, 30),
+                value(Settings.GLASS_NAVIGATION_BAR_SLIDING_SELECTION, true)
         );
 
         private final PresetValue<?>[] values;
@@ -147,6 +159,10 @@ public final class GlassNavigationBarPresetPreference extends Preference {
             Settings.GLASS_NAVIGATION_BAR_OPACITY,
             Settings.GLASS_NAVIGATION_BAR_STRENGTH,
             Settings.GLASS_NAVIGATION_BAR_BLUR,
+            Settings.GLASS_NAVIGATION_BAR_SHINE,
+            Settings.GLASS_NAVIGATION_BAR_READABILITY,
+            Settings.GLASS_NAVIGATION_BAR_GRAIN,
+            Settings.GLASS_NAVIGATION_BAR_REFRACTION,
             Settings.GLASS_NAVIGATION_BAR_ROUND_ENDS,
             Settings.GLASS_NAVIGATION_BAR_HEIGHT,
             Settings.GLASS_NAVIGATION_BAR_WIDTH,
@@ -158,6 +174,7 @@ public final class GlassNavigationBarPresetPreference extends Preference {
     static {
         if (GlassNavigationBarPatch.isLabelBesideIconSupported()) {
             PRESET_SETTINGS.add(Settings.GLASS_NAVIGATION_BAR_LABEL_BESIDE_ICON);
+            PRESET_SETTINGS.add(Settings.GLASS_NAVIGATION_BAR_SLIDING_SELECTION);
         }
         if (GlassNavigationBarPatch.isSearchButtonSupported()) {
             PRESET_SETTINGS.add(Settings.GLASS_NAVIGATION_BAR_SEARCH_BUTTON);
