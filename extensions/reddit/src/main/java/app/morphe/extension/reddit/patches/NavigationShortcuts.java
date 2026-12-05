@@ -254,8 +254,10 @@ public final class NavigationShortcuts {
             return true;
         }
         if (SAVED_ID.equals(shortcut.id)) {
+            // Expected before the screen is pushed, because pushing can attach it right away.
             NavigationShortcutHighlight.expectPage(shortcut.labelId, shortcut.screenClasses);
-            if (!HideNavigationButtonsPatch.openProfileScreen("SAVED")) {
+            if (!HideNavigationButtonsPatch.openProfileScreen(HideNavigationButtonsPatch.PROFILE_DESTINATION_SAVED)) {
+                // Signed out, the Profile tab opens instead and the button is not selected for it.
                 NavigationShortcutHighlight.expectPage(shortcut.labelId, new String[0]);
             }
             return true;

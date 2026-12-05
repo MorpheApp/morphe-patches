@@ -245,7 +245,8 @@ val hideNavigationButtonsPatch = patch(
                     """
                 )
 
-                // Builds the signed-in user's profile screen opened at the given destination, or returns null while signed out.
+                // Builds the signed-in user's profile screen opened at the destination named by the parameter,
+                // or returns null while signed out.
                 addPatchInterface(
                     EXTENSION_NAVIGATION_SCREEN_INTERFACE,
                     "patch_createProfileScreen",

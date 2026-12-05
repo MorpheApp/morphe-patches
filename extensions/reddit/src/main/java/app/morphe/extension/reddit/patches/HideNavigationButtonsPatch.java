@@ -102,6 +102,12 @@ public final class HideNavigationButtonsPatch {
     public static final String TAB_SEARCH = "Search";
 
     /**
+     * Names of UserProfileDestination constants, the tab a profile screen opens at.
+     */
+    static final String PROFILE_DESTINATION_POSTS = "POSTS";
+    static final String PROFILE_DESTINATION_SAVED = "SAVED";
+
+    /**
      * Prefix of a tab name in the setting that marks the tab as removed.
      */
     private static final String REMOVED_PREFIX = "-";
@@ -233,15 +239,14 @@ public final class HideNavigationButtonsPatch {
      * Opens the profile of the signed-in user over the current tab, or the Profile tab if that is not possible.
      */
     public static void openProfileScreen() {
-        openProfileScreen("POSTS");
+        openProfileScreen(PROFILE_DESTINATION_POSTS);
     }
 
     /**
-     * Opens the profile of the signed-in user over the current tab at the given destination,
-     * or the Profile tab if that is not possible.
+     * Opens the profile of the signed-in user over the current tab, or the Profile tab if that is not possible.
      *
-     * @param destination Name of a UserProfileDestination constant.
-     * @return If the profile screen was pushed.
+     * @param destination Profile tab the screen opens at, one of the PROFILE_DESTINATION constants.
+     * @return If the profile screen was opened, and not the Profile tab.
      */
     static boolean openProfileScreen(String destination) {
         try {
