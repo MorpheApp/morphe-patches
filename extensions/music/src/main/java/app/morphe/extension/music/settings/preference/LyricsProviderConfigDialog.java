@@ -12,7 +12,9 @@ import static app.morphe.extension.shared.StringRef.str;
 import android.app.Activity;
 import android.app.Dialog;
 import android.content.Context;
+import android.text.Editable;
 import android.text.InputType;
+import android.text.TextWatcher;
 import android.util.TypedValue;
 import android.view.Gravity;
 import android.view.View;
@@ -30,20 +32,22 @@ import java.util.ArrayList;
 import java.util.Collections;
 import java.util.Comparator;
 import java.util.List;
+import java.util.Locale;
 import java.util.concurrent.ExecutorService;
 import java.util.concurrent.Executors;
 import java.util.function.Consumer;
 import java.util.function.Supplier;
 
-import app.morphe.extension.music.patches.lyrics.derive.ProcessingProviders;
+import app.morphe.extension.music.patches.lyrics.derive.GeminiClient;
 import app.morphe.extension.music.patches.lyrics.derive.OpenAIClient;
+import app.morphe.extension.music.patches.lyrics.derive.ProcessingProviders;
 import app.morphe.extension.music.settings.Settings;
 import app.morphe.extension.shared.Logger;
-import app.morphe.extension.shared.settings.StringSetting;
 import app.morphe.extension.shared.Utils;
+import app.morphe.extension.shared.settings.StringSetting;
 import app.morphe.extension.shared.settings.preference.CustomDialogListPreference;
-import app.morphe.extension.shared.translation.DeepLClient;
 import app.morphe.extension.shared.theme.ThemeUtils;
+import app.morphe.extension.shared.translation.DeepLClient;
 import app.morphe.extension.shared.ui.CustomDialog;
 import app.morphe.extension.shared.ui.Dim;
 
@@ -64,16 +68,13 @@ final class LyricsProviderConfigDialog {
     private LyricsProviderConfigDialog() {
     }
 
-    /**
-     * @param prompt     the prompt the service is sent, or null for a service that does not read one.
-     * @param rubyPrompt the prompt for the ruby, or null for a list that does not read it.
-     */
     static void show(Activity context, String provider, @Nullable StringSetting prompt,
                      @Nullable StringSetting rubyPrompt, Runnable onSaved) {
         final Dialog dialog;
         try {
             dialog = switch (provider) {
-                case ProcessingProviders.OPENAI_COMPATIBLE -> compatibleDialog(context, prompt, rubyPrompt, onSaved, onSaved);
+                case ProcessingProviders.OPENAI_COMPATIBLE ->
+                        compatibleDialog(context, prompt, rubyPrompt, onSaved, onSaved);
                 case ProcessingProviders.DEEPL -> deepLDialog(context, onSaved);
                 default -> null;
             };
@@ -91,7 +92,6 @@ final class LyricsProviderConfigDialog {
         }
     }
 
-    /** Calls back with whether the provider can answer with the stored settings. */
     static void validate(String provider, Consumer<Boolean> callback) {
         try {
             VALIDATION.execute(() -> {
@@ -122,12 +122,6 @@ final class LyricsProviderConfigDialog {
         }
     }
 
-    /**
-     * The OpenAI-compatible endpoint, shared by every feature that sends it requests.
-     *
-     * @param onSaved Runs after the settings are saved.
-     * @param onReset Runs after the settings are reset, or null for nothing.
-     */
     static Dialog compatibleDialog(Activity context, @Nullable StringSetting prompt,
                                    @Nullable StringSetting rubyPrompt,
                                    Runnable onSaved, @Nullable Runnable onReset) {
@@ -137,92 +131,251 @@ final class LyricsProviderConfigDialog {
                 onSaved, onReset);
     }
 
-    /** Shared endpoint config dialog with caller-supplied prompt labels. */
     static Dialog compatibleDialog(Activity context, @Nullable StringSetting prompt,
                                    @Nullable StringSetting secondPrompt,
                                    String promptLabelKey, String secondPromptLabelKey,
                                    Runnable onSaved, @Nullable Runnable onReset) {
+        final boolean[] geminiMode = { Settings.LYRICS_AI_GEMINI_MODE.get() };
+
+        // In-memory state per engine so switching modes never loses typed values.
+        final String[] openAiToken = { Settings.LYRICS_AI_API_TOKEN.get() };
+        final String[] openAiModel = { Settings.LYRICS_AI_MODEL.get() };
+        final String[] openAiEffort = { Settings.LYRICS_AI_REASONING_EFFORT.get() };
+
+        final String[] geminiToken = { Settings.LYRICS_AI_GEMINI_API_TOKEN.get() };
+        final String[] geminiModel = { Settings.LYRICS_AI_GEMINI_MODEL.get() };
+        final String[] geminiEffort = {
+                GeminiClient.sanitizeEffort(
+                        Settings.LYRICS_AI_GEMINI_REASONING_EFFORT.get(),
+                        Settings.LYRICS_AI_GEMINI_MODEL.get())
+        };
+
+        final String[][] endpointEfforts = { new String[0] };
+
         LinearLayout content = createContent(context);
-        // The URL row is added last so the preset it triggers can fill the boxes above.
+
+        // OpenAI-only Base URL container
+        LinearLayout baseUrlSection = createContent(context);
+        final EditText[] urlBox = new EditText[1];
+
+        // Shared visible inputs (values swap dynamically per engine)
         EditText tokenInput = addInput(content,
                 "morphe_music_lyrics_ai_config_api_token_label",
-                Settings.LYRICS_AI_API_TOKEN.get(), true);
-        final EditText[] urlBox = new EditText[1];
-        EditText modelInput = addModelInput(content, Settings.LYRICS_AI_MODEL.get(),
-                () -> urlBox[0] == null ? Collections.emptyList()
-                        : OpenAIClient.fetchModels(urlBox[0].getText().toString().trim(),
-                                tokenInput.getText().toString().trim()));
-        EditText extraHeadersInput = addInput(content,
+                geminiMode[0] ? geminiToken[0] : openAiToken[0], true);
+
+        EditText modelInput = addModelInput(content,
+                geminiMode[0] ? geminiModel[0] : openAiModel[0],
+                () -> {
+                    final String token = tokenInput.getText().toString().trim();
+                    if (geminiMode[0]) {
+                        return GeminiClient.fetchModels(token);
+                    }
+                    return urlBox[0] == null ? Collections.emptyList()
+                            : OpenAIClient.fetchModels(
+                                    urlBox[0].getText().toString().trim(), token);
+                });
+
+        // OpenAI-only Extra Headers & Body container
+        LinearLayout extraSection = createContent(context);
+        EditText extraHeadersInput = addInput(extraSection,
                 "morphe_music_lyrics_ai_config_extra_headers_label",
                 Settings.LYRICS_AI_EXTRA_HEADERS.get(), false);
         makeMultiLine(extraHeadersInput, 2, 5);
         setHint(extraHeadersInput, "morphe_music_lyrics_ai_config_extra_headers_hint");
-        EditText extraBodyInput = addInput(content,
+
+        EditText extraBodyInput = addInput(extraSection,
                 "morphe_music_lyrics_ai_config_extra_body_label",
                 Settings.LYRICS_AI_EXTRA_BODY.get(), false);
         makeMultiLine(extraBodyInput, 2, 5);
         setHint(extraBodyInput, "morphe_music_lyrics_ai_config_extra_body_hint");
-        urlBox[0] = addBaseUrlInput(content, Settings.LYRICS_AI_BASE_URL.get(),
+        content.addView(extraSection);
+
+        // Build Base URL row inside baseUrlSection and place it at the top of content
+        urlBox[0] = addBaseUrlInput(baseUrlSection, Settings.LYRICS_AI_BASE_URL.get(),
                 preset -> applyPresetModel(preset, modelInput));
+        content.addView(baseUrlSection, 0);
         final EditText urlInput = urlBox[0];
+
         addTestButton(context, content, () -> {
-            final String url = urlInput.getText().toString().trim();
-            if (url.isEmpty()) {
-                Utils.showToastShort(str("morphe_music_lyrics_ai_config_status_invalid_url"));
-                return;
-            }
+            final String token = tokenInput.getText().toString().trim();
             final String model = modelInput.getText().toString().trim();
             if (model.isEmpty()) {
                 Utils.showToastShort(str("morphe_music_lyrics_ai_config_status_invalid"));
                 return;
             }
-            // Tests what is typed, so headers and body that are not saved yet are sent too.
-            final String token = tokenInput.getText().toString().trim();
+            if (geminiMode[0]) {
+                if (token.isEmpty()) {
+                    Utils.showToastShort(str("morphe_music_lyrics_ai_config_status_invalid"));
+                    return;
+                }
+                testGeminiConnection(context, token, model, geminiEffort[0]);
+                return;
+            }
+            final String url = urlInput.getText().toString().trim();
+            if (url.isEmpty()) {
+                Utils.showToastShort(str("morphe_music_lyrics_ai_config_status_invalid_url"));
+                return;
+            }
             final String extraHeaders = extraHeadersInput.getText().toString().trim();
             final String extraBody = extraBodyInput.getText().toString().trim();
-            testConnection(context, url, token, model, extraHeaders, extraBody);
+            testConnection(context, url, token, model, extraHeaders, extraBody, openAiEffort[0]);
         });
-        addReasoningRow(content);
+
+        final TextView reasoningValue = addReasoningRow(
+                context, content, geminiMode, modelInput,
+                openAiEffort, geminiEffort, endpointEfforts);
+
+        // Fetch endpoint-advertised efforts when in OpenAI mode
+        Utils.runOnBackgroundThread(() -> {
+            final String[] supported = OpenAIClient.fetchReasoningEfforts(
+                    Settings.LYRICS_AI_BASE_URL.get(),
+                    Settings.LYRICS_AI_API_TOKEN.get(),
+                    Settings.LYRICS_AI_MODEL.get());
+            endpointEfforts[0] = supported;
+        });
+
+        // Auto step-down Extra High if user types/picks a model that does not support it
+        modelInput.addTextChangedListener(new TextWatcher() {
+            @Override public void beforeTextChanged(CharSequence s, int start, int count, int after) {}
+            @Override public void onTextChanged(CharSequence s, int start, int before, int count) {}
+            @Override public void afterTextChanged(Editable s) {
+                String typedModel = s.toString().trim();
+                if (geminiMode[0]) {
+                    if ("xhigh".equalsIgnoreCase(geminiEffort[0])
+                            && !GeminiClient.supportsExtraHigh(typedModel)) {
+                        geminiEffort[0] = "high";
+                        reasoningValue.setText(reasoningEffortLabel("high", true));
+                    }
+                } else {
+                    if ("xhigh".equalsIgnoreCase(openAiEffort[0])
+                            && !OpenAIClient.supportsExtraHigh(typedModel, endpointEfforts[0])) {
+                        openAiEffort[0] = "high";
+                        reasoningValue.setText(reasoningEffortLabel("high", false));
+                    }
+                }
+            }
+        });
+
         final PromptField promptField = addPromptSection(content, prompt, promptLabelKey);
         final PromptField rubyPromptField = addPromptSection(content, secondPrompt, secondPromptLabelKey);
 
-        return createDialog(context,
-                ProcessingProviders.OPENAI_COMPATIBLE_LABEL,
+        final Runnable applyModeUi = () -> {
+            boolean isGemini = geminiMode[0];
+            baseUrlSection.setVisibility(isGemini ? View.GONE : View.VISIBLE);
+            extraSection.setVisibility(isGemini ? View.GONE : View.VISIBLE);
+            tokenInput.setText(isGemini ? geminiToken[0] : openAiToken[0]);
+            modelInput.setText(isGemini ? geminiModel[0] : openAiModel[0]);
+            reasoningValue.setText(isGemini
+                    ? reasoningEffortLabel(geminiEffort[0], true)
+                    : reasoningEffortLabel(openAiEffort[0], false));
+        };
+
+        baseUrlSection.setVisibility(geminiMode[0] ? View.GONE : View.VISIBLE);
+        extraSection.setVisibility(geminiMode[0] ? View.GONE : View.VISIBLE);
+
+        final CustomDialog customDialog = createCustomDialog(context,
+                modeTitle(geminiMode[0]),
                 content,
                 () -> {
-                    final String extraBody = extraBodyInput.getText().toString().trim();
-                    Settings.LYRICS_AI_EXTRA_BODY.save(extraBody);
-                    Settings.LYRICS_AI_EXTRA_HEADERS.save(
-                            extraHeadersInput.getText().toString().trim());
+                    // Snapshot active inputs before saving both engines
+                    if (geminiMode[0]) {
+                        geminiToken[0] = tokenInput.getText().toString().trim();
+                        geminiModel[0] = GeminiClient.normalizeModel(modelInput.getText().toString());
+                        geminiEffort[0] = GeminiClient.sanitizeEffort(geminiEffort[0], geminiModel[0]);
+                    } else {
+                        openAiToken[0] = tokenInput.getText().toString().trim();
+                        openAiModel[0] = modelInput.getText().toString().trim();
+                    }
+
+                    Settings.LYRICS_AI_GEMINI_MODE.save(geminiMode[0]);
+                    Settings.LYRICS_AI_GEMINI_API_TOKEN.save(geminiToken[0]);
+                    Settings.LYRICS_AI_GEMINI_MODEL.save(
+                            geminiModel[0].isEmpty() ? GeminiClient.DEFAULT_MODEL : geminiModel[0]);
+                    Settings.LYRICS_AI_GEMINI_REASONING_EFFORT.save(geminiEffort[0]);
+
+                    Settings.LYRICS_AI_EXTRA_BODY.save(extraBodyInput.getText().toString().trim());
+                    Settings.LYRICS_AI_EXTRA_HEADERS.save(extraHeadersInput.getText().toString().trim());
                     Settings.LYRICS_AI_BASE_URL.save(urlInput.getText().toString().trim());
-                    Settings.LYRICS_AI_API_TOKEN.save(tokenInput.getText().toString().trim());
-                    Settings.LYRICS_AI_MODEL.save(modelInput.getText().toString().trim());
+                    Settings.LYRICS_AI_API_TOKEN.save(openAiToken[0]);
+                    Settings.LYRICS_AI_MODEL.save(openAiModel[0]);
+                    Settings.LYRICS_AI_REASONING_EFFORT.save(openAiEffort[0]);
+
                     promptField.save();
                     rubyPromptField.save();
                     onSaved.run();
                 },
                 () -> {
-                    Settings.LYRICS_AI_BASE_URL.resetToDefault();
-                    Settings.LYRICS_AI_API_TOKEN.resetToDefault();
-                    Settings.LYRICS_AI_MODEL.resetToDefault();
-                    Settings.LYRICS_AI_EXTRA_BODY.resetToDefault();
-                    Settings.LYRICS_AI_EXTRA_HEADERS.resetToDefault();
+                    if (geminiMode[0]) {
+                        Settings.LYRICS_AI_GEMINI_API_TOKEN.resetToDefault();
+                        Settings.LYRICS_AI_GEMINI_MODEL.resetToDefault();
+                        Settings.LYRICS_AI_GEMINI_REASONING_EFFORT.resetToDefault();
+                    } else {
+                        Settings.LYRICS_AI_BASE_URL.resetToDefault();
+                        Settings.LYRICS_AI_API_TOKEN.resetToDefault();
+                        Settings.LYRICS_AI_MODEL.resetToDefault();
+                        Settings.LYRICS_AI_REASONING_EFFORT.resetToDefault();
+                        Settings.LYRICS_AI_EXTRA_BODY.resetToDefault();
+                        Settings.LYRICS_AI_EXTRA_HEADERS.resetToDefault();
+                    }
                     promptField.reset();
                     rubyPromptField.reset();
                     if (onReset != null) {
                         onReset.run();
                     }
                 },
-                () -> !OpenAIClient.isValidExtraBody(
+                () -> !geminiMode[0] && !OpenAIClient.isValidExtraBody(
                         extraBodyInput.getText().toString().trim()),
-                () -> !OpenAIClient.isValidExtraHeaders(
+                () -> !geminiMode[0] && !OpenAIClient.isValidExtraHeaders(
                         extraHeadersInput.getText().toString().trim()),
                 () -> {
+                    if (geminiMode[0]) {
+                        return false;
+                    }
                     final String baseUrl = urlInput.getText().toString().trim();
                     return !baseUrl.isEmpty()
                             && !baseUrl.startsWith("http://")
                             && !baseUrl.startsWith("https://");
                 });
+
+        // Make top header title clickable to switch between OpenAI Compatible and Gemini Default
+        final TextView titleView = customDialog.getTitleView();
+        if (titleView != null) {
+            titleView.setPadding(Dim.dp8, Dim.dp4, Dim.dp8, Dim.dp4);
+            titleView.setOnClickListener(v -> {
+                final String[] labels = {
+                        ProcessingProviders.OPENAI_COMPATIBLE_LABEL,
+                        GeminiClient.LABEL
+                };
+                final String[] values = { "openai", "gemini" };
+                CustomDialogListPreference.createListDialog(context,
+                        "Select AI Engine",
+                        labels, values,
+                        geminiMode[0] ? "gemini" : "openai",
+                        index -> {
+                            boolean nextGemini = index == 1;
+                            if (nextGemini == geminiMode[0]) {
+                                return;
+                            }
+                            // Save current typed inputs into previous engine's memory slot
+                            if (geminiMode[0]) {
+                                geminiToken[0] = tokenInput.getText().toString().trim();
+                                geminiModel[0] = modelInput.getText().toString().trim();
+                            } else {
+                                openAiToken[0] = tokenInput.getText().toString().trim();
+                                openAiModel[0] = modelInput.getText().toString().trim();
+                            }
+                            geminiMode[0] = nextGemini;
+                            titleView.setText(modeTitle(nextGemini));
+                            applyModeUi.run();
+                        }).show();
+            });
+        }
+
+        return customDialog.getDialog();
+    }
+
+    private static String modeTitle(boolean geminiMode) {
+        return (geminiMode ? GeminiClient.LABEL : ProcessingProviders.OPENAI_COMPATIBLE_LABEL) + " ▾";
     }
 
     private static final String DEEPL_DASHBOARD_URL = "https://www.deepl.com/en/pro-account";
@@ -255,36 +408,31 @@ final class LyricsProviderConfigDialog {
                 () -> keyInput.getText().toString().trim().isEmpty());
     }
 
-    /**
-     * The prompt box and the setting behind it; a no-op customDialog when the service takes no prompt.
-     */
-        private record PromptField(@Nullable StringSetting setting, @Nullable EditText input) {
-
+    private record PromptField(@Nullable StringSetting setting, @Nullable EditText input) {
         void save() {
-                if (setting == null || input == null) {
-                    return;
-                }
-                final String text = input.getText().toString().trim();
-                if (text.isEmpty()) {
-                    setting.resetToDefault();
-                } else {
-                    setting.save(text);
-                }
-                input.setText(setting.get());
+            if (setting == null || input == null) {
+                return;
             }
-
-            void reset() {
-                if (setting == null) {
-                    return;
-                }
+            final String text = input.getText().toString().trim();
+            if (text.isEmpty()) {
                 setting.resetToDefault();
-                if (input != null) {
-                    input.setText(setting.get());
-                }
+            } else {
+                setting.save(text);
             }
+            input.setText(setting.get());
         }
 
-    /** The prompt box for a list whose service reads one; null for both members otherwise. */
+        void reset() {
+            if (setting == null) {
+                return;
+            }
+            setting.resetToDefault();
+            if (input != null) {
+                input.setText(setting.get());
+            }
+        }
+    }
+
     private static PromptField addPromptSection(LinearLayout content,
                                                 @Nullable StringSetting prompt,
                                                 String labelKey) {
@@ -319,6 +467,12 @@ final class LyricsProviderConfigDialog {
     static Dialog createDialog(Activity context, String title, LinearLayout content,
                                Runnable save, Runnable reset,
                                @Nullable Validator... validators) {
+        return createCustomDialog(context, title, content, save, reset, validators).getDialog();
+    }
+
+    private static CustomDialog createCustomDialog(Activity context, String title, LinearLayout content,
+                                                   Runnable save, Runnable reset,
+                                                   @Nullable Validator... validators) {
         final CustomDialog customDialog = new CustomDialog.Builder(context)
                 .setTitle(title)
                 .setOkButton(str("morphe_settings_save"), () -> {
@@ -340,7 +494,6 @@ final class LyricsProviderConfigDialog {
                 })
                 .build();
 
-        final Dialog dialog = customDialog.getDialog();
         final ScrollView scrollView = new ScrollView(context);
         scrollView.addView(content, new ViewGroup.LayoutParams(
                 ViewGroup.LayoutParams.MATCH_PARENT, ViewGroup.LayoutParams.WRAP_CONTENT));
@@ -348,7 +501,7 @@ final class LyricsProviderConfigDialog {
                 ViewGroup.LayoutParams.MATCH_PARENT, 0, 1.0f);
         scrollParams.bottomMargin = Dim.dp12;
         customDialog.addContent(scrollView, scrollParams);
-        return dialog;
+        return customDialog;
     }
 
     static LinearLayout createContent(Context context) {
@@ -358,35 +511,44 @@ final class LyricsProviderConfigDialog {
     }
 
     private static void testConnection(Activity context, String url, String token, String model,
-                                       String extraHeaders, String extraBody) {
+                                       String extraHeaders, String extraBody, String effort) {
         Utils.showToastShort(str("morphe_music_lyrics_ai_config_status_validating"));
         Utils.runOnBackgroundThread(() -> {
             final String error = OpenAIClient.validationError(
-                    url, token, model, extraHeaders, extraBody);
-            Utils.runOnMainThread(() -> {
-                if (error == null) {
-                    Utils.showToastShort(str("morphe_music_lyrics_ai_config_status_connected",
-                            ProcessingProviders.OPENAI_COMPATIBLE_LABEL, model));
-                    return;
-                }
-                // A dialog, because the reason often runs past the two lines a toast shows.
-                try {
-                    new CustomDialog.Builder(context)
-                            .setTitle(ProcessingProviders.OPENAI_COMPATIBLE_LABEL)
-                            .setMessage(str("morphe_music_lyrics_ai_config_status_failed_reason", error))
-                            .setOkButton()
-                            .show();
-                } catch (WindowManager.BadTokenException ex) {
-                    Logger.printException(() -> "Could not show the connection test result", ex);
-                }
-            });
+                    url, token, model, extraHeaders, extraBody, effort);
+            showTestResult(context, ProcessingProviders.OPENAI_COMPATIBLE_LABEL, model, error);
         });
     }
 
-    /**
-     * Most presets name no model. Picking one of those keeps a model the user typed, and only
-     * clears a model that came from another preset, since that model belongs to another service.
-     */
+    private static void testGeminiConnection(Activity context, String token,
+                                             String model, String effort) {
+        Utils.showToastShort(str("morphe_music_lyrics_ai_config_status_validating"));
+        Utils.runOnBackgroundThread(() -> {
+            final String error = GeminiClient.validationError(token, model, effort);
+            showTestResult(context, GeminiClient.LABEL, GeminiClient.normalizeModel(model), error);
+        });
+    }
+
+    private static void showTestResult(Activity context, String label,
+                                       String model, @Nullable String error) {
+        Utils.runOnMainThread(() -> {
+            if (error == null) {
+                Utils.showToastShort(str("morphe_music_lyrics_ai_config_status_connected",
+                        label, model));
+                return;
+            }
+            try {
+                new CustomDialog.Builder(context)
+                        .setTitle(label)
+                        .setMessage(str("morphe_music_lyrics_ai_config_status_failed_reason", error))
+                        .setOkButton()
+                        .show();
+            } catch (WindowManager.BadTokenException ex) {
+                Logger.printException(() -> "Could not show the connection test result", ex);
+            }
+        });
+    }
+
     private static void applyPresetModel(ProcessingProviders.EndpointPreset preset, EditText modelInput) {
         final String presetModel = preset.model();
         if (!presetModel.isEmpty()) {
@@ -402,9 +564,8 @@ final class LyricsProviderConfigDialog {
         }
     }
 
-    /** The endpoint box and its preset button, added at the top of the form. */
     private static EditText addBaseUrlInput(LinearLayout section, String value,
-                                           Consumer<ProcessingProviders.EndpointPreset> onPresetPicked) {
+                                            Consumer<ProcessingProviders.EndpointPreset> onPresetPicked) {
         final Context context = section.getContext();
         EditText input = ThemedInput.create(context);
         input.setText(value);
@@ -435,36 +596,41 @@ final class LyricsProviderConfigDialog {
         LinearLayout.LayoutParams buttonParams = Glyph.DOWN.params();
         buttonParams.leftMargin = Dim.dp8;
         row.addView(presets, buttonParams);
-        section.addView(row, 0);
-        section.addView(createLabel(context, "morphe_music_lyrics_ai_config_base_url_label"), 0);
+        section.addView(createLabel(context, "morphe_music_lyrics_ai_config_base_url_label"));
+        section.addView(row);
         return input;
     }
 
     /**
-     * The reasoning effort sent with each request. Which levels exist belongs to the endpoint, so the
-     * row stays hidden until it has asked: an endpoint that names no levels takes no effort from us,
-     * and showing a fixed list would offer choices the model cannot honor.
+     * Always-visible Reasoning Effort selector for both engines.
+     * Extra High is greyed out and non-clickable for models that do not support it.
      */
-    private static void addReasoningRow(LinearLayout section) {
+    private static TextView addReasoningRow(Activity activity, LinearLayout section,
+                                            boolean[] geminiMode, EditText modelInput,
+                                            String[] openAiEffort, String[] geminiEffort,
+                                            String[][] endpointEfforts) {
         final Context context = section.getContext();
         final int fg = ThemeUtils.getAppForegroundColor();
+
         LinearLayout row = new LinearLayout(context);
         row.setOrientation(LinearLayout.HORIZONTAL);
         row.setGravity(Gravity.CENTER_VERTICAL);
         row.setPadding(Dim.dp12, Dim.dp10, Dim.dp12, Dim.dp10);
-        row.setVisibility(View.GONE);
+        row.setBackground(CustomDialog.createRoundedBackground(10, ThemeUtils.getEditTextBackground()));
 
         TextView label = new TextView(context);
         label.setText(str("morphe_music_lyrics_ai_config_reasoning_effort"));
         label.setTextSize(TypedValue.COMPLEX_UNIT_SP, 14);
         label.setTextColor(fg);
-        row.addView(label, new LinearLayout.LayoutParams(0,
-                ViewGroup.LayoutParams.WRAP_CONTENT, 1f));
+        row.addView(label, new LinearLayout.LayoutParams(
+                0, ViewGroup.LayoutParams.WRAP_CONTENT, 1f));
 
         TextView value = new TextView(context);
         value.setTextSize(TypedValue.COMPLEX_UNIT_SP, 14);
-        value.setTextColor(fg & 0xAAFFFFFF);
-        value.setText(reasoningEffortLabel(Settings.LYRICS_AI_REASONING_EFFORT.get()));
+        value.setTextColor((0xAA << 24) | (fg & 0x00FFFFFF));
+        value.setText(geminiMode[0]
+                ? reasoningEffortLabel(geminiEffort[0], true)
+                : reasoningEffortLabel(openAiEffort[0], false));
         row.addView(value, new LinearLayout.LayoutParams(
                 ViewGroup.LayoutParams.WRAP_CONTENT, ViewGroup.LayoutParams.WRAP_CONTENT));
 
@@ -473,38 +639,104 @@ final class LyricsProviderConfigDialog {
         params.topMargin = Dim.dp16;
         section.addView(row, params);
 
-        Utils.runOnBackgroundThread(() -> {
-            final String[] supported = OpenAIClient.fetchReasoningEfforts(
-                    Settings.LYRICS_AI_BASE_URL.get(), Settings.LYRICS_AI_API_TOKEN.get(),
-                    Settings.LYRICS_AI_MODEL.get());
-            if (supported.length == 0) {
-                return;
-            }
-            final String[] efforts = new String[supported.length + 1];
-            efforts[0] = "";
-            System.arraycopy(supported, 0, efforts, 1, supported.length);
-            Utils.runOnMainThread(() -> {
-                final CharSequence[] labels = new CharSequence[efforts.length];
-                for (int i = 0; i < efforts.length; i++) {
-                    labels[i] = reasoningEffortLabel(efforts[i]);
-                }
-                row.setVisibility(View.VISIBLE);
-                row.setOnClickListener(v -> CustomDialogListPreference.createListDialog(context,
-                        str("morphe_music_lyrics_ai_config_reasoning_effort"), labels, efforts,
-                        Settings.LYRICS_AI_REASONING_EFFORT.get(), index -> {
-                            final String chosen = efforts[index];
-                            Settings.LYRICS_AI_REASONING_EFFORT.save(chosen);
-                            value.setText(reasoningEffortLabel(chosen));
-                        }).show());
-            });
-        });
+        row.setOnClickListener(v -> showReasoningPickerDialog(
+                activity, geminiMode[0], modelInput.getText().toString().trim(),
+                geminiMode[0] ? geminiEffort[0] : openAiEffort[0],
+                endpointEfforts[0],
+                chosen -> {
+                    if (geminiMode[0]) {
+                        geminiEffort[0] = chosen;
+                        value.setText(reasoningEffortLabel(chosen, true));
+                    } else {
+                        openAiEffort[0] = chosen;
+                        value.setText(reasoningEffortLabel(chosen, false));
+                    }
+                }));
+
+        return value;
     }
 
-    private static String reasoningEffortLabel(String effort) {
-        if (effort.isEmpty()) {
+    private static void showReasoningPickerDialog(Activity context, boolean isGemini,
+                                                String currentModel, String currentEffort,
+                                                String[] endpointEfforts,
+                                                Consumer<String> onSelected) {
+        final String[] values = isGemini
+                ? GeminiClient.REASONING_EFFORTS
+                : new String[]{"", "low", "medium", "high", "xhigh"};
+        final boolean extraHighSupported = isGemini
+                ? GeminiClient.supportsExtraHigh(currentModel)
+                : OpenAIClient.supportsExtraHigh(currentModel, endpointEfforts);
+
+        final int fg = ThemeUtils.getAppForegroundColor();
+        LinearLayout list = new LinearLayout(context);
+        list.setOrientation(LinearLayout.VERTICAL);
+
+        final CustomDialog[] pickerRef = new CustomDialog[1];
+        for (String val : values) {
+            final boolean isXHigh = "xhigh".equals(val);
+            final boolean enabled = !isXHigh || extraHighSupported;
+            final boolean selected = val.equalsIgnoreCase(currentEffort == null ? "" : currentEffort);
+
+            LinearLayout itemRow = new LinearLayout(context);
+            itemRow.setOrientation(LinearLayout.HORIZONTAL);
+            itemRow.setGravity(Gravity.CENTER_VERTICAL);
+            itemRow.setPadding(Dim.dp12, Dim.dp12, Dim.dp12, Dim.dp12);
+
+            TextView title = new TextView(context);
+            title.setText(reasoningEffortLabel(val, isGemini));
+            title.setTextSize(TypedValue.COMPLEX_UNIT_SP, 15);
+            title.setTextColor(fg);
+            if (!enabled) {
+                title.setAlpha(0.38f);
+            }
+            itemRow.addView(title, new LinearLayout.LayoutParams(
+                    0, ViewGroup.LayoutParams.WRAP_CONTENT, 1f));
+
+            TextView badge = new TextView(context);
+            badge.setTextSize(TypedValue.COMPLEX_UNIT_SP, 14);
+            badge.setTextColor(fg);
+            if (!enabled) {
+                badge.setText("Unavailable");
+                badge.setTextSize(TypedValue.COMPLEX_UNIT_SP, 12);
+                badge.setAlpha(0.38f);
+            } else if (selected) {
+                badge.setText("✓");
+            }
+            itemRow.addView(badge, new LinearLayout.LayoutParams(
+                    ViewGroup.LayoutParams.WRAP_CONTENT, ViewGroup.LayoutParams.WRAP_CONTENT));
+
+            itemRow.setEnabled(enabled);
+            itemRow.setClickable(enabled);
+            if (enabled) {
+                itemRow.setOnClickListener(v -> {
+                    onSelected.accept(val);
+                    if (pickerRef[0] != null) {
+                        pickerRef[0].dismiss();
+                    }
+                });
+            }
+            list.addView(itemRow);
+        }
+
+        pickerRef[0] = new CustomDialog.Builder(context)
+                .setTitle(str("morphe_music_lyrics_ai_config_reasoning_effort"))
+                .addContent(list)
+                .setCancelButton()
+                .show();
+    }
+
+    private static String reasoningEffortLabel(@Nullable String effort, boolean isGemini) {
+        if (isGemini) {
+            return GeminiClient.effortLabel(effort);
+        }
+        if (effort == null || effort.trim().isEmpty()) {
             return str("morphe_music_lyrics_ai_config_reasoning_effort_default");
         }
-        return Character.toUpperCase(effort.charAt(0)) + effort.substring(1);
+        if ("xhigh".equalsIgnoreCase(effort.trim())) {
+            return "Extra High";
+        }
+        String e = effort.trim().toLowerCase(Locale.ROOT);
+        return Character.toUpperCase(e.charAt(0)) + e.substring(1);
     }
 
     static TextView createLabel(Context context, String textKey) {
@@ -520,14 +752,10 @@ final class LyricsProviderConfigDialog {
         return label;
     }
 
-    /** A triangle reads as play for the action button and as a menu for the two drop-downs. */
     private enum Glyph {
-        /** Filled, laid out along the line height so it reads like the app's own play icon. */
         PLAY('▶', 11),
-        /** A small open arrow in the line's upper half, where a drop-down arrow sits. */
         DOWN('▾', 13);
 
-        /** Circles, so they read as icon buttons rather than as one-letter labels. */
         private static final int SIZE_DP = 36;
 
         final char character;
@@ -581,13 +809,11 @@ final class LyricsProviderConfigDialog {
         input.setVerticalScrollBarEnabled(true);
     }
 
-    /** A hint defaults to a fixed gray the dark theme leaves unreadable, so it follows the app. */
     static void setHint(EditText input, String hintKey) {
         input.setHint(str(hintKey));
         input.setHintTextColor((0x99 << 24) | (ThemeUtils.getAppForegroundColor() & 0x00FFFFFF));
     }
 
-    /** A model name input with a button that lists the models the provider offers. */
     static EditText addModelInput(LinearLayout section, String value,
                                   Supplier<List<String>> fetchModels) {
         final Context context = section.getContext();
