@@ -38,7 +38,6 @@ import app.morphe.patches.reddit.misc.version.versionCheckPatch
 import app.morphe.patches.reddit.shared.Constants.COMPATIBILITY_REDDIT
 import app.morphe.util.setExtensionIsPatchIncluded
 import com.android.tools.smali.dexlib2.AccessFlags
-import com.android.tools.smali.dexlib2.Opcode
 import com.android.tools.smali.dexlib2.iface.instruction.NarrowLiteralInstruction
 import com.android.tools.smali.dexlib2.iface.instruction.OneRegisterInstruction
 import com.android.tools.smali.dexlib2.iface.instruction.TwoRegisterInstruction
@@ -186,26 +185,22 @@ val glassNavigationBarPatch = patch(
             }
         }
 
+        // Sliding selection draws on the row of buttons. It needs the button positions,
+        // which are hooked with Label beside icon on 2026.47.0+.
         if (is_2026_47_0_or_greater) {
             BottomNavRowHeightFingerprint.let {
-                it.method.apply {
-                    val heightCallMatch = it.instructionMatches[2]
-                    val moveResultIndex = heightCallMatch.index + 1
-                    val moveResultInstruction = getInstruction(moveResultIndex)
-                    if (moveResultInstruction.opcode != Opcode.MOVE_RESULT_OBJECT) {
-                        throw PatchException("Expected move-result-object after Modifier.height")
-                    }
-                    val register = (moveResultInstruction as OneRegisterInstruction).registerA
+                val heightCallMatch = it.instructionMatches[2]
+                val moveResultMatch = it.instructionMatches[3]
+                val register = moveResultMatch.getInstruction<OneRegisterInstruction>().registerA
 
-                    addInstructionsAtControlFlowLabel(
-                        moveResultIndex + 1,
-                        """
-                            invoke-static/range { v$register .. v$register }, $EXTENSION_CLASS->getBarRowModifier($MODIFIER_INTERFACE)Ljava/lang/Object;
-                            move-result-object v$register
-                            check-cast v$register, ${heightCallMatch.methodReference.returnType}
-                        """
-                    )
-                }
+                it.method.addInstructions(
+                    moveResultMatch.index + 1,
+                    """
+                        invoke-static/range { v$register .. v$register }, $EXTENSION_CLASS->getBarRowModifier($MODIFIER_INTERFACE)Ljava/lang/Object;
+                        move-result-object v$register
+                        check-cast v$register, ${heightCallMatch.methodReference.returnType}
+                    """
+                )
             }
         }
 
@@ -730,6 +725,7 @@ val glassNavigationBarPatch = patch(
                     )
 
                     // Change the widths before the button positions are calculated from them.
+                    // Sliding selection keeps both arrays and reads the positions once they are filled.
                     val itemsRegister = it.instructionMatches[0].instruction.registersUsed[0]
                     val positionsMatch = it.instructionMatches[5]
                     val totalRegister = positionsMatch.instruction.registersUsed[0]
@@ -740,7 +736,7 @@ val glassNavigationBarPatch = patch(
                         it.instructionMatches[4].index + 1,
                         """
                             invoke-static { v$widthsRegister, v$totalRegister, v$itemsRegister }, $EXTENSION_CLASS->setBarItemWidths([IILjava/util/List;)V
-                            invoke-static { v$positionsRegister, v$itemsRegister }, $EXTENSION_CLASS->setBarItemPositions([ILjava/util/List;)V
+                            invoke-static { v$widthsRegister, v$positionsRegister, v$itemsRegister }, $EXTENSION_CLASS->setBarItemPositions([I[ILjava/util/List;)V
                         """
                     )
                 }

@@ -18,16 +18,14 @@ import android.graphics.Paint;
 import android.graphics.Path;
 import android.graphics.Shader;
 
-import androidx.annotation.Nullable;
-
 import java.util.Random;
 
 import app.morphe.extension.reddit.settings.Settings;
-import app.morphe.extension.shared.Logger;
 import app.morphe.extension.shared.settings.preference.SeekBarPreference;
 
 /**
- * Surface shine, bottom shade, diagonal rim and acrylic grain of the glass shapes.
+ * Shine and grain of the glass shapes: a glow inside the top, a shade inside the bottom,
+ * a rim of light that is brightest at two opposite corners, and fine noise.
  */
 final class GlassNavigationBarShine {
 
@@ -38,7 +36,16 @@ final class GlassNavigationBarShine {
             ? SeekBarPreference.clampToRange(Settings.GLASS_NAVIGATION_BAR_GRAIN)
             : 0;
 
+    static final boolean SHINE_ENABLED = SHINE_PERCENT > 0;
+    private static final boolean GRAIN_ENABLED = GRAIN_PERCENT > 0;
+
+    /**
+     * Size of the repeated noise tile, in pixels.
+     */
     private static final int GRAIN_SIZE = 64;
+    /**
+     * Fixed seed, so the noise is the same every time.
+     */
     private static final long GRAIN_SEED = 0x6C617373L;
     private static final float GRAIN_MAX_ALPHA = 0.06f;
 
@@ -55,172 +62,134 @@ final class GlassNavigationBarShine {
     private static final float RIM_END_ALPHA_LIGHT = 0.40f;
     private static final float[] RIM_POSITIONS = {0f, 0.5f, 1f};
 
+    private static final int WHITE_RGB = 0xFFFFFF;
+
+    /**
+     * The gradients are made for a unit square, and are scaled to each shape.
+     */
+    private static final Shader TOP_GLOW_DARK = createVerticalGradient(0, 0.5f,
+            whiteWithAlpha(TOP_GLOW_ALPHA_DARK), 0x00FFFFFF);
+    private static final Shader TOP_GLOW_LIGHT = createVerticalGradient(0, 0.5f,
+            whiteWithAlpha(TOP_GLOW_ALPHA_LIGHT), 0x00FFFFFF);
+    private static final Shader BOTTOM_SHADE_DARK = createVerticalGradient(0.6f, 1,
+            0, blackWithAlpha(BOTTOM_SHADE_ALPHA_DARK));
+    private static final Shader BOTTOM_SHADE_LIGHT = createVerticalGradient(0.6f, 1,
+            0, blackWithAlpha(BOTTOM_SHADE_ALPHA_LIGHT));
+    private static final Shader RIM_DARK = createRimGradient(RIM_START_ALPHA_DARK, RIM_END_ALPHA_DARK);
+    private static final Shader RIM_LIGHT = createRimGradient(RIM_START_ALPHA_LIGHT, RIM_END_ALPHA_LIGHT);
+
+    private static final Paint FILL_PAINT = new Paint(Paint.ANTI_ALIAS_FLAG);
+    private static final Paint RIM_PAINT = new Paint(Paint.ANTI_ALIAS_FLAG);
+    private static final Paint GRAIN_PAINT = new Paint(Paint.ANTI_ALIAS_FLAG);
+
     private static final Path CLIP_PATH = new Path();
     private static final Matrix SHADER_MATRIX = new Matrix();
 
-    @Nullable
-    private static Paint grainPaint;
+    static {
+        RIM_PAINT.setStyle(Paint.Style.STROKE);
+        RIM_PAINT.setStrokeWidth((RIM_BASE_WIDTH_DP + RIM_EXTRA_WIDTH_DP * SHINE_PERCENT / 100)
+                * getDensity());
 
-    @Nullable
-    private static Paint topGlowPaint;
-    @Nullable
-    private static LinearGradient topGlowShader;
-    private static int cachedGlowColor;
-
-    @Nullable
-    private static Paint bottomShadePaint;
-    @Nullable
-    private static LinearGradient bottomShadeShader;
-    private static int cachedShadeColor;
-
-    @Nullable
-    private static Paint rimPaint;
-    @Nullable
-    private static LinearGradient rimShader;
-    private static int cachedRimStart;
-    private static int cachedRimEnd;
+        if (GRAIN_ENABLED) {
+            final int[] pixels = new int[GRAIN_SIZE * GRAIN_SIZE];
+            final Random random = new Random(GRAIN_SEED);
+            for (int i = 0; i < pixels.length; i++) {
+                pixels[i] = random.nextBoolean() ? 0xFFFFFFFF : 0xFF000000;
+            }
+            final Bitmap bitmap = Bitmap.createBitmap(pixels, GRAIN_SIZE, GRAIN_SIZE, Bitmap.Config.ARGB_8888);
+            GRAIN_PAINT.setShader(new BitmapShader(bitmap, Shader.TileMode.REPEAT, Shader.TileMode.REPEAT));
+            GRAIN_PAINT.setAlpha(Math.round(GRAIN_MAX_ALPHA * GRAIN_PERCENT / 100 * 255));
+        }
+    }
 
     private GlassNavigationBarShine() {
     }
 
-    static boolean isShineEnabled() {
-        return SHINE_PERCENT > 0;
+    /**
+     * @param alpha Alpha at a shine of 100%.
+     */
+    private static int whiteWithAlpha(float alpha) {
+        return (Math.round(alpha * SHINE_PERCENT / 100 * 255) << 24) | WHITE_RGB;
     }
 
     /**
-     * Draws grain and inner top/bottom lighting inside a glass shape.
+     * @param alpha Alpha at a shine of 100%.
+     */
+    private static int blackWithAlpha(float alpha) {
+        return Math.round(alpha * SHINE_PERCENT / 100 * 255) << 24;
+    }
+
+    private static Shader createVerticalGradient(float startY, float endY, int startColor, int endColor) {
+        return new LinearGradient(0, startY, 0, endY, startColor, endColor, Shader.TileMode.CLAMP);
+    }
+
+    /**
+     * Diagonal from the top left to the bottom right, with no light in the middle.
+     */
+    private static Shader createRimGradient(float startAlpha, float endAlpha) {
+        return new LinearGradient(
+                0, 0, 1, 1,
+                new int[]{whiteWithAlpha(startAlpha), 0x00FFFFFF, whiteWithAlpha(endAlpha)},
+                RIM_POSITIONS,
+                Shader.TileMode.CLAMP
+        );
+    }
+
+    /**
+     * Draws the grain and the glow and shade inside a glass shape.
      */
     static void drawSurface(Canvas canvas, float left, float top, float width, float height,
                             float radius, boolean dark) {
-        if ((GRAIN_PERCENT == 0 && SHINE_PERCENT == 0) || width <= 0 || height <= 0) {
+        if ((!GRAIN_ENABLED && !SHINE_ENABLED) || width <= 0 || height <= 0) {
             return;
         }
 
-        try {
-            CLIP_PATH.rewind();
-            CLIP_PATH.addRoundRect(left, top, left + width, top + height,
-                    radius, radius, Path.Direction.CW);
+        CLIP_PATH.rewind();
+        CLIP_PATH.addRoundRect(left, top, left + width, top + height,
+                radius, radius, Path.Direction.CW);
 
-            final int saveCount = canvas.save();
-            try {
-                canvas.clipPath(CLIP_PATH);
-                if (GRAIN_PERCENT > 0) {
-                    drawGrain(canvas, left, top, width, height);
-                }
-                if (SHINE_PERCENT > 0) {
-                    drawInnerLight(canvas, left, top, width, height, dark);
-                }
-            } finally {
-                canvas.restoreToCount(saveCount);
-            }
-        } catch (Exception ex) {
-            Logger.printException(() -> "drawSurface failure", ex);
+        final int saveCount = canvas.save();
+        canvas.clipPath(CLIP_PATH);
+        if (GRAIN_ENABLED) {
+            canvas.drawRect(left, top, left + width, top + height, GRAIN_PAINT);
         }
+        if (SHINE_ENABLED) {
+            fillGradient(canvas, dark ? TOP_GLOW_DARK : TOP_GLOW_LIGHT, left, top, width, height);
+            fillGradient(canvas, dark ? BOTTOM_SHADE_DARK : BOTTOM_SHADE_LIGHT, left, top, width, height);
+        }
+        canvas.restoreToCount(saveCount);
     }
 
     /**
-     * Draws a diagonal light rim stroke inside a glass shape.
+     * Draws the rim of light inside the edge of a glass shape.
      */
     static void drawRim(Canvas canvas, float left, float top, float width, float height,
                         float radius, boolean dark) {
-        if (SHINE_PERCENT == 0 || width <= 0 || height <= 0) {
+        final float inset = RIM_PAINT.getStrokeWidth() / 2;
+        if (!SHINE_ENABLED || width <= 2 * inset || height <= 2 * inset) {
             return;
         }
 
-        try {
-            final float shine = SHINE_PERCENT / 100f;
-            final float strokeWidth = (RIM_BASE_WIDTH_DP + RIM_EXTRA_WIDTH_DP * shine) * getDensity();
-            if (rimPaint == null) {
-                rimPaint = new Paint(Paint.ANTI_ALIAS_FLAG);
-                rimPaint.setStyle(Paint.Style.STROKE);
-            }
-            rimPaint.setStrokeWidth(strokeWidth);
-
-            final int startColor = (Math.round((dark ? RIM_START_ALPHA_DARK : RIM_START_ALPHA_LIGHT) * shine * 255f) << 24)
-                    | 0xFFFFFF;
-            final int endColor = (Math.round((dark ? RIM_END_ALPHA_DARK : RIM_END_ALPHA_LIGHT) * shine * 255f) << 24)
-                    | 0xFFFFFF;
-            if (rimShader == null || cachedRimStart != startColor || cachedRimEnd != endColor) {
-                rimShader = new LinearGradient(
-                        0f, 0f, 1f, 1f,
-                        new int[] {startColor, 0x00FFFFFF, endColor},
-                        RIM_POSITIONS,
-                        Shader.TileMode.CLAMP
-                );
-                rimPaint.setShader(rimShader);
-                cachedRimStart = startColor;
-                cachedRimEnd = endColor;
-            }
-
-            SHADER_MATRIX.reset();
-            SHADER_MATRIX.setScale(width, height);
-            SHADER_MATRIX.postTranslate(left, top);
-            rimShader.setLocalMatrix(SHADER_MATRIX);
-
-            final float halfStroke = strokeWidth / 2f;
-            final float rLeft = left + halfStroke;
-            final float rTop = top + halfStroke;
-            final float rRight = left + width - halfStroke;
-            final float rBottom = top + height - halfStroke;
-            if (rRight > rLeft && rBottom > rTop) {
-                final float rRadius = Math.max(0f, radius - halfStroke);
-                canvas.drawRoundRect(rLeft, rTop, rRight, rBottom, rRadius, rRadius, rimPaint);
-            }
-        } catch (Exception ex) {
-            Logger.printException(() -> "drawRim failure", ex);
-        }
+        setGradient(RIM_PAINT, dark ? RIM_DARK : RIM_LIGHT, left, top, width, height);
+        final float rimRadius = Math.max(0, radius - inset);
+        canvas.drawRoundRect(left + inset, top + inset, left + width - inset, top + height - inset,
+                rimRadius, rimRadius, RIM_PAINT);
     }
 
-    private static void drawGrain(Canvas canvas, float left, float top, float width, float height) {
-        if (grainPaint == null) {
-            int[] pixels = new int[GRAIN_SIZE * GRAIN_SIZE];
-            Random rng = new Random(GRAIN_SEED);
-            for (int i = 0; i < pixels.length; i++) {
-                pixels[i] = rng.nextBoolean() ? 0xFFFFFFFF : 0xFF000000;
-            }
-            Bitmap bitmap = Bitmap.createBitmap(pixels, GRAIN_SIZE, GRAIN_SIZE, Bitmap.Config.ARGB_8888);
-            grainPaint = new Paint(Paint.ANTI_ALIAS_FLAG);
-            grainPaint.setStyle(Paint.Style.FILL);
-            grainPaint.setShader(new BitmapShader(bitmap, Shader.TileMode.REPEAT, Shader.TileMode.REPEAT));
-            grainPaint.setAlpha(Math.round(GRAIN_MAX_ALPHA * (GRAIN_PERCENT / 100f) * 255f));
-        }
-
-        canvas.drawRect(left, top, left + width, top + height, grainPaint);
+    private static void fillGradient(Canvas canvas, Shader shader, float left, float top,
+                                     float width, float height) {
+        setGradient(FILL_PAINT, shader, left, top, width, height);
+        canvas.drawRect(left, top, left + width, top + height, FILL_PAINT);
     }
 
-    private static void drawInnerLight(Canvas canvas, float left, float top, float width,
-                                       float height, boolean dark) {
-        final float shine = SHINE_PERCENT / 100f;
-        SHADER_MATRIX.reset();
+    /**
+     * Sets a unit square gradient to a paint, scaled to a shape.
+     */
+    private static void setGradient(Paint paint, Shader shader, float left, float top,
+                                    float width, float height) {
         SHADER_MATRIX.setScale(width, height);
         SHADER_MATRIX.postTranslate(left, top);
-
-        final int topAlpha = Math.round((dark ? TOP_GLOW_ALPHA_DARK : TOP_GLOW_ALPHA_LIGHT) * shine * 255f);
-        final int topColor = (topAlpha << 24) | 0xFFFFFF;
-        if (topGlowPaint == null) {
-            topGlowPaint = new Paint(Paint.ANTI_ALIAS_FLAG);
-            topGlowPaint.setStyle(Paint.Style.FILL);
-        }
-        if (topGlowShader == null || cachedGlowColor != topColor) {
-            topGlowShader = new LinearGradient(0f, 0f, 0f, 0.5f, topColor, 0x00FFFFFF, Shader.TileMode.CLAMP);
-            topGlowPaint.setShader(topGlowShader);
-            cachedGlowColor = topColor;
-        }
-        topGlowShader.setLocalMatrix(SHADER_MATRIX);
-        canvas.drawRect(left, top, left + width, top + height, topGlowPaint);
-
-        final int bottomAlpha = Math.round((dark ? BOTTOM_SHADE_ALPHA_DARK : BOTTOM_SHADE_ALPHA_LIGHT) * shine * 255f);
-        final int bottomColor = bottomAlpha << 24;
-        if (bottomShadePaint == null) {
-            bottomShadePaint = new Paint(Paint.ANTI_ALIAS_FLAG);
-            bottomShadePaint.setStyle(Paint.Style.FILL);
-        }
-        if (bottomShadeShader == null || cachedShadeColor != bottomColor) {
-            bottomShadeShader = new LinearGradient(0f, 0.6f, 0f, 1f, 0x00000000, bottomColor, Shader.TileMode.CLAMP);
-            bottomShadePaint.setShader(bottomShadeShader);
-            cachedShadeColor = bottomColor;
-        }
-        bottomShadeShader.setLocalMatrix(SHADER_MATRIX);
-        canvas.drawRect(left, top, left + width, top + height, bottomShadePaint);
+        shader.setLocalMatrix(SHADER_MATRIX);
+        paint.setShader(shader);
     }
 }

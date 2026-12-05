@@ -125,12 +125,16 @@ final class GlassNavigationBarEdge {
         drawSurfaceAndEdge(canvas, left, top, width, height, radius, dark, false);
     }
 
+    /**
+     * @param clearEdge If clear glass has a light edge.
+     */
     private static void drawSurfaceAndEdge(Canvas canvas, float left, float top, float width,
                                            float height, float radius, boolean dark,
-                                           boolean frostedClearEdge) {
+                                           boolean clearEdge) {
         GlassNavigationBarShine.drawSurface(canvas, left, top, width, height, radius, dark);
 
-        if (GlassNavigationBarShine.isShineEnabled()) {
+        // The rim replaces the light edge.
+        if (GlassNavigationBarShine.SHINE_ENABLED) {
             GlassNavigationBarShine.drawRim(canvas, left, top, width, height, radius, dark);
             if (STRENGTH != GlassStrength.CLEAR) {
                 drawHairline(canvas, left, top, width, height, radius, dark);
@@ -141,7 +145,7 @@ final class GlassNavigationBarEdge {
         if (STRENGTH != GlassStrength.CLEAR) {
             drawLightEdge(canvas, left, top, width, height, radius, dark);
             drawHairline(canvas, left, top, width, height, radius, dark);
-        } else if (frostedClearEdge) {
+        } else if (clearEdge) {
             drawLightEdge(canvas, left, top, width, height, radius, dark);
         }
     }

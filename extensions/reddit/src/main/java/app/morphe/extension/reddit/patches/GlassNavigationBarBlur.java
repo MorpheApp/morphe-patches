@@ -24,7 +24,6 @@ import android.os.Build;
 
 import androidx.annotation.ChecksSdkIntAtLeast;
 import androidx.annotation.ColorInt;
-import androidx.annotation.Nullable;
 import androidx.annotation.RequiresApi;
 
 import app.morphe.extension.reddit.settings.Settings;
@@ -123,17 +122,17 @@ final class GlassNavigationBarBlur {
      * A blur alone makes the colors dull and gray.
      */
     private static final float SATURATION = 1.4f;
-    private static final float READABILITY_STRENGTH = 0.45f;
 
+    /**
+     * How far the page colors move toward black or white at a readability of 100%.
+     */
+    private static final float MAX_READABILITY = 0.45f;
     private static final int READABILITY_PERCENT =
             SeekBarPreference.clampToRange(Settings.GLASS_NAVIGATION_BAR_READABILITY);
-    private static final int REFRACTION_PERCENT =
-            SeekBarPreference.clampToRange(Settings.GLASS_NAVIGATION_BAR_REFRACTION);
 
     @ChecksSdkIntAtLeast(api = Build.VERSION_CODES.TIRAMISU)
-    static final boolean REFRACTION_ENABLED = Build.VERSION.SDK_INT >= Build.VERSION_CODES.TIRAMISU
-            && GlassNavigationBarPatch.FROSTED_ENABLED
-            && REFRACTION_PERCENT > 0;
+    private static final boolean REFRACTION_ENABLED = Build.VERSION.SDK_INT >= Build.VERSION_CODES.TIRAMISU
+            && SeekBarPreference.clampToRange(Settings.GLASS_NAVIGATION_BAR_REFRACTION) > 0;
 
     private static final RenderNode PAGE_NODE = new RenderNode("morphe_glass_page");
     private static final RenderNode FEED_NODE = new RenderNode("morphe_glass_feed");
@@ -181,11 +180,12 @@ final class GlassNavigationBarBlur {
 
     private static boolean feedRecorded;
     private static boolean topBarRecorded;
+
+    /**
+     * Effects for light and dark glass, which differ only with readability.
+     */
+    private static final RenderEffect LIGHT_EFFECT, DARK_EFFECT;
     private static boolean effectDark;
-    @Nullable
-    private static RenderEffect lightEffect;
-    @Nullable
-    private static RenderEffect darkEffect;
 
     static {
         // Same as without the render node.
@@ -194,52 +194,51 @@ final class GlassNavigationBarBlur {
 
         final float density = getDensity();
         BLUR_RADIUS = GlassNavigationBarPatch.BLUR_PERCENT * MAX_BLUR_RADIUS_DP * density / 100;
+        // Refraction shows the page from a little outside the shape near its edges.
         BLUR_MARGIN = (int) Math.ceil(BLUR_RADIUS)
                 + (REFRACTION_ENABLED ? GlassNavigationBarRefraction.getMarginPx() : 0);
 
+        LIGHT_EFFECT = createRenderEffect(false);
+        DARK_EFFECT = READABILITY_PERCENT > 0 ? createRenderEffect(true) : LIGHT_EFFECT;
         effectDark = GlassNavigationBarPatch.isGlassDark();
-        RenderEffect effect = getEffect(effectDark);
+        setRenderEffect(getEffect());
+    }
+
+    private static RenderEffect getEffect() {
+        return effectDark ? DARK_EFFECT : LIGHT_EFFECT;
+    }
+
+    private static void setRenderEffect(RenderEffect effect) {
         BLUR_NODE.setRenderEffect(effect);
         BUTTON_BLUR_NODE.setRenderEffect(effect);
         TOP_BAR_BLUR_NODE.setRenderEffect(effect);
     }
 
-    private static RenderEffect getEffect(boolean dark) {
-        if (dark) {
-            if (darkEffect == null) {
-                darkEffect = createRenderEffect(true);
-            }
-            return darkEffect;
-        }
-        if (lightEffect == null) {
-            lightEffect = createRenderEffect(false);
-        }
-        return lightEffect;
-    }
-
+    /**
+     * Uses the effect for the current glass color, if it differs between light and dark.
+     */
     private static void updateEffect() {
-        if (READABILITY_PERCENT == 0) {
-            return;
+        if (READABILITY_PERCENT > 0) {
+            final boolean dark = GlassNavigationBarPatch.isGlassDark();
+            if (effectDark != dark) {
+                effectDark = dark;
+                setRenderEffect(getEffect());
+            }
         }
-        final boolean dark = GlassNavigationBarPatch.isGlassDark();
-        if (dark == effectDark) {
-            return;
-        }
-        effectDark = dark;
-        RenderEffect effect = getEffect(dark);
-        BLUR_NODE.setRenderEffect(effect);
-        BUTTON_BLUR_NODE.setRenderEffect(effect);
-        TOP_BAR_BLUR_NODE.setRenderEffect(effect);
     }
 
+    /**
+     * @param dark If the glass is dark. With readability, the page colors move toward
+     *             black behind dark glass and toward white behind light glass.
+     */
     private static RenderEffect createRenderEffect(boolean dark) {
         ColorMatrix colors = new ColorMatrix();
         colors.setSaturation(SATURATION);
         if (READABILITY_PERCENT > 0) {
-            final float k = READABILITY_PERCENT / 100f * READABILITY_STRENGTH;
-            final float scale = 1 - k;
-            final float offset = dark ? 0 : 255 * k;
-            colors.postConcat(new ColorMatrix(new float[] {
+            final float amount = READABILITY_PERCENT * MAX_READABILITY / 100;
+            final float scale = 1 - amount;
+            final float offset = dark ? 0 : 255 * amount;
+            colors.postConcat(new ColorMatrix(new float[]{
                     scale, 0, 0, 0, offset,
                     0, scale, 0, 0, offset,
                     0, 0, scale, 0, offset,

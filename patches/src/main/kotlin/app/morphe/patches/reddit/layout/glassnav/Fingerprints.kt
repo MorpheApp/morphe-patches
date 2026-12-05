@@ -60,7 +60,8 @@ internal object BottomNavRowHeightFingerprint : Fingerprint(
             parameters = listOf("L", "F"),
             returnType = "L",
             location = MatchAfterWithin(5)
-        )
+        ),
+        opcode(Opcode.MOVE_RESULT_OBJECT, MatchAfterImmediately())
     )
 )
 

@@ -198,7 +198,7 @@ public final class GlassNavigationBarPatch {
         public Object invoke(ContentDrawScope scope) {
             try {
                 if (isBarPillActive()) {
-                    if (!GlassNavigationBarSlidingPill.isReady()) {
+                    if (!SLIDING_SELECTION || !GlassNavigationBarSlidingPill.isDrawn()) {
                         drawNavPill(scope);
                     }
                 } else {
@@ -310,7 +310,7 @@ public final class GlassNavigationBarPatch {
     /**
      * Corner radius if the ends are not round.
      */
-    static final float CORNER_RADIUS_DP = 18;
+    private static final float CORNER_RADIUS_DP = 18;
 
     /**
      * Height of the row of buttons. The bar also covers the system navigation bar below it.
@@ -318,7 +318,7 @@ public final class GlassNavigationBarPatch {
     private static final float BAR_ROW_HEIGHT_DP = 50;
     private static final float BAR_CAPSULE_HEIGHT_DP = 60;
     private static final float BAR_CAPSULE_INSET_DP = 20;
-    static final float BAR_PILL_INSET_DP = 6;
+    private static final float BAR_PILL_INSET_DP = 6;
     /**
      * Room kept above a bottom bar button, where Reddit draws the top of the notification badge.
      */
@@ -386,6 +386,9 @@ public final class GlassNavigationBarPatch {
     private static final boolean LABEL_BESIDE_ICON = SELECTED_LABEL_ONLY
             && isLabelBesideIconSupported()
             && Settings.GLASS_NAVIGATION_BAR_LABEL_BESIDE_ICON.get();
+    /**
+     * Needs the button positions, which are hooked with label beside icon.
+     */
     private static final boolean SLIDING_SELECTION = GLASS_ENABLED
             && isLabelBesideIconSupported()
             && Settings.GLASS_NAVIGATION_BAR_SLIDING_SELECTION.get();
@@ -684,7 +687,7 @@ public final class GlassNavigationBarPatch {
         }
 
         try {
-            GlassNavigationBarSlidingPill.onSelected(label.patch_getLabel());
+            GlassNavigationBarSlidingPill.setSelected(label.patch_getLabel());
         } catch (Exception ex) {
             Logger.printException(() -> "onBarButton failure", ex);
         }
@@ -811,9 +814,6 @@ public final class GlassNavigationBarPatch {
      * @param items  Tab items of the bottom bar.
      */
     public static void setBarItemWidths(int[] widths, int total, List<?> items) {
-        if (SLIDING_SELECTION) {
-            GlassNavigationBarSlidingPill.setWidths(widths);
-        }
         barItemWidths = null;
         measuringBar = null;
 
@@ -890,18 +890,13 @@ public final class GlassNavigationBarPatch {
     /**
      * Injection point.
      *
-     * @param positions X position of each bottom bar button in the row, filled after this call.
+     * @param widths    Width of each bottom bar button, in pixels.
+     * @param positions Position of each bottom bar button in the row, filled after this call.
      * @param items     Tab items of the bottom bar.
      */
-    public static void setBarItemPositions(int[] positions, List<?> items) {
-        if (!SLIDING_SELECTION) {
-            return;
-        }
-
-        try {
-            GlassNavigationBarSlidingPill.onRowLayout(positions, items);
-        } catch (Exception ex) {
-            Logger.printException(() -> "setBarItemPositions failure", ex);
+    public static void setBarItemPositions(int[] widths, int[] positions, List<?> items) {
+        if (SLIDING_SELECTION) {
+            GlassNavigationBarSlidingPill.setRow(widths, positions, items);
         }
     }
 
@@ -1418,33 +1413,38 @@ public final class GlassNavigationBarPatch {
         return (BAR_ROW_HEIGHT_DP + BAR_ROW_EXTRA_HEIGHT_DP) * density;
     }
 
-    static float getBarCapsuleHeightPx(float density) {
+    private static float getBarCapsuleHeightPx(float density) {
         return BAR_CAPSULE_HEIGHT_DP * density * HEIGHT_PERCENT / 100;
     }
 
     private static void drawNavPill(ContentDrawScope scope) {
         final long size = scope.patch_getSize();
-        final float width = unpackFirst(size);
-        final float height = unpackSecond(size);
-        if (width <= 0 || height <= 0) {
-            return;
+        if (unpackSecond(size) > 0) {
+            drawBarPill(scope, 0, unpackFirst(size));
         }
+    }
 
+    /**
+     * Draws the pill of a bottom bar button.
+     *
+     * @param buttonLeft  Left of the button in the scope, in pixels.
+     * @param buttonWidth Width of the button, in pixels.
+     */
+    static void drawBarPill(ContentDrawScope scope, float buttonLeft, float buttonWidth) {
         final float density = getDensity();
         final float inset = BAR_PILL_INSET_DP * density;
-        final float pillWidth = width - 2 * inset;
+        final float pillWidth = buttonWidth - 2 * inset;
         final float pillHeight = getBarCapsuleHeightPx(density) - 2 * inset;
         if (pillWidth <= 0 || pillHeight <= 0) {
             return;
         }
 
-        final float left = (width - pillWidth) / 2;
         final float top = (getBarRowHeightPx(density) - pillHeight) / 2;
         final float radius = Settings.GLASS_NAVIGATION_BAR_ROUND_ENDS.get()
                 ? pillHeight / 2
                 : (CORNER_RADIUS_DP - BAR_PILL_INSET_DP) * density;
 
-        drawPill(scope, left, top, pillWidth, pillHeight, radius);
+        drawPill(scope, buttonLeft + inset, top, pillWidth, pillHeight, radius);
     }
 
     private static void drawRailPill(ContentDrawScope scope) {
