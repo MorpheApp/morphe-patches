@@ -1,0 +1,498 @@
+/*
+ * Copyright 2026 Morphe.
+ * https://github.com/MorpheApp/morphe-patches
+ *
+ * See the included NOTICE file for GPLv3 Section 7 terms that apply to this code.
+ */
+
+package app.morphe.extension.assistant;
+
+import static app.morphe.extension.shared.StringRef.str;
+
+import android.preference.ListPreference;
+import android.preference.Preference;
+import android.preference.TwoStatePreference;
+
+import java.util.ArrayList;
+import java.util.Collections;
+import java.util.HashMap;
+import java.util.HashSet;
+import java.util.LinkedHashMap;
+import java.util.List;
+import java.util.Map;
+import java.util.Set;
+
+import app.morphe.extension.shared.ResourceUtils;
+import app.morphe.extension.shared.settings.IntegerSetting;
+import app.morphe.extension.shared.settings.Setting;
+import app.morphe.extension.shared.settings.preference.NewIndicatorSpan;
+import app.morphe.extension.shared.settings.preference.SeekBarPreference;
+import app.morphe.extension.shared.settings.preference.SeekBarPreference.SeekBarConfig;
+import app.morphe.extension.shared.settings.search.BaseSearchResultItem;
+import app.morphe.extension.shared.settings.search.BaseSearchResultItem.PreferenceSearchItem;
+import app.morphe.extension.shared.settings.search.BaseSearchViewController;
+
+@SuppressWarnings("deprecation")
+final class AssistantCatalog {
+    private static final int MAX_PAGE_MAP_CHARS = 6000;
+
+    static final class SettingEntry {
+        final PreferenceSearchItem searchItem;
+        final String key;
+        final String title;
+        final String summary;
+        final String allSummaryText;
+        final String pageId;
+        final String groupId;
+        final String pagePath;
+        final Set<String> screenKeys;
+        final String[] choiceLabels;
+        final String currentValue;
+        final String optionsText;
+        final String parentKey;
+        final String how;
+        String parentTitle;
+
+        SettingEntry(
+                PreferenceSearchItem searchItem,
+                String key,
+                String title,
+                String summary,
+                String allSummaryText,
+                String pageId,
+                String groupId,
+                String pagePath,
+                Set<String> screenKeys,
+                String[] choiceLabels,
+                String currentValue,
+                String optionsText,
+                String parentKey,
+                String how) {
+            this.searchItem = searchItem;
+            this.key = key;
+            this.title = title;
+            this.summary = summary;
+            this.allSummaryText = allSummaryText;
+            this.pageId = pageId;
+            this.groupId = groupId;
+            this.pagePath = pagePath;
+            this.screenKeys = screenKeys;
+            this.choiceLabels = choiceLabels;
+            this.currentValue = currentValue;
+            this.optionsText = optionsText;
+            this.parentKey = parentKey;
+            this.how = how;
+        }
+
+        boolean matchesScreenKeys(Set<String> targetKeys) {
+            if (targetKeys == null || targetKeys.isEmpty()) {
+                return false;
+            }
+            for (String screenKey : screenKeys) {
+                if (targetKeys.contains(screenKey)) {
+                    return true;
+                }
+            }
+            return false;
+        }
+    }
+
+    private AssistantCatalog() {
+    }
+
+    static List<SettingEntry> loadEntries(SettingsAssistantHost host) {
+        BaseSearchViewController controller = host.getSearchController();
+        if (controller == null) {
+            return Collections.emptyList();
+        }
+        List<BaseSearchResultItem> items = controller.getSearchItems();
+        if (items.isEmpty()) {
+            return Collections.emptyList();
+        }
+
+        List<SettingEntry> entries = new ArrayList<>();
+        Map<String, SettingEntry> byKey = new HashMap<>();
+        Set<String> seenKeys = new HashSet<>();
+
+        for (BaseSearchResultItem item : items) {
+            if (!(item instanceof PreferenceSearchItem prefItem)) {
+                continue;
+            }
+            Preference pref = prefItem.preference;
+            if (pref == null) {
+                continue;
+            }
+            String key = pref.getKey();
+            if (key == null || key.isEmpty() || "no_results_placeholder".equals(key)) {
+                continue;
+            }
+            Setting<?> setting = Setting.getSettingFromPath(key);
+            // Keep dependent settings whose parent is off so users can find and enable them.
+            if (!pref.isEnabled() && (setting == null || setting.getParentSettings().isEmpty())) {
+                continue;
+            }
+            CharSequence rawTitle = NewIndicatorSpan.removeFrom(pref.getTitle());
+            String title = rawTitle != null ? rawTitle.toString().trim() : "";
+            if (title.isEmpty() || !seenKeys.add(key)) {
+                continue;
+            }
+
+            SettingEntry entry = buildEntry(prefItem, pref, key, title, setting);
+            entries.add(entry);
+            byKey.put(key, entry);
+        }
+
+        for (SettingEntry entry : entries) {
+            if (entry.parentKey != null) {
+                SettingEntry parent = byKey.get(entry.parentKey);
+                if (parent != null) {
+                    entry.parentTitle = parent.title;
+                } else {
+                    entry.parentTitle = optionalString(entry.parentKey + "_title");
+                }
+            }
+        }
+
+        return entries;
+    }
+
+    private static SettingEntry buildEntry(
+            PreferenceSearchItem prefItem,
+            Preference pref,
+            String key,
+            String title,
+            Setting<?> setting) {
+        String summary = resolveCurrentSummary(pref);
+        String allSummaryText = resolveAllSummaryText(pref, summary);
+
+        List<String> navKeys = prefItem.getNavigationKeys();
+        String navPath = prefItem.getNavigationPath();
+        String pagePath = navPath != null ? navPath.trim() : "";
+        String pageId = !navKeys.isEmpty() ? navKeys.get(navKeys.size() - 1) : "root";
+
+        String groupId = null;
+        if (!pagePath.isEmpty()) {
+            String[] segments = pagePath.split(" > ");
+            if (segments.length > navKeys.size()) {
+                String sectionTitle = sanitizeField(segments[segments.length - 1]);
+                if (!sectionTitle.isEmpty()) {
+                    groupId = pageId + "/" + sectionTitle;
+                }
+            }
+        }
+
+        Set<String> screenKeys = new HashSet<>(navKeys);
+        String[] choiceLabels = null;
+        String optionsText = "";
+        String currentValue = "";
+
+        if (pref instanceof TwoStatePreference twoState) {
+            currentValue = twoState.isChecked() ? "on" : "off";
+        } else if (pref instanceof SeekBarPreference && setting instanceof IntegerSetting intSetting) {
+            SeekBarConfig config = SeekBarPreference.configFor(intSetting);
+            if (config != null) {
+                currentValue = SeekBarPreference.formatLabel(intSetting.get(), config);
+                if (config.divisor() == 1 && config.minLabel() == null && config.maxLabel() == null) {
+                    optionsText = config.min() + "\u2013" + config.max() + sanitizeField(config.unit());
+                } else {
+                    optionsText = sanitizeField(SeekBarPreference.formatLabel(config.min(), config))
+                            + "\u2013"
+                            + sanitizeField(SeekBarPreference.formatLabel(config.max(), config));
+                }
+            }
+        } else if (pref instanceof ListPreference listPref) {
+            CharSequence[] rawChoices = listPref.getEntries();
+            if (rawChoices != null && rawChoices.length > 0) {
+                List<String> labels = new ArrayList<>(rawChoices.length);
+                for (CharSequence rawChoice : rawChoices) {
+                    String cleaned = sanitizeField(rawChoice != null ? rawChoice.toString() : "");
+                    if (!cleaned.isEmpty()) {
+                        labels.add(cleaned);
+                    }
+                }
+                choiceLabels = labels.toArray(new String[0]);
+                optionsText = String.join(", ", labels);
+            }
+            CharSequence currentEntry = listPref.getEntry();
+            currentValue = currentEntry != null ? currentEntry.toString() : "";
+        }
+
+        String parentKey = null;
+        if (setting != null) {
+            List<Setting<?>> parents = setting.getParentSettings();
+            if (!parents.isEmpty()) {
+                parentKey = parents.get(0).key;
+            }
+        }
+
+        String how = optionalString(key + "_how");
+
+        return new SettingEntry(
+                prefItem,
+                key,
+                title,
+                summary,
+                allSummaryText,
+                pageId,
+                groupId,
+                pagePath,
+                screenKeys,
+                choiceLabels,
+                currentValue,
+                optionsText,
+                parentKey,
+                how);
+    }
+
+    private static String resolveCurrentSummary(Preference pref) {
+        if (pref instanceof TwoStatePreference twoState) {
+            CharSequence stateSummary = twoState.isChecked()
+                    ? twoState.getSummaryOn()
+                    : twoState.getSummaryOff();
+            if (stateSummary != null && stateSummary.length() > 0) {
+                return stateSummary.toString();
+            }
+        }
+        CharSequence summary = pref.getSummary();
+        return summary != null ? summary.toString() : "";
+    }
+
+    private static String resolveAllSummaryText(Preference pref, String currentSummary) {
+        if (!(pref instanceof TwoStatePreference twoState)) {
+            return currentSummary;
+        }
+        StringBuilder sb = new StringBuilder();
+        appendDistinctLine(sb, currentSummary);
+        if (twoState.getSummaryOn() != null) {
+            appendDistinctLine(sb, twoState.getSummaryOn().toString());
+        }
+        if (twoState.getSummaryOff() != null) {
+            appendDistinctLine(sb, twoState.getSummaryOff().toString());
+        }
+        if (pref.getSummary() != null) {
+            appendDistinctLine(sb, pref.getSummary().toString());
+        }
+        return sb.toString();
+    }
+
+    private static void appendDistinctLine(StringBuilder sb, String text) {
+        if (text == null || text.isEmpty()) {
+            return;
+        }
+        if (sb.indexOf(text) >= 0) {
+            return;
+        }
+        if (sb.length() > 0) {
+            sb.append('\n');
+        }
+        sb.append(text);
+    }
+
+    static String getPageMap(List<SettingEntry> entries, String appName) {
+        Map<String, String> pageLabels = new LinkedHashMap<>();
+        Map<String, List<String>> pageTitles = new LinkedHashMap<>();
+
+        for (SettingEntry entry : entries) {
+            String id = entry.groupId != null ? entry.groupId : entry.pageId;
+            String page = !entry.pagePath.isEmpty() ? sanitizePath(entry.pagePath) : sanitizeField(appName);
+            if (!pageLabels.containsKey(id)) {
+                pageLabels.put(id, page);
+                pageTitles.put(id, new ArrayList<>());
+            }
+            pageTitles.get(id).add(sanitizeField(entry.title));
+        }
+
+        List<String> ids = new ArrayList<>(pageTitles.keySet());
+        List<List<String>> titleLists = new ArrayList<>(ids.size());
+        boolean[] truncated = new boolean[ids.size()];
+        for (String id : ids) {
+            titleLists.add(pageTitles.get(id));
+        }
+
+        trimPageMapToCap(ids, pageLabels, titleLists, truncated);
+
+        StringBuilder sb = new StringBuilder();
+        for (int i = 0; i < ids.size(); i++) {
+            if (sb.length() > 0) {
+                sb.append('\n');
+            }
+            appendPageLine(sb, ids.get(i), pageLabels.get(ids.get(i)), titleLists.get(i), truncated[i]);
+        }
+        return sb.toString();
+    }
+
+    private static void trimPageMapToCap(
+            List<String> ids,
+            Map<String, String> pageLabels,
+            List<List<String>> titleLists,
+            boolean[] truncated) {
+        while (computePageMapLength(ids, pageLabels, titleLists, truncated) > MAX_PAGE_MAP_CHARS) {
+            int bestIdx = -1;
+            int maxCount = 1;
+            for (int i = 0; i < titleLists.size(); i++) {
+                int count = titleLists.get(i).size();
+                if (count > maxCount) {
+                    maxCount = count;
+                    bestIdx = i;
+                }
+            }
+            if (bestIdx < 0) {
+                // Fall back to dropping the sole title on the longest line if single-item lines still exceed cap.
+                int longestLineLen = -1;
+                for (int i = 0; i < titleLists.size(); i++) {
+                    if (!titleLists.get(i).isEmpty()) {
+                        StringBuilder line = new StringBuilder();
+                        appendPageLine(line, ids.get(i), pageLabels.get(ids.get(i)), titleLists.get(i), truncated[i]);
+                        if (line.length() > longestLineLen) {
+                            longestLineLen = line.length();
+                            bestIdx = i;
+                        }
+                    }
+                }
+            }
+            if (bestIdx < 0) {
+                break;
+            }
+            List<String> list = titleLists.get(bestIdx);
+            list.remove(list.size() - 1);
+            truncated[bestIdx] = true;
+        }
+    }
+
+    private static int computePageMapLength(
+            List<String> ids,
+            Map<String, String> pageLabels,
+            List<List<String>> titleLists,
+            boolean[] truncated) {
+        StringBuilder sb = new StringBuilder();
+        for (int i = 0; i < ids.size(); i++) {
+            if (sb.length() > 0) {
+                sb.append('\n');
+            }
+            appendPageLine(sb, ids.get(i), pageLabels.get(ids.get(i)), titleLists.get(i), truncated[i]);
+        }
+        return sb.length();
+    }
+
+    private static void appendPageLine(
+            StringBuilder sb, String id, String page, List<String> titles, boolean isTruncated) {
+        sb.append(id).append(" | ").append(page).append(" | ");
+        if (!titles.isEmpty()) {
+            sb.append(String.join(", ", titles));
+            if (isTruncated) {
+                sb.append(", \u2026");
+            }
+        } else if (isTruncated) {
+            sb.append('\u2026');
+        }
+    }
+
+    static String getSettingDetail(
+            SettingEntry entry, List<SettingEntry> allEntries, String appName) {
+        if (entry.title.isEmpty()) {
+            return "";
+        }
+        String where = !entry.pagePath.isEmpty()
+                ? sanitizePath(entry.pagePath)
+                : sanitizeField(appName);
+
+        StringBuilder sb = new StringBuilder();
+        sb.append('[').append(entry.key).append(']');
+        sb.append("\nwhere: ").append(where);
+        sb.append("\ntitle: ").append(sanitizeField(entry.title));
+
+        if (!entry.summary.isEmpty()) {
+            sb.append("\ndoes: ").append(sanitizeField(entry.summary));
+        }
+
+        if (!entry.optionsText.isEmpty()) {
+            sb.append("\noptions: ").append(entry.optionsText);
+        }
+
+        if (!entry.currentValue.isEmpty()) {
+            sb.append("\nnow: ").append(sanitizeField(entry.currentValue));
+        }
+
+        if (entry.parentTitle != null && !entry.parentTitle.isEmpty()) {
+            sb.append("\nneeds: ").append(sanitizeField(entry.parentTitle)).append(" turned on");
+        }
+
+        List<SettingEntry> related = findLinkedEntries(entry, allEntries);
+        if (!related.isEmpty()) {
+            List<String> relatedTitles = new ArrayList<>(related.size());
+            for (SettingEntry rel : related) {
+                if (!rel.title.isEmpty()) {
+                    relatedTitles.add(sanitizeField(rel.title));
+                }
+            }
+            if (!relatedTitles.isEmpty()) {
+                sb.append("\nrelated: ").append(String.join(", ", relatedTitles));
+            }
+        }
+
+        if (!entry.how.isEmpty()) {
+            sb.append("\nhow: ").append(sanitizeField(entry.how));
+        }
+
+        return sb.toString();
+    }
+
+    static List<SettingEntry> findLinkedEntries(
+            SettingEntry entry, List<SettingEntry> allEntries) {
+        String normalizedSummary = AssistantKeywords.normalizeText(entry.summary);
+        if (normalizedSummary.isEmpty()) {
+            return Collections.emptyList();
+        }
+        List<SettingEntry> linked = new ArrayList<>();
+        for (SettingEntry other : allEntries) {
+            if (other.key.equals(entry.key)) {
+                continue;
+            }
+            String normalizedOther = AssistantKeywords.normalizeText(other.title);
+            if (!normalizedOther.isEmpty()
+                    && AssistantKeywords.matchesWholeTerm(normalizedSummary, normalizedOther)) {
+                linked.add(other);
+            }
+        }
+        return linked;
+    }
+
+    static SettingEntry findEntry(List<SettingEntry> entries, String key) {
+        if (key == null) {
+            return null;
+        }
+        for (SettingEntry entry : entries) {
+            if (key.equals(entry.key)) {
+                return entry;
+            }
+        }
+        return null;
+    }
+
+    private static String sanitizePath(String path) {
+        String[] parts = path.split(" > ");
+        List<String> cleaned = new ArrayList<>(parts.length);
+        for (String part : parts) {
+            String s = sanitizeField(part);
+            if (!s.isEmpty()) {
+                cleaned.add(s);
+            }
+        }
+        return String.join(" > ", cleaned);
+    }
+
+    private static String sanitizeField(String value) {
+        if (value == null || value.isEmpty()) {
+            return "";
+        }
+        return value.replace('|', ' ').replace('\n', ' ').replace('\r', ' ').trim();
+    }
+
+    private static String optionalString(String key) {
+        if (ResourceUtils.getStringIdentifier(key) == 0) {
+            return "";
+        }
+        String value = str(key);
+        return value != null ? value : "";
+    }
+}

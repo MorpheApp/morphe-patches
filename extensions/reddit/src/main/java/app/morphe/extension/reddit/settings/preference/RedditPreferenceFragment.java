@@ -29,6 +29,8 @@ import android.widget.Toolbar;
 
 import androidx.annotation.Nullable;
 
+import app.morphe.extension.reddit.patches.SettingsAssistantPatch;
+import app.morphe.extension.reddit.settings.assistant.RedditSettingsAssistantPreference;
 import app.morphe.extension.reddit.settings.preference.categories.AdsPreferenceCategory;
 import app.morphe.extension.reddit.settings.preference.categories.CommentsPreferenceCategory;
 import app.morphe.extension.reddit.settings.preference.categories.FeedPreferenceCategory;
@@ -75,6 +77,10 @@ public class RedditPreferenceFragment extends AbstractPreferenceFragment
         about.setSummary(str("morphe_about_summary"));
         preferenceScreen.addPreference(about);
 
+        if (RedditSettingsStyle.isModernStyle() && SettingsAssistantPatch.isPatchIncluded()) {
+            addAssistantPreference(context, preferenceScreen);
+        }
+
         // Custom categories reference app specific Settings class.
         new AdsPreferenceCategory(context, preferenceScreen);
         new FeedPreferenceCategory(context, preferenceScreen);
@@ -90,6 +96,10 @@ public class RedditPreferenceFragment extends AbstractPreferenceFragment
         }
 
         NewSettingsIndicator.markNewPreferences(preferenceScreen);
+    }
+
+    private static void addAssistantPreference(Context context, PreferenceScreen preferenceScreen) {
+        preferenceScreen.addPreference(new RedditSettingsAssistantPreference(context));
     }
 
     public void setSearchViewController(RedditSearchViewController controller) {

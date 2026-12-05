@@ -342,7 +342,7 @@ public class SearchResultsAdapter extends ArrayAdapter<BaseSearchResultItem> {
     /**
      * Navigates to the settings screen containing the given search result item and triggers scrolling.
      */
-    protected void navigateAndScrollToPreference(BaseSearchResultItem item) {
+    public void navigateAndScrollToPreference(BaseSearchResultItem item) {
         // No navigation for URL_LINK items.
         if (item.preferenceType == BaseSearchResultItem.ViewType.URL_LINK) return;
 

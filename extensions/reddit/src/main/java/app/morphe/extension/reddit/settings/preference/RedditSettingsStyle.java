@@ -574,14 +574,14 @@ public final class RedditSettingsStyle {
     /**
      * Color of section headers ("GENERAL", "ADS", etc.).
      */
-    private static int headerColor() {
+    public static int headerColor() {
         return palette().header;
     }
 
     /**
      * Color of subtitles, the caret, and the unchecked toggle knob.
      */
-    private static int secondaryColor() {
+    public static int secondaryColor() {
         return palette().secondary;
     }
 
@@ -884,7 +884,7 @@ public final class RedditSettingsStyle {
     private static final float CHECK_STROKE_WIDTH = dpToPx(1.08f);
 
     // Toggle colors of the app if available, otherwise of the active palette.
-    private static int trackCheckedColor() {
+    public static int trackCheckedColor() {
         AppToggleColors app = appToggleColors();
         return app != null ? app.trackChecked : palette().trackChecked;
     }

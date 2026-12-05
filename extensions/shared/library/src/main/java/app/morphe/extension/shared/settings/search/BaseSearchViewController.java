@@ -708,6 +708,14 @@ public abstract class BaseSearchViewController {
         }
     }
 
+    public List<BaseSearchResultItem> getSearchItems() {
+        return Collections.unmodifiableList(allSearchItems);
+    }
+
+    public BasePreferenceFragment getFragment() {
+        return fragment;
+    }
+
     @Nullable
     public Pattern getCurrentQueryPattern() {
         return currentQueryPattern;

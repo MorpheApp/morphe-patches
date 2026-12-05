@@ -304,4 +304,30 @@ If you want the most trouble free experience, then &lt;b>uninstall&lt;/b> this a
     <string name="morphe_settings_delete">Delete</string>
     <string name="morphe_settings_remove">Remove</string>
     <string name="morphe_settings_update">Update</string>
+
+    <!-- Settings assistant -->
+    <string name="morphe_settings_assistant_title">Describe what you want to do</string>
+    <string name="morphe_settings_assistant_summary_gemini">Gemini finds the right settings for you</string>
+    <string name="morphe_settings_assistant_summary_search">Find the right settings by describing them</string>
+    <string name="morphe_settings_assistant_hint">e.g. make the bottom bar see-through, stop videos autoplaying</string>
+    <string name="morphe_settings_assistant_send">Send</string>
+    <string name="morphe_settings_assistant_downloading">Getting Gemini ready… %d%%</string>
+    <string name="morphe_settings_assistant_downloading_starting">Getting Gemini ready…</string>
+    <string name="morphe_settings_assistant_looking">Looking in %1$s…</string>
+    <string name="morphe_settings_assistant_unavailable">Smart answers need a phone with Gemini Nano. Using search instead.</string>
+    <string name="morphe_settings_assistant_request_other">Not what you meant? Request a feature on GitHub</string>
+    <string name="morphe_settings_assistant_no_match">Morphe can\'t do that yet</string>
+    <string name="morphe_settings_assistant_request_cta">Request it on GitHub</string>
+    <string name="morphe_settings_assistant_github_help">Opens GitHub with your text filled in. You can edit it before posting.</string>
+    <string name="morphe_settings_assistant_reason_match">Matches “%s”</string>
+    <string name="morphe_settings_assistant_linked_reason">Mentioned by %1$s above</string>
+    <string name="morphe_settings_assistant_more">Other settings that might help</string>
+    <string name="morphe_settings_assistant_open_setting_cd">%1$s, open</string>
+    <string name="morphe_settings_assistant_offtopic_note">I only find settings to customise and mod the %1$s app. Try something like \"hide promoted posts\" or \"make the bar see-through\".</string>
+    <string name="morphe_settings_assistant_offtopic_github">Actually about %1$s? Request it on GitHub</string>
+    <string name="morphe_settings_assistant_quip_1">I can tweak your feed, not your dinner plans.</string>
+    <string name="morphe_settings_assistant_quip_2">Tempting, but my talents end at the edge of the %1$s app.</string>
+    <string name="morphe_settings_assistant_quip_3">Nice try. I\'m a settings page, not a genie.</string>
+    <string name="morphe_settings_assistant_quip_4">That\'s above my pay grade. My pay grade is %1$s settings.</string>
+    <string name="morphe_settings_assistant_quip_5">I\'d help, but I\'ve only ever seen the inside of %1$s.</string>
 </resources>

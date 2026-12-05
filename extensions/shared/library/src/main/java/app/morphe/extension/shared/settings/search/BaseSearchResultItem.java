@@ -81,6 +81,14 @@ public abstract class BaseSearchResultItem {
         this.preferenceType = type;
     }
 
+    public String getNavigationPath() {
+        return navigationPath;
+    }
+
+    public List<String> getNavigationKeys() {
+        return Collections.unmodifiableList(navigationKeys);
+    }
+
     abstract boolean matchesQuery(String query);
 
     /**

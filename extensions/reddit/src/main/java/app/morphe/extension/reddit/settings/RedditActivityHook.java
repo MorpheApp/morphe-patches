@@ -39,6 +39,8 @@ import java.util.LinkedHashSet;
 import java.util.Objects;
 import java.util.Set;
 
+import app.morphe.extension.reddit.patches.SettingsAssistantPatch;
+import app.morphe.extension.reddit.settings.assistant.RedditSettingsAssistantHost;
 import app.morphe.extension.reddit.settings.preference.RedditPreferenceFragment;
 import app.morphe.extension.reddit.settings.preference.RedditSettingsStyle;
 import app.morphe.extension.reddit.settings.search.RedditSearchViewController;
@@ -481,6 +483,14 @@ public class RedditActivityHook {
         private static final int LAYOUT_MORPHE_SETTINGS_SEARCH_BAR = ResourceUtils.getIdentifierOrThrow(
                 ResourceType.LAYOUT, "morphe_settings_search_bar");
 
+        private static WeakReference<RedditSearchViewController> currentSearchViewController =
+                new WeakReference<>(null);
+
+        @Nullable
+        public static RedditSearchViewController getCurrentSearchViewController() {
+            return currentSearchViewController.get();
+        }
+
         @Nullable
         private RedditSearchViewController searchViewController;
 
@@ -564,6 +574,7 @@ public class RedditActivityHook {
 
             searchViewController = new RedditSearchViewController(activity, window, toolbar,
                     searchContainer, fragmentContainer, fragment, this::closeSettings);
+            currentSearchViewController = new WeakReference<>(searchViewController);
             fragment.setSearchViewController(searchViewController);
 
             return linearLayout;
@@ -571,6 +582,12 @@ public class RedditActivityHook {
 
         @Override
         public void onDestroyView() {
+            if (currentSearchViewController.get() == searchViewController) {
+                currentSearchViewController.clear();
+            }
+            if (SettingsAssistantPatch.isPatchIncluded()) {
+                RedditSettingsAssistantHost.closeAssistant();
+            }
             if (searchViewController != null) {
                 if (searchViewController.isSearchActive()) {
                     searchViewController.closeSearch();
