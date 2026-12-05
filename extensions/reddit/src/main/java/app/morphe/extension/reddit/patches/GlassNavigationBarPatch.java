@@ -999,7 +999,7 @@ public final class GlassNavigationBarPatch {
 
         try {
             if (screen instanceof BottomNavScreen) {
-                GlassNavigationBarSearchButton.onBottomNavDetached();
+                GlassNavigationBarSearchButton.onBottomNavDetached(view);
             } else if (screen instanceof ComposeBottomSheetScreen) {
                 GlassNavigationBarSearchButton.onBottomSheetDetached(screen);
             } else {
