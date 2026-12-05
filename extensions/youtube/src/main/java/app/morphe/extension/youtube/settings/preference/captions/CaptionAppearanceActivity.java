@@ -756,7 +756,8 @@ public final class CaptionAppearanceActivity extends Activity {
         slider.setContentDescription(title);
         slider.setTag("slider:" + title + ":" + controls.getChildCount());
         slider.setEnabled(enabled);
-        slider.setMinHeight(dp(this, 48));
+        // Before Android 10 the slider keeps its own height.
+        if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.Q) slider.setMinHeight(dp(this, 48));
         slider.setMax((max - min) / step);
         slider.setProgress((value - min) / step);
         slider.setOnSeekBarChangeListener(new SeekBar.OnSeekBarChangeListener() {

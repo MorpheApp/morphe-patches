@@ -13,6 +13,7 @@ import android.content.Context;
 import android.graphics.Canvas;
 import android.graphics.Color;
 import android.graphics.Paint;
+import android.os.Build;
 import android.text.Layout;
 import android.text.StaticLayout;
 import android.text.TextPaint;
@@ -364,7 +365,9 @@ public final class DualCaptionOverlay extends LinearLayout {
         boolean configure(String text, TextPaint source, CaptioningManager.CaptionStyle style,
                 CaptionAppearanceStyle appearance, int backgroundColor, boolean reset, boolean pending) {
             boolean textChanged = !this.text.equals(text);
-            boolean metricsChanged = !paint.equalsForTextMeasurement(source)
+            // Before Android 9 the paints cannot be compared, so the text is measured again.
+            boolean metricsChanged = Build.VERSION.SDK_INT < Build.VERSION_CODES.P
+                    || !paint.equalsForTextMeasurement(source)
                     || paint.baselineShift != source.baselineShift || paint.density != source.density;
             boolean appearanceChanged = !this.appearance.equals(appearance);
             boolean pendingChanged = this.pending != pending;

@@ -242,6 +242,7 @@ public final class CaptionViewportPatch {
     }
 
     private static Bounds resolveBounds(View player, ViewGroup viewport, double aspect) {
+        if (Build.VERSION.SDK_INT < Build.VERSION_CODES.Q) return unavailable("android-9-or-older");
         if (!(player instanceof FullscreenVideoScalePatch.PlayerViewInterface videoPlayer)) {
             return unavailable("missing-watch-player");
         }
@@ -337,6 +338,9 @@ public final class CaptionViewportPatch {
 
     /** Maps the visible presenter and its ancestor clips into native viewport coordinates. */
     static Bounds positionClip(ViewGroup viewport) {
+        // The clip is mapped with the view matrices of Android 10. Without a clip, the captions keep
+        // their native placement, as when the viewport is not shown.
+        if (Build.VERSION.SDK_INT < Build.VERSION_CODES.Q) return null;
         Rect clip = new Rect();
         View player = videoPlayer.get();
         if (PlayerType.getCurrent() != PlayerType.WATCH_WHILE_FULLSCREEN && player != null) {
