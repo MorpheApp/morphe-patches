@@ -418,6 +418,10 @@ public final class AmbientLightController {
      * Injection point.
      */
     public static int getLithoColor(Drawable drawable, int color) {
+        // The glow of the home and channel pages.
+        final int pageColor = PageAmbientColors.getLithoColor(drawable, color);
+        if (pageColor != color) return pageColor;
+
         // The cards of the feed card layout stay opaque, as their content has its own opaque backgrounds.
         if (!seeThrough || FeedCardLayoutPatch.cardBackgrounds.containsKey(drawable)) return color;
 

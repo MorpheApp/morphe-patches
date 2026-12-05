@@ -129,6 +129,40 @@ fun addBrowseIdHook(descriptor: String) {
 }
 
 /**
+ * Calls the extension method with the browse fragment before the hooks of [addBrowseIdHook]
+ * that were added before this one.
+ *
+ * @param descriptor Static extension method with a single Object parameter.
+ */
+fun addBrowseFragmentHook(descriptor: String) {
+    browseIdMethodRef.get()!!.addInstruction(
+        2,
+        "invoke-static { p0 }, $descriptor"
+    )
+}
+
+/**
+ * Calls the extension methods when a browse fragment creates its view: first with the fragment,
+ * then with the view it returns.
+ *
+ * @param fragmentDescriptor Static extension method with a single Object parameter.
+ * @param viewDescriptor Static extension method with a single View parameter.
+ */
+fun addBrowseViewHook(fragmentDescriptor: String, viewDescriptor: String) {
+    BrowseFragmentOnCreateViewFingerprint.method.apply {
+        instructions.withIndex()
+            .filter { it.value.opcode == Opcode.RETURN_OBJECT }
+            .map { it.index }
+            .reversed()
+            .forEach { index ->
+                val register = getInstruction<OneRegisterInstruction>(index).registerA
+                addInstruction(index, "invoke-static/range { v$register .. v$register }, $viewDescriptor")
+            }
+        addInstruction(0, "invoke-static/range { p0 .. p0 }, $fragmentDescriptor")
+    }
+}
+
+/**
  * Calls the extension method when the search feed is shown. It is not a browse page,
  * so returning to it from a browse page does not call the hooks of [addBrowseIdHook].
  *

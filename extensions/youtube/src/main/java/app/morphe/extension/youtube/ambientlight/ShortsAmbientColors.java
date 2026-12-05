@@ -292,6 +292,11 @@ public final class ShortsAmbientColors {
                 && Color.green(value) <= MAX_DARK_CHANNEL && Color.blue(value) <= MAX_DARK_CHANNEL;
     }
 
+    /** @return If the background is drawn with the glow of the Shorts. */
+    static boolean isShortsLight(@Nullable Drawable background) {
+        return background instanceof BarLight || background instanceof ScrimLight;
+    }
+
     /**
      * The top bar of the Shorts draws the status bar with a dark color of its own, which is not its
      * background, as the status bar foreground of an AppBarLayout. These are drawn with the glow
@@ -322,6 +327,7 @@ public final class ShortsAmbientColors {
                 if (light.field.get(bar) == light) {
                     light.field.set(bar, light.original);
                     light.original.setCallback(bar);
+                    PageAmbientColors.checkScrimsAgain(bar);
                     bar.invalidate();
                 }
             } catch (Exception ex) {
