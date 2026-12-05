@@ -30,6 +30,7 @@ import app.morphe.patches.shared.misc.settings.preference.NonInteractivePreferen
 import app.morphe.patches.shared.misc.settings.preference.PreferenceScreenPreference
 import app.morphe.patches.shared.misc.settings.preference.SwitchPreference
 import app.morphe.patches.youtube.layout.sponsorblock.ControlsOverlayFingerprint
+import app.morphe.patches.youtube.layout.theme.MainActivityOnCreateFingerprint
 import app.morphe.patches.youtube.misc.extension.sharedExtensionPatch
 import app.morphe.patches.youtube.misc.playservice.is_21_02_or_greater
 import app.morphe.patches.youtube.misc.playservice.is_21_03_or_greater
@@ -59,6 +60,9 @@ import com.android.tools.smali.dexlib2.util.MethodUtil
 private const val EXTENSION_CLASS =
     "Lapp/morphe/extension/youtube/patches/AmbientModePatch;"
 
+private const val EXTENSION_SHORTS_AMBIENT_COLORS_CLASS =
+    "Lapp/morphe/extension/youtube/ambientlight/ShortsAmbientColors;"
+
 private const val EXTENSION_ENHANCED_AMBIENT_MODE_CLASS =
     "Lapp/morphe/extension/youtube/ambientlight/AmbientLightController;"
 
@@ -86,7 +90,7 @@ private const val DEFAULT_CINEMATIC_CONTAINER_RENDERER =
 
 val ambientModePatch = patch(
     name = "Ambient mode",
-    description = "Adds Enhanced Ambient mode and options to force Ambient mode on, bypass its power saving restrictions, and disable it entirely or in fullscreen.",
+    description = "Adds Enhanced Ambient mode, Shorts ambient mode, and options to force Ambient mode on, bypass its power saving restrictions, and disable it entirely or in fullscreen.",
 ) {
     dependsOn(
         settingsPatch,
@@ -179,6 +183,18 @@ val ambientModePatch = patch(
                 )
             }
         }
+
+        //
+        // Ambient colors of Shorts.
+        //
+        PreferenceScreen.SHORTS_PLAYER.addPreferences(
+            SwitchPreference("morphe_shorts_ambient_mode", summary = true)
+        )
+
+        MainActivityOnCreateFingerprint.method.addInstruction(
+            0,
+            "invoke-static { }, $EXTENSION_SHORTS_AMBIENT_COLORS_CLASS->initialize()V"
+        )
 
         //
         // Bypass ambient mode restrictions.

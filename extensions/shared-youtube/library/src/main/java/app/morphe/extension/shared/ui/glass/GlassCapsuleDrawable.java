@@ -73,6 +73,13 @@ public final class GlassCapsuleDrawable extends Drawable {
         }
 
         /**
+         * Draws the bar around the capsule over a dark player, by default with the color given.
+         */
+        default void drawDarkPlayerBar(Canvas canvas, Rect bounds, int color) {
+            canvas.drawColor(color);
+        }
+
+        /**
          * @return If the capsule is drawn over a playing video, such as a miniplayer that shows the video
          *         behind its controls. The capsule then has the colors it has over a dark player,
          *         but nothing is drawn around it.
@@ -530,7 +537,7 @@ public final class GlassCapsuleDrawable extends Drawable {
             // The bar keeps the color the app gives it over the player, such as a dark theme color,
             // or black, as the player is always dark.
             if (style == STYLE_DARK_PLAYER && !host.isOverVideo()) {
-                canvas.drawColor(darkPlayerBarColor != 0 ? darkPlayerBarColor : Color.BLACK);
+                host.drawDarkPlayerBar(canvas, getBounds(), darkPlayerBarColor != 0 ? darkPlayerBarColor : Color.BLACK);
             }
 
             // Soft shadow below the capsule.
