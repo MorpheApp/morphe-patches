@@ -93,6 +93,7 @@ import app.morphe.extension.youtube.patches.PictureinPictureButtonPatch.PipButto
 import app.morphe.extension.youtube.patches.PlaybackBufferPatch.PlaybackBufferSize;
 import app.morphe.extension.youtube.patches.PlaybackInFeedsPatch;
 import app.morphe.extension.youtube.patches.RestoreOldVideoActionBarPatch.VideoActionBarLayout;
+import app.morphe.extension.youtube.patches.ShortsActionButtonsPatch.DownloadActionButtonAvailability;
 import app.morphe.extension.youtube.patches.VersionCheckPatch;
 import app.morphe.extension.youtube.patches.WideSearchBarPatch.SearchbarType;
 import app.morphe.extension.youtube.patches.YouTubeGlassNavigationBar.GlassAvailability;
@@ -134,7 +135,6 @@ import app.morphe.extension.youtube.swipecontrols.SwipeControlsConfigurationProv
 import app.morphe.extension.youtube.swipecontrols.SwipeControlsConfigurationProvider.TopSwipeZoneAvailability;
 import app.morphe.extension.youtube.videoplayer.PlayAllButton.PlaylistIDPrefix;
 import app.morphe.extension.youtube.videoplayer.PlayerIcons;
-import app.morphe.extension.youtube.videoplayer.ShortsDownloadButton;
 
 @SuppressWarnings("unused")
 public class Settings extends SharedYouTubeSettings {
@@ -1023,22 +1023,7 @@ public class Settings extends SharedYouTubeSettings {
     public static final BooleanSetting HIDE_SHORTS_USE_TEMPLATE_BUTTON = new BooleanSetting("morphe_hide_shorts_use_template_button", TRUE);
     public static final BooleanSetting HIDE_SHORTS_VIDEO_TITLE = new BooleanSetting("morphe_hide_shorts_video_title", FALSE);
     public static final BooleanSetting SHORTS_CLEAR_SCREEN_BUTTON = new BooleanSetting("morphe_shorts_clear_screen_button", TRUE);
-    public static final BooleanSetting SHORTS_DOWNLOAD_ACTION_BUTTON = new BooleanSetting("morphe_shorts_download_action_button", TRUE,
-            // TODO: Move this to a patch.
-            new Setting.Availability() {
-                private final Setting.Availability downloadModeAvailability = DOWNLOAD_MODE.availability(DownloadMode.EXTERNAL, DownloadMode.IN_APP);
-
-                @Override
-                public boolean isAvailable() {
-                    // The button downloads with the Downloads patch.
-                    return ShortsDownloadButton.isPatchIncluded() && downloadModeAvailability.isAvailable();
-                }
-
-                @Override
-                public List<Setting<?>> getParentSettings() {
-                    return List.of(DOWNLOAD_MODE);
-                }
-            });
+    public static final BooleanSetting SHORTS_DOWNLOAD_ACTION_BUTTON = new BooleanSetting("morphe_shorts_download_action_button", TRUE, new DownloadActionButtonAvailability());
 
     // SponsorBlock
     public static final BooleanSetting SB_ENABLED = new BooleanSetting("morphe_sb_enabled", TRUE);

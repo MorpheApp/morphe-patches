@@ -39,8 +39,11 @@ import java.util.function.BooleanSupplier;
 import app.morphe.extension.shared.Logger;
 import app.morphe.extension.shared.ResourceUtils;
 import app.morphe.extension.shared.Utils;
+import app.morphe.extension.shared.patches.DownloadMode;
+import app.morphe.extension.shared.settings.Setting;
 import app.morphe.extension.youtube.patches.components.ShortsFilter;
 import app.morphe.extension.youtube.settings.Settings;
+import app.morphe.extension.youtube.videoplayer.ShortsDownloadButton;
 
 /**
  * Adds buttons to the Shorts player: the clear screen of the Shorts player menu, and a download button.
@@ -63,6 +66,24 @@ public final class ShortsActionButtonsPatch {
          * Turns on the clear screen, the same as its item in the Shorts player menu.
          */
         void patch_enterClearScreen();
+    }
+
+    /**
+     * The button downloads with the Downloads patch, so it needs that patch and a download mode that can download.
+     */
+    public static final class DownloadActionButtonAvailability implements Setting.Availability {
+        private final Setting.Availability downloadMode =
+                Settings.DOWNLOAD_MODE.availability(DownloadMode.EXTERNAL, DownloadMode.IN_APP);
+
+        @Override
+        public boolean isAvailable() {
+            return ShortsDownloadButton.isPatchIncluded() && downloadMode.isAvailable();
+        }
+
+        @Override
+        public List<Setting<?>> getParentSettings() {
+            return List.of(Settings.DOWNLOAD_MODE);
+        }
     }
 
     /**
@@ -493,7 +514,7 @@ public final class ShortsActionButtonsPatch {
 
             List<View> buttons = getButtons(overlay);
             View footer = footerRef.get();
-            if (scan || buttons == null || (buttons.isEmpty() && (footer == null || !isDescendant(overlay, footer)))) {
+            if (scan || buttons == null || (buttons.isEmpty() && (footer == null || isOutside(overlay, footer)))) {
                 // The buttons are found where the app placed them.
                 restore();
                 footer = findFooter(overlay);
@@ -523,10 +544,10 @@ public final class ShortsActionButtonsPatch {
                 }
                 // Where the action buttons would be: at the side, ending at the bottom of the footer
                 // above the seekbar, the same as the bottommost action button.
-                setCellSizes(HIDDEN_ACTION_BUTTONS_CELL_WIDTH, 0, ICON_SIZE);
+                setCellSizes(layout, HIDDEN_ACTION_BUTTONS_CELL_WIDTH, 0, ICON_SIZE);
                 final float y = Math.round(getPositionInOverlay(overlay, footer)[1]
                         + footer.getHeight() - layout.getHeight());
-                show(overlay.getWidth() - layout.getWidth(), y, getVisibleAlpha(overlay, footer));
+                show(layout, overlay.getWidth() - layout.getWidth(), y, getVisibleAlpha(overlay, footer));
                 return;
             }
 
@@ -539,17 +560,17 @@ public final class ShortsActionButtonsPatch {
 
             // Cells as wide as the action buttons, so the labels end the same distance from the side,
             // and at least as high as the distance between them while still growing for wrapped labels.
-            setCellSizes(Math.max(MIN_CELL_WIDTH, topButton.getWidth()), Math.max(0, pitch),
+            setCellSizes(layout, Math.max(MIN_CELL_WIDTH, topButton.getWidth()), Math.max(0, pitch),
                     topIcon.getHeight() > 0 ? topIcon.getHeight() : ICON_SIZE);
 
             // Above the icon of the topmost action button, where it is drawn now.
             float[] iconPosition = getPositionInOverlay(overlay, topIcon);
             final float x = Math.round(iconPosition[0] + (topIcon.getWidth() - layout.getWidth()) / 2f);
             final float y = Math.round(iconPosition[1] - (pitch > 0 || !HIDE_LABELS ? 0 : BUTTON_GAP) - layout.getHeight());
-            show(x, y, getVisibleAlpha(overlay, topButton));
+            show(layout, x, y, getVisibleAlpha(overlay, topButton));
         }
 
-        private void setCellSizes(int cellWidth, int minCellHeight, int iconSize) {
+        private static void setCellSizes(LinearLayout layout, int cellWidth, int minCellHeight, int iconSize) {
             for (int i = 0, count = layout.getChildCount(); i < count; i++) {
                 ViewGroup cell = (ViewGroup) layout.getChildAt(i);
                 if (cell.getMinimumHeight() != minCellHeight) {
@@ -571,7 +592,7 @@ public final class ShortsActionButtonsPatch {
             }
         }
 
-        private void show(float x, float y, float alpha) {
+        private void show(LinearLayout layout, float x, float y, float alpha) {
             if (alpha <= MIN_VISIBLE_ALPHA || !layout.isLaidOut() || y < 0) {
                 hideLayout();
                 return;
@@ -605,7 +626,7 @@ public final class ShortsActionButtonsPatch {
             List<View> buttons = new ArrayList<>(buttonRefs.size());
             for (WeakReference<View> ref : buttonRefs) {
                 View button = ref.get();
-                if (button == null || !isDescendant(overlay, button)) {
+                if (button == null || isOutside(overlay, button)) {
                     return null;
                 }
                 buttons.add(button);
@@ -614,7 +635,7 @@ public final class ShortsActionButtonsPatch {
                 // The app replaces the icon of the like button when it is liked or unliked.
                 View topButton = buttons.get(0);
                 View topIcon = topIconRef.get();
-                if (topIcon == null || (topIcon != topButton && !isDescendant(topButton, topIcon))) {
+                if (topIcon == null || (topIcon != topButton && isOutside(topButton, topIcon))) {
                     return null;
                 }
             }
@@ -814,20 +835,20 @@ public final class ShortsActionButtonsPatch {
                 return false;
             }
             for (View button : buttons) {
-                if (!isDescendant(footer, button)) {
+                if (isOutside(footer, button)) {
                     return false;
                 }
             }
             return true;
         }
 
-        private static boolean isDescendant(View ancestor, View view) {
+        private static boolean isOutside(View ancestor, View view) {
             for (View parent = getParentView(view); parent != null; parent = getParentView(parent)) {
                 if (parent == ancestor) {
-                    return true;
+                    return false;
                 }
             }
-            return false;
+            return true;
         }
 
         /**
