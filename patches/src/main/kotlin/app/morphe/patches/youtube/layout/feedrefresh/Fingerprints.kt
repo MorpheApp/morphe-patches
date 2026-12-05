@@ -495,6 +495,16 @@ internal fun paneFragmentOnResumeFingerprint(paneFragmentType: String, resumeFil
 internal const val DEFAULT_TABS_BAR_CLASS = "Lcom/google/android/libraries/youtube/rendering/ui/tabs/DefaultTabsBar;"
 
 /**
+ * Method of the page that gives the toolbar that the page uses, as when the page puts its tabs in the bar of the tabs.
+ */
+internal fun paneFragmentToolbarFingerprint(paneFragmentType: String, toolbarType: String) = Fingerprint(
+    definingClass = paneFragmentType,
+    accessFlags = listOf(AccessFlags.PUBLIC, AccessFlags.FINAL),
+    returnType = toolbarType,
+    parameters = listOf()
+)
+
+/**
  * Method of the toolbar that gives the bar of the tabs under the toolbar, which the pages share.
  */
 internal fun toolbarTabsBarFingerprint(toolbarType: String) = Fingerprint(

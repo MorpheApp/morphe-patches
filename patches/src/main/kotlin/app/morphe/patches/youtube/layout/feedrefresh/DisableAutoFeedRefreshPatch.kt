@@ -199,6 +199,7 @@ internal val keepPagesPatch = patch(
 
         // The pages share the bar of the tabs under the toolbar, and the page opened from a page
         // puts its own tabs in it. A page shown again puts its tabs back, as it does when it is created.
+        val paneFragmentToolbarMethod = paneFragmentToolbarFingerprint(paneFragmentType, toolbarType).method
         mutableClassDefBy(paneFragmentType).apply {
             listOf(
                 "patch_getTabsBar" to toolbarTabsBarFingerprint(toolbarType).method,
@@ -208,13 +209,9 @@ internal val keepPagesPatch = patch(
                     EXTENSION_PANE_FRAGMENT_INTERFACE,
                     name,
                     """
-                        ${toolbarFlagCall.instruction.opcode.name} { p0 }, ${toolbarFlagCall.methodReference}
-                        move-result v0
-                        if-eqz v0, :no_toolbar
-                        iget-object v0, p0, $toolbarProviderField
-                        ${toolbarProviderCall.instruction.opcode.name} { v0 }, ${toolbarProviderCall.methodReference}
+                        invoke-virtual { p0 }, $paneFragmentToolbarMethod
                         move-result-object v0
-                        check-cast v0, $toolbarType
+                        if-eqz v0, :no_toolbar
                         invoke-interface { v0 }, $toolbarMethod
                         move-result-object v0
                         return-object v0
