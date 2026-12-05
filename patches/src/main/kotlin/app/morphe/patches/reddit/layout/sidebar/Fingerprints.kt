@@ -415,11 +415,11 @@ internal object SectionIncludedFingerprint : Fingerprint(
 )
 
 /**
- * Adapter bind method that sets the title of a row of [CtaItemUiModelToStringFingerprint].
+ * Bind method that sets the title of a row of [CtaItemUiModelToStringFingerprint].
+ * This is the adapter bind method, or the view holder bind method with 2026.40.0 and lower.
  */
 internal object CtaItemBindTitleFingerprint : Fingerprint(
     returnType = "V",
-    parameters = listOf("L", "I"),
     filters = listOf(
         // Title resource id.
         fieldAccess(

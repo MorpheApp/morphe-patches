@@ -1,6 +1,6 @@
 {
   "NOTE": "Do NOT manually edit this file. This file is automatically updated when semantic release (release.yml) runs. Manually editing this file can break your releases and break third party tools that use this file.",
-  "version": "2.5.0",
+  "version": "2.6.0-dev.1",
   "patches": [
     {
       "name": "A-B loop",
@@ -250,7 +250,7 @@
               "description": null
             },
             {
-              "version": "2026.48.0",
+              "version": "2026.48.2",
               "versionCodes": null,
               "isExperimental": true,
               "minSdk": 32,
@@ -609,7 +609,7 @@
               "description": null
             },
             {
-              "version": "2026.48.0",
+              "version": "2026.48.2",
               "versionCodes": null,
               "isExperimental": true,
               "minSdk": 32,
@@ -968,7 +968,7 @@
               "description": null
             },
             {
-              "version": "2026.48.0",
+              "version": "2026.48.2",
               "versionCodes": null,
               "isExperimental": true,
               "minSdk": 32,
@@ -2329,7 +2329,78 @@
               "description": null
             },
             {
-              "version": "2026.48.0",
+              "version": "2026.48.2",
+              "versionCodes": null,
+              "isExperimental": true,
+              "minSdk": 32,
+              "description": null
+            },
+            {
+              "version": "2026.47.0",
+              "versionCodes": null,
+              "isExperimental": true,
+              "minSdk": 32,
+              "description": null
+            },
+            {
+              "version": "2026.40.0",
+              "versionCodes": null,
+              "isExperimental": false,
+              "minSdk": 32,
+              "description": null
+            },
+            {
+              "version": "2026.37.0",
+              "versionCodes": null,
+              "isExperimental": false,
+              "minSdk": 29,
+              "description": null
+            },
+            {
+              "version": "2026.24.0",
+              "versionCodes": null,
+              "isExperimental": false,
+              "minSdk": 29,
+              "description": null
+            },
+            {
+              "version": "2026.10.0",
+              "versionCodes": null,
+              "isExperimental": false,
+              "minSdk": 28,
+              "description": null
+            }
+          ]
+        }
+      ],
+      "options": []
+    },
+    {
+      "name": "Collapsed page headers",
+      "description": "Adds an option to open communities, custom feeds and profiles with the header collapsed into the top bar. Collapsing community headers works with Reddit 2026.24.0 and newer.",
+      "default": true,
+      "category": null,
+      "compatiblePackages": [
+        {
+          "packageName": "com.reddit.frontpage",
+          "name": "Reddit",
+          "description": null,
+          "apkFileType": "APKM",
+          "appIconColor": "#FF4500",
+          "signatures": [
+            "970b91143813b4c9d5f3634f672c9fcaa5621b4efaaedafd6c235cbbb869736f"
+          ],
+          "formFactor": "MOBILE",
+          "targets": [
+            {
+              "version": "2026.49.0",
+              "versionCodes": null,
+              "isExperimental": true,
+              "minSdk": 32,
+              "description": null
+            },
+            {
+              "version": "2026.48.2",
               "versionCodes": null,
               "isExperimental": true,
               "minSdk": 32,
@@ -2400,7 +2471,7 @@
               "description": null
             },
             {
-              "version": "2026.48.0",
+              "version": "2026.48.2",
               "versionCodes": null,
               "isExperimental": true,
               "minSdk": 32,
@@ -2471,7 +2542,7 @@
               "description": null
             },
             {
-              "version": "2026.48.0",
+              "version": "2026.48.2",
               "versionCodes": null,
               "isExperimental": true,
               "minSdk": 32,
@@ -2621,7 +2692,7 @@
               "description": null
             },
             {
-              "version": "2026.48.0",
+              "version": "2026.48.2",
               "versionCodes": null,
               "isExperimental": true,
               "minSdk": 32,
@@ -2692,7 +2763,7 @@
               "description": null
             },
             {
-              "version": "2026.48.0",
+              "version": "2026.48.2",
               "versionCodes": null,
               "isExperimental": true,
               "minSdk": 32,
@@ -2963,7 +3034,7 @@
     },
     {
       "name": "Custom Feeds sidebar row",
-      "description": "Adds an option to show Custom Feeds as its own row above Favorites in the sidebar.",
+      "description": "Adds an option to show Custom Feeds as its own row above Favorites in the sidebar. With Reddit 2026.40.0 and newer, it is a collapsible section with a row for each of your custom feeds.",
       "default": true,
       "category": null,
       "compatiblePackages": [
@@ -2986,7 +3057,7 @@
               "description": null
             },
             {
-              "version": "2026.48.0",
+              "version": "2026.48.2",
               "versionCodes": null,
               "isExperimental": true,
               "minSdk": 32,
@@ -3275,7 +3346,7 @@
               "description": null
             },
             {
-              "version": "2026.48.0",
+              "version": "2026.48.2",
               "versionCodes": null,
               "isExperimental": true,
               "minSdk": 32,
@@ -3423,7 +3494,7 @@
               "description": null
             },
             {
-              "version": "2026.48.0",
+              "version": "2026.48.2",
               "versionCodes": null,
               "isExperimental": true,
               "minSdk": 32,
@@ -3652,7 +3723,7 @@
               "description": null
             },
             {
-              "version": "2026.48.0",
+              "version": "2026.48.2",
               "versionCodes": null,
               "isExperimental": true,
               "minSdk": 32,
@@ -3723,7 +3794,7 @@
               "description": null
             },
             {
-              "version": "2026.48.0",
+              "version": "2026.48.2",
               "versionCodes": null,
               "isExperimental": true,
               "minSdk": 32,
@@ -3873,7 +3944,7 @@
               "description": null
             },
             {
-              "version": "2026.48.0",
+              "version": "2026.48.2",
               "versionCodes": null,
               "isExperimental": true,
               "minSdk": 32,
@@ -4528,7 +4599,7 @@
               "description": null
             },
             {
-              "version": "2026.48.0",
+              "version": "2026.48.2",
               "versionCodes": null,
               "isExperimental": true,
               "minSdk": 32,
@@ -4980,7 +5051,7 @@
               "description": null
             },
             {
-              "version": "2026.48.0",
+              "version": "2026.48.2",
               "versionCodes": null,
               "isExperimental": true,
               "minSdk": 32,
@@ -5130,7 +5201,7 @@
               "description": null
             },
             {
-              "version": "2026.48.0",
+              "version": "2026.48.2",
               "versionCodes": null,
               "isExperimental": true,
               "minSdk": 32,
@@ -5359,7 +5430,7 @@
               "description": null
             },
             {
-              "version": "2026.48.0",
+              "version": "2026.48.2",
               "versionCodes": null,
               "isExperimental": true,
               "minSdk": 32,
@@ -5430,7 +5501,7 @@
               "description": null
             },
             {
-              "version": "2026.48.0",
+              "version": "2026.48.2",
               "versionCodes": null,
               "isExperimental": true,
               "minSdk": 32,
@@ -5580,7 +5651,7 @@
               "description": null
             },
             {
-              "version": "2026.48.0",
+              "version": "2026.48.2",
               "versionCodes": null,
               "isExperimental": true,
               "minSdk": 32,
@@ -5874,7 +5945,7 @@
               "description": null
             },
             {
-              "version": "2026.48.0",
+              "version": "2026.48.2",
               "versionCodes": null,
               "isExperimental": true,
               "minSdk": 32,
@@ -6168,7 +6239,7 @@
               "description": null
             },
             {
-              "version": "2026.48.0",
+              "version": "2026.48.2",
               "versionCodes": null,
               "isExperimental": true,
               "minSdk": 32,
@@ -6239,7 +6310,7 @@
               "description": null
             },
             {
-              "version": "2026.48.0",
+              "version": "2026.48.2",
               "versionCodes": null,
               "isExperimental": true,
               "minSdk": 32,
@@ -6310,7 +6381,7 @@
               "description": null
             },
             {
-              "version": "2026.48.0",
+              "version": "2026.48.2",
               "versionCodes": null,
               "isExperimental": true,
               "minSdk": 32,
@@ -6813,7 +6884,7 @@
               "description": null
             },
             {
-              "version": "2026.48.0",
+              "version": "2026.48.2",
               "versionCodes": null,
               "isExperimental": true,
               "minSdk": 32,
@@ -7237,7 +7308,7 @@
               "description": null
             },
             {
-              "version": "2026.48.0",
+              "version": "2026.48.2",
               "versionCodes": null,
               "isExperimental": true,
               "minSdk": 32,
@@ -7387,7 +7458,7 @@
               "description": null
             },
             {
-              "version": "2026.48.0",
+              "version": "2026.48.2",
               "versionCodes": null,
               "isExperimental": true,
               "minSdk": 32,
@@ -7616,7 +7687,7 @@
               "description": null
             },
             {
-              "version": "2026.48.0",
+              "version": "2026.48.2",
               "versionCodes": null,
               "isExperimental": true,
               "minSdk": 32,
@@ -7687,7 +7758,7 @@
               "description": null
             },
             {
-              "version": "2026.48.0",
+              "version": "2026.48.2",
               "versionCodes": null,
               "isExperimental": true,
               "minSdk": 32,
@@ -7758,7 +7829,7 @@
               "description": null
             },
             {
-              "version": "2026.48.0",
+              "version": "2026.48.2",
               "versionCodes": null,
               "isExperimental": true,
               "minSdk": 32,
@@ -7806,7 +7877,7 @@
     },
     {
       "name": "Force animations",
-      "description": "Adds an option to always turn on or off the app animations that YouTube can turn off, such as the player transitions.",
+      "description": "Adds an option to always turn on or off the app animations that YouTube can turn off, such as the player transitions, and to animate the floating menus.",
       "default": true,
       "category": null,
       "compatiblePackages": [
@@ -8196,7 +8267,7 @@
               "description": null
             },
             {
-              "version": "2026.48.0",
+              "version": "2026.48.2",
               "versionCodes": null,
               "isExperimental": true,
               "minSdk": 32,
@@ -8267,7 +8338,7 @@
               "description": null
             },
             {
-              "version": "2026.48.0",
+              "version": "2026.48.2",
               "versionCodes": null,
               "isExperimental": true,
               "minSdk": 32,
@@ -8338,7 +8409,7 @@
               "description": null
             },
             {
-              "version": "2026.48.0",
+              "version": "2026.48.2",
               "versionCodes": null,
               "isExperimental": true,
               "minSdk": 32,
@@ -8934,7 +9005,7 @@
               "description": null
             },
             {
-              "version": "2026.48.0",
+              "version": "2026.48.2",
               "versionCodes": null,
               "isExperimental": true,
               "minSdk": 32,
@@ -9005,7 +9076,7 @@
               "description": null
             },
             {
-              "version": "2026.48.0",
+              "version": "2026.48.2",
               "versionCodes": null,
               "isExperimental": true,
               "minSdk": 32,
@@ -9076,7 +9147,7 @@
               "description": null
             },
             {
-              "version": "2026.48.0",
+              "version": "2026.48.2",
               "versionCodes": null,
               "isExperimental": true,
               "minSdk": 32,
@@ -9147,7 +9218,7 @@
               "description": null
             },
             {
-              "version": "2026.48.0",
+              "version": "2026.48.2",
               "versionCodes": null,
               "isExperimental": true,
               "minSdk": 32,
@@ -9218,7 +9289,7 @@
               "description": null
             },
             {
-              "version": "2026.48.0",
+              "version": "2026.48.2",
               "versionCodes": null,
               "isExperimental": true,
               "minSdk": 32,
@@ -9387,7 +9458,7 @@
               "description": null
             },
             {
-              "version": "2026.48.0",
+              "version": "2026.48.2",
               "versionCodes": null,
               "isExperimental": true,
               "minSdk": 32,
@@ -9458,7 +9529,7 @@
               "description": null
             },
             {
-              "version": "2026.48.0",
+              "version": "2026.48.2",
               "versionCodes": null,
               "isExperimental": true,
               "minSdk": 32,
@@ -9594,7 +9665,7 @@
               "description": null
             },
             {
-              "version": "2026.48.0",
+              "version": "2026.48.2",
               "versionCodes": null,
               "isExperimental": true,
               "minSdk": 32,
@@ -9823,7 +9894,7 @@
               "description": null
             },
             {
-              "version": "2026.48.0",
+              "version": "2026.48.2",
               "versionCodes": null,
               "isExperimental": true,
               "minSdk": 32,
@@ -9894,7 +9965,7 @@
               "description": null
             },
             {
-              "version": "2026.48.0",
+              "version": "2026.48.2",
               "versionCodes": null,
               "isExperimental": true,
               "minSdk": 32,
@@ -9965,7 +10036,7 @@
               "description": null
             },
             {
-              "version": "2026.48.0",
+              "version": "2026.48.2",
               "versionCodes": null,
               "isExperimental": true,
               "minSdk": 32,
@@ -10036,7 +10107,7 @@
               "description": null
             },
             {
-              "version": "2026.48.0",
+              "version": "2026.48.2",
               "versionCodes": null,
               "isExperimental": true,
               "minSdk": 32,
@@ -10241,6 +10312,77 @@
       "options": []
     },
     {
+      "name": "Hide exit hint",
+      "description": "Adds an option to hide the \"swipe again to exit\" hint when pressing back on the home feed.",
+      "default": true,
+      "category": null,
+      "compatiblePackages": [
+        {
+          "packageName": "com.reddit.frontpage",
+          "name": "Reddit",
+          "description": null,
+          "apkFileType": "APKM",
+          "appIconColor": "#FF4500",
+          "signatures": [
+            "970b91143813b4c9d5f3634f672c9fcaa5621b4efaaedafd6c235cbbb869736f"
+          ],
+          "formFactor": "MOBILE",
+          "targets": [
+            {
+              "version": "2026.49.0",
+              "versionCodes": null,
+              "isExperimental": true,
+              "minSdk": 32,
+              "description": null
+            },
+            {
+              "version": "2026.48.2",
+              "versionCodes": null,
+              "isExperimental": true,
+              "minSdk": 32,
+              "description": null
+            },
+            {
+              "version": "2026.47.0",
+              "versionCodes": null,
+              "isExperimental": true,
+              "minSdk": 32,
+              "description": null
+            },
+            {
+              "version": "2026.40.0",
+              "versionCodes": null,
+              "isExperimental": false,
+              "minSdk": 32,
+              "description": null
+            },
+            {
+              "version": "2026.37.0",
+              "versionCodes": null,
+              "isExperimental": false,
+              "minSdk": 29,
+              "description": null
+            },
+            {
+              "version": "2026.24.0",
+              "versionCodes": null,
+              "isExperimental": false,
+              "minSdk": 29,
+              "description": null
+            },
+            {
+              "version": "2026.10.0",
+              "versionCodes": null,
+              "isExperimental": false,
+              "minSdk": 28,
+              "description": null
+            }
+          ]
+        }
+      ],
+      "options": []
+    },
+    {
       "name": "Hide flyout menu components",
       "description": "Adds options to hide individual items from the player and queue flyout menus.",
       "default": true,
@@ -10330,7 +10472,7 @@
               "description": null
             },
             {
-              "version": "2026.48.0",
+              "version": "2026.48.2",
               "versionCodes": null,
               "isExperimental": true,
               "minSdk": 32,
@@ -10480,7 +10622,7 @@
               "description": null
             },
             {
-              "version": "2026.48.0",
+              "version": "2026.48.2",
               "versionCodes": null,
               "isExperimental": true,
               "minSdk": 32,
@@ -10695,7 +10837,7 @@
               "description": null
             },
             {
-              "version": "2026.48.0",
+              "version": "2026.48.2",
               "versionCodes": null,
               "isExperimental": true,
               "minSdk": 32,
@@ -10831,7 +10973,7 @@
               "description": null
             },
             {
-              "version": "2026.48.0",
+              "version": "2026.48.2",
               "versionCodes": null,
               "isExperimental": true,
               "minSdk": 32,
@@ -11060,7 +11202,7 @@
               "description": null
             },
             {
-              "version": "2026.48.0",
+              "version": "2026.48.2",
               "versionCodes": null,
               "isExperimental": true,
               "minSdk": 32,
@@ -11289,7 +11431,7 @@
               "description": null
             },
             {
-              "version": "2026.48.0",
+              "version": "2026.48.2",
               "versionCodes": null,
               "isExperimental": true,
               "minSdk": 32,
@@ -11439,7 +11581,7 @@
               "description": null
             },
             {
-              "version": "2026.48.0",
+              "version": "2026.48.2",
               "versionCodes": null,
               "isExperimental": true,
               "minSdk": 32,
@@ -11668,7 +11810,7 @@
               "description": null
             },
             {
-              "version": "2026.48.0",
+              "version": "2026.48.2",
               "versionCodes": null,
               "isExperimental": true,
               "minSdk": 32,
@@ -11739,7 +11881,7 @@
               "description": null
             },
             {
-              "version": "2026.48.0",
+              "version": "2026.48.2",
               "versionCodes": null,
               "isExperimental": true,
               "minSdk": 32,
@@ -11889,7 +12031,7 @@
               "description": null
             },
             {
-              "version": "2026.48.0",
+              "version": "2026.48.2",
               "versionCodes": null,
               "isExperimental": true,
               "minSdk": 32,
@@ -11960,7 +12102,7 @@
               "description": null
             },
             {
-              "version": "2026.48.0",
+              "version": "2026.48.2",
               "versionCodes": null,
               "isExperimental": true,
               "minSdk": 32,
@@ -12096,7 +12238,7 @@
               "description": null
             },
             {
-              "version": "2026.48.0",
+              "version": "2026.48.2",
               "versionCodes": null,
               "isExperimental": true,
               "minSdk": 32,
@@ -12167,7 +12309,7 @@
               "description": null
             },
             {
-              "version": "2026.48.0",
+              "version": "2026.48.2",
               "versionCodes": null,
               "isExperimental": true,
               "minSdk": 32,
@@ -12238,7 +12380,7 @@
               "description": null
             },
             {
-              "version": "2026.48.0",
+              "version": "2026.48.2",
               "versionCodes": null,
               "isExperimental": true,
               "minSdk": 32,
@@ -12690,7 +12832,7 @@
               "description": null
             },
             {
-              "version": "2026.48.0",
+              "version": "2026.48.2",
               "versionCodes": null,
               "isExperimental": true,
               "minSdk": 32,
@@ -12761,7 +12903,7 @@
               "description": null
             },
             {
-              "version": "2026.48.0",
+              "version": "2026.48.2",
               "versionCodes": null,
               "isExperimental": true,
               "minSdk": 32,
@@ -13743,7 +13885,7 @@
               "description": null
             },
             {
-              "version": "2026.48.0",
+              "version": "2026.48.2",
               "versionCodes": null,
               "isExperimental": true,
               "minSdk": 32,
@@ -13814,7 +13956,7 @@
               "description": null
             },
             {
-              "version": "2026.48.0",
+              "version": "2026.48.2",
               "versionCodes": null,
               "isExperimental": true,
               "minSdk": 32,
@@ -14252,7 +14394,7 @@
               "description": null
             },
             {
-              "version": "2026.48.0",
+              "version": "2026.48.2",
               "versionCodes": null,
               "isExperimental": true,
               "minSdk": 32,
@@ -14633,7 +14775,7 @@
               "description": null
             },
             {
-              "version": "2026.48.0",
+              "version": "2026.48.2",
               "versionCodes": null,
               "isExperimental": true,
               "minSdk": 32,
@@ -15829,7 +15971,7 @@
               "description": null
             },
             {
-              "version": "2026.48.0",
+              "version": "2026.48.2",
               "versionCodes": null,
               "isExperimental": true,
               "minSdk": 32,
@@ -15877,7 +16019,7 @@
     },
     {
       "name": "Post side panel",
-      "description": "Adds an option to open posts in a panel next to the feed on wide tablet screens.",
+      "description": "Adds options to open posts in a panel next to the feed on wide tablet screens, or in a bottom sheet over the feed on narrower screens.",
       "default": true,
       "category": null,
       "compatiblePackages": [
@@ -15900,7 +16042,7 @@
               "description": null
             },
             {
-              "version": "2026.48.0",
+              "version": "2026.48.2",
               "versionCodes": null,
               "isExperimental": true,
               "minSdk": 32,
@@ -15971,7 +16113,7 @@
               "description": null
             },
             {
-              "version": "2026.48.0",
+              "version": "2026.48.2",
               "versionCodes": null,
               "isExperimental": true,
               "minSdk": 32,
@@ -16107,7 +16249,7 @@
               "description": null
             },
             {
-              "version": "2026.48.0",
+              "version": "2026.48.2",
               "versionCodes": null,
               "isExperimental": true,
               "minSdk": 32,
@@ -16257,7 +16399,7 @@
               "description": null
             },
             {
-              "version": "2026.48.0",
+              "version": "2026.48.2",
               "versionCodes": null,
               "isExperimental": true,
               "minSdk": 32,
@@ -16746,7 +16888,7 @@
               "description": null
             },
             {
-              "version": "2026.48.0",
+              "version": "2026.48.2",
               "versionCodes": null,
               "isExperimental": true,
               "minSdk": 32,
@@ -17486,7 +17628,7 @@
               "description": null
             },
             {
-              "version": "2026.48.0",
+              "version": "2026.48.2",
               "versionCodes": null,
               "isExperimental": true,
               "minSdk": 32,
@@ -17780,7 +17922,7 @@
               "description": null
             },
             {
-              "version": "2026.48.0",
+              "version": "2026.48.2",
               "versionCodes": null,
               "isExperimental": true,
               "minSdk": 32,
@@ -17851,7 +17993,7 @@
               "description": null
             },
             {
-              "version": "2026.48.0",
+              "version": "2026.48.2",
               "versionCodes": null,
               "isExperimental": true,
               "minSdk": 32,
@@ -18080,7 +18222,7 @@
               "description": null
             },
             {
-              "version": "2026.48.0",
+              "version": "2026.48.2",
               "versionCodes": null,
               "isExperimental": true,
               "minSdk": 32,
@@ -18295,7 +18437,7 @@
               "description": null
             },
             {
-              "version": "2026.48.0",
+              "version": "2026.48.2",
               "versionCodes": null,
               "isExperimental": true,
               "minSdk": 32,
@@ -18613,7 +18755,7 @@
               "description": null
             },
             {
-              "version": "2026.48.0",
+              "version": "2026.48.2",
               "versionCodes": null,
               "isExperimental": true,
               "minSdk": 32,
@@ -18793,6 +18935,71 @@
             },
             {
               "version": "20.26.46",
+              "versionCodes": null,
+              "isExperimental": false,
+              "minSdk": 26,
+              "description": null
+            }
+          ]
+        }
+      ],
+      "options": []
+    },
+    {
+      "name": "Smart downloads",
+      "description": "Adds an option to automatically download the songs that are played often, and to remove them when they are no longer played.",
+      "default": true,
+      "category": null,
+      "compatiblePackages": [
+        {
+          "packageName": "com.google.android.apps.youtube.music",
+          "name": "YouTube Music",
+          "description": null,
+          "apkFileType": "APK_REQUIRED",
+          "appIconColor": "#FF0000",
+          "signatures": [
+            "6a2f65ec694a6a632acdcb5080912a565f903d4b8d83f0eb8e44fbdf2660d8e1",
+            "a2a1ad7ba7f41dfca4514e2afeb90691719af6d0fdbed4b09bbf0ed897701ceb"
+          ],
+          "formFactor": "MOBILE",
+          "targets": [
+            {
+              "version": "9.47.52",
+              "versionCodes": null,
+              "isExperimental": true,
+              "minSdk": 28,
+              "description": null
+            },
+            {
+              "version": "9.46.55",
+              "versionCodes": null,
+              "isExperimental": true,
+              "minSdk": 28,
+              "description": null
+            },
+            {
+              "version": "9.44.52",
+              "versionCodes": null,
+              "isExperimental": true,
+              "minSdk": 26,
+              "description": null
+            },
+            {
+              "version": "9.35.54",
+              "versionCodes": null,
+              "isExperimental": false,
+              "minSdk": 26,
+              "description": null
+            },
+            {
+              "version": "9.30.53",
+              "versionCodes": null,
+              "isExperimental": false,
+              "minSdk": 26,
+              "description": null
+            },
+            {
+              "version": "9.15.51",
               "versionCodes": null,
               "isExperimental": false,
               "minSdk": 26,
@@ -19477,7 +19684,7 @@
               "description": null
             },
             {
-              "version": "2026.48.0",
+              "version": "2026.48.2",
               "versionCodes": null,
               "isExperimental": true,
               "minSdk": 32,
@@ -19699,7 +19906,7 @@
               "description": null
             },
             {
-              "version": "2026.48.0",
+              "version": "2026.48.2",
               "versionCodes": null,
               "isExperimental": true,
               "minSdk": 32,
@@ -19849,7 +20056,7 @@
               "description": null
             },
             {
-              "version": "2026.48.0",
+              "version": "2026.48.2",
               "versionCodes": null,
               "isExperimental": true,
               "minSdk": 32,
@@ -19920,7 +20127,7 @@
               "description": null
             },
             {
-              "version": "2026.48.0",
+              "version": "2026.48.2",
               "versionCodes": null,
               "isExperimental": true,
               "minSdk": 32,
@@ -20082,7 +20289,7 @@
               "description": null
             },
             {
-              "version": "2026.48.0",
+              "version": "2026.48.2",
               "versionCodes": null,
               "isExperimental": true,
               "minSdk": 32,
@@ -20806,7 +21013,7 @@
               "description": null
             },
             {
-              "version": "2026.48.0",
+              "version": "2026.48.2",
               "versionCodes": null,
               "isExperimental": true,
               "minSdk": 32,
@@ -20877,7 +21084,7 @@
               "description": null
             },
             {
-              "version": "2026.48.0",
+              "version": "2026.48.2",
               "versionCodes": null,
               "isExperimental": true,
               "minSdk": 32,
@@ -21074,6 +21281,77 @@
               "versionCodes": null,
               "isExperimental": false,
               "minSdk": 26,
+              "description": null
+            }
+          ]
+        }
+      ],
+      "options": []
+    },
+    {
+      "name": "Volume key navigation",
+      "description": "Adds an option to use the volume keys to move between posts on feeds and between top-level comments on a post's page. This patch works with Reddit 2026.37.0 and newer.",
+      "default": true,
+      "category": null,
+      "compatiblePackages": [
+        {
+          "packageName": "com.reddit.frontpage",
+          "name": "Reddit",
+          "description": null,
+          "apkFileType": "APKM",
+          "appIconColor": "#FF4500",
+          "signatures": [
+            "970b91143813b4c9d5f3634f672c9fcaa5621b4efaaedafd6c235cbbb869736f"
+          ],
+          "formFactor": "MOBILE",
+          "targets": [
+            {
+              "version": "2026.49.0",
+              "versionCodes": null,
+              "isExperimental": true,
+              "minSdk": 32,
+              "description": null
+            },
+            {
+              "version": "2026.48.2",
+              "versionCodes": null,
+              "isExperimental": true,
+              "minSdk": 32,
+              "description": null
+            },
+            {
+              "version": "2026.47.0",
+              "versionCodes": null,
+              "isExperimental": true,
+              "minSdk": 32,
+              "description": null
+            },
+            {
+              "version": "2026.40.0",
+              "versionCodes": null,
+              "isExperimental": false,
+              "minSdk": 32,
+              "description": null
+            },
+            {
+              "version": "2026.37.0",
+              "versionCodes": null,
+              "isExperimental": false,
+              "minSdk": 29,
+              "description": null
+            },
+            {
+              "version": "2026.24.0",
+              "versionCodes": null,
+              "isExperimental": false,
+              "minSdk": 29,
+              "description": null
+            },
+            {
+              "version": "2026.10.0",
+              "versionCodes": null,
+              "isExperimental": false,
+              "minSdk": 28,
               "description": null
             }
           ]

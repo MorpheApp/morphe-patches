@@ -225,8 +225,6 @@ Blok ekran yoki bildirishnoma o'tish jarayonida qisqa muddatga eski holatni ko'r
 Musiqa videosini tomosha qilish uchun krossfeydni to'xtatish ba'zi videolarni qora ekranda qoldirishi mumkin. Qo'shiqni tanlashdan oldin krossfeydni to'xtatish bunga yo'l qo'ymaydi"</string>
   <string name="morphe_music_crossfade_about_unsupported_title">Qo\'llab-quvvatlanmaydi</string>
   <string name="morphe_music_crossfade_about_unsupported_summary">Audioni transmissiya qilish yoki ko’zgulash (Chromecast, ekran yoki audio ko’zgulashi)</string>
-  <string name="morphe_music_crossfade_about_credit_title">Mualliflar</string>
-  <string name="morphe_music_crossfade_about_credit_summary">Krosfeyd funksiyasi VazerOG tomonidan yaratilgan</string>
   <!-- interaction.remember.repeatstate.rememberRepeatStatePatch-->
   <string name="morphe_music_remember_repeat_state_title">Takrorlash rejimini eslab qolish</string>
   <!-- interaction.remember.shufflestate.rememberShuffleStatePatch -->
@@ -255,6 +253,9 @@ Musiqa videosini tomosha qilish uchun krossfeydni to'xtatish ba'zi videolarni qo
   <!-- video.effects.videoEffectsPatch -->
   <string name="morphe_music_video_effect_menu_summary">Video ijro etilayotganda pleyer menyusiga Video effektni qo\'shadi</string>
   <string name="morphe_music_video_effect_next_video">Effekt keyingi videodan boshlab ko\'rsatiladi</string>
+  <!-- video.quality.modernVideoQualityMenuPatch -->
+  <string name="morphe_music_modern_video_quality_menu_title">Zamonaviy sifat menyusi</string>
+  <string name="morphe_music_modern_video_quality_menu_summary">Video sifatlarini pleyer menyusi bilan bir xil uslubdagi menyuda ko\'rsatadi</string>
   <!-- layout.captions.disableAutoCaptionsPatch -->
   <string name="morphe_music_disable_auto_captions_title">Avtomatik subtitrlarni o\'chirish</string>
   <string name="morphe_music_disable_auto_captions_summary">Video boshlanganda subtitrlarni avtomatik yoqish o\'chirilgan, jumladan videoda standart holatda yoqilgan subtitrlari ham</string>
@@ -414,6 +415,8 @@ Musiqa videosini tomosha qilish uchun krossfeydni to'xtatish ba'zi videolarni qo
   <string name="morphe_music_miniplayer_screen_summary">Miniplayer uslubini, tugmalarini va ishoralarini o\'zgartiring</string>
   <string name="morphe_music_miniplayer_glass_title">Shisha effektini yoqish</string>
   <string name="morphe_music_miniplayer_glass_summary">Suzuvchi miniplayerni yumaloq, yarim shaffof shisha kartasiga o\'xshash holda ko\'rsatadi</string>
+  <string name="morphe_music_miniplayer_glass_merge_navigation_bar_title">Navigatsiya paneli bilan birlashtirish</string>
+  <string name="morphe_music_miniplayer_glass_merge_navigation_bar_summary">Shisha mini-pleyer va shisha navigatsiya panelini bitta shisha karta ko\'rinishida ko\'rsatadi. Shisha navigatsiya paneli talab qilinadi</string>
   <string name="morphe_music_miniplayer_glass_style_title">Shishasimon miniplayer uslubi</string>
   <string name="morphe_music_miniplayer_glass_style_summary">Shishasimon miniplayerning burchak radiusi, muqova chetlaridagi masofa, chegaralar yorqinligi va shaffofligini ko\'rinish bilan sozlang</string>
   <string name="morphe_music_miniplayer_glass_artwork_padding_title">Muqova chetlari masofasi</string>
@@ -1097,4 +1100,143 @@ Fon rejimida ijro etilayotgan vaqtda ishlashini ta'minlash uchun YouTube Music'n
   <string name="morphe_music_smart_loudness_auto_limit">Buzilishni avtomatik kamaytirish</string>
   <string name="morphe_music_smart_loudness_auto_limit_summary">Kuchaytirishni +2 dB bilan cheklaydi. Busiz yuqori kuchaytirishni tasdiqlash kerak</string>
   <string name="morphe_music_smart_loudness_confirm_gain">Past tovushli treklar +%1$d dB gacha kuchaytirilsinmi? Baland qismlar siqiladi va Crossfade ustma-ust tushgan treklarni cheklaydi, ammo audio baribir qirqilishi va buzilishi mumkin.</string>
+  <!-- interaction.downloads.smartDownloadsPatch -->
+  <string name="morphe_music_smart_downloads_screen_title">Aqlli yuklamalar</string>
+  <string name="morphe_music_smart_downloads_screen_summary">Siz tez-tez tinglaydigan qo\'shiqlarni avtomatik ravishda yuklab oling</string>
+  <string name="morphe_music_smart_downloads_title">Aqlli yuklamalarni yoqish</string>
+  <string name="morphe_music_smart_downloads_summary">Qo\'shiqlar bir necha marta tinglangandan keyin yuklab olinadi va tinglanmay qolganda olib tashlanadi. O\'zingiz yuklab olgan qo\'shiqlar hech qachon olib tashlanmaydi</string>
+  <string name="morphe_music_smart_downloads_play_threshold_title">Yuklab olishdan oldin tinglashlar soni</string>
+  <string name="morphe_music_smart_downloads_play_threshold_entry_3">3 ta tinglash</string>
+  <string name="morphe_music_smart_downloads_play_threshold_entry_4">4 ta tinglash</string>
+  <string name="morphe_music_smart_downloads_play_threshold_entry_5">5 ta tinglash</string>
+  <string name="morphe_music_smart_downloads_max_songs_title">Maksimal qo\'shiqlar soni</string>
+  <string name="morphe_music_smart_downloads_max_songs_summary">Aqlli yuklamalar saqlaydigan maksimal qo\'shiqlar soni</string>
+  <string name="morphe_music_smart_downloads_max_storage_title">Maksimal xotira</string>
+  <string name="morphe_music_smart_downloads_max_storage_summary">Aqlli yuklamalar qo\'shiqlarining ishg\'ulaydigan maksimal xotirasi</string>
+  <string name="morphe_music_smart_downloads_storage_mode_title">Xotira rejimi</string>
+  <string name="morphe_music_smart_downloads_storage_mode_entry_save_storage">Xotirani tejash</string>
+  <string name="morphe_music_smart_downloads_storage_mode_entry_balanced">Muvozanatlangan</string>
+  <string name="morphe_music_smart_downloads_storage_mode_entry_keep_more_songs">Ko\'proq qo\'shiqlar saqlash</string>
+  <string name="morphe_music_smart_downloads_cleanup_mode_title">Tozalash</string>
+  <string name="morphe_music_smart_downloads_cleanup_mode_entry_automatic">Avtomatik</string>
+  <string name="morphe_music_smart_downloads_cleanup_mode_entry_manual">Faol bo\'lmagan qo\'shiqlarni qo\'lda olib tashlash</string>
+  <string name="morphe_music_smart_downloads_cleanup_mode_entry_never">Qo\'shiqlarni hech qachon olib tashlamaslik</string>
+  <string name="morphe_music_smart_downloads_inactivity_days_title">Faol bo\'lmagan qo\'shiqlarni olib tashlash</string>
+  <string name="morphe_music_smart_downloads_inactivity_days_entry_7">7 kun davomida tinglanmagandan keyin</string>
+  <string name="morphe_music_smart_downloads_inactivity_days_entry_14">14 kun davomida tinglanmagandan keyin</string>
+  <string name="morphe_music_smart_downloads_inactivity_days_entry_30">30 kun davomida tinglanmagandan keyin</string>
+  <string name="morphe_music_smart_downloads_inactivity_days_entry_never">Hech qachon</string>
+  <string name="morphe_music_smart_downloads_reset_days_title">Davriy ravishda qayta boshlash</string>
+  <string name="morphe_music_smart_downloads_reset_days_entry_off">O\'chirilgan</string>
+  <string name="morphe_music_smart_downloads_reset_days_entry_30">Har 30 kunda</string>
+  <string name="morphe_music_smart_downloads_reset_days_entry_60">Har 60 kunda</string>
+  <string name="morphe_music_smart_downloads_wifi_only_title">Faqat Wi-Fi</string>
+  <string name="morphe_music_smart_downloads_wifi_only_summary">Qo\'shiqlar faqat cheklovsiz Wi-Fi tarmog\'ida yuklab olinadi</string>
+  <string name="morphe_music_smart_downloads_like_boost_title">Yoqtirilgan qo\'shiqlarni yuklab olish</string>
+  <string name="morphe_music_smart_downloads_like_boost_summary">Qo\'shiqlarni yoqtirganingizda ular darhol yuklab olinadi</string>
+  <string name="morphe_music_smart_downloads_battery_guard_title">Quvvat past bo\'lganda to\'xtatish</string>
+  <string name="morphe_music_smart_downloads_battery_guard_summary">Batareya quvvati 15% dan past bo\'lganda va quvvatlanmayotganida qo\'shiqlar yuklab olinmaydi</string>
+  <string name="morphe_music_smart_downloads_status_title">Holat</string>
+  <string name="morphe_music_smart_downloads_status_summary">Aqlli yuklamalar qo\'shiqlarini va faoliyatini ko\'rsatish</string>
+  <string name="morphe_music_smart_downloads_cleanup_title">Tozalash</string>
+  <string name="morphe_music_smart_downloads_cleanup_summary">Qo\'shiqlarni olib tashlash yoki himoya qilish, yoki qadalmagan yoki himoyalanmagan barcha qo\'shiqlarni olib tashlash</string>
+  <string name="morphe_music_smart_downloads_status_summary_format">%1$s/%2$s qo\'shiqlar - %3$s/%4$s MB - %5$s qadalgan</string>
+  <string name="morphe_music_smart_downloads_error_not_ready">YouTube Music yuklab olishni boshlay olmadi</string>
+  <string name="morphe_music_smart_downloads_remove_unavailable">Qo\'shiqlarni hali olib tashlab bo\'lmaydi. Qo\'shiqni tinglang yoki yuklamalaringizni oching, so\'ngra qayta urinib ko\'ring</string>
+  <string name="morphe_music_smart_downloads_activity_score">Ball %s</string>
+  <string name="morphe_music_smart_downloads_activity_verified">Yuklab olindi</string>
+  <string name="morphe_music_smart_downloads_activity_removed_user">Siz tomonidan olib tashlandi</string>
+  <string name="morphe_music_smart_downloads_activity_excluded_user">Siz tomonidan istisno qilindi</string>
+  <string name="morphe_music_smart_downloads_activity_reset_title">Qayta boshlandi</string>
+  <string name="morphe_music_smart_downloads_activity_reset_detail">Qadalmagan yoki himoyalanmagan barcha qo\'shiqlar olib tashlandi</string>
+  <string name="morphe_music_smart_downloads_activity_restored_title">Zaxira nusxasi tiklandi</string>
+  <string name="morphe_music_smart_downloads_activity_restored_detail">%1$s ta qo\'shiq tiklandi, %2$s ta navbatga qo\'yildi</string>
+  <string name="morphe_music_smart_downloads_reason_removed_in_app">YouTube Music yuklamalaridan olib tashlandi</string>
+  <string name="morphe_music_smart_downloads_reason_inactive">%s kun davomida tinglanmadi</string>
+  <string name="morphe_music_smart_downloads_reason_limits">Maksimal qo\'shiqlar soni yoki xotira limiti oshib ketdi</string>
+  <string name="morphe_music_smart_downloads_reason_manual">Siz tomonidan tozalandi</string>
+  <string name="morphe_music_smart_downloads_toast_queued_like">Yoqtirilgan qo\'shiq yuklab olinmoqda</string>
+  <string name="morphe_music_smart_downloads_menu_pin">Aqlli yuklamalarga qadalash</string>
+  <string name="morphe_music_smart_downloads_menu_unpin">Aqlli yuklamalardan qadalsiz qilish</string>
+  <string name="morphe_music_smart_downloads_toast_pinned">Aqlli yuklamalarga qadaldildi</string>
+  <string name="morphe_music_smart_downloads_toast_unpinned">Aqlli yuklamalardan qadalsiz qilindi</string>
+  <string name="morphe_music_smart_downloads_dashboard_title">Aqlli yuklamalar</string>
+  <string name="morphe_music_smart_downloads_header_summary">%1$s - %2$s navbatga qo\'yildi</string>
+  <string name="morphe_music_smart_downloads_search_hint">Nomi yoki ijrochisini qidiring</string>
+  <string name="morphe_music_smart_downloads_sort_prefix">Saralash: %s</string>
+  <string name="morphe_music_smart_downloads_sort_score">Ball</string>
+  <string name="morphe_music_smart_downloads_sort_plays">Tinglashlar</string>
+  <string name="morphe_music_smart_downloads_sort_recent">Yaqinda</string>
+  <string name="morphe_music_smart_downloads_sort_size">Hajmi</string>
+  <string name="morphe_music_smart_downloads_tab_tracks">Qo\'shiqlar</string>
+  <string name="morphe_music_smart_downloads_tab_overview">Umumiy ko\'rinish</string>
+  <string name="morphe_music_smart_downloads_tab_activity">Faoliyat</string>
+  <string name="morphe_music_smart_downloads_tab_insights">Tahlillar</string>
+  <string name="morphe_music_smart_downloads_btn_backup">Zaxira nusxa olish</string>
+  <string name="morphe_music_smart_downloads_btn_restore">Tiklash</string>
+  <string name="morphe_music_smart_downloads_btn_close">Yopish</string>
+  <string name="morphe_music_smart_downloads_backup_saved">Zaxira nusxasi %s ga saqlandi</string>
+  <string name="morphe_music_smart_downloads_backup_failed">Zaxira nusxasini saqlab bo\'lmadi</string>
+  <string name="morphe_music_smart_downloads_restore_ok">%1$s ta qo\'shiq tiklandi, %2$s ta navbatga qo\'yildi</string>
+  <string name="morphe_music_smart_downloads_restore_none">Zaxira nusxasi topilmadi</string>
+  <string name="morphe_music_smart_downloads_action_pin">Qadash</string>
+  <string name="morphe_music_smart_downloads_action_unpin">Qadalsiz qilish</string>
+  <string name="morphe_music_smart_downloads_action_protect">Himoya qilish</string>
+  <string name="morphe_music_smart_downloads_action_unprotect">Himoyadan chiqarish</string>
+  <string name="morphe_music_smart_downloads_action_cache_now">Hozir yuklab olish</string>
+  <string name="morphe_music_smart_downloads_action_exclude">Istisno qilish va olib tashlash</string>
+  <string name="morphe_music_smart_downloads_action_delete">Olib tashlash</string>
+  <string name="morphe_music_smart_downloads_toast_protected">Himoyalangan</string>
+  <string name="morphe_music_smart_downloads_toast_unprotected">Himoyalanmagan</string>
+  <string name="morphe_music_smart_downloads_toast_queued_critical">Keyingisi yuklanmoqda</string>
+  <string name="morphe_music_smart_downloads_toast_excluded">Istisno qilindi</string>
+  <string name="morphe_music_smart_downloads_toast_deleted">Olib tashlandi</string>
+  <string name="morphe_music_smart_downloads_state_cached">Yuklab olindi</string>
+  <string name="morphe_music_smart_downloads_state_downloading">Yuklanmoqda</string>
+  <string name="morphe_music_smart_downloads_state_plays">%1$s/%2$s tinglash</string>
+  <string name="morphe_music_smart_downloads_tag_pinned">Qadalgan</string>
+  <string name="morphe_music_smart_downloads_tag_protected">Himoyalangan</string>
+  <string name="morphe_music_smart_downloads_tag_liked">Yoqtirilgan</string>
+  <string name="morphe_music_smart_downloads_overview_text">"Qo'shiqlar
+- Yuklab olindi: %1$s / %2$s
+- yuklanmoqda: %3$s
+- qadalgan: %4$s
+- himoyalangan: %5$s
+- yoqtirilgan: %6$s
+- navbatda: %7$s
+- xatolik: %8$s
+
+Xotira
+- ishlatilgan (taxminan): %9$s MB
+- maksimal: %10$s MB (%11$s)
+- qoldiq: %12$s MB
+- qurilmadagi bo'sh joy: %13$s MB
+- tozalash: %14$s
+- tozalanadigan qo'shiqlar: %15$s"</string>
+  <string name="morphe_music_smart_downloads_activity_empty">Hali faoliyat yo\'q</string>
+  <string name="morphe_music_smart_downloads_insights_top">Eng ko\'p tinglanganlar</string>
+  <string name="morphe_music_smart_downloads_insights_approaching">Yaxshilab tinglanish arafasida</string>
+  <string name="morphe_music_smart_downloads_insights_none">Yo\'q</string>
+  <string name="morphe_music_smart_downloads_insights_queue">Navbat</string>
+  <string name="morphe_music_smart_downloads_insights_queue_empty">Navbat bo\'sh</string>
+  <string name="morphe_music_smart_downloads_clear_title">Tozalash</string>
+  <string name="morphe_music_smart_downloads_clear_opt_preview">Tozalash kerak bo\'lgan qo\'shiqlarni ko\'rsatish</string>
+  <string name="morphe_music_smart_downloads_clear_opt_select">Qo\'shiqlarni olib tashlash</string>
+  <string name="morphe_music_smart_downloads_clear_opt_protect">Qo\'shiqlarni himoya qilish</string>
+  <string name="morphe_music_smart_downloads_clear_opt_all">Qadalmagan yoki himoyalanmagan barcha qo\'shiqlarni olib tashlash</string>
+  <string name="morphe_music_smart_downloads_preview_title">Tozalash</string>
+  <string name="morphe_music_smart_downloads_preview_empty">Tozalash uchun qo\'shiqlar yo\'q</string>
+  <string name="morphe_music_smart_downloads_preview_candidates_title">Tozalanishi kerak bo\'lgan qo\'shiqlar (%s)</string>
+  <string name="morphe_music_smart_downloads_preview_run">Tozalash</string>
+  <string name="morphe_music_smart_downloads_preview_cleaned">%s ta qo\'shiq olib tashlandi</string>
+  <string name="morphe_music_smart_downloads_no_tracks">Aqlli yuklamalarda hali qo\'shiqlar yo\'q</string>
+  <string name="morphe_music_smart_downloads_delete_selected_title">Qo\'shiqlarni olib tashlash</string>
+  <string name="morphe_music_smart_downloads_delete_selected_btn">Olib tashlash</string>
+  <string name="morphe_music_smart_downloads_removed_count">%s ta qo\'shiq olib tashlandi</string>
+  <string name="morphe_music_smart_downloads_protect_title">Qo\'shiqlarni himoya qilish</string>
+  <string name="morphe_music_smart_downloads_done">Tayyor</string>
+  <string name="morphe_music_smart_downloads_confirm_clear_title">Barcha qo\'shiqlarni olib tashlaysizmi?</string>
+  <string name="morphe_music_smart_downloads_confirm_clear_msg">Qadalgan va himoyalangan qo\'shiqlar saqlanadi.</string>
+  <string name="morphe_music_smart_downloads_clear_btn">Olib tashlash</string>
+  <string name="morphe_music_smart_downloads_cleared_toast">Qo\'shiqlar olib tashlandi</string>
 </resources>

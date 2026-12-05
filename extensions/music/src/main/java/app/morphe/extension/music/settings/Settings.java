@@ -28,6 +28,9 @@ import app.morphe.extension.music.patches.lyrics.derive.WordCloudStopwords;
 import app.morphe.extension.music.patches.lyrics.model.LyricsFilterDefaults;
 import app.morphe.extension.music.patches.lyrics.model.MiniLyricsFormatter;
 import app.morphe.extension.music.patches.soundproof.domain.AiDetectionPolicy;
+import app.morphe.extension.music.patches.smartdownloads.SmartCleanupEngine.CleanupMode;
+import app.morphe.extension.music.patches.smartdownloads.SmartCleanupEngine.StorageMode;
+import app.morphe.extension.music.patches.smartdownloads.SmartDownloadsManager;
 import app.morphe.extension.music.sponsorblock.MusicSponsorBlockConfig;
 import app.morphe.extension.shared.Logger;
 import app.morphe.extension.shared.patches.DownloadMode;
@@ -416,6 +419,7 @@ public class Settings extends SharedYouTubeSettings {
     public static final IntegerSetting SMART_LOUDNESS_MAX_GAIN = new IntegerSetting("morphe_music_smart_loudness_max_gain", 3);
     public static final IntegerSetting SMART_LOUDNESS_CONFIRMED_GAIN = new IntegerSetting("morphe_music_smart_loudness_confirmed_gain", 3);
     public static final BooleanSetting SMART_LOUDNESS_AUTO_LIMIT = new BooleanSetting("morphe_music_smart_loudness_auto_limit", FALSE);
+    public static final IntegerSetting SMART_LOUDNESS_SONG_BOOST = new IntegerSetting("morphe_music_smart_loudness_song_boost", 0);
 
     // Crossfade
     private static final Setting.Availability CROSSFADE_AVAILABILITY = new CrossfadeAvailability();
@@ -476,6 +480,7 @@ public class Settings extends SharedYouTubeSettings {
     public static final BooleanSetting MINIPLAYER_NEXT_BUTTON = new BooleanSetting("morphe_music_miniplayer_next_button", TRUE, true);
     public static final BooleanSetting MINIPLAYER_PREVIOUS_BUTTON = new BooleanSetting("morphe_music_miniplayer_previous_button", TRUE, true);
     public static final BooleanSetting MINIPLAYER_GLASS = new BooleanSetting("morphe_music_miniplayer_glass", FALSE, true);
+    public static final BooleanSetting MINIPLAYER_GLASS_MERGE_NAVIGATION_BAR = new BooleanSetting("morphe_music_miniplayer_glass_merge_navigation_bar", FALSE, true, parentsAll(parent(NAVIGATION_BAR_GLASS), parent(MINIPLAYER_GLASS), parentNot(HIDE_NAVIGATION_BAR)));
     public static final IntegerSetting MINIPLAYER_GLASS_OPACITY = new IntegerSetting("morphe_music_miniplayer_glass_opacity", 20, false, parent(MINIPLAYER_GLASS));
     public static final IntegerSetting MINIPLAYER_GLASS_BLUR = new IntegerSetting("morphe_music_miniplayer_glass_blur", 20, false, parent(MINIPLAYER_GLASS));
     public static final IntegerSetting MINIPLAYER_GLASS_RIM = new IntegerSetting("morphe_music_miniplayer_glass_rim", 50, false, parent(MINIPLAYER_GLASS));
@@ -499,6 +504,7 @@ public class Settings extends SharedYouTubeSettings {
     // Scrobbling
     public static final BooleanSetting LISTENBRAINZ_SCROBBLING = new BooleanSetting("morphe_music_listenbrainz_enabled", FALSE, true);
     public static final StringSetting LISTENBRAINZ_USER_TOKEN = new StringSetting("morphe_music_listenbrainz_token", "", false, parent(LISTENBRAINZ_SCROBBLING));
+    public static final StringSetting LISTENBRAINZ_API_URL = new StringSetting("morphe_music_listenbrainz_api_url", "https://api.listenbrainz.org/", parent(LISTENBRAINZ_SCROBBLING));
     public static final BooleanSetting LISTENBRAINZ_NOW_PLAYING = new BooleanSetting("morphe_music_listenbrainz_now_playing", FALSE, true, parent(LISTENBRAINZ_SCROBBLING));
     public static final IntegerSetting LISTENBRAINZ_MIN_SONG_DURATION = new IntegerSetting("morphe_music_listenbrainz_min_song_duration", 30, true, parent(LISTENBRAINZ_SCROBBLING));
     public static final IntegerSetting LISTENBRAINZ_DELAY_PERCENT = new IntegerSetting("morphe_music_listenbrainz_delay_percent", 50, true, parent(LISTENBRAINZ_SCROBBLING));
@@ -542,6 +548,19 @@ public class Settings extends SharedYouTubeSettings {
     public static final StringSetting SB_CATEGORY_FILLER_COLOR = new StringSetting("morphe_sb_filler_color", "#FF7300FF", parent(SB_ENABLED));
     public static final StringSetting SB_CATEGORY_MUSIC_OFFTOPIC = new StringSetting("morphe_sb_music_offtopic", SKIP_AUTOMATICALLY.morpheKeyValue, parent(SB_ENABLED));
     public static final StringSetting SB_CATEGORY_MUSIC_OFFTOPIC_COLOR = new StringSetting("morphe_sb_music_offtopic_color", "#FFFF9900", parent(SB_ENABLED));
+
+    // Smart downloads
+    public static final BooleanSetting SMART_DOWNLOADS = new BooleanSetting("morphe_music_smart_downloads", FALSE);
+    public static final IntegerSetting SMART_DOWNLOADS_PLAY_THRESHOLD = new IntegerSetting("morphe_music_smart_downloads_play_threshold", 3, parent(SMART_DOWNLOADS));
+    public static final IntegerSetting SMART_DOWNLOADS_MAX_SONGS = new IntegerSetting("morphe_music_smart_downloads_max_songs", 60, parent(SMART_DOWNLOADS));
+    public static final IntegerSetting SMART_DOWNLOADS_MAX_STORAGE = new IntegerSetting("morphe_music_smart_downloads_max_storage", 1000, parent(SMART_DOWNLOADS));
+    public static final EnumSetting<StorageMode> SMART_DOWNLOADS_STORAGE_MODE = new EnumSetting<>("morphe_music_smart_downloads_storage_mode", StorageMode.BALANCED, parent(SMART_DOWNLOADS));
+    public static final EnumSetting<CleanupMode> SMART_DOWNLOADS_CLEANUP_MODE = new EnumSetting<>("morphe_music_smart_downloads_cleanup_mode", CleanupMode.AUTOMATIC, parent(SMART_DOWNLOADS));
+    public static final IntegerSetting SMART_DOWNLOADS_INACTIVITY_DAYS = new IntegerSetting("morphe_music_smart_downloads_inactivity_days", 14, parent(SMART_DOWNLOADS));
+    public static final IntegerSetting SMART_DOWNLOADS_RESET_DAYS = new IntegerSetting("morphe_music_smart_downloads_reset_days", 0, parent(SMART_DOWNLOADS));
+    public static final BooleanSetting SMART_DOWNLOADS_WIFI_ONLY = new BooleanSetting("morphe_music_smart_downloads_wifi_only", TRUE, parent(SMART_DOWNLOADS));
+    public static final BooleanSetting SMART_DOWNLOADS_LIKE_BOOST = new BooleanSetting("morphe_music_smart_downloads_like_boost", TRUE, parent(SMART_DOWNLOADS));
+    public static final BooleanSetting SMART_DOWNLOADS_BATTERY_GUARD = new BooleanSetting("morphe_music_smart_downloads_battery_guard", TRUE, parent(SMART_DOWNLOADS));
 
     // Video
     public static final BooleanSetting VIDEO_EFFECT_MENU = new BooleanSetting("morphe_music_video_effect_menu", TRUE);
@@ -626,6 +645,10 @@ public class Settings extends SharedYouTubeSettings {
                 30, 95, 5, "%"));
         SeekBarPreference.register(new SeekBarConfig(LASTFM_DELAY_SECONDS,
                 30, 360, 10, "s"));
+        SeekBarPreference.register(new SeekBarConfig(SMART_DOWNLOADS_MAX_SONGS,
+                SmartDownloadsManager.MIN_MAX_SONGS, 1000, 10, ""));
+        SeekBarPreference.register(new SeekBarConfig(SMART_DOWNLOADS_MAX_STORAGE,
+                SmartDownloadsManager.MIN_MAX_STORAGE_MB, 20000, 250, " MB"));
         SeekBarPreference.register(new SeekBarConfig(SOUNDPROOF_MINIMUM_AI_PERCENT,
                 5, 100, 5, "%"));
         SeekBarPreference.register(new SeekBarConfig(SOUNDPROOF_MINIMUM_VOTES,

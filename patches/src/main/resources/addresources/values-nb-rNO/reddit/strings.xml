@@ -64,6 +64,9 @@ Second \"item\" text"</string>
   <!-- layout.backtoexit.disableRefreshOnBackPatch -->
   <string name="morphe_disable_refresh_on_back_title">Deaktiver oppdatering ved tilbakegåing for å avslutte</string>
   <string name="morphe_disable_refresh_on_back_summary">Tilbake på hjem-feeden ruller ikke lenger til toppen og laster inn på nytt. Trykk tilbake to ganger for å forlate appen</string>
+  <!-- layout.exithint.hideExitHintPatch -->
+  <string name="morphe_hide_exit_hint_title">Skjul hint for avslutning</string>
+  <string name="morphe_hide_exit_hint_summary">Tilbake på hjemme-feeden viser ikke lenger hintet \"sveip igjen for å avslutte\". Trykk tilbake to ganger for å forlate appen</string>
   <!-- layout.bottombar.disableBottomBarAutoHidePatch -->
   <string name="morphe_disable_bottom_bar_auto_hide_title">Hold linjen synlig under rulling</string>
   <string name="morphe_disable_bottom_bar_auto_hide_summary">Beholder den nederste navigasjonslinjen synlig under rulling</string>
@@ -144,6 +147,9 @@ Second \"item\" text"</string>
   <!-- layout.fullwidth.fullWidthFeedMediaPatch -->
   <string name="morphe_full_width_feed_media_title">Feedmedier i full bredde</string>
   <string name="morphe_full_width_feed_media_summary">Viser bilder og videoer helt ut til kantene i feeden og i innleggsdetaljer, uten sidepolstring og avrundede hjørner</string>
+  <!-- layout.collapsedheaders.collapsedHeadersPatch -->
+  <string name="morphe_collapsed_page_headers_title">Kollapsede sidehoder</string>
+  <string name="morphe_collapsed_page_headers_summary">Samfunn, egendefinerte feeder og profiler åpnes med hoder kollapset inn i topplinjen. Rull opp for å vise det</string>
   <!-- layout.glassnav.glassNavigationBarPatch -->
   <string name="morphe_glass_navigation_bar_screen_summary_on">På</string>
   <string name="morphe_glass_navigation_bar_screen_summary_off">Av</string>
@@ -369,6 +375,8 @@ Second \"item\" text"</string>
   <!-- layout.sidebar.customFeedsSidebarRowPatch -->
   <string name="morphe_custom_feeds_sidebar_row_title">Vis egendefinerte feed som egen rad</string>
   <string name="morphe_custom_feeds_sidebar_row_summary">Flytter egendefinerte feed ut av fellesskap til en egen rad over favoritter</string>
+  <string name="morphe_custom_feeds_sidebar_section_title">Vis egendefinerte feeder som sin egen seksjon</string>
+  <string name="morphe_custom_feeds_sidebar_section_summary">Flytter egendefinerte feeder ut av Communities til sin egen sammenleggbare seksjon over Favoritter, med en rad for hver av dine egendefinerte feeder. Åpne egendefinerte feeder én gang for å fylle ut listen</string>
   <!-- layout.sidebar.hideSidebarComponentsPatch -->
   <string name="morphe_hide_about_shelf_title">Skjul Om-hyllen</string>
   <string name="morphe_hide_discover_communities_shelf_title">Skjul hyllen \"Oppdag fellesskap\"</string>
@@ -383,6 +391,8 @@ Second \"item\" text"</string>
   <string name="morphe_settings_in_sidebar_title">Vis Morphe-innstillinger</string>
   <string name="morphe_settings_in_sidebar_summary">Viser Morphe-innstillinger øverst i sidefeltet</string>
   <!-- layout.sidepanel.postSidePanelPatch -->
+  <string name="morphe_post_bottom_sheet_title">Innleggsark</string>
+  <string name="morphe_post_bottom_sheet_summary">På smalere skjermer åpnes innlegg i et ark over feeden. Svie ned øverst i et innlegg, eller trykk på feeden, for å lukke det</string>
   <string name="morphe_post_side_panel_title">Sidepanel for innlegg</string>
   <string name="morphe_post_side_panel_summary">På brede nettbrettskjermer åpnes innlegg i et panel ved siden av feeden</string>
   <string name="morphe_post_side_panel_dim_title">Dimming av feed</string>
@@ -498,6 +508,9 @@ Dette kan ikke slås av i appen. Kun sletting av appdata angår dette."</string>
   <string name="morphe_video_background_pause">Pause</string>
   <!-- layout.videosforyou.hideVideosForYouShelfPatch -->
   <string name="morphe_hide_videos_for_you_shelf_title">Skjul hyllen \"Videoer for deg\"</string>
+  <!-- layout.volumekeys.volumeKeyNavigationPatch -->
+  <string name="morphe_volume_key_navigation_title">Navigering med volumetastene</string>
+  <string name="morphe_volume_key_navigation_summary">I feeder går volum ned til neste innlegg og volum opp til det forrige. På siden til et innlegg hopper tastene mellom toppnivåkommentarer, og endrer volumet mens lyd eller video spilles av</string>
   <!-- misc.appicon.appIconPatch -->
   <string name="morphe_app_icon_choose_title">Velg appikon</string>
   <string name="morphe_app_icon_default">Standard</string>

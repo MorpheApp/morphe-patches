@@ -225,8 +225,6 @@ Fade-ийн хугацаанаас богино дуунууд crossfade хий�
 Хөгжмийн клип үзэхийн тулд crossfade-ийг зогсооход зарим видео дэлгэц хар болж болно. Дуугаа сонгохоос өмнө crossfade-ийг зогсоосноор үүнийг зайлсгаж болно"</string>
   <string name="morphe_music_crossfade_about_unsupported_title">Дэмжигдээгүй</string>
   <string name="morphe_music_crossfade_about_unsupported_summary">Аудиог дамжуулах эсвэл толинд тусгах (Chromecast, дэлгэц эсвэл аудио толь)</string>
-  <string name="morphe_music_crossfade_about_credit_title">Зохиогч</string>
-  <string name="morphe_music_crossfade_about_credit_summary">Crossfade функцийг VazerOG бүтээв</string>
   <!-- interaction.remember.repeatstate.rememberRepeatStatePatch-->
   <string name="morphe_music_remember_repeat_state_title">Давтах төлөвийг санаж байх</string>
   <!-- interaction.remember.shufflestate.rememberShuffleStatePatch -->
@@ -255,6 +253,9 @@ Fade-ийн хугацаанаас богино дуунууд crossfade хий�
   <!-- video.effects.videoEffectsPatch -->
   <string name="morphe_music_video_effect_menu_summary">Видео тоглон байгаа үед тоглуулагчийн цэсэнд видео эффект нэмнэ</string>
   <string name="morphe_music_video_effect_next_video">Эффект дараагийн видеоноос эхлэн харагдана</string>
+  <!-- video.quality.modernVideoQualityMenuPatch -->
+  <string name="morphe_music_modern_video_quality_menu_title">Орчин үеийн чанарын цэс</string>
+  <string name="morphe_music_modern_video_quality_menu_summary">Видеоны чанарыг тоглуулагчийн цэстэй ижил загварын цэсээр харуулна</string>
   <!-- layout.captions.disableAutoCaptionsPatch -->
   <string name="morphe_music_disable_auto_captions_title">Автоматаар хавсрааг идэвхгүй болгох</string>
   <string name="morphe_music_disable_auto_captions_summary">Видео эхлэхэд хавсраа автоматаар идэвхжихгүй, үүнд видеоны анхнаас тохируулсан хавсраа багтана</string>
@@ -414,6 +415,8 @@ Fade-ийн хугацаанаас богино дуунууд crossfade хий�
   <string name="morphe_music_miniplayer_screen_summary">Мини-плеерийн загвар, товчлуурууд болон дохиог өөрчлөх</string>
   <string name="morphe_music_miniplayer_glass_title">Шилэн эффект идэвхжүүлэх</string>
   <string name="morphe_music_miniplayer_glass_summary">Хуягт мини-плеерийг бөөрөнхий, хагас тунгалаг шилэн карт хэлбэрээр харуулна</string>
+  <string name="morphe_music_miniplayer_glass_merge_navigation_bar_title">Навигацийн түүгнүүртэй нэгтгэх</string>
+  <string name="morphe_music_miniplayer_glass_merge_navigation_bar_summary">Шилэн мини тоглуулагч болон шилэн навигацийн түүгнүүрийг нэг шилэн карт болгож харуулна. Шилэн навигацийн түүгнүүр шаардлагатай</string>
   <string name="morphe_music_miniplayer_glass_style_title">Шилэн мини-плеерийн загвар</string>
   <string name="morphe_music_miniplayer_glass_style_summary">Шилэн мини-плеерийн булангийн радиус, зургийн зай, ирмэгийн гэрэлтүүлэлт болон тунгалаг байдлыг урьдчилан харах хэсэгтэйгээр тохируулна</string>
   <string name="morphe_music_miniplayer_glass_artwork_padding_title">Зургийн зай</string>
@@ -1097,4 +1100,143 @@ Crossfade-ийг идэвхжүүлснээр эдгээр тохиргоог а
   <string name="morphe_music_smart_loudness_auto_limit">Гажууралтыг автоматаар бууруулах</string>
   <string name="morphe_music_smart_loudness_auto_limit_summary">Нэмэгдлийг +2 дБ-ээр хязгаарлана. Үүнийгүйгээр илүү их нэмэгдэл хийхэд баталгаашалт шаардлагатай</string>
   <string name="morphe_music_smart_loudness_confirm_gain">Нам дууг +%1$d дБ хүртэл нэмэх үү? Чанга хэсгүүдийг шахаж, Crossfade нь давхцаж буй трекүүдийг хязгаарлах боловч аудиог clipping хийж, гажууруулах магадлалтай хэвээр байна.</string>
+  <!-- interaction.downloads.smartDownloadsPatch -->
+  <string name="morphe_music_smart_downloads_screen_title">Ухаалаг татаж авах</string>
+  <string name="morphe_music_smart_downloads_screen_summary">Түгээмэл сонсдог дуунуудаа автоматаар татаж авна уу</string>
+  <string name="morphe_music_smart_downloads_title">Ухаалаг татаж авахыг идэвхжүүлэх</string>
+  <string name="morphe_music_smart_downloads_summary">Дуунуудыг хэд хэдэн удаа сонссоны дараа татаж авч, дахин сонсохоо больсон тохиолдолд устгана. Өөрийн гараар татаж авсан дуунууд хэзээ ч устахгүй</string>
+  <string name="morphe_music_smart_downloads_play_threshold_title">Татаж авахаас өмнө сонсох тоо</string>
+  <string name="morphe_music_smart_downloads_play_threshold_entry_3">3 удаа сонсох</string>
+  <string name="morphe_music_smart_downloads_play_threshold_entry_4">4 удаа сонсох</string>
+  <string name="morphe_music_smart_downloads_play_threshold_entry_5">5 удаа сонсох</string>
+  <string name="morphe_music_smart_downloads_max_songs_title">Дууны дээд хэмжээ</string>
+  <string name="morphe_music_smart_downloads_max_songs_summary">Ухаалаг татаж авах функцээр татаж авсан дууны хамгийн их тоо</string>
+  <string name="morphe_music_smart_downloads_max_storage_title">Хадгалах зайны дээд хэмжээ</string>
+  <string name="morphe_music_smart_downloads_max_storage_summary">Ухаалаг татаж авсан дуунуудын эзлэх хамгийн их зай</string>
+  <string name="morphe_music_smart_downloads_storage_mode_title">Хадгалах горим</string>
+  <string name="morphe_music_smart_downloads_storage_mode_entry_save_storage">Зай хэмнэх</string>
+  <string name="morphe_music_smart_downloads_storage_mode_entry_balanced">Тэнцвэртэй</string>
+  <string name="morphe_music_smart_downloads_storage_mode_entry_keep_more_songs">Илүү олон дуу хадгалах</string>
+  <string name="morphe_music_smart_downloads_cleanup_mode_title">Цэвэрлэгээ</string>
+  <string name="morphe_music_smart_downloads_cleanup_mode_entry_automatic">Автомат</string>
+  <string name="morphe_music_smart_downloads_cleanup_mode_entry_manual">Идэвхгүй дуунуудыг гараар устгах</string>
+  <string name="morphe_music_smart_downloads_cleanup_mode_entry_never">Дууг хэзээ ч устгахгүй</string>
+  <string name="morphe_music_smart_downloads_inactivity_days_title">Идэвхгүй дуунуудыг устгах</string>
+  <string name="morphe_music_smart_downloads_inactivity_days_entry_7">Сонсоогүй 7 хоногийн дараа</string>
+  <string name="morphe_music_smart_downloads_inactivity_days_entry_14">Сонсоогүй 14 хоногийн дараа</string>
+  <string name="morphe_music_smart_downloads_inactivity_days_entry_30">Сонсоогүй 30 хоногийн дараа</string>
+  <string name="morphe_music_smart_downloads_inactivity_days_entry_never">Хэзээ ч үгүй</string>
+  <string name="morphe_music_smart_downloads_reset_days_title">Тогтмол шинээр эхлүүлэх</string>
+  <string name="morphe_music_smart_downloads_reset_days_entry_off">Унтраах</string>
+  <string name="morphe_music_smart_downloads_reset_days_entry_30">30 хоног тутамд</string>
+  <string name="morphe_music_smart_downloads_reset_days_entry_60">60 хоног тутамд</string>
+  <string name="morphe_music_smart_downloads_wifi_only_title">Зөвхөн Wi-Fi</string>
+  <string name="morphe_music_smart_downloads_wifi_only_summary">Дуунуудыг зөвхөн хязгааргүй Wi-Fi сүлжээнээс татаж авна</string>
+  <string name="morphe_music_smart_downloads_like_boost_title">Таалагдсан дуунуудыг татаж авах</string>
+  <string name="morphe_music_smart_downloads_like_boost_summary">Та дууг таалагдсанаар шууд татаж авна</string>
+  <string name="morphe_music_smart_downloads_battery_guard_title">Батерей бага үед түр зогсоох</string>
+  <string name="morphe_music_smart_downloads_battery_guard_summary">Батерей 15%-иас доогуур байх болон цэнэглэгдээгүй үед дуу татаж авахгүй</string>
+  <string name="morphe_music_smart_downloads_status_title">Төлөв</string>
+  <string name="morphe_music_smart_downloads_status_summary">Ухаалаг татаж авалтын дуунууд болон үйл ажиллагааг харуулах</string>
+  <string name="morphe_music_smart_downloads_cleanup_title">Цэвэрлэх</string>
+  <string name="morphe_music_smart_downloads_cleanup_summary">Дууг устгах эсвэл хамгаалах, эсвэл бэхлээгүй болон хамгаалаагүй бүх дууг устгах</string>
+  <string name="morphe_music_smart_downloads_status_summary_format">%1$s/%2$s дуу - %3$s/%4$s МБ - %5$s бэхлэгдсэн</string>
+  <string name="morphe_music_smart_downloads_error_not_ready">YouTube Music татаж авалтыг эхлүүлж чадсангүй</string>
+  <string name="morphe_music_smart_downloads_remove_unavailable">Дууг одоогоор устгах боломжгүй. Дуу тоглуулах эсвэл татаж авсан файлуудаа нээгээд дахин оролдоно уу</string>
+  <string name="morphe_music_smart_downloads_activity_score">Оноо %s</string>
+  <string name="morphe_music_smart_downloads_activity_verified">Татаж авсан</string>
+  <string name="morphe_music_smart_downloads_activity_removed_user">Таны устгасан</string>
+  <string name="morphe_music_smart_downloads_activity_excluded_user">Таны зүгээс хасагдсан</string>
+  <string name="morphe_music_smart_downloads_activity_reset_title">Шинээр эхлүүлсэн</string>
+  <string name="morphe_music_smart_downloads_activity_reset_detail">Бэхлэгдээгүй эсвэл хамгаалаагүй бүх дууг устгалаа</string>
+  <string name="morphe_music_smart_downloads_activity_restored_title">Нөөц хуулбарыг сэргээлээ</string>
+  <string name="morphe_music_smart_downloads_activity_restored_detail">%1$s дуу сэргээгдлээ, %2$s дуу дарааллын хүлээгдэж байна</string>
+  <string name="morphe_music_smart_downloads_reason_removed_in_app">YouTube Music-ийн татаж авсан файлуудаас хассан</string>
+  <string name="morphe_music_smart_downloads_reason_inactive">%s хоног тоглоогүй</string>
+  <string name="morphe_music_smart_downloads_reason_limits">Дууны тоо эсвэл хадгалах зайийн дээд хязгаараас давсан</string>
+  <string name="morphe_music_smart_downloads_reason_manual">Таны зүгээс цэвэрлэсэн</string>
+  <string name="morphe_music_smart_downloads_toast_queued_like">Таалагдсан дууг татаж байна</string>
+  <string name="morphe_music_smart_downloads_menu_pin">Ухаалаг татаж авах хэсэгт бэхлэх</string>
+  <string name="morphe_music_smart_downloads_menu_unpin">Ухаалаг татаж авах хэсгээс салгах</string>
+  <string name="morphe_music_smart_downloads_toast_pinned">Ухаалаг татаж авах хэсэгт бэхлэгдлээ</string>
+  <string name="morphe_music_smart_downloads_toast_unpinned">Ухаалаг татаж авах хэсгээс салгягдлаа</string>
+  <string name="morphe_music_smart_downloads_dashboard_title">Ухаалаг татаж авах</string>
+  <string name="morphe_music_smart_downloads_header_summary">%1$s - %2$s дараалалд орлоо</string>
+  <string name="morphe_music_smart_downloads_search_hint">Гарчиг эсвэл уран бүтээгчээр хайх</string>
+  <string name="morphe_music_smart_downloads_sort_prefix">Эрэмбэ: %s</string>
+  <string name="morphe_music_smart_downloads_sort_score">Оноо</string>
+  <string name="morphe_music_smart_downloads_sort_plays">Сонсолт</string>
+  <string name="morphe_music_smart_downloads_sort_recent">Сүүлийн үеийн</string>
+  <string name="morphe_music_smart_downloads_sort_size">Хэмжээ</string>
+  <string name="morphe_music_smart_downloads_tab_tracks">Дуунууд</string>
+  <string name="morphe_music_smart_downloads_tab_overview">Ерөнхий тойм</string>
+  <string name="morphe_music_smart_downloads_tab_activity">Үйл ажиллагаа</string>
+  <string name="morphe_music_smart_downloads_tab_insights">Дүн шинжилгээ</string>
+  <string name="morphe_music_smart_downloads_btn_backup">Нөөцлөх</string>
+  <string name="morphe_music_smart_downloads_btn_restore">Сэргээх</string>
+  <string name="morphe_music_smart_downloads_btn_close">Хаах</string>
+  <string name="morphe_music_smart_downloads_backup_saved">Нөөцлөлтийг %s хадгаллаа</string>
+  <string name="morphe_music_smart_downloads_backup_failed">Нөөцлөлтийг хадгалах боломжгүй боллоо</string>
+  <string name="morphe_music_smart_downloads_restore_ok">%1$s дуу сэргээгдлээ, %2$s дарааллын жагсаалтад орлоо</string>
+  <string name="morphe_music_smart_downloads_restore_none">Нөөцлөлт олдсонгүй</string>
+  <string name="morphe_music_smart_downloads_action_pin">Бэхлэх</string>
+  <string name="morphe_music_smart_downloads_action_unpin">Бэхлэлтийг буцаах</string>
+  <string name="morphe_music_smart_downloads_action_protect">Хамгаалах</string>
+  <string name="morphe_music_smart_downloads_action_unprotect">Хамгаалалтыг буцаах</string>
+  <string name="morphe_music_smart_downloads_action_cache_now">Одоо татаж авах</string>
+  <string name="morphe_music_smart_downloads_action_exclude">Хасах ба устгах</string>
+  <string name="morphe_music_smart_downloads_action_delete">Устгах</string>
+  <string name="morphe_music_smart_downloads_toast_protected">Хамгаалагдсан</string>
+  <string name="morphe_music_smart_downloads_toast_unprotected">Хамгаалалтаас чөлөөлөгдсөн</string>
+  <string name="morphe_music_smart_downloads_toast_queued_critical">Дараахийг татаж байна</string>
+  <string name="morphe_music_smart_downloads_toast_excluded">Хасагдсан</string>
+  <string name="morphe_music_smart_downloads_toast_deleted">Устгагдсан</string>
+  <string name="morphe_music_smart_downloads_state_cached">Татаж авсан</string>
+  <string name="morphe_music_smart_downloads_state_downloading">Татаж байна</string>
+  <string name="morphe_music_smart_downloads_state_plays">%1$s/%2$s удаа тоглосон</string>
+  <string name="morphe_music_smart_downloads_tag_pinned">Бэхлэгдсэн</string>
+  <string name="morphe_music_smart_downloads_tag_protected">Хамгаалагдсан</string>
+  <string name="morphe_music_smart_downloads_tag_liked">Таалагдсан</string>
+  <string name="morphe_music_smart_downloads_overview_text">"Дуунууд
+- Татаж авсан: %1$s / %2$s
+- Татаж байна: %3$s
+- Бэхэлсэн: %4$s
+- Хамгаалагдсан: %5$s
+- Таалагдсан: %6$s
+- Дараалсан: %7$s
+- Алдаа гарсан: %8$s
+
+Хадгалах
+- Ашиглалт (тооцоолол): %9$s МБ
+- Хамгийн их: %10$s МБ (%11$s)
+- Үлдсэн: %12$s МБ
+- Төхөөрөмжийн чөлөөт зай: %13$s МБ
+- Цэвэрлэгээ: %14$s
+- Цэвэрлэх дуунууд: %15$s"</string>
+  <string name="morphe_music_smart_downloads_activity_empty">Одоогоор ямар нэгэн үйлдэлгүй байна</string>
+  <string name="morphe_music_smart_downloads_insights_top">Хамгийн их сонссон</string>
+  <string name="morphe_music_smart_downloads_insights_approaching">Хангалттай сонсох дөхлөө</string>
+  <string name="morphe_music_smart_downloads_insights_none">Байхгүй</string>
+  <string name="morphe_music_smart_downloads_insights_queue">Дараалал</string>
+  <string name="morphe_music_smart_downloads_insights_queue_empty">Дараалал хоосон байна</string>
+  <string name="morphe_music_smart_downloads_clear_title">Цэвэрлэх</string>
+  <string name="morphe_music_smart_downloads_clear_opt_preview">Цэвэрлэх дуунуудыг харуулах</string>
+  <string name="morphe_music_smart_downloads_clear_opt_select">Дуунуудаа устгах</string>
+  <string name="morphe_music_smart_downloads_clear_opt_protect">Дуунуудаа хамгаалах</string>
+  <string name="morphe_music_smart_downloads_clear_opt_all">Бэхлээгүй эсвэл хамгаалаагүй бүх дууг устгах</string>
+  <string name="morphe_music_smart_downloads_preview_title">Цэвэрлэх</string>
+  <string name="morphe_music_smart_downloads_preview_empty">Цэвэрлэх дуу байхгүй байна</string>
+  <string name="morphe_music_smart_downloads_preview_candidates_title">Цэвэрлэх дуунууд (%s)</string>
+  <string name="morphe_music_smart_downloads_preview_run">Цэвэрлэх</string>
+  <string name="morphe_music_smart_downloads_preview_cleaned">%s дуу устгагдлаа</string>
+  <string name="morphe_music_smart_downloads_no_tracks">Ухаалаг татаж авахад дуу хараахан байхгүй байна</string>
+  <string name="morphe_music_smart_downloads_delete_selected_title">Дуунуудаа устгах</string>
+  <string name="morphe_music_smart_downloads_delete_selected_btn">Устгах</string>
+  <string name="morphe_music_smart_downloads_removed_count">%s дуу устгалаа</string>
+  <string name="morphe_music_smart_downloads_protect_title">Дууг хамгаалах</string>
+  <string name="morphe_music_smart_downloads_done">Дууссан</string>
+  <string name="morphe_music_smart_downloads_confirm_clear_title">Бүх дууг устгах уу?</string>
+  <string name="morphe_music_smart_downloads_confirm_clear_msg">Бэхлэгдсэн болон хамгаалагдсан дуунууд хэвээр үлдэнэ.</string>
+  <string name="morphe_music_smart_downloads_clear_btn">Устгах</string>
+  <string name="morphe_music_smart_downloads_cleared_toast">Дуунуудыг устгалаа</string>
 </resources>

@@ -64,6 +64,9 @@ Second \"item\" text"</string>
   <!-- layout.backtoexit.disableRefreshOnBackPatch -->
   <string name="morphe_disable_refresh_on_back_title">გამორთეთ განახლება უკან დაბრუნებისას გასასვლელად</string>
   <string name="morphe_disable_refresh_on_back_summary">მთავარ ფიდზე უკან დაბრუნება აღარ გადაისვლის ზემოთ და აღარ განაახლებს გვერდს. აპლიკაციიდან გასასვლელად დააჭირეთ უკან დაბრუნებას ორჯერ</string>
+  <!-- layout.exithint.hideExitHintPatch -->
+  <string name="morphe_hide_exit_hint_title">გასვლის მინიშნების დამალვა</string>
+  <string name="morphe_hide_exit_hint_summary">მთავარ ფიდზე უკან დაბრუნებისას აღარ გამოჩნდება მინიშნება \"გასასვლელად კიდევ ერთხელ გაასრიალეთ\". აპლიკაციიდან გასასვლელად ორჯერ დააჭირეთ უკან დაბრუნების ღილაკს</string>
   <!-- layout.bottombar.disableBottomBarAutoHidePatch -->
   <string name="morphe_disable_bottom_bar_auto_hide_title">ინარჩუნეთ პანელის ხილვადობა სქროლვისას</string>
   <string name="morphe_disable_bottom_bar_auto_hide_summary">ინარჩუნებს ქვედა ნავიგაციის პანელის ხილვადობას სქროლვისას</string>
@@ -144,6 +147,9 @@ Second \"item\" text"</string>
   <!-- layout.fullwidth.fullWidthFeedMediaPatch -->
   <string name="morphe_full_width_feed_media_title">ფიდის მედიის სრული სიგანე</string>
   <string name="morphe_full_width_feed_media_summary">აჩვენებს სურათებსა და ვიდეოებს ფიდსა და პოსტის დეტალებში კიდიდან კიდემდე, გვერდითა დაშორებებისა და მომრგვალებული კუთხეების გარეშე</string>
+  <!-- layout.collapsedheaders.collapsedHeadersPatch -->
+  <string name="morphe_collapsed_page_headers_title">გვერდის ჩაკეცილი სათაურები</string>
+  <string name="morphe_collapsed_page_headers_summary">კომუნიტეტები, პერსონალიზებული ფიდები და პროფილები იხსნება სათაურის ზედა პანელში ჩაკეცილ მდგომარეობაში. მის საჩვენებლად გადასრიალეთ ზემოთ</string>
   <!-- layout.glassnav.glassNavigationBarPatch -->
   <string name="morphe_glass_navigation_bar_screen_summary_on">ჩართულია</string>
   <string name="morphe_glass_navigation_bar_screen_summary_off">გამორთულია</string>
@@ -369,6 +375,8 @@ Second \"item\" text"</string>
   <!-- layout.sidebar.customFeedsSidebarRowPatch -->
   <string name="morphe_custom_feeds_sidebar_row_title">Custom Feed-ების ჩვენება ცალკე სტრიქონად</string>
   <string name="morphe_custom_feeds_sidebar_row_summary">Custom Feed-ების გადატანა საზოგადოებებიდან ცალკე სტრიქონში, ფავორიტების ზემოთ</string>
+  <string name="morphe_custom_feeds_sidebar_section_title">საკუთარი ფიდების ჩვენება ცალკე სექციად</string>
+  <string name="morphe_custom_feeds_sidebar_section_summary">გადაიტანს საკუთარ ფიდებს „კომუნიტეტებიდან“ ცალკე დასაკლაპუნ სექციაში „ფავორიტების“ ზემოთ, სადაც თითოეულ თქვენს საკუთარ ფიდს თავისი სტრიქონი ექნება. გახსენით საკუთარი ფიდები ერთხელ სიის შესავსებად</string>
   <!-- layout.sidebar.hideSidebarComponentsPatch -->
   <string name="morphe_hide_about_shelf_title">შესახებ თაროს დამალვა</string>
   <string name="morphe_hide_discover_communities_shelf_title">\"აღმოაჩინეთ საზოგადოებები\" თაროს დამალვა</string>
@@ -383,6 +391,8 @@ Second \"item\" text"</string>
   <string name="morphe_settings_in_sidebar_title">Morphe-ს პარამეტრების ჩვენება</string>
   <string name="morphe_settings_in_sidebar_summary">აჩვენებს Morphe-ს პარამეტრებს გვერდითა პანელის ზედა ნაწილში</string>
   <!-- layout.sidepanel.postSidePanelPatch -->
+  <string name="morphe_post_bottom_sheet_title">პოსტის ქვედა პანელი</string>
+  <string name="morphe_post_bottom_sheet_summary">უფრო ვიწრო ეკრანებზე პოსტები იხსნება ფენად ленტაზე. პოსტის დასახურვად ჩამოსვინეთ თითი პოსტის ზედა ნაწილში ან დააჭირეთ ленტას</string>
   <string name="morphe_post_side_panel_title">პოსტის გვერდითა პანელი</string>
   <string name="morphe_post_side_panel_summary">ტაბლეტის ფართო ეკრანებზე პოსტები იხსნება პანელში, რომელიც განთავსებულია ფიდის გვერდით</string>
   <string name="morphe_post_side_panel_dim_title">ფიდის გათეთრება</string>
@@ -498,6 +508,9 @@ Second \"item\" text"</string>
   <string name="morphe_video_background_pause">პაუზა</string>
   <!-- layout.videosforyou.hideVideosForYouShelfPatch -->
   <string name="morphe_hide_videos_for_you_shelf_title">დამალეთ პოლკა \"ვიდეოები თქვენთვის\"</string>
+  <!-- layout.volumekeys.volumeKeyNavigationPatch -->
+  <string name="morphe_volume_key_navigation_title">ნავიგაცია ხმის ღილაკებით</string>
+  <string name="morphe_volume_key_navigation_summary">ფიდებში ხმის დაწევის ღილაკი გადადის შემდეგ პოსტზე, ხოლო ხმის გაზრდის ღილაკი - წინა პოსტზე. პოსტის გვერდზე ღილაკები გადასვამს ზედა დონის კომენტარებს, ხოლო აუდიოს ან ვიდეოს დაკვრისას ცვლის ხმის עוצმებას</string>
   <!-- misc.appicon.appIconPatch -->
   <string name="morphe_app_icon_choose_title">აირჩიეთ აპლიკაციის ხატულა</string>
   <string name="morphe_app_icon_default">ნაგულისხმები</string>

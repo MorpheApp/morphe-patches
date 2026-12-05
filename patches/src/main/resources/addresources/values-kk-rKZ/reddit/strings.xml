@@ -64,6 +64,9 @@ Second \"item\" text"</string>
   <!-- layout.backtoexit.disableRefreshOnBackPatch -->
   <string name="morphe_disable_refresh_on_back_title">Шығу үшін артқа қайту кезінде жаңартуды өшіру</string>
   <string name="morphe_disable_refresh_on_back_summary">Басты лентада артқа қайту кезінде жоғары жылжыту және қайта жүктеу тоқтатылады. Қосымшадан шығу үшін артқа қайту түймесін екі рет басыңыз</string>
+  <!-- layout.exithint.hideExitHintPatch -->
+  <string name="morphe_hide_exit_hint_title">Шығу нұсқауын жасыру</string>
+  <string name="morphe_hide_exit_hint_summary">Басты лентада \"шығу үшін қайта сырғытыңыз\" нұсқауы енді көрсетілмейді. Қолданбадан шығу үшін \"Артқа\" түймесін екі рет басыңыз</string>
   <!-- layout.bottombar.disableBottomBarAutoHidePatch -->
   <string name="morphe_disable_bottom_bar_auto_hide_title">Скроллинг кезінде панельді көрінетін күйде сақтау</string>
   <string name="morphe_disable_bottom_bar_auto_hide_summary">Скроллинг кезінде төменгі навигациялық панельді көрінетін күйде сақтайды</string>
@@ -144,6 +147,9 @@ Second \"item\" text"</string>
   <!-- layout.fullwidth.fullWidthFeedMediaPatch -->
   <string name="morphe_full_width_feed_media_title">Лента медиафайлдарының толық ені</string>
   <string name="morphe_full_width_feed_media_summary">Лентада және жазба мәліметтерінде суреттер мен видеоларды бүйірлік жиексіз және дөңгеленген бұрыштарсыз, толық енімен көрсетеді</string>
+  <!-- layout.collapsedheaders.collapsedHeadersPatch -->
+  <string name="morphe_collapsed_page_headers_title">Жігілген бет тақырыптары</string>
+  <string name="morphe_collapsed_page_headers_summary">Қауымдастықтар, жеке ленталар және профильдер тақырып жоғарғы жолаққа жігілген күйінде ашылады. Оны көрсету үшін жоғары жылжытыңыз</string>
   <!-- layout.glassnav.glassNavigationBarPatch -->
   <string name="morphe_glass_navigation_bar_screen_summary_on">Қосулы</string>
   <string name="morphe_glass_navigation_bar_screen_summary_off">Өшірулі</string>
@@ -369,6 +375,8 @@ Second \"item\" text"</string>
   <!-- layout.sidebar.customFeedsSidebarRowPatch -->
   <string name="morphe_custom_feeds_sidebar_row_title">Жеке ленталарды жеке жол ретінде көрсету</string>
   <string name="morphe_custom_feeds_sidebar_row_summary">Жеке ленталарды «Қауымдастықтар» бөлімінен «Таңдаулылар» бөлімінің үстіндегі жеке жолға көшіреді</string>
+  <string name="morphe_custom_feeds_sidebar_section_title">Custom Feed-терді жеке бөлім ретінде көрсету</string>
+  <string name="morphe_custom_feeds_sidebar_section_summary">Custom Feed-терді Communities бөлімінен Таңдаулылардың жоғарғы жағындағы жеке жиналымалы бөлімге көшіреді, мұнда әрбір жеке feed үшін жеке жол болады. Тізімді толтыру үшін Custom Feed-терді бір рет ашыңыз</string>
   <!-- layout.sidebar.hideSidebarComponentsPatch -->
   <string name="morphe_hide_about_shelf_title">Туралы сөресін жасыру</string>
   <string name="morphe_hide_discover_communities_shelf_title">\"Қауымдастықтарды зерттеу\" сөресін жасыру</string>
@@ -383,6 +391,8 @@ Second \"item\" text"</string>
   <string name="morphe_settings_in_sidebar_title">Morphe баптауларын көрсету</string>
   <string name="morphe_settings_in_sidebar_summary">Жанама панельдің жоғарғы жағында Morphe баптауларын көрсетеді</string>
   <!-- layout.sidepanel.postSidePanelPatch -->
+  <string name="morphe_post_bottom_sheet_title">Жазбаның төменгі парағы</string>
+  <string name="morphe_post_bottom_sheet_summary">Тар экрандарда жазбалар лентаның үстіндегі парақта ашылады. Жабу үшін жазбаның жоғарғы жағын төмен қарай сырғытыңыз немесе лентаны түртіңіз</string>
   <string name="morphe_post_side_panel_title">Жазбаның бүйірлік панелі</string>
   <string name="morphe_post_side_panel_summary">Кең планшет экрандарында жазбалар лентаның жанындағы панельде ашылады</string>
   <string name="morphe_post_side_panel_dim_title">Лентаны күңгіртету</string>
@@ -498,6 +508,9 @@ Second \"item\" text"</string>
   <string name="morphe_video_background_pause">Кідірту</string>
   <!-- layout.videosforyou.hideVideosForYouShelfPatch -->
   <string name="morphe_hide_videos_for_you_shelf_title">\"Сіз үшін бейнелер\" сөресін жасыру</string>
+  <!-- layout.volumekeys.volumeKeyNavigationPatch -->
+  <string name="morphe_volume_key_navigation_title">Дыбыс пернелерімен навигация</string>
+  <string name="morphe_volume_key_navigation_summary">Та feeds-те дыбысты азайту пернесі келесі жазбаға, ал дыбысты көбейту пернесі алдыңғы жазбаға ауысады. Жазба бетінде пернелер жоғарғы деңгейлі пікірлер арасында ауысады және аудио немесе видео ойнатылып жатқанда дыбыс деңгейін өзгертеді</string>
   <!-- misc.appicon.appIconPatch -->
   <string name="morphe_app_icon_choose_title">Қолданба белгішесін таңдаңыз</string>
   <string name="morphe_app_icon_default">Әдепкі</string>

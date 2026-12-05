@@ -635,12 +635,28 @@ Ili kufikia Mipangilio, wezesha kitufe cha Mipangilio kupitia Urambazaji → Cho
   <string name="morphe_player_control_buttons_background_opacity_title">Uwazi wa mandhari ya vitufe vya udhibiti</string>
   <string name="morphe_player_control_buttons_background_opacity_summary">Rekebisha uwazi wa mandharinyuma ya vitufe vya udhibiti wa kicheza na baa ya muda (0 haionekani, 100 ni nzito)</string>
   <!-- layout.captions.autoCaptionsPatch -->
-  <string name="morphe_auto_captions_style_title">Uonekano wa maelezo ya kiotomatiki</string>
+  <string name="morphe_auto_captions_style_title">Maelezo ya automatic</string>
   <string name="morphe_auto_captions_style_entry_default">Kawaida</string>
   <string name="morphe_auto_captions_style_entry_1">Onyesha kila wakati</string>
   <string name="morphe_auto_captions_style_entry_2">Usionyeshe kamwe</string>
   <string name="morphe_auto_captions_style_entry_3">Onyesha wakati sauti imewashwa</string>
   <string name="morphe_auto_captions_style_entry_4">Onyesha wakati imezimwa sauti</string>
+  <string name="morphe_caption_known_audio_languages_title">Lugha zinazojulikana</string>
+  <string name="morphe_caption_known_audio_languages_summary">Ficha maelezo ya automatic ya lugha unazozielewa.</string>
+  <string name="morphe_auto_captions_style_summary">Kuchagua modi kunaitumia kwenye video na Shorts. Kila moja hukumbuka mabadiliko ya CC ya baadaye kando.</string>
+  <string name="morphe_caption_shorts_mode_migrated">Shorts sasa zinatumia modi hii hadi utakapofanya chaguo la CC.</string>
+  <string name="morphe_shorts_auto_captions_style_title">Uonekano wa maelezo ya automatic ya Shorts</string>
+  <string name="morphe_shorts_auto_captions_style_entry_inherit">Sawa na video za kawaida</string>
+  <string name="morphe_caption_known_languages_empty">Hakuna lugha zinazojulikana zilizochaguliwa</string>
+  <string name="morphe_caption_reset_cc_title">Rudisha chaguzi za maelezo ya maandishi za mwongozo Precipitation</string>
+  <string name="morphe_caption_reset_cc_summary">Sahau chaguo lililohifadhiwa la kuwasha au kuzima na urejee kwenye hali ya sasa ya uonekano</string>
+  <string name="morphe_caption_reset_watch_cc">Sahau chaguo la video</string>
+  <string name="morphe_caption_reset_shorts_cc">Sahau chaguo la Shorts</string>
+  <string name="morphe_caption_visibility_reset_hint">Kubadilisha hali husafisha chaguzi za mwongozo za CC zilizokumbukwa kwa video na Shorts.</string>
+  <string name="morphe_caption_known_picker_hint">Ficha maelezo ya maandishi ya kiotomatiki wakati sauti iko katika lugha unayochagua hapa.</string>
+  <string name="morphe_caption_reset_cc_empty">Hakuna chaguzi za mwongozo za maelezo ya maandishi zilizohifadhiwa</string>
+  <string name="morphe_caption_reset_watch_done">Video zinatumia hali ya sasa ya uonekano wa maelezo ya maandishi</string>
+  <string name="morphe_caption_reset_shorts_done">Shorts hutumia hali ya sasa ya uonekano wa maelezo</string>
   <!-- layout.captions.autoTranslateCaptionsPatch -->
   <string name="morphe_auto_translate_additional_languages_title">Lugha za ziada za kutafsiri kiotomatiki</string>
   <string name="morphe_auto_translate_additional_languages_summary">Huongeza lugha zaidi kwenye menyu ya kutafsiri kiotomatiki</string>
@@ -662,12 +678,162 @@ Ili kufikia Mipangilio, wezesha kitufe cha Mipangilio kupitia Urambazaji → Cho
   <string name="morphe_captions_advanced_summary">Chaguzi za kuki na nakala</string>
   <string name="morphe_captions_languages_title">Lugha na tafsiri</string>
   <string name="morphe_captions_presentation_title">Mwonekano na tabia</string>
+  <string name="morphe_caption_visibility_group_title">Uonekano</string>
+  <string name="morphe_caption_languages_group_title">Lugha</string>
+  <string name="morphe_caption_visibility_explanation">Hutumia video na Shorts. Machaguo ya CC ya mwongozo hukumbukwa kando na yanapata kipaumbele hadi utakapobadilisha hali hii.</string>
+  <string name="morphe_community_captions_title">Washa maelezo ya jamii</string>
+  <string name="morphe_community_captions_summary">Tuma ID ya sasa ya video ya YouTube kwenda NekoCap ili kupata vibao vya maelezo vya umma. Maudhui ya vibao vya maelezo huchukuliwa tu unapochagua trekta.</string>
+  <string name="morphe_community_captions_provider">NekoCap</string>
+  <string name="morphe_community_captions_track">%1$s · %2$s\n%3$s · likes %4$d</string>
+  <string name="morphe_community_captions_unknown_author">Mtafsiri hajulikani</string>
+  <string name="morphe_community_captions_verified">Imethibitishwa</string>
+  <string name="morphe_community_captions_unverified">Haijathibitishwa</string>
+  <string name="morphe_community_captions_active">NekoCap · %1$s</string>
+  <string name="morphe_community_captions_selected">Imechaguliwa · %1$s</string>
+  <string name="morphe_community_captions_no_video">Washa maelezo ya jamii na ufungue video kwenye kinawiri cha kutazama.</string>
+  <string name="morphe_community_captions_no_tracks">Hakuna nyimbo za NekoCap zinazopatikana bado. Subiri ugunduzi na ujaribu tena.</string>
+  <string name="morphe_community_captions_off">Zima NekoCap</string>
+  <string name="morphe_community_captions_loading">Inapakia subtitles za jamii…</string>
+  <string name="morphe_community_captions_raw_format">Nia ya NekoCap hii inatumia muundo wa faili ya maelezo ya chini ambayo haiyungwiwi. Maelezo ya chini ya sasa yatahifadhiwa.</string>
+  <string name="morphe_community_captions_error">Imeshindwa kupakia maelezo ya chini ya jamii. Maelezo ya chini ya sasa yatahifadhiwa.</string>
+  <string name="morphe_community_captions_ready">Maelezo ya chini ya jamii yamewekwa kwa video hii</string>
+  <string name="morphe_captions_about_visibility_title">Uonekano wa kiotomatiki</string>
+  <string name="morphe_captions_about_visibility_summary">"Chagua kama maelezo ya chini yafuate YouTube, yaonekane kila wakati, yabaki yakiwa yamezimwa, au yaonekane tu wakati sauti imezimwa au imewashwa.
+
+Machaguo yako ya CC ya mkono yanapata kipaumbele na kukumbukwa kando kwa Watch na Shorts. Tumia Sasisha machaguo ya maelezo ya chini ya mkono ili kufuta chaguo lolote lililohifadhiwa bila kubadilisha hali ya kiotomatiki. Kuchagua hali tofauti hufuta machaguo yote mawili yaliyohifadhiwa."</string>
+  <string name="morphe_captions_about_languages_title">Mapendeleo ya lugha</string>
+  <string name="morphe_captions_about_languages_summary">"Panga lugha Zinazopendelewa kulingana na kipaumbele. Chaguo la kwanza linalopatikana hutumiwa. Lugha ya programu hufuata lugha yako ya sasa ya programu; Lugha asilia ya video hufuata video badala ya lugha maalum.
+
+Lugha zinazojulikana huficha maelezo ya maandishi yaliyowashwa kiotomatiki wakati lugha ya sasa ya sauti inapothibitishwa kuwa ni moja unayoielewa. Hii inajumuisha sauti za tafsiri zinazoungwa mkono.
+
+Tumia menyu ya Tafsiri ya Kiotomatiki kupanga vipendwa na kuchagua ikiwa lugha za hivi karibuni au za ziada zionekane. Hifadhi mabadiliko yako ya lugha kabla ya kuondoka."</string>
+  <string name="morphe_captions_about_bilingual_title">Maelezo ya maandishi ya lugha mbili</string>
+  <string name="morphe_captions_about_bilingual_summary">"Chagua lugha ya Pili, kisha washa Maelezo ya maandishi ya lugha mbili katika menyu ya Maelezo ya maandishi ya video. Hatua zote mbili zinahitajika ili kuonyesha lugha mbili.
+
+Nyayo iliyopakwa au tafsiri ya YouTube hutumiwa inapopatikana. Nyayo zilizopakwa huhifadhi muda na mitindo yake. Mtoa huduma wa tafsiri ya nje pia anaweza kutoa lugha ya pili; hii hutuma maandishi ya maelezo kwenye huduma iliyochaguliwa.
+
+Ujumbe wa hali hukujulisha wakati lugha ya pili inapoandaliwa au isipopatikana."</string>
+  <string name="morphe_captions_about_stable_title">Vizuizi thabiti vya maelezo</string>
+  <string name="morphe_captions_about_stable_summary">"Washa Viblocki thabiti vya maelezo ili kusoma maelezo ya kiotomatiki yanayoungwa mkono katika viblocki kamili badala ya vipande vinavyobadilika mara kwa mara. Viblocki hufuata muda wa asili wa maelezo, ikiwa ni pamoja na baada ya kutafuta.
+
+Kupata nafasi ya muda, viblocki hutoshea ndani ya mistari miwili bila kuondoa maandishi au kupunguza ukubwa wa fonti uliyochagua. Maelezo yaliyopakwa huhifadhi mpangilio wake wa asili."</string>
+  <string name="morphe_captions_about_appearance_title">Muonekano na mpangilio</string>
+  <string name="morphe_captions_about_appearance_summary">"Fungua Badilisha maelezo, au Ukubwa na mtindo kwenye menyu ya kicheza. Mabadiliko huhifadhiwa kiotomatiki. Wasifu wa Lugha Moja na Lugha Mbili ni huru. Katika Lugha Mbili, tumia mtindo wa pamoja au badilisha ya Kwanza na ya Pili kando; nafasi na mpangilio wa kuonyesha unabaki kuwa wa pamoja.
+
+Rekebisha ukubwa, fonti, rangi, opacity, kingo za maandishi na mandhari. Upana wa kiotomatiki huchagua upana unaosomeka kwa bloku za Stable zinazohusika; upana wa mwongozo huweka kiwango cha juu. Nafasi ya kiotomatiki hubaki na mpangilio wa kicheza. Nafasi ya mwongozo huhamisha maelezo ya kawaida ndani ya eneo salama la kicheza, ikiwa ni pamoja na mistari myeusi ya skrini nzima. Kuzima udhibiti wa kiotomatiki hurudisha thamani yake ya mwisho ya mwongozo.
+
+Mipangilio ya ufikiaji ya Android na mpangilio wa makusudi wa mchapishaji wanaweza kupewa kipaumbele. Rudisha inakuruhusu kuchagua upeo unaofaa kwa wasifu wako."</string>
+  <string name="morphe_captions_about_publisher_title">Ufinyanzi wa mchapishaji</string>
+  <string name="morphe_captions_about_publisher_summary">"Maelezo yaliyopakwa yanayohusika huhifadhi fonti zao, ukubwa wa maandishi wa kulingana, rangi, uwazi, mandhari, kingo za maandishi na mpangilio, ikiwa ni pamoja na tofauti ndani ya mstari. Masomo ya Ruby, maandishi ya wima, herufi zilizozungushwa na maandishi yaliyopangwa huhifadhiwa kwa mchanganyiko unaohusika.
+
+Mabadiliko ya karaoke na uhuishaji yanafuata muda uliotolewa na maelezo. Mchanganyiko usiohusika hutumia uwasilishaji wa asili wa kicheza au mbadala unaosomeka."</string>
+  <string name="morphe_captions_about_playback_title">Njia za uchezaji</string>
+  <string name="morphe_captions_about_playback_summary">"Maelezo ya maandishi yanafuata kicheza unapohamia sehemu nyingine au kubadili kwenda skrini kamili. Usaidizi wa kicheza kidogo unategemea toleo la YouTube. Wezesha Maelezo ya maandishi katika picha-ndani-ya-picha kwa uchezaji wa PiP unaoungwa mkono.
+
+Kicheza kidogo kinaweza kuonyesha lugha kuu pekee ikiwa lugha zote mbili hazitoshi."</string>
+  <string name="morphe_captions_about_limitations_title">Vikomo</string>
+  <string name="morphe_captions_about_limitations_summary">"Upatikanaji wa maelezo ya maandishi na tafsiri unategemea video na huduma iliyochaguliwa. Lugha ya pili inaweza kuchukua muda kuonekana au inaweza kutopatikana.
+
+Bloku thabiti zinaweza kuzidi mistari miwili au kurudi kwenye maelezo ya awali ya kicheza wakati muda, nafasi au uwezo wa mfuatano unazuia ukusanyaji salama.
+
+Baadhi ya tabaka zinazopishana, athari za kingo, mipaka ya dirisha na typography ya juu zinaungwa mkono kwa sehemu tu. Vipengele vinavyopatikana pia vinategemea toleo la YouTube na hali ya uchezaji."</string>
+  <string name="morphe_captions_about_community_title">Maelezo ya jumuiya</string>
+  <string name="morphe_captions_about_community_summary">"Washa maelezo ya jumuiya ili kupata nyimbo za umma kwenye NekoCap ukitumia ID ya sasa ya video. Nyimbo zinapopatikana, NekoCap huonekana katika menyu ya Maelezo ya video. Angalia lugha na mtafsiri, kisha chagua nyimbo ya kupakua na kuicheza.
+
+Maelezo ya jumuiya hucheza kwa wakati na video hata wakati CC ya YouTube imezimwa au hakuna nyimbo ya maelezo ya YouTube inayopatikana. Tumia Zima au Zima NekoCap ili kuzisimamisha.
+
+Uvumbuzi hutuma ID ya video, si kuki za YouTube au sifa za akaunti. Maudhui ya maelezo hupakuliwa tu baada ya kuchagua nyimbo. Kipengele hiki cha majaribio kimekusudiwa kwa kicheza Watch na kinategemea upatikanaji wa NekoCap."</string>
   <!-- layout.captions.captionViewportPatch -->
   <string name="morphe_caption_scale_title">Ukubwa wa maelezo</string>
   <string name="morphe_caption_scale_summary">Hutumika kwa maelezo ya lugha moja na maelezo ya lugha mbili</string>
+  <string name="morphe_caption_appearance_group_title">Mwonekano na tabia</string>
+  <string name="morphe_caption_appearance_editor_title">Badilisha maelezo</string>
+  <string name="morphe_caption_width_title">Upana</string>
+  <string name="morphe_caption_size_slider_title">Ukubwa</string>
+  <string name="morphe_caption_position_slider_title">Nafasi</string>
+  <string name="morphe_caption_position_automatic">YouTube (kiotomatiki)</string>
+  <string name="morphe_caption_appearance_style">Mtindo</string>
+  <string name="morphe_caption_appearance_style_summary">Mitindo ya maelezo ya Android ya wazi hupata kipaumbele. Rangi na uwingi zinaweza kurithiwa kando.</string>
+  <string name="morphe_caption_appearance_back">Nyuma</string>
+  <string name="morphe_caption_appearance_layout">Mpangilio</string>
+  <string name="morphe_caption_appearance_background">Mandharau</string>
+  <string name="morphe_caption_appearance_edge">Ukingo</string>
+  <string name="morphe_caption_appearance_profile_single">Moja</string>
+  <string name="morphe_caption_appearance_profile_bilingual">Lugha mbili</string>
+  <string name="morphe_caption_appearance_primary">Kikuu</string>
+  <string name="morphe_caption_appearance_secondary">Upili</string>
+  <string name="morphe_caption_appearance_independent">Badilisha kila lugha</string>
+  <string name="morphe_caption_appearance_match_primary">Linganisha na maelezo ya msingi</string>
+  <string name="morphe_caption_appearance_automatic_width">Upana wa kiotomatiki</string>
+  <string name="morphe_caption_appearance_automatic_position">Nafasi ya kiotomatiki</string>
+  <string name="morphe_caption_appearance_gap">Nafasi kati ya lugha (dp)</string>
+  <string name="morphe_caption_appearance_primary_below">Ya msingi iwe chini</string>
+  <string name="morphe_caption_appearance_primary_above">Ya msingi iwe juu</string>
+  <string name="morphe_caption_appearance_none">Hakuna</string>
+  <string name="morphe_caption_appearance_accessibility">Mapendeleo ya maelezo ya Android yanaweza kubadilisha chaguo zako hapa.</string>
+  <string name="morphe_caption_menu_appearance_title">Ukubwa na mtindo</string>
+  <string name="morphe_caption_menu_appearance_summary">Rekebisha ukubwa, rangi, na mtindo wa maelezo</string>
+  <string name="morphe_caption_appearance_editor_summary">Rekebisha ukubwa, rangi, na mitindo ya lugha mbili</string>
+  <string name="morphe_caption_appearance_default_opacity">Tumia opacity ya chaguo-msingi</string>
+  <string name="morphe_caption_appearance_opacity">Uwazi</string>
+  <string name="morphe_caption_appearance_shared_layout">Mpangilio wa pamoja</string>
+  <string name="morphe_caption_appearance_bottom">Chini</string>
+  <string name="morphe_caption_appearance_top">Juu</string>
+  <string name="morphe_caption_appearance_accessibility_override">Imebadilishwa na mipangilio ya maelezo ya Android.</string>
+  <string name="morphe_caption_appearance_auto_save">Mabadiliko huhifadhiwa kiotomatiki</string>
+  <string name="morphe_caption_appearance_reset_primary">Rudisha mtindo mkuu</string>
+  <string name="morphe_caption_appearance_reset_secondary">Rudisha mtindo wa sekondari</string>
+  <string name="morphe_caption_appearance_reset_bilingual">Rudisha wasifu mzima wa lugha mbili</string>
+  <string name="morphe_caption_appearance_reset_single">Rudisha wasifu mmoja</string>
+  <string name="morphe_caption_appearance_reset_primary_detail">Rejesha maandishi ya msingi, ukubwa, mandharinyuma ya mstari na mipangilio ya awali ya ukingo. Mipangilio ya pamoja na mwonekano wa upili zinabaki kama zilivyo.</string>
+  <string name="morphe_caption_appearance_reset_secondary_detail">Rejesha maandishi ya upili, ukubwa, mandharinyuma ya mstari na mipangilio ya awali ya ukingo. Mipangilio ya pamoja na mwonekano wa msingi zinabaki kama zilivyo.</string>
+  <string name="morphe_caption_appearance_reset_profile_detail">Rejesha mipangilio yote ya wasifu huu kwenye mipangilio yake ya awali.</string>
+  <string name="morphe_caption_appearance_shared_window">Mandharinyuma ya dirisha (ya pamoja)</string>
+  <string name="morphe_caption_appearance_matches_primary">Inalingana na msingi (%s)</string>
+  <string name="morphe_caption_appearance_matches_primary_style">Inalingana na mtindo wa msingi</string>
+  <string name="morphe_caption_appearance_edge_default_detail">Chaguo-msingi (tumia ukingo wa awali)</string>
+  <string name="morphe_caption_appearance_font">Familia ya fonti</string>
+  <string name="morphe_caption_appearance_text_color">Rangi ya maandishi</string>
+  <string name="morphe_caption_appearance_text_opacity">Uwazi wa maandishi</string>
+  <string name="morphe_caption_appearance_line_color">Rangi ya mandhari ya mstari</string>
+  <string name="morphe_caption_appearance_line_opacity">Uwazi wa mandhari ya mstari</string>
+  <string name="morphe_caption_appearance_window_color">Rangi ya mandhari ya dirisha</string>
+  <string name="morphe_caption_appearance_window_opacity">Uwazi wa mandhari ya dirisha</string>
+  <string name="morphe_caption_appearance_shadow">Athari ya ukingo</string>
+  <string name="morphe_caption_appearance_shadow_color">Rangi ya ukingo</string>
+  <string name="morphe_caption_appearance_outline">Mstari wa nje</string>
+  <string name="morphe_caption_appearance_text_group">Maandishi</string>
+  <string name="morphe_caption_appearance_line_group">Rangi ya nyuma ya mstari</string>
+  <string name="morphe_caption_appearance_window_group">Rangi ya nyuma ya dirisha</string>
+  <string name="morphe_caption_appearance_edge_group">Ukingo wa maandishi</string>
+  <string name="morphe_caption_appearance_inherit">Urithi</string>
+  <string name="morphe_caption_appearance_default">Chaguo-msingi</string>
+  <string name="morphe_caption_appearance_sans_serif">Sans serif</string>
+  <string name="morphe_caption_appearance_serif">Serif</string>
+  <string name="morphe_caption_appearance_monospace">Monospace</string>
+  <string name="morphe_caption_appearance_condensed">Condensed</string>
+  <string name="morphe_caption_appearance_hard_shadow">Kivuli kigumu</string>
+  <string name="morphe_caption_appearance_soft_shadow">Kivuli laini</string>
+  <string name="morphe_caption_appearance_white">Nyeupe</string>
+  <string name="morphe_caption_appearance_black">Nyeusi</string>
+  <string name="morphe_caption_appearance_yellow">Njano</string>
+  <string name="morphe_caption_appearance_cyan">Siani</string>
+  <string name="morphe_caption_appearance_green">Kijani</string>
+  <string name="morphe_caption_appearance_red">Nyekundu</string>
+  <string name="morphe_caption_appearance_blue">Bluu</string>
+  <string name="morphe_caption_appearance_single">Maelezo ya picha ya moja</string>
+  <string name="morphe_caption_preview_primary">Ziwa hili tulivu asubuhi ya leo.</string>
+  <string name="morphe_caption_preview_secondary">Ziwa limo utulivu asubuhi ya leo.</string>
+  <string name="morphe_caption_vertical_offset_title">Kiasi cha wima cha maelezo ya picha</string>
+  <string name="morphe_caption_vertical_offset_summary">Thamani chanya hupandisha maelezo mafupi katika kidchezia cha kawaida. Kurudisha kunarejesha nafasi ya awali</string>
   <!-- layout.captions.copyTranscriptPatch -->
-  <string name="morphe_captions_in_pip_title">Onyesha maelezo ya maandishi katika picha-ndani-ya-picha</string>
+  <string name="morphe_captions_in_pip_title">Maelezo mafupi katika picha-ndani-ya-picha</string>
+  <string name="morphe_captions_about_export_title">Uhamishaji wa nakala ya maandishi</string>
+  <string name="morphe_captions_about_export_summary">"Washa Nakili nakala ya maandishi chini ya Advanced, kisha fungua jopo la nakala ya maandishi ya video. Nakili huweka maandishi kwenye ubao cha kunakili; Hamisha huhifadhi TXT, SRT au WebVTT kwa kutumia kichagua hati cha Android.
+
+Nakala ya maandishi lazima ipatikane. SRT na WebVTT hutumia alama za muda zinazopatikana; faili zilizohamishwa hazizalishi athari zote za kuona za mchapishaji."</string>
   <string name="morphe_copy_transcript_title">Nakili nakala ya maandishi</string>
+  <string name="morphe_copy_transcript_summary">Huongeza kitufe kwenye paneli ya nakala ambayo hunakili nakala katika lugha ambayo paneli hufunguliwa nayo. Bonyeza kitufe kwa muda mrefu ili kubadilisha chaguzi na lugha ya nakala moja</string>
   <string name="morphe_copy_transcript_copied">Nakala ya maandishi imenakiliwa kwenye ubao wa kunakili</string>
   <string name="morphe_copy_transcript_empty">Hakuna nakala ya maandishi inayopatikana</string>
   <string name="morphe_copy_transcript_error">Hakuwezekana kunakili nakala ya maandishi</string>
@@ -677,18 +843,69 @@ Ili kufikia Mipangilio, wezesha kitufe cha Mipangilio kupitia Urambazaji → Cho
   <string name="morphe_copy_transcript_timestamps_summary">Kila mstari wa nakala ya maandishi iliyonakiliwa huanza na muda wake</string>
   <string name="morphe_copy_transcript_chapters_title">Jumuisha sura</string>
   <string name="morphe_copy_transcript_chapters_summary">Nakala ya maandishi iliyanakiliwa ina kichwa cha kila sura kabla ya mistari yake</string>
+  <string name="morphe_copy_transcript_language_title">Lugha</string>
+  <string name="morphe_copy_transcript_auto_generated">%s (imeundwa kiotomatiki)</string>
   <!-- layout.captions.preferredCaptionLanguagePatch -->
   <string name="morphe_preferred_caption_language_title">Lugha ya maelezo inayopendelewa</string>
-  <string name="morphe_preferred_caption_language_summary">Huchagua lugha ya maelezo kiotomatiki kwa kila video</string>
+  <string name="morphe_preferred_caption_language_summary">Huchagua nyimbo zinazolingana wakati maelezo mafupi yanawashwa. Inaweza kutumia tafsiri ya kiotomatiki ikiwa nyimbo zinazolingana hazipatikani</string>
   <string name="morphe_preferred_caption_language_entry_off">Zima</string>
+  <string name="morphe_caption_original_language">Lugha asilia ya video</string>
+  <string name="morphe_caption_video_language">Lugha ya video</string>
+  <string name="morphe_caption_fallback_language_1_title">Lugha ya kipaumbele cha pili</string>
+  <string name="morphe_caption_fallback_language_2_title">Lugha ya kipaumbele cha tatu</string>
+  <string name="morphe_caption_fallback_language_summary">Kwa maelezo ya lugha moja, jaribu kutafuta nyimbo zinazolingana kulingana na mpangilio wa kipaumbele kabla ya tafsiri ya kiotomatiki</string>
+  <string name="morphe_caption_favorite_language_1_title">Lugha ya kwanza ya maelezo inayopendwa</string>
+  <string name="morphe_caption_favorite_language_2_title">Lugha ya pili ya maelezo inayopendwa</string>
+  <string name="morphe_caption_favorite_language_3_title">Lugha ya tatu ya maelezo inayopendwa</string>
+  <string name="morphe_caption_favorite_language_summary">Husanusha lugha inayopatikana kuwa juu ya menyu ya Tafsiri ya Kiotomatiki</string>
+  <string name="morphe_caption_show_recent_languages_title">Onyesha lugha za maelezo zilizochaguliwa hivi karibuni</string>
+  <string name="morphe_caption_show_recent_languages_summary">Inaonyesha hadi lugha tano zilizochaguliwa kwa mkono baada ya zinazopendwa katika menyu ya Tafsiri ya Kiotomatiki</string>
+  <string name="morphe_caption_language_order_title">Lugha zinazopendelewa</string>
+  <string name="morphe_caption_language_order_empty">YouTube huchagua lugha</string>
+  <string name="morphe_caption_favorites_title">Lugha zinazopendwa</string>
+  <string name="morphe_caption_favorites_empty">Hakuna lugha zinazopendwa</string>
+  <string name="morphe_caption_language_add">Ongeza lugha</string>
+  <string name="morphe_caption_language_up">Sogeza juu</string>
+  <string name="morphe_caption_language_down">Sogeza chini</string>
+  <string name="morphe_caption_language_remove">Ondoa</string>
+  <string name="morphe_caption_language_separator">", "</string>
+  <string name="morphe_caption_translation_menu_title">Menu ya tafsiri ya kiotomatiki</string>
+  <string name="morphe_caption_translation_menu_summary">Lugha zinazopendwa, lugha za hivi karibuni, na lugha za ziada</string>
+  <string name="morphe_caption_translation_menu_options">Chaguzi za menu</string>
+  <string name="morphe_caption_translation_menu_recent">Onyesha lugha za hivi karibuni</string>
+  <string name="morphe_caption_translation_menu_additional">Onyesha lugha zaidi</string>
+  <string name="morphe_caption_favorites_add">Ongeza kipendacho</string>
+  <string name="morphe_caption_language_search">Tafuta lugha</string>
+  <string name="morphe_caption_language_app">Lugha ya programu</string>
+  <string name="morphe_caption_language_selected">Lugha zilizochaguliwa</string>
+  <string name="morphe_caption_language_no_matches">Hakuna lugha zinazolingana</string>
+  <string name="morphe_caption_language_drag">Burudisha ili kupanga upya %s</string>
+  <string name="morphe_caption_language_action">%1$s: %2$s</string>
+  <string name="morphe_caption_language_priority_hint">Lugha yako ya kwanza inayopatikana inatumika.</string>
+  <string name="morphe_caption_language_available">Lugha zinazopatikana</string>
+  <string name="morphe_caption_language_limit">Hadi lugha %d. Ondoa moja ili kuongeza nyingine.</string>
+  <string name="morphe_caption_language_modes">Mitindo ya lugha</string>
+  <string name="morphe_caption_language_priority_row">Kipaumbele %1$d, %2$s</string>
+  <string name="morphe_caption_language_unsaved_title">Mabadiliko ambayo hayajahifadhiwa</string>
+  <string name="morphe_caption_language_unsaved_message">Urudi bila kuhifadhi upendeleo wako wa lugha?</string>
+  <string name="morphe_caption_language_discard">Tupa mabadiliko</string>
+  <string name="morphe_caption_menu_favorites_summary">Upendelezi: %s</string>
+  <string name="morphe_caption_menu_recent_enabled">Lugha za hivi karibuni zimewashwa</string>
+  <string name="morphe_caption_menu_additional_enabled">Lugha zaidi zimewashwa</string>
+  <string name="morphe_caption_menu_default">Menyu ya kawaida ya YouTube</string>
   <!-- layout.captions.stableCaptionBlocksPatch -->
   <string name="morphe_caption_block_translation_failed">Baadhi ya tafsiri za maelezo hazipatikani. Inaonyesha maelezo yanayopatikana.</string>
   <string name="morphe_caption_blocks_too_large">Lugha zote mbili za maelezo hazitoshi kwenye kicheza hiki. Inaonyesha lugha kuu.</string>
   <string name="morphe_dual_captions_enabled_title">Maelezo ya lugha mbili</string>
-  <string name="morphe_secondary_caption_language_title">Lugha ya pili ya maelezo</string>
-  <string name="morphe_secondary_caption_language_summary">Inaonyesha lugha ya pili pamoja na maelezo, na huongeza kitufe cha kuwasha/kuzima maelezo ya Lugha Mbili kwenye menyu ya maelezo</string>
+  <string name="morphe_secondary_caption_language_title">Lugha ya pili</string>
+  <string name="morphe_secondary_caption_language_summary">Baada ya kuchagua lugha, washa Maelezo ya Lugha Mbili kwenye menyu ya Maelezo ya kidchezaji. Nyimbo zilizopakwa huhifadhi muda na mitindo yao. Ikiwa huduma ya nje itatafsiri maelezo, programu hutuma maandishi ya maelezo kwenye huduma hiyo.</string>
   <string name="morphe_stable_caption_blocks_title">Vizuizi thabiti vya maelezo</string>
-  <string name="morphe_stable_caption_blocks_summary">Kundi la maelezo ya kiotomatiki ya lugha moja katika vizuizi thabiti, vinavyosomeka. Maelezo ya lugha mbili hutumia vizuizi kila wakati. Baadhi ya maneno yanaweza kuonekana kabla hayajatamkwa</string>
+  <string name="morphe_stable_caption_blocks_summary">Onyesha maelezo ya automatic kama vizuizi kamili</string>
+  <string name="morphe_caption_secondary_picker_hint">Chagua lugha ya pili ya vichwa vya habari. Wakati wa kucheza, fungua menyu ya Maelezo ya mchezaji na uwashe Maelezo ya Lugha Mbili.</string>
+  <string name="morphe_caption_secondary_status_preparing">Inaandaa maelezo ya pili…</string>
+  <string name="morphe_caption_secondary_status_unavailable">Maelezo ya pili hayapatikani</string>
+  <string name="morphe_caption_secondary_status_retry">Tafsiri ya maelezo ya pili haipatikani kwa muda</string>
+  <string name="morphe_caption_secondary_menu_hint">Washa Maelezo ya Lugha Mbili katika menyu ya mchezaji.</string>
   <!-- layout.captions.transcriptPatch -->
   <string name="morphe_fix_transcript_title">Rekebisha nakala ya maandishi</string>
   <string name="morphe_fix_transcript_summary">Hutatua hitilafu ya ukaguzi wa sharti ambalo linaweza kuzuia nakala ya maandishi isipakie</string>
@@ -854,14 +1071,8 @@ Mpangilio wa Automotive
 • Shorts hufunguliwa katika kicheza cha kawaida
 • Upau wa vitendo wa video ya zamani usiofupishwa unaonyeshwa"</string>
   <string name="morphe_change_form_factor_car_display_title">Mpangilio wa gari kwenye vioo vya gari</string>
-  <string name="morphe_change_form_factor_car_display_summary_on">Mpangilio wa gari hutumiwa wakati YouTube inapoonyeshwa kwenye kioo cha gari, kama vile kupitia Android Auto au DriveDeck</string>
-  <string name="morphe_change_form_factor_car_display_summary_off">Mpangilio wa gari hautumiwi kwenye vioo vya gari</string>
   <string name="morphe_change_form_factor_car_display_any_title">Tumia kwenye kioo chochote cha nje</string>
-  <string name="morphe_change_form_factor_car_display_any_summary_on">Kila kioo isipokuwa skrini ya simu ni kioo cha gari, ikiwa ni pamoja na TV au monitor</string>
-  <string name="morphe_change_form_factor_car_display_any_summary_off">"Vioo vya gari hupatikana kupitia Android Auto, majina ya vioo na mfumo wa UI wa gari. Kuanzia Android 15 na baadaye, uakisi wa skrini kupitia DriveDeck, Gearslip, graphene-auto au MyCar pia ni kioo cha gari"</string>
   <string name="morphe_change_form_factor_car_display_hide_navigation_bar_title">Ficha kidhibiti urambazaji kiotomatiki kwenye vioo vya gari</string>
-  <string name="morphe_change_form_factor_car_display_hide_navigation_bar_summary_on">Kidhibiti urambazaji hufichwa kwenye kioo cha gari baada ya kutotumika kwa muda. Teleza juu kutoka ukingo wa chini ili kukionyesha</string>
-  <string name="morphe_change_form_factor_car_display_hide_navigation_bar_summary_off">Kidhibiti urambazaji huonyeshwa kila wakati kwenye vioo vya gari</string>
   <string name="morphe_change_form_factor_car_display_hide_navigation_bar_delay_title">Kuchelewesha kuficha kiotomatiki</string>
   <string name="morphe_change_form_factor_car_display_hide_navigation_bar_delay_summary">Muda ambao baa ya urambazaji inabaki baada ya kuonyeshwa au kuguswa</string>
   <!-- layout.hide.ambientmode.ambientModePatch -->
@@ -1148,6 +1359,28 @@ Maneno muhimu yanaweza kuwa maandishi yoyote yanayoonekana katika vichwa vya hab
   <string name="morphe_hide_stats_hidden_24h_reset_title">Rudisha kihesabu cha saa 24 zilizopita?</string>
   <string name="morphe_hide_stats_hidden_all_title">Video zilizofichwa, muda wote</string>
   <string name="morphe_hide_stats_hidden_all_reset_title">Rudisha kihesabu cha muda wote?</string>
+  <string name="morphe_unwatched_videos_screen_title">Video ambazo hazijatazamwa</string>
+  <string name="morphe_unwatched_videos_screen_summary">Chuja video zilizotazamwa na uchague mahali pa kuonyesha kitufe cha zana</string>
+  <string name="morphe_hide_watched_videos_title">Ficha video zilizotazamwa</string>
+  <string name="morphe_hide_watched_videos_summary">Ficha video ambazo maendeleo ya kutazama yamefikia asilimia iliyochaguliwa</string>
+  <string name="morphe_watched_video_percentage_title">Asilimia ya kutazamwa</string>
+  <string name="morphe_watched_video_percentage_summary">Kiwango cha chini cha maendeleo ya kutazama kwa video ili ihesabike kama iliyotazamwa</string>
+  <string name="morphe_unwatched_videos_button_title">Onyesha swichi ya toolbar</string>
+  <string name="morphe_unwatched_videos_button_summary">Badilisha kati ya video zote na video ambazo hazijatazamwa kutoka kwenye toolbar</string>
+  <string name="morphe_unwatched_videos_screens_title">Onyesha swichi na uwashe chujio</string>
+  <string name="morphe_unwatched_videos_home_title">Nyumbani</string>
+  <string name="morphe_unwatched_videos_subscriptions_title">Usajili</string>
+  <string name="morphe_unwatched_videos_search_title">Matokeo ya utafutaji</string>
+  <string name="morphe_unwatched_videos_channels_title">Kurasa za chaneli</string>
+  <string name="morphe_unwatched_videos_about_category_title">Kuhusu video ambazo hazijatazamwa</string>
+  <string name="morphe_unwatched_videos_about_summary">"Video hufichwa na chujio la maendeleo ya kutazama la picha yake ndogo
+Video zisizo na chujio la maendeleo huonyeshwa kila wakati. Shorts, orodha za video na michanganyo hazifichwi kamwe
+Kurasa zilizochaguliwa huchujwa na kuonyesha swichi ya toolbar
+Swichi ya toolbar huopakia upya ukurasa. Baada ya kubadilisha chujio hapa, pakia upya au fungua tena ukurasa ili kuchuja tena"</string>
+  <string name="morphe_unwatched_videos_show_all">Onyesha video zote</string>
+  <string name="morphe_unwatched_videos_chip">Hazijatazamwa</string>
+  <string name="morphe_unwatched_videos_show_unwatched">Onyesha video ambazo hazijatazamwa</string>
+  <string name="morphe_unwatched_videos_refresh">Pakia upya au fungua tena ukurasa huu ili kutumia chujio cha video</string>
   <string name="morphe_hide_videos_by_duration_screen_title">Kichujio cha muda</string>
   <string name="morphe_hide_videos_by_duration_screen_summary">Ficha video katika feed na utafutaji ambazo ni fupi sana au ndefu sana</string>
   <string name="morphe_hide_videos_by_duration_about_summary">"Nyumbani / Usajili / Tafuta zimewekwa chujio ili kuficha video kulingana na muda wake
@@ -2213,4 +2446,9 @@ Gusa hapa kufungua OpenRouter.ai"</string>
   <string name="morphe_tablet">Tableti</string>
   <!-- 'Watch later' should be translated using the same localized wording YouTube displays for the playlist. -->
   <string name="morphe_watch_later">Tazama baadaye</string>
+  <string name="morphe_get_caption_cookies_loading">Inachukua kuki za maelezo…</string>
+  <string name="morphe_export_transcript_title">Hifadhi unukuzi</string>
+  <string name="morphe_export_transcript_saved">Unukuzi umehifadhiwa</string>
+  <string name="morphe_export_transcript_error">Hakuweza kuhifadhi unukuzi</string>
+  <string name="morphe_captions_about_community_ass_summary">Njia za jamii za ASS/SSA hutumia libass kwa mitindo na uhuishaji zilizoundwa. Mpangilio wao hufuata script badala ya vidhibiti vya kawaida vya mwonekano. Fonti zinazokosekana zinaweza kubadilisha matokeo. Ikiwa maktaba asilia haziwezi kupakiwa, kama vile kwenye baadhi ya usakinishaji wa root, njia hizi haziorodheshwi.</string>
 </resources>

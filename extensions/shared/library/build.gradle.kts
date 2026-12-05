@@ -6,7 +6,7 @@ plugins {
 
 configure<LibraryExtension> {
     namespace = "app.morphe.extension.shared"
-    compileSdk = 36
+    compileSdk = 37
 
     defaultConfig {
         minSdk = 26

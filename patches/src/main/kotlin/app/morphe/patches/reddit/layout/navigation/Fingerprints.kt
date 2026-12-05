@@ -160,7 +160,7 @@ internal object HomeTopBarAccountSlotFingerprint : Fingerprint(
 )
 
 /**
- * Icon of the You tab, which shows the user's avatar while signed in.
+ * Icon of the 'You' tab, which shows the user's avatar while signed in.
  */
 internal object ProfileTabAvatarIconFingerprint : Fingerprint(
     filters = listOf(
@@ -216,11 +216,11 @@ internal object SubredditToolbarFingerprint : Fingerprint(
     returnType = "V",
     filters = listOf(
         string("subreddit_toolbar_search_button"),
-        // Modifier testTag.
+        // Modifier testTag. 2026.48.0 moves the modifier to another register in between.
         methodCall(
             parameters = listOf("L", "Ljava/lang/String;"),
             returnType = "L",
-            location = MatchAfterImmediately()
+            location = MatchAfterWithin(2)
         ),
         // Icon button: icon, label, content description, click label, expanded, click,
         // modifier, interaction source, composer, changed flags.

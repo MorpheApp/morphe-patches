@@ -225,8 +225,6 @@ Second \"item\" text"</string>
 توقف کراسفید برای تماشای موزیک‌ویدئو ممکن است برخی ویدیوها را سیاه کند. توقف کراسفید قبل از انتخاب آهنگ از این مشکل جلوگیری می‌کند"</string>
   <string name="morphe_music_crossfade_about_unsupported_title">پشتیبانی نمی‌شود</string>
   <string name="morphe_music_crossfade_about_unsupported_summary">پخش یا بازتاب صدا (Chromecast، بازتاب صفحه یا صدا)</string>
-  <string name="morphe_music_crossfade_about_credit_title">اعتبار</string>
-  <string name="morphe_music_crossfade_about_credit_summary">ویژگی محو متقاطع از VazerOG</string>
   <!-- interaction.remember.repeatstate.rememberRepeatStatePatch-->
   <string name="morphe_music_remember_repeat_state_title">به‌خاطر سپردن وضعیت تکرار</string>
   <!-- interaction.remember.shufflestate.rememberShuffleStatePatch -->
@@ -255,6 +253,9 @@ Second \"item\" text"</string>
   <!-- video.effects.videoEffectsPatch -->
   <string name="morphe_music_video_effect_menu_summary">هنگام پخش ویدئو، جلوه ویدئویی را به منوی پخش‌کننده اضافه می‌کند</string>
   <string name="morphe_music_video_effect_next_video">جلوه از ویدئوی بعدی نمایش داده می‌شود</string>
+  <!-- video.quality.modernVideoQualityMenuPatch -->
+  <string name="morphe_music_modern_video_quality_menu_title">منوی کیفیت مدرن</string>
+  <string name="morphe_music_modern_video_quality_menu_summary">کیفیت‌های ویدیو را در منویی با همان استایل منوی پخش‌کننده نمایش می‌دهد</string>
   <!-- layout.captions.disableAutoCaptionsPatch -->
   <string name="morphe_music_disable_auto_captions_title">غیرفعال کردن زیرنویس خودکار</string>
   <string name="morphe_music_disable_auto_captions_summary">با شروع ویدیو، زیرنویس‌ها به‌طور خودکار فعال نمی‌شوند؛ این مورد شامل زیرنویس‌هایی که ویدیو به‌صورت پیش‌فرض فعال می‌کند نیز می‌شود</string>
@@ -414,6 +415,8 @@ Second \"item\" text"</string>
   <string name="morphe_music_miniplayer_screen_summary">تغییر استایل، دکمه‌ها و ژست‌های مینی‌پخش‌کننده</string>
   <string name="morphe_music_miniplayer_glass_title">فعال‌کردن جلوه شیشه‌ای</string>
   <string name="morphe_music_miniplayer_glass_summary">مینی‌پخش‌کننده شناور را به صورت یک کارت شیشه‌ای گرد و نیمه‌شفاف نمایش می‌دهد</string>
+  <string name="morphe_music_miniplayer_glass_merge_navigation_bar_title">ادغام با نوار پیمایش</string>
+  <string name="morphe_music_miniplayer_glass_merge_navigation_bar_summary">مینی‌پلیر شیشه‌ای و نوار پیمایش شیشه‌ای را به صورت یک کارت شیشه‌ای واحد نمایش می‌دهد. نیازمند نوار پیمایش شیشه‌ای است</string>
   <string name="morphe_music_miniplayer_glass_style_title">استایل مینی‌پخش‌کننده شیشه‌ای</string>
   <string name="morphe_music_miniplayer_glass_style_summary">تنظیم شعاع گوشه‌ها، فاصله کاور، روشنایی لبه و شفافیت مینی‌پخش‌کننده شیشه‌ای به‌همراه پیش‌نمایش</string>
   <string name="morphe_music_miniplayer_glass_artwork_padding_title">فاصله کاور</string>
@@ -1097,4 +1100,143 @@ Second \"item\" text"</string>
   <string name="morphe_music_smart_loudness_auto_limit">کاهش خودکار اعوجاج</string>
   <string name="morphe_music_smart_loudness_auto_limit_summary">تقویت را به +2 دسی‌بل محدود می‌کند. تقویت بیشتر از این مقدار بدون فعال بودن این گزینه نیاز به تایید دارد</string>
   <string name="morphe_music_smart_loudness_confirm_gain">آیا آهنگ‌های آرام تا +%1$d دسی‌بل تقویت شوند؟ بخش‌های بلند فشرده می‌شوند و Crossfade آهنگ‌های هم‌پوشان را محدود می‌کند، اما همچنان احتمال کلیپینگ و اعوجاج صدا وجود دارد.</string>
+  <!-- interaction.downloads.smartDownloadsPatch -->
+  <string name="morphe_music_smart_downloads_screen_title">دانلودهای هوشمند</string>
+  <string name="morphe_music_smart_downloads_screen_summary">آهنگ‌هایی که اغلب پخش می‌کنید را به‌طور خودکار دانلود کنید</string>
+  <string name="morphe_music_smart_downloads_title">فعال‌سازی دانلودهای هوشمند</string>
+  <string name="morphe_music_smart_downloads_summary">آهنگ‌ها پس از چند بار پخش دانلود می‌شوند و زمانی که دیگر پخش نشوند، حذف می‌گردند. آهنگ‌هایی که خودتان دانلود می‌کنید هرگز حذف نمی‌شوند</string>
+  <string name="morphe_music_smart_downloads_play_threshold_title">تعداد پخش پیش از دانلود</string>
+  <string name="morphe_music_smart_downloads_play_threshold_entry_3">۳ پخش</string>
+  <string name="morphe_music_smart_downloads_play_threshold_entry_4">۴ پخش</string>
+  <string name="morphe_music_smart_downloads_play_threshold_entry_5">۵ پخش</string>
+  <string name="morphe_music_smart_downloads_max_songs_title">حداکثر تعداد آهنگ‌ها</string>
+  <string name="morphe_music_smart_downloads_max_songs_summary">حداکثر تعداد آهنگ‌هایی که دانلودهای هوشمند دانلود نگه می‌دارند</string>
+  <string name="morphe_music_smart_downloads_max_storage_title">حداکثر فضای ذخیره‌سازی</string>
+  <string name="morphe_music_smart_downloads_max_storage_summary">حداکثر فضای ذخیره‌سازی که آهنگ‌های دانلودهای هوشمند اشغال می‌کنند</string>
+  <string name="morphe_music_smart_downloads_storage_mode_title">حالت ذخیره‌سازی</string>
+  <string name="morphe_music_smart_downloads_storage_mode_entry_save_storage">صرفه‌جویی در حافظه</string>
+  <string name="morphe_music_smart_downloads_storage_mode_entry_balanced">متعادل</string>
+  <string name="morphe_music_smart_downloads_storage_mode_entry_keep_more_songs">نگهداری آهنگ‌های بیشتر</string>
+  <string name="morphe_music_smart_downloads_cleanup_mode_title">پاک‌سازی</string>
+  <string name="morphe_music_smart_downloads_cleanup_mode_entry_automatic">خودکار</string>
+  <string name="morphe_music_smart_downloads_cleanup_mode_entry_manual">حذف دستی آهنگ‌های غیرفعال</string>
+  <string name="morphe_music_smart_downloads_cleanup_mode_entry_never">عدم حذف آهنگ‌ها</string>
+  <string name="morphe_music_smart_downloads_inactivity_days_title">حذف آهنگ‌های غیرفعال</string>
+  <string name="morphe_music_smart_downloads_inactivity_days_entry_7">پس از ۷ روز بدون پخش</string>
+  <string name="morphe_music_smart_downloads_inactivity_days_entry_14">پس از ۱۴ روز بدون پخش</string>
+  <string name="morphe_music_smart_downloads_inactivity_days_entry_30">پس از ۳۰ روز بدون پخش</string>
+  <string name="morphe_music_smart_downloads_inactivity_days_entry_never">هرگز</string>
+  <string name="morphe_music_smart_downloads_reset_days_title">شروع مجدد دوره‌ای</string>
+  <string name="morphe_music_smart_downloads_reset_days_entry_off">خاموش</string>
+  <string name="morphe_music_smart_downloads_reset_days_entry_30">هر ۳۰ روز</string>
+  <string name="morphe_music_smart_downloads_reset_days_entry_60">هر ۶۰ روز</string>
+  <string name="morphe_music_smart_downloads_wifi_only_title">فقط Wi-Fi</string>
+  <string name="morphe_music_smart_downloads_wifi_only_summary">آهنگ‌ها فقط در شبکه‌های Wi-Fi بدون محدودیت حجم دانلود می‌شوند</string>
+  <string name="morphe_music_smart_downloads_like_boost_title">دانلود آهنگ‌های لایک‌شده</string>
+  <string name="morphe_music_smart_downloads_like_boost_summary">آهنگ‌ها بلافاصله پس از لایک کردن دانلود می‌شوند</string>
+  <string name="morphe_music_smart_downloads_battery_guard_title">توقف در صورت کم بودن باتری</string>
+  <string name="morphe_music_smart_downloads_battery_guard_summary">زمانی که باتری زیر ۱۵٪ باشد و در حال شارژ نباشد، آهنگ‌ها دانلود نمی‌شوند</string>
+  <string name="morphe_music_smart_downloads_status_title">وضعیت</string>
+  <string name="morphe_music_smart_downloads_status_summary">نمایش آهنگ‌ها و فعالیت‌های دانلودهای هوشمند</string>
+  <string name="morphe_music_smart_downloads_cleanup_title">پاک‌سازی</string>
+  <string name="morphe_music_smart_downloads_cleanup_summary">حذف یا محافظت از آهنگ‌ها، یا حذف تمامی آهنگ‌هایی که پین یا محافظت نشده‌اند</string>
+  <string name="morphe_music_smart_downloads_status_summary_format">%1$s/%2$s آهنگ - %3$s/%4$s مگابایت - %5$s پین‌شده</string>
+  <string name="morphe_music_smart_downloads_error_not_ready">YouTube Music نتوانست دانلود را آغاز کند</string>
+  <string name="morphe_music_smart_downloads_remove_unavailable">آهنگ‌ها هنوز قابل حذف نیستند. یک آهنگ را پخش کنید یا دانلودهای خود را باز کنید و سپس دوباره تلاش کنید</string>
+  <string name="morphe_music_smart_downloads_activity_score">امتیاز %s</string>
+  <string name="morphe_music_smart_downloads_activity_verified">دانلودشده</string>
+  <string name="morphe_music_smart_downloads_activity_removed_user">توسط شما حذف شد</string>
+  <string name="morphe_music_smart_downloads_activity_excluded_user">توسط شما استثنا شد</string>
+  <string name="morphe_music_smart_downloads_activity_reset_title">شروع مجدد شد</string>
+  <string name="morphe_music_smart_downloads_activity_reset_detail">تمامی آهنگ‌هایی که پین یا محافظت نشده بودند حذف شدند</string>
+  <string name="morphe_music_smart_downloads_activity_restored_title">نسخه پشتیبان بازیابی شد</string>
+  <string name="morphe_music_smart_downloads_activity_restored_detail">%1$s آهنگ بازیابی شد، %2$s در صف قرار گرفت</string>
+  <string name="morphe_music_smart_downloads_reason_removed_in_app">از دانلودهای YouTube Music حذف شد</string>
+  <string name="morphe_music_smart_downloads_reason_inactive">به مدت %s روز پخش نشده است</string>
+  <string name="morphe_music_smart_downloads_reason_limits">بیش از حداکثر تعداد آهنگ‌ها یا فضای ذخیره‌سازی</string>
+  <string name="morphe_music_smart_downloads_reason_manual">توسط شما پاک‌سازی شد</string>
+  <string name="morphe_music_smart_downloads_toast_queued_like">در حال دانلود آهنگ لایک‌شده</string>
+  <string name="morphe_music_smart_downloads_menu_pin">پین به دانلودهای هوشمند</string>
+  <string name="morphe_music_smart_downloads_menu_unpin">لغو پین از دانلودهای هوشمند</string>
+  <string name="morphe_music_smart_downloads_toast_pinned">به دانلودهای هوشمند پین شد</string>
+  <string name="morphe_music_smart_downloads_toast_unpinned">از دانلودهای هوشمند لغو پین شد</string>
+  <string name="morphe_music_smart_downloads_dashboard_title">دانلودهای هوشمند</string>
+  <string name="morphe_music_smart_downloads_header_summary">%1$s - %2$s در صف</string>
+  <string name="morphe_music_smart_downloads_search_hint">جستجوی عنوان یا هنرمند</string>
+  <string name="morphe_music_smart_downloads_sort_prefix">مرتب‌سازی: %s</string>
+  <string name="morphe_music_smart_downloads_sort_score">امتیاز</string>
+  <string name="morphe_music_smart_downloads_sort_plays">پخش‌ها</string>
+  <string name="morphe_music_smart_downloads_sort_recent">اخیر</string>
+  <string name="morphe_music_smart_downloads_sort_size">حجم</string>
+  <string name="morphe_music_smart_downloads_tab_tracks">آهنگ‌ها</string>
+  <string name="morphe_music_smart_downloads_tab_overview">نمای کلی</string>
+  <string name="morphe_music_smart_downloads_tab_activity">فعالیت</string>
+  <string name="morphe_music_smart_downloads_tab_insights">تحلیل‌ها</string>
+  <string name="morphe_music_smart_downloads_btn_backup">پشتیبان‌گیری</string>
+  <string name="morphe_music_smart_downloads_btn_restore">بازیابی</string>
+  <string name="morphe_music_smart_downloads_btn_close">بستن</string>
+  <string name="morphe_music_smart_downloads_backup_saved">پشتیبان در %s ذخیره شد</string>
+  <string name="morphe_music_smart_downloads_backup_failed">ذخیره‌سازی پشتیبان ممکن نشد</string>
+  <string name="morphe_music_smart_downloads_restore_ok">%1$s آهنگ بازیابی شد، %2$s آهنگ در صف قرار گرفت</string>
+  <string name="morphe_music_smart_downloads_restore_none">هیچ پشتیبانی یافت نشد</string>
+  <string name="morphe_music_smart_downloads_action_pin">سنجاق</string>
+  <string name="morphe_music_smart_downloads_action_unpin">برداشتن سنجاق</string>
+  <string name="morphe_music_smart_downloads_action_protect">محافظت</string>
+  <string name="morphe_music_smart_downloads_action_unprotect">لغو محافظت</string>
+  <string name="morphe_music_smart_downloads_action_cache_now">اکنون دانلود شود</string>
+  <string name="morphe_music_smart_downloads_action_exclude">استثنا و حذف</string>
+  <string name="morphe_music_smart_downloads_action_delete">حذف</string>
+  <string name="morphe_music_smart_downloads_toast_protected">محافظت شده</string>
+  <string name="morphe_music_smart_downloads_toast_unprotected">بدون محافظت</string>
+  <string name="morphe_music_smart_downloads_toast_queued_critical">در حال دانلود بعدی</string>
+  <string name="morphe_music_smart_downloads_toast_excluded">کنار گذاشته‌شده</string>
+  <string name="morphe_music_smart_downloads_toast_deleted">حذف شد</string>
+  <string name="morphe_music_smart_downloads_state_cached">دانلود شده</string>
+  <string name="morphe_music_smart_downloads_state_downloading">در حال دانلود</string>
+  <string name="morphe_music_smart_downloads_state_plays">%1$s/%2$s پخش</string>
+  <string name="morphe_music_smart_downloads_tag_pinned">سنجاق‌شده</string>
+  <string name="morphe_music_smart_downloads_tag_protected">محافظت‌شده</string>
+  <string name="morphe_music_smart_downloads_tag_liked">پسندیده</string>
+  <string name="morphe_music_smart_downloads_overview_text">"آهنگ‌ها
+- دانلود شده: %1$s / %2$s
+- در حال دانلود: %3$s
+- پین شده: %4$s
+- محافظت شده: %5$s
+- لایک شده: %6$s
+- در صف: %7$s
+- ناموفق: %8$s
+
+حافظه
+- مصرف شده (تخمینی): %9$s مگابایت
+- حداکثر: %10$s مگابایت (%11$s)
+- باقی‌مانده: %12$s مگابایت
+- فضای آزاد در دستگاه: %13$s مگابایت
+- پاکسازی: %14$s
+- آهنگ‌های مورد نیاز برای پاکسازی: %15$s"</string>
+  <string name="morphe_music_smart_downloads_activity_empty">هنوز فعالیتی ثبت نشده است</string>
+  <string name="morphe_music_smart_downloads_insights_top">بیشترین بازپخش</string>
+  <string name="morphe_music_smart_downloads_insights_approaching">تقریباً به اندازه کافی پخش شده است</string>
+  <string name="morphe_music_smart_downloads_insights_none">هیچ‌کدام</string>
+  <string name="morphe_music_smart_downloads_insights_queue">صف</string>
+  <string name="morphe_music_smart_downloads_insights_queue_empty">صف خالی است</string>
+  <string name="morphe_music_smart_downloads_clear_title">پاک‌سازی</string>
+  <string name="morphe_music_smart_downloads_clear_opt_preview">نمایش آهنگ‌هایی که باید پاک شوند</string>
+  <string name="morphe_music_smart_downloads_clear_opt_select">حذف آهنگ‌ها</string>
+  <string name="morphe_music_smart_downloads_clear_opt_protect">محافظت از آهنگ‌ها</string>
+  <string name="morphe_music_smart_downloads_clear_opt_all">حذف تمام آهنگ‌هایی که پین یا محافظت نشده‌اند</string>
+  <string name="morphe_music_smart_downloads_preview_title">پاک‌سازی</string>
+  <string name="morphe_music_smart_downloads_preview_empty">آهنگی برای پاکسازی وجود ندارد</string>
+  <string name="morphe_music_smart_downloads_preview_candidates_title">آهنگ‌های مورد نیاز برای پاکسازی (%s)</string>
+  <string name="morphe_music_smart_downloads_preview_run">پاک‌سازی</string>
+  <string name="morphe_music_smart_downloads_preview_cleaned">%s آهنگ حذف شد</string>
+  <string name="morphe_music_smart_downloads_no_tracks">دانلودهای هوشمند هنوز هیچ آهنگی ندارد</string>
+  <string name="morphe_music_smart_downloads_delete_selected_title">حذف آهنگ‌ها</string>
+  <string name="morphe_music_smart_downloads_delete_selected_btn">حذف</string>
+  <string name="morphe_music_smart_downloads_removed_count">%s آهنگ حذف شد</string>
+  <string name="morphe_music_smart_downloads_protect_title">محافظت از آهنگ‌ها</string>
+  <string name="morphe_music_smart_downloads_done">انجام شد</string>
+  <string name="morphe_music_smart_downloads_confirm_clear_title">تمام آهنگ‌ها حذف شوند؟</string>
+  <string name="morphe_music_smart_downloads_confirm_clear_msg">آهنگ‌های پین و محافظت‌شده باقی می‌مانند.</string>
+  <string name="morphe_music_smart_downloads_clear_btn">حذف</string>
+  <string name="morphe_music_smart_downloads_cleared_toast">آهنگ‌ها حذف شدند</string>
 </resources>

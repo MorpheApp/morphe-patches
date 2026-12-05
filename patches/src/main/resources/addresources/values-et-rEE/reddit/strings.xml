@@ -64,6 +64,9 @@ Second \"item\" text"</string>
   <!-- layout.backtoexit.disableRefreshOnBackPatch -->
   <string name="morphe_disable_refresh_on_back_title">Keela värskendamine tagasipöördumisel väljumiseks</string>
   <string name="morphe_disable_refresh_on_back_summary">Avalehel ei keri vaade enam üles ega laadi sisu uuesti. Rakenduse sulgemiseks vajutage tagasi kaks korda</string>
+  <!-- layout.exithint.hideExitHintPatch -->
+  <string name="morphe_hide_exit_hint_title">Peida väljumisvihje</string>
+  <string name="morphe_hide_exit_hint_summary">Avalehe voogus ei kuvata enam vihjett \"väljumiseks pühki uuesti\". Rakenduse sulgemiseks vajutage tagasi kaks korda</string>
   <!-- layout.bottombar.disableBottomBarAutoHidePatch -->
   <string name="morphe_disable_bottom_bar_auto_hide_title">Hoiab riba kerkimise ajal nähtavana</string>
   <string name="morphe_disable_bottom_bar_auto_hide_summary">Hoiab navigatsiooniriba kerkimise ajal nähtavana</string>
@@ -144,6 +147,9 @@ Second \"item\" text"</string>
   <!-- layout.fullwidth.fullWidthFeedMediaPatch -->
   <string name="morphe_full_width_feed_media_title">Täislaiuses voo meedia</string>
   <string name="morphe_full_width_feed_media_summary">Kuvab voos ja postituse üksikasjades pilte ja videoid servast servani, ilma külgmiste tühimike ja ümardatud nurkadeta.</string>
+  <!-- layout.collapsedheaders.collapsedHeadersPatch -->
+  <string name="morphe_collapsed_page_headers_title">Kokkupressitud lehekülje päised</string>
+  <string name="morphe_collapsed_page_headers_summary">Kogukonnad, kohandatud vood ja profiilid avanevad nii, et päis on ahendatud ülemisele ribale. Nähtavaks tõstmiseks rullige üles</string>
   <!-- layout.glassnav.glassNavigationBarPatch -->
   <string name="morphe_glass_navigation_bar_screen_summary_on">Sees</string>
   <string name="morphe_glass_navigation_bar_screen_summary_off">Väljas</string>
@@ -369,6 +375,8 @@ Second \"item\" text"</string>
   <!-- layout.sidebar.customFeedsSidebarRowPatch -->
   <string name="morphe_custom_feeds_sidebar_row_title">Kuva kohandatud voogud kui oma rea</string>
   <string name="morphe_custom_feeds_sidebar_row_summary">Liigutab kohandatud voogud kogukondadest oma rea peale, Lemistute kohale</string>
+  <string name="morphe_custom_feeds_sidebar_section_title">Kuva kohandatud voogud kui üksik sektsioon</string>
+  <string name="morphe_custom_feeds_sidebar_section_summary">Liigutab kohandatud voogud kogukondadest oma kokkupliidavasse sektsiooni Lemmiksite kohale, kus on rea iga kohandatud voogu jaoks. Ava kohandatud voogud üks kord, et nimekiri täituks</string>
   <!-- layout.sidebar.hideSidebarComponentsPatch -->
   <string name="morphe_hide_about_shelf_title">Peida \"About\" riba</string>
   <string name="morphe_hide_discover_communities_shelf_title">Peida jaotis \"Avasta kogukondi\"</string>
@@ -383,6 +391,8 @@ Second \"item\" text"</string>
   <string name="morphe_settings_in_sidebar_title">Kuva Morphe seaded</string>
   <string name="morphe_settings_in_sidebar_summary">Kuvab Morphe seaded külgmenüü ülaosas</string>
   <!-- layout.sidepanel.postSidePanelPatch -->
+  <string name="morphe_post_bottom_sheet_title">Postituse alumine paneel</string>
+  <string name="morphe_post_bottom_sheet_summary">Kitsumatel ekraanidel avanevad postitused uudistevoogi kohal paneelis. Paneel sulgemiseks pühki postituse ülaosast alla või puuduta uudistevoogi</string>
   <string name="morphe_post_side_panel_title">Postituse külgpaneel</string>
   <string name="morphe_post_side_panel_summary">Laiarematel tahvli ekraanidel avanevad postitused paneelis voo kõrval</string>
   <string name="morphe_post_side_panel_dim_title">Voo tohmutamine</string>
@@ -498,6 +508,9 @@ Seda ei saa rakenduses välja lülitada. See on tühistatav ainult rakenduse and
   <string name="morphe_video_background_pause">Peata</string>
   <!-- layout.videosforyou.hideVideosForYouShelfPatch -->
   <string name="morphe_hide_videos_for_you_shelf_title">Peida riiul \"Videod sulle\"</string>
+  <!-- layout.volumekeys.volumeKeyNavigationPatch -->
+  <string name="morphe_volume_key_navigation_title">Helitugeklahvitega navigeerimine</string>
+  <string name="morphe_volume_key_navigation_summary">Voogudes liigutab helituge vähendamine järgmisele postitusele ja helituge tõstamine eelmisele. Postituse lehel liiguvad klahvid peamiste kommentaaride vahel ning muudavad helituge audio- või videoesitamise ajal</string>
   <!-- misc.appicon.appIconPatch -->
   <string name="morphe_app_icon_choose_title">Valige rakenduse ikoon</string>
   <string name="morphe_app_icon_default">Vaikimisi</string>

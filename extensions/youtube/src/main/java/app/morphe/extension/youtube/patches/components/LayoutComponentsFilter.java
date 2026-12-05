@@ -53,6 +53,7 @@ import app.morphe.extension.youtube.innertube.FeedCardLayoutOuterClass.ElementMo
 import app.morphe.extension.youtube.innertube.FeedCardLayoutOuterClass.LockupViewModel;
 import app.morphe.extension.youtube.patches.ChangeHeaderPatch;
 import app.morphe.extension.youtube.patches.FeedViewCountPatch;
+import app.morphe.extension.youtube.patches.UnwatchedVideosButton;
 import app.morphe.extension.youtube.patches.utils.FeedVideoCardsPatch;
 import app.morphe.extension.youtube.patches.utils.ProtoNode;
 import app.morphe.extension.youtube.settings.Settings;
@@ -118,10 +119,14 @@ public final class LayoutComponentsFilter extends Filter {
     private static final int SUBSCRIBE_BUTTON_VIEW_MODEL_FIELD = 518912898;
 
     /**
-     * Field numbers of the chips in the channel filter bar element, and of the id of a chip.
+     * Field numbers of the chips in the channel filter bar element,
+     * and of the fields of a chip: its id and its text.
      */
     private static final int[] CHANNEL_CHIP_PATH = {37117, 1, 2222};
     private static final int CHANNEL_CHIP_ID_FIELD = 1;
+    private static final int CHANNEL_CHIP_TEXT_FIELD = 7;
+    private static final int CHANNEL_CHIP_TEXT_MODEL_FIELD = 515398970;
+    private static final int CHANNEL_CHIP_TEXT_LABEL_FIELD = 1;
 
     /**
      * Browse id of the community page of a channel, which shows only community posts.
@@ -1317,6 +1322,7 @@ public final class LayoutComponentsFilter extends Filter {
      */
     public static void clearBrowseId() {
         browseId = "";
+        UnwatchedVideosButton.refresh();
     }
 
     /**
@@ -1858,6 +1864,28 @@ public final class LayoutComponentsFilter extends Filter {
     private static String chipField(ProtoNode chip, int fieldNumber) {
         ProtoNode field = ProtoNode.field(chip.children, fieldNumber);
         return field == null ? null : field.decodeText();
+    }
+
+    /**
+     * @return The labels of the chips of a channel filter bar element, such as "Latest" and "Popular".
+     *         The chip views have their label as the content description.
+     */
+    public static List<String> getChannelChipLabels(byte[] bytes) {
+        List<String> labels = new ArrayList<>();
+        List<ProtoNode> element = ProtoNode.parse(bytes);
+        if (element == null) {
+            return labels;
+        }
+
+        for (ProtoNode chip : ProtoNode.findMessages(element, CHANNEL_CHIP_PATH)) {
+            ProtoNode labelField = ProtoNode.field(ProtoNode.message(chip.children,
+                    CHANNEL_CHIP_TEXT_FIELD, CHANNEL_CHIP_TEXT_MODEL_FIELD), CHANNEL_CHIP_TEXT_LABEL_FIELD);
+            String label = labelField == null ? null : labelField.decodeText();
+            if (label != null && !label.isEmpty()) {
+                labels.add(label);
+            }
+        }
+        return labels;
     }
 
     /**
@@ -2459,6 +2487,7 @@ public final class LayoutComponentsFilter extends Filter {
      */
     public static void setBrowseId(@Nullable String id) {
         browseId = id == null ? "" : id;
+        UnwatchedVideosButton.refresh();
     }
 
     /**

@@ -64,6 +64,9 @@ Second \"item\" text"</string>
   <!-- layout.backtoexit.disableRefreshOnBackPatch -->
   <string name="morphe_disable_refresh_on_back_title">Poista päivitys takaisin-painikkeella poistumiseksi</string>
   <string name="morphe_disable_refresh_on_back_summary">Takaisin-painike kotisyötteessä ei enää vieritä ylös ja lataa uudelleen. Paina takaisin kahdesti poistuaksesi sovelluksesta</string>
+  <!-- layout.exithint.hideExitHintPatch -->
+  <string name="morphe_hide_exit_hint_title">Piilota poistumisvihje</string>
+  <string name="morphe_hide_exit_hint_summary">Takaisin-painike kotisyötteessä ei enää näytä \"pyyhkäise uudelleen poistuaksesi\" -vihjettä. Paina takaisin kaksi kertaa poistuaksesi sovelluksesta</string>
   <!-- layout.bottombar.disableBottomBarAutoHidePatch -->
   <string name="morphe_disable_bottom_bar_auto_hide_title">Pidä palkki näkyvissä vieritettäessä</string>
   <string name="morphe_disable_bottom_bar_auto_hide_summary">Pitää alareunan navigointipalkin näkyvillä vieritettäessä</string>
@@ -144,6 +147,9 @@ Second \"item\" text"</string>
   <!-- layout.fullwidth.fullWidthFeedMediaPatch -->
   <string name="morphe_full_width_feed_media_title">Syötteen media täysleveänä</string>
   <string name="morphe_full_width_feed_media_summary">Näyttää kuvat ja videot reunasta reunaan syötteessä ja julkaisunäkymässä ilman sivutäytteitä ja pyöristettyjä kulmia</string>
+  <!-- layout.collapsedheaders.collapsedHeadersPatch -->
+  <string name="morphe_collapsed_page_headers_title">Kokoontaitetut sivun yläosat</string>
+  <string name="morphe_collapsed_page_headers_summary">Yhteisöt, mukautetut syötteet ja profiilit avautuvat niin, että yläosa on kokoontaittunut yläpalkkiin. Vieritä ylöspäin näyttääksesi sen</string>
   <!-- layout.glassnav.glassNavigationBarPatch -->
   <string name="morphe_glass_navigation_bar_screen_summary_on">Päällä</string>
   <string name="morphe_glass_navigation_bar_screen_summary_off">Pois</string>
@@ -369,6 +375,8 @@ Second \"item\" text"</string>
   <!-- layout.sidebar.customFeedsSidebarRowPatch -->
   <string name="morphe_custom_feeds_sidebar_row_title">Näytä Omat syötteet omana rivinään</string>
   <string name="morphe_custom_feeds_sidebar_row_summary">Siirtää Omat syötteet pois Yhteisöistä omalle riville Suosikkien yläpuolelle</string>
+  <string name="morphe_custom_feeds_sidebar_section_title">Näytä mukautetut syötteet omana osionaan</string>
+  <string name="morphe_custom_feeds_sidebar_section_summary">Siirtää mukautetut syötteet yhteisöistä omaan alasvetettavaan osioonsa Suosikit-osion yläpuolelle, jolloin jokaiselle mukautetulle syötteelle on oma rivinsä. Avaa mukautetut syötteet kerran täyttääksesi luettelon</string>
   <!-- layout.sidebar.hideSidebarComponentsPatch -->
   <string name="morphe_hide_about_shelf_title">Piilota Tietoja-hylly</string>
   <string name="morphe_hide_discover_communities_shelf_title">Piilota \"Löydä yhteisöjä\" -hylly</string>
@@ -383,6 +391,8 @@ Second \"item\" text"</string>
   <string name="morphe_settings_in_sidebar_title">Näytä Morphen asetukset</string>
   <string name="morphe_settings_in_sidebar_summary">Näyttää Morphen asetukset sivupalkin yläreunassa</string>
   <!-- layout.sidepanel.postSidePanelPatch -->
+  <string name="morphe_post_bottom_sheet_title">Julkaisun alavalikko</string>
+  <string name="morphe_post_bottom_sheet_summary">Kapeammilla näytöillä julkaisut avautuvat syötteen päälle tulevaan valikkoon. Pyyhkäise alas julkaisun yläreunasta tai napauta syötettä sulkeaksesi sen</string>
   <string name="morphe_post_side_panel_title">Julkaisun sivupaneeli</string>
   <string name="morphe_post_side_panel_summary">Leveillä tablettinäytöillä julkaisut avautuvat syötteen viereiseen paneeliin</string>
   <string name="morphe_post_side_panel_dim_title">Syötteen himmennys</string>
@@ -498,6 +508,9 @@ Tätä ei voi kytkeä pois päältä sovelluksessa. Vain sovelluksen tietojen ty
   <string name="morphe_video_background_pause">Tauota</string>
   <!-- layout.videosforyou.hideVideosForYouShelfPatch -->
   <string name="morphe_hide_videos_for_you_shelf_title">Piilota \"Videot sinulle\" -hylly</string>
+  <!-- layout.volumekeys.volumeKeyNavigationPatch -->
+  <string name="morphe_volume_key_navigation_title">Äänenvoimakkuuspainikkeiden navigointi</string>
+  <string name="morphe_volume_key_navigation_summary">Syötteissä äänenvoimakkuuden pienentäminen siirtyy seuraavaan julkaisuun ja kasvattaminen edelliseen. Julkaisun sivulla painikkeet hyppäävät pääkommenttien välillä ja muuttavat äänenvoimakkuutta audion tai videon toiston aikana</string>
   <!-- misc.appicon.appIconPatch -->
   <string name="morphe_app_icon_choose_title">Valitse sovelluskuvake</string>
   <string name="morphe_app_icon_default">Oletus</string>

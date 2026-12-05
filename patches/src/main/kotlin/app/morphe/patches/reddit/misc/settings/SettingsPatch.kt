@@ -133,6 +133,12 @@ val settingsPatch = patch(
             "invoke-static/range { p0 .. p0 }, $APP_DOWNGRADE_EXTENSION_CLASS->showDowngradeNoticeIfNeeded(Landroid/app/Activity;)V"
         )
 
+        // The Morphe settings open on the activity in front, as the last created activity can be closed.
+        RedditActivityOnCreateFingerprint.method.addInstruction(
+            0,
+            "invoke-static/range { p0 .. p0 }, $EXTENSION_CLASS->onMainActivityCreated(Landroid/app/Activity;)V"
+        )
+
         // Turn off Google Play in app update prompt.
         GooglePlayUpdateCheckFingerprint.method.returnEarly(null)
 

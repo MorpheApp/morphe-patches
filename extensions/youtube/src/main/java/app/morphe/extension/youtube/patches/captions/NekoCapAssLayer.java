@@ -7,6 +7,7 @@
 
 package app.morphe.extension.youtube.patches.captions;
 
+import android.annotation.SuppressLint;
 import android.content.Context;
 import android.graphics.Bitmap;
 import android.graphics.Canvas;
@@ -21,6 +22,7 @@ import app.morphe.extension.shared.Utils;
 import app.morphe.libass.AssSession;
 
 /** Composes real libass image masks. At most one native frame is queued at a time. */
+@SuppressLint("ViewConstructor")
 final class NekoCapAssLayer extends View {
     private static final int NATIVE_UNAVAILABLE = -2;
     private static final int MAX_DIMENSION = 8192;

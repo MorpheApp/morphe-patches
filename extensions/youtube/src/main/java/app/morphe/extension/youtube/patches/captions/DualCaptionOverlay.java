@@ -13,6 +13,7 @@ import android.content.Context;
 import android.graphics.Canvas;
 import android.graphics.Color;
 import android.graphics.Paint;
+import android.os.Build;
 import android.text.Layout;
 import android.text.StaticLayout;
 import android.text.TextPaint;
@@ -334,6 +335,7 @@ public final class DualCaptionOverlay extends LinearLayout {
     /**
      * Drawing each language independently preserves per-paragraph wrapping and direction.
      */
+    @SuppressLint("ViewConstructor")
     static final class Part extends View {
         private final TextPaint paint = new TextPaint();
         private final Paint background = new Paint(Paint.ANTI_ALIAS_FLAG);
@@ -364,7 +366,9 @@ public final class DualCaptionOverlay extends LinearLayout {
         boolean configure(String text, TextPaint source, CaptioningManager.CaptionStyle style,
                 CaptionAppearanceStyle appearance, int backgroundColor, boolean reset, boolean pending) {
             boolean textChanged = !this.text.equals(text);
-            boolean metricsChanged = !paint.equalsForTextMeasurement(source)
+            // Before Android 9 the paints cannot be compared, so the text is measured again.
+            boolean metricsChanged = Build.VERSION.SDK_INT < Build.VERSION_CODES.P
+                    || !paint.equalsForTextMeasurement(source)
                     || paint.baselineShift != source.baselineShift || paint.density != source.density;
             boolean appearanceChanged = !this.appearance.equals(appearance);
             boolean pendingChanged = this.pending != pending;
@@ -473,7 +477,8 @@ public final class DualCaptionOverlay extends LinearLayout {
         }
 
         @SuppressWarnings("deprecation")
-        @SuppressLint("WrongConstant")
+        // The layouts are built again only when the text or the width changes.
+        @SuppressLint({"WrongConstant", "DrawAllocation"})
         @Override
         protected void onMeasure(int widthSpec, int heightSpec) {
             final int width = Math.max(1, MeasureSpec.getSize(widthSpec) - Math.round(padding * 2));

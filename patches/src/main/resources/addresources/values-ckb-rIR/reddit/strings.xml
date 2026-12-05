@@ -64,6 +64,9 @@ Second \"item\" text"</string>
   <!-- layout.backtoexit.disableRefreshOnBackPatch -->
   <string name="morphe_disable_refresh_on_back_title">بێکارکردنی نوێکردنەوە لە کاتی گەڕانەوە بۆ دەرچوون</string>
   <string name="morphe_disable_refresh_on_back_summary">گەڕانەوە لە فیدی سەرەکی ئیتر ناچێت بۆ سەرەوە و نوێ ناکاتەوە. دووجار دوگمەی گەڕانەوە دابگرە بۆ چۆڵکردنی ئەپەکە</string>
+  <!-- layout.exithint.hideExitHintPatch -->
+  <string name="morphe_hide_exit_hint_title">شاردنی ئاماژەی دەرچوون</string>
+  <string name="morphe_hide_exit_hint_summary">گەڕانەوە لە فیدەکەی سەرەکی ئیتر ئاماژەی \"دووبارە ڕابکێشه بۆ دەرچوون\" پیشان نادات. دوو جار دوای فشار بدە بۆ چۆڵکردنی ئەپەکە</string>
   <!-- layout.bottombar.disableBottomBarAutoHidePatch -->
   <string name="morphe_disable_bottom_bar_auto_hide_title">بارەکە دیار بێت لە کاتی سکرۆڵکردن</string>
   <string name="morphe_disable_bottom_bar_auto_hide_summary">شریتی گەڕانەوەی خوارەوە دەپارێزێت کە دیار بێت لە کاتی سکرۆڵکردن</string>
@@ -144,6 +147,9 @@ Second \"item\" text"</string>
   <!-- layout.fullwidth.fullWidthFeedMediaPatch -->
   <string name="morphe_full_width_feed_media_title">میدیای فید بە تەواوی پانی شاشە</string>
   <string name="morphe_full_width_feed_media_summary">وێنە و ڤیدیۆکان لە فید و وردەکارییەکانی پۆستدا لە لایەکەوە بۆ لایەک پیشان دەدات، بەبێ پەدینگ لە لایەکان و گۆشەی بازنەیی</string>
+  <!-- layout.collapsedheaders.collapsedHeadersPatch -->
+  <string name="morphe_collapsed_page_headers_title">سەرواره‌کانی لاپەڕەی کۆکراوە</string>
+  <string name="morphe_collapsed_page_headers_summary">کۆمەڵگه‌ها، فیدەکانی تایبەت و پڕۆفایلەکان بە سەرواره‌کێکی کۆکراو لە شریتی سەرەوە دەکرێنەوە. بۆ پیشاندانی، بەرەو سەرەوە بسکرۆڵ بکە</string>
   <!-- layout.glassnav.glassNavigationBarPatch -->
   <string name="morphe_glass_navigation_bar_screen_summary_on">هەڵکراو</string>
   <string name="morphe_glass_navigation_bar_screen_summary_off">کوژاوە</string>
@@ -369,6 +375,8 @@ Second \"item\" text"</string>
   <!-- layout.sidebar.customFeedsSidebarRowPatch -->
   <string name="morphe_custom_feeds_sidebar_row_title">پیشاندانی فیدە تایبەتەکان وەک ڕیزێکی سەربەخۆ</string>
   <string name="morphe_custom_feeds_sidebar_row_summary">فیدە تایبەتەکان لە بەشی کۆمینیتیەکان دەردەهێنێت و دەیانخاتە ڕیزێکی سەربەخۆ لە سەرووی دڵخوازەکان</string>
+  <string name="morphe_custom_feeds_sidebar_section_title">فیدە تایبەتەکان وەک بەشێکی سەربەخۆ پیشان بدە</string>
+  <string name="morphe_custom_feeds_sidebar_section_summary">فیدە تایبەتەکان لە کۆمینیتەکان دەردەهێنێت بۆ بەشێکی سەربەخۆی کۆکەرەوە لە سەرووی دڵخوازەکان، بە ڕیزێک بۆ هەر یەکێک لە فیدە تایبەتەکانت. یەک جار فیدە تایبەتەکان بکەرەوە بۆ پڕکردنەوەی لیستەکە</string>
   <!-- layout.sidebar.hideSidebarComponentsPatch -->
   <string name="morphe_hide_about_shelf_title">ڕەفەی دەربارە بشارەوە</string>
   <string name="morphe_hide_discover_communities_shelf_title">ڕەفەی \"کۆمەڵگەکانی بدۆزەرەوە\" بشارەوە</string>
@@ -383,6 +391,8 @@ Second \"item\" text"</string>
   <string name="morphe_settings_in_sidebar_title">نیشاندانی ڕێکخستنەکانی Morphe</string>
   <string name="morphe_settings_in_sidebar_summary">ڕێکخستنەکانی Morphe لە سەرووی سایدبار دەردەکەوێت</string>
   <!-- layout.sidepanel.postSidePanelPatch -->
+  <string name="morphe_post_bottom_sheet_title">شیتى خوارەوەی پۆست</string>
+  <string name="morphe_post_bottom_sheet_summary">لە شاشە تەنگترەکاندا، پۆستەکان لە شێتێکدا دەکرێنەوە لەسەر فیدەکە. بۆ داخستنی، لە سەرەوەی پۆستەکە بەرەو خوارەوە ڕابکێشە، یان کلیک لە فیدەکە بکە</string>
   <string name="morphe_post_side_panel_title">پانێڵی لایەنی پۆست</string>
   <string name="morphe_post_side_panel_summary">لە شاشەی تابلێتی پاندا، پۆستەکان لە پانێڵێکدا دەکرێنەوە لە تەنیشت فیدەکە</string>
   <string name="morphe_post_side_panel_dim_title">تاریککردنی فید</string>
@@ -498,6 +508,9 @@ Second \"item\" text"</string>
   <string name="morphe_video_background_pause">ڕاگرتن</string>
   <!-- layout.videosforyou.hideVideosForYouShelfPatch -->
   <string name="morphe_hide_videos_for_you_shelf_title">شەلافی \"ڤیدیۆیەکانی بۆ تۆ\" بشارە</string>
+  <!-- layout.volumekeys.volumeKeyNavigationPatch -->
+  <string name="morphe_volume_key_navigation_title">گەڕانی کلیلی دەنگ</string>
+  <string name="morphe_volume_key_navigation_summary">لە فیدەکاندا، دابەزاندنی دەنگ دەچێت بۆ پۆستی داهاتوو و بەرزکردنەوەی دەنگ بۆ پۆستی پێشوو. لە لاپەڕەی پۆستێکدا، کلیلەکان لە نێوان کۆمێنتەکانی ئاستی سەرەکیدا دەپەڕن، و دەنگ دەگۆڕن کاتێک دەنگ یان ڤیدیۆ لێدەدرێت</string>
   <!-- misc.appicon.appIconPatch -->
   <string name="morphe_app_icon_choose_title">وێنۆچکەی ئەپەکە هەڵبژێرە</string>
   <string name="morphe_app_icon_default">بنەڕەت</string>

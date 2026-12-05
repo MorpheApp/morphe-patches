@@ -64,6 +64,9 @@ Second \"item\" text"</string>
   <!-- layout.backtoexit.disableRefreshOnBackPatch -->
   <string name="morphe_disable_refresh_on_back_title">禁用返回以退出时的刷新</string>
   <string name="morphe_disable_refresh_on_back_summary">在首页 feed 中点击返回将不再滚动到顶部并重新加载。连续点击两次返回键即可退出应用</string>
+  <!-- layout.exithint.hideExitHintPatch -->
+  <string name="morphe_hide_exit_hint_title">隐藏退出提示</string>
+  <string name="morphe_hide_exit_hint_summary">在首页 feed 中返回时不再显示\"再次滑动以退出\"提示。需按两次返回键才能离开应用</string>
   <!-- layout.bottombar.disableBottomBarAutoHidePatch -->
   <string name="morphe_disable_bottom_bar_auto_hide_title">滚动时保持工具栏可见</string>
   <string name="morphe_disable_bottom_bar_auto_hide_summary">在滚动时保持底部导航栏可见</string>
@@ -144,6 +147,9 @@ Second \"item\" text"</string>
   <!-- layout.fullwidth.fullWidthFeedMediaPatch -->
   <string name="morphe_full_width_feed_media_title">全宽信息流媒体</string>
   <string name="morphe_full_width_feed_media_summary">在信息流和帖子详情中，图片和视频将铺满全宽显示，没有侧边留白和圆角</string>
+  <!-- layout.collapsedheaders.collapsedHeadersPatch -->
+  <string name="morphe_collapsed_page_headers_title">折叠页面页眉</string>
+  <string name="morphe_collapsed_page_headers_summary">社区、自定义 Feed 和个人主页在打开时页眉将折叠至顶部栏。向上滚动以显示页眉</string>
   <!-- layout.glassnav.glassNavigationBarPatch -->
   <string name="morphe_glass_navigation_bar_screen_summary_on">开启</string>
   <string name="morphe_glass_navigation_bar_screen_summary_off">关闭</string>
@@ -369,6 +375,8 @@ Second \"item\" text"</string>
   <!-- layout.sidebar.customFeedsSidebarRowPatch -->
   <string name="morphe_custom_feeds_sidebar_row_title">将自定义 Feed 显示为独立行</string>
   <string name="morphe_custom_feeds_sidebar_row_summary">将自定义 Feed 从“社区”移至“收藏”之上的独立行</string>
+  <string name="morphe_custom_feeds_sidebar_section_title">将自定义 Feed 显示为独立板块</string>
+  <string name="morphe_custom_feeds_sidebar_section_summary">将自定义 Feed 从社区移至“收藏”之上的独立可折叠板块，每个自定义 Feed 占据一行。打开一次自定义 Feed 即可填充列表</string>
   <!-- layout.sidebar.hideSidebarComponentsPatch -->
   <string name="morphe_hide_about_shelf_title">隐藏“关于”专栏</string>
   <string name="morphe_hide_discover_communities_shelf_title">隐藏“发现社区”板块</string>
@@ -383,6 +391,8 @@ Second \"item\" text"</string>
   <string name="morphe_settings_in_sidebar_title">显示 Morphe 设置</string>
   <string name="morphe_settings_in_sidebar_summary">在侧边栏顶部显示 Morphe 设置</string>
   <!-- layout.sidepanel.postSidePanelPatch -->
+  <string name="morphe_post_bottom_sheet_title">帖子底部工作表</string>
+  <string name="morphe_post_bottom_sheet_summary">在较窄的屏幕上，帖子将在 feed 之上的工作表中打开。向下轻扫帖子顶部，或点击 feed 即可将其关闭</string>
   <string name="morphe_post_side_panel_title">帖子侧边栏</string>
   <string name="morphe_post_side_panel_summary">在宽屏平板电脑上，帖子将在 feed 旁边的面板中打开</string>
   <string name="morphe_post_side_panel_dim_title">Feed 调暗</string>
@@ -498,6 +508,9 @@ Second \"item\" text"</string>
   <string name="morphe_video_background_pause">暂停</string>
   <!-- layout.videosforyou.hideVideosForYouShelfPatch -->
   <string name="morphe_hide_videos_for_you_shelf_title">隐藏“为你推荐的视频”内容</string>
+  <!-- layout.volumekeys.volumeKeyNavigationPatch -->
+  <string name="morphe_volume_key_navigation_title">音量键导航</string>
+  <string name="morphe_volume_key_navigation_summary">在 feed 中，音量减键跳转到下一条帖子，音量加键跳转到上一条。在帖子页面中，这些按键可在顶级评论之间跳转，并在音频或视频播放时调节音量</string>
   <!-- misc.appicon.appIconPatch -->
   <string name="morphe_app_icon_choose_title">选择应用图标</string>
   <string name="morphe_app_icon_default">默认</string>

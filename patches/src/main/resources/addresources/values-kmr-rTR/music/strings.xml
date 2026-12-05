@@ -225,8 +225,6 @@ Ekranê qiflkirî an agahdariyên (notification) dikare di navbera guherînê de
 Rawestandina crossfade ji bo temaşekirina vîdyoyeke muzîkê dikare hin vîdyoyan reş bihêle. Rawestandina crossfade berî ku tu stranê hilbijêrî, vê yekê rêdigire"</string>
   <string name="morphe_music_crossfade_about_unsupported_title">Nihêr nayê kirin</string>
   <string name="morphe_music_crossfade_about_unsupported_summary">Castkirin an mirroringkirina audio (Chromecast, mirroringkirina ekranê an audio)</string>
-  <string name="morphe_music_crossfade_about_credit_title">Spasdarî</string>
-  <string name="morphe_music_crossfade_about_credit_summary">Taybetmendiya Crossfade ji aliyê VazerOG ve</string>
   <!-- interaction.remember.repeatstate.rememberRepeatStatePatch-->
   <string name="morphe_music_remember_repeat_state_title">Rewindê bikin, rewşa dublêkirinê</string>
   <!-- interaction.remember.shufflestate.rememberShuffleStatePatch -->
@@ -255,6 +253,9 @@ Rawestandina crossfade ji bo temaşekirina vîdyoyeke muzîkê dikare hin vîdyo
   <!-- video.effects.videoEffectsPatch -->
   <string name="morphe_music_video_effect_menu_summary">Gava vîdyoyek lêdide, bandora vîdyoyê li menuyê playerî zêde dike</string>
   <string name="morphe_music_video_effect_next_video">Bandor ji vîdyoya bêyî pêş ve tê nîşandan</string>
+  <!-- video.quality.modernVideoQualityMenuPatch -->
+  <string name="morphe_music_modern_video_quality_menu_title">Menuyê kalîteya modern</string>
+  <string name="morphe_music_modern_video_quality_menu_summary">Kalîteyên vîdyoyê di menuyekê de nîşan dide ku şêwazê wê wekî menuyê player e</string>
   <!-- layout.captions.disableAutoCaptionsPatch -->
   <string name="morphe_music_disable_auto_captions_title">Vegera nivîsên otomatîk asteng bike</string>
   <string name="morphe_music_disable_auto_captions_summary">Dema vîdyoyek dest pê dike, nivîs nayên vekirin bi şêweyekî otomatîk, evle jî nivîsên ku vîdyoyê bi awayê defolt vekiriye têderdikevin</string>
@@ -414,6 +415,8 @@ Rawestandina crossfade ji bo temaşekirina vîdyoyeke muzîkê dikare hin vîdyo
   <string name="morphe_music_miniplayer_screen_summary">Stîl, buton û gestureyên miniplayerê biguherîne</string>
   <string name="morphe_music_miniplayer_glass_title">Efekta şûşeyê çalak bike</string>
   <string name="morphe_music_miniplayer_glass_summary">Miniplayerê şevok wekî kartekî şûşeyî yêle dora xweyale û şefaf nîşan dide</string>
+  <string name="morphe_music_miniplayer_glass_merge_navigation_bar_title">Bi barê navîgasyonê re yek bibe</string>
+  <string name="morphe_music_miniplayer_glass_merge_navigation_bar_summary">Miniplayerê şûşeyî û barê navîgasyonê yê şûşeyî wekî kartekê şûşeyî nîşan dide. Barê navîgasyonê yê şûşeyî têwgera pêwîst e</string>
   <string name="morphe_music_miniplayer_glass_style_title">Stîla miniplayerê şûşeyî</string>
   <string name="morphe_music_miniplayer_glass_style_summary">Radyusa kune-yên, paddinga wêne, ronahiya çarmandanê û opacityya miniplayerê şûşeyî bi pêşkeftneyekê régler bike</string>
   <string name="morphe_music_miniplayer_glass_artwork_padding_title">Paddinga wêne</string>
@@ -1097,4 +1100,143 @@ Ji bo ku di lîstinkirina li piştperdeyê de dewam bike, bikaranîna bataryayê
   <string name="morphe_music_smart_loudness_auto_limit">Tîraniyê bi awayekî otomatîk kêm bike</string>
   <string name="morphe_music_smart_loudness_auto_limit_summary">Zêdekirinê heta +2 dB sînordar dike. Zêdekirineke بلندtir bêyî vê yekê divê bê pejirandin</string>
   <string name="morphe_music_smart_loudness_confirm_gain">Trackên bêdeng heta +%1$d dB zêde bike? Beşên bilind tên kêmkirin û Crossfade trackên li hevkeftî sînordar dike, lê deng hîn jî dikare biqutîbe û tîran bibe.</string>
+  <!-- interaction.downloads.smartDownloadsPatch -->
+  <string name="morphe_music_smart_downloads_screen_title">Daxistinên zîrek</string>
+  <string name="morphe_music_smart_downloads_screen_summary">Bi awayê otomatîk stranên ku tu pir guhdarî dikî daxistine</string>
+  <string name="morphe_music_smart_downloads_title">Daxistinên zîrek çalak bike</string>
+  <string name="morphe_music_smart_downloads_summary">Stran piştî çend caran guhdarîyê têne daxistin, û gava êdî nayên guhdarîkirin tên jêbirin. Stranên ku tu bi xwe daxistî qet nayên jêbirin</string>
+  <string name="morphe_music_smart_downloads_play_threshold_title">Guhdarî berê daxistinê</string>
+  <string name="morphe_music_smart_downloads_play_threshold_entry_3">3 guhdariyên</string>
+  <string name="morphe_music_smart_downloads_play_threshold_entry_4">4 guhdariyên</string>
+  <string name="morphe_music_smart_downloads_play_threshold_entry_5">5 guhdariyên</string>
+  <string name="morphe_music_smart_downloads_max_songs_title">Hêma herî zêde stran</string>
+  <string name="morphe_music_smart_downloads_max_songs_summary">Hêma herî zêde stranên ku Daxistinên zîrek daxistine</string>
+  <string name="morphe_music_smart_downloads_max_storage_title">Hêma herî zêde avahî</string>
+  <string name="morphe_music_smart_downloads_max_storage_summary">Hêma herî zêde avahîya ku stranên Daxistinên zîrek bi kar tînin</string>
+  <string name="morphe_music_smart_downloads_storage_mode_title">Moda avahiyê</string>
+  <string name="morphe_music_smart_downloads_storage_mode_entry_save_storage">Avahiyê biparêze</string>
+  <string name="morphe_music_smart_downloads_storage_mode_entry_balanced">Hevdar</string>
+  <string name="morphe_music_smart_downloads_storage_mode_entry_keep_more_songs">Zêdetir stranan bigire</string>
+  <string name="morphe_music_smart_downloads_cleanup_mode_title">Paqijkirin</string>
+  <string name="morphe_music_smart_downloads_cleanup_mode_entry_automatic">Otomatîk</string>
+  <string name="morphe_music_smart_downloads_cleanup_mode_entry_manual">Stranên neçalak bi destan jê bibe</string>
+  <string name="morphe_music_smart_downloads_cleanup_mode_entry_never">Qet stranan jê nibe</string>
+  <string name="morphe_music_smart_downloads_inactivity_days_title">Stranên neçalak jê bibe</string>
+  <string name="morphe_music_smart_downloads_inactivity_days_entry_7">Piştî 7 rojan bêyî guhdariyê</string>
+  <string name="morphe_music_smart_downloads_inactivity_days_entry_14">Piştî 14 rojan bêyî guhdariyê</string>
+  <string name="morphe_music_smart_downloads_inactivity_days_entry_30">Piştî 30 rojan bêyî guhdariyê</string>
+  <string name="morphe_music_smart_downloads_inactivity_days_entry_never">Qet</string>
+  <string name="morphe_music_smart_downloads_reset_days_title">Bi demên diyarkirî ji nû ve destpêbike</string>
+  <string name="morphe_music_smart_downloads_reset_days_entry_off">Girtî</string>
+  <string name="morphe_music_smart_downloads_reset_days_entry_30">Her 30 rojan</string>
+  <string name="morphe_music_smart_downloads_reset_days_entry_60">Her 60 rojan</string>
+  <string name="morphe_music_smart_downloads_wifi_only_title">Tenê li ser Wi-Fi</string>
+  <string name="morphe_music_smart_downloads_wifi_only_summary">Stran tenê li ser torzemana Wi-Fi ya bê-sînork têne daxistin</string>
+  <string name="morphe_music_smart_downloads_like_boost_title">Stranên jêhatî daxistine</string>
+  <string name="morphe_music_smart_downloads_like_boost_summary">Gava tu jê dikî, stran zû têne daxistin</string>
+  <string name="morphe_music_smart_downloads_battery_guard_title">Pişka bataryayê kêm be rawestîne</string>
+  <string name="morphe_music_smart_downloads_battery_guard_summary">Gava batarya ji %15 kêm be û nebe şarj, stran nayên daxistin</string>
+  <string name="morphe_music_smart_downloads_status_title">Rewş</string>
+  <string name="morphe_music_smart_downloads_status_summary">Stran û çalakiyên Daxistinên zîrek nîşan bide</string>
+  <string name="morphe_music_smart_downloads_cleanup_title">Paqijkirin</string>
+  <string name="morphe_music_smart_downloads_cleanup_summary">Stranan jê bibe an biparêze, an hemû stranên ku nehatine pînkirin an parastin jê bibe</string>
+  <string name="morphe_music_smart_downloads_status_summary_format">%1$s/%2$s stran - %3$s/%4$s MB - %5$s pînkirî</string>
+  <string name="morphe_music_smart_downloads_error_not_ready">YouTube Music nediyarbû ku daxistinê destpêbike</string>
+  <string name="morphe_music_smart_downloads_remove_unavailable">Hêj nabe stran jê bin. Stranekê guhdarî bike an daxistinên xwe veke, paşê careke din biceribîne</string>
+  <string name="morphe_music_smart_downloads_activity_score">Xal %s</string>
+  <string name="morphe_music_smart_downloads_activity_verified">Hate daxistin</string>
+  <string name="morphe_music_smart_downloads_activity_removed_user">Ji aliyê te ve hate jêbirin</string>
+  <string name="morphe_music_smart_downloads_activity_excluded_user">Ji aliyê te ve hate derxistin</string>
+  <string name="morphe_music_smart_downloads_activity_reset_title">Ji nû ve destpêkiryê</string>
+  <string name="morphe_music_smart_downloads_activity_reset_detail">Hemû stranên ku nehatine pînkirin an parastin hatin jêbirin</string>
+  <string name="morphe_music_smart_downloads_activity_restored_title">Backup hat vegerandin</string>
+  <string name="morphe_music_smart_downloads_activity_restored_detail">%1$s stran hatin vegerandin, %2$s li rêzê ne</string>
+  <string name="morphe_music_smart_downloads_reason_removed_in_app">Ji daxistinên YouTube Music hate jêbirin</string>
+  <string name="morphe_music_smart_downloads_reason_inactive">Bo %s rojan nehat guhdarîkirin</string>
+  <string name="morphe_music_smart_downloads_reason_limits">Ji hêma herî zêde stranan an avahiyê zêdetir e</string>
+  <string name="morphe_music_smart_downloads_reason_manual">Ji aliyê te ve hat paqijkirin</string>
+  <string name="morphe_music_smart_downloads_toast_queued_like">Strana jêhatî tê daxistin</string>
+  <string name="morphe_music_smart_downloads_menu_pin">Li Daxistinên zîrek pîn bike</string>
+  <string name="morphe_music_smart_downloads_menu_unpin">Ji Daxistinên zîrek pîn bike</string>
+  <string name="morphe_music_smart_downloads_toast_pinned">Li Daxistinên zîrek hat pînkirin</string>
+  <string name="morphe_music_smart_downloads_toast_unpinned">Ji Daxistinên zîrek hat pînkirin</string>
+  <string name="morphe_music_smart_downloads_dashboard_title">Daxistinên zîrek</string>
+  <string name="morphe_music_smart_downloads_header_summary">%1$s - %2$s li rêzê ne</string>
+  <string name="morphe_music_smart_downloads_search_hint">Navê stranê an hunermend li lêgerîne</string>
+  <string name="morphe_music_smart_downloads_sort_prefix">Rêzkirin: %s</string>
+  <string name="morphe_music_smart_downloads_sort_score">Xal</string>
+  <string name="morphe_music_smart_downloads_sort_plays">Guhdarî</string>
+  <string name="morphe_music_smart_downloads_sort_recent">Nûyîn</string>
+  <string name="morphe_music_smart_downloads_sort_size">Mezaşti</string>
+  <string name="morphe_music_smart_downloads_tab_tracks">Stran</string>
+  <string name="morphe_music_smart_downloads_tab_overview">Giravedan</string>
+  <string name="morphe_music_smart_downloads_tab_activity">Çalakiya</string>
+  <string name="morphe_music_smart_downloads_tab_insights">Sînematic</string>
+  <string name="morphe_music_smart_downloads_btn_backup">Backup bike</string>
+  <string name="morphe_music_smart_downloads_btn_restore">Vegerîne</string>
+  <string name="morphe_music_smart_downloads_btn_close">Bigire</string>
+  <string name="morphe_music_smart_downloads_backup_saved">Backup li %s hat tomarkirin</string>
+  <string name="morphe_music_smart_downloads_backup_failed">Nebûneya backup tomarkirin</string>
+  <string name="morphe_music_smart_downloads_restore_ok">%1$s stran hatin vegerandin, %2$s li rêzê ne</string>
+  <string name="morphe_music_smart_downloads_restore_none">Tu backup nehatin dîtin</string>
+  <string name="morphe_music_smart_downloads_action_pin">Pîn bike</string>
+  <string name="morphe_music_smart_downloads_action_unpin">Pîn bike</string>
+  <string name="morphe_music_smart_downloads_action_protect">Biparêze</string>
+  <string name="morphe_music_smart_downloads_action_unprotect">Nebe parêz</string>
+  <string name="morphe_music_smart_downloads_action_cache_now">Niha daxistine</string>
+  <string name="morphe_music_smart_downloads_action_exclude">Derxistine û jê bibe</string>
+  <string name="morphe_music_smart_downloads_action_delete">Jê bibe</string>
+  <string name="morphe_music_smart_downloads_toast_protected">Hate parastin</string>
+  <string name="morphe_music_smart_downloads_toast_unprotected">Nehat parastin</string>
+  <string name="morphe_music_smart_downloads_toast_queued_critical">Yê din tê daxistin</string>
+  <string name="morphe_music_smart_downloads_toast_excluded">Hate derxistin</string>
+  <string name="morphe_music_smart_downloads_toast_deleted">Hate jêbirin</string>
+  <string name="morphe_music_smart_downloads_state_cached">Hate daxistin</string>
+  <string name="morphe_music_smart_downloads_state_downloading">Tê daxistin</string>
+  <string name="morphe_music_smart_downloads_state_plays">%1$s/%2$s guhdariyên</string>
+  <string name="morphe_music_smart_downloads_tag_pinned">Pînkirî</string>
+  <string name="morphe_music_smart_downloads_tag_protected">Parastî</string>
+  <string name="morphe_music_smart_downloads_tag_liked">Jêhatî</string>
+  <string name="morphe_music_smart_downloads_overview_text">"Stran
+- Daxistine: %1$s / %2$s
+- Tê daxistin: %3$s
+- Pînkirî: %4$s
+- Parastî: %5$s
+- Jêhatî: %6$s
+- Li rêzê ne: %7$s
+- Serinketine: %8$s
+
+Avahî
+- Bi kar tê (estîmre): %9$s MB
+- Herî zêde: %10$s MB (%11$s)
+- Mayî: %12$s MB
+- Vala li ser amûrî: %13$s MB
+- Paqijkirin: %14$s
+- Stranên ji bo paqijkirinê: %15$s"</string>
+  <string name="morphe_music_smart_downloads_activity_empty">Hêj tu çalakî tune ne</string>
+  <string name="morphe_music_smart_downloads_insights_top">Herî zêde guhdarîkirî</string>
+  <string name="morphe_music_smart_downloads_insights_approaching">Nêzîkî guhdariyên têra</string>
+  <string name="morphe_music_smart_downloads_insights_none">Tune</string>
+  <string name="morphe_music_smart_downloads_insights_queue">Rêz</string>
+  <string name="morphe_music_smart_downloads_insights_queue_empty">Rêz vala ye</string>
+  <string name="morphe_music_smart_downloads_clear_title">Paqijkirin</string>
+  <string name="morphe_music_smart_downloads_clear_opt_preview">Stranên ji bo paqijkirinê nîşan bide</string>
+  <string name="morphe_music_smart_downloads_clear_opt_select">Stranan jê bibe</string>
+  <string name="morphe_music_smart_downloads_clear_opt_protect">Stranan biparêze</string>
+  <string name="morphe_music_smart_downloads_clear_opt_all">Hemû stranên ku nehatine pînkirin an parastin jê bibe</string>
+  <string name="morphe_music_smart_downloads_preview_title">Paqijkirin</string>
+  <string name="morphe_music_smart_downloads_preview_empty">Tu stran tune ne ku werin paqijkirin</string>
+  <string name="morphe_music_smart_downloads_preview_candidates_title">Stranên ji bo paqijkirinê (%s)</string>
+  <string name="morphe_music_smart_downloads_preview_run">Paqijkirin</string>
+  <string name="morphe_music_smart_downloads_preview_cleaned">%s stran hatin jêbirin</string>
+  <string name="morphe_music_smart_downloads_no_tracks">Daxistinên zîrek hêj tu stran nîn in</string>
+  <string name="morphe_music_smart_downloads_delete_selected_title">Stranan jê bibe</string>
+  <string name="morphe_music_smart_downloads_delete_selected_btn">Jê bibe</string>
+  <string name="morphe_music_smart_downloads_removed_count">%s stran hatin jêbirin</string>
+  <string name="morphe_music_smart_downloads_protect_title">Stranan biparêze</string>
+  <string name="morphe_music_smart_downloads_done">Temam bû</string>
+  <string name="morphe_music_smart_downloads_confirm_clear_title">Hemû stranan jê bibe?</string>
+  <string name="morphe_music_smart_downloads_confirm_clear_msg">Stranên pînkirî û parastî tên xwendin.</string>
+  <string name="morphe_music_smart_downloads_clear_btn">Jê bibe</string>
+  <string name="morphe_music_smart_downloads_cleared_toast">Stran hatin jêbirin</string>
 </resources>

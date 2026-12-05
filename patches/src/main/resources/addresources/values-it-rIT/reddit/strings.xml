@@ -64,6 +64,9 @@ Second \"item\" text"</string>
   <!-- layout.backtoexit.disableRefreshOnBackPatch -->
   <string name="morphe_disable_refresh_on_back_title">Disabilita l\'aggiornamento al ritorno per uscire</string>
   <string name="morphe_disable_refresh_on_back_summary">Il tasto indietro nel feed home non scorre più verso l\'alto e non ricarica. Premi indietro due volte per uscire dall\'app</string>
+  <!-- layout.exithint.hideExitHintPatch -->
+  <string name="morphe_hide_exit_hint_title">Nascondi suggerimento uscita</string>
+  <string name="morphe_hide_exit_hint_summary">Il tasto indietro nel feed home non mostra più il suggerimento \"scorri di nuovo per uscire\". Premi indietro due volte per lasciare l\'app</string>
   <!-- layout.bottombar.disableBottomBarAutoHidePatch -->
   <string name="morphe_disable_bottom_bar_auto_hide_title">Mantieni la barra visibile durante lo scorrimento</string>
   <string name="morphe_disable_bottom_bar_auto_hide_summary">Mantiene visibile la barra di navigazione inferiore durante lo scorrimento</string>
@@ -144,6 +147,9 @@ Second \"item\" text"</string>
   <!-- layout.fullwidth.fullWidthFeedMediaPatch -->
   <string name="morphe_full_width_feed_media_title">Contenuti multimediali del feed a tutta larghezza</string>
   <string name="morphe_full_width_feed_media_summary">Mostra immagini e video da un bordo all\'altro nel feed e nei dettagli dei post, senza spaziatura laterale e angoli arrotondati</string>
+  <!-- layout.collapsedheaders.collapsedHeadersPatch -->
+  <string name="morphe_collapsed_page_headers_title">Intestazioni di pagina compresse</string>
+  <string name="morphe_collapsed_page_headers_summary">Le community, i feed personalizzati e i profili si aprono con l\'intestazione compressa nella barra superiore. Scorri verso l\'alto per visualizzarla</string>
   <!-- layout.glassnav.glassNavigationBarPatch -->
   <string name="morphe_glass_navigation_bar_screen_summary_on">Attivo</string>
   <string name="morphe_glass_navigation_bar_screen_summary_off">Spento</string>
@@ -369,6 +375,8 @@ Second \"item\" text"</string>
   <!-- layout.sidebar.customFeedsSidebarRowPatch -->
   <string name="morphe_custom_feeds_sidebar_row_title">Mostra i Feed personalizzati come riga separata</string>
   <string name="morphe_custom_feeds_sidebar_row_summary">Sposta i Feed personalizzati fuori dalle Community in una riga separata sopra i Preferiti</string>
+  <string name="morphe_custom_feeds_sidebar_section_title">Mostra i Feed personalizzati come sezione a sé stante</string>
+  <string name="morphe_custom_feeds_sidebar_section_summary">Sposta i Feed personalizzati fuori dalle Community in una sezione comprimibile a sé stante sopra i Preferiti, con una riga per ciascuno dei tuoi feed personalizzati. Apri i Feed personalizzati una volta per compilare l\'elenco</string>
   <!-- layout.sidebar.hideSidebarComponentsPatch -->
   <string name="morphe_hide_about_shelf_title">Nascondi lo scaffale Informazioni</string>
   <string name="morphe_hide_discover_communities_shelf_title">Nascondi lo scaffale \"Scopri le community\"</string>
@@ -383,6 +391,8 @@ Second \"item\" text"</string>
   <string name="morphe_settings_in_sidebar_title">Mostra le impostazioni di Morphe</string>
   <string name="morphe_settings_in_sidebar_summary">Mostra le impostazioni di Morphe nella parte superiore della barra laterale</string>
   <!-- layout.sidepanel.postSidePanelPatch -->
+  <string name="morphe_post_bottom_sheet_title">Bottom sheet del post</string>
+  <string name="morphe_post_bottom_sheet_summary">Sugli schermi più stretti, i post si aprono in un pannello sopra il feed. Scorri verso il basso nella parte superiore di un post, oppure tocca il feed per chiuderlo</string>
   <string name="morphe_post_side_panel_title">Pannello laterale del post</string>
   <string name="morphe_post_side_panel_summary">Sui tablet con schermo ampio, i post si aprono in un pannello accanto al feed</string>
   <string name="morphe_post_side_panel_dim_title">Oscuramento feed</string>
@@ -498,6 +508,9 @@ Questa opzione non può essere disattivata dall'app. Solo la cancellazione dei d
   <string name="morphe_video_background_pause">Pausa</string>
   <!-- layout.videosforyou.hideVideosForYouShelfPatch -->
   <string name="morphe_hide_videos_for_you_shelf_title">Nascondi sezione \"Video per te\"</string>
+  <!-- layout.volumekeys.volumeKeyNavigationPatch -->
+  <string name="morphe_volume_key_navigation_title">Navigazione tramite tasti volume</string>
+  <string name="morphe_volume_key_navigation_summary">Nei feed, il tasto volume giù passa al post successivo e il tasto volume su a quello precedente. Nella pagina di un post, i tasti saltano tra i commenti di primo livello e modificano il volume durante la riproduzione di audio o video</string>
   <!-- misc.appicon.appIconPatch -->
   <string name="morphe_app_icon_choose_title">Scegli l\'icona dell\'app</string>
   <string name="morphe_app_icon_default">Predefinita</string>

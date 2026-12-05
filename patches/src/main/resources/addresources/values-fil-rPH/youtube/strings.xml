@@ -635,12 +635,28 @@ Para ma-access ang Settings, i-enable ang Settings button sa pamamagitan ng Navi
   <string name="morphe_player_control_buttons_background_opacity_title">Opacity ng background ng mga control button</string>
   <string name="morphe_player_control_buttons_background_opacity_summary">Ayusin ang opacity ng background sa likod ng mga pindutan ng kontrol ng player at ng time bar (0 ay hindi nakikita, 100 ay solid)</string>
   <!-- layout.captions.autoCaptionsPatch -->
-  <string name="morphe_auto_captions_style_title">Visibility ng auto captions</string>
+  <string name="morphe_auto_captions_style_title">Awtomatikong mga caption</string>
   <string name="morphe_auto_captions_style_entry_default">Default</string>
   <string name="morphe_auto_captions_style_entry_1">Palaging ipakita</string>
   <string name="morphe_auto_captions_style_entry_2">Huwag ipakita</string>
   <string name="morphe_auto_captions_style_entry_3">Ipakita kapag hindi naka-mute</string>
   <string name="morphe_auto_captions_style_entry_4">Ipakita kapag naka-mute</string>
+  <string name="morphe_caption_known_audio_languages_title">Mga kilalang wika</string>
+  <string name="morphe_caption_known_audio_languages_summary">Itago ang mga automatic caption para sa mga wikang nauunawaan mo.</string>
+  <string name="morphe_auto_captions_style_summary">Ang pagpili ng mode ay ilalapat sa mga video at Shorts. Tanda ang bawat isa ng mga pagbabago sa CC nang hiwalay.</string>
+  <string name="morphe_caption_shorts_mode_migrated">Gagamitin na ngayon ng Shorts ang mode na ito hanggang sa gumawa ka ng pagpili sa CC.</string>
+  <string name="morphe_shorts_auto_captions_style_title">Visibility ng auto captions sa Shorts</string>
+  <string name="morphe_shorts_auto_captions_style_entry_inherit">Katulad ng sa mga regular na video</string>
+  <string name="morphe_caption_known_languages_empty">Walang napiling mga wikang nauunawaan</string>
+  <string name="morphe_caption_reset_cc_title">I-reset ang mga manual na pagpipilian sa caption</string>
+  <string name="morphe_caption_reset_cc_summary">Kalimutan ang na-save na pagpipilian na on o off at bumalik sa kasalukuyang visibility mode</string>
+  <string name="morphe_caption_reset_watch_cc">Kalimutan ang pagpipilian para sa mga video</string>
+  <string name="morphe_caption_reset_shorts_cc">Kalimutan ang pagpipilian para sa Shorts</string>
+  <string name="morphe_caption_visibility_reset_hint">Ang pagpapalit ng mode ay magbubura sa mga naaalalang manual na pagpipilian sa CC para sa mga video at Shorts.</string>
+  <string name="morphe_caption_known_picker_hint">Itago ang mga automatic na caption kapag ang audio ay nasa wikang pipiliin mo rito.</string>
+  <string name="morphe_caption_reset_cc_empty">Walang na-save na mga manual na pagpipilian sa caption</string>
+  <string name="morphe_caption_reset_watch_done">Ginagamit ng mga video ang kasalukuyang caption visibility mode</string>
+  <string name="morphe_caption_reset_shorts_done">Ginagamit ng Shorts ang kasalukuyang mode ng visibility ng caption</string>
   <!-- layout.captions.autoTranslateCaptionsPatch -->
   <string name="morphe_auto_translate_additional_languages_title">Karagdagang mga wika para sa auto-translate</string>
   <string name="morphe_auto_translate_additional_languages_summary">Nagdadagdag ng higit pang mga wika sa menu ng awtomatikong pagsasalin</string>
@@ -662,12 +678,162 @@ Dapat ibigay ang 'Caption cookies'"</string>
   <string name="morphe_captions_advanced_summary">Mga opsyon sa cookie at transcript</string>
   <string name="morphe_captions_languages_title">Wika at pagsasalin</string>
   <string name="morphe_captions_presentation_title">Anyo at gawi</string>
+  <string name="morphe_caption_visibility_group_title">Pagiging visible</string>
+  <string name="morphe_caption_languages_group_title">Mga Wika</string>
+  <string name="morphe_caption_visibility_explanation">Nalalapat sa mga video at Shorts. Ang mga manual na pagpipilian ng CC ay natatandaan nang hiwalay at binibigyang-priyoridad hanggang sa baguhin mo ang mode na ito.</string>
+  <string name="morphe_community_captions_title">I-enable ang mga community caption</string>
+  <string name="morphe_community_captions_summary">Ipadala ang kasalukuyang YouTube video ID sa NekoCap para maghanap ng mga pampublikong subtitle. Ang nilalaman ng subtitle ay kinukuha lamang kapag pumili ka ng track.</string>
+  <string name="morphe_community_captions_provider">NekoCap</string>
+  <string name="morphe_community_captions_track">%1$s · %2$s\n%3$s · %4$d na likes</string>
+  <string name="morphe_community_captions_unknown_author">Hindi kilalang tagasalin</string>
+  <string name="morphe_community_captions_verified">Beripikado</string>
+  <string name="morphe_community_captions_unverified">Hindi beripikado</string>
+  <string name="morphe_community_captions_active">NekoCap · %1$s</string>
+  <string name="morphe_community_captions_selected">Pinili · %1$s</string>
+  <string name="morphe_community_captions_no_video">I-enable ang community captions at magbukas ng video sa watch player.</string>
+  <string name="morphe_community_captions_no_tracks">Wala pang available na NekoCap track. Maghintay para sa discovery at subukan muli.</string>
+  <string name="morphe_community_captions_off">I-off ang NekoCap</string>
+  <string name="morphe_community_captions_loading">Naglo-load ng community subtitles…</string>
+  <string name="morphe_community_captions_raw_format">Ang NekoCap track na ito ay gumagamit ng hindi suportadong format ng subtitle file. Pananatilihin ang kasalukuyang mga subtitle.</string>
+  <string name="morphe_community_captions_error">Hindi ma-load ang community subtitles. Pananatilihin ang kasalukuyang mga subtitle.</string>
+  <string name="morphe_community_captions_ready">Naitakda na ang community subtitles para sa videong ito</string>
+  <string name="morphe_captions_about_visibility_title">Awtomatikong visibility</string>
+  <string name="morphe_captions_about_visibility_summary">"Pumili kung ang mga caption ay susunod sa YouTube, laging lilitaw, mananatiling naka-off, o lilitaw lamang kapag ang audio ay naka-mute o hindi naka-mute.
+
+Mas prayoridad ang iyong mga manwal na pagpili ng CC at natatandaan nang hiwalay para sa Watch at Shorts. Gamitin ang I-reset ang mga manwal na pagpili ng caption para burahin ang alinman sa mga nakatagong pagpili nang hindi binabago ang awtomatikong mode. Ang pagpili ng ibang mode ay bubura sa parehong nakatagong pagpili."</string>
+  <string name="morphe_captions_about_languages_title">Mga kagustuhan sa wika</string>
+  <string name="morphe_captions_about_languages_summary">"Ayusin ang mga Mas gustong wika ayon sa prayoridad. Ang unang available na pagpipilian ang gagamitin. Ang wika ng App ay sumusunod sa iyong kasalukuyang wika ng app; ang Orihinal na wika ng video ay sumusunod sa video sa halip na sa isang nakapirming wika.
+
+Itinatago ng mga Kilalang wika ang mga awtomatikong enabled na caption kapag nakumpirma na ang kasalukuyang wika ng audio ay isa sa mga nauunawaan mo. Kasama rito ang mga suportadong dubbed audio.
+
+Gamitin ang menu ng Auto-translate para ayusin ang mga paborito at piliin kung lalabas ang mga kamakailan o karagdagang wika. I-save ang iyong mga pagbabago sa wika bago umalis."</string>
+  <string name="morphe_captions_about_bilingual_title">Bilingual na mga caption</string>
+  <string name="morphe_captions_about_bilingual_summary">"Pumili ng Secondary na wika, pagkatapos ay i-on ang Bilingual na mga caption sa menu ng Captions ng video. Kinakailangan ang parehong hakbang para magpakita ng dalawang wika.
+
+Ginagamit ang isang uploaded na track o translation ng YouTube kung available. Pinapanatili ng mga uploaded na track ang kanilang timing at mga style. Maaari ring magbigay ng pangalawang wika ang isang external translation provider; ipinapadala nito ang text ng caption sa napiling serbisyo.
+
+Ipinapaalam sa iyo ng mga mensahe ng status kung inihahanda pa ang pangalawang wika o kung hindi ito available."</string>
+  <string name="morphe_captions_about_stable_title">Stable na mga caption block</string>
+  <string name="morphe_captions_about_stable_summary">"I-enable ang Stable na mga caption block para mabasa ang mga suportadong awtomatikong caption sa kumpletong mga block sa halip na sa mga fragment na madalas magbago. Sumusunod ang mga block sa orihinal na timing ng caption, kabilang na pagkatapos ng isang seek.
+
+Kung papayagan ng timing, ang mga block ay magkakasya sa loob ng dalawang linya nang hindi nag-aalis ng text o binabawasan ang iyong piniling laki ng font. Pinapanatili ng mga uploaded na caption ang kanilang orihinal na layout."</string>
+  <string name="morphe_captions_about_appearance_title">Itsura at layout</string>
+  <string name="morphe_captions_about_appearance_summary">"Buksan ang I-customize ang mga caption, o Laki at istilo sa menu ng player. Awtomatikong nai-save ang mga pagbabago. Ang mga profile na Single at Bilingual ay magkahiwalay. Sa Bilingual, gumamit ng shared style o i-customize nang hiwalay ang Primary at Secondary; mananatiling shared ang spacing at order ng pag-display.
+
+I-adjust ang laki, font, kulay, opacity, mga gilid ng teksto at background. Ang Automatic width ay pumipili ng readable na lapad para sa mga supported na Stable block; ang manual width ay nagtatakda ng maximum. Pinapanatili ng Automatic position ang paglalagay ng player. Inililipat ng Manual position ang mga ordinaryong caption sa loob ng safe player area, kabilang ang mga black bar sa fullscreen. Ang pag-off sa isang automatic control ay nagbabalik sa huling manual value nito.
+
+Ang mga accessibility setting ng Android at sadyang paglalagay ng publisher ay maaaring magkaroon ng prayoridad. Sa Reset, maaari mong piliin ang angkop na scope para sa iyong profile."</string>
+  <string name="morphe_captions_about_publisher_title">Pag-format ng publisher</string>
+  <string name="morphe_captions_about_publisher_summary">"Pinapanatili ng mga supported na uploaded caption ang kanilang mga font, relative na laki ng teksto, kulay, transparency, background, mga gilid ng teksto at paglalagay, kabilang ang mga pagkakaiba sa loob ng isang linya. Ang mga Ruby reading, vertical text, rotated characters at packed text ay pinapanatili para sa mga supported na kombinasyon.
+
+Ang mga pagbabago sa Karaoke at animation ay sumusunod sa timing na kasama ng mga caption. Ang mga unsupported na kombinasyon ay gumagamit ng orihinal na rendering ng player o isang readable fallback."</string>
+  <string name="morphe_captions_about_playback_title">Mga mode ng playback</string>
+  <string name="morphe_captions_about_playback_summary">"Sumusunod ang mga caption sa player kapag nag-seek ka o lumipat sa fullscreen. Ang suporta sa miniplayer ay depende sa bersyon ng YouTube. I-enable ang mga Caption sa picture-in-picture para sa suportadong PiP playback.
+
+Maaaring ipakita lamang ng isang compact player ang primaryang wika kung hindi kasya ang parehong wika."</string>
+  <string name="morphe_captions_about_limitations_title">Mga Limitasyon</string>
+  <string name="morphe_captions_about_limitations_summary">"Ang availability ng caption at pagsasalin ay depende sa video at sa piniling serbisyo. Maaaring tumagal ang paglitaw ng pangalawang wika o maaaring hindi ito available.
+
+Ang mga stable block ay maaaring lumampas sa dalawang linya o bumalik sa mga orihinal na caption ng player kapag ang timing, espasyo o track capacity ay pumipigil sa ligtas na pagpapangkat.
+
+Ang ilang overlapping layer, edge effect, window border at advanced typography ay bahagya lamang suportado. Ang mga available na feature ay depende rin sa bersyon ng YouTube at playback mode."</string>
+  <string name="morphe_captions_about_community_title">Mga caption ng community</string>
+  <string name="morphe_captions_about_community_summary">"I-enable ang mga caption ng community upang makahanap ng mga pampublikong track sa NekoCap gamit ang kasalukuyang video ID. Kapag may nahanap na mga track, lilitaw ang NekoCap sa menu ng Captions ng video. Suriin ang wika at tagasalin, pagkatapos ay pumili ng track para i-download at i-play ito.
+
+Ang mga caption ng community ay tumutugma sa oras ng video kahit naka-off ang YouTube CC o walang available na YouTube caption track. Gamitin ang Off o Turn off NekoCap upang itigil ang mga ito.
+
+Ang Discovery ay nagpapadala ng video ID, hindi mga YouTube cookie o account credentials. Ang nilalaman ng caption ay dina-download lamang pagkatapos mong pumili ng track. Ang experimental feature na ito ay inilaan para sa Watch player at nakadepende sa availability ng NekoCap."</string>
   <!-- layout.captions.captionViewportPatch -->
   <string name="morphe_caption_scale_title">Laki ng caption</string>
   <string name="morphe_caption_scale_summary">Nalalapat sa mga single-language at bilingual na caption</string>
+  <string name="morphe_caption_appearance_group_title">Hitsura at gawi</string>
+  <string name="morphe_caption_appearance_editor_title">I-customize ang mga caption</string>
+  <string name="morphe_caption_width_title">Lapad</string>
+  <string name="morphe_caption_size_slider_title">Laki</string>
+  <string name="morphe_caption_position_slider_title">Posisyon</string>
+  <string name="morphe_caption_position_automatic">YouTube (awtomatiko)</string>
+  <string name="morphe_caption_appearance_style">Estilo</string>
+  <string name="morphe_caption_appearance_style_summary">May prayoridad ang mga explicit na estilo ng caption ng Android. Maaaring mamanahin nang hiwalay ang kulay at opacity.</string>
+  <string name="morphe_caption_appearance_back">Bumalik</string>
+  <string name="morphe_caption_appearance_layout">Layout</string>
+  <string name="morphe_caption_appearance_background">Background</string>
+  <string name="morphe_caption_appearance_edge">Gilid</string>
+  <string name="morphe_caption_appearance_profile_single">Isahan</string>
+  <string name="morphe_caption_appearance_profile_bilingual">Bilingguwal</string>
+  <string name="morphe_caption_appearance_primary">Pangunahin</string>
+  <string name="morphe_caption_appearance_secondary">Sekundarya</string>
+  <string name="morphe_caption_appearance_independent">I-customize ang bawat wika</string>
+  <string name="morphe_caption_appearance_match_primary">Itugma sa mga pangunahing caption</string>
+  <string name="morphe_caption_appearance_automatic_width">Awtomatikong lapad</string>
+  <string name="morphe_caption_appearance_automatic_position">Awtomatikong posisyon</string>
+  <string name="morphe_caption_appearance_gap">Espasyo sa pagitan ng mga wika (dp)</string>
+  <string name="morphe_caption_appearance_primary_below">Pangunahin sa ibaba</string>
+  <string name="morphe_caption_appearance_primary_above">Pangunahin sa itaas</string>
+  <string name="morphe_caption_appearance_none">Wala</string>
+  <string name="morphe_caption_appearance_accessibility">Maaaring override-an ng mga preference sa caption ng Android ang iyong mga pinili rito.</string>
+  <string name="morphe_caption_menu_appearance_title">Laki at istilo</string>
+  <string name="morphe_caption_menu_appearance_summary">I-adjust ang laki, kulay, at estilo ng caption</string>
+  <string name="morphe_caption_appearance_editor_summary">I-adjust ang laki, kulay, at mga bilingual na estilo</string>
+  <string name="morphe_caption_appearance_default_opacity">Gamitin ang default na opacity</string>
+  <string name="morphe_caption_appearance_opacity">Opacity</string>
+  <string name="morphe_caption_appearance_shared_layout">Shared na layout</string>
+  <string name="morphe_caption_appearance_bottom">Ibaba</string>
+  <string name="morphe_caption_appearance_top">Itaas</string>
+  <string name="morphe_caption_appearance_accessibility_override">Na-override ng mga setting ng caption ng Android.</string>
+  <string name="morphe_caption_appearance_auto_save">Awtomatikong nase-save ang mga pagbabago</string>
+  <string name="morphe_caption_appearance_reset_primary">I-reset ang primaryang estilo</string>
+  <string name="morphe_caption_appearance_reset_secondary">I-reset ang sekondaryang estilo</string>
+  <string name="morphe_caption_appearance_reset_bilingual">I-reset ang buong bilingual profile</string>
+  <string name="morphe_caption_appearance_reset_single">I-reset ang iisang profile</string>
+  <string name="morphe_caption_appearance_reset_primary_detail">Ibalik ang mga default para sa primary text, laki, background ng linya at edge. Mananatili ang shared settings at secondary appearance.</string>
+  <string name="morphe_caption_appearance_reset_secondary_detail">Ibalik ang mga default para sa secondary text, laki, background ng linya at edge. Mananatili ang shared settings at primary appearance.</string>
+  <string name="morphe_caption_appearance_reset_profile_detail">Ibalik ang lahat ng settings para sa profile na ito sa kanilang mga default.</string>
+  <string name="morphe_caption_appearance_shared_window">Background ng window (shared)</string>
+  <string name="morphe_caption_appearance_matches_primary">Tumutugma sa primary (%s)</string>
+  <string name="morphe_caption_appearance_matches_primary_style">Tumutugma sa primary style</string>
+  <string name="morphe_caption_appearance_edge_default_detail">Default (gamitin ang orihinal na edge)</string>
+  <string name="morphe_caption_appearance_font">Font family</string>
+  <string name="morphe_caption_appearance_text_color">Kulay ng teksto</string>
+  <string name="morphe_caption_appearance_text_opacity">Opacity ng teksto</string>
+  <string name="morphe_caption_appearance_line_color">Kulay ng background ng linya</string>
+  <string name="morphe_caption_appearance_line_opacity">Opacity ng background ng linya</string>
+  <string name="morphe_caption_appearance_window_color">Kulay ng background ng window</string>
+  <string name="morphe_caption_appearance_window_opacity">Opacity ng background ng window</string>
+  <string name="morphe_caption_appearance_shadow">Epekto ng gilid</string>
+  <string name="morphe_caption_appearance_shadow_color">Kulay ng gilid</string>
+  <string name="morphe_caption_appearance_outline">Balangkas</string>
+  <string name="morphe_caption_appearance_text_group">Teksto</string>
+  <string name="morphe_caption_appearance_line_group">Likuran ng linya</string>
+  <string name="morphe_caption_appearance_window_group">Likuran ng window</string>
+  <string name="morphe_caption_appearance_edge_group">Gilid ng teksto</string>
+  <string name="morphe_caption_appearance_inherit">Manahin</string>
+  <string name="morphe_caption_appearance_default">Default</string>
+  <string name="morphe_caption_appearance_sans_serif">Sans serif</string>
+  <string name="morphe_caption_appearance_serif">Serif</string>
+  <string name="morphe_caption_appearance_monospace">Monospace</string>
+  <string name="morphe_caption_appearance_condensed">Condensed</string>
+  <string name="morphe_caption_appearance_hard_shadow">Matigas na shadow</string>
+  <string name="morphe_caption_appearance_soft_shadow">Malambot na shadow</string>
+  <string name="morphe_caption_appearance_white">Puti</string>
+  <string name="morphe_caption_appearance_black">Itim</string>
+  <string name="morphe_caption_appearance_yellow">Dilaw</string>
+  <string name="morphe_caption_appearance_cyan">Cyan</string>
+  <string name="morphe_caption_appearance_green">Berde</string>
+  <string name="morphe_caption_appearance_red">Pula</string>
+  <string name="morphe_caption_appearance_blue">Asul</string>
+  <string name="morphe_caption_appearance_single">Isahang mga caption</string>
+  <string name="morphe_caption_preview_primary">Tahimik ang lawa ngayong umaga.</string>
+  <string name="morphe_caption_preview_secondary">Tahimik ang lawa ngayong umaga.</string>
+  <string name="morphe_caption_vertical_offset_title">Vertical offset ng caption</string>
+  <string name="morphe_caption_vertical_offset_summary">Itataas ng mga caption sa regular na player ang mga positibong value. Ibalik para maibalik ang orihinal na posisyon</string>
   <!-- layout.captions.copyTranscriptPatch -->
-  <string name="morphe_captions_in_pip_title">Ipakita ang mga caption sa picture-in-picture</string>
+  <string name="morphe_captions_in_pip_title">Mga caption sa picture-in-picture</string>
+  <string name="morphe_captions_about_export_title">Export ng transcript</string>
+  <string name="morphe_captions_about_export_summary">"I-enable ang Kopyahin ang transcript sa ilalim ng Advanced, pagkatapos ay buksan ang transcript panel ng video. Ilalagay ng Kopyahin ang teksto sa clipboard; Ise-save ng Export ang TXT, SRT o WebVTT gamit ang Android document picker.
+
+Dapat may available na transcript. Ginagamit ng SRT at WebVTT ang available na timestamps nito; hindi nirereproduce ng mga exported na file ang lahat ng visual publisher effects."</string>
   <string name="morphe_copy_transcript_title">Kopyahin ang transcript</string>
+  <string name="morphe_copy_transcript_summary">Nagdaragdag ng button sa transcript panel na kumokopya ng transcript sa wikang ginamit sa pagbubukas ng panel. Long press ang button para baguhin ang mga option at wika ng isang kopya</string>
   <string name="morphe_copy_transcript_copied">Kinopya ang transcript sa clipboard</string>
   <string name="morphe_copy_transcript_empty">Walang magagamit na transcript</string>
   <string name="morphe_copy_transcript_error">Hindi makopya ang transcript</string>
@@ -677,18 +843,69 @@ Dapat ibigay ang 'Caption cookies'"</string>
   <string name="morphe_copy_transcript_timestamps_summary">Ang bawat linya ng kinopyang transcript ay nagsisimula sa oras nito</string>
   <string name="morphe_copy_transcript_chapters_title">Isama ang mga kabanata</string>
   <string name="morphe_copy_transcript_chapters_summary">Ang nakopyang transcript ay may pamagat ng bawat kabanata bago ang mga linya nito</string>
+  <string name="morphe_copy_transcript_language_title">Wika</string>
+  <string name="morphe_copy_transcript_auto_generated">%s (awtomatikong nabuo)</string>
   <!-- layout.captions.preferredCaptionLanguagePatch -->
   <string name="morphe_preferred_caption_language_title">Mas pinapaborang wika ng caption</string>
-  <string name="morphe_preferred_caption_language_summary">Awtomatikong pumipili ng wika ng caption para sa bawat video</string>
+  <string name="morphe_preferred_caption_language_summary">Pipili ng tumutugmang track kapag naka-enable ang mga caption. Maaaring gumamit ng automatic translation kung walang available na tumutugmang track</string>
   <string name="morphe_preferred_caption_language_entry_off">Naka-off</string>
+  <string name="morphe_caption_original_language">Orihinal na wika ng video</string>
+  <string name="morphe_caption_video_language">Wika ng video</string>
+  <string name="morphe_caption_fallback_language_1_title">Ikalawang prayoridad na wika</string>
+  <string name="morphe_caption_fallback_language_2_title">Ikatlong prayoridad na wika</string>
+  <string name="morphe_caption_fallback_language_summary">Para sa mga caption na iisang wika lang, subukang itugma ang mga track ayon sa pagkakasunod-sunod ng prayoridad bago ang awtomatikong pagsasalin</string>
+  <string name="morphe_caption_favorite_language_1_title">Unang paboritong wika ng caption</string>
+  <string name="morphe_caption_favorite_language_2_title">Ikalawang paboritong wika ng caption</string>
+  <string name="morphe_caption_favorite_language_3_title">Ikatlong paboritong wika ng caption</string>
+  <string name="morphe_caption_favorite_language_summary">Inililipat ang available na wika sa itaas ng menu ng Auto-translate</string>
+  <string name="morphe_caption_show_recent_languages_title">Ipakita ang mga kamakailang piniling wika ng caption</string>
+  <string name="morphe_caption_show_recent_languages_summary">Nagpapakita ng hanggang limang manwal na piniling wika pagkatapos ng mga paborito sa menu ng Auto-translate</string>
+  <string name="morphe_caption_language_order_title">Mga ginustong wika</string>
+  <string name="morphe_caption_language_order_empty">Ang YouTube ang pipili ng wika</string>
+  <string name="morphe_caption_favorites_title">Mga paboritong wika</string>
+  <string name="morphe_caption_favorites_empty">Walang mga paboritong wika</string>
+  <string name="morphe_caption_language_add">Magdagdag ng wika</string>
+  <string name="morphe_caption_language_up">Ilipat pataas</string>
+  <string name="morphe_caption_language_down">Ilipat pababa</string>
+  <string name="morphe_caption_language_remove">Alisin</string>
+  <string name="morphe_caption_language_separator">", "</string>
+  <string name="morphe_caption_translation_menu_title">Menu ng Auto-translate</string>
+  <string name="morphe_caption_translation_menu_summary">Mga paborito, mga kamakailang wika, at mga karagdagang wika</string>
+  <string name="morphe_caption_translation_menu_options">Mga opsyon ng menu</string>
+  <string name="morphe_caption_translation_menu_recent">Ipakita ang mga kamakailang wika</string>
+  <string name="morphe_caption_translation_menu_additional">Ipakita ang higit pang mga wika</string>
+  <string name="morphe_caption_favorites_add">Idagdag sa paborito</string>
+  <string name="morphe_caption_language_search">Maghanap ng mga wika</string>
+  <string name="morphe_caption_language_app">Wika ng aplikasyon</string>
+  <string name="morphe_caption_language_selected">Mga piniling wika</string>
+  <string name="morphe_caption_language_no_matches">Walang tumutugmang wika</string>
+  <string name="morphe_caption_language_drag">I-drag para i-reorder ang %s</string>
+  <string name="morphe_caption_language_action">%1$s: %2$s</string>
+  <string name="morphe_caption_language_priority_hint">Ginagamit ang iyong unang available na wika.</string>
+  <string name="morphe_caption_language_available">Mga available na wika</string>
+  <string name="morphe_caption_language_limit">Hanggang %d na wika. Magtanggal ng isa para makapagdagdag ng iba.</string>
+  <string name="morphe_caption_language_modes">Mga mode ng wika</string>
+  <string name="morphe_caption_language_priority_row">Priyoridad %1$d, %2$s</string>
+  <string name="morphe_caption_language_unsaved_title">Mga hindi na-save na pagbabago</string>
+  <string name="morphe_caption_language_unsaved_message">Babalik nang hindi i-se-save ang iyong mga preference sa wika?</string>
+  <string name="morphe_caption_language_discard">I-discard ang mga pagbabago</string>
+  <string name="morphe_caption_menu_favorites_summary">Mga paborito: %s</string>
+  <string name="morphe_caption_menu_recent_enabled">Naka-on ang mga kamakailang wika</string>
+  <string name="morphe_caption_menu_additional_enabled">Naka-on ang higit pang mga wika</string>
+  <string name="morphe_caption_menu_default">Default na menu ng YouTube</string>
   <!-- layout.captions.stableCaptionBlocksPatch -->
   <string name="morphe_caption_block_translation_failed">Hindi available ang ilang mga pagsasalin ng caption. Ipinapakita ang mga available na caption.</string>
   <string name="morphe_caption_blocks_too_large">Hindi kasya ang parehong wika ng caption sa player na ito. Ipinapakita ang primaryang wika.</string>
   <string name="morphe_dual_captions_enabled_title">Bilingual na mga caption</string>
-  <string name="morphe_secondary_caption_language_title">Sekundaryong wika ng caption</string>
-  <string name="morphe_secondary_caption_language_summary">Nagpapakita ng pangalawang wika kasama ang mga caption, at nagdaragdag ng toggle para sa Bilingual captions sa menu ng mga caption</string>
+  <string name="morphe_secondary_caption_language_title">Pangalawang wika</string>
+  <string name="morphe_secondary_caption_language_summary">Pagkatapos pumili ng wika, i-on ang Bilingual captions sa menu ng Captions ng player. Pinapanatili ng mga uploaded na track ang kanilang timing at style. Kung may external service na nagsasalin ng mga caption, ipapadala ng app ang text ng caption sa service na iyon.</string>
   <string name="morphe_stable_caption_blocks_title">Stable na mga caption block</string>
-  <string name="morphe_stable_caption_blocks_summary">Pagsama-samahin ang mga single-language automatic caption sa mga stable at nababasang block. Ang mga bilingual caption ay palaging gumagamit ng mga block. Maaaring lumabas ang ilang salita bago pa man mabigkas</string>
+  <string name="morphe_stable_caption_blocks_summary">Ipakita ang mga automatic caption bilang mga kumpletong block</string>
+  <string name="morphe_caption_secondary_picker_hint">Pumili ng pangalawang wika ng subtitle. Habang nagpe-play, buksan ang menu ng Captions ng player at i-on ang Bilingual captions.</string>
+  <string name="morphe_caption_secondary_status_preparing">Inihahanda ang pangalawang mga caption…</string>
+  <string name="morphe_caption_secondary_status_unavailable">Hindi available ang pangalawang mga caption</string>
+  <string name="morphe_caption_secondary_status_retry">Pansamantalang hindi available ang translation ng pangalawang caption</string>
+  <string name="morphe_caption_secondary_menu_hint">I-on ang Bilingual captions sa menu ng player.</string>
   <!-- layout.captions.transcriptPatch -->
   <string name="morphe_fix_transcript_title">Ayusin ang transcript</string>
   <string name="morphe_fix_transcript_summary">Nilulutas ang isang failure ng precondition check na maaaring pumigil sa pag-load ng transcript</string>
@@ -854,14 +1071,8 @@ Automotive layout
 • Ang mga Shorts ay bumubukas sa regular na player
 • Ipinapakita ang lumang video action bar na hindi collapsed"</string>
   <string name="morphe_change_form_factor_car_display_title">Automotive layout sa mga display ng kotse</string>
-  <string name="morphe_change_form_factor_car_display_summary_on">Ginagamit ang automotive layout kapag ipinapakita ang YouTube sa display ng kotse, gaya ng sa pamamagitan ng Android Auto o DriveDeck</string>
-  <string name="morphe_change_form_factor_car_display_summary_off">Hindi ginagamit ang automotive layout sa mga display ng kotse</string>
   <string name="morphe_change_form_factor_car_display_any_title">Gamitin sa anumang external display</string>
-  <string name="morphe_change_form_factor_car_display_any_summary_on">Ang bawat display maliban sa screen ng phone ay isang display ng kotse, kabilang ang TV o monitor</string>
-  <string name="morphe_change_form_factor_car_display_any_summary_off">"Ang mga display ng kotse ay nahahanap ng Android Auto, mga pangalan ng display at ang car UI mode. Sa Android 15 at mas bago, ang screen mirroring ng DriveDeck, Gearslip, graphene-auto o MyCar ay isa ring display ng kotse"</string>
   <string name="morphe_change_form_factor_car_display_hide_navigation_bar_title">Awtomatikong itago ang navigation bar sa mga car display</string>
-  <string name="morphe_change_form_factor_car_display_hide_navigation_bar_summary_on">Nakatago ang navigation bar sa car display pagkatapos itong hindi gamitin nang ilang sandali. Mag-swipe pataas mula sa ibabang gilid para ipakita ito</string>
-  <string name="morphe_change_form_factor_car_display_hide_navigation_bar_summary_off">Laging ipinapakita ang navigation bar sa mga car display</string>
   <string name="morphe_change_form_factor_car_display_hide_navigation_bar_delay_title">Delay sa awtomatikong pagtatago</string>
   <string name="morphe_change_form_factor_car_display_hide_navigation_bar_delay_summary">Gaano katagal mananatili ang navigation bar pagkatapos itong ipakita o hawakan</string>
   <!-- layout.hide.ambientmode.ambientModePatch -->
@@ -1148,6 +1359,28 @@ Ang mga keyword ay maaaring anumang text na ipinapakita sa mga titulo ng video. 
   <string name="morphe_hide_stats_hidden_24h_reset_title">I-reset ang bilang ng nakaraang 24 oras?</string>
   <string name="morphe_hide_stats_hidden_all_title">Mga video na nakatago, lahat ng oras</string>
   <string name="morphe_hide_stats_hidden_all_reset_title">I-reset ang bilang sa lahat ng oras?</string>
+  <string name="morphe_unwatched_videos_screen_title">Mga video na hindi pa napapanood</string>
+  <string name="morphe_unwatched_videos_screen_summary">I-filter ang mga pinanood na video at piliin kung saan ipapakita ang toolbar toggle</string>
+  <string name="morphe_hide_watched_videos_title">Itago ang mga pinanood na video</string>
+  <string name="morphe_hide_watched_videos_summary">Itago ang mga video na ang pag-unlad sa panonood ay umabot sa napiling porsyento</string>
+  <string name="morphe_watched_video_percentage_title">Porsyento ng panonood</string>
+  <string name="morphe_watched_video_percentage_summary">Pinakamababang progreso ng panonood para maituring na napanood ang isang video</string>
+  <string name="morphe_unwatched_videos_button_title">Ipakita ang toggle ng toolbar</string>
+  <string name="morphe_unwatched_videos_button_summary">Magpalit sa pagitan ng lahat ng video at mga hindi pa napanood na video mula sa toolbar</string>
+  <string name="morphe_unwatched_videos_screens_title">Ipakita ang toggle at i-on ang filter</string>
+  <string name="morphe_unwatched_videos_home_title">Bahay</string>
+  <string name="morphe_unwatched_videos_subscriptions_title">Subkripsyon</string>
+  <string name="morphe_unwatched_videos_search_title">Mga resulta ng paghahanap</string>
+  <string name="morphe_unwatched_videos_channels_title">Mga pahina ng channel</string>
+  <string name="morphe_unwatched_videos_about_category_title">Tungkol sa mga hindi pa napanood na video</string>
+  <string name="morphe_unwatched_videos_about_summary">"Ang mga video ay nakatago base sa watch progress bar ng kanilang thumbnail
+Ang mga video na walang progress bar ay laging ipinapakita. Ang Shorts, mga playlist at mix ay hindi kailanman itinatago
+Ang mga napiling screen ay sinasala at ipinapakita ang toolbar toggle
+Inire-reload ng toolbar toggle ang pahina. Pagkatapos baguhin ang filter dito, i-refresh o muling buksan ang pahina para masala ito muli"</string>
+  <string name="morphe_unwatched_videos_show_all">Ipakita ang lahat ng video</string>
+  <string name="morphe_unwatched_videos_chip">Hindi pa napanood</string>
+  <string name="morphe_unwatched_videos_show_unwatched">Ipakita ang mga hindi pa napanood na video</string>
+  <string name="morphe_unwatched_videos_refresh">I-refresh o muling buksan ang pahinang ito para ilapat ang video filter</string>
   <string name="morphe_hide_videos_by_duration_screen_title">Filter ng tagal</string>
   <string name="morphe_hide_videos_by_duration_screen_summary">Itago ang mga video sa mga feed at paghahanap na masyadong maikli o masyadong mahaba</string>
   <string name="morphe_hide_videos_by_duration_about_summary">"Ang Home / Mga Subscription / Paghahanap ay naka-filter para itago ang mga video ayon sa kanilang tagal
@@ -2213,4 +2446,9 @@ I-tap dito upang buksan ang OpenRouter.ai"</string>
   <string name="morphe_tablet">Tablet</string>
   <!-- 'Watch later' should be translated using the same localized wording YouTube displays for the playlist. -->
   <string name="morphe_watch_later">Panoorin mamaya</string>
+  <string name="morphe_get_caption_cookies_loading">Kinukuha ang mga caption cookie…</string>
+  <string name="morphe_export_transcript_title">I-save ang transcript</string>
+  <string name="morphe_export_transcript_saved">Na-save na ang transcript</string>
+  <string name="morphe_export_transcript_error">Hindi ma-save ang transcript</string>
+  <string name="morphe_captions_about_community_ass_summary">Ang mga community track ng ASS/SSA ay gumagamit ng libass para sa mga authored style at animation. Ang layout ng mga ito ay sumusunod sa script sa halip na sa mga normal na appearance control. Maaaring mabago ang resulta kung may mga kulang na font. Kung hindi ma-load ang mga native library, gaya ng sa ilang root install, hindi nakalista ang mga track na ito.</string>
 </resources>

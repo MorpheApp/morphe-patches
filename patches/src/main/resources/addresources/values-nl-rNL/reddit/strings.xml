@@ -64,6 +64,9 @@ Second \"item\" text"</string>
   <!-- layout.backtoexit.disableRefreshOnBackPatch -->
   <string name="morphe_disable_refresh_on_back_title">Uitschakelen vernieuwen bij terug om te afsluiten</string>
   <string name="morphe_disable_refresh_on_back_summary">Teruggaan op de home-feed scrolt niet langer naar boven en laadt niet opnieuw. Druk twee keer op terug om de app te verlaten</string>
+  <!-- layout.exithint.hideExitHintPatch -->
+  <string name="morphe_hide_exit_hint_title">Verberg hint voor afsluiten</string>
+  <string name="morphe_hide_exit_hint_summary">Terug op de home-feed toont niet langer de hint \"swipe nogmaals om af te sluiten\". Druk twee keer op terug om de app te verlaten</string>
   <!-- layout.bottombar.disableBottomBarAutoHidePatch -->
   <string name="morphe_disable_bottom_bar_auto_hide_title">Houd balk zichtbaar tijdens het scrollen</string>
   <string name="morphe_disable_bottom_bar_auto_hide_summary">Houdt de onderste navigatiebalk zichtbaar tijdens het scrollen</string>
@@ -144,6 +147,9 @@ Second \"item\" text"</string>
   <!-- layout.fullwidth.fullWidthFeedMediaPatch -->
   <string name="morphe_full_width_feed_media_title">Feedmedia op volledige breedte</string>
   <string name="morphe_full_width_feed_media_summary">Toont afbeeldingen en video\'s van rand tot rand in de feed en bij berichtdetails, zonder padding aan de zijkanten en afgeronde hoeken</string>
+  <!-- layout.collapsedheaders.collapsedHeadersPatch -->
+  <string name="morphe_collapsed_page_headers_title">Ingeklapte paginakoppen</string>
+  <string name="morphe_collapsed_page_headers_summary">Communities, aangepaste feeds en profielen openen met de kop ingeklapt in de bovenste balk. Scroll omhoog om deze te tonen</string>
   <!-- layout.glassnav.glassNavigationBarPatch -->
   <string name="morphe_glass_navigation_bar_screen_summary_on">Aan</string>
   <string name="morphe_glass_navigation_bar_screen_summary_off">Uit</string>
@@ -369,6 +375,8 @@ Second \"item\" text"</string>
   <!-- layout.sidebar.customFeedsSidebarRowPatch -->
   <string name="morphe_custom_feeds_sidebar_row_title">Toon Aangepaste Feeds als een eigen rij</string>
   <string name="morphe_custom_feeds_sidebar_row_summary">Verplaatst Aangepaste Feeds uit Communities naar een eigen rij boven Favorieten</string>
+  <string name="morphe_custom_feeds_sidebar_section_title">Toon aangepaste feeds als een eigen sectie</string>
+  <string name="morphe_custom_feeds_sidebar_section_summary">Verplaatst aangepaste feeds vanuit Communities naar een eigen inklapbare sectie boven Favorieten, met een rij voor elk van je aangepaste feeds. Open aangepaste feeds eenmaal om de lijst te vullen</string>
   <!-- layout.sidebar.hideSidebarComponentsPatch -->
   <string name="morphe_hide_about_shelf_title">Info plank verbergen</string>
   <string name="morphe_hide_discover_communities_shelf_title">Plank \"Ontdek communities\" verbergen</string>
@@ -383,6 +391,8 @@ Second \"item\" text"</string>
   <string name="morphe_settings_in_sidebar_title">Toon Morphe-instellingen</string>
   <string name="morphe_settings_in_sidebar_summary">Toont de Morphe-instellingen bovenaan de zijbalk</string>
   <!-- layout.sidepanel.postSidePanelPatch -->
+  <string name="morphe_post_bottom_sheet_title">Post bottom sheet</string>
+  <string name="morphe_post_bottom_sheet_summary">Op smallere schermen openen posts in een sheet over de feed. Veeg bovenaan een post naar beneden, of tik op de feed om deze te sluiten</string>
   <string name="morphe_post_side_panel_title">Zijpaneel voor berichten</string>
   <string name="morphe_post_side_panel_summary">Op brede tabletschermen worden berichten geopend in een paneel naast de feed</string>
   <string name="morphe_post_side_panel_dim_title">Feed dimmen</string>
@@ -498,6 +508,9 @@ Dit kan niet in de app worden uitgeschakeld. Alleen het wissen van de appgegeven
   <string name="morphe_video_background_pause">Pauze</string>
   <!-- layout.videosforyou.hideVideosForYouShelfPatch -->
   <string name="morphe_hide_videos_for_you_shelf_title">Verberg \"Video\'s voor jou\"-schap</string>
+  <!-- layout.volumekeys.volumeKeyNavigationPatch -->
+  <string name="morphe_volume_key_navigation_title">Navigatie via volumetoetsen</string>
+  <string name="morphe_volume_key_navigation_summary">In feeds gaat volume omlaag naar het volgende bericht en volume omhoog naar het vorige bericht. Op de pagina van een bericht springen de toetsen tussen reacties op het hoogste niveau, en passen ze het volume aan terwijl audio of video wordt afgespeeld</string>
   <!-- misc.appicon.appIconPatch -->
   <string name="morphe_app_icon_choose_title">Kies app-pictogram</string>
   <string name="morphe_app_icon_default">Standaard</string>

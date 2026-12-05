@@ -225,8 +225,6 @@ Second \"item\" text"</string>
 Паўза кросфейду для прагляду музычнага відэа можа прывесці да таго, што некаторыя відэа будуць чорнымі. Каб пазбегнуць гэтага, прыпыніце кросфейд перад выбарам песні"</string>
   <string name="morphe_music_crossfade_about_unsupported_title">Не падтрымліваецца</string>
   <string name="morphe_music_crossfade_about_unsupported_summary">Трансляцыя або дубляванне аўдыё (Chromecast, дубляванне экрана або аўдыё)</string>
-  <string name="morphe_music_crossfade_about_credit_title">Удзельнікі</string>
-  <string name="morphe_music_crossfade_about_credit_summary">Функцыя кросфейду ад VazerOG</string>
   <!-- interaction.remember.repeatstate.rememberRepeatStatePatch-->
   <string name="morphe_music_remember_repeat_state_title">Запамятаць стан паўтору</string>
   <!-- interaction.remember.shufflestate.rememberShuffleStatePatch -->
@@ -255,6 +253,9 @@ Second \"item\" text"</string>
   <!-- video.effects.videoEffectsPatch -->
   <string name="morphe_music_video_effect_menu_summary">Дадае эфект відэа ў меню прайгравача падчас прайгравання відэа</string>
   <string name="morphe_music_video_effect_next_video">Эфект будзе паказваць пачынаючы з наступнага відэа</string>
+  <!-- video.quality.modernVideoQualityMenuPatch -->
+  <string name="morphe_music_modern_video_quality_menu_title">Сучасна якасць меню</string>
+  <string name="morphe_music_modern_video_quality_menu_summary">Паказвае якасці відэа ў меню ў тым жа стылі, што і меню плеера</string>
   <!-- layout.captions.disableAutoCaptionsPatch -->
   <string name="morphe_music_disable_auto_captions_title">Выключаць аўтаматычныя субтытры</string>
   <string name="morphe_music_disable_auto_captions_summary">Субтытры не будуць уключацца аўтаматычна пры запуску відэа, уключаючы субтытры, якія ўключаюцца ў відэа па змаўчанні</string>
@@ -414,6 +415,8 @@ Second \"item\" text"</string>
   <string name="morphe_music_miniplayer_screen_summary">Змяніце стыль, кнопкі і жэсты мініплэера</string>
   <string name="morphe_music_miniplayer_glass_title">Уключаць гласавы эфект</string>
   <string name="morphe_music_miniplayer_glass_summary">Паказвае плаваючы мініплэер у выглядзе закругленай празрыстай шклянай карткі</string>
+  <string name="morphe_music_miniplayer_glass_merge_navigation_bar_title">Зліць з панэллю навігацыі</string>
+  <string name="morphe_music_miniplayer_glass_merge_navigation_bar_summary">Паказвае шкляны мініплэер і шкляную панэль навігацыі як адну шкляную картку. Патрабуецца шкляная панэль навігацыі</string>
   <string name="morphe_music_miniplayer_glass_style_title">Стыль шклянага мініплэера</string>
   <string name="morphe_music_miniplayer_glass_style_summary">Рэгулюйце радыус закруглення, адступы обложка, яркасць краю і празрыстасць шклянага мініплэера з папярэднім праглядам</string>
   <string name="morphe_music_miniplayer_glass_artwork_padding_title">Адступы обложка</string>
@@ -1097,4 +1100,143 @@ Second \"item\" text"</string>
   <string name="morphe_music_smart_loudness_auto_limit">Зменшваць іскажэнні аўтаматычна</string>
   <string name="morphe_music_smart_loudness_auto_limit_summary">Агранічвае ўзмацняльнiк да +2 дБ. Більшае ўзмацняльнiк без гэтай функцыі патрабуе пацверджання</string>
   <string name="morphe_music_smart_loudness_confirm_gain">Узмацніць ціхія трэкі да +%1$d дБ? Гучныя часткі сціскаюцца, а Crossfade агранічвае накладанне трэкаў, але аўдыё ўсё роўна можа кліпаць і іскажацца.</string>
+  <!-- interaction.downloads.smartDownloadsPatch -->
+  <string name="morphe_music_smart_downloads_screen_title">Разумныя загрузкі</string>
+  <string name="morphe_music_smart_downloads_screen_summary">Аўтаматычна загружайце песні, якія вы часта слухаеце</string>
+  <string name="morphe_music_smart_downloads_title">Уключаць разумныя загрузкі</string>
+  <string name="morphe_music_smart_downloads_summary">Песні загружаюцца пасля таго, як яны былі праслушаны некалькі разоў, і выдаляюцца, калі іх перастаюць слухаць. Песні, якія вы загрузілі самастойна, ніколі не выдаляюцца</string>
+  <string name="morphe_music_smart_downloads_play_threshold_title">Колькасць праслухоўванняў да загрузкі</string>
+  <string name="morphe_music_smart_downloads_play_threshold_entry_3">3 праслухоўванні</string>
+  <string name="morphe_music_smart_downloads_play_threshold_entry_4">4 праслухоўванні</string>
+  <string name="morphe_music_smart_downloads_play_threshold_entry_5">5 праслухоўванняў</string>
+  <string name="morphe_music_smart_downloads_max_songs_title">Максімальная колькасць песень</string>
+  <string name="morphe_music_smart_downloads_max_songs_summary">Максімальная колькасць песень, якія Smart-загрузкі захоўваюць у памяці</string>
+  <string name="morphe_music_smart_downloads_max_storage_title">Максімальны аб\'ём памяці</string>
+  <string name="morphe_music_smart_downloads_max_storage_summary">Максімальны аб\'ём памяці, які выкарыстоўваюць песні Smart-загрузкі</string>
+  <string name="morphe_music_smart_downloads_storage_mode_title">Рэжым памяці</string>
+  <string name="morphe_music_smart_downloads_storage_mode_entry_save_storage">Эканомія памяці</string>
+  <string name="morphe_music_smart_downloads_storage_mode_entry_balanced">Збалансаваны</string>
+  <string name="morphe_music_smart_downloads_storage_mode_entry_keep_more_songs">Захоўваць больш песень</string>
+  <string name="morphe_music_smart_downloads_cleanup_mode_title">Ачыстка</string>
+  <string name="morphe_music_smart_downloads_cleanup_mode_entry_automatic">Аўтаматычна</string>
+  <string name="morphe_music_smart_downloads_cleanup_mode_entry_manual">Выдаляць неактыўныя песні ўручную</string>
+  <string name="morphe_music_smart_downloads_cleanup_mode_entry_never">Ніколі не выдаляць песні</string>
+  <string name="morphe_music_smart_downloads_inactivity_days_title">Выдаліць неактыўныя песні</string>
+  <string name="morphe_music_smart_downloads_inactivity_days_entry_7">Праз 7 дзён без праслухоўвання</string>
+  <string name="morphe_music_smart_downloads_inactivity_days_entry_14">Праз 14 дзён без праслухоўвання</string>
+  <string name="morphe_music_smart_downloads_inactivity_days_entry_30">Праз 30 дзён без праслухоўвання</string>
+  <string name="morphe_music_smart_downloads_inactivity_days_entry_never">Ніколі</string>
+  <string name="morphe_music_smart_downloads_reset_days_title">Перыядычна пачынаць занаваю</string>
+  <string name="morphe_music_smart_downloads_reset_days_entry_off">Выкл.</string>
+  <string name="morphe_music_smart_downloads_reset_days_entry_30">Кожныя 30 дні</string>
+  <string name="morphe_music_smart_downloads_reset_days_entry_60">Кожныя 60 дні</string>
+  <string name="morphe_music_smart_downloads_wifi_only_title">Толькі Wi-Fi</string>
+  <string name="morphe_music_smart_downloads_wifi_only_summary">Песні спампоўваюцца толькі праз неабмежаваную сетку Wi-Fi</string>
+  <string name="morphe_music_smart_downloads_like_boost_title">Спампаваць падабаючыяся песні</string>
+  <string name="morphe_music_smart_downloads_like_boost_summary">Песні спампоўваюцца адразу, як толькі вы пазначаеце іх як такія, што падабаюцца</string>
+  <string name="morphe_music_smart_downloads_battery_guard_title">Паўза пры нізкім зарадзе батарэі</string>
+  <string name="morphe_music_smart_downloads_battery_guard_summary">Песні не спампоўваюцца, калі зарад батарэі ніжэй за 15% і яна не зараджаецца</string>
+  <string name="morphe_music_smart_downloads_status_title">Статус</string>
+  <string name="morphe_music_smart_downloads_status_summary">Паказаць песні і актыўнасць разумных спампоўванняў</string>
+  <string name="morphe_music_smart_downloads_cleanup_title">Ачыстка</string>
+  <string name="morphe_music_smart_downloads_cleanup_summary">Выдаліць або захаваць песні, альбо выдаліць усе песні, якія не замацаваны або не захаваны</string>
+  <string name="morphe_music_smart_downloads_status_summary_format">%1$s/%2$s песень — %3$s/%4$s МБ — %5$s замацавана</string>
+  <string name="morphe_music_smart_downloads_error_not_ready">YouTube Music не змог пачаць загрузку</string>
+  <string name="morphe_music_smart_downloads_remove_unavailable">Песні пакуль нельга выдаліць. Паслухайце песню або адкрыйце свае загрузкі, а затым паспрабуйце зноў</string>
+  <string name="morphe_music_smart_downloads_activity_score">Бал %s</string>
+  <string name="morphe_music_smart_downloads_activity_verified">Загружана</string>
+  <string name="morphe_music_smart_downloads_activity_removed_user">Выдалена вамі</string>
+  <string name="morphe_music_smart_downloads_activity_excluded_user">Выключана вамі</string>
+  <string name="morphe_music_smart_downloads_activity_reset_title">Пачата зноў</string>
+  <string name="morphe_music_smart_downloads_activity_reset_detail">Выдалены ўсе песні, якія не замацаваны або не абарочаны</string>
+  <string name="morphe_music_smart_downloads_activity_restored_title">Рэзэрвовая копія адноўлена</string>
+  <string name="morphe_music_smart_downloads_activity_restored_detail">%1$s песень адноўлена, %2$s у чарзе</string>
+  <string name="morphe_music_smart_downloads_reason_removed_in_app">Выдалена з загрузкі ў YouTube Music</string>
+  <string name="morphe_music_smart_downloads_reason_inactive">Не праслухоўвалася %s дзён</string>
+  <string name="morphe_music_smart_downloads_reason_limits">Перавышана максімальная колькасць песень або аб\'ёму памяці</string>
+  <string name="morphe_music_smart_downloads_reason_manual">Выдалена вамі</string>
+  <string name="morphe_music_smart_downloads_toast_queued_like">Загрузка падабаючыся песні</string>
+  <string name="morphe_music_smart_downloads_menu_pin">Закрэпіць у разумных загрузках</string>
+  <string name="morphe_music_smart_downloads_menu_unpin">Адкрэпіць ад разумных загрузках</string>
+  <string name="morphe_music_smart_downloads_toast_pinned">Закрэплена ў разумных загрузках</string>
+  <string name="morphe_music_smart_downloads_toast_unpinned">Адзакрэплена ад разумных загрузкак</string>
+  <string name="morphe_music_smart_downloads_dashboard_title">Разумныя загрузкі</string>
+  <string name="morphe_music_smart_downloads_header_summary">%1$s - %2$s у чарзе</string>
+  <string name="morphe_music_smart_downloads_search_hint">Пошук па назве або выканаўцы</string>
+  <string name="morphe_music_smart_downloads_sort_prefix">Сартаванне: %s</string>
+  <string name="morphe_music_smart_downloads_sort_score">Рэйтынг</string>
+  <string name="morphe_music_smart_downloads_sort_plays">Прайграванні</string>
+  <string name="morphe_music_smart_downloads_sort_recent">Нядаўняе</string>
+  <string name="morphe_music_smart_downloads_sort_size">Памер</string>
+  <string name="morphe_music_smart_downloads_tab_tracks">Песні</string>
+  <string name="morphe_music_smart_downloads_tab_overview">Агляд</string>
+  <string name="morphe_music_smart_downloads_tab_activity">Актыўнасць</string>
+  <string name="morphe_music_smart_downloads_tab_insights">Аналітыка</string>
+  <string name="morphe_music_smart_downloads_btn_backup">Рэзервовае капіраванне</string>
+  <string name="morphe_music_smart_downloads_btn_restore">Аднаўленне</string>
+  <string name="morphe_music_smart_downloads_btn_close">Закрыць</string>
+  <string name="morphe_music_smart_downloads_backup_saved">Рэзервовая копія захавана ў %s</string>
+  <string name="morphe_music_smart_downloads_backup_failed">Не ўдалося захаваць рэзервовую копію</string>
+  <string name="morphe_music_smart_downloads_restore_ok">%1$s песень аднаўлена, %2$s у чарзе</string>
+  <string name="morphe_music_smart_downloads_restore_none">Рэзервовая копія не знойдзена</string>
+  <string name="morphe_music_smart_downloads_action_pin">Закрэпіць</string>
+  <string name="morphe_music_smart_downloads_action_unpin">Адкрэпіць</string>
+  <string name="morphe_music_smart_downloads_action_protect">Захаваць</string>
+  <string name="morphe_music_smart_downloads_action_unprotect">Сняць захаванне</string>
+  <string name="morphe_music_smart_downloads_action_cache_now">Загрузіць зараз</string>
+  <string name="morphe_music_smart_downloads_action_exclude">Выключыць і выдаліць</string>
+  <string name="morphe_music_smart_downloads_action_delete">Выдаліць</string>
+  <string name="morphe_music_smart_downloads_toast_protected">Захавана</string>
+  <string name="morphe_music_smart_downloads_toast_unprotected">Незахаваны</string>
+  <string name="morphe_music_smart_downloads_toast_queued_critical">Спампоўванне наступнага</string>
+  <string name="morphe_music_smart_downloads_toast_excluded">Выключаны</string>
+  <string name="morphe_music_smart_downloads_toast_deleted">Выдалены</string>
+  <string name="morphe_music_smart_downloads_state_cached">Спампоўвана</string>
+  <string name="morphe_music_smart_downloads_state_downloading">Спампоўванне</string>
+  <string name="morphe_music_smart_downloads_state_plays">%1$s/%2$s праслухоўванняў</string>
+  <string name="morphe_music_smart_downloads_tag_pinned">Закрэпленая</string>
+  <string name="morphe_music_smart_downloads_tag_protected">Захаваная</string>
+  <string name="morphe_music_smart_downloads_tag_liked">Пастаўлена лайк</string>
+  <string name="morphe_music_smart_downloads_overview_text">"Песні
+- Загружаныя: %1$s / %2$s
+- Загружаюцца: %3$s
+- Закрэпленыя: %4$s
+- Захаваныя: %5$s
+- Падбаныя: %6$s
+- У чарзе: %7$s
+- Памылкі: %8$s
+
+Сховішча
+- Выкарыстана (прыкладна): %9$s МБ
+- Максімальнае: %10$s МБ (%11$s)
+- Засталося: %12$s МБ
+- Вольна на прыладзе: %13$s МБ
+- Ачыстка: %14$s
+- Песні для ачысткі: %15$s"</string>
+  <string name="morphe_music_smart_downloads_activity_empty">Пакуль няма актыўнасці</string>
+  <string name="morphe_music_smart_downloads_insights_top">Найбольш праслуханыя</string>
+  <string name="morphe_music_smart_downloads_insights_approaching">Засталося праслухаць нямнога</string>
+  <string name="morphe_music_smart_downloads_insights_none">Няма</string>
+  <string name="morphe_music_smart_downloads_insights_queue">Чарга</string>
+  <string name="morphe_music_smart_downloads_insights_queue_empty">Чэрга пустая</string>
+  <string name="morphe_music_smart_downloads_clear_title">Ачысціць</string>
+  <string name="morphe_music_smart_downloads_clear_opt_preview">Паказаць песні для ачысткі</string>
+  <string name="morphe_music_smart_downloads_clear_opt_select">Выдаліць песні</string>
+  <string name="morphe_music_smart_downloads_clear_opt_protect">Захаваць песні</string>
+  <string name="morphe_music_smart_downloads_clear_opt_all">Выдаліць усе песні, якія не замацаваны або не захаваны</string>
+  <string name="morphe_music_smart_downloads_preview_title">Ачыстка</string>
+  <string name="morphe_music_smart_downloads_preview_empty">Няма песень для ачысткі</string>
+  <string name="morphe_music_smart_downloads_preview_candidates_title">Песні для ачысткі (%s)</string>
+  <string name="morphe_music_smart_downloads_preview_run">Ачысціць</string>
+  <string name="morphe_music_smart_downloads_preview_cleaned">%s песень выдалена</string>
+  <string name="morphe_music_smart_downloads_no_tracks">У разумных загрузках пакуль няма песень</string>
+  <string name="morphe_music_smart_downloads_delete_selected_title">Выдаліць песні</string>
+  <string name="morphe_music_smart_downloads_delete_selected_btn">Выдаліць</string>
+  <string name="morphe_music_smart_downloads_removed_count">%s песень выдалена</string>
+  <string name="morphe_music_smart_downloads_protect_title">Захаваць песні</string>
+  <string name="morphe_music_smart_downloads_done">Гатова</string>
+  <string name="morphe_music_smart_downloads_confirm_clear_title">Выдаліць усе песні?</string>
+  <string name="morphe_music_smart_downloads_confirm_clear_msg">Закрэпленыя і захаваныя песні застануцца.</string>
+  <string name="morphe_music_smart_downloads_clear_btn">Выдаліць</string>
+  <string name="morphe_music_smart_downloads_cleared_toast">Песні выдалены</string>
 </resources>

@@ -529,6 +529,29 @@ public final class MinimalMiniplayerPatch {
                 }
             });
 
+            // While the player slides, the watch layout drags it along with a finger put down anywhere on the
+            // page, not only on the bar, until the finger is lifted. The bar container spans the whole page then,
+            // in front of the player, so it takes the touch and does nothing with it, as the bar does.
+            // The bar and its buttons take a touch on them first, see holdTouch(). Decided once per touch,
+            // as the player is minimized while the finger is still down.
+            if (controlsLayout.getParent() instanceof View barContainer) {
+                barContainer.setOnTouchListener(new View.OnTouchListener() {
+                    boolean held;
+
+                    @Override
+                    public boolean onTouch(View view, MotionEvent event) {
+                        if (event.getActionMasked() == MotionEvent.ACTION_DOWN) {
+                            held = PlayerType.getCurrent() == PlayerType.WATCH_WHILE_SLIDING_MINIMIZED_MAXIMIZED;
+                            if (held) {
+                                keepTouchFromParent(view);
+                            }
+                        }
+
+                        return held;
+                    }
+                });
+            }
+
             listenToWindowLayout(controlsLayout);
 
             if (!listenersInstalled) {

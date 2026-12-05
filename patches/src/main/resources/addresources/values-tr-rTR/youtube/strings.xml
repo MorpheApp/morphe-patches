@@ -635,12 +635,28 @@ Ayarlara erişmek için, Ayarlar düğmesini şuradan etkinleştirin: Gezinti �
   <string name="morphe_player_control_buttons_background_opacity_title">Düğme arka plan opaklığı</string>
   <string name="morphe_player_control_buttons_background_opacity_summary">Oynatıcı kontrol düğmelerinin ve zaman çubuğunun arkasındaki arka planın opaklığını ayarlayın (0 görünmez, 100 opaktır).</string>
   <!-- layout.captions.autoCaptionsPatch -->
-  <string name="morphe_auto_captions_style_title">Otomatik altyazı görünürlüğü</string>
+  <string name="morphe_auto_captions_style_title">Otomatik altyazılar</string>
   <string name="morphe_auto_captions_style_entry_default">Varsayılan</string>
   <string name="morphe_auto_captions_style_entry_1">Her zaman göster</string>
   <string name="morphe_auto_captions_style_entry_2">Asla gösterme</string>
   <string name="morphe_auto_captions_style_entry_3">Ses kapatılmadığında göster</string>
   <string name="morphe_auto_captions_style_entry_4">Ses kapatıldığında göster</string>
+  <string name="morphe_caption_known_audio_languages_title">Bilinen diller</string>
+  <string name="morphe_caption_known_audio_languages_summary">Anladığınız diller için otomatik altyazıları gizleyin.</string>
+  <string name="morphe_auto_captions_style_summary">Bir mod seçmek, bunu videolara ve Shorts\'a uygular. Her biri sonraki CC değişikliklerini ayrı ayrı hatırlar.</string>
+  <string name="morphe_caption_shorts_mode_migrated">Bir CC seçimi yapana kadar Shorts artık bu modu kullanır.</string>
+  <string name="morphe_shorts_auto_captions_style_title">Shorts otomatik altyazı görünürlüğü</string>
+  <string name="morphe_shorts_auto_captions_style_entry_inherit">Normal videolarla aynı</string>
+  <string name="morphe_caption_known_languages_empty">Hiçbir bilinen dil seçilmedi</string>
+  <string name="morphe_caption_reset_cc_title">Manuel altyazı seçimlerini sıfırla</string>
+  <string name="morphe_caption_reset_cc_summary">Kaydedilen açık veya kapalı seçimini unut ve mevcut görünürlük moduna dön</string>
+  <string name="morphe_caption_reset_watch_cc">Videolar için yapılan seçimi unut</string>
+  <string name="morphe_caption_reset_shorts_cc">Shorts için seçimi unut</string>
+  <string name="morphe_caption_visibility_reset_hint">Modu değiştirmek, videolar ve Shorts için hatırlanan manuel CC seçimlerini temizler.</string>
+  <string name="morphe_caption_known_picker_hint">Ses burada seçtiğiniz bir dilde olduğunda otomatik altyazıları gizle.</string>
+  <string name="morphe_caption_reset_cc_empty">Kaydedilmiş manuel altyazı seçimi yok</string>
+  <string name="morphe_caption_reset_watch_done">Videolar mevcut altyazı görünürlük modunu kullanıyor</string>
+  <string name="morphe_caption_reset_shorts_done">Shorts mevcut altyazı görünürlük modunu kullanıyor</string>
   <!-- layout.captions.autoTranslateCaptionsPatch -->
   <string name="morphe_auto_translate_additional_languages_title">Ek otomatik çeviri dilleri</string>
   <string name="morphe_auto_translate_additional_languages_summary">Otomatik çeviri menüsüne daha fazla dil ekler</string>
@@ -662,12 +678,162 @@ Ayarlara erişmek için, Ayarlar düğmesini şuradan etkinleştirin: Gezinti �
   <string name="morphe_captions_advanced_summary">Çerez ve transkript seçenekleri</string>
   <string name="morphe_captions_languages_title">Dil ve çeviri</string>
   <string name="morphe_captions_presentation_title">Görünüm ve davranış</string>
+  <string name="morphe_caption_visibility_group_title">Görünürlük</string>
+  <string name="morphe_caption_languages_group_title">Diller</string>
+  <string name="morphe_caption_visibility_explanation">Videolar ve Shorts için geçerlidir. Manuel CC seçimleri ayrı ayrı hatırlanır ve bu modu değiştirene kadar öncelikli olur.</string>
+  <string name="morphe_community_captions_title">Topluluk altyazılarını etkinleştir</string>
+  <string name="morphe_community_captions_summary">Herkese açık altyazıları bulmak için mevcut YouTube video kimliğini NekoCap\'e gönderir. Altyazı içeriği yalnızca bir iz seçtiğinizde getirilir.</string>
+  <string name="morphe_community_captions_provider">NekoCap</string>
+  <string name="morphe_community_captions_track">%1$s · %2$s\n%3$s · %4$d beğeni</string>
+  <string name="morphe_community_captions_unknown_author">Bilinmeyen çevirmen</string>
+  <string name="morphe_community_captions_verified">Doğrulandı</string>
+  <string name="morphe_community_captions_unverified">Doğrulanmamış</string>
+  <string name="morphe_community_captions_active">NekoCap · %1$s</string>
+  <string name="morphe_community_captions_selected">Seçildi · %1$s</string>
+  <string name="morphe_community_captions_no_video">Topluluk altyazılarını etkinleştirin ve izleme oynatıcısında bir video açın.</string>
+  <string name="morphe_community_captions_no_tracks">Henüz mevcut NekoCap parçası yok. Keşfedilmesini bekleyin ve tekrar deneyin.</string>
+  <string name="morphe_community_captions_off">NekoCap\'i kapat</string>
+  <string name="morphe_community_captions_loading">Topluluk altyazıları yükleniyor…</string>
+  <string name="morphe_community_captions_raw_format">Bu NekoCap parçası desteklenmeyen bir altyazı dosyası formatı kullanıyor. Mevcut altyazılar korunacak.</string>
+  <string name="morphe_community_captions_error">Topluluk altyazıları yüklenemedi. Mevcut altyazılar korunacak.</string>
+  <string name="morphe_community_captions_ready">Bu video için topluluk altyazıları ayarlandı</string>
+  <string name="morphe_captions_about_visibility_title">Otomatik görünürlük</string>
+  <string name="morphe_captions_about_visibility_summary">"Altyazıların YouTube'u takip etmesini, her zaman görünmesini, kapalı kalmasını veya yalnızca ses kapatıldığında ya da açıldığında görünmesini seçin.
+
+Manuel CC seçimleriniz önceliklidir ve İzleme ile Shorts için ayrı ayrı hatırlanır. Otomatik modu değiştirmeden kaydedilen seçimlerden herhangi birini temizlemek için Manuel altyazı seçimlerini sıfırla seçeneğini kullanın. Farklı bir mod seçmek, her iki kaydedilen seçimi de temizler."</string>
+  <string name="morphe_captions_about_languages_title">Dil tercihleri</string>
+  <string name="morphe_captions_about_languages_summary">"Tercih edilen dilleri öncelik sırasına göre düzenleyin. Mevcut olan ilk seçenek kullanılır. Uygulama dili, mevcut uygulama dilinizi takip eder; orijinal video dili ise sabit bir dil yerine videoyu takip eder.
+
+Bilinen diller, mevcut ses dilinin anladığınız bir dil olduğu onaylandığında otomatik olarak etkinleştirilen altyazıları gizler. Buna desteklenen dublajlı sesler de dahildir.
+
+Favorileri düzenlemek ve son kullanılan veya ek dillerin görünüp görünmeyeceğini seçmek için Otomatik çeviri menüsünü kullanın. Ayrılmadan önce dil değişikliklerinizi kaydedin."</string>
+  <string name="morphe_captions_about_bilingual_title">İki dilli altyazılar</string>
+  <string name="morphe_captions_about_bilingual_summary">"İkincil bir dil seçin, ardından videonun Altyazılar menüsünden İki dilli altyazıları açın. İki dili göstermek için her iki adım da gereklidir.
+
+Varsa, yüklenen bir kanal veya YouTube çevirisi kullanılır. Yüklenen kanallar zamanlamalarını ve stillerini korur. İkinci dili harici bir çeviri sağlayıcısı da sunabilir; bu, altyazı metnini seçilen hizmete gönderir.
+
+Durum mesajları, ikinci dilin hazırlandığını veya mevcut olmadığını bildirir."</string>
+  <string name="morphe_captions_about_stable_title">Sabit altyazı blokları</string>
+  <string name="morphe_captions_about_stable_summary">"Desteklenen otomatik altyazıları, sık değişen parçalar yerine tam bloklar halinde okumak için Sabit altyazı bloklarını etkinleştirin. Bloklar, arama işleminden sonra da dahil olmak üzere orijinal altyazı zamanlamasını takip eder.
+
+Zamanlamanın izin verdiği yerlerde bloklar, metni kaldırmadan veya seçtiğiniz yazı tipi boyutunu küçültmeden iki satıra sığar. Yüklenen altyazılar orijinal düzenlerini korur."</string>
+  <string name="morphe_captions_about_appearance_title">Görünüm ve düzen</string>
+  <string name="morphe_captions_about_appearance_summary">"Oynatıcı menüsündeki Altyazıları Özelleştir veya Boyut ve stil seçeneğini açın. Değişiklikler otomatik olarak kaydedilir. Tek Dilli ve İki Dilli profiller birbirinden bağımsızdır. İki Dilli seçeneğinde, ortak bir stil kullanın veya Birincil ve İkincil stilleri ayrı ayrı özelleştirin; boşluklandırma ve görüntüleme sırası ortak kalır.
+
+Boyutu, yazı tipini, renkleri, opaklığı, metin kenarlarını ve arka planları ayarlayın. Otomatik genişlik, desteklenen Sabit bloklar için okunabilir bir genişlik seçer; manuel genişlik ise bir maksimum değer belirler. Otomatik konum, oynatıcının yerleşimini korur. Manuel konum, standart altyazıları, tam ekran siyah çubuklar da dahil olmak üzere güvenli oynatıcı alanı içinde taşır. Otomatik bir kontrolü kapatmak, son manuel değeri geri yükler.
+
+Android erişilebilirlik ayarları ve yayıncının bilinçli yerleşimi öncelikli olabilir. Sıfırla seçeneği, profiliniz için uygun kapsamı seçmenize olanak tanır."</string>
+  <string name="morphe_captions_about_publisher_title">Yayıncı biçimlendirmesi</string>
+  <string name="morphe_captions_about_publisher_summary">"Desteklenen yüklenen altyazılar; yazı tiplerini, göreceli metin boyutlarını, renklerini, şeffaflıklarını, arka planlarını, metin kenarlarını ve yerleşimlerini, bir satır içindeki farklılıklar dahil korur. Desteklenen kombinasyonlar için Ruby okumaları, dikey metin, döndürülmüş karakterler ve sıkıştırılmış metinler korunur.
+
+Karaoke ve animasyon değişiklikleri, altyazılarla birlikte sağlanan zamanlamayı takip eder. Desteklenmeyen kombinasyonlar, oynatıcının orijinal işlemesini veya okunabilir bir yedek seçeneğini kullanır."</string>
+  <string name="morphe_captions_about_playback_title">Oynatma modları</string>
+  <string name="morphe_captions_about_playback_summary">"Sarmalama yaptığınızda veya tam ekrana geçtiğinizde altyazılar oynatıcıyı takip eder. Mini oynatıcı desteği YouTube sürümüne bağlıdır. Desteklenen PiP oynatımı için resim içinde resim modunda Altyazıları etkinleştirin.
+
+Her iki dil sığmadığında, kompakt oynatıcı yalnızca birincil dili gösterebilir."</string>
+  <string name="morphe_captions_about_limitations_title">Sınırlamalar</string>
+  <string name="morphe_captions_about_limitations_summary">"Altyazı ve çeviri kullanılabilirliği videoya ve seçilen hizmete bağlıdır. İkinci dilin görünmesi zaman alabilir veya dil mevcut olmayabilir.
+
+Zamanlama, alan veya iz kapasitesi güvenli gruplandırmayı engellediğinde, sabit bloklar iki satırı aşabilir veya oynatıcının orijinal altyazılarına dönebilir.
+
+Bazı örtüşen katmanlar, kenar efektleri, pencere kenarlıkları ve gelişmiş tipografi yalnızca kısmen desteklenir. Kullanılabilir özellikler ayrıca YouTube sürümüne ve oynatma moduna bağlıdır."</string>
+  <string name="morphe_captions_about_community_title">Topluluk altyazıları</string>
+  <string name="morphe_captions_about_community_summary">"Mevcut video kimliğini kullanarak NekoCap üzerindeki herkese açık izleri bulmak için topluluk altyazılarını etkinleştirin. İzler bulunduğunda, NekoCap videonun Altyazılar menüsünde görünür. Dili ve çevirmeni kontrol edin, ardından indirmek ve oynatmak için bir iz seçin.
+
+Topluuk altyazıları, YouTube CC kapalı olduğunda veya kullanılabilir bir YouTube altyazı izi olmadığında bile video ile eş zamanlı olarak oynatılır. Bunları durdurmak için Kapalı veya NekoCap'i kapat seçeneklerini kullanın.
+
+Keşif; YouTube çerezlerini veya hesap kimlik bilgilerini değil, video kimliğini gönderir. Altyazı içeriği yalnızca siz bir iz seçtikten sonra indirilir. Bu deneysel özellik İzleme oynatıcısı için tasarlanmıştır ve NekoCap'in kullanılabilirliğine bağlıdır."</string>
   <!-- layout.captions.captionViewportPatch -->
   <string name="morphe_caption_scale_title">Altyazı boyutu</string>
   <string name="morphe_caption_scale_summary">Tek ve iki dilli altyazılara uygulanır</string>
+  <string name="morphe_caption_appearance_group_title">Görünüm ve davranış</string>
+  <string name="morphe_caption_appearance_editor_title">Altyazıları özelleştir</string>
+  <string name="morphe_caption_width_title">Genişlik</string>
+  <string name="morphe_caption_size_slider_title">Boyut</string>
+  <string name="morphe_caption_position_slider_title">Konum</string>
+  <string name="morphe_caption_position_automatic">YouTube (otomatik)</string>
+  <string name="morphe_caption_appearance_style">Stil</string>
+  <string name="morphe_caption_appearance_style_summary">Belirgin Android altyazı stilleri önceliğe sahiptir. Renk ve opaklık ayrı ayrı devralınabilir.</string>
+  <string name="morphe_caption_appearance_back">Geri</string>
+  <string name="morphe_caption_appearance_layout">Düzen</string>
+  <string name="morphe_caption_appearance_background">Arka Plan</string>
+  <string name="morphe_caption_appearance_edge">Kenar</string>
+  <string name="morphe_caption_appearance_profile_single">Tek dil</string>
+  <string name="morphe_caption_appearance_profile_bilingual">Çift dilli</string>
+  <string name="morphe_caption_appearance_primary">Birincil</string>
+  <string name="morphe_caption_appearance_secondary">İkincil</string>
+  <string name="morphe_caption_appearance_independent">Her dili özelleştir</string>
+  <string name="morphe_caption_appearance_match_primary">Birincil altyazılarla eşleştir</string>
+  <string name="morphe_caption_appearance_automatic_width">Otomatik genişlik</string>
+  <string name="morphe_caption_appearance_automatic_position">Otomatik konum</string>
+  <string name="morphe_caption_appearance_gap">Diller arasındaki boşluk (dp)</string>
+  <string name="morphe_caption_appearance_primary_below">Birincil altta</string>
+  <string name="morphe_caption_appearance_primary_above">Birincil üstte</string>
+  <string name="morphe_caption_appearance_none">Yok</string>
+  <string name="morphe_caption_appearance_accessibility">Android altyazı tercihleri buradaki seçimlerinizin üzerine yazabilir.</string>
+  <string name="morphe_caption_menu_appearance_title">Boyut ve stil</string>
+  <string name="morphe_caption_menu_appearance_summary">Altyazı boyutunu, renklerini ve stilini ayarlayın</string>
+  <string name="morphe_caption_appearance_editor_summary">Boyutu, renkleri ve iki dilli stilleri ayarlayın</string>
+  <string name="morphe_caption_appearance_default_opacity">Varsayılan opaklığı kullan</string>
+  <string name="morphe_caption_appearance_opacity">Opaklık</string>
+  <string name="morphe_caption_appearance_shared_layout">Paylaşılan düzen</string>
+  <string name="morphe_caption_appearance_bottom">Alt</string>
+  <string name="morphe_caption_appearance_top">Üst</string>
+  <string name="morphe_caption_appearance_accessibility_override">Android altyazı ayarları tarafından geçersiz kılınır.</string>
+  <string name="morphe_caption_appearance_auto_save">Değişiklikler otomatik olarak kaydedilir</string>
+  <string name="morphe_caption_appearance_reset_primary">Birincil stili sıfırla</string>
+  <string name="morphe_caption_appearance_reset_secondary">İkincil stili sıfırla</string>
+  <string name="morphe_caption_appearance_reset_bilingual">Tüm iki dilli profili sıfırla</string>
+  <string name="morphe_caption_appearance_reset_single">Tekli profili sıfırla</string>
+  <string name="morphe_caption_appearance_reset_primary_detail">Birincil metni, boyutu, satır arka planını ve kenar varsayılanlarını geri yükle. Paylaşılan ayarlar ve ikincil görünüm olduğu gibi kalır.</string>
+  <string name="morphe_caption_appearance_reset_secondary_detail">İkincil metin, boyut, satır arka planı ve kenar varsayılanlarını geri yükle. Paylaşılan ayarlar ve birincil görünüm olduğu gibi kalır.</string>
+  <string name="morphe_caption_appearance_reset_profile_detail">Bu profil için tüm ayarları varsayılanlarına geri yükle.</string>
+  <string name="morphe_caption_appearance_shared_window">Pencere arka planı (paylaşılan)</string>
+  <string name="morphe_caption_appearance_matches_primary">Birincil ile eşleşiyor (%s)</string>
+  <string name="morphe_caption_appearance_matches_primary_style">Birincil stille eşleşiyor</string>
+  <string name="morphe_caption_appearance_edge_default_detail">Varsayılan (orijinal kenarı kullan)</string>
+  <string name="morphe_caption_appearance_font">Yazı tipi ailesi</string>
+  <string name="morphe_caption_appearance_text_color">Metin rengi</string>
+  <string name="morphe_caption_appearance_text_opacity">Metin opaklığı</string>
+  <string name="morphe_caption_appearance_line_color">Satır arka plan rengi</string>
+  <string name="morphe_caption_appearance_line_opacity">Satır arka plan opaklığı</string>
+  <string name="morphe_caption_appearance_window_color">Pencere arka plan rengi</string>
+  <string name="morphe_caption_appearance_window_opacity">Pencere arka plan opaklığı</string>
+  <string name="morphe_caption_appearance_shadow">Kenar efekti</string>
+  <string name="morphe_caption_appearance_shadow_color">Kenar rengi</string>
+  <string name="morphe_caption_appearance_outline">Anahat</string>
+  <string name="morphe_caption_appearance_text_group">Metin</string>
+  <string name="morphe_caption_appearance_line_group">Satır arka planı</string>
+  <string name="morphe_caption_appearance_window_group">Pencere arka planı</string>
+  <string name="morphe_caption_appearance_edge_group">Metin kenarı</string>
+  <string name="morphe_caption_appearance_inherit">Devral</string>
+  <string name="morphe_caption_appearance_default">Varsayılan</string>
+  <string name="morphe_caption_appearance_sans_serif">Sans serif</string>
+  <string name="morphe_caption_appearance_serif">Serif</string>
+  <string name="morphe_caption_appearance_monospace">Sabit genişlikli</string>
+  <string name="morphe_caption_appearance_condensed">Sıkıştırılmış</string>
+  <string name="morphe_caption_appearance_hard_shadow">Sert gölge</string>
+  <string name="morphe_caption_appearance_soft_shadow">Yumuşak gölge</string>
+  <string name="morphe_caption_appearance_white">Beyaz</string>
+  <string name="morphe_caption_appearance_black">Siyah</string>
+  <string name="morphe_caption_appearance_yellow">Sarı</string>
+  <string name="morphe_caption_appearance_cyan">Turkuaz</string>
+  <string name="morphe_caption_appearance_green">Yeşil</string>
+  <string name="morphe_caption_appearance_red">Kırmızı</string>
+  <string name="morphe_caption_appearance_blue">Mavi</string>
+  <string name="morphe_caption_appearance_single">Tekli altyazılar</string>
+  <string name="morphe_caption_preview_primary">Göl bu sabah durgun.</string>
+  <string name="morphe_caption_preview_secondary">Bu sabah göl çok sakin.</string>
+  <string name="morphe_caption_vertical_offset_title">Altyazı dikey kaydırma</string>
+  <string name="morphe_caption_vertical_offset_summary">Pozitif değerler, normal oynatıcıda altyazıları yukarı kaldırır. Sıfırla seçeneği orijinal konumu geri yükler</string>
   <!-- layout.captions.copyTranscriptPatch -->
-  <string name="morphe_captions_in_pip_title">Resim içinde resim modunda altyazıları göster</string>
+  <string name="morphe_captions_in_pip_title">Resim içinde resim modunda altyazılar</string>
+  <string name="morphe_captions_about_export_title">Transkript dışa aktarma</string>
+  <string name="morphe_captions_about_export_summary">"Gelişmiş altındaki Transkripti Kopyala seçeneğini etkinleştirin, ardından videonun transkript panelini açın. Kopyala metni panoya yerleştirir; Dışa Aktar ise Android belge seçiciyi kullanarak TXT, SRT veya WebVTT olarak kaydeder.
+
+Bir transkript mevcut olmalıdır. SRT ve WebVTT mevcut zaman damgalarını kullanır; dışa aktarılan dosyalar tüm görsel yayıncı efektlerini yeniden üretmez."</string>
   <string name="morphe_copy_transcript_title">Transkripti kopyala</string>
+  <string name="morphe_copy_transcript_summary">Transkript paneline, panelin açıldığı dildeki transkripti kopyalayan bir düğme ekler. Tek bir kopyanın seçeneklerini ve dilini değiştirmek için düğmeye uzun basın</string>
   <string name="morphe_copy_transcript_copied">Transkript panoya kopyalandı</string>
   <string name="morphe_copy_transcript_empty">Transkript mevcut değil</string>
   <string name="morphe_copy_transcript_error">Transkript kopyalanamadı</string>
@@ -678,18 +844,68 @@ Ayarlara erişmek için, Ayarlar düğmesini şuradan etkinleştirin: Gezinti �
   <string name="morphe_copy_transcript_chapters_title">Bölümleri dahil et</string>
   <string name="morphe_copy_transcript_chapters_summary">Kopyalanan bir transkript, satırlarından önce her bölümün başlığını içerir</string>
   <string name="morphe_copy_transcript_language_title">Dil</string>
+  <string name="morphe_copy_transcript_auto_generated">%s (otomatik oluşturuldu)</string>
   <!-- layout.captions.preferredCaptionLanguagePatch -->
   <string name="morphe_preferred_caption_language_title">Tercih edilen altyazı dili</string>
-  <string name="morphe_preferred_caption_language_summary">Her video için otomatik olarak bir altyazı dili seçer</string>
+  <string name="morphe_preferred_caption_language_summary">Altyazılar etkinleştirildiğinde eşleşen bir iz seçer. Eşleşen bir iz mevcut değilse otomatik çeviri kullanılabilir</string>
   <string name="morphe_preferred_caption_language_entry_off">Kapalı</string>
+  <string name="morphe_caption_original_language">Orijinal video dili</string>
+  <string name="morphe_caption_video_language">Video dili</string>
+  <string name="morphe_caption_fallback_language_1_title">İkinci öncelikli dil</string>
+  <string name="morphe_caption_fallback_language_2_title">Üçüncü öncelikli dil</string>
+  <string name="morphe_caption_fallback_language_summary">Tek dilli altyazılar için, otomatik çeviriden önce öncelik sırasına göre eşleşen izleri deneyin</string>
+  <string name="morphe_caption_favorite_language_1_title">Birinci favori altyazı dili</string>
+  <string name="morphe_caption_favorite_language_2_title">İkinci favori altyazı dili</string>
+  <string name="morphe_caption_favorite_language_3_title">Üçüncü favori altyazı dili</string>
+  <string name="morphe_caption_favorite_language_summary">Kullanılabilir bir dili Otomatik çeviri menüsünün en üstüne taşır</string>
+  <string name="morphe_caption_show_recent_languages_title">Son seçilen altyazı dillerini göster</string>
+  <string name="morphe_caption_show_recent_languages_summary">Otomatik çeviri menüsünde favorilerin ardından manuel olarak seçilen beş dile kadar olan dilleri gösterir</string>
+  <string name="morphe_caption_language_order_title">Tercih edilen diller</string>
+  <string name="morphe_caption_language_order_empty">Dili YouTube seçer</string>
+  <string name="morphe_caption_favorites_title">Favori diller</string>
+  <string name="morphe_caption_favorites_empty">Favori dil yok</string>
+  <string name="morphe_caption_language_add">Dil ekle</string>
+  <string name="morphe_caption_language_up">Yukarı taşı</string>
+  <string name="morphe_caption_language_down">Aşağı taşı</string>
+  <string name="morphe_caption_language_remove">Kaldır</string>
+  <string name="morphe_caption_language_separator">", "</string>
+  <string name="morphe_caption_translation_menu_title">Otomatik çeviri menüsü</string>
+  <string name="morphe_caption_translation_menu_summary">Favoriler, son kullanılan diller ve ek diller</string>
+  <string name="morphe_caption_translation_menu_options">Menü seçenekleri</string>
+  <string name="morphe_caption_translation_menu_recent">Son kullanılan dilleri göster</string>
+  <string name="morphe_caption_translation_menu_additional">Daha fazla dil göster</string>
+  <string name="morphe_caption_favorites_add">Sık kullanılanlara ekle</string>
+  <string name="morphe_caption_language_search">Dillerde ara</string>
+  <string name="morphe_caption_language_app">Uygulama dili</string>
+  <string name="morphe_caption_language_selected">Seçili diller</string>
+  <string name="morphe_caption_language_no_matches">Eşleşen dil bulunamadı</string>
+  <string name="morphe_caption_language_drag">%s öğesini yeniden sıralamak için sürükleyin</string>
+  <string name="morphe_caption_language_action">%1$s: %2$s</string>
+  <string name="morphe_caption_language_priority_hint">Kullanılabilir ilk diliniz kullanılıyor.</string>
+  <string name="morphe_caption_language_available">Kullanılabilir diller</string>
+  <string name="morphe_caption_language_limit">En fazla %d dil. Başka bir dil eklemek için birini kaldırın.</string>
+  <string name="morphe_caption_language_modes">Dil modları</string>
+  <string name="morphe_caption_language_priority_row">Öncelik %1$d, %2$s</string>
+  <string name="morphe_caption_language_unsaved_title">Kaydedilmemiş değişiklikler</string>
+  <string name="morphe_caption_language_unsaved_message">Dil tercihlerinizi kaydetmeden geri dönmek istiyor musunuz?</string>
+  <string name="morphe_caption_language_discard">Değişiklikleri yoksay</string>
+  <string name="morphe_caption_menu_favorites_summary">Sık kullanılanlar: %s</string>
+  <string name="morphe_caption_menu_recent_enabled">Son kullanılan diller açık</string>
+  <string name="morphe_caption_menu_additional_enabled">Daha fazla dil açık</string>
+  <string name="morphe_caption_menu_default">Varsayılan YouTube menüsü</string>
   <!-- layout.captions.stableCaptionBlocksPatch -->
   <string name="morphe_caption_block_translation_failed">Bazı altyazı çevirileri kullanılamıyor. Kullanılabilir altyazılar gösteriliyor.</string>
   <string name="morphe_caption_blocks_too_large">Her iki altyazı dili bu oynatıcıya sığmıyor. Birincil dil gösteriliyor.</string>
   <string name="morphe_dual_captions_enabled_title">İki dilli altyazılar</string>
-  <string name="morphe_secondary_caption_language_title">İkincil altyazı dili</string>
-  <string name="morphe_secondary_caption_language_summary">Altyazılarla birlikte ikinci bir dil gösterir ve altyazılar menüsüne İki dilli altyazılar seçeneği ekler</string>
+  <string name="morphe_secondary_caption_language_title">İkincil dil</string>
+  <string name="morphe_secondary_caption_language_summary">Bir dil seçtikten sonra, oynatıcının Altyazılar menüsünden İki Dilli altyazıları açın. Yüklenen parçalar zamanlamalarını ve stillerini korur. Altyazıları harici bir servis çeviriyorsa, uygulama altyazı metnini o servise gönderir.</string>
   <string name="morphe_stable_caption_blocks_title">Sabit altyazı blokları</string>
-  <string name="morphe_stable_caption_blocks_summary">Tek dilli otomatik altyazıları düzgün ve okunabilir bloklar halinde grupla. İki dilli altyazılar her zaman blokları kullanır. Bazı kelimeler konuşulmadan önce gösterilebilir</string>
+  <string name="morphe_stable_caption_blocks_summary">Otomatik altyazıları tam bloklar halinde göster</string>
+  <string name="morphe_caption_secondary_picker_hint">İkinci altyazı dilini seçin. Oynatma sırasında oynatıcının Altyazılar menüsünü açın ve Çift Dilli altyazıları açın.</string>
+  <string name="morphe_caption_secondary_status_preparing">İkinci altyazılar hazırlanıyor…</string>
+  <string name="morphe_caption_secondary_status_unavailable">İkinci altyazılar kullanılamıyor</string>
+  <string name="morphe_caption_secondary_status_retry">İkinci altyazı çevirisi geçici olarak kullanılamıyor</string>
+  <string name="morphe_caption_secondary_menu_hint">Oynatıcı menüsünden İki Dilli altyazıları açın.</string>
   <!-- layout.captions.transcriptPatch -->
   <string name="morphe_fix_transcript_title">Transkript\'i düzelt</string>
   <string name="morphe_fix_transcript_summary">Transkriptin yüklenmesini engelleyebilecek bir ön koşul denetimi hatasını giderir</string>
@@ -855,14 +1071,8 @@ Otomotiv düzeni
 • Shorts, normal oynatıcıda açılır
 • Daraltılmamış eski video eylem çubuğu gösterilir"</string>
   <string name="morphe_change_form_factor_car_display_title">Araç ekranlarında otomotiv düzeni</string>
-  <string name="morphe_change_form_factor_car_display_summary_on">Otomotiv düzeni, YouTube\'un Android Auto veya DriveDeck gibi bir araç ekranında gösterildiği durumlarda kullanılır</string>
-  <string name="morphe_change_form_factor_car_display_summary_off">Araç ekranlarında otomotiv düzeni kullanılmaz</string>
   <string name="morphe_change_form_factor_car_display_any_title">Herhangi bir harici ekranda kullan</string>
-  <string name="morphe_change_form_factor_car_display_any_summary_on">TV veya monitör dahil olmak üzere, telefon ekranı dışındaki her ekran bir araç ekranıdır</string>
-  <string name="morphe_change_form_factor_car_display_any_summary_off">"Araç ekranları; Android Auto, ekran adları ve araç kullanıcı arayüzü modu ile tespit edilir. Android 15 ve sonrasında DriveDeck, Gearslip, graphene-auto veya MyCar tarafından yapılan ekran yansıtma da bir araç ekranıdır"</string>
   <string name="morphe_change_form_factor_car_display_hide_navigation_bar_title">Araç ekranlarında gezinti çubuğunu otomatik gizle</string>
-  <string name="morphe_change_form_factor_car_display_hide_navigation_bar_summary_on">Gezinti çubuğu, bir araç ekranında bir süre kullanılmadığında gizlenir. Görüntülemek için alt kenardan yukarı kaydırın</string>
-  <string name="morphe_change_form_factor_car_display_hide_navigation_bar_summary_off">Gezinti çubuğu araç ekranlarında her zaman gösterilir</string>
   <string name="morphe_change_form_factor_car_display_hide_navigation_bar_delay_title">Otomatik gizleme gecikmesi</string>
   <string name="morphe_change_form_factor_car_display_hide_navigation_bar_delay_summary">Gezinti çubuğunun gösterildikten veya dokunulduktan sonra ne kadar süre kalacağı</string>
   <!-- layout.hide.ambientmode.ambientModePatch -->
@@ -1149,6 +1359,28 @@ Anahtar kelimeler, video başlıklarında gösterilen herhangi bir metin olabili
   <string name="morphe_hide_stats_hidden_24h_reset_title">Son 24 saat sayacını sıfırla?</string>
   <string name="morphe_hide_stats_hidden_all_title">Tüm zamanlarda gizlenen videolar</string>
   <string name="morphe_hide_stats_hidden_all_reset_title">Tüm zamanlar sayacını sıfırla?</string>
+  <string name="morphe_unwatched_videos_screen_title">İzlenmemiş videolar</string>
+  <string name="morphe_unwatched_videos_screen_summary">İzlenen videoları filtreleyin ve araç çubuğu anahtarının nerede gösterileceğini seçin</string>
+  <string name="morphe_hide_watched_videos_title">İzlenen videoları gizle</string>
+  <string name="morphe_hide_watched_videos_summary">İzleme ilerlemesi seçilen yüzdeye ulaşan videoları gizle</string>
+  <string name="morphe_watched_video_percentage_title">İzleme yüzdesi</string>
+  <string name="morphe_watched_video_percentage_summary">Bir videonun izlenmiş sayılması için gereken minimum izleme ilerlemesi</string>
+  <string name="morphe_unwatched_videos_button_title">Araç çubuğu düğmesini göster</string>
+  <string name="morphe_unwatched_videos_button_summary">Araç çubuğundan tüm videolar ve izlenmemiş videolar arasında geçiş yapın</string>
+  <string name="morphe_unwatched_videos_screens_title">Düğmeyi göster ve filtreyi aç</string>
+  <string name="morphe_unwatched_videos_home_title">Ana Sayfa</string>
+  <string name="morphe_unwatched_videos_subscriptions_title">Abonelikler</string>
+  <string name="morphe_unwatched_videos_search_title">Arama sonuçları</string>
+  <string name="morphe_unwatched_videos_channels_title">Kanal sayfaları</string>
+  <string name="morphe_unwatched_videos_about_category_title">İzlenmemiş videolar hakkında</string>
+  <string name="morphe_unwatched_videos_about_summary">"Videolar, küçük resimlerindeki izleme ilerleme çubuğu tarafından gizlenir
+İlerleme çubuğu olmayan videolar her zaman gösterilir. Shorts, oynatma listeleri ve karışımlar asla gizlenmez
+Seçili ekranlar filtrelenir ve araç çubuğu anahtarı gösterilir
+Araç çubuğu anahtarı sayfayı yeniden yükler. Buradaki filtreyi değiştirdikten sonra, sayfayı tekrar filtrelemek için yenileyin veya yeniden açın"</string>
+  <string name="morphe_unwatched_videos_show_all">Tüm videoları göster</string>
+  <string name="morphe_unwatched_videos_chip">İzlenmemiş</string>
+  <string name="morphe_unwatched_videos_show_unwatched">İzlenmemiş videoları göster</string>
+  <string name="morphe_unwatched_videos_refresh">Video filtresini uygulamak için bu sayfayı yenileyin veya yeniden açın</string>
   <string name="morphe_hide_videos_by_duration_screen_title">Süre filtresi</string>
   <string name="morphe_hide_videos_by_duration_screen_summary">Akışlarda ve aramada çok kısa veya çok uzun olan videoları gizle</string>
   <string name="morphe_hide_videos_by_duration_about_summary">"Ana Sayfa / Abonelikler / Arama, videoları sürelerine göre gizlemek için filtrelenir
@@ -2215,4 +2447,9 @@ OpenRouter.ai'yi açmak için buraya dokunun"</string>
   <string name="morphe_tablet">Tablet</string>
   <!-- 'Watch later' should be translated using the same localized wording YouTube displays for the playlist. -->
   <string name="morphe_watch_later">Daha sonra izle</string>
+  <string name="morphe_get_caption_cookies_loading">Altyazı çerezleri alınıyor…</string>
+  <string name="morphe_export_transcript_title">Transkripti kaydet</string>
+  <string name="morphe_export_transcript_saved">Transkript kaydedildi</string>
+  <string name="morphe_export_transcript_error">Transkript kaydedilemedi</string>
+  <string name="morphe_captions_about_community_ass_summary">ASS/SSA topluluk izleri, yazarlı stiller ve animasyonlar için libass kullanır. Düzenleri, normal görünüm kontrollerinden ziyade betiği takip eder. Eksik yazı tipleri sonucu değiştirebilir. Bazı root kurulumlarında olduğu gibi yerel kütüphaneler yüklenemezse, bu izler listelenmez.</string>
 </resources>
