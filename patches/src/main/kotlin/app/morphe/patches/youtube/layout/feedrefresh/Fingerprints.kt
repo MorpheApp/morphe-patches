@@ -8,6 +8,7 @@
 package app.morphe.patches.youtube.layout.feedrefresh
 
 import app.morphe.patcher.Fingerprint
+import app.morphe.patcher.InstructionFilter
 import app.morphe.patcher.InstructionLocation
 import app.morphe.patcher.anyInstruction
 import app.morphe.patcher.checkCast
@@ -16,7 +17,10 @@ import app.morphe.patcher.literal
 import app.morphe.patcher.methodCall
 import app.morphe.patcher.opcode
 import app.morphe.patcher.string
+import com.android.tools.smali.dexlib2.AccessFlags
 import com.android.tools.smali.dexlib2.Opcode
+import com.android.tools.smali.dexlib2.iface.reference.FieldReference
+import com.android.tools.smali.dexlib2.iface.reference.MethodReference
 
 /**
  * Stores when the loaded feed expires (the first field) and when the feed refresh is scheduled
@@ -412,6 +416,203 @@ internal fun paneFragmentOnStartLegacyFingerprint(paneFragmentType: String) = Fi
 )
 
 /**
+ * Trace event of the fragment resume, which the pages read when they resume. 20.51+
+ */
+internal object FragmentOnResumeTraceEventFingerprint : Fingerprint(
+    name = "<clinit>",
+    filters = listOf(
+        string("FRAGMENT_ON_RESUME"),
+        fieldAccess(
+            opcode = Opcode.SPUT_OBJECT,
+            definingClass = "this",
+            location = InstructionLocation.MatchAfterWithin(5)
+        )
+    )
+)
+
+/**
+ * Before 20.51, the fragment manager calls the resume method of the fragment (first match),
+ * then sends the resume event of the lifecycle.
+ */
+internal fun fragmentResumeLegacyFingerprint(fragmentType: String) = Fingerprint(
+    filters = listOf(
+        methodCall(
+            opcode = Opcode.INVOKE_VIRTUAL,
+            definingClass = fragmentType,
+            parameters = listOf(),
+            returnType = "V"
+        ),
+        fieldAccess(
+            opcode = Opcode.SGET_OBJECT,
+            name = "ON_RESUME",
+            location = InstructionLocation.MatchAfterWithin(10)
+        )
+    )
+)
+
+/**
+ * When the page resumes, it tells the toolbar (last interface call) if a flag is on, and the toolbar
+ * then shows the buttons of the page. The pause method does the same, so the first filter
+ * tells the resume method apart.
+ */
+internal fun paneFragmentOnResumeFingerprint(paneFragmentType: String, resumeFilter: InstructionFilter) =
+    Fingerprint(
+        definingClass = paneFragmentType,
+        returnType = "V",
+        parameters = listOf(),
+        filters = listOf(
+            resumeFilter,
+            methodCall(definingClass = "this", returnType = "Z", parameters = listOf()),
+            opcode(Opcode.MOVE_RESULT, location = InstructionLocation.MatchAfterImmediately()),
+            opcode(Opcode.IF_EQZ, location = InstructionLocation.MatchAfterImmediately()),
+            fieldAccess(
+                opcode = Opcode.IGET_OBJECT,
+                definingClass = "this",
+                location = InstructionLocation.MatchAfterImmediately()
+            ),
+            // The toolbar, from its provider.
+            methodCall(
+                returnType = "Ljava/lang/Object;",
+                parameters = listOf(),
+                location = InstructionLocation.MatchAfterImmediately()
+            ),
+            opcode(Opcode.MOVE_RESULT_OBJECT, location = InstructionLocation.MatchAfterImmediately()),
+            // The lifecycle owner of the view of the page.
+            methodCall(
+                opcode = Opcode.INVOKE_VIRTUAL,
+                parameters = listOf(),
+                location = InstructionLocation.MatchAfterImmediately()
+            ),
+            opcode(Opcode.MOVE_RESULT_OBJECT, location = InstructionLocation.MatchAfterImmediately()),
+            methodCall(
+                opcode = Opcode.INVOKE_INTERFACE,
+                returnType = "V",
+                location = InstructionLocation.MatchAfterImmediately()
+            )
+        )
+    )
+
+internal const val DEFAULT_TABS_BAR_CLASS = "Lcom/google/android/libraries/youtube/rendering/ui/tabs/DefaultTabsBar;"
+
+/**
+ * Method of the toolbar that gives the bar of the tabs under the toolbar, which the pages share.
+ */
+internal fun toolbarTabsBarFingerprint(toolbarType: String) = Fingerprint(
+    definingClass = toolbarType,
+    accessFlags = listOf(AccessFlags.PUBLIC, AccessFlags.ABSTRACT),
+    returnType = DEFAULT_TABS_BAR_CLASS,
+    parameters = listOf()
+)
+
+/**
+ * Method of the toolbar that gives the view that holds the bar of the tabs.
+ */
+internal fun toolbarTabsBarContainerFingerprint(toolbarType: String) = Fingerprint(
+    definingClass = toolbarType,
+    accessFlags = listOf(AccessFlags.PUBLIC, AccessFlags.ABSTRACT),
+    returnType = "Landroid/view/ViewGroup;",
+    parameters = listOf()
+)
+
+/**
+ * Removes the tabs of the bar of the tabs (first and third fields) and unselects its tab (last field).
+ */
+internal fun tabsBarClearTabsFingerprint(tabsBarType: String) = Fingerprint(
+    definingClass = tabsBarType,
+    returnType = "V",
+    parameters = listOf(),
+    filters = listOf(
+        fieldAccess(
+            opcode = Opcode.IGET_OBJECT,
+            definingClass = "this",
+            type = "Landroid/widget/LinearLayout;"
+        ),
+        methodCall(
+            definingClass = "Landroid/widget/LinearLayout;",
+            name = "removeAllViews",
+            location = InstructionLocation.MatchAfterImmediately()
+        ),
+        fieldAccess(
+            opcode = Opcode.IGET_OBJECT,
+            definingClass = "this",
+            type = "Ljava/util/ArrayList;",
+            location = InstructionLocation.MatchAfterImmediately()
+        ),
+        methodCall(
+            definingClass = "Ljava/util/ArrayList;",
+            name = "clear",
+            location = InstructionLocation.MatchAfterImmediately()
+        ),
+        literal(-1, location = InstructionLocation.MatchAfterImmediately()),
+        fieldAccess(
+            opcode = Opcode.IPUT,
+            definingClass = "this",
+            type = "I",
+            location = InstructionLocation.MatchAfterImmediately()
+        )
+    )
+)
+
+/**
+ * Removes the tabs of the bar of the tabs, and moves the line under the selected tab
+ * to the first tab (first field) with no offset (second field).
+ */
+internal fun tabsBarClearIndicatorFingerprint(clearTabsMethod: MethodReference) = Fingerprint(
+    definingClass = DEFAULT_TABS_BAR_CLASS,
+    returnType = "V",
+    parameters = listOf(),
+    filters = listOf(
+        methodCall(
+            opcode = Opcode.INVOKE_SUPER,
+            definingClass = clearTabsMethod.definingClass,
+            name = clearTabsMethod.name,
+            parameters = listOf(),
+            returnType = "V"
+        ),
+        fieldAccess(
+            opcode = Opcode.IPUT,
+            definingClass = "this",
+            type = "I",
+            location = InstructionLocation.MatchAfterWithin(2)
+        ),
+        fieldAccess(
+            opcode = Opcode.IPUT,
+            definingClass = "this",
+            type = "F",
+            location = InstructionLocation.MatchAfterWithin(2)
+        )
+    )
+)
+
+/**
+ * Moves the line under the selected tab to a tab with an offset, as the pages of the tabs scroll.
+ */
+internal fun tabsBarMoveIndicatorFingerprint(indicatorTabField: FieldReference, indicatorOffsetField: FieldReference) =
+    Fingerprint(
+        definingClass = DEFAULT_TABS_BAR_CLASS,
+        returnType = "V",
+        parameters = listOf("I", "F", "Z"),
+        filters = listOf(
+            fieldAccess(opcode = Opcode.IPUT, reference = indicatorTabField),
+            fieldAccess(
+                opcode = Opcode.IPUT,
+                reference = indicatorOffsetField,
+                location = InstructionLocation.MatchAfterImmediately()
+            )
+        )
+    )
+
+/**
+ * Shows a tab of the bar of the tabs as selected or not.
+ */
+internal fun tabsBarShowTabSelectedFingerprint(tabsBarType: String) = Fingerprint(
+    definingClass = tabsBarType,
+    accessFlags = listOf(AccessFlags.PROTECTED, AccessFlags.ABSTRACT),
+    returnType = "V",
+    parameters = listOf("I", "Z")
+)
+
+/**
  * Page of the Shorts player.
  */
 internal object ShortsPaneFragmentOnCreateViewFingerprint : Fingerprint(
@@ -419,16 +620,5 @@ internal object ShortsPaneFragmentOnCreateViewFingerprint : Fingerprint(
     parameters = listOf("Landroid/view/LayoutInflater;", "Landroid/view/ViewGroup;", "Landroid/os/Bundle;"),
     filters = listOf(
         string("r_pfcv")
-    )
-)
-
-/**
- * Page of the search results.
- */
-internal object SearchResultsPaneFragmentOnCreateViewFingerprint : Fingerprint(
-    returnType = "Landroid/view/View;",
-    parameters = listOf("Landroid/view/LayoutInflater;", "Landroid/view/ViewGroup;", "Landroid/os/Bundle;"),
-    filters = listOf(
-        string("search_cache_key")
     )
 )

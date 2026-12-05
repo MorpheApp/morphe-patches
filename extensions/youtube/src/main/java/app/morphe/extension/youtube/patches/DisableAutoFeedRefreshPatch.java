@@ -8,6 +8,8 @@
 package app.morphe.extension.youtube.patches;
 
 import android.os.SystemClock;
+import android.view.View;
+import android.view.ViewGroup;
 
 import androidx.annotation.Nullable;
 
@@ -63,21 +65,65 @@ public class DisableAutoFeedRefreshPatch {
      */
     public interface PaneFragment {
         /**
-         * Tells the app that the page is shown again, as the page does when it starts.
+         * Tells the app that the page is shown again, as the page does when it starts and resumes.
          */
         void patch_onShown();
+
+        /**
+         * @return The bar of the tabs under the toolbar, which the pages share,
+         * or null if the page does not show the toolbar.
+         */
+        @Nullable
+        View patch_getTabsBar();
+
+        /**
+         * @return The view that holds the bar of the tabs, or null if the page does not show the toolbar.
+         */
+        @Nullable
+        View patch_getTabsBarContainer();
+    }
+
+    /**
+     * Bar of the tabs under the toolbar.
+     */
+    public interface TabsBar {
+        /**
+         * Removes the tabs and unselects the selected tab.
+         */
+        void patch_clearTabs();
+
+        List<View> patch_getTabs();
+
+        void patch_addTab(View tab);
+
+        int patch_getSelectedTab();
+
+        void patch_selectTab(int index);
+
+        /**
+         * @return The tab of the line under the selected tab.
+         */
+        int patch_getIndicatorTab();
+
+        /**
+         * @return The offset of the line under the selected tab from its tab, while the pages of the tabs scroll.
+         */
+        float patch_getIndicatorOffset();
+
+        void patch_moveIndicator(int tab, float offset);
+
+        /**
+         * @return The listeners of the tabs, that the page of the tabs sets.
+         */
+        Object[] patch_getListeners();
+
+        void patch_setListeners(Object[] listeners);
     }
 
     /**
      * Page of the Shorts player.
      */
     public interface ShortsPaneFragment {
-    }
-
-    /**
-     * Page of the search results.
-     */
-    public interface SearchResultsPaneFragment {
     }
 
     private static final long DELAY_MILLIS = TimeUnit.DAYS.toMillis(365);
@@ -100,10 +146,92 @@ public class DisableAutoFeedRefreshPatch {
     private static final class HiddenPage {
         final WeakReference<Object> pageRef;
         final WeakReference<Object> entryRef;
+        /**
+         * Tabs that the page showed in the bar of the tabs, or null if the page does not show the toolbar.
+         */
+        @Nullable
+        final TabsBarState tabsBarState;
 
         HiddenPage(Object page, Object entry) {
             pageRef = new WeakReference<>(page);
             entryRef = new WeakReference<>(entry);
+            tabsBarState = TabsBarState.of(page);
+        }
+    }
+
+    /**
+     * Tabs that a page shows in the bar of the tabs, which the page opened from it replaces with its own tabs.
+     */
+    private static final class TabsBarState {
+        final WeakReference<View> tabsBarRef;
+        final WeakReference<View> containerRef;
+        final List<View> tabs;
+        final int selectedTab;
+        final int indicatorTab;
+        final float indicatorOffset;
+        final Object[] listeners;
+        final int tabsBarVisibility;
+        final int containerVisibility;
+
+        private TabsBarState(View tabsBar, View container) {
+            TabsBar bar = (TabsBar) tabsBar;
+            tabsBarRef = new WeakReference<>(tabsBar);
+            containerRef = new WeakReference<>(container);
+            tabs = new ArrayList<>(bar.patch_getTabs());
+            selectedTab = bar.patch_getSelectedTab();
+            indicatorTab = bar.patch_getIndicatorTab();
+            indicatorOffset = bar.patch_getIndicatorOffset();
+            listeners = bar.patch_getListeners();
+            tabsBarVisibility = tabsBar.getVisibility();
+            containerVisibility = container.getVisibility();
+        }
+
+        @Nullable
+        static TabsBarState of(Object page) {
+            try {
+                if (page instanceof PaneFragment paneFragment) {
+                    View tabsBar = paneFragment.patch_getTabsBar();
+                    View container = paneFragment.patch_getTabsBarContainer();
+                    if (tabsBar != null && container != null) {
+                        return new TabsBarState(tabsBar, container);
+                    }
+                }
+            } catch (Exception ex) {
+                Logger.printException(() -> "TabsBarState failure", ex);
+            }
+            return null;
+        }
+
+        /**
+         * Puts the tabs of the page back in the bar of the tabs.
+         */
+        void restore(PaneFragment page) {
+            try {
+                View tabsBar = page.patch_getTabsBar();
+                View container = page.patch_getTabsBarContainer();
+                // The toolbar is another one if the activity was recreated.
+                if (tabsBar == null || tabsBar != tabsBarRef.get() || container != containerRef.get()) {
+                    return;
+                }
+
+                TabsBar bar = (TabsBar) tabsBar;
+                bar.patch_clearTabs();
+                for (View tab : tabs) {
+                    if (tab.getParent() instanceof ViewGroup parent) {
+                        parent.removeView(tab);
+                    }
+                    bar.patch_addTab(tab);
+                }
+                bar.patch_selectTab(selectedTab);
+                bar.patch_moveIndicator(indicatorTab, indicatorOffset);
+                bar.patch_setListeners(listeners);
+                tabsBar.setVisibility(tabsBarVisibility);
+                container.setVisibility(containerVisibility);
+                tabsBar.requestLayout();
+                tabsBar.invalidate();
+            } catch (Exception ex) {
+                Logger.printException(() -> "restore failure", ex);
+            }
         }
     }
 
@@ -258,7 +386,7 @@ public class DisableAutoFeedRefreshPatch {
             final boolean keepShownPage = entry != null && shownPageEntry != null && shownPageAdded
                     && (isKeptBrowsePage(shownPage, HOME_BROWSE_ID)
                     || isKeptBrowsePage(shownPage, SUBSCRIPTIONS_BROWSE_ID)
-                    || shownPage instanceof SearchResultsPaneFragment
+                    || shownPage instanceof NavigationBar.SearchResultsPage
                     || (page instanceof ShortsPaneFragment && isKeptBrowsePage(shownPage, HISTORY_BROWSE_ID)));
 
             if (hiddenIndex >= 0) {
@@ -269,12 +397,24 @@ public class DisableAutoFeedRefreshPatch {
                         transaction.patch_remove(hiddenPage);
                     }
                 }
-                pageShown = hiddenPages.remove(hiddenIndex).pageRef.get();
+                HiddenPage hiddenPageShown = hiddenPages.remove(hiddenIndex);
+                pageShown = hiddenPageShown.pageRef.get();
                 if (shownPageAdded && shownPage != pageShown) {
                     transaction.patch_remove(shownPage);
                 }
                 transaction.patch_show(pageShown);
-                transaction.patch_runOnCommit(((PaneFragment) pageShown)::patch_onShown);
+                // The hooks of the page that is opened run first, as when the page is created.
+                if (pageShown instanceof NavigationBar.BrowsePage browsePage) {
+                    transaction.patch_runOnCommit(browsePage::patch_showBrowseId);
+                } else if (pageShown instanceof NavigationBar.SearchResultsPage searchResultsPage) {
+                    transaction.patch_runOnCommit(searchResultsPage::patch_showSearchResults);
+                }
+                PaneFragment paneFragment = (PaneFragment) pageShown;
+                TabsBarState tabsBarState = hiddenPageShown.tabsBarState;
+                if (tabsBarState != null) {
+                    transaction.patch_runOnCommit(() -> tabsBarState.restore(paneFragment));
+                }
+                transaction.patch_runOnCommit(paneFragment::patch_onShown);
                 action = "Showing the hidden page again";
             } else if (keepShownPage) {
                 if (backStack == null) {
