@@ -562,6 +562,8 @@ To ensure scrobbling is synced during background playback, ensure that YouTube M
     <string name="morphe_music_soundproof_skip_ai_artists_title">Skip AI artists</string>
     <string name="morphe_music_soundproof_skip_ai_artists_summary">Automatically skips tracks whose artist reaches the AI threshold below</string>
     <string name="morphe_music_soundproof_toast_on_skip_summary">Shows a notification when a track is automatically skipped</string>
+    <string name="morphe_music_soundproof_artist_whitelist_title">Artist whitelist</string>
+    <string name="morphe_music_soundproof_artist_whitelist_summary">Tracks of these artists are never skipped, even when the community reports them as AI. Enter the artist names, separated by new lines</string>
     <string name="morphe_music_soundproof_threshold_title">Detection threshold</string>
     <string name="morphe_music_soundproof_minimum_ai_percent_title">Minimum AI votes</string>
     <string name="morphe_music_soundproof_minimum_ai_percent_summary">An artist is AI when at least this share of its votes say AI</string>
@@ -589,6 +591,7 @@ To ensure scrobbling is synced during background playback, ensure that YouTube M
     <string name="morphe_music_soundproof_sheet_source">Community votes from the SoundProof database</string>
     <string name="morphe_music_soundproof_sheet_vote_human">Human</string>
     <string name="morphe_music_soundproof_sheet_vote_ai">AI</string>
+    <string name="morphe_music_soundproof_sheet_never_skip_artist">Never skip this artist</string>
     <string name="morphe_music_soundproof_sheet_voting_locked">Voting is closed: a SoundProof moderator checked this artist</string>
     <string name="morphe_music_soundproof_sheet_live_failed">Could not reach SoundProof. Votes are from the daily database, and voting is unavailable.</string>
     <string name="morphe_music_soundproof_vote_failed_toast">SoundProof vote failed</string>
