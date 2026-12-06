@@ -967,6 +967,9 @@ public final class LyricsPanelView extends FrameLayout
         refreshRowGeometry();
         invalidateLineWidths();
         requestLayout();
+        // Layout never clears tags, but re-apply visibility/spacing so a transient state
+        // during a resize or reparent can't leave an agent/section tag hidden or misplaced.
+        applyShowSection();
     }
 
     private void invalidateLineWidths() {
@@ -1648,6 +1651,9 @@ public final class LyricsPanelView extends FrameLayout
         lyrics = newLyrics;
         lastBuiltLyrics = newLyrics;
         rawLyrics = newLyrics;
+        // Agent metadata is unchanged (sameLineStructure checked it), but a reload can leave a
+        // stale visibility on an agent tag; re-apply visibility/spacing rather than dropping it.
+        applyShowSection();
         return true;
     }
 
@@ -2024,6 +2030,10 @@ public final class LyricsPanelView extends FrameLayout
 
         final boolean blurInactive = Settings.LYRICS_BLUR_INACTIVE.get() && !followState.isBrowsing() && newLyrics.synced();
         animateCreditBlockLook(false, 4, 0L, !followState.isBrowsing(), newLyrics.synced(), blurInactive, true);
+
+        // Section/agent tags are created while rows are built; apply the current show-section
+        // state once the whole list exists so no rebuilt tag is left hidden or stale.
+        applyShowSection();
     }
 
     private void buildLyrics(Lyrics newLyrics) {
@@ -2159,6 +2169,10 @@ public final class LyricsPanelView extends FrameLayout
 
         final boolean blurInactive = Settings.LYRICS_BLUR_INACTIVE.get() && !followState.isBrowsing() && newLyrics.synced();
         animateCreditBlockLook(false, 4, 0L, !followState.isBrowsing(), newLyrics.synced(), blurInactive, true);
+
+        // Section/agent tags are created while rows are built; apply the current show-section
+        // state once the whole list exists so no rebuilt tag is left hidden or stale.
+        applyShowSection();
     }
 
     /**

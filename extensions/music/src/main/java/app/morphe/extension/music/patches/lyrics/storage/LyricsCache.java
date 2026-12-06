@@ -68,6 +68,10 @@ public final class LyricsCache {
     private static final String HEADER_CREDITS = "#songwriters=";
     private static final String HEADER_WRITERS = "#writers=";
     private static final String HEADER_ABOUT = "#about=";
+    /** Agent ID to display name map, {@code id=name} pairs split by ␟; restored on read. */
+    private static final String HEADER_AGENT_NAMES = "#agentNames=";
+    /** Separator inside cache headers; no header value may hold a newline. */
+    private static final String HEADER_LIST_SEPARATOR = "␟";
     private static final String HEADER_QUERY_TITLE = "#queryTitle=";
     private static final String HEADER_QUERY_ARTIST = "#queryArtist=";
     private static final String HEADER_QUEUE = "#queue=";
@@ -373,6 +377,11 @@ public final class LyricsCache {
         // the headers and the description would read back as lyrics.
         if (lyrics.about() != null && !lyrics.about().isEmpty()) {
             fileLines.add(HEADER_ABOUT + lyrics.about().replace("\n", "␟"));
+        }
+        // TTML restores agents from raw, but LRC/non-TTML rebuilds would drop the map; persist it.
+        String agentNames = formatAgentNames(lyrics.agentNames());
+        if (agentNames != null) {
+            fileLines.add(HEADER_AGENT_NAMES + agentNames);
         }
         // Unsynced lyrics are bare text and the section label is not part of it: the parser
         // moved it into LyricsLine.songPart(), so it is written back as its own heading line
@@ -804,6 +813,7 @@ public final class LyricsCache {
         final LyricsAiEndpointConfig.Endpoint endpoint = LyricsAiEndpointConfig.effective(feature);
         String config = endpoint.baseUrl() + '\n'
                 + endpoint.model() + '\n'
+                + (endpoint.protocol() == null ? "openai_compatible" : endpoint.protocol().persistedId) + '\n'
                 + prompt;
         return Integer.toHexString(config.hashCode());
     }
@@ -990,7 +1000,7 @@ public final class LyricsCache {
                     lines.subList(header.contentStart(), lines.size()));
             Lyrics lyrics = parseContentLines(content, header.synced(), header.provider(),
                     header.songwriters(), header.credits(), header.sourceUrl(), header.formatType(), readRaw(file),
-                    key, header.about());
+                    key, header.about(), header.agentNames());
             if (lyrics != null && isCorruptedPetitLyrics(header.provider(), lyrics)) {
                 discard(file);
                 return null;
@@ -1033,7 +1043,7 @@ public final class LyricsCache {
                 lines.subList(header.contentStart(), lines.size()));
         return parseContentLines(content, header.synced(), header.provider(),
                 header.songwriters(), header.credits(), header.sourceUrl(), header.formatType(), readRaw(file),
-                sidecarKey, header.about());
+                sidecarKey, header.about(), header.agentNames());
     }
 
     private static Header parseHeaders(List<String> lines, int from) {
@@ -1044,6 +1054,7 @@ public final class LyricsCache {
         List<String> songwriters = null;
         List<String> credits = null;
         String about = null;
+        Map<String, String> agentNames = null;
         String videoId = null;
         long fetchedAt = -1;
         int contentStart = from;
@@ -1081,6 +1092,8 @@ public final class LyricsCache {
                 if (!value.isEmpty()) {
                     about = value.replace('␟', '\n');
                 }
+            } else if (line.startsWith(HEADER_AGENT_NAMES)) {
+                agentNames = parseAgentNames(line.substring(HEADER_AGENT_NAMES.length()));
             } else {
                 contentStart = i;
                 break;
@@ -1088,7 +1101,7 @@ public final class LyricsCache {
             contentStart = i + 1;
         }
         return new Header(notFound, provider, synced, sourceUrl, formatType, songwriters, credits,
-                about, videoId, fetchedAt, contentStart);
+                about, agentNames, videoId, fetchedAt, contentStart);
     }
 
     @Nullable
@@ -1102,6 +1115,60 @@ public final class LyricsCache {
         return entries.isEmpty() ? null : entries;
     }
 
+    /**
+     * Encodes an agent ID to display name map as {@code id=name} pairs split by ␟.
+     * Keys and values are single-line and cannot hold ␟ or {@code =}; keys are agent IDs,
+     * which TTML xml:id and LRC agent markers already keep free of those.
+     */
+    @Nullable
+    private static String formatAgentNames(@Nullable Map<String, String> agentNames) {
+        if (agentNames == null || agentNames.isEmpty()) {
+            return null;
+        }
+        StringBuilder out = new StringBuilder();
+        for (Map.Entry<String, String> entry : agentNames.entrySet()) {
+            String key = sanitizeAgentName(entry.getKey());
+            if (key.isEmpty()) {
+                continue;
+            }
+            if (out.length() > 0) {
+                out.append(HEADER_LIST_SEPARATOR);
+            }
+            out.append(key).append('=').append(sanitizeAgentName(entry.getValue()));
+        }
+        return out.length() == 0 ? null : out.toString();
+    }
+
+    /** Reads back {@link #formatAgentNames}; unknown/old entries are simply absent. */
+    @Nullable
+    private static Map<String, String> parseAgentNames(String value) {
+        Map<String, String> agentNames = null;
+        for (String entry : value.split(HEADER_LIST_SEPARATOR, -1)) {
+            if (entry.isEmpty()) {
+                continue;
+            }
+            int eq = entry.indexOf('=');
+            String key = eq >= 0 ? entry.substring(0, eq) : entry;
+            String name = eq >= 0 ? entry.substring(eq + 1) : "";
+            if (key.isEmpty()) {
+                continue;
+            }
+            if (agentNames == null) {
+                agentNames = new java.util.LinkedHashMap<>();
+            }
+            agentNames.put(key, name);
+        }
+        return agentNames;
+    }
+
+    private static String sanitizeAgentName(@Nullable String value) {
+        if (value == null || value.isEmpty()) {
+            return "";
+        }
+        return value.replace("\r\n", " ").replace('\n', ' ').replace('\r', ' ')
+                .replace(HEADER_LIST_SEPARATOR, " ").replace("=", " ").trim();
+    }
+
     @Nullable
     private static Lyrics parseContentLines(String content, boolean synced, String provider,
                                             @Nullable List<String> songwriters,
@@ -1109,7 +1176,8 @@ public final class LyricsCache {
                                             @Nullable String sourceUrl,
                                             @Nullable String formatType,
                                             @Nullable String rawFormat, String key,
-                                            @Nullable String about) {
+                                            @Nullable String about,
+                                            @Nullable Map<String, String> agentNames) {
         // An LRC line cannot hold a reading on the word or the reading keyed by language, and
         // both are gone for good once written as one. Reading the file back brings them.
         if (TTML_FORMAT_TYPE.equals(formatType) && rawFormat != null && !rawFormat.isEmpty()) {
@@ -1128,7 +1196,7 @@ public final class LyricsCache {
         return new Lyrics(parsed, provider, synced,
                 alignedSidecar(readEmbeddedRomanization(key), parsed.size()),
                 alignedSidecarMap(readEmbeddedTranslations(key), parsed.size()),
-                null, songwriters, credits, rawFormat, formatType, sourceUrl, about, null);
+                null, songwriters, credits, rawFormat, formatType, sourceUrl, about, agentNames);
     }
 
     /**
@@ -1620,7 +1688,7 @@ public final class LyricsCache {
     private record Header(boolean notFound, String provider, boolean synced,
                           @Nullable String sourceUrl, @Nullable String formatType,
                           @Nullable List<String> songwriters, @Nullable List<String> credits,
-                          @Nullable String about, @Nullable String videoId,
-                          long fetchedAt, int contentStart) {
+                          @Nullable String about, @Nullable Map<String, String> agentNames,
+                          @Nullable String videoId, long fetchedAt, int contentStart) {
     }
 }

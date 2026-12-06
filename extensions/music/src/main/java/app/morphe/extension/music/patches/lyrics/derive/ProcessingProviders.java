@@ -52,10 +52,10 @@ public final class ProcessingProviders {
     /** Endpoints offered by name, in the order they are listed. */
     public static final List<EndpointPreset> ENDPOINT_PRESETS = List.of(
             EndpointPreset.of("OpenAI", "https://api.openai.com/v1"),
-            EndpointPreset.of("Anthropic Claude", "https://api.anthropic.com/v1"),
+            EndpointPreset.of("Anthropic Claude (OpenAI Compatible)", "https://api.anthropic.com/v1"),
             // Its compatibility layer wants the "models/" form. The -latest alias follows the
             // newest Flash model, so the preset does not end on a retired one.
-            EndpointPreset.of("Gemini",
+            EndpointPreset.of("Gemini (OpenAI Compatible)",
                     "https://generativelanguage.googleapis.com/v1beta/openai",
                     "models/gemini-flash-latest"),
             EndpointPreset.of("OpenRouter", "https://openrouter.ai/api/v1"),

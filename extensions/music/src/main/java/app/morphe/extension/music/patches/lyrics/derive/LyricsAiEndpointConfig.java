@@ -40,7 +40,21 @@ public final class LyricsAiEndpointConfig {
     }
 
     public record Endpoint(String baseUrl, String apiToken, String model,
-                           String extraHeaders, String extraBody, String reasoningEffort) {
+                           String extraHeaders, String extraBody, String reasoningEffort,
+                           AiProtocol protocol) {
+
+        /** Returns a copy with only the wire protocol changed. */
+        public Endpoint withProtocol(AiProtocol protocol) {
+            return new Endpoint(baseUrl, apiToken, model, extraHeaders, extraBody,
+                    reasoningEffort, protocol == null ? AiProtocol.OPENAI_COMPATIBLE : protocol);
+        }
+
+        /** Compatibility constructor; unknown old slots default to OpenAI-compatible. */
+        public Endpoint(String baseUrl, String apiToken, String model,
+                        String extraHeaders, String extraBody, String reasoningEffort) {
+            this(baseUrl, apiToken, model, extraHeaders, extraBody, reasoningEffort,
+                    AiProtocol.OPENAI_COMPATIBLE);
+        }
 
         /** The values of the shared form, used when a feature has no saved slot. */
         public static Endpoint shared() {
@@ -50,7 +64,8 @@ public final class LyricsAiEndpointConfig {
                     Settings.LYRICS_AI_MODEL.get(),
                     Settings.LYRICS_AI_EXTRA_HEADERS.get(),
                     Settings.LYRICS_AI_EXTRA_BODY.get(),
-                    Settings.LYRICS_AI_REASONING_EFFORT.get());
+                    Settings.LYRICS_AI_REASONING_EFFORT.get(),
+                    AiProtocol.fromPersisted(Settings.LYRICS_AI_PROTOCOL.get()));
         }
 
         private JSONObject toJson() {
@@ -62,6 +77,10 @@ public final class LyricsAiEndpointConfig {
                 obj.put("extraHeaders", extraHeaders);
                 obj.put("extraBody", extraBody);
                 obj.put("reasoningEffort", reasoningEffort);
+                // Appended field; old slots without it are read as OPENAI_COMPATIBLE.
+                obj.put("protocol", protocol == null
+                        ? AiProtocol.OPENAI_COMPATIBLE.persistedId
+                        : protocol.persistedId);
             } catch (JSONException ex) {
                 Logger.printException(() -> "Could not serialize an AI endpoint slot", ex);
             }
@@ -75,7 +94,8 @@ public final class LyricsAiEndpointConfig {
                     obj.optString("model", ""),
                     obj.optString("extraHeaders", ""),
                     obj.optString("extraBody", ""),
-                    obj.optString("reasoningEffort", ""));
+                    obj.optString("reasoningEffort", ""),
+                    AiProtocol.fromPersisted(obj.optString("protocol", "")));
         }
     }
 

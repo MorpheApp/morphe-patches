@@ -12,7 +12,9 @@ import static app.morphe.extension.shared.StringRef.str;
 import android.app.Activity;
 import android.app.Dialog;
 import android.content.Context;
+import android.text.Editable;
 import android.text.InputType;
+import android.text.TextWatcher;
 import android.util.TypedValue;
 import android.view.Gravity;
 import android.view.View;
@@ -36,6 +38,8 @@ import java.util.concurrent.Executors;
 import java.util.function.Consumer;
 import java.util.function.Supplier;
 
+import app.morphe.extension.music.patches.lyrics.derive.AiProtocol;
+import app.morphe.extension.music.patches.lyrics.derive.AiProtocolDetector;
 import app.morphe.extension.music.patches.lyrics.derive.LyricsAiEndpointConfig;
 import app.morphe.extension.music.patches.lyrics.derive.LyricsAiEndpointConfig.Endpoint;
 import app.morphe.extension.music.patches.lyrics.derive.LyricsAiEndpointConfig.Feature;
@@ -149,14 +153,20 @@ final class LyricsProviderConfigDialog {
                                    String promptLabelKey, String secondPromptLabelKey,
                                    Runnable onSaved, @Nullable Runnable onReset) {
         final Endpoint config = LyricsAiEndpointConfig.effective(feature);
+        final AiProtocol[] protocol = {config.protocol() == null
+                ? AiProtocol.OPENAI_COMPATIBLE : config.protocol()};
         final String[] effort = {config.reasoningEffort()};
         LinearLayout content = createContent(context);
-        // The URL row is added last so the preset it triggers can fill the boxes above.
+
+        // No protocol selector; protocol is hidden state updated by URL + probe detection.
+        // The URL row is added last so presets can fill boxes above it.
         EditText tokenInput = addInput(content,
                 "morphe_music_lyrics_ai_config_api_token_label",
                 config.apiToken(), true);
         final EditText[] urlBox = new EditText[1];
         final EditText[] modelBox = new EditText[1];
+        final View[] extraHeadersRow = new View[1];
+        final View[] extraBodyRow = new View[1];
         final EditText[] extraHeadersBox = new EditText[1];
         final EditText[] extraBodyBox = new EditText[1];
         modelBox[0] = addModelInput(content, config.model(),
@@ -167,23 +177,54 @@ final class LyricsProviderConfigDialog {
                                 modelBox[0].getText().toString().trim(),
                                 extraHeadersBox[0] == null ? "" : extraHeadersBox[0].getText().toString().trim(),
                                 extraBodyBox[0] == null ? "" : extraBodyBox[0].getText().toString().trim(),
-                                effort[0])));
+                                effort[0],
+                                protocol[0])));
         final EditText modelInput = modelBox[0];
-        extraHeadersBox[0] = addInput(content,
+
+        // Generic OpenAI-style extra headers/body are hidden and not applied for native protocols.
+        final EditText extraHeadersInput = addConditionalMultiLineInput(content,
                 "morphe_music_lyrics_ai_config_extra_headers_label",
-                config.extraHeaders(), false);
-        final EditText extraHeadersInput = extraHeadersBox[0];
-        makeMultiLine(extraHeadersInput, 2, 5);
-        setHint(extraHeadersInput, "morphe_music_lyrics_ai_config_extra_headers_hint");
-        extraBodyBox[0] = addInput(content,
+                config.extraHeaders(),
+                "morphe_music_lyrics_ai_config_extra_headers_hint",
+                extraHeadersRow, extraHeadersBox, 0);
+        final EditText extraBodyInput = addConditionalMultiLineInput(content,
                 "morphe_music_lyrics_ai_config_extra_body_label",
-                config.extraBody(), false);
-        final EditText extraBodyInput = extraBodyBox[0];
-        makeMultiLine(extraBodyInput, 2, 5);
-        setHint(extraBodyInput, "morphe_music_lyrics_ai_config_extra_body_hint");
+                config.extraBody(),
+                "morphe_music_lyrics_ai_config_extra_body_hint",
+                extraBodyRow, extraBodyBox, 0);
+
         urlBox[0] = addBaseUrlInput(content, config.baseUrl(),
+                () -> protocol[0],
                 preset -> applyPresetModel(preset, modelInput));
         final EditText urlInput = urlBox[0];
+
+        final Dialog[] dialogBox = new Dialog[1];
+        final Runnable[] refreshEffortBox = {() -> {}};
+
+        // Immediate UI switch when an explicit native OpenAI/Gemini/Claude URL is entered.
+        urlInput.addTextChangedListener(new TextWatcher() {
+            @Override
+            public void beforeTextChanged(CharSequence s, int start, int count, int after) {
+            }
+
+            @Override
+            public void onTextChanged(CharSequence s, int start, int before, int count) {
+            }
+
+            @Override
+            public void afterTextChanged(Editable s) {
+                AiProtocol detected = AiProtocolDetector.detectFromUrl(s.toString());
+                if (detected != null && detected != protocol[0]) {
+                    applyProtocol(detected, protocol, urlInput, modelInput,
+                            extraHeadersRow, extraBodyRow, dialogBox[0], false);
+                    refreshEffortBox[0].run();
+                }
+            }
+        });
+
+        applyProtocol(protocol[0], protocol, urlInput, modelInput,
+                extraHeadersRow, extraBodyRow, null, false);
+
         addTestButton(context, content, () -> {
             if (urlInput.getText().toString().trim().isEmpty()) {
                 Utils.showToastShort(str("morphe_music_lyrics_ai_config_status_invalid_url"));
@@ -193,41 +234,51 @@ final class LyricsProviderConfigDialog {
                 Utils.showToastShort(str("morphe_music_lyrics_ai_config_status_invalid"));
                 return;
             }
-            // Tests what is typed, so headers and body that are not saved yet are sent too.
+            // Tests what is typed, then auto-detects protocol and updates UI.
             testConnection(context, typedEndpoint(
-                    urlInput, tokenInput, modelInput, extraHeadersInput, extraBodyInput, effort[0]));
+                    urlInput, tokenInput, modelInput, extraHeadersInput, extraBodyInput,
+                    effort[0], protocol[0]), result -> {
+                if (result.error() == null) {
+                    applyProtocol(result.protocol(), protocol, urlInput, modelInput,
+                            extraHeadersRow, extraBodyRow, dialogBox[0], false);
+                    refreshEffortBox[0].run();
+                }
+            });
         });
-        final Runnable refreshEffort = addReasoningRow(content, config, effort);
+
+        refreshEffortBox[0] = addReasoningRow(content, typedEndpoint(
+                urlInput, tokenInput, modelInput, extraHeadersInput, extraBodyInput,
+                effort[0], protocol[0]), effort);
+        final Runnable refreshEffort = refreshEffortBox[0];
         final PromptField promptField = addPromptSection(content, prompt, promptLabelKey);
         final PromptField rubyPromptField = addPromptSection(content, secondPrompt, secondPromptLabelKey);
 
-        return createDialog(context,
-                ProcessingProviders.OPENAI_COMPATIBLE_LABEL,
+        dialogBox[0] = createDialog(context,
+                protocol[0].label,
                 content,
                 () -> {
                     final Endpoint typed = typedEndpoint(
-                            urlInput, tokenInput, modelInput, extraHeadersInput, extraBodyInput, effort[0]);
-                    // The dialog shows the slot of a feature that has one, so the edit goes there.
-                    if (LyricsAiEndpointConfig.saved(feature) != null) {
-                        LyricsAiEndpointConfig.save(feature, typed);
-                    } else {
-                        Settings.LYRICS_AI_EXTRA_BODY.save(typed.extraBody());
-                        Settings.LYRICS_AI_EXTRA_HEADERS.save(typed.extraHeaders());
-                        Settings.LYRICS_AI_BASE_URL.save(typed.baseUrl());
-                        Settings.LYRICS_AI_API_TOKEN.save(typed.apiToken());
-                        Settings.LYRICS_AI_MODEL.save(typed.model());
-                        Settings.LYRICS_AI_REASONING_EFFORT.save(typed.reasoningEffort());
-                    }
-                    promptField.save();
-                    rubyPromptField.save();
-                    onSaved.run();
+                            urlInput, tokenInput, modelInput, extraHeadersInput, extraBodyInput,
+                            effort[0], protocol[0]);
+                    saveAfterDetection(context, feature, typed, protocol,
+                            urlInput, modelInput, extraHeadersRow, extraBodyRow, dialogBox[0],
+                            refreshEffort, () -> {
+                                promptField.save();
+                                rubyPromptField.save();
+                                onSaved.run();
+                            }, false);
                 },
                 () -> {
-                    LyricsAiEndpointConfig.save(feature, typedEndpoint(
-                            urlInput, tokenInput, modelInput, extraHeadersInput, extraBodyInput, effort[0]));
-                    Utils.showToastShort(str("morphe_music_lyrics_ai_config_toast_slot_saved",
-                            featureLabel(feature)));
-                    onSaved.run();
+                    final Endpoint typed = typedEndpoint(
+                            urlInput, tokenInput, modelInput, extraHeadersInput, extraBodyInput,
+                            effort[0], protocol[0]);
+                    saveAfterDetection(context, feature, typed, protocol,
+                            urlInput, modelInput, extraHeadersRow, extraBodyRow, dialogBox[0],
+                            refreshEffort, () -> {
+                                Utils.showToastShort(str("morphe_music_lyrics_ai_config_toast_slot_saved",
+                                        featureLabel(feature)));
+                                onSaved.run();
+                            }, true);
                 },
                 () -> {
                     LyricsAiEndpointConfig.clear(feature);
@@ -237,6 +288,10 @@ final class LyricsProviderConfigDialog {
                     Settings.LYRICS_AI_REASONING_EFFORT.resetToDefault();
                     Settings.LYRICS_AI_EXTRA_BODY.resetToDefault();
                     Settings.LYRICS_AI_EXTRA_HEADERS.resetToDefault();
+                    Settings.LYRICS_AI_PROTOCOL.resetToDefault();
+                    protocol[0] = AiProtocol.OPENAI_COMPATIBLE;
+                    applyProtocol(protocol[0], protocol, urlInput, modelInput,
+                            extraHeadersRow, extraBodyRow, dialogBox[0], true);
                     effort[0] = "";
                     refreshEffort.run();
                     promptField.reset();
@@ -245,9 +300,9 @@ final class LyricsProviderConfigDialog {
                         onReset.run();
                     }
                 },
-                () -> !OpenAIClient.isValidExtraBody(
+                () -> protocol[0].supportsExtraBody && !OpenAIClient.isValidExtraBody(
                         extraBodyInput.getText().toString().trim()),
-                () -> !OpenAIClient.isValidExtraHeaders(
+                () -> protocol[0].supportsExtraHeaders && !OpenAIClient.isValidExtraHeaders(
                         extraHeadersInput.getText().toString().trim()),
                 () -> {
                     final String baseUrl = urlInput.getText().toString().trim();
@@ -255,18 +310,125 @@ final class LyricsProviderConfigDialog {
                             && !baseUrl.startsWith("http://")
                             && !baseUrl.startsWith("https://");
                 });
+        return dialogBox[0];
+    }
+
+    private static void saveAfterDetection(Activity context,
+                                           Feature feature,
+                                           Endpoint typed,
+                                           AiProtocol[] protocol,
+                                           EditText urlInput,
+                                           EditText modelInput,
+                                           View[] extraHeadersRow,
+                                           View[] extraBodyRow,
+                                           @Nullable Dialog dialog,
+                                           Runnable refreshEffort,
+                                           Runnable onSaved,
+                                           boolean saveToSlot) {
+        Utils.runOnBackgroundThread(() -> {
+            AiProtocolDetector.ValidationResult result = OpenAIClient.validateAndDetect(typed);
+            Utils.runOnMainThread(() -> {
+                if (result.error() != null) {
+                    showConnectionFailure(context, result.error());
+                    return;
+                }
+
+                applyProtocol(result.protocol(), protocol, urlInput, modelInput,
+                        extraHeadersRow, extraBodyRow, dialog, false);
+                Endpoint finalEndpoint = typed.withProtocol(result.protocol());
+
+                if (saveToSlot) {
+                    LyricsAiEndpointConfig.save(feature, finalEndpoint);
+                } else if (LyricsAiEndpointConfig.saved(feature) != null) {
+                    LyricsAiEndpointConfig.save(feature, finalEndpoint);
+                } else {
+                    Settings.LYRICS_AI_EXTRA_BODY.save(finalEndpoint.extraBody());
+                    Settings.LYRICS_AI_EXTRA_HEADERS.save(finalEndpoint.extraHeaders());
+                    Settings.LYRICS_AI_BASE_URL.save(finalEndpoint.baseUrl());
+                    Settings.LYRICS_AI_API_TOKEN.save(finalEndpoint.apiToken());
+                    Settings.LYRICS_AI_MODEL.save(finalEndpoint.model());
+                    Settings.LYRICS_AI_REASONING_EFFORT.save(finalEndpoint.reasoningEffort());
+                    Settings.LYRICS_AI_PROTOCOL.save(finalEndpoint.protocol().persistedId);
+                }
+
+                refreshEffort.run();
+                onSaved.run();
+            });
+        });
     }
 
     private static Endpoint typedEndpoint(EditText urlInput, EditText tokenInput, EditText modelInput,
                                           EditText extraHeadersInput, EditText extraBodyInput,
-                                          String effort) {
+                                          String effort, AiProtocol protocol) {
         return new Endpoint(
                 urlInput.getText().toString().trim(),
                 tokenInput.getText().toString().trim(),
                 modelInput.getText().toString().trim(),
                 extraHeadersInput.getText().toString().trim(),
                 extraBodyInput.getText().toString().trim(),
-                effort);
+                effort,
+                protocol == null ? AiProtocol.OPENAI_COMPATIBLE : protocol);
+    }
+
+    private static void applyProtocol(AiProtocol newProtocol,
+                                      AiProtocol[] protocol,
+                                      EditText urlInput,
+                                      EditText modelInput,
+                                      View[] extraHeadersRow,
+                                      View[] extraBodyRow,
+                                      @Nullable Dialog dialog,
+                                      boolean updateFields) {
+        final AiProtocol previous = protocol[0];
+        protocol[0] = newProtocol == null ? AiProtocol.OPENAI_COMPATIBLE : newProtocol;
+
+        if (updateFields) {
+            final String currentBaseUrl = urlInput.getText().toString().trim();
+            final String currentModel = modelInput.getText().toString().trim();
+            if (currentBaseUrl.isEmpty()
+                    || previous != null && currentBaseUrl.equals(previous.defaultBaseUrl)) {
+                urlInput.setText(protocol[0].defaultBaseUrl);
+            }
+            if (currentModel.isEmpty()
+                    || previous != null && currentModel.equals(previous.defaultModel)) {
+                modelInput.setText(protocol[0].defaultModel);
+            }
+        }
+
+        setVisible(extraHeadersRow, protocol[0].supportsExtraHeaders);
+        setVisible(extraBodyRow, protocol[0].supportsExtraBody);
+        if (dialog != null) {
+            dialog.setTitle(protocol[0].label);
+        }
+    }
+
+    private static void setVisible(View[] row, boolean visible) {
+        if (row != null && row[0] != null) {
+            row[0].setVisibility(visible ? View.VISIBLE : View.GONE);
+        }
+    }
+
+    private static EditText addConditionalMultiLineInput(LinearLayout section,
+                                                         String labelKey,
+                                                         String value,
+                                                         String hintKey,
+                                                         View[] rowBox,
+                                                         EditText[] inputBox,
+                                                         int index) {
+        final Context context = section.getContext();
+        final LinearLayout row = new LinearLayout(context);
+        row.setOrientation(LinearLayout.VERTICAL);
+        row.addView(createLabel(context, labelKey));
+        final EditText input = ThemedInput.create(context);
+        input.setText(value);
+        makeMultiLine(input, 2, 5);
+        setHint(input, hintKey);
+        row.addView(input, new LinearLayout.LayoutParams(
+                ViewGroup.LayoutParams.MATCH_PARENT, ViewGroup.LayoutParams.WRAP_CONTENT));
+        section.addView(row, new LinearLayout.LayoutParams(
+                ViewGroup.LayoutParams.MATCH_PARENT, ViewGroup.LayoutParams.WRAP_CONTENT));
+        rowBox[index] = row;
+        inputBox[index] = input;
+        return input;
     }
 
     private static String featureLabel(Feature feature) {
@@ -429,28 +591,34 @@ final class LyricsProviderConfigDialog {
         return content;
     }
 
-    private static void testConnection(Activity context, Endpoint config) {
+    private static void testConnection(Activity context, Endpoint config,
+                                       Consumer<AiProtocolDetector.ValidationResult> onDetected) {
         Utils.showToastShort(str("morphe_music_lyrics_ai_config_status_validating"));
         Utils.runOnBackgroundThread(() -> {
-            final String error = OpenAIClient.validationError(config);
+            final AiProtocolDetector.ValidationResult result = OpenAIClient.validateAndDetect(config);
             Utils.runOnMainThread(() -> {
-                if (error == null) {
+                onDetected.accept(result);
+                if (result.error() == null) {
                     Utils.showToastShort(str("morphe_music_lyrics_ai_config_status_connected",
-                            ProcessingProviders.OPENAI_COMPATIBLE_LABEL, config.model()));
+                            result.protocol().label, config.model()));
                     return;
                 }
-                // A dialog, because the reason often runs past the two lines a toast shows.
-                try {
-                    new CustomDialog.Builder(context)
-                            .setTitle(ProcessingProviders.OPENAI_COMPATIBLE_LABEL)
-                            .setMessage(str("morphe_music_lyrics_ai_config_status_failed_reason", error))
-                            .setOkButton()
-                            .show();
-                } catch (WindowManager.BadTokenException ex) {
-                    Logger.printException(() -> "Could not show the connection test result", ex);
-                }
+                showConnectionFailure(context, result.error());
             });
         });
+    }
+
+    private static void showConnectionFailure(Activity context, String error) {
+        // A dialog, because the reason often runs past the two lines a toast shows.
+        try {
+            new CustomDialog.Builder(context)
+                    .setTitle(ProcessingProviders.OPENAI_COMPATIBLE_LABEL)
+                    .setMessage(str("morphe_music_lyrics_ai_config_status_failed_reason", error))
+                    .setOkButton()
+                    .show();
+        } catch (WindowManager.BadTokenException ex) {
+            Logger.printException(() -> "Could not show the connection test result", ex);
+        }
     }
 
     /**
@@ -474,6 +642,7 @@ final class LyricsProviderConfigDialog {
 
     /** The endpoint box and its preset button, added at the top of the form. */
     private static EditText addBaseUrlInput(LinearLayout section, String value,
+                                           Supplier<AiProtocol> protocolSupplier,
                                            Consumer<ProcessingProviders.EndpointPreset> onPresetPicked) {
         final Context context = section.getContext();
         EditText input = ThemedInput.create(context);
@@ -482,6 +651,10 @@ final class LyricsProviderConfigDialog {
         Button presets = Glyph.DOWN.create(context);
         presets.setContentDescription(str("morphe_music_lyrics_ai_config_base_url_presets"));
         presets.setOnClickListener(v -> {
+            // Service presets are OpenAI-compatible URLs; native protocols need their own base URL.
+            if (protocolSupplier.get() != AiProtocol.OPENAI_COMPATIBLE) {
+                return;
+            }
             final List<ProcessingProviders.EndpointPreset> items =
                     new ArrayList<>(ProcessingProviders.ENDPOINT_PRESETS);
             items.sort(Comparator.comparing(ProcessingProviders.EndpointPreset::label,

@@ -45,6 +45,7 @@ import java.util.Objects;
 
 import androidx.annotation.Nullable;
 
+import app.morphe.extension.music.patches.lyrics.derive.AiProtocol;
 import app.morphe.extension.music.patches.lyrics.derive.LyricsAiEndpointConfig;
 import app.morphe.extension.music.patches.lyrics.derive.LyricsAiEndpointConfig.Feature;
 import app.morphe.extension.music.patches.lyrics.derive.ProcessingProviders;
@@ -188,14 +189,14 @@ public final class LyricsOrderedListPreference extends Preference {
             case TRANSLATION -> switch (id) {
                 case ProcessingProviders.EMBEDDED -> ProcessingProviders.EMBEDDED_LABEL;
                 case ProcessingProviders.GOOGLE -> ProcessingProviders.GOOGLE_LABEL;
-                case ProcessingProviders.OPENAI_COMPATIBLE -> ProcessingProviders.OPENAI_COMPATIBLE_LABEL;
+                case ProcessingProviders.OPENAI_COMPATIBLE -> openAiCompatibleLabel(kind());
                 case ProcessingProviders.DEEPL -> ProcessingProviders.DEEPL_LABEL;
                 default -> id;
             };
             case ROMANIZATION -> switch (id) {
                 case ProcessingProviders.EMBEDDED -> ProcessingProviders.EMBEDDED_LABEL;
                 case ProcessingProviders.GOOGLE -> ProcessingProviders.GOOGLE_LABEL;
-                case ProcessingProviders.OPENAI_COMPATIBLE -> ProcessingProviders.OPENAI_COMPATIBLE_LABEL;
+                case ProcessingProviders.OPENAI_COMPATIBLE -> openAiCompatibleLabel(kind());
                 default -> str("morphe_music_lyrics_romanization_provider_" + id);
             };
         };
@@ -203,6 +204,16 @@ public final class LyricsOrderedListPreference extends Preference {
         return opensSettingsDialog(id) ? label + " *" : label;
     }
 
+
+
+    /** Stable provider id `openai_compatible`; display follows the selected wire protocol. */
+    private static String openAiCompatibleLabel(Kind kind) {
+        final LyricsAiEndpointConfig.Endpoint endpoint =
+                LyricsAiEndpointConfig.effective(featureFor(kind));
+        final AiProtocol protocol = endpoint.protocol() == null
+                ? AiProtocol.OPENAI_COMPATIBLE : endpoint.protocol();
+        return protocol.label;
+    }
     private boolean isLyricsSource() {
         return kind() == Kind.SOURCE;
     }

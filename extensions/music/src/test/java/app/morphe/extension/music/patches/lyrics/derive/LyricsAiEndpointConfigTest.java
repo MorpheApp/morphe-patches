@@ -73,6 +73,19 @@ public class LyricsAiEndpointConfigTest {
     }
 
     @Test
+    public void oldSlotWithoutProtocolDefaultsToOpenAiCompatible() {
+        Settings.LYRICS_AI_ENDPOINT_SLOTS.save("{\"translation\":{"
+                + "\"baseUrl\":\"https://example.test/v1\","
+                + "\"apiToken\":\"key\","
+                + "\"model\":\"test-model\","
+                + "\"extraHeaders\":\"{}\","
+                + "\"extraBody\":\"{}\","
+                + "\"reasoningEffort\":\"high\"}}");
+        LyricsAiEndpointConfig.Endpoint saved = LyricsAiEndpointConfig.saved(Feature.TRANSLATION);
+        assertEquals(AiProtocol.OPENAI_COMPATIBLE, saved.protocol());
+    }
+
+    @Test
     public void malformedStoredSlotsFallBackToTheSharedEndpoint() {
         Settings.LYRICS_AI_ENDPOINT_SLOTS.save("{not json");
         assertNull(LyricsAiEndpointConfig.saved(Feature.SHARE));
