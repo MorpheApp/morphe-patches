@@ -13,6 +13,7 @@ import app.morphe.patcher.InstructionLocation.MatchAfterWithin
 import app.morphe.patcher.InstructionLocation.MatchFirst
 import app.morphe.patcher.OpcodesFilter
 import app.morphe.patcher.checkCast
+import app.morphe.patcher.fieldAccess
 import app.morphe.patcher.literal
 import app.morphe.patcher.methodCall
 import app.morphe.patcher.opcode
@@ -196,6 +197,43 @@ internal object ElementsImageTintFingerprint : Fingerprint(
         ),
         methodCall(
             smali = $$"Landroid/graphics/drawable/Drawable;->setColorFilter(ILandroid/graphics/PorterDuff$Mode;)V"
+        )
+    )
+)
+
+/**
+ * Shows the player controls, and sets the field that says they are showing to 1.
+ */
+internal object PlayerControlsShowFingerprint : Fingerprint(
+    classFingerprint = PlayerTopControlsInflateFingerprint,
+    accessFlags = listOf(AccessFlags.PUBLIC, AccessFlags.FINAL),
+    returnType = "V",
+    parameters = listOf("Z"),
+    filters = listOf(
+        literal(45675069L),
+        fieldAccess(opcode = Opcode.IGET, definingClass = "this", type = "I"),
+        literal(1, location = MatchAfterWithin(3)),
+        fieldAccess(
+            opcode = Opcode.IPUT,
+            definingClass = "this",
+            type = "I",
+            location = MatchAfterWithin(5)
+        )
+    )
+)
+
+/**
+ * Hides the player controls, the way they are hidden when they time out.
+ */
+internal object PlayerControlsHideFingerprint : Fingerprint(
+    classFingerprint = PlayerTopControlsInflateFingerprint,
+    accessFlags = listOf(AccessFlags.PUBLIC, AccessFlags.FINAL),
+    returnType = "V",
+    parameters = listOf(),
+    filters = listOf(
+        fieldAccess(
+            opcode = Opcode.IPUT,
+            reference = { PlayerControlsShowFingerprint.instructionMatches.last().fieldReference }
         )
     )
 )
