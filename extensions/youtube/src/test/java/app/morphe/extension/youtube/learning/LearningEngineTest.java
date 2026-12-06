@@ -207,7 +207,9 @@ public class LearningEngineTest {
             final String first = lines[i].split("\t")[0];
             final boolean known = first.equals("n") || first.equals("s") || first.equals("v")
                     || first.equals("x") || first.equals("d")
-                    || first.startsWith("t:") || first.startsWith("c:");
+                    || first.startsWith("t:") || first.startsWith("c:")
+                    // Time bucket entries are written as b<bucket><prefix>, for example b2t:word.
+                    || first.matches("b[0-7][tc]:.+");
             assertTrue("Unexpected profile record: " + lines[i], known);
         }
     }
