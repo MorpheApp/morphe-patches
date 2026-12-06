@@ -12,7 +12,9 @@ import static app.morphe.extension.shared.StringRef.str;
 import android.app.Activity;
 import android.app.Dialog;
 import android.content.Context;
+import android.text.Editable;
 import android.text.InputType;
+import android.text.TextWatcher;
 import android.util.TypedValue;
 import android.view.Gravity;
 import android.view.View;
@@ -30,20 +32,21 @@ import java.util.ArrayList;
 import java.util.Collections;
 import java.util.Comparator;
 import java.util.List;
+import java.util.Locale;
 import java.util.concurrent.ExecutorService;
 import java.util.concurrent.Executors;
 import java.util.function.Consumer;
 import java.util.function.Supplier;
 
-import app.morphe.extension.music.patches.lyrics.derive.ProcessingProviders;
 import app.morphe.extension.music.patches.lyrics.derive.OpenAIClient;
+import app.morphe.extension.music.patches.lyrics.derive.ProcessingProviders;
 import app.morphe.extension.music.settings.Settings;
 import app.morphe.extension.shared.Logger;
-import app.morphe.extension.shared.settings.StringSetting;
 import app.morphe.extension.shared.Utils;
+import app.morphe.extension.shared.settings.StringSetting;
 import app.morphe.extension.shared.settings.preference.CustomDialogListPreference;
-import app.morphe.extension.shared.translation.DeepLClient;
 import app.morphe.extension.shared.theme.ThemeUtils;
+import app.morphe.extension.shared.translation.DeepLClient;
 import app.morphe.extension.shared.ui.CustomDialog;
 import app.morphe.extension.shared.ui.Dim;
 
@@ -73,7 +76,8 @@ final class LyricsProviderConfigDialog {
         final Dialog dialog;
         try {
             dialog = switch (provider) {
-                case ProcessingProviders.OPENAI_COMPATIBLE -> compatibleDialog(context, prompt, rubyPrompt, onSaved, onSaved);
+                case ProcessingProviders.OPENAI_COMPATIBLE ->
+                        compatibleDialog(context, prompt, rubyPrompt, onSaved, onSaved);
                 case ProcessingProviders.DEEPL -> deepLDialog(context, onSaved);
                 default -> null;
             };
@@ -142,6 +146,9 @@ final class LyricsProviderConfigDialog {
                                    @Nullable StringSetting secondPrompt,
                                    String promptLabelKey, String secondPromptLabelKey,
                                    Runnable onSaved, @Nullable Runnable onReset) {
+        final String[] selectedEffort = { Settings.LYRICS_AI_REASONING_EFFORT.get() };
+        final String[][] endpointEfforts = { new String[0] };
+
         LinearLayout content = createContent(context);
         // The URL row is added last so the preset it triggers can fill the boxes above.
         EditText tokenInput = addInput(content,
@@ -165,6 +172,7 @@ final class LyricsProviderConfigDialog {
         urlBox[0] = addBaseUrlInput(content, Settings.LYRICS_AI_BASE_URL.get(),
                 preset -> applyPresetModel(preset, modelInput));
         final EditText urlInput = urlBox[0];
+
         addTestButton(context, content, () -> {
             final String url = urlInput.getText().toString().trim();
             if (url.isEmpty()) {
@@ -176,13 +184,33 @@ final class LyricsProviderConfigDialog {
                 Utils.showToastShort(str("morphe_music_lyrics_ai_config_status_invalid"));
                 return;
             }
-            // Tests what is typed, so headers and body that are not saved yet are sent too.
             final String token = tokenInput.getText().toString().trim();
             final String extraHeaders = extraHeadersInput.getText().toString().trim();
             final String extraBody = extraBodyInput.getText().toString().trim();
-            testConnection(context, url, token, model, extraHeaders, extraBody);
+            testConnection(context, url, token, model, extraHeaders, extraBody, selectedEffort[0]);
         });
-        addReasoningRow(content);
+
+        final TextView reasoningValue = addReasoningRow(
+                context, content, modelInput, selectedEffort, endpointEfforts);
+
+        Utils.runOnBackgroundThread(() -> endpointEfforts[0] = OpenAIClient.fetchReasoningEfforts(
+                Settings.LYRICS_AI_BASE_URL.get(),
+                Settings.LYRICS_AI_API_TOKEN.get(),
+                Settings.LYRICS_AI_MODEL.get()));
+
+        modelInput.addTextChangedListener(new TextWatcher() {
+            @Override public void beforeTextChanged(CharSequence s, int start, int count, int after) {}
+            @Override public void onTextChanged(CharSequence s, int start, int before, int count) {}
+            @Override public void afterTextChanged(Editable s) {
+                String typedModel = s.toString().trim();
+                if ("xhigh".equalsIgnoreCase(selectedEffort[0])
+                        && !OpenAIClient.supportsExtraHigh(typedModel, endpointEfforts[0])) {
+                    selectedEffort[0] = "high";
+                    reasoningValue.setText(reasoningEffortLabel("high"));
+                }
+            }
+        });
+
         final PromptField promptField = addPromptSection(content, prompt, promptLabelKey);
         final PromptField rubyPromptField = addPromptSection(content, secondPrompt, secondPromptLabelKey);
 
@@ -197,6 +225,7 @@ final class LyricsProviderConfigDialog {
                     Settings.LYRICS_AI_BASE_URL.save(urlInput.getText().toString().trim());
                     Settings.LYRICS_AI_API_TOKEN.save(tokenInput.getText().toString().trim());
                     Settings.LYRICS_AI_MODEL.save(modelInput.getText().toString().trim());
+                    Settings.LYRICS_AI_REASONING_EFFORT.save(selectedEffort[0]);
                     promptField.save();
                     rubyPromptField.save();
                     onSaved.run();
@@ -205,6 +234,7 @@ final class LyricsProviderConfigDialog {
                     Settings.LYRICS_AI_BASE_URL.resetToDefault();
                     Settings.LYRICS_AI_API_TOKEN.resetToDefault();
                     Settings.LYRICS_AI_MODEL.resetToDefault();
+                    Settings.LYRICS_AI_REASONING_EFFORT.resetToDefault();
                     Settings.LYRICS_AI_EXTRA_BODY.resetToDefault();
                     Settings.LYRICS_AI_EXTRA_HEADERS.resetToDefault();
                     promptField.reset();
@@ -255,36 +285,32 @@ final class LyricsProviderConfigDialog {
                 () -> keyInput.getText().toString().trim().isEmpty());
     }
 
-    /**
-     * The prompt box and the setting behind it; a no-op customDialog when the service takes no prompt.
-     */
-        private record PromptField(@Nullable StringSetting setting, @Nullable EditText input) {
+    private record PromptField(@Nullable StringSetting setting, @Nullable EditText input) {
 
         void save() {
-                if (setting == null || input == null) {
-                    return;
-                }
-                final String text = input.getText().toString().trim();
-                if (text.isEmpty()) {
-                    setting.resetToDefault();
-                } else {
-                    setting.save(text);
-                }
-                input.setText(setting.get());
+            if (setting == null || input == null) {
+                return;
             }
-
-            void reset() {
-                if (setting == null) {
-                    return;
-                }
+            final String text = input.getText().toString().trim();
+            if (text.isEmpty()) {
                 setting.resetToDefault();
-                if (input != null) {
-                    input.setText(setting.get());
-                }
+            } else {
+                setting.save(text);
             }
+            input.setText(setting.get());
         }
 
-    /** The prompt box for a list whose service reads one; null for both members otherwise. */
+        void reset() {
+            if (setting == null) {
+                return;
+            }
+            setting.resetToDefault();
+            if (input != null) {
+                input.setText(setting.get());
+            }
+        }
+    }
+
     private static PromptField addPromptSection(LinearLayout content,
                                                 @Nullable StringSetting prompt,
                                                 String labelKey) {
@@ -358,18 +384,17 @@ final class LyricsProviderConfigDialog {
     }
 
     private static void testConnection(Activity context, String url, String token, String model,
-                                       String extraHeaders, String extraBody) {
+                                       String extraHeaders, String extraBody, String effort) {
         Utils.showToastShort(str("morphe_music_lyrics_ai_config_status_validating"));
         Utils.runOnBackgroundThread(() -> {
             final String error = OpenAIClient.validationError(
-                    url, token, model, extraHeaders, extraBody);
+                    url, token, model, extraHeaders, extraBody, effort);
             Utils.runOnMainThread(() -> {
                 if (error == null) {
                     Utils.showToastShort(str("morphe_music_lyrics_ai_config_status_connected",
                             ProcessingProviders.OPENAI_COMPATIBLE_LABEL, model));
                     return;
                 }
-                // A dialog, because the reason often runs past the two lines a toast shows.
                 try {
                     new CustomDialog.Builder(context)
                             .setTitle(ProcessingProviders.OPENAI_COMPATIBLE_LABEL)
@@ -383,10 +408,6 @@ final class LyricsProviderConfigDialog {
         });
     }
 
-    /**
-     * Most presets name no model. Picking one of those keeps a model the user typed, and only
-     * clears a model that came from another preset, since that model belongs to another service.
-     */
     private static void applyPresetModel(ProcessingProviders.EndpointPreset preset, EditText modelInput) {
         final String presetModel = preset.model();
         if (!presetModel.isEmpty()) {
@@ -402,9 +423,8 @@ final class LyricsProviderConfigDialog {
         }
     }
 
-    /** The endpoint box and its preset button, added at the top of the form. */
     private static EditText addBaseUrlInput(LinearLayout section, String value,
-                                           Consumer<ProcessingProviders.EndpointPreset> onPresetPicked) {
+                                            Consumer<ProcessingProviders.EndpointPreset> onPresetPicked) {
         final Context context = section.getContext();
         EditText input = ThemedInput.create(context);
         input.setText(value);
@@ -441,18 +461,20 @@ final class LyricsProviderConfigDialog {
     }
 
     /**
-     * The reasoning effort sent with each request. Which levels exist belongs to the endpoint, so the
-     * row stays hidden until it has asked: an endpoint that names no levels takes no effort from us,
-     * and showing a fixed list would offer choices the model cannot honor.
+     * Always-visible Reasoning Effort selector for OpenAI-compatible endpoints.
+     * Extra High is greyed out and non-clickable for models that do not support it.
      */
-    private static void addReasoningRow(LinearLayout section) {
+    private static TextView addReasoningRow(Activity activity, LinearLayout section,
+                                            EditText modelInput, String[] selectedEffort,
+                                            String[][] endpointEfforts) {
         final Context context = section.getContext();
         final int fg = ThemeUtils.getAppForegroundColor();
+
         LinearLayout row = new LinearLayout(context);
         row.setOrientation(LinearLayout.HORIZONTAL);
         row.setGravity(Gravity.CENTER_VERTICAL);
         row.setPadding(Dim.dp12, Dim.dp10, Dim.dp12, Dim.dp10);
-        row.setVisibility(View.GONE);
+        row.setBackground(CustomDialog.createRoundedBackground(10, ThemeUtils.getEditTextBackground()));
 
         TextView label = new TextView(context);
         label.setText(str("morphe_music_lyrics_ai_config_reasoning_effort"));
@@ -463,8 +485,8 @@ final class LyricsProviderConfigDialog {
 
         TextView value = new TextView(context);
         value.setTextSize(TypedValue.COMPLEX_UNIT_SP, 14);
-        value.setTextColor(fg & 0xAAFFFFFF);
-        value.setText(reasoningEffortLabel(Settings.LYRICS_AI_REASONING_EFFORT.get()));
+        value.setTextColor((0xAA << 24) | (fg & 0x00FFFFFF));
+        value.setText(reasoningEffortLabel(selectedEffort[0]));
         row.addView(value, new LinearLayout.LayoutParams(
                 ViewGroup.LayoutParams.WRAP_CONTENT, ViewGroup.LayoutParams.WRAP_CONTENT));
 
@@ -473,38 +495,91 @@ final class LyricsProviderConfigDialog {
         params.topMargin = Dim.dp16;
         section.addView(row, params);
 
-        Utils.runOnBackgroundThread(() -> {
-            final String[] supported = OpenAIClient.fetchReasoningEfforts(
-                    Settings.LYRICS_AI_BASE_URL.get(), Settings.LYRICS_AI_API_TOKEN.get(),
-                    Settings.LYRICS_AI_MODEL.get());
-            if (supported.length == 0) {
-                return;
-            }
-            final String[] efforts = new String[supported.length + 1];
-            efforts[0] = "";
-            System.arraycopy(supported, 0, efforts, 1, supported.length);
-            Utils.runOnMainThread(() -> {
-                final CharSequence[] labels = new CharSequence[efforts.length];
-                for (int i = 0; i < efforts.length; i++) {
-                    labels[i] = reasoningEffortLabel(efforts[i]);
-                }
-                row.setVisibility(View.VISIBLE);
-                row.setOnClickListener(v -> CustomDialogListPreference.createListDialog(context,
-                        str("morphe_music_lyrics_ai_config_reasoning_effort"), labels, efforts,
-                        Settings.LYRICS_AI_REASONING_EFFORT.get(), index -> {
-                            final String chosen = efforts[index];
-                            Settings.LYRICS_AI_REASONING_EFFORT.save(chosen);
-                            value.setText(reasoningEffortLabel(chosen));
-                        }).show());
-            });
-        });
+        row.setOnClickListener(v -> showReasoningPickerDialog(
+                activity, modelInput.getText().toString().trim(),
+                selectedEffort[0], endpointEfforts[0],
+                chosen -> {
+                    selectedEffort[0] = chosen;
+                    value.setText(reasoningEffortLabel(chosen));
+                }));
+
+        return value;
     }
 
-    private static String reasoningEffortLabel(String effort) {
-        if (effort.isEmpty()) {
+    private static void showReasoningPickerDialog(Activity context, String currentModel,
+                                                String currentEffort, String[] endpointEfforts,
+                                                Consumer<String> onSelected) {
+        final String[] values = {"", "low", "medium", "high", "xhigh"};
+        final boolean extraHighSupported =
+                OpenAIClient.supportsExtraHigh(currentModel, endpointEfforts);
+
+        final int fg = ThemeUtils.getAppForegroundColor();
+        LinearLayout list = new LinearLayout(context);
+        list.setOrientation(LinearLayout.VERTICAL);
+
+        final CustomDialog[] pickerRef = new CustomDialog[1];
+        for (String val : values) {
+            final boolean isXHigh = "xhigh".equals(val);
+            final boolean enabled = !isXHigh || extraHighSupported;
+            final boolean selected = val.equalsIgnoreCase(currentEffort == null ? "" : currentEffort);
+
+            LinearLayout itemRow = new LinearLayout(context);
+            itemRow.setOrientation(LinearLayout.HORIZONTAL);
+            itemRow.setGravity(Gravity.CENTER_VERTICAL);
+            itemRow.setPadding(Dim.dp12, Dim.dp12, Dim.dp12, Dim.dp12);
+
+            TextView title = new TextView(context);
+            title.setText(reasoningEffortLabel(val));
+            title.setTextSize(TypedValue.COMPLEX_UNIT_SP, 15);
+            title.setTextColor(fg);
+            if (!enabled) {
+                title.setAlpha(0.38f);
+            }
+            itemRow.addView(title, new LinearLayout.LayoutParams(
+                    0, ViewGroup.LayoutParams.WRAP_CONTENT, 1f));
+
+            TextView badge = new TextView(context);
+            badge.setTextSize(TypedValue.COMPLEX_UNIT_SP, 14);
+            badge.setTextColor(fg);
+            if (!enabled) {
+                badge.setText("Unavailable");
+                badge.setTextSize(TypedValue.COMPLEX_UNIT_SP, 12);
+                badge.setAlpha(0.38f);
+            } else if (selected) {
+                badge.setText("✓");
+            }
+            itemRow.addView(badge, new LinearLayout.LayoutParams(
+                    ViewGroup.LayoutParams.WRAP_CONTENT, ViewGroup.LayoutParams.WRAP_CONTENT));
+
+            itemRow.setEnabled(enabled);
+            itemRow.setClickable(enabled);
+            if (enabled) {
+                itemRow.setOnClickListener(v -> {
+                    onSelected.accept(val);
+                    if (pickerRef[0] != null) {
+                        pickerRef[0].dismiss();
+                    }
+                });
+            }
+            list.addView(itemRow);
+        }
+
+        pickerRef[0] = new CustomDialog.Builder(context)
+                .setTitle(str("morphe_music_lyrics_ai_config_reasoning_effort"))
+                .addContent(list)
+                .setCancelButton()
+                .show();
+    }
+
+    private static String reasoningEffortLabel(@Nullable String effort) {
+        if (effort == null || effort.trim().isEmpty()) {
             return str("morphe_music_lyrics_ai_config_reasoning_effort_default");
         }
-        return Character.toUpperCase(effort.charAt(0)) + effort.substring(1);
+        String e = effort.trim().toLowerCase(Locale.ROOT);
+        if ("xhigh".equals(e)) {
+            return "Extra High";
+        }
+        return Character.toUpperCase(e.charAt(0)) + e.substring(1);
     }
 
     static TextView createLabel(Context context, String textKey) {
@@ -520,14 +595,10 @@ final class LyricsProviderConfigDialog {
         return label;
     }
 
-    /** A triangle reads as play for the action button and as a menu for the two drop-downs. */
     private enum Glyph {
-        /** Filled, laid out along the line height so it reads like the app's own play icon. */
         PLAY('▶', 11),
-        /** A small open arrow in the line's upper half, where a drop-down arrow sits. */
         DOWN('▾', 13);
 
-        /** Circles, so they read as icon buttons rather than as one-letter labels. */
         private static final int SIZE_DP = 36;
 
         final char character;
@@ -581,13 +652,11 @@ final class LyricsProviderConfigDialog {
         input.setVerticalScrollBarEnabled(true);
     }
 
-    /** A hint defaults to a fixed gray the dark theme leaves unreadable, so it follows the app. */
     static void setHint(EditText input, String hintKey) {
         input.setHint(str(hintKey));
         input.setHintTextColor((0x99 << 24) | (ThemeUtils.getAppForegroundColor() & 0x00FFFFFF));
     }
 
-    /** A model name input with a button that lists the models the provider offers. */
     static EditText addModelInput(LinearLayout section, String value,
                                   Supplier<List<String>> fetchModels) {
         final Context context = section.getContext();
