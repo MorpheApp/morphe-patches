@@ -1183,6 +1183,12 @@ To keep it working during background playback, set the battery usage of YouTube 
     <!-- Name of the share target in the system share sheet. -->
     <string name="morphe_music_open_music_links_share_label">Play on YouTube Music</string>
     <string name="morphe_music_open_music_links_searching">Searching YouTube Music</string>
+    <!-- Number of songs of the playlist, which are all played. -->
+    <string name="morphe_music_open_music_links_playlist_songs">Songs in the playlist: %d</string>
+    <!-- Shown when the queue opens with the first songs of the playlist, while the others are still searched. -->
+    <string name="morphe_music_open_music_links_playlist_loading">Loading the other songs of the playlist…</string>
+    <!-- Number of playlist songs found on YouTube Music and added to the queue, out of all songs. -->
+    <string name="morphe_music_open_music_links_playlist_loaded">Playlist loaded: %1$d of %2$d songs found</string>
     <string name="morphe_music_open_music_links_not_found">Not found on YouTube Music</string>
     <string name="morphe_music_open_music_links_no_link">No Spotify, Apple Music or Deezer link found</string>
     <string name="morphe_music_background_audio_video_search_title">Search in the background</string>

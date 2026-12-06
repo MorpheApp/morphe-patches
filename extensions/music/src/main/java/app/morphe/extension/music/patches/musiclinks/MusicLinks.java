@@ -13,6 +13,7 @@ import static app.morphe.extension.music.shared.WebRequests.ARTISTS_FILTER;
 import static app.morphe.extension.music.shared.WebRequests.SONGS_FILTER;
 import static app.morphe.extension.music.shared.WebRequests.collectRenderers;
 import static app.morphe.extension.music.shared.WebRequests.requestWebRemix;
+import static app.morphe.extension.shared.StringRef.str;
 
 import android.app.SearchManager;
 import android.content.Intent;
@@ -28,17 +29,25 @@ import java.net.HttpURLConnection;
 import java.net.URL;
 import java.util.ArrayList;
 import java.util.List;
+import java.util.concurrent.Callable;
+import java.util.concurrent.ExecutorService;
+import java.util.concurrent.Executors;
+import java.util.concurrent.Future;
+import java.util.concurrent.atomic.AtomicInteger;
 import java.util.regex.Matcher;
 import java.util.regex.Pattern;
 
 import app.morphe.extension.shared.Logger;
+import app.morphe.extension.shared.Utils;
 import app.morphe.extension.shared.requests.Requester;
 
 /**
- * Finds the YouTube Music song, album or artist of a Spotify, Apple Music or Deezer link.
+ * Finds the YouTube Music song, album or artist of a Spotify, Apple Music or Deezer link, or the
+ * songs of a playlist link.
  * <p>
  * The class of each service reads the type, title and artist of its links. The title and artist
- * are then searched on YouTube Music, and the top result is the match.
+ * are then searched on YouTube Music, and the top result is the match. The songs of a playlist
+ * are each searched as a song, and play as the queue.
  */
 final class MusicLinks {
 
@@ -58,6 +67,21 @@ final class MusicLinks {
     private static final int READ_TIMEOUT_MILLISECONDS = 8_000;
 
     /**
+     * The app loads the songs of a playlist in the queue 25 at a time, and a temporary YouTube
+     * playlist holds 50 videos at most. Temporary playlists of 25 songs are each loaded at once, so
+     * the songs added to the queue after one can't come before some of it.
+     */
+    private static final int QUEUE_PART_SIZE = 25;
+    /** Each part added to the queue is loaded before the next one is added, to keep their order. */
+    private static final long MILLISECONDS_BETWEEN_QUEUE_PARTS = 2_000;
+    /** The songs after the first ones are added to the queue later, up to this many in all. */
+    private static final int MAX_PLAYLIST_SONGS = 500;
+    /** A request that fails, such as with a timeout, is tried again once after this delay. */
+    private static final long MILLISECONDS_BEFORE_RETRY = 1_000;
+    /** Searches run at the same time for the songs of a playlist. */
+    private static final int PLAYLIST_SEARCH_THREADS = 16;
+
+    /**
      * Type of a link, and how to find it in YouTube Music.
      */
     enum ItemType {
@@ -66,7 +90,13 @@ final class MusicLinks {
         ALBUM("album", ALBUMS_FILTER, "watchPlaylistEndpoint", "playlistId",
                 "https://music.youtube.com/playlist?list="),
         ARTIST("artist", ARTISTS_FILTER, "browseEndpoint", "browseId",
-                "https://music.youtube.com/channel/");
+                "https://music.youtube.com/channel/"),
+        /**
+         * Each song is searched as a track. YouTube redirects the link of the videos found to the
+         * first one, in a temporary playlist of all of them.
+         */
+        PLAYLIST("playlist", SONGS_FILTER, "playlistItemData", "videoId",
+                "https://www.youtube.com/watch_videos?video_ids=");
 
         /** Path segment of the link. */
         final String path;
@@ -95,14 +125,50 @@ final class MusicLinks {
 
     /**
      * Type of a link, and what to search in YouTube Music to find it.
+     *
+     * @param queries One search, or one for each song of a playlist.
      */
-    record Item(ItemType type, String query) {
+    record Item(ItemType type, List<String> queries) {
+        static Item of(ItemType type, String title, @Nullable String artist) {
+            return new Item(type, List.of(query(title, artist)));
+        }
+
         /**
          * @param artist Artist of a track or an album, searched together with the title.
          */
-        static Item of(ItemType type, String title, @Nullable String artist) {
-            return new Item(type, artist == null || artist.isEmpty() ? title : title + " " + artist);
+        static String query(String title, @Nullable String artist) {
+            return artist == null || artist.isEmpty() ? title : title + " " + artist;
         }
+    }
+
+    /**
+     * What opens a link in YouTube Music.
+     *
+     * @param intent     Opens the song, album or artist, or plays the first songs of a playlist.
+     * @param laterSongs Searches of the other songs of a playlist, which are added to the queue once
+     *                   it is opened with {@link #addToQueueLater}.
+     * @param songsFound First songs of a playlist that were found and play first.
+     * @param songs      Songs of a playlist, the first ones and the later ones.
+     */
+    record Target(Intent intent, List<String> laterSongs, int songsFound, int songs) {
+        Target(Intent intent) {
+            this(intent, List.of(), 0, 0);
+        }
+    }
+
+    /**
+     * Progress of the search for the songs of a playlist.
+     */
+    interface PlaylistProgress {
+        /**
+         * Called before the first search, then on a search thread after each song. Only the first
+         * songs are searched before the queue opens, the others are searched afterwards.
+         *
+         * @param searched Songs searched so far.
+         * @param searches Songs searched before the queue opens.
+         * @param songs    Songs of the playlist.
+         */
+        void onSongSearched(int searched, int searches, int songs);
     }
 
     private MusicLinks() {
@@ -126,36 +192,57 @@ final class MusicLinks {
     }
 
     /**
-     * @return Intent that opens the matching song, album or artist in YouTube Music, or that plays the
-     *         top search result if the search finds nothing. Null if the link is not a song, an album
-     *         or an artist.
+     * @return Target that opens the matching song, album or artist in YouTube Music, or that plays the
+     *         top search result if the search finds nothing. Null if the link is not a song, an album,
+     *         an artist or a playlist, or if no song of the playlist is found.
      */
     @Nullable
-    static Intent findInYouTubeMusic(String link) throws Exception {
-        Item item = SpotifyLinks.read(link);
-        if (item == null) item = AppleMusicLinks.read(link);
-        if (item == null) item = DeezerLinks.read(link);
+    static Target findInYouTubeMusic(String link, PlaylistProgress progress) throws Exception {
+        Item item = retryOnce(() -> readItem(link));
         if (item == null) return null;
 
         ItemType type = item.type();
-        String query = item.query();
-        String youTubeMusicUrl = search(query, type);
-        if (youTubeMusicUrl != null) {
-            return new Intent(Intent.ACTION_VIEW, Uri.parse(youTubeMusicUrl));
+        if (type == ItemType.PLAYLIST) return findSongs(item.queries(), progress);
+
+        String query = item.queries().get(0);
+        String id = search(query, type);
+        if (id != null) {
+            return new Target(new Intent(Intent.ACTION_VIEW, Uri.parse(type.youTubeMusicUrl + id)));
         }
 
         // The app plays the top result of its own search.
         Intent playFromSearch = new Intent(MediaStore.INTENT_ACTION_MEDIA_PLAY_FROM_SEARCH);
         playFromSearch.putExtra(SearchManager.QUERY, query);
-        return playFromSearch;
+        return new Target(playFromSearch);
+    }
+
+    @Nullable
+    private static Item readItem(String link) throws Exception {
+        Item item = SpotifyLinks.read(link);
+        if (item == null) item = AppleMusicLinks.read(link);
+        if (item == null) item = DeezerLinks.read(link);
+        return item;
     }
 
     /**
-     * Follows a link and its redirects to a song, album or artist link.
+     * @return Result of the request, which is tried again once if it fails.
+     */
+    private static <T> T retryOnce(Callable<T> request) throws Exception {
+        try {
+            return request.call();
+        } catch (Exception ex) {
+            Logger.printInfo(() -> "Request failed, trying again", ex);
+            Thread.sleep(MILLISECONDS_BEFORE_RETRY);
+            return request.call();
+        }
+    }
+
+    /**
+     * Follows a link and its redirects to a song, album, artist or playlist link.
      *
-     * @param itemLink Song, album or artist link of the service.
-     * @param siteLink Any page of the service. One that is not an item, such as a playlist, is not
-     *                 loaded, as the tracks listed on its page are not what the link is for.
+     * @param itemLink Song, album, artist or playlist link of the service.
+     * @param siteLink Any page of the service. One that is not an item, such as a podcast, is not
+     *                 loaded, as what its page lists is not what the link is for.
      * @return Match of {@code itemLink}, or null if the link leads elsewhere.
      */
     @Nullable
@@ -184,14 +271,109 @@ final class MusicLinks {
     }
 
     /**
-     * @return YouTube Music link of the top result, or null if there is none.
+     * @return Target that plays the first songs found, in this order, as the queue of YouTube Music,
+     *         with the other songs to add to the queue later. Null if none of the first songs is found.
+     */
+    @Nullable
+    private static Target findSongs(List<String> queries, PlaylistProgress progress) throws Exception {
+        if (queries.isEmpty()) return null;
+
+        List<String> songs = queries.subList(0, Math.min(queries.size(), MAX_PLAYLIST_SONGS));
+        List<String> firstSongs = songs.subList(0, Math.min(songs.size(), QUEUE_PART_SIZE));
+        List<String> ids = searchAll(firstSongs, progress, songs.size());
+        if (ids.isEmpty()) return null;
+
+        // The YouTube Music link of the playlist is the same on its own host.
+        Uri queue = Uri.parse(createTemporaryPlaylist(ids)).buildUpon().authority("music.youtube.com").build();
+        return new Target(new Intent(Intent.ACTION_VIEW, queue),
+                songs.subList(firstSongs.size(), songs.size()), ids.size(), songs.size());
+    }
+
+    /**
+     * Searches the later songs of a playlist and adds them to the queue that is about to be opened.
+     * Toasts tell that the songs are being added, and when they all are. Called on the main thread,
+     * right before the queue is opened.
+     */
+    static void addToQueueLater(Target target) {
+        List<String> songs = target.laterSongs();
+        if (songs.isEmpty()) return;
+
+        int queue = MusicLinksQueue.openQueue();
+        Utils.showToastShort(str("morphe_music_open_music_links_playlist_loading"));
+        Utils.runOnBackgroundThread(() -> addToQueue(target, queue));
+    }
+
+    private static void addToQueue(Target target, int queue) {
+        try {
+            List<String> songs = target.laterSongs();
+            List<String> ids = searchAll(songs, (searched, searches, all) -> {}, songs.size());
+            for (int start = 0; start < ids.size(); start += QUEUE_PART_SIZE) {
+                if (start > 0) Thread.sleep(MILLISECONDS_BETWEEN_QUEUE_PARTS);
+                List<String> part = ids.subList(start, Math.min(ids.size(), start + QUEUE_PART_SIZE));
+                String playlistId = Uri.parse(createTemporaryPlaylist(part)).getQueryParameter("list");
+                if (playlistId == null || !MusicLinksQueue.addPlaylist(playlistId, queue)) return;
+            }
+            Utils.showToastShort(str("morphe_music_open_music_links_playlist_loaded",
+                    target.songsFound() + ids.size(), target.songs()));
+        } catch (Exception ex) {
+            Logger.printInfo(() -> "Could not add the other songs to the queue", ex);
+        }
+    }
+
+    /**
+     * @return IDs of the songs found, in the order of the searches.
+     */
+    private static List<String> searchAll(List<String> queries, PlaylistProgress progress, int songs)
+            throws Exception {
+        progress.onSongSearched(0, queries.size(), songs);
+
+        List<String> ids = new ArrayList<>();
+        AtomicInteger searched = new AtomicInteger();
+        ExecutorService executor = Executors.newFixedThreadPool(PLAYLIST_SEARCH_THREADS);
+        try {
+            List<Future<String>> searches = new ArrayList<>();
+            for (String query : queries) {
+                searches.add(executor.submit(() -> {
+                    String id = search(query, ItemType.PLAYLIST);
+                    progress.onSongSearched(searched.incrementAndGet(), queries.size(), songs);
+                    return id;
+                }));
+            }
+            for (Future<String> search : searches) {
+                String id = search.get();
+                if (id != null) ids.add(id);
+            }
+        } finally {
+            executor.shutdownNow();
+        }
+        return ids;
+    }
+
+    /**
+     * @return Link of the first video, in a temporary playlist of all the videos.
+     */
+    private static String createTemporaryPlaylist(List<String> ids) throws Exception {
+        String url = ItemType.PLAYLIST.youTubeMusicUrl + String.join(",", ids);
+        return retryOnce(() -> {
+            HttpURLConnection connection = openConnection(url);
+            connection.setInstanceFollowRedirects(false);
+            String location = connection.getHeaderField("Location");
+            connection.disconnect();
+            if (location == null) throw new IOException("No temporary playlist for: " + ids);
+            return location;
+        });
+    }
+
+    /**
+     * @return ID of the top result, or null if there is none.
      */
     @Nullable
     private static String search(String query, ItemType type) {
         try {
-            JSONObject results = requestWebRemix(SEARCH_URL, new JSONObject()
+            JSONObject request = new JSONObject()
                     .put("query", query)
-                    .put("params", type.searchFilter));
+                    .put("params", type.searchFilter);
+            JSONObject results = retryOnce(() -> requestWebRemix(SEARCH_URL, request));
             List<JSONObject> rows = new ArrayList<>();
             collectRenderers(results, "musicResponsiveListItemRenderer", rows);
             if (rows.isEmpty()) return null;
@@ -199,7 +381,7 @@ final class MusicLinks {
             List<JSONObject> found = new ArrayList<>();
             collectRenderers(rows.get(0), type.renderer, found);
             String id = found.isEmpty() ? "" : found.get(0).optString(type.idKey);
-            return id.isEmpty() ? null : type.youTubeMusicUrl + id;
+            return id.isEmpty() ? null : id;
         } catch (Exception ex) {
             Logger.printInfo(() -> "Search failed: " + query, ex);
             return null;

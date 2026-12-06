@@ -11,10 +11,15 @@ import android.text.Html;
 
 import androidx.annotation.Nullable;
 
+import org.json.JSONArray;
+import org.json.JSONObject;
+
 import java.io.IOException;
 import java.net.HttpURLConnection;
 import java.net.URLEncoder;
 import java.nio.charset.StandardCharsets;
+import java.util.ArrayList;
+import java.util.List;
 import java.util.regex.Matcher;
 import java.util.regex.Pattern;
 
@@ -25,7 +30,8 @@ import app.morphe.extension.shared.requests.Requester;
 
 /**
  * Spotify links. Short links are followed to the open.spotify.com link. The title comes from the
- * oEmbed endpoint of Spotify and the artist from the description of the Spotify page.
+ * oEmbed endpoint of Spotify and the artist from the description of the Spotify page. The songs
+ * of a playlist come from its embed page.
  */
 final class SpotifyLinks {
 
@@ -33,11 +39,11 @@ final class SpotifyLinks {
     private static final Pattern SHORT_LINK = Pattern.compile("https?://(?:spotify\\.link|spotify\\.app\\.link)/.*");
 
     /**
-     * An open.spotify.com song, album or artist link, with an optional "/intl-fr/" language prefix.
-     * Spotify IDs are 22 letters and digits.
+     * An open.spotify.com song, album, artist or playlist link, with an optional "/intl-fr/" language
+     * prefix. Spotify IDs are 22 letters and digits.
      */
     private static final Pattern ITEM_LINK = Pattern.compile(
-            "https?://open\\.spotify\\.com/(?:intl-[a-zA-Z-]+/)?(track|album|artist)/([A-Za-z0-9]{22})");
+            "https?://open\\.spotify\\.com/(?:intl-[a-zA-Z-]+/)?(track|album|artist|playlist)/([A-Za-z0-9]{22})");
 
     /** Any open.spotify.com link. */
     private static final Pattern OPEN_SPOTIFY_LINK = Pattern.compile("https?://open\\.spotify\\.com/.*");
@@ -52,6 +58,12 @@ final class SpotifyLinks {
 
     private static final String OEMBED_URL = "https://open.spotify.com/oembed?url=";
 
+    /** Lists the first 100 songs of a playlist, without the need for an account. */
+    private static final String PLAYLIST_EMBED_URL = "https://open.spotify.com/embed/playlist/";
+    /** Data of the embed page, with the title and the artists of each song. */
+    private static final Pattern EMBED_PAGE_DATA = Pattern.compile(
+            "<script id=\"__NEXT_DATA__\" type=\"application/json\">(.+?)</script>", Pattern.DOTALL);
+
     /**
      * Spotify pages need a mobile browser, a desktop one gets the web player without the description.
      */
@@ -62,7 +74,8 @@ final class SpotifyLinks {
     }
 
     /**
-     * @return Type, title and artist of the link. Null if it is not a Spotify song, album or artist link.
+     * @return Type, title and artist of the link. Null if it is not a Spotify song, album, artist or
+     *         playlist link.
      */
     @Nullable
     static Item read(String link) throws Exception {
@@ -72,11 +85,30 @@ final class SpotifyLinks {
         if (item == null) return null;
 
         ItemType type = ItemType.fromPath(item.group(1));
+        if (type == ItemType.PLAYLIST) return readPlaylist(item.group(2));
+
         String spotifyUrl = "https://open.spotify.com/" + item.group(1) + "/" + item.group(2);
 
         String title = readTitle(spotifyUrl);
         // The title of an artist page is already the artist.
         return Item.of(type, title, type == ItemType.ARTIST ? null : readArtist(spotifyUrl));
+    }
+
+    private static Item readPlaylist(String id) throws Exception {
+        HttpURLConnection connection = MusicLinks.openConnection(PLAYLIST_EMBED_URL + id);
+        Matcher data = EMBED_PAGE_DATA.matcher(Requester.parseStringAndDisconnect(connection));
+        if (!data.find()) throw new IOException("No data on embed page of playlist: " + id);
+
+        JSONArray tracks = new JSONObject(data.group(1)).getJSONObject("props").getJSONObject("pageProps")
+                .getJSONObject("state").getJSONObject("data").getJSONObject("entity").getJSONArray("trackList");
+        List<String> queries = new ArrayList<>();
+        for (int i = 0; i < tracks.length(); i++) {
+            JSONObject track = tracks.getJSONObject(i);
+            // The artists are separated by commas, the first one is enough to find the song.
+            String artist = track.optString("subtitle").split(",")[0].trim();
+            queries.add(Item.query(track.getString("title"), artist));
+        }
+        return new Item(ItemType.PLAYLIST, queries);
     }
 
     private static String readTitle(String spotifyUrl) throws Exception {
