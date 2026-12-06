@@ -46,6 +46,8 @@ import java.util.Objects;
 
 import androidx.annotation.Nullable;
 
+import app.morphe.extension.music.patches.lyrics.derive.LyricsAiEndpointConfig;
+import app.morphe.extension.music.patches.lyrics.derive.LyricsAiEndpointConfig.Feature;
 import app.morphe.extension.music.patches.lyrics.derive.ProcessingProviders;
 import app.morphe.extension.music.patches.lyrics.romanizers.RimeDictionaryStore;
 import app.morphe.extension.music.settings.Settings;
@@ -245,10 +247,19 @@ public final class LyricsOrderedListPreference extends Preference {
                 || activity.isFinishing() || activity.isDestroyed()) {
             return;
         }
-        final StringSetting rubyPrompt = kind() == Kind.ROMANIZATION
+        final Kind kind = kind();
+        final StringSetting rubyPrompt = kind == Kind.ROMANIZATION
                 ? Settings.LYRICS_AI_RUBY_PROMPT : null;
-        LyricsProviderConfigDialog.show(activity, id, promptSettingFor(kind()), rubyPrompt,
-                this::updateSummary);
+        LyricsProviderConfigDialog.show(activity, id, featureFor(kind),
+                promptSettingFor(kind), rubyPrompt, this::updateSummary);
+    }
+
+    private static Feature featureFor(Kind kind) {
+        return switch (kind) {
+            case TRANSLATION -> Feature.TRANSLATION;
+            case ROMANIZATION -> Feature.ROMANIZATION;
+            case SOURCE -> Feature.TRANSLATION;
+        };
     }
 
     /** The prompt an AI service is sent; DeepL translates without one. */
@@ -267,7 +278,7 @@ public final class LyricsOrderedListPreference extends Preference {
     private void enableAfterValidation(Item item, Switch switchV, TextView name) {
         final int fg = ThemeUtils.getAppForegroundColor();
         Utils.showToastShort(str("morphe_music_lyrics_ai_config_status_validating"));
-        LyricsProviderConfigDialog.validate(item.id, valid -> {
+        LyricsProviderConfigDialog.validate(item.id, featureFor(kind()), valid -> {
             if (!isEnabled()) {
                 return;
             }
@@ -615,16 +626,29 @@ public final class LyricsOrderedListPreference extends Preference {
         wordCloudOptionsBox.setOrientation(LinearLayout.VERTICAL);
         wordCloudOptionsBox.setPadding(Dim.dp24, 0, 0, Dim.dp4);
 
-
         final CheckBox stopwordsIso = new CheckBox(context);
         stopwordsIso.setText(str("morphe_music_lyrics_local_romanization_dict_stopwords_iso"));
         stopwordsIso.setChecked(chosen[LyricsLocalRomanizationDownloads.STOPWORDS_ISO]);
         styleCheckBox(stopwordsIso, fg);
+        wordCloudOptionsBox.addView(stopwordsIso);
 
         final CheckBox properNouns = new CheckBox(context);
         properNouns.setText(str("morphe_music_lyrics_local_romanization_dict_proper_nouns"));
         properNouns.setChecked(chosen[LyricsLocalRomanizationDownloads.PROPER_NOUNS]);
         styleCheckBox(properNouns, fg);
+        wordCloudOptionsBox.addView(properNouns);
+
+        final Runnable updateWordCloudVisibility = () ->
+                wordCloudOptionsBox.setVisibility(wordCloudParent.isChecked() ? View.VISIBLE : View.GONE);
+        updateWordCloudVisibility.run();
+        wordCloudParent.setOnCheckedChangeListener((b, checked) -> {
+            if (checked && !stopwordsIso.isChecked() && !properNouns.isChecked()) {
+                stopwordsIso.setChecked(true);
+            }
+            updateWordCloudVisibility.run();
+        });
+        stopwordsIso.setOnCheckedChangeListener((b, c) -> updateWordCloudVisibility.run());
+        properNouns.setOnCheckedChangeListener((b, c) -> updateWordCloudVisibility.run());
 
         final CheckBox thai = new CheckBox(context);
         thai.setText(str("morphe_music_lyrics_local_romanization_dict_thai"));
@@ -641,8 +665,8 @@ public final class LyricsOrderedListPreference extends Preference {
         content.addView(thai);
         content.addView(cldr);
         content.addView(cldrStyleBox);
-        content.addView(stopwordsIso);
-        content.addView(properNouns);
+        content.addView(wordCloudParent);
+        content.addView(wordCloudOptionsBox);
 
         // Attached here rather than on the dialog so a close in any way detaches it. A watched
         // sink also survives a rebuild: only detach takes it away.
@@ -690,10 +714,12 @@ public final class LyricsOrderedListPreference extends Preference {
             }
             // Saving with nothing ticked is a choice of its own: the rules alone.
             final boolean zhOn = zhParent.isChecked();
+            final boolean wordCloudOn = wordCloudParent.isChecked();
             LyricsLocalRomanizationDownloads.saveChoice(
                     saveKuromoji, saveSudachi, zhOn && unidict.isChecked(),
                     zhOn && chinese.isChecked(), cldr.isChecked(), zhOn && jieba.isChecked(),
-                    stopwordsIso.isChecked(), properNouns.isChecked(), thai.isChecked());
+                    wordCloudOn && stopwordsIso.isChecked(),
+                    wordCloudOn && properNouns.isChecked(), thai.isChecked());
             accepted[0] = true;
             if (switchV == null) {
                 // Opened from the name, so only a row that is already on fetches what is missing.
@@ -883,8 +909,9 @@ public final class LyricsOrderedListPreference extends Preference {
         if (kind() == Kind.TRANSLATION && ProcessingProviders.DEEPL.equals(id)) {
             return Settings.LYRICS_DEEPL_API_KEY.get().isBlank();
         }
+        final LyricsAiEndpointConfig.Endpoint endpoint = LyricsAiEndpointConfig.effective(featureFor(kind()));
         return ProcessingProviders.OPENAI_COMPATIBLE.equals(id)
-                && (Settings.LYRICS_AI_BASE_URL.get().isBlank() || Settings.LYRICS_AI_MODEL.get().isBlank());
+                && (endpoint.baseUrl().isBlank() || endpoint.model().isBlank());
     }
 
     private static boolean isTokenRequired(String id) {

@@ -170,16 +170,16 @@ public final class ProcessingProviders {
 
     /** Null when the provider cannot answer, so the caller can try the next one. */
     @Nullable
-    public static Result mapLines(String provider, String prompt, List<String> lines) {
+    public static Result mapLines(String provider, LyricsAiEndpointConfig.Endpoint config,
+                                  String prompt, List<String> lines) {
         if (!OPENAI_COMPATIBLE.equals(provider)) {
             return null;
         }
-        final String model = Settings.LYRICS_AI_MODEL.get();
+        final String model = config.model();
         if (!OpenAIClient.fitsOneRequest(lines)) {
             return null;
         }
-        final String response = OpenAIClient.request(Settings.LYRICS_AI_BASE_URL.get(),
-                Settings.LYRICS_AI_API_TOKEN.get(), model, prompt);
+        final String response = OpenAIClient.request(config, prompt);
         if (OpenAIClient.skipsEveryLine(response, lines)) {
             return new Result(null, model, true);
         }

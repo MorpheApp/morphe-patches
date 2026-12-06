@@ -529,19 +529,21 @@ public final class LyricsRomanizer {
     private static ProviderResult romanizeAi(String provider, TrackInfo track, Lyrics lyrics,
                                              String source, List<String> lines,
                                              boolean isWordSynced, boolean allowTransliteration) {
+        final LyricsAiEndpointConfig.Endpoint endpoint = LyricsAiEndpointConfig.effective(
+                LyricsAiEndpointConfig.Feature.ROMANIZATION);
         List<LyricsLine> aiCached = LyricsCache.getRomanizationAI(
                 track, source, lines, provider);
         if (hasUsableRomanization(aiCached, lyrics, allowTransliteration)) {
             // The cache key includes the model that produced it.
             return new ProviderResult(
                     alignIfWordSynced(lyrics, aiCached, isWordSynced),
-                    false, true, Settings.LYRICS_AI_MODEL.get(), null);
+                    false, true, endpoint.model(), null);
         }
 
         String prompt = OpenAIClient.renderPrompt(
                 Settings.LYRICS_AI_ROMANIZATION_PROMPT.get(), "romanization",
                 LyricsRequests.romanizationLanguage(), track.title(), track.artist(), lines);
-        ProcessingProviders.Result ai = ProcessingProviders.mapLines(provider, prompt, lines);
+        ProcessingProviders.Result ai = ProcessingProviders.mapLines(provider, endpoint, prompt, lines);
         if (ai == null || ai.lines() == null || ai.lines().isEmpty()) {
             return null;
         }

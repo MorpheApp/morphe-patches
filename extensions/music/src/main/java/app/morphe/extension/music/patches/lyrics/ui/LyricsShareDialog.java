@@ -60,6 +60,7 @@ import java.util.Locale;
 import java.util.function.Consumer;
 
 import app.morphe.extension.music.patches.lyrics.LyricsAvailability;
+import app.morphe.extension.music.patches.lyrics.derive.LyricsAiEndpointConfig;
 import app.morphe.extension.music.patches.lyrics.derive.OpenAIClient;
 import app.morphe.extension.music.patches.lyrics.derive.StoryAiResult;
 import app.morphe.extension.music.patches.lyrics.derive.WeightedWord;
@@ -221,13 +222,11 @@ final class LyricsShareDialog {
         LinearLayout root = new LinearLayout(context);
         root.setOrientation(LinearLayout.VERTICAL);
 
-        // Top studio header (>= 48dp accessible back button + high-contrast title)
         LinearLayout topBar = LyricsSheetChrome.createTopBar(context,
                 str("morphe_music_lyrics_share_preview_title"), dialog::dismiss);
         root.addView(topBar, new LinearLayout.LayoutParams(
                 LinearLayout.LayoutParams.MATCH_PARENT, LinearLayout.LayoutParams.WRAP_CONTENT));
 
-        // Center preview stage with explicit loading state overlay
         FrameLayout previewContainer = new FrameLayout(context);
         previewContainer.setPadding(Dim.dp12, Dim.dp4, Dim.dp12, Dim.dp12);
 
@@ -275,7 +274,6 @@ final class LyricsShareDialog {
         root.addView(previewContainer, new LinearLayout.LayoutParams(
                 LinearLayout.LayoutParams.MATCH_PARENT, previewHeight));
 
-        // Grounded matte bottom control sheet (solid dark surface with crisp hairline divider)
         LinearLayout bottomDock = new LinearLayout(context);
         bottomDock.setOrientation(LinearLayout.VERTICAL);
         bottomDock.setPadding(Dim.dp16, Dim.dp(14), Dim.dp16, Dim.dp(18));
@@ -313,7 +311,6 @@ final class LyricsShareDialog {
             cardModeTrack.addView(storyModeTab, segmentTabParams());
         }
 
-        // 1. Unified segmented background-mode control (Blur | Cover | Color | Photo)
         LinearLayout modeSegmentTrack = new LinearLayout(context);
         modeSegmentTrack.setOrientation(LinearLayout.HORIZONTAL);
         modeSegmentTrack.setGravity(Gravity.CENTER_VERTICAL);
@@ -328,7 +325,6 @@ final class LyricsShareDialog {
         segTrackParams.bottomMargin = Dim.dp10;
         bottomDock.addView(modeSegmentTrack, segTrackParams);
 
-        // 2. Flat color swatches strip (48dp touch targets; visible only when Color mode active)
         HorizontalScrollView swatchScroll = new HorizontalScrollView(context);
         swatchScroll.setHorizontalScrollBarEnabled(false);
         swatchScroll.setVisibility(View.GONE);
@@ -340,7 +336,6 @@ final class LyricsShareDialog {
         bottomDock.addView(swatchScroll, new LinearLayout.LayoutParams(
                 LinearLayout.LayoutParams.MATCH_PARENT, LinearLayout.LayoutParams.WRAP_CONTENT));
 
-        // 3. Structured options strip: content toggles (BG vocals, Romaji, Translate) | YT Music logo
         HorizontalScrollView optionsScroll = new HorizontalScrollView(context);
         optionsScroll.setHorizontalScrollBarEnabled(false);
         optionsScroll.setFillViewport(true);
@@ -355,7 +350,6 @@ final class LyricsShareDialog {
         optionsParams.bottomMargin = Dim.dp(14);
         bottomDock.addView(optionsScroll, optionsParams);
 
-        // 4. Primary & secondary CTA row (rectangular-rounded secondary Copy text + focal pill Share card)
         LinearLayout actionRow = new LinearLayout(context);
         actionRow.setOrientation(LinearLayout.HORIZONTAL);
         actionRow.setGravity(Gravity.CENTER_VERTICAL);
@@ -464,7 +458,6 @@ final class LyricsShareDialog {
         final Runnable showTextColorPicker = () -> showTextColorDialog(context,
                 Settings.LYRICS_TEXT_COLOR_SLOT.get(), readTextColor(), refreshTextColor);
 
-        // 48dp accessible swatch targets wrapping 32dp color discs
         final List<FrameLayout> swatchTargets = new ArrayList<>();
         final List<View> swatchDiscs = new ArrayList<>();
         final FrameLayout customColorTarget = new FrameLayout(context);
@@ -546,7 +539,6 @@ final class LyricsShareDialog {
         });
         swatchRow.addView(customColorTarget, new LinearLayout.LayoutParams(touchPx, touchPx));
 
-        // Segmented mode tabs
         TextView blurTab = createSegmentTab(context, str("morphe_music_lyrics_share_bg_blur"));
         TextView coverTab = hasArtworkCover
                 ? createSegmentTab(context, str("morphe_music_lyrics_share_bg_cover"))
@@ -662,6 +654,8 @@ final class LyricsShareDialog {
                                 ? track.artist() : (rawArtist != null ? rawArtist : "");
                         String language = LyricsAvailability.translationLanguage();
                         String promptTemplate = Settings.LYRICS_AI_KEYWORD_PROMPT.get();
+                        final LyricsAiEndpointConfig.Endpoint endpoint =
+                                LyricsAiEndpointConfig.effective(LyricsAiEndpointConfig.Feature.SHARE);
                         // Keywords follow the translation target language; the word cloud stays source-language.
                         List<String> keywordSource = translatedLyricLines != null
                                 && !translatedLyricLines.isEmpty()
@@ -677,10 +671,7 @@ final class LyricsShareDialog {
                             String prompt = OpenAIClient.renderPrompt(
                                     promptTemplate, "keywords", language, title, artist, cappedLines);
                             weighted = OpenAIClient.extractWeightedKeywords(
-                                    Settings.LYRICS_AI_BASE_URL.get(),
-                                    Settings.LYRICS_AI_API_TOKEN.get(),
-                                    Settings.LYRICS_AI_MODEL.get(),
-                                    prompt, 12);
+                                    endpoint, prompt, 12);
                         }
                         if (weighted != null && !weighted.isEmpty()) {
                             // Cache one weighted word per line so the round trip never joins
@@ -839,7 +830,7 @@ final class LyricsShareDialog {
             if (busy[0]) return true;
             // Morphe locales cycle through three styles; unsupported ones have only clock/period.
             boolean literary = LyricsShareCardRenderer.supportsLiteraryTime(
-                    Locale.forLanguageTag(LyricsAvailability.translationLanguage()));
+                    LyricsShareCardRenderer.shareCardLocale());
             if (Settings.TIME_MODE_CLOCK.equals(timeMode[0])) {
                 timeMode[0] = Settings.TIME_MODE_PERIOD;
             } else if (Settings.TIME_MODE_PERIOD.equals(timeMode[0])) {
@@ -991,6 +982,8 @@ final class LyricsShareDialog {
                 try {
                     String language = LyricsAvailability.translationLanguage();
                     String promptTemplate = Settings.LYRICS_AI_STORY_PROMPT.get();
+                    final LyricsAiEndpointConfig.Endpoint endpoint =
+                            LyricsAiEndpointConfig.effective(LyricsAiEndpointConfig.Feature.SHARE);
                     List<String> cappedLines = capKeywordInput(allLyricLines);
                     String cached = LyricsCache.getCardAi(
                             track, "story", language, promptTemplate, cappedLines);
@@ -1011,11 +1004,8 @@ final class LyricsShareDialog {
                         String template = promptTemplate.replace("{facts}", factsBlock);
                         String prompt = OpenAIClient.renderPrompt(
                                 template, "story", language, title, artist, cappedLines);
-                        result = OpenAIClient.parseStoryJson(OpenAIClient.complete(
-                                Settings.LYRICS_AI_BASE_URL.get(),
-                                Settings.LYRICS_AI_API_TOKEN.get(),
-                                Settings.LYRICS_AI_MODEL.get(),
-                                prompt), 240);
+                        result = OpenAIClient.parseStoryJson(
+                                OpenAIClient.complete(endpoint, prompt), 240);
                         if (result != null) {
                             // No external references: the story is AI interpretation only.
                             String label = facts.sourceLabel().isEmpty()

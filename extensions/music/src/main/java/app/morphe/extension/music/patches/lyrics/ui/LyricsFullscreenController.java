@@ -774,6 +774,7 @@ final class LyricsFullscreenController {
             splitRoot = null;
         }
         splitActive = active;
+        panel.onContainerGeometryChanged();
     }
 
     /** Reserves the edges the system says are occupied by a cutout, and keeps text off the
@@ -796,6 +797,7 @@ final class LyricsFullscreenController {
         final int rightPadding = Math.max(Dim.dp16, safeRight + Dim.dp8);
         if (lyricsPane.getPaddingLeft() != leftPadding || lyricsPane.getPaddingRight() != rightPadding) {
             lyricsPane.setPadding(leftPadding, 0, rightPadding, 0);
+            panel.onContainerGeometryChanged();
         }
     }
 

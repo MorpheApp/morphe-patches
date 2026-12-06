@@ -47,7 +47,6 @@ public class WordAnimationUtilsTest {
 
     @Test
     public void thaiBreakWalksBackToPreviousClusterBoundary() {
-        // A raw break at a non-boundary must move back to the nearest legal Thai boundary.
         String text = "กรุงเทพมหานคร";
         java.util.Set<Integer> ends = app.morphe.extension.music.patches.lyrics.romanizers.ThaiCharacterCluster
                 .endPositions(text);

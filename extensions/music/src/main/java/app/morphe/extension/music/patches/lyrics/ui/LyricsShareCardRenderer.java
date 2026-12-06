@@ -8,9 +8,6 @@
 package app.morphe.extension.music.patches.lyrics.ui;
 
 import static app.morphe.extension.shared.StringRef.str;
-import app.morphe.extension.music.patches.lyrics.LyricsAvailability;
-import app.morphe.extension.shared.StringRef;
-
 import android.content.Context;
 import android.graphics.Bitmap;
 import android.graphics.Canvas;
@@ -110,13 +107,40 @@ final class LyricsShareCardRenderer {
 
     /** Injectable so named-period labels can be tested without Android resources. */
     interface StringResolver {
-        String resolve(String key);
+        String resolve(String key, Locale locale);
     }
 
-    private static volatile StringResolver stringResolver = StringRef::str;
+    private static volatile StringResolver stringResolver =
+            (key, locale) -> ResourceUtils.getStringByLocale(key, locale);
 
     static void setStringResolverForTests(@Nullable StringResolver resolver) {
-        stringResolver = resolver == null ? StringRef::str : resolver;
+        stringResolver = resolver == null
+                ? (key, locale) -> ResourceUtils.getStringByLocale(key, locale)
+                : resolver;
+    }
+
+    /**
+     * Locale the share card footer is drawn in. An explicit translation target wins; only when the
+     * target is left on Automatic (DEFAULT) does it follow the Morphe app language. This keeps
+     * weekday/date/time and the literary time-of-day label consistent with the translated lyrics.
+     */
+    static Locale shareCardLocale() {
+        String target = Settings.LYRICS_TRANSLATION_LANGUAGE.get();
+        if (target != null && !target.isEmpty()
+                && !"DEFAULT".equalsIgnoreCase(target) && !"NONE".equalsIgnoreCase(target)) {
+            try {
+                Locale explicit = Locale.forLanguageTag(target);
+                if (explicit != null && !explicit.getLanguage().isEmpty()) {
+                    return explicit;
+                }
+            } catch (RuntimeException ignored) {
+            }
+        }
+        try {
+            return app.morphe.extension.shared.settings.BaseSettings.MORPHE_LANGUAGE.get().getLocale();
+        } catch (RuntimeException ignored) {
+            return Locale.getDefault();
+        }
     }
 
 
@@ -883,7 +907,7 @@ final class LyricsShareCardRenderer {
             float brandTopPx = footerTopPx + rows.logoTop() * scale;
             float dateTopPx = footerTopPx + rows.dateTop() * scale;
 
-            Locale shareLocale = Locale.forLanguageTag(LyricsAvailability.translationLanguage());
+            Locale shareLocale = shareCardLocale();
             String dateSuffix = buildFooterDateSuffix(LocalDate.now(), LocalTime.now(),
                     options.showWeekday(), options.showDate(), options.showTimeOfDay(),
                     options.timeMode(), shareLocale);
@@ -1188,7 +1212,7 @@ final class LyricsShareCardRenderer {
         if (!supportsLiteraryTime(locale)) {
             return DateTimeFormatter.ofPattern("a", locale).format(time);
         }
-        return stringResolver.resolve(literaryTimeKey(time));
+        return stringResolver.resolve(literaryTimeKey(time), locale);
     }
 
     /** Only locales Morphe ships strings for can use the named-period strings. */
