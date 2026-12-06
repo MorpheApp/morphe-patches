@@ -50,6 +50,7 @@ import java.util.regex.Pattern;
 import app.morphe.extension.shared.Logger;
 import app.morphe.extension.shared.Utils;
 import app.morphe.extension.shared.patches.components.ContextInterface;
+import app.morphe.extension.shared.ui.ViewDirection;
 import app.morphe.extension.youtube.patches.components.LayoutComponentsFilter;
 import app.morphe.extension.youtube.patches.utils.CompactNumbers;
 import app.morphe.extension.youtube.patches.utils.FeedVideoCardsPatch;
@@ -1278,7 +1279,7 @@ public final class FeedViewCountPatch {
      *         of the thumbnail, so the badges are placed on the other side.
      */
     public static boolean isRtl(View view) {
-        return view.getLayoutDirection() == View.LAYOUT_DIRECTION_RTL;
+        return ViewDirection.isRightToLeft(view);
     }
 
     /**

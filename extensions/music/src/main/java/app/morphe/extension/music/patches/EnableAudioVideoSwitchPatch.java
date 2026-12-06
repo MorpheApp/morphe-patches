@@ -9,7 +9,6 @@ package app.morphe.extension.music.patches;
 
 import static app.morphe.extension.shared.StringRef.str;
 
-import android.annotation.SuppressLint;
 import android.app.Activity;
 import android.content.Context;
 import android.graphics.Bitmap;
@@ -76,6 +75,7 @@ import app.morphe.extension.shared.requests.Requester;
 import app.morphe.extension.shared.theme.ThemeUtils;
 import app.morphe.extension.shared.ui.CustomDialog;
 import app.morphe.extension.shared.ui.Dim;
+import app.morphe.extension.shared.ui.ViewDirection;
 
 @SuppressWarnings("unused")
 public final class EnableAudioVideoSwitchPatch {
@@ -1169,14 +1169,12 @@ public final class EnableAudioVideoSwitchPatch {
             return bounds;
         }
 
-        // Lint does not match the layout direction against the platform constant it is compared with.
-        @SuppressLint("WrongConstant")
         @Override
         public void draw(@NonNull Canvas canvas) {
             if (!visible) return;
             RectF bounds = contentBounds();
             float radius = DOT_RADIUS_DIP * view.getResources().getDisplayMetrics().density;
-            float x = view.getLayoutDirection() == View.LAYOUT_DIRECTION_RTL ? bounds.left : bounds.right;
+            float x = ViewDirection.isRightToLeft(view) ? bounds.left : bounds.right;
             canvas.drawCircle(x, bounds.top, radius, paint);
         }
 

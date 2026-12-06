@@ -47,6 +47,7 @@ import app.morphe.extension.shared.Utils;
 import app.morphe.extension.shared.patches.components.ContextInterface;
 import app.morphe.extension.shared.theme.ThemeUtils;
 import app.morphe.extension.shared.ui.Dim;
+import app.morphe.extension.shared.ui.ViewDirection;
 import app.morphe.extension.youtube.patches.VideoInformation;
 import app.morphe.extension.youtube.settings.preference.captions.CaptionAppearanceActivity;
 
@@ -305,7 +306,7 @@ public final class CaptionMenu {
         if (first == null || last == first || last == null) return;
         ImageView chevronSlot = null;
         int iconCount = 0;
-        boolean rtl = last.getLayoutDirection() == View.LAYOUT_DIRECTION_RTL;
+        boolean rtl = ViewDirection.isRightToLeft(last);
         for (int i = 0; i < last.getChildCount(); i++) {
             if (last.getChildAt(i) instanceof ImageView icon) {
                 ++iconCount;
@@ -464,7 +465,7 @@ public final class CaptionMenu {
 
     @Nullable
     private static Drawable appearanceChevron(View view) {
-        boolean rtl = view.getResources().getConfiguration().getLayoutDirection() == View.LAYOUT_DIRECTION_RTL;
+        boolean rtl = ViewDirection.isRightToLeft(view);
         return menuIcon(view.getContext(),
                 rtl ? "yt_outline_chevron_left_grey600_24" : "yt_outline_chevron_right_black_24", 18);
     }
@@ -576,7 +577,7 @@ public final class CaptionMenu {
         final int closedInset = Dim.dp(1.5f);
         closedThumb.setLayerInset(0, closedInset, 0, -closedInset, 0);
 
-        final boolean rtl = context.getResources().getConfiguration().getLayoutDirection() == View.LAYOUT_DIRECTION_RTL;
+        final boolean rtl = ViewDirection.isRightToLeft(context);
         StateListDrawable thumbStates = new StateListDrawable();
         thumbStates.addState(states[0], rtl ? closedThumb : thumb);
         thumbStates.addState(states[1], rtl ? thumb : closedThumb);

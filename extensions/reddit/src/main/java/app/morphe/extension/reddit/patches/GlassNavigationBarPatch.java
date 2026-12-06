@@ -45,6 +45,7 @@ import app.morphe.extension.shared.Logger;
 import app.morphe.extension.shared.Utils;
 import app.morphe.extension.shared.settings.Setting;
 import app.morphe.extension.shared.settings.preference.SeekBarPreference;
+import app.morphe.extension.shared.ui.ViewDirection;
 import kotlin.jvm.functions.Function0;
 import kotlin.jvm.functions.Function1;
 
@@ -1272,7 +1273,7 @@ public final class GlassNavigationBarPatch {
 
             final float buttonWidth = height + SEARCH_BUTTON_GAP_DP * density;
             capsuleWidth -= buttonWidth;
-            if (Utils.isRightToLeftLocale()) {
+            if (ViewDirection.isRightToLeft()) {
                 left += buttonWidth;
             }
         }

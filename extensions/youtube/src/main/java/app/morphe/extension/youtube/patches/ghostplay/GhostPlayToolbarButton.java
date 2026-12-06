@@ -39,6 +39,7 @@ import app.morphe.extension.shared.ResourceUtils;
 import app.morphe.extension.shared.Utils;
 import app.morphe.extension.shared.theme.ThemeUtils;
 import app.morphe.extension.shared.ui.Dim;
+import app.morphe.extension.shared.ui.ViewDirection;
 import app.morphe.extension.youtube.settings.Settings;
 import app.morphe.extension.youtube.shared.NavigationBar;
 import app.morphe.extension.youtube.shared.ShortsPlayerState;
@@ -369,7 +370,7 @@ public final class GhostPlayToolbarButton {
 
         final int menuLeft = menuLoc[0] - containerLoc[0];
         final int menuTop = menuLoc[1] - containerLoc[1];
-        final float targetX = actionMenu.getLayoutDirection() == View.LAYOUT_DIRECTION_RTL
+        final float targetX = ViewDirection.isRightToLeft(actionMenu)
                 ? menuLeft + actionMenu.getWidth() - pillWidth
                 : menuLeft;
         final float targetY = menuTop + (actionMenu.getHeight() - pillHeight) / 2f;

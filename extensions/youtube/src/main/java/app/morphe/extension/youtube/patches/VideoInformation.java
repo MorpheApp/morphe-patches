@@ -28,6 +28,7 @@ import app.morphe.extension.shared.Utils;
 import app.morphe.extension.shared.patches.BaseVideoInformation;
 import app.morphe.extension.shared.patches.ExoPlayerInterface;
 import app.morphe.extension.shared.patches.components.ContextInterface;
+import app.morphe.extension.shared.ui.ViewDirection;
 import app.morphe.extension.youtube.patches.captions.NekoCap;
 import app.morphe.extension.youtube.patches.originaltitles.RestoreOriginalTitlesPatch;
 import app.morphe.extension.youtube.patches.playback.speed.RememberPlaybackSpeedPatch;
@@ -697,7 +698,7 @@ public final class VideoInformation extends BaseVideoInformation {
                 : "+" + formattedSemitones;
 
         String speed = formatSpeedStringX(pitch);
-        return Utils.isRightToLeftLocale()
+        return ViewDirection.isRightToLeft()
                 ? String.format(Locale.US, "(%sst) %s", signedSemitones, speed)
                 : String.format(Locale.US, "%s (%sst)", speed, signedSemitones);
     }

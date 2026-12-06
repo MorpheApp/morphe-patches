@@ -36,6 +36,7 @@ import app.morphe.extension.shared.Utils;
 import app.morphe.extension.shared.patches.components.ByteArrayFilterGroup;
 import app.morphe.extension.shared.theme.ThemeUtils;
 import app.morphe.extension.shared.ui.Dim;
+import app.morphe.extension.shared.ui.ViewDirection;
 import app.morphe.extension.youtube.patches.components.LayoutComponentsFilter;
 import app.morphe.extension.youtube.patches.components.WatchedVideoFilter;
 import app.morphe.extension.youtube.patches.components.WatchedVideoFilter.Screen;
@@ -381,7 +382,7 @@ public final class UnwatchedChannelButton {
             chipBar.getLocationInWindow(chipBarLocation);
             root.getLocationInWindow(rootLocation);
             final int width = chip.getWidth();
-            final int x = chipBar.getLayoutDirection() == View.LAYOUT_DIRECTION_RTL
+            final int x = ViewDirection.isRightToLeft(chipBar)
                     ? Dim.dp8
                     : chipBar.getWidth() - width - Dim.dp8;
             chip.setX(chipBarLocation[0] - rootLocation[0] + x);

@@ -32,6 +32,7 @@ import java.util.Locale;
 import app.morphe.extension.shared.Logger;
 import app.morphe.extension.shared.ResourceType;
 import app.morphe.extension.shared.ResourceUtils;
+import app.morphe.extension.shared.ui.ViewDirection;
 import app.morphe.extension.youtube.innertube.PlaylistEdit.PlaylistEditAction;
 import app.morphe.extension.youtube.innertube.PlaylistEdit.PlaylistEditActionType;
 import app.morphe.extension.shared.innertube.queue.PlaylistQueueRenderer.QueueSaveEditResponse;
@@ -234,7 +235,7 @@ public final class PlaylistPatch {
             final int width = dipToPixels(host, DRAG_HANDLE_WIDTH_DIP);
             final int hostWidth = host.getWidth();
             final int hostHeight = host.getHeight();
-            Rect area = host.getLayoutDirection() == View.LAYOUT_DIRECTION_RTL
+            Rect area = ViewDirection.isRightToLeft(host)
                     ? new Rect(hostWidth - width, 0, hostWidth, hostHeight)
                     : new Rect(0, 0, width, hostHeight);
             host.setTouchDelegate(new DragHandleTouchDelegate(area, handle));
@@ -313,7 +314,7 @@ public final class PlaylistPatch {
 
         // The drag handle and the menu button keep their own touches.
         final int hostWidth = host.getWidth();
-        final float x = host.getLayoutDirection() == View.LAYOUT_DIRECTION_RTL
+        final float x = ViewDirection.isRightToLeft(host)
                 ? hostWidth - event.getX()
                 : event.getX();
         if (x < dipToPixels(host, DRAG_HANDLE_WIDTH_DIP)

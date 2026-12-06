@@ -43,6 +43,7 @@ import app.morphe.extension.shared.Logger;
 import app.morphe.extension.shared.ResourceUtils;
 import app.morphe.extension.shared.Utils;
 import app.morphe.extension.shared.ui.Dim;
+import app.morphe.extension.shared.ui.ViewDirection;
 
 @SuppressWarnings("unused")
 public final class PostSidePanelPatch {
@@ -386,7 +387,7 @@ public final class PostSidePanelPatch {
                     final int radius = Dim.dp16;
                     final int width = view.getWidth();
                     final int height = view.getHeight();
-                    if (view.getLayoutDirection() == View.LAYOUT_DIRECTION_RTL) {
+                    if (ViewDirection.isRightToLeft(view)) {
                         outline.setRoundRect(-radius, 0, width, height, radius);
                     } else {
                         outline.setRoundRect(0, 0, width + radius, height, radius);
@@ -406,7 +407,7 @@ public final class PostSidePanelPatch {
             if (startMargin > 0) {
                 // The animation starts when the view is attached.
                 final int panelWidth = windowWidth - startMargin;
-                panel.setTranslationX(Utils.isRightToLeftLocale() ? -panelWidth : panelWidth);
+                panel.setTranslationX(ViewDirection.isRightToLeft(panel) ? -panelWidth : panelWidth);
                 panel.animate()
                         .translationX(0)
                         .setDuration(SLIDE_IN_DURATION_MS)
@@ -475,7 +476,7 @@ public final class PostSidePanelPatch {
                         final float dx = event.getRawX() - downRawX[0];
                         final int windowWidth = backdrop.getWidth();
                         final int panelWidth = clampDraggedWidth(windowWidth, Math.round(
-                                downPanelWidth[0] + (Utils.isRightToLeftLocale() ? dx : -dx)));
+                                downPanelWidth[0] + (ViewDirection.isRightToLeft(backdrop) ? dx : -dx)));
                         draggedFraction[0] = panelWidth / (float) getFeedWidth(windowWidth);
                         panelParams.setMarginStart(windowWidth - panelWidth);
                         panel.setLayoutParams(panelParams);
