@@ -182,10 +182,12 @@ val rememberShuffleStatePatch = patch(
             )
         }
 
-        ReplaceQueueContentsFingerprint.method.addInstruction(
-            0,
-            "invoke-static { }, $EXTENSION_CLASS->onQueueReplaced()V"
-        )
+        ReplaceQueueContentsFingerprint.let {
+            it.method.addInstruction(
+                it.instructionMatches.last().index,
+                "invoke-static { }, $EXTENSION_CLASS->onQueueReplaced()V"
+            )
+        }
 
         musicVideoIdHook("$EXTENSION_CLASS->applySavedShuffleState(Ljava/lang/String;)V")
     }
