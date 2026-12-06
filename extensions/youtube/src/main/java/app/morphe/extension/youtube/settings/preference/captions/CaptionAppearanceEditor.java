@@ -94,11 +94,13 @@ public final class CaptionAppearanceEditor {
     /**
      * Shows the editor over the activity of the context.
      */
-    public static void show(Context context) {
+    public static boolean show(Context context) {
         try {
             new CaptionAppearanceEditor(context).dialog.show();
+            return true;
         } catch (Exception ex) {
             Logger.printException(() -> "show failure", ex);
+            return false;
         }
     }
 

@@ -68,11 +68,6 @@ public final class KnownCaptionLanguages {
     private static final LinkedHashMap<String, Session> sessions = new LinkedHashMap<>(MAX_SESSIONS, 0.75f, true);
     private static volatile Buffer lastBuffer;
     private static volatile boolean hasSessionEvidence;
-    /**
-     * Track that {@link #restoreSuppressedTrackForAudioChange} restored for the audio change in progress.
-     */
-    @Nullable
-    private static CaptionTrackInterface audioChangeRestoredTrack;
 
     private static final class Session {
         Audio format;
@@ -369,7 +364,6 @@ public final class KnownCaptionLanguages {
     @Nullable
     public static synchronized CaptionTrackInterface restoreSuppressedTrackForAudioChange(
             Dispatcher dispatcher, @Nullable CaptionTrackInterface track) {
-        audioChangeRestoredTrack = null;
         if (track != null) {
             CaptionPlaybackTrace.ccDubLookup(dispatcher, "native-track");
             return track;
@@ -411,7 +405,6 @@ public final class KnownCaptionLanguages {
         CaptionPlaybackTrace.ccDubLookup(dispatcher, "candidate");
         CaptionPlaybackTrace.ccSelection(selection.track, "audio-change-remap");
         // Native code resolves this key against the current audio's caption list before dispatch.
-        audioChangeRestoredTrack = selection.track;
         return selection.track;
     }
 
@@ -425,9 +418,7 @@ public final class KnownCaptionLanguages {
      */
     @Nullable
     public static synchronized CaptionTrackInterface restoreTranslationAfterAudioChange(
-            Dispatcher dispatcher, @Nullable CaptionTrackInterface remapped) {
-        CaptionTrackInterface saved = audioChangeRestoredTrack;
-        audioChangeRestoredTrack = null;
+            Dispatcher dispatcher, @Nullable CaptionTrackInterface saved, @Nullable CaptionTrackInterface remapped) {
         if (remapped != null || saved == null) return remapped;
         try {
             if (!(saved instanceof AutoTranslateCaptionsPatch.CaptionTrackInterface translated)

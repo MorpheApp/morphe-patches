@@ -78,6 +78,7 @@ public final class MultiChoiceDialog {
         private CharSequence searchHint;
         private CharSequence noMatchesMessage = "";
         private boolean ordered;
+        private boolean singleChoice;
         private int limit = Integer.MAX_VALUE;
         private CharSequence limitMessage = "";
         private CharSequence pickedTitle = "";
@@ -123,6 +124,15 @@ public final class MultiChoiceDialog {
         public Builder setSearch(CharSequence hint, CharSequence noMatches) {
             this.searchHint = hint;
             this.noMatchesMessage = noMatches;
+            return this;
+        }
+
+        /**
+         * Selects exactly one entry instead of toggling independent choices.
+         * The caller supplies one initial value.
+         */
+        public Builder setSingleChoice() {
+            this.singleChoice = true;
             return this;
         }
 
@@ -266,7 +276,11 @@ public final class MultiChoiceDialog {
 
     private void toggle(Row row) {
         String value = row.choice().value();
-        if (row.picked()) {
+        if (builder.singleChoice) {
+            if (row.picked()) return;
+            picked.clear();
+            picked.add(value);
+        } else if (row.picked()) {
             picked.remove(value);
         } else if (picked.size() < builder.limit) {
             picked.add(value);

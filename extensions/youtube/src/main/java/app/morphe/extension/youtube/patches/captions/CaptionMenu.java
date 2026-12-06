@@ -95,8 +95,7 @@ public final class CaptionMenu {
     public static boolean openAppearanceEditor(Context context, @Nullable Intent intent) {
         try {
             if (intent != null && android.provider.Settings.ACTION_CAPTIONING_SETTINGS.equals(intent.getAction())) {
-                CaptionAppearanceEditor.show(context);
-                return true;
+                return CaptionAppearanceEditor.show(context);
             }
         } catch (Exception ex) {
             Logger.printException(() -> "openAppearanceEditor failure", ex);
@@ -472,8 +471,7 @@ public final class CaptionMenu {
         row.setContentDescription(title.getText() + ", " + summary.getText());
         labels.setImportantForAccessibility(View.IMPORTANT_FOR_ACCESSIBILITY_NO_HIDE_DESCENDANTS);
         row.setOnClickListener(view -> {
-            CaptionAppearanceEditor.show(context);
-            dismissListDialog(list);
+            if (CaptionAppearanceEditor.show(context)) dismissListDialog(list);
         });
         return row;
     }
