@@ -169,9 +169,7 @@ val backgroundPlaybackPatch = patch(
             }
 
             val override = "$EXTENSION_CLASS->isAutomaticForegroundPlaybackAllowed(Z)Z"
-            val backgroundedClasses = PlayingWhenBackgroundedFingerprint.matchAll()
-                .map { it.classDef }
-                .distinctBy { it.type }
+            val backgroundedClasses = PlayingWhenBackgroundedFingerprint.matchAllClasses()
 
             if (is_21_30_or_greater) {
                 backgroundedClasses.forEach { classDef ->

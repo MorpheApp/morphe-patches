@@ -759,9 +759,8 @@ private fun installPublisherPlacement(nativePlacement: MethodReference, basePres
     }
 
     val watchClasses = Fingerprint(filters = listOf(literal(WATCH_CAPTION_RELOCATION_FLAG)))
-        .matchAllOrNull().orEmpty().map { it.classDef.type }.distinct()
-    val overrides = watchClasses.mapNotNull { type ->
-        val owner = mutableClassDefBy(type)
+        .matchAllClassesOrNull().orEmpty()
+    val overrides = watchClasses.mapNotNull { owner ->
         val override = owner.methods.singleOrNull {
             it.name == nativePlacement.name &&
                 it.parameterTypes.map(CharSequence::toString) == nativePlacement.parameterTypes.map(CharSequence::toString) &&

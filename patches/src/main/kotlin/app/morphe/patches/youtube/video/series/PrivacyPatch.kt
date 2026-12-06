@@ -67,10 +67,7 @@ internal fun hookCurrentAccountProvider(
 ) {
     val contract = account.type
     // There are two current-account providers. Either one can be the active provider.
-    val providers = CurrentAccountProviderFingerprint.matchAll()
-        .map { it.originalClassDef }
-        .distinctBy { it.type }
-    providers.forEach { provider ->
+    CurrentAccountProviderFingerprint.matchAllClasses().forEach { provider ->
         val currentMatch = CurrentAccountGetterFingerprint(contract).match(provider)
         val current = currentMatch.originalMethod
         val mutable = currentMatch.classDef
