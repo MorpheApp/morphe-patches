@@ -74,36 +74,11 @@ public final class LocalLearningFilter extends BufferPhraseFilter {
                 return null;
             }
 
-            final String title;
-            final String context;
-            if (model.hasVideoWithContextModel()) {
-                // Classic layout.
-                VideoWithContextData data = model.getVideoWithContextModel().getData();
-                if (!FeedVideoRules.isVideoWithContext(data.getCollectionStack())) {
-                    return null; // Playlist or mix.
-                }
-                VideoData video = data.getVideoData();
-                VideoMetadata metadata = video.getMetadata();
-                LockupMetadataViewModel lockup = video.getLockupMetadata().getLockupMetadataViewModel();
-                title = metadata.getTitle().isEmpty() ? lockup.getTitle().getContent() : metadata.getTitle();
-                context = metadata.getByline() + ' ' + lockupText(lockup);
-            } else if (model.getYoutubeModel().getViewModel().hasLockupViewModel()) {
-                // Card layout.
-                LockupViewModel lockupView = model.getYoutubeModel().getViewModel().getLockupViewModel();
-                if (!FeedVideoRules.isVideoLockup(lockupView.getContentType())) {
-                    return null; // Playlist, mix, channel or a type added by a newer YouTube.
-                }
-                LockupMetadataViewModel lockup = lockupView.getMetadata().getLockupMetadataViewModel();
-                title = lockup.getTitle().getContent();
-                context = lockupText(lockup);
-            } else {
-                return null; // Comments, posts, Shorts and other items are never hidden.
-            }
-
-            if (title.isEmpty()) {
+            final FeedCard card = extractCard(model);
+            if (card == null || card.title.isEmpty()) {
                 return null;
             }
-            return LocalLearningAccess.shouldHide(title, context) ? HIDDEN_MATCH : null;
+            return LocalLearningAccess.shouldHide(card.title, card.context) ? HIDDEN_MATCH : null;
         } catch (InvalidProtocolBufferException | RuntimeException ex) {
             // Fail open: a parse failure shows the card.
             Logger.printException(() -> "matchBuffer failure", ex);
@@ -111,8 +86,63 @@ public final class LocalLearningFilter extends BufferPhraseFilter {
         }
     }
 
-    private static String lockupText(LockupMetadataViewModel lockup) {
+    /**
+     * Title and channel line of a Home video card.
+     */
+    private static final class FeedCard {
+        final String title;
+        final String context;
+
+        FeedCard(String title, String context) {
+            this.title = title;
+            this.context = context;
+        }
+    }
+
+    /**
+     * Both card layouts end in the same two texts, so they are read in one place.
+     *
+     * @return The title and channel line of the card, or null if the item is not a single video.
+     */
+    @Nullable
+    private static FeedCard extractCard(ElementModel model) {
+        if (model.hasVideoWithContextModel()) {
+            // Classic layout.
+            VideoWithContextData data = model.getVideoWithContextModel().getData();
+            if (!FeedVideoRules.isVideoWithContext(data.getCollectionStack())) {
+                return null; // Playlist or mix.
+            }
+            VideoData video = data.getVideoData();
+            VideoMetadata metadata = video.getMetadata();
+            LockupMetadataViewModel lockup = video.getLockupMetadata().getLockupMetadataViewModel();
+            final String title = metadata.getTitle().isEmpty()
+                    ? lockup.getTitle().getContent() : metadata.getTitle();
+            return new FeedCard(title, cardText(metadata.getByline(), lockup));
+        }
+
+        if (model.getYoutubeModel().getViewModel().hasLockupViewModel()) {
+            // Card layout.
+            LockupViewModel lockupView = model.getYoutubeModel().getViewModel().getLockupViewModel();
+            if (!FeedVideoRules.isVideoLockup(lockupView.getContentType())) {
+                return null; // Playlist, mix, channel or a type added by a newer YouTube.
+            }
+            LockupMetadataViewModel lockup = lockupView.getMetadata().getLockupMetadataViewModel();
+            return new FeedCard(lockup.getTitle().getContent(), cardText(null, lockup));
+        }
+
+        return null; // Comments, posts, Shorts and other items are never hidden.
+    }
+
+    /**
+     * The channel line of a card, as shown below its title.
+     *
+     * @param channel Channel name of the classic layout, or null if the layout has none.
+     */
+    private static String cardText(@Nullable String channel, LockupMetadataViewModel lockup) {
         StringBuilder text = new StringBuilder();
+        if (channel != null) {
+            text.append(channel).append(' ');
+        }
         for (MetadataRow row : lockup.getMetadata().getContentMetadataViewModel().getMetadataRowsList()) {
             for (MetadataPart part : row.getMetadataPartsList()) {
                 text.append(part.getText().getContent()).append(' ');
