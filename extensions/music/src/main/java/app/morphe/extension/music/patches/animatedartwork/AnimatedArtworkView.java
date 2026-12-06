@@ -60,14 +60,13 @@ final class AnimatedArtworkView extends TextureView
     private static final int IMAGE_ALPHA_TRANSPARENT = 0;
     private static final int IMAGE_ALPHA_OPAQUE = 255;
 
-    /** Drawn as a sibling overlay because TextureView does not support foreground drawables. */
+    /** Draws a dark lower-player backing above the Canvas and below the player controls. */
     private static final class PlayerBackgroundScrimView extends View {
         private final Paint paint = new Paint(Paint.ANTI_ALIAS_FLAG);
 
         PlayerBackgroundScrimView(View anchor) {
             super(anchor.getContext());
             setWillNotDraw(false);
-            setLayerType(View.LAYER_TYPE_SOFTWARE, null);
             setImportantForAccessibility(IMPORTANT_FOR_ACCESSIBILITY_NO);
             setClickable(false);
             setFocusable(false);
@@ -79,10 +78,11 @@ final class AnimatedArtworkView extends TextureView
             if (width <= 0 || height <= 0) return;
             paint.setShader(new LinearGradient(0, 0, 0, height,
                     new int[]{
-                            0x55000000, 0x36000000, Color.TRANSPARENT, Color.TRANSPARENT,
-                            0x2A000000, 0x4D000000, 0x66000000
+                            Color.TRANSPARENT, Color.TRANSPARENT, 0x33000000,
+                            0x88000000, 0xB3000000, 0xB3000000,
+                            0x99000000, 0x66000000, 0x22000000
                     },
-                    new float[]{0f, 0.06f, 0.20f, 0.48f, 0.58f, 0.76f, 1f},
+                    new float[]{0f, 0.45f, 0.51f, 0.56f, 0.63f, 0.84f, 0.92f, 0.98f, 1f},
                     Shader.TileMode.CLAMP));
         }
 
