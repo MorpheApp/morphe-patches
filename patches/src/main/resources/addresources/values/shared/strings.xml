@@ -57,9 +57,7 @@ Second \"item\" text"</string>
     <string name="morphe_settings_search_empty_history_title">Search history is empty</string>
     <string name="morphe_settings_search_empty_history_summary">To save search history, type a search query and press Enter</string>
     <string name="morphe_settings_search_history_title">Show settings search history</string>
-    <string name="morphe_settings_search_history_ai_hint">Remember recent queries and past lookups under the search bar</string>
     <string name="morphe_settings_name_title">Morphe settings name</string>
-    <string name="morphe_settings_name_ai_hint">Rename the entry for these patched options in the app\'s main settings list</string>
     <string name="morphe_settings_name_default_item">Default</string>
     <string name="morphe_settings_name_entry_1" translatable="false">Premium</string>
     <string name="morphe_settings_name_entry_2">Extras</string>
@@ -69,16 +67,13 @@ Second \"item\" text"</string>
     <string name="morphe_settings_name_custom_item_hint">Enter a name</string>
     <string name="morphe_settings_name_empty_warning">Name cannot be empty</string>
     <string name="morphe_settings_new_indicator_days_title">Highlight new settings</string>
-    <string name="morphe_settings_new_indicator_days_ai_hint">Control how long recently added options show a badge after updating the patches</string>
     <string name="morphe_settings_new_indicator_days_summary">Number of days a dot is shown next to settings and options added by an update</string>
     <string name="morphe_settings_new_indicator_days_off">Off</string>
     <string name="morphe_settings_new_indicator_clear_title">Mark all settings as seen</string>
-    <string name="morphe_settings_new_indicator_clear_ai_hint">Clear the unread badge and highlight from every recently added option at once</string>
     <string name="morphe_settings_new_indicator_clear_summary">Remove the dot from all new settings and options</string>
     <string name="morphe_settings_new_indicator_clear_dialog_title">Mark all settings as seen?</string>
     <string name="morphe_settings_new_indicator_clear_dialog_message">The dot is removed from all new settings and options. Settings added by future updates are still highlighted.</string>
     <string name="morphe_show_menu_icons_title">Show Morphe setting icons</string>
-    <string name="morphe_show_menu_icons_ai_hint">Display category icons next to each section in the main preferences list</string>
     <string name="morphe_settings_menu_copy_path">Copied: %s</string>
     <string name="morphe_language_title">Morphe language</string>
     <string name="morphe_language_ai_hint">Use the app in a different language than the phone</string>
@@ -141,17 +136,14 @@ Export the settings to a file to save all of them, or copy without the largest s
     <string name="morphe_debug_screen_title">Debugging</string>
     <string name="morphe_debug_screen_summary">Configure advanced developer options and diagnostic logs</string>
     <string name="morphe_debug_level_title">Debug logging</string>
-    <string name="morphe_debug_level_ai_hint">Record detailed diagnostic messages and troubleshooting output to help report bugs</string>
     <string name="morphe_debug_level_entry_disabled">Disabled</string>
     <string name="morphe_debug_level_entry_debug">Debug</string>
     <string name="morphe_debug_level_entry_verbose">Verbose</string>
     <string name="morphe_debug_toast_on_error_title">Show toast on Morphe error</string>
-    <string name="morphe_debug_toast_on_error_ai_hint">Pop up a small alert banner at the bottom when something goes wrong or crashes</string>
     <string name="morphe_debug_toast_on_error_user_dialog_message">"Turning off error toasts hides all Morphe error notifications.
 
 You will not be notified of any unexpected events"</string>
     <string name="morphe_debug_export_logs_title">Export debug logs</string>
-    <string name="morphe_debug_export_logs_ai_hint">Save or copy diagnostic logs and crash details to share when reporting a bug</string>
     <string name="morphe_debug_export_logs_summary">Export Morphe debug logs</string>
     <string name="morphe_debug_export_logs_success">Debug logs exported successfully</string>
     <string name="morphe_debug_export_logs_failed">Failed to export debug logs</string>
@@ -162,7 +154,6 @@ You will not be notified of any unexpected events"</string>
     <string name="morphe_debug_logs_failed_to_export">Failed to export debug logs: %s</string>
     <string name="morphe_debug_logs_clear_toast">Debug logs cleared</string>
     <string name="morphe_debug_feature_flags_manager_title">Feature flags manager</string>
-    <string name="morphe_debug_feature_flags_manager_ai_hint">Force on, block or search A/B test experiments and app flags</string>
     <string name="morphe_debug_feature_flags_manager_summary">Manage boolean feature flags</string>
     <string name="morphe_debug_feature_flags_manager_search_hint">Search feature flags…</string>
     <!-- Keep short, four of these are shown in one row. -->
@@ -248,7 +239,6 @@ Disabling battery optimizations for MicroG will not negatively affect battery us
 
 Tap the continue button and allow optimization changes"</string>
     <string name="morphe_gms_core_battery_optimization_dialog_title">Show MicroG battery optimization dialog</string>
-    <string name="morphe_gms_core_battery_optimization_dialog_ai_hint">Warn at startup when power saving could kill MicroG, stopping notifications or background playback</string>
     <string name="morphe_gms_core_battery_optimization_dialog_user_dialog_message">"Disabling this will hide the MicroG battery optimization prompt.
 
 If battery optimizations are not changed then you may experience:
@@ -258,12 +248,10 @@ If battery optimizations are not changed then you may experience:
 
     <!-- misc.sharesheet.openSystemShareSheetPatch -->
     <string name="morphe_open_system_share_sheet_title">Open system share sheet</string>
-    <string name="morphe_open_system_share_sheet_ai_hint">Use the native Android sharing menu instead of the app\'s built-in popup</string>
     <string name="morphe_open_system_share_sheet_summary">Opens the system share sheet instead of the in-app one when sharing content</string>
 
     <!-- misc.gms.linkHandlingPatch -->
     <string name="morphe_link_handling_title">App link handling</string>
-    <string name="morphe_link_handling_ai_hint">Make web URLs open in this patched app instead of the stock app or browser</string>
     <string name="morphe_link_handling_summary">Configure links to open in this app</string>
     <string name="morphe_link_handling_step1_title">Step 1: Disable original app links</string>
     <string name="morphe_link_handling_step1_message">Open the original app\'s settings and disable all domain links</string>
@@ -283,7 +271,6 @@ If you want the most trouble free experience, then &lt;b>uninstall&lt;/b> this a
 
     <!-- misc.announcements.patchesUpdateNoticePatch -->
     <string name="morphe_patches_update_notice_title">Show in-app notification for patch updates</string>
-    <string name="morphe_patches_update_notice_ai_hint">Alert at startup when a newer version of Morphe patches is available to repatch</string>
     <string name="morphe_patches_update_notice_entry_off">Off</string>
     <string name="morphe_patches_update_notice_entry_stable">Stable releases</string>
     <string name="morphe_patches_update_notice_entry_dev">Stable and dev releases</string>
@@ -303,9 +290,7 @@ If you want the most trouble free experience, then &lt;b>uninstall&lt;/b> this a
     <!-- Translations should match the language used in 'morphe_custom_playback_speeds_auto'. -->
     <string name="morphe_video_quality_default_entry_1">Auto</string>
     <string name="morphe_video_quality_default_wifi_title">Default video quality on Wi-Fi network</string>
-    <string name="morphe_video_quality_default_wifi_ai_hint">Pick the starting playback resolution when streaming over Wi-Fi, such as 1080p or Auto</string>
     <string name="morphe_video_quality_default_mobile_title">Default video quality on mobile network</string>
-    <string name="morphe_video_quality_default_mobile_ai_hint">Pick the starting playback resolution on cellular data to save bandwidth or get sharper video</string>
 
     <!-- Shared strings -->
     <!-- In languages where "About" is ambiguous, translate this as "About Morphe" (i.e., About this app). -->
@@ -315,15 +300,11 @@ If you want the most trouble free experience, then &lt;b>uninstall&lt;/b> this a
     <string name="morphe_navigation_bar_screen_title">Navigation bar</string>
     <string name="morphe_post_buttons_screen_title">Post buttons</string>
     <string name="morphe_custom_branding_icon_title">App icon</string>
-    <string name="morphe_custom_branding_icon_ai_hint">Change the launcher icon on your home screen and app drawer</string>
     <string name="morphe_download">Download</string>
     <string name="morphe_hide_create_button_title">Hide Create button</string>
-    <string name="morphe_hide_create_button_ai_hint">Remove the plus button for creating posts or uploading from the bottom navigation bar</string>
     <string name="morphe_hide_post_comment_button_title">Hide Comment button</string>
-    <string name="morphe_hide_post_comment_button_ai_hint">Remove the reply icon and comment count button from posts in the feed</string>
     <string name="morphe_sanitize_sharing_links_summary">Removes tracking query parameters from shared links</string>
     <string name="morphe_sanitize_sharing_links_title">Sanitize sharing links</string>
-    <string name="morphe_sanitize_sharing_links_ai_hint">Clean copied URLs by stripping si, feature and other tracking tags before sending</string>
     <string name="morphe_settings_add">Add</string>
     <string name="morphe_settings_clear">Clear</string>
     <string name="morphe_settings_close">Close</string>
