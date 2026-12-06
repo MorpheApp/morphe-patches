@@ -82,7 +82,11 @@ val localLearningPatch = patch(
                         inputType = InputType.TEXT_MULTI_LINE,
                         tag = "$PREFERENCES_PACKAGE.LocalLearningImportExportPreference"
                     ),
-                    SwitchPreference("morphe_local_learning_erase"),
+                    NonInteractivePreference(
+                        key = "morphe_local_learning_erase",
+                        tag = "$PREFERENCES_PACKAGE.LocalLearningErasePreference",
+                        selectable = true
+                    ),
                     screenInfoPreferenceCategory(
                         key = "morphe_local_learning_about_category",
                         preferences = setOf(

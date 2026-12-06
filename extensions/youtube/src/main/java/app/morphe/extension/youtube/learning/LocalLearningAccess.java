@@ -20,6 +20,11 @@ public final class LocalLearningAccess {
         return LocalLearning.shouldHide(title, contextText);
     }
 
+    /** Deletes the learned profile now, after the user confirms it. */
+    public static void eraseNow() {
+        LocalLearning.eraseNow();
+    }
+
     private LocalLearningAccess() {
     }
 }

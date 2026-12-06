@@ -373,6 +373,25 @@ public final class LocalLearning {
         scheduleSave();
     }
 
+    /** Deletes the learned profile now, without waiting for a restart. */
+    public static void eraseNow() {
+        if (!ENABLED) return;
+        synchronized (LOCK) {
+            engine.clear();
+            decisions.clear();
+            loaded = true; // Nothing left to load; do not read the old file again.
+        }
+        Utils.runOnBackgroundThread(() -> {
+            synchronized (WRITE_LOCK) {
+                final File file = getFile();
+                if (file.exists() && !file.delete()) {
+                    Logger.printException(() -> "Could not delete learning data");
+                }
+            }
+        });
+        Logger.printDebug(() -> "Local learning data erased");
+    }
+
     public static void blockChannel(String channelName) {
         synchronized (LOCK) {
             ensureLoaded();
