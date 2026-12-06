@@ -38,6 +38,8 @@ public class PreferredCaptionLanguagePatch {
     public interface SubtitleManagerInterface {
         /** Native track catalog installed for the current playback. */
         default Object patch_getCaptionCatalogIdentity() { return null; }
+        /** Playback session of the manager. Added in 21.30+. */
+        @Nullable
         default Object patch_getCaptionNativeSession() { return null; }
         // Methods are added during patching.
 
@@ -548,9 +550,13 @@ public class PreferredCaptionLanguagePatch {
         managerVideo = null;
     }
 
+    /**
+     * Injection point.
+     * A selection that is applied again is not a manual selection.
+     */
     public static int normalizeSelectionReason(int reason) {
         return AutoCaptionsPatch.isManualSelection(reason) && Boolean.TRUE.equals(replayingSelection.get())
-                ? 2 : reason;
+                ? AutoCaptionsPatch.SELECTION_REASON_TRACKS_LOADED : reason;
     }
 
     /**

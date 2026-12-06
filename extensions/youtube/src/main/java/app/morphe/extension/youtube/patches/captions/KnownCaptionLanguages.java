@@ -68,6 +68,11 @@ public final class KnownCaptionLanguages {
     private static final LinkedHashMap<String, Session> sessions = new LinkedHashMap<>(MAX_SESSIONS, 0.75f, true);
     private static volatile Buffer lastBuffer;
     private static volatile boolean hasSessionEvidence;
+    /**
+     * Track that {@link #restoreSuppressedTrackForAudioChange} restored for the audio change in progress.
+     */
+    @Nullable
+    private static CaptionTrackInterface audioChangeRestoredTrack;
 
     private static final class Session {
         Audio format;
@@ -311,20 +316,21 @@ public final class KnownCaptionLanguages {
                 && PreferredCaptionLanguagePatch.canDisplayTrack(track)) {
             session(nonce).selection = new Selection(new WeakReference<>(dispatcher), new WeakReference<>(catalog),
                     event, track, video, shorts, false);
+            traceDecision("manual-selection", reason, memory, baselineDisabled, baselineDisabled);
             return baselineDisabled;
         }
-        Session previousSession = sessions.get(nonce);
-        Selection previousSelection = previousSession == null ? null : previousSession.selection;
-        // Manual intent belongs to the playback, not its replaceable audio/track catalog.
-        if (previousSelection != null && AutoCaptionsPatch.isManualSelection(
-                previousSelection.event.patch_captionSelectionReason())
+        Session previous = sessions.get(nonce);
+        Selection previousSelection = previous == null ? null : previous.selection;
+        // A manual choice belongs to the playback, and stays when its audio and caption tracks change.
+        if (previousSelection != null
+                && AutoCaptionsPatch.isManualSelection(previousSelection.event.patch_captionSelectionReason())
                 && previousSelection.dispatcher.get() == dispatcher && previousSelection.video.equals(video)
                 && selectionNonce(previousSelection.event.patch_captionPlaybackNonce(), nonce) != null) {
+            traceDecision("manual-playback", reason, memory, baselineDisabled, baselineDisabled);
             return baselineDisabled;
         }
         if (!eligible(baselineDisabled, forced, reason, memory)
                 || !PreferredCaptionLanguagePatch.canDisplayTrack(track)) {
-            Session previous = sessions.get(nonce);
             if (previous != null) previous.selection = null;
             traceDecision("native-selection", reason, memory, baselineDisabled, baselineDisabled);
             return baselineDisabled;
@@ -363,6 +369,7 @@ public final class KnownCaptionLanguages {
     @Nullable
     public static synchronized CaptionTrackInterface restoreSuppressedTrackForAudioChange(
             Dispatcher dispatcher, @Nullable CaptionTrackInterface track) {
+        audioChangeRestoredTrack = null;
         if (track != null) {
             CaptionPlaybackTrace.ccDubLookup(dispatcher, "native-track");
             return track;
@@ -386,7 +393,7 @@ public final class KnownCaptionLanguages {
         }
         if (selection.dispatcher.get() != dispatcher
                 || selectionNonce(selection.event.patch_captionPlaybackNonce(), nonce) == null
-                || AutoCaptionsPatch.captionScope(manager) == -1) {
+                || AutoCaptionsPatch.captionScope(manager) == AutoCaptionsPatch.CaptionScope.NOT_OWNED) {
             CaptionPlaybackTrace.ccDubLookup(dispatcher, "selection-owner-mismatch");
             return null;
         }
@@ -404,22 +411,36 @@ public final class KnownCaptionLanguages {
         CaptionPlaybackTrace.ccDubLookup(dispatcher, "candidate");
         CaptionPlaybackTrace.ccSelection(selection.track, "audio-change-remap");
         // Native code resolves this key against the current audio's caption list before dispatch.
+        audioChangeRestoredTrack = selection.track;
         return selection.track;
     }
 
-    /** Preserve a suppressed translation after native direct-track remapping. */
+    /**
+     * Injection point.
+     * Called with the track of the new audio that matches the track
+     * that {@link #restoreSuppressedTrackForAudioChange} returned.
+     *
+     * @return The matching track, or if the restored track is a translation that the new audio
+     *         has no track for, the same translation of the caption source of the new audio.
+     */
     @Nullable
     public static synchronized CaptionTrackInterface restoreTranslationAfterAudioChange(
-            Dispatcher dispatcher, @Nullable CaptionTrackInterface saved, @Nullable CaptionTrackInterface remapped) {
-        if (remapped != null) return remapped;
-        if (!(saved instanceof AutoTranslateCaptionsPatch.CaptionTrackInterface translated)
-                || !AutoTranslateCaptionsPatch.isTranslationTrack(translated)
-                || !(dispatcher instanceof SubtitleManagerInterface manager)) return remapped;
-        CaptionTrackInterface source = PreferredCaptionLanguagePatch.blockTranslationSource(manager, saved);
-        if (!(source instanceof AutoTranslateCaptionsPatch.CaptionTrackInterface original)) return remapped;
-        CaptionTrackInterface restored = AutoTranslateCaptionsPatch.createTranslation(original,
-                translated.patch_getLanguageCode(), java.util.Locale.getDefault());
-        return restored == null ? remapped : restored;
+            Dispatcher dispatcher, @Nullable CaptionTrackInterface remapped) {
+        CaptionTrackInterface saved = audioChangeRestoredTrack;
+        audioChangeRestoredTrack = null;
+        if (remapped != null || saved == null) return remapped;
+        try {
+            if (!(saved instanceof AutoTranslateCaptionsPatch.CaptionTrackInterface translated)
+                    || !AutoTranslateCaptionsPatch.isTranslationTrack(translated)
+                    || !(dispatcher instanceof SubtitleManagerInterface manager)) return null;
+            CaptionTrackInterface source = PreferredCaptionLanguagePatch.blockTranslationSource(manager, saved);
+            if (!(source instanceof AutoTranslateCaptionsPatch.CaptionTrackInterface original)) return null;
+            return AutoTranslateCaptionsPatch.createTranslation(original,
+                    translated.patch_getLanguageCode(), Locale.getDefault());
+        } catch (Exception ex) {
+            Logger.printException(() -> "restoreTranslationAfterAudioChange failure", ex);
+            return null;
+        }
     }
 
     static boolean eligible(boolean baselineDisabled, boolean forced, int reason,

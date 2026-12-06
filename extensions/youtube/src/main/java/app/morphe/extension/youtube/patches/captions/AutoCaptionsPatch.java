@@ -14,27 +14,55 @@ package app.morphe.extension.youtube.patches.captions;
 import android.os.SystemClock;
 import android.view.View;
 
-import app.morphe.extension.youtube.patches.captions.PreferredCaptionLanguagePatch.SubtitleManagerInterface;
+import androidx.annotation.Nullable;
 
 import java.util.concurrent.atomic.AtomicLong;
 
 import app.morphe.extension.shared.Logger;
 import app.morphe.extension.shared.settings.EnumSetting;
 import app.morphe.extension.youtube.patches.VideoInformation;
+import app.morphe.extension.youtube.patches.captions.PreferredCaptionLanguagePatch.SubtitleManagerInterface;
 import app.morphe.extension.youtube.settings.Settings;
 import app.morphe.extension.youtube.shared.PlayerType;
 
 @SuppressWarnings("unused")
 public class AutoCaptionsPatch {
 
-    /** Implemented by the native Watch and Reel player views. */
+    /**
+     * Player view of the regular player or the Shorts player.
+     */
     public interface CaptionHost {
+        // Methods are added during patching.
         boolean patch_isShortsCaptionHost();
     }
 
-    /** Exposes the native session's controller back-reference. */
+    /**
+     * Playback session of a player.
+     */
     public interface CaptionSession {
+        // Methods are added during patching.
+
+        /**
+         * @return The player of this session, or null if the session has none or several.
+         */
+        @Nullable
         VideoInformation.PlaybackController patch_getCaptionPlayer();
+    }
+
+    /**
+     * Player that a subtitle manager belongs to.
+     */
+    enum CaptionScope {
+        /** The manager has no session, or it is not the current session of its player. */
+        NOT_OWNED,
+        /** The player view of the session is not attached to a regular or Shorts player. */
+        UNKNOWN,
+        REGULAR,
+        SHORTS;
+
+        boolean isKnown() {
+            return this == REGULAR || this == SHORTS;
+        }
     }
 
     public enum AutoCaptionsStyle {
@@ -69,7 +97,7 @@ public class AutoCaptionsPatch {
      * Reason of a caption track selection, when YouTube selects the track itself
      * because the caption tracks of a video are loaded. The selections of the user have other reasons.
      */
-    private static final int SELECTION_REASON_TRACKS_LOADED = 2;
+    static final int SELECTION_REASON_TRACKS_LOADED = 2;
 
     // The player CC button uses the default selection type with this dispatch reason.
     private static final int SELECTION_REASON_USER = 1;
@@ -132,39 +160,58 @@ public class AutoCaptionsPatch {
                 ? ManualVisibility.migrateShorts(Settings.SHORTS_AUTO_CAPTIONS_STYLE.get()) : shorts;
     }
 
-    /** Returns -1 for a rejected owner, -2 for an owned but unclassified host, 0 for Watch, 1 for Shorts. */
-    static int captionScope(SubtitleManagerInterface manager) {
+    /**
+     * The player scope is hooked in 21.30+, together with the known caption languages.
+     */
+    private static boolean hasCaptionScope(SubtitleManagerInterface manager) {
+        return manager instanceof KnownCaptionLanguages.Dispatcher;
+    }
+
+    static CaptionScope captionScope(SubtitleManagerInterface manager) {
         Object nativeSession = manager.patch_getCaptionNativeSession();
-        if (!(nativeSession instanceof CaptionSession session)) return -1;
-        var controller = session.patch_getCaptionPlayer();
-        if (controller == null) return -1;
+        if (!(nativeSession instanceof CaptionSession session)) return CaptionScope.NOT_OWNED;
+        VideoInformation.PlaybackController controller = session.patch_getCaptionPlayer();
+        if (controller == null) return CaptionScope.NOT_OWNED;
         try {
-            if (controller.patch_getCaptionSession() != nativeSession) return -1;
-        } catch (NullPointerException ignored) {
-            // Some native getters dereference a cleared current-playback holder during teardown.
-            return -1;
+            if (controller.patch_getCaptionSession() != nativeSession) return CaptionScope.NOT_OWNED;
+        } catch (NullPointerException ex) {
+            // The current session getter of the player fails while the player is released.
+            Logger.printDebug(() -> "Player has no current caption session", ex);
+            return CaptionScope.NOT_OWNED;
         }
-        int scope = -2;
+
+        CaptionScope scope = CaptionScope.UNKNOWN;
         for (View view = controller.patch_getCaptionHostView(); view != null;
                 view = view.getParent() instanceof View parent ? parent : null) {
             if (view instanceof CaptionHost host) {
-                // A Reel host may contain a reused Watch view.
-                if (host.patch_isShortsCaptionHost()) return 1;
-                scope = 0;
+                // A Shorts player view can contain a reused regular player view.
+                if (host.patch_isShortsCaptionHost()) return CaptionScope.SHORTS;
+                scope = CaptionScope.REGULAR;
             }
         }
         return scope;
     }
 
-    /** Called before the existing one-shot saved-session caption policy. */
-    public static boolean enableRememberedCaptions(boolean nativeEnabled, Object source) {
-        if (!(source instanceof KnownCaptionLanguages.Dispatcher)
-                || !(source instanceof SubtitleManagerInterface manager)) {
-            return nativeEnabled || rememberedVisibility() == ManualVisibility.ON;
+    /**
+     * Injection point.
+     * Called before the playback session patch restores the caption visibility of a saved session.
+     *
+     * @param nativeEnabled If YouTube selects a caption track when the video loads.
+     */
+    public static boolean enableRememberedCaptions(boolean nativeEnabled, SubtitleManagerInterface manager) {
+        try {
+            if (!hasCaptionScope(manager)) {
+                return nativeEnabled || rememberedVisibility() == ManualVisibility.ON;
+            }
+            CaptionScope scope = captionScope(manager);
+            return scope.isKnown()
+                    ? rememberedVisibility(scope == CaptionScope.SHORTS)
+                            .enableDefaultSelection(Settings.AUTO_CAPTIONS_STYLE.get(), nativeEnabled)
+                    : nativeEnabled;
+        } catch (Exception ex) {
+            Logger.printException(() -> "enableRememberedCaptions failure", ex);
+            return nativeEnabled;
         }
-        int scope = captionScope(manager);
-        return scope < 0 ? nativeEnabled : rememberedVisibility(scope == 1)
-                .enableDefaultSelection(Settings.AUTO_CAPTIONS_STYLE.get(), nativeEnabled);
     }
 
     public static boolean hasRememberedChoice(boolean shorts) {
@@ -173,10 +220,11 @@ public class AutoCaptionsPatch {
     }
 
     static boolean shouldRestoreRememberedTrack(int reason, SubtitleManagerInterface manager) {
+        // The native manager also dispatches a null track to clear its state, with reason 0.
         if (reason != SELECTION_REASON_TRACKS_LOADED) return false;
-        if (!(manager instanceof KnownCaptionLanguages.Dispatcher)) return rememberedVisibility() == ManualVisibility.ON;
-        int scope = captionScope(manager);
-        return scope >= 0 && rememberedVisibility(scope == 1) == ManualVisibility.ON;
+        if (!hasCaptionScope(manager)) return rememberedVisibility() == ManualVisibility.ON;
+        CaptionScope scope = captionScope(manager);
+        return scope.isKnown() && rememberedVisibility(scope == CaptionScope.SHORTS) == ManualVisibility.ON;
     }
 
     static boolean isManualSelection(int reason) {
@@ -188,10 +236,14 @@ public class AutoCaptionsPatch {
     }
 
     static void rememberManualChoice(boolean enabled, String source, SubtitleManagerInterface manager) {
-        int scope = manager instanceof KnownCaptionLanguages.Dispatcher
-                ? captionScope(manager) : shortsInFront() ? 1 : 0;
-        if (scope < 0) return;
-        boolean shorts = scope == 1;
+        final boolean shorts;
+        if (hasCaptionScope(manager)) {
+            CaptionScope scope = captionScope(manager);
+            if (!scope.isKnown()) return;
+            shorts = scope == CaptionScope.SHORTS;
+        } else {
+            shorts = shortsInFront();
+        }
         EnumSetting<ManualVisibility> setting = shorts
                 ? Settings.SHORTS_CAPTION_VISIBILITY : Settings.VIDEO_CAPTION_VISIBILITY;
         ManualVisibility choice = enabled ? ManualVisibility.ON : ManualVisibility.OFF;
@@ -250,10 +302,11 @@ public class AutoCaptionsPatch {
             boolean original, boolean forced) {
         final int reason = event.patch_captionSelectionReason();
         if (!(dispatcher instanceof SubtitleManagerInterface manager)) return original;
-        int scope = captionScope(manager);
-        if (scope == -1) return original;
-        Boolean shorts = KnownCaptionLanguages.selectionUsesShorts(dispatcher, event, scope == -2 ? null : scope == 1);
-        // Global policies still apply to an owned player whose host is not yet classified.
+        CaptionScope scope = captionScope(manager);
+        if (scope == CaptionScope.NOT_OWNED) return original;
+        Boolean shorts = KnownCaptionLanguages.selectionUsesShorts(dispatcher, event,
+                scope.isKnown() ? scope == CaptionScope.SHORTS : null);
+        // The global style still applies to a player whose view is not known yet.
         ManualVisibility memory = shorts == null ? ManualVisibility.UNSET : rememberedVisibility(shorts);
         boolean disabled = disableAutoCaptions(original, reason, memory);
         try {
