@@ -45,12 +45,6 @@ import app.morphe.extension.shared.Utils;
 
 public final class WordAnimationUtils {
 
-    /** Temporary overflow debugging: prints layout coordinates to logcat under one tag. */
-
-
-
-
-
     private WordAnimationUtils() {
     }
 
@@ -1245,8 +1239,6 @@ public final class WordAnimationUtils {
             sylSlotWidths[sylIdx] = Math.max(Math.max(mainWidth, romWidth), rubyWidth);
         }
 
-
-
         List<Integer> breakIndices = new ArrayList<>();
         Set<Integer> spaceReplaced = new HashSet<>();
 
@@ -2390,14 +2382,6 @@ public final class WordAnimationUtils {
                     ? populateRtlRomanLine(cs, charXMap, lineLeft, lineRight, totalWidth, isRightAligned, drawX, mainStart, mainEnd, romWidth)
                     : populateLtrRomanLine(cs, charXMap, romanStartShift, lineLeft, lineStart, totalWidth, drawX, mainStart, mainEnd, romWidth);
 
-            // NOTE: do NOT re-position drawX to force annotation inside the line. Re-positioning
-            // (a) moves romaji off its correct anchor, (b) overlaps adjacent clusters, and
-            // (c) feeds the clamped X into timing segments below, corrupting romaji wipe geometry.
-            // `21effc37d` added such a clamp; reverted. Horizontal fitting must wrap/reserve space,
-            // not move romaji. Keep drawX natural for both rendering and timing.
-            float lineRightEdge = lineRight > lineLeft ? lineRight : (lineLeft + totalWidth);
-
-
             float firstRomX = drawX[0];
             float[] localStart = new float[n];
             float[] localEnd = new float[n];
@@ -2451,9 +2435,6 @@ public final class WordAnimationUtils {
         }
         return new RomanStatics(lines, extraPaddingPx);
     }
-
-    /** Logs annotation cluster coordinates for a line, only when something overflows. */
-
 
     private static int populateRtlRomanLine(
             List<RomanizedWordCluster> cs,

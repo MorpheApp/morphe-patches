@@ -207,12 +207,17 @@ final class LyricsProviderConfigDialog {
                 () -> {
                     final Endpoint typed = typedEndpoint(
                             urlInput, tokenInput, modelInput, extraHeadersInput, extraBodyInput, effort[0]);
-                    Settings.LYRICS_AI_EXTRA_BODY.save(typed.extraBody());
-                    Settings.LYRICS_AI_EXTRA_HEADERS.save(typed.extraHeaders());
-                    Settings.LYRICS_AI_BASE_URL.save(typed.baseUrl());
-                    Settings.LYRICS_AI_API_TOKEN.save(typed.apiToken());
-                    Settings.LYRICS_AI_MODEL.save(typed.model());
-                    Settings.LYRICS_AI_REASONING_EFFORT.save(typed.reasoningEffort());
+                    // The dialog shows the slot of a feature that has one, so the edit goes there.
+                    if (LyricsAiEndpointConfig.saved(feature) != null) {
+                        LyricsAiEndpointConfig.save(feature, typed);
+                    } else {
+                        Settings.LYRICS_AI_EXTRA_BODY.save(typed.extraBody());
+                        Settings.LYRICS_AI_EXTRA_HEADERS.save(typed.extraHeaders());
+                        Settings.LYRICS_AI_BASE_URL.save(typed.baseUrl());
+                        Settings.LYRICS_AI_API_TOKEN.save(typed.apiToken());
+                        Settings.LYRICS_AI_MODEL.save(typed.model());
+                        Settings.LYRICS_AI_REASONING_EFFORT.save(typed.reasoningEffort());
+                    }
                     promptField.save();
                     rubyPromptField.save();
                     onSaved.run();

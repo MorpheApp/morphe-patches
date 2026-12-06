@@ -345,7 +345,7 @@ final class LyricsLineView extends TextView {
         if (!isSecondary) {
             return 0;
         }
-        final int fullH = secondaryFullHeight > 0 ? secondaryFullHeight : getMeasuredHeight();
+            final int fullH = secondaryFullHeight > 0 ? secondaryFullHeight : getMeasuredHeight();
         final int targetH = secondaryLayoutVisible
                 ? (fullH > 0 ? fullH + SECONDARY_SPACING_PX : Dim.dp(32))
                 : 0;
@@ -1483,6 +1483,7 @@ final class LyricsLineView extends TextView {
             final float x = touchX - textOriginX();
             final float y = touchY - textOriginY();
 
+            // Translation region: whole translation, unchanged.
             StaticLayout tLayout = syllables.transLayout;
             if (tLayout != null && (syllables.transTopY == 0
                     ? y < tLayout.getHeight()
@@ -1518,6 +1519,7 @@ final class LyricsLineView extends TextView {
                     syllables.animatorRomArgKey, syllables.mainText)
                     : null;
 
+            // Ruby region: above the main text.
             if (y < syllables.mainTopY + syllables.extraRubyHeightPx) {
                 String ruby = syl.syllable().ruby();
                 if ((ruby == null || ruby.isEmpty()) && syllables.rawWordsKey != null
@@ -1529,6 +1531,7 @@ final class LyricsLineView extends TextView {
                 }
             }
 
+            // Romaji region: below the main text.
             if (y >= syllables.mainTopY + syllables.extraRubyHeightPx + syllables.mainLayoutHeight) {
                 String romaji = (resolvedRomaji != null && sylIdx < resolvedRomaji.length)
                         ? resolvedRomaji[sylIdx] : null;
@@ -1544,6 +1547,7 @@ final class LyricsLineView extends TextView {
                 }
             }
 
+            // Main text region: just this syllable's characters.
             int start = syl.startOffset();
             int end = syl.endOffset();
             String mainText = syllables.mainText;
@@ -2106,41 +2110,13 @@ final class LyricsLineView extends TextView {
         releaseSyllableCache();
     }
 
+    /**
+     * Rebuilds the layouts at the next measure. The width is not read here: before the pass
+     * settles it can be narrower than the final one, and a layout wrapped to it would stay.
+     */
     void invalidateForPanelSizeChange() {
-        // Do NOT read a transient pre-layout / pre-padding width here (it reads narrower than the
-        // settled width on a resize/scroll reflow and would cache a wrapped layout). Reset
-        // lastContentWidthPx and clear caches; onMeasure rebuilds once at the settled width,
-        // converging in a single pass, then requestLayout triggers that re-measure.
         lastContentWidthPx = -1;
-        cachedLayout = null;
-        fittedState.width = -1;
-        releaseSyllableCache();
-
-        invalidate();
         requestLayout();
-    }
-
-    /** Re-apply non-layout visual invariants after a width/layout change so a transient can't leave
-     * a line scaled/pivoted/translated as if centered in an over-wide row. Does not touch alignment. */
-    private void reapplyVisualInvariants() {
-        if (getWidth() <= 0 || getHeight() <= 0) return;
-        // duet inset lives on the ROW; lineView itself must have no horizontal padding (no over-wide shift).
-        if (getPaddingLeft() != 0 || getPaddingRight() != 0) {
-            super.setPadding(0, getPaddingTop(), 0, getPaddingBottom());
-        }
-        setPivotX(computeLinePivotX(getWidth()));
-        setPivotY(getHeight() * 0.5f);
-        setScaleX(lookCurScale);
-        setScaleY(lookCurScale);
-        if (getTranslationX() != 0f) setTranslationX(0f);  // never horizontally shifted off its row
-    }
-
-    @Override
-    public void setPadding(int left, int top, int right, int bottom) {
-
-        // lineView never needs horizontal padding; duet inset lives on the row. Force clearing at
-        // the SOURCE (before onMeasure reads width) so contentW==viewW and lines don't wrap.
-        super.setPadding(0, top, 0, bottom);
     }
 
     @Override
@@ -2172,18 +2148,9 @@ final class LyricsLineView extends TextView {
         }
     }
 
-    /** Shortens text for a single logcat line. */
-    private static String abbreviateForLog(@Nullable CharSequence text) {
-        if (text == null) {
-            return "null";
-        }
-        String s = text.toString().replace('\n', '⏎');
-        return s.length() <= 80 ? s : s.substring(0, 80) + "…";
-    }
-
     /** Tells the scroll engine how much room a background vocal now takes, so lines below glide. */
     private void reportSecondaryLayoutHeight() {
-    final int fullH = secondaryFullHeight > 0 ? secondaryFullHeight : getMeasuredHeight();
+        final int fullH = secondaryFullHeight > 0 ? secondaryFullHeight : getMeasuredHeight();
         final int netReportedH = secondaryLayoutVisible && getVisibility() != View.GONE
                 ? fullH + SECONDARY_SPACING_PX : 0;
         if (lastSecondaryReportedH >= 0 && lastSecondaryReportedH != netReportedH && scrollEngine != null) {
@@ -2195,7 +2162,6 @@ final class LyricsLineView extends TextView {
     @Override
     protected void onLayout(boolean changed, int left, int top, int right, int bottom) {
         super.onLayout(changed, left, top, right, bottom);
-        if (changed) reapplyVisualInvariants();
         if (isSecondary) {
             reportSecondaryLayoutHeight();
             final int margins = getLayoutParams() instanceof ViewGroup.MarginLayoutParams mlp
@@ -2612,6 +2578,8 @@ final class LyricsLineView extends TextView {
             Logger.printException(() -> "LyricsLineView onDraw failure", ex);
         }
     }
+
+    // Word animation & syllable romanization cache backed by WordSweepAnimator and WordAnimationUtils.
 
     private static final class SyllableRomanCache {
         final int widthPx;

@@ -1,6 +1,6 @@
 /*
  * Copyright 2026 Morphe.
- * https://github.com/MorpheApp/morphe-patches
+ * https://github.com/MorpheApp/morphe-patches/pull/5757
  *
  * See the included NOTICE file for GPLv3 Section 7 terms that apply to this code.
  */
@@ -12,7 +12,6 @@ import androidx.annotation.Nullable;
 import java.util.ArrayList;
 import java.util.Arrays;
 import java.util.List;
-import java.util.Set;
 
 /**
  * Thai word segmentation by maximum matching ({@code newmm}, PyThaiNLP's dictionary tokenizer),
@@ -99,8 +98,8 @@ public final class ThaiSegmenter {
      * {@return the display units of {@code text}, syllable by syllable when the syllable
      * dictionary is loaded, otherwise word by word}
      *
-     * <p>Thai is unspaced, so without a syllable split a whole word (e.g. {@code สวัสดี})
-     * becomes one display slot and its whole RTGS reading ({@code swatdi}) is drawn over a
+     * <p>Thai is unspaced, so without a syllable split a whole word (such as the greeting
+     * sawatdi) becomes one display slot and its whole RTGS reading is drawn over a
      * compact Thai run, pressing into the neighbouring romanization. One syllable per slot
      * gives the same horizontal expansion CJK gets, one short reading per character.
      */
@@ -170,10 +169,5 @@ public final class ThaiSegmenter {
             }
         }
         return groups;
-    }
-
-    /** exposed for tests: TCC end positions, no dictionary. */
-    public static Set<Integer> tccEndPositions(String text) {
-        return ThaiCharacterCluster.endPositions(text);
     }
 }

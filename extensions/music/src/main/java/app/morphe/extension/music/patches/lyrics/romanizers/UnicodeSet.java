@@ -1,24 +1,28 @@
 /*
  * Copyright 2026 Morphe.
- * https://github.com/MorpheApp/morphe-patches
+ * https://github.com/MorpheApp/morphe-patches/pull/5757
  *
  * See the included NOTICE file for GPLv3 Section 7 terms that apply to this code.
  */
 
 package app.morphe.extension.music.patches.lyrics.romanizers;
 
+import androidx.annotation.Nullable;
+
 import java.util.ArrayList;
+import java.util.HashSet;
 import java.util.List;
 import java.util.Locale;
 import java.util.Map;
 import java.util.Set;
 
+import app.morphe.extension.shared.Logger;
+
 /**
  * Minimal CLDR UnicodeSet for transliteration rules: {@code [a-z]}, {@code [^..]}, ranges,
- * {@code U+XXXX}, multi-char {@code {ab}}, {@code [:Script=X:]}/{@code \p{Script=X}},
- * {@code \p{...}} classes, {@code $var}, basic combining-class {@code \p{ccc=...}}, and
- * {@code &} intersection at the top level. Not the full UnicodeSet language, but covers CLDR
- * {@code X→Latin} transforms.
+ * hex escapes, multi-char {@code {ab}}, {@code [:Script=X:]} and {@code \p{Script=X}},
+ * {@code \p{...}} general categories and {@code $var}. A combining class {@code \p{ccc=...}} is
+ * ignored. Not the full UnicodeSet language, but enough for the CLDR {@code X-Latin} transforms.
  */
 final class UnicodeSet {
 
@@ -26,20 +30,19 @@ final class UnicodeSet {
     private final List<int[]> ranges;        // inclusive [start,end] code points
     private final Set<String> strings;       // multi-char members
     private final Set<Character.UnicodeScript> scripts;
-    private final int ccc;                   // required combining class, or -1 for any
+    @Nullable
     private final String[] namedClass;       // e.g. \p{L}, \p{Mn} -> resolved by match
 
     private UnicodeSet(boolean negated, List<int[]> ranges, Set<String> strings,
-                       Set<Character.UnicodeScript> scripts, int ccc, String[] namedClass) {
+                       Set<Character.UnicodeScript> scripts, @Nullable String[] namedClass) {
         this.negated = negated;
         this.ranges = ranges;
         this.strings = strings;
         this.scripts = scripts;
-        this.ccc = ccc;
         this.namedClass = namedClass;
     }
 
-    /** Parse a `[...]` set; {@code vars} for {@code $var}. Returns null on malformed input. */
+    /** Parses a {@code [...]} set, resolving {@code $var} references through {@code vars}. */
     static UnicodeSet parse(String body, Map<String, String> vars) {
         boolean negated = false;
         String s = body.trim();
@@ -52,9 +55,8 @@ final class UnicodeSet {
             s = s.substring(1);
         }
         List<int[]> ranges = new ArrayList<>();
-        Set<String> strings = new java.util.HashSet<>();
-        Set<Character.UnicodeScript> scripts = new java.util.HashSet<>();
-        int ccc = -1;
+        Set<String> strings = new HashSet<>();
+        Set<Character.UnicodeScript> scripts = new HashSet<>();
         String[] named = null;
 
         int i = 0;
@@ -74,22 +76,13 @@ final class UnicodeSet {
                 if (pl.startsWith("script=")) {
                     scripts.add(scriptByName(pl.substring(7)));
                 } else if (pl.startsWith("ccc=")) {
-                    String v = pl.substring(4);
-                    ccc = v.equals("0") ? 0 : (v.equals("above") ? 230 : (v.equals("below") ? 220 : ccc));
+                    Logger.printDebug(() -> "Combining class is not supported in a CLDR set: " + prop);
                 } else if (pl.length() <= 3) {
                     named = new String[]{pl};
                 } else {
                     scripts.add(scriptByName(pl));
                 }
                 continue;
-            }
-            if (s.startsWith("\\" + "u", i) && i + 6 <= s.length()) {
-                try {
-                    int cp = Integer.parseInt(s.substring(i + 2, i + 6), 16);
-                    ranges.add(new int[]{cp, cp});
-                    i += 6;
-                    continue;
-                } catch (NumberFormatException ignored) { }
             }
             if (s.charAt(i) == '$') {
                 int j = i + 1;
@@ -133,7 +126,7 @@ final class UnicodeSet {
                 ranges.add(new int[]{cp, cp});
             }
         }
-        return new UnicodeSet(negated, ranges, strings, scripts, ccc, named);
+        return new UnicodeSet(negated, ranges, strings, scripts, named);
     }
 
     boolean contains(int cp) {
@@ -142,18 +135,12 @@ final class UnicodeSet {
     }
 
     private boolean rawContains(int cp) {
-        // combining-class (\p{ccc=...}) parsed but not enforced on this runtime
         if (namedClass != null && !matchesNamedClass(cp, namedClass[0])) return false;
         for (Character.UnicodeScript sc : scripts) {
             if (Character.UnicodeScript.of(cp) == sc) return true;
         }
         for (int[] r : ranges) if (cp >= r[0] && cp <= r[1]) return true;
-        if (scripts.isEmpty() && ranges.isEmpty() && namedClass == null && ccc < 0) return false;
         return false;
-    }
-
-    boolean containsString(String s) {
-        return strings.contains(s);
     }
 
     boolean hasMultiCharStrings() {
@@ -244,9 +231,8 @@ final class UnicodeSet {
 
     private static int unescapeChar(String s, int at) {
         char e = s.charAt(at + 1);
-        if (e == 'u' && at + 6 <= s.length()) {
-            try { return Integer.parseInt(s.substring(at + 2, at + 6), 16); }
-            catch (NumberFormatException ignored) { }
+        if (isHexEscape(s, at)) {
+            return Integer.parseInt(s.substring(at + 2, at + 6), 16);
         }
         return switch (e) {
             case 'n' -> '\n'; case 't' -> '\t'; case 'r' -> '\r';
@@ -255,7 +241,15 @@ final class UnicodeSet {
     }
 
     private static int escapeWidth(String s, int at) {
-        char e = s.charAt(at + 1);
-        return (e == 'u' && at + 6 <= s.length()) ? 6 : 2;
+        return isHexEscape(s, at) ? 6 : 2;
+    }
+
+    /** Whether a backslash at {@code at} starts a four digit hex escape. */
+    private static boolean isHexEscape(String s, int at) {
+        if (s.charAt(at + 1) != 'u' || at + 6 > s.length()) return false;
+        for (int i = at + 2; i < at + 6; i++) {
+            if (Character.digit(s.charAt(i), 16) < 0) return false;
+        }
+        return true;
     }
 }

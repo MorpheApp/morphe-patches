@@ -1,11 +1,13 @@
 /*
  * Copyright 2026 Morphe.
- * https://github.com/MorpheApp/morphe-patches
+ * https://github.com/MorpheApp/morphe-patches/pull/5757
  *
  * See the included NOTICE file for GPLv3 Section 7 terms that apply to this code.
  */
 
 package app.morphe.extension.music.patches.lyrics.derive;
+
+import androidx.annotation.Nullable;
 
 import org.json.JSONException;
 import org.json.JSONObject;
@@ -87,6 +89,7 @@ public final class LyricsAiEndpointConfig {
     }
 
     /** The saved slot of a feature, or null when it never saved one. */
+    @Nullable
     public static Endpoint saved(Feature feature) {
         final String raw = Settings.LYRICS_AI_ENDPOINT_SLOTS.get();
         if (raw == null || raw.trim().isEmpty()) {
@@ -104,23 +107,18 @@ public final class LyricsAiEndpointConfig {
     public static void save(Feature feature, Endpoint endpoint) {
         final Map<String, Endpoint> all = loadAll();
         all.put(feature.key, endpoint);
-        final JSONObject obj = new JSONObject();
-        for (Map.Entry<String, Endpoint> entry : all.entrySet()) {
-            try {
-                obj.put(entry.getKey(), entry.getValue().toJson());
-            } catch (JSONException ex) {
-                Logger.printException(() -> "Could not save AI endpoint slot " + entry.getKey(), ex);
-            }
-        }
-        Settings.LYRICS_AI_ENDPOINT_SLOTS.save(obj.toString());
+        storeAll(all);
     }
 
     /** Removes a feature's slot so it falls back to the shared endpoint again. */
     public static void clear(Feature feature) {
         final Map<String, Endpoint> all = loadAll();
-        if (all.remove(feature.key) == null) {
-            return;
+        if (all.remove(feature.key) != null) {
+            storeAll(all);
         }
+    }
+
+    private static void storeAll(Map<String, Endpoint> all) {
         final JSONObject obj = new JSONObject();
         for (Map.Entry<String, Endpoint> entry : all.entrySet()) {
             try {

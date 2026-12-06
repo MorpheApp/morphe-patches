@@ -17,18 +17,17 @@ import java.util.Locale;
 import java.util.Map;
 
 /**
- * A minimal CLDR transliteration engine (no ICU, no full ICU4J), reading raw CLDR
- * {@code transforms/*.txt} rule syntax for {@code X→Latin}. Supports what real
- * {@code X-Latin}/{@code InterIndic}/{@code Thai*} transforms need beyond literal mapping:
+ * A minimal CLDR transliteration engine (no ICU), reading the raw CLDR
+ * {@code transforms/*.txt} rule syntax of {@code X-Latin}. Supports what the real
+ * {@code X-Latin} and {@code InterIndic} transforms need beyond literal mapping:
  *
  * <ul>
  *   <li>{@code ::NFD}/{@code ::NFC}/{@code ::NFKC}/{@code ::NFKD} normalization stages;</li>
  *   <li>{@code ::Name} chained sub-transforms (e.g. {@code ::X-InterIndic; ::InterIndic-Latin;}),
  *       resolved through a {@link TransformResolver}, including PUA intermediate passthrough;</li>
- *   <li>{@code ::UnicodeSet} input filter stage;</li>
- *   <li>contextual rules {@code left { match } right → replacement}, cursor {@code |},</li>
+ *   <li>contextual rules {@code left { match } right -> replacement}, cursor {@code |},</li>
  *   <li>UnicodeSet match/context (see {@link UnicodeSet}), {@code $variables}, longest-match +
- *       rule order, {@code →}/{@code ↔}, and {@code ←} parsed (reverse; not applied forward);</li>
+ *       rule order, forward and two-way arrows (reverse-only rules are parsed but never applied);</li>
  *   <li>single-quoted literals and {@code \} escapes.</li>
  * </ul>
  */
@@ -79,7 +78,7 @@ final class CldrTransliterator {
 
             if (line.startsWith("::")) {
                 if (current != null && !current.isEmpty()) { stages.add(new RulesStage(current)); current = null; }
-                addDirectiveStage(stages, line.substring(2), vars);
+                addDirectiveStage(stages, line.substring(2));
                 continue;
             }
             Rule rule = parseRule(line, vars);
@@ -89,6 +88,11 @@ final class CldrTransliterator {
             }
         }
         if (current != null && !current.isEmpty()) stages.add(new RulesStage(current));
+        for (Stage stage : stages) {
+            if (stage instanceof RulesStage rules) {
+                for (int i = 0; i < rules.rules().size(); i++) rules.rules().get(i).order = i;
+            }
+        }
         return new CldrTransliterator(stages, vars, resolver);
     }
 
@@ -99,10 +103,6 @@ final class CldrTransliterator {
         return s;
     }
 
-    boolean isEmpty() {
-        return stages.isEmpty();
-    }
-
     private interface Stage {
         String apply(String input, Map<String, String> vars, TransformResolver resolver);
     }
@@ -110,14 +110,6 @@ final class CldrTransliterator {
     private record NormalizeStage(Normalizer.Form form) implements Stage {
         public String apply(String input, Map<String, String> vars, TransformResolver resolver) {
             return Normalizer.normalize(input, form);
-        }
-    }
-
-    private record FilterStage(UnicodeSet set) implements Stage {
-        public String apply(String input, Map<String, String> vars, TransformResolver resolver) {
-            // A CLDR `::[...]` narrows which characters the following rules may rewrite; it does
-            // not delete the others. Spaces, digits and punctuation must survive intact.
-            return input;
         }
     }
 
@@ -134,7 +126,7 @@ final class CldrTransliterator {
         }
     }
 
-    private static void addDirectiveStage(List<Stage> stages, String directive, Map<String, String> vars) {
+    private static void addDirectiveStage(List<Stage> stages, String directive) {
         String d = directive.trim();
         if (d.endsWith(";")) d = d.substring(0, d.length() - 1).trim();
         String key = d.toUpperCase(Locale.ROOT).trim();
@@ -148,10 +140,9 @@ final class CldrTransliterator {
             case "NFKC" -> stages.add(new NormalizeStage(Normalizer.Form.NFKC));
             case "NFKD" -> stages.add(new NormalizeStage(Normalizer.Form.NFKD));
             default -> {
-                if (d.startsWith("[")) {
-                    UnicodeSet set = UnicodeSet.parse(d, vars);
-                    if (set != null) stages.add(new FilterStage(set));
-                } else if (!d.isEmpty()) {
+                // A global filter `::[...]` only narrows which characters the rules may rewrite,
+                // and the rules of an X-Latin transform only name letters of X, so it is skipped.
+                if (!d.isEmpty() && !d.startsWith("[")) {
                     // Chained sub-transform resolved by name; BreakInternal cannot be modeled, so pass through.
                     String name = unquote(d);
                     if (!isNoOpDirective(name)) stages.add(new ChainStage(name));
@@ -178,31 +169,23 @@ final class CldrTransliterator {
 
     @Nullable
     private static Rule parseRule(String line, Map<String, String> vars) {
-        int arrow = arrowIndex(line);
-        
-        if (arrow < 0) return null;
-        boolean reverseOnly;
-        String leftPart;
-        String rightPart;
-        char ac = line.charAt(arrow);
-        reverseOnly = ac == '←';
-        int semi = indexOfUnescaped(line, ';', arrow + 1);
-        leftPart = line.substring(0, arrow);
-        // Ignore CLDR output context (`→ repl | context`) and the cursor for forward Latin.
-        rightPart = line.substring(arrow + 1, semi >= 0 ? semi : line.length()).trim();
+        final int arrow = arrowIndex(line);
+        // Forward X-Latin does not apply reverse-only rules.
+        if (arrow < 0 || line.charAt(arrow) == '←') return null;
+        final int semi = indexOfUnescaped(line, ';', arrow + 1);
+        final String leftPart = line.substring(0, arrow);
+        // Ignore the CLDR output context (`-> repl | context`) and the cursor for forward Latin.
+        final String rightPart = line.substring(arrow + 1, semi >= 0 ? semi : line.length()).trim();
 
-        String leftCtx = "";
-        String match = leftPart.trim();
-        String rightCtx = "";
-        int openBrace = indexOfUnescaped(leftPart, '{', 0);
-        if (openBrace >= 0) {
-            int closeBrace = indexOfUnescaped(leftPart, '}', openBrace + 1);
-            leftCtx = leftPart.substring(0, openBrace).trim();
-            match = leftPart.substring(openBrace + 1, closeBrace < 0 ? leftPart.length() : closeBrace).trim();
-            rightCtx = leftPart.substring(closeBrace < 0 ? leftPart.length() : closeBrace + 1).trim();
-        }
+        // Either context may be given alone: `left { match` and `match } right` are both valid.
+        final int openBrace = indexOfContextBrace(leftPart, '{', 0);
+        final int closeBrace = indexOfContextBrace(leftPart, '}', openBrace + 1);
+        String leftCtx = openBrace >= 0 ? leftPart.substring(0, openBrace).trim() : "";
+        String rightCtx = closeBrace >= 0 ? leftPart.substring(closeBrace + 1).trim() : "";
         // The cursor marks an insertion point; forward replacement drops it.
-        match = match.replace("|", "");
+        final String match = leftPart.substring(openBrace + 1,
+                closeBrace >= 0 ? closeBrace : leftPart.length()).trim().replace("|", "");
+        if (match.isEmpty()) return null;
 
         Rule r = new Rule();
         if (leftCtx.endsWith("^") || leftCtx.startsWith("^")) {
@@ -211,24 +194,18 @@ final class CldrTransliterator {
         }
         r.leftSet = parseCtxSet(leftCtx, vars);
         r.leftLiteral = r.leftSet == null ? expandVars(unquote(leftCtx), vars) : null;
-        if (match.startsWith("[") || (match.length() >= 2 && match.startsWith("["))) {
-            r.matchSet = UnicodeSet.parse(match, vars);
-        } else if (isSingleSet(match, vars)) {
+        if (isSingleSet(match, vars)) {
             r.matchSet = UnicodeSet.parse(match, vars);
         }
         if (r.matchSet == null) r.matchLiteral = expandVars(unquote(match), vars);
-        if (rightCtx.endsWith("$") || rightCtx.startsWith("$")) {
+        // A trailing `$` anchors the rule at the end of the text. A leading `$` names a variable.
+        if (rightCtx.endsWith("$")) {
             r.rightEndAnchor = true;
-            rightCtx = rightCtx.replace("$", "").trim();
+            rightCtx = rightCtx.substring(0, rightCtx.length() - 1).trim();
         }
-        // `$` at the start of right context is also an end anchor in CLDR; `^`/`.` are loose.
         r.rightSet = parseCtxSet(rightCtx, vars);
         r.rightLiteral = r.rightSet == null ? expandVars(unquote(rightCtx), vars) : null;
         r.replacement = expandVars(unquote(rightPart.replace("|", "")), vars);
-
-
-        if (reverseOnly) return null; // forward X→Latin does not apply reverse-only rules
-        
         return r;
     }
 
@@ -252,8 +229,6 @@ final class CldrTransliterator {
         StringBuilder out = new StringBuilder();
         int i = 0;
         final int n = input.length();
-        int idx = 0;
-        for (Rule r : rules) r.order = idx++;
         while (i < n) {
             Rule best = null;
             int bestLen = 0;
@@ -368,7 +343,7 @@ final class CldrTransliterator {
                 if (c == '[') bracket++;
                 else if (c == ']') bracket = Math.max(0, bracket - 1);
                 // `{` and `}` are context delimiters, not paired brackets: real CLDR writes
-                // `$wordBoundary{ντ → d` and `Θ} $lower → Th` with an unmatched brace, and
+                // `$wordBoundary{X -> d` and `X} $lower -> Th` with an unmatched brace, and
                 // tracking their depth would swallow every following rule after the first line.
                 else if ((c == ';' || c == '\n' || c == '\r') && bracket == 0) { segs.add(cur.toString()); cur.setLength(0); continue; }
             }
@@ -390,7 +365,7 @@ final class CldrTransliterator {
         return -1;
     }
 
-    /** index of the rule arrow `→`/`←`/`↔`, not escaped. */
+    /** Index of the unescaped rule arrow (forward, reverse or two-way), or -1. */
     private static int arrowIndex(String s) {
         for (int i = 0; i < s.length(); i++) {
             char c = s.charAt(i);
@@ -399,6 +374,20 @@ final class CldrTransliterator {
         // `::X->Y;` ASCII arrow for directives
         for (int i = 0; i < s.length() - 1; i++) {
             if (s.charAt(i) == '-' && s.charAt(i + 1) == '>' && i > 0 && s.charAt(i - 1) != '\\') return i;
+        }
+        return -1;
+    }
+
+    /** Index of a context brace outside sets, quotes and escapes, or -1. */
+    private static int indexOfContextBrace(String s, char brace, int from) {
+        int depth = 0;
+        for (int i = from; i < s.length(); i++) {
+            char c = s.charAt(i);
+            if (c == '\\') { i++; continue; }
+            if (c == '\'') { int close = s.indexOf('\'', i + 1); i = close < 0 ? s.length() : close; continue; }
+            if (c == '[') depth++;
+            else if (c == ']') depth = Math.max(0, depth - 1);
+            else if (c == brace && depth == 0) return i;
         }
         return -1;
     }

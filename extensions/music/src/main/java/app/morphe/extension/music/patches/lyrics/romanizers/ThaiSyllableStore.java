@@ -1,6 +1,6 @@
 /*
  * Copyright 2026 Morphe.
- * https://github.com/MorpheApp/morphe-patches
+ * https://github.com/MorpheApp/morphe-patches/pull/5757
  *
  * See the included NOTICE file for GPLv3 Section 7 terms that apply to this code.
  *
@@ -28,7 +28,7 @@ import app.morphe.extension.shared.Utils;
 /**
  * The Thai syllable list, packed like the other reading tables. Source: PyThaiNLP
  * {@code pythainlp/corpus/syllables_th.txt} (~10k syllables, CC0-1.0; PyThaiNLP itself
- * Apache-2.0), pinned to a branch. One syllable per line. The reading field is unused
+ * Apache-2.0), pinned to a commit. One syllable per line. The reading field is unused
  * (segmentation only), as with {@link ThaiDictionaryStore}.
  *
  * <p>Syllables are the display unit for Thai: one syllable gets one horizontal slot,
@@ -37,7 +37,7 @@ import app.morphe.extension.shared.Utils;
  */
 public final class ThaiSyllableStore {
 
-    private static final String REVISION = "dev";
+    private static final String REVISION = "269d0f9e940b71e1f4cfb8913cdef622d3bd378c";
     private static final String URL = "https://raw.githubusercontent.com/PyThaiNLP/pythainlp/"
             + REVISION + "/pythainlp/corpus/syllables_th.txt";
     private static final String ARCHIVE = "syllables_th.txt";
@@ -61,13 +61,6 @@ public final class ThaiSyllableStore {
     @Nullable
     static WordReadingTable table() {
         return SYLLABLES.open();
-    }
-
-    /** A syllable splitter backed by the downloaded list, or null when it is not built. */
-    @Nullable
-    public static ThaiSyllableSplitter splitter() {
-        WordReadingTable table = table();
-        return table == null ? null : new ThaiSyllableSplitter(table);
     }
 
     public static boolean isReady() {

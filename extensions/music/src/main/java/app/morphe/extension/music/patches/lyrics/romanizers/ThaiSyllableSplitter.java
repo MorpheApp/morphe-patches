@@ -1,6 +1,6 @@
 /*
  * Copyright 2026 Morphe.
- * https://github.com/MorpheApp/morphe-patches
+ * https://github.com/MorpheApp/morphe-patches/pull/5757
  *
  * See the included NOTICE file for GPLv3 Section 7 terms that apply to this code.
  *
@@ -20,18 +20,18 @@ import java.util.Set;
  * Splits Thai words into syllables. With the downloaded {@code syllables_th.txt} this is a
  * longest dictionary match constrained to {@link ThaiCharacterCluster} boundaries, the same
  * approach as PyThaiNLP's {@code syllable_tokenize(engine='dict')} (Apache-2.0). Constraining
- * to TCC boundaries is essential: without it, longest match over {@code ภาษา} picks
- * {@code ภาษ} instead of {@code ภา}/{@code ษา}.
+ * to TCC boundaries is essential: without it, the longest match over the word phasa (language)
+ * picks a syllable that ends inside a cluster instead of pha and sa.
  *
  * <p>When the dictionary is not loaded, a TCC-anchored orthographic rule splitter keeps the
  * common greetings correct so the display still expands per syllable.
  */
 public final class ThaiSyllableSplitter {
 
-    private static final String PREPOSED = "\u0e40\u0e41\u0e42\u0e43\u0e44"; // เ แ โ ใ ไ
-    private static final String VOWELS = "\u0e30\u0e32\u0e34\u0e35\u0e38\u0e39\u0e31\u0e47\u0e33\u0e24\u0e26\u0e3a";
-    private static final String TONE_MARKS = "\u0e48\u0e49\u0e4a\u0e4b"; // ่ ้ ๊ ๋
-    private static final String SILENT = "\u0e4c\u0e4d\u0e46\u0e2f"; // ์ ํ ๆ ฯ
+    private static final String PREPOSED = "เแโใไ";
+    private static final String VOWELS = "ะาิีุูั็ำฤฦฺ";
+    private static final String TONE_MARKS = "่้๊๋";
+    private static final String SILENT = "์ํๆฯ";
     private static final Set<Character> CLUSTER_SECOND = new HashSet<>(List.of('ร', 'ล', 'ว'));
 
     @Nullable

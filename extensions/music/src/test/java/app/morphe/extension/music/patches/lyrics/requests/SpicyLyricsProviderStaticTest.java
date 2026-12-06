@@ -1,6 +1,6 @@
 /*
  * Copyright 2026 Morphe.
- * https://github.com/MorpheApp/morphe-patches
+ * https://github.com/MorpheApp/morphe-patches/pull/5757
  *
  * See the included NOTICE file for GPLv3 Section 7 terms that apply to this code.
  */
@@ -139,7 +139,26 @@ public class SpicyLyricsProviderStaticTest {
         assertEquals("Hello", line.text());
         assertEquals(1000, line.startTimeMs());
         assertEquals(2000, line.endTimeMs());
-        assertEquals(1, line.words().size());
+        assertEquals(2, line.words().size());
+        assertFalse(line.words().get(0).endsWithSpace());
+    }
+
+    @Test
+    public void parseContentSeparatesWords() throws JSONException {
+        JSONObject lead = new JSONObject()
+                .put("StartTime", 1.0).put("EndTime", 2.0)
+                .put("Syllables", new JSONArray()
+                        .put(new JSONObject().put("Text", "Hello").put("StartTime", 1.0)
+                                .put("EndTime", 1.5).put("IsPartOfWord", false))
+                        .put(new JSONObject().put("Text", "world").put("StartTime", 1.5)
+                                .put("EndTime", 2.0).put("IsPartOfWord", false)));
+        JSONArray content = new JSONArray().put(new JSONObject().put("Type", "Vocal").put("Lead", lead));
+
+        LyricsLine line = SpicyLyricsProvider.parseContent(content).get(0);
+        assertEquals("Hello world", line.text());
+        assertEquals(2, line.words().size());
+        assertTrue(line.words().get(0).endsWithSpace());
+        assertFalse(line.words().get(1).endsWithSpace());
     }
 
     @Test

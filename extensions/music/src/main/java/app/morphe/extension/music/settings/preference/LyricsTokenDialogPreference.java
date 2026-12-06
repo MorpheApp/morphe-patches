@@ -165,7 +165,7 @@ public class LyricsTokenDialogPreference extends Preference {
                 "morphe_music_spicylyrics_key_toast_saved",
                 "morphe_music_spicylyrics_key_toast_cleared",
                 "morphe_music_spicylyrics_key_toast_invalid",
-                Settings.SPICYLIRICS_KEY,
+                Settings.SPICY_LYRICS_KEY,
                 "https://developers.spicylyrics.org/catalog",
                 false,
                 SpicyLyricsProvider::validateKey,

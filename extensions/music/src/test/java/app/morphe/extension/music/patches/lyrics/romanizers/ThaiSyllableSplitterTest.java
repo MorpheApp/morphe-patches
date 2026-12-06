@@ -1,6 +1,6 @@
 /*
  * Copyright 2026 Morphe.
- * https://github.com/MorpheApp/morphe-patches
+ * https://github.com/MorpheApp/morphe-patches/pull/5757
  *
  * See the included NOTICE file for GPLv3 Section 7 terms that apply to this code.
  */
@@ -42,7 +42,7 @@ public class ThaiSyllableSplitterTest {
         ThaiSyllableSplitter splitter = splitter();
         assertEquals(List.of("สวัส", "ดี"), splitter.split("สวัสดี"));
         assertEquals(List.of("กรุง", "เทพ"), splitter.split("กรุงเทพ"));
-        // TCC constraint must pick ภา/ษา rather than the longer non-TCC ภาษ.
+        // The TCC constraint picks pha and sa rather than a longer match that ends inside a cluster.
         assertEquals(List.of("ภา", "ษา"), splitter.split("ภาษา"));
         assertEquals(List.of("ไทย"), splitter.split("ไทย"));
         assertEquals(List.of("ที่"), splitter.split("ที่"));
@@ -55,7 +55,7 @@ public class ThaiSyllableSplitterTest {
     @Test
     public void keepsUnknownClusters() throws Exception {
         ThaiSyllableSplitter splitter = splitter();
-        // เ is a preposed vowel TCC on its own; it is kept, never dropped.
+        // The preposed vowel sara e is a TCC on its own; it is kept, never dropped.
         List<String> parts = splitter.split("เ");
         assertEquals(1, parts.size());
         assertEquals("เ", parts.get(0));

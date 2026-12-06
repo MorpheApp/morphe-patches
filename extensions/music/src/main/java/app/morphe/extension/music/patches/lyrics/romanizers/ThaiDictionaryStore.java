@@ -1,6 +1,6 @@
 /*
  * Copyright 2026 Morphe.
- * https://github.com/MorpheApp/morphe-patches
+ * https://github.com/MorpheApp/morphe-patches/pull/5757
  *
  * See the included NOTICE file for GPLv3 Section 7 terms that apply to this code.
  *
@@ -34,7 +34,7 @@ import app.morphe.extension.shared.Utils;
  */
 public final class ThaiDictionaryStore {
 
-    private static final String REVISION = "dev";
+    private static final String REVISION = "269d0f9e940b71e1f4cfb8913cdef622d3bd378c";
     private static final String URL = "https://raw.githubusercontent.com/PyThaiNLP/pythainlp/"
             + REVISION + "/pythainlp/corpus/words_th.txt";
     private static final String ARCHIVE = "words_th.txt";

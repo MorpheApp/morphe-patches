@@ -89,6 +89,13 @@ public class LyricsPresentationTest {
     }
 
     @Test
+    public void keepLoneIOfOtherLanguages() {
+        assertEquals("I ty i ja", LyricsTextFormatter.format("i ty i ja", true, false).text());
+        assertEquals("Amo i ragazzi", LyricsTextFormatter.format("amo i ragazzi", true, false).text());
+        assertEquals("Dni i noce", LyricsTextFormatter.format("dni i noce", true, false).text());
+    }
+
+    @Test
     public void normalizeCommonLatinAbbreviations() {
         assertEquals("I love my TV and DJ", LyricsTextFormatter.format(
                 "i love my tv and dj", true, false).text());
@@ -146,8 +153,8 @@ public class LyricsPresentationTest {
     public void normalizeLowRiskRomanceAbbreviations() {
         assertEquals("La ONG y la OTAN", LyricsTextFormatter.format(
                 "la ong y la otan", true, false).text());
-        assertEquals("La OMS, el FMI y el DNI", LyricsTextFormatter.format(
-                "la oms, el fmi y el dni", true, false).text());
+        assertEquals("La OMS y el FMI", LyricsTextFormatter.format(
+                "la oms y el fmi", true, false).text());
         assertEquals("EUA y CEO", LyricsTextFormatter.format("eua y ceo", true, false).text());
         assertEquals("ej. algo", LyricsTextFormatter.format("ej. algo", true, false).text());
         assertEquals("p.ej. esto", LyricsTextFormatter.format("p.ej. esto", true, false).text());
