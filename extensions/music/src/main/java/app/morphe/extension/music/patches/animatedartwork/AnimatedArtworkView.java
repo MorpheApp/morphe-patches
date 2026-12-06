@@ -13,13 +13,19 @@
 package app.morphe.extension.music.patches.animatedartwork;
 
 import android.annotation.SuppressLint;
+import android.graphics.Canvas;
+import android.graphics.Color;
 import android.graphics.LinearGradient;
 import android.graphics.Matrix;
+import android.graphics.Paint;
+import android.graphics.PixelFormat;
+import android.graphics.Rect;
 import android.graphics.Shader;
 import android.graphics.SurfaceTexture;
 import android.graphics.drawable.ShapeDrawable;
 import android.graphics.drawable.shapes.RectShape;
 import android.media.MediaPlayer;
+import android.graphics.drawable.Drawable;
 import android.view.Surface;
 import android.view.TextureView;
 import android.view.View;
@@ -72,6 +78,54 @@ final class AnimatedArtworkView extends TextureView
 
     private static final int IMAGE_ALPHA_TRANSPARENT = 0;
     private static final int IMAGE_ALPHA_OPAQUE = 255;
+
+    /**
+     * Darkens only the top and bottom edges of a Canvas so white player controls remain legible
+     * over bright frames. The controls are drawn above this TextureView and stay undimmed.
+     */
+    private static final class PlayerBackgroundScrimDrawable extends Drawable {
+        private final Paint paint = new Paint(Paint.ANTI_ALIAS_FLAG);
+        private final LinearGradient gradient = new LinearGradient(0, 0, 0, 1,
+                new int[]{
+                        0x55000000, 0x36000000, Color.TRANSPARENT, Color.TRANSPARENT,
+                        0x2A000000, 0x4D000000, 0x66000000
+                },
+                new float[]{0f, 0.06f, 0.20f, 0.48f, 0.58f, 0.76f, 1f},
+                Shader.TileMode.CLAMP);
+
+        PlayerBackgroundScrimDrawable() {
+            paint.setShader(gradient);
+        }
+
+        @Override
+        public void draw(Canvas canvas) {
+            Rect bounds = getBounds();
+            if (bounds.isEmpty()) return;
+
+            canvas.save();
+            canvas.translate(bounds.left, bounds.top);
+            canvas.scale(bounds.width(), bounds.height());
+            canvas.drawRect(0, 0, 1, 1, paint);
+            canvas.restore();
+        }
+
+        @Override
+        public void setAlpha(int alpha) {
+            paint.setAlpha(alpha);
+            invalidateSelf();
+        }
+
+        @Override
+        public void setColorFilter(@Nullable android.graphics.ColorFilter colorFilter) {
+            paint.setColorFilter(colorFilter);
+            invalidateSelf();
+        }
+
+        @Override
+        public int getOpacity() {
+            return PixelFormat.TRANSLUCENT;
+        }
+    }
 
     private record ClipState(ViewGroup group, boolean clipChildren, boolean clipToPadding,
                              boolean clipToOutline) {
@@ -157,6 +211,9 @@ final class AnimatedArtworkView extends TextureView
 
         // The background video is fit into the player page, so the page shows next to it.
         setOpaque(!playerBackground);
+        if (playerBackground) {
+            setForeground(new PlayerBackgroundScrimDrawable());
+        }
         setAlpha(0);
         setImportantForAccessibility(IMPORTANT_FOR_ACCESSIBILITY_NO);
         setSurfaceTextureListener(this);
