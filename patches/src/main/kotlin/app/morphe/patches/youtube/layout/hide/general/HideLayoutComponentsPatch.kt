@@ -478,6 +478,7 @@ val hideLayoutComponentsPatch = patch(
             SwitchPreference("morphe_hide_history_shelf"),
             SwitchPreference("morphe_hide_horizontal_shelves", summary = true),
             SwitchPreference("morphe_hide_image_shelf", summary = true),
+            SwitchPreference("morphe_hide_get_premium_button"),
             SwitchPreference("morphe_hide_handle", summary = true),
             SwitchPreference(
                 "morphe_hide_help_feedback_menu",
@@ -501,10 +502,6 @@ val hideLayoutComponentsPatch = patch(
             SwitchPreference("morphe_hide_ticket_shelf"),
             SwitchPreference("morphe_hide_unavailable_videos_hidden_banner", summary = true),
             SwitchPreference("morphe_hide_web_search_results", summary = true)
-        )
-
-        PreferenceScreen.ADS.addPreferences(
-            SwitchPreference("morphe_hide_get_premium_button")
         )
 
         PreferenceScreen.APPEARANCE.addPreferences(

@@ -13,8 +13,12 @@
 package app.morphe.extension.music.patches.animatedartwork;
 
 import android.annotation.SuppressLint;
+import android.graphics.LinearGradient;
 import android.graphics.Matrix;
+import android.graphics.Shader;
 import android.graphics.SurfaceTexture;
+import android.graphics.drawable.ShapeDrawable;
+import android.graphics.drawable.shapes.RectShape;
 import android.media.MediaPlayer;
 import android.view.Surface;
 import android.view.TextureView;
@@ -31,9 +35,11 @@ import java.io.IOException;
 import java.util.ArrayList;
 import java.util.List;
 
+import app.morphe.extension.music.settings.Settings;
 import app.morphe.extension.shared.Logger;
 import app.morphe.extension.shared.ResourceType;
 import app.morphe.extension.shared.ResourceUtils;
+import app.morphe.extension.shared.settings.preference.SeekBarPreference;
 
 /**
  * Plays an artwork video in a loop over the player artwork, or as the background of the full
@@ -52,6 +58,18 @@ final class AnimatedArtworkView extends TextureView
      */
     private static final float MINI_PLAYER_SHOWN_ALPHA = 0.85f;
 
+    /**
+     * Darkness of the background video at each fade position, at the default brightness.
+     * The top is darkened and the bottom more so, so the player controls can be read over
+     * a bright video.
+     */
+    private static final float[] FADE_ALPHAS = {0.45f, 0f, 0f, 0.55f, 0.9f};
+    private static final float[] FADE_POSITIONS = {0f, 0.22f, 0.38f, 0.7f, 1f};
+    /**
+     * Brightness of the default fade, as the average brightness of the video it leaves.
+     */
+    private static final int FADE_DEFAULT_BRIGHTNESS = 65;
+
     private static final int IMAGE_ALPHA_TRANSPARENT = 0;
     private static final int IMAGE_ALPHA_OPAQUE = 255;
 
@@ -67,6 +85,16 @@ final class AnimatedArtworkView extends TextureView
     private final boolean playerBackground;
 
     // Player background only.
+    /**
+     * Darkens the video behind the player controls. TextureView can't draw a foreground,
+     * so this is a separate view above it that follows its bounds and transparency.
+     */
+    @Nullable
+    private View fade;
+    /**
+     * Brightness setting of the fade drawable.
+     */
+    private int fadeBrightness;
     @Nullable
     private ViewGroup playerPage;
     @Nullable
@@ -107,8 +135,17 @@ final class AnimatedArtworkView extends TextureView
     private static AnimatedArtworkView add(ImageView thumbnail, File file, boolean playerBackground) {
         AnimatedArtworkView view = new AnimatedArtworkView(thumbnail, file, playerBackground);
         ViewGroup parent = (ViewGroup) thumbnail.getParent();
-        parent.addView(view, parent.indexOfChild(thumbnail) + 1,
-                new ViewGroup.LayoutParams(thumbnail.getLayoutParams()));
+        final int index = parent.indexOfChild(thumbnail) + 1;
+        parent.addView(view, index, new ViewGroup.LayoutParams(thumbnail.getLayoutParams()));
+        if (playerBackground) {
+            View fade = new View(thumbnail.getContext());
+            view.fadeBrightness = getFadeBrightness();
+            fade.setBackground(createFade(view.fadeBrightness));
+            fade.setAlpha(0);
+            fade.setImportantForAccessibility(IMPORTANT_FOR_ACCESSIBILITY_NO);
+            parent.addView(fade, index + 1, new ViewGroup.LayoutParams(thumbnail.getLayoutParams()));
+            view.fade = fade;
+        }
         return view;
     }
 
@@ -125,6 +162,40 @@ final class AnimatedArtworkView extends TextureView
         setSurfaceTextureListener(this);
     }
 
+    private static int getFadeBrightness() {
+        return SeekBarPreference.clampToRange(Settings.ARTWORK_BACKGROUND_BRIGHTNESS);
+    }
+
+    /**
+     * @param brightness 100 for no fade, the default for the default fade, and 0 for black.
+     */
+    private static ShapeDrawable createFade(int brightness) {
+        final int[] colors = new int[FADE_ALPHAS.length];
+        for (int i = 0; i < colors.length; i++) {
+            final float alpha = FADE_ALPHAS[i];
+            final float scaled;
+            if (brightness >= FADE_DEFAULT_BRIGHTNESS) {
+                // Lighten towards no fade.
+                scaled = alpha * (100 - brightness) / (100 - FADE_DEFAULT_BRIGHTNESS);
+            } else {
+                // Darken towards black.
+                scaled = alpha + (1 - alpha) * (FADE_DEFAULT_BRIGHTNESS - brightness) / FADE_DEFAULT_BRIGHTNESS;
+            }
+            colors[i] = Math.round(scaled * 255) << 24;
+        }
+
+        // The shader factory is used only if the drawable has a shape.
+        ShapeDrawable fade = new ShapeDrawable(new RectShape());
+        fade.setShaderFactory(new ShapeDrawable.ShaderFactory() {
+            @Override
+            public Shader resize(int width, int height) {
+                return new LinearGradient(0, 0, 0, height,
+                        colors, FADE_POSITIONS, Shader.TileMode.CLAMP);
+            }
+        });
+        return fade;
+    }
+
     /**
      * @return If this view plays the file over the thumbnail.
      */
@@ -136,6 +207,10 @@ final class AnimatedArtworkView extends TextureView
     void remove() {
         if (getParent() instanceof ViewGroup parent) {
             parent.removeView(this);
+        }
+        View fade = this.fade;
+        if (fade != null && fade.getParent() instanceof ViewGroup parent) {
+            parent.removeView(fade);
         }
         if (playerBackground) {
             setParentClipping(true);
@@ -200,6 +275,7 @@ final class AnimatedArtworkView extends TextureView
                 setParentClipping(!shown);
                 // Keep the player artwork until the first frame, then show only the video.
                 setThumbnailImageAlpha(shown && rendering ? IMAGE_ALPHA_TRANSPARENT : IMAGE_ALPHA_OPAQUE);
+                updateFade();
             }
         } catch (Exception ex) {
             Logger.printException(() -> "onPreDraw failure", ex);
@@ -251,6 +327,35 @@ final class AnimatedArtworkView extends TextureView
         if (getTranslationX() != x) setTranslationX(x);
         if (getTranslationY() != y) setTranslationY(y);
         return true;
+    }
+
+    /**
+     * Gives the fade the bounds, visibility and transparency of this view.
+     */
+    private void updateFade() {
+        View fade = this.fade;
+        if (fade == null) return;
+
+        final int brightness = getFadeBrightness();
+        if (fadeBrightness != brightness) {
+            fadeBrightness = brightness;
+            fade.setBackground(createFade(brightness));
+        }
+
+        ViewGroup.LayoutParams params = getLayoutParams();
+        ViewGroup.LayoutParams fadeParams = fade.getLayoutParams();
+        if (fadeParams.width != params.width || fadeParams.height != params.height) {
+            fadeParams.width = params.width;
+            fadeParams.height = params.height;
+            fade.setLayoutParams(fadeParams);
+        }
+        // The parent may lay out the fade elsewhere than this view.
+        final float x = getLeft() + getTranslationX() - fade.getLeft();
+        final float y = getTop() + getTranslationY() - fade.getTop();
+        if (fade.getTranslationX() != x) fade.setTranslationX(x);
+        if (fade.getTranslationY() != y) fade.setTranslationY(y);
+        if (fade.getVisibility() != getVisibility()) fade.setVisibility(getVisibility());
+        if (fade.getAlpha() != getAlpha()) fade.setAlpha(getAlpha());
     }
 
     /**

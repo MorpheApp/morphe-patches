@@ -18,6 +18,8 @@ import android.os.PowerManager;
 
 import androidx.annotation.Nullable;
 
+import java.lang.ref.WeakReference;
+
 import app.morphe.extension.shared.Logger;
 import app.morphe.extension.shared.Utils;
 import app.morphe.extension.shared.settings.BooleanSetting;
@@ -29,7 +31,7 @@ import app.morphe.extension.shared.ui.Dim;
 
 /**
  * Finds settings by what the user describes, in the settings search bar. Gemini Nano is used if
- * the phone has it. Otherwise a search model is downloaded by itself on an unmetered network,
+ * the phone has it. Otherwise, a search model is downloaded by itself on an unmetered network,
  * and settings are indexed on a low priority thread, so it is ready by the time it is used.
  */
 public final class SettingsAssistant {
@@ -55,8 +57,7 @@ public final class SettingsAssistant {
             "morphe_settings_ai_search_last_download_failure", 0L, false, false);
 
     private static boolean appStarted;
-    @Nullable
-    private static AssistantSearch currentSearch;
+    private static WeakReference<AssistantSearch> currentSearchRef = new WeakReference<>(null);
     /**
      * Download progress of Gemini Nano, or null if it is not downloading.
      */
@@ -93,7 +94,7 @@ public final class SettingsAssistant {
                 return;
             }
             appStarted = true;
-            if (!isEnabled() || !AssistantLocalModel.isSupported()) {
+            if (!isEnabled() || AssistantLocalModel.isUnsupported()) {
                 return;
             }
             Context context = activity.getApplicationContext();
@@ -120,12 +121,12 @@ public final class SettingsAssistant {
      * @return The assistant for the search bar of a settings screen that just opened.
      */
     public static SearchAssistant createSearchAssistant(SettingsAssistantHost host) {
-        AssistantSearch previous = currentSearch;
+        AssistantSearch previous = currentSearchRef.get();
         if (previous != null) {
             previous.close();
         }
         AssistantSearch search = new AssistantSearch(host);
-        currentSearch = search;
+        currentSearchRef = new WeakReference<>(search);
         return search;
     }
 
@@ -133,8 +134,8 @@ public final class SettingsAssistant {
      * Closes the models once the settings are closed, so they take no memory.
      */
     public static void closeModel() {
-        AssistantSearch search = currentSearch;
-        currentSearch = null;
+        AssistantSearch search = currentSearchRef.get();
+        currentSearchRef.clear();
         if (search != null) {
             search.close();
         }
@@ -143,7 +144,7 @@ public final class SettingsAssistant {
 
     @Nullable
     private static AssistantSearch getOpenSearch() {
-        AssistantSearch search = currentSearch;
+        AssistantSearch search = currentSearchRef.get();
         return search != null && !search.isClosed() ? search : null;
     }
 
@@ -192,7 +193,7 @@ public final class SettingsAssistant {
     static void startAutomaticDownloadIfAllowed(Context context) {
         if (!isEnabled()
                 || AssistantLocalModel.isDownloading()
-                || !AssistantLocalModel.isSupported()
+                || AssistantLocalModel.isUnsupported()
                 || AUTOMATIC_DOWNLOAD_DECLINED.get()
                 || AssistantLocalModel.isModelInstalled(context)) {
             return;
@@ -202,7 +203,7 @@ public final class SettingsAssistant {
             Logger.printDebug(() -> "Search model download failed recently, not trying again yet");
             return;
         }
-        if (!AssistantLocalModel.isOnUnmeteredNetwork(context)) {
+        if (AssistantLocalModel.isUnmeteredNetworkUnavailable(context)) {
             Logger.printDebug(() -> "Not on an unmetered network, not downloading the search model");
             return;
         }
@@ -267,10 +268,8 @@ public final class SettingsAssistant {
     /**
      * Updates the search that is open, also after the settings were closed and opened again.
      */
-    private static final class DownloadListener implements AssistantLocalModel.DownloadListener {
-        private final Context context;
-
-        DownloadListener(Context context) {
+    private record DownloadListener(Context context) implements AssistantLocalModel.DownloadListener {
+        private DownloadListener(Context context) {
             this.context = context.getApplicationContext();
         }
 
@@ -409,17 +408,15 @@ public final class SettingsAssistant {
                 : "morphe_settings_assistant_summary_search");
     }
 
-    static GradientDrawable buildTintedBackground(
-            SettingsAssistantHost host, float cornerDp, boolean useAccent, int alpha) {
-        int base = useAccent && host.getAccentColor() != 0
-                ? host.getAccentColor()
-                : host.getTextColor();
+    static GradientDrawable buildTintedBackground(SettingsAssistantHost host) {
+        int accent = host.getAccentColor();
+        int base = accent != 0 ? accent : host.getTextColor();
         int tint = base != 0
-                ? Color.argb(alpha, Color.red(base), Color.green(base), Color.blue(base))
+                ? Color.argb(26, Color.red(base), Color.green(base), Color.blue(base))
                 : 0x14888888;
         GradientDrawable background = new GradientDrawable();
         background.setShape(GradientDrawable.RECTANGLE);
-        background.setCornerRadius(Dim.dp(cornerDp));
+        background.setCornerRadius(Dim.dp16);
         background.setColor(tint);
         return background;
     }

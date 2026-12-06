@@ -620,19 +620,22 @@ The database is licensed under the ODC Open Database License (ODbL). Entries fro
 
     <!-- layout.animatedartwork.animatedArtworkPatch -->
     <string name="morphe_music_animated_artwork_screen_title">Animated artwork</string>
-    <string name="morphe_music_animated_artwork_screen_summary">Show the animated artwork of Spotify and Apple Music in the player</string>
+    <string name="morphe_music_animated_artwork_screen_summary">Show the animated artwork of Spotify, Apple Music and Yandex Music in the player</string>
     <string name="morphe_music_spotify_canvas_title">Spotify Canvas</string>
-    <string name="morphe_music_spotify_canvas_summary">Shows the Spotify Canvas of the song as the background of the player, if the song has one. Requires a Spotify token. The title and artist of each song are sent to Spotify</string>
+    <string name="morphe_music_spotify_canvas_summary">Shows the Spotify Canvas of the song as the background of the player, if the song has one. Requires a Spotify token</string>
     <string name="morphe_music_animated_artwork_spotify_token_title">Spotify token</string>
     <string name="morphe_music_animated_artwork_spotify_token_summary">The sp_dc cookie of Spotify. Spotify lyrics use the same token</string>
     <string name="morphe_music_animated_artwork_spotify_token_summary_rejected">Spotify no longer accepts this token. Tap to paste a new sp_dc cookie</string>
+    <string name="morphe_music_yandex_music_video_shot_title">Yandex Music video shots</string>
+    <string name="morphe_music_yandex_music_video_shot_summary">Shows the video shot of Yandex Music as the background of the player, if the song has one. Not available in all countries</string>
+    <string name="morphe_music_artwork_background_brightness_title">Background video brightness</string>
     <string name="morphe_music_apple_music_artwork_title">Apple Music animated artwork</string>
-    <string name="morphe_music_apple_music_artwork_summary">Shows the animated album artwork of Apple Music in the player, if the album has one. The title, artist and album of each song are sent to Apple Music</string>
+    <string name="morphe_music_apple_music_artwork_summary">Shows the animated album artwork of Apple Music in the player, if the album has one</string>
     <string name="morphe_music_animated_artwork_priority_title">Preferred artwork</string>
     <string name="morphe_music_animated_artwork_priority_entry_spotify_canvas">Spotify Canvas</string>
     <string name="morphe_music_animated_artwork_priority_entry_apple_music">Apple Music</string>
-    <string name="morphe_music_animated_artwork_about_summary">&lt;b>Spotify Canvas&lt;/b>&lt;br>Shows the looping Canvas video of the song as the background of the full player. It uses your Spotify token, which Spotify lyrics also use.&lt;br>&lt;br>&lt;b>Apple Music artwork&lt;/b>&lt;br>Shows the animated album artwork over the player artwork. It is searched by the title, artist and album of the song.&lt;br>&lt;br>&lt;b>Preferred artwork&lt;/b>&lt;br>If both are enabled, the preferred artwork is used when the song has it, otherwise the other one. Animated artwork is not shown while the player shows a video.&lt;br>&lt;br>&lt;b>Disclaimer&lt;/b>&lt;br>Spotify Canvas uses an unofficial Spotify API with your Spotify token. Use it with caution.</string>
-
+    <string name="morphe_music_animated_artwork_priority_entry_yandex_music">Yandex Music</string>
+    <string name="morphe_music_animated_artwork_about_summary">&lt;b>Spotify Canvas&lt;/b>&lt;br>Shows the looping Canvas video as the player background. Uses your Spotify token, the same as Spotify lyrics.&lt;br>&lt;br>&lt;b>Apple Music artwork&lt;/b>&lt;br>Shows the animated album artwork over the player artwork.&lt;br>&lt;br>&lt;b>Yandex Music video shots&lt;/b>&lt;br>Shows the looping video shot as the player background. No account is needed, but Yandex Music is not available in all countries.&lt;br>&lt;br>&lt;b>Preferred artwork&lt;/b>&lt;br>If more than one is enabled, the preferred artwork is used when the song has it. Animated artwork is not shown while the player shows a video.&lt;br>&lt;br>&lt;b>Disclaimer&lt;/b>&lt;br>Spotify Canvas uses an unofficial Spotify API with your Spotify account. Use it with caution.</string>
     <!-- layout.lyrics.lyricsPatch -->
     <string name="morphe_music_lyrics_device_unavailable">Lyrics are not available for this device file.</string>
     <string name="morphe_music_lyrics_enabled_title">Use third-party lyrics</string>
@@ -717,6 +720,9 @@ The first column is the word, the second its reading; extra columns and lines wi
     <string name="morphe_music_lyrics_cache_offsets_cleared">Temporary offsets cleared</string>
     <string name="morphe_music_lyrics_cache_confirm_all">Delete %1$s MB (%2$s items) of all cached lyrics data kept on this device?</string>
     <string name="morphe_music_token_dialog_get_token">Get token</string>
+    <string name="morphe_music_token_dialog_log_in">Log in</string>
+    <string name="morphe_music_cookie_login_continue">Continue</string>
+    <string name="morphe_music_cookie_login_no_webview">Android System WebView is not available. Install or enable it to log in</string>
     <string name="morphe_music_apple_music_token_title">Apple Music Media-user-token</string>
     <string name="morphe_music_apple_music_token_dialog_instruction">"Paste the media-user-token cookie from music.apple.com
 
@@ -729,12 +735,18 @@ Steps:
     <string name="morphe_music_apple_music_token_toast_cleared">Apple Music: media-user-token cleared</string>
     <string name="morphe_music_apple_music_token_toast_invalid">Apple Music: invalid media-user-token - please check and try again</string>
     <string name="morphe_music_spotify_token_title">Spotify SpDc</string>
-    <string name="morphe_music_spotify_token_dialog_instruction">"Paste the sp_dc cookie from Spotify.
+    <string name="morphe_music_spotify_token_dialog_instruction">"Tap Log in to log in to Spotify, or paste the sp_dc cookie from Spotify.
 
-Steps:
+Steps to paste the cookie:
 1. Sign in at open.spotify.com
 2. Open DevTools → Application → Cookies → open.spotify.com
 3. Copy the value of \"sp_dc\""</string>
+    <string name="morphe_music_spotify_login_title">Log in to Spotify</string>
+    <string name="morphe_music_spotify_login_confirm">"The Spotify login page opens in this app, and the sp_dc cookie is saved once you have logged in.
+
+Using a Spotify account this way is not endorsed by Spotify terms of use, and Spotify may block or disable the account.
+
+Log in with an email and password or a login code. Logging in with Google, Facebook or Apple may not work here."</string>
     <string name="morphe_music_spotify_token_dialog_hint" translatable="false">sp_dc</string>
     <string name="morphe_music_spotify_token_toast_saved">Spotify: sp_dc saved</string>
     <string name="morphe_music_spotify_token_toast_cleared">Spotify: sp_dc cleared</string>
@@ -1228,7 +1240,6 @@ To keep it working during background playback, set the battery usage of YouTube 
     <string name="morphe_music_smart_loudness_song_boost_value" translatable="false">+%1$s%% (+%2$.1f dB)</string>
     <string name="morphe_music_smart_loudness_song_boost_summary">Requests up to twice the signal amplitude (+6 dB). Higher gain can cause clipping, especially on loud tracks.</string>
     <string name="morphe_music_smart_loudness_song_boost_confirm">Boost all songs by %s%%? Higher gain can cause clipping and distortion. High volume can damage your hearing, speakers and headphones.</string>
-    <string name="morphe_music_smart_loudness_confirm_gain">Boost quiet tracks up to +%1$s dB? Loud parts are compressed and Crossfade limits overlapping tracks, but the audio can still clip and distort.</string>
 
     <!-- interaction.downloads.smartDownloadsPatch -->
     <string name="morphe_music_smart_downloads_screen_title">Smart downloads</string>

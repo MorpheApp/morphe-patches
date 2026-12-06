@@ -9,12 +9,14 @@ package app.morphe.extension.assistant;
 
 import static app.morphe.extension.shared.StringRef.str;
 
+import android.annotation.SuppressLint;
 import android.content.Context;
 import android.net.ConnectivityManager;
 import android.net.Network;
 import android.net.NetworkCapabilities;
 import android.os.Build;
 import android.os.Process;
+import android.os.storage.StorageManager;
 import android.text.format.Formatter;
 
 import androidx.annotation.Nullable;
@@ -49,6 +51,7 @@ import java.util.List;
 import java.util.Locale;
 import java.util.Map;
 import java.util.Set;
+import java.util.UUID;
 import java.util.concurrent.ExecutorService;
 import java.util.concurrent.Executors;
 import java.util.concurrent.Future;
@@ -73,26 +76,11 @@ final class AssistantLocalModel {
 
     /**
      * A file to download, checked against its SHA-256.
+     *
+     * @param libraryName Native library to take out of the downloaded AAR, or null if the file is used as is.
      */
-    private static final class DownloadFile {
-        final String url;
-        final String fileName;
-        final long sizeBytes;
-        final String sha256;
-        /**
-         * Native library to take out of the downloaded AAR, or null if the file is used as is.
-         */
-        @Nullable
-        final String libraryName;
-
-        DownloadFile(String url, String fileName, long sizeBytes, String sha256,
-                     @Nullable String libraryName) {
-            this.url = url;
-            this.fileName = fileName;
-            this.sizeBytes = sizeBytes;
-            this.sha256 = sha256;
-            this.libraryName = libraryName;
-        }
+    private record DownloadFile(String url, String fileName, long sizeBytes, String sha256,
+                                @Nullable String libraryName) {
 
         boolean isLibrary() {
             return libraryName != null;
@@ -135,24 +123,10 @@ final class AssistantLocalModel {
     /**
      * A setting to find. The text is what the model reads, and the key is given back in results.
      */
-    static final class SearchDocument {
-        final String key;
-        final String text;
-
-        SearchDocument(String key, String text) {
-            this.key = key;
-            this.text = text;
-        }
+    record SearchDocument(String key, String text) {
     }
 
-    static final class SearchHit {
-        final String key;
-        final float score;
-
-        SearchHit(String key, float score) {
-            this.key = key;
-            this.score = score;
-        }
+    record SearchHit(String key, float score) {
     }
 
     interface DownloadListener {
@@ -292,10 +266,10 @@ final class AssistantLocalModel {
     }
 
     /**
-     * @return If this phone can run the search model.
+     * @return If this phone cannot run the search model.
      */
-    static boolean isSupported() {
-        return AiSearchAvailability.isSupported();
+    static boolean isUnsupported() {
+        return !AiSearchAvailability.isSupported();
     }
 
     /**
@@ -306,7 +280,7 @@ final class AssistantLocalModel {
             return false;
         }
         for (DownloadFile file : DOWNLOAD_FILES) {
-            if (!isFileDone(context, file)) {
+            if (isFileMissing(context, file)) {
                 Logger.printInfo(() -> "Downloaded file is missing: " + file.fileName);
                 INSTALLED_MODEL.save("");
                 return false;
@@ -352,9 +326,9 @@ final class AssistantLocalModel {
                 : file.fileName;
     }
 
-    private static boolean isFileDone(Context context, DownloadFile file) {
+    private static boolean isFileMissing(Context context, DownloadFile file) {
         File output = getOutputFile(context, file);
-        return file.isLibrary() ? output.isFile() : output.length() == file.sizeBytes;
+        return file.isLibrary() ? !output.isFile() : output.length() != file.sizeBytes;
     }
 
     private static File getIndexFile(Context context) {
@@ -366,12 +340,13 @@ final class AssistantLocalModel {
     }
 
     /**
-     * @return If the active network is unmetered and not roaming, such as most Wi-Fi.
+     * @return If the active network is missing, roaming, or metered (not unmetered Wi-Fi).
      */
-    static boolean isOnUnmeteredNetwork(Context context) {
+    @SuppressLint("MissingPermission")
+    static boolean isUnmeteredNetworkUnavailable(Context context) {
         ConnectivityManager manager = context.getSystemService(ConnectivityManager.class);
         if (manager == null) {
-            return false;
+            return true;
         }
         try {
             Network network = manager.getActiveNetwork();
@@ -380,18 +355,18 @@ final class AssistantLocalModel {
                     : null;
             if (capabilities == null
                     || !capabilities.hasCapability(NetworkCapabilities.NET_CAPABILITY_INTERNET)) {
-                return false;
+                return true;
             }
-            boolean unmetered = capabilities.hasCapability(NetworkCapabilities.NET_CAPABILITY_NOT_METERED)
-                    || (Build.VERSION.SDK_INT >= Build.VERSION_CODES.R && capabilities.hasCapability(
+            boolean metered = !capabilities.hasCapability(NetworkCapabilities.NET_CAPABILITY_NOT_METERED)
+                    && (Build.VERSION.SDK_INT < Build.VERSION_CODES.R || !capabilities.hasCapability(
                             NetworkCapabilities.NET_CAPABILITY_TEMPORARILY_NOT_METERED));
-            boolean notRoaming = Build.VERSION.SDK_INT < Build.VERSION_CODES.P
-                    || capabilities.hasCapability(NetworkCapabilities.NET_CAPABILITY_NOT_ROAMING);
-            return unmetered && notRoaming;
+            boolean roaming = Build.VERSION.SDK_INT >= Build.VERSION_CODES.P
+                    && !capabilities.hasCapability(NetworkCapabilities.NET_CAPABILITY_NOT_ROAMING);
+            return metered || roaming;
         } catch (SecurityException ex) {
             // The app has no network state permission.
-            Logger.printException(() -> "isOnUnmeteredNetwork failure", ex);
-            return false;
+            Logger.printException(() -> "isUnmeteredNetworkUnavailable failure", ex);
+            return true;
         }
     }
 
@@ -407,10 +382,6 @@ final class AssistantLocalModel {
 
     static boolean isDownloadVerifying() {
         return downloadVerifying;
-    }
-
-    static boolean isDownloadAutomatic() {
-        return downloadAutomatic;
     }
 
     /**
@@ -455,14 +426,14 @@ final class AssistantLocalModel {
 
             long remaining = 0;
             for (DownloadFile file : DOWNLOAD_FILES) {
-                if (!isFileDone(context, file)) {
+                if (isFileMissing(context, file)) {
                     remaining += file.sizeBytes - getPartialFile(directory, file).length();
                 }
             }
             // LiteRT-LM writes a weight cache about the size of the model to the cache directory
             // the first time the engine starts.
             long needed = remaining + MODEL.sizeBytes + FREE_SPACE_RESERVE_BYTES;
-            if (directory.getUsableSpace() < needed) {
+            if (!hasEnoughStorage(context, directory, needed)) {
                 finishDownload(String.format(Locale.getDefault(),
                         str("morphe_settings_assistant_model_no_space"), formatSize(context, needed)));
                 return;
@@ -471,7 +442,7 @@ final class AssistantLocalModel {
             long totalBytes = getDownloadSizeBytes();
             long doneBytes = 0;
             for (DownloadFile file : DOWNLOAD_FILES) {
-                if (!isFileDone(context, file)) {
+                if (isFileMissing(context, file)) {
                     if (!downloadFile(context, directory, file, abi, doneBytes, totalBytes)) {
                         finishDownload(downloadCancelRequested || downloadPaused
                                 ? null
@@ -495,6 +466,25 @@ final class AssistantLocalModel {
             failure = str("morphe_settings_assistant_model_download_failed");
         }
         finishDownload(failure);
+    }
+
+    private static boolean hasEnoughStorage(Context context, File directory, long needed) {
+        StorageManager storageManager = context.getSystemService(StorageManager.class);
+        if (storageManager != null) {
+            try {
+                UUID storageUuid = storageManager.getUuidForPath(directory);
+                if (storageManager.getAllocatableBytes(storageUuid) < needed) {
+                    return false;
+                }
+                if (directory.getUsableSpace() < needed) {
+                    storageManager.allocateBytes(storageUuid, needed);
+                }
+                return true;
+            } catch (IOException ex) {
+                Logger.printDebug(() -> "Could not allocate storage via StorageManager", ex);
+            }
+        }
+        return directory.getUsableSpace() >= needed;
     }
 
     private static File getPartialFile(File directory, DownloadFile file) {
@@ -579,7 +569,7 @@ final class AssistantLocalModel {
                     }
                     if (downloadAutomatic && downloaded >= nextNetworkCheck) {
                         nextNetworkCheck = downloaded + NETWORK_CHECK_INTERVAL_BYTES;
-                        if (!isOnUnmeteredNetwork(context)) {
+                        if (isUnmeteredNetworkUnavailable(context)) {
                             Logger.printInfo(() -> "Network is metered, pausing the download");
                             downloadPaused = true;
                             out.write(buffer, 0, read);
@@ -775,13 +765,6 @@ final class AssistantLocalModel {
     }
 
     /**
-     * @return If settings are added to the index while search is not used.
-     */
-    static boolean isBackgroundIndexing() {
-        return backgroundIndexing;
-    }
-
-    /**
      * @return Percent of the settings indexed so far, or -1 if nothing is indexed right now.
      */
     static int getSearchPreparePercent() {
@@ -859,7 +842,11 @@ final class AssistantLocalModel {
     /**
      * Loads the downloaded native library. LiteRT-LM then finds it loaded and does
      * not look for it in the app.
+     * <p>
+     * System.loadLibrary cannot load libraries outside the APK's native library directory.
+     * The downloaded AAR is verified by SHA-256 and extracted read-only into app-private storage.
      */
+    @SuppressLint("UnsafeDynamicallyLoadedCode")
     private static void loadRuntime(File directory) {
         if (runtimeLoaded) {
             return;

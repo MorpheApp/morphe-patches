@@ -190,10 +190,26 @@ public final class NavigationBar {
      */
     public static boolean isSearchBarActive() {
         View searchbarResults = searchBarResultsRef.get();
-        return searchbarResults != null
-                && searchbarResults != closingSearchBarResultsRef.get()
-                && isSearchBarAttached
-                && searchbarResults.isShown();
+        if (searchbarResults == null || !isSearchBarAttached) {
+            return false;
+        }
+        if (!searchbarResults.isShown()) {
+            clearSearchBarClosingIfHidden(searchbarResults);
+            return false;
+        }
+        return searchbarResults != closingSearchBarResultsRef.get();
+    }
+
+    /**
+     * The search results are kept hidden under the page opened from them (see DisableAutoFeedRefreshPatch),
+     * so the search bar of the closing search can stay attached but hidden instead of detaching.
+     * Then it is no longer closing, and it is active as soon as the search results are shown again.
+     */
+    private static void clearSearchBarClosingIfHidden(View searchbarResults) {
+        if (searchbarResults == closingSearchBarResultsRef.get()) {
+            closingSearchBarResultsRef = new WeakReference<>(null);
+            Logger.printDebug(() -> "Search bar hidden under the page");
+        }
     }
 
     /**
@@ -227,7 +243,7 @@ public final class NavigationBar {
      * <p>
      * Only this search bar is considered closed, so a search bar loaded again
      * (such as going back to the previous search) is active as soon as it is shown.
-     * Cleared when this search bar is detached (closed) or attached again.
+     * Cleared when this search bar is detached (closed), attached again, or hidden.
      */
     private static volatile WeakReference<View> closingSearchBarResultsRef = new WeakReference<>(null);
 
@@ -253,7 +269,9 @@ public final class NavigationBar {
         closingSearchBarResultsRef = new WeakReference<>(searchbarResults);
 
         Utils.runOnMainThreadDelayed(() -> {
-            if (closingSearchBarResultsRef.get() == searchbarResults) {
+            if (!searchbarResults.isShown()) {
+                clearSearchBarClosingIfHidden(searchbarResults);
+            } else if (closingSearchBarResultsRef.get() == searchbarResults) {
                 Logger.printExceptionIfDebug(() -> "Search bar was not closed");
                 closingSearchBarResultsRef = new WeakReference<>(null);
             }

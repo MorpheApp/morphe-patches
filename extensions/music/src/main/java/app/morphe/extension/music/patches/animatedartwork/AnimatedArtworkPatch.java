@@ -2,6 +2,7 @@
  * Copyright 2026 Morphe.
  * https://github.com/MorpheApp/morphe-patches/pull/5082
  * https://github.com/MorpheApp/morphe-patches/pull/5858
+ * https://github.com/MorpheApp/morphe-patches/pull/6001
  *
  * See the included NOTICE file for GPLv3 Section 7 terms that apply to this code.
  */
@@ -39,15 +40,20 @@ import app.morphe.extension.shared.Logger;
 import app.morphe.extension.shared.Utils;
 
 /**
- * Shows the Spotify Canvas of a song as the background of the player,
+ * Shows the Spotify Canvas or Yandex Music video shot of a song as the background of the player,
  * or the animated album artwork of Apple Music over the player artwork.
  */
 @SuppressWarnings("unused")
 public final class AnimatedArtworkPatch {
 
+    /**
+     * After the preferred source, the others are tried in this order.
+     * Yandex Music is last, as it blocks the search in some countries.
+     */
     public enum ArtworkSource {
         SPOTIFY_CANVAS("_spotify"),
-        APPLE_MUSIC("");
+        APPLE_MUSIC(""),
+        YANDEX_MUSIC("_yandex");
 
         /**
          * Added to the song id for the cached file and the variant preference.
@@ -60,13 +66,24 @@ public final class AnimatedArtworkPatch {
         }
 
         boolean isEnabled() {
-            return this == SPOTIFY_CANVAS
-                    ? Settings.SPOTIFY_CANVAS.get()
-                    : Settings.APPLE_MUSIC_ARTWORK.get();
+            return switch (this) {
+                case SPOTIFY_CANVAS -> Settings.SPOTIFY_CANVAS.get();
+                case APPLE_MUSIC -> Settings.APPLE_MUSIC_ARTWORK.get();
+                case YANDEX_MUSIC -> Settings.YANDEX_MUSIC_VIDEO_SHOT.get();
+            };
+        }
+
+        /**
+         * If the artwork is a portrait video shown as the background of the player,
+         * instead of a square artwork over the player artwork.
+         */
+        boolean isPlayerBackground() {
+            return this != APPLE_MUSIC;
         }
     }
 
-    private static final boolean ENABLED = Settings.SPOTIFY_CANVAS.get() || Settings.APPLE_MUSIC_ARTWORK.get();
+    private static final boolean ENABLED = Settings.SPOTIFY_CANVAS.get() || Settings.APPLE_MUSIC_ARTWORK.get()
+            || Settings.YANDEX_MUSIC_VIDEO_SHOT.get();
 
     private static final String CACHE_FOLDER_NAME = "apple_music_artwork";
     private static final int MAX_CACHED_ARTWORKS = 40;
@@ -309,7 +326,7 @@ public final class AnimatedArtworkPatch {
         Utils.verifyOnMainThread();
         ImageView thumbnail = thumbnailRef.get();
         File file = artworkFile;
-        final boolean playerBackground = artworkSource == ArtworkSource.SPOTIFY_CANVAS;
+        final boolean playerBackground = artworkSource.isPlayerBackground();
 
         AnimatedArtworkView artworkView = artworkViewRef.get();
         if (artworkView != null && !artworkView.shows(thumbnail, file, playerBackground)) {
@@ -448,6 +465,9 @@ public final class AnimatedArtworkPatch {
         if (source == ArtworkSource.SPOTIFY_CANVAS) {
             String url = new SpotifyProvider().findCanvasUrl(song.title, song.artist);
             variantUrls = url == null ? List.of() : List.of(url);
+        } else if (source == ArtworkSource.YANDEX_MUSIC) {
+            String url = YandexMusicCatalog.findVideoShot(song.title, song.artist, song.album);
+            variantUrls = url == null ? List.of() : List.of(url);
         } else {
             String album = song.album;
             String playlistUrl = AppleMusicCatalog.findMotionArtwork(song.title, song.artist, album);
@@ -468,7 +488,7 @@ public final class AnimatedArtworkPatch {
             throw new IOException("Could not create folder: " + folder);
         }
         String url = variantUrls.get(variant);
-        if (source == ArtworkSource.SPOTIFY_CANVAS) {
+        if (source.isPlayerBackground()) {
             HlsDownloader.downloadVideo(url, file);
         } else {
             HlsDownloader.download(url, file);
