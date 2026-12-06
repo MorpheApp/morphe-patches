@@ -10,6 +10,7 @@ package app.morphe.extension.youtube.patches;
 import android.app.Activity;
 import android.os.Build;
 import android.view.View;
+import android.view.ViewGroup;
 import android.view.ViewParent;
 import android.view.WindowInsets;
 
@@ -120,12 +121,26 @@ public final class FixPagePaddingPatch {
      * At the same time, the page layout margin may also account for the keyboard, or the list
      * cannot scroll, causing the top items (such as the watch history search bar and shelf)
      * to be squished and hidden. The keyboard height is removed from the bottom padding.
+     * <p>
+     * A list with a bottom padding does not clip its items to the padding, so they are drawn behind
+     * the navigation bar, as the app does when it sets the padding of the list from its edges.
+     * The app clips the items when that padding is none, and then sets the bottom padding of a list laid out
+     * behind the navigation bar without changing the clipping, such as after closing the comments
+     * and the player, so the items stopped above the navigation bar, and the page showed behind it.
      *
      * @param view The RecyclerView of the feed/browse list.
      * @param bottomPadding The computed bottom padding before adjustment.
      * @return The adjusted bottom padding with keyboard height subtracted if applicable.
      */
     public static int getAdjustedFeedListBottomPadding(View view, int bottomPadding) {
+        final int adjustedPadding = getFeedListBottomPaddingWithoutKeyboard(view, bottomPadding);
+        if (adjustedPadding > 0 && view instanceof ViewGroup list && list.getClipToPadding()) {
+            list.setClipToPadding(false);
+        }
+        return adjustedPadding;
+    }
+
+    private static int getFeedListBottomPaddingWithoutKeyboard(View view, int bottomPadding) {
         if (Build.VERSION.SDK_INT < Build.VERSION_CODES.R) {
             return bottomPadding;
         }

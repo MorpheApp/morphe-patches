@@ -16,6 +16,10 @@
         <string name="summary_key">"First 'item' text
 Second \"item\" text"</string>
 
+    Optional <setting key>_ai_hint strings are only read by the AI settings search and are never
+    shown in the app. Use them to describe what a setting does, or the problem it fixes, in
+    everyday words that are not already in the title or summary.
+
 -->
 <resources>
   <!-- ad.hideAdsPatch -->
@@ -684,7 +688,8 @@ Cal proporcionar les 'cookies de subtítols'"</string>
   <string name="morphe_community_captions_title">Habilita els subtítols de la comunitat</string>
   <string name="morphe_community_captions_summary">Envia l\'ID del vídeo de YouTube actual a NekoCap per trobar subtítols públics. El contingut dels subtítols s\'obté només quan trieu una pista.</string>
   <string name="morphe_community_captions_provider">NekoCap</string>
-  <string name="morphe_community_captions_track">%1$s · %2$s\n%3$s · %4$d m\'agraden</string>
+  <string name="morphe_community_captions_track">"%1$s · %2$s
+%3$s · %4$s ments agraden তোর"</string>
   <string name="morphe_community_captions_unknown_author">Traductor desconegut</string>
   <string name="morphe_community_captions_verified">Verificat</string>
   <string name="morphe_community_captions_unverified">No verificat</string>
@@ -864,31 +869,18 @@ Ha de haver-hi una transcripció disponible. Els formats SRT i WebVTT utilitzen 
   <string name="morphe_caption_language_order_empty">YouTube tria l\'idioma</string>
   <string name="morphe_caption_favorites_title">Idiomes preferits</string>
   <string name="morphe_caption_favorites_empty">No hi ha idiomes favorits</string>
-  <string name="morphe_caption_language_add">Afegeix un idioma</string>
-  <string name="morphe_caption_language_up">Puja</string>
-  <string name="morphe_caption_language_down">Baixa</string>
-  <string name="morphe_caption_language_remove">Eliminar</string>
   <string name="morphe_caption_language_separator">", "</string>
   <string name="morphe_caption_translation_menu_title">Menú de traducció automàtica</string>
   <string name="morphe_caption_translation_menu_summary">Favorits, idiomes recents i idiomes addicionals</string>
-  <string name="morphe_caption_translation_menu_options">Opcions del menú</string>
   <string name="morphe_caption_translation_menu_recent">Mostra els idiomes recents</string>
   <string name="morphe_caption_translation_menu_additional">Mostra més idiomes</string>
-  <string name="morphe_caption_favorites_add">Afegeix als favorits</string>
   <string name="morphe_caption_language_search">Cerca idiomes</string>
   <string name="morphe_caption_language_app">Idioma de l\'aplicació</string>
   <string name="morphe_caption_language_selected">Idiomes seleccionats</string>
   <string name="morphe_caption_language_no_matches">No hi ha idiomes coincidents</string>
-  <string name="morphe_caption_language_drag">Arrossega per reordenar %s</string>
-  <string name="morphe_caption_language_action">%1$s: %2$s</string>
   <string name="morphe_caption_language_priority_hint">S\'està utilitzant el primer idioma disponible.</string>
   <string name="morphe_caption_language_available">Idiomes disponibles</string>
-  <string name="morphe_caption_language_limit">Fins a %d idiomes. Elimina\'n un per n\'afegir-ne un altre.</string>
-  <string name="morphe_caption_language_modes">Modes d\'idioma</string>
-  <string name="morphe_caption_language_priority_row">Prioritat %1$d, %2$s</string>
-  <string name="morphe_caption_language_unsaved_title">Canvis no desats</string>
-  <string name="morphe_caption_language_unsaved_message">Vols tornar enrere sense desar les teves preferències d\'idioma?</string>
-  <string name="morphe_caption_language_discard">Descarta els canvis</string>
+  <string name="morphe_caption_language_limit">Fins a %s idiomes. Elimina\'n-ne un per n\'afegir un altre.</string>
   <string name="morphe_caption_menu_favorites_summary">Preferits: %s</string>
   <string name="morphe_caption_menu_recent_enabled">Idiomes recents activats</string>
   <string name="morphe_caption_menu_additional_enabled">Més idiomes activats</string>
@@ -901,7 +893,6 @@ Ha de haver-hi una transcripció disponible. Els formats SRT i WebVTT utilitzen 
   <string name="morphe_secondary_caption_language_summary">Després de triar un idioma, activa els subtítols bilingües al menú de subtítols del reproductor. Les pistes pujades mantenen la seva sincronització i els seus estils. Si un servei extern tradueix els subtítols, l\'aplicació envia el text dels subtítols a aquest servei.</string>
   <string name="morphe_stable_caption_blocks_title">Blocs de subtítols estables</string>
   <string name="morphe_stable_caption_blocks_summary">Mostra els subtítols automàtics com a blocs complets</string>
-  <string name="morphe_caption_secondary_picker_hint">Trieu el segon idioma dels subtítols. Durant la reproducció, obriu el menú de subtítols del reproductor i activeu els subtítols bilingües.</string>
   <string name="morphe_caption_secondary_status_preparing">Preparant els subtítols secundaris…</string>
   <string name="morphe_caption_secondary_status_unavailable">Els subtítols secundaris no estan disponibles</string>
   <string name="morphe_caption_secondary_status_retry">La traducció dels subtítols secundaris no està disponible temporalment</string>
@@ -1096,6 +1087,8 @@ Disseny d'automoció
   <string name="morphe_enhanced_ambient_mode_smoothing_summary">Coma de temps triga la llum a seguir el vídeo. Amb 0, el segueix a prop</string>
   <string name="morphe_enhanced_ambient_mode_strength_title">Intensitat de la llum</string>
   <string name="morphe_enhanced_ambient_mode_strength_summary">Quina intensitat té la llum a la pàgina del rellotge i a les barres negres</string>
+  <string name="morphe_shorts_ambient_mode_title">Mode ambient de Shorts</string>
+  <string name="morphe_shorts_ambient_mode_summary">Omple les zones fosques al voltant dels Shorts amb una llum suau amb els colors del vídeo</string>
   <!-- layout.hide.autoplaypreview.hideAutoplayPreviewPatch -->
   <string name="morphe_hide_autoplay_preview_title">Ocultar vista prèvia de reproducció automàtica</string>
   <string name="morphe_hide_autoplay_preview_summary">Amaga la vista prèvia del vídeo següent en pantalla completa abans que comenci la reproducció automàtica</string>
@@ -1129,6 +1122,7 @@ Configuració → Reproducció (o Reproducció automàtica) → Reproducció aut
   <string name="morphe_hide_channel_watermark_title">Ocultar marca d\'aigua del canal</string>
   <string name="morphe_hide_chapters_button_title">Oculta el botó de Capítols</string>
   <string name="morphe_hide_community_posts_title">Ocultar publicacions de la comunitat</string>
+  <string name="morphe_hide_community_posts_screen_summary">Trieu on amagar les publicacions de la comunitat</string>
   <string name="morphe_hide_compact_banner_title">Ocultar bàners compactes</string>
   <string name="morphe_hide_compact_banner_summary">Amaga els bàners compactes i l\'espai entre alguns components</string>
   <string name="morphe_hide_crowdfunding_box_title">Ocultar caixa de micromecenatge</string>
@@ -1955,13 +1949,13 @@ La llista es descarrega des de GitHub i els vídeos es filtren al vostre disposi
   <string name="morphe_ghost_play_channels_loading_details">Carregant vídeos recents…</string>
   <string name="morphe_ghost_play_channels_no_recent_videos">No s\'han trobat vídeos recents (toca per reintentar)</string>
   <string name="morphe_ghost_play_channels_recent_videos">Vídeos recents</string>
-  <string name="morphe_ghost_play_channels_search_count">%d canals trobats — toca Afegir per activar l\'auto-ghost</string>
+  <string name="morphe_ghost_play_channels_search_count">%s canals trobats: toca Afegir per activar l\'auto-ghost</string>
   <string name="morphe_ghost_play_channels_search_error">Error en la cerca. Comprova la connexió i torna-ho a provar.</string>
   <string name="morphe_ghost_play_channels_search_guide">Introdueix un nom de canal, @usuari o l\'URL del canal de YouTube i toca Cerca</string>
   <string name="morphe_ghost_play_channels_search_hint">Nom del canal, @usuari o URL…</string>
   <string name="morphe_ghost_play_channels_search_no_results">No s\'han trobat canals per a aquesta consulta</string>
   <string name="morphe_ghost_play_channels_searching">Buscant canals de YouTube…</string>
-  <string name="morphe_ghost_play_channels_tab_saved">Afegits (%d)</string>
+  <string name="morphe_ghost_play_channels_tab_saved">Afegit (%s)</string>
   <string name="morphe_ghost_play_channels_tab_search">Cerca i afegeix</string>
   <string name="morphe_ghost_play_enabled_title">Activar el mode Fantasma</string>
   <string name="morphe_ghost_play_enabled_summary">Permet veure vídeos seleccionats, Shorts, cerques, canals o sessions completes sense afectar l\'historial de reproducció o les recomanacions</string>
@@ -1986,7 +1980,7 @@ La llista es descarrega des de GitHub i els vídeos es filtren al vostre disposi
   <string name="morphe_ghost_play_history_item_removed_toast">S\'ha eliminat de l\'historial local de Ghost</string>
   <string name="morphe_ghost_play_history_limit_title">Límit de l\'historial local de Ghost</string>
   <string name="morphe_ghost_play_history_limit_summary">Màxim de vídeos conservats al dispositiu (les entrades més antigues s\'eliminen automàticament)</string>
-  <string name="morphe_ghost_play_history_limit_summary_active">%1$s · %2$d vídeos desats (%3$s)</string>
+  <string name="morphe_ghost_play_history_limit_summary_active">%1$s · %2$s vídeos desats (%3$s)</string>
   <string name="morphe_ghost_play_history_limit_summary_empty">%1$s · No hi ha vídeos desats</string>
   <string name="morphe_ghost_play_history_limit_100">100 vídeos</string>
   <string name="morphe_ghost_play_history_limit_500">500 vídeos</string>
@@ -1994,27 +1988,27 @@ La llista es descarrega des de GitHub i els vídeos es filtren al vostre disposi
   <string name="morphe_ghost_play_history_limit_unlimited">Ilimitat</string>
   <string name="morphe_ghost_play_history_no_match">No hi ha vídeos coincidents a l\'historial de fantasma local</string>
   <string name="morphe_ghost_play_history_search_hint">Filtra per títol de vídeo o canal…</string>
-  <string name="morphe_ghost_play_history_subtitle_size">%d vídeos (%s) · toca per reprendre en mode Fantasma, manté premut per eliminar</string>
+  <string name="morphe_ghost_play_history_subtitle_size">%s vídeos (%s) · toca per reprendre en mode Ghost, mantingues premut per eliminar</string>
   <string name="morphe_ghost_play_local_history_title">Mantingui l\'historial local de Ghost</string>
   <string name="morphe_ghost_play_local_history_summary">Recorda els vídeos i les posicions de reproducció del mode Ghost només en aquest dispositiu (mai s\'envien a YouTube)</string>
   <string name="morphe_ghost_play_manage_channels_title">Auto-ghost de canals</string>
   <string name="morphe_ghost_play_manage_channels_summary">Cerca, afegeix, inspecciona i gestiona canals que sempre es reproduئين en mode Ghost</string>
-  <string name="morphe_ghost_play_manage_channels_summary_count">%d canals configurats — toca per cercar, inspeccionar o eliminar</string>
+  <string name="morphe_ghost_play_manage_channels_summary_count">%s canals configurats: toca per buscar, inspeccionar o eliminar</string>
   <string name="morphe_ghost_play_mode_active_title">Mode Fantasma actiu</string>
   <string name="morphe_ghost_play_mode_active_summary">Quan està activat, cada vídeo que obris normalment des dels feeds, vídeos relacionats o cerques es reprodueix en mode Ghost sense utilitzar el menú de tres punts, i les cerques no s\'altenen a l\'historial de cerques</string>
   <string name="morphe_ghost_play_persist_mode_title">Recorda el mode Ghost després dels reinicis</string>
   <string name="morphe_ghost_play_persist_mode_summary">Manté el mode Ghost activat fins i tot després de tancar i tornar a obrir YouTube</string>
   <string name="morphe_ghost_play_player_button_title">Mostrar botó del mode Ghost</string>
   <string name="morphe_ghost_play_player_button_summary">Mostra un botó d\'activació del mode Ghost al reproductor de vídeo (mantingueu premut per controls ràpids)</string>
-  <string name="morphe_ghost_play_quick_channel_count">%d canals configurats</string>
-  <string name="morphe_ghost_play_quick_channel_manage_btn">Llista (%d)</string>
+  <string name="morphe_ghost_play_quick_channel_count">%s canals configurats</string>
+  <string name="morphe_ghost_play_quick_channel_manage_btn">Llista (%s)</string>
   <string name="morphe_ghost_play_quick_channel_state_off">Auto-ghost desactivat per a aquest canal</string>
   <string name="morphe_ghost_play_quick_channel_state_on">Auto-ghost activat per a aquest canal</string>
   <string name="morphe_ghost_play_quick_power_hint">Toca per activar/desactivar el mode fantasma</string>
   <string name="morphe_ghost_play_quick_timer_title">Mode fantasma temporitzat</string>
   <string name="morphe_ghost_play_quick_timer_cancel_keep_on">N\'estura el temporitzador (mantingueu-lo activat)</string>
   <string name="morphe_ghost_play_quick_timer_change">Canvia el temps</string>
-  <string name="morphe_ghost_play_quick_timer_running">Temporitzador actiu · resten %d min</string>
+  <string name="morphe_ghost_play_quick_timer_running">Temporitzador actiu · resten %s min</string>
   <string name="morphe_ghost_play_quick_timer_running_sub">Torna automàticament al mode normal quan hagi acabat</string>
   <string name="morphe_ghost_play_quick_timer_sub">Toca per triar la durada</string>
   <string name="morphe_ghost_play_session_off_toast">Mode fantasma DESACTIVAT: torna a la reproducció normal</string>
@@ -2024,16 +2018,16 @@ La llista es descarrega des de GitHub i els vídeos es filtren al vostre disposi
   <string name="morphe_ghost_play_timer_cancelled_keep_on_toast">Temporitzador cancel·lat: el mode fantasma es manté ACTIVAT</string>
   <string name="morphe_ghost_play_timer_custom_hint">Minuts personalitzats (1–720)…</string>
   <string name="morphe_ghost_play_timer_invalid_toast">Introdueix una durada entre 1 i 720 minuts</string>
-  <string name="morphe_ghost_play_timer_set_toast">Mode fantasma actiu durant %d minuts</string>
+  <string name="morphe_ghost_play_timer_set_toast">Mode fantasma actiu durant %s minuts</string>
   <string name="morphe_ghost_play_toolbar_button_title">Mostra el botó d\'activació del mode Ghost a la barra superior</string>
   <string name="morphe_ghost_play_toolbar_button_summary">Col·loca un botó compacte d\'activació del mode Ghost al costat de les icones de la barra superior (toca per canviar, mantingues premut per controls ràpids)</string>
-  <string name="morphe_ghost_play_toolbar_timed_badge">%dm</string>
+  <string name="morphe_ghost_play_toolbar_timed_badge">%sm</string>
   <string name="morphe_ghost_play_video_active_toast">Mode Ghost actiu: l\'historial de visionat i les recomanacions estan protegits</string>
   <string name="morphe_ghost_play_video_off_toast">Mode Ghost DESACTIVAT per a aquest vídeo</string>
   <string name="morphe_ghost_play_view_history_title">Obre l\'historial local de Ghost</string>
   <string name="morphe_ghost_play_view_history_summary">Consulta, cerca, resumeix en mode Ghost o esborra l\'historial del dispositiu</string>
   <string name="morphe_ghost_play_view_history_summary_empty">Encara no s\'han gravat vídeos (emmagatzats només en aquest dispositiu)</string>
-  <string name="morphe_ghost_play_view_history_summary_count">%1$d vídeos emmagatzemats al dispositiu (%2$s) — toca per veure o reprendre</string>
+  <string name="morphe_ghost_play_view_history_summary_count">%1$s vídeos emmagatzimats al dispositiu (%2$s): toca per veure\'ls o reprendre\'ls</string>
   <!-- misc.settings.settingsPatch -->
   <string name="morphe_native_snackbar_title">Mostrar els missatges a la barra de notificacions de YouTube</string>
   <string name="morphe_native_snackbar_summary">Els missatges de Morphe, com la confirmació d\'un botó del reproductor, es mostren a la barra de notificacions de YouTube en lloc d\'una finestra emergent</string>
@@ -2451,4 +2445,5 @@ Toca aquí per obrir OpenRouter.ai"</string>
   <string name="morphe_export_transcript_saved">Estenotipia desada</string>
   <string name="morphe_export_transcript_error">No s\'ha pogut desar l\'estenotipia</string>
   <string name="morphe_captions_about_community_ass_summary">Les pistes de la comunitat ASS/SSA utilitzen libass per als estils i animacions d\'autor. El seu layout segueix el guió en lloc dels controls d\'aparença normals. Les fonts totals poden canviar el resultat. Si les biblioteques natives no es poden carregar, com passa en algunes instal·lacions root, aquestes pistes no s\'enumeren.</string>
+  <!-- misc.assistant.settingsAssistantPatch -->
 </resources>

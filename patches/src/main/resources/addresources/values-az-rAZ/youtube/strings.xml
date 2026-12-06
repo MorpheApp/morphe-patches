@@ -16,6 +16,10 @@
         <string name="summary_key">"First 'item' text
 Second \"item\" text"</string>
 
+    Optional <setting key>_ai_hint strings are only read by the AI settings search and are never
+    shown in the app. Use them to describe what a setting does, or the problem it fixes, in
+    everyday words that are not already in the title or summary.
+
 -->
 <resources>
   <!-- ad.hideAdsPatch -->
@@ -684,7 +688,8 @@ Tənzimləmələrə daxil olmaq üçün Naviqasiya → Alət Cərgəsi → Tənz
   <string name="morphe_community_captions_title">İcma altyazılarını aktivləşdir</string>
   <string name="morphe_community_captions_summary">İctimai altyazıları tapmaq üçün cari YouTube video ID-sini NekoCap-a göndərin. Altyazı məzmunu yalnız siz bir iz seçdikdə götürülür.</string>
   <string name="morphe_community_captions_provider">NekoCap</string>
-  <string name="morphe_community_captions_track">%1$s · %2$s\n%3$s · %4$d bəyənmə</string>
+  <string name="morphe_community_captions_track">"%1$s · %2$s
+%3$s · %4$s bəyənmə"</string>
   <string name="morphe_community_captions_unknown_author">Naməlum tərcüməçi</string>
   <string name="morphe_community_captions_verified">Təsdiqləndi</string>
   <string name="morphe_community_captions_unverified">Təsdiqlənməmiş</string>
@@ -864,31 +869,18 @@ Transkript mövcud olmalıdır. SRT və WebVTT mövcud vaxt möhürlərindən is
   <string name="morphe_caption_language_order_empty">Dili YouTube seçir</string>
   <string name="morphe_caption_favorites_title">Seçilmiş dillər</string>
   <string name="morphe_caption_favorites_empty">Seçilmiş dillər yoxdur</string>
-  <string name="morphe_caption_language_add">Dil əlavə et</string>
-  <string name="morphe_caption_language_up">Yuxarı daşı</string>
-  <string name="morphe_caption_language_down">Aşağı daşı</string>
-  <string name="morphe_caption_language_remove">Sil</string>
   <string name="morphe_caption_language_separator">", "</string>
   <string name="morphe_caption_translation_menu_title">Avtomatik tərcümə menyusu</string>
   <string name="morphe_caption_translation_menu_summary">Seçilmişlər, son dillər və əlavə dillər</string>
-  <string name="morphe_caption_translation_menu_options">Menyu seçimləri</string>
   <string name="morphe_caption_translation_menu_recent">Son dilləri göstər</string>
   <string name="morphe_caption_translation_menu_additional">Daha çox dil göstər</string>
-  <string name="morphe_caption_favorites_add">Seçilmişlərə əlavə et</string>
   <string name="morphe_caption_language_search">Dilləri axtarın</string>
   <string name="morphe_caption_language_app">Tətbiq dili</string>
   <string name="morphe_caption_language_selected">Seçilmiş dillər</string>
   <string name="morphe_caption_language_no_matches">Uyğun dillər yoxdur</string>
-  <string name="morphe_caption_language_drag">%s yenidən sıralamaq üçün sürükləyin</string>
-  <string name="morphe_caption_language_action">%1$s: %2$s</string>
   <string name="morphe_caption_language_priority_hint">Mövcud olan ilk diliniz istifadə olunur.</string>
   <string name="morphe_caption_language_available">Mövcud dillər</string>
-  <string name="morphe_caption_language_limit">Ən çox %d dil. Başqasını əlavə etmək üçün birini silin.</string>
-  <string name="morphe_caption_language_modes">Dil rejimləri</string>
-  <string name="morphe_caption_language_priority_row">Prioritet %1$d, %2$s</string>
-  <string name="morphe_caption_language_unsaved_title">Yadda saxlanılmamış dəyişikliklər</string>
-  <string name="morphe_caption_language_unsaved_message">Dil üstünlüklərinizi yadda saxlamadan geri qayıtmaq istəyirsiniz?</string>
-  <string name="morphe_caption_language_discard">Dəyişikliklərdən imtina et</string>
+  <string name="morphe_caption_language_limit">Maksimum %s dil. Başqasını əlavə etmək üçün birini silin.</string>
   <string name="morphe_caption_menu_favorites_summary">Sevimlilər: %s</string>
   <string name="morphe_caption_menu_recent_enabled">Son dillər aktivdir</string>
   <string name="morphe_caption_menu_additional_enabled">Əlavə dillər aktivdir</string>
@@ -901,7 +893,6 @@ Transkript mövcud olmalıdır. SRT və WebVTT mövcud vaxt möhürlərindən is
   <string name="morphe_secondary_caption_language_summary">Dili seçdikdən sonra pleyerin Titrlər menyusunda İkitili titrləri aktivləşdirin. Yüklənmiş treklər öz vaxtlamasını və stillərini saxlayır. Əgər xarici xidmət titrləri tərcümə edirsə, tətbiq titr mətnini həmin xidmətə göndərir.</string>
   <string name="morphe_stable_caption_blocks_title">Stabil titr blokları</string>
   <string name="morphe_stable_caption_blocks_summary">Avtomatik titrləri tam bloklar şəklində göstər</string>
-  <string name="morphe_caption_secondary_picker_hint">İkinci altyazı dilini seçin. Oxutma zamanı pleyerin Titrlər menyusunu açın və İkitili titrləri aktivləşdirin.</string>
   <string name="morphe_caption_secondary_status_preparing">İkinci titrlər hazırlanır…</string>
   <string name="morphe_caption_secondary_status_unavailable">İkinci titrlər əlçatmazdır</string>
   <string name="morphe_caption_secondary_status_retry">İkinci titrlərin tərcüməsi müvəqqəti olaraq mövcud deyil</string>
@@ -1096,6 +1087,8 @@ Avtomobil tərtibatı
   <string name="morphe_enhanced_ambient_mode_smoothing_summary">İşığın videoya uyğunlaşması nə qədər çəkir. 0 təyin edildikdə videonu anında izləyir</string>
   <string name="morphe_enhanced_ambient_mode_strength_title">İşıq gücü</string>
   <string name="morphe_enhanced_ambient_mode_strength_summary">Baxış səhifəsində və qara zolaqlarda işığın nə qədər güclü olması</string>
+  <string name="morphe_shorts_ambient_mode_title">Shorts ambient rejimi</string>
+  <string name="morphe_shorts_ambient_mode_summary">Shorts ətrafındakı tünd sahələri videonun rənglərində yumşaq bir parıltı ilə doldurur</string>
   <!-- layout.hide.autoplaypreview.hideAutoplayPreviewPatch -->
   <string name="morphe_hide_autoplay_preview_title">Avtomatik oynatma önizləməsini gizlət</string>
   <string name="morphe_hide_autoplay_preview_summary">Avtomatik oynatma başlamazdan öncə tam ekranda gözlənilən video önizləməsini gizlədir</string>
@@ -1129,6 +1122,7 @@ Ayarlar→ Oxunuş (və ya Avtomatik oxunuş) → Növbəti videonu avtomatik ox
   <string name="morphe_hide_channel_watermark_title">Kanal su nişanını gizlət</string>
   <string name="morphe_hide_chapters_button_title">Fəsillər düyməsini gizlət</string>
   <string name="morphe_hide_community_posts_title">İcma postlarını gizlət</string>
+  <string name="morphe_hide_community_posts_screen_summary">İcma postlarının harada gizlədiləcəyini seçin</string>
   <string name="morphe_hide_compact_banner_title">Yığcam afişaları gizlət</string>
   <string name="morphe_hide_compact_banner_summary">Sıx panelləri və bəzi elementlər arası boşluğu gizlədir</string>
   <string name="morphe_hide_crowdfunding_box_title">İanə qutusunu gizlət</string>
@@ -1955,13 +1949,13 @@ Məhdudiyyətlər:
   <string name="morphe_ghost_play_channels_loading_details">Son videoları yükləyir…</string>
   <string name="morphe_ghost_play_channels_no_recent_videos">Son videolar tapılmadı (təkrar sınamaq üçün toxun)</string>
   <string name="morphe_ghost_play_channels_recent_videos">Son videolar</string>
-  <string name="morphe_ghost_play_channels_search_count">%d kanal tapıldı — avtomatik kabusu aktivləşdirmək üçün Əlavə etə toxun</string>
+  <string name="morphe_ghost_play_channels_search_count">%s kanal tapıldı — avtomatik kabusu aktivləşdirmək üçün Əlavə etə toxun</string>
   <string name="morphe_ghost_play_channels_search_error">Axtarış uğursuz oldu. Bağlantınızı yoxlayın və yenidən cəhd edin.</string>
   <string name="morphe_ghost_play_channels_search_guide">Kanal adı, @istifadəçi dəstəyi və ya YouTube kanal URL-i daxil et və Axtarışa toxun</string>
   <string name="morphe_ghost_play_channels_search_hint">Kanal adı, @istifadəçi dəstəyi və ya URL…</string>
   <string name="morphe_ghost_play_channels_search_no_results">Bu sorğu üçün kanal tapılmadı</string>
   <string name="morphe_ghost_play_channels_searching">YouTube kanallarını axtarır...</string>
-  <string name="morphe_ghost_play_channels_tab_saved">Əlavə edildi (%d)</string>
+  <string name="morphe_ghost_play_channels_tab_saved">Əlavə edildi (%s)</string>
   <string name="morphe_ghost_play_channels_tab_search">Axtar &amp; Əlavə Et</string>
   <string name="morphe_ghost_play_enabled_title">Kabus rejimini aktivləşdir</string>
   <string name="morphe_ghost_play_enabled_summary">Baxış tarixçəsinə və ya tövsiyələrə təsir etmədən, seçilmiş videoları, Shorts-ları, axtarışları, kanalları və ya bütün seansları izləməyə imkan verir</string>
@@ -1986,7 +1980,7 @@ Məhdudiyyətlər:
   <string name="morphe_ghost_play_history_item_removed_toast">Yerli Kabus tarixçəsindən silindi</string>
   <string name="morphe_ghost_play_history_limit_title">Yerli Kabus tarixçəsi limiti</string>
   <string name="morphe_ghost_play_history_limit_summary">Cihazda saxlanılan ən çox video (ən köhnə qeydlər avtomatik silinir)</string>
-  <string name="morphe_ghost_play_history_limit_summary_active">%1$s · %2$d video saxlanıldı (%3$s)</string>
+  <string name="morphe_ghost_play_history_limit_summary_active">%1$s · %2$s video saxlanıldı (%3$s)</string>
   <string name="morphe_ghost_play_history_limit_summary_empty">%1$s · Saxlanılan video yoxdur</string>
   <string name="morphe_ghost_play_history_limit_100">100 video</string>
   <string name="morphe_ghost_play_history_limit_500">500 video</string>
@@ -1994,27 +1988,27 @@ Məhdudiyyətlər:
   <string name="morphe_ghost_play_history_limit_unlimited">Limitsiz</string>
   <string name="morphe_ghost_play_history_no_match">Yerli Kabus tarixçəsində uyğun video yoxdur</string>
   <string name="morphe_ghost_play_history_search_hint">Video başlığına və ya kanala görə filtrlə...</string>
-  <string name="morphe_ghost_play_history_subtitle_size">%d video (%s) · Kabus rejimində davam etdirmək üçün toxun, silmək üçün basıb saxla</string>
+  <string name="morphe_ghost_play_history_subtitle_size">%s video (%s) · Kabus rejimində davam etdirmək üçün toxun, silmək üçün basıb saxla</string>
   <string name="morphe_ghost_play_local_history_title">Yerli Kabus tarixçəsini saxla</string>
   <string name="morphe_ghost_play_local_history_summary">Kabus rejimi videolarını və oynatma mövqelərini yalnız bu cihazda xatırlayır (heç vaxt YouTube-a göndərilmir)</string>
   <string name="morphe_ghost_play_manage_channels_title">Kanalları avtomatik kabus rejiminə sal</string>
   <string name="morphe_ghost_play_manage_channels_summary">Həmişə Kabus rejimində oynadılan kanalları axtar, əlavə et, yoxla və idarə et</string>
-  <string name="morphe_ghost_play_manage_channels_summary_count">%d kanal tənzimlənib — axtarmaq, yoxlamaq və ya silmək üçün toxun</string>
+  <string name="morphe_ghost_play_manage_channels_summary_count">%s kanal tənzimlənib — axtarmaq, yoxlamaq və ya silmək üçün toxun</string>
   <string name="morphe_ghost_play_mode_active_title">Kabus rejimi aktivdir</string>
   <string name="morphe_ghost_play_mode_active_summary">Aktiv olduqda lentlərdən, əlaqəli videolardan və ya axtarışdan adi qaydada açdığınız hər video üç nöqtə menyusunu istifadə etmədən Kabus rejimində oynadılır və axtarışlar axtarış tarixçəsində saxlanılmır</string>
   <string name="morphe_ghost_play_persist_mode_title">Yenidən başlatma zamanı Kabus rejimini xatırla</string>
   <string name="morphe_ghost_play_persist_mode_summary">YouTube bağlandıqdan və yenidən açıldıqdan sonra belə Kabus rejimini AÇIQ saxlayır</string>
   <string name="morphe_ghost_play_player_button_title">Kabus rejimi düyməsini göstər</string>
   <string name="morphe_ghost_play_player_button_summary">Video oynadıcıda Kabus rejiminə keçirmə düyməsini göstərir (sürətli idarəetmə üçün uzun basın)</string>
-  <string name="morphe_ghost_play_quick_channel_count">%d kanal tənzimlənib</string>
-  <string name="morphe_ghost_play_quick_channel_manage_btn">Siyahı (%d)</string>
+  <string name="morphe_ghost_play_quick_channel_count">%s kanal tənzimlənib</string>
+  <string name="morphe_ghost_play_quick_channel_manage_btn">Siyahı (%s)</string>
   <string name="morphe_ghost_play_quick_channel_state_off">Bu kanal üçün Avtomatik kabus Qapalıdır</string>
   <string name="morphe_ghost_play_quick_channel_state_on">Bu kanal üçün Avtomatik kabus AÇIQDIR</string>
   <string name="morphe_ghost_play_quick_power_hint">Kabus rejimini dəyişdirmək üçün toxun</string>
   <string name="morphe_ghost_play_quick_timer_title">Vaxtlı Kabus rejimi</string>
   <string name="morphe_ghost_play_quick_timer_cancel_keep_on">Taymeri sil (AKTİV saxla)</string>
   <string name="morphe_ghost_play_quick_timer_change">Vaxtı dəyişdir</string>
-  <string name="morphe_ghost_play_quick_timer_running">Taymer aktivdir · %d dəq qalıb</string>
+  <string name="morphe_ghost_play_quick_timer_running">Taymer aktivdir · %s dəq qalıb</string>
   <string name="morphe_ghost_play_quick_timer_running_sub">Bitdikdə avtomatik normal rejimə qayıdır</string>
   <string name="morphe_ghost_play_quick_timer_sub">Müddəti seçmək üçün toxun</string>
   <string name="morphe_ghost_play_session_off_toast">Kabus rejimi BAĞLIDIR — normal oynatmaya qayıdış</string>
@@ -2024,16 +2018,16 @@ Məhdudiyyətlər:
   <string name="morphe_ghost_play_timer_cancelled_keep_on_toast">Taymer təmizləndi — Kabus rejimi AÇIQ qalır</string>
   <string name="morphe_ghost_play_timer_custom_hint">Xüsusi dəqiqə (1–720)…</string>
   <string name="morphe_ghost_play_timer_invalid_toast">1 ilə 720 dəqiqə arasında müddət daxil et</string>
-  <string name="morphe_ghost_play_timer_set_toast">Kabus rejimi %d dəqiqədir aktivdir</string>
+  <string name="morphe_ghost_play_timer_set_toast">Kabus rejimi %s dəqiqədir aktivdir</string>
   <string name="morphe_ghost_play_toolbar_button_title">Üst zolaqda Kabus rejimi keçiricini göstər</string>
   <string name="morphe_ghost_play_toolbar_button_summary">Üst zolaq simvollarının yanında yığcam Kabus rejimi keçiricini yerləşdirir (keçirmək üçün toxun, sürətli idarəetmələr üçün uzun bas)</string>
-  <string name="morphe_ghost_play_toolbar_timed_badge">%ddəq</string>
+  <string name="morphe_ghost_play_toolbar_timed_badge">%sdəq</string>
   <string name="morphe_ghost_play_video_active_toast">Kabus rejimi aktivdir — baxış tarixçəsi və tövsiyələr qorunur</string>
   <string name="morphe_ghost_play_video_off_toast">Bu video üçün Kabus rejimi BAĞLIDIR</string>
   <string name="morphe_ghost_play_view_history_title">Yerli Kabus tarixçəsini aç</string>
   <string name="morphe_ghost_play_view_history_summary">Cihazdakı tarixçənə bax, axtar, Kabus rejimində davam etdir və ya təmizlə</string>
   <string name="morphe_ghost_play_view_history_summary_empty">Hələ ki, heç bir video qeydə alınmayıb (yalnız bu cihazda saxlanılır)</string>
-  <string name="morphe_ghost_play_view_history_summary_count">Cihazda (%2$s) %1$d video saxlanılıb — baxmaq və ya davam etdirmək üçün toxun</string>
+  <string name="morphe_ghost_play_view_history_summary_count">Cihazda (%2$s) %1$s video saxlanılıb — baxmaq və ya davam etdirmək üçün toxun</string>
   <!-- misc.settings.settingsPatch -->
   <string name="morphe_native_snackbar_title">Mesajları YouTube bildiriş cərgəsində göstər</string>
   <string name="morphe_native_snackbar_summary">Morphe mesajları, məsələn oynadıcı düyməsinin təsdiqi, açılan pəncərə əvəzinə YouTube bildiriş cərgəsində göstərilir</string>
@@ -2451,4 +2445,13 @@ OpenRouter.ai-ı açmaq üçün buraya toxunun"</string>
   <string name="morphe_export_transcript_saved">Transkript yadda saxlanıldı</string>
   <string name="morphe_export_transcript_error">Transkript yadda saxlanıla bilmədi</string>
   <string name="morphe_captions_about_community_ass_summary">ASS/SSA icma trekləri müəllif tərəfindən hazırlanmış stillər və animasiyalar üçün libass-dan istifadə edir. Onların düzümü normal görünüş idarəetmələrindən çox skriptə uyğun gəlir. Çatışmayan şriftlər nəticəni dəyişə bilər. Bəzi root quraşdırmalarında olduğu kimi, yerli kitabxanalar yüklənə bilmədikdə, bu treklər siyahıya alınmır.</string>
+  <!-- misc.assistant.settingsAssistantPatch -->
+  <string name="morphe_youtube_builtin_appearance_title">Görünüş</string>
+  <string name="morphe_youtube_builtin_playback_in_feeds_title">Axınlarda oynatma</string>
+  <string name="morphe_youtube_builtin_location_title">Məkan</string>
+  <string name="morphe_youtube_builtin_picture_in_picture_title">Şəkil içində şəkil</string>
+  <string name="morphe_youtube_builtin_captions_title">Titrlər</string>
+  <string name="morphe_youtube_builtin_app_language_title">Tətbiq dili</string>
+  <string name="morphe_youtube_builtin_notifications_title">Bildirişlər</string>
+  <string name="morphe_youtube_builtin_watch_history_title">Baxış tarixçəsi</string>
 </resources>

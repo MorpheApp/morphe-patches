@@ -16,6 +16,10 @@
         <string name="summary_key">"First 'item' text
 Second \"item\" text"</string>
 
+    Optional <setting key>_ai_hint strings are only read by the AI settings search and are never
+    shown in the app. Use them to describe what a setting does, or the problem it fixes, in
+    everyday words that are not already in the title or summary.
+
 -->
 <resources>
   <!-- ad.hideAdsPatch -->
@@ -58,6 +62,10 @@ Second \"item\" text"</string>
   <string name="morphe_feed_auto_scroll_speed_entry_very_fast">Haraka sana</string>
   <string name="morphe_feed_auto_scroll_start">Anza kusogeza kiotomatiki</string>
   <string name="morphe_feed_auto_scroll_stop">Simamisha kusogeza kiotomatiki</string>
+  <!-- layout.snapscroll.snapFeedScrollPatch -->
+  <string name="morphe_snap_feed_scroll_title">Kusogeza feed kwa snap</string>
+  <string name="morphe_snap_feed_scroll_summary_on">Kila mtelezo unateleza hadi juu ya chapisho linalofuata au lililopita. Kuburuta polepole husogeza kama kawaida</string>
+  <string name="morphe_snap_feed_scroll_summary_off">Mitelezo husogeza feed kwa uhuru</string>
   <!-- layout.avatars.highQualityAvatarsPatch -->
   <string name="morphe_high_quality_avatars_title">Avatari za ubora wa juu</string>
   <string name="morphe_high_quality_avatars_summary">Inaonyesha avatari za watumiaji katika azimio kamili</string>
@@ -165,6 +173,8 @@ Second \"item\" text"</string>
   <string name="morphe_glass_navigation_bar_color_entry_auto">Kiotomatiki</string>
   <string name="morphe_glass_navigation_bar_color_entry_light">Nuru</string>
   <string name="morphe_glass_navigation_bar_color_entry_dark">Giza</string>
+  <string name="morphe_glass_navigation_bar_grain_title">Kibao</string>
+  <string name="morphe_glass_navigation_bar_grain_summary">Grain laini juu ya glasi, kama akriliki iliyofifia. Pia huficha mikinga ya rangi katika blur kali</string>
   <string name="morphe_glass_navigation_bar_height_title">Kimo</string>
   <string name="morphe_glass_navigation_bar_height_summary">Kimo cha baa kwenye simu</string>
   <string name="morphe_glass_navigation_bar_label_beside_icon_title">Lebo kando ya aikoni</string>
@@ -184,6 +194,10 @@ Second \"item\" text"</string>
   <string name="morphe_glass_navigation_bar_preset_entry_material">Material 3</string>
   <string name="morphe_glass_navigation_bar_preset_entry_one_ui">One UI</string>
   <string name="morphe_glass_navigation_bar_preset_entry_color_os">ColorOS</string>
+  <string name="morphe_glass_navigation_bar_readability_title">Usomeshaji</string>
+  <string name="morphe_glass_navigation_bar_readability_summary">Huiweka ukurasa nyuma ya glasi nyepesi ya Frosted kuwa ya rangi nyepesi na kuiweka kuwa ya rangi nzito nyuma ya glasi nzito, ili aikoni na lebo ziendelee kuwa wazi</string>
+  <string name="morphe_glass_navigation_bar_refraction_title">Mchepuko</string>
+  <string name="morphe_glass_navigation_bar_refraction_summary">Kioo kilichopigwa mchanga kinapinda ukurasa nyuma ya kingo zake kama lenzi</string>
   <string name="morphe_glass_navigation_bar_round_ends_title">Mwisho wa mviringo</string>
   <string name="morphe_glass_navigation_bar_round_ends_summary_on">Mwisho ni wa mviringo kabisa</string>
   <string name="morphe_glass_navigation_bar_round_ends_summary_off">Mwisho una pembe za mviringo</string>
@@ -191,9 +205,14 @@ Second \"item\" text"</string>
   <string name="morphe_glass_navigation_bar_search_button_summary_on">Utafutaji ni kitufe cha duara kando ya baa ya urambazaji, au chini ya reli ya pembeni kwenye tableti. Ili kuweka ndani ya baa, ongeza Utatafutaji katika Hariri baa ya urambazaji</string>
   <string name="morphe_glass_navigation_bar_search_button_summary_off">Utafutaji uko juu ya Nyumbani</string>
   <string name="morphe_glass_navigation_bar_search_button_label">Tafuta</string>
+  <string name="morphe_glass_navigation_bar_shine_title">Mng\'ao</string>
+  <string name="morphe_glass_navigation_bar_shine_summary">Mwanga unaonasa kingo ya kioo, ukiwa mng\'avu zaidi kwenye pembe, na mng\'ao laini kando ya juu</string>
   <string name="morphe_glass_navigation_bar_show_labels_title">Onyesha lebo</string>
   <string name="morphe_glass_navigation_bar_show_labels_summary_on">Vitufe vinaonyesha lebo zao</string>
   <string name="morphe_glass_navigation_bar_show_labels_summary_off">Vitufe vinaonyesha aikoni pekee</string>
+  <string name="morphe_glass_navigation_bar_sliding_selection_title">Uteuzi wa kuteleza</string>
+  <string name="morphe_glass_navigation_bar_sliding_selection_summary_on">Ango anateleza hadi kwenye kitufe kilichochaguliwa</string>
+  <string name="morphe_glass_navigation_bar_sliding_selection_summary_off">Ango huhamia kwenye kitufe kilichochaguliwa bila kuteleza</string>
   <string name="morphe_glass_navigation_bar_strength_title">Utofauti</string>
   <string name="morphe_glass_navigation_bar_strength_entry_clear">Safisha</string>
   <string name="morphe_glass_navigation_bar_strength_entry_balanced">Yenye usawa</string>
@@ -280,6 +299,8 @@ Second \"item\" text"</string>
   <string name="morphe_navigation_bar_shortcut_morphe_editor">Mipangilio ya Morphe</string>
   <string name="morphe_navigation_bar_shortcut_popular">Maarufu</string>
   <string name="morphe_navigation_bar_shortcut_popular_editor">r/popular</string>
+  <string name="morphe_navigation_bar_shortcut_saved">Hifadhiwa</string>
+  <string name="morphe_navigation_bar_shortcut_saved_editor">Post za kuhifadhiwa</string>
   <string name="morphe_navigation_bar_shortcut_settings">Mipangilio</string>
   <string name="morphe_navigation_bar_shortcut_settings_editor">Mipangilio ya Reddit</string>
   <string name="morphe_navigation_bar_tab_answers">Majibu</string>
@@ -294,7 +315,7 @@ Second \"item\" text"</string>
   <string name="morphe_navigation_bar_tabs_title">Hariri baa ya urambazaji</string>
   <string name="morphe_navigation_bar_tabs_dialog_summary_profile">Buruta ili kupanga upya. Nyumbani haiwezi kuondolewa. Kuondoa Wewe kunaifanya ionekane kama aikoni kwenye baa ya juu. Mabadiliko yatafanya kazi baada ya kuanzisha upya Reddit.</string>
   <string name="morphe_navigation_bar_tabs_dialog_summary">Buruta ili kupanga upya. Nyumbani na Wewe haziwezi kuondolewa. Mabadiliko yatafanya kazi baada ya kuanzisha upya Reddit.</string>
-  <string name="morphe_navigation_bar_tabs_full">Upau huu unachukua hadi vitufe %d. Ondoa kimoja ili kuongeza kingine.</string>
+  <string name="morphe_navigation_bar_tabs_full">Upau unashikilia hadi vitufe %s. Ondoa kimoja ili kuongeza kingine.</string>
   <string name="morphe_navigation_bar_tabs_removed">Imeondolewa</string>
   <string name="morphe_subreddit_create_button_title">Kitufe cha kuunda katika jamii</string>
   <string name="morphe_subreddit_create_button_summary">Inaonyesha kitufe cha Tengeneza chapisho katika jamii wakati Tengeneza imaondolewa kwenye bar ya urambazaji</string>
@@ -416,6 +437,8 @@ Second \"item\" text"</string>
   <!-- layout.statusbar.seeThroughStatusBarPatch -->
   <string name="morphe_see_through_status_bar_title">Upau wa hali unaoonekana</string>
   <string name="morphe_see_through_status_bar_summary">Feed ya nyumbani inajisogeza juu chini ya upau wa hali na kupotea ndani yake. Mpangilio wa simu pekee</string>
+  <string name="morphe_see_through_status_bar_fade_title">Kufifia kwa baa ya hali</string>
+  <string name="morphe_see_through_status_bar_fade_summary">Huvia sehemu ya juu ya feed chini ya baa ya hali ili saa na aikoni ziendelee kusomeka. Zima kwa ajili ya baa ya hali iliyo wazi kabisa</string>
   <!-- layout.subredditdialog.removeSubRedditDialogPatch -->
   <string name="morphe_remove_mature_post_dialog_title">Dialog ya kuondoa chapisho la watu wazima</string>
   <string name="morphe_remove_mature_post_dialog_summary">Hukubali kiotomatiki onyo la maudhui ya watu wazima unapofungua chapisho la 18+. Inahitaji maudhui ya watu wazima yawe yamewashwa katika mipangilio ya Reddit</string>
@@ -638,4 +661,5 @@ Ili kutumia toleo la zamani, lazima &lt;b&gt;uondoe&lt;/b&gt; Reddit na kisha us
   <string name="morphe_share_post_content_preparing">Inajiandaa kushiriki…</string>
   <!-- Shared Reddit strings -->
   <string name="morphe_filters_saved">Refresh feed ili kutumia mabadiliko</string>
+  <!-- misc.assistant.settingsAssistantPatch -->
 </resources>

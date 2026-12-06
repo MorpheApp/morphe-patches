@@ -16,6 +16,10 @@
         <string name="summary_key">"First 'item' text
 Second \"item\" text"</string>
 
+    Optional <setting key>_ai_hint strings are only read by the AI settings search and are never
+    shown in the app. Use them to describe what a setting does, or the problem it fixes, in
+    everyday words that are not already in the title or summary.
+
 -->
 <resources>
   <!-- misc.settings.settingsResourcePatch -->
@@ -23,6 +27,8 @@ Second \"item\" text"</string>
   <string name="morphe_settings_save">Lưu</string>
   <string name="morphe_settings_reset">Đặt lại</string>
   <string name="morphe_settings_reset_color">Đặt lại màu</string>
+  <string name="morphe_settings_move_up">Lên trên</string>
+  <string name="morphe_settings_move_down">Xuống dưới</string>
   <string name="morphe_settings_color_invalid">Màu không hợp lệ</string>
   <string name="morphe_settings_restart_title">Yêu cầu khởi động lại</string>
   <string name="morphe_settings_restart_dialog_message">Khởi động lại ứng dụng để thay đổi này có hiệu lực</string>
@@ -37,6 +43,7 @@ Second \"item\" text"</string>
   <string name="morphe_settings_search_no_results_title">Không tìm thấy kết quả nào cho \"%s\"</string>
   <string name="morphe_settings_search_no_results_summary">Hãy thử từ khóa khác</string>
   <string name="morphe_settings_search_recent_searches">Tìm kiếm gần đây</string>
+  <string name="morphe_settings_search_more_results">Xem thêm kết quả</string>
   <string name="morphe_settings_search_remove_message">Xóa khỏi lịch sử tìm kiếm?</string>
   <string name="morphe_settings_search_remove">Xóa khỏi lịch sử tìm kiếm</string>
   <string name="morphe_settings_search_clear_history">Xóa lịch sử tìm kiếm</string>
@@ -80,6 +87,13 @@ Bạn có thể yêu cầu thêm ngôn ngữ hoặc cải thiện bản dịch h
   <string name="morphe_settings_export_file">Xuất ra tệp</string>
   <string name="morphe_settings_export_file_success">Đã xuất cài đặt thành công</string>
   <string name="morphe_settings_export_file_failed">Không thể xuất cài đặt</string>
+  <string name="morphe_settings_copy_too_large_title">Cài đặt quá lớn để sao chép</string>
+  <string name="morphe_settings_copy_too_large_message">"Cài đặt của bạn quá lớn để một số bàn phím có thể sao chép, và một phần cài đặt có thể bị mất.
+
+Xuất cài đặt ra tệp để lưu tất cả, hoặc sao chép mà không bao gồm các cài đặt lớn nhất."</string>
+  <string name="morphe_settings_copy_without_large">Sao chép không bao gồm phần lớn nhất</string>
+  <!-- %s is a comma separated list of the setting keys that were not copied -->
+  <string name="morphe_settings_copy_without_large_success">Đã sao chép cài đặt, ngoại trừ: %s</string>
   <!-- Names which part of Morphe the About dialog is about, under the name "Morphe". The Morphe app says "Manager" in the same place -->
   <string name="morphe_settings_about_component">Bản vá</string>
   <string name="morphe_settings_about_version">Phiên bản</string>
@@ -284,4 +298,7 @@ Nếu bạn muốn có trải nghiệm ổn định và ít lỗi, thì hãy &lt
   <string name="morphe_settings_delete">Xoá</string>
   <string name="morphe_settings_remove">Xóa</string>
   <string name="morphe_settings_update">Cập nhật</string>
+  <!-- Settings assistant -->
+  <string name="morphe_settings_ai_search_delete_confirm">Xoá</string>
+  <string name="morphe_settings_assistant_model_download_confirm">Tải về</string>
 </resources>

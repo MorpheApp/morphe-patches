@@ -102,7 +102,7 @@ public final class SeeThroughStatusBarPatch {
                 // top bar row, the top bar is drawn with the color of the page until the feed scrolls.
                 final boolean fillTopTabsBar = GlassNavigationBarTopTabs.isShown()
                         && GlassNavigationBarTopTabs.isFeedOnScreenAtTop();
-                if (fillTopTabsBar || !GlassNavigationBarPatch.isSearchButtonActive()) {
+                if (fillTopTabsBar || !GlassNavigationBarPatch.isSearchButtonEnabled()) {
                     final int statusBarHeight = getStatusBarHeight();
                     final long size = scope.patch_getSize();
 

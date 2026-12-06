@@ -16,6 +16,10 @@
         <string name="summary_key">"First 'item' text
 Second \"item\" text"</string>
 
+    Optional <setting key>_ai_hint strings are only read by the AI settings search and are never
+    shown in the app. Use them to describe what a setting does, or the problem it fixes, in
+    everyday words that are not already in the title or summary.
+
 -->
 <resources>
   <!-- misc.settings.settingsResourcePatch -->
@@ -23,6 +27,8 @@ Second \"item\" text"</string>
   <string name="morphe_settings_save">Spremi</string>
   <string name="morphe_settings_reset">Poništi</string>
   <string name="morphe_settings_reset_color">Poništi boju</string>
+  <string name="morphe_settings_move_up">Pomakni gore</string>
+  <string name="morphe_settings_move_down">Pomakni dolje</string>
   <string name="morphe_settings_color_invalid">Nevažeća boja</string>
   <string name="morphe_settings_restart_title">Potrebno je ponovno pokretanje</string>
   <string name="morphe_settings_restart_dialog_message">Ponovno pokrenite aplikaciju da bi ova promjena stupila na snagu</string>
@@ -37,6 +43,7 @@ Second \"item\" text"</string>
   <string name="morphe_settings_search_no_results_title">Nema rezultata za \'%s\'</string>
   <string name="morphe_settings_search_no_results_summary">Pokušajte s drugom ključnom riječi</string>
   <string name="morphe_settings_search_recent_searches">Nedavne pretrage</string>
+  <string name="morphe_settings_search_more_results">Više rezultata</string>
   <string name="morphe_settings_search_remove_message">Ukloniti iz povijesti pretraživanja?</string>
   <string name="morphe_settings_search_remove">Ukloni iz povijesti pretraživanja</string>
   <string name="morphe_settings_search_clear_history">Izbriši povijest pretraživanja</string>
@@ -80,6 +87,13 @@ Za prevođenje novih jezika ili poboljšanje postojećih prijevoda posjetite mor
   <string name="morphe_settings_export_file">Izvezi u datoteku</string>
   <string name="morphe_settings_export_file_success">Postavke su uspješno izvezene</string>
   <string name="morphe_settings_export_file_failed">Izvoz postavki nije uspio</string>
+  <string name="morphe_settings_copy_too_large_title">Postavke su prevelike za kopiranje</string>
+  <string name="morphe_settings_copy_too_large_message">"Vaše postavke su prevelike da bi ih neke tipkovnice kopirale, pa dio postavki može biti izgubljen.
+
+Izvezite postavke u datoteku kako biste ih sve spremili ili kopirajte bez najvećih postavki."</string>
+  <string name="morphe_settings_copy_without_large">Kopiraj bez najvećih</string>
+  <!-- %s is a comma separated list of the setting keys that were not copied -->
+  <string name="morphe_settings_copy_without_large_success">Postavke kopirane, isključujući: %s</string>
   <!-- Names which part of Morphe the About dialog is about, under the name "Morphe". The Morphe app says "Manager" in the same place -->
   <string name="morphe_settings_about_component">Patchevi</string>
   <string name="morphe_settings_about_version">Verzija</string>
@@ -284,4 +298,7 @@ Ako želite iskustvo bez problema, tada &lt;b&gt;deinstalirajte&lt;/b&gt; ovo i 
   <string name="morphe_settings_delete">Izbriši</string>
   <string name="morphe_settings_remove">Ukloni</string>
   <string name="morphe_settings_update">Ažuriraj</string>
+  <!-- Settings assistant -->
+  <string name="morphe_settings_ai_search_delete_confirm">Izbriši</string>
+  <string name="morphe_settings_assistant_model_download_confirm">Preuzmi</string>
 </resources>

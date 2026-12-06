@@ -16,6 +16,10 @@
         <string name="summary_key">"First 'item' text
 Second \"item\" text"</string>
 
+    Optional <setting key>_ai_hint strings are only read by the AI settings search and are never
+    shown in the app. Use them to describe what a setting does, or the problem it fixes, in
+    everyday words that are not already in the title or summary.
+
 -->
 <resources>
   <!-- ad.hideAdsPatch -->
@@ -58,6 +62,10 @@ Second \"item\" text"</string>
   <string name="morphe_feed_auto_scroll_speed_entry_very_fast">زۆر بەسرع</string>
   <string name="morphe_feed_auto_scroll_start">دەستپێکردنی سکرۆڵ-ئۆتۆماتیکی</string>
   <string name="morphe_feed_auto_scroll_stop">ڕاوەستانی سکرۆڵ-ئۆتۆماتیکی</string>
+  <!-- layout.snapscroll.snapFeedScrollPatch -->
+  <string name="morphe_snap_feed_scroll_title">سکرۆڵکردنی Snap feed</string>
+  <string name="morphe_snap_feed_scroll_summary_on">هەر جوڵەیەکی خێرا بە شێوەیەکی ڕەوان دەچێت بۆ سەری پۆستی داهاتوو یان پێشوەختە. ڕاکێشانی خاو بە شێوەی ئاسایی سکرۆڵ دەکات</string>
+  <string name="morphe_snap_feed_scroll_summary_off">جوڵەی خێرا بە ئازادی سکرۆڵ لە feed دەکەن</string>
   <!-- layout.avatars.highQualityAvatarsPatch -->
   <string name="morphe_high_quality_avatars_title">ئەڤاتارەکانی کوالێتی بەرز</string>
   <string name="morphe_high_quality_avatars_summary">ئەڤاتارەکانی بەکارهێنەر بە تەواوی ڕەزۆلۆشن نیشان دەدات</string>
@@ -165,6 +173,8 @@ Second \"item\" text"</string>
   <string name="morphe_glass_navigation_bar_color_entry_auto">خۆکار</string>
   <string name="morphe_glass_navigation_bar_color_entry_light">ڕووناک</string>
   <string name="morphe_glass_navigation_bar_color_entry_dark">تاریک</string>
+  <string name="morphe_glass_navigation_bar_grain_title">دەنکۆڵە</string>
+  <string name="morphe_glass_navigation_bar_grain_summary">دەنکۆڵەی ورد لەسەر شیشەکە، وەک ئەکریلیکێکی لێڵ. هەروەها لێڵبوونی ڕەنگەکان لە بلەورێکی بەهێزدا دەشارێتەوە</string>
   <string name="morphe_glass_navigation_bar_height_title">بەرزی</string>
   <string name="morphe_glass_navigation_bar_height_summary">بەرزی شریتەکە لەسەر مۆبایلەکان</string>
   <string name="morphe_glass_navigation_bar_label_beside_icon_title">ناونیشان لە تەنیشت ئایکۆنەکە</string>
@@ -184,6 +194,10 @@ Second \"item\" text"</string>
   <string name="morphe_glass_navigation_bar_preset_entry_material">Material 3</string>
   <string name="morphe_glass_navigation_bar_preset_entry_one_ui">One UI</string>
   <string name="morphe_glass_navigation_bar_preset_entry_color_os">ColorOS</string>
+  <string name="morphe_glass_navigation_bar_readability_title">خوێندنەوە</string>
+  <string name="morphe_glass_navigation_bar_readability_summary">لاپەڕەکەی پشت شیشی لێڵی ڕوون ڕووناک دەکاتەوە و لە پشت شیشی تاریکدا تاری دەکات، بۆ ئەوەی ئایکۆن و ناونیشانەکان ڕوون بمێنن</string>
+  <string name="morphe_glass_navigation_bar_refraction_title">پەیوەستبوون</string>
+  <string name="morphe_glass_navigation_bar_refraction_summary">شوشەی لێڵ لاپەڕەکەی پشت لێوارەکانی دەقۆڵێت وەک لێنزێک</string>
   <string name="morphe_glass_navigation_bar_round_ends_title">کۆتاییە گۆشەگرتووەکان</string>
   <string name="morphe_glass_navigation_bar_round_ends_summary_on">کۆتاییەکان بە تەواوی بازنەیین</string>
   <string name="morphe_glass_navigation_bar_round_ends_summary_off">کۆتاییەکان گۆشەی بازنەییان هەیە</string>
@@ -191,9 +205,14 @@ Second \"item\" text"</string>
   <string name="morphe_glass_navigation_bar_search_button_summary_on">گەڕان دوگمەیەکی بازنەییە لە تەنیشت شریتی گەڕان، یان لە ژێر شریتی لاوەکی لە تابلێتەکاندا. بۆ خستنی ناو شریتەکە، گەڕان زیاد بکە لە دەستکاریکردنی شریتی گەڕان</string>
   <string name="morphe_glass_navigation_bar_search_button_summary_off">گەڕان لە سەرووی لاپەڕەی سەرەکییە</string>
   <string name="morphe_glass_navigation_bar_search_button_label">گەڕان</string>
+  <string name="morphe_glass_navigation_bar_shine_title">بریقە</string>
+  <string name="morphe_glass_navigation_bar_shine_summary">ڕووناکی لێواری شوشەکە دەگرێت، لە گۆشەکاندا ڕووناکترە، لەگەڵ تیشکێکی نەرم لە سەرەوە</string>
   <string name="morphe_glass_navigation_bar_show_labels_title">نیشاندانی ناونیشانەکان</string>
   <string name="morphe_glass_navigation_bar_show_labels_summary_on">دوگمەکان ناونیشانەکانی خۆیان نیشان دەدەن</string>
   <string name="morphe_glass_navigation_bar_show_labels_summary_off">دوگمەکەکان تەنها ئایکۆنەکان پیشان دەدەن</string>
+  <string name="morphe_glass_navigation_bar_sliding_selection_title">دیاریکردنی خاودان</string>
+  <string name="morphe_glass_navigation_bar_sliding_selection_summary_on">نیشانەکەی بۆ دوگمەی هەڵبژێردراو دەخلیسێت</string>
+  <string name="morphe_glass_navigation_bar_sliding_selection_summary_off">نیشانەکەی بۆ دوگمەی هەڵبژێردراو دەچێت بەبێ خلیسان</string>
   <string name="morphe_glass_navigation_bar_strength_title">کۆنتراست</string>
   <string name="morphe_glass_navigation_bar_strength_entry_clear">پاککردنەوە</string>
   <string name="morphe_glass_navigation_bar_strength_entry_balanced">هاوسنگ</string>
@@ -280,6 +299,8 @@ Second \"item\" text"</string>
   <string name="morphe_navigation_bar_shortcut_morphe_editor">ڕێکخستنەکانی Morphe</string>
   <string name="morphe_navigation_bar_shortcut_popular">بەناوبانگ</string>
   <string name="morphe_navigation_bar_shortcut_popular_editor">r/popular</string>
+  <string name="morphe_navigation_bar_shortcut_saved">پاشەکەوتکراو</string>
+  <string name="morphe_navigation_bar_shortcut_saved_editor">پۆستەکانی پاشەکەوتکراو</string>
   <string name="morphe_navigation_bar_shortcut_settings">ڕێکخستنەکان</string>
   <string name="morphe_navigation_bar_shortcut_settings_editor">ڕێکخستنەکانی Reddit</string>
   <string name="morphe_navigation_bar_tab_answers">وەڵامەکان</string>
@@ -294,7 +315,7 @@ Second \"item\" text"</string>
   <string name="morphe_navigation_bar_tabs_title">دەستکاری شریتی گەشتکردن</string>
   <string name="morphe_navigation_bar_tabs_dialog_summary_profile">بۆ گۆڕینی ڕیزبەندی ڕایبکێشە. \"سەرەتا\" ناتوانرێت لابردرێت. لادانی \"تۆ\" وای لێدەکات وەک ئایکۆنێک لە شریتی سەرەوە دەربکەوێت. گۆڕانکارییەکان دوای ڕێستارتکردنی Reddit جێبەجێ دەبن.</string>
   <string name="morphe_navigation_bar_tabs_dialog_summary">بۆ گۆڕینی ڕیزبەندی ڕایبکێشە. \"سەرەتا\" و \"تۆ\" ناتوانرێت لابردرێن. گۆڕانکارییەکان دوای ڕێستارتکردنی Reddit جێبەجێ دەبن.</string>
-  <string name="morphe_navigation_bar_tabs_full">بارەکە تا %d دوگمە وەردەگرێت. بۆ زیادکردنی دوگمەیەک، یەکێکیان لابدە.</string>
+  <string name="morphe_navigation_bar_tabs_full">ئەم بارە تا %s دوگمە دەگرێت. بۆ زیادکردنی دوگمەیەکی تر، یەکێکیان لابرە.</string>
   <string name="morphe_navigation_bar_tabs_removed">لابراوە</string>
   <string name="morphe_subreddit_create_button_title">دوگمەی دروستکردن لە کۆمەڵگەکاندا</string>
   <string name="morphe_subreddit_create_button_summary">دوگمەی دروستکردنی پۆست لە کۆمەڵگەکان نیشان دەدات کاتێک دروستکردن لە شریتی گەڕان لابرێت</string>
@@ -416,6 +437,8 @@ Second \"item\" text"</string>
   <!-- layout.statusbar.seeThroughStatusBarPatch -->
   <string name="morphe_see_through_status_bar_title">پاسی شاشەی ستاتوس</string>
   <string name="morphe_see_through_status_bar_summary">فیدى سەرەکی بەرەو سەرەوە لە ژێر شاشەی ستاتوسدا دەجوڵێت و تێکەڵ دەبێت لەگەڵیدا. تەنها بۆ دیزاینی مۆبایل</string>
+  <string name="morphe_see_through_status_bar_fade_title">سێبەرکردنی شریتی دۆخی</string>
+  <string name="morphe_see_through_status_bar_fade_summary">بەشێکی سەرەوەی فیدەکە لە ژێر شریتی دۆخی سێبەر دەکات تا کاتژمێر و ئایکۆنەکان بە ڕوونی دەرابخات. بۆ ئەوەی شریتی دۆخی بە تەواوی ڕوون بێت، دایبکوژێنەرەوە</string>
   <!-- layout.subredditdialog.removeSubRedditDialogPatch -->
   <string name="morphe_remove_mature_post_dialog_title">دیالۆگی لادان پۆستی پێگەیشتوو</string>
   <string name="morphe_remove_mature_post_dialog_summary">بە شێوەیەکی ئۆتۆماتیکی ئاگاداریکردنەوەی ناوەڕۆکی پێگەیشتوو قبوڵ دەکات لە کاتی کردنەوەی پۆستێکی +١٨. پێویستە ناوەڕۆکی پێگەیشتوو لە ڕێکخستنەکانی Reddit چالاک بکرێت</string>
@@ -638,4 +661,6 @@ Second \"item\" text"</string>
   <string name="morphe_share_post_content_preparing">خەریکی ئامادەکردنی بەشکردنە...</string>
   <!-- Shared Reddit strings -->
   <string name="morphe_filters_saved">فیدەکە نوێ بکەرەوە بۆ جێبەجێکردنی گۆڕانکارییەکان</string>
+  <!-- misc.assistant.settingsAssistantPatch -->
+  <string name="morphe_reddit_builtin_notifications_title">ئاگادارکردنەوەکان</string>
 </resources>

@@ -16,6 +16,10 @@
         <string name="summary_key">"First 'item' text
 Second \"item\" text"</string>
 
+    Optional <setting key>_ai_hint strings are only read by the AI settings search and are never
+    shown in the app. Use them to describe what a setting does, or the problem it fixes, in
+    everyday words that are not already in the title or summary.
+
 -->
 <resources>
   <!-- ad.hideAdsPatch -->
@@ -58,6 +62,10 @@ Second \"item\" text"</string>
   <string name="morphe_feed_auto_scroll_speed_entry_very_fast">An-tapa</string>
   <string name="morphe_feed_auto_scroll_start">Cuir tús leis an scrollú uathoibríoch</string>
   <string name="morphe_feed_auto_scroll_stop">Stad an scrollú uathoibríoch</string>
+  <!-- layout.snapscroll.snapFeedScrollPatch -->
+  <string name="morphe_snap_feed_scroll_title">Scrollú snap an t-feed</string>
+  <string name="morphe_snap_feed_scroll_summary_on">Gluaiseann gach flick go dtí barr an chéad phóstáil eile nó an phóstáil roimhe sin. Scrolleálann tarraingteanna mall mar shamh</string>
+  <string name="morphe_snap_feed_scroll_summary_off">Scrolleálann flicks an t-feed go saor</string>
   <!-- layout.avatars.highQualityAvatarsPatch -->
   <string name="morphe_high_quality_avatars_title">Abhatáir ardchaighdeáin</string>
   <string name="morphe_high_quality_avatars_summary">Taispeánann sé abhatár úsáideoirí i réiteach iomlán</string>
@@ -65,8 +73,8 @@ Second \"item\" text"</string>
   <string name="morphe_disable_refresh_on_back_title">Díchumasaigh athnuachan agus tú ag filleadh chun imeacht</string>
   <string name="morphe_disable_refresh_on_back_summary">Nuair a fhilltear ar an bhfotha baile, ní théann sé ar ais go dtí an barr ná ní athlódálann sé a thuilleadh. Brúigh an cnaipe \'ar ais\' faoi dhó chun an aip a fhágáil.</string>
   <!-- layout.exithint.hideExitHintPatch -->
-  <string name="morphe_hide_exit_hint_title">Folaigh leidean exit</string>
-  <string name="morphe_hide_exit_hint_summary">Ní thaispeánann \'ar ais\' ar an bhfotha baile an leidean \"sléibh arís chun exit a dhéanamh\" a thuilleadh. Brúigh ar ais faoi dhó chun an aip a fhágáil</string>
+  <string name="morphe_hide_exit_hint_title">Folaigh an leid imeachta</string>
+  <string name="morphe_hide_exit_hint_summary">Ar an bpríomh-fhotha, ní thaispeántar an leid \"swipeáil arís chun imeacht\" a thuilleadh. Brúigh an cnaipe \'ar ais\' faoi dhó chun an aip a fhágáil.</string>
   <!-- layout.bottombar.disableBottomBarAutoHidePatch -->
   <string name="morphe_disable_bottom_bar_auto_hide_title">Coinnigh an barra le feiceáil agus tú ag scrollú</string>
   <string name="morphe_disable_bottom_bar_auto_hide_summary">Coinníonn an barra nascleanúna bun feiceálach agus tú ag scrollú</string>
@@ -165,6 +173,8 @@ Second \"item\" text"</string>
   <string name="morphe_glass_navigation_bar_color_entry_auto">Uath</string>
   <string name="morphe_glass_navigation_bar_color_entry_light">Solas</string>
   <string name="morphe_glass_navigation_bar_color_entry_dark">Dorcha</string>
+  <string name="morphe_glass_navigation_bar_grain_title">Grán</string>
+  <string name="morphe_glass_navigation_bar_grain_summary">Grán níos mínín thar an ngloine, cosúil le hacrílice frostaithe. Cuireann sé concealment ar bhanding dathanna i ndáiríre láidre freisin</string>
   <string name="morphe_glass_navigation_bar_height_title">Airde</string>
   <string name="morphe_glass_navigation_bar_height_summary">Airde an bharra ar ghutháin</string>
   <string name="morphe_glass_navigation_bar_label_beside_icon_title">Lipéad in aice leis an deilbhín</string>
@@ -184,6 +194,10 @@ Second \"item\" text"</string>
   <string name="morphe_glass_navigation_bar_preset_entry_material">Material 3</string>
   <string name="morphe_glass_navigation_bar_preset_entry_one_ui">One UI</string>
   <string name="morphe_glass_navigation_bar_preset_entry_color_os">ColorOS</string>
+  <string name="morphe_glass_navigation_bar_readability_title">Léghráinne</string>
+  <string name="morphe_glass_navigation_bar_readability_summary">Cuireann sé an leathanach taobh thiar de ghloine fhostaithe éadrom níos éadrom agus é níos dorcha taobh thiar de ghloine dhorcha, ionas go fanann na háiceanna agus na labels soiléir</string>
+  <string name="morphe_glass_navigation_bar_refraction_title">Athluascadh</string>
+  <string name="morphe_glass_navigation_bar_refraction_summary">Cuireann gloine frosted an leathanach taobh thiar de na himeallanna a chruasadh cosúil le lens</string>
   <string name="morphe_glass_navigation_bar_round_ends_title">Foircinn chruinne</string>
   <string name="morphe_glass_navigation_bar_round_ends_summary_on">Tá na foircinn go hiomlán cruinn</string>
   <string name="morphe_glass_navigation_bar_round_ends_summary_off">Tá coirnéil chruinn ag na foircinn</string>
@@ -191,9 +205,14 @@ Second \"item\" text"</string>
   <string name="morphe_glass_navigation_bar_search_button_summary_on">Is cnaipe cruinn é an cuardach atá suite in aice leis an mbarra nascleanúna, nó faoin mbarra taoibh ar tháibléid. Chun é a chur taobh istigh den bharra, cuir an Cuardach leis tríd an mbarra nascleanúna a chur in eagar.</string>
   <string name="morphe_glass_navigation_bar_search_button_summary_off">Tá an cuardach ag barr an bhaile</string>
   <string name="morphe_glass_navigation_bar_search_button_label">Cuardaigh</string>
+  <string name="morphe_glass_navigation_bar_shine_title">Lonradh</string>
+  <string name="morphe_glass_navigation_bar_shine_summary">Solas ag baint le imill na gloine, níos gile sna cúいrnáir, le lonradh bog feadh an bharr</string>
   <string name="morphe_glass_navigation_bar_show_labels_title">Taispeáin lipéid</string>
   <string name="morphe_glass_navigation_bar_show_labels_summary_on">Taispeánann cnaipí a lipéid</string>
   <string name="morphe_glass_navigation_bar_show_labels_summary_off">Ní thaispeánann na cnaipí ach deilbhíní</string>
+  <string name="morphe_glass_navigation_bar_sliding_selection_title">Roghnú sleamhnach</string>
+  <string name="morphe_glass_navigation_bar_sliding_selection_summary_on">Sleamhnaíonn an cur soilsithe go dtí an cnaipe a roghnaíodh</string>
+  <string name="morphe_glass_navigation_bar_sliding_selection_summary_off">Boghaíonn an cur soilsithe go dtí an cnaipe a roghnaíodh gan sleamhnú</string>
   <string name="morphe_glass_navigation_bar_strength_title">Codarsnacht</string>
   <string name="morphe_glass_navigation_bar_strength_entry_clear">Soiléir</string>
   <string name="morphe_glass_navigation_bar_strength_entry_balanced">Cothrom</string>
@@ -280,6 +299,8 @@ Second \"item\" text"</string>
   <string name="morphe_navigation_bar_shortcut_morphe_editor">Socruithe Morphe</string>
   <string name="morphe_navigation_bar_shortcut_popular">Coitianta</string>
   <string name="morphe_navigation_bar_shortcut_popular_editor">r/popular</string>
+  <string name="morphe_navigation_bar_shortcut_saved">Sábháilte</string>
+  <string name="morphe_navigation_bar_shortcut_saved_editor">Postanna sábháilte</string>
   <string name="morphe_navigation_bar_shortcut_settings">Socruithe</string>
   <string name="morphe_navigation_bar_shortcut_settings_editor">Socruithe Reddit</string>
   <string name="morphe_navigation_bar_tab_answers">Freagraí</string>
@@ -294,7 +315,7 @@ Second \"item\" text"</string>
   <string name="morphe_navigation_bar_tabs_title">Cuir an barra nascleanúna in eagar</string>
   <string name="morphe_navigation_bar_tabs_dialog_summary_profile">Tarraing chun an t-ord a athrú. Ní féidir \'Baile\' a bhaint. Má bhaineann tú é, feicfear mar dheilbhín é sa bharra uachtarach. Tiocfaidh na hathruithe i bhfeidhm tar éis duit Reddit a atosú.</string>
   <string name="morphe_navigation_bar_tabs_dialog_summary">Tarraing chun athordú. Ní féidir Baile agus Tú a bhaint. Tiocfaidh na hathruithe i bhfeidhm tar éis Reddit a atosú.</string>
-  <string name="morphe_navigation_bar_tabs_full">Is féidir suas le %d cnaipe a bheith sa bharra. Bain ceann amháin chun ceann eile a chur leis.</string>
+  <string name="morphe_navigation_bar_tabs_full">Is féidir suas le %s cnaipe a bheith ar an mbarra. Bain ceann amháin chun ceann eile a chur leis.</string>
   <string name="morphe_navigation_bar_tabs_removed">Bainte</string>
   <string name="morphe_subreddit_create_button_title">Cruthaigh cnaipe i bpobail</string>
   <string name="morphe_subreddit_create_button_summary">Taispeánann sé cnaipe Cruthaigh post i bpobail nuair a bhaintear Cruthaigh den bharra nascleanúna.</string>
@@ -416,6 +437,8 @@ Second \"item\" text"</string>
   <!-- layout.statusbar.seeThroughStatusBarPatch -->
   <string name="morphe_see_through_status_bar_title">Stádasbarra trédhearcach</string>
   <string name="morphe_see_through_status_bar_summary">Scrollaíonn an fotha baile suas faoin mbarra stádais agus téann sé i léig isteach ann. Leagan amach fón amháin.</string>
+  <string name="morphe_see_through_status_bar_fade_title">Leathnas barra stádais</string>
+  <string name="morphe_see_through_status_bar_fade_summary">Cuireann sé scáth ar bharr an t-feed faoi bharr an stádais ionas go mairfidh an clog agus na hiconaí léiceadóir. Múch go hiomlán chun barra stádais glan a bheith agat</string>
   <!-- layout.subredditdialog.removeSubRedditDialogPatch -->
   <string name="morphe_remove_mature_post_dialog_title">Bain an dialóg maidir le postáil aibí</string>
   <string name="morphe_remove_mature_post_dialog_summary">Glacann sé go huathoibríoch leis an rabhadh faoi ábhar do dhaoine fásta nuair a osclaítear postáil atá beartaithe do dhaoine 18+ nó níos sine. Éilíonn sé go mbeadh ábhar do dhaoine fásta cumasaithe i socruithe Reddit.</string>
@@ -638,4 +661,7 @@ Chun leagan níos sine a úsáid, ní mór duit Reddit a &lt;b&gt;dhíshuiteáil
   <string name="morphe_share_post_content_preparing">Ag ullmhú chun a roinnt…</string>
   <!-- Shared Reddit strings -->
   <string name="morphe_filters_saved">Athnuaigh an fotha chun na hathruithe a chur i bhfeidhm</string>
+  <!-- misc.assistant.settingsAssistantPatch -->
+  <string name="morphe_reddit_builtin_thumbnails_title">Mionsamhla</string>
+  <string name="morphe_reddit_builtin_notifications_title">Fógraí</string>
 </resources>

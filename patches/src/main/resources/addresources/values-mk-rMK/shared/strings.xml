@@ -16,6 +16,10 @@
         <string name="summary_key">"First 'item' text
 Second \"item\" text"</string>
 
+    Optional <setting key>_ai_hint strings are only read by the AI settings search and are never
+    shown in the app. Use them to describe what a setting does, or the problem it fixes, in
+    everyday words that are not already in the title or summary.
+
 -->
 <resources>
   <!-- misc.settings.settingsResourcePatch -->
@@ -23,6 +27,8 @@ Second \"item\" text"</string>
   <string name="morphe_settings_save">Зачувај</string>
   <string name="morphe_settings_reset">Врати</string>
   <string name="morphe_settings_reset_color">Врати ја бојата</string>
+  <string name="morphe_settings_move_up">Помести нагоре</string>
+  <string name="morphe_settings_move_down">Помести надолу</string>
   <string name="morphe_settings_color_invalid">Невалидна боја</string>
   <string name="morphe_settings_restart_title">Рестартирање е потребно</string>
   <string name="morphe_settings_restart_dialog_message">Рестартирајте ја апликацијата за оваа промена да стапи на сила</string>
@@ -37,6 +43,7 @@ Second \"item\" text"</string>
   <string name="morphe_settings_search_no_results_title">Не се пронајдени резултати за „%s“</string>
   <string name="morphe_settings_search_no_results_summary">Обидете се со друг клуч</string>
   <string name="morphe_settings_search_recent_searches">Неодамнешни пребарувања</string>
+  <string name="morphe_settings_search_more_results">Повеќе резултати</string>
   <string name="morphe_settings_search_remove_message">Дали да се отстрани од историјата на пребарувања?</string>
   <string name="morphe_settings_search_remove">Отстрани од историјата на пребарување</string>
   <string name="morphe_settings_search_clear_history">Избриши ја историјата на пребарувања</string>
@@ -68,6 +75,7 @@ Second \"item\" text"</string>
   <string name="morphe_show_menu_icons_title">Прикажи икони за поставки Morphe</string>
   <string name="morphe_settings_menu_copy_path">Копирано: %s</string>
   <string name="morphe_language_title">Јазик на Morphe</string>
+  <string name="morphe_language_ai_hint">Користете ја апликацијата на јазик различен од јазикот на телефонот</string>
   <string name="morphe_language_user_dialog_message">"Преводи за некои јазици може да им недостигаат или да бидат нецелосни.
 
 За да преведете нови јазици или да ги подобрите постоечките преводи, посетете morphe.software/translate"</string>
@@ -80,6 +88,13 @@ Second \"item\" text"</string>
   <string name="morphe_settings_export_file">Експортирај во датотека</string>
   <string name="morphe_settings_export_file_success">Поставките се извезени успешно</string>
   <string name="morphe_settings_export_file_failed">Извоз на поставките не успеа</string>
+  <string name="morphe_settings_copy_too_large_title">Подесувањата се преголеми за копирање</string>
+  <string name="morphe_settings_copy_too_large_message">"Вашите подесувања се преголеми за копирање на некои тастатури и дел од подесувањата може да се изгубат.
+
+Експортирајте ги подесувањата во датотека за да ги зачувате сите, или копирајте без најголемите подесувања."</string>
+  <string name="morphe_settings_copy_without_large">Копирај без најголемите</string>
+  <!-- %s is a comma separated list of the setting keys that were not copied -->
+  <string name="morphe_settings_copy_without_large_success">Подесувањата се копирани, исклучувајќи ги: %s</string>
   <!-- Names which part of Morphe the About dialog is about, under the name "Morphe". The Morphe app says "Manager" in the same place -->
   <string name="morphe_settings_about_component">Поправки</string>
   <string name="morphe_settings_about_version">Верзија</string>
@@ -190,6 +205,7 @@ Second \"item\" text"</string>
 Однесувањето исчезна порано во пребарувањето, па затоа можеби се вклучени повеќе од едно знаме или еден од одговорите бил погрешен"</string>
   <!-- Could be its own resource file, but for simplicity it's shared among all apps. -->
   <!-- misc.gms.gmsCoreSupportResourcePatch -->
+  <string name="microg_settings_ai_hint">Управувајте со најавувањето во Google сметката, GmsCore и поставките за push известувања во позадина</string>
   <string name="microg_settings_summary">Отвори ги поставките на MicroG</string>
   <!-- Translations of this should not be longer than the original English text, otherwise the text can be clipped and not entirely shown. -->
   <string name="gms_core_toast_not_installed_message">MicroG не е инсталирано. Инсталирајте го</string>
@@ -284,4 +300,42 @@ Second \"item\" text"</string>
   <string name="morphe_settings_delete">Избриши</string>
   <string name="morphe_settings_remove">Отстрани</string>
   <string name="morphe_settings_update">Ажурирај</string>
+  <!-- Settings assistant -->
+  <string name="morphe_settings_assistant_title">Опишете што сакате</string>
+  <string name="morphe_settings_assistant_summary_gemini">Gemini ги наоѓа вистинските поставки за вас</string>
+  <string name="morphe_settings_assistant_summary_search">Најдете ги вистинските поставки преку нивно опишување</string>
+  <string name="morphe_settings_assistant_summary_local">AI пребарувањето на вашиот телефон ги наоѓа поставките според тоа што мислите</string>
+  <string name="morphe_settings_assistant_suggestions">AI предлози</string>
+  <string name="morphe_settings_assistant_best_matches">Најдобри совпаѓања</string>
+  <string name="morphe_settings_ai_search_title">AI пребарување</string>
+  <string name="morphe_settings_ai_search_summary">Најдете поставки преку опишување на тоа што го сакате</string>
+  <string name="morphe_settings_ai_search_summary_unavailable">Пребарувањето со ВИ е достапно на поновите телефони</string>
+  <string name="morphe_settings_ai_search_delete_title">Да се избрише преземањето на пребарувањето со ВИ?</string>
+  <string name="morphe_settings_ai_search_delete_message">Ослободува %s. Ако повторно го вклучите пребарувањето со ВИ, тоа ќе се преземе повторно преку Wi-Fi.</string>
+  <string name="morphe_settings_ai_search_delete_confirm">Избриши</string>
+  <string name="morphe_settings_ai_search_delete_keep">Зачувај</string>
+  <string name="morphe_settings_assistant_downloading">Подготовка на Gemini… %d%%</string>
+  <string name="morphe_settings_assistant_downloading_starting">Подготовка на Gemini…</string>
+  <string name="morphe_settings_assistant_looking">Пребарување во %1$s…</string>
+  <string name="morphe_settings_assistant_unavailable">За паметните одговори е потребен телефон со Gemini Nano. Наместо тоа се користи пребарување</string>
+  <string name="morphe_settings_assistant_unavailable_download">Овој телефон нема Gemini Nano. Преземете ја AI пребарувачката за да ги најдете поставките според она што го мислите или продолжете да користите пребарување по зборови</string>
+  <string name="morphe_settings_assistant_model_failed">AI пребарувањето не можеше да започне на овој телефон. Наместо тоа се користи пребарување по зборови</string>
+  <string name="morphe_settings_assistant_model_download">Преземете ја AI пребарувачката</string>
+  <string name="morphe_settings_assistant_model_download_title">Да се преземе AI пребарување?</string>
+  <string name="morphe_settings_assistant_model_download_message">AI пребарувањето ги наоѓа поставките според она што го мислите, а не само според зборовите што ги пишувате. Го презема %s еднаш и работи на вашиот телефон, па она што го пишувате никогаш не го напушта уредот.</string>
+  <string name="morphe_settings_assistant_model_download_confirm">Преземи</string>
+  <string name="morphe_settings_assistant_model_cancel">Откажи го преземањето</string>
+  <string name="morphe_settings_assistant_model_downloading">Се презема AI пребарување... %d%%</string>
+  <string name="morphe_settings_assistant_model_verifying">Се проверува преземањето...</string>
+  <string name="morphe_settings_assistant_model_loading">Започнува AI пребарување...</string>
+  <string name="morphe_settings_assistant_model_indexing">Подготовка на AI пребарување… %d%%</string>
+  <string name="morphe_settings_assistant_model_download_failed">Преземањето не успеа. Проверете ја вашата конекција и обидете се повторно.</string>
+  <string name="morphe_settings_assistant_model_no_space">Нема доволно простор. За преземањето е потребно %s слободен простор.</string>
+  <string name="morphe_settings_assistant_no_match">Morphe сè уште не може да го направи тоа</string>
+  <string name="morphe_settings_assistant_reason_match">Одговара на „%s“</string>
+  <string name="morphe_settings_assistant_linked_reason">Споменато од %1$s погоре</string>
+  <string name="morphe_settings_assistant_more">Други поставки кои можеби ќе помогнат</string>
+  <string name="morphe_settings_assistant_builtin_header">Во сопствените поставки на %1$s</string>
+  <string name="morphe_settings_assistant_builtin_help">Допрете за да ги отворите поставките на %1$s, па следете ја патеката.</string>
+  <string name="morphe_settings_assistant_builtin_open_cd">%1$s, отвори ги поставките за %2$s</string>
 </resources>

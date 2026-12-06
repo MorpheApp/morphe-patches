@@ -7,6 +7,7 @@
 
 package app.morphe.extension.youtube.patches;
 
+import android.graphics.Canvas;
 import android.graphics.Paint;
 import android.graphics.Rect;
 import android.graphics.RectF;
@@ -32,6 +33,7 @@ import app.morphe.extension.shared.settings.preference.SeekBarPreference;
 import app.morphe.extension.shared.ui.Dim;
 import app.morphe.extension.shared.ui.glass.GlassCapsuleDrawable;
 import app.morphe.extension.shared.ui.glass.GlassNavigationBarLayout;
+import app.morphe.extension.youtube.ambientlight.ShortsAmbientColors;
 import app.morphe.extension.youtube.patches.NavigationBarPatch.NavigationBarStyle;
 import app.morphe.extension.youtube.settings.Settings;
 import app.morphe.extension.youtube.shared.NavigationBar;
@@ -743,6 +745,13 @@ public final class YouTubeGlassNavigationBar {
         public boolean isOverDarkPlayer() {
             // The Shorts player is always dark, whatever the app theme.
             return ShortsPlayerState.isOpen();
+        }
+
+        @Override
+        public void drawDarkPlayerBar(Canvas canvas, Rect bounds, int color) {
+            canvas.drawColor(color);
+            // The glow of the colors of the Short, when Shorts ambient mode is on.
+            ShortsAmbientColors.drawBarGlow(host, canvas, bounds);
         }
 
         @Override

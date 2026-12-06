@@ -44,8 +44,12 @@ public final class KnownCaptionLanguagesPreference extends Preference {
 
     @Override
     protected void onClick() {
-        CaptionLanguagePicker.show(getContext(), getTitle(), CaptionLanguagePicker.Mode.KNOWN,
-                selected(), values -> Settings.CAPTION_KNOWN_AUDIO_LANGUAGES.save(String.join(",", values)),
-                this::notifyChanged);
+        CaptionLanguagePreference.languagesDialog(getContext(), getTitle(), selected(), true)
+                .setMessage(str("morphe_caption_known_picker_hint"))
+                .setOnSave(values -> {
+                    Settings.CAPTION_KNOWN_AUDIO_LANGUAGES.save(String.join(",", values));
+                    notifyChanged();
+                })
+                .show();
     }
 }

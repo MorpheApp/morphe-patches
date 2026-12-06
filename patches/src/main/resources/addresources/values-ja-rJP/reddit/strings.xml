@@ -16,6 +16,10 @@
         <string name="summary_key">"First 'item' text
 Second \"item\" text"</string>
 
+    Optional <setting key>_ai_hint strings are only read by the AI settings search and are never
+    shown in the app. Use them to describe what a setting does, or the problem it fixes, in
+    everyday words that are not already in the title or summary.
+
 -->
 <resources>
   <!-- ad.hideAdsPatch -->
@@ -58,6 +62,10 @@ Second \"item\" text"</string>
   <string name="morphe_feed_auto_scroll_speed_entry_very_fast">とても速い</string>
   <string name="morphe_feed_auto_scroll_start">自動スクロールを開始</string>
   <string name="morphe_feed_auto_scroll_stop">自動スクロールを停止</string>
+  <!-- layout.snapscroll.snapFeedScrollPatch -->
+  <string name="morphe_snap_feed_scroll_title">フィードのスナップスクロール</string>
+  <string name="morphe_snap_feed_scroll_summary_on">フリックするたびに、次の投稿または前の投稿の先頭までスムーズに移動します。ゆっくりドラッグすると、通常通りにスクロールします</string>
+  <string name="morphe_snap_feed_scroll_summary_off">フリックでフィードを自由にスクロールします</string>
   <!-- layout.avatars.highQualityAvatarsPatch -->
   <string name="morphe_high_quality_avatars_title">高品質なアバター</string>
   <string name="morphe_high_quality_avatars_summary">ユーザーのアバターをフル解像度で表示します</string>
@@ -65,7 +73,7 @@ Second \"item\" text"</string>
   <string name="morphe_disable_refresh_on_back_title">戻って終了時にリフレッシュを無効化</string>
   <string name="morphe_disable_refresh_on_back_summary">ホームフィードで戻る操作をしても、トップへのスクロールと再読み込みが行われなくなります。アプリを終了するには、戻るを2回押してください</string>
   <!-- layout.exithint.hideExitHintPatch -->
-  <string name="morphe_hide_exit_hint_title">終了ヒントを非表示にする</string>
+  <string name="morphe_hide_exit_hint_title">終了ヒントを非表示</string>
   <string name="morphe_hide_exit_hint_summary">ホームフィードで戻る操作をした際に、「もう一度スワイプして終了」というヒントが表示されなくなります。アプリを終了するには戻るボタンを2回押してください</string>
   <!-- layout.bottombar.disableBottomBarAutoHidePatch -->
   <string name="morphe_disable_bottom_bar_auto_hide_title">スクロール中もバーを表示し続ける</string>
@@ -86,7 +94,7 @@ Second \"item\" text"</string>
   <string name="morphe_collapse_all_comments_scope_entry_replies">返信（トップコメントは展開したままにする）</string>
   <string name="morphe_collapse_all_comments_scope_entry_nested_replies">返信への返信（直接の返信は展開したままにする）</string>
   <!-- layout.commentflair.hideCommentFlairsAndBadgesPatch -->
-  <string name="morphe_hide_comment_community_badges_title">コメント内のコミュニティバッジを非表示</string>
+  <string name="morphe_hide_comment_community_badges_title">コメント内のコミュニティ バッジを非表示</string>
   <string name="morphe_hide_comment_community_badges_summary">コメント投稿者の名前の横にあるコミュニティ実績バッジを非表示にします</string>
   <string name="morphe_hide_comment_user_flairs_title">コメント内のユーザーフレアを非表示</string>
   <string name="morphe_hide_comment_user_flairs_summary">コメント投稿者の名前の横にあるフレアを非表示にします</string>
@@ -165,6 +173,8 @@ Second \"item\" text"</string>
   <string name="morphe_glass_navigation_bar_color_entry_auto">自動</string>
   <string name="morphe_glass_navigation_bar_color_entry_light">ライト</string>
   <string name="morphe_glass_navigation_bar_color_entry_dark">ダーク</string>
+  <string name="morphe_glass_navigation_bar_grain_title">グレイン</string>
+  <string name="morphe_glass_navigation_bar_grain_summary">すりガラスのような、ガラス上の細かい粒子。強いブラーによるカラーバンディングも軽減します</string>
   <string name="morphe_glass_navigation_bar_height_title">高さ</string>
   <string name="morphe_glass_navigation_bar_height_summary">スマートフォンでのバーの高さ</string>
   <string name="morphe_glass_navigation_bar_label_beside_icon_title">アイコンの横にラベルを表示</string>
@@ -184,6 +194,10 @@ Second \"item\" text"</string>
   <string name="morphe_glass_navigation_bar_preset_entry_material">Material 3</string>
   <string name="morphe_glass_navigation_bar_preset_entry_one_ui">One UI</string>
   <string name="morphe_glass_navigation_bar_preset_entry_color_os">ColorOS</string>
+  <string name="morphe_glass_navigation_bar_readability_title">視認性</string>
+  <string name="morphe_glass_navigation_bar_readability_summary">明るいすりガラスの背後のページを明るくし、暗いガラスの背後を暗くすることで、アイコンやラベルを鮮明に保ちます</string>
+  <string name="morphe_glass_navigation_bar_refraction_title">屈折</string>
+  <string name="morphe_glass_navigation_bar_refraction_summary">すりガラスがレンズのように、エッジの背後にあるページを屈折させます</string>
   <string name="morphe_glass_navigation_bar_round_ends_title">両端を丸くする</string>
   <string name="morphe_glass_navigation_bar_round_ends_summary_on">両端が完全に丸くなります</string>
   <string name="morphe_glass_navigation_bar_round_ends_summary_off">両端の角が丸くなります</string>
@@ -191,9 +205,14 @@ Second \"item\" text"</string>
   <string name="morphe_glass_navigation_bar_search_button_summary_on">検索はナビゲーションバーの隣にある丸いボタン、またはタブレットではサイドレールの下にあります。バーの中に配置するには、「ナビゲーションバーの編集」で「検索」を追加してください</string>
   <string name="morphe_glass_navigation_bar_search_button_summary_off">検索はホームの上部にあります</string>
   <string name="morphe_glass_navigation_bar_search_button_label">検索</string>
+  <string name="morphe_glass_navigation_bar_shine_title">シャイン</string>
+  <string name="morphe_glass_navigation_bar_shine_summary">ガラスのエッジに光が当たり、角がより明るく、上端に沿って柔らかな光を放ちます</string>
   <string name="morphe_glass_navigation_bar_show_labels_title">ラベルを表示</string>
   <string name="morphe_glass_navigation_bar_show_labels_summary_on">ボタンにラベルが表示されます</string>
   <string name="morphe_glass_navigation_bar_show_labels_summary_off">ボタンにアイコンのみを表示</string>
+  <string name="morphe_glass_navigation_bar_sliding_selection_title">スライディングセレクション</string>
+  <string name="morphe_glass_navigation_bar_sliding_selection_summary_on">ハイライトが選択したボタンまでスライドします</string>
+  <string name="morphe_glass_navigation_bar_sliding_selection_summary_off">ハイライトがスライドせずに選択したボタンへ移動します</string>
   <string name="morphe_glass_navigation_bar_strength_title">コントラスト</string>
   <string name="morphe_glass_navigation_bar_strength_entry_clear">解除</string>
   <string name="morphe_glass_navigation_bar_strength_entry_balanced">バランス</string>
@@ -229,7 +248,7 @@ Second \"item\" text"</string>
   <string name="morphe_feed_media_max_height_title">フィードメディアの最大高さ</string>
   <string name="morphe_feed_media_max_height_summary">フィード内の画像、動画、ギャラリーの最大の高さを、幅に対する倍数で指定します。これより高いメディアは切り抜かれます。1.33はRedditのデフォルトです</string>
   <!-- layout.mediaviewer.hideMediaViewerComponentsPatch -->
-  <string name="morphe_hide_join_conversation_button_title">「会話を見る」ボタンを非表示にする</string>
+  <string name="morphe_hide_join_conversation_button_title">「会話を見る」ボタンを非表示</string>
   <string name="morphe_hide_join_conversation_button_summary">メディアビューアーの下部にある「会話を見る」ボタンを非表示にします</string>
   <string name="morphe_hide_media_viewer_overlay_title">メディアビューアーのオーバーレイを非表示</string>
   <string name="morphe_hide_media_viewer_overlay_summary">画像や動画を開くと、タイトル、ボタン、動画コントロールが非表示になります。メディアをタップすると表示されます</string>
@@ -249,9 +268,9 @@ Second \"item\" text"</string>
   <!-- layout.modern.disableModernHomePatch -->
   <string name="morphe_disable_modern_home_title">モダンホーム UI を無効化</string>
   <!-- layout.modern.hideHomeTabsPatch -->
-  <string name="morphe_hide_following_tab_title">フォロー中タブを非表示にする</string>
+  <string name="morphe_hide_following_tab_title">「フォロー中」タブを非表示</string>
   <string name="morphe_hide_following_tab_summary">ホームフィードの「フォロー中」タブを非表示にします</string>
-  <string name="morphe_hide_for_you_tab_title">マイページタブを非表示にする</string>
+  <string name="morphe_hide_for_you_tab_title">「おすすめ」タブを非表示</string>
   <string name="morphe_hide_for_you_tab_summary">ホームフィードの「おすすめ」タブ（「発見」または「探索」と呼ばれる場合もあります）を非表示にします</string>
   <string name="morphe_hide_popular_tab_title">「人気」タブを非表示</string>
   <string name="morphe_hide_popular_tab_summary">ホームフィードの「人気」タブを非表示にします</string>
@@ -280,6 +299,8 @@ Second \"item\" text"</string>
   <string name="morphe_navigation_bar_shortcut_morphe_editor">Morphe の設定</string>
   <string name="morphe_navigation_bar_shortcut_popular">人気</string>
   <string name="morphe_navigation_bar_shortcut_popular_editor">r/popular</string>
+  <string name="morphe_navigation_bar_shortcut_saved">保存済み</string>
+  <string name="morphe_navigation_bar_shortcut_saved_editor">保存済み投稿</string>
   <string name="morphe_navigation_bar_shortcut_settings">設定</string>
   <string name="morphe_navigation_bar_shortcut_settings_editor">Reddit設定</string>
   <string name="morphe_navigation_bar_tab_answers">回答</string>
@@ -294,14 +315,14 @@ Second \"item\" text"</string>
   <string name="morphe_navigation_bar_tabs_title">ナビゲーション バーの編集</string>
   <string name="morphe_navigation_bar_tabs_dialog_summary_profile">ドラッグして並べ替えます。「ホーム」は削除できません。「あなた」を削除すると、トップバーにアイコンとして表示されます。変更はRedditを再起動した後に適用されます。</string>
   <string name="morphe_navigation_bar_tabs_dialog_summary">ドラッグして並べ替えます。「ホーム」と「あなた」は削除できません。変更はRedditを再起動した後に適用されます。</string>
-  <string name="morphe_navigation_bar_tabs_full">バーには最大%d個のボタンを配置できます。別のボタンを追加するには、1つ削除してください。</string>
+  <string name="morphe_navigation_bar_tabs_full">バーには最大%s個のボタンを配置できます。別のボタンを追加するには、ボタンを1つ削除してください。</string>
   <string name="morphe_navigation_bar_tabs_removed">削除</string>
   <string name="morphe_subreddit_create_button_title">コミュニティ内の作成ボタン</string>
   <string name="morphe_subreddit_create_button_summary">ナビゲーションバーから「作成」が削除された際に、コミュニティに投稿作成ボタンを表示します</string>
   <string name="morphe_subreddit_create_button_label">投稿を作成</string>
   <string name="morphe_subreddit_create_button_description">r/%sに投稿を作成</string>
   <!-- layout.peoplealsosearchfor.hidePeopleAlsoSearchForSectionPatch -->
-  <string name="morphe_hide_people_also_search_for_section_title">「他の人はこちらも検索」セクションを非表示にする</string>
+  <string name="morphe_hide_people_also_search_for_section_title">「他の人はこちらも検索」セクションを非表示</string>
   <string name="morphe_hide_people_also_search_for_section_summary">検索結果から「他の人はこちらも検索」セクションを非表示にします</string>
   <!-- layout.playbackspeed.videoPlaybackSpeedPatch -->
   <string name="morphe_video_playback_speed_controls_title">ビデオ再生速度</string>
@@ -319,16 +340,16 @@ Second \"item\" text"</string>
   <string name="morphe_view_count_entry_default">デフォルト</string>
   <string name="morphe_view_count_entry_show">表示</string>
   <string name="morphe_view_count_entry_hide">非表示</string>
-  <string name="morphe_hide_feed_post_username_title">フィードでユーザー名を非表示にする</string>
+  <string name="morphe_hide_feed_post_username_title">フィードでユーザー名を非表示</string>
   <string name="morphe_hide_feed_post_username_summary">フィード内の投稿ヘッダーにあるユーザー名と投稿時間を非表示にします</string>
-  <string name="morphe_hide_feed_post_user_avatar_title">フィードでユーザーアバターを非表示にする</string>
+  <string name="morphe_hide_feed_post_user_avatar_title">フィードでユーザー アバターを非表示</string>
   <string name="morphe_hide_feed_post_user_avatar_summary">フィード内の投稿ヘッダーにあるユーザーアバターを非表示にします</string>
-  <string name="morphe_hide_feed_post_subreddit_icon_title">フィード内のsubredditアイコンを非表示にする</string>
-  <string name="morphe_hide_feed_post_subreddit_icon_summary">フィード内の投稿ヘッダーにあるsubredditアイコンを非表示にします</string>
-  <string name="morphe_hide_feed_post_mod_badge_title">フィード内のモッドバッジを非表示にする</string>
+  <string name="morphe_hide_feed_post_subreddit_icon_title">フィード内の subreddit アイコンを非表示</string>
+  <string name="morphe_hide_feed_post_subreddit_icon_summary">フィード内の投稿ヘッダーにある subreddit アイコンを非表示にします</string>
+  <string name="morphe_hide_feed_post_mod_badge_title">フィード内のモッドバッジを非表示</string>
   <string name="morphe_hide_feed_post_mod_badge_summary">フィード内の投稿ヘッダーにあるモデレーターおよび管理者のバッジを非表示にします</string>
-  <string name="morphe_hide_feed_post_header_title">subredditフィードで投稿ヘッダーを非表示にする</string>
-  <string name="morphe_hide_feed_post_header_summary">subredditフィードなど、投稿者が表示される投稿のメニューボタンを含むヘッダー全体を非表示にします</string>
+  <string name="morphe_hide_feed_post_header_title">subreddit フィードで投稿ヘッダーを非表示</string>
+  <string name="morphe_hide_feed_post_header_summary">subreddit フィードなど、投稿者が表示される投稿のメニューボタンを含むヘッダー全体を非表示にします</string>
   <!-- layout.postbuttons.hidePostButtonsPatch -->
   <string name="morphe_hide_post_award_button_title">アワードボタンを非表示</string>
   <string name="morphe_hide_post_award_button_summary">投稿とコメントにあるアワードボタンを非表示にします</string>
@@ -416,6 +437,8 @@ Second \"item\" text"</string>
   <!-- layout.statusbar.seeThroughStatusBarPatch -->
   <string name="morphe_see_through_status_bar_title">ステータスバーを透過</string>
   <string name="morphe_see_through_status_bar_summary">ホームフィードがステータスバーの下にスクロールし、徐々に消えていきます。電話レイアウトのみ</string>
+  <string name="morphe_see_through_status_bar_fade_title">ステータスバーのフェード</string>
+  <string name="morphe_see_through_status_bar_fade_summary">ステータスバーの下にあるフィードの上部を網掛けし、時計やアイコンの視認性を維持します。完全に透明なステータスバーにするには、この設定をオフにしてください</string>
   <!-- layout.subredditdialog.removeSubRedditDialogPatch -->
   <string name="morphe_remove_mature_post_dialog_title">成人向け投稿ダイアログを削除</string>
   <string name="morphe_remove_mature_post_dialog_summary">18歳以上向け投稿を開く際に、成人向けコンテンツの警告を自動的に承諾します。Redditの設定で成人向けコンテンツが有効になっている必要があります</string>
@@ -638,4 +661,6 @@ Second \"item\" text"</string>
   <string name="morphe_share_post_content_preparing">共有を準備中…</string>
   <!-- Shared Reddit strings -->
   <string name="morphe_filters_saved">変更を適用するにはフィードを更新してください</string>
+  <!-- misc.assistant.settingsAssistantPatch -->
+  <string name="morphe_reddit_builtin_notifications_title">通知</string>
 </resources>

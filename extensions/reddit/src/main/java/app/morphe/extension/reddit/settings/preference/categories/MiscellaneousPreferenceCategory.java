@@ -24,11 +24,14 @@ import app.morphe.extension.reddit.patches.SearchHiddenProfilesPatch;
 import app.morphe.extension.reddit.patches.SharePostContentPatch;
 import app.morphe.extension.reddit.settings.RedditActivityHook;
 import app.morphe.extension.reddit.settings.Settings;
+import app.morphe.extension.reddit.settings.assistant.RedditSettingsAssistantHost;
 import app.morphe.extension.reddit.settings.preference.BooleanSettingPreference;
 import app.morphe.extension.reddit.settings.preference.FeatureFlagsManagerPreference;
+import app.morphe.extension.reddit.settings.preference.RedditSettingsStyle;
 import app.morphe.extension.reddit.settings.preference.SeekBarSettingPreference;
 import app.morphe.extension.reddit.settings.preference.StringSettingPreference;
 import app.morphe.extension.shared.ResourceUtils;
+import app.morphe.extension.shared.patches.SettingsAssistantPatch;
 import app.morphe.extension.shared.settings.BaseSettings;
 import app.morphe.extension.shared.settings.SharedSettings;
 import app.morphe.extension.shared.settings.preference.ClearNewSettingsIndicatorPreference;
@@ -59,6 +62,10 @@ public class MiscellaneousPreferenceCategory extends ConditionalPreferenceCatego
         clearNewIndicator.setTitle(str("morphe_settings_new_indicator_clear_title"));
         clearNewIndicator.setSummary(str("morphe_settings_new_indicator_clear_summary"));
         addPreference(clearNewIndicator);
+
+        if (RedditSettingsStyle.isModernStyle() && SettingsAssistantPatch.isPatchIncluded()) {
+            addPreference(RedditSettingsAssistantHost.createSwitchPreference(context));
+        }
 
         ImportExportPreference importPref = new ImportExportPreference(context);
         importPref.setTitle(str("morphe_pref_import_export_title"));

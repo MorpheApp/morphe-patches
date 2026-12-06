@@ -16,6 +16,10 @@
         <string name="summary_key">"First 'item' text
 Second \"item\" text"</string>
 
+    Optional <setting key>_ai_hint strings are only read by the AI settings search and are never
+    shown in the app. Use them to describe what a setting does, or the problem it fixes, in
+    everyday words that are not already in the title or summary.
+
 -->
 <resources>
   <!-- misc.androidauto.androidAutoPatch -->
@@ -98,7 +102,7 @@ Second \"item\" text"</string>
   <!-- Number of votes saying the artist is AI. Example: 41 AI -->
   <!-- 'SoundProof' must be kept untranslated -->
   <!-- 'SoundProof' and 'SoundProof-Dumps' must be kept untranslated -->
-  <!-- layout.applemusicartwork.appleMusicArtworkPatch -->
+  <!-- layout.animatedartwork.animatedArtworkPatch -->
   <!-- layout.lyrics.lyricsPatch -->
   <!-- Shown under the lyrics. The placeholder is a service name such as LRCLIB. -->
   <!-- Tappable label under the lyrics that turns the translation on. -->
@@ -108,6 +112,7 @@ Second \"item\" text"</string>
   <!-- misc.musiclinks.openMusicLinksPatch -->
   <!-- Name of the share target in the system share sheet. -->
   <!-- video.audio.loudness.smartLoudnessPatch -->
-  <!-- LKFS is a unit of loudness. %1$d is a negative number. -->
+  <!-- LKFS is a unit of loudness. %s is a negative number. -->
   <!-- interaction.downloads.smartDownloadsPatch -->
+  <!-- misc.assistant.settingsAssistantPatch -->
 </resources>

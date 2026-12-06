@@ -12,7 +12,6 @@ import app.morphe.patcher.extensions.InstructionExtensions.getInstruction
 import app.morphe.patcher.extensions.InstructionExtensions.instructions
 import app.morphe.patcher.extensions.InstructionExtensions.removeInstructions
 import app.morphe.patcher.patch.patch
-import app.morphe.patcher.patch.resourceXml
 import app.morphe.patcher.util.addInstructionsAtControlFlowLabel
 import app.morphe.patcher.util.proxy.mutableTypes.MutableMethod
 import app.morphe.patches.shared.misc.settings.preference.BasePreference
@@ -64,38 +63,6 @@ val captionsPatch = patch(
         val assSupported = is_21_15_or_greater && copyNekoCapAssResources()
         if (is_21_15_or_greater) {
             hookCommunityCaptionMenu()
-            resourceXml("res/values/styles.xml").use { styles ->
-                styles.root.appendChild("style") {
-                    setAttribute("name", "Morphe.NekoCap.Panel")
-                    setAttribute("parent", "@android:style/Theme.Material.NoActionBar")
-                    mapOf(
-                        "android:windowIsTranslucent" to "true",
-                        "android:windowBackground" to "@android:color/transparent",
-                        "android:windowAnimationStyle" to "@null",
-                        "android:backgroundDimEnabled" to "false",
-                    ).forEach { (attribute, value) ->
-                        appendChild("item") {
-                            setAttribute("name", attribute)
-                            text = value
-                        }
-                    }
-                }
-            }
-        }
-        resourceXml("AndroidManifest.xml").use { manifest ->
-            val application = manifest.elements("application").first()
-            if (is_21_15_or_greater) {
-                application.appendChild("activity") {
-                    setAttribute("android:name", "app.morphe.extension.youtube.patches.captions.NekoCapActivity")
-                    setAttribute("android:theme", "@style/Morphe.NekoCap.Panel")
-                    setAttribute("android:exported", "false")
-                }
-            }
-            application.appendChild("activity") {
-                setAttribute("android:name",
-                    "app.morphe.extension.youtube.settings.preference.captions.CaptionAppearanceActivity")
-                setAttribute("android:exported", "false")
-            }
         }
         val remaining = settingsMenuCaptionGroup.associateByTo(mutableMapOf()) { it.key }
         fun take(vararg keys: String) = keys.mapNotNull { remaining.remove(it) }.toSet()

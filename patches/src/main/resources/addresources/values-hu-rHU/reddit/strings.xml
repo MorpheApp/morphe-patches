@@ -16,6 +16,10 @@
         <string name="summary_key">"First 'item' text
 Second \"item\" text"</string>
 
+    Optional <setting key>_ai_hint strings are only read by the AI settings search and are never
+    shown in the app. Use them to describe what a setting does, or the problem it fixes, in
+    everyday words that are not already in the title or summary.
+
 -->
 <resources>
   <!-- ad.hideAdsPatch -->
@@ -58,6 +62,10 @@ Second \"item\" text"</string>
   <string name="morphe_feed_auto_scroll_speed_entry_very_fast">Nagyon gyors</string>
   <string name="morphe_feed_auto_scroll_start">Automatikusan görgetésindítás</string>
   <string name="morphe_feed_auto_scroll_stop">Automatikusan görgetésleállítás</string>
+  <!-- layout.snapscroll.snapFeedScrollPatch -->
+  <string name="morphe_snap_feed_scroll_title">Ruhás feed görgetés</string>
+  <string name="morphe_snap_feed_scroll_summary_on">Minden csúsztatás egyből a következő vagy az előző bejegyzés tetejére ugrik. A lassú húzás szokásos módon görgeti a tartalmat</string>
+  <string name="morphe_snap_feed_scroll_summary_off">A csúsztatás szabadon görgeti a feedet</string>
   <!-- layout.avatars.highQualityAvatarsPatch -->
   <string name="morphe_high_quality_avatars_title">Kiváló minőségű avatarok</string>
   <string name="morphe_high_quality_avatars_summary">A felhasználói avatarokat teljes felbontásban jeleníti meg</string>
@@ -165,6 +173,8 @@ Second \"item\" text"</string>
   <string name="morphe_glass_navigation_bar_color_entry_auto">Automatikus</string>
   <string name="morphe_glass_navigation_bar_color_entry_light">Világos</string>
   <string name="morphe_glass_navigation_bar_color_entry_dark">Sötét</string>
+  <string name="morphe_glass_navigation_bar_grain_title">Szemcsékezet</string>
+  <string name="morphe_glass_navigation_bar_grain_summary">Finom szemcsékezet az üveg felett, mint a matt akrilnél. Ez elrejti a színsávokat az erős blur esetén is</string>
   <string name="morphe_glass_navigation_bar_height_title">Magasság</string>
   <string name="morphe_glass_navigation_bar_height_summary">A sáv magassága telefonokon</string>
   <string name="morphe_glass_navigation_bar_label_beside_icon_title">Cím az ikon mellett</string>
@@ -184,6 +194,10 @@ Second \"item\" text"</string>
   <string name="morphe_glass_navigation_bar_preset_entry_material">Material 3</string>
   <string name="morphe_glass_navigation_bar_preset_entry_one_ui">One UI</string>
   <string name="morphe_glass_navigation_bar_preset_entry_color_os">ColorOS</string>
+  <string name="morphe_glass_navigation_bar_readability_title">Olvasmányosság</string>
+  <string name="morphe_glass_navigation_bar_readability_summary">Világosítja a hátteret a világos matt üveg mögött, és sötétíti azt a sötét üveg mögött, hogy az ikonok és címkék egyértelműen maradjanak</string>
+  <string name="morphe_glass_navigation_bar_refraction_title">Törés</string>
+  <string name="morphe_glass_navigation_bar_refraction_summary">A matt üveg lencs처럼 meghajlítja a mögötte lévő oldalt a széleinél</string>
   <string name="morphe_glass_navigation_bar_round_ends_title">Kerekített végek</string>
   <string name="morphe_glass_navigation_bar_round_ends_summary_on">A végek teljesen kerekek</string>
   <string name="morphe_glass_navigation_bar_round_ends_summary_off">A végek lekerekített sarkúak</string>
@@ -191,9 +205,14 @@ Second \"item\" text"</string>
   <string name="morphe_glass_navigation_bar_search_button_summary_on">A keresés egy kerek gomb a navigációs sáv mellett, vagy táblagépeken az oldalsáv alatt. Ahhoz, hogy a sávba kerüljön, adj hozzá Keresést a Navigációs sáv szerkesztése menüpontban</string>
   <string name="morphe_glass_navigation_bar_search_button_summary_off">A kereső a Kezdőlap tetején található</string>
   <string name="morphe_glass_navigation_bar_search_button_label">Keresés</string>
+  <string name="morphe_glass_navigation_bar_shine_title">Csillogás</string>
+  <string name="morphe_glass_navigation_bar_shine_summary">A fény megcsikszik az üveg szélén, a sarkoknál intenzívebb, a felső részen pedig lágy ragyogást kölcsönöz</string>
   <string name="morphe_glass_navigation_bar_show_labels_title">Címkék megjelenítése</string>
   <string name="morphe_glass_navigation_bar_show_labels_summary_on">A gombok megjelenítik a címkéiket</string>
   <string name="morphe_glass_navigation_bar_show_labels_summary_off">A gombok csak ikonokat mutatnak</string>
+  <string name="morphe_glass_navigation_bar_sliding_selection_title">Csúszló kijelölés</string>
+  <string name="morphe_glass_navigation_bar_sliding_selection_summary_on">A kiemelés csúszik a kiválasztott gombhoz</string>
+  <string name="morphe_glass_navigation_bar_sliding_selection_summary_off">A kiemelés csúszkodás nélkül kerül a kiválasztott gombhoz</string>
   <string name="morphe_glass_navigation_bar_strength_title">Kontraszt</string>
   <string name="morphe_glass_navigation_bar_strength_entry_clear">Törlés</string>
   <string name="morphe_glass_navigation_bar_strength_entry_balanced">Egyensúlyozott</string>
@@ -280,6 +299,8 @@ Second \"item\" text"</string>
   <string name="morphe_navigation_bar_shortcut_morphe_editor">Morphe beállítások</string>
   <string name="morphe_navigation_bar_shortcut_popular">Népszerű</string>
   <string name="morphe_navigation_bar_shortcut_popular_editor">r/popular</string>
+  <string name="morphe_navigation_bar_shortcut_saved">Mentett</string>
+  <string name="morphe_navigation_bar_shortcut_saved_editor">Mentett bejegyzések</string>
   <string name="morphe_navigation_bar_shortcut_settings">Beállítások</string>
   <string name="morphe_navigation_bar_shortcut_settings_editor">Reddit beállítások</string>
   <string name="morphe_navigation_bar_tab_answers">Válaszok</string>
@@ -294,7 +315,7 @@ Second \"item\" text"</string>
   <string name="morphe_navigation_bar_tabs_title">Navigációs sáv szerkesztése</string>
   <string name="morphe_navigation_bar_tabs_dialog_summary_profile">Húzd át a sorrend módosításához. A Kezdőlap nem távolítható el. A Te eltávolítása esetén az ikon a felső sávban jelenik meg. A változtatások a Reddit újraindítása után lépnek életbe.</string>
   <string name="morphe_navigation_bar_tabs_dialog_summary">Húzd át a sorrend módosításához. A Kezdőlap és a Te nem távolíthatók el. A változtatások a Reddit újraindítása után lépnek életbe.</string>
-  <string name="morphe_navigation_bar_tabs_full">A sáv maximum %d gombot fogad fel. Törölj egyet a hozzáadásához.</string>
+  <string name="morphe_navigation_bar_tabs_full">A sáv maximum %s gombot tartalmazhat. Törölj egyet a hozzáadásához.</string>
   <string name="morphe_navigation_bar_tabs_removed">Eltávolítva</string>
   <string name="morphe_subreddit_create_button_title">L létrehozás gomb a közösségekben</string>
   <string name="morphe_subreddit_create_button_summary">Bejegyzés létrehozása gombot jelenít meg a közösségekben, ha a Létrehozás eltávolítva van a navigációs sávból</string>
@@ -416,6 +437,8 @@ Second \"item\" text"</string>
   <!-- layout.statusbar.seeThroughStatusBarPatch -->
   <string name="morphe_see_through_status_bar_title">Átlátszó állapotusor</string>
   <string name="morphe_see_through_status_bar_summary">A kezdőoldal feedje felfelé görgődik az állapotusor alá, és beleolvad abba. Csak telefonos elrendezésnél</string>
+  <string name="morphe_see_through_status_bar_fade_title">Állapotsor áttetszősége</string>
+  <string name="morphe_see_through_status_bar_fade_summary">Árnyékolja a feed felső részét az állapotsor alatt, hogy az óra és az ikonok olvashatóak maradjanak. Kapcsolja ki a teljesen átlátszó állapotsor érdekében</string>
   <!-- layout.subredditdialog.removeSubRedditDialogPatch -->
   <string name="morphe_remove_mature_post_dialog_title">Felnőtt posztok törlése pálog</string>
   <string name="morphe_remove_mature_post_dialog_summary">Automatikusan elfogadja a felnőtt tartalom figyelmeztetést 18+ posztok megnyitásakor. Ehhez a felnőtt tartalomnak engedélyezve kell lennie a Reddit beállításokban</string>
@@ -638,4 +661,6 @@ A régebbi verzió használatához &lt;b&gt;törölnie&lt;/b&gt; kell a Redditet
   <string name="morphe_share_post_content_preparing">Megosztás előkészítése…</string>
   <!-- Shared Reddit strings -->
   <string name="morphe_filters_saved">Frissítse a hírfolyamot a változtatások alkalmazásához</string>
+  <!-- misc.assistant.settingsAssistantPatch -->
+  <string name="morphe_reddit_builtin_notifications_title">Értesítések</string>
 </resources>

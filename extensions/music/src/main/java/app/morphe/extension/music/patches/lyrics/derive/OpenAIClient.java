@@ -27,6 +27,7 @@ import java.nio.charset.StandardCharsets;
 import java.util.ArrayList;
 import java.util.Iterator;
 import java.util.List;
+import java.util.Locale;
 import java.util.Objects;
 import java.util.regex.Matcher;
 import java.util.regex.Pattern;
@@ -168,9 +169,18 @@ public final class OpenAIClient {
 
             {lines}""";
 
-    private static final int CONNECT_TIMEOUT_MS = 10_000;
+    private static final int CONNECT_TIMEOUT_MS = 20_000;
+    /** For the connection test and the model list. */
     private static final int READ_TIMEOUT_MS = 45_000;
-    private static final int MAX_CHARS = 3000;
+    /** A reasoning model can think for minutes before it answers, more so at a higher effort. */
+    private static final int READ_TIMEOUT_LOW_MS = 75_000;
+    private static final int READ_TIMEOUT_MEDIUM_MS = 120_000;
+    private static final int READ_TIMEOUT_HIGH_MS = 180_000;
+    private static final int READ_TIMEOUT_XHIGH_MS = 240_000;
+    private static final int MAX_CHARS = 10_000;
+    private static final String EFFORT_MEDIUM = "medium";
+    private static final String EFFORT_HIGH = "high";
+    public static final String EFFORT_XHIGH = "xhigh";
     private static final String MODELS_PATH_SUFFIX = "/models";
     private static final String CHAT_PATH = "/chat/completions";
     private static final String COMPLETIONS_PATH = "/completions";
@@ -187,69 +197,76 @@ public final class OpenAIClient {
             Pattern.CASE_INSENSITIVE);
     private static final Pattern PROMPT_VARIABLE = Pattern.compile("\\{(\\w+)\\}");
 
+    /**
+     * Why the last {@link #request} on this thread failed, or null if it did not or the reason
+     * is unknown. Kept per thread, since requests run on several background threads at once.
+     */
+    private static final ThreadLocal<String> LAST_ERROR = new ThreadLocal<>();
+
     private OpenAIClient() {
+    }
+
+    /** Why the last {@link #request} on this thread failed, cleared once read. */
+    @Nullable
+    static String consumeLastError() {
+        final String error = LAST_ERROR.get();
+        LAST_ERROR.remove();
+        return error;
+    }
+
+    private static int readTimeoutForEffort(String effort) {
+        return switch (effort.toLowerCase(Locale.ROOT)) {
+            case EFFORT_XHIGH -> READ_TIMEOUT_XHIGH_MS;
+            case EFFORT_HIGH -> READ_TIMEOUT_HIGH_MS;
+            case EFFORT_MEDIUM -> READ_TIMEOUT_MEDIUM_MS;
+            default -> READ_TIMEOUT_LOW_MS;
+        };
     }
 
     /** Validates with the stored extra headers and body. */
     public static boolean validateConfig(String baseUrl, String apiToken, String model) {
-        return validationError(baseUrl, apiToken, model,
-                Settings.LYRICS_AI_EXTRA_HEADERS.get(), Settings.LYRICS_AI_EXTRA_BODY.get()) == null;
+        return validationError(baseUrl, apiToken, model, Settings.LYRICS_AI_EXTRA_HEADERS.get(),
+                Settings.LYRICS_AI_EXTRA_BODY.get(), reasoningEffort()) == null;
     }
 
     /**
      * @param extraHeaders The headers to send, which may not be saved yet.
      * @param extraBody    The body keys to send, which may not be saved yet.
+     * @param effort       The reasoning effort to send, which may not be saved yet.
      * @return Null when the endpoint answers, otherwise why it did not. An endpoint that explains
      *         its refusal is quoted, so a retired model or a rejected key says so.
      */
     @Nullable
     public static String validationError(String baseUrl, String apiToken, String model,
-                                         String extraHeaders, String extraBody) {
+                                         String extraHeaders, String extraBody, String effort) {
         if (baseUrl == null || baseUrl.trim().isEmpty()
                 || model == null || model.trim().isEmpty()) {
             return str("morphe_music_lyrics_ai_config_status_invalid");
         }
-        HttpURLConnection conn = null;
-        try {
-            // The body the feature sends, so a parameter the model refuses fails here and not
-            // at playback. A token limit is left out for the same reason: reasoning models
-            // refuse max_tokens, and the feature never sends it.
-            JSONObject body = chatBody(model, "hi", extraBody);
-
-            conn = (HttpURLConnection) new URL(chatUrl(baseUrl)).openConnection();
-            conn.setRequestMethod("POST");
-            conn.setConnectTimeout(CONNECT_TIMEOUT_MS);
-            conn.setReadTimeout(READ_TIMEOUT_MS);
-            conn.setRequestProperty("Content-Type", "application/json");
-            if (apiToken != null && !apiToken.isEmpty()) {
-                conn.setRequestProperty("Authorization", "Bearer " + apiToken);
-            }
-            // Applied last, so user headers override defaults.
-            applyExtraHeaders(conn, extraHeaders);
-            conn.setDoOutput(true);
-
-            byte[] payload = body.toString().getBytes(StandardCharsets.UTF_8);
-            conn.setFixedLengthStreamingMode(payload.length);
-            try (OutputStream stream = conn.getOutputStream()) {
-                stream.write(payload);
-            }
-
-            final int code = conn.getResponseCode();
-            if (code == 200) {
-                return null;
-            }
-            final String error = readErrorBody(conn);
-            Logger.printDebug(() -> "AI endpoint validation failed with " + code + ": " + error);
-            return errorMessage(code, error);
-        } catch (Exception ex) {
-            Logger.printDebug(() -> "Could not validate the AI endpoint", ex);
-            final String message = ex.getMessage();
-            return message == null ? ex.getClass().getSimpleName() : message;
-        } finally {
-            if (conn != null) {
-                conn.disconnect();
-            }
+        // The body the feature sends, so a parameter the model refuses fails here and not
+        // at playback. A token limit is left out for the same reason: reasoning models
+        // refuse max_tokens, and the feature never sends it.
+        final ChatResult result = sendChatWithEffortFallback(baseUrl, apiToken, model, "hi",
+                extraHeaders, extraBody, effort.trim(), READ_TIMEOUT_MS);
+        if (result.ok()) {
+            return null;
         }
+        Logger.printDebug(() -> "AI endpoint validation failed with " + result.code()
+                + ": " + result.body(), result.exception());
+        return result.failureReason();
+    }
+
+    /**
+     * Whether a 400 answer refuses the reasoning effort. Endpoints word this differently, and some
+     * refuse any parameter they do not know.
+     */
+    private static boolean isEffortRejected(String errorBody) {
+        final String lower = errorBody.toLowerCase(Locale.ROOT);
+        return lower.contains("reasoning")
+                || lower.contains(EFFORT_XHIGH)
+                || lower.contains("unsupported")
+                || lower.contains("unknown field")
+                || lower.contains("extra inputs are not permitted");
     }
 
     public static String[] fetchReasoningEfforts(String baseUrl, String apiToken, String model) {
@@ -536,11 +553,10 @@ public final class OpenAIClient {
     }
 
     /** The chat request body, shared by the feature and the connection test. */
-    private static JSONObject chatBody(String model, String userPrompt, String extraBody)
-            throws JSONException {
+    private static JSONObject chatBody(String model, String userPrompt, String extraBody,
+                                       String effort) throws JSONException {
         JSONObject body = new JSONObject();
         body.put("model", model);
-        final String effort = reasoningEffort();
         if (!effort.isEmpty()) {
             body.put("reasoning_effort", effort);
         }
@@ -556,44 +572,111 @@ public final class OpenAIClient {
         return body;
     }
 
+    /**
+     * Sends a prompt with the stored effort, headers and body.
+     *
+     * @return The answer, or null with the reason left for {@link #consumeLastError}.
+     */
     @Nullable
     static String request(String baseUrl, String apiToken, String model,
                           String userPrompt) {
+        LAST_ERROR.remove();
+        final String effort = reasoningEffort();
+        final ChatResult result = sendChatWithEffortFallback(baseUrl, apiToken, model, userPrompt,
+                Settings.LYRICS_AI_EXTRA_HEADERS.get(), Settings.LYRICS_AI_EXTRA_BODY.get(),
+                effort, readTimeoutForEffort(effort));
+        if (!result.ok()) {
+            Logger.printDebug(() -> "OpenAI request failed with " + result.code()
+                    + ": " + result.body(), result.exception());
+            LAST_ERROR.set(result.failureReason());
+            return null;
+        }
         try {
-            JSONObject body = chatBody(model, userPrompt, Settings.LYRICS_AI_EXTRA_BODY.get());
+            return parseContentFromChoices(result.body());
+        } catch (JSONException e) {
+            Logger.printDebug(() -> "OpenAI response parse failed", e);
+            return null;
+        }
+    }
 
-            byte[] payload = body.toString().getBytes(StandardCharsets.UTF_8);
+    /**
+     * Sends a chat request. An endpoint that refuses the effort is asked again with "high" in
+     * place of "xhigh", then with no effort, since many models take only some levels or none.
+     */
+    private static ChatResult sendChatWithEffortFallback(
+            String baseUrl, @Nullable String apiToken, String model, String userPrompt,
+            String extraHeaders, String extraBody, String effort, int readTimeoutMs) {
+        ChatResult result = sendChat(baseUrl, apiToken, model, userPrompt,
+                extraHeaders, extraBody, effort, readTimeoutMs);
+        if (effort.isEmpty() || result.code() != HttpURLConnection.HTTP_BAD_REQUEST
+                || !isEffortRejected(result.body())) {
+            return result;
+        }
+        if (EFFORT_XHIGH.equalsIgnoreCase(effort)) {
+            Logger.printDebug(() -> "Reasoning effort xhigh refused, trying high");
+            result = sendChat(baseUrl, apiToken, model, userPrompt,
+                    extraHeaders, extraBody, EFFORT_HIGH, readTimeoutMs);
+            if (result.ok()) {
+                return result;
+            }
+        }
+        Logger.printDebug(() -> "Reasoning effort " + effort + " refused, trying without one");
+        return sendChat(baseUrl, apiToken, model, userPrompt,
+                extraHeaders, extraBody, "", readTimeoutMs);
+    }
 
-            URL url = new URL(chatUrl(baseUrl));
-            HttpURLConnection conn = (HttpURLConnection) url.openConnection();
-            try {
-                conn.setRequestMethod("POST");
-                conn.setConnectTimeout(CONNECT_TIMEOUT_MS);
-                conn.setReadTimeout(READ_TIMEOUT_MS);
-                conn.setRequestProperty("Content-Type", "application/json");
-                if (apiToken != null && !apiToken.isEmpty()) {
-                    conn.setRequestProperty("Authorization", "Bearer " + apiToken);
-                }
-                applyExtraHeaders(conn, Settings.LYRICS_AI_EXTRA_HEADERS.get());
-                conn.setDoOutput(true);
+    private static ChatResult sendChat(String baseUrl, @Nullable String apiToken, String model,
+                                       String userPrompt, String extraHeaders, String extraBody,
+                                       String effort, int readTimeoutMs) {
+        HttpURLConnection conn = null;
+        try {
+            byte[] payload = chatBody(model, userPrompt, extraBody, effort)
+                    .toString().getBytes(StandardCharsets.UTF_8);
 
-                try (OutputStream os = conn.getOutputStream()) {
-                    os.write(payload);
-                }
+            conn = (HttpURLConnection) new URL(chatUrl(baseUrl)).openConnection();
+            conn.setRequestMethod("POST");
+            conn.setConnectTimeout(CONNECT_TIMEOUT_MS);
+            conn.setReadTimeout(readTimeoutMs);
+            conn.setRequestProperty("Content-Type", "application/json");
+            if (apiToken != null && !apiToken.isEmpty()) {
+                conn.setRequestProperty("Authorization", "Bearer " + apiToken);
+            }
+            // Applied last, so user headers override defaults.
+            applyExtraHeaders(conn, extraHeaders);
+            conn.setDoOutput(true);
+            conn.setFixedLengthStreamingMode(payload.length);
+            try (OutputStream stream = conn.getOutputStream()) {
+                stream.write(payload);
+            }
 
-                int code = conn.getResponseCode();
-                if (code != 200) {
-                    conn.disconnect();
-                    return null;
-                }
-
-                return parseContentFromChoices(readResponse(conn));
-            } finally {
+            final int code = conn.getResponseCode();
+            return new ChatResult(code,
+                    code == HttpURLConnection.HTTP_OK ? readResponse(conn) : readErrorBody(conn),
+                    null);
+        } catch (Exception ex) {
+            return new ChatResult(-1, "", ex);
+        } finally {
+            if (conn != null) {
                 conn.disconnect();
             }
-        } catch (Exception e) {
-            Logger.printDebug(() -> "OpenAI request failed", e);
-            return null;
+        }
+    }
+
+    /**
+     * @param body The answer when the request succeeded, otherwise the error body.
+     */
+    private record ChatResult(int code, String body, @Nullable Exception exception) {
+        boolean ok() {
+            return code == HttpURLConnection.HTTP_OK;
+        }
+
+        /** Why the request failed, quoting the endpoint when it explains. */
+        String failureReason() {
+            if (exception != null) {
+                final String message = exception.getMessage();
+                return message == null ? exception.getClass().getSimpleName() : message;
+            }
+            return errorMessage(code, body);
         }
     }
 

@@ -16,6 +16,10 @@
         <string name="summary_key">"First 'item' text
 Second \"item\" text"</string>
 
+    Optional <setting key>_ai_hint strings are only read by the AI settings search and are never
+    shown in the app. Use them to describe what a setting does, or the problem it fixes, in
+    everyday words that are not already in the title or summary.
+
 -->
 <resources>
   <!-- ad.hideAdsPatch -->
@@ -58,6 +62,10 @@ Second \"item\" text"</string>
   <string name="morphe_feed_auto_scroll_speed_entry_very_fast">Rất nhanh</string>
   <string name="morphe_feed_auto_scroll_start">Bắt đầu tự động cuộn</string>
   <string name="morphe_feed_auto_scroll_stop">Dừng tự động cuộn</string>
+  <!-- layout.snapscroll.snapFeedScrollPatch -->
+  <string name="morphe_snap_feed_scroll_title">Cuộn feed dạng snap</string>
+  <string name="morphe_snap_feed_scroll_summary_on">Mỗi lần vuốt nhanh sẽ lướt đến đầu bài đăng tiếp theo hoặc trước đó. Kéo chậm sẽ cuộn như bình thường</string>
+  <string name="morphe_snap_feed_scroll_summary_off">Vuốt nhanh để cuộn feed tự do</string>
   <!-- layout.avatars.highQualityAvatarsPatch -->
   <string name="morphe_high_quality_avatars_title">Ảnh đại diện chất lượng cao</string>
   <string name="morphe_high_quality_avatars_summary">Hiển thị ảnh đại diện của người dùng ở độ phân giải đầy đủ</string>
@@ -165,6 +173,8 @@ Second \"item\" text"</string>
   <string name="morphe_glass_navigation_bar_color_entry_auto">Tự động</string>
   <string name="morphe_glass_navigation_bar_color_entry_light">Sáng</string>
   <string name="morphe_glass_navigation_bar_color_entry_dark">Tối</string>
+  <string name="morphe_glass_navigation_bar_grain_title">Hạt</string>
+  <string name="morphe_glass_navigation_bar_grain_summary">Tạo hiệu ứng hạt mịn trên kính, giống như acrylic mờ. Đồng thời ẩn hiện tượng phân tầng màu khi làm mờ mạnh</string>
   <string name="morphe_glass_navigation_bar_height_title">Chiều cao</string>
   <string name="morphe_glass_navigation_bar_height_summary">Chiều cao của thanh điều hướng trên điện thoại</string>
   <string name="morphe_glass_navigation_bar_label_beside_icon_title">Nhãn bên cạnh biểu tượng</string>
@@ -184,6 +194,10 @@ Second \"item\" text"</string>
   <string name="morphe_glass_navigation_bar_preset_entry_material">Material 3</string>
   <string name="morphe_glass_navigation_bar_preset_entry_one_ui">One UI</string>
   <string name="morphe_glass_navigation_bar_preset_entry_color_os">ColorOS</string>
+  <string name="morphe_glass_navigation_bar_readability_title">Khả năng đọc</string>
+  <string name="morphe_glass_navigation_bar_readability_summary">Làm sáng trang phía sau kính mờ sáng và làm tối trang phía sau kính tối, để các biểu tượng và nhãn luôn rõ ràng</string>
+  <string name="morphe_glass_navigation_bar_refraction_title">Khúc xạ</string>
+  <string name="morphe_glass_navigation_bar_refraction_summary">Kính mờ bẻ cong trang phía sau các cạnh của nó như một thấu kính</string>
   <string name="morphe_glass_navigation_bar_round_ends_title">Bo tròn hai đầu</string>
   <string name="morphe_glass_navigation_bar_round_ends_summary_on">Hai đầu được bo tròn hoàn toàn</string>
   <string name="morphe_glass_navigation_bar_round_ends_summary_off">Hai đầu có các góc bo tròn</string>
@@ -191,9 +205,14 @@ Second \"item\" text"</string>
   <string name="morphe_glass_navigation_bar_search_button_summary_on">Tìm kiếm là một nút tròn nằm cạnh thanh điều hướng, hoặc dưới thanh bên trên máy tính bảng. Để đặt nút này vào bên trong thanh điều hướng, hãy thêm Tìm kiếm trong Chỉnh sửa thanh điều hướng</string>
   <string name="morphe_glass_navigation_bar_search_button_summary_off">Tìm kiếm nằm ở đầu trang Chủ</string>
   <string name="morphe_glass_navigation_bar_search_button_label">Tìm kiếm</string>
+  <string name="morphe_glass_navigation_bar_shine_title">Độ bóng</string>
+  <string name="morphe_glass_navigation_bar_shine_summary">Ánh sáng chiếu vào cạnh kính, sáng hơn ở các góc, với hiệu ứng phát sáng nhẹ dọc theo phía trên</string>
   <string name="morphe_glass_navigation_bar_show_labels_title">Hiển thị nhãn</string>
   <string name="morphe_glass_navigation_bar_show_labels_summary_on">Các nút hiển thị nhãn của chúng</string>
   <string name="morphe_glass_navigation_bar_show_labels_summary_off">Các nút chỉ hiển thị biểu tượng</string>
+  <string name="morphe_glass_navigation_bar_sliding_selection_title">Lựa chọn trượt</string>
+  <string name="morphe_glass_navigation_bar_sliding_selection_summary_on">Điểm nhấn trượt đến nút được chọn</string>
+  <string name="morphe_glass_navigation_bar_sliding_selection_summary_off">Điểm nhấn di chuyển đến nút được chọn mà không trượt</string>
   <string name="morphe_glass_navigation_bar_strength_title">Độ tương phản</string>
   <string name="morphe_glass_navigation_bar_strength_entry_clear">Xóa</string>
   <string name="morphe_glass_navigation_bar_strength_entry_balanced">Cân bằng</string>
@@ -280,6 +299,8 @@ Second \"item\" text"</string>
   <string name="morphe_navigation_bar_shortcut_morphe_editor">Cài đặt Morphe</string>
   <string name="morphe_navigation_bar_shortcut_popular">Phổ biến</string>
   <string name="morphe_navigation_bar_shortcut_popular_editor">r/phổ biến</string>
+  <string name="morphe_navigation_bar_shortcut_saved">Đã lưu</string>
+  <string name="morphe_navigation_bar_shortcut_saved_editor">Các bài viết đã lưu</string>
   <string name="morphe_navigation_bar_shortcut_settings">Thiết lập</string>
   <string name="morphe_navigation_bar_shortcut_settings_editor">Cài đặt Reddit</string>
   <string name="morphe_navigation_bar_tab_answers">Câu trả lời</string>
@@ -294,7 +315,7 @@ Second \"item\" text"</string>
   <string name="morphe_navigation_bar_tabs_title">Chỉnh sửa thanh điều hướng</string>
   <string name="morphe_navigation_bar_tabs_dialog_summary_profile">Kéo để sắp xếp lại. Trang chủ không thể bị xóa. Việc xóa mục Bạn sẽ hiển thị mục này dưới dạng một biểu tượng ở thanh trên cùng. Các thay đổi sẽ có hiệu lực sau khi khởi động lại Reddit.</string>
   <string name="morphe_navigation_bar_tabs_dialog_summary">Kéo để sắp xếp lại. Trang chủ và Bạn không thể bị xóa. Các thay đổi sẽ có hiệu lực sau khi khởi động lại Reddit.</string>
-  <string name="morphe_navigation_bar_tabs_full">Thanh điều hướng chứa tối đa %d nút. Hãy xóa một nút để thêm nút khác.</string>
+  <string name="morphe_navigation_bar_tabs_full">Thanh công cụ chứa tối đa %s nút. Hãy xóa một nút để thêm nút khác.</string>
   <string name="morphe_navigation_bar_tabs_removed">Đã xóa</string>
   <string name="morphe_subreddit_create_button_title">Nút tạo trong các cộng đồng</string>
   <string name="morphe_subreddit_create_button_summary">Hiển thị nút Tạo bài viết trong các cộng đồng khi mục Tạo bị xóa khỏi thanh điều hướng</string>
@@ -416,6 +437,8 @@ Second \"item\" text"</string>
   <!-- layout.statusbar.seeThroughStatusBarPatch -->
   <string name="morphe_see_through_status_bar_title">Thanh trạng thái trong suốt</string>
   <string name="morphe_see_through_status_bar_summary">Bảng tin chính cuộn lên dưới thanh trạng thái và mờ dần vào đó. Chỉ dành cho bố cục điện thoại</string>
+  <string name="morphe_see_through_status_bar_fade_title">Hiệu ứng làm mờ thanh trạng thái</string>
+  <string name="morphe_see_through_status_bar_fade_summary">Tạo bóng đổ ở phần trên của bảng tin dưới thanh trạng thái để đồng hồ và các biểu tượng luôn dễ đọc. Tắt tính năng này để thanh trạng thái trong suốt hoàn toàn</string>
   <!-- layout.subredditdialog.removeSubRedditDialogPatch -->
   <string name="morphe_remove_mature_post_dialog_title">Hộp thoại xóa bài viết nhạy cảm</string>
   <string name="morphe_remove_mature_post_dialog_summary">Tự động chấp nhận cảnh báo nội dung nhạy cảm khi mở bài viết 18+. Yêu cầu nội dung nhạy cảm phải được bật trong cài đặt Reddit</string>
@@ -638,4 +661,6 @@ Dữ liệu ứng dụng từ phiên bản mới hơn không hoạt động vớ
   <string name="morphe_share_post_content_preparing">Đang chuẩn bị chia sẻ…</string>
   <!-- Shared Reddit strings -->
   <string name="morphe_filters_saved">Làm mới bảng tin để áp dụng các thay đổi</string>
+  <!-- misc.assistant.settingsAssistantPatch -->
+  <string name="morphe_reddit_builtin_notifications_title">Thông báo</string>
 </resources>

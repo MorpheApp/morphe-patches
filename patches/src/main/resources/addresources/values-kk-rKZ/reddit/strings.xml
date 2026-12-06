@@ -16,6 +16,10 @@
         <string name="summary_key">"First 'item' text
 Second \"item\" text"</string>
 
+    Optional <setting key>_ai_hint strings are only read by the AI settings search and are never
+    shown in the app. Use them to describe what a setting does, or the problem it fixes, in
+    everyday words that are not already in the title or summary.
+
 -->
 <resources>
   <!-- ad.hideAdsPatch -->
@@ -58,6 +62,10 @@ Second \"item\" text"</string>
   <string name="morphe_feed_auto_scroll_speed_entry_very_fast">Өте жылдам</string>
   <string name="morphe_feed_auto_scroll_start">Автоматты айналдыруды бастау</string>
   <string name="morphe_feed_auto_scroll_stop">Автоматты айналдыруды тоқтату</string>
+  <!-- layout.snapscroll.snapFeedScrollPatch -->
+  <string name="morphe_snap_feed_scroll_title">Лентаны snap-скроллинг</string>
+  <string name="morphe_snap_feed_scroll_summary_on">Әрбір жылдам сырғыту келесі немесе алдыңғы жазбаның жоғарғы жағына ауысады. Баяу сырғыту әдеттегідей жұмыс істейді</string>
+  <string name="morphe_snap_feed_scroll_summary_off">Жылдам сырғыту лентаны еркін айналдырады</string>
   <!-- layout.avatars.highQualityAvatarsPatch -->
   <string name="morphe_high_quality_avatars_title">Жоғары сапалы аватарлар</string>
   <string name="morphe_high_quality_avatars_summary">Пайдаланушы аватарларын толық разрешениеде көрсетеді</string>
@@ -165,6 +173,8 @@ Second \"item\" text"</string>
   <string name="morphe_glass_navigation_bar_color_entry_auto">Автоматты</string>
   <string name="morphe_glass_navigation_bar_color_entry_light">Ашық</string>
   <string name="morphe_glass_navigation_bar_color_entry_dark">Қою</string>
+  <string name="morphe_glass_navigation_bar_grain_title">Дәнділік</string>
+  <string name="morphe_glass_navigation_bar_grain_summary">Шыны бетіндегі күңгірт акрил сияқты ұсақ дәндер. Сондай-ақ күшті бұлдырату кезіндегі түстердің жолақтарын жасырады</string>
   <string name="morphe_glass_navigation_bar_height_title">Биіктігі</string>
   <string name="morphe_glass_navigation_bar_height_summary">Телефондардағы панельдің биіктігі</string>
   <string name="morphe_glass_navigation_bar_label_beside_icon_title">Белгіше жанындағы жазу</string>
@@ -184,6 +194,10 @@ Second \"item\" text"</string>
   <string name="morphe_glass_navigation_bar_preset_entry_material">Material 3</string>
   <string name="morphe_glass_navigation_bar_preset_entry_one_ui">One UI</string>
   <string name="morphe_glass_navigation_bar_preset_entry_color_os">ColorOS</string>
+  <string name="morphe_glass_navigation_bar_readability_title">Оқылымдылығы</string>
+  <string name="morphe_glass_navigation_bar_readability_summary">Белгішелер мен жазулар анық көрінуі үшін, ашық күңгірт шыны артындағы бетті жарықтандырады, ал қараңғы шыны артындағы бетті күңгірт етеді</string>
+  <string name="morphe_glass_navigation_bar_refraction_title">Сыну</string>
+  <string name="morphe_glass_navigation_bar_refraction_summary">Матты шыны жиектерінің артындағы бетті линза сияқты бүгейді</string>
   <string name="morphe_glass_navigation_bar_round_ends_title">Дөңгелек шеттер</string>
   <string name="morphe_glass_navigation_bar_round_ends_summary_on">Шеттері толық дөңгелек</string>
   <string name="morphe_glass_navigation_bar_round_ends_summary_off">Шеттері дөңгеленген</string>
@@ -191,9 +205,14 @@ Second \"item\" text"</string>
   <string name="morphe_glass_navigation_bar_search_button_summary_on">Іздеу — навигациялық жолақтың жанындағы немесе планшеттердегі бүйірлік панельдің астындағы дөңгелек батырма. Оны жолақтың ішіне қою үшін «Навигациялық жолақты өңдеу» бөлімінде «Іздеуді» қосыңыз</string>
   <string name="morphe_glass_navigation_bar_search_button_summary_off">Іздеу Басты беттің жоғарғы жағында орналасқан</string>
   <string name="morphe_glass_navigation_bar_search_button_label">Іздеу</string>
+  <string name="morphe_glass_navigation_bar_shine_title">Жалтырақ</string>
+  <string name="morphe_glass_navigation_bar_shine_summary">Жарық шынының жиегіне түседі, бұрыштарда жарық әрі жоғарғы жағы бойымен жұмсақ шуақ шашады</string>
   <string name="morphe_glass_navigation_bar_show_labels_title">Таңбаларды көрсету</string>
   <string name="morphe_glass_navigation_bar_show_labels_summary_on">Түймелер өз таңбаларын көрсетеді</string>
   <string name="morphe_glass_navigation_bar_show_labels_summary_off">Түймелер тек белгішелерді көрсетеді</string>
+  <string name="morphe_glass_navigation_bar_sliding_selection_title">Сырғымалы таңдау</string>
+  <string name="morphe_glass_navigation_bar_sliding_selection_summary_on">Ерекшелеу таңдалған батырмаға сырғып барады</string>
+  <string name="morphe_glass_navigation_bar_sliding_selection_summary_off">Ерекшелеу сырғымасыз таңдалған батырмаға ауысады</string>
   <string name="morphe_glass_navigation_bar_strength_title">Контраст</string>
   <string name="morphe_glass_navigation_bar_strength_entry_clear">Тазалау</string>
   <string name="morphe_glass_navigation_bar_strength_entry_balanced">Теңгерілген</string>
@@ -280,6 +299,8 @@ Second \"item\" text"</string>
   <string name="morphe_navigation_bar_shortcut_morphe_editor">Morphe баптаулары</string>
   <string name="morphe_navigation_bar_shortcut_popular">Танымал</string>
   <string name="morphe_navigation_bar_shortcut_popular_editor">r/popular</string>
+  <string name="morphe_navigation_bar_shortcut_saved">Сақталғандар</string>
+  <string name="morphe_navigation_bar_shortcut_saved_editor">Сақталған жазбалар</string>
   <string name="morphe_navigation_bar_shortcut_settings">Баптаулар</string>
   <string name="morphe_navigation_bar_shortcut_settings_editor">Reddit баптаулары</string>
   <string name="morphe_navigation_bar_tab_answers">Жауаптар</string>
@@ -294,7 +315,7 @@ Second \"item\" text"</string>
   <string name="morphe_navigation_bar_tabs_title">Навигациялық жолақты өңдеу</string>
   <string name="morphe_navigation_bar_tabs_dialog_summary_profile">Реттеу үшін сүйреңіз. \"Басты бетті\" жою мүмкін емес. \"Сіз\" бөлімін жойсаңыз, ол жоғарғы жолақта белгіше ретінде көрсетіледі. Өзгерістер Reddit-ті қайта іске қосқаннан кейін қолданылады.</string>
   <string name="morphe_navigation_bar_tabs_dialog_summary">Реттеу үшін сүйреңіз. \"Басты бет\" пен \"Сіз\" бөлімдерін жою мүмкін емес. Өзгерістер Reddit-ті қайта іске қосқаннан кейін қолданылады.</string>
-  <string name="morphe_navigation_bar_tabs_full">Жолақта %d батырмаға дейін сыйып кетеді. Жаңасын қосу үшін біреуін жойыңыз.</string>
+  <string name="morphe_navigation_bar_tabs_full">Жолақта %s батырмаға дейін сыйып кетеді. Басқасын қосу үшін біреуін жойыңыз.</string>
   <string name="morphe_navigation_bar_tabs_removed">Жойылды</string>
   <string name="morphe_subreddit_create_button_title">Қауымдастықтардағы жасау түймесі</string>
   <string name="morphe_subreddit_create_button_summary">Навигациялық панельден «Жасау» жойылғанда, қауымдастықтарда жазба жасау түймесін көрсетеді</string>
@@ -416,6 +437,8 @@ Second \"item\" text"</string>
   <!-- layout.statusbar.seeThroughStatusBarPatch -->
   <string name="morphe_see_through_status_bar_title">Мөлдір мәртебе жолағы</string>
   <string name="morphe_see_through_status_bar_summary">Басты лента мәртебе жолағының астына қарай жоғары жылжиды және оған сіңіп кетеді. Тек телефон интерфейсі үшін</string>
+  <string name="morphe_see_through_status_bar_fade_title">Мәзір жолағының күңгірттігі</string>
+  <string name="morphe_see_through_status_bar_fade_summary">Сағат пен белгішелер оқылатын болуы үшін мәзір жолағының астындағы лентаның жоғарғы жағын күңгірт етеді. Мәзір жолағын толық мөлдір ету үшін өшіріңіз</string>
   <!-- layout.subredditdialog.removeSubRedditDialogPatch -->
   <string name="morphe_remove_mature_post_dialog_title">Ересектерге арналған жазбаны жою диалогы</string>
   <string name="morphe_remove_mature_post_dialog_summary">18+ жазбаны ашқанда ересектерге арналған мазмұн туралы ескертуді автоматты түрде қабылдайды. Reddit баптауларында ересектерге арналған мазмұн қосу қажет</string>
@@ -638,4 +661,5 @@ Second \"item\" text"</string>
   <string name="morphe_share_post_content_preparing">Бөлісуге дайындалуда...</string>
   <!-- Shared Reddit strings -->
   <string name="morphe_filters_saved">Өзгерістерді қолдану үшін лентаны жаңартыңыз</string>
+  <!-- misc.assistant.settingsAssistantPatch -->
 </resources>

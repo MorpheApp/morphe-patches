@@ -16,6 +16,10 @@
         <string name="summary_key">"First 'item' text
 Second \"item\" text"</string>
 
+    Optional <setting key>_ai_hint strings are only read by the AI settings search and are never
+    shown in the app. Use them to describe what a setting does, or the problem it fixes, in
+    everyday words that are not already in the title or summary.
+
 -->
 <resources>
   <!-- misc.androidauto.androidAutoPatch -->
@@ -28,6 +32,7 @@ Second \"item\" text"</string>
   <!-- app.morphe.patches.music.interaction.jam -->
   <string name="morphe_music_jam_update_host_controls">עדכן את תיקון ה-Jam של המארח כדי להשתמש בהשהיה ובחידוש</string>
   <string name="morphe_music_jam_probe_title">שיתוף תור Jam</string>
+  <string name="morphe_music_jam_probe_ai_hint">האזינו יחד עם חברים במכשירים סמוכים ושתפו רשימת השמעה אחת באמצעות Wi-Fi</string>
   <string name="morphe_music_jam_probe_summary">ארח או הצטרף ל-Jam סמוך וערוך את התור שלו דרך Jam Layer</string>
   <string name="morphe_music_jam_enabled_title">הפעל שיתוף תור Jam</string>
   <string name="morphe_music_jam_enabled_summary">מאפשר את שילוב ה-Jam לאחר הפעלה מחדש של YouTube Music</string>
@@ -162,14 +167,18 @@ Second \"item\" text"</string>
   <string name="morphe_music_hide_podcast_episode_download_button_summary">מסתיר את כפתור ההורדה במסך הפודקאסט</string>
   <string name="morphe_music_hide_explore_shelf_title">הסתר מדף \'explore\'</string>
   <string name="morphe_music_hide_filter_bar_title">הסתר סרגל סינון</string>
+  <string name="morphe_music_hide_filter_bar_ai_hint">מסיר את שורת השבבים של מצבי רוח ופעילות בחלק העליון של פיד הבית</string>
   <string name="morphe_music_hide_grid_shelves_title">הסתר מדפים ברשת</string>
+  <string name="morphe_music_hide_grid_shelves_ai_hint">מסיר מקטעי כרטיסים רב-טורים מפידי הבית והדפדוף</string>
   <string name="morphe_music_hide_new_button_title">הסתר לחצן חדש</string>
   <string name="morphe_music_hide_new_button_summary">מסתיר את לחצן \'חדש\' בלשונית הספרייה</string>
   <string name="morphe_music_hide_list_shelves_title">הסתר מדפים ברשימה</string>
+  <string name="morphe_music_hide_list_shelves_ai_hint">מסיר שורות אנכיות של שירים ופלייליסטים מפידי הבית והעיון</string>
   <string name="morphe_music_hide_lyrics_panel_category_title">פאנל מילים</string>
   <string name="morphe_music_hide_new_from_shelf_title">הסתר מדף \'חדש מ...\'</string>
   <string name="morphe_music_hide_playlist_shelves_title">הסתר מדפי פלייליסט</string>
   <string name="morphe_music_hide_speed_dial_shelf_title">הסתר מדף \'חיוג מהיר\'</string>
+  <string name="morphe_music_hide_speed_dial_shelf_ai_hint">מסיר את רשת הבחירה המהירה של שירים ואמנים מועדפים בחלק העליון של דף הבית</string>
   <string name="morphe_music_hide_you_may_also_like_section_title">הסתר את סעיף \'אולי תאהב גם\'</string>
   <string name="morphe_music_hide_your_downloads_shelf_title">הסתר מדף \'ההורדות שלך\'</string>
   <string name="morphe_music_hide_audio_video_toggle_title">הסתר החלפת שמע/וידאו</string>
@@ -336,6 +345,7 @@ Second \"item\" text"</string>
   <!-- flyoutmenu.components.hideFlyoutMenuComponentsPatch -->
   <string name="morphe_music_hide_flyout_menu_components_screen_summary">בחר אילו רכיבים יופיעו בתפריטים הנשלפים של הנגן והתור</string>
   <string name="morphe_music_hide_flyout_menu_3_column_component_title">הסתר רכיב 3 עמודות</string>
+  <string name="morphe_music_hide_flyout_menu_3_column_component_ai_hint">מסיר את השורה העליונה בעלת שלושת הכפתורים בגיליון אפשרויות השיר של שלוש הנקודות</string>
   <string name="morphe_music_hide_flyout_menu_taste_match_title">הסתר את תפריט \'התאמת טעם\'</string>
   <string name="morphe_music_hide_flyout_menu_add_to_listen_later_title">הסתר את תפריט \'הוסף לרשימת ההשמעה \'להאזנה מאוחר יותר\'</string>
   <string name="morphe_music_hide_flyout_menu_add_to_queue_title">הסתר את תפריט \'הוסף לתור\'</string>
@@ -394,6 +404,7 @@ Second \"item\" text"</string>
   <string name="morphe_music_hide_navigation_bar_home_button_title">הסתר כפתור בית</string>
   <!-- 'Samples' should be translated using the same localized wording YouTube Music displays for the tab. -->
   <string name="morphe_music_hide_navigation_bar_samples_button_title">הסתר כפתור דוגמאות</string>
+  <string name="morphe_music_hide_navigation_bar_samples_button_ai_hint">מסיר את לשונית קטעי המוזיקה הקצרים מהסרגל התחתון</string>
   <!-- 'Explore' should be translated using the same localized wording YouTube Music displays for the tab. -->
   <string name="morphe_music_hide_navigation_bar_explore_button_title">הסתר כפתור גילוי</string>
   <!-- 'Library' should be translated using the same localized wording YouTube Music displays for the tab. -->
@@ -434,17 +445,20 @@ Second \"item\" text"</string>
   <string name="morphe_music_navigation_bar_glass_preview_library">ספרייה</string>
   <!-- 'Activity' should be translated using the same localized wording YouTube Music displays for the tab. -->
   <string name="morphe_music_hide_activity_button_title">הסתר לחצן פעילות</string>
+  <string name="morphe_music_hide_activity_button_ai_hint">מסיר את סמל פעמון ההתראות מהסרגל העליון</string>
   <!-- 'Ask Music' should be translated using the same localized wording YouTube Music displays for the tab. -->
   <string name="morphe_music_hide_ask_music_button_title">הסתר לחצן \'שאל את המוזיקה\'</string>
   <string name="morphe_music_hide_history_button_title">הסתר לחצן היסטוריה</string>
   <string name="morphe_music_hide_voice_search_button_title">הסתר לחצן \'חיפוש קולי\'</string>
   <string name="morphe_music_hide_sound_search_button_title">הסתר את לחצן \"חיפוש קולי\"</string>
+  <string name="morphe_music_hide_sound_search_button_ai_hint">מסיר את סמל גלי הקול של זיהוי השירים משורת החיפוש</string>
   <!-- interaction.scrobbling.scrobblingPatch -->
   <string name="morphe_music_scrobbling_summary_logged_out">לא מחובר. הקש להגדרה</string>
   <string name="morphe_music_scrobbling_log_out">התנתק</string>
   <string name="morphe_music_scrobbling_logged_out_toast">התנתקתי</string>
   <!-- 'scrobbling' must be kept untranslated -->
   <string name="morphe_music_scrobbling_enabled_title">הפעל scrobbling</string>
+  <string name="morphe_music_scrobbling_enabled_ai_hint">תעד באופן אוטומטי את השירים שאתה מנגן ב-Last.fm או ב-ListenBrainz</string>
   <string name="morphe_music_scrobbling_now_playing_title">שלח סטטוס \'מתנגן כעת\'</string>
   <string name="morphe_music_scrobbling_min_song_duration_title">משך שיר מינימלי</string>
   <!-- 'scrobbled' must be kept untranslated -->
@@ -472,6 +486,8 @@ Second \"item\" text"</string>
   <string name="morphe_music_listenbrainz_token_toast_cleared">אסימון נוקה</string>
   <string name="morphe_music_listenbrainz_token_toast_saved">אסימון נשמר</string>
   <string name="morphe_music_listenbrainz_token_toast_invalid_warning">אזהרה: האסימון השמור לא חוקי!</string>
+  <string name="morphe_music_listenbrainz_api_url_title">כתובת שרת URL</string>
+  <string name="morphe_music_listenbrainz_api_url_summary">כתובת ה-API של ListenBrainz. שנה זאת כדי להשתמש בשרת תואם ListenBrainz המאוחסן עצמית, כגון Maloja או Koito. דוגמה: https://example.com/apis/listenbrainz</string>
   <string name="morphe_music_lastfm_love_on_like_title">סמן שירים שאהבת כאהובים</string>
   <string name="morphe_music_lastfm_love_on_like_summary">סמן אוטומטית שירים כאהובים ב-Last.fm כשאתה מסמן אותם כאהובים ב-YouTube Music (והסר את הסימון כשאתה מבטל לייק או דיסלייק)</string>
   <string name="morphe_music_lastfm_token_title">חשבון Last.fm</string>
@@ -507,6 +523,8 @@ Second \"item\" text"</string>
   <string name="morphe_music_soundproof_skip_ai_artists_title">דלג על אמני AI</string>
   <string name="morphe_music_soundproof_skip_ai_artists_summary">מדלג באופן אוטומטי על רצועות שהאמן שלהן מגיע לסף ה-AI שמוגדר למטה</string>
   <string name="morphe_music_soundproof_toast_on_skip_summary">מציג הודעה כאשר רצועה מדלגת באופן אוטומטי</string>
+  <string name="morphe_music_soundproof_artist_whitelist_title">רשימה לבנה של אמנים</string>
+  <string name="morphe_music_soundproof_artist_whitelist_summary">שירים של אמנים אלו לא ידלגו לעולם, גם כאשר הקהילה מדווחת עליהם כ-AI. הזן את שמות האמנים, מופרדים בשורות חדשות</string>
   <string name="morphe_music_soundproof_threshold_title">סף זיהוי</string>
   <string name="morphe_music_soundproof_minimum_ai_percent_title">מינימום הצבעות AI</string>
   <string name="morphe_music_soundproof_minimum_ai_percent_summary">אמן נחשב ל-AI כאשר לפחות אחוז זה מההצבעות שלו הוא AI</string>
@@ -534,6 +552,7 @@ Second \"item\" text"</string>
   <string name="morphe_music_soundproof_sheet_source">הצבעות קהילה ממסד הנתונים של SoundProof</string>
   <string name="morphe_music_soundproof_sheet_vote_human">בן אדם</string>
   <string name="morphe_music_soundproof_sheet_vote_ai">בינה מלאכותית</string>
+  <string name="morphe_music_soundproof_sheet_never_skip_artist">לעולם אל תדלג על אמן זה</string>
   <string name="morphe_music_soundproof_sheet_voting_locked">ההצבעה סגורה: מנחה של SoundProof בדק את האמן הזה</string>
   <string name="morphe_music_soundproof_sheet_live_failed">לא ניתן להגיע ל-SoundProof. ההצבעות הן ממסד הנתונים היומי, וההצבעה אינה זמינה.</string>
   <string name="morphe_music_soundproof_vote_failed_toast">ההצבעה ל-SoundProof נכשלה</string>
@@ -541,9 +560,19 @@ Second \"item\" text"</string>
   <string name="morphe_music_soundproof_about_summary">"נתוני האמנים מגיעים מ-SoundProof-Dumps (github.com/NuclearBlox/SoundProof-Dumps), ומוורדים פעם ביום. דילוג אינו שולח מידע על מה שאתה משמיע. פתיחת גיליון ה-SoundProof שולחת את שם האמן הנוכחי לשרת של SoundProof כדי להציג הצבעות עדכניות ולאפשר הצבעה. השרת מבדיל בין מצביעים לפי כתובת IP, לכן ההצבעה שלך עשויה להופיע באופן שונה ברשת אחרת.
 
 מסד הנתונים מוגן תחת רישיון ODC Open Database License (ODbL). רשומות מ-Soul Over AI מאת xoundbyte מוגנות תחת רישיון CC BY 4.0. לא קשור ל-SoundProof או ל-Soul Over AI ולא נתמך על ידיהם."</string>
-  <!-- layout.applemusicartwork.appleMusicArtworkPatch -->
+  <!-- layout.animatedartwork.animatedArtworkPatch -->
+  <string name="morphe_music_animated_artwork_screen_title">עטיפה מונפשת</string>
+  <string name="morphe_music_animated_artwork_screen_summary">הצגת העטיפה המונפשת של Spotify ו-Apple Music בנגן</string>
+  <string name="morphe_music_spotify_canvas_title">Spotify Canvas</string>
+  <string name="morphe_music_spotify_canvas_summary">מציג את ה-Spotify Canvas של השיר כרקע של הנגן, אם קיים כזה. דורש אסימון Spotify. שם השיר והאמן נשלחים ל-Spotify</string>
+  <string name="morphe_music_animated_artwork_spotify_token_title">אסימון Spotify</string>
+  <string name="morphe_music_animated_artwork_spotify_token_summary">עוגיית ה-sp_dc של Spotify. מילות השירים של Spotify משתמשות באותו אסימון</string>
+  <string name="morphe_music_animated_artwork_spotify_token_summary_rejected">Spotify כבר לא מקבלת אסימון זה. הקש כדי להדביק עוגיית sp_dc חדשה</string>
   <string name="morphe_music_apple_music_artwork_title">עטיפה מונפשת של Apple Music</string>
   <string name="morphe_music_apple_music_artwork_summary">מציג בנגן את עטיפת האלבום המונפשת של Apple Music, אם קיימת כזו לאלבום. שם השיר, האמן והאלבום של כל שיר נשלחים ל-Apple Music</string>
+  <string name="morphe_music_animated_artwork_priority_title">עטיפה מועדפת</string>
+  <string name="morphe_music_animated_artwork_priority_entry_spotify_canvas">Spotify Canvas</string>
+  <string name="morphe_music_animated_artwork_priority_entry_apple_music">Apple Music</string>
   <!-- layout.lyrics.lyricsPatch -->
   <string name="morphe_music_lyrics_device_unavailable">מילים אינן זמינות עבור קובץ מכשיר זה.</string>
   <string name="morphe_music_lyrics_enabled_title">השתמש במילות שירים של צד שלישי</string>
@@ -599,33 +628,33 @@ Second \"item\" text"</string>
   <string name="morphe_music_lyrics_cache_loading_summary">מחשב גודל מטמון...</string>
   <string name="morphe_music_lyrics_cache_lyrics_category_title">מטמון מילים</string>
   <string name="morphe_music_lyrics_cache_clear_lyrics_title">נקה מטמון מילים</string>
-  <string name="morphe_music_lyrics_cache_lyrics_summary">%1$s MB (%2$d שירים)</string>
+  <string name="morphe_music_lyrics_cache_lyrics_summary">%1$s MB (%2$s שירים)</string>
   <string name="morphe_music_lyrics_cache_translation_category_title">מטמון תרגומים</string>
   <string name="morphe_music_lyrics_cache_clear_translation_title">נקה מטמון תרגומים</string>
-  <string name="morphe_music_lyrics_cache_translation_summary">%1$s MB (%2$d תרגומים)</string>
+  <string name="morphe_music_lyrics_cache_translation_summary">%1$s MB (%2$s תרגומים)</string>
   <string name="morphe_music_lyrics_cache_transliteration_category_title">מטמון תעתיקים</string>
   <string name="morphe_music_lyrics_cache_clear_transliteration_title">נקה מטמון תעתיקים</string>
-  <string name="morphe_music_lyrics_cache_transliteration_summary">%1$s MB (%2$d תעתיקים)</string>
+  <string name="morphe_music_lyrics_cache_transliteration_summary">%1$s MB (%2$s תעתיקים)</string>
   <string name="morphe_music_lyrics_cache_ai_section_category_title">מטמון קטגוריית AI</string>
   <string name="morphe_music_lyrics_cache_clear_ai_section_title">ניקוי מטמון מקטעי AI</string>
-  <string name="morphe_music_lyrics_cache_ai_section_summary">%1$s MB (%2$d סטים של מקטעים)</string>
+  <string name="morphe_music_lyrics_cache_ai_section_summary">%1$s MB (%2$s סטים של קטעים)</string>
   <string name="morphe_music_lyrics_cache_card_ai_category_title">מטמון AI של כרטיסים</string>
   <string name="morphe_music_lyrics_cache_clear_card_ai_title">נקה מטמון AI של כרטיסים</string>
-  <string name="morphe_music_lyrics_cache_card_ai_summary">%1$s MB (%2$d פריטים)</string>
-  <string name="morphe_music_lyrics_cache_confirm_card_ai">למחוק %1$s MB (%2$d פריטים) של כרטיסי סיפור ומילות מפתח שמורים במכשיר זה?</string>
+  <string name="morphe_music_lyrics_cache_card_ai_summary">%1$s MB (%2$s פריטים)</string>
+  <string name="morphe_music_lyrics_cache_confirm_card_ai">מחק %1$s MB (%2$s פריטים) של כרטיסי סיפורים ומילות מפתח שנשמרו במכשיר זה?</string>
   <string name="morphe_music_lyrics_cache_offset_category_title">מטמון היסט זמני</string>
   <string name="morphe_music_lyrics_cache_clear_offset_title">ניקוי מטמון היסט זמני</string>
-  <string name="morphe_music_lyrics_cache_offset_summary">%2$d היסטים של רצועות שנשמרו</string>
+  <string name="morphe_music_lyrics_cache_offset_summary">%2$s היסטים של רצועות שנשמרו</string>
   <string name="morphe_music_lyrics_cache_total_category_title">סה\"כ שימוש במטמון</string>
   <string name="morphe_music_lyrics_cache_clear_all_title">נקה את כל המטמון</string>
-  <string name="morphe_music_lyrics_cache_total_summary">%1$s MB (%2$d פריטים)</string>
-  <string name="morphe_music_lyrics_cache_confirm_lyrics">מחק %1$s MB (%2$d שירים) של מילות שירים שמורות במכשיר זה?</string>
-  <string name="morphe_music_lyrics_cache_confirm_translation">מחק %1$s MB (%2$d תרגומים) של תרגומים שמורים במכשיר זה?</string>
-  <string name="morphe_music_lyrics_cache_confirm_transliteration">מחק %1$s MB (%2$d תעתיקים) של תעתיקים שמורים במכשיר זה?</string>
-  <string name="morphe_music_lyrics_cache_confirm_ai_section">למחוק %1$s MB (%2$d סטים של מקטעים) של תוויות מקטעי AI שמורות במכשיר זה?</string>
-  <string name="morphe_music_lyrics_cache_confirm_offset">למחוק %2$d היסטים של רצועות שנשמרו במכשיר זה?</string>
+  <string name="morphe_music_lyrics_cache_total_summary">%1$s MB (%2$s פריטים)</string>
+  <string name="morphe_music_lyrics_cache_confirm_lyrics">מחק %1$s MB (%2$s שירים) של מילים שנשמרו במכשיר זה?</string>
+  <string name="morphe_music_lyrics_cache_confirm_translation">למחוק %1$s MB (%2$s תרגומים) של תרגומים שמורים במכשיר זה?</string>
+  <string name="morphe_music_lyrics_cache_confirm_transliteration">למחוק %1$s MB (%2$s תעתיקים) של תעתיקים שמורים במכשיר זה?</string>
+  <string name="morphe_music_lyrics_cache_confirm_ai_section">למחוק %1$s MB (%2$s סטים של מקטעים) של תוויות מקטעים מ-AI שמורות במכשיר זה?</string>
+  <string name="morphe_music_lyrics_cache_confirm_offset">למחוק %2$s היסטים של רצועות ששומרו במכשיר זה?</string>
   <string name="morphe_music_lyrics_cache_offsets_cleared">ההיסטים הזמניים נוקו</string>
-  <string name="morphe_music_lyrics_cache_confirm_all">מחק %1$s MB (%2$d פריטים) של כל נתוני מילות השירים השמורים במכשיר זה?</string>
+  <string name="morphe_music_lyrics_cache_confirm_all">למחוק %1$s MB (%2$s פריטים) של כל נתוני המילים השמורים במכשיר זה?</string>
   <string name="morphe_music_token_dialog_get_token">קבל טוקן</string>
   <string name="morphe_music_apple_music_token_title">אסימון משתמש מדיה של Apple Music</string>
   <string name="morphe_music_apple_music_token_dialog_instruction">"הדבק את עוגיית ה-media-user-token מאתר music.apple.com
@@ -646,6 +675,7 @@ Second \"item\" text"</string>
 3. העתק את הערך של \"sp_dc\""</string>
   <string name="morphe_music_spotify_token_toast_saved">Spotify: sp_dc נשמר</string>
   <string name="morphe_music_spotify_token_toast_cleared">Spotify: sp_dc נוקה</string>
+  <string name="morphe_music_spotify_token_toast_rejected">Spotify: sp_dc כבר לא עובד. הדבק אסימון חדש בהגדרות</string>
   <string name="morphe_music_spotify_token_toast_invalid">Spotify: sp_dc לא תקין - אנא בדוק ונסה שוב</string>
   <string name="morphe_music_apple_token_optional_hint">טוקן Apple Music הוא אופציונלי. בלעדיו, Lyrically ישמש כגיבוי</string>
   <string name="morphe_music_deezer_arl_title">Deezer ARL</string>
@@ -790,7 +820,7 @@ Second \"item\" text"</string>
   <string name="morphe_music_lyrics_share_back">חזרה לבחירת מילים</string>
   <string name="morphe_music_lyrics_share_loading_photo">טוען תמונה...</string>
   <string name="morphe_music_lyrics_share_preparing">יוצר כרטיס...</string>
-  <string name="morphe_music_lyrics_share_color_swatch">דגימת צבע %d</string>
+  <string name="morphe_music_lyrics_share_color_swatch">דגימת צבע %s</string>
   <string name="morphe_music_lyrics_share_unknown_track">רצועה לא ידועה</string>
   <string name="morphe_music_lyrics_local_romanization_dict_unidict">תווים סיניים וקנטונזיים (UniDict, ~8 MB)</string>
   <string name="morphe_music_lyrics_local_romanization_dict_chinese">מילים סיניות (pinyin-pro, ~17 MB)</string>
@@ -924,6 +954,7 @@ Second \"item\" text"</string>
   <string name="morphe_music_lyrics_romanize_failed">לא ניתן היה לבצע רומניזציה למילות השיר</string>
   <string name="morphe_music_lyrics_romanize_language_none">אין</string>
   <string name="morphe_music_lyrics_ruby_language_title">Ruby Target</string>
+  <string name="morphe_music_lyrics_ruby_language_ai_hint">בחר איזו שפה תקבל פוריגנה או מדריכי הגייה מעל התווים</string>
   <string name="morphe_music_lyrics_romanize_only">רומניזציה בלבד</string>
   <string name="morphe_music_lyrics_dual_only">מצב דואלי</string>
   <string name="morphe_music_lyrics_copied">הועתק ללוח הגזירים</string>
@@ -1037,6 +1068,7 @@ Second \"item\" text"</string>
   <string name="morphe_music_crossfade_setup_dialog_title">הגדר מעבר הדרגתי</string>
   <string name="morphe_music_crossfade_setup_unavailable_message">Crossfade דורש את הפאץ\' \'Spoof video streams\'. בצע פאץ\' לאפליקציה שוב כאשר הוא כלול.</string>
   <string name="morphe_music_discord_rpc_screen_title">Discord Rich Presence</string>
+  <string name="morphe_music_discord_rpc_screen_ai_hint">מציג את השיר שאתה מאזין לו בסטטוס פרופיל המשתמש שלך ב-Discord</string>
   <string name="morphe_music_discord_rpc_about_summary">"Discord Rich Presence מציג את הרצועה המנוגנת בפרופיל ה-Discord שלך
 
 אם אפליקציית Discord מותקנת במכשיר זה, היא תציג את הרצועה בחשבון שאליו היא מחוברת. אחרת, התחבר עם חשבון ה-Discord שלך
@@ -1090,16 +1122,21 @@ Second \"item\" text"</string>
   <string name="morphe_music_audio_video_switch_queue_failed">לא ניתן היה להחליף גרסאות בתור הנוכחי</string>
   <!-- video.audio.loudness.smartLoudnessPatch -->
   <string name="morphe_music_smart_loudness_title">בקרת עוצמה חכמה</string>
+  <string name="morphe_music_smart_loudness_ai_hint">מנרמל את עוצמת השמע של הרצועות בין שירים שקטים לרועשים מהתפריט של הנגן</string>
   <string name="morphe_music_smart_loudness_summary">מוסיפה בקרת עוצמה חכמה לתפריט הנגן כדי לשנות את יעד העוצמה. אין לכך השפעה בעת הזרמה לרמקול Sonos או כאשר נרמול העוצמה כבוי</string>
-  <!-- LKFS is a unit of loudness. %1$d is a negative number. -->
-  <string name="morphe_music_smart_loudness_target_value">%1$d LKFS</string>
+  <!-- LKFS is a unit of loudness. %s is a negative number. -->
+  <string name="morphe_music_smart_loudness_target_value">%s LKFS</string>
   <string name="morphe_music_smart_loudness_target_title">יעד עוצמה</string>
   <string name="morphe_music_smart_loudness_max_gain">הגברה מקסימלית</string>
-  <string name="morphe_music_smart_loudness_gain_value">+%1$d dB</string>
-  <string name="morphe_music_smart_loudness_gain_warning">הגברה מעל +3 dB עלולה לגרום לעיוות. ההגברה המקסימלית הנוכחית היא +%1$d dB</string>
+  <string name="morphe_music_smart_loudness_gain_value">+%s dB</string>
+  <string name="morphe_music_smart_loudness_gain_warning">הגברה מעל +3 dB עלולה לגרום לעיוות. ההגברה המקסימלית הנוכחית היא +%s dB</string>
   <string name="morphe_music_smart_loudness_auto_limit">הפחתת עיוות באופן אוטומטי</string>
   <string name="morphe_music_smart_loudness_auto_limit_summary">מגבילה את ההגברה ל-+2 dB. הגברה גבוהה יותר ללא אפשרות זו דורשת אישור</string>
-  <string name="morphe_music_smart_loudness_confirm_gain">להגביר רצועות שקטות עד +%1$d dB? חלקים רועשים נדחסים ו-Crossfade מגביל רצועות חופפות, אך הסאונד עדיין עלול להיקטע ולהיעוות.</string>
+  <string name="morphe_music_smart_loudness_confirm_gain">הגבר רצועות שקטות עד +%s dB? חלקים רועשים נדחסים ו-Crossfade מגביל רצועות חופפות, אך האודיו עדיין עלול להגיע לקליפינג ולעוות.</string>
+  <string name="morphe_music_smart_loudness_song_boost">הגברת עוצמת השיר</string>
+  <string name="morphe_music_smart_loudness_song_boost_summary">מעלה את עוצמת השמע של כל השירים, עד פי שניים מהאמפליטודה (+6 dB). חלקים רועשים נדחסים</string>
+  <string name="morphe_music_smart_loudness_song_boost_confirm">הגבר את כל השירים ב-%s%%? חלקים רועשים נדחסים, אך האודיו עדיין עלול לעוות. עוצמת שמע גבוהה עלולה לפגוע בשמיעה שלך, ברמקולים ובאוזניות.</string>
+  <string name="morphe_music_smart_loudness_confirm_gain">להגביר רצועות שקטות עד +%1$s dB? חלקים רעשים נדחסים ו-Crossfade מגביל רצועות חופפות, אך הסאונד עדיין עלול להיחתך ולהישמע מעוות.</string>
   <!-- interaction.downloads.smartDownloadsPatch -->
   <string name="morphe_music_smart_downloads_screen_title">הורדות חכמות</string>
   <string name="morphe_music_smart_downloads_screen_summary">הורד באופן אוטומטי את השירים שאתה משמיע לעיתים קרובות</string>
@@ -1239,4 +1276,58 @@ Second \"item\" text"</string>
   <string name="morphe_music_smart_downloads_confirm_clear_msg">שירים נעוצים ומוגנים יישמרו.</string>
   <string name="morphe_music_smart_downloads_clear_btn">הסר</string>
   <string name="morphe_music_smart_downloads_cleared_toast">השירים הוסרו</string>
+  <!-- misc.assistant.settingsAssistantPatch -->
+  <string name="morphe_settings_assistant_hint">לדוגמה: הסתר את כפתור השדרוג, הצג מילים, דלג על קטעים ממומנים</string>
+  <string name="morphe_settings_assistant_offtopic_note">אני מוצא רק הגדרות להתאמה אישית ושינוי של אפליקציית YouTube Music. נסה משהו כמו \"הסתר את כפתור השדרוג\" או \"הצג מילים\".</string>
+  <string name="morphe_music_builtin_restricted_mode_title">מצב מוגבל</string>
+  <string name="morphe_music_builtin_restricted_mode_path">הגדרות &gt; כללי &gt; מצב מוגבל</string>
+  <string name="morphe_music_builtin_restricted_mode_does">מסתיר שירים וסרטונים שעשויים להיות בעלי תוכן למבוגרים.</string>
+  <string name="morphe_music_builtin_captions_title">כתוביות</string>
+  <string name="morphe_music_builtin_captions_path">הגדרות &gt; כללי &gt; כתוביות</string>
+  <string name="morphe_music_builtin_captions_does">מגדיר העדפות לכתוביות.</string>
+  <string name="morphe_music_builtin_equalizer_title">אקוולייזר</string>
+  <string name="morphe_music_builtin_equalizer_path">הגדרות &gt; ניגון &gt; אקוולייזר</string>
+  <string name="morphe_music_builtin_equalizer_does">מכוונן את הסאונד, כמו בס וטרבל.</string>
+  <string name="morphe_music_builtin_autoplay_title">ניגון אוטומטי</string>
+  <string name="morphe_music_builtin_autoplay_path">הגדרות &gt; ניגון &gt; ניגון אוטומטי</string>
+  <string name="morphe_music_builtin_autoplay_does">מוסיף שירים דומים כאשר תור הניגון מסתיים.</string>
+  <string name="morphe_music_builtin_external_devices_title">אפשר למכשירים חיצוניים להתחיל את הניגון</string>
+  <string name="morphe_music_builtin_external_devices_path">הגדרות &gt; ניגון &gt; אפשר למכשירים חיצוניים להתחיל את הניגון</string>
+  <string name="morphe_music_builtin_external_devices_does">מאפשר לבלוטות\' של הרכב או לאוזניות להתחיל את המוזיקה.</string>
+  <string name="morphe_music_builtin_double_tap_seek_title">הקשה כפולה כדי לדלג</string>
+  <string name="morphe_music_builtin_double_tap_seek_path">הגדרות &gt; ניגון &gt; הקשה כפולה כדי לדלג</string>
+  <string name="morphe_music_builtin_double_tap_seek_does">קובע כמה שניות תדלג הקשה כפולה.</string>
+  <string name="morphe_music_builtin_audio_quality_mobile_title">איכות שמע ברשת סלולרית</string>
+  <string name="morphe_music_builtin_audio_quality_mobile_path">הגדרות &gt; חיסכון בנתונים &gt; איכות שמע ברשת סלולרית</string>
+  <string name="morphe_music_builtin_audio_quality_mobile_does">קובע את איכות הסטרימינג בנתונים סלולריים.</string>
+  <string name="morphe_music_builtin_audio_quality_wifi_title">איכות שמע ב-Wi-Fi</string>
+  <string name="morphe_music_builtin_audio_quality_wifi_path">הגדרות &gt; חיסכון בנתונים &gt; איכות שמע ב-Wi-Fi</string>
+  <string name="morphe_music_builtin_audio_quality_wifi_does">קובע את איכות ההזרמה ב-Wi-Fi.</string>
+  <string name="morphe_music_builtin_limit_mobile_data_title">הגבלת שימוש בנתונים סלולריים</string>
+  <string name="morphe_music_builtin_limit_mobile_data_path">הגדרות &gt; חיסכון בנתונים &gt; הגבלת שימוש בנתונים סלולריים</string>
+  <string name="morphe_music_builtin_limit_mobile_data_does">מזרים וידאו ב-HD רק ב-Wi-Fi.</string>
+  <string name="morphe_music_builtin_no_music_videos_title">אל תנגן סרטוני מוזיקה</string>
+  <string name="morphe_music_builtin_no_music_videos_path">הגדרות &gt; חיסכון בנתונים &gt; אל תנגן סרטוני מוזיקה</string>
+  <string name="morphe_music_builtin_no_music_videos_does">מנגן גרסאות שמע בלבד במקום סרטוני מוזיקה.</string>
+  <string name="morphe_music_builtin_no_podcast_videos_title">אל תנגן סרטוני פודקאסט</string>
+  <string name="morphe_music_builtin_no_podcast_videos_path">הגדרות &gt; חיסכון בנתונים &gt; אל תנגן סרטוני פודקאסט</string>
+  <string name="morphe_music_builtin_no_podcast_videos_does">מנגן פרקי פודקאסטים כסאונד בלבד.</string>
+  <string name="morphe_music_builtin_device_files_title">הצג קבצי מכשיר</string>
+  <string name="morphe_music_builtin_device_files_path">הגדרות &gt; הורדות &amp; אחסון &gt; הצג קבצי מכשיר</string>
+  <string name="morphe_music_builtin_device_files_does">מציג קבצי שמע השמורים בטלפון שלך.</string>
+  <string name="morphe_music_builtin_download_wifi_title">הורדה דרך Wi-Fi בלבד</string>
+  <string name="morphe_music_builtin_download_wifi_path">הגדרות &gt; הורדות &amp; אחסון &gt; הורדה דרך Wi-Fi בלבד</string>
+  <string name="morphe_music_builtin_download_wifi_does">מוריד רק ב-Wi-Fi.</string>
+  <string name="morphe_music_builtin_download_quality_title">איכות הורדה</string>
+  <string name="morphe_music_builtin_download_quality_path">הגדרות &gt; הורדות &amp; אחסון &gt; איכות שמע / איכות וידאו</string>
+  <string name="morphe_music_builtin_download_quality_does">קובע את איכות ההורדות.</string>
+  <string name="morphe_music_builtin_smart_downloads_title">הורדות חכמות</string>
+  <string name="morphe_music_builtin_smart_downloads_path">הגדרות &gt; הורדות &amp; אחסון &gt; הורדות חכמות</string>
+  <string name="morphe_music_builtin_smart_downloads_does">מוריד באופן אוטומטי שירים שהופעלו לאחרונה.</string>
+  <string name="morphe_music_builtin_notifications_title">התראות</string>
+  <string name="morphe_music_builtin_notifications_path">הגדרות &gt; התראות</string>
+  <string name="morphe_music_builtin_notifications_does">בוחר אילו התראות YouTube Music ישלח לך.</string>
+  <string name="morphe_music_builtin_history_title">היסטוריית צפייה וחיפוש</string>
+  <string name="morphe_music_builtin_history_path">הגדרות &gt; פרטיות &amp; נתונים &gt; השהיית היסטוריית צפייה / השהיית היסטוריית חיפוש</string>
+  <string name="morphe_music_builtin_history_does">משהה את היסטוריית הצפייה או החיפוש שלך.</string>
 </resources>

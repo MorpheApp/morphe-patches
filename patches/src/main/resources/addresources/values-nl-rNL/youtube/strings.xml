@@ -16,6 +16,10 @@
         <string name="summary_key">"First 'item' text
 Second \"item\" text"</string>
 
+    Optional <setting key>_ai_hint strings are only read by the AI settings search and are never
+    shown in the app. Use them to describe what a setting does, or the problem it fixes, in
+    everyday words that are not already in the title or summary.
+
 -->
 <resources>
   <!-- ad.hideAdsPatch -->
@@ -684,7 +688,8 @@ Om toegang te krijgen tot Instellingen, schakel de Instellingen-knop in via Navi
   <string name="morphe_community_captions_title">Community-ondertitels inschakelen</string>
   <string name="morphe_community_captions_summary">Verzend de huidige YouTube-video-ID naar NekoCap om openbare ondertitels te vinden. De inhoud van de ondertitels wordt alleen opgehaald wanneer u een track kiest.</string>
   <string name="morphe_community_captions_provider">NekoCap</string>
-  <string name="morphe_community_captions_track">%1$s · %2$s\n%3$s · %4$d likes</string>
+  <string name="morphe_community_captions_track">"%1$s · %2$s
+%3$s · %4$s likes"</string>
   <string name="morphe_community_captions_unknown_author">Onbekende vertaler</string>
   <string name="morphe_community_captions_verified">Geverifieerd</string>
   <string name="morphe_community_captions_unverified">Niet geverifieerd</string>
@@ -864,31 +869,18 @@ Er moet een transcript beschikbaar zijn. SRT en WebVTT maken gebruik van de besc
   <string name="morphe_caption_language_order_empty">YouTube kiest de taal</string>
   <string name="morphe_caption_favorites_title">Favoriete talen</string>
   <string name="morphe_caption_favorites_empty">Geen favoriete talen</string>
-  <string name="morphe_caption_language_add">Taal toevoegen</string>
-  <string name="morphe_caption_language_up">Omhoog verplaatsen</string>
-  <string name="morphe_caption_language_down">Omlaag verplaatsen</string>
-  <string name="morphe_caption_language_remove">Verwijderen</string>
   <string name="morphe_caption_language_separator">", "</string>
   <string name="morphe_caption_translation_menu_title">Menu voor automatische vertaling</string>
   <string name="morphe_caption_translation_menu_summary">Favorieten, recente talen en aanvullende talen</string>
-  <string name="morphe_caption_translation_menu_options">Menu-opties</string>
   <string name="morphe_caption_translation_menu_recent">Toon recente talen</string>
   <string name="morphe_caption_translation_menu_additional">Toon meer talen</string>
-  <string name="morphe_caption_favorites_add">Favoriet toevoegen</string>
   <string name="morphe_caption_language_search">Zoek talen</string>
   <string name="morphe_caption_language_app">App-taal</string>
   <string name="morphe_caption_language_selected">Geselecteerde talen</string>
   <string name="morphe_caption_language_no_matches">Geen overeenkomende talen</string>
-  <string name="morphe_caption_language_drag">Sleep %s om de volgorde te wijzigen</string>
-  <string name="morphe_caption_language_action">%1$s: %2$s</string>
   <string name="morphe_caption_language_priority_hint">Je eerste beschikbare taal wordt gebruikt.</string>
   <string name="morphe_caption_language_available">Beschikbare talen</string>
-  <string name="morphe_caption_language_limit">Maximaal %d talen. Verwijder er één om een andere toe te voegen.</string>
-  <string name="morphe_caption_language_modes">Talenmodi</string>
-  <string name="morphe_caption_language_priority_row">Prioriteit %1$d, %2$s</string>
-  <string name="morphe_caption_language_unsaved_title">Niet-opgeslagen wijzigingen</string>
-  <string name="morphe_caption_language_unsaved_message">Teruggaan zonder je taalvoorkeuren op te slaan?</string>
-  <string name="morphe_caption_language_discard">Wijzigingen negeren</string>
+  <string name="morphe_caption_language_limit">Maximaal %s talen. Verwijder er een om een andere toe te voegen.</string>
   <string name="morphe_caption_menu_favorites_summary">Favorieten: %s</string>
   <string name="morphe_caption_menu_recent_enabled">Recente talen aan</string>
   <string name="morphe_caption_menu_additional_enabled">Meer talen aan</string>
@@ -901,7 +893,6 @@ Er moet een transcript beschikbaar zijn. SRT en WebVTT maken gebruik van de besc
   <string name="morphe_secondary_caption_language_summary">Schakel na het kiezen van een taal tweetalige ondertiteling in het menu Ondertiteling van de speler in. Geüploade tracks behouden hun timing en stijlen. Als een externe service ondertiteling vertaalt, stuurt de app de tekst van de ondertiteling naar die service.</string>
   <string name="morphe_stable_caption_blocks_title">Stabiele bijschriftblokken</string>
   <string name="morphe_stable_caption_blocks_summary">Toon automatische ondertiteling als volledige blokken</string>
-  <string name="morphe_caption_secondary_picker_hint">Kies de tweede taal voor ondertiteling. Open tijdens het afspelen het menu Ondertiteling van de speler en schakel tweetalige ondertiteling in.</string>
   <string name="morphe_caption_secondary_status_preparing">Tweede ondertiteling wordt voorbereid…</string>
   <string name="morphe_caption_secondary_status_unavailable">Tweede ondertiteling is niet beschikbaar</string>
   <string name="morphe_caption_secondary_status_retry">Vertaling van tweede ondertitel is tijdelijk niet beschikbaar</string>
@@ -1096,6 +1087,8 @@ Auto-indeling
   <string name="morphe_enhanced_ambient_mode_smoothing_summary">Hoe lang het licht erover doet om de video te volgen. Met 0 volgt het de video nauwgezet</string>
   <string name="morphe_enhanced_ambient_mode_strength_title">Lichtsterkte</string>
   <string name="morphe_enhanced_ambient_mode_strength_summary">Hoe sterk het licht is op de horlogepagina en de zwarte balken</string>
+  <string name="morphe_shorts_ambient_mode_title">Sfeervolle modus voor Shorts</string>
+  <string name="morphe_shorts_ambient_mode_summary">Vult de donkere gebieden rond Shorts met een zachte gloed in de kleuren van de video</string>
   <!-- layout.hide.autoplaypreview.hideAutoplayPreviewPatch -->
   <string name="morphe_hide_autoplay_preview_title">Verberg voorbeeld autoplay</string>
   <string name="morphe_hide_autoplay_preview_summary">Verbergt het preview-venster van de volgende video in volledige schermmodus voordat het automatisch afspelen begint</string>
@@ -1129,6 +1122,7 @@ Instellingen → Weergave (of automatisch afspelen) → Volgende video automatis
   <string name="morphe_hide_channel_watermark_title">Verberg kanaal watermerk</string>
   <string name="morphe_hide_chapters_button_title">Verberg Hoofdstukken-knop</string>
   <string name="morphe_hide_community_posts_title">Community berichten verbergen</string>
+  <string name="morphe_hide_community_posts_screen_summary">Kies waar communityberichten moeten worden verborgen</string>
   <string name="morphe_hide_compact_banner_title">Verberg compacte banners</string>
   <string name="morphe_hide_compact_banner_summary">Verbergt compacte banners en spaties tussen sommige componenten</string>
   <string name="morphe_hide_crowdfunding_box_title">Crowdfunding box verbergen</string>
@@ -1955,13 +1949,13 @@ De lijst wordt gedownload van GitHub en video's worden op uw apparaat gefilterd"
   <string name="morphe_ghost_play_channels_loading_details">Recente video\'s laden…</string>
   <string name="morphe_ghost_play_channels_no_recent_videos">Geen recente video\'s gevonden (tik om opnieuw te proberen)</string>
   <string name="morphe_ghost_play_channels_recent_videos">Recente video\'s</string>
-  <string name="morphe_ghost_play_channels_search_count">%d kanalen gevonden — tik op Toevoegen om auto-ghost in te schakelen</string>
+  <string name="morphe_ghost_play_channels_search_count">%s kanalen gevonden — tik op Toevoegen om auto-ghost in te schakelen</string>
   <string name="morphe_ghost_play_channels_search_error">Zoeken mislukt. Controleer je verbinding en probeer het opnieuw.</string>
   <string name="morphe_ghost_play_channels_search_guide">Voer een kanaalnaam, @handle of YouTube-kanaal-URL in en tik op Zoeken</string>
   <string name="morphe_ghost_play_channels_search_hint">Kanaalnaam, @handle of URL…</string>
   <string name="morphe_ghost_play_channels_search_no_results">Geen kanalen gevonden voor die zoekopdracht</string>
   <string name="morphe_ghost_play_channels_searching">YouTube-kanalen zoeken…</string>
-  <string name="morphe_ghost_play_channels_tab_saved">Toegevoegd (%d)</string>
+  <string name="morphe_ghost_play_channels_tab_saved">Toegevoegd (%s)</string>
   <string name="morphe_ghost_play_channels_tab_search">Zoeken &amp; Toevoegen</string>
   <string name="morphe_ghost_play_enabled_title">Ghost-modus inschakelen</string>
   <string name="morphe_ghost_play_enabled_summary">Hiermee kun je geselecteerde video\'s, Shorts, zoekopdrachten, kanalen of volledige sessies bekijken zonder dat dit invloed heeft op de kijkgeschiedenis of aanbevelingen</string>
@@ -1986,7 +1980,7 @@ De lijst wordt gedownload van GitHub en video's worden op uw apparaat gefilterd"
   <string name="morphe_ghost_play_history_item_removed_toast">Verwijderd uit lokale Ghost-geschiedenis</string>
   <string name="morphe_ghost_play_history_limit_title">Limiet lokale Ghost-geschiedenis</string>
   <string name="morphe_ghost_play_history_limit_summary">Maximaal aantal video\'s dat op het apparaat wordt bewaard (oudste vermeldingen worden automatisch verwijderd)</string>
-  <string name="morphe_ghost_play_history_limit_summary_active">%1$s · %2$d video\'s opgeslagen (%3$s)</string>
+  <string name="morphe_ghost_play_history_limit_summary_active">%1$s · %2$s video\'s opgeslagen (%3$s)</string>
   <string name="morphe_ghost_play_history_limit_summary_empty">%1$s · Geen video\'s opgeslagen</string>
   <string name="morphe_ghost_play_history_limit_100">100 video\'s</string>
   <string name="morphe_ghost_play_history_limit_500">500 video\'s</string>
@@ -1994,27 +1988,27 @@ De lijst wordt gedownload van GitHub en video's worden op uw apparaat gefilterd"
   <string name="morphe_ghost_play_history_limit_unlimited">Onbeperkt</string>
   <string name="morphe_ghost_play_history_no_match">Geen overeenkomende video\'s in lokale Ghost-geschiedenis</string>
   <string name="morphe_ghost_play_history_search_hint">Filter op videotitel of kanaal…</string>
-  <string name="morphe_ghost_play_history_subtitle_size">%d video\'s (%s) · tik om te hervatten in Ghost-modus, houd vast om te verwijderen</string>
+  <string name="morphe_ghost_play_history_subtitle_size">%s video\'s (%s) · tik om te hervatten in Ghost-modus, houd ingedrukt om te verwijderen</string>
   <string name="morphe_ghost_play_local_history_title">Lokale Ghost-geschiedenis bewaren</string>
   <string name="morphe_ghost_play_local_history_summary">Onthoudt Ghost-modus video\'s en afspeelposities alleen op dit apparaat (worden nooit naar YouTube verzonden)</string>
   <string name="morphe_ghost_play_manage_channels_title">Auto-ghost kanalen</string>
   <string name="morphe_ghost_play_manage_channels_summary">Zoek, voeg toe, inspecteer en beheer kanalen die altijd in Ghost-modus worden afgespeeld</string>
-  <string name="morphe_ghost_play_manage_channels_summary_count">%d kanalen geconfigureerd — tik om te zoeken, te inspecteren of te verwijderen</string>
+  <string name="morphe_ghost_play_manage_channels_summary_count">%s kanalen geconfigureerd — tik om te zoeken, te inspecteren of te verwijderen</string>
   <string name="morphe_ghost_play_mode_active_title">Ghost-modus actief</string>
   <string name="morphe_ghost_play_mode_active_summary">Wanneer AAN, wordt elke video die je normaal gesproken opent vanuit feeds, gerelateerde video\'s of zoeken afgespeeld in Ghost-modus zonder het menu met drie puntjes te gebruiken, en worden zoekopdrachten niet opgeslagen in de zoekgeschiedenis</string>
   <string name="morphe_ghost_play_persist_mode_title">Onthoud Ghost-modus na herstarts</string>
   <string name="morphe_ghost_play_persist_mode_summary">Houdt Ghost-modus AAN, zelfs na het sluiten en opnieuw openen van YouTube</string>
   <string name="morphe_ghost_play_player_button_title">Knop voor Ghost-modus weergeven</string>
   <string name="morphe_ghost_play_player_button_summary">Toont een schakelknop voor Ghost-modus in de videospeler (houd lang ingedrukt voor snelle bediening)</string>
-  <string name="morphe_ghost_play_quick_channel_count">%d kanalen geconfigureerd</string>
-  <string name="morphe_ghost_play_quick_channel_manage_btn">Lijst (%d)</string>
+  <string name="morphe_ghost_play_quick_channel_count">%s kanalen geconfigureerd</string>
+  <string name="morphe_ghost_play_quick_channel_manage_btn">Lijst (%s)</string>
   <string name="morphe_ghost_play_quick_channel_state_off">Auto-ghost UIT voor dit kanaal</string>
   <string name="morphe_ghost_play_quick_channel_state_on">Auto-ghost AAN voor dit kanaal</string>
   <string name="morphe_ghost_play_quick_power_hint">Tik om Ghost-modus in of uit te schakelen</string>
   <string name="morphe_ghost_play_quick_timer_title">Ghost-modus met timer</string>
   <string name="morphe_ghost_play_quick_timer_cancel_keep_on">Timer wissen (AAN houden)</string>
   <string name="morphe_ghost_play_quick_timer_change">Tijd wijzigen</string>
-  <string name="morphe_ghost_play_quick_timer_running">Timer actief · nog %d min</string>
+  <string name="morphe_ghost_play_quick_timer_running">Timer actief · %s min over</string>
   <string name="morphe_ghost_play_quick_timer_running_sub">Keert automatisch terug naar de normale modus wanneer voltooid</string>
   <string name="morphe_ghost_play_quick_timer_sub">Tik om de duur te kiezen</string>
   <string name="morphe_ghost_play_session_off_toast">Ghost-modus UIT — terug naar normale weergave</string>
@@ -2024,16 +2018,16 @@ De lijst wordt gedownload van GitHub en video's worden op uw apparaat gefilterd"
   <string name="morphe_ghost_play_timer_cancelled_keep_on_toast">Timer gewist — Ghost-modus blijft AAN</string>
   <string name="morphe_ghost_play_timer_custom_hint">Aangepaste minuten (1–720)…</string>
   <string name="morphe_ghost_play_timer_invalid_toast">Voer een duur in tussen 1 en 720 minuten</string>
-  <string name="morphe_ghost_play_timer_set_toast">Ghost-modus actief voor %d minuten</string>
+  <string name="morphe_ghost_play_timer_set_toast">Ghost-modus actief voor %s minuten</string>
   <string name="morphe_ghost_play_toolbar_button_title">Schakelaar voor Ghost-modus tonen in bovenbalk</string>
   <string name="morphe_ghost_play_toolbar_button_summary">Plaatst een compacte schakelaar voor Ghost-modus naast de pictogrammen in de bovenbalk (tik om te wisselen, houd lang ingedrukt voor snelle bediening)</string>
-  <string name="morphe_ghost_play_toolbar_timed_badge">%dm</string>
+  <string name="morphe_ghost_play_toolbar_timed_badge">%sm</string>
   <string name="morphe_ghost_play_video_active_toast">Ghost-modus actief — geschiedenis en aanbevelingen zijn beschermd</string>
   <string name="morphe_ghost_play_video_off_toast">Ghost-modus UIT voor deze video</string>
   <string name="morphe_ghost_play_view_history_title">Open lokale Ghost-geschiedenis</string>
   <string name="morphe_ghost_play_view_history_summary">Bekijk, zoek, hervat in Ghost-modus of wis je geschiedenis op het apparaat</string>
   <string name="morphe_ghost_play_view_history_summary_empty">Nog geen video\'s opgenomen (alleen op dit apparaat opgeslagen)</string>
-  <string name="morphe_ghost_play_view_history_summary_count">%1$d video\'s opgeslagen op apparaat (%2$s) — tik om te bekijken of te hervatten</string>
+  <string name="morphe_ghost_play_view_history_summary_count">%1$s video\'s op apparaat opgeslagen (%2$s) — tik om te bekijken of te hervatten</string>
   <!-- misc.settings.settingsPatch -->
   <string name="morphe_native_snackbar_title">Berichten in de YouTube-snackbar weergeven</string>
   <string name="morphe_native_snackbar_summary">Morphe-berichten, zoals de bevestiging van een spelerknop, worden in de YouTube-snackbar getoond in plaats van een pop-up</string>
@@ -2451,4 +2445,8 @@ Tik hier om OpenRouter.ai te openen"</string>
   <string name="morphe_export_transcript_saved">Transcript opgeslagen</string>
   <string name="morphe_export_transcript_error">Transcript kon niet worden opgeslagen</string>
   <string name="morphe_captions_about_community_ass_summary">ASS/SSA-communitysporen gebruiken libass voor aangepaste stijlen en animaties. De lay-out volgt het script in plaats van de normale weergavebediening. Ontbrekende lettertypen kunnen het resultaat beïnvloeden. Als de native bibliotheken niet kunnen worden geladen, zoals bij sommige root-installaties, worden deze sporen niet vermeld.</string>
+  <!-- misc.assistant.settingsAssistantPatch -->
+  <string name="morphe_youtube_builtin_appearance_title">Uiterlijk</string>
+  <string name="morphe_youtube_builtin_app_language_title">App-taal</string>
+  <string name="morphe_youtube_builtin_notifications_title">Meldingen</string>
 </resources>

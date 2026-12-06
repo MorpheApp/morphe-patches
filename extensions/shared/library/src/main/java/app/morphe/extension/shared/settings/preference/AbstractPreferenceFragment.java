@@ -94,6 +94,7 @@ import app.morphe.extension.shared.settings.preference.about.MorpheAboutPreferen
 import app.morphe.extension.shared.theme.ThemeUtils;
 import app.morphe.extension.shared.ui.CustomDialog;
 import app.morphe.extension.shared.ui.Dim;
+import app.morphe.extension.shared.ui.LanguageDirection;
 
 @SuppressWarnings({"unused", "deprecation"})
 public abstract class AbstractPreferenceFragment extends PreferenceFragment {
@@ -1037,6 +1038,7 @@ public abstract class AbstractPreferenceFragment extends PreferenceFragment {
     public View onCreateView(LayoutInflater inflater, ViewGroup container, Bundle savedInstanceState) {
         DebouncedListView listView = new DebouncedListView(getActivity());
         listView.setOnItemLongClickListener(this::onPreferenceLongClick);
+        LanguageDirection.apply(listView);
         return listView;
     }
 

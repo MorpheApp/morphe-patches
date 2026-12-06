@@ -16,6 +16,10 @@
         <string name="summary_key">"First 'item' text
 Second \"item\" text"</string>
 
+    Optional <setting key>_ai_hint strings are only read by the AI settings search and are never
+    shown in the app. Use them to describe what a setting does, or the problem it fixes, in
+    everyday words that are not already in the title or summary.
+
 -->
 <resources>
   <!-- misc.androidauto.androidAutoPatch -->
@@ -28,6 +32,7 @@ Second \"item\" text"</string>
   <!-- app.morphe.patches.music.interaction.jam -->
   <string name="morphe_music_jam_update_host_controls">อัปเดตแพตช์ Jam ของโฮสต์ให้ใช้การหยุดชั่วคราวและเล่นต่อ</string>
   <string name="morphe_music_jam_probe_title">การแชร์คิว Jam</string>
+  <string name="morphe_music_jam_probe_ai_hint">ฟังร่วมกับเพื่อนบนอุปกรณ์ที่อยู่ใกล้เคียงและแชร์เพลย์ลิสต์การเล่นเพลงหนึ่งเดียวผ่าน Wi-Fi</string>
   <string name="morphe_music_jam_probe_summary">สร้างหรือเข้าร่วม Jam ที่อยู่ใกล้เคียงและแก้ไขคิวผ่าน Jam Layer</string>
   <string name="morphe_music_jam_enabled_title">เปิดใช้การแชร์คิว Jam</string>
   <string name="morphe_music_jam_enabled_summary">เปิดใช้งานการผสานรวม Jam หลังจากรีสตาร์ท YouTube Music</string>
@@ -162,14 +167,18 @@ Second \"item\" text"</string>
   <string name="morphe_music_hide_podcast_episode_download_button_summary">ซ่อนปุ่มดาวน์โหลดในรายการพอดแคสต์</string>
   <string name="morphe_music_hide_explore_shelf_title">ซ่อนชั้นวาง \'สำรวจ\'</string>
   <string name="morphe_music_hide_filter_bar_title">ซ่อนแถบตัวกรอง</string>
+  <string name="morphe_music_hide_filter_bar_ai_hint">นำแถวของชิปอารมณ์และกิจกรรมที่ด้านบนของฟีดหน้าแรกออก</string>
   <string name="morphe_music_hide_grid_shelves_title">ซ่อนชั้นวางกริด</string>
+  <string name="morphe_music_hide_grid_shelves_ai_hint">นำส่วนการ์ดแบบหลายคอลัมน์ออกจากฟีดหน้าแรกและฟีดเรียกดู</string>
   <string name="morphe_music_hide_new_button_title">ซ่อนปุ่มใหม่</string>
   <string name="morphe_music_hide_new_button_summary">ซ่อนปุ่ม New ในแท็บ Library</string>
   <string name="morphe_music_hide_list_shelves_title">ซ่อนชั้นวางรายการ</string>
+  <string name="morphe_music_hide_list_shelves_ai_hint">นำแถวเพลงและเพลย์ลิสต์แนวตั้งออกจากฟีดหน้าแรกและฟีดเรียกดู</string>
   <string name="morphe_music_hide_lyrics_panel_category_title">แผงเนื้อเพลง</string>
   <string name="morphe_music_hide_new_from_shelf_title">ซ่อนชั้นวาง \'ใหม่จาก\'</string>
   <string name="morphe_music_hide_playlist_shelves_title">ซ่อนชั้นวางเพลย์ลิสต์</string>
   <string name="morphe_music_hide_speed_dial_shelf_title">ซ่อนชั้นวาง \'โทรด่วน\'</string>
+  <string name="morphe_music_hide_speed_dial_shelf_ai_hint">นำตารางเลือกด่วนของเพลงและศิลปินที่ชื่นชอบที่ด้านบนของหน้าแรกออก</string>
   <string name="morphe_music_hide_you_may_also_like_section_title">ซ่อนส่วน \'คุณอาจจะชอบสิ่งนี้ด้วย\'</string>
   <string name="morphe_music_hide_your_downloads_shelf_title">ซ่อนชั้นวาง \'ดาวน์โหลดของคุณ\'</string>
   <string name="morphe_music_hide_audio_video_toggle_title">ซ่อนแถบสลับเสียง / วิดีโอ</string>
@@ -336,6 +345,7 @@ Second \"item\" text"</string>
   <!-- flyoutmenu.components.hideFlyoutMenuComponentsPatch -->
   <string name="morphe_music_hide_flyout_menu_components_screen_summary">เลือกส่วนประกอบที่จะแสดงในเมนูแบบเลื่อนออกของเครื่องเล่นและคิว</string>
   <string name="morphe_music_hide_flyout_menu_3_column_component_title">ซ่อนส่วนประกอบ 3 คอลัมน์</string>
+  <string name="morphe_music_hide_flyout_menu_3_column_component_ai_hint">นำแถวบนที่มีสามปุ่มออกในแผ่นตัวเลือกเพลงแบบสามจุด</string>
   <string name="morphe_music_hide_flyout_menu_taste_match_title">ซ่อนเมนู \'การจับคู่รสนิยม\' </string>
   <string name="morphe_music_hide_flyout_menu_add_to_listen_later_title">ซ่อนเมนู \'เพิ่มลงในเพลย์ลิสต์ \'ฟังภายหลัง\'\'</string>
   <string name="morphe_music_hide_flyout_menu_add_to_queue_title">ซ่อนเมนู \'เพิ่มลงในคิว\' </string>
@@ -394,6 +404,7 @@ Second \"item\" text"</string>
   <string name="morphe_music_hide_navigation_bar_home_button_title">ซ่อนปุ่มหน้าแรก</string>
   <!-- 'Samples' should be translated using the same localized wording YouTube Music displays for the tab. -->
   <string name="morphe_music_hide_navigation_bar_samples_button_title">ซ่อนปุ่มตัวอย่าง</string>
+  <string name="morphe_music_hide_navigation_bar_samples_button_ai_hint">นำแท็บคลิปเพลงสั้นออกจากแถบด้านล่าง</string>
   <!-- 'Explore' should be translated using the same localized wording YouTube Music displays for the tab. -->
   <string name="morphe_music_hide_navigation_bar_explore_button_title">ซ่อนปุ่มสำรวจ</string>
   <!-- 'Library' should be translated using the same localized wording YouTube Music displays for the tab. -->
@@ -434,17 +445,20 @@ Second \"item\" text"</string>
   <string name="morphe_music_navigation_bar_glass_preview_library">คลัง</string>
   <!-- 'Activity' should be translated using the same localized wording YouTube Music displays for the tab. -->
   <string name="morphe_music_hide_activity_button_title">ซ่อนปุ่มกิจกรรม</string>
+  <string name="morphe_music_hide_activity_button_ai_hint">นำไอคอนกระดิ่งแจ้งเตือนออกจากแถบด้านบน</string>
   <!-- 'Ask Music' should be translated using the same localized wording YouTube Music displays for the tab. -->
   <string name="morphe_music_hide_ask_music_button_title">ซ่อนปุ่ม \'ถาม Music\'</string>
   <string name="morphe_music_hide_history_button_title">ซ่อนปุ่มประวัติ</string>
   <string name="morphe_music_hide_voice_search_button_title">ซ่อนปุ่ม \'ค้นหาด้วยเสียง\'</string>
   <string name="morphe_music_hide_sound_search_button_title">ซ่อนปุ่ม \"ค้นหาด้วยเสียง\"</string>
+  <string name="morphe_music_hide_sound_search_button_ai_hint">นำไอคอนรูปคลื่นของการจดจำเพลงออกจากแถบค้นหา</string>
   <!-- interaction.scrobbling.scrobblingPatch -->
   <string name="morphe_music_scrobbling_summary_logged_out">ยังไม่ได้เข้าสู่ระบบ แตะเพื่อตั้งค่า</string>
   <string name="morphe_music_scrobbling_log_out">ออกจากระบบ</string>
   <string name="morphe_music_scrobbling_logged_out_toast">ออกจากระบบแล้ว</string>
   <!-- 'scrobbling' must be kept untranslated -->
   <string name="morphe_music_scrobbling_enabled_title">เปิดใช้งาน scrobbling</string>
+  <string name="morphe_music_scrobbling_enabled_ai_hint">บันทึกเพลงที่คุณเล่นไปยัง Last.fm หรือ ListenBrainz โดยอัตโนมัติ</string>
   <string name="morphe_music_scrobbling_now_playing_title">ส่งสถานะ \'กำลังเล่น\'</string>
   <string name="morphe_music_scrobbling_min_song_duration_title">ระยะเวลาเพลงขั้นต่ำ</string>
   <!-- 'scrobbled' must be kept untranslated -->
@@ -472,6 +486,8 @@ Second \"item\" text"</string>
   <string name="morphe_music_listenbrainz_token_toast_cleared">ล้างโทเค็นแล้ว</string>
   <string name="morphe_music_listenbrainz_token_toast_saved">บันทึกโทเค็นแล้ว</string>
   <string name="morphe_music_listenbrainz_token_toast_invalid_warning">คำเตือน: โทเค็นที่บันทึกไว้ไม่ถูกต้อง!</string>
+  <string name="morphe_music_listenbrainz_api_url_title">URL เซิร์ฟเวอร์</string>
+  <string name="morphe_music_listenbrainz_api_url_summary">ที่อยู่ ListenBrainz API เปลี่ยนค่านี้เพื่อใช้เซิร์ฟเวอร์ที่รองรับ ListenBrainz ซึ่งติดตั้งด้วยตนเอง เช่น Maloja หรือ Koito ตัวอย่าง: https://example.com/apis/listenbrainz</string>
   <string name="morphe_music_lastfm_love_on_like_title">ชอบเพลงที่ถูกใจ</string>
   <string name="morphe_music_lastfm_love_on_like_summary">ชอบเพลงบน Last.fm โดยอัตโนมัติเมื่อคุณชอบบน YouTube Music (และยกเลิกการชอบเมื่อไม่ชอบ)</string>
   <string name="morphe_music_lastfm_token_title">บัญชี Last.fm</string>
@@ -507,6 +523,8 @@ Second \"item\" text"</string>
   <string name="morphe_music_soundproof_skip_ai_artists_title">ข้ามศิลปิน AI</string>
   <string name="morphe_music_soundproof_skip_ai_artists_summary">ข้ามแทร็กที่ศิลปินมีค่าเกณฑ์ AI ตรงตามที่กำหนดด้านล่างโดยอัตโนมัติ</string>
   <string name="morphe_music_soundproof_toast_on_skip_summary">แสดงการแจ้งเตือนเมื่อแทร็กถูกข้ามโดยอัตโนมัติ</string>
+  <string name="morphe_music_soundproof_artist_whitelist_title">รายการศิลปินที่อนุญาต</string>
+  <string name="morphe_music_soundproof_artist_whitelist_summary">แทร็กของศิลปินเหล่านี้จะไม่ถูกข้าม แม้ว่าชุมชนจะรายงานว่าเป็น AI ให้ป้อนชื่อศิลปินโดยคั่นด้วยการขึ้นบรรทัดใหม่</string>
   <string name="morphe_music_soundproof_threshold_title">เกณฑ์การตรวจจับ</string>
   <string name="morphe_music_soundproof_minimum_ai_percent_title">คะแนน AI ขั้นต่ำ</string>
   <string name="morphe_music_soundproof_minimum_ai_percent_summary">ศิลปินจะถูกระบุว่าเป็น AI เมื่อมีสัดส่วนคะแนนที่ระบุว่าเป็น AI อย่างน้อยตามจำนวนนี้</string>
@@ -534,6 +552,7 @@ Second \"item\" text"</string>
   <string name="morphe_music_soundproof_sheet_source">คะแนนโหวตจากชุมชนจากฐานข้อมูล SoundProof</string>
   <string name="morphe_music_soundproof_sheet_vote_human">มนุษย์</string>
   <string name="morphe_music_soundproof_sheet_vote_ai">AI</string>
+  <string name="morphe_music_soundproof_sheet_never_skip_artist">ไม่ต้องข้ามศิลปินนี้</string>
   <string name="morphe_music_soundproof_sheet_voting_locked">ปิดการโหวต: ผู้ดูแลระบบ SoundProof ได้ตรวจสอบศิลปินท่านนี้แล้ว</string>
   <string name="morphe_music_soundproof_sheet_live_failed">ไม่สามารถเชื่อมต่อกับ SoundProof ได้ คะแนนโหวตมาจากฐานข้อมูลรายวัน และไม่สามารถโหวตได้ในขณะนี้</string>
   <string name="morphe_music_soundproof_vote_failed_toast">การโหวต SoundProof ล้มเหลว</string>
@@ -541,9 +560,19 @@ Second \"item\" text"</string>
   <string name="morphe_music_soundproof_about_summary">"ข้อมูลศิลปินมาจาก SoundProof-Dumps (github.com/NuclearBlox/SoundProof-Dumps) ซึ่งจะดาวน์โหลดวันละครั้ง การกดข้ามจะไม่ส่งข้อมูลใดๆ เกี่ยวกับสิ่งที่คุณเล่น การเปิดแผ่นข้อมูล SoundProof จะส่งชื่อศิลปินปัจจุบันไปยังเซิร์ฟเวอร์ SoundProof เพื่อแสดงคะแนนโหวตล่าสุดและเพื่อทำการโหวต เซิร์ฟเวอร์จะแยกแยะผู้โหวตด้วยที่อยู่ IP ดังนั้นคะแนนโหวตของคุณอาจแสดงผลแตกต่างกันในเครือข่ายอื่น
 
 ฐานข้อมูลนี้ได้รับอนุญาตภายใต้ ODC Open Database License (ODbL) รายการจาก Soul Over AI โดย xoundbyte ได้รับอนุญาตภายใต้ CC BY 4.0 ไม่มีความเกี่ยวข้องหรือได้รับการรับรองโดย SoundProof หรือ Soul Over AI"</string>
-  <!-- layout.applemusicartwork.appleMusicArtworkPatch -->
+  <!-- layout.animatedartwork.animatedArtworkPatch -->
+  <string name="morphe_music_animated_artwork_screen_title">ภาพอาร์ตเวิร์กแบบเคลื่อนไหว</string>
+  <string name="morphe_music_animated_artwork_screen_summary">แสดงภาพอาร์ตเวิร์กแบบเคลื่อนไหวของ Spotify และ Apple Music ในเครื่องเล่น</string>
+  <string name="morphe_music_spotify_canvas_title">Spotify Canvas</string>
+  <string name="morphe_music_spotify_canvas_summary">แสดง Spotify Canvas ของเพลงเป็นพื้นหลังของเครื่องเล่น หากเพลงนั้นมี Canvas โดยต้องใช้ Spotify token และชื่อเพลงกับชื่อศิลปินของแต่ละเพลงจะถูกส่งไปยัง Spotify</string>
+  <string name="morphe_music_animated_artwork_spotify_token_title">โทเคน Spotify</string>
+  <string name="morphe_music_animated_artwork_spotify_token_summary">คุกกี้ sp_dc ของ Spotify ซึ่งเนื้อเพลงของ Spotify ใช้โทเค็นเดียวกันนี้</string>
+  <string name="morphe_music_animated_artwork_spotify_token_summary_rejected">Spotify ไม่ยอมรับโทเค็นนี้แล้ว แตะเพื่อวางคุกกี้ sp_dc ใหม่</string>
   <string name="morphe_music_apple_music_artwork_title">ภาพอาร์ตเวิร์กแบบเคลื่อนไหวของ Apple Music</string>
   <string name="morphe_music_apple_music_artwork_summary">แสดงภาพอาร์ตเวิร์กของอัลบั้มแบบเคลื่อนไหวของ Apple Music ในเครื่องเล่น หากอัลบั้มนั้นมีภาพดังกล่าว โดยชื่อเพลง ศิลปิน และอัลบั้มของแต่ละเพลงจะถูกส่งไปยัง Apple Music</string>
+  <string name="morphe_music_animated_artwork_priority_title">อาร์ตเวิร์กที่ต้องการ</string>
+  <string name="morphe_music_animated_artwork_priority_entry_spotify_canvas">Spotify Canvas</string>
+  <string name="morphe_music_animated_artwork_priority_entry_apple_music">Apple Music</string>
   <!-- layout.lyrics.lyricsPatch -->
   <string name="morphe_music_lyrics_device_unavailable">ไม่มีเนื้อเพลงสำหรับไฟล์ในอุปกรณ์นี้</string>
   <string name="morphe_music_lyrics_enabled_title">ใช้เนื้อเพลงของบุคคลที่สาม</string>
@@ -599,33 +628,33 @@ Second \"item\" text"</string>
   <string name="morphe_music_lyrics_cache_loading_summary">กำลังคำนวณขนาดแคช…</string>
   <string name="morphe_music_lyrics_cache_lyrics_category_title">แคชเนื้อเพลง</string>
   <string name="morphe_music_lyrics_cache_clear_lyrics_title">ล้างแคชเนื้อเพลง</string>
-  <string name="morphe_music_lyrics_cache_lyrics_summary">%1$s MB (%2$d เพลง)</string>
+  <string name="morphe_music_lyrics_cache_lyrics_summary">%1$s MB (%2$s เพลง)</string>
   <string name="morphe_music_lyrics_cache_translation_category_title">แคชการแปล</string>
   <string name="morphe_music_lyrics_cache_clear_translation_title">ล้างแคชการแปล</string>
-  <string name="morphe_music_lyrics_cache_translation_summary">%1$s MB (%2$d การแปล)</string>
+  <string name="morphe_music_lyrics_cache_translation_summary">%1$s MB (%2$s คำแปล)</string>
   <string name="morphe_music_lyrics_cache_transliteration_category_title">แคชการถอดอักษร</string>
   <string name="morphe_music_lyrics_cache_clear_transliteration_title">ล้างแคชการถอดอักษร</string>
-  <string name="morphe_music_lyrics_cache_transliteration_summary">%1$s MB (%2$d การถอดอักษร)</string>
+  <string name="morphe_music_lyrics_cache_transliteration_summary">%1$s MB (%2$s การถอดอักษร)</string>
   <string name="morphe_music_lyrics_cache_ai_section_category_title">แคชส่วน AI</string>
   <string name="morphe_music_lyrics_cache_clear_ai_section_title">ล้างแคชส่วน AI</string>
-  <string name="morphe_music_lyrics_cache_ai_section_summary">%1$s MB (%2$d ชุดส่วน)</string>
+  <string name="morphe_music_lyrics_cache_ai_section_summary">%1$s MB (%2$s ชุดส่วน)</string>
   <string name="morphe_music_lyrics_cache_card_ai_category_title">แคช AI ของการ์ด</string>
   <string name="morphe_music_lyrics_cache_clear_card_ai_title">ล้างแคช AI ของการ์ด</string>
-  <string name="morphe_music_lyrics_cache_card_ai_summary">%1$s MB (%2$d รายการ)</string>
-  <string name="morphe_music_lyrics_cache_confirm_card_ai">ลบแคชของการ์ดเรื่องราวและคำสำคัญจำนวน %1$s MB (%2$d รายการ) ที่เก็บไว้ในอุปกรณ์นี้หรือไม่?</string>
+  <string name="morphe_music_lyrics_cache_card_ai_summary">%1$s MB (%2$s รายการ)</string>
+  <string name="morphe_music_lyrics_cache_confirm_card_ai">ลบการแคชการ์ดเรื่องราวและคำสำคัญขนาด %1$s MB (%2$s รายการ) ที่เก็บไว้ในอุปกรณ์นี้หรือไม่?</string>
   <string name="morphe_music_lyrics_cache_offset_category_title">แคชออฟเซ็ตชั่วคราว</string>
   <string name="morphe_music_lyrics_cache_clear_offset_title">ล้างแคชออฟเซ็ตชั่วคราว</string>
-  <string name="morphe_music_lyrics_cache_offset_summary">บันทึกออฟเซ็ตแทร็ก %2$d รายการ</string>
+  <string name="morphe_music_lyrics_cache_offset_summary">ออฟเซตแทร็กที่บันทึกไว้ %2$s รายการ</string>
   <string name="morphe_music_lyrics_cache_total_category_title">การใช้งานแคชทั้งหมด</string>
   <string name="morphe_music_lyrics_cache_clear_all_title">ล้างแคชทั้งหมด</string>
-  <string name="morphe_music_lyrics_cache_total_summary">%1$s MB (%2$d รายการ)</string>
-  <string name="morphe_music_lyrics_cache_confirm_lyrics">ลบแคชเนื้อเพลง %1$s MB (%2$d เพลง) ที่เก็บไว้ในอุปกรณ์นี้หรือไม่?</string>
-  <string name="morphe_music_lyrics_cache_confirm_translation">ลบแคชคำแปล %1$s MB (%2$d คำแปล) ที่เก็บไว้ในอุปกรณ์นี้หรือไม่?</string>
-  <string name="morphe_music_lyrics_cache_confirm_transliteration">ลบแคชการทับศัพท์ %1$s MB (%2$d การทับศัพท์) ที่เก็บไว้ในอุปกรณ์นี้หรือไม่?</string>
-  <string name="morphe_music_lyrics_cache_confirm_ai_section">ลบป้ายกำกับส่วน AI ที่แคชไว้ %1$s MB (%2$d ชุดส่วน) ที่เก็บไว้ในอุปกรณ์นี้หรือไม่?</string>
-  <string name="morphe_music_lyrics_cache_confirm_offset">ลบออฟเซ็ตแทร็กที่บันทึกไว้ %2$d รายการที่เก็บไว้ในอุปกรณ์นี้หรือไม่?</string>
+  <string name="morphe_music_lyrics_cache_total_summary">%1$s MB (%2$s รายการ)</string>
+  <string name="morphe_music_lyrics_cache_confirm_lyrics">ลบการแคชเนื้อเพลงขนาด %1$s MB (%2$s เพลง) ที่เก็บไว้ในอุปกรณ์นี้หรือไม่?</string>
+  <string name="morphe_music_lyrics_cache_confirm_translation">ลบคำแปลที่แคชไว้ในอุปกรณ์นี้ %1$s MB (%2$s รายการ) หรือไม่?</string>
+  <string name="morphe_music_lyrics_cache_confirm_transliteration">ลบการถอดอักษรที่แคชไว้ในอุปกรณ์นี้ %1$s MB (%2$s รายการ) หรือไม่?</string>
+  <string name="morphe_music_lyrics_cache_confirm_ai_section">ลบป้ายกำกับส่วนเพลง AI ที่แคชไว้ในอุปกรณ์นี้ %1$s MB (%2$s ชุดส่วน) หรือไม่?</string>
+  <string name="morphe_music_lyrics_cache_confirm_offset">ลบค่าออฟเซ็ตแทร็กที่บันทึกไว้ในอุปกรณ์นี้ %2$s รายการ หรือไม่?</string>
   <string name="morphe_music_lyrics_cache_offsets_cleared">ล้างออฟเซ็ตชั่วคราวแล้ว</string>
-  <string name="morphe_music_lyrics_cache_confirm_all">ลบแคชข้อมูลเนื้อเพลงทั้งหมด %1$s MB (%2$d รายการ) ที่เก็บไว้ในอุปกรณ์นี้หรือไม่?</string>
+  <string name="morphe_music_lyrics_cache_confirm_all">ลบข้อมูลเนื้อเพลงที่แคชไว้ทั้งหมดในอุปกรณ์นี้ %1$s MB (%2$s รายการ) หรือไม่?</string>
   <string name="morphe_music_token_dialog_get_token">รับโทเค็น</string>
   <string name="morphe_music_apple_music_token_title">โทเค็นผู้ใช้สื่อ Apple Music</string>
   <string name="morphe_music_apple_music_token_dialog_instruction">"วางคุกกี้ media-user-token จาก music.apple.com
@@ -646,6 +675,7 @@ Second \"item\" text"</string>
 3. คัดลอกค่าของ \"sp_dc\""</string>
   <string name="morphe_music_spotify_token_toast_saved">Spotify: บันทึก sp_dc แล้ว</string>
   <string name="morphe_music_spotify_token_toast_cleared">Spotify: ล้าง sp_dc แล้ว</string>
+  <string name="morphe_music_spotify_token_toast_rejected">Spotify: sp_dc ไม่สามารถใช้งานได้อีกต่อไป โปรดวางค่าใหม่ในตั้งค่า</string>
   <string name="morphe_music_spotify_token_toast_invalid">Spotify: sp_dc ไม่ถูกต้อง โปรดตรวจสอบและลองอีกครั้ง</string>
   <string name="morphe_music_apple_token_optional_hint">โทเค็นของ Apple Music เป็นตัวเลือกเสริม หากไม่มีโทเค็นนี้ โปรแกรมจะใช้ Lyrically เป็นตัวสำรอง</string>
   <string name="morphe_music_deezer_arl_title">Deezer ARL</string>
@@ -790,7 +820,7 @@ Second \"item\" text"</string>
   <string name="morphe_music_lyrics_share_back">กลับไปยังการเลือกเนื้อเพลง</string>
   <string name="morphe_music_lyrics_share_loading_photo">กำลังโหลดรูปภาพ...</string>
   <string name="morphe_music_lyrics_share_preparing">กำลังสร้างการ์ด...</string>
-  <string name="morphe_music_lyrics_share_color_swatch">จานสี %d</string>
+  <string name="morphe_music_lyrics_share_color_swatch">แถบสี %s</string>
   <string name="morphe_music_lyrics_share_unknown_track">ไม่ทราบแทร็ก</string>
   <string name="morphe_music_lyrics_local_romanization_dict_unidict">ตัวอักษรจีนและกวางตุ้ง (UniDict, ~8 MB)</string>
   <string name="morphe_music_lyrics_local_romanization_dict_chinese">คำภาษาจีน (pinyin-pro, ~17 MB)</string>
@@ -924,6 +954,7 @@ Second \"item\" text"</string>
   <string name="morphe_music_lyrics_romanize_failed">ไม่สามารถโรมาไนซ์เนื้อเพลงได้</string>
   <string name="morphe_music_lyrics_romanize_language_none">ไม่มี</string>
   <string name="morphe_music_lyrics_ruby_language_title">เป้าหมาย Ruby</string>
+  <string name="morphe_music_lyrics_ruby_language_ai_hint">เลือกภาษาที่ต้องการให้มีฟุริกานะหรือคำแนะนำการออกเสียงเหนือตัวอักษร</string>
   <string name="morphe_music_lyrics_romanize_only">เฉพาะอักษรโรมันเท่านั้น</string>
   <string name="morphe_music_lyrics_dual_only">โหมดคู่</string>
   <string name="morphe_music_lyrics_copied">คัดลอกไปยังคลิปบอร์ดแล้ว</string>
@@ -1037,6 +1068,7 @@ Second \"item\" text"</string>
   <string name="morphe_music_crossfade_setup_dialog_title">ตั้งค่าการจางไขว้</string>
   <string name="morphe_music_crossfade_setup_unavailable_message">การจางไขว้จำเป็นต้องใช้แพตช์ \'ปลอมแปลงสตรีมวิดีโอ\' กรุณาแพตช์แอปอีกครั้งโดยรวมแพตช์นี้เข้าด้วยกัน</string>
   <string name="morphe_music_discord_rpc_screen_title">Discord Rich Presence</string>
+  <string name="morphe_music_discord_rpc_screen_ai_hint">แสดงเพลงที่คุณกำลังฟังอยู่บนสถานะโปรไฟล์ผู้ใช้ Discord ของคุณ</string>
   <string name="morphe_music_discord_rpc_about_summary">"Discord Rich Presence จะแสดงแทร็กที่กำลังเล่นบนโปรไฟล์ Discord ของคุณ
 
 หากมีการติดตั้งแอป Discord ในอุปกรณ์นี้ จะแสดงแทร็กในบัญชีที่เข้าสู่ระบบอยู่ มิฉะนั้น ให้เข้าสู่ระบบด้วยบัญชี Discord ของคุณ
@@ -1090,16 +1122,21 @@ Second \"item\" text"</string>
   <string name="morphe_music_audio_video_switch_queue_failed">ไม่สามารถสลับเวอร์ชันในคิวปัจจุบันได้</string>
   <!-- video.audio.loudness.smartLoudnessPatch -->
   <string name="morphe_music_smart_loudness_title">การควบคุมระดับความดังอัจฉริยะ</string>
+  <string name="morphe_music_smart_loudness_ai_hint">ปรับระดับเสียงของแทร็กให้สมดุลระหว่างเพลงที่เบาและดังจากเมนูเครื่องเล่น</string>
   <string name="morphe_music_smart_loudness_summary">เพิ่มการควบคุมระดับความดังอัจฉริยะในเมนูเครื่องเล่นเพื่อเปลี่ยนเป้าหมายความดัง จะไม่มีผลขณะสตรีมไปยังลำโพง Sonos หรือเมื่อปิดการปรับระดับความดังให้เท่ากัน</string>
-  <!-- LKFS is a unit of loudness. %1$d is a negative number. -->
-  <string name="morphe_music_smart_loudness_target_value">%1$d LKFS</string>
+  <!-- LKFS is a unit of loudness. %s is a negative number. -->
+  <string name="morphe_music_smart_loudness_target_value">%s LKFS</string>
   <string name="morphe_music_smart_loudness_target_title">เป้าหมายความดัง</string>
   <string name="morphe_music_smart_loudness_max_gain">ระดับบูสต์สูงสุด</string>
-  <string name="morphe_music_smart_loudness_gain_value">+%1$d dB</string>
-  <string name="morphe_music_smart_loudness_gain_warning">การบูสต์ที่เกิน +3 dB อาจทำให้เสียงผิดเพี้ยน ระดับบูสต์สูงสุดในปัจจุบันคือ +%1$d dB</string>
+  <string name="morphe_music_smart_loudness_gain_value">+%s dB</string>
+  <string name="morphe_music_smart_loudness_gain_warning">การเร่งเสียงที่เกิน +3 dB อาจทำให้เสียงผิดเพี้ยนได้ ค่าการเร่งเสียงสูงสุดในปัจจุบันคือ +%s dB</string>
   <string name="morphe_music_smart_loudness_auto_limit">ลดการผิดเพี้ยนของเสียงโดยอัตโนมัติ</string>
   <string name="morphe_music_smart_loudness_auto_limit_summary">จำกัดระดับบูสต์ไว้ที่ +2 dB หากต้องการบูสต์ให้สูงกว่านี้โดยไม่มีตัวเลือกนี้ จำเป็นต้องได้รับการยืนยัน</string>
-  <string name="morphe_music_smart_loudness_confirm_gain">บูสต์แทร็กที่เบาขึ้นสูงสุด +%1$d dB หรือไม่? ส่วนที่ดังจะถูกบีบอัดและ Crossfade จะจำกัดแทร็กที่ซ้อนทับกัน แต่เสียงอาจยังคงเกิดการคลิปและผิดเพี้ยนได้</string>
+  <string name="morphe_music_smart_loudness_confirm_gain">เร่งเสียงแทร็กที่เบาขึ้นสูงสุด +%s dB หรือไม่? ส่วนที่ดังจะถูกบีบอัดและ Crossfade จะจำกัดแทร็กที่ซ้อนทับกัน แต่เสียงอาจยังคงคลิปและผิดเพี้ยนได้</string>
+  <string name="morphe_music_smart_loudness_song_boost">การเร่งระดับเสียงเพลง</string>
+  <string name="morphe_music_smart_loudness_song_boost_summary">เพิ่มระดับเสียงของเพลงทั้งหมด สูงสุดสองเท่าของแอมพลิจูด (+6 dB) ส่วนที่ดังจะถูกบีบอัด</string>
+  <string name="morphe_music_smart_loudness_song_boost_confirm">เร่งเสียงเพลงทั้งหมดขึ้น %s%% หรือไม่? ส่วนที่ดังจะถูกบีบอัด แต่เสียงอาจยังคงผิดเพี้ยนได้ ระดับเสียงที่ดังเกินไปอาจเป็นอันตรายต่อการได้ยิน ลำโพง และหูฟังของคุณ</string>
+  <string name="morphe_music_smart_loudness_confirm_gain">เพิ่มระดับเสียงแทร็กที่เบาขึ้นสูงสุด +%1$s dB หรือไม่? ส่วนที่ดังจะถูกบีบอัด และ Crossfade จะจำกัดแทร็กที่ซ้อนทับกัน แต่เสียงอาจยังคงคลิปและผิดเพี้ยนได้</string>
   <!-- interaction.downloads.smartDownloadsPatch -->
   <string name="morphe_music_smart_downloads_screen_title">การดาวน์โหลดอัจฉริยะ</string>
   <string name="morphe_music_smart_downloads_screen_summary">ดาวน์โหลดเพลงที่คุณเล่นบ่อยโดยอัตโนมัติ</string>
@@ -1239,4 +1276,58 @@ Second \"item\" text"</string>
   <string name="morphe_music_smart_downloads_confirm_clear_msg">เพลงที่ปักหมุดและปกป้องจะยังคงอยู่</string>
   <string name="morphe_music_smart_downloads_clear_btn">นำออก</string>
   <string name="morphe_music_smart_downloads_cleared_toast">นำเพลงออกแล้ว</string>
+  <!-- misc.assistant.settingsAssistantPatch -->
+  <string name="morphe_settings_assistant_hint">เช่น ซ่อนปุ่มอัปเกรด, แสดงเนื้อเพลง, ข้ามส่วนที่ได้รับการสนับสนุน</string>
+  <string name="morphe_settings_assistant_offtopic_note">ฉันพบเพียงการตั้งค่าเพื่อปรับแต่งและม็อดแอป YouTube Music เท่านั้น ลองใช้คำอย่าง \"ซ่อนปุ่มอัปเกรด\" หรือ \"แสดงเนื้อเพลง\"</string>
+  <string name="morphe_music_builtin_restricted_mode_title">โหมดจำกัด</string>
+  <string name="morphe_music_builtin_restricted_mode_path">การตั้งค่า &gt; ทั่วไป &gt; โหมดจำกัด</string>
+  <string name="morphe_music_builtin_restricted_mode_does">ซ่อนเพลงและวิดีโอที่อาจมีเนื้อหาสำหรับผู้ใหญ่</string>
+  <string name="morphe_music_builtin_captions_title">คำบรรยาย</string>
+  <string name="morphe_music_builtin_captions_path">การตั้งค่า &gt; ทั่วไป &gt; คำบรรยาย</string>
+  <string name="morphe_music_builtin_captions_does">ตั้งค่าการกำหนดค่าคำบรรยาย</string>
+  <string name="morphe_music_builtin_equalizer_title">อีควอไลเซอร์</string>
+  <string name="morphe_music_builtin_equalizer_path">การตั้งค่า &gt; การเล่น &gt; อีควอไลเซอร์</string>
+  <string name="morphe_music_builtin_equalizer_does">ปรับแต่งเสียง เช่น เสียงเบสและเสียงแหลม</string>
+  <string name="morphe_music_builtin_autoplay_title">เล่นอัตโนมัติ</string>
+  <string name="morphe_music_builtin_autoplay_path">การตั้งค่า &gt; การเล่น &gt; เล่นอัตโนมัติ</string>
+  <string name="morphe_music_builtin_autoplay_does">เพิ่มเพลงที่คล้ายกันเมื่อคิวเพลงสิ้นสุดลง</string>
+  <string name="morphe_music_builtin_external_devices_title">อนุญาตให้อุปกรณ์ภายนอกเริ่มการเล่น</string>
+  <string name="morphe_music_builtin_external_devices_path">การตั้งค่า &gt; การเล่น &gt; อนุญาตให้อุปกรณ์ภายนอกเริ่มการเล่น</string>
+  <string name="morphe_music_builtin_external_devices_does">อนุญาตให้ Bluetooth ของรถยนต์หรือชุดหูฟังเริ่มเล่นเพลง</string>
+  <string name="morphe_music_builtin_double_tap_seek_title">แตะสองครั้งเพื่อค้นหา</string>
+  <string name="morphe_music_builtin_double_tap_seek_path">การตั้งค่า &gt; การเล่น &gt; แตะสองครั้งเพื่อค้นหา</string>
+  <string name="morphe_music_builtin_double_tap_seek_does">ตั้งค่าจำนวนวินาทีที่จะข้ามเมื่อแตะสองครั้ง</string>
+  <string name="morphe_music_builtin_audio_quality_mobile_title">คุณภาพเสียงบนเครือข่ายมือถือ</string>
+  <string name="morphe_music_builtin_audio_quality_mobile_path">การตั้งค่า &gt; การประหยัดข้อมูล &gt; คุณภาพเสียงบนเครือข่ายมือถือ</string>
+  <string name="morphe_music_builtin_audio_quality_mobile_does">ตั้งค่าคุณภาพการสตรีมบนข้อมูลมือถือ</string>
+  <string name="morphe_music_builtin_audio_quality_wifi_title">คุณภาพเสียงบน Wi-Fi</string>
+  <string name="morphe_music_builtin_audio_quality_wifi_path">การตั้งค่า &gt; การประหยัดข้อมูล &gt; คุณภาพเสียงบน Wi-Fi</string>
+  <string name="morphe_music_builtin_audio_quality_wifi_does">ตั้งค่าคุณภาพการสตรีมบน Wi-Fi</string>
+  <string name="morphe_music_builtin_limit_mobile_data_title">จำกัดการใช้ข้อมูลมือถือ</string>
+  <string name="morphe_music_builtin_limit_mobile_data_path">การตั้งค่า &gt; การประหยัดข้อมูล &gt; จำกัดการใช้ข้อมูลมือถือ</string>
+  <string name="morphe_music_builtin_limit_mobile_data_does">สตรีมวิดีโอ HD เฉพาะบน Wi-Fi เท่านั้น</string>
+  <string name="morphe_music_builtin_no_music_videos_title">ไม่เล่นมิวสิกวิดีโอ</string>
+  <string name="morphe_music_builtin_no_music_videos_path">การตั้งค่า &gt; การประหยัดข้อมูล &gt; ไม่เล่นมิวสิกวิดีโอ</string>
+  <string name="morphe_music_builtin_no_music_videos_does">เล่นเวอร์ชันที่มีเฉพาะเสียงแทนมิวสิกวิดีโอ</string>
+  <string name="morphe_music_builtin_no_podcast_videos_title">ไม่เล่นวิดีโอพอดแคสต์</string>
+  <string name="morphe_music_builtin_no_podcast_videos_path">การตั้งค่า &gt; การประหยัดข้อมูล &gt; ไม่เล่นวิดีโอพอดแคสต์</string>
+  <string name="morphe_music_builtin_no_podcast_videos_does">เล่นตอนของพอดแคสต์เป็นเสียงเท่านั้น</string>
+  <string name="morphe_music_builtin_device_files_title">แสดงไฟล์ในอุปกรณ์</string>
+  <string name="morphe_music_builtin_device_files_path">การตั้งค่า &gt; การดาวน์โหลด &amp; พื้นที่เก็บข้อมูล &gt; แสดงไฟล์ในอุปกรณ์</string>
+  <string name="morphe_music_builtin_device_files_does">แสดงไฟล์เสียงที่เก็บไว้ในโทรศัพท์ของคุณ</string>
+  <string name="morphe_music_builtin_download_wifi_title">ดาวน์โหลดผ่าน Wi-Fi เท่านั้น</string>
+  <string name="morphe_music_builtin_download_wifi_path">การตั้งค่า &gt; การดาวน์โหลด &amp; พื้นที่เก็บข้อมูล &gt; ดาวน์โหลดผ่าน Wi-Fi เท่านั้น</string>
+  <string name="morphe_music_builtin_download_wifi_does">ดาวน์โหลดเมื่อใช้ Wi-Fi เท่านั้น</string>
+  <string name="morphe_music_builtin_download_quality_title">คุณภาพการดาวน์โหลด</string>
+  <string name="morphe_music_builtin_download_quality_path">การตั้งค่า &gt; การดาวน์โหลด &amp; พื้นที่เก็บข้อมูล &gt; คุณภาพเสียง / คุณภาพวิดีโอ</string>
+  <string name="morphe_music_builtin_download_quality_does">กำหนดคุณภาพของรายการดาวน์โหลด</string>
+  <string name="morphe_music_builtin_smart_downloads_title">ดาวน์โหลดอัจฉริยะ</string>
+  <string name="morphe_music_builtin_smart_downloads_path">การตั้งค่า &gt; การดาวน์โหลด &amp; พื้นที่เก็บข้อมูล &gt; ดาวน์โหลดอัจฉริยะ</string>
+  <string name="morphe_music_builtin_smart_downloads_does">ดาวน์โหลดเพลงที่เล่นล่าสุดโดยอัตโนมัติ</string>
+  <string name="morphe_music_builtin_notifications_title">การแจ้งเตือน</string>
+  <string name="morphe_music_builtin_notifications_path">การตั้งค่า &gt; การแจ้งเตือน</string>
+  <string name="morphe_music_builtin_notifications_does">เลือกการแจ้งเตือนที่ YouTube Music จะส่งถึงคุณ</string>
+  <string name="morphe_music_builtin_history_title">ประวัติการดูและการค้นหา</string>
+  <string name="morphe_music_builtin_history_path">การตั้งค่า &gt; ความเป็นส่วนตัว &amp; ข้อมูล &gt; หยุดประวัติการดูชั่วคราว / หยุดประวัติการค้นหาชั่วคราว</string>
+  <string name="morphe_music_builtin_history_does">หยุดประวัติการดูหรือการค้นหาของคุณชั่วคราว</string>
 </resources>

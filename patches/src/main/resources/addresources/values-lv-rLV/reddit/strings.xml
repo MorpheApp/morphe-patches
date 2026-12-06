@@ -16,6 +16,10 @@
         <string name="summary_key">"First 'item' text
 Second \"item\" text"</string>
 
+    Optional <setting key>_ai_hint strings are only read by the AI settings search and are never
+    shown in the app. Use them to describe what a setting does, or the problem it fixes, in
+    everyday words that are not already in the title or summary.
+
 -->
 <resources>
   <!-- ad.hideAdsPatch -->
@@ -58,6 +62,10 @@ Second \"item\" text"</string>
   <string name="morphe_feed_auto_scroll_speed_entry_very_fast">Ļoti ātri</string>
   <string name="morphe_feed_auto_scroll_start">Sākt automātisko ritināšanu</string>
   <string name="morphe_feed_auto_scroll_stop">Apturēt automātisko ritināšanu</string>
+  <!-- layout.snapscroll.snapFeedScrollPatch -->
+  <string name="morphe_snap_feed_scroll_title">Sīruma plūmes ritēšana</string>
+  <string name="morphe_snap_feed_scroll_summary_on">Katrs ātrs glīdienu kustinājums pārvieto ekrānu uz nākamā vai iepriekšējā ieraksta augšdaļas. Lēna velšana ritē szokārtīgi</string>
+  <string name="morphe_snap_feed_scroll_summary_off">Ātri glīdieni ritē plūmi brīvi</string>
   <!-- layout.avatars.highQualityAvatarsPatch -->
   <string name="morphe_high_quality_avatars_title">Augstas kvalitātes avatari</string>
   <string name="morphe_high_quality_avatars_summary">Rāda lietotāju avatarus pilnā izšķirtspējā</string>
@@ -165,6 +173,8 @@ Second \"item\" text"</string>
   <string name="morphe_glass_navigation_bar_color_entry_auto">Automātiski</string>
   <string name="morphe_glass_navigation_bar_color_entry_light">Gaiša</string>
   <string name="morphe_glass_navigation_bar_color_entry_dark">Tumšā</string>
+  <string name="morphe_glass_navigation_bar_grain_title">Graudainums</string>
+  <string name="morphe_glass_navigation_bar_grain_summary">Sīks graudainums stikla virsmai, līdzīgi kā matēvam akrilam. Tāpat slēpj krāsu graduācijas spēcīga izplūruma gadījumā</string>
   <string name="morphe_glass_navigation_bar_height_title">Augstums</string>
   <string name="morphe_glass_navigation_bar_height_summary">Joslas augstums tālruņos</string>
   <string name="morphe_glass_navigation_bar_label_beside_icon_title">Etiķete blakus ikonai</string>
@@ -184,6 +194,10 @@ Second \"item\" text"</string>
   <string name="morphe_glass_navigation_bar_preset_entry_material">Material 3</string>
   <string name="morphe_glass_navigation_bar_preset_entry_one_ui">One UI</string>
   <string name="morphe_glass_navigation_bar_preset_entry_color_os">ColorOS</string>
+  <string name="morphe_glass_navigation_bar_readability_title">Lasāmība</string>
+  <string name="morphe_glass_navigation_bar_readability_summary">Atgaiso lapu aiz gaiša matēva stikla un pagaistino to aiz tumšā stikla, lai ikonas un apraksti paliktu skaidri</string>
+  <string name="morphe_glass_navigation_bar_refraction_title">Refrakcija</string>
+  <string name="morphe_glass_navigation_bar_refraction_summary">Matē stikls izliek lapu aiz savām malām kā lūpa</string>
   <string name="morphe_glass_navigation_bar_round_ends_title">Noapaļoti gali</string>
   <string name="morphe_glass_navigation_bar_round_ends_summary_on">Gali ir pilnībā apaļi</string>
   <string name="morphe_glass_navigation_bar_round_ends_summary_off">Galiem ir noapaļoti stūri</string>
@@ -191,9 +205,14 @@ Second \"item\" text"</string>
   <string name="morphe_glass_navigation_bar_search_button_summary_on">Meklēšana ir apa poga blakus navigācijas joslai vai planšu sānu joslas apakšā. Lai novietotu to joslas iekšpusē, pievienojiet Meklēšanu sadaļā Rediģēt navigācijas joslu</string>
   <string name="morphe_glass_navigation_bar_search_button_summary_off">Meklēšana atrodas augšā Sākuma lapā</string>
   <string name="morphe_glass_navigation_bar_search_button_label">Meklēt</string>
+  <string name="morphe_glass_navigation_bar_shine_title">Spīdums</string>
+  <string name="morphe_glass_navigation_bar_shine_summary">Gaisma ķer stikla malu, stūros ir spilgla 통해, ar maigu mirdzumu augšdaļā</string>
   <string name="morphe_glass_navigation_bar_show_labels_title">Rādīt etiķetes</string>
   <string name="morphe_glass_navigation_bar_show_labels_summary_on">Pogas rāda savas etiķetes</string>
   <string name="morphe_glass_navigation_bar_show_labels_summary_off">Pogāzes rāda tikai ikonas</string>
+  <string name="morphe_glass_navigation_bar_sliding_selection_title">Slīdošā atlase</string>
+  <string name="morphe_glass_navigation_bar_sliding_selection_summary_on">Izcēlums slīd uz atlasīto pogu</string>
+  <string name="morphe_glass_navigation_bar_sliding_selection_summary_off">Izcēlums pārvietojas uz atlasīto pogu bez slīdēšanas</string>
   <string name="morphe_glass_navigation_bar_strength_title">Kontrasts</string>
   <string name="morphe_glass_navigation_bar_strength_entry_clear">Notīrīt</string>
   <string name="morphe_glass_navigation_bar_strength_entry_balanced">Sabalansēts</string>
@@ -280,6 +299,8 @@ Second \"item\" text"</string>
   <string name="morphe_navigation_bar_shortcut_morphe_editor">Morphe iestatījumi</string>
   <string name="morphe_navigation_bar_shortcut_popular">Populārs</string>
   <string name="morphe_navigation_bar_shortcut_popular_editor">r/popular</string>
+  <string name="morphe_navigation_bar_shortcut_saved">Saglabāti</string>
+  <string name="morphe_navigation_bar_shortcut_saved_editor">Saglabātie ieraksti</string>
   <string name="morphe_navigation_bar_shortcut_settings">Iestatījumi</string>
   <string name="morphe_navigation_bar_shortcut_settings_editor">Reddit iestatījumi</string>
   <string name="morphe_navigation_bar_tab_answers">Atbildes</string>
@@ -294,7 +315,7 @@ Second \"item\" text"</string>
   <string name="morphe_navigation_bar_tabs_title">Labot navigācijas joslu</string>
   <string name="morphe_navigation_bar_tabs_dialog_summary_profile">Velciet, lai mainītu secību. \"Sākums\" nevar tikt noņemts. Noņemot \"Tūs\", tas tiks rādīts kā ikona augšējā joslā. Izmaiņas stājas spēkā pēc Reddit restartēšanas.</string>
   <string name="morphe_navigation_bar_tabs_dialog_summary">Velciet, lai mainītu secību. \"Sākums\" un \"Tūs\" nevar tikt noņemti. Izmaiņas stājas spēkā pēc Reddit restartēšanas.</string>
-  <string name="morphe_navigation_bar_tabs_full">Līnijā var izvietot līdz %d pogām. Noņemiet vienu, lai pievienotu citu.</string>
+  <string name="morphe_navigation_bar_tabs_full">Līnijā var būt līdz %s pogām. Noņemiet vienu, lai pievienotu citu.</string>
   <string name="morphe_navigation_bar_tabs_removed">Noņemts</string>
   <string name="morphe_subreddit_create_button_title">Izveidīt pogu kopienās</string>
   <string name="morphe_subreddit_create_button_summary">Kopienās rāda pogu \"Izveidot ierakstu\", ja vienums \"Izveidot\" ir noņemts no navigācijas joslas</string>
@@ -416,6 +437,8 @@ Second \"item\" text"</string>
   <!-- layout.statusbar.seeThroughStatusBarPatch -->
   <string name="morphe_see_through_status_bar_title">Caurskatiāma statusa josla</string>
   <string name="morphe_see_through_status_bar_summary">Sākumlapas plūme skrollē uz augšu zem statusa joslas un izbalē tajā. Tikai tālruņa izkārtojumam</string>
+  <string name="morphe_see_through_status_bar_fade_title">Statuss Lauka izbalss</string>
+  <string name="morphe_see_through_status_bar_fade_summary">Nomet ēnu plūmes augšdaļai zem statusa joslas, lai pulkstenis un ikonas paliktu lasāmas. Izslēdziet, lai statusa josla būtu pilnībā caurskatuama</string>
   <!-- layout.subredditdialog.removeSubRedditDialogPatch -->
   <string name="morphe_remove_mature_post_dialog_title">Noņemt pieaugušo satura ierakstu dialogu</string>
   <string name="morphe_remove_mature_post_dialog_summary">Automātiski apstiprina brīdinājumu par pieaugušo saturu, atverot ierakstu 18+. Nepieciešams, lai Reddit iestatījumos būtu iespējots pieaugušo saturs</string>
@@ -638,4 +661,6 @@ Lai izmantotu vecāku versiju, jums jāveic &lt;b&gt;atinstalēšana&lt;/b&gt; R
   <string name="morphe_share_post_content_preparing">Sagatavo dalīšanos…</string>
   <!-- Shared Reddit strings -->
   <string name="morphe_filters_saved">Atjaunini plūmi, lai pielāgotu izmaiņas</string>
+  <!-- misc.assistant.settingsAssistantPatch -->
+  <string name="morphe_reddit_builtin_notifications_title">Paziņojumi</string>
 </resources>

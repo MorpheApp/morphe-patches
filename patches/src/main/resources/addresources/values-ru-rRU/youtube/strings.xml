@@ -16,6 +16,10 @@
         <string name="summary_key">"First 'item' text
 Second \"item\" text"</string>
 
+    Optional <setting key>_ai_hint strings are only read by the AI settings search and are never
+    shown in the app. Use them to describe what a setting does, or the problem it fixes, in
+    everyday words that are not already in the title or summary.
+
 -->
 <resources>
   <!-- ad.hideAdsPatch -->
@@ -684,7 +688,8 @@ Second \"item\" text"</string>
   <string name="morphe_community_captions_title">Включить субтитры сообщества</string>
   <string name="morphe_community_captions_summary">Отправить текущий ID видео YouTube в NekoCap для поиска публичных субтитров. Содержимое субтитров загружается только при выборе дорожки.</string>
   <string name="morphe_community_captions_provider">NekoCap</string>
-  <string name="morphe_community_captions_track">%1$s · %2$s\n%3$s · отметок \"Нравится\": %4$d</string>
+  <string name="morphe_community_captions_track">"%1$s · %2$s
+%3$s · отметок \"Нравится\": %4$s"</string>
   <string name="morphe_community_captions_unknown_author">Неизвестный переводчик</string>
   <string name="morphe_community_captions_verified">Подтверждено</string>
   <string name="morphe_community_captions_unverified">Непроверенный</string>
@@ -864,31 +869,18 @@ Second \"item\" text"</string>
   <string name="morphe_caption_language_order_empty">YouTube выбирает язык</string>
   <string name="morphe_caption_favorites_title">Избранные языки</string>
   <string name="morphe_caption_favorites_empty">Нет избранных языков</string>
-  <string name="morphe_caption_language_add">Добавить язык</string>
-  <string name="morphe_caption_language_up">Переместить вверх</string>
-  <string name="morphe_caption_language_down">Переместить вниз</string>
-  <string name="morphe_caption_language_remove">Удалить</string>
   <string name="morphe_caption_language_separator">", "</string>
   <string name="morphe_caption_translation_menu_title">Меню автоперевода</string>
   <string name="morphe_caption_translation_menu_summary">Избранные, недавно использованные и дополнительные языки</string>
-  <string name="morphe_caption_translation_menu_options">Опции меню</string>
   <string name="morphe_caption_translation_menu_recent">Показать недавно использованные языки</string>
   <string name="morphe_caption_translation_menu_additional">Показать больше языков</string>
-  <string name="morphe_caption_favorites_add">Добавить в избранное</string>
   <string name="morphe_caption_language_search">Поиск языков</string>
   <string name="morphe_caption_language_app">Язык приложения</string>
   <string name="morphe_caption_language_selected">Выбранные языки</string>
   <string name="morphe_caption_language_no_matches">Подходящие языки не найдены</string>
-  <string name="morphe_caption_language_drag">Перетащите, чтобы изменить порядок %s</string>
-  <string name="morphe_caption_language_action">%1$s: %2$s</string>
   <string name="morphe_caption_language_priority_hint">Используется ваш первый доступный язык.</string>
   <string name="morphe_caption_language_available">Доступные языки</string>
-  <string name="morphe_caption_language_limit">До %d языков. Удалите один, чтобы добавить другой.</string>
-  <string name="morphe_caption_language_modes">Режимы языка</string>
-  <string name="morphe_caption_language_priority_row">Приоритет %1$d, %2$s</string>
-  <string name="morphe_caption_language_unsaved_title">Несохраненные изменения</string>
-  <string name="morphe_caption_language_unsaved_message">Вернуться без сохранения языковых настроек?</string>
-  <string name="morphe_caption_language_discard">Отменить изменения</string>
+  <string name="morphe_caption_language_limit">До %s языка. Удалите один, чтобы добавить другой.</string>
   <string name="morphe_caption_menu_favorites_summary">Избранное: %s</string>
   <string name="morphe_caption_menu_recent_enabled">Недавние языки вкл.</string>
   <string name="morphe_caption_menu_additional_enabled">Дополнительные языки вкл.</string>
@@ -901,7 +893,6 @@ Second \"item\" text"</string>
   <string name="morphe_secondary_caption_language_summary">После выбора языка включите двуязычные субтитры в меню \"Субтитры\" проигрывателя. Загруженные дорожки сохраняют свои временные метки и стили. Если субтитры переводит внешний сервис, приложение отправляет текст субтитров в этот сервис.</string>
   <string name="morphe_stable_caption_blocks_title">Стабильные блоки субтитров</string>
   <string name="morphe_stable_caption_blocks_summary">Показывать автоматические субтитры целыми блоками</string>
-  <string name="morphe_caption_secondary_picker_hint">Выберите второй язык субтитров. Во время воспроизведения откройте меню \"Субтитры\" проигрывателя и включите двуязычные субтитры.</string>
   <string name="morphe_caption_secondary_status_preparing">Подготовка вторых субтитров…</string>
   <string name="morphe_caption_secondary_status_unavailable">Вторые субтитры недоступны</string>
   <string name="morphe_caption_secondary_status_retry">Второй перевод субтитров временно недоступен</string>
@@ -1096,6 +1087,8 @@ Second \"item\" text"</string>
   <string name="morphe_enhanced_ambient_mode_smoothing_summary">Сколько времени свету нужно, чтобы подстроиться под видео. При значении 0 он следует за видео без задержки</string>
   <string name="morphe_enhanced_ambient_mode_strength_title">Интенсивность света</string>
   <string name="morphe_enhanced_ambient_mode_strength_summary">Насколько ярким будет свет на странице просмотра и чёрных полосах</string>
+  <string name="morphe_shorts_ambient_mode_title">Фоновая подсветка Shorts</string>
+  <string name="morphe_shorts_ambient_mode_summary">Заполняет темные области вокруг Shorts мягким свечением в цветах видео</string>
   <!-- layout.hide.autoplaypreview.hideAutoplayPreviewPatch -->
   <string name="morphe_hide_autoplay_preview_title">Скрыть предварительный просмотр автовоспроизведения</string>
   <string name="morphe_hide_autoplay_preview_summary">Скрывает предстоящее превью видео в полноэкранном режиме до начала автовоспроизведения</string>
@@ -1129,6 +1122,7 @@ Second \"item\" text"</string>
   <string name="morphe_hide_channel_watermark_title">Скрыть водяной знак канала</string>
   <string name="morphe_hide_chapters_button_title">Скрыть кнопку \"Эпизоды\"</string>
   <string name="morphe_hide_community_posts_title">Скрыть публикации сообщества</string>
+  <string name="morphe_hide_community_posts_screen_summary">Выберите, где скрыть публикации сообщества</string>
   <string name="morphe_hide_compact_banner_title">Скрыть компактные баннеры</string>
   <string name="morphe_hide_compact_banner_summary">Скрывает компактные баннеры и интервалы между некоторыми компонентами</string>
   <string name="morphe_hide_crowdfunding_box_title">Скрыть блок \"Сбор средств\"</string>
@@ -1955,13 +1949,13 @@ Second \"item\" text"</string>
   <string name="morphe_ghost_play_channels_loading_details">Загрузка недавних видео…</string>
   <string name="morphe_ghost_play_channels_no_recent_videos">Недавние видео не найдены (нажмите, чтобы повторить)</string>
   <string name="morphe_ghost_play_channels_recent_videos">Недавние видео</string>
-  <string name="morphe_ghost_play_channels_search_count">Найдено каналов: %d - нажмите \"Добавить\", чтобы включить авторежим призрака</string>
+  <string name="morphe_ghost_play_channels_search_count">Найдено каналов: %s - нажмите \"Добавить\", чтобы включить авторежим призрака</string>
   <string name="morphe_ghost_play_channels_search_error">Ошибка поиска. Проверьте подключение и попробуйте снова.</string>
   <string name="morphe_ghost_play_channels_search_guide">Введите название канала, @handle или URL-адрес канала YouTube и нажмите \"Поиск\"</string>
   <string name="morphe_ghost_play_channels_search_hint">Название канала, @handle или URL…</string>
   <string name="morphe_ghost_play_channels_search_no_results">По запросу каналы не найдены</string>
   <string name="morphe_ghost_play_channels_searching">Поиск каналов YouTube…</string>
-  <string name="morphe_ghost_play_channels_tab_saved">Добавлено (%d)</string>
+  <string name="morphe_ghost_play_channels_tab_saved">Добавлено (%s)</string>
   <string name="morphe_ghost_play_channels_tab_search">Поиск и добавление</string>
   <string name="morphe_ghost_play_enabled_title">Включить режим призрака</string>
   <string name="morphe_ghost_play_enabled_summary">Позволяет смотреть выбранные видео, Shorts, поисковые запросы, каналы или целые сессии, не влияя на историю просмотров или рекомендации</string>
@@ -1986,7 +1980,7 @@ Second \"item\" text"</string>
   <string name="morphe_ghost_play_history_item_removed_toast">Удалено из локальной истории режима призрака</string>
   <string name="morphe_ghost_play_history_limit_title">Лимит локальной истории режима призрака</string>
   <string name="morphe_ghost_play_history_limit_summary">Максимальное количество видео, хранящихся на устройстве (старые записи удаляются автоматически)</string>
-  <string name="morphe_ghost_play_history_limit_summary_active">%1$s · сохранено видео: %2$d (%3$s)</string>
+  <string name="morphe_ghost_play_history_limit_summary_active">%1$s · сохранено видео: %2$s (%3$s)</string>
   <string name="morphe_ghost_play_history_limit_summary_empty">%1$s · Видео не сохранены</string>
   <string name="morphe_ghost_play_history_limit_100">100 видео</string>
   <string name="morphe_ghost_play_history_limit_500">500 видео</string>
@@ -1994,27 +1988,27 @@ Second \"item\" text"</string>
   <string name="morphe_ghost_play_history_limit_unlimited">Без ограничений</string>
   <string name="morphe_ghost_play_history_no_match">В локальной истории режима призрака нет подходящих видео</string>
   <string name="morphe_ghost_play_history_search_hint">Фильтр по названию видео или каналу…</string>
-  <string name="morphe_ghost_play_history_subtitle_size">Видео: %d (%s) · нажмите, чтобы продолжить в режиме призрака, удерживайте, чтобы удалить</string>
+  <string name="morphe_ghost_play_history_subtitle_size">Видео: %s (%s) · нажмите, чтобы продолжить в режиме призрака, удерживайте, чтобы удалить</string>
   <string name="morphe_ghost_play_local_history_title">Сохранять локальную историю режима призрака</string>
   <string name="morphe_ghost_play_local_history_summary">Запоминает видео режима призрака и позиции воспроизведения только на этом устройстве (они никогда не отправляются в YouTube)</string>
   <string name="morphe_ghost_play_manage_channels_title">Каналы с авторежимом призрака</string>
   <string name="morphe_ghost_play_manage_channels_summary">Поиск, добавление, просмотр и управление каналами, которые всегда воспроизводятся в режиме призрака</string>
-  <string name="morphe_ghost_play_manage_channels_summary_count">Настроено каналов: %d - нажмите для поиска, просмотра или удаления</string>
+  <string name="morphe_ghost_play_manage_channels_summary_count">Настроено каналов: %s - нажмите для поиска, просмотра или удаления</string>
   <string name="morphe_ghost_play_mode_active_title">Режим призрака активен</string>
   <string name="morphe_ghost_play_mode_active_summary">Когда эта функция включена, каждое видео, которое вы открываете обычным способом из лент, похожих видео или поиска, воспроизводится в режиме призрака без использования меню с тремя точками, а поисковые запросы не сохраняются в истории поиска</string>
   <string name="morphe_ghost_play_persist_mode_title">Запоминать режим призрака после перезапуска</string>
   <string name="morphe_ghost_play_persist_mode_summary">Режим призрака остаётся включённым даже после закрытия и повторного открытия YouTube</string>
   <string name="morphe_ghost_play_player_button_title">Показать кнопку режима призрака</string>
   <string name="morphe_ghost_play_player_button_summary">Показывает кнопку переключения режима призрака в видеопроигрывателе (длительное нажатие для быстрого доступа к управлению)</string>
-  <string name="morphe_ghost_play_quick_channel_count">Настроено каналов: %d</string>
-  <string name="morphe_ghost_play_quick_channel_manage_btn">Список (%d)</string>
+  <string name="morphe_ghost_play_quick_channel_count">Настроено каналов: %s</string>
+  <string name="morphe_ghost_play_quick_channel_manage_btn">Список (%s)</string>
   <string name="morphe_ghost_play_quick_channel_state_off">Авторежим призрака для этого канала выключен</string>
   <string name="morphe_ghost_play_quick_channel_state_on">Авторежим призрака для этого канала включён</string>
   <string name="morphe_ghost_play_quick_power_hint">Нажмите, чтобы переключить режим призрака</string>
   <string name="morphe_ghost_play_quick_timer_title">Режим призрака по таймеру</string>
   <string name="morphe_ghost_play_quick_timer_cancel_keep_on">Очистить таймер (оставить ВКЛ)</string>
   <string name="morphe_ghost_play_quick_timer_change">Изменить время</string>
-  <string name="morphe_ghost_play_quick_timer_running">Таймер активен · осталось %d мин</string>
+  <string name="morphe_ghost_play_quick_timer_running">Таймер активен · осталось %s мин</string>
   <string name="morphe_ghost_play_quick_timer_running_sub">Автоматически возвращается в обычный режим по завершении</string>
   <string name="morphe_ghost_play_quick_timer_sub">Нажмите, чтобы выбрать длительность</string>
   <string name="morphe_ghost_play_session_off_toast">Режим призрака выключен - обычное воспроизведение</string>
@@ -2024,16 +2018,16 @@ Second \"item\" text"</string>
   <string name="morphe_ghost_play_timer_cancelled_keep_on_toast">Таймер сброшен - режим призрака остаётся включён</string>
   <string name="morphe_ghost_play_timer_custom_hint">Свои минуты (1-720)…</string>
   <string name="morphe_ghost_play_timer_invalid_toast">Введите длительность от 1 до 720 минут</string>
-  <string name="morphe_ghost_play_timer_set_toast">Режим призрака включён на %d мин</string>
+  <string name="morphe_ghost_play_timer_set_toast">Режим призрака включён на %s мин</string>
   <string name="morphe_ghost_play_toolbar_button_title">Показывать переключатель режима призрака на верхней панели</string>
   <string name="morphe_ghost_play_toolbar_button_summary">Добавляет компактный переключатель режима призрака рядом со значками на верхней панели (нажмите для переключения, удерживайте для быстрого управления)</string>
-  <string name="morphe_ghost_play_toolbar_timed_badge">%d мин</string>
+  <string name="morphe_ghost_play_toolbar_timed_badge">%s мин</string>
   <string name="morphe_ghost_play_video_active_toast">Режим призрака активен - история просмотра и рекомендации защищены</string>
   <string name="morphe_ghost_play_video_off_toast">Режим призрака выключен для этого видео</string>
   <string name="morphe_ghost_play_view_history_title">Открыть локальную историю режима призрака</string>
   <string name="morphe_ghost_play_view_history_summary">Просматривайте и ищите историю на устройстве, продолжайте просмотр в режиме призрака или очищайте её</string>
   <string name="morphe_ghost_play_view_history_summary_empty">Записанных видео пока нет (хранятся только на этом устройстве)</string>
-  <string name="morphe_ghost_play_view_history_summary_count">Сохранено видео на устройстве: %1$d (%2$s) - нажмите, чтобы посмотреть или продолжить</string>
+  <string name="morphe_ghost_play_view_history_summary_count">Сохранено видео на устройстве: %1$s (%2$s) - нажмите, чтобы посмотреть или продолжить</string>
   <!-- misc.settings.settingsPatch -->
   <string name="morphe_native_snackbar_title">Показывать сообщения во всплывающей панели YouTube</string>
   <string name="morphe_native_snackbar_summary">Сообщения Morphe, например подтверждение нажатия кнопки воспроизведения, отображаются во всплывающей панели YouTube вместо всплывающего окна</string>
@@ -2451,4 +2445,9 @@ AVC (H.264)
   <string name="morphe_export_transcript_saved">Расшифровка сохранена</string>
   <string name="morphe_export_transcript_error">Не удалось сохранить расшифровку</string>
   <string name="morphe_captions_about_community_ass_summary">Общественные дорожки ASS/SSA используют libass для авторских стилей и анимаций. Их разметка следует сценарию, а не обычным элементам управления внешним видом. Отсутствующие шрифты могут изменить результат. Если нативные библиотеки не могут быть загружены, например при некоторых установках с root-правами, такие дорожки не отображаются.</string>
+  <!-- misc.assistant.settingsAssistantPatch -->
+  <string name="morphe_youtube_builtin_appearance_title">Внешний вид</string>
+  <string name="morphe_youtube_builtin_captions_title">Субтитры</string>
+  <string name="morphe_youtube_builtin_app_language_title">Язык приложения</string>
+  <string name="morphe_youtube_builtin_notifications_title">Уведомления</string>
 </resources>

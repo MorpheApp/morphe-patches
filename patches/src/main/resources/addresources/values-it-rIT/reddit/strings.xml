@@ -16,6 +16,10 @@
         <string name="summary_key">"First 'item' text
 Second \"item\" text"</string>
 
+    Optional <setting key>_ai_hint strings are only read by the AI settings search and are never
+    shown in the app. Use them to describe what a setting does, or the problem it fixes, in
+    everyday words that are not already in the title or summary.
+
 -->
 <resources>
   <!-- ad.hideAdsPatch -->
@@ -58,6 +62,10 @@ Second \"item\" text"</string>
   <string name="morphe_feed_auto_scroll_speed_entry_very_fast">Molto veloce</string>
   <string name="morphe_feed_auto_scroll_start">Avvia scorrimento automatico</string>
   <string name="morphe_feed_auto_scroll_stop">Ferma scorrimento automatico</string>
+  <!-- layout.snapscroll.snapFeedScrollPatch -->
+  <string name="morphe_snap_feed_scroll_title">Scorrimento rapido del feed</string>
+  <string name="morphe_snap_feed_scroll_summary_on">Ogni scorrimento rapido porta in cima al post successivo o precedente. I trascinamenti lenti scorrono normalmente</string>
+  <string name="morphe_snap_feed_scroll_summary_off">Gli scorrimenti rapidi fanno scorrere il feed liberamente</string>
   <!-- layout.avatars.highQualityAvatarsPatch -->
   <string name="morphe_high_quality_avatars_title">Avatar di alta qualità</string>
   <string name="morphe_high_quality_avatars_summary">Mostra gli avatar degli utenti a piena risoluzione</string>
@@ -165,6 +173,8 @@ Second \"item\" text"</string>
   <string name="morphe_glass_navigation_bar_color_entry_auto">Automatico</string>
   <string name="morphe_glass_navigation_bar_color_entry_light">Chiaro</string>
   <string name="morphe_glass_navigation_bar_color_entry_dark">Scuro</string>
+  <string name="morphe_glass_navigation_bar_grain_title">Grana</string>
+  <string name="morphe_glass_navigation_bar_grain_summary">Grana fine sopra il vetro, come l\'acrilico satinato. Nasconde inoltre le bande di colore in caso di sfocatura intensa</string>
   <string name="morphe_glass_navigation_bar_height_title">Altezza</string>
   <string name="morphe_glass_navigation_bar_height_summary">Altezza della barra sui telefoni</string>
   <string name="morphe_glass_navigation_bar_label_beside_icon_title">Etichetta accanto all\'icona</string>
@@ -184,6 +194,10 @@ Second \"item\" text"</string>
   <string name="morphe_glass_navigation_bar_preset_entry_material">Material 3</string>
   <string name="morphe_glass_navigation_bar_preset_entry_one_ui">One UI</string>
   <string name="morphe_glass_navigation_bar_preset_entry_color_os">ColorOS</string>
+  <string name="morphe_glass_navigation_bar_readability_title">Leggibilità</string>
+  <string name="morphe_glass_navigation_bar_readability_summary">Schiarisce la pagina dietro il vetro satinato chiaro e la scurisce dietro il vetro scuro, così che le icone e le etichette rimangano nitide</string>
+  <string name="morphe_glass_navigation_bar_refraction_title">Rifrazione</string>
+  <string name="morphe_glass_navigation_bar_refraction_summary">Il vetro smerigliato piega la pagina dietro i suoi bordi come una lente</string>
   <string name="morphe_glass_navigation_bar_round_ends_title">Estremità arrotondate</string>
   <string name="morphe_glass_navigation_bar_round_ends_summary_on">Le estremità sono completamente arrotondate</string>
   <string name="morphe_glass_navigation_bar_round_ends_summary_off">Le estremità hanno angoli arrotondati</string>
@@ -191,9 +205,14 @@ Second \"item\" text"</string>
   <string name="morphe_glass_navigation_bar_search_button_summary_on">Cerca è un pulsante rotondo accanto alla barra di navigazione, oppure sotto la barra laterale sui tablet. Per inserirlo nella barra, aggiungi Cerca in Modifica barra di navigazione</string>
   <string name="morphe_glass_navigation_bar_search_button_summary_off">La ricerca si trova nella parte superiore della Home</string>
   <string name="morphe_glass_navigation_bar_search_button_label">Cerca</string>
+  <string name="morphe_glass_navigation_bar_shine_title">Lucentezza</string>
+  <string name="morphe_glass_navigation_bar_shine_summary">La luce colpisce il bordo del vetro, più luminosa negli angoli, con un leggero bagliore lungo la parte superiore</string>
   <string name="morphe_glass_navigation_bar_show_labels_title">Mostra etichette</string>
   <string name="morphe_glass_navigation_bar_show_labels_summary_on">I pulsanti mostrano le proprie etichette</string>
   <string name="morphe_glass_navigation_bar_show_labels_summary_off">I pulsanti mostrano solo le icone</string>
+  <string name="morphe_glass_navigation_bar_sliding_selection_title">Selezione scorrevole</string>
+  <string name="morphe_glass_navigation_bar_sliding_selection_summary_on">L\'evidenziazione scorre verso il pulsante selezionato</string>
+  <string name="morphe_glass_navigation_bar_sliding_selection_summary_off">L\'evidenziazione si sposta sul pulsante selezionato senza scorrere</string>
   <string name="morphe_glass_navigation_bar_strength_title">Contrasto</string>
   <string name="morphe_glass_navigation_bar_strength_entry_clear">Disattiva</string>
   <string name="morphe_glass_navigation_bar_strength_entry_balanced">Bilanciato</string>
@@ -280,6 +299,8 @@ Second \"item\" text"</string>
   <string name="morphe_navigation_bar_shortcut_morphe_editor">Impostazioni di Morphe</string>
   <string name="morphe_navigation_bar_shortcut_popular">Popolari</string>
   <string name="morphe_navigation_bar_shortcut_popular_editor">r/popular</string>
+  <string name="morphe_navigation_bar_shortcut_saved">Salvato</string>
+  <string name="morphe_navigation_bar_shortcut_saved_editor">Post salvati</string>
   <string name="morphe_navigation_bar_shortcut_settings">Impostazioni</string>
   <string name="morphe_navigation_bar_shortcut_settings_editor">Impostazioni di Reddit</string>
   <string name="morphe_navigation_bar_tab_answers">Risposte</string>
@@ -294,7 +315,7 @@ Second \"item\" text"</string>
   <string name="morphe_navigation_bar_tabs_title">Modifica la barra di navigazione</string>
   <string name="morphe_navigation_bar_tabs_dialog_summary_profile">Trascina per riordinare. Home non può essere rimossa. La rimozione di Tu lo mostrerà come icona nella barra superiore. Le modifiche verranno applicate dopo il riavvio di Reddit.</string>
   <string name="morphe_navigation_bar_tabs_dialog_summary">Trascina per riordinare. Home e Tu non possono essere rimossi. Le modifiche verranno applicate dopo il riavvio di Reddit.</string>
-  <string name="morphe_navigation_bar_tabs_full">La barra può contenere fino a %d pulsanti. Rimuovine uno per aggiungerne un altro.</string>
+  <string name="morphe_navigation_bar_tabs_full">La barra contiene fino a %s pulsanti. Rimuovine uno per aggiungerne un altro.</string>
   <string name="morphe_navigation_bar_tabs_removed">Rimosso</string>
   <string name="morphe_subreddit_create_button_title">Pulsante Crea nelle community</string>
   <string name="morphe_subreddit_create_button_summary">Mostra un pulsante Crea post nelle community quando Crea viene rimosso dalla barra di navigazione</string>
@@ -416,6 +437,8 @@ Second \"item\" text"</string>
   <!-- layout.statusbar.seeThroughStatusBarPatch -->
   <string name="morphe_see_through_status_bar_title">Barra di stato trasparente</string>
   <string name="morphe_see_through_status_bar_summary">Il feed della home scorre verso l\'alto sotto la barra di stato e sfuma in essa. Solo per layout telefono</string>
+  <string name="morphe_see_through_status_bar_fade_title">Sfumatura barra di stato</string>
+  <string name="morphe_see_through_status_bar_fade_summary">Ombreggia la parte superiore del feed sotto la barra di stato in modo che l\'orologio e le icone rimangano leggibili. Disattiva per una barra di stato completamente trasparente</string>
   <!-- layout.subredditdialog.removeSubRedditDialogPatch -->
   <string name="morphe_remove_mature_post_dialog_title">Dialogo rimuovi post per adulti</string>
   <string name="morphe_remove_mature_post_dialog_summary">Accetta automaticamente l\'avviso sui contenuti per adulti all\'apertura di un post 18+. Richiede che i contenuti per adulti siano abilitati nelle impostazioni di Reddit</string>
@@ -638,4 +661,6 @@ Per utilizzare una versione precedente, devi &lt;b&gt;disinstallare&lt;/b&gt; Re
   <string name="morphe_share_post_content_preparing">Preparazione alla condivisione...</string>
   <!-- Shared Reddit strings -->
   <string name="morphe_filters_saved">Aggiorna il feed per applicare le modifiche</string>
+  <!-- misc.assistant.settingsAssistantPatch -->
+  <string name="morphe_reddit_builtin_notifications_title">Notifiche</string>
 </resources>

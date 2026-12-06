@@ -475,7 +475,8 @@ fun newIntent(settingsName: String) = IntentPreference.Intent(
 object PreferenceScreen : BasePreferenceScreen(
     rootScreenLayout = "@layout/preference_with_icon",
     // Sections with a line above them, like the YouTube settings.
-    groupTag = "app.morphe.extension.youtube.settings.preference.YouTubeSettingsGroupCategory"
+    groupTag = "app.morphe.extension.youtube.settings.preference.YouTubeSettingsGroupCategory",
+    groupLayout = "@layout/preference_group_title"
 ) {
     // Groups and the screens of a group are shown in the order they are declared.
     // If no preferences are added to a screen, the screen will not be added to the settings.

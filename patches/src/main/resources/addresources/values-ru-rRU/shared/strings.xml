@@ -16,6 +16,10 @@
         <string name="summary_key">"First 'item' text
 Second \"item\" text"</string>
 
+    Optional <setting key>_ai_hint strings are only read by the AI settings search and are never
+    shown in the app. Use them to describe what a setting does, or the problem it fixes, in
+    everyday words that are not already in the title or summary.
+
 -->
 <resources>
   <!-- misc.settings.settingsResourcePatch -->
@@ -37,6 +41,7 @@ Second \"item\" text"</string>
   <string name="morphe_settings_search_no_results_title">По запросу \"%s\" ничего не найдено</string>
   <string name="morphe_settings_search_no_results_summary">Попробуйте другое ключевое слово</string>
   <string name="morphe_settings_search_recent_searches">Недавние поиски</string>
+  <string name="morphe_settings_search_more_results">Больше результатов</string>
   <string name="morphe_settings_search_remove_message">Удалить из истории поиска?</string>
   <string name="morphe_settings_search_remove">Удалить из истории поиска</string>
   <string name="morphe_settings_search_clear_history">Очистить историю поиска</string>
@@ -80,6 +85,13 @@ Second \"item\" text"</string>
   <string name="morphe_settings_export_file">Экспорт в файл</string>
   <string name="morphe_settings_export_file_success">Настройки успешно экспортированы</string>
   <string name="morphe_settings_export_file_failed">Не удалось экспортировать настройки</string>
+  <string name="morphe_settings_copy_too_large_title">Настройки слишком велики для копирования</string>
+  <string name="morphe_settings_copy_too_large_message">"Ваши настройки слишком велики для копирования некоторыми клавиатурами, поэтому часть настроек может быть утеряна.
+
+Экспортируйте настройки в файл, чтобы сохранить их все, или скопируйте без самых объемных настроек."</string>
+  <string name="morphe_settings_copy_without_large">Копировать без самых объемных</string>
+  <!-- %s is a comma separated list of the setting keys that were not copied -->
+  <string name="morphe_settings_copy_without_large_success">Настройки скопированы, за исключением: %s</string>
   <!-- Names which part of Morphe the About dialog is about, under the name "Morphe". The Morphe app says "Manager" in the same place -->
   <string name="morphe_settings_about_component">Патчи</string>
   <string name="morphe_settings_about_version">Версия</string>
@@ -284,4 +296,7 @@ Second \"item\" text"</string>
   <string name="morphe_settings_delete">Удалить</string>
   <string name="morphe_settings_remove">Удалить</string>
   <string name="morphe_settings_update">Обновить</string>
+  <!-- Settings assistant -->
+  <string name="morphe_settings_ai_search_delete_confirm">Удалить</string>
+  <string name="morphe_settings_assistant_model_download_failed">Ошибка загрузки. Проверьте подключение и попробуйте снова.</string>
 </resources>

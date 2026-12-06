@@ -16,6 +16,10 @@
         <string name="summary_key">"First 'item' text
 Second \"item\" text"</string>
 
+    Optional <setting key>_ai_hint strings are only read by the AI settings search and are never
+    shown in the app. Use them to describe what a setting does, or the problem it fixes, in
+    everyday words that are not already in the title or summary.
+
 -->
 <resources>
   <!-- ad.hideAdsPatch -->
@@ -684,7 +688,8 @@ Second \"item\" text"</string>
   <string name="morphe_community_captions_title">የማህበረሰብ የርዕስ ገላጮችን አግብር</string>
   <string name="morphe_community_captions_summary">የሕዝብ ንዑስ ርዕሶችን ለማግኘት አሁን ያለውን የ YouTube ቪዲዮ መታወቂያ ወደ NekoCap ይላኩ። የንዑስ ርዕስ ይዘት የሚመጣው ትራክ ሲመርጡ ብቻ ነው።</string>
   <string name="morphe_community_captions_provider">NekoCap</string>
-  <string name="morphe_community_captions_track">%1$s · %2$s\n%3$s · %4$d ላይኮች</string>
+  <string name="morphe_community_captions_track">"%1$s · %2$s
+%3$s · %4$s likes"</string>
   <string name="morphe_community_captions_unknown_author">ያልታወቀ ተርጓሚ</string>
   <string name="morphe_community_captions_verified">የተረጋገጠ</string>
   <string name="morphe_community_captions_unverified">ያልተረጋገጠ</string>
@@ -864,31 +869,18 @@ Second \"item\" text"</string>
   <string name="morphe_caption_language_order_empty">YouTube ቋንቋውን ይመርጣል</string>
   <string name="morphe_caption_favorites_title">የሚወደዱ ቋንቋዎች</string>
   <string name="morphe_caption_favorites_empty">የሚወደዱ ቋንቋዎች የሉም</string>
-  <string name="morphe_caption_language_add">ቋንቋ አክል</string>
-  <string name="morphe_caption_language_up">ወደ ላይ አንቀሳቅስ</string>
-  <string name="morphe_caption_language_down">ወደ ታች አንቀሳቅስ</string>
-  <string name="morphe_caption_language_remove">አስወግድ</string>
   <string name="morphe_caption_language_separator">", "</string>
   <string name="morphe_caption_translation_menu_title">የራስ-ትርጉም ሜኑ</string>
   <string name="morphe_caption_translation_menu_summary">የሚወደዱ፣ የቅርብ ጊዜ እና ተጨማሪ ቋንቋዎች</string>
-  <string name="morphe_caption_translation_menu_options">የሜኑ አማራጮች</string>
   <string name="morphe_caption_translation_menu_recent">የቅርብ ጊዜ ቋንቋዎችን አሳይ</string>
   <string name="morphe_caption_translation_menu_additional">ተጨማሪ ቋንቋዎችን አሳይ</string>
-  <string name="morphe_caption_favorites_add">ወደ ተወዳጆች አክል</string>
   <string name="morphe_caption_language_search">ቋንቋዎችን ፈልግ</string>
   <string name="morphe_caption_language_app">የመተግበሪያ ቋንቋ</string>
   <string name="morphe_caption_language_selected">የተመረጡ ቋንቋዎች</string>
   <string name="morphe_caption_language_no_matches">የሚዛመዱ ቋንቋዎች የሉም</string>
-  <string name="morphe_caption_language_drag">%sን በድልባላ ለመቀየር ጎትተው ይውሰዱ</string>
-  <string name="morphe_caption_language_action">%1$s: %2$s</string>
   <string name="morphe_caption_language_priority_hint">የመጀመሪያው የሚገኝ ቋንቋ ጥቅም ላይ ውሏል።</string>
   <string name="morphe_caption_language_available">የሚገኙ ቋንቋዎች</string>
-  <string name="morphe_caption_language_limit">እስከ %d ቋንቋዎች። ሌላ ለመጨመር አንዱን ያስወግዱ።</string>
-  <string name="morphe_caption_language_modes">የቋንቋ ሁነቶች</string>
-  <string name="morphe_caption_language_priority_row">ቅድሚያ %1$d, %2$s</string>
-  <string name="morphe_caption_language_unsaved_title">ያልተቀመጡ ለውጦች</string>
-  <string name="morphe_caption_language_unsaved_message">የቋንቋ ምርጫዎችዎን ሳያስቀምጡ ወደ ኋላ ይመለሳሉ?</string>
-  <string name="morphe_caption_language_discard">ለውጦቹን ተው</string>
+  <string name="morphe_caption_language_limit">እስከ %s ቋንቋዎች። ሌላ ለመጨመር አንዱን ያስወግዱ።</string>
   <string name="morphe_caption_menu_favorites_summary">የተመረጡ፡ %s</string>
   <string name="morphe_caption_menu_recent_enabled">የቅርብ ጊዜ ቋንቋዎች በርቷል</string>
   <string name="morphe_caption_menu_additional_enabled">ተጨማሪ ቋንቋዎች በርቷል</string>
@@ -901,7 +893,6 @@ Second \"item\" text"</string>
   <string name="morphe_secondary_caption_language_summary">ቋንቋ ከመረጡ በኋላ፣ በተጫዋቹ የግርጌ ጽሁፎች ሜኑ ውስጥ ባለሁለት ቋንቋ ግርጌ ጽሁፎችን ያብሩ። የተጫኑ ትራኮች የጊዜ አቆጣጠራቸውን እና ስታይላቸውን ይጠብቃሉ። የውጭ አገልግሎት ግርጌ ጽሁፎችን የሚተረጉም ከሆነ፣ መተግበሪያው የግርጌ ጽሁፍ ጽሑፉን ወደዚያ አገልግሎት ይልካል።</string>
   <string name="morphe_stable_caption_blocks_title">የተረጋጋ የግርጌ ጽሁፍ ብሎኮች</string>
   <string name="morphe_stable_caption_blocks_summary">ራስ-ሰር ግርጌ ጽሁፎችን እንደ ሙሉ ብሎኮች ያሳዩ</string>
-  <string name="morphe_caption_secondary_picker_hint">ሁለተኛውን የግርጌ ጽሁፍ ቋንቋ ይምረጡ። በሚጫወቱበት ጊዜ፣ የተጫዋቹን የግርጌ ጽሁፎች ሜኑ ይክፈቱ እና ባለሁለት ቋንቋ ግርጌ ጽሁፎችን ያብሩ።</string>
   <string name="morphe_caption_secondary_status_preparing">ሁለተኛው ግርጌ ጽሁፍ እየተዘጋጀ ነው…</string>
   <string name="morphe_caption_secondary_status_unavailable">ሁለተኛው ግርጌ ጽሁፍ ዝግጁ አይደለም</string>
   <string name="morphe_caption_secondary_status_retry">የሁለተኛው ግርጌ ጽሁፍ ትርጉም ለጊዜው ዝግጁ አይደለም</string>
@@ -1096,6 +1087,8 @@ Second \"item\" text"</string>
   <string name="morphe_enhanced_ambient_mode_smoothing_summary">ብርሃኑ ቪዲዮውን ለመከተል የሚወስደው ጊዜ። 0 ሲሆን ቪዲዮውን በቅርብ ይከተላል</string>
   <string name="morphe_enhanced_ambient_mode_strength_title">የብርሃን ጥንካሬ</string>
   <string name="morphe_enhanced_ambient_mode_strength_summary">በሰዓቱ ገጽ እና በጥቁር አጥባዎች ላይ ብርሃኑ ምን ያህል ጠንካራ እንደሚሆን</string>
+  <string name="morphe_shorts_ambient_mode_title">የShorts ambient mode</string>
+  <string name="morphe_shorts_ambient_mode_summary">በቪዲዮው ቀለሞች ለስላሳ ብርሃን በመጠቀም በShorts ዙሪያ ያሉትን ጥቁር ቦታዎች ይሞላል</string>
   <!-- layout.hide.autoplaypreview.hideAutoplayPreviewPatch -->
   <string name="morphe_hide_autoplay_preview_title">ራስ-ሰር የቅድመእይታ ማሳያን ደብቅ</string>
   <string name="morphe_hide_autoplay_preview_summary">ራስ-ሰር ማጫወቻ ከመጀመሩ በፊት የሚመጣውን የቪዲዮ ቅድመ-እይታ በሙሉ ስክሪን ላይ ይደብቃል</string>
@@ -1129,6 +1122,7 @@ Second \"item\" text"</string>
   <string name="morphe_hide_channel_watermark_title">የቻናሉን የውሃ ምልክት ደብቅ</string>
   <string name="morphe_hide_chapters_button_title">የምዕራፎች ቁልፍን ደብቅ</string>
   <string name="morphe_hide_community_posts_title">የማህበረሰብ ልጥፎችን ደብቅ</string>
+  <string name="morphe_hide_community_posts_screen_summary">የማህበረሰብ ልጥፎች የት እንደሚደበቁ ይምረጡ</string>
   <string name="morphe_hide_compact_banner_title">አጫጭር ባነሮችን ደብቅ</string>
   <string name="morphe_hide_compact_banner_summary">ጥቃቅን ባነሮችን እና በአንዳንድ ክፍሎች መካከል ያለውን ክፍተት ይደብቃል</string>
   <string name="morphe_hide_crowdfunding_box_title">የገንዘብ ማሰባሰቢያ ሳጥኑን ደብቅ</string>
@@ -1955,13 +1949,13 @@ Second \"item\" text"</string>
   <string name="morphe_ghost_play_channels_loading_details">የቅርብ ጊዜ ቪዲዮዎች እየተጫኑ ነው…</string>
   <string name="morphe_ghost_play_channels_no_recent_videos">ምንም የቅርብ ጊዜ ቪዲዮዎች አልተገኙም (እንደገና ለመሞከር ይጫኑ)</string>
   <string name="morphe_ghost_play_channels_recent_videos">የቅርብ ጊዜ ቪዲዮዎች</string>
-  <string name="morphe_ghost_play_channels_search_count">%d ቻናሎች ተገኝተዋል — auto-ghostን ለማብራት Addን ይጫኑ</string>
+  <string name="morphe_ghost_play_channels_search_count">%s ቻናሎች ተገኝተዋል — auto-ghostን ለማንቃት Add የሚለውን ይጫኑ</string>
   <string name="morphe_ghost_play_channels_search_error">ፍለጋው አልተሳካም። እባክዎ ግንኙነትዎን ያረጋግጡ እና እንደገና ይሞክሩ።</string>
   <string name="morphe_ghost_play_channels_search_guide">የቻናሉን ስም፣ @handle፣ ወይም የYouTube ቻናሉን URL ያስገቡ እና ፈልግ የሚለውን ይጫኑ</string>
   <string name="morphe_ghost_play_channels_search_hint">የቻናሉ ስም፣ @handle፣ ወይም URL…</string>
   <string name="morphe_ghost_play_channels_search_no_results">ለዚያ ፍለጋ ምንም ቻናሎች አልተገኙም</string>
   <string name="morphe_ghost_play_channels_searching">የYouTube ቻናሎች በመፈለግ ላይ…</string>
-  <string name="morphe_ghost_play_channels_tab_saved">ተጨምረዋል (%d)</string>
+  <string name="morphe_ghost_play_channels_tab_saved">ተጨምሯል (%s)</string>
   <string name="morphe_ghost_play_channels_tab_search">ፈልግ እና ጨምር</string>
   <string name="morphe_ghost_play_enabled_title">የGhost ሁነታን አግብር</string>
   <string name="morphe_ghost_play_enabled_summary">የተመረጡ ቪዲዮዎችን፣ Shorts፣ ፍለጋዎችን፣ ቻናሎችን ወይም ሙሉ ስብሰባዎችን በታሪኩ ወይም በምክሮች ላይ ተጽዕኖ ሳያሳድሩ ለማየት ያስችላል</string>
@@ -1986,7 +1980,7 @@ Second \"item\" text"</string>
   <string name="morphe_ghost_play_history_item_removed_toast">ከአካባቢያዊ የGhost ታሪክ ተወግዷል</string>
   <string name="morphe_ghost_play_history_limit_title">የ localization Ghost ታሪክ ገደብ</string>
   <string name="morphe_ghost_play_history_limit_summary">በመሳሪያው ላይ የሚቀመጡ ከፍተኛ የቪዲዮዎች ብዛት (አሮጌዎቹ በራስ-ሰር ይወገዳሉ)</string>
-  <string name="morphe_ghost_play_history_limit_summary_active">%1$s · %2$d ቪዲዮዎች ተቀምጠዋል (%3$s)</string>
+  <string name="morphe_ghost_play_history_limit_summary_active">%1$s · %2$s ቪዲዮዎች ተቀምጠዋል (%3$s)</string>
   <string name="morphe_ghost_play_history_limit_summary_empty">%1$s · ምንም የተቀምጠው ቪዲዮ የለም</string>
   <string name="morphe_ghost_play_history_limit_100">100 ቪዲዮዎች</string>
   <string name="morphe_ghost_play_history_limit_500">500 ቪዲዮዎች</string>
@@ -1994,27 +1988,27 @@ Second \"item\" text"</string>
   <string name="morphe_ghost_play_history_limit_unlimited">ያልተገደበ</string>
   <string name="morphe_ghost_play_history_no_match">በአካባቢ Ghost ታሪክ ውስጥ የሚዛመዱ ቪዲዮዎች የሉም</string>
   <string name="morphe_ghost_play_history_search_hint">በቪዲዮ ርዕስ ወይም በቻናል ይፈልጉ…</string>
-  <string name="morphe_ghost_play_history_subtitle_size">%d ቪዲዮዎች (%s) · በ Ghost ሁኔታ ለመቀጠል ተጫኑ፣ ለማስወገድ ተጭነው ይያዙ</string>
+  <string name="morphe_ghost_play_history_subtitle_size">%s ቪዲዮዎች (%s) · በ Ghost mode ለመቀጠል ይጫኑ፣ ለማስወገድ ተጭነው ይያዙ</string>
   <string name="morphe_ghost_play_local_history_title">የ localization Ghost ታሪክን ያቆዩ</string>
   <string name="morphe_ghost_play_local_history_summary">የGhost ሞድ ቪዲዮዎችን እና የplayback ቦታዎችን በዚህ መሳሪያ ላይ ብቻ ያስታውሳል (በጭራሽ ወደ YouTube አይላኩም)</string>
   <string name="morphe_ghost_play_manage_channels_title">በራስ-ሰር ወደ Ghost የሚቀየሩ ቻናሎች</string>
   <string name="morphe_ghost_play_manage_channels_summary">ሁልጊዜ በGhost ሞድ የሚጫወቱ ቻናሎችን ይፈልጉ፣ ይጨምሩ፣ ይመርምሩ እና ያስተዳድሩ</string>
-  <string name="morphe_ghost_play_manage_channels_summary_count">%d ቻናሎች ተ yapıထားያል — ለመፈለግ፣ ለመመርመር ወይም ለማስወገድ ይጫኑ</string>
+  <string name="morphe_ghost_play_manage_channels_summary_count">%s ቻናሎች ተዋቅረዋል — ለመፈለግ፣ ለመመርመር ወይም ለማስወገድ ይጫኑ</string>
   <string name="morphe_ghost_play_mode_active_title">Ghost ሁነታ ንቁ ነው</string>
   <string name="morphe_ghost_play_mode_active_summary">ሲበራ፣ ከፊድ፣ ተዛማጅ ቪዲዮዎች ወይም ከፍለጋ በተለመደው መንገድ የሚከፍቱት እያንዳንዱ ቪዲዮ የሶስት-ነጥብ ዝርዝርን ሳይጠቀሙ በጎስት (Ghost) ሁኔታ ይጫወታል፣ እንዲሁም ፍለጋዎች በፍለጋ ታሪክ ውስጥ አይቀመጡም</string>
   <string name="morphe_ghost_play_persist_mode_title">Ghost modeን በድጋሚ ሲጀመር ያስታውስ</string>
   <string name="morphe_ghost_play_persist_mode_summary">YouTubeን ዘግተው እንደገና ሲከፍቱ እንኳ Ghost mode ክፍት ሆኖ እንዲቆይ ያደርጋል</string>
   <string name="morphe_ghost_play_player_button_title">የGhost mode ቁልፍን አሳይ</string>
   <string name="morphe_ghost_play_player_button_summary">በቪዲዮ ማጫወቻው ውስጥ የGhost mode መቀያየሪያ ቁልፍን ያሳያል (ለፈጣን ቁጥጥሮች ረጅም ተጭነው ይያዙ)</string>
-  <string name="morphe_ghost_play_quick_channel_count">%d ቻናሎች ተቀናብረዋል</string>
-  <string name="morphe_ghost_play_quick_channel_manage_btn">ዝርዝር (%d)</string>
+  <string name="morphe_ghost_play_quick_channel_count">%s ቻናሎች ተቀናብረዋል</string>
+  <string name="morphe_ghost_play_quick_channel_manage_btn">ዝርዝር (%s)</string>
   <string name="morphe_ghost_play_quick_channel_state_off">ለዚህ ቻናል Auto-ghost ጠፍቷል</string>
   <string name="morphe_ghost_play_quick_channel_state_on">ለዚህ ቻናል Auto-ghost በርቷል</string>
   <string name="morphe_ghost_play_quick_power_hint">የGhost ሁነታን ለማብራት ወይም ለማጥፋት ይጫኑ</string>
   <string name="morphe_ghost_play_quick_timer_title">የተወሰነ ጊዜ ያለው የGhost ሁነታ</string>
   <string name="morphe_ghost_play_quick_timer_cancel_keep_on">ታይመሩን አጽዳ (በሥራ ላይ ይቆይ)</string>
   <string name="morphe_ghost_play_quick_timer_change">ጊዜውን ይቀይሩ</string>
-  <string name="morphe_ghost_play_quick_timer_running">ታይመር ንቁ ነው · %d ደቂቃ ይቀራል</string>
+  <string name="morphe_ghost_play_quick_timer_running">ታይመር ንቁ ነው · %s ደቂቃ ቀርቷል</string>
   <string name="morphe_ghost_play_quick_timer_running_sub">ሲያልቅ በራሱ ወደ መደበኛ ሁነታ ይመለሳል</string>
   <string name="morphe_ghost_play_quick_timer_sub">የቆይታ ጊዜውን ለመምረጥ ይጫኑ</string>
   <string name="morphe_ghost_play_session_off_toast">የGhost ሁነታ ጠፍቷል — ወደ መደበኛ አጫዋት ተመልሷል</string>
@@ -2024,16 +2018,16 @@ Second \"item\" text"</string>
   <string name="morphe_ghost_play_timer_cancelled_keep_on_toast">ቆጣሪው ተሰርዟል — የGhost ሁነታ በርቶ ይቆያል</string>
   <string name="morphe_ghost_play_timer_custom_hint">ልዩ ደቂቃዎችን ያስገቡ (1–720)…</string>
   <string name="morphe_ghost_play_timer_invalid_toast">ከ1 እስከ 720 ደቂቃዎች መካከል ያለ የቆይታ ጊዜ ያስገቡ</string>
-  <string name="morphe_ghost_play_timer_set_toast">የGhost ሁነታ ለ%d ደቂቃዎች ንቁ ነው</string>
+  <string name="morphe_ghost_play_timer_set_toast">የ Ghost ሁነታ ለ %s ደቂቃዎች ንቁ ነው</string>
   <string name="morphe_ghost_play_toolbar_button_title">በላይኛው ባር ላይ የGhost mode መቀያየሪያን አሳይ</string>
   <string name="morphe_ghost_play_toolbar_button_summary">በላይኛው ባር አዶዎች አጠገብ አነስተኛ የGhost mode መቀያየሪያ ያስቀምጣል (ለመቀየር ይጫኑ፣ ለፈጣን ቁጥጥሮች ረጅም ተጭነው ይያዙ)</string>
-  <string name="morphe_ghost_play_toolbar_timed_badge">%dደ</string>
+  <string name="morphe_ghost_play_toolbar_timed_badge">%sm</string>
   <string name="morphe_ghost_play_video_active_toast">የGhost ሁነታ ንቁ ነው — የይታዩ ታሪኮች እና የውሳኔ ሃሳቦች የተጠበቁ ናቸው</string>
   <string name="morphe_ghost_play_video_off_toast">ለዚህ ቪዲዮ የGhost ሁነታ ጠፍቷል</string>
   <string name="morphe_ghost_play_view_history_title">የአካባቢ Ghost ታሪክን ክፈት</string>
   <string name="morphe_ghost_play_view_history_summary">በGhost ሁነታ ይመልከቱ፣ ይፈልጉ፣ ይቀጥሉ ወይም በመሳሪያዎ ላይ ያለውን ታሪክ ያጽዱ</string>
   <string name="morphe_ghost_play_view_history_summary_empty">እስካሁን የተቀረጹ ቪዲዮዎች የሉም (በዚህ መሳሪያ ላይ ብቻ የተቀመጡ)</string>
-  <string name="morphe_ghost_play_view_history_summary_count">%1$d ቪዲዮዎች በመሣሪያው ላይ ተቀምጠዋል (%2$s) — ለመመልከት ወይም ለመቀጠል ይጫኑ</string>
+  <string name="morphe_ghost_play_view_history_summary_count">%1$s ቪዲዮዎች በመሳሪያው ላይ ተቀምጠዋል (%2$s) — ለማየት ወይም ለመቀጠል ይጫኑ</string>
   <!-- misc.settings.settingsPatch -->
   <string name="morphe_native_snackbar_title">መልእክቶችን በYouTube ስናክባር ላይ አሳይ</string>
   <string name="morphe_native_snackbar_summary">የተጫዋች ቁልፍ ማረጋገጫን የመሳሰሉ የMorphe መልእክቶች ከፖፕአፕ ይልቅ በYouTube ስናክባር ላይ ይታያሉ</string>
@@ -2451,4 +2445,5 @@ OpenRouter.aiን ለመክፈት እዚህ ይጫኑ"</string>
   <string name="morphe_export_transcript_saved">ትራንስክሪፕቱ ተቀምጧል</string>
   <string name="morphe_export_transcript_error">ትራንስክሪፕቱን ማስቀመጥ አልተቻለም</string>
   <string name="morphe_captions_about_community_ass_summary">የASS/SSA ማህበረሰብ ትራኮች ለተዘጋጁ ስታይሎች እና አኒሜሽኖች libassን ይጠቀማሉ። አቀማመጣቸው ከመደበኛ ገጽታ መቆጣጠሪያዎች ይልቅ ስክሪፕቱን ይከተላል። የጎደሉ ፎንቶች ውጤቱን ሊለውጡ ይችላሉ። እንደ አንዳንድ የሩት ጭነቶች ያሉ የነቲቭ ላይብረሪዎች መጫን ካልቻሉ፣ እነዚህ ትራኮች ዝርዝር ውስጥ አይካተቱም።</string>
+  <!-- misc.assistant.settingsAssistantPatch -->
 </resources>

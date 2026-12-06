@@ -16,6 +16,10 @@
         <string name="summary_key">"First 'item' text
 Second \"item\" text"</string>
 
+    Optional <setting key>_ai_hint strings are only read by the AI settings search and are never
+    shown in the app. Use them to describe what a setting does, or the problem it fixes, in
+    everyday words that are not already in the title or summary.
+
 -->
 <resources>
   <!-- ad.hideAdsPatch -->
@@ -58,6 +62,10 @@ Second \"item\" text"</string>
   <string name="morphe_feed_auto_scroll_speed_entry_very_fast">Πολύ γρήγορη</string>
   <string name="morphe_feed_auto_scroll_start">Έναρξη αυτόματης κύλισης</string>
   <string name="morphe_feed_auto_scroll_stop">Διακοπή αυτόματης κύλισης</string>
+  <!-- layout.snapscroll.snapFeedScrollPatch -->
+  <string name="morphe_snap_feed_scroll_title">Κυλίσme feed με snap</string>
+  <string name="morphe_snap_feed_scroll_summary_on">Κάθε γρήγορο άγγιγμα γλιστρά στο πάνω μέρος της επόμενης ή προηγούμενης ανάρτησης. Οι αργές συρθίσεις κυλίσουν κανονικά</string>
+  <string name="morphe_snap_feed_scroll_summary_off">Τα γρήγορα αγγίγματα κυλίσουν το feed ελεύθερα</string>
   <!-- layout.avatars.highQualityAvatarsPatch -->
   <string name="morphe_high_quality_avatars_title">Avatar υψηλής ποιότητας</string>
   <string name="morphe_high_quality_avatars_summary">Εμφανίζει τα avatar των χρηστών σε πλήρη ανάλυση</string>
@@ -165,6 +173,8 @@ Second \"item\" text"</string>
   <string name="morphe_glass_navigation_bar_color_entry_auto">Αυτόματη</string>
   <string name="morphe_glass_navigation_bar_color_entry_light">Φωτεινό</string>
   <string name="morphe_glass_navigation_bar_color_entry_dark">Σκοτεινό</string>
+  <string name="morphe_glass_navigation_bar_grain_title">Κόκκος</string>
+  <string name="morphe_glass_navigation_bar_grain_summary">Λεπτός κόκκος πάνω από το γυαλί, όπως το ματ ακρυλικό. Επίσης κρύβει τη χρωματική ζώνη σε έντονη θολότητα</string>
   <string name="morphe_glass_navigation_bar_height_title">Ύψος</string>
   <string name="morphe_glass_navigation_bar_height_summary">Ύψος της γραμμής στα τηλέφωνα</string>
   <string name="morphe_glass_navigation_bar_label_beside_icon_title">Ετικέτα δίπλα στο εικονίδιο</string>
@@ -184,6 +194,10 @@ Second \"item\" text"</string>
   <string name="morphe_glass_navigation_bar_preset_entry_material">Material 3</string>
   <string name="morphe_glass_navigation_bar_preset_entry_one_ui">One UI</string>
   <string name="morphe_glass_navigation_bar_preset_entry_color_os">ColorOS</string>
+  <string name="morphe_glass_navigation_bar_readability_title">Αναγνωσιμότητα</string>
+  <string name="morphe_glass_navigation_bar_readability_summary">Φωτίζει τη σελίδα πίσω από το ανοιχτό ματ γυαλί και τη σκοτεινεύει πίσω από το σκούρο γυαλί, ώστε τα εικονίδια και οι ετικέτες να παραμένουν καθαρές</string>
+  <string name="morphe_glass_navigation_bar_refraction_title">Διάθλαση</string>
+  <string name="morphe_glass_navigation_bar_refraction_summary">Το ματ γυαλί λυγίζει τη σελίδα πίσω από τις άκρες του σαν φακός</string>
   <string name="morphe_glass_navigation_bar_round_ends_title">Στρογγυλά άκρα</string>
   <string name="morphe_glass_navigation_bar_round_ends_summary_on">Τα άκρα είναι πλήρως στρογγυλά</string>
   <string name="morphe_glass_navigation_bar_round_ends_summary_off">Τα άκρα έχουν στρογγυλεμένες γωνίες</string>
@@ -191,9 +205,14 @@ Second \"item\" text"</string>
   <string name="morphe_glass_navigation_bar_search_button_summary_on">Η Αναζήτηση είναι ένα κυκλικό κουμπί δίπλα στη γραμμή πλοήγησης ή κάτω από την πλαϊνή ράγα σε tablet. Για να την τοποθετήσετε μέσα στη γραμμή, προσθέστε την Αναζήτηση στην επιλογή Επεξεργασία γραμμής πλοήγησης</string>
   <string name="morphe_glass_navigation_bar_search_button_summary_off">Η Αναζήτηση βρίσκεται στο πάνω μέρος της Αρχικής</string>
   <string name="morphe_glass_navigation_bar_search_button_label">Αναζήτηση</string>
+  <string name="morphe_glass_navigation_bar_shine_title">Λάμψη</string>
+  <string name="morphe_glass_navigation_bar_shine_summary">Το φως πέφτει στην άκρη του γυαλιού, πιο έντονα στις γωνίες, με μια απαλή λάμψη κατά μήκος της κορυφής</string>
   <string name="morphe_glass_navigation_bar_show_labels_title">Εμφάνιση ετικετών</string>
   <string name="morphe_glass_navigation_bar_show_labels_summary_on">Τα κουμπιά εμφανίζουν τις ετικέτες τους</string>
   <string name="morphe_glass_navigation_bar_show_labels_summary_off">Τα κουμπιά εμφανίζουν μόνο εικονίδια</string>
+  <string name="morphe_glass_navigation_bar_sliding_selection_title">Γλιστρήση επιλογής</string>
+  <string name="morphe_glass_navigation_bar_sliding_selection_summary_on">Η ανάδειξη γλιστρά στο επιλεγμένο κουμπί</string>
+  <string name="morphe_glass_navigation_bar_sliding_selection_summary_off">Η ανάδειξη μετακινείται στο επιλεγμένο κουμπί χωρίς γλιστρήση</string>
   <string name="morphe_glass_navigation_bar_strength_title">Αντίθεση</string>
   <string name="morphe_glass_navigation_bar_strength_entry_clear">Καθαρισμός</string>
   <string name="morphe_glass_navigation_bar_strength_entry_balanced">Ισορροπημένο</string>
@@ -280,6 +299,8 @@ Second \"item\" text"</string>
   <string name="morphe_navigation_bar_shortcut_morphe_editor">Ρυθμίσεις Morphe</string>
   <string name="morphe_navigation_bar_shortcut_popular">Δημοφιλή</string>
   <string name="morphe_navigation_bar_shortcut_popular_editor">r/popular</string>
+  <string name="morphe_navigation_bar_shortcut_saved">Αποθηκεύτηκε</string>
+  <string name="morphe_navigation_bar_shortcut_saved_editor">Αποθηκευμένες αναρτήσεις</string>
   <string name="morphe_navigation_bar_shortcut_settings">Ρυθμίσεις</string>
   <string name="morphe_navigation_bar_shortcut_settings_editor">Ρυθμίσεις Reddit</string>
   <string name="morphe_navigation_bar_tab_answers">Απαντήσεις</string>
@@ -294,7 +315,7 @@ Second \"item\" text"</string>
   <string name="morphe_navigation_bar_tabs_title">Επεξεργασία γραμμής πλοήγησης</string>
   <string name="morphe_navigation_bar_tabs_dialog_summary_profile">Σύρετε για επαναταξινόμηση. Η Αρχική δεν μπορεί να αφαιρεθεί. Η αφαίρεση του Προφίλ το εμφανίζει ως εικονίδιο στην επάνω γραμμή. Οι αλλαγές εφαρμόζονται μετά την επανεκκίνηση του Reddit.</string>
   <string name="morphe_navigation_bar_tabs_dialog_summary">Σύρετε για επαναταξινόμηση. Η Αρχική και το Προφίλ δεν μπορούν να αφαιρεθούν. Οι αλλαγές εφαρμόζονται μετά την επανεκκίνηση του Reddit.</string>
-  <string name="morphe_navigation_bar_tabs_full">Η γραμμή χωράει έως και %d κουμπιά. Αφαιρέστε ένα για να προσθέσετε ένα άλλο.</string>
+  <string name="morphe_navigation_bar_tabs_full">Η γραμμή χωράει έως και %s κουμπιά. Αφαιρέστε ένα για να προσθέσετε άλλο.</string>
   <string name="morphe_navigation_bar_tabs_removed">Αφαιρέθηκε</string>
   <string name="morphe_subreddit_create_button_title">Κουμπί δημιουργίας σε κοινότητες</string>
   <string name="morphe_subreddit_create_button_summary">Εμφανίζει ένα κουμπί Δημιουργίας ανάρτησης στις κοινότητες όταν η Δημιουργία αφαιρεθεί από τη γραμμή πλοήγησης</string>
@@ -416,6 +437,8 @@ Second \"item\" text"</string>
   <!-- layout.statusbar.seeThroughStatusBarPatch -->
   <string name="morphe_see_through_status_bar_title">Διαφάνης γραμμή κατάστασης</string>
   <string name="morphe_see_through_status_bar_summary">Το feed της αρχικής σελίδαςanlagenέχει προς τα πάνω κάτω από τη γραμμή κατάστασης και σβήνει μέσα σε αυτήν. Μόνο για διάταξη τηλεφώνου</string>
+  <string name="morphe_see_through_status_bar_fade_title">Σfumάρισμα γραμμής κατάστασης</string>
+  <string name="morphe_see_through_status_bar_fade_summary">Σκιάζει το πάνω μέρος του feed κάτω από τη γραμμή κατάστασης, ώστε το ρολόι και τα εικονίδια να παραμένουν αναγνώσιμα. Απενεργοποιήστε το για μια πλήρως διαφανή γραμμή κατάστασης</string>
   <!-- layout.subredditdialog.removeSubRedditDialogPatch -->
   <string name="morphe_remove_mature_post_dialog_title">Διαλογίκο πλαίσιο αφαίρεσης ενηλίκου περιεχομένου</string>
   <string name="morphe_remove_mature_post_dialog_summary">Αποδέχεται αυτόματα την προειδοποίηση για περιεχόμενο ενηλίκων κατά το άνοιγμα μιας ανάρτησης 18+. Απαιτείται το περιεχόμενο ενηλίκων να είναι ενεργοποιημένο στις ρυθμίσεις του Reddit</string>
@@ -638,4 +661,6 @@ Second \"item\" text"</string>
   <string name="morphe_share_post_content_preparing">Προετοιμασία για κοινοποίηση…</string>
   <!-- Shared Reddit strings -->
   <string name="morphe_filters_saved">Ανανεώστε τη ροή για να εφαρμοστούν οι αλλαγές</string>
+  <!-- misc.assistant.settingsAssistantPatch -->
+  <string name="morphe_reddit_builtin_notifications_title">Ειδοποιήσεις</string>
 </resources>

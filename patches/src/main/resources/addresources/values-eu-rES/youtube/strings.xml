@@ -16,6 +16,10 @@
         <string name="summary_key">"First 'item' text
 Second \"item\" text"</string>
 
+    Optional <setting key>_ai_hint strings are only read by the AI settings search and are never
+    shown in the app. Use them to describe what a setting does, or the problem it fixes, in
+    everyday words that are not already in the title or summary.
+
 -->
 <resources>
   <!-- ad.hideAdsPatch -->
@@ -684,7 +688,8 @@ Konfigurazioa atzitzeko, gaitu Konfigurazio botoia Nabigazioa → Tresna-barra �
   <string name="morphe_community_captions_title">Gaitu komunitateko gantzeak</string>
   <string name="morphe_community_captions_summary">Bidali YouTube bideoko ID egungunea NekoCap-ri subtitulu publikoak bilatzeko. Subtituluen edukia pista bat aukeratzen duzunean bakarrik lortzen da.</string>
   <string name="morphe_community_captions_provider">NekoCap</string>
-  <string name="morphe_community_captions_track">%1$s · %2$s\n%3$s · %4$d gustuk</string>
+  <string name="morphe_community_captions_track">"%1$s · %2$s
+%3$s · %4$s gustukoak"</string>
   <string name="morphe_community_captions_unknown_author">Itzulle ezaguna</string>
   <string name="morphe_community_captions_verified">Egiaztatuta</string>
   <string name="morphe_community_captions_unverified">Egiaztatu gabe</string>
@@ -864,31 +869,18 @@ Transkripzio bat eskuragarri izan behar da. SRT eta WebVTT-k gai diren denbora-z
   <string name="morphe_caption_language_order_empty">YouTube-k aukeratzen du hizkuntza</string>
   <string name="morphe_caption_favorites_title">Hizkuntza gogokoak</string>
   <string name="morphe_caption_favorites_empty">Ez daumen hizkuntza gogokoik</string>
-  <string name="morphe_caption_language_add">Hizkuntza gehitu thanked</string>
-  <string name="morphe_caption_language_up">Gora mugitu</string>
-  <string name="morphe_caption_language_down">Behera mugitu</string>
-  <string name="morphe_caption_language_remove">Kendu</string>
   <string name="morphe_caption_language_separator">", "</string>
   <string name="morphe_caption_translation_menu_title">Auto-itzulpen menua</string>
   <string name="morphe_caption_translation_menu_summary">Gogokoak, azken hizkuntzak eta hizkuntza gehigarriak</string>
-  <string name="morphe_caption_translation_menu_options">Menuko aukerak</string>
   <string name="morphe_caption_translation_menu_recent">Erakutsi azken hizkuntzak</string>
   <string name="morphe_caption_translation_menu_additional">Erakutsi hizkuntza gehiago</string>
-  <string name="morphe_caption_favorites_add">Gehitu gogokoenak</string>
   <string name="morphe_caption_language_search">Bilatu hizkuntzak</string>
   <string name="morphe_caption_language_app">Aplikazioaren hizkuntza</string>
   <string name="morphe_caption_language_selected">Hizkuntza hautatuak</string>
   <string name="morphe_caption_language_no_matches">Ez daikio hizkuntzaik</string>
-  <string name="morphe_caption_language_drag">Arrastatu %s berrordenatzeko</string>
-  <string name="morphe_caption_language_action">%1$s: %2$s</string>
   <string name="morphe_caption_language_priority_hint">Lehen eskuragarri den hizkuntza erabiltzen da.</string>
   <string name="morphe_caption_language_available">Hizkuntza eskuragarriak</string>
-  <string name="morphe_caption_language_limit">%d hizkuntzara arte. Bat kendu beste bat gehitzeko.</string>
-  <string name="morphe_caption_language_modes">Hizkuntza moduak</string>
-  <string name="morphe_caption_language_priority_row">Lehentasuna %1$d, %2$s</string>
-  <string name="morphe_caption_language_unsaved_title">Aldaketa ez保存ak</string>
-  <string name="morphe_caption_language_unsaved_message">Hizkuntza lehentasunak gordetzeko gabe itzuli nahi zara?</string>
-  <string name="morphe_caption_language_discard">Aldaketak baztertu</string>
+  <string name="morphe_caption_language_limit">%s hizkuntzera arte. Kendu bat beste bat gehituteko.</string>
   <string name="morphe_caption_menu_favorites_summary">Gogokoak: %s</string>
   <string name="morphe_caption_menu_recent_enabled">Hizkuntza berrienak aktibatuta</string>
   <string name="morphe_caption_menu_additional_enabled">Hizkuntza gehiago aktibatuta</string>
@@ -901,7 +893,6 @@ Transkripzio bat eskuragarri izan behar da. SRT eta WebVTT-k gai diren denbora-z
   <string name="morphe_secondary_caption_language_summary">Hizkuntza bat aukeratu ondoren, aktibu azpitituluen bilingual aukera playback-eren Azpitituluen menuan. Igo itzandako track-ek beren denbora eta estiloak mantenduko dituzte. Zerbitzu external batek itzultzen baditu azpititulak, aplikazioak azpitituluen testua zerbitzu horri bidaltzen dio.</string>
   <string name="morphe_stable_caption_blocks_title">Azpitituluen blokeak egonkorrak</string>
   <string name="morphe_stable_caption_blocks_summary">Erakutsi azpititulu automatikoak bloke oso gisa</string>
-  <string name="morphe_caption_secondary_picker_hint">Aukeratu bigarren azpitituluen hizkuntza. Playback-ean, ireki playback-eren Azpitituluen menua eta aktibu azpitituluen bilingual aukera.</string>
   <string name="morphe_caption_secondary_status_preparing">Bigarren azpitituluak prestatzen ari garen...</string>
   <string name="morphe_caption_secondary_status_unavailable">Bigarren azpitituluak ez daude eskuragarri</string>
   <string name="morphe_caption_secondary_status_retry">Bigarren azpititulu itzulpena temporalean ez dago eskuragarri</string>
@@ -1096,6 +1087,8 @@ Automobilen diseinua
   <string name="morphe_enhanced_ambient_mode_smoothing_summary">Argiak bideoari jarraitzen dion denbora. 0-rekin, bideoari hurbil jarraitzen dio</string>
   <string name="morphe_enhanced_ambient_mode_strength_title">Argiaren indarra</string>
   <string name="morphe_enhanced_ambient_mode_strength_summary">Argia zenbat indartsu den relojoaren orrialdean eta barra beltzei</string>
+  <string name="morphe_shorts_ambient_mode_title">Shorts-en giro ambientea</string>
+  <string name="morphe_shorts_ambient_mode_summary">Shorts inguruko eremu ilunak bideoaren koloreetako distira leun batekin betetzen ditu</string>
   <!-- layout.hide.autoplaypreview.hideAutoplayPreviewPatch -->
   <string name="morphe_hide_autoplay_preview_title">Ezkutatu automatikoki erreproduzitzeko aurrebista</string>
   <string name="morphe_hide_autoplay_preview_summary">Autoplay hasi aurretik, pantaila osoan datorren bideoaren aurrebista ezkutatzen du</string>
@@ -1129,6 +1122,7 @@ Ezarpenak → Erreprodukzioa (edo Autoplay) → Hurrengo bideoa automatikoki err
   <string name="morphe_hide_channel_watermark_title">Ezkutatu kanalaren urmarka</string>
   <string name="morphe_hide_chapters_button_title">Ezkutatu Kapituluak botoia</string>
   <string name="morphe_hide_community_posts_title">Ezkutatu komunitate-postak</string>
+  <string name="morphe_hide_community_posts_screen_summary">Aukeratu non ezkutatu komunitateko postak</string>
   <string name="morphe_hide_compact_banner_title">Ezkutatu banner konpaktuak</string>
   <string name="morphe_hide_compact_banner_summary">Banner trinkoak eta zenbait osagaiaren arteko tartea ezkutatzen ditu</string>
   <string name="morphe_hide_crowdfunding_box_title">Ezkutatu crowdfundinga kaxa</string>
@@ -1955,13 +1949,13 @@ Zerrenda GitHub-etik deskargatzen da eta bideoak zure gailuan iragazten dira"</s
   <string name="morphe_ghost_play_channels_loading_details">Bideo berrienak kargatzen...</string>
   <string name="morphe_ghost_play_channels_no_recent_videos">Ez da bideo berrik aurkitu (sakatu berriro saiatzeko)</string>
   <string name="morphe_ghost_play_channels_recent_videos">Bideo berrienak</string>
-  <string name="morphe_ghost_play_channels_search_count">%d kanal aurkituta — sakatu Gehitu auto-ghost aktibatzeko</string>
+  <string name="morphe_ghost_play_channels_search_count">%s kanala aurkituta — sakatu Gehituta auto-ghost aktibatzeko</string>
   <string name="morphe_ghost_play_channels_search_error">Bilaketa huts egin du. Egiaztatu zure konexioa eta saiatu berriro.</string>
   <string name="morphe_ghost_play_channels_search_guide">Sartu kanal-izen bat, @handle bat edo YouTube kanalak URL bat eta sakatu Bilatu botonetan কাগজপত্র</string>
   <string name="morphe_ghost_play_channels_search_hint">Kanalaren izena, @handle edo URL…</string>
   <string name="morphe_ghost_play_channels_search_no_results">Ez da kanalik aurkitu bilaketa horretarako</string>
   <string name="morphe_ghost_play_channels_searching">YouTube kanaletan bilatzen...</string>
-  <string name="morphe_ghost_play_channels_tab_saved">Gehituta (%d)</string>
+  <string name="morphe_ghost_play_channels_tab_saved">Gehituta (%s)</string>
   <string name="morphe_ghost_play_channels_tab_search">Bilatu &amp; Gehitu</string>
   <string name="morphe_ghost_play_enabled_title">Aktibatu Ghost modua</string>
   <string name="morphe_ghost_play_enabled_summary">Bideoak, Shorts, bilaketak, kanalak edo saio osoak ikusteko aukera ematen du, ikusteko historiaan edo gomendapenetan eragina izan gabe</string>
@@ -1986,7 +1980,7 @@ Zerrenda GitHub-etik deskargatzen da eta bideoak zure gailuan iragazten dira"</s
   <string name="morphe_ghost_play_history_item_removed_toast">Ghost-en historia lokaletik kenduta</string>
   <string name="morphe_ghost_play_history_limit_title">Gogo-historia lokalaren limitea</string>
   <string name="morphe_ghost_play_history_limit_summary">Gailuan gordetzen diren bideo gehienak (sarrerak zaharrenak automatikoki kenden dira)</string>
-  <string name="morphe_ghost_play_history_limit_summary_active">%1$s · %2$d bideo gorduta (%3$s)</string>
+  <string name="morphe_ghost_play_history_limit_summary_active">%1$s · %2$s bideo gordeak (%3$s)</string>
   <string name="morphe_ghost_play_history_limit_summary_empty">%1$s · Ez da bideoik gorduta</string>
   <string name="morphe_ghost_play_history_limit_100">100 bideo</string>
   <string name="morphe_ghost_play_history_limit_500">500 bideo</string>
@@ -1994,27 +1988,27 @@ Zerrenda GitHub-etik deskargatzen da eta bideoak zure gailuan iragazten dira"</s
   <string name="morphe_ghost_play_history_limit_unlimited">Muga gabe</string>
   <string name="morphe_ghost_play_history_no_match">Ez da bideoik aurkitu Ghost lokaleko historian</string>
   <string name="morphe_ghost_play_history_search_hint">Filtratu bideoaren izenaren edo kanalaren arabera…</string>
-  <string name="morphe_ghost_play_history_subtitle_size">%d bideo (%s) · sakatu Ghost moduan berraktzeko, sakatu luze kendzeko</string>
+  <string name="morphe_ghost_play_history_subtitle_size">%s bideo (%s) · sakatu Ghost moduan berraktu kanggo, eutsi kentzeko</string>
   <string name="morphe_ghost_play_local_history_title">Ghost historiako tokiko datuak gordetu</string>
   <string name="morphe_ghost_play_local_history_summary">Gogo-moduko bideoak eta playback posizioak gogoratzen ditu gailu honetan soilik (ez dira inoiz YouTube-ra bidaltzen)</string>
   <string name="morphe_ghost_play_manage_channels_title">Kanalak Ghost moduan automatikoki</string>
   <string name="morphe_ghost_play_manage_channels_summary">Ghost moduan beti erreproduzitzen diren kanalak bilatu, gehitu, ikasi eta kudeatu</string>
-  <string name="morphe_ghost_play_manage_channels_summary_count">%d kanal konfiguratuta — sakatu bilatzeko, ikasteko edo ezabatzeko</string>
+  <string name="morphe_ghost_play_manage_channels_summary_count">%s kanal konfiguratuta — sakatu bilatzeko, aztertzeko edo kentzeko</string>
   <string name="morphe_ghost_play_mode_active_title">Ghost modua aktiboa</string>
   <string name="morphe_ghost_play_mode_active_summary">Aktibatuta dagoenean, feed-etatik, bideo ذاتgutakoetatik edo bilaketetatik normalean irekitzen dituzun bideo guztiak Ghost moduan 재생atuko dira hiru-puntuen menua erabili gabe, eta bilaketak ez dira bilaketa historian gordetuko</string>
   <string name="morphe_ghost_play_persist_mode_title">Gogoratu Ghost modua berrestartuen artean</string>
   <string name="morphe_ghost_play_persist_mode_summary">Ghost modua aktibatuta mantentzen du YouTube itxi eta berriz ireki ondoren ere</string>
   <string name="morphe_ghost_play_player_button_title">Erakutsi \'Ghost\' moduaren botoia</string>
   <string name="morphe_ghost_play_player_button_summary">Botoi bat erakutsi \'Ghost\' modua aktibatzeko/desaktibatzeko bideoatzailean (luze sakatu kontrol azkarretarako)</string>
-  <string name="morphe_ghost_play_quick_channel_count">%d kanala konfiguratuta</string>
-  <string name="morphe_ghost_play_quick_channel_manage_btn">Zerrenda (%d)</string>
+  <string name="morphe_ghost_play_quick_channel_count">%s kanal konfiguratuta</string>
+  <string name="morphe_ghost_play_quick_channel_manage_btn">Zerrenda (%s)</string>
   <string name="morphe_ghost_play_quick_channel_state_off">Auto-ghost OFF kanala honentzat</string>
   <string name="morphe_ghost_play_quick_channel_state_on">Auto-ghost ON kanala honentzat</string>
   <string name="morphe_ghost_play_quick_power_hint">Sakatu Ghost modua altxatzeko</string>
   <string name="morphe_ghost_play_quick_timer_title">Ghost modua temporizatua</string>
   <string name="morphe_ghost_play_quick_timer_cancel_keep_on">Garbitu temporizadore (ON mantendu)</string>
   <string name="morphe_ghost_play_quick_timer_change">Aldatu denbora</string>
-  <string name="morphe_ghost_play_quick_timer_running">Temporizadore aktiboa · %d min geratzen dira</string>
+  <string name="morphe_ghost_play_quick_timer_running">Temporizadorea aktibo dago · %s min geratzen dira</string>
   <string name="morphe_ghost_play_quick_timer_running_sub">Amaitu zabaltzean normalean modu aktiboera itzultzen da automatikoki</string>
   <string name="morphe_ghost_play_quick_timer_sub">Sakatu iraupena aukeratzeko remercie</string>
   <string name="morphe_ghost_play_session_off_toast">Ghost modua DESAKTIBATUTA — normaleko erreprodukzioan itzuli}</string>
@@ -2024,16 +2018,16 @@ Zerrenda GitHub-etik deskargatzen da eta bideoak zure gailuan iragazten dira"</s
   <string name="morphe_ghost_play_timer_cancelled_keep_on_toast">Temporizadorea garbituta — Ghost modua AKTIBO jarraitzen da</string>
   <string name="morphe_ghost_play_timer_custom_hint">Minutu pertsonalizatuak (1–720)…</string>
   <string name="morphe_ghost_play_timer_invalid_toast">Sartu 1 eta 720 minutoren arteko iraupena</string>
-  <string name="morphe_ghost_play_timer_set_toast">Ghost modua aktibo %d minutan</string>
+  <string name="morphe_ghost_play_timer_set_toast">Ghost modua %s minutitan aktibo dago</string>
   <string name="morphe_ghost_play_toolbar_button_title">Erakutsi Ghost moduko aktibatzaileak barrai goikoan</string>
   <string name="morphe_ghost_play_toolbar_button_summary">Ghost moduko aktibatzaile konpakto bat jartzen du barrai goikoako ikonoen ondoan (sakatu aldatzeko, sakatu luze kontrol azkarrek)</string>
-  <string name="morphe_ghost_play_toolbar_timed_badge">%dm</string>
+  <string name="morphe_ghost_play_toolbar_timed_badge">%sm</string>
   <string name="morphe_ghost_play_video_active_toast">Ghost moda aktiboa — ikusimenduen historia eta gomendapenak babestuta daude</string>
   <string name="morphe_ghost_play_video_off_toast">Ghost moda TXT bideo honentzat</string>
   <string name="morphe_ghost_play_view_history_title">Ireki Ghost-en historia lokala</string>
   <string name="morphe_ghost_play_view_history_summary">Ikusi, bilatu, berraktu Ghost moduan edo garbitu zure gailuko historiaa</string>
   <string name="morphe_ghost_play_view_history_summary_empty">Oraindik ez da biderik grabarik (gailu honetan bakarrik gorduta)</string>
-  <string name="morphe_ghost_play_view_history_summary_count">%1$d bideo gailuan gorduta (%2$s) — sakatu ikusteko edo berraktzeko</string>
+  <string name="morphe_ghost_play_view_history_summary_count">%1$s bideo gorde dira gailuan (%2$s) — sakatu ikusteko edo berraktaratzeko</string>
   <!-- misc.settings.settingsPatch -->
   <string name="morphe_native_snackbar_title">Erakutsi mezuak YouTube snackbarrean</string>
   <string name="morphe_native_snackbar_summary">Morphe mezuak, adibidez erreproduzigailu botoi baten berrespena, popup baten ordez YouTube snackbarrean erakutsiko dira</string>
@@ -2451,4 +2445,7 @@ Sakatu hemen OpenRouter.ai irekitzeko"</string>
   <string name="morphe_export_transcript_saved">Transkripzioa gordeta da</string>
   <string name="morphe_export_transcript_error">Ezin izan da transkripzioa gorde</string>
   <string name="morphe_captions_about_community_ass_summary">ASS/SSA komunitateko trackek libass erabiltzen dute idatzitako estilo eta animazioetarako. Haien layoutak scripta jarraitzen du, itxurako kontrol normaleen ordez. Fontzik faltatzea emaitza alda ditzake. Liburutegi natiboak ezin badira kargatu, root instalazio batzuetan gertatzen den bezala, track hauek ez dira zerrendatzen.</string>
+  <!-- misc.assistant.settingsAssistantPatch -->
+  <string name="morphe_youtube_builtin_playback_in_feeds_title">Erreprodukzioa feed-etan</string>
+  <string name="morphe_youtube_builtin_captions_title">Azpitituluak</string>
 </resources>

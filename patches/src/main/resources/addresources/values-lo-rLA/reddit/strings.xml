@@ -16,6 +16,10 @@
         <string name="summary_key">"First 'item' text
 Second \"item\" text"</string>
 
+    Optional <setting key>_ai_hint strings are only read by the AI settings search and are never
+    shown in the app. Use them to describe what a setting does, or the problem it fixes, in
+    everyday words that are not already in the title or summary.
+
 -->
 <resources>
   <!-- ad.hideAdsPatch -->
@@ -58,6 +62,10 @@ Second \"item\" text"</string>
   <string name="morphe_feed_auto_scroll_speed_entry_very_fast">ໄວຫຼາຍ</string>
   <string name="morphe_feed_auto_scroll_start">ເລີ່ມການເລື່ອນອັດຕະໂນມັດ</string>
   <string name="morphe_feed_auto_scroll_stop">ຢຸດການເລື່ອນອັດຕະໂນມັດ</string>
+  <!-- layout.snapscroll.snapFeedScrollPatch -->
+  <string name="morphe_snap_feed_scroll_title">ການເລື່ອນ feed ແບບ Snap</string>
+  <string name="morphe_snap_feed_scroll_summary_on">ການປັດແຕ່ລະຄັ້ງຈະເລື່ອນໄປຫາສ່ວນເທິງຂອງໂພສຖັດໄປ ຫຼື ໂພສກ່ອນໜ້ານີ້. ການລາກຊ້າໆຈະເລື່ອນຕາມປົກກະຕິ</string>
+  <string name="morphe_snap_feed_scroll_summary_off">ການປັດຈະເລື່ອນ feed ຢ່າງອິດສະຫຼະ</string>
   <!-- layout.avatars.highQualityAvatarsPatch -->
   <string name="morphe_high_quality_avatars_title">ຮູບໂປຣຟາຍຄຸນນະພາບສູງ</string>
   <string name="morphe_high_quality_avatars_summary">ສະແດງຮູບໂປຣຟາຍຂອງຜູ້ໃຊ້ໃນຄວາມລະອຽດເຕັມ</string>
@@ -165,6 +173,8 @@ Second \"item\" text"</string>
   <string name="morphe_glass_navigation_bar_color_entry_auto">ອັດຕະໂນມັດ</string>
   <string name="morphe_glass_navigation_bar_color_entry_light">ແສງ</string>
   <string name="morphe_glass_navigation_bar_color_entry_dark">ມືດ</string>
+  <string name="morphe_glass_navigation_bar_grain_title">ເມັດທราย</string>
+  <string name="morphe_glass_navigation_bar_grain_summary">ເມັດທรายລະອຽດເທິງແກ້ວ, ຄືກັບອາຄຣີລິກຝ້າ. ຍັງຊ່ວຍປົກປິດການແຍກຊັ້ນຂອງສີໃນເວລາທີ່ເຮັດໃຫ້ມົວຫຼາຍໆ</string>
   <string name="morphe_glass_navigation_bar_height_title">ຄວາມສູງ</string>
   <string name="morphe_glass_navigation_bar_height_summary">ຄວາມສູງຂອງແຖບໃນໂທລະສັບ</string>
   <string name="morphe_glass_navigation_bar_label_beside_icon_title">ປ້າຍກຳກັບຂ້າງໄອຄອນ</string>
@@ -184,6 +194,10 @@ Second \"item\" text"</string>
   <string name="morphe_glass_navigation_bar_preset_entry_material">Material 3</string>
   <string name="morphe_glass_navigation_bar_preset_entry_one_ui">One UI</string>
   <string name="morphe_glass_navigation_bar_preset_entry_color_os">ColorOS</string>
+  <string name="morphe_glass_navigation_bar_readability_title">ຄວາມສາມາດໃນການອ່ານ</string>
+  <string name="morphe_glass_navigation_bar_readability_summary">ເຮັດໃຫ້ໜ້າທີ່ຢູ່ທາງຫຼັງແກ້ວຝ້າສີອ່ອນສະຫວ່າງຂຶ້ນ ແລະ ເຮັດໃຫ້ໜ້າທີ່ຢູ່ທາງຫຼັງແກ້ວສີເຂັ້ມມືດລົງ, ເພື່ອໃຫ້ໄອຄອນ ແລະ ປ້າຍຊື່ຍັງຄົງຊັດເຈນ</string>
+  <string name="morphe_glass_navigation_bar_refraction_title">ການຫັກເຫີຍຂອງແສງ</string>
+  <string name="morphe_glass_navigation_bar_refraction_summary">ແກ້ວຝ້າເຮັດໃຫ້ໜ້າທີ່ຢູ່ທາງຫຼັງຂອບຂອງມັນໂຄ້ງຄືກັບເລນ</string>
   <string name="morphe_glass_navigation_bar_round_ends_title">ປາຍມົນ</string>
   <string name="morphe_glass_navigation_bar_round_ends_summary_on">ປາຍມີລັກສະນະມົນທັງໝົດ</string>
   <string name="morphe_glass_navigation_bar_round_ends_summary_off">ປາຍມີມຸມມົນ</string>
@@ -191,9 +205,14 @@ Second \"item\" text"</string>
   <string name="morphe_glass_navigation_bar_search_button_summary_on">ການຄົ້ນຫາແມ່ນປຸ່ມມົນທີ່ຢູ່ຖັດຈາກແຖບການນຳທາງ, ຫຼື ຢູ່ພາຍໃຕ້ແຖບດ້ານຂ້າງໃນແທັບເລັດ. ເພື່ອວາງມັນໄວ້ທາງໃນແຖບ, ໃຫ້ເພີ່ມ ການຄົ້ນຫາ ໃນ ແກ້ໄຂແຖບການນຳທາງ</string>
   <string name="morphe_glass_navigation_bar_search_button_summary_off">ການຄົ້ນຫາແມ່ນຢູ່ທາງເທິງຂອງໜ້າຫຼັກ</string>
   <string name="morphe_glass_navigation_bar_search_button_label">ຄົ້ນຫາ</string>
+  <string name="morphe_glass_navigation_bar_shine_title">ຄວາມເງົາ</string>
+  <string name="morphe_glass_navigation_bar_shine_summary">ແສງທີ່ຕົກທົບຂອບແກ້ວ, ຈະສະຫວ່າງກວ່າຢູ່ມຸມ, ພ້ອມດ້ວຍແສງຮຸ່ງນຸ້ມນວນຕາມແນວດ້ານເທິງ</string>
   <string name="morphe_glass_navigation_bar_show_labels_title">ສະແດງປ້າຍຊື່</string>
   <string name="morphe_glass_navigation_bar_show_labels_summary_on">ປຸ່ມຕ່າງໆຈະສະແດງປ້າຍຊື່ຂອງພວກມັນ</string>
   <string name="morphe_glass_navigation_bar_show_labels_summary_off">ປຸ່ມສະແດງສະເພາະໄອຄອນ</string>
+  <string name="morphe_glass_navigation_bar_sliding_selection_title">ການເລືອກແບບເລື່ອນ</string>
+  <string name="morphe_glass_navigation_bar_sliding_selection_summary_on">ຈຸດເດັ່ນຈະເລື່ອນໄປຫາປຸ່ມທີ່ຖືກເລືອກ</string>
+  <string name="morphe_glass_navigation_bar_sliding_selection_summary_off">ຈຸດເດັ່ນຈະຍ້າຍໄປຫາປຸ່ມທີ່ຖືກເລືອກໂດຍບໍ່ມີການເລື່ອນ</string>
   <string name="morphe_glass_navigation_bar_strength_title">ຄອນທຣາດ</string>
   <string name="morphe_glass_navigation_bar_strength_entry_clear">ລ້າງ</string>
   <string name="morphe_glass_navigation_bar_strength_entry_balanced">ສົມດຸນ</string>
@@ -280,6 +299,8 @@ Second \"item\" text"</string>
   <string name="morphe_navigation_bar_shortcut_morphe_editor">ການຕັ້ງຄ່າ Morphe</string>
   <string name="morphe_navigation_bar_shortcut_popular">ຍອດນິຍົມ</string>
   <string name="morphe_navigation_bar_shortcut_popular_editor">r/popular</string>
+  <string name="morphe_navigation_bar_shortcut_saved">ບັນທຶກແລ້ວ</string>
+  <string name="morphe_navigation_bar_shortcut_saved_editor">ໂພສທີ່ບັນທຶກໄວ້</string>
   <string name="morphe_navigation_bar_shortcut_settings">ການຕັ້ງຄ່າ</string>
   <string name="morphe_navigation_bar_shortcut_settings_editor">ການຕັ້ງຄ່າ Reddit</string>
   <string name="morphe_navigation_bar_tab_answers">ຄຳຕອບ</string>
@@ -294,7 +315,7 @@ Second \"item\" text"</string>
   <string name="morphe_navigation_bar_tabs_title">ແກ້ໄຂແຖບນຳທາງ</string>
   <string name="morphe_navigation_bar_tabs_dialog_summary_profile">ລາກເພື່ອຈັດລຳດັບໃໝ່. ໜ້າຫຼັກ ບໍ່ສາມາດລຶບອອກໄດ້. ການລຶບ ທ່ານ ຈະເຮັດໃຫ້ມັນສະແດງເປັນໄອຄອນໃນແຖບດ້ານເທິງ. ການປ່ຽນແປງຈະມີຜົນຫຼັງຈາກເລີ່ມ Reddit ໃໝ່.</string>
   <string name="morphe_navigation_bar_tabs_dialog_summary">ລາກເພື່ອຈັດລຳດັບໃໝ່. ໜ້າຫຼັກ ແລະ ທ່ານ ບໍ່ສາມາດລຶບອອກໄດ້. ການປ່ຽນແປງຈະມີຜົນຫຼັງຈາກເລີ່ມ Reddit ໃໝ່.</string>
-  <string name="morphe_navigation_bar_tabs_full">ແຖບນີ້ບັນຈຸປຸ່ມໄດ້ສູງສຸດ %d ປຸ່ມ. ກະລຸນາລຶບປຸ່ມໜຶ່ງອອກເພື່ອເພີ່ມປຸ່ມອື່ນ.</string>
+  <string name="morphe_navigation_bar_tabs_full">ແຖບນີ້ສາມາດບັນຈຸປຸ່ມໄດ້ສູງສຸດ %s ປຸ່ມ. ກະລຸນາລຶບປຸ່ມໜຶ່ງອອກເພື່ອເພີ່ມປຸ່ມໃໝ່.</string>
   <string name="morphe_navigation_bar_tabs_removed">ຖືກລຶບອອກแล้ว</string>
   <string name="morphe_subreddit_create_button_title">ສ້າງປຸ່ມໃນຊຸມຊົນ</string>
   <string name="morphe_subreddit_create_button_summary">ສະແດງປຸ່ມສ້າງໂພສໃນຊຸມຊົນ ເມື່ອຖືກເອົາ \'ສ້າງ\' ອອກຈາກແຖບນຳທາງ</string>
@@ -416,6 +437,8 @@ Second \"item\" text"</string>
   <!-- layout.statusbar.seeThroughStatusBarPatch -->
   <string name="morphe_see_through_status_bar_title">ແຖບສະຖານະແບບໂປ່ງໃສ</string>
   <string name="morphe_see_through_status_bar_summary">ຟີດໜ້າຫຼັກຈະເລື່ອນຂຶ້ນໄປພາຍໃຕ້ແຖບສະຖານະ ແລະ ຄ່ອຍໆເລືອນຫາຍເຂົ້າໄປ. ໃຊ້ໄດ້ກັບຮູບແບບໂທລະສັບເທົ່ານັ້ນ</string>
+  <string name="morphe_see_through_status_bar_fade_title">ການຈາງຂອງແຖບສະຖານະ</string>
+  <string name="morphe_see_through_status_bar_fade_summary">ເຮັດໃຫ້ສ່ວນເທິງຂອງຟີດພາຍໃຕ້ແຖບສະຖານະມີເງົາ ເພື່ອໃຫ້ໂມງ ແລະ ໄອຄອນຍັງຄົງອ່ານໄດ້ງ່າຍ. ປິດເພື່ອໃຫ້ແຖບສະຖານະໃສທັງໝົດ</string>
   <!-- layout.subredditdialog.removeSubRedditDialogPatch -->
   <string name="morphe_remove_mature_post_dialog_title">ກ່ອງໂຕ້ຕອບລຶບໂພສທີ່ມີເນື້ອຫາຜູ້ໃຫຍ່</string>
   <string name="morphe_remove_mature_post_dialog_summary">ຍອມຮັບຄຳເຕືອນເນື້ອຫາຜູ້ໃຫຍ່ໂດຍອັດຕະໂນມັດເມື່ອເປີດໂພສ 18+. ຮຽກຮ້ອງໃຫ້ເປີດໃຊ້ເນື້ອຫາຜູ້ໃຫຍ່ໃນການຕັ້ງຄ່າຂອງ Reddit</string>
@@ -638,4 +661,5 @@ Second \"item\" text"</string>
   <string name="morphe_share_post_content_preparing">ກຳລັງກຽມການແບ່ງປັນ…</string>
   <!-- Shared Reddit strings -->
   <string name="morphe_filters_saved">ຣີເຟຣຊ feed ເພື່ອໃຊ້ການປ່ຽນແປງ</string>
+  <!-- misc.assistant.settingsAssistantPatch -->
 </resources>

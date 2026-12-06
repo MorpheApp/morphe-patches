@@ -711,7 +711,7 @@ public final class PlayerLiveLyricsView extends View
 
     private void requestTranslation(TrackInfo track, Lyrics lyrics, String source, int generation) {
         LyricsTranslator.translate(track, lyrics, source,
-                (translatedLines, fromGoogle, fromAI, aiModel, skipped) -> {
+                (translatedLines, fromGoogle, fromAI, aiModel, skipped, failureReason) -> {
                     if (generation != derivedGeneration
                             || currentLyrics != lyrics
                             || !currentTextPlan().uses(LiveTextSource.TRANSLATED)) {

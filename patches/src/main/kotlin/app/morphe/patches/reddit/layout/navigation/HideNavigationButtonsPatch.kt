@@ -272,6 +272,27 @@ val hideNavigationButtonsPatch = patch(
                     """
                 )
 
+                // Runs the long click handler of the Profile tab, which opens the account switcher.
+                BottomNavProfileLongClickFingerprint.let { longClick ->
+                    val longClickCase = longClick.method.getInstruction<NarrowLiteralInstruction>(
+                        longClick.instructionMatches[1].index
+                    ).narrowLiteral
+                    val longClickConstructor = longClick.instructionMatches[2].methodReference
+                    val longClickType = longClickConstructor.definingClass
+
+                    addPatchInterface(
+                        EXTENSION_NAVIGATION_SCREEN_INTERFACE,
+                        "patch_longClickProfileTab",
+                        """
+                            new-instance v0, $longClickType
+                            const v1, $longClickCase
+                            invoke-direct { v0, v1, p0, p1 }, $longClickConstructor
+                            invoke-virtual { v0 }, $longClickType->invoke()Ljava/lang/Object;
+                            return-void
+                        """
+                    )
+                }
+
                 // Pushes a screen over the current tab using Reddit's navigator.
                 addPatchInterface(
                     EXTENSION_NAVIGATION_SCREEN_INTERFACE,
@@ -405,6 +426,54 @@ val hideNavigationButtonsPatch = patch(
                             move-object/from16 t1, v$composerRegister
                             invoke-static { t0, t1 }, $drawProfileButtonMethod
                         """
+                    )
+                }
+            }
+
+            // Gives the profile button the long click of the Profile tab.
+            ButtonClickableFingerprint.let {
+                val clickableMatch = it.instructionMatches.first()
+                val clickableMethod = clickableMatch.methodReference
+                val combinedClickableMethod = CombinedClickableFingerprint.method
+
+                // Same parameters as the clickable modifier. Uses the combined clickable modifier
+                // with the long click the extension returns for the click, if any.
+                val patchClickableMethod = it.classDef.addMethod(
+                    name = "patch_clickable",
+                    accessFlags = listOf(AccessFlags.PRIVATE, AccessFlags.STATIC),
+                    parameters = clickableMethod.parameterTypes.map { type -> type.toString() },
+                    returnType = clickableMethod.returnType,
+                    smali = """
+                        invoke-static/range { p6 .. p6 }, $EXTENSION_PROFILE_BUTTON_CLASS->getLongClick(Lkotlin/jvm/functions/Function0;)Lkotlin/jvm/functions/Function0;
+                        move-result-object v7
+                        if-eqz v7, :clickable
+                        move-object/from16 v0, p0
+                        move-object/from16 v1, p1
+                        move-object/from16 v2, p2
+                        move/from16 v3, p3
+                        move-object/from16 v4, p4
+                        move-object/from16 v5, p5
+                        const/4 v6, 0x0
+                        move-object/from16 v8, p6
+                        const/4 v9, 0x0
+                        invoke-static/range { v0 .. v9 }, $combinedClickableMethod
+                        move-result-object v0
+                        return-object v0
+                        :clickable
+                        invoke-static/range { p0 .. p6 }, $clickableMethod
+                        move-result-object v0
+                        return-object v0
+                    """
+                )
+
+                it.method.apply {
+                    val clickableInstruction = getInstruction<RegisterRangeInstruction>(clickableMatch.index)
+                    val startRegister = clickableInstruction.startRegister
+                    val endRegister = startRegister + clickableInstruction.registerCount - 1
+
+                    replaceInstruction(
+                        clickableMatch.index,
+                        "invoke-static/range { v$startRegister .. v$endRegister }, $patchClickableMethod"
                     )
                 }
             }
@@ -588,7 +657,7 @@ val hideNavigationButtonsPatch = patch(
                 )
             }
 
-            // Select the Favorite and Custom feed buttons while their page is shown.
+            // Select the shortcut buttons while their page is shown.
             ScreenAttachFingerprint.method.addInstruction(
                 0,
                 "invoke-static/range { p0 .. p1 }, " +

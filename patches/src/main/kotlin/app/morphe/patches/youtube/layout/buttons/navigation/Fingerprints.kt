@@ -223,6 +223,25 @@ internal object CommentReplyPaddingFeatureFlagFingerprint : Fingerprint(
 )
 
 /**
+ * 21.30+ Lays out the pane on the side of a page with two panes, such as the channel list of the
+ * subscriptions on a tablet. With the navigation bar covering the system navigation buttons and
+ * this flag, the pane is given the room for the navigation bar as bottom padding.
+ */
+internal object SidePaneBottomPaddingFingerprint : Fingerprint(
+    returnType = "V",
+    parameters = listOf(),
+    filters = listOf(
+        resourceLiteral(ResourceType.DIMEN, "parent_view_width_in_wide_mode"),
+        literal(45700803L),
+        methodCall(
+            definingClass = "Landroid/widget/FrameLayout;",
+            name = "setPadding",
+            location = MatchAfterWithin(15)
+        )
+    )
+)
+
+/**
  * Feature flags of the translucent navigation bar. 21.29 and older read each of them with a single
  * accessor method, newer targets read them inline in many classes, sometimes more than once in
  * the same method.

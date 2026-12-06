@@ -39,6 +39,7 @@ import app.morphe.extension.shared.ResourceUtils;
 import app.morphe.extension.shared.Utils;
 import app.morphe.extension.shared.settings.preference.SeekBarPreference;
 import app.morphe.extension.shared.ui.Dim;
+import app.morphe.extension.shared.ui.ViewDirection;
 import app.morphe.extension.shared.ui.glass.GlassBackdrop;
 import app.morphe.extension.shared.ui.glass.GlassCapsuleDrawable;
 
@@ -500,7 +501,7 @@ public final class MusicGlassMiniplayer {
     }
 
     private static boolean isRtl(View view) {
-        return view.getLayoutDirection() == View.LAYOUT_DIRECTION_RTL;
+        return ViewDirection.isRightToLeft(view);
     }
 
     /**
@@ -796,11 +797,10 @@ public final class MusicGlassMiniplayer {
     private static void restoreArtworkZ() {
         for (Map.Entry<View, Float> entry : artworkElevations.entrySet()) {
             View artwork = entry.getKey();
-            if (artworkElevations.containsKey(artwork)) {
-                artwork.setElevation(artworkElevations.get(artwork));
-            }
-            if (artworkTranslationZs.containsKey(artwork)) {
-                artwork.setTranslationZ(artworkTranslationZs.get(artwork));
+            artwork.setElevation(entry.getValue());
+            Float translationZ = artworkTranslationZs.get(artwork);
+            if (translationZ != null) {
+                artwork.setTranslationZ(translationZ);
             }
         }
         artworkElevations.clear();

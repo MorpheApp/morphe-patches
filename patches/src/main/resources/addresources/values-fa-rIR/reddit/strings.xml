@@ -16,6 +16,10 @@
         <string name="summary_key">"First 'item' text
 Second \"item\" text"</string>
 
+    Optional <setting key>_ai_hint strings are only read by the AI settings search and are never
+    shown in the app. Use them to describe what a setting does, or the problem it fixes, in
+    everyday words that are not already in the title or summary.
+
 -->
 <resources>
   <!-- ad.hideAdsPatch -->
@@ -58,6 +62,10 @@ Second \"item\" text"</string>
   <string name="morphe_feed_auto_scroll_speed_entry_very_fast">خیلی سریع</string>
   <string name="morphe_feed_auto_scroll_start">شروع اسکرول خودکار</string>
   <string name="morphe_feed_auto_scroll_stop">توقف اسکرول خودکار</string>
+  <!-- layout.snapscroll.snapFeedScrollPatch -->
+  <string name="morphe_snap_feed_scroll_title">پیمایش سریع فید</string>
+  <string name="morphe_snap_feed_scroll_summary_on">هر ضربه سریع، صفحه را به بالای پست بعدی یا قبلی می‌برد. کشیدن‌های آرام طبق معمول پیمایش می‌کنند</string>
+  <string name="morphe_snap_feed_scroll_summary_off">ضربه‌های سریع، فید را آزادانه پیمایش می‌کنند</string>
   <!-- layout.avatars.highQualityAvatarsPatch -->
   <string name="morphe_high_quality_avatars_title">آواتارهای با کیفیت بالا</string>
   <string name="morphe_high_quality_avatars_summary">آواتارهای کاربران را با رزولوشن کامل نمایش می‌دهد</string>
@@ -165,6 +173,8 @@ Second \"item\" text"</string>
   <string name="morphe_glass_navigation_bar_color_entry_auto">خودکار</string>
   <string name="morphe_glass_navigation_bar_color_entry_light">روشن</string>
   <string name="morphe_glass_navigation_bar_color_entry_dark">تیره</string>
+  <string name="morphe_glass_navigation_bar_grain_title">دانه‌بندی</string>
+  <string name="morphe_glass_navigation_bar_grain_summary">دانه‌بندی ظریف روی شیشه، مانند اکریلیک مات. همچنین باعث حذف خطوط رنگی در تاری‌های شدید می‌شود</string>
   <string name="morphe_glass_navigation_bar_height_title">ارتفاع</string>
   <string name="morphe_glass_navigation_bar_height_summary">ارتفاع نوار در گوشی‌ها</string>
   <string name="morphe_glass_navigation_bar_label_beside_icon_title">برچسب کنار آیکون</string>
@@ -184,6 +194,10 @@ Second \"item\" text"</string>
   <string name="morphe_glass_navigation_bar_preset_entry_material">Material 3</string>
   <string name="morphe_glass_navigation_bar_preset_entry_one_ui">One UI</string>
   <string name="morphe_glass_navigation_bar_preset_entry_color_os">ColorOS</string>
+  <string name="morphe_glass_navigation_bar_readability_title">خوانایی</string>
+  <string name="morphe_glass_navigation_bar_readability_summary">صفحه پشت شیشه مات روشن را روشن‌تر و پشت شیشه تیره را تیره‌تر می‌کند تا آیکون‌ها و برچسب‌ها واضح باقی بمانند</string>
+  <string name="morphe_glass_navigation_bar_refraction_title">شکست نور</string>
+  <string name="morphe_glass_navigation_bar_refraction_summary">شیشه مات، صفحه پشت لبه‌هایش را مانند یک لنز خم می‌کند</string>
   <string name="morphe_glass_navigation_bar_round_ends_title">پایان‌های گرد</string>
   <string name="morphe_glass_navigation_bar_round_ends_summary_on">پایان‌ها کاملاً گرد هستند</string>
   <string name="morphe_glass_navigation_bar_round_ends_summary_off">پایان‌ها دارای گوشه‌های گرد هستند</string>
@@ -191,9 +205,14 @@ Second \"item\" text"</string>
   <string name="morphe_glass_navigation_bar_search_button_summary_on">جستجو یک دکمه گرد در کنار نوار ناوبری، یا در تبلت‌ها زیر ریل کناری است. برای قرار دادن آن داخل نوار، گزینه Search را در Edit navigation bar اضافه کنید</string>
   <string name="morphe_glass_navigation_bar_search_button_summary_off">جست‌وجو در بالای صفحهٔ اصلی قرار دارد</string>
   <string name="morphe_glass_navigation_bar_search_button_label">جست‌وجو</string>
+  <string name="morphe_glass_navigation_bar_shine_title">درخشش</string>
+  <string name="morphe_glass_navigation_bar_shine_summary">تابش نور بر لبه شیشه، که در گوشه‌ها روشن‌تر است و در امتداد بالا درخشش نرمی دارد</string>
   <string name="morphe_glass_navigation_bar_show_labels_title">نمایش برچسب‌ها</string>
   <string name="morphe_glass_navigation_bar_show_labels_summary_on">دکمه‌ها برچسب‌های خود را نمایش می‌دهند</string>
   <string name="morphe_glass_navigation_bar_show_labels_summary_off">دکمه‌ها فقط آیکون‌ها را نمایش می‌دهند</string>
+  <string name="morphe_glass_navigation_bar_sliding_selection_title">انتخاب لغزان</string>
+  <string name="morphe_glass_navigation_bar_sliding_selection_summary_on">بخش هایلایت به سمت دکمه انتخاب‌شده می‌لغزد</string>
+  <string name="morphe_glass_navigation_bar_sliding_selection_summary_off">بخش هایلایت بدون لغزیدن به دکمه انتخاب‌شده منتقل می‌شود</string>
   <string name="morphe_glass_navigation_bar_strength_title">کنتراست</string>
   <string name="morphe_glass_navigation_bar_strength_entry_clear">پاک‌کردن</string>
   <string name="morphe_glass_navigation_bar_strength_entry_balanced">متعادل</string>
@@ -280,6 +299,8 @@ Second \"item\" text"</string>
   <string name="morphe_navigation_bar_shortcut_morphe_editor">تنظیمات Morphe</string>
   <string name="morphe_navigation_bar_shortcut_popular">محبوب‌ها</string>
   <string name="morphe_navigation_bar_shortcut_popular_editor">r/popular</string>
+  <string name="morphe_navigation_bar_shortcut_saved">ذخیره‌شده</string>
+  <string name="morphe_navigation_bar_shortcut_saved_editor">پست‌های ذخیره‌شده</string>
   <string name="morphe_navigation_bar_shortcut_settings">تنظیمات</string>
   <string name="morphe_navigation_bar_shortcut_settings_editor">تنظیمات Reddit</string>
   <string name="morphe_navigation_bar_tab_answers">پاسخ‌ها</string>
@@ -294,7 +315,7 @@ Second \"item\" text"</string>
   <string name="morphe_navigation_bar_tabs_title">ویرایش نوار پیمایش</string>
   <string name="morphe_navigation_bar_tabs_dialog_summary_profile">برای تغییر ترتیب بکشید. «خانه» قابل حذف نیست. حذف «شما»، آن را به صورت یک آیکون در نوار بالا نمایش می‌دهد. تغییرات پس از راه‌اندازی مجدد ردیت اعمال می‌شوند.</string>
   <string name="morphe_navigation_bar_tabs_dialog_summary">برای تغییر ترتیب بکشید. «خانه» و «شما» قابل حذف نیستند. تغییرات پس از راه‌اندازی مجدد ردیت اعمال می‌شوند.</string>
-  <string name="morphe_navigation_bar_tabs_full">این نوار تا %d دکمه را پشتیبانی می‌کند. برای افزودن دکمه جدید، یکی را حذف کنید.</string>
+  <string name="morphe_navigation_bar_tabs_full">این نوار تا %s دکمه را پشتیبانی می‌کند. برای افزودن دکمه جدید، یکی از دکمه‌های فعلی را حذف کنید.</string>
   <string name="morphe_navigation_bar_tabs_removed">حذف شده</string>
   <string name="morphe_subreddit_create_button_title">دکمه ایجاد در انجمن‌ها</string>
   <string name="morphe_subreddit_create_button_summary">زمانی که گزینه ساخت از نوار پیمایش حذف شود، دکمه ساخت پست را در انجمن‌ها نمایش می‌دهد</string>
@@ -416,6 +437,8 @@ Second \"item\" text"</string>
   <!-- layout.statusbar.seeThroughStatusBarPatch -->
   <string name="morphe_see_through_status_bar_title">نوار وضعیت شفاف</string>
   <string name="morphe_see_through_status_bar_summary">فید خانه به زیر نوار وضعیت اسکرول شده و در آن محو می‌شود. فقط برای چیدمان تلفن</string>
+  <string name="morphe_see_through_status_bar_fade_title">محو شدن نوار وضعیت</string>
+  <string name="morphe_see_through_status_bar_fade_summary">بخش بالای فید زیر نوار وضعیت را سایه‌دار می‌کند تا ساعت و آیکون‌ها خوانا باقی بمانند. برای داشتن نوار وضعیت کاملاً شفاف، این گزینه را خاموش کنید</string>
   <!-- layout.subredditdialog.removeSubRedditDialogPatch -->
   <string name="morphe_remove_mature_post_dialog_title">دیالوگ حذف پست‌های دارای محتوای بزرگسال</string>
   <string name="morphe_remove_mature_post_dialog_summary">هنگام باز کردن پست‌های ۱۸+، هشدار محتوای بزرگسال را به‌طور خودکار می‌پذیرد. این قابلیت مستلزم فعال بودن محتوای بزرگسال در تنظیمات Reddit است</string>
@@ -638,4 +661,6 @@ Second \"item\" text"</string>
   <string name="morphe_share_post_content_preparing">در حال آماده‌سازی برای اشتراک‌گذاری...</string>
   <!-- Shared Reddit strings -->
   <string name="morphe_filters_saved">برای اعمال تغییرات، فید را رفرش کنید</string>
+  <!-- misc.assistant.settingsAssistantPatch -->
+  <string name="morphe_reddit_builtin_notifications_title">اعلان‌ها</string>
 </resources>

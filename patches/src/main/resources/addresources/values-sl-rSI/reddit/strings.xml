@@ -16,6 +16,10 @@
         <string name="summary_key">"First 'item' text
 Second \"item\" text"</string>
 
+    Optional <setting key>_ai_hint strings are only read by the AI settings search and are never
+    shown in the app. Use them to describe what a setting does, or the problem it fixes, in
+    everyday words that are not already in the title or summary.
+
 -->
 <resources>
   <!-- ad.hideAdsPatch -->
@@ -58,6 +62,10 @@ Second \"item\" text"</string>
   <string name="morphe_feed_auto_scroll_speed_entry_very_fast">Zelo hitro</string>
   <string name="morphe_feed_auto_scroll_start">Začni samodejno pomikanje</string>
   <string name="morphe_feed_auto_scroll_stop">Ustavi samodejno pomikanje</string>
+  <!-- layout.snapscroll.snapFeedScrollPatch -->
+  <string name="morphe_snap_feed_scroll_title">Preklopno drsenje po vrvici</string>
+  <string name="morphe_snap_feed_scroll_summary_on">Vsak hitri zamah drsne do vrha naslednjega ali prejšnjega objave. Počasno vlečenje drsi kot običajno</string>
+  <string name="morphe_snap_feed_scroll_summary_off">Hitri zamahi drsijo po vrvici svobodno</string>
   <!-- layout.avatars.highQualityAvatarsPatch -->
   <string name="morphe_high_quality_avatars_title">Avatarji visoke kakovosti</string>
   <string name="morphe_high_quality_avatars_summary">Prikaže uporabnikove avatarje v polni ločljivosti</string>
@@ -165,6 +173,8 @@ Second \"item\" text"</string>
   <string name="morphe_glass_navigation_bar_color_entry_auto">Avtomatsko</string>
   <string name="morphe_glass_navigation_bar_color_entry_light">Svetlo</string>
   <string name="morphe_glass_navigation_bar_color_entry_dark">Temno</string>
+  <string name="morphe_glass_navigation_bar_grain_title">Zrnavost</string>
+  <string name="morphe_glass_navigation_bar_grain_summary">Fina zrnata tekstura čez steklo, podobno kot mat akril. Prav tako skrije barvne prehodne pasice pri močnem zameglitvi</string>
   <string name="morphe_glass_navigation_bar_height_title">Višina</string>
   <string name="morphe_glass_navigation_bar_height_summary">Višina vrstice na telefonih</string>
   <string name="morphe_glass_navigation_bar_label_beside_icon_title">Oznaka poleg ikone</string>
@@ -184,6 +194,10 @@ Second \"item\" text"</string>
   <string name="morphe_glass_navigation_bar_preset_entry_material">Material 3</string>
   <string name="morphe_glass_navigation_bar_preset_entry_one_ui">One UI</string>
   <string name="morphe_glass_navigation_bar_preset_entry_color_os">ColorOS</string>
+  <string name="morphe_glass_navigation_bar_readability_title">Berljivost</string>
+  <string name="morphe_glass_navigation_bar_readability_summary">Posvetli stran za svetlim mat steklom in jo zatemni za temnim steklom, tako da ostanejo ikone in oznake jasne</string>
+  <string name="morphe_glass_navigation_bar_refraction_title">Refrakcija</string>
+  <string name="morphe_glass_navigation_bar_refraction_summary">Matirano steklo na robovih ukrivlja stran za sabo kot leča</string>
   <string name="morphe_glass_navigation_bar_round_ends_title">Zaobljeni konci</string>
   <string name="morphe_glass_navigation_bar_round_ends_summary_on">Konci so popolnoma zaobljeni</string>
   <string name="morphe_glass_navigation_bar_round_ends_summary_off">Konci imajo zaobljene robove</string>
@@ -191,9 +205,14 @@ Second \"item\" text"</string>
   <string name="morphe_glass_navigation_bar_search_button_summary_on">Iskanje je okrogel gumb poleg navigacijske vrstice ali pod stransko vrstico na tablicah. Če ga želite postaviti v vrstico, dodajte Iskanje v Uredi navigacijsko vrstico</string>
   <string name="morphe_glass_navigation_bar_search_button_summary_off">Iskanje se nahaja na vrhu Domov</string>
   <string name="morphe_glass_navigation_bar_search_button_label">Iskanje</string>
+  <string name="morphe_glass_navigation_bar_shine_title">Sijaj</string>
+  <string name="morphe_glass_navigation_bar_shine_summary">Svetloba, ki zadene rob stekla, je v kotih svetlejša in ob vrhu oddaja mehki sijaj</string>
   <string name="morphe_glass_navigation_bar_show_labels_title">Pokaži oznake</string>
   <string name="morphe_glass_navigation_bar_show_labels_summary_on">Gumbi prikazujejo svoje oznake</string>
   <string name="morphe_glass_navigation_bar_show_labels_summary_off">Gumbi prikazujejo samo ikone</string>
+  <string name="morphe_glass_navigation_bar_sliding_selection_title">Drsavi izbor</string>
+  <string name="morphe_glass_navigation_bar_sliding_selection_summary_on">Poudarek drsi do izbranega gumba</string>
+  <string name="morphe_glass_navigation_bar_sliding_selection_summary_off">Poudarek se premakne do izbranega gumba brez drsenja</string>
   <string name="morphe_glass_navigation_bar_strength_title">Kontrast</string>
   <string name="morphe_glass_navigation_bar_strength_entry_clear">Prevedno</string>
   <string name="morphe_glass_navigation_bar_strength_entry_balanced">Uravnotežno</string>
@@ -280,6 +299,8 @@ Second \"item\" text"</string>
   <string name="morphe_navigation_bar_shortcut_morphe_editor">Nastavitve Morphe</string>
   <string name="morphe_navigation_bar_shortcut_popular">Priljubljeno</string>
   <string name="morphe_navigation_bar_shortcut_popular_editor">r/popular</string>
+  <string name="morphe_navigation_bar_shortcut_saved">Shranjeno</string>
+  <string name="morphe_navigation_bar_shortcut_saved_editor">Shranjeni objave</string>
   <string name="morphe_navigation_bar_shortcut_settings">Nastavitve</string>
   <string name="morphe_navigation_bar_shortcut_settings_editor">Nastavitve Reddita</string>
   <string name="morphe_navigation_bar_tab_answers">Odgovori</string>
@@ -294,7 +315,7 @@ Second \"item\" text"</string>
   <string name="morphe_navigation_bar_tabs_title">Uredi navigacijsko vrstico</string>
   <string name="morphe_navigation_bar_tabs_dialog_summary_profile">Povleci za spremembo vrstvega. Domov ne more biti odstranjen. Če odstranite meni Ti, se bo ta prikazal kot ikona v zgornji vrstici. Spremembe bodo veljale po ponovnem zagonsku Reddita.</string>
   <string name="morphe_navigation_bar_tabs_dialog_summary">Povleci za spremembo vrstvega. Domov in Ti ne morete biti odstranjena. Spremembe bodo veljale po ponovnem zagonsku Reddita.</string>
-  <string name="morphe_navigation_bar_tabs_full">V vrstici je lahko do %d gumbov. Odstranite enega, da dodate drugega.</string>
+  <string name="morphe_navigation_bar_tabs_full">V vrstici je lahko do %s gumbov. Odstranite enega, da dodate drugega.</string>
   <string name="morphe_navigation_bar_tabs_removed">Odstranjeno</string>
   <string name="morphe_subreddit_create_button_title">Gumb za ustvarjanje v skupnostih</string>
   <string name="morphe_subreddit_create_button_summary">V skupnostih prikaže gumb Ustvari objavo, če je možnost Ustvari odstranjena iz navigacijske vrstice</string>
@@ -416,6 +437,8 @@ Second \"item\" text"</string>
   <!-- layout.statusbar.seeThroughStatusBarPatch -->
   <string name="morphe_see_through_status_bar_title">Prozoren vrstec stanja</string>
   <string name="morphe_see_through_status_bar_summary">Domovni vir se pomika navzgor pod vrstec stanja in vanj izbledi. Samo za postavitev telefona</string>
+  <string name="morphe_see_through_status_bar_fade_title">Bledenje vrstice s statusom</string>
+  <string name="morphe_see_through_status_bar_fade_summary">Zaseni vrh pojavnice pod vrstico s statusom, da ostanejo ura in ikone berljive. Izklopite za popolnoma prozorno vrstico s statusom</string>
   <!-- layout.subredditdialog.removeSubRedditDialogPatch -->
   <string name="morphe_remove_mature_post_dialog_title">Dialog za odstranitev opozorila o vsebini za odrasle</string>
   <string name="morphe_remove_mature_post_dialog_summary">Avtomatsko potrdi opozorilo o vsebini za odrasle pri odpiranju objave 18+. Zahteva, da je v nastavitvah Reddita omogočena vsebina za odrasle</string>
@@ -638,4 +661,5 @@ Podatki aplikacije iz novejše različice ne delujejo s starejšimi različnicam
   <string name="morphe_share_post_content_preparing">Pripravljanje za deljenje…</string>
   <!-- Shared Reddit strings -->
   <string name="morphe_filters_saved">Osvežitei feed, da uporabite spremembe</string>
+  <!-- misc.assistant.settingsAssistantPatch -->
 </resources>

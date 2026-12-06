@@ -16,6 +16,10 @@
         <string name="summary_key">"First 'item' text
 Second \"item\" text"</string>
 
+    Optional <setting key>_ai_hint strings are only read by the AI settings search and are never
+    shown in the app. Use them to describe what a setting does, or the problem it fixes, in
+    everyday words that are not already in the title or summary.
+
 -->
 <resources>
   <!-- ad.hideAdsPatch -->
@@ -58,6 +62,10 @@ Second \"item\" text"</string>
   <string name="morphe_feed_auto_scroll_speed_entry_very_fast">Çok hızlı</string>
   <string name="morphe_feed_auto_scroll_start">Otomatik kaydırmayı başlat</string>
   <string name="morphe_feed_auto_scroll_stop">Otomatik kaydırmayı durdur</string>
+  <!-- layout.snapscroll.snapFeedScrollPatch -->
+  <string name="morphe_snap_feed_scroll_title">Akışa göre kaydırma</string>
+  <string name="morphe_snap_feed_scroll_summary_on">Her hızlı kaydırma hareketi, bir sonraki veya bir önceki gönderinin başına kayar. Yavaş sürüklemeler normal şekilde kaydırır</string>
+  <string name="morphe_snap_feed_scroll_summary_off">Hızlı kaydırmalar akışı serbestçe kaydırır</string>
   <!-- layout.avatars.highQualityAvatarsPatch -->
   <string name="morphe_high_quality_avatars_title">Yüksek kaliteli avatarlar</string>
   <string name="morphe_high_quality_avatars_summary">Kullanıcı avatarlarını tam çözünürlükte gösterir</string>
@@ -165,6 +173,8 @@ Second \"item\" text"</string>
   <string name="morphe_glass_navigation_bar_color_entry_auto">Oto</string>
   <string name="morphe_glass_navigation_bar_color_entry_light">Hafif</string>
   <string name="morphe_glass_navigation_bar_color_entry_dark">Koyu</string>
+  <string name="morphe_glass_navigation_bar_grain_title">Kumlanma</string>
+  <string name="morphe_glass_navigation_bar_grain_summary">Buzlu akrilik gibi cam üzerinde ince kumlanma sağlar. Ayrıca güçlü bulanıklıklardaki renk şeritlerini gizler</string>
   <string name="morphe_glass_navigation_bar_height_title">Yükseklik</string>
   <string name="morphe_glass_navigation_bar_height_summary">Çubuğun telefonlardaki yüksekliği</string>
   <string name="morphe_glass_navigation_bar_label_beside_icon_title">Simgesinin yanındaki etiket</string>
@@ -184,6 +194,10 @@ Second \"item\" text"</string>
   <string name="morphe_glass_navigation_bar_preset_entry_material">Material 3</string>
   <string name="morphe_glass_navigation_bar_preset_entry_one_ui">One UI</string>
   <string name="morphe_glass_navigation_bar_preset_entry_color_os">ColorOS</string>
+  <string name="morphe_glass_navigation_bar_readability_title">Okunabilirlik</string>
+  <string name="morphe_glass_navigation_bar_readability_summary">Simgelerin ve etiketlerin net kalması için açık renkli buzlu cam arkasındaki sayfayı aydınlatır, koyu renkli cam arkasındakini ise koyulaştırır</string>
+  <string name="morphe_glass_navigation_bar_refraction_title">Kırılma</string>
+  <string name="morphe_glass_navigation_bar_refraction_summary">Buzlu cam, kenarlarının arkasındaki sayfayı bir mercek gibi büker</string>
   <string name="morphe_glass_navigation_bar_round_ends_title">Yuvarlak uçlar</string>
   <string name="morphe_glass_navigation_bar_round_ends_summary_on">Uçlar tamamen yuvarlaktır</string>
   <string name="morphe_glass_navigation_bar_round_ends_summary_off">Uçlar yuvarlatılmış köşelere sahiptir</string>
@@ -191,9 +205,14 @@ Second \"item\" text"</string>
   <string name="morphe_glass_navigation_bar_search_button_summary_on">Arama, gezinti çubuğunun yanındaki veya tabletlerde yan rayın altındaki yuvarlak bir düğmedir. Onu çubuğun içine yerleştirmek için, Gezinti çubuğunu düzenle kısmından Arama\'yı ekleyin</string>
   <string name="morphe_glass_navigation_bar_search_button_summary_off">Arama, Ana Sayfa\'nın üst kısmındadır</string>
   <string name="morphe_glass_navigation_bar_search_button_label">Ara</string>
+  <string name="morphe_glass_navigation_bar_shine_title">Parlaklık</string>
+  <string name="morphe_glass_navigation_bar_shine_summary">Işık camın kenarına vurur, köşelerde daha parlaktır ve üst boyunca yumuşak bir ışıltı yayar</string>
   <string name="morphe_glass_navigation_bar_show_labels_title">Etiketleri göster</string>
   <string name="morphe_glass_navigation_bar_show_labels_summary_on">Düğmeler etiketlerini gösterir</string>
   <string name="morphe_glass_navigation_bar_show_labels_summary_off">Düğmeler yalnızca simgeleri gösterir</string>
+  <string name="morphe_glass_navigation_bar_sliding_selection_title">Kayan seçim</string>
+  <string name="morphe_glass_navigation_bar_sliding_selection_summary_on">Vurgu, seçilen düğmeye doğru kayar</string>
+  <string name="morphe_glass_navigation_bar_sliding_selection_summary_off">Vurgu, kaymadan seçilen düğmeye geçer</string>
   <string name="morphe_glass_navigation_bar_strength_title">Kontrast</string>
   <string name="morphe_glass_navigation_bar_strength_entry_clear">Temiz</string>
   <string name="morphe_glass_navigation_bar_strength_entry_balanced">Dengeli</string>
@@ -280,6 +299,8 @@ Second \"item\" text"</string>
   <string name="morphe_navigation_bar_shortcut_morphe_editor">Morphe ayarları</string>
   <string name="morphe_navigation_bar_shortcut_popular">Popüler</string>
   <string name="morphe_navigation_bar_shortcut_popular_editor">r/popüler</string>
+  <string name="morphe_navigation_bar_shortcut_saved">Kaydedildi</string>
+  <string name="morphe_navigation_bar_shortcut_saved_editor">Kaydedilen gönderiler</string>
   <string name="morphe_navigation_bar_shortcut_settings">Ayarlar</string>
   <string name="morphe_navigation_bar_shortcut_settings_editor">Reddit ayarları</string>
   <string name="morphe_navigation_bar_tab_answers">Yanıtlar</string>
@@ -294,7 +315,7 @@ Second \"item\" text"</string>
   <string name="morphe_navigation_bar_tabs_title">Gezinme çubuğunu düzenle</string>
   <string name="morphe_navigation_bar_tabs_dialog_summary_profile">Yeniden sıralamak için sürükleyin. Ana Sayfa kaldırılamaz. Siz sekmesini kaldırmak, onu üst çubukta bir simge olarak gösterir. Değişiklikler Reddit yeniden başlatıldıktan sonra uygulanır.</string>
   <string name="morphe_navigation_bar_tabs_dialog_summary">Yeniden sıralamak için sürükleyin. Ana Sayfa ve Siz kaldırılamaz. Değişiklikler Reddit yeniden başlatıldıktan sonra uygulanır.</string>
-  <string name="morphe_navigation_bar_tabs_full">Çubuk en fazla %d düğme alır. Başka bir tane eklemek için birini kaldırın.</string>
+  <string name="morphe_navigation_bar_tabs_full">Çubuk en fazla %s düğme tutar. Başka bir tane eklemek için birini kaldırın.</string>
   <string name="morphe_navigation_bar_tabs_removed">Kaldırıldı</string>
   <string name="morphe_subreddit_create_button_title">Topluluklarda oluştur düğmesi</string>
   <string name="morphe_subreddit_create_button_summary">Oluştur seçeneği gezinti çubuğundan kaldırıldığında, topluluklarda bir Gönderi oluştur düğmesi gösterir</string>
@@ -416,6 +437,8 @@ Second \"item\" text"</string>
   <!-- layout.statusbar.seeThroughStatusBarPatch -->
   <string name="morphe_see_through_status_bar_title">Şeffaf durum çubuğu</string>
   <string name="morphe_see_through_status_bar_summary">Ana akış durum çubuğunun altında yukarı kaydırılır ve içinde kaybolur. Yalnızca telefon düzeni</string>
+  <string name="morphe_see_through_status_bar_fade_title">Durum çubuğu karartması</string>
+  <string name="morphe_see_through_status_bar_fade_summary">Saat ve simgelerin okunabilir kalması için durum çubuğunun altındaki akışın üst kısmını gölgeler. Tamamen şeffaf bir durum çubuğu için kapatın</string>
   <!-- layout.subredditdialog.removeSubRedditDialogPatch -->
   <string name="morphe_remove_mature_post_dialog_title">Yetişkin içerikli gönderi diyaloğunu kaldır</string>
   <string name="morphe_remove_mature_post_dialog_summary">18+ bir gönderi açıldığında yetişkin içerik uyarısını otomatik olarak kabul eder. Reddit ayarlarında yetişkin içeriğin etkinleştirilmiş olması gerekir</string>
@@ -637,4 +660,6 @@ Daha eski bir sürümü kullanmak için, Reddit'i &lt;b&gt;kaldırıp&lt;/b&gt; 
   <string name="morphe_share_post_content_preparing">Paylaşım hazırlanıyor…</string>
   <!-- Shared Reddit strings -->
   <string name="morphe_filters_saved">Değişiklikleri uygulamak için akışı yenileyin</string>
+  <!-- misc.assistant.settingsAssistantPatch -->
+  <string name="morphe_reddit_builtin_notifications_title">Bildirimler</string>
 </resources>

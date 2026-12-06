@@ -16,6 +16,10 @@
         <string name="summary_key">"First 'item' text
 Second \"item\" text"</string>
 
+    Optional <setting key>_ai_hint strings are only read by the AI settings search and are never
+    shown in the app. Use them to describe what a setting does, or the problem it fixes, in
+    everyday words that are not already in the title or summary.
+
 -->
 <resources>
   <!-- ad.hideAdsPatch -->
@@ -58,6 +62,10 @@ Second \"item\" text"</string>
   <string name="morphe_feed_auto_scroll_speed_entry_very_fast">เร็วมาก</string>
   <string name="morphe_feed_auto_scroll_start">เริ่มเลื่อนอัตโนมัติ</string>
   <string name="morphe_feed_auto_scroll_stop">หยุดเลื่อนอัตโนมัติ</string>
+  <!-- layout.snapscroll.snapFeedScrollPatch -->
+  <string name="morphe_snap_feed_scroll_title">การเลื่อนฟีดแบบ Snap</string>
+  <string name="morphe_snap_feed_scroll_summary_on">การปัดแต่ละครั้งจะเลื่อนไปยังด้านบนของโพสต์ถัดไปหรือก่อนหน้า การลากช้าๆ จะเลื่อนตามปกติ</string>
+  <string name="morphe_snap_feed_scroll_summary_off">การปัดจะเลื่อนฟีดได้อย่างอิสระ</string>
   <!-- layout.avatars.highQualityAvatarsPatch -->
   <string name="morphe_high_quality_avatars_title">อวตารคุณภาพสูง</string>
   <string name="morphe_high_quality_avatars_summary">แสดงอวตารของผู้ใช้ด้วยความละเอียดเต็ม</string>
@@ -165,6 +173,8 @@ Second \"item\" text"</string>
   <string name="morphe_glass_navigation_bar_color_entry_auto">อัตโนมัติ</string>
   <string name="morphe_glass_navigation_bar_color_entry_light">สว่าง</string>
   <string name="morphe_glass_navigation_bar_color_entry_dark">มืด</string>
+  <string name="morphe_glass_navigation_bar_grain_title">เกรน</string>
+  <string name="morphe_glass_navigation_bar_grain_summary">เกรนละเอียดบนกระจก เช่นเดียวกับอะคริลิกแบบฝ้า นอกจากนี้ยังช่วยซ่อนการไล่ระดับสีในส่วนที่มีการเบลออย่างรุนแรง</string>
   <string name="morphe_glass_navigation_bar_height_title">ความสูง</string>
   <string name="morphe_glass_navigation_bar_height_summary">ความสูงของแถบบนโทรศัพท์</string>
   <string name="morphe_glass_navigation_bar_label_beside_icon_title">ป้ายกำกับข้างไอคอน</string>
@@ -184,6 +194,10 @@ Second \"item\" text"</string>
   <string name="morphe_glass_navigation_bar_preset_entry_material">Material 3</string>
   <string name="morphe_glass_navigation_bar_preset_entry_one_ui">One UI</string>
   <string name="morphe_glass_navigation_bar_preset_entry_color_os">ColorOS</string>
+  <string name="morphe_glass_navigation_bar_readability_title">ความสามารถในการอ่าน</string>
+  <string name="morphe_glass_navigation_bar_readability_summary">ทำให้หน้าที่อยู่เบื้องหลังกระจกฝ้าสีอ่อนสว่างขึ้น และทำให้หน้าที่อยู่เบื้องหลังกระจกสีเข้มมืดลง เพื่อให้ไอคอนและป้ายกำกับยังคงชัดเจน</string>
+  <string name="morphe_glass_navigation_bar_refraction_title">การหักเหของแสง</string>
+  <string name="morphe_glass_navigation_bar_refraction_summary">กระจกฝ้าจะหักเหหน้าเพจที่อยู่หลังขอบกระจกเหมือนเลนส์</string>
   <string name="morphe_glass_navigation_bar_round_ends_title">ปลายมน</string>
   <string name="morphe_glass_navigation_bar_round_ends_summary_on">ส่วนปลายมีความมนอย่างสมบูรณ์</string>
   <string name="morphe_glass_navigation_bar_round_ends_summary_off">ส่วนปลายมีมุมโค้งมน</string>
@@ -191,9 +205,14 @@ Second \"item\" text"</string>
   <string name="morphe_glass_navigation_bar_search_button_summary_on">การค้นหาเป็นปุ่มกลมที่อยู่ถัดจากแถบนำทาง หรืออยู่ใต้แถบด้านข้างในแท็บเล็ต หากต้องการนำไปไว้ในแถบ ให้เพิ่มการค้นหาใน แก้ไขแถบนำทาง</string>
   <string name="morphe_glass_navigation_bar_search_button_summary_off">ปุ่มค้นหาจะอยู่ที่ด้านบนของหน้าแรก</string>
   <string name="morphe_glass_navigation_bar_search_button_label">ค้นหา</string>
+  <string name="morphe_glass_navigation_bar_shine_title">ความเงา</string>
+  <string name="morphe_glass_navigation_bar_shine_summary">แสงตกกระทบที่ขอบกระจก โดยจะสว่างขึ้นที่บริเวณมุม และมีความเปล่งปลั่งอย่างนุ่มนวลตามแนวขอบด้านบน</string>
   <string name="morphe_glass_navigation_bar_show_labels_title">แสดงป้ายกำกับ</string>
   <string name="morphe_glass_navigation_bar_show_labels_summary_on">แสดงทั้งไอคอนและป้ายกำกับบนปุ่ม</string>
   <string name="morphe_glass_navigation_bar_show_labels_summary_off">แสดงเฉพาะไอคอนบนปุ่ม</string>
+  <string name="morphe_glass_navigation_bar_sliding_selection_title">การเลือกแบบเลื่อน</string>
+  <string name="morphe_glass_navigation_bar_sliding_selection_summary_on">ไฮไลต์จะเลื่อนไปยังปุ่มที่เลือก</string>
+  <string name="morphe_glass_navigation_bar_sliding_selection_summary_off">ไฮไลต์จะย้ายไปยังปุ่มที่เลือกโดยไม่มีการเลื่อน</string>
   <string name="morphe_glass_navigation_bar_strength_title">ความคมชัด</string>
   <string name="morphe_glass_navigation_bar_strength_entry_clear">โปร่งใส</string>
   <string name="morphe_glass_navigation_bar_strength_entry_balanced">สมดุล</string>
@@ -280,6 +299,8 @@ Second \"item\" text"</string>
   <string name="morphe_navigation_bar_shortcut_morphe_editor">การตั้งค่า Morphe</string>
   <string name="morphe_navigation_bar_shortcut_popular">ยอดนิยม</string>
   <string name="morphe_navigation_bar_shortcut_popular_editor">r/popular</string>
+  <string name="morphe_navigation_bar_shortcut_saved">บันทึกแล้ว</string>
+  <string name="morphe_navigation_bar_shortcut_saved_editor">โพสต์ที่บันทึกไว้</string>
   <string name="morphe_navigation_bar_shortcut_settings">การตั้งค่า</string>
   <string name="morphe_navigation_bar_shortcut_settings_editor">การตั้งค่า Reddit</string>
   <string name="morphe_navigation_bar_tab_answers">คำตอบ</string>
@@ -294,7 +315,7 @@ Second \"item\" text"</string>
   <string name="morphe_navigation_bar_tabs_title">แก้ไขแถบนำทาง</string>
   <string name="morphe_navigation_bar_tabs_dialog_summary_profile">ลากเพื่อจัดลำดับใหม่ ไม่สามารถนำหน้าแรกออกได้ การนำ คุณ ออกจะทำให้แสดงเป็นไอคอนในแถบด้านบน การเปลี่ยนแปลงจะมีผลหลังจากเริ่มการทำงานของ Reddit ใหม่</string>
   <string name="morphe_navigation_bar_tabs_dialog_summary">ลากเพื่อจัดลำดับใหม่ ไม่สามารถนำหน้าแรกและ คุณ ออกได้ การเปลี่ยนแปลงจะมีผลหลังจากเริ่มการทำงานของ Reddit ใหม่</string>
-  <string name="morphe_navigation_bar_tabs_full">แถบนี้รองรับปุ่มสูงสุด %d ปุ่ม โปรดลบปุ่มหนึ่งออกเพื่อเพิ่มปุ่มอื่น</string>
+  <string name="morphe_navigation_bar_tabs_full">แถบเครื่องมือรองรับปุ่มได้สูงสุด %s ปุ่ม โปรดนำปุ่มหนึ่งออกเพื่อเพิ่มปุ่มอื่น</string>
   <string name="morphe_navigation_bar_tabs_removed">นำออกแล้ว</string>
   <string name="morphe_subreddit_create_button_title">ปุ่มสร้างในชุมชน</string>
   <string name="morphe_subreddit_create_button_summary">แสดงปุ่มสร้างโพสต์ในชุมชนเมื่อนำ \"สร้าง\" ออกจากแถบนำทาง</string>
@@ -416,6 +437,8 @@ Second \"item\" text"</string>
   <!-- layout.statusbar.seeThroughStatusBarPatch -->
   <string name="morphe_see_through_status_bar_title">แถบสถานะแบบโปร่งใส</string>
   <string name="morphe_see_through_status_bar_summary">ฟีดหน้าหลักจะเลื่อนขึ้นไปใต้แถบสถานะและค่อยๆ จางหายไป ใช้ได้กับเลย์เอาต์โทรศัพท์เท่านั้น</string>
+  <string name="morphe_see_through_status_bar_fade_title">การไล่ระดับสีของแถบสถานะ</string>
+  <string name="morphe_see_through_status_bar_fade_summary">ไล่ระดับสีที่ด้านบนของฟีดใต้แถบสถานะ เพื่อให้นาฬิกาและไอคอนยังคงอ่านได้ง่าย ปิดเพื่อใช้แถบสถานะที่โปร่งใสทั้งหมด</string>
   <!-- layout.subredditdialog.removeSubRedditDialogPatch -->
   <string name="morphe_remove_mature_post_dialog_title">ไดอะล็อกลบโพสต์ที่มีเนื้อหาสำหรับผู้ใหญ่</string>
   <string name="morphe_remove_mature_post_dialog_summary">ยอมรับคำเตือนเนื้อหาสำหรับผู้ใหญ่โดยอัตโนมัติเมื่อเปิดโพสต์ 18+ จำเป็นต้องเปิดใช้งานเนื้อหาสำหรับผู้ใหญ่ในการตั้งค่าของ Reddit</string>
@@ -638,4 +661,6 @@ Second \"item\" text"</string>
   <string name="morphe_share_post_content_preparing">กำลังเตรียมการแชร์…</string>
   <!-- Shared Reddit strings -->
   <string name="morphe_filters_saved">รีเฟรชฟีดเพื่อใช้การเปลี่ยนแปลง</string>
+  <!-- misc.assistant.settingsAssistantPatch -->
+  <string name="morphe_reddit_builtin_notifications_title">การแจ้งเตือน</string>
 </resources>

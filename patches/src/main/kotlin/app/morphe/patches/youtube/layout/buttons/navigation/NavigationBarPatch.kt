@@ -17,6 +17,7 @@ import app.morphe.patcher.extensions.InstructionExtensions.addInstructions
 import app.morphe.patcher.extensions.InstructionExtensions.getInstruction
 import app.morphe.patcher.extensions.InstructionExtensions.instructions
 import app.morphe.patcher.extensions.InstructionExtensions.replaceInstruction
+import app.morphe.patcher.methodCall
 import app.morphe.patcher.patch.PatchException
 import app.morphe.patcher.patch.booleanOption
 import app.morphe.patcher.patch.mutableClassDefBy
@@ -27,6 +28,7 @@ import app.morphe.patcher.util.addInstructionsAtControlFlowLabel
 import app.morphe.patcher.util.addMethod
 import app.morphe.patcher.util.addPatchInterface
 import app.morphe.patcher.util.cloneParameters
+import app.morphe.patcher.util.findInstructionIndicesReversedOrThrow
 import app.morphe.patcher.util.getReference
 import app.morphe.patcher.util.matchAllMethodIndicesForEach
 import app.morphe.patcher.util.registersUsed
@@ -559,6 +561,32 @@ val navigationBarPatch = patch(
                         nop
                     """
                 )
+            }
+        }
+
+        // https://github.com/MorpheApp/morphe-patches/issues/5911
+        // On a page with two panes, such as the subscriptions on a tablet, the pane on the side is given
+        // the room for the navigation bar as bottom padding, so its list ends above the bar, and the room
+        // beside the bar is left empty. The room is given to the list instead, which draws into its padding,
+        // as the feed beside it. The pane is given no bottom padding when it is moved above the feed,
+        // so every padding of the pane set here is handed to the extension.
+        if (is_21_30_or_greater) {
+            SidePaneBottomPaddingFingerprint.method.apply {
+                findInstructionIndicesReversedOrThrow(
+                    methodCall(definingClass = "Landroid/widget/FrameLayout;", name = "setPadding")
+                ).forEach { index ->
+                    val instruction = getInstruction<FiveRegisterInstruction>(index)
+                    val paneRegister = instruction.registerC
+                    val bottomPaddingRegister = instruction.registerG
+
+                    addInstructions(
+                        index,
+                        """
+                            invoke-static { v$paneRegister, v$bottomPaddingRegister }, $EXTENSION_CLASS->getSidePaneBottomPadding(Landroid/view/View;I)I
+                            move-result v$bottomPaddingRegister
+                        """
+                    )
+                }
             }
         }
 

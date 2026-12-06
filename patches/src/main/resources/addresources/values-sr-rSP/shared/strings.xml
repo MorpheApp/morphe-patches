@@ -16,6 +16,10 @@
         <string name="summary_key">"First 'item' text
 Second \"item\" text"</string>
 
+    Optional <setting key>_ai_hint strings are only read by the AI settings search and are never
+    shown in the app. Use them to describe what a setting does, or the problem it fixes, in
+    everyday words that are not already in the title or summary.
+
 -->
 <resources>
   <!-- misc.settings.settingsResourcePatch -->
@@ -37,6 +41,7 @@ Second \"item\" text"</string>
   <string name="morphe_settings_search_no_results_title">Нису пронађени резултати за „%s”</string>
   <string name="morphe_settings_search_no_results_summary">Покушајте са другом кључном речи</string>
   <string name="morphe_settings_search_recent_searches">Недавне претраге</string>
+  <string name="morphe_settings_search_more_results">Више резултата</string>
   <string name="morphe_settings_search_remove_message">Уклонити из историје претраге?</string>
   <string name="morphe_settings_search_remove">Уклони из историје претраге</string>
   <string name="morphe_settings_search_clear_history">Очисти историју претраге</string>
@@ -80,6 +85,13 @@ Second \"item\" text"</string>
   <string name="morphe_settings_export_file">Извоз у фајл</string>
   <string name="morphe_settings_export_file_success">Успешно извезени подешавања</string>
   <string name="morphe_settings_export_file_failed">Подешавања су успешно извезена</string>
+  <string name="morphe_settings_copy_too_large_title">Подешавања су превелики за копирање</string>
+  <string name="morphe_settings_copy_too_large_message">"Ваша подешавања су превелика за копирање на неким тастатурама, и део подешавања може biti изгубљен.
+
+Извезите подешавања у датотеку како бисте сачували све, или копирајте без највећих подешавања."</string>
+  <string name="morphe_settings_copy_without_large">Копирај без највећих</string>
+  <!-- %s is a comma separated list of the setting keys that were not copied -->
+  <string name="morphe_settings_copy_without_large_success">Подешавања су копирана, изузев: %s</string>
   <!-- Names which part of Morphe the About dialog is about, under the name "Morphe". The Morphe app says "Manager" in the same place -->
   <string name="morphe_settings_about_component">Закрпе</string>
   <string name="morphe_settings_about_version">Верзија</string>
@@ -284,4 +296,5 @@ Second \"item\" text"</string>
   <string name="morphe_settings_delete">Избриши</string>
   <string name="morphe_settings_remove">Уклони</string>
   <string name="morphe_settings_update">Ажурирај</string>
+  <!-- Settings assistant -->
 </resources>

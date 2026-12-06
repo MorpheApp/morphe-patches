@@ -118,7 +118,10 @@ public class SearchResultsAdapter extends ArrayAdapter<BaseSearchResultItem> {
     @Override
     public int getItemViewType(int position) {
         BaseSearchResultItem item = getItem(position);
-        return item == null ? 0 : item.preferenceType.ordinal();
+        if (item == null) return 0;
+        // A custom view belongs to its row and must not be handed to another one.
+        if (item.preferenceType == BaseSearchResultItem.ViewType.CUSTOM_VIEW) return IGNORE_ITEM_VIEW_TYPE;
+        return item.preferenceType.ordinal();
     }
 
     @Override
@@ -131,6 +134,7 @@ public class SearchResultsAdapter extends ArrayAdapter<BaseSearchResultItem> {
     public View getView(int position, @Nullable View convertView, @NonNull ViewGroup parent) {
         BaseSearchResultItem item = getItem(position);
         if (item == null) return new View(getContext());
+        if (item instanceof BaseSearchResultItem.ViewItem viewItem) return viewItem.view;
         // Use the ViewType enum.
         BaseSearchResultItem.ViewType viewType = item.preferenceType;
         // Create or reuse preference view based on type.
@@ -141,7 +145,9 @@ public class SearchResultsAdapter extends ArrayAdapter<BaseSearchResultItem> {
     public boolean isEnabled(int position) {
         BaseSearchResultItem item = getItem(position);
         // Disable for NO_RESULTS items to prevent ripple/selection.
-        return item != null && item.preferenceType != BaseSearchResultItem.ViewType.NO_RESULTS;
+        // Custom views handle their own clicks.
+        return item != null && item.preferenceType != BaseSearchResultItem.ViewType.NO_RESULTS
+                && item.preferenceType != BaseSearchResultItem.ViewType.CUSTOM_VIEW;
     }
 
     /**
@@ -342,7 +348,7 @@ public class SearchResultsAdapter extends ArrayAdapter<BaseSearchResultItem> {
     /**
      * Navigates to the settings screen containing the given search result item and triggers scrolling.
      */
-    protected void navigateAndScrollToPreference(BaseSearchResultItem item) {
+    public void navigateAndScrollToPreference(BaseSearchResultItem item) {
         // No navigation for URL_LINK items.
         if (item.preferenceType == BaseSearchResultItem.ViewType.URL_LINK) return;
 

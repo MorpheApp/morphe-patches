@@ -16,6 +16,10 @@
         <string name="summary_key">"First 'item' text
 Second \"item\" text"</string>
 
+    Optional <setting key>_ai_hint strings are only read by the AI settings search and are never
+    shown in the app. Use them to describe what a setting does, or the problem it fixes, in
+    everyday words that are not already in the title or summary.
+
 -->
 <resources>
   <!-- ad.hideAdsPatch -->
@@ -58,6 +62,10 @@ Second \"item\" text"</string>
   <string name="morphe_feed_auto_scroll_speed_entry_very_fast">Sangat cepat</string>
   <string name="morphe_feed_auto_scroll_start">Mulai gulir otomatis</string>
   <string name="morphe_feed_auto_scroll_stop">Hentikan gulir otomatis</string>
+  <!-- layout.snapscroll.snapFeedScrollPatch -->
+  <string name="morphe_snap_feed_scroll_title">Pengguliran feed snap</string>
+  <string name="morphe_snap_feed_scroll_summary_on">Setiap sentakan meluncur ke bagian atas postingan berikutnya atau sebelumnya. Tarikan lambat menggulir seperti biasa</string>
+  <string name="morphe_snap_feed_scroll_summary_off">Sentakan menggulir feed dengan bebas</string>
   <!-- layout.avatars.highQualityAvatarsPatch -->
   <string name="morphe_high_quality_avatars_title">Avatar berkualitas tinggi</string>
   <string name="morphe_high_quality_avatars_summary">Menampilkan avatar pengguna dalam resolusi penuh</string>
@@ -165,6 +173,8 @@ Second \"item\" text"</string>
   <string name="morphe_glass_navigation_bar_color_entry_auto">Otomatis</string>
   <string name="morphe_glass_navigation_bar_color_entry_light">Terang</string>
   <string name="morphe_glass_navigation_bar_color_entry_dark">Gelap</string>
+  <string name="morphe_glass_navigation_bar_grain_title">Grain</string>
+  <string name="morphe_glass_navigation_bar_grain_summary">Butiran halus di atas kaca, seperti akrilik buram. Juga menyembunyikan banding warna pada blur yang kuat</string>
   <string name="morphe_glass_navigation_bar_height_title">Tinggi</string>
   <string name="morphe_glass_navigation_bar_height_summary">Tinggi bilah pada ponsel</string>
   <string name="morphe_glass_navigation_bar_label_beside_icon_title">Label di samping ikon</string>
@@ -184,6 +194,10 @@ Second \"item\" text"</string>
   <string name="morphe_glass_navigation_bar_preset_entry_material">Material 3</string>
   <string name="morphe_glass_navigation_bar_preset_entry_one_ui">One UI</string>
   <string name="morphe_glass_navigation_bar_preset_entry_color_os">ColorOS</string>
+  <string name="morphe_glass_navigation_bar_readability_title">Keterbacaan</string>
+  <string name="morphe_glass_navigation_bar_readability_summary">Menerangkan halaman di belakang kaca Buram terang dan menggelapkannya di belakang kaca gelap, sehingga ikon dan label tetap jelas</string>
+  <string name="morphe_glass_navigation_bar_refraction_title">Refraksi</string>
+  <string name="morphe_glass_navigation_bar_refraction_summary">Kaca buram membengkokkan halaman di belakang tepinya seperti lensa</string>
   <string name="morphe_glass_navigation_bar_round_ends_title">Ujung bulat</string>
   <string name="morphe_glass_navigation_bar_round_ends_summary_on">Ujung benar-benar bulat</string>
   <string name="morphe_glass_navigation_bar_round_ends_summary_off">Ujung memiliki sudut membulat</string>
@@ -191,9 +205,14 @@ Second \"item\" text"</string>
   <string name="morphe_glass_navigation_bar_search_button_summary_on">Pencarian adalah tombol bulat di samping bilah navigasi, atau di bawah rel sisi pada tablet. Untuk menempatkannya di dalam bilah, tambahkan Pencarian di Edit bilah navigasi</string>
   <string name="morphe_glass_navigation_bar_search_button_summary_off">Telusuri berada di bagian atas Beranda</string>
   <string name="morphe_glass_navigation_bar_search_button_label">Telusuri</string>
+  <string name="morphe_glass_navigation_bar_shine_title">Kilauan</string>
+  <string name="morphe_glass_navigation_bar_shine_summary">Cahaya mengenai tepi kaca, lebih terang di sudut-sudut, dengan kilau lembut di sepanjang bagian atas</string>
   <string name="morphe_glass_navigation_bar_show_labels_title">Tampilkan label</string>
   <string name="morphe_glass_navigation_bar_show_labels_summary_on">Tombol menampilkan labelnya</string>
   <string name="morphe_glass_navigation_bar_show_labels_summary_off">Tombol hanya menampilkan ikon</string>
+  <string name="morphe_glass_navigation_bar_sliding_selection_title">Pilihan geser</string>
+  <string name="morphe_glass_navigation_bar_sliding_selection_summary_on">Sorotan bergeser ke tombol yang dipilih</string>
+  <string name="morphe_glass_navigation_bar_sliding_selection_summary_off">Sorotan berpindah ke tombol yang dipilih tanpa bergeser</string>
   <string name="morphe_glass_navigation_bar_strength_title">Kontras</string>
   <string name="morphe_glass_navigation_bar_strength_entry_clear">Hapus</string>
   <string name="morphe_glass_navigation_bar_strength_entry_balanced">Seimbang</string>
@@ -280,6 +299,8 @@ Second \"item\" text"</string>
   <string name="morphe_navigation_bar_shortcut_morphe_editor">Setelan Morphe</string>
   <string name="morphe_navigation_bar_shortcut_popular">Populer</string>
   <string name="morphe_navigation_bar_shortcut_popular_editor">r/popular</string>
+  <string name="morphe_navigation_bar_shortcut_saved">Tersimpan</string>
+  <string name="morphe_navigation_bar_shortcut_saved_editor">Postingan tersimpan</string>
   <string name="morphe_navigation_bar_shortcut_settings">Setelan</string>
   <string name="morphe_navigation_bar_shortcut_settings_editor">Setelan Reddit</string>
   <string name="morphe_navigation_bar_tab_answers">Jawaban</string>
@@ -294,7 +315,7 @@ Second \"item\" text"</string>
   <string name="morphe_navigation_bar_tabs_title">Edit bilah navigasi</string>
   <string name="morphe_navigation_bar_tabs_dialog_summary_profile">Seret untuk mengatur ulang urutan. Beranda tidak dapat dihapus. Menghapus Anda akan menampilkannya sebagai ikon di bilah atas. Perubahan berlaku setelah memulai ulang Reddit.</string>
   <string name="morphe_navigation_bar_tabs_dialog_summary">Seret untuk mengatur ulang urutan. Beranda dan Anda tidak dapat dihapus. Perubahan berlaku setelah memulai ulang Reddit.</string>
-  <string name="morphe_navigation_bar_tabs_full">Bilah ini menampung hingga %d tombol. Hapus satu untuk menambahkan yang lain.</string>
+  <string name="morphe_navigation_bar_tabs_full">Bilah ini menampung hingga %s tombol. Hapus satu untuk menambahkan yang lain.</string>
   <string name="morphe_navigation_bar_tabs_removed">Dihapus</string>
   <string name="morphe_subreddit_create_button_title">Tombol buat di komunitas</string>
   <string name="morphe_subreddit_create_button_summary">Menampilkan tombol Buat postingan di komunitas saat Buat dihapus dari bilah navigasi</string>
@@ -416,6 +437,8 @@ Second \"item\" text"</string>
   <!-- layout.statusbar.seeThroughStatusBarPatch -->
   <string name="morphe_see_through_status_bar_title">Bilah status transparan</string>
   <string name="morphe_see_through_status_bar_summary">Feed beranda menggulir ke atas di bawah bilah status dan memudar ke dalamnya. Hanya untuk tata letak ponsel</string>
+  <string name="morphe_see_through_status_bar_fade_title">Gradasi bilah status</string>
+  <string name="morphe_see_through_status_bar_fade_summary">Memberi bayangan pada bagian atas feed di bawah bilah status agar jam dan ikon tetap terbaca. Matikan untuk bilah status yang sepenuhnya bening</string>
   <!-- layout.subredditdialog.removeSubRedditDialogPatch -->
   <string name="morphe_remove_mature_post_dialog_title">Dialog hapus postingan dewasa</string>
   <string name="morphe_remove_mature_post_dialog_summary">Secara otomatis menerima peringatan konten dewasa saat membuka postingan 18+. Memerlukan konten dewasa untuk diaktifkan di pengaturan Reddit</string>
@@ -638,4 +661,6 @@ Untuk menggunakan versi yang lebih lama, Anda harus &lt;b&gt;mencopot pemasangan
   <string name="morphe_share_post_content_preparing">Menyiapkan untuk berbagi…</string>
   <!-- Shared Reddit strings -->
   <string name="morphe_filters_saved">Segarkan feed untuk menerapkan perubahan</string>
+  <!-- misc.assistant.settingsAssistantPatch -->
+  <string name="morphe_reddit_builtin_notifications_title">Notifikasi</string>
 </resources>

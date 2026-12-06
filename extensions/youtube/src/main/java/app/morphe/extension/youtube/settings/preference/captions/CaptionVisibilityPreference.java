@@ -15,9 +15,11 @@ import android.os.Bundle;
 import android.util.AttributeSet;
 import android.widget.LinearLayout;
 import android.widget.ListView;
-
+import android.widget.TextView;
 
 import app.morphe.extension.shared.settings.preference.CustomDialogListPreference;
+import app.morphe.extension.shared.theme.ThemeUtils;
+import app.morphe.extension.shared.ui.Dim;
 import app.morphe.extension.youtube.patches.captions.AutoCaptionsPatch;
 import app.morphe.extension.youtube.patches.captions.AutoCaptionsPatch.AutoCaptionsStyle;
 import app.morphe.extension.youtube.patches.captions.AutoCaptionsPatch.ManualVisibility;
@@ -48,8 +50,11 @@ public final class CaptionVisibilityPreference extends CustomDialogListPreferenc
                 });
         ListView list = dialog.findViewById(android.R.id.list);
         if (list != null && list.getParent() instanceof LinearLayout content) {
-            var hint = CaptionEditorViews.secondaryLabel(getContext(), str("morphe_caption_visibility_reset_hint"));
-            hint.setPadding(0, CaptionEditorViews.dp(getContext(), 8), 0, CaptionEditorViews.dp(getContext(), 8));
+            TextView hint = new TextView(getContext());
+            hint.setText(str("morphe_caption_visibility_reset_hint"));
+            hint.setTextSize(14);
+            hint.setTextColor(ThemeUtils.getDialogTextColor());
+            hint.setPadding(0, Dim.dp8, 0, Dim.dp8);
             content.addView(hint, content.indexOfChild(list), new LinearLayout.LayoutParams(-1, -2));
         }
         dialog.setOnDismissListener(ignored -> clearHighlightedEntriesForDialog());

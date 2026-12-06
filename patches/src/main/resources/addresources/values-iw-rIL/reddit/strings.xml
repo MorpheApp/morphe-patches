@@ -16,6 +16,10 @@
         <string name="summary_key">"First 'item' text
 Second \"item\" text"</string>
 
+    Optional <setting key>_ai_hint strings are only read by the AI settings search and are never
+    shown in the app. Use them to describe what a setting does, or the problem it fixes, in
+    everyday words that are not already in the title or summary.
+
 -->
 <resources>
   <!-- ad.hideAdsPatch -->
@@ -58,6 +62,10 @@ Second \"item\" text"</string>
   <string name="morphe_feed_auto_scroll_speed_entry_very_fast">מהיר מאוד</string>
   <string name="morphe_feed_auto_scroll_start">הפעל גלילה אוטומטית</string>
   <string name="morphe_feed_auto_scroll_stop">עצור גלילה אוטומטית</string>
+  <!-- layout.snapscroll.snapFeedScrollPatch -->
+  <string name="morphe_snap_feed_scroll_title">גלילה מהירה של הפיד</string>
+  <string name="morphe_snap_feed_scroll_summary_on">כל החלקה גולשת לראש הפוסט הבא או הקודם. גרירות איטיות גוללות כרגיל</string>
+  <string name="morphe_snap_feed_scroll_summary_off">החלקות גוללות את הפיד בחופשיות</string>
   <!-- layout.avatars.highQualityAvatarsPatch -->
   <string name="morphe_high_quality_avatars_title">אוואטרים באיכות גבוהה</string>
   <string name="morphe_high_quality_avatars_summary">מציג אוואטרים של משתמשים ברזולוציה מלאה</string>
@@ -165,6 +173,8 @@ Second \"item\" text"</string>
   <string name="morphe_glass_navigation_bar_color_entry_auto">אוטומטי</string>
   <string name="morphe_glass_navigation_bar_color_entry_light">בהיר</string>
   <string name="morphe_glass_navigation_bar_color_entry_dark">כהה</string>
+  <string name="morphe_glass_navigation_bar_grain_title">גרעיניות</string>
+  <string name="morphe_glass_navigation_bar_grain_summary">גרעיניות עדינה מעל הזכוכית, בדומה לאקריליק מט. כמו כן, היא מסתירה פסי צבע בטשטוש חזק</string>
   <string name="morphe_glass_navigation_bar_height_title">גובה</string>
   <string name="morphe_glass_navigation_bar_height_summary">גובה הסרגל בטלפונים</string>
   <string name="morphe_glass_navigation_bar_label_beside_icon_title">תווית לצד האייקון</string>
@@ -184,6 +194,10 @@ Second \"item\" text"</string>
   <string name="morphe_glass_navigation_bar_preset_entry_material">Material 3</string>
   <string name="morphe_glass_navigation_bar_preset_entry_one_ui">One UI</string>
   <string name="morphe_glass_navigation_bar_preset_entry_color_os">ColorOS</string>
+  <string name="morphe_glass_navigation_bar_readability_title">קריאות</string>
+  <string name="morphe_glass_navigation_bar_readability_summary">מבהירה את הדף שמאחורי זכוכית מט בהירה ומכהה אותו מאחורי זכוכית כהה, כך שהסמלים והתוויות נשארים ברורים</string>
+  <string name="morphe_glass_navigation_bar_refraction_title">שבירה</string>
+  <string name="morphe_glass_navigation_bar_refraction_summary">זכוכית חלבית מעקמת את הדף שמאחורי קצותיה כמו עדשה</string>
   <string name="morphe_glass_navigation_bar_round_ends_title">קצוות עגולים</string>
   <string name="morphe_glass_navigation_bar_round_ends_summary_on">הקצוות עגולים לחלוטין</string>
   <string name="morphe_glass_navigation_bar_round_ends_summary_off">לקצוות יש פינות מעוגלות</string>
@@ -191,9 +205,14 @@ Second \"item\" text"</string>
   <string name="morphe_glass_navigation_bar_search_button_summary_on">החיפוש הוא כפתור עגול לצד סרגל הניווט, או מתחת לסרגל הצד בטאבלטים. כדי להכניס אותו לתוך הסרגל, הוסף את \"חיפוש\" ב\"עריכת סרגל ניווט\"</string>
   <string name="morphe_glass_navigation_bar_search_button_summary_off">החיפוש נמצא בחלק העליון של דף הבית</string>
   <string name="morphe_glass_navigation_bar_search_button_label">חיפוש</string>
+  <string name="morphe_glass_navigation_bar_shine_title">ברק</string>
+  <string name="morphe_glass_navigation_bar_shine_summary">אור שתופס את קצה הזכוכית, בהיר יותר בפינות, עם זוהר רך לאורך החלק העליון</string>
   <string name="morphe_glass_navigation_bar_show_labels_title">הצג תוויות</string>
   <string name="morphe_glass_navigation_bar_show_labels_summary_on">הכפתורים מציגים את התוויות שלהם</string>
   <string name="morphe_glass_navigation_bar_show_labels_summary_off">הכפתורים מציגים סמלים בלבד</string>
+  <string name="morphe_glass_navigation_bar_sliding_selection_title">בחירה מחליקה</string>
+  <string name="morphe_glass_navigation_bar_sliding_selection_summary_on">ההדגשה מחליקה אל הכפתור הנבחר</string>
+  <string name="morphe_glass_navigation_bar_sliding_selection_summary_off">ההדגשה עוברת לכפתור הנבחר ללא החלקה</string>
   <string name="morphe_glass_navigation_bar_strength_title">ניגודיות</string>
   <string name="morphe_glass_navigation_bar_strength_entry_clear">נקה</string>
   <string name="morphe_glass_navigation_bar_strength_entry_balanced">מאוזן</string>
@@ -280,6 +299,8 @@ Second \"item\" text"</string>
   <string name="morphe_navigation_bar_shortcut_morphe_editor">הגדרות Morphe</string>
   <string name="morphe_navigation_bar_shortcut_popular">פופולרי</string>
   <string name="morphe_navigation_bar_shortcut_popular_editor">r/popular</string>
+  <string name="morphe_navigation_bar_shortcut_saved">שמור</string>
+  <string name="morphe_navigation_bar_shortcut_saved_editor">פוסטים שמורים</string>
   <string name="morphe_navigation_bar_shortcut_settings">הגדרות</string>
   <string name="morphe_navigation_bar_shortcut_settings_editor">הגדרות Reddit</string>
   <string name="morphe_navigation_bar_tab_answers">תשובות</string>
@@ -294,7 +315,7 @@ Second \"item\" text"</string>
   <string name="morphe_navigation_bar_tabs_title">עריכת סרגל ניווט</string>
   <string name="morphe_navigation_bar_tabs_dialog_summary_profile">גרור כדי לשנות סדר. לא ניתן להסיר את \'בית\'. הסרת \'אתה\' תציג אותו כאייקון בסרגל העליון. השינויים יחולו לאחר הפעלה מחדש של Reddit.</string>
   <string name="morphe_navigation_bar_tabs_dialog_summary">גרור כדי לשנות סדר. לא ניתן להסיר את \'בית\' ואת \'אתה\'. השינויים יחולו לאחר הפעלה מחדש של Reddit.</string>
-  <string name="morphe_navigation_bar_tabs_full">הסר יכול להכיל עד %d כפתורים. הסר אחד כדי להוסיף אחר.</string>
+  <string name="morphe_navigation_bar_tabs_full">הסר יכול להכיל עד %s כפתורים. הסר כפתור אחד כדי להוסיף אחר.</string>
   <string name="morphe_navigation_bar_tabs_removed">הוסר</string>
   <string name="morphe_subreddit_create_button_title">לחצן יצירה בקהילות</string>
   <string name="morphe_subreddit_create_button_summary">מציג כפתור \'צור פוסט\' בקהילות כאשר \'צור\' הוסר מסרגל הניווט</string>
@@ -416,6 +437,8 @@ Second \"item\" text"</string>
   <!-- layout.statusbar.seeThroughStatusBarPatch -->
   <string name="morphe_see_through_status_bar_title">סרגל סטטוס שקוף</string>
   <string name="morphe_see_through_status_bar_summary">הפיד הראשי נגלל למעלה תחת סרגל הסטטוס ונבלע בתוכו. עבור פריסת טלפון בלבד</string>
+  <string name="morphe_see_through_status_bar_fade_title">הדרכה של שורת המצב</string>
+  <string name="morphe_see_through_status_bar_fade_summary">מוסיף הצללה לחלק העליון של הפיד מתחת לשורת המצב כדי שהשעון והסמלים יישארו קריאים. כבה כדי לקבל שורת מצב שקופה לחלוטין</string>
   <!-- layout.subredditdialog.removeSubRedditDialogPatch -->
   <string name="morphe_remove_mature_post_dialog_title">דיאלוג להסרת פוסטים למבוגרים</string>
   <string name="morphe_remove_mature_post_dialog_summary">מאשר באופן אוטומטי את אזהרת התוכן למבוגרים בעת פתיחת פוסט 18+. דורש שהתוכן למבוגרים יהיה מאופשר בהגדרות Reddit</string>
@@ -638,4 +661,6 @@ Second \"item\" text"</string>
   <string name="morphe_share_post_content_preparing">מכין לשיתוף...</string>
   <!-- Shared Reddit strings -->
   <string name="morphe_filters_saved">רענן את הפיד כדי להחיל את השינויים</string>
+  <!-- misc.assistant.settingsAssistantPatch -->
+  <string name="morphe_reddit_builtin_notifications_title">התראות</string>
 </resources>

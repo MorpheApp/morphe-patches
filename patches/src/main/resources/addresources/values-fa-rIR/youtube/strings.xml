@@ -16,6 +16,10 @@
         <string name="summary_key">"First 'item' text
 Second \"item\" text"</string>
 
+    Optional <setting key>_ai_hint strings are only read by the AI settings search and are never
+    shown in the app. Use them to describe what a setting does, or the problem it fixes, in
+    everyday words that are not already in the title or summary.
+
 -->
 <resources>
   <!-- ad.hideAdsPatch -->
@@ -684,7 +688,8 @@ Second \"item\" text"</string>
   <string name="morphe_community_captions_title">فعال‌سازی زیرنویس‌های جامعه</string>
   <string name="morphe_community_captions_summary">ارسال شناسه فعلی ویدیوی YouTube به NekoCap برای یافتن زیرنویس‌های عمومی. محتوای زیرنویس تنها زمانی دریافت می‌شود که یک ترک را انتخاب کنید.</string>
   <string name="morphe_community_captions_provider">NekoCap</string>
-  <string name="morphe_community_captions_track">%1$s · %2$s\n%3$s · %4$d لایک</string>
+  <string name="morphe_community_captions_track">"%1$s · %2$s
+%3$s · %4$s لایک"</string>
   <string name="morphe_community_captions_unknown_author">مترجم ناشناخته</string>
   <string name="morphe_community_captions_verified">تأیید شده</string>
   <string name="morphe_community_captions_unverified">تأییدنشده</string>
@@ -864,31 +869,18 @@ Discovery تنها شناسه ویدیو را ارسال می‌کند و کوک
   <string name="morphe_caption_language_order_empty">YouTube زبان را انتخاب می‌کند</string>
   <string name="morphe_caption_favorites_title">زبان‌های علاقه‌مندی</string>
   <string name="morphe_caption_favorites_empty">هیچ زبان علاقه‌مندی وجود ندارد</string>
-  <string name="morphe_caption_language_add">افزودن زبان</string>
-  <string name="morphe_caption_language_up">حرکت به بالا</string>
-  <string name="morphe_caption_language_down">حرکت به پایین</string>
-  <string name="morphe_caption_language_remove">حذف</string>
   <string name="morphe_caption_language_separator">"، "</string>
   <string name="morphe_caption_translation_menu_title">منوی ترجمه خودکار</string>
   <string name="morphe_caption_translation_menu_summary">علاقمندی‌ها، زبان‌های اخیر و زبان‌های اضافی</string>
-  <string name="morphe_caption_translation_menu_options">گزینه‌های منو</string>
   <string name="morphe_caption_translation_menu_recent">نمایش زبان‌های اخیر</string>
   <string name="morphe_caption_translation_menu_additional">نمایش زبان‌های بیشتر</string>
-  <string name="morphe_caption_favorites_add">افزودن به علاقمندی‌ها</string>
   <string name="morphe_caption_language_search">جستجوی زبان‌ها</string>
   <string name="morphe_caption_language_app">زبان برنامه</string>
   <string name="morphe_caption_language_selected">زبان‌های منتخب</string>
   <string name="morphe_caption_language_no_matches">هیچ زبان مطابق پیدا نشد</string>
-  <string name="morphe_caption_language_drag">برای مرتب‌سازی دوباره %s را بکشید</string>
-  <string name="morphe_caption_language_action">%1$s: %2$s</string>
   <string name="morphe_caption_language_priority_hint">اولین زبان موجود شما استفاده شده است.</string>
   <string name="morphe_caption_language_available">زبان‌های موجود</string>
-  <string name="morphe_caption_language_limit">تا %d زبان. برای افزودن زبان جدید، یکی را حذف کنید.</string>
-  <string name="morphe_caption_language_modes">حالت‌های زبان</string>
-  <string name="morphe_caption_language_priority_row">اولویت %1$d، %2$s</string>
-  <string name="morphe_caption_language_unsaved_title">تغییرات ذخیره نشده</string>
-  <string name="morphe_caption_language_unsaved_message">بدون ذخیره کردن ترجیحات زبان خود بازگردید؟</string>
-  <string name="morphe_caption_language_discard">نادیده گرفتن تغییرات</string>
+  <string name="morphe_caption_language_limit">تا %s زبان. برای افزودن زبان جدید، یکی را حذف کنید.</string>
   <string name="morphe_caption_menu_favorites_summary">علاقه‌مندی‌ها: %s</string>
   <string name="morphe_caption_menu_recent_enabled">زبان‌های اخیر فعال است</string>
   <string name="morphe_caption_menu_additional_enabled">زبان‌های بیشتر فعال است</string>
@@ -901,7 +893,6 @@ Discovery تنها شناسه ویدیو را ارسال می‌کند و کوک
   <string name="morphe_secondary_caption_language_summary">پس از انتخاب یک زبان، زیرنویس‌های دوزبانه را در منوی زیرنویس‌های پخش‌کننده فعال کنید. ترک‌های آپلود شده زمان‌بندی و استایل‌های خود را حفظ می‌کنند. اگر یک سرویس خارجی زیرنویس‌ها را ترجمه کند، برنامه متن زیرنویس را به آن سرویس ارسال می‌کند.</string>
   <string name="morphe_stable_caption_blocks_title">بلاک‌های کپشن پایدار</string>
   <string name="morphe_stable_caption_blocks_summary">نمایش زیرنویس‌های خودکار به صورت بلوک‌های کامل</string>
-  <string name="morphe_caption_secondary_picker_hint">زبان دوم زیرنویس را انتخاب کنید. هنگام پخش، منوی Captions پخش‌کننده را باز کرده و Bilingual captions را فعال کنید.</string>
   <string name="morphe_caption_secondary_status_preparing">در حال آماده‌سازی زیرنویس دوم…</string>
   <string name="morphe_caption_secondary_status_unavailable">زیرنویس دوم در دسترس نیست</string>
   <string name="morphe_caption_secondary_status_retry">ترجمه زیرنویس دوم موقتاً در دسترس نیست</string>
@@ -1095,6 +1086,8 @@ Discovery تنها شناسه ویدیو را ارسال می‌کند و کوک
   <string name="morphe_enhanced_ambient_mode_smoothing_summary">مدت زمانی که طول می‌کشد تا نور ویدیو را دنبال کند. با مقدار ۰، نور به‌طور دقیق ویدیو را دنبال می‌کند</string>
   <string name="morphe_enhanced_ambient_mode_strength_title">شدت نور</string>
   <string name="morphe_enhanced_ambient_mode_strength_summary">میزان شدت نور در صفحه ساعت و نوارهای سیاه</string>
+  <string name="morphe_shorts_ambient_mode_title">حالت محیطی Shorts</string>
+  <string name="morphe_shorts_ambient_mode_summary">ناحیه‌های تاریک اطراف Shorts را با درخششی ملایم به رنگ‌های ویدیو پر می‌کند</string>
   <!-- layout.hide.autoplaypreview.hideAutoplayPreviewPatch -->
   <string name="morphe_hide_autoplay_preview_title">پنهان‌کردن پیش‌نمایش پخش خودکار</string>
   <string name="morphe_hide_autoplay_preview_summary">پیش‌نمایش ویدئوی بعدی را در حالت تمام‌صفحه، پیش از شروع پخش خودکار، پنهان می‌کند</string>
@@ -1128,6 +1121,7 @@ Discovery تنها شناسه ویدیو را ارسال می‌کند و کوک
   <string name="morphe_hide_channel_watermark_title">پنهان‌کردن واترمارک کانال</string>
   <string name="morphe_hide_chapters_button_title">پنهان‌کردن دکمهٔ فصل‌ها</string>
   <string name="morphe_hide_community_posts_title">پنهان‌کردن پست‌های جامعه</string>
+  <string name="morphe_hide_community_posts_screen_summary">انتخاب کنید که پست‌های جامعه در کجا پنهان شوند</string>
   <string name="morphe_hide_compact_banner_title">پنهان‌کردن بنرهای فشرده</string>
   <string name="morphe_hide_compact_banner_summary">بنرهای فشرده و فاصلهٔ بین بعضی مؤلفه‌ها را پنهان می‌کند</string>
   <string name="morphe_hide_crowdfunding_box_title">پنهان‌کردن کادر تأمین مالی جمعی</string>
@@ -1954,13 +1948,13 @@ Discovery تنها شناسه ویدیو را ارسال می‌کند و کوک
   <string name="morphe_ghost_play_channels_loading_details">در حال بارگذاری ویدیوهای اخیر…</string>
   <string name="morphe_ghost_play_channels_no_recent_videos">هیچ ویدیوی اخیری یافت نشد (برای تلاش مجدد ضربه بزنید)</string>
   <string name="morphe_ghost_play_channels_recent_videos">ویدیوهای اخیر</string>
-  <string name="morphe_ghost_play_channels_search_count">%d کانال یافت شد — برای فعال‌سازی auto-ghost روی افزودن ضربه بزنید</string>
+  <string name="morphe_ghost_play_channels_search_count">%s کانال یافت شد — برای فعال‌سازی auto-ghost روی Add ضربه بزنید</string>
   <string name="morphe_ghost_play_channels_search_error">جستجو ناموفق بود. اتصال خود را بررسی و دوباره تلاش کنید.</string>
   <string name="morphe_ghost_play_channels_search_guide">نام کانال، @handle یا URL کانال YouTube را وارد کرده و روی جست‌وجو ضرب کنید</string>
   <string name="morphe_ghost_play_channels_search_hint">نام کانال، @handle یا URL...</string>
   <string name="morphe_ghost_play_channels_search_no_results">هیچ کانالی برای این عبارت یافت نشد</string>
   <string name="morphe_ghost_play_channels_searching">در حال جستجوی کانال‌های YouTube…</string>
-  <string name="morphe_ghost_play_channels_tab_saved">افزوده شد (%d)</string>
+  <string name="morphe_ghost_play_channels_tab_saved">افزوده شد (%s)</string>
   <string name="morphe_ghost_play_channels_tab_search">جست‌وجو &amp; افزودن</string>
   <string name="morphe_ghost_play_enabled_title">فعال کردن حالت Ghost</string>
   <string name="morphe_ghost_play_enabled_summary">اجازه می‌دهد ویدیوهای انتخابی، Shorts، جستجوها، کانال‌ها یا کل نشست‌ها را بدون تأثیر بر تاریخچه تماشا یا پیشنهادات مشاهده کنید</string>
@@ -1985,7 +1979,7 @@ Discovery تنها شناسه ویدیو را ارسال می‌کند و کوک
   <string name="morphe_ghost_play_history_item_removed_toast">از سابقهٔ محلی Ghost حذف شد</string>
   <string name="morphe_ghost_play_history_limit_title">حد تاریخچه محلی Ghost</string>
   <string name="morphe_ghost_play_history_limit_summary">حداکثر ویدیوهای نگه داشته شده روی دستگاه (قدیمی‌ترین موارد به‌طور خودکار حذف می‌شوند)</string>
-  <string name="morphe_ghost_play_history_limit_summary_active">%1$s · %2$d ویدیو ذخیره شده (%3$s)</string>
+  <string name="morphe_ghost_play_history_limit_summary_active">%1$s · %2$s ویدیو ذخیره شد (%3$s)</string>
   <string name="morphe_ghost_play_history_limit_summary_empty">%1$s · هیچ ویدیویی ذخیره نشده است</string>
   <string name="morphe_ghost_play_history_limit_100">۱۰۰ ویدیو</string>
   <string name="morphe_ghost_play_history_limit_500">۵۰۰ ویدیو</string>
@@ -1993,27 +1987,27 @@ Discovery تنها شناسه ویدیو را ارسال می‌کند و کوک
   <string name="morphe_ghost_play_history_limit_unlimited">نامحدود</string>
   <string name="morphe_ghost_play_history_no_match">هیچ ویدیوی مشابهی در تاریخچه Ghost محلی یافت نشد</string>
   <string name="morphe_ghost_play_history_search_hint">فیلتر بر اساس عنوان ویدیو یا کانال…</string>
-  <string name="morphe_ghost_play_history_subtitle_size">%d ویدیو (%s) · برای ادامه در حالت Ghost ضربه کنید، برای حذف نگه دارید</string>
+  <string name="morphe_ghost_play_history_subtitle_size">%s ویدیو (%s) · برای ادامه در حالت Ghost ضربه بزنید، برای حذف نگه دارید</string>
   <string name="morphe_ghost_play_local_history_title">حفظ تاریخچه محلی Ghost</string>
   <string name="morphe_ghost_play_local_history_summary">ویدیوهای حالت Ghost و موقعیت‌های پخش را فقط روی این دستگاه به خاطر می‌سپارد (هرگز به YouTube ارسال نمی‌شود)</string>
   <string name="morphe_ghost_play_manage_channels_title">Ghost خودکار کانال‌ها</string>
   <string name="morphe_ghost_play_manage_channels_summary">جست‌وجو، افزودن، بررسی و مدیریت کانال‌هایی که همیشه در حالت Ghost پخش می‌شوند</string>
-  <string name="morphe_ghost_play_manage_channels_summary_count">%d کانال پیکربندی شده است — برای جست‌وجو، بررسی یا حذف ضربه کنید</string>
+  <string name="morphe_ghost_play_manage_channels_summary_count">%s کانال پیکربندی شده است — برای جستجو، بررسی یا حذف ضربه بزنید</string>
   <string name="morphe_ghost_play_mode_active_title">حالت Ghost فعال است</string>
   <string name="morphe_ghost_play_mode_active_summary">وقتی روشن باشد، هر ویدیویی که به طور معمول از فیدها، ویدیوهای مرتبط یا جستجو باز کنید، بدون نیاز به استفاده از منوی سه نقطه در حالت Ghost پخش می‌شود و جستجوها در تاریخچه جستجو ذخیره نمی‌شوند</string>
   <string name="morphe_ghost_play_persist_mode_title">به خاطر سپردن حالت Ghost در هنگام شروع مجدد</string>
   <string name="morphe_ghost_play_persist_mode_summary">حالت Ghost را حتی پس از بستن و باز کردن مجدد YouTube فعال نگه می‌دارد</string>
   <string name="morphe_ghost_play_player_button_title">نمایش دکمهٔ حالت Ghost</string>
   <string name="morphe_ghost_play_player_button_summary">یک دکمهٔ تغییر حالت Ghost در پخش‌کننده ویدئو نمایش می‌دهد (برای کنترل‌های سریع، فشار طولانی دهید)</string>
-  <string name="morphe_ghost_play_quick_channel_count">%d کانال پیکربندی شده</string>
-  <string name="morphe_ghost_play_quick_channel_manage_btn">لیست (%d)</string>
+  <string name="morphe_ghost_play_quick_channel_count">%s کانال پیکربندی شده است</string>
+  <string name="morphe_ghost_play_quick_channel_manage_btn">لیست (%s)</string>
   <string name="morphe_ghost_play_quick_channel_state_off">شبح خودکار برای این کانال خاموش است</string>
   <string name="morphe_ghost_play_quick_channel_state_on">شبح خودکار برای این کانال روشن است</string>
   <string name="morphe_ghost_play_quick_power_hint">برای تغییر حالت شبح ضربه بزنید</string>
   <string name="morphe_ghost_play_quick_timer_title">حالت شبح زمان‌بندی شده</string>
   <string name="morphe_ghost_play_quick_timer_cancel_keep_on">پاک کردن تایمر (روشن بماند)</string>
   <string name="morphe_ghost_play_quick_timer_change">تغییر زمان</string>
-  <string name="morphe_ghost_play_quick_timer_running">تایمر فعال است · %d دقیقه باقی مانده</string>
+  <string name="morphe_ghost_play_quick_timer_running">تایمر فعال است · %s دقیقه باقی‌مانده</string>
   <string name="morphe_ghost_play_quick_timer_running_sub">پس از پایان، به‌طور خودکار به حالت عادی باز می‌گردد</string>
   <string name="morphe_ghost_play_quick_timer_sub">برای انتخاب مدت زمان ضربه بزنید</string>
   <string name="morphe_ghost_play_session_off_toast">حالت شبح خاموش است — بازگشت به پخش عادی</string>
@@ -2023,16 +2017,16 @@ Discovery تنها شناسه ویدیو را ارسال می‌کند و کوک
   <string name="morphe_ghost_play_timer_cancelled_keep_on_toast">تایمر پاک شد — حالت شبح روشن می‌ماند</string>
   <string name="morphe_ghost_play_timer_custom_hint">دقیقه‌های سفارشی (۱–۷۲۰)…</string>
   <string name="morphe_ghost_play_timer_invalid_toast">مدتی بین ۱ تا ۷۲۰ دقیقه وارد کنید</string>
-  <string name="morphe_ghost_play_timer_set_toast">حالت شبح برای %d دقیقه فعال است</string>
+  <string name="morphe_ghost_play_timer_set_toast">حالت Ghost برای %s دقیقه فعال شد</string>
   <string name="morphe_ghost_play_toolbar_button_title">نمایش دکمه تغییر حالت Ghost در نوار بالا</string>
   <string name="morphe_ghost_play_toolbar_button_summary">یک دکمه کوچک برای تغییر حالت Ghost در کنار آیکون‌های نوار بالا قرار می‌دهد (برای تغییر حالت ضربه بزنید، برای کنترل‌های سریع فشار طولانی دهید)</string>
-  <string name="morphe_ghost_play_toolbar_timed_badge">%dm</string>
+  <string name="morphe_ghost_play_toolbar_timed_badge">%s دقیقه</string>
   <string name="morphe_ghost_play_video_active_toast">حالت Ghost فعال است — تاریخچه تماشا و توصیه‌ها محافظت شده‌اند</string>
   <string name="morphe_ghost_play_video_off_toast">حالت Ghost برای این ویدیو خاموش است</string>
   <string name="morphe_ghost_play_view_history_title">باز کردن تاریخچه محلی Ghost</string>
   <string name="morphe_ghost_play_view_history_summary">مشاهده، جستجو، ادامه در حالت Ghost، یا پاک کردن تاریخچه روی دستگاه</string>
   <string name="morphe_ghost_play_view_history_summary_empty">هنوز ویدیویی ضبط نشده است (فقط روی این دستگاه ذخیره می‌شود)</string>
-  <string name="morphe_ghost_play_view_history_summary_count">%1$d ویدیو روی دستگاه ذخیره شده است (%2$s) — برای مشاهده یا ادامه ضربه بزنید</string>
+  <string name="morphe_ghost_play_view_history_summary_count">%1$s ویدیو روی دستگاه ذخیره شده است (%2$s) — برای مشاهده یا ادامه ضربه بزنید</string>
   <!-- misc.settings.settingsPatch -->
   <string name="morphe_native_snackbar_title">نمایش پیام‌ها در Snackbar یوتیوب</string>
   <string name="morphe_native_snackbar_summary">پیام‌های Morphe، مانند تأیید دکمه پخش‌کننده، به جای پنجره بازشو در Snackbar یوتیوب نمایش داده می‌شوند</string>
@@ -2450,4 +2444,11 @@ AVC (H.264)
   <string name="morphe_export_transcript_saved">متن پیاده‌شده ذخیره شد</string>
   <string name="morphe_export_transcript_error">امکان ذخیره متن پیاده‌شده وجود نداشت</string>
   <string name="morphe_captions_about_community_ass_summary">ترک‌های جامعه ASS/SSA برای استایل‌ها و انیمیشن‌های طراحی‌شده از libass استفاده می‌کنند. چیدمان آن‌ها به جای کنترل‌های ظاهری معمول، از اسکریپت پیروی می‌کند. نبود فونت‌های مورد نیاز ممکن است نتیجه را تغییر دهد. اگر کتابخانه‌های بومی قابل بارگذاری نباشند، مانند برخی از نصب‌های روت، این ترک‌ها فهرست نمی‌شوند.</string>
+  <!-- misc.assistant.settingsAssistantPatch -->
+  <string name="morphe_youtube_builtin_appearance_title">ظاهر</string>
+  <string name="morphe_youtube_builtin_playback_in_feeds_title">پخش در خوراک‌ها</string>
+  <string name="morphe_youtube_builtin_location_title">مکان</string>
+  <string name="morphe_youtube_builtin_captions_title">زیرنویس‌ها</string>
+  <string name="morphe_youtube_builtin_app_language_title">زبان برنامه</string>
+  <string name="morphe_youtube_builtin_notifications_title">اعلان‌ها</string>
 </resources>

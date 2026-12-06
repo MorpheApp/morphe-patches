@@ -16,6 +16,10 @@
         <string name="summary_key">"First 'item' text
 Second \"item\" text"</string>
 
+    Optional <setting key>_ai_hint strings are only read by the AI settings search and are never
+    shown in the app. Use them to describe what a setting does, or the problem it fixes, in
+    everyday words that are not already in the title or summary.
+
 -->
 <resources>
   <!-- ad.hideAdsPatch -->
@@ -58,6 +62,10 @@ Second \"item\" text"</string>
   <string name="morphe_feed_auto_scroll_speed_entry_very_fast">Labai greitai</string>
   <string name="morphe_feed_auto_scroll_start">Pradėti automatinį ritinimą</string>
   <string name="morphe_feed_auto_scroll_stop">Stop automatinį ritinimą</string>
+  <!-- layout.snapscroll.snapFeedScrollPatch -->
+  <string name="morphe_snap_feed_scroll_title">Tientumų srauto scrolls</string>
+  <string name="morphe_snap_feed_scroll_summary_on">Kiekvienas potrykis slypia į kitos arba ankstesnės įrašo viršų. Lėtas vilkimas scrolls įprastai</string>
+  <string name="morphe_snap_feed_scroll_summary_off">Potryksiai scrolls srautą laisvai</string>
   <!-- layout.avatars.highQualityAvatarsPatch -->
   <string name="morphe_high_quality_avatars_title">Aukštos kokybės avatarai</string>
   <string name="morphe_high_quality_avatars_summary">Rodo vartotojų avatarus pilna raišyba</string>
@@ -165,6 +173,8 @@ Second \"item\" text"</string>
   <string name="morphe_glass_navigation_bar_color_entry_auto">Automatiniai</string>
   <string name="morphe_glass_navigation_bar_color_entry_light">Šviesi</string>
   <string name="morphe_glass_navigation_bar_color_entry_dark">Tamsi</string>
+  <string name="morphe_glass_navigation_bar_grain_title">Zrumblys</string>
+  <string name="morphe_glass_navigation_bar_grain_summary">Smulkus zrumblys ant stiklo, panašiai kaip matuotas akrilas. Taip pat slopina spalvų juostas stipraus aptapymo metu</string>
   <string name="morphe_glass_navigation_bar_height_title">Aukštis</string>
   <string name="morphe_glass_navigation_bar_height_summary">Juostos aukštis telefonuose</string>
   <string name="morphe_glass_navigation_bar_label_beside_icon_title">Etiketė šalia piktogramos</string>
@@ -184,6 +194,10 @@ Second \"item\" text"</string>
   <string name="morphe_glass_navigation_bar_preset_entry_material">Material 3</string>
   <string name="morphe_glass_navigation_bar_preset_entry_one_ui">One UI</string>
   <string name="morphe_glass_navigation_bar_preset_entry_color_os">ColorOS</string>
+  <string name="morphe_glass_navigation_bar_readability_title">Skaitomumas</string>
+  <string name="morphe_glass_navigation_bar_readability_summary">Šviesina puslapį už šviesio matuoto stiklo ir tamsina už tamsaus stiklo, kad piktogramos ir etiketės išliktų aiškios</string>
+  <string name="morphe_glass_navigation_bar_refraction_title">Lomimasis</string>
+  <string name="morphe_glass_navigation_bar_refraction_summary">Matuminis stiklas lanko puslapį už savo kraštų tarsi lęšis</string>
   <string name="morphe_glass_navigation_bar_round_ends_title">Apvalūs galai</string>
   <string name="morphe_glass_navigation_bar_round_ends_summary_on">Galai yra visiškai apvalūs</string>
   <string name="morphe_glass_navigation_bar_round_ends_summary_off">Galai turi apvalius kampus</string>
@@ -191,9 +205,14 @@ Second \"item\" text"</string>
   <string name="morphe_glass_navigation_bar_search_button_summary_on">Paieška yra apvalus mygtuką šalia navigacijos juostos arba planšetiniuose įrenginiuose – po šoninės panelės. Norėdami ją perkelti į juostą, pridėkite \"Paiešką\" skiltyje \"Redaguoti navigacijos juostą\"</string>
   <string name="morphe_glass_navigation_bar_search_button_summary_off">Paieška yra viršutinėje „Pradžios“ puslapio dalyje</string>
   <string name="morphe_glass_navigation_bar_search_button_label">Ieškoti</string>
+  <string name="morphe_glass_navigation_bar_shine_title">Blizgesys</string>
+  <string name="morphe_glass_navigation_bar_shine_summary">Šviesa krinta ant stiklo krašto, kampuose ji yra ryškesnė, o viršuje pastebimas švelnus švytėjimas</string>
   <string name="morphe_glass_navigation_bar_show_labels_title">Rodyti etiketes</string>
   <string name="morphe_glass_navigation_bar_show_labels_summary_on">Mygtukai rodo savo etiketes</string>
   <string name="morphe_glass_navigation_bar_show_labels_summary_off">Mygtukai rodo tik piktogramas</string>
+  <string name="morphe_glass_navigation_bar_sliding_selection_title">Slidžiantis pasirinkimas</string>
+  <string name="morphe_glass_navigation_bar_sliding_selection_summary_on">Akcentas nuslysta į pasirinktą mygtuką</string>
+  <string name="morphe_glass_navigation_bar_sliding_selection_summary_off">Akcentas perkelia į pasirinktą mygtuką be slidymo</string>
   <string name="morphe_glass_navigation_bar_strength_title">Kontrastas</string>
   <string name="morphe_glass_navigation_bar_strength_entry_clear">Valyti</string>
   <string name="morphe_glass_navigation_bar_strength_entry_balanced">Subalansuotas</string>
@@ -280,6 +299,8 @@ Second \"item\" text"</string>
   <string name="morphe_navigation_bar_shortcut_morphe_editor">\"Morphe\" nustatymai</string>
   <string name="morphe_navigation_bar_shortcut_popular">Populiariausieji</string>
   <string name="morphe_navigation_bar_shortcut_popular_editor">r/popular</string>
+  <string name="morphe_navigation_bar_shortcut_saved">Išsaugoti</string>
+  <string name="morphe_navigation_bar_shortcut_saved_editor">Išsaugoti įrašai</string>
   <string name="morphe_navigation_bar_shortcut_settings">Nustatymai</string>
   <string name="morphe_navigation_bar_shortcut_settings_editor">\"Reddit\" nustatymai</string>
   <string name="morphe_navigation_bar_tab_answers">Atsakymai</string>
@@ -294,7 +315,7 @@ Second \"item\" text"</string>
   <string name="morphe_navigation_bar_tabs_title">Redaguoti naršymo juostą</string>
   <string name="morphe_navigation_bar_tabs_dialog_summary_profile">Vilkite, kad pakeistumėte tvarką. „Pradžios“ skirtuko šalinti neišeis. Šalinant „Jūsų“ skirtuką, jis bus rodomas kaip piktograma viršutinėje juostoje. Pokyčiai įgalios perkrovus „Reddit“.</string>
   <string name="morphe_navigation_bar_tabs_dialog_summary">Vilkite, kad pakeistumėte tvarką. „Pradžios“ ir „Jūsų“ skirtukų šalinti neišeis. Pokyčiai įgalios perkrovus „Reddit“.</string>
-  <string name="morphe_navigation_bar_tabs_full">Juostoje gali būti iki %d mygtukų. Norėdami pridėti kitą, pašalinkite vieną.</string>
+  <string name="morphe_navigation_bar_tabs_full">Juostoje gali būti iki %s mygtukų. Norėdami pridėti kitą, pašalinkite vieną.</string>
   <string name="morphe_navigation_bar_tabs_removed">Pašalinta</string>
   <string name="morphe_subreddit_create_button_title">Kurti mygtukas bendruomenėse</string>
   <string name="morphe_subreddit_create_button_summary">Bendruomenėse rodo mygtuką „Kurti įrašą“, kai parinktis „Kurti“ pašalinta iš navigacijos juostos</string>
@@ -416,6 +437,8 @@ Second \"item\" text"</string>
   <!-- layout.statusbar.seeThroughStatusBarPatch -->
   <string name="morphe_see_through_status_bar_title">Skaidri būsenos juosta</string>
   <string name="morphe_see_through_status_bar_summary">Pagrįminės naujienų srauto tekstas juda į viršų po būsenos juostos ir joje išnyka. Tik telefono išdėkojui</string>
+  <string name="morphe_see_through_status_bar_fade_title">Būsno juostos nublankinimas</string>
+  <string name="morphe_see_through_status_bar_fade_summary">Pavėsina įsrauso viršų po būsno juosta, kad laikrodis ir piktogramos išliktų įskaitomos. Išjunkite, jei norite visiškai skaidrios būsno juostos</string>
   <!-- layout.subredditdialog.removeSubRedditDialogPatch -->
   <string name="morphe_remove_mature_post_dialog_title">Dialogas dėl suaugusiems skirtų įrašų pašalinimo</string>
   <string name="morphe_remove_mature_post_dialog_summary">Automatiškai sutinka su įspėjimu apie turinį suaugusiems atidarant 18+ įrašą. Reikia, kad Reddit nustatymuose būtų įjungtas turinys suaugusiems</string>
@@ -638,4 +661,5 @@ Norėdami naudoti senesnę versiją, turite &lt;b&gt;pašalinti&lt;/b&gt; „Red
   <string name="morphe_share_post_content_preparing">Ruošiamas bendrinimas…</string>
   <!-- Shared Reddit strings -->
   <string name="morphe_filters_saved">Atnaujinkite naujienų srautą, kad pritaikytumėte pakeitimus</string>
+  <!-- misc.assistant.settingsAssistantPatch -->
 </resources>

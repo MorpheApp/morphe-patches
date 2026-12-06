@@ -16,6 +16,10 @@
         <string name="summary_key">"First 'item' text
 Second \"item\" text"</string>
 
+    Optional <setting key>_ai_hint strings are only read by the AI settings search and are never
+    shown in the app. Use them to describe what a setting does, or the problem it fixes, in
+    everyday words that are not already in the title or summary.
+
 -->
 <resources>
   <!-- ad.hideAdsPatch -->
@@ -58,6 +62,10 @@ Second \"item\" text"</string>
   <string name="morphe_feed_auto_scroll_speed_entry_very_fast">Velmi rychlé</string>
   <string name="morphe_feed_auto_scroll_start">Spustit automatické posouvání</string>
   <string name="morphe_feed_auto_scroll_stop">Zastavit automatické posouvání</string>
+  <!-- layout.snapscroll.snapFeedScrollPatch -->
+  <string name="morphe_snap_feed_scroll_title">Přeskakování v feedu</string>
+  <string name="morphe_snap_feed_scroll_summary_on">Každý rychlý pohyb posune zobrazení na horní část následujícího nebo předchozího příspěvku. Pomalé přetahování funguje jako obvykle</string>
+  <string name="morphe_snap_feed_scroll_summary_off">Rychlé pohyby procházejí feed volně</string>
   <!-- layout.avatars.highQualityAvatarsPatch -->
   <string name="morphe_high_quality_avatars_title">Avatary ve vysoké kvalitě</string>
   <string name="morphe_high_quality_avatars_summary">Zobrazuje avatary uživatelů v plném rozlišení</string>
@@ -165,6 +173,8 @@ Second \"item\" text"</string>
   <string name="morphe_glass_navigation_bar_color_entry_auto">Automaticky</string>
   <string name="morphe_glass_navigation_bar_color_entry_light">Světlý</string>
   <string name="morphe_glass_navigation_bar_color_entry_dark">Tmavý</string>
+  <string name="morphe_glass_navigation_bar_grain_title">Zrnitost</string>
+  <string name="morphe_glass_navigation_bar_grain_summary">Jemná zrnitost přes sklo, podobně jako u matného akrylu. Zároveň skryje barevné pruhy při silném rozostření</string>
   <string name="morphe_glass_navigation_bar_height_title">Výška</string>
   <string name="morphe_glass_navigation_bar_height_summary">Výška lišty v telefonech</string>
   <string name="morphe_glass_navigation_bar_label_beside_icon_title">Štítek vedle ikony</string>
@@ -184,6 +194,10 @@ Second \"item\" text"</string>
   <string name="morphe_glass_navigation_bar_preset_entry_material">Material 3</string>
   <string name="morphe_glass_navigation_bar_preset_entry_one_ui">One UI</string>
   <string name="morphe_glass_navigation_bar_preset_entry_color_os">ColorOS</string>
+  <string name="morphe_glass_navigation_bar_readability_title">Čitelnost</string>
+  <string name="morphe_glass_navigation_bar_readability_summary">Zéclairuje stránku za světlým matným sklem a ztmavuje ji za tmavým sklem, aby ikony a popisky zůstaly jasné</string>
+  <string name="morphe_glass_navigation_bar_refraction_title">Refrakce</string>
+  <string name="morphe_glass_navigation_bar_refraction_summary">Matné sklo ohýbá stránku za svými okraji jako čočka</string>
   <string name="morphe_glass_navigation_bar_round_ends_title">Kulaté konce</string>
   <string name="morphe_glass_navigation_bar_round_ends_summary_on">Konce jsou zcela kulaté</string>
   <string name="morphe_glass_navigation_bar_round_ends_summary_off">Konce mají zaoblené rohy</string>
@@ -191,9 +205,14 @@ Second \"item\" text"</string>
   <string name="morphe_glass_navigation_bar_search_button_summary_on">Vyhledávání je kulaté tlačítko vedle navigační lišty, nebo u tabletů pod bočním panelem. Chcete-li jej umístit do lišty, přidejte Vyhledávání v položce Upravit navigační lištu</string>
   <string name="morphe_glass_navigation_bar_search_button_summary_off">Hledání se nachází v horní části Domů</string>
   <string name="morphe_glass_navigation_bar_search_button_label">Hledat</string>
+  <string name="morphe_glass_navigation_bar_shine_title">Lesk</string>
+  <string name="morphe_glass_navigation_bar_shine_summary">Světlo dopadající na hranu skla, jasnější v rozích, s jemnou září podél horního okraje</string>
   <string name="morphe_glass_navigation_bar_show_labels_title">Zobrazit popisky</string>
   <string name="morphe_glass_navigation_bar_show_labels_summary_on">Tlačítka zobrazují své popisky</string>
   <string name="morphe_glass_navigation_bar_show_labels_summary_off">Tlačítka zobrazují pouze ikony</string>
+  <string name="morphe_glass_navigation_bar_sliding_selection_title">Posuvný výběr</string>
+  <string name="morphe_glass_navigation_bar_sliding_selection_summary_on">Označení se posune k vybranému tlačítku</string>
+  <string name="morphe_glass_navigation_bar_sliding_selection_summary_off">Označení se přesune k vybranému tlačítku bez posunu</string>
   <string name="morphe_glass_navigation_bar_strength_title">Kontrast</string>
   <string name="morphe_glass_navigation_bar_strength_entry_clear">Čistý</string>
   <string name="morphe_glass_navigation_bar_strength_entry_balanced">Vyvážená</string>
@@ -280,6 +299,8 @@ Second \"item\" text"</string>
   <string name="morphe_navigation_bar_shortcut_morphe_editor">Nastavení Morphe</string>
   <string name="morphe_navigation_bar_shortcut_popular">Populární</string>
   <string name="morphe_navigation_bar_shortcut_popular_editor">r/popular</string>
+  <string name="morphe_navigation_bar_shortcut_saved">Uloženo</string>
+  <string name="morphe_navigation_bar_shortcut_saved_editor">Uložené příspěvky</string>
   <string name="morphe_navigation_bar_shortcut_settings">Nastavení</string>
   <string name="morphe_navigation_bar_shortcut_settings_editor">Nastavení Redditu</string>
   <string name="morphe_navigation_bar_tab_answers">Odpovědi</string>
@@ -294,7 +315,7 @@ Second \"item\" text"</string>
   <string name="morphe_navigation_bar_tabs_title">Upravit navigační lištu</string>
   <string name="morphe_navigation_bar_tabs_dialog_summary_profile">Přetáhněte pro změnu pořadí. Domovská stránka nemůže být odstraněna. Odstraněním položky Vy se zobrazí jako ikona v horní liště. Změny se projeví po restartování Redditu.</string>
   <string name="morphe_navigation_bar_tabs_dialog_summary">Přetáhněte pro změnu pořadí. Domovská stránka a Vy nemohou být odstraněny. Změny se projeví po restartování Redditu.</string>
-  <string name="morphe_navigation_bar_tabs_full">Lišta pojme až %d tlaítek. Odstraňte jeden, abyste mohli přidat další.</string>
+  <string name="morphe_navigation_bar_tabs_full">Lišta pojme až %s tlaítek. Chcete-li přidat další, odstraňte jeden z nich.</string>
   <string name="morphe_navigation_bar_tabs_removed">Odstraněno</string>
   <string name="morphe_subreddit_create_button_title">Tlačítko Vytvořit v komunitách</string>
   <string name="morphe_subreddit_create_button_summary">Zobrazuje tlačítko Vytvořit příspěvek v komunitách, pokud je Vytvořit odstraněno z navigačního panelu</string>
@@ -416,6 +437,8 @@ Second \"item\" text"</string>
   <!-- layout.statusbar.seeThroughStatusBarPatch -->
   <string name="morphe_see_through_status_bar_title">Průhledný stavový řádek</string>
   <string name="morphe_see_through_status_bar_summary">Domovský feed se posouvá nahoru pod stavový řádek a postupně do něj přechází. Pouze pro rozvržení telefonu</string>
+  <string name="morphe_see_through_status_bar_fade_title">Zatemnění statusového řádku</string>
+  <string name="morphe_see_through_status_bar_fade_summary">Zastíní horní část feedu pod statusovým řádkem, aby hodiny a ikony zůstaly čitelné. Vypněte pro zcela průhledný statusový řádek</string>
   <!-- layout.subredditdialog.removeSubRedditDialogPatch -->
   <string name="morphe_remove_mature_post_dialog_title">Dialog odstranění příspěvku pro dospělé</string>
   <string name="morphe_remove_mature_post_dialog_summary">Automaticky potvrzuje varování o obsahu pro dospělé při otevírání příspěvku 18+. Vyžaduje, aby byl obsah pro dospělé povolen v nastavení Redditu</string>
@@ -638,4 +661,6 @@ Chcete-li použít starší verzi, musíte Reddit &lt;b&gt;odinstalovat&lt;/b&gt
   <string name="morphe_share_post_content_preparing">Příprava ke sdílení…</string>
   <!-- Shared Reddit strings -->
   <string name="morphe_filters_saved">Pro aplikaci změn aktualizujte feed</string>
+  <!-- misc.assistant.settingsAssistantPatch -->
+  <string name="morphe_reddit_builtin_notifications_title">Oznámení</string>
 </resources>

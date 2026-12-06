@@ -16,6 +16,10 @@
         <string name="summary_key">"First 'item' text
 Second \"item\" text"</string>
 
+    Optional <setting key>_ai_hint strings are only read by the AI settings search and are never
+    shown in the app. Use them to describe what a setting does, or the problem it fixes, in
+    everyday words that are not already in the title or summary.
+
 -->
 <resources>
   <!-- ad.hideAdsPatch -->
@@ -40,6 +44,7 @@ Second \"item\" text"</string>
   <string name="morphe_ask_summarize_unavailable">Ask is nie beskikbaar vir jou rekening of huidige land nie</string>
   <!-- interaction.autoplay.autoplayControlPatch -->
   <string name="morphe_autoplay_control_title">Outospeelbeheer</string>
+  <string name="morphe_autoplay_control_ai_hint">Stop die volgende video om vanself te begin wanneer een klaar is</string>
   <string name="morphe_autoplay_control_summary">Voeg \'n spelerknoppie en \'n reël vir die volgende video by. Snitlyste en toue gaan voort, \'n Mix stop na \'n aantal video\'s, \'n voorgestelde video speel nooit. Tik die knoppie vir die volgende modus, tik en hou in vir die lys</string>
   <string name="morphe_autoplay_mix_length">Mix: %s video\'s</string>
   <string name="morphe_autoplay_mix_no_limit">Mengsel: geen limiet</string>
@@ -266,6 +271,7 @@ Uitvoergids: %s"</string>
   <!-- interaction.onthego.onTheGoPatch -->
   <!-- 'On-the-go' should be translated using the same localized wording YouTube displays for the menu item. -->
   <string name="morphe_on_the_go_title">Aktiveer Morphe onderweg</string>
+  <string name="morphe_on_the_go_ai_hint">Voeg \'n On-the-go-kortpad in die speler-kieslys by vir oudio-modus en pasgemaakte kontroles</string>
   <!-- 'On-the-go' should be translated using the same localized wording YouTube displays for the menu item. -->
   <string name="morphe_on_the_go_summary">Speler-uitklapmenu \"onderweg\" maak Morphe se pasgemaakte spelerkontroles oop</string>
   <string name="morphe_on_the_go_audio_mode">Skakel oor na oudio-modus</string>
@@ -415,6 +421,7 @@ Info: Werk moontlik nie op regstreekse uitsendings nie"</string>
   <string name="morphe_hide_seekbar_thumbnail_summary">Verberg die kyk vorderingbalk wat op miniatuurbeelde van video\'s wat jy reeds gekyk het gewys word</string>
   <!-- interaction.seekbar.liveStreamDVRPatch -->
   <string name="morphe_live_stream_dvr_title">Aktiveer lewendige stroom DVR</string>
+  <string name="morphe_live_stream_dvr_ai_hint">Spoel terug en skrop agtertoe op regstreekse uitsendings, selfs wanneer DVR gedeaktiveer is</string>
   <string name="morphe_live_stream_dvr_summary">Laat jou toe om op alle regstreekse strome te spoel, selfs dié wat dit normaalweg beperk.</string>
   <!-- interaction.seekbar.seekbarThumbnailPreviewPatch -->
   <string name="morphe_expand_live_stream_dvr_duration_title">Brei die DVR-tydsduur van regstreekse strome uit</string>
@@ -684,7 +691,8 @@ Om Instellings te open, aktiveer die Instellings-knoppie via Navigasie $\rightar
   <string name="morphe_community_captions_title">Aktiveer gemeenskapsonderskrifte</string>
   <string name="morphe_community_captions_summary">Stuur die huidige YouTube-video-ID na NekoCap om openbare onderskrifte te vind. Onderskrifinhoud word slegs gehaal wanneer jy \'n snit kies.</string>
   <string name="morphe_community_captions_provider">NekoCap</string>
-  <string name="morphe_community_captions_track">%1$s · %2$s\n%3$s · %4$d houers</string>
+  <string name="morphe_community_captions_track">"%1$s · %2$s
+%3$s · %4$s hou genome"</string>
   <string name="morphe_community_captions_unknown_author">Onbekende vertaler</string>
   <string name="morphe_community_captions_verified">Geverifieer</string>
   <string name="morphe_community_captions_unverified">Ongeverifieer</string>
@@ -833,6 +841,7 @@ Ontdekking stuur die video-ID, nie YouTube-koekies of rekeningbesonderhede nie. 
 
 'n Transkripsie moet beskikbaar wees. SRT en WebVTT gebruik die beskikbare tydstempels; uitgevoerde lêers herproduseer nie alle visuele uitgewereffekte nie."</string>
   <string name="morphe_copy_transcript_title">Kopieer transkripsie</string>
+  <string name="morphe_copy_transcript_ai_hint">Kopieer die volledige teks van alles wat in die video gesê is</string>
   <string name="morphe_copy_transcript_summary">Voeg \'n knoppie by die transkripsiepaneel wat die transkripsie kopieer in die taal waarin die paneel oopmaak. Hou die knoppie lank in om die opsies en taal van een kopie te verander</string>
   <string name="morphe_copy_transcript_copied">Transkripsie gekopieer na knipbord</string>
   <string name="morphe_copy_transcript_empty">Geen transkripsie beskikbaar nie</string>
@@ -861,34 +870,22 @@ Ontdekking stuur die video-ID, nie YouTube-koekies of rekeningbesonderhede nie. 
   <string name="morphe_caption_show_recent_languages_title">Wys onlangs geselekteerde onderskrif-tale</string>
   <string name="morphe_caption_show_recent_languages_summary">Wys tot vyf handmatig geselekteerde tale na gunstelinge in die Auto-vertaal-kieslys</string>
   <string name="morphe_caption_language_order_title">Voorkeur-tale</string>
+  <string name="morphe_caption_language_order_ai_hint">Ondertitels verskyn in die verkeerde taal</string>
   <string name="morphe_caption_language_order_empty">YouTube kies die taal</string>
   <string name="morphe_caption_favorites_title">Gunstelingtale</string>
   <string name="morphe_caption_favorites_empty">Geen gunstelingtale nie</string>
-  <string name="morphe_caption_language_add">Voeg taal by</string>
-  <string name="morphe_caption_language_up">Skuif op</string>
-  <string name="morphe_caption_language_down">Skuif af</string>
-  <string name="morphe_caption_language_remove">Verwyder</string>
   <string name="morphe_caption_language_separator">", "</string>
   <string name="morphe_caption_translation_menu_title">Outomatiese vertalingskerm</string>
   <string name="morphe_caption_translation_menu_summary">Gunstelinge, onlangse tale, en addisionele tale</string>
-  <string name="morphe_caption_translation_menu_options">Kiesmenu-opsies</string>
   <string name="morphe_caption_translation_menu_recent">Wys onlangse tale</string>
   <string name="morphe_caption_translation_menu_additional">Wys meer tale</string>
-  <string name="morphe_caption_favorites_add">Voeg gunsteling by</string>
   <string name="morphe_caption_language_search">Soek tale</string>
   <string name="morphe_caption_language_app">App-taal</string>
   <string name="morphe_caption_language_selected">Gekose tale</string>
   <string name="morphe_caption_language_no_matches">Geen ooreenstemmende tale nie</string>
-  <string name="morphe_caption_language_drag">Sleep om %s te herrangskik</string>
-  <string name="morphe_caption_language_action">%1$s: %2$s</string>
   <string name="morphe_caption_language_priority_hint">Jou eerste beskikbare taal word gebruik.</string>
   <string name="morphe_caption_language_available">Beskikbare tale</string>
-  <string name="morphe_caption_language_limit">Tot %d tale. Verwyder een om \'n ander by te voeg.</string>
-  <string name="morphe_caption_language_modes">Taalmodusse</string>
-  <string name="morphe_caption_language_priority_row">Prioriteit %1$d, %2$s</string>
-  <string name="morphe_caption_language_unsaved_title">Ongestoorde wysigings</string>
-  <string name="morphe_caption_language_unsaved_message">Gaan terug sonder om jou taalvoorkeure te stoor?</string>
-  <string name="morphe_caption_language_discard">Gooi veranderings weg</string>
+  <string name="morphe_caption_language_limit">Tot %s tale. Verwyder een om ’n ander by te voeg.</string>
   <string name="morphe_caption_menu_favorites_summary">Favoriete: %s</string>
   <string name="morphe_caption_menu_recent_enabled">Onlangse tale aan</string>
   <string name="morphe_caption_menu_additional_enabled">Meer tale aan</string>
@@ -900,8 +897,8 @@ Ontdekking stuur die video-ID, nie YouTube-koekies of rekeningbesonderhede nie. 
   <string name="morphe_secondary_caption_language_title">Sekondêre taal</string>
   <string name="morphe_secondary_caption_language_summary">Nadat jy \'n taal gekies het, skakel Tweetalige ondertitels in die speler se Ondertitels-spyskaart aan. Opgelaaide spore behou hul tydsberekening en style. Indien \'n eksterne diens ondertitels vertaal, stuur die toepassing die ondertitelteks na daardie diens.</string>
   <string name="morphe_stable_caption_blocks_title">Stabiele ondertitelblokke</string>
+  <string name="morphe_stable_caption_blocks_ai_hint">Groepeer outomaties gegenereerde ondertitels in volledige sinne in plaas daarvan om woord vir woord te flikker</string>
   <string name="morphe_stable_caption_blocks_summary">Wys outomatiese ondertitels as volledige blokke</string>
-  <string name="morphe_caption_secondary_picker_hint">Kies die tweede ondertiteltaal. Maak tydens terugspeel die speler se Onderskrifte-kieslys oop en skakel Tweetalige onderskrifte aan.</string>
   <string name="morphe_caption_secondary_status_preparing">Berei tweede onderskrifte voor…</string>
   <string name="morphe_caption_secondary_status_unavailable">Tweede onderskrifte is nie beskikbaar nie</string>
   <string name="morphe_caption_secondary_status_retry">Tweede onderskrifvertaling is tydelik nie beskikbaar nie</string>
@@ -943,6 +940,7 @@ Video's word met 'n kort voorvoegsel van die gehashte video-ID aangevra, sodat d
   <string name="morphe_dearrow_thumbnail_options_entry_2">DeArrow &amp; Oorspronklike kleinkiekies</string>
   <string name="morphe_dearrow_thumbnail_options_entry_3">DeArrow &amp; stilbeelde</string>
   <string name="morphe_dearrow_thumbnail_options_entry_4">Stilbeelde</string>
+  <string name="morphe_dearrow_thumbnail_home_ai_hint">Vervang \"clickbait\"-miniature met \'n raam uit die video</string>
   <string name="morphe_dearrow_thumbnail_stills_about_title">Stilbeelde uit video</string>
   <string name="morphe_dearrow_thumbnail_stills_about_summary">Stilbeelde word geneem uit die begin/middel/einde van elke video. Hierdie beelde is in YouTube ingebou en geen eksterne API word gebruik nie.</string>
   <string name="morphe_dearrow_thumbnail_stills_time_title">Onttrek videoraam van</string>
@@ -950,8 +948,10 @@ Video's word met 'n kort voorvoegsel van die gehashte video-ID aangevra, sodat d
   <string name="morphe_dearrow_thumbnail_stills_time_entry_2">Middel</string>
   <string name="morphe_dearrow_thumbnail_stills_time_entry_3">Einde</string>
   <string name="morphe_dearrow_thumbnails_title">DeArrow-duimnaels</string>
+  <string name="morphe_dearrow_thumbnails_ai_hint">Vervang \"clickbait\"-videominiature met gemeenskapkeuses of stilstaande videorame</string>
   <!-- "DeArrow" must be kept untranslated. -->
   <string name="morphe_dearrow_titles_title">DeArrow-titels</string>
+  <string name="morphe_dearrow_titles_ai_hint">Vervang \"clickbait\"-videotitels met akkurate, deur die gemeenskap verskafde titels</string>
   <!-- 'Home' should be translated using the same localized wording YouTube displays for the tab. -->
   <string name="morphe_dearrow_titles_home_title">Tuis-oortjie</string>
   <string name="morphe_dearrow_titles_icon_title">Wys DeArrow-ikoon</string>
@@ -1050,6 +1050,7 @@ Veranderinge sluit in:
   <string name="morphe_queue_type_entry_4">Morphe wagtelys kliënt sykant</string>
   <!-- layout.formfactor.changeFormFactorPatch -->
   <string name="morphe_change_form_factor_title">Toestel uitleg</string>
+  <string name="morphe_change_form_factor_ai_hint">Laat die toepassing lyk soos die tablet-, TV- of motorgroep-weergawe</string>
   <string name="morphe_change_form_factor_entry_1">Verstek</string>
   <string name="morphe_change_form_factor_entry_2">Foon</string>
   <string name="morphe_change_form_factor_entry_4">Outomobiel</string>
@@ -1077,10 +1078,12 @@ Automotive-uitleg
   <string name="morphe_change_form_factor_car_display_hide_navigation_bar_delay_summary">Hoe lank die navigasiebalk bly nadat dit gewys of aangeraak is</string>
   <!-- layout.hide.ambientmode.ambientModePatch -->
   <string name="morphe_ambient_mode_screen_title">Omgewingsmodus</string>
+  <string name="morphe_ambient_mode_screen_ai_hint">Instellings vir die gekleurde gloed rondom die videospeler en helderheidsgedrag</string>
   <string name="morphe_ambient_mode_screen_summary">Bestuur sigbaarheid van Omgewingsmodus en kragbeperkings</string>
   <string name="morphe_bypass_ambient_mode_restrictions_title">Omseil Omgewingsmodus-beperkings</string>
   <string name="morphe_bypass_ambient_mode_restrictions_summary">Laat Omgewingsmodus aktief bly in batterybesparingsmodus</string>
   <string name="morphe_disable_ambient_mode_title">Deaktiveer Omgewingsmodus</string>
+  <string name="morphe_disable_ambient_mode_ai_hint">Die gloed van videokleure rondom die speler in donker modus</string>
   <string name="morphe_disable_fullscreen_ambient_mode_title">Deaktiveer omgewingsmodus in volskerm</string>
   <string name="morphe_enhanced_ambient_mode_title">Verbeterde Ambient-modus</string>
   <string name="morphe_enhanced_ambient_mode_summary">Verlig die hele kykbladsy en swart Stroke met die video, in plaas van Ambient-modus</string>
@@ -1096,6 +1099,8 @@ Automotive-uitleg
   <string name="morphe_enhanced_ambient_mode_smoothing_summary">Hoe lank die lig neem om die video te volg. Met 0 volg dit die video nou</string>
   <string name="morphe_enhanced_ambient_mode_strength_title">Ligsterkte</string>
   <string name="morphe_enhanced_ambient_mode_strength_summary">Hoe sterk die lig op die horlosiebladsy en die swart stroke is</string>
+  <string name="morphe_shorts_ambient_mode_title">Shorts-omgewingsmodus</string>
+  <string name="morphe_shorts_ambient_mode_summary">Vul die donker areas rondom Shorts met \'n sagte gloed in die kleure van die video</string>
   <!-- layout.hide.autoplaypreview.hideAutoplayPreviewPatch -->
   <string name="morphe_hide_autoplay_preview_title">Verberg voorskou van outospeel</string>
   <string name="morphe_hide_autoplay_preview_summary">Verberg die komende videovoorskou in volskerm voordat outospeel begin</string>
@@ -1124,16 +1129,20 @@ Instellings → Afspeel (of outoplay) → Speel volgende video outomaties"</stri
   <string name="morphe_hide_ask_gemini_button_summary">Versteek die \'Vra vir Gemini\'-knoppie onderaan die \'Vra oor hierdie video\'-paneel</string>
   <string name="morphe_hide_auto_generated_chapters_title">Steek outomaties gegenereerde hoofstukke weg</string>
   <string name="morphe_hide_channel_bar_title">Verberg kanaalbalk</string>
+  <string name="morphe_hide_channel_bar_ai_hint">Verwyder die skepper-avatar, naam en inteken-ry onder die videospeler</string>
   <string name="morphe_hide_channel_buttons_title">Versteek kanaalknoppies</string>
   <string name="morphe_hide_channel_buttons_summary">Versteek knoppies soos Teken in, Bekyk kanaal, Gemeenskap, en YouTube Musiek van kanaalprofiele in soekresultate</string>
   <string name="morphe_hide_channel_watermark_title">Verberg kanaalwatermerk</string>
   <string name="morphe_hide_chapters_button_title">Verberg Hoofstukke-knoppie</string>
   <string name="morphe_hide_community_posts_title">Verberg gemeenskapsboodskappe</string>
+  <string name="morphe_hide_community_posts_screen_summary">Kies waar om gemeenskapsplasinge te versteek</string>
   <string name="morphe_hide_compact_banner_title">Verberg kompakte baniere</string>
   <string name="morphe_hide_compact_banner_summary">Verberg kompakte baniere en spasiëring tussen sommige komponente</string>
   <string name="morphe_hide_crowdfunding_box_title">Verberg finansiële bystandboks</string>
   <string name="morphe_hide_emergency_box_title">Verberg noodhokse</string>
+  <string name="morphe_hide_emergency_box_ai_hint">Verwyder krisishulplyn- en noodhulpbron-banners bo soekopdragte of video\'s</string>
   <string name="morphe_hide_expandable_card_title">Uitbreidbare kaarte onder video\'s</string>
+  <string name="morphe_hide_expandable_card_ai_hint">Verwyder of vou onderwerp-, produk- en inligtingskaarte onder die speler toe</string>
   <string name="morphe_hide_expandable_card_entry_1">Wys alles</string>
   <string name="morphe_hide_expandable_card_entry_2">Verberg slegs die opsommingskaart</string>
   <string name="morphe_hide_expandable_card_entry_3">Verberg alles</string>
@@ -1152,6 +1161,7 @@ Instellings → Afspeel (of outoplay) → Speel volgende video outomaties"</stri
   <string name="morphe_hide_image_shelf_summary">Verberg beeldrakke in soekresultate</string>
   <string name="morphe_hide_in_this_video_button_title">Verberg \'In hierdie video\'-knoppie</string>
   <string name="morphe_hide_info_panels_title">Verberg inligtingpanele</string>
+  <string name="morphe_hide_info_panels_ai_hint">Verwyder feitekontroles, Wikipedia- en konteksblokke wat onder video\'s verskyn</string>
   <string name="morphe_hide_info_panels_summary">Verberg inligtingskontekspanele, soos mediese inligting</string>
   <!-- 'Invite others to message' should be translated using the same localized wording YouTube displays
           for the card in the Messages section at the top of the Notifications tab. -->
@@ -1189,6 +1199,7 @@ Instellings → Afspeel (of outoplay) → Speel volgende video outomaties"</stri
   <string name="morphe_hide_show_more_button_title">Verberg \'Wys meer\'-knoppie</string>
   <string name="morphe_hide_show_more_button_summary">Verberg die uitbreidingsknoppie onder video\'s in die soekresultate</string>
   <string name="morphe_hide_subscribed_channels_bar_title">Verberg balk met ingeteken kanale</string>
+  <string name="morphe_hide_subscribed_channels_bar_ai_hint">Verwyder die horisontale ry kanaal-avatars bo-aan Inskrywings</string>
   <string name="morphe_hide_subscribed_channels_bar_names_title">Versteek geabonneerde kanaalname</string>
   <string name="morphe_hide_subscribed_channels_bar_names_summary">Versteek die kanaalname in die geabonneerde kanale-balk</string>
   <string name="morphe_hide_subscribers_community_guidelines_title">Verberg intekenaarriglyne</string>
@@ -1314,6 +1325,7 @@ Instellings → Afspeel (of outoplay) → Speel volgende video outomaties"</stri
   <string name="morphe_hide_featured_videos_section_title">Verberg Uitgelichte video\'s-afdeling</string>
   <string name="morphe_hide_hashtag_section_title">Verberg hashtag-afdeling</string>
   <string name="morphe_hide_how_this_was_made_section_title">Versteek die afdeling \'Hoe dit gemaak is\'</string>
+  <string name="morphe_hide_how_this_was_made_section_ai_hint">Verwyder die openbaarmaking van gewysigde of sintetiese KI-inhoud binne die beskrywing</string>
   <string name="morphe_hide_hype_points_title">Verberg Hype punte</string>
   <string name="morphe_hide_info_cards_section_title">Verberg Infokaarte-afdeling</string>
   <string name="morphe_hide_key_concepts_section_title">Versteek \"Key Concepts\"-afdeling</string>
@@ -1326,6 +1338,7 @@ Instellings → Afspeel (of outoplay) → Speel volgende video outomaties"</stri
   <string name="morphe_hide_filter_bar_screen_summary">Kies waar om die rolbalkfilterbalk te verberg</string>
   <string name="morphe_hide_filter_bar_in_comments_title">Verberg in kommentaar</string>
   <string name="morphe_hide_filter_bar_in_feed_title">Versteek in feeds</string>
+  <string name="morphe_hide_filter_bar_in_feed_ai_hint">Die ry onderwerp-skyfies bo-aan Tuisblad, soos Alles, Musiek en Gaming</string>
   <string name="morphe_hide_filter_bar_in_related_videos_title">Versteek in verwante video\'s</string>
   <string name="morphe_hide_keyword_content_screen_title">Sleutelwoordfilter</string>
   <string name="morphe_hide_keyword_content_screen_summary">Kies spesifieke woorde of frases om video\'s in voere en soekresultate te verberg</string>
@@ -1364,6 +1377,7 @@ Sleutelwoorde kan enige teks wees wat in videotitels verskyn. Die @Gebruikersnaa
   <string name="morphe_hide_watched_videos_title">Verberg gekykte video\'s</string>
   <string name="morphe_hide_watched_videos_summary">Verberg video\'s waarvan die kykvordering die geselekteerde persentasie bereik</string>
   <string name="morphe_watched_video_percentage_title">Gekykte persentasie</string>
+  <string name="morphe_watched_video_percentage_ai_hint">Hoeveel van \'n video jy gekyk het, vertoon as \'n balk op die miniature</string>
   <string name="morphe_watched_video_percentage_summary">Minimum kykvoortgang vir \'n video om as gekyk te tel</string>
   <string name="morphe_unwatched_videos_button_title">Wys werksbalk-skakelaar</string>
   <string name="morphe_unwatched_videos_button_summary">Skakel tussen alle video\'s en ongekykte video\'s vanaf die werksbalk</string>
@@ -1389,6 +1403,7 @@ Beperkings:
 • Regstreekse strome, Shorts, speellyste en mengsels word nie verstek nie
 • Video's met 'n onbekende duur word nie verstek nie"</string>
   <string name="morphe_hide_videos_by_duration_home_title">Verberg Tuis-video\'s volgens duurasie</string>
+  <string name="morphe_hide_videos_by_duration_home_ai_hint">Steek kort of baie lang video\'s in die feed weg</string>
   <string name="morphe_hide_videos_by_duration_maximum_title">Maksimum duur (minute)</string>
   <string name="morphe_hide_videos_by_duration_maximum_summary">Video\'s langer as dit word verstek. 0 = geen maksimum</string>
   <string name="morphe_hide_videos_by_duration_minimum_title">Minimum duur (minute)</string>
@@ -1440,6 +1455,7 @@ Beperkings:
   <string name="morphe_post_buttons_layout_entry_2">Afgedwing</string>
   <!-- layout.hide.infocards.hideInfoCardsPatch -->
   <string name="morphe_hide_info_cards_title">Verberg infokaarte</string>
+  <string name="morphe_hide_info_cards_ai_hint">Verwyder die pop-up i-ikoon-baniere en voorgestelde skakels in die hoek van die video</string>
   <!-- layout.hide.player.flyoutmenu.hidePlayerFlyoutMenuComponentsPatch -->
   <!-- 'Lock screen' should be translated using the same localized wording YouTube displays for the menu item. -->
   <string name="morphe_hide_player_flyout_lock_screen_title">Verberg \'Sluitskerm\'-menu</string>
@@ -1482,6 +1498,7 @@ Om die 'Audio Track'-kieslys te wys, verander 'Vervals videostrome' na enige kli
   <string name="morphe_hide_player_flyout_watch_in_vr_title">Verberg \'Kyk in VR\'-menu</string>
   <!-- layout.hide.player.popup.disablePlayerPopupPanelsPatch -->
   <string name="morphe_disable_player_popup_panels_title">Deaktiveer speler pop-up panele</string>
+  <string name="morphe_disable_player_popup_panels_ai_hint">Stop die beskrywing, kommentaar of hoofstukke om vanself oop te maak wanneer \'n video begin</string>
   <string name="morphe_disable_player_popup_panels_summary">Deaktiveer dat speellys- en lewendige kletspanele outomaties oopgaan</string>
   <!-- layout.hide.relatedvideooverlay.hideRelatedVideoOverlayPatch -->
   <string name="morphe_hide_player_related_videos_overlay_title">Verberg \'Meer video\'s\'-oorvleier</string>
@@ -1490,6 +1507,7 @@ Om die 'Audio Track'-kieslys te wys, verander 'Vervals videostrome' na enige kli
   <string name="morphe_hide_player_related_videos_title">Versteek verwante video\'s</string>
   <!-- layout.hide.rollingnumber.disableRollingNumberAnimationPatch -->
   <string name="morphe_disable_rolling_number_animations_title">Deaktiveer rollende getalanimasies</string>
+  <string name="morphe_disable_rolling_number_animations_ai_hint">Die draaiende teller-animasie wanneer hou-van- of kykgetalle verander</string>
   <string name="morphe_disable_rolling_number_animations_summary">Stop die telanimasie op like-tellings en kykaantalle</string>
   <!-- layout.hide.shorts.hideShortsComponentsPatch -->
   <string name="morphe_disable_shorts_double_tap_to_like_title">Deaktiveer dubbeltik om te like</string>
@@ -1500,6 +1518,7 @@ Om die 'Audio Track'-kieslys te wys, verander 'Vervals videostrome' na enige kli
   <string name="morphe_hide_shorts_category_title">Verberg Shorts</string>
   <string name="morphe_hide_shorts_effect_button_title">Verberg effek-knoppie</string>
   <string name="morphe_hide_shorts_full_video_link_label_title">Verberg videoskakel-etiket</string>
+  <string name="morphe_hide_shorts_full_video_link_label_ai_hint">Verwyder die verwante volledige clip-pil bo die Shorts-titel</string>
   <string name="morphe_hide_shorts_gesture_hints_title">Versteek gebarewenke</string>
   <string name="morphe_hide_shorts_green_screen_button_title">Verberg \'Groenskerm\'-knoppie</string>
   <string name="morphe_hide_shorts_hashtag_button_title">Verberg hashtag-knoppie</string>
@@ -1590,6 +1609,7 @@ Om die 'Audio Track'-kieslys te wys, verander 'Vervals videostrome' na enige kli
   <string name="morphe_miniplayer_swipe_up_expand_title">Brei uit deur op te veeg</string>
   <string name="morphe_miniplayer_swipe_up_expand_summary">Om die minispeler op te veeg, brei die speler uit, in plaas daarvan om die minispeler na die bokant van die skerm te skuif</string>
   <string name="morphe_miniplayer_type_title">Mini-spelertipe</string>
+  <string name="morphe_miniplayer_type_ai_hint">Die klein drywende videospeler wat verskyn wanneer jy \'n video verlaat of daar wegskuif</string>
   <string name="morphe_miniplayer_type_entry_0">Gedeaktiveer</string>
   <string name="morphe_miniplayer_type_entry_1">Verstek</string>
   <string name="morphe_miniplayer_type_entry_2">Minimaal</string>
@@ -1608,6 +1628,7 @@ Om die 'Audio Track'-kieslys te wys, verander 'Vervals videostrome' na enige kli
   <string name="morphe_override_youtube_music_buttons_summary">Open jou voorkeur-musiektoepassing in plaas van die standaard YouTube Music-toepassing</string>
   <!-- layout.niconicocomments.niconicoCommentsPatch -->
   <string name="morphe_niconico_comments_screen_title">Niconico-kommentare</string>
+  <string name="morphe_niconico_comments_screen_ai_hint">Wys danmaku of koeëlstyl-rollende kletsmessasies wat oor die video vlieg</string>
   <string name="morphe_niconico_comments_screen_summary">Wys regstreekse kletsteks en kletsteks-herhaling as kommentare wat oor die video rol</string>
   <string name="morphe_niconico_comments_summary">Wys \'n oorleg-knoppie in die videospeler. Tik om kommentare te wys of weg te steek, tik en hou in vir vinnige instellings</string>
   <string name="morphe_niconico_comments_display_area_title">Vertoonarea</string>
@@ -1657,6 +1678,7 @@ Om die 'Audio Track'-kieslys te wys, verander 'Vervals videostrome' na enige kli
   <string name="morphe_restore_original_titles_loading">Laai titel…</string>
   <!-- layout.playbackinfeeds.playbackInFeedsPatch -->
   <string name="morphe_playback_in_feeds_title">Afspeel in feeds</string>
+  <string name="morphe_playback_in_feeds_ai_hint">Videos in die voer begin vanself speel terwyl jy blaai</string>
   <string name="morphe_playback_in_feeds_entry_always_on">Altyd aan</string>
   <string name="morphe_playback_in_feeds_entry_wifi_only">Slegs Wi-Fi</string>
   <string name="morphe_playback_in_feeds_entry_off">Af</string>
@@ -1669,6 +1691,7 @@ Om die 'Audio Track'-kieslys te wys, verander 'Vervals videostrome' na enige kli
   <string name="morphe_disable_fullscreen_gestures_title">Volskerm gebare</string>
   <string name="morphe_disable_fullscreen_gestures_summary">Spelergebare in volskermmodus</string>
   <string name="morphe_disable_fullscreen_pulled_up_gesture_title">Deaktiveer portret opwaartse swipe gebaar</string>
+  <string name="morphe_disable_fullscreen_pulled_up_gesture_ai_hint">Swiep op in volle skerm om \'n lys van ander videos oop te maak</string>
   <string name="morphe_disable_fullscreen_sliding_down_gesture_title">Deaktiveer portret-afwaartse swipe-gebaar</string>
   <string name="morphe_disable_fullscreen_zoom_gesture_title">Deaktiveer knyp-zoem-gebaar</string>
   <string name="morphe_restore_pinch_to_zoom_title">Herstel knyp om te zoem</string>
@@ -1689,6 +1712,7 @@ Om die 'Audio Track'-kieslys te wys, verander 'Vervals videostrome' na enige kli
   <string name="morphe_fullscreen_video_alignment_button_title">Wys video-belyningsknoppie</string>
   <string name="morphe_fullscreen_video_alignment_button_summary">Tik om tussen Bo, Middel en Onder in volle skerm te wissel</string>
   <string name="morphe_fullscreen_video_scale_title">Volskerm-videoskaal</string>
+  <string name="morphe_fullscreen_video_scale_ai_hint">Zoom of sny om die swart stroke te verwyder en die hele skerm te vul</string>
   <string name="morphe_fullscreen_video_scale_entry_default">Verstek</string>
   <string name="morphe_fullscreen_video_scale_entry_stretch">Rek (vul skerm)</string>
   <string name="morphe_fullscreen_video_scale_entry_zoom">Zoem (sny om te vul)</string>
@@ -1698,6 +1722,7 @@ Om die 'Audio Track'-kieslys te wys, verander 'Vervals videostrome' na enige kli
   <string name="morphe_fullscreen_video_scale_button_fullscreen_only_summary">Versteek die video-skaalknoppie in die portretspeler</string>
   <!-- layout.player.fullscreen.openVideosFullscreenPatch -->
   <string name="morphe_open_videos_fullscreen_title">Maak video\'s in volledig skermmodus oop</string>
+  <string name="morphe_open_videos_fullscreen_ai_hint">Begin elke video in volskerm landskap</string>
   <string name="morphe_open_videos_fullscreen_entry_1">Deaktiveer</string>
   <string name="morphe_open_videos_fullscreen_entry_3">Landskap</string>
   <!-- layout.player.icons.playerIconStylePatch -->
@@ -1759,6 +1784,7 @@ Om die 'Audio Track'-kieslys te wys, verander 'Vervals videostrome' na enige kli
   <string name="morphe_shorts_icon_style_title">Shorts-ikoonstyl</string>
   <!-- layout.shortsincognito.enableShortsIncognitoScrollingPatch -->
   <string name="morphe_enable_shorts_incognito_scrolling_title">Aktiveer blaai in inkognito</string>
+  <string name="morphe_enable_shorts_incognito_scrolling_ai_hint">Kyk Shorts sonder om dit by jou kykgeskiedenis te voeg</string>
   <string name="morphe_enable_shorts_incognito_scrolling_summary">Wys aanbevole Shorts terwyl inkognito, sonder om jou kykgeskiedenis te gebruik</string>
   <!-- layout.shortsnoresume.disableShortsResumingOnStartupPatch -->
   <string name="morphe_disable_shorts_resuming_on_startup_title">Deaktiveer hervatting wanneer die program begin</string>
@@ -1769,6 +1795,7 @@ Om die 'Audio Track'-kieslys te wys, verander 'Vervals videostrome' na enige kli
   <string name="morphe_shorts_player_type_shorts">Shorts speler</string>
   <!-- layout.snackbar.snackbarPatch -->
   <string name="morphe_snackbar_screen_title">Snackbar</string>
+  <string name="morphe_snackbar_screen_ai_hint">Pas die klein kennisgewing-baniere aan wat onderaan die skerm verskyn, of verwyder dit</string>
   <string name="morphe_snackbar_screen_summary">Steek snackbars weg of verander hul kleure en vorm</string>
   <string name="morphe_custom_snackbar_color_dark_title">Donker tema agtergrondkleur</string>
   <string name="morphe_custom_snackbar_color_dark_summary">Agtergrondkleur van snackbars in die donker tema. Die teks is swart of wit, wat ook al makliker is om te lees</string>
@@ -1780,6 +1807,7 @@ Om die 'Audio Track'-kieslys te wys, verander 'Vervals videostrome' na enige kli
   <string name="morphe_custom_snackbar_theme_title">Pasgemaakte snackbar</string>
   <string name="morphe_custom_snackbar_theme_summary">Snackbars gebruik die kleure en hoekstraal hieronder in plaas van die kleure van die teenoorgestelde tema</string>
   <string name="morphe_hide_snackbar_title">Verberg snackbalk</string>
+  <string name="morphe_hide_snackbar_ai_hint">Die klein boodskapbalk wat onderaan verskyn, soos \"Gestoor om later te kyk\"</string>
   <!-- layout.startpage.changeStartPagePatch -->
   <string name="morphe_change_start_page_entry_all_subscriptions">Alle inskrywings</string>
   <string name="morphe_change_start_page_entry_browse">Blaai kanale</string>
@@ -1801,6 +1829,7 @@ Om die 'Audio Track'-kieslys te wys, verander 'Vervals videostrome' na enige kli
   <string name="morphe_fix_status_bar_layout_title">Maak reg dat die statusbalk nie die boonste balke bedek nie</string>
   <string name="morphe_fix_status_bar_layout_summary">Hou die uitleg van die statusbalk konsekwent, sodat dit nie die boonste balke bedek nie en geen spasie bo die speler los nie. Skakel dit af as die app ineenstort of die boonste balke verkeerd lyk</string>
   <string name="morphe_hide_status_bar_title">Versteek statusbalk</string>
+  <string name="morphe_hide_status_bar_ai_hint">Verstek die stelselbalk bo aan met die horlosie, battery en kennisgewings</string>
   <string name="morphe_hide_status_bar_summary">Versteek die stelselstatusbalk. Vee af van die boonste rand om dit vir \'n oomblik te wys</string>
   <string name="morphe_hide_status_bar_avoid_cutout_title">Hou speler onder skermuitsnyding</string>
   <string name="morphe_hide_status_bar_avoid_cutout_summary">Skuif die portret-videospeler onder die skermuitsnyding wanneer die statusbalk versteek is, wat \'n leë balk bo aan laat. Skakel dit af om die video toe te laat om die skerm agter die uitsnyding te vul</string>
@@ -1810,6 +1839,7 @@ Om die 'Audio Track'-kieslys te wys, verander 'Vervals videostrome' na enige kli
   <string name="morphe_gradient_loading_screen_title">Aktiveer gradiënt-laaiskerm</string>
   <string name="morphe_gradient_loading_screen_summary">Wys \'n gradiënt agtergrond op die laaiskerm in plaas van \'n soliede kleur</string>
   <string name="morphe_seekbar_custom_color_title">Aktiveer pasgemaakte soekbalkkleur</string>
+  <string name="morphe_seekbar_custom_color_ai_hint">Die kleur van die video-vorderingbalk, wat standaard rooi is</string>
   <string name="morphe_seekbar_custom_color_invalid">Ongeldige soekbalkkleurwaarde</string>
   <string name="morphe_seekbar_custom_color_accent_title">Soekbalk-aksentkleur</string>
   <string name="morphe_seekbar_custom_color_accent_summary">Stel die sekondêre kleur van die videovorderingsbalk in</string>
@@ -1844,6 +1874,7 @@ Om die 'Audio Track'-kieslys te wys, verander 'Vervals videostrome' na enige kli
   <string name="morphe_searchbar_type_entry_extra_wide">Ekstra breed</string>
   <!-- misc.aislist.aiSListPatch -->
   <string name="morphe_hide_aislist_screen_title">AI kanaal filter</string>
+  <string name="morphe_hide_aislist_screen_ai_hint">Blokeer slop en sintetiese stem- of visuele oplaaiings deur die AiSList-databasisse te gebruik</string>
   <string name="morphe_hide_aislist_screen_summary">Verberg video\'s van kanale wat deur die AiSList-gemeenskap as AI-gegenereerde inhoud gemerk is</string>
   <string name="morphe_aislist_submit_title">Rapporteer KI-kanaal</string>
   <string name="morphe_aislist_submit_dialog_message">"Dien %s by AiSList in, deur hierdie video as bewys te gebruik?
@@ -1896,6 +1927,7 @@ Die lys word van GitHub afgelaai en video's word op jou toestel gefiltreer"</str
   <string name="morphe_auto_pause_on_screen_lock_always">Onderbreek altyd wanneer toestel gesluit is</string>
   <string name="morphe_auto_pause_on_screen_lock_except_wireless">Onderbreek tensy draadlose oudio gekoppel is</string>
   <string name="morphe_remove_background_playback_restrictions_title">Verwyder agtergrondspeelbeperkings</string>
+  <string name="morphe_remove_background_playback_restrictions_ai_hint">Hou audio aan die speel met die skerm af, terwyl die foon gesluit is, of nadat jy na \'n ander toepassing oorgeskakel het</string>
   <string name="morphe_shorts_disable_background_playback_title">Deaktiveer agtergrondweergawe</string>
   <!-- misc.debugging.enableDebuggingPatch -->
   <string name="morphe_debug_save_push_notifications_title">Stoor stootkennisgewings</string>
@@ -1934,6 +1966,7 @@ Die lys word van GitHub afgelaai en video's word op jou toestel gefiltreer"</str
   <string name="morphe_restore_old_player_buttons_summary">Herstel die vet videospelerkontroles na die ouer, dunner visuele styl</string>
   <!-- misc.privacy.ghostplay.ghostPlayPatch -->
   <string name="morphe_ghost_play_screen_title">Spookmodus</string>
+  <string name="morphe_ghost_play_screen_ai_hint">Privaat inkognito-terugspeeling wat jou kyke uit die geskiedenis en voer-voorstelle hou</string>
   <string name="morphe_ghost_play_screen_summary">Kyk video\'s sonder om kykgeskiedenis of aanbevelings te beïnvloed</string>
   <string name="morphe_ghost_play_anonymize_requests_title">Anonymiseer terugspeelversoeke</string>
   <string name="morphe_ghost_play_anonymize_requests_summary">Verwyder rekening-opskrifte vanaf spookterugspeel en gebeurtenisversoeke vir sterker isolasie. Ouderdomsbeperkte, slegs-lede en Premium-funksies is nie beskikbaar terwyl dit geaktiveer is nie</string>
@@ -1955,15 +1988,16 @@ Die lys word van GitHub afgelaai en video's word op jou toestel gefiltreer"</str
   <string name="morphe_ghost_play_channels_loading_details">Laai onlangse video\'s…</string>
   <string name="morphe_ghost_play_channels_no_recent_videos">Geen onlangse video\'s gevind nie (tik om weer te probeer)</string>
   <string name="morphe_ghost_play_channels_recent_videos">Onlangse video\'s</string>
-  <string name="morphe_ghost_play_channels_search_count">%d kanale gevind — tik Voeg by om outo-ghost te aktiveer</string>
+  <string name="morphe_ghost_play_channels_search_count">%s kanale gevind — tik Voeg by om outo-ghost te aktiveer</string>
   <string name="morphe_ghost_play_channels_search_error">Soektog het misluk. Gaan jou verbinding na en probeer weer.</string>
   <string name="morphe_ghost_play_channels_search_guide">Voer \'n kanaalnaam, @handle, of YouTube-kanaal-URL in en tik Soek</string>
   <string name="morphe_ghost_play_channels_search_hint">Kanaalnaam, @handle, of URL…</string>
   <string name="morphe_ghost_play_channels_search_no_results">Geen kanale gevind vir daardie navraag nie</string>
   <string name="morphe_ghost_play_channels_searching">Soek YouTube-kanale…</string>
-  <string name="morphe_ghost_play_channels_tab_saved">Toegevoeg (%d)</string>
+  <string name="morphe_ghost_play_channels_tab_saved">Toegevoeg (%s)</string>
   <string name="morphe_ghost_play_channels_tab_search">Soek &amp; Voeg toe</string>
   <string name="morphe_ghost_play_enabled_title">Aktiveer Spook-modus</string>
+  <string name="morphe_ghost_play_enabled_ai_hint">Inkognito-kyk: kyk sonder om dit aan jou kykgeskiedenis toe te voeg</string>
   <string name="morphe_ghost_play_enabled_summary">Laat toe om geselekteerde video\'s, Shorts, soektogte, kanale of hele sessies te kyk sonder om kykgeskiedenis of aanbevelings te beïnvloed</string>
   <string name="morphe_ghost_play_external_links_title">Video\'s wat vanaf ander toepassings geopen is</string>
   <string name="morphe_ghost_play_external_links_entry_normal">Maak normaalweg oop</string>
@@ -1986,7 +2020,7 @@ Die lys word van GitHub afgelaai en video's word op jou toestel gefiltreer"</str
   <string name="morphe_ghost_play_history_item_removed_toast">Verwyder uit plaaslike Ghost-geskiedenis</string>
   <string name="morphe_ghost_play_history_limit_title">Plaaslike Spookgeskiedenis-limiet</string>
   <string name="morphe_ghost_play_history_limit_summary">Maksimum video\'s wat op toestel gehou word (oudste inskrywings word outomaties verwyder)</string>
-  <string name="morphe_ghost_play_history_limit_summary_active">%1$s · %2$d video\'s gestoor (%3$s)</string>
+  <string name="morphe_ghost_play_history_limit_summary_active">%1$s · %2$s video\'s gestoor (%3$s)</string>
   <string name="morphe_ghost_play_history_limit_summary_empty">%1$s · Geen video\'s gestoor nie</string>
   <string name="morphe_ghost_play_history_limit_100">100 video\'s</string>
   <string name="morphe_ghost_play_history_limit_500">500 video\'s</string>
@@ -1994,27 +2028,27 @@ Die lys word van GitHub afgelaai en video's word op jou toestel gefiltreer"</str
   <string name="morphe_ghost_play_history_limit_unlimited">Onbeperk</string>
   <string name="morphe_ghost_play_history_no_match">Geen ooreenstemmende video\'s in plaaslike Spookgeskiedenis nie</string>
   <string name="morphe_ghost_play_history_search_hint">Filter volgens videotitel of kanaal…</string>
-  <string name="morphe_ghost_play_history_subtitle_size">%d video\'s (%s) · tik om in Spookmodus te hervat, hou in om te verwyder</string>
+  <string name="morphe_ghost_play_history_subtitle_size">%s video\'s (%s) · tik om in Ghost-modus te hervat, hou in om te verwyder</string>
   <string name="morphe_ghost_play_local_history_title">Hou plaaslike Spook-geskiedenis</string>
   <string name="morphe_ghost_play_local_history_summary">Onthou Spookmodus-video\'s en terugspeelposisies slegs op hierdie toestel (word nooit na YouTube gestuur nie)</string>
   <string name="morphe_ghost_play_manage_channels_title">Outo-spook kanale</string>
   <string name="morphe_ghost_play_manage_channels_summary">Soek, voeg by, inspekteer en bestuur kanale wat altyd in Spook-modus speel</string>
-  <string name="morphe_ghost_play_manage_channels_summary_count">%d kanale gekonfigureer — tik om te soek, te inspekteer of te verwyder</string>
+  <string name="morphe_ghost_play_manage_channels_summary_count">%s kanale gekonfigureer — tik om te soek, te inspekteer of te verwyder</string>
   <string name="morphe_ghost_play_mode_active_title">Spook-modus aktief</string>
   <string name="morphe_ghost_play_mode_active_summary">Wanneer AAN, speel elke video wat jy normaalweg vanaf feeds, verwante video\'s, of soektogte oopmaak in Spook-modus sonder om die drie-punt-kieslys te gebruik, en soektogte word nie in die soekgeskiedenis gestoor nie</string>
   <string name="morphe_ghost_play_persist_mode_title">Onthou Ghost-modus oor herstarts</string>
   <string name="morphe_ghost_play_persist_mode_summary">Hou Ghost-modus AAN selfs nadat YouTube gesluit en weer geopen is</string>
   <string name="morphe_ghost_play_player_button_title">Wys Spookmodus-knoppie</string>
   <string name="morphe_ghost_play_player_button_summary">Wys \'n Spookmodus-skakelknoppie in die videospeler (hou lank gedruk vir vinnige kontroles)</string>
-  <string name="morphe_ghost_play_quick_channel_count">%d kanale gekonfigureer</string>
-  <string name="morphe_ghost_play_quick_channel_manage_btn">Lys (%d)</string>
+  <string name="morphe_ghost_play_quick_channel_count">%s kanale gekonfigureer</string>
+  <string name="morphe_ghost_play_quick_channel_manage_btn">Lys (%s)</string>
   <string name="morphe_ghost_play_quick_channel_state_off">Auto-ghost AF vir hierdie kanaal</string>
   <string name="morphe_ghost_play_quick_channel_state_on">Auto-ghost AAN vir hierdie kanaal</string>
   <string name="morphe_ghost_play_quick_power_hint">Tik om Spookmodus te wissel</string>
   <string name="morphe_ghost_play_quick_timer_title">Getyde Spookmodus</string>
   <string name="morphe_ghost_play_quick_timer_cancel_keep_on">Maak timer skoon (hou AAN)</string>
   <string name="morphe_ghost_play_quick_timer_change">Verander tyd</string>
-  <string name="morphe_ghost_play_quick_timer_running">Timer aktief · %d min oor</string>
+  <string name="morphe_ghost_play_quick_timer_running">Timer aktief · %s min oor</string>
   <string name="morphe_ghost_play_quick_timer_running_sub">Keer outomaties terug na normale modus wanneer voltooi</string>
   <string name="morphe_ghost_play_quick_timer_sub">Tik om duur te kies</string>
   <string name="morphe_ghost_play_session_off_toast">Spookmodus AF — terug na normale terugspeeling</string>
@@ -2024,16 +2058,16 @@ Die lys word van GitHub afgelaai en video's word op jou toestel gefiltreer"</str
   <string name="morphe_ghost_play_timer_cancelled_keep_on_toast">Timer skoongemaak — Spookmodus bly AAN</string>
   <string name="morphe_ghost_play_timer_custom_hint">Pasmaak minute (1–720)…</string>
   <string name="morphe_ghost_play_timer_invalid_toast">Voer \'n tydperk tussen 1 en 720 minute in</string>
-  <string name="morphe_ghost_play_timer_set_toast">Spookmodus aktief vir %d minute</string>
+  <string name="morphe_ghost_play_timer_set_toast">Spookmodus aktief vir %s minute</string>
   <string name="morphe_ghost_play_toolbar_button_title">Wys Ghost-modus-skakelaar in boonste balk</string>
   <string name="morphe_ghost_play_toolbar_button_summary">Plaas \'n kompakte Ghost-modus-skakelaar langs die boonste-balk-ikone (tik om te skakel, hou lank gedruk vir vinnige kontroles)</string>
-  <string name="morphe_ghost_play_toolbar_timed_badge">%dm</string>
+  <string name="morphe_ghost_play_toolbar_timed_badge">%sm</string>
   <string name="morphe_ghost_play_video_active_toast">Ghost-modus is aktief — kykgeskiedenis en aanbevelings word beskerm</string>
   <string name="morphe_ghost_play_video_off_toast">Ghost-modus is AF vir hierdie video</string>
   <string name="morphe_ghost_play_view_history_title">Maak plaaslike Ghost-geskiedenis oop</string>
   <string name="morphe_ghost_play_view_history_summary">Bekyk, soek, hervat in Ghost-modus, of maak jou toestelgeskiedenis skoon</string>
   <string name="morphe_ghost_play_view_history_summary_empty">Geen video\'s is nog opgeneem nie (slegs op hierdie toestel gestoor)</string>
-  <string name="morphe_ghost_play_view_history_summary_count">%1$d video\'s op toestel gestoor (%2$s) — tik om te bekyk of te hervat</string>
+  <string name="morphe_ghost_play_view_history_summary_count">%1$s video\'s op toestel gestoor (%2$s) — tik om te bekyk of te hervat</string>
   <!-- misc.settings.settingsPatch -->
   <string name="morphe_native_snackbar_title">Vertoon boodskappe in YouTube-snackbar</string>
   <string name="morphe_native_snackbar_summary">Morphe-boodskappe, soos die bevestiging van \'n spelerknoppie, word in die YouTube-snackbar vertoon in plaas van \'n opspringvenster</string>
@@ -2062,6 +2096,7 @@ Die lys word van GitHub afgelaai en video's word op jou toestel gefiltreer"</str
   <string name="morphe_spoof_app_version_target_entry_20_13">20.13.41 - Herstel kanaalnaam onder videospeler</string>
   <!-- misc.spoof.dimensions.spoofDeviceDimensionsPatch -->
   <string name="morphe_spoof_device_dimensions_title">Vervals toestelafmetings</string>
+  <string name="morphe_spoof_device_dimensions_ai_hint">Fop \'n groter skermresolusie sodat YouTube 1440p- of 4K-terugspeelingsopsies aanbied</string>
   <string name="morphe_spoof_device_dimensions_summary">Deur dit te aktiveer, kan hoër videokwaliteite ontsluit word</string>
   <string name="morphe_spoof_device_dimensions_user_dialog_message">Aktivering van hierdie opsie kan video-afspeelhakkels, swakker batterylewe en onbekende neweneffekte veroorsaak</string>
   <!-- misc.spoof.spoofVideoStreamsPatch -->
@@ -2112,12 +2147,14 @@ Video-afspeeling met AV1 kan hakkel of rame laat val"</string>
   <string name="morphe_channel_whitelist_channel_removed">Kanaal van witlys verwyder</string>
   <!-- video.buffer.playbackBufferPatch -->
   <string name="morphe_playback_buffer_size_title">Afspeelbuffergrootte</string>
+  <string name="morphe_playback_buffer_size_ai_hint">Beheer hoeveel video voorafgelaai word om buffering te verminder of mobiele data te bespaar</string>
   <string name="morphe_playback_buffer_size_entry_default">Verstek</string>
   <string name="morphe_playback_buffer_size_entry_low">Laag</string>
   <string name="morphe_playback_buffer_size_entry_medium">Medium</string>
   <string name="morphe_playback_buffer_size_entry_maximum">Maksimum</string>
   <!-- video.codecs.disableVideoCodecsPatch -->
   <string name="morphe_disable_hdr_video_title">Deaktiveer HDR-video</string>
+  <string name="morphe_disable_hdr_video_ai_hint">HDR-video\'s lyk te helder, uitgewas of die kleure lyk verkeerd</string>
   <string name="morphe_force_hdr_video_title">Dwing HDR-video</string>
   <string name="morphe_force_hdr_video_summary">Dwing die app om hierdie toestel as HDR-geskik te herken</string>
   <string name="morphe_force_hdr_video_user_dialog_message">"Gebruik dit as HDR-dekodering werk maar YouTube bied nie HDR nie, soos sommige HyperOS-toestelle wat HLG verberg.
@@ -2127,6 +2164,7 @@ Beperkings:
 • Afspeel kan misluk as die dekodeerder nie HDR kan hanteer nie
 • HDR hang steeds af van die Vervals videostrome-kliënt"</string>
   <string name="morphe_video_codec_title">Video-kodek</string>
+  <string name="morphe_video_codec_ai_hint">Kies \'n ligter videoformaat om battery te bespaar en hitte te verminder</string>
   <string name="morphe_video_codec_entry_default">Verstek</string>
   <string name="morphe_video_codec_user_dialog_message">"VP9
 • Kan batterylewe verbeter en hakkel tydens afspeel regstel
@@ -2159,6 +2197,7 @@ AVC (H.264)
   <string name="morphe_advanced_video_quality_menu_summary">Slaan die kwaliteitkeusemenu oor en open die Gevorderde kwaliteitmenu direk</string>
   <!-- video.quality.hidePremiumVideoQualityPatch -->
   <string name="morphe_hide_premium_video_quality_title">Versteek Premium kwaliteit opsies</string>
+  <string name="morphe_hide_premium_video_quality_ai_hint">Verwyder 1080p Verbeterde bitterate-inskrywings wat \'n betaalde intekening vereis</string>
   <!-- video.quality.rememberVideoQualityPatch -->
   <string name="morphe_remember_shorts_quality_last_selected_title">Onthou Shorts kwaliteit</string>
   <string name="morphe_remember_shorts_quality_last_selected_summary">Pas jou handmatige kwaliteitseleksie toe op alle toekomstige Shorts</string>
@@ -2330,6 +2369,7 @@ Outomatiese opname stop in incognito, wanneer rekeningidentiteit onbeskikbaar is
   <string name="morphe_custom_playback_speeds_parse_exception">Ongeldige pasgemaakte afspeelspoed</string>
   <string name="morphe_custom_speed_menu_title">Pasgemaakte afspeelspoed-menu</string>
   <string name="morphe_enable_playback_audio_pitch_controls_title">Aktiveer klanktoonhoogte-beheer</string>
+  <string name="morphe_enable_playback_audio_pitch_controls_ai_hint">Stemme klink hoog of soos eekhorinkies wanneer dit versnel word</string>
   <string name="morphe_playback_audio_time_stretching_title">Klanktyd-rekking</string>
   <string name="morphe_playback_audio_time_stretching_summary">Laat toe om spoed en toonhoogte onafhanklik te stel, kan klankartefakte veroorsaak</string>
   <string name="morphe_restore_old_speed_menu_title">Herstel ou afspeelspoed-menu</string>
@@ -2370,6 +2410,7 @@ Outomatiese opname stop in incognito, wanneer rekeningidentiteit onbeskikbaar is
   <string name="morphe_shorts_playback_speed_flyout_button_summary">Voeg \'n terugspeelspoed-item by die Shorts-spelerkieslys</string>
   <!-- video.voiceovertranslation.voiceOverTranslationPatch -->
   <string name="morphe_vot_screen_title">Vertaalde stem over</string>
+  <string name="morphe_vot_screen_ai_hint">Dub buitelandse video\'s deur vertaalde onderskrifte hardop met TTS te lees</string>
   <string name="morphe_vot_screen_summary">Lees video-onderskrifte hardop voor met behulp van teks-na-spraak op die toestel, gesinkroniseer met die afspeel</string>
   <string name="morphe_vot_caption_language_title">Taal</string>
   <string name="morphe_vot_cost_free">Gratis</string>
@@ -2451,4 +2492,76 @@ Tik hier om OpenRouter.ai oop te maak"</string>
   <string name="morphe_export_transcript_saved">Transkripsie gestoor</string>
   <string name="morphe_export_transcript_error">Kon nie transkripsie stoor nie</string>
   <string name="morphe_captions_about_community_ass_summary">ASS/SSA-gemeenskapsnande gebruik libass vir outeursstyle en animasies. Hul uitleg volg die skrip eerder as normale voorkomsbeheermaatreëls. Ontbrekende lettertipes kan die resultaat verander. Indien die inheemse biblioteke nie gelaai kan word nie, soos by sommige root-installasies, word hierdie nande nie gelys nie.</string>
+  <!-- misc.assistant.settingsAssistantPatch -->
+  <string name="morphe_settings_assistant_hint">bv. steek Shorts weg, slaan geborgde segmente oor, stop video\'s om outomaties te speel</string>
+  <string name="morphe_settings_assistant_offtopic_note">Ek vind slegs instellings om die YouTube-toepassing te pas en te modifiseer. Probeer iets soos \"steek Shorts\" of \"spring geborgde segmente oor\".</string>
+  <string name="morphe_youtube_builtin_appearance_title">Voorkoms</string>
+  <string name="morphe_youtube_builtin_appearance_path">Instellings &gt; Algemeen &gt; Voorkoms</string>
+  <string name="morphe_youtube_builtin_appearance_does">Kies \'n ligte of donker tema, of volg jou foon.</string>
+  <string name="morphe_youtube_builtin_playback_in_feeds_title">Afspeel in feeds</string>
+  <string name="morphe_youtube_builtin_playback_in_feeds_path">Instellings &gt; Algemeen &gt; Terugspeel in voere</string>
+  <string name="morphe_youtube_builtin_playback_in_feeds_does">Kies of video\'s speel terwyl jy deur feeds blaai.</string>
+  <string name="morphe_youtube_builtin_rotate_shorts_title">Roteer Shorts</string>
+  <string name="morphe_youtube_builtin_rotate_shorts_path">Instellings &gt; Algemeen &gt; Roteer Shorts</string>
+  <string name="morphe_youtube_builtin_rotate_shorts_does">Wys Shorts in landskap wanneer jy jou foon draai.</string>
+  <string name="morphe_youtube_builtin_location_title">Ligging</string>
+  <string name="morphe_youtube_builtin_location_path">Instellings &gt; Algemeen &gt; Ligging</string>
+  <string name="morphe_youtube_builtin_location_does">Verander die land waarvoor YouTube inhoud wys.</string>
+  <string name="morphe_youtube_builtin_restricted_mode_title">Beperkte modus</string>
+  <string name="morphe_youtube_builtin_restricted_mode_path">Instellings &gt; Algemeen &gt; Beperkte modus</string>
+  <string name="morphe_youtube_builtin_restricted_mode_does">Steek moontlik volwasse video\'s op hierdie toestel weg.</string>
+  <string name="morphe_youtube_builtin_stats_for_nerds_title">Aktiveer statistiek vir nerds</string>
+  <string name="morphe_youtube_builtin_stats_for_nerds_path">Instellings &gt; Algemeen &gt; Aktiveer statistiek vir nerds</string>
+  <string name="morphe_youtube_builtin_stats_for_nerds_does">Voeg tegniese video-statistiek by die speler-kieslys.</string>
+  <string name="morphe_youtube_builtin_autoplay_next_title">Speel volgende video outomaties</string>
+  <string name="morphe_youtube_builtin_autoplay_next_path">Instellings &gt; Terugspeel &gt; Speel volgende video outomaties</string>
+  <string name="morphe_youtube_builtin_autoplay_next_does">Speel \'n voorgestelde video wanneer die huidige een eindig.</string>
+  <string name="morphe_youtube_builtin_double_tap_seek_title">Dubbeltik om te soek</string>
+  <string name="morphe_youtube_builtin_double_tap_seek_path">Instellings &gt; Terugspeel &gt; Dubbeltik om te soek</string>
+  <string name="morphe_youtube_builtin_double_tap_seek_does">Stel hoeveel sekondes \'n dubbeltik oorslaan.</string>
+  <string name="morphe_youtube_builtin_zoom_to_fill_title">Zoom om skerm te vul</string>
+  <string name="morphe_youtube_builtin_zoom_to_fill_path">Instellings &gt; Terugspeel &gt; Zoom om skerm te vul</string>
+  <string name="morphe_youtube_builtin_zoom_to_fill_does">Zoom video\'s altyd om die skerm in volle skerm te vul.</string>
+  <string name="morphe_youtube_builtin_picture_in_picture_title">Prent-in-prent</string>
+  <string name="morphe_youtube_builtin_picture_in_picture_path">Instellings &gt; Terugspeel &gt; Beeld-in-beeld</string>
+  <string name="morphe_youtube_builtin_picture_in_picture_does">Hou aan speel in \'n klein venster wanneer jy die toepassing verlaat.</string>
+  <string name="morphe_youtube_builtin_captions_title">Onderskrifte</string>
+  <string name="morphe_youtube_builtin_captions_path">Instellings &gt; Onderskrifte</string>
+  <string name="morphe_youtube_builtin_captions_does">Skakel onderskrifte aan en stel hul grootte en styl.</string>
+  <string name="morphe_youtube_builtin_data_saving_title">Databesparingsmodus</string>
+  <string name="morphe_youtube_builtin_data_saving_path">Instellings &gt; Databesparing &gt; Databesparingsmodus</string>
+  <string name="morphe_youtube_builtin_data_saving_does">Pas instellings aan om minder mobiele data te gebruik.</string>
+  <string name="morphe_youtube_builtin_video_quality_title">Voorkeure vir videogehalte</string>
+  <string name="morphe_youtube_builtin_video_quality_path">Instellings &gt; Voorkeure vir videokwaliteit</string>
+  <string name="morphe_youtube_builtin_video_quality_does">Stel die verstekvideokwaliteit op mobiele data en Wi-Fi.</string>
+  <string name="morphe_youtube_builtin_background_play_title">Agtergrondbeerting</string>
+  <string name="morphe_youtube_builtin_background_play_path">Instellings &gt; Agtergrond &amp; aflaaiings &gt; Agtergrondbeerting</string>
+  <string name="morphe_youtube_builtin_background_play_does">Hou aan om oudio te speel met die skerm af of in ander toepassings.</string>
+  <string name="morphe_youtube_builtin_download_quality_title">Aflaaikwaliteit</string>
+  <string name="morphe_youtube_builtin_download_quality_path">Instellings &gt; Agtergrond &amp; aflaaiings &gt; Aflaaikwaliteit</string>
+  <string name="morphe_youtube_builtin_download_quality_does">Stel die gehalte van afgelaaide video\'s.</string>
+  <string name="morphe_youtube_builtin_download_wifi_title">Laai slegs oor Wi-Fi af</string>
+  <string name="morphe_youtube_builtin_download_wifi_path">Instellings &gt; Agtergrond &amp; aflaai &gt; Laai slegs oor Wi-Fi af</string>
+  <string name="morphe_youtube_builtin_download_wifi_does">Laai slegs op Wi-Fi af.</string>
+  <string name="morphe_youtube_builtin_app_language_title">App-taal</string>
+  <string name="morphe_youtube_builtin_app_language_path">Instellings &gt; Tale &gt; Toepassingstaal</string>
+  <string name="morphe_youtube_builtin_app_language_does">Stel die taal van YouTube se spyskaarte.</string>
+  <string name="morphe_youtube_builtin_preferred_languages_title">Voorkeurtale</string>
+  <string name="morphe_youtube_builtin_preferred_languages_path">Instellings &gt; Tale &gt; Voorkeurtale</string>
+  <string name="morphe_youtube_builtin_preferred_languages_does">Kies die tale waarin jy video\'s wil kyk.</string>
+  <string name="morphe_youtube_builtin_bedtime_reminder_title">Herinner my wanneer dit slapetyd is</string>
+  <string name="morphe_youtube_builtin_bedtime_reminder_path">Instellings &gt; Tydbestuur &gt; Herinner my wanneer dit slapetyd is</string>
+  <string name="morphe_youtube_builtin_bedtime_reminder_does">Herinner jou om op slapetyd op te hou kyk.</string>
+  <string name="morphe_youtube_builtin_break_reminder_title">Herinner my om \'n breek te neem</string>
+  <string name="morphe_youtube_builtin_break_reminder_path">Instellings &gt; Tydbestuur &gt; Herinner my om \'n breek te neem</string>
+  <string name="morphe_youtube_builtin_break_reminder_does">Herinner jou om na \'n vasgestelde tyd \'n breek te neem.</string>
+  <string name="morphe_youtube_builtin_notifications_title">Kennisgewings</string>
+  <string name="morphe_youtube_builtin_notifications_path">Instellings &gt; Kennisgewings</string>
+  <string name="morphe_youtube_builtin_notifications_does">Kies watter kennisgewings YouTube aan jou stuur.</string>
+  <string name="morphe_youtube_builtin_watch_history_title">Kykgeskiedenis</string>
+  <string name="morphe_youtube_builtin_watch_history_path">Instellings &gt; Geskiedenis &amp; privaatheid &gt; Pauseer / Vee kykgeskiedenis uit</string>
+  <string name="morphe_youtube_builtin_watch_history_does">Pauseer of vee jou kykgeskiedenis uit.</string>
+  <string name="morphe_youtube_builtin_search_history_title">Soekgeskiedenis</string>
+  <string name="morphe_youtube_builtin_search_history_path">Instellings &gt; Geskiedenis &amp; privaatheid &gt; Pauseer / Vee soekgeskiedenis uit</string>
+  <string name="morphe_youtube_builtin_search_history_does">Pauseer of vee jou soekgeskiedenis uit.</string>
 </resources>

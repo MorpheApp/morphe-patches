@@ -16,6 +16,10 @@
         <string name="summary_key">"First 'item' text
 Second \"item\" text"</string>
 
+    Optional <setting key>_ai_hint strings are only read by the AI settings search and are never
+    shown in the app. Use them to describe what a setting does, or the problem it fixes, in
+    everyday words that are not already in the title or summary.
+
 -->
 <resources>
   <!-- ad.hideAdsPatch -->
@@ -58,6 +62,10 @@ Second \"item\" text"</string>
   <string name="morphe_feed_auto_scroll_speed_entry_very_fast">Mycket snabb</string>
   <string name="morphe_feed_auto_scroll_start">Starta automatisk rullning</string>
   <string name="morphe_feed_auto_scroll_stop">Stoppa automatisk rullning</string>
+  <!-- layout.snapscroll.snapFeedScrollPatch -->
+  <string name="morphe_snap_feed_scroll_title">Snap-scrollning av flödet</string>
+  <string name="morphe_snap_feed_scroll_summary_on">Varje svep glider till toppen av nästa eller föregående inlägg. Långsamma dragningar scrollar som vanligt</string>
+  <string name="morphe_snap_feed_scroll_summary_off">Svep scrollar flödet fritt</string>
   <!-- layout.avatars.highQualityAvatarsPatch -->
   <string name="morphe_high_quality_avatars_title">Högkvalitativa avatarer</string>
   <string name="morphe_high_quality_avatars_summary">Visar användaravatarer i full upplösning</string>
@@ -165,6 +173,8 @@ Second \"item\" text"</string>
   <string name="morphe_glass_navigation_bar_color_entry_auto">Automatiskt</string>
   <string name="morphe_glass_navigation_bar_color_entry_light">Ljust</string>
   <string name="morphe_glass_navigation_bar_color_entry_dark">Mörkt</string>
+  <string name="morphe_glass_navigation_bar_grain_title">Kornighet</string>
+  <string name="morphe_glass_navigation_bar_grain_summary">Fin kornighet över glaset, som frostad akryl. Döljer även färgbandning vid kraftig oskärpa</string>
   <string name="morphe_glass_navigation_bar_height_title">Höjd</string>
   <string name="morphe_glass_navigation_bar_height_summary">Höjden på fältet på telefoner</string>
   <string name="morphe_glass_navigation_bar_label_beside_icon_title">Etikett bredvid ikon</string>
@@ -184,6 +194,10 @@ Second \"item\" text"</string>
   <string name="morphe_glass_navigation_bar_preset_entry_material">Material 3</string>
   <string name="morphe_glass_navigation_bar_preset_entry_one_ui">One UI</string>
   <string name="morphe_glass_navigation_bar_preset_entry_color_os">ColorOS</string>
+  <string name="morphe_glass_navigation_bar_readability_title">Läsbarhet</string>
+  <string name="morphe_glass_navigation_bar_readability_summary">Ljusar upp sidan bakom ljust frostat glas och mörkar ner den bakom mörkt glas, så att ikoner och etiketter förblir tydliga</string>
+  <string name="morphe_glass_navigation_bar_refraction_title">Refraktion</string>
+  <string name="morphe_glass_navigation_bar_refraction_summary">Frostat glas böjer sidan bakom dess kanter som en lins</string>
   <string name="morphe_glass_navigation_bar_round_ends_title">Runda ändar</string>
   <string name="morphe_glass_navigation_bar_round_ends_summary_on">Ändarna är helt runda</string>
   <string name="morphe_glass_navigation_bar_round_ends_summary_off">Ändarna har rundade hörn</string>
@@ -191,9 +205,14 @@ Second \"item\" text"</string>
   <string name="morphe_glass_navigation_bar_search_button_summary_on">Sökning är en rund knapp bredvid navigeringsfältet, eller under sidofältet på surfplattor. För att placera den i fältet, lägg till Sökning i Redigera navigeringsfält</string>
   <string name="morphe_glass_navigation_bar_search_button_summary_off">Sök finns högst upp på Hem</string>
   <string name="morphe_glass_navigation_bar_search_button_label">Sök</string>
+  <string name="morphe_glass_navigation_bar_shine_title">Glans</string>
+  <string name="morphe_glass_navigation_bar_shine_summary">Ljus som träffar glaskanten, ljusare i hörnen, med ett mjukt sken längs ovankanten</string>
   <string name="morphe_glass_navigation_bar_show_labels_title">Visa etiketter</string>
   <string name="morphe_glass_navigation_bar_show_labels_summary_on">Knapparna visar sina etiketter</string>
   <string name="morphe_glass_navigation_bar_show_labels_summary_off">Knappar visar endast ikoner</string>
+  <string name="morphe_glass_navigation_bar_sliding_selection_title">Glidande markering</string>
+  <string name="morphe_glass_navigation_bar_sliding_selection_summary_on">Markeringen glider till den valda knappen</string>
+  <string name="morphe_glass_navigation_bar_sliding_selection_summary_off">Markeringen flyttas till den valda knappen utan att glida</string>
   <string name="morphe_glass_navigation_bar_strength_title">Kontrast</string>
   <string name="morphe_glass_navigation_bar_strength_entry_clear">Rensa</string>
   <string name="morphe_glass_navigation_bar_strength_entry_balanced">Balanserad</string>
@@ -280,6 +299,8 @@ Second \"item\" text"</string>
   <string name="morphe_navigation_bar_shortcut_morphe_editor">Morphe-inställningar</string>
   <string name="morphe_navigation_bar_shortcut_popular">Populärt</string>
   <string name="morphe_navigation_bar_shortcut_popular_editor">r/popular</string>
+  <string name="morphe_navigation_bar_shortcut_saved">Sparad</string>
+  <string name="morphe_navigation_bar_shortcut_saved_editor">Sparade inlägg</string>
   <string name="morphe_navigation_bar_shortcut_settings">Inställningar</string>
   <string name="morphe_navigation_bar_shortcut_settings_editor">Reddit-inställningar</string>
   <string name="morphe_navigation_bar_tab_answers">Svar</string>
@@ -294,7 +315,7 @@ Second \"item\" text"</string>
   <string name="morphe_navigation_bar_tabs_title">Redigera navigeringsfältet</string>
   <string name="morphe_navigation_bar_tabs_dialog_summary_profile">Dra för att ändra ordning. Hem kan inte tas bort. Om Du tas bort visas det som en ikon i den översta raden. Ändringar gäller efter att Reddit startats om.</string>
   <string name="morphe_navigation_bar_tabs_dialog_summary">Dra för att ändra ordning. Hem och Du kan inte tas bort. Ändringar gäller efter att Reddit startats om.</string>
-  <string name="morphe_navigation_bar_tabs_full">Fältet rymmer upp till %d knappar. Ta bort en för att lägga till en annan.</string>
+  <string name="morphe_navigation_bar_tabs_full">Fältet rymmer upp till %s knappar. Ta bort en för att lägga till en annan.</string>
   <string name="morphe_navigation_bar_tabs_removed">Borttagen</string>
   <string name="morphe_subreddit_create_button_title">Skapa-knapp i communities</string>
   <string name="morphe_subreddit_create_button_summary">Visar en knapp för att skapa inlägg i communities när Skapa tas bort från navigeringsfältet</string>
@@ -416,6 +437,8 @@ Second \"item\" text"</string>
   <!-- layout.statusbar.seeThroughStatusBarPatch -->
   <string name="morphe_see_through_status_bar_title">Genomskinlig statusfält</string>
   <string name="morphe_see_through_status_bar_summary">Hemflödet rullar upp under statusfältet och tonas ut i det. Endast för telefonlayout</string>
+  <string name="morphe_see_through_status_bar_fade_title">Toning av statusfältet</string>
+  <string name="morphe_see_through_status_bar_fade_summary">Skuggar toppen av flödet under statusfältet så att klockan och ikonerna förblir läsbara. Stäng av för ett helt genomskinligt statusfält</string>
   <!-- layout.subredditdialog.removeSubRedditDialogPatch -->
   <string name="morphe_remove_mature_post_dialog_title">Dialogruta för att ta bort vuxenpost</string>
   <string name="morphe_remove_mature_post_dialog_summary">Accepterar automatiskt varningen för vuxet innehåll när en 18+-post öppnas. Kräver att vuxet innehåll är aktiverat i Reddit-inställningarna</string>
@@ -638,4 +661,6 @@ För att använda en äldre version måste du &lt;b&gt;avinstallera&lt;/b&gt; Re
   <string name="morphe_share_post_content_preparing">Förbereder delning…</string>
   <!-- Shared Reddit strings -->
   <string name="morphe_filters_saved">Uppdatera flödet för att tillämpa ändringarna</string>
+  <!-- misc.assistant.settingsAssistantPatch -->
+  <string name="morphe_reddit_builtin_notifications_title">Aviseringar</string>
 </resources>

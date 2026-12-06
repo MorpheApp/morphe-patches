@@ -16,6 +16,10 @@
         <string name="summary_key">"First 'item' text
 Second \"item\" text"</string>
 
+    Optional <setting key>_ai_hint strings are only read by the AI settings search and are never
+    shown in the app. Use them to describe what a setting does, or the problem it fixes, in
+    everyday words that are not already in the title or summary.
+
 -->
 <resources>
   <!-- misc.settings.settingsResourcePatch -->
@@ -23,6 +27,8 @@ Second \"item\" text"</string>
   <string name="morphe_settings_save">Speichern</string>
   <string name="morphe_settings_reset">Zurücksetzen</string>
   <string name="morphe_settings_reset_color">Farbe zurücksetzen</string>
+  <string name="morphe_settings_move_up">Nach oben verschieben</string>
+  <string name="morphe_settings_move_down">Nach unten verschieben</string>
   <string name="morphe_settings_color_invalid">Ungültige Farbe</string>
   <string name="morphe_settings_restart_title">Neustart erforderlich</string>
   <string name="morphe_settings_restart_dialog_message">Starte die App neu, damit diese Änderung wirksam wird</string>
@@ -37,6 +43,7 @@ Second \"item\" text"</string>
   <string name="morphe_settings_search_no_results_title">Keine Ergebnisse für „%s“ gefunden</string>
   <string name="morphe_settings_search_no_results_summary">Versuchen Sie ein anderes Schlüsselwort</string>
   <string name="morphe_settings_search_recent_searches">Letzte Suchen</string>
+  <string name="morphe_settings_search_more_results">Weitere Ergebnisse</string>
   <string name="morphe_settings_search_remove_message">Aus Suchverlauf entfernen?</string>
   <string name="morphe_settings_search_remove">Aus Suchverlauf entfernen</string>
   <string name="morphe_settings_search_clear_history">Suchverlauf löschen</string>
@@ -68,6 +75,7 @@ Second \"item\" text"</string>
   <string name="morphe_show_menu_icons_title">Morphe-Einstellungsicons anzeigen</string>
   <string name="morphe_settings_menu_copy_path">Kopiert: %s</string>
   <string name="morphe_language_title">Morphe-Sprache</string>
+  <string name="morphe_language_ai_hint">App in einer anderen Sprache als das Telefon verwenden</string>
   <string name="morphe_language_user_dialog_message">"Übersetzungen für einige Sprachen fehlen möglicherweise oder sind unvollständig.
 
 Um neue Sprachen zu übersetzen oder die vorhandenen Übersetzungen zu verbessern, besuche morphe.software/translate"</string>
@@ -80,6 +88,13 @@ Um neue Sprachen zu übersetzen oder die vorhandenen Übersetzungen zu verbesser
   <string name="morphe_settings_export_file">In Datei exportieren</string>
   <string name="morphe_settings_export_file_success">Einstellungen erfolgreich exportiert</string>
   <string name="morphe_settings_export_file_failed">Exportieren der Einstellungen fehlgeschlagen </string>
+  <string name="morphe_settings_copy_too_large_title">Einstellungen zu groß zum Kopieren</string>
+  <string name="morphe_settings_copy_too_large_message">"Ihre Einstellungen sind zu groß, um von einigen Tastaturen kopiert zu werden, und ein Teil der Einstellungen könnte verloren gehen.
+
+Exportieren Sie die Einstellungen in eine Datei, um alle zu speichern, oder kopieren Sie sie ohne die größten Einstellungen."</string>
+  <string name="morphe_settings_copy_without_large">Ohne Größte kopieren</string>
+  <!-- %s is a comma separated list of the setting keys that were not copied -->
+  <string name="morphe_settings_copy_without_large_success">Einstellungen kopiert, ausgenommen: %s</string>
   <!-- Names which part of Morphe the About dialog is about, under the name "Morphe". The Morphe app says "Manager" in the same place -->
   <string name="morphe_settings_about_component">Patches</string>
   <string name="morphe_settings_about_version">Version</string>
@@ -190,6 +205,7 @@ Das App-Verhalten scheint nicht durch ein Feature-Flag gesteuert zu sein."</stri
 Das Verhalten ist früher in der Suche verschwunden, daher könnte mehr als ein Flag beteiligt sein oder eine der Antworten war falsch."</string>
   <!-- Could be its own resource file, but for simplicity it's shared among all apps. -->
   <!-- misc.gms.gmsCoreSupportResourcePatch -->
+  <string name="microg_settings_ai_hint">Google-Konto-Anmeldung, GmsCore und Einstellungen für Hintergrund-Push-Benachrichtigungen verwalten</string>
   <string name="microg_settings_summary">Öffne die MicroG-Einstellungen</string>
   <!-- Translations of this should not be longer than the original English text, otherwise the text can be clipped and not entirely shown. -->
   <string name="gms_core_toast_not_installed_message">MicroG ist nicht installiert. Installiere es</string>
@@ -284,4 +300,42 @@ Wenn du die problemloseste Erfahrung möchtest, dann &lt;b&gt;deinstalliere&lt;/
   <string name="morphe_settings_delete">Löschen</string>
   <string name="morphe_settings_remove">Entfernen</string>
   <string name="morphe_settings_update">Update</string>
+  <!-- Settings assistant -->
+  <string name="morphe_settings_assistant_title">Beschreiben Sie, was Sie möchten</string>
+  <string name="morphe_settings_assistant_summary_gemini">Gemini findet die richtigen Einstellungen für Sie</string>
+  <string name="morphe_settings_assistant_summary_search">Finden Sie die richtigen Einstellungen, indem Sie diese beschreiben</string>
+  <string name="morphe_settings_assistant_summary_local">Die KI-Suche auf Ihrem Telefon findet Einstellungen basierend auf Ihrer Absicht</string>
+  <string name="morphe_settings_assistant_suggestions">KI-Vorschläge</string>
+  <string name="morphe_settings_assistant_best_matches">Beste Treffer</string>
+  <string name="morphe_settings_ai_search_title">KI-Suche</string>
+  <string name="morphe_settings_ai_search_summary">Finden Sie Einstellungen, indem Sie beschreiben, was Sie möchten</string>
+  <string name="morphe_settings_ai_search_summary_unavailable">KI-Suche ist auf neueren Telefonen verfügbar</string>
+  <string name="morphe_settings_ai_search_delete_title">KI-Suche-Download löschen?</string>
+  <string name="morphe_settings_ai_search_delete_message">Gibt %s frei. Wenn Sie die KI-Suche wieder aktivieren, wird sie erneut über WLAN heruntergeladen.</string>
+  <string name="morphe_settings_ai_search_delete_confirm">Löschen</string>
+  <string name="morphe_settings_ai_search_delete_keep">Beibehalten</string>
+  <string name="morphe_settings_assistant_downloading">Gemini wird vorbereitet… %d%%</string>
+  <string name="morphe_settings_assistant_downloading_starting">Gemini wird vorbereitet…</string>
+  <string name="morphe_settings_assistant_looking">Suche in %1$s…</string>
+  <string name="morphe_settings_assistant_unavailable">Für intelligente Antworten ist ein Telefon mit Gemini Nano erforderlich. Stattdessen wird die Suche verwendet</string>
+  <string name="morphe_settings_assistant_unavailable_download">Dieses Telefon verfügt nicht über Gemini Nano. Laden Sie die KI-Suche herunter, um Einstellungen nach ihrer Bedeutung zu finden, oder verwenden Sie weiterhin die Wortsuche</string>
+  <string name="morphe_settings_assistant_model_failed">Die KI-Suche konnte auf diesem Telefon nicht gestartet werden. Stattdessen wird die Wortsuche verwendet</string>
+  <string name="morphe_settings_assistant_model_download">KI-Suche herunterladen</string>
+  <string name="morphe_settings_assistant_model_download_title">KI-Suche herunterladen?</string>
+  <string name="morphe_settings_assistant_model_download_message">Die KI-Suche findet Einstellungen nach ihrer Bedeutung, nicht nur nach den Wörtern, die Sie eingeben. Sie lädt %s einmal herunter und wird auf Ihrem Telefon ausgeführt, sodass Ihre Eingaben das Gerät nie verlassen.</string>
+  <string name="morphe_settings_assistant_model_download_confirm">Herunterladen</string>
+  <string name="morphe_settings_assistant_model_cancel">Download abbrechen</string>
+  <string name="morphe_settings_assistant_model_downloading">KI-Suche wird heruntergeladen… %d%%</string>
+  <string name="morphe_settings_assistant_model_verifying">Download wird überprüft…</string>
+  <string name="morphe_settings_assistant_model_loading">KI-Suche wird gestartet…</string>
+  <string name="morphe_settings_assistant_model_indexing">KI-Suche wird vorbereitet… %d%%</string>
+  <string name="morphe_settings_assistant_model_download_failed">Download fehlgeschlagen. Überprüfe deine Verbindung und versuche es erneut.</string>
+  <string name="morphe_settings_assistant_model_no_space">Nicht genügend Speicherplatz. Der Download benötigt %s freien Speicher.</string>
+  <string name="morphe_settings_assistant_no_match">Morphe kann das noch nicht</string>
+  <string name="morphe_settings_assistant_reason_match">Entspricht „%s“</string>
+  <string name="morphe_settings_assistant_linked_reason">Oben von %1$s erwähnt</string>
+  <string name="morphe_settings_assistant_more">Weitere hilfreiche Einstellungen</string>
+  <string name="morphe_settings_assistant_builtin_header">In den eigenen Einstellungen von %1$s</string>
+  <string name="morphe_settings_assistant_builtin_help">Tippen Sie hier, um die Einstellungen von %1$s zu öffnen, und folgen Sie dann dem Pfad.</string>
+  <string name="morphe_settings_assistant_builtin_open_cd">%1$s, öffne die Einstellungen von %2$s</string>
 </resources>

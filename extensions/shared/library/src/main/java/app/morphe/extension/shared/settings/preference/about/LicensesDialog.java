@@ -44,6 +44,7 @@ class LicensesDialog extends AboutWebViewDialog {
                     List.of(LicenseContent.LIBASS_ANDROID, LicenseContent.LIBASS_CMAKE)),
             new License("libass-jni", LicenseContent.GPL_3),
             new License("libunibreak", LicenseContent.LIBUNIBREAK),
+            new License("LiteRT-LM", LicenseContent.APACHE_2),
             new License("Morphe", List.of(LicenseContent.MORPHE_NOTICE, LicenseContent.GPL_3)),
             new License("pinyin-pro-data", LicenseContent.PINYIN_PRO_DATA),
             new License("Stopwords ISO", LicenseContent.STOPWORDS_ISO),

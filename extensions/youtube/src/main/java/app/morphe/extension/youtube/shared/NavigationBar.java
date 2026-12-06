@@ -14,7 +14,9 @@ import android.graphics.drawable.Drawable;
 import android.os.SystemClock;
 import android.view.MotionEvent;
 import android.view.View;
+import android.view.ViewGroup;
 import android.widget.FrameLayout;
+import android.widget.ImageView;
 
 import androidx.annotation.NonNull;
 import androidx.annotation.Nullable;
@@ -247,9 +249,72 @@ public final class NavigationBar {
         }, SEARCH_BAR_CLOSING_TIMEOUT_MILLISECONDS);
     }
 
+    /**
+     * @return If the toolbar shows the back button of the shown page. The back button of the previous page,
+     * which stays a moment after a kept page is shown again (see {@link #keptPageShown()}), is not counted.
+     */
     public static boolean isBackButtonVisible() {
         AppCompatToolbarPatchInterface toolbar = toolbarResultsRef.get();
-        return toolbar != null && toolbar.patch_getNavigationIcon() != null;
+        if (toolbar == null || toolbar.patch_getNavigationIcon() == null) {
+            return false;
+        }
+        View previousPageBackButton = previousPageBackButtonRef.get();
+        return previousPageBackButton == null || getBackButton() != previousPageBackButton;
+    }
+
+    /**
+     * Back button of the page that was shown before a kept page was shown again, until the toolbar removes it.
+     */
+    private static volatile WeakReference<View> previousPageBackButtonRef = new WeakReference<>(null);
+
+    private static final View.OnAttachStateChangeListener previousPageBackButtonRemovedListener =
+            new View.OnAttachStateChangeListener() {
+                @Override
+                public void onViewAttachedToWindow(@NonNull View view) {
+                }
+
+                @Override
+                public void onViewDetachedFromWindow(@NonNull View view) {
+                    view.removeOnAttachStateChangeListener(this);
+                    if (view == previousPageBackButtonRef.get()) {
+                        previousPageBackButtonRef = new WeakReference<>(null);
+                    }
+                }
+            };
+
+    /**
+     * Called when a page that was kept is shown again (see DisableAutoFeedRefreshPatch).
+     * The page sets its toolbar buttons at once, but the toolbar removes the back button of the previous page
+     * later, so until then the back button is not the one of the shown page.
+     */
+    public static void keptPageShown() {
+        View backButton = getBackButton();
+        if (backButton != null && backButton != previousPageBackButtonRef.get()) {
+            previousPageBackButtonRef = new WeakReference<>(backButton);
+            backButton.addOnAttachStateChangeListener(previousPageBackButtonRemovedListener);
+        }
+    }
+
+    /**
+     * @return The back button of the toolbar, the button that shows the navigation icon, or null if it is not shown.
+     */
+    @Nullable
+    private static View getBackButton() {
+        AppCompatToolbarPatchInterface toolbar = toolbarResultsRef.get();
+        if (!(toolbar instanceof ViewGroup toolbarView)) {
+            return null;
+        }
+        Drawable icon = toolbar.patch_getNavigationIcon();
+        if (icon == null) {
+            return null;
+        }
+        for (int i = 0, count = toolbarView.getChildCount(); i < count; i++) {
+            View child = toolbarView.getChildAt(i);
+            if (child instanceof ImageView button && button.getDrawable() == icon) {
+                return child;
+            }
+        }
+        return null;
     }
 
     //

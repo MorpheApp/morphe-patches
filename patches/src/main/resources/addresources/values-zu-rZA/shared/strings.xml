@@ -16,6 +16,10 @@
         <string name="summary_key">"First 'item' text
 Second \"item\" text"</string>
 
+    Optional <setting key>_ai_hint strings are only read by the AI settings search and are never
+    shown in the app. Use them to describe what a setting does, or the problem it fixes, in
+    everyday words that are not already in the title or summary.
+
 -->
 <resources>
   <!-- misc.settings.settingsResourcePatch -->
@@ -37,6 +41,7 @@ Second \"item\" text"</string>
   <string name="morphe_settings_search_no_results_title">Akukho imiphumela etholakele ngo \'%s\'</string>
   <string name="morphe_settings_search_no_results_summary">Zama elinye igama lokufuna</string>
   <string name="morphe_settings_search_recent_searches">Ukufunwa kwakamuva</string>
+  <string name="morphe_settings_search_more_results">Imiphumela eyengeziwe</string>
   <string name="morphe_settings_search_remove_message">Suse lugu lwokufuna emlandweni?</string>
   <string name="morphe_settings_search_remove">Susa emlandweni wokusesha</string>
   <string name="morphe_settings_search_clear_history">Sula umlando wokufuna</string>
@@ -80,6 +85,13 @@ Ukuze uhumushe izilimi ezintsha noma uthuthukise izihumushi ezikhona, vusela i-m
   <string name="morphe_settings_export_file">Thumela kufayela</string>
   <string name="morphe_settings_export_file_success">Izilungiselelo zithunyelwe ngempumelelo</string>
   <string name="morphe_settings_export_file_failed">Kwahluleka ukuthumela izilungiselelo</string>
+  <string name="morphe_settings_copy_too_large_title">Izilungiselelo zinkulu kakhulu ukuze zikopishwe</string>
+  <string name="morphe_settings_copy_too_large_message">"Izilungiselelo zakho zinkulu kakhulu ukuze zikopiswe amakhibhodi amanye, futhi ingxenye yezilungiselelo ingase ilahleke.
+
+Thumela izilungiselelo kufayela ukuze uzigcine zonke, noma ukopishe ngaphandle kwezilungiselelo ezinkulu kakhulu."</string>
+  <string name="morphe_settings_copy_without_large">Kopisha ngaphandle kwezinkulu</string>
+  <!-- %s is a comma separated list of the setting keys that were not copied -->
+  <string name="morphe_settings_copy_without_large_success">Izilungiselelo zakopishwe, kukhishwe: %s</string>
   <!-- Names which part of Morphe the About dialog is about, under the name "Morphe". The Morphe app says "Manager" in the same place -->
   <string name="morphe_settings_about_component">Ama-Patches</string>
   <string name="morphe_settings_about_version">Inguqulo</string>
@@ -284,4 +296,6 @@ Uma ufuna uhlelo olungenazo izinkinga, &lt;b&gt;susa&lt;/b&gt; lolu bese ufaka i
   <string name="morphe_settings_delete">Susa</string>
   <string name="morphe_settings_remove">Susa</string>
   <string name="morphe_settings_update">Vuselela</string>
+  <!-- Settings assistant -->
+  <string name="morphe_settings_assistant_model_download_confirm">Landa</string>
 </resources>

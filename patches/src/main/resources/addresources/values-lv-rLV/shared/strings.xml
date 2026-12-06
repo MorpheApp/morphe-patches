@@ -16,6 +16,10 @@
         <string name="summary_key">"First 'item' text
 Second \"item\" text"</string>
 
+    Optional <setting key>_ai_hint strings are only read by the AI settings search and are never
+    shown in the app. Use them to describe what a setting does, or the problem it fixes, in
+    everyday words that are not already in the title or summary.
+
 -->
 <resources>
   <!-- misc.settings.settingsResourcePatch -->
@@ -23,6 +27,8 @@ Second \"item\" text"</string>
   <string name="morphe_settings_save">Saglabāt</string>
   <string name="morphe_settings_reset">Atiestatīt</string>
   <string name="morphe_settings_reset_color">Atiestatīt krāsu</string>
+  <string name="morphe_settings_move_up">Pārvietot uz augšu</string>
+  <string name="morphe_settings_move_down">Pārvietot uz leju</string>
   <string name="morphe_settings_color_invalid">Negaidīta krāsa</string>
   <string name="morphe_settings_restart_title">Nepieciešams restartēt</string>
   <string name="morphe_settings_restart_dialog_message">Restartējiet lietotni, lai šī izmaiņa stātos spēkā</string>
@@ -37,6 +43,7 @@ Second \"item\" text"</string>
   <string name="morphe_settings_search_no_results_title">Rezultāti \'%s\' netika atrasti</string>
   <string name="morphe_settings_search_no_results_summary">Pamēģiniet citu atslēgvārdu</string>
   <string name="morphe_settings_search_recent_searches">Nesenie meklējumi</string>
+  <string name="morphe_settings_search_more_results">Vairāk rezultātu</string>
   <string name="morphe_settings_search_remove_message">Izdzēst no meklēšanas vēstures?</string>
   <string name="morphe_settings_search_remove">Izdzēst no meklēšanas vēstures</string>
   <string name="morphe_settings_search_clear_history">Notīrīt meklēšanas vēsturi</string>
@@ -80,6 +87,13 @@ Lai tulkotu jaunas valodas vai uzlabotu esošos tulkojumus, apmeklējiet morphe.
   <string name="morphe_settings_export_file">Eksportēt failā</string>
   <string name="morphe_settings_export_file_success">Iestatījumi veiksmīgi eksportēti</string>
   <string name="morphe_settings_export_file_failed">Iestatījumu eksportēšana neizdevās</string>
+  <string name="morphe_settings_copy_too_large_title">Iestatījumi pārāk lieli, lai tos kopētu</string>
+  <string name="morphe_settings_copy_too_large_message">"Jūsu iestatījumi ir pārāk lieli, lai dažas tastatūras varētu tos kopēt, un daļa no iestatījumiem var tikt zaudēta.
+
+Eksportējiet iestatījumus failā, lai saglabātu visus, vai kopējiet bez lielākajiem iestatījumiem."</string>
+  <string name="morphe_settings_copy_without_large">Kopēt bez lielākajiem</string>
+  <!-- %s is a comma separated list of the setting keys that were not copied -->
+  <string name="morphe_settings_copy_without_large_success">Iestatījumi nokopēti, izņemot: %s</string>
   <!-- Names which part of Morphe the About dialog is about, under the name "Morphe". The Morphe app says "Manager" in the same place -->
   <string name="morphe_settings_about_component">Lāpījumi</string>
   <string name="morphe_settings_about_version">Versija</string>
@@ -284,4 +298,6 @@ Ja vēlaties vismazāk problēmu, tad &lt;b&gt;atinstalējiet&lt;/b&gt; šo un l
   <string name="morphe_settings_delete">Dzēst</string>
   <string name="morphe_settings_remove">Noņemt</string>
   <string name="morphe_settings_update">Atjaunīt</string>
+  <!-- Settings assistant -->
+  <string name="morphe_settings_ai_search_delete_keep">Atstāt</string>
 </resources>

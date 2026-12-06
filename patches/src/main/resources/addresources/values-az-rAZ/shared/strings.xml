@@ -16,6 +16,10 @@
         <string name="summary_key">"First 'item' text
 Second \"item\" text"</string>
 
+    Optional <setting key>_ai_hint strings are only read by the AI settings search and are never
+    shown in the app. Use them to describe what a setting does, or the problem it fixes, in
+    everyday words that are not already in the title or summary.
+
 -->
 <resources>
   <!-- misc.settings.settingsResourcePatch -->
@@ -23,6 +27,8 @@ Second \"item\" text"</string>
   <string name="morphe_settings_save">Saxla</string>
   <string name="morphe_settings_reset">Sıfırla</string>
   <string name="morphe_settings_reset_color">Rəngi sıfırla</string>
+  <string name="morphe_settings_move_up">Yuxarı daşı</string>
+  <string name="morphe_settings_move_down">Aşağı daşı</string>
   <string name="morphe_settings_color_invalid">Yanlış rəng</string>
   <string name="morphe_settings_restart_title">Yenidən başlatma tələb olundu</string>
   <string name="morphe_settings_restart_dialog_message">Bu dəyişikliyin təsir etməsi üçün tətbiqi yenidən başlat</string>
@@ -37,6 +43,7 @@ Second \"item\" text"</string>
   <string name="morphe_settings_search_no_results_title">‘%s’ üçün nəticə tapılmadı</string>
   <string name="morphe_settings_search_no_results_summary">Başqa açar sözü yoxla</string>
   <string name="morphe_settings_search_recent_searches">Son axtarışlar</string>
+  <string name="morphe_settings_search_more_results">Daha çox nəticə</string>
   <string name="morphe_settings_search_remove_message">Axtarış tarixçəsindən silinsin?</string>
   <string name="morphe_settings_search_remove">Axtarış tarixçəsindən sil</string>
   <string name="morphe_settings_search_clear_history">Axtarış tarixçəsini təmizlə</string>
@@ -80,6 +87,13 @@ Yeni dilləri tərcümə etmək və ya mövcud tərcümələri təkmilləşdirm�
   <string name="morphe_settings_export_file">Fayla köçür</string>
   <string name="morphe_settings_export_file_success">Tənzimləmələr uğurla köçürüldü</string>
   <string name="morphe_settings_export_file_failed">Tənzimləmələri köçürmək olmadı</string>
+  <string name="morphe_settings_copy_too_large_title">Ayarlar kopyalamaq üçün çox böyükdür</string>
+  <string name="morphe_settings_copy_too_large_message">"Ayarlarınız bəzi klaviaturaların kopyalaması üçün çox böyükdür və ayarların bir hissəsi itə bilər.
+
+Hamısını saxlamaq üçün ayarları fayla ixrac edin və ya ən böyük ayarlar olmadan kopyalayın."</string>
+  <string name="morphe_settings_copy_without_large">Ən böyüklər olmadan kopyala</string>
+  <!-- %s is a comma separated list of the setting keys that were not copied -->
+  <string name="morphe_settings_copy_without_large_success">Ayarlar kopyalandı, bunlar istisna olmaqla: %s</string>
   <!-- Names which part of Morphe the About dialog is about, under the name "Morphe". The Morphe app says "Manager" in the same place -->
   <string name="morphe_settings_about_component">Yamaqlar</string>
   <string name="morphe_settings_about_version">Versiya</string>
@@ -285,4 +299,9 @@ Batareya optimallaşmaları dəyişdirilməsə, görə bilərsiniz:
   <string name="morphe_settings_delete">Sil</string>
   <string name="morphe_settings_remove">Sil</string>
   <string name="morphe_settings_update">Yenilə</string>
+  <!-- Settings assistant -->
+  <string name="morphe_settings_ai_search_delete_confirm">Sil</string>
+  <string name="morphe_settings_ai_search_delete_keep">Saxla</string>
+  <string name="morphe_settings_assistant_model_download_confirm">Yüklə</string>
+  <string name="morphe_settings_assistant_model_download_failed">Yükləmə alınmadı. Bağlantınızı yoxlayın və təkrar cəhd edin.</string>
 </resources>

@@ -11,7 +11,6 @@ package app.morphe.extension.youtube.settings.preference.captions;
 import static app.morphe.extension.shared.StringRef.str;
 
 import android.content.Context;
-import android.os.Bundle;
 import android.util.AttributeSet;
 
 
@@ -21,6 +20,8 @@ import java.util.List;
 import java.util.Locale;
 
 import app.morphe.extension.shared.settings.preference.CustomDialogListPreference;
+import app.morphe.extension.shared.settings.preference.MultiChoiceDialog;
+import app.morphe.extension.shared.settings.preference.MultiChoiceDialog.Choice;
 import app.morphe.extension.youtube.patches.captions.AutoTranslateCaptionsPatch;
 import app.morphe.extension.youtube.patches.captions.CaptionOriginalLanguage;
 import app.morphe.extension.youtube.settings.Settings;
@@ -28,21 +29,29 @@ import app.morphe.extension.youtube.settings.Settings;
 /** Picker for the second language and the language choices shared by the list editors. */
 @SuppressWarnings({"unused", "deprecation"})
 public final class CaptionLanguagePreference extends CustomDialogListPreference {
-    record Choice(String code, String label) {}
-
     public CaptionLanguagePreference(Context context, AttributeSet attrs) {
         super(context, attrs);
         List<Choice> choices = new ArrayList<>();
         choices.add(new Choice("off", str("morphe_preferred_caption_language_entry_off")));
         choices.addAll(choices(context, List.of(Settings.SECONDARY_CAPTION_LANGUAGE.get()), false));
         setEntries(choices.stream().map(Choice::label).toArray(CharSequence[]::new));
-        setEntryValues(choices.stream().map(Choice::code).toArray(CharSequence[]::new));
+        setEntryValues(choices.stream().map(Choice::value).toArray(CharSequence[]::new));
     }
 
-    static List<Choice> choices(Context context, List<String> selected, boolean favorites) {
+    /**
+     * @param concreteOnly If only real languages are listed, without the app or video language.
+     * @return A dialog picking languages, for a caller to add what its own list needs.
+     */
+    static MultiChoiceDialog.Builder languagesDialog(Context context, CharSequence title,
+                                                     List<String> selected, boolean concreteOnly) {
+        return new MultiChoiceDialog.Builder(context, title, choices(context, selected, concreteOnly), selected)
+                .setSearch(str("morphe_caption_language_search"), str("morphe_caption_language_no_matches"));
+    }
+
+    static List<Choice> choices(Context context, List<String> selected, boolean concreteOnly) {
         Locale locale = context.getResources().getConfiguration().getLocales().get(0);
         List<Choice> choices = new ArrayList<>();
-        if (!favorites) {
+        if (!concreteOnly) {
             choices.add(new Choice("default", label(context, "default")));
             if (CaptionOriginalLanguage.isPatchIncluded()) {
                 choices.add(new Choice(CaptionOriginalLanguage.VIDEO_LANGUAGE,
@@ -56,12 +65,12 @@ public final class CaptionLanguagePreference extends CustomDialogListPreference 
         for (String code : selected) {
             if (!"off".equals(code) && !"default".equals(code)
                     && !CaptionOriginalLanguage.VIDEO_LANGUAGE.equals(code)
-                    && languages.stream().noneMatch(choice -> choice.code().equals(code))) {
+                    && languages.stream().noneMatch(choice -> choice.value().equals(code))) {
                 languages.add(new Choice(code, languageLabel(code, locale)));
             }
         }
         Collator collator = Collator.getInstance(locale);
-        languages.sort((first, second) -> collator.compare(first.label(), second.label()));
+        languages.sort((first, second) -> collator.compare(first.label().toString(), second.label().toString()));
         choices.addAll(languages);
         return choices;
     }
@@ -81,15 +90,6 @@ public final class CaptionLanguagePreference extends CustomDialogListPreference 
         }
         String name = AutoTranslateCaptionsPatch.translationLanguageName(code, locale);
         return name.isEmpty() ? code : name;
-    }
-
-    @Override
-    protected void showDialog(Bundle state) {
-        CaptionLanguagePicker.show(getContext(), getTitle(), CaptionLanguagePicker.Mode.SECONDARY,
-                List.of(Settings.SECONDARY_CAPTION_LANGUAGE.get()), selected -> {
-                    String value = selected.get(0);
-                    if (!value.equals(getValue()) && callChangeListener(value)) setValue(value);
-                }, this::notifyChanged);
     }
 
     @Override

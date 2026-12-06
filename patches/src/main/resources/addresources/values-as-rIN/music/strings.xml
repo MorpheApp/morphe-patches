@@ -16,6 +16,10 @@
         <string name="summary_key">"First 'item' text
 Second \"item\" text"</string>
 
+    Optional <setting key>_ai_hint strings are only read by the AI settings search and are never
+    shown in the app. Use them to describe what a setting does, or the problem it fixes, in
+    everyday words that are not already in the title or summary.
+
 -->
 <resources>
   <!-- misc.androidauto.androidAutoPatch -->
@@ -28,6 +32,7 @@ Second \"item\" text"</string>
   <!-- app.morphe.patches.music.interaction.jam -->
   <string name="morphe_music_jam_update_host_controls">পজ আৰু ৰিজুম ব্যৱহাৰ কৰিবলৈ হোস্টৰ Jam পেচটো আপডেট কৰক</string>
   <string name="morphe_music_jam_probe_title">Jam queue শ্বেয়াৰিং</string>
+  <string name="morphe_music_jam_probe_ai_hint">কাষৰ ডিভাইচত বন্ধুসকলৰ সৈতে একেলগে শুনক আৰু Wi-Fi ৰ জৰিয়তে এটা প্লেব্যাক প্লেলিষ্ট শ্বেয়াৰ কৰক</string>
   <string name="morphe_music_jam_probe_summary">কাষৰ কোনো এটা Jam হোস্ট কৰক বা যোগদান কৰক আৰু Jam Layer-ৰ জৰিয়তে ইয়াৰ কিউ সম্পাদনা কৰক</string>
   <string name="morphe_music_jam_enabled_title">Jam queue শ্বেয়াৰিং সক্ৰিয় কৰক</string>
   <string name="morphe_music_jam_enabled_summary">YouTube Music পুনৰ আৰম্ভ হোৱাৰ পিছত Jam সংহতি সক্ৰিয় কৰে</string>
@@ -162,14 +167,18 @@ Second \"item\" text"</string>
   <string name="morphe_music_hide_podcast_episode_download_button_summary">পডকাস্ট শ্ব’ত ডাউনলোড বুটামটো লুকুৱায়</string>
   <string name="morphe_music_hide_explore_shelf_title">Explore শ্বেল্ফটো লুকুৱাই ৰাখক</string>
   <string name="morphe_music_hide_filter_bar_title">ফিল্টাৰ বাৰটো লুকুৱাওক</string>
+  <string name="morphe_music_hide_filter_bar_ai_hint">হোম ফিডৰ ওপৰত থকা মুড আৰু কাৰ্যকলাপৰ চিপৰ ৰ’টো আঁতৰ কৰে</string>
   <string name="morphe_music_hide_grid_shelves_title">গ্ৰিড শ্বেল্ফবোৰ লুকুৱাই ৰাখক</string>
+  <string name="morphe_music_hide_grid_shelves_ai_hint">হোম আৰু ব্ৰাউজ ফিডৰ পৰা মাল্টি-কলাম কাৰ্ড ছেকচনবোৰ আঁতৰ কৰে</string>
   <string name="morphe_music_hide_new_button_title">New বুটামটো লুকুৱাওক</string>
   <string name="morphe_music_hide_new_button_summary">Library টেবত থকা New বুটামটো লুকুৱায়</string>
   <string name="morphe_music_hide_list_shelves_title">লিস্ট শ্বেল্ফসমূহ লুকুৱাওক</string>
+  <string name="morphe_music_hide_list_shelves_ai_hint">হোম আৰু ব্ৰাউজ ফিডৰ পৰা উলম্ব গান আৰু প্লেলিষ্ট ৰোসমূহ আঁতৰ কৰে</string>
   <string name="morphe_music_hide_lyrics_panel_category_title">লিৰিকছ পেনেল</string>
   <string name="morphe_music_hide_new_from_shelf_title">\'New from\' শ্বেল্ফটো লুকুৱাওক</string>
   <string name="morphe_music_hide_playlist_shelves_title">প্লেলিষ্ট শ্বেল্ফসমূহ লুকুৱাওক</string>
   <string name="morphe_music_hide_speed_dial_shelf_title">\'স্পীড ডায়েল\' শ্বেল্ফটো লুকুৱাওক</string>
+  <string name="morphe_music_hide_speed_dial_shelf_ai_hint">হোমৰ একেবাৰে ওপৰত থকা প্ৰিয় গান আৰু শিল্পীৰ কুইক-পিক গ্ৰিডটো আঁতৰ কৰে</string>
   <string name="morphe_music_hide_you_may_also_like_section_title">\'আপুনি ভাল পাব পাৰে\' অংশটো লুকুৱাওক</string>
   <string name="morphe_music_hide_your_downloads_shelf_title">\'আপোনাৰ ডাউনলোডসমূহ\' শ্বেলটো লুকুৱাওক</string>
   <string name="morphe_music_hide_audio_video_toggle_title">অডিও / ভিডিঅ\' টগেলটো লুকুৱাই ৰাখক</string>
@@ -336,6 +345,7 @@ Second \"item\" text"</string>
   <!-- flyoutmenu.components.hideFlyoutMenuComponentsPatch -->
   <string name="morphe_music_hide_flyout_menu_components_screen_summary">প্লেয়াৰ আৰু কিউ ফ্লাইআউট মেনুসমূহত কোনবোৰ কম্পোনেন্ট দেখা যাব তাৰ বাবে বাছনি কৰক</string>
   <string name="morphe_music_hide_flyout_menu_3_column_component_title">3-column component লুকুৱাওক</string>
+  <string name="morphe_music_hide_flyout_menu_3_column_component_ai_hint">তিনিটা বিন্দুৰ গানৰ বিকল্প শ্বিটৰ ওপৰৰ শাৰীৰ তিনিটা বুটাম আঁতৰ কৰে</string>
   <string name="morphe_music_hide_flyout_menu_taste_match_title">\'Taste match\' মেনুটো লুকুৱাওক</string>
   <string name="morphe_music_hide_flyout_menu_add_to_listen_later_title">\'Add to \'Listen later\' playlist\' মেনুটো লুকুৱাওক</string>
   <string name="morphe_music_hide_flyout_menu_add_to_queue_title">\'Add to queue\' মেনুটো লুকুৱাও</string>
@@ -394,6 +404,7 @@ Second \"item\" text"</string>
   <string name="morphe_music_hide_navigation_bar_home_button_title">মুখ্য পৃষ্ঠা বুটামটো লুকুৱাওক</string>
   <!-- 'Samples' should be translated using the same localized wording YouTube Music displays for the tab. -->
   <string name="morphe_music_hide_navigation_bar_samples_button_title">নমুনা বুটামটো লুকুৱাওক</string>
+  <string name="morphe_music_hide_navigation_bar_samples_button_ai_hint">তলৰ বাৰৰ পৰা চুটি সংগীত ক্লিপৰ টেবটো আঁতৰ কৰে</string>
   <!-- 'Explore' should be translated using the same localized wording YouTube Music displays for the tab. -->
   <string name="morphe_music_hide_navigation_bar_explore_button_title">অন্বেষণ বুটামটো লুকুৱাওক</string>
   <!-- 'Library' should be translated using the same localized wording YouTube Music displays for the tab. -->
@@ -434,17 +445,20 @@ Second \"item\" text"</string>
   <string name="morphe_music_navigation_bar_glass_preview_library">লাইব্ৰেৰী</string>
   <!-- 'Activity' should be translated using the same localized wording YouTube Music displays for the tab. -->
   <string name="morphe_music_hide_activity_button_title">Activity বুটামটো লুকুৱাওক</string>
+  <string name="morphe_music_hide_activity_button_ai_hint">টপ বাৰৰ পৰা নটিফিকেচন বেল আইকনটো আঁতৰ কৰে</string>
   <!-- 'Ask Music' should be translated using the same localized wording YouTube Music displays for the tab. -->
   <string name="morphe_music_hide_ask_music_button_title">\'সংগীতক সোধক\' বুটামটো লুকুৱাওক</string>
   <string name="morphe_music_hide_history_button_title">History বুটামটো লুকুৱাওক</string>
   <string name="morphe_music_hide_voice_search_button_title">\'ভইচ চাৰ্চ\' বুটামটো লুকুৱাওক</string>
   <string name="morphe_music_hide_sound_search_button_title">\'চাউণ্ড চাৰ্চ\' বুটামটো লুকুৱাওক</string>
+  <string name="morphe_music_hide_sound_search_button_ai_hint">চাৰ্চ বাৰৰ পৰা গান চিনাক্তকৰণৰ ৱেভফৰ্ম আইকনটো আঁতৰ কৰে</string>
   <!-- interaction.scrobbling.scrobblingPatch -->
   <string name="morphe_music_scrobbling_summary_logged_out">লগ ইন কৰা নাই। কনফিগাৰ কৰিবলৈ টেপ কৰক</string>
   <string name="morphe_music_scrobbling_log_out">লগ আউট কৰক</string>
   <string name="morphe_music_scrobbling_logged_out_toast">লগ আউট কৰা হ\'ল</string>
   <!-- 'scrobbling' must be kept untranslated -->
   <string name="morphe_music_scrobbling_enabled_title">Scrobbling সক্ৰিয় কৰক</string>
+  <string name="morphe_music_scrobbling_enabled_ai_hint">আপুনি বজোৱা গানবোৰ স্বয়ংক্ৰিয়ভাৱে Last.fm বা ListenBrainz-ত লগ কৰক</string>
   <string name="morphe_music_scrobbling_now_playing_title">\'Now Playing\' স্থিতি জমা কৰক</string>
   <string name="morphe_music_scrobbling_min_song_duration_title">গীতৰ নূন্যতম সময়সীমা</string>
   <!-- 'scrobbled' must be kept untranslated -->
@@ -472,6 +486,8 @@ Second \"item\" text"</string>
   <string name="morphe_music_listenbrainz_token_toast_cleared">টোকেন মচি পেলোৱা হৈছে</string>
   <string name="morphe_music_listenbrainz_token_toast_saved">টোকেন সংৰক্ষণ কৰা হৈছে</string>
   <string name="morphe_music_listenbrainz_token_toast_invalid_warning">সতৰ্কবাণী: সংৰক্ষিত টোকেনটো অবৈধ!</string>
+  <string name="morphe_music_listenbrainz_api_url_title">ছাৰ্ভাৰ URL</string>
+  <string name="morphe_music_listenbrainz_api_url_summary">ListenBrainz API ঠিকনা। Maloja বা Koito ৰ দৰে ListenBrainz-ৰ সৈতে সংগতিপূৰ্ণ স্ব-হোষ্টেড ছাৰ্ভাৰ ব্যৱহাৰ কৰিবলৈ ইয়াক সলনি কৰক। উদাহৰণ: https://example.com/apis/listenbrainz</string>
   <string name="morphe_music_lastfm_love_on_like_title">পছন্দ কৰা গানবোৰক Love কৰক</string>
   <string name="morphe_music_lastfm_love_on_like_summary">আপুনি যেতিয়া YouTube Music-ত গানবোৰ পছন্দ কৰিব তেতিয়া Last.fm-ত স্বয়ংক্ৰিয়ভাৱে Love কৰক (আৰু অপছন্দ কৰিলে Love আঁতৰ কৰক)</string>
   <string name="morphe_music_lastfm_token_title">Last.fm একাউণ্ট</string>
@@ -507,6 +523,8 @@ Second \"item\" text"</string>
   <string name="morphe_music_soundproof_skip_ai_artists_title">AI শিল্পীসকলক স্কিপ কৰক</string>
   <string name="morphe_music_soundproof_skip_ai_artists_summary">যিবোৰ শিল্পীৰ AI থ্ৰেচহোল্ড তলত দিয়া পৰিমাণৰ হয়, সেইবোৰ ট্ৰেক স্বয়ংক্ৰিয়ভাৱে স্কিপ কৰিব</string>
   <string name="morphe_music_soundproof_toast_on_skip_summary">যেতিয়া এটা ট্ৰেক স্বয়ংক্ৰিয়ভাৱে স্কিপ কৰা হয় তেতিয়া এটা নটিফিকেচন দেখুৱাব</string>
+  <string name="morphe_music_soundproof_artist_whitelist_title">শিল্পী হোৱাইটলিষ্ট</string>
+  <string name="morphe_music_soundproof_artist_whitelist_summary">এই শিল্পীসকলৰ গানবোৰ কেতিয়াও স্কিপ কৰা নহয়, আনকি যেতিয়া সম্প্ৰদায়ই সেইবোৰক AI হিচাপে ৰিপৰ্ট কৰে তেতিয়াও। শিল্পীৰ নামবোৰ লিখক, নিউ লাইনৰ দ্বাৰা পৃথক কৰি</string>
   <string name="morphe_music_soundproof_threshold_title">চিনাক্তকৰণৰ থ্ৰেচহোল্ড</string>
   <string name="morphe_music_soundproof_minimum_ai_percent_title">নূন্যতম AI ভোট</string>
   <string name="morphe_music_soundproof_minimum_ai_percent_summary">এজন শিল্পীক AI বুলি গণ্য কৰা হয় যেতিয়া ইয়াৰ ভোটৰ অন্ততঃ এই অংশটোৱে AI বুলি কয়</string>
@@ -534,6 +552,7 @@ Second \"item\" text"</string>
   <string name="morphe_music_soundproof_sheet_source">SoundProof ডাটাবেচৰ পৰা সম্প্ৰদায়ৰ ভোট</string>
   <string name="morphe_music_soundproof_sheet_vote_human">মানুহ</string>
   <string name="morphe_music_soundproof_sheet_vote_ai">AI</string>
+  <string name="morphe_music_soundproof_sheet_never_skip_artist">এই শিল্পীক কেতিয়াও স্কিপ নকৰিব</string>
   <string name="morphe_music_soundproof_sheet_voting_locked">ভোটদান বন্ধ কৰা হৈছে: এজন SoundProof মডাৰেটৰে এই শিল্পীজনক পৰীক্ষা কৰিছে</string>
   <string name="morphe_music_soundproof_sheet_live_failed">SoundProof-ৰ সৈতে যোগাযোগ কৰিব পৰা নগ\'ল। ভোটবোৰ দৈনিক ডাটাবেচৰ পৰা লোৱা হৈছে, আৰু ভোটদান উপলব্ধ নহয়।</string>
   <string name="morphe_music_soundproof_vote_failed_toast">SoundProof ভোটদান বিফল হৈছে</string>
@@ -541,9 +560,19 @@ Second \"item\" text"</string>
   <string name="morphe_music_soundproof_about_summary">"শিল্পীৰ তথ্য SoundProof-Dumps (github.com/NuclearBlox/SoundProof-Dumps)ৰ পৰা আহে, যিবোৰ দিনটোত এবাৰ ডাউনলোড কৰা হয়। স্কিপ কৰিলে আপুনি কি বজাইছে সেই বিষয়ে একো প্ৰেৰণ নকৰে। SoundProof শ্বীটটো খুলিলে বৰ্তমানৰ শিল্পীৰ নামটো SoundProof চাৰ্ভাৰলৈ পঠোৱা হয় যাতে নতুন ভোটবোৰ দেখুৱাব পাৰি আৰু ভোট দিব পাৰি। চাৰ্ভাৰটোৱে IP ঠিকনাৰ দ্বাৰা ভোটাৰসকলক পৃথক কৰে, গতিকে আন নেটৱৰ্কত আপোনাৰ ভোটটো ভিন্ন ধৰণে দেখা যাব পাৰে।
 
 ডেটাবেচটো ODC Open Database License (ODbL) ৰ অধীনত লাইচেন্সযুক্ত। xoundbyte-ৰ Soul Over AI ৰ এন্ট্ৰীসমূহ CC BY 4.0 ৰ অধীনত লাইচেন্সযুক্ত। SoundProof বা Soul Over AI ৰ সৈতে কোনো সম্পৰ্ক নাই বা তেওঁলোকৰ দ্বাৰা অনুমোদিত নহয়।"</string>
-  <!-- layout.applemusicartwork.appleMusicArtworkPatch -->
+  <!-- layout.animatedartwork.animatedArtworkPatch -->
+  <string name="morphe_music_animated_artwork_screen_title">এনিমেটেড আৰ্টৱৰ্ক</string>
+  <string name="morphe_music_animated_artwork_screen_summary">প্লেয়াৰত Spotify আৰু Apple Music-ৰ এনিমেটেড আৰ্টৱৰ্ক দেখুৱাওক</string>
+  <string name="morphe_music_spotify_canvas_title">Spotify Canvas</string>
+  <string name="morphe_music_spotify_canvas_summary">গীতটোৰ Spotify Canvas উপলব্ধ থাকিলে ইয়াক প্লেয়াৰৰ পটভূমি হিচাপে দেখুৱায়। ইয়াৰ বাবে এটা Spotify টকেনৰ প্ৰয়োজন। প্ৰতিটো গীতৰ শিৰোনাম আৰু শিল্পীৰ নাম Spotify-লৈ পঠোৱা হয়</string>
+  <string name="morphe_music_animated_artwork_spotify_token_title">Spotify টকেন</string>
+  <string name="morphe_music_animated_artwork_spotify_token_summary">Spotify-ৰ sp_dc কুকি। Spotify লৰিক্সৰ বাবে একেই টকেন ব্যৱহাৰ কৰা হয়</string>
+  <string name="morphe_music_animated_artwork_spotify_token_summary_rejected">Spotify-য়ে এই টকেনটো আৰু গ্ৰহণ নকৰে। নতুন sp_dc কুকি পেষ্ট কৰিবলৈ টেপ কৰক</string>
   <string name="morphe_music_apple_music_artwork_title">Apple Music এনিমেটেড আৰ্টৱৰ্ক</string>
   <string name="morphe_music_apple_music_artwork_summary">যদি এলবামটোত থাকে, তেন্তে প্লেয়াৰত Apple Music ৰ এনিমেটেড এলবাম আৰ্টৱৰ্ক দেখুৱায়। প্ৰতিটো গানৰ শিৰোনাম, শিল্পী আৰু এলবাম Apple Music লৈ পঠোৱা হয়</string>
+  <string name="morphe_music_animated_artwork_priority_title">পছন্দ কৰা আৰ্টৱৰ্ক</string>
+  <string name="morphe_music_animated_artwork_priority_entry_spotify_canvas">Spotify Canvas</string>
+  <string name="morphe_music_animated_artwork_priority_entry_apple_music">Apple Music</string>
   <!-- layout.lyrics.lyricsPatch -->
   <string name="morphe_music_lyrics_device_unavailable">এই ডিভাইচ ফাইলটোৰ বাবে গীতৰ কথা উপলব্ধ নহয়।</string>
   <string name="morphe_music_lyrics_enabled_title">তৃতীয়-পক্ষৰ গীতৰ কথা ব্যৱহাৰ কৰক</string>
@@ -599,33 +628,33 @@ Rime Wordlist এ পঢ়িবলগীয়া তালিকা কেই
   <string name="morphe_music_lyrics_cache_loading_summary">কেছৰ আকাৰ গণনা কৰা হৈছে…</string>
   <string name="morphe_music_lyrics_cache_lyrics_category_title">লিৰিকছ কেছ</string>
   <string name="morphe_music_lyrics_cache_clear_lyrics_title">লিৰিকছ কেছ মুছা কৰক</string>
-  <string name="morphe_music_lyrics_cache_lyrics_summary">%1$s MB (%2$d গান)</string>
+  <string name="morphe_music_lyrics_cache_lyrics_summary">%1$s MB (%2$s গান)</string>
   <string name="morphe_music_lyrics_cache_translation_category_title">অনুবাদ কেচ</string>
   <string name="morphe_music_lyrics_cache_clear_translation_title">অনুবাদ কেচ মুছক</string>
-  <string name="morphe_music_lyrics_cache_translation_summary">%1$s MB (%2$d খন অনুবাদ)</string>
+  <string name="morphe_music_lyrics_cache_translation_summary">%1$s MB (%2$s অনুবাদ)</string>
   <string name="morphe_music_lyrics_cache_transliteration_category_title">তৰ্জমাকৰণ কেচ</string>
   <string name="morphe_music_lyrics_cache_clear_transliteration_title">তৰ্জমাকৰণ কেচ মুছক</string>
-  <string name="morphe_music_lyrics_cache_transliteration_summary">%1$s MB (%2$d খন তৰ্জমাকৰণ)</string>
+  <string name="morphe_music_lyrics_cache_transliteration_summary">%1$s MB (%2$s লিপ্যন্তৰ)</string>
   <string name="morphe_music_lyrics_cache_ai_section_category_title">AI বিভাগৰ কেচ</string>
   <string name="morphe_music_lyrics_cache_clear_ai_section_title">AI ছেকচন কেচ মুছক</string>
-  <string name="morphe_music_lyrics_cache_ai_section_summary">%1$s MB (%2$d ছেকচন ছেট)</string>
+  <string name="morphe_music_lyrics_cache_ai_section_summary">%1$s MB (%2$s বিভাগৰ ছেট)</string>
   <string name="morphe_music_lyrics_cache_card_ai_category_title">কাৰ্ড AI কেছ</string>
   <string name="morphe_music_lyrics_cache_clear_card_ai_title">কাৰ্ড AI কেছ মুছ কৰক</string>
-  <string name="morphe_music_lyrics_cache_card_ai_summary">%1$s MB (%2$d টা আইটেম)</string>
-  <string name="morphe_music_lyrics_cache_confirm_card_ai">এই ডিভাইচত সংৰক্ষিত %1$s MB (%2$d টা আইটেম)ৰ কেচড্ ষ্টৰী আৰু কীৱৰ্ড কাৰ্ডসমূহ মচি পেলাবনে?</string>
+  <string name="morphe_music_lyrics_cache_card_ai_summary">%1$s MB (%2$s আইটেম)</string>
+  <string name="morphe_music_lyrics_cache_confirm_card_ai">এই ডিভাইচত সংৰক্ষিত কাহিনী আৰু কীৱৰ্ড কাৰ্ডৰ %1$s MB (%2$s আইটেম) কেচ ডিলিট কৰিবনে?</string>
   <string name="morphe_music_lyrics_cache_offset_category_title">সাময়িক অফছেট কেচ</string>
   <string name="morphe_music_lyrics_cache_clear_offset_title">সাময়িক অফছেট কেচ মুছক</string>
-  <string name="morphe_music_lyrics_cache_offset_summary">%2$d সংৰক্ষিত ট্ৰেক অফছেট</string>
+  <string name="morphe_music_lyrics_cache_offset_summary">%2$s সংৰক্ষিত ট্ৰেক অফছেট</string>
   <string name="morphe_music_lyrics_cache_total_category_title">মুঠ কেচ ব্যৱহাৰ</string>
   <string name="morphe_music_lyrics_cache_clear_all_title">সকলো কেচ মুছক</string>
-  <string name="morphe_music_lyrics_cache_total_summary">%1$s MB (%2$d টা আইটেম)</string>
-  <string name="morphe_music_lyrics_cache_confirm_lyrics">এই ডিভাইচত ৰখা %1$s MB (%2$d টা গান) কেচড লিৰিক্স মুছক?</string>
-  <string name="morphe_music_lyrics_cache_confirm_translation">এই ডিভাইচত ৰখা %1$s MB (%2$d টা অনুবাদ) কেচড অনুবাদ মুছক?</string>
-  <string name="morphe_music_lyrics_cache_confirm_transliteration">এই ডিভাইচত ৰখা %1$s MB (%2$d টা লিপ্যন্তৰ) কেচড লিপ্যন্তৰ মুছক?</string>
-  <string name="morphe_music_lyrics_cache_confirm_ai_section">এই ডিভাইচত ৰখা %1$s MB (%2$d ছেকচন ছেট) কেচড AI ছেকচন লেবেলসমূহ মুছক?</string>
-  <string name="morphe_music_lyrics_cache_confirm_offset">এই ডিভাইচত ৰখা %2$d সংৰক্ষিত ট্ৰেক অফছেট মুছক?</string>
+  <string name="morphe_music_lyrics_cache_total_summary">%1$s MB (%2$s আইটেম)</string>
+  <string name="morphe_music_lyrics_cache_confirm_lyrics">এই ডিভাইচত ৰখা %1$s MB (%2$s খন গান) কেচ কৰি ৰখা গীতৰ কথা মুছক?</string>
+  <string name="morphe_music_lyrics_cache_confirm_translation">এই ডিভাইচত ৰখা %1$s MB (%2$s খন অনুবাদ) কেচ কৰি ৰখা অনুবাদ মুছক?</string>
+  <string name="morphe_music_lyrics_cache_confirm_transliteration">এই ডিভাইচত ৰখা %1$s MB (%2$s খন লিপ্যন্তৰ) কেচ কৰি ৰখা লিপ্যন্তৰ মুছক?</string>
+  <string name="morphe_music_lyrics_cache_confirm_ai_section">এই ডিভাইচত ৰখা %1$s MB (%2$s খন সেকচন ছেট) কেচ কৰি ৰখা AI সেকচন লেবেল মুছক?</string>
+  <string name="morphe_music_lyrics_cache_confirm_offset">এই ডিভাইচত ৰখা %2$s টা সংৰক্ষিত ট্ৰেক অফছেট মুছক?</string>
   <string name="morphe_music_lyrics_cache_offsets_cleared">সাময়িক অফছেটসমূহ পৰিষ্কাৰ কৰা হৈছে</string>
-  <string name="morphe_music_lyrics_cache_confirm_all">এই ডিভাইচত ৰখা %1$s MB (%2$d টা আইটেম) সকলো কেচড লিৰিক্স ডেটা মুছক?</string>
+  <string name="morphe_music_lyrics_cache_confirm_all">এই ডিভাইচত সংৰক্ষিত সকলো cached lyrics ডাটাৰ %1$s MB (%2$s টা আইটেম) মচি পেলাব নেকি?</string>
   <string name="morphe_music_token_dialog_get_token">টোকেন লাভ কৰক</string>
   <string name="morphe_music_apple_music_token_title">Apple Music Media-user-token</string>
   <string name="morphe_music_apple_music_token_dialog_instruction">"music.apple.com ৰ পৰা media-user-token কুকিটো পেষ্ট কৰক
@@ -646,6 +675,7 @@ Rime Wordlist এ পঢ়িবলগীয়া তালিকা কেই
 ৩. \"sp_dc\" ৰ মানটো কপি কৰক"</string>
   <string name="morphe_music_spotify_token_toast_saved">Spotify: sp_dc সংৰক্ষিত হৈছে</string>
   <string name="morphe_music_spotify_token_toast_cleared">Spotify: sp_dc মুছা হৈছে</string>
+  <string name="morphe_music_spotify_token_toast_rejected">Spotify: sp_dc এতিয়া কাম নকৰে। ছেটিংছত এটা নতুন টোকেন পেষ্ট কৰক</string>
   <string name="morphe_music_spotify_token_toast_invalid">Spotify: অবৈধ sp_dc - অনুগ্ৰহ কৰি পৰীক্ষা কৰক আৰু পুনৰ চেষ্টা কৰক</string>
   <string name="morphe_music_apple_token_optional_hint">Apple Music টোকেনটো ঐচ্ছিক। ইয়াৰ অবিহনে, Lyrically-ক বিকল্প হিচাপে ব্যৱহাৰ কৰা হ\'ব</string>
   <string name="morphe_music_deezer_arl_title">Deezer ARL</string>
@@ -790,7 +820,7 @@ Rime Wordlist এ পঢ়িবলগীয়া তালিকা কেই
   <string name="morphe_music_lyrics_share_back">গীতৰ কথা নিৰ্বাচনলৈ উভতক</string>
   <string name="morphe_music_lyrics_share_loading_photo">ছবিখন লোড কৰি আছে...</string>
   <string name="morphe_music_lyrics_share_preparing">কাৰ্ড সৃষ্টি কৰা হৈছে...</string>
-  <string name="morphe_music_lyrics_share_color_swatch">ৰংৰ নমুনা %d</string>
+  <string name="morphe_music_lyrics_share_color_swatch">ৰংৰ নমুনা %s</string>
   <string name="morphe_music_lyrics_share_unknown_track">অচিনাকী ট্ৰেক</string>
   <string name="morphe_music_lyrics_local_romanization_dict_unidict">চাইনীজ আৰু কেণ্টনিজ চৰিত্ৰ (UniDict, ~8 MB)</string>
   <string name="morphe_music_lyrics_local_romanization_dict_chinese">চাইনীজ শব্দ (pinyin-pro, ~17 MB)</string>
@@ -924,6 +954,7 @@ SponsorBlock ছেগমেণ্ট ৰেকৰ্ড কৰিবলৈ ত�
   <string name="morphe_music_lyrics_romanize_failed">গীতিকাবলি ৰোমানাইজ কৰিব পৰা নগ\'ল</string>
   <string name="morphe_music_lyrics_romanize_language_none"> এটাও নহয়</string>
   <string name="morphe_music_lyrics_ruby_language_title">ৰুবি লক্ষ্য</string>
+  <string name="morphe_music_lyrics_ruby_language_ai_hint">কাৰেকterosৰ ওপৰত কোনটো ভাষাত ফুৰিগানা বা উচ্চাৰণ নিৰ্দেশিকা থাকিব সেইটো বাছনি কৰক</string>
   <string name="morphe_music_lyrics_romanize_only">কেৱল ৰোমানাইজ কৰাখিনিহে</string>
   <string name="morphe_music_lyrics_dual_only">ডুৱেল মোড</string>
   <string name="morphe_music_lyrics_copied">ক্লিপবৰ্ডলৈ কপি কৰা হ\'ল</string>
@@ -1037,6 +1068,7 @@ Crossfade অন কৰিলে এই ছেটিঙবোৰ আপোনা
   <string name="morphe_music_crossfade_setup_dialog_title">Crossfade ছেট আপ কৰক</string>
   <string name="morphe_music_crossfade_setup_unavailable_message">Crossfade-ৰ বাবে \'Spoof video streams\' পেচটো প্ৰয়োজন। ইয়াক অন্তৰ্ভুক্ত কৰি অ্যাপটো পুনৰ পেচ কৰক।</string>
   <string name="morphe_music_discord_rpc_screen_title">Discord Rich Presence</string>
+  <string name="morphe_music_discord_rpc_screen_ai_hint">আপুনি শুনি থকা গানটো আপোনাৰ Discord ইউজাৰ প্ৰফাইল ষ্টেটাচত দেখুৱায়</string>
   <string name="morphe_music_discord_rpc_about_summary">"Discord Rich Presence-এ আপোনাৰ Discord প্ৰফাইলত চলি থকা ট্ৰেকটো দেখুৱায়
 
 যদি এই ডিভাইচত Discord এপটো সংস্থাপন কৰা থাকে, তেন্তে ই লগ-ইন কৰা একাউণ্টত ট্ৰেকটো দেখুৱাব। অন্যথা, আপোনাৰ Discord একাউণ্টৰ সৈতে লগ-ইন কৰক
@@ -1090,16 +1122,21 @@ Crossfade অন কৰিলে এই ছেটিঙবোৰ আপোনা
   <string name="morphe_music_audio_video_switch_queue_failed">বৰ্তমানৰ কিউৰ সংস্কৰণবোৰ সলনি কৰিব নোৱাৰিল</string>
   <!-- video.audio.loudness.smartLoudnessPatch -->
   <string name="morphe_music_smart_loudness_title">স্মাৰ্ট লাউডনেছ নিয়ন্ত্ৰণ</string>
+  <string name="morphe_music_smart_loudness_ai_hint">প্লেয়াৰ মেনুৰ পৰা শান্ত আৰু ডাঙৰ গানবোৰৰ ট্ৰেক ভলিউম নৰ্মলাইজ কৰে</string>
   <string name="morphe_music_smart_loudness_summary">লাউডনেছ টাৰ্গেট সলনি কৰিবলৈ প্লেয়াৰ মেনুতো স্মাৰ্ট লাউডনেছ নিয়ন্ত্ৰণ যোগ কৰে। Sonos স্পীকাৰলৈ ষ্ট্ৰিমিং কৰোঁতে বা লাউডনেছ নৰ্মেলাইজেশ্বন নিষ্ক্ৰীয় থাকিলে ইয়াৰ কোনো প্ৰভাৱ নাপৰে</string>
-  <!-- LKFS is a unit of loudness. %1$d is a negative number. -->
-  <string name="morphe_music_smart_loudness_target_value">%1$d LKFS</string>
+  <!-- LKFS is a unit of loudness. %s is a negative number. -->
+  <string name="morphe_music_smart_loudness_target_value">%s LKFS</string>
   <string name="morphe_music_smart_loudness_target_title">লাউডনেছ টাৰ্গেট</string>
   <string name="morphe_music_smart_loudness_max_gain">সৰ্বোচ্চ বুষ্ট</string>
-  <string name="morphe_music_smart_loudness_gain_value">+%1$d dB</string>
-  <string name="morphe_music_smart_loudness_gain_warning">+3 dB ৰ ওপৰৰ বুষ্টৰ ফলত শব্দ বিকৃত হ\'ব পাৰে। বৰ্তমানৰ সৰ্বোচ্চ বুষ্ট হৈছে +%1$d dB</string>
+  <string name="morphe_music_smart_loudness_gain_value">+%s dB</string>
+  <string name="morphe_music_smart_loudness_gain_warning">+3 dB ৰ ওপৰত বুষ্ট কৰিলে শব্দ বিকৃত হ\'ব পাৰে। বৰ্তমানৰ সৰ্বোচ্চ বুষ্ট হৈছে +%s dB</string>
   <string name="morphe_music_smart_loudness_auto_limit">স্বয়ংক্রিয়ভাৱে বিকৃতি হ্ৰাস কৰক</string>
   <string name="morphe_music_smart_loudness_auto_limit_summary">বুষ্টক +2 dB লৈ সীমিত কৰে। ইয়াৰ অবিহনে অধিক বুষ্টৰ বাবে নিশ্চিতকৰণৰ প্ৰয়োজন হ\'ব</string>
-  <string name="morphe_music_smart_loudness_confirm_gain">নিস্তব্ধ ট্ৰেকসমূহক +%1$d dB লৈ বুষ্ট কৰিবনে? ডাঙৰ অংশবোৰ কম্প্ৰেছ কৰা হয় আৰু ক্ৰচফেইডে অভাৰলেপিং ট্ৰেকসমূহ সীমিত কৰে, তথাপিও অডিঅ\' ক্লিপ আৰু বিকৃত হ\'ব পাৰে।</string>
+  <string name="morphe_music_smart_loudness_confirm_gain">শান্ত ট্ৰেকবোৰক +%s dB লৈ বুষ্ট কৰিবনে? উচ্চ শব্দৰ অংশবোৰ সংকুচিত কৰা হয় আৰু Crossfade-এ overlapping ট্ৰেকবোৰক সীমিত কৰে, তথাপিও অডিঅ\' ক্লিপ আৰু বিকৃত হ\'ব পাৰে।</string>
+  <string name="morphe_music_smart_loudness_song_boost">গানৰ ভলিউম বুষ্ট</string>
+  <string name="morphe_music_smart_loudness_song_boost_summary">সকলো গানৰ ভলিউম বৃদ্ধি কৰে, এম্প্লিটিউডৰ দুগুণ (+6 dB) লৈকে। উচ্চ শব্দৰ অংশবোৰ সংকুচিত কৰা হয়</string>
+  <string name="morphe_music_smart_loudness_song_boost_confirm">সকলো গান %s%% বুষ্ট কৰিবনে? উচ্চ শব্দৰ অংশবোৰ সংকুচিত কৰা হয়, কিন্তু অডিঅ\' তথাপিও বিকৃত হ\'ব পাৰে। উচ্চ ভলিউমে আপোনাৰ কাণ, স্পিকৰ আৰু হেডফোনৰ ক্ষতি কৰিব পাৰে।</string>
+  <string name="morphe_music_smart_loudness_confirm_gain">শান্ত ট্ৰেকবোৰ +%1$s dB লৈ বৃদ্ধি কৰিব নেকি? প্ৰবল অংশবোৰ সংকুচিত কৰা হয় আৰু Crossfade-এ অধিকৰিক্ত ট্ৰেকবোৰ সীমিত কৰে, তথাপিও অডিঅ\'টো ক্লিপিং আৰু বিকৃত হ\'ব পাৰে।</string>
   <!-- interaction.downloads.smartDownloadsPatch -->
   <string name="morphe_music_smart_downloads_screen_title">স্মাৰ্ট ডাউনলোডস</string>
   <string name="morphe_music_smart_downloads_screen_summary">আপুনি প্ৰায়ে শুনোৱা গানবোৰ স্বয়ংক্ৰিয়ভাৱে ডাউনলোড কৰক</string>
@@ -1239,4 +1276,58 @@ Crossfade অন কৰিলে এই ছেটিঙবোৰ আপোনা
   <string name="morphe_music_smart_downloads_confirm_clear_msg">পিন কৰা আৰু সুৰক্ষিত গানবোৰ ৰাখা হয়।</string>
   <string name="morphe_music_smart_downloads_clear_btn">আঁতৰাওক</string>
   <string name="morphe_music_smart_downloads_cleared_toast">গানবোৰ আঁতৰাই দিয়া হৈছে</string>
+  <!-- misc.assistant.settingsAssistantPatch -->
+  <string name="morphe_settings_assistant_hint">যেনে: আপগ্রেড বুটামটো লুকুৱাওক, গীতৰ কথা দেখুৱাওক, স্পনছৰড সেগমেন্টসমূহ স্কিপ কৰক</string>
+  <string name="morphe_settings_assistant_offtopic_note">মই কেৱল YouTube Music এপটো কাস্টমাইজ আৰু মড কৰিবলৈ ছেটিংছবোৰ বিচাৰি পাওঁ। \"আপগ্রেড বুটামটো লুকুৱাই ৰাখক\" বা \"কথাৰ গান দেখুৱাওক\"ৰ দৰে কিবা চেষ্টা কৰক।</string>
+  <string name="morphe_music_builtin_restricted_mode_title">প্ৰতিবন্ধক মোড</string>
+  <string name="morphe_music_builtin_restricted_mode_path">ছেটিংছ &gt; জেনেৰেল &gt; প্ৰতিবন্ধক মোড</string>
+  <string name="morphe_music_builtin_restricted_mode_does">পৰিপক্ক বিষয়বস্তুৰ গান আৰু ভিডিঅ\'সমূহ লুকুৱাই ৰাখে।</string>
+  <string name="morphe_music_builtin_captions_title">ক্যাপচন</string>
+  <string name="morphe_music_builtin_captions_path">ছেটিংছ &gt; জেনেৰেল &gt; কেপশ্বনছ</string>
+  <string name="morphe_music_builtin_captions_does">কেপশ্বনৰ পছন্দসমূহ নিৰ্ধাৰণ কৰে।</string>
+  <string name="morphe_music_builtin_equalizer_title">ইকুয়ালাইজাৰ</string>
+  <string name="morphe_music_builtin_equalizer_path">ছেটিংছ &gt; প্লেবেৰ্গ &gt; ইকুয়ালাইজাৰ</string>
+  <string name="morphe_music_builtin_equalizer_does">বেছ আৰু ট্ৰেবলৰ দৰে শব্দবোৰ মিলাই দিয়ে।</string>
+  <string name="morphe_music_builtin_autoplay_title">অটোপ্লে</string>
+  <string name="morphe_music_builtin_autoplay_path">ছেটিংছ &gt; প্লেবেৰ্গ &gt; অটোপ্লে</string>
+  <string name="morphe_music_builtin_autoplay_does">আপোনাৰ কিউ শেষ হোৱাৰ পিছত একেধৰণৰ গান যোগ কৰে।</string>
+  <string name="morphe_music_builtin_external_devices_title">বাহ্যিক ডিভাইচক প্লেবেৰ্গ আৰম্ভ কৰিবলৈ অনুমতি দিয়ক</string>
+  <string name="morphe_music_builtin_external_devices_path">ছেটিংছ &gt; প্লেবেৰ্গ &gt; বাহ্যিক ডিভাইচক প্লেবেৰ্গ আৰম্ভ কৰিবলৈ অনুমতি দিয়ক</string>
+  <string name="morphe_music_builtin_external_devices_does">কাৰ ব্লুটুথ বা হেডছেটৰ দ্বাৰা সংগীত আৰম্ভ কৰিবলৈ অনুমতি দিয়ক।</string>
+  <string name="morphe_music_builtin_double_tap_seek_title">ছীক কৰিবলৈ ডাবল-ট্যাপ কৰক</string>
+  <string name="morphe_music_builtin_double_tap_seek_path">ছেটিংছ &gt; প্লেবেক &gt; চাৰ্চ কৰিবলৈ ডাবল-টেপ কৰক</string>
+  <string name="morphe_music_builtin_double_tap_seek_does">ডাবল-ট্যাপে কিমান ছেকেণ্ড স্কিপ কৰিব সেইটো নিৰ্ধাৰণ কৰে।</string>
+  <string name="morphe_music_builtin_audio_quality_mobile_title">মবাইল নেটৱৰ্কত অডিঅ’ৰ গুণগত মান</string>
+  <string name="morphe_music_builtin_audio_quality_mobile_path">ছেটিংছ &gt; ডাটা সঞ্চয় &gt; মোবাইল নেটৱৰ্কত অডিঅ’ৰ গুণগত মান</string>
+  <string name="morphe_music_builtin_audio_quality_mobile_does">মবাইল ডাটাতে ষ্ট্ৰিমিং গুণগত মান নিৰ্ধাৰণ কৰে।</string>
+  <string name="morphe_music_builtin_audio_quality_wifi_title">Wi-Fi ত অডিঅ’ৰ গুণগত মান</string>
+  <string name="morphe_music_builtin_audio_quality_wifi_path">ছেটিংচ &gt; ডাটা চেভিং &gt; অডিঅ\' কুৱালিটি অন Wi-Fi</string>
+  <string name="morphe_music_builtin_audio_quality_wifi_does">Wi-Fi-ত ষ্ট্ৰীমিং কুৱালিটি নিৰ্ধাৰণ কৰে।</string>
+  <string name="morphe_music_builtin_limit_mobile_data_title">মবাইল ডাটা ব্যৱহাৰ সীমিত কৰক</string>
+  <string name="morphe_music_builtin_limit_mobile_data_path">ছেটিংচ &gt; ডাটা চেভিং &gt; মবাইল ডাটা ব্যৱহাৰ সীমিত কৰক</string>
+  <string name="morphe_music_builtin_limit_mobile_data_does">কেৱল Wi-Fi-ত HD ভিডিঅ\' ষ্ট্ৰীম কৰে।</string>
+  <string name="morphe_music_builtin_no_music_videos_title">মিউজিক ভিডিঅ\' প্লে নকৰিব</string>
+  <string name="morphe_music_builtin_no_music_videos_path">ছেটিংচ &gt; ডাটা চেভিং &gt; মিউজিক ভিডিঅ\' প্লে নকৰিব</string>
+  <string name="morphe_music_builtin_no_music_videos_does">মিউজিক ভিডিঅ\'-ৰ পৰিৱৰ্তে কেৱল অডিঅ\' সংস্কৰণ প্লে কৰে।</string>
+  <string name="morphe_music_builtin_no_podcast_videos_title">পডকাষ্ট ভিডিঅ\' প্লে নকৰিব</string>
+  <string name="morphe_music_builtin_no_podcast_videos_path">ছেটিংছ &gt; ডাটা চেভিং &gt; পডকাস্ট ভিডিঅ\'বোৰ নচলাওক</string>
+  <string name="morphe_music_builtin_no_podcast_videos_does">পডকাষ্টৰ এপিসোডবোৰ কেৱল অডিঅ’ হিচাপে বজায়।</string>
+  <string name="morphe_music_builtin_device_files_title">ডিভাইচৰ ফাইলবোৰ দেখুৱাওক</string>
+  <string name="morphe_music_builtin_device_files_path">ছেটিংছ &gt; ডাউনলোড আৰু ষ্টোৰেজ &gt; ডিভাইচৰ ফাইলসমূহ দেখুৱাওক</string>
+  <string name="morphe_music_builtin_device_files_does">আপোনাৰ ফোনত সংৰক্ষিত অডিঅ\' ফাইলসমূহ দেখুৱায়।</string>
+  <string name="morphe_music_builtin_download_wifi_title">কেৱল Wi-Fi ৰ জৰিয়তে ডাউনলোড কৰক</string>
+  <string name="morphe_music_builtin_download_wifi_path">ছেটিংছ &gt; ডাউনলোড আৰু ষ্টোৰেজ &gt; কেৱল Wi-Fi ৰ জৰিয়তে ডাউনলোড কৰক</string>
+  <string name="morphe_music_builtin_download_wifi_does">কেৱল Wi-Fi ত ডাউনলোড হয়।</string>
+  <string name="morphe_music_builtin_download_quality_title">ডাউনলোডৰ গুণগত মান</string>
+  <string name="morphe_music_builtin_download_quality_path">ছেটিংছ &gt; ডাউনলোড আৰু ষ্টৰেজ &gt; অডিঅ’ৰ গুণগত মান / ভিডিঅ’ৰ গুণগত মান</string>
+  <string name="morphe_music_builtin_download_quality_does">ডাউনলোডৰ গুণগত মান নিৰ্ধাৰণ কৰে।</string>
+  <string name="morphe_music_builtin_smart_downloads_title">স্মাৰ্ট ডাউনলোড</string>
+  <string name="morphe_music_builtin_smart_downloads_path">ছেটিংছ &gt; ডাউনলোড আৰু ষ্টৰেজ &gt; স্মাৰ্ট ডাউনলোড</string>
+  <string name="morphe_music_builtin_smart_downloads_does">সৰ্বকালিনভাৱে খেলা গানবোৰ স্বয়ংক্ৰিয়ভাৱে ডাউনলোড কৰে।</string>
+  <string name="morphe_music_builtin_notifications_title">নটিফিকেচন</string>
+  <string name="morphe_music_builtin_notifications_path">ছেটিংছ &gt; জাননী</string>
+  <string name="morphe_music_builtin_notifications_does">YouTube Music-এ আপোনাক কোনবোৰ নটিফিকেচন পঠাব সেইটো নিৰ্বাচন কৰক।</string>
+  <string name="morphe_music_builtin_history_title">চাব আৰু সন্ধান ইতিহাস</string>
+  <string name="morphe_music_builtin_history_path">ছেটিংছ &gt; গোপনীয়তা আৰু ডাটা &gt; ঘৰুৱা ইতিহাস ৰোখক / সন্ধান ইতিহাস ৰোখক</string>
+  <string name="morphe_music_builtin_history_does">আপোনাৰ watch বা search history বন্ধ কৰি ৰাখে।</string>
 </resources>

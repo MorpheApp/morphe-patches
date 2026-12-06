@@ -16,6 +16,10 @@
         <string name="summary_key">"First 'item' text
 Second \"item\" text"</string>
 
+    Optional <setting key>_ai_hint strings are only read by the AI settings search and are never
+    shown in the app. Use them to describe what a setting does, or the problem it fixes, in
+    everyday words that are not already in the title or summary.
+
 -->
 <resources>
   <!-- ad.hideAdsPatch -->
@@ -58,6 +62,10 @@ Second \"item\" text"</string>
   <string name="morphe_feed_auto_scroll_speed_entry_very_fast">Oso azkar</string>
   <string name="morphe_feed_auto_scroll_start">Hasi auto-scroll-a</string>
   <string name="morphe_feed_auto_scroll_stop">Stop auto-scroll-a</string>
+  <!-- layout.snapscroll.snapFeedScrollPatch -->
+  <string name="morphe_snap_feed_scroll_title">Feed-aren snap-scrollatzea</string>
+  <string name="morphe_snap_feed_scroll_summary_on">Ezustaldikada bakoitzak hurrengo edo aurreko postuaren goialdera glide egiten du. Arrastrakazio motelak ohiko moduan scrollatzea dute</string>
+  <string name="morphe_snap_feed_scroll_summary_off">Ezustaldikadek feed-a askean scrollatzen dute</string>
   <!-- layout.avatars.highQualityAvatarsPatch -->
   <string name="morphe_high_quality_avatars_title">Kalitate handiko avatarrak</string>
   <string name="morphe_high_quality_avatars_summary">Erabiltzaileen avatarrak ebazpen osoan erakusten ditu</string>
@@ -165,6 +173,8 @@ Second \"item\" text"</string>
   <string name="morphe_glass_navigation_bar_color_entry_auto">Automatikoa</string>
   <string name="morphe_glass_navigation_bar_color_entry_light">Argia</string>
   <string name="morphe_glass_navigation_bar_color_entry_dark">Iluna</string>
+  <string name="morphe_glass_navigation_bar_grain_title">Graina</string>
+  <string name="morphe_glass_navigation_bar_grain_summary">Grain fina beilagoan, akriliko frosty bezala. Koloreen bandatzea uxatu ere egiten du blurra handia denean</string>
   <string name="morphe_glass_navigation_bar_height_title">Eraikuntza</string>
   <string name="morphe_glass_navigation_bar_height_summary">Barraren eraikuntza telefonoetan</string>
   <string name="morphe_glass_navigation_bar_label_beside_icon_title">Labela ikonaren ondoan</string>
@@ -184,6 +194,10 @@ Second \"item\" text"</string>
   <string name="morphe_glass_navigation_bar_preset_entry_material">Material 3</string>
   <string name="morphe_glass_navigation_bar_preset_entry_one_ui">One UI</string>
   <string name="morphe_glass_navigation_bar_preset_entry_color_os">ColorOS</string>
+  <string name="morphe_glass_navigation_bar_readability_title">Irizgarritasuna</string>
+  <string name="morphe_glass_navigation_bar_readability_summary">Beilago frosty argia dagoenean atzealdeko orria argitzen du eta beilago iluna dagoenean iluntzen du, ikonak eta etiketak argiak izan dazen own</string>
+  <string name="morphe_glass_navigation_bar_refraction_title">Errefrakzioa</string>
+  <string name="morphe_glass_navigation_bar_refraction_summary">Itsasbete beiramenak lente bat bezala doblatzen du bere ertzeken atzean dagoen orrialdea</string>
   <string name="morphe_glass_navigation_bar_round_ends_title">Muturrek biribildu</string>
   <string name="morphe_glass_navigation_bar_round_ends_summary_on">Muturrek guztiz biribildu</string>
   <string name="morphe_glass_navigation_bar_round_ends_summary_off">Muturrek ertain borobilak dituzte</string>
@@ -191,9 +205,14 @@ Second \"item\" text"</string>
   <string name="morphe_glass_navigation_bar_search_button_summary_on">Bilaketa nabigazio-barrutarik ondo dagoen botoi birrutsoko bat da, edo tabletetan, albo-barrutarik azpian. Barrutarik barruan jartzeko, gehitu Bilaketa Nabigazio-barra Editatu atalean</string>
   <string name="morphe_glass_navigation_bar_search_button_summary_off">Bilaketa Home-ren goiko aldean dago</string>
   <string name="morphe_glass_navigation_bar_search_button_label">Bilatu</string>
+  <string name="morphe_glass_navigation_bar_shine_title">Distira</string>
+  <string name="morphe_glass_navigation_bar_shine_summary">Argia beiramenaren ertzean jotzen da, naroago naroago gomaetan, goialdean distira leun batekin</string>
   <string name="morphe_glass_navigation_bar_show_labels_title">Labelak erakutsi</string>
   <string name="morphe_glass_navigation_bar_show_labels_summary_on">Botoiek haien labelak erakutsiko dituzte</string>
   <string name="morphe_glass_navigation_bar_show_labels_summary_off">Botoiek ikonoak bakarrik erakutsi</string>
+  <string name="morphe_glass_navigation_bar_sliding_selection_title">Hautaketa irrasgarria</string>
+  <string name="morphe_glass_navigation_bar_sliding_selection_summary_on">Koreatzea hautatutako botoira irrasgatu egiten da</string>
+  <string name="morphe_glass_navigation_bar_sliding_selection_summary_off">Koreatzea hautatutako botoira mugitzen da irrasgatu gabe</string>
   <string name="morphe_glass_navigation_bar_strength_title">Kontrastea</string>
   <string name="morphe_glass_navigation_bar_strength_entry_clear">Garbitu</string>
   <string name="morphe_glass_navigation_bar_strength_entry_balanced">Balanzatua</string>
@@ -280,6 +299,8 @@ Second \"item\" text"</string>
   <string name="morphe_navigation_bar_shortcut_morphe_editor">Morphe konfigurazioak</string>
   <string name="morphe_navigation_bar_shortcut_popular">Popularra</string>
   <string name="morphe_navigation_bar_shortcut_popular_editor">r/popular</string>
+  <string name="morphe_navigation_bar_shortcut_saved">Gordeta</string>
+  <string name="morphe_navigation_bar_shortcut_saved_editor">Gordetako postak</string>
   <string name="morphe_navigation_bar_shortcut_settings">Konfigurazioa</string>
   <string name="morphe_navigation_bar_shortcut_settings_editor">Reddit ezarpenak</string>
   <string name="morphe_navigation_bar_tab_answers">Erantzunak</string>
@@ -294,7 +315,7 @@ Second \"item\" text"</string>
   <string name="morphe_navigation_bar_tabs_title">Editatu nabigazio-barra</string>
   <string name="morphe_navigation_bar_tabs_dialog_summary_profile">Arrastatu ordena ezagertzeko. Ez da Nikez kendu. Zu kenduz, goiko barran ikono gisa agertuko da. Aldaketak Reddit berrestartu ondoren aplikatuko dira.</string>
   <string name="morphe_navigation_bar_tabs_dialog_summary">Arrastatu ordena ezagertzeko. Ez da Nikez eta Zu kendu. Aldaketak Reddit berrestartu ondoren aplikatuko dira.</string>
-  <string name="morphe_navigation_bar_tabs_full">Barrak eta %d botoi arte sostiene. Beste bat gehituta, kentu bat.</string>
+  <string name="morphe_navigation_bar_tabs_full">Barraketak %s botoi arte sostiene. Beste bat gehitzeko, kentu bat.</string>
   <string name="morphe_navigation_bar_tabs_removed">Kendu da</string>
   <string name="morphe_subreddit_create_button_title">Komunitateetako sortu botoia</string>
   <string name="morphe_subreddit_create_button_summary">Komunitateetan \"Posta sortu\" botoia erakutsi nabigazio barran \"Sortu\" ez dagoenean</string>
@@ -416,6 +437,8 @@ Second \"item\" text"</string>
   <!-- layout.statusbar.seeThroughStatusBarPatch -->
   <string name="morphe_see_through_status_bar_title">Status barra transparenta</string>
   <string name="morphe_see_through_status_bar_summary">Hemeneko feed-a status barran gora egiten da eta bertan urtzen da. Telefonoen layout-etan soilik</string>
+  <string name="morphe_see_through_status_bar_fade_title">Estatus-barrari itzala ematea</string>
+  <string name="morphe_see_through_status_bar_fade_summary">Feed-aren goiko partea itzaltzen du estatus-barrari azpian, ordutegia eta ikonoak irakurgarriak izateko. Itzali estatus-barra guztiz garbi izan nahi baduzu</string>
   <!-- layout.subredditdialog.removeSubRedditDialogPatch -->
   <string name="morphe_remove_mature_post_dialog_title">Post gisa helduen dialogue-a kendu</string>
   <string name="morphe_remove_mature_post_dialog_summary">18+ post bat irekitzean helduen edukizko ohartupena automatikoki onartzen du. Reddit-en konfigurazioan helduen edukizkoa aktibatuta izatea behar du</string>
@@ -638,4 +661,5 @@ Bertsio zaharragoa erabiltzeko, Reddit &lt;b&gt;desinstalatu&lt;/b&gt; behar duz
   <string name="morphe_share_post_content_preparing">Partekitzen prestatzen...</string>
   <!-- Shared Reddit strings -->
   <string name="morphe_filters_saved">Aktualizatu feed-a aldaketak aplikatzeko</string>
+  <!-- misc.assistant.settingsAssistantPatch -->
 </resources>

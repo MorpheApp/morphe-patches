@@ -16,6 +16,10 @@
         <string name="summary_key">"First 'item' text
 Second \"item\" text"</string>
 
+    Optional <setting key>_ai_hint strings are only read by the AI settings search and are never
+    shown in the app. Use them to describe what a setting does, or the problem it fixes, in
+    everyday words that are not already in the title or summary.
+
 -->
 <resources>
   <!-- misc.settings.settingsResourcePatch -->
@@ -23,6 +27,8 @@ Second \"item\" text"</string>
   <string name="morphe_settings_save">حفظ</string>
   <string name="morphe_settings_reset">إعادة التعيين</string>
   <string name="morphe_settings_reset_color">إعادة تعيين اللون</string>
+  <string name="morphe_settings_move_up">حرّك لأعلى</string>
+  <string name="morphe_settings_move_down">حرّك لأسفل</string>
   <string name="morphe_settings_color_invalid">لون غير صالح</string>
   <string name="morphe_settings_restart_title">إعادة التشغيل مطلوبة</string>
   <string name="morphe_settings_restart_dialog_message">أعد تشغيل التطبيق لكي يسري هذا التغيير</string>
@@ -37,6 +43,7 @@ Second \"item\" text"</string>
   <string name="morphe_settings_search_no_results_title">لم يتم العثور على نتائج لـ \'%s\'</string>
   <string name="morphe_settings_search_no_results_summary">جرّب كلمة مفتاحية أخرى</string>
   <string name="morphe_settings_search_recent_searches">عمليات البحث الأخيرة</string>
+  <string name="morphe_settings_search_more_results">المزيد من النتائج</string>
   <string name="morphe_settings_search_remove_message">إزالة من سجل البحث؟</string>
   <string name="morphe_settings_search_remove">إزالة من سجل البحث</string>
   <string name="morphe_settings_search_clear_history">مسح سجل البحث</string>
@@ -68,6 +75,7 @@ Second \"item\" text"</string>
   <string name="morphe_show_menu_icons_title">عرض أيقونات إعدادات Morphe</string>
   <string name="morphe_settings_menu_copy_path">تم نسخ: %s</string>
   <string name="morphe_language_title">لغة Morphe</string>
+  <string name="morphe_language_ai_hint">استخدام التطبيق بلغة مختلفة عن لغة الجوّال</string>
   <string name="morphe_language_user_dialog_message">"قد تكون ترجمات بعض اللغات مفقودة أو غير مكتملة.
 
 لترجمة لغات جديدة أو تحسين الترجمات الحالية، تفضل بزيارة morphe.software/translate"</string>
@@ -80,6 +88,13 @@ Second \"item\" text"</string>
   <string name="morphe_settings_export_file">تصدير إلى ملف</string>
   <string name="morphe_settings_export_file_success">تم تصدير الإعدادات بنجاح</string>
   <string name="morphe_settings_export_file_failed">فشل تصدير الإعدادات</string>
+  <string name="morphe_settings_copy_too_large_title">الإعدادات كبيرة جدًا لنسخها</string>
+  <string name="morphe_settings_copy_too_large_message">"إعداداتك كبيرة جدًا بحيث لا تستطيع بعض لوحات المفاتيح نسخها، وقد يتم فقدان جزء من الإعدادات.
+
+قم بتصدير الإعدادات إلى ملف لحفظها جميعًا، أو انسخ الإعدادات بدون أكبر الإعدادات حجمًا."</string>
+  <string name="morphe_settings_copy_without_large">نسخ بدون الأكبر حجمًا</string>
+  <!-- %s is a comma separated list of the setting keys that were not copied -->
+  <string name="morphe_settings_copy_without_large_success">تم نسخ الإعدادات، باستثناء: %s</string>
   <!-- Names which part of Morphe the About dialog is about, under the name "Morphe". The Morphe app says "Manager" in the same place -->
   <string name="morphe_settings_about_component">التعديلات</string>
   <string name="morphe_settings_about_version">الإصدار</string>
@@ -190,6 +205,7 @@ Second \"item\" text"</string>
 اختفى السلوك في خطوة سابقة أثناء البحث، لذا قد يكون هناك أكثر من flag متسبب في ذلك أو أن إحدى الإجابات كانت غير صحيحة"</string>
   <!-- Could be its own resource file, but for simplicity it's shared among all apps. -->
   <!-- misc.gms.gmsCoreSupportResourcePatch -->
+  <string name="microg_settings_ai_hint">إدارة تسجيل الدخول إلى حساب Google، إعدادات GmsCore والإشعارات الفورية في الخلفية</string>
   <string name="microg_settings_summary">فتح إعدادات MicroG</string>
   <!-- Translations of this should not be longer than the original English text, otherwise the text can be clipped and not entirely shown. -->
   <string name="gms_core_toast_not_installed_message">MicroG لم يتم تثبيته. قم بتثبيته</string>
@@ -286,4 +302,42 @@ Second \"item\" text"</string>
   <string name="morphe_settings_delete">حذف</string>
   <string name="morphe_settings_remove">إزالة</string>
   <string name="morphe_settings_update">تحديث</string>
+  <!-- Settings assistant -->
+  <string name="morphe_settings_assistant_title">صف ما تريده</string>
+  <string name="morphe_settings_assistant_summary_gemini">سيعثر Gemini على الإعدادات المناسبة لك</string>
+  <string name="morphe_settings_assistant_summary_search">العثور على الإعدادات المناسبة من خلال وصفها</string>
+  <string name="morphe_settings_assistant_summary_local">يجد البحث بالذكاء الاصطناعي على جوّالك الإعدادات بناءً على ما تقصده</string>
+  <string name="morphe_settings_assistant_suggestions">اقتراحات الذكاء الاصطناعي</string>
+  <string name="morphe_settings_assistant_best_matches">أفضل التطابقات</string>
+  <string name="morphe_settings_ai_search_title">البحث بالذكاء الاصطناعي</string>
+  <string name="morphe_settings_ai_search_summary">العثور على الإعدادات من خلال وصف ما تريده</string>
+  <string name="morphe_settings_ai_search_summary_unavailable">البحث بالذكاء الاصطناعي متاح في الجوّالات الأحدث</string>
+  <string name="morphe_settings_ai_search_delete_title">هل تريد حذف تنزيلات البحث بالذكاء الاصطناعي؟</string>
+  <string name="morphe_settings_ai_search_delete_message">سيؤدي ذلك إلى توفير %s. إذا قمت بتشغيل البحث بالذكاء الاصطناعي مرة أخرى، فسيتم تنزيله مجددًا عبر Wi-Fi.</string>
+  <string name="morphe_settings_ai_search_delete_confirm">حذف</string>
+  <string name="morphe_settings_ai_search_delete_keep">إبقاء</string>
+  <string name="morphe_settings_assistant_downloading">جارٍ تجهيز Gemini... %d%%</string>
+  <string name="morphe_settings_assistant_downloading_starting">جارٍ تجهيز Gemini...</string>
+  <string name="morphe_settings_assistant_looking">جارٍ البحث في %1$s...</string>
+  <string name="morphe_settings_assistant_unavailable">تتطلب الإجابات الذكية هاتفًا يدعم Gemini Nano. سيتم استخدام البحث بدلًا من ذلك</string>
+  <string name="morphe_settings_assistant_unavailable_download">هذا الهاتف لا يحتوي على Gemini Nano. قم بتنزيل البحث بالذكاء الاصطناعي للعثور على الإعدادات حسب ما تقصده، أو استمر في استخدام البحث بالكلمات</string>
+  <string name="morphe_settings_assistant_model_failed">تعذر بدء البحث بالذكاء الاصطناعي على هذا الهاتف. سيتم استخدام البحث بالكلمات بدلًا من ذلك</string>
+  <string name="morphe_settings_assistant_model_download">تنزيل البحث بالذكاء الاصطناعي</string>
+  <string name="morphe_settings_assistant_model_download_title">تنزيل البحث بالذكاء الاصطناعي؟</string>
+  <string name="morphe_settings_assistant_model_download_message">يعثر البحث بالذكاء الاصطناعي على الإعدادات بناءً على ما تقصده، وليس فقط الكلمات التي تكتبها. يقوم بتنزيل %s مرة واحدة ويعمل على هاتفك، لذا فإن ما تكتبه لا يغادر الجهاز أبدًا.</string>
+  <string name="morphe_settings_assistant_model_download_confirm">تنزيل</string>
+  <string name="morphe_settings_assistant_model_cancel">إلغاء التنزيل</string>
+  <string name="morphe_settings_assistant_model_downloading">جارٍ تنزيل البحث بالذكاء الاصطناعي... %d%%</string>
+  <string name="morphe_settings_assistant_model_verifying">جارٍ التحقق من التنزيل…</string>
+  <string name="morphe_settings_assistant_model_loading">جارٍ بدء البحث بالذكاء الاصطناعي…</string>
+  <string name="morphe_settings_assistant_model_indexing">جارٍ تحضير البحث بالذكاء الاصطناعي… %d%%</string>
+  <string name="morphe_settings_assistant_model_download_failed">فشل التنزيل. تحقق من الاتصال بالإنترنت ثم أعد المحاولة.</string>
+  <string name="morphe_settings_assistant_model_no_space">مساحة التخزين غير كافية. يتطلب التنزيل %s مساحة فارغة.</string>
+  <string name="morphe_settings_assistant_no_match">لا يستطيع Morphe القيام بذلك بعد</string>
+  <string name="morphe_settings_assistant_reason_match">يطابق \"%s\"</string>
+  <string name="morphe_settings_assistant_linked_reason">ذكره %1$s أعلاه</string>
+  <string name="morphe_settings_assistant_more">إعدادات أخرى قد تساعد</string>
+  <string name="morphe_settings_assistant_builtin_header">في إعدادات %1$s الخاصة</string>
+  <string name="morphe_settings_assistant_builtin_help">انقر لفتح إعدادات %1$s، ثم اتبع المسار.</string>
+  <string name="morphe_settings_assistant_builtin_open_cd">%1$s, فتح %2$s الإعدادات</string>
 </resources>

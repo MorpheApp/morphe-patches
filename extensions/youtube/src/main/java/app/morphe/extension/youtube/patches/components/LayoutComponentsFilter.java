@@ -1131,6 +1131,32 @@ public final class LayoutComponentsFilter extends Filter {
         return hasLabelIcon;
     }
 
+    /**
+     * The elements of the Downloads list, when offline, also have the list of all icons of their
+     * template, which includes the icon of the 'Members only' badge in a field of its own.
+     * So only the icon field of a badge is used.
+     *
+     * @param buffer Buffer of a whole video.
+     * @return If the video has the 'Members only' badge.
+     */
+    private boolean hasMembersOnlyBadge(byte[] buffer) {
+        if (!membersOnlyVideoBuffer.check(buffer).isFiltered()) {
+            return false;
+        }
+
+        List<ProtoNode> element = ProtoNode.parse(buffer);
+        if (element == null) {
+            return false;
+        }
+        for (ProtoNode node : ProtoNode.textNodes(element)) {
+            if (node.getFieldNumber() == BADGE_ICON_FIELD && Utils.startsWithAny(node.getText(),
+                    MEMBERS_ONLY_BADGE_ICON, MEMBERS_ONLY_BADGE_LEGACY_ICON)) {
+                return true;
+            }
+        }
+        return false;
+    }
+
     @Override
     public boolean isFiltered(ContextInterface contextInterface,
                               String identifier,
@@ -1268,7 +1294,7 @@ public final class LayoutComponentsFilter extends Filter {
             // The text of the badge is localized, so the video is found by the icon of the badge.
             // Only newer app versions have the icon in the root of the video, but all have it
             // in the first container below the root, which holds the whole video.
-            if (isFirstContainer(identifier, path) && membersOnlyVideoBuffer.check(buffer).isFiltered()) {
+            if (isFirstContainer(identifier, path) && hasMembersOnlyBadge(buffer)) {
                 // Not the root, so the list item would stay in the list as an empty item.
                 LithoFilterPatch.removeFilteredElementListItem(contextInterface);
                 return true;

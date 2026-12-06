@@ -16,6 +16,10 @@
         <string name="summary_key">"First 'item' text
 Second \"item\" text"</string>
 
+    Optional <setting key>_ai_hint strings are only read by the AI settings search and are never
+    shown in the app. Use them to describe what a setting does, or the problem it fixes, in
+    everyday words that are not already in the title or summary.
+
 -->
 <resources>
   <!-- ad.hideAdsPatch -->
@@ -684,7 +688,8 @@ Sozlamalarga kirish uchun Navigation → Toolbar → Show Settings button orqali
   <string name="morphe_community_captions_title">Hamjamiyat subtitrlarini yoqish</string>
   <string name="morphe_community_captions_summary">Ommaviy subtitrlarni topish uchun joriy YouTube video ID-si NekoCap-ga yuboriladi. Subtitrlar mazmuni faqat trekni tanlaganingizda yuklanadi.</string>
   <string name="morphe_community_captions_provider">NekoCap</string>
-  <string name="morphe_community_captions_track">%1$s · %2$s\n%3$s · %4$d yoqtirish</string>
+  <string name="morphe_community_captions_track">"%1$s · %2$s
+%3$s · %4$s yoqtirishlar"</string>
   <string name="morphe_community_captions_unknown_author">Noma\'lum tarjimon</string>
   <string name="morphe_community_captions_verified">Tasdiqlangan</string>
   <string name="morphe_community_captions_unverified">Tasdiqlanmagan</string>
@@ -864,31 +869,18 @@ Transkript mavjud bo'lishi kerak. SRT va WebVTT mavjud vaqt belgilaridan foydala
   <string name="morphe_caption_language_order_empty">Tilloni YouTube tanlaydi</string>
   <string name="morphe_caption_favorites_title">Sevimli tillar</string>
   <string name="morphe_caption_favorites_empty">Sevimli tillar mavjud emas</string>
-  <string name="morphe_caption_language_add">Tilni qo\'shish</string>
-  <string name="morphe_caption_language_up">Yuqoriga ko\'tarish</string>
-  <string name="morphe_caption_language_down">Pastga tushirish</string>
-  <string name="morphe_caption_language_remove">Olib tashlash</string>
   <string name="morphe_caption_language_separator">", "</string>
   <string name="morphe_caption_translation_menu_title">Avtotarjima menyusi</string>
   <string name="morphe_caption_translation_menu_summary">Sevimli, yaqinda ishlatilgan va qo\'shimcha tillar</string>
-  <string name="morphe_caption_translation_menu_options">Menyu variantlari</string>
   <string name="morphe_caption_translation_menu_recent">Yaqinda foydalanilgan tillarni ko\'rsatish</string>
   <string name="morphe_caption_translation_menu_additional">Ko\'proq tillarni ko\'rsatish</string>
-  <string name="morphe_caption_favorites_add">Sevimliyalarga qo\'shish</string>
   <string name="morphe_caption_language_search">Tillar bo\'yicha qidiruv</string>
   <string name="morphe_caption_language_app">Ilova tili</string>
   <string name="morphe_caption_language_selected">Tanlangan tillar</string>
   <string name="morphe_caption_language_no_matches">Mos keladigan tillar topilmadi</string>
-  <string name="morphe_caption_language_drag">%s tartibini o\'zgartirish uchun suring</string>
-  <string name="morphe_caption_language_action">%1$s: %2$s</string>
   <string name="morphe_caption_language_priority_hint">Sizning birinchi mavjud tilingizdan foydalanilmoqda.</string>
   <string name="morphe_caption_language_available">Mavjud tillar</string>
-  <string name="morphe_caption_language_limit">%d tagacha til. Boshqasini qo\'shish uchun bittasini olib tashlang.</string>
-  <string name="morphe_caption_language_modes">Til rejimlar</string>
-  <string name="morphe_caption_language_priority_row">Prioritet %1$d, %2$s</string>
-  <string name="morphe_caption_language_unsaved_title">Saqlanmagan o\'zgarishlar</string>
-  <string name="morphe_caption_language_unsaved_message">Til sozlamalarini saqlamasdan orqaga qaytishni xohlaysizmi?</string>
-  <string name="morphe_caption_language_discard">O\'zgarishlardan voz kechish</string>
+  <string name="morphe_caption_language_limit">%s tagacha tillar. Boshqasini qo\'shish uchun bittasini olib tashlang.</string>
   <string name="morphe_caption_menu_favorites_summary">Sevimli tillar: %s</string>
   <string name="morphe_caption_menu_recent_enabled">Yaqinda foydalanilgan tillar yoqilgan</string>
   <string name="morphe_caption_menu_additional_enabled">Boshqa tillar yoqilgan</string>
@@ -901,7 +893,6 @@ Transkript mavjud bo'lishi kerak. SRT va WebVTT mavjud vaqt belgilaridan foydala
   <string name="morphe_secondary_caption_language_summary">Tilni tanlagandan so\'ng, pleyerning Subtitrlar menyusida Ikki tilli subtitrlarni yoqing. Yuklangan treklar o\'z vaqti va uslublarini saqlab qoladi. Agar subtitrlarni tashqi xizmat tarjima qilsa, ilova subtitr matnini o\'sha xizmatga yuboradi.</string>
   <string name="morphe_stable_caption_blocks_title">Barqaror subtitr bloklari</string>
   <string name="morphe_stable_caption_blocks_summary">Avtomatik subtitrlarni to\'liq bloklar ko\'rinishida ko\'rsatish</string>
-  <string name="morphe_caption_secondary_picker_hint">Ikkinchi subtitr tilini tanlang. Ijro paytida pleyerning Subtitrlar menyusini oching va Ikki tilli subtitrlarni yoqing.</string>
   <string name="morphe_caption_secondary_status_preparing">Ikkinchi subtitrlarga tayyorgarlik ko\'rilmoqda…</string>
   <string name="morphe_caption_secondary_status_unavailable">Ikkinchi subtitrlarga kirish imkoni yo\'q</string>
   <string name="morphe_caption_secondary_status_retry">Ikkinchi subtitr tarjimasi vaqtincha mavjud emas</string>
@@ -1096,6 +1087,8 @@ Avtomobil maketi
   <string name="morphe_enhanced_ambient_mode_smoothing_summary">Yoruglik videoga ergashishi uchun qancha vaqt ketishi. 0 bo\'lganda, u videoga yaqindan ergashadi</string>
   <string name="morphe_enhanced_ambient_mode_strength_title">Yorug\'lik kuchi</string>
   <string name="morphe_enhanced_ambient_mode_strength_summary">Soat sahifasi va qora panjaralardagi yorug\'lik qanchalik kuchli ekanligi</string>
+  <string name="morphe_shorts_ambient_mode_title">Shorts ambient rejimi</string>
+  <string name="morphe_shorts_ambient_mode_summary">Shorts atrofidagi qorong\'i hududlarni videoning ranglaridagi yumshoq nur bilan to\'ldiradi</string>
   <!-- layout.hide.autoplaypreview.hideAutoplayPreviewPatch -->
   <string name="morphe_hide_autoplay_preview_title">Oldindan ko\'rishni yashirish</string>
   <string name="morphe_hide_autoplay_preview_summary">Avtomatik ijro boshlanishidan oldin to\'liq ekranda keyingi video ko\'rinishini yashiradi</string>
@@ -1129,6 +1122,7 @@ Sozlamalar → Oynatish (yoki Avtoijro) → Keyingi videoni avtomatik ravishda i
   <string name="morphe_hide_channel_watermark_title">Kanal suv belgisini yashirish</string>
   <string name="morphe_hide_chapters_button_title">Boblar tugmasini yashirish</string>
   <string name="morphe_hide_community_posts_title">Hamjamiyat e\'lonlarini yashirish</string>
+  <string name="morphe_hide_community_posts_screen_summary">Hamjamiyat postlarini qayerda yashirishni tanlang</string>
   <string name="morphe_hide_compact_banner_title">Qisqa bannerlarni yashirish</string>
   <string name="morphe_hide_compact_banner_summary">Siqishli bannerlarni va baʼzi komponentlar orasidagi masofani yashiradi</string>
   <string name="morphe_hide_crowdfunding_box_title">Moliyaviy yordam qutisini yashirish</string>
@@ -1955,13 +1949,13 @@ Ro'yxat GitHub'dan yuklab olinadi va videolar qurilmangizda filtrlanadi"</string
   <string name="morphe_ghost_play_channels_loading_details">Yaqinda ko\'rilgan videolar yuklanmoqda…</string>
   <string name="morphe_ghost_play_channels_no_recent_videos">Yaqinda ko\'rilgan videolar topilmadi (qayta urinish uchun bosing)</string>
   <string name="morphe_ghost_play_channels_recent_videos">Yaqinda ko\'rilgan videolar</string>
-  <string name="morphe_ghost_play_channels_search_count">%d ta kanal topildi — avto-ghostni yoqish uchun \"Qo\'shish\" tugmasini bosing</string>
+  <string name="morphe_ghost_play_channels_search_count">%s ta kanal topildi — avto-ghost rejimini yoqish uchun \"Qo\'shish\" tugmasini bosing</string>
   <string name="morphe_ghost_play_channels_search_error">Qidiruv amalga oshirilmadi. Aloqani tekshiring va qaytadan urinib ko\'ring.</string>
   <string name="morphe_ghost_play_channels_search_guide">Kanal nomi, @handle yoki YouTube kanal URL manzilini kiriting va Qidiruv tugmasini bosing</string>
   <string name="morphe_ghost_play_channels_search_hint">Kanal nomi, @handle yoki URL…</string>
   <string name="morphe_ghost_play_channels_search_no_results">Ushbu so\'rov bo\'yicha kanallar topilmadi</string>
   <string name="morphe_ghost_play_channels_searching">YouTube kanallari qidirilmoqda…</string>
-  <string name="morphe_ghost_play_channels_tab_saved">Qo‘shildi (%d)</string>
+  <string name="morphe_ghost_play_channels_tab_saved">Qo\'shildi (%s)</string>
   <string name="morphe_ghost_play_channels_tab_search">Qidirish &amp; qo‘shish</string>
   <string name="morphe_ghost_play_enabled_title">Ghost rejimini yoqish</string>
   <string name="morphe_ghost_play_enabled_summary">Tanlangan videolarni, Shorts, qidiruvlarni, kanallarni yoki butun seanslarni tomosha tarixiga yoki tavsiyalarga ta\'sir qilmagan holda ko\'rish imkonini beradi</string>
@@ -1986,7 +1980,7 @@ Ro'yxat GitHub'dan yuklab olinadi va videolar qurilmangizda filtrlanadi"</string
   <string name="morphe_ghost_play_history_item_removed_toast">Mahalliy Ghost tarixidan o‘chirildi</string>
   <string name="morphe_ghost_play_history_limit_title">Mahalliy Ghost tarix limiti</string>
   <string name="morphe_ghost_play_history_limit_summary">Qurilmada saqlanadigan maksimal videolar soni (eng eski yozuvlar avtomatik ravishda oưchiriladi)</string>
-  <string name="morphe_ghost_play_history_limit_summary_active">%1$s · %2$d ta video saqlandi (%3$s)</string>
+  <string name="morphe_ghost_play_history_limit_summary_active">%1$s · %2$s ta video saqlandi (%3$s)</string>
   <string name="morphe_ghost_play_history_limit_summary_empty">%1$s · Hech qanday video saqlanmadi</string>
   <string name="morphe_ghost_play_history_limit_100">100 ta video</string>
   <string name="morphe_ghost_play_history_limit_500">500 ta video</string>
@@ -1994,27 +1988,27 @@ Ro'yxat GitHub'dan yuklab olinadi va videolar qurilmangizda filtrlanadi"</string
   <string name="morphe_ghost_play_history_limit_unlimited">Cheklanmagan</string>
   <string name="morphe_ghost_play_history_no_match">Mahalliy Ghost tarixida mos keladigan videolar topilmadi</string>
   <string name="morphe_ghost_play_history_search_hint">Video sarlavhasi yoki kanal bo´yicha filtrlash…</string>
-  <string name="morphe_ghost_play_history_subtitle_size">%d ta video (%s) · Ghost rejimida davom ettirish uchun bosing, o´chirish uchun bosib turing</string>
+  <string name="morphe_ghost_play_history_subtitle_size">%s ta video (%s) · Ghost rejimida davom ettirish uchun bosing, o\'chirish uchun bosib turing</string>
   <string name="morphe_ghost_play_local_history_title">Mahalliy Ghost tarixini saqlash</string>
   <string name="morphe_ghost_play_local_history_summary">Ghost rejimi videolari va ijro pozitsiyalarini faqat ushbu qurilmada eslab qoladi (hech qachon YouTube’ga yuborilmaydi)</string>
   <string name="morphe_ghost_play_manage_channels_title">Kanallarni avtomatik Ghost rejimiga o\'tkazish</string>
   <string name="morphe_ghost_play_manage_channels_summary">Hamma vaqt Ghost rejimida ijro etiladigan kanallarni qidirish, qo\'shish, tekshirish va boshqarish</string>
-  <string name="morphe_ghost_play_manage_channels_summary_count">%d ta kanal sozlangan — qidirish, tekshirish yoki o\'chirish uchun bosing</string>
+  <string name="morphe_ghost_play_manage_channels_summary_count">%s ta kanal sozlangan — qidirish, tekshirish yoki o\'chirish uchun bosing</string>
   <string name="morphe_ghost_play_mode_active_title">Ghost rejimi faol</string>
   <string name="morphe_ghost_play_mode_active_summary">YOQILGAN bo\"lganda, lentalar, tegishli videolar yoki qidiruvdan odatdagidek ochgan har bir videongiz uch nuqtali menyudan foydalanmasdan Ghost rejimida ijro etiladi va qidiruvlar qidiruv tarixiga saqlanmaydi</string>
   <string name="morphe_ghost_play_persist_mode_title">Qayta ishga tushirishlar orasida Ghost rejimini eslab qolish</string>
   <string name="morphe_ghost_play_persist_mode_summary">YouTube ilovasini yopib, qayta ochgandan keyin ham Ghost rejimini YON holda saqlaydi</string>
   <string name="morphe_ghost_play_player_button_title">Ghost rejim tugmasini ko\'rsatish</string>
   <string name="morphe_ghost_play_player_button_summary">Video pleyerda Ghost rejimi almashtirish tugmasini ko\'rsatadi (tezkor boshqaruv uchun uzoq bosing)</string>
-  <string name="morphe_ghost_play_quick_channel_count">%d ta kanal sozlangan</string>
-  <string name="morphe_ghost_play_quick_channel_manage_btn">Roëyxat (%d)</string>
+  <string name="morphe_ghost_play_quick_channel_count">%s ta kanal sozlangan</string>
+  <string name="morphe_ghost_play_quick_channel_manage_btn">Ro\'yxat (%s)</string>
   <string name="morphe_ghost_play_quick_channel_state_off">Ushbu kanal uchun Avto-ghost OFF</string>
   <string name="morphe_ghost_play_quick_channel_state_on">Ushbu kanal uchun Auto-ghost YOQ</string>
   <string name="morphe_ghost_play_quick_power_hint">Ghost rejimini yoqish/o\'chirish uchun bosing</string>
   <string name="morphe_ghost_play_quick_timer_title">Vaqtli Ghost rejimi</string>
   <string name="morphe_ghost_play_quick_timer_cancel_keep_on">Taymerni tozalash (YOQ holda qoldirish)</string>
   <string name="morphe_ghost_play_quick_timer_change">Vaqtni o\'zgartirish</string>
-  <string name="morphe_ghost_play_quick_timer_running">Taymer faol · %d daqiqa qoldi</string>
+  <string name="morphe_ghost_play_quick_timer_running">Taymer faol · %s daqiqa qoldi</string>
   <string name="morphe_ghost_play_quick_timer_running_sub">Tugagach, avtomatik ravishda oddiy rejimga qaytadi</string>
   <string name="morphe_ghost_play_quick_timer_sub">Davomiylikni tanlash uchun bosing</string>
   <string name="morphe_ghost_play_session_off_toast">Ghost rejimi OCHIQ — oddiy ijroga qaytildi</string>
@@ -2024,16 +2018,16 @@ Ro'yxat GitHub'dan yuklab olinadi va videolar qurilmangizda filtrlanadi"</string
   <string name="morphe_ghost_play_timer_cancelled_keep_on_toast">Taymer tozalandi — Ghost rejimi YOQIQ holatda qoladi</string>
   <string name="morphe_ghost_play_timer_custom_hint">Maxsus daqiqalar (1–720)…</string>
   <string name="morphe_ghost_play_timer_invalid_toast">1 dan 720 daqiqagacha bo\'lgan vaqtni kiriting</string>
-  <string name="morphe_ghost_play_timer_set_toast">Ghost rejimi %d daqiqa davomida faol</string>
+  <string name="morphe_ghost_play_timer_set_toast">Ghost rejimi %s daqiqa davomida faol</string>
   <string name="morphe_ghost_play_toolbar_button_title">Yuqori panelda Ghost rejimi tugmasini ko\'rsatish</string>
   <string name="morphe_ghost_play_toolbar_button_summary">Yuqori paneldagi belgilar yoniga ixcham Ghost rejimi tugmasini joylashtiradi (almashtirish uchun bosing, tezkor boshqaruv uchun uzoq bosib turing)</string>
-  <string name="morphe_ghost_play_toolbar_timed_badge">%dm</string>
+  <string name="morphe_ghost_play_toolbar_timed_badge">%sm</string>
   <string name="morphe_ghost_play_video_active_toast">Ghost rejimi faol — ko\'rish tarixi va tavsiyalar himoyalangan</string>
   <string name="morphe_ghost_play_video_off_toast">Ushbu video uchun Ghost rejimi OCHIQ</string>
   <string name="morphe_ghost_play_view_history_title">Mahalliy Ghost tarixini ochish</string>
   <string name="morphe_ghost_play_view_history_summary">Qurilmangizdagi tarixni ko\'ring, qidiring, Ghost rejimida davom ettiring yoki uni tozalang</string>
   <string name="morphe_ghost_play_view_history_summary_empty">Hali videolar yozilmagan (faqat ushbu qurilmada saqlanadi)</string>
-  <string name="morphe_ghost_play_view_history_summary_count">Qurilmada (%2$s) %1$d ta video saqlangan — ko\'rish yoki davom ettirish uchun bosing</string>
+  <string name="morphe_ghost_play_view_history_summary_count">Qurilmada %1$s ta video saqlandi (%2$s) — ko\'rish yoki davom ettirish uchun bosing</string>
   <!-- misc.settings.settingsPatch -->
   <string name="morphe_native_snackbar_title">Xabarlarni YouTube snackbarida ko\'rsatish</string>
   <string name="morphe_native_snackbar_summary">Morphe xabarlari, masalan, pleyer tugmasining tasdiqlanishi, popup o\'rniga YouTube snackbarida ko\'rsatiladi</string>
@@ -2449,4 +2443,6 @@ Batafsil ma'lumot olish uchun MyMemory.translated.net ni oching."</string>
   <string name="morphe_export_transcript_saved">Transkript saqlandi</string>
   <string name="morphe_export_transcript_error">Transkriptni saqlab bo\'lmadi</string>
   <string name="morphe_captions_about_community_ass_summary">ASS/SSA hamjamiyat treklari muallif tomonidan yaratilgan uslublar va animatsiyalar uchun libass kutubxonasidan foydalanadi. Ularning joylashuvi odatiy ko\'rinish boshqaruvlaridan ko\'ra skriptga asoslanadi. Yetishmayotgan shriftlar natijani o\'zgartirishi mumkin. Agar mahalliy kutubxonalar yuklanmasa (masalan, ba\'zi root o\'rnatishlarda), ushbu treklar ro\'yxatga kiritilmaydi.</string>
+  <!-- misc.assistant.settingsAssistantPatch -->
+  <string name="morphe_youtube_builtin_playback_in_feeds_title">Lentada ijro etish</string>
 </resources>

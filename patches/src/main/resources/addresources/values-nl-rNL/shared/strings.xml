@@ -16,6 +16,10 @@
         <string name="summary_key">"First 'item' text
 Second \"item\" text"</string>
 
+    Optional <setting key>_ai_hint strings are only read by the AI settings search and are never
+    shown in the app. Use them to describe what a setting does, or the problem it fixes, in
+    everyday words that are not already in the title or summary.
+
 -->
 <resources>
   <!-- misc.settings.settingsResourcePatch -->
@@ -37,6 +41,7 @@ Second \"item\" text"</string>
   <string name="morphe_settings_search_no_results_title">Geen resultaten gevonden voor \'%s\'</string>
   <string name="morphe_settings_search_no_results_summary">Probeer een ander trefwoord</string>
   <string name="morphe_settings_search_recent_searches">Recente zoekopdrachten</string>
+  <string name="morphe_settings_search_more_results">Meer resultaten</string>
   <string name="morphe_settings_search_remove_message">Verwijderen uit zoekgeschiedenis?</string>
   <string name="morphe_settings_search_remove">Verwijderen uit zoekgeschiedenis</string>
   <string name="morphe_settings_search_clear_history">Zoekgeschiedenis wissen</string>
@@ -80,6 +85,13 @@ Om nieuwe talen te vertalen of bestaande vertalingen te verbeteren, bezoek morph
   <string name="morphe_settings_export_file">Exporteren naar bestand</string>
   <string name="morphe_settings_export_file_success">Instellingen succesvol geëxporteerd</string>
   <string name="morphe_settings_export_file_failed">Het exporteren van instellingen is mislukt</string>
+  <string name="morphe_settings_copy_too_large_title">Instellingen te groot om te kopiëren</string>
+  <string name="morphe_settings_copy_too_large_message">"Je instellingen zijn te groot voor sommige toetsenborden om te kopiëren, en een deel van de instellingen kan verloren gaan.
+
+Exporteer de instellingen naar een bestand om ze allemaal op te slaan, of kopieer zonder de grootste instellingen."</string>
+  <string name="morphe_settings_copy_without_large">Kopiëren zonder grootste</string>
+  <!-- %s is a comma separated list of the setting keys that were not copied -->
+  <string name="morphe_settings_copy_without_large_success">Instellingen gekopieerd, met uitzondering van: %s</string>
   <!-- Names which part of Morphe the About dialog is about, under the name "Morphe". The Morphe app says "Manager" in the same place -->
   <string name="morphe_settings_about_component">Patches</string>
   <string name="morphe_settings_about_version">Versie</string>
@@ -284,4 +296,7 @@ Als je de meest probleemloze ervaring wilt, &lt;b&gt;verwijder&lt;/b&gt; dit dan
   <string name="morphe_settings_delete">Verwijderen</string>
   <string name="morphe_settings_remove">Verwijderen</string>
   <string name="morphe_settings_update">Bijwerken</string>
+  <!-- Settings assistant -->
+  <string name="morphe_settings_ai_search_delete_confirm">Verwijderen</string>
+  <string name="morphe_settings_assistant_model_download_confirm">Download</string>
 </resources>

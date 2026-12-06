@@ -16,6 +16,10 @@
         <string name="summary_key">"First 'item' text
 Second \"item\" text"</string>
 
+    Optional <setting key>_ai_hint strings are only read by the AI settings search and are never
+    shown in the app. Use them to describe what a setting does, or the problem it fixes, in
+    everyday words that are not already in the title or summary.
+
 -->
 <resources>
   <!-- misc.androidauto.androidAutoPatch -->
@@ -28,6 +32,7 @@ Second \"item\" text"</string>
   <!-- app.morphe.patches.music.interaction.jam -->
   <string name="morphe_music_jam_update_host_controls">Perbarui patch Jam host untuk menggunakan jeda dan lanjutkan</string>
   <string name="morphe_music_jam_probe_title">Berbagi antrean Jam</string>
+  <string name="morphe_music_jam_probe_ai_hint">Dengarkan bersama teman pada perangkat terdekat dan bagikan satu daftar putar pemutaran melalui Wi-Fi</string>
   <string name="morphe_music_jam_probe_summary">Selenggarakan atau ikuti Jam di sekitar dan ubah antreannya melalui Jam Layer</string>
   <string name="morphe_music_jam_enabled_title">Aktifkan berbagi antrean Jam</string>
   <string name="morphe_music_jam_enabled_summary">Mengaktifkan integrasi Jam setelah YouTube Music dimulai ulang.</string>
@@ -162,14 +167,18 @@ Folder ekspor: %s"</string>
   <string name="morphe_music_hide_podcast_episode_download_button_summary">Menyembunyikan tombol Unduh di acara podcast</string>
   <string name="morphe_music_hide_explore_shelf_title">Sembunyikan rak Jelajah</string>
   <string name="morphe_music_hide_filter_bar_title">Sembunyikan bilah penyaring</string>
+  <string name="morphe_music_hide_filter_bar_ai_hint">Menghapus baris chip suasana hati dan aktivitas di bagian atas feed beranda</string>
   <string name="morphe_music_hide_grid_shelves_title">Sembunyikan rak kisi</string>
+  <string name="morphe_music_hide_grid_shelves_ai_hint">Menghapus bagian kartu multi-kolom dari feed beranda dan jelajahi</string>
   <string name="morphe_music_hide_new_button_title">Sembunyikan tombol Baru</string>
   <string name="morphe_music_hide_new_button_summary">Menyembunyikan tombol Baru di tab Koleksi</string>
   <string name="morphe_music_hide_list_shelves_title">Sembunyikan rak daftar</string>
+  <string name="morphe_music_hide_list_shelves_ai_hint">Menghapus baris lagu dan daftar putar vertikal dari feed beranda dan jelajahi</string>
   <string name="morphe_music_hide_lyrics_panel_category_title">Panel Lirik</string>
   <string name="morphe_music_hide_new_from_shelf_title">Sembunyikan rak \'Baru dari\'</string>
   <string name="morphe_music_hide_playlist_shelves_title">Sembunyikan deretan daftar putar</string>
   <string name="morphe_music_hide_speed_dial_shelf_title">Sembunyikan rak \'Pintasan cepat\'</string>
+  <string name="morphe_music_hide_speed_dial_shelf_ai_hint">Menghapus kisi pilihan cepat lagu dan artis favorit di bagian atas beranda</string>
   <string name="morphe_music_hide_you_may_also_like_section_title">Sembunyikan bagian \'Anda mungkin juga suka\'</string>
   <string name="morphe_music_hide_your_downloads_shelf_title">Sembunyikan rak \'Unduhan Anda\'</string>
   <string name="morphe_music_hide_audio_video_toggle_title">Sembunyikan tombol pengalih Audio / Video</string>
@@ -336,6 +345,7 @@ Menjeda crossfade untuk menonton video musik dapat membuat beberapa video menjad
   <!-- flyoutmenu.components.hideFlyoutMenuComponentsPatch -->
   <string name="morphe_music_hide_flyout_menu_components_screen_summary">Pilih komponen mana yang akan ditampilkan di menu flyout dan antrean</string>
   <string name="morphe_music_hide_flyout_menu_3_column_component_title">Sembunyikan komponen 3 kolom</string>
+  <string name="morphe_music_hide_flyout_menu_3_column_component_ai_hint">Menghapus baris atas tiga tombol di lembar opsi lagu titik tiga</string>
   <string name="morphe_music_hide_flyout_menu_taste_match_title">Sembunyikan menu \'Kecocokan selera\'</string>
   <string name="morphe_music_hide_flyout_menu_add_to_listen_later_title">Sembunyikan menu \'Tambahkan ke daftar putar \'Didengarkan nanti\'</string>
   <string name="morphe_music_hide_flyout_menu_add_to_queue_title">Sembunyikan menu \'Tambahkan ke antrean\'</string>
@@ -394,6 +404,7 @@ Menjeda crossfade untuk menonton video musik dapat membuat beberapa video menjad
   <string name="morphe_music_hide_navigation_bar_home_button_title">Sembunyikan tombol Beranda</string>
   <!-- 'Samples' should be translated using the same localized wording YouTube Music displays for the tab. -->
   <string name="morphe_music_hide_navigation_bar_samples_button_title">Sembunyikan tombol Sampel</string>
+  <string name="morphe_music_hide_navigation_bar_samples_button_ai_hint">Menghapus tab klip musik pendek dari bilah bawah</string>
   <!-- 'Explore' should be translated using the same localized wording YouTube Music displays for the tab. -->
   <string name="morphe_music_hide_navigation_bar_explore_button_title">Sembunyikan tombol Eksplorasi</string>
   <!-- 'Library' should be translated using the same localized wording YouTube Music displays for the tab. -->
@@ -434,17 +445,20 @@ Menjeda crossfade untuk menonton video musik dapat membuat beberapa video menjad
   <string name="morphe_music_navigation_bar_glass_preview_library">Koleksi</string>
   <!-- 'Activity' should be translated using the same localized wording YouTube Music displays for the tab. -->
   <string name="morphe_music_hide_activity_button_title">Sembunyikan tombol Aktivitas</string>
+  <string name="morphe_music_hide_activity_button_ai_hint">Menghapus ikon lonceng notifikasi dari bilah atas</string>
   <!-- 'Ask Music' should be translated using the same localized wording YouTube Music displays for the tab. -->
   <string name="morphe_music_hide_ask_music_button_title">Sembunyikan tombol \'Tanya Musik\'</string>
   <string name="morphe_music_hide_history_button_title">Sembunyikan tombol Riwayat</string>
   <string name="morphe_music_hide_voice_search_button_title">Sembunyikan tombol \'Pencarian suara\'</string>
   <string name="morphe_music_hide_sound_search_button_title">Sembunyikan tombol \'Pencarian suara\'</string>
+  <string name="morphe_music_hide_sound_search_button_ai_hint">Menghapus ikon bentuk gelombang pengenalan lagu dari bilah pencarian</string>
   <!-- interaction.scrobbling.scrobblingPatch -->
   <string name="morphe_music_scrobbling_summary_logged_out">Belum masuk. Ketuk untuk mengonfigurasi</string>
   <string name="morphe_music_scrobbling_log_out">Keluar</string>
   <string name="morphe_music_scrobbling_logged_out_toast">Telah keluar</string>
   <!-- 'scrobbling' must be kept untranslated -->
   <string name="morphe_music_scrobbling_enabled_title">Aktifkan scrobbling</string>
+  <string name="morphe_music_scrobbling_enabled_ai_hint">Catat lagu yang Anda putar secara otomatis ke Last.fm atau ListenBrainz</string>
   <string name="morphe_music_scrobbling_now_playing_title">Kirim status \'Sedang Diputar\'</string>
   <string name="morphe_music_scrobbling_min_song_duration_title">Durasi minimum lagu</string>
   <!-- 'scrobbled' must be kept untranslated -->
@@ -472,6 +486,8 @@ Menjeda crossfade untuk menonton video musik dapat membuat beberapa video menjad
   <string name="morphe_music_listenbrainz_token_toast_cleared">Token dihapus</string>
   <string name="morphe_music_listenbrainz_token_toast_saved">Token disimpan</string>
   <string name="morphe_music_listenbrainz_token_toast_invalid_warning">Perhatian: Token yang disimpan tidak sah!</string>
+  <string name="morphe_music_listenbrainz_api_url_title">URL Server</string>
+  <string name="morphe_music_listenbrainz_api_url_summary">Alamat API ListenBrainz. Ubah ini untuk menggunakan server yang kompatibel dengan ListenBrainz yang dihosting sendiri, seperti Maloja atau Koito. Contoh: https://example.com/apis/listenbrainz</string>
   <string name="morphe_music_lastfm_love_on_like_title">Lagu-lagu yang disukai</string>
   <string name="morphe_music_lastfm_love_on_like_summary">Secara otomatis menyukai lagu di Last.fm saat Anda menyukainya di YouTube Music (dan menghapus tanda suka saat tidak disukai atau diberi tanda tidak suka)</string>
   <string name="morphe_music_lastfm_token_title">Akun Last.fm</string>
@@ -507,6 +523,8 @@ Untuk memastikan scrobbling disinkronkan selama pemutaran latar belakang, pastik
   <string name="morphe_music_soundproof_skip_ai_artists_title">Lewati artis AI</string>
   <string name="morphe_music_soundproof_skip_ai_artists_summary">Melewati trek secara otomatis yang artisnya mencapai ambang batas AI di bawah ini</string>
   <string name="morphe_music_soundproof_toast_on_skip_summary">Menampilkan notifikasi saat trek dilewati secara otomatis</string>
+  <string name="morphe_music_soundproof_artist_whitelist_title">Daftar putih artis</string>
+  <string name="morphe_music_soundproof_artist_whitelist_summary">Trek dari artis-artis ini tidak akan pernah dilewati, bahkan ketika komunitas melaporkannya sebagai AI. Masukkan nama artis, dipisahkan dengan baris baru</string>
   <string name="morphe_music_soundproof_threshold_title">Ambang batas deteksi</string>
   <string name="morphe_music_soundproof_minimum_ai_percent_title">Minimum suara AI</string>
   <string name="morphe_music_soundproof_minimum_ai_percent_summary">Artis dianggap AI ketika setidaknya proporsi suara ini menyatakan AI</string>
@@ -534,6 +552,7 @@ Untuk memastikan scrobbling disinkronkan selama pemutaran latar belakang, pastik
   <string name="morphe_music_soundproof_sheet_source">Suara komunitas dari database SoundProof</string>
   <string name="morphe_music_soundproof_sheet_vote_human">Manusia</string>
   <string name="morphe_music_soundproof_sheet_vote_ai">AI</string>
+  <string name="morphe_music_soundproof_sheet_never_skip_artist">Jangan pernah lewati artis ini</string>
   <string name="morphe_music_soundproof_sheet_voting_locked">Pemungutan suara ditutup: moderator SoundProof telah memeriksa artis ini</string>
   <string name="morphe_music_soundproof_sheet_live_failed">Tidak dapat menghubungi SoundProof. Pemungutan suara berasal dari basis data harian, dan pemungutan suara tidak tersedia.</string>
   <string name="morphe_music_soundproof_vote_failed_toast">Pemungutan suara SoundProof gagal</string>
@@ -541,9 +560,19 @@ Untuk memastikan scrobbling disinkronkan selama pemutaran latar belakang, pastik
   <string name="morphe_music_soundproof_about_summary">"Data artis berasal dari SoundProof-Dumps (github.com/NuclearBlox/SoundProof-Dumps), yang diunduh sekali sehari. Melewati tidak mengirimkan apa pun tentang apa yang Anda mainkan. Membuka lembar SoundProof mengirimkan nama artis saat ini ke server SoundProof untuk menampilkan pemungutan suara terbaru dan untuk memberikan suara. Server membedakan pemilih berdasarkan alamat IP, sehingga suara Anda mungkin muncul secara berbeda di jaringan lain.
 
 Basis data ini dilisensikan di bawah ODC Open Database License (ODbL). Entri dari Soul Over AI oleh xoundbyte dilisensikan di bawah CC BY 4.0. Tidak terafiliasi dengan atau didukung oleh SoundProof atau Soul Over AI."</string>
-  <!-- layout.applemusicartwork.appleMusicArtworkPatch -->
+  <!-- layout.animatedartwork.animatedArtworkPatch -->
+  <string name="morphe_music_animated_artwork_screen_title">Karya seni animasi</string>
+  <string name="morphe_music_animated_artwork_screen_summary">Tampilkan karya seni animasi dari Spotify dan Apple Music di pemutar</string>
+  <string name="morphe_music_spotify_canvas_title">Spotify Canvas</string>
+  <string name="morphe_music_spotify_canvas_summary">Menampilkan Spotify Canvas dari lagu sebagai latar belakang pemutar, jika lagu tersebut memilikinya. Membutuhkan token Spotify. Judul dan artis dari setiap lagu dikirim ke Spotify</string>
+  <string name="morphe_music_animated_artwork_spotify_token_title">Token Spotify</string>
+  <string name="morphe_music_animated_artwork_spotify_token_summary">Cookie sp_dc dari Spotify. Lirik Spotify menggunakan token yang sama</string>
+  <string name="morphe_music_animated_artwork_spotify_token_summary_rejected">Spotify tidak lagi menerima token ini. Ketuk untuk menempelkan cookie sp_dc baru</string>
   <string name="morphe_music_apple_music_artwork_title">Karya seni animasi Apple Music</string>
   <string name="morphe_music_apple_music_artwork_summary">Menampilkan karya seni album animasi dari Apple Music di pemutar, jika album tersebut memilikinya. Judul, artis, dan album dari setiap lagu dikirim ke Apple Music</string>
+  <string name="morphe_music_animated_artwork_priority_title">Karya seni pilihan</string>
+  <string name="morphe_music_animated_artwork_priority_entry_spotify_canvas">Spotify Canvas</string>
+  <string name="morphe_music_animated_artwork_priority_entry_apple_music">Apple Music</string>
   <!-- layout.lyrics.lyricsPatch -->
   <string name="morphe_music_lyrics_device_unavailable">Lirik tidak tersedia untuk file perangkat ini.</string>
   <string name="morphe_music_lyrics_enabled_title">Gunakan lirik pihak ketiga</string>
@@ -599,33 +628,33 @@ Kolom pertama adalah kata, kolom kedua adalah bacanya; kolom ekstra dan baris ta
   <string name="morphe_music_lyrics_cache_loading_summary">Menghitung ukuran cache…</string>
   <string name="morphe_music_lyrics_cache_lyrics_category_title">Cache Lirik</string>
   <string name="morphe_music_lyrics_cache_clear_lyrics_title">Hapus Cache Lirik</string>
-  <string name="morphe_music_lyrics_cache_lyrics_summary">%1$s MB (%2$d lagu)</string>
+  <string name="morphe_music_lyrics_cache_lyrics_summary">%1$s MB (%2$s lagu)</string>
   <string name="morphe_music_lyrics_cache_translation_category_title">Cache Terjemahan</string>
   <string name="morphe_music_lyrics_cache_clear_translation_title">Hapus Cache Terjemahan</string>
-  <string name="morphe_music_lyrics_cache_translation_summary">%1$s MB (%2$d terjemahan)</string>
+  <string name="morphe_music_lyrics_cache_translation_summary">%1$s MB (%2$s terjemahan)</string>
   <string name="morphe_music_lyrics_cache_transliteration_category_title">Cache Transliterasi</string>
   <string name="morphe_music_lyrics_cache_clear_transliteration_title">Hapus Cache Transliterasi</string>
-  <string name="morphe_music_lyrics_cache_transliteration_summary">%1$s MB (%2$d transliterasi)</string>
+  <string name="morphe_music_lyrics_cache_transliteration_summary">%1$s MB (%2$s transliterasi)</string>
   <string name="morphe_music_lyrics_cache_ai_section_category_title">Cache Bagian AI</string>
   <string name="morphe_music_lyrics_cache_clear_ai_section_title">Hapus Cache Bagian AI</string>
-  <string name="morphe_music_lyrics_cache_ai_section_summary">%1$s MB (%2$d set bagian)</string>
+  <string name="morphe_music_lyrics_cache_ai_section_summary">%1$s MB (%2$s set bagian)</string>
   <string name="morphe_music_lyrics_cache_card_ai_category_title">Cache AI Kartu</string>
   <string name="morphe_music_lyrics_cache_clear_card_ai_title">Hapus Cache AI Kartu</string>
-  <string name="morphe_music_lyrics_cache_card_ai_summary">%1$s MB (%2$d item)</string>
-  <string name="morphe_music_lyrics_cache_confirm_card_ai">Hapus %1$s MB (%2$d item) cache kartu cerita dan kata kunci yang tersimpan di perangkat ini?</string>
+  <string name="morphe_music_lyrics_cache_card_ai_summary">%1$s MB (%2$s item)</string>
+  <string name="morphe_music_lyrics_cache_confirm_card_ai">Hapus %1$s MB (%2$s item) cache kartu cerita dan kata kunci yang tersimpan di perangkat ini?</string>
   <string name="morphe_music_lyrics_cache_offset_category_title">Cache Offset Sementara</string>
   <string name="morphe_music_lyrics_cache_clear_offset_title">Hapus Cache Offset Sementara</string>
-  <string name="morphe_music_lyrics_cache_offset_summary">%2$d offset trek tersimpan</string>
+  <string name="morphe_music_lyrics_cache_offset_summary">%2$s offset trek yang tersimpan</string>
   <string name="morphe_music_lyrics_cache_total_category_title">Total Penggunaan Cache</string>
   <string name="morphe_music_lyrics_cache_clear_all_title">Hapus Semua Cache</string>
-  <string name="morphe_music_lyrics_cache_total_summary">%1$s MB (%2$d item)</string>
-  <string name="morphe_music_lyrics_cache_confirm_lyrics">Hapus %1$s MB (%2$d lagu) lirik tersimpan yang ada di perangkat ini?</string>
-  <string name="morphe_music_lyrics_cache_confirm_translation">Hapus %1$s MB (%2$d terjemahan) terjemahan tersimpan yang ada di perangkat ini?</string>
-  <string name="morphe_music_lyrics_cache_confirm_transliteration">Hapus %1$s MB (%2$d transliterasi) transliterasi tersimpan yang ada di perangkat ini?</string>
-  <string name="morphe_music_lyrics_cache_confirm_ai_section">Hapus %1$s MB (%2$d set bagian) label bagian AI tersimpan di perangkat ini?</string>
-  <string name="morphe_music_lyrics_cache_confirm_offset">Hapus %2$d offset trek tersimpan di perangkat ini?</string>
+  <string name="morphe_music_lyrics_cache_total_summary">%1$s MB (%2$s item)</string>
+  <string name="morphe_music_lyrics_cache_confirm_lyrics">Hapus %1$s MB (%2$s lagu) cache lirik yang tersimpan di perangkat ini?</string>
+  <string name="morphe_music_lyrics_cache_confirm_translation">Hapus %1$s MB (%2$s terjemahan) dari cache terjemahan yang tersimpan di perangkat ini?</string>
+  <string name="morphe_music_lyrics_cache_confirm_transliteration">Hapus %1$s MB (%2$s transliterasi) dari cache transliterasi yang tersimpan di perangkat ini?</string>
+  <string name="morphe_music_lyrics_cache_confirm_ai_section">Hapus %1$s MB (%2$s set bagian) dari cache label bagian AI yang tersimpan di perangkat ini?</string>
+  <string name="morphe_music_lyrics_cache_confirm_offset">Hapus %2$s offset trek yang tersimpan di perangkat ini?</string>
   <string name="morphe_music_lyrics_cache_offsets_cleared">Offset sementara dihapus</string>
-  <string name="morphe_music_lyrics_cache_confirm_all">Hapus %1$s MB (%2$d item) semua data lirik tersimpan yang ada di perangkat ini?</string>
+  <string name="morphe_music_lyrics_cache_confirm_all">Hapus %1$s MB (%2$s item) dari semua data lirik cache yang tersimpan di perangkat ini?</string>
   <string name="morphe_music_token_dialog_get_token">Dapatkan token</string>
   <string name="morphe_music_apple_music_token_title">Token Pengguna Media Apple Music</string>
   <string name="morphe_music_apple_music_token_dialog_instruction">"Tempel cookie media-user-token dari music.apple.com
@@ -646,6 +675,7 @@ Langkah-langkah:
 3. Salin nilai \"sp_dc\""</string>
   <string name="morphe_music_spotify_token_toast_saved">Spotify: sp_dc disimpan</string>
   <string name="morphe_music_spotify_token_toast_cleared">Spotify: sp_dc dihapus</string>
+  <string name="morphe_music_spotify_token_toast_rejected">Spotify: sp_dc tidak lagi berfungsi. Tempelkan yang baru di pengaturan</string>
   <string name="morphe_music_spotify_token_toast_invalid">Spotify: sp_dc tidak valid - silakan periksa dan coba lagi</string>
   <string name="morphe_music_apple_token_optional_hint">Token Apple Music bersifat opsional. Tanpa token tersebut, Lyrically akan digunakan sebagai cadangan</string>
   <string name="morphe_music_deezer_arl_title">Deezer ARL</string>
@@ -790,7 +820,7 @@ Cookie yang diperlukan: SID, HSID, SSID, SAPISID, __Secure-3PAPISID, __Secure-1P
   <string name="morphe_music_lyrics_share_back">Kembali ke pemilihan lirik</string>
   <string name="morphe_music_lyrics_share_loading_photo">Memuat foto...</string>
   <string name="morphe_music_lyrics_share_preparing">Membuat kartu...</string>
-  <string name="morphe_music_lyrics_share_color_swatch">Sampel warna %d</string>
+  <string name="morphe_music_lyrics_share_color_swatch">Sampel warna %s</string>
   <string name="morphe_music_lyrics_share_unknown_track">Trek tidak dikenal</string>
   <string name="morphe_music_lyrics_local_romanization_dict_unidict">Karakter Tionghoa dan Kantonis (UniDict, ~8 MB)</string>
   <string name="morphe_music_lyrics_local_romanization_dict_chinese">Kata Tionghoa (pinyin-pro, ~17 MB)</string>
@@ -924,6 +954,7 @@ Ketuk dua kali di bawah untuk merekam segmen SponsorBlock"</string>
   <string name="morphe_music_lyrics_romanize_failed">Tidak dapat meromanisasi lirik</string>
   <string name="morphe_music_lyrics_romanize_language_none">Tidak ada</string>
   <string name="morphe_music_lyrics_ruby_language_title">Target Ruby</string>
+  <string name="morphe_music_lyrics_ruby_language_ai_hint">Pilih bahasa mana yang mendapatkan furigana atau panduan pengucapan di atas karakter</string>
   <string name="morphe_music_lyrics_romanize_only">Hanya romanisasi</string>
   <string name="morphe_music_lyrics_dual_only">Mode ganda</string>
   <string name="morphe_music_lyrics_copied">Disalin ke papan klip</string>
@@ -1037,6 +1068,7 @@ Mengaktifkan pudar silang akan mengubah pengaturan ini untuk Anda. Aplikasi akan
   <string name="morphe_music_crossfade_setup_dialog_title">Atur pudar silang</string>
   <string name="morphe_music_crossfade_setup_unavailable_message">Crossfade membutuhkan patch \'Spoof video streams\'. Patch aplikasi lagi dengan menyertakannya.</string>
   <string name="morphe_music_discord_rpc_screen_title">Discord Rich Presence</string>
+  <string name="morphe_music_discord_rpc_screen_ai_hint">Menampilkan lagu yang sedang Anda dengarkan pada status profil pengguna Discord Anda</string>
   <string name="morphe_music_discord_rpc_about_summary">"Discord Rich Presence menampilkan trek yang diputar di profil Discord Anda
 
 Jika aplikasi Discord terinstal di perangkat ini, aplikasi akan menampilkan trek pada akun yang sedang masuk. Jika tidak, masuklah dengan akun Discord Anda
@@ -1090,16 +1122,21 @@ Agar tetap berfungsi selama pemutaran latar belakang, atur penggunaan baterai Yo
   <string name="morphe_music_audio_video_switch_queue_failed">Tidak dapat mengganti versi dalam antrean saat ini</string>
   <!-- video.audio.loudness.smartLoudnessPatch -->
   <string name="morphe_music_smart_loudness_title">Kontrol loudness cerdas</string>
+  <string name="morphe_music_smart_loudness_ai_hint">Menormalisasi volume trek di seluruh lagu yang pelan dan keras dari menu pemutar</string>
   <string name="morphe_music_smart_loudness_summary">Menambahkan kontrol loudness cerdas ke menu pemutar untuk mengubah target loudness. Tidak berpengaruh saat melakukan streaming ke speaker Sonos atau jika normalisasi loudness dinonaktifkan</string>
-  <!-- LKFS is a unit of loudness. %1$d is a negative number. -->
-  <string name="morphe_music_smart_loudness_target_value">%1$d LKFS</string>
+  <!-- LKFS is a unit of loudness. %s is a negative number. -->
+  <string name="morphe_music_smart_loudness_target_value">%s LKFS</string>
   <string name="morphe_music_smart_loudness_target_title">Target loudness</string>
   <string name="morphe_music_smart_loudness_max_gain">Boost maksimum</string>
-  <string name="morphe_music_smart_loudness_gain_value">+%1$d dB</string>
-  <string name="morphe_music_smart_loudness_gain_warning">Boost di atas +3 dB dapat menyebabkan distorsi. Boost maksimum saat ini adalah +%1$d dB</string>
+  <string name="morphe_music_smart_loudness_gain_value">+%s dB</string>
+  <string name="morphe_music_smart_loudness_gain_warning">Peningkatan di atas +3 dB dapat menyebabkan distorsi. Peningkatan maksimum saat ini adalah +%s dB</string>
   <string name="morphe_music_smart_loudness_auto_limit">Kurangi distorsi secara otomatis</string>
   <string name="morphe_music_smart_loudness_auto_limit_summary">Membatasi boost hingga +2 dB. Boost yang lebih tinggi tanpa fitur ini perlu dikonfirmasi</string>
-  <string name="morphe_music_smart_loudness_confirm_gain">Boost trek yang pelan hingga +%1$d dB? Bagian yang keras dikompresi dan Crossfade membatasi trek yang tumpang tindih, namun audio masih bisa mengalami clipping dan distorsi.</string>
+  <string name="morphe_music_smart_loudness_confirm_gain">Tingkatkan trek yang pelan hingga +%s dB? Bagian yang keras akan dikompresi dan Crossfade membatasi trek yang tumpang tindih, tetapi audio masih bisa kliping dan terdistorsi.</string>
+  <string name="morphe_music_smart_loudness_song_boost">Peningkatan volume lagu</string>
+  <string name="morphe_music_smart_loudness_song_boost_summary">Meningkatkan volume semua lagu, hingga dua kali amplitudonya (+6 dB). Bagian yang keras akan dikompresi</string>
+  <string name="morphe_music_smart_loudness_song_boost_confirm">Tingkatkan semua lagu sebesar %s%%? Bagian yang keras akan dikompresi, tetapi audio masih bisa terdistorsi. Volume tinggi dapat merusak pendengaran, speaker, dan headphone Anda.</string>
+  <string name="morphe_music_smart_loudness_confirm_gain">Tingkatkan trek yang pelan hingga +%1$s dB? Bagian yang keras akan dikompresi dan Crossfade membatasi trek yang tumpang tindih, tetapi audio masih bisa mengalami clipping dan distorsi.</string>
   <!-- interaction.downloads.smartDownloadsPatch -->
   <string name="morphe_music_smart_downloads_screen_title">Unduhan pintar</string>
   <string name="morphe_music_smart_downloads_screen_summary">Unduh lagu yang sering Anda putar secara otomatis</string>
@@ -1239,4 +1276,58 @@ Penyimpanan
   <string name="morphe_music_smart_downloads_confirm_clear_msg">Lagu yang disematkan dan dilindungi tetap disimpan.</string>
   <string name="morphe_music_smart_downloads_clear_btn">Hapus</string>
   <string name="morphe_music_smart_downloads_cleared_toast">Lagu dihapus</string>
+  <!-- misc.assistant.settingsAssistantPatch -->
+  <string name="morphe_settings_assistant_hint">misalnya sembunyikan tombol upgrade, tampilkan lirik, lewati segmen sponsor</string>
+  <string name="morphe_settings_assistant_offtopic_note">Saya hanya menemukan pengaturan untuk menyesuaikan dan memodifikasi aplikasi YouTube Music. Coba sesuatu seperti \"sembunyikan tombol upgrade\" atau \"tampilkan lirik\".</string>
+  <string name="morphe_music_builtin_restricted_mode_title">Mode terbatas</string>
+  <string name="morphe_music_builtin_restricted_mode_path">Setelan &gt; Umum &gt; Mode terbatas</string>
+  <string name="morphe_music_builtin_restricted_mode_does">Menyembunyikan lagu dan video yang mungkin mengandung konten dewasa.</string>
+  <string name="morphe_music_builtin_captions_title">Teks</string>
+  <string name="morphe_music_builtin_captions_path">Setelan &gt; Umum &gt; Teks</string>
+  <string name="morphe_music_builtin_captions_does">Mengatur preferensi teks.</string>
+  <string name="morphe_music_builtin_equalizer_title">Ekualiser</string>
+  <string name="morphe_music_builtin_equalizer_path">Setelan &gt; Pemutaran &gt; Equalizer</string>
+  <string name="morphe_music_builtin_equalizer_does">Menyesuaikan suara, seperti bass dan treble.</string>
+  <string name="morphe_music_builtin_autoplay_title">Putar otomatis</string>
+  <string name="morphe_music_builtin_autoplay_path">Setelan &gt; Pemutaran &gt; Putar otomatis</string>
+  <string name="morphe_music_builtin_autoplay_does">Menambahkan lagu serupa saat antrean Anda berakhir.</string>
+  <string name="morphe_music_builtin_external_devices_title">Izinkan perangkat eksternal untuk memulai pemutaran</string>
+  <string name="morphe_music_builtin_external_devices_path">Setelan &gt; Pemutaran &gt; Izinkan perangkat eksternal memulai pemutaran</string>
+  <string name="morphe_music_builtin_external_devices_does">Mengizinkan Bluetooth mobil atau headset memulai musik.</string>
+  <string name="morphe_music_builtin_double_tap_seek_title">Ketuk dua kali untuk mencari</string>
+  <string name="morphe_music_builtin_double_tap_seek_path">Setelan &gt; Pemutaran &gt; Ketuk dua kali untuk mencari</string>
+  <string name="morphe_music_builtin_double_tap_seek_does">Mengatur berapa detik yang dilewati saat ketuk dua kali.</string>
+  <string name="morphe_music_builtin_audio_quality_mobile_title">Kualitas audio di jaringan seluler</string>
+  <string name="morphe_music_builtin_audio_quality_mobile_path">Setelan &gt; Penghematan data &gt; Kualitas audio di jaringan seluler</string>
+  <string name="morphe_music_builtin_audio_quality_mobile_does">Mengatur kualitas streaming pada data seluler.</string>
+  <string name="morphe_music_builtin_audio_quality_wifi_title">Kualitas audio pada Wi-Fi</string>
+  <string name="morphe_music_builtin_audio_quality_wifi_path">Setelan &gt; Penghematan data &gt; Kualitas audio pada Wi-Fi</string>
+  <string name="morphe_music_builtin_audio_quality_wifi_does">Mengatur kualitas streaming pada Wi-Fi.</string>
+  <string name="morphe_music_builtin_limit_mobile_data_title">Batasi penggunaan data seluler</string>
+  <string name="morphe_music_builtin_limit_mobile_data_path">Setelan &gt; Penghematan data &gt; Batasi penggunaan data seluler</string>
+  <string name="morphe_music_builtin_limit_mobile_data_does">Hanya memutar video HD pada Wi-Fi.</string>
+  <string name="morphe_music_builtin_no_music_videos_title">Jangan putar video musik</string>
+  <string name="morphe_music_builtin_no_music_videos_path">Setelan &gt; Penghematan data &gt; Jangan putar video musik</string>
+  <string name="morphe_music_builtin_no_music_videos_does">Memutar versi audio saja daripada video musik.</string>
+  <string name="morphe_music_builtin_no_podcast_videos_title">Jangan putar video podcast</string>
+  <string name="morphe_music_builtin_no_podcast_videos_path">Setelan &gt; Penghematan data &gt; Jangan putar video podcast</string>
+  <string name="morphe_music_builtin_no_podcast_videos_does">Memutar episode podcast sebagai audio saja.</string>
+  <string name="morphe_music_builtin_device_files_title">Tampilkan berkas perangkat</string>
+  <string name="morphe_music_builtin_device_files_path">Setelan &gt; Unduhan &amp; penyimpanan &gt; Tampilkan berkas perangkat</string>
+  <string name="morphe_music_builtin_device_files_does">Menampilkan berkas audio yang tersimpan di ponsel Anda.</string>
+  <string name="morphe_music_builtin_download_wifi_title">Unduh melalui Wi-Fi saja</string>
+  <string name="morphe_music_builtin_download_wifi_path">Setelan &gt; Unduhan &amp; penyimpanan &gt; Unduh melalui Wi-Fi saja</string>
+  <string name="morphe_music_builtin_download_wifi_does">Hanya mengunduh melalui Wi-Fi.</string>
+  <string name="morphe_music_builtin_download_quality_title">Kualitas unduhan</string>
+  <string name="morphe_music_builtin_download_quality_path">Setelan &gt; Unduhan &amp; penyimpanan &gt; Kualitas audio / Kualitas video</string>
+  <string name="morphe_music_builtin_download_quality_does">Mengatur kualitas unduhan.</string>
+  <string name="morphe_music_builtin_smart_downloads_title">Unduhan pintar</string>
+  <string name="morphe_music_builtin_smart_downloads_path">Setelan &gt; Unduhan &amp; penyimpanan &gt; Unduhan pintar</string>
+  <string name="morphe_music_builtin_smart_downloads_does">Mengunduh lagu yang baru saja diputar secara otomatis.</string>
+  <string name="morphe_music_builtin_notifications_title">Notifikasi</string>
+  <string name="morphe_music_builtin_notifications_path">Setelan &gt; Notifikasi</string>
+  <string name="morphe_music_builtin_notifications_does">Memilih notifikasi yang dikirimkan YouTube Music kepada Anda.</string>
+  <string name="morphe_music_builtin_history_title">Riwayat tontonan dan pencarian</string>
+  <string name="morphe_music_builtin_history_path">Setelan &gt; Privasi &amp; data &gt; Jeda riwayat tontonan / Jeda riwayat pencarian</string>
+  <string name="morphe_music_builtin_history_does">Menjeda riwayat tontonan atau pencarian Anda.</string>
 </resources>

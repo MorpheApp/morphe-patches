@@ -16,6 +16,10 @@
         <string name="summary_key">"First 'item' text
 Second \"item\" text"</string>
 
+    Optional <setting key>_ai_hint strings are only read by the AI settings search and are never
+    shown in the app. Use them to describe what a setting does, or the problem it fixes, in
+    everyday words that are not already in the title or summary.
+
 -->
 <resources>
   <!-- misc.settings.settingsResourcePatch -->
@@ -23,6 +27,8 @@ Second \"item\" text"</string>
   <string name="morphe_settings_save">Išsaugoti</string>
   <string name="morphe_settings_reset">Atstatyti</string>
   <string name="morphe_settings_reset_color">Atstatyti spalvą</string>
+  <string name="morphe_settings_move_up">Perkelti aukštyn</string>
+  <string name="morphe_settings_move_down">Perkelti žemyn</string>
   <string name="morphe_settings_color_invalid">Neteisinga spalva</string>
   <string name="morphe_settings_restart_title">Reikia iš naujo paleisti</string>
   <string name="morphe_settings_restart_dialog_message">Kad pokytis įsigaliotų, paleiskite programą iš naujo</string>
@@ -37,6 +43,7 @@ Second \"item\" text"</string>
   <string name="morphe_settings_search_no_results_title">Rezultatų pagal „%s“ nerasta</string>
   <string name="morphe_settings_search_no_results_summary">Išbandykite kitą raktinį žodį</string>
   <string name="morphe_settings_search_recent_searches">Paskutinės paieškos</string>
+  <string name="morphe_settings_search_more_results">Daugiau rezultatų</string>
   <string name="morphe_settings_search_remove_message">Pašalinti iš paieškos istorijos?</string>
   <string name="morphe_settings_search_remove">Pašalinti iš paieškos istorijos</string>
   <string name="morphe_settings_search_clear_history">Išvalyti paieškos istoriją</string>
@@ -68,6 +75,7 @@ Second \"item\" text"</string>
   <string name="morphe_show_menu_icons_title">Rodyti Morphe nustatymų piktogramas</string>
   <string name="morphe_settings_menu_copy_path">Nukopijuota: %s</string>
   <string name="morphe_language_title">Morphe kalba</string>
+  <string name="morphe_language_ai_hint">Naudokite programėlę kita kalba nei telefone</string>
   <string name="morphe_language_user_dialog_message">"Kai kurių kalbų vertimai gali būti trūkstami arba neišsamūs.
 
 Norėdami išversti naujas kalbas ar pagerinti esamus vertimus, apsilankykite morphe.software/translate"</string>
@@ -80,6 +88,13 @@ Norėdami išversti naujas kalbas ar pagerinti esamus vertimus, apsilankykite mo
   <string name="morphe_settings_export_file">Eksportuoti į failą</string>
   <string name="morphe_settings_export_file_success">Nustatymai sėkmingai eksportuoti</string>
   <string name="morphe_settings_export_file_failed">Nepavyko eksportuoti nustatymų</string>
+  <string name="morphe_settings_copy_too_large_title">Nustatymai per dideli, kad būtų nukopijuoti</string>
+  <string name="morphe_settings_copy_too_large_message">"Jūsų nustatymų kiekis per didelis kai kurioms klaviatūrom, todėl dalis nustatymų gali būti prarasta.
+
+Išeksportuokite nustatymus į failą, kad išsaugotumėte visus, arba kopijuokite be didžiausių nustatymų."</string>
+  <string name="morphe_settings_copy_without_large">Kopijuoti be didžiausių</string>
+  <!-- %s is a comma separated list of the setting keys that were not copied -->
+  <string name="morphe_settings_copy_without_large_success">Nustatymai nukopijuoti, išskyrus: %s</string>
   <!-- Names which part of Morphe the About dialog is about, under the name "Morphe". The Morphe app says "Manager" in the same place -->
   <string name="morphe_settings_about_component">Pataisos</string>
   <string name="morphe_settings_about_version">Versija</string>
@@ -188,6 +203,7 @@ Atrodo, kad programėlės elgesio nekontroliuoja funkcijų vėliavėlė"</string
 Elgesys išnyko anksčiau paieškos metu, todėl gali būti susijusios kelios vėliavėlės arba vienas iš atsakymų buvo neteisingas"</string>
   <!-- Could be its own resource file, but for simplicity it's shared among all apps. -->
   <!-- misc.gms.gmsCoreSupportResourcePatch -->
+  <string name="microg_settings_ai_hint">Tvarkykite „Google“ paskyros prisijungimą, „GmsCore“ ir fono stumiamųjų pranešimų nustatymus</string>
   <string name="microg_settings_summary">Atidaryti MicroG nustatymus</string>
   <!-- Translations of this should not be longer than the original English text, otherwise the text can be clipped and not entirely shown. -->
   <string name="gms_core_toast_not_installed_message">„MicroG“ neįdiegtas. Įdiekite jį</string>
@@ -282,4 +298,42 @@ Jei norite kuo sklandesnės patirties, &lt;b&gt;pašalinkite&lt;/b&gt; šią ver
   <string name="morphe_settings_delete">Ištrinti</string>
   <string name="morphe_settings_remove">Šalinti</string>
   <string name="morphe_settings_update">Naujinti</string>
+  <!-- Settings assistant -->
+  <string name="morphe_settings_assistant_title">Aprašykite, ko norite</string>
+  <string name="morphe_settings_assistant_summary_gemini">„Gemini“ randa jums tinkamus nustatymus</string>
+  <string name="morphe_settings_assistant_summary_search">Raskite tinkamus nustatymus juos aprašydami</string>
+  <string name="morphe_settings_assistant_summary_local">Dirbinus AI paiešką telefone, nustatymai randa pagal jūsų prasmę</string>
+  <string name="morphe_settings_assistant_suggestions">AI pasiūlymai</string>
+  <string name="morphe_settings_assistant_best_matches">Geriausi atitikmenys</string>
+  <string name="morphe_settings_ai_search_title">AI paieška</string>
+  <string name="morphe_settings_ai_search_summary">Raskite nustatymus aprašydami, ko norite</string>
+  <string name="morphe_settings_ai_search_summary_unavailable">DI paieška pasiekiama naujesniuose telefonuose</string>
+  <string name="morphe_settings_ai_search_delete_title">Ištrinti DI paieškos failą?</string>
+  <string name="morphe_settings_ai_search_delete_message">Išlaisvinama %s. Jei vėl įjungsite DI paiešką, ji bus iš naujo atsisiųsta per „Wi-Fi“.</string>
+  <string name="morphe_settings_ai_search_delete_confirm">Ištrinti</string>
+  <string name="morphe_settings_ai_search_delete_keep">Paslaikyti</string>
+  <string name="morphe_settings_assistant_downloading">Ruošiam „Gemini“… %d%%</string>
+  <string name="morphe_settings_assistant_downloading_starting">Ruošiam „Gemini“…</string>
+  <string name="morphe_settings_assistant_looking">Ieškoma %1$s…</string>
+  <string name="morphe_settings_assistant_unavailable">Išmaniausiems atsakymai reikia telefono su „Gemini Nano“. Vietoj to naudojama paieška</string>
+  <string name="morphe_settings_assistant_unavailable_download">Šiame telefone nėra „Gemini Nano“. Atsisiųskite DI paiešką, kad rastumėte nustatymus pagal savo mintį, arba toliau naudokite žodminę paiešką</string>
+  <string name="morphe_settings_assistant_model_failed">Šiame telefone nepavyko paleisti DI paieškos. Užuot to, naudojama žodžių paieška</string>
+  <string name="morphe_settings_assistant_model_download">Atsisiųsti DI paiešką</string>
+  <string name="morphe_settings_assistant_model_download_title">Atsisiųsti DI paiešką?</string>
+  <string name="morphe_settings_assistant_model_download_message">DI paieška randa nustatymus pagal tai, ką turite omenyje, o ne tik pagal įvestus žodžius. Ji vieną kartą atsisiunčia %s ir veikia jūsų telefone, todėl tai, ką įvedate, niekada nepalieka įrenginio.</string>
+  <string name="morphe_settings_assistant_model_download_confirm">Atsisiųsti</string>
+  <string name="morphe_settings_assistant_model_cancel">Atšaukti atsisiuntimą</string>
+  <string name="morphe_settings_assistant_model_downloading">Atsisiunčiama DI paieška… %d%%</string>
+  <string name="morphe_settings_assistant_model_verifying">Tikrinamas atsisiuntimas…</string>
+  <string name="morphe_settings_assistant_model_loading">Paleidžiama DI paieška…</string>
+  <string name="morphe_settings_assistant_model_indexing">Ruošiama DI paieška… %d%%</string>
+  <string name="morphe_settings_assistant_model_download_failed">Atsisiuntimas nepavyko. Patikrinkite ryšį ir bandykite dar kartą.</string>
+  <string name="morphe_settings_assistant_model_no_space">Nepakankamai vietos. Atsisiuntimui reikia %s laisvos vietos.</string>
+  <string name="morphe_settings_assistant_no_match">Morphe dar toGeorgianto nepateikia</string>
+  <string name="morphe_settings_assistant_reason_match">Atitinka „%s“</string>
+  <string name="morphe_settings_assistant_linked_reason">Aukščiau paminėjo %1$s</string>
+  <string name="morphe_settings_assistant_more">Kitos nustatymai, kurie gali padėti</string>
+  <string name="morphe_settings_assistant_builtin_header">Savo %1$s nustatymuose</string>
+  <string name="morphe_settings_assistant_builtin_help">Bakstelėkite, kad atidarytumėte %1$s nustatymus, tada sekite nurodytą kelią.</string>
+  <string name="morphe_settings_assistant_builtin_open_cd">%1$s, atidarykite %2$s nustatymus</string>
 </resources>

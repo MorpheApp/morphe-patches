@@ -7,6 +7,7 @@ androidx-javascriptengine = "1.1.1"
 animalsniffer = "2.0.1"
 annotation = "1.11.0"
 collections4 = "4.6.0"
+concurrent-futures = "1.2.0"
 fastfilter = "1.0.5"
 gson = "2.15.0"
 guava = "33.8.0-jre"
@@ -17,6 +18,10 @@ junit-jupiter = "6.1.3"
 kotlinx-coroutines = "1.11.0"
 kxml2 = "2.3.0"
 libass-jni = "0.1.2"
+# AssistantLocalModel downloads the native library of this version. Update the URL and checksum
+# there with it. 0.20 and newer are built for Java 25 and do not compile with JDK 21.
+litertlm = "0.19.1"
+mlkit-genai-prompt = "1.0.0-beta5"
 morphe-patcher = "2.8.2"
 morphe-patches-library = "2.3.3"
 pngtastic = "1.8"
@@ -31,6 +36,7 @@ androidx-core = { module = "androidx.core:core", version.ref = "androidx-core" }
 androidx-javascriptengine = { module = "androidx.javascriptengine:javascriptengine", version.ref = "androidx-javascriptengine" }
 annotation = { module = "androidx.annotation:annotation", version.ref = "annotation" }
 collections4 = { module = "org.apache.commons:commons-collections4", version.ref = "collections4" }
+concurrent-futures = { module = "androidx.concurrent:concurrent-futures", version.ref = "concurrent-futures" }
 fastfilter = { module = "io.github.fastfilter.fastfilter_java:fastfilter", version.ref = "fastfilter" }
 gson = { module = "com.google.code.gson:gson", version.ref = "gson" }
 guava = { module = "com.google.guava:guava", version.ref = "guava" }
@@ -40,6 +46,8 @@ junit = { module = "junit:junit", version.ref = "junit" }
 junit-jupiter-engine = { module = "org.junit.jupiter:junit-jupiter-engine", version.ref = "junit-jupiter" }
 kxml2 = { module = "net.sf.kxml:kxml2", version.ref = "kxml2" }
 libass-jni = { module = "app.morphe:libass-jni", version.ref = "libass-jni" }
+litertlm-android = { module = "com.google.ai.edge.litertlm:litertlm-android", version.ref = "litertlm" }
+mlkit-genai-prompt = { module = "com.google.mlkit:genai-prompt", version.ref = "mlkit-genai-prompt" }
 kotlinx-coroutines-core = { module = "org.jetbrains.kotlinx:kotlinx-coroutines-core", version.ref = "kotlinx-coroutines" }
 morphe-patches-library = { module = "app.morphe:morphe-patches-library", version.ref = "morphe-patches-library" }
 morphe-extensions-library = { module = "app.morphe:morphe-extensions-library", version.ref = "morphe-patches-library" }

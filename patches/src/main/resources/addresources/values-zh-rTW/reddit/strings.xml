@@ -16,6 +16,10 @@
         <string name="summary_key">"First 'item' text
 Second \"item\" text"</string>
 
+    Optional <setting key>_ai_hint strings are only read by the AI settings search and are never
+    shown in the app. Use them to describe what a setting does, or the problem it fixes, in
+    everyday words that are not already in the title or summary.
+
 -->
 <resources>
   <!-- ad.hideAdsPatch -->
@@ -58,6 +62,10 @@ Second \"item\" text"</string>
   <string name="morphe_feed_auto_scroll_speed_entry_very_fast">很快</string>
   <string name="morphe_feed_auto_scroll_start">開始自動捲動</string>
   <string name="morphe_feed_auto_scroll_stop">停止自動捲動</string>
+  <!-- layout.snapscroll.snapFeedScrollPatch -->
+  <string name="morphe_snap_feed_scroll_title">快照動態快遞滾動</string>
+  <string name="morphe_snap_feed_scroll_summary_on">每次快速撥動都會滑動到下一個或上一個貼文的頂部。慢速拖曳則照常滾動</string>
+  <string name="morphe_snap_feed_scroll_summary_off">快速撥動可自由滾動動態</string>
   <!-- layout.avatars.highQualityAvatarsPatch -->
   <string name="morphe_high_quality_avatars_title">高品質頭像</string>
   <string name="morphe_high_quality_avatars_summary">以全解析度顯示使用者頭像</string>
@@ -165,6 +173,8 @@ Second \"item\" text"</string>
   <string name="morphe_glass_navigation_bar_color_entry_auto">自動</string>
   <string name="morphe_glass_navigation_bar_color_entry_light">淺色</string>
   <string name="morphe_glass_navigation_bar_color_entry_dark">深色</string>
+  <string name="morphe_glass_navigation_bar_grain_title">顆粒度</string>
+  <string name="morphe_glass_navigation_bar_grain_summary">在玻璃上添加細顆粒，類似於磨砂壓克力。同時可隱藏強模糊效果中的色彩分層</string>
   <string name="morphe_glass_navigation_bar_height_title">高度</string>
   <string name="morphe_glass_navigation_bar_height_summary">手機上導覽列的高度</string>
   <string name="morphe_glass_navigation_bar_label_beside_icon_title">標籤位於圖示旁</string>
@@ -184,6 +194,10 @@ Second \"item\" text"</string>
   <string name="morphe_glass_navigation_bar_preset_entry_material">Material 3</string>
   <string name="morphe_glass_navigation_bar_preset_entry_one_ui">One UI</string>
   <string name="morphe_glass_navigation_bar_preset_entry_color_os">ColorOS</string>
+  <string name="morphe_glass_navigation_bar_readability_title">可讀性</string>
+  <string name="morphe_glass_navigation_bar_readability_summary">在淺色磨砂玻璃背後將頁面變亮，在深色玻璃背後將頁面變暗，使圖標和標籤保持清晰</string>
+  <string name="morphe_glass_navigation_bar_refraction_title">折射</string>
+  <string name="morphe_glass_navigation_bar_refraction_summary">磨砂玻璃像透鏡一樣折射其邊緣後方的頁面</string>
   <string name="morphe_glass_navigation_bar_round_ends_title">圓角末端</string>
   <string name="morphe_glass_navigation_bar_round_ends_summary_on">末端完全呈圓形</string>
   <string name="morphe_glass_navigation_bar_round_ends_summary_off">末端具有圓角</string>
@@ -191,9 +205,14 @@ Second \"item\" text"</string>
   <string name="morphe_glass_navigation_bar_search_button_summary_on">搜尋是一個位於導覽列旁的圓形按鈕，或在平板電腦上位於側邊軌道下方。若要將其放入導覽列中，請在「編輯導覽列」中新增「搜尋」</string>
   <string name="morphe_glass_navigation_bar_search_button_summary_off">搜尋位於首頁頂端</string>
   <string name="morphe_glass_navigation_bar_search_button_label">搜尋</string>
+  <string name="morphe_glass_navigation_bar_shine_title">光澤</string>
+  <string name="morphe_glass_navigation_bar_shine_summary">光線捕捉玻璃邊緣，角落處較亮，頂部帶有柔和光芒</string>
   <string name="morphe_glass_navigation_bar_show_labels_title">顯示標籤</string>
   <string name="morphe_glass_navigation_bar_show_labels_summary_on">按鈕顯示其標籤</string>
   <string name="morphe_glass_navigation_bar_show_labels_summary_off">按鈕僅顯示圖標</string>
+  <string name="morphe_glass_navigation_bar_sliding_selection_title">滑動選取</string>
+  <string name="morphe_glass_navigation_bar_sliding_selection_summary_on">高亮效果滑動至選取的按鈕</string>
+  <string name="morphe_glass_navigation_bar_sliding_selection_summary_off">高亮效果直接移動至選取的按鈕，不進行滑動</string>
   <string name="morphe_glass_navigation_bar_strength_title">對比度</string>
   <string name="morphe_glass_navigation_bar_strength_entry_clear">清除</string>
   <string name="morphe_glass_navigation_bar_strength_entry_balanced">平衡</string>
@@ -280,6 +299,8 @@ Second \"item\" text"</string>
   <string name="morphe_navigation_bar_shortcut_morphe_editor">Morphe 設定</string>
   <string name="morphe_navigation_bar_shortcut_popular">熱門</string>
   <string name="morphe_navigation_bar_shortcut_popular_editor">r/熱門</string>
+  <string name="morphe_navigation_bar_shortcut_saved">已儲存</string>
+  <string name="morphe_navigation_bar_shortcut_saved_editor">已儲存的貼文</string>
   <string name="morphe_navigation_bar_shortcut_settings">設定</string>
   <string name="morphe_navigation_bar_shortcut_settings_editor">Reddit 設定</string>
   <string name="morphe_navigation_bar_tab_answers">答案</string>
@@ -294,7 +315,7 @@ Second \"item\" text"</string>
   <string name="morphe_navigation_bar_tabs_title">編輯導覽列</string>
   <string name="morphe_navigation_bar_tabs_dialog_summary_profile">拖曳以重新排序。「首頁」無法移除。移除「個人資料」後，它將以圖標形式顯示在頂端列中。變更將在重新啟動 Reddit 後生效。</string>
   <string name="morphe_navigation_bar_tabs_dialog_summary">拖曳以重新排序。「首頁」和「個人資料」無法移除。變更將在重新啟動 Reddit 後生效。</string>
-  <string name="morphe_navigation_bar_tabs_full">該工具列最多可容納 %d 個按鈕。請移除一個以新增另一個。</string>
+  <string name="morphe_navigation_bar_tabs_full">工具列最多可容納 %s 個按鈕。請移除一個以新增另一個。</string>
   <string name="morphe_navigation_bar_tabs_removed">移除</string>
   <string name="morphe_subreddit_create_button_title">社群中的建立按鈕</string>
   <string name="morphe_subreddit_create_button_summary">當導覽列中移除「建立」時，在社群中顯示「建立貼文」按鈕</string>
@@ -416,6 +437,8 @@ Second \"item\" text"</string>
   <!-- layout.statusbar.seeThroughStatusBarPatch -->
   <string name="morphe_see_through_status_bar_title">透明狀態列</string>
   <string name="morphe_see_through_status_bar_summary">首頁動態饋送在狀態列下方向上捲動並漸層淡出。僅限手機版面配置</string>
+  <string name="morphe_see_through_status_bar_fade_title">狀態列漸層</string>
+  <string name="morphe_see_through_status_bar_fade_summary">在狀態列下方的動態消息頂端加上陰影，使時鐘和圖示保持清晰可讀。關閉此選項可獲得完全透明的狀態列</string>
   <!-- layout.subredditdialog.removeSubRedditDialogPatch -->
   <string name="morphe_remove_mature_post_dialog_title">移除成人內容貼文對話框</string>
   <string name="morphe_remove_mature_post_dialog_summary">在開啟 18+ 貼文時自動接受成人內容警告。需要在 Reddit 設定中啟用成人內容</string>
@@ -638,4 +661,6 @@ Second \"item\" text"</string>
   <string name="morphe_share_post_content_preparing">正在準備分享……</string>
   <!-- Shared Reddit strings -->
   <string name="morphe_filters_saved">重新整理動態以套用變更</string>
+  <!-- misc.assistant.settingsAssistantPatch -->
+  <string name="morphe_reddit_builtin_notifications_title">通知</string>
 </resources>

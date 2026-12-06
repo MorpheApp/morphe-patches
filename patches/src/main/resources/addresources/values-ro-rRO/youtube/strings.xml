@@ -16,6 +16,10 @@
         <string name="summary_key">"First 'item' text
 Second \"item\" text"</string>
 
+    Optional <setting key>_ai_hint strings are only read by the AI settings search and are never
+    shown in the app. Use them to describe what a setting does, or the problem it fixes, in
+    everyday words that are not already in the title or summary.
+
 -->
 <resources>
   <!-- ad.hideAdsPatch -->
@@ -40,6 +44,7 @@ Second \"item\" text"</string>
   <string name="morphe_ask_summarize_unavailable">Ask nu este disponibil pentru contul sau țara ta curentă</string>
   <!-- interaction.autoplay.autoplayControlPatch -->
   <string name="morphe_autoplay_control_title">Control redare automată</string>
+  <string name="morphe_autoplay_control_ai_hint">Oprește pornirea automată a următorului videoclip după finalizarea unuia</string>
   <string name="morphe_autoplay_control_summary">Adaugă un buton de redare și o regulă pentru următorul videoclip. Playlist-urile și cozile continuă, un Mix se oprește după un număr de videoclipuri, un videoclip sugerat nu se redă niciodată. Apasă butonul pentru următorul mod, apasă și menține pentru listă</string>
   <string name="morphe_autoplay_mix_length">Mix: %s videoclipuri</string>
   <string name="morphe_autoplay_mix_no_limit">Mix: fără limită</string>
@@ -266,6 +271,7 @@ Folder de export: %s"</string>
   <!-- interaction.onthego.onTheGoPatch -->
   <!-- 'On-the-go' should be translated using the same localized wording YouTube displays for the menu item. -->
   <string name="morphe_on_the_go_title">Activați Morphe în mișcare</string>
+  <string name="morphe_on_the_go_ai_hint">Adaugă o scurtătură On-the-go în meniul playerului pentru modul audio și controale personalizate</string>
   <!-- 'On-the-go' should be translated using the same localized wording YouTube displays for the menu item. -->
   <string name="morphe_on_the_go_summary">Flyout-ul de redare „În deplasare” deschide controalele personalizate ale playerului Morphe</string>
   <string name="morphe_on_the_go_audio_mode">Trecere la modul audio</string>
@@ -415,6 +421,7 @@ Info: S-ar putea să nu funcționeze pe transmisiuni live"</string>
   <string name="morphe_hide_seekbar_thumbnail_summary">Ascunde bara de progres a vizionării afișată pe miniaturile videoclipurilor pe care le-ați urmărit deja</string>
   <!-- interaction.seekbar.liveStreamDVRPatch -->
   <string name="morphe_live_stream_dvr_title">Activează DVR pentru transmisiunile live</string>
+  <string name="morphe_live_stream_dvr_ai_hint">Rewindați și navigați înapoi în transmisiunile live chiar și atunci când DVR este dezactivat</string>
   <string name="morphe_live_stream_dvr_summary">Permite derularea în toate transmisiunile live, chiar și în cele care o restricționează în mod normal</string>
   <!-- interaction.seekbar.seekbarThumbnailPreviewPatch -->
   <string name="morphe_expand_live_stream_dvr_duration_title">Extinde durata DVR pentru transmisiunile live</string>
@@ -684,7 +691,8 @@ Trebuie furnizate „Cookie-uri pentru subtitrări”"</string>
   <string name="morphe_community_captions_title">Activează subtitrările comunității</string>
   <string name="morphe_community_captions_summary">Trimite ID-ul actual al videoclipului YouTube către NekoCap pentru a găsi subtitrări publice. Conținutul subtitrărilor este preluat doar atunci când alegeți o pistă.</string>
   <string name="morphe_community_captions_provider">NekoCap</string>
-  <string name="morphe_community_captions_track">%1$s · %2$s\n%3$s · %4$d de like-uri</string>
+  <string name="morphe_community_captions_track">"%1$s · %2$s
+%3$s · %4$s aprecieri"</string>
   <string name="morphe_community_captions_unknown_author">Traducător necunoscut</string>
   <string name="morphe_community_captions_verified">Verificat</string>
   <string name="morphe_community_captions_unverified">Neverificat</string>
@@ -833,6 +841,7 @@ Funcția de descoperire trimite ID-ul videoclipului, nu cookie-urile YouTube sau
 
 O transcriere trebuie să fie disponibilă. Formatele SRT și WebVTT utilizează marcajele temporale disponibile; fișierele exportate nu reproduc toate efectele vizuale ale editorului."</string>
   <string name="morphe_copy_transcript_title">Copiază transcrierea</string>
+  <string name="morphe_copy_transcript_ai_hint">Copiază textul complet al a tot ceea ce s-a spus în videoclip</string>
   <string name="morphe_copy_transcript_summary">Adaugă un buton în panoul de transcriere care copiază transcrierea în limba în care se deschide panoul. Apasă lung butonul pentru a schimba opțiunile și limba unei singure copii</string>
   <string name="morphe_copy_transcript_copied">Transcriere copiată în clipboard</string>
   <string name="morphe_copy_transcript_empty">Nicio transcriere disponibilă</string>
@@ -861,34 +870,22 @@ O transcriere trebuie să fie disponibilă. Formatele SRT și WebVTT utilizează
   <string name="morphe_caption_show_recent_languages_title">Afișează limbile de subtitrare selectate recent</string>
   <string name="morphe_caption_show_recent_languages_summary">Afișează până la cinci limbi selectate manual după favorite în meniul de traducere automată</string>
   <string name="morphe_caption_language_order_title">Limbi preferate</string>
+  <string name="morphe_caption_language_order_ai_hint">Subtitrările apar în limba greșită</string>
   <string name="morphe_caption_language_order_empty">YouTube alege limba</string>
   <string name="morphe_caption_favorites_title">Limbi favorite</string>
   <string name="morphe_caption_favorites_empty">Nu există limbi favorite</string>
-  <string name="morphe_caption_language_add">Adaugă limbă</string>
-  <string name="morphe_caption_language_up">Mută sus</string>
-  <string name="morphe_caption_language_down">Mută jos</string>
-  <string name="morphe_caption_language_remove">Elimină</string>
   <string name="morphe_caption_language_separator">", "</string>
   <string name="morphe_caption_translation_menu_title">Meniu traducere automată</string>
   <string name="morphe_caption_translation_menu_summary">Favorite, limbile recente și limbile suplimentare</string>
-  <string name="morphe_caption_translation_menu_options">Opțiuni meniu</string>
   <string name="morphe_caption_translation_menu_recent">Afișează limbile recente</string>
   <string name="morphe_caption_translation_menu_additional">Afișează mai multe limbi</string>
-  <string name="morphe_caption_favorites_add">Adaugă la favorite</string>
   <string name="morphe_caption_language_search">Caută limbi</string>
   <string name="morphe_caption_language_app">Limbă aplicație</string>
   <string name="morphe_caption_language_selected">Limbi selectate</string>
   <string name="morphe_caption_language_no_matches">Nu există limbi corespunzătoare</string>
-  <string name="morphe_caption_language_drag">Trage pentru a reordona %s</string>
-  <string name="morphe_caption_language_action">%1$s: %2$s</string>
   <string name="morphe_caption_language_priority_hint">Este utilizată prima limbă disponibilă.</string>
   <string name="morphe_caption_language_available">Limbi disponibile</string>
-  <string name="morphe_caption_language_limit">Până la %d de limbi. Ștergeți una pentru a adăuga alta.</string>
-  <string name="morphe_caption_language_modes">Moduri de limbă</string>
-  <string name="morphe_caption_language_priority_row">Prioritate %1$d, %2$s</string>
-  <string name="morphe_caption_language_unsaved_title">Modificări nesalvate</string>
-  <string name="morphe_caption_language_unsaved_message">Să te întorci fără a salva preferințele de limbă?</string>
-  <string name="morphe_caption_language_discard">Ignoră modificările</string>
+  <string name="morphe_caption_language_limit">Până la %s limbi. Elimină una pentru a adăuga alta.</string>
   <string name="morphe_caption_menu_favorites_summary">Favorite: %s</string>
   <string name="morphe_caption_menu_recent_enabled">Limbi recente activate</string>
   <string name="morphe_caption_menu_additional_enabled">Mai multe limbi activate</string>
@@ -900,8 +897,8 @@ O transcriere trebuie să fie disponibilă. Formatele SRT și WebVTT utilizează
   <string name="morphe_secondary_caption_language_title">Limbă secundară</string>
   <string name="morphe_secondary_caption_language_summary">După alegerea unei limbi, activați subtitrările bilingve în meniul de Subtitrări al playerului. Pistele încărcate își păstrează sincronizarea și stilurile. Dacă un serviciu extern traduce subtitrările, aplicația trimite textul subtitrărilor către acel serviciu.</string>
   <string name="morphe_stable_caption_blocks_title">Blocuri de subtitrări stabile</string>
+  <string name="morphe_stable_caption_blocks_ai_hint">Gruparea subtitrărilor generate automat în propoziții complete, în loc de afișarea intermitentă cuvânt cu cuvânt</string>
   <string name="morphe_stable_caption_blocks_summary">Afișarea subtitrărilor automate ca blocuri complete</string>
-  <string name="morphe_caption_secondary_picker_hint">Alegeți a doua limbă de subtitrare. În timpul redării, deschideți meniul de Subtitrări al playerului și activați subtitrările bilingve.</string>
   <string name="morphe_caption_secondary_status_preparing">Se pregătesc cele de-a doua subtitrări…</string>
   <string name="morphe_caption_secondary_status_unavailable">A doua setă de subtitrări nu este disponibilă</string>
   <string name="morphe_caption_secondary_status_retry">Traducerea celei de-a doua subtitrări este temporar indisponibilă</string>
@@ -943,6 +940,7 @@ Videoclipurile sunt solicitate printr-un prefix scurt al ID-ului video cu hash, 
   <string name="morphe_dearrow_thumbnail_options_entry_2">Săgeată &amp; Miniaturi originale</string>
   <string name="morphe_dearrow_thumbnail_options_entry_3">DeArrow &amp; Capturi statice</string>
   <string name="morphe_dearrow_thumbnail_options_entry_4">Capturi statice</string>
+  <string name="morphe_dearrow_thumbnail_home_ai_hint">Înlocuiește miniaturile clickbait cu un cadru din videoclip</string>
   <string name="morphe_dearrow_thumbnail_stills_about_title">Capturi video statice</string>
   <string name="morphe_dearrow_thumbnail_stills_about_summary">Capturile statice sunt preluate de la începutul/mijlocul/sfârșitul fiecărui videoclip. Aceste imagini sunt integrate în YouTube și nu se folosește nicio API externă</string>
   <string name="morphe_dearrow_thumbnail_stills_time_title">Extrage cadrul video din</string>
@@ -950,8 +948,10 @@ Videoclipurile sunt solicitate printr-un prefix scurt al ID-ului video cu hash, 
   <string name="morphe_dearrow_thumbnail_stills_time_entry_2">Mijloc</string>
   <string name="morphe_dearrow_thumbnail_stills_time_entry_3">Sfârșit</string>
   <string name="morphe_dearrow_thumbnails_title">Miniaturi DeArrow</string>
+  <string name="morphe_dearrow_thumbnails_ai_hint">Înlocuiește miniaturile video clickbait cu alegeri ale comunității sau cadre video statice</string>
   <!-- "DeArrow" must be kept untranslated. -->
   <string name="morphe_dearrow_titles_title">Titluri DeArrow</string>
+  <string name="morphe_dearrow_titles_ai_hint">Înlocuiește titlurile video clickbait cu unele precise, furnizate de comunitate</string>
   <!-- 'Home' should be translated using the same localized wording YouTube displays for the tab. -->
   <string name="morphe_dearrow_titles_home_title">Fila \"Acasă\"</string>
   <string name="morphe_dearrow_titles_icon_title">Afișează pictograma DeArrow</string>
@@ -1050,6 +1050,7 @@ Modificările includ:
   <string name="morphe_queue_type_entry_4">Coadă Morphe client</string>
   <!-- layout.formfactor.changeFormFactorPatch -->
   <string name="morphe_change_form_factor_title">Aspect dispozitiv</string>
+  <string name="morphe_change_form_factor_ai_hint">Face aplicația să arate ca versiunea pentru tabletă, TV sau mașină</string>
   <string name="morphe_change_form_factor_entry_1">Implicit</string>
   <string name="morphe_change_form_factor_entry_2">Telefon</string>
   <string name="morphe_change_form_factor_entry_4">Automobil</string>
@@ -1077,10 +1078,12 @@ Aspect pentru automotive
   <string name="morphe_change_form_factor_car_display_hide_navigation_bar_delay_summary">Cât timp rămâne bara de navigare după ce a fost afișată sau atinsă</string>
   <!-- layout.hide.ambientmode.ambientModePatch -->
   <string name="morphe_ambient_mode_screen_title">Mod Ambient</string>
+  <string name="morphe_ambient_mode_screen_ai_hint">Setări pentru strălucirea colorată din jurul playerului video și comportamentul luminozității</string>
   <string name="morphe_ambient_mode_screen_summary">Gestionați vizibilitatea modului Ambient și restricțiile de alimentare</string>
   <string name="morphe_bypass_ambient_mode_restrictions_title">Ignoră restricțiile Modului Ambient</string>
   <string name="morphe_bypass_ambient_mode_restrictions_summary">Permite modului Ambient să rămână activ în modul de economisire a bateriei</string>
   <string name="morphe_disable_ambient_mode_title">Dezactivează modul ambient</string>
+  <string name="morphe_disable_ambient_mode_ai_hint">Strălucirea culorilor video din jurul playerului în modul întunecat</string>
   <string name="morphe_disable_fullscreen_ambient_mode_title">Dezactivați modul Ambient în ecran complet</string>
   <string name="morphe_enhanced_ambient_mode_title">Mod Ambient îmbunătățit</string>
   <string name="morphe_enhanced_ambient_mode_summary">Iluminează întreaga pagină de vizionare și barele negre cu videoclipul, în locul modului Ambient</string>
@@ -1096,6 +1099,8 @@ Aspect pentru automotive
   <string name="morphe_enhanced_ambient_mode_smoothing_summary">Timpul necesar pentru ca lumina să urmărească videoclipul. Cu valoarea 0, aceasta îl urmărește îndeaproape</string>
   <string name="morphe_enhanced_ambient_mode_strength_title">Intensitatea luminii</string>
   <string name="morphe_enhanced_ambient_mode_strength_summary">Cât de intensă este lumina pe pagina ceasului și pe barele negre</string>
+  <string name="morphe_shorts_ambient_mode_title">Modul ambient pentru Shorts</string>
+  <string name="morphe_shorts_ambient_mode_summary">Umple zonele întunecate din jurul Shorts cu o strălucire soft în culorile videoclipului</string>
   <!-- layout.hide.autoplaypreview.hideAutoplayPreviewPatch -->
   <string name="morphe_hide_autoplay_preview_title">Ascunde previzualizarea autoplay</string>
   <string name="morphe_hide_autoplay_preview_summary">Ascunde previzualizarea videoclipului următor în modul ecran complet înainte de începerea redării automate</string>
@@ -1124,16 +1129,20 @@ Setări → Redare (sau Redare automată) → Redare automată următorul videoc
   <string name="morphe_hide_ask_gemini_button_summary">Ascunde butonul „Ask Gemini” din partea de jos a panoului „Întreabă despre acest videoclip”</string>
   <string name="morphe_hide_auto_generated_chapters_title">Ascunde capitolele generate automat</string>
   <string name="morphe_hide_channel_bar_title">Ascunde bara de canal</string>
+  <string name="morphe_hide_channel_bar_ai_hint">Elimină avatarul creatorului, numele și rândul de abonare de sub playerul video</string>
   <string name="morphe_hide_channel_buttons_title">Ascunde butoanele canalului</string>
   <string name="morphe_hide_channel_buttons_summary">Ascunde butoane precum Abonare, Vezi canalul, Comunitate și YouTube Music din profilurile canalelor din rezultatele căutării</string>
   <string name="morphe_hide_channel_watermark_title">Ascunde filigranul canalului</string>
   <string name="morphe_hide_chapters_button_title">Ascunde butonul Capitole</string>
   <string name="morphe_hide_community_posts_title">Ascunde postările comunității</string>
+  <string name="morphe_hide_community_posts_screen_summary">Alege unde să ascunzi postările comunității</string>
   <string name="morphe_hide_compact_banner_title">Ascunde bannere compacte</string>
   <string name="morphe_hide_compact_banner_summary">Ascunde bannerele compacte și spațierea dintre unele componente</string>
   <string name="morphe_hide_crowdfunding_box_title">Ascunderea casetei de tip crowdfunding</string>
   <string name="morphe_hide_emergency_box_title">Ascunde casetele de urgență</string>
+  <string name="morphe_hide_emergency_box_ai_hint">Elimină bannerele de resurse de urgență și liniile telefoniche pentru crize de deasupra căutării sau a videoclipurilor</string>
   <string name="morphe_hide_expandable_card_title">Carduri extensibile sub videoclipuri</string>
+  <string name="morphe_hide_expandable_card_ai_hint">Elimină sau restrânge cardurile de subiect, produs și informații de sub player</string>
   <string name="morphe_hide_expandable_card_entry_1">Afișează tot</string>
   <string name="morphe_hide_expandable_card_entry_2">Ascunde doar cardul de rezumat</string>
   <string name="morphe_hide_expandable_card_entry_3">Ascunde tot</string>
@@ -1152,6 +1161,7 @@ Setări → Redare (sau Redare automată) → Redare automată următorul videoc
   <string name="morphe_hide_image_shelf_summary">Ascunde rafturile de imagini în rezultatele căutării</string>
   <string name="morphe_hide_in_this_video_button_title">Ascunde butonul \"În acest videoclip\"</string>
   <string name="morphe_hide_info_panels_title">Ascunde panourile cu informații</string>
+  <string name="morphe_hide_info_panels_ai_hint">Elimină casetele de verificare a faptelor, Wikipedia și cele de context afișate sub videoclipuri</string>
   <string name="morphe_hide_info_panels_summary">Ascunde panourile informaționale, cum ar fi informațiile medicale</string>
   <!-- 'Invite others to message' should be translated using the same localized wording YouTube displays
           for the card in the Messages section at the top of the Notifications tab. -->
@@ -1189,6 +1199,7 @@ Setări → Redare (sau Redare automată) → Redare automată următorul videoc
   <string name="morphe_hide_show_more_button_title">Ascunderea butonului „Afișează mai multe”</string>
   <string name="morphe_hide_show_more_button_summary">Ascunde butonul de extindere de sub videoclipuri în rezultatele căutării</string>
   <string name="morphe_hide_subscribed_channels_bar_title">Ascunde bara cu canale abonate</string>
+  <string name="morphe_hide_subscribed_channels_bar_ai_hint">Elimină rândul orizontal de avatare ale canalelor de la partea superioară a secțiunii Abonari</string>
   <string name="morphe_hide_subscribed_channels_bar_names_title">Ascunde numele canalelor abonate</string>
   <string name="morphe_hide_subscribed_channels_bar_names_summary">Ascunde numele canalelor din bara de canale abonate</string>
   <string name="morphe_hide_subscribers_community_guidelines_title">Ascunde ghidurile comunității abonaților</string>
@@ -1314,6 +1325,7 @@ Setări → Redare (sau Redare automată) → Redare automată următorul videoc
   <string name="morphe_hide_featured_videos_section_title">Ascunde secțiunea Videoclipuri recomandate</string>
   <string name="morphe_hide_hashtag_section_title">Ascunde secțiunea Hashtag</string>
   <string name="morphe_hide_how_this_was_made_section_title">Ascunde secțiunea \'Cum a fost realizat\'</string>
+  <string name="morphe_hide_how_this_was_made_section_ai_hint">Elimină divulgarea conținutului AI alterat sau sintetic din descriere</string>
   <string name="morphe_hide_hype_points_title">Ascunde Puncte Hype</string>
   <string name="morphe_hide_info_cards_section_title">Ascunde secțiunea Carduri info</string>
   <string name="morphe_hide_key_concepts_section_title">Ascunde secțiunea „Concepte cheie”</string>
@@ -1326,6 +1338,7 @@ Setări → Redare (sau Redare automată) → Redare automată următorul videoc
   <string name="morphe_hide_filter_bar_screen_summary">Alegeți unde să ascundeți bara de filtre cu derulare</string>
   <string name="morphe_hide_filter_bar_in_comments_title">Ascunde în comentarii</string>
   <string name="morphe_hide_filter_bar_in_feed_title">Ascunde în feeduri</string>
+  <string name="morphe_hide_filter_bar_in_feed_ai_hint">Rândul de cipuri de subiect din partea superioară a paginii Home, cum ar fi Toate, Muzică și Gaming</string>
   <string name="morphe_hide_filter_bar_in_related_videos_title">Ascunde în videoclipurile asociate</string>
   <string name="morphe_hide_keyword_content_screen_title">Filtru de cuvinte-cheie</string>
   <string name="morphe_hide_keyword_content_screen_summary">Alege cuvinte sau expresii specifice pentru a ascunde videoclipuri în fluxuri și căutare</string>
@@ -1364,6 +1377,7 @@ Cuvintele cheie pot fi orice text afișat în titlurile videoclipurilor. Cuvânt
   <string name="morphe_hide_watched_videos_title">Ascunde videoclipurile vizionate</string>
   <string name="morphe_hide_watched_videos_summary">Ascunde videoclipurile al căror progres de vizionare atinge procentul selectat</string>
   <string name="morphe_watched_video_percentage_title">Procent vizionat</string>
+  <string name="morphe_watched_video_percentage_ai_hint">Cât de mult din videoclip ai vizualizat, afișat ca o bară pe miniatură</string>
   <string name="morphe_watched_video_percentage_summary">Progresul minim de vizionare pentru ca un videoclip să fie considerat vizionat</string>
   <string name="morphe_unwatched_videos_button_title">Afișează comutatorul din bara de instrumente</string>
   <string name="morphe_unwatched_videos_button_summary">Comută între toate videoclipurile și videoclipurile nevizionate din bara de instrumente</string>
@@ -1389,6 +1403,7 @@ Limitări:
 • Live stream-urile, Shorts, playlist-urile și mix-urile nu sunt ascunse
 • Videoclipurile cu durată necunoscută nu sunt ascunse"</string>
   <string name="morphe_hide_videos_by_duration_home_title">Ascunde videoclipurile de acasă după durată</string>
+  <string name="morphe_hide_videos_by_duration_home_ai_hint">Ascunde videoclipurile scurte sau foarte lungi din feed</string>
   <string name="morphe_hide_videos_by_duration_maximum_title">Durată maximă (minute)</string>
   <string name="morphe_hide_videos_by_duration_maximum_summary">Videoclipurile mai lungi decât aceasta sunt ascunse. 0 = fără maxim</string>
   <string name="morphe_hide_videos_by_duration_minimum_title">Durată minimă (minute)</string>
@@ -1440,6 +1455,7 @@ Limitări:
   <string name="morphe_post_buttons_layout_entry_2">Forțat</string>
   <!-- layout.hide.infocards.hideInfoCardsPatch -->
   <string name="morphe_hide_info_cards_title">Ascunde cardurile cu informații</string>
+  <string name="morphe_hide_info_cards_ai_hint">Elimină bannerele popup cu pictograma i și linkurile sugerate din colțul videoclipului</string>
   <!-- layout.hide.player.flyoutmenu.hidePlayerFlyoutMenuComponentsPatch -->
   <!-- 'Lock screen' should be translated using the same localized wording YouTube displays for the menu item. -->
   <string name="morphe_hide_player_flyout_lock_screen_title">Ascunde meniul \'Ecran de blocare\'</string>
@@ -1482,6 +1498,7 @@ Pentru a afișa meniul 'Audio Track', schimbați 'Spoof video streams' în orice
   <string name="morphe_hide_player_flyout_watch_in_vr_title">Ascunde meniul \'Vizualizare în VR\'</string>
   <!-- layout.hide.player.popup.disablePlayerPopupPanelsPatch -->
   <string name="morphe_disable_player_popup_panels_title"> Dezactivați panourile pop-up ale jucătorului</string>
+  <string name="morphe_disable_player_popup_panels_ai_hint">Oprește deschiderea automată a descrierii, comentariilor sau capitolelor atunci când începe un videoclip</string>
   <string name="morphe_disable_player_popup_panels_summary">Dezactivează deschiderea automată a panelurilor de listă de redare și chat live</string>
   <!-- layout.hide.relatedvideooverlay.hideRelatedVideoOverlayPatch -->
   <string name="morphe_hide_player_related_videos_overlay_title">Ascunde suprapunerea „Mai multe videoclipuri”</string>
@@ -1490,6 +1507,7 @@ Pentru a afișa meniul 'Audio Track', schimbați 'Spoof video streams' în orice
   <string name="morphe_hide_player_related_videos_title">Ascunde videoclipurile similare</string>
   <!-- layout.hide.rollingnumber.disableRollingNumberAnimationPatch -->
   <string name="morphe_disable_rolling_number_animations_title">Dezactivează animațiile cu numere de rulare</string>
+  <string name="morphe_disable_rolling_number_animations_ai_hint">Animația de rotire a numărătorului atunci când numărul de like-uri sau de vizualizări se modifică</string>
   <string name="morphe_disable_rolling_number_animations_summary">Oprește animația de numărare pentru aprecieri și vizualizări</string>
   <!-- layout.hide.shorts.hideShortsComponentsPatch -->
   <string name="morphe_disable_shorts_double_tap_to_like_title">Dezactivează dubla atingere pentru a aprecia</string>
@@ -1500,6 +1518,7 @@ Pentru a afișa meniul 'Audio Track', schimbați 'Spoof video streams' în orice
   <string name="morphe_hide_shorts_category_title">Ascunde Shorts</string>
   <string name="morphe_hide_shorts_effect_button_title">Ascunde butonul Efect</string>
   <string name="morphe_hide_shorts_full_video_link_label_title">Ascunde eticheta linkului video</string>
+  <string name="morphe_hide_shorts_full_video_link_label_ai_hint">Elimină butonul cu clipul lung asociat de deasupra titlului Shorts</string>
   <string name="morphe_hide_shorts_gesture_hints_title">Ascunde indiciile pentru gesturi</string>
   <string name="morphe_hide_shorts_green_screen_button_title">Ascunde butonul \'Ecran verde\'</string>
   <string name="morphe_hide_shorts_hashtag_button_title">Ascunde butonul hashtag</string>
@@ -1590,6 +1609,7 @@ Pentru a afișa meniul 'Audio Track', schimbați 'Spoof video streams' în orice
   <string name="morphe_miniplayer_swipe_up_expand_title">Extindere prin glisare în sus</string>
   <string name="morphe_miniplayer_swipe_up_expand_summary">Glisarea miniplayerului în sus extinde playerul, în loc să mute miniplayerul în partea superioară a ecranului</string>
   <string name="morphe_miniplayer_type_title">Tip minijucător</string>
+  <string name="morphe_miniplayer_type_ai_hint">Playerul video plutitor mic care apare atunci când părăsești sau derulezi departe de un videoclip</string>
   <string name="morphe_miniplayer_type_entry_0">Dezactivat</string>
   <string name="morphe_miniplayer_type_entry_1">Implicit</string>
   <string name="morphe_miniplayer_type_entry_2">Minimal</string>
@@ -1608,6 +1628,7 @@ Pentru a afișa meniul 'Audio Track', schimbați 'Spoof video streams' în orice
   <string name="morphe_override_youtube_music_buttons_summary">Deschide aplicația preferată de muzică în locul aplicației standard YouTube Music</string>
   <!-- layout.niconicocomments.niconicoCommentsPatch -->
   <string name="morphe_niconico_comments_screen_title">Comentarii Niconico</string>
+  <string name="morphe_niconico_comments_screen_ai_hint">Afișați mesaje de chat derulante tip danmaku sau bullet care „zboară” peste video</string>
   <string name="morphe_niconico_comments_screen_summary">Afișează chat-ul live și redarea chat-ului sub formă de comentarii care defilează pe ecranul videoclipului</string>
   <string name="morphe_niconico_comments_summary">Afișează un buton de suprapunere în playerul video. Apasă pentru a afișa sau ascunde comentariile, apasă și menține pentru setări rapide</string>
   <string name="morphe_niconico_comments_display_area_title">Zona de afișare</string>
@@ -1657,6 +1678,7 @@ Pentru a afișa meniul 'Audio Track', schimbați 'Spoof video streams' în orice
   <string name="morphe_restore_original_titles_loading">Se încarcă titlul…</string>
   <!-- layout.playbackinfeeds.playbackInFeedsPatch -->
   <string name="morphe_playback_in_feeds_title">Redare în fluxuri</string>
+  <string name="morphe_playback_in_feeds_ai_hint">Videoclipurile din feed încep să se redeze singure în timp ce derulezi</string>
   <string name="morphe_playback_in_feeds_entry_always_on">Mereu activat</string>
   <string name="morphe_playback_in_feeds_entry_wifi_only">Doar Wi-Fi</string>
   <string name="morphe_playback_in_feeds_entry_off">Oprit</string>
@@ -1669,6 +1691,7 @@ Pentru a afișa meniul 'Audio Track', schimbați 'Spoof video streams' în orice
   <string name="morphe_disable_fullscreen_gestures_title">Gesturi ecran complet</string>
   <string name="morphe_disable_fullscreen_gestures_summary">Gesturi pentru player în modul ecran complet</string>
   <string name="morphe_disable_fullscreen_pulled_up_gesture_title">Dezactivează gestul de glisare în sus în modul portret</string>
+  <string name="morphe_disable_fullscreen_pulled_up_gesture_ai_hint">Glisarea în sus în ecran complet deschide o listă cu alte videoclipuri</string>
   <string name="morphe_disable_fullscreen_sliding_down_gesture_title">Dezactivează gestul de glisare în jos în modul portret</string>
   <string name="morphe_disable_fullscreen_zoom_gesture_title">Dezactivează gestul de zoom prin ciupire</string>
   <string name="morphe_restore_pinch_to_zoom_title">Restabiliți pinch-to-zoom</string>
@@ -1689,6 +1712,7 @@ Pentru a afișa meniul 'Audio Track', schimbați 'Spoof video streams' în orice
   <string name="morphe_fullscreen_video_alignment_button_title">Afișați butonul de aliniere video</string>
   <string name="morphe_fullscreen_video_alignment_button_summary">Apasă pentru a alterna între Sus, Centru și Jos în modul pe ecran complet</string>
   <string name="morphe_fullscreen_video_scale_title">Scală video pe ecran complet</string>
+  <string name="morphe_fullscreen_video_scale_ai_hint">Faceți zoom sau decupați pentru a elimina barele negre și a umple tot ecranul</string>
   <string name="morphe_fullscreen_video_scale_entry_default">Implicit</string>
   <string name="morphe_fullscreen_video_scale_entry_stretch">Întindere (umple ecranul)</string>
   <string name="morphe_fullscreen_video_scale_entry_zoom">Zoom (decupare pentru umplere)</string>
@@ -1698,6 +1722,7 @@ Pentru a afișa meniul 'Audio Track', schimbați 'Spoof video streams' în orice
   <string name="morphe_fullscreen_video_scale_button_fullscreen_only_summary">Ascunde butonul pentru scalarea videoclipului din playerul portret</string>
   <!-- layout.player.fullscreen.openVideosFullscreenPatch -->
   <string name="morphe_open_videos_fullscreen_title">Deschide videoclipurile în modul ecran complet</string>
+  <string name="morphe_open_videos_fullscreen_ai_hint">Începe fiecare videoclip în fullscreen peisaj</string>
   <string name="morphe_open_videos_fullscreen_entry_1">Dezactivat</string>
   <string name="morphe_open_videos_fullscreen_entry_3">Peisaj</string>
   <!-- layout.player.icons.playerIconStylePatch -->
@@ -1759,6 +1784,7 @@ Pentru a afișa meniul 'Audio Track', schimbați 'Spoof video streams' în orice
   <string name="morphe_shorts_icon_style_title">Stilul pictogramei Shorts</string>
   <!-- layout.shortsincognito.enableShortsIncognitoScrollingPatch -->
   <string name="morphe_enable_shorts_incognito_scrolling_title">Activarea derulării în mod incognito</string>
+  <string name="morphe_enable_shorts_incognito_scrolling_ai_hint">Urmărește Shorts fără a le adăuga în istoricul de vizionare</string>
   <string name="morphe_enable_shorts_incognito_scrolling_summary">Afișează Shorts recomandate în modul incognito, fără a utiliza istoricul de vizionare</string>
   <!-- layout.shortsnoresume.disableShortsResumingOnStartupPatch -->
   <string name="morphe_disable_shorts_resuming_on_startup_title">Dezactivează reluarea la pornire</string>
@@ -1769,6 +1795,7 @@ Pentru a afișa meniul 'Audio Track', schimbați 'Spoof video streams' în orice
   <string name="morphe_shorts_player_type_shorts">Player Shorts</string>
   <!-- layout.snackbar.snackbarPatch -->
   <string name="morphe_snackbar_screen_title">Snackbar</string>
+  <string name="morphe_snackbar_screen_ai_hint">Personalizează sau elimină bannerele mici de notificare care apar în partea de jos a ecranului</string>
   <string name="morphe_snackbar_screen_summary">Ascunde snackbar-urile sau schimbă-le culorile și forma</string>
   <string name="morphe_custom_snackbar_color_dark_title">Culoare de fundal temă întunecată</string>
   <string name="morphe_custom_snackbar_color_dark_summary">Culoarea de fundal a snackbar-urilor în tema întunecată. Textul este negru sau alb, în funcție de ceea ce este mai ușor de citit</string>
@@ -1780,6 +1807,7 @@ Pentru a afișa meniul 'Audio Track', schimbați 'Spoof video streams' în orice
   <string name="morphe_custom_snackbar_theme_title">Snackbar personalizat</string>
   <string name="morphe_custom_snackbar_theme_summary">Snackbar-urile utilizează culorile și raza colțurilor de mai jos în locul culorilor temei opuse</string>
   <string name="morphe_hide_snackbar_title">Ascunde bara de notificare</string>
+  <string name="morphe_hide_snackbar_ai_hint">Bara mică de mesaje care apare în partea de jos, cum ar fi \"Salvat laul mai târziu\"</string>
   <!-- layout.startpage.changeStartPagePatch -->
   <string name="morphe_change_start_page_entry_all_subscriptions">Toate abonamentele</string>
   <string name="morphe_change_start_page_entry_browse">Navigare canale</string>
@@ -1801,6 +1829,7 @@ Pentru a afișa meniul 'Audio Track', schimbați 'Spoof video streams' în orice
   <string name="morphe_fix_status_bar_layout_title">Corectează bara de stare pentru a nu acoperi barele superioare</string>
   <string name="morphe_fix_status_bar_layout_summary">Păstrează aspectul barei de stare constant, astfel încât să nu acopere barele superioare și să lase spațiu liber deasupra player-ului. Dezactivează această opțiune dacă aplicația se blochează sau dacă barele superioare arată incorect</string>
   <string name="morphe_hide_status_bar_title">Ascunde bara de stare</string>
+  <string name="morphe_hide_status_bar_ai_hint">Ascunde bara de sistem de sus cu ceasul, bateria și notificările</string>
   <string name="morphe_hide_status_bar_summary">Ascunde bara de stare a sistemului. Glisează în jos din partea de sus pentru a o afișa pentru o clipă</string>
   <string name="morphe_hide_status_bar_avoid_cutout_title">Menține playerul sub decupajul ecranului</string>
   <string name="morphe_hide_status_bar_avoid_cutout_summary">Mută playerul video în format portret sub decupajul ecranului atunci când bara de stare este ascunsă, lăsând o bară goală în partea superioară. Dezactivează această opțiune pentru a permite videoclipului să filling ecranul în spatele decupajului</string>
@@ -1810,6 +1839,7 @@ Pentru a afișa meniul 'Audio Track', schimbați 'Spoof video streams' în orice
   <string name="morphe_gradient_loading_screen_title">Activează ecranul de încărcare gradient</string>
   <string name="morphe_gradient_loading_screen_summary">Afișează un fundal gradat pe ecranul de încărcare în loc de o culoare solidă</string>
   <string name="morphe_seekbar_custom_color_title">Activează culoarea barei de căutare personalizate</string>
+  <string name="morphe_seekbar_custom_color_ai_hint">Culoarea barei de progres a videoclipului, care este roșie implicit</string>
   <string name="morphe_seekbar_custom_color_invalid">Valoare culoare bară căutare nevalidă</string>
   <string name="morphe_seekbar_custom_color_accent_title">Culoarea accent a barei de căutare</string>
   <string name="morphe_seekbar_custom_color_accent_summary">Stabilește culoarea secundară a barei de progres video</string>
@@ -1844,6 +1874,7 @@ Pentru a afișa meniul 'Audio Track', schimbați 'Spoof video streams' în orice
   <string name="morphe_searchbar_type_entry_extra_wide">Extra larg</string>
   <!-- misc.aislist.aiSListPatch -->
   <string name="morphe_hide_aislist_screen_title">Filtru canale AI</string>
+  <string name="morphe_hide_aislist_screen_ai_hint">Blochează conținutul slop și încărcările vocale sau vizuale sintetice folosind baza de date AiSList</string>
   <string name="morphe_hide_aislist_screen_summary">Ascunde videoclipuri de la canalele marcate ca fiind conținut generat de AI de către lista comunității AiSList</string>
   <string name="morphe_aislist_submit_title">Raportează canalul AI</string>
   <string name="morphe_aislist_submit_dialog_message">"Trimite %s către AiSList, folosind acest videoclip ca dovadă?
@@ -1896,6 +1927,7 @@ Lista este descărcată de pe GitHub și videoclipurile sunt filtrate pe dispozi
   <string name="morphe_auto_pause_on_screen_lock_always">Pauzează întotdeauna când dispozitivul este blocat</string>
   <string name="morphe_auto_pause_on_screen_lock_except_wireless">Pauzează, cu excepția cazului în care este conectat un dispozitiv audio wireless</string>
   <string name="morphe_remove_background_playback_restrictions_title">Elimină restricțiile de redare în fundal</string>
+  <string name="morphe_remove_background_playback_restrictions_ai_hint">Menține redarea audio cu ecranul oprit, în timp ce telefonul este blocat sau după comutarea la o altă aplicație</string>
   <string name="morphe_shorts_disable_background_playback_title">Dezactivează redarea în fundal</string>
   <!-- misc.debugging.enableDebuggingPatch -->
   <string name="morphe_debug_save_push_notifications_title">Salvează notificările push</string>
@@ -1934,6 +1966,7 @@ Lista este descărcată de pe GitHub și videoclipurile sunt filtrate pe dispozi
   <string name="morphe_restore_old_player_buttons_summary">Restabilește comenzile playerului video îndrăznețe la stilul vizual mai vechi, mai subțire</string>
   <!-- misc.privacy.ghostplay.ghostPlayPatch -->
   <string name="morphe_ghost_play_screen_title">Modul Ghost</string>
+  <string name="morphe_ghost_play_screen_ai_hint">Redare privată în mod incognito, care menține vizionările în afara istoricului și a sugestiilor din feed</string>
   <string name="morphe_ghost_play_screen_summary">Urmărește videoclipuri fără a afecta istoricul de vizionare sau recomandările</string>
   <string name="morphe_ghost_play_anonymize_requests_title">Anonimizează solicitările de redare</string>
   <string name="morphe_ghost_play_anonymize_requests_summary">Elimină antetele contului din redarea ghost și din solicitările de evenimente pentru o izolare mai puternică. Funcțiile cu restricție de vârstă, cele rezervate membrilor și Premium sunt indisponibile atunci când este activat</string>
@@ -1955,15 +1988,16 @@ Lista este descărcată de pe GitHub și videoclipurile sunt filtrate pe dispozi
   <string name="morphe_ghost_play_channels_loading_details">Se încarcă videoclipurile recente…</string>
   <string name="morphe_ghost_play_channels_no_recent_videos">Nu s-au găsit videoclipuri recente (apasă pentru a reîncerca)</string>
   <string name="morphe_ghost_play_channels_recent_videos">Videoclipuri recente</string>
-  <string name="morphe_ghost_play_channels_search_count">%d canale găsite — apasă Adaugă pentru a activa auto-ghost</string>
+  <string name="morphe_ghost_play_channels_search_count">%s canale găsite — apasă Adaugă pentru a activa auto-ghost</string>
   <string name="morphe_ghost_play_channels_search_error">Căutarea a eșuat. Verifică conexiunea și încearcă din nou.</string>
   <string name="morphe_ghost_play_channels_search_guide">Introdu numele unui canal, @handle sau URL-ul unui canal YouTube și apasă Căutare</string>
   <string name="morphe_ghost_play_channels_search_hint">Numele canalului, @handle sau URL…</string>
   <string name="morphe_ghost_play_channels_search_no_results">Nu au fost găsite canale pentru acea interogare</string>
   <string name="morphe_ghost_play_channels_searching">Se caută canale YouTube…</string>
-  <string name="morphe_ghost_play_channels_tab_saved">Adăugat (%d)</string>
+  <string name="morphe_ghost_play_channels_tab_saved">Adăugat (%s)</string>
   <string name="morphe_ghost_play_channels_tab_search">Caută &amp; Adaugă</string>
   <string name="morphe_ghost_play_enabled_title">Activează modul Ghost</string>
+  <string name="morphe_ghost_play_enabled_ai_hint">Vizionare incognito: vizionați fără a salva în istoricul de vizionare</string>
   <string name="morphe_ghost_play_enabled_summary">Permite vizionarea selectată de videoclipuri, Shorts, căutări, canale sau a unor sesiuni întregi fără a afecta istoricul de vizionare sau recomandările</string>
   <string name="morphe_ghost_play_external_links_title">Videoclipuri deschise din alte aplicații</string>
   <string name="morphe_ghost_play_external_links_entry_normal">Deschide normal</string>
@@ -1986,7 +2020,7 @@ Lista este descărcată de pe GitHub și videoclipurile sunt filtrate pe dispozi
   <string name="morphe_ghost_play_history_item_removed_toast">Eliminat din istoricul local Ghost</string>
   <string name="morphe_ghost_play_history_limit_title">Limita istoricului Ghost local</string>
   <string name="morphe_ghost_play_history_limit_summary">Numărul maxim de videoclipuri păstrate pe dispozitiv (intrările cele mai vechi sunt eliminate automat)</string>
-  <string name="morphe_ghost_play_history_limit_summary_active">%1$s · %2$d videoclipuri salvate (%3$s)</string>
+  <string name="morphe_ghost_play_history_limit_summary_active">%1$s · %2$s videoclipuri salvate (%3$s)</string>
   <string name="morphe_ghost_play_history_limit_summary_empty">%1$s · Nu sunt salvate videoclipuri</string>
   <string name="morphe_ghost_play_history_limit_100">100 de videoclipuri</string>
   <string name="morphe_ghost_play_history_limit_500">500 de videoclipuri</string>
@@ -1994,27 +2028,27 @@ Lista este descărcată de pe GitHub și videoclipurile sunt filtrate pe dispozi
   <string name="morphe_ghost_play_history_limit_unlimited">Nelimitat</string>
   <string name="morphe_ghost_play_history_no_match">Nu există videoclipuri corespunzătoare în istoricul local Ghost</string>
   <string name="morphe_ghost_play_history_search_hint">Filtrează după titlul videoclipului sau canal…</string>
-  <string name="morphe_ghost_play_history_subtitle_size">%d videoclipuri (%s) · apasă pentru reluare în modul Ghost, menține pentru eliminare</string>
+  <string name="morphe_ghost_play_history_subtitle_size">%s videoclipuri (%s) · apasă pentru a relua în modul Ghost, menține pentru a elimina</string>
   <string name="morphe_ghost_play_local_history_title">Păstrează istoricul local Ghost</string>
   <string name="morphe_ghost_play_local_history_summary">Reține videoclipurile din modul Ghost și pozițiile de redare doar pe acest dispozitiv (nu sunt trimise niciodată către YouTube)</string>
   <string name="morphe_ghost_play_manage_channels_title">Ghost automat pentru canale</string>
   <string name="morphe_ghost_play_manage_channels_summary">Caută, adaugă, inspectează și gestionează canalele care se redau întotdeauna în modul Ghost</string>
-  <string name="morphe_ghost_play_manage_channels_summary_count">%d canale configurate — apasă pentru a căuta, inspecta sau elimina</string>
+  <string name="morphe_ghost_play_manage_channels_summary_count">%s canale configurate — apasă pentru a căuta, inspecta sau elimina</string>
   <string name="morphe_ghost_play_mode_active_title">Modul Ghost activ</string>
   <string name="morphe_ghost_play_mode_active_summary">Când este ACTIVAT, fiecare videoclip pe care îl deschizi în mod normal din feed-uri, videoclipuri corelate sau căutări este redat în modul Ghost fără a folosi meniul cu trei puncte, iar căutările nu sunt salvate în istoricul de căutare</string>
   <string name="morphe_ghost_play_persist_mode_title">Reține modul Ghost între restartări</string>
   <string name="morphe_ghost_play_persist_mode_summary">Menține modul Ghost ACTIV chiar și după închiderea și redeschiderea YouTube</string>
   <string name="morphe_ghost_play_player_button_title">Afișează butonul pentru modul Ghost</string>
   <string name="morphe_ghost_play_player_button_summary">Afișează un buton de comutare pentru modul Ghost în playerul video (apăsare lungă pentru controllere rapide)</string>
-  <string name="morphe_ghost_play_quick_channel_count">%d canale configurate</string>
-  <string name="morphe_ghost_play_quick_channel_manage_btn">Listă (%d)</string>
+  <string name="morphe_ghost_play_quick_channel_count">%s canale configurate</string>
+  <string name="morphe_ghost_play_quick_channel_manage_btn">Listă (%s)</string>
   <string name="morphe_ghost_play_quick_channel_state_off">Auto-ghost DEACTIV pentru acest canal</string>
   <string name="morphe_ghost_play_quick_channel_state_on">Auto-ghost ACTIV pentru acest canal</string>
   <string name="morphe_ghost_play_quick_power_hint">Atingeți pentru a comuta Modul Ghost</string>
   <string name="morphe_ghost_play_quick_timer_title">Mod Ghost temporizat</string>
   <string name="morphe_ghost_play_quick_timer_cancel_keep_on">Șterge temporizatorul (păstrează ACTIV)</string>
   <string name="morphe_ghost_play_quick_timer_change">Schimbă timpul</string>
-  <string name="morphe_ghost_play_quick_timer_running">Temporizator activ · mai sunt %d min</string>
+  <string name="morphe_ghost_play_quick_timer_running">Temporizator activ · %s min rămasă</string>
   <string name="morphe_ghost_play_quick_timer_running_sub">Revenire automată la modul normal după finalizare</string>
   <string name="morphe_ghost_play_quick_timer_sub">Atingeți pentru a alege durata</string>
   <string name="morphe_ghost_play_session_off_toast">Modul Ghost DEZACTIVAT — revenire la redare normală</string>
@@ -2024,16 +2058,16 @@ Lista este descărcată de pe GitHub și videoclipurile sunt filtrate pe dispozi
   <string name="morphe_ghost_play_timer_cancelled_keep_on_toast">Temporizatorul a fost șters — Modul Ghost rămâne ACTIV</string>
   <string name="morphe_ghost_play_timer_custom_hint">Minute personalizate (1–720)…</string>
   <string name="morphe_ghost_play_timer_invalid_toast">Introduceți o durată între 1 și 720 de minute</string>
-  <string name="morphe_ghost_play_timer_set_toast">Modul Ghost activ pentru %d minute</string>
+  <string name="morphe_ghost_play_timer_set_toast">Modul Ghost activ pentru %s minute</string>
   <string name="morphe_ghost_play_toolbar_button_title">Afișează comutatorul modului Ghost în bara superioară</string>
   <string name="morphe_ghost_play_toolbar_button_summary">Plasează un comutator compact pentru modul Ghost lângă pictogramele din bara superioară (apasă pentru a comuta, apăsare lungă pentru controale rapide)</string>
-  <string name="morphe_ghost_play_toolbar_timed_badge">%dm</string>
+  <string name="morphe_ghost_play_toolbar_timed_badge">%sm</string>
   <string name="morphe_ghost_play_video_active_toast">Modul Ghost activ — istoricul de vizionare și recomandările sunt protejate</string>
   <string name="morphe_ghost_play_video_off_toast">Modul Ghost DEZACTIVAT pentru acest videoclip</string>
   <string name="morphe_ghost_play_view_history_title">Deschide istoricul local Ghost</string>
   <string name="morphe_ghost_play_view_history_summary">Vizualizează, caută, reia în modul Ghost sau șterge istoricul de pe dispozitiv</string>
   <string name="morphe_ghost_play_view_history_summary_empty">Nu s-au înregistrat videoclipuri încă (stocate doar pe acest dispozitiv)</string>
-  <string name="morphe_ghost_play_view_history_summary_count">%1$d videoclipuri stocate pe dispozitiv (%2$s) — apasă pentru a vizualiza sau a relua</string>
+  <string name="morphe_ghost_play_view_history_summary_count">%1$s videoclipuri stocate pe dispozitiv (%2$s) — apasă pentru a vizualiza sau a relua</string>
   <!-- misc.settings.settingsPatch -->
   <string name="morphe_native_snackbar_title">Afișează mesajele în snackbar-ul YouTube</string>
   <string name="morphe_native_snackbar_summary">Mesajele Morphe, cum ar fi confirmarea unui buton al playerului, sunt afișate în snackbar-ul YouTube în loc de o fereastră pop-up</string>
@@ -2062,6 +2096,7 @@ Lista este descărcată de pe GitHub și videoclipurile sunt filtrate pe dispozi
   <string name="morphe_spoof_app_version_target_entry_20_13">20.13.41 - Restaurează numele canalului sub playerul video</string>
   <!-- misc.spoof.dimensions.spoofDeviceDimensionsPatch -->
   <string name="morphe_spoof_device_dimensions_title">Simularea dimensiunilor dispozitivului</string>
+  <string name="morphe_spoof_device_dimensions_ai_hint">Simulează o rezoluție de ecran mai mare pentru ca YouTube să ofere opțiuni de redare 1440p sau 4K</string>
   <string name="morphe_spoof_device_dimensions_summary">Activarea acestei opțiuni poate debloca calități video mai mari</string>
   <string name="morphe_spoof_device_dimensions_user_dialog_message">Activarea acestei opțiuni poate provoca redare video sacadată, o durată de viață mai slabă a bateriei și efecte secundare necunoscute</string>
   <!-- misc.spoof.spoofVideoStreamsPatch -->
@@ -2112,12 +2147,14 @@ Redarea video cu AV1 poate sacada sau pierde cadre"</string>
   <string name="morphe_channel_whitelist_channel_removed">Canal eliminat din lista albă</string>
   <!-- video.buffer.playbackBufferPatch -->
   <string name="morphe_playback_buffer_size_title">Dimensiunea bufferului de redare</string>
+  <string name="morphe_playback_buffer_size_ai_hint">Controlează cât de mult din videoclip este preîncărcat pentru a reduce buffering-ul sau a economisi datele mobile</string>
   <string name="morphe_playback_buffer_size_entry_default">Implicit</string>
   <string name="morphe_playback_buffer_size_entry_low">Scăzut</string>
   <string name="morphe_playback_buffer_size_entry_medium">Mediu</string>
   <string name="morphe_playback_buffer_size_entry_maximum">Maxim</string>
   <!-- video.codecs.disableVideoCodecsPatch -->
   <string name="morphe_disable_hdr_video_title">Dezactivați videoclipurile HDR</string>
+  <string name="morphe_disable_hdr_video_ai_hint">Videoclipurile HDR sunt prea luminoase, spălate sau culorile par incorecte</string>
   <string name="morphe_force_hdr_video_title">Forțează video HDR</string>
   <string name="morphe_force_hdr_video_summary">Forțează aplicația să recunoască acest dispozitiv ca fiind compatibil HDR</string>
   <string name="morphe_force_hdr_video_user_dialog_message">"Folosiți aceasta dacă decodarea HDR funcționează, dar YouTube nu oferă HDR, cum ar fi unele dispozitive HyperOS care ascund HLG.
@@ -2127,6 +2164,7 @@ Limitări:
 • Redarea poate eșua dacă decodorul nu poate gestiona HDR
 • HDR depinde în continuare de clientul de fluxuri video spoof"</string>
   <string name="morphe_video_codec_title">Codec video</string>
+  <string name="morphe_video_codec_ai_hint">Alege un format video mai ușor pentru a economisi bateria și a reduce supraîncălzirea</string>
   <string name="morphe_video_codec_entry_default">Implicit</string>
   <string name="morphe_video_codec_user_dialog_message">"VP9
 • Poate îmbunătăți durata de viață a bateriei și poate remedia întreruperile de redare
@@ -2159,6 +2197,7 @@ AVC (H.264)
   <string name="morphe_advanced_video_quality_menu_summary">Sare peste meniul de selecție a calității și deschide direct meniul de calitate avansat.</string>
   <!-- video.quality.hidePremiumVideoQualityPatch -->
   <string name="morphe_hide_premium_video_quality_title">Ascunde opțiunile de calitate Premium</string>
+  <string name="morphe_hide_premium_video_quality_ai_hint">Elimină intrările pentru bitrate-ul îmbunătățit 1080p care necesită un abonament plătit</string>
   <!-- video.quality.rememberVideoQualityPatch -->
   <string name="morphe_remember_shorts_quality_last_selected_title">Reține calitatea Shorts</string>
   <string name="morphe_remember_shorts_quality_last_selected_summary">Aplică selecția manuală de calitate pentru toate Shorts viitoare</string>
@@ -2330,6 +2369,7 @@ Această bibliotecă este stocată pe acest dispozitiv și partajată între con
   <string name="morphe_custom_playback_speeds_parse_exception">Viteze de redare personalizate nevalide</string>
   <string name="morphe_custom_speed_menu_title">Meniu de redare personalizat</string>
   <string name="morphe_enable_playback_audio_pitch_controls_title">Activați controalele pentru tonalitatea audio</string>
+  <string name="morphe_enable_playback_audio_pitch_controls_ai_hint">Vocile sună prea înalt sau ca niște veverițe când viteza este crescută</string>
   <string name="morphe_playback_audio_time_stretching_title">Extinderea temporală a audio</string>
   <string name="morphe_playback_audio_time_stretching_summary">Permite setarea vitezei și a tonalității independent, ceea ce poate cauza artefacte audio</string>
   <string name="morphe_restore_old_speed_menu_title">Restaurare meniu vechi de viteză de redare</string>
@@ -2370,6 +2410,7 @@ Această bibliotecă este stocată pe acest dispozitiv și partajată între con
   <string name="morphe_shorts_playback_speed_flyout_button_summary">Adaugă un element de viteză de redare în meniul playerului Shorts</string>
   <!-- video.voiceovertranslation.voiceOverTranslationPatch -->
   <string name="morphe_vot_screen_title">Traducere cu voce peste</string>
+  <string name="morphe_vot_screen_ai_hint">Dublează videoclipurile străine citind cu voce tare subtitrările traduse prin TTS</string>
   <string name="morphe_vot_screen_summary">Citește cu voce tare subtitrările video folosind text-to-speech pe dispozitiv, sincronizat cu redarea</string>
   <string name="morphe_vot_caption_language_title">Limba</string>
   <string name="morphe_vot_cost_free">Gratuit</string>
@@ -2451,4 +2492,76 @@ Atingeți aici pentru a deschide OpenRouter.ai"</string>
   <string name="morphe_export_transcript_saved">Transcrierea a fost salvată</string>
   <string name="morphe_export_transcript_error">Transcrierea nu a putut fi salvată</string>
   <string name="morphe_captions_about_community_ass_summary">Pistele comunitare ASS/SSA utilizează libass pentru stilurile și animațiile create. Layout-ul acestora urmează scriptul, nu controlul normal al aspectului. Fonturile lipsă pot modifica rezultatul. Dacă bibliotecile native nu pot fi încărcate, cum se întâmplă în cazul unor instalări root, aceste piste nu sunt listate.</string>
+  <!-- misc.assistant.settingsAssistantPatch -->
+  <string name="morphe_settings_assistant_hint">ex. ascunde Shorts, sari peste segmentele sponsorizate, oprește redarea automată a videoclipurilor</string>
+  <string name="morphe_settings_assistant_offtopic_note">Găsesc doar setări pentru a personaliza și modifica aplicația YouTube. Încearcă ceva de genul \"ascunde Shorts\" sau \"sari peste segmentele sponsorizate\".</string>
+  <string name="morphe_youtube_builtin_appearance_title">Aspect</string>
+  <string name="morphe_youtube_builtin_appearance_path">Setări &gt; General &gt; Aspect</string>
+  <string name="morphe_youtube_builtin_appearance_does">Alege o temă deschisă sau întunecată, ori urmează setările telefonului tău.</string>
+  <string name="morphe_youtube_builtin_playback_in_feeds_title">Redarea în feed-uri</string>
+  <string name="morphe_youtube_builtin_playback_in_feeds_path">Setări &gt; General &gt; Redare în fluxuri</string>
+  <string name="morphe_youtube_builtin_playback_in_feeds_does">Alege dacă videoclipurile se redau în timp ce derulezi fluxurile.</string>
+  <string name="morphe_youtube_builtin_rotate_shorts_title">Rotire Shorts</string>
+  <string name="morphe_youtube_builtin_rotate_shorts_path">Setări &gt; General &gt; Rotire Shorts</string>
+  <string name="morphe_youtube_builtin_rotate_shorts_does">Afișează Shorts în format landscape atunci când rotești telefonul.</string>
+  <string name="morphe_youtube_builtin_location_title">Locație</string>
+  <string name="morphe_youtube_builtin_location_path">Setări &gt; General &gt; Locație</string>
+  <string name="morphe_youtube_builtin_location_does">Schimbă țara pentru care YouTube afișează conținutul.</string>
+  <string name="morphe_youtube_builtin_restricted_mode_title">Modul restricționat</string>
+  <string name="morphe_youtube_builtin_restricted_mode_path">Setări &gt; General &gt; Modul restricționat</string>
+  <string name="morphe_youtube_builtin_restricted_mode_does">Ascunde videoclipurile potențial mature pe acest dispozitiv.</string>
+  <string name="morphe_youtube_builtin_stats_for_nerds_title">Activează Statistici pentru pasionați</string>
+  <string name="morphe_youtube_builtin_stats_for_nerds_path">Setări &gt; General &gt; Activează Statistici pentru pasionați</string>
+  <string name="morphe_youtube_builtin_stats_for_nerds_does">Adaugă statistici tehnice ale videoclipului în meniul playerului.</string>
+  <string name="morphe_youtube_builtin_autoplay_next_title">Redare automată a următorului videoclip</string>
+  <string name="morphe_youtube_builtin_autoplay_next_path">Setări &gt; Redare &gt; Redare automată a următorului videoclip</string>
+  <string name="morphe_youtube_builtin_autoplay_next_does">Redă un videoclip sugerat atunci când cel curent se termină.</string>
+  <string name="morphe_youtube_builtin_double_tap_seek_title">Atingere dublă pentru a căuta</string>
+  <string name="morphe_youtube_builtin_double_tap_seek_path">Setări &gt; Redare &gt; Atingere dublă pentru navigare</string>
+  <string name="morphe_youtube_builtin_double_tap_seek_does">Setează câte secunde sare o atingere dublă.</string>
+  <string name="morphe_youtube_builtin_zoom_to_fill_title">Zoom pentru a umple ecranul</string>
+  <string name="morphe_youtube_builtin_zoom_to_fill_path">Setări &gt; Redare &gt; Zoom pentru a umple ecranul</string>
+  <string name="morphe_youtube_builtin_zoom_to_fill_does">Face întotdeauna zoom la videoclipuri pentru a umple ecranul în modul full screen.</string>
+  <string name="morphe_youtube_builtin_picture_in_picture_title">Imagine în imagine</string>
+  <string name="morphe_youtube_builtin_picture_in_picture_path">Setări &gt; Redare &gt; Imagine în imagine</string>
+  <string name="morphe_youtube_builtin_picture_in_picture_does">Continuă redarea într-o fereastră mică atunci când părăsești aplicația.</string>
+  <string name="morphe_youtube_builtin_captions_title">Subtitrări</string>
+  <string name="morphe_youtube_builtin_captions_path">Setări &gt; Subtitrări</string>
+  <string name="morphe_youtube_builtin_captions_does">Activează subtitrările și le stabileșe mărimea și stilul.</string>
+  <string name="morphe_youtube_builtin_data_saving_title">Mod de economisire a datelor</string>
+  <string name="morphe_youtube_builtin_data_saving_path">Setări &gt; Economisirea datelor &gt; Mod de economisire a datelor</string>
+  <string name="morphe_youtube_builtin_data_saving_does">Ajustează setările pentru a utiliza mai pușine date mobile.</string>
+  <string name="morphe_youtube_builtin_video_quality_title">Preferinșele privind calitatea videoclipului</string>
+  <string name="morphe_youtube_builtin_video_quality_path">Setări &gt; Preferinșele privind calitatea videoclipului</string>
+  <string name="morphe_youtube_builtin_video_quality_does">Stabileșe calitatea implicită a videoclipului pentru datele mobile și Wi-Fi.</string>
+  <string name="morphe_youtube_builtin_background_play_title">Redare în fundal</string>
+  <string name="morphe_youtube_builtin_background_play_path">Setări &gt; Fundal &amp; descărcări &gt; Redare în fundal</string>
+  <string name="morphe_youtube_builtin_background_play_does">Continuă redarea audio cu ecranul oprit sau în alte aplicații.</string>
+  <string name="morphe_youtube_builtin_download_quality_title">Calitate descărcare</string>
+  <string name="morphe_youtube_builtin_download_quality_path">Setări &gt; Fundal &amp; descărcări &gt; Calitate descărcare</string>
+  <string name="morphe_youtube_builtin_download_quality_does">Setează calitatea videoclipurilor descărcate.</string>
+  <string name="morphe_youtube_builtin_download_wifi_title">Descărcare doar prin Wi-Fi</string>
+  <string name="morphe_youtube_builtin_download_wifi_path">Setări &gt; Fundal &amp; descărcări &gt; Descărcare doar prin Wi-Fi</string>
+  <string name="morphe_youtube_builtin_download_wifi_does">Descărcări doar pe Wi-Fi.</string>
+  <string name="morphe_youtube_builtin_app_language_title">Limbă aplicație</string>
+  <string name="morphe_youtube_builtin_app_language_path">Setări &gt; Limbi &gt; Limba aplicației</string>
+  <string name="morphe_youtube_builtin_app_language_does">Setează limba meniurilor YouTube.</string>
+  <string name="morphe_youtube_builtin_preferred_languages_title">Limbi preferate</string>
+  <string name="morphe_youtube_builtin_preferred_languages_path">Setări &gt; Limbi &gt; Limbi preferate</string>
+  <string name="morphe_youtube_builtin_preferred_languages_does">Alege limbile în care dorești să vizionezi videoclipurile.</string>
+  <string name="morphe_youtube_builtin_bedtime_reminder_title">Amintește-mi când este ora de culcare</string>
+  <string name="morphe_youtube_builtin_bedtime_reminder_path">Setări &gt; Gestionarea timpului &gt; Amintește-mi când este ora de culcare</string>
+  <string name="morphe_youtube_builtin_bedtime_reminder_does">Te numește să încetezi vizionarea la ora de culcare.</string>
+  <string name="morphe_youtube_builtin_break_reminder_title">Amintește-mi să fac o pauză</string>
+  <string name="morphe_youtube_builtin_break_reminder_path">Setări &gt; Gestionarea timpului &gt; Amintește-mi să fac o pauză</string>
+  <string name="morphe_youtube_builtin_break_reminder_does">Te amintește să faci o pauză după un interval de timp stabilit.</string>
+  <string name="morphe_youtube_builtin_notifications_title">Notificări</string>
+  <string name="morphe_youtube_builtin_notifications_path">Setări &gt; Notificări</string>
+  <string name="morphe_youtube_builtin_notifications_does">Alege ce notificări îți trimite YouTube.</string>
+  <string name="morphe_youtube_builtin_watch_history_title">Istoricul vizionărilor</string>
+  <string name="morphe_youtube_builtin_watch_history_path">Setări &gt; Istoric &amp; confidențialitate &gt; Pauzează / Șterge istoricul vizionărilor</string>
+  <string name="morphe_youtube_builtin_watch_history_does">Pauzează sau șterge istoricul vizionărilor.</string>
+  <string name="morphe_youtube_builtin_search_history_title">Istoricul căutărilor</string>
+  <string name="morphe_youtube_builtin_search_history_path">Setări &gt; Istoric &amp; confidențialitate &gt; Pauzează / Șterge istoricul căutărilor</string>
+  <string name="morphe_youtube_builtin_search_history_does">Pauzează sau șterge istoricul căutărilor.</string>
 </resources>

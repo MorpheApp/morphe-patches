@@ -16,6 +16,10 @@
         <string name="summary_key">"First 'item' text
 Second \"item\" text"</string>
 
+    Optional <setting key>_ai_hint strings are only read by the AI settings search and are never
+    shown in the app. Use them to describe what a setting does, or the problem it fixes, in
+    everyday words that are not already in the title or summary.
+
 -->
 <resources>
   <!-- misc.settings.settingsResourcePatch -->
@@ -37,6 +41,7 @@ Second \"item\" text"</string>
   <string name="morphe_settings_search_no_results_title">\'%s\' के लिए कोई परिणाम नहीं मिला</string>
   <string name="morphe_settings_search_no_results_summary">कोई दूसरा शब्द आज़माएँ</string>
   <string name="morphe_settings_search_recent_searches">हाल ही में की गई खोजें</string>
+  <string name="morphe_settings_search_more_results">और अधिक परिणाम</string>
   <string name="morphe_settings_search_remove_message">सर्च हिस्ट्री से हटाएँ?</string>
   <string name="morphe_settings_search_remove">सर्च हिस्ट्री से हटाएँ</string>
   <string name="morphe_settings_search_clear_history">सर्च हिस्ट्री मिटाएं</string>
@@ -80,6 +85,13 @@ Second \"item\" text"</string>
   <string name="morphe_settings_export_file">फ़ाइल में एक्सपोर्ट करें</string>
   <string name="morphe_settings_export_file_success">सेटिंग्स सफलतापूर्वक एक्सपोर्ट हो गईं</string>
   <string name="morphe_settings_export_file_failed">सेटिंग्स एक्सपोर्ट नहीं हो सकीं</string>
+  <string name="morphe_settings_copy_too_large_title">कॉपी करने के लिए सेटिंग्स बहुत बड़ी हैं</string>
+  <string name="morphe_settings_copy_too_large_message">"आपकी सेटिंग्स कुछ कीबोर्ड के लिए कॉपी करने हेतु बहुत बड़ी हैं, और सेटिंग्स का कुछ हिस्सा खो सकता है।
+
+सभी सेटिंग्स को सहेजने के लिए उन्हें फ़ाइल में एक्सपोर्ट करें, या सबसे बड़ी सेटिंग्स के बिना कॉपी करें।"</string>
+  <string name="morphe_settings_copy_without_large">सबसे बड़ी सेटिंग्स के बिना कॉपी करें</string>
+  <!-- %s is a comma separated list of the setting keys that were not copied -->
+  <string name="morphe_settings_copy_without_large_success">सेटिंग्स कॉपी कर ली गईं, इन्हें छोड़कर: %s</string>
   <!-- Names which part of Morphe the About dialog is about, under the name "Morphe". The Morphe app says "Manager" in the same place -->
   <string name="morphe_settings_about_component">पैच</string>
   <string name="morphe_settings_about_version">संस्करण</string>
@@ -284,4 +296,7 @@ MicroG के लिए बैटरी ऑप्टिमाइजेशन क
   <string name="morphe_settings_delete">हटाएँ</string>
   <string name="morphe_settings_remove">हटाएँ</string>
   <string name="morphe_settings_update">अपडेट</string>
+  <!-- Settings assistant -->
+  <string name="morphe_settings_ai_search_delete_confirm">हटाएँ</string>
+  <string name="morphe_settings_assistant_model_download_confirm">डाउनलोड करें</string>
 </resources>

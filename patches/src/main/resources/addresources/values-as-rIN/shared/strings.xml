@@ -16,6 +16,10 @@
         <string name="summary_key">"First 'item' text
 Second \"item\" text"</string>
 
+    Optional <setting key>_ai_hint strings are only read by the AI settings search and are never
+    shown in the app. Use them to describe what a setting does, or the problem it fixes, in
+    everyday words that are not already in the title or summary.
+
 -->
 <resources>
   <!-- misc.settings.settingsResourcePatch -->
@@ -37,6 +41,7 @@ Second \"item\" text"</string>
   <string name="morphe_settings_search_no_results_title">\'%s\' ৰ বাবে কোনো ফলাফল পোৱা নগ\'ল</string>
   <string name="morphe_settings_search_no_results_summary">অন্য এটা কীৱৰ্ড চেষ্টা কৰক</string>
   <string name="morphe_settings_search_recent_searches">শেহতীয়া সন্ধানসমূহ</string>
+  <string name="morphe_settings_search_more_results">আৰু অধিক ফলাফল</string>
   <string name="morphe_settings_search_remove_message">সন্ধানৰ ইতিহাসৰ পৰা আঁতৰ কৰিব নেকি?</string>
   <string name="morphe_settings_search_remove">অনুসন্ধান ইতিহাসৰ পৰা আঁতৰ কৰক</string>
   <string name="morphe_settings_search_clear_history">সন্ধানৰ ইতিহাস পৰিষ্কাৰ কৰক</string>
@@ -80,6 +85,13 @@ Second \"item\" text"</string>
   <string name="morphe_settings_export_file">ফাইললৈ এক্সপোর্ট কৰক</string>
   <string name="morphe_settings_export_file_success">ছেটিংছবোৰ সফলতাৰে এক্সপোর্ট কৰা হৈছে</string>
   <string name="morphe_settings_export_file_failed">ছেটিংছ এক্সপোর্ট কৰাত ব্যৰ্থ হৈছে</string>
+  <string name="morphe_settings_copy_too_large_title">কপি কৰিবলৈ ছেটিঙসমূহ অতি ডাঙৰ</string>
+  <string name="morphe_settings_copy_too_large_message">"কিছুমান কীবৰ্ডৰ বাবে আপোনাৰ ছেটিঙসমূহ অতি ডাঙৰ, আৰু ছেটিঙৰ কিছু অংশ হেৰাই যাব পাৰে।
+
+সকলোবোৰ ছেটিঙ সংৰক্ষণ কৰিবলৈ এটা ফাইললৈ এক্সপৰ্ট কৰক, অথবা আটাইতকৈ ডাঙৰ ছেটিঙবোৰ বাদ দি কপি কৰক।"</string>
+  <string name="morphe_settings_copy_without_large">আটাইতকৈ ডাঙৰবোৰ বাদ দি কপি কৰক</string>
+  <!-- %s is a comma separated list of the setting keys that were not copied -->
+  <string name="morphe_settings_copy_without_large_success">ছেটিঙসমূহ কপি কৰা হ’ল, বাদ দিয়া হ’ল: %s</string>
   <!-- Names which part of Morphe the About dialog is about, under the name "Morphe". The Morphe app says "Manager" in the same place -->
   <string name="morphe_settings_about_component">পেচসমূহ</string>
   <string name="morphe_settings_about_version">সংস্কৰণ</string>
@@ -284,4 +296,5 @@ MicroG-ৰ বাবে ব্যাটাৰী অপ্টিমাইজে�
   <string name="morphe_settings_delete">মচি পেলাওক</string>
   <string name="morphe_settings_remove">আঁতৰাওক</string>
   <string name="morphe_settings_update">আপডেট কৰক</string>
+  <!-- Settings assistant -->
 </resources>

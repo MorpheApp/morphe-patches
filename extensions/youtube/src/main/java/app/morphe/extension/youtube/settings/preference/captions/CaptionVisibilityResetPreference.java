@@ -50,7 +50,7 @@ public final class CaptionVisibilityResetPreference extends Preference {
         String shortsAction = str("morphe_caption_reset_shorts_cc");
         String[] actions = videos && shorts ? new String[]{videoAction, shortsAction}
                 : new String[]{videos ? videoAction : shortsAction};
-        CustomDialogListPreference.createListDialog(getContext(), getTitle().toString(), actions, actions, null,
+        CustomDialogListPreference.createActionListDialog(getContext(), getTitle(), actions,
                 index -> {
                     boolean resetShorts = !videos || index == 1;
                     AutoCaptionsPatch.resetRememberedChoice(resetShorts);

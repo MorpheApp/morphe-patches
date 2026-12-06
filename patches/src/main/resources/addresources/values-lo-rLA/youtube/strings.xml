@@ -16,6 +16,10 @@
         <string name="summary_key">"First 'item' text
 Second \"item\" text"</string>
 
+    Optional <setting key>_ai_hint strings are only read by the AI settings search and are never
+    shown in the app. Use them to describe what a setting does, or the problem it fixes, in
+    everyday words that are not already in the title or summary.
+
 -->
 <resources>
   <!-- ad.hideAdsPatch -->
@@ -684,7 +688,8 @@ Second \"item\" text"</string>
   <string name="morphe_community_captions_title">ເປີດໃຊ້ງານຄຳບັນຍາກອນຊຸມຊົນ</string>
   <string name="morphe_community_captions_summary">ສົ່ງ ID ວິດີໂອ YouTube ປັດຈຸບັນໄປຍັງ NekoCap ເພື່ອຊອກຫາຄຳບັນຍາກອນສາທາລະນະ. ເນື້ອໃນຄຳບັນຍາກອນຈະຖືກດຶງມາສະເພາະເມື່ອທ່ານເລືອກແທຣັກເທົ່ານັ້ນ.</string>
   <string name="morphe_community_captions_provider">NekoCap</string>
-  <string name="morphe_community_captions_track">%1$s · %2$s\n%3$s · %4$d ຖືກໃຈ</string>
+  <string name="morphe_community_captions_track">"%1$s · %2$s
+%3$s · %4$s ຖືກໃຈ"</string>
   <string name="morphe_community_captions_unknown_author">ຜູ້ແປທີ່ບໍ່ຮູ້ຈັກ</string>
   <string name="morphe_community_captions_verified">ຢືນຢັນແລ້ວ</string>
   <string name="morphe_community_captions_unverified">ບໍ່ໄດ້ຢືນຢັນ</string>
@@ -864,31 +869,18 @@ Second \"item\" text"</string>
   <string name="morphe_caption_language_order_empty">YouTube ເປັນຜູ້ເລືອກພາສາ</string>
   <string name="morphe_caption_favorites_title">ພາສາທີ່ມັກ</string>
   <string name="morphe_caption_favorites_empty">ບໍ່ມີພາສາທີ່ມັກ</string>
-  <string name="morphe_caption_language_add">ເພີ່ມພາສາ</string>
-  <string name="morphe_caption_language_up">ຍ້າຍຂຶ້ນ</string>
-  <string name="morphe_caption_language_down">ຍ້າຍລົງ</string>
-  <string name="morphe_caption_language_remove">ລຶບອອກ</string>
   <string name="morphe_caption_language_separator">", "</string>
   <string name="morphe_caption_translation_menu_title">ເມນູແປພາສາອັດຕະໂນມັດ</string>
   <string name="morphe_caption_translation_menu_summary">ພາສາທີ່ມັກ, ພາສາທີ່ໃຊ້ຫຼ້າສຸດ, ແລະ ພາສາເພີ່ມເຕີມ</string>
-  <string name="morphe_caption_translation_menu_options">ຕົວເລືອກເມນູ</string>
   <string name="morphe_caption_translation_menu_recent">ສະແດງພາສາທີ່ໃຊ້ຫຼ້າສຸດ</string>
   <string name="morphe_caption_translation_menu_additional">ສະແດງພາສາເພີ່ມເຕີມ</string>
-  <string name="morphe_caption_favorites_add">ເພີ່ມໃນລາຍການໂປດ</string>
   <string name="morphe_caption_language_search">ຄົ້ນຫາພາສາ</string>
   <string name="morphe_caption_language_app">ພາສາຂອງແອັບ</string>
   <string name="morphe_caption_language_selected">ພາສາທີ່ເລືອກ</string>
   <string name="morphe_caption_language_no_matches">ບໍ່ມີພາສາທີ່ກົງກັນ</string>
-  <string name="morphe_caption_language_drag">ລາກເພື່ອຈັດລໍາດັບ %s ຄືນໃໝ່</string>
-  <string name="morphe_caption_language_action">%1$s: %2$s</string>
   <string name="morphe_caption_language_priority_hint">ພາສາທຳອິດທີ່ໃຊ້ໄດ້ຖືກນຳໃຊ້ແລ້ວ.</string>
   <string name="morphe_caption_language_available">ພາສາທີ່ມີໃຫ້ໃຊ້</string>
-  <string name="morphe_caption_language_limit">ສູງສຸດ %d ພາສາ. ໃຫ້ລົບພາສາໜຶ່ງອອກເພື່ອເພີ່ມພາສາອື່ນ.</string>
-  <string name="morphe_caption_language_modes">ໂໝດພາສາ</string>
-  <string name="morphe_caption_language_priority_row">ລຳດັບຄວາມສຳຄັນ %1$d, %2$s</string>
-  <string name="morphe_caption_language_unsaved_title">ການປ່ຽນແປງທີ່ຍັງບໍ່ທັນໄດ້ບັນທຶກ</string>
-  <string name="morphe_caption_language_unsaved_message">ກັບຄືນໂດຍບໍ່ບັນທຶກການຕັ້ງຄ່າພາສາຂອງທ່ານບໍ?</string>
-  <string name="morphe_caption_language_discard">ຍົກເລີກການປ່ຽນແປງ</string>
+  <string name="morphe_caption_language_limit">ສູງສຸດ %s ພາສາ. ລຶບພາສາໜຶ່ງອອກເພື່ອເພີ່ມພາສາອື່ນ.</string>
   <string name="morphe_caption_menu_favorites_summary">รายการໂປດ: %s</string>
   <string name="morphe_caption_menu_recent_enabled">ເປີດໃຊ້ພາສາທີ່ໃຊ້ຫຼ້າສຸດ</string>
   <string name="morphe_caption_menu_additional_enabled">ເປີດໃຊ້ພາສາເພີ່ມເຕີມ</string>
@@ -901,7 +893,6 @@ Second \"item\" text"</string>
   <string name="morphe_secondary_caption_language_summary">ຫຼັງຈາກເລືອກພາສາແລ້ວ, ໃຫ້ເປີດໃຊ້ຄຳບັນຍາງສອງພາສາໃນເມນູຄຳບັນຍາຂອງເຄື່ອງຫຼິ້ນ. ແທຣັກທີ່ອັບໂຫຼດຈະຍັງຄົງຮັກສາເວລາ ແລະ ຮູບແບບຂອງມັນໄວ້. ຖ້າບໍລິການພາຍນອກແປຄຳບັນຍາ, ແອັບຈະສົ່ງຂໍ້ຄວາມຄຳບັນຍານັ້ນໄປຍັງບໍລິການດັ່ງກ່າວ.</string>
   <string name="morphe_stable_caption_blocks_title">ບລັອກຄຳບັນຍາຍທີ່ຄົງທີ່</string>
   <string name="morphe_stable_caption_blocks_summary">ສະແດງຄຳບັນຍາຍອັດຕະໂນມັດເປັນບລັອກທີ່ສົມບູນ</string>
-  <string name="morphe_caption_secondary_picker_hint">ເລືອກພາສາຄຳບັນຍາຍທີສອງ. ໃນລະຫວ່າງການຫຼິ້ນ, ເປີດເມນູ ຄຳບັນຍາຍ ຂອງເຄື່ອງຫຼິ້ນ ແລະ ເປີດໃຊ້ ຄຳບັນຍາຍສອງພາສາ.</string>
   <string name="morphe_caption_secondary_status_preparing">ກຳລັງກຽມຄຳບັນຍາຍທີສອງ…</string>
   <string name="morphe_caption_secondary_status_unavailable">ຄຳບັນຍາຍທີສອງບໍ່ສາມາດນຳໃຊ້ໄດ້</string>
   <string name="morphe_caption_secondary_status_retry">ການແປຄຳບັນຍາຍທີສອງບໍ່ສາມາດນຳໃຊ້ໄດ້ຊົ່ວຄາວ</string>
@@ -1096,6 +1087,8 @@ Second \"item\" text"</string>
   <string name="morphe_enhanced_ambient_mode_smoothing_summary">ໄລຍະເວລາທີ່ແສງໃຊ້ເພື່ອຕິດຕາມວິດີໂອ. ຖ້າເປັນ 0 ມັນຈະຕິດຕາມວິດີໂອຢ່າງໃກ້ຊິດ</string>
   <string name="morphe_enhanced_ambient_mode_strength_title">ຄວາມເຂັ້ມຂອງແສງ</string>
   <string name="morphe_enhanced_ambient_mode_strength_summary">ຄວາມເຂັ້ມຂອງແສງໃນໜ້າໂມງ ແລະ ແຖບສີດຳ</string>
+  <string name="morphe_shorts_ambient_mode_title">ໂໝດແສງອ້ອມຂອງ Shorts</string>
+  <string name="morphe_shorts_ambient_mode_summary">ຕື່ມພື້ນທີ່ມືດອ້ອມຮອບ Shorts ດ້ວຍແສງນຸ້ມໃນສີຂອງວິດີໂອ</string>
   <!-- layout.hide.autoplaypreview.hideAutoplayPreviewPatch -->
   <string name="morphe_hide_autoplay_preview_title">ເຊື່ອງການທົດລອງເປີດອັດຕະໂນມັດ</string>
   <string name="morphe_hide_autoplay_preview_summary">ເຊື່ອງການທ່ອງເບິ່ງວິດີໂອລ່ວງໜ້າໃນໜ້າຈໍເຕັມ ກ່ອນທີ່ການຫຼິ້ນອັດຕະໂນມັດຈະເລີ່ມຂຶ້ນ</string>
@@ -1129,6 +1122,7 @@ Second \"item\" text"</string>
   <string name="morphe_hide_channel_watermark_title">ເຊື່ອງລາຍນ້ຳຂອງຊ່ອງ</string>
   <string name="morphe_hide_chapters_button_title">ເຊື່ອງປຸ່ມບົດ</string>
   <string name="morphe_hide_community_posts_title">ເຊື່ອງໂພສຊຸມຊົນ</string>
+  <string name="morphe_hide_community_posts_screen_summary">ເລືອກບ່ອນທີ່ຈະເຊື່ອງໂພສຂອງຊຸມຊົນ</string>
   <string name="morphe_hide_compact_banner_title">ເຊື່ອງແບນເນີແບບກະທັດຮັດ</string>
   <string name="morphe_hide_compact_banner_summary">ເຊື່ອງແບນເນີແບບກະທັດຮັດ ແລະ ໄລຍະຫ່າງລະຫວ່າງບາງອົງປະກອບ</string>
   <string name="morphe_hide_crowdfunding_box_title">ເຊື່ອງກ່ອງລະດົມທຶນ</string>
@@ -1955,13 +1949,13 @@ Second \"item\" text"</string>
   <string name="morphe_ghost_play_channels_loading_details">ກຳລັງໂຫຼດວິດີໂອຫຼ້າສຸດ…</string>
   <string name="morphe_ghost_play_channels_no_recent_videos">ບໍ່ພົບວິດີໂອຫຼ້າສຸດ (ແຕະເພື່ອລອງໃໝ່)</string>
   <string name="morphe_ghost_play_channels_recent_videos">ວິດີໂອຫຼ້າສຸດ</string>
-  <string name="morphe_ghost_play_channels_search_count">ພົບ %d ຊ່ອງ — ແຕະ ເພີ່ມ ເພື່ອເປີດໃຊ້ auto-ghost</string>
+  <string name="morphe_ghost_play_channels_search_count">ພົບ %s ຊ່ອງ — ແຕະ ເພີ່ມ ເພື່ອເປີດໃຊ້ auto-ghost</string>
   <string name="morphe_ghost_play_channels_search_error">ການຄົ້ນຫາລົ້ມເຫຼວ. ກະລຸນາກວດສອບການເຊື່ອມຕໍ່ຂອງທ່ານ ແລະ ລອງໃໝ່</string>
   <string name="morphe_ghost_play_channels_search_guide">ປ້ອນຊື່ຊ່ອງ, @handle, ຫຼື URL ຂອງຊ່ອງ YouTube ແລ້ວແຕະ ຄົ້ນຫາ</string>
   <string name="morphe_ghost_play_channels_search_hint">ຊື່ຊ່ອງ, @handle, ຫຼື URL…</string>
   <string name="morphe_ghost_play_channels_search_no_results">ບໍ່ພົບຊ່ອງສຳລັບຄຳຄົ້ນຫານັ້ນ</string>
   <string name="morphe_ghost_play_channels_searching">ກຳລັງຄົ້ນຫາຊ່ອງ YouTube…</string>
-  <string name="morphe_ghost_play_channels_tab_saved">ເພີ່ມແລ້ວ (%d)</string>
+  <string name="morphe_ghost_play_channels_tab_saved">ເພີ່ມແລ້ວ (%s)</string>
   <string name="morphe_ghost_play_channels_tab_search">ຄົ້ນຫາ &amp; ເພີ່ມ</string>
   <string name="morphe_ghost_play_enabled_title">ເປີດໃຊ້ໂໝດ Ghost</string>
   <string name="morphe_ghost_play_enabled_summary">ອະນຸຍາດໃຫ້ເບິ່ງວິດີໂອ, Shorts, ການຄົ້ນຫາ, ຊ່ອງ ທີ່ເລືອກ ຫຼື ທັງໝົດຂອງເຊດຊັນ ໂດຍບໍ່ມີຜົນກະທົບຕໍ່ປະຫວັດການເບິ່ງ ຫຼື ການແນະນຳ</string>
@@ -1986,7 +1980,7 @@ Second \"item\" text"</string>
   <string name="morphe_ghost_play_history_item_removed_toast">ລຶບອອກຈາກປະຫວັດ Ghost ພາຍໃນເຄື່ອງແລ້ວ</string>
   <string name="morphe_ghost_play_history_limit_title">ຂີດຈຳກັດປະຫວັດ Ghost ໃນເຄື່ອງ</string>
   <string name="morphe_ghost_play_history_limit_summary">ຈຳນວນວິດີໂອສູງສຸດທີ່ເກັບໄວ້ໃນອຸປະກອນ (ລາຍການທີ່ເກົ່າທີ່ສຸດຈະຖືກລຶບອອກໂດຍອັດຕະໂນມັດ)</string>
-  <string name="morphe_ghost_play_history_limit_summary_active">%1$s · ບັນທຶກວິດີໂອ %2$d ລາຍການ (%3$s)</string>
+  <string name="morphe_ghost_play_history_limit_summary_active">ບັນທຶກວິດີໂອ %1$s · %2$s ແລ້ວ (%3$s)</string>
   <string name="morphe_ghost_play_history_limit_summary_empty">%1$s · ບໍ່ມີວິດີໂອທີ່ຖືກບັນທຶກ</string>
   <string name="morphe_ghost_play_history_limit_100">100 ວິດີໂອ</string>
   <string name="morphe_ghost_play_history_limit_500">ວິດີໂອ 500 ລາຍການ</string>
@@ -1994,27 +1988,27 @@ Second \"item\" text"</string>
   <string name="morphe_ghost_play_history_limit_unlimited">ບໍ່ຈຳກັດ</string>
   <string name="morphe_ghost_play_history_no_match">ບໍ່ມີວິດີໂອທີ່ກົງກັນໃນປະຫວັດ Ghost ພາຍໃນເຄື່ອງ</string>
   <string name="morphe_ghost_play_history_search_hint">ກັ່ນຕອງຕາມຊື່ວິດີໂອ ຫຼື ຊ່ອງ...</string>
-  <string name="morphe_ghost_play_history_subtitle_size">%d ວິດີໂອ (%s) · ແຕະເພື່ອຫຼິ້ນຕໍ່ໃນໂໝດ Ghost, ກົດຄ້າງເພື່ອລຶບ</string>
+  <string name="morphe_ghost_play_history_subtitle_size">ວິດີໂອ %s (%s) · ແຕະເພື່ອດຳເນີນການຕໍ່ໃນໂໝດ Ghost, ກົດຄ້າງເພື່ອລຶບ</string>
   <string name="morphe_ghost_play_local_history_title">ເກັບປະຫວັດ Ghost ໄວ້ໃນເຄື່ອງ</string>
   <string name="morphe_ghost_play_local_history_summary">ຈື່ຈຳວິດີໂອໃນໂໝດ Ghost ແລະ ຕຳແໜ່ງການຫຼິ້ນໃນອຸປະກອນນີ້ເທົ່ານັ້ນ (ບໍ່ເຄີຍຖືກສົ່ງໄປຍັງ YouTube)</string>
   <string name="morphe_ghost_play_manage_channels_title">Auto-ghost ຊ່ອງ</string>
   <string name="morphe_ghost_play_manage_channels_summary">ຄົ້ນຫາ, ເພີ່ມ, ກວດສອບ, ແລະ ຈັດການຊ່ອງທີ່ຫຼິ້ນໃນໂໝດ Ghost ສະເໝີ</string>
-  <string name="morphe_ghost_play_manage_channels_summary_count">ຕັ້ງຄ່າ %d ຊ່ອງແລ້ວ — ແຕະເພື່ອຄົ້ນຫາ, ກວດສອບ, ຫຼື ລຶບອອກ</string>
+  <string name="morphe_ghost_play_manage_channels_summary_count">ຕັ້ງຄ່າ %s ຊ່ອງແລ້ວ — ແຕະເພື່ອຄົ້ນຫາ, ກວດສອບ ຫຼື ລຶບ</string>
   <string name="morphe_ghost_play_mode_active_title">ໂໝດ Ghost ກໍາລັງເຮັດວຽກ</string>
   <string name="morphe_ghost_play_mode_active_summary">ເມື່ອເປີດໃຊ້, ທຸກໆວິດີໂອທີ່ທ່ານເປີດຕາມປົກກະຕິຈາກ feed, ວິດີໂອທີ່ກ່ຽວຂ້ອງ, ຫຼື ການຄົ້ນຫາ ຈະຫຼິ້ນໃນໂໝດ Ghost ໂດຍບໍ່ຕ້ອງໃຊ້ເມນູສາມຈຸດ, ແລະ ການຄົ້ນຫາຈະບໍ່ຖືກບັນທຶກໄວ້ໃນປະຫວັດການຄົ້ນຫາ</string>
   <string name="morphe_ghost_play_persist_mode_title">ຈື່ໂໝດ Ghost ໄວ້ໃນການເລີ່ມລະບົບໃໝ່</string>
   <string name="morphe_ghost_play_persist_mode_summary">ເປີດໂໝດ Ghost ໄວ້ ເຖິງແມ່ນວ່າຈະປິດ ແລະ ເປີດ YouTube ໃໝ່</string>
   <string name="morphe_ghost_play_player_button_title">ສະແດງປຸ່ມໂໝດ Ghost</string>
   <string name="morphe_ghost_play_player_button_summary">ສະແດງປຸ່ມປ່ຽນໂໝດ Ghost ໃນເຄື່ອງຫຼິ້ນວິດີໂອ (ກົດຄ້າງໄວ້ເພື່ອຄວບຄຸມແບບດ່ວນ)</string>
-  <string name="morphe_ghost_play_quick_channel_count">ຕັ້ງຄ່າແລ້ວ %d ຊ່ອງ</string>
-  <string name="morphe_ghost_play_quick_channel_manage_btn">ລາຍການ (%d)</string>
+  <string name="morphe_ghost_play_quick_channel_count">ຕັ້ງຄ່າ %s ຊ່ອງແລ້ວ</string>
+  <string name="morphe_ghost_play_quick_channel_manage_btn">ລາຍການ (%s)</string>
   <string name="morphe_ghost_play_quick_channel_state_off">ປິດ Auto-ghost ສຳລັບຊ່ອງນີ້</string>
   <string name="morphe_ghost_play_quick_channel_state_on">ເປີດ Auto-ghost ສຳລັບຊ່ອງນີ້</string>
   <string name="morphe_ghost_play_quick_power_hint">ແຕະເພື່ອປ່ຽນໂໝດ Ghost</string>
   <string name="morphe_ghost_play_quick_timer_title">ໂໝດ Ghost ແບບກຳນົດເວລາ</string>
   <string name="morphe_ghost_play_quick_timer_cancel_keep_on">ລ້າງຕົວຈັບເວລາ (ໃຫ້ເປີດໄວ້)</string>
   <string name="morphe_ghost_play_quick_timer_change">ປ່ຽນເວລາ</string>
-  <string name="morphe_ghost_play_quick_timer_running">ຕົວຈັບເວລາເຮັດວຽກຢູ່ · ເຫຼືອ %d ນາທີ</string>
+  <string name="morphe_ghost_play_quick_timer_running">ຕົວຈັບເວລາເຮັດວຽກຢູ່ · ເຫຼືອ %s ນາທີ</string>
   <string name="morphe_ghost_play_quick_timer_running_sub">ຈະກັບຄືນສູ່ໂໝດປົກກະຕິໂດຍອັດຕະໂນມັດເມື່ອສິ້ນສຸດ</string>
   <string name="morphe_ghost_play_quick_timer_sub">ແຕະເພື່ອເລືອກໄລຍະເວລາ</string>
   <string name="morphe_ghost_play_session_off_toast">ປິດໂໝດຜີສິງ — ກັບຄືນສູ່ການຫຼິ້ນປົກກະຕິ</string>
@@ -2024,16 +2018,16 @@ Second \"item\" text"</string>
   <string name="morphe_ghost_play_timer_cancelled_keep_on_toast">ລ້າງຕົວຈັບເວລາແລ້ວ — ໂໝດຜີສິງ ຍັງຄົງເປີດຢູ່</string>
   <string name="morphe_ghost_play_timer_custom_hint">ກຳນົດນາທີເອງ (1–720)…</string>
   <string name="morphe_ghost_play_timer_invalid_toast">ກະລຸນາປ້ອນໄລຍະເວລາລະຫວ່າງ 1 ຫາ 720 ນາທີ</string>
-  <string name="morphe_ghost_play_timer_set_toast">ໂໝດຜີສິງ ຖືກເປີດໃຊ້ງານເປັນເວລາ %d ນາທີ</string>
+  <string name="morphe_ghost_play_timer_set_toast">ໂໝດ Ghost ເຮັດວຽກເປັນເວລາ %s ນາທີ</string>
   <string name="morphe_ghost_play_toolbar_button_title">ສະແດງປຸ່ມປ່ຽນໂໝດ Ghost ໃນແຖບດ້ານເທິງ</string>
   <string name="morphe_ghost_play_toolbar_button_summary">ວາງປຸ່ມປ່ຽນໂໝດ Ghost ແບບກະທັດຮັດໄວ້ຂ້າງໄອຄອນແຖບດ້ານເທິງ (ແຕະເພື່ອປ່ຽນ, ກົດຄ້າງໄວ້ເພື່ອຄວບຄຸມແບບດ່ວນ)</string>
-  <string name="morphe_ghost_play_toolbar_timed_badge">%dm</string>
+  <string name="morphe_ghost_play_toolbar_timed_badge">%sm</string>
   <string name="morphe_ghost_play_video_active_toast">ໂໝດ Ghost ກຳລັງເຮັດວຽກ — ປະຫວັດການເບິ່ງ ແລະ ການແນະນຳຈະຖືກປົກປ້ອງ</string>
   <string name="morphe_ghost_play_video_off_toast">ປິດໂໝດຜີສິງ ສຳລັບວິດີໂອນີ້</string>
   <string name="morphe_ghost_play_view_history_title">ເປີດປະຫວັດ Ghost ທ້ອງຖິ່ນ</string>
   <string name="morphe_ghost_play_view_history_summary">ເບິ່ງ, ຄົ້ນຫາ, ຫຼິ້ນຕໍ່ໃນໂໝດ Ghost, ຫຼື ລ້າງປະຫວັດໃນອຸປະກອນຂອງທ່ານ</string>
   <string name="morphe_ghost_play_view_history_summary_empty">ຍັງບໍ່ມີການບັນທຶກວິດີໂອ (ເກັບໄວ້ໃນອຸປະກອນນີ້ເທົ່ານັ້ນ)</string>
-  <string name="morphe_ghost_play_view_history_summary_count">ມີວິດີໂອ %1$d ລາຍການຖືກເກັບໄວ້ໃນອຸປະກອນ (%2$s) — ແຕະເພື່ອເບິ່ງ ຫຼື ຫຼິ້ນຕໍ່</string>
+  <string name="morphe_ghost_play_view_history_summary_count">ວິດີໂອ %1$s ລາຍການຖືກເກັບໄວ້ໃນອຸປະກອນ (%2$s) — ແຕະເພື່ອເບິ່ງ ຫຼື ຫຼິ້ນຕໍ່</string>
   <!-- misc.settings.settingsPatch -->
   <string name="morphe_native_snackbar_title">ສະແດງຂໍ້ຄວາມໃນ YouTube snackbar</string>
   <string name="morphe_native_snackbar_summary">ຂໍ້ຄວາມຂອງ Morphe, ເຊັ່ນ: ການຢືນຢັນປຸ່ມເຄື່ອງຫຼິ້ນ, ຈະຖືກສະແດງໃນ YouTube snackbar ແທນທີ່ຈະເປັນປັອບອັບ</string>
@@ -2451,4 +2445,5 @@ AVC (H.264)
   <string name="morphe_export_transcript_saved">ບັນທຶກບົດຖອດຄວາມແລ້ວ</string>
   <string name="morphe_export_transcript_error">ບໍ່ສາມາດບັນທຶກບົດຖອດຄວາມໄດ້</string>
   <string name="morphe_captions_about_community_ass_summary">ແທຣັກຊຸມຊົນ ASS/SSA ໃຊ້ libass ສຳລັບຮູບແບບ ແລະ ແອນິເມຊັນທີ່ຖືກສ້າງຂຶ້ນ. ການຈັດວາງຂອງພວກມັນຈະປະຕິບັດຕາມສະຄຣິບ ແທນທີ່ຈະເປັນການຄວບຄຸມຮູບລັກສະນະປົກກະຕິ. ຟອນທີ່ຫາຍໄປອາດເຮັດໃຫ້ຜົນລັບປ່ຽນແປງ. ຖ້າບໍ່ສາມາດໂຫຼດໄລບຣາຣີທ້ອງຖິ່ນໄດ້, ເຊັ່ນໃນບາງການຕິດຕັ້ງ root, ແທຣັກເຫຼົ່ານີ້ຈະບໍ່ຖືກສະແດງລາຍຊື່.</string>
+  <!-- misc.assistant.settingsAssistantPatch -->
 </resources>

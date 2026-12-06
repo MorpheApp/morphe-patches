@@ -16,6 +16,10 @@
         <string name="summary_key">"First 'item' text
 Second \"item\" text"</string>
 
+    Optional <setting key>_ai_hint strings are only read by the AI settings search and are never
+    shown in the app. Use them to describe what a setting does, or the problem it fixes, in
+    everyday words that are not already in the title or summary.
+
 -->
 <resources>
   <!-- misc.androidauto.androidAutoPatch -->
@@ -28,6 +32,7 @@ Second \"item\" text"</string>
   <!-- app.morphe.patches.music.interaction.jam -->
   <string name="morphe_music_jam_update_host_controls">Актуализирайте Jam пача на хоста, за да използва пауза и възобновяване</string>
   <string name="morphe_music_jam_probe_title">Споделяне на опашката на Jam</string>
+  <string name="morphe_music_jam_probe_ai_hint">Слушайте заедно с приятели на близки устройства и споделяйте един плейлист за възпроизвеждане чрез Wi-Fi</string>
   <string name="morphe_music_jam_probe_summary">Създайте или се присъединете към Jam наблизо и редактирайте опашката му чрез Jam Layer</string>
   <string name="morphe_music_jam_enabled_title">Активиране на споделянето на опашката на Jam</string>
   <string name="morphe_music_jam_enabled_summary">Активира интеграцията с Jam след рестартиране на YouTube Music</string>
@@ -162,14 +167,18 @@ Second \"item\" text"</string>
   <string name="morphe_music_hide_podcast_episode_download_button_summary">Скрива бутона за изтегляне в подкаст предаването</string>
   <string name="morphe_music_hide_explore_shelf_title">Скрий рафт \'Разгледай\'</string>
   <string name="morphe_music_hide_filter_bar_title">Скриване на лентата с филтри</string>
+  <string name="morphe_music_hide_filter_bar_ai_hint">Премахва реда с чипове за настроение и активност в горната част на началния фийд</string>
   <string name="morphe_music_hide_grid_shelves_title">Скрий рафтове с мрежа</string>
+  <string name="morphe_music_hide_grid_shelves_ai_hint">Премахва многоколонните секции с карти от началния фийд и фийда за разглеждане</string>
   <string name="morphe_music_hide_new_button_title">Скриване на бутона „Ново“</string>
   <string name="morphe_music_hide_new_button_summary">Скрива бутона „Ново“ в раздела „Библиотека“</string>
   <string name="morphe_music_hide_list_shelves_title">Скрий списъчни рафтове</string>
+  <string name="morphe_music_hide_list_shelves_ai_hint">Премахва вертикалните редове с песни и плейлистове от фийда на началната страница и разглеждане</string>
   <string name="morphe_music_hide_lyrics_panel_category_title">Панел с текстове</string>
   <string name="morphe_music_hide_new_from_shelf_title">Скрий рафт \'Нови от\'</string>
   <string name="morphe_music_hide_playlist_shelves_title">Скрий плейлист рафтове</string>
   <string name="morphe_music_hide_speed_dial_shelf_title">Скрий рафт \'Бърз набор\'</string>
+  <string name="morphe_music_hide_speed_dial_shelf_ai_hint">Премахва мрежата за бърз избор на любими песни и изпълнители в горната част на началната страница</string>
   <string name="morphe_music_hide_you_may_also_like_section_title">Скриване на секцията „Може също да харесате“</string>
   <string name="morphe_music_hide_your_downloads_shelf_title">Скрий рафта \"Вашите изтегляния\"</string>
   <string name="morphe_music_hide_audio_video_toggle_title">Скрий превключвател за аудио/видео</string>
@@ -336,6 +345,7 @@ Second \"item\" text"</string>
   <!-- flyoutmenu.components.hideFlyoutMenuComponentsPatch -->
   <string name="morphe_music_hide_flyout_menu_components_screen_summary">Изберете кои компоненти да се показват в менютата на плейъра и опашката</string>
   <string name="morphe_music_hide_flyout_menu_3_column_component_title">Скрий 3-колонен компонент</string>
+  <string name="morphe_music_hide_flyout_menu_3_column_component_ai_hint">Премахва горния ред с три бутона в менюто с опции за песен</string>
   <string name="morphe_music_hide_flyout_menu_taste_match_title">Скрий меню \'Съответствие във вкуса\'</string>
   <string name="morphe_music_hide_flyout_menu_add_to_listen_later_title">Скрий меню \"Добавяне към плейлиста \'Слушайте по-късно\'\"</string>
   <string name="morphe_music_hide_flyout_menu_add_to_queue_title">Скрий меню \"Добавяне към опашката\"</string>
@@ -394,6 +404,7 @@ Second \"item\" text"</string>
   <string name="morphe_music_hide_navigation_bar_home_button_title">Скриване на бутона \"Начало\"</string>
   <!-- 'Samples' should be translated using the same localized wording YouTube Music displays for the tab. -->
   <string name="morphe_music_hide_navigation_bar_samples_button_title">Скриване на бутона \"Примери\"</string>
+  <string name="morphe_music_hide_navigation_bar_samples_button_ai_hint">Премахва раздела с кратки музикални клипове от долната лента</string>
   <!-- 'Explore' should be translated using the same localized wording YouTube Music displays for the tab. -->
   <string name="morphe_music_hide_navigation_bar_explore_button_title">Скриване на бутона \"Разгледай\"</string>
   <!-- 'Library' should be translated using the same localized wording YouTube Music displays for the tab. -->
@@ -434,17 +445,20 @@ Second \"item\" text"</string>
   <string name="morphe_music_navigation_bar_glass_preview_library">Библиотека</string>
   <!-- 'Activity' should be translated using the same localized wording YouTube Music displays for the tab. -->
   <string name="morphe_music_hide_activity_button_title">Скриване на бутона „Активност“</string>
+  <string name="morphe_music_hide_activity_button_ai_hint">Премахва иконата с камбанка за известия от горната лента</string>
   <!-- 'Ask Music' should be translated using the same localized wording YouTube Music displays for the tab. -->
   <string name="morphe_music_hide_ask_music_button_title">Скриване на бутона „Задай въпрос на Music“</string>
   <string name="morphe_music_hide_history_button_title">Скрий бутона \"История\"</string>
   <string name="morphe_music_hide_voice_search_button_title">Скриване на бутона „Гласово търсене“</string>
   <string name="morphe_music_hide_sound_search_button_title">Скриване на бутона за \"Звуково търсене\"</string>
+  <string name="morphe_music_hide_sound_search_button_ai_hint">Премахва иконата за разпознаване на песни от лентата за търсене</string>
   <!-- interaction.scrobbling.scrobblingPatch -->
   <string name="morphe_music_scrobbling_summary_logged_out">Не сте влезли. Докоснете, за да конфигурирате</string>
   <string name="morphe_music_scrobbling_log_out">Изход</string>
   <string name="morphe_music_scrobbling_logged_out_toast">Излязохте</string>
   <!-- 'scrobbling' must be kept untranslated -->
   <string name="morphe_music_scrobbling_enabled_title">Активиране на scrobbling</string>
+  <string name="morphe_music_scrobbling_enabled_ai_hint">Автоматично регистрирайте песните, които възпроизвеждате, в Last.fm или ListenBrainz</string>
   <string name="morphe_music_scrobbling_now_playing_title">Изпрати статус \"Слушам в момента\"</string>
   <string name="morphe_music_scrobbling_min_song_duration_title">Минимална продължителност на песента</string>
   <!-- 'scrobbled' must be kept untranslated -->
@@ -472,6 +486,8 @@ Second \"item\" text"</string>
   <string name="morphe_music_listenbrainz_token_toast_cleared">Токенът е изчистен</string>
   <string name="morphe_music_listenbrainz_token_toast_saved">Токенът е запазен</string>
   <string name="morphe_music_listenbrainz_token_toast_invalid_warning">Предупреждение: Запазеният токен е невалиден!</string>
+  <string name="morphe_music_listenbrainz_api_url_title">URL на сървъра</string>
+  <string name="morphe_music_listenbrainz_api_url_summary">Адрес на ListenBrainz API. Променете го, за да използвате собствен съвместим с ListenBrainz сървър, например Maloja или Koito. Пример: https://example.com/apis/listenbrainz</string>
   <string name="morphe_music_lastfm_love_on_like_title">Харесване на харесаните песни</string>
   <string name="morphe_music_lastfm_love_on_like_summary">Автоматично отбелязване на песни като любими в Last.fm, когато ги харесате в YouTube Music (и премахване, когато харесването бъде премахнато или песента е отхвърлена)</string>
   <string name="morphe_music_lastfm_token_title">Last.fm акаунт</string>
@@ -507,6 +523,8 @@ Second \"item\" text"</string>
   <string name="morphe_music_soundproof_skip_ai_artists_title">Пропускай AI изпълнители</string>
   <string name="morphe_music_soundproof_skip_ai_artists_summary">Автоматично прескача песни, чийто изпълнител достига AI прага по-долу</string>
   <string name="morphe_music_soundproof_toast_on_skip_summary">Показва известие, когато песен бъде автоматично прескочена</string>
+  <string name="morphe_music_soundproof_artist_whitelist_title">Бял списък с изпълнители</string>
+  <string name="morphe_music_soundproof_artist_whitelist_summary">Песните на тези изпълнители никога не се пропускат, дори когато общността ги докладва като AI. Въведете имената на изпълнителите, разделени с нов ред</string>
   <string name="morphe_music_soundproof_threshold_title">Праг на откриване</string>
   <string name="morphe_music_soundproof_minimum_ai_percent_title">Минимален брой AI гласове</string>
   <string name="morphe_music_soundproof_minimum_ai_percent_summary">Изпълнителят се счита за AI, когато поне този дял от гласовете за него са за AI</string>
@@ -534,6 +552,7 @@ Second \"item\" text"</string>
   <string name="morphe_music_soundproof_sheet_source">Гласове на общността от базата данни на SoundProof</string>
   <string name="morphe_music_soundproof_sheet_vote_human">Човек</string>
   <string name="morphe_music_soundproof_sheet_vote_ai">AI</string>
+  <string name="morphe_music_soundproof_sheet_never_skip_artist">Никога не пропускай този изпълнител</string>
   <string name="morphe_music_soundproof_sheet_voting_locked">Гласуването е затворено: модератор на SoundProof е проверил този изпълнител</string>
   <string name="morphe_music_soundproof_sheet_live_failed">Не се установи връзка със SoundProof. Гласовете са от дневната база данни и гласуването е недостъпно.</string>
   <string name="morphe_music_soundproof_vote_failed_toast">Гласуването в SoundProof не успя</string>
@@ -541,9 +560,19 @@ Second \"item\" text"</string>
   <string name="morphe_music_soundproof_about_summary">"Данните за изпълнителите идват от SoundProof-Dumps (github.com/NuclearBlox/SoundProof-Dumps) и се изтеглят веднъж дневно. Прескачането не изпраща нищо относно това какво възпроизвеждате. Отварянето на таблицата на SoundProof изпраща текущото име на изпълнителя към сървъра на SoundProof, за да се покажат актуалните гласове и да се гласува. Сървърът разпознава гласуващите по IP адрес, така че вашият глас може да се вижда различно в друга мрежа.
 
 Базата данни е лицензирана по ODC Open Database License (ODbL). Записите от Soul Over AI на xoundbyte са лицензирани по CC BY 4.0. Не е свързано с или одобрено от SoundProof или Soul Over AI."</string>
-  <!-- layout.applemusicartwork.appleMusicArtworkPatch -->
+  <!-- layout.animatedartwork.animatedArtworkPatch -->
+  <string name="morphe_music_animated_artwork_screen_title">Анимирано изображение</string>
+  <string name="morphe_music_animated_artwork_screen_summary">Показване на анимираните изображения на Spotify и Apple Music в плейъра</string>
+  <string name="morphe_music_spotify_canvas_title">Spotify Canvas</string>
+  <string name="morphe_music_spotify_canvas_summary">Показва Spotify Canvas на песента като фон на плейъра, ако песента разполага с такъв. Изисква се Spotify токен. Заглавието и изпълнителят на всяка песен се изпращат към Spotify</string>
+  <string name="morphe_music_animated_artwork_spotify_token_title">Spotify токен</string>
+  <string name="morphe_music_animated_artwork_spotify_token_summary">Бисквичката sp_dc на Spotify. Текстовете на Spotify използват същия токен</string>
+  <string name="morphe_music_animated_artwork_spotify_token_summary_rejected">Spotify вече не приема този токен. Докоснете, за да поставите нова sp_dc бисквичка</string>
   <string name="morphe_music_apple_music_artwork_title">Анимирано обложка на Apple Music</string>
   <string name="morphe_music_apple_music_artwork_summary">Показва анимираното обложка на албума от Apple Music в плейъра, ако албумът има такава. Заглавието, изпълнителят и албумът на всяка песен се изпращат към Apple Music</string>
+  <string name="morphe_music_animated_artwork_priority_title">Предпочитано изображение</string>
+  <string name="morphe_music_animated_artwork_priority_entry_spotify_canvas">Spotify Canvas</string>
+  <string name="morphe_music_animated_artwork_priority_entry_apple_music">Apple Music</string>
   <!-- layout.lyrics.lyricsPatch -->
   <string name="morphe_music_lyrics_device_unavailable">Текстовете не са налични за този файл на устройството.</string>
   <string name="morphe_music_lyrics_enabled_title">Използване на текстове от трети страни</string>
@@ -599,33 +628,33 @@ Second \"item\" text"</string>
   <string name="morphe_music_lyrics_cache_loading_summary">Изчисляване на размера на кеша…</string>
   <string name="morphe_music_lyrics_cache_lyrics_category_title">Кеш на текстовете</string>
   <string name="morphe_music_lyrics_cache_clear_lyrics_title">Изчистване на кеша на текстовете</string>
-  <string name="morphe_music_lyrics_cache_lyrics_summary">%1$s MB (%2$d песни)</string>
+  <string name="morphe_music_lyrics_cache_lyrics_summary">%1$s MB (%2$s песни)</string>
   <string name="morphe_music_lyrics_cache_translation_category_title">Кеш на преводите</string>
   <string name="morphe_music_lyrics_cache_clear_translation_title">Изчистване на кеша на преводите</string>
-  <string name="morphe_music_lyrics_cache_translation_summary">%1$s MB (%2$d превода)</string>
+  <string name="morphe_music_lyrics_cache_translation_summary">%1$s MB (%2$s превода)</string>
   <string name="morphe_music_lyrics_cache_transliteration_category_title">Кеш на транслитерацията</string>
   <string name="morphe_music_lyrics_cache_clear_transliteration_title">Изчистване на кеша на транслитерацията</string>
-  <string name="morphe_music_lyrics_cache_transliteration_summary">%1$s MB (%2$d транслитерации)</string>
+  <string name="morphe_music_lyrics_cache_transliteration_summary">%1$s MB (%2$s транслитерации)</string>
   <string name="morphe_music_lyrics_cache_ai_section_category_title">AI кеш на секцията</string>
   <string name="morphe_music_lyrics_cache_clear_ai_section_title">Изчистване на кеша на AI секциите</string>
-  <string name="morphe_music_lyrics_cache_ai_section_summary">%1$s MB (%2$d комплекта секции)</string>
+  <string name="morphe_music_lyrics_cache_ai_section_summary">%1$s MB (%2$s комплекта секции)</string>
   <string name="morphe_music_lyrics_cache_card_ai_category_title">AI кеш на карти</string>
   <string name="morphe_music_lyrics_cache_clear_card_ai_title">Изчистване на AI кеша на карти</string>
-  <string name="morphe_music_lyrics_cache_card_ai_summary">%1$s MB (%2$d елемента)</string>
-  <string name="morphe_music_lyrics_cache_confirm_card_ai">Изтриване на %1$s MB (%2$d елемента) кеширани карти с истории и ключови думи, съхранени на това устройство?</string>
+  <string name="morphe_music_lyrics_cache_card_ai_summary">%1$s MB (%2$s елемента)</string>
+  <string name="morphe_music_lyrics_cache_confirm_card_ai">Изтриване на %1$s MB (%2$s елемента) кеширани карти с истории и ключови думи, съхранени на това устройство?</string>
   <string name="morphe_music_lyrics_cache_offset_category_title">Кеш на временни отмествания</string>
   <string name="morphe_music_lyrics_cache_clear_offset_title">Изчистване на кеша на временни отмествания</string>
-  <string name="morphe_music_lyrics_cache_offset_summary">%2$d запазени отмествания на песни</string>
+  <string name="morphe_music_lyrics_cache_offset_summary">%2$s запазени отмествания на песни</string>
   <string name="morphe_music_lyrics_cache_total_category_title">Общо използване на кеша</string>
   <string name="morphe_music_lyrics_cache_clear_all_title">Изчистване на целия кеш</string>
-  <string name="morphe_music_lyrics_cache_total_summary">%1$s MB (%2$d елемента)</string>
-  <string name="morphe_music_lyrics_cache_confirm_lyrics">Изтриване на %1$s MB (%2$d песни) кеширани текстове, запазени на това устройство?</string>
-  <string name="morphe_music_lyrics_cache_confirm_translation">Изтриване на %1$s MB (%2$d превода) кеширани преводи, запазени на това устройство?</string>
-  <string name="morphe_music_lyrics_cache_confirm_transliteration">Изтриване на %1$s MB (%2$d транслитерации) кеширани транслитерации, запазени на това устройство?</string>
-  <string name="morphe_music_lyrics_cache_confirm_ai_section">Изтриване на %1$s MB (%2$d комплекта секции) кеширани етикети на AI секции, запазени на това устройство?</string>
-  <string name="morphe_music_lyrics_cache_confirm_offset">Изтриване на %2$d запазени отмествания на песни, запазени на това устройство?</string>
+  <string name="morphe_music_lyrics_cache_total_summary">%1$s MB (%2$s елемента)</string>
+  <string name="morphe_music_lyrics_cache_confirm_lyrics">Изтриване на %1$s MB (%2$s песни) кеширани текстове, съхранени на това устройство?</string>
+  <string name="morphe_music_lyrics_cache_confirm_translation">Изтриване на %1$s MB (%2$s превода) кеширани преводи, съхранени на това устройство?</string>
+  <string name="morphe_music_lyrics_cache_confirm_transliteration">Изтриване на %1$s MB (%2$s транслитерации) кеширани транслитерации, съхранени на това устройство?</string>
+  <string name="morphe_music_lyrics_cache_confirm_ai_section">Изтриване на %1$s MB (%2$s комплекта секции) кеширани AI етикети за секции, съхранени на това устройство?</string>
+  <string name="morphe_music_lyrics_cache_confirm_offset">Изтриване на %2$s записани отмествания на песни, съхранени на това устройство?</string>
   <string name="morphe_music_lyrics_cache_offsets_cleared">Временните отмествания бяха изчистени</string>
-  <string name="morphe_music_lyrics_cache_confirm_all">Изтриване на %1$s MB (%2$d елемента) от всички кеширани данни за текстове, запазени на това устройство?</string>
+  <string name="morphe_music_lyrics_cache_confirm_all">Изтриване на %1$s MB (%2$s елемента) от всички кеширани данни за текстове, съхранени на това устройство?</string>
   <string name="morphe_music_token_dialog_get_token">Вземи токен</string>
   <string name="morphe_music_apple_music_token_title">Apple Music Media-user-token</string>
   <string name="morphe_music_apple_music_token_dialog_instruction">"Поставете бисквитката media-user-token от music.apple.com
@@ -646,6 +675,7 @@ Second \"item\" text"</string>
 3. Копирайте стойността на \"sp_dc\""</string>
   <string name="morphe_music_spotify_token_toast_saved">Spotify: sp_dc е запазен.</string>
   <string name="morphe_music_spotify_token_toast_cleared">Spotify: sp_dc е изчистен</string>
+  <string name="morphe_music_spotify_token_toast_rejected">Spotify: sp_dc вече не работи. Поставете нов в настройките</string>
   <string name="morphe_music_spotify_token_toast_invalid">Spotify: невалиден sp_dc - моля, проверете и опитайте отново</string>
   <string name="morphe_music_apple_token_optional_hint">Apple Music токенът е по избор. Без него Lyrically ще се използва като резервен вариант.</string>
   <string name="morphe_music_deezer_arl_title">Deezer ARL</string>
@@ -790,7 +820,7 @@ Second \"item\" text"</string>
   <string name="morphe_music_lyrics_share_back">Назад към избора на текст</string>
   <string name="morphe_music_lyrics_share_loading_photo">Зареждане на снимка...</string>
   <string name="morphe_music_lyrics_share_preparing">Създаване на карта...</string>
-  <string name="morphe_music_lyrics_share_color_swatch">Цветов нюанс %d</string>
+  <string name="morphe_music_lyrics_share_color_swatch">Цветова палитра %s</string>
   <string name="morphe_music_lyrics_share_unknown_track">Неизвестна песен</string>
   <string name="morphe_music_lyrics_local_romanization_dict_unidict">Китайски и кантонски знаци (UniDict, ~8 MB)</string>
   <string name="morphe_music_lyrics_local_romanization_dict_chinese">Китайски думи (pinyin-pro, ~17 MB)</string>
@@ -924,6 +954,7 @@ Second \"item\" text"</string>
   <string name="morphe_music_lyrics_romanize_failed">Текстът не можа да бъде романизиран.</string>
   <string name="morphe_music_lyrics_romanize_language_none">Без</string>
   <string name="morphe_music_lyrics_ruby_language_title">Целеви език за Ruby</string>
+  <string name="morphe_music_lyrics_ruby_language_ai_hint">Изберете кой език да получи фуригана или guides за произношение над знаците</string>
   <string name="morphe_music_lyrics_romanize_only">Само романизация</string>
   <string name="morphe_music_lyrics_dual_only">Двоен режим</string>
   <string name="morphe_music_lyrics_copied">Копирано в клипборда</string>
@@ -1037,6 +1068,7 @@ Second \"item\" text"</string>
   <string name="morphe_music_crossfade_setup_dialog_title">Настройка на преливане</string>
   <string name="morphe_music_crossfade_setup_unavailable_message">За преливането е необходимият пач \'Spoof video streams\'. Пачнете приложението отново, като го включите.</string>
   <string name="morphe_music_discord_rpc_screen_title">Discord Rich Presence</string>
+  <string name="morphe_music_discord_rpc_screen_ai_hint">Показва песента, която слушате, в статуса на вашия потребителски профил в Discord</string>
   <string name="morphe_music_discord_rpc_about_summary">"Discord Rich Presence показва възпроизвежданата песен във вашия профил в Discord
 
 Ако приложението Discord е инсталирано на това устройство, песента се показва в профила, в който е вписан потребителят. В противен случай влезте с вашия Discord акаунт
@@ -1090,16 +1122,21 @@ Second \"item\" text"</string>
   <string name="morphe_music_audio_video_switch_queue_failed">Не е възможно да се превключат версиите в текущата опашка</string>
   <!-- video.audio.loudness.smartLoudnessPatch -->
   <string name="morphe_music_smart_loudness_title">Интелигентен контрол на силата на звука</string>
+  <string name="morphe_music_smart_loudness_ai_hint">Нормализира силата на звука на траковете между тихите и силните песни от менюто на плейъра</string>
   <string name="morphe_music_smart_loudness_summary">Добавя интелигентен контрол на силата на звука към менюто на плейъра за промяна на целевата сила на звука. Няма ефект при стриминг към високоговорител Sonos или когато нормализирането на силата на звука е изключено</string>
-  <!-- LKFS is a unit of loudness. %1$d is a negative number. -->
-  <string name="morphe_music_smart_loudness_target_value">%1$d LKFS</string>
+  <!-- LKFS is a unit of loudness. %s is a negative number. -->
+  <string name="morphe_music_smart_loudness_target_value">%s LKFS</string>
   <string name="morphe_music_smart_loudness_target_title">Целева сила на звука</string>
   <string name="morphe_music_smart_loudness_max_gain">Максимално усилване</string>
-  <string name="morphe_music_smart_loudness_gain_value">+%1$d dB</string>
-  <string name="morphe_music_smart_loudness_gain_warning">Усилването над +3 dB може да причини изкривяване. Текущото максимално усилване е +%1$d dB</string>
+  <string name="morphe_music_smart_loudness_gain_value">+%s dB</string>
+  <string name="morphe_music_smart_loudness_gain_warning">Усилването над +3 dB може да причини изкривяване. Текущото максимално усилване е +%s dB</string>
   <string name="morphe_music_smart_loudness_auto_limit">Автоматично намаляване на изкривяването</string>
   <string name="morphe_music_smart_loudness_auto_limit_summary">Ограничава усилването до +2 dB. По-високо усилване без тази опция изисква потвърждение</string>
-  <string name="morphe_music_smart_loudness_confirm_gain">Да се усилят тихите песни до +%1$d dB? Гласните части се компресират, а Crossfade ограничава застъпването на песните, но аудиото все още може да прелимитира и да се изкриви.</string>
+  <string name="morphe_music_smart_loudness_confirm_gain">Усилване на тихите песни до +%s dB? Гласните части се компресират, а Crossfade ограничава застъпването на песните, но аудиото все още може да се изпръска и изкриви.</string>
+  <string name="morphe_music_smart_loudness_song_boost">Усилване на силата на песента</string>
+  <string name="morphe_music_smart_loudness_song_boost_summary">Повишава силата на всички песни до два пъти амплитудата (+6 dB). Гласните части се компресират</string>
+  <string name="morphe_music_smart_loudness_song_boost_confirm">Усилване на всички песни с %s%%? Гласните части се компресират, но аудиото все още може да се изкриви. Високият звук може да увреди слуха ви, високоговорителите и слушалките.</string>
+  <string name="morphe_music_smart_loudness_confirm_gain">Усилване на тихите песни до +%1$s dB? Гласните части се компресират, а Crossfade ограничава припокриващите се песни, но аудиото все още може да клипира и да се изкриви.</string>
   <!-- interaction.downloads.smartDownloadsPatch -->
   <string name="morphe_music_smart_downloads_screen_title">Интелигентни изтегляния</string>
   <string name="morphe_music_smart_downloads_screen_summary">Автоматично изтегляйте песните, които възпроизвеждате често</string>
@@ -1239,4 +1276,58 @@ Second \"item\" text"</string>
   <string name="morphe_music_smart_downloads_confirm_clear_msg">Закрепените и защитените песни се запазват.</string>
   <string name="morphe_music_smart_downloads_clear_btn">Премахване</string>
   <string name="morphe_music_smart_downloads_cleared_toast">Песните бяха премахнати</string>
+  <!-- misc.assistant.settingsAssistantPatch -->
+  <string name="morphe_settings_assistant_hint">напр. скриване на бутона за надграждане, показване на текстове, прескачане на спонсорирани сегменти</string>
+  <string name="morphe_settings_assistant_offtopic_note">Намирам само настройки за персонализиране и модификация на приложението YouTube Music. Опитайте нещо като \"скрий бутона за надграждане\" или \"покажи текстовете\".</string>
+  <string name="morphe_music_builtin_restricted_mode_title">Рестриктивен режим</string>
+  <string name="morphe_music_builtin_restricted_mode_path">Настройки &gt; Общи &gt; Рестриктивен режим</string>
+  <string name="morphe_music_builtin_restricted_mode_does">Скрива песни и видеоклипове, които може да са за възрастни.</string>
+  <string name="morphe_music_builtin_captions_title">Субтитри</string>
+  <string name="morphe_music_builtin_captions_path">Настройки &gt; Общи &gt; Субтитри</string>
+  <string name="morphe_music_builtin_captions_does">Задаване на предпочитанията за субтитрите.</string>
+  <string name="morphe_music_builtin_equalizer_title">Еквалайзер</string>
+  <string name="morphe_music_builtin_equalizer_path">Настройки &gt; Възпроизвеждане &gt; Еквалайзер</string>
+  <string name="morphe_music_builtin_equalizer_does">Регулира звука, например басите и високите честоти.</string>
+  <string name="morphe_music_builtin_autoplay_title">Автоматично възпроизвеждане</string>
+  <string name="morphe_music_builtin_autoplay_path">Настройки &gt; Възпроизвеждане &gt; Автоматично възпроизвеждане</string>
+  <string name="morphe_music_builtin_autoplay_does">Добавя подобни песни, когато опашката ви приключи.</string>
+  <string name="morphe_music_builtin_external_devices_title">Позволяване на външни устройства да стартират възпроизвеждането</string>
+  <string name="morphe_music_builtin_external_devices_path">Настройки &gt; Възпроизвеждане &gt; Позволяване на външни устройства да стартират възпроизвеждането</string>
+  <string name="morphe_music_builtin_external_devices_does">Позволява на Bluetooth на автомобила или на слушалките да стартират музиката.</string>
+  <string name="morphe_music_builtin_double_tap_seek_title">Двойно докосване за превъртане</string>
+  <string name="morphe_music_builtin_double_tap_seek_path">Настройки &gt; Възпроизвеждане &gt; Двойно докосване за превъртане</string>
+  <string name="morphe_music_builtin_double_tap_seek_does">Задава колко секунди се прескачат при двойно докосване.</string>
+  <string name="morphe_music_builtin_audio_quality_mobile_title">Качество на аудиото през мобилна мрежа</string>
+  <string name="morphe_music_builtin_audio_quality_mobile_path">Настройки &gt; Спестяване на данни &gt; Качество на аудиото в мобилна мрежа</string>
+  <string name="morphe_music_builtin_audio_quality_mobile_does">Задава качеството на стрийминга при мобилни данни.</string>
+  <string name="morphe_music_builtin_audio_quality_wifi_title">Качество на аудиото през Wi-Fi</string>
+  <string name="morphe_music_builtin_audio_quality_wifi_path">Настройки &gt; Спестяване на данни &gt; Качество на аудиото през Wi-Fi</string>
+  <string name="morphe_music_builtin_audio_quality_wifi_does">Задава качеството на стрийминга през Wi-Fi.</string>
+  <string name="morphe_music_builtin_limit_mobile_data_title">Ограничаване на използването на мобилни данни</string>
+  <string name="morphe_music_builtin_limit_mobile_data_path">Настройки &gt; Спестяване на данни &gt; Ограничаване на използването на мобилни данни</string>
+  <string name="morphe_music_builtin_limit_mobile_data_does">Стриймва HD видео само през Wi-Fi.</string>
+  <string name="morphe_music_builtin_no_music_videos_title">Не възпроизвежда музикални клипове</string>
+  <string name="morphe_music_builtin_no_music_videos_path">Настройки &gt; Спестяване на данни &gt; Не възпроизвеждай музикални клипове</string>
+  <string name="morphe_music_builtin_no_music_videos_does">Възпроизвежда само аудио версии вместо музикални клипове.</string>
+  <string name="morphe_music_builtin_no_podcast_videos_title">Не възпроизвеждай видеоклипове на подкасти</string>
+  <string name="morphe_music_builtin_no_podcast_videos_path">Настройки &gt; Спестяване на данни &gt; Не възпроизвеждай видеоклипове на подкасти</string>
+  <string name="morphe_music_builtin_no_podcast_videos_does">Възпроизвежда епизодите на подкастите само като аудио.</string>
+  <string name="morphe_music_builtin_device_files_title">Покажи файлове от устройството</string>
+  <string name="morphe_music_builtin_device_files_path">Настройки &gt; Изтегляния и памет &amp; памет &gt; Покажи файлове от устройството</string>
+  <string name="morphe_music_builtin_device_files_does">Показва аудио файловете, съхранени на вашия телефон.</string>
+  <string name="morphe_music_builtin_download_wifi_title">Изтегляне само през Wi-Fi</string>
+  <string name="morphe_music_builtin_download_wifi_path">Настройки &gt; Изтегляния и памет &amp; памет &gt; Изтегляне само през Wi-Fi</string>
+  <string name="morphe_music_builtin_download_wifi_does">Изтегляне само през Wi-Fi.</string>
+  <string name="morphe_music_builtin_download_quality_title">Качество на изтегляне</string>
+  <string name="morphe_music_builtin_download_quality_path">Настройки &gt; Изтегляния и памет &amp; памет &gt; Аудио качество / Видео качество</string>
+  <string name="morphe_music_builtin_download_quality_does">Задава качеството на изтегляне.</string>
+  <string name="morphe_music_builtin_smart_downloads_title">Интелигентни изтегляния</string>
+  <string name="morphe_music_builtin_smart_downloads_path">Настройки &gt; Изтегляния и памет &amp; памет &gt; Интелигентни изтегляния</string>
+  <string name="morphe_music_builtin_smart_downloads_does">Автоматично изтегля песни, които са слушани наскоро.</string>
+  <string name="morphe_music_builtin_notifications_title">Известия</string>
+  <string name="morphe_music_builtin_notifications_path">Настройки &gt; Известия</string>
+  <string name="morphe_music_builtin_notifications_does">Избира кои известия да ви изпраща YouTube Music.</string>
+  <string name="morphe_music_builtin_history_title">История на гледането и търсенето</string>
+  <string name="morphe_music_builtin_history_path">Настройки &gt; Поверителност и данни &amp; данни &gt; Паузиране на историята на гледането / Паузиране на историята на търсенето</string>
+  <string name="morphe_music_builtin_history_does">Паузира историята на гледането или търсенето.</string>
 </resources>

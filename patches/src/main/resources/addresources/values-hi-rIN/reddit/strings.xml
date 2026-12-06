@@ -16,6 +16,10 @@
         <string name="summary_key">"First 'item' text
 Second \"item\" text"</string>
 
+    Optional <setting key>_ai_hint strings are only read by the AI settings search and are never
+    shown in the app. Use them to describe what a setting does, or the problem it fixes, in
+    everyday words that are not already in the title or summary.
+
 -->
 <resources>
   <!-- ad.hideAdsPatch -->
@@ -58,6 +62,10 @@ Second \"item\" text"</string>
   <string name="morphe_feed_auto_scroll_speed_entry_very_fast">बहुत तेज़</string>
   <string name="morphe_feed_auto_scroll_start">ऑटो-स्क्रोल शुरू करें</string>
   <string name="morphe_feed_auto_scroll_stop">ऑटो-स्क्रोल रोकें</string>
+  <!-- layout.snapscroll.snapFeedScrollPatch -->
+  <string name="morphe_snap_feed_scroll_title">स्नैप फ़ीड स्क्रॉलिंग</string>
+  <string name="morphe_snap_feed_scroll_summary_on">प्रत्येक फ्लिक अगले या पिछले पोस्ट के शीर्ष तक सरकता है। धीरे से ड्रैग करने पर सामान्य रूप से स्क्रॉल होता है</string>
+  <string name="morphe_snap_feed_scroll_summary_off">फ्लिक्स फ़ीड को स्वतंत्र रूप से स्क्रॉल करते हैं</string>
   <!-- layout.avatars.highQualityAvatarsPatch -->
   <string name="morphe_high_quality_avatars_title">उच्च गुणवत्ता वाले अवतार</string>
   <string name="morphe_high_quality_avatars_summary">उपयोगकर्ता अवतारों को पूर्ण रिज़ॉल्यूशन में दिखाता है</string>
@@ -165,6 +173,8 @@ Second \"item\" text"</string>
   <string name="morphe_glass_navigation_bar_color_entry_auto">स्वचालित</string>
   <string name="morphe_glass_navigation_bar_color_entry_light">हल्का</string>
   <string name="morphe_glass_navigation_bar_color_entry_dark">गहरा</string>
+  <string name="morphe_glass_navigation_bar_grain_title">ग्रेन</string>
+  <string name="morphe_glass_navigation_bar_grain_summary">कांच पर बारीक ग्रेन, फ्रॉस्टेड एक्रिलिक की तरह। यह तेज़ ब्लर में कलर बैंडिंग को भी छुपाता है</string>
   <string name="morphe_glass_navigation_bar_height_title">ऊँचाई</string>
   <string name="morphe_glass_navigation_bar_height_summary">फ़ोन पर बार की ऊंचाई</string>
   <string name="morphe_glass_navigation_bar_label_beside_icon_title">आइकन के बगल में लेबल</string>
@@ -184,6 +194,10 @@ Second \"item\" text"</string>
   <string name="morphe_glass_navigation_bar_preset_entry_material">Material 3</string>
   <string name="morphe_glass_navigation_bar_preset_entry_one_ui">One UI</string>
   <string name="morphe_glass_navigation_bar_preset_entry_color_os">ColorOS</string>
+  <string name="morphe_glass_navigation_bar_readability_title">पठनीयता</string>
+  <string name="morphe_glass_navigation_bar_readability_summary">यह हल्के फ्रॉस्टेड ग्लास के पीछे के पेज को हल्का और गहरे ग्लास के पीछे उसे गहरा करता है, ताकि आइकन और लेबल स्पष्ट रहें</string>
+  <string name="morphe_glass_navigation_bar_refraction_title">अपवर्तन</string>
+  <string name="morphe_glass_navigation_bar_refraction_summary">फ्रॉस्टेड ग्लास एक लेंस की तरह अपने किनारों के पीछे के पेज को मोड़ देता है</string>
   <string name="morphe_glass_navigation_bar_round_ends_title">राउंड एंड्स</string>
   <string name="morphe_glass_navigation_bar_round_ends_summary_on">किनारे पूरी तरह से गोल हैं</string>
   <string name="morphe_glass_navigation_bar_round_ends_summary_off">किनारों के कोने गोल हैं</string>
@@ -191,9 +205,14 @@ Second \"item\" text"</string>
   <string name="morphe_glass_navigation_bar_search_button_summary_on">खोज नेविगेशन बार के बगल में एक गोल बटन है, या टैबलेट पर साइड रेल के नीचे है। इसे बार के अंदर रखने के लिए, नेविगेशन बार एडिट करें में खोज जोड़ें</string>
   <string name="morphe_glass_navigation_bar_search_button_summary_off">खोज होम के शीर्ष पर है</string>
   <string name="morphe_glass_navigation_bar_search_button_label">खोजें</string>
+  <string name="morphe_glass_navigation_bar_shine_title">चमक</string>
+  <string name="morphe_glass_navigation_bar_shine_summary">कांच के किनारे पर पड़ती रोशनी, कोनों पर अधिक चमकदार, और ऊपर की ओर हल्की चमक के साथ</string>
   <string name="morphe_glass_navigation_bar_show_labels_title">लेबल दिखाएँ</string>
   <string name="morphe_glass_navigation_bar_show_labels_summary_on">बटन अपने लेबल दिखाते हैं</string>
   <string name="morphe_glass_navigation_bar_show_labels_summary_off">बटन केवल आइकन दिखाते हैं</string>
+  <string name="morphe_glass_navigation_bar_sliding_selection_title">स्लाइडिंग सिलेक्शन</string>
+  <string name="morphe_glass_navigation_bar_sliding_selection_summary_on">हाइलाइट चयनित बटन की ओर स्लाइड करता है</string>
+  <string name="morphe_glass_navigation_bar_sliding_selection_summary_off">हाइलाइट बिना स्लाइड किए चयनित बटन पर जाता है</string>
   <string name="morphe_glass_navigation_bar_strength_title">कॉन्ट्रास्ट</string>
   <string name="morphe_glass_navigation_bar_strength_entry_clear">साफ़ करें</string>
   <string name="morphe_glass_navigation_bar_strength_entry_balanced">संतुलित</string>
@@ -280,6 +299,8 @@ Second \"item\" text"</string>
   <string name="morphe_navigation_bar_shortcut_morphe_editor">Morphe सेटिंग्स</string>
   <string name="morphe_navigation_bar_shortcut_popular">लोकप्रिय</string>
   <string name="morphe_navigation_bar_shortcut_popular_editor">r/popular</string>
+  <string name="morphe_navigation_bar_shortcut_saved">सेव किया गया</string>
+  <string name="morphe_navigation_bar_shortcut_saved_editor">सेव की गई पोस्ट</string>
   <string name="morphe_navigation_bar_shortcut_settings">सेटिंग्स</string>
   <string name="morphe_navigation_bar_shortcut_settings_editor">Reddit सेटिंग</string>
   <string name="morphe_navigation_bar_tab_answers">जवाब</string>
@@ -294,7 +315,7 @@ Second \"item\" text"</string>
   <string name="morphe_navigation_bar_tabs_title">नेविगेशन बार एडिट करें</string>
   <string name="morphe_navigation_bar_tabs_dialog_summary_profile">पुनर्व्यवस्थित करने के लिए ड्रैग करें। होम को हटाया नहीं जा सकता। You को हटाने पर यह टॉप बार में एक आइकन के रूप में दिखाई देगा। परिवर्तन Reddit को रीस्टार्ट करने के बाद लागू होंगे।</string>
   <string name="morphe_navigation_bar_tabs_dialog_summary">पुनर्व्यवस्थित करने के लिए ड्रैग करें। होम और You को हटाया नहीं जा सकता। परिवर्तन Reddit को रीस्टार्ट करने के बाद लागू होंगे।</string>
-  <string name="morphe_navigation_bar_tabs_full">बार में %d बटन तक आ सकते हैं। दूसरा जोड़ने के लिए एक हटाएं।</string>
+  <string name="morphe_navigation_bar_tabs_full">बार में %s बटन तक समा सकते हैं। दूसरा जोड़ने के लिए एक को हटा दें।</string>
   <string name="morphe_navigation_bar_tabs_removed">हटाया गया</string>
   <string name="morphe_subreddit_create_button_title">कम्युनिटीज़ में क्रिएट बटन</string>
   <string name="morphe_subreddit_create_button_summary">जब नेविगेशन बार से \'बनाएं\' हटा दिया जाता है, तो यह कम्युनिटीज़ में \'पोस्ट बनाएं\' बटन दिखाता है</string>
@@ -416,6 +437,8 @@ Second \"item\" text"</string>
   <!-- layout.statusbar.seeThroughStatusBarPatch -->
   <string name="morphe_see_through_status_bar_title">पारदर्शी स्टेटस बार</string>
   <string name="morphe_see_through_status_bar_summary">होम फीड स्टेटस बार के नीचे ऊपर की ओर स्क्रोल होता है और उसमें विलीन हो जाता है। केवल फ़ोन लेआउट के लिए</string>
+  <string name="morphe_see_through_status_bar_fade_title">स्टेटस बार फेड</string>
+  <string name="morphe_see_through_status_bar_fade_summary">स्टेटस बार के नीचे फ़ीड के ऊपरी हिस्से को शेड करता है ताकि घड़ी और आइकन पढ़ने योग्य रहें। पूरी तरह से साफ़ स्टेटस बार के लिए इसे बंद करें</string>
   <!-- layout.subredditdialog.removeSubRedditDialogPatch -->
   <string name="morphe_remove_mature_post_dialog_title">मैच्योर पोस्ट डायलॉग हटाएँ</string>
   <string name="morphe_remove_mature_post_dialog_summary">18+ पोस्ट खोलते समय मैच्योर कंटेंट चेतावनी को स्वचालित रूप से स्वीकार करता है। इसके लिए Reddit सेटिंग्स में मैच्योर कंटेंट सक्षम होना आवश्यक है</string>
@@ -638,4 +661,5 @@ Second \"item\" text"</string>
   <string name="morphe_share_post_content_preparing">शेयर करने की तैयारी हो रही है...</string>
   <!-- Shared Reddit strings -->
   <string name="morphe_filters_saved">बदलाव लागू करने के लिए फ़ीड को रिफ्रेश करें</string>
+  <!-- misc.assistant.settingsAssistantPatch -->
 </resources>

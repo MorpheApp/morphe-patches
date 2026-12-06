@@ -16,6 +16,10 @@
         <string name="summary_key">"First 'item' text
 Second \"item\" text"</string>
 
+    Optional <setting key>_ai_hint strings are only read by the AI settings search and are never
+    shown in the app. Use them to describe what a setting does, or the problem it fixes, in
+    everyday words that are not already in the title or summary.
+
 -->
 <resources>
   <!-- misc.settings.settingsResourcePatch -->
@@ -23,6 +27,8 @@ Second \"item\" text"</string>
   <string name="morphe_settings_save">適用</string>
   <string name="morphe_settings_reset">リセット</string>
   <string name="morphe_settings_reset_color">色を初期化</string>
+  <string name="morphe_settings_move_up">上に移動</string>
+  <string name="morphe_settings_move_down">下に移動</string>
   <string name="morphe_settings_color_invalid">色の値が無効です</string>
   <string name="morphe_settings_restart_title">再起動が必要です</string>
   <string name="morphe_settings_restart_dialog_message">この変更を反映するにはアプリを再起動してください</string>
@@ -37,6 +43,7 @@ Second \"item\" text"</string>
   <string name="morphe_settings_search_no_results_title">「%s」に対する検索結果が見つかりませんでした</string>
   <string name="morphe_settings_search_no_results_summary">別のキーワードを試してください</string>
   <string name="morphe_settings_search_recent_searches">最近の検索</string>
+  <string name="morphe_settings_search_more_results">その他の結果</string>
   <string name="morphe_settings_search_remove_message">検索履歴から削除しますか？</string>
   <string name="morphe_settings_search_remove">検索履歴から削除</string>
   <string name="morphe_settings_search_clear_history">検索履歴を消去</string>
@@ -68,6 +75,7 @@ Second \"item\" text"</string>
   <string name="morphe_show_menu_icons_title">Morphe の設定にアイコンを表示</string>
   <string name="morphe_settings_menu_copy_path">階層をコピーしました (%s)</string>
   <string name="morphe_language_title">Morphe の言語</string>
+  <string name="morphe_language_ai_hint">電話とは別の言語でアプリを使用する</string>
   <string name="morphe_language_user_dialog_message">"一部の言語では、翻訳が存在しない、または不完全である可能性があります。
 
 新しい言語を翻訳する、または既存の翻訳を改善するには、morphe.software/translate にアクセスしてください。"</string>
@@ -80,6 +88,13 @@ Second \"item\" text"</string>
   <string name="morphe_settings_export_file">ファイル出力</string>
   <string name="morphe_settings_export_file_success">設定のファイル出力に成功しました</string>
   <string name="morphe_settings_export_file_failed">設定のファイル出力に失敗しました</string>
+  <string name="morphe_settings_copy_too_large_title">設定が大きすぎてコピーできません</string>
+  <string name="morphe_settings_copy_too_large_message">"設定内容が多すぎるため、一部のキーボードではコピーできず、設定の一部が失われる可能性があります。
+
+設定内容をすべて保存するにはファイルにエクスポートするか、最も容量の大きい設定を除いてコピーしてください。"</string>
+  <string name="morphe_settings_copy_without_large">最大の設定を除いてコピー</string>
+  <!-- %s is a comma separated list of the setting keys that were not copied -->
+  <string name="morphe_settings_copy_without_large_success">以下を除いて設定をコピーしました: %s</string>
   <!-- Names which part of Morphe the About dialog is about, under the name "Morphe". The Morphe app says "Manager" in the same place -->
   <string name="morphe_settings_about_component">パッチ</string>
   <string name="morphe_settings_about_version">バージョン</string>
@@ -190,6 +205,7 @@ Second \"item\" text"</string>
 探索の途中で挙動が現れなくなったため、複数のフラグが関与しているか、回答のいずれかが間違っていた可能性があります"</string>
   <!-- Could be its own resource file, but for simplicity it's shared among all apps. -->
   <!-- misc.gms.gmsCoreSupportResourcePatch -->
+  <string name="microg_settings_ai_hint">Googleアカウントのサインイン、GmsCore、およびバックグラウンドプッシュ通知設定を管理します</string>
   <string name="microg_settings_summary">MicroG の設定メニューを開く</string>
   <!-- Translations of this should not be longer than the original English text, otherwise the text can be clipped and not entirely shown. -->
   <string name="gms_core_toast_not_installed_message">MicroG がインストールされていません。インストールしてください</string>
@@ -284,4 +300,42 @@ MicroG に対するバッテリー最適化を無効にしても、バッテリ�
   <string name="morphe_settings_delete">削除</string>
   <string name="morphe_settings_remove">削除</string>
   <string name="morphe_settings_update">アップデート</string>
+  <!-- Settings assistant -->
+  <string name="morphe_settings_assistant_title">希望する内容を入力してください</string>
+  <string name="morphe_settings_assistant_summary_gemini">Geminiが最適な設定を見つけます</string>
+  <string name="morphe_settings_assistant_summary_search">内容を説明して最適な設定を見つける</string>
+  <string name="morphe_settings_assistant_summary_local">デバイス上のAI検索により、意図に沿った設定が見つかります</string>
+  <string name="morphe_settings_assistant_suggestions">AIによる提案</string>
+  <string name="morphe_settings_assistant_best_matches">最適な一致</string>
+  <string name="morphe_settings_ai_search_title">AI検索</string>
+  <string name="morphe_settings_ai_search_summary">希望する内容を説明して設定を見つける</string>
+  <string name="morphe_settings_ai_search_summary_unavailable">AI検索は新しいスマートフォンで利用可能です</string>
+  <string name="morphe_settings_ai_search_delete_title">AI検索のダウンロードデータを削除しますか？</string>
+  <string name="morphe_settings_ai_search_delete_message">%s の空き容量を増やします。AI検索を再度オンにすると、Wi-Fi経由で再ダウンロードされます。</string>
+  <string name="morphe_settings_ai_search_delete_confirm">削除</string>
+  <string name="morphe_settings_ai_search_delete_keep">保持</string>
+  <string name="morphe_settings_assistant_downloading">Geminiを準備中… %d%%</string>
+  <string name="morphe_settings_assistant_downloading_starting">Geminiを準備中…</string>
+  <string name="morphe_settings_assistant_looking">%1$s 内を検索中…</string>
+  <string name="morphe_settings_assistant_unavailable">スマート回答にはGemini Nano搭載のスマートフォンが必要です。代わりに検索を使用します</string>
+  <string name="morphe_settings_assistant_unavailable_download">このスマートフォンにはGemini Nanoが搭載されていません。AI検索をダウンロードして意図に基づいた設定検索を行うか、引き続きワード検索をご利用ください</string>
+  <string name="morphe_settings_assistant_model_failed">この電話ではAI検索を開始できませんでした。代わりにワード検索を使用します</string>
+  <string name="morphe_settings_assistant_model_download">AI検索をダウンロード</string>
+  <string name="morphe_settings_assistant_model_download_title">AI検索をダウンロードしますか？</string>
+  <string name="morphe_settings_assistant_model_download_message">AI検索は、入力した単語だけでなく、意味に基づいて設定を検索します。%sを一度ダウンロードして電話内で動作するため、入力した内容が外部に送信されることはありません。</string>
+  <string name="morphe_settings_assistant_model_download_confirm">ダウンロード</string>
+  <string name="morphe_settings_assistant_model_cancel">ダウンロードをキャンセル</string>
+  <string name="morphe_settings_assistant_model_downloading">AI検索をダウンロード中… %d%%</string>
+  <string name="morphe_settings_assistant_model_verifying">ダウンロードを確認中…</string>
+  <string name="morphe_settings_assistant_model_loading">AI検索を起動中…</string>
+  <string name="morphe_settings_assistant_model_indexing">AI検索を準備中… %d%%</string>
+  <string name="morphe_settings_assistant_model_download_failed">ダウンロードに失敗しました。インターネット接続を確認してもう一度お試しください。</string>
+  <string name="morphe_settings_assistant_model_no_space">ストレージ容量が不足しています。ダウンロードには %s の空き容量が必要です。</string>
+  <string name="morphe_settings_assistant_no_match">Morpheはまだそれを行うことができません</string>
+  <string name="morphe_settings_assistant_reason_match">「%s」に一致</string>
+  <string name="morphe_settings_assistant_linked_reason">上の %1$s で言及されています</string>
+  <string name="morphe_settings_assistant_more">役立つ可能性のあるその他の設定</string>
+  <string name="morphe_settings_assistant_builtin_header">%1$s 自の設定内</string>
+  <string name="morphe_settings_assistant_builtin_help">タップして%1$sの設定を開き、パスに従ってください。</string>
+  <string name="morphe_settings_assistant_builtin_open_cd">%1$s、%2$sの設定を開いて</string>
 </resources>

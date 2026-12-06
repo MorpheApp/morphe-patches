@@ -16,6 +16,10 @@
         <string name="summary_key">"First 'item' text
 Second \"item\" text"</string>
 
+    Optional <setting key>_ai_hint strings are only read by the AI settings search and are never
+    shown in the app. Use them to describe what a setting does, or the problem it fixes, in
+    everyday words that are not already in the title or summary.
+
 -->
 <resources>
   <!-- ad.hideAdsPatch -->
@@ -58,6 +62,10 @@ Second \"item\" text"</string>
   <string name="morphe_feed_auto_scroll_speed_entry_very_fast">Очень быстро</string>
   <string name="morphe_feed_auto_scroll_start">Запустить автопрокрутку</string>
   <string name="morphe_feed_auto_scroll_stop">Остановить автопрокрутку</string>
+  <!-- layout.snapscroll.snapFeedScrollPatch -->
+  <string name="morphe_snap_feed_scroll_title">Прилипание ленты</string>
+  <string name="morphe_snap_feed_scroll_summary_on">Каждое быстрое движение плавно переносит к началу следующего или предыдущего поста. Медленная прокрутка работает как обычно</string>
+  <string name="morphe_snap_feed_scroll_summary_off">Быстрые движения прокручивают ленту свободно</string>
   <!-- layout.avatars.highQualityAvatarsPatch -->
   <string name="morphe_high_quality_avatars_title">Высокое качество аватаров</string>
   <string name="morphe_high_quality_avatars_summary">Отображать аватары пользователей в полном разрешении</string>
@@ -165,6 +173,8 @@ Second \"item\" text"</string>
   <string name="morphe_glass_navigation_bar_color_entry_auto">Авто</string>
   <string name="morphe_glass_navigation_bar_color_entry_light">Светлая</string>
   <string name="morphe_glass_navigation_bar_color_entry_dark">Тёмная</string>
+  <string name="morphe_glass_navigation_bar_grain_title">Зернистость</string>
+  <string name="morphe_glass_navigation_bar_grain_summary">Мелкое зерно поверх стекла, как у матового акрила. Также скрывает цветовые полосы при сильном размытии</string>
   <string name="morphe_glass_navigation_bar_height_title">Высота</string>
   <string name="morphe_glass_navigation_bar_height_summary">Высота панели на телефонах</string>
   <string name="morphe_glass_navigation_bar_label_beside_icon_title">Подпись рядом со значком</string>
@@ -184,6 +194,10 @@ Second \"item\" text"</string>
   <string name="morphe_glass_navigation_bar_preset_entry_material">Material 3</string>
   <string name="morphe_glass_navigation_bar_preset_entry_one_ui">One UI</string>
   <string name="morphe_glass_navigation_bar_preset_entry_color_os">ColorOS</string>
+  <string name="morphe_glass_navigation_bar_readability_title">Читаемость</string>
+  <string name="morphe_glass_navigation_bar_readability_summary">Осветляет страницу за светлым матовым стеклом и затемняет за темным, чтобы иконки и надписи оставались четкими</string>
+  <string name="morphe_glass_navigation_bar_refraction_title">Рефракция</string>
+  <string name="morphe_glass_navigation_bar_refraction_summary">Матовое стекло изгибает страницу за своими краями, подобно линзе</string>
   <string name="morphe_glass_navigation_bar_round_ends_title">Закругленные края</string>
   <string name="morphe_glass_navigation_bar_round_ends_summary_on">Края полностью закруглены</string>
   <string name="morphe_glass_navigation_bar_round_ends_summary_off">Края имеют закругленные углы</string>
@@ -191,9 +205,14 @@ Second \"item\" text"</string>
   <string name="morphe_glass_navigation_bar_search_button_summary_on">Поиск представляет собой круглую кнопку рядом с навигационной панелью или под боковой панелью на планшетах. Чтобы поместить её внутрь панели, добавьте \"Поиск\" в разделе \"Изменить навигационную панель\"</string>
   <string name="morphe_glass_navigation_bar_search_button_summary_off">Поиск находится в верхней части главного экрана</string>
   <string name="morphe_glass_navigation_bar_search_button_label">Поиск</string>
+  <string name="morphe_glass_navigation_bar_shine_title">Блеск</string>
+  <string name="morphe_glass_navigation_bar_shine_summary">Свет, падающий на край стекла, становится ярче в углах и создает мягкое свечение вдоль верхней части</string>
   <string name="morphe_glass_navigation_bar_show_labels_title">Показывать подписи</string>
   <string name="morphe_glass_navigation_bar_show_labels_summary_on">Кнопки отображают свои подписи</string>
   <string name="morphe_glass_navigation_bar_show_labels_summary_off">Кнопки отображают только значки</string>
+  <string name="morphe_glass_navigation_bar_sliding_selection_title">Скользящий выбор</string>
+  <string name="morphe_glass_navigation_bar_sliding_selection_summary_on">Подсветка плавно перемещается к выбранной кнопке</string>
+  <string name="morphe_glass_navigation_bar_sliding_selection_summary_off">Подсветка перемещается к выбранной кнопке без эффекта скольжения</string>
   <string name="morphe_glass_navigation_bar_strength_title">Контраст</string>
   <string name="morphe_glass_navigation_bar_strength_entry_clear">Очистить</string>
   <string name="morphe_glass_navigation_bar_strength_entry_balanced">Сбалансированный</string>
@@ -280,6 +299,8 @@ Second \"item\" text"</string>
   <string name="morphe_navigation_bar_shortcut_morphe_editor">Настройки Morphe</string>
   <string name="morphe_navigation_bar_shortcut_popular">Популярное</string>
   <string name="morphe_navigation_bar_shortcut_popular_editor">r/popular</string>
+  <string name="morphe_navigation_bar_shortcut_saved">Сохранено</string>
+  <string name="morphe_navigation_bar_shortcut_saved_editor">Сохраненные посты</string>
   <string name="morphe_navigation_bar_shortcut_settings">Настройки</string>
   <string name="morphe_navigation_bar_shortcut_settings_editor">Настройки Reddit</string>
   <string name="morphe_navigation_bar_tab_answers">Ответы</string>
@@ -294,7 +315,7 @@ Second \"item\" text"</string>
   <string name="morphe_navigation_bar_tabs_title">Редактировать панель навигации</string>
   <string name="morphe_navigation_bar_tabs_dialog_summary_profile">Перетаскивайте, чтобы изменить порядок. Вкладку \"Главная\" удалить нельзя. Если удалить вкладку \"Вы\", она будет показана значком на верхней панели. Изменения вступят в силу после перезапуска Reddit.</string>
   <string name="morphe_navigation_bar_tabs_dialog_summary">Перетаскивайте, чтобы изменить порядок. Вкладки \"Главная\" и \"Вы\" удалить нельзя. Изменения вступят в силу после перезапуска Reddit.</string>
-  <string name="morphe_navigation_bar_tabs_full">Панель вмещает до %d кнопок. Удалите одну, чтобы добавить другую.</string>
+  <string name="morphe_navigation_bar_tabs_full">Панель вмещает до %s кнопок. Удалите одну, чтобы добавить другую.</string>
   <string name="morphe_navigation_bar_tabs_removed">Удалено</string>
   <string name="morphe_subreddit_create_button_title">Кнопка \"Создать\" в сообществах</string>
   <string name="morphe_subreddit_create_button_summary">Показывает кнопку создания поста в сообществах, если пункт \"Создать\" удален из панели навигации</string>
@@ -416,6 +437,8 @@ Second \"item\" text"</string>
   <!-- layout.statusbar.seeThroughStatusBarPatch -->
   <string name="morphe_see_through_status_bar_title">Прозрачная строка состояния</string>
   <string name="morphe_see_through_status_bar_summary">Лента главной страницы прокручивается вверх под строку состояния и плавно в нее переходит. Только для телефонного макета</string>
+  <string name="morphe_see_through_status_bar_fade_title">Затемнение строки состояния</string>
+  <string name="morphe_see_through_status_bar_fade_summary">Затемняет верхнюю часть ленты под строкой состояния, чтобы часы и значки оставались читаемыми. Отключите для полностью прозрачной строки состояния</string>
   <!-- layout.subredditdialog.removeSubRedditDialogPatch -->
   <string name="morphe_remove_mature_post_dialog_title">Убрать окно о контенте для взрослых</string>
   <string name="morphe_remove_mature_post_dialog_summary">Автоматически принимает предупреждение о контенте для взрослых при открытии поста 18+. Требуется, чтобы контент для взрослых был разрешен в настройках Reddit</string>
@@ -638,4 +661,7 @@ Second \"item\" text"</string>
   <string name="morphe_share_post_content_preparing">Подготовка к отправке…</string>
   <!-- Shared Reddit strings -->
   <string name="morphe_filters_saved">Обновите ленту, чтобы применить изменения</string>
+  <!-- misc.assistant.settingsAssistantPatch -->
+  <string name="morphe_reddit_builtin_thumbnails_title">Миниатюры</string>
+  <string name="morphe_reddit_builtin_notifications_title">Уведомления</string>
 </resources>

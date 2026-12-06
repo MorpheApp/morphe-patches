@@ -16,6 +16,10 @@
         <string name="summary_key">"First 'item' text
 Second \"item\" text"</string>
 
+    Optional <setting key>_ai_hint strings are only read by the AI settings search and are never
+    shown in the app. Use them to describe what a setting does, or the problem it fixes, in
+    everyday words that are not already in the title or summary.
+
 -->
 <resources>
   <!-- misc.settings.settingsResourcePatch -->
@@ -23,6 +27,8 @@ Second \"item\" text"</string>
   <string name="morphe_settings_save">Պահպանել</string>
   <string name="morphe_settings_reset">Վերակայել</string>
   <string name="morphe_settings_reset_color">Վերակայել գույնը</string>
+  <string name="morphe_settings_move_up">Տեղափոխել վերև</string>
+  <string name="morphe_settings_move_down">Տեղափոխել ներքև</string>
   <string name="morphe_settings_color_invalid">Անվավեր գույն</string>
   <string name="morphe_settings_restart_title">Պահանջվում է վերագործարկում</string>
   <string name="morphe_settings_restart_dialog_message">Վերագործարկեք հավելվածը, որպեսզի այս փոփոխությունն ուժի մեջ մտնի</string>
@@ -37,6 +43,7 @@ Second \"item\" text"</string>
   <string name="morphe_settings_search_no_results_title">«%s»-ի համար արդյունքներ չեն գտնվել</string>
   <string name="morphe_settings_search_no_results_summary">Փորձեք մեկ այլ բանալի բառ</string>
   <string name="morphe_settings_search_recent_searches">Վերջին որոնումները</string>
+  <string name="morphe_settings_search_more_results">Էլի արդյունքներ</string>
   <string name="morphe_settings_search_remove_message">Հեռացնել որոնման պատմությունից:</string>
   <string name="morphe_settings_search_remove">Հեռացնել որոնման պատմությունից</string>
   <string name="morphe_settings_search_clear_history">Մաքրել որոնման պատմությունը</string>
@@ -68,6 +75,7 @@ Second \"item\" text"</string>
   <string name="morphe_show_menu_icons_title">Ցույց տալ Morphe կարգավորումների պատկերակները</string>
   <string name="morphe_settings_menu_copy_path">Պատճենված է՝ %s</string>
   <string name="morphe_language_title">Morphe լեզուն</string>
+  <string name="morphe_language_ai_hint">Օգտագործեք հավելվածը այլ լեզվով, քան հեռախոսինը</string>
   <string name="morphe_language_user_dialog_message">"Որոշ լեզուների թարգմանությունները կարող են բացակայել կամ լինել թերի:
 
 Թարգմանել նոր լեզուներ կամ բարելավել գոյություն ունեցող թարգմանությունները, այցելեք morphe.software/translate"</string>
@@ -80,6 +88,13 @@ Second \"item\" text"</string>
   <string name="morphe_settings_export_file">Արտահանել ֆայլի մեջ</string>
   <string name="morphe_settings_export_file_success">Կարգավորումները հաջողությամբ արտահանվեցին</string>
   <string name="morphe_settings_export_file_failed">Կարգավորումների արտահանումը ձախողվեց</string>
+  <string name="morphe_settings_copy_too_large_title">Կարգավորումները չափազանց մեծ են պատճենելու համար</string>
+  <string name="morphe_settings_copy_too_large_message">"Ձեր կարգավորումները չափազանց մեծ են որոշ ստեղնաշարերի համար, և կարգավորումների մի մասը կարող է կորչել
+
+Արտահանեք կարգավորումները ֆայլի մեջ՝ բոլորը պահպանելու համար, կամ պատճենեք առանց ամենամեծ կարգավորումների:"</string>
+  <string name="morphe_settings_copy_without_large">Պատճենել առանց ամենամեծների</string>
+  <!-- %s is a comma separated list of the setting keys that were not copied -->
+  <string name="morphe_settings_copy_without_large_success">Կարգավորումները պատճենվեցին, բացառությամբ՝ %s</string>
   <!-- Names which part of Morphe the About dialog is about, under the name "Morphe". The Morphe app says "Manager" in the same place -->
   <string name="morphe_settings_about_component">Պատչեր</string>
   <string name="morphe_settings_about_version">Տարբերակ</string>
@@ -190,6 +205,7 @@ Second \"item\" text"</string>
 Վարքագիծն անհետացավ որոնման ավելի վաղ փուլում, ուստի հնարավոր է, որ ներգրավված լինեն մեկից ավելի դրոշակներ, կամ պատասխաններից մեկը սխալ էր"</string>
   <!-- Could be its own resource file, but for simplicity it's shared among all apps. -->
   <!-- misc.gms.gmsCoreSupportResourcePatch -->
+  <string name="microg_settings_ai_hint">Կառավարեք Google հաշվի մուտքի, GmsCore-ի և հետնապլանային push ծանուցումների կարգավորումները</string>
   <string name="microg_settings_summary">Բացել MicroG-ի կարգավորումները</string>
   <!-- Translations of this should not be longer than the original English text, otherwise the text can be clipped and not entirely shown. -->
   <string name="gms_core_toast_not_installed_message">MicroG-ն տեղադրված չէ: Տեղադրեք այն</string>
@@ -284,4 +300,42 @@ MicroG-ի համար մարտկոցի օպտիմիզացիայի անջատու�
   <string name="morphe_settings_delete">Ջնջել</string>
   <string name="morphe_settings_remove">Հեռացնել</string>
   <string name="morphe_settings_update">Թարմացնել</string>
+  <!-- Settings assistant -->
+  <string name="morphe_settings_assistant_title">Նկարագրեք, թե ինչ եք ցանկանում</string>
+  <string name="morphe_settings_assistant_summary_gemini">Gemini-ն գտնում է ձեզ համար համապատասխան կարգավորումները</string>
+  <string name="morphe_settings_assistant_summary_search">Գտեք համապատասխան կարգավորումները՝ նկարագրելով դրանք</string>
+  <string name="morphe_settings_assistant_summary_local">Ձեր հեռախոսի AI որոնումը գտնում է կարգավորումները՝ ըստ ձեր նպատակի</string>
+  <string name="morphe_settings_assistant_suggestions">AI առաջարկներ</string>
+  <string name="morphe_settings_assistant_best_matches">Լավագույն համընկնումները</string>
+  <string name="morphe_settings_ai_search_title">AI որոնում</string>
+  <string name="morphe_settings_ai_search_summary">Գտեք կարգավորումները՝ նկարագրելով այն, ինչ ցանկանում եք</string>
+  <string name="morphe_settings_ai_search_summary_unavailable">ԱԻ որոնումը հասանելի է ավելի նոր հեռախոսների վրա</string>
+  <string name="morphe_settings_ai_search_delete_title">Ջնջե՞լ ԱԻ որոնման ներբեռնումը:</string>
+  <string name="morphe_settings_ai_search_delete_message">Ազատում է %s: Եթե նորից միացնեք ԱԻ որոնումը, այն կկրկնակի ներբեռնվի Wi-Fi-ով:</string>
+  <string name="morphe_settings_ai_search_delete_confirm">Ջնջել</string>
+  <string name="morphe_settings_ai_search_delete_keep">Պահպանել</string>
+  <string name="morphe_settings_assistant_downloading">Gemini-ն պատրաստվում է… %d%%</string>
+  <string name="morphe_settings_assistant_downloading_starting">Gemini-ն պատրաստվում է…</string>
+  <string name="morphe_settings_assistant_looking">Փնտրվում է %1$s-ում…</string>
+  <string name="morphe_settings_assistant_unavailable">Խելացի պատասխանների համար անհրաժեշտ է Gemini Nano-ով հեռախոս: Փոխարենը կօգտագործվի որոնումը</string>
+  <string name="morphe_settings_assistant_unavailable_download">Այս հեռախոսը չունի Gemini Nano: Ներբեռնեք AI որոնումը՝ ըստ իմաստի կարգավորումներ գտնելու համար, կամ շարունակեք օգտագործել բառային որոնումը</string>
+  <string name="morphe_settings_assistant_model_failed">Այս հեռախոսի վրա AI որոնումը չհաջողվեց միացնել: Փոխարենը օգտագործվում է բառային որոնումը</string>
+  <string name="morphe_settings_assistant_model_download">Ներբեռնել AI որոնումը</string>
+  <string name="morphe_settings_assistant_model_download_title">Ներբեռնե՞լ AI որոնումը։</string>
+  <string name="morphe_settings_assistant_model_download_message">AI որոնումը գտնում է կարգավորումները ըստ իմաստի, այլ ոչ միայն ձեր մուտքագրած բառերով: Այն մեկ անգամ ներբեռնում է %s-ը և աշխատում ձեր հեռախոսի վրա, ուստի ձեր մուտքագրած տվյալները երբեք չեն լքում սարքը:</string>
+  <string name="morphe_settings_assistant_model_download_confirm">Ներբեռնել</string>
+  <string name="morphe_settings_assistant_model_cancel">Չեղարկել ներբեռնումը</string>
+  <string name="morphe_settings_assistant_model_downloading">Ներբեռնվում է AI որոնումը… %d%%</string>
+  <string name="morphe_settings_assistant_model_verifying">Ստուգվում է ներբեռնումը…</string>
+  <string name="morphe_settings_assistant_model_loading">Սկսվում է AI որոնումը…</string>
+  <string name="morphe_settings_assistant_model_indexing">Պատրաստվում է AI որոնումը… %d%%</string>
+  <string name="morphe_settings_assistant_model_download_failed">Ներբեռնումը ձախողվեց: Ստուգեք կապը և փորձեք նորից:</string>
+  <string name="morphe_settings_assistant_model_no_space">Պահեստային տարածքը բավարար չէ: Ներբեռնման համար անհրաժեշտ է %s ազատ տարածք:</string>
+  <string name="morphe_settings_assistant_no_match">Morphe-ն դեռ չի կարող դա անել</string>
+  <string name="morphe_settings_assistant_reason_match">Համընկնում է «%s»-ի հետ</string>
+  <string name="morphe_settings_assistant_linked_reason">Նշված է %1$s-ի կողմից վերևում</string>
+  <string name="morphe_settings_assistant_more">Այլ կարգավորումներ, որոնք կարող են օգնել</string>
+  <string name="morphe_settings_assistant_builtin_header">%1$s-ի սեփական կարգավորումներում</string>
+  <string name="morphe_settings_assistant_builtin_help">Հպեք %1$s-ի կարգավորումները բացելու համար, այնուհետև հետևեք ուղուն։</string>
+  <string name="morphe_settings_assistant_builtin_open_cd">%1$s, բացիր %2$s կարգավորումները</string>
 </resources>

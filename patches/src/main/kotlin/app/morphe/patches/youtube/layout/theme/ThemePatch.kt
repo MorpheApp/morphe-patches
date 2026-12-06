@@ -723,6 +723,16 @@ val themePatch = baseThemePatch(
             }
         }
 
+        // https://github.com/MorpheApp/morphe-patches/issues/5922
+        // The channel flag above also turns off the frosted top bar. With this flag, the status bar of a page
+        // without a header, such as the home feed, is then dimmed with translucent black over the top bar.
+        // The status bar follows the top bar on every page instead, as in older targets.
+        if (is_21_44_or_greater) {
+            StatusBarScrollColorOnlyWithHeaderFeatureFlagFingerprint.let {
+                it.method.insertLiteralOverride(it.instructionMatches.first().index, false)
+            }
+        }
+
         // Popup background of drop-down menus (Spinners) falls back to the Android OS
         // default, which remains gray and does not go with a custom theme color.
         SpinnerThemeHookFingerprint.matchAll().forEach { match ->

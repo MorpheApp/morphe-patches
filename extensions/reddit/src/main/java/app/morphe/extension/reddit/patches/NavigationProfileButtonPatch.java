@@ -50,6 +50,16 @@ public final class NavigationProfileButtonPatch {
         return null;
     };
 
+    // Must use anonymous declaration, for the same reason as the click.
+    private static final Function0<Object> OPEN_ACCOUNT_SWITCHER_LONG_CLICK = () -> {
+        try {
+            HideNavigationButtonsPatch.longClickProfileTab();
+        } catch (Exception ex) {
+            Logger.printException(() -> "Profile button long click failure", ex);
+        }
+        return null;
+    };
+
     /**
      * @return If this patch was included during patching.
      */
@@ -132,5 +142,17 @@ public final class NavigationProfileButtonPatch {
      */
     public static Function0<Object> getClick() {
         return OPEN_PROFILE_CLICK;
+    }
+
+    /**
+     * Injection point.
+     *
+     * @param click Click of a design system button.
+     * @return The long click of the button, which opens the account switcher like the Profile tab,
+     * if the click is the profile button's, otherwise null.
+     */
+    @Nullable
+    public static Function0<Object> getLongClick(Function0<?> click) {
+        return click == OPEN_PROFILE_CLICK ? OPEN_ACCOUNT_SWITCHER_LONG_CLICK : null;
     }
 }

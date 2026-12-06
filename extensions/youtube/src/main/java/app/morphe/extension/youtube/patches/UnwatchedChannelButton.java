@@ -22,6 +22,7 @@ import android.widget.FrameLayout;
 import android.widget.HorizontalScrollView;
 import android.widget.TextView;
 
+import androidx.annotation.NonNull;
 import androidx.annotation.Nullable;
 
 import java.lang.ref.WeakReference;
@@ -36,6 +37,7 @@ import app.morphe.extension.shared.Utils;
 import app.morphe.extension.shared.patches.components.ByteArrayFilterGroup;
 import app.morphe.extension.shared.theme.ThemeUtils;
 import app.morphe.extension.shared.ui.Dim;
+import app.morphe.extension.shared.ui.ViewDirection;
 import app.morphe.extension.youtube.patches.components.LayoutComponentsFilter;
 import app.morphe.extension.youtube.patches.components.WatchedVideoFilter;
 import app.morphe.extension.youtube.patches.components.WatchedVideoFilter.Screen;
@@ -81,6 +83,8 @@ public final class UnwatchedChannelButton {
     private UnwatchedChannelButton() {
     }
 
+    // Reads as the condition it checks, which the callers negate to bail out.
+    @SuppressWarnings("BooleanMethodIsAlwaysInverted")
     private static boolean isEnabled() {
         return Settings.UNWATCHED_VIDEOS_BUTTON.get() && Settings.UNWATCHED_VIDEOS_CHANNELS.get();
     }
@@ -90,6 +94,7 @@ public final class UnwatchedChannelButton {
      * Called when an element is loaded. The chip bar view of a channel filter bar element
      * is found by the labels of its chips, so it does not depend on the language.
      */
+    @SuppressWarnings("unused")
     public static byte[] onElementLoaded(byte[] bytes) {
         if (!isEnabled() || WatchedVideoFilter.getCurrentChannelId().isEmpty()
                 || !channelChipBarElement.check(bytes).isFiltered()) {
@@ -175,14 +180,14 @@ public final class UnwatchedChannelButton {
             private ViewTreeObserver observer;
 
             @Override
-            public void onViewAttachedToWindow(View view) {
+            public void onViewAttachedToWindow(@NonNull View view) {
                 observer = view.getViewTreeObserver();
                 observer.addOnGlobalLayoutListener(layoutListener);
                 view.post(layoutListener::onGlobalLayout);
             }
 
             @Override
-            public void onViewDetachedFromWindow(View view) {
+            public void onViewDetachedFromWindow(@NonNull View view) {
                 if (observer != null && observer.isAlive()) {
                     observer.removeOnGlobalLayoutListener(layoutListener);
                 }
@@ -261,7 +266,7 @@ public final class UnwatchedChannelButton {
     }
 
     /**
-     * @return If the chip of the channel page that is shown is shown.
+     * @return If the chip of the channel page on screen is visible.
      */
     public static boolean isChipShown() {
         for (Chip chip : chips.values()) {
@@ -328,12 +333,12 @@ public final class UnwatchedChannelButton {
 
             chipBarAttachListener = new View.OnAttachStateChangeListener() {
                 @Override
-                public void onViewAttachedToWindow(View view) {
+                public void onViewAttachedToWindow(@NonNull View view) {
                     UnwatchedVideosButton.refresh();
                 }
 
                 @Override
-                public void onViewDetachedFromWindow(View view) {
+                public void onViewDetachedFromWindow(@NonNull View view) {
                     chip.setVisibility(View.GONE);
                     setChipBarPaddingEnd(chipBar, originalPaddingEnd);
                 }
@@ -381,7 +386,7 @@ public final class UnwatchedChannelButton {
             chipBar.getLocationInWindow(chipBarLocation);
             root.getLocationInWindow(rootLocation);
             final int width = chip.getWidth();
-            final int x = chipBar.getLayoutDirection() == View.LAYOUT_DIRECTION_RTL
+            final int x = ViewDirection.isRightToLeft(chipBar)
                     ? Dim.dp8
                     : chipBar.getWidth() - width - Dim.dp8;
             chip.setX(chipBarLocation[0] - rootLocation[0] + x);

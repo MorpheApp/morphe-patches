@@ -65,6 +65,7 @@ import app.morphe.extension.shared.settings.preference.SeekBarPreference;
 import app.morphe.extension.shared.theme.ThemeUtils;
 import app.morphe.extension.shared.ui.Dim;
 import app.morphe.extension.shared.ui.ViewAnimations;
+import app.morphe.extension.shared.ui.ViewDirection;
 import app.morphe.extension.shared.ui.glass.GlassBackdrop;
 import app.morphe.extension.shared.ui.glass.GlassCapsuleDrawable;
 import app.morphe.extension.youtube.patches.originaltitles.RestoreOriginalTitlesPatch;
@@ -1245,6 +1246,8 @@ public final class MinimalMiniplayerPatch {
      * nothing with it, and keep it from the watch layout as well, which would otherwise drag the player
      * along with the finger behind the bar.
      */
+    // Reads as the condition it checks, which the callers negate to bail out.
+    @SuppressWarnings("BooleanMethodIsAlwaysInverted")
     private static boolean isPlayerMinimized() {
         return PlayerType.getCurrent() == PlayerType.WATCH_WHILE_MINIMIZED;
     }
@@ -1521,7 +1524,7 @@ public final class MinimalMiniplayerPatch {
             }
 
             clipBounds.set(padding, padding, padding + videoWidth, height - padding);
-            if (Utils.isRightToLeftLocale()) {
+            if (ViewDirection.isRightToLeft(watchPlayer)) {
                 clipBounds.offset(width - videoWidth - 2 * padding, 0);
             }
 
@@ -2015,7 +2018,7 @@ public final class MinimalMiniplayerPatch {
                             Math.max(0f, (fadeStartHeight - height) / (fadeStartHeight - BAR_HEIGHT))))
                     : 0;
             final int paddedVideoWidth = videoWidthFor(height - 2 * padding);
-            if (Utils.isRightToLeftLocale()) {
+            if (ViewDirection.isRightToLeft(watchPlayer)) {
                 slideClipBounds.set(width - paddedVideoWidth - padding, padding, width - padding, height - padding);
             } else {
                 slideClipBounds.set(padding, padding, padding + paddedVideoWidth, height - padding);
@@ -2138,7 +2141,7 @@ public final class MinimalMiniplayerPatch {
         final float playerTop = glassPlayerLocation[1] - glassContainerLocation[1];
 
         // The controls end where the player does, and sit in the middle of it.
-        controls.setTranslationX(Utils.isRightToLeftLocale()
+        controls.setTranslationX(ViewDirection.isRightToLeft(controls)
                 ? playerLeft - controls.getLeft()
                 : playerLeft + width - controls.getRight());
         controls.setTranslationY(playerTop + (height - controlsHeight) / 2f - controls.getTop());

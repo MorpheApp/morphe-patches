@@ -16,9 +16,14 @@
         <string name="summary_key">"First 'item' text
 Second \"item\" text"</string>
 
+    Optional <setting key>_ai_hint strings are only read by the AI settings search and are never
+    shown in the app. Use them to describe what a setting does, or the problem it fixes, in
+    everyday words that are not already in the title or summary.
+
 -->
 <resources>
   <!-- misc.settings.settingsResourcePatch -->
+  <string name="morphe_settings_search_more_results">கூடுதல் முடிவுகள்</string>
   <string name="morphe_settings_new_indicator_days_title">புதிய அமைப்புகளை முன்னிலைப்படுத்து</string>
   <string name="morphe_settings_new_indicator_days_summary">புதுப்பிப்பு மூலம் சேர்க்கப்பட்ட அமைப்புகள் மற்றும் விருப்பங்களின் அருகில் ஒரு புள்ளி காட்டப்படும் நாட்களின் எண்ணிக்கை</string>
   <string name="morphe_settings_new_indicator_days_off">ஆஃப்</string>
@@ -26,6 +31,13 @@ Second \"item\" text"</string>
   <string name="morphe_settings_new_indicator_clear_summary">அனைத்து புதிய அமைப்புகள் மற்றும் விருப்பங்களில் இருந்தும் புள்ளியை நீக்கவும்</string>
   <string name="morphe_settings_new_indicator_clear_dialog_title">அனைத்து அமைப்புகளையும் பார்த்ததாகக் குறிக்க வேண்டுமா?</string>
   <string name="morphe_settings_new_indicator_clear_dialog_message">அனைத்து புதிய அமைப்புகள் மற்றும் விருப்பங்களில் இருந்தும் புள்ளி நீக்கப்படும். எதிர்கால புதுப்பிப்புகள் மூலம் சேர்க்கப்படும் அமைப்புகள் தொடர்ந்து முன்னிலைப்படுத்தப்படும்.</string>
+  <string name="morphe_settings_copy_too_large_title">நகலெடுக்க அமைப்புகள் மிகப் பெரியவை</string>
+  <string name="morphe_settings_copy_too_large_message">"சில விசைப்பலகைகளில் நகலெடுப்பதற்கு உங்கள் அமைப்புகள் மிகப் பெரியதாக உள்ளன, மேலும் அமைப்புகளின் சில பகுதிகள் இழக்கப்படலாம்.
+
+அனைத்தையும் சேமிக்க அமைப்புகளை ஒரு கோப்பிற்கு ஏற்றுமதி செய்யவும், அல்லது மிகப் பெரிய அமைப்புகள் இல்லாமல் நகலெடுக்கவும்."</string>
+  <string name="morphe_settings_copy_without_large">மிகப் பெரியவை இல்லாமல் நகலெடு</string>
+  <!-- %s is a comma separated list of the setting keys that were not copied -->
+  <string name="morphe_settings_copy_without_large_success">அமைப்புகள் நகலெடுக்கப்பட்டன, நீக்கப்பட்டது: %s</string>
   <!-- Names which part of Morphe the About dialog is about, under the name "Morphe". The Morphe app says "Manager" in the same place -->
   <string name="morphe_settings_about_component">பேட்ச்கள்</string>
   <string name="morphe_settings_about_version">பதிப்பு</string>
@@ -113,4 +125,5 @@ Second \"item\" text"</string>
   <string name="morphe_settings_delete">நீக்கு</string>
   <string name="morphe_settings_remove">அகற்று</string>
   <string name="morphe_settings_update">புதுப்பி</string>
+  <!-- Settings assistant -->
 </resources>

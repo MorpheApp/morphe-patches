@@ -10,11 +10,8 @@ package app.morphe.extension.youtube.patches.captions;
 
 import static app.morphe.extension.shared.StringRef.str;
 
-import android.app.Activity;
 import android.app.Dialog;
 import android.content.Context;
-import android.content.Intent;
-import android.os.Bundle;
 import android.view.Gravity;
 import android.widget.Button;
 import android.widget.LinearLayout;
@@ -33,15 +30,19 @@ import app.morphe.extension.shared.theme.ThemeUtils;
 import app.morphe.extension.shared.ui.CustomDialog;
 import app.morphe.extension.shared.ui.Dim;
 
-/** Displays community tracks for the current playback session. */
-public final class NekoCapActivity extends Activity {
-    private static final String TOKEN = "token";
-    private static int generation;
-    private static NekoCapPlayback.Session pendingCommunity;
-    private NekoCapPlayback.Session communitySession;
-    private int token;
+/**
+ * Displays community tracks for the current playback session, as dialogs over the current activity.
+ * An activity of its own would need a manifest entry, and root installs that mount the patched app
+ * keep the original manifest.
+ */
+final class NekoCapPanel {
+    private final Context context;
+    private final NekoCapPlayback.Session communitySession;
+    @Nullable
     private FutureTask<Void> communityLoad;
+    @Nullable
     private Dialog communityLoadingDialog;
+    private boolean closed;
 
     static boolean openCommunity(Context context) {
         var capture = NekoCapPlayback.session();
@@ -50,63 +51,53 @@ public final class NekoCapActivity extends Activity {
             return false;
         }
         NekoCap.observe(capture.video());
-        int next;
-        synchronized (NekoCapActivity.class) {
-            pendingCommunity = capture;
-            next = ++generation;
-        }
         try {
-            context.startActivity(new Intent(context, NekoCapActivity.class).putExtra(TOKEN, next));
+            new NekoCapPanel(context, capture).showCommunityTracks();
             return true;
         } catch (RuntimeException ex) {
             Logger.printInfo(() -> "Could not open community captions", ex);
-            synchronized (NekoCapActivity.class) {
-                if (generation == next) pendingCommunity = null;
-            }
             message("morphe_community_captions_error");
             return false;
         }
     }
 
-    @Override
-    protected void onCreate(@Nullable Bundle state) {
-        super.onCreate(state);
-        token = getIntent().getIntExtra(TOKEN, 0);
-        synchronized (NekoCapActivity.class) {
-            communitySession = token == generation ? pendingCommunity : null;
-        }
-        if (!NekoCapPlayback.owns(communitySession)) done("morphe_community_captions_no_video");
-        else showCommunityTracks();
+    private NekoCapPanel(Context context, NekoCapPlayback.Session communitySession) {
+        this.context = context;
+        this.communitySession = communitySession;
     }
 
     private void showCommunityTracks() {
+        if (!NekoCapPlayback.owns(communitySession)) {
+            done("morphe_community_captions_no_video");
+            return;
+        }
         var tracks = NekoCap.tracks(communitySession.video());
         var active = NekoCapPlayback.currentTrack(communitySession);
         if (tracks.isEmpty() && active == null) {
             done("morphe_community_captions_no_tracks");
             return;
         }
-        var panel = new LinearLayout(this);
+        var panel = new LinearLayout(context);
         panel.setOrientation(LinearLayout.VERTICAL);
         var dialog = panelDialog(panel, str("morphe_community_captions_provider"));
         if (active != null) {
-            addPanelButton(panel, CustomDialog.createButton(this, str("morphe_community_captions_off"), () -> {
+            addPanelButton(panel, CustomDialog.createButton(context, str("morphe_community_captions_off"), () -> {
                 NekoCapPlayback.disable(communitySession);
                 dialog.dismiss();
-                finish();
+                close();
             }));
         }
         for (var track : tracks) {
             boolean selected = active != null && active.id().equals(track.id());
             String label = trackLabel(track);
             Runnable choose = () -> {
-                if (selected) finish();
+                if (selected) close();
                 else loadCommunity(track);
                 dialog.dismiss();
             };
             var button = selected
-                    ? CustomDialog.createAccentButton(this, str("morphe_community_captions_selected", label), choose)
-                    : CustomDialog.createButton(this, label, choose);
+                    ? CustomDialog.createAccentButton(context, str("morphe_community_captions_selected", label), choose)
+                    : CustomDialog.createButton(context, label, choose);
             button.setSelected(selected);
             addPanelButton(panel, button);
         }
@@ -136,18 +127,18 @@ public final class NekoCapActivity extends Activity {
     }
 
     private Dialog panelDialog(LinearLayout panel, String title) {
-        var scroll = new ScrollView(this);
+        var scroll = new ScrollView(context);
         scroll.addView(panel);
-        var dialog = new CustomDialog.Builder(this)
+        var dialog = new CustomDialog.Builder(context)
                 .setTitle(title)
                 .addContent(scroll, new LinearLayout.LayoutParams(
                         LinearLayout.LayoutParams.MATCH_PARENT, LinearLayout.LayoutParams.WRAP_CONTENT, 1))
-                .setCancelButton(this::finish)
+                .setCancelButton(this::close)
                 .build().getDialog();
         if (dialog.getWindow() != null) {
             Utils.setDialogWindowParameters(dialog.getWindow(), Gravity.BOTTOM, 0, 96, false);
         }
-        dialog.setOnCancelListener(ignored -> finish());
+        dialog.setOnCancelListener(ignored -> close());
         return dialog;
     }
 
@@ -157,8 +148,8 @@ public final class NekoCapActivity extends Activity {
             done("morphe_community_captions_no_video");
             return;
         }
-        var panel = new LinearLayout(this);
-        var message = new TextView(this);
+        var panel = new LinearLayout(context);
+        var message = new TextView(context);
         message.setText(str("morphe_community_captions_loading"));
         message.setTextColor(ThemeUtils.getDialogTextColor());
         panel.addView(message);
@@ -172,7 +163,7 @@ public final class NekoCapActivity extends Activity {
                 var ass = loaded.ass() == null ? null : NekoCapAssLayer.open(loaded.ass());
                 NekoCap.trace(ass == null ? "plain-parsed" : "ass-parsed");
                 Utils.runOnMainThread(() -> {
-                    if (isFinishing() || isDestroyed() || communityLoad.isCancelled()) {
+                    if (closed || communityLoad.isCancelled()) {
                         if (ass != null) Utils.runOnBackgroundThread(ass::close);
                         return;
                     }
@@ -201,34 +192,23 @@ public final class NekoCapActivity extends Activity {
                 NekoCap.clearLoad(this);
                 if (isCancelled()) {
                     NekoCap.trace("cancelled");
-                    Utils.runOnMainThread(() -> NekoCapActivity.this.done("morphe_community_captions_error"));
+                    Utils.runOnMainThread(() -> NekoCapPanel.this.done("morphe_community_captions_error"));
                 }
             }
         };
         NekoCap.startLoad(communityLoad, communitySession.video());
     }
 
-    @Override
-    protected void onDestroy() {
-        super.onDestroy();
+    private void close() {
+        closed = true;
         if (communityLoadingDialog != null) communityLoadingDialog.dismiss();
         if (communityLoad != null) communityLoad.cancel(true);
     }
 
-    @Override
-    public void finish() {
-        synchronized (NekoCapActivity.class) {
-            if (token == generation) {
-                pendingCommunity = null;
-            }
-        }
-        super.finish();
-    }
-
     private void done(String message) {
-        if (isFinishing() || isDestroyed()) return;
+        if (closed) return;
         message(message);
-        finish();
+        close();
     }
 
     private static void message(String key) { Utils.showToastShort(str(key)); }
