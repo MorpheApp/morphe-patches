@@ -15,7 +15,10 @@ import androidx.annotation.Nullable;
 
 import java.lang.ref.WeakReference;
 import java.util.ArrayList;
+import java.util.Collections;
 import java.util.List;
+import java.util.Set;
+import java.util.WeakHashMap;
 import java.util.concurrent.TimeUnit;
 
 import app.morphe.extension.shared.Logger;
@@ -124,6 +127,50 @@ public class DisableAutoFeedRefreshPatch {
      * Page of the Shorts player.
      */
     public interface ShortsPaneFragment {
+    }
+
+    /**
+     * Inline playback of the feeds, which plays above the pages.
+     */
+    public interface InlinePlaybackController {
+        /**
+         * Stops the inline playback, as when the page of the inline playback is removed.
+         */
+        void patch_stopInlinePlayback();
+    }
+
+    /**
+     * Inline playback controllers of the activities.
+     */
+    private static final Set<InlinePlaybackController> inlinePlaybackControllers =
+            Collections.newSetFromMap(new WeakHashMap<>());
+
+    /**
+     * Injection point.
+     */
+    public static void setInlinePlaybackController(InlinePlaybackController controller) {
+        synchronized (inlinePlaybackControllers) {
+            inlinePlaybackControllers.add(controller);
+        }
+    }
+
+    /**
+     * The inline playback plays above the pages and stops when its page is removed.
+     * A page hidden under the page opened from it is not removed, so it stops the inline playback,
+     * or the video of the feed and its buttons stay above the page opened.
+     */
+    private static void stopInlinePlayback() {
+        List<InlinePlaybackController> controllers;
+        synchronized (inlinePlaybackControllers) {
+            controllers = new ArrayList<>(inlinePlaybackControllers);
+        }
+        for (InlinePlaybackController controller : controllers) {
+            try {
+                controller.patch_stopInlinePlayback();
+            } catch (Exception ex) {
+                Logger.printException(() -> "stopInlinePlayback failure", ex);
+            }
+        }
     }
 
     private static final long DELAY_MILLIS = TimeUnit.DAYS.toMillis(365);
@@ -431,6 +478,7 @@ public class DisableAutoFeedRefreshPatch {
                 transaction.patch_hide(shownPage);
                 transaction.patch_add(containerId, page, tag);
                 hiddenPages.add(new HiddenPage(shownPage, shownPageEntry));
+                transaction.patch_runOnCommit(DisableAutoFeedRefreshPatch::stopInlinePlayback);
                 action = "Hiding the previous page under the page";
             } else if (backStack != null && !hiddenPages.isEmpty()) {
                 // Replacing the page would also remove the hidden pages.

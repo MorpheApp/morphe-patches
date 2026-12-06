@@ -632,3 +632,41 @@ internal object ShortsPaneFragmentOnCreateViewFingerprint : Fingerprint(
         string("r_pfcv")
     )
 )
+
+/**
+ * Inline playback of the feeds, which plays above the pages.
+ */
+internal object InlinePlaybackLifecycleControllerFingerprint : Fingerprint(
+    filters = listOf(
+        string("Requested Playback when currentRequest has status ")
+    )
+)
+
+internal object InlinePlaybackLifecycleControllerConstructorFingerprint : Fingerprint(
+    classFingerprint = InlinePlaybackLifecycleControllerFingerprint,
+    name = "<init>"
+)
+
+/**
+ * Stops the current inline playback, unless it is already stopping (state 3).
+ */
+internal object InlinePlaybackStopFingerprint : Fingerprint(
+    classFingerprint = InlinePlaybackLifecycleControllerFingerprint,
+    accessFlags = listOf(AccessFlags.PUBLIC, AccessFlags.FINAL),
+    parameters = listOf(),
+    returnType = "L",
+    filters = listOf(
+        opcode(Opcode.IGET),
+        literal(3, location = InstructionLocation.MatchAfterImmediately()),
+        anyInstruction(
+            opcode(Opcode.IF_EQ),
+            opcode(Opcode.IF_NE),
+            location = InstructionLocation.MatchAfterImmediately()
+        ),
+        methodCall(
+            opcode = Opcode.INVOKE_DIRECT,
+            definingClass = "this",
+            returnType = "V"
+        )
+    )
+)

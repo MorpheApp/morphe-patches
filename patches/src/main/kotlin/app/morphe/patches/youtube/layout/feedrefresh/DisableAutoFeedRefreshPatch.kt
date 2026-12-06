@@ -55,6 +55,9 @@ private const val EXTENSION_SHORTS_PANE_FRAGMENT_INTERFACE =
 private const val EXTENSION_TABS_BAR_INTERFACE =
     $$"Lapp/morphe/extension/youtube/patches/DisableAutoFeedRefreshPatch$TabsBar;"
 
+private const val EXTENSION_INLINE_PLAYBACK_CONTROLLER_INTERFACE =
+    $$"Lapp/morphe/extension/youtube/patches/DisableAutoFeedRefreshPatch$InlinePlaybackController;"
+
 /**
  * Keeps a page that a page is opened from, so going back shows it as it was left.
  */
@@ -414,6 +417,25 @@ internal val keepPagesPatch = patch(
         ShortsPaneFragmentOnCreateViewFingerprint.classDef.interfaces.add(
             EXTENSION_SHORTS_PANE_FRAGMENT_INTERFACE
         )
+
+        // The inline playback of the feeds plays above the pages, and it stops when its page is removed.
+        // A page hidden under the page opened from it stops the inline playback instead,
+        // so the video of the feed and its buttons do not stay above the page opened.
+        InlinePlaybackLifecycleControllerFingerprint.classDef.addPatchInterface(
+            EXTENSION_INLINE_PLAYBACK_CONTROLLER_INTERFACE,
+            "patch_stopInlinePlayback",
+            """
+                invoke-virtual { p0 }, ${InlinePlaybackStopFingerprint.method}
+                return-void
+            """
+        )
+        InlinePlaybackLifecycleControllerConstructorFingerprint.method.apply {
+            addInstruction(
+                indexOfFirstInstructionReversedOrThrow(Opcode.RETURN_VOID),
+                "invoke-static { p0 }, $EXTENSION_CLASS->" +
+                        "setInlinePlaybackController($EXTENSION_INLINE_PLAYBACK_CONTROLLER_INTERFACE)V"
+            )
+        }
 
         if (showPageMatch != null) {
             val navigatorType = showPageMatch.classDef.type
