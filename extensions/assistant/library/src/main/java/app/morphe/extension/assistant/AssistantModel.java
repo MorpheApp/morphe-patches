@@ -326,7 +326,7 @@ final class AssistantModel {
                 GenerateContentRequest.Companion.builder(new TextPart(prompt));
         builder.setTemperature(QUIP_TEMPERATURE);
         builder.setTopK(QUIP_TOP_K);
-        builder.setSeed(QUIP_RANDOM.nextInt());
+        builder.setSeed(QUIP_RANDOM.nextInt(Integer.MAX_VALUE));
         builder.setMaxOutputTokens(QUIP_MAX_OUTPUT_TOKENS);
         generate(context, builder, listener);
     }
