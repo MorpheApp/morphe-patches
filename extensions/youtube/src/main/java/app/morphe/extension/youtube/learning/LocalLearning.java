@@ -223,59 +223,20 @@ public final class LocalLearning {
     private static final int EVALUATION_LOG_EVERY = 100;
 
     /**
-     * Hard caps so a wrong model can never blank the Home feed. The filter streams cards and has no
-     * page boundary, so the caps apply over a rolling window of the last cards that were scored:
-     * hide at most 40% of the window, always keep at least 6 shown, and pause hiding until the app
-     * restarts if more than half the window was hidden. All three apply; the strictest wins.
+     * Hard caps so a wrong model can never blank the Home feed. The window and its thresholds
+     * live in {@link HideCaps} so the rule can be unit tested.
      */
-    private static final int HIDE_WINDOW_SIZE = 100;
-    private static final double HIDE_WINDOW_MAX_HIDDEN_FRACTION = 0.40;
-    private static final int HIDE_WINDOW_MIN_VISIBLE = 6;
-    private static final double HIDE_WINDOW_PAUSE_FRACTION = 0.50;
-    private static final boolean[] hideWindow = new boolean[HIDE_WINDOW_SIZE];
-    private static int hideWindowIndex;
-    private static int hideWindowCount;
-    private static int hideWindowHidden;
-    private static boolean hidingPaused;
+    private static final HideCaps hideCaps = new HideCaps();
 
     /** Guarded by {@link #LOCK}. */
     private static boolean applyHideCaps(boolean wanted) {
-        if (hidingPaused) {
-            return false;
+        final boolean pausedBefore = hideCaps.isPaused();
+        final boolean hide = hideCaps.apply(wanted);
+        if (!pausedBefore && hideCaps.isPaused()) {
+            Logger.printException(() -> "Local learning paused: more than half of the last "
+                    + HideCaps.WINDOW_SIZE + " Home cards wanted to be hidden");
         }
-        boolean hide = wanted;
-        if (hide) {
-            final int count = Math.min(HIDE_WINDOW_SIZE, hideWindowCount + 1);
-            final int hidden = hideWindowHidden + 1;
-            final int visible = count - hidden;
-            final int maxHidden = (int) Math.floor(HIDE_WINDOW_MAX_HIDDEN_FRACTION * count);
-            if (hidden > maxHidden || visible < HIDE_WINDOW_MIN_VISIBLE) {
-                hide = false;
-            }
-        }
-        recordHideWindow(hide);
         return hide;
-    }
-
-    /** Guarded by {@link #LOCK}. */
-    private static void recordHideWindow(boolean hidden) {
-        if (hideWindowCount == HIDE_WINDOW_SIZE && hideWindow[hideWindowIndex]) {
-            hideWindowHidden--; // Evict the oldest decision before overwriting it.
-        }
-        hideWindow[hideWindowIndex] = hidden;
-        if (hidden) {
-            hideWindowHidden++;
-        }
-        hideWindowIndex = (hideWindowIndex + 1) % HIDE_WINDOW_SIZE;
-        if (hideWindowCount < HIDE_WINDOW_SIZE) {
-            hideWindowCount++;
-        }
-        if (hideWindowCount == HIDE_WINDOW_SIZE
-                && hideWindowHidden > HIDE_WINDOW_PAUSE_FRACTION * hideWindowCount) {
-            hidingPaused = true;
-            Logger.printException(() -> "Local learning paused after hiding "
-                    + hideWindowHidden + " of the last " + hideWindowCount + " cards");
-        }
     }
 
     private static final class Decision {
