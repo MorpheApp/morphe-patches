@@ -51,6 +51,7 @@ import app.morphe.extension.shared.Utils;
 import app.morphe.extension.shared.patches.SettingsAssistantPatch;
 import app.morphe.extension.shared.patches.SettingsNamePatch;
 import app.morphe.extension.shared.settings.preference.AbstractPreferenceFragment;
+import app.morphe.extension.shared.ui.LanguageDirection;
 import kotlin.jvm.functions.Function0;
 import kotlin.jvm.functions.Function2;
 
@@ -179,6 +180,7 @@ public class RedditActivityHook {
         linearLayout.setTransitionGroup(true);
         linearLayout.addView(fragment);
         linearLayout.setSystemUiVisibility(View.SYSTEM_UI_FLAG_LIGHT_NAVIGATION_BAR);
+        LanguageDirection.apply(linearLayout);
         activity.setContentView(linearLayout);
 
         activity.getFragmentManager()

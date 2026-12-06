@@ -45,6 +45,7 @@ import app.morphe.extension.shared.settings.preference.ToolbarButtons;
 import app.morphe.extension.shared.theme.ThemeUtils;
 import app.morphe.extension.shared.ui.CustomDialog;
 import app.morphe.extension.shared.ui.Dim;
+import app.morphe.extension.shared.ui.LanguageDirection;
 import app.morphe.extension.youtube.patches.captions.BilingualCaptionAppearance;
 import app.morphe.extension.youtube.patches.captions.CaptionAppearancePreview;
 import app.morphe.extension.youtube.patches.captions.CaptionAppearanceStyle;
@@ -94,6 +95,7 @@ public final class CaptionAppearanceActivity extends Activity {
         tab = styling && state != null ? state.getInt("tab") : 0;
 
         LinearLayout root = column(this);
+        LanguageDirection.apply(root);
         root.setBackgroundColor(ThemeUtils.getAppBackgroundColor());
         YouTubePreferenceFragment.setNavigationBarColor(getWindow());
         root.setOnApplyWindowInsetsListener((view, insets) -> {

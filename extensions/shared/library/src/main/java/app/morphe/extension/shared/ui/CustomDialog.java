@@ -280,6 +280,7 @@ public final class CustomDialog {
 
         // Create main layout.
         mainLayout = createMainLayout();
+        LanguageDirection.apply(mainLayout);
         addTitle(builder.title);
         for (ContentView item : builder.content) {
             if (item.view() == null) {

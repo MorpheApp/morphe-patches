@@ -37,6 +37,7 @@ import app.morphe.extension.shared.patches.CustomFontPatch;
 import app.morphe.extension.shared.settings.BaseActivityHook;
 import app.morphe.extension.shared.theme.ThemeUtils;
 import app.morphe.extension.shared.ui.Dim;
+import app.morphe.extension.shared.ui.LanguageDirection;
 
 @SuppressWarnings({"deprecation", "RedundantSuppression"})
 public class ToolbarPreferenceFragment extends AbstractPreferenceFragment {
@@ -89,6 +90,7 @@ public class ToolbarPreferenceFragment extends AbstractPreferenceFragment {
 
                             // Allow package-specific background customization.
                             customizeDialogBackground(rootView);
+                            LanguageDirection.apply(rootView);
 
                             // Fix the system navigation bar color for submenus.
                             setNavigationBarColor(preferenceScreenDialog.getWindow());

@@ -64,7 +64,6 @@ import app.morphe.extension.shared.ResourceType;
 import app.morphe.extension.shared.ResourceUtils;
 import app.morphe.extension.shared.Utils;
 import app.morphe.extension.shared.patches.SettingsNamePatch;
-import app.morphe.extension.shared.settings.AppLanguage;
 import app.morphe.extension.shared.settings.BaseSettings;
 import app.morphe.extension.shared.settings.Setting;
 import app.morphe.extension.shared.settings.preference.AbstractPreferenceFragment;
@@ -75,6 +74,7 @@ import app.morphe.extension.shared.settings.preference.ToolbarButtons;
 import app.morphe.extension.shared.settings.preference.about.MorpheAboutPreference;
 import app.morphe.extension.shared.theme.ThemeUtils;
 import app.morphe.extension.shared.ui.Dim;
+import app.morphe.extension.shared.ui.LanguageDirection;
 
 /**
  * Abstract controller for managing the overlay search view in Morphe settings.
@@ -215,10 +215,8 @@ public abstract class BaseSearchViewController {
             setCursorColor(searchEditText);
         }
 
-        // Configure RTL support based on app language.
-        AppLanguage appLanguage = BaseSettings.MORPHE_LANGUAGE.get();
-        if (Utils.isRightToLeftLocale(appLanguage.getLocale())) {
-            searchView.setTextDirection(View.TEXT_DIRECTION_RTL);
+        if (LanguageDirection.isRightToLeft()) {
+            LanguageDirection.apply(searchView);
             searchView.setTextAlignment(View.TEXT_ALIGNMENT_INHERIT);
         }
     }
