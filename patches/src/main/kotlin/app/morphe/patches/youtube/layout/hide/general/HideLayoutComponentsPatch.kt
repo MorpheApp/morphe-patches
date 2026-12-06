@@ -902,8 +902,7 @@ val hideLayoutComponentsPatch = patch(
 
         if (is_21_11_or_greater) {
             // Hook every controller class, because a server flag chooses which one is used.
-            ShowFloatingMicrophoneButtonParentFingerprint.matchAll().forEach { parent ->
-                val classDef = parent.classDef
+            ShowFloatingMicrophoneButtonParentFingerprint.matchAllClasses().forEach { classDef ->
                 // matchAll, because match(classDef) keeps the first match and returns it for every class.
                 ShowFloatingMicrophoneButtonFingerprint.matchAll(classDef, 1..1)
                     .forEach { it.hideFloatingMicrophoneButton() }

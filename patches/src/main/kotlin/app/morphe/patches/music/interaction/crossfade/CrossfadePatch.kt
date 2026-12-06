@@ -593,8 +593,7 @@ val crossfadePatch = patch(
         // Every decorator in the player chain needs DelegateAccess, or the runtime walk to the
         // coordinator stops at the first one without it (9.23+ has several decorators).
         val playerChainType = playerChainField.type
-        PlayerChainDelegateFingerprint.matchAll().map { it.classDef.type }.distinct().forEach { type ->
-            val delegateClass = mutableClassDefBy(type)
+        PlayerChainDelegateFingerprint.matchAllClasses().forEach { delegateClass ->
             delegateClass.addPatchInterface(
                 DELEGATE_INTERFACE,
                 "patch_getDelegate",
