@@ -191,6 +191,28 @@ public class LearningEngineTest {
     }
 
     @Test
+    public void profileFormatUsesOneVersionedLineGrammar() {
+        LearningEngine engine = new LearningEngine();
+        engine.learn("cook pasta", "chan", -1.0, 2, NOW);          // t: / c: entries
+        engine.observe("some title words");                        // n (titles seen) and d (frequency)
+        engine.recordWatch(2, 5_000, TEN_MIN);                     // s (tally)
+        engine.learnFromWatch("dQw4w9WgXcQ", "watch title", "ch",  // v (ledger)
+                2, 1L, 120_000, TEN_MIN, NOW);
+        engine.blockChannel("Sports TV");                          // x (blocked)
+
+        final String[] lines = engine.serialize().split("\n");
+        assertEquals("morphe-learning-v3", lines[0]);
+
+        for (int i = 2; i < lines.length; i++) {
+            final String first = lines[i].split("\t")[0];
+            final boolean known = first.equals("n") || first.equals("s") || first.equals("v")
+                    || first.equals("x") || first.equals("d")
+                    || first.startsWith("t:") || first.startsWith("c:");
+            assertTrue("Unexpected profile record: " + lines[i], known);
+        }
+    }
+
+    @Test
     public void timeBuckets() {
         assertEquals(0, LearningEngine.timeBucket(8, false));
         assertEquals(6, LearningEngine.timeBucket(20, true));
