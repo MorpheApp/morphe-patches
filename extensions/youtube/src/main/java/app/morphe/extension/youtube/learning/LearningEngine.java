@@ -638,6 +638,12 @@ public final class LearningEngine {
     private static final String LEDGER_LINE = "v";
     private static final String TALLY_LINE = "s";
 
+    /**
+     * Upper bound on the persisted event count. The profile is untrusted input (import, restore,
+     * a tampered file), so a crafted count cannot bypass the minimum-videos gate.
+     */
+    private static final int MAX_EVENTS = 1_000_000;
+
     public String serialize() {
         final StringBuilder sb = new StringBuilder(entries.size() * 24);
         sb.append(HEADER).append('\n').append(eventCount).append('\n');
@@ -681,6 +687,9 @@ public final class LearningEngine {
         }
         try {
             eventCount = Integer.parseInt(lines[1]);
+            if (eventCount < 0 || eventCount > MAX_EVENTS) {
+                throw new NumberFormatException("bad event count");
+            }
             for (int i = 2; i < lines.length; i++) {
                 final String[] parts = lines[i].split("\t");
                 if (parts.length != 3) continue;
@@ -708,7 +717,18 @@ public final class LearningEngine {
                     titleFrequency.put(parts[1], Integer.parseInt(parts[2]));
                     continue;
                 }
-                entries.put(parts[0], new Entry(Double.parseDouble(parts[1]), Long.parseLong(parts[2])));
+                // The on-disk profile is untrusted: an imported or restored file must not carry
+                // out-of-range weights or unbounded state into the live model.
+                final double weight = Double.parseDouble(parts[1]);
+                if (Double.isNaN(weight) || Double.isInfinite(weight)) {
+                    throw new NumberFormatException("bad weight");
+                }
+                if (entries.size() >= MAX_ENTRIES) {
+                    throw new NumberFormatException("too many entries");
+                }
+                entries.put(parts[0], new Entry(
+                        Math.max(-MAX_ABS_WEIGHT, Math.min(MAX_ABS_WEIGHT, weight)),
+                        Long.parseLong(parts[2])));
             }
             channelNamesCache = null;
             return true;

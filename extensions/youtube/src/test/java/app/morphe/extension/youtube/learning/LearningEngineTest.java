@@ -158,6 +158,39 @@ public class LearningEngineTest {
     }
 
     @Test
+    public void deserializeClampsAnOutOfRangeWeight() {
+        LearningEngine engine = new LearningEngine();
+        assertTrue(engine.deserialize("morphe-learning-v3\n3\nt:huge\t1000000000.0000\t100\n"));
+        // The clamped weight cannot be written back unbounded.
+        assertFalse(engine.serialize().contains("1000000000"));
+        assertTrue(engine.serialize().contains("3.0000"));
+    }
+
+    @Test
+    public void deserializeRejectsANonFiniteWeight() {
+        LearningEngine engine = new LearningEngine();
+        assertFalse(engine.deserialize("morphe-learning-v3\n3\nt:nan\tNaN\t100\n"));
+        assertFalse(engine.deserialize("morphe-learning-v3\n3\nt:inf\tInfinity\t100\n"));
+    }
+
+    @Test
+    public void deserializeRejectsAnOutOfRangeEventCount() {
+        LearningEngine engine = new LearningEngine();
+        assertFalse(engine.deserialize("morphe-learning-v3\n999999999\n"));
+        assertFalse(engine.deserialize("morphe-learning-v3\n-1\n"));
+    }
+
+    @Test
+    public void deserializeRejectsAnOversizedProfile() {
+        StringBuilder sb = new StringBuilder("morphe-learning-v3\n1\n");
+        for (int i = 0; i <= LearningEngine.MAX_ENTRIES; i++) {
+            sb.append("t:w").append(i).append("\t1.0000\t1\n");
+        }
+        LearningEngine engine = new LearningEngine();
+        assertFalse(engine.deserialize(sb.toString()));
+    }
+
+    @Test
     public void timeBuckets() {
         assertEquals(0, LearningEngine.timeBucket(8, false));
         assertEquals(6, LearningEngine.timeBucket(20, true));
