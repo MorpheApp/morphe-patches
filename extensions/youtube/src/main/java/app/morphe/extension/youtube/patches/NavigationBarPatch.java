@@ -25,6 +25,7 @@ import android.graphics.drawable.ColorDrawable;
 import android.os.Build;
 import android.os.Handler;
 import android.os.Looper;
+import android.support.v7.widget.RecyclerView;
 import android.util.SparseArray;
 import android.view.MenuItem;
 import android.view.MotionEvent;
@@ -950,6 +951,82 @@ public final class NavigationBarPatch {
      */
     public static boolean isTranslucentNavigationBarBackgroundForced() {
         return translucentNavigationBarBackgroundForced;
+    }
+
+    /**
+     * The room for the navigation bar the app gave each pane on the side of a two pane page.
+     */
+    private static final Map<View, Integer> sidePaneRooms = new WeakHashMap<>();
+
+    /**
+     * Injection point.
+     * <p>
+     * On a page with two panes, such as the subscriptions on a tablet, the pane on the side is given
+     * the room for the navigation bar as bottom padding, so its list ends above the bar, and the room
+     * beside the bar is left empty (<a href="https://github.com/MorpheApp/morphe-patches/issues/5911">...</a>).
+     * With the pages laid out behind the navigation bar, the room is given to the list instead,
+     * which draws into its padding, as the feed beside it. The list is created later, and the app
+     * also sets the padding when the room changes, so the room is moved whenever the pane is laid out.
+     *
+     * @return The bottom padding of the pane.
+     */
+    public static int getSidePaneBottomPadding(@Nullable View pane, int room) {
+        if (!translucentNavigationBarBackgroundForced || pane == null) {
+            return room;
+        }
+        try {
+            if (sidePaneRooms.put(pane, room) == null) {
+                // A padding set while the pane is laid out is only used in the next layout, so it is set right after.
+                pane.addOnLayoutChangeListener((view, left, top, right, bottom,
+                                                oldLeft, oldTop, oldRight, oldBottom) -> view.post(() -> {
+                    try {
+                        moveSidePaneRoom(view);
+                    } catch (Exception ex) {
+                        Logger.printException(() -> "moveSidePaneRoom failure", ex);
+                    }
+                }));
+            }
+            moveSidePaneRoom(pane);
+            return 0;
+        } catch (Exception ex) {
+            Logger.printException(() -> "getSidePaneBottomPadding failure", ex);
+            return room;
+        }
+    }
+
+    private static void moveSidePaneRoom(View pane) {
+        // The app also sets the padding of the pane when the room changes.
+        final int padding = pane.getPaddingBottom();
+        if (padding != 0) {
+            sidePaneRooms.put(pane, padding);
+            pane.setPadding(pane.getPaddingLeft(), pane.getPaddingTop(), pane.getPaddingRight(), 0);
+        }
+
+        Integer room = sidePaneRooms.get(pane);
+        RecyclerView list = findSidePaneList(pane);
+        if (room != null && list != null && list.getPaddingBottom() != room) {
+            list.setClipToPadding(false);
+            list.setPadding(list.getPaddingLeft(), list.getPaddingTop(), list.getPaddingRight(), room);
+        }
+    }
+
+    /**
+     * @return The list of a pane on the side of a two pane page.
+     */
+    @Nullable
+    private static RecyclerView findSidePaneList(View view) {
+        if (view instanceof RecyclerView list) {
+            return list;
+        }
+        if (view instanceof ViewGroup group) {
+            for (int i = 0, count = group.getChildCount(); i < count; i++) {
+                RecyclerView list = findSidePaneList(group.getChildAt(i));
+                if (list != null) {
+                    return list;
+                }
+            }
+        }
+        return null;
     }
 
     /**
