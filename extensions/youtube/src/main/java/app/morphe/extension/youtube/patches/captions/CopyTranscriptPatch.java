@@ -88,12 +88,6 @@ public final class CopyTranscriptPatch {
     private static final int ID_ACTION_BUTTON = ResourceUtils.getIdentifierOrThrow(
             ResourceType.ID, "action_button");
 
-    /**
-     * Chapter number of the chapter headings, such as "Chapter 2", translated by the app.
-     */
-    private static final int ID_CHAPTER_NUMBER = ResourceUtils.getIdentifierOrThrow(
-            ResourceType.STRING, "chapter_title_overlay_index");
-
     private static final boolean USE_EXPERIMENTAL_ICONS = VersionCheckPatch.IS_20_31_OR_GREATER
             && !SpoofAppVersionPatch.isSpoofingToLessThan("20.31.00");
 
@@ -333,7 +327,7 @@ public final class CopyTranscriptPatch {
         ChaptersHookPatch.TimelineMarker[] markers = ChaptersHookPatch.getChapterMarkers();
         if (markers == null) return List.of();
 
-        final String number = ResourceUtils.getString(ID_CHAPTER_NUMBER);
+        final String number = str("morphe_copy_transcript_chapter_number");
         List<TranscriptFormat.Chapter> headings = new ArrayList<>(markers.length);
         for (int i = 0; i < markers.length; i++) {
             CharSequence title = markers[i].patch_getTitle();
