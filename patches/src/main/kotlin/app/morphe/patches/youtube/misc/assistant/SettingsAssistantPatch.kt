@@ -11,7 +11,6 @@ import app.morphe.patcher.extensions.InstructionExtensions.addInstruction
 import app.morphe.patcher.patch.patch
 import app.morphe.patches.shared.misc.assistant.SETTINGS_ASSISTANT_EXTENSION_CLASS
 import app.morphe.patches.shared.misc.assistant.settingsAssistantManifestPatch
-import app.morphe.patches.shared.misc.settings.preference.NonInteractivePreference
 import app.morphe.patches.shared.misc.settings.preference.SwitchPreference
 import app.morphe.patches.shared.misc.settings.preference.noTitleUnsortedPreferenceCategory
 import app.morphe.patches.youtube.misc.settings.PreferenceScreen
@@ -47,13 +46,6 @@ val settingsAssistantPatch = patch(
                     key = "morphe_settings_ai_search",
                     summary = true,
                     tag = "app.morphe.extension.assistant.AiSearchSwitchPreference"
-                ),
-                NonInteractivePreference(
-                    key = "morphe_settings_ai_search_remove",
-                    titleKey = "morphe_settings_assistant_model_remove",
-                    summaryKey = null,
-                    tag = "app.morphe.extension.assistant.RemoveAiSearchPreference",
-                    selectable = true
                 )
             )
         )

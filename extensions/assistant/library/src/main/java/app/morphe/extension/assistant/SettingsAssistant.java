@@ -155,7 +155,8 @@ public final class SettingsAssistant {
     }
 
     /**
-     * Turning AI search off deletes the download. Turning it on downloads it again if allowed.
+     * Turning AI search off keeps the download, unless the user deletes it when asked.
+     * Turning it on downloads it again if allowed.
      */
     static void onEnabledChanged(AssistantSearch search) {
         Activity activity = search.host.getActivity();
@@ -254,7 +255,7 @@ public final class SettingsAssistant {
     }
 
     /**
-     * Deletes the download, which is then only downloaded again if the user starts it.
+     * Deletes the download. It is then not downloaded by itself until AI search is turned back on.
      */
     static void removeDownload(Context context) {
         AUTOMATIC_DOWNLOAD_DECLINED.save(true);

@@ -26,7 +26,6 @@ import java.util.Set;
 
 import app.morphe.extension.assistant.AiSearchSwitchPreference;
 import app.morphe.extension.assistant.BuiltInSetting;
-import app.morphe.extension.assistant.RemoveAiSearchPreference;
 import app.morphe.extension.assistant.SettingsAssistant;
 import app.morphe.extension.assistant.SettingsAssistantHost;
 import app.morphe.extension.reddit.settings.RedditActivityHook;
@@ -67,10 +66,6 @@ public final class RedditSettingsAssistantHost implements SettingsAssistantHost 
         preference.setTitle(str("morphe_settings_ai_search_title"));
         preference.setSummary(str("morphe_settings_ai_search_summary"));
         return preference;
-    }
-
-    public static Preference createRemovePreference(Context context) {
-        return new RemoveAiSearchPreference(context);
     }
 
     public static void closeAssistant() {

@@ -12,14 +12,17 @@ import static app.morphe.extension.shared.StringRef.str;
 import android.content.Context;
 import android.util.AttributeSet;
 
+import java.util.Locale;
+
 import app.morphe.extension.shared.settings.BooleanSetting;
 import app.morphe.extension.shared.settings.SharedSettings;
 import app.morphe.extension.shared.settings.preference.BooleanSettingPreference;
+import app.morphe.extension.shared.ui.CustomDialog;
 
 /**
- * The AI search switch. On phones that can't run AI search it is shown off and disabled, with a
- * summary that says why. The saved value is kept, so it still applies after a settings import
- * on another phone.
+ * The AI search switch. Turning it off asks if the downloaded search model should be deleted.
+ * On phones that can't run AI search it is shown off and disabled, with a summary that says why.
+ * The saved value is kept, so it still applies after a settings import on another phone.
  */
 @SuppressWarnings({"unused", "deprecation"})
 public final class AiSearchSwitchPreference extends BooleanSettingPreference {
@@ -62,6 +65,30 @@ public final class AiSearchSwitchPreference extends BooleanSettingPreference {
             }
             setSummary(str("morphe_settings_ai_search_summary_unavailable"));
         }
+    }
+
+    @Override
+    protected void onClick() {
+        Context context = getContext();
+        // Checked before the switch changes, as turning it off closes the search model.
+        boolean askToDelete = isChecked() && AssistantLocalModel.isModelInstalled(context);
+        super.onClick();
+        if (askToDelete && !isChecked()) {
+            showDeleteDialog(context);
+        }
+    }
+
+    private static void showDeleteDialog(Context context) {
+        String size = AssistantLocalModel.formatSize(
+                context, AssistantLocalModel.getDownloadSizeBytes());
+        new CustomDialog.Builder(context)
+                .setTitle(str("morphe_settings_ai_search_delete_title"))
+                .setMessage(String.format(Locale.getDefault(),
+                        str("morphe_settings_ai_search_delete_message"), size))
+                .setOkButton(str("morphe_settings_ai_search_delete_confirm"),
+                        () -> SettingsAssistant.removeDownload(context))
+                .setNeutralButton(str("morphe_settings_ai_search_delete_keep"), () -> {})
+                .show();
     }
 
     @Override

@@ -341,8 +341,10 @@ If you want the most trouble free experience, then &lt;b>uninstall&lt;/b> this a
     <string name="morphe_settings_ai_search_title">AI search</string>
     <string name="morphe_settings_ai_search_summary">Find settings by describing what you want</string>
     <string name="morphe_settings_ai_search_summary_unavailable">AI search is available on newer phones</string>
-    <string name="morphe_settings_ai_search_remove_summary">Deletes the %s download. It downloads again only if you start it from search</string>
-    <string name="morphe_settings_ai_search_remove_summary_none">Nothing is downloaded</string>
+    <string name="morphe_settings_ai_search_delete_title">Delete the AI search download?</string>
+    <string name="morphe_settings_ai_search_delete_message">Frees %s. If you turn AI search back on, it downloads again on Wi-Fi.</string>
+    <string name="morphe_settings_ai_search_delete_confirm">Delete</string>
+    <string name="morphe_settings_ai_search_delete_keep">Keep</string>
     <string name="morphe_settings_assistant_downloading">Getting Gemini ready… %d%%</string>
     <string name="morphe_settings_assistant_downloading_starting">Getting Gemini ready…</string>
     <string name="morphe_settings_assistant_looking">Looking in %1$s…</string>
@@ -360,10 +362,6 @@ If you want the most trouble free experience, then &lt;b>uninstall&lt;/b> this a
     <string name="morphe_settings_assistant_model_indexing">Preparing AI search… %d%%</string>
     <string name="morphe_settings_assistant_model_download_failed">Download failed. Check your connection and try again.</string>
     <string name="morphe_settings_assistant_model_no_space">Not enough storage. The download needs %s free.</string>
-    <string name="morphe_settings_assistant_model_remove">Remove AI search</string>
-    <string name="morphe_settings_assistant_model_remove_title">Remove AI search?</string>
-    <string name="morphe_settings_assistant_model_remove_message">Frees %s. AI search downloads again only if you start it from search.</string>
-    <string name="morphe_settings_assistant_model_remove_confirm">Remove</string>
     <string name="morphe_settings_assistant_no_match">Morphe can\'t do that yet</string>
     <string name="morphe_settings_assistant_reason_match">Matches “%s”</string>
     <string name="morphe_settings_assistant_linked_reason">Mentioned by %1$s above</string>

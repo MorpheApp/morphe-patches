@@ -65,7 +65,6 @@ public class MiscellaneousPreferenceCategory extends ConditionalPreferenceCatego
 
         if (RedditSettingsStyle.isModernStyle() && SettingsAssistantPatch.isPatchIncluded()) {
             addPreference(RedditSettingsAssistantHost.createSwitchPreference(context));
-            addPreference(RedditSettingsAssistantHost.createRemovePreference(context));
         }
 
         ImportExportPreference importPref = new ImportExportPreference(context);
