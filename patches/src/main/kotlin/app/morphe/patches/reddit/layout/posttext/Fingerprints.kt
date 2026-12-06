@@ -26,7 +26,18 @@ internal object FeedPostSectionContentFingerprint : Fingerprint(
     classFingerprint = FeedPostSectionToStringFingerprint,
     accessFlags = listOf(AccessFlags.PUBLIC, AccessFlags.FINAL),
     returnType = "V",
-    parameters = listOf("L", "L", "I")
+    parameters = listOf("L", "L", "I"),
+    filters = listOf(
+        // Composer.
+        opcode(Opcode.CHECK_CAST),
+        // Starts the restart group of the post, and returns the composer.
+        methodCall(
+            opcode = Opcode.INVOKE_VIRTUAL,
+            parameters = listOf("I"),
+            returnType = "L",
+            location = MatchAfterWithin(3)
+        )
+    )
 )
 
 /**

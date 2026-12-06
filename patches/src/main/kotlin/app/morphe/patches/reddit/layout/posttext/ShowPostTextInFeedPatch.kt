@@ -9,6 +9,7 @@ package app.morphe.patches.reddit.layout.posttext
 
 import app.morphe.patcher.extensions.InstructionExtensions.addInstruction
 import app.morphe.patcher.extensions.InstructionExtensions.addInstructions
+import app.morphe.patcher.extensions.InstructionExtensions.getInstruction
 import app.morphe.patcher.patch.PatchException
 import app.morphe.patcher.patch.patch
 import app.morphe.patcher.util.addPatchInterface
@@ -231,10 +232,25 @@ val showPostTextInFeedPatch = patch(
         // Reddit creates the sections of a feed page before the full posts with the text are
         // loaded, and rarely creates them again. The feed draws a post when it scrolls into view,
         // so the text is added on the main thread when the post is drawn, before it reads its sections.
-        FeedPostSectionContentFingerprint.method.addInstruction(
-            0,
-            "invoke-static/range { p0 .. p0 }, $EXTENSION_CLASS->showPostText(Ljava/lang/Object;)V"
-        )
+        // The code is added in the restart group of the post, so that a state read by the extension
+        // makes Compose draw the post again when the text arrives.
+        FeedPostSectionContentFingerprint.let {
+            val restartGroupMatch = it.instructionMatches.last()
+            val startRestartGroup = restartGroupMatch.methodReference
+            if (startRestartGroup.returnType != startRestartGroup.definingClass) {
+                throw PatchException("Unexpected restart group call: $startRestartGroup")
+            }
+
+            val insertIndex = restartGroupMatch.index +
+                    if (it.method.getInstruction(restartGroupMatch.index + 1).opcode ==
+                        Opcode.MOVE_RESULT_OBJECT
+                    ) 2 else 1
+
+            it.method.addInstruction(
+                insertIndex,
+                "invoke-static/range { p0 .. p0 }, $EXTENSION_CLASS->showPostText(Ljava/lang/Object;)V"
+            )
+        }
 
         //
         // Add space between the media and the added text. Reddit copies the preview text element

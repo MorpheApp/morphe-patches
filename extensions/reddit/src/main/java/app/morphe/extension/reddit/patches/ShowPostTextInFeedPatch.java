@@ -15,12 +15,15 @@ import java.util.Collections;
 import java.util.LinkedHashMap;
 import java.util.Map;
 import java.util.Set;
+import java.util.concurrent.atomic.AtomicBoolean;
 import java.util.regex.Matcher;
 import java.util.regex.Pattern;
 
 import app.morphe.extension.reddit.settings.Settings;
 import app.morphe.extension.reddit.utils.ComposeUtils;
+import app.morphe.extension.reddit.utils.ComposeUtils.MutableState;
 import app.morphe.extension.shared.Logger;
+import app.morphe.extension.shared.Utils;
 import app.morphe.extension.shared.settings.preference.SeekBarPreference;
 
 /**
@@ -32,7 +35,9 @@ import app.morphe.extension.shared.settings.preference.SeekBarPreference;
  * post. Reddit creates the sections of a feed page before the full posts are loaded, and rarely
  * creates them again, so the text is added when the feed draws a post, before the post reads its
  * sections. The feed draws a post when it scrolls into view, after its text was loaded. A post
- * that the feed already shows when its text arrives gets the text the next time it is drawn.
+ * that the feed draws before its text arrives reads a Compose state, which is changed when the
+ * text arrives, so Compose draws the post again. Without Compose state support, as in Reddit
+ * versions before 2026.40.0, the post gets the text the next time it is drawn.
  * Nothing waits for the data, so loading the feed is not delayed.
  * <p>
  * Reddit creates a Link often, also for text posts and each time a post changes,
@@ -130,6 +135,29 @@ public final class ShowPostTextInFeedPatch {
                     return size() > MAX_POSTS;
                 }
             });
+
+    /**
+     * Ids of the media posts drawn before their text was loaded, most recently added last.
+     */
+    private static final Set<String> POSTS_WAITING_FOR_TEXT = Collections.newSetFromMap(
+            new LinkedHashMap<String, Boolean>(MAX_POSTS, 0.75f, true) {
+                @Override
+                protected boolean removeEldestEntry(Map.Entry<String, Boolean> eldest) {
+                    return size() > MAX_POSTS;
+                }
+            });
+
+    /**
+     * Read when a post is drawn before its text is loaded, and changed when the text of such
+     * a post arrives, so Compose draws the post again. Null without Compose state support.
+     */
+    @Nullable
+    private static final MutableState TEXT_LOADED = (MutableState) ComposeUtils.newMutableState(0);
+    /**
+     * Changed on the main thread only.
+     */
+    private static int textLoadedCount;
+    private static final AtomicBoolean TEXT_LOADED_PENDING = new AtomicBoolean();
 
     // Markdown that is removed or replaced to show the text as plain text.
     // Possessive quantifiers keep the patterns fast if a link or a spoiler is not closed.
@@ -246,6 +274,15 @@ public final class ShowPostTextInFeedPatch {
         final String fullId = getFullId(postId);
 
         PostText text = getText(fullId);
+        if (text == null && TEXT_LOADED != null && post.patch_canAddPostText()) {
+            synchronized (POSTS_WAITING_FOR_TEXT) {
+                POSTS_WAITING_FOR_TEXT.add(fullId);
+            }
+            // Compose draws the post again when the value changes.
+            TEXT_LOADED.patch_getValue();
+            // The text can arrive before the post was added to the waiting posts.
+            text = getText(fullId);
+        }
         if (text == null) {
             Logger.printDebug(() -> fullId + " text not loaded yet");
             return;
@@ -255,7 +292,7 @@ public final class ShowPostTextInFeedPatch {
     }
 
     /**
-     * Saves the text.
+     * Saves the text, and draws the post again if it was drawn before the text arrived.
      */
     private static void onText(String fullId, String markdown) {
         synchronized (TEXTS) {
@@ -265,6 +302,31 @@ public final class ShowPostTextInFeedPatch {
                 TEXTS.put(fullId, new PostText(markdown));
             }
         }
+
+        final boolean waiting;
+        synchronized (POSTS_WAITING_FOR_TEXT) {
+            waiting = POSTS_WAITING_FOR_TEXT.remove(fullId);
+        }
+        if (waiting) {
+            drawWaitingPostsAgain();
+        }
+    }
+
+    /**
+     * Changes the state that posts drawn before their text arrived read.
+     * The texts of a feed page arrive together, so the posts are drawn again once.
+     */
+    private static void drawWaitingPostsAgain() {
+        if (TEXT_LOADED == null || !TEXT_LOADED_PENDING.compareAndSet(false, true)) return;
+
+        Utils.runOnMainThread(() -> {
+            TEXT_LOADED_PENDING.set(false);
+            try {
+                TEXT_LOADED.patch_setValue(++textLoadedCount);
+            } catch (Exception ex) {
+                Logger.printException(() -> "drawWaitingPostsAgain failure", ex);
+            }
+        });
     }
 
     @Nullable
