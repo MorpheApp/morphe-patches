@@ -9,7 +9,6 @@
 package app.morphe.extension.youtube.settings.preference.captions;
 
 import android.content.Context;
-import android.content.Intent;
 import android.preference.Preference;
 import android.util.AttributeSet;
 
@@ -32,7 +31,7 @@ public final class CaptionAppearancePreference extends Preference {
 
     @Override
     protected void onClick() {
-        getContext().startActivity(new Intent(getContext(), CaptionAppearanceActivity.class));
+        CaptionAppearanceEditor.show(getContext());
     }
 
     public static String prepareAppearanceBackup(String settings, String single, String bilingual) {
