@@ -997,8 +997,8 @@ Applies to both limits. At 1.75, four full-width characters count as 7."</string
     <string name="morphe_music_lyrics_text_filter_summary">Regular expression applied to the original lyrics text only (not translations or romanizations). Leave empty to disable</string>
     <string name="morphe_music_lyrics_credit_line_regex_title">Info line markers</string>
     <string name="morphe_music_lyrics_credit_line_regex_summary">If lyrics are incorrectly filtered to the bottom, adjust or clear this. Comma-separated markers: lines containing a marker followed by a colon are shown as credit info at the bottom. Leave empty to disable</string>
-    <string name="morphe_music_lyrics_force_capitalize_title">Capitalize first letter</string>
-    <string name="morphe_music_lyrics_force_capitalize_summary">Capitalizes the first letter of each lyrics line</string>
+    <string name="morphe_music_lyrics_force_capitalize_title">Text normalization</string>
+    <string name="morphe_music_lyrics_force_capitalize_summary">Normalizes lyrics capitalization: the first letter of each line, the pronoun "I" and common Latin, Cyrillic and Greek abbreviations, while keeping i.e./e.g./т.д./π.χ. lowercase and leaving intentionally mixed-case words untouched</string>
     <string name="morphe_music_lyrics_strip_trailing_punctuation_title">Remove trailing punctuation</string>
     <string name="morphe_music_lyrics_strip_trailing_punctuation_summary">Removes full stops, commas, colons and semicolons at the end of lyrics lines. Question marks, exclamation marks, ellipses, quotes and brackets are kept</string>
     <string name="morphe_music_lyrics_han_form_title">Chinese form conversion</string>
@@ -1087,6 +1087,7 @@ Lyrics come from third-party services that are not affiliated with, sponsored, o
     <string name="morphe_music_lyrics_ai_prompt_dialog_hint">Placeholders: {task}, {language}, {title}, {artist}, {count}, {lines}. Unknown ones are left as typed</string>
     <string name="morphe_music_lyrics_ai_prompt_toast_endpoint_invalid">Settings saved, but the AI endpoint is not usable yet</string>
     <string name="morphe_music_lyrics_ai_config_toast_saved">Settings saved</string>
+    <string name="morphe_music_lyrics_ai_config_toast_slot_saved">Saved to the %1$s slot</string>
     <string name="morphe_music_lyrics_ai_config_toast_reset">Settings reset to default</string>
     <string name="morphe_music_lyrics_ai_config_status_invalid_url">Base URL must start with http:// or https://</string>
     <string name="morphe_music_lyrics_ai_config_status_invalid">Settings incomplete or rejected by the provider</string>

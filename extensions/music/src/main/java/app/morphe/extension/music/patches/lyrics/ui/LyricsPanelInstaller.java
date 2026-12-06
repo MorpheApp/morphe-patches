@@ -293,6 +293,8 @@ public final class LyricsPanelInstaller {
                 || Settings.LYRICS_AI_BASE_URL.key.equals(key)
                 || Settings.LYRICS_AI_API_TOKEN.key.equals(key)
                 || Settings.LYRICS_AI_MODEL.key.equals(key)
+                || Settings.LYRICS_AI_REASONING_EFFORT.key.equals(key)
+                || Settings.LYRICS_AI_ENDPOINT_SLOTS.key.equals(key)
                 || Settings.LYRICS_AI_TRANSLATION_PROMPT.key.equals(key)
                 || Settings.LYRICS_AI_ROMANIZATION_PROMPT.key.equals(key)
                 || Settings.LYRICS_AI_EXTRA_BODY.key.equals(key)

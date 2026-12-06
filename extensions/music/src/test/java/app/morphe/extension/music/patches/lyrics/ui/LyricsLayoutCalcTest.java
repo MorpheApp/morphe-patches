@@ -39,7 +39,12 @@ public class LyricsLayoutCalcTest {
         return new boolean[n];
     }
 
-    // -- rightAlignedLines ----------------------------------------------------
+    @Test
+    public void duetSideInsetFollowsContainerWidthWithMinimum() {
+        assertEquals(108, LyricsLayoutCalc.duetSideInsetPx(600, 36));
+        assertEquals(36, LyricsLayoutCalc.duetSideInsetPx(100, 36));
+        assertEquals(36, LyricsLayoutCalc.duetSideInsetPx(0, 36));
+    }
 
     @Test
     public void ltrNonDuetAllLeftAligned() {
@@ -152,8 +157,6 @@ public class LyricsLayoutCalcTest {
         assertTrue(right[0]);
         assertFalse(right[1]);
     }
-
-    // -- buildGapIntervals ---------------------------------------------------
 
     @Test
     public void noGapsWhenLinesAreClose() {

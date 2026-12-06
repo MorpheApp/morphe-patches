@@ -19,6 +19,7 @@ import java.util.concurrent.Executors;
 import java.util.function.Function;
 import java.util.function.UnaryOperator;
 
+import app.morphe.extension.music.patches.lyrics.derive.LyricsAiEndpointConfig;
 import app.morphe.extension.music.patches.lyrics.derive.OpenAIClient;
 import app.morphe.extension.music.patches.lyrics.derive.ProcessingProviders;
 import app.morphe.extension.music.patches.lyrics.model.Lyrics;
@@ -190,7 +191,10 @@ public final class RubyGenerator {
                                 Settings.LYRICS_AI_RUBY_PROMPT.get(), "furigana",
                                 LyricsRequests.rubyLanguage(),
                                 track.title(), track.artist(), lines);
-                        ProcessingProviders.Result ai = ProcessingProviders.mapLines(provider, prompt, lines);
+                        final LyricsAiEndpointConfig.Endpoint endpoint =
+                                LyricsAiEndpointConfig.effective(LyricsAiEndpointConfig.Feature.ROMANIZATION);
+                        ProcessingProviders.Result ai = ProcessingProviders.mapLines(
+                                provider, endpoint, prompt, lines);
                         if (ai == null || ai.lines() == null || ai.lines().size() != lines.size()) {
                             continue;
                         }

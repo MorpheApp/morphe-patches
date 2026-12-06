@@ -8,6 +8,7 @@
 package app.morphe.extension.music.patches.lyrics.model;
 
 import java.util.Locale;
+import java.util.Set;
 
 import app.morphe.extension.music.patches.lyrics.utils.CharactersConverter;
 
@@ -19,6 +20,24 @@ public final class LyricsTextFormatter {
     public static final int HAN_TRADITIONAL = 1;
     /** Shapes a Han character Simplified. */
     public static final int HAN_SIMPLIFIED = -1;
+
+    private static final Set<String> I_TOKENS = Set.of(
+            "i", "i'm", "i've", "i'll", "i'd", "i'ma", "i'd've", "i'll've");
+
+    private static final Set<String> KEEP_LOWERCASE = Set.of(
+            "i.e", "e.g", "etc", "a.m", "p.m", "vs", "cf", "ej", "p.ej",
+            "т.д", "т.п", "т.е", "н.э", "напр", "гг", "вв",
+            "π.χ", "λ.χ", "μ.χ", "κ.λπ", "κλπ", "κ.ά", "κ.ο.κ",
+            "κ.т.λ", "δηλ", "βλ", "αρ", "σελ", "τ.μ", "π.μ", "μ.μ", "χλμ", "κεφ");
+
+    private static final Set<String> UPPERCASE_TOKENS = Set.of(
+            "tv", "tvs", "dj", "djs", "cd", "cds", "dvd", "dvds", "usb", "usbs",
+            "ok", "usa", "u.s.a", "uk", "u.k", "nyc", "vip", "faq", "faqs",
+            "pdf", "pdfs", "url", "urls", "gps", "dna",
+            "otan", "oms", "fmi", "ong", "eua", "dni", "ceo",
+            "тв", "сша", "рф", "оон", "ес", "нато", "фсб", "мвд", "мгу",
+            "кгб", "нло", "снг", "ссср", "єс",
+            "εε", "οηε", "νατο", "ηπα", "δντ", "ποε", "εκτ", "δεη", "ερτ", "ελτα");
 
     private LyricsTextFormatter() {
     }
@@ -55,6 +74,27 @@ public final class LyricsTextFormatter {
         }
         final StringBuilder out = new StringBuilder(text.length());
         final int[] offsets = new int[text.length() + 1];
+        final boolean[] skipFirstCase = new boolean[text.length()];
+        final boolean[] forceUpper = new boolean[text.length()];
+        if (capitalize) {
+            for (int at = 0; at < text.length(); ) {
+                final int cp = text.codePointAt(at);
+                final int end = at + Character.charCount(cp);
+                if (Character.isLetter(cp) && (at == 0 || !isTokenChar(text.codePointBefore(at)))) {
+                    final int tokenEnd = tokenEnd(text, at);
+                    final String token = text.substring(at, tokenEnd);
+                    final String key = tokenKey(token);
+                    if (KEEP_LOWERCASE.contains(key) || isMixedCase(token)) {
+                        for (int i = at; i < tokenEnd; i++) skipFirstCase[i] = true;
+                    } else if (UPPERCASE_TOKENS.contains(key)) {
+                        for (int i = at; i < tokenEnd; i++) forceUpper[i] = true;
+                    } else if (I_TOKENS.contains(key)) {
+                        forceUpper[at] = true;
+                    }
+                }
+                at = end;
+            }
+        }
         boolean firstCased = true;
         for (int at = 0; at < text.length(); ) {
             final int cp = text.codePointAt(at);
@@ -66,12 +106,16 @@ public final class LyricsTextFormatter {
                         : hanMode == HAN_TRADITIONAL
                           ? CharactersConverter.toTraditional(text.substring(at, end))
                           : CharactersConverter.toSimplified(text.substring(at, end));
-                if (capitalize && firstCased && (Character.isLowerCase(cp)
-                        || Character.isUpperCase(cp) || Character.isTitleCase(cp))) {
+                final boolean casedHere = capitalize && firstCased
+                        && (Character.isLowerCase(cp) || Character.isUpperCase(cp)
+                            || Character.isTitleCase(cp));
+                if ((casedHere && !skipFirstCase[at]) || forceUpper[at]) {
                     out.append(own.toUpperCase(Locale.ROOT));
-                    firstCased = false;
                 } else {
                     out.append(own);
+                }
+                if (casedHere) {
+                    firstCased = false;
                 }
             }
             if (cp == '\n') firstCased = true;
@@ -79,6 +123,44 @@ public final class LyricsTextFormatter {
             at = end;
         }
         return new Result(out.toString(), offsets);
+    }
+
+    private static boolean isTokenChar(int cp) {
+        return Character.isLetterOrDigit(cp) || cp == '\'' || cp == 0x2019;
+    }
+
+    private static int tokenEnd(String text, int at) {
+        int end = at;
+        while (end < text.length()) {
+            final int cp = text.codePointAt(end);
+            if (isTokenChar(cp)) {
+                end += Character.charCount(cp);
+            } else if (cp == '.' && end + 1 < text.length()
+                    && Character.isLetter(text.codePointAt(end + 1))) {
+                end++;
+            } else {
+                break;
+            }
+        }
+        return end;
+    }
+
+    private static String tokenKey(String token) {
+        return token.replace('\u2019', '\'').toLowerCase(Locale.ROOT);
+    }
+
+    private static boolean isMixedCase(String token) {
+        boolean upper = false;
+        boolean lower = false;
+        for (int i = 1; i < token.length(); i++) {
+            final char c = token.charAt(i);
+            if (Character.isUpperCase(c)) {
+                upper = true;
+            } else if (Character.isLowerCase(c)) {
+                lower = true;
+            }
+        }
+        return upper && lower;
     }
 
     private static boolean isHan(int cp) {

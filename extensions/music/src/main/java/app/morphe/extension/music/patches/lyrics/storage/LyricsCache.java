@@ -28,6 +28,8 @@ import java.util.function.Function;
 
 import app.morphe.extension.music.patches.lyrics.LyricsDirectories;
 import app.morphe.extension.music.patches.lyrics.LyricsMatch;
+import app.morphe.extension.music.patches.lyrics.derive.LyricsAiEndpointConfig;
+import app.morphe.extension.music.patches.lyrics.derive.LyricsAiEndpointConfig.Feature;
 import app.morphe.extension.music.patches.lyrics.derive.OpenAIClient;
 import app.morphe.extension.music.patches.lyrics.model.Lyrics;
 import app.morphe.extension.music.patches.lyrics.model.LyricsLine;
@@ -516,8 +518,10 @@ public final class LyricsCache {
         if (directory == null) {
             return null;
         }
-        String config = Settings.LYRICS_AI_MODEL.get() + '\n'
-                + Settings.LYRICS_AI_BASE_URL.get() + '\n'
+        final LyricsAiEndpointConfig.Endpoint endpoint =
+                LyricsAiEndpointConfig.effective(Feature.SHARE);
+        String config = endpoint.model() + '\n'
+                + endpoint.baseUrl() + '\n'
                 + (language == null ? "" : language) + '\n'
                 + (prompt == null ? "" : prompt);
         return new File(directory,
@@ -762,7 +766,7 @@ public final class LyricsCache {
         final String providerPrefix = provider == null ? "" : provider + ".";
         return derivedCacheFile(track, source,
                 ".ai." + providerPrefix
-                        + aiConfigKey(Settings.LYRICS_AI_TRANSLATION_PROMPT.get())
+                        + aiConfigKey(Feature.TRANSLATION, Settings.LYRICS_AI_TRANSLATION_PROMPT.get())
                         + "." + language + ".txt", sourceLines);
     }
 
@@ -770,7 +774,7 @@ public final class LyricsCache {
     private static File aiSectionFile(TrackInfo track, String source,
                                       List<String> sourceLines) {
         return derivedCacheFile(track, source,
-                ".ai." + aiConfigKey(Settings.LYRICS_AI_SECTION_PROMPT.get()) + ".sec.txt",
+                ".ai." + aiConfigKey(Feature.SECTION, Settings.LYRICS_AI_SECTION_PROMPT.get()) + ".sec.txt",
                 sourceLines);
     }
 
@@ -782,7 +786,7 @@ public final class LyricsCache {
         final String providerPrefix = provider == null ? "" : provider + ".";
         return derivedCacheFile(track, source,
                 ".ai." + providerPrefix
-                        + aiConfigKey(Settings.LYRICS_AI_ROMANIZATION_PROMPT.get())
+                        + aiConfigKey(Feature.ROMANIZATION, Settings.LYRICS_AI_ROMANIZATION_PROMPT.get())
                         + ".rom." + LyricsRequests.romanizationLanguage() + ".txt", sourceLines);
     }
 
@@ -792,13 +796,14 @@ public final class LyricsCache {
         final String providerPrefix = provider == null ? "" : provider + ".";
         return derivedCacheFile(track, source,
                 ".ai." + providerPrefix
-                        + aiConfigKey(Settings.LYRICS_AI_RUBY_PROMPT.get())
+                        + aiConfigKey(Feature.ROMANIZATION, Settings.LYRICS_AI_RUBY_PROMPT.get())
                         + ".ruby." + LyricsRequests.rubyLanguage() + ".txt", sourceLines);
     }
 
-    private static String aiConfigKey(String prompt) {
-        String config = Settings.LYRICS_AI_BASE_URL.get() + '\n'
-                + Settings.LYRICS_AI_MODEL.get() + '\n'
+    private static String aiConfigKey(Feature feature, String prompt) {
+        final LyricsAiEndpointConfig.Endpoint endpoint = LyricsAiEndpointConfig.effective(feature);
+        String config = endpoint.baseUrl() + '\n'
+                + endpoint.model() + '\n'
                 + prompt;
         return Integer.toHexString(config.hashCode());
     }

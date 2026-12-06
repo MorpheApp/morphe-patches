@@ -666,6 +666,7 @@ public final class WordSweepAnimator {
         this.extraRubyHeightPx = Math.round(hasRuby ? (lineCount * (fontSizePx * RUBY_LINE_EXTRA_EM)) : 0f);
         int totalExtraPx = (int) (lineCount * lineExtraHeight + firstLineRubyOffset);
         this.measuredHeight = textLayoutResult.getHeight() + totalExtraPx + bottomMargin;
+
     }
 
     /**
@@ -2329,6 +2330,10 @@ public final class WordSweepAnimator {
             float baseX = restBaseX(idx, shiftProgress);
             float baseY = restBaseY(idx, shiftProgress);
             float drawX = baseX + shift;
+            final Layout subLayout = clusterLayout(idx);
+            if (subLayout != null) {
+                drawX = Math.max(0f, Math.min(drawX, Math.max(0f, measuredWidth - subLayout.getWidth())));
+            }
             float drawY = baseY + lift + rise;
             boolean isGlowing = !disableGlowAndGrow && isGrowableWord && isEmphasised && glowAlpha > 0.005f;
 
