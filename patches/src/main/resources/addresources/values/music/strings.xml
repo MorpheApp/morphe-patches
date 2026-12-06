@@ -1209,8 +1209,8 @@ To keep it working during background playback, set the battery usage of YouTube 
     <string name="morphe_music_smart_loudness_confirm_gain">Boost quiet tracks up to +%s dB? Loud parts are compressed and Crossfade limits overlapping tracks, but the audio can still clip and distort.</string>
     <string name="morphe_music_smart_loudness_song_boost">Song volume boost</string>
     <string name="morphe_music_smart_loudness_song_boost_value" translatable="false">+%1$s%% (+%2$.1f dB)</string>
-    <string name="morphe_music_smart_loudness_song_boost_summary">Raises the volume of all songs, up to twice the amplitude (+6 dB). Loud parts are compressed</string>
-    <string name="morphe_music_smart_loudness_song_boost_confirm">Boost all songs by %s%%? Loud parts are compressed, but the audio can still distort. High volume can damage your hearing, speakers and headphones.</string>
+    <string name="morphe_music_smart_loudness_song_boost_summary">Requests up to twice the signal amplitude (+6 dB). Higher gain can cause clipping, especially on loud tracks.</string>
+    <string name="morphe_music_smart_loudness_song_boost_confirm">Boost all songs by %s%%? Higher gain can cause clipping and distortion. High volume can damage your hearing, speakers and headphones.</string>
     <string name="morphe_music_smart_loudness_confirm_gain">Boost quiet tracks up to +%1$s dB? Loud parts are compressed and Crossfade limits overlapping tracks, but the audio can still clip and distort.</string>
 
     <!-- interaction.downloads.smartDownloadsPatch -->
