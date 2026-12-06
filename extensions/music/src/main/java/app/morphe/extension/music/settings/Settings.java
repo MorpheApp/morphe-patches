@@ -371,8 +371,9 @@ public class Settings extends SharedYouTubeSettings {
     public static final BooleanSetting AB_LOOP = new BooleanSetting("morphe_music_ab_loop", FALSE);
     public static final BooleanSetting APPLE_MUSIC_ARTWORK = new BooleanSetting("morphe_music_apple_music_artwork", FALSE, true);
     public static final BooleanSetting SPOTIFY_CANVAS = new BooleanSetting("morphe_music_spotify_canvas", FALSE, true);
-    public static final IntegerSetting SPOTIFY_CANVAS_BRIGHTNESS = new IntegerSetting("morphe_music_spotify_canvas_brightness", 65, false, parent(SPOTIFY_CANVAS));
-    public static final EnumSetting<ArtworkSource> ANIMATED_ARTWORK_PRIORITY = new EnumSetting<>("morphe_music_animated_artwork_priority", ArtworkSource.SPOTIFY_CANVAS, parentsAll(parent(SPOTIFY_CANVAS), parent(APPLE_MUSIC_ARTWORK)));
+    public static final BooleanSetting YANDEX_MUSIC_VIDEO_SHOT = new BooleanSetting("morphe_music_yandex_music_video_shot", FALSE, true);
+    public static final IntegerSetting ARTWORK_BACKGROUND_BRIGHTNESS = new IntegerSetting("morphe_music_artwork_background_brightness", 65, false, parentsAny(SPOTIFY_CANVAS, YANDEX_MUSIC_VIDEO_SHOT));
+    public static final EnumSetting<ArtworkSource> ANIMATED_ARTWORK_PRIORITY = new EnumSetting<>("morphe_music_animated_artwork_priority", ArtworkSource.SPOTIFY_CANVAS, parentsAny(SPOTIFY_CANVAS, APPLE_MUSIC_ARTWORK, YANDEX_MUSIC_VIDEO_SHOT));
     public static final BooleanSetting AUTO_SONG_VERSION = new BooleanSetting("morphe_music_auto_song_version", FALSE);
     public static final BooleanSetting DISABLE_AUDIO_DUCKING = new BooleanSetting("morphe_music_disable_audio_ducking", FALSE, true);
     public static final BooleanSetting DISABLE_AUTO_CAPTIONS = new BooleanSetting("morphe_music_disable_auto_captions", FALSE);
@@ -685,8 +686,8 @@ public class Settings extends SharedYouTubeSettings {
                 -2000, 2000, 100, "ms"));
         SeekBarPreference.register(new SeekBarConfig(LYRICS_MINI_NEXT_OFFSET_MS,
                 -2000, 2000, 100, "ms"));
-        SeekBarPreference.register(new SeekBarConfig(SPOTIFY_CANVAS_BRIGHTNESS,
-                0, 100, 5, "%"));
+        SeekBarPreference.register(new SeekBarConfig(ARTWORK_BACKGROUND_BRIGHTNESS,
+                5, 100, 5, "%"));
         SeekBarPreference.register(new SeekBarConfig(PLAYBACK_SPEED,
                 25, 300, 5, "%"));
 

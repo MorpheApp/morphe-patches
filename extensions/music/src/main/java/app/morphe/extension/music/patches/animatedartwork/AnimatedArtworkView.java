@@ -163,7 +163,7 @@ final class AnimatedArtworkView extends TextureView
     }
 
     private static int getFadeBrightness() {
-        return SeekBarPreference.clampToRange(Settings.SPOTIFY_CANVAS_BRIGHTNESS);
+        return SeekBarPreference.clampToRange(Settings.ARTWORK_BACKGROUND_BRIGHTNESS);
     }
 
     /**
