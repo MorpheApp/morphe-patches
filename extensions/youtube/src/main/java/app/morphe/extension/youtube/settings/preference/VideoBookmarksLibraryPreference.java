@@ -1,14 +1,24 @@
+/*
+ * Copyright 2026 Morphe.
+ * https://github.com/MorpheApp/morphe-patches/pull/5917
+ *
+ * See the included NOTICE file for GPLv3 Section 7 terms that apply to this code.
+ */
+
 package app.morphe.extension.youtube.settings.preference;
 
 import android.content.Context;
 import android.preference.Preference;
 import android.util.AttributeSet;
 
-import app.morphe.extension.youtube.videoplayer.VideoBookmarkButton;
+import app.morphe.extension.youtube.patches.videobookmarks.VideoBookmarksSheet;
 
-/** Opens the global local video-bookmark library from Morphe settings. */
+/**
+ * Shows the bookmarks of all videos.
+ */
 @SuppressWarnings({"unused", "deprecation"})
 public class VideoBookmarksLibraryPreference extends Preference {
+
     public VideoBookmarksLibraryPreference(Context context, AttributeSet attrs, int defStyleAttr, int defStyleRes) {
         super(context, attrs, defStyleAttr, defStyleRes);
         initialize();
@@ -31,7 +41,7 @@ public class VideoBookmarksLibraryPreference extends Preference {
 
     private void initialize() {
         setOnPreferenceClickListener(preference -> {
-            VideoBookmarkButton.showAllBookmarks(preference.getContext());
+            VideoBookmarksSheet.showAll(preference.getContext());
             return true;
         });
     }
