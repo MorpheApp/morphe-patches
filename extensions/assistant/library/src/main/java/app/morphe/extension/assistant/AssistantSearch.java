@@ -37,12 +37,16 @@ import java.util.List;
 import java.util.Locale;
 import java.util.Map;
 import java.util.Set;
+import java.util.concurrent.ExecutorService;
+import java.util.concurrent.Executors;
+import java.util.function.Supplier;
 
 import app.morphe.extension.assistant.AssistantCatalog.SettingEntry;
 import app.morphe.extension.assistant.AssistantKeywords.BuiltInMatch;
 import app.morphe.extension.assistant.AssistantKeywords.KeywordCandidate;
 import app.morphe.extension.assistant.AssistantKeywords.MatchResult;
 import app.morphe.extension.shared.Logger;
+import app.morphe.extension.shared.Utils;
 import app.morphe.extension.shared.settings.Setting;
 import app.morphe.extension.shared.settings.SharedSettings;
 import app.morphe.extension.shared.settings.search.BaseSearchViewController;
@@ -69,11 +73,9 @@ final class AssistantSearch implements SearchAssistant {
      */
     private static final int LOCAL_SEARCH_MORE_RESULTS = 5;
     /**
-     * A query this long is searched once typing pauses. Shorter queries are usually words the
-     * settings search finds by itself, and are searched only when submitted.
+     * A query is searched once typing pauses this long, or right away when submitted.
      */
-    private static final int MIN_WORDS_WHILE_TYPING = 3;
-    private static final long TYPING_PAUSE_MS = 600;
+    private static final long TYPING_PAUSE_MS = 300;
     /**
      * Settings are indexed this long after the settings open, once the settings search has
      * collected them.
@@ -109,15 +111,32 @@ final class AssistantSearch implements SearchAssistant {
         boolean busy;
     }
 
+    /**
+     * Ranks settings and builds prompts, so typing stays smooth. One task runs at a time, and a
+     * task of a search that was replaced is skipped.
+     */
+    private static final ExecutorService SEARCH_EXECUTOR = Executors.newSingleThreadExecutor(
+            runnable -> AssistantLocalModel.newDaemonThread(runnable, "assistant-search"));
+
     final SettingsAssistantHost host;
     private final Handler handler = new Handler(Looper.getMainLooper());
-    private List<SettingEntry> entries = Collections.emptyList();
-    private List<BuiltInSetting> builtIns = Collections.emptyList();
-    private int requestId;
+    // Replaced on the main thread, read on the search thread. The lists are never changed.
+    private volatile List<SettingEntry> entries = Collections.emptyList();
+    private volatile List<BuiltInSetting> builtIns = Collections.emptyList();
+    /**
+     * If a setting changed since the entries were loaded, so their values and summaries are old.
+     */
+    private boolean entriesStale = true;
+    private volatile int requestId;
     @Nullable
     private Runnable pendingSearch;
+    /**
+     * The query of the search that runs or ran last, or null if it was canceled.
+     */
+    @Nullable
+    private String searchedQuery;
     private boolean modelsPrepared;
-    private boolean closed;
+    private volatile boolean closed;
 
     @Nullable
     private LinearLayout guideView;
@@ -127,6 +146,7 @@ final class AssistantSearch implements SearchAssistant {
 
     private final SharedPreferences.OnSharedPreferenceChangeListener enabledListener =
             (prefs, key) -> {
+                entriesStale = true;
                 if (SharedSettings.SETTINGS_AI_SEARCH.key.equals(key)) {
                     SettingsAssistant.onEnabledChanged(this);
                 }
@@ -140,7 +160,7 @@ final class AssistantSearch implements SearchAssistant {
 
     void close() {
         closed = true;
-        requestId++;
+        cancelSearch();
         handler.removeCallbacksAndMessages(null);
         Setting.preferences.preferences.unregisterOnSharedPreferenceChangeListener(enabledListener);
     }
@@ -160,6 +180,16 @@ final class AssistantSearch implements SearchAssistant {
     // region Models
 
     /**
+     * Reads the settings from the settings search. Reading the preferences must be done on the
+     * main thread and takes a while, so it is done only once and after settings change.
+     */
+    private void loadEntries() {
+        entries = AssistantCatalog.loadEntries(host);
+        builtIns = host.getBuiltInSettings();
+        entriesStale = entries.isEmpty() && builtIns.isEmpty();
+    }
+
+    /**
      * Adds the settings to the index of the downloaded search model, if there is one, so search
      * is quick to start once the search opens.
      */
@@ -176,8 +206,7 @@ final class AssistantSearch implements SearchAssistant {
     }
 
     List<AssistantLocalModel.SearchDocument> buildDocuments() {
-        entries = AssistantCatalog.loadEntries(host);
-        builtIns = host.getBuiltInSettings();
+        loadEntries();
         List<AssistantLocalModel.SearchDocument> documents =
                 new ArrayList<>(entries.size() + builtIns.size());
         for (SettingEntry entry : entries) {
@@ -446,20 +475,20 @@ final class AssistantSearch implements SearchAssistant {
 
     @Override
     public void onQueryChanged(String query, boolean submitted) {
-        if (pendingSearch != null) {
-            handler.removeCallbacks(pendingSearch);
-            pendingSearch = null;
+        if (submitted && query.equals(searchedQuery)) {
+            // Already searched or searching while typing.
+            return;
         }
-        requestId++;
+        cancelSearch();
         if (closed || query.isEmpty() || !SettingsAssistant.isEnabled()) {
             return;
         }
         if (submitted) {
-            runSearch(query, true);
-        } else if (countWords(query) >= MIN_WORDS_WHILE_TYPING) {
+            runSearch(query);
+        } else {
             Runnable search = () -> {
                 pendingSearch = null;
-                runSearch(query, false);
+                runSearch(query);
             };
             pendingSearch = search;
             handler.postDelayed(search, TYPING_PAUSE_MS);
@@ -468,35 +497,40 @@ final class AssistantSearch implements SearchAssistant {
 
     @Override
     public void onSearchClosed() {
+        cancelSearch();
+    }
+
+    /**
+     * Stops the search that waits for typing to pause and the search that runs, so only one
+     * search runs at a time.
+     */
+    private void cancelSearch() {
         if (pendingSearch != null) {
             handler.removeCallbacks(pendingSearch);
             pendingSearch = null;
         }
+        searchedQuery = null;
         requestId++;
+        AssistantModel.cancelReply();
+        AssistantLocalModel.cancelSearch();
     }
 
-    private static int countWords(String query) {
-        return query.split("\\s+").length;
-    }
-
-    /**
-     * @param submitted If the query was submitted. Gemini Nano is slow, so it only answers
-     *                  submitted queries.
-     */
-    private void runSearch(String query, boolean submitted) {
-        entries = AssistantCatalog.loadEntries(host);
-        builtIns = host.getBuiltInSettings();
+    private void runSearch(String query) {
+        searchedQuery = query;
+        if (entriesStale) {
+            loadEntries();
+        }
         if (entries.isEmpty() && builtIns.isEmpty()) {
             return;
         }
         final int reqId = ++requestId;
-        if (submitted && AssistantModel.isReady()) {
+        if (AssistantModel.isReady()) {
             showLoading(query, str("morphe_settings_assistant_suggestions"));
             runModelQuery(query, reqId);
         } else if (AssistantLocalModel.isSearchReady()) {
             runLocalSearch(query, reqId);
         } else {
-            renderKeywordResults(query, reqId, false);
+            runKeywordSearch(query, reqId, false);
         }
     }
 
@@ -504,105 +538,147 @@ final class AssistantSearch implements SearchAssistant {
         return reqId == requestId && !closed;
     }
 
+    /**
+     * Runs work on the search thread, and the UI update it returns on the main thread, unless
+     * the search was replaced meanwhile.
+     */
+    private void runInBackground(int reqId, Supplier<Runnable> work) {
+        SEARCH_EXECUTOR.execute(() -> {
+            if (!isCurrent(reqId)) {
+                return;
+            }
+            Runnable update;
+            try {
+                update = work.get();
+            } catch (Exception ex) {
+                Logger.printException(() -> "runInBackground failure", ex);
+                return;
+            }
+            Utils.runOnMainThread(() -> {
+                if (isCurrent(reqId)) {
+                    update.run();
+                }
+            });
+        });
+    }
+
+    /**
+     * @param modelPath If Gemini Nano was asked first, so it can reply if nothing fits.
+     */
+    private void runKeywordSearch(String query, int reqId, boolean modelPath) {
+        runInBackground(reqId, () -> buildKeywordResults(query, reqId, modelPath));
+    }
+
     private void runModelQuery(String query, int reqId) {
         Activity activity = host.getActivity();
-        String pageMap = AssistantCatalog.getPageMap(entries, builtIns, host.getAppName());
-        Map<String, String> pageTitles = AssistantModel.parsePageTitles(pageMap);
-        String routePrompt = AssistantModel.buildRoutePrompt(
-                host.getAppName(), pageMap, query, !builtIns.isEmpty());
+        runInBackground(reqId, () -> {
+            String pageMap = AssistantCatalog.getPageMap(entries, builtIns, host.getAppName());
+            Map<String, String> pageTitles = AssistantModel.parsePageTitles(pageMap);
+            String routePrompt = AssistantModel.buildRoutePrompt(
+                    host.getAppName(), pageMap, query, !builtIns.isEmpty());
+            return () -> AssistantModel.generateSteady(activity, routePrompt,
+                    new AssistantModel.TextReplyListener() {
+                        @Override
+                        public void onReply(String replyText) {
+                            if (isCurrent(reqId)) {
+                                runInBackground(reqId, () ->
+                                        handleRouteReply(query, reqId, pageTitles, replyText));
+                            }
+                        }
 
-        AssistantModel.generateSteady(activity, routePrompt, new AssistantModel.TextReplyListener() {
+                        @Override
+                        public void onError() {
+                            if (isCurrent(reqId)) {
+                                runKeywordSearch(query, reqId, false);
+                            }
+                        }
+                    });
+        });
+    }
+
+    /**
+     * Runs on the search thread.
+     */
+    private Runnable handleRouteReply(
+            String query, int reqId, Map<String, String> pageTitles, String replyText) {
+        List<BuiltInSetting> keywordBuiltIns =
+                AssistantKeywords.matchBuiltIns(host, builtIns, query);
+        if (AssistantModel.isOffTopicReply(replyText)) {
+            if (!keywordBuiltIns.isEmpty()) {
+                return buildModelFallbackResults(query, reqId, toBuiltInMatches(keywordBuiltIns));
+            }
+            return () -> runQuipQuery(query, reqId, 0);
+        }
+        List<String> chosenPages = AssistantModel.parsePageIds(pageTitles, replyText);
+        if (chosenPages.isEmpty()) {
+            return buildModelFallbackResults(query, reqId, toBuiltInMatches(keywordBuiltIns));
+        }
+        CandidateBundle bundle = buildCandidateDetails(query, chosenPages, keywordBuiltIns);
+        if (bundle.details.isEmpty() || bundle.keys.isEmpty()) {
+            return buildModelFallbackResults(query, reqId, toBuiltInMatches(keywordBuiltIns));
+        }
+        String detailPrompt = AssistantModel.buildDetailPrompt(
+                host.getAppName(), bundle.details, query, bundle.hasBuiltIns);
+        String firstPageTitle = pageTitles.get(chosenPages.get(0));
+        return () -> {
+            if (firstPageTitle != null && !firstPageTitle.isEmpty()) {
+                showLoading(query, String.format(Locale.getDefault(),
+                        str("morphe_settings_assistant_looking"), firstPageTitle));
+            }
+            runDetailQuery(query, reqId, bundle, detailPrompt, keywordBuiltIns);
+        };
+    }
+
+    private void runDetailQuery(String query, int reqId, CandidateBundle bundle,
+                                String detailPrompt, List<BuiltInSetting> keywordBuiltIns) {
+        AssistantModel.generateSteady(host.getActivity(), detailPrompt, new AssistantModel.TextReplyListener() {
             @Override
             public void onReply(String replyText) {
-                if (!isCurrent(reqId)) {
-                    return;
+                if (isCurrent(reqId)) {
+                    runInBackground(reqId, () ->
+                            handleDetailReply(query, reqId, bundle, keywordBuiltIns, replyText));
                 }
-                List<BuiltInSetting> keywordBuiltIns =
-                        AssistantKeywords.matchBuiltIns(host, builtIns, query);
-                if (AssistantModel.isOffTopicReply(replyText)) {
-                    if (!keywordBuiltIns.isEmpty()) {
-                        renderModelFallbackResults(
-                                query, reqId, toBuiltInMatches(keywordBuiltIns));
-                    } else {
-                        runQuipQuery(query, reqId, 0);
-                    }
-                    return;
-                }
-                List<String> chosenPages = AssistantModel.parsePageIds(pageTitles, replyText);
-                if (chosenPages.isEmpty()) {
-                    renderModelFallbackResults(query, reqId, toBuiltInMatches(keywordBuiltIns));
-                    return;
-                }
-                String firstPageTitle = pageTitles.get(chosenPages.get(0));
-                if (firstPageTitle != null && !firstPageTitle.isEmpty()) {
-                    showLoading(query, String.format(Locale.getDefault(),
-                            str("morphe_settings_assistant_looking"), firstPageTitle));
-                }
-                CandidateBundle bundle = buildCandidateDetails(query, chosenPages, keywordBuiltIns);
-                if (bundle.details.isEmpty() || bundle.keys.isEmpty()) {
-                    renderModelFallbackResults(query, reqId, toBuiltInMatches(keywordBuiltIns));
-                    return;
-                }
-                runDetailQuery(query, reqId, bundle, keywordBuiltIns);
             }
 
             @Override
             public void onError() {
                 if (isCurrent(reqId)) {
-                    renderKeywordResults(query, reqId, false);
+                    runKeywordSearch(query, reqId, true);
                 }
             }
         });
     }
 
-    private void runDetailQuery(
-            String query, int reqId, CandidateBundle bundle, List<BuiltInSetting> keywordBuiltIns) {
-        String detailPrompt = AssistantModel.buildDetailPrompt(
-                host.getAppName(), bundle.details, query, bundle.hasBuiltIns);
-
-        AssistantModel.generateSteady(host.getActivity(), detailPrompt, new AssistantModel.TextReplyListener() {
-            @Override
-            public void onReply(String replyText) {
-                if (!isCurrent(reqId)) {
-                    return;
-                }
-                if (AssistantModel.isOffTopicReply(replyText)) {
-                    if (!keywordBuiltIns.isEmpty()) {
-                        renderModelFallbackResults(
-                                query, reqId, toBuiltInMatches(keywordBuiltIns));
-                    } else {
-                        runQuipQuery(query, reqId, 0);
-                    }
-                    return;
-                }
-                AssistantModel.ModelReply reply = AssistantModel.parseModelReply(
-                        host, entries, builtIns, bundle.keys, query, replyText);
-                List<BuiltInMatch> builtInMatches = !reply.builtIns.isEmpty()
-                        ? reply.builtIns
-                        : toBuiltInMatches(keywordBuiltIns);
-                List<MatchResult> exact = reply.exactMatches;
-                List<MatchResult> partial = reply.partialMatches;
-                if (exact.isEmpty() && partial.isEmpty()) {
-                    renderModelFallbackResults(query, reqId, builtInMatches);
-                    return;
-                }
-                if (!exact.isEmpty()) {
-                    exact = AssistantKeywords.addLinkedSettings(entries, exact);
-                }
-                List<MatchResult> looseCandidates = new ArrayList<>(partial);
-                looseCandidates.addAll(
-                        AssistantKeywords.selectMoreKeywords(host, entries, query, null, false));
-                List<MatchResult> loose = AssistantKeywords.filterOutSeen(exact, looseCandidates);
-                renderResults(query, exact, loose, builtInMatches, true);
+    /**
+     * Runs on the search thread.
+     */
+    private Runnable handleDetailReply(String query, int reqId, CandidateBundle bundle,
+                                       List<BuiltInSetting> keywordBuiltIns, String replyText) {
+        if (AssistantModel.isOffTopicReply(replyText)) {
+            if (!keywordBuiltIns.isEmpty()) {
+                return buildModelFallbackResults(query, reqId, toBuiltInMatches(keywordBuiltIns));
             }
-
-            @Override
-            public void onError() {
-                if (isCurrent(reqId)) {
-                    renderKeywordResults(query, reqId, true);
-                }
-            }
-        });
+            return () -> runQuipQuery(query, reqId, 0);
+        }
+        AssistantModel.ModelReply reply = AssistantModel.parseModelReply(
+                host, entries, builtIns, bundle.keys, query, replyText);
+        List<BuiltInMatch> builtInMatches = !reply.builtIns.isEmpty()
+                ? reply.builtIns
+                : toBuiltInMatches(keywordBuiltIns);
+        List<MatchResult> exact = reply.exactMatches;
+        List<MatchResult> partial = reply.partialMatches;
+        if (exact.isEmpty() && partial.isEmpty()) {
+            return buildModelFallbackResults(query, reqId, builtInMatches);
+        }
+        if (!exact.isEmpty()) {
+            exact = AssistantKeywords.addLinkedSettings(entries, exact);
+        }
+        List<MatchResult> looseCandidates = new ArrayList<>(partial);
+        looseCandidates.addAll(
+                AssistantKeywords.selectMoreKeywords(host, entries, query, null, false));
+        List<MatchResult> loose = AssistantKeywords.filterOutSeen(exact, looseCandidates);
+        List<MatchResult> exactResults = exact;
+        return () -> renderResults(query, exactResults, loose, builtInMatches, true);
     }
 
     /**
@@ -612,99 +688,104 @@ final class AssistantSearch implements SearchAssistant {
         AssistantLocalModel.search(query, new AssistantLocalModel.SearchListener() {
             @Override
             public void onResults(List<AssistantLocalModel.SearchHit> hits) {
-                if (!isCurrent(reqId)) {
-                    return;
+                if (isCurrent(reqId)) {
+                    runInBackground(reqId, () -> buildLocalResults(query, hits));
                 }
-                Logger.printDebug(() -> formatTopLocalHits(query, hits));
-                Map<String, SettingEntry> entriesByKey = new HashMap<>();
-                for (SettingEntry entry : entries) {
-                    entriesByKey.put(entry.key, entry);
-                }
-                Map<String, BuiltInSetting> builtInsByKey = new HashMap<>();
-                for (BuiltInSetting builtIn : builtIns) {
-                    builtInsByKey.put(builtIn.key, builtIn);
-                }
-
-                List<MatchResult> goodHits = new ArrayList<>();
-                List<MatchResult> looseHits = new ArrayList<>();
-                List<BuiltInMatch> builtInMatches = new ArrayList<>();
-                Set<String> seenBuiltInKeys = new HashSet<>();
-
-                for (AssistantLocalModel.SearchHit hit : hits) {
-                    if (hit.key.startsWith(BuiltInSetting.KEY_PREFIX)) {
-                        BuiltInSetting builtIn = builtInsByKey.get(hit.key);
-                        if (builtIn != null
-                                && hit.score >= LOCAL_SEARCH_MIN_SCORE
-                                && builtInMatches.size() < AssistantKeywords.MAX_BUILTIN_RESULTS
-                                && seenBuiltInKeys.add(builtIn.key)) {
-                            builtInMatches.add(new BuiltInMatch(builtIn, null));
-                        }
-                        continue;
-                    }
-                    SettingEntry entry = entriesByKey.get(hit.key);
-                    if (entry == null) {
-                        continue;
-                    }
-                    if (hit.score >= LOCAL_SEARCH_GOOD_SCORE) {
-                        goodHits.add(new MatchResult(entry, null));
-                    } else if (hit.score >= LOCAL_SEARCH_MIN_SCORE) {
-                        looseHits.add(new MatchResult(entry, null));
-                    }
-                }
-                for (BuiltInSetting kw : AssistantKeywords.matchBuiltIns(host, builtIns, query)) {
-                    if (builtInMatches.size() >= AssistantKeywords.MAX_BUILTIN_RESULTS) {
-                        break;
-                    }
-                    if (seenBuiltInKeys.add(kw.key)) {
-                        builtInMatches.add(new BuiltInMatch(kw, null));
-                    }
-                }
-
-                List<KeywordCandidate> scored =
-                        AssistantKeywords.scoreKeywordCandidates(host, entries, query);
-                // Every query has a closest setting, so a weak match with no keyword or app word
-                // is taken as a request that has nothing to do with the app.
-                AssistantLocalModel.SearchHit bestModHit = null;
-                for (AssistantLocalModel.SearchHit hit : hits) {
-                    if (!hit.key.startsWith(BuiltInSetting.KEY_PREFIX)) {
-                        bestModHit = hit;
-                        break;
-                    }
-                }
-                boolean weak = bestModHit == null || bestModHit.score < LOCAL_SEARCH_MIN_SCORE;
-                if ((bestModHit == null || (weak && scored.isEmpty()
-                        && !AssistantKeywords.hasAppWord(host, query)))
-                        && builtInMatches.isEmpty()) {
-                    showOffTopic(query);
-                    return;
-                }
-
-                int split = Math.min(AssistantKeywords.MAX_RESULTS, goodHits.size());
-                List<MatchResult> exact = split > 0
-                        ? AssistantKeywords.addLinkedSettings(entries, goodHits.subList(0, split))
-                        : Collections.emptyList();
-                List<MatchResult> more = new ArrayList<>();
-                for (int i = split; i < goodHits.size() && more.size() < LOCAL_SEARCH_MORE_RESULTS; i++) {
-                    more.add(goodHits.get(i));
-                }
-                for (int i = 0; i < looseHits.size() && more.size() < LOCAL_SEARCH_MORE_RESULTS; i++) {
-                    more.add(looseHits.get(i));
-                }
-                boolean weakOnly = exact.isEmpty() && more.isEmpty()
-                        && AssistantKeywords.selectTopKeywords(scored).isEmpty()
-                        && !scored.isEmpty();
-                more.addAll(AssistantKeywords.selectMoreKeywords(host, entries, query, scored, weakOnly));
-                renderResults(query, exact, AssistantKeywords.filterOutSeen(exact, more),
-                        builtInMatches, true);
             }
 
             @Override
             public void onError() {
                 if (isCurrent(reqId)) {
-                    renderKeywordResults(query, reqId, false);
+                    runKeywordSearch(query, reqId, false);
                 }
             }
         });
+    }
+
+    /**
+     * Runs on the search thread.
+     */
+    private Runnable buildLocalResults(String query, List<AssistantLocalModel.SearchHit> hits) {
+        Logger.printDebug(() -> formatTopLocalHits(query, hits));
+        Map<String, SettingEntry> entriesByKey = new HashMap<>();
+        for (SettingEntry entry : entries) {
+            entriesByKey.put(entry.key, entry);
+        }
+        Map<String, BuiltInSetting> builtInsByKey = new HashMap<>();
+        for (BuiltInSetting builtIn : builtIns) {
+            builtInsByKey.put(builtIn.key, builtIn);
+        }
+
+        List<MatchResult> goodHits = new ArrayList<>();
+        List<MatchResult> looseHits = new ArrayList<>();
+        List<BuiltInMatch> builtInMatches = new ArrayList<>();
+        Set<String> seenBuiltInKeys = new HashSet<>();
+
+        for (AssistantLocalModel.SearchHit hit : hits) {
+            if (hit.key.startsWith(BuiltInSetting.KEY_PREFIX)) {
+                BuiltInSetting builtIn = builtInsByKey.get(hit.key);
+                if (builtIn != null
+                        && hit.score >= LOCAL_SEARCH_MIN_SCORE
+                        && builtInMatches.size() < AssistantKeywords.MAX_BUILTIN_RESULTS
+                        && seenBuiltInKeys.add(builtIn.key)) {
+                    builtInMatches.add(new BuiltInMatch(builtIn, null));
+                }
+                continue;
+            }
+            SettingEntry entry = entriesByKey.get(hit.key);
+            if (entry == null) {
+                continue;
+            }
+            if (hit.score >= LOCAL_SEARCH_GOOD_SCORE) {
+                goodHits.add(new MatchResult(entry, null));
+            } else if (hit.score >= LOCAL_SEARCH_MIN_SCORE) {
+                looseHits.add(new MatchResult(entry, null));
+            }
+        }
+        for (BuiltInSetting kw : AssistantKeywords.matchBuiltIns(host, builtIns, query)) {
+            if (builtInMatches.size() >= AssistantKeywords.MAX_BUILTIN_RESULTS) {
+                break;
+            }
+            if (seenBuiltInKeys.add(kw.key)) {
+                builtInMatches.add(new BuiltInMatch(kw, null));
+            }
+        }
+
+        List<KeywordCandidate> scored =
+                AssistantKeywords.scoreKeywordCandidates(host, entries, query);
+        // Every query has a closest setting, so a weak match with no keyword or app word
+        // is taken as a request that has nothing to do with the app.
+        AssistantLocalModel.SearchHit bestModHit = null;
+        for (AssistantLocalModel.SearchHit hit : hits) {
+            if (!hit.key.startsWith(BuiltInSetting.KEY_PREFIX)) {
+                bestModHit = hit;
+                break;
+            }
+        }
+        boolean weak = bestModHit == null || bestModHit.score < LOCAL_SEARCH_MIN_SCORE;
+        if ((bestModHit == null || (weak && scored.isEmpty()
+                && !AssistantKeywords.hasAppWord(host, query)))
+                && builtInMatches.isEmpty()) {
+            return () -> showOffTopic(query);
+        }
+
+        int split = Math.min(AssistantKeywords.MAX_RESULTS, goodHits.size());
+        List<MatchResult> exact = split > 0
+                ? AssistantKeywords.addLinkedSettings(entries, goodHits.subList(0, split))
+                : Collections.emptyList();
+        List<MatchResult> more = new ArrayList<>();
+        for (int i = split; i < goodHits.size() && more.size() < LOCAL_SEARCH_MORE_RESULTS; i++) {
+            more.add(goodHits.get(i));
+        }
+        for (int i = 0; i < looseHits.size() && more.size() < LOCAL_SEARCH_MORE_RESULTS; i++) {
+            more.add(looseHits.get(i));
+        }
+        boolean weakOnly = exact.isEmpty() && more.isEmpty()
+                && AssistantKeywords.selectTopKeywords(scored).isEmpty()
+                && !scored.isEmpty();
+        more.addAll(AssistantKeywords.selectMoreKeywords(host, entries, query, scored, weakOnly));
+        List<MatchResult> loose = AssistantKeywords.filterOutSeen(exact, more);
+        return () -> renderResults(query, exact, loose, builtInMatches, true);
     }
 
     private static String formatTopLocalHits(String query, List<AssistantLocalModel.SearchHit> hits) {
@@ -837,23 +918,27 @@ final class AssistantSearch implements SearchAssistant {
         return true;
     }
 
-    private void renderModelFallbackResults(
+    /**
+     * Runs on the search thread.
+     */
+    private Runnable buildModelFallbackResults(
             String query, int reqId, List<BuiltInMatch> builtInMatches) {
         List<KeywordCandidate> scored = AssistantKeywords.scoreKeywordCandidates(host, entries, query);
         if (scored.isEmpty() && builtInMatches.isEmpty() && !AssistantKeywords.hasAppWord(host, query)) {
-            runQuipQuery(query, reqId, 0);
-            return;
+            return () -> runQuipQuery(query, reqId, 0);
         }
         boolean weakOnly = AssistantKeywords.selectTopKeywords(scored).isEmpty() && !scored.isEmpty();
         List<MatchResult> loose = AssistantKeywords.selectMoreKeywords(
                 host, entries, query, scored, weakOnly);
-        renderResults(query, Collections.emptyList(), loose, builtInMatches, true);
+        return () -> renderResults(query, Collections.emptyList(), loose, builtInMatches, true);
     }
 
     /**
+     * Runs on the search thread.
+     *
      * @param modelPath If Gemini Nano was asked first, so it can reply if nothing fits.
      */
-    private void renderKeywordResults(String query, int reqId, boolean modelPath) {
+    private Runnable buildKeywordResults(String query, int reqId, boolean modelPath) {
         List<KeywordCandidate> scored = AssistantKeywords.scoreKeywordCandidates(host, entries, query);
         List<MatchResult> top = AssistantKeywords.selectTopKeywords(scored);
         List<BuiltInMatch> builtInMatches =
@@ -862,20 +947,18 @@ final class AssistantSearch implements SearchAssistant {
         if (top.isEmpty() && scored.isEmpty() && builtInMatches.isEmpty()
                 && !AssistantKeywords.hasAppWord(host, query)) {
             if (modelPath) {
-                runQuipQuery(query, reqId, 0);
-            } else {
-                showOffTopic(query);
+                return () -> runQuipQuery(query, reqId, 0);
             }
-            return;
+            return () -> showOffTopic(query);
         }
         if (weakOnly) {
             int split = Math.min(AssistantKeywords.MAX_RESULTS, scored.size());
             top = AssistantKeywords.toMatchResults(scored, split, false);
         }
-        top = AssistantKeywords.addLinkedSettings(entries, top);
-        List<MatchResult> more = AssistantKeywords.filterOutSeen(
-                top, AssistantKeywords.selectMoreKeywords(host, entries, query, scored, weakOnly));
-        renderResults(query, top, more, builtInMatches, modelPath);
+        List<MatchResult> topResults = AssistantKeywords.addLinkedSettings(entries, top);
+        List<MatchResult> more = AssistantKeywords.filterOutSeen(topResults,
+                AssistantKeywords.selectMoreKeywords(host, entries, query, scored, weakOnly));
+        return () -> renderResults(query, topResults, more, builtInMatches, modelPath);
     }
 
     private static List<BuiltInMatch> toBuiltInMatches(List<BuiltInSetting> list) {

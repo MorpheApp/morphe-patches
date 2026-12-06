@@ -89,6 +89,11 @@ final class AssistantModel {
     private static boolean modelReady;
     private static boolean modelUnavailable;
     private static final List<String> recentQuips = new ArrayList<>();
+    /**
+     * The reply that is being generated, or null if there is none.
+     */
+    @Nullable
+    private static ListenableFuture<GenerateContentResponse> pendingReply;
 
     interface StatusListener {
         void onReady();
@@ -154,6 +159,7 @@ final class AssistantModel {
     }
 
     static void closeQuietly() {
+        cancelReply();
         downloadInProgress = false;
         lastDownloadPercent = -1;
         modelReady = false;
@@ -338,10 +344,19 @@ final class AssistantModel {
             listener.onError();
             return;
         }
+        cancelReply();
         try {
             ListenableFuture<GenerateContentResponse> future =
                     futures.generateContent(builder.build());
+            pendingReply = future;
             future.addListener(() -> {
+                if (pendingReply == future) {
+                    pendingReply = null;
+                }
+                if (future.isCancelled()) {
+                    Logger.printDebug(() -> "generateContent canceled");
+                    return;
+                }
                 String text;
                 try {
                     text = extractResponseText(future.get());
@@ -355,6 +370,17 @@ final class AssistantModel {
         } catch (Throwable ex) {
             Logger.printException(() -> "generateContent failure", ex);
             listener.onError();
+        }
+    }
+
+    /**
+     * Stops the reply that is being generated, if there is one. Its listener is not called.
+     */
+    static void cancelReply() {
+        ListenableFuture<GenerateContentResponse> future = pendingReply;
+        pendingReply = null;
+        if (future != null) {
+            future.cancel(true);
         }
     }
 

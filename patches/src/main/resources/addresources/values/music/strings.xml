@@ -1028,6 +1028,7 @@ Tap below twice to record a SponsorBlock segment"</string>
     <string name="morphe_music_lyrics_romanization_target_language">"Romanization or transliteration target language:
 %s"</string>
     <string name="morphe_music_lyrics_translate_failed">Could not translate the lyrics</string>
+    <string name="morphe_music_lyrics_translate_failed_reason">Could not translate the lyrics: %s</string>
     <string name="morphe_music_lyrics_romanize_hide">Romanized</string>
     <string name="morphe_romanize_language_DEFAULT">Automatic</string>
     <string name="morphe_music_lyrics_romanizing">Romanizing…</string>
@@ -1114,6 +1115,7 @@ Lyrics come from third-party services that are not affiliated with, sponsored, o
     <string name="morphe_music_lyrics_ai_config_protocol_title">Choose protocol</string>
     <string name="morphe_music_lyrics_ai_config_reasoning_effort">Reasoning effort</string>
     <string name="morphe_music_lyrics_ai_config_reasoning_effort_default">Default</string>
+    <string name="morphe_music_lyrics_ai_config_reasoning_effort_xhigh">Extra high</string>
     <string name="morphe_music_lyrics_ai_config_deepl_key_label">Authentication key (Free or Pro)</string>
     <string name="morphe_music_lyrics_ai_section_failed">AI could not detect sections for this track</string>
     <string name="morphe_music_lyrics_ai_section_detecting">Detecting</string>
@@ -1224,8 +1226,8 @@ To keep it working during background playback, set the battery usage of YouTube 
     <string name="morphe_music_smart_loudness_confirm_gain">Boost quiet tracks up to +%s dB? Loud parts are compressed and Crossfade limits overlapping tracks, but the audio can still clip and distort.</string>
     <string name="morphe_music_smart_loudness_song_boost">Song volume boost</string>
     <string name="morphe_music_smart_loudness_song_boost_value" translatable="false">+%1$s%% (+%2$.1f dB)</string>
-    <string name="morphe_music_smart_loudness_song_boost_summary">Raises the volume of all songs, up to twice the amplitude (+6 dB). Loud parts are compressed</string>
-    <string name="morphe_music_smart_loudness_song_boost_confirm">Boost all songs by %s%%? Loud parts are compressed, but the audio can still distort. High volume can damage your hearing, speakers and headphones.</string>
+    <string name="morphe_music_smart_loudness_song_boost_summary">Requests up to twice the signal amplitude (+6 dB). Higher gain can cause clipping, especially on loud tracks.</string>
+    <string name="morphe_music_smart_loudness_song_boost_confirm">Boost all songs by %s%%? Higher gain can cause clipping and distortion. High volume can damage your hearing, speakers and headphones.</string>
     <string name="morphe_music_smart_loudness_confirm_gain">Boost quiet tracks up to +%1$s dB? Loud parts are compressed and Crossfade limits overlapping tracks, but the audio can still clip and distort.</string>
 
     <!-- interaction.downloads.smartDownloadsPatch -->

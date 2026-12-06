@@ -16,25 +16,25 @@ internal object Constants {
         targets = listOf(
             AppTarget(
                 version = "2026.49.0",
-                minSdk = 32,
+                minSdk = 29,
                 isExperimental = true
             ),
             AppTarget(
                 version = "2026.48.2",
-                minSdk = 32,
+                minSdk = 29,
                 isExperimental = true
             ),
             AppTarget(
                 version = "2026.47.0",
-                minSdk = 32,
+                minSdk = 29,
                 isExperimental = true
             ),
             AppTarget(
                 version = "2026.40.0",
-                minSdk = 32
+                minSdk = 29
             ),
             AppTarget(
-                version = "2026.37.0", // Last version with universal support for Android 10
+                version = "2026.37.0",
                 minSdk = 29
             ),
             AppTarget(

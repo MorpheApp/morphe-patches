@@ -30,8 +30,7 @@ val fixNsfwWarningPatch = patch(
     description = "Makes the NSFW warning and the back gesture return to the previous screen instead of the home screen. " +
             "This patch works with Reddit 2026.24.0 and newer. " +
             "With Reddit 2026.40.0 and newer, also prevents brief flashes of NSFW posts and profiles " +
-            "and stops tagged feed images from opening when NSFW viewing is off.",
-    default = true
+            "and stops tagged feed images from opening when NSFW viewing is off."
 ) {
     compatibleWith(COMPATIBILITY_REDDIT)
 

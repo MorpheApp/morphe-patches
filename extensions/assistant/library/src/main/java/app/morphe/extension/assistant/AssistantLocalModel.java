@@ -51,6 +51,7 @@ import java.util.Map;
 import java.util.Set;
 import java.util.concurrent.ExecutorService;
 import java.util.concurrent.Executors;
+import java.util.concurrent.Future;
 import java.util.function.Consumer;
 import java.util.function.IntConsumer;
 import java.util.zip.ZipEntry;
@@ -263,6 +264,11 @@ final class AssistantLocalModel {
      * Changed by {@link #resetSearch()}, so a preparation started before it is ignored.
      */
     private static int searchGeneration;
+    /**
+     * The search that is waiting for the engine thread or running, or null if there is none.
+     */
+    @Nullable
+    private static Future<?> pendingSearch;
 
     // Only used on the engine thread.
     private static boolean runtimeLoaded;
@@ -279,7 +285,7 @@ final class AssistantLocalModel {
     private AssistantLocalModel() {
     }
 
-    private static Thread newDaemonThread(Runnable runnable, String name) {
+    static Thread newDaemonThread(Runnable runnable, String name) {
         Thread thread = new Thread(runnable, name);
         thread.setDaemon(true);
         return thread;
@@ -786,6 +792,7 @@ final class AssistantLocalModel {
      * Forgets the search state, so the next {@link #prepareSearch} starts over.
      */
     static void resetSearch() {
+        cancelSearch();
         searchGeneration++;
         searchReady = false;
         searchPreparing = false;
@@ -1011,7 +1018,8 @@ final class AssistantLocalModel {
      * @param listener Called on the main thread.
      */
     static void search(String query, SearchListener listener) {
-        ENGINE_EXECUTOR.execute(() -> {
+        cancelSearch();
+        pendingSearch = ENGINE_EXECUTOR.submit(() -> {
             List<SearchHit> hits;
             try {
                 Process.setThreadPriority(Process.THREAD_PRIORITY_DEFAULT);
@@ -1031,6 +1039,18 @@ final class AssistantLocalModel {
             final List<SearchHit> results = hits;
             Utils.runOnMainThread(() -> listener.onResults(results));
         });
+    }
+
+    /**
+     * Stops the search that waits for the engine thread, such as behind indexing, so it never
+     * runs. A search that already runs cannot be stopped and finishes first.
+     */
+    static void cancelSearch() {
+        Future<?> search = pendingSearch;
+        pendingSearch = null;
+        if (search != null) {
+            search.cancel(false);
+        }
     }
 
     private static List<SearchHit> findClosest(float[] queryVector) {

@@ -45,8 +45,18 @@ public class SmartLoudnessTest {
     @Test
     public void songBoostRaisesTheAmplitudeByThePercentage() {
         assertEquals(0.0f, SmartLoudnessPatch.songBoostDb(0), 0.0f);
+        assertEquals(158, Math.round(100 * SmartLoudnessPatch.songBoostDb(20)));
+        assertEquals(602, Math.round(100 * SmartLoudnessPatch.songBoostDb(100)));
         assertEquals(scale(SmartLoudnessPatch.songBoostDb(50)), 1.5, EPSILON);
         assertEquals(scale(SmartLoudnessPatch.songBoostDb(100)), 2.0, EPSILON);
+    }
+
+    @Test
+    public void gainRampUsesBoundedStepsInBothDirections() {
+        assertEquals(25, SmartLoudnessPatch.nextGainMb(0, 602));
+        assertEquals(602, SmartLoudnessPatch.nextGainMb(600, 602));
+        assertEquals(577, SmartLoudnessPatch.nextGainMb(602, 0));
+        assertEquals(0, SmartLoudnessPatch.nextGainMb(2, 0));
     }
 
     @Test

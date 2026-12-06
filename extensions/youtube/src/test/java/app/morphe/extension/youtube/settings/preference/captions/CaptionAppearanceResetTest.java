@@ -23,7 +23,7 @@ public class CaptionAppearanceResetTest {
     public void primaryResetPreservesInheritedSecondaryAndSharedWindow() {
         var prior = CaptionAppearanceStyle.DEFAULT.with(FONT, 1).with(TEXT_OPACITY, 0)
                 .with(WINDOW_COLOR, 3).with(WINDOW_OPACITY, 0);
-        var reset = CaptionAppearanceActivity.resetPrimaryStyle(prior, "", 135, -1, 100);
+        var reset = CaptionAppearanceEditor.resetPrimaryStyle(prior, "", 135, -1, 100);
 
         assertEquals(CaptionAppearanceStyle.DEFAULT.with(WINDOW_COLOR, 3).with(WINDOW_OPACITY, 0),
                 CaptionAppearanceStyle.decode(reset.primaryStyle()));
@@ -35,7 +35,7 @@ public class CaptionAppearanceResetTest {
     @Test
     public void primaryResetLeavesExplicitSecondaryAlone() {
         var secondary = CaptionAppearanceStyle.DEFAULT.with(LINE_OPACITY, 4).encode();
-        var reset = CaptionAppearanceActivity.resetPrimaryStyle(
+        var reset = CaptionAppearanceEditor.resetPrimaryStyle(
                 CaptionAppearanceStyle.DEFAULT.with(FONT, 1), secondary, 120, 80, 100);
 
         assertEquals("", reset.primaryStyle());
@@ -45,7 +45,7 @@ public class CaptionAppearanceResetTest {
 
     @Test
     public void alreadyDefaultSecondaryCanKeepFollowing() {
-        var reset = CaptionAppearanceActivity.resetPrimaryStyle(
+        var reset = CaptionAppearanceEditor.resetPrimaryStyle(
                 CaptionAppearanceStyle.DEFAULT.with(WINDOW_COLOR, 3), "", 100, -1, 100);
 
         assertEquals("", reset.secondaryStyle());

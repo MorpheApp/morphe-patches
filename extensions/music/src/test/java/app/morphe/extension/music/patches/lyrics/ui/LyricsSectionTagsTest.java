@@ -16,6 +16,7 @@ import org.junit.Test;
 import java.util.List;
 
 import app.morphe.extension.music.patches.lyrics.LyricsTestEnv;
+import app.morphe.extension.music.patches.lyrics.model.Lyrics;
 import app.morphe.extension.music.patches.lyrics.model.LyricsLine;
 
 public class LyricsSectionTagsTest {

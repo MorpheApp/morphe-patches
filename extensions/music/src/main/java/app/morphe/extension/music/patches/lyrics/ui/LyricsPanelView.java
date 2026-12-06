@@ -3342,7 +3342,7 @@ public final class LyricsPanelView extends FrameLayout
             setButtonLabel(translateView, str("morphe_translating"), true);
 
             LyricsTranslator.translate(track, current, current.providerName(),
-                    (lines, fromGoogle, fromAI, model, skipped) -> {
+                    (lines, fromGoogle, fromAI, model, skipped, failureReason) -> {
                         if (!onlyModeState.isCurrentTranslate(requestId) || !onlyModeState.isTranslateInProgress()) {
                             return;
                         }
@@ -3364,7 +3364,7 @@ public final class LyricsPanelView extends FrameLayout
                             translatedAiModel = model;
                         }
                         if (lines == null && !skipped) {
-                            toastError(str("morphe_music_lyrics_translate_failed"));
+                            toastTranslateFailed(failureReason);
                         }
                         showLyrics(activeLyrics);
                         if (translatedLines != null) {
@@ -3484,7 +3484,7 @@ public final class LyricsPanelView extends FrameLayout
         setButtonLabel(translateView, str("morphe_translating"), true);
 
         LyricsTranslator.translate(track, current, current.providerName(),
-                (lines, fromGoogle, fromAI, model, skipped) -> {
+                (lines, fromGoogle, fromAI, model, skipped, failureReason) -> {
                     // A side the dual mode handed back lands as the small run, not as the line.
                     final boolean asOnly = Settings.LYRICS_TRANSLATE_ONLY.get();
                     if (!onlyModeState.isCurrentTranslate(requestId) || !asOnly && !onlyModeState.isTranslateInProgress()) {
@@ -3507,7 +3507,7 @@ public final class LyricsPanelView extends FrameLayout
                     if (translatedLines == null) {
                         // Nothing to translate is not a failure.
                         if (!skipped) {
-                            toastError(str("morphe_music_lyrics_translate_failed"));
+                            toastTranslateFailed(failureReason);
                         }
                         fallBackFromDualMode(false);
                         return;
@@ -3557,7 +3557,7 @@ public final class LyricsPanelView extends FrameLayout
         setButtonLabel(translateView, str("morphe_translating"), true);
 
         LyricsTranslator.translate(track, current, current.providerName(),
-                (lines, fromGoogle, fromAI, model, skipped) -> {
+                (lines, fromGoogle, fromAI, model, skipped, failureReason) -> {
                     if (!onlyModeState.isCurrentTranslate(requestId) || !onlyModeState.isTranslateInProgress()) {
                         return;
                     }
@@ -3579,7 +3579,7 @@ public final class LyricsPanelView extends FrameLayout
                         translatedAiModel = model;
                     }
                     if (lines == null && !skipped) {
-                        toastError(str("morphe_music_lyrics_translate_failed"));
+                        toastTranslateFailed(failureReason);
                     }
                     showLyrics(activeLyrics);
                     if (translatedLines != null) {
@@ -5009,6 +5009,12 @@ public final class LyricsPanelView extends FrameLayout
     }
 
     /** A failure the app hit on its own: it still reaches the log, the toast follows the debug switch. */
+    private void toastTranslateFailed(@Nullable String reason) {
+        toastError(reason == null
+                ? str("morphe_music_lyrics_translate_failed")
+                : str("morphe_music_lyrics_translate_failed_reason", reason));
+    }
+
     @Override
     public void toastError(String message) {
         if (BaseSettings.DEBUG_TOAST_ON_ERROR.get()) {

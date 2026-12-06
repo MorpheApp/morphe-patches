@@ -50,7 +50,7 @@ import app.morphe.extension.shared.theme.ThemeUtils;
 import app.morphe.extension.shared.ui.Dim;
 import app.morphe.extension.shared.ui.ViewDirection;
 import app.morphe.extension.youtube.patches.VideoInformation;
-import app.morphe.extension.youtube.settings.preference.captions.CaptionAppearanceActivity;
+import app.morphe.extension.youtube.settings.preference.captions.CaptionAppearanceEditor;
 
 /**
  * Adds supported Morphe controls to the native captions menu.
@@ -86,11 +86,22 @@ public final class CaptionMenu {
         return !nativeAvailable && !canOpenCommunity();
     }
 
-    /** Routes the native captions menu action through the existing Morphe settings editor. */
-    public static void redirectAppearanceIntent(Context context, @Nullable Intent intent) {
-        if (intent != null && android.provider.Settings.ACTION_CAPTIONING_SETTINGS.equals(intent.getAction())) {
-            intent.setAction(null).setClass(context, CaptionAppearanceActivity.class);
+    /**
+     * Injection point.
+     * Opens the Morphe caption editor in place of the native captions menu action.
+     *
+     * @return If the intent was handled and should not be started.
+     */
+    public static boolean openAppearanceEditor(Context context, @Nullable Intent intent) {
+        try {
+            if (intent != null && android.provider.Settings.ACTION_CAPTIONING_SETTINGS.equals(intent.getAction())) {
+                CaptionAppearanceEditor.show(context);
+                return true;
+            }
+        } catch (Exception ex) {
+            Logger.printException(() -> "openAppearanceEditor failure", ex);
         }
+        return false;
     }
 
     /** YouTube's caption sheet supplies this explanatory text through Litho. */
@@ -111,7 +122,7 @@ public final class CaptionMenu {
     /** Called by the native Watch captions menu action before it requests the track list. */
     public static boolean openCommunityWithoutNativeTracks(boolean nativeAvailable, Context context) {
         if (nativeAvailable || !canOpenCommunity()) return false;
-        if (!NekoCapActivity.openCommunity(context)) return false;
+        if (!NekoCapPanel.openCommunity(context)) return false;
         Dialog dialog = activeDialog.get();
         if (dialog != null && dialog.isShowing()) dialog.dismiss();
         return true;
@@ -127,7 +138,7 @@ public final class CaptionMenu {
     public static String communityMenuSummary(@Nullable String nativeSummary) {
         var track = NekoCapPlayback.currentTrack(NekoCapPlayback.session());
         return track == null ? nativeSummary : StringRef.str("morphe_community_captions_active",
-                NekoCapActivity.trackLanguage(track));
+                NekoCapPanel.trackLanguage(track));
     }
 
     static void refreshCommunityRow() {
@@ -410,7 +421,7 @@ public final class CaptionMenu {
             community.setCompoundDrawablePadding(Dim.dp12);
             community.setBackgroundResource(ThemeUtils.getThemeResourceId(context, android.R.attr.selectableItemBackground));
             community.setOnClickListener(view -> {
-                if (NekoCapActivity.openCommunity(context)) closeMenu.run();
+                if (NekoCapPanel.openCommunity(context)) closeMenu.run();
             });
             community.setVisibility(View.GONE);
             communityRows.add(community);
@@ -461,7 +472,7 @@ public final class CaptionMenu {
         row.setContentDescription(title.getText() + ", " + summary.getText());
         labels.setImportantForAccessibility(View.IMPORTANT_FOR_ACCESSIBILITY_NO_HIDE_DESCENDANTS);
         row.setOnClickListener(view -> {
-            context.startActivity(new Intent(context, CaptionAppearanceActivity.class));
+            CaptionAppearanceEditor.show(context);
             dismissListDialog(list);
         });
         return row;

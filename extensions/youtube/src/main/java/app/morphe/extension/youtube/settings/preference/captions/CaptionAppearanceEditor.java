@@ -12,22 +12,22 @@ import static app.morphe.extension.shared.StringRef.str;
 import static app.morphe.extension.youtube.settings.preference.captions.CaptionEditorViews.*;
 
 import android.annotation.SuppressLint;
-import android.app.Activity;
+import android.app.Dialog;
+import android.content.Context;
 import android.content.res.Configuration;
 import android.graphics.Color;
 import android.graphics.drawable.GradientDrawable;
 import android.os.Build;
-import android.os.Bundle;
 import android.view.Gravity;
 import android.view.View;
+import android.view.ViewGroup;
 import android.view.Window;
+import android.widget.FrameLayout;
 import android.widget.LinearLayout;
 import android.widget.ScrollView;
 import android.widget.SeekBar;
 import android.widget.TextView;
 import android.widget.Toolbar;
-
-import androidx.annotation.NonNull;
 
 import java.text.NumberFormat;
 import java.util.LinkedHashMap;
@@ -35,6 +35,7 @@ import java.util.Map;
 import java.util.function.IntConsumer;
 import java.util.function.IntFunction;
 
+import app.morphe.extension.shared.Logger;
 import app.morphe.extension.shared.ResourceType;
 import app.morphe.extension.shared.ResourceUtils;
 import app.morphe.extension.shared.Utils;
@@ -54,21 +55,30 @@ import app.morphe.extension.youtube.patches.captions.CaptionViewportPatch;
 import app.morphe.extension.youtube.settings.Settings;
 import app.morphe.extension.youtube.settings.preference.YouTubePreferenceFragment;
 
-/** Internal settings screen. Preview state is derived from the same profiles as playback. */
+/**
+ * Caption appearance editor. Preview state is derived from the same profiles as playback.
+ * <p>
+ * Shown as a full screen dialog over the current activity. An activity of its own would need
+ * a manifest entry, and root installs that mount the patched app keep the original manifest.
+ */
 @SuppressWarnings("deprecation")
-public final class CaptionAppearanceActivity extends Activity {
+public final class CaptionAppearanceEditor {
     private static final String PREFIX = "morphe_caption_appearance_";
     private static final int EDGE_CARD_HEIGHT_DP = 64;
     private static final int EDGE_SAMPLE_HEIGHT_DP = 28;
     private static final String[] TABS = {"layout", "text_group", "background", "edge"};
     private static final String[] COLORS = {"white", "black", "yellow", "cyan", "green", "red", "blue"};
+    private final Context context;
+    private final Dialog dialog;
+    private final FrameLayout container;
     private CaptionAppearancePreview preview;
     private LinearLayout profiles;
     private LinearLayout tabs;
     private LinearLayout controls;
     private LinearLayout languageBar;
     private ScrollView scroll;
-    private boolean full, styling, dual, secondary;
+    private final boolean full, styling;
+    private boolean dual, secondary;
     private int tab;
     private int headerState = -1;
     private int controlWidth;
@@ -81,77 +91,111 @@ public final class CaptionAppearanceActivity extends Activity {
     private final Map<IntegerSetting, Integer> integers = new LinkedHashMap<>();
     private final Map<StringSetting, String> styles = new LinkedHashMap<>();
 
-    @Override
-    protected void onCreate(Bundle state) {
+    /**
+     * Shows the editor over the activity of the context.
+     */
+    public static void show(Context context) {
+        try {
+            new CaptionAppearanceEditor(context).dialog.show();
+        } catch (Exception ex) {
+            Logger.printException(() -> "show failure", ex);
+        }
+    }
+
+    private CaptionAppearanceEditor(Context host) {
         String theme = Utils.isDarkModeEnabled() ? "Theme.YouTube.Settings.Dark" : "Theme.YouTube.Settings";
-        setTheme(ResourceUtils.getIdentifierOrThrow(ResourceType.STYLE, theme));
-        super.onCreate(state);
-        requestWindowFeature(Window.FEATURE_NO_TITLE);
+        dialog = new Dialog(host, ResourceUtils.getIdentifierOrThrow(ResourceType.STYLE, theme));
+        context = dialog.getContext();
         full = Build.VERSION.SDK_INT >= Build.VERSION_CODES.Q && CaptionAppearancePreference.isPatchIncluded();
         styling = full && CaptionAppearanceStyle.isPatchIncluded();
-        dual = full && (state == null ? Settings.DUAL_CAPTIONS_ENABLED.get()
-                && !"off".equals(Settings.SECONDARY_CAPTION_LANGUAGE.get()) : state.getBoolean("dual"));
-        secondary = state != null && state.getBoolean("secondary");
-        tab = styling && state != null ? state.getInt("tab") : 0;
+        dual = full && Settings.DUAL_CAPTIONS_ENABLED.get()
+                && !"off".equals(Settings.SECONDARY_CAPTION_LANGUAGE.get());
 
-        LinearLayout root = column(this);
+        container = new FrameLayout(context) {
+            @Override
+            protected void onSizeChanged(int width, int height, int oldWidth, int oldHeight) {
+                super.onSizeChanged(width, height, oldWidth, oldHeight);
+                // The host activity handles rotation itself, so the layout is built again here.
+                if (oldWidth != 0) post(() -> build(getResources().getConfiguration()));
+            }
+
+            @Override
+            public void onWindowFocusChanged(boolean hasWindowFocus) {
+                super.onWindowFocusChanged(hasWindowFocus);
+                // Focus is also lost when the app goes to the background.
+                if (!hasWindowFocus) saveChanges();
+            }
+        };
+        dialog.requestWindowFeature(Window.FEATURE_NO_TITLE);
+        dialog.setContentView(container);
+        dialog.setOnDismissListener(view -> saveChanges());
+        Window window = dialog.getWindow();
+        if (window != null) {
+            window.setLayout(ViewGroup.LayoutParams.MATCH_PARENT, ViewGroup.LayoutParams.MATCH_PARENT);
+            YouTubePreferenceFragment.setNavigationBarColor(window);
+        }
+        build(context.getResources().getConfiguration());
+    }
+
+    private void build(Configuration configuration) {
+        headerState = -1;
+        controlWidth = 0;
+        LinearLayout root = column(context);
         LanguageDirection.apply(root);
         root.setBackgroundColor(ThemeUtils.getAppBackgroundColor());
-        YouTubePreferenceFragment.setNavigationBarColor(getWindow());
         root.setOnApplyWindowInsetsListener((view, insets) -> {
             view.setPadding(insets.getSystemWindowInsetLeft(), insets.getSystemWindowInsetTop(),
                     insets.getSystemWindowInsetRight(), insets.getSystemWindowInsetBottom());
             return insets;
         });
-        Toolbar toolbar = new Toolbar(this);
+        Toolbar toolbar = new Toolbar(context);
         toolbar.setTitle(str(PREFIX + "editor_title"));
         toolbar.setSubtitle(str(PREFIX + "auto_save"));
         toolbar.setSubtitleTextColor(tone(.69f));
         toolbar.setTitleTextColor(ThemeUtils.getAppForegroundColor());
         toolbar.setNavigationIcon(YouTubePreferenceFragment.getBackButtonDrawable());
         toolbar.setNavigationContentDescription(str(PREFIX + "back"));
-        toolbar.setNavigationOnClickListener(view -> finish());
+        toolbar.setNavigationOnClickListener(view -> dialog.dismiss());
         ToolbarButtons.addToolbarButton(toolbar, "morphe_settings_reset", str("morphe_settings_reset"),
                 this::chooseReset);
         root.addView(toolbar);
-        profiles = segments(this);
+        profiles = segments(context);
         LinearLayout.LayoutParams profileParams = new LinearLayout.LayoutParams(-1, -2);
         profileParams.setMarginStart(Dim.dp16);
         profileParams.setMarginEnd(Dim.dp16);
         if (full) root.addView(profiles, profileParams);
 
-        Configuration configuration = getResources().getConfiguration();
         boolean wide = configuration.screenWidthDp >= 480
                 && configuration.orientation == Configuration.ORIENTATION_LANDSCAPE;
-        LinearLayout body = new LinearLayout(this);
+        LinearLayout body = new LinearLayout(context);
         body.setOrientation(wide ? LinearLayout.HORIZONTAL : LinearLayout.VERTICAL);
         root.addView(body, new LinearLayout.LayoutParams(-1, 0, 1));
-        preview = new CaptionAppearancePreview(this);
+        preview = new CaptionAppearancePreview(context);
         preview.setBackground(surface(Color.BLACK, 12, Color.TRANSPARENT));
         preview.setClipToOutline(true);
         int width = wide ? Math.min(configuration.screenWidthDp * 4 / 10, Math.max(128, (configuration.screenHeightDp - 132) * 16 / 9))
                 : Math.min(configuration.screenWidthDp - 32, Math.min(560, configuration.screenHeightDp * 4 / 7));
-        LinearLayout sample = column(this);
+        LinearLayout sample = column(context);
         sample.setGravity(Gravity.CENTER_HORIZONTAL);
         sample.setPadding(Dim.dp16, Dim.dp12, Dim.dp16, Dim.dp12);
         int previewWidth = Dim.dp(Math.max(128, width));
         sample.addView(preview, new LinearLayout.LayoutParams(previewWidth, -2));
         body.addView(sample, new LinearLayout.LayoutParams(wide ? previewWidth + Dim.dp32 : -1, -2));
 
-        LinearLayout editor = column(this);
+        LinearLayout editor = column(context);
         body.addView(editor, wide ? new LinearLayout.LayoutParams(0, -1, 1)
                 : new LinearLayout.LayoutParams(-1, 0, 1));
-        tabs = segments(this);
+        tabs = segments(context);
         LinearLayout.LayoutParams tabParams = new LinearLayout.LayoutParams(-1, -2);
         tabParams.setMarginStart(Dim.dp16);
         tabParams.setMarginEnd(Dim.dp16);
         if (styling) editor.addView(tabs, tabParams);
-        languageBar = column(this);
+        languageBar = column(context);
         languageBar.setPaddingRelative(Dim.dp16, 0, Dim.dp16, 0);
         editor.addView(languageBar);
-        scroll = new ScrollView(this);
+        scroll = new ScrollView(context);
         scroll.setFillViewport(true);
-        controls = column(this);
+        controls = column(context);
         controls.setPaddingRelative(Dim.dp16, Dim.dp8, Dim.dp16, Dim.dp24);
         scroll.addView(controls);
         controls.addOnLayoutChangeListener((view, left, top, right, bottom, oldLeft, oldTop, oldRight, oldBottom) -> {
@@ -162,16 +206,9 @@ public final class CaptionAppearanceActivity extends Activity {
             }
         });
         editor.addView(scroll, new LinearLayout.LayoutParams(-1, 0, 1));
-        setContentView(root);
+        container.removeAllViews();
+        container.addView(root);
         render(true);
-    }
-
-    @Override
-    protected void onSaveInstanceState(@NonNull Bundle state) {
-        super.onSaveInstanceState(state);
-        state.putBoolean("dual", dual);
-        state.putBoolean("secondary", secondary);
-        state.putInt("tab", tab);
     }
 
     private boolean independent() { return dual && styling && Settings.BILINGUAL_CAPTION_INDEPENDENT.get(); }
@@ -221,8 +258,7 @@ public final class CaptionAppearanceActivity extends Activity {
         updatePreview();
     }
 
-    @Override
-    protected void onPause() {
+    private void saveChanges() {
         boolean changed = appearanceChanged;
         appearanceChanged = false;
         for (var item : integers.entrySet()) {
@@ -242,7 +278,6 @@ public final class CaptionAppearanceActivity extends Activity {
         integers.clear();
         styles.clear();
         if (changed) CaptionViewportPatch.onAppearanceChanged();
-        super.onPause();
     }
 
     private void chooseReset() {
@@ -253,7 +288,7 @@ public final class CaptionAppearanceActivity extends Activity {
         String[] labels = {str(PREFIX + "reset_primary"), str(PREFIX + "reset_secondary"),
                 str(PREFIX + "reset_bilingual")};
         ResetScope[] scopes = {ResetScope.PRIMARY, ResetScope.SECONDARY, ResetScope.PROFILE};
-        CustomDialogListPreference.createActionListDialog(this, str("morphe_settings_reset"),
+        CustomDialogListPreference.createActionListDialog(context, str("morphe_settings_reset"),
                 labels, index -> confirmReset(scopes[index])).show();
     }
 
@@ -268,7 +303,7 @@ public final class CaptionAppearanceActivity extends Activity {
             case SECONDARY -> "reset_secondary_detail";
             case PROFILE -> "reset_profile_detail";
         });
-        new CustomDialog.Builder(this)
+        new CustomDialog.Builder(context)
                 .setTitle(label)
                 .setMessage(detail)
                 .setOkButton(str("morphe_settings_reset"), () -> reset(scope))
@@ -363,7 +398,7 @@ public final class CaptionAppearanceActivity extends Activity {
             }
             languageBar.removeAllViews();
             if (independent()) {
-                LinearLayout row = segments(this);
+                LinearLayout row = segments(context);
                 segment(row, str(PREFIX + "primary"), !secondary, () -> selectLanguage(false));
                 segment(row, str(PREFIX + "secondary"), secondary, () -> selectLanguage(true));
                 languageBar.addView(row);
@@ -378,10 +413,10 @@ public final class CaptionAppearanceActivity extends Activity {
             });
         }
         if (independent() && secondary && tab != 0 && encoded(Settings.BILINGUAL_SECONDARY_CAPTION_STYLE).isEmpty()) {
-            controls.addView(secondaryLabel(this, str(PREFIX + "matches_primary_style")));
+            controls.addView(secondaryLabel(context, str(PREFIX + "matches_primary_style")));
         }
         if (independent() && secondary && tab == 0) {
-            controls.addView(action(this, str(PREFIX + "match_primary"), false, () -> {
+            controls.addView(action(context, str(PREFIX + "match_primary"), false, () -> {
                 matchPrimary();
                 render(false);
             }));
@@ -462,16 +497,16 @@ public final class CaptionAppearanceActivity extends Activity {
         slider(str("morphe_caption_position_slider_title"), Math.max(0, number(position())), 0, 100, 1,
                 this::percent, value -> save(position(), value), !automatic,
                 automatic ? str(PREFIX + "automatic_position") : null);
-        LinearLayout ends = new LinearLayout(this);
-        ends.addView(secondaryLabel(this, str(PREFIX + "bottom")), new LinearLayout.LayoutParams(0, -2, 1));
-        ends.addView(secondaryLabel(this, str(PREFIX + "top")));
+        LinearLayout ends = new LinearLayout(context);
+        ends.addView(secondaryLabel(context, str(PREFIX + "bottom")), new LinearLayout.LayoutParams(0, -2, 1));
+        ends.addView(secondaryLabel(context, str(PREFIX + "top")));
         controls.addView(ends);
         if (independent()) {
             IntegerSetting gap = Settings.BILINGUAL_CAPTION_GAP;
             slider(str(PREFIX + "gap"), number(gap), -1, 32, 1,
                     value -> value < 0 ? str(PREFIX + "default") : NumberFormat.getIntegerInstance().format(value),
                     value -> save(gap, value), true, null);
-            LinearLayout order = segments(this);
+            LinearLayout order = segments(context);
             boolean below = Settings.BILINGUAL_PRIMARY_BELOW.get();
             segment(order, str(PREFIX + "primary_above"), !below, () -> setOrder(false));
             segment(order, str(PREFIX + "primary_below"), below, () -> setOrder(true));
@@ -500,7 +535,7 @@ public final class CaptionAppearanceActivity extends Activity {
     }
 
     private void heading(String title) {
-        TextView label = secondaryLabel(this, title);
+        TextView label = secondaryLabel(context, title);
         medium(label);
         if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.P) label.setAccessibilityHeading(true);
         label.setPadding(0, Dim.dp12, 0, Dim.dp4);
@@ -508,7 +543,7 @@ public final class CaptionAppearanceActivity extends Activity {
     }
 
     private android.widget.Switch toggle(String key, boolean checked, java.util.function.Consumer<Boolean> change) {
-        var toggle = CaptionEditorViews.toggle(this, str(PREFIX + key), checked);
+        var toggle = CaptionEditorViews.toggle(context, str(PREFIX + key), checked);
         toggle.setTag("toggle:" + key + ":" + controls.getChildCount());
         toggle.setOnCheckedChangeListener((button, value) -> change.accept(value));
         controls.addView(toggle);
@@ -540,8 +575,8 @@ public final class CaptionAppearanceActivity extends Activity {
 
     private void overrideNote(CaptionAppearanceStyle current, Field... fields) {
         for (Field field : fields) {
-            if (current.get(field) >= 0 && current.isOverriddenByAndroid(this, field)) {
-                TextView note = secondaryLabel(this, str(PREFIX + "accessibility_override"));
+            if (current.get(field) >= 0 && current.isOverriddenByAndroid(context, field)) {
+                TextView note = secondaryLabel(context, str(PREFIX + "accessibility_override"));
                 note.setPadding(0, Dim.dp4, 0, Dim.dp8);
                 controls.addView(note);
                 return;
@@ -568,7 +603,7 @@ public final class CaptionAppearanceActivity extends Activity {
         int selected = (shared ? primaryStyle() : editStyle()).get(field);
         boolean color = field != Field.FONT && field != Field.SHADOW;
         if (color) {
-            TextView reset = action(this, str(PREFIX + "default"), selected < 0, () -> choose(field, -1, shared));
+            TextView reset = action(context, str(PREFIX + "default"), selected < 0, () -> choose(field, -1, shared));
             reset.setTag(field.name() + ":default");
             tile(reset, selected < 0);
             controls.addView(reset, new LinearLayout.LayoutParams(-2, -2));
@@ -584,7 +619,7 @@ public final class CaptionAppearanceActivity extends Activity {
         int columns = Math.max(1, Math.min(color ? 4 : 3, (available + spacing) / (minimum + spacing)));
         int cardWidth = Math.min(maximum, (available - (columns - 1) * spacing) / columns);
         for (int start = 0; start < values.length; start += columns) {
-            LinearLayout row = color ? new LinearLayout(this) : new OptionRow();
+            LinearLayout row = color ? new LinearLayout(context) : new OptionRow();
             row.setGravity(Gravity.START | Gravity.TOP);
             controls.addView(row);
             for (int i = start; i < Math.min(start + columns, values.length); i++) {
@@ -601,7 +636,7 @@ public final class CaptionAppearanceActivity extends Activity {
     /** Grow a row to its tallest label, including when the system font scale increases. */
     private final class OptionRow extends LinearLayout {
         OptionRow() {
-            super(CaptionAppearanceActivity.this);
+            super(context);
         }
 
         @Override
@@ -625,7 +660,7 @@ public final class CaptionAppearanceActivity extends Activity {
         boolean active = selected == option;
         Runnable select = () -> choose(field, option, shared);
         if (color) {
-            android.widget.FrameLayout target = new android.widget.FrameLayout(this);
+            android.widget.FrameLayout target = new android.widget.FrameLayout(context);
             target.setMinimumHeight(Dim.dp48);
             target.setFocusable(true);
             target.setOnClickListener(view -> select.run());
@@ -633,7 +668,7 @@ public final class CaptionAppearanceActivity extends Activity {
             target.setTag(field.name() + ":" + option);
             tile(target, active);
             int rgb = CaptionAppearanceStyle.colorSample(option);
-            View swatch = new View(this);
+            View swatch = new View(context);
             var circle = new GradientDrawable();
             circle.setShape(GradientDrawable.OVAL);
             circle.setColor(rgb);
@@ -641,7 +676,7 @@ public final class CaptionAppearanceActivity extends Activity {
             swatch.setBackground(circle);
             target.addView(swatch, new android.widget.FrameLayout.LayoutParams(Dim.dp(30), Dim.dp(30), Gravity.CENTER));
             if (active) {
-                android.widget.ImageView check = new android.widget.ImageView(this);
+                android.widget.ImageView check = new android.widget.ImageView(context);
                 check.setImageResource(Utils.appIsUsingBoldIcons()
                         ? CustomDialogListPreference.DRAWABLE_CHECKMARK_BOLD
                         : CustomDialogListPreference.DRAWABLE_CHECKMARK);
@@ -651,7 +686,7 @@ public final class CaptionAppearanceActivity extends Activity {
             return target;
         }
         boolean edge = field == Field.SHADOW;
-        LinearLayout target = column(this);
+        LinearLayout target = column(context);
         target.setGravity(Gravity.CENTER);
         target.setMinimumHeight(Dim.dp(edge ? EDGE_CARD_HEIGHT_DP : 72));
         int verticalPadding = Dim.dp(edge ? 3 : 8);
@@ -661,7 +696,7 @@ public final class CaptionAppearanceActivity extends Activity {
         target.setContentDescription(title + ", " + name);
         target.setTag(field.name() + ":" + option);
         tile(target, active);
-        TextView sample = edge ? new EdgeSample(this, option) : label(this, "Aa");
+        TextView sample = edge ? new EdgeSample(context, option) : label(context, "Aa");
         if (edge) {
             target.addView(sample, new LinearLayout.LayoutParams(-2, Dim.dp(EDGE_SAMPLE_HEIGHT_DP)));
         } else {
@@ -670,7 +705,7 @@ public final class CaptionAppearanceActivity extends Activity {
             sample.setGravity(Gravity.CENTER);
             target.addView(sample);
         }
-        TextView caption = secondaryLabel(this, name);
+        TextView caption = secondaryLabel(context, name);
         caption.setGravity(Gravity.CENTER);
         if (edge) {
             String detail = option == -1 ? str(PREFIX + "edge_default_detail") : name;
@@ -691,7 +726,7 @@ public final class CaptionAppearanceActivity extends Activity {
     private static final class EdgeSample extends TextView {
         private final int effect;
         @SuppressLint("SetTextI18n")
-        EdgeSample(Activity context, int effect) {
+        EdgeSample(Context context, int effect) {
             super(context);
             this.effect = effect;
             setText("Aa");
@@ -742,18 +777,18 @@ public final class CaptionAppearanceActivity extends Activity {
 
     private SeekBar slider(String title, int value, int min, int max, int step,
                         IntFunction<String> format, IntConsumer change, boolean enabled, String initialLabel) {
-        LinearLayout header = new LinearLayout(this);
+        LinearLayout header = new LinearLayout(context);
         header.setPadding(0, Dim.dp12, 0, 0);
-        TextView heading = label(this, title);
+        TextView heading = label(context, title);
         medium(heading);
         header.addView(heading, new LinearLayout.LayoutParams(0, -2, 1));
-        TextView amount = secondaryLabel(this,
+        TextView amount = secondaryLabel(context,
                 initialLabel == null ? format.apply(Math.max(min, Math.min(max, value))) : initialLabel);
         amount.setGravity(Gravity.END);
         amount.setPaddingRelative(Dim.dp8, 0, 0, 0);
         header.addView(amount);
         controls.addView(header);
-        SeekBar slider = new SeekBar(this);
+        SeekBar slider = new SeekBar(context);
         slider.setContentDescription(title);
         slider.setTag("slider:" + title + ":" + controls.getChildCount());
         slider.setEnabled(enabled);

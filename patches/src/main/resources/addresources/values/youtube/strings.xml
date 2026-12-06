@@ -921,6 +921,7 @@ A transcript must be available. SRT and WebVTT use its available timestamps; exp
     <string name="morphe_copy_transcript_timestamps_summary">Each line of a copied transcript starts with its time</string>
     <string name="morphe_copy_transcript_chapters_title">Include chapters</string>
     <string name="morphe_copy_transcript_chapters_summary">A copied transcript has the title of each chapter before its lines</string>
+    <string name="morphe_copy_transcript_chapter_number">Chapter %1$d</string>
     <string name="morphe_copy_transcript_language_title">Language</string>
     <string name="morphe_copy_transcript_auto_generated">%s (auto-generated)</string>
 
@@ -1179,6 +1180,8 @@ Automotive layout
     <string name="morphe_enhanced_ambient_mode_smoothing_summary">How long the light takes to follow the video. With 0 it follows the video closely</string>
     <string name="morphe_enhanced_ambient_mode_strength_title">Light strength</string>
     <string name="morphe_enhanced_ambient_mode_strength_summary">How strong the light is on the watch page and the black bars</string>
+    <string name="morphe_interface_ambient_colors_title">Interface ambient colors</string>
+    <string name="morphe_interface_ambient_colors_summary">Colors the top of the home and channel pages with a soft glow from their thumbnails, banner or avatar</string>
     <string name="morphe_shorts_ambient_mode_title">Shorts ambient mode</string>
     <string name="morphe_shorts_ambient_mode_summary">Fills the dark areas around Shorts with a soft glow in the colors of the video</string>
 
@@ -2121,6 +2124,10 @@ The list is downloaded from GitHub and videos are filtered on your device"</stri
     <!-- misc.playercontrols.legacyPlayerControlsPatch -->
     <string name="morphe_restore_old_player_buttons_title">Restore old player button style</string>
     <string name="morphe_restore_old_player_buttons_summary">Reverts the bold video player controls to the older, thinner visual style</string>
+
+    <!-- misc.privacy.disablePostHistoryPatch -->
+    <string name="morphe_disable_post_history_title">Disable post history</string>
+    <string name="morphe_disable_post_history_summary">Community posts you open or scroll past are not added to your YouTube history</string>
 
     <!-- misc.privacy.ghostplay.ghostPlayPatch -->
     <string name="morphe_ghost_play_screen_title">Ghost mode</string>
