@@ -556,6 +556,14 @@ final class LyricsViewSupport {
         return false;
     }
 
+    static String displayProviderName(@Nullable String providerName) {
+        if (providerName == null) return null;
+        return switch (providerName) {
+            case "SpicyLyrics" -> "Spicy Lyrics";
+            default -> providerName;
+        };
+    }
+
     static CharSequence sourceText(String providerName, boolean translated,
                                    boolean translatedFromGoogle, boolean translatedFromAI, @Nullable String translatedAiModel,
                                    boolean romanized, boolean romanizedFromGoogle, boolean romanizedFromAI, boolean romanizedFromEmbedded,
@@ -565,7 +573,7 @@ final class LyricsViewSupport {
                                    @Nullable Runnable onRomanizationLanguage,
                                    @Nullable Runnable onSourceClicked) {
         SpannableStringBuilder text = new SpannableStringBuilder();
-        appendSourceLine(text, String.format(str(LYRICS_SOURCE_KEY), providerName), onSourceClicked);
+        appendSourceLine(text, String.format(str(LYRICS_SOURCE_KEY), displayProviderName(providerName)), onSourceClicked);
 
         if (onlyMode != OnlyModeState.Mode.ROMA) {
             if (translated && translatedFromGoogle) {

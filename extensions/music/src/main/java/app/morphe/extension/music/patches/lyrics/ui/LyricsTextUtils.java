@@ -162,9 +162,12 @@ final class LyricsTextUtils {
                 return true;
             }
             final int type = Character.getType(cp);
-            if (type == Character.NON_SPACING_MARK
+            // Thai marks combine but never cursive-join; treating them as joining skipped romaji expansion.
+            final boolean thaiMark = cp >= 0x0E00 && cp <= 0x0E7F;
+            if (!thaiMark
+                    && (type == Character.NON_SPACING_MARK
                     || type == Character.COMBINING_SPACING_MARK
-                    || type == Character.ENCLOSING_MARK) {
+                    || type == Character.ENCLOSING_MARK)) {
                 return true;
             }
         }

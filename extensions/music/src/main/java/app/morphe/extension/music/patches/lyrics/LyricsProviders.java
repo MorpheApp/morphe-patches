@@ -32,7 +32,7 @@ import app.morphe.extension.music.patches.lyrics.requests.MusixmatchProvider;
 import app.morphe.extension.music.patches.lyrics.requests.NetEaseProvider;
 import app.morphe.extension.music.patches.lyrics.requests.PetitLyricsProvider;
 import app.morphe.extension.music.patches.lyrics.requests.QQProvider;
-import app.morphe.extension.music.patches.lyrics.requests.RMMProvider;
+import app.morphe.extension.music.patches.lyrics.requests.SpicyLyricsProvider;
 import app.morphe.extension.music.patches.lyrics.requests.SimpMusicProvider;
 import app.morphe.extension.music.patches.lyrics.requests.SpotifyProvider;
 import app.morphe.extension.music.patches.lyrics.requests.UnisonProvider;
@@ -45,7 +45,7 @@ public final class LyricsProviders {
             "Apple", "LyricsPlus", "LrcRed", "bLyrics", "Lyricify", "Unison",
             "PetitLyrics", "AMLL", "QQ", "SimpMusic", "KuGou", "Musixmatch",
             "YTMusic", "LRCLIB", "NetEase", "Luna", "Kuwo", "LunaBeat",
-            "Captions", "Spotify", "Deezer", "RMM", "Genius");
+            "Captions", "Spotify", "Deezer", "SpicyLyrics", "Genius");
 
     private LyricsProviders() {
     }
@@ -132,7 +132,7 @@ public final class LyricsProviders {
             case "AMLL" -> new AMLLProvider();
             case "LunaBeat" -> new LunaBeatProvider();
             case "Apple" -> new AppleMusicProvider();
-            case "RMM" -> new RMMProvider();
+            case "SpicyLyrics" -> new SpicyLyricsProvider();
             case "Spotify" -> new SpotifyProvider();
             case "Lyricify" -> new LyricifyProvider();
             case "Musixmatch" -> new MusixmatchProvider();

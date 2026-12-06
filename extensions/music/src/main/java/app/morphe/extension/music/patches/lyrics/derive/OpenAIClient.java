@@ -31,7 +31,6 @@ import java.util.Objects;
 import java.util.regex.Matcher;
 import java.util.regex.Pattern;
 
-import app.morphe.extension.music.settings.Settings;
 import app.morphe.extension.shared.Utils;
 import app.morphe.extension.shared.Logger;
 
@@ -190,21 +189,21 @@ public final class OpenAIClient {
     private OpenAIClient() {
     }
 
-    /** Validates with the stored extra headers and body. */
-    public static boolean validateConfig(String baseUrl, String apiToken, String model) {
-        return validationError(baseUrl, apiToken, model,
-                Settings.LYRICS_AI_EXTRA_HEADERS.get(), Settings.LYRICS_AI_EXTRA_BODY.get()) == null;
+    /** Validates with the endpoint's stored extra headers and body. */
+    public static boolean validateConfig(LyricsAiEndpointConfig.Endpoint config) {
+        return validationError(config) == null;
     }
 
     /**
-     * @param extraHeaders The headers to send, which may not be saved yet.
-     * @param extraBody    The body keys to send, which may not be saved yet.
+     * @param config The endpoint to test, whose headers and body may not be saved yet.
      * @return Null when the endpoint answers, otherwise why it did not. An endpoint that explains
      *         its refusal is quoted, so a retired model or a rejected key says so.
      */
     @Nullable
-    public static String validationError(String baseUrl, String apiToken, String model,
-                                         String extraHeaders, String extraBody) {
+    public static String validationError(LyricsAiEndpointConfig.Endpoint config) {
+        final String baseUrl = config.baseUrl();
+        final String apiToken = config.apiToken();
+        final String model = config.model();
         if (baseUrl == null || baseUrl.trim().isEmpty()
                 || model == null || model.trim().isEmpty()) {
             return str("morphe_music_lyrics_ai_config_status_invalid");
@@ -214,7 +213,7 @@ public final class OpenAIClient {
             // The body the feature sends, so a parameter the model refuses fails here and not
             // at playback. A token limit is left out for the same reason: reasoning models
             // refuse max_tokens, and the feature never sends it.
-            JSONObject body = chatBody(model, "hi", extraBody);
+            JSONObject body = chatBody(model, "hi", config.extraBody(), config.reasoningEffort());
 
             conn = (HttpURLConnection) new URL(chatUrl(baseUrl)).openConnection();
             conn.setRequestMethod("POST");
@@ -225,7 +224,7 @@ public final class OpenAIClient {
                 conn.setRequestProperty("Authorization", "Bearer " + apiToken);
             }
             // Applied last, so user headers override defaults.
-            applyExtraHeaders(conn, extraHeaders);
+            applyExtraHeaders(conn, config.extraHeaders());
             conn.setDoOutput(true);
 
             byte[] payload = body.toString().getBytes(StandardCharsets.UTF_8);
@@ -252,13 +251,13 @@ public final class OpenAIClient {
         }
     }
 
-    public static String[] fetchReasoningEfforts(String baseUrl, String apiToken, String model) {
-        final String models = listModels(baseUrl, apiToken);
+    public static String[] fetchReasoningEfforts(LyricsAiEndpointConfig.Endpoint config) {
+        final String models = listModels(config);
         if (models == null) {
             return new String[0];
         }
         try {
-            return parseSupportedEfforts(models, model);
+            return parseSupportedEfforts(models, config.model());
         } catch (JSONException e) {
             Logger.printDebug(() -> "Could not read supported reasoning efforts", e);
             return new String[0];
@@ -266,9 +265,9 @@ public final class OpenAIClient {
     }
 
     /** The ids of the models the endpoint lists, empty when it lists none. */
-    public static List<String> fetchModels(String baseUrl, @Nullable String apiToken) {
+    public static List<String> fetchModels(LyricsAiEndpointConfig.Endpoint config) {
         List<String> ids = new ArrayList<>();
-        final String models = listModels(baseUrl, apiToken);
+        final String models = listModels(config);
         if (models == null) {
             return ids;
         }
@@ -290,8 +289,8 @@ public final class OpenAIClient {
 
     /** The raw response of the endpoint's model list, or null if it has none. */
     @Nullable
-    private static String listModels(String baseUrl, @Nullable String apiToken) {
-        final String url = modelsUrl(chatUrl(baseUrl));
+    private static String listModels(LyricsAiEndpointConfig.Endpoint config) {
+        final String url = modelsUrl(chatUrl(config.baseUrl()));
         if (url == null) {
             return null;
         }
@@ -301,10 +300,11 @@ public final class OpenAIClient {
                 conn.setRequestMethod("GET");
                 conn.setConnectTimeout(CONNECT_TIMEOUT_MS);
                 conn.setReadTimeout(READ_TIMEOUT_MS);
+                final String apiToken = config.apiToken();
                 if (apiToken != null && !apiToken.isEmpty()) {
                     conn.setRequestProperty("Authorization", "Bearer " + apiToken);
                 }
-                applyExtraHeaders(conn, Settings.LYRICS_AI_EXTRA_HEADERS.get());
+                applyExtraHeaders(conn, config.extraHeaders());
                 if (conn.getResponseCode() != 200) {
                     return null;
                 }
@@ -438,16 +438,6 @@ public final class OpenAIClient {
         return colon > 0 ? id.substring(0, colon) : id;
     }
 
-    /** The stored effort, sent as typed, or empty when nothing is stored. */
-    @SuppressWarnings("ConstantValue")
-    public static String reasoningEffort() {
-        final String configured = Settings.LYRICS_AI_REASONING_EFFORT.get();
-        if (configured != null && !configured.trim().isEmpty()) {
-            return configured.trim();
-        }
-        return "";
-    }
-
     /** An array or a bare value has no keys to lay over a body, so neither counts as one. */
     public static boolean isValidExtraBody(@Nullable String body) {
         if (body == null) return true;
@@ -536,11 +526,11 @@ public final class OpenAIClient {
     }
 
     /** The chat request body, shared by the feature and the connection test. */
-    private static JSONObject chatBody(String model, String userPrompt, String extraBody)
-            throws JSONException {
+    private static JSONObject chatBody(String model, String userPrompt, String extraBody,
+                                       String configuredEffort) throws JSONException {
         JSONObject body = new JSONObject();
         body.put("model", model);
-        final String effort = reasoningEffort();
+        final String effort = configuredEffort == null ? "" : configuredEffort.trim();
         if (!effort.isEmpty()) {
             body.put("reasoning_effort", effort);
         }
@@ -557,24 +547,25 @@ public final class OpenAIClient {
     }
 
     @Nullable
-    static String request(String baseUrl, String apiToken, String model,
-                          String userPrompt) {
+    static String request(LyricsAiEndpointConfig.Endpoint config, String userPrompt) {
         try {
-            JSONObject body = chatBody(model, userPrompt, Settings.LYRICS_AI_EXTRA_BODY.get());
+            JSONObject body = chatBody(config.model(), userPrompt, config.extraBody(),
+                    config.reasoningEffort());
 
             byte[] payload = body.toString().getBytes(StandardCharsets.UTF_8);
 
-            URL url = new URL(chatUrl(baseUrl));
+            URL url = new URL(chatUrl(config.baseUrl()));
             HttpURLConnection conn = (HttpURLConnection) url.openConnection();
             try {
                 conn.setRequestMethod("POST");
                 conn.setConnectTimeout(CONNECT_TIMEOUT_MS);
                 conn.setReadTimeout(READ_TIMEOUT_MS);
                 conn.setRequestProperty("Content-Type", "application/json");
+                final String apiToken = config.apiToken();
                 if (apiToken != null && !apiToken.isEmpty()) {
                     conn.setRequestProperty("Authorization", "Bearer " + apiToken);
                 }
-                applyExtraHeaders(conn, Settings.LYRICS_AI_EXTRA_HEADERS.get());
+                applyExtraHeaders(conn, config.extraHeaders());
                 conn.setDoOutput(true);
 
                 try (OutputStream os = conn.getOutputStream()) {
@@ -928,33 +919,31 @@ public final class OpenAIClient {
         return t.length() > maxChars ? t.substring(0, maxChars).trim() : t;
     }
 
-    /** Sends a raw user prompt to the shared endpoint and returns the assistant content, or null. */
+    /** Sends a raw user prompt to the endpoint and returns the assistant content, or null. */
     @Nullable
-    public static String complete(String baseUrl, String apiToken, String model, String userPrompt) {
-        return request(baseUrl, apiToken, model, userPrompt);
+    public static String complete(LyricsAiEndpointConfig.Endpoint config, String userPrompt) {
+        return request(config, userPrompt);
     }
 
     @Nullable
-    public static List<String> extractKeywords(String baseUrl, String apiToken, String model,
+    public static List<String> extractKeywords(LyricsAiEndpointConfig.Endpoint config,
                                                String prompt, int maxItems) {
-        return parseKeywordList(request(baseUrl, apiToken, model, prompt), maxItems);
+        return parseKeywordList(request(config, prompt), maxItems);
     }
 
     @Nullable
-    public static List<WeightedWord> extractWeightedKeywords(String baseUrl, String apiToken,
-                                                             String model, String prompt,
-                                                             int maxItems) {
-        return WordCloudBuilder.parseWeightedKeywords(
-                request(baseUrl, apiToken, model, prompt), maxItems);
+    public static List<WeightedWord> extractWeightedKeywords(LyricsAiEndpointConfig.Endpoint config,
+                                                             String prompt, int maxItems) {
+        return WordCloudBuilder.parseWeightedKeywords(request(config, prompt), maxItems);
     }
 
     @Nullable
-    public static List<String> mapLines(String baseUrl, String apiToken, String model,
-                                        String prompt, List<String> sourceLines) {
+    public static List<String> mapLines(LyricsAiEndpointConfig.Endpoint config, String prompt,
+                                        List<String> sourceLines) {
         if (!fitsOneRequest(sourceLines)) {
             return null;
         }
-        return mapResponse(request(baseUrl, apiToken, model, prompt), sourceLines);
+        return mapResponse(request(config, prompt), sourceLines);
     }
 
     static boolean fitsOneRequest(List<String> sourceLines) {

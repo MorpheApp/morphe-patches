@@ -138,6 +138,7 @@ final class LyricsFit {
 
     static boolean applyOrphanFit(TextView view, int width, CharSequence text,
                                   FittedState state) {
+        if (width <= 0) return false;  // never fit on a transient zero/negative width
         final int sizePx = (int) view.getTextSize();
         if (width == state.width && sizePx == state.textSizePx
                 && view.getLetterSpacing() == state.letterSpacingEm

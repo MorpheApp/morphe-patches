@@ -60,6 +60,7 @@ import java.util.Locale;
 import java.util.function.Consumer;
 
 import app.morphe.extension.music.patches.lyrics.LyricsAvailability;
+import app.morphe.extension.music.patches.lyrics.derive.LyricsAiEndpointConfig;
 import app.morphe.extension.music.patches.lyrics.derive.OpenAIClient;
 import app.morphe.extension.music.patches.lyrics.derive.StoryAiResult;
 import app.morphe.extension.music.patches.lyrics.derive.WeightedWord;
@@ -662,6 +663,8 @@ final class LyricsShareDialog {
                                 ? track.artist() : (rawArtist != null ? rawArtist : "");
                         String language = LyricsAvailability.translationLanguage();
                         String promptTemplate = Settings.LYRICS_AI_KEYWORD_PROMPT.get();
+                        final LyricsAiEndpointConfig.Endpoint endpoint =
+                                LyricsAiEndpointConfig.effective(LyricsAiEndpointConfig.Feature.SHARE);
                         // Keywords follow the translation target language; the word cloud stays source-language.
                         List<String> keywordSource = translatedLyricLines != null
                                 && !translatedLyricLines.isEmpty()
@@ -677,10 +680,7 @@ final class LyricsShareDialog {
                             String prompt = OpenAIClient.renderPrompt(
                                     promptTemplate, "keywords", language, title, artist, cappedLines);
                             weighted = OpenAIClient.extractWeightedKeywords(
-                                    Settings.LYRICS_AI_BASE_URL.get(),
-                                    Settings.LYRICS_AI_API_TOKEN.get(),
-                                    Settings.LYRICS_AI_MODEL.get(),
-                                    prompt, 12);
+                                    endpoint, prompt, 12);
                         }
                         if (weighted != null && !weighted.isEmpty()) {
                             // Cache one weighted word per line so the round trip never joins
@@ -839,7 +839,7 @@ final class LyricsShareDialog {
             if (busy[0]) return true;
             // Morphe locales cycle through three styles; unsupported ones have only clock/period.
             boolean literary = LyricsShareCardRenderer.supportsLiteraryTime(
-                    Locale.forLanguageTag(LyricsAvailability.translationLanguage()));
+                    LyricsShareCardRenderer.shareCardLocale());
             if (Settings.TIME_MODE_CLOCK.equals(timeMode[0])) {
                 timeMode[0] = Settings.TIME_MODE_PERIOD;
             } else if (Settings.TIME_MODE_PERIOD.equals(timeMode[0])) {
@@ -991,6 +991,8 @@ final class LyricsShareDialog {
                 try {
                     String language = LyricsAvailability.translationLanguage();
                     String promptTemplate = Settings.LYRICS_AI_STORY_PROMPT.get();
+                    final LyricsAiEndpointConfig.Endpoint endpoint =
+                            LyricsAiEndpointConfig.effective(LyricsAiEndpointConfig.Feature.SHARE);
                     List<String> cappedLines = capKeywordInput(allLyricLines);
                     String cached = LyricsCache.getCardAi(
                             track, "story", language, promptTemplate, cappedLines);
@@ -1011,11 +1013,8 @@ final class LyricsShareDialog {
                         String template = promptTemplate.replace("{facts}", factsBlock);
                         String prompt = OpenAIClient.renderPrompt(
                                 template, "story", language, title, artist, cappedLines);
-                        result = OpenAIClient.parseStoryJson(OpenAIClient.complete(
-                                Settings.LYRICS_AI_BASE_URL.get(),
-                                Settings.LYRICS_AI_API_TOKEN.get(),
-                                Settings.LYRICS_AI_MODEL.get(),
-                                prompt), 240);
+                        result = OpenAIClient.parseStoryJson(
+                                OpenAIClient.complete(endpoint, prompt), 240);
                         if (result != null) {
                             // No external references: the story is AI interpretation only.
                             String label = facts.sourceLabel().isEmpty()

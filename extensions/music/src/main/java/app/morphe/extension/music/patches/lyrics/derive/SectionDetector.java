@@ -82,11 +82,9 @@ public final class SectionDetector {
                     return;
                 }
 
-                String baseUrl = Settings.LYRICS_AI_BASE_URL.get();
-                String apiToken = Settings.LYRICS_AI_API_TOKEN.get();
-                String model = Settings.LYRICS_AI_MODEL.get();
-                List<String> detected = aiDetect(texts, track.title(), track.artist(),
-                        baseUrl, apiToken, model);
+                final LyricsAiEndpointConfig.Endpoint endpoint = LyricsAiEndpointConfig.effective(
+                        LyricsAiEndpointConfig.Feature.SECTION);
+                List<String> detected = aiDetect(texts, track.title(), track.artist(), endpoint);
                 if (hasAnySection(detected)) {
                     LyricsCache.putSectionAI(track, source, texts, detected);
                 } else {
@@ -103,10 +101,10 @@ public final class SectionDetector {
 
     @Nullable
     private static List<String> aiDetect(List<String> lines, String title, String artist,
-                                         String baseUrl, String apiToken, String model) {
+                                         LyricsAiEndpointConfig.Endpoint endpoint) {
         String prompt = OpenAIClient.renderPrompt(Settings.LYRICS_AI_SECTION_PROMPT.get(),
                 "section", "", title, artist, lines);
-        return OpenAIClient.mapLines(baseUrl, apiToken, model, prompt, lines);
+        return OpenAIClient.mapLines(endpoint, prompt, lines);
     }
 
     /** Only the lines the AI named keep a label, which is how the view already reads a section. */
