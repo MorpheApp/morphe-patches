@@ -9,6 +9,7 @@ package app.morphe.extension.music.patches;
 
 import static app.morphe.extension.shared.StringRef.str;
 
+import android.annotation.SuppressLint;
 import android.app.Activity;
 import android.content.Context;
 import android.graphics.Bitmap;
@@ -395,6 +396,8 @@ public final class EnableAudioVideoSwitchPatch {
         }
     }
 
+    // Reads as the condition it checks, which the callers negate to bail out.
+    @SuppressWarnings("BooleanMethodIsAlwaysInverted")
     private static boolean canApplyVersion() {
         if (!crossfadeBlocksSwitch()) return true;
         Utils.showToastShort(str("morphe_music_crossfade_video_mode_disabled_toast"));
@@ -1038,6 +1041,8 @@ public final class EnableAudioVideoSwitchPatch {
         return trustedIds.size() == 1 ? trustedIds.get(0) : null;
     }
 
+    // Reads as the condition it checks, which the callers negate to bail out.
+    @SuppressWarnings("BooleanMethodIsAlwaysInverted")
     private static boolean canSearchOnNetwork() {
         return !Settings.AUDIO_VIDEO_BACKGROUND_SEARCH_WIFI_ONLY.get()
                 || Utils.getNetworkType() == Utils.NetworkType.OTHER;
@@ -1164,6 +1169,8 @@ public final class EnableAudioVideoSwitchPatch {
             return bounds;
         }
 
+        // Lint does not match the layout direction against the platform constant it is compared with.
+        @SuppressLint("WrongConstant")
         @Override
         public void draw(@NonNull Canvas canvas) {
             if (!visible) return;
@@ -1295,6 +1302,8 @@ public final class EnableAudioVideoSwitchPatch {
                 && containsSongTitle(artist, title) && sameVersion(song + " " + artist, title);
     }
 
+    // Reads as the condition it checks, which the callers negate to bail out.
+    @SuppressWarnings("BooleanMethodIsAlwaysInverted")
     private static boolean isOfficialAudioTitle(String title) {
         return containsSongTitle("official audio", title.replaceAll("[()\\[\\]]", " "));
     }
