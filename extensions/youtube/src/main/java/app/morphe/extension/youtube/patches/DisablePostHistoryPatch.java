@@ -10,7 +10,9 @@ package app.morphe.extension.youtube.patches;
 import androidx.annotation.Nullable;
 
 import java.util.HashMap;
+import java.util.Locale;
 import java.util.Map;
+import java.util.Set;
 
 import app.morphe.extension.shared.Logger;
 import app.morphe.extension.youtube.settings.Settings;
@@ -21,13 +23,14 @@ public class DisablePostHistoryPatch {
     private static final String LOG_EVENT_PATH = "/youtubei/v1/log_event";
 
     /**
-     * Headers that identify the account, including the page ID of a brand account.
+     * Lowercase names of the headers that identify the account,
+     * including the page id of a brand account.
      */
-    private static final String[] ACCOUNT_HEADERS = {
-            "Authorization",
-            "X-Goog-PageId",
-            "Cookie"
-    };
+    private static final Set<String> ACCOUNT_HEADERS = Set.of(
+            "authorization",
+            "x-goog-pageid",
+            "cookie"
+    );
 
     /**
      * Injection point.
@@ -49,21 +52,17 @@ public class DisablePostHistoryPatch {
         }
 
         try {
-            Map<String, String> withoutAccount = new HashMap<>(headers);
-            withoutAccount.keySet().removeIf(DisablePostHistoryPatch::isAccountHeader);
+            Map<String, String> withoutAccount = new HashMap<>(headers.size());
+            for (Map.Entry<String, String> entry : headers.entrySet()) {
+                String name = entry.getKey();
+                if (name == null || !ACCOUNT_HEADERS.contains(name.toLowerCase(Locale.ROOT))) {
+                    withoutAccount.put(name, entry.getValue());
+                }
+            }
             return withoutAccount;
         } catch (Exception ex) {
             Logger.printException(() -> "removeAccountFromLogEvents failure", ex);
             return headers;
         }
-    }
-
-    private static boolean isAccountHeader(@Nullable String name) {
-        for (String accountHeader : ACCOUNT_HEADERS) {
-            if (accountHeader.equalsIgnoreCase(name)) {
-                return true;
-            }
-        }
-        return false;
     }
 }
