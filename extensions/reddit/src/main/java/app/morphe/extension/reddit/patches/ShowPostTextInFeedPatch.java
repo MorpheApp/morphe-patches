@@ -40,6 +40,10 @@ import app.morphe.extension.shared.settings.preference.SeekBarPreference;
  * versions before 2026.40.0, the post gets the text the next time it is drawn.
  * Nothing waits for the data, so loading the feed is not delayed.
  * <p>
+ * The text of spoiler and quarantined posts is not shown, because Reddit always blurs their media.
+ * Reddit blurs NSFW media only if the user chose so, and in the tested versions it then shows
+ * the post in the compact layout, without the media, so no text is added.
+ * <p>
  * Reddit creates a Link often, also for text posts and each time a post changes,
  * so the Markdown is only converted to plain text when a media post shows it.
  */
@@ -212,6 +216,17 @@ public final class ShowPostTextInFeedPatch {
         try {
             String postId = link.getKindWithId();
             if (postId == null || postId.isEmpty()) return;
+            final String fullId = getFullId(postId);
+
+            // Reddit always blurs the media of these posts, and the text can reveal what it hides.
+            if (link.getSpoiler() || link.getQuarantine()) {
+                synchronized (TEXTS) {
+                    // The post can be marked as a spoiler after its text was saved.
+                    TEXTS.remove(fullId);
+                }
+                Logger.printDebug(() -> fullId + " is a spoiler or quarantined, text not shown");
+                return;
+            }
 
             String markdown = link.getSelftext();
             if (markdown == null || markdown.isEmpty()) return;
@@ -219,7 +234,7 @@ public final class ShowPostTextInFeedPatch {
                 markdown = truncateMarkdown(markdown);
             }
 
-            onText(getFullId(postId), markdown);
+            onText(fullId, markdown);
         } catch (Exception ex) {
             Logger.printException(() -> "rememberText failure", ex);
         }
