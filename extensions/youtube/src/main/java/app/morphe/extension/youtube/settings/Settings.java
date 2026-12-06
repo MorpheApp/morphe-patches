@@ -1547,6 +1547,7 @@ public class Settings extends SharedYouTubeSettings {
         if (VersionCheckPatch.IS_21_29_OR_GREATER && !MINIPLAYER_TYPE.isSetToDefault()
                 && MINIPLAYER_TYPE.get() != MiniplayerType.MINIMAL_BAR
                 && MINIPLAYER_TYPE.get() != MiniplayerType.MINIMAL_BAR_2
+                && MINIPLAYER_TYPE.get() != MiniplayerType.MODERN_3
                 && MINIPLAYER_TYPE.get() != MiniplayerType.DISABLED) {
             MINIPLAYER_TYPE.resetToDefault();
         }

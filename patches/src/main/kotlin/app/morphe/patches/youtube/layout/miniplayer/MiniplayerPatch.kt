@@ -721,6 +721,8 @@ val miniplayerPatch = patch(
             MiniplayerModernExpandButtonFingerprint to "hideMiniplayerExpandClose",
             MiniplayerModernCloseButtonFingerprint to "hideMiniplayerExpandClose",
             MiniplayerModernActionButtonFingerprint to "hideMiniplayerActionButton",
+            MiniplayerModernRewindButtonFingerprint to "restoreModern3Button",
+            MiniplayerModernForwardButtonFingerprint to "restoreModern3Button",
         )
         if (!is_21_29_or_greater) {
             fingerprints += MiniplayerModernOverlayViewFingerprint to "adjustMiniplayerOpacity"
