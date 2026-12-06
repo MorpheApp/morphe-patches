@@ -14,8 +14,8 @@ import app.morphe.patcher.util.addPatchInterface
 import app.morphe.patches.reddit.layout.glassnav.BottomNavBarFingerprint
 import app.morphe.patches.reddit.misc.extension.sharedExtensionPatch
 import app.morphe.patches.reddit.misc.version.is_2026_24_0_or_greater
+import app.morphe.patches.reddit.misc.version.is_2026_40_0_or_greater
 import app.morphe.patches.reddit.misc.version.is_2026_45_0_or_greater
-import app.morphe.patches.reddit.misc.version.is_2026_47_0_or_greater
 import app.morphe.patches.reddit.misc.version.versionCheckPatch
 
 private const val CONTENT_DRAW_SCOPE_INTERFACE =
@@ -125,8 +125,8 @@ internal val composePatch = patch {
             )
         }
 
-        // Used by 2026.47.0+ code only. 2026.24.0 has no matching mutableStateOf.
-        if (is_2026_47_0_or_greater) {
+        // Used by 2026.40.0+ code only. 2026.24.0 has no matching mutableStateOf.
+        if (is_2026_40_0_or_greater) {
             NewMutableStateFingerprint.method.addInstructions(
                 0,
                 """
