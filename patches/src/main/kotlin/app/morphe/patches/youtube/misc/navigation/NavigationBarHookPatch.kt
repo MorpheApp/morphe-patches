@@ -22,6 +22,7 @@ import app.morphe.patcher.opcode
 import app.morphe.patcher.patch.PatchException
 import app.morphe.patcher.patch.mutableClassDefBy
 import app.morphe.patcher.patch.patch
+import app.morphe.patcher.util.addInstructionsAtControlFlowLabel
 import app.morphe.patcher.util.addPatchInterface
 import app.morphe.patcher.util.getReference
 import app.morphe.patcher.util.proxy.mutableTypes.MutableMethod
@@ -37,6 +38,7 @@ import app.morphe.patches.youtube.misc.playservice.versionCheckPatch
 import app.morphe.patches.youtube.shared.ActionBarSearchResultsFingerprint
 import app.morphe.util.ResourceGroup
 import app.morphe.util.copyResources
+import app.morphe.util.findInstructionIndicesReversedOrThrow
 import app.morphe.util.indexOfFirstInstructionOrThrow
 import com.android.tools.smali.dexlib2.AccessFlags
 import com.android.tools.smali.dexlib2.Opcode
@@ -104,7 +106,7 @@ private lateinit var searchResultsMethodRef: WeakReference<MutableMethod>
  * Implemented by [browseIdHookPatch] on the native browse fragment,
  * whose methods return the browse id of its page and call the hooks of the browse id.
  */
-private const val EXTENSION_BROWSE_PAGE_INTERFACE =
+internal const val EXTENSION_BROWSE_PAGE_INTERFACE =
     $$"Lapp/morphe/extension/youtube/shared/NavigationBar$BrowsePage;"
 
 /**
@@ -126,6 +128,42 @@ fun addBrowseIdHook(descriptor: String) {
         2,
         "invoke-static { v0 }, $descriptor"
     )
+}
+
+/**
+ * Same as [addBrowseIdHook], but the extension method is also given the page.
+ *
+ * @param descriptor Static extension method with a [EXTENSION_BROWSE_PAGE_INTERFACE]
+ *                   and a String parameter. The String can be null.
+ */
+fun addBrowsePageHook(descriptor: String) {
+    browseIdMethodRef.get()!!.addInstruction(
+        2,
+        "invoke-static { p0, v0 }, $descriptor"
+    )
+}
+
+/**
+ * Calls the extension method with the page and the view it returns when a browse page creates its view.
+ *
+ * @param descriptor Static extension method with a [EXTENSION_BROWSE_PAGE_INTERFACE]
+ *                   and a View parameter. The View can be null.
+ */
+fun addBrowseViewHook(descriptor: String) {
+    BrowseFragmentOnCreateViewFingerprint.method.apply {
+        findInstructionIndicesReversedOrThrow(Opcode.RETURN_OBJECT).forEach { index ->
+            val register = getInstruction<OneRegisterInstruction>(index).registerA
+
+            addInstructionsAtControlFlowLabel(
+                index,
+                """
+                    move-object/from16 t0, p0
+                    move-object/from16 t1, v$register
+                    invoke-static { t0, t1 }, $descriptor
+                """
+            )
+        }
+    }
 }
 
 /**
