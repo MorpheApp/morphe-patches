@@ -1,4 +1,20 @@
 <resources>
+    <!-- interaction.keyboard.keyboardShortcutsPatch -->
+    <string-array name="morphe_keyboard_shortcut_seek_length_entries">
+        <item>@string/morphe_keyboard_shortcut_seek_length_entry_5s</item>
+        <item>@string/morphe_keyboard_shortcut_seek_length_entry_10s</item>
+        <item>@string/morphe_keyboard_shortcut_seek_length_entry_15s</item>
+        <item>@string/morphe_keyboard_shortcut_seek_length_entry_30s</item>
+        <item>@string/morphe_keyboard_shortcut_seek_length_entry_60s</item>
+    </string-array>
+    <string-array name="morphe_keyboard_shortcut_seek_length_entry_values">
+        <item>SECONDS_5</item>
+        <item>SECONDS_10</item>
+        <item>SECONDS_15</item>
+        <item>SECONDS_30</item>
+        <item>SECONDS_60</item>
+    </string-array>
+
     <!-- misc.backgroundplayback.backgroundPlaybackPatch -->
     <string-array name="morphe_auto_pause_on_screen_lock_entries">
         <item>@string/morphe_auto_pause_on_screen_lock_off</item>

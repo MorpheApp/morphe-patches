@@ -29,6 +29,7 @@ import android.widget.ImageView;
 
 import androidx.annotation.Nullable;
 
+import java.lang.ref.WeakReference;
 import java.util.List;
 import java.util.Map;
 import java.util.Objects;
@@ -928,10 +929,31 @@ public final class MiniplayerPatch {
     }
 
     /**
+     * The expand control of the modern miniplayer, kept even when the setting removes it from the
+     * view hierarchy, so that it can still be pressed for the viewer.
+     */
+    private static WeakReference<View> modernExpandButton = new WeakReference<>(null);
+
+    /**
+     * Presses the modern expand control even if the setting hid it from the view hierarchy.
+     *
+     * @return Whether the control was there to press.
+     */
+    public static boolean expandModernMiniplayer() {
+        View expand = modernExpandButton.get();
+        final boolean clicked = expand != null && expand.isEnabled() && expand.performClick();
+        Logger.printDebug(() -> "Modern miniplayer expand pressed: " + clicked);
+        return clicked;
+    }
+
+    /**
      * Injection point.
      */
     public static void hideMiniplayerExpandClose(View view) {
         MinimalMiniplayerPatch.setModernOverlayButton(view);
+        if (view.getId() == ResourceUtils.getIdIdentifier("modern_miniplayer_expand")) {
+            modernExpandButton = new WeakReference<>(view);
+        }
         Utils.hideViewByRemovingFromParentUnderCondition(HIDE_OVERLAY_BUTTONS_ENABLED, view);
     }
 
