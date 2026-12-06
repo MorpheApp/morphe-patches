@@ -140,8 +140,6 @@ final class LyricsShareDialog {
             boolean initialTranslateOn,
             boolean swapTransRoma,
             boolean forceCenter,
-            @Nullable Bitmap initialCustomPhoto,
-            @Nullable java.util.function.Consumer<Bitmap> onCustomPhotoChanged,
             Runnable onShared,
             Runnable onFinished) {
         final CardPalette albumPalette = LyricsPaletteCache.albumPalette();
@@ -174,7 +172,7 @@ final class LyricsShareDialog {
         final int[] customSolidColor = {LyricsBackgroundStyle.savedColor(albumPalette.backgroundColor())};
         final Integer[] customTextColor = {readCardTextColor()};
         final boolean[] usingCustomSolid = {savedSlot == -1};
-        final Bitmap[] customPhotoBitmap = {initialCustomPhoto};
+        final Bitmap[] customPhotoBitmap = {null};
         final boolean[] showBranding = {Settings.LYRICS_SHARE_SHOW_BRANDING.get()};
         final boolean[] showWeekday = {Settings.LYRICS_SHARE_SHOW_WEEKDAY.get()};
         final boolean[] showDate = {Settings.LYRICS_SHARE_SHOW_DATE.get()};
@@ -1147,13 +1145,9 @@ final class LyricsShareDialog {
                         customPhotoBitmap[0] = picked;
                         bgMode[0] = BackgroundMode.CUSTOM_IMAGE;
                         applyCardBackground(bgMode[0], null);
-                        if (onCustomPhotoChanged != null) {
-                            onCustomPhotoChanged.accept(picked);
-                        }
                         refreshModeTabs.run();
                         updateBackdropAndPreview.run();
-                        if (onCustomPhotoChanged == null && previousCustom != null
-                                && previousCustom != initialCustomPhoto && !previousCustom.isRecycled()) {
+                        if (previousCustom != null && !previousCustom.isRecycled()) {
                             previousCustom.recycle();
                         }
                     });
@@ -1205,8 +1199,7 @@ final class LyricsShareDialog {
             }
             Bitmap customLeftover = customPhotoBitmap[0];
             customPhotoBitmap[0] = null;
-            if (onCustomPhotoChanged == null && customLeftover != null
-                    && customLeftover != initialCustomPhoto && !customLeftover.isRecycled()) {
+            if (customLeftover != null && !customLeftover.isRecycled()) {
                 customLeftover.recycle();
             }
         };

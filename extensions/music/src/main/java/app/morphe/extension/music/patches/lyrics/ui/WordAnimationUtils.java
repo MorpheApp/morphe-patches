@@ -61,11 +61,6 @@ public final class WordAnimationUtils {
         };
     }
 
-    public static boolean karaokeWordActive(long wordStartMs, long wordEndMs, long nowMs) {
-        return karaokeWordActive(wordStartMs, wordEndMs, nowMs,
-                Settings.wordHighlightMode() == Settings.WordHighlightMode.KARAOKE);
-    }
-
     public static boolean karaokeWordActive(long wordStartMs, long wordEndMs, long nowMs,
                                             boolean karaokeEnabled) {
         if (!karaokeEnabled) return true;
@@ -2113,30 +2108,6 @@ public final class WordAnimationUtils {
             long wordStartMs,
             long wordEndMs,
             long nowMs,
-            WipeResult out) {
-        computeWipe(
-                vc, isRtlLine, lineStart, lineWidth, localStart, localEnd,
-                activeSylIdx, activeLineIdx, curGX, isActiveSylLastOfLine,
-                activeSylProgress, gradientWidth, wordStartMs, wordEndMs, nowMs,
-                Settings.wordHighlightMode() == Settings.WordHighlightMode.KARAOKE, out);
-    }
-
-    public static void computeWipe(
-            VisualCluster vc,
-            boolean isRtlLine,
-            float lineStart,
-            float lineWidth,
-            float localStart,
-            float localEnd,
-            int activeSylIdx,
-            int activeLineIdx,
-            float curGX,
-            boolean isActiveSylLastOfLine,
-            float activeSylProgress,
-            float gradientWidth,
-            long wordStartMs,
-            long wordEndMs,
-            long nowMs,
             boolean karaokeEnabled,
             WipeResult out) {
         // Karaoke dims every word but the one being sung.
@@ -2231,39 +2202,6 @@ public final class WordAnimationUtils {
         canvas.restore();
         paint.setShader(prevShader);
         paint.setColor(prevColor);
-    }
-
-    public static void drawWipeText(
-            Canvas canvas,
-            VisualCluster vc,
-            float topLeftX,
-            float topLeftY,
-            boolean isRtlLine,
-            float lineStart,
-            float lineWidth,
-            float localStart,
-            float localEnd,
-            int activeSylIdx,
-            int activeLineIdx,
-            float curGX,
-            boolean isActiveSylLastOfLine,
-            float activeSylProgress,
-            float gradientWidth,
-            int pastColor,
-            int unlitColor,
-            int litColor,
-            long wordStartMs,
-            long wordEndMs,
-            long nowMs,
-            WipeResult wipe) {
-        drawWipeText(
-                canvas, vc, topLeftX, topLeftY, isRtlLine, lineStart, lineWidth,
-                localStart, localEnd, activeSylIdx, activeLineIdx, curGX,
-                isActiveSylLastOfLine, activeSylProgress, gradientWidth,
-                pastColor, unlitColor, litColor, wordStartMs, wordEndMs, nowMs,
-                Settings.isWordAnimSmooth(),
-                Settings.wordHighlightMode() == Settings.WordHighlightMode.KARAOKE,
-                wipe);
     }
 
     public static void drawWipeText(

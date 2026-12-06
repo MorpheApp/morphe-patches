@@ -52,9 +52,9 @@ public class LyricsBackgroundPreference extends Preference {
     private static final AtomicBoolean IMPORT_IN_FLIGHT = new AtomicBoolean(false);
     private static WeakReference<LyricsBackgroundPreference> shownPreference = new WeakReference<>(null);
     private static volatile boolean pendingPickFullscreen;
-    private volatile boolean dialogOpen;
+    private boolean dialogOpen;
     @Nullable
-    private volatile Consumer<Bitmap> draftPhotoConsumer;
+    private Consumer<Bitmap> draftPhotoConsumer;
 
     private enum StyleOption {
         DEFAULT(BackgroundMode.BLUR_MESH, false),
@@ -406,16 +406,10 @@ public class LyricsBackgroundPreference extends Preference {
                     : LyricsBackgroundStyle.createPanelPreviewDrawable(
                             current.mode, current.enableDynamicBlur, resolvedSolid, previewPhoto);
 
-            int textSlot = LyricsBackgroundStyle.savedTextColorSlot(editingFullscreen);
-            int inkColor = textSlot == 1
-                    ? LyricsBackgroundStyle.autoTextColor()
-                    : LyricsBackgroundStyle.resolveTextColor(
-                            textSlot, LyricsBackgroundStyle.savedCustomTextColor(editingFullscreen));
-            if ((textSlot == 0 || textSlot == 2)
-                    && current == StyleOption.COLOR
-                    && LyricsBackgroundStyle.isLightColor(resolvedSolid)) {
-                inkColor = 0xFF141416;
-            }
+            int inkColor = LyricsBackgroundStyle.resolveTextColor(
+                    LyricsBackgroundStyle.savedTextColorSlot(editingFullscreen),
+                    LyricsBackgroundStyle.savedCustomTextColor(editingFullscreen),
+                    current == StyleOption.COLOR && LyricsBackgroundStyle.isLightColor(resolvedSolid));
             String badge = previewBadgeLabel(current, activeDraft.animateBlur, hasPhoto)
                     + " · " + LyricsAppearanceUi.activeSurfaceBadgeSuffix(draftSeparate[0], editingFullscreen);
             previewCard.update(useDynamicBlur, activeDraft.animateBlur, previewBg, inkColor, badge);
@@ -679,6 +673,27 @@ public class LyricsBackgroundPreference extends Preference {
         }
     }
 
+    private static void saveImportedPhoto(Context appContext, boolean fullscreen, Bitmap decoded) {
+        boolean saved = LyricsBackgroundStyle.saveSurfacePhotoBitmap(appContext, fullscreen, decoded);
+        Utils.runOnMainThread(() -> {
+            if (!saved) {
+                Utils.showToastLong(str("morphe_music_lyrics_share_photo_failed"));
+                return;
+            }
+            if (fullscreen) {
+                Settings.LYRICS_PANEL_BG_SEPARATE.save(true);
+            }
+            LyricsBackgroundStyle.saveSurfaceMode(fullscreen, BackgroundMode.CUSTOM_IMAGE);
+            LyricsBackgroundStyle.saveDynamicBlurEnabled(fullscreen, true);
+            LyricsBackgroundStyle.notifyStyleChanged();
+            LyricsBackgroundPreference pref = shownPreference.get();
+            if (pref != null) {
+                pref.updateSummary();
+            }
+            Utils.showToastShort(str("morphe_music_lyrics_panel_bg_photo_applied"));
+        });
+    }
+
     /** Handles the result of {@link Intent#ACTION_OPEN_DOCUMENT} from {@link MusicPreferenceFragment}. */
     public static void handleActivityResult(@Nullable Context context, int resultCode, @Nullable Intent data) {
         try {
@@ -692,56 +707,23 @@ public class LyricsBackgroundPreference extends Preference {
             Context appContext = context.getApplicationContext();
             boolean targetFullscreen = pendingPickFullscreen;
             Utils.runOnBackgroundThread(() -> {
-                try {
-                    Bitmap decoded = LyricsBackgroundStyle.decodeSampledImage(appContext, uri);
-                    if (decoded == null) {
-                        Utils.runOnMainThread(() ->
-                                Utils.showToastLong(str("morphe_music_lyrics_share_photo_failed")));
-                        return;
-                    }
-                    LyricsBackgroundPreference openPref = shownPreference.get();
-                    if (openPref != null) {
-                        Utils.runOnMainThread(() -> {
-                            LyricsBackgroundPreference targetPref = shownPreference.get();
-                            if (targetPref != null && targetPref.dialogOpen && targetPref.draftPhotoConsumer != null) {
-                                targetPref.draftPhotoConsumer.accept(decoded);
-                                return;
-                            }
-                            if (!decoded.isRecycled()) {
-                                decoded.recycle();
-                            }
-                        });
-                        return;
-                    }
-                    // Only commit directly if Android destroyed and recreated the settings screen
-                    // while the external document picker was open.
-                    boolean saved = LyricsBackgroundStyle.saveSurfacePhotoBitmap(
-                            appContext, targetFullscreen, decoded);
-                    if (saved) {
-                        if (targetFullscreen) {
-                            Settings.LYRICS_PANEL_BG_SEPARATE.save(true);
-                        }
-                        LyricsBackgroundStyle.saveSurfaceMode(targetFullscreen, BackgroundMode.CUSTOM_IMAGE);
-                        LyricsBackgroundStyle.saveDynamicBlurEnabled(targetFullscreen, true);
-                    }
-                    Utils.runOnMainThread(() -> {
-                        if (!saved) {
-                            Utils.showToastLong(str("morphe_music_lyrics_share_photo_failed"));
-                            return;
-                        }
-                        LyricsBackgroundStyle.notifyStyleChanged();
-                        LyricsBackgroundPreference targetPref = shownPreference.get();
-                        if (targetPref != null) {
-                            targetPref.updateSummary();
-                        }
-                        Utils.showToastShort(str("morphe_music_lyrics_panel_bg_photo_applied"));
-                    });
-                } catch (Exception ex) {
-                    Logger.printException(() -> "LyricsBackgroundPreference photo import failure", ex);
-                    Utils.runOnMainThread(() -> Utils.showToastLong(str("morphe_music_lyrics_share_photo_failed")));
-                } finally {
+                Bitmap decoded = LyricsBackgroundStyle.decodeSampledImage(appContext, uri);
+                Utils.runOnMainThread(() -> {
                     IMPORT_IN_FLIGHT.set(false);
-                }
+                    if (decoded == null) {
+                        Utils.showToastLong(str("morphe_music_lyrics_share_photo_failed"));
+                        return;
+                    }
+                    LyricsBackgroundPreference pref = shownPreference.get();
+                    Consumer<Bitmap> draftConsumer = pref != null ? pref.draftPhotoConsumer : null;
+                    if (draftConsumer != null) {
+                        draftConsumer.accept(decoded);
+                        return;
+                    }
+                    // The settings screen was recreated while the document picker was open,
+                    // so the dialog is gone. Save the photo directly.
+                    Utils.runOnBackgroundThread(() -> saveImportedPhoto(appContext, targetFullscreen, decoded));
+                });
             });
         } catch (Exception ex) {
             IMPORT_IN_FLIGHT.set(false);

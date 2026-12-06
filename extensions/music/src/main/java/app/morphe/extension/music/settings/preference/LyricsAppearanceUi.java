@@ -573,7 +573,8 @@ final class LyricsAppearanceUi {
         if (holder.badge != null) {
             boolean opaqueLight = Color.alpha(color) >= 200 && LyricsBackgroundStyle.isLightColor(color);
             boolean opaqueDark = Color.alpha(color) >= 200 && !LyricsBackgroundStyle.isLightColor(color);
-            holder.badge.setTextColor(opaqueLight ? 0xFF141416 : (opaqueDark ? 0xFFFFFFFF : fg));
+            holder.badge.setTextColor(opaqueLight
+                    ? LyricsBackgroundStyle.DARK_TEXT_COLOR : (opaqueDark ? Color.WHITE : fg));
         }
     }
 

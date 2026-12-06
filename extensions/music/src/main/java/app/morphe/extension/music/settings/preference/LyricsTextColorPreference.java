@@ -185,25 +185,18 @@ public class LyricsTextColorPreference extends Preference {
 
             for (int i = 0; i < slots.length; i++) {
                 int slot = slots[i];
-                int color = slot == 0
-                        ? 0xFFFFFFFF
-                        : (slot == 1 ? LyricsBackgroundStyle.autoTextColor() : LyricsBackgroundStyle.textColorPreset(slot));
+                int color = LyricsBackgroundStyle.resolveTextColor(slot, null, false);
                 LyricsAppearanceUi.styleSwatchHolder(
                         swatches.get(i), color, activeDraft.slot == slot, fg, dialogBg);
             }
-            int customResolved = LyricsBackgroundStyle.resolveTextColor(-1, activeDraft.customHex);
+            int customResolved = LyricsBackgroundStyle.resolveTextColor(-1, activeDraft.customHex, false);
             LyricsAppearanceUi.styleSwatchHolder(
                     customSwatch,
                     activeDraft.slot == -1 ? customResolved : LyricsAppearanceUi.withAlpha(fg, 0x22),
                     activeDraft.slot == -1, fg, dialogBg);
 
-            boolean isDefault = activeDraft.slot == 0;
-            int inkColor = activeDraft.slot == 1
-                    ? LyricsBackgroundStyle.autoTextColor()
-                    : LyricsBackgroundStyle.resolveTextColor(activeDraft.slot, activeDraft.customHex);
-            if (isDefault && lightSolidActive) {
-                inkColor = 0xFF141416;
-            }
+            int inkColor = LyricsBackgroundStyle.resolveTextColor(
+                    activeDraft.slot, activeDraft.customHex, lightSolidActive);
             String badgeText = colorNameForSlot(activeDraft.slot, activeDraft.customHex)
                     + " · " + LyricsAppearanceUi.activeSurfaceBadgeSuffix(draftSeparate[0], editingFullscreen);
             previewCard.update(useDynamicBlur, activeAnimateBlur, previewBg, inkColor, badgeText);
@@ -227,7 +220,7 @@ public class LyricsTextColorPreference extends Preference {
             LyricsAppearanceUi.showColorPickerDialog(
                     context,
                     str("morphe_music_lyrics_text_color_swatch_label"),
-                    LyricsBackgroundStyle.resolveTextColor(-1, targetDraft.customHex),
+                    LyricsBackgroundStyle.resolveTextColor(-1, targetDraft.customHex, false),
                     chosenColor -> {
                         targetDraft.customHex = String.format(Locale.US, "#%06X", chosenColor & 0x00FFFFFF);
                         targetDraft.slot = -1;
@@ -272,12 +265,12 @@ public class LyricsTextColorPreference extends Preference {
     }
 
     private static int normalizeSlot(int slot) {
-        return slot == 2 ? 0 : slot;
+        return LyricsBackgroundStyle.isDefaultTextColorSlot(slot) ? 0 : slot;
     }
 
     public static String colorNameKeyForSlot(int slot) {
         if (slot == 1) {
-            return "morphe_video_quality_default_entry_1";
+            return "morphe_music_lyrics_text_color_auto";
         }
         int maxPresetSlot = LyricsBackgroundStyle.textColorPresetCount() + 1;
         if (slot >= 3 && slot <= maxPresetSlot) {

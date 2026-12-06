@@ -1951,16 +1951,6 @@ public final class WordSweepAnimator {
             boolean isActiveLine,
             boolean reachedLineEnd,
             boolean isFinishing,
-            boolean isDeactivatingFade) {
-        return shouldForceRomanPast(allSung, isActiveLine, reachedLineEnd, isFinishing, isDeactivatingFade,
-                Settings.wordHighlightMode());
-    }
-
-    static boolean shouldForceRomanPast(
-            boolean allSung,
-            boolean isActiveLine,
-            boolean reachedLineEnd,
-            boolean isFinishing,
             boolean isDeactivatingFade,
             Settings.WordHighlightMode mode) {
         // The per-word filter handles karaoke dimming; do not paint a past block.

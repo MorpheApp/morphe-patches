@@ -416,13 +416,7 @@ final class LyricsFullscreenController {
     }
 
     void applyTextColorOverride() {
-        int slot = LyricsBackgroundStyle.savedTextColorSlot(true);
-        int color = LyricsTextColor.resolve(slot, LyricsBackgroundStyle.savedCustomTextColor(true));
-        if (slot == LyricsTextColor.DEFAULT_SLOT
-                && panel.hasLightSolidBackground()) {
-            color = 0xFF141416;
-        }
-        LyricsColors.applyFullscreenOverride(color);
+        LyricsColors.applyFullscreenOverride(LyricsBackgroundStyle.resolveSurfaceTextColor(true));
     }
 
     void applyChromeColors() {

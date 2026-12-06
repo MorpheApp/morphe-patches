@@ -32,7 +32,6 @@ import java.net.HttpURLConnection;
 import java.util.Map;
 
 import app.morphe.extension.music.patches.lyrics.LyricsManager;
-import app.morphe.extension.music.settings.Settings;
 import app.morphe.extension.shared.Logger;
 import app.morphe.extension.shared.Utils;
 import app.morphe.extension.shared.requests.Requester;
@@ -66,7 +65,6 @@ final class DynamicBackgroundView extends View {
     private static final float MAX_FRAME_ELAPSED_SECONDS = 0.1f;
 
     private static final int THUMBNAIL_TIMEOUT_MS = 4000;
-    private static final int MAX_THUMBNAIL_BYTES = 2 * 1024 * 1024;
     private static final int THUMBNAIL_CACHE_SIZE = 8;
     private static final int MAX_VISUALIZER_CAPTURE_SIZE = 1024;
 
@@ -308,62 +306,27 @@ final class DynamicBackgroundView extends View {
         });
     }
 
-    /** Validates YouTube 11-character video IDs before building an outbound thumbnail URL. */
-    static boolean isValidVideoId(@Nullable String videoId) {
-        if (videoId == null || videoId.length() != 11) {
-            return false;
-        }
-        for (int i = 0; i < videoId.length(); i++) {
-            char c = videoId.charAt(i);
-            boolean valid = (c >= 'A' && c <= 'Z')
-                    || (c >= 'a' && c <= 'z')
-                    || (c >= '0' && c <= '9')
-                    || c == '_'
-                    || c == '-';
-            if (!valid) {
-                return false;
-            }
-        }
-        return true;
-    }
-
     @Nullable
-    static Bitmap downloadThumbnail(String videoId, int targetSize) {
-        if (!isValidVideoId(videoId)) {
-            return null;
-        }
+    private static Bitmap downloadThumbnail(String videoId, int targetSize) {
         final String url = "https://i.ytimg.com/vi/" + videoId + "/hqdefault.jpg";
         HttpURLConnection connection = null;
         try {
             connection = Requester.openConnection(url);
-            connection.setInstanceFollowRedirects(false);
             connection.setConnectTimeout(THUMBNAIL_TIMEOUT_MS);
             connection.setReadTimeout(THUMBNAIL_TIMEOUT_MS);
-            if (connection.getResponseCode() != HttpURLConnection.HTTP_OK) {
-                return null;
-            }
-            if (connection.getContentLength() > MAX_THUMBNAIL_BYTES) {
-                return null;
-            }
-            byte[] encoded;
             try (InputStream input = connection.getInputStream()) {
-                encoded = LyricsBackgroundStyle.readBoundedBytes(input, MAX_THUMBNAIL_BYTES);
+                Bitmap downloaded = BitmapFactory.decodeStream(input);
+                if (downloaded == null) {
+                    return null;
+                }
+                // The 4:3 thumbnail letterboxes a 16:9 frame, and a square cover sits in the
+                // middle of that frame, so the center square of the frame is the cover itself.
+                Bitmap artwork = cropAndScaleTo(downloaded, downloaded.getWidth() * 9 / 16, targetSize);
+                if (artwork != downloaded) {
+                    downloaded.recycle();
+                }
+                return artwork;
             }
-            if (encoded == null) {
-                return null;
-            }
-            Bitmap downloaded = LyricsBackgroundStyle.decodeSampledBytes(
-                    encoded, Math.max(targetSize * 2, 1024));
-            if (downloaded == null) {
-                return null;
-            }
-            // The 4:3 thumbnail letterboxes a 16:9 frame, and a square cover sits in the
-            // middle of that frame, so the center square of the frame is the cover itself.
-            Bitmap artwork = cropAndScaleTo(downloaded, downloaded.getWidth() * 9 / 16, targetSize);
-            if (artwork != downloaded) {
-                downloaded.recycle();
-            }
-            return artwork;
         } catch (Exception ex) {
             Logger.printDebug(() -> "Could not fetch thumbnail: " + url, ex);
             return null;

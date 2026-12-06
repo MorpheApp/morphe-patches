@@ -104,14 +104,6 @@ final class LyricsLineView extends TextView {
     @Nullable
     private Long adjustedEndTimeMs = null;
     private long lastDrawnClockPos = Long.MIN_VALUE;
-    /** Shared animation clock published by the panel on each tick, see {@link #setAnimationTickMs}. */
-    private long animationTickMs = Long.MIN_VALUE;
-
-    /** Passes the panel's single animation clock down so all lines advance their springs in step. */
-    void setAnimationTickMs(long nowUptimeMs) {
-        this.animationTickMs = nowUptimeMs;
-    }
-
     private void releaseSyllableCache() {
         discardCache(syllableCache);
         syllableCache = null;
@@ -3304,8 +3296,8 @@ final class LyricsLineView extends TextView {
         long livePos = hasAnimatedWordSweep ? getLiveClockPositionMs() : 0L;
         float speed = LyricsManager.getInstance().getPlaybackSpeed();
         boolean playing = LyricsManager.getInstance().isPlaying();
-        // Never fall back to a stale handler tick timestamp between Choreographer frames, or spring dt clamps to 0.001f.
-        long nowUptimeMs = Math.max(animationTickMs, SystemClock.uptimeMillis());
+        // The real clock, not the panel tick time: between ticks a stale time clamps the spring step to almost zero.
+        long nowUptimeMs = SystemClock.uptimeMillis();
 
         final boolean effectiveActive = hasAnimatedWordSweep && activeLine;
 

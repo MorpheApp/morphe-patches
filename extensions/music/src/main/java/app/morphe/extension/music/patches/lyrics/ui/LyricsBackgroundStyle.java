@@ -7,9 +7,7 @@
 
 package app.morphe.extension.music.patches.lyrics.ui;
 
-import android.content.ContentResolver;
 import android.content.Context;
-import android.content.res.AssetFileDescriptor;
 import android.graphics.Bitmap;
 import android.graphics.BitmapFactory;
 import android.graphics.Canvas;
@@ -28,14 +26,12 @@ import android.util.Size;
 import androidx.annotation.Nullable;
 import androidx.annotation.RequiresApi;
 
-import java.io.ByteArrayOutputStream;
 import java.io.File;
-import java.io.FileInputStream;
 import java.io.FileOutputStream;
 import java.io.IOException;
 import java.io.InputStream;
-import java.nio.ByteBuffer;
-import java.util.Locale;
+import java.nio.file.Files;
+import java.nio.file.StandardCopyOption;
 import java.util.concurrent.CopyOnWriteArraySet;
 import java.util.concurrent.atomic.AtomicInteger;
 
@@ -60,8 +56,9 @@ public final class LyricsBackgroundStyle {
     /** A little deeper than the share-card scrim: lyrics sit directly on the backdrop. */
     static final int[] FULLSCREEN_SCRIM_COLORS = {0x96000000, 0x86000000, 0xB2000000};
     private static final int MAX_PICKED_IMAGE_DIM = 2048;
-    private static final int MAX_SOURCE_IMAGE_DIM = 32768;
-    static final int MAX_IMPORTED_IMAGE_BYTES = 20 * 1024 * 1024;
+    private static final int SAVED_PHOTO_JPEG_QUALITY = 92;
+    /** Text colour used instead of default white on a light solid background. */
+    public static final int DARK_TEXT_COLOR = 0xFF141416;
 
     private static final class PhotoStore {
         final String fileName;
@@ -82,7 +79,8 @@ public final class LyricsBackgroundStyle {
     private static final PhotoStore FULLSCREEN_PHOTO =
             new PhotoStore("custom_fullscreen_bg.jpg", "custom_fullscreen_bg.jpg.tmp");
 
-    private static final CopyOnWriteArraySet<Runnable> styleChangedListeners = new CopyOnWriteArraySet<>();
+    @Nullable
+    private static Runnable styleChangedListener;
     private static final CopyOnWriteArraySet<Runnable> photoLoadedListeners = new CopyOnWriteArraySet<>();
 
     private LyricsBackgroundStyle() {
@@ -90,27 +88,20 @@ public final class LyricsBackgroundStyle {
 
     /** Registers the active panel listener so Settings changes apply live. */
     static void setStyleChangedListener(@Nullable Runnable listener) {
-        styleChangedListeners.clear();
-        if (listener != null) {
-            styleChangedListeners.add(listener);
-        }
+        styleChangedListener = listener;
     }
 
     public static void addPhotoLoadedListener(Runnable listener) {
-        if (listener != null) {
-            photoLoadedListeners.add(listener);
-        }
+        photoLoadedListeners.add(listener);
     }
 
     public static void removePhotoLoadedListener(Runnable listener) {
-        if (listener != null) {
-            photoLoadedListeners.remove(listener);
-        }
+        photoLoadedListeners.remove(listener);
     }
 
     public static void notifyStyleChanged() {
-        for (Runnable listener : styleChangedListeners) {
-            listener.run();
+        if (styleChangedListener != null) {
+            styleChangedListener.run();
         }
     }
 
@@ -318,9 +309,32 @@ public final class LyricsBackgroundStyle {
         }
     }
 
-    public static int resolveSurfaceTextColor(boolean fullscreen) {
-        int slot = savedTextColorSlot(fullscreen);
-        return resolveTextColor(slot, savedCustomTextColor(fullscreen));
+    /** Slot 2 is the white preset, which looks the same as the default slot. */
+    public static boolean isDefaultTextColorSlot(int slot) {
+        return slot == LyricsTextColor.DEFAULT_SLOT || slot == LyricsTextColor.WHITE_PRESET_SLOT;
+    }
+
+    /**
+     * {@return the lyrics text colour for a slot} Default white turns dark on a light solid
+     * background, so the lyrics stay readable.
+     */
+    public static int resolveTextColor(int slot, @Nullable String customColor, boolean lightSolidBackground) {
+        if (lightSolidBackground && isDefaultTextColorSlot(slot)) {
+            return DARK_TEXT_COLOR;
+        }
+        return LyricsTextColor.resolve(slot, customColor);
+    }
+
+    /** {@return whether the panel or fullscreen surface uses a light solid colour background} */
+    static boolean hasLightSolidBackground(boolean fullscreen) {
+        return savedSurfaceMode(fullscreen) == BackgroundMode.SOLID_COLOR
+                && isLightColor(surfaceSolidColor(fullscreen, ThemeUtils.getAppBackgroundColor()));
+    }
+
+    /** {@return the saved text colour of the panel or fullscreen surface} */
+    static int resolveSurfaceTextColor(boolean fullscreen) {
+        return resolveTextColor(savedTextColorSlot(fullscreen), savedCustomTextColor(fullscreen),
+                hasLightSolidBackground(fullscreen));
     }
 
     public static boolean hasAvailableArtwork() {
@@ -342,18 +356,6 @@ public final class LyricsBackgroundStyle {
 
     public static int textColorPresetCount() {
         return LyricsShareCardRenderer.TEXT_COLOR_PRESET_COLORS.length;
-    }
-
-    public static int textColorPreset(int slot) {
-        return LyricsShareCardRenderer.textColorPreset(slot);
-    }
-
-    public static int autoTextColor() {
-        return LyricsTextColor.auto();
-    }
-
-    public static int resolveTextColor(int slot, @Nullable String customColor) {
-        return LyricsTextColor.resolve(slot, customColor);
     }
 
     public static boolean isLightColor(int argb) {
@@ -453,11 +455,6 @@ public final class LyricsBackgroundStyle {
         return mode != BackgroundMode.SOLID_COLOR;
     }
 
-    /** Share-card helper preserved for tests. */
-    static boolean usesBlurMeshFallback(@Nullable Bitmap artwork, @Nullable Bitmap photo) {
-        return usesBlurMeshFallback(savedMode(), artwork, photo);
-    }
-
     static boolean usesSurfaceBlurMeshFallback(boolean fullscreen, @Nullable Bitmap artwork, @Nullable Bitmap photo) {
         return usesBlurMeshFallback(savedSurfaceMode(fullscreen), artwork, photo);
     }
@@ -476,11 +473,6 @@ public final class LyricsBackgroundStyle {
                     palette.gradientStartColor(), palette.backgroundColor(), palette.gradientEndColor()});
         }
         return createThemeBackground();
-    }
-
-    static Drawable createBackground(@Nullable Bitmap artwork, @Nullable Bitmap photo) {
-        return createBackgroundForMode(
-                savedMode(), solidColor(ThemeUtils.getAppBackgroundColor()), artwork, photo);
     }
 
     /** Dedicated panel or fullscreen background drawable for the resolved surface style. */
@@ -535,6 +527,7 @@ public final class LyricsBackgroundStyle {
     @Nullable
     private static Bitmap getCachedPhoto(@Nullable Context context, PhotoStore store) {
         final int loadGen;
+        final File file;
         synchronized (store) {
             Bitmap cached = store.cached;
             if (cached != null && !cached.isRecycled()) {
@@ -543,27 +536,20 @@ public final class LyricsBackgroundStyle {
             if (store.loadAttempted || store.loadInFlight) {
                 return null;
             }
-            File file = photoFile(context, store);
-            if (file == null || !file.isFile() || file.length() <= 0) {
+            File photoFile = photoFile(context, store);
+            if (photoFile == null || !photoFile.isFile() || photoFile.length() <= 0) {
                 store.loadAttempted = true;
                 return null;
             }
             store.loadInFlight = true;
             loadGen = store.generation.get();
-        }
-        File file = photoFile(context, store);
-        if (file == null) {
-            synchronized (store) {
-                store.loadInFlight = false;
-                store.loadAttempted = true;
-            }
-            return null;
+            file = photoFile;
         }
         Utils.runOnBackgroundThread(() -> {
             Bitmap loaded = null;
             try {
-                loaded = decodeSampledFile(file.getAbsolutePath(), MAX_PICKED_IMAGE_DIM);
-            } catch (Throwable ex) {
+                loaded = decodeSampledFile(file.getAbsolutePath());
+            } catch (Exception ex) {
                 Logger.printException(() -> "Could not load saved custom background photo", ex);
             }
             Bitmap result = loaded;
@@ -609,16 +595,13 @@ public final class LyricsBackgroundStyle {
         File tmp = new File(target.getParentFile(), store.tmpName);
         try {
             try (FileOutputStream out = new FileOutputStream(tmp)) {
-                if (!decoded.compress(Bitmap.CompressFormat.JPEG, 92, out)) {
+                if (!decoded.compress(Bitmap.CompressFormat.JPEG, SAVED_PHOTO_JPEG_QUALITY, out)) {
                     decoded.recycle();
                     Utils.deleteQuietly(tmp);
                     return false;
                 }
             }
-            if (!replaceFileWithTemp(tmp, target)) {
-                decoded.recycle();
-                return false;
-            }
+            Files.move(tmp.toPath(), target.toPath(), StandardCopyOption.REPLACE_EXISTING);
             synchronized (store) {
                 store.generation.incrementAndGet();
                 store.cached = decoded;
@@ -626,7 +609,7 @@ public final class LyricsBackgroundStyle {
                 store.loadInFlight = false;
             }
             return true;
-        } catch (Throwable ex) {
+        } catch (Exception ex) {
             Logger.printException(() -> "Failed persisting custom background photo", ex);
             decoded.recycle();
             Utils.deleteQuietly(tmp);
@@ -641,21 +624,8 @@ public final class LyricsBackgroundStyle {
         if (src == null || dst == null || !src.isFile() || src.length() <= 0) {
             return false;
         }
-        File tmp = new File(dst.getParentFile(), FULLSCREEN_PHOTO.tmpName);
         try {
-            try (FileInputStream in = new FileInputStream(src);
-                 FileOutputStream out = new FileOutputStream(tmp)) {
-                byte[] buf = new byte[8192];
-                int read;
-                while ((read = in.read(buf)) != -1) {
-                    if (read > 0) {
-                        out.write(buf, 0, read);
-                    }
-                }
-            }
-            if (!replaceFileWithTemp(tmp, dst)) {
-                return false;
-            }
+            Files.copy(src.toPath(), dst.toPath(), StandardCopyOption.REPLACE_EXISTING);
             synchronized (FULLSCREEN_PHOTO) {
                 FULLSCREEN_PHOTO.generation.incrementAndGet();
                 FULLSCREEN_PHOTO.cached = null;
@@ -663,22 +633,10 @@ public final class LyricsBackgroundStyle {
                 FULLSCREEN_PHOTO.loadInFlight = false;
             }
             return true;
-        } catch (Throwable ex) {
+        } catch (Exception ex) {
             Logger.printException(() -> "Failed copying panel photo to fullscreen slot", ex);
-            Utils.deleteQuietly(tmp);
             return false;
         }
-    }
-
-    private static boolean replaceFileWithTemp(File tmp, File target) {
-        if (target.exists() && !target.delete()) {
-            Utils.deleteQuietly(target);
-        }
-        if (!tmp.renameTo(target)) {
-            Utils.deleteQuietly(tmp);
-            return false;
-        }
-        return true;
     }
 
     public static void clearSurfacePhoto(@Nullable Context context, boolean fullscreen) {
@@ -698,154 +656,72 @@ public final class LyricsBackgroundStyle {
         }
     }
 
-    static boolean isAllowedPhotoScheme(@Nullable String scheme) {
-        return ContentResolver.SCHEME_CONTENT.equals(scheme);
-    }
-
-    private static boolean isAllowedPhotoUri(@Nullable Uri uri) {
-        return uri != null && isAllowedPhotoScheme(uri.getScheme());
-    }
-
-    static boolean isAllowedImageMimeType(@Nullable String mimeType) {
-        if (mimeType == null) {
-            return false;
-        }
-        String normalized = mimeType.trim().toLowerCase(Locale.ROOT);
-        return normalized.startsWith("image/") && !normalized.equals("image/svg+xml");
-    }
-
-    static boolean isValidSourceDimensions(int width, int height) {
-        return width > 0 && height > 0
-                && width <= MAX_SOURCE_IMAGE_DIM
-                && height <= MAX_SOURCE_IMAGE_DIM;
-    }
-
-    /** Reads at most {@code maxBytes} from {@code in}; returns null if the stream exceeds the cap. */
-    @Nullable
-    static byte[] readBoundedBytes(InputStream in, int maxBytes) throws IOException {
-        if (maxBytes <= 0) {
-            return null;
-        }
-        ByteArrayOutputStream out = new ByteArrayOutputStream();
-        byte[] buffer = new byte[8192];
-        int total = 0;
-        int read;
-        while ((read = in.read(buffer)) != -1) {
-            if (read == 0) {
-                continue;
-            }
-            if (total > maxBytes - read) {
-                return null;
-            }
-            out.write(buffer, 0, read);
-            total += read;
-        }
-        return out.toByteArray();
-    }
-
-    @Nullable
-    private static byte[] openBoundedPhotoBytes(Context context, Uri uri, int maxBytes) throws IOException {
-        ContentResolver resolver = context.getContentResolver();
-        try (AssetFileDescriptor afd = resolver.openAssetFileDescriptor(uri, "r")) {
-            if (afd != null && afd.getLength() > maxBytes) {
-                return null;
-            }
-        } catch (Exception ignored) {
-            // Some providers only support openInputStream or return unknown length; fall back to bounded read.
-        }
-        try (InputStream in = resolver.openInputStream(uri)) {
-            if (in == null) {
-                return null;
-            }
-            return readBoundedBytes(in, maxBytes);
-        }
-    }
-
     /**
      * Decodes a picked photo scaled down to at most {@link #MAX_PICKED_IMAGE_DIM} pixels per side.
-     * On Android 9 and later, applies EXIF orientation automatically.
+     * On Android 9 and later the photo is also turned the way its EXIF orientation says.
      */
     @Nullable
     public static Bitmap decodeSampledImage(Context context, Uri uri) {
-        if (!isAllowedPhotoUri(uri)) {
-            Logger.printDebug(() -> "Rejected non-content photo URI scheme");
-            return null;
-        }
         try {
-            byte[] encoded = openBoundedPhotoBytes(context, uri, MAX_IMPORTED_IMAGE_BYTES);
-            if (encoded == null || encoded.length == 0) {
-                return null;
-            }
             if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.P) {
-                return decodeWithImageDecoder(encoded);
+                return decodeWithImageDecoder(context, uri);
             }
-            return decodeSampledBytes(encoded, MAX_PICKED_IMAGE_DIM);
-        } catch (Throwable ex) {
+            return decodeWithBitmapFactory(context, uri);
+        } catch (Exception ex) {
             Logger.printException(() -> "Failed decoding selected background photo", ex);
             return null;
         }
     }
 
     @RequiresApi(Build.VERSION_CODES.P)
-    private static Bitmap decodeWithImageDecoder(byte[] encoded) throws IOException {
-        ImageDecoder.Source source = ImageDecoder.createSource(ByteBuffer.wrap(encoded));
+    private static Bitmap decodeWithImageDecoder(Context context, Uri uri) throws IOException {
+        ImageDecoder.Source source = ImageDecoder.createSource(context.getContentResolver(), uri);
         return ImageDecoder.decodeBitmap(source, (decoder, info, src) -> {
-            if (!isAllowedImageMimeType(info.getMimeType())) {
-                throw new IllegalArgumentException("Unsupported image MIME type: " + info.getMimeType());
-            }
             Size size = info.getSize();
-            if (!isValidSourceDimensions(size.getWidth(), size.getHeight())) {
-                throw new IllegalArgumentException("Unsupported image dimensions: " + size.getWidth() + "x" + size.getHeight());
-            }
-            decoder.setTargetSampleSize(sampleSizeFor(size.getWidth(), size.getHeight(), MAX_PICKED_IMAGE_DIM));
+            decoder.setTargetSampleSize(sampleSizeFor(size.getWidth(), size.getHeight()));
+            // The share card is drawn on a software canvas, which cannot draw hardware bitmaps.
             decoder.setAllocator(ImageDecoder.ALLOCATOR_SOFTWARE);
         });
     }
 
     @Nullable
-    static Bitmap decodeSampledBytes(byte[] encoded, int maxDim) {
+    private static Bitmap decodeWithBitmapFactory(Context context, Uri uri) throws IOException {
         BitmapFactory.Options bounds = new BitmapFactory.Options();
         bounds.inJustDecodeBounds = true;
-        BitmapFactory.decodeByteArray(encoded, 0, encoded.length, bounds);
-        BitmapFactory.Options decodeOpts = buildBoundedDecodeOptions(bounds, maxDim);
-        if (decodeOpts == null) {
+        try (InputStream in = context.getContentResolver().openInputStream(uri)) {
+            if (in == null) return null;
+            BitmapFactory.decodeStream(in, null, bounds);
+        }
+        if (bounds.outWidth <= 0 || bounds.outHeight <= 0) {
             return null;
         }
-        return BitmapFactory.decodeByteArray(encoded, 0, encoded.length, decodeOpts);
+        try (InputStream in = context.getContentResolver().openInputStream(uri)) {
+            if (in == null) return null;
+            return BitmapFactory.decodeStream(in, null, sampledOptions(bounds));
+        }
     }
 
     @Nullable
-    static Bitmap decodeSampledFile(String path, int maxDim) {
+    private static Bitmap decodeSampledFile(String path) {
         BitmapFactory.Options bounds = new BitmapFactory.Options();
         bounds.inJustDecodeBounds = true;
         BitmapFactory.decodeFile(path, bounds);
-        BitmapFactory.Options decodeOpts = buildBoundedDecodeOptions(bounds, maxDim);
-        if (decodeOpts == null) {
+        if (bounds.outWidth <= 0 || bounds.outHeight <= 0) {
             return null;
         }
-        return BitmapFactory.decodeFile(path, decodeOpts);
+        return BitmapFactory.decodeFile(path, sampledOptions(bounds));
     }
 
-    @Nullable
-    private static BitmapFactory.Options buildBoundedDecodeOptions(
-            BitmapFactory.Options bounds, int maxDim) {
-        if (!isValidSourceDimensions(bounds.outWidth, bounds.outHeight)
-                || !isAllowedImageMimeType(bounds.outMimeType)) {
-            return null;
-        }
-        BitmapFactory.Options decodeOpts = new BitmapFactory.Options();
-        decodeOpts.inSampleSize = sampleSizeFor(bounds.outWidth, bounds.outHeight, maxDim);
-        decodeOpts.inPreferredConfig = Bitmap.Config.ARGB_8888;
-        return decodeOpts;
+    private static BitmapFactory.Options sampledOptions(BitmapFactory.Options bounds) {
+        BitmapFactory.Options options = new BitmapFactory.Options();
+        options.inSampleSize = sampleSizeFor(bounds.outWidth, bounds.outHeight);
+        options.inPreferredConfig = Bitmap.Config.ARGB_8888;
+        return options;
     }
 
-    static int sampleSizeFor(int width, int height, int maxDim) {
-        if (maxDim <= 0) {
-            return 1;
-        }
+    private static int sampleSizeFor(int width, int height) {
         int sample = 1;
-        while ((width / sample > maxDim || height / sample > maxDim)
-                && sample <= Integer.MAX_VALUE / 4) {
+        while (width / sample > MAX_PICKED_IMAGE_DIM || height / sample > MAX_PICKED_IMAGE_DIM) {
             sample *= 2;
         }
         return sample;

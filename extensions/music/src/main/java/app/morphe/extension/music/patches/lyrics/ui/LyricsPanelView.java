@@ -187,25 +187,12 @@ public final class LyricsPanelView extends FrameLayout
     @Nullable
     private Bitmap lastBackgroundArtwork;
 
-    int getDynamicBackgroundVisibility() {
-        return dynamicBackgroundView.getVisibility();
-    }
-
     void setDynamicBackgroundVisibility(int visibility) {
         dynamicBackgroundView.setVisibility(visibility);
     }
 
     void setDynamicBackgroundFullscreen(boolean fullscreen) {
         dynamicBackgroundView.setFullscreenSurface(fullscreen);
-    }
-
-    boolean hasLightSolidBackground() {
-        boolean fullscreen = isFullscreen();
-        if (LyricsBackgroundStyle.savedSurfaceMode(fullscreen) != LyricsShareCardRenderer.BackgroundMode.SOLID_COLOR) {
-            return false;
-        }
-        return LyricsBackgroundStyle.isLightColor(
-                LyricsBackgroundStyle.surfaceSolidColor(fullscreen, ThemeUtils.getAppBackgroundColor()));
     }
 
     void applyBackground() {
@@ -240,14 +227,12 @@ public final class LyricsPanelView extends FrameLayout
             fullscreenController.applyTextColorOverride();
             return;
         }
-        Integer override = null;
-        int slot = LyricsBackgroundStyle.savedTextColorSlot(false);
-        if (slot != LyricsTextColor.DEFAULT_SLOT) {
-            override = LyricsTextColor.resolve(slot, LyricsBackgroundStyle.savedCustomTextColor(false));
-        } else if (hasLightSolidBackground()) {
-            override = 0xFF141416;
-        }
-        LyricsColors.applyFullscreenOverride(override);
+        // Default white keeps the app colours in the panel, unless the background is light.
+        boolean keepAppColors = LyricsBackgroundStyle.isDefaultTextColorSlot(
+                LyricsBackgroundStyle.savedTextColorSlot(false))
+                && !LyricsBackgroundStyle.hasLightSolidBackground(false);
+        LyricsColors.applyFullscreenOverride(keepAppColors
+                ? null : LyricsBackgroundStyle.resolveSurfaceTextColor(false));
     }
 
     void applyTextColorForCurrentState() {
@@ -537,8 +522,6 @@ public final class LyricsPanelView extends FrameLayout
         @Override
         public void run() {
             try {
-                // One shared clock keeps offscreen lines' springs advancing between ticks.
-                applyAnimationTick(SystemClock.uptimeMillis());
                 updateHighlight();
                 // The position the highlight just used, which holds a tapped line's time
                 // until the seek lands.
@@ -6274,15 +6257,6 @@ public final class LyricsPanelView extends FrameLayout
         lastOverlayIndex = index;
     }
 
-    /** Publishes one animation clock to every lyric line for this tick. */
-    private void applyAnimationTick(long nowUptimeMs) {
-        for (TextView tv : lineViews) {
-            if (tv instanceof LyricsLineView lineView) {
-                lineView.setAnimationTickMs(nowUptimeMs);
-            }
-        }
-    }
-
     private void updateWordSync(long positionMs) {
         if (isShareSelectionMode) {
             return;
@@ -7007,8 +6981,6 @@ public final class LyricsPanelView extends FrameLayout
                             initialTransOn,
                             swapTransRoma,
                             forceCenter,
-                            null,
-                            null,
                             this::exitShareSelectionMode,
                             () -> {
                                 shareExportInProgress = false;

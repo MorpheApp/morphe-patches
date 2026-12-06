@@ -16,15 +16,9 @@ import static org.junit.Assert.assertTrue;
 import org.junit.Before;
 import org.junit.Test;
 
-import java.io.ByteArrayInputStream;
 import java.io.File;
 import java.io.IOException;
-import java.io.InputStream;
-import java.net.HttpURLConnection;
-import java.net.URL;
 import java.nio.file.Files;
-import java.util.concurrent.atomic.AtomicBoolean;
-import java.util.concurrent.atomic.AtomicInteger;
 
 import app.morphe.extension.music.patches.lyrics.LyricsDirectories;
 import app.morphe.extension.music.patches.lyrics.LyricsTestEnv;
@@ -32,7 +26,6 @@ import app.morphe.extension.music.patches.lyrics.ui.LyricsShareCardRenderer.Back
 import app.morphe.extension.music.settings.Settings;
 import app.morphe.extension.music.settings.preference.LyricsTextColorPreference;
 import app.morphe.extension.shared.Utils;
-import app.morphe.extension.shared.requests.Requester;
 
 public class LyricsBackgroundStyleTest {
 
@@ -127,17 +120,10 @@ public class LyricsBackgroundStyleTest {
 
     @Test
     public void blurMeshFallbackAppliesWhenCoverOrPhotoIsMissing() {
-        LyricsBackgroundStyle.saveMode(BackgroundMode.BLUR_MESH);
-        assertTrue(LyricsBackgroundStyle.usesBlurMeshFallback(null, null));
-
-        LyricsBackgroundStyle.saveMode(BackgroundMode.CUSTOM_IMAGE);
-        assertTrue(LyricsBackgroundStyle.usesBlurMeshFallback(null, null));
-
-        LyricsBackgroundStyle.saveMode(BackgroundMode.ALBUM_COVER);
-        assertTrue(LyricsBackgroundStyle.usesBlurMeshFallback(null, null));
-
-        LyricsBackgroundStyle.saveMode(BackgroundMode.SOLID_COLOR);
-        assertFalse(LyricsBackgroundStyle.usesBlurMeshFallback(null, null));
+        assertTrue(LyricsBackgroundStyle.usesBlurMeshFallback(BackgroundMode.BLUR_MESH, null, null));
+        assertTrue(LyricsBackgroundStyle.usesBlurMeshFallback(BackgroundMode.CUSTOM_IMAGE, null, null));
+        assertTrue(LyricsBackgroundStyle.usesBlurMeshFallback(BackgroundMode.ALBUM_COVER, null, null));
+        assertFalse(LyricsBackgroundStyle.usesBlurMeshFallback(BackgroundMode.SOLID_COLOR, null, null));
     }
 
     @Test
@@ -271,70 +257,11 @@ public class LyricsBackgroundStyleTest {
     }
 
     @Test
-    public void thumbnailDownloadRejectsUnsafeIdsRedirectsAndOversizedHeaders() throws Exception {
-        assertTrue(DynamicBackgroundView.isValidVideoId("dQw4w9WgXcQ"));
-        assertFalse(DynamicBackgroundView.isValidVideoId(null));
-        assertFalse(DynamicBackgroundView.isValidVideoId("short"));
-        assertFalse(DynamicBackgroundView.isValidVideoId("../etc/pass"));
-        assertFalse(DynamicBackgroundView.isValidVideoId("dQw4w9WgXcQ?x=1"));
-        assertFalse(DynamicBackgroundView.isValidVideoId("dQw4w9WgXcQ#f"));
-
-        AtomicInteger openCount = new AtomicInteger();
-        AtomicBoolean followRedirectsObserved = new AtomicBoolean(true);
-        AtomicBoolean inputOpened = new AtomicBoolean(false);
-        AtomicInteger mockStatus = new AtomicInteger(HttpURLConnection.HTTP_MOVED_TEMP);
-        AtomicInteger mockLength = new AtomicInteger(1024);
-
-        Requester.setConnectionProvider(url -> new StubHttpURLConnection(url, mockStatus, mockLength,
-                followRedirectsObserved, inputOpened, openCount));
-        try {
-            assertNull(DynamicBackgroundView.downloadThumbnail("../evil1234", 48));
-            assertEquals(0, openCount.get());
-
-            assertNull(DynamicBackgroundView.downloadThumbnail("dQw4w9WgXcQ", 48));
-            assertEquals(1, openCount.get());
-            assertFalse(followRedirectsObserved.get());
-            assertFalse(inputOpened.get());
-
-            mockStatus.set(HttpURLConnection.HTTP_OK);
-            mockLength.set(10 * 1024 * 1024);
-            assertNull(DynamicBackgroundView.downloadThumbnail("dQw4w9WgXcQ", 48));
-            assertEquals(2, openCount.get());
-            assertFalse(inputOpened.get());
-        } finally {
-            Requester.setConnectionProvider(null);
-        }
-    }
-
-    @Test
-    public void photoImportValidationEnforcesSchemeMimeBoundsAndGeneration() throws IOException {
-        assertTrue(LyricsBackgroundStyle.isAllowedPhotoScheme("content"));
-        assertFalse(LyricsBackgroundStyle.isAllowedPhotoScheme("file"));
-        assertFalse(LyricsBackgroundStyle.isAllowedPhotoScheme("android.resource"));
-        assertFalse(LyricsBackgroundStyle.isAllowedPhotoScheme(null));
-
-        assertTrue(LyricsBackgroundStyle.isAllowedImageMimeType("image/jpeg"));
-        assertTrue(LyricsBackgroundStyle.isAllowedImageMimeType("IMAGE/WEBP"));
-        assertFalse(LyricsBackgroundStyle.isAllowedImageMimeType("image/svg+xml"));
-        assertFalse(LyricsBackgroundStyle.isAllowedImageMimeType("text/html"));
-        assertFalse(LyricsBackgroundStyle.isAllowedImageMimeType(null));
-
-        assertTrue(LyricsBackgroundStyle.isValidSourceDimensions(4000, 3000));
-        assertFalse(LyricsBackgroundStyle.isValidSourceDimensions(0, 100));
-        assertFalse(LyricsBackgroundStyle.isValidSourceDimensions(100000, 100));
-        assertEquals(8, LyricsBackgroundStyle.sampleSizeFor(16384, 1000, 2048));
-
-        byte[] exact = new byte[128];
-        assertEquals(128, LyricsBackgroundStyle.readBoundedBytes(
-                new ByteArrayInputStream(exact), 128).length);
-        assertNull(LyricsBackgroundStyle.readBoundedBytes(
-                new ByteArrayInputStream(new byte[129]), 128));
-
+    public void savedPhotoIsDetectedAndCleared() throws IOException {
         File bgDir = LyricsDirectories.directory(Utils.getContext(), LyricsDirectories.BACKGROUND);
         File savedPhoto = new File(bgDir, "custom_panel_bg.jpg");
         Files.write(savedPhoto.toPath(), new byte[]{1, 2, 3, 4});
         assertTrue(LyricsBackgroundStyle.hasSavedSurfacePhoto(Utils.getContext(), false, false));
-        assertNull(LyricsBackgroundStyle.decodeSampledFile(savedPhoto.getAbsolutePath(), 2048));
 
         LyricsBackgroundStyle.clearSurfacePhoto(Utils.getContext(), false);
         assertFalse(LyricsBackgroundStyle.hasSavedSurfacePhoto(Utils.getContext(), false, false));
@@ -359,57 +286,5 @@ public class LyricsBackgroundStyleTest {
         LyricsBackgroundStyle.resetPanelTextColor();
         assertFalse(LyricsBackgroundStyle.hasSavedFullscreenBackground(Utils.getContext()));
         assertFalse(LyricsBackgroundStyle.hasSavedFullscreenTextColor());
-    }
-
-    private static final class StubHttpURLConnection extends HttpURLConnection {
-        private final AtomicInteger status;
-        private final AtomicInteger contentLength;
-        private final AtomicBoolean followRedirectsObserved;
-        private final AtomicBoolean inputOpened;
-
-        StubHttpURLConnection(
-                URL url,
-                AtomicInteger status,
-                AtomicInteger contentLength,
-                AtomicBoolean followRedirectsObserved,
-                AtomicBoolean inputOpened,
-                AtomicInteger openCount) {
-            super(url);
-            this.status = status;
-            this.contentLength = contentLength;
-            this.followRedirectsObserved = followRedirectsObserved;
-            this.inputOpened = inputOpened;
-            openCount.incrementAndGet();
-        }
-
-        @Override
-        public int getResponseCode() {
-            followRedirectsObserved.set(getInstanceFollowRedirects());
-            return status.get();
-        }
-
-        @Override
-        public int getContentLength() {
-            return contentLength.get();
-        }
-
-        @Override
-        public InputStream getInputStream() {
-            inputOpened.set(true);
-            return new ByteArrayInputStream(new byte[0]);
-        }
-
-        @Override
-        public void disconnect() {
-        }
-
-        @Override
-        public boolean usingProxy() {
-            return false;
-        }
-
-        @Override
-        public void connect() {
-        }
     }
 }
