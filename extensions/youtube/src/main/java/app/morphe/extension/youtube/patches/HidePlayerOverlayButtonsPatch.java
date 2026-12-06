@@ -210,11 +210,35 @@ public final class HidePlayerOverlayButtonsPatch {
 
                 stylePillBackgrounds(rootView);
             }
+
+            if (SHADE_CENTER_CONTROL_BUTTONS_ENABLED) {
+                forEachImageViewRecursive(rootView, HidePlayerOverlayButtonsPatch::shadeCenterControlButton);
+            }
         } catch (Exception ex) {
             Logger.printException(() -> "styleControlButtonsBackground failure", ex);
         }
 
         return rootView;
+    }
+
+    private static final boolean SHADE_CENTER_CONTROL_BUTTONS_ENABLED =
+            Settings.SHADE_PLAYER_CENTER_CONTROL_BUTTONS.get()
+                    && !Settings.HIDE_PLAYER_CONTROL_BUTTONS_BACKGROUND.get();
+
+    /**
+     * The play, previous and next buttons declare the same circle as the buttons around the
+     * edges of the player, but it is drawn in a color that shows nothing over a light video.
+     * A dark circle is put underneath it, and the original is kept on top for its ripple.
+     */
+    private static void shadeCenterControlButton(ImageView imageView) {
+        GradientDrawable shade = new GradientDrawable();
+        shade.setShape(GradientDrawable.OVAL);
+        shade.setColor(Color.argb(CONTROL_BUTTONS_BACKGROUND_OPACITY * 255 / 100, 0, 0, 0));
+
+        Drawable original = imageView.getBackground();
+        imageView.setBackground(original == null
+                ? shade
+                : new LayerDrawable(new Drawable[]{shade, original}));
     }
 
     /**
