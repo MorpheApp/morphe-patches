@@ -1,6 +1,6 @@
 /*
  * Copyright 2026 Morphe.
- * https://github.com/MorpheApp/morphe-patches
+ * https://github.com/MorpheApp/morphe-patches/pull/5757
  *
  * See the included NOTICE file for GPLv3 Section 7 terms that apply to this code.
  *
@@ -40,7 +40,7 @@ public final class ThaiRomanizer {
     private static final String THAI_C = ThaiCharacterCluster.THAI_CONSONANTS;
     private static final Pattern CONSONANT = Pattern.compile("[" + THAI_C + "]");
 
-    // จน์|มณ์|ณฑ์|ทร์|ตร์|C์|C[vowel]์|silent signs, ported from royin._RE_NORMALIZE.
+    // Silent letters under a thanthakhat and the silent signs, ported from royin._RE_NORMALIZE.
     private static final Pattern NORMALIZE_RE = Pattern.compile(
             "จน์|มณ์|ณฑ์|ทร์|ตร์"
                     + "|[" + THAI_C + "]" + THANTHAKHAT
@@ -49,14 +49,14 @@ public final class ThaiRomanizer {
     );
 
     private static final Map<String, String[]> CONSONANTS = new HashMap<>();
-    private static final List<String[]> VOWELS = new ArrayList<>();
+    private static final List<Vowel> VOWELS = new ArrayList<>();
     private static final Set<String> CLUSTER_SECOND = new HashSet<>(List.of(RO_RUA, LO_LING, WO_WAEN));
 
     private ThaiRomanizer() {
     }
 
     static {
-        // พยัญชนะต้น / สะกด, ported from PyThaiNLP royin._CONSONANTS.
+        // Initial and final readings, ported from PyThaiNLP royin._CONSONANTS.
         put("ก", "k", "k"); put("ข", "kh", "k"); put("ฃ", "kh", "k"); put("ค", "kh", "k");
         put("ฅ", "kh", "k"); put("ฆ", "kh", "k"); put("ง", "ng", "ng"); put("จ", "ch", "t");
         put("ฉ", "ch", "t"); put("ช", "ch", "t"); put("ซ", "s", "t"); put("ฌ", "ch", "t");
@@ -70,7 +70,7 @@ public final class ThaiRomanizer {
         put("ส", "s", "t"); put("ห", "h", ""); put("ฬ", "l", "n"); put("อ", "", ""); put("ฮ", "h", "");
 
         // Ordered vowel table ported from PyThaiNLP royin._vowel_patterns.
-        // "*" -> ([consonants]); "#" -> ([คนพมห]); "$" -> ([กตทปศส]); backrefs \1 \2.
+        // "*" is any consonant, "#" and "$" the two consonant groups below; backrefs \1 \2.
         addVowel("เ*ียว", "\\1iao");
         addVowel("แ*็ว", "\\1aeo");
         addVowel("เ*ือย", "\\1ueai");
@@ -106,7 +106,7 @@ public final class ThaiRomanizer {
         addVowel("โ*", "\\1o");
         addVowel("แ*ะ", "\\1ae");
         addVowel("แ*", "\\1ae");
-        addVowel("เ*าะ", "\\1e"); // duplicate เ*าะ entry kept for parity
+        addVowel("เ*าะ", "\\1e"); // a duplicate of an earlier entry, kept as in royin
         addVowel("*าว", "\\1ao");
         addVowel("เ*า", "\\1ao");
         addVowel("เ*", "\\1e");
@@ -120,8 +120,8 @@ public final class ThaiRomanizer {
         addVowel("*า", "\\1a");
         addVowel("*ั", "\\1a");
         addVowel("*ะ", "\\1a");
-        addVowel("#ฤ", "\\1rue"); // # = [คนพมห]
-        addVowel("$ฤ", "\\1ri");   // $ = [กตทปศส]
+        addVowel("#ฤ", "\\1rue");
+        addVowel("$ฤ", "\\1ri");
     }
 
     private static void put(String thai, String initial, String fin) {
@@ -133,7 +133,8 @@ public final class ThaiRomanizer {
                 .replace("*", "([" + THAI_C + "])")
                 .replace("#", "([คนพมห])")
                 .replace("$", "([กตทปศส])");
-        VOWELS.add(new String[]{p, replacement.replace("\\1", "$1").replace("\\2", "$2")});
+        VOWELS.add(new Vowel(Pattern.compile(p),
+                replacement.replace("\\1", "$1").replace("\\2", "$2")));
     }
 
     /** {@return romanized line, syllables joined with a space; non-Thai text kept; unknown words passthrough} */
@@ -156,7 +157,7 @@ public final class ThaiRomanizer {
     /** RTGS reading of a single (already segmented) Thai word; unknown letters stay. */
     public static String romanizeWord(String word) {
         if (word == null || word.isEmpty()) return "";
-        if (word.equals(HO_HIP)) return ""; // a lone ห is silent
+        if (word.equals(HO_HIP)) return ""; // a lone ho hip is silent
         if (!CONSONANT.matcher(word).find() && !containsThaiVowel(word)) {
             return word; // pure non-Thai token passes through
         }
@@ -166,7 +167,7 @@ public final class ThaiRomanizer {
             String ch = w.substring(i, i + 1);
             if (CONSONANTS.containsKey(ch)) consonants.add(ch);
         }
-        // 2-character all-consonant word: insert implicit "o" in the middle (กร -> กอร).
+        // A two letter word of consonants only reads an implicit "o" between them.
         if (w.length() == 2 && consonants.size() == 2) {
             w = w.substring(0, 1) + "o" + w.substring(1);
         }
@@ -198,12 +199,8 @@ public final class ThaiRomanizer {
 
     private static String replaceVowels(String word) {
         String w = word;
-        for (String[] v : VOWELS) {
-            try {
-                w = Pattern.compile(v[0]).matcher(w).replaceAll(v[1]);
-            } catch (RuntimeException ex) {
-                // a pattern that does not apply to this word is simply skipped
-            }
+        for (Vowel vowel : VOWELS) {
+            w = vowel.pattern().matcher(w).replaceAll(vowel.replacement());
         }
         return w;
     }
@@ -228,7 +225,7 @@ public final class ThaiRomanizer {
                 continue;
             }
             if (mod.length() == 0 && ch.equals(HO_HIP) && consonants.length() != 1) {
-                j++; // skip leading ห (silent) unless it is the only consonant
+                j++; // skip a leading ho hip (silent) unless it is the only consonant
                 continue;
             }
             String[] ro = doubleRoRua(word, i);
@@ -253,13 +250,16 @@ public final class ThaiRomanizer {
         return mod.toString();
     }
 
-    /** รร at i: at word end -> ["a","n"]; elsewhere -> ["a"]. */
+    /** A double ro rua at i: "an" at the end of a word, otherwise "a". */
     private static String[] doubleRoRua(String word, int i) {
         if (word.startsWith(DOUBLE_RO_RUA, i)) {
             if (word.substring(i).equals(DOUBLE_RO_RUA)) return new String[]{"a", "n"};
             return new String[]{"a"};
         }
         return null;
+    }
+
+    private record Vowel(Pattern pattern, String replacement) {
     }
 
     private static final class InitialResult {
@@ -281,12 +281,12 @@ public final class ThaiRomanizer {
         String cons = j < consonants.length() ? consonants.substring(j, j + 1) : "";
         String[] conEntry = CONSONANTS.getOrDefault(cons, new String[]{"", ""});
         if (!hasConsonantRomanized) {
-            return new InitialResult(conEntry[0], false); // empty initial (e.g. อ) skipped
+            return new InitialResult(conEntry[0], false); // an empty initial (o ang) is skipped
         }
         boolean isClusterConsonant = CLUSTER_SECOND.contains(word.substring(i, i + 1));
         boolean isLastChar = i + 1 >= word.length();
         if (isClusterConsonant && !isLastChar) {
-            return new InitialResult(conEntry[0], false); // ร/ล/ว after first consonant is in the cluster
+            return new InitialResult(conEntry[0], false); // ro rua, lo ling or wo waen joins the cluster
         }
         if (!isClusterConsonant && !isLastChar) {
             String initial = conEntry[0];

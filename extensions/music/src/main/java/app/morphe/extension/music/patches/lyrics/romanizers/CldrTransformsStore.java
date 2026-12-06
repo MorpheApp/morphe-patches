@@ -83,7 +83,7 @@ public final class CldrTransformsStore {
     /**
      * BGN/PCGN alternatives for the scripts whose plain CLDR table spells academic symbols that
      * a lyric reader does not sound. Both are downloaded; the user's setting picks which is tried
-     * first (the other stays as the fallback). Keyed by the script name used in {@link #transliterate}.
+     * first (the other stays as the fallback). Keyed by the script name used in {@link CldrTransforms#transliterate}.
      */
     private static final String[][] BGN_VARIANTS = {
             {"greek", "Greek-Latin-BGN"},
@@ -243,7 +243,7 @@ public final class CldrTransformsStore {
                     throw new IOException("no " + entry + " in the CLDR archive");
                 }
                 writeTable(directory, transliteration[1], content);
-                // Raw CLDR for the contextual/`::`-chained engine; literal table kept as fallback.
+                // Raw CLDR for the contextual engine; the literal table stays the fallback.
                 writeRawRules(directory, transliteration[0], content);
                 writeRawRules(directory, transliteration[1], content);
                 CHANNEL.onBuilding(50 + done++ * 50 / TRANSLITERATIONS.length);
@@ -254,7 +254,7 @@ public final class CldrTransformsStore {
                 byte[] c = TarReader.entry(tarBytes, "package/transforms/" + variant[1] + ".txt");
                 if (c != null) writeRawRules(directory, variant[1], c);
             }
-            // Chained sub-transforms referenced by `::Name;` inside `X-Latin` (Indic/Thai), raw.
+            // Chained sub-transforms referenced by `::Name;` inside the Indic `X-Latin` transforms.
             for (String chained : CHAINED_TRANSFORMS) {
                 byte[] c = TarReader.entry(tarBytes, "package/transforms/" + chained + ".txt");
                 if (c != null) writeRawRules(directory, chained, c);
@@ -263,13 +263,12 @@ public final class CldrTransformsStore {
         CHANNEL.onBuilding(100);
     }
 
-    /** Sub-transforms a `X-Latin` references via `::Name;`, extracted raw for the engine. */
+    /** Sub-transforms an Indic {@code X-Latin} chains with {@code ::Name;}, kept raw for the engine. */
     private static final String[] CHAINED_TRANSFORMS = {
             "InterIndic-Latin",
             "Devanagari-InterIndic", "Bengali-InterIndic", "Gujarati-InterIndic",
             "Gurmukhi-InterIndic", "Kannada-InterIndic", "Malayalam-InterIndic",
             "Oriya-InterIndic", "Tamil-InterIndic", "Telugu-InterIndic",
-            "Thai-ThaiSemi", "Thai-ThaiLogical", "ThaiLogical-Latin", "Thai-ThaiLogical",
     };
 
     /** Writes a transform's raw CLDR text unchanged for {@link CldrTransliterator}. */

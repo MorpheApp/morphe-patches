@@ -38,8 +38,10 @@ import android.os.SystemClock;
 import android.text.Spannable;
 import android.text.SpannableString;
 import android.text.Spanned;
+import android.text.TextPaint;
 import android.text.method.LinkMovementMethod;
 import android.text.style.AlignmentSpan;
+import android.text.style.ClickableSpan;
 import android.text.style.ForegroundColorSpan;
 import android.util.SparseArray;
 import android.util.TypedValue;
@@ -77,6 +79,7 @@ import java.util.TreeSet;
 import java.util.concurrent.ExecutorService;
 import java.util.concurrent.Executors;
 import java.util.concurrent.atomic.AtomicInteger;
+import java.util.function.Consumer;
 import java.util.function.IntConsumer;
 
 import app.morphe.extension.music.patches.lyrics.LyricsAvailability;
@@ -331,8 +334,6 @@ public final class LyricsPanelView extends FrameLayout
     private final List<TextView> agentTags = new ArrayList<>();
 
     private boolean isDuetSong;
-    private int appliedDuetSideInset = -1;
-    private int appliedGeometryKey = Integer.MIN_VALUE;
 
     private final List<List<WordTiming>> lineWordSpans = new ArrayList<>();
     private final List<List<WordTiming>> lineReadingSpans = new ArrayList<>();
@@ -622,9 +623,9 @@ public final class LyricsPanelView extends FrameLayout
             if (bottom - top != oldBottom - oldTop) {
                 updateLinesContainerPadding();
             }
-            if (left != oldLeft || top != oldTop || right != oldRight || bottom != oldBottom) {
-                post(this::refreshRowGeometry);
-                post(this::invalidateLineWidths);
+            // Only the width reflows the lines; a height change alone keeps every line layout.
+            if (right - left != oldRight - oldLeft) {
+                post(this::relayoutAllLines);
             }
         });
         final Runnable refreshFooterPadding = () -> {
@@ -642,12 +643,6 @@ public final class LyricsPanelView extends FrameLayout
         };
         creditView.addOnLayoutChangeListener(footerContentLayoutListener);
         footerView.addOnLayoutChangeListener(footerContentLayoutListener);
-        linesContainer.addOnLayoutChangeListener((v, left, top, right, bottom, oldLeft, oldTop, oldRight, oldBottom) -> {
-            if (left != oldLeft || top != oldTop || right != oldRight || bottom != oldBottom) {
-                post(this::refreshRowGeometry);
-                post(this::invalidateLineWidths);
-            }
-        });
         scrollView.addView(linesContainer, new FrameLayout.LayoutParams(
                 LayoutParams.MATCH_PARENT,
                 LayoutParams.WRAP_CONTENT));
@@ -954,7 +949,7 @@ public final class LyricsPanelView extends FrameLayout
         if (h > 0) {
             updateLinesContainerPadding();
         }
-        if (w != oldw || h != oldh) {
+        if (w != oldw) {
             post(this::relayoutAllLines);
         }
         fullscreenController.onSizeChanged();
@@ -967,7 +962,7 @@ public final class LyricsPanelView extends FrameLayout
     /** Re-applies row geometry first, then re-lays-out lines, in one ordered pass. */
     private void relayoutAllLines() {
         if (linesContainer == null || linesContainer.getWidth() <= 0) {
-            return;  // don't touch geometry / rebuild layout on a zero-width transient
+            return;  // a zero width is a transient pass, applied again once laid out
         }
         refreshRowGeometry();
         invalidateLineWidths();
@@ -984,18 +979,13 @@ public final class LyricsPanelView extends FrameLayout
 
     private void refreshRowGeometry() {
         if (lineRows.isEmpty() || linesContainer == null || linesContainer.getWidth() <= 0) {
-            return;  // skip zero-width pass; don't clobber appliedGeometryKey
+            return;  // a zero width is a transient pass, applied again once laid out
         }
         final boolean centerMode = Settings.isAlignmentCenter();
         final boolean duet = isDuetSong && !centerMode;
         final int inset = duet ? currentDuetSideInset() : 0;
-        // The container width is part of the key so a split pane resize re-runs even when the
-        // duet inset is equal. We always re-apply row geometry below (not just when the key
-        // changes) so a resize/reparent can't leave stale padding or margins, and a line that
-        // should stay left/right aligned can't end up in an over-wide, effectively centered row.
-        final int geometryKey = linesContainer.getWidth() + (inset << 16) + (centerMode ? 1 : 0);
-        appliedGeometryKey = geometryKey;
-        appliedDuetSideInset = inset;
+        // Applied to every row each time, so a resize or reparent never leaves stale padding or
+        // margins and a left or right aligned line never ends up in an over-wide row.
         final Set<View> seenRows = Collections.newSetFromMap(new IdentityHashMap<View, Boolean>());
         for (int i = 0; i < lineRows.size() && i < lineViews.size() && i < agentTags.size(); i++) {
             final View rowView = lineRows.get(i);
@@ -1008,10 +998,8 @@ public final class LyricsPanelView extends FrameLayout
             final boolean lineCentered = lineView instanceof LyricsLineView llv2 && llv2.isCentered();
             final boolean centered = isCenteredForLayout(lineCentered, centerMode);
             applyDuetRowPadding(row, right, centered || !duet, inset);
-            // Rows must stay inside the lyrics container (the split pane's width), not be stretched
-            // out over the cover or the panel. Earlier the split-pane offset was applied as a
-            // negative margin, which left left/right-aligned lines landing in an over-wide,
-            // effectively centered row after a resize or reparent. Always clear stale margins.
+            // Rows stay inside the lyrics container (the split pane's width), never stretched
+            // over the cover or the panel.
             if (row.getLayoutParams() instanceof LinearLayout.LayoutParams lp
                     && (lp.leftMargin != 0 || lp.rightMargin != 0)) {
                 lp.leftMargin = 0;
@@ -1024,10 +1012,6 @@ public final class LyricsPanelView extends FrameLayout
                 agentTag.setLayoutParams(lp);
             }
         }
-        // P1 debug: capture full alignment/geometry per row after re-applying, to detect a
-        // left/right-aligned line becoming centered in an over-wide row after a resize.
-
-
     }
 
     private int currentDuetSideInset() {
@@ -2128,8 +2112,6 @@ public final class LyricsPanelView extends FrameLayout
         LineRowBuilder rows = new LineRowBuilder(newLyrics, contentInBuild, preserveHidePosition,
                 prevCount, prevViews, prevSpans, prevActiveSet, prevHighlighted);
         isDuetSong = rows.isDuetSong;
-        appliedDuetSideInset = -1;
-        appliedGeometryKey = Integer.MIN_VALUE;
         post(this::refreshRowGeometry);
         onlyModeState.setBuilt(rows.onlySnap);
         lastBuiltInPlaceSignature = (rows.onlySnap == OnlyModeState.Mode.NONE && !contentInBuild)
@@ -3142,7 +3124,7 @@ public final class LyricsPanelView extends FrameLayout
         }
 
         if (!lines.isEmpty()) {
-            creditView.setText(buildFooterSpannable(lines, this::openCreditLink));
+            creditView.setText(buildFooterSpannable(lines, this::openUrl));
             creditView.setVisibility(Settings.LYRICS_HIDE_INFO.get() ? GONE : VISIBLE);
         } else {
             creditView.setText("");
@@ -4141,12 +4123,8 @@ public final class LyricsPanelView extends FrameLayout
         openUrl(currentSourceUrl);
     }
 
-    /** Opens a URL carried by a credit line (e.g. the Unison submitter profile). */
-    private void openCreditLink(String url) {
-        openUrl(url);
-    }
-
-    private void openUrl(String url) {
+    /** Opens a URL, such as the source or one carried by a credit line. */
+    private void openUrl(@Nullable String url) {
         try {
             if (url == null || url.isEmpty()) {
                 return;
@@ -7671,7 +7649,7 @@ public final class LyricsPanelView extends FrameLayout
     }
 
     private static SpannableString buildFooterSpannable(List<String> lines,
-                                                        java.util.function.Consumer<String> onLinkClicked) {
+                                                        Consumer<String> onLinkClicked) {
         StringBuilder fullText = new StringBuilder();
         List<int[]> boldRanges = new ArrayList<>();
         List<int[]> linkRanges = new ArrayList<>();
@@ -7710,14 +7688,14 @@ public final class LyricsPanelView extends FrameLayout
         for (int i = 0; i < linkRanges.size(); i++) {
             final int[] range = linkRanges.get(i);
             final String url = linkUrls.get(i);
-            spannable.setSpan(new android.text.style.ClickableSpan() {
+            spannable.setSpan(new ClickableSpan() {
                 @Override
-                public void onClick(android.view.View widget) {
+                public void onClick(View widget) {
                     onLinkClicked.accept(url);
                 }
 
                 @Override
-                public void updateDrawState(android.text.TextPaint ds) {
+                public void updateDrawState(TextPaint ds) {
                     ds.setUnderlineText(false);
                 }
             }, range[0], range[1], Spanned.SPAN_EXCLUSIVE_EXCLUSIVE);

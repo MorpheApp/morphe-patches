@@ -1061,8 +1061,8 @@ public final class LyricsCache {
             } else if (line.startsWith(HEADER_FETCHED)) {
                 try {
                     fetchedAt = Long.parseLong(line.substring(HEADER_FETCHED.length()).trim());
-                } catch (NumberFormatException ignored) {
-                    // An unreadable timestamp means the entry predates TTL bookkeeping.
+                } catch (NumberFormatException ex) {
+                    Logger.printDebug(() -> "Unreadable fetch time in lyrics cache: " + line, ex);
                 }
             } else if (line.startsWith(HEADER_SYNCED)) {
                 synced = Boolean.parseBoolean(line.substring(HEADER_SYNCED.length()));

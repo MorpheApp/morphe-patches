@@ -245,9 +245,12 @@ public final class SpicyLyricsProvider implements LyricsProvider {
         return names.isEmpty() ? null : names;
     }
 
-    /** Turns one syllable into a word; consecutive syllables marked as a word are joined. */
+    /**
+     * Adds one syllable as a word. Syllables of one word are kept apart, like the spans of a
+     * TTML word, and a space follows the last syllable of each word.
+     */
     private static void appendSyllable(List<Word> words, StringBuilder text, JSONObject syllable,
-                                       boolean joinsNext) {
+                                       boolean endsWord) {
         final String syllableText = syllable.optString("Text", "");
         if (syllableText.isEmpty()) {
             return;
@@ -255,17 +258,12 @@ public final class SpicyLyricsProvider implements LyricsProvider {
         final long start = Math.round(syllable.optDouble("StartTime", -1) * 1000);
         final long end = Math.round(syllable.optDouble("EndTime", -1) * 1000);
         final String romaji = LyricsRequests.optString(syllable, "TransliteratedText");
-        if (!words.isEmpty() && words.get(words.size() - 1).endsWithSpace()) {
-            final Word previous = words.remove(words.size() - 1);
-            words.add(new Word(previous.startMs(), previous.endMs(),
-                    previous.text() + syllableText,
-                    previous.romaji() == null ? romaji : previous.romaji() + (romaji == null ? "" : romaji),
-                    joinsNext, previous.ruby()));
-        } else {
-            words.add(new Word(start, end < start ? LyricsLine.NO_TIME : end,
-                    syllableText, romaji, joinsNext));
-        }
+        words.add(new Word(start, end < start ? LyricsLine.NO_TIME : end,
+                syllableText, romaji, endsWord));
         text.append(syllableText);
+        if (endsWord && !Character.isWhitespace(syllableText.charAt(syllableText.length() - 1))) {
+            text.append(' ');
+        }
     }
 
     @Nullable
@@ -283,9 +281,9 @@ public final class SpicyLyricsProvider implements LyricsProvider {
                     continue;
                 }
                 // IsPartOfWord means the next syllable continues this word.
-                final boolean joinsNext = syllable.optBoolean("IsPartOfWord", false)
+                final boolean endsWord = !syllable.optBoolean("IsPartOfWord", false)
                         && i + 1 < syllables.length();
-                appendSyllable(words, text, syllable, joinsNext);
+                appendSyllable(words, text, syllable, endsWord);
             }
         }
         if (words.isEmpty()) {
@@ -310,7 +308,7 @@ public final class SpicyLyricsProvider implements LyricsProvider {
         if (end < 0) {
             end = words.get(words.size() - 1).endMs();
         }
-        return new LyricsLine(start, end, text.toString(), words, null, false, background, null);
+        return new LyricsLine(start, end, text.toString().trim(), words, null, false, background, null);
     }
 
     /** Parses the official {@code Body.Content} array into lines with word timing. */
@@ -541,7 +539,7 @@ public final class SpicyLyricsProvider implements LyricsProvider {
         if (trackId == 0) {
             return null;
         }
-        Lyrics lyrics = fetchLyrics(trackId, Settings.SPICYLIRICS_KEY.get());
+        Lyrics lyrics = fetchLyrics(trackId, Settings.SPICY_LYRICS_KEY.get());
         if (lyrics == null) {
             return null;
         }
@@ -556,7 +554,7 @@ public final class SpicyLyricsProvider implements LyricsProvider {
     public List<Lyrics.ScoredLyrics> fetchCandidates(TrackInfo track) {
         List<JSONObject> candidates = searchItunesCandidates(track);
         List<Lyrics.ScoredLyrics> scored = new ArrayList<>();
-        final String key = Settings.SPICYLIRICS_KEY.get();
+        final String key = Settings.SPICY_LYRICS_KEY.get();
         for (JSONObject item : candidates) {
             if (scored.size() >= LyricsRequests.MAX_CANDIDATES) {
                 break;

@@ -16,6 +16,10 @@ import java.util.Map;
 
 public class CldrTransliteratorTest {
 
+    private static final char COMBINING_ACUTE = 0x0301;
+    private static final char THAI_MAI_EK = 0x0E48;
+    private static final char PRIVATE_USE = 0xE001;
+
     @Test
     public void literalRulesApply() {
         CldrTransliterator t = CldrTransliterator.parse("a→b\nc→d\n");
@@ -91,13 +95,13 @@ public class CldrTransliteratorTest {
 
     @Test
     public void nfdNormalizeStage() {
-        CldrTransliterator t = CldrTransliterator.parse("::NFD;\u0301→;\n");
+        CldrTransliterator t = CldrTransliterator.parse("::NFD;" + COMBINING_ACUTE + "→;\n");
         assertEquals("a", t.apply("á"));
     }
 
     @Test
     public void thaiToneMarkRemoved() {
-        CldrTransliterator t = CldrTransliterator.parse("\u0E48→;");
+        CldrTransliterator t = CldrTransliterator.parse(THAI_MAI_EK + "→;");
         assertEquals("ท", t.apply("ท่"));
     }
 
@@ -130,11 +134,19 @@ public class CldrTransliteratorTest {
 
     @Test
     public void unmatchedContextBracesDoNotSwallowLaterRules() {
-        // Real CLDR writes context braces asymmetrically (`$wordBoundary{ντ → d`, `Θ} $lower → Th`).
+        // Real CLDR writes context braces asymmetrically (`$wordBoundary{X -> d`, `X} $lower -> Th`).
         // Tracking brace depth would swallow every rule after one such line into a single segment.
         CldrTransliterator t = CldrTransliterator.parse(
                 "$wordBoundary{ab → X\nab → Y\n} cd → Z\ncd → W\n");
         assertEquals("YW", t.apply("abcd"));
+    }
+
+    @Test
+    public void variableRightContextIsNotAnEndAnchor() {
+        CldrTransliterator t = CldrTransliterator.parse(
+                "$lower = [a-z];\nX } $lower → Th;\nX → TH;\n");
+        assertEquals("Tha", t.apply("Xa"));
+        assertEquals("TH", t.apply("X"));
     }
 
     @Test
@@ -163,8 +175,8 @@ public class CldrTransliteratorTest {
 
     @Test
     public void puaPassesThroughChainedStages() {
-        CldrTransliterator first = CldrTransliterator.parse("a→\uE001\n");
-        CldrTransliterator second = CldrTransliterator.parse("\uE001→x\n");
+        CldrTransliterator first = CldrTransliterator.parse("a→" + PRIVATE_USE + "\n");
+        CldrTransliterator second = CldrTransliterator.parse(PRIVATE_USE + "→x\n");
         Map<String, CldrTransliterator> registry = new HashMap<>();
         registry.put("First", first);
         registry.put("Second", second);

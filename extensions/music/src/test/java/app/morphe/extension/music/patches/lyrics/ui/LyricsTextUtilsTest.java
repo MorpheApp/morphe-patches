@@ -1,6 +1,6 @@
 /*
  * Copyright 2026 Morphe.
- * https://github.com/MorpheApp/morphe-patches
+ * https://github.com/MorpheApp/morphe-patches/pull/5757
  *
  * See the included NOTICE file for GPLv3 Section 7 terms that apply to this code.
  */
@@ -26,7 +26,7 @@ public class LyricsTextUtilsTest {
         // True joining scripts and non-Thai combining marks must still be excluded from expansion.
         Assert.assertTrue(LyricsTextUtils.containsJoiningScript("مرحبا"));
         Assert.assertTrue(LyricsTextUtils.containsJoiningScript("हिन्दी"));
-        Assert.assertTrue(LyricsTextUtils.containsJoiningScript("e\u0301"));
+        Assert.assertTrue(LyricsTextUtils.containsJoiningScript("e" + (char) 0x0301));
     }
 
     @Test

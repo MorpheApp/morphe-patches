@@ -51,6 +51,7 @@ import app.morphe.extension.music.patches.lyrics.model.TrackInfo;
 import app.morphe.extension.music.patches.lyrics.romanizers.ScriptDetector;
 import app.morphe.extension.music.settings.Settings;
 import app.morphe.extension.shared.ResourceUtils;
+import app.morphe.extension.shared.settings.BaseSettings;
 import app.morphe.extension.shared.Utils;
 
 /**
@@ -110,13 +111,10 @@ final class LyricsShareCardRenderer {
         String resolve(String key, Locale locale);
     }
 
-    private static volatile StringResolver stringResolver =
-            (key, locale) -> ResourceUtils.getStringByLocale(key, locale);
+    private static volatile StringResolver stringResolver = ResourceUtils::getStringByLocale;
 
     static void setStringResolverForTests(@Nullable StringResolver resolver) {
-        stringResolver = resolver == null
-                ? (key, locale) -> ResourceUtils.getStringByLocale(key, locale)
-                : resolver;
+        stringResolver = resolver == null ? ResourceUtils::getStringByLocale : resolver;
     }
 
     /**
@@ -125,22 +123,14 @@ final class LyricsShareCardRenderer {
      * weekday/date/time and the literary time-of-day label consistent with the translated lyrics.
      */
     static Locale shareCardLocale() {
-        String target = Settings.LYRICS_TRANSLATION_LANGUAGE.get();
-        if (target != null && !target.isEmpty()
-                && !"DEFAULT".equalsIgnoreCase(target) && !"NONE".equalsIgnoreCase(target)) {
-            try {
-                Locale explicit = Locale.forLanguageTag(target);
-                if (explicit != null && !explicit.getLanguage().isEmpty()) {
-                    return explicit;
-                }
-            } catch (RuntimeException ignored) {
+        final String target = Settings.LYRICS_TRANSLATION_LANGUAGE.get();
+        if (!"DEFAULT".equalsIgnoreCase(target) && !"NONE".equalsIgnoreCase(target)) {
+            final Locale explicit = Locale.forLanguageTag(target);
+            if (!explicit.getLanguage().isEmpty()) {
+                return explicit;
             }
         }
-        try {
-            return app.morphe.extension.shared.settings.BaseSettings.MORPHE_LANGUAGE.get().getLocale();
-        } catch (RuntimeException ignored) {
-            return Locale.getDefault();
-        }
+        return BaseSettings.MORPHE_LANGUAGE.get().getLocale();
     }
 
 

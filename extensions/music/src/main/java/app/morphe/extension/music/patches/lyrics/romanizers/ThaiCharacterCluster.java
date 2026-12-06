@@ -1,6 +1,6 @@
 /*
  * Copyright 2026 Morphe.
- * https://github.com/MorpheApp/morphe-patches
+ * https://github.com/MorpheApp/morphe-patches/pull/5757
  *
  * See the included NOTICE file for GPLv3 Section 7 terms that apply to this code.
  *
@@ -110,7 +110,7 @@ public final class ThaiCharacterCluster {
 
         String c = "[ก-ฮ]";
         String t = "[่-๋]?";
-        String d = "ูุ"; // DSara lower vowel (PyThaiNLP: "อูอุ".replace("อ",""))
+        String d = "ูุ"; // the lower vowels sara u and sara uu
         String kTail = "(cc?[d|ิ]?[์])?"
                 .replace("c", c).replace("d", d);
 

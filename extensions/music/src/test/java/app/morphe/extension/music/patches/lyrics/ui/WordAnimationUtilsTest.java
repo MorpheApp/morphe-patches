@@ -13,8 +13,10 @@ import org.junit.Test;
 
 import java.util.ArrayList;
 import java.util.List;
+import java.util.Set;
 
 import app.morphe.extension.music.patches.lyrics.LyricsTestEnv;
+import app.morphe.extension.music.patches.lyrics.romanizers.ThaiCharacterCluster;
 import app.morphe.extension.music.patches.lyrics.ui.WordAnimationUtils.AlignedSyllable;
 import app.morphe.extension.music.patches.lyrics.ui.WordAnimationUtils.MergedRomanCluster;
 import app.morphe.extension.music.patches.lyrics.ui.WordAnimationUtils.MergedRuby;
@@ -36,8 +38,7 @@ public class WordAnimationUtilsTest {
         // Thai has no spaces, so the wrap finder must accept a TCC boundary as a legal line break;
         // otherwise no break is inserted and the expanded romaji runs off the right edge.
         String text = "สวัสดีภาษาไทย";
-        java.util.Set<Integer> ends = app.morphe.extension.music.patches.lyrics.romanizers.ThaiCharacterCluster
-                .endPositions(text);
+        Set<Integer> ends = ThaiCharacterCluster.endPositions(text);
         Integer brk = WordAnimationUtils.findSafeBreakOffsetOrNull(text, 4, 0);
         Assert.assertNotNull(brk);
         Assert.assertTrue(brk > 0);
@@ -48,8 +49,7 @@ public class WordAnimationUtilsTest {
     @Test
     public void thaiBreakWalksBackToPreviousClusterBoundary() {
         String text = "กรุงเทพมหานคร";
-        java.util.Set<Integer> ends = app.morphe.extension.music.patches.lyrics.romanizers.ThaiCharacterCluster
-                .endPositions(text);
+        Set<Integer> ends = ThaiCharacterCluster.endPositions(text);
         Integer brk = WordAnimationUtils.findSafeBreakOffsetOrNull(text, 3, 0);
         Assert.assertNotNull(brk);
         Assert.assertTrue(brk > 0);

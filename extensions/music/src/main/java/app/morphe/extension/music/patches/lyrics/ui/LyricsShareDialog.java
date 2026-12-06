@@ -222,11 +222,13 @@ final class LyricsShareDialog {
         LinearLayout root = new LinearLayout(context);
         root.setOrientation(LinearLayout.VERTICAL);
 
+        // Top studio header (>= 48dp accessible back button + high-contrast title)
         LinearLayout topBar = LyricsSheetChrome.createTopBar(context,
                 str("morphe_music_lyrics_share_preview_title"), dialog::dismiss);
         root.addView(topBar, new LinearLayout.LayoutParams(
                 LinearLayout.LayoutParams.MATCH_PARENT, LinearLayout.LayoutParams.WRAP_CONTENT));
 
+        // Center preview stage with explicit loading state overlay
         FrameLayout previewContainer = new FrameLayout(context);
         previewContainer.setPadding(Dim.dp12, Dim.dp4, Dim.dp12, Dim.dp12);
 
@@ -274,6 +276,7 @@ final class LyricsShareDialog {
         root.addView(previewContainer, new LinearLayout.LayoutParams(
                 LinearLayout.LayoutParams.MATCH_PARENT, previewHeight));
 
+        // Grounded matte bottom control sheet (solid dark surface with crisp hairline divider)
         LinearLayout bottomDock = new LinearLayout(context);
         bottomDock.setOrientation(LinearLayout.VERTICAL);
         bottomDock.setPadding(Dim.dp16, Dim.dp(14), Dim.dp16, Dim.dp(18));
@@ -311,6 +314,7 @@ final class LyricsShareDialog {
             cardModeTrack.addView(storyModeTab, segmentTabParams());
         }
 
+        // 1. Unified segmented background-mode control (Blur | Cover | Color | Photo)
         LinearLayout modeSegmentTrack = new LinearLayout(context);
         modeSegmentTrack.setOrientation(LinearLayout.HORIZONTAL);
         modeSegmentTrack.setGravity(Gravity.CENTER_VERTICAL);
@@ -325,6 +329,7 @@ final class LyricsShareDialog {
         segTrackParams.bottomMargin = Dim.dp10;
         bottomDock.addView(modeSegmentTrack, segTrackParams);
 
+        // 2. Flat color swatches strip (48dp touch targets; visible only when Color mode active)
         HorizontalScrollView swatchScroll = new HorizontalScrollView(context);
         swatchScroll.setHorizontalScrollBarEnabled(false);
         swatchScroll.setVisibility(View.GONE);
@@ -336,6 +341,7 @@ final class LyricsShareDialog {
         bottomDock.addView(swatchScroll, new LinearLayout.LayoutParams(
                 LinearLayout.LayoutParams.MATCH_PARENT, LinearLayout.LayoutParams.WRAP_CONTENT));
 
+        // 3. Structured options strip: content toggles (BG vocals, Romaji, Translate) | YT Music logo
         HorizontalScrollView optionsScroll = new HorizontalScrollView(context);
         optionsScroll.setHorizontalScrollBarEnabled(false);
         optionsScroll.setFillViewport(true);
@@ -350,6 +356,7 @@ final class LyricsShareDialog {
         optionsParams.bottomMargin = Dim.dp(14);
         bottomDock.addView(optionsScroll, optionsParams);
 
+        // 4. Primary & secondary CTA row (rectangular-rounded secondary Copy text + focal pill Share card)
         LinearLayout actionRow = new LinearLayout(context);
         actionRow.setOrientation(LinearLayout.HORIZONTAL);
         actionRow.setGravity(Gravity.CENTER_VERTICAL);
@@ -458,6 +465,7 @@ final class LyricsShareDialog {
         final Runnable showTextColorPicker = () -> showTextColorDialog(context,
                 Settings.LYRICS_TEXT_COLOR_SLOT.get(), readTextColor(), refreshTextColor);
 
+        // 48dp accessible swatch targets wrapping 32dp color discs
         final List<FrameLayout> swatchTargets = new ArrayList<>();
         final List<View> swatchDiscs = new ArrayList<>();
         final FrameLayout customColorTarget = new FrameLayout(context);
@@ -539,6 +547,7 @@ final class LyricsShareDialog {
         });
         swatchRow.addView(customColorTarget, new LinearLayout.LayoutParams(touchPx, touchPx));
 
+        // Segmented mode tabs
         TextView blurTab = createSegmentTab(context, str("morphe_music_lyrics_share_bg_blur"));
         TextView coverTab = hasArtworkCover
                 ? createSegmentTab(context, str("morphe_music_lyrics_share_bg_cover"))

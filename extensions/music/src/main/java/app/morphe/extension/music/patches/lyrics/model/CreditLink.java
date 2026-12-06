@@ -12,7 +12,9 @@ import androidx.annotation.Nullable;
 /** Carries a hidden link alongside a credit line, opened when that line is tapped. */
 public final class CreditLink {
 
-    private static final String MARKER = "\u200B\u200B";
+    private static final char ZERO_WIDTH_SPACE = 0x200B;
+    /** Two zero width spaces, which lyrics text never holds, separate the text and the URL. */
+    private static final String MARKER = "" + ZERO_WIDTH_SPACE + ZERO_WIDTH_SPACE;
 
     private CreditLink() {
     }
@@ -23,6 +25,7 @@ public final class CreditLink {
     }
 
     /** The visible text, with the marker and hidden URL removed. */
+    @Nullable
     public static String strip(@Nullable String line) {
         if (line == null) {
             return null;
