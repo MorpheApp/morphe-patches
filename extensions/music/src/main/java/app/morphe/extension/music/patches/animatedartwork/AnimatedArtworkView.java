@@ -18,12 +18,9 @@ import android.graphics.Color;
 import android.graphics.LinearGradient;
 import android.graphics.Matrix;
 import android.graphics.Paint;
-import android.graphics.PixelFormat;
-import android.graphics.Rect;
 import android.graphics.Shader;
 import android.graphics.SurfaceTexture;
 import android.media.MediaPlayer;
-import android.graphics.drawable.Drawable;
 import android.view.Surface;
 import android.view.TextureView;
 import android.view.View;
@@ -63,51 +60,35 @@ final class AnimatedArtworkView extends TextureView
     private static final int IMAGE_ALPHA_TRANSPARENT = 0;
     private static final int IMAGE_ALPHA_OPAQUE = 255;
 
-    /**
-     * Darkens only the top and bottom edges of a Canvas so white player controls remain legible
-     * over bright frames. The controls are drawn above this TextureView and stay undimmed.
-     */
-    private static final class PlayerBackgroundScrimDrawable extends Drawable {
+    /** Drawn as a sibling overlay because TextureView does not support foreground drawables. */
+    private static final class PlayerBackgroundScrimView extends View {
         private final Paint paint = new Paint(Paint.ANTI_ALIAS_FLAG);
-        private final LinearGradient gradient = new LinearGradient(0, 0, 0, 1,
-                new int[]{
-                        0x55000000, 0x36000000, Color.TRANSPARENT, Color.TRANSPARENT,
-                        0x2A000000, 0x4D000000, 0x66000000
-                },
-                new float[]{0f, 0.06f, 0.20f, 0.48f, 0.58f, 0.76f, 1f},
-                Shader.TileMode.CLAMP);
 
-        PlayerBackgroundScrimDrawable() {
-            paint.setShader(gradient);
+        PlayerBackgroundScrimView(View anchor) {
+            super(anchor.getContext());
+            setWillNotDraw(false);
+            setLayerType(View.LAYER_TYPE_SOFTWARE, null);
+            setImportantForAccessibility(IMPORTANT_FOR_ACCESSIBILITY_NO);
+            setClickable(false);
+            setFocusable(false);
         }
 
         @Override
-        public void draw(Canvas canvas) {
-            Rect bounds = getBounds();
-            if (bounds.isEmpty()) return;
-
-            canvas.save();
-            canvas.translate(bounds.left, bounds.top);
-            canvas.scale(bounds.width(), bounds.height());
-            canvas.drawRect(0, 0, 1, 1, paint);
-            canvas.restore();
+        protected void onSizeChanged(int width, int height, int oldWidth, int oldHeight) {
+            super.onSizeChanged(width, height, oldWidth, oldHeight);
+            if (width <= 0 || height <= 0) return;
+            paint.setShader(new LinearGradient(0, 0, 0, height,
+                    new int[]{
+                            0x55000000, 0x36000000, Color.TRANSPARENT, Color.TRANSPARENT,
+                            0x2A000000, 0x4D000000, 0x66000000
+                    },
+                    new float[]{0f, 0.06f, 0.20f, 0.48f, 0.58f, 0.76f, 1f},
+                    Shader.TileMode.CLAMP));
         }
 
         @Override
-        public void setAlpha(int alpha) {
-            paint.setAlpha(alpha);
-            invalidateSelf();
-        }
-
-        @Override
-        public void setColorFilter(@Nullable android.graphics.ColorFilter colorFilter) {
-            paint.setColorFilter(colorFilter);
-            invalidateSelf();
-        }
-
-        @Override
-        public int getOpacity() {
-            return PixelFormat.TRANSLUCENT;
+        protected void onDraw(Canvas canvas) {
+            canvas.drawRect(0, 0, getWidth(), getHeight(), paint);
         }
     }
 
@@ -121,6 +102,8 @@ final class AnimatedArtworkView extends TextureView
      * If the video is shown over the whole player page instead of over the player artwork.
      */
     private final boolean playerBackground;
+    @Nullable
+    private PlayerBackgroundScrimView playerBackgroundScrim;
 
     // Player background only.
     @Nullable
@@ -165,6 +148,13 @@ final class AnimatedArtworkView extends TextureView
         ViewGroup parent = (ViewGroup) thumbnail.getParent();
         parent.addView(view, parent.indexOfChild(thumbnail) + 1,
                 new ViewGroup.LayoutParams(thumbnail.getLayoutParams()));
+        if (playerBackground) {
+            PlayerBackgroundScrimView scrim = new PlayerBackgroundScrimView(view);
+            view.playerBackgroundScrim = scrim;
+            scrim.setVisibility(View.INVISIBLE);
+            parent.addView(scrim, parent.indexOfChild(view) + 1,
+                    new ViewGroup.LayoutParams(thumbnail.getLayoutParams()));
+        }
         return view;
     }
 
@@ -176,9 +166,6 @@ final class AnimatedArtworkView extends TextureView
 
         // The background video is fit into the player page, so the page shows next to it.
         setOpaque(!playerBackground);
-        if (playerBackground) {
-            setForeground(new PlayerBackgroundScrimDrawable());
-        }
         setAlpha(0);
         setImportantForAccessibility(IMPORTANT_FOR_ACCESSIBILITY_NO);
         setSurfaceTextureListener(this);
@@ -193,6 +180,10 @@ final class AnimatedArtworkView extends TextureView
     }
 
     void remove() {
+        PlayerBackgroundScrimView scrim = playerBackgroundScrim;
+        if (scrim != null && scrim.getParent() instanceof ViewGroup parent) {
+            parent.removeView(scrim);
+        }
         if (getParent() instanceof ViewGroup parent) {
             parent.removeView(this);
         }
@@ -259,11 +250,31 @@ final class AnimatedArtworkView extends TextureView
                 setParentClipping(!shown);
                 // Keep the player artwork until the first frame, then show only the video.
                 setThumbnailImageAlpha(shown && rendering ? IMAGE_ALPHA_TRANSPARENT : IMAGE_ALPHA_OPAQUE);
+                updateScrimBounds(shown && rendering, alpha);
             }
         } catch (Exception ex) {
             Logger.printException(() -> "onPreDraw failure", ex);
         }
         return true;
+    }
+
+    /** Keeps the transparent edge-darkening layer aligned with the Canvas video. */
+    private void updateScrimBounds(boolean shown, float alpha) {
+        PlayerBackgroundScrimView scrim = playerBackgroundScrim;
+        if (scrim == null) return;
+
+        ViewGroup.LayoutParams params = scrim.getLayoutParams();
+        ViewGroup.LayoutParams artworkParams = getLayoutParams();
+        if (params.width != artworkParams.width || params.height != artworkParams.height) {
+            params.width = artworkParams.width;
+            params.height = artworkParams.height;
+            scrim.setLayoutParams(params);
+        }
+        if (scrim.getTranslationX() != getTranslationX()) scrim.setTranslationX(getTranslationX());
+        if (scrim.getTranslationY() != getTranslationY()) scrim.setTranslationY(getTranslationY());
+        if (scrim.getAlpha() != alpha) scrim.setAlpha(alpha);
+        int visibility = shown ? VISIBLE : INVISIBLE;
+        if (scrim.getVisibility() != visibility) scrim.setVisibility(visibility);
     }
 
     /**
