@@ -35,11 +35,15 @@ final class JamPanel {
         return s == null ? "Idle" : s.optString("role", "Idle");
     }
 
+    static boolean internetGuest(String role) {
+        return "Internet listener".equals(role);
+    }
+
     static String title(JSONObject view) {
         String r = role(view);
         return "Host".equals(r)
             ? str("morphe_music_jam_your_jam")
-            : "Participant".equals(r)
+            : ("Participant".equals(r) || internetGuest(r))
               ? str("morphe_music_jam_listening_together")
               : "Joining".equals(r)
                 ? str("morphe_music_jam_joining_jam")
@@ -50,6 +54,7 @@ final class JamPanel {
         JSONObject s = view.optJSONObject("session");
         String r = role(view);
         if ("Joining".equals(r)) return str("morphe_music_jam_finding_host");
+        if (internetGuest(r)) return s.optString("membership", s.optString("message"));
         if (JamUI.pending > 0) return str("morphe_music_jam_updating");
         if ("Host".equals(r)) {
             assert s != null;
@@ -199,10 +204,10 @@ final class JamPanel {
                     !busy,
                     () -> JamUI.edit(activity, JamUI.command("END"))
                 );
-            } else if ("Participant".equals(role) || "Joining".equals(role)) {
+            } else if (internetGuest(role) || "Participant".equals(role) || "Joining".equals(role)) {
                 TextView help = new TextView(activity);
                 help.setText(
-                    "Participant".equals(role)
+                    internetGuest(role) ? status(v) : "Participant".equals(role)
                         ? str("morphe_music_jam_participant_help")
                         : str("morphe_music_jam_joining_help")
                 );

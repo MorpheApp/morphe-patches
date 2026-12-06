@@ -124,8 +124,34 @@ public final class JamPlayback {
             Object map,
             byte[] bytes
     ) {
+        if (!JamUI.enabled()) return false;
         capture(owner);
         String video = QueueCommand.watchVideo(bytes);
+        JSONObject session = JamUI.latest.optJSONObject("session");
+        boolean guestSelection = session != null && "Internet listener".equals(session.optString("role"))
+                && session.optBoolean("sessionPlayback");
+        boolean hostSong = video != null && session != null && "Host".equals(session.optString("role"))
+                && session.optBoolean("sessionHostPlayback");
+        if (guestSelection || hostSong) {
+            String playlist = video == null ? QueueCommand.watchPlaylist(bytes) : null;
+            if (playlist == null && video == null) return false;
+            Utils.runOnMainThread(() -> {
+                Activity activity = JamUI.activity(null);
+                if (activity == null) {
+                    JamUI.unsupported();
+                    return;
+                }
+                try {
+                    JSONObject command = video == null
+                            ? JamUI.command("PLAY_COLLECTION").put("playlistId", playlist)
+                            : JamUI.command("PLAY_SONG").put("videoId", video);
+                    JamUI.edit(activity, command);
+                } catch (Exception error) {
+                    Logger.printException(() -> "Could not send Jam playback selection", error);
+                }
+            });
+            return true;
+        }
         if (!participant()) return false;
         if (video == null) {
             if (QueueCommand.isPlayback(bytes)) {
@@ -263,11 +289,15 @@ public final class JamPlayback {
     }
 
     private static void local(String video) {
+        dispatchLocal(QueueCommand.watch(video));
+    }
+
+    static void dispatchLocal(byte[] command) {
         Router r = hostRouter();
         if (r == null) throw new IllegalStateException(
                 str("morphe_music_jam_open_song_first")
         );
-        r.patch_jamWatch(QueueCommand.watch(video));
+        r.patch_jamWatch(command);
     }
 
     private static void choices(
