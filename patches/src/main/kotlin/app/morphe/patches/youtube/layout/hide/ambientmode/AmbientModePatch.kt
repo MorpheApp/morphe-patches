@@ -31,10 +31,9 @@ import app.morphe.patches.shared.misc.settings.preference.PreferenceScreenPrefer
 import app.morphe.patches.shared.misc.settings.preference.SwitchPreference
 import app.morphe.patches.youtube.layout.sponsorblock.ControlsOverlayFingerprint
 import app.morphe.patches.youtube.layout.theme.MainActivityOnCreateFingerprint
-import app.morphe.patches.youtube.layout.theme.themeColorLeadingPreferences
 import app.morphe.patches.youtube.misc.extension.sharedExtensionPatch
-import app.morphe.patches.youtube.misc.navigation.addBrowseFragmentHook
-import app.morphe.patches.youtube.misc.navigation.addBrowseIdHook
+import app.morphe.patches.youtube.misc.navigation.EXTENSION_BROWSE_PAGE_INTERFACE
+import app.morphe.patches.youtube.misc.navigation.addBrowsePageHook
 import app.morphe.patches.youtube.misc.navigation.addBrowseViewHook
 import app.morphe.patches.youtube.misc.navigation.addSearchResultsHook
 import app.morphe.patches.youtube.misc.navigation.browseIdHookPatch
@@ -146,6 +145,7 @@ val ambientModePatch = patch(
                         selectable = true
                     ),
                     SwitchPreference("morphe_shorts_ambient_mode", summary = true),
+                    SwitchPreference("morphe_interface_ambient_colors", summary = true),
                     SwitchPreference("morphe_bypass_ambient_mode_restrictions", summary = true),
                     SwitchPreference("morphe_disable_ambient_mode"),
                     SwitchPreference("morphe_disable_fullscreen_ambient_mode"),
@@ -206,17 +206,13 @@ val ambientModePatch = patch(
         )
 
         //
-        // Ambient colors of the home page and of channel pages.
+        // Interface ambient colors (home feeds and channel pages).
         //
-        // The setting of the glow of the pages is a part of the look of the whole app, so it is
-        // shown with the theme colors.
-        themeColorLeadingPreferences.add(SwitchPreference("morphe_interface_ambient_colors", summary = true))
-
-        addBrowseIdHook("$EXTENSION_PAGE_AMBIENT_COLORS_CLASS->setBrowseId(Ljava/lang/String;)V")
-        addBrowseFragmentHook("$EXTENSION_PAGE_AMBIENT_COLORS_CLASS->setBrowseFragment(Ljava/lang/Object;)V")
+        addBrowsePageHook(
+            "$EXTENSION_PAGE_AMBIENT_COLORS_CLASS->setBrowsePage(${EXTENSION_BROWSE_PAGE_INTERFACE}Ljava/lang/String;)V"
+        )
         addBrowseViewHook(
-            "$EXTENSION_PAGE_AMBIENT_COLORS_CLASS->setCreatingFragment(Ljava/lang/Object;)V",
-            "$EXTENSION_PAGE_AMBIENT_COLORS_CLASS->onBrowseViewCreated(Landroid/view/View;)V"
+            "$EXTENSION_PAGE_AMBIENT_COLORS_CLASS->onBrowseViewCreated(${EXTENSION_BROWSE_PAGE_INTERFACE}Landroid/view/View;)V"
         )
         addSearchResultsHook("$EXTENSION_PAGE_AMBIENT_COLORS_CLASS->clearBrowseId()V")
 
