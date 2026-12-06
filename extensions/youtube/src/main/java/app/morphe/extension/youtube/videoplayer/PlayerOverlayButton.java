@@ -683,7 +683,14 @@ public class PlayerOverlayButton {
             ytMuteButtonRef = new WeakReference<>(muteButton);
         }
 
-        return muteButton.getVisibility() == View.VISIBLE ? muteButton : null;
+        if (muteButton.getVisibility() != View.VISIBLE) {
+            return null;
+        }
+        if (MuteVideoButton.replacesNativeMuteButton()) {
+            muteButton.setVisibility(View.GONE);
+            return null;
+        }
+        return muteButton;
     }
 
     private static int getNumberOfEnabledButtons() {

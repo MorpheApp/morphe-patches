@@ -1800,6 +1800,13 @@ To show the \'Audio Track\' menu, change \'Spoof video streams\' to any client e
 
     <!-- layout.player.buttons.muteVideoButtonPatch -->
     <string name="morphe_mute_video_button_title">Show Mute button</string>
+    <string name="morphe_mute_video_button_audio_mixer_title">Open audio controls popup</string>
+    <string name="morphe_mute_video_button_audio_mixer_summary">Tapping the Mute button opens a popup to adjust video audio and background music levels instead of muting immediately. Tap and hold to mute</string>
+    <string name="morphe_audio_mixer_dialog_title">Audio controls</string>
+    <string name="morphe_audio_mixer_video_audio_label">Video audio</string>
+    <string name="morphe_audio_mixer_background_music_label">Background music</string>
+    <string name="morphe_audio_mixer_mute_button">Mute</string>
+    <string name="morphe_audio_mixer_unmute_button">Unmute</string>
 
     <!-- layout.player.fullscreen.disableFullscreenGesturesPatch -->
     <string name="morphe_disable_fullscreen_dragged_down_gesture_title">Disable landscape swipe-down gesture</string>
@@ -2348,6 +2355,12 @@ AVC (H.264)
 • Some devices cannot force AVC"</string>
     <!-- 'Spoof video streams' should be the same translation used for 'morphe_spoof_video_streams_screen_title'. -->
     <string name="morphe_video_codec_avc_not_available">To force AVC, change \'Spoof video streams\' to \'Android Studio\', \'Android VR\' or \'visionOS\'</string>
+
+    <!-- video.audio.reduceBackgroundMusicPatch -->
+    <string name="morphe_reduce_background_music_title">Reduce background music</string>
+    <string name="morphe_reduce_background_music_summary">Isolates speech and lowers background music and ambient noise during video playback</string>
+    <string name="morphe_background_music_volume_title">Background music volume</string>
+    <string name="morphe_background_music_volume_summary">Amount of background music to keep (0 removes as much music as possible, 100 keeps original audio)</string>
 
     <!-- video.delay.videoDelayPatch -->
     <string name="morphe_video_delay_title">Video delay</string>
