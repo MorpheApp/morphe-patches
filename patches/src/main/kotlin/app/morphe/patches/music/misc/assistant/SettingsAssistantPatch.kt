@@ -25,8 +25,7 @@ private const val EXTENSION_CLASS = "Lapp/morphe/extension/music/settings/assist
 val settingsAssistantPatch = patch(
     name = "Settings assistant",
     description = "Adds AI search to the settings search: describe what you want to do, " +
-            "and on-device Gemini Nano or a downloaded AI model finds the settings.",
-    default = true
+            "and on-device Gemini Nano or a downloaded AI model finds the settings."
 ) {
     compatibleWith(COMPATIBILITY_YOUTUBE_MUSIC)
 
