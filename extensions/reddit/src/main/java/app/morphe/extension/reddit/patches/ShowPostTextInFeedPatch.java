@@ -11,15 +11,10 @@ import androidx.annotation.Nullable;
 
 import com.reddit.domain.model.Link;
 
-import java.lang.ref.WeakReference;
 import java.util.Collections;
 import java.util.LinkedHashMap;
-import java.util.List;
 import java.util.Map;
 import java.util.Set;
-import java.util.concurrent.ConcurrentHashMap;
-import java.util.concurrent.ConcurrentMap;
-import java.util.concurrent.CopyOnWriteArrayList;
 import java.util.regex.Matcher;
 import java.util.regex.Pattern;
 
@@ -34,8 +29,11 @@ import app.morphe.extension.shared.settings.preference.SeekBarPreference;
  * <p>
  * The feed data of media posts has no post text. After a feed page is shown, Reddit loads the
  * full posts of the page in the background, and creates a {@link Link} with the text for each
- * post. Feed posts shown before the text is available are kept, and the text is added when the
- * Link is created. Nothing waits for the data, so loading the feed is not delayed.
+ * post. Reddit creates the sections of a feed page before the full posts are loaded, and rarely
+ * creates them again, so the text is added when the feed draws a post, before the post reads its
+ * sections. The feed draws a post when it scrolls into view, after its text was loaded. A post
+ * that the feed already shows when its text arrives gets the text the next time it is drawn.
+ * Nothing waits for the data, so loading the feed is not delayed.
  * <p>
  * Reddit creates a Link often, also for text posts and each time a post changes,
  * so the Markdown is only converted to plain text when a media post shows it.
@@ -106,10 +104,6 @@ public final class ShowPostTextInFeedPatch {
      * Markdown length that is kept, which includes link URLs and formatting that are removed.
      */
     private static final int MAX_MARKDOWN_LENGTH = MAX_TEXT_LENGTH * 2;
-    /**
-     * Number of waiting post ids, after which posts that no longer exist are removed.
-     */
-    private static final int WAITING_POSTS_CLEANUP_SIZE = 500;
 
     /**
      * Space between the media and the added text, in dp.
@@ -136,12 +130,6 @@ public final class ShowPostTextInFeedPatch {
                     return size() > MAX_POSTS;
                 }
             });
-
-    /**
-     * Feed posts shown before their text was available, by post id.
-     */
-    private static final ConcurrentMap<String, List<WeakReference<PostSection>>> WAITING_POSTS
-            = new ConcurrentHashMap<>();
 
     // Markdown that is removed or replaced to show the text as plain text.
     // Possessive quantifiers keep the patterns fast if a link or a spoiler is not closed.
@@ -210,10 +198,11 @@ public final class ShowPostTextInFeedPatch {
     }
 
     /**
-     * Injection point. Called when Reddit creates the section of a feed post.
+     * Injection point. Called on the main thread when the feed draws a feed post,
+     * before the post reads its sections.
      */
-    public static Object showPostText(Object section) {
-        if (!Settings.SHOW_POST_TEXT_IN_FEED.get()) return section;
+    public static void showPostText(Object section) {
+        if (!Settings.SHOW_POST_TEXT_IN_FEED.get()) return;
         try {
             if (section instanceof PostSection post) {
                 showText(post);
@@ -221,7 +210,6 @@ public final class ShowPostTextInFeedPatch {
         } catch (Exception ex) {
             Logger.printException(() -> "showPostText failure", ex);
         }
-        return section;
     }
 
     /**
@@ -250,7 +238,7 @@ public final class ShowPostTextInFeedPatch {
     }
 
     /**
-     * Adds the text if it is available, otherwise keeps the post until the text arrives.
+     * Adds the text if the full post was already loaded.
      */
     private static void showText(PostSection post) {
         String postId = post.patch_getPostTextLinkId();
@@ -259,45 +247,22 @@ public final class ShowPostTextInFeedPatch {
 
         PostText text = getText(fullId);
         if (text == null) {
-            if (WAITING_POSTS.size() > WAITING_POSTS_CLEANUP_SIZE) {
-                WAITING_POSTS.values().removeIf(references -> {
-                    references.removeIf(reference -> reference.get() == null);
-                    return references.isEmpty();
-                });
-            }
-            WAITING_POSTS.computeIfAbsent(fullId, id -> new CopyOnWriteArrayList<>())
-                    .add(new WeakReference<>(post));
-
-            // The text can arrive after it was looked up and before the post was added
-            // to the waiting posts, and then the text is not added by onText().
-            text = getText(fullId);
-            if (text == null) return;
+            Logger.printDebug(() -> fullId + " text not loaded yet");
+            return;
         }
 
         addText(post, fullId, text);
     }
 
     /**
-     * Saves the text, and adds it to the posts waiting for it.
+     * Saves the text.
      */
     private static void onText(String fullId, String markdown) {
-        PostText text;
         synchronized (TEXTS) {
-            text = TEXTS.get(fullId);
+            PostText text = TEXTS.get(fullId);
             // Keep the converted text if the post did not change.
             if (text == null || !text.markdown.equals(markdown)) {
-                text = new PostText(markdown);
-                TEXTS.put(fullId, text);
-            }
-        }
-
-        List<WeakReference<PostSection>> waitingPosts = WAITING_POSTS.remove(fullId);
-        if (waitingPosts == null) return;
-
-        for (WeakReference<PostSection> reference : waitingPosts) {
-            PostSection post = reference.get();
-            if (post != null) {
-                addText(post, fullId, text);
+                TEXTS.put(fullId, new PostText(markdown));
             }
         }
     }
@@ -316,16 +281,13 @@ public final class ShowPostTextInFeedPatch {
         String plainText = text.getPlainText();
         if (plainText.isEmpty()) return;
 
-        // Saved before the text is added, as the feed can show the post right after.
-        synchronized (POSTS_WITH_ADDED_TEXT) {
-            POSTS_WITH_ADDED_TEXT.add(fullId);
-        }
-
-        final boolean added;
-        // The feed and the background load can both add the text to the same post.
-        synchronized (post) {
-            added = post.patch_addPostText(plainText,
-                    SeekBarPreference.clampToRange(Settings.POST_TEXT_IN_FEED_MAX_LINES));
+        // Changed before the post reads its sections, so the feed shows the text.
+        final boolean added = post.patch_addPostText(plainText,
+                SeekBarPreference.clampToRange(Settings.POST_TEXT_IN_FEED_MAX_LINES));
+        if (added) {
+            synchronized (POSTS_WITH_ADDED_TEXT) {
+                POSTS_WITH_ADDED_TEXT.add(fullId);
+            }
         }
         Logger.printDebug(() -> fullId + (added
                 ? " post text added"

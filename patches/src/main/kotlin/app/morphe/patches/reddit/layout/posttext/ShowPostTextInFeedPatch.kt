@@ -13,7 +13,6 @@ import app.morphe.patcher.patch.PatchException
 import app.morphe.patcher.patch.patch
 import app.morphe.patcher.util.addPatchInterface
 import app.morphe.patches.reddit.layout.flair.FeedPostSectionConstructorFingerprint
-import app.morphe.patches.reddit.layout.flair.FeedPostSectionMapperFingerprint
 import app.morphe.patches.reddit.layout.flair.FeedPostSectionToStringFingerprint
 import app.morphe.patches.reddit.layout.flair.PostFlairsElementMapperFingerprint
 import app.morphe.patches.reddit.layout.keywordfilter.FeedElementGetLinkIdFingerprint
@@ -78,7 +77,6 @@ val showPostTextInFeedPatch = patch(
         // Resolve the app types and methods used to create a preview text section.
         //
 
-        val feedPostType = FeedPostSectionToStringFingerprint.originalClassDef.type
         val (linkIdField, sectionsField, uniqueIdField, identifierField) =
             FeedPostSectionConstructorFingerprint.instructionMatches.map { it.fieldReference }
 
@@ -230,22 +228,13 @@ val showPostTextInFeedPatch = patch(
             )
         }
 
-        // "Show flairs in home feed" adds code at the same index. clearMatch() is not used, because
-        // the fingerprint no longer matches after code is added before the return instruction.
-        // The match keeps the return instruction, and code added at its index runs before it.
-        FeedPostSectionMapperFingerprint.let {
-            val returnMatch = it.instructionMatches.last()
-            val sectionRegister = returnMatch.getInstruction<OneRegisterInstruction>().registerA
-
-            it.method.addInstructions(
-                returnMatch.index,
-                """
-                    invoke-static/range { v$sectionRegister .. v$sectionRegister }, $EXTENSION_CLASS->showPostText(Ljava/lang/Object;)Ljava/lang/Object;
-                    move-result-object v$sectionRegister
-                    check-cast v$sectionRegister, $feedPostType
-                """
-            )
-        }
+        // Reddit creates the sections of a feed page before the full posts with the text are
+        // loaded, and rarely creates them again. The feed draws a post when it scrolls into view,
+        // so the text is added on the main thread when the post is drawn, before it reads its sections.
+        FeedPostSectionContentFingerprint.method.addInstruction(
+            0,
+            "invoke-static/range { p0 .. p0 }, $EXTENSION_CLASS->showPostText(Ljava/lang/Object;)V"
+        )
 
         //
         // Add space between the media and the added text. Reddit copies the preview text element
