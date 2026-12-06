@@ -20,7 +20,6 @@ import android.preference.Preference;
 import android.preference.PreferenceManager;
 import android.text.TextUtils;
 import android.util.AttributeSet;
-import android.util.TypedValue;
 import android.view.DragEvent;
 import android.view.Gravity;
 import android.view.MotionEvent;
@@ -55,6 +54,7 @@ import app.morphe.extension.shared.settings.StringSetting;
 import app.morphe.extension.shared.theme.ThemeUtils;
 import app.morphe.extension.shared.ui.CustomDialog;
 import app.morphe.extension.shared.ui.Dim;
+import app.morphe.extension.shared.ui.DragGrip;
 
 /**
  * Settings row that shows providers in priority order, with a switch for each one. Dragging
@@ -952,13 +952,8 @@ public final class LyricsOrderedListPreference extends Preference {
     }
 
     private static View createGrip(Context context, int fg) {
-        TextView handle = new TextView(context);
-        handle.setText("⠿");
-        // An icon, so it keeps its size when the system font changes and the
-        // fixed column never has to grow with it.
-        handle.setTextSize(TypedValue.COMPLEX_UNIT_PX, Dim.dp20);
-        handle.setGravity(Gravity.CENTER);
-        handle.setTextColor(withAlpha(fg, 0xAA));
+        TextView handle = DragGrip.create(context, fg);
+        // A fixed column, so the names start at one line however the system font is scaled.
         handle.setLayoutParams(new LinearLayout.LayoutParams(
                 GRIP_COLUMN, LinearLayout.LayoutParams.WRAP_CONTENT));
         return handle;
@@ -1095,16 +1090,7 @@ public final class LyricsOrderedListPreference extends Preference {
                 dragIndex = (int) v.getTag();
                 dragReordered = false;
                 v.setAlpha(0.4f);
-                v.startDragAndDrop(ClipData.newPlainText("", ""),
-                        new View.DragShadowBuilder(v) {
-                            @Override
-                            public void onProvideShadowMetrics(Point size, Point touchPoint) {
-                                super.onProvideShadowMetrics(size, touchPoint);
-                                // The default centers the row on the finger, which shifts it
-                                // sideways when the grip is held.
-                                touchPoint.set(touch.x, touch.y);
-                            }
-                        }, null, 0);
+                v.startDragAndDrop(ClipData.newPlainText("", ""), DragGrip.shadow(v, touch), null, 0);
                 return true;
             });
             row.setOnDragListener((v, event) -> {

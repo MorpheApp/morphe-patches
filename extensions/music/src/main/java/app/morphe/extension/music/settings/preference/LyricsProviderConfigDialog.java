@@ -419,9 +419,9 @@ final class LyricsProviderConfigDialog {
             final String[] labels = items.stream()
                     .map(ProcessingProviders.EndpointPreset::label)
                     .toArray(String[]::new);
-            CustomDialogListPreference.createListDialog(context,
+            CustomDialogListPreference.createActionListDialog(context,
                     str("morphe_music_lyrics_ai_config_base_url_presets_title"),
-                    labels, labels, null, index -> {
+                    labels, index -> {
                         final ProcessingProviders.EndpointPreset preset = items.get(index);
                         input.setText(preset.baseUrl());
                         input.setSelection(input.getText().length());

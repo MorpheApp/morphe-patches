@@ -251,8 +251,8 @@ public final class CaptionAppearanceActivity extends Activity {
         String[] labels = {str(PREFIX + "reset_primary"), str(PREFIX + "reset_secondary"),
                 str(PREFIX + "reset_bilingual")};
         ResetScope[] scopes = {ResetScope.PRIMARY, ResetScope.SECONDARY, ResetScope.PROFILE};
-        CustomDialogListPreference.createListDialog(this, str("morphe_settings_reset"),
-                labels, labels, null, index -> confirmReset(scopes[index])).show();
+        CustomDialogListPreference.createActionListDialog(this, str("morphe_settings_reset"),
+                labels, index -> confirmReset(scopes[index])).show();
     }
 
     private void confirmReset(ResetScope scope) {

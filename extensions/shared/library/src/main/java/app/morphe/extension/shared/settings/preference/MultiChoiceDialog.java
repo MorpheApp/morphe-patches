@@ -12,12 +12,11 @@ import static app.morphe.extension.shared.StringRef.str;
 import android.annotation.SuppressLint;
 import android.content.ClipData;
 import android.content.Context;
+import android.graphics.Point;
 import android.graphics.Typeface;
 import android.os.Build;
 import android.os.Bundle;
-import android.util.TypedValue;
 import android.view.DragEvent;
-import android.view.Gravity;
 import android.view.MotionEvent;
 import android.view.View;
 import android.view.ViewGroup;
@@ -43,6 +42,7 @@ import java.util.function.Consumer;
 import app.morphe.extension.shared.theme.ThemeUtils;
 import app.morphe.extension.shared.ui.CustomDialog;
 import app.morphe.extension.shared.ui.Dim;
+import app.morphe.extension.shared.ui.DragGrip;
 
 /**
  * Picks any number of entries from a list. The entries picked when it opens are listed first and
@@ -416,20 +416,14 @@ public final class MultiChoiceDialog {
     // actions of the row instead.
     @SuppressLint("ClickableViewAccessibility")
     private View createGrip(LinearLayout row) {
-        TextView grip = new TextView(context);
-        grip.setText("⠿");
-        // An icon, so it keeps its size when the system font changes.
-        grip.setTextSize(TypedValue.COMPLEX_UNIT_PX, Dim.dp20);
-        grip.setGravity(Gravity.CENTER);
-        grip.setTextColor(ThemeUtils.getDialogTextColor());
-        grip.setAlpha(0.7f);
-        grip.setImportantForAccessibility(View.IMPORTANT_FOR_ACCESSIBILITY_NO);
+        TextView grip = DragGrip.create(context, ThemeUtils.getDialogTextColor());
         // As tall as the row rather than taller, so a row with a grip is no taller than one without.
         grip.setLayoutParams(new LinearLayout.LayoutParams(Dim.dp40, ViewGroup.LayoutParams.MATCH_PARENT));
         grip.setOnTouchListener((view, event) -> {
             if (event.getAction() != MotionEvent.ACTION_DOWN || !(row.getTag() instanceof Row bound)) return false;
+            Point touch = new Point(view.getLeft() + (int) event.getX(), view.getTop() + (int) event.getY());
             return row.startDragAndDrop(ClipData.newPlainText("", ""),
-                    new View.DragShadowBuilder(row), bound.choice().value(), 0);
+                    DragGrip.shadow(row, touch), bound.choice().value(), 0);
         });
         return grip;
     }

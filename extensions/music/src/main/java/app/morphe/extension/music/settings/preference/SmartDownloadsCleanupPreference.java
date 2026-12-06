@@ -43,8 +43,8 @@ public class SmartDownloadsCleanupPreference extends SmartDownloadsPreference {
                 str("morphe_music_smart_downloads_clear_opt_all")
         };
 
-        CustomDialogListPreference.createListDialog(context, str("morphe_music_smart_downloads_clear_title"),
-                options, options, null, which -> {
+        CustomDialogListPreference.createActionListDialog(context, str("morphe_music_smart_downloads_clear_title"),
+                options, which -> {
                     switch (which) {
                         case 0 -> showCleanupPreview(context);
                         case 1 -> showSongBySongDelete(context);

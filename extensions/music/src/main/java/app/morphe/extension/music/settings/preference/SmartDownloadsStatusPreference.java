@@ -9,7 +9,6 @@ package app.morphe.extension.music.settings.preference;
 
 import static app.morphe.extension.shared.StringRef.str;
 
-import android.app.AlertDialog;
 import android.content.Context;
 import android.graphics.Bitmap;
 import android.graphics.BitmapFactory;
@@ -56,6 +55,8 @@ import app.morphe.extension.music.patches.smartdownloads.SmartDownloadWorker;
 import app.morphe.extension.music.patches.smartdownloads.SmartDownloadsManager;
 import app.morphe.extension.music.settings.Settings;
 import app.morphe.extension.shared.Utils;
+import app.morphe.extension.shared.settings.preference.CustomDialogListPreference;
+import app.morphe.extension.shared.ui.CustomDialog;
 
 /**
  * Status of Smart downloads: the tracks, an overview, the activity log and insights, and the backup.
@@ -120,7 +121,8 @@ public class SmartDownloadsStatusPreference extends SmartDownloadsPreference {
 
         LinearLayout root = new LinearLayout(context);
         root.setOrientation(LinearLayout.VERTICAL);
-        root.setPadding(dp(context, 14), dp(context, 10), dp(context, 14), dp(context, 6));
+        // The dialog already pads its content.
+        root.setPadding(0, 0, 0, dp(context, 6));
         root.setAlpha(0f);
         root.setTranslationY(dp(context, SLIDE_OFFSET_DP));
 
@@ -274,23 +276,23 @@ public class SmartDownloadsStatusPreference extends SmartDownloadsPreference {
 
         updateTabUi.run();
 
-        new AlertDialog.Builder(context, android.R.style.Theme_DeviceDefault_Dialog_Alert)
+        new CustomDialog.Builder(context)
                 .setTitle(str("morphe_music_smart_downloads_dashboard_title"))
-                .setView(root)
-                .setNeutralButton(str("morphe_music_smart_downloads_btn_backup"), (d, w) -> {
+                .addContent(root)
+                .setNeutralButton(str("morphe_music_smart_downloads_btn_backup"), () -> {
                     String path = manager.exportBackup();
                     Utils.showToastLong(path != null
                             ? str("morphe_music_smart_downloads_backup_saved", path)
                             : str("morphe_music_smart_downloads_backup_failed"));
                 })
-                .setNegativeButton(str("morphe_music_smart_downloads_btn_restore"), (d, w) -> {
+                .setCancelButton(str("morphe_music_smart_downloads_btn_restore"), () -> {
                     SmartDownloadStore.RestoreResult res = manager.importBackup();
                     Utils.showToastLong(res != null
                             ? str("morphe_music_smart_downloads_restore_ok", res.restoredCount, res.requeueVideoIds.size())
                             : str("morphe_music_smart_downloads_restore_none"));
                     setSummary(manager.getStatusSummary());
                 })
-                .setPositiveButton(str("morphe_music_smart_downloads_btn_close"), null)
+                .setOkButton(str("morphe_music_smart_downloads_btn_close"))
                 .show();
 
         root.animate()
@@ -317,31 +319,27 @@ public class SmartDownloadsStatusPreference extends SmartDownloadsPreference {
                 str("morphe_music_smart_downloads_action_delete")
         };
 
-        new AlertDialog.Builder(context, android.R.style.Theme_DeviceDefault_Dialog_Alert)
-                .setTitle(track.displayName())
-                .setItems(actions, (d, which) -> {
-                    switch (which) {
-                        case 0 -> Utils.showToastShort(str(manager.togglePin(track.videoId, track.title, track.artist)
-                                ? "morphe_music_smart_downloads_toast_pinned"
-                                : "morphe_music_smart_downloads_toast_unpinned"));
-                        case 1 -> Utils.showToastShort(str(manager.toggleProtected(track.videoId)
-                                ? "morphe_music_smart_downloads_toast_protected"
-                                : "morphe_music_smart_downloads_toast_unprotected"));
-                        case 2 -> {
-                            manager.requestDownload(track.videoId);
-                            Utils.showToastShort(str("morphe_music_smart_downloads_toast_queued_critical"));
-                        }
-                        case 3 -> Utils.showToastShort(str(manager.excludeTrack(track.videoId)
-                                ? "morphe_music_smart_downloads_toast_excluded"
-                                : "morphe_music_smart_downloads_remove_unavailable"));
-                        case 4 -> Utils.showToastShort(str(manager.deleteTrack(track.videoId)
-                                ? "morphe_music_smart_downloads_toast_deleted"
-                                : "morphe_music_smart_downloads_remove_unavailable"));
-                    }
-                    onChanged.run();
-                })
-                .setNegativeButton(android.R.string.cancel, null)
-                .show();
+        CustomDialogListPreference.createActionListDialog(context, track.displayName(), actions, which -> {
+            switch (which) {
+                case 0 -> Utils.showToastShort(str(manager.togglePin(track.videoId, track.title, track.artist)
+                        ? "morphe_music_smart_downloads_toast_pinned"
+                        : "morphe_music_smart_downloads_toast_unpinned"));
+                case 1 -> Utils.showToastShort(str(manager.toggleProtected(track.videoId)
+                        ? "morphe_music_smart_downloads_toast_protected"
+                        : "morphe_music_smart_downloads_toast_unprotected"));
+                case 2 -> {
+                    manager.requestDownload(track.videoId);
+                    Utils.showToastShort(str("morphe_music_smart_downloads_toast_queued_critical"));
+                }
+                case 3 -> Utils.showToastShort(str(manager.excludeTrack(track.videoId)
+                        ? "morphe_music_smart_downloads_toast_excluded"
+                        : "morphe_music_smart_downloads_remove_unavailable"));
+                case 4 -> Utils.showToastShort(str(manager.deleteTrack(track.videoId)
+                        ? "morphe_music_smart_downloads_toast_deleted"
+                        : "morphe_music_smart_downloads_remove_unavailable"));
+            }
+            onChanged.run();
+        }).show();
     }
 
     private static String buildOverviewText(SmartDownloadsManager manager) {
@@ -361,7 +359,7 @@ public class SmartDownloadsStatusPreference extends SmartDownloadsPreference {
             if (!t.failureReason.isEmpty()) failed++;
         }
         final long usedMb = manager.getUsedStorageBytes() / BYTES_PER_MB;
-        final long maxMb = manager.getMaxStorageBytes() / BYTES_PER_MB;
+        final long maxMb = SmartDownloadsManager.getMaxStorageBytes() / BYTES_PER_MB;
         final long remMb = manager.getRemainingStorageBytes() / BYTES_PER_MB;
         final long devMb = manager.getAvailableDeviceBytes() / BYTES_PER_MB;
         final int cleanupCount = manager.getCleanupCandidates().size();

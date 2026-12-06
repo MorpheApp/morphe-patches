@@ -15,7 +15,6 @@ import static app.morphe.extension.shared.settings.preference.CustomDialogListPr
 import static app.morphe.extension.shared.settings.preference.CustomDialogListPreference.ID_MORPHE_ITEM_TEXT;
 import static app.morphe.extension.shared.settings.preference.CustomDialogListPreference.createCheckedListItem;
 
-import android.app.AlertDialog;
 import android.content.Context;
 import static app.morphe.extension.youtube.patches.captions.AutoTranslateCaptionsPatch.getLanguageKey;
 import android.graphics.drawable.Drawable;
@@ -42,6 +41,7 @@ import app.morphe.extension.shared.ResourceType;
 import app.morphe.extension.shared.ResourceUtils;
 import app.morphe.extension.shared.Utils;
 import app.morphe.extension.shared.requests.Requester;
+import app.morphe.extension.shared.settings.preference.CustomDialogListPreference;
 import app.morphe.extension.shared.spoof.SpoofAppVersionPatch;
 import app.morphe.extension.shared.theme.ThemeUtils;
 import app.morphe.extension.shared.ui.CustomDialog;
@@ -102,8 +102,8 @@ public final class CopyTranscriptPatch {
             : "yt_outline_copy_black_24";
 
     /**
-     * If the captions of the options sheet are loading, so a second long press does not open
-     * a second sheet. Only used on the main thread.
+     * If the captions of the options sheet are loading, so pressing and holding again does not
+     * open a second sheet. Only used on the main thread.
      */
     private static boolean loadingOptionsSheet;
 
@@ -224,6 +224,7 @@ public final class CopyTranscriptPatch {
         // like the Captions item of the menu.
         Future<CaptionTrackRequest.Captions> captions = Utils.submitOnBackgroundThread(
                 () -> CaptionTrackRequest.fetchCaptions(videoId));
+        var resource = new FlyoutUtils.FlyoutButtonResource(captions, text -> hasCaptions(captions));
         nextButtonIndex = FlyoutUtils.addFlyoutButton(
                 flyoutPanel,
                 ResourceUtils.getDrawable(COPY_ICON),
@@ -234,12 +235,12 @@ public final class CopyTranscriptPatch {
                     copyTranscript(videoId, captions::get, List.of());
                 },
                 nextButtonIndex,
-                new FlyoutUtils.FlyoutButtonResource(captions, text -> hasCaptions(captions))
+                resource
         );
         return FlyoutUtils.addFlyoutButton(flyoutPanel, exportIcon(), str(EXPORT_TITLE), view -> {
             FlyoutUtils.dismissFlyout();
             chooseExportFormat(view.getContext(), videoId);
-        }, nextButtonIndex, new FlyoutUtils.FlyoutButtonResource(captions, text -> hasCaptions(captions)));
+        }, nextButtonIndex, resource);
     }
 
     private static Drawable exportIcon() {
@@ -254,13 +255,10 @@ public final class CopyTranscriptPatch {
         }
         final String selected = PreferredCaptionLanguagePatch.getSelectedLanguage(videoId);
         final String language = selected == null ? transcriptLanguage(videoId) : selected;
-        new AlertDialog.Builder(context)
-                .setTitle(str(EXPORT_TITLE))
-                .setItems(new String[]{"TXT", "SRT", "WebVTT"}, (dialog, index) ->
-                        TranscriptExportActivity.start(context, videoId, language, selected != null,
-                                TranscriptExportFormat.values()[index]))
-                .setNegativeButton(android.R.string.cancel, null)
-                .show();
+        String[] formats = {"TXT", "SRT", "WebVTT"};
+        CustomDialogListPreference.createActionListDialog(context, str(EXPORT_TITLE), formats, index ->
+                TranscriptExportActivity.start(context, videoId, language, selected != null,
+                        TranscriptExportFormat.values()[index])).show();
     }
 
     static List<CaptionTrackRequest.Line> fetchTranscriptForExport(String videoId, @Nullable String language,
