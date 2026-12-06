@@ -8,6 +8,8 @@
 
 package app.morphe.extension.shared.translation;
 
+import androidx.annotation.Nullable;
+
 import org.json.JSONArray;
 import org.json.JSONObject;
 
@@ -38,7 +40,18 @@ public final class DeepLClient {
      */
     public static List<String> translate(List<String> lines, String targetLanguage, String apiKey)
             throws Exception {
-        JSONArray translations = request(lines, targetLanguage, apiKey);
+        return translate(lines, targetLanguage, apiKey, null);
+    }
+
+    /**
+     * Translates lines written in a known language. Always call off the main thread.
+     *
+     * @param sourceLanguage Language code of the lines, or null to let DeepL detect it.
+     * @see #translate(List, String, String)
+     */
+    public static List<String> translate(List<String> lines, String targetLanguage, String apiKey,
+                                         @Nullable String sourceLanguage) throws Exception {
+        JSONArray translations = request(lines, targetLanguage, apiKey, sourceLanguage);
         List<String> result = new ArrayList<>(translations.length());
         for (int i = 0, length = translations.length(); i < length; i++) {
             result.add(translations.getJSONObject(i).optString("text", ""));
@@ -57,7 +70,7 @@ public final class DeepLClient {
      */
     public static List<TextTranslator.Translation> translateTexts(List<String> texts, String targetLanguage,
                                                                   String apiKey) throws Exception {
-        JSONArray translations = request(texts, targetLanguage, apiKey);
+        JSONArray translations = request(texts, targetLanguage, apiKey, null);
         List<TextTranslator.Translation> result = new ArrayList<>(translations.length());
         for (int i = 0, length = translations.length(); i < length; i++) {
             JSONObject translation = translations.getJSONObject(i);
@@ -69,20 +82,34 @@ public final class DeepLClient {
         return result;
     }
 
-    private static JSONArray request(List<String> texts, String targetLanguage, String apiKey)
-            throws Exception {
+    private static JSONArray request(List<String> texts, String targetLanguage, String apiKey,
+                                     @Nullable String sourceLanguage) throws Exception {
         JSONArray textArray = new JSONArray();
         for (String text : texts) {
             textArray.put(text);
         }
         JSONObject body = new JSONObject();
         body.put("text", textArray);
-        body.put("target_lang", toDeepLLanguage(targetLanguage));
+        String target = toDeepLLanguage(targetLanguage);
+        body.put("target_lang", target);
+        if (sourceLanguage != null && !sourceLanguage.isEmpty()) {
+            // A source language has no variant. Declaring the target language as the source asks
+            // for the text back unchanged, so DeepL detects the language then.
+            String source = withoutVariant(toDeepLLanguage(sourceLanguage));
+            if (!source.equals(withoutVariant(target))) {
+                body.put("source_lang", source);
+            }
+        }
 
         String url = apiKey.endsWith(FREE_API_KEY_SUFFIX) ? API_FREE_URL : API_PRO_URL;
         String response = TextTranslator.post(url, "application/json; charset=utf-8",
                 body.toString(), "Authorization", "DeepL-Auth-Key " + apiKey, "DeepL");
         return new JSONObject(response).getJSONArray("translations");
+    }
+
+    private static String withoutVariant(String deepLLanguage) {
+        final int hyphen = deepLLanguage.indexOf('-');
+        return hyphen > 0 ? deepLLanguage.substring(0, hyphen) : deepLLanguage;
     }
 
     /**
