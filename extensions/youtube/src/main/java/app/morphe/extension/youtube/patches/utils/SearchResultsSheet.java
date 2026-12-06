@@ -9,6 +9,7 @@ package app.morphe.extension.youtube.patches.utils;
 
 import android.annotation.SuppressLint;
 import android.app.Activity;
+import android.content.Context;
 import android.content.res.ColorStateList;
 import android.graphics.Bitmap;
 import android.graphics.BitmapFactory;
@@ -119,7 +120,7 @@ public final class SearchResultsSheet {
         dialog = SheetBottomDialog.createSlideDialog(activity, mainLayout, DIALOG_ANIMATION_DURATION_MILLISECONDS);
         dialog.setOnDismissListener(dismissed -> {
             onDismiss.run();
-            thumbnailCache.clear();
+            clearThumbnails();
         });
         dialog.show();
     }
@@ -374,8 +375,8 @@ public final class SearchResultsSheet {
     /**
      * Row of a result, which highlights when tapped.
      */
-    public static LinearLayout createRowContainer(Activity activity) {
-        LinearLayout row = new LinearLayout(activity);
+    public static LinearLayout createRowContainer(Context context) {
+        LinearLayout row = new LinearLayout(context);
         row.setOrientation(LinearLayout.HORIZONTAL);
         row.setGravity(Gravity.CENTER_VERTICAL);
         row.setPadding(Dim.dp16, Dim.dp8, Dim.dp16, Dim.dp8);
@@ -383,7 +384,7 @@ public final class SearchResultsSheet {
         row.setFocusable(true);
 
         row.setBackgroundResource(ThemeUtils.getThemeResourceId(
-                activity, android.R.attr.selectableItemBackground));
+                context, android.R.attr.selectableItemBackground));
 
         return row;
     }
@@ -391,8 +392,8 @@ public final class SearchResultsSheet {
     /**
      * Image view of a thumbnail with rounded corners, to load with {@link #loadThumbnail}.
      */
-    public static ImageView createThumbnailView(Activity activity) {
-        ImageView thumbnail = new ImageView(activity);
+    public static ImageView createThumbnailView(Context context) {
+        ImageView thumbnail = new ImageView(context);
         thumbnail.setScaleType(ImageView.ScaleType.CENTER_CROP);
         thumbnail.setClipToOutline(true);
         thumbnail.setOutlineProvider(new ViewOutlineProvider() {
@@ -403,6 +404,13 @@ public final class SearchResultsSheet {
             }
         });
         return thumbnail;
+    }
+
+    /**
+     * Frees the thumbnails loaded with {@link #loadThumbnail}, such as when a list of them is closed.
+     */
+    public static void clearThumbnails() {
+        thumbnailCache.clear();
     }
 
     public static void loadThumbnail(ImageView view, String url) {
