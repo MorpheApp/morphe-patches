@@ -53,8 +53,7 @@ val settingsAssistantPatch = patch(
                     titleKey = "morphe_settings_assistant_model_remove",
                     summaryKey = null,
                     tag = "app.morphe.extension.assistant.RemoveAiSearchPreference",
-                    selectable = true,
-                    dependency = "morphe_settings_ai_search"
+                    selectable = true
                 )
             )
         )

@@ -166,10 +166,11 @@ public final class SettingsAssistant {
             AUTOMATIC_DOWNLOAD_DECLINED.resetToDefault();
             search.prepareLocalSearch();
         } else {
+            // The download and the index are kept, so turning it back on needs neither again.
+            // Remove AI search deletes them.
             AssistantLocalModel.cancelDownload();
-            if (AssistantLocalModel.hasInstalledModelSetting()) {
-                AssistantLocalModel.deleteModel(activity);
-            }
+            AssistantLocalModel.resetSearch();
+            AssistantLocalModel.closeEngine();
             resetGuide();
         }
     }
