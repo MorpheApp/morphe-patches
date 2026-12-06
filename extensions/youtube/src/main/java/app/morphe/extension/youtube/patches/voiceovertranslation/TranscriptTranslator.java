@@ -74,6 +74,18 @@ public final class TranscriptTranslator {
     // Same as arrays.xml value
     public static final String TRANSLATION_SERVICE_OPENROUTER = "openrouter";
 
+    public static final String TRANSLATION_SERVICE_DEEPL = "deepl";
+
+    /**
+     * Where DeepL is asked. A key ending in {@code :fx} belongs to the free tier, which is served
+     * from its own host and answers 403 on the paid one.
+     */
+    private static String deepLEndpoint(String key) {
+        return key.endsWith(":fx")
+                ? "https://api-free.deepl.com/v2/translate"
+                : "https://api.deepl.com/v2/translate";
+    }
+
     // Set to true at the start of each translate() call so the first batch failure per
     // video is reported via printException (visible to the user), while subsequent batch
     // failures in the same session are downgraded to debug to avoid toast spam.
@@ -526,6 +538,31 @@ public final class TranscriptTranslator {
         return batches;
     }
 
+    /**
+     * Translates standalone lines of text, for callers that have no transcript segments.
+     *
+     * <p>Used by the language learning toolkit, which translates subtitle cue lines as they
+     * appear rather than pre-translating a whole transcript.
+     */
+    public static List<String> translateLines(String videoId, List<String> lines, String targetLang)
+            throws Exception {
+        return translateLines(videoId, lines, targetLang, null);
+    }
+
+    /**
+     * As above, saying which language the lines are in. The phone's own translator will not guess
+     * it, so lines that came from a known caption track are worth saying so about.
+     */
+    public static List<String> translateLines(String videoId, List<String> lines,
+                                              String targetLang, @Nullable String sourceLang)
+            throws Exception {
+        List<TranscriptSegment> segments = new ArrayList<>(lines.size());
+        for (String line : lines) {
+            segments.add(new TranscriptSegment(0, 0, line, sourceLang));
+        }
+        return translateBatch(videoId, segments, targetLang, null);
+    }
+
     private static List<String> translateBatch(String videoId,
                                                List<TranscriptSegment> segments,
                                                String targetLang,
@@ -533,6 +570,9 @@ public final class TranscriptTranslator {
         String service = Settings.VOT_TRANSLATION_SERVICE.get();
         if (service.equals(TRANSLATION_SERVICE_MY_MEMORY)) {
             return translateBatchMyMemory(videoId, segments, targetLang);
+        }
+        if (service.equals(TRANSLATION_SERVICE_DEEPL)) {
+            return translateBatchDeepL(videoId, segments, targetLang);
         }
         if (service.equals(TRANSLATION_SERVICE_OPENROUTER)) {
             return translateBatchOpenRouter(videoId, segments, targetLang, onLineStreamed);
@@ -617,7 +657,7 @@ public final class TranscriptTranslator {
         }
 
         try {
-            return TextTranslator.translate(lines, targetLang);
+            return TextTranslator.translate(lines, targetLang, googleApiKey());
         } catch (TextTranslator.TranslationHttpException ex) {
             // Reported here rather than in the shared translator, because the toast
             // belongs to this patch.
@@ -626,8 +666,40 @@ public final class TranscriptTranslator {
         }
     }
 
+    /**
+     * @return The Google Cloud Translation key the viewer set, or null when they set none.
+     *
+     * <p>Without one the free endpoint is used, which is rate limited per address and answers a
+     * heavy session with 429s. A key is what makes the toolkit usable for someone tapping words
+     * all evening.
+     */
+    @Nullable
+    public static String googleApiKey() {
+        String key = Settings.VOT_GOOGLE_API_KEY.get().trim();
+        return key.isEmpty() ? null : key;
+    }
+
     // MyMemory limits q to 500 bytes per request.
     private static final int MYMEMORY_MAX_CHARS = 450;
+
+    /**
+     * @return The language the lines are in.
+     *
+     * <p>What the caller said, when it knew: the toolkit translates a caption track it picked
+     * itself and a single tapped word, neither of which has anything to do with the transcript
+     * the voice over feature last fetched. Taking the language from that shared field instead is
+     * what sent a Russian word to a service declared as English - which is answered with the
+     * Russian word back, since nothing needs doing to English that is already English.
+     */
+    private static String sourceLanguageOf(List<TranscriptSegment> segments) {
+        for (TranscriptSegment segment : segments) {
+            if (segment.lang != null && !segment.lang.isEmpty()) {
+                return segment.lang;
+            }
+        }
+
+        return TranscriptFetcher.lastSourceLang;
+    }
 
     private static List<String> translateBatchMyMemory(String videoId,
                                                        List<TranscriptSegment> segments,
@@ -642,7 +714,7 @@ public final class TranscriptTranslator {
             joined.append(seg.text);
         }
 
-        String source = TranscriptFetcher.lastSourceLang;
+        String source = sourceLanguageOf(segments);
         //noinspection CharsetObjectCanBeUsed
         String encoded = URLEncoder.encode(joined.toString(), StandardCharsets.UTF_8.name());
 
@@ -683,6 +755,111 @@ public final class TranscriptTranslator {
         Logger.printDebug(() -> "MyMemory translation complete: " + targetLang
                 + " fetchTime: " + (System.currentTimeMillis() - start) + "ms");
         return result;
+    }
+
+    /**
+     * Translates a batch through DeepL.
+     *
+     * <p>One line per text rather than the lines joined with newlines: DeepL answers with one
+     * translation per text it was given, so the lines come back already separated and there is
+     * nothing to split on - which is what makes a line holding a newline of its own harmless
+     * here where it is not elsewhere.
+     */
+    private static List<String> translateBatchDeepL(String videoId,
+                                                    List<TranscriptSegment> segments,
+                                                    String targetLang) throws Exception {
+        Utils.verifyOffMainThread();
+        final long start = System.currentTimeMillis();
+
+        String key = Settings.VOT_DEEPL_API_KEY.get().trim();
+        if (key.isEmpty()) {
+            throw new Exception("No DeepL key is set");
+        }
+
+        Logger.printDebug(() -> "DeepL translation starting: " + videoId
+                + " lang: " + targetLang);
+
+        JSONObject body = new JSONObject();
+        JSONArray texts = new JSONArray();
+        for (TranscriptSegment segment : segments) {
+            texts.put(segment.text);
+        }
+        body.put("text", texts);
+
+        // DeepL wants the target as its own code: the plain language for most, and the country
+        // as well for the ones it draws a distinction between.
+        body.put("target_lang", deepLLanguage(targetLang));
+
+        String source = sourceLanguageOf(segments);
+        if (source != null && !source.isEmpty()) {
+            String from = deepLLanguage(source);
+            // DeepL takes no country for a source language.
+            final int dash = from.indexOf('-');
+            String plain = dash > 0 ? from.substring(0, dash) : from;
+
+            // Declaring the source to be the target is asking for the text back unchanged. Where
+            // the two agree, DeepL is left to detect the language itself, which at worst repeats
+            // what was declared and at best notices that the declaration was wrong.
+            String to = deepLLanguage(targetLang);
+            final int targetDash = to.indexOf('-');
+            if (!plain.equals(targetDash > 0 ? to.substring(0, targetDash) : to)) {
+                body.put("source_lang", plain);
+            }
+        }
+
+        HttpURLConnection conn = Requester.openConnection(deepLEndpoint(key));
+        conn.setRequestMethod("POST");
+        conn.setConnectTimeout(CONNECT_TIMEOUT_MS);
+        conn.setReadTimeout(READ_TIMEOUT_MS);
+        conn.setRequestProperty("Authorization", "DeepL-Auth-Key " + key);
+        conn.setRequestProperty("Content-Type", "application/json");
+        conn.setDoOutput(true);
+        try (java.io.OutputStream out = conn.getOutputStream()) {
+            out.write(body.toString().getBytes(StandardCharsets.UTF_8));
+        }
+
+        final int httpCode = conn.getResponseCode();
+        if (httpCode != 200) {
+            String said = readErrorBody(conn);
+            VoiceOverTranslationPatch.notifyDeepLError(httpCode, said);
+            throw new Exception("DeepL HTTP status: " + httpCode + " language: " + targetLang
+                    + " response: " + said);
+        }
+
+        JSONArray answered = new JSONObject(Requester.parseString(conn))
+                .getJSONArray("translations");
+
+        List<String> result = new ArrayList<>(answered.length());
+        for (int at = 0; at < answered.length(); at++) {
+            result.add(answered.getJSONObject(at).getString("text"));
+        }
+
+        Logger.printDebug(() -> "DeepL translation complete: " + targetLang
+                + " fetchTime: " + (System.currentTimeMillis() - start) + "ms");
+        return result;
+    }
+
+    /**
+     * @return The language as DeepL names it: upper case, and without a country except for the
+     * few pairs it tells apart.
+     */
+    private static String deepLLanguage(String language) {
+        String code = language.trim().replace('_', '-').toUpperCase(java.util.Locale.ROOT);
+
+        if (code.startsWith("PT-") || code.startsWith("ZH-")) {
+            return code;
+        }
+        if (code.equals("EN-GB") || code.equals("EN-US")) {
+            return code;
+        }
+
+        final int dash = code.indexOf('-');
+        String plain = dash > 0 ? code.substring(0, dash) : code;
+
+        // The two that have no plain form of their own on the way in.
+        if (plain.equals("PT")) return "PT-PT";
+        if (plain.equals("ZH")) return "ZH-HANS";
+        return plain;
     }
 
     private static String readErrorBody(HttpURLConnection conn) {

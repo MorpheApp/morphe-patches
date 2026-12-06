@@ -1,4 +1,14 @@
 <resources>
+    <!-- layout.languagelearning.languageLearningToolkitPatch -->
+    <string-array name="morphe_language_learning_tap_to_define_style_entries">
+        <item>@string/morphe_language_learning_tap_to_define_style_entry_sheet</item>
+        <item>@string/morphe_language_learning_tap_to_define_style_entry_bubble</item>
+    </string-array>
+    <string-array name="morphe_language_learning_tap_to_define_style_entry_values">
+        <item>SHEET</item>
+        <item>BUBBLE</item>
+    </string-array>
+
     <!-- misc.backgroundplayback.backgroundPlaybackPatch -->
     <string-array name="morphe_auto_pause_on_screen_lock_entries">
         <item>@string/morphe_auto_pause_on_screen_lock_off</item>
@@ -1257,11 +1267,13 @@
         <item>@string/morphe_vot_service_google</item>
         <item>@string/morphe_vot_service_openrouter</item>
         <item>@string/morphe_vot_service_mymemory</item>
+        <item>@string/morphe_vot_service_deepl</item>
     </string-array>
     <string-array name="morphe_vot_translation_service_entry_values">
         <item>google</item>
         <item>openrouter</item>
         <item>mymemory</item>
+        <item>deepl</item>
     </string-array>
 
     <!-- layout.player.icons.playerIconStylePatch -->

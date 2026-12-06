@@ -34,7 +34,7 @@ import com.android.tools.smali.dexlib2.iface.reference.FieldReference
 import com.android.tools.smali.dexlib2.iface.reference.MethodReference
 import com.android.tools.smali.dexlib2.iface.reference.TypeReference
 
-private object SubtitleManagerFingerprintClassFingerprint : Fingerprint(
+internal object SubtitleManagerFingerprintClassFingerprint : Fingerprint(
     isStatic = true,
     returnType = "Z",
     parameters = listOf("L", "Landroid/view/accessibility/CaptioningManager;"),

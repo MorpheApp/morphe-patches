@@ -38,6 +38,10 @@ import app.morphe.extension.shared.settings.preference.SeekBarPreference;
 import app.morphe.extension.shared.settings.preference.SeekBarPreference.SeekBarConfig;
 import app.morphe.extension.shared.sponsorblock.SegmentPlaybackController.SponsorBlockDuration;
 import app.morphe.extension.shared.spoof.ClientType;
+import app.morphe.extension.youtube.patches.languagelearning.LanguageLearningToolkit.TranslationServiceAvailability;
+import app.morphe.extension.youtube.patches.languagelearning.WordCardStyle;
+import app.morphe.extension.youtube.patches.voiceovertranslation.VoiceOverTranslationPatch.DeepLServiceAvailability;
+import app.morphe.extension.youtube.patches.voiceovertranslation.VoiceOverTranslationPatch.GoogleServiceAvailability;
 import app.morphe.extension.youtube.cast.CastCodecs;
 import app.morphe.extension.youtube.cast.CastQuality;
 import app.morphe.extension.youtube.holdgesture.HoldGestureController.LauncherSlotAvailability;
@@ -1148,6 +1152,37 @@ public class Settings extends SharedYouTubeSettings {
     public static final BooleanSetting REMEMBER_VIDEO_QUALITY_LAST_SELECTED_TOAST = new BooleanSetting("morphe_remember_video_quality_last_selected_toast", TRUE, false, parentsAny(REMEMBER_VIDEO_QUALITY_LAST_SELECTED, REMEMBER_SHORTS_QUALITY_LAST_SELECTED));
 
     // Voice over translation (Video)
+    // Language learning toolkit
+    public static final BooleanSetting LANGUAGE_LEARNING_DUAL_SUBTITLES = new BooleanSetting("morphe_language_learning_dual_subtitles", FALSE);
+    public static final StringSetting LANGUAGE_LEARNING_TARGET_LANGUAGE = new StringSetting("morphe_language_learning_target_language", "app", parent(LANGUAGE_LEARNING_DUAL_SUBTITLES));
+    /**
+     * Comma separated language codes, or empty for every language.
+     */
+    public static final StringSetting LANGUAGE_LEARNING_STUDY_LANGUAGES = new StringSetting("morphe_language_learning_study_languages", "");
+    public static final BooleanSetting LANGUAGE_LEARNING_MATCH_AUDIO_LANGUAGE = new BooleanSetting("morphe_language_learning_match_audio_language", FALSE);
+    public static final BooleanSetting LANGUAGE_LEARNING_PAUSE_AFTER_SEGMENT = new BooleanSetting("morphe_language_learning_pause_after_segment", FALSE);
+    public static final BooleanSetting LANGUAGE_LEARNING_TAP_TO_DEFINE = new BooleanSetting("morphe_language_learning_tap_to_define", FALSE);
+    public static final EnumSetting<WordCardStyle> LANGUAGE_LEARNING_TAP_TO_DEFINE_STYLE = new EnumSetting<>("morphe_language_learning_tap_to_define_style", WordCardStyle.SHEET, parent(LANGUAGE_LEARNING_TAP_TO_DEFINE));
+    public static final BooleanSetting LANGUAGE_LEARNING_TAP_TO_DEFINE_READS = new BooleanSetting("morphe_language_learning_tap_to_define_reads", FALSE, parent(LANGUAGE_LEARNING_TAP_TO_DEFINE));
+    public static final BooleanSetting LANGUAGE_LEARNING_TAP_TO_DEFINE_PAUSES = new BooleanSetting("morphe_language_learning_tap_to_define_pauses", FALSE, parent(LANGUAGE_LEARNING_TAP_TO_DEFINE));
+    public static final BooleanSetting LANGUAGE_LEARNING_TAP_TO_DEFINE_RESUMES = new BooleanSetting("morphe_language_learning_tap_to_define_resumes", FALSE, parent(LANGUAGE_LEARNING_TAP_TO_DEFINE_PAUSES));
+    public static final BooleanSetting LANGUAGE_LEARNING_TAP_TO_DEFINE_SHOW_SPEAK = new BooleanSetting("morphe_language_learning_tap_to_define_show_speak", TRUE, parent(LANGUAGE_LEARNING_TAP_TO_DEFINE));
+    public static final BooleanSetting LANGUAGE_LEARNING_TAP_TO_DEFINE_SHOW_RELOAD = new BooleanSetting("morphe_language_learning_tap_to_define_show_reload", TRUE, parent(LANGUAGE_LEARNING_TAP_TO_DEFINE));
+    public static final BooleanSetting LANGUAGE_LEARNING_TAP_TO_DEFINE_SHOW_PHRASE = new BooleanSetting("morphe_language_learning_tap_to_define_show_phrase", TRUE, parent(LANGUAGE_LEARNING_TAP_TO_DEFINE));
+    public static final BooleanSetting LANGUAGE_LEARNING_TAP_TO_DEFINE_SHOW_EDIT = new BooleanSetting("morphe_language_learning_tap_to_define_show_edit", TRUE, parent(LANGUAGE_LEARNING_TAP_TO_DEFINE));
+    public static final BooleanSetting LANGUAGE_LEARNING_TAP_TO_DEFINE_SHOW_SENSES = new BooleanSetting("morphe_language_learning_tap_to_define_show_senses", TRUE, parent(LANGUAGE_LEARNING_TAP_TO_DEFINE));
+    public static final BooleanSetting LANGUAGE_LEARNING_HIDE_CONTROLS_ON_PAUSE = new BooleanSetting("morphe_language_learning_hide_controls_on_pause", FALSE);
+    public static final BooleanSetting LANGUAGE_LEARNING_WORD_BANK = new BooleanSetting("morphe_language_learning_word_bank", FALSE);
+    public static final StringSetting LANGUAGE_LEARNING_COLOR_NEW = new StringSetting("morphe_language_learning_color_new", "#FFA726", parent(LANGUAGE_LEARNING_WORD_BANK));
+    public static final StringSetting LANGUAGE_LEARNING_COLOR_SEEN = new StringSetting("morphe_language_learning_color_seen", "#FFFFFF", parent(LANGUAGE_LEARNING_WORD_BANK));
+    public static final StringSetting LANGUAGE_LEARNING_COLOR_LEARNING = new StringSetting("morphe_language_learning_color_learning", "#FFD54F", parent(LANGUAGE_LEARNING_WORD_BANK));
+    public static final StringSetting LANGUAGE_LEARNING_COLOR_KNOWN = new StringSetting("morphe_language_learning_color_known", "#64B5F6", parent(LANGUAGE_LEARNING_WORD_BANK));
+    public static final BooleanSetting LANGUAGE_LEARNING_LEMMATIZE = new BooleanSetting("morphe_language_learning_lemmatize", TRUE, parent(LANGUAGE_LEARNING_WORD_BANK));
+    public static final IntegerSetting LANGUAGE_LEARNING_SEEN_AFTER = new IntegerSetting("morphe_language_learning_seen_after", 3, parent(LANGUAGE_LEARNING_WORD_BANK));
+    public static final BooleanSetting LANGUAGE_LEARNING_DUAL_SUBTITLES_BUTTON = new BooleanSetting("morphe_language_learning_dual_subtitles_button", FALSE, true);
+    public static final BooleanSetting LANGUAGE_LEARNING_PAUSE_AFTER_SEGMENT_BUTTON = new BooleanSetting("morphe_language_learning_pause_after_segment_button", FALSE, true);
+    public static final BooleanSetting LANGUAGE_LEARNING_SEEK_TO_SUBTITLE = new BooleanSetting("morphe_language_learning_seek_to_subtitle", FALSE);
+
     public static final BooleanSetting VOT_ENABLED = new BooleanSetting("morphe_vot_enabled", FALSE, true);
     public static final BooleanSetting VOT_SESSION_ENABLED = new BooleanSetting("morphe_vot_session_enabled", FALSE);
     public static final StringSetting VOT_CAPTION_LANGUAGE = new StringSetting("morphe_vot_caption_language", "app", parent(VOT_ENABLED));
@@ -1155,7 +1190,9 @@ public class Settings extends SharedYouTubeSettings {
     public static final IntegerSetting VOT_ORIGINAL_AUDIO_VOLUME = new IntegerSetting("morphe_vot_original_audio_volume", 50, parent(VOT_ENABLED));
     public static final IntegerSetting VOT_TRANSLATION_VOLUME = new IntegerSetting("morphe_vot_translation_volume", 100, parent(VOT_ENABLED));
     public static final IntegerSetting VOT_MAX_SPEECH_RATE = new IntegerSetting("morphe_vot_max_speech_rate", 15, parent(VOT_ENABLED));
-    public static final StringSetting VOT_TRANSLATION_SERVICE = new StringSetting("morphe_vot_translation_service", "google", parent(VOT_ENABLED));
+    public static final StringSetting VOT_TRANSLATION_SERVICE = new StringSetting("morphe_vot_translation_service", "google", new TranslationServiceAvailability());
+    public static final StringSetting VOT_GOOGLE_API_KEY = new StringSetting("morphe_vot_google_api_key", "", new GoogleServiceAvailability());
+    public static final StringSetting VOT_DEEPL_API_KEY = new StringSetting("morphe_vot_deepl_api_key", "", new DeepLServiceAvailability());
     public static final StringSetting VOT_OPENROUTER_API_KEY = new StringSetting("morphe_vot_openrouter_api_key", "", new OpenRouterServiceAvailability());
     public static final StringSetting VOT_OPENROUTER_MODEL = new StringSetting("morphe_vot_openrouter_model", "mistralai/mistral-nemo", new OpenRouterServiceAvailability());
     public static final StringSetting VOT_MYMEMORY_EMAIL = new StringSetting("morphe_vot_mymemory_email", "", new MyMemoryServiceAvailability());

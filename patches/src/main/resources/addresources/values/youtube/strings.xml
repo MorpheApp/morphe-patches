@@ -1659,6 +1659,99 @@ To show the \'Audio Track\' menu, change \'Spoof video streams\' to any client e
     <!-- layout.hide.time.hideTimestampPatch -->
     <string name="morphe_hide_timestamp_title">Hide video timestamp</string>
 
+    <!-- layout.languagelearning.languageLearningToolkitPatch -->
+    <string name="morphe_language_learning_screen_title">Language learning toolkit</string>
+    <string name="morphe_vot_service_deepl" translatable="false">DeepL</string>
+    <string name="morphe_vot_google_api_key_title">Google Translate API key</string>
+    <string name="morphe_vot_google_api_key_summary">Your Google Cloud Translation key. Without one the free endpoint is used, which is limited per address and starts refusing after a busy session.</string>
+    <string name="morphe_vot_deepl_api_key_title">DeepL API key</string>
+    <string name="morphe_vot_deepl_api_key_summary">Your DeepL key. A free key ends in :fx and is sent to DeepL\'s free endpoint; anything else goes to the paid one.</string>
+    <string name="morphe_vot_deepl_error">DeepL refused the request (%s). Check the API key.</string>
+    <string name="morphe_language_learning_match_audio_language_title">Match captions to the audio</string>
+    <string name="morphe_language_learning_match_audio_language_summary">Starts captions in the language the video is spoken in, rather than in the language you last chose. Videos that offer no automatic captions are left alone</string>
+    <string name="morphe_language_learning_dual_subtitles_title">Dual subtitles</string>
+    <string name="morphe_language_learning_dual_subtitles_summary">Shows the subtitles in the video language and your own language at the same time, whichever of the two you have selected. Nothing is added when the video is already in your language</string>
+    <string name="morphe_language_learning_target_language_title">Translate into</string>
+    <string name="morphe_language_learning_tap_to_define_title">Tap to define</string>
+    <string name="morphe_language_learning_tap_to_define_summary">Tapping a word in the subtitles opens a card with its translation, its part of speech, and a button that reads it aloud</string>
+    <string name="morphe_language_learning_tap_to_define_not_found">No translation found</string>
+    <!-- Spoken by a screen reader for the button that reads the word aloud. -->
+    <string name="morphe_language_learning_tap_to_define_speak">Read aloud</string>
+    <!-- Spoken by a screen reader for the button that looks the word up again. -->
+    <string name="morphe_language_learning_tap_to_define_reload">Look up again</string>
+    <!-- Spoken by a screen reader for the button that turns the card into a phrase. -->
+    <string name="morphe_language_learning_tap_to_define_phrase">Look up the phrase</string>
+    <!-- Spoken by a screen reader for the button that changes the translation by hand. -->
+    <string name="morphe_language_learning_tap_to_define_edit">Edit the translation</string>
+    <string name="morphe_language_learning_tap_to_define_phrase_hint">Tap the words the phrase covers</string>
+    <string name="morphe_language_learning_tap_to_define_style_title">Word card style</string>
+    <string name="morphe_language_learning_tap_to_define_style_entry_sheet">Bottom sheet</string>
+    <string name="morphe_language_learning_tap_to_define_style_entry_bubble">Bubble over the video</string>
+    <string name="morphe_language_learning_tap_to_define_reads_title">Read tapped words aloud</string>
+    <string name="morphe_language_learning_tap_to_define_reads_summary">Automatically speaks a word when its definition card opens</string>
+    <string name="morphe_language_learning_tap_to_define_pauses_title">Pause when defining</string>
+    <string name="morphe_language_learning_tap_to_define_pauses_summary">Stops playback when a word card opens, so the line it was read from is still on screen</string>
+    <string name="morphe_language_learning_tap_to_define_resumes_title">Continue when the card closes</string>
+    <string name="morphe_language_learning_tap_to_define_resumes_summary">Starts playback again as soon as the word card is dismissed</string>
+    <!-- Row label in the word card elements checklist dialog. -->
+    <string name="morphe_language_learning_tap_to_define_show_speak_title">Speak button</string>
+    <!-- Row label in the word card elements checklist dialog. -->
+    <string name="morphe_language_learning_tap_to_define_show_reload_title">Reload button</string>
+    <!-- Row label in the word card elements checklist dialog. -->
+    <string name="morphe_language_learning_tap_to_define_show_phrase_title">Phrase button</string>
+    <!-- Row label in the word card elements checklist dialog. -->
+    <string name="morphe_language_learning_tap_to_define_show_edit_title">Edit button</string>
+    <!-- Row label in the word card elements checklist dialog. -->
+    <string name="morphe_language_learning_tap_to_define_show_senses_title">Dictionary information</string>
+    <string name="morphe_language_learning_tap_to_define_elements_title">Elements shown on the card</string>
+    <string name="morphe_language_learning_tap_to_define_elements_summary_all">All shown</string>
+    <string name="morphe_language_learning_tap_to_define_elements_summary_some">%1$s of %2$s shown</string>
+    <string name="morphe_language_learning_pause_after_segment_title">Pause after each subtitle</string>
+    <string name="morphe_language_learning_pause_after_segment_summary">Stops playback as each subtitle line ends, so it can be read before the next one arrives. Press play to continue</string>
+    <string name="morphe_language_learning_hide_controls_on_pause_title">Hide controls when pausing</string>
+    <string name="morphe_language_learning_hide_controls_on_pause_summary">Keeps the player buttons out of the way when the toolkit stops playback, leaving the picture and the subtitles clear. Tap the player to bring them back</string>
+    <string name="morphe_language_learning_study_languages_title">Target languages</string>
+    <string name="morphe_language_learning_word_bank_title">Word bank</string>
+    <string name="morphe_language_learning_word_bank_summary">Keeps track of the words you have met in each target language, and colours them in the subtitles by how well you know them</string>
+    <string name="morphe_language_learning_color_new_title">New word colour</string>
+    <string name="morphe_language_learning_color_seen_title">Seen word colour</string>
+    <string name="morphe_language_learning_color_learning_title">Learning word colour</string>
+    <string name="morphe_language_learning_color_known_title">Known word colour</string>
+    <string name="morphe_language_learning_seek_to_subtitle_title">Seek by subtitle</string>
+    <string name="morphe_language_learning_seek_to_subtitle_summary">Rewind and fast-forward jump to the previous and next subtitle line instead of a fixed number of seconds. Rewinding part way through a line replays it from its start</string>
+    <string name="morphe_language_learning_dual_subtitles_button_title">Dual subtitles button</string>
+    <string name="morphe_language_learning_dual_subtitles_button_summary">Adds a player button that turns dual subtitles on and off</string>
+    <string name="morphe_language_learning_pause_after_segment_button_title">Pause after subtitle button</string>
+    <string name="morphe_language_learning_pause_after_segment_button_summary">Adds a player button that turns stopping after each subtitle on and off</string>
+    <string name="morphe_language_learning_lemmatize_title">Group word forms</string>
+    <string name="morphe_language_learning_lemmatize_summary">Files a word under its dictionary form, so that every way it can be written counts as one word. Turn this off to learn each form separately</string>
+    <string name="morphe_language_learning_seen_after_title">Times before a word is seen</string>
+    <string name="morphe_language_learning_seen_after_summary">How often a word has to turn up in the subtitles before it stops being coloured as new</string>
+    <string name="morphe_language_learning_word_banks_title">Word banks</string>
+    <string name="morphe_language_learning_word_bank_learn">Learn this word</string>
+    <string name="morphe_language_learning_word_bank_known">Mark as learned</string>
+    <string name="morphe_language_learning_word_bank_learn_toast">Added to your word bank</string>
+    <string name="morphe_language_learning_word_bank_known_toast">Marked as known</string>
+    <string name="morphe_language_learning_word_bank_empty">No words yet. Tap a word in the subtitles to add one</string>
+    <string name="morphe_language_learning_word_bank_no_languages">Choose your target languages first</string>
+    <string name="morphe_language_learning_word_bank_no_translation">No translation</string>
+    <string name="morphe_language_learning_word_bank_no_example">No example sentence</string>
+    <!-- Spoken by a screen reader for the button that changes a word. -->
+    <string name="morphe_language_learning_word_bank_edit">Edit</string>
+    <string name="morphe_language_learning_word_bank_forget">Remove</string>
+    <string name="morphe_language_learning_word_bank_forgotten">Removed from your word bank</string>
+    <!-- Spoken by a screen reader for the button that writes the words to a file. -->
+    <string name="morphe_language_learning_word_bank_export">Export</string>
+    <!-- Spoken by a screen reader for the button that clears a language. -->
+    <string name="morphe_language_learning_word_bank_reset">Reset</string>
+    <string name="morphe_language_learning_word_bank_reset_confirm">This forgets every word kept for this language, including which ones you have already met. It cannot be undone.</string>
+    <string name="morphe_language_learning_word_bank_reset_done">Word bank reset</string>
+    <string name="morphe_language_learning_word_bank_export_failed">Could not export the word bank</string>
+    <string name="morphe_language_learning_study_languages_summary_all">All languages</string>
+    <!-- Button that clears the selection, so that no language is left out. -->
+    <string name="morphe_language_learning_study_languages_search">Search languages</string>
+    <string name="morphe_language_learning_study_languages_all">All languages</string>
+
     <!-- layout.livechat.liveChatTranslatePatch -->
     <string name="morphe_live_chat_translate_screen_title">Live chat translation</string>
     <string name="morphe_live_chat_translate_screen_summary">Translate live chat and live chat replay messages</string>

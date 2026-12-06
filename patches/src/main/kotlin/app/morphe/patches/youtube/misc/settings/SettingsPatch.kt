@@ -534,6 +534,13 @@ object PreferenceScreen : BasePreferenceScreen(
         sorting = Sorting.UNSORTED,
         group = PLAYBACK
     )
+    val LANGUAGE_LEARNING = rootScreen(
+        key = "morphe_language_learning_screen",
+        icon = "language_learning",
+        sorting = Sorting.UNSORTED,
+        group = PLAYBACK,
+        legacyKey = "morphe_settings_screen_15_language_learning"
+    )
     val SPONSORBLOCK = rootScreen(
         key = "morphe_sponsorblock_screen",
         icon = "sponsorblock",

@@ -16,6 +16,7 @@ import androidx.annotation.Nullable;
 
 import org.json.JSONArray;
 import org.json.JSONException;
+import org.json.JSONObject;
 
 import java.io.IOException;
 import java.io.OutputStream;
@@ -49,6 +50,17 @@ public final class TextTranslator {
  */
     private static final String GOOGLE_ROMANIZE_URL =
             "https://translate.googleapis.com/translate_a/single?client=gtx&sl=auto&dt=t&dt=rm&tl=";
+
+    /**
+     * The endpoint a key buys, which answers at the rate the key is paying for rather than at
+     * whatever the free one is willing to give an anonymous caller today.
+     *
+     * <p>It takes each line as its own {@code q}, so the lines come back one to one instead of
+     * being joined with newlines and split again - which is what the free endpoint forces, and
+     * what loses a line whenever it decides to break a sentence somewhere else.
+     */
+    private static final String GOOGLE_TRANSLATE_KEYED_URL =
+            "https://translation.googleapis.com/language/translate/v2?key=";
 
     /**
      * {@code gtx} is rate limited by address in bursts that outlive a retry with backoff, and
@@ -195,6 +207,123 @@ public final class TextTranslator {
             batches.add(current);
         }
         return batches;
+    }
+
+    /**
+     * Lines as a service translated them, along with the language it read them as.
+     */
+    public static final class Translated {
+        public final List<String> lines;
+
+        /**
+         * The language the service says it recognised, or null when it did not say.
+         */
+        @Nullable
+        public final String sourceLanguage;
+
+        public Translated(List<String> lines, @Nullable String sourceLanguage) {
+            this.lines = lines;
+            this.sourceLanguage = sourceLanguage;
+        }
+    }
+
+    /**
+     * Translates one batch of lines, through the paid endpoint when a key was given and the free
+     * one otherwise. Always call off the main thread.
+     *
+     * @param apiKey A Google Cloud Translation key, or null to use the free endpoint.
+     */
+    public static List<String> translate(List<String> lines, String targetLanguage,
+                                         @Nullable String apiKey) throws Exception {
+        return apiKey == null || apiKey.isEmpty()
+                ? translate(lines, targetLanguage)
+                : translateWithKey(lines, targetLanguage, apiKey).lines;
+    }
+
+    /**
+     * Translates one batch of lines through the endpoint a key pays for.
+     *
+     * @param apiKey A Google Cloud Translation key.
+     */
+    public static Translated translateWithKey(List<String> lines, String targetLanguage,
+                                              String apiKey) throws Exception {
+        Utils.verifyOffMainThread();
+        final long startTime = System.currentTimeMillis();
+
+        StringBuilder body = new StringBuilder(100 * lines.size());
+        body.append("target=").append(encode(targetLanguage)).append("&format=text");
+        for (String line : lines) {
+            body.append("&q=").append(encode(line));
+        }
+
+        HttpURLConnection connection = Requester.openConnection(GOOGLE_TRANSLATE_KEYED_URL
+                + encode(apiKey));
+        connection.setRequestMethod("POST");
+        connection.setConnectTimeout(CONNECT_TIMEOUT_MILLISECONDS);
+        connection.setReadTimeout(READ_TIMEOUT_MILLISECONDS);
+        connection.setRequestProperty("Content-Type", "application/x-www-form-urlencoded");
+        connection.setDoOutput(true);
+
+        byte[] encoded = body.toString().getBytes(StandardCharsets.UTF_8);
+        connection.setFixedLengthStreamingMode(encoded.length);
+        try (OutputStream stream = connection.getOutputStream()) {
+            stream.write(encoded);
+        }
+
+        final int code = connection.getResponseCode();
+        if (code != 200) {
+            throw new TranslationHttpException(code, "Translation HTTP status: " + code
+                    + " language: " + targetLanguage
+                    + " response: " + Requester.parseString(connection));
+        }
+
+        JSONArray translations = new JSONObject(Requester.parseString(connection))
+                .getJSONObject("data")
+                .getJSONArray("translations");
+
+        List<String> translated = new ArrayList<>(translations.length());
+        String sourceLanguage = null;
+        for (int i = 0, length = translations.length(); i < length; i++) {
+            JSONObject translation = translations.getJSONObject(i);
+            translated.add(unescape(translation.optString("translatedText", "")));
+
+            if (sourceLanguage == null) {
+                String detected = translation.optString("detectedSourceLanguage", "");
+                if (!detected.isEmpty()) {
+                    sourceLanguage = detected;
+                }
+            }
+        }
+
+        String read = sourceLanguage;
+        Logger.printDebug(() -> "Translation complete with a key: " + targetLanguage
+                + " lines: " + lines.size()
+                + " read as: " + read
+                + " fetchTime: " + (System.currentTimeMillis() - startTime) + "ms");
+        return new Translated(translated, sourceLanguage);
+    }
+
+    /**
+     * Undoes the few entities the endpoint writes even when asked for plain text, so that an
+     * apostrophe reads as one rather than as {@code &#39;}.
+     */
+    private static String unescape(String text) {
+        if (text.indexOf('&') < 0) {
+            return text;
+        }
+        return text.replace("&#39;", "'")
+                .replace("&quot;", "\"")
+                .replace("&lt;", "<")
+                .replace("&gt;", ">")
+                .replace("&nbsp;", " ")
+                // Last, so that an escaped ampersand does not turn the text after it into an
+                // entity that was never there.
+                .replace("&amp;", "&");
+    }
+
+    private static String encode(String value) throws Exception {
+        //noinspection CharsetObjectCanBeUsed
+        return URLEncoder.encode(value, StandardCharsets.UTF_8.name());
     }
 
     /**

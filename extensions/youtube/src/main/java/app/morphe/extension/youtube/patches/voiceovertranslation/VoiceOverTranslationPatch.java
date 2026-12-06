@@ -8,6 +8,8 @@
 package app.morphe.extension.youtube.patches.voiceovertranslation;
 
 import static app.morphe.extension.shared.StringRef.str;
+import static app.morphe.extension.youtube.patches.voiceovertranslation.TranscriptTranslator.TRANSLATION_SERVICE_DEEPL;
+import static app.morphe.extension.youtube.patches.voiceovertranslation.TranscriptTranslator.TRANSLATION_SERVICE_GOOGLE;
 import static app.morphe.extension.youtube.patches.voiceovertranslation.TranscriptTranslator.TRANSLATION_SERVICE_MY_MEMORY;
 import static app.morphe.extension.youtube.patches.voiceovertranslation.TranscriptTranslator.TRANSLATION_SERVICE_OPENROUTER;
 
@@ -85,6 +87,30 @@ public class VoiceOverTranslationPatch {
         @Override
         public boolean isAvailable() {
             return Settings.VOT_TRANSLATION_SERVICE.get().equals(TRANSLATION_SERVICE_MY_MEMORY);
+        }
+
+        @Override
+        public List<Setting<?>> getParentSettings() {
+            return List.of(Settings.VOT_TRANSLATION_SERVICE);
+        }
+    }
+
+    public static class GoogleServiceAvailability implements Setting.Availability {
+        @Override
+        public boolean isAvailable() {
+            return Settings.VOT_TRANSLATION_SERVICE.get().equals(TRANSLATION_SERVICE_GOOGLE);
+        }
+
+        @Override
+        public List<Setting<?>> getParentSettings() {
+            return List.of(Settings.VOT_TRANSLATION_SERVICE);
+        }
+    }
+
+    public static class DeepLServiceAvailability implements Setting.Availability {
+        @Override
+        public boolean isAvailable() {
+            return Settings.VOT_TRANSLATION_SERVICE.get().equals(TRANSLATION_SERVICE_DEEPL);
         }
 
         @Override
@@ -935,6 +961,18 @@ public class VoiceOverTranslationPatch {
         } catch (Exception ex) {
             logError(() -> "showOpenRouterCreditsDialog failure", ex);
         }
+    }
+
+    /**
+     * Says once per video that DeepL refused, since every batch after the first would say the
+     * same thing about the same key.
+     */
+    static void notifyDeepLError(int httpCode, @Nullable String said) {
+        if (httpErrorDialogShownThisVideo) return;
+        httpErrorDialogShownThisVideo = true;
+
+        Logger.printDebug(() -> "DeepL refused with " + httpCode + ": " + said);
+        Utils.showToastLong(str("morphe_vot_deepl_error", httpCode));
     }
 
     static void notifyMyMemoryError(int responseStatus, @Nullable String details) {
