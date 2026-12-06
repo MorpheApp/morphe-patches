@@ -16,6 +16,10 @@
         <string name="summary_key">"First 'item' text
 Second \"item\" text"</string>
 
+    Optional <setting key>_ai_hint strings are only read by the AI settings search and are never
+    shown in the app. Use them to describe what a setting does, or the problem it fixes, in
+    everyday words that are not already in the title or summary.
+
 -->
 <resources>
   <!-- ad.hideAdsPatch -->
@@ -684,7 +688,8 @@ Pro přístup k Nastavení povolte tlačítko Nastavení přes Navigace → Nás
   <string name="morphe_community_captions_title">Povolit komunitní titulky</string>
   <string name="morphe_community_captions_summary">K vyhledání veřejných titulků odešle aktuální ID videa z YouTube do NekoCap. Obsah titulků se načte až ve chvíli, kdy si vyberete stopu.</string>
   <string name="morphe_community_captions_provider">NekoCap</string>
-  <string name="morphe_community_captions_track">%1$s · %2$s\n%3$s · %4$d laiků</string>
+  <string name="morphe_community_captions_track">"%1$s · %2$s
+%3$s · %4$s likes"</string>
   <string name="morphe_community_captions_unknown_author">Neznámý překladatel</string>
   <string name="morphe_community_captions_verified">Ověřeno</string>
   <string name="morphe_community_captions_unverified">Neověřeno</string>
@@ -864,31 +869,18 @@ Vyhledávání odesílá ID videa, nikoli soubory cookie YouTube ani přihlašov
   <string name="morphe_caption_language_order_empty">Jazyk vybírá YouTube</string>
   <string name="morphe_caption_favorites_title">Oblíbené jazyky</string>
   <string name="morphe_caption_favorites_empty">Žádné oblíbené jazyky</string>
-  <string name="morphe_caption_language_add">Přidat jazyk</string>
-  <string name="morphe_caption_language_up">Přesun nahoru</string>
-  <string name="morphe_caption_language_down">Přesun dolů</string>
-  <string name="morphe_caption_language_remove">Odstranit</string>
   <string name="morphe_caption_language_separator">", "</string>
   <string name="morphe_caption_translation_menu_title">Menu Automatický překlad</string>
   <string name="morphe_caption_translation_menu_summary">Oblíbené, nedávno použité jazyky a další jazyky</string>
-  <string name="morphe_caption_translation_menu_options">Možnosti menu</string>
   <string name="morphe_caption_translation_menu_recent">Zobrazit nedávno použité jazyky</string>
   <string name="morphe_caption_translation_menu_additional">Zobrazit více jazyků</string>
-  <string name="morphe_caption_favorites_add">Přidat do oblíbených</string>
   <string name="morphe_caption_language_search">Vyhledat jazyky</string>
   <string name="morphe_caption_language_app">Jazyk aplikace</string>
   <string name="morphe_caption_language_selected">Vybrané jazyky</string>
   <string name="morphe_caption_language_no_matches">Žádné odpovídající jazyky</string>
-  <string name="morphe_caption_language_drag">Přetáhněte pro změnu pořadí %s</string>
-  <string name="morphe_caption_language_action">%1$s: %2$s</string>
   <string name="morphe_caption_language_priority_hint">Bude použit váš první dostupný jazyk.</string>
   <string name="morphe_caption_language_available">Dostupné jazyky</string>
-  <string name="morphe_caption_language_limit">Maximálně %d jazyků. Chcete-li přidat další, odeberte jeden z existujících.</string>
-  <string name="morphe_caption_language_modes">Režimy jazyků</string>
-  <string name="morphe_caption_language_priority_row">Priorita %1$d, %2$s</string>
-  <string name="morphe_caption_language_unsaved_title">Neuložené změny</string>
-  <string name="morphe_caption_language_unsaved_message">Chcete se vrátit bez uložení preferencí jazyka?</string>
-  <string name="morphe_caption_language_discard">Zahodit změny</string>
+  <string name="morphe_caption_language_limit">Maximálně %s jazyků. Odstraňte jeden, abyste mohli přidat jiný.</string>
   <string name="morphe_caption_menu_favorites_summary">Oblíbené: %s</string>
   <string name="morphe_caption_menu_recent_enabled">Zapnout nedávné jazyky</string>
   <string name="morphe_caption_menu_additional_enabled">Zapnout další jazyky</string>
@@ -901,7 +893,6 @@ Vyhledávání odesílá ID videa, nikoli soubory cookie YouTube ani přihlašov
   <string name="morphe_secondary_caption_language_summary">Po výběru jazyka zapněte bilingvní titulky v menu Titulky přehrávače. Nahrané stopy si zachovají své časování a styly. Pokud titulky překládá externí služba, aplikace odešle text titulků této službě.</string>
   <string name="morphe_stable_caption_blocks_title">Stabilní bloky titulků</string>
   <string name="morphe_stable_caption_blocks_summary">Zobrazit automatické titulky jako celé bloky</string>
-  <string name="morphe_caption_secondary_picker_hint">Vyberte druhý jazyk titulků. Během přehrávání otevřete menu Titulky přehrávače a zapněte bilingvní titulky.</string>
   <string name="morphe_caption_secondary_status_preparing">Příprava druhých titulků…</string>
   <string name="morphe_caption_secondary_status_unavailable">Sekundární titulky nejsou k dispozici</string>
   <string name="morphe_caption_secondary_status_retry">Druhá překladová verze titulků je dočasně nedostupná</string>
@@ -1096,6 +1087,8 @@ Automobilní rozvržení
   <string name="morphe_enhanced_ambient_mode_smoothing_summary">Jak dlouho trvá, než světlo následuje video. Při hodnotě 0 následuje video velmi přesně</string>
   <string name="morphe_enhanced_ambient_mode_strength_title">Intenzita světla</string>
   <string name="morphe_enhanced_ambient_mode_strength_summary">Nastavuje intenzitu světla na stránce s hodinami a u černých pruhů</string>
+  <string name="morphe_shorts_ambient_mode_title">Ambientní režim Shorts</string>
+  <string name="morphe_shorts_ambient_mode_summary">Vyplní tmavé oblasti kolem Shorts jemnou září v barvách videa</string>
   <!-- layout.hide.autoplaypreview.hideAutoplayPreviewPatch -->
   <string name="morphe_hide_autoplay_preview_title">Skrýt náhled automatického přehrávání</string>
   <string name="morphe_hide_autoplay_preview_summary">Skryje náhled nadcházejícího videa v režimu celé obrazovky před zahájením automatického přehrávání</string>
@@ -1129,6 +1122,7 @@ Nastavení → Přehrávání (nebo Automatické přehrávání) → Automaticky
   <string name="morphe_hide_channel_watermark_title">Skrýt vodoznak kanálu</string>
   <string name="morphe_hide_chapters_button_title">Skrýt tlačítko Kapitoly</string>
   <string name="morphe_hide_community_posts_title">Skrýt příspěvky komunity</string>
+  <string name="morphe_hide_community_posts_screen_summary">Vyberte, kde chcete skrýt příspěvky komunity</string>
   <string name="morphe_hide_compact_banner_title">Skrýt kompaktní bannery</string>
   <string name="morphe_hide_compact_banner_summary">Skryje kompaktní bannery a mezery mezi některými prvky</string>
   <string name="morphe_hide_crowdfunding_box_title">Skrýt box financování projektu</string>
@@ -1955,12 +1949,13 @@ Seznam se stahuje z GitHubu a videa jsou filtrována na vašem zařízení"</str
   <string name="morphe_ghost_play_channels_loading_details">Načítání nedávných videí…</string>
   <string name="morphe_ghost_play_channels_no_recent_videos">Nebyla nalezena žádná nedávná videa (klepnutím zkuste znovu)</string>
   <string name="morphe_ghost_play_channels_recent_videos">Nedávná videa</string>
+  <string name="morphe_ghost_play_channels_search_count">Nalezeno %s kanálů — klepněte na Přidat pro zapnutí auto-ghost</string>
   <string name="morphe_ghost_play_channels_search_error">Hledání selhalo. Zkontrolujte připojení a zkuste to znovu.</string>
   <string name="morphe_ghost_play_channels_search_guide">Zadejte název kanálu, @uživatelské jméno nebo URL kanálu na YouTube a klepněte na Hledat</string>
   <string name="morphe_ghost_play_channels_search_hint">Název kanálu, @uživatelské jméno nebo URL…</string>
   <string name="morphe_ghost_play_channels_search_no_results">Pro tento dotaz nebyly nalezeny žádné kanály</string>
   <string name="morphe_ghost_play_channels_searching">Hledání kanálů na YouTube…</string>
-  <string name="morphe_ghost_play_channels_tab_saved">Přidáno (%d)</string>
+  <string name="morphe_ghost_play_channels_tab_saved">Přidáno (%s)</string>
   <string name="morphe_ghost_play_channels_tab_search">Hledat &amp; Přidat</string>
   <string name="morphe_ghost_play_enabled_title">Povolit Ghost mode</string>
   <string name="morphe_ghost_play_enabled_summary">Umožňuje sledovat vybraná videa, Shorts, vyhledávání, kanály nebo celé relace, aniž by to ovlivnilo historii sledování nebo doporučení</string>
@@ -1985,7 +1980,7 @@ Seznam se stahuje z GitHubu a videa jsou filtrována na vašem zařízení"</str
   <string name="morphe_ghost_play_history_item_removed_toast">Odebráno z místní historie Ghost</string>
   <string name="morphe_ghost_play_history_limit_title">Limit místní historie Ghost</string>
   <string name="morphe_ghost_play_history_limit_summary">Maximální počet videí uložených na zařízení (nejstarší záznamy jsou automaticky odstraněny)</string>
-  <string name="morphe_ghost_play_history_limit_summary_active">%1$s · uloženo %2$d videí (%3$s)</string>
+  <string name="morphe_ghost_play_history_limit_summary_active">%1$s · uloženo %2$s videí (%3$s)</string>
   <string name="morphe_ghost_play_history_limit_summary_empty">%1$s · žádná uložená videa</string>
   <string name="morphe_ghost_play_history_limit_100">100 videí</string>
   <string name="morphe_ghost_play_history_limit_500">500 videí</string>
@@ -1993,24 +1988,27 @@ Seznam se stahuje z GitHubu a videa jsou filtrována na vašem zařízení"</str
   <string name="morphe_ghost_play_history_limit_unlimited">Neomezeně</string>
   <string name="morphe_ghost_play_history_no_match">V lokální historii Ghost nebyly nalezeny žádná odpovídající videa</string>
   <string name="morphe_ghost_play_history_search_hint">Filtrovat podle názvu videa nebo kanálu…</string>
+  <string name="morphe_ghost_play_history_subtitle_size">%s videí (%s) · klepnutím obnovíte v režimu Ghost, podržením odstraníte</string>
   <string name="morphe_ghost_play_local_history_title">Uchovat místní ghost historii</string>
   <string name="morphe_ghost_play_local_history_summary">Zapamatovává si videa v Ghost módu a pozice přehrávání pouze na tomto zařízení (nikdy nejsou odeslány do YouTube)</string>
   <string name="morphe_ghost_play_manage_channels_title">Auto-ghost kanály</string>
   <string name="morphe_ghost_play_manage_channels_summary">Hledejte, přidávejte, kontrolujte a spravujte kanály, které se vždy přehrávají v ghost režimu</string>
+  <string name="morphe_ghost_play_manage_channels_summary_count">Konfigurováno %s kanálů — klepnutím vyhledejte, zkontrolujte nebo odstraňte</string>
   <string name="morphe_ghost_play_mode_active_title">Ghost mode aktivní</string>
   <string name="morphe_ghost_play_mode_active_summary">Když je tato funkce ZAPNUTÁ, každé video, které normálně otevřete z feedů, souvisejících videí nebo vyhledávání, se přehráje v Ghost režimu bez nutnosti použít menu se třemi tečkami a vyhledávání se neukládají do historie vyhledávání</string>
   <string name="morphe_ghost_play_persist_mode_title">Zapamatovat si Ghost mód po restartování aplikace</string>
   <string name="morphe_ghost_play_persist_mode_summary">Udržuje Ghost mód ZAPNUTÝ i po zavření a opětovném otevření YouTube</string>
   <string name="morphe_ghost_play_player_button_title">Zobrazit tlačítko pro Ghost mód</string>
   <string name="morphe_ghost_play_player_button_summary">Zobrazí přepínač Ghost módu ve videopřehrávači (dlouhý stisk pro rychlé ovládání)</string>
-  <string name="morphe_ghost_play_quick_channel_manage_btn">Seznam (%d)</string>
+  <string name="morphe_ghost_play_quick_channel_count">Konfigurováno %s kanálů</string>
+  <string name="morphe_ghost_play_quick_channel_manage_btn">Seznam (%s)</string>
   <string name="morphe_ghost_play_quick_channel_state_off">Auto-ghost VYZapnuto pro tento kanál</string>
   <string name="morphe_ghost_play_quick_channel_state_on">Auto-ghost ZAPNUTO pro tento kanál</string>
   <string name="morphe_ghost_play_quick_power_hint">Klepnutím přepněte režim Ghost</string>
   <string name="morphe_ghost_play_quick_timer_title">Časovaný režim Ghost</string>
   <string name="morphe_ghost_play_quick_timer_cancel_keep_on">Vymazat časovač (ponechat ZAPNUTO)</string>
   <string name="morphe_ghost_play_quick_timer_change">Změnit čas</string>
-  <string name="morphe_ghost_play_quick_timer_running">Časovač aktivní · zbývá %d min</string>
+  <string name="morphe_ghost_play_quick_timer_running">Časovač aktivní · zbývá %s min</string>
   <string name="morphe_ghost_play_quick_timer_running_sub">Po dokončení automaticky přepne zpět do normálního režimu</string>
   <string name="morphe_ghost_play_quick_timer_sub">Klepnutím vyberte trvání</string>
   <string name="morphe_ghost_play_session_off_toast">Režim Ghost vypnut — návrat k normálnímu přehrávání</string>
@@ -2020,14 +2018,16 @@ Seznam se stahuje z GitHubu a videa jsou filtrována na vašem zařízení"</str
   <string name="morphe_ghost_play_timer_cancelled_keep_on_toast">Časovač zrušen — režim Ghost zůstává ZAPNUTÝ</string>
   <string name="morphe_ghost_play_timer_custom_hint">Vlastní počet minut (1–720)…</string>
   <string name="morphe_ghost_play_timer_invalid_toast">Zadejte délku od 1 do 720 minut</string>
+  <string name="morphe_ghost_play_timer_set_toast">Režim Ghost aktivní po dobu %s minut</string>
   <string name="morphe_ghost_play_toolbar_button_title">Zobrazit přepínač Ghost módu v horní liště</string>
   <string name="morphe_ghost_play_toolbar_button_summary">Umístí kompaktní přepínač Ghost módu vedle ikon v horní liště (klepnutím přepnete, dlouhým stisknutím otevřete rychlé ovládání)</string>
-  <string name="morphe_ghost_play_toolbar_timed_badge">%dm</string>
+  <string name="morphe_ghost_play_toolbar_timed_badge">%sm</string>
   <string name="morphe_ghost_play_video_active_toast">Režim Ghost je aktivní — historie zhlédnutí a doporučení jsou chráněny</string>
   <string name="morphe_ghost_play_video_off_toast">Režim Ghost je pro toto video VYPNUT</string>
   <string name="morphe_ghost_play_view_history_title">Otevřít místní historii Ghost</string>
   <string name="morphe_ghost_play_view_history_summary">Zobrazte, vyhledejte, pokračujte v režimu Ghost nebo vymažte historii ve zařízení</string>
   <string name="morphe_ghost_play_view_history_summary_empty">Dosud nebyla žádná videa nahrána (uložena pouze v tomto zařízení)</string>
+  <string name="morphe_ghost_play_view_history_summary_count">%1$s videí uloženo v zařízení (%2$s) — klepněte pro zobrazení nebo pokračování</string>
   <!-- misc.settings.settingsPatch -->
   <string name="morphe_native_snackbar_title">Zobrazit zprávy v YouTube snackbaru</string>
   <string name="morphe_native_snackbar_summary">Zprávy Morphe, jako potvrzení tlačítka přehrávače, se zobrazují v YouTube snackbaru místo vyskakovacího okna</string>
@@ -2445,4 +2445,9 @@ Klepnutím zde otevřete OpenRouter.ai"</string>
   <string name="morphe_export_transcript_saved">Přepis byl uložen</string>
   <string name="morphe_export_transcript_error">Nepodařilo se přepis uložit</string>
   <string name="morphe_captions_about_community_ass_summary">Komunitní stopy ASS/SSA využívají libass pro autorské styly a animace. Jejich rozvržení odpovídá skriptu, nikoliv běžným ovládacím prvkům vzhledu. Chybějící písma mohou změnit výsledek. Pokud nelze načíst nativní knihovny, například u některých instalací s rootem, tyto stopy se nevypsou.</string>
+  <!-- misc.assistant.settingsAssistantPatch -->
+  <string name="morphe_youtube_builtin_appearance_title">Vzhled</string>
+  <string name="morphe_youtube_builtin_captions_title">Titulky</string>
+  <string name="morphe_youtube_builtin_app_language_title">Jazyk aplikace</string>
+  <string name="morphe_youtube_builtin_notifications_title">Oznámení</string>
 </resources>

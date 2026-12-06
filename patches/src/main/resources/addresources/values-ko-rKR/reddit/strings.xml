@@ -16,6 +16,10 @@
         <string name="summary_key">"First 'item' text
 Second \"item\" text"</string>
 
+    Optional <setting key>_ai_hint strings are only read by the AI settings search and are never
+    shown in the app. Use them to describe what a setting does, or the problem it fixes, in
+    everyday words that are not already in the title or summary.
+
 -->
 <resources>
   <!-- ad.hideAdsPatch -->
@@ -58,6 +62,10 @@ Second \"item\" text"</string>
   <string name="morphe_feed_auto_scroll_speed_entry_very_fast">매우 빠르게</string>
   <string name="morphe_feed_auto_scroll_start">자동 스크롤 시작</string>
   <string name="morphe_feed_auto_scroll_stop">자동 스크롤 중지</string>
+  <!-- layout.snapscroll.snapFeedScrollPatch -->
+  <string name="morphe_snap_feed_scroll_title">피드 스냅 스크롤</string>
+  <string name="morphe_snap_feed_scroll_summary_on">빠르게 쓸어 넘기면 다음 또는 이전 게시물의 상단으로 부드럽게 이동합니다. 천천히 드래그하면 평소처럼 스크롤됩니다</string>
+  <string name="morphe_snap_feed_scroll_summary_off">빠르게 쓸어 넘겨 피드를 자유롭게 스크롤합니다</string>
   <!-- layout.avatars.highQualityAvatarsPatch -->
   <string name="morphe_high_quality_avatars_title">고화질 아바타</string>
   <string name="morphe_high_quality_avatars_summary">사용자 아바타를 전체 해상도로 표시합니다</string>
@@ -165,6 +173,8 @@ Second \"item\" text"</string>
   <string name="morphe_glass_navigation_bar_color_entry_auto">자동</string>
   <string name="morphe_glass_navigation_bar_color_entry_light">라이트</string>
   <string name="morphe_glass_navigation_bar_color_entry_dark">다크</string>
+  <string name="morphe_glass_navigation_bar_grain_title">그레인</string>
+  <string name="morphe_glass_navigation_bar_grain_summary">프로스티드 아크릴처럼 유리 위에 미세한 입자를 추가하며, 강한 블러 처리 시 발생하는 컬러 밴딩 현상도 숨겨줍니다</string>
   <string name="morphe_glass_navigation_bar_height_title">높이</string>
   <string name="morphe_glass_navigation_bar_height_summary">휴대전화에서 바의 높이</string>
   <string name="morphe_glass_navigation_bar_label_beside_icon_title">아이콘 옆에 레이블 표시</string>
@@ -184,6 +194,10 @@ Second \"item\" text"</string>
   <string name="morphe_glass_navigation_bar_preset_entry_material">Material 3</string>
   <string name="morphe_glass_navigation_bar_preset_entry_one_ui">One UI</string>
   <string name="morphe_glass_navigation_bar_preset_entry_color_os">ColorOS</string>
+  <string name="morphe_glass_navigation_bar_readability_title">가독성</string>
+  <string name="morphe_glass_navigation_bar_readability_summary">밝은 프로스티드 유리 뒤의 페이지는 밝게, 어두운 유리 뒤는 어둡게 처리하여 아이콘과 레이블을 명확하게 유지합니다</string>
+  <string name="morphe_glass_navigation_bar_refraction_title">굴절</string>
+  <string name="morphe_glass_navigation_bar_refraction_summary">프로스티드 글래스가 렌즈처럼 가장자리 뒤의 페이지를 굴절시킵니다</string>
   <string name="morphe_glass_navigation_bar_round_ends_title">둥근 끝부분</string>
   <string name="morphe_glass_navigation_bar_round_ends_summary_on">끝부분이 완전히 둥급니다</string>
   <string name="morphe_glass_navigation_bar_round_ends_summary_off">끝부분의 모서리가 둥급니다</string>
@@ -191,9 +205,14 @@ Second \"item\" text"</string>
   <string name="morphe_glass_navigation_bar_search_button_summary_on">검색은 내비게이션 바 옆 또는 태블릿의 사이드 레일 아래에 있는 원형 버튼입니다. 바 안에 넣으려면 \'내비게이션 바 편집\'에서 검색을 추가하세요</string>
   <string name="morphe_glass_navigation_bar_search_button_summary_off">검색은 홈 상단에 있습니다</string>
   <string name="morphe_glass_navigation_bar_search_button_label">검색</string>
+  <string name="morphe_glass_navigation_bar_shine_title">광택</string>
+  <string name="morphe_glass_navigation_bar_shine_summary">유리 가장자리에 빛이 맺히며, 모서리 부분이 더 밝고 상단을 따라 부드러운 광채가 나타납니다</string>
   <string name="morphe_glass_navigation_bar_show_labels_title">레이블 표시</string>
   <string name="morphe_glass_navigation_bar_show_labels_summary_on">버튼에 레이블이 표시됩니다</string>
   <string name="morphe_glass_navigation_bar_show_labels_summary_off">버튼에 아이콘만 표시됨</string>
+  <string name="morphe_glass_navigation_bar_sliding_selection_title">슬라이딩 선택</string>
+  <string name="morphe_glass_navigation_bar_sliding_selection_summary_on">하이라이트가 선택한 버튼으로 슬라이드하며 이동합니다</string>
+  <string name="morphe_glass_navigation_bar_sliding_selection_summary_off">하이라이트가 슬라이드 없이 선택한 버튼으로 이동합니다</string>
   <string name="morphe_glass_navigation_bar_strength_title">대비</string>
   <string name="morphe_glass_navigation_bar_strength_entry_clear">지우기</string>
   <string name="morphe_glass_navigation_bar_strength_entry_balanced">균형 잡힘</string>
@@ -280,6 +299,8 @@ Second \"item\" text"</string>
   <string name="morphe_navigation_bar_shortcut_morphe_editor">Morphe 설정</string>
   <string name="morphe_navigation_bar_shortcut_popular">인기 항목</string>
   <string name="morphe_navigation_bar_shortcut_popular_editor">r/인기</string>
+  <string name="morphe_navigation_bar_shortcut_saved">저장됨</string>
+  <string name="morphe_navigation_bar_shortcut_saved_editor">저장된 게시물</string>
   <string name="morphe_navigation_bar_shortcut_settings">설정</string>
   <string name="morphe_navigation_bar_shortcut_settings_editor">Reddit 설정</string>
   <string name="morphe_navigation_bar_tab_answers">답변</string>
@@ -294,7 +315,7 @@ Second \"item\" text"</string>
   <string name="morphe_navigation_bar_tabs_title">내비게이션 바 편집</string>
   <string name="morphe_navigation_bar_tabs_dialog_summary_profile">드래그하여 순서를 변경하세요. 홈은 삭제할 수 없습니다. 내 프로필을 삭제하면 상단 바에 아이콘으로 표시됩니다. 변경 사항은 Reddit을 재시작한 후 적용됩니다.</string>
   <string name="morphe_navigation_bar_tabs_dialog_summary">드래그하여 순서를 변경하세요. 홈과 내 프로필은 삭제할 수 없습니다. 변경 사항은 Reddit을 재시작한 후 적용됩니다.</string>
-  <string name="morphe_navigation_bar_tabs_full">바에는 최대 %d개의 버튼을 넣을 수 있습니다. 다른 버튼을 추가하려면 하나를 제거하세요.</string>
+  <string name="morphe_navigation_bar_tabs_full">바에는 최대 %s개의 버튼을 배치할 수 있습니다. 다른 버튼을 추가하려면 하나를 제거하세요.</string>
   <string name="morphe_navigation_bar_tabs_removed">제거됨</string>
   <string name="morphe_subreddit_create_button_title">커뮤니티 내 만들기 버튼</string>
   <string name="morphe_subreddit_create_button_summary">내비게이션 바에서 \'만들기\'가 제거되었을 때 커뮤니티에 게시물 작성 버튼을 표시합니다</string>
@@ -416,6 +437,8 @@ Second \"item\" text"</string>
   <!-- layout.statusbar.seeThroughStatusBarPatch -->
   <string name="morphe_see_through_status_bar_title">투명 상태 표시줄</string>
   <string name="morphe_see_through_status_bar_summary">홈 피드가 상태 표시줄 아래로 스크롤되며 자연스럽게 사라집니다. 전화기 레이아웃 전용</string>
+  <string name="morphe_see_through_status_bar_fade_title">상태바 페이드</string>
+  <string name="morphe_see_through_status_bar_fade_summary">상태바 아래의 피드 상단을 어둡게 처리하여 시계와 아이콘을 계속 읽을 수 있게 합니다. 상태바를 완전히 투명하게 만들려면 이 설정을 끄세요</string>
   <!-- layout.subredditdialog.removeSubRedditDialogPatch -->
   <string name="morphe_remove_mature_post_dialog_title">성인용 게시물 경고 제거 대화상자</string>
   <string name="morphe_remove_mature_post_dialog_summary">18세 이상 게시물을 열 때 성인용 콘텐츠 경고를 자동으로 수락합니다. Reddit 설정에서 성인용 콘텐츠가 활성화되어 있어야 합니다</string>
@@ -634,4 +657,6 @@ Second \"item\" text"</string>
   <string name="morphe_share_post_content_preparing">공유 준비 중…</string>
   <!-- Shared Reddit strings -->
   <string name="morphe_filters_saved">변경 사항을 적용하려면 피드를 새로 고침하세요</string>
+  <!-- misc.assistant.settingsAssistantPatch -->
+  <string name="morphe_reddit_builtin_notifications_title">알림</string>
 </resources>

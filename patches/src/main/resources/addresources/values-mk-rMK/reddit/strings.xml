@@ -16,6 +16,10 @@
         <string name="summary_key">"First 'item' text
 Second \"item\" text"</string>
 
+    Optional <setting key>_ai_hint strings are only read by the AI settings search and are never
+    shown in the app. Use them to describe what a setting does, or the problem it fixes, in
+    everyday words that are not already in the title or summary.
+
 -->
 <resources>
   <!-- ad.hideAdsPatch -->
@@ -58,6 +62,10 @@ Second \"item\" text"</string>
   <string name="morphe_feed_auto_scroll_speed_entry_very_fast">Многу брзо</string>
   <string name="morphe_feed_auto_scroll_start">Започни автоматско скролање</string>
   <string name="morphe_feed_auto_scroll_stop">Запри автоматско скролање</string>
+  <!-- layout.snapscroll.snapFeedScrollPatch -->
+  <string name="morphe_snap_feed_scroll_title">Скролање на фидо со snap</string>
+  <string name="morphe_snap_feed_scroll_summary_on">Секое брзо поместување се лизга до врвот на следната или претходната објава. Бавното влечење скрола како вообичаено</string>
+  <string name="morphe_snap_feed_scroll_summary_off">Брзото поместување го скрола фидото слободно</string>
   <!-- layout.avatars.highQualityAvatarsPatch -->
   <string name="morphe_high_quality_avatars_title">Аватари со висок квалитет</string>
   <string name="morphe_high_quality_avatars_summary">Прикажува кориснички аватари во полна резолуција</string>
@@ -165,6 +173,8 @@ Second \"item\" text"</string>
   <string name="morphe_glass_navigation_bar_color_entry_auto">Автоматски</string>
   <string name="morphe_glass_navigation_bar_color_entry_light">Светла</string>
   <string name="morphe_glass_navigation_bar_color_entry_dark">Темна</string>
+  <string name="morphe_glass_navigation_bar_grain_title">Зрно</string>
+  <string name="morphe_glass_navigation_bar_grain_summary">Фин зрнест ефект врз стаклото, како мати акрил. Исто така ги прикрива колорните ленти при силно заматување</string>
   <string name="morphe_glass_navigation_bar_height_title">Висина</string>
   <string name="morphe_glass_navigation_bar_height_summary">Висина на лентата на телефоните</string>
   <string name="morphe_glass_navigation_bar_label_beside_icon_title">Етикета до иконата</string>
@@ -184,6 +194,10 @@ Second \"item\" text"</string>
   <string name="morphe_glass_navigation_bar_preset_entry_material">Material 3</string>
   <string name="morphe_glass_navigation_bar_preset_entry_one_ui">One UI</string>
   <string name="morphe_glass_navigation_bar_preset_entry_color_os">ColorOS</string>
+  <string name="morphe_glass_navigation_bar_readability_title">Читливост</string>
+  <string name="morphe_glass_navigation_bar_readability_summary">Ја осветлува страницата зад светлото мати стакло и ја затемнува зад темното стакло, за иконите и ознаките да останат јасни</string>
+  <string name="morphe_glass_navigation_bar_refraction_title">Рефракција</string>
+  <string name="morphe_glass_navigation_bar_refraction_summary">Матната стакла ги прекрвува рабовите на страницата како леќа</string>
   <string name="morphe_glass_navigation_bar_round_ends_title">Заоблени краишта</string>
   <string name="morphe_glass_navigation_bar_round_ends_summary_on">Краиштата се целосно заоблени</string>
   <string name="morphe_glass_navigation_bar_round_ends_summary_off">Краиштата имаат заоблени агли</string>
@@ -191,9 +205,14 @@ Second \"item\" text"</string>
   <string name="morphe_glass_navigation_bar_search_button_summary_on">Пребарувањето е крумно копче до лентата за навигација или под страничната лента на таблетовите. За да го поставите во лентата, додадете Пребарувај во Уреди ја лентата за навигација</string>
   <string name="morphe_glass_navigation_bar_search_button_summary_off">Пребарувањето е на врвот на Почетната</string>
   <string name="morphe_glass_navigation_bar_search_button_label">Пребарувај</string>
+  <string name="morphe_glass_navigation_bar_shine_title">Сјај</string>
+  <string name="morphe_glass_navigation_bar_shine_summary">Светлината го фаќа работ на стаклото, посилно е во аглите, со благ сјај по горниот дел</string>
   <string name="morphe_glass_navigation_bar_show_labels_title">Прикажи ознаки</string>
   <string name="morphe_glass_navigation_bar_show_labels_summary_on">Копчињата ги прикажуваат своите ознаки</string>
   <string name="morphe_glass_navigation_bar_show_labels_summary_off">Копчињата покажуваат само икони</string>
+  <string name="morphe_glass_navigation_bar_sliding_selection_title">Клизачки избор</string>
+  <string name="morphe_glass_navigation_bar_sliding_selection_summary_on">Истакнувањето се лизга кон избраното копче</string>
+  <string name="morphe_glass_navigation_bar_sliding_selection_summary_off">Истакнувањето се преместува кон избраното копче без клизање</string>
   <string name="morphe_glass_navigation_bar_strength_title">Контраст</string>
   <string name="morphe_glass_navigation_bar_strength_entry_clear">Чисто</string>
   <string name="morphe_glass_navigation_bar_strength_entry_balanced">Балансирано</string>
@@ -280,6 +299,8 @@ Second \"item\" text"</string>
   <string name="morphe_navigation_bar_shortcut_morphe_editor">Поставки на Morphe</string>
   <string name="morphe_navigation_bar_shortcut_popular">Популарно</string>
   <string name="morphe_navigation_bar_shortcut_popular_editor">r/popular</string>
+  <string name="morphe_navigation_bar_shortcut_saved">Зачувано</string>
+  <string name="morphe_navigation_bar_shortcut_saved_editor">Зачувани објави</string>
   <string name="morphe_navigation_bar_shortcut_settings">Поставки</string>
   <string name="morphe_navigation_bar_shortcut_settings_editor">Поставки на Reddit</string>
   <string name="morphe_navigation_bar_tab_answers">Одговори</string>
@@ -294,7 +315,7 @@ Second \"item\" text"</string>
   <string name="morphe_navigation_bar_tabs_title">Уреди ја лентата за навигација</string>
   <string name="morphe_navigation_bar_tabs_dialog_summary_profile">Влечи за да промениш редослед. Почетната страница не може да се отстрани. Отстранувањето на „Вие“ ја прикажува како икона во горната лента. Промените се применуваат по рестартирање на Reddit.</string>
   <string name="morphe_navigation_bar_tabs_dialog_summary">Влечи за да промениш редослед. Почетната страница и „Вие“ не можат да се отстранат. Промените се применуваат по рестартирање на Reddit.</string>
-  <string name="morphe_navigation_bar_tabs_full">Лентата прима до %d копчиња. Отстранете едно за да додадете друго.</string>
+  <string name="morphe_navigation_bar_tabs_full">Лентата прима до %s копчиња. Отстранете едно за да додадете друго.</string>
   <string name="morphe_navigation_bar_tabs_removed">Отстрането</string>
   <string name="morphe_subreddit_create_button_title">Копче за креирање во заедниците</string>
   <string name="morphe_subreddit_create_button_summary">Прикажува копче за креирање објава во заедниците кога опцијата Креирај е отстранета од навигациската лента</string>
@@ -416,6 +437,8 @@ Second \"item\" text"</string>
   <!-- layout.statusbar.seeThroughStatusBarPatch -->
   <string name="morphe_see_through_status_bar_title">Проѕирна лента за статус</string>
   <string name="morphe_see_through_status_bar_summary">Почетниот фид се скрола нагоре под лентата за статус и постепено исчезнува во неа. Само за телефонски распоред</string>
+  <string name="morphe_see_through_status_bar_fade_title">Заматување на лентата за статус</string>
+  <string name="morphe_see_through_status_bar_fade_summary">Го засенчува горниот дел од фидот под лентата за статус за часовникот и иконите да останат читливи. Исклучете го за целосно проѕирна лента за статус</string>
   <!-- layout.subredditdialog.removeSubRedditDialogPatch -->
   <string name="morphe_remove_mature_post_dialog_title">Дијалог за отстранување на објави за возрасни</string>
   <string name="morphe_remove_mature_post_dialog_summary">Автоматски ја прифаќа предупредувањето за содржина за возрасни при отворање на објава 18+. Потребно е содржината за возрасни да биде овозможена во поставките на Reddit</string>
@@ -638,4 +661,5 @@ Second \"item\" text"</string>
   <string name="morphe_share_post_content_preparing">Подготовка за споделување…</string>
   <!-- Shared Reddit strings -->
   <string name="morphe_filters_saved">Освежете го фидот за да се применат промените</string>
+  <!-- misc.assistant.settingsAssistantPatch -->
 </resources>

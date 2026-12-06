@@ -16,6 +16,10 @@
         <string name="summary_key">"First 'item' text
 Second \"item\" text"</string>
 
+    Optional <setting key>_ai_hint strings are only read by the AI settings search and are never
+    shown in the app. Use them to describe what a setting does, or the problem it fixes, in
+    everyday words that are not already in the title or summary.
+
 -->
 <resources>
   <!-- ad.hideAdsPatch -->
@@ -58,6 +62,10 @@ Second \"item\" text"</string>
   <string name="morphe_feed_auto_scroll_speed_entry_very_fast">Juda tez</string>
   <string name="morphe_feed_auto_scroll_start">Avto-skrollni boshlash</string>
   <string name="morphe_feed_auto_scroll_stop">Avto-skrollni to\'xtatish</string>
+  <!-- layout.snapscroll.snapFeedScrollPatch -->
+  <string name="morphe_snap_feed_scroll_title">Lentani feedni aylantirish</string>
+  <string name="morphe_snap_feed_scroll_summary_on">Har bir tezkor harakat keyingi yoki oldingi postning yuqori qismiga silliq o\'tadi. Sekin surish odatdagidek ishlaydi</string>
+  <string name="morphe_snap_feed_scroll_summary_off">Tezkor harakatlar lentani erkin aylantiradi</string>
   <!-- layout.avatars.highQualityAvatarsPatch -->
   <string name="morphe_high_quality_avatars_title">Yuqori sifatli avatarlar</string>
   <string name="morphe_high_quality_avatars_summary">Foydalanuvchi avatarlarini to\'liq ruxsatda ko\'rsatadi</string>
@@ -165,6 +173,8 @@ Second \"item\" text"</string>
   <string name="morphe_glass_navigation_bar_color_entry_auto">Avtomatik</string>
   <string name="morphe_glass_navigation_bar_color_entry_light">Yorug</string>
   <string name="morphe_glass_navigation_bar_color_entry_dark">To\'q</string>
+  <string name="morphe_glass_navigation_bar_grain_title">Donadorlik</string>
+  <string name="morphe_glass_navigation_bar_grain_summary">Xuddi xira akrilga o\'xshash, shisha ustidagi mayda donadorlik. Shuningdek, kuchli xiralashuvdagi rang tasmalarini yashiradi</string>
   <string name="morphe_glass_navigation_bar_height_title">Balandligi</string>
   <string name="morphe_glass_navigation_bar_height_summary">Telefonlardagi panel balandligi</string>
   <string name="morphe_glass_navigation_bar_label_beside_icon_title">Yorliq belgisi yonida</string>
@@ -184,6 +194,10 @@ Second \"item\" text"</string>
   <string name="morphe_glass_navigation_bar_preset_entry_material">Material 3</string>
   <string name="morphe_glass_navigation_bar_preset_entry_one_ui">One UI</string>
   <string name="morphe_glass_navigation_bar_preset_entry_color_os">ColorOS</string>
+  <string name="morphe_glass_navigation_bar_readability_title">O\'qilishi</string>
+  <string name="morphe_glass_navigation_bar_readability_summary">Yorug\' xira shisha orqasidagi sahifani yoritadi va to\'q shisha orqasidagi sahifani qorong\'ilashtiradi, shunda piktogrammalar va yozuvlar aniq ko\'rinadi</string>
+  <string name="morphe_glass_navigation_bar_refraction_title">Sinuv</string>
+  <string name="morphe_glass_navigation_bar_refraction_summary">Xira shisha linza kabi o\'z qirralari orqasidagi sahifani egadi</string>
   <string name="morphe_glass_navigation_bar_round_ends_title">Yoyma uchlar</string>
   <string name="morphe_glass_navigation_bar_round_ends_summary_on">Uchlar to\'liq yumaloq</string>
   <string name="morphe_glass_navigation_bar_round_ends_summary_off">Uchlar yumaloq burchakli</string>
@@ -191,9 +205,14 @@ Second \"item\" text"</string>
   <string name="morphe_glass_navigation_bar_search_button_summary_on">Qidiruv - bu navigatsiya paneli yonidagi yoki planshetlarda yon panel ostidagi yumaloq tugmadir. Uni panel ichiga joylashtirish uchun \"Navigatsiya panelini tahrirlash\" bo\"limida \"Qidiruv\"ni qo\"shing</string>
   <string name="morphe_glass_navigation_bar_search_button_summary_off">Qidiruv Bosh sahifaning yuqori qismida joylashgan</string>
   <string name="morphe_glass_navigation_bar_search_button_label">Qidiruv</string>
+  <string name="morphe_glass_navigation_bar_shine_title">Yaltirash</string>
+  <string name="morphe_glass_navigation_bar_shine_summary">Yorug\'lik shishaning qirrasiga tushib, burchaklarda yorqinroq va yuqori qismi bo\'ylab yumshoq nur taratadi</string>
   <string name="morphe_glass_navigation_bar_show_labels_title">Yorliqlarni ko\'rsatish</string>
   <string name="morphe_glass_navigation_bar_show_labels_summary_on">Tugmalar o\'z yorliqlarini ko\'rsatadi</string>
   <string name="morphe_glass_navigation_bar_show_labels_summary_off">Tugmalar faqat belgilarni ko\"rsatadi</string>
+  <string name="morphe_glass_navigation_bar_sliding_selection_title">Surgiluvchi tanlov</string>
+  <string name="morphe_glass_navigation_bar_sliding_selection_summary_on">Belgilov tanlangan tugmaga qarab suriladi</string>
+  <string name="morphe_glass_navigation_bar_sliding_selection_summary_off">Belgilov surilmasdan tanlangan tugmaga o\'tadi</string>
   <string name="morphe_glass_navigation_bar_strength_title">Kontrast</string>
   <string name="morphe_glass_navigation_bar_strength_entry_clear">Tozalash</string>
   <string name="morphe_glass_navigation_bar_strength_entry_balanced">Muvozanatlashgan</string>
@@ -280,6 +299,8 @@ Second \"item\" text"</string>
   <string name="morphe_navigation_bar_shortcut_morphe_editor">Morphe sozlamalari</string>
   <string name="morphe_navigation_bar_shortcut_popular">Ommabop</string>
   <string name="morphe_navigation_bar_shortcut_popular_editor">r/popular</string>
+  <string name="morphe_navigation_bar_shortcut_saved">Saqlangan</string>
+  <string name="morphe_navigation_bar_shortcut_saved_editor">Saqlangan postlar</string>
   <string name="morphe_navigation_bar_shortcut_settings">Sozlamalar</string>
   <string name="morphe_navigation_bar_shortcut_settings_editor">Reddit sozlamalari</string>
   <string name="morphe_navigation_bar_tab_answers">Javoblar</string>
@@ -294,7 +315,7 @@ Second \"item\" text"</string>
   <string name="morphe_navigation_bar_tabs_title">Navigatsiya panelini tahrirlash</string>
   <string name="morphe_navigation_bar_tabs_dialog_summary_profile">Tartibini o\"zgartirish uchun suring. \"Asosiy\" bo\"limini olib tashlab bo\"lmaydi. \"Siz\" bo\"limini olib tashlasangiz, u yuqori panelda belgi sifatida ko\"rinadi. O\"zgarishlar Reddit qayta ishga tushirilgandan keyin kuchga kiradi.</string>
   <string name="morphe_navigation_bar_tabs_dialog_summary">Tartibini o\"zgartirish uchun suring. \"Asosiy\" va \"Siz\" bo\"limlarini olib tashlab bo\"lib bo\"lmaydi. O\"zgarishlar Reddit qayta ishga tushirilgandan keyin kuchga kiradi.</string>
-  <string name="morphe_navigation_bar_tabs_full">Paneldagi tugmalar soni %d tadan oshmasligi kerak. Boshqasini qo\'shish uchun bittasini olib tashlang.</string>
+  <string name="morphe_navigation_bar_tabs_full">Panelda ko\'pi bilan %s ta tugma bo\'lishi mumkin. Yangisini qo\'shish uchun bittasini olib tashlang.</string>
   <string name="morphe_navigation_bar_tabs_removed">Olib tashlandi</string>
   <string name="morphe_subreddit_create_button_title">Hamjamiyatlarda yaratish tugmasi</string>
   <string name="morphe_subreddit_create_button_summary">Yaratish tugmasi navigatsiya panelidan olib tashlangan bo\"lganda, hamjamiyatlarda post yaratish tugmasini ko\"rsatadi</string>
@@ -416,6 +437,8 @@ Second \"item\" text"</string>
   <!-- layout.statusbar.seeThroughStatusBarPatch -->
   <string name="morphe_see_through_status_bar_title">Shaffof holat satri</string>
   <string name="morphe_see_through_status_bar_summary">Asosiy lenta holat satri ostiga ko\'tariladi va unda g\'oyib bo\'ladi. Faqat telefon maketida</string>
+  <string name="morphe_see_through_status_bar_fade_title">Holat satrining xiralashishi</string>
+  <string name="morphe_see_through_status_bar_fade_summary">Soat va belgilar oqib o\'qilishi uchun holat satri ostidagi lentalarning yuqori qismini soyalaydi. Holat satrini butunlay shaffof qilish uchun uni o\'chiring</string>
   <!-- layout.subredditdialog.removeSubRedditDialogPatch -->
   <string name="morphe_remove_mature_post_dialog_title">Kattalar uchun mo\"ljallangan postni olib tashlash dialogi</string>
   <string name="morphe_remove_mature_post_dialog_summary">18+ postni ochishda kattalar uchun mo\"ljallangan kontent ogohlantirishini avtomatik ravishda qabul qiladi. Buning uchun Reddit sozlamalarida kattalar uchun mo\"ljallangan kontent yoqilgan bo\"lishi kerak</string>
@@ -638,4 +661,5 @@ Eski versiyadan foydalanish uchun, Reddit ilovasini &lt;b&gt;o'chirishingiz&lt;/
   <string name="morphe_share_post_content_preparing">Ulashishga tayyorlanmoqda…</string>
   <!-- Shared Reddit strings -->
   <string name="morphe_filters_saved">Oïzgarishlarni qo´llash uchun lentani yangilang</string>
+  <!-- misc.assistant.settingsAssistantPatch -->
 </resources>

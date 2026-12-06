@@ -16,6 +16,10 @@
         <string name="summary_key">"First 'item' text
 Second \"item\" text"</string>
 
+    Optional <setting key>_ai_hint strings are only read by the AI settings search and are never
+    shown in the app. Use them to describe what a setting does, or the problem it fixes, in
+    everyday words that are not already in the title or summary.
+
 -->
 <resources>
   <!-- misc.settings.settingsResourcePatch -->
@@ -37,6 +41,7 @@ Second \"item\" text"</string>
   <string name="morphe_settings_search_no_results_title">ไม่พบผลลัพธ์สำหรับ \"%s\"</string>
   <string name="morphe_settings_search_no_results_summary">ลองใช้คำหลักอื่น</string>
   <string name="morphe_settings_search_recent_searches">การค้นหาล่าสุด</string>
+  <string name="morphe_settings_search_more_results">ผลลัพธ์เพิ่มเติม</string>
   <string name="morphe_settings_search_remove_message">นำออกจากประวัติการค้นหาหรือไม่?</string>
   <string name="morphe_settings_search_remove">ลบออกจากประวัติการค้นหา</string>
   <string name="morphe_settings_search_clear_history">ล้างประวัติการค้นหา</string>
@@ -80,6 +85,13 @@ Second \"item\" text"</string>
   <string name="morphe_settings_export_file">ส่งออกไปยังไฟล์</string>
   <string name="morphe_settings_export_file_success">การส่งออกการตั้งค่าสำเร็จ</string>
   <string name="morphe_settings_export_file_failed">การส่งออกการตั้งค่าล้มเหลว</string>
+  <string name="morphe_settings_copy_too_large_title">การตั้งค่ามีขนาดใหญ่เกินกว่าจะคัดลอกได้</string>
+  <string name="morphe_settings_copy_too_large_message">"การตั้งค่าของคุณมีขนาดใหญ่เกินกว่าที่คีย์บอร์ดบางรุ่นจะคัดลอกได้ และการตั้งค่าบางส่วนอาจสูญหาย
+
+ส่งออกการตั้งค่าไปยังไฟล์เพื่อบันทึกทั้งหมด หรือคัดลอกโดยไม่มีการตั้งค่าที่มีขนาดใหญ่ที่สุด"</string>
+  <string name="morphe_settings_copy_without_large">คัดลอกโดยไม่มีส่วนที่ใหญ่ที่สุด</string>
+  <!-- %s is a comma separated list of the setting keys that were not copied -->
+  <string name="morphe_settings_copy_without_large_success">คัดลอกการตั้งค่าแล้ว ยกเว้น: %s</string>
   <!-- Names which part of Morphe the About dialog is about, under the name "Morphe". The Morphe app says "Manager" in the same place -->
   <string name="morphe_settings_about_component">แพตช์</string>
   <string name="morphe_settings_about_version">เวอร์ชัน</string>
@@ -284,4 +296,5 @@ Second \"item\" text"</string>
   <string name="morphe_settings_delete">ลบ</string>
   <string name="morphe_settings_remove">นำออก</string>
   <string name="morphe_settings_update">อัปเดต</string>
+  <!-- Settings assistant -->
 </resources>

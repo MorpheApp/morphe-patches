@@ -16,6 +16,10 @@
         <string name="summary_key">"First 'item' text
 Second \"item\" text"</string>
 
+    Optional <setting key>_ai_hint strings are only read by the AI settings search and are never
+    shown in the app. Use them to describe what a setting does, or the problem it fixes, in
+    everyday words that are not already in the title or summary.
+
 -->
 <resources>
   <!-- ad.hideAdsPatch -->
@@ -684,7 +688,8 @@ Second \"item\" text"</string>
   <string name="morphe_community_captions_title">เปิดใช้งานคำบรรยายชุมชน</string>
   <string name="morphe_community_captions_summary">ส่ง ID วิดีโอ YouTube ปัจจุบันไปยัง NekoCap เพื่อค้นหาคำบรรยายสาธารณะ เนื้อหาคำบรรยายจะถูกดึงมาเมื่อคุณเลือกแทร็กเท่านั้น</string>
   <string name="morphe_community_captions_provider">NekoCap</string>
-  <string name="morphe_community_captions_track">%1$s · %2$s\n%3$s · %4$d ไลค์</string>
+  <string name="morphe_community_captions_track">"%1$s · %2$s
+%3$s · %4$s ถูกใจ"</string>
   <string name="morphe_community_captions_unknown_author">ไม่ทราบชื่อผู้แปล</string>
   <string name="morphe_community_captions_verified">ยืนยันแล้ว</string>
   <string name="morphe_community_captions_unverified">ไม่ได้รับการยืนยัน</string>
@@ -864,31 +869,18 @@ Second \"item\" text"</string>
   <string name="morphe_caption_language_order_empty">YouTube เลือกภาษาเอง</string>
   <string name="morphe_caption_favorites_title">ภาษาที่ชื่นชอบ</string>
   <string name="morphe_caption_favorites_empty">ไม่มีภาษาที่ชื่นชอบ</string>
-  <string name="morphe_caption_language_add">เพิ่มภาษา</string>
-  <string name="morphe_caption_language_up">เลื่อนขึ้น</string>
-  <string name="morphe_caption_language_down">เลื่อนลง</string>
-  <string name="morphe_caption_language_remove">นำออก</string>
   <string name="morphe_caption_language_separator">", "</string>
   <string name="morphe_caption_translation_menu_title">เมนูแปลอัตโนมัติ</string>
   <string name="morphe_caption_translation_menu_summary">รายการโปรด ภาษาที่ใช้ล่าสุด และภาษาเพิ่มเติม</string>
-  <string name="morphe_caption_translation_menu_options">ตัวเลือกเมนู</string>
   <string name="morphe_caption_translation_menu_recent">แสดงภาษาล่าสุด</string>
   <string name="morphe_caption_translation_menu_additional">แสดงภาษาเพิ่มเติม</string>
-  <string name="morphe_caption_favorites_add">เพิ่มในรายการโปรด</string>
   <string name="morphe_caption_language_search">ค้นหาภาษา</string>
   <string name="morphe_caption_language_app">ภาษาของแอป</string>
   <string name="morphe_caption_language_selected">ภาษาที่เลือก</string>
   <string name="morphe_caption_language_no_matches">ไม่พบภาษาที่ตรงกัน</string>
-  <string name="morphe_caption_language_drag">ลากเพื่อจัดลำดับ %s ใหม่</string>
-  <string name="morphe_caption_language_action">%1$s: %2$s</string>
   <string name="morphe_caption_language_priority_hint">ภาษาแรกที่ใช้งานได้จะถูกนำมาใช้</string>
   <string name="morphe_caption_language_available">ภาษาที่มีให้ใช้งาน</string>
-  <string name="morphe_caption_language_limit">สูงสุด %d ภาษา ลบออกหนึ่งภาษาเพื่อเพิ่มภาษาอื่น</string>
-  <string name="morphe_caption_language_modes">โหมดภาษา</string>
-  <string name="morphe_caption_language_priority_row">ลำดับความสำคัญ %1$d, %2$s</string>
-  <string name="morphe_caption_language_unsaved_title">การเปลี่ยนแปลงที่ยังไม่ได้บันทึก</string>
-  <string name="morphe_caption_language_unsaved_message">กลับไปโดยไม่บันทึกการตั้งค่าภาษาของคุณหรือไม่?</string>
-  <string name="morphe_caption_language_discard">ยกเลิกการเปลี่ยนแปลง</string>
+  <string name="morphe_caption_language_limit">สูงสุด %s ภาษา ลบออกหนึ่งรายการเพื่อเพิ่มรายการอื่น</string>
   <string name="morphe_caption_menu_favorites_summary">รายการโปรด: %s</string>
   <string name="morphe_caption_menu_recent_enabled">เปิดใช้งานภาษาล่าสุด</string>
   <string name="morphe_caption_menu_additional_enabled">เปิดใช้ภาษาเพิ่มเติม</string>
@@ -901,7 +893,6 @@ Second \"item\" text"</string>
   <string name="morphe_secondary_caption_language_summary">หลังจากเลือกภาษาแล้ว ให้เปิดคำบรรยายสองภาษาในเมนูคำบรรยายของเครื่องเล่น แทร็กที่อัปโหลดจะยังคงเวลาและรูปแบบเดิมไว้ หากบริการภายนอกเป็นผู้แปลคำบรรยาย แอปจะส่งข้อความคำบรรยายไปยังบริการนั้น</string>
   <string name="morphe_stable_caption_blocks_title">บล็อกคำบรรยายแบบเสถียร</string>
   <string name="morphe_stable_caption_blocks_summary">แสดงคำบรรยายอัตโนมัติเป็นบล็อกที่สมบูรณ์</string>
-  <string name="morphe_caption_secondary_picker_hint">เลือกภาษาคำบรรยายที่สอง ในระหว่างการเล่น ให้เปิดเมนูคำบรรยายของเครื่องเล่นและเปิดคำบรรยายสองภาษา</string>
   <string name="morphe_caption_secondary_status_preparing">กำลังเตรียมคำบรรยายที่สอง…</string>
   <string name="morphe_caption_secondary_status_unavailable">ไม่สามารถใช้คำบรรยายที่สองได้</string>
   <string name="morphe_caption_secondary_status_retry">คำบรรยายชุดที่สองไม่พร้อมใช้งานชั่วคราว</string>
@@ -1096,6 +1087,8 @@ Second \"item\" text"</string>
   <string name="morphe_enhanced_ambient_mode_smoothing_summary">ระยะเวลาที่แสงใช้ในการปรับตามวิดีโอ หากตั้งค่าเป็น 0 แสงจะปรับตามวิดีโออย่างใกล้ชิด</string>
   <string name="morphe_enhanced_ambient_mode_strength_title">ความแรงของแสง</string>
   <string name="morphe_enhanced_ambient_mode_strength_summary">ความแรงของแสงบนหน้าปัดนาฬิกาและแถบสีดำ</string>
+  <string name="morphe_shorts_ambient_mode_title">โหมดพักผ่อนของ Shorts</string>
+  <string name="morphe_shorts_ambient_mode_summary">เติมพื้นที่ส่วนมืดรอบๆ Shorts ด้วยแสงเรืองรองที่นุ่มนวลตามสีของวิดีโอ</string>
   <!-- layout.hide.autoplaypreview.hideAutoplayPreviewPatch -->
   <string name="morphe_hide_autoplay_preview_title">ซ่อนตัวอย่างเล่นอัตโนมัติ</string>
   <string name="morphe_hide_autoplay_preview_summary">ซ่อนภาพตัวอย่างวิดีโอที่จะเล่นถัดไปขณะเล่นเต็มหน้าจอก่อนเริ่มเล่นอัตโนมัติ</string>
@@ -1129,6 +1122,7 @@ Second \"item\" text"</string>
   <string name="morphe_hide_channel_watermark_title">ซ่อนลายน้ำของช่อง</string>
   <string name="morphe_hide_chapters_button_title">ปุ่มซ่อนบท</string>
   <string name="morphe_hide_community_posts_title">ซ่อนโพสต์ชุมชน</string>
+  <string name="morphe_hide_community_posts_screen_summary">เลือกตำแหน่งที่จะซ่อนโพสต์ของชุมชน</string>
   <string name="morphe_hide_compact_banner_title">ซ่อนแบนเนอร์ขนาดกะทัดรัด</string>
   <string name="morphe_hide_compact_banner_summary">ซ่อนแบนเนอร์ขนาดเล็กและช่องว่างระหว่างส่วนประกอบบางอย่าง</string>
   <string name="morphe_hide_crowdfunding_box_title">ซ่อนกล่องระดมทุน</string>
@@ -1955,13 +1949,13 @@ Second \"item\" text"</string>
   <string name="morphe_ghost_play_channels_loading_details">กำลังโหลดวิดีโอล่าสุด…</string>
   <string name="morphe_ghost_play_channels_no_recent_videos">ไม่พบวิดีโอล่าสุด (แตะเพื่อลองอีกครั้ง)</string>
   <string name="morphe_ghost_play_channels_recent_videos">วิดีโอล่าสุด</string>
-  <string name="morphe_ghost_play_channels_search_count">พบ %d ช่อง — แตะเพิ่มเพื่อเปิดใช้งาน auto-ghost</string>
+  <string name="morphe_ghost_play_channels_search_count">พบ %s ช่อง — แตะ เพิ่ม เพื่อเปิดใช้งาน auto-ghost</string>
   <string name="morphe_ghost_play_channels_search_error">การค้นหาล้มเหลว โปรดตรวจสอบการเชื่อมต่อของคุณแล้วลองอีกครั้ง</string>
   <string name="morphe_ghost_play_channels_search_guide">ป้อนชื่อช่อง, @handle หรือ URL ของช่อง YouTube แล้วแตะค้นหา</string>
   <string name="morphe_ghost_play_channels_search_hint">ชื่อช่อง, @handle หรือ URL…</string>
   <string name="morphe_ghost_play_channels_search_no_results">ไม่พบช่องสำหรับการค้นหานี้</string>
   <string name="morphe_ghost_play_channels_searching">กำลังค้นหาช่อง YouTube…</string>
-  <string name="morphe_ghost_play_channels_tab_saved">เพิ่มแล้ว (%d)</string>
+  <string name="morphe_ghost_play_channels_tab_saved">เพิ่มแล้ว (%s)</string>
   <string name="morphe_ghost_play_channels_tab_search">ค้นหา &amp; เพิ่ม</string>
   <string name="morphe_ghost_play_enabled_title">เปิดใช้งานโหมด Ghost</string>
   <string name="morphe_ghost_play_enabled_summary">อนุญาตให้รับชมวิดีโอที่เลือก, Shorts, การค้นหา, ช่อง หรือเซสชันทั้งหมดโดยไม่ส่งผลกระทบต่อประวัติการรับชมหรือคำแนะนำ</string>
@@ -1986,7 +1980,7 @@ Second \"item\" text"</string>
   <string name="morphe_ghost_play_history_item_removed_toast">นำออกจากประวัติ Ghost ในเครื่องแล้ว</string>
   <string name="morphe_ghost_play_history_limit_title">ขีดจำกัดประวัติ Ghost ในเครื่อง</string>
   <string name="morphe_ghost_play_history_limit_summary">จำนวนวิดีโอสูงสุดที่เก็บไว้ในอุปกรณ์ (รายการที่เก่าที่สุดจะถูกลบโดยอัตโนมัติ)</string>
-  <string name="morphe_ghost_play_history_limit_summary_active">%1$s · บันทึกวิดีโอไว้ %2$d รายการ (%3$s)</string>
+  <string name="morphe_ghost_play_history_limit_summary_active">บันทึกวิดีโอ %1$s · %2$s (%3$s)</string>
   <string name="morphe_ghost_play_history_limit_summary_empty">%1$s · ไม่มีวิดีโอที่บันทึกไว้</string>
   <string name="morphe_ghost_play_history_limit_100">วิดีโอ 100 รายการ</string>
   <string name="morphe_ghost_play_history_limit_500">วิดีโอ 500 รายการ</string>
@@ -1994,27 +1988,27 @@ Second \"item\" text"</string>
   <string name="morphe_ghost_play_history_limit_unlimited">ไม่จำกัด</string>
   <string name="morphe_ghost_play_history_no_match">ไม่มีวิดีโอที่ตรงกันในประวัติ Ghost ในเครื่อง</string>
   <string name="morphe_ghost_play_history_search_hint">กรองตามชื่อวิดีโอหรือช่อง…</string>
-  <string name="morphe_ghost_play_history_subtitle_size">วิดีโอ %d รายการ (%s) · แตะเพื่อเล่นต่อในโหมด Ghost, กดค้างเพื่อนำออก</string>
+  <string name="morphe_ghost_play_history_subtitle_size">วิดีโอ %s (%s) · แตะเพื่อเล่นต่อในโหมด Ghost, กดค้างเพื่อลบ</string>
   <string name="morphe_ghost_play_local_history_title">เก็บประวัติ Ghost ไว้ในเครื่อง</string>
   <string name="morphe_ghost_play_local_history_summary">จำวิดีโอในโหมด Ghost และตำแหน่งการเล่นบนอุปกรณ์นี้เท่านั้น (ไม่ส่งไปยัง YouTube)</string>
   <string name="morphe_ghost_play_manage_channels_title">ช่อง Ghost อัตโนมัติ</string>
   <string name="morphe_ghost_play_manage_channels_summary">ค้นหา เพิ่ม ตรวจสอบ และจัดการช่องที่จะเล่นในโหมด Ghost เสมอ</string>
-  <string name="morphe_ghost_play_manage_channels_summary_count">กำหนดค่าไว้ %d ช่อง — แตะเพื่อค้นหา ตรวจสอบ หรือลบ</string>
+  <string name="morphe_ghost_play_manage_channels_summary_count">กำหนดค่าไว้ %s ช่อง — แตะเพื่อค้นหา ตรวจสอบ หรือลบ</string>
   <string name="morphe_ghost_play_mode_active_title">โหมด Ghost กำลังทำงาน</string>
   <string name="morphe_ghost_play_mode_active_summary">เมื่อเปิดใช้งาน วิดีโอทุกรายการที่คุณเปิดตามปกติจากฟีด วิดีโอที่เกี่ยวข้อง หรือการค้นหา จะเล่นในโหมด Ghost โดยไม่ต้องใช้เมนูจุดสามจุด และการค้นหาจะไม่ถูกบันทึกไว้ในประวัติการค้นหา</string>
   <string name="morphe_ghost_play_persist_mode_title">จำโหมด Ghost เมื่อเริ่มระบบใหม่</string>
   <string name="morphe_ghost_play_persist_mode_summary">เปิดโหมด Ghost ไว้เสมอแม้หลังจากปิดและเปิด YouTube ใหม่</string>
   <string name="morphe_ghost_play_player_button_title">แสดงปุ่มโหมด Ghost</string>
   <string name="morphe_ghost_play_player_button_summary">แสดงปุ่มสลับโหมด Ghost ในเครื่องเล่นวิดีโอ (กดค้างเพื่อเข้าถึงการควบคุมด่วน)</string>
-  <string name="morphe_ghost_play_quick_channel_count">กำหนดค่าแล้ว %d ช่อง</string>
-  <string name="morphe_ghost_play_quick_channel_manage_btn">รายการ (%d)</string>
+  <string name="morphe_ghost_play_quick_channel_count">กำหนดค่าไว้ %s ช่อง</string>
+  <string name="morphe_ghost_play_quick_channel_manage_btn">รายการ (%s)</string>
   <string name="morphe_ghost_play_quick_channel_state_off">ปิด Auto-ghost สำหรับช่องนี้</string>
   <string name="morphe_ghost_play_quick_channel_state_on">เปิด Auto-ghost สำหรับช่องนี้</string>
   <string name="morphe_ghost_play_quick_power_hint">แตะเพื่อสลับโหมด Ghost</string>
   <string name="morphe_ghost_play_quick_timer_title">โหมด Ghost แบบกำหนดเวลา</string>
   <string name="morphe_ghost_play_quick_timer_cancel_keep_on">ล้างตัวจับเวลา (ให้เปิดไว้)</string>
   <string name="morphe_ghost_play_quick_timer_change">เปลี่ยนเวลา</string>
-  <string name="morphe_ghost_play_quick_timer_running">ตัวจับเวลาทำงานอยู่ · เหลือ %d นาที</string>
+  <string name="morphe_ghost_play_quick_timer_running">ตัวจับเวลาทำงานอยู่ · เหลือ %s นาที</string>
   <string name="morphe_ghost_play_quick_timer_running_sub">จะกลับสู่โหมดปกติโดยอัตโนมัติเมื่อสิ้นสุดเวลา</string>
   <string name="morphe_ghost_play_quick_timer_sub">แตะเพื่อเลือกระยะเวลา</string>
   <string name="morphe_ghost_play_session_off_toast">ปิดโหมด Ghost — กลับสู่การเล่นปกติ</string>
@@ -2024,16 +2018,16 @@ Second \"item\" text"</string>
   <string name="morphe_ghost_play_timer_cancelled_keep_on_toast">ล้างตัวนับเวลาแล้ว — โหมด Ghost ยังคงเปิดอยู่</string>
   <string name="morphe_ghost_play_timer_custom_hint">กำหนดนาทีเอง (1–720)…</string>
   <string name="morphe_ghost_play_timer_invalid_toast">ระบุระยะเวลาระหว่าง 1 ถึง 720 นาที</string>
-  <string name="morphe_ghost_play_timer_set_toast">โหมด Ghost ทำงานเป็นเวลา %d นาที</string>
+  <string name="morphe_ghost_play_timer_set_toast">เปิดใช้งานโหมด Ghost เป็นเวลา %s นาที</string>
   <string name="morphe_ghost_play_toolbar_button_title">แสดงปุ่มสลับโหมด Ghost ในแถบด้านบน</string>
   <string name="morphe_ghost_play_toolbar_button_summary">วางปุ่มสลับโหมด Ghost ขนาดกะทัดรัดไว้ข้างไอคอนแถบด้านบน (แตะเพื่อสลับ, กดค้างเพื่อเข้าถึงการควบคุมด่วน)</string>
-  <string name="morphe_ghost_play_toolbar_timed_badge">%dm</string>
+  <string name="morphe_ghost_play_toolbar_timed_badge">%sm</string>
   <string name="morphe_ghost_play_video_active_toast">โหมด Ghost กำลังทำงาน — ประวัติการดูและคำแนะนำจะได้รับการปกป้อง</string>
   <string name="morphe_ghost_play_video_off_toast">ปิดโหมด Ghost สำหรับวิดีโอนี้</string>
   <string name="morphe_ghost_play_view_history_title">เปิดประวัติ Ghost ในเครื่อง</string>
   <string name="morphe_ghost_play_view_history_summary">ดู ค้นหา เล่นต่อในโหมด Ghost หรือล้างประวัติในอุปกรณ์ของคุณ</string>
   <string name="morphe_ghost_play_view_history_summary_empty">ยังไม่มีการบันทึกวิดีโอ (เก็บไว้ในอุปกรณ์นี้เท่านั้น)</string>
-  <string name="morphe_ghost_play_view_history_summary_count">มีวิดีโอ %1$d รายการที่เก็บไว้ในอุปกรณ์ (%2$s) — แตะเพื่อดูหรือเล่นต่อ</string>
+  <string name="morphe_ghost_play_view_history_summary_count">บันทึกวิดีโอ %1$s รายการไว้ในอุปกรณ์ (%2$s) — แตะเพื่อดูหรือเล่นต่อ</string>
   <!-- misc.settings.settingsPatch -->
   <string name="morphe_native_snackbar_title">แสดงข้อความในแถบแจ้งเตือนชั่วคราวของ YouTube</string>
   <string name="morphe_native_snackbar_summary">ข้อความของ Morphe เช่นการยืนยันปุ่มเครื่องเล่น จะแสดงในแถบแจ้งเตือนชั่วคราวของ YouTube แทนป๊อปอัป</string>
@@ -2451,4 +2445,8 @@ AVC (H.264)
   <string name="morphe_export_transcript_saved">บันทึกข้อความถอดเสียงแล้ว</string>
   <string name="morphe_export_transcript_error">ไม่สามารถบันทึกข้อความถอดเสียงได้</string>
   <string name="morphe_captions_about_community_ass_summary">แทร็กชุมชน ASS/SSA ใช้ libass สำหรับรูปแบบและแอนิเมชันที่สร้างขึ้น การจัดวางจะดำเนินตามสคริปต์มากกว่าการควบคุมรูปลักษณ์ปกติ แบบอักษรที่ขาดหายไปอาจทำให้ผลลัพธ์เปลี่ยนแปลง หากไม่สามารถโหลดไลบรารีพื้นฐานได้ เช่น ในการติดตั้งแบบ root บางรายการ แทร็กเหล่านี้จะไม่ถูกแสดงรายการ</string>
+  <!-- misc.assistant.settingsAssistantPatch -->
+  <string name="morphe_youtube_builtin_appearance_title">หน้าตา</string>
+  <string name="morphe_youtube_builtin_app_language_title">ภาษาของแอป</string>
+  <string name="morphe_youtube_builtin_notifications_title">การแจ้งเตือน</string>
 </resources>

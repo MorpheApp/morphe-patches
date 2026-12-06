@@ -16,6 +16,10 @@
         <string name="summary_key">"First 'item' text
 Second \"item\" text"</string>
 
+    Optional <setting key>_ai_hint strings are only read by the AI settings search and are never
+    shown in the app. Use them to describe what a setting does, or the problem it fixes, in
+    everyday words that are not already in the title or summary.
+
 -->
 <resources>
   <!-- ad.hideAdsPatch -->
@@ -58,6 +62,10 @@ Second \"item\" text"</string>
   <string name="morphe_feed_auto_scroll_speed_entry_very_fast">Muy rápido</string>
   <string name="morphe_feed_auto_scroll_start">Iniciar desplazamiento automático</string>
   <string name="morphe_feed_auto_scroll_stop">Detener desplazamiento automático</string>
+  <!-- layout.snapscroll.snapFeedScrollPatch -->
+  <string name="morphe_snap_feed_scroll_title">Desplazamiento rápido del feed</string>
+  <string name="morphe_snap_feed_scroll_summary_on">Cada deslizamiento rápido se desliza hasta la parte superior de la siguiente o anterior publicación. Los arrastres lentos se desplazan como de costumbre</string>
+  <string name="morphe_snap_feed_scroll_summary_off">Los deslizamientos rápidos desplazan el feed libremente</string>
   <!-- layout.avatars.highQualityAvatarsPatch -->
   <string name="morphe_high_quality_avatars_title">Avatares de alta calidad</string>
   <string name="morphe_high_quality_avatars_summary">Muestra los avatares de los usuarios en resolución completa</string>
@@ -131,6 +139,7 @@ Second \"item\" text"</string>
   <string name="morphe_keep_feed_position_summary">Mantiene el feed en la misma posición después de cerrar una publicación, una imagen o un vídeo, en lugar de mover la publicación abierta a la parte superior</string>
   <!-- layout.flair.flairFiltersPatch -->
   <string name="morphe_flair_filters_title">Filtros de etiquetas</string>
+  <string name="morphe_flair_filters_ai_hint">Bloquear o silenciar publicaciones con etiquetas de tema específicas en un subreddit</string>
   <string name="morphe_flair_filters_summary">Ocultar publicaciones del feed con una etiqueta de una comunidad. La coincidencia ignora mayúsculas y minúsculas</string>
   <string name="morphe_flair_filters_hint">comunidad::flair</string>
   <string name="morphe_flair_filters_empty">Sin filtros de etiquetas</string>
@@ -165,6 +174,8 @@ Second \"item\" text"</string>
   <string name="morphe_glass_navigation_bar_color_entry_auto">Automático</string>
   <string name="morphe_glass_navigation_bar_color_entry_light">Claro</string>
   <string name="morphe_glass_navigation_bar_color_entry_dark">Oscuro</string>
+  <string name="morphe_glass_navigation_bar_grain_title">Grano</string>
+  <string name="morphe_glass_navigation_bar_grain_summary">Grano fino sobre el cristal, como acrílico esmerilado. También oculta el efecto de bandas de color en desenfoques fuertes</string>
   <string name="morphe_glass_navigation_bar_height_title">Altura</string>
   <string name="morphe_glass_navigation_bar_height_summary">Altura de la barra en teléfonos</string>
   <string name="morphe_glass_navigation_bar_label_beside_icon_title">Etiqueta junto al icono</string>
@@ -184,6 +195,10 @@ Second \"item\" text"</string>
   <string name="morphe_glass_navigation_bar_preset_entry_material">Material 3</string>
   <string name="morphe_glass_navigation_bar_preset_entry_one_ui">One UI</string>
   <string name="morphe_glass_navigation_bar_preset_entry_color_os">ColorOS</string>
+  <string name="morphe_glass_navigation_bar_readability_title">Legibilidad</string>
+  <string name="morphe_glass_navigation_bar_readability_summary">Aclara la página detrás del cristal esmerilado claro y la oscurece detrás del cristal oscuro, para que los iconos y las etiquetas permanezcan nítidos</string>
+  <string name="morphe_glass_navigation_bar_refraction_title">Refracción</string>
+  <string name="morphe_glass_navigation_bar_refraction_summary">El vidrio esmerilado curva la página detrás de sus bordes como una lente</string>
   <string name="morphe_glass_navigation_bar_round_ends_title">Extremos redondeados</string>
   <string name="morphe_glass_navigation_bar_round_ends_summary_on">Los extremos son totalmente redondos</string>
   <string name="morphe_glass_navigation_bar_round_ends_summary_off">Los extremos tienen esquinas redondeadas</string>
@@ -191,9 +206,14 @@ Second \"item\" text"</string>
   <string name="morphe_glass_navigation_bar_search_button_summary_on">La búsqueda es un botón redondo junto a la barra de navegación, o debajo del riel lateral en tabletas. Para colocarlo dentro de la barra, añade Búsqueda en Editar barra de navegación</string>
   <string name="morphe_glass_navigation_bar_search_button_summary_off">Búsqueda se encuentra en la parte superior de Inicio</string>
   <string name="morphe_glass_navigation_bar_search_button_label">Buscar</string>
+  <string name="morphe_glass_navigation_bar_shine_title">Brillo</string>
+  <string name="morphe_glass_navigation_bar_shine_summary">La luz capta el borde del vidrio, más brillante en las esquinas, con un resplandor suave a lo largo de la parte superior</string>
   <string name="morphe_glass_navigation_bar_show_labels_title">Mostrar etiquetas</string>
   <string name="morphe_glass_navigation_bar_show_labels_summary_on">Los botones muestran sus etiquetas</string>
   <string name="morphe_glass_navigation_bar_show_labels_summary_off">Los botones solo muestran iconos</string>
+  <string name="morphe_glass_navigation_bar_sliding_selection_title">Selección deslizante</string>
+  <string name="morphe_glass_navigation_bar_sliding_selection_summary_on">El resaltado se desliza hacia el botón seleccionado</string>
+  <string name="morphe_glass_navigation_bar_sliding_selection_summary_off">El resaltado se mueve al botón seleccionado sin deslizarse</string>
   <string name="morphe_glass_navigation_bar_strength_title">Contraste</string>
   <string name="morphe_glass_navigation_bar_strength_entry_clear">Borrar</string>
   <string name="morphe_glass_navigation_bar_strength_entry_balanced">Equilibrado</string>
@@ -248,6 +268,7 @@ Second \"item\" text"</string>
   <string name="morphe_swipe_up_for_comments_summary">Al deslizar hacia arriba en el visor de medios, se abren los comentarios en lugar de la siguiente publicación. Desliza lateralmente para ver la siguiente publicación</string>
   <!-- layout.modern.disableModernHomePatch -->
   <string name="morphe_disable_modern_home_title">Desactivar inicio moderno</string>
+  <string name="morphe_disable_modern_home_ai_hint">Restaura el diseño clásico del feed de Inicio sin las pestañas Para ti y Siguiendo</string>
   <!-- layout.modern.hideHomeTabsPatch -->
   <string name="morphe_hide_following_tab_title">Ocultar pestaña Siguiendo</string>
   <string name="morphe_hide_following_tab_summary">Oculta la pestaña Siguiendo del feed de inicio</string>
@@ -280,6 +301,8 @@ Second \"item\" text"</string>
   <string name="morphe_navigation_bar_shortcut_morphe_editor">Ajustes de Morphe</string>
   <string name="morphe_navigation_bar_shortcut_popular">Popular</string>
   <string name="morphe_navigation_bar_shortcut_popular_editor">r/popular</string>
+  <string name="morphe_navigation_bar_shortcut_saved">Guardado</string>
+  <string name="morphe_navigation_bar_shortcut_saved_editor">Publicaciones guardadas</string>
   <string name="morphe_navigation_bar_shortcut_settings">Ajustes</string>
   <string name="morphe_navigation_bar_shortcut_settings_editor">Ajustes de Reddit</string>
   <string name="morphe_navigation_bar_tab_answers">Respuestas</string>
@@ -294,7 +317,7 @@ Second \"item\" text"</string>
   <string name="morphe_navigation_bar_tabs_title">Editar barra de navegación</string>
   <string name="morphe_navigation_bar_tabs_dialog_summary_profile">Arrastra para reordenar. Inicio no se puede eliminar. Si eliminas Tú, se mostrará como un icono en la barra superior. Los cambios se aplicarán tras reiniciar Reddit.</string>
   <string name="morphe_navigation_bar_tabs_dialog_summary">Arrastra para reordenar. Inicio y Tú no se pueden eliminar. Los cambios se aplicarán tras reiniciar Reddit.</string>
-  <string name="morphe_navigation_bar_tabs_full">La barra admite hasta %d botones. Elimina uno para añadir otro.</string>
+  <string name="morphe_navigation_bar_tabs_full">La barra admite hasta %s botones. Elimina uno para añadir otro.</string>
   <string name="morphe_navigation_bar_tabs_removed">Eliminado</string>
   <string name="morphe_subreddit_create_button_title">Botón Crear en las comunidades</string>
   <string name="morphe_subreddit_create_button_summary">Muestra un botón de Crear publicación en las comunidades cuando se elimina Crear de la barra de navegación</string>
@@ -416,6 +439,8 @@ Second \"item\" text"</string>
   <!-- layout.statusbar.seeThroughStatusBarPatch -->
   <string name="morphe_see_through_status_bar_title">Barra de estado transparente</string>
   <string name="morphe_see_through_status_bar_summary">El feed de inicio se desplaza hacia arriba bajo la barra de estado y se desvanece en ella. Solo para diseño de teléfono</string>
+  <string name="morphe_see_through_status_bar_fade_title">Difuminado de la barra de estado</string>
+  <string name="morphe_see_through_status_bar_fade_summary">Sombra la parte superior del feed debajo de la barra de estado para que el reloj y los iconos sigan siendo legibles. Desactívelo para tener una barra de estado totalmente transparente</string>
   <!-- layout.subredditdialog.removeSubRedditDialogPatch -->
   <string name="morphe_remove_mature_post_dialog_title">Diálogo de eliminar publicación para adultos</string>
   <string name="morphe_remove_mature_post_dialog_summary">Acepta automáticamente la advertencia de contenido para adultos al abrir una publicación para mayores de 18 años. Requiere que el contenido para adultos esté habilitado en la configuración de Reddit</string>
@@ -472,6 +497,7 @@ Esto no se puede desactivar en la aplicación. Solo borrar los datos de la aplic
   <string name="morphe_theme_accent_color_title">Color de acento personalizado</string>
   <string name="morphe_theme_accent_color_summary">Color de los enlaces, resaltados, el naranja de los votos positivos y los botones rellenos</string>
   <string name="morphe_theme_dark_title">Tema oscuro: fondo principal</string>
+  <string name="morphe_theme_dark_ai_hint">Cambia el color de página del modo oscuro, incluyendo AMOLED negro puro o Catppuccin</string>
   <string name="morphe_theme_dark_summary">Detrás de feeds, publicaciones y comentarios</string>
   <string name="morphe_theme_dark_color_title">Fondo oscuro personalizado</string>
   <string name="morphe_theme_dark_color_summary">Color de fondo del tema oscuro</string>
@@ -497,6 +523,7 @@ Esto no se puede desactivar en la aplicación. Solo borrar los datos de la aplic
   <string name="morphe_video_pip_summary_on">Si sales de la aplicación mientras se reproduce un vídeo a pantalla completa, este se abrirá en una ventana pequeña</string>
   <string name="morphe_video_pip_summary_off">Los vídeos a pantalla completa se pausan al salir de la aplicación</string>
   <string name="morphe_video_background_playback_title">Reproducción en segundo plano</string>
+  <string name="morphe_video_background_playback_ai_hint">Mantener la reproducción del sonido del video con la pantalla apagada o después de cambiar de aplicación</string>
   <string name="morphe_video_background_playback_summary_on">Cuando no se abre ninguna ventana pequeña, un vídeo a pantalla completa en reproducción mantiene el sonido tras salir de la aplicación. Paúsalo desde la notificación</string>
   <string name="morphe_video_background_playback_summary_off">Los vídeos a pantalla completa se detienen al salir de la aplicación</string>
   <string name="morphe_video_pip_skip_nsfw_title">Omitir vídeos NSFW</string>
@@ -638,4 +665,78 @@ Para usar una versión anterior, debes &lt;b&gt;desinstalar&lt;/b&gt; Reddit y l
   <string name="morphe_share_post_content_preparing">Preparando para compartir...</string>
   <!-- Shared Reddit strings -->
   <string name="morphe_filters_saved">Actualiza el feed para aplicar los cambios</string>
+  <!-- misc.assistant.settingsAssistantPatch -->
+  <string name="morphe_settings_assistant_hint">p. ej., hacer que la barra inferior sea transparente, detener la reproducción automática de videos</string>
+  <string name="morphe_settings_assistant_offtopic_note">Solo encuentro ajustes para personalizar y modificar la aplicación %1$s. Prueba algo como \"ocultar publicaciones promocionadas\" o \"hacer que la barra sea transparente\".</string>
+  <string name="morphe_navigation_bar_tabs_ai_hint">Abre un editor: arrastra los botones para reordenar, toca en Eliminar para ocultar uno, usa Agregar para recuperar Búsqueda, Chat, Crear o Bandeja de entrada, o agrega un acceso directo a una comunidad. Reinicia Reddit después de guardar.</string>
+  <string name="morphe_finer_text_size_ai_hint">Abre el deslizador de tamaño de texto de Reddit con pasos más precisos del 85% al 200%.</string>
+  <string name="morphe_reddit_builtin_dark_mode_title">Modo oscuro</string>
+  <string name="morphe_reddit_builtin_dark_mode_path">Ajustes &gt; Modo oscuro &gt; Modo oscuro</string>
+  <string name="morphe_reddit_builtin_dark_mode_does">Cambia Reddit entre modo claro y oscuro.</string>
+  <string name="morphe_reddit_builtin_auto_dark_mode_title">Modo oscuro automático</string>
+  <string name="morphe_reddit_builtin_auto_dark_mode_path">Ajustes &gt; Modo oscuro &gt; Modo oscuro automático</string>
+  <string name="morphe_reddit_builtin_auto_dark_mode_does">Sigue el modo oscuro de tu teléfono o cambia al amanecer y al atardecer.</string>
+  <string name="morphe_reddit_builtin_themes_title">Tema claro y tema oscuro</string>
+  <string name="morphe_reddit_builtin_themes_path">Ajustes &gt; Modo oscuro &gt; Tema claro / Tema oscuro</string>
+  <string name="morphe_reddit_builtin_themes_does">Elige el tema de color de Reddit, como Noche o Medianoche (AMOLED).</string>
+  <string name="morphe_reddit_builtin_default_view_title">Vista predeterminada</string>
+  <string name="morphe_reddit_builtin_default_view_path">Ajustes &gt; Opciones de vista &gt; Vista predeterminada</string>
+  <string name="morphe_reddit_builtin_default_view_does">Muestra los feeds como tarjetas grandes o filas compactas.</string>
+  <string name="morphe_reddit_builtin_thumbnails_title">Miniaturas</string>
+  <string name="morphe_reddit_builtin_thumbnails_path">Ajustes &gt; Opciones de vista &gt; Miniaturas</string>
+  <string name="morphe_reddit_builtin_thumbnails_does">Siempre muestra, nunca muestra o sigue a la comunidad para las miniaturas de las publicaciones.</string>
+  <string name="morphe_reddit_builtin_show_mature_title">Mostrar contenido para adultos</string>
+  <string name="morphe_reddit_builtin_show_mature_path">Configuración &gt; Opciones de vista &gt; Mostrar contenido para adultos</string>
+  <string name="morphe_reddit_builtin_show_mature_does">Muestra u oculta publicaciones para adultos (NSFW). Debes confirmar que eres mayor de 18 años.</string>
+  <string name="morphe_reddit_builtin_blur_mature_title">Desenfocar contenido para adultos</string>
+  <string name="morphe_reddit_builtin_blur_mature_path">Configuración &gt; Opciones de vista &gt; Desenfocar contenido para adultos hasta que toques para verlo</string>
+  <string name="morphe_reddit_builtin_blur_mature_does">Desenfoca imágenes y vídeos para adultos hasta que los toques.</string>
+  <string name="morphe_reddit_builtin_low_data_title">Modo de datos reducidos</string>
+  <string name="morphe_reddit_builtin_low_data_path">Configuración &gt; Uso de datos &gt; Modo de datos reducidos</string>
+  <string name="morphe_reddit_builtin_low_data_does">Utiliza menos datos para vídeos, imágenes y animaciones.</string>
+  <string name="morphe_reddit_builtin_text_size_title">Aumentar el tamaño del texto</string>
+  <string name="morphe_reddit_builtin_text_size_path">Ajustes &gt; Accesibilidad &gt; Aumentar el tamaño del texto</string>
+  <string name="morphe_reddit_builtin_text_size_does">Hace que el texto de Reddit sea más grande o más pequeño.</string>
+  <string name="morphe_reddit_builtin_autoplay_videos_title">Reproducción automática de vistas previas de video</string>
+  <string name="morphe_reddit_builtin_autoplay_videos_path">Ajustes &gt; Accesibilidad &gt; Multimedia y animaciones &gt; Reproducción automática de vistas previas de video</string>
+  <string name="morphe_reddit_builtin_autoplay_videos_does">Reproduce videos automáticamente siempre, solo con Wi-Fi o nunca.</string>
+  <string name="morphe_reddit_builtin_autoplay_gifs_title">Reproducción automática de imágenes animadas</string>
+  <string name="morphe_reddit_builtin_autoplay_gifs_path">Ajustes &gt; Accesibilidad &gt; Multimedia y animaciones &gt; Reproducción automática de imágenes animadas</string>
+  <string name="morphe_reddit_builtin_autoplay_gifs_does">Reproduce GIFs automáticamente.</string>
+  <string name="morphe_reddit_builtin_reduce_motion_title">Reducir movimiento</string>
+  <string name="morphe_reddit_builtin_reduce_motion_path">Ajustes &gt; Accesibilidad &gt; Multimedia y animaciones &gt; Reducir movimiento</string>
+  <string name="morphe_reddit_builtin_reduce_motion_does">Elimina las animaciones y transiciones de pantalla no esenciales.</string>
+  <string name="morphe_reddit_builtin_language_title">Idioma y traducciones</string>
+  <string name="morphe_reddit_builtin_language_path">Configuración &gt; Configuración de idioma &gt; Idioma y traducciones</string>
+  <string name="morphe_reddit_builtin_language_does">Establece el idioma de la aplicación, los idiomas que lees y las traducciones.</string>
+  <string name="morphe_reddit_builtin_open_links_title">Abrir enlaces</string>
+  <string name="morphe_reddit_builtin_open_links_path">Configuración &gt; Avanzado &gt; Abrir enlaces</string>
+  <string name="morphe_reddit_builtin_open_links_does">Abre los enlaces web dentro de Reddit o en tu navegador predeterminado.</string>
+  <string name="morphe_reddit_builtin_comment_sort_title">Orden de comentarios predeterminado</string>
+  <string name="morphe_reddit_builtin_comment_sort_path">Configuración &gt; Avanzado &gt; Orden de comentarios predeterminado</string>
+  <string name="morphe_reddit_builtin_comment_sort_does">Ordena los comentarios por Mejor, Top, Nuevo, Antiguo y más por defecto.</string>
+  <string name="morphe_reddit_builtin_comment_jump_title">Botón de salto de comentario</string>
+  <string name="morphe_reddit_builtin_comment_jump_path">Ajustes &gt; Avanzado &gt; Botón de salto de comentario</string>
+  <string name="morphe_reddit_builtin_comment_jump_does">Muestra el botón que salta al siguiente comentario de nivel superior.</string>
+  <string name="morphe_reddit_builtin_keyword_highlights_title">Resaltado de palabras clave en comentarios</string>
+  <string name="morphe_reddit_builtin_keyword_highlights_path">Ajustes &gt; Avanzado &gt; Resaltado de palabras clave en comentarios</string>
+  <string name="morphe_reddit_builtin_keyword_highlights_does">Resalta palabras clave en los comentarios en las que puedes pulsar para buscar.</string>
+  <string name="morphe_reddit_builtin_image_attribution_title">Atribución de imagen guardada</string>
+  <string name="morphe_reddit_builtin_image_attribution_path">Ajustes &gt; Avanzado &gt; Atribución de imagen guardada</string>
+  <string name="morphe_reddit_builtin_image_attribution_does">Añade la atribución de Reddit a las imágenes que guardes o compartas.</string>
+  <string name="morphe_reddit_builtin_notifications_title">Notificaciones</string>
+  <string name="morphe_reddit_builtin_notifications_path">Ajustes &gt; Ajustes de la cuenta &gt; Administrar notificaciones</string>
+  <string name="morphe_reddit_builtin_notifications_does">Permite elegir qué mensajes y actividad te envían notificaciones push o de bandeja de entrada.</string>
+  <string name="morphe_reddit_builtin_chat_permissions_title">Permisos de chat</string>
+  <string name="morphe_reddit_builtin_chat_permissions_path">Ajustes &gt; Ajustes de la cuenta &gt; Permisos de chat</string>
+  <string name="morphe_reddit_builtin_chat_permissions_does">Controla quién puede enviarte chats y solicitudes de chat.</string>
+  <string name="morphe_reddit_builtin_muted_communities_title">Comunidades silenciadas</string>
+  <string name="morphe_reddit_builtin_muted_communities_path">Ajustes &gt; Ajustes de la cuenta &gt; Administrar comunidades silenciadas</string>
+  <string name="morphe_reddit_builtin_muted_communities_does">Muestra las comunidades que has silenciado para que no aparezcan en tus feeds.</string>
+  <string name="morphe_reddit_builtin_blocked_accounts_title">Cuentas bloqueadas</string>
+  <string name="morphe_reddit_builtin_blocked_accounts_path">Ajustes &gt; Ajustes de la cuenta &gt; Administrar cuentas bloqueadas</string>
+  <string name="morphe_reddit_builtin_blocked_accounts_does">Muestra y desbloquea las cuentas que has bloqueado.</string>
+  <string name="morphe_reddit_builtin_account_title">Ajustes de la cuenta</string>
+  <string name="morphe_reddit_builtin_account_path">Ajustes &gt; Ajustes de la cuenta</string>
+  <string name="morphe_reddit_builtin_account_does">Correo electrónico, contraseña, cuentas conectadas y ubicación.</string>
 </resources>

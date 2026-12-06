@@ -16,6 +16,10 @@
         <string name="summary_key">"First 'item' text
 Second \"item\" text"</string>
 
+    Optional <setting key>_ai_hint strings are only read by the AI settings search and are never
+    shown in the app. Use them to describe what a setting does, or the problem it fixes, in
+    everyday words that are not already in the title or summary.
+
 -->
 <resources>
   <!-- ad.hideAdsPatch -->
@@ -40,6 +44,7 @@ Second \"item\" text"</string>
   <string name="morphe_ask_summarize_unavailable">Հարցումը հասանելի չէ ձեր հաշվի կամ ներկայիս երկրի համար</string>
   <!-- interaction.autoplay.autoplayControlPatch -->
   <string name="morphe_autoplay_control_title">Ավտոմատ հերթագրման կառավարում</string>
+  <string name="morphe_autoplay_control_ai_hint">Կանխեք հաջորդ տեսանյութի ինքնաբեր միացումը, երբ մեկը ավարտվում է</string>
   <string name="morphe_autoplay_control_summary">Ավելացնում է նվագարկման կոճակ և կանոն հաջորդ տեսանյութի համար: Ցուցակները և հերթերը շարունակվում են, Mix-ը կանգնում է որոշակի քանակությամբ տեսանյութերից հետո, իսկ առաջարկվող տեսանյութը երբեք չի նվագվում: Չափելու համար սեղմեք կոճակը՝ հաջորդ ռեժիմի համար, սեղմեք և պահեք՝ ցուցակի համար:</string>
   <string name="morphe_autoplay_mix_length">Mix. %s տեսանյութ</string>
   <string name="morphe_autoplay_mix_no_limit">Mix. առանց սահմանափակման</string>
@@ -266,6 +271,7 @@ Second \"item\" text"</string>
   <!-- interaction.onthego.onTheGoPatch -->
   <!-- 'On-the-go' should be translated using the same localized wording YouTube displays for the menu item. -->
   <string name="morphe_on_the_go_title">Միացրեք Morphe-ը ընթացքում</string>
+  <string name="morphe_on_the_go_ai_hint">Ավելացրեք «Ճամփի վրա» կրճատ լինկ նվագարկիչի մենյուում՝ աուդիո ռեժիմի և անհատական կառավարման համար</string>
   <!-- 'On-the-go' should be translated using the same localized wording YouTube displays for the menu item. -->
   <string name="morphe_on_the_go_summary">Նվագարկիչի «ընթացքում» վահանակը բացում է Morphe-ի նվագարկիչի հատուկ կառավարման գործիքները</string>
   <string name="morphe_on_the_go_audio_mode">Անցնել աուդիո ռեժիմի</string>
@@ -415,6 +421,7 @@ Second \"item\" text"</string>
   <string name="morphe_hide_seekbar_thumbnail_summary">Թաքցնում է դիտման առաջընթացի սլայդերը, որը ցուցադրվում է արդեն դիտված տեսանյութերի նկարազարդերին</string>
   <!-- interaction.seekbar.liveStreamDVRPatch -->
   <string name="morphe_live_stream_dvr_title">Միացնել ուղիղ եթերի DVR-ը</string>
+  <string name="morphe_live_stream_dvr_ai_hint">Հետ պտտվեք և հետդարձեք ուղիղ եթերների ժամանակ, նույնիսկ երբ DVR-ը անջատված է</string>
   <string name="morphe_live_stream_dvr_summary">Թույլ է տալիս հետ կամ առաջ թռիչքներ կատարել բոլոր ուղիղ եթերներում, նույնիսկ նրանց, որոնք սովորաբար սահմանափակում են դա</string>
   <!-- interaction.seekbar.seekbarThumbnailPreviewPatch -->
   <string name="morphe_expand_live_stream_dvr_duration_title">Ընդլայնել ուղիղ հեռարձակման DVR տևողությունը</string>
@@ -684,7 +691,8 @@ Second \"item\" text"</string>
   <string name="morphe_community_captions_title">Միացնել համայնքային ենթագրերը</string>
   <string name="morphe_community_captions_summary">Ուղարկեք YouTube տեսանյութի ընթացիկ ID-ն NekoCap-ին՝ հանրային ենթագրերը գտնելու համար: Ենթագրերի բովանդակությունը բեռնվում է միայն այն ժամանակ, երբ դուք ընտրում եք տրեկը:</string>
   <string name="morphe_community_captions_provider">NekoCap</string>
-  <string name="morphe_community_captions_track">%1$s · %2$s\n%3$s · %4$d հավան</string>
+  <string name="morphe_community_captions_track">"%1$s · %2$s
+%3$s · %4$s հավանում"</string>
   <string name="morphe_community_captions_unknown_author">Անհայտ թարգմանիչ</string>
   <string name="morphe_community_captions_verified">Հաստատված</string>
   <string name="morphe_community_captions_unverified">Չհաստատված</string>
@@ -833,6 +841,7 @@ Android-ի հասանելիության կարգավորումները և հրա
 
 Տրանսկրիպտը պետք է հասանելի լինի։ SRT-ն և WebVTT-ն օգտագործում են դրա հասանելի ժամանակային նշումները. արտահանված ֆայլերը չեն վերարտադրում հրապարակողի բոլոր տեսողական էֆեկտները։"</string>
   <string name="morphe_copy_transcript_title">Պատճենել տառադարձումը</string>
+  <string name="morphe_copy_transcript_ai_hint">Պատճենեք տեսանյութում ասված ամբողջ տեքստը</string>
   <string name="morphe_copy_transcript_summary">Ավելացնում է կոճակ տրանսկրիպցիայի վահանակին, որը պատճենում է տրանսկրիպցիան այն լեզվով, որով բացվում է վահանակը: Երկար սեղմեք կոճակը՝ տարբերակները և մեկ պատճենի լեզուն փոխելու համար</string>
   <string name="morphe_copy_transcript_copied">Տրանսկրիբը պատճենվեց սեղմատախտակին</string>
   <string name="morphe_copy_transcript_empty">Տրանսկրիպցիան հասանելի չէ</string>
@@ -861,34 +870,22 @@ Android-ի հասանելիության կարգավորումները և հրա
   <string name="morphe_caption_show_recent_languages_title">Ցուցադրել վերջերս ընտրված սուբտիտրերի լեզուները</string>
   <string name="morphe_caption_show_recent_languages_summary">Ցուցադրում է մինչև հինգ ձեռքով ընտրված լեզուներ Ավտոթարգմանության մենյուում՝ նախընտրած լեզուներից հետո</string>
   <string name="morphe_caption_language_order_title">Նախընտրելի լեզուներ</string>
+  <string name="morphe_caption_language_order_ai_hint">Ենթագրերը հայտնվում են սխալ լեզվով</string>
   <string name="morphe_caption_language_order_empty">YouTube-ն ընտրում է լեզուն</string>
   <string name="morphe_caption_favorites_title">Նախընտրած լեզուներ</string>
   <string name="morphe_caption_favorites_empty">Չկան նախընտրած լեզուներ</string>
-  <string name="morphe_caption_language_add">Ավելացնել լեզու</string>
-  <string name="morphe_caption_language_up">Տեղափոխել վերև</string>
-  <string name="morphe_caption_language_down">Տեղափոխել ներքև</string>
-  <string name="morphe_caption_language_remove">Հեռացնել</string>
   <string name="morphe_caption_language_separator">", "</string>
   <string name="morphe_caption_translation_menu_title">Ավտոթարգմանության մենյու</string>
   <string name="morphe_caption_translation_menu_summary">Ֆավորիտներ, վերջին լեզուներ և լրացուցիչ լեզուներ</string>
-  <string name="morphe_caption_translation_menu_options">Մենյուի տարբերակներ</string>
   <string name="morphe_caption_translation_menu_recent">Ցուցադրել վերջին լեզուները</string>
   <string name="morphe_caption_translation_menu_additional">Ցուցադրել ավելի շատ լեզուներ</string>
-  <string name="morphe_caption_favorites_add">Ավելացնել ֆավորիտներում</string>
   <string name="morphe_caption_language_search">Փնտրել լեզուները</string>
   <string name="morphe_caption_language_app">Հավելվածի լեզուն</string>
   <string name="morphe_caption_language_selected">Ընտրված լեզուները</string>
   <string name="morphe_caption_language_no_matches">Համապատասխան լեզուներ չկան</string>
-  <string name="morphe_caption_language_drag">Քաշեք՝ վերադասավորելու %s</string>
-  <string name="morphe_caption_language_action">%1$s: %2$s</string>
   <string name="morphe_caption_language_priority_hint">Օգտագործվում է ձեր առաջին հասանելի լեզուն:</string>
   <string name="morphe_caption_language_available">Հասանելի լեզուներ</string>
-  <string name="morphe_caption_language_limit">Մինչև %d լեզու: Հեռացրեք մեկը՝ մեկ այլն ավելացնելու համար:</string>
-  <string name="morphe_caption_language_modes">Լեզվական ռեժիմներ</string>
-  <string name="morphe_caption_language_priority_row">Առաջնահերթություն %1$d, %2$s</string>
-  <string name="morphe_caption_language_unsaved_title">Չպահպանված փոփոխություններ</string>
-  <string name="morphe_caption_language_unsaved_message">Վերադառնալ առանց լեզվական նախընտրությունները պահպանելու:</string>
-  <string name="morphe_caption_language_discard">Չեղարկել փոփոխությունները</string>
+  <string name="morphe_caption_language_limit">Մինչև %s լեզու: Հեռացրեք մեկը՝ մեկ այլն ավելացնելու համար:</string>
   <string name="morphe_caption_menu_favorites_summary">Ֆավորիտներ՝ %s</string>
   <string name="morphe_caption_menu_recent_enabled">Վերջին լեզուները միացված են</string>
   <string name="morphe_caption_menu_additional_enabled">Ավելի շատ լեզուներ միացված են</string>
@@ -900,8 +897,8 @@ Android-ի հասանելիության կարգավորումները և հրա
   <string name="morphe_secondary_caption_language_title">Երկրորդական լեզու</string>
   <string name="morphe_secondary_caption_language_summary">Լեզուն ընտրելուց հետո միացրեք Երկլեզու ենթագրերը նվագարկի Ենթագրերի մենյուում: Վերբեռնված թրեքները պահպանում են իրենց ժամանակացույցը և ոճերը: Եթե արտաքին ծառայությունն է թարգմանում ենթագրերը, հավելվածն ուղարկում է ենթագրերի տեքստը այդ ծառայությանը:</string>
   <string name="morphe_stable_caption_blocks_title">Կայուն ենթագրերի բլոկներ</string>
+  <string name="morphe_stable_caption_blocks_ai_hint">Խմբավորեք ավտոմատ գեներացված ենթագրերը ամբողջական նախադասությունների մեջ, այլ ոչ թե թարթող բառերով</string>
   <string name="morphe_stable_caption_blocks_summary">Ցուցադրել ավտոմատ ենթագրերը որպես ամբողջական բլոկներ</string>
-  <string name="morphe_caption_secondary_picker_hint">Ընտրեք ենթագրերի երկրորդ լեզուն: Նվագարկման ժամանակ բացեք նվագարկի Ենթագրերի մենյուն և միացրեք Երկլեզու ենթագրերը:</string>
   <string name="morphe_caption_secondary_status_preparing">Պատրաստվում է երկրորդ ենթագիրը…</string>
   <string name="morphe_caption_secondary_status_unavailable">Երկրորդ ենթագրերը հասանելի չեն</string>
   <string name="morphe_caption_secondary_status_retry">Երկրորդ ենթագրի թարգմանությունը ժամանակավորապես անհասանելի է</string>
@@ -943,6 +940,7 @@ Android-ի հասանելիության կարգավորումները և հրա
   <string name="morphe_dearrow_thumbnail_options_entry_2">DeArrow և բնօրինակ նախապատկերներ</string>
   <string name="morphe_dearrow_thumbnail_options_entry_3">DeArrow և կադրեր</string>
   <string name="morphe_dearrow_thumbnail_options_entry_4">Անշարժ կադրեր</string>
+  <string name="morphe_dearrow_thumbnail_home_ai_hint">Փոխարինեք clickbait նկարները տեսանյութի կադրով</string>
   <string name="morphe_dearrow_thumbnail_stills_about_title">Տեսանյութի անշարժ կադրեր</string>
   <string name="morphe_dearrow_thumbnail_stills_about_summary">Կադրերը դեռևս վերցվում են յուրաքանչյուր տեսանյութի սկզբից / միջնամասից / վերջից: Այս պատկերները ներկառուցված են YouTube-ում, և արտաքին API-ներ չեն օգտագործվում</string>
   <string name="morphe_dearrow_thumbnail_stills_time_title">Հանել տեսանյութի կադրը</string>
@@ -950,8 +948,10 @@ Android-ի հասանելիության կարգավորումները և հրա
   <string name="morphe_dearrow_thumbnail_stills_time_entry_2">Միջին</string>
   <string name="morphe_dearrow_thumbnail_stills_time_entry_3">Ավարտ</string>
   <string name="morphe_dearrow_thumbnails_title">DeArrow նկարահատվածները</string>
+  <string name="morphe_dearrow_thumbnails_ai_hint">Փոխարինեք clickbait տեսանյութերի նկարները համայնքի ընտրություններով կամ տեսանյութի կադրերով</string>
   <!-- "DeArrow" must be kept untranslated. -->
   <string name="morphe_dearrow_titles_title">DeArrow վերնագրեր</string>
+  <string name="morphe_dearrow_titles_ai_hint">Փոխարինեք clickbait տեսանյութերի վերնագրերը ճշգրիտ, համայնքի կողմից տրամադրվածներով</string>
   <!-- 'Home' should be translated using the same localized wording YouTube displays for the tab. -->
   <string name="morphe_dearrow_titles_home_title">Գլխավոր էջ</string>
   <string name="morphe_dearrow_titles_icon_title">Ցուցադրել DeArrow-ի սիմվոլը</string>
@@ -1050,6 +1050,7 @@ Android-ի հասանելիության կարգավորումները և հրա
   <string name="morphe_queue_type_entry_4">Morphe հերթ՝ հաճախորդի կողմից</string>
   <!-- layout.formfactor.changeFormFactorPatch -->
   <string name="morphe_change_form_factor_title">Սարքի դասավորություն</string>
+  <string name="morphe_change_form_factor_ai_hint">Հավելվածի տեսքը դարձրեք պլանշետի, հեռուստացույցի կամ մեքենայի տարբերակի նման</string>
   <string name="morphe_change_form_factor_entry_1">Լռելյայն</string>
   <string name="morphe_change_form_factor_entry_2">Հեռախոս</string>
   <string name="morphe_change_form_factor_entry_4">Ավտոմոբիլային</string>
@@ -1077,10 +1078,12 @@ Android-ի հասանելիության կարգավորումները և հրա
   <string name="morphe_change_form_factor_car_display_hide_navigation_bar_delay_summary">Որքան ժամանակ կմնա նավիգացիայի վահանակը ցուցադրվելուց կամ դիպչելուց հետո</string>
   <!-- layout.hide.ambientmode.ambientModePatch -->
   <string name="morphe_ambient_mode_screen_title">Շրջապատի ռեժիմ</string>
+  <string name="morphe_ambient_mode_screen_ai_hint">Տեսանյութերի նվագարկիչի շուրջ գունավոր լուսավորության և պայծառության պահվածքի կարգավորումներ</string>
   <string name="morphe_ambient_mode_screen_summary">Կառավարեք Ambient ռեժիմի տեսանելիությունը և էներգիայի սահմանափակումները</string>
   <string name="morphe_bypass_ambient_mode_restrictions_title">Շրջանցել Ambient ռեժիմի սահմանափակումները</string>
   <string name="morphe_bypass_ambient_mode_restrictions_summary">Թույլ է տալիս Ambient ռեժիմին մնալ ակտիվ մարտկոցի խնայողության ռեժիմում</string>
   <string name="morphe_disable_ambient_mode_title">Անջատել Ambient ռեժիմը</string>
+  <string name="morphe_disable_ambient_mode_ai_hint">Տեսանյութերի գույների լուսավորությունը նվագարկիչի շուրջ մութ ռեժիմում</string>
   <string name="morphe_disable_fullscreen_ambient_mode_title">Անջատել Ambient ռեժիմը լրիվ էկրանի ժամանակ</string>
   <string name="morphe_enhanced_ambient_mode_title">Լուսավորության բարելավված ռեժիմ</string>
   <string name="morphe_enhanced_ambient_mode_summary">Լուսավորում է դիտման ողջ էջը և սև զողերը տեսանյութի գույներով՝ փոխարինելով Ambient ռեժիմին</string>
@@ -1096,6 +1099,8 @@ Android-ի հասանելիության կարգավորումները և հրա
   <string name="morphe_enhanced_ambient_mode_smoothing_summary">Որքան ժամանակ է պահանջվում լույսին հետևել տեսանյութին: 0-ի դեպքում այն սերտորեն հետևում է տեսանյութին</string>
   <string name="morphe_enhanced_ambient_mode_strength_title">Լույսի ուժգնությունը</string>
   <string name="morphe_enhanced_ambient_mode_strength_summary">Որքան ուժեղ է լույսը ժամացույցի էջում և սև զուգագծերի վրա</string>
+  <string name="morphe_shorts_ambient_mode_title">Shorts-ի շրջապատող լույսի ռեժիմը</string>
+  <string name="morphe_shorts_ambient_mode_summary">Shorts-ի շուրջը գտնվող մութ հատվածները լցնում է տեսանյութի գույների մեղմ փայլով</string>
   <!-- layout.hide.autoplaypreview.hideAutoplayPreviewPatch -->
   <string name="morphe_hide_autoplay_preview_title">Թաքցնել ավտոմատ միացման նախադիտումը</string>
   <string name="morphe_hide_autoplay_preview_summary">Թաքցնում է հաջորդող տեսանյութի նախադիտումը լրիվ էկրանով նախքան ավտոմատ միացումը սկսվելը</string>
@@ -1124,16 +1129,20 @@ Android-ի հասանելիության կարգավորումները և հրա
   <string name="morphe_hide_ask_gemini_button_summary">Թաքցնում է \"Հարցրու Gemini\" կոճակը \"Հարցրու այս տեսանյութի մասին\" վահանակի ներքևում</string>
   <string name="morphe_hide_auto_generated_chapters_title">Թաքցնել ավտոմատացված գլուխները</string>
   <string name="morphe_hide_channel_bar_title">Թաքցնել ալիքի վահանակը</string>
+  <string name="morphe_hide_channel_bar_ai_hint">Հեռացրեք ստեղծողի ավատարը, անունը և բաժանորդագրության տողը տեսանյութերի նվագարկիչի ներքևում</string>
   <string name="morphe_hide_channel_buttons_title">Թաքցնել ալիքի կոճակները</string>
   <string name="morphe_hide_channel_buttons_summary">Թաքցնում է այնպիսի կոճակներ, ինչպիսիք են՝ «Բաժանորդագրվել», «Տեսնել ալիքը», «Համայնք» և «YouTube Music» որոնման արդյունքների ալիքի պրոֆիլներից</string>
   <string name="morphe_hide_channel_watermark_title">Թաքցնել ալիքի ջրային նշանը</string>
   <string name="morphe_hide_chapters_button_title">Թաքցնել գլուխների կոճակը</string>
   <string name="morphe_hide_community_posts_title">Թաքցնել համայնքի գրառումները</string>
+  <string name="morphe_hide_community_posts_screen_summary">Ընտրեք, թե որտեղ թաքցնել համայնքի գրառումները</string>
   <string name="morphe_hide_compact_banner_title">Թաքցնել կոմպակտ բաներները</string>
   <string name="morphe_hide_compact_banner_summary">Թաքցնում է կոմպակտ բաներները և հեռավորությունը որոշ բաղադրիչների միջև</string>
   <string name="morphe_hide_crowdfunding_box_title">Թաքցնել crowdfunding բլոկը</string>
   <string name="morphe_hide_emergency_box_title">Թաքցնել արտակարգ իրավիճակների վանդակները</string>
+  <string name="morphe_hide_emergency_box_ai_hint">Հեռացրեք ճգնաժամային օգնության գծերի և արտակարգ իրավիճակների ռեսուրսների բաներները որոնման կամ տեսանյութերի վերևում</string>
   <string name="morphe_hide_expandable_card_title">Ընդլայնվող քարտեր տեսանյութերի տակ</string>
+  <string name="morphe_hide_expandable_card_ai_hint">Հեռացրեք կամ փակեք թեմաների, ապրանքների և տեղեկատվական քարտերը նվագարկիչի ներքևում</string>
   <string name="morphe_hide_expandable_card_entry_1">Ցուցադրել բոլորը</string>
   <string name="morphe_hide_expandable_card_entry_2">Թաքցնել միայն ամփոփիչ քարտը</string>
   <string name="morphe_hide_expandable_card_entry_3">Թաքցնել բոլորը</string>
@@ -1152,6 +1161,7 @@ Android-ի հասանելիության կարգավորումները և հրա
   <string name="morphe_hide_image_shelf_summary">Թաքցնում է պատկերների դարակները որոնման արդյունքներում</string>
   <string name="morphe_hide_in_this_video_button_title">Թաքցնել \"Այս տեսանյութում\" կոճակը</string>
   <string name="morphe_hide_info_panels_title">Թաքցնել տեղեկատվական վահանակները</string>
+  <string name="morphe_hide_info_panels_ai_hint">Հեռացրեք փաստերի ստուգման, Wikipedia-ի և համատեքստային բլոկները, որոնք ցուցադրվում են տեսանյութերի ներքևում</string>
   <string name="morphe_hide_info_panels_summary">Թաքցնում է տեղեկատվական համատեքստի վահանակները, օրինակ՝ բժշկական տեղեկությունները</string>
   <!-- 'Invite others to message' should be translated using the same localized wording YouTube displays
           for the card in the Messages section at the top of the Notifications tab. -->
@@ -1189,6 +1199,7 @@ Android-ի հասանելիության կարգավորումները և հրա
   <string name="morphe_hide_show_more_button_title">Թաքցնել «Ցուցադրել ավելին» կոճակը</string>
   <string name="morphe_hide_show_more_button_summary">Թաքցնում է ընդլայնման կոճակը որոնման արդյունքների տեսանյութերի տակ</string>
   <string name="morphe_hide_subscribed_channels_bar_title">Թաքցնել բաժանորդագրված ալիքների շերտը</string>
+  <string name="morphe_hide_subscribed_channels_bar_ai_hint">Հեռացրեք ալիքների ավատարների հորիզոնական տողը «Բաժանորդագրություններ» բաժնի վերևում</string>
   <string name="morphe_hide_subscribed_channels_bar_names_title">Թաքցնել բաժանորդագրված ալիքների անվանումները</string>
   <string name="morphe_hide_subscribed_channels_bar_names_summary">Թաքցնում է ալիքների անվանումները բաժանորդագրված ալիքների վահանակում</string>
   <string name="morphe_hide_subscribers_community_guidelines_title">Թաքցնել բաժանորդների ուղեցույցները</string>
@@ -1314,6 +1325,7 @@ Android-ի հասանելիության կարգավորումները և հրա
   <string name="morphe_hide_featured_videos_section_title">Թաքցնել «Առանձնացված տեսանյութեր» բաժինը</string>
   <string name="morphe_hide_hashtag_section_title">Թաքցնել հեշթեգերի բաժինը</string>
   <string name="morphe_hide_how_this_was_made_section_title">Թաքցնել «Ինչպես է սա պատրաստվել» բաժինը</string>
+  <string name="morphe_hide_how_this_was_made_section_ai_hint">Հեռացրեք փոփոխված կամ սինթետիկ AI բովանդակության մասին տեղեկությունը նկարագրության մեջ</string>
   <string name="morphe_hide_hype_points_title">Թաքցնել Hype միավորները</string>
   <string name="morphe_hide_info_cards_section_title">Թաքցնել «Տեղեկատվական քարտեր» բաժինը</string>
   <string name="morphe_hide_key_concepts_section_title">Թաքցնել \"Հիմնական հասկացություններ\" բաժինը</string>
@@ -1326,6 +1338,7 @@ Android-ի հասանելիության կարգավորումները և հրա
   <string name="morphe_hide_filter_bar_screen_summary">Ընտրեք, թե որտեղ թաքցնել ոլորվող ֆիլտրի շերտը</string>
   <string name="morphe_hide_filter_bar_in_comments_title">Թաքցնել մեկնաբանություններում</string>
   <string name="morphe_hide_filter_bar_in_feed_title">Թաքցնել հոսքերում</string>
+  <string name="morphe_hide_filter_bar_in_feed_ai_hint">Թեմաների չիպերի շարքը Գլխավոր էջի վերևում, օրինակ՝ «Բոլորը», «Երաժշտություն» և «Խաղեր»</string>
   <string name="morphe_hide_filter_bar_in_related_videos_title">Թաքցնել կապված տեսանյութերում</string>
   <string name="morphe_hide_keyword_content_screen_title">Բանալի բառերի զտիչ</string>
   <string name="morphe_hide_keyword_content_screen_summary">Ընտրեք կոնկրետ բառեր կամ արտահայտություններ՝ լենտաներում և որոնման մեջ տեսանյութերը թաքցնելու համար</string>
@@ -1364,6 +1377,7 @@ Android-ի հասանելիության կարգավորումները և հրա
   <string name="morphe_hide_watched_videos_title">Թաքցնել դիտված տեսանյութերը</string>
   <string name="morphe_hide_watched_videos_summary">Թաքցնել այն տեսանյութերը, որոնց դիտման առաջընթացը հասնում է ընտրված տոկոսին</string>
   <string name="morphe_watched_video_percentage_title">Դիտման տոկոսը</string>
+  <string name="morphe_watched_video_percentage_ai_hint">Թե ինչքան է տեսնում տեսանյութը, որը ցուցադրվում է որպես զուգնկարի վրայի գիծ</string>
   <string name="morphe_watched_video_percentage_summary">Տեսանյութը դիտված համարվելու համար անհրաժեշտ դիտման նվազագույն առաջընթացը</string>
   <string name="morphe_unwatched_videos_button_title">Ցուցադրել գործիքներիպանակի փոխարկիչը</string>
   <string name="morphe_unwatched_videos_button_summary">Գործիքներիպանակից անցում կատարել բոլոր տեսանյութերի և չդիտված տեսանյութերի միջև</string>
@@ -1389,6 +1403,7 @@ Android-ի հասանելիության կարգավորումները և հրա
 • Ուղիղ եթերները, Shorts-երը, ಪլեյլիստները և միքսերը չեն թաքցվում
 • Անհայտ տևողությամբ տեսանյութերը չեն թաքցվում"</string>
   <string name="morphe_hide_videos_by_duration_home_title">Թաքցնել Գլխավոր էջի տեսանյութերը ըստ տևողության</string>
+  <string name="morphe_hide_videos_by_duration_home_ai_hint">Թաքցնել կարճ կամ շատ երկար տեսանյութերը ленտայից</string>
   <string name="morphe_hide_videos_by_duration_maximum_title">Առավելագույն տևողություն (րոպե)</string>
   <string name="morphe_hide_videos_by_duration_maximum_summary">Այս տևողությունից երկար տեսանյութերը թաքցվում են: 0 = չկա առավելագույնը</string>
   <string name="morphe_hide_videos_by_duration_minimum_title">Նվազագույն տևողություն (րոպե)</string>
@@ -1440,6 +1455,7 @@ Android-ի հասանելիության կարգավորումները և հրա
   <string name="morphe_post_buttons_layout_entry_2">Հարկադիր</string>
   <!-- layout.hide.infocards.hideInfoCardsPatch -->
   <string name="morphe_hide_info_cards_title">Թաքցնել տեղեկատվական քարտերը</string>
+  <string name="morphe_hide_info_cards_ai_hint">Հեռացրեք i-սիմվոլով փոփ-ափ բաներները և առաջարկվող հղումները տեսանյութի անկյունում</string>
   <!-- layout.hide.player.flyoutmenu.hidePlayerFlyoutMenuComponentsPatch -->
   <!-- 'Lock screen' should be translated using the same localized wording YouTube displays for the menu item. -->
   <string name="morphe_hide_player_flyout_lock_screen_title">Թաքցնել \"Կողպել էկրանը\" մենյուն</string>
@@ -1482,6 +1498,7 @@ Android-ի հասանելիության կարգավորումները և հրա
   <string name="morphe_hide_player_flyout_watch_in_vr_title">Թաքցնել \"Դիտել VR-ով\" մենյուն</string>
   <!-- layout.hide.player.popup.disablePlayerPopupPanelsPatch -->
   <string name="morphe_disable_player_popup_panels_title">Անջատել նվագարկիչի ցատկող վահանակները</string>
+  <string name="morphe_disable_player_popup_panels_ai_hint">Կանգնեցնում է նկարագրության, մեկնաբանությունների կամ գլուխների ինքնաբերաբար բացվելը տեսանյութի մեկնարկին</string>
   <string name="morphe_disable_player_popup_panels_summary">Անջատում է պլեյլիստի և ուղիղ չատի վահանակների ավտոմատ բացումը</string>
   <!-- layout.hide.relatedvideooverlay.hideRelatedVideoOverlayPatch -->
   <string name="morphe_hide_player_related_videos_overlay_title">Թաքցնել «Ավելի շատ տեսանյութեր» շերտը</string>
@@ -1490,6 +1507,7 @@ Android-ի հասանելիության կարգավորումները և հրա
   <string name="morphe_hide_player_related_videos_title">Թաքցնել կապված տեսանյութերը</string>
   <!-- layout.hide.rollingnumber.disableRollingNumberAnimationPatch -->
   <string name="morphe_disable_rolling_number_animations_title">Անջատել թվերի փոփոխման անիմացիաները</string>
+  <string name="morphe_disable_rolling_number_animations_ai_hint">Պտտվող հաշվիչի անիմացիան, երբ հավանման կամ դիտումների քանակը փոփոխվում է</string>
   <string name="morphe_disable_rolling_number_animations_summary">Դադարեցնում է հավանումների և դիտումների քանակի հաշվարկի անիմացիան</string>
   <!-- layout.hide.shorts.hideShortsComponentsPatch -->
   <string name="morphe_disable_shorts_double_tap_to_like_title">Անջատել կրկնակի հպումը՝ հավանելու համար</string>
@@ -1500,6 +1518,7 @@ Android-ի հասանելիության կարգավորումները և հրա
   <string name="morphe_hide_shorts_category_title">Թաքցնել Shorts-ը</string>
   <string name="morphe_hide_shorts_effect_button_title">Թաքցնել էֆեկտի կոճակը</string>
   <string name="morphe_hide_shorts_full_video_link_label_title">Թաքցնել տեսանյութի հղման պիտակը</string>
+  <string name="morphe_hide_shorts_full_video_link_label_ai_hint">Հեռացրեք կապված լրիվ երկարությամբ հոլովակի կոճակը Shorts-ի վերնագրի վերևում</string>
   <string name="morphe_hide_shorts_gesture_hints_title">Թաքցնել ժեստերի հուշումները</string>
   <string name="morphe_hide_shorts_green_screen_button_title">Թաքցնել «Կանաչ էկրան» կոճակը</string>
   <string name="morphe_hide_shorts_hashtag_button_title">Թաքցնել հեշթեգի կոճակը</string>
@@ -1590,6 +1609,7 @@ Android-ի հասանելիության կարգավորումները և հրա
   <string name="morphe_miniplayer_swipe_up_expand_title">Ընդլայնել վերև սահեցնելով</string>
   <string name="morphe_miniplayer_swipe_up_expand_summary">Մինի-նվագարկիչը վերև սահեցնելը ընդլայնում է նվագարկիչը, փոխարեն տեղափոխելու մինի-նվագարկիչը էկրանի վերև</string>
   <string name="morphe_miniplayer_type_title">Մինի-նվագիչի տեսակը</string>
+  <string name="morphe_miniplayer_type_ai_hint">Փոքր լողացող տեսանյութերի ընտռայчը, որը հայտնվում է, երբ դուք լքում եք տեսանյութը կամ թողնում եք այն էկրանից</string>
   <string name="morphe_miniplayer_type_entry_0">Անջատված</string>
   <string name="morphe_miniplayer_type_entry_1">Լռելյայն</string>
   <string name="morphe_miniplayer_type_entry_2">Մինիմալ</string>
@@ -1608,6 +1628,7 @@ Android-ի հասանելիության կարգավորումները և հրա
   <string name="morphe_override_youtube_music_buttons_summary">Բացում է ձեր նախընտրած երաժշտական հավելվածը YouTube Music-ի ստանդարտ հավելվածի փոխարեն</string>
   <!-- layout.niconicocomments.niconicoCommentsPatch -->
   <string name="morphe_niconico_comments_screen_title">Niconico-ի մեկնաբանություններ</string>
+  <string name="morphe_niconico_comments_screen_ai_hint">Ցուցադրել danmaku-ն կամ bullet-ոսկի ոճի թողնող չատի հաղորդագրությունները, որոնք թռչում են տեսանյութի վրայով</string>
   <string name="morphe_niconico_comments_screen_summary">Ցուցադրել ուղիղ չատը և չատի կրկնությունը որպես մեկնաբանություններ, որոնք սահում են տեսանյութի վրայով</string>
   <string name="morphe_niconico_comments_summary">Ցուցադրում է վերադրված կոճակ տեսանյութի նվագարկիչում: Հպեք՝ մեկնաբանությունները ցուցադրելու կամ թաքցնելու համար, սեղմեք և պահեք՝ արագ կարգավորումների համար</string>
   <string name="morphe_niconico_comments_display_area_title">Ցուցադրման տարածք</string>
@@ -1657,6 +1678,7 @@ Android-ի հասանելիության կարգավորումները և հրա
   <string name="morphe_restore_original_titles_loading">Վերնագրի բեռնում…</string>
   <!-- layout.playbackinfeeds.playbackInFeedsPatch -->
   <string name="morphe_playback_in_feeds_title">Վերարտադրումը լենտաներում</string>
+  <string name="morphe_playback_in_feeds_ai_hint">Հոսքի տեսանյութերը սկսում են ինքնաբերաբար նվագարկվել, երբ դուք թողնում եք էկրանը</string>
   <string name="morphe_playback_in_feeds_entry_always_on">Միշտ միացված</string>
   <string name="morphe_playback_in_feeds_entry_wifi_only">Միայն Wi-Fi-ով</string>
   <string name="morphe_playback_in_feeds_entry_off">Անջատված</string>
@@ -1669,6 +1691,7 @@ Android-ի հասանելիության կարգավորումները և հրա
   <string name="morphe_disable_fullscreen_gestures_title">Լրիվ էկրանի ժեստեր</string>
   <string name="morphe_disable_fullscreen_gestures_summary">Նվագարկի ժեստերը լիաէկրան ռեժիմում</string>
   <string name="morphe_disable_fullscreen_pulled_up_gesture_title">Անջատել դիմանկարի վերև սահեցման ժեստը</string>
+  <string name="morphe_disable_fullscreen_pulled_up_gesture_ai_hint">Լրիվ էկրանի ռեժիմում վերև սահեցնելը բացում է այլ տեսանյութերի ցուցակ</string>
   <string name="morphe_disable_fullscreen_sliding_down_gesture_title">Անջատել դիմանկարի ներքև սահեցման ժեստը</string>
   <string name="morphe_disable_fullscreen_zoom_gesture_title">Անջատել մատներով խยายման ժեստը</string>
   <string name="morphe_restore_pinch_to_zoom_title">Վերականգնել մատներով մեծացումը</string>
@@ -1689,6 +1712,7 @@ Android-ի հասանելիության կարգավորումները և հրա
   <string name="morphe_fullscreen_video_alignment_button_title">Ցուցադրել տեսանյութի հավասարեցման կոճակը</string>
   <string name="morphe_fullscreen_video_alignment_button_summary">Հպեք լրիվ էկրանի ռեժիմում Վերև, Կենտրոն և Ներքև տարբերակների միջև անցում կատարելու համար</string>
   <string name="morphe_fullscreen_video_scale_title">Լրամասն էկրանի տեսանյութի մասշտաբ</string>
+  <string name="morphe_fullscreen_video_scale_ai_hint">Մեծացրեք կամ կտրեք՝ հեռացնելու սև զրಳುները և լրացնելու ամբողջ էկրանը</string>
   <string name="morphe_fullscreen_video_scale_entry_default">Լռելյայն</string>
   <string name="morphe_fullscreen_video_scale_entry_stretch">Ձգել (լրացնել էկրանը)</string>
   <string name="morphe_fullscreen_video_scale_entry_zoom">Մեծացնել (կտրել լրացնելու համար)</string>
@@ -1698,6 +1722,7 @@ Android-ի հասանելիության կարգավորումները և հրա
   <string name="morphe_fullscreen_video_scale_button_fullscreen_only_summary">Թաքցնել տեսանյութի մասշտաբի կոճակը ուղղահայաց նվագարկիչում</string>
   <!-- layout.player.fullscreen.openVideosFullscreenPatch -->
   <string name="morphe_open_videos_fullscreen_title">Բացել տեսանյութերը լիաէկրան ռեժիմով</string>
+  <string name="morphe_open_videos_fullscreen_ai_hint">Սկսել յուրաքանչյուր տեսանյութ լրիվ էկրանի լանդշաֆտ ռեժիմով</string>
   <string name="morphe_open_videos_fullscreen_entry_1">Անջատված</string>
   <string name="morphe_open_videos_fullscreen_entry_3">Հորիզոնական</string>
   <!-- layout.player.icons.playerIconStylePatch -->
@@ -1759,6 +1784,7 @@ Android-ի հասանելիության կարգավորումները և հրա
   <string name="morphe_shorts_icon_style_title">Shorts-ի պատկերակի ոճը</string>
   <!-- layout.shortsincognito.enableShortsIncognitoScrollingPatch -->
   <string name="morphe_enable_shorts_incognito_scrolling_title">Միացնել թերթումը գաղտնի ռեժիմում</string>
+  <string name="morphe_enable_shorts_incognito_scrolling_ai_hint">Դիտեք Shorts-երը՝ առանց դրանք ավելացնելու ձեր դիտման պատմության մեջ</string>
   <string name="morphe_enable_shorts_incognito_scrolling_summary">Ցուցադրում է առաջարկվող Shorts-երը գաղտնի ռեժիմում՝ առանց ձեր դիտումների պատմությունը օգտագործելու</string>
   <!-- layout.shortsnoresume.disableShortsResumingOnStartupPatch -->
   <string name="morphe_disable_shorts_resuming_on_startup_title">Անջատել միացման ժամանակ շարունակումը</string>
@@ -1769,6 +1795,7 @@ Android-ի հասանելիության կարգավորումները և հրա
   <string name="morphe_shorts_player_type_shorts">Shorts-ի նվագիչ</string>
   <!-- layout.snackbar.snackbarPatch -->
   <string name="morphe_snackbar_screen_title">Սնաքբար</string>
+  <string name="morphe_snackbar_screen_ai_hint">Անհատականացրեք կամ հեռացրեք փոքր ծանուցումների բաններները, որոնք հայտնվում են էկրանի ներքևի մասում</string>
   <string name="morphe_snackbar_screen_summary">Թաքցրեք snackbar-ները կամ փոխեք դրանց գույները և ձևը</string>
   <string name="morphe_custom_snackbar_color_dark_title">Մութ թեմայի ֆոնի գույնը</string>
   <string name="morphe_custom_snackbar_color_dark_summary">Մութ թեմայում snackbars-ների ֆոնի գույնը: Տեքստը կլինի սև կամ սպիտակ՝ կախված նրանից, թե որն է ավելի հեշտ ընթեռնելի</string>
@@ -1780,6 +1807,7 @@ Android-ի հասանելիության կարգավորումները և հրա
   <string name="morphe_custom_snackbar_theme_title">Անհատականացված snackbar</string>
   <string name="morphe_custom_snackbar_theme_summary">Snackbars-ն օգտագործում են ստորև նշված գույները և անկյունների շառավիղը՝ հակառակ թեմայի գույների փոխարեն</string>
   <string name="morphe_hide_snackbar_title">Թաքցնել snackbar-ը</string>
+  <string name="morphe_hide_snackbar_ai_hint">Փոքր հաղորդագրությունների տողը, որը հայտնվում է ներքևում, օրինակ՝ \"Պահպանված է՝ ավելի ուշ դիտելու համար\"</string>
   <!-- layout.startpage.changeStartPagePatch -->
   <string name="morphe_change_start_page_entry_all_subscriptions">Բոլոր բաժանորդագրությունները</string>
   <string name="morphe_change_start_page_entry_browse">Դիտել ալիքները</string>
@@ -1801,6 +1829,7 @@ Android-ի հասանելիության կարգավորումները և հրա
   <string name="morphe_fix_status_bar_layout_title">Ուղղել կարգավիճակի տողը, որը ծածկում է վերին տողերը</string>
   <string name="morphe_fix_status_bar_layout_summary">Պահպանում է կարգավիճակի տողի դասավորությունը հետևողական, որպեսզի այն չծածկի վերին տողերը և չթողնի դատարկ տարածք նվագարկիչի վերևում: Անջատեք սա, եթե հավելվածը փակվում է կամ վերին տողերը սխալ են երևում</string>
   <string name="morphe_hide_status_bar_title">Թաքցնել կարգավիճակի տողը</string>
+  <string name="morphe_hide_status_bar_ai_hint">Թաքցրեք վերևի համակարգային տողը, որտեղ առկա են ժամացույցը, մարտկոցի մակարդակը և ծանուցումները</string>
   <string name="morphe_hide_status_bar_summary">Թաքցնում է համակարգի կարգավիճակի տողը: Սահեցրեք վերևից ներքև՝ այն մի պահ ցուցադրելու համար</string>
   <string name="morphe_hide_status_bar_avoid_cutout_title">Պահել նվագարկիչը էկրանի recorte-ից ներքև</string>
   <string name="morphe_hide_status_bar_avoid_cutout_summary">Տեղափոխում է դիվերտիզացված տեսանվագարկիչը էկրանի recorte-ից ներքև, երբ կարգավիճակի տողը թաքցված է՝ վերևում թողնելով դատարկ տող: Անջատեք սա, որպեսզի տեսանյութը լրացնի էկրանը՝ recorte-ի հետևից</string>
@@ -1810,6 +1839,7 @@ Android-ի հասանելիության կարգավորումները և հրա
   <string name="morphe_gradient_loading_screen_title">Միացնել գրադիենտային բեռնման էկրանը</string>
   <string name="morphe_gradient_loading_screen_summary">Բեռնման էկրանին ցուցադրում է գրադիենտային ֆոն՝ միագույնի փոխարեն</string>
   <string name="morphe_seekbar_custom_color_title">Միացնել seekbar-ի հատուկ գույնը</string>
+  <string name="morphe_seekbar_custom_color_ai_hint">Տեսանյութի առաջընթացի տողի գույնը, որն ըստ լռելյայն արժեքի կարմիր է</string>
   <string name="morphe_seekbar_custom_color_invalid">Սլայդերի գույնի անվավեր արժեք</string>
   <string name="morphe_seekbar_custom_color_accent_title">Seekbar-ի շեշտադրվող գույնը</string>
   <string name="morphe_seekbar_custom_color_accent_summary">Սահմանեք տեսանյութի առաջդիմության ստորի երկրորդական գույնը</string>
@@ -1844,6 +1874,7 @@ Android-ի հասանելիության կարգավորումները և հրա
   <string name="morphe_searchbar_type_entry_extra_wide">Չափազանց լայն</string>
   <!-- misc.aislist.aiSListPatch -->
   <string name="morphe_hide_aislist_screen_title">Արհեստական բանականության ալիքների զտիչ</string>
+  <string name="morphe_hide_aislist_screen_ai_hint">Արգելեք slop-ը և սինթետիկ ձայնային կամ տեսողական վերբեռնումները՝ օգտագործելով AiSList տվյալների բազան</string>
   <string name="morphe_hide_aislist_screen_summary">Թաքցնել տեսանյութերը այն ալիքներից, որոնք AiSList համայնքի ցուցակի կողմից նշվել են որպես AI-ով ստեղծված բովանդակություն</string>
   <string name="morphe_aislist_submit_title">Հայտնել AI ալիքի մասին</string>
   <string name="morphe_aislist_submit_dialog_message">"Ուղարկե՞լ %s-ը AiSList, օգտագործելով այս տեսանյութը որպես ապացույց:
@@ -1896,6 +1927,7 @@ Android-ի հասանելիության կարգավորումները և հրա
   <string name="morphe_auto_pause_on_screen_lock_always">Միշտ դադարեցնել կողպված լինելիս</string>
   <string name="morphe_auto_pause_on_screen_lock_except_wireless">Դադարեցնել, եթե անլար աուդիո չի միացված</string>
   <string name="morphe_remove_background_playback_restrictions_title">Հեռացնել ֆոնային նվագարկման սահմանափակումները</string>
+  <string name="morphe_remove_background_playback_restrictions_ai_hint">Պահպանեք աուդիո-վերարտադրումը էկրանն անջատված լինելիս, հեռախոսը արգելափակված լինելիս կամ այլ հավելվածի անցնելուց հետո</string>
   <string name="morphe_shorts_disable_background_playback_title">Անջատել ֆոնային նվագումը</string>
   <!-- misc.debugging.enableDebuggingPatch -->
   <string name="morphe_debug_save_push_notifications_title">Պահպանել push ծանուցումները</string>
@@ -1934,6 +1966,7 @@ Android-ի հասանելիության կարգավորումները և հրա
   <string name="morphe_restore_old_player_buttons_summary">Վերադարձնում է տեսանյութի նվագարկիչի հաստ կառավարման կոճակները հին, ավելի բարակ տեսողական ոճին</string>
   <!-- misc.privacy.ghostplay.ghostPlayPatch -->
   <string name="morphe_ghost_play_screen_title">👻 Ուղնկալի ռեժիմ</string>
+  <string name="morphe_ghost_play_screen_ai_hint">Անանուն վերարտադրում, որը ձեր դիտումները հեռացնում է պատմությունից և ֆիդի առաջարկներից</string>
   <string name="morphe_ghost_play_screen_summary">Դիտեք տեսանյութեր՝ առանց ազդելու դիտման պատմության կամ հանձնարարականների վրա</string>
   <string name="morphe_ghost_play_anonymize_requests_title">Անանունացնել նվագարկման հարցումները</string>
   <string name="morphe_ghost_play_anonymize_requests_summary">Հեռացնում է հաշվի գլխամասերը ghost նվագարկման և իրադարձությունների հարցումներից՝ ավելի ուժեղ մեկուսացման համար: Միացված լինելու դեպքում տարիքային սահմանափակմամբ, միայն անդամների համար նախատեսված և Premium ֆունկցիաները հասանելի չեն</string>
@@ -1955,15 +1988,16 @@ Android-ի հասանելիության կարգավորումները և հրա
   <string name="morphe_ghost_play_channels_loading_details">Վերջին տեսանյութերը բեռնվում են…</string>
   <string name="morphe_ghost_play_channels_no_recent_videos">Վերջին տեսանյութեր չեն գտնվել (հպեք նորից փորձելու համար)</string>
   <string name="morphe_ghost_play_channels_recent_videos">Վերջին տեսանյութերը</string>
-  <string name="morphe_ghost_play_channels_search_count">Գտնվել է %d ալիք — հպեք «Ավելացնել»՝ auto-ghost-ը միացնելու համար</string>
+  <string name="morphe_ghost_play_channels_search_count">Գտնվել է %s ալիք — հպեք «Ավելացնել»-ին՝ ավտո-ghost-ը միացնելու համար</string>
   <string name="morphe_ghost_play_channels_search_error">Որոնումը ձախացավ: Ստուգեք կապը և փորձեք նորից:</string>
   <string name="morphe_ghost_play_channels_search_guide">Մուտքագրեք ալիքի անունը, @handle-ը կամ YouTube ալիքի URL-ը և սեղմեք «Որոնել»</string>
   <string name="morphe_ghost_play_channels_search_hint">Ալիքի անունը, @handle-ը կամ URL-ը…</string>
   <string name="morphe_ghost_play_channels_search_no_results">Այդ հարցման համար ալիքներ չեն գտնվել</string>
   <string name="morphe_ghost_play_channels_searching">Որոնվում են YouTube ալիքները…</string>
-  <string name="morphe_ghost_play_channels_tab_saved">Ավելացված (%d)</string>
+  <string name="morphe_ghost_play_channels_tab_saved">Ավելացված է (%s)</string>
   <string name="morphe_ghost_play_channels_tab_search">Որոնում և ավելացում</string>
   <string name="morphe_ghost_play_enabled_title">Միացնել Ghost ռեժիմը</string>
+  <string name="morphe_ghost_play_enabled_ai_hint">Անանուն դիտում. դիտեք առանց պատմության մեջ պահպանելու</string>
   <string name="morphe_ghost_play_enabled_summary">Թույլ է տալիս դիտել ընտրված տեսանյութերը, Shorts-երը, որոնումներ, ալիքներ կամ ամբողջ սեսիաները՝ առանց ազդելու դիտումների պատմության կամ հանձնարարականների վրա</string>
   <string name="morphe_ghost_play_external_links_title">Այլ հավելվածներից բացված տեսանյութերը</string>
   <string name="morphe_ghost_play_external_links_entry_normal">Բացել սովորականիվ</string>
@@ -1986,7 +2020,7 @@ Android-ի հասանելիության կարգավորումները և հրա
   <string name="morphe_ghost_play_history_item_removed_toast">Հեռացվեց տեղական Ghost պատմությունից</string>
   <string name="morphe_ghost_play_history_limit_title">Տեղային Ghost պատմության սահմանափակում</string>
   <string name="morphe_ghost_play_history_limit_summary">Սարքի վրա պահվող տեսանյութերի առավելագույն քանակը (հին գրառումները հեռացվում են ավտոմատ կերպով)</string>
-  <string name="morphe_ghost_play_history_limit_summary_active">%1$s · %2$d տեսանյութ է պահպանված (%3$s)</string>
+  <string name="morphe_ghost_play_history_limit_summary_active">Պահպանված է %1$s · %2$s տեսանյութ (%3$s)</string>
   <string name="morphe_ghost_play_history_limit_summary_empty">%1$s · Պահպանված տեսանյութեր չկան</string>
   <string name="morphe_ghost_play_history_limit_100">100 տեսանյութ</string>
   <string name="morphe_ghost_play_history_limit_500">500 տեսանյութ</string>
@@ -1994,27 +2028,27 @@ Android-ի հասանելիության կարգավորումները և հրա
   <string name="morphe_ghost_play_history_limit_unlimited">Անսահմանափակ</string>
   <string name="morphe_ghost_play_history_no_match">Տեղային Ghost պատմության մեջ համընկնող տեսանյութեր չկան</string>
   <string name="morphe_ghost_play_history_search_hint">Զտել ըստ տեսանյութի վերնագրի կամ ալիքի…</string>
-  <string name="morphe_ghost_play_history_subtitle_size">%d տեսանյութ (%s) · հպեք Ghost ռեժիմով վերսկսելու համար, սեղմեք հեռացնելու համար</string>
+  <string name="morphe_ghost_play_history_subtitle_size">%s տեսանյութ (%s) · հպեք՝ Ghost ռեժիմով շարունակելու համար, սեղմած պահեք՝ հեռացնելու համար</string>
   <string name="morphe_ghost_play_local_history_title">Պահպանել տեղային Ghost պատմությունը</string>
   <string name="morphe_ghost_play_local_history_summary">Հիշում է Ghost ռեժիմի տեսանյութերը և նվագման դիրքերը միայն այս սարքի վրա (երբեք չեն ուղարկվում YouTube-ին)</string>
   <string name="morphe_ghost_play_manage_channels_title">Ավտո-ghost ալիքներ</string>
   <string name="morphe_ghost_play_manage_channels_summary">Որոնեք, ավելացրեք, ստուգեք և կառավարեք այն ալիքները, որոնք միշտ նվագում են Ghost ռեժիմով</string>
-  <string name="morphe_ghost_play_manage_channels_summary_count">Կոնֆիգուրացված է %d ալիք՝ հպեք որոնելու, ստուգելու կամ հեռացնելու համար</string>
+  <string name="morphe_ghost_play_manage_channels_summary_count">Կարգավորված է %s ալիք — հպեք՝ փնտրելու, ստուգելու կամ հեռացնելու համար</string>
   <string name="morphe_ghost_play_mode_active_title">Ghost ռեժիմն ակտիվ է</string>
   <string name="morphe_ghost_play_mode_active_summary">Երբ ՄԻՋԱԾ է, ցանկացած տեսանյութ, որը բացում եք սովորական կերպով ленտաներից, հարակից տեսանյութերից կամ որոնումից, նվագարկվում է Ghost ռեժիմով՝ առանց երեք կետով մենյուի օգտագործման, իսկ որոնումները չեն պահպանվում որոնման պատմության մեջ</string>
   <string name="morphe_ghost_play_persist_mode_title">Հիշել Ghost ռեժիմը վերագործարկումներից հետո</string>
   <string name="morphe_ghost_play_persist_mode_summary">Պահպանում է Ghost ռեժիմը ՄԻԱԾ վիճակում նույնիսկ YouTube-ը փակելուց և նորից բացելուց հետո</string>
   <string name="morphe_ghost_play_player_button_title">Ցուցադրել Ghost ռեժիմի կոճակը</string>
   <string name="morphe_ghost_play_player_button_summary">Ցուցադրում է Ghost ռեժիմի միացման/անջատման կոճակ տեսանյութերի նվագարկիչում (երկար սեղմեք արագ կառավարման համար)</string>
-  <string name="morphe_ghost_play_quick_channel_count">կոնֆիգուրացված է %d ալիք</string>
-  <string name="morphe_ghost_play_quick_channel_manage_btn">Ցուցակ (%d)</string>
+  <string name="morphe_ghost_play_quick_channel_count">Կարգավորված է %s ալիք</string>
+  <string name="morphe_ghost_play_quick_channel_manage_btn">Ցուցակ (%s)</string>
   <string name="morphe_ghost_play_quick_channel_state_off">Ավտո-ghost-ը Անջատված է այս ալիքի համար</string>
   <string name="morphe_ghost_play_quick_channel_state_on">Ավտո-ghost-ը ՄԻԱՑՎԱԾ է այս ալիքի համար</string>
   <string name="morphe_ghost_play_quick_power_hint">Հպեք Ghost ռեժիմը միացնելու կամ անջատելու համար</string>
   <string name="morphe_ghost_play_quick_timer_title">Ժամանակային Ghost ռեժիմ</string>
   <string name="morphe_ghost_play_quick_timer_cancel_keep_on">Մաքրել թայմերը (թողնել ՄԻԱՑՎԱԾ)</string>
   <string name="morphe_ghost_play_quick_timer_change">Փոխել ժամանակը</string>
-  <string name="morphe_ghost_play_quick_timer_running">Տայմերը ակտիվ է · մնացել է %d րոպե</string>
+  <string name="morphe_ghost_play_quick_timer_running">Տայմերը ակտիվ է · մնացել է %s րոպե</string>
   <string name="morphe_ghost_play_quick_timer_running_sub">Ավարտվելուց հետո ավտոմատ կերպով կվերադառնա սովորական ռեժիմի</string>
   <string name="morphe_ghost_play_quick_timer_sub">Հպեք տևողությունը ընտրելու համար</string>
   <string name="morphe_ghost_play_session_off_toast">Ghost ռեժիմն ԱՆՋԱՏՎԱԾ է. վերադարձ դեպի սովորական նվագարկում</string>
@@ -2024,16 +2058,16 @@ Android-ի հասանելիության կարգավորումները և հրա
   <string name="morphe_ghost_play_timer_cancelled_keep_on_toast">Տայմերը մաքրվել է. Ghost ռեժիմը մնում է ՄԻԱՑՎԱԾ</string>
   <string name="morphe_ghost_play_timer_custom_hint">Պรับված րոպեներ (1–720)…</string>
   <string name="morphe_ghost_play_timer_invalid_toast">Մուտքագրեք տևողությունը 1-ից 720 րոպեի միջակայքում</string>
-  <string name="morphe_ghost_play_timer_set_toast">Ghost ռեժիմն ակտիվ է %d րոպե</string>
+  <string name="morphe_ghost_play_timer_set_toast">Ghost ռեժիմը ակտիվ է %s րոպե</string>
   <string name="morphe_ghost_play_toolbar_button_title">Ցուցադրել Ghost ռեժիմի փոխանցիչը վերին տողում</string>
   <string name="morphe_ghost_play_toolbar_button_summary">Տեղադրում է Ghost ռեժիմի կոմպակտ փոխանցիչ վերին տողի սիմվոլների կողքին (հպեք փոխելու համար, երկար սեղմեք արագ կառավարման համար)</string>
-  <string name="morphe_ghost_play_toolbar_timed_badge">%dr</string>
+  <string name="morphe_ghost_play_toolbar_timed_badge">%sm</string>
   <string name="morphe_ghost_play_video_active_toast">Ghost ռեժիմն ակտիվ է. դիտման պատմությունը և առաջարկությունները պաշտպանված են</string>
   <string name="morphe_ghost_play_video_off_toast">Ghost ռեժիմն ԱՆՋԱՏՎԱԾ է այս տեսանյութի համար</string>
   <string name="morphe_ghost_play_view_history_title">Բացել Ghost-ի տեղական պատմությունը</string>
   <string name="morphe_ghost_play_view_history_summary">Դիտեք, փնտրեք, շարունակեք Ghost ռեժիմով կամ մաքրեք սարքի պատմությունը</string>
   <string name="morphe_ghost_play_view_history_summary_empty">Դեռևս տեսանյութեր չեն ձայնագրվել (պահպանված են միայն այս սարքի վրա)</string>
-  <string name="morphe_ghost_play_view_history_summary_count">%1$d տեսանյութ է պահպանված սարքի մեջ (%2$s) — հպեք դիտելու կամ շարունակելու համար</string>
+  <string name="morphe_ghost_play_view_history_summary_count">%1$s տեսանյութ է պահպանված սարքի մեջ (%2$s). հպեք դիտելու կամ շարունակելու համար</string>
   <!-- misc.settings.settingsPatch -->
   <string name="morphe_native_snackbar_title">Ցուցադրել հաղորդագրությունները YouTube-ի snackbar-ում</string>
   <string name="morphe_native_snackbar_summary">Morphe-ի հաղորդագրությունները, օրինակ՝ նվագարկիչի կոճակի հաստատումը, ցուցադրվում են YouTube-ի snackbar-ում առանձին պատուհանի փոխարեն</string>
@@ -2062,6 +2096,7 @@ Android-ի հասանելիության կարգավորումները և հրա
   <string name="morphe_spoof_app_version_target_entry_20_13">20.13.41 - Վերականգնել ալիքի անվանումը տեսանյութի նվագարկիչի տակ</string>
   <!-- misc.spoof.dimensions.spoofDeviceDimensionsPatch -->
   <string name="morphe_spoof_device_dimensions_title">Կեղծել սարքի չափսերը</string>
+  <string name="morphe_spoof_device_dimensions_ai_hint">Կեղծեք էկրանի ավելի մեծ լուծաչափը, որպեսզի YouTube-ն առաջարկի 1440p կամ 4K վերարտադրման տարբերակներ</string>
   <string name="morphe_spoof_device_dimensions_summary">Սրա միացումը կարող է բացել տեսանյութերի ավելի բարձր որակներ</string>
   <string name="morphe_spoof_device_dimensions_user_dialog_message">Սրա ակտիվացումը կարող է առաջացնել տեսանյութի վերարտադրման կտրումներ, մարտկոցի կյանքի կրճատում և անհայտ կողմնակի հետևանքներ</string>
   <!-- misc.spoof.spoofVideoStreamsPatch -->
@@ -2112,12 +2147,14 @@ AV1-ով տեսանյութի վերարտադրությունը կարող է �
   <string name="morphe_channel_whitelist_channel_removed">Ալիքը հեռացվել է սպիտակ ցուցակից</string>
   <!-- video.buffer.playbackBufferPatch -->
   <string name="morphe_playback_buffer_size_title">Վերարտադրման բուֆերի չափը</string>
+  <string name="morphe_playback_buffer_size_ai_hint">Կառավարեք տեսանյութի նախաբեռնման ծավալը՝ բուֆերիզացիան նվազեցնելու կամ բջջային տվյալները խնայելու համար</string>
   <string name="morphe_playback_buffer_size_entry_default">Լռելյայն</string>
   <string name="morphe_playback_buffer_size_entry_low">Ցածր</string>
   <string name="morphe_playback_buffer_size_entry_medium">Միջին</string>
   <string name="morphe_playback_buffer_size_entry_maximum">Առավելագույն</string>
   <!-- video.codecs.disableVideoCodecsPatch -->
   <string name="morphe_disable_hdr_video_title">Անջատել HDR տեսանյութերը</string>
+  <string name="morphe_disable_hdr_video_ai_hint">HDR տեսանյութերը չափազանց պայծառ են, գույները թափացած են կամ սխալ են թվում</string>
   <string name="morphe_force_hdr_video_title">Հարկադիր HDR տեսանյութ</string>
   <string name="morphe_force_hdr_video_summary">Ստիպում է հավելվածին ճանաչել այս սարքը որպես HDR-ի հնարավորություն ունեցող</string>
   <string name="morphe_force_hdr_video_user_dialog_message">"Օգտագործեք սա, եթե HDR-ի վերծանումն աշխատում է, բայց YouTube-ը չի առաջարկում HDR, օրինակ՝ որոշ HyperOS սարքերի դեպքում, որոնք թաքցնում են HLG-ն:
@@ -2127,6 +2164,7 @@ AV1-ով տեսանյութի վերարտադրությունը կարող է �
 • Նվագարկումը կարող է ձախողվել, եթե վերծանողը չի կարող մշակել HDR-ը
 • HDR-ը դեռևս կախված է տեսանյութերի հոսքերի կեղծող հաճախորդից"</string>
   <string name="morphe_video_codec_title">Տեսանյութի կոդեկ</string>
+  <string name="morphe_video_codec_ai_hint">Ընտրեք տեսանյութի ավելի թեթև ձևաչափ՝ մարտկոցը խնայելու և տաքացումը նվազեցնելու համար</string>
   <string name="morphe_video_codec_entry_default">Լռելյայն</string>
   <string name="morphe_video_codec_user_dialog_message">"VP9
 • Կարող է բարելավել մարտկոցի կյանքի տևողությունը և շտկել տեսանյութի կտտոցները
@@ -2159,6 +2197,7 @@ AVC (H.264)
   <string name="morphe_advanced_video_quality_menu_summary">Բաց է թողնում որակի ընտրության մենյուն և անմիջապես բացում որակի առաջացած մենյուն</string>
   <!-- video.quality.hidePremiumVideoQualityPatch -->
   <string name="morphe_hide_premium_video_quality_title">Թաքցնել Premium որակի տարբերակները</string>
+  <string name="morphe_hide_premium_video_quality_ai_hint">Հեռացրեք 1080p բարելավված բիթրեյթի տարբերակները, որոնք պահանջում են վճարովի բաժանորդագրություն</string>
   <!-- video.quality.rememberVideoQualityPatch -->
   <string name="morphe_remember_shorts_quality_last_selected_title">Հիշել Shorts-ի որակը</string>
   <string name="morphe_remember_shorts_quality_last_selected_summary">Կիրառում է ձեր ընտրած որակը բոլոր հետագա Shorts-երի համար</string>
@@ -2330,6 +2369,7 @@ AVC (H.264)
   <string name="morphe_custom_playback_speeds_parse_exception">Վերարտադրման անհատական արագությունների անվավեր արժեքներ</string>
   <string name="morphe_custom_speed_menu_title">Վերարտադրման արագության անհատականացված մենյու</string>
   <string name="morphe_enable_playback_audio_pitch_controls_title">Միացնել ձայնի տոնայնության կառավարումը</string>
+  <string name="morphe_enable_playback_audio_pitch_controls_ai_hint">Արագացնելիս ձայները հնչում են բարձր տոնով կամ ինչ-որ չիփմունկների նման</string>
   <string name="morphe_playback_audio_time_stretching_title">Ձայնի ժամանակային ձգում</string>
   <string name="morphe_playback_audio_time_stretching_summary">Թույլ է տալիս առանձնահատուկ սահմանել արագությունը և տոնայնությունը, ինչը կարող է առաջացնել ձայնային արտեֆակտներ</string>
   <string name="morphe_restore_old_speed_menu_title">Վերականգնել վերարտադրման արագության հին մենյուն</string>
@@ -2370,6 +2410,7 @@ AVC (H.264)
   <string name="morphe_shorts_playback_speed_flyout_button_summary">Ավելացնում է վերարտադրման արագության կետ Shorts-ի նվագարկիչի մենյուում</string>
   <!-- video.voiceovertranslation.voiceOverTranslationPatch -->
   <string name="morphe_vot_screen_title">Ձայնային թարգմանություն</string>
+  <string name="morphe_vot_screen_ai_hint">Դուբլ ažիրեք օտարերկրյա տեսանյութերը՝ թարգմանված ենթագրերը բարձրաձայն կարդալով TTS-ի միջոցով</string>
   <string name="morphe_vot_screen_summary">Բարձրաձայն կարդալ տեսանյութի ենթագրերը՝ օգտագործելով սարքի տեքստ-to-speech-ը, համաժամեցնելով նվագարկման հետ</string>
   <string name="morphe_vot_caption_language_title">Լեզու</string>
   <string name="morphe_vot_cost_free">Անվճար</string>
@@ -2451,4 +2492,76 @@ AVC (H.264)
   <string name="morphe_export_transcript_saved">Տրանսկրիպտը պահպանված է</string>
   <string name="morphe_export_transcript_error">Չհաջողվեց պահպանել տրանսկրիպտը</string>
   <string name="morphe_captions_about_community_ass_summary">ASS/SSA համայնքային թրեկները օգտագործում են libass-ը հեղինակային ոճերի և անիմացիաների համար: Դրանց դասավորությունը հետևում է սկրիպտին, այլ ոչ թե արտաքին սովորական կառավարման միջոցներին: Բացակայող տառատեսակները կարող են փոխել արդյունքը: Եթե տեղական գրադարանները հնարավոր չէ բեռնել, օրինակ՝ որոշ root տեղադրումների դեպքում, այս թրեկները չեն ցուցադրվի:</string>
+  <!-- misc.assistant.settingsAssistantPatch -->
+  <string name="morphe_settings_assistant_hint">օր.՝ թաքցնել Shorts-երը, բաց թողնել հովարիչ հատվածները, կանգնեցնել տեսանյութերի ավտոմատ միացումը</string>
+  <string name="morphe_settings_assistant_offtopic_note">Ես գտնում եմ միայն կարգավորումներ YouTube հավելվածը հարմարեցնելու և մոդիֆիկացնելու համար: Փորձեք օրինակ՝ \"թաքցնել Shorts-երը\" կամ \"բաց թողնել հովարիչ հատվածները\":</string>
+  <string name="morphe_youtube_builtin_appearance_title">Արտաքին տեսք</string>
+  <string name="morphe_youtube_builtin_appearance_path">Կարգավորումներ &gt; Ընդհանուր &gt; Արտաքին տեսք</string>
+  <string name="morphe_youtube_builtin_appearance_does">Ընտրում է բաց կամ մուգ թեմա, կամ հետևում է ձեր հեռախոսին:</string>
+  <string name="morphe_youtube_builtin_playback_in_feeds_title">Վերարտադրումը լենտաներում</string>
+  <string name="morphe_youtube_builtin_playback_in_feeds_path">Կարգավորումներ &gt; Ընդհանուր &gt; Վերարտադրում լիգաներում</string>
+  <string name="morphe_youtube_builtin_playback_in_feeds_does">Ընտրում է՝ արդյոք տեսանյութերը պետք է վերարտադրվեն լիգաներով թերթելիս:</string>
+  <string name="morphe_youtube_builtin_rotate_shorts_title">Պտտել Shorts-երը</string>
+  <string name="morphe_youtube_builtin_rotate_shorts_path">Կարգավորումներ &gt; Ընդհանուր &gt; Պտտել Shorts-ը</string>
+  <string name="morphe_youtube_builtin_rotate_shorts_does">Ցուցադրում է Shorts-ը հորիզոնական դիրքով, երբ շրջում եք հեռախոսը:</string>
+  <string name="morphe_youtube_builtin_location_title">Տեղադրություն</string>
+  <string name="morphe_youtube_builtin_location_path">Կարգավորումներ &gt; Ընդհանուր &gt; Տեղադրություն</string>
+  <string name="morphe_youtube_builtin_location_does">Փոխում է այն երկիրը, որի համար YouTube-ը ցուցադրում է բովանդակությունը:</string>
+  <string name="morphe_youtube_builtin_restricted_mode_title">Սահմանափակված ռեժիմ</string>
+  <string name="morphe_youtube_builtin_restricted_mode_path">Կարգավորումներ &gt; Ընդհանուր &gt; Սահմանափակված ռեժիմ</string>
+  <string name="morphe_youtube_builtin_restricted_mode_does">Թաքցնում է պոտենցիալ չափահասների համար նախատեսված տեսանյութերը այս սարքի վրա։</string>
+  <string name="morphe_youtube_builtin_stats_for_nerds_title">Միացնել վիճակագրությունը մասնագետների համար</string>
+  <string name="morphe_youtube_builtin_stats_for_nerds_path">Կարգավորումներ &gt; Ընդհանուր &gt; Միացնել վիճակագրությունը մասնագետների համար</string>
+  <string name="morphe_youtube_builtin_stats_for_nerds_does">Ավելացնում է տեսանյութի տեխնիկական վիճակագրությունը նվագարկիչի մենյուում։</string>
+  <string name="morphe_youtube_builtin_autoplay_next_title">Հաջորդ տեսանյութի ավտոմատ միացում</string>
+  <string name="morphe_youtube_builtin_autoplay_next_path">Կարգավորումներ &gt; Նվագարկում &gt; Հաջորդ տեսանյութի ավտոմատ միացում</string>
+  <string name="morphe_youtube_builtin_autoplay_next_does">Նվագարկում է առաջարկվող տեսանյութը, երբ ընթացիկը ավարտվում է։</string>
+  <string name="morphe_youtube_builtin_double_tap_seek_title">Կրկնակի հպում՝ առաջ գնալու համար</string>
+  <string name="morphe_youtube_builtin_double_tap_seek_path">Կարգավորումներ &gt; Նվագարկում &gt; Կրկնակի հպում՝ առաջ գնալու համար</string>
+  <string name="morphe_youtube_builtin_double_tap_seek_does">Սահմանում է, թե քանի վայրկնով է առաջ կամ հետ գնում կրկնակի հպումը:</string>
+  <string name="morphe_youtube_builtin_zoom_to_fill_title">Մեծացնել՝ լցնելու էկրանը</string>
+  <string name="morphe_youtube_builtin_zoom_to_fill_path">Կարգավորումներ &gt; Վերարտադրում &gt; Մեծացնել՝ լցնելու էկրանը</string>
+  <string name="morphe_youtube_builtin_zoom_to_fill_does">Լրիվ էկրանի ռեժիմում միշտ մեծացնում է տեսանյութերը՝ լցնելու համար էկրանը:</string>
+  <string name="morphe_youtube_builtin_picture_in_picture_title">Պատկերը պատկերի մեջ</string>
+  <string name="morphe_youtube_builtin_picture_in_picture_path">Կարգավորումներ &gt; Վերարտադրում &gt; Պատկերը պատկերի մեջ</string>
+  <string name="morphe_youtube_builtin_picture_in_picture_does">Շարունակում է նվագարկվել փոքր պատուհանում, երբ դուրս եք գալիս հավելվածից:</string>
+  <string name="morphe_youtube_builtin_captions_title">Ենթագրեր</string>
+  <string name="morphe_youtube_builtin_captions_path">Կարգավորումներ &gt; Ենթագրեր</string>
+  <string name="morphe_youtube_builtin_captions_does">Միացնում է ենթագրերը և սահմանում դրանց չափսն ու ոճը։</string>
+  <string name="morphe_youtube_builtin_data_saving_title">Տվյալների խնայողության ռեժիմ</string>
+  <string name="morphe_youtube_builtin_data_saving_path">Կարգավորումներ &gt; Տվյալների խնայողություն &gt; Տվյալների խնայողության ռեժիմ</string>
+  <string name="morphe_youtube_builtin_data_saving_does">Կարգավորում է პარամետրերը՝ բջջային տվյալների ավելի քիչ օգտագործման համար։</string>
+  <string name="morphe_youtube_builtin_video_quality_title">Տեսանյութի որակի նախընտրություններ</string>
+  <string name="morphe_youtube_builtin_video_quality_path">Կարգավորումներ &gt; Տեսանյութի որակի նախընտրություններ</string>
+  <string name="morphe_youtube_builtin_video_quality_does">Սահմանում է տեսանյութի լռելյայն որակը բջջային կապի և Wi-Fi-ի համար։</string>
+  <string name="morphe_youtube_builtin_background_play_title">Ֆոնային նվագարկում</string>
+  <string name="morphe_youtube_builtin_background_play_path">Կարգավորումներ &gt; Ֆոնային ռեժիմ և ներբեռնումներ &gt; Ֆոնային նվագարկում</string>
+  <string name="morphe_youtube_builtin_background_play_does">Շարունակում է նվագարկել աուդիոն էկրանը անջատված լինելիս կամ այլ հավելվածների մեջ։</string>
+  <string name="morphe_youtube_builtin_download_quality_title">Ներբեռնման որակ</string>
+  <string name="morphe_youtube_builtin_download_quality_path">Կարգավորումներ &gt; Ֆոնային ռեժիմ և ներբեռնումներ &gt; Ներբեռնման որակ</string>
+  <string name="morphe_youtube_builtin_download_quality_does">Սահմանում է ներբեռնված տեսանյութերի որակը։</string>
+  <string name="morphe_youtube_builtin_download_wifi_title">Ներբեռնում միայն Wi-Fi-ով</string>
+  <string name="morphe_youtube_builtin_download_wifi_path">Կարգավորումներ &gt; Ֆոնային ռեժիմ &amp; ներբեռնումներ &gt; Ներբեռնում միայն Wi-Fi-ով</string>
+  <string name="morphe_youtube_builtin_download_wifi_does">Ներբեռնումներն իրականացվում են միայն Wi-Fi-ի միջոցով։</string>
+  <string name="morphe_youtube_builtin_app_language_title">Հավելվածի լեզուն</string>
+  <string name="morphe_youtube_builtin_app_language_path">Կարգավորումներ &gt; Լեզուներ &gt; Հավելվածի լեզուն</string>
+  <string name="morphe_youtube_builtin_app_language_does">Սահմանում է YouTube-ի մենյուների լեզուն:</string>
+  <string name="morphe_youtube_builtin_preferred_languages_title">Նախընտրելի լեզուներ</string>
+  <string name="morphe_youtube_builtin_preferred_languages_path">Կարգավորումներ &gt; Լեզուներ &gt; Նախընտրելի լեզուներ</string>
+  <string name="morphe_youtube_builtin_preferred_languages_does">Ընտրում է այն լեզուները, որոնցով ցանկանում եք դիտել տեսանյութերը:</string>
+  <string name="morphe_youtube_builtin_bedtime_reminder_title">Հիշեցնել ինձ, երբ քնի ժամն է</string>
+  <string name="morphe_youtube_builtin_bedtime_reminder_path">Կարգավորումներ &gt; Ժամանակի կառավարում &gt; Հիշեցնել ինձ, երբ քնի ժամն է</string>
+  <string name="morphe_youtube_builtin_bedtime_reminder_does">Հիշեցնում է ձեզ դադարեցնել դիտումը քնի ժամին:</string>
+  <string name="morphe_youtube_builtin_break_reminder_title">Հիշեցրու ինձ դադար վերցնելու մասին</string>
+  <string name="morphe_youtube_builtin_break_reminder_path">Կարգավորումներ &gt; Ժամանակի կառավարում &gt; Հիշեցրու ինձ դադար վերցնելու մասին</string>
+  <string name="morphe_youtube_builtin_break_reminder_does">Հիշեցնում է դադար վերցնելու մասին սահմանված ժամանակից հետո:</string>
+  <string name="morphe_youtube_builtin_notifications_title">Ծանուցումներ</string>
+  <string name="morphe_youtube_builtin_notifications_path">Կարգավորումներ &gt; Ծանուցումներ</string>
+  <string name="morphe_youtube_builtin_notifications_does">Ընտրում է, թե որ ծանուցումները YouTube-ն ուղարկի ձեզ:</string>
+  <string name="morphe_youtube_builtin_watch_history_title">Դիտման պատմություն</string>
+  <string name="morphe_youtube_builtin_watch_history_path">Կարգավորումներ &gt; Պատմություն &amp; գաղտնիություն &gt; Դադարեցնել / Մաքրել դիտման պատմությունը</string>
+  <string name="morphe_youtube_builtin_watch_history_does">Դադարեցնում է կամ մաքրում է ձեր դիտումների պատմությունը:</string>
+  <string name="morphe_youtube_builtin_search_history_title">Որոնման պատմություն</string>
+  <string name="morphe_youtube_builtin_search_history_path">Կարգավորումներ &gt; Պատմություն &amp; գաղտնիություն &gt; Դադարեցնել / Մաքրել որոնման պատմությունը</string>
+  <string name="morphe_youtube_builtin_search_history_does">Դադարեցնում է կամ մաքրում է ձեր որոնման պատմությունը:</string>
 </resources>

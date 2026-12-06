@@ -16,6 +16,10 @@
         <string name="summary_key">"First 'item' text
 Second \"item\" text"</string>
 
+    Optional <setting key>_ai_hint strings are only read by the AI settings search and are never
+    shown in the app. Use them to describe what a setting does, or the problem it fixes, in
+    everyday words that are not already in the title or summary.
+
 -->
 <resources>
   <!-- ad.hideAdsPatch -->
@@ -58,6 +62,10 @@ Second \"item\" text"</string>
   <string name="morphe_feed_auto_scroll_speed_entry_very_fast">Väga kiire</string>
   <string name="morphe_feed_auto_scroll_start">Alusta autoskrollimist</string>
   <string name="morphe_feed_auto_scroll_stop">Lõpeta autoskrollimine</string>
+  <!-- layout.snapscroll.snapFeedScrollPatch -->
+  <string name="morphe_snap_feed_scroll_title">Voo kerimine</string>
+  <string name="morphe_snap_feed_scroll_summary_on">Iga kiire liigutus liigutab ekraani järgmise või eelmise postituse algusesse. Aeglane lohistamine kerib nagu tavaliselt</string>
+  <string name="morphe_snap_feed_scroll_summary_off">Kiired liigutused kerivad voogu vabalt</string>
   <!-- layout.avatars.highQualityAvatarsPatch -->
   <string name="morphe_high_quality_avatars_title">Kvaliteetsed avatarid</string>
   <string name="morphe_high_quality_avatars_summary">Kuvab kasutajate avatarid täislahendusega</string>
@@ -165,6 +173,8 @@ Second \"item\" text"</string>
   <string name="morphe_glass_navigation_bar_color_entry_auto">Automaatne</string>
   <string name="morphe_glass_navigation_bar_color_entry_light">Hele</string>
   <string name="morphe_glass_navigation_bar_color_entry_dark">Tume</string>
+  <string name="morphe_glass_navigation_bar_grain_title">Tera</string>
+  <string name="morphe_glass_navigation_bar_grain_summary">Peen tera klaasi peal, nagu matte akrüül. Peidab ka värvireid tugeva hägususe korral</string>
   <string name="morphe_glass_navigation_bar_height_title">Kõrgus</string>
   <string name="morphe_glass_navigation_bar_height_summary">Riba kõrgus telefonides</string>
   <string name="morphe_glass_navigation_bar_label_beside_icon_title">Tekst ikooni kõrval</string>
@@ -184,6 +194,10 @@ Second \"item\" text"</string>
   <string name="morphe_glass_navigation_bar_preset_entry_material">Material 3</string>
   <string name="morphe_glass_navigation_bar_preset_entry_one_ui">One UI</string>
   <string name="morphe_glass_navigation_bar_preset_entry_color_os">ColorOS</string>
+  <string name="morphe_glass_navigation_bar_readability_title">Loetavus</string>
+  <string name="morphe_glass_navigation_bar_readability_summary">Heledab lehte hele matte klaasi taga ja pimedab seda tumeda klaasi taga, et ikoonid ja märkmed jääksid selged</string>
+  <string name="morphe_glass_navigation_bar_refraction_title">Murdumine</string>
+  <string name="morphe_glass_navigation_bar_refraction_summary">Hõimklaas kõverdab oma servade taga olevat lehte nagu lens</string>
   <string name="morphe_glass_navigation_bar_round_ends_title">Ümarad servad</string>
   <string name="morphe_glass_navigation_bar_round_ends_summary_on">Servad on täielikult ümarad</string>
   <string name="morphe_glass_navigation_bar_round_ends_summary_off">Servadel on ümarad nurgad</string>
@@ -191,9 +205,14 @@ Second \"item\" text"</string>
   <string name="morphe_glass_navigation_bar_search_button_summary_on">Otsing on ümar nupp navigatsiooniriba kõrval või tahvlite puhul külgriba all. Selle lisamiseks riba sisse lisage Otsing jaotisesse Redigeeri navigatsiooniriba</string>
   <string name="morphe_glass_navigation_bar_search_button_summary_off">Otsing on Avalehe ülaosas</string>
   <string name="morphe_glass_navigation_bar_search_button_label">Otsing</string>
+  <string name="morphe_glass_navigation_bar_shine_title">Sära</string>
+  <string name="morphe_glass_navigation_bar_shine_summary">Valgus langeb klaasi servale, olles nurkades eredam ja ülaosas pehme sära</string>
   <string name="morphe_glass_navigation_bar_show_labels_title">Näita etikette</string>
   <string name="morphe_glass_navigation_bar_show_labels_summary_on">Nupud kuvavad oma etikette</string>
   <string name="morphe_glass_navigation_bar_show_labels_summary_off">Nupud kuvavad ainult ikoone</string>
+  <string name="morphe_glass_navigation_bar_sliding_selection_title">Libisev valik</string>
+  <string name="morphe_glass_navigation_bar_sliding_selection_summary_on">Rõtkus libiseb valitud nupuni</string>
+  <string name="morphe_glass_navigation_bar_sliding_selection_summary_off">Rõtkus liigub valitud nupuni ilma libisemata</string>
   <string name="morphe_glass_navigation_bar_strength_title">Kontrast</string>
   <string name="morphe_glass_navigation_bar_strength_entry_clear">Tühjenda</string>
   <string name="morphe_glass_navigation_bar_strength_entry_balanced">Tasakaalustatud</string>
@@ -280,6 +299,8 @@ Second \"item\" text"</string>
   <string name="morphe_navigation_bar_shortcut_morphe_editor">Morphe seaded</string>
   <string name="morphe_navigation_bar_shortcut_popular">Populaarsed</string>
   <string name="morphe_navigation_bar_shortcut_popular_editor">r/popular</string>
+  <string name="morphe_navigation_bar_shortcut_saved">Salvestatud</string>
+  <string name="morphe_navigation_bar_shortcut_saved_editor">Salvestatud postitused</string>
   <string name="morphe_navigation_bar_shortcut_settings">Seaded</string>
   <string name="morphe_navigation_bar_shortcut_settings_editor">Reddit seaded</string>
   <string name="morphe_navigation_bar_tab_answers">Vastused</string>
@@ -294,7 +315,7 @@ Second \"item\" text"</string>
   <string name="morphe_navigation_bar_tabs_title">Muuda navigeerimisriba</string>
   <string name="morphe_navigation_bar_tabs_dialog_summary_profile">Järjestamiseks lohista. Avalehte ei saa eemaldada. Jaotise \"Sina\" eemaldamine kuvab selle ikoonina ülaribas. Muudatused jõustuvad pärast Redditi taaskäivitamist.</string>
   <string name="morphe_navigation_bar_tabs_dialog_summary">Järjestamiseks lohista. Avalehte ja jaotist \"Sina\" ei saa eemaldada. Muudatused jõustuvad pärast Redditi taaskäivitamist.</string>
-  <string name="morphe_navigation_bar_tabs_full">Ribas mahutab kuni %d nuppu. Lisa uue jaoks eemalda üks olemasolevast.</string>
+  <string name="morphe_navigation_bar_tabs_full">Ribal mahutab kuni %s nuppu. Lisa uue jaoks eemalda üks.</string>
   <string name="morphe_navigation_bar_tabs_removed">Eemaldatud</string>
   <string name="morphe_subreddit_create_button_title">Loo nupp kogukondades</string>
   <string name="morphe_subreddit_create_button_summary">Kuvab kogukondades nupu postituse loomiseks, kui Loomine on navigatsiooniribalt eemaldatud</string>
@@ -416,6 +437,8 @@ Second \"item\" text"</string>
   <!-- layout.statusbar.seeThroughStatusBarPatch -->
   <string name="morphe_see_through_status_bar_title">Läbipaistev staatuse riba</string>
   <string name="morphe_see_through_status_bar_summary">Avalehe voog liigub staatuse riba alla ja sulandub sellega. Ainult telefoni paigutuse puhul</string>
+  <string name="morphe_see_through_status_bar_fade_title">Staatusriba hajumine</string>
+  <string name="morphe_see_through_status_bar_fade_summary">Varjendab feedi ülaosa staatusriba all, et kell ja ikoonid püsiksid loetavad. Täielikult läbipaistva staatusriba jaoks lülita see välja</string>
   <!-- layout.subredditdialog.removeSubRedditDialogPatch -->
   <string name="morphe_remove_mature_post_dialog_title">Täiskasvanutele mõeldud postituse eemaldamise dialoogiboks</string>
   <string name="morphe_remove_mature_post_dialog_summary">Nõustub automaatselt täiskasvanute sisu hoiatusega 18+ postit avades. Nõuab täiskasvanute sisu lubamist Redditi seadetest</string>
@@ -638,4 +661,5 @@ Vanema versiooni kasutamiseks peate Reddit'i &lt;b&gt;desinstalleerima&lt;/b&gt;
   <string name="morphe_share_post_content_preparing">Ettevalmistused jagamiseks…</string>
   <!-- Shared Reddit strings -->
   <string name="morphe_filters_saved">Muudatuste rakendamiseks värskendage voogu</string>
+  <!-- misc.assistant.settingsAssistantPatch -->
 </resources>

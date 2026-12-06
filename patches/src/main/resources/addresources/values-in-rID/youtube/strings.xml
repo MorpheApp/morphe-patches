@@ -16,6 +16,10 @@
         <string name="summary_key">"First 'item' text
 Second \"item\" text"</string>
 
+    Optional <setting key>_ai_hint strings are only read by the AI settings search and are never
+    shown in the app. Use them to describe what a setting does, or the problem it fixes, in
+    everyday words that are not already in the title or summary.
+
 -->
 <resources>
   <!-- ad.hideAdsPatch -->
@@ -684,7 +688,8 @@ Untuk mengakses Setelan, aktifkan tombol Setelan melalui Navigasi → Bilah Alat
   <string name="morphe_community_captions_title">Aktifkan takarir komunitas</string>
   <string name="morphe_community_captions_summary">Kirim ID video YouTube saat ini ke NekoCap untuk mencari subtitle publik. Konten subtitle hanya diambil saat Anda memilih trek.</string>
   <string name="morphe_community_captions_provider">NekoCap</string>
-  <string name="morphe_community_captions_track">%1$s · %2$s\n%3$s · %4$d suka</string>
+  <string name="morphe_community_captions_track">"%1$s · %2$s
+%3$s · %4$s suka"</string>
   <string name="morphe_community_captions_unknown_author">Penerjemah tidak diketahui</string>
   <string name="morphe_community_captions_verified">Terverifikasi</string>
   <string name="morphe_community_captions_unverified">Tidak terverifikasi</string>
@@ -864,31 +869,18 @@ Transkrip harus tersedia. SRT dan WebVTT menggunakan stempel waktu yang tersedia
   <string name="morphe_caption_language_order_empty">YouTube memilih bahasanya</string>
   <string name="morphe_caption_favorites_title">Bahasa favorit</string>
   <string name="morphe_caption_favorites_empty">Tidak ada bahasa favorit</string>
-  <string name="morphe_caption_language_add">Tambah bahasa</string>
-  <string name="morphe_caption_language_up">Pindah ke atas</string>
-  <string name="morphe_caption_language_down">Pindah ke bawah</string>
-  <string name="morphe_caption_language_remove">Hapus</string>
   <string name="morphe_caption_language_separator">", "</string>
   <string name="morphe_caption_translation_menu_title">Menu terjemahan otomatis</string>
   <string name="morphe_caption_translation_menu_summary">Favorit, bahasa terbaru, dan bahasa tambahan</string>
-  <string name="morphe_caption_translation_menu_options">Opsi menu</string>
   <string name="morphe_caption_translation_menu_recent">Tampilkan bahasa terbaru</string>
   <string name="morphe_caption_translation_menu_additional">Tampilkan lebih banyak bahasa</string>
-  <string name="morphe_caption_favorites_add">Tambah favorit</string>
   <string name="morphe_caption_language_search">Cari bahasa</string>
   <string name="morphe_caption_language_app">Bahasa aplikasi</string>
   <string name="morphe_caption_language_selected">Bahasa terpilih</string>
   <string name="morphe_caption_language_no_matches">Tidak ada bahasa yang cocok</string>
-  <string name="morphe_caption_language_drag">Seret untuk mengatur ulang %s</string>
-  <string name="morphe_caption_language_action">%1$s: %2$s</string>
   <string name="morphe_caption_language_priority_hint">Bahasa pertama yang tersedia digunakan.</string>
   <string name="morphe_caption_language_available">Bahasa yang tersedia</string>
-  <string name="morphe_caption_language_limit">Hingga %d bahasa. Hapus satu untuk menambahkan yang lain.</string>
-  <string name="morphe_caption_language_modes">Mode bahasa</string>
-  <string name="morphe_caption_language_priority_row">Prioritas %1$d, %2$s</string>
-  <string name="morphe_caption_language_unsaved_title">Perubahan belum disimpan</string>
-  <string name="morphe_caption_language_unsaved_message">Kembali tanpa menyimpan preferensi bahasa Anda?</string>
-  <string name="morphe_caption_language_discard">Buang perubahan</string>
+  <string name="morphe_caption_language_limit">Hingga %s bahasa. Hapus satu untuk menambahkan yang lain.</string>
   <string name="morphe_caption_menu_favorites_summary">Favorit: %s</string>
   <string name="morphe_caption_menu_recent_enabled">Bahasa baru-baru ini aktif</string>
   <string name="morphe_caption_menu_additional_enabled">Lebih banyak bahasa aktif</string>
@@ -901,7 +893,6 @@ Transkrip harus tersedia. SRT dan WebVTT menggunakan stempel waktu yang tersedia
   <string name="morphe_secondary_caption_language_summary">Setelah memilih bahasa, aktifkan teks Bilingual di menu Teks pemutar. Trek yang diunggah tetap mempertahankan waktu dan gayanya. Jika layanan eksternal menerjemahkan teks, aplikasi akan mengirimkan teks teks tersebut ke layanan tersebut.</string>
   <string name="morphe_stable_caption_blocks_title">Blok teks tetap</string>
   <string name="morphe_stable_caption_blocks_summary">Tampilkan teks otomatis sebagai blok lengkap</string>
-  <string name="morphe_caption_secondary_picker_hint">Pilih bahasa subtitle kedua. Selama pemutaran, buka menu Teks pemutar dan aktifkan teks Bilingual.</string>
   <string name="morphe_caption_secondary_status_preparing">Menyiapkan teks kedua…</string>
   <string name="morphe_caption_secondary_status_unavailable">Teks kedua tidak tersedia</string>
   <string name="morphe_caption_secondary_status_retry">Terjemahan teks terjemahan kedua sementara tidak tersedia</string>
@@ -1095,6 +1086,8 @@ Tata letak Otomotif
   <string name="morphe_enhanced_ambient_mode_smoothing_summary">Lama waktu yang dibutuhkan cahaya untuk mengikuti video. Dengan nilai 0, cahaya akan mengikuti video dengan sangat rapat</string>
   <string name="morphe_enhanced_ambient_mode_strength_title">Kekuatan cahaya</string>
   <string name="morphe_enhanced_ambient_mode_strength_summary">Seberapa kuat cahaya pada halaman jam tangan dan batang hitam</string>
+  <string name="morphe_shorts_ambient_mode_title">Mode ambien Shorts</string>
+  <string name="morphe_shorts_ambient_mode_summary">Mengisi area gelap di sekitar Shorts dengan cahaya lembut sesuai warna video</string>
   <!-- layout.hide.autoplaypreview.hideAutoplayPreviewPatch -->
   <string name="morphe_hide_autoplay_preview_title">Sembunyikan pratinjau putar otomatis</string>
   <string name="morphe_hide_autoplay_preview_summary">Menyembunyikan pratinjau video yang akan datang dalam mode layar penuh sebelum pemutaran otomatis dimulai</string>
@@ -1128,6 +1121,7 @@ Setelan → Pemutaran (atau Pemutaran Otomatis) → Putar video berikutnya secar
   <string name="morphe_hide_channel_watermark_title">Sembunyikan tanda air saluran</string>
   <string name="morphe_hide_chapters_button_title">Sembunyikan tombol Bab</string>
   <string name="morphe_hide_community_posts_title">Sembunyikan postingan komunitas</string>
+  <string name="morphe_hide_community_posts_screen_summary">Pilih tempat untuk menyembunyikan postingan komunitas</string>
   <string name="morphe_hide_compact_banner_title">Sembunyikan spanduk ringkas</string>
   <string name="morphe_hide_compact_banner_summary">Menyembunyikan banner ringkas dan spasi antara beberapa komponen</string>
   <string name="morphe_hide_crowdfunding_box_title">Sembunyikan kotak penggalangan dana</string>
@@ -1954,13 +1948,13 @@ Daftar diunduh dari GitHub dan video difilter di perangkat Anda"</string>
   <string name="morphe_ghost_play_channels_loading_details">Memuat video terbaru…</string>
   <string name="morphe_ghost_play_channels_no_recent_videos">Tidak ada video terbaru yang ditemukan (ketuk untuk mencoba lagi)</string>
   <string name="morphe_ghost_play_channels_recent_videos">Video terbaru</string>
-  <string name="morphe_ghost_play_channels_search_count">%d channel ditemukan — ketuk Tambah untuk mengaktifkan auto-ghost</string>
+  <string name="morphe_ghost_play_channels_search_count">%s saluran ditemukan — ketuk Tambah untuk mengaktifkan auto-ghost</string>
   <string name="morphe_ghost_play_channels_search_error">Pencarian gagal. Periksa koneksi Anda dan coba lagi.</string>
   <string name="morphe_ghost_play_channels_search_guide">Masukkan nama channel, @handle, atau URL channel YouTube lalu ketuk Cari</string>
   <string name="morphe_ghost_play_channels_search_hint">Nama saluran, @handle, atau URL…</string>
   <string name="morphe_ghost_play_channels_search_no_results">Tidak ada channel yang ditemukan untuk kueri tersebut</string>
   <string name="morphe_ghost_play_channels_searching">Mencari channel YouTube…</string>
-  <string name="morphe_ghost_play_channels_tab_saved">Ditambahkan (%d)</string>
+  <string name="morphe_ghost_play_channels_tab_saved">Ditambahkan (%s)</string>
   <string name="morphe_ghost_play_channels_tab_search">Cari &amp; Tambah</string>
   <string name="morphe_ghost_play_enabled_title">Aktifkan mode Ghost</string>
   <string name="morphe_ghost_play_enabled_summary">Memungkinkan menonton video, Shorts, pencarian, channel, atau seluruh sesi yang dipilih tanpa memengaruhi riwayat tontonan atau rekomendasi</string>
@@ -1985,7 +1979,7 @@ Daftar diunduh dari GitHub dan video difilter di perangkat Anda"</string>
   <string name="morphe_ghost_play_history_item_removed_toast">Dihapus dari riwayat Ghost lokal</string>
   <string name="morphe_ghost_play_history_limit_title">Batas riwayat Ghost lokal</string>
   <string name="morphe_ghost_play_history_limit_summary">Jumlah video maksimal yang disimpan di perangkat (entri tertua dihapus secara otomatis)</string>
-  <string name="morphe_ghost_play_history_limit_summary_active">%1$s · %2$d video disimpan (%3$s)</string>
+  <string name="morphe_ghost_play_history_limit_summary_active">%1$s · %2$s video disimpan (%3$s)</string>
   <string name="morphe_ghost_play_history_limit_summary_empty">%1$s · Tidak ada video yang disimpan</string>
   <string name="morphe_ghost_play_history_limit_100">100 video</string>
   <string name="morphe_ghost_play_history_limit_500">500 video</string>
@@ -1993,27 +1987,27 @@ Daftar diunduh dari GitHub dan video difilter di perangkat Anda"</string>
   <string name="morphe_ghost_play_history_limit_unlimited">Tanpa batas</string>
   <string name="morphe_ghost_play_history_no_match">Tidak ada video yang cocok dalam riwayat Ghost lokal</string>
   <string name="morphe_ghost_play_history_search_hint">Filter berdasarkan judul video atau saluran…</string>
-  <string name="morphe_ghost_play_history_subtitle_size">%d video (%s) · ketuk untuk melanjutkan dalam mode Ghost, tahan untuk menghapus</string>
+  <string name="morphe_ghost_play_history_subtitle_size">%s video (%s) · ketuk untuk melanjutkan dalam mode Ghost, tahan untuk menghapus</string>
   <string name="morphe_ghost_play_local_history_title">Simpan riwayat Ghost lokal</string>
   <string name="morphe_ghost_play_local_history_summary">Mengingat video mode Ghost dan posisi pemutaran hanya di perangkat ini (tidak pernah dikirim ke YouTube)</string>
   <string name="morphe_ghost_play_manage_channels_title">Ghost otomatis untuk saluran</string>
   <string name="morphe_ghost_play_manage_channels_summary">Cari, tambahkan, periksa, dan kelola saluran yang selalu diputar dalam mode Ghost</string>
-  <string name="morphe_ghost_play_manage_channels_summary_count">%d saluran dikonfigurasi — ketuk untuk mencari, memeriksa, atau menghapus</string>
+  <string name="morphe_ghost_play_manage_channels_summary_count">%s saluran dikonfigurasi — ketuk untuk mencari, memeriksa, atau menghapus</string>
   <string name="morphe_ghost_play_mode_active_title">Mode Ghost aktif</string>
   <string name="morphe_ghost_play_mode_active_summary">Saat AKTIF, setiap video yang Anda buka secara normal dari feed, video terkait, atau pencarian akan diputar dalam mode Ghost tanpa menggunakan menu tiga titik, dan pencarian tidak disimpan ke riwayat pencarian</string>
   <string name="morphe_ghost_play_persist_mode_title">Ingat mode Ghost setelah restart</string>
   <string name="morphe_ghost_play_persist_mode_summary">Menjaga mode Ghost tetap AKTIF bahkan setelah menutup dan membuka kembali YouTube</string>
   <string name="morphe_ghost_play_player_button_title">Tampilkan tombol mode Ghost</string>
   <string name="morphe_ghost_play_player_button_summary">Menampilkan tombol alih mode Ghost di pemutar video (tekan lama untuk kontrol cepat)</string>
-  <string name="morphe_ghost_play_quick_channel_count">%d saluran dikonfigurasi</string>
-  <string name="morphe_ghost_play_quick_channel_manage_btn">Daftar (%d)</string>
+  <string name="morphe_ghost_play_quick_channel_count">%s saluran dikonfigurasi</string>
+  <string name="morphe_ghost_play_quick_channel_manage_btn">Daftar (%s)</string>
   <string name="morphe_ghost_play_quick_channel_state_off">Auto-ghost MATI untuk saluran ini</string>
   <string name="morphe_ghost_play_quick_channel_state_on">Auto-ghost AKTIF untuk saluran ini</string>
   <string name="morphe_ghost_play_quick_power_hint">Ketuk untuk mengaktifkan/menonaktifkan Mode hantu</string>
   <string name="morphe_ghost_play_quick_timer_title">Mode Ghost Berwaktu</string>
   <string name="morphe_ghost_play_quick_timer_cancel_keep_on">Hapus timer (tetap AKTIF)</string>
   <string name="morphe_ghost_play_quick_timer_change">Ubah waktu</string>
-  <string name="morphe_ghost_play_quick_timer_running">Timer aktif · %d menit tersisa</string>
+  <string name="morphe_ghost_play_quick_timer_running">Timer aktif · sisa %s mnt</string>
   <string name="morphe_ghost_play_quick_timer_running_sub">Secara otomatis kembali ke mode normal saat selesai</string>
   <string name="morphe_ghost_play_quick_timer_sub">Ketuk untuk memilih durasi</string>
   <string name="morphe_ghost_play_session_off_toast">Mode hantu MATI — kembali ke pemutaran normal</string>
@@ -2023,16 +2017,16 @@ Daftar diunduh dari GitHub dan video difilter di perangkat Anda"</string>
   <string name="morphe_ghost_play_timer_cancelled_keep_on_toast">Timer dihapus — Mode hantu tetap AKTIF</string>
   <string name="morphe_ghost_play_timer_custom_hint">Menit kustom (1–720)…</string>
   <string name="morphe_ghost_play_timer_invalid_toast">Masukkan durasi antara 1 dan 720 menit</string>
-  <string name="morphe_ghost_play_timer_set_toast">Mode hantu aktif selama %d menit</string>
+  <string name="morphe_ghost_play_timer_set_toast">Mode Ghost aktif selama %s menit</string>
   <string name="morphe_ghost_play_toolbar_button_title">Tampilkan tombol mode Ghost di bilah atas</string>
   <string name="morphe_ghost_play_toolbar_button_summary">Menempatkan tombol mode Ghost yang ringkas di samping ikon bilah atas (ketuk untuk beralih, tekan lama untuk kontrol cepat)</string>
-  <string name="morphe_ghost_play_toolbar_timed_badge">%dm</string>
+  <string name="morphe_ghost_play_toolbar_timed_badge">%sm</string>
   <string name="morphe_ghost_play_video_active_toast">Mode Ghost aktif — riwayat tontonan dan rekomendasi dilindungi</string>
   <string name="morphe_ghost_play_video_off_toast">Mode hantu MATI untuk video ini</string>
   <string name="morphe_ghost_play_view_history_title">Buka riwayat Ghost lokal</string>
   <string name="morphe_ghost_play_view_history_summary">Lihat, cari, lanjutkan dalam mode Ghost, atau hapus riwayat di perangkat Anda</string>
   <string name="morphe_ghost_play_view_history_summary_empty">Belum ada video yang direkam (hanya tersimpan di perangkat ini)</string>
-  <string name="morphe_ghost_play_view_history_summary_count">%1$d video tersimpan di perangkat (%2$s) — ketuk untuk melihat atau melanjutkan</string>
+  <string name="morphe_ghost_play_view_history_summary_count">%1$s video tersimpan di perangkat (%2$s) — ketuk untuk melihat atau lanjutkan</string>
   <!-- misc.settings.settingsPatch -->
   <string name="morphe_native_snackbar_title">Tampilkan pesan di snackbar YouTube</string>
   <string name="morphe_native_snackbar_summary">Pesan Morphe, seperti konfirmasi tombol pemutar, ditampilkan di snackbar YouTube, bukan popup</string>
@@ -2450,4 +2444,10 @@ Ketuk di sini untuk membuka OpenRouter.ai"</string>
   <string name="morphe_export_transcript_saved">Transkrip disimpan</string>
   <string name="morphe_export_transcript_error">Tidak dapat menyimpan transkrip</string>
   <string name="morphe_captions_about_community_ass_summary">Trek komunitas ASS/SSA menggunakan libass untuk gaya dan animasi yang dibuat. Tata letaknya mengikuti skrip daripada kontrol tampilan normal. Font yang hilang dapat mengubah hasilnya. Jika pustaka asli tidak dapat dimuat, seperti pada beberapa instalasi root, trek ini tidak akan terdaftar.</string>
+  <!-- misc.assistant.settingsAssistantPatch -->
+  <string name="morphe_youtube_builtin_appearance_title">Tampilan</string>
+  <string name="morphe_youtube_builtin_playback_in_feeds_title">Pemutaran di feed</string>
+  <string name="morphe_youtube_builtin_captions_title">Teks</string>
+  <string name="morphe_youtube_builtin_app_language_title">Bahasa aplikasi</string>
+  <string name="morphe_youtube_builtin_notifications_title">Notifikasi</string>
 </resources>

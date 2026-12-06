@@ -16,6 +16,10 @@
         <string name="summary_key">"First 'item' text
 Second \"item\" text"</string>
 
+    Optional <setting key>_ai_hint strings are only read by the AI settings search and are never
+    shown in the app. Use them to describe what a setting does, or the problem it fixes, in
+    everyday words that are not already in the title or summary.
+
 -->
 <resources>
   <!-- ad.hideAdsPatch -->
@@ -58,6 +62,10 @@ Second \"item\" text"</string>
   <string name="morphe_feed_auto_scroll_speed_entry_very_fast">很快</string>
   <string name="morphe_feed_auto_scroll_start">开始自动滚动</string>
   <string name="morphe_feed_auto_scroll_stop">停止自动滚动</string>
+  <!-- layout.snapscroll.snapFeedScrollPatch -->
+  <string name="morphe_snap_feed_scroll_title">Feed 快速滚动</string>
+  <string name="morphe_snap_feed_scroll_summary_on">每次轻扫都会滑动到下一个或上一个帖子的顶部。慢速拖动则照常滚动</string>
+  <string name="morphe_snap_feed_scroll_summary_off">轻扫可自由滚动 Feed</string>
   <!-- layout.avatars.highQualityAvatarsPatch -->
   <string name="morphe_high_quality_avatars_title">高质量头像</string>
   <string name="morphe_high_quality_avatars_summary">以全分辨率显示用户头像</string>
@@ -165,6 +173,8 @@ Second \"item\" text"</string>
   <string name="morphe_glass_navigation_bar_color_entry_auto">自动</string>
   <string name="morphe_glass_navigation_bar_color_entry_light">浅色</string>
   <string name="morphe_glass_navigation_bar_color_entry_dark">深色</string>
+  <string name="morphe_glass_navigation_bar_grain_title">颗粒感</string>
+  <string name="morphe_glass_navigation_bar_grain_summary">在玻璃上添加细颗粒，类似于磨砂亚克力。同时可隐藏强模糊时的色彩分带</string>
   <string name="morphe_glass_navigation_bar_height_title">高度</string>
   <string name="morphe_glass_navigation_bar_height_summary">手机上导航栏的高度</string>
   <string name="morphe_glass_navigation_bar_label_beside_icon_title">标签在图标旁边</string>
@@ -184,6 +194,10 @@ Second \"item\" text"</string>
   <string name="morphe_glass_navigation_bar_preset_entry_material">Material 3</string>
   <string name="morphe_glass_navigation_bar_preset_entry_one_ui">One UI</string>
   <string name="morphe_glass_navigation_bar_preset_entry_color_os">ColorOS</string>
+  <string name="morphe_glass_navigation_bar_readability_title">可读性</string>
+  <string name="morphe_glass_navigation_bar_readability_summary">在浅色磨砂玻璃背后调亮页面，在深色玻璃背后调暗页面，以确保图标和标签清晰可见</string>
+  <string name="morphe_glass_navigation_bar_refraction_title">折射</string>
+  <string name="morphe_glass_navigation_bar_refraction_summary">磨砂玻璃像透镜一样弯曲其边缘背后的页面</string>
   <string name="morphe_glass_navigation_bar_round_ends_title">圆端</string>
   <string name="morphe_glass_navigation_bar_round_ends_summary_on">两端完全圆润</string>
   <string name="morphe_glass_navigation_bar_round_ends_summary_off">两端具有圆角</string>
@@ -191,9 +205,14 @@ Second \"item\" text"</string>
   <string name="morphe_glass_navigation_bar_search_button_summary_on">搜索是一个位于导航栏旁边的圆形按钮，或者在平板电脑上位于侧轨下方。要将其放入导航栏中，请在“编辑导航栏”中添加“搜索”</string>
   <string name="morphe_glass_navigation_bar_search_button_summary_off">搜索位于首页顶部</string>
   <string name="morphe_glass_navigation_bar_search_button_label">搜索</string>
+  <string name="morphe_glass_navigation_bar_shine_title">光泽</string>
+  <string name="morphe_glass_navigation_bar_shine_summary">光线捕捉玻璃边缘，角落处更亮，顶部带有柔和光芒</string>
   <string name="morphe_glass_navigation_bar_show_labels_title">显示标签</string>
   <string name="morphe_glass_navigation_bar_show_labels_summary_on">按钮显示其标签</string>
   <string name="morphe_glass_navigation_bar_show_labels_summary_off">按钮仅显示图标</string>
+  <string name="morphe_glass_navigation_bar_sliding_selection_title">滑动选择</string>
+  <string name="morphe_glass_navigation_bar_sliding_selection_summary_on">高亮部分滑动到所选按钮</string>
+  <string name="morphe_glass_navigation_bar_sliding_selection_summary_off">高亮部分在不滑动的情况下移动到所选按钮</string>
   <string name="morphe_glass_navigation_bar_strength_title">对比度</string>
   <string name="morphe_glass_navigation_bar_strength_entry_clear">清除</string>
   <string name="morphe_glass_navigation_bar_strength_entry_balanced">平衡</string>
@@ -280,6 +299,8 @@ Second \"item\" text"</string>
   <string name="morphe_navigation_bar_shortcut_morphe_editor">Morphe 设置</string>
   <string name="morphe_navigation_bar_shortcut_popular">热门</string>
   <string name="morphe_navigation_bar_shortcut_popular_editor">r/popular</string>
+  <string name="morphe_navigation_bar_shortcut_saved">已保存</string>
+  <string name="morphe_navigation_bar_shortcut_saved_editor">已保存的帖子</string>
   <string name="morphe_navigation_bar_shortcut_settings">设置</string>
   <string name="morphe_navigation_bar_shortcut_settings_editor">Reddit 设置</string>
   <string name="morphe_navigation_bar_tab_answers">回答</string>
@@ -294,7 +315,7 @@ Second \"item\" text"</string>
   <string name="morphe_navigation_bar_tabs_title">编辑导航栏</string>
   <string name="morphe_navigation_bar_tabs_dialog_summary_profile">拖动以重新排序。“首页”无法移除。移除“个人”后，它将作为图标显示在顶部栏中。更改将在重启 Reddit 后生效。</string>
   <string name="morphe_navigation_bar_tabs_dialog_summary">拖动以重新排序。“首页”和“个人”无法移除。更改将在重启 Reddit 后生效。</string>
-  <string name="morphe_navigation_bar_tabs_full">工具栏最多可容纳 %d 个按钮。请移除一个以添加另一个。</string>
+  <string name="morphe_navigation_bar_tabs_full">该工具栏最多可容纳 %s 个按钮。请删除一个后再添加另一个。</string>
   <string name="morphe_navigation_bar_tabs_removed">已移除</string>
   <string name="morphe_subreddit_create_button_title">社区中的创建按钮</string>
   <string name="morphe_subreddit_create_button_summary">当导航栏中移除“创建”时，在社区中显示“创建帖子”按钮</string>
@@ -416,6 +437,8 @@ Second \"item\" text"</string>
   <!-- layout.statusbar.seeThroughStatusBarPatch -->
   <string name="morphe_see_through_status_bar_title">透明状态栏</string>
   <string name="morphe_see_through_status_bar_summary">首页feed在状态栏下方向上滚动并渐隐。仅限手机布局</string>
+  <string name="morphe_see_through_status_bar_fade_title">状态栏渐变</string>
+  <string name="morphe_see_through_status_bar_fade_summary">在状态栏下方的 feed 顶部添加阴影，以确保时钟和图标清晰可见。关闭此选项可获得完全透明的状态栏</string>
   <!-- layout.subredditdialog.removeSubRedditDialogPatch -->
   <string name="morphe_remove_mature_post_dialog_title">移除成人帖子对话框</string>
   <string name="morphe_remove_mature_post_dialog_summary">在打开 18+ 帖子时自动接受成人内容警告。要求在 Reddit 设置中启用成人内容</string>
@@ -638,4 +661,6 @@ Second \"item\" text"</string>
   <string name="morphe_share_post_content_preparing">正在准备分享……</string>
   <!-- Shared Reddit strings -->
   <string name="morphe_filters_saved">刷新 feed 以应用更改</string>
+  <!-- misc.assistant.settingsAssistantPatch -->
+  <string name="morphe_reddit_builtin_notifications_title">通知</string>
 </resources>

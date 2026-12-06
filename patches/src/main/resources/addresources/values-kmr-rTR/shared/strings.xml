@@ -16,6 +16,10 @@
         <string name="summary_key">"First 'item' text
 Second \"item\" text"</string>
 
+    Optional <setting key>_ai_hint strings are only read by the AI settings search and are never
+    shown in the app. Use them to describe what a setting does, or the problem it fixes, in
+    everyday words that are not already in the title or summary.
+
 -->
 <resources>
   <!-- misc.settings.settingsResourcePatch -->
@@ -23,6 +27,8 @@ Second \"item\" text"</string>
   <string name="morphe_settings_save">Hilîne</string>
   <string name="morphe_settings_reset">Saz bike</string>
   <string name="morphe_settings_reset_color">Reng saz bike</string>
+  <string name="morphe_settings_move_up">Jor bibe</string>
+  <string name="morphe_settings_move_down">Jêr bibe</string>
   <string name="morphe_settings_color_invalid">Reng nebaş</string>
   <string name="morphe_settings_restart_title">Nûtin hewce ye</string>
   <string name="morphe_settings_restart_dialog_message">Ji bo ku ev guhertin bikeve kar, serlêdanê ji nû ve veke</string>
@@ -37,6 +43,7 @@ Second \"item\" text"</string>
   <string name="morphe_settings_search_no_results_title">Ji bo \'%s\' tu encam ne dîtin</string>
   <string name="morphe_settings_search_no_results_summary">Peyveke din biceribîne</string>
   <string name="morphe_settings_search_recent_searches">Lêgerînên dawî</string>
+  <string name="morphe_settings_search_more_results">Zêdetir encam</string>
   <string name="morphe_settings_search_remove_message">Ji dîroka lêgerînê were rakirin?</string>
   <string name="morphe_settings_search_remove">Ji dîroka lêgerînê rake</string>
   <string name="morphe_settings_search_clear_history">Dîroka lêgerînê paqij bike</string>
@@ -80,6 +87,13 @@ Ji bo wergerandina zimanên nû an baştirkirina wergerandinên heyî, here morp
   <string name="morphe_settings_export_file">Ber bi pelê ve export bike</string>
   <string name="morphe_settings_export_file_success">Mîheng bi serkeftî ber bi pelê ve hatin exportkirin</string>
   <string name="morphe_settings_export_file_failed">Exportkirina mîhengan neserket</string>
+  <string name="morphe_settings_copy_too_large_title">Mîhengên pir me ne ji bo kopîkirinê</string>
+  <string name="morphe_settings_copy_too_large_message">"Mîhengên we ji bo hin klavyeyan pir me ne ku kopî bikin, û dibe ku beşek ji mîhengan winda bibe.
+
+Mîhengan ji bo hemanîyê bi fayleyekê dernîşe, an bêyî mîhengên herî me kopî bike."</string>
+  <string name="morphe_settings_copy_without_large">Bêyî herî me kopî bike</string>
+  <!-- %s is a comma separated list of the setting keys that were not copied -->
+  <string name="morphe_settings_copy_without_large_success">Mîheng hatin kopîkirin, ji bilî: %s</string>
   <!-- Names which part of Morphe the About dialog is about, under the name "Morphe". The Morphe app says "Manager" in the same place -->
   <string name="morphe_settings_about_component">Patchên</string>
   <string name="morphe_settings_about_version">Versiyon</string>
@@ -284,4 +298,7 @@ Heke hûn ezmûna herî bêpirsgirêk dixwazin, vê yekê &lt;b&gt;rakin&lt;/b&g
   <string name="morphe_settings_delete">Jêbirin</string>
   <string name="morphe_settings_remove">Jê bibe</string>
   <string name="morphe_settings_update">Nûkirin</string>
+  <!-- Settings assistant -->
+  <string name="morphe_settings_ai_search_delete_confirm">Jêbirin</string>
+  <string name="morphe_settings_assistant_model_download_confirm">Daxistin</string>
 </resources>

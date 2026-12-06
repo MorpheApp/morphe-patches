@@ -14,9 +14,14 @@
         <string name="summary_key">"First 'item' text
 Second \"item\" text"</string>
 
+    Optional <setting key>_ai_hint strings are only read by the AI settings search and are never
+    shown in the app. Use them to describe what a setting does, or the problem it fixes, in
+    everyday words that are not already in the title or summary.
+
 -->
 <resources>
   <string name="morphe_sb_enabled_title">Activează SponsorBlock</string>
+  <string name="morphe_sb_enabled_ai_hint">Omite automat sponsorii, intro-urile, outro-urile și alte segmente</string>
   <string name="morphe_sb_enabled_summary">SponsorBlock este un sistem bazat pe crowdsourcing pentru a sări peste părțile enervante din videoclipurile de pe YouTube</string>
   <string name="morphe_sb_voting_button_title">Arată butonul de votare</string>
   <string name="morphe_sb_voting_button_summary">Adaugă un buton pentru a aproba sau respinge segmentele</string>
@@ -150,6 +155,7 @@ Există deja"</string>
   <string name="morphe_sb_vote_failed_timeout">Imposibil de votat pentru segment (API a expirat)</string>
   <string name="morphe_sb_vote_failed_unknown_error">Nu se poate vota pentru segment (stare: %1$s %2$s)</string>
   <string name="morphe_sb_vote_failed_forbidden">Nu se poate vota pentru segment: %s</string>
+  <string name="morphe_sb_vote_title">Votează segmentele</string>
   <string name="morphe_sb_vote_category">Schimbă categoria</string>
   <string name="morphe_sb_vote_no_segments">Nu există segmente pentru care să votezi</string>
   <!-- A segment start and end time, such as "02:10 to 03:40". -->

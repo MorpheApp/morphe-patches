@@ -16,6 +16,10 @@
         <string name="summary_key">"First 'item' text
 Second \"item\" text"</string>
 
+    Optional <setting key>_ai_hint strings are only read by the AI settings search and are never
+    shown in the app. Use them to describe what a setting does, or the problem it fixes, in
+    everyday words that are not already in the title or summary.
+
 -->
 <resources>
   <!-- misc.settings.settingsResourcePatch -->
@@ -23,6 +27,7 @@ Second \"item\" text"</string>
   <string name="morphe_settings_save">Salvesta</string>
   <string name="morphe_settings_reset">Lähtesta</string>
   <string name="morphe_settings_reset_color">Lähtesta värv</string>
+  <string name="morphe_settings_move_down">Liiguta alla</string>
   <string name="morphe_settings_color_invalid">Vigane värv</string>
   <string name="morphe_settings_restart_title">Vajalik taaskäivitus</string>
   <string name="morphe_settings_restart_dialog_message">Selle muudatuse jõustumiseks taaskäivitage rakendus</string>
@@ -37,6 +42,7 @@ Second \"item\" text"</string>
   <string name="morphe_settings_search_no_results_title">Tulemusteid otsingu \'%s\' jaoks ei leitud</string>
   <string name="morphe_settings_search_no_results_summary">Proovige teist märksõna</string>
   <string name="morphe_settings_search_recent_searches">Viimased otsingud</string>
+  <string name="morphe_settings_search_more_results">Rohkem tulemusi</string>
   <string name="morphe_settings_search_remove_message">Kas soovid otsinguajalugu eemaldada?</string>
   <string name="morphe_settings_search_remove">Eemalda otsinguloendest</string>
   <string name="morphe_settings_search_clear_history">Tühjenda otsingajalugu</string>
@@ -80,6 +86,13 @@ Uute keelte tõlkimiseks või olemasolevate tõlgete parandamiseks külastage mo
   <string name="morphe_settings_export_file">Ekspordi faili</string>
   <string name="morphe_settings_export_file_success">Seaded eksporditi edukalt</string>
   <string name="morphe_settings_export_file_failed">Seadete eksport ebaõnnestus</string>
+  <string name="morphe_settings_copy_too_large_title">Seaded on kopeerimiseks liiga suured</string>
+  <string name="morphe_settings_copy_too_large_message">"Teie seaded on mõne klaviatuuri jaoks liiga suured, et neid kopeerima, ning osa seadetest võib kaduda.
+
+Ekspordi seaded faili, et need kõik salvestada, või kopeeri ilma kõige mahukamate seadeteta."</string>
+  <string name="morphe_settings_copy_without_large">Kopeerida suurimate ilma</string>
+  <!-- %s is a comma separated list of the setting keys that were not copied -->
+  <string name="morphe_settings_copy_without_large_success">Seaded kopeerima, väljaarvatud: %s</string>
   <!-- Names which part of Morphe the About dialog is about, under the name "Morphe". The Morphe app says "Manager" in the same place -->
   <string name="morphe_settings_about_component">Parandused</string>
   <string name="morphe_settings_about_version">Versioon</string>
@@ -284,4 +297,8 @@ Kui soovite võimalikult tõrgetemat kogemust, siis &lt;b&gt;eemaldage&lt;/b&gt;
   <string name="morphe_settings_delete">Kustuta</string>
   <string name="morphe_settings_remove">Eemalda</string>
   <string name="morphe_settings_update">Uuenda</string>
+  <!-- Settings assistant -->
+  <string name="morphe_settings_ai_search_delete_confirm">Kustuta</string>
+  <string name="morphe_settings_ai_search_delete_keep">Säilita</string>
+  <string name="morphe_settings_assistant_model_download_failed">Allalaadimine nurjus. Kontrolli ühendust ja proovi uuesti.</string>
 </resources>

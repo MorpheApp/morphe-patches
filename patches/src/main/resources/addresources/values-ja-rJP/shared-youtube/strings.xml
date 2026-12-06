@@ -17,6 +17,10 @@
         <string name="summary_key">"First 'item' text
 Second \"item\" text"</string>
 
+    Optional <setting key>_ai_hint strings are only read by the AI settings search and are never
+    shown in the app. Use them to describe what a setting does, or the problem it fixes, in
+    everyday words that are not already in the title or summary.
+
 -->
 <resources>
   <!-- layout.theme.splashAnimationPatch -->
@@ -493,9 +497,9 @@ YouTube Premium を利用している場合、この設定は必要ない可能�
   <string name="morphe_hide_comments_button_title">コメントボタンを非表示</string>
   <string name="morphe_hide_comments_community_guidelines_title">コミュニティ ガイドラインを非表示</string>
   <string name="morphe_hide_comments_emoji_button_title">絵文字ボタンを非表示</string>
-  <string name="morphe_hide_comments_gif_button_title">GIFボタンを非表示</string>
-  <string name="morphe_hide_comments_gifs_and_images_summary">コメントや返信に添付されたGIFと画像を非表示にします</string>
-  <string name="morphe_hide_comments_gifs_and_images_title">GIFと画像を非表示</string>
+  <string name="morphe_hide_comments_gif_button_title">GIF ボタンを非表示</string>
+  <string name="morphe_hide_comments_gifs_and_images_summary">コメントや返信に添付された GIF や画像を非表示にします</string>
+  <string name="morphe_hide_comments_gifs_and_images_title">GIF と画像を非表示</string>
   <string name="morphe_hide_comments_info_button_title">情報ボタン (i アイコン) を非表示</string>
   <string name="morphe_hide_comments_timestamp_button_title">タイムスタンプ ボタンを非表示</string>
   <string name="morphe_hide_horizontal_shelves_title">横スクロール欄を非表示</string>

@@ -16,6 +16,10 @@
         <string name="summary_key">"First 'item' text
 Second \"item\" text"</string>
 
+    Optional <setting key>_ai_hint strings are only read by the AI settings search and are never
+    shown in the app. Use them to describe what a setting does, or the problem it fixes, in
+    everyday words that are not already in the title or summary.
+
 -->
 <resources>
   <!-- ad.hideAdsPatch -->
@@ -58,6 +62,10 @@ Second \"item\" text"</string>
   <string name="morphe_feed_auto_scroll_speed_entry_very_fast">Маш хурдан</string>
   <string name="morphe_feed_auto_scroll_start">Автоматаар гүйлгэхийг эхлүүлэх</string>
   <string name="morphe_feed_auto_scroll_stop">Автоматаар гүйлгэхийг зогсоох</string>
+  <!-- layout.snapscroll.snapFeedScrollPatch -->
+  <string name="morphe_snap_feed_scroll_title">Feed-ийг гүйлгэх snap хэлбэр</string>
+  <string name="morphe_snap_feed_scroll_summary_on">Хуруугаараа гүйлгэх бүрд дараагийн эсвэл өмнөх нийтлэл шууд дээгүүр гарч ирнэ. Удаан чирвэл ердийнхөөр гүйлгэнэ</string>
+  <string name="morphe_snap_feed_scroll_summary_off">Хуруугаараа гүйлгэхэд feed чөлөөтэй гүйнэ</string>
   <!-- layout.avatars.highQualityAvatarsPatch -->
   <string name="morphe_high_quality_avatars_title">Өндөр чанартай аватарууд</string>
   <string name="morphe_high_quality_avatars_summary">Хэрэглэгчийн аватаруудыг бүтэн нягтралтайгаар харуулна</string>
@@ -165,6 +173,8 @@ Second \"item\" text"</string>
   <string name="morphe_glass_navigation_bar_color_entry_auto">Автомат</string>
   <string name="morphe_glass_navigation_bar_color_entry_light">Гэрэлтэй</string>
   <string name="morphe_glass_navigation_bar_color_entry_dark">Харанхуй</string>
+  <string name="morphe_glass_navigation_bar_grain_title">Зэрэглээ</string>
+  <string name="morphe_glass_navigation_bar_grain_summary">Шилэн дээрх нарийн зэрэглээ, жишээ нь бүрсийгээр бүрсэн акрил шил шиг. Мөн хүчтэй бүрсийгээр бүрсэн үед өнгөний ялгаралтыг нуух үйлчилгээтэй</string>
   <string name="morphe_glass_navigation_bar_height_title">Өндөр</string>
   <string name="morphe_glass_navigation_bar_height_summary">Утас дээрх барын өндөр</string>
   <string name="morphe_glass_navigation_bar_label_beside_icon_title">Дүрсийн хажууд шошго байрлуулах</string>
@@ -184,6 +194,10 @@ Second \"item\" text"</string>
   <string name="morphe_glass_navigation_bar_preset_entry_material">Material 3</string>
   <string name="morphe_glass_navigation_bar_preset_entry_one_ui">One UI</string>
   <string name="morphe_glass_navigation_bar_preset_entry_color_os">ColorOS</string>
+  <string name="morphe_glass_navigation_bar_readability_title">Уншигдах байдал</string>
+  <string name="morphe_glass_navigation_bar_readability_summary">Цайвар бүрсийн шилний ард хуудсыг гэрэлтгэж, бараан шилний ард бараан болгосноор дүрс болон шошгонуудыг тод харагдуулна</string>
+  <string name="morphe_glass_navigation_bar_refraction_title">Гуялт</string>
+  <string name="morphe_glass_navigation_bar_refraction_summary">Бүрсгэр шил нь линз шиг ирмэгний ард байгаа хуудсыг намнадаг</string>
   <string name="morphe_glass_navigation_bar_round_ends_title">Төгсгөлийг бөөрөнхийлэх</string>
   <string name="morphe_glass_navigation_bar_round_ends_summary_on">Төгсгөлүүд нь бүрэн бөөрөнхий</string>
   <string name="morphe_glass_navigation_bar_round_ends_summary_off">Төгсгөлүүд нь бөөрөнхий булантай</string>
@@ -191,9 +205,14 @@ Second \"item\" text"</string>
   <string name="morphe_glass_navigation_bar_search_button_summary_on">Хайлт нь навигацийн зурхны хажууд, эсвэл таблет дээр хажуугийн хашaan доор байрлах дугуй товчлуур юм. Үүнийг зурхны дотор байршуулахын тулд \"Навигацийн зурхыг засах\" хэсэгт \"Хайлт\"-ыг нэмнэ үү</string>
   <string name="morphe_glass_navigation_bar_search_button_summary_off">Хайлт нь Нүүр хуудасны дээд хэсэгт байрлана</string>
   <string name="morphe_glass_navigation_bar_search_button_label">Хайлт</string>
+  <string name="morphe_glass_navigation_bar_shine_title">Гялалзах</string>
+  <string name="morphe_glass_navigation_bar_shine_summary">Гэрэл шилний ирмэгт тусах бөгөөд булангуур хэсгүүд нь илүү тод, дээд хэсгээрээ зөөлөн гэрэлтэнэ</string>
   <string name="morphe_glass_navigation_bar_show_labels_title">Шовруудыг харуулах</string>
   <string name="morphe_glass_navigation_bar_show_labels_summary_on">Товчлуурууд дээрх шоврууд харагдана</string>
   <string name="morphe_glass_navigation_bar_show_labels_summary_off">Тусгалууд нь зөвхөн дүрсүүдийг харуулна</string>
+  <string name="morphe_glass_navigation_bar_sliding_selection_title">Гүйлгэж сонгох</string>
+  <string name="morphe_glass_navigation_bar_sliding_selection_summary_on">Тодруулга нь сонгосон товчлуур руу гүйлж шилжинэ</string>
+  <string name="morphe_glass_navigation_bar_sliding_selection_summary_off">Тодруулга нь гүйлтгүйгээр сонгосон товчлуур руу шилжинэ</string>
   <string name="morphe_glass_navigation_bar_strength_title">Контраст</string>
   <string name="morphe_glass_navigation_bar_strength_entry_clear">Цэвэрлэх</string>
   <string name="morphe_glass_navigation_bar_strength_entry_balanced">Тэнцвэртэй болгох</string>
@@ -280,6 +299,8 @@ Second \"item\" text"</string>
   <string name="morphe_navigation_bar_shortcut_morphe_editor">Morphe-ийн тохиргоо</string>
   <string name="morphe_navigation_bar_shortcut_popular">Түгээмэл</string>
   <string name="morphe_navigation_bar_shortcut_popular_editor">r/popular</string>
+  <string name="morphe_navigation_bar_shortcut_saved">Хадгалсан болсон</string>
+  <string name="morphe_navigation_bar_shortcut_saved_editor">Хадгалсан постууд</string>
   <string name="morphe_navigation_bar_shortcut_settings">Тохиргоо</string>
   <string name="morphe_navigation_bar_shortcut_settings_editor">Reddit-ийн тохиргоо</string>
   <string name="morphe_navigation_bar_tab_answers">Хариултууд</string>
@@ -294,7 +315,7 @@ Second \"item\" text"</string>
   <string name="morphe_navigation_bar_tabs_title">Навигацийн цэсний тохиргоо</string>
   <string name="morphe_navigation_bar_tabs_dialog_summary_profile">Чирж дарааллыг өөрчилнө. \"Нүүр\" хэсгийг устгах боломжгүй. \"Та\" хэсгийг устгавал дээд хэсгийн мэнюйд дүрсээр харагдана. Өөрчлөлтүүд Reddit-ийг дахин ачааллааны дараа хэрэгжинэ.</string>
   <string name="morphe_navigation_bar_tabs_dialog_summary">Чирж дарааллыг өөрчилнө. \"Нүүр\" болон \"Та\" хэсгийг устгах боломжгүй. Өөрчлөлтүүд Reddit-ийг дахин ачааллааны дараа хэрэгжинэ.</string>
-  <string name="morphe_navigation_bar_tabs_full">Тулганд дээдээд %d товч багтана. Өөр нэгийг нэмэхийн тулд нэгийг нь устгана уу.</string>
+  <string name="morphe_navigation_bar_tabs_full">Тулганд дээдээдээ %s товч багтана. Өөр нэгийг нэмэхийн тулд нэгийг нь устга.</string>
   <string name="morphe_navigation_bar_tabs_removed">Устгасан</string>
   <string name="morphe_subreddit_create_button_title">Хамтအлгyд үүсгэх товчлуур</string>
   <string name="morphe_subreddit_create_button_summary">Навигацийн хэсгээс \"Үүсгэх\" цэсийг хассан тохиолдолд коммюнити дотор Пост үүсгэх товчийг харуулна</string>
@@ -416,6 +437,8 @@ Second \"item\" text"</string>
   <!-- layout.statusbar.seeThroughStatusBarPatch -->
   <string name="morphe_see_through_status_bar_title">Нэвтэрхий төлөв байдлын мөр</string>
   <string name="morphe_see_through_status_bar_summary">Нүүр хуудасны feed төлөв байдлын мөрний доогуур гүйлгэгдэж, түүнтэй нэгдэн алга болно. Зөвхөн утасны загварт</string>
+  <string name="morphe_see_through_status_bar_fade_title">Төлөв байдлын мөрний бүдгэрэлт</string>
+  <string name="morphe_see_through_status_bar_fade_summary">Цаг болон дүрсүүдийг уншигдахуйц байлгахын тулд төлөв байдлын мөрний доорх feed-ийн дээд хэсгийг бүдгэрүүлнэ. Төлөв байдлын мөрийг бүрэн тунгалаг болгохын тулд унтраа</string>
   <!-- layout.subredditdialog.removeSubRedditDialogPatch -->
   <string name="morphe_remove_mature_post_dialog_title">Насанд хүрэгсдийн нийтлэлийн цонхыг устгах</string>
   <string name="morphe_remove_mature_post_dialog_summary">18+ нийтлэл нээхэд насанд хүрэгсдийн агуулгын анхааруулгыг автоматаар зөвшөөрнө. Reddit тохиргоонд насанд хүрэгсдийн агуулгыг идэвхжүүлсэн байх шаардлагатай</string>
@@ -638,4 +661,5 @@ Second \"item\" text"</string>
   <string name="morphe_share_post_content_preparing">Хуваалгад бэлдэж байна…</string>
   <!-- Shared Reddit strings -->
   <string name="morphe_filters_saved">Өөрчлөлтийг хэрэглэхийн тулд фийдийг шинэчлээрэй</string>
+  <!-- misc.assistant.settingsAssistantPatch -->
 </resources>

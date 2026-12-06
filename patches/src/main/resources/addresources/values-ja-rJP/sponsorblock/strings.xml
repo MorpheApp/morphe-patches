@@ -14,9 +14,14 @@
         <string name="summary_key">"First 'item' text
 Second \"item\" text"</string>
 
+    Optional <setting key>_ai_hint strings are only read by the AI settings search and are never
+    shown in the app. Use them to describe what a setting does, or the problem it fixes, in
+    everyday words that are not already in the title or summary.
+
 -->
 <resources>
   <string name="morphe_sb_enabled_title">SponsorBlock を有効化</string>
+  <string name="morphe_sb_enabled_ai_hint">スポンサー、イントロ、アウトロ、その他のセグメントを自動的にスキップします</string>
   <string name="morphe_sb_enabled_summary">SponsorBlock は、ユーザーからの情報提供により YouTube 動画のわずらわしい部分をスキップする機能です</string>
   <string name="morphe_sb_voting_button_title">投票ボタンを表示</string>
   <string name="morphe_sb_voting_button_summary">プレーヤー オーバーレイにセグメントへの評価を投票するボタンを表示します</string>
@@ -150,6 +155,7 @@ Second \"item\" text"</string>
   <string name="morphe_sb_vote_failed_timeout">セグメントへの投票に失敗しました (API タイムアウト)</string>
   <string name="morphe_sb_vote_failed_unknown_error">セグメントへの投票に失敗しました (status: %1$s %2$s)</string>
   <string name="morphe_sb_vote_failed_forbidden">セグメントへの投票に失敗しました: %s</string>
+  <string name="morphe_sb_vote_title">セグメントに投票する</string>
   <string name="morphe_sb_vote_category">カテゴリの変更</string>
   <string name="morphe_sb_vote_no_segments">投票可能なセグメントがありません</string>
   <!-- A segment start and end time, such as "02:10 to 03:40". -->

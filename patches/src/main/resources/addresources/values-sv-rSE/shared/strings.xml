@@ -16,6 +16,10 @@
         <string name="summary_key">"First 'item' text
 Second \"item\" text"</string>
 
+    Optional <setting key>_ai_hint strings are only read by the AI settings search and are never
+    shown in the app. Use them to describe what a setting does, or the problem it fixes, in
+    everyday words that are not already in the title or summary.
+
 -->
 <resources>
   <!-- misc.settings.settingsResourcePatch -->
@@ -23,6 +27,8 @@ Second \"item\" text"</string>
   <string name="morphe_settings_save">Spara</string>
   <string name="morphe_settings_reset">Återställ</string>
   <string name="morphe_settings_reset_color">Återställ färg</string>
+  <string name="morphe_settings_move_up">Flytta uppåt</string>
+  <string name="morphe_settings_move_down">Flytta nedåt</string>
   <string name="morphe_settings_color_invalid">Ogiltig färg</string>
   <string name="morphe_settings_restart_title">Omstart krävs</string>
   <string name="morphe_settings_restart_dialog_message">Starta om appen för att denna ändring ska träda i kraft</string>
@@ -37,6 +43,7 @@ Second \"item\" text"</string>
   <string name="morphe_settings_search_no_results_title">Inga resultat hittades för \"%s\"</string>
   <string name="morphe_settings_search_no_results_summary">Försök med ett annat sökord</string>
   <string name="morphe_settings_search_recent_searches">Senaste sökningar</string>
+  <string name="morphe_settings_search_more_results">Fler resultat</string>
   <string name="morphe_settings_search_remove_message">Ta bort från sökhistoriken?</string>
   <string name="morphe_settings_search_remove">Ta bort från sökhistoriken</string>
   <string name="morphe_settings_search_clear_history">Rensa sökhistorik</string>
@@ -80,6 +87,13 @@ Om du vill översätta till nya språk eller förbättra befintliga översättni
   <string name="morphe_settings_export_file">Exportera till fil</string>
   <string name="morphe_settings_export_file_success">Inställningarna har exporterats</string>
   <string name="morphe_settings_export_file_failed">Det gick inte att exportera inställningarna</string>
+  <string name="morphe_settings_copy_too_large_title">Inställningarna är för stora för att kopieras</string>
+  <string name="morphe_settings_copy_too_large_message">"Dina inställningar är för stora för att vissa tangentbord ska kunna kopiera dem, och delar av inställningarna kan gå förlorade.
+
+Exportera inställningarna till en fil för att spara alla, eller kopiera utan de största inställningarna."</string>
+  <string name="morphe_settings_copy_without_large">Kopiera utan största</string>
+  <!-- %s is a comma separated list of the setting keys that were not copied -->
+  <string name="morphe_settings_copy_without_large_success">Inställningar kopierade, exklusive: %s</string>
   <!-- Names which part of Morphe the About dialog is about, under the name "Morphe". The Morphe app says "Manager" in the same place -->
   <string name="morphe_settings_about_component">Tillägg</string>
   <string name="morphe_settings_about_version">Version</string>
@@ -284,4 +298,7 @@ Om du vill ha den mest problemfria upplevelsen &lt;b&gt;avinstallerar&lt;/b&gt; 
   <string name="morphe_settings_delete">Radera</string>
   <string name="morphe_settings_remove">Ta bort</string>
   <string name="morphe_settings_update">Uppdatera</string>
+  <!-- Settings assistant -->
+  <string name="morphe_settings_ai_search_delete_confirm">Radera</string>
+  <string name="morphe_settings_assistant_model_download_confirm">Ladda ned</string>
 </resources>

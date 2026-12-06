@@ -16,6 +16,10 @@
         <string name="summary_key">"First 'item' text
 Second \"item\" text"</string>
 
+    Optional <setting key>_ai_hint strings are only read by the AI settings search and are never
+    shown in the app. Use them to describe what a setting does, or the problem it fixes, in
+    everyday words that are not already in the title or summary.
+
 -->
 <resources>
   <!-- misc.androidauto.androidAutoPatch -->
@@ -28,6 +32,7 @@ Second \"item\" text"</string>
   <!-- app.morphe.patches.music.interaction.jam -->
   <string name="morphe_music_jam_update_host_controls">一時停止 / 再開を使用するには、ホスト側の Jam パッチを更新してください</string>
   <string name="morphe_music_jam_probe_title">Jam キューの共有</string>
+  <string name="morphe_music_jam_probe_ai_hint">Wi-Fi経由で1つの再生プレイリストを共有し、近くのデバイスにいる友人と一緒に聴くことができます</string>
   <string name="morphe_music_jam_probe_summary">近くの Jam をホストまたは参加し、Jam Layer でキューを編集します</string>
   <string name="morphe_music_jam_enabled_title">Jam キューの共有を有効にする</string>
   <string name="morphe_music_jam_enabled_summary">YouTube Musicの再起動後にJam連携を有効にします</string>
@@ -162,14 +167,18 @@ Second \"item\" text"</string>
   <string name="morphe_music_hide_podcast_episode_download_button_summary">ポッドキャスト内の各エピソードに表示される、ダウンロード アイコンのボタンを非表示にします</string>
   <string name="morphe_music_hide_explore_shelf_title">探索欄を非表示</string>
   <string name="morphe_music_hide_filter_bar_title">フィルタバーを非表示</string>
+  <string name="morphe_music_hide_filter_bar_ai_hint">ホームフィード上部のムードとアクティビティチップの行を削除します</string>
   <string name="morphe_music_hide_grid_shelves_title">グリッド表示欄を非表示</string>
+  <string name="morphe_music_hide_grid_shelves_ai_hint">ホームおよび閲覧フィードからマルチカラムのカードセクションを削除します</string>
   <string name="morphe_music_hide_new_button_title">新規作成ボタンを非表示</string>
   <string name="morphe_music_hide_new_button_summary">ライブラリタブに表示される新規作成ボタンを非表示にします</string>
   <string name="morphe_music_hide_list_shelves_title">リスト表示欄を非表示</string>
+  <string name="morphe_music_hide_list_shelves_ai_hint">ホームおよび閲覧フィードから、曲とプレイリストの垂直行を削除します</string>
   <string name="morphe_music_hide_lyrics_panel_category_title">歌詞欄</string>
   <string name="morphe_music_hide_new_from_shelf_title">「\"アーティスト名\" の新作」欄を非表示</string>
   <string name="morphe_music_hide_playlist_shelves_title">プレイリスト欄を非表示</string>
   <string name="morphe_music_hide_speed_dial_shelf_title">「クイック アクセス」欄を非表示</string>
+  <string name="morphe_music_hide_speed_dial_shelf_ai_hint">ホーム上部にあるお気に入りの曲とアーティストのクイックピックグリッドを削除します</string>
   <string name="morphe_music_hide_you_may_also_like_section_title">「おすすめ」セクションを非表示</string>
   <string name="morphe_music_hide_your_downloads_shelf_title">「ダウンロード済み」欄を非表示</string>
   <string name="morphe_music_hide_audio_video_toggle_title">音声と動画の切り替えスイッチを非表示</string>
@@ -304,9 +313,9 @@ Second \"item\" text"</string>
   <string name="morphe_music_playlist_tags_filter_button_hidden">タグ (%s 個を非表示)</string>
   <!-- %s is the name of the playlist. -->
   <string name="morphe_music_playlist_tags_assign_title">%s のタグ</string>
-  <string name="morphe_music_playlist_tags_playlist_count_one">再生リスト 1 件</string>
+  <string name="morphe_music_playlist_tags_playlist_count_one">1 件の再生リスト</string>
   <!-- %s is the number of playlists that have the tag. -->
-  <string name="morphe_music_playlist_tags_playlist_count">再生リスト %s 件</string>
+  <string name="morphe_music_playlist_tags_playlist_count">%s 件の再生リスト</string>
   <!-- %s is the name of the tag. -->
   <string name="morphe_music_playlist_tags_tag_exists">%s という名前のタグは既に存在します</string>
   <string name="morphe_music_playlist_tags_filter_title">タグでフィルタリング</string>
@@ -336,6 +345,7 @@ Second \"item\" text"</string>
   <!-- flyoutmenu.components.hideFlyoutMenuComponentsPatch -->
   <string name="morphe_music_hide_flyout_menu_components_screen_summary">プレーヤーやキューから呼び出されるメニューに表示するコンポーネントを設定します</string>
   <string name="morphe_music_hide_flyout_menu_3_column_component_title">横一列に並ぶ 3 つのボタンを非表示</string>
+  <string name="morphe_music_hide_flyout_menu_3_column_component_ai_hint">曲のオプションメニューにある3つのボタンが並んだ上部行を削除します</string>
   <string name="morphe_music_hide_flyout_menu_taste_match_title">「テイストマッチ」を非表示</string>
   <string name="morphe_music_hide_flyout_menu_add_to_listen_later_title">「後で視聴するエピソード でキューに追加」を非表示</string>
   <string name="morphe_music_hide_flyout_menu_add_to_queue_title">「キューに追加」を非表示</string>
@@ -394,6 +404,7 @@ Second \"item\" text"</string>
   <string name="morphe_music_hide_navigation_bar_home_button_title">ホームボタンを非表示</string>
   <!-- 'Samples' should be translated using the same localized wording YouTube Music displays for the tab. -->
   <string name="morphe_music_hide_navigation_bar_samples_button_title">サンプルボタンを非表示</string>
+  <string name="morphe_music_hide_navigation_bar_samples_button_ai_hint">ボトムバーから短い音楽クリップのタブを削除します</string>
   <!-- 'Explore' should be translated using the same localized wording YouTube Music displays for the tab. -->
   <string name="morphe_music_hide_navigation_bar_explore_button_title">探索ボタンを非表示</string>
   <!-- 'Library' should be translated using the same localized wording YouTube Music displays for the tab. -->
@@ -410,7 +421,7 @@ Second \"item\" text"</string>
   <string name="morphe_music_navigation_bar_glass_light_summary">ガラス風ナビゲーション バーを暗い色ではなく白に色付けし、より明るくクリアな質感にします</string>
   <string name="morphe_music_navigation_bar_glass_album_tint_title">アルバムアートの色調</string>
   <string name="morphe_music_navigation_bar_glass_album_tint_summary">再生中の曲のアルバムアートの色でガラス風ナビゲーション バーを色付けします</string>
-  <string name="morphe_music_navigation_bar_glass_hide_indicator_title">選択済みボタンのインジケーターを隠す</string>
+  <string name="morphe_music_navigation_bar_glass_hide_indicator_title">選択したボタンのインジケーターを非表示</string>
   <string name="morphe_music_navigation_bar_glass_hide_indicator_summary">ガラス風ナビゲーション バーの選択済みボタンの背後にある丸いハイライトを非表示にします</string>
   <string name="morphe_music_miniplayer_screen_summary">ミニプレーヤーのスタイル、ボタン、ジェスチャを変更します</string>
   <string name="morphe_music_miniplayer_glass_title">グラスエフェクトを有効にする</string>
@@ -425,7 +436,7 @@ Second \"item\" text"</string>
   <string name="morphe_music_miniplayer_glass_album_tint_summary">再生中の曲のアルバムアートの色でグラスミニプレーヤーを色付けします</string>
   <string name="morphe_music_miniplayer_glass_spinning_artwork_title">回転するアートワーク</string>
   <string name="morphe_music_miniplayer_glass_spinning_artwork_summary">グラスミニプレーヤーのアートワークを円形にし、曲の再生中にレコードのように回転させます</string>
-  <string name="morphe_music_miniplayer_glass_hide_progress_bar_title">プログレスバーを隠す</string>
+  <string name="morphe_music_miniplayer_glass_hide_progress_bar_title">進行状況バーを非表示</string>
   <string name="morphe_music_miniplayer_glass_hide_progress_bar_summary">グラスミニプレーヤーの下部にあるプログレスバーを非表示にします</string>
   <!-- Labels of the preview, shown before the navigation bar was seen. Use the same localized wording YouTube Music displays for the tabs. -->
   <string name="morphe_music_navigation_bar_glass_preview_home">ホーム</string>
@@ -434,17 +445,20 @@ Second \"item\" text"</string>
   <string name="morphe_music_navigation_bar_glass_preview_library">ライブラリ</string>
   <!-- 'Activity' should be translated using the same localized wording YouTube Music displays for the tab. -->
   <string name="morphe_music_hide_activity_button_title">アクティビティボタンを非表示</string>
+  <string name="morphe_music_hide_activity_button_ai_hint">トップバーから通知ベルアイコンを削除します</string>
   <!-- 'Ask Music' should be translated using the same localized wording YouTube Music displays for the tab. -->
   <string name="morphe_music_hide_ask_music_button_title">「Music に質問」ボタンを非表示</string>
   <string name="morphe_music_hide_history_button_title">履歴ボタンを非表示</string>
   <string name="morphe_music_hide_voice_search_button_title">「音声検索」ボタンを非表示</string>
   <string name="morphe_music_hide_sound_search_button_title">\"サウンド検索\"ボタンを非表示</string>
+  <string name="morphe_music_hide_sound_search_button_ai_hint">検索バーから楽曲認識の波形アイコンを削除します</string>
   <!-- interaction.scrobbling.scrobblingPatch -->
   <string name="morphe_music_scrobbling_summary_logged_out">ログインしていません。タップして設定してください</string>
   <string name="morphe_music_scrobbling_log_out">ログアウト</string>
   <string name="morphe_music_scrobbling_logged_out_toast">ログアウトしました</string>
   <!-- 'scrobbling' must be kept untranslated -->
   <string name="morphe_music_scrobbling_enabled_title">Scrobble を有効化</string>
+  <string name="morphe_music_scrobbling_enabled_ai_hint">再生した楽曲をLast.fmまたはListenBrainzに自動的に記録します</string>
   <string name="morphe_music_scrobbling_now_playing_title">「再生中」の曲情報を送信</string>
   <string name="morphe_music_scrobbling_min_song_duration_title">曲の長さの下限値</string>
   <!-- 'scrobbled' must be kept untranslated -->
@@ -472,6 +486,8 @@ Second \"item\" text"</string>
   <string name="morphe_music_listenbrainz_token_toast_cleared">トークンを消去しました</string>
   <string name="morphe_music_listenbrainz_token_toast_saved">トークンを保存しました</string>
   <string name="morphe_music_listenbrainz_token_toast_invalid_warning">警告: 保存済みのトークンが無効です！</string>
+  <string name="morphe_music_listenbrainz_api_url_title">サーバー URL</string>
+  <string name="morphe_music_listenbrainz_api_url_summary">ListenBrainz API アドレス。Maloja や Koito など、セルフホストされた ListenBrainz 互換サーバーを使用する場合は、ここを変更してください。例: https://example.com/apis/listenbrainz</string>
   <string name="morphe_music_lastfm_love_on_like_title">高評価した楽曲を Love に追加</string>
   <string name="morphe_music_lastfm_love_on_like_summary">YouTube Music で高評価した楽曲を自動的に Last.fm で Love に追加します (高評価をキャンセルした場合または低評価した場合は Love から削除します)</string>
   <string name="morphe_music_lastfm_token_title">Last.fm アカウント</string>
@@ -507,6 +523,8 @@ Second \"item\" text"</string>
   <string name="morphe_music_soundproof_skip_ai_artists_title">AIアーティストをスキップ</string>
   <string name="morphe_music_soundproof_skip_ai_artists_summary">アーティストが以下のAIしきい値に達したトラックを自動的にスキップします</string>
   <string name="morphe_music_soundproof_toast_on_skip_summary">トラックが自動的にスキップされたときに通知を表示します</string>
+  <string name="morphe_music_soundproof_artist_whitelist_title">アーティストのホワイトリスト</string>
+  <string name="morphe_music_soundproof_artist_whitelist_summary">これらのアーティストのトラックは、コミュニティによってAIであると報告された場合でもスキップされません。アーティスト名を改行で区切って入力してください</string>
   <string name="morphe_music_soundproof_threshold_title">検出しきい値</string>
   <string name="morphe_music_soundproof_minimum_ai_percent_title">最小AI投票率</string>
   <string name="morphe_music_soundproof_minimum_ai_percent_summary">投票の少なくともこの割合がAIである場合、そのアーティストはAIとみなされます</string>
@@ -534,6 +552,7 @@ Second \"item\" text"</string>
   <string name="morphe_music_soundproof_sheet_source">SoundProof データベースによるコミュニティ投票</string>
   <string name="morphe_music_soundproof_sheet_vote_human">人間</string>
   <string name="morphe_music_soundproof_sheet_vote_ai">AI</string>
+  <string name="morphe_music_soundproof_sheet_never_skip_artist">このアーティストを常にスキップしない</string>
   <string name="morphe_music_soundproof_sheet_voting_locked">投票は締め切られました：SoundProof モデレーターがこのアーティストを確認しました</string>
   <string name="morphe_music_soundproof_sheet_live_failed">SoundProofに接続できませんでした。投票結果は日次データベースからのものであり、投票は利用できません。</string>
   <string name="morphe_music_soundproof_vote_failed_toast">SoundProofの投票に失敗しました</string>
@@ -541,9 +560,19 @@ Second \"item\" text"</string>
   <string name="morphe_music_soundproof_about_summary">"アーティストデータは、1日に1回ダウンロードされるSoundProof-Dumps (github.com/NuclearBlox/SoundProof-Dumps)から提供されています。スキップしても、再生内容に関する情報は送信されません。SoundProofシートを開くと、最新の投票結果の表示および投票のために、現在のアーティスト名がSoundProofサーバーに送信されます。サーバーはIPアドレスで投票者を識別するため、別のネットワークでは投票状況が異なる場合があります。
 
 データベースはODC Open Database License (ODbL)の下でライセンスされています。xoundbyteによるSoul Over AIからのエントリはCC BY 4.0の下でライセンスされています。SoundProofまたはSoul Over AIとの提携や承認を受けているものではありません。"</string>
-  <!-- layout.applemusicartwork.appleMusicArtworkPatch -->
+  <!-- layout.animatedartwork.animatedArtworkPatch -->
+  <string name="morphe_music_animated_artwork_screen_title">アニメーション・アートワーク</string>
+  <string name="morphe_music_animated_artwork_screen_summary">プレイヤーにSpotifyとApple Musicのアニメーション・アートワークを表示します</string>
+  <string name="morphe_music_spotify_canvas_title">Spotify Canvas</string>
+  <string name="morphe_music_spotify_canvas_summary">曲にSpotify Canvasがある場合、それをプレイヤーの背景として表示します。Spotifyトークンが必要です。各曲のタイトルとアーティスト名がSpotifyに送信されます</string>
+  <string name="morphe_music_animated_artwork_spotify_token_title">Spotifyトークン</string>
+  <string name="morphe_music_animated_artwork_spotify_token_summary">Spotifyのsp_dcクッキーです。Spotifyの歌詞機能でも同じトークンを使用します</string>
+  <string name="morphe_music_animated_artwork_spotify_token_summary_rejected">Spotifyはこのトークンを認めていません。タップして新しいsp_dcクッキーを貼り付けてください</string>
   <string name="morphe_music_apple_music_artwork_title">Apple Music アニメーションアートワーク</string>
   <string name="morphe_music_apple_music_artwork_summary">アルバムにアニメーションアートワークがある場合、プレーヤーに Apple Music のアニメーションアルバムアートワークを表示します。各曲のタイトル、アーティスト、アルバムが Apple Music に送信されます</string>
+  <string name="morphe_music_animated_artwork_priority_title">優先的に使用するアートワーク</string>
+  <string name="morphe_music_animated_artwork_priority_entry_spotify_canvas">Spotify Canvas</string>
+  <string name="morphe_music_animated_artwork_priority_entry_apple_music">Apple Music</string>
   <!-- layout.lyrics.lyricsPatch -->
   <string name="morphe_music_lyrics_device_unavailable">このデバイスファイルでは歌詞を利用できません。</string>
   <string name="morphe_music_lyrics_enabled_title">外部サービスの歌詞を使用</string>
@@ -599,33 +628,33 @@ Second \"item\" text"</string>
   <string name="morphe_music_lyrics_cache_loading_summary">キャッシュサイズを計算中…</string>
   <string name="morphe_music_lyrics_cache_lyrics_category_title">歌詞キャッシュ</string>
   <string name="morphe_music_lyrics_cache_clear_lyrics_title">歌詞キャッシュを消去</string>
-  <string name="morphe_music_lyrics_cache_lyrics_summary">%1$s MB (%2$d 曲)</string>
+  <string name="morphe_music_lyrics_cache_lyrics_summary">%1$s MB (%2$s 曲)</string>
   <string name="morphe_music_lyrics_cache_translation_category_title">翻訳キャッシュ</string>
   <string name="morphe_music_lyrics_cache_clear_translation_title">翻訳キャッシュを消去</string>
-  <string name="morphe_music_lyrics_cache_translation_summary">%1$s MB (%2$d 件の翻訳)</string>
+  <string name="morphe_music_lyrics_cache_translation_summary">%1$s MB (%2$s 件の翻訳)</string>
   <string name="morphe_music_lyrics_cache_transliteration_category_title">翻字キャッシュ</string>
   <string name="morphe_music_lyrics_cache_clear_transliteration_title">翻字キャッシュを消去</string>
-  <string name="morphe_music_lyrics_cache_transliteration_summary">%1$s MB (%2$d 件の翻字)</string>
+  <string name="morphe_music_lyrics_cache_transliteration_summary">%1$s MB (%2$s 件の翻字)</string>
   <string name="morphe_music_lyrics_cache_ai_section_category_title">AIセクションキャッシュ</string>
   <string name="morphe_music_lyrics_cache_clear_ai_section_title">AIセクションキャッシュをクリア</string>
-  <string name="morphe_music_lyrics_cache_ai_section_summary">%1$s MB (%2$d セクションセット)</string>
+  <string name="morphe_music_lyrics_cache_ai_section_summary">%1$s MB (%2$s 個のセクションセット)</string>
   <string name="morphe_music_lyrics_cache_card_ai_category_title">カードAIキャッシュ</string>
   <string name="morphe_music_lyrics_cache_clear_card_ai_title">カードAIキャッシュを消去</string>
-  <string name="morphe_music_lyrics_cache_card_ai_summary">%1$s MB (%2$d 個のアイテム)</string>
-  <string name="morphe_music_lyrics_cache_confirm_card_ai">このデバイスに保存されている、キャッシュされたストーリーおよびキーワードカード %1$s MB (%2$d 個のアイテム) を削除しますか？</string>
+  <string name="morphe_music_lyrics_cache_card_ai_summary">%1$s MB (%2$s 件)</string>
+  <string name="morphe_music_lyrics_cache_confirm_card_ai">このデバイスに保存されているキャッシュされたストーリーとキーワードカード（%1$s MB、%2$s 件）を削除しますか？</string>
   <string name="morphe_music_lyrics_cache_offset_category_title">一時的なオフセットキャッシュ</string>
   <string name="morphe_music_lyrics_cache_clear_offset_title">一時的なオフセットキャッシュをクリア</string>
-  <string name="morphe_music_lyrics_cache_offset_summary">保存済みトラックオフセット %2$d 件</string>
+  <string name="morphe_music_lyrics_cache_offset_summary">%2$s 件の保存済みトラックオフセット</string>
   <string name="morphe_music_lyrics_cache_total_category_title">キャッシュ使用量合計</string>
   <string name="morphe_music_lyrics_cache_clear_all_title">すべてのキャッシュを消去</string>
-  <string name="morphe_music_lyrics_cache_total_summary">%1$s MB (%2$d 個のアイテム)</string>
-  <string name="morphe_music_lyrics_cache_confirm_lyrics">このデバイスに保存されている %1$s MB (%2$d 曲) のキャッシュ済み歌詞を削除しますか？</string>
-  <string name="morphe_music_lyrics_cache_confirm_translation">このデバイスに保存されている %1$s MB (%2$d 件の翻訳) のキャッシュ済み翻訳を削除しますか？</string>
-  <string name="morphe_music_lyrics_cache_confirm_transliteration">このデバイスに保存されている %1$s MB (%2$d 件の翻字) のキャッシュ済み翻字を削除しますか？</string>
-  <string name="morphe_music_lyrics_cache_confirm_ai_section">このデバイスに保存されている %1$s MB (%2$d セクションセット) のキャッシュ済みAIセクションラベルを削除しますか？</string>
-  <string name="morphe_music_lyrics_cache_confirm_offset">このデバイスに保存されている %2$d 件の保存済みトラックオフセットを削除しますか？</string>
+  <string name="morphe_music_lyrics_cache_total_summary">%1$s MB (%2$s 件)</string>
+  <string name="morphe_music_lyrics_cache_confirm_lyrics">このデバイスに保存されているキャッシュされた歌詞 %1$s MB (%2$s 曲) を削除しますか？</string>
+  <string name="morphe_music_lyrics_cache_confirm_translation">このデバイスに保存されているキャッシュされた翻訳 %1$s MB (%2$s 件) を削除しますか？</string>
+  <string name="morphe_music_lyrics_cache_confirm_transliteration">このデバイスに保存されているキャッシュされた翻字 %1$s MB (%2$s 件) を削除しますか？</string>
+  <string name="morphe_music_lyrics_cache_confirm_ai_section">このデバイスに保存されているキャッシュされたAIセクションラベル %1$s MB (%2$s セクションセット) を削除しますか？</string>
+  <string name="morphe_music_lyrics_cache_confirm_offset">このデバイスに保存されている保存済みトラックオフセット %2$s 件を削除しますか？</string>
   <string name="morphe_music_lyrics_cache_offsets_cleared">一時的なオフセットをクリアしました</string>
-  <string name="morphe_music_lyrics_cache_confirm_all">このデバイスに保存されている %1$s MB (%2$d 個のアイテム) のすべてのキャッシュ済み歌詞データを削除しますか？</string>
+  <string name="morphe_music_lyrics_cache_confirm_all">このデバイスに保存されているすべてのキャッシュされた歌詞データ %1$s MB (%2$s 件) を削除しますか？</string>
   <string name="morphe_music_token_dialog_get_token">トークンを取得</string>
   <string name="morphe_music_apple_music_token_title">Apple Music media-user-token</string>
   <string name="morphe_music_apple_music_token_dialog_instruction">"music.apple.com の media-user-token Cookie を貼り付けてください。
@@ -646,6 +675,7 @@ Second \"item\" text"</string>
 3. 「sp_dc」の値をコピーします"</string>
   <string name="morphe_music_spotify_token_toast_saved">Spotify: sp_dc を保存しました</string>
   <string name="morphe_music_spotify_token_toast_cleared">Spotify: sp_dc 削除済み</string>
+  <string name="morphe_music_spotify_token_toast_rejected">Spotify: sp_dcが機能しなくなりました。設定で新しいものを貼り付けてください</string>
   <string name="morphe_music_spotify_token_toast_invalid">Spotify: 無効なsp_dcです - 確認してもう一度お試しください</string>
   <string name="morphe_music_apple_token_optional_hint">Apple Music のトークンは必須ではありません。このトークンがない場合は、代替として Lyrically を使用します</string>
   <string name="morphe_music_deezer_arl_title">Deezer ARL</string>
@@ -790,7 +820,7 @@ Second \"item\" text"</string>
   <string name="morphe_music_lyrics_share_back">歌詞選択に戻る</string>
   <string name="morphe_music_lyrics_share_loading_photo">写真を読み込み中…</string>
   <string name="morphe_music_lyrics_share_preparing">カードを作成中…</string>
-  <string name="morphe_music_lyrics_share_color_swatch">カラーパレット %d</string>
+  <string name="morphe_music_lyrics_share_color_swatch">カラーースウォッチ %s</string>
   <string name="morphe_music_lyrics_share_unknown_track">不明なトラック</string>
   <string name="morphe_music_lyrics_local_romanization_dict_unidict">中国語・広東語文字 (UniDict、約 8 MB)</string>
   <string name="morphe_music_lyrics_local_romanization_dict_chinese">中国語単語 (pinyin-pro、約 17 MB)</string>
@@ -924,6 +954,7 @@ Second \"item\" text"</string>
   <string name="morphe_music_lyrics_romanize_failed">歌詞をローマ字化できませんでした</string>
   <string name="morphe_music_lyrics_romanize_language_none">なし</string>
   <string name="morphe_music_lyrics_ruby_language_title">ルビの対象言語</string>
+  <string name="morphe_music_lyrics_ruby_language_ai_hint">文字の上にふりがなや発音ガイドを表示する言語を選択します</string>
   <string name="morphe_music_lyrics_romanize_only">ローマ字のみ</string>
   <string name="morphe_music_lyrics_dual_only">デュアルモード</string>
   <string name="morphe_music_lyrics_copied">クリップボードにコピーしました</string>
@@ -1038,6 +1069,7 @@ Second \"item\" text"</string>
   <string name="morphe_music_crossfade_setup_dialog_title">クロスフェードの設定</string>
   <string name="morphe_music_crossfade_setup_unavailable_message">クロスフェードには「Spoof video streams」パッチが必要です。このパッチを含めて、アプリを再度パッチしてください。</string>
   <string name="morphe_music_discord_rpc_screen_title">Discord Rich Presence</string>
+  <string name="morphe_music_discord_rpc_screen_ai_hint">現在聴いている曲をDiscordのユーザープロフィールステータスに表示します</string>
   <string name="morphe_music_discord_rpc_about_summary">"Discord Rich Presenceは、Discordのプロフィールに再生中のトラックを表示します
 
 このデバイスにDiscordアプリがインストールされている場合は、ログインしているアカウントにトラックが表示されます。そうでない場合は、Discordアカウントでログインしてください
@@ -1091,16 +1123,21 @@ Second \"item\" text"</string>
   <string name="morphe_music_audio_video_switch_queue_failed">現在のキュー内でバージョンを切り替えることができませんでした</string>
   <!-- video.audio.loudness.smartLoudnessPatch -->
   <string name="morphe_music_smart_loudness_title">スマート・ラウドネス制御</string>
+  <string name="morphe_music_smart_loudness_ai_hint">プレイヤーメニューから、音量の小さい曲と大きい曲の音量を正規化します</string>
   <string name="morphe_music_smart_loudness_summary">プレーヤー メニューにスマート ラウドネス制御を追加し、ラウドネスの目標値を変更できるようにします。Sonos スピーカーへのストリーミング中や、ラウドネス正規化が無効な状態では効果はありません</string>
-  <!-- LKFS is a unit of loudness. %1$d is a negative number. -->
-  <string name="morphe_music_smart_loudness_target_value">%1$d LKFS</string>
+  <!-- LKFS is a unit of loudness. %s is a negative number. -->
+  <string name="morphe_music_smart_loudness_target_value">%s LKFS</string>
   <string name="morphe_music_smart_loudness_target_title">ラウドネス目標値</string>
   <string name="morphe_music_smart_loudness_max_gain">最大ブースト</string>
-  <string name="morphe_music_smart_loudness_gain_value">+%1$d dB</string>
-  <string name="morphe_music_smart_loudness_gain_warning">+3 dBを超えてブーストすると音が歪む可能性があります。現在の最大ブーストは +%1$d dB です</string>
+  <string name="morphe_music_smart_loudness_gain_value">+%s dB</string>
+  <string name="morphe_music_smart_loudness_gain_warning">+3 dBを超えるブーストは歪みの原因となる場合があります。現在の最大ブーストは +%s dB です</string>
   <string name="morphe_music_smart_loudness_auto_limit">歪みを自動的に軽減する</string>
   <string name="morphe_music_smart_loudness_auto_limit_summary">ブーストを+2 dBに制限します。この設定なしにさらに高いブーストを行う場合は確認が必要です</string>
-  <string name="morphe_music_smart_loudness_confirm_gain">静かなトラックを最大 +%1$d dB までブーストしますか？大きな音の部分は圧縮され、クロスフェードによって重複するトラックが制限されますが、それでもオーディオのクリッピングや歪みが発生する可能性があります。</string>
+  <string name="morphe_music_smart_loudness_confirm_gain">静かなトラックを最大 +%s dB までブーストしますか？大きな部分は圧縮され、クロスフェードによってトラックの重なりが制限されますが、オーディオがクリッピングしたり歪んだりする可能性があります。</string>
+  <string name="morphe_music_smart_loudness_song_boost">曲の音量ブースト</string>
+  <string name="morphe_music_smart_loudness_song_boost_summary">すべての曲の音量を上げます（最大で振幅の2倍、+6 dBまで）。大きな部分は圧縮されます</string>
+  <string name="morphe_music_smart_loudness_song_boost_confirm">すべての曲を %s%% ブーストしますか？大きな部分は圧縮されますが、オーディオが歪む可能性があります。大音量は、聴覚、スピーカー、ヘッドフォンに悪影響を及ぼす恐れがあります。</string>
+  <string name="morphe_music_smart_loudness_confirm_gain">静かなトラックを最大 +%1$s dB まで増幅しますか？大きな部分は圧縮され、クロスフェードによってトラックの重複が制限されますが、オーディオがクリッピングしたり歪んだりする可能性があります。</string>
   <!-- interaction.downloads.smartDownloadsPatch -->
   <string name="morphe_music_smart_downloads_screen_title">スマートダウンロード</string>
   <string name="morphe_music_smart_downloads_screen_summary">よく再生する曲を自動的にダウンロードします</string>
@@ -1240,4 +1277,58 @@ Second \"item\" text"</string>
   <string name="morphe_music_smart_downloads_confirm_clear_msg">固定および保護された曲は保持されます。</string>
   <string name="morphe_music_smart_downloads_clear_btn">削除</string>
   <string name="morphe_music_smart_downloads_cleared_toast">曲を削除しました</string>
+  <!-- misc.assistant.settingsAssistantPatch -->
+  <string name="morphe_settings_assistant_hint">例：アップグレードボタンを非表示にする、歌詞を表示する、スポンサーセグメントをスキップする</string>
+  <string name="morphe_settings_assistant_offtopic_note">YouTube Musicアプリをカスタマイズまたは改造するための設定のみを検索します。「アップグレードボタンを非表示にする」や「歌詞を表示する」などを試してください。</string>
+  <string name="morphe_music_builtin_restricted_mode_title">制限付きモード</string>
+  <string name="morphe_music_builtin_restricted_mode_path">設定 &gt; 全般 &gt; 制限付きモード</string>
+  <string name="morphe_music_builtin_restricted_mode_does">成人向けと思われる曲や動画を非表示にします。</string>
+  <string name="morphe_music_builtin_captions_title">字幕</string>
+  <string name="morphe_music_builtin_captions_path">設定 &gt; 全般 &gt; 字幕</string>
+  <string name="morphe_music_builtin_captions_does">字幕の設定を行います。</string>
+  <string name="morphe_music_builtin_equalizer_title">イコライザー</string>
+  <string name="morphe_music_builtin_equalizer_path">設定 &gt; 再生 &gt; イコライザー</string>
+  <string name="morphe_music_builtin_equalizer_does">低音や高音など、サウンドを調整します。</string>
+  <string name="morphe_music_builtin_autoplay_title">自動再生</string>
+  <string name="morphe_music_builtin_autoplay_path">設定 &gt; 再生 &gt; 自動再生</string>
+  <string name="morphe_music_builtin_autoplay_does">キューが終了したときに、似た曲を追加します。</string>
+  <string name="morphe_music_builtin_external_devices_title">外部デバイスによる再生開始を許可する</string>
+  <string name="morphe_music_builtin_external_devices_path">設定 &gt; 再生 &gt; 外部デバイスによる再生開始を許可する</string>
+  <string name="morphe_music_builtin_external_devices_does">車のBluetoothやヘッドセットで音楽を開始できるようにします。</string>
+  <string name="morphe_music_builtin_double_tap_seek_title">ダブルタップでシーク</string>
+  <string name="morphe_music_builtin_double_tap_seek_path">設定 &gt; 再生 &gt; ダブルタップでシーク</string>
+  <string name="morphe_music_builtin_double_tap_seek_does">ダブルタップでスキップする秒数を設定します。</string>
+  <string name="morphe_music_builtin_audio_quality_mobile_title">モバイルネットワーク接続時のオーディオ画質</string>
+  <string name="morphe_music_builtin_audio_quality_mobile_path">設定 &gt; データ節約 &gt; モバイルネットワーク接続時のオーディオ画質</string>
+  <string name="morphe_music_builtin_audio_quality_mobile_does">モバイルデータ通信時のストリーミング画質を設定します。</string>
+  <string name="morphe_music_builtin_audio_quality_wifi_title">Wi-Fi接続時のオーディオ画質</string>
+  <string name="morphe_music_builtin_audio_quality_wifi_path">設定 &gt; データ節約 &gt; Wi-Fi接続時の音質</string>
+  <string name="morphe_music_builtin_audio_quality_wifi_does">Wi-Fi接続時のストリーミング品質を設定します。</string>
+  <string name="morphe_music_builtin_limit_mobile_data_title">モバイルデータ通信量を制限する</string>
+  <string name="morphe_music_builtin_limit_mobile_data_path">設定 &gt; データ節約 &gt; モバイルデータ通信量を制限する</string>
+  <string name="morphe_music_builtin_limit_mobile_data_does">Wi-Fi接続時のみHDビデオをストリーミングします。</string>
+  <string name="morphe_music_builtin_no_music_videos_title">ミュージックビデオを再生しない</string>
+  <string name="morphe_music_builtin_no_music_videos_path">設定 &gt; データ節約 &gt; ミュージックビデオを再生しない</string>
+  <string name="morphe_music_builtin_no_music_videos_does">ミュージックビデオの代わりに音声のみのバージョンを再生します。</string>
+  <string name="morphe_music_builtin_no_podcast_videos_title">ポッドキャストビデオを再生しない</string>
+  <string name="morphe_music_builtin_no_podcast_videos_path">設定 &gt; データの節約 &gt; ポッドキャスト動画を再生しない</string>
+  <string name="morphe_music_builtin_no_podcast_videos_does">ポッドキャストのエピソードを音声のみで再生します。</string>
+  <string name="morphe_music_builtin_device_files_title">デバイスファイルの表示</string>
+  <string name="morphe_music_builtin_device_files_path">設定 &gt; ダウンロード &amp; ストレージ &gt; デバイスファイルの表示</string>
+  <string name="morphe_music_builtin_device_files_does">電話に保存されているオーディオファイルを表示します。</string>
+  <string name="morphe_music_builtin_download_wifi_title">Wi-Fi 接続時のみダウンロード</string>
+  <string name="morphe_music_builtin_download_wifi_path">設定 &gt; ダウンロード &amp; ストレージ &gt; Wi-Fi 接続時のみダウンロード</string>
+  <string name="morphe_music_builtin_download_wifi_does">Wi-Fi 接続時のみダウンロードします。</string>
+  <string name="morphe_music_builtin_download_quality_title">ダウンロード品質</string>
+  <string name="morphe_music_builtin_download_quality_path">設定 &gt; ダウンロード &amp; ストレージ &gt; 音質 / 画質</string>
+  <string name="morphe_music_builtin_download_quality_does">ダウンロードの品質を設定します。</string>
+  <string name="morphe_music_builtin_smart_downloads_title">スマートダウンロード</string>
+  <string name="morphe_music_builtin_smart_downloads_path">設定 &gt; ダウンロード &amp; ストレージ &gt; スマートダウンロード</string>
+  <string name="morphe_music_builtin_smart_downloads_does">最近再生した曲を自動的にダウンロードします。</string>
+  <string name="morphe_music_builtin_notifications_title">通知</string>
+  <string name="morphe_music_builtin_notifications_path">設定 &gt; 通知</string>
+  <string name="morphe_music_builtin_notifications_does">YouTube Musicから送信される通知を選択します。</string>
+  <string name="morphe_music_builtin_history_title">視聴履歴と検索履歴</string>
+  <string name="morphe_music_builtin_history_path">設定 &gt; プライバシー &amp; データ &gt; 視聴履歴を一時停止 / 検索履歴を一時停止</string>
+  <string name="morphe_music_builtin_history_does">視聴履歴または検索履歴の一時停止を行います。</string>
 </resources>

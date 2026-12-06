@@ -16,6 +16,10 @@
         <string name="summary_key">"First 'item' text
 Second \"item\" text"</string>
 
+    Optional <setting key>_ai_hint strings are only read by the AI settings search and are never
+    shown in the app. Use them to describe what a setting does, or the problem it fixes, in
+    everyday words that are not already in the title or summary.
+
 -->
 <resources>
   <!-- misc.settings.settingsResourcePatch -->
@@ -23,6 +27,8 @@ Second \"item\" text"</string>
   <string name="morphe_settings_save">Zapisz</string>
   <string name="morphe_settings_reset">Zresetuj</string>
   <string name="morphe_settings_reset_color">Zresetuj kolor</string>
+  <string name="morphe_settings_move_up">Przenieś w górę</string>
+  <string name="morphe_settings_move_down">Przenieś w dół</string>
   <string name="morphe_settings_color_invalid">Nieprawidłowy kolor</string>
   <string name="morphe_settings_restart_title">Wymagane ponowne uruchomienie</string>
   <string name="morphe_settings_restart_dialog_message">Uruchom aplikację ponownie, aby zastosować zmiany</string>
@@ -37,6 +43,7 @@ Second \"item\" text"</string>
   <string name="morphe_settings_search_no_results_title">Brak wyników dla \"%s\"</string>
   <string name="morphe_settings_search_no_results_summary">Spróbuj innego słowa</string>
   <string name="morphe_settings_search_recent_searches">Ostatnie wyszukiwania</string>
+  <string name="morphe_settings_search_more_results">Więcej wyników</string>
   <string name="morphe_settings_search_remove_message">Usunąć z historii wyszukiwania?</string>
   <string name="morphe_settings_search_remove">Usuń z historii wyszukiwania</string>
   <string name="morphe_settings_search_clear_history">Wyczyść historię wyszukiwania</string>
@@ -80,6 +87,13 @@ Aby przetłumaczyć aplikację na nowe języki lub poprawić istniejące tłumac
   <string name="morphe_settings_export_file">Wyeksportuj do pliku</string>
   <string name="morphe_settings_export_file_success">Ustawienia wyeksportowane pomyślnie</string>
   <string name="morphe_settings_export_file_failed">Nie udało się wyeksportować ustawień</string>
+  <string name="morphe_settings_copy_too_large_title">Zbyt duże ustawienia do skopiowania</string>
+  <string name="morphe_settings_copy_too_large_message">"Twoje ustawienia są zbyt duże dla niektórych klawiatur i część z nich może zostać utracona podczas kopiowania.
+
+Wyeksportuj ustawienia do pliku, aby zapisać je wszystkie, lub skopiuj bez największych ustawień."</string>
+  <string name="morphe_settings_copy_without_large">Kopiuj bez największych</string>
+  <!-- %s is a comma separated list of the setting keys that were not copied -->
+  <string name="morphe_settings_copy_without_large_success">Skopiowano ustawienia z wyłączeniem: %s</string>
   <!-- Names which part of Morphe the About dialog is about, under the name "Morphe". The Morphe app says "Manager" in the same place -->
   <string name="morphe_settings_about_component">Modyfikacje</string>
   <string name="morphe_settings_about_version">Wersja</string>
@@ -284,4 +298,9 @@ Jeśli zależy Ci na stabilności, &lt;b&gt;odinstaluj&lt;/b&gt; obecną aplikac
   <string name="morphe_settings_delete">Usuń</string>
   <string name="morphe_settings_remove">Usuń</string>
   <string name="morphe_settings_update">Aktualizuj</string>
+  <!-- Settings assistant -->
+  <string name="morphe_settings_ai_search_delete_confirm">Usuń</string>
+  <string name="morphe_settings_ai_search_delete_keep">Zachowaj</string>
+  <string name="morphe_settings_assistant_model_download_confirm">Pobierz</string>
+  <string name="morphe_settings_assistant_model_download_failed">Pobieranie nie powiodło się. Sprawdź połączenie i spróbuj ponownie.</string>
 </resources>

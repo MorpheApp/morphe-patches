@@ -16,6 +16,10 @@
         <string name="summary_key">"First 'item' text
 Second \"item\" text"</string>
 
+    Optional <setting key>_ai_hint strings are only read by the AI settings search and are never
+    shown in the app. Use them to describe what a setting does, or the problem it fixes, in
+    everyday words that are not already in the title or summary.
+
 -->
 <resources>
   <!-- ad.hideAdsPatch -->
@@ -684,7 +688,8 @@ Dapat ibigay ang 'Caption cookies'"</string>
   <string name="morphe_community_captions_title">I-enable ang mga community caption</string>
   <string name="morphe_community_captions_summary">Ipadala ang kasalukuyang YouTube video ID sa NekoCap para maghanap ng mga pampublikong subtitle. Ang nilalaman ng subtitle ay kinukuha lamang kapag pumili ka ng track.</string>
   <string name="morphe_community_captions_provider">NekoCap</string>
-  <string name="morphe_community_captions_track">%1$s · %2$s\n%3$s · %4$d na likes</string>
+  <string name="morphe_community_captions_track">"%1$s · %2$s
+%3$s · %4$s na like"</string>
   <string name="morphe_community_captions_unknown_author">Hindi kilalang tagasalin</string>
   <string name="morphe_community_captions_verified">Beripikado</string>
   <string name="morphe_community_captions_unverified">Hindi beripikado</string>
@@ -864,31 +869,18 @@ Dapat may available na transcript. Ginagamit ng SRT at WebVTT ang available na t
   <string name="morphe_caption_language_order_empty">Ang YouTube ang pipili ng wika</string>
   <string name="morphe_caption_favorites_title">Mga paboritong wika</string>
   <string name="morphe_caption_favorites_empty">Walang mga paboritong wika</string>
-  <string name="morphe_caption_language_add">Magdagdag ng wika</string>
-  <string name="morphe_caption_language_up">Ilipat pataas</string>
-  <string name="morphe_caption_language_down">Ilipat pababa</string>
-  <string name="morphe_caption_language_remove">Alisin</string>
   <string name="morphe_caption_language_separator">", "</string>
   <string name="morphe_caption_translation_menu_title">Menu ng Auto-translate</string>
   <string name="morphe_caption_translation_menu_summary">Mga paborito, mga kamakailang wika, at mga karagdagang wika</string>
-  <string name="morphe_caption_translation_menu_options">Mga opsyon ng menu</string>
   <string name="morphe_caption_translation_menu_recent">Ipakita ang mga kamakailang wika</string>
   <string name="morphe_caption_translation_menu_additional">Ipakita ang higit pang mga wika</string>
-  <string name="morphe_caption_favorites_add">Idagdag sa paborito</string>
   <string name="morphe_caption_language_search">Maghanap ng mga wika</string>
   <string name="morphe_caption_language_app">Wika ng aplikasyon</string>
   <string name="morphe_caption_language_selected">Mga piniling wika</string>
   <string name="morphe_caption_language_no_matches">Walang tumutugmang wika</string>
-  <string name="morphe_caption_language_drag">I-drag para i-reorder ang %s</string>
-  <string name="morphe_caption_language_action">%1$s: %2$s</string>
   <string name="morphe_caption_language_priority_hint">Ginagamit ang iyong unang available na wika.</string>
   <string name="morphe_caption_language_available">Mga available na wika</string>
-  <string name="morphe_caption_language_limit">Hanggang %d na wika. Magtanggal ng isa para makapagdagdag ng iba.</string>
-  <string name="morphe_caption_language_modes">Mga mode ng wika</string>
-  <string name="morphe_caption_language_priority_row">Priyoridad %1$d, %2$s</string>
-  <string name="morphe_caption_language_unsaved_title">Mga hindi na-save na pagbabago</string>
-  <string name="morphe_caption_language_unsaved_message">Babalik nang hindi i-se-save ang iyong mga preference sa wika?</string>
-  <string name="morphe_caption_language_discard">I-discard ang mga pagbabago</string>
+  <string name="morphe_caption_language_limit">Hanggang %s na wika. Magtanggal ng isa para makapagdagdag ng iba pa.</string>
   <string name="morphe_caption_menu_favorites_summary">Mga paborito: %s</string>
   <string name="morphe_caption_menu_recent_enabled">Naka-on ang mga kamakailang wika</string>
   <string name="morphe_caption_menu_additional_enabled">Naka-on ang higit pang mga wika</string>
@@ -901,7 +893,6 @@ Dapat may available na transcript. Ginagamit ng SRT at WebVTT ang available na t
   <string name="morphe_secondary_caption_language_summary">Pagkatapos pumili ng wika, i-on ang Bilingual captions sa menu ng Captions ng player. Pinapanatili ng mga uploaded na track ang kanilang timing at style. Kung may external service na nagsasalin ng mga caption, ipapadala ng app ang text ng caption sa service na iyon.</string>
   <string name="morphe_stable_caption_blocks_title">Stable na mga caption block</string>
   <string name="morphe_stable_caption_blocks_summary">Ipakita ang mga automatic caption bilang mga kumpletong block</string>
-  <string name="morphe_caption_secondary_picker_hint">Pumili ng pangalawang wika ng subtitle. Habang nagpe-play, buksan ang menu ng Captions ng player at i-on ang Bilingual captions.</string>
   <string name="morphe_caption_secondary_status_preparing">Inihahanda ang pangalawang mga caption…</string>
   <string name="morphe_caption_secondary_status_unavailable">Hindi available ang pangalawang mga caption</string>
   <string name="morphe_caption_secondary_status_retry">Pansamantalang hindi available ang translation ng pangalawang caption</string>
@@ -1096,6 +1087,8 @@ Automotive layout
   <string name="morphe_enhanced_ambient_mode_smoothing_summary">Gaano katagal bago sumunod ang ilaw sa video. Sa 0, sinusunod nito nang maigi ang video</string>
   <string name="morphe_enhanced_ambient_mode_strength_title">Lakas ng liwanag</string>
   <string name="morphe_enhanced_ambient_mode_strength_summary">Kung gaano kalakas ang liwanag sa pahina ng relo at sa mga itim na bar</string>
+  <string name="morphe_shorts_ambient_mode_title">Ambient mode ng Shorts</string>
+  <string name="morphe_shorts_ambient_mode_summary">Pinupunan ang mga madidilim na bahagi sa paligid ng Shorts ng malambot na liwanag sa mga kulay ng video</string>
   <!-- layout.hide.autoplaypreview.hideAutoplayPreviewPatch -->
   <string name="morphe_hide_autoplay_preview_title">Itago ang autoplay preview</string>
   <string name="morphe_hide_autoplay_preview_summary">Tinatakpan ang preview ng susunod na video sa fullscreen bago magsimula ang autoplay</string>
@@ -1129,6 +1122,7 @@ Mga Setting → Playback (o Autoplay) → Autoplay ng susunod na video."</string
   <string name="morphe_hide_channel_watermark_title">Itago ang watermark sa channel</string>
   <string name="morphe_hide_chapters_button_title">Itago ang button na Chapters</string>
   <string name="morphe_hide_community_posts_title">Itago ang mga post ng komunidad</string>
+  <string name="morphe_hide_community_posts_screen_summary">Piliin kung saan itatago ang mga community post</string>
   <string name="morphe_hide_compact_banner_title">Itago ang mga compact banner</string>
   <string name="morphe_hide_compact_banner_summary">Itinatago ang mga compact banner at espasyo sa pagitan ng ilang component</string>
   <string name="morphe_hide_crowdfunding_box_title">Itago ang kahon ng crowdfunding</string>
@@ -1955,13 +1949,13 @@ Ang listahan ay idinada-download mula sa GitHub at ang mga video ay sinasala sa 
   <string name="morphe_ghost_play_channels_loading_details">Naglo-load ng mga kamakailang video…</string>
   <string name="morphe_ghost_play_channels_no_recent_videos">Walang nahanap na mga kamakailang video (i-tap para subukan muli)</string>
   <string name="morphe_ghost_play_channels_recent_videos">Mga kamakailang video</string>
-  <string name="morphe_ghost_play_channels_search_count">%d na channel ang nahanap — i-tap ang Add para i-enable ang auto-ghost</string>
+  <string name="morphe_ghost_play_channels_search_count">%s na channel ang nahanap — i-tap ang Idagdag para i-enable ang auto-ghost</string>
   <string name="morphe_ghost_play_channels_search_error">Bigo ang paghahanap. Suriin ang iyong koneksyon at subukan muli.</string>
   <string name="morphe_ghost_play_channels_search_guide">Maglagay ng pangalan ng channel, @handle, o YouTube channel URL at i-tap ang Search</string>
   <string name="morphe_ghost_play_channels_search_hint">Pangalan ng channel, @handle, o URL…</string>
   <string name="morphe_ghost_play_channels_search_no_results">Walang nahanap na mga channel para sa query na iyon</string>
   <string name="morphe_ghost_play_channels_searching">Naghahanap ng mga YouTube channel…</string>
-  <string name="morphe_ghost_play_channels_tab_saved">Idinagdag (%d)</string>
+  <string name="morphe_ghost_play_channels_tab_saved">Idinagdag (%s)</string>
   <string name="morphe_ghost_play_channels_tab_search">Maghanap &amp; Magdagdag</string>
   <string name="morphe_ghost_play_enabled_title">Paganahin ang Ghost mode</string>
   <string name="morphe_ghost_play_enabled_summary">Nagbibigay-daan sa panonood ng mga napiling video, Shorts, paghahanap, channel, o buong session nang hindi naaapektuhan ang kasaysayan ng panonood o mga rekomendasyon</string>
@@ -1986,7 +1980,7 @@ Ang listahan ay idinada-download mula sa GitHub at ang mga video ay sinasala sa 
   <string name="morphe_ghost_play_history_item_removed_toast">Inalis mula sa lokal na kasaysayan ng Ghost</string>
   <string name="morphe_ghost_play_history_limit_title">Limitasyon ng Local Ghost history</string>
   <string name="morphe_ghost_play_history_limit_summary">Maximum na mga video na itatabi sa device (awtomatikong tinatanggal ang mga pinakalumang entry)</string>
-  <string name="morphe_ghost_play_history_limit_summary_active">%1$s · %2$d na video ang na-save (%3$s)</string>
+  <string name="morphe_ghost_play_history_limit_summary_active">%1$s · %2$s na video ang na-save (%3$s)</string>
   <string name="morphe_ghost_play_history_limit_summary_empty">%1$s · Walang na-save na mga video</string>
   <string name="morphe_ghost_play_history_limit_100">100 na video</string>
   <string name="morphe_ghost_play_history_limit_500">500 na video</string>
@@ -1994,27 +1988,27 @@ Ang listahan ay idinada-download mula sa GitHub at ang mga video ay sinasala sa 
   <string name="morphe_ghost_play_history_limit_unlimited">Walang limitasyon</string>
   <string name="morphe_ghost_play_history_no_match">Walang tumutugmang mga video sa lokal na kasaysayan ng Ghost</string>
   <string name="morphe_ghost_play_history_search_hint">I-filter ayon sa pamagat ng video o channel…</string>
-  <string name="morphe_ghost_play_history_subtitle_size">%d na mga video (%s) · i-tap para ipagpatuloy sa Ghost mode, i-hold para alisin</string>
+  <string name="morphe_ghost_play_history_subtitle_size">%s na video (%s) · i-tap para ituloy sa Ghost mode, i-hold para tanggalin</string>
   <string name="morphe_ghost_play_local_history_title">Panatilihin ang lokal na Ghost history</string>
   <string name="morphe_ghost_play_local_history_summary">Naaalala ang mga video sa Ghost mode at mga playback position sa device na ito lamang (hindi kailanman ipinapadala sa YouTube)</string>
   <string name="morphe_ghost_play_manage_channels_title">Auto-ghost ng mga channel</string>
   <string name="morphe_ghost_play_manage_channels_summary">Mag-search, magdagdag, mag-inspect, at mamahala ng mga channel na laging nagpe-play sa Ghost mode</string>
-  <string name="morphe_ghost_play_manage_channels_summary_count">%d na channel ang naka-configure — i-tap para mag-search, mag-inspect, o magtanggal</string>
+  <string name="morphe_ghost_play_manage_channels_summary_count">%s na channel ang naka-configure — i-tap para maghanap, suriin, o tanggalin</string>
   <string name="morphe_ghost_play_mode_active_title">Aktibo ang Ghost mode</string>
   <string name="morphe_ghost_play_mode_active_summary">Kapag NAKA-ON, ang bawat video na bubuksan mo nang normal mula sa mga feed, mga kaugnay na video, o paghahanap ay magpe-play sa Ghost mode nang hindi ginagamit ang three-dot menu, at ang mga paghahanap ay hindi ise-save sa search history</string>
   <string name="morphe_ghost_play_persist_mode_title">Tandaan ang Ghost mode sa mga restart</string>
   <string name="morphe_ghost_play_persist_mode_summary">Pinapanatiling NAKA-ON ang Ghost mode kahit pagkatapos isara at muling buksan ang YouTube</string>
   <string name="morphe_ghost_play_player_button_title">Ipakita ang button ng Ghost mode</string>
   <string name="morphe_ghost_play_player_button_summary">Nagpapakita ng toggle button para sa Ghost mode sa video player (i-long press para sa mabilis na mga control)</string>
-  <string name="morphe_ghost_play_quick_channel_count">%d na channel ang na-configure</string>
-  <string name="morphe_ghost_play_quick_channel_manage_btn">Listahan (%d)</string>
+  <string name="morphe_ghost_play_quick_channel_count">%s na channel ang naka-configure</string>
+  <string name="morphe_ghost_play_quick_channel_manage_btn">Listahan (%s)</string>
   <string name="morphe_ghost_play_quick_channel_state_off">Auto-ghost NAKAPATAY para sa channel na ito</string>
   <string name="morphe_ghost_play_quick_channel_state_on">Auto-ghost NAKABUKAS para sa channel na ito</string>
   <string name="morphe_ghost_play_quick_power_hint">I-tap para i-toggle ang Ghost mode</string>
   <string name="morphe_ghost_play_quick_timer_title">Timed Ghost mode</string>
   <string name="morphe_ghost_play_quick_timer_cancel_keep_on">I-clear ang timer (panatilihing NAKABUKAS)</string>
   <string name="morphe_ghost_play_quick_timer_change">Baguhin ang oras</string>
-  <string name="morphe_ghost_play_quick_timer_running">Aktibo ang Timer · %d min na lang</string>
+  <string name="morphe_ghost_play_quick_timer_running">Aktibo ang Timer · %s min na lang</string>
   <string name="morphe_ghost_play_quick_timer_running_sub">Awtomatikong babalik sa normal na mode kapag tapos na</string>
   <string name="morphe_ghost_play_quick_timer_sub">I-tap para pumili ng tagal</string>
   <string name="morphe_ghost_play_session_off_toast">Naka-OFF ang Ghost mode — balik sa normal na playback</string>
@@ -2024,16 +2018,16 @@ Ang listahan ay idinada-download mula sa GitHub at ang mga video ay sinasala sa 
   <string name="morphe_ghost_play_timer_cancelled_keep_on_toast">Binura ang Timer — mananatiling NAKA-ON ang Ghost mode</string>
   <string name="morphe_ghost_play_timer_custom_hint">Custom na minuto (1–720)…</string>
   <string name="morphe_ghost_play_timer_invalid_toast">Maglagay ng tagal sa pagitan ng 1 at 720 minuto</string>
-  <string name="morphe_ghost_play_timer_set_toast">Aktibo ang Ghost mode sa loob ng %d minuto</string>
+  <string name="morphe_ghost_play_timer_set_toast">Aktibo ang Ghost mode sa loob ng %s minuto</string>
   <string name="morphe_ghost_play_toolbar_button_title">Ipakita ang Ghost mode toggle sa top bar</string>
   <string name="morphe_ghost_play_toolbar_button_summary">Naglalagay ng compact Ghost mode toggle sa tabi ng mga icon sa top-bar (i-tap para magpalit, i-long press para sa quick controls)</string>
-  <string name="morphe_ghost_play_toolbar_timed_badge">%dm</string>
+  <string name="morphe_ghost_play_toolbar_timed_badge">%sm</string>
   <string name="morphe_ghost_play_video_active_toast">Aktibo ang Ghost mode — protektado ang watch history at mga rekomendasyon</string>
   <string name="morphe_ghost_play_video_off_toast">Naka-OFF ang Ghost mode para sa video na ito</string>
   <string name="morphe_ghost_play_view_history_title">Buksan ang lokal na Ghost history</string>
   <string name="morphe_ghost_play_view_history_summary">Tingnan, maghanap, magpatuloy sa Ghost mode, o linisin ang iyong on-device history</string>
   <string name="morphe_ghost_play_view_history_summary_empty">Wala pang naire-record na video (naka-store lamang sa device na ito)</string>
-  <string name="morphe_ghost_play_view_history_summary_count">%1$d na video ang naka-store sa device (%2$s) — i-tap para tingnan o ipagpatuloy</string>
+  <string name="morphe_ghost_play_view_history_summary_count">%1$s na video ang naka-store sa device (%2$s) — i-tap para tingnan o ituloy</string>
   <!-- misc.settings.settingsPatch -->
   <string name="morphe_native_snackbar_title">Ipakita ang mga mensahe sa YouTube snackbar</string>
   <string name="morphe_native_snackbar_summary">Ang mga mensahe ng Morphe, tulad ng kumpirmasyon ng button ng manlalaro, ay ipinapakita sa YouTube snackbar imbes na popup</string>
@@ -2451,4 +2445,8 @@ I-tap dito upang buksan ang OpenRouter.ai"</string>
   <string name="morphe_export_transcript_saved">Na-save na ang transcript</string>
   <string name="morphe_export_transcript_error">Hindi ma-save ang transcript</string>
   <string name="morphe_captions_about_community_ass_summary">Ang mga community track ng ASS/SSA ay gumagamit ng libass para sa mga authored style at animation. Ang layout ng mga ito ay sumusunod sa script sa halip na sa mga normal na appearance control. Maaaring mabago ang resulta kung may mga kulang na font. Kung hindi ma-load ang mga native library, gaya ng sa ilang root install, hindi nakalista ang mga track na ito.</string>
+  <!-- misc.assistant.settingsAssistantPatch -->
+  <string name="morphe_youtube_builtin_appearance_title">Hitsura</string>
+  <string name="morphe_youtube_builtin_captions_title">Mga caption</string>
+  <string name="morphe_youtube_builtin_app_language_title">Wika ng aplikasyon</string>
 </resources>

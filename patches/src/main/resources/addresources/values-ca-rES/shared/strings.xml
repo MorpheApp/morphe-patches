@@ -16,6 +16,10 @@
         <string name="summary_key">"First 'item' text
 Second \"item\" text"</string>
 
+    Optional <setting key>_ai_hint strings are only read by the AI settings search and are never
+    shown in the app. Use them to describe what a setting does, or the problem it fixes, in
+    everyday words that are not already in the title or summary.
+
 -->
 <resources>
   <!-- misc.settings.settingsResourcePatch -->
@@ -23,6 +27,8 @@ Second \"item\" text"</string>
   <string name="morphe_settings_save">Desar</string>
   <string name="morphe_settings_reset">Restaurar</string>
   <string name="morphe_settings_reset_color">Restaurar color</string>
+  <string name="morphe_settings_move_up">Moure amunt</string>
+  <string name="morphe_settings_move_down">Moure avall</string>
   <string name="morphe_settings_color_invalid">Color invàlid</string>
   <string name="morphe_settings_restart_title">Cal reiniciar</string>
   <string name="morphe_settings_restart_dialog_message">Reinicia l\'aplicació perquè aquest canvi tingui efecte</string>
@@ -37,6 +43,7 @@ Second \"item\" text"</string>
   <string name="morphe_settings_search_no_results_title">No s\'han trobat resultats per a \'%s\'</string>
   <string name="morphe_settings_search_no_results_summary">Prova una altra paraula clau</string>
   <string name="morphe_settings_search_recent_searches">Cerques recents</string>
+  <string name="morphe_settings_search_more_results">Més resultats</string>
   <string name="morphe_settings_search_remove_message">Vols eliminar-ho de l\'historial de cerques?</string>
   <string name="morphe_settings_search_remove">Elimina de l\'historial de cerca</string>
   <string name="morphe_settings_search_clear_history">Netejar l\'historial de cerques</string>
@@ -68,6 +75,7 @@ Second \"item\" text"</string>
   <string name="morphe_show_menu_icons_title">Mostrar les icones d\'ajusts de Morphe</string>
   <string name="morphe_settings_menu_copy_path">Copiat: %s</string>
   <string name="morphe_language_title">Idioma de Morphe</string>
+  <string name="morphe_language_ai_hint">Utilitza l\'aplicació en un idioma diferent del telèfon</string>
   <string name="morphe_language_user_dialog_message">"És possible que faltin traduccions o que estiguin incompletes per a alguns idiomes.
 
 Per traduir nous idiomes o millorar les traduccions existents, visita morphe.software/translate"</string>
@@ -80,6 +88,13 @@ Per traduir nous idiomes o millorar les traduccions existents, visita morphe.sof
   <string name="morphe_settings_export_file">Exportar a un fitxer</string>
   <string name="morphe_settings_export_file_success">Configuració exportada correctament</string>
   <string name="morphe_settings_export_file_failed">Error en exportar la configuració</string>
+  <string name="morphe_settings_copy_too_large_title">La configuració és massa gran per copiar</string>
+  <string name="morphe_settings_copy_too_large_message">"La vostra configuració és massa gran perquè alguns teclats la puguin copiar i part d'ella es pot perdre.
+
+Exporteu la configuració a un fitxer per desar-ho tot, o copieu-la sense els elements més grans."</string>
+  <string name="morphe_settings_copy_without_large">Copiar sense els més grans</string>
+  <!-- %s is a comma separated list of the setting keys that were not copied -->
+  <string name="morphe_settings_copy_without_large_success">Configuració copiada, excloent: %s</string>
   <!-- Names which part of Morphe the About dialog is about, under the name "Morphe". The Morphe app says "Manager" in the same place -->
   <string name="morphe_settings_about_component">Patxes</string>
   <string name="morphe_settings_about_version">Versió</string>
@@ -190,6 +205,7 @@ Sembla que el comportament de l'aplicació no estigui controlat per un indicador
 El comportament ha desaparegut abans a la cerca, per la qual cosa és possible que hi hagi més d'un indicador implicat o que una de les respostes fos incorrecta"</string>
   <!-- Could be its own resource file, but for simplicity it's shared among all apps. -->
   <!-- misc.gms.gmsCoreSupportResourcePatch -->
+  <string name="microg_settings_ai_hint">Gestiona l\'inici de sessió del compte de Google, GmsCore i la configuració de les notificacions push en segon pla</string>
   <string name="microg_settings_summary">Obre els ajusts de MicroG</string>
   <!-- Translations of this should not be longer than the original English text, otherwise the text can be clipped and not entirely shown. -->
   <string name="gms_core_toast_not_installed_message">MicroG no està instal·lat. Instal·la\'l</string>
@@ -284,4 +300,42 @@ Si vols l'experiència amb menys problemes, &lt;b&gt;desinstal·la&lt;/b&gt; aqu
   <string name="morphe_settings_delete">Eliminar</string>
   <string name="morphe_settings_remove">Eliminar</string>
   <string name="morphe_settings_update">Actualitzar</string>
+  <!-- Settings assistant -->
+  <string name="morphe_settings_assistant_title">Descriu el que vols</string>
+  <string name="morphe_settings_assistant_summary_gemini">Gemini troba la configuració adequada per a tu</string>
+  <string name="morphe_settings_assistant_summary_search">Troba la configuració adequada descrivint-la</string>
+  <string name="morphe_settings_assistant_summary_local">La cerca amb IA del teu telèfon troba la configuració segons el que vols dir</string>
+  <string name="morphe_settings_assistant_suggestions">Suggeriments de la IA</string>
+  <string name="morphe_settings_assistant_best_matches">Millors coincidències</string>
+  <string name="morphe_settings_ai_search_title">Cerca amb IA</string>
+  <string name="morphe_settings_ai_search_summary">Troba la configuració descrivint el que vols</string>
+  <string name="morphe_settings_ai_search_summary_unavailable">La cerca per IA està disponible en els telèfons més recents</string>
+  <string name="morphe_settings_ai_search_delete_title">Esborrar la descàrrega de la cerca per IA?</string>
+  <string name="morphe_settings_ai_search_delete_message">Allibera %s. Si tornes a activar la cerca per IA, es tornarà a descarregar via Wi-Fi.</string>
+  <string name="morphe_settings_ai_search_delete_confirm">Eliminar</string>
+  <string name="morphe_settings_ai_search_delete_keep">Conservar</string>
+  <string name="morphe_settings_assistant_downloading">Preparant Gemini… %d%%</string>
+  <string name="morphe_settings_assistant_downloading_starting">Preparant Gemini…</string>
+  <string name="morphe_settings_assistant_looking">Buscant a %1$s…</string>
+  <string name="morphe_settings_assistant_unavailable">Les respostes intel·ligents requereixen un telèfon amb Gemini Nano. S\'utilitzarà la cerca en el seu lloc</string>
+  <string name="morphe_settings_assistant_unavailable_download">Aquest telèfon no té Gemini Nano. Descarrega la cerca per IA per trobar ajustos segons el que vols dir, o continua utilitzant la cerca per paraules</string>
+  <string name="morphe_settings_assistant_model_failed">La cerca per IA no s\'ha pogut iniciar en aquest telèfon. S\'utilitzarà la cerca per paraules en el seu lloc</string>
+  <string name="morphe_settings_assistant_model_download">Descarrega la cerca per IA</string>
+  <string name="morphe_settings_assistant_model_download_title">Vols descarregar la cerca per IA?</string>
+  <string name="morphe_settings_assistant_model_download_message">La cerca per IA troba els ajusts segons el que vols dir, no només per les paraules que escrius. Descarrega %s una vegada i s\'executa al teu telèfon, de manera que el que escrius mai surt d\'ell.</string>
+  <string name="morphe_settings_assistant_model_download_confirm">Descàrrega</string>
+  <string name="morphe_settings_assistant_model_cancel">Cancel·la la descàrrega</string>
+  <string name="morphe_settings_assistant_model_downloading">Descarregant la cerca per IA… %d%%</string>
+  <string name="morphe_settings_assistant_model_verifying">Comprobant la descàrrega…</string>
+  <string name="morphe_settings_assistant_model_loading">Iniciant la cerca per IA…</string>
+  <string name="morphe_settings_assistant_model_indexing">Preparant la cerca per IA… %d%%</string>
+  <string name="morphe_settings_assistant_model_download_failed">La descàrrega ha fallat. Comprova la connexió i torna-ho a provar.</string>
+  <string name="morphe_settings_assistant_model_no_space">Espai d\'emmagatzematge insuficient. La descàrrega necessita %s lliures.</string>
+  <string name="morphe_settings_assistant_no_match">Morphe encara no pot fer això</string>
+  <string name="morphe_settings_assistant_reason_match">Coincideix amb \"%s\"</string>
+  <string name="morphe_settings_assistant_linked_reason">Mencionat per %1$s més amunt</string>
+  <string name="morphe_settings_assistant_more">Altres configuracions que podrien ajudar</string>
+  <string name="morphe_settings_assistant_builtin_header">En les pròpies configuracions de %1$s</string>
+  <string name="morphe_settings_assistant_builtin_help">Toca per obrir els ajusts de %1$s i després segueix la ruta.</string>
+  <string name="morphe_settings_assistant_builtin_open_cd">%1$s, obre els ajusts de %2$s</string>
 </resources>

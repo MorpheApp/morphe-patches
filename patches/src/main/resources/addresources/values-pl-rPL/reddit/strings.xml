@@ -16,6 +16,10 @@
         <string name="summary_key">"First 'item' text
 Second \"item\" text"</string>
 
+    Optional <setting key>_ai_hint strings are only read by the AI settings search and are never
+    shown in the app. Use them to describe what a setting does, or the problem it fixes, in
+    everyday words that are not already in the title or summary.
+
 -->
 <resources>
   <!-- ad.hideAdsPatch -->
@@ -58,6 +62,10 @@ Second \"item\" text"</string>
   <string name="morphe_feed_auto_scroll_speed_entry_very_fast">Bardzo szybko</string>
   <string name="morphe_feed_auto_scroll_start">Rozpocznij automatyczne przewijanie</string>
   <string name="morphe_feed_auto_scroll_stop">Zatrzymaj automatyczne przewijanie</string>
+  <!-- layout.snapscroll.snapFeedScrollPatch -->
+  <string name="morphe_snap_feed_scroll_title">Przyciąganie przy przewijaniu kanału</string>
+  <string name="morphe_snap_feed_scroll_summary_on">Każde szybkie przesunięcie ustawia górę następnego lub poprzedniego posta. Powolne przeciąganie przewija jak zwykle</string>
+  <string name="morphe_snap_feed_scroll_summary_off">Szybkie przesunięcia przewijają kanał swobodnie</string>
   <!-- layout.avatars.highQualityAvatarsPatch -->
   <string name="morphe_high_quality_avatars_title">Awatary w wysokiej jakości</string>
   <string name="morphe_high_quality_avatars_summary">Wyświetla awatary użytkowników w pełnej rozdzielczości</string>
@@ -66,7 +74,7 @@ Second \"item\" text"</string>
   <string name="morphe_disable_refresh_on_back_summary">Przycisk wstecz na kanale głównym nie przewija już na górę i nie odświeża. Naciśnij wstecz dwukrotnie, aby zamknąć aplikację</string>
   <!-- layout.exithint.hideExitHintPatch -->
   <string name="morphe_hide_exit_hint_title">Ukryj podpowiedź wyjścia</string>
-  <string name="morphe_hide_exit_hint_summary">Przycisk wstecz na kanale głównym nie wyświetla już podpowiedzi \"przesuń ponownie, aby wyjść\". Naciśnij wstecz dwukrotnie, aby zamknąć aplikację</string>
+  <string name="morphe_hide_exit_hint_summary">Przycisk wstecz w kanale głównym nie wyświetla już podpowiedzi \"przesuń ponownie, aby wyjść\". Naciśnij wstecz dwukrotnie, aby zamknąć aplikację</string>
   <!-- layout.bottombar.disableBottomBarAutoHidePatch -->
   <string name="morphe_disable_bottom_bar_auto_hide_title">Utrzymuj widoczność paska podczas przewijania</string>
   <string name="morphe_disable_bottom_bar_auto_hide_summary">Utrzymuje widoczność dolnego paska nawigacji podczas przewijania</string>
@@ -165,6 +173,8 @@ Second \"item\" text"</string>
   <string name="morphe_glass_navigation_bar_color_entry_auto">Automatyczny</string>
   <string name="morphe_glass_navigation_bar_color_entry_light">Jasny</string>
   <string name="morphe_glass_navigation_bar_color_entry_dark">Ciemny</string>
+  <string name="morphe_glass_navigation_bar_grain_title">Ziarnistość</string>
+  <string name="morphe_glass_navigation_bar_grain_summary">Drobna ziarnistość na szkle, jak matowy akryl. Ukrywa też pasmowanie kolorów przy mocnym rozmyciu</string>
   <string name="morphe_glass_navigation_bar_height_title">Wysokość</string>
   <string name="morphe_glass_navigation_bar_height_summary">Wysokość paska na telefonach</string>
   <string name="morphe_glass_navigation_bar_label_beside_icon_title">Etykieta obok ikony</string>
@@ -184,6 +194,10 @@ Second \"item\" text"</string>
   <string name="morphe_glass_navigation_bar_preset_entry_material">Material 3</string>
   <string name="morphe_glass_navigation_bar_preset_entry_one_ui">One UI</string>
   <string name="morphe_glass_navigation_bar_preset_entry_color_os">ColorOS</string>
+  <string name="morphe_glass_navigation_bar_readability_title">Czytelność</string>
+  <string name="morphe_glass_navigation_bar_readability_summary">Rozjaśnia stronę pod jasnym matowym szkłem i przyciemnia ją pod ciemnym szkłem, dzięki czemu ikony i etykiety pozostają czytelne</string>
+  <string name="morphe_glass_navigation_bar_refraction_title">Refrakcja</string>
+  <string name="morphe_glass_navigation_bar_refraction_summary">Matowe szkło załamuje obraz strony za swoimi krawędziami jak soczewka</string>
   <string name="morphe_glass_navigation_bar_round_ends_title">Zaokrąglone końce</string>
   <string name="morphe_glass_navigation_bar_round_ends_summary_on">Końce są w pełni zaokrąglone</string>
   <string name="morphe_glass_navigation_bar_round_ends_summary_off">Końce mają zaokrąglone rogi</string>
@@ -191,9 +205,14 @@ Second \"item\" text"</string>
   <string name="morphe_glass_navigation_bar_search_button_summary_on">Przycisk wyszukiwania jest okrągły i znajduje się obok paska nawigacji lub pod paskiem bocznym na tabletach. Aby umieścić go wewnątrz paska, dodaj \"Szukaj\" w \"Edytuj pasek nawigacji\"</string>
   <string name="morphe_glass_navigation_bar_search_button_summary_off">Szukaj znajduje się u góry strony głównej</string>
   <string name="morphe_glass_navigation_bar_search_button_label">Szukaj</string>
+  <string name="morphe_glass_navigation_bar_shine_title">Połysk</string>
+  <string name="morphe_glass_navigation_bar_shine_summary">Światło odbijające się na krawędzi szkła, jaśniejsze w rogach, z delikatną poświatą wzdłuż górnej krawędzi</string>
   <string name="morphe_glass_navigation_bar_show_labels_title">Pokaż etykiety</string>
   <string name="morphe_glass_navigation_bar_show_labels_summary_on">Przyciski wyświetlają swoje etykiety</string>
   <string name="morphe_glass_navigation_bar_show_labels_summary_off">Przyciski wyświetlają tylko ikony</string>
+  <string name="morphe_glass_navigation_bar_sliding_selection_title">Przesuwane zaznaczenie</string>
+  <string name="morphe_glass_navigation_bar_sliding_selection_summary_on">Podświetlenie płynnie przesuwa się do wybranego przycisku</string>
+  <string name="morphe_glass_navigation_bar_sliding_selection_summary_off">Podświetlenie przenosi się na wybrany przycisk bez przesuwania</string>
   <string name="morphe_glass_navigation_bar_strength_title">Kontrast</string>
   <string name="morphe_glass_navigation_bar_strength_entry_clear">Przejrzyste</string>
   <string name="morphe_glass_navigation_bar_strength_entry_balanced">Zrównoważone</string>
@@ -280,6 +299,8 @@ Second \"item\" text"</string>
   <string name="morphe_navigation_bar_shortcut_morphe_editor">Ustawienia Morphe</string>
   <string name="morphe_navigation_bar_shortcut_popular">Popularne</string>
   <string name="morphe_navigation_bar_shortcut_popular_editor">r/popular</string>
+  <string name="morphe_navigation_bar_shortcut_saved">Zapisane</string>
+  <string name="morphe_navigation_bar_shortcut_saved_editor">Zapisane posty</string>
   <string name="morphe_navigation_bar_shortcut_settings">Ustawienia</string>
   <string name="morphe_navigation_bar_shortcut_settings_editor">Ustawienia Reddita</string>
   <string name="morphe_navigation_bar_tab_answers">Odpowiedzi</string>
@@ -294,7 +315,7 @@ Second \"item\" text"</string>
   <string name="morphe_navigation_bar_tabs_title">Edytuj pasek nawigacji</string>
   <string name="morphe_navigation_bar_tabs_dialog_summary_profile">Przeciągnij, aby zmienić kolejność. Zakładki \"Strona główna\" nie można usunąć. Usunięcie zakładki \"Ty\" wyświetli ją jako ikonę na górnym pasku. Zmiany zostaną zastosowane po ponownym uruchomieniu aplikacji Reddit.</string>
   <string name="morphe_navigation_bar_tabs_dialog_summary">Przeciągnij, aby zmienić kolejność. Zakładek \"Strona główna\" i \"Ty\" nie można usunąć. Zmiany zostaną zastosowane po ponownym uruchomieniu aplikacji Reddit.</string>
-  <string name="morphe_navigation_bar_tabs_full">Pasek mieści do %d przycisków. Usuń jeden, aby dodać kolejny.</string>
+  <string name="morphe_navigation_bar_tabs_full">Pasek mieści do %s przycisków. Usuń jeden, aby dodać kolejny.</string>
   <string name="morphe_navigation_bar_tabs_removed">Usunięte</string>
   <string name="morphe_subreddit_create_button_title">Przycisk \"Utwórz\" w społecznościach</string>
   <string name="morphe_subreddit_create_button_summary">Wyświetla przycisk \"Utwórz post\" w społecznościach, gdy opcja Utwórz jest usunięta z paska nawigacji</string>
@@ -416,6 +437,8 @@ Second \"item\" text"</string>
   <!-- layout.statusbar.seeThroughStatusBarPatch -->
   <string name="morphe_see_through_status_bar_title">Przezroczysty pasek stanu</string>
   <string name="morphe_see_through_status_bar_summary">Kanał główny przewija się pod paskiem stanu i płynnie w nim zanika. Tylko w układzie telefonu</string>
+  <string name="morphe_see_through_status_bar_fade_title">Przyciemnienie paska stanu</string>
+  <string name="morphe_see_through_status_bar_fade_summary">Przyciemnia górę kanału pod paskiem stanu, aby zegar i ikony pozostały czytelne. Wyłącz, aby uzyskać całkowicie przezroczysty pasek stanu</string>
   <!-- layout.subredditdialog.removeSubRedditDialogPatch -->
   <string name="morphe_remove_mature_post_dialog_title">Usuń okno dialogowe postów dla dorosłych</string>
   <string name="morphe_remove_mature_post_dialog_summary">Automatycznie akceptuje ostrzeżenie o treściach dla dorosłych przy otwieraniu postów 18+. Wymaga włączenia treści dla dorosłych w ustawieniach Reddita</string>
@@ -638,4 +661,7 @@ Aby korzystać ze starszej wersji, musisz &lt;b&gt;odinstalować&lt;/b&gt; aplik
   <string name="morphe_share_post_content_preparing">Przygotowywanie do udostępnienia…</string>
   <!-- Shared Reddit strings -->
   <string name="morphe_filters_saved">Odśwież kanał, aby zastosować zmiany</string>
+  <!-- misc.assistant.settingsAssistantPatch -->
+  <string name="morphe_reddit_builtin_thumbnails_title">Miniaturki</string>
+  <string name="morphe_reddit_builtin_notifications_title">Powiadomienia</string>
 </resources>

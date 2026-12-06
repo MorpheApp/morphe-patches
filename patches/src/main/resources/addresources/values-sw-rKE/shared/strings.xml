@@ -16,6 +16,10 @@
         <string name="summary_key">"First 'item' text
 Second \"item\" text"</string>
 
+    Optional <setting key>_ai_hint strings are only read by the AI settings search and are never
+    shown in the app. Use them to describe what a setting does, or the problem it fixes, in
+    everyday words that are not already in the title or summary.
+
 -->
 <resources>
   <!-- misc.settings.settingsResourcePatch -->
@@ -37,6 +41,7 @@ Second \"item\" text"</string>
   <string name="morphe_settings_search_no_results_title">Hakuna matokeo yaliyopatikana kwa \'%s\'</string>
   <string name="morphe_settings_search_no_results_summary">Jaribu neno lingine la utafutaji</string>
   <string name="morphe_settings_search_recent_searches">Utafutaji wa hivi karibuni</string>
+  <string name="morphe_settings_search_more_results">Matokeo zaidi</string>
   <string name="morphe_settings_search_remove_message">Ondoa kwenye historia ya utafutaji?</string>
   <string name="morphe_settings_search_remove">Ondoa kwenye historia ya utafutaji</string>
   <string name="morphe_settings_search_clear_history">Futa historia ya utafutaji</string>
@@ -80,6 +85,13 @@ Ili kutafsiri lugha mpya au kuboresha tafsiri zilizopo, tembelea morphe.software
   <string name="morphe_settings_export_file">Export kwenda kwenye faili</string>
   <string name="morphe_settings_export_file_success">Mipangilio imetolewa kwa mafanikio</string>
   <string name="morphe_settings_export_file_failed">Imeshindwa kutoa mipangilio</string>
+  <string name="morphe_settings_copy_too_large_title">Mipangilio ni mikubwa mno kunakiliwa</string>
+  <string name="morphe_settings_copy_too_large_message">"Mipangilio yako ni mikubwa mno kwa baadhi ya kibodi kunakili, na sehemu ya mipangilio inaweza kupotea.
+
+Hamisha mipangilio kwenye faili ili kuhifadhi yote, au nakili bila mipangilio mikubwa zaidi."</string>
+  <string name="morphe_settings_copy_without_large">Nakili bila kubwa zaidi</string>
+  <!-- %s is a comma separated list of the setting keys that were not copied -->
+  <string name="morphe_settings_copy_without_large_success">Mipangilio imenakiliwa, isipokuwa: %s</string>
   <!-- Names which part of Morphe the About dialog is about, under the name "Morphe". The Morphe app says "Manager" in the same place -->
   <string name="morphe_settings_about_component">Patch</string>
   <string name="morphe_settings_about_version">Toleo</string>
@@ -284,4 +296,5 @@ Ikiwa unataka uzoefu usio na matatizo zaidi, basi &lt;b&gt;ondoa&lt;/b&gt; hii n
   <string name="morphe_settings_delete">Futa</string>
   <string name="morphe_settings_remove">Ondoa</string>
   <string name="morphe_settings_update">Sasisha</string>
+  <!-- Settings assistant -->
 </resources>

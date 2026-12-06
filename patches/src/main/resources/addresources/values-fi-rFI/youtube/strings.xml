@@ -16,6 +16,10 @@
         <string name="summary_key">"First 'item' text
 Second \"item\" text"</string>
 
+    Optional <setting key>_ai_hint strings are only read by the AI settings search and are never
+    shown in the app. Use them to describe what a setting does, or the problem it fixes, in
+    everyday words that are not already in the title or summary.
+
 -->
 <resources>
   <!-- ad.hideAdsPatch -->
@@ -684,7 +688,8 @@ Päästäksesi asetuksiin, ota Asetukset-painike käyttöön kohdassa Navigointi
   <string name="morphe_community_captions_title">Ota yhteisön tekstitykset käyttöön</string>
   <string name="morphe_community_captions_summary">Lähetä nykyinen YouTube-videon tunnus NekoCapille julkisten tekstitysten etsimiseksi. Tekstityssisältö haetaan vain, kun valitset raidan.</string>
   <string name="morphe_community_captions_provider">NekoCap</string>
-  <string name="morphe_community_captions_track">%1$s · %2$s\n%3$s · %4$d tykkäystä</string>
+  <string name="morphe_community_captions_track">"%1$s · %2$s
+%3$s · %4$s tykkäystä"</string>
   <string name="morphe_community_captions_unknown_author">Tuntematon kääntäjä</string>
   <string name="morphe_community_captions_verified">Vahvistettu</string>
   <string name="morphe_community_captions_unverified">Vahvistamaton</string>
@@ -864,31 +869,18 @@ Tekstityksen on oltava saatavilla. SRT ja WebVTT käyttävät saatavilla olevia 
   <string name="morphe_caption_language_order_empty">YouTube valitsee kielen</string>
   <string name="morphe_caption_favorites_title">Suosikkikielet</string>
   <string name="morphe_caption_favorites_empty">Ei suosikkikieliä</string>
-  <string name="morphe_caption_language_add">Lisää kieli</string>
-  <string name="morphe_caption_language_up">Siirrä ylös</string>
-  <string name="morphe_caption_language_down">Siirrä alas</string>
-  <string name="morphe_caption_language_remove">Poista</string>
   <string name="morphe_caption_language_separator">", "</string>
   <string name="morphe_caption_translation_menu_title">Automaattisen käännöksen valikko</string>
   <string name="morphe_caption_translation_menu_summary">Suosikit, viimeisimmät kielet ja lisäkielet</string>
-  <string name="morphe_caption_translation_menu_options">Valikon asetukset</string>
   <string name="morphe_caption_translation_menu_recent">Näytä viimeisimmät kielet</string>
   <string name="morphe_caption_translation_menu_additional">Näytä lisää kieliä</string>
-  <string name="morphe_caption_favorites_add">Lisää suosikiksi</string>
   <string name="morphe_caption_language_search">Hae kieliä</string>
   <string name="morphe_caption_language_app">Sovelluksen kieli</string>
   <string name="morphe_caption_language_selected">Valitut kielet</string>
   <string name="morphe_caption_language_no_matches">Ei vastaavia kieliä</string>
-  <string name="morphe_caption_language_drag">Vedä järjestääksesi %s</string>
-  <string name="morphe_caption_language_action">%1$s: %2$s</string>
   <string name="morphe_caption_language_priority_hint">Ensimmäinen käytettävissä oleva kieli on käytössä.</string>
   <string name="morphe_caption_language_available">Käytettävissä olevat kielet</string>
-  <string name="morphe_caption_language_limit">Enintään %d kieltä. Poista yksi lisätäksesi toisen.</string>
-  <string name="morphe_caption_language_modes">Kielitilat</string>
-  <string name="morphe_caption_language_priority_row">Prioriteetti %1$d, %2$s</string>
-  <string name="morphe_caption_language_unsaved_title">Tallentamattomia muutoksia</string>
-  <string name="morphe_caption_language_unsaved_message">Palaa takaisin tallentamatta kieliasetuksia?</string>
-  <string name="morphe_caption_language_discard">Hylkää muutokset</string>
+  <string name="morphe_caption_language_limit">Enintään %s kieltä. Poista yksi lisätäksesi toisen.</string>
   <string name="morphe_caption_menu_favorites_summary">Suosikit: %s</string>
   <string name="morphe_caption_menu_recent_enabled">Viimeisimmät kielet päällä</string>
   <string name="morphe_caption_menu_additional_enabled">Lisää kieliä päällä</string>
@@ -901,7 +893,6 @@ Tekstityksen on oltava saatavilla. SRT ja WebVTT käyttävät saatavilla olevia 
   <string name="morphe_secondary_caption_language_summary">Kielen valitsemisen jälkeen kytke kaksikieliset tekstitykset päälle soittimen Tekstitykset-valikosta. Ladattujen raitojen ajoitus ja tyylit säilyvät. Jos ulkoinen palvelu kääntää tekstitykset, sovellus lähettää tekstitystekstin kyseiselle palvelulle.</string>
   <string name="morphe_stable_caption_blocks_title">Vakaat tekstityspalikat</string>
   <string name="morphe_stable_caption_blocks_summary">Näytä automaattiset tekstitykset kokonaisina lohkoina</string>
-  <string name="morphe_caption_secondary_picker_hint">Valitse toinen tekstityskieli. Avaa toiston aikana soittimen Tekstitykset-valikko ja kytke kaksikieliset tekstitykset päälle.</string>
   <string name="morphe_caption_secondary_status_preparing">Valmistellaan toisia tekstityksiä…</string>
   <string name="morphe_caption_secondary_status_unavailable">Toisia tekstityksiä ei ole saatavilla</string>
   <string name="morphe_caption_secondary_status_retry">Toinen tekstityskäännös ei ole tilapäisesti käytettävissä</string>
@@ -1096,6 +1087,8 @@ Auton asettelu
   <string name="morphe_enhanced_ambient_mode_smoothing_summary">Kuinka kauan valolta kestää seurata videota. Arvolla 0 se seuraa videota tarkasti</string>
   <string name="morphe_enhanced_ambient_mode_strength_title">Valon voimakkuus</string>
   <string name="morphe_enhanced_ambient_mode_strength_summary">Kuinka voimakas valo on kellotaululla ja mustissa palkeissa</string>
+  <string name="morphe_shorts_ambient_mode_title">Shorts-videoiden tunnelmavalaistus</string>
+  <string name="morphe_shorts_ambient_mode_summary">Täyttää Shorts-videoiden ympärillä olevat tummat alueet pehmeällä, videon värejä vastaavalla hehkulla</string>
   <!-- layout.hide.autoplaypreview.hideAutoplayPreviewPatch -->
   <string name="morphe_hide_autoplay_preview_title">Piilota automaattinen esikatselu</string>
   <string name="morphe_hide_autoplay_preview_summary">Piilottaa seuraavan videon esikatselun koko näytössä automaattisen toiston alkaessa</string>
@@ -1129,6 +1122,7 @@ Asetukset → Toisto (tai Automaattinen toisto) → Toista seuraava video"</stri
   <string name="morphe_hide_channel_watermark_title">Piilota kanavan vesileima</string>
   <string name="morphe_hide_chapters_button_title">Piilota luvut -painike</string>
   <string name="morphe_hide_community_posts_title">Piilota yhteisöpostaukset</string>
+  <string name="morphe_hide_community_posts_screen_summary">Valitse, missä yhteisöpostaukset piilotetaan</string>
   <string name="morphe_hide_compact_banner_title">Piilota kompaktit bannerit</string>
   <string name="morphe_hide_compact_banner_summary">Piilottaa tiivistetyn bannerin ja tilan joidenkin komponenttien välillä</string>
   <string name="morphe_hide_crowdfunding_box_title">Piilota joukkorahoituslaatikko</string>
@@ -1955,13 +1949,13 @@ Luettelo ladataan GitHubista ja videot suodatetaan laitteellasi."</string>
   <string name="morphe_ghost_play_channels_loading_details">Ladataan viimeisimpiä videoita…</string>
   <string name="morphe_ghost_play_channels_no_recent_videos">Viimeisimpiä videoita ei löytynyt (napauta yrittääksesi uudelleen)</string>
   <string name="morphe_ghost_play_channels_recent_videos">Viimeisimmät videot</string>
-  <string name="morphe_ghost_play_channels_search_count">%d kanavaa löytyi — napauta Lisää aktivoidaksesi auto-ghostin</string>
+  <string name="morphe_ghost_play_channels_search_count">Löytyi %s kanavaa — napauta Lisää aktivoidaksesi auto-ghostin</string>
   <string name="morphe_ghost_play_channels_search_error">Haku epäonnistui. Tarkista yhteys ja yritä uudelleen.</string>
   <string name="morphe_ghost_play_channels_search_guide">Syötä kanavan nimi, @käyttäjänimi tai YouTube-kanavan URL-osoite ja napauta Hae</string>
   <string name="morphe_ghost_play_channels_search_hint">Kanavan nimi, @käyttäjänimi tai URL…</string>
   <string name="morphe_ghost_play_channels_search_no_results">Hakusanalla ei löytynyt kanavia</string>
   <string name="morphe_ghost_play_channels_searching">Haetaan YouTube-kanavia…</string>
-  <string name="morphe_ghost_play_channels_tab_saved">Lisätty (%d)</string>
+  <string name="morphe_ghost_play_channels_tab_saved">Lisätty (%s)</string>
   <string name="morphe_ghost_play_channels_tab_search">Hae &amp; lisää</string>
   <string name="morphe_ghost_play_enabled_title">Ota Ghost-tila käyttöön</string>
   <string name="morphe_ghost_play_enabled_summary">Sallii valittujen videoiden, Shorts-videoiden, hakujen, kanavien tai kokonaisten istuntojen katselun vaikuttamatta katseluhistoriaan tai suosituksiin</string>
@@ -1986,7 +1980,7 @@ Luettelo ladataan GitHubista ja videot suodatetaan laitteellasi."</string>
   <string name="morphe_ghost_play_history_item_removed_toast">Poistettu paikallisesta Ghost-historiasta</string>
   <string name="morphe_ghost_play_history_limit_title">Paikallisen Ghost-historian raja</string>
   <string name="morphe_ghost_play_history_limit_summary">Laitteella säilytettävien videoiden enimmäismäärä (vanhimmat merkinnät poistetaan automaattisesti)</string>
-  <string name="morphe_ghost_play_history_limit_summary_active">%1$s · %2$d videota tallennettu (%3$s)</string>
+  <string name="morphe_ghost_play_history_limit_summary_active">%1$s · %2$s videota tallennettu (%3$s)</string>
   <string name="morphe_ghost_play_history_limit_summary_empty">%1$s · Ei tallennettuja videoita</string>
   <string name="morphe_ghost_play_history_limit_100">100 videota</string>
   <string name="morphe_ghost_play_history_limit_500">500 videota</string>
@@ -1994,27 +1988,27 @@ Luettelo ladataan GitHubista ja videot suodatetaan laitteellasi."</string>
   <string name="morphe_ghost_play_history_limit_unlimited">Rajoittamaton</string>
   <string name="morphe_ghost_play_history_no_match">Paikallisesta Ghost-historiasta ei löytynyt vastaavia videoita</string>
   <string name="morphe_ghost_play_history_search_hint">Suodata videon otsikon tai kanavan mukaan…</string>
-  <string name="morphe_ghost_play_history_subtitle_size">%d videota (%s) · napauta jatkaaksesi Ghost-tilassa, pidä poistaaksesi</string>
+  <string name="morphe_ghost_play_history_subtitle_size">%s videota (%s) · napauta jatkaaksesi Ghost-tilassa, pidä painettuna poistaaksesi</string>
   <string name="morphe_ghost_play_local_history_title">Säilytä paikallinen Ghost-historia</string>
   <string name="morphe_ghost_play_local_history_summary">Muistaa Ghost-tilan videot ja toistokohdat vain tällä laitteella (ei koskaan lähetetä YouTubeen)</string>
   <string name="morphe_ghost_play_manage_channels_title">Auto-ghost-kanavat</string>
   <string name="morphe_ghost_play_manage_channels_summary">Etsi, lisää, tarkastele ja hallinnoi kanavia, jotka toistetaan aina Ghost-tilassa</string>
-  <string name="morphe_ghost_play_manage_channels_summary_count">%d konfiguroitua kanavaa – napauta hakeaksesi, tarkastellaksesi tai poistaaksesi</string>
+  <string name="morphe_ghost_play_manage_channels_summary_count">%s kanavaa määritetty — napauta hakeaksesi, tarkistaaksesi tai poistaaksesi</string>
   <string name="morphe_ghost_play_mode_active_title">Ghost-tila aktiivinen</string>
   <string name="morphe_ghost_play_mode_active_summary">Kun tämä on PÄÄLÄ, jokainen video, jonka avaat normaalisti syötteistä, aiheeseen liittyvistä videoista tai hausta, toistetaan Ghost-tilassa ilman kolmen pisteen valikon käyttöä, eikä hakuja tallenneta hakuhistoriaan</string>
   <string name="morphe_ghost_play_persist_mode_title">Muista Ghost-tila uudelleenkäynnistysten välillä</string>
   <string name="morphe_ghost_play_persist_mode_summary">Pitää Ghost-tilan PÄÄLÄ myös YouTuben sulkemisen ja uudelleen avaamisen jälkeen</string>
   <string name="morphe_ghost_play_player_button_title">Näytä Ghost-tilan painike</string>
   <string name="morphe_ghost_play_player_button_summary">Näyttää Ghost-tilan vaihtopainikkeen videosoittimessa (pitkä painallus pikaohjaimiin)</string>
-  <string name="morphe_ghost_play_quick_channel_count">%d kanavaa määritetty</string>
-  <string name="morphe_ghost_play_quick_channel_manage_btn">Lista (%d)</string>
+  <string name="morphe_ghost_play_quick_channel_count">%s kanavaa määritetty</string>
+  <string name="morphe_ghost_play_quick_channel_manage_btn">Lista (%s)</string>
   <string name="morphe_ghost_play_quick_channel_state_off">Auto-ghost POIS tälle kanavalle</string>
   <string name="morphe_ghost_play_quick_channel_state_on">Auto-ghost PÄÄLÄ tälle kanavalle</string>
   <string name="morphe_ghost_play_quick_power_hint">Napauta vaihtaaksesi Haamutilan tilaa</string>
   <string name="morphe_ghost_play_quick_timer_title">Ajastettu Haamutila</string>
   <string name="morphe_ghost_play_quick_timer_cancel_keep_on">Tyhjennä ajastin (pidä PÄÄLÄ)</string>
   <string name="morphe_ghost_play_quick_timer_change">Muuta aikaa</string>
-  <string name="morphe_ghost_play_quick_timer_running">Ajastin aktiivinen · %d min jääjellä</string>
+  <string name="morphe_ghost_play_quick_timer_running">Ajastin aktiivinen · %s min jäljellä</string>
   <string name="morphe_ghost_play_quick_timer_running_sub">Palaa automaattisesti normaalitilaan, kun aika on loppunut</string>
   <string name="morphe_ghost_play_quick_timer_sub">Napauta valitaksesi keston</string>
   <string name="morphe_ghost_play_session_off_toast">Haamutila POIS — palataan normaaliin toistoon</string>
@@ -2024,16 +2018,16 @@ Luettelo ladataan GitHubista ja videot suodatetaan laitteellasi."</string>
   <string name="morphe_ghost_play_timer_cancelled_keep_on_toast">Ajastin nollattu — Haamutila pysyy PÄÄLLÄ</string>
   <string name="morphe_ghost_play_timer_custom_hint">Omat minuutit (1–720)…</string>
   <string name="morphe_ghost_play_timer_invalid_toast">Syötä kesto 1 ja 720 minuutin välillä</string>
-  <string name="morphe_ghost_play_timer_set_toast">Haamutila aktiivinen %d minuuttia</string>
+  <string name="morphe_ghost_play_timer_set_toast">Haamutila aktiivinen %s minuutin ajan</string>
   <string name="morphe_ghost_play_toolbar_button_title">Näytä Ghost-tilan kytkin yläpalkissa</string>
   <string name="morphe_ghost_play_toolbar_button_summary">Lisää kompakti Ghost-tilan kytkin yläpalkin kuvakkeiden viereen (napauta vaihtaaksesi, pitkä painallus pikanäppäimille)</string>
-  <string name="morphe_ghost_play_toolbar_timed_badge">%dm</string>
+  <string name="morphe_ghost_play_toolbar_timed_badge">%sm</string>
   <string name="morphe_ghost_play_video_active_toast">Ghost-tila on käytössä – katseluhistoria ja suositukset on suojattu</string>
   <string name="morphe_ghost_play_video_off_toast">Ghost-tila POIS päältä tämän videon kohdalla</string>
   <string name="morphe_ghost_play_view_history_title">Avaa paikallinen Ghost-historia</string>
   <string name="morphe_ghost_play_view_history_summary">Tarkastele, hae, jatka Ghost-tilassa tai tyhjennä laitteen historia</string>
   <string name="morphe_ghost_play_view_history_summary_empty">Videoita ei ole vielä tallennettu (tallennetaan vain tälle laitteelle)</string>
-  <string name="morphe_ghost_play_view_history_summary_count">%1$d videota tallennettu laitteelle (%2$s) – napauta katsoaksesi tai jatkaaksesi</string>
+  <string name="morphe_ghost_play_view_history_summary_count">%1$s videota tallennettu laitteelle (%2$s) — napauta katsellaksesi tai jatkaaksesi</string>
   <!-- misc.settings.settingsPatch -->
   <string name="morphe_native_snackbar_title">Näytä YouTube-snackbarissa olevat viestit</string>
   <string name="morphe_native_snackbar_summary">Morphe-viestit, kuten pelaajan painikkeen vahvistus, näytetään YouTube-snackbarissa ponnahdusikkunan sijaan</string>
@@ -2451,4 +2445,9 @@ Napauta tästä avataksesi OpenRouter.ai"</string>
   <string name="morphe_export_transcript_saved">Transkriptio tallennettu</string>
   <string name="morphe_export_transcript_error">Transkriptiota ei voitu tallentaa</string>
   <string name="morphe_captions_about_community_ass_summary">ASS/SSA-yhteisöraiteet käyttävät libass-kirjastoa tyylien ja animaatioiden toteuttamiseen. Niiden asettelu noudattaa skriptiä tavallisten ulkoasuasetusten sijaan. Puuttuvat fontit voivat vaikuttaa lopputulokseen. Jos natiivikirjastoja ei voida ladata, kuten joissakin root-asennuksissa, näitä raitoja ei näytetä.</string>
+  <!-- misc.assistant.settingsAssistantPatch -->
+  <string name="morphe_youtube_builtin_appearance_title">Ulkoasu</string>
+  <string name="morphe_youtube_builtin_captions_title">Tekstitykset</string>
+  <string name="morphe_youtube_builtin_app_language_title">Sovelluksen kieli</string>
+  <string name="morphe_youtube_builtin_notifications_title">Ilmoitukset</string>
 </resources>

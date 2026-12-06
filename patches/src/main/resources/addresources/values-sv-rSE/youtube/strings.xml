@@ -16,6 +16,10 @@
         <string name="summary_key">"First 'item' text
 Second \"item\" text"</string>
 
+    Optional <setting key>_ai_hint strings are only read by the AI settings search and are never
+    shown in the app. Use them to describe what a setting does, or the problem it fixes, in
+    everyday words that are not already in the title or summary.
+
 -->
 <resources>
   <!-- ad.hideAdsPatch -->
@@ -684,7 +688,8 @@ För att komma åt Inställningar, aktivera knappen Inställningar via Navigerin
   <string name="morphe_community_captions_title">Aktivera community-textning</string>
   <string name="morphe_community_captions_summary">Skicka det aktuella YouTube-video-ID:t till NekoCap för att hitta offentliga undertexter. Undertextinnehåll hämtas endast när du väljer ett spår.</string>
   <string name="morphe_community_captions_provider">NekoCap</string>
-  <string name="morphe_community_captions_track">%1$s · %2$s\n%3$s · %4$d gilla-markeringar</string>
+  <string name="morphe_community_captions_track">"%1$s · %2$s
+%3$s · %4$s gilla-markeringar"</string>
   <string name="morphe_community_captions_unknown_author">Okänd översättare</string>
   <string name="morphe_community_captions_verified">Verifierad</string>
   <string name="morphe_community_captions_unverified">Overifierad</string>
@@ -864,31 +869,18 @@ En transkription måste finnas tillgänglig. SRT och WebVTT använder tillgängl
   <string name="morphe_caption_language_order_empty">YouTube väljer språket</string>
   <string name="morphe_caption_favorites_title">Favoritspråk</string>
   <string name="morphe_caption_favorites_empty">Inga favoritspråk</string>
-  <string name="morphe_caption_language_add">Lägg till språk</string>
-  <string name="morphe_caption_language_up">Flytta uppåt</string>
-  <string name="morphe_caption_language_down">Flytta nedåt</string>
-  <string name="morphe_caption_language_remove">Ta bort</string>
   <string name="morphe_caption_language_separator">", "</string>
   <string name="morphe_caption_translation_menu_title">Meny för automatisk översättning</string>
   <string name="morphe_caption_translation_menu_summary">Favoriter, nyligen använda språk och ytterligare språk</string>
-  <string name="morphe_caption_translation_menu_options">Menyalternativ</string>
   <string name="morphe_caption_translation_menu_recent">Visa nyligen använda språk</string>
   <string name="morphe_caption_translation_menu_additional">Visa fler språk</string>
-  <string name="morphe_caption_favorites_add">Lägg till favorit</string>
   <string name="morphe_caption_language_search">Sök språk</string>
   <string name="morphe_caption_language_app">Appspråk</string>
   <string name="morphe_caption_language_selected">Valda språk</string>
   <string name="morphe_caption_language_no_matches">Inga matchande språk</string>
-  <string name="morphe_caption_language_drag">Dra för att ändra ordningen på %s</string>
-  <string name="morphe_caption_language_action">%1$s: %2$s</string>
   <string name="morphe_caption_language_priority_hint">Ditt första tillgängliga språk används.</string>
   <string name="morphe_caption_language_available">Tillgängliga språk</string>
-  <string name="morphe_caption_language_limit">Upp till %d språk. Ta bort ett för att lägga till ett annat.</string>
-  <string name="morphe_caption_language_modes">Språklägen</string>
-  <string name="morphe_caption_language_priority_row">Prioritet %1$d, %2$s</string>
-  <string name="morphe_caption_language_unsaved_title">Osparade ändringar</string>
-  <string name="morphe_caption_language_unsaved_message">Gå tillbaka utan att spara dina språkinställningar?</string>
-  <string name="morphe_caption_language_discard">Kassera ändringar</string>
+  <string name="morphe_caption_language_limit">Upp till %s språk. Ta bort ett för att lägga till ett annat.</string>
   <string name="morphe_caption_menu_favorites_summary">Favoriter: %s</string>
   <string name="morphe_caption_menu_recent_enabled">Senaste språk aktiverade</string>
   <string name="morphe_caption_menu_additional_enabled">Fler språk aktiverade</string>
@@ -901,7 +893,6 @@ En transkription måste finnas tillgänglig. SRT och WebVTT använder tillgängl
   <string name="morphe_secondary_caption_language_summary">Efter att ha valt ett språk, aktivera tvåspråkiga undertexter i spelarens meny för undertexter. Uppladdade spår behåller sin timing och sina stilar. Om en extern tjänst översätter undertexterna skickar appen undertextstexten till den tjänsten.</string>
   <string name="morphe_stable_caption_blocks_title">Stabila bildtextblock</string>
   <string name="morphe_stable_caption_blocks_summary">Visa automatiska undertexter som kompletta block</string>
-  <string name="morphe_caption_secondary_picker_hint">Välj det andra språket för undertexter. Öppna spelarens meny för undertexter under uppspelning och aktivera tvåspråkiga undertexter.</string>
   <string name="morphe_caption_secondary_status_preparing">Förbereder sekundära undertexter…</string>
   <string name="morphe_caption_secondary_status_unavailable">Sekundära undertexter är otillgängliga</string>
   <string name="morphe_caption_secondary_status_retry">Översättning av sekundär undertext är tillfälligt otillgänglig</string>
@@ -1096,6 +1087,8 @@ Billayout
   <string name="morphe_enhanced_ambient_mode_smoothing_summary">Hur lång tid det tar för ljuset att följa videon. Med 0 följer det videon tätt</string>
   <string name="morphe_enhanced_ambient_mode_strength_title">Ljusstyrka</string>
   <string name="morphe_enhanced_ambient_mode_strength_summary">Hur starkt ljuset är på urtavlan och de svarta fälten</string>
+  <string name="morphe_shorts_ambient_mode_title">Ambientläge för Shorts</string>
+  <string name="morphe_shorts_ambient_mode_summary">Fyller de mörka områdena runt Shorts med ett mjukt sken i videons färger</string>
   <!-- layout.hide.autoplaypreview.hideAutoplayPreviewPatch -->
   <string name="morphe_hide_autoplay_preview_title">Dölj förhandsgranskning för automatisk uppspelning</string>
   <string name="morphe_hide_autoplay_preview_summary">Döljer förhandsgranskningen av nästa video i helskärm innan automatisk uppspelning startar</string>
@@ -1129,6 +1122,7 @@ Inställningar → Uppspelning (eller Autouppspelning) → Autouppspela nästa v
   <string name="morphe_hide_channel_watermark_title">Dölj kanalens vattenstämpel</string>
   <string name="morphe_hide_chapters_button_title">Dölj knappen Kapitel</string>
   <string name="morphe_hide_community_posts_title">Dölj community-inlägg</string>
+  <string name="morphe_hide_community_posts_screen_summary">Välj var inlägg från communityn ska döljas</string>
   <string name="morphe_hide_compact_banner_title">Dölj kompakta banners</string>
   <string name="morphe_hide_compact_banner_summary">Döljer kompakta banners och avståndet mellan vissa komponenter</string>
   <string name="morphe_hide_crowdfunding_box_title">Dölj insamlingsrutan</string>
@@ -1955,13 +1949,13 @@ Listan laddas ner från GitHub och videor filtreras på din enhet"</string>
   <string name="morphe_ghost_play_channels_loading_details">Laddar senaste videor…</string>
   <string name="morphe_ghost_play_channels_no_recent_videos">Inga senaste videor hittades (tryck för att försöka igen)</string>
   <string name="morphe_ghost_play_channels_recent_videos">Senaste videor</string>
-  <string name="morphe_ghost_play_channels_search_count">%d kanaler hittades – tryck på Lägg till för att aktivera auto-ghost</string>
+  <string name="morphe_ghost_play_channels_search_count">%s kanaler hittades — tryck på Lägg till för att aktivera auto-ghost</string>
   <string name="morphe_ghost_play_channels_search_error">Sökningen misslyckades. Kontrollera anslutningen och försök igen.</string>
   <string name="morphe_ghost_play_channels_search_guide">Ange ett kanalnamn, @handle eller YouTube-kanallänk och tryck på Sök</string>
   <string name="morphe_ghost_play_channels_search_hint">Kanalnamn, @handle eller URL…</string>
   <string name="morphe_ghost_play_channels_search_no_results">Inga kanaler hittades för den sökningen</string>
   <string name="morphe_ghost_play_channels_searching">Söker efter YouTube-kanaler…</string>
-  <string name="morphe_ghost_play_channels_tab_saved">Tillagd (%d)</string>
+  <string name="morphe_ghost_play_channels_tab_saved">Tillagd (%s)</string>
   <string name="morphe_ghost_play_channels_tab_search">Sök &amp; lägg till</string>
   <string name="morphe_ghost_play_enabled_title">Aktivera Ghost-läge</string>
   <string name="morphe_ghost_play_enabled_summary">Möjliggör visning av utvalda videor, Shorts, sökningar, kanaler eller hela sessioner utan att påverka visningshistorik eller rekommendationer</string>
@@ -1986,7 +1980,7 @@ Listan laddas ner från GitHub och videor filtreras på din enhet"</string>
   <string name="morphe_ghost_play_history_item_removed_toast">Tagen bort från lokal Ghost-historik</string>
   <string name="morphe_ghost_play_history_limit_title">Gräns för lokal Ghost-historik</string>
   <string name="morphe_ghost_play_history_limit_summary">Maximalt antal videor som sparas på enheten (äldsta posterna tas bort automatiskt)</string>
-  <string name="morphe_ghost_play_history_limit_summary_active">%1$s · %2$d videor sparade (%3$s)</string>
+  <string name="morphe_ghost_play_history_limit_summary_active">%1$s · %2$s videor sparade (%3$s)</string>
   <string name="morphe_ghost_play_history_limit_summary_empty">%1$s · Inga videor sparade</string>
   <string name="morphe_ghost_play_history_limit_100">100 videor</string>
   <string name="morphe_ghost_play_history_limit_500">500 videor</string>
@@ -1994,27 +1988,27 @@ Listan laddas ner från GitHub och videor filtreras på din enhet"</string>
   <string name="morphe_ghost_play_history_limit_unlimited">Obegränsat</string>
   <string name="morphe_ghost_play_history_no_match">Inga matchande videor i lokal Ghost-historik</string>
   <string name="morphe_ghost_play_history_search_hint">Filtrera efter videotitel eller kanal…</string>
-  <string name="morphe_ghost_play_history_subtitle_size">%d videor (%s) · tryck för att återuppta i Ghost-läge, håll för att ta bort</string>
+  <string name="morphe_ghost_play_history_subtitle_size">%s videor (%s) · tryck för att återuppta i Ghost-läge, håll inne för att ta bort</string>
   <string name="morphe_ghost_play_local_history_title">Spara lokal Ghost-historik</string>
   <string name="morphe_ghost_play_local_history_summary">Kommer ihåg videor i Ghost-läge och uppspelningspositioner endast på den här enheten (skickas aldrig till YouTube)</string>
   <string name="morphe_ghost_play_manage_channels_title">Auto-ghost kanaler</string>
   <string name="morphe_ghost_play_manage_channels_summary">Sök, lägg till, granska och hantera kanaler som alltid spelas i Ghost-läge</string>
-  <string name="morphe_ghost_play_manage_channels_summary_count">%d kanaler konfigurerade — tryck för att söka, granska eller ta bort</string>
+  <string name="morphe_ghost_play_manage_channels_summary_count">%s kanaler konfigurerade — tryck för att söka, granska eller ta bort</string>
   <string name="morphe_ghost_play_mode_active_title">Ghost-läge aktivt</string>
   <string name="morphe_ghost_play_mode_active_summary">När läget är PÅ spelas varje video som du öppnar normalt från flöden, relaterade videor eller sökningar i Ghost-läge utan att använda menyn med tre punkter, och sökningar sparas inte i sökhistoriken</string>
   <string name="morphe_ghost_play_persist_mode_title">Kom ihåg Ghost-läge vid omstarter</string>
   <string name="morphe_ghost_play_persist_mode_summary">Håller Ghost-läge PÅ även efter att YouTube har stängts och öppnats igen</string>
   <string name="morphe_ghost_play_player_button_title">Visa knappen för Ghost-läge</string>
   <string name="morphe_ghost_play_player_button_summary">Visar en knapp för att växla Ghost-läge i videospelaren (långtryck för snabbkontroller)</string>
-  <string name="morphe_ghost_play_quick_channel_count">%d kanaler konfigurerade</string>
-  <string name="morphe_ghost_play_quick_channel_manage_btn">Lista (%d)</string>
+  <string name="morphe_ghost_play_quick_channel_count">%s kanaler konfigurerade</string>
+  <string name="morphe_ghost_play_quick_channel_manage_btn">Lista (%s)</string>
   <string name="morphe_ghost_play_quick_channel_state_off">Auto-ghost AV för denna kanal</string>
   <string name="morphe_ghost_play_quick_channel_state_on">Auto-ghost PÅ för denna kanal</string>
   <string name="morphe_ghost_play_quick_power_hint">Tryck för att växla Ghost-läge</string>
   <string name="morphe_ghost_play_quick_timer_title">Tidsinställt Ghost-läge</string>
   <string name="morphe_ghost_play_quick_timer_cancel_keep_on">Rensa timer (behåll PÅ)</string>
   <string name="morphe_ghost_play_quick_timer_change">Ändra tid</string>
-  <string name="morphe_ghost_play_quick_timer_running">Timer aktiv · %d min kvar</string>
+  <string name="morphe_ghost_play_quick_timer_running">Timer aktiv · %s min kvar</string>
   <string name="morphe_ghost_play_quick_timer_running_sub">Återgår automatiskt till normalt läge när tiden gått ut</string>
   <string name="morphe_ghost_play_quick_timer_sub">Tryck för att välja varaktighet</string>
   <string name="morphe_ghost_play_session_off_toast">Ghost-läge AV – tillbaka till vanlig uppspelning</string>
@@ -2024,16 +2018,16 @@ Listan laddas ner från GitHub och videor filtreras på din enhet"</string>
   <string name="morphe_ghost_play_timer_cancelled_keep_on_toast">Timer rensad – Ghost-läge förblir PÅ</string>
   <string name="morphe_ghost_play_timer_custom_hint">Anpassade minuter (1–720)…</string>
   <string name="morphe_ghost_play_timer_invalid_toast">Ange en varaktighet mellan 1 och 720 minuter</string>
-  <string name="morphe_ghost_play_timer_set_toast">Ghost-läge aktivt i %d minuter</string>
+  <string name="morphe_ghost_play_timer_set_toast">Ghost-läge aktivt i %s minuter</string>
   <string name="morphe_ghost_play_toolbar_button_title">Visa växlingsknapp för Ghost-läge i toppfältet</string>
   <string name="morphe_ghost_play_toolbar_button_summary">Placerar en kompakt växlingsknapp för Ghost-läge bredvid ikonerna i toppfältet (tryck för att växla, håll ned för snabbkontroller)</string>
-  <string name="morphe_ghost_play_toolbar_timed_badge">%dm</string>
+  <string name="morphe_ghost_play_toolbar_timed_badge">%sm</string>
   <string name="morphe_ghost_play_video_active_toast">Ghost-läge aktivt – visningshistorik och rekommendationer är skyddade</string>
   <string name="morphe_ghost_play_video_off_toast">Ghost-läge AV för den här videon</string>
   <string name="morphe_ghost_play_view_history_title">Öppna lokal Ghost-historik</string>
   <string name="morphe_ghost_play_view_history_summary">Visa, sök, återuppta i Ghost-läge eller rensa din historik på enheten</string>
   <string name="morphe_ghost_play_view_history_summary_empty">Inga videor inspelade ännu (sparas endast på den här enheten)</string>
-  <string name="morphe_ghost_play_view_history_summary_count">%1$d videor lagrade på enheten (%2$s) – tryck för att visa eller återuppta</string>
+  <string name="morphe_ghost_play_view_history_summary_count">%1$s videor sparade på enheten (%2$s) – tryck för att visa eller återuppta</string>
   <!-- misc.settings.settingsPatch -->
   <string name="morphe_native_snackbar_title">Visa meddelanden i YouTube-snackbar</string>
   <string name="morphe_native_snackbar_summary">Morphe-meddelanden, såsom bekräftelse av en spelarknapp, visas i YouTube-snackbar istället för ett popupfönster</string>
@@ -2451,4 +2445,9 @@ Tryck här för att öppna OpenRouter.ai"</string>
   <string name="morphe_export_transcript_saved">Transkription sparad</string>
   <string name="morphe_export_transcript_error">Kunde inte spara transkription</string>
   <string name="morphe_captions_about_community_ass_summary">ASS/SSA community-spår använder libass för skapade stilar och animationer. Deras layout följer skriptet snarare än vanliga utseendekontroller. Saknade typsnitt kan ändra resultatet. Om de inhemska biblioteken inte kan laddas, som vid vissa root-installationer, listas inte dessa spår.</string>
+  <!-- misc.assistant.settingsAssistantPatch -->
+  <string name="morphe_youtube_builtin_appearance_title">Utseende</string>
+  <string name="morphe_youtube_builtin_captions_title">Textning</string>
+  <string name="morphe_youtube_builtin_app_language_title">Appspråk</string>
+  <string name="morphe_youtube_builtin_notifications_title">Aviseringar</string>
 </resources>

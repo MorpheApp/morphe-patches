@@ -16,6 +16,10 @@
         <string name="summary_key">"First 'item' text
 Second \"item\" text"</string>
 
+    Optional <setting key>_ai_hint strings are only read by the AI settings search and are never
+    shown in the app. Use them to describe what a setting does, or the problem it fixes, in
+    everyday words that are not already in the title or summary.
+
 -->
 <resources>
   <!-- ad.hideAdsPatch -->
@@ -58,6 +62,10 @@ Second \"item\" text"</string>
   <string name="morphe_feed_auto_scroll_speed_entry_very_fast">खूप वेगवान</string>
   <string name="morphe_feed_auto_scroll_start">ऑटो-स्क्रोल सुरू करा</string>
   <string name="morphe_feed_auto_scroll_stop">ऑटो-स्क्रोल थांबवा</string>
+  <!-- layout.snapscroll.snapFeedScrollPatch -->
+  <string name="morphe_snap_feed_scroll_title">स्नॅप फीड स्क्रोलिंग</string>
+  <string name="morphe_snap_feed_scroll_summary_on">प्रत्येक फ्लिक पुढील किंवा मागील पोस्टच्या वरच्या भागापर्यंत सरकते. हळुवारपणे ओढल्यास नेहमीप्रमाणे स्क्रोल होते</string>
+  <string name="morphe_snap_feed_scroll_summary_off">फ्लिक्स फीड मुक्तपणे स्क्रोल करतात</string>
   <!-- layout.avatars.highQualityAvatarsPatch -->
   <string name="morphe_high_quality_avatars_title">उच्च दर्जाचे अवतार</string>
   <string name="morphe_high_quality_avatars_summary">वापरकर्त्याचे अवतार पूर्ण रिझोल्यूशनमध्ये दाखवते</string>
@@ -165,6 +173,8 @@ Second \"item\" text"</string>
   <string name="morphe_glass_navigation_bar_color_entry_auto">स्वयंचलित</string>
   <string name="morphe_glass_navigation_bar_color_entry_light">हलका</string>
   <string name="morphe_glass_navigation_bar_color_entry_dark">गडद</string>
+  <string name="morphe_glass_navigation_bar_grain_title">ग्रेन</string>
+  <string name="morphe_glass_navigation_bar_grain_summary">काचेवर फ्रॉस्टेड ॲक्रेलिकप्रमाणे सूक्ष्म ग्रेन. हे तीव्र ब्लरमधील कलर बँडिंग देखील लपवते</string>
   <string name="morphe_glass_navigation_bar_height_title">उंची</string>
   <string name="morphe_glass_navigation_bar_height_summary">फोन्सवरील बारची उंची</string>
   <string name="morphe_glass_navigation_bar_label_beside_icon_title">चिन्हाच्या बाजूला लेबल</string>
@@ -184,6 +194,10 @@ Second \"item\" text"</string>
   <string name="morphe_glass_navigation_bar_preset_entry_material">Material 3</string>
   <string name="morphe_glass_navigation_bar_preset_entry_one_ui">One UI</string>
   <string name="morphe_glass_navigation_bar_preset_entry_color_os">ColorOS</string>
+  <string name="morphe_glass_navigation_bar_readability_title">वाचनीयता</string>
+  <string name="morphe_glass_navigation_bar_readability_summary">लाईट फ्रॉस्टेड ग्लासच्या मागे असलेले पेज हलके करते आणि डार्क ग्लासच्या मागे ते गडद करते, जेणेकरून आयकॉन आणि लेबल्स स्पष्ट दिसतील</string>
+  <string name="morphe_glass_navigation_bar_refraction_title">रिफ्रॅक्शन</string>
+  <string name="morphe_glass_navigation_bar_refraction_summary">धुसर काच त्याच्या कडांमागील पृष्ठाला लेन्सप्रमाणे वाकवते</string>
   <string name="morphe_glass_navigation_bar_round_ends_title">गोलाकार टोके</string>
   <string name="morphe_glass_navigation_bar_round_ends_summary_on">टोके पूर्णपणे गोलाकार आहेत</string>
   <string name="morphe_glass_navigation_bar_round_ends_summary_off">टोकांना गोलाकार कोपरे आहेत</string>
@@ -191,9 +205,14 @@ Second \"item\" text"</string>
   <string name="morphe_glass_navigation_bar_search_button_summary_on">शोध हे नेव्हिगेशन बारच्या बाजूला असलेले गोल बटण आहे, किंवा टॅब्लेटवर साइड रेलच्या खाली असते. ते बारच्या आत ठेवण्यासाठी, \'Edit navigation bar\' मध्ये \'Search\' जोडा</string>
   <string name="morphe_glass_navigation_bar_search_button_summary_off">शोध हे होमच्या वरच्या बाजूला आहे</string>
   <string name="morphe_glass_navigation_bar_search_button_label">शोध</string>
+  <string name="morphe_glass_navigation_bar_shine_title">चमक</string>
+  <string name="morphe_glass_navigation_bar_shine_summary">काचेच्या कडेला लागणारा प्रकाश, कोपऱ्यांमध्ये अधिक तेजस्वी, आणि वरच्या बाजूला मंद चमक</string>
   <string name="morphe_glass_navigation_bar_show_labels_title">लेबल दाखवा</string>
   <string name="morphe_glass_navigation_bar_show_labels_summary_on">बटणे त्यांचे लेबल दाखवतात</string>
   <string name="morphe_glass_navigation_bar_show_labels_summary_off">बटणे फक्त आयकॉन्स दर्शवतात</string>
+  <string name="morphe_glass_navigation_bar_sliding_selection_title">स्लाइडिंग सिलेक्शन</string>
+  <string name="morphe_glass_navigation_bar_sliding_selection_summary_on">हायलाईट निवडलेल्या बटणाकडे स्लाइड होते</string>
+  <string name="morphe_glass_navigation_bar_sliding_selection_summary_off">हायलाईट स्लाइड न होता निवडलेल्या बटणाकडे सरकते</string>
   <string name="morphe_glass_navigation_bar_strength_title">कॉन्ट्रास्ट</string>
   <string name="morphe_glass_navigation_bar_strength_entry_clear">साफ करा</string>
   <string name="morphe_glass_navigation_bar_strength_entry_balanced">संतुलित</string>
@@ -280,6 +299,8 @@ Second \"item\" text"</string>
   <string name="morphe_navigation_bar_shortcut_morphe_editor">Morphe सेटिंग्ज</string>
   <string name="morphe_navigation_bar_shortcut_popular">लोकप्रिय</string>
   <string name="morphe_navigation_bar_shortcut_popular_editor">r/popular</string>
+  <string name="morphe_navigation_bar_shortcut_saved">जतन केले</string>
+  <string name="morphe_navigation_bar_shortcut_saved_editor">जतन केलेल्या पोस्ट्स</string>
   <string name="morphe_navigation_bar_shortcut_settings">सेटिंग्स</string>
   <string name="morphe_navigation_bar_shortcut_settings_editor">Reddit सेटिंग्ज</string>
   <string name="morphe_navigation_bar_tab_answers">उत्तरे</string>
@@ -294,7 +315,7 @@ Second \"item\" text"</string>
   <string name="morphe_navigation_bar_tabs_title">नेव्हिगेशन बार एडिट करा</string>
   <string name="morphe_navigation_bar_tabs_dialog_summary_profile">पुनर्क्रमित करण्यासाठी ड्रॅग करा. \'होम\' रिमूव्ह करता येणार नाही. \'तुम्ही\' रिमूव्ह केल्यास ते टॉप बारमध्ये आयकॉन म्हणून दिसेल. बदल Reddit रीस्टार्ट केल्यानंतर लागू होतील.</string>
   <string name="morphe_navigation_bar_tabs_dialog_summary">पुनर्क्रमित करण्यासाठी ड्रॅग करा. \'होम\' आणि \'तुम्ही\' रिमूव्ह करता येणार नाहीत. बदल Reddit रीस्टार्ट केल्यानंतर लागू होतील.</string>
-  <string name="morphe_navigation_bar_tabs_full">या बारमध्ये जास्तीत जास्त %d बटणे असू शकतात. दुसरे एक जोडण्यासाठी एक काढून टाका.</string>
+  <string name="morphe_navigation_bar_tabs_full">बारमध्ये जास्तीत जास्त %s बटणे असू शकतात. दुसरे बटण जोडण्यासाठी एक बटण काढून टाका.</string>
   <string name="morphe_navigation_bar_tabs_removed">रिमूव्ह केले</string>
   <string name="morphe_subreddit_create_button_title">समुदायांमध्ये निर्मिती बटण</string>
   <string name="morphe_subreddit_create_button_summary">जेव्हा नेव्हिगेशन बारमधून \'तयार करा\' काढून टाकले जाते, तेव्हा समुदायांमध्ये \'पोस्ट तयार करा\' बटण दिसते</string>
@@ -416,6 +437,8 @@ Second \"item\" text"</string>
   <!-- layout.statusbar.seeThroughStatusBarPatch -->
   <string name="morphe_see_through_status_bar_title">पारदर्शक स्टेटस बार</string>
   <string name="morphe_see_through_status_bar_summary">होम फीड स्टेटस बारच्या खाली वर स्क्रोल होते आणि त्यात विलीन होते. फक्त फोन लेआउटसाठी</string>
+  <string name="morphe_see_through_status_bar_fade_title">स्टेटस बार फेड</string>
+  <string name="morphe_see_through_status_bar_fade_summary">स्टेटस बारच्या खाली फीडच्या वरच्या भागाला शेड करते जेणेकरून घड्याळ आणि आयकॉन्स स्पष्ट दिसतील. पूर्णपणे पारदर्शक स्टेटस बारसाठी हे बंद करा</string>
   <!-- layout.subredditdialog.removeSubRedditDialogPatch -->
   <string name="morphe_remove_mature_post_dialog_title">प्रौढ पोस्ट डायलॉग काढून टाका</string>
   <string name="morphe_remove_mature_post_dialog_summary">१८+ पोस्ट उघडताना प्रौढ सामग्रीची चेतावणी आपोआप स्वीकारते. यासाठी Reddit सेटिंग्जमध्ये प्रौढ सामग्री सक्षम असणे आवश्यक आहे</string>
@@ -638,4 +661,5 @@ Second \"item\" text"</string>
   <string name="morphe_share_post_content_preparing">शेअर करण्याची तयारी करत आहे…</string>
   <!-- Shared Reddit strings -->
   <string name="morphe_filters_saved">बदल लागू करण्यासाठी फीड रिफ्रेश करा</string>
+  <!-- misc.assistant.settingsAssistantPatch -->
 </resources>

@@ -16,6 +16,10 @@
         <string name="summary_key">"First 'item' text
 Second \"item\" text"</string>
 
+    Optional <setting key>_ai_hint strings are only read by the AI settings search and are never
+    shown in the app. Use them to describe what a setting does, or the problem it fixes, in
+    everyday words that are not already in the title or summary.
+
 -->
 <resources>
   <!-- misc.settings.settingsResourcePatch -->
@@ -23,6 +27,8 @@ Second \"item\" text"</string>
   <string name="morphe_settings_save">Salvați</string>
   <string name="morphe_settings_reset">Resetare</string>
   <string name="morphe_settings_reset_color">Resetează culoarea</string>
+  <string name="morphe_settings_move_up">Mută sus</string>
+  <string name="morphe_settings_move_down">Mută jos</string>
   <string name="morphe_settings_color_invalid">Culoare nevalidă</string>
   <string name="morphe_settings_restart_title">Repornire necesară</string>
   <string name="morphe_settings_restart_dialog_message">Reporniți aplicația pentru ca această modificare să aibă efect</string>
@@ -37,6 +43,7 @@ Second \"item\" text"</string>
   <string name="morphe_settings_search_no_results_title">Nu s-au găsit rezultate pentru „%s”</string>
   <string name="morphe_settings_search_no_results_summary">Încearcă un alt cuvânt-cheie</string>
   <string name="morphe_settings_search_recent_searches">Căutări recente</string>
+  <string name="morphe_settings_search_more_results">Mai multe rezultate</string>
   <string name="morphe_settings_search_remove_message">Eliminați din istoricul căutărilor?</string>
   <string name="morphe_settings_search_remove">Eliminați din istoricul căutărilor</string>
   <string name="morphe_settings_search_clear_history">Șterge istoricul căutărilor</string>
@@ -68,6 +75,7 @@ Second \"item\" text"</string>
   <string name="morphe_show_menu_icons_title">Afișați pictogramele de setări Morphe</string>
   <string name="morphe_settings_menu_copy_path">Copiat: %s</string>
   <string name="morphe_language_title">Limba Morphe</string>
+  <string name="morphe_language_ai_hint">Utilizați aplicația într-o limbă diferită de cea a telefonului</string>
   <string name="morphe_language_user_dialog_message">"Traducerile pentru unele limbi pot lipsi sau pot fi incomplete.
 
 Pentru a traduce limbi noi sau pentru a îmbunătăți traducerile existente, vizitați morphe.software/translate"</string>
@@ -80,6 +88,13 @@ Pentru a traduce limbi noi sau pentru a îmbunătăți traducerile existente, vi
   <string name="morphe_settings_export_file">Exportare în fișier</string>
   <string name="morphe_settings_export_file_success">Setările exportate cu succes</string>
   <string name="morphe_settings_export_file_failed">Eșec la exportarea setărilor</string>
+  <string name="morphe_settings_copy_too_large_title">Setările sunt prea mari pentru a fi copiate</string>
+  <string name="morphe_settings_copy_too_large_message">"Setările tale sunt prea mari pentru a fi copiate de unele tastaturi, iar o parte din setări ar putea fi pierdute.
+
+Exportă setările într-un fișier pentru a le salva pe toate sau copiază fără cele mai voluminoase setări."</string>
+  <string name="morphe_settings_copy_without_large">Copiază fără cele mai mari</string>
+  <!-- %s is a comma separated list of the setting keys that were not copied -->
+  <string name="morphe_settings_copy_without_large_success">Setările au fost copiate, cu excepția: %s</string>
   <!-- Names which part of Morphe the About dialog is about, under the name "Morphe". The Morphe app says "Manager" in the same place -->
   <string name="morphe_settings_about_component">Patch-uri</string>
   <string name="morphe_settings_about_version">Versiune</string>
@@ -190,6 +205,7 @@ Comportamentul aplicației nu pare să fie controlat de un flag"</string>
 Comportamentul a dispărut mai devreme în căutare, deci poate fi implicat mai mult de un flag sau unul dintre răspunsuri a fost greșit"</string>
   <!-- Could be its own resource file, but for simplicity it's shared among all apps. -->
   <!-- misc.gms.gmsCoreSupportResourcePatch -->
+  <string name="microg_settings_ai_hint">Gestionați autentificarea contului Google, GmsCore și setările notificărilor push în fundal</string>
   <string name="microg_settings_summary">Deschide setările MicroG</string>
   <!-- Translations of this should not be longer than the original English text, otherwise the text can be clipped and not entirely shown. -->
   <string name="gms_core_toast_not_installed_message">MicroG nu este instalat. Instalați-l</string>
@@ -284,4 +300,42 @@ Dacă doriți o experiență cât mai bună, atunci &lt;b&gt;dezinstalați&lt;/b
   <string name="morphe_settings_delete">Șterge</string>
   <string name="morphe_settings_remove">Elimină</string>
   <string name="morphe_settings_update">Actualizează</string>
+  <!-- Settings assistant -->
+  <string name="morphe_settings_assistant_title">Descrie ce îți dorești</string>
+  <string name="morphe_settings_assistant_summary_gemini">Gemini găsește setările potrivite pentru tine</string>
+  <string name="morphe_settings_assistant_summary_search">Găsește setările potrivite prin descrierea acestora</string>
+  <string name="morphe_settings_assistant_summary_local">Căutarea AI de pe telefonul tău găsește setările în funcție de ceea ce vrei să spui</string>
+  <string name="morphe_settings_assistant_suggestions">Sugestii AI</string>
+  <string name="morphe_settings_assistant_best_matches">Cele mai bune potriviri</string>
+  <string name="morphe_settings_ai_search_title">Căutare AI</string>
+  <string name="morphe_settings_ai_search_summary">Găsește setările descriind ceea ce dorești</string>
+  <string name="morphe_settings_ai_search_summary_unavailable">Căutarea AI este disponibilă pe telefoanele mai noi</string>
+  <string name="morphe_settings_ai_search_delete_title">Șterge descărcarea pentru căutarea AI?</string>
+  <string name="morphe_settings_ai_search_delete_message">Eliberează %s. Dacă activezi din nou căutarea AI, aceasta se va descărca din nou prin Wi-Fi.</string>
+  <string name="morphe_settings_ai_search_delete_confirm">Șterge</string>
+  <string name="morphe_settings_ai_search_delete_keep">Păstrează</string>
+  <string name="morphe_settings_assistant_downloading">Pregătire Gemini… %d%%</string>
+  <string name="morphe_settings_assistant_downloading_starting">Pregătire Gemini…</string>
+  <string name="morphe_settings_assistant_looking">Căutare în %1$s…</string>
+  <string name="morphe_settings_assistant_unavailable">Răspunsurile inteligente necesită un telefon cu Gemini Nano. Se utilizează căutarea în schimb</string>
+  <string name="morphe_settings_assistant_unavailable_download">Acest telefon nu are Gemini Nano. Descărcați căutarea AI pentru a găsi setările în funcție de ceea ce doriți, sau continuați să utilizați căutarea prin cuvinte</string>
+  <string name="morphe_settings_assistant_model_failed">Căutarea AI nu a putut fi lansată pe acest telefon. Se utilizează căutarea prin cuvinte în schimb</string>
+  <string name="morphe_settings_assistant_model_download">Descărcați căutarea AI</string>
+  <string name="morphe_settings_assistant_model_download_title">Descărcați căutarea AI?</string>
+  <string name="morphe_settings_assistant_model_download_message">Căutarea AI găsește setările în funcție de ceea ce doriți, nu doar după cuvintele tastate. Aceasta descarcă %s o singură dată și rulează pe telefonul dvs., astfel încât ceea ce tastați nu părăsește niciodată dispozitivul.</string>
+  <string name="morphe_settings_assistant_model_download_confirm">Descărcare</string>
+  <string name="morphe_settings_assistant_model_cancel">Anulează descărcarea</string>
+  <string name="morphe_settings_assistant_model_downloading">Se descarcă căutarea AI… %d%%</string>
+  <string name="morphe_settings_assistant_model_verifying">Se verifică descărcarea…</string>
+  <string name="morphe_settings_assistant_model_loading">Se inițiază căutarea AI…</string>
+  <string name="morphe_settings_assistant_model_indexing">Se pregătește căutarea AI… %d%%</string>
+  <string name="morphe_settings_assistant_model_download_failed">Descărcarea a eșuat. Verificați conexiunea și încercați din nou.</string>
+  <string name="morphe_settings_assistant_model_no_space">Spațiu de stocare insuficient. Descărcarea necesită %s liber.</string>
+  <string name="morphe_settings_assistant_no_match">Morphe nu poate face asta încă</string>
+  <string name="morphe_settings_assistant_reason_match">Corespunde cu „%s”</string>
+  <string name="morphe_settings_assistant_linked_reason">Menționat de %1$s mai sus</string>
+  <string name="morphe_settings_assistant_more">Alte setări care ar putea ajuta</string>
+  <string name="morphe_settings_assistant_builtin_header">În setările proprii ale %1$s</string>
+  <string name="morphe_settings_assistant_builtin_help">Atingeți pentru a deschide setările %1$s, apoi urmați calea.</string>
+  <string name="morphe_settings_assistant_builtin_open_cd">%1$s, deschide setările %2$s</string>
 </resources>

@@ -16,6 +16,10 @@
         <string name="summary_key">"First 'item' text
 Second \"item\" text"</string>
 
+    Optional <setting key>_ai_hint strings are only read by the AI settings search and are never
+    shown in the app. Use them to describe what a setting does, or the problem it fixes, in
+    everyday words that are not already in the title or summary.
+
 -->
 <resources>
   <!-- ad.hideAdsPatch -->
@@ -682,7 +686,8 @@ Second \"item\" text"</string>
   <string name="morphe_community_captions_title">啟用社群字幕</string>
   <string name="morphe_community_captions_summary">將目前的 YouTube 影片 ID 發送到 NekoCap 以尋找公開字幕。僅在您選擇軌道時才會獲取字幕內容。</string>
   <string name="morphe_community_captions_provider">NekoCap</string>
-  <string name="morphe_community_captions_track">%1$s · %2$s\n%3$s · %4$d 個讚</string>
+  <string name="morphe_community_captions_track">"%1$s · %2$s
+%3$s · %4$s 個讚"</string>
   <string name="morphe_community_captions_unknown_author">未知翻譯者</string>
   <string name="morphe_community_captions_verified">已驗證</string>
   <string name="morphe_community_captions_unverified">未驗證</string>
@@ -862,31 +867,18 @@ Android 無障礙設定和發行商刻意設定的位置可能會優先於此設
   <string name="morphe_caption_language_order_empty">由 YouTube 選擇語言</string>
   <string name="morphe_caption_favorites_title">最愛語言</string>
   <string name="morphe_caption_favorites_empty">沒有最愛語言</string>
-  <string name="morphe_caption_language_add">新增語言</string>
-  <string name="morphe_caption_language_up">上移</string>
-  <string name="morphe_caption_language_down">下移</string>
-  <string name="morphe_caption_language_remove">移除</string>
   <string name="morphe_caption_language_separator">", "</string>
   <string name="morphe_caption_translation_menu_title">自動翻譯選單</string>
   <string name="morphe_caption_translation_menu_summary">收藏、最近使用的語言以及其他語言</string>
-  <string name="morphe_caption_translation_menu_options">選單選項</string>
   <string name="morphe_caption_translation_menu_recent">顯示最近使用的語言</string>
   <string name="morphe_caption_translation_menu_additional">顯示更多語言</string>
-  <string name="morphe_caption_favorites_add">新增至收藏</string>
   <string name="morphe_caption_language_search">搜尋語言</string>
   <string name="morphe_caption_language_app">應用程式語言</string>
   <string name="morphe_caption_language_selected">所選語言</string>
   <string name="morphe_caption_language_no_matches">沒有相符的語言</string>
-  <string name="morphe_caption_language_drag">拖曳以重新排序 %s</string>
-  <string name="morphe_caption_language_action">%1$s: %2$s</string>
   <string name="morphe_caption_language_priority_hint">將使用您的第一個可用語言。</string>
   <string name="morphe_caption_language_available">可用語言</string>
-  <string name="morphe_caption_language_limit">最多 %d 種語言。請移除其中一種以新增另一種。</string>
-  <string name="morphe_caption_language_modes">語言模式</string>
-  <string name="morphe_caption_language_priority_row">優先順序 %1$d, %2$s</string>
-  <string name="morphe_caption_language_unsaved_title">未儲存的變更</string>
-  <string name="morphe_caption_language_unsaved_message">要直接返回而不儲存您的語言偏好設定嗎？</string>
-  <string name="morphe_caption_language_discard">捨棄變更</string>
+  <string name="morphe_caption_language_limit">最多 %s 種語言。請移除一種以新增另一種。</string>
   <string name="morphe_caption_menu_favorites_summary">最愛：%s</string>
   <string name="morphe_caption_menu_recent_enabled">開啟最近使用的語言</string>
   <string name="morphe_caption_menu_additional_enabled">開啟更多語言</string>
@@ -899,7 +891,6 @@ Android 無障礙設定和發行商刻意設定的位置可能會優先於此設
   <string name="morphe_secondary_caption_language_summary">選擇語言後，請在播放器的「字幕」功能表中開啟「雙語字幕」。上傳的軌道將保留其時間軸和樣式。如果是由外部服務翻譯字幕，應用程式會將字幕文本傳送至該服務。</string>
   <string name="morphe_stable_caption_blocks_title">穩定字幕區塊</string>
   <string name="morphe_stable_caption_blocks_summary">將自動產生的字幕顯示為完整區塊</string>
-  <string name="morphe_caption_secondary_picker_hint">選擇第二種字幕語言。在播放期間，開啟播放器的「字幕」功能表並開啟「雙語字幕」。</string>
   <string name="morphe_caption_secondary_status_preparing">正在準備第二種字幕……</string>
   <string name="morphe_caption_secondary_status_unavailable">無法使用第二種字幕</string>
   <string name="morphe_caption_secondary_status_retry">暫時無法提供第二字幕翻譯</string>
@@ -1094,6 +1085,8 @@ Android 無障礙設定和發行商刻意設定的位置可能會優先於此設
   <string name="morphe_enhanced_ambient_mode_smoothing_summary">燈光追隨影片所需的時間。設定為 0 時，將緊隨影片變化</string>
   <string name="morphe_enhanced_ambient_mode_strength_title">光線強度</string>
   <string name="morphe_enhanced_ambient_mode_strength_summary">設定手錶頁面和黑色區塊的光線強度</string>
+  <string name="morphe_shorts_ambient_mode_title">Shorts 微光效果</string>
+  <string name="morphe_shorts_ambient_mode_summary">在 Shorts 周圍的深色區域填入與影片顏色相符的柔和光芒</string>
   <!-- layout.hide.autoplaypreview.hideAutoplayPreviewPatch -->
   <string name="morphe_hide_autoplay_preview_title">隱藏自動播放預覽</string>
   <string name="morphe_hide_autoplay_preview_summary">隱藏自動播放預覽</string>
@@ -1127,6 +1120,7 @@ Android 無障礙設定和發行商刻意設定的位置可能會優先於此設
   <string name="morphe_hide_channel_watermark_title">隱藏頻道浮水印</string>
   <string name="morphe_hide_chapters_button_title">隱藏「章節」按鈕</string>
   <string name="morphe_hide_community_posts_title">隱藏社群貼文</string>
+  <string name="morphe_hide_community_posts_screen_summary">選擇要在何處隱藏社群貼文</string>
   <string name="morphe_hide_compact_banner_title">隱藏精簡橫幅</string>
   <string name="morphe_hide_compact_banner_summary">隱藏精簡的橫幅和某些元件之間的間距</string>
   <string name="morphe_hide_crowdfunding_box_title">隱藏群眾募資方塊</string>
@@ -1738,9 +1732,9 @@ Android 無障礙設定和發行商刻意設定的位置可能會優先於此設
   <!-- layout.scrolling.disableScrollSpeedLimitPatch -->
   <string name="morphe_disable_scrolling_speed_limit_title">停用捲動速度限制</string>
   <!-- layout.shortsactionbuttons.shortsActionButtonsPatch -->
-  <string name="morphe_shorts_clear_screen_button_title">顯示「清除螢幕」按鈕</string>
+  <string name="morphe_shorts_clear_screen_button_title">顯示「清空畫面」按鈕</string>
   <!-- 'Clear Screen' should be translated using the same localized wording YouTube displays for the menu. -->
-  <string name="morphe_shorts_clear_screen_button_label">清除螢幕</string>
+  <string name="morphe_shorts_clear_screen_button_label">清空畫面</string>
   <string name="morphe_shorts_download_action_button_title">顯示下載按鈕</string>
   <!-- layout.shortsautoplay.shortsAutoplayPatch -->
   <string name="morphe_shorts_autoplay_title">自動播放 Shorts</string>
@@ -1953,13 +1947,13 @@ Android 無障礙設定和發行商刻意設定的位置可能會優先於此設
   <string name="morphe_ghost_play_channels_loading_details">正在載入最近的影片……</string>
   <string name="morphe_ghost_play_channels_no_recent_videos">找不到最近的影片（點擊以重試）</string>
   <string name="morphe_ghost_play_channels_recent_videos">最近的影片</string>
-  <string name="morphe_ghost_play_channels_search_count">找到 %d 個頻道 — 點擊「新增」以啟用自動 Ghost</string>
+  <string name="morphe_ghost_play_channels_search_count">找到 %s 個頻道 — 點擊「新增」以啟用自動幽靈模式</string>
   <string name="morphe_ghost_play_channels_search_error">搜尋失敗。請檢查您的連線後再試一次。</string>
   <string name="morphe_ghost_play_channels_search_guide">輸入頻道名稱、@handle 或 YouTube 頻道 URL，然後點擊搜尋</string>
   <string name="morphe_ghost_play_channels_search_hint">頻道名稱、@handle 或 URL……</string>
   <string name="morphe_ghost_play_channels_search_no_results">找不到該查詢的頻道</string>
   <string name="morphe_ghost_play_channels_searching">正在搜尋 YouTube 頻道……</string>
-  <string name="morphe_ghost_play_channels_tab_saved">已新增 (%d)</string>
+  <string name="morphe_ghost_play_channels_tab_saved">已新增 (%s)</string>
   <string name="morphe_ghost_play_channels_tab_search">搜尋 &amp; 新增</string>
   <string name="morphe_ghost_play_enabled_title">啟用幽靈模式</string>
   <string name="morphe_ghost_play_enabled_summary">允許觀看選定的影片、Shorts、搜尋、頻道或整個工作階段，而不會影響觀看紀錄或推薦內容</string>
@@ -1984,7 +1978,7 @@ Android 無障礙設定和發行商刻意設定的位置可能會優先於此設
   <string name="morphe_ghost_play_history_item_removed_toast">已從本地 Ghost 記錄中移除</string>
   <string name="morphe_ghost_play_history_limit_title">本地 Ghost 歷史記錄上限</string>
   <string name="morphe_ghost_play_history_limit_summary">裝置上保留的最大影片數量（最舊的項目將自動移除）</string>
-  <string name="morphe_ghost_play_history_limit_summary_active">%1$s · 已儲存 %2$d 部影片 (%3$s)</string>
+  <string name="morphe_ghost_play_history_limit_summary_active">%1$s · 已儲存 %2$s 部影片 (%3$s)</string>
   <string name="morphe_ghost_play_history_limit_summary_empty">%1$s · 未儲存任何影片</string>
   <string name="morphe_ghost_play_history_limit_100">100 部影片</string>
   <string name="morphe_ghost_play_history_limit_500">500 部影片</string>
@@ -1992,27 +1986,27 @@ Android 無障礙設定和發行商刻意設定的位置可能會優先於此設
   <string name="morphe_ghost_play_history_limit_unlimited">無限制</string>
   <string name="morphe_ghost_play_history_no_match">本機幽靈模式歷史記錄中沒有符合的影片</string>
   <string name="morphe_ghost_play_history_search_hint">透過影片標題或頻道篩選……</string>
-  <string name="morphe_ghost_play_history_subtitle_size">%d 部影片 (%s) · 點擊以在幽靈模式中恢復，長按以移除</string>
+  <string name="morphe_ghost_play_history_subtitle_size">%s 部影片 (%s) · 點擊以在幽靈模式下恢復，長按以移除</string>
   <string name="morphe_ghost_play_local_history_title">保留本地幽靈紀錄</string>
   <string name="morphe_ghost_play_local_history_summary">僅在目前裝置上記錄 Ghost 模式影片和播放位置（絕不會傳送到 YouTube）</string>
   <string name="morphe_ghost_play_manage_channels_title">頻道自動幽靈化</string>
   <string name="morphe_ghost_play_manage_channels_summary">搜尋、新增、檢查並管理始終以幽靈模式播放的頻道</string>
-  <string name="morphe_ghost_play_manage_channels_summary_count">已設定 %d 個頻道 — 點擊以搜尋、檢查或移除</string>
+  <string name="morphe_ghost_play_manage_channels_summary_count">已設定 %s 個頻道 — 點擊以搜尋、檢查或移除</string>
   <string name="morphe_ghost_play_mode_active_title">幽靈模式已啟用</string>
   <string name="morphe_ghost_play_mode_active_summary">開啟後，您從推薦 feed、相關影片或搜尋中正常開啟的每段影片都將在幽靈模式下播放，無需使用三點選單，且搜尋記錄將不會被儲存</string>
   <string name="morphe_ghost_play_persist_mode_title">在重新啟動後記住 Ghost 模式</string>
   <string name="morphe_ghost_play_persist_mode_summary">即使在關閉並重新開啟 YouTube 後，仍保持 Ghost 模式開啟</string>
   <string name="morphe_ghost_play_player_button_title">顯示幽靈模式按鈕</string>
   <string name="morphe_ghost_play_player_button_summary">在影片播放器中顯示幽靈模式切換按鈕（長按可開啟快速控制）</string>
-  <string name="morphe_ghost_play_quick_channel_count">已設定 %d 個頻道</string>
-  <string name="morphe_ghost_play_quick_channel_manage_btn">列表 (%d)</string>
+  <string name="morphe_ghost_play_quick_channel_count">已設定 %s 個頻道</string>
+  <string name="morphe_ghost_play_quick_channel_manage_btn">列表 (%s)</string>
   <string name="morphe_ghost_play_quick_channel_state_off">此頻道已關閉自動幽靈模式</string>
   <string name="morphe_ghost_play_quick_channel_state_on">此頻道已開啟自動幽靈模式</string>
   <string name="morphe_ghost_play_quick_power_hint">點擊以切換幽靈模式</string>
   <string name="morphe_ghost_play_quick_timer_title">定時幽靈模式</string>
   <string name="morphe_ghost_play_quick_timer_cancel_keep_on">清除計時器 (保持開啟)</string>
   <string name="morphe_ghost_play_quick_timer_change">變更時間</string>
-  <string name="morphe_ghost_play_quick_timer_running">計時器運作中 · 剩餘 %d 分鐘</string>
+  <string name="morphe_ghost_play_quick_timer_running">計時器運行中 · 剩餘 %s 分鐘</string>
   <string name="morphe_ghost_play_quick_timer_running_sub">結束後將自動返回一般模式</string>
   <string name="morphe_ghost_play_quick_timer_sub">點擊以選擇時長</string>
   <string name="morphe_ghost_play_session_off_toast">幽靈模式已關閉 — 回到正常播放</string>
@@ -2022,16 +2016,16 @@ Android 無障礙設定和發行商刻意設定的位置可能會優先於此設
   <string name="morphe_ghost_play_timer_cancelled_keep_on_toast">計時器已清除 — 幽靈模式保持開啟</string>
   <string name="morphe_ghost_play_timer_custom_hint">自訂分鐘數 (1–720)……</string>
   <string name="morphe_ghost_play_timer_invalid_toast">請輸入 1 到 720 分鐘之間的時長</string>
-  <string name="morphe_ghost_play_timer_set_toast">幽靈模式已啟用 %d 分鐘</string>
+  <string name="morphe_ghost_play_timer_set_toast">幽靈模式已開啟 %s 分鐘</string>
   <string name="morphe_ghost_play_toolbar_button_title">在頂端工具列顯示 Ghost 模式切換開關</string>
   <string name="morphe_ghost_play_toolbar_button_summary">在頂端工具列圖標旁放置一個精簡的 Ghost 模式切換開關（點擊以切換，長按以進行快速控制）</string>
-  <string name="morphe_ghost_play_toolbar_timed_badge">%dm</string>
+  <string name="morphe_ghost_play_toolbar_timed_badge">%sm</string>
   <string name="morphe_ghost_play_video_active_toast">Ghost 模式已啟用 — 觀看記錄和推薦內容已受到保護</string>
   <string name="morphe_ghost_play_video_off_toast">此影片已關閉 Ghost 模式</string>
   <string name="morphe_ghost_play_view_history_title">開啟本地 Ghost 歷史記錄</string>
   <string name="morphe_ghost_play_view_history_summary">在 Ghost 模式中查看、搜尋、恢復，或清除您的裝置歷史記錄</string>
   <string name="morphe_ghost_play_view_history_summary_empty">尚未錄製任何影片 (僅儲存在此裝置上)</string>
-  <string name="morphe_ghost_play_view_history_summary_count">裝置上儲存了 %1$d 部影片 (%2$s) — 點擊以查看或恢復</string>
+  <string name="morphe_ghost_play_view_history_summary_count">裝置上已儲存 %1$s 部影片 (%2$s) — 點擊以查看或恢復</string>
   <!-- misc.settings.settingsPatch -->
   <string name="morphe_native_snackbar_title">在 YouTube Snackbar 中顯示訊息</string>
   <string name="morphe_native_snackbar_summary">Morphe 訊息（如玩家按鈕的確認）會顯示於 YouTube Snackbar，而非彈出式視窗</string>
@@ -2448,4 +2442,9 @@ AVC (H.264)
   <string name="morphe_export_transcript_saved">轉錄稿已儲存</string>
   <string name="morphe_export_transcript_error">無法儲存轉錄稿</string>
   <string name="morphe_captions_about_community_ass_summary">ASS/SSA 社群軌道使用 libass 來處理作者定義的樣式與動畫。其佈局遵循指令碼而非一般的外觀控制項。缺少字體可能會改變結果。如果無法載入原生函式庫，例如在某些 Root 安裝的情況下，則不會列出這些軌道。</string>
+  <!-- misc.assistant.settingsAssistantPatch -->
+  <string name="morphe_youtube_builtin_appearance_title">外觀</string>
+  <string name="morphe_youtube_builtin_playback_in_feeds_title">動態消息中的播放</string>
+  <string name="morphe_youtube_builtin_app_language_title">應用程式語言</string>
+  <string name="morphe_youtube_builtin_notifications_title">通知</string>
 </resources>

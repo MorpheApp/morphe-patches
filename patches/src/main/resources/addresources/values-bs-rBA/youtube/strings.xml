@@ -16,6 +16,10 @@
         <string name="summary_key">"First 'item' text
 Second \"item\" text"</string>
 
+    Optional <setting key>_ai_hint strings are only read by the AI settings search and are never
+    shown in the app. Use them to describe what a setting does, or the problem it fixes, in
+    everyday words that are not already in the title or summary.
+
 -->
 <resources>
   <!-- ad.hideAdsPatch -->
@@ -684,7 +688,8 @@ Da biste pristupili Postavkama, omogućite gumb Postavke putem Navigacija $\righ
   <string name="morphe_community_captions_title">Omogući titlove zajednice</string>
   <string name="morphe_community_captions_summary">Pošaljite trenutni YouTube ID videozapisa u NekoCap kako biste pronašli javne titlove. Sadržaj titlova preuzima se samo kada odaberete traku.</string>
   <string name="morphe_community_captions_provider">NekoCap</string>
-  <string name="morphe_community_captions_track">%1$s · %2$s\n%3$s · %4$d sviđanja</string>
+  <string name="morphe_community_captions_track">"%1$s · %2$s
+%3$s · %4$s sviđanja"</string>
   <string name="morphe_community_captions_unknown_author">Nepoznati prevodilac</string>
   <string name="morphe_community_captions_verified">Verifikovano</string>
   <string name="morphe_community_captions_unverified">Neverifikovano</string>
@@ -864,31 +869,18 @@ Transkript mora biti dostupan. SRT i WebVTT koriste njegove dostupne vremenske o
   <string name="morphe_caption_language_order_empty">YouTube bira jezik</string>
   <string name="morphe_caption_favorites_title">Omiljeni jezici</string>
   <string name="morphe_caption_favorites_empty">Nema omiljenih jezika</string>
-  <string name="morphe_caption_language_add">Dodaj jezik</string>
-  <string name="morphe_caption_language_up">Pomjeri prema gore</string>
-  <string name="morphe_caption_language_down">Pomjeri prema dolje</string>
-  <string name="morphe_caption_language_remove">Ukloni</string>
   <string name="morphe_caption_language_separator">", "</string>
   <string name="morphe_caption_translation_menu_title">Meni za auto-prevod</string>
   <string name="morphe_caption_translation_menu_summary">Omiljeni, nedavni i dodatni jezici</string>
-  <string name="morphe_caption_translation_menu_options">Opcije menija</string>
   <string name="morphe_caption_translation_menu_recent">Prikaži nedavne jezike</string>
   <string name="morphe_caption_translation_menu_additional">Prikaži više jezika</string>
-  <string name="morphe_caption_favorites_add">Dodaj omiljeno</string>
   <string name="morphe_caption_language_search">Pretraži jezike</string>
   <string name="morphe_caption_language_app">Jezik aplikacije</string>
   <string name="morphe_caption_language_selected">Odabrani jezici</string>
   <string name="morphe_caption_language_no_matches">Nema odgovarajućih jezika</string>
-  <string name="morphe_caption_language_drag">Prevucite za ponovno uređivanje %s</string>
-  <string name="morphe_caption_language_action">%1$s: %2$s</string>
   <string name="morphe_caption_language_priority_hint">Koristi se vaš prvi dostupni jezik.</string>
   <string name="morphe_caption_language_available">Dostupni jezici</string>
-  <string name="morphe_caption_language_limit">Do %d jezika. Uklonite jedan da biste dodali drugi.</string>
-  <string name="morphe_caption_language_modes">Režimi jezika</string>
-  <string name="morphe_caption_language_priority_row">Prioritet %1$d, %2$s</string>
-  <string name="morphe_caption_language_unsaved_title">Nesnimljene izmjene</string>
-  <string name="morphe_caption_language_unsaved_message">Vratiti se bez spremanja preferencija jezika?</string>
-  <string name="morphe_caption_language_discard">Odbaci izmjene</string>
+  <string name="morphe_caption_language_limit">Do %s jezika. Uklonite jedan da biste dodali drugi.</string>
   <string name="morphe_caption_menu_favorites_summary">Omiljeni: %s</string>
   <string name="morphe_caption_menu_recent_enabled">Nedavni jezici uključeni</string>
   <string name="morphe_caption_menu_additional_enabled">Više jezika uključeno</string>
@@ -901,7 +893,6 @@ Transkript mora biti dostupan. SRT i WebVTT koriste njegove dostupne vremenske o
   <string name="morphe_secondary_caption_language_summary">Nakon odabira jezika, uključite dvojezične titlove u izborniku Titlovi u plejeru. Preneseni zapisi zadržavaju svoje vrijeme i stilove. Ako eksterni servis prevodi titlove, aplikacija šalje tekst titlova tom servisu.</string>
   <string name="morphe_stable_caption_blocks_title">Stabilni blokovi titlova</string>
   <string name="morphe_stable_caption_blocks_summary">Prikaži automatske titlove kao kompletne blokove</string>
-  <string name="morphe_caption_secondary_picker_hint">Odaberite drugi jezik titlova. Tokom reprodukcije otvorite meni Titlovi u plejeru i uključite Dvojezični titlovi.</string>
   <string name="morphe_caption_secondary_status_preparing">Pripremanje drugih titlova…</string>
   <string name="morphe_caption_secondary_status_unavailable">Drugi titlovi nisu dostupni</string>
   <string name="morphe_caption_secondary_status_retry">Prevod drugog titla je privremeno nedostupan</string>
@@ -1096,6 +1087,8 @@ Automobilski izgled
   <string name="morphe_enhanced_ambient_mode_smoothing_summary">Koliko vremena je potrebno da svjetlo prati video. Sa 0 prati video vrlo blisko</string>
   <string name="morphe_enhanced_ambient_mode_strength_title">Jačina svjetla</string>
   <string name="morphe_enhanced_ambient_mode_strength_summary">Koliko je svjetlo jako na stranici sata i crnim trakama</string>
+  <string name="morphe_shorts_ambient_mode_title">Shorts ambijentalni način rada</string>
+  <string name="morphe_shorts_ambient_mode_summary">Popunjava tamne oblasti oko Shorts videa blagim sjajem u bojama videa</string>
   <!-- layout.hide.autoplaypreview.hideAutoplayPreviewPatch -->
   <string name="morphe_hide_autoplay_preview_title">Sakrij pregled automatskog puštanja</string>
   <string name="morphe_hide_autoplay_preview_summary">Sakriva pregled sljedećeg videa u punom zaslonu prije početka automatskog puštanja</string>
@@ -1129,6 +1122,7 @@ Postavke → Reprodukcija (ili Automatsko puštanje) → Automatsko puštanje sl
   <string name="morphe_hide_channel_watermark_title">Sakrij vodeni žig kanala</string>
   <string name="morphe_hide_chapters_button_title">Sakrij dugme Poglavlja</string>
   <string name="morphe_hide_community_posts_title">Sakrij objave zajednice</string>
+  <string name="morphe_hide_community_posts_screen_summary">Odaberite gdje sakriti objave zajednice</string>
   <string name="morphe_hide_compact_banner_title">Sakrij kompaktne banere</string>
   <string name="morphe_hide_compact_banner_summary">Skriva kompaktne banere i razmake između određenih komponenti</string>
   <string name="morphe_hide_crowdfunding_box_title">Sakrij okvir za crowdfunding</string>
@@ -1955,13 +1949,13 @@ Lista se preuzima sa GitHub-a, a videozapisi se filtriraju na vašem uređaju"</
   <string name="morphe_ghost_play_channels_loading_details">Učitavanje nedavnih videozapisa…</string>
   <string name="morphe_ghost_play_channels_no_recent_videos">Nijedan nedavni videozapis nije pronađen (dodirnite za ponovni pokušaj)</string>
   <string name="morphe_ghost_play_channels_recent_videos">Nedavni videozapisi</string>
-  <string name="morphe_ghost_play_channels_search_count">%d kanala pronađeno — dodirnite Dodaj da omogućite auto-ghost</string>
+  <string name="morphe_ghost_play_channels_search_count">Pronađeno %s kanala — dodirnite Dodaj da biste omogućili auto-ghost</string>
   <string name="morphe_ghost_play_channels_search_error">Pretraživanje nije uspjelo. Provjerite svoju vezu i pokušajte ponovo.</string>
   <string name="morphe_ghost_play_channels_search_guide">Unesite naziv kanala, @handle ili YouTube URL kanala i dodirnite Pretraži</string>
   <string name="morphe_ghost_play_channels_search_hint">Naziv kanala, @handle ili URL…</string>
   <string name="morphe_ghost_play_channels_search_no_results">Nijedan kanal nije pronađen za taj upit</string>
   <string name="morphe_ghost_play_channels_searching">Pretraživanje YouTube kanala…</string>
-  <string name="morphe_ghost_play_channels_tab_saved">Dodano (%d)</string>
+  <string name="morphe_ghost_play_channels_tab_saved">Dodano (%s)</string>
   <string name="morphe_ghost_play_channels_tab_search">Pretraži &amp; Dodaj</string>
   <string name="morphe_ghost_play_enabled_title">Omogući Ghost režim</string>
   <string name="morphe_ghost_play_enabled_summary">Omogućava gledanje odabranih videozapisa, Shorts-a, pretrage, kanala ili cijelih sesija bez utjecaja na historiju gledanja ili preporuke</string>
@@ -1986,7 +1980,7 @@ Lista se preuzima sa GitHub-a, a videozapisi se filtriraju na vašem uređaju"</
   <string name="morphe_ghost_play_history_item_removed_toast">Uklonjeno iz lokalne Ghost historije</string>
   <string name="morphe_ghost_play_history_limit_title">Limit lokalne Ghost historije</string>
   <string name="morphe_ghost_play_history_limit_summary">Maksimalan broj videozapisa koji se čuvaju na uređaju (najstariji unosi se automatski uklanjaju)</string>
-  <string name="morphe_ghost_play_history_limit_summary_active">%1$s · %2$d videa sačuvana (%3$s)</string>
+  <string name="morphe_ghost_play_history_limit_summary_active">%1$s · sačuvano %2$s videozapisa (%3$s)</string>
   <string name="morphe_ghost_play_history_limit_summary_empty">%1$s · Nema sačuvanih videozapisa</string>
   <string name="morphe_ghost_play_history_limit_100">100 videozapisa</string>
   <string name="morphe_ghost_play_history_limit_500">500 videozapisa</string>
@@ -1994,27 +1988,27 @@ Lista se preuzima sa GitHub-a, a videozapisi se filtriraju na vašem uređaju"</
   <string name="morphe_ghost_play_history_limit_unlimited">Neograničeno</string>
   <string name="morphe_ghost_play_history_no_match">Nema odgovarajućih videozapisa u lokalnoj Ghost historiji</string>
   <string name="morphe_ghost_play_history_search_hint">Filtriraj po naslovu videa ili kanalu…</string>
-  <string name="morphe_ghost_play_history_subtitle_size">%d videa (%s) · dodirnite za nastavak u Ghost modu, zadržite za uklanjanje</string>
+  <string name="morphe_ghost_play_history_subtitle_size">%s videozapisa (%s) · dodirnite za nastavak u Ghost načinu, zadržite za uklanjanje</string>
   <string name="morphe_ghost_play_local_history_title">Zadrži lokalnu Ghost historiju</string>
   <string name="morphe_ghost_play_local_history_summary">Pamti Ghost mode videozapise i pozicije reprodukcije samo na ovom uređaju (nikada se ne šalje na YouTube)</string>
   <string name="morphe_ghost_play_manage_channels_title">Auto-ghost kanali</string>
   <string name="morphe_ghost_play_manage_channels_summary">Pretražite, dodajte, pregledajte i upravljajte kanalima koji se uvijek 재생iraju u Ghost modu</string>
-  <string name="morphe_ghost_play_manage_channels_summary_count">%d kanala konfigurisanih — dodirnite da pretražite, pregledate ili uklonite</string>
+  <string name="morphe_ghost_play_manage_channels_summary_count">Konfigurisano %s kanala — dodirnite za pretragu, pregled ili uklanjanje</string>
   <string name="morphe_ghost_play_mode_active_title">Ghost režim je aktivan</string>
   <string name="morphe_ghost_play_mode_active_summary">Kada je UKLJUČENO, svaki video koji normalno otvorite iz feedova, povezanih videozapisa ili pretrage reproducira se u Ghost načinu rada bez korištenja izbornika s tri točke, a pretrage se ne spremaju u historiju pretrage</string>
   <string name="morphe_ghost_play_persist_mode_title">Zapamti Ghost mode nakon ponovnog pokretanja</string>
   <string name="morphe_ghost_play_persist_mode_summary">Zadržava Ghost mode UKLJUČENIM čak i nakon zatvaranja i ponovnog otvaranja YouTube</string>
   <string name="morphe_ghost_play_player_button_title">Prikaži dugme za Ghost mode</string>
   <string name="morphe_ghost_play_player_button_summary">Prikazuje dugme preklopnika za Ghost mode u video plejeru (dugo pritisnite za brze kontrole)</string>
-  <string name="morphe_ghost_play_quick_channel_count">%d kanala konfigurisanih</string>
-  <string name="morphe_ghost_play_quick_channel_manage_btn">Lista (%d)</string>
+  <string name="morphe_ghost_play_quick_channel_count">Konfigurisano %s kanala</string>
+  <string name="morphe_ghost_play_quick_channel_manage_btn">Lista (%s)</string>
   <string name="morphe_ghost_play_quick_channel_state_off">Auto-ghost ISKLJUČEN za ovaj kanal</string>
   <string name="morphe_ghost_play_quick_channel_state_on">Auto-ghost UKLJUČEN za ovaj kanal</string>
   <string name="morphe_ghost_play_quick_power_hint">Dodirnite za prebacivanje Ghost načina</string>
   <string name="morphe_ghost_play_quick_timer_title">Ghost način s tajmerom</string>
   <string name="morphe_ghost_play_quick_timer_cancel_keep_on">Obriši tajmer (ostavi UKLJUČENO)</string>
   <string name="morphe_ghost_play_quick_timer_change">Promijeni vrijeme</string>
-  <string name="morphe_ghost_play_quick_timer_running">Tajmer je aktivan · Preostalo %d min</string>
+  <string name="morphe_ghost_play_quick_timer_running">Tajmer je aktivan · preostalo %s min</string>
   <string name="morphe_ghost_play_quick_timer_running_sub">Automatski se vraća u normalni način po završetku</string>
   <string name="morphe_ghost_play_quick_timer_sub">Dodirnite da odaberete trajanje</string>
   <string name="morphe_ghost_play_session_off_toast">Ghost mode ISKLJUČEN — povratak na normalno puštanje</string>
@@ -2024,16 +2018,16 @@ Lista se preuzima sa GitHub-a, a videozapisi se filtriraju na vašem uređaju"</
   <string name="morphe_ghost_play_timer_cancelled_keep_on_toast">Tajmer obrisan — Ghost mode ostaje UKLJUČEN</string>
   <string name="morphe_ghost_play_timer_custom_hint">Prilagođene minute (1–720)…</string>
   <string name="morphe_ghost_play_timer_invalid_toast">Unesite trajanje između 1 i 720 minuta</string>
-  <string name="morphe_ghost_play_timer_set_toast">Ghost mode aktivan za %d minuta</string>
+  <string name="morphe_ghost_play_timer_set_toast">Ghost režim je aktivan %s minuta</string>
   <string name="morphe_ghost_play_toolbar_button_title">Prikaži preklopnik za Ghost mode u gornjoj traci</string>
   <string name="morphe_ghost_play_toolbar_button_summary">Postavlja kompaktni preklopnik za Ghost mode pored ikona u gornjoj traci (dodirnite za prebacivanje, dugo pritisnite za brze kontrole)</string>
-  <string name="morphe_ghost_play_toolbar_timed_badge">%dm</string>
+  <string name="morphe_ghost_play_toolbar_timed_badge">%sm</string>
   <string name="morphe_ghost_play_video_active_toast">Ghost način je aktivan — historija gledanja i preporuke su zaštićene</string>
   <string name="morphe_ghost_play_video_off_toast">Ghost mode ISKLJUČEN za ovaj video</string>
   <string name="morphe_ghost_play_view_history_title">Otvori lokalnu Ghost historiju</string>
   <string name="morphe_ghost_play_view_history_summary">Pregledajte, pretražujte, nastavite u Ghost načinu ili obrišite historiju na uređaju</string>
   <string name="morphe_ghost_play_view_history_summary_empty">Još uvijek nema snimljenih videozapisa (spremljeno samo na ovom uređaju)</string>
-  <string name="morphe_ghost_play_view_history_summary_count">%1$d videozapisa spremljena na uređaju (%2$s) — dodirnite za pregled ili nastavak</string>
+  <string name="morphe_ghost_play_view_history_summary_count">%1$s videozapisa je sačuvano na uređaju (%2$s) — dodirnite za pregled ili nastavak</string>
   <!-- misc.settings.settingsPatch -->
   <string name="morphe_native_snackbar_title">Prikaži poruke u YouTube snackbaru</string>
   <string name="morphe_native_snackbar_summary">Morphe poruke, kao što je potvrda dugmeta plejera, prikazuju se u YouTube snackbaru umjesto u popup prozoru</string>
@@ -2451,4 +2445,5 @@ Dodirnite ovdje da otvorite OpenRouter.ai"</string>
   <string name="morphe_export_transcript_saved">Transkript je sačuvan</string>
   <string name="morphe_export_transcript_error">Transkript nije moguće sačuvati</string>
   <string name="morphe_captions_about_community_ass_summary">ASS/SSA zajednički trakovi koriste libass za napisane stilove i animacije. Njihov izgled prati skriptu, a ne uobičajene kontrole izgleda. Nedostajući fontovi mogu promijeniti rezultat. Ako se izvorni biblioteke ne mogu učitati, kao što je slučaj na nekim root instalacijama, ovi trakovi nisu navedeni.</string>
+  <!-- misc.assistant.settingsAssistantPatch -->
 </resources>

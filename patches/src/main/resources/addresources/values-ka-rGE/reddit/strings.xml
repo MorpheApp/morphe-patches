@@ -16,6 +16,10 @@
         <string name="summary_key">"First 'item' text
 Second \"item\" text"</string>
 
+    Optional <setting key>_ai_hint strings are only read by the AI settings search and are never
+    shown in the app. Use them to describe what a setting does, or the problem it fixes, in
+    everyday words that are not already in the title or summary.
+
 -->
 <resources>
   <!-- ad.hideAdsPatch -->
@@ -58,6 +62,10 @@ Second \"item\" text"</string>
   <string name="morphe_feed_auto_scroll_speed_entry_very_fast">ძალიან სწრაფი</string>
   <string name="morphe_feed_auto_scroll_start">ავტო-სქროლიংის დაწყება</string>
   <string name="morphe_feed_auto_scroll_stop">ავტო-სქროლინგის შეჩერება</string>
+  <!-- layout.snapscroll.snapFeedScrollPatch -->
+  <string name="morphe_snap_feed_scroll_title">ფიდის სწრაფი სქროლინგი</string>
+  <string name="morphe_snap_feed_scroll_summary_on">თითის სწრაფი მოძრაობით გადასვლა ხდება მომდევნო ან წინა პოსტის დასაწყისზე. ნელი გადაწევა სქროლავს ჩვეულებრივად</string>
+  <string name="morphe_snap_feed_scroll_summary_off">სწრაფი მოძრაობებით ფიდი თავისუფლად სქროლავს</string>
   <!-- layout.avatars.highQualityAvatarsPatch -->
   <string name="morphe_high_quality_avatars_title">მაღალი ხარისხის ავატარები</string>
   <string name="morphe_high_quality_avatars_summary">აჩვენებს მომხმარებლის ავატარებს სრული რეზოლუციით</string>
@@ -165,6 +173,8 @@ Second \"item\" text"</string>
   <string name="morphe_glass_navigation_bar_color_entry_auto">ავტომატური</string>
   <string name="morphe_glass_navigation_bar_color_entry_light">ღია</string>
   <string name="morphe_glass_navigation_bar_color_entry_dark">მუქი</string>
+  <string name="morphe_glass_navigation_bar_grain_title">მარცვლოვნებაonDestroy</string>
+  <string name="morphe_glass_navigation_bar_grain_summary">ნაზი მარცვლოვნება შუშაზე, როგორც დააბრაზიან აკრილიკზე. ასევე მალავს ფერების ზოლებს ძლიერი გაბუნდულებისას</string>
   <string name="morphe_glass_navigation_bar_height_title">სიმაღლე</string>
   <string name="morphe_glass_navigation_bar_height_summary">პანელის სიმაღლე ტელეფონებზე</string>
   <string name="morphe_glass_navigation_bar_label_beside_icon_title">ტექსტი ხატულის გვერდით</string>
@@ -184,6 +194,10 @@ Second \"item\" text"</string>
   <string name="morphe_glass_navigation_bar_preset_entry_material">Material 3</string>
   <string name="morphe_glass_navigation_bar_preset_entry_one_ui">One UI</string>
   <string name="morphe_glass_navigation_bar_preset_entry_color_os">ColorOS</string>
+  <string name="morphe_glass_navigation_bar_readability_title">წაკითხვადობა</string>
+  <string name="morphe_glass_navigation_bar_readability_summary">აფ𝗰ალებს გვერდს ღია ფერის დააბრაზიან შუშის უკან და აბნელებს მას მუქი შუშის უკან, რათა ხატულები და წარწერები მკაფიო დარჩეს</string>
+  <string name="morphe_glass_navigation_bar_refraction_title">რეფრაქცია</string>
+  <string name="morphe_glass_navigation_bar_refraction_summary">მატოვანი მინა ლინზასავით ახრიალებს გვერდს თავისი კიდეების უკან</string>
   <string name="morphe_glass_navigation_bar_round_ends_title">მრგვალი ბოლოები</string>
   <string name="morphe_glass_navigation_bar_round_ends_summary_on">ბოლოები სრულად მრგვალია</string>
   <string name="morphe_glass_navigation_bar_round_ends_summary_off">ბოლოებს აქვს მომრგვალებული კუთხეები</string>
@@ -191,9 +205,14 @@ Second \"item\" text"</string>
   <string name="morphe_glass_navigation_bar_search_button_summary_on">ძებნა არის მრგვალი ღილაკი ნავიგაციის პანელის გვერდით, ან პლანშეტებზე გვერდითა პანელის ქვემოთ. მისი პანელში მოსაქცევად, დაამატეთ ძებნა ნავიგაციის პანელის რედაქტირებაში</string>
   <string name="morphe_glass_navigation_bar_search_button_summary_off">ძებნა არის მთავარი გვერდის ზედა ნაწილში</string>
   <string name="morphe_glass_navigation_bar_search_button_label">ძებნა</string>
+  <string name="morphe_glass_navigation_bar_shine_title">ბრწყინვალება</string>
+  <string name="morphe_glass_navigation_bar_shine_summary">სინათლე, რომელიც ეხ trifft მინის კიდეს, უფრო მკვეთრია კუთხეებში და რბილი ნათებით არის ზედა ნაწილზე</string>
   <string name="morphe_glass_navigation_bar_show_labels_title">ლეიბლების ჩვენება</string>
   <string name="morphe_glass_navigation_bar_show_labels_summary_on">ღილაკებს აჩვენებთ თავიანთი ლეიბლები</string>
   <string name="morphe_glass_navigation_bar_show_labels_summary_off">ღილაკებზე მხოლოდ ხატულები ჩანს</string>
+  <string name="morphe_glass_navigation_bar_sliding_selection_title">გასრიალებადი არჩევანი</string>
+  <string name="morphe_glass_navigation_bar_sliding_selection_summary_on">გამოკვეთილი ნაწილი სრიალებს არჩეულ ღილაკზე</string>
+  <string name="morphe_glass_navigation_bar_sliding_selection_summary_off">გამოკვეთილი ნაწილი გადადის არჩეულ ღილაკზე სრიალების გარეშე</string>
   <string name="morphe_glass_navigation_bar_strength_title">კონტრასტი</string>
   <string name="morphe_glass_navigation_bar_strength_entry_clear">გასუფთავება</string>
   <string name="morphe_glass_navigation_bar_strength_entry_balanced">ბალანსირებული</string>
@@ -280,6 +299,8 @@ Second \"item\" text"</string>
   <string name="morphe_navigation_bar_shortcut_morphe_editor">Morphe-ის პარამეტრები</string>
   <string name="morphe_navigation_bar_shortcut_popular">პოპულარული</string>
   <string name="morphe_navigation_bar_shortcut_popular_editor">r/popular</string>
+  <string name="morphe_navigation_bar_shortcut_saved">შენახული</string>
+  <string name="morphe_navigation_bar_shortcut_saved_editor">შენახული პოსტები</string>
   <string name="morphe_navigation_bar_shortcut_settings">პარამეტრები</string>
   <string name="morphe_navigation_bar_shortcut_settings_editor">Reddit-ის პარამეტრები</string>
   <string name="morphe_navigation_bar_tab_answers">პასუხები</string>
@@ -294,7 +315,7 @@ Second \"item\" text"</string>
   <string name="morphe_navigation_bar_tabs_title">ნავიგაციის პანელის რედაქტირება</string>
   <string name="morphe_navigation_bar_tabs_dialog_summary_profile">გადააადგილეთ თანმიმდევრობის შესაცვლელად. მთავარი გვერდის წაშლა შეუძლებელია. თქვენი პროფილის წაშლის შემთხვევაში, იგი ზედა პანელში ჩემოიქმნება როგორც ხატულა. ცვლილებები ძალაში შედის Reddit-ის გადატვირთვის შემდეგ.</string>
   <string name="morphe_navigation_bar_tabs_dialog_summary">გადააადგილეთ თანმიმდევრობის შესაცვლელად. მთავარი გვერდისა და თქვენი პროფილის წაშლა შეუძლებელია. ცვლილებები ძალაში შედის Reddit-ის გადატვირთვის შემდეგ.</string>
-  <string name="morphe_navigation_bar_tabs_full">პანელი მაქსიმუმ %d ღილაკს თავსდება. სხვა ღილაკის დასამატებლად წაშალეთ ერთი მათგანი.</string>
+  <string name="morphe_navigation_bar_tabs_full">პანელი მაქსიმუმ %s ღილაკს თავს ধারণობს. სხვას დასამატებლად წაშალეთ ერთი.</string>
   <string name="morphe_navigation_bar_tabs_removed">წაშლილია</string>
   <string name="morphe_subreddit_create_button_title">შექმნის ღილაკი საზოგადოებებში</string>
   <string name="morphe_subreddit_create_button_summary">აჩვენებს პოსტის შექმნის ღილაკს კომუნიტეტებში, როდესაც \"შექმნა\" ამოღებულია ნავიგაციის პანელიდან</string>
@@ -416,6 +437,8 @@ Second \"item\" text"</string>
   <!-- layout.statusbar.seeThroughStatusBarPatch -->
   <string name="morphe_see_through_status_bar_title">გამჭვირვალე სტატუსის ზოლი</string>
   <string name="morphe_see_through_status_bar_summary">მთავარი ფიდი სქროლავს სტატუსის ზოლის ქვეშ და მასში মিলিয়েვს. მხოლოდ ტელეფონის განლაგებისთვის</string>
+  <string name="morphe_see_through_status_bar_fade_title">სტატუსის პანელის გაფერგვა</string>
+  <string name="morphe_see_through_status_bar_fade_summary">აფერადებს ფიდის ზედა ნაწილს სტატუსის პანელის ქვემოთ, რათა საათი და ხატულები წაკითხვადი დარჩეს. გამორთეთ სრულიად გამჭვირვალე სტატუსის პანელისთვის</string>
   <!-- layout.subredditdialog.removeSubRedditDialogPatch -->
   <string name="morphe_remove_mature_post_dialog_title">ზრდასრულთა პოსტის დიალოგის მოცილება</string>
   <string name="morphe_remove_mature_post_dialog_summary">ავტომატურად ეთანხმება ზრდასრულთა კონტენტის გაფრთხილებას 18+ პოსტის გახსნისას. საჭიროებს ზრდასრულთა კონტენტის ჩართვას Reddit-ის პარამეტრებში</string>
@@ -638,4 +661,5 @@ Second \"item\" text"</string>
   <string name="morphe_share_post_content_preparing">მზადდება გაზიარებისთვის…</string>
   <!-- Shared Reddit strings -->
   <string name="morphe_filters_saved">გააახლეთ ფიდი ცვლილებების ასასახად</string>
+  <!-- misc.assistant.settingsAssistantPatch -->
 </resources>

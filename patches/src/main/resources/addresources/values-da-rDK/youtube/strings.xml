@@ -16,6 +16,10 @@
         <string name="summary_key">"First 'item' text
 Second \"item\" text"</string>
 
+    Optional <setting key>_ai_hint strings are only read by the AI settings search and are never
+    shown in the app. Use them to describe what a setting does, or the problem it fixes, in
+    everyday words that are not already in the title or summary.
+
 -->
 <resources>
   <!-- ad.hideAdsPatch -->
@@ -684,7 +688,8 @@ For at få adgang til Indstillinger skal du aktivere Indstillinger-knappen via N
   <string name="morphe_community_captions_title">Aktiver community-billedtekster</string>
   <string name="morphe_community_captions_summary">Send det aktuelle YouTube-video-id til NekoCap for at finde offentlige undertekster. Undertekstindhold hentes kun, når du vælger et spor.</string>
   <string name="morphe_community_captions_provider">NekoCap</string>
-  <string name="morphe_community_captions_track">%1$s · %2$s\n%3$s · %4$d likes</string>
+  <string name="morphe_community_captions_track">"%1$s · %2$s
+%3$s · %4$s likes"</string>
   <string name="morphe_community_captions_unknown_author">Ukendt oversætter</string>
   <string name="morphe_community_captions_verified">Verificeret</string>
   <string name="morphe_community_captions_unverified">Uverificeret</string>
@@ -864,31 +869,18 @@ En transskription skal være tilgængelig. SRT og WebVTT bruger de tilgængelige
   <string name="morphe_caption_language_order_empty">YouTube vælger sproget</string>
   <string name="morphe_caption_favorites_title">Favoritsprog</string>
   <string name="morphe_caption_favorites_empty">Ingen favoritsprog</string>
-  <string name="morphe_caption_language_add">Tilføj sprog</string>
-  <string name="morphe_caption_language_up">Flyt op</string>
-  <string name="morphe_caption_language_down">Flyt ned</string>
-  <string name="morphe_caption_language_remove">Fjern</string>
   <string name="morphe_caption_language_separator">", "</string>
   <string name="morphe_caption_translation_menu_title">Menu for auto-oversættelse</string>
   <string name="morphe_caption_translation_menu_summary">Favoritter, seneste sprog og yderligere sprog</string>
-  <string name="morphe_caption_translation_menu_options">Menuindstillinger</string>
   <string name="morphe_caption_translation_menu_recent">Vis seneste sprog</string>
   <string name="morphe_caption_translation_menu_additional">Vis flere sprog</string>
-  <string name="morphe_caption_favorites_add">Tilføj favorit</string>
   <string name="morphe_caption_language_search">Søg efter sprog</string>
   <string name="morphe_caption_language_app">App-sprog</string>
   <string name="morphe_caption_language_selected">Valgte sprog</string>
   <string name="morphe_caption_language_no_matches">Ingen matchende sprog</string>
-  <string name="morphe_caption_language_drag">Træk for at omorganisere %s</string>
-  <string name="morphe_caption_language_action">%1$s: %2$s</string>
   <string name="morphe_caption_language_priority_hint">Dit første tilgængelige sprog anvendes.</string>
   <string name="morphe_caption_language_available">Tilgængelige sprog</string>
-  <string name="morphe_caption_language_limit">Op til %d sprog. Fjern et for at tilføje et andet.</string>
-  <string name="morphe_caption_language_modes">Sprogindstillinger</string>
-  <string name="morphe_caption_language_priority_row">Prioritet %1$d, %2$s</string>
-  <string name="morphe_caption_language_unsaved_title">Ugemte ændringer</string>
-  <string name="morphe_caption_language_unsaved_message">Gå tilbage uden at gemme dine sprogpræferencer?</string>
-  <string name="morphe_caption_language_discard">Annuller ændringer</string>
+  <string name="morphe_caption_language_limit">Op til %s sprog. Fjern et for at tilføje et andet.</string>
   <string name="morphe_caption_menu_favorites_summary">Favoritter: %s</string>
   <string name="morphe_caption_menu_recent_enabled">Seneste sprog til</string>
   <string name="morphe_caption_menu_additional_enabled">Flere sprog til</string>
@@ -901,7 +893,6 @@ En transskription skal være tilgængelig. SRT og WebVTT bruger de tilgængelige
   <string name="morphe_secondary_caption_language_summary">Efter at have valgt et sprog, skal du aktivere tosprogede undertekster i afspillerens menu for undertekster. Uploadede spor bevarer deres timing og stil. Hvis en ekstern tjeneste oversætter undertekster, sender appen undertekstteksten til den tjeneste.</string>
   <string name="morphe_stable_caption_blocks_title">Stabile undertekstblokke</string>
   <string name="morphe_stable_caption_blocks_summary">Vis automatiske undertekster som hele blokke</string>
-  <string name="morphe_caption_secondary_picker_hint">Vælg det andet sprog til undertekster. Under afspilning skal du åbne afspillerens menu for undertekster og aktivere tosprogede undertekster.</string>
   <string name="morphe_caption_secondary_status_preparing">Forbereder sekundære undertekster...</string>
   <string name="morphe_caption_secondary_status_unavailable">Sekundære billedtekster er utilgængelige</string>
   <string name="morphe_caption_secondary_status_retry">Den anden undertekstoversættelse er midlertidigt utilgængelig</string>
@@ -1096,6 +1087,8 @@ Automotive-layout
   <string name="morphe_enhanced_ambient_mode_smoothing_summary">Hvor lang tid det tager for lyset at følge videoen. Ved 0 følger det videoen tæt</string>
   <string name="morphe_enhanced_ambient_mode_strength_title">Lysstyrke</string>
   <string name="morphe_enhanced_ambient_mode_strength_summary">Hvor kraftigt lyset er på urskiven og de sorte bjælker</string>
+  <string name="morphe_shorts_ambient_mode_title">Shorts omsluttende tilstand</string>
+  <string name="morphe_shorts_ambient_mode_summary">Udfylder de mørke områder omkring Shorts med en blød glød i videoens farver</string>
   <!-- layout.hide.autoplaypreview.hideAutoplayPreviewPatch -->
   <string name="morphe_hide_autoplay_preview_title">Skjul forhåndsvisning af autoplay</string>
   <string name="morphe_hide_autoplay_preview_summary">Skjuler den kommende videoforhåndsvisning i fuldskærm, før automatisk afspilning starter</string>
@@ -1129,6 +1122,7 @@ Indstillinger → Afspilning (eller Automatisk afspilning) → Afspil næste vid
   <string name="morphe_hide_channel_watermark_title">Skjul kanalvandmærke</string>
   <string name="morphe_hide_chapters_button_title">Skjul kapitelknappen</string>
   <string name="morphe_hide_community_posts_title">Skjul fællesskabsopslag</string>
+  <string name="morphe_hide_community_posts_screen_summary">Vælg, hvor fællesskabets indlæg skal skjules</string>
   <string name="morphe_hide_compact_banner_title">Skjul kompakte bannere</string>
   <string name="morphe_hide_compact_banner_summary">Skjuler kompakte bannere og afstand mellem nogle komponenter</string>
   <string name="morphe_hide_crowdfunding_box_title">Skjul crowdfunding-boks</string>
@@ -1955,13 +1949,13 @@ Listen downloades fra GitHub, og videoer filtreres på din enhed"</string>
   <string name="morphe_ghost_play_channels_loading_details">Indlæser seneste videoer…</string>
   <string name="morphe_ghost_play_channels_no_recent_videos">Ingen seneste videoer fundet (tryk for at prøve igen)</string>
   <string name="morphe_ghost_play_channels_recent_videos">Seneste videoer</string>
-  <string name="morphe_ghost_play_channels_search_count">%d kanaler fundet — tryk på Tilføj for at aktivere auto-ghost</string>
+  <string name="morphe_ghost_play_channels_search_count">%s kanaler fundet — tryk på Tilføj for at aktivere auto-ghost</string>
   <string name="morphe_ghost_play_channels_search_error">Søgningen mislykkedes. Kontroller din forbindelse og prøv igen.</string>
   <string name="morphe_ghost_play_channels_search_guide">Indtast et kanalnavn, @handle eller YouTube-kanallink og tryk på Søg</string>
   <string name="morphe_ghost_play_channels_search_hint">Kanalnavn, @handle eller URL…</string>
   <string name="morphe_ghost_play_channels_search_no_results">Ingen kanaler fundet for denne søgning</string>
   <string name="morphe_ghost_play_channels_searching">Søger efter YouTube-kanaler…</string>
-  <string name="morphe_ghost_play_channels_tab_saved">Tilføjet (%d)</string>
+  <string name="morphe_ghost_play_channels_tab_saved">Tilføjet (%s)</string>
   <string name="morphe_ghost_play_channels_tab_search">Søg &amp; Tilføj</string>
   <string name="morphe_ghost_play_enabled_title">Aktiver Ghost-tilstand</string>
   <string name="morphe_ghost_play_enabled_summary">Gør det muligt at se udvalgte videoer, Shorts, søgninger, kanaler eller hele sessioner uden at det påvirker afspilningshistorikken eller anbefalingerne</string>
@@ -1986,7 +1980,7 @@ Listen downloades fra GitHub, og videoer filtreres på din enhed"</string>
   <string name="morphe_ghost_play_history_item_removed_toast">Fjernet fra lokal Ghost-historik</string>
   <string name="morphe_ghost_play_history_limit_title">Grænse for lokal Ghost-historik</string>
   <string name="morphe_ghost_play_history_limit_summary">Maksimalt antal videoer gemt på enheden (ældste poster fjernes automatisk)</string>
-  <string name="morphe_ghost_play_history_limit_summary_active">%1$s · %2$d videoer gemt (%3$s)</string>
+  <string name="morphe_ghost_play_history_limit_summary_active">%1$s · %2$s videoer gemt (%3$s)</string>
   <string name="morphe_ghost_play_history_limit_summary_empty">%1$s · Ingen videoer gemt</string>
   <string name="morphe_ghost_play_history_limit_100">100 videoer</string>
   <string name="morphe_ghost_play_history_limit_500">500 videoer</string>
@@ -1994,27 +1988,27 @@ Listen downloades fra GitHub, og videoer filtreres på din enhed"</string>
   <string name="morphe_ghost_play_history_limit_unlimited">Ubegrænset</string>
   <string name="morphe_ghost_play_history_no_match">Ingen matchende videoer i lokal Ghost-historik</string>
   <string name="morphe_ghost_play_history_search_hint">Filtrer efter videotitel eller kanal…</string>
-  <string name="morphe_ghost_play_history_subtitle_size">%d videoer (%s) · tryk for at genoptage i Ghost-tilstand, hold for at fjerne</string>
+  <string name="morphe_ghost_play_history_subtitle_size">%s videoer (%s) · tryk for at genoptage i Ghost-tilstand, hold nede for at fjerne</string>
   <string name="morphe_ghost_play_local_history_title">Behold lokal Ghost-historik</string>
   <string name="morphe_ghost_play_local_history_summary">Husker Ghost-mode-videoer og afspilningspositioner kun på denne enhed (sendes aldrig til YouTube)</string>
   <string name="morphe_ghost_play_manage_channels_title">Auto-ghost kanaler</string>
   <string name="morphe_ghost_play_manage_channels_summary">Søg efter, tilføj, inspicer og administrer kanaler, der altid afspilles i Ghost-tilstand</string>
-  <string name="morphe_ghost_play_manage_channels_summary_count">%d kanaler konfigureret — tryk for at søge, undersøge eller fjerne</string>
+  <string name="morphe_ghost_play_manage_channels_summary_count">%s kanaler konfigureret — tryk for at søge, inspicere eller fjerne</string>
   <string name="morphe_ghost_play_mode_active_title">Ghost-tilstand aktiv</string>
   <string name="morphe_ghost_play_mode_active_summary">Når den er SLÅET TIL, afspilles hver video, du åbner normalt fra feeds, relaterede videoer eller søgning, i Ghost-tilstand uden brug af menuen med tre prikker, og søgninger gemmes ikke i søgehistorikken</string>
   <string name="morphe_ghost_play_persist_mode_title">Husk Ghost-tilstand på tværs af genstarter</string>
   <string name="morphe_ghost_play_persist_mode_summary">Holder Ghost-tilstand TIL, selv efter lukning og genåbning af YouTube</string>
   <string name="morphe_ghost_play_player_button_title">Vis knappen Ghost-tilstand</string>
   <string name="morphe_ghost_play_player_button_summary">Viser en knap til Ghost-tilstand i videoafspilleren (hold nede for hurtig kontrol)</string>
-  <string name="morphe_ghost_play_quick_channel_count">%d kanaler konfigureret</string>
-  <string name="morphe_ghost_play_quick_channel_manage_btn">Liste (%d)</string>
+  <string name="morphe_ghost_play_quick_channel_count">%s kanaler konfigureret</string>
+  <string name="morphe_ghost_play_quick_channel_manage_btn">Liste (%s)</string>
   <string name="morphe_ghost_play_quick_channel_state_off">Auto-ghost SLUKKET for denne kanal</string>
   <string name="morphe_ghost_play_quick_channel_state_on">Auto-ghost TIL for denne kanal</string>
   <string name="morphe_ghost_play_quick_power_hint">Tryk for at skifte Ghost-tilstand</string>
   <string name="morphe_ghost_play_quick_timer_title">Tidsbegrænset Ghost-tilstand</string>
   <string name="morphe_ghost_play_quick_timer_cancel_keep_on">Ryd timer (behold TIL)</string>
   <string name="morphe_ghost_play_quick_timer_change">Ændre tid</string>
-  <string name="morphe_ghost_play_quick_timer_running">Timer aktiv · %d min tilbage</string>
+  <string name="morphe_ghost_play_quick_timer_running">Timer aktiv · %s min tilbage</string>
   <string name="morphe_ghost_play_quick_timer_running_sub">Vender automatisk tilbage til normal tilstand, når tiden er udløbet</string>
   <string name="morphe_ghost_play_quick_timer_sub">Tryk for at vælge varighed</string>
   <string name="morphe_ghost_play_session_off_toast">Ghost-tilstand FRA — tilbage til normal afspilning</string>
@@ -2024,16 +2018,16 @@ Listen downloades fra GitHub, og videoer filtreres på din enhed"</string>
   <string name="morphe_ghost_play_timer_cancelled_keep_on_toast">Timer ryddet — Ghost-tilstand forbliver TIL</string>
   <string name="morphe_ghost_play_timer_custom_hint">Brugerdefinerede minutter (1–720)…</string>
   <string name="morphe_ghost_play_timer_invalid_toast">Indtast en varighed mellem 1 og 720 minutter</string>
-  <string name="morphe_ghost_play_timer_set_toast">Ghost-tilstand aktiv i %d minutter</string>
+  <string name="morphe_ghost_play_timer_set_toast">Ghost-tilstand aktiv i %s minutter</string>
   <string name="morphe_ghost_play_toolbar_button_title">Vis Ghost-tilstand-knap i øverste bjælke</string>
   <string name="morphe_ghost_play_toolbar_button_summary">Placerer en kompakt Ghost-tilstand-knap ved siden af ikonerne i øverste bjælke (tryk for at skifte, hold nede for hurtige kontroller)</string>
-  <string name="morphe_ghost_play_toolbar_timed_badge">%dm</string>
+  <string name="morphe_ghost_play_toolbar_timed_badge">%sm</string>
   <string name="morphe_ghost_play_video_active_toast">Ghost-tilstand aktiv — visningshistorik og anbefalinger er beskyttet</string>
   <string name="morphe_ghost_play_video_off_toast">Ghost-tilstand SLUKKET for denne video</string>
   <string name="morphe_ghost_play_view_history_title">Åbn lokal Ghost-historik</string>
   <string name="morphe_ghost_play_view_history_summary">Vis, søg, genoptag i Ghost-tilstand eller ryd din lokale historik</string>
   <string name="morphe_ghost_play_view_history_summary_empty">Ingen videoer optaget endnu (gemt kun på denne enhed)</string>
-  <string name="morphe_ghost_play_view_history_summary_count">%1$d videoer gemt på enhed (%2$s) — tryk for at vise eller genoptage</string>
+  <string name="morphe_ghost_play_view_history_summary_count">%1$s videoer gemt på enheden (%2$s) – tryk for at se eller genoptage</string>
   <!-- misc.settings.settingsPatch -->
   <string name="morphe_native_snackbar_title">Vis beskeder i YouTube-snackbar</string>
   <string name="morphe_native_snackbar_summary">Morphe-beskeder, såsom bekræftelsen af en afspillerknap, vises i YouTube-snackbar i stedet for et pop op-vindue</string>
@@ -2451,4 +2445,10 @@ Tryk her for at åbne OpenRouter.ai"</string>
   <string name="morphe_export_transcript_saved">Transkription gemt</string>
   <string name="morphe_export_transcript_error">Kunne ikke gemme transkription</string>
   <string name="morphe_captions_about_community_ass_summary">ASS/SSA community-spor bruger libass til forfatterdefinerede stilarter og animationer. Deres layout følger manuskriptet frem for normale udseendeskontroller. Manglende skrifttyper kan ændre resultatet. Hvis de native biblioteker ikke kan indlæses, som det er tilfældet ved nogle root-installationer, vises disse spor ikke.</string>
+  <!-- misc.assistant.settingsAssistantPatch -->
+  <string name="morphe_youtube_builtin_appearance_title">Udseende</string>
+  <string name="morphe_youtube_builtin_captions_title">Undertekster</string>
+  <string name="morphe_youtube_builtin_app_language_title">App-sprog</string>
+  <string name="morphe_youtube_builtin_notifications_title">Notifikationer</string>
+  <string name="morphe_youtube_builtin_watch_history_title">Afspilningshistorik</string>
 </resources>

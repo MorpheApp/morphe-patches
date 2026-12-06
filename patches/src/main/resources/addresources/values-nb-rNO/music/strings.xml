@@ -16,6 +16,10 @@
         <string name="summary_key">"First 'item' text
 Second \"item\" text"</string>
 
+    Optional <setting key>_ai_hint strings are only read by the AI settings search and are never
+    shown in the app. Use them to describe what a setting does, or the problem it fixes, in
+    everyday words that are not already in the title or summary.
+
 -->
 <resources>
   <!-- misc.androidauto.androidAutoPatch -->
@@ -28,6 +32,7 @@ Second \"item\" text"</string>
   <!-- app.morphe.patches.music.interaction.jam -->
   <string name="morphe_music_jam_update_host_controls">Oppdater vertens Jam-patch for å bruke pause og fortsett</string>
   <string name="morphe_music_jam_probe_title">Deling av Jam-kø</string>
+  <string name="morphe_music_jam_probe_ai_hint">Lytt sammen med venner på enheter i nærheten og del én avspillingsliste over Wi-Fi</string>
   <string name="morphe_music_jam_probe_summary">Vær vert for eller bli med i en Jam i nærheten, og rediger køen via Jam Layer</string>
   <string name="morphe_music_jam_enabled_title">Aktiver deling av Jam-kø</string>
   <string name="morphe_music_jam_enabled_summary">Aktiverer Jam-integrasjonen etter omstart av YouTube Music</string>
@@ -162,14 +167,18 @@ Eksportmappe: %s"</string>
   <string name="morphe_music_hide_podcast_episode_download_button_summary">Skjuler nedlastingsknappen i podkastprogrammet</string>
   <string name="morphe_music_hide_explore_shelf_title">Skjul Utforsk-hyllen</string>
   <string name="morphe_music_hide_filter_bar_title">Skjul filterlinjen</string>
+  <string name="morphe_music_hide_filter_bar_ai_hint">Fjerner raden med brikker for humør og aktivitet øverst i hjem-feeden</string>
   <string name="morphe_music_hide_grid_shelves_title">Skjul rutehyller</string>
+  <string name="morphe_music_hide_grid_shelves_ai_hint">Fjerner kortseksjoner med flere kolonner fra hjem- og utforsk-feedene</string>
   <string name="morphe_music_hide_new_button_title">Skjul Ny-knappen</string>
   <string name="morphe_music_hide_new_button_summary">Skjuler Ny-knappen i Bibliotek-fanen</string>
   <string name="morphe_music_hide_list_shelves_title">Skjul listevisning hyller</string>
+  <string name="morphe_music_hide_list_shelves_ai_hint">Fjerner vertikale rader med sanger og spillelister fra hjem- og utforsk-feedene</string>
   <string name="morphe_music_hide_lyrics_panel_category_title">Tekstpanel</string>
   <string name="morphe_music_hide_new_from_shelf_title">Skjul \'Nytt fra\'-hyllen</string>
   <string name="morphe_music_hide_playlist_shelves_title">Skjul spillelistehyller</string>
   <string name="morphe_music_hide_speed_dial_shelf_title">Skjul \'Raskt valg\'-hyllen</string>
+  <string name="morphe_music_hide_speed_dial_shelf_ai_hint">Fjerner hurtigvalgsrutenettet med favorittsanger og artister øverst på hjem-skjermen</string>
   <string name="morphe_music_hide_you_may_also_like_section_title">Skjul \"Du vil kanskje også like\"-delen</string>
   <string name="morphe_music_hide_your_downloads_shelf_title">Skjul hyllen \"Dine nedlastinger\"</string>
   <string name="morphe_music_hide_audio_video_toggle_title">Skjul Lyd-/Video-bryter</string>
@@ -336,6 +345,7 @@ Låseskjermen eller varselet kan kort vise en utdatert tilstand midt i en overga
   <!-- flyoutmenu.components.hideFlyoutMenuComponentsPatch -->
   <string name="morphe_music_hide_flyout_menu_components_screen_summary">Velg hvilke komponenter som skal vises i avspilleren og køens utfellingsmenyer</string>
   <string name="morphe_music_hide_flyout_menu_3_column_component_title">Skjul 3-kolonnekomponenten</string>
+  <string name="morphe_music_hide_flyout_menu_3_column_component_ai_hint">Fjerner den øverste raden med tre knapper i menyen for sangalternativer</string>
   <string name="morphe_music_hide_flyout_menu_taste_match_title">Skjul \"Smakstilpasning\"-menyen</string>
   <string name="morphe_music_hide_flyout_menu_add_to_listen_later_title">Skjul \'Legg til i «Lytt senere»-spilleliste\'-menyen</string>
   <string name="morphe_music_hide_flyout_menu_add_to_queue_title">Skjul \'Legg til i kø\'-menyen</string>
@@ -394,6 +404,7 @@ Låseskjermen eller varselet kan kort vise en utdatert tilstand midt i en overga
   <string name="morphe_music_hide_navigation_bar_home_button_title">Skjul Home-knapp</string>
   <!-- 'Samples' should be translated using the same localized wording YouTube Music displays for the tab. -->
   <string name="morphe_music_hide_navigation_bar_samples_button_title">Skjul Samples-knapp</string>
+  <string name="morphe_music_hide_navigation_bar_samples_button_ai_hint">Fjerner fanen for korte musikklipp fra bunnlinjen</string>
   <!-- 'Explore' should be translated using the same localized wording YouTube Music displays for the tab. -->
   <string name="morphe_music_hide_navigation_bar_explore_button_title">Skjul Explore-knapp</string>
   <!-- 'Library' should be translated using the same localized wording YouTube Music displays for the tab. -->
@@ -434,17 +445,20 @@ Låseskjermen eller varselet kan kort vise en utdatert tilstand midt i en overga
   <string name="morphe_music_navigation_bar_glass_preview_library">Bibliotek</string>
   <!-- 'Activity' should be translated using the same localized wording YouTube Music displays for the tab. -->
   <string name="morphe_music_hide_activity_button_title">Skjul Aktivitet-knappen</string>
+  <string name="morphe_music_hide_activity_button_ai_hint">Fjerner varselklokke-ikonet fra topplinjen</string>
   <!-- 'Ask Music' should be translated using the same localized wording YouTube Music displays for the tab. -->
   <string name="morphe_music_hide_ask_music_button_title">Skjul \'Spør Musikk\'-knapp</string>
   <string name="morphe_music_hide_history_button_title">Skjul Historikk-knapp</string>
   <string name="morphe_music_hide_voice_search_button_title">Skjul \'Talesøk\'-knapp</string>
   <string name="morphe_music_hide_sound_search_button_title">Skjul knappen \"Lydsøk\"</string>
+  <string name="morphe_music_hide_sound_search_button_ai_hint">Fjerner bølgeform-ikonet for sanggjenkjenning fra søkefeltet</string>
   <!-- interaction.scrobbling.scrobblingPatch -->
   <string name="morphe_music_scrobbling_summary_logged_out">Ikke logget inn. Trykk for å konfigurere</string>
   <string name="morphe_music_scrobbling_log_out">Logg ut</string>
   <string name="morphe_music_scrobbling_logged_out_toast">Logget ut</string>
   <!-- 'scrobbling' must be kept untranslated -->
   <string name="morphe_music_scrobbling_enabled_title">Aktiver scrobbling</string>
+  <string name="morphe_music_scrobbling_enabled_ai_hint">Logg sangene du spiller automatisk til Last.fm eller ListenBrainz</string>
   <string name="morphe_music_scrobbling_now_playing_title">Send \'Spiller nå\'-status</string>
   <string name="morphe_music_scrobbling_min_song_duration_title">Minimum sangvarighet</string>
   <!-- 'scrobbled' must be kept untranslated -->
@@ -472,6 +486,8 @@ Låseskjermen eller varselet kan kort vise en utdatert tilstand midt i en overga
   <string name="morphe_music_listenbrainz_token_toast_cleared">Token slettet</string>
   <string name="morphe_music_listenbrainz_token_toast_saved">Token lagret</string>
   <string name="morphe_music_listenbrainz_token_toast_invalid_warning">Advarsel: Lagret token er ugyldig!</string>
+  <string name="morphe_music_listenbrainz_api_url_title">Server-URL</string>
+  <string name="morphe_music_listenbrainz_api_url_summary">ListenBrainz API-adresse. Endre dette for å bruke en selv-hostet ListenBrainz-kompatibel server, som Maloja eller Koito. Eksempel: https://example.com/apis/listenbrainz</string>
   <string name="morphe_music_lastfm_love_on_like_title">Elsk likte spor</string>
   <string name="morphe_music_lastfm_love_on_like_summary">Automatisk lik spor på Last.fm når du liker dem på YouTube Music (og fjern lik når du ikke liker eller misliker)</string>
   <string name="morphe_music_lastfm_token_title">Last.fm-konto</string>
@@ -507,6 +523,8 @@ For å sikre at scrobbling synkroniseres under avspilling i bakgrunnen, må du s
   <string name="morphe_music_soundproof_skip_ai_artists_title">Hopp over AI-artister</string>
   <string name="morphe_music_soundproof_skip_ai_artists_summary">Hopper automatisk over spor der artisten når AI-terskelen nedenfor</string>
   <string name="morphe_music_soundproof_toast_on_skip_summary">Viser et varsel når et spor hoppes over automatisk</string>
+  <string name="morphe_music_soundproof_artist_whitelist_title">Artist-hviteliste</string>
+  <string name="morphe_music_soundproof_artist_whitelist_summary">Låter fra disse artistene blir aldri hoppet over, selv når fellesskapet rapporterer dem som AI. Skriv inn artistnavnene, separert med linjeskift</string>
   <string name="morphe_music_soundproof_threshold_title">Deteksjonsterskel</string>
   <string name="morphe_music_soundproof_minimum_ai_percent_title">Minimum AI-stemmer</string>
   <string name="morphe_music_soundproof_minimum_ai_percent_summary">En artist regnes som AI når minst denne andelen av stemmene sier AI</string>
@@ -534,6 +552,7 @@ For å sikre at scrobbling synkroniseres under avspilling i bakgrunnen, må du s
   <string name="morphe_music_soundproof_sheet_source">Fellesskapsstemmer fra SoundProof-databasen</string>
   <string name="morphe_music_soundproof_sheet_vote_human">Menneske</string>
   <string name="morphe_music_soundproof_sheet_vote_ai">AI</string>
+  <string name="morphe_music_soundproof_sheet_never_skip_artist">Hopp aldri over denne artisten</string>
   <string name="morphe_music_soundproof_sheet_voting_locked">Avstemningen er stengt: en SoundProof-moderator har sjekket denne artisten</string>
   <string name="morphe_music_soundproof_sheet_live_failed">Kunne ikke koble til SoundProof. Stemmene er fra den daglige databasen, og avstemning er utilgjengelig.</string>
   <string name="morphe_music_soundproof_vote_failed_toast">SoundProof-stemme mislyktes</string>
@@ -541,9 +560,19 @@ For å sikre at scrobbling synkroniseres under avspilling i bakgrunnen, må du s
   <string name="morphe_music_soundproof_about_summary">"Artistdata kommer fra SoundProof-Dumps (github.com/NuclearBlox/SoundProof-Dumps), lastet ned én gang om dagen. Ved å hoppe over sendes det ingenting om hva du spiller. Ved å åpne SoundProof-arket sendes det gjeldende artistnavnet til SoundProof-serveren for å vise ferske stemmer og for å stemme. Serveren skiller velgere basert på IP-adresse, så stemmen din kan vises annerledes på et annet nettverk.
 
 Databasen er lisensiert under ODC Open Database License (ODbL). Oppføringer fra Soul Over AI av xoundbyte er lisensiert under CC BY 4.0. Ikke tilknyttet eller støttet av SoundProof eller Soul Over AI."</string>
-  <!-- layout.applemusicartwork.appleMusicArtworkPatch -->
+  <!-- layout.animatedartwork.animatedArtworkPatch -->
+  <string name="morphe_music_animated_artwork_screen_title">Animert kunstverk</string>
+  <string name="morphe_music_animated_artwork_screen_summary">Vis animert kunstverk fra Spotify og Apple Music i spilleren</string>
+  <string name="morphe_music_spotify_canvas_title">Spotify Canvas</string>
+  <string name="morphe_music_spotify_canvas_summary">Viser sangens Spotify Canvas som bakgrunnen i spilleren, hvis sangen har en. Krever en Spotify-token. Tittelen og artisten for hver sang sendes til Spotify</string>
+  <string name="morphe_music_animated_artwork_spotify_token_title">Spotify-token</string>
+  <string name="morphe_music_animated_artwork_spotify_token_summary">sp_dc-informasjonskapselen til Spotify. Spotify-lyrikk bruker samme token</string>
+  <string name="morphe_music_animated_artwork_spotify_token_summary_rejected">Spotify godtar ikke lenger denne tokenen. Trykk for å lime inn en ny sp_dc-informasjonskapsel</string>
   <string name="morphe_music_apple_music_artwork_title">Animert coverkunst fra Apple Music</string>
   <string name="morphe_music_apple_music_artwork_summary">Viser det animerte albumcoveret fra Apple Music i spilleren, hvis albumet har et. Tittel, artist og album for hver sang sendes til Apple Music</string>
+  <string name="morphe_music_animated_artwork_priority_title">Foretrukket kunstverk</string>
+  <string name="morphe_music_animated_artwork_priority_entry_spotify_canvas">Spotify Canvas</string>
+  <string name="morphe_music_animated_artwork_priority_entry_apple_music">Apple Music</string>
   <!-- layout.lyrics.lyricsPatch -->
   <string name="morphe_music_lyrics_device_unavailable">Sangtekster er ikke tilgjengelige for denne enhetsfilen.</string>
   <string name="morphe_music_lyrics_enabled_title">Bruk eksterne tekster</string>
@@ -599,33 +628,33 @@ Første kolonne er ordet, andre kolonne er uttalen; ekstra kolonner og linjer ut
   <string name="morphe_music_lyrics_cache_loading_summary">Beregner hurtigbufferstørrelse…</string>
   <string name="morphe_music_lyrics_cache_lyrics_category_title">Sangteksthurtigbuffer</string>
   <string name="morphe_music_lyrics_cache_clear_lyrics_title">Tøm sangteksthurtigbuffer</string>
-  <string name="morphe_music_lyrics_cache_lyrics_summary">%1$s MB (%2$d sanger)</string>
+  <string name="morphe_music_lyrics_cache_lyrics_summary">%1$s MB (%2$s sanger)</string>
   <string name="morphe_music_lyrics_cache_translation_category_title">Oversettelsesbuffer</string>
   <string name="morphe_music_lyrics_cache_clear_translation_title">Tøm oversettelsesbuffer</string>
-  <string name="morphe_music_lyrics_cache_translation_summary">%1$s MB (%2$d oversettelser)</string>
+  <string name="morphe_music_lyrics_cache_translation_summary">%1$s MB (%2$s oversettelser)</string>
   <string name="morphe_music_lyrics_cache_transliteration_category_title">Transliterasjonsbuffer</string>
   <string name="morphe_music_lyrics_cache_clear_transliteration_title">Tøm transliterasjonsbuffer</string>
-  <string name="morphe_music_lyrics_cache_transliteration_summary">%1$s MB (%2$d transliterasjoner)</string>
+  <string name="morphe_music_lyrics_cache_transliteration_summary">%1$s MB (%2$s translitterasjoner)</string>
   <string name="morphe_music_lyrics_cache_ai_section_category_title">AI-seksjonsbuffer</string>
   <string name="morphe_music_lyrics_cache_clear_ai_section_title">Tøm AI-seksjonshukommelse</string>
-  <string name="morphe_music_lyrics_cache_ai_section_summary">%1$s MB (%2$d seksjonssett)</string>
+  <string name="morphe_music_lyrics_cache_ai_section_summary">%1$s MB (%2$s seksjonssett)</string>
   <string name="morphe_music_lyrics_cache_card_ai_category_title">AI-cache for kort</string>
   <string name="morphe_music_lyrics_cache_clear_card_ai_title">Tøm AI-cache for kort</string>
-  <string name="morphe_music_lyrics_cache_card_ai_summary">%1$s MB (%2$d elementer)</string>
-  <string name="morphe_music_lyrics_cache_confirm_card_ai">Slett %1$s MB (%2$d elementer) med bufrede historie- og nøkkelordkort lagret på denne enheten?</string>
+  <string name="morphe_music_lyrics_cache_card_ai_summary">%1$s MB (%2$s elementer)</string>
+  <string name="morphe_music_lyrics_cache_confirm_card_ai">Slett %1$s MB (%2$s elementer) med bufrede historie- og nøkkelordkort som er lagret på denne enheten?</string>
   <string name="morphe_music_lyrics_cache_offset_category_title">Midlertidig offset-hukommelse</string>
   <string name="morphe_music_lyrics_cache_clear_offset_title">Tøm midlertidig offset-hukommelse</string>
-  <string name="morphe_music_lyrics_cache_offset_summary">%2$d lagrede spor-offsetter</string>
+  <string name="morphe_music_lyrics_cache_offset_summary">%2$s lagrede spor-offsetter</string>
   <string name="morphe_music_lyrics_cache_total_category_title">Total bufferbruk</string>
   <string name="morphe_music_lyrics_cache_clear_all_title">Tøm all buffer</string>
-  <string name="morphe_music_lyrics_cache_total_summary">%1$s MB (%2$d elementer)</string>
-  <string name="morphe_music_lyrics_cache_confirm_lyrics">Slett %1$s MB (%2$d sanger) med bufrede sangtekster lagret på denne enheten?</string>
-  <string name="morphe_music_lyrics_cache_confirm_translation">Slett %1$s MB (%2$d oversettelser) med bufrede oversettelser lagret på denne enheten?</string>
-  <string name="morphe_music_lyrics_cache_confirm_transliteration">Slett %1$s MB (%2$d translitterasjoner) med bufrede translitterasjoner lagret på denne enheten?</string>
-  <string name="morphe_music_lyrics_cache_confirm_ai_section">Slett %1$s MB (%2$d seksjonssett) med bufrede AI-seksjonsetiketter lagret på denne enheten?</string>
-  <string name="morphe_music_lyrics_cache_confirm_offset">Slett %2$d lagrede spor-offsetter på denne enheten?</string>
+  <string name="morphe_music_lyrics_cache_total_summary">%1$s MB (%2$s elementer)</string>
+  <string name="morphe_music_lyrics_cache_confirm_lyrics">Slett %1$s MB (%2$s sanger) med bufrede sangtekster som er lagret på denne enheten?</string>
+  <string name="morphe_music_lyrics_cache_confirm_translation">Slett %1$s MB (%2$s oversettelser) med bufrede oversettelser lagret på denne enheten?</string>
+  <string name="morphe_music_lyrics_cache_confirm_transliteration">Slett %1$s MB (%2$s translitterasjoner) med bufrede translitterasjoner lagret på denne enheten?</string>
+  <string name="morphe_music_lyrics_cache_confirm_ai_section">Slett %1$s MB (%2$s seksjonssett) med bufrede AI-seksjonsmerker lagret på denne enheten?</string>
+  <string name="morphe_music_lyrics_cache_confirm_offset">Slett %2$s lagrede spor-forskyvninger lagret på denne enheten?</string>
   <string name="morphe_music_lyrics_cache_offsets_cleared">Midlertidige offsetter tømt</string>
-  <string name="morphe_music_lyrics_cache_confirm_all">Slett %1$s MB (%2$d elementer) av alle bufrede sangtekstdata lagret på denne enheten?</string>
+  <string name="morphe_music_lyrics_cache_confirm_all">Slett %1$s MB (%2$s elementer) med alle bufrede sangtekstdata lagret på denne enheten?</string>
   <string name="morphe_music_token_dialog_get_token">Hent token</string>
   <string name="morphe_music_apple_music_token_title">Apple Music Media-brukertoken</string>
   <string name="morphe_music_apple_music_token_dialog_instruction">"Lim inn informasjonskapselen for media-user-token fra music.apple.com
@@ -646,6 +675,7 @@ Fremgangsmåte:
 3. Kopier verdien til \"sp_dc\""</string>
   <string name="morphe_music_spotify_token_toast_saved">Spotify: sp_dc lagret</string>
   <string name="morphe_music_spotify_token_toast_cleared">Spotify: sp_dc slettet</string>
+  <string name="morphe_music_spotify_token_toast_rejected">Spotify: sp_dc fungerer ikke lenger. Lim inn en ny i innstillingene</string>
   <string name="morphe_music_spotify_token_toast_invalid">Spotify: ugyldig sp_dc – vennligst sjekk og prøv igjen</string>
   <string name="morphe_music_apple_token_optional_hint">Apple Music-token er valgfritt. Uten det vil Lyrically bli brukt som fallback</string>
   <string name="morphe_music_deezer_arl_title">Deezer ARL</string>
@@ -790,7 +820,7 @@ Nødvendige informasjonskapsler: SID, HSID, SSID, SAPISID, __Secure-1PAPISID, __
   <string name="morphe_music_lyrics_share_back">Tilbake til valg av sangtekst</string>
   <string name="morphe_music_lyrics_share_loading_photo">Laster bilde...</string>
   <string name="morphe_music_lyrics_share_preparing">Oppretter kort...</string>
-  <string name="morphe_music_lyrics_share_color_swatch">Fargeprøve %d</string>
+  <string name="morphe_music_lyrics_share_color_swatch">Fargeprøve %s</string>
   <string name="morphe_music_lyrics_share_unknown_track">Ukjent spor</string>
   <string name="morphe_music_lyrics_local_romanization_dict_unidict">Kinesiske og kantonesiske tegn (UniDict, ~8 MB)</string>
   <string name="morphe_music_lyrics_local_romanization_dict_chinese">Kinesiske ord (pinyin-pro, ~17 MB)</string>
@@ -924,6 +954,7 @@ Trykk to ganger nedenfor for å ta opp et SponsorBlock-segment"</string>
   <string name="morphe_music_lyrics_romanize_failed">Kunne ikke romanisere sangteksten</string>
   <string name="morphe_music_lyrics_romanize_language_none">Ingen</string>
   <string name="morphe_music_lyrics_ruby_language_title">Ruby-mål</string>
+  <string name="morphe_music_lyrics_ruby_language_ai_hint">Velg hvilket språk som skal ha furigana eller uttaleveiledninger over tegnene</string>
   <string name="morphe_music_lyrics_romanize_only">Kun romanisert</string>
   <string name="morphe_music_lyrics_dual_only">Dobbeltmodus</string>
   <string name="morphe_music_lyrics_copied">Kopiert til utklippstavlen</string>
@@ -1037,6 +1068,7 @@ Ved å slå på crossfade endres disse innstillingene for deg. Appen starter på
   <string name="morphe_music_crossfade_setup_dialog_title">Konfigurer crossfade</string>
   <string name="morphe_music_crossfade_setup_unavailable_message">Crossfade krever \'Spoof video streams\'-patchen. Patch appen på nytt med denne inkludert.</string>
   <string name="morphe_music_discord_rpc_screen_title">Discord Rich Presence</string>
+  <string name="morphe_music_discord_rpc_screen_ai_hint">Viser sangen du lytter til i statusen på din Discord-brukerprofil</string>
   <string name="morphe_music_discord_rpc_about_summary">"Discord Rich Presence viser sporet som spilles på Discord-profilen din
 
 Hvis Discord-appen er installert på denne enheten, vises sporet på kontoen den er logget inn på. Logg ellers inn med Discord-kontoen din
@@ -1090,16 +1122,21 @@ For at dette skal fungere under avspilling i bakgrunnen, må batteribruken for Y
   <string name="morphe_music_audio_video_switch_queue_failed">Kunne ikke bytte versjoner i gjeldende kø</string>
   <!-- video.audio.loudness.smartLoudnessPatch -->
   <string name="morphe_music_smart_loudness_title">Smart lydstyrkekontroll</string>
+  <string name="morphe_music_smart_loudness_ai_hint">Normaliserer lydnivået på spor på tvers av stille og høye sanger fra spiller-menyen</string>
   <string name="morphe_music_smart_loudness_summary">Legger til Smart lydstyrkekontroll i spiller-menyen for å endre målet for lydstyrke. Har ingen effekt ved strømming til en Sonos-høyttaler eller når normalisering av lydstyrke er deaktivert</string>
-  <!-- LKFS is a unit of loudness. %1$d is a negative number. -->
-  <string name="morphe_music_smart_loudness_target_value">%1$d LKFS</string>
+  <!-- LKFS is a unit of loudness. %s is a negative number. -->
+  <string name="morphe_music_smart_loudness_target_value">%s LKFS</string>
   <string name="morphe_music_smart_loudness_target_title">Mål for lydstyrke</string>
   <string name="morphe_music_smart_loudness_max_gain">Maksimal forsterkning</string>
-  <string name="morphe_music_smart_loudness_gain_value">+%1$d dB</string>
-  <string name="morphe_music_smart_loudness_gain_warning">En forsterkning over +3 dB kan forårsake forvrengning. Gjeldende maksimal forsterkning er +%1$d dB</string>
+  <string name="morphe_music_smart_loudness_gain_value">+%s dB</string>
+  <string name="morphe_music_smart_loudness_gain_warning">En forsterkning over +3 dB kan føre til forvrengning. Nåværende maksimal forsterkning er +%s dB</string>
   <string name="morphe_music_smart_loudness_auto_limit">Reduser forvrengning automatisk</string>
   <string name="morphe_music_smart_loudness_auto_limit_summary">Begrenser forsterkningen til +2 dB. En høyere forsterkning uten dette må bekreftes</string>
-  <string name="morphe_music_smart_loudness_confirm_gain">Forsterkne lave spor med opptil +%1$d dB? Høye partier komprimeres og Crossfade begrenser overlappende spor, men lyden kan fortsatt klippe og forvrenges.</string>
+  <string name="morphe_music_smart_loudness_confirm_gain">Forsterke lave spor opp til +%s dB? Høye partier komprimeres og Crossfade begrenser overlappende spor, men lyden kan fortsatt klippe og forvrenges.</string>
+  <string name="morphe_music_smart_loudness_song_boost">Volumforsterkning for sanger</string>
+  <string name="morphe_music_smart_loudness_song_boost_summary">Øker volumet på alle sanger, opptil dobbelt så stor amplitude (+6 dB). Høye partier komprimeres</string>
+  <string name="morphe_music_smart_loudness_song_boost_confirm">Forsterke alle sanger med %s%%? Høye partier komprimeres, men lyden kan fortsatt forvrenges. Høyt volum kan skade hørselen, høyttalere og hodetelefoner.</string>
+  <string name="morphe_music_smart_loudness_confirm_gain">Forsterk stille spor med opptil +%1$s dB? Høye partier komprimeres og Crossfade begrenser overlappende spor, men lyden kan fortsatt klippe og forvrenges.</string>
   <!-- interaction.downloads.smartDownloadsPatch -->
   <string name="morphe_music_smart_downloads_screen_title">Smarte nedlastinger</string>
   <string name="morphe_music_smart_downloads_screen_summary">Last ned sangene du spiller ofte automatisk</string>
@@ -1239,4 +1276,58 @@ Lagring
   <string name="morphe_music_smart_downloads_confirm_clear_msg">Fastlåste og beskyttede sanger beholdes.</string>
   <string name="morphe_music_smart_downloads_clear_btn">Fjern</string>
   <string name="morphe_music_smart_downloads_cleared_toast">Sanger fjernet</string>
+  <!-- misc.assistant.settingsAssistantPatch -->
+  <string name="morphe_settings_assistant_hint">f.eks. skjul oppgraderingsknappen, vis sangtekster, hopp over sponsede segmenter</string>
+  <string name="morphe_settings_assistant_offtopic_note">Jeg finner bare innstillinger for å tilpasse og modde YouTube Music-appen. Prøv noe som \"skjul oppgraderingsknappen\" eller \"vis sangtekster\".</string>
+  <string name="morphe_music_builtin_restricted_mode_title">Begrenset modus</string>
+  <string name="morphe_music_builtin_restricted_mode_path">Innstillinger &gt; Generelt &gt; Begrenset modus</string>
+  <string name="morphe_music_builtin_restricted_mode_does">Skjuler sanger og videoer som kan være for voksne.</string>
+  <string name="morphe_music_builtin_captions_title">Teksting</string>
+  <string name="morphe_music_builtin_captions_path">Innstillinger &gt; Generelt &gt; Teksting</string>
+  <string name="morphe_music_builtin_captions_does">Angir preferanser for teksting.</string>
+  <string name="morphe_music_builtin_equalizer_title">Equalizer</string>
+  <string name="morphe_music_builtin_equalizer_path">Innstillinger &gt; Avspilling &gt; Equalizer</string>
+  <string name="morphe_music_builtin_equalizer_does">Justerer lyden, som bass og diskant.</string>
+  <string name="morphe_music_builtin_autoplay_title">Autospilling</string>
+  <string name="morphe_music_builtin_autoplay_path">Innstillinger &gt; Avspilling &gt; Autospilling</string>
+  <string name="morphe_music_builtin_autoplay_does">Legger til lignende sanger når køen din er slutt.</string>
+  <string name="morphe_music_builtin_external_devices_title">Tillat eksterne enheter å starte avspilling</string>
+  <string name="morphe_music_builtin_external_devices_path">Innstillinger &gt; Avspilling &gt; Tillat eksterne enheter å starte avspilling</string>
+  <string name="morphe_music_builtin_external_devices_does">Lar bil-Bluetooth eller hodesett starte musikk.</string>
+  <string name="morphe_music_builtin_double_tap_seek_title">Dobbeltrykk for å spole</string>
+  <string name="morphe_music_builtin_double_tap_seek_path">Innstillinger &gt; Avspilling &gt; Dobbeltrykk for å spole</string>
+  <string name="morphe_music_builtin_double_tap_seek_does">Angir hvor mange sekunder et dobbeltrykk spoler.</string>
+  <string name="morphe_music_builtin_audio_quality_mobile_title">Lydkvalitet på mobilnettverk</string>
+  <string name="morphe_music_builtin_audio_quality_mobile_path">Innstillinger &gt; Datasparing &gt; Lydkvalitet på mobilnettverk</string>
+  <string name="morphe_music_builtin_audio_quality_mobile_does">Angir strømmekvalitet på mobildata.</string>
+  <string name="morphe_music_builtin_audio_quality_wifi_title">Lydkvalitet på Wi-Fi</string>
+  <string name="morphe_music_builtin_audio_quality_wifi_path">Innstillinger &gt; Datasparing &gt; Lydkvalitet på Wi-Fi</string>
+  <string name="morphe_music_builtin_audio_quality_wifi_does">Angir strømmekvalitet på Wi-Fi.</string>
+  <string name="morphe_music_builtin_limit_mobile_data_title">Begrens bruk av mobildata</string>
+  <string name="morphe_music_builtin_limit_mobile_data_path">Innstillinger &gt; Datasparing &gt; Begrens bruk av mobildata</string>
+  <string name="morphe_music_builtin_limit_mobile_data_does">Strømmer kun HD-video over Wi-Fi.</string>
+  <string name="morphe_music_builtin_no_music_videos_title">Ikke spil musikkvideoer</string>
+  <string name="morphe_music_builtin_no_music_videos_path">Innstillinger &gt; Datasparing &gt; Ikke spil musikkvideoer</string>
+  <string name="morphe_music_builtin_no_music_videos_does">Spiller kun lydversjoner i stedet for musikkvideoer.</string>
+  <string name="morphe_music_builtin_no_podcast_videos_title">Ikke spil podcast-videoer</string>
+  <string name="morphe_music_builtin_no_podcast_videos_path">Innstillinger &gt; Datasparing &gt; Ikke spil podcast-videoer</string>
+  <string name="morphe_music_builtin_no_podcast_videos_does">Spiller podcast-episoder som kun lyd.</string>
+  <string name="morphe_music_builtin_device_files_title">Vis enhetsfiler</string>
+  <string name="morphe_music_builtin_device_files_path">Innstillinger &gt; Nedlastinger &amp; lagring &gt; Vis enhetsfiler</string>
+  <string name="morphe_music_builtin_device_files_does">Viser lydfiler som er lagret på telefonen din.</string>
+  <string name="morphe_music_builtin_download_wifi_title">Last ned kun over Wi-Fi</string>
+  <string name="morphe_music_builtin_download_wifi_path">Innstillinger &gt; Nedlastinger &amp; lagring &gt; Last ned kun over Wi-Fi</string>
+  <string name="morphe_music_builtin_download_wifi_does">Nedlastinger kun via Wi-Fi.</string>
+  <string name="morphe_music_builtin_download_quality_title">Nedlastingskvalitet</string>
+  <string name="morphe_music_builtin_download_quality_path">Innstillinger &gt; Nedlastinger &amp; lagring &gt; Lydkvalitet / Videokvalitet</string>
+  <string name="morphe_music_builtin_download_quality_does">Angir kvaliteten på nedlastinger.</string>
+  <string name="morphe_music_builtin_smart_downloads_title">Smarte nedlastinger</string>
+  <string name="morphe_music_builtin_smart_downloads_path">Innstillinger &gt; Nedlastinger &amp; lagring &gt; Smarte nedlastinger</string>
+  <string name="morphe_music_builtin_smart_downloads_does">Laster ned nylig spilte sanger automatisk.</string>
+  <string name="morphe_music_builtin_notifications_title">Varslinger</string>
+  <string name="morphe_music_builtin_notifications_path">Innstillinger &gt; Varslinger</string>
+  <string name="morphe_music_builtin_notifications_does">Velger hvilke varslinger YouTube Music sender deg.</string>
+  <string name="morphe_music_builtin_history_title">Visnings- og søkehistorikk</string>
+  <string name="morphe_music_builtin_history_path">Innstillinger &gt; Personvern &amp; data &gt; Pause visningshistorikk / Pause søkehistorikk</string>
+  <string name="morphe_music_builtin_history_does">Pauser visnings- eller søkehistorikken din.</string>
 </resources>

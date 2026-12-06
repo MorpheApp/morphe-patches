@@ -16,6 +16,10 @@
         <string name="summary_key">"First 'item' text
 Second \"item\" text"</string>
 
+    Optional <setting key>_ai_hint strings are only read by the AI settings search and are never
+    shown in the app. Use them to describe what a setting does, or the problem it fixes, in
+    everyday words that are not already in the title or summary.
+
 -->
 <resources>
   <!-- misc.settings.settingsResourcePatch -->
@@ -23,6 +27,8 @@ Second \"item\" text"</string>
   <string name="morphe_settings_save">Зберегти</string>
   <string name="morphe_settings_reset">Скинути</string>
   <string name="morphe_settings_reset_color">Скинути колір</string>
+  <string name="morphe_settings_move_up">Перемістити вгору</string>
+  <string name="morphe_settings_move_down">Перемістити вниз</string>
   <string name="morphe_settings_color_invalid">Недійсний колір</string>
   <string name="morphe_settings_restart_title">Потрібен перезапуск</string>
   <string name="morphe_settings_restart_dialog_message">Перезапустіть застосунок, щоб зміни набули чинності</string>
@@ -37,6 +43,7 @@ Second \"item\" text"</string>
   <string name="morphe_settings_search_no_results_title">За запитом \'%s\' нічого не знайдено</string>
   <string name="morphe_settings_search_no_results_summary">Спробуйте інше ключове слово</string>
   <string name="morphe_settings_search_recent_searches">Нещодавні пошуки</string>
+  <string name="morphe_settings_search_more_results">Більше результатів</string>
   <string name="morphe_settings_search_remove_message">Видалити з історії пошуку?</string>
   <string name="morphe_settings_search_remove">Видалити з історії пошуку</string>
   <string name="morphe_settings_search_clear_history">Очистити історію пошуку</string>
@@ -80,6 +87,13 @@ Second \"item\" text"</string>
   <string name="morphe_settings_export_file">Експорт до файлу</string>
   <string name="morphe_settings_export_file_success">Налаштування успішно експортовано</string>
   <string name="morphe_settings_export_file_failed">Не вдалося експортувати налаштування</string>
+  <string name="morphe_settings_copy_too_large_title">Налаштування занадто великі для копіювання</string>
+  <string name="morphe_settings_copy_too_large_message">"Ваші налаштування занадто великі, щоб деякі клавіатури могли їх скопіювати, тому частина налаштувань може бути втрачена.
+
+Експортуйте налаштування у файл, щоб зберегти їх усі, або скопіюйте без найбільших налаштувань."</string>
+  <string name="morphe_settings_copy_without_large">Копіювати без найбільших</string>
+  <!-- %s is a comma separated list of the setting keys that were not copied -->
+  <string name="morphe_settings_copy_without_large_success">Налаштування скопійовано, за винятком: %s</string>
   <!-- Names which part of Morphe the About dialog is about, under the name "Morphe". The Morphe app says "Manager" in the same place -->
   <string name="morphe_settings_about_component">Патчі</string>
   <string name="morphe_settings_about_version">Версія</string>
@@ -284,4 +298,9 @@ Second \"item\" text"</string>
   <string name="morphe_settings_delete">Видалити</string>
   <string name="morphe_settings_remove">Видалити</string>
   <string name="morphe_settings_update">Оновити</string>
+  <!-- Settings assistant -->
+  <string name="morphe_settings_ai_search_delete_confirm">Видалити</string>
+  <string name="morphe_settings_ai_search_delete_keep">Залишити</string>
+  <string name="morphe_settings_assistant_model_download_confirm">Завантажити</string>
+  <string name="morphe_settings_assistant_model_download_failed">Помилка завантаження. Перевірте з\'єднання та спробуйте ще раз.</string>
 </resources>

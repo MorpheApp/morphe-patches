@@ -16,6 +16,10 @@
         <string name="summary_key">"First 'item' text
 Second \"item\" text"</string>
 
+    Optional <setting key>_ai_hint strings are only read by the AI settings search and are never
+    shown in the app. Use them to describe what a setting does, or the problem it fixes, in
+    everyday words that are not already in the title or summary.
+
 -->
 <resources>
   <!-- ad.hideAdsPatch -->
@@ -44,6 +48,10 @@ Second \"item\" text"</string>
   <string name="morphe_feed_auto_scroll_speed_entry_very_fast">மிக வேகமாக</string>
   <string name="morphe_feed_auto_scroll_start">தானியங்கி ஸ்க்ரோலிங்கைத் தொடங்கு</string>
   <string name="morphe_feed_auto_scroll_stop">தானியங்கி ஸ்க்ரோலிங்கை நிறுத்து</string>
+  <!-- layout.snapscroll.snapFeedScrollPatch -->
+  <string name="morphe_snap_feed_scroll_title">ஸ்னாப் ஃபீட் ஸ்க்ரோலிங்</string>
+  <string name="morphe_snap_feed_scroll_summary_on">ஒவ்வொரு ஃபிளிக்கும் அடுத்த அல்லது முந்தைய பதிவின் உச்சிக்கு நகரும். மெதுவான இழுப்புகள் வழக்கம் போல ஸ்க்ரோல் செய்யும்</string>
+  <string name="morphe_snap_feed_scroll_summary_off">ஃபிளிக்குகள் ஃபீடை சுதந்திரமாக ஸ்க்ரோல் செய்யும்</string>
   <!-- layout.avatars.highQualityAvatarsPatch -->
   <string name="morphe_high_quality_avatars_title">உயர்தர அவதார்கள்</string>
   <string name="morphe_high_quality_avatars_summary">பயனர் அவதார்கள் முழுத் தெளிவுத்திறனில் காட்டப்படும்</string>
@@ -144,6 +152,8 @@ Second \"item\" text"</string>
   <string name="morphe_glass_navigation_bar_color_entry_auto">தானியங்கி</string>
   <string name="morphe_glass_navigation_bar_color_entry_light">லைட்</string>
   <string name="morphe_glass_navigation_bar_color_entry_dark">டார்க்</string>
+  <string name="morphe_glass_navigation_bar_grain_title">கிரெய்ன்</string>
+  <string name="morphe_glass_navigation_bar_grain_summary">ஃப்ரோஸ்டட் அக்ரிலிக் போல, கண்ணாடியின் மேல் நுணுக்கமான கிரெய்ன். இது வலுவான பிளரில் நிறப் பட்டைகளையும் மறைக்கும்</string>
   <string name="morphe_glass_navigation_bar_height_title">உயரம்</string>
   <string name="morphe_glass_navigation_bar_height_summary">போன்களில் பட்டையின் உயரம்</string>
   <string name="morphe_glass_navigation_bar_label_beside_icon_title">ஐகானுக்கு அருகில் லேபிள்</string>
@@ -163,6 +173,10 @@ Second \"item\" text"</string>
   <string name="morphe_glass_navigation_bar_preset_entry_material">Material 3</string>
   <string name="morphe_glass_navigation_bar_preset_entry_one_ui">One UI</string>
   <string name="morphe_glass_navigation_bar_preset_entry_color_os">ColorOS</string>
+  <string name="morphe_glass_navigation_bar_readability_title">வாசிப்புத்திறன்</string>
+  <string name="morphe_glass_navigation_bar_readability_summary">அமைதியான ஃப்ரோஸ்டட் கிளாஸ் பின்னால் உள்ள பக்கத்தை வெளிச்சமாக்குகிறது மற்றும் அடர் கிளாஸ் பின்னால் உள்ளதை இருட்டாக்குகிறது, இதனால் ஐகான்கள் மற்றும் லேபிள்கள் தெளிவாக இருக்கும்</string>
+  <string name="morphe_glass_navigation_bar_refraction_title">ஒளிவிலகல்</string>
+  <string name="morphe_glass_navigation_bar_refraction_summary">மங்கலான கண்ணாடி அதன் விளிம்புகளுக்குப் பின்னால் உள்ள பக்கத்தை லென்ஸ் போல வளைக்கிறது</string>
   <string name="morphe_glass_navigation_bar_round_ends_title">வட்டமான முனைகள்</string>
   <string name="morphe_glass_navigation_bar_round_ends_summary_on">முனைகள் முழுமையாக வட்டமாக இருக்கும்</string>
   <string name="morphe_glass_navigation_bar_round_ends_summary_off">முனைகள் வட்டமான மூலைகளைக் கொண்டுள்ளன</string>
@@ -170,9 +184,14 @@ Second \"item\" text"</string>
   <string name="morphe_glass_navigation_bar_search_button_summary_on">தேடல் என்பது நேவிகேஷன் பாரிற்கு அருகில் உள்ள ஒரு வட்ட வடிவ பொத்தானாகும், அல்லது டேப்லெட்களில் சைடு ரயிலுக்கு கீழே இருக்கும். அதை பாரிற்குள் வைக்க, \'Edit navigation bar\'-இல் Search-ஐச் சேர்க்கவும்</string>
   <string name="morphe_glass_navigation_bar_search_button_summary_off">தேடல் முகப்புப் பக்கத்தின் மேல்பகுதியில் உள்ளது</string>
   <string name="morphe_glass_navigation_bar_search_button_label">தேடல்</string>
+  <string name="morphe_glass_navigation_bar_shine_title">பிரகாசம்</string>
+  <string name="morphe_glass_navigation_bar_shine_summary">கண்ணாடியின் விளிம்பில் ஒளி பட்டு, மூலைகளில் அதிக பிரகாசமாகவும், மேல் பகுதியில் மென்மையான ஒளியுடனும் இருக்கும்</string>
   <string name="morphe_glass_navigation_bar_show_labels_title">லேபிள்களைக் காட்டு</string>
   <string name="morphe_glass_navigation_bar_show_labels_summary_on">பொத்தான்கள் அவற்றின் லேபிள்களைக் காட்டும்</string>
   <string name="morphe_glass_navigation_bar_show_labels_summary_off">பொத்தான்கள் ஐகான்களை மட்டுமே காட்டும்</string>
+  <string name="morphe_glass_navigation_bar_sliding_selection_title">நகரும் தேர்வு</string>
+  <string name="morphe_glass_navigation_bar_sliding_selection_summary_on">தேர்ந்தெடுக்கப்பட்ட பொத்தானுக்கு ஹைலைட் நகர்ந்து செல்கிறது</string>
+  <string name="morphe_glass_navigation_bar_sliding_selection_summary_off">தேர்ந்தெடுக்கப்பட்ட பொத்தானுக்கு ஹைலைட் நகராமல் மாறுகிறது</string>
   <string name="morphe_glass_navigation_bar_strength_title">மாறுபாடு</string>
   <string name="morphe_glass_navigation_bar_strength_entry_clear">தெளிவு</string>
   <string name="morphe_glass_navigation_bar_strength_entry_balanced">சமநிலைப்படுத்தப்பட்டது</string>
@@ -248,6 +267,8 @@ Second \"item\" text"</string>
   <string name="morphe_navigation_bar_shortcut_morphe_editor">Morphe அமைப்புகள்</string>
   <string name="morphe_navigation_bar_shortcut_popular">பிரபலமானவை</string>
   <string name="morphe_navigation_bar_shortcut_popular_editor">r/popular</string>
+  <string name="morphe_navigation_bar_shortcut_saved">சேமிக்கப்பட்டது</string>
+  <string name="morphe_navigation_bar_shortcut_saved_editor">சேமிக்கப்பட்ட பதிவுகள்</string>
   <string name="morphe_navigation_bar_shortcut_settings">அமைப்புகள்</string>
   <string name="morphe_navigation_bar_shortcut_settings_editor">Reddit அமைப்புகள்</string>
   <string name="morphe_navigation_bar_tab_answers">பதில்கள்</string>
@@ -262,7 +283,7 @@ Second \"item\" text"</string>
   <string name="morphe_navigation_bar_tabs_title">வழிசெலுத்தல் பட்டையைத் திருத்து</string>
   <string name="morphe_navigation_bar_tabs_dialog_summary_profile">வரிசைப்படுத்த இழுக்கவும். முகப்பை நீக்க முடியாது. \'நீங்கள்\' என்பதை நீக்கினால், அது மேல் பட்டையில் ஒரு ஐகானாகக் காட்டப்படும். Reddit-ஐ மீண்டும் தொடங்கிய பிறகு மாற்றங்கள் அமலுக்கு வரும்.</string>
   <string name="morphe_navigation_bar_tabs_dialog_summary">வரிசைப்படுத்த இழுக்கவும். முகப்பு மற்றும் நீங்கள் ஆகியவற்றை நீக்க முடியாது. Reddit-ஐ மீண்டும் தொடங்கிய பிறகு மாற்றங்கள் அமலுக்கு வரும்.</string>
-  <string name="morphe_navigation_bar_tabs_full">இந்த பட்டியில் %d பொத்தான்கள் வரை இருக்கலாம். மற்றொன்றைச் சேர்க்க ஒன்றை நீக்கவும்.</string>
+  <string name="morphe_navigation_bar_tabs_full">இந்த பட்டியில் %s பொத்தான்கள் வரை இருக்கலாம். மற்றொன்றைச் சேர்க்க ஒன்றை நீக்கவும்.</string>
   <string name="morphe_navigation_bar_tabs_removed">நீக்கப்பட்டது</string>
   <string name="morphe_subreddit_create_button_title">சமூகங்களில் உருவாக்கு பொத்தான்</string>
   <string name="morphe_subreddit_create_button_summary">நேவிகேஷன் பாரில் இருந்து \'உருவாக்கு\' நீக்கப்பட்டிருக்கும் போது, சமூகங்களில் பதிவை உருவாக்குவதற்கான பொத்தானைக் காண்பிக்கும்</string>
@@ -376,6 +397,8 @@ Second \"item\" text"</string>
   <!-- layout.statusbar.seeThroughStatusBarPatch -->
   <string name="morphe_see_through_status_bar_title">வெளிப்படையான நிலைப் பட்டை</string>
   <string name="morphe_see_through_status_bar_summary">முகப்பு ஃபீட் நிலைப் பட்டைக்குக் கீழ் மேல்நோக்கி நகர்ந்து அதில் மறையும். போன் லேஅவுட்டில் மட்டும்</string>
+  <string name="morphe_see_through_status_bar_fade_title">நிலைப்பட்டி மங்கல்</string>
+  <string name="morphe_see_through_status_bar_fade_summary">மணி மற்றும் ஐகான்கள் தெளிவாகத் தெரிவதற்காக நிலைப்பட்டிக்குக் கீழ் உள்ள ஃபீட்டின் மேற்பகுதியை இது நிழலிடுகிறது. முழுமையாகத் தெளிவான நிலைப்பட்டிக்கு இதை ஆஃப் செய்யவும்</string>
   <!-- layout.subredditdialog.removeSubRedditDialogPatch -->
   <string name="morphe_remove_mature_post_dialog_title">முதிர்ந்த பதிவை நீக்கு உரையாடல்</string>
   <string name="morphe_remove_mature_post_dialog_summary">18+ பதிவை திறக்கும்போது முதிர்ந்த உள்ளடக்க எச்சரிக்கையைத் தானாகவே ஏற்கிறது. இதற்கு Reddit அமைப்புகளில் முதிர்ந்த உள்ளடக்கத்தை இயக்க வேண்டும்</string>
@@ -582,4 +605,5 @@ Second \"item\" text"</string>
   <string name="morphe_share_post_content_preparing">பகிர்வதற்குத் தயாராகிறது…</string>
   <!-- Shared Reddit strings -->
   <string name="morphe_filters_saved">மாற்றங்களைப் பயன்படுத்த ஃபீடைப் புதுப்பிக்கவும்</string>
+  <!-- misc.assistant.settingsAssistantPatch -->
 </resources>

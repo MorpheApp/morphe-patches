@@ -16,6 +16,10 @@
         <string name="summary_key">"First 'item' text
 Second \"item\" text"</string>
 
+    Optional <setting key>_ai_hint strings are only read by the AI settings search and are never
+    shown in the app. Use them to describe what a setting does, or the problem it fixes, in
+    everyday words that are not already in the title or summary.
+
 -->
 <resources>
   <!-- misc.androidauto.androidAutoPatch -->
@@ -28,6 +32,7 @@ Second \"item\" text"</string>
   <!-- app.morphe.patches.music.interaction.jam -->
   <string name="morphe_music_jam_update_host_controls">Aktualizujte Jam patch hostitele, aby používal pozastavení a obnovení</string>
   <string name="morphe_music_jam_probe_title">Sdílení fronty Jamu</string>
+  <string name="morphe_music_jam_probe_ai_hint">Poslouchejte společně s přáteli na blízkých zařízeních a sdílejte jeden seznam skladeb pro přehrávání přes Wi-Fi</string>
   <string name="morphe_music_jam_probe_summary">Hostujte Jam v okolí nebo se k němu připojte a upravujte jeho frontu přes Jam Layer</string>
   <string name="morphe_music_jam_enabled_title">Zapnout sdílení fronty Jamu</string>
   <string name="morphe_music_jam_enabled_summary">Po restartu YouTube Music povolí integraci Jamu</string>
@@ -162,14 +167,18 @@ Složka pro export: %s"</string>
   <string name="morphe_music_hide_podcast_episode_download_button_summary">Skryje tlačítko Stáhnout v podcastu</string>
   <string name="morphe_music_hide_explore_shelf_title">Skrýt sekci prozkoumat</string>
   <string name="morphe_music_hide_filter_bar_title">Skrýt panel filtrů</string>
+  <string name="morphe_music_hide_filter_bar_ai_hint">Odstraní řadu čipů pro nálady a aktivity v horní části domovského feedu</string>
   <string name="morphe_music_hide_grid_shelves_title">Skrýt mřížkové sekce</string>
+  <string name="morphe_music_hide_grid_shelves_ai_hint">Odstraní vícesloupcové sekce karet z domovského feedu a feedu procházání</string>
   <string name="morphe_music_hide_new_button_title">Skrýt tlačítko Nový</string>
   <string name="morphe_music_hide_new_button_summary">Skryje tlačítko Nový na kartě Knihovna</string>
   <string name="morphe_music_hide_list_shelves_title">Skrýt sekce seznamu</string>
+  <string name="morphe_music_hide_list_shelves_ai_hint">Odstraní svislé řady skladeb a seznamů skladeb z feedů Domů a Procházet</string>
   <string name="morphe_music_hide_lyrics_panel_category_title">Panel s textem</string>
   <string name="morphe_music_hide_new_from_shelf_title">Skrýt sekci „Novinky“</string>
   <string name="morphe_music_hide_playlist_shelves_title">Skrýt sekce playlistů</string>
   <string name="morphe_music_hide_speed_dial_shelf_title">Skrýt sekci rychlé volby</string>
+  <string name="morphe_music_hide_speed_dial_shelf_ai_hint">Odstraní mřížku pro rychlý výběr oblíbených skladeb a umělců v horní části Domů</string>
   <string name="morphe_music_hide_you_may_also_like_section_title">Skrýt sekci „Mohlo by se vám líbit“</string>
   <string name="morphe_music_hide_your_downloads_shelf_title">Skrýt panel „Vaše stahované soubory“</string>
   <string name="morphe_music_hide_audio_video_toggle_title">Skrýt přepínač zvuku/videa</string>
@@ -336,6 +345,7 @@ Pozastavení crossfade kvůli sledování hudebního videa může zanechat někt
   <!-- flyoutmenu.components.hideFlyoutMenuComponentsPatch -->
   <string name="morphe_music_hide_flyout_menu_components_screen_summary">Zvolte, které komponenty se mají zobrazit v nabídkách přehrávače a fronty.</string>
   <string name="morphe_music_hide_flyout_menu_3_column_component_title">Skrýt 3sloupcovou komponentu</string>
+  <string name="morphe_music_hide_flyout_menu_3_column_component_ai_hint">Odstraní horní řadu se třemi tlačítky v menu možností písně s třemi tečkami</string>
   <string name="morphe_music_hide_flyout_menu_taste_match_title">Skrýt nabídku \'Schoda chutí\'</string>
   <string name="morphe_music_hide_flyout_menu_add_to_listen_later_title">Skrýt nabídku \'Přidat do playlistu \'Poslech později\'</string>
   <string name="morphe_music_hide_flyout_menu_add_to_queue_title">Skrýt nabídku \'Přidat do fronty\'</string>
@@ -394,6 +404,7 @@ Pozastavení crossfade kvůli sledování hudebního videa může zanechat někt
   <string name="morphe_music_hide_navigation_bar_home_button_title">Skrýt tlačítko Domů</string>
   <!-- 'Samples' should be translated using the same localized wording YouTube Music displays for the tab. -->
   <string name="morphe_music_hide_navigation_bar_samples_button_title">Skrýt tlačítko Vzorky</string>
+  <string name="morphe_music_hide_navigation_bar_samples_button_ai_hint">Odstraní kartu s krátkými hudebními klipy z spodní lišty</string>
   <!-- 'Explore' should be translated using the same localized wording YouTube Music displays for the tab. -->
   <string name="morphe_music_hide_navigation_bar_explore_button_title">Skrýt tlačítko Prozkoumat</string>
   <!-- 'Library' should be translated using the same localized wording YouTube Music displays for the tab. -->
@@ -434,17 +445,20 @@ Pozastavení crossfade kvůli sledování hudebního videa může zanechat někt
   <string name="morphe_music_navigation_bar_glass_preview_library">Knihovna</string>
   <!-- 'Activity' should be translated using the same localized wording YouTube Music displays for the tab. -->
   <string name="morphe_music_hide_activity_button_title">Skrýt tlačítko Aktivita</string>
+  <string name="morphe_music_hide_activity_button_ai_hint">Odstraní ikonu zvonečku oznámení z horní lišty</string>
   <!-- 'Ask Music' should be translated using the same localized wording YouTube Music displays for the tab. -->
   <string name="morphe_music_hide_ask_music_button_title">Skrýt tlačítko „Vyptat se hudby“</string>
   <string name="morphe_music_hide_history_button_title">Skrýt tlačítko historie</string>
   <string name="morphe_music_hide_voice_search_button_title">Skrýt tlačítko „Hledat hlasem“</string>
   <string name="morphe_music_hide_sound_search_button_title">Skrýt tlačítko \"Hledání zvukem\"</string>
+  <string name="morphe_music_hide_sound_search_button_ai_hint">Odstraní ikonu vlnovky pro rozpoznávání skladeb z vyhledávací lišty</string>
   <!-- interaction.scrobbling.scrobblingPatch -->
   <string name="morphe_music_scrobbling_summary_logged_out">Není přihlášen. Klepnutím nakonfigurujete</string>
   <string name="morphe_music_scrobbling_log_out">Odhlásit se</string>
   <string name="morphe_music_scrobbling_logged_out_toast">Odhlášeno</string>
   <!-- 'scrobbling' must be kept untranslated -->
   <string name="morphe_music_scrobbling_enabled_title">Povolit scrobbling</string>
+  <string name="morphe_music_scrobbling_enabled_ai_hint">Automaticky zaznamenává přehrávané skladby do Last.fm nebo ListenBrainz</string>
   <string name="morphe_music_scrobbling_now_playing_title">Odeslat stav \'Přehrávám\' </string>
   <string name="morphe_music_scrobbling_min_song_duration_title">Minimální délka skladby</string>
   <!-- 'scrobbled' must be kept untranslated -->
@@ -472,6 +486,8 @@ Pozastavení crossfade kvůli sledování hudebního videa může zanechat někt
   <string name="morphe_music_listenbrainz_token_toast_cleared">Token vymazán</string>
   <string name="morphe_music_listenbrainz_token_toast_saved">Token uložen</string>
   <string name="morphe_music_listenbrainz_token_toast_invalid_warning">Upozornění: Uložený token je neplatný!</string>
+  <string name="morphe_music_listenbrainz_api_url_title">URL serveru</string>
+  <string name="morphe_music_listenbrainz_api_url_summary">Adresa ListenBrainz API. Změňte tuto hodnotu pro použití vlastního serveru kompatibilního s ListenBrainz, například Maloja nebo Koito. Příklad: https://example.com/apis/listenbrainz</string>
   <string name="morphe_music_lastfm_love_on_like_title">Označit oblíbené skladby</string>
   <string name="morphe_music_lastfm_love_on_like_summary">Automaticky označujte skladby na Last.fm jako oblíbené, když se vám líbí na YouTube Music (a označení odeberte, když like zrušíte nebo skladbu označíte jako nelíbí se)</string>
   <string name="morphe_music_lastfm_token_title">Účet Last.fm</string>
@@ -507,6 +523,8 @@ Pro zajištění synchronizace scrobblingu během přehrávání na pozadí se u
   <string name="morphe_music_soundproof_skip_ai_artists_title">Přeskakovat AI interprety</string>
   <string name="morphe_music_soundproof_skip_ai_artists_summary">Automaticky přeskočí skladby, jejichž umělec dosáhne níže uvedeného AI prahu</string>
   <string name="morphe_music_soundproof_toast_on_skip_summary">Zobrazí oznámení, když je skladba automaticky přeskočena</string>
+  <string name="morphe_music_soundproof_artist_whitelist_title">Bílá lista umělců</string>
+  <string name="morphe_music_soundproof_artist_whitelist_summary">Skladby těchto umělců nejsou nikdy přeskovány, i když je komunita nahlásí jako AI. Zadejte jména umělců oddělená novými řádky</string>
   <string name="morphe_music_soundproof_threshold_title">Práh detekce</string>
   <string name="morphe_music_soundproof_minimum_ai_percent_title">Minimální počet AI hlasů</string>
   <string name="morphe_music_soundproof_minimum_ai_percent_summary">Umělec je považován za AI, pokud alespoň tento podíl jeho hlasů uvádí AI</string>
@@ -534,6 +552,7 @@ Pro zajištění synchronizace scrobblingu během přehrávání na pozadí se u
   <string name="morphe_music_soundproof_sheet_source">Hlasování komunity z databáze SoundProof</string>
   <string name="morphe_music_soundproof_sheet_vote_human">Člověk</string>
   <string name="morphe_music_soundproof_sheet_vote_ai">AI</string>
+  <string name="morphe_music_soundproof_sheet_never_skip_artist">Tétoho umělce nikdy nepřeskakovat</string>
   <string name="morphe_music_soundproof_sheet_voting_locked">Hlasování je uzavřeno: moderátor SoundProof tohoto umělce zkontroloval</string>
   <string name="morphe_music_soundproof_sheet_live_failed">K SoundProof nebylo možné připojit. Hlasy pocházejí z denní databáze a hlasování není k dispozici.</string>
   <string name="morphe_music_soundproof_vote_failed_toast">Hlasování SoundProof selhalo</string>
@@ -541,9 +560,19 @@ Pro zajištění synchronizace scrobblingu během přehrávání na pozadí se u
   <string name="morphe_music_soundproof_about_summary">"Data o umělcích pocházejí ze SoundProof-Dumps (github.com/NuclearBlox/SoundProof-Dumps) a stahují se jednou denně. Přeskakování neodesílá nic o tom, co hrajete. Otevření panelu SoundProof odešle jméno aktuálního umělce na server SoundProof, aby bylo možné zobrazit aktuální hlasy a hlasovat. Server rozlišuje hlasující podle IP adresy, takže váš hlas se na jiné síti může zobrazit odlišně.
 
 Databáze je licencována podle licence ODC Open Database License (ODbL). Záznamy z Soul Over AI od xoundbyte jsou licencovány podle CC BY 4.0. Není spojeno se SoundProof ani se Soul Over AI a není jimi podporováno."</string>
-  <!-- layout.applemusicartwork.appleMusicArtworkPatch -->
+  <!-- layout.animatedartwork.animatedArtworkPatch -->
+  <string name="morphe_music_animated_artwork_screen_title">Animované albumové grafiky</string>
+  <string name="morphe_music_animated_artwork_screen_summary">Zobrazit animované albumové grafiky ze Spotify a Apple Music v přehrávači</string>
+  <string name="morphe_music_spotify_canvas_title">Spotify Canvas</string>
+  <string name="morphe_music_spotify_canvas_summary">Zobrazuje Spotify Canvas skladby jako pozadí přehrávače, pokud jej skladba má. Vyžaduje token Spotify. Název a interpret každé skladby jsou odesílány do Spotify</string>
+  <string name="morphe_music_animated_artwork_spotify_token_title">Token Spotify</string>
+  <string name="morphe_music_animated_artwork_spotify_token_summary">Cookie sp_dc ze Spotify. Texty písní Spotify používají stejný token</string>
+  <string name="morphe_music_animated_artwork_spotify_token_summary_rejected">Spotify již tento token nepřijímá. Klepnutím vložte novou cookie sp_dc</string>
   <string name="morphe_music_apple_music_artwork_title">Animovaný obal Apple Music</string>
   <string name="morphe_music_apple_music_artwork_summary">V přehrávači zobrazí animovaný obal alba z Apple Music, pokud jej album má. Název, interpret a album každé skladby jsou odeslány do Apple Music</string>
+  <string name="morphe_music_animated_artwork_priority_title">Preferovaná grafika</string>
+  <string name="morphe_music_animated_artwork_priority_entry_spotify_canvas">Spotify Canvas</string>
+  <string name="morphe_music_animated_artwork_priority_entry_apple_music">Apple Music</string>
   <!-- layout.lyrics.lyricsPatch -->
   <string name="morphe_music_lyrics_device_unavailable">Pro tento soubor zařízení nejsou k dispozici texty písní.</string>
   <string name="morphe_music_lyrics_enabled_title">Používat texty od třetí strany</string>
@@ -599,33 +628,33 @@ První sloupec je slovo, druhý jeho čtení; další sloupce a řádky bez tabu
   <string name="morphe_music_lyrics_cache_loading_summary">Výpočet velikosti mezipaměti…</string>
   <string name="morphe_music_lyrics_cache_lyrics_category_title">Mezipaměť textů písní</string>
   <string name="morphe_music_lyrics_cache_clear_lyrics_title">Vymazat mezipaměť textů písní</string>
-  <string name="morphe_music_lyrics_cache_lyrics_summary">%1$s MB (%2$d písní)</string>
+  <string name="morphe_music_lyrics_cache_lyrics_summary">%1$s MB (%2$s skladeb)</string>
   <string name="morphe_music_lyrics_cache_translation_category_title">Cache překladů</string>
   <string name="morphe_music_lyrics_cache_clear_translation_title">Vymazat cache překladů</string>
-  <string name="morphe_music_lyrics_cache_translation_summary">%1$s MB (%2$d překladů)</string>
+  <string name="morphe_music_lyrics_cache_translation_summary">%1$s MB (%2$s překladů)</string>
   <string name="morphe_music_lyrics_cache_transliteration_category_title">Cache transliterace</string>
   <string name="morphe_music_lyrics_cache_clear_transliteration_title">Vymazat cache transliterace</string>
-  <string name="morphe_music_lyrics_cache_transliteration_summary">%1$s MB (%2$d přepisů)</string>
+  <string name="morphe_music_lyrics_cache_transliteration_summary">%1$s MB (%2$s přepisů)</string>
   <string name="morphe_music_lyrics_cache_ai_section_category_title">Cache sekce AI</string>
   <string name="morphe_music_lyrics_cache_clear_ai_section_title">Vymazat mezipaměť AI sekcí</string>
-  <string name="morphe_music_lyrics_cache_ai_section_summary">%1$s MB ({%2$d, plural, one{# sada sekcí} few{# sad sekcí} many{# sad sekcí} other{# sad sekcí}})</string>
+  <string name="morphe_music_lyrics_cache_ai_section_summary">%1$s MB (%2$s sad sekcí)</string>
   <string name="morphe_music_lyrics_cache_card_ai_category_title">AI vyrovnávací paměť karty</string>
   <string name="morphe_music_lyrics_cache_clear_card_ai_title">Vymazat AI vyrovnávací paměť karty</string>
-  <string name="morphe_music_lyrics_cache_card_ai_summary">%1$s MB (%2$d položek)</string>
-  <string name="morphe_music_lyrics_cache_confirm_card_ai">Chcete smazat %1$s MB (%2$d položek) mezipaměti karet příběhů a klíčových slov uložených na tomto zařízení?</string>
+  <string name="morphe_music_lyrics_cache_card_ai_summary">%1$s MB (%2$s položek)</string>
+  <string name="morphe_music_lyrics_cache_confirm_card_ai">Smazat %1$s MB (%2$s položek) mezipaměti karet příběhů a klíčových slov uložených na tomto zařízení?</string>
   <string name="morphe_music_lyrics_cache_offset_category_title">Dočasná mezipaměť posunů</string>
   <string name="morphe_music_lyrics_cache_clear_offset_title">Vymazat dočasnou mezipaměť posunů</string>
-  <string name="morphe_music_lyrics_cache_offset_summary">{%2$d, plural, one{# uložený posun skladby} few{# uložených posunů skladeb} many{# uložených posunů skladeb} other{# uložených posunů skladeb}}</string>
+  <string name="morphe_music_lyrics_cache_offset_summary">%2$s uložených posunů stop</string>
   <string name="morphe_music_lyrics_cache_total_category_title">Celkové využití cache</string>
   <string name="morphe_music_lyrics_cache_clear_all_title">Vymazat celou cache</string>
-  <string name="morphe_music_lyrics_cache_total_summary">%1$s MB (%2$d položek)</string>
-  <string name="morphe_music_lyrics_cache_confirm_lyrics">Chcete smazat %1$s MB (%2$d skladeb) textů písní uložených v mezipaměti na tomto zařízení?</string>
-  <string name="morphe_music_lyrics_cache_confirm_translation">Chcete smazat %1$s MB (%2$d překladů) překladů uložených v mezipaměti na tomto zařízení?</string>
-  <string name="morphe_music_lyrics_cache_confirm_transliteration">Chcete smazat %1$s MB (%2$d transliterací) transliterací uložených v mezipaměti na tomto zařízení?</string>
-  <string name="morphe_music_lyrics_cache_confirm_ai_section">Chcete smazat %1$s MB ({%2$d, plural, one{# sady sekcí} few{# sad sekcí} many{# sad sekcí} other{# sad sekcí}}) uložených značek AI sekcí v mezipaměti na tomto zařízení?</string>
-  <string name="morphe_music_lyrics_cache_confirm_offset">Chcete smazat {%2$d, plural, one{# uložený posun skladby} few{# uložených posunů skladeb} many{# uložených posunů skladeb} other{# uložených posunů skladeb}} uložených na tomto zařízení?</string>
+  <string name="morphe_music_lyrics_cache_total_summary">%1$s MB (%2$s položek)</string>
+  <string name="morphe_music_lyrics_cache_confirm_lyrics">Chcete smazat %1$s MB (%2$s skladeb) textů písní uložených v mezipaměti na tomto zařízení?</string>
+  <string name="morphe_music_lyrics_cache_confirm_translation">Chcete smazat %1$s MB (%2$s překladů) překladů uložených v mezipaměti na tomto zařízení?</string>
+  <string name="morphe_music_lyrics_cache_confirm_transliteration">Chcete smazat %1$s MB (%2$s transliterací) transliterací uložených v mezipaměti na tomto zařízení?</string>
+  <string name="morphe_music_lyrics_cache_confirm_ai_section">Chcete smazat %1$s MB (%2$s sad sekcí) AI označení sekcí uložených v mezipaměti na tomto zařízení?</string>
+  <string name="morphe_music_lyrics_cache_confirm_offset">Chcete smazat %2$s uložených posunů stop na tomto zařízení?</string>
   <string name="morphe_music_lyrics_cache_offsets_cleared">Dočasné posuny byly vymazány</string>
-  <string name="morphe_music_lyrics_cache_confirm_all">Chcete smazat %1$s MB (%2$d položek) všech dat textů písní uložených v mezipaměti na tomto zařízení?</string>
+  <string name="morphe_music_lyrics_cache_confirm_all">Chcete smazat %1$s MB (%2$s položek) všech dat textů písní uložených v mezipaměti na tomto zařízení?</string>
   <string name="morphe_music_token_dialog_get_token">Získat token</string>
   <string name="morphe_music_apple_music_token_title">Apple Music token uživatele médií</string>
   <string name="morphe_music_apple_music_token_dialog_instruction">"Vložte cookie media-user-token z music.apple.com
@@ -646,6 +675,7 @@ Postup:
 3. Zkopírujte hodnotu „sp_dc“"</string>
   <string name="morphe_music_spotify_token_toast_saved">Spotify: sp_dc uložen.</string>
   <string name="morphe_music_spotify_token_toast_cleared">Spotify: sp_dc vymazán</string>
+  <string name="morphe_music_spotify_token_toast_rejected">Spotify: sp_dc již nefunguje. Do nastavení vložte nový</string>
   <string name="morphe_music_spotify_token_toast_invalid">Spotify: neplatný sp_dc - prosím, zkontrolujte a zkuste to znovu</string>
   <string name="morphe_music_apple_token_optional_hint">Token Apple Music je volitelný. Bez něj se jako záložní použije Lyrically.</string>
   <string name="morphe_music_deezer_arl_title">Deezer ARL</string>
@@ -790,7 +820,7 @@ Požadované cookies: SID, HSID, SSID, SAPISID, __Secure-3PAPISID, __Secure-1PAP
   <string name="morphe_music_lyrics_share_back">Zpět k výběru textu</string>
   <string name="morphe_music_lyrics_share_loading_photo">Načítání fotografie...</string>
   <string name="morphe_music_lyrics_share_preparing">Vytváření karty...</string>
-  <string name="morphe_music_lyrics_share_color_swatch">Barevný vzorek %d</string>
+  <string name="morphe_music_lyrics_share_color_swatch">Barevný vzorek %s</string>
   <string name="morphe_music_lyrics_share_unknown_track">Neznámý skladba</string>
   <string name="morphe_music_lyrics_local_romanization_dict_unidict">Čínské a kantonské znaky (UniDict, ~8 MB)</string>
   <string name="morphe_music_lyrics_local_romanization_dict_chinese">Čínská slova (pinyin-pro, ~17 MB)</string>
@@ -924,6 +954,7 @@ Klepněte níže dvakrát pro záznam segmentu SponsorBlock"</string>
   <string name="morphe_music_lyrics_romanize_failed">Texty se nepodařilo romanizovat.</string>
   <string name="morphe_music_lyrics_romanize_language_none">Žádný</string>
   <string name="morphe_music_lyrics_ruby_language_title">Cílový jazyk Ruby</string>
+  <string name="morphe_music_lyrics_ruby_language_ai_hint">Vyberte, který jazyk bude mít furigana nebo průvodce výslovností nad znaky</string>
   <string name="morphe_music_lyrics_romanize_only">Pouze romanizovaný text</string>
   <string name="morphe_music_lyrics_dual_only">Režim Dual</string>
   <string name="morphe_music_lyrics_copied">Zkopírováno do schránky</string>
@@ -1037,6 +1068,7 @@ Zapnutím prolínání se tato nastavení změní automaticky. Po opuštění na
   <string name="morphe_music_crossfade_setup_dialog_title">Nastavit prolínání</string>
   <string name="morphe_music_crossfade_setup_unavailable_message">Prolínání vyžaduje patch \"Spoof video streams\". Patch aplikaci znovu i s tímto patchem.</string>
   <string name="morphe_music_discord_rpc_screen_title">Discord Rich Presence</string>
+  <string name="morphe_music_discord_rpc_screen_ai_hint">Zobrazí skladbu, kterou právě posloucháte, ve stavu vašeho uživatelského profilu na Discordu</string>
   <string name="morphe_music_discord_rpc_about_summary">"Discord Rich Presence zobrazuje přehrávanou skladbu ve vašem profilu na Discordu
 
 Pokud je v tomto zařízení nainstalována aplikace Discord, zobrazí se skladba na účtu, na kterém je přihlášeno. V opačném případě se přihlaste svým účtem Discord
@@ -1090,16 +1122,21 @@ Aby funkce fungovala i při přehrávání na pozadí, nastavte spotřebu bateri
   <string name="morphe_music_audio_video_switch_queue_failed">V aktuální frontě nebylo možné přepnout verze</string>
   <!-- video.audio.loudness.smartLoudnessPatch -->
   <string name="morphe_music_smart_loudness_title">Chytrá kontrola hlasitosti</string>
+  <string name="morphe_music_smart_loudness_ai_hint">Normalizuje hlasitost skladeb mezi tichými a hlasitými písněmi z menu přehrávače</string>
   <string name="morphe_music_smart_loudness_summary">Do menu přehrávače přidá chytrou kontrolu hlasitosti pro změnu cílové hlasitosti. Nemá žádný efekt při streamování na reproduktor Sonos nebo při zakázané normalizaci hlasitosti</string>
-  <!-- LKFS is a unit of loudness. %1$d is a negative number. -->
-  <string name="morphe_music_smart_loudness_target_value">%1$d LKFS</string>
+  <!-- LKFS is a unit of loudness. %s is a negative number. -->
+  <string name="morphe_music_smart_loudness_target_value">%s LKFS</string>
   <string name="morphe_music_smart_loudness_target_title">Cílová hlasitost</string>
   <string name="morphe_music_smart_loudness_max_gain">Maximální zesílení</string>
-  <string name="morphe_music_smart_loudness_gain_value">+%1$d dB</string>
-  <string name="morphe_music_smart_loudness_gain_warning">Zesílení nad +3 dB může způsobit zkreslení. Aktuální maximální zesílení je +%1$d dB</string>
+  <string name="morphe_music_smart_loudness_gain_value">+%s dB</string>
+  <string name="morphe_music_smart_loudness_gain_warning">Zvýšení nad +3 dB může způsobit zkreslení. Aktuální maximální zvýšení je +%s dB</string>
   <string name="morphe_music_smart_loudness_auto_limit">Automaticky redukovat zkreslení</string>
   <string name="morphe_music_smart_loudness_auto_limit_summary">Omezí zesílení na +2 dB. Vyšší zesílení bez této funkce vyžaduje potvrzení</string>
-  <string name="morphe_music_smart_loudness_confirm_gain">Zesílit tiché skladby až o +%1$d dB? Hlasité části jsou komprimovány a Crossfade omezuje překrývající se skladby, ale zvuk může stále klipovat a zkreslovat.</string>
+  <string name="morphe_music_smart_loudness_confirm_gain">Zvýšit tiché skladby až o +%s dB? Hlasité části jsou komprimovány a funkce Crossfade omezuje překrývající se skladby, ale zvuk může stále klipovat a zkreslovat.</string>
+  <string name="morphe_music_smart_loudness_song_boost">Zvýšení hlasitosti skladeb</string>
+  <string name="morphe_music_smart_loudness_song_boost_summary">Zvyšuje hlasitost všech skladeb až na dvojnásobnou amplitudu (+6 dB). Hlasité části jsou komprimovány</string>
+  <string name="morphe_music_smart_loudness_song_boost_confirm">Zvýšit všechny skladby o %s%%? Hlasité části jsou komprimovány, ale zvuk může stále zkreslovat. Vysoká hlasitost může poškodit váš sluch, reproduktory i sluchátka.</string>
+  <string name="morphe_music_smart_loudness_confirm_gain">Zvýšit tiché skladby až o +%1$s dB? Hlasité části jsou komprimovány a Crossfade omezuje překryv stop, ale zvuk může stále klipovat a zkreslovat.</string>
   <!-- interaction.downloads.smartDownloadsPatch -->
   <string name="morphe_music_smart_downloads_screen_title">Chytré stahování</string>
   <string name="morphe_music_smart_downloads_screen_summary">Automaticky stahujte skladby, které často přehráváte</string>
@@ -1237,4 +1274,58 @@ Aby funkce fungovala i při přehrávání na pozadí, nastavte spotřebu bateri
   <string name="morphe_music_smart_downloads_confirm_clear_msg">Připnuté a chráněné skladby jsou zachovány.</string>
   <string name="morphe_music_smart_downloads_clear_btn">Odstranit</string>
   <string name="morphe_music_smart_downloads_cleared_toast">Skladby byly odebrány</string>
+  <!-- misc.assistant.settingsAssistantPatch -->
+  <string name="morphe_settings_assistant_hint">např. skrýt tlačítko pro upgrade, zobrazit texty písní, přeskočit sponzorované segmenty</string>
+  <string name="morphe_settings_assistant_offtopic_note">Hledám pouze nastavení pro přizpůsobení a modování aplikace YouTube Music. Zkuste například „skrýt tlačítko pro upgrade“ nebo „zobrazit texty písní“.</string>
+  <string name="morphe_music_builtin_restricted_mode_title">Omezený režim</string>
+  <string name="morphe_music_builtin_restricted_mode_path">Nastavení &gt; Obщие &gt; Omezený režim</string>
+  <string name="morphe_music_builtin_restricted_mode_does">Skryje skladby a videa, která mohou být určena pro dospělé.</string>
+  <string name="morphe_music_builtin_captions_title">Titulky</string>
+  <string name="morphe_music_builtin_captions_path">Nastavení &gt; Obecné &gt; Titulky</string>
+  <string name="morphe_music_builtin_captions_does">Nastavuje preference titulků.</string>
+  <string name="morphe_music_builtin_equalizer_title">Ekvalizér</string>
+  <string name="morphe_music_builtin_equalizer_path">Nastavení &gt; Přehrávání &gt; Ekvalizér</string>
+  <string name="morphe_music_builtin_equalizer_does">Upravuje zvuk, například basy a výšky.</string>
+  <string name="morphe_music_builtin_autoplay_title">Automatické přehrávání</string>
+  <string name="morphe_music_builtin_autoplay_path">Nastavení &gt; Přehrávání &gt; Automatické přehrávání</string>
+  <string name="morphe_music_builtin_autoplay_does">Po skončení fronty přidá podobné skladby.</string>
+  <string name="morphe_music_builtin_external_devices_title">Povolit externím zařízením spustit přehrávání</string>
+  <string name="morphe_music_builtin_external_devices_path">Nastavení &gt; Přehrávání &gt; Povolit externím zařízením spustit přehrávání</string>
+  <string name="morphe_music_builtin_external_devices_does">Umožňuje spustit hudbu pomocí Bluetooth v autě nebo sluchátek.</string>
+  <string name="morphe_music_builtin_double_tap_seek_title">Přesunout dvojklepnutím</string>
+  <string name="morphe_music_builtin_double_tap_seek_path">Nastavení &gt; Přehrávání &gt; Přesunout dvojklepnutím</string>
+  <string name="morphe_music_builtin_double_tap_seek_does">Nastavuje počet sekund, které dvojklepnutí přeskočí.</string>
+  <string name="morphe_music_builtin_audio_quality_mobile_title">Kvalita zvuku v mobilní síti</string>
+  <string name="morphe_music_builtin_audio_quality_mobile_path">Nastavení &gt; Úspora dat &gt; Kvalita zvuku v mobilní síti</string>
+  <string name="morphe_music_builtin_audio_quality_mobile_does">Nastavuje kvalitu streamování u mobilních dat.</string>
+  <string name="morphe_music_builtin_audio_quality_wifi_title">Kvalita zvuku přes Wi-Fi</string>
+  <string name="morphe_music_builtin_audio_quality_wifi_path">Nastavení &gt; Úspora dat &gt; Kvalita zvuku přes Wi-Fi</string>
+  <string name="morphe_music_builtin_audio_quality_wifi_does">Nastavuje kvalitu streamování přes Wi-Fi.</string>
+  <string name="morphe_music_builtin_limit_mobile_data_title">Omezení využití mobilních dat</string>
+  <string name="morphe_music_builtin_limit_mobile_data_path">Nastavení &gt; Úspora dat &gt; Omezení využití mobilních dat</string>
+  <string name="morphe_music_builtin_limit_mobile_data_does">Streamuje HD video pouze přes Wi-Fi.</string>
+  <string name="morphe_music_builtin_no_music_videos_title">Nepřehrávat hudební videa</string>
+  <string name="morphe_music_builtin_no_music_videos_path">Nastavení &gt; Úspora dat &gt; Nepřehrávat hudební videa</string>
+  <string name="morphe_music_builtin_no_music_videos_does">Místo hudebních videí přehrává pouze audio verze.</string>
+  <string name="morphe_music_builtin_no_podcast_videos_title">Nepřehrávat videa z podcastů</string>
+  <string name="morphe_music_builtin_no_podcast_videos_path">Nastavení &gt; Úspora dat &gt; Nepřehrávat videa z podcastů</string>
+  <string name="morphe_music_builtin_no_podcast_videos_does">Epizody podcastů přehrává pouze jako audio.</string>
+  <string name="morphe_music_builtin_device_files_title">Zobrazit soubory zařízení</string>
+  <string name="morphe_music_builtin_device_files_path">Nastavení &gt; Stahování &amp; úložiště &gt; Zobrazit soubory zařízení</string>
+  <string name="morphe_music_builtin_device_files_does">Zobrazí audio soubory uložené ve vašem telefonu.</string>
+  <string name="morphe_music_builtin_download_wifi_title">Stahovat pouze přes Wi-Fi</string>
+  <string name="morphe_music_builtin_download_wifi_path">Nastavení &gt; Stahování &amp; úložiště &gt; Stahovat pouze přes Wi-Fi</string>
+  <string name="morphe_music_builtin_download_wifi_does">Stahování probíhá pouze přes Wi-Fi.</string>
+  <string name="morphe_music_builtin_download_quality_title">Kvalita stahování</string>
+  <string name="morphe_music_builtin_download_quality_path">Nastavení &gt; Stahování &amp; úložiště &gt; Kvalita audia / Kvalita videa</string>
+  <string name="morphe_music_builtin_download_quality_does">Nastavuje kvalitu stahovaných souborů.</string>
+  <string name="morphe_music_builtin_smart_downloads_title">Chytré stahování</string>
+  <string name="morphe_music_builtin_smart_downloads_path">Nastavení &gt; Stahování &amp; úložiště &gt; Chytré stahování</string>
+  <string name="morphe_music_builtin_smart_downloads_does">Automaticky stahuje nedávno přehrané skladby.</string>
+  <string name="morphe_music_builtin_notifications_title">Oznámení</string>
+  <string name="morphe_music_builtin_notifications_path">Nastavení &gt; Oznámení</string>
+  <string name="morphe_music_builtin_notifications_does">Umožňuje vybrat, která oznámení vám YouTube Music posílá.</string>
+  <string name="morphe_music_builtin_history_title">Historie sledování a hledání</string>
+  <string name="morphe_music_builtin_history_path">Nastavení &gt; Soukromí &amp; data &gt; Pozastavit historii sledování / Pozastavit historii hledání</string>
+  <string name="morphe_music_builtin_history_does">Pozastaví historii sledování nebo hledání.</string>
 </resources>

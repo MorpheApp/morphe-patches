@@ -16,6 +16,10 @@
         <string name="summary_key">"First 'item' text
 Second \"item\" text"</string>
 
+    Optional <setting key>_ai_hint strings are only read by the AI settings search and are never
+    shown in the app. Use them to describe what a setting does, or the problem it fixes, in
+    everyday words that are not already in the title or summary.
+
 -->
 <resources>
   <!-- ad.hideAdsPatch -->
@@ -684,7 +688,8 @@ Um auf die Einstellungen zuzugreifen, aktiviere den Einstellungen-Button über N
   <string name="morphe_community_captions_title">Community-Untertitel aktivieren</string>
   <string name="morphe_community_captions_summary">Sendet die aktuelle YouTube-Video-ID an NekoCap, um öffentliche Untertitel zu finden. Der Inhalt der Untertitel wird nur abgerufen, wenn Sie eine Spur auswählen.</string>
   <string name="morphe_community_captions_provider">NekoCap</string>
-  <string name="morphe_community_captions_track">%1$s · %2$s\n%3$s · %4$d Likes</string>
+  <string name="morphe_community_captions_track">"%1$s · %2$s
+%3$s · %4$s Likes"</string>
   <string name="morphe_community_captions_unknown_author">Unbekannter Übersetzer</string>
   <string name="morphe_community_captions_verified">Verifiziert</string>
   <string name="morphe_community_captions_unverified">Unbestätigt</string>
@@ -864,31 +869,18 @@ Ein Transkript muss verfügbar sein. SRT und WebVTT verwenden die verfügbaren Z
   <string name="morphe_caption_language_order_empty">YouTube wählt die Sprache aus</string>
   <string name="morphe_caption_favorites_title">Favoritensprachen</string>
   <string name="morphe_caption_favorites_empty">Keine Favoritensprachen</string>
-  <string name="morphe_caption_language_add">Sprache hinzufügen</string>
-  <string name="morphe_caption_language_up">Nach oben verschieben</string>
-  <string name="morphe_caption_language_down">Nach unten verschieben</string>
-  <string name="morphe_caption_language_remove">Entfernen</string>
   <string name="morphe_caption_language_separator">", "</string>
   <string name="morphe_caption_translation_menu_title">Menü für automatische Übersetzung</string>
   <string name="morphe_caption_translation_menu_summary">Favoriten, kürzlich verwendete Sprachen und weitere Sprachen</string>
-  <string name="morphe_caption_translation_menu_options">Menüoptionen</string>
   <string name="morphe_caption_translation_menu_recent">Kürzlich verwendete Sprachen anzeigen</string>
   <string name="morphe_caption_translation_menu_additional">Weitere Sprachen anzeigen</string>
-  <string name="morphe_caption_favorites_add">Zu Favoriten hinzufügen</string>
   <string name="morphe_caption_language_search">Sprachen suchen</string>
   <string name="morphe_caption_language_app">App-Sprache</string>
   <string name="morphe_caption_language_selected">Ausgewählte Sprachen</string>
   <string name="morphe_caption_language_no_matches">Keine passenden Sprachen gefunden</string>
-  <string name="morphe_caption_language_drag">Zum Umordnen von %s ziehen</string>
-  <string name="morphe_caption_language_action">%1$s: %2$s</string>
   <string name="morphe_caption_language_priority_hint">Ihre erste verfügbare Sprache wird verwendet.</string>
   <string name="morphe_caption_language_available">Verfügbare Sprachen</string>
-  <string name="morphe_caption_language_limit">Bis zu %d Sprachen. Entfernen Sie eine, um eine weitere hinzuzufügen.</string>
-  <string name="morphe_caption_language_modes">Sprachmodi</string>
-  <string name="morphe_caption_language_priority_row">Priorität %1$d, %2$s</string>
-  <string name="morphe_caption_language_unsaved_title">Ungespeicherte Änderungen</string>
-  <string name="morphe_caption_language_unsaved_message">Ohne Speichern Ihrer Spracheinstellungen zurückkehren?</string>
-  <string name="morphe_caption_language_discard">Änderungen verwerfen</string>
+  <string name="morphe_caption_language_limit">Bis zu %s Sprachen. Entfernen Sie eine, um eine andere hinzuzufügen.</string>
   <string name="morphe_caption_menu_favorites_summary">Favoriten: %s</string>
   <string name="morphe_caption_menu_recent_enabled">Kürzlich verwendete Sprachen aktiviert</string>
   <string name="morphe_caption_menu_additional_enabled">Weitere Sprachen aktiviert</string>
@@ -901,7 +893,6 @@ Ein Transkript muss verfügbar sein. SRT und WebVTT verwenden die verfügbaren Z
   <string name="morphe_secondary_caption_language_summary">Nach Auswahl einer Sprache aktivieren Sie die zweisprachigen Untertitel im Untertitel-Menü des Players. Hochgeladene Spuren behalten ihr Timing und ihre Formatierung bei. Wenn ein externer Dienst die Untertitel übersetzt, sendet die App den Untertiteltext an diesen Dienst.</string>
   <string name="morphe_stable_caption_blocks_title">Stabile Untertitelblöcke</string>
   <string name="morphe_stable_caption_blocks_summary">Automatische Untertitel als vollständige Blöcke anzeigen</string>
-  <string name="morphe_caption_secondary_picker_hint">Wählen Sie die zweite Untertitel-Sprache aus. Öffnen Sie während der Wiedergabe das Untertitel-Menü des Players und aktivieren Sie die zweisprachigen Untertitel.</string>
   <string name="morphe_caption_secondary_status_preparing">Zweite Untertitel werden vorbereitet…</string>
   <string name="morphe_caption_secondary_status_unavailable">Zweite Untertitel sind nicht verfügbar</string>
   <string name="morphe_caption_secondary_status_retry">Zweite Untertitel-Übersetzung ist vorübergehend nicht verfügbar</string>
@@ -1096,6 +1087,8 @@ Automobil-Layout
   <string name="morphe_enhanced_ambient_mode_smoothing_summary">Wie lange das Licht braucht, um dem Video zu folgen. Bei 0 folgt es dem Video eng</string>
   <string name="morphe_enhanced_ambient_mode_strength_title">Lichtstärke</string>
   <string name="morphe_enhanced_ambient_mode_strength_summary">Wie stark das Licht auf der Watchface-Seite und den schwarzen Balken ist</string>
+  <string name="morphe_shorts_ambient_mode_title">Shorts Ambient-Modus</string>
+  <string name="morphe_shorts_ambient_mode_summary">Füllt die dunklen Bereiche um Shorts mit einem sanften Leuchten in den Farben des Videos</string>
   <!-- layout.hide.autoplaypreview.hideAutoplayPreviewPatch -->
   <string name="morphe_hide_autoplay_preview_title">Autoplay-Vorschau ausblenden</string>
   <string name="morphe_hide_autoplay_preview_summary">Verbirgt die Vorschau des nächsten Videos im Vollbildmodus, bevor die automatische Wiedergabe beginnt</string>
@@ -1129,6 +1122,7 @@ Einstellungen → Wiedergabe (oder Automatische Wiedergabe) → Nächstes Video 
   <string name="morphe_hide_channel_watermark_title">Kanal-Wasserzeichen ausblenden</string>
   <string name="morphe_hide_chapters_button_title">Schaltfläche „Kapitel ausblenden“</string>
   <string name="morphe_hide_community_posts_title">Communitybeiträge ausblenden</string>
+  <string name="morphe_hide_community_posts_screen_summary">Wähle aus, wo Community-Beiträge ausgeblendet werden sollen</string>
   <string name="morphe_hide_compact_banner_title">Kompakte Banner ausblenden</string>
   <string name="morphe_hide_compact_banner_summary">Verbirgt kompakte Banner und Abstände zwischen einigen Komponenten</string>
   <string name="morphe_hide_crowdfunding_box_title">Crowdfunding-Box ausblenden</string>
@@ -1955,13 +1949,13 @@ Die Liste wird von GitHub heruntergeladen und Videos werden auf deinem Gerät ge
   <string name="morphe_ghost_play_channels_loading_details">Lade aktuelle Videos…</string>
   <string name="morphe_ghost_play_channels_no_recent_videos">Keine aktuellen Videos gefunden (tippen zum Wiederholen)</string>
   <string name="morphe_ghost_play_channels_recent_videos">Aktuelle Videos</string>
-  <string name="morphe_ghost_play_channels_search_count">%d Kanäle gefunden — tippen Sie auf Hinzufügen, um Auto-Ghost zu aktivieren</string>
+  <string name="morphe_ghost_play_channels_search_count">%s Kanäle gefunden — tippen Sie auf Hinzufügen, um Auto-Ghost zu aktivieren</string>
   <string name="morphe_ghost_play_channels_search_error">Suche fehlgeschlagen. Überprüfen Sie Ihre Verbindung und versuchen Sie es erneut.</string>
   <string name="morphe_ghost_play_channels_search_guide">Geben Sie einen Kanalnamen, @Handle oder eine YouTube-Kanal-URL ein und tippen Sie auf Suchen</string>
   <string name="morphe_ghost_play_channels_search_hint">Kanalname, @Handle oder URL…</string>
   <string name="morphe_ghost_play_channels_search_no_results">Keine Kanäle für diese Suchanfrage gefunden</string>
   <string name="morphe_ghost_play_channels_searching">Suche nach YouTube-Kanälen…</string>
-  <string name="morphe_ghost_play_channels_tab_saved">Hinzugefügt (%d)</string>
+  <string name="morphe_ghost_play_channels_tab_saved">Hinzugefügt (%s)</string>
   <string name="morphe_ghost_play_channels_tab_search">Suchen &amp; Hinzufügen</string>
   <string name="morphe_ghost_play_enabled_title">Ghost-Modus aktivieren</string>
   <string name="morphe_ghost_play_enabled_summary">Ermöglicht das Ansehen ausgewählter Videos, Shorts, Suchen, Kanäle oder ganzer Sitzungen, ohne den Wiedergabeverlauf oder die Empfehlungen zu beeinflussen</string>
@@ -1986,7 +1980,7 @@ Die Liste wird von GitHub heruntergeladen und Videos werden auf deinem Gerät ge
   <string name="morphe_ghost_play_history_item_removed_toast">Aus lokalem Ghost-Verlauf entfernt</string>
   <string name="morphe_ghost_play_history_limit_title">Limit für lokale Ghost-Historie</string>
   <string name="morphe_ghost_play_history_limit_summary">Maximale Anzahl der auf dem Gerät gespeicherten Videos (älteste Einträge werden automatisch entfernt)</string>
-  <string name="morphe_ghost_play_history_limit_summary_active">%1$s · %2$d Videos gespeichert (%3$s)</string>
+  <string name="morphe_ghost_play_history_limit_summary_active">%1$s · %2$s Videos gespeichert (%3$s)</string>
   <string name="morphe_ghost_play_history_limit_summary_empty">%1$s · Keine Videos gespeichert</string>
   <string name="morphe_ghost_play_history_limit_100">100 Videos</string>
   <string name="morphe_ghost_play_history_limit_500">500 Videos</string>
@@ -1994,27 +1988,27 @@ Die Liste wird von GitHub heruntergeladen und Videos werden auf deinem Gerät ge
   <string name="morphe_ghost_play_history_limit_unlimited">Unbegrenzt</string>
   <string name="morphe_ghost_play_history_no_match">Keine passenden Videos im lokalen Ghost-Verlauf</string>
   <string name="morphe_ghost_play_history_search_hint">Nach Videotitel oder Kanal filtern…</string>
-  <string name="morphe_ghost_play_history_subtitle_size">%d Videos (%s) · tippen zum Fortsetzen im Ghost-Modus, halten zum Entfernen</string>
+  <string name="morphe_ghost_play_history_subtitle_size">%s Videos (%s) · tippen zum Fortsetzen im Ghost-Modus, halten zum Entfernen</string>
   <string name="morphe_ghost_play_local_history_title">Lokale Ghost-Historie beibehalten</string>
   <string name="morphe_ghost_play_local_history_summary">Merkt sich Ghost-Modus-Videos und Wiedergabepositionen nur auf diesem Gerät (wird niemals an YouTube gesendet)</string>
   <string name="morphe_ghost_play_manage_channels_title">Kanäle automatisch im Ghost-Modus abspielen</string>
   <string name="morphe_ghost_play_manage_channels_summary">Suche, füge hinzu, überprüfe und verwalte Kanäle, die immer im Ghost-Modus abgespielt werden</string>
-  <string name="morphe_ghost_play_manage_channels_summary_count">%d Kanäle konfiguriert — tippen zum Suchen, Prüfen oder Entfernen</string>
+  <string name="morphe_ghost_play_manage_channels_summary_count">%s Kanäle konfiguriert — tippen zum Suchen, Prüfen oder Entfernen</string>
   <string name="morphe_ghost_play_mode_active_title">Ghost-Modus aktiv</string>
   <string name="morphe_ghost_play_mode_active_summary">Wenn EIN, wird jedes Video, das Sie normalerweise aus Feeds, verwandten Videos oder der Suche öffnen, im Ghost-Modus abgespielt, ohne das Drei-Punkt-Menü zu verwenden, und Suchen werden nicht im Suchverlauf gespeichert</string>
   <string name="morphe_ghost_play_persist_mode_title">Ghost-Modus über Neustarts hinweg speichern</string>
   <string name="morphe_ghost_play_persist_mode_summary">Hält den Ghost-Modus auch nach dem Schließen und erneuten Öffnen von YouTube aktiviert</string>
   <string name="morphe_ghost_play_player_button_title">Schaltfläche für Ghost-Modus anzeigen</string>
   <string name="morphe_ghost_play_player_button_summary">Zeigt eine Umschaltfläche für den Ghost-Modus im Videoplayer an (lange drücken für Schnellzugriff)</string>
-  <string name="morphe_ghost_play_quick_channel_count">%d Kanäle konfiguriert</string>
-  <string name="morphe_ghost_play_quick_channel_manage_btn">Liste (%d)</string>
+  <string name="morphe_ghost_play_quick_channel_count">%s Kanäle konfiguriert</string>
+  <string name="morphe_ghost_play_quick_channel_manage_btn">Liste (%s)</string>
   <string name="morphe_ghost_play_quick_channel_state_off">Auto-Ghost AUS für diesen Kanal</string>
   <string name="morphe_ghost_play_quick_channel_state_on">Auto-Ghost für diesen Kanal EIN</string>
   <string name="morphe_ghost_play_quick_power_hint">Tippen, um Ghost-Modus zu aktivieren/deaktivieren</string>
   <string name="morphe_ghost_play_quick_timer_title">Zeitgesteuerter Ghost-Modus</string>
   <string name="morphe_ghost_play_quick_timer_cancel_keep_on">Timer löschen (aktiv lassen)</string>
   <string name="morphe_ghost_play_quick_timer_change">Zeit ändern</string>
-  <string name="morphe_ghost_play_quick_timer_running">Timer aktiv · %d Min. verbleibend</string>
+  <string name="morphe_ghost_play_quick_timer_running">Timer aktiv · %s Min. verbleibend</string>
   <string name="morphe_ghost_play_quick_timer_running_sub">Kehrt nach Ablauf automatisch in den Normalmodus zurück</string>
   <string name="morphe_ghost_play_quick_timer_sub">Tippen, um Dauer zu wählen</string>
   <string name="morphe_ghost_play_session_off_toast">Ghost-Modus AUS — zurück zur normalen Wiedergabe</string>
@@ -2024,16 +2018,16 @@ Die Liste wird von GitHub heruntergeladen und Videos werden auf deinem Gerät ge
   <string name="morphe_ghost_play_timer_cancelled_keep_on_toast">Timer gelöscht — Ghost-Modus bleibt EIN</string>
   <string name="morphe_ghost_play_timer_custom_hint">Benutzerdefinierte Minuten (1–720)…</string>
   <string name="morphe_ghost_play_timer_invalid_toast">Geben Sie eine Dauer zwischen 1 und 720 Minuten ein</string>
-  <string name="morphe_ghost_play_timer_set_toast">Ghost-Modus ist für %d Minuten aktiv</string>
+  <string name="morphe_ghost_play_timer_set_toast">Ghost-Modus für %s Minuten aktiv</string>
   <string name="morphe_ghost_play_toolbar_button_title">Ghost-Modus-Umschalter in der oberen Leiste anzeigen</string>
   <string name="morphe_ghost_play_toolbar_button_summary">Platziert einen kompakten Ghost-Modus-Umschalter neben den Symbolen der oberen Leiste (tippen zum Umschalten, lange drücken für Schnellsteuerungen)</string>
-  <string name="morphe_ghost_play_toolbar_timed_badge">%dm</string>
+  <string name="morphe_ghost_play_toolbar_timed_badge">%sm</string>
   <string name="morphe_ghost_play_video_active_toast">Ghost-Modus aktiv — Wiedergabeverlauf und Empfehlungen sind geschützt</string>
   <string name="morphe_ghost_play_video_off_toast">Ghost-Modus für dieses Video AUS</string>
   <string name="morphe_ghost_play_view_history_title">Lokalen Ghost-Verlauf öffnen</string>
   <string name="morphe_ghost_play_view_history_summary">Verwalte, suche oder lösche deinen lokalen Verlauf oder setze die Wiedergabe im Ghost-Modus fort</string>
   <string name="morphe_ghost_play_view_history_summary_empty">Noch keine Videos aufgezeichnet (nur auf diesem Gerät gespeichert)</string>
-  <string name="morphe_ghost_play_view_history_summary_count">%1$d Videos auf dem Gerät gespeichert (%2$s) — tippen zum Anzeigen oder Fortsetzen</string>
+  <string name="morphe_ghost_play_view_history_summary_count">%1$s Videos auf dem Gerät gespeichert (%2$s) – zum Ansehen oder Fortsetzen tippen</string>
   <!-- misc.settings.settingsPatch -->
   <string name="morphe_native_snackbar_title">Nachrichten in YouTube-Snackbar anzeigen</string>
   <string name="morphe_native_snackbar_summary">Morphe-Nachrichten, wie die Bestätigung einer Player-Schaltfläche, werden anstelle eines Popups in der YouTube-Snackbar angezeigt</string>
@@ -2451,4 +2445,9 @@ Tippe hier, um OpenRouter.ai zu öffnen"</string>
   <string name="morphe_export_transcript_saved">Transkript gespeichert</string>
   <string name="morphe_export_transcript_error">Transkript konnte nicht gespeichert werden</string>
   <string name="morphe_captions_about_community_ass_summary">ASS/SSA-Community-Tracks verwenden libass für erstellte Stile und Animationen. Ihr Layout folgt dem Skript und nicht den normalen Erscheinungsbild-Steuerungen. Fehlende Schriftarten können das Ergebnis verändern. Wenn die nativen Bibliotheken nicht geladen werden können, wie etwa bei einigen Root-Installationen, werden diese Tracks nicht aufgeführt.</string>
+  <!-- misc.assistant.settingsAssistantPatch -->
+  <string name="morphe_youtube_builtin_appearance_title">Darstellung</string>
+  <string name="morphe_youtube_builtin_app_language_title">App-Sprache</string>
+  <string name="morphe_youtube_builtin_notifications_title">Benachrichtigungen</string>
+  <string name="morphe_youtube_builtin_watch_history_title">Wiedergabeverlauf</string>
 </resources>

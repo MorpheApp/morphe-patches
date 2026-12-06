@@ -16,6 +16,10 @@
         <string name="summary_key">"First 'item' text
 Second \"item\" text"</string>
 
+    Optional <setting key>_ai_hint strings are only read by the AI settings search and are never
+    shown in the app. Use them to describe what a setting does, or the problem it fixes, in
+    everyday words that are not already in the title or summary.
+
 -->
 <resources>
   <!-- misc.settings.settingsResourcePatch -->
@@ -23,6 +27,8 @@ Second \"item\" text"</string>
   <string name="morphe_settings_save">Захаваць</string>
   <string name="morphe_settings_reset">Скінуць</string>
   <string name="morphe_settings_reset_color">Скінуць колер</string>
+  <string name="morphe_settings_move_up">Перамясціць уверх</string>
+  <string name="morphe_settings_move_down">Перамясціць уніз</string>
   <string name="morphe_settings_color_invalid">Несапраўдны колер</string>
   <string name="morphe_settings_restart_title">Патрабуецца перазагрузка</string>
   <string name="morphe_settings_restart_dialog_message">Перазапусціце праграму, каб гэтыя змены ўступілі ў сілу</string>
@@ -37,6 +43,7 @@ Second \"item\" text"</string>
   <string name="morphe_settings_search_no_results_title">Па \'%s\' нічога не знойдзена</string>
   <string name="morphe_settings_search_no_results_summary">Спрабуйце іншае ключавое слова</string>
   <string name="morphe_settings_search_recent_searches">Нядаўнія запыты</string>
+  <string name="morphe_settings_search_more_results">Большэй вынікаў</string>
   <string name="morphe_settings_search_remove_message">Выдаліць з гісторыі пошуку?</string>
   <string name="morphe_settings_search_remove">Выдаліць з гісторыі пошуку</string>
   <string name="morphe_settings_search_clear_history">Ачысціць гісторыю пошуку</string>
@@ -68,6 +75,7 @@ Second \"item\" text"</string>
   <string name="morphe_show_menu_icons_title">Паказваць іконкі настуроўкаў Morphe</string>
   <string name="morphe_settings_menu_copy_path">Скопіявана: %s</string>
   <string name="morphe_language_title">Мова Morphe</string>
+  <string name="morphe_language_ai_hint">Выкарыстоўвайце праграму на іншай мове, чым на тэлефоне</string>
   <string name="morphe_language_user_dialog_message">"Пераклады для некаторых моў могуць адсутнічаць або быць няпоўнымі.
 
 Каб перакласці новыя мовы або палепшыць існуючыя пераклады, наведзіцеся па адрасе morphe.software/translate"</string>
@@ -80,6 +88,13 @@ Second \"item\" text"</string>
   <string name="morphe_settings_export_file">Экспартаваць у файл</string>
   <string name="morphe_settings_export_file_success">Налады паспяхова экспартаваны</string>
   <string name="morphe_settings_export_file_failed">Не ўдалося экспартаваць налады</string>
+  <string name="morphe_settings_copy_too_large_title">Налады занадта вялікія для капіявання</string>
+  <string name="morphe_settings_copy_too_large_message">"Вашы налады занадта вялікія, каб некаторыя клавіятуры маглі іх скапіяваць, таму частка наладаў можа быць страчана.
+
+Экспартуйце налады ў файл, каб захаваць іх усе, або скапіюйце без найбуйнейшых наладаў."</string>
+  <string name="morphe_settings_copy_without_large">Скапіяваць без найбуйнейшых</string>
+  <!-- %s is a comma separated list of the setting keys that were not copied -->
+  <string name="morphe_settings_copy_without_large_success">Налады скапіяваны, за выключэнням: %s</string>
   <!-- Names which part of Morphe the About dialog is about, under the name "Morphe". The Morphe app says "Manager" in the same place -->
   <string name="morphe_settings_about_component">Патчы</string>
   <string name="morphe_settings_about_version">Версія</string>
@@ -190,6 +205,7 @@ Second \"item\" text"</string>
 Паводзіна знікла раней у пошуку, таму можа быць задзейнічана больш за адзін сцяг або адзін з адказаў быў няправільным"</string>
   <!-- Could be its own resource file, but for simplicity it's shared among all apps. -->
   <!-- misc.gms.gmsCoreSupportResourcePatch -->
+  <string name="microg_settings_ai_hint">Кіруйце ўваходом у рахунак Google, GmsCore і наладамі фоновых push-апавешчаленняў</string>
   <string name="microg_settings_summary">Адкрыць налады MicroG</string>
   <!-- Translations of this should not be longer than the original English text, otherwise the text can be clipped and not entirely shown. -->
   <string name="gms_core_toast_not_installed_message">MicroG не ўсталяваны. Усталюйце яго</string>
@@ -284,4 +300,42 @@ Second \"item\" text"</string>
   <string name="morphe_settings_delete">Выдаліць</string>
   <string name="morphe_settings_remove">Выдаліць</string>
   <string name="morphe_settings_update">Абнавіць</string>
+  <!-- Settings assistant -->
+  <string name="morphe_settings_assistant_title">Апішыце, што вы хочаце</string>
+  <string name="morphe_settings_assistant_summary_gemini">Gemini знойдзе для вас патрэбныя налады</string>
+  <string name="morphe_settings_assistant_summary_search">Знайдзіце патрэбныя налады, апісаўшы іх</string>
+  <string name="morphe_settings_assistant_summary_local">Шукальнік з ШІ на вашым тэлефоне знаходзіць налады па сэнсе вашага запыту</string>
+  <string name="morphe_settings_assistant_suggestions">Рэкамендацыі ШІ</string>
+  <string name="morphe_settings_assistant_best_matches">Найлепшыя супадзенні</string>
+  <string name="morphe_settings_ai_search_title">Пошук з ШІ</string>
+  <string name="morphe_settings_ai_search_summary">Знайдзіце налады, апісаўшы, што вы хочаце</string>
+  <string name="morphe_settings_ai_search_summary_unavailable">Пошук з ШІ даступны на новеешых тэлефонах</string>
+  <string name="morphe_settings_ai_search_delete_title">Выдаліць загрузку пошуку з ШІ?</string>
+  <string name="morphe_settings_ai_search_delete_message">Звызваляе %s. Калі вы зноў уключыце пошук з ШІ, ён будзе загружаны праз Wi-Fi.</string>
+  <string name="morphe_settings_ai_search_delete_confirm">Выдаліць</string>
+  <string name="morphe_settings_ai_search_delete_keep">Захаваць</string>
+  <string name="morphe_settings_assistant_downloading">Падрыхтоўка Gemini… %d%%</string>
+  <string name="morphe_settings_assistant_downloading_starting">Падрыхтоўка Gemini…</string>
+  <string name="morphe_settings_assistant_looking">Пошук у %1$s…</string>
+  <string name="morphe_settings_assistant_unavailable">Для разумных адказаў патрабуецца тэлефон з Gemini Nano. Замест гэтага выкарыстоўваецца пошук</string>
+  <string name="morphe_settings_assistant_unavailable_download">Гэты тэлефон не мае Gemini Nano. Загрузіце пошук з ШІ, каб знаходзіць налады па сэнсе, альбо працягвайце карыстацца пошукам па словах</string>
+  <string name="morphe_settings_assistant_model_failed">Шукаць з дапамогай ШІ на гэтым тэлефоне не ўдалося. Замест гэтага будзе выкарыстаны пошук па словах</string>
+  <string name="morphe_settings_assistant_model_download">Спампаваць пошук ШІ</string>
+  <string name="morphe_settings_assistant_model_download_title">Спампаваць пошук ШІ?</string>
+  <string name="morphe_settings_assistant_model_download_message">Пошук ШІ знаходзіць налады па сэнсе, а не толькі па словах, якія вы ўводзіце. Ён спампоўвае %s адзін раз і працуе на вашым тэлефоне, таму ўведзеныя даныя ніколі не пакідаюць прыладу.</string>
+  <string name="morphe_settings_assistant_model_download_confirm">Спампаваць</string>
+  <string name="morphe_settings_assistant_model_cancel">Адменіць спампоўванне</string>
+  <string name="morphe_settings_assistant_model_downloading">Спампоўванне пошуку ШІ… %d%%</string>
+  <string name="morphe_settings_assistant_model_verifying">Праверка спампоўвання…</string>
+  <string name="morphe_settings_assistant_model_loading">Пачынаю пошук AI…</string>
+  <string name="morphe_settings_assistant_model_indexing">Падрыхтоўка пошуку AI… %d%%</string>
+  <string name="morphe_settings_assistant_model_download_failed">Загрузка памылка. Праверце падключэнне і паспрабуйце зноў.</string>
+  <string name="morphe_settings_assistant_model_no_space">Недастаткова месца ў памяці. Для загрузкі патрабуецца %s вольнага месца.</string>
+  <string name="morphe_settings_assistant_no_match">Morphe пакуль не ўмее гэтага рабіць</string>
+  <string name="morphe_settings_assistant_reason_match">Адпавядае \"%s\"</string>
+  <string name="morphe_settings_assistant_linked_reason">Згадвалася вышэй %1$s</string>
+  <string name="morphe_settings_assistant_more">Іншыя налады, якія могуць дапамагчы</string>
+  <string name="morphe_settings_assistant_builtin_header">У ўласных наладах %1$s</string>
+  <string name="morphe_settings_assistant_builtin_help">Націсніце, каб адкрыць налады %1$s, затым ідзіце па шлейху.</string>
+  <string name="morphe_settings_assistant_builtin_open_cd">%1$s, адкрый налады %2$s</string>
 </resources>

@@ -16,6 +16,10 @@
         <string name="summary_key">"First 'item' text
 Second \"item\" text"</string>
 
+    Optional <setting key>_ai_hint strings are only read by the AI settings search and are never
+    shown in the app. Use them to describe what a setting does, or the problem it fixes, in
+    everyday words that are not already in the title or summary.
+
 -->
 <resources>
   <!-- ad.hideAdsPatch -->
@@ -684,7 +688,8 @@ Second \"item\" text"</string>
   <string name="morphe_community_captions_title">Коомдук субтитрлөрдү күйгүзүү</string>
   <string name="morphe_community_captions_summary">Ачык субтитрлөрдү табуу үчүн учурдагы YouTube видеосунун IDсин NekoCapка жөнөтүңүз. Субтитр мазмуну сиз тректи тандаганга гана алынат.</string>
   <string name="morphe_community_captions_provider">NekoCap</string>
-  <string name="morphe_community_captions_track">%1$s · %2$s\n%3$s · %4$d лайк</string>
+  <string name="morphe_community_captions_track">"%1$s · %2$s
+%3$s · %4$s жактырат"</string>
   <string name="morphe_community_captions_unknown_author">Белгисиз котормочу</string>
   <string name="morphe_community_captions_verified">Тастыкталган</string>
   <string name="morphe_community_captions_unverified">Тастыкталбаган</string>
@@ -864,31 +869,18 @@ Android жеткиликтүүлүк жөндөөлөрү жана баяпчы�
   <string name="morphe_caption_language_order_empty">Тилди YouTube тандайт</string>
   <string name="morphe_caption_favorites_title">Сүйүктүү тилдер</string>
   <string name="morphe_caption_favorites_empty">Сүйүктүү тилдер жок</string>
-  <string name="morphe_caption_language_add">Тилди кошуу</string>
-  <string name="morphe_caption_language_up">Жогору көтөрүү</string>
-  <string name="morphe_caption_language_down">Төмөн түшүрүү</string>
-  <string name="morphe_caption_language_remove">Өчүрүү</string>
   <string name="morphe_caption_language_separator">", "</string>
   <string name="morphe_caption_translation_menu_title">Автоматтык котормо менюсу</string>
   <string name="morphe_caption_translation_menu_summary">Сүйүктүүлөр, акыркы тилдер жана кошумча тилдер</string>
-  <string name="morphe_caption_translation_menu_options">Менюнун параметрлери</string>
   <string name="morphe_caption_translation_menu_recent">Акыркы тилдерди көрсөтүү</string>
   <string name="morphe_caption_translation_menu_additional">Көбүрөөк тилдерди көрсөтүү</string>
-  <string name="morphe_caption_favorites_add">Сүйүктүүлөргө кошуу</string>
   <string name="morphe_caption_language_search">Тилдерди издөө</string>
   <string name="morphe_caption_language_app">Тиркеменин тили</string>
   <string name="morphe_caption_language_selected">Тандалган тилдер</string>
   <string name="morphe_caption_language_no_matches">Ылайыктуу тилдер жок</string>
-  <string name="morphe_caption_language_drag">%s ирэтти өзгөртүү үчүн сүйрөңүз</string>
-  <string name="morphe_caption_language_action">%1$s: %2$s</string>
   <string name="morphe_caption_language_priority_hint">Сиздин биринчи жеткиликтүү тилиңиз колдонулат.</string>
   <string name="morphe_caption_language_available">Жеткиликтүү тилдер</string>
-  <string name="morphe_caption_language_limit">Максималдуу %d тил. Башкасын кошуу үчүн бирөөнү өчүрүңүз.</string>
-  <string name="morphe_caption_language_modes">Тил режимдери</string>
-  <string name="morphe_caption_language_priority_row">Артыкчылык %1$d, %2$s</string>
-  <string name="morphe_caption_language_unsaved_title">Сакталбаган өзгөртүүлөр</string>
-  <string name="morphe_caption_language_unsaved_message">Тил жөндөөлөрүн сактабай кайтып кетүү керекпи?</string>
-  <string name="morphe_caption_language_discard">Өзгөртүүлөрдү жокко чыгаруу</string>
+  <string name="morphe_caption_language_limit">Максималдуу %s тил. Башкасын кошуу үчүн бирөөнү алып салыңыз.</string>
   <string name="morphe_caption_menu_favorites_summary">Сүйүктүүлөр: %s</string>
   <string name="morphe_caption_menu_recent_enabled">Активдештирилген акыркы тилдер</string>
   <string name="morphe_caption_menu_additional_enabled">Кошумча тилдер активдештирилген</string>
@@ -901,7 +893,6 @@ Android жеткиликтүүлүк жөндөөлөрү жана баяпчы�
   <string name="morphe_secondary_caption_language_summary">Тилди тандагандан кийин, плеердин Котормолор менюсунан Эки тилдүү котормолорду күйгүзүңүз. Жүктөлгөн тректер өз убактысын жана стилдерин сактайт. Эгерде котормолорду тышкы сервис аткарса, колдонмо котормонун текстин ошол сервиске жөнөтөт.</string>
   <string name="morphe_stable_caption_blocks_title">Туруктуу субтитр блоктору</string>
   <string name="morphe_stable_caption_blocks_summary">Автоматтык котормолорду толук блоктор катары көрсөтүү</string>
-  <string name="morphe_caption_secondary_picker_hint">Экинчи субтитр тилин тандаңыз. ойнотуу учурунда плеердин Котормолор менюсун ачып, Эки тилдүү котормолорду күйгүзүңүз.</string>
   <string name="morphe_caption_secondary_status_preparing">Экинчи котормолор даярдалууда…</string>
   <string name="morphe_caption_secondary_status_unavailable">Экинчи субтитрлер жеткиликсиз</string>
   <string name="morphe_caption_secondary_status_retry">Экинчи субтитрлөрдүн котормосу убактылуу жеткиликсиз</string>
@@ -1096,6 +1087,8 @@ Android жеткиликтүүлүк жөндөөлөрү жана баяпчы�
   <string name="morphe_enhanced_ambient_mode_smoothing_summary">Жарык видеону канча убакыт бою коштоп жүрөрү. 0 болгондо, ал видеону так коштоп жүрөт</string>
   <string name="morphe_enhanced_ambient_mode_strength_title">Жарыктын күчү</string>
   <string name="morphe_enhanced_ambient_mode_strength_summary">Саат беттинде жана кара тилкелерде жарыктын канчалык күчтүү болорун аныктайт</string>
+  <string name="morphe_shorts_ambient_mode_title">Shorts ambient режими</string>
+  <string name="morphe_shorts_ambient_mode_summary">Shorts айланасындагы караңгы жерлерди видеонун түстөрүндөгү жумшак жарык менен толтурат</string>
   <!-- layout.hide.autoplaypreview.hideAutoplayPreviewPatch -->
   <string name="morphe_hide_autoplay_preview_title">Автоплей алдын ала көрүүсүн жашыруу</string>
   <string name="morphe_hide_autoplay_preview_summary">Автоплей башталардан мурун толук экрандагы алдыдагы видеонун алдын көрүүнү жашырат</string>
@@ -1129,6 +1122,7 @@ Android жеткиликтүүлүк жөндөөлөрү жана баяпчы�
   <string name="morphe_hide_channel_watermark_title">Каналдын суу белгисин жашыруу</string>
   <string name="morphe_hide_chapters_button_title">Бөлүмдөр баскычын жашыруу</string>
   <string name="morphe_hide_community_posts_title">Коомдук жазууларды жашыруу</string>
+  <string name="morphe_hide_community_posts_screen_summary">Коомдук жазууларды кайда жашырууну тандаңыз</string>
   <string name="morphe_hide_compact_banner_title">Компакттуу баннерлерди жашыруу</string>
   <string name="morphe_hide_compact_banner_summary">Компакттуу баннерлерди жана айрым компоненттердин ортосундагы боштуктарды жашырат</string>
   <string name="morphe_hide_crowdfunding_box_title">Краудфандинг блогун жашыруу</string>
@@ -1951,13 +1945,13 @@ AI жөнүндө гана талкуулаган же видеолорунун 
   <string name="morphe_ghost_play_channels_loading_details">Акыркы видеолор жүктөлүүдө…</string>
   <string name="morphe_ghost_play_channels_no_recent_videos">Акыркы видеолор табылган жок (кайра аракет кылуу үчүн басыңыз)</string>
   <string name="morphe_ghost_play_channels_recent_videos">Акыркы видеолор</string>
-  <string name="morphe_ghost_play_channels_search_count">%d канал табылды — авто-ghost функциясын күйгүзүү үчүн «Кошуу» баскычын басыңыз</string>
+  <string name="morphe_ghost_play_channels_search_count">%s канал табылды — авто-ghost режимин күйгүзүү үчүн «Кошуу» баскычын басыңыз</string>
   <string name="morphe_ghost_play_channels_search_error">Издөө катасы. Байланышты текшерип, кайра аракет кылыңыз.</string>
   <string name="morphe_ghost_play_channels_search_guide">Каналдын аталышын, @handle же YouTube каналынын URL дарегин жазып, Издөө баскычын басыңыз</string>
   <string name="morphe_ghost_play_channels_search_hint">Каналдын аталышы, @handle же URL…</string>
   <string name="morphe_ghost_play_channels_search_no_results">Бул суроо боюнча каналдар табылган жок</string>
   <string name="morphe_ghost_play_channels_searching">YouTube каналдары изделүүдө…</string>
-  <string name="morphe_ghost_play_channels_tab_saved">Кошулду (%d)</string>
+  <string name="morphe_ghost_play_channels_tab_saved">Кошулду (%s)</string>
   <string name="morphe_ghost_play_channels_tab_search">Издөө &amp; Кошуу</string>
   <string name="morphe_ghost_play_enabled_title">Ghost режимин күйгүзүү</string>
   <string name="morphe_ghost_play_enabled_summary">Тандалган видеолорду, Shorts, издөөлөрдү, каналдарды же бүтүндөй сессияларды көрүү тарыхына же сунуштарга таасир этпей көрүүгө мүмкүндүк берет</string>
@@ -1982,7 +1976,7 @@ AI жөнүндө гана талкуулаган же видеолорунун 
   <string name="morphe_ghost_play_history_item_removed_toast">Жергиликтүү Ghost тарыхынан өчүрүлдү</string>
   <string name="morphe_ghost_play_history_limit_title">Жергиликтүү Ghost тарыхынын чектөөсү</string>
   <string name="morphe_ghost_play_history_limit_summary">Түзүлүштө сакталган максималдуу видеолор (эң эски жазуулар автоматтуу түрдө өчүрүлөт)</string>
-  <string name="morphe_ghost_play_history_limit_summary_active">%1$s · %2$d видео сакталды (%3$s)</string>
+  <string name="morphe_ghost_play_history_limit_summary_active">%1$s · %2$s видео сакталды (%3$s)</string>
   <string name="morphe_ghost_play_history_limit_summary_empty">%1$s · Сакталган видеолор жок</string>
   <string name="morphe_ghost_play_history_limit_100">100 видео</string>
   <string name="morphe_ghost_play_history_limit_500">500 видео</string>
@@ -1990,27 +1984,27 @@ AI жөнүндө гана талкуулаган же видеолорунун 
   <string name="morphe_ghost_play_history_limit_unlimited">Чексилсиз</string>
   <string name="morphe_ghost_play_history_no_match">Жергиликтүү Ghost тарыхында ылайыктуу видеолор табылган жок</string>
   <string name="morphe_ghost_play_history_search_hint">Видеонун аталышы же канал боюнча чыпкалоо…</string>
-  <string name="morphe_ghost_play_history_subtitle_size">%d видеолор (%s) · Ghost режиминде улантуу үчүн басыңыз, өчүрүү үчүн басып тургулаңыз</string>
+  <string name="morphe_ghost_play_history_subtitle_size">%s видео (%s) · Ghost режиминде улантуу үчүн басыңыз, алып салуу үчүн басып тургулаңыз</string>
   <string name="morphe_ghost_play_local_history_title">Жергиликтүү Ghost тарыхын сактоо</string>
   <string name="morphe_ghost_play_local_history_summary">Ghost режиминдеги видеолорду жана ойнотуу позицияларын ушул түзүлүштө гана эстеп калат (YouTube-га эч качан жөнөтүлбөйт)</string>
   <string name="morphe_ghost_play_manage_channels_title">Каналдарды авто-ghost кылуу</string>
   <string name="morphe_ghost_play_manage_channels_summary">Ghost режиминде дайыма ойнолгон каналдарды издөө, кошуу, текшерүү жана башкаруу</string>
-  <string name="morphe_ghost_play_manage_channels_summary_count">%d канал конфигурацияланган — издөө, текшерүү же өчүрүү үчүн басыңыз</string>
+  <string name="morphe_ghost_play_manage_channels_summary_count">%s канал конфигурацияланды — издөө, текшерүү же алып салуу үчүн басыңыз</string>
   <string name="morphe_ghost_play_mode_active_title">Ghost режими активдүү</string>
   <string name="morphe_ghost_play_mode_active_summary">КҮЙҮЛГАНДА, ленталардан, байланышкан видеолордон же издөөдөн ачылган ар бир видео үч чекиттүү менюну колдонбостон Ghost режиминде ойнотулат жана издөөлөр издөө тарыхына сакталбайт</string>
   <string name="morphe_ghost_play_persist_mode_title">Кайра күйгүзүүдө Ghost режимин эстеп калуу</string>
   <string name="morphe_ghost_play_persist_mode_summary">YouTube колдонмосун жаап, кайра ачкандан кийин да Ghost режимин КҮЙГҮЗҮЛГӨН абалда сактайт</string>
   <string name="morphe_ghost_play_player_button_title">Ghost режиминин баскычын көрсөтүү</string>
   <string name="morphe_ghost_play_player_button_summary">Видео ойноткучта Ghost режимин которуучу баскычты көрсөтөт (тез башкаруу үчүн узак басыңыз)</string>
-  <string name="morphe_ghost_play_quick_channel_count">%d каналдар конфигурацияланды</string>
-  <string name="morphe_ghost_play_quick_channel_manage_btn">Тизме (%d)</string>
+  <string name="morphe_ghost_play_quick_channel_count">%s канал конфигурацияланды</string>
+  <string name="morphe_ghost_play_quick_channel_manage_btn">Тизме (%s)</string>
   <string name="morphe_ghost_play_quick_channel_state_off">Бул канал үчүн Авто-ghost өчүрулду</string>
   <string name="morphe_ghost_play_quick_channel_state_on">Бул канал үчүн авто-ghost КҮЙГҮЗҮЛГӨН</string>
   <string name="morphe_ghost_play_quick_power_hint">Көлгө режимин күйгүзүү/өчүрүү үчүн басыңыз</string>
   <string name="morphe_ghost_play_quick_timer_title">Убакыттуу Ghost режими</string>
   <string name="morphe_ghost_play_quick_timer_cancel_keep_on">Таймерди тазалоо (КҮЙГҮЗҮЛГӨН бойдон калтыруу)</string>
   <string name="morphe_ghost_play_quick_timer_change">Убакытты өзгөртүү</string>
-  <string name="morphe_ghost_play_quick_timer_running">Таймер активдүү · %d мүнөт калды</string>
+  <string name="morphe_ghost_play_quick_timer_running">Таймер активдүү · %s мүнөт калды</string>
   <string name="morphe_ghost_play_quick_timer_running_sub">Аяктагандан кийин автоматтуу түрдө кадимки режимге кайтып келет</string>
   <string name="morphe_ghost_play_quick_timer_sub">Узактыгын тандоо үчүн басыңыз</string>
   <string name="morphe_ghost_play_session_off_toast">Көлгө режими ӨЧҮРҮЛГӨН — кадимки ойнотууга кайтуу</string>
@@ -2020,16 +2014,16 @@ AI жөнүндө гана талкуулаган же видеолорунун 
   <string name="morphe_ghost_play_timer_cancelled_keep_on_toast">Таймер тазаланды — Көлгө режими КҮЙГҮЗҮЛГӨН бойдон калат</string>
   <string name="morphe_ghost_play_timer_custom_hint">Өзгөчө мүнөттөр (1–720)…</string>
   <string name="morphe_ghost_play_timer_invalid_toast">1 менен 720 мүнөттүн ортосундагы убакытты киргизиңиз</string>
-  <string name="morphe_ghost_play_timer_set_toast">Көлгө режими %d мүнөткө активдүү</string>
+  <string name="morphe_ghost_play_timer_set_toast">Ghost режими %s мүнөткө активдүү болду</string>
   <string name="morphe_ghost_play_toolbar_button_title">Жогорку панелде Ghost режимин которуучу баскычты көрсөтүү</string>
   <string name="morphe_ghost_play_toolbar_button_summary">Жогорку панелдин белгилеринин жанына компакттуу Ghost режимин которуучу баскычты жайгаштырат (которуу үчүн басыңыз, тез башкаруу үчүн узак басыңыз)</string>
-  <string name="morphe_ghost_play_toolbar_timed_badge">%dm</string>
+  <string name="morphe_ghost_play_toolbar_timed_badge">%sm</string>
   <string name="morphe_ghost_play_video_active_toast">Ghost режими активдүү — көрүү тарыхы жана сунуштар корголгон</string>
   <string name="morphe_ghost_play_video_off_toast">Бул видео үчүн Көlgө режими ӨЧҮРҮЛГӨН</string>
   <string name="morphe_ghost_play_view_history_title">Жергиликтүү Ghost тарыхын ачуу</string>
   <string name="morphe_ghost_play_view_history_summary">Ghost режиминде көрүңүз, издеңиз, улантыңыз же түзүлүштөгү тарыхыңызды тазалаңыз</string>
   <string name="morphe_ghost_play_view_history_summary_empty">Азырынча видеолор жазылган эмес (ушул түзүлүштө гана сакталат)</string>
-  <string name="morphe_ghost_play_view_history_summary_count">түзүлүштө %1$d видео сакталган (%2$s) — көрүү же улантуу үчүн басыңыз</string>
+  <string name="morphe_ghost_play_view_history_summary_count">Түзмөктө %1$s видео сакталган (%2$s) — көрүү же улантуу үчүн басыңыз</string>
   <!-- misc.settings.settingsPatch -->
   <string name="morphe_native_snackbar_title">Билдирүүлөрдү YouTube snackbar-да көрсөтүү</string>
   <string name="morphe_native_snackbar_summary">Morphe билдирүүлөрү, мисалы, оюнчу баскычынын ырастоосу, калкыма терезенин ордуна YouTube snackbar\'ында көрсөтүлөт</string>
@@ -2447,4 +2441,5 @@ OpenRouter.ai сайтын ачуу үчүн бул жерди басыңыз"</
   <string name="morphe_export_transcript_saved">Транскрипт сакталды</string>
   <string name="morphe_export_transcript_error">Транскриптти сактоого мүмкүн болгон жок</string>
   <string name="morphe_captions_about_community_ass_summary">ASS/SSA коомдук тректери автордук стильдер жана анимациялар үчүн libass колдонушат. Алардын жайгашуусу кадырдагы көрүнүш контролдорунан эмес, скриптке ылайык жасалат. Жеткиликтүү эмес шрифттер жыйынтыкты өзгөртүшү мүмкүн. Эгерде жергиликтүү китепканалар жүктөлбөсө, мисалы, айрым root орнотууларда, бул тректер көрсөтүлбөйт.</string>
+  <!-- misc.assistant.settingsAssistantPatch -->
 </resources>

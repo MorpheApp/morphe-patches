@@ -16,6 +16,10 @@
         <string name="summary_key">"First 'item' text
 Second \"item\" text"</string>
 
+    Optional <setting key>_ai_hint strings are only read by the AI settings search and are never
+    shown in the app. Use them to describe what a setting does, or the problem it fixes, in
+    everyday words that are not already in the title or summary.
+
 -->
 <resources>
   <!-- ad.hideAdsPatch -->
@@ -58,6 +62,10 @@ Second \"item\" text"</string>
   <string name="morphe_feed_auto_scroll_speed_entry_very_fast">Mjög hraðt</string>
   <string name="morphe_feed_auto_scroll_start">Hefja sjálfvirka skrollun</string>
   <string name="morphe_feed_auto_scroll_stop">Stöðva sjálfvirka skrollun</string>
+  <!-- layout.snapscroll.snapFeedScrollPatch -->
+  <string name="morphe_snap_feed_scroll_title">Snap-skrolling á straumnum</string>
+  <string name="morphe_snap_feed_scroll_summary_on">Hvert bragð rennur upp í toppinn á næsta eða fyrra færslunni. Hægur dragg skrollar eins og venjulega</string>
+  <string name="morphe_snap_feed_scroll_summary_off">Brögð skrolla á straumnum frjálslega</string>
   <!-- layout.avatars.highQualityAvatarsPatch -->
   <string name="morphe_high_quality_avatars_title">Hágæða myndavatör</string>
   <string name="morphe_high_quality_avatars_summary">Sýnir myndavatör notenda í fullri upplausn</string>
@@ -165,6 +173,8 @@ Second \"item\" text"</string>
   <string name="morphe_glass_navigation_bar_color_entry_auto">Sjálfvirkt</string>
   <string name="morphe_glass_navigation_bar_color_entry_light">Ljóst</string>
   <string name="morphe_glass_navigation_bar_color_entry_dark">Dökkt</string>
+  <string name="morphe_glass_navigation_bar_grain_title">Korn</string>
+  <string name="morphe_glass_navigation_bar_grain_summary">Fín korn yfir glærunni, eins og frostuð akríll. Félur einnig í skugga litabönd við sterka óskýrleika</string>
   <string name="morphe_glass_navigation_bar_height_title">Hæð</string>
   <string name="morphe_glass_navigation_bar_height_summary">Hæð stólunnar á símum</string>
   <string name="morphe_glass_navigation_bar_label_beside_icon_title">Merki við hlið icons</string>
@@ -184,6 +194,10 @@ Second \"item\" text"</string>
   <string name="morphe_glass_navigation_bar_preset_entry_material">Material 3</string>
   <string name="morphe_glass_navigation_bar_preset_entry_one_ui">One UI</string>
   <string name="morphe_glass_navigation_bar_preset_entry_color_os">ColorOS</string>
+  <string name="morphe_glass_navigation_bar_readability_title">Lesileiki</string>
+  <string name="morphe_glass_navigation_bar_readability_summary">Ljósar upp síðuna á bak við ljóst frostað gler og myrkkar hana á bak við dimmt gler, svo tákn og merkingar haldist skýrar</string>
+  <string name="morphe_glass_navigation_bar_refraction_title">Ljósbrot</string>
+  <string name="morphe_glass_navigation_bar_refraction_summary">Frostað gler beygir síðunni á bak við bruna sína eins og linsu</string>
   <string name="morphe_glass_navigation_bar_round_ends_title">Loka ávöla</string>
   <string name="morphe_glass_navigation_bar_round_ends_summary_on">Lokar eru algjörlega ávölar</string>
   <string name="morphe_glass_navigation_bar_round_ends_summary_off">Lokar hafa ávöluð horn</string>
@@ -191,9 +205,14 @@ Second \"item\" text"</string>
   <string name="morphe_glass_navigation_bar_search_button_summary_on">Leitarhnappurinn er hringlaga hnappur við hleiðslulínuna eða undir hliðarstangunni á spjaldtölvum. Til að setja hann inn í línuna, bættu Leitarhnappi í Breyta hleiðslulínu</string>
   <string name="morphe_glass_navigation_bar_search_button_summary_off">Leitin er efst á heimsíðunni</string>
   <string name="morphe_glass_navigation_bar_search_button_label">Leita</string>
+  <string name="morphe_glass_navigation_bar_shine_title">Glit</string>
+  <string name="morphe_glass_navigation_bar_shine_summary">Ljós sem hittir bruna glersins, bjartara í hornunum, með mildum gljáa efst</string>
   <string name="morphe_glass_navigation_bar_show_labels_title">Sýna merki</string>
   <string name="morphe_glass_navigation_bar_show_labels_summary_on">Hnappar sýna merki sín</string>
   <string name="morphe_glass_navigation_bar_show_labels_summary_off">Hnappar sýna aðeins tákn</string>
+  <string name="morphe_glass_navigation_bar_sliding_selection_title">Hrenninguval</string>
+  <string name="morphe_glass_navigation_bar_sliding_selection_summary_on">Áherslan rennur yfir á valinn hnapp</string>
+  <string name="morphe_glass_navigation_bar_sliding_selection_summary_off">Áherslan flytist á valinn hnapp án þess að renna</string>
   <string name="morphe_glass_navigation_bar_strength_title">Andstæða</string>
   <string name="morphe_glass_navigation_bar_strength_entry_clear">Tær</string>
   <string name="morphe_glass_navigation_bar_strength_entry_balanced">Jafnvægt</string>
@@ -280,6 +299,8 @@ Second \"item\" text"</string>
   <string name="morphe_navigation_bar_shortcut_morphe_editor">Morphe-stillingar</string>
   <string name="morphe_navigation_bar_shortcut_popular">Vinsælast</string>
   <string name="morphe_navigation_bar_shortcut_popular_editor">r/popular</string>
+  <string name="morphe_navigation_bar_shortcut_saved">Vistað</string>
+  <string name="morphe_navigation_bar_shortcut_saved_editor">Vistaðir færslur</string>
   <string name="morphe_navigation_bar_shortcut_settings">Stillingar</string>
   <string name="morphe_navigation_bar_shortcut_settings_editor">Reddit-stillingar</string>
   <string name="morphe_navigation_bar_tab_answers">Svar</string>
@@ -294,7 +315,7 @@ Second \"item\" text"</string>
   <string name="morphe_navigation_bar_tabs_title">Breyta leiðsögustiku</string>
   <string name="morphe_navigation_bar_tabs_dialog_summary_profile">Draga til að endurskipuleggja. Heimild má ekki fjarlægja. Ef fjarlægð er Þú birtist hún sem tákn í efstustiku. Breytingar gilda eftir að hefur verið ræst á ný.</string>
   <string name="morphe_navigation_bar_tabs_dialog_summary">Draga til að endurskipuleggja. Heimild og Þú má ekki fjarlægja. Breytingar gilda eftir að hefur verið ræst á ný.</string>
-  <string name="morphe_navigation_bar_tabs_full">Slóðin getur geymt allt að %d hnappa. Fjarlægðu einn til að bæta öðrum við.</string>
+  <string name="morphe_navigation_bar_tabs_full">Slóðin geymir allt að %s hnappa. Fjarlægingu einum til að bæta öðrum við.</string>
   <string name="morphe_navigation_bar_tabs_removed">Fjarlægð</string>
   <string name="morphe_subreddit_create_button_title">Búa til hnapp í samfélögum</string>
   <string name="morphe_subreddit_create_button_summary">Sýnir hnapp til að búa til færslu í samfélögum þegar \"Búa til\" er fjarlægð úr vistræðislínunni</string>
@@ -416,6 +437,8 @@ Second \"item\" text"</string>
   <!-- layout.statusbar.seeThroughStatusBarPatch -->
   <string name="morphe_see_through_status_bar_title">Gagnsæ stefnustál</string>
   <string name="morphe_see_through_status_bar_summary">Heima-feed rennur upp undir stöðustál og dofnar út í það. Aðeins fyrir síma</string>
+  <string name="morphe_see_through_status_bar_fade_title">Dofnun stöðustapla</string>
+  <string name="morphe_see_through_status_bar_fade_summary">Sprettir efnið í efsta hluta feed-ins undir stöðustaplanum svo klukkan og tákn séu læsileg. Slökkvið til að fá algjörlega gegnsæjan stöðustapla</string>
   <!-- layout.subredditdialog.removeSubRedditDialogPatch -->
   <string name="morphe_remove_mature_post_dialog_title">Fjarlæg glugga fyrir fullborna færslur</string>
   <string name="morphe_remove_mature_post_dialog_summary">Samþykkir sjálfkrafa viðvörun um fullborið efni þegar opnað er á færslu fyrir 18 ára og upp. Krefst þess að fullborið efni sé virkt í stillingum Reddit</string>
@@ -638,4 +661,6 @@ Til að nota eldri útgáfu þarftu að &lt;b&gt;fjarlægja&lt;/b&gt; Reddit og 
   <string name="morphe_share_post_content_preparing">Undirbý biðlun…</string>
   <!-- Shared Reddit strings -->
   <string name="morphe_filters_saved">Endurnýrðu feed-ið til að beita breytingunum</string>
+  <!-- misc.assistant.settingsAssistantPatch -->
+  <string name="morphe_reddit_builtin_notifications_title">Tilkynningar</string>
 </resources>

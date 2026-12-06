@@ -16,6 +16,10 @@
         <string name="summary_key">"First 'item' text
 Second \"item\" text"</string>
 
+    Optional <setting key>_ai_hint strings are only read by the AI settings search and are never
+    shown in the app. Use them to describe what a setting does, or the problem it fixes, in
+    everyday words that are not already in the title or summary.
+
 -->
 <resources>
   <!-- ad.hideAdsPatch -->
@@ -684,7 +688,8 @@ Second \"item\" text"</string>
   <string name="morphe_community_captions_title">Олон нийтийн хадмал орчуулгыг идэвхжүүлэх</string>
   <string name="morphe_community_captions_summary">Нитийн хадмал орчуулгыг хайхын тулд YouTube видеоны ID-г NekoCap руу илгээнэ. Хадмал орчуулгын агуулгыг зөвхөн та трек сонгох үед татаж авна.</string>
   <string name="morphe_community_captions_provider">NekoCap</string>
-  <string name="morphe_community_captions_track">%1$s · %2$s\n%3$s · %4$d лайк</string>
+  <string name="morphe_community_captions_track">"%1$s · %2$s
+%3$s · %4$s лайк"</string>
   <string name="morphe_community_captions_unknown_author">Үл мэдэгдэх орчуулагч</string>
   <string name="morphe_community_captions_verified">Баталгаажсан</string>
   <string name="morphe_community_captions_unverified">Баталгаажаагүй</string>
@@ -864,31 +869,18 @@ Discovery нь YouTube-ийн cookie эсвэл бүртгэлийн мэдээ�
   <string name="morphe_caption_language_order_empty">YouTube хэлийг сонгоно</string>
   <string name="morphe_caption_favorites_title">Дуртай хэлнүүд</string>
   <string name="morphe_caption_favorites_empty">Дуртай хэл байхгүй байна</string>
-  <string name="morphe_caption_language_add">Хэл нэмэх</string>
-  <string name="morphe_caption_language_up">Дээшлүүлэх</string>
-  <string name="morphe_caption_language_down">Доошлуулах</string>
-  <string name="morphe_caption_language_remove">Устгах</string>
   <string name="morphe_caption_language_separator">", "</string>
   <string name="morphe_caption_translation_menu_title">Автоматаар орчуулах цэс</string>
   <string name="morphe_caption_translation_menu_summary">Дуртай, сүүлд ашигласан болон нэмэлт хэлнүүд</string>
-  <string name="morphe_caption_translation_menu_options">Цэсний сонголтууд</string>
   <string name="morphe_caption_translation_menu_recent">Сүүлийн үеийн хэлнүүдийг харуулах</string>
   <string name="morphe_caption_translation_menu_additional">Илүү олон хэл харуулах</string>
-  <string name="morphe_caption_favorites_add">Дуртай хэсэгт нэмэх</string>
   <string name="morphe_caption_language_search">Хэл хайх</string>
   <string name="morphe_caption_language_app">Аппликейшны хэл</string>
   <string name="morphe_caption_language_selected">Сонгосон хэлнүүд</string>
   <string name="morphe_caption_language_no_matches">Тохирох хэл олдсонгүй</string>
-  <string name="morphe_caption_language_drag">%s-ийг чирж дарааллыг өөрчлөх</string>
-  <string name="morphe_caption_language_action">%1$s: %2$s</string>
   <string name="morphe_caption_language_priority_hint">Таны боломжтой эхний хэлийг ашиглаж байна.</string>
   <string name="morphe_caption_language_available">Боломжтой хэлнүүд</string>
-  <string name="morphe_caption_language_limit">%d хэл хүртэл. Өөр хэл нэмэхийн тулд нэгийг нь хас.</string>
-  <string name="morphe_caption_language_modes">Хэлний горимууд</string>
-  <string name="morphe_caption_language_priority_row">Дараалал %1$d, %2$s</string>
-  <string name="morphe_caption_language_unsaved_title">Хадгалаагүй өөрчлөлтүүд</string>
-  <string name="morphe_caption_language_unsaved_message">Хэлний тохиргоогоо хадгалахгүйгээр буцах уу?</string>
-  <string name="morphe_caption_language_discard">Өөрчлөлтийг цуцлах</string>
+  <string name="morphe_caption_language_limit">Дээд тал нь %s хэл. Өөр нэгийг нэмэхийн тулд нэгийг хаснэ уу.</string>
   <string name="morphe_caption_menu_favorites_summary">Дуртай хэлнүүд: %s</string>
   <string name="morphe_caption_menu_recent_enabled">Сүүлийн үеийн хэлнүүд идэвхтэй</string>
   <string name="morphe_caption_menu_additional_enabled">Нэмэлт хэлнүүд идэвхтэй</string>
@@ -901,7 +893,6 @@ Discovery нь YouTube-ийн cookie эсвэл бүртгэлийн мэдээ�
   <string name="morphe_secondary_caption_language_summary">Хэл сонгосны дараа тоглуулагчийн Хадмал цэснээс Хоёр хэлтэй хадмал функцийг асаана уу. Хуулсан трекүүд нь хугацаа болон загвараа хадгална. Хэрэв гадаад үйлчилгээ хадмалыг орчуулдаг бол апп нь хадмал текстийг тухайн үйлчилгээ рүү илгээнэ.</string>
   <string name="morphe_stable_caption_blocks_title">Тогтвортой хадмал текстийн блокууд</string>
   <string name="morphe_stable_caption_blocks_summary">Автомат хадмалыг бүрэн блок хэлбэрээр харуулах</string>
-  <string name="morphe_caption_secondary_picker_hint">Хадмалын хоёр дахь хэлийг сонгоно уу. Тоглуулах явцад тоглуулагчийн Хадмал цэсийг нээгээд Хоёр хэлтэй хадмал функцийг асаана уу.</string>
   <string name="morphe_caption_secondary_status_preparing">Хоёр дахь хадмалыг бэлтгэж байна…</string>
   <string name="morphe_caption_secondary_status_unavailable">Хоёр дахь хадмал боломжгүй байна</string>
   <string name="morphe_caption_secondary_status_retry">Хоёр дахь хадмал орчуулга түр зуур боломжгүй байна</string>
@@ -1096,6 +1087,8 @@ Discovery нь YouTube-ийн cookie эсвэл бүртгэлийн мэдээ�
   <string name="morphe_enhanced_ambient_mode_smoothing_summary">Гэрэл видеог дагах хугацаа. 0 дээр видеог яг дагана</string>
   <string name="morphe_enhanced_ambient_mode_strength_title">Гэрлийн хүч</string>
   <string name="morphe_enhanced_ambient_mode_strength_summary">Цагны нүүр болон хар зурааснууд дээрх гэрлийн хүчийг тохируулна</string>
+  <string name="morphe_shorts_ambient_mode_title">Shorts-ийн орчны горим</string>
+  <string name="morphe_shorts_ambient_mode_summary">Shorts-ийг тойрсон бараан хэсгүүдийг видеоны өнгөөр зөөлөн гэрэлтүүлнэ</string>
   <!-- layout.hide.autoplaypreview.hideAutoplayPreviewPatch -->
   <string name="morphe_hide_autoplay_preview_title">Автоматаар тоглуулах урьдчилан харахыг нуух</string>
   <string name="morphe_hide_autoplay_preview_summary">Автоматаар тоглуулах эхлэхээс өмнө дараагийн видеоны урьдчилгааг бүтэн дэлгэцээр нуух</string>
@@ -1129,6 +1122,7 @@ Discovery нь YouTube-ийн cookie эсвэл бүртгэлийн мэдээ�
   <string name="morphe_hide_channel_watermark_title">Сувгийн усан тэмдгийг нуух</string>
   <string name="morphe_hide_chapters_button_title">Бүлгүүдийн товчийг нуух</string>
   <string name="morphe_hide_community_posts_title">Олон нийтийн нийтлэлийг нуух</string>
+  <string name="morphe_hide_community_posts_screen_summary">Нийгэмлэгийн постуудыг хаана нуухыг сонгоно уу</string>
   <string name="morphe_hide_compact_banner_title">Компакт баннеруудыг нуух</string>
   <string name="morphe_hide_compact_banner_summary">Жижиг баннерууд болон зарим хэсгүүдийн хоорондох зайг нуух</string>
   <string name="morphe_hide_crowdfunding_box_title">Кроудфандинг хэсгийг нуух</string>
@@ -1955,13 +1949,13 @@ Discovery нь YouTube-ийн cookie эсвэл бүртгэлийн мэдээ�
   <string name="morphe_ghost_play_channels_loading_details">Сүүлийн үеийн видеонуудыг ачаалж байна…</string>
   <string name="morphe_ghost_play_channels_no_recent_videos">Сүүлийн үеийн видео олдсонгүй (дахин оролдохын тулд дарна уу)</string>
   <string name="morphe_ghost_play_channels_recent_videos">Сүүлийн үеийн видеонууд</string>
-  <string name="morphe_ghost_play_channels_search_count">%d суваг олдлоо — авто-ghost-ийг идэвхжүүлэхийн тулд Нэмэх товчийг дарна уу</string>
+  <string name="morphe_ghost_play_channels_search_count">%s суваг олдлоо — auto-ghost идэвхжүүлэхийн тулд Нэмэх дээр дарна уу</string>
   <string name="morphe_ghost_play_channels_search_error">Хайлт амжилтгүй боллоо. Интернетийн холболтоо шалгаад дахин оролдоно уу.</string>
   <string name="morphe_ghost_play_channels_search_guide">Сувгийн нэр, @handle эсвэл YouTube сувгийн URL-ыг оруулж, Хайх товчийг дарна уу</string>
   <string name="morphe_ghost_play_channels_search_hint">Сувгийн нэр, @handle эсвэл URL…</string>
   <string name="morphe_ghost_play_channels_search_no_results">Хайлтын хүсэлтээр суваг олдсонгүй</string>
   <string name="morphe_ghost_play_channels_searching">YouTube сувгуудыг хайж байна…</string>
-  <string name="morphe_ghost_play_channels_tab_saved">Нэмэгдсэн (%d)</string>
+  <string name="morphe_ghost_play_channels_tab_saved">Нэмэгдсэн (%s)</string>
   <string name="morphe_ghost_play_channels_tab_search">Хайх &amp; Нэмэх</string>
   <string name="morphe_ghost_play_enabled_title">Ghost горимыг идэвхжүүлэх</string>
   <string name="morphe_ghost_play_enabled_summary">Сонгосон видео, Shorts, хайлт, суваг эсвэл бүх сессийг үзэх түүх болон зөвлөмжид нөлөөлөхгүйгээр үзэх боломжийг олгоно</string>
@@ -1986,7 +1980,7 @@ Discovery нь YouTube-ийн cookie эсвэл бүртгэлийн мэдээ�
   <string name="morphe_ghost_play_history_item_removed_toast">Дотоод Ghost түүхээс устгалаа</string>
   <string name="morphe_ghost_play_history_limit_title">Локал Ghost түүхийн хязгаар</string>
   <string name="morphe_ghost_play_history_limit_summary">Төхөөрөмж дээр хадгалах дээд видеоны тоо (хамгийн хуучин бичлэгүүд автоматаар устна)</string>
-  <string name="morphe_ghost_play_history_limit_summary_active">%1$s · %2$d видео хадгалагдсан (%3$s)</string>
+  <string name="morphe_ghost_play_history_limit_summary_active">%1$s · %2$s видео хадгалагдсан (%3$s)</string>
   <string name="morphe_ghost_play_history_limit_summary_empty">%1$s · Хадгалагдсан видео байхгүй</string>
   <string name="morphe_ghost_play_history_limit_100">100 видео</string>
   <string name="morphe_ghost_play_history_limit_500">500 видео</string>
@@ -1994,27 +1988,27 @@ Discovery нь YouTube-ийн cookie эсвэл бүртгэлийн мэдээ�
   <string name="morphe_ghost_play_history_limit_unlimited">Хязгааргүй</string>
   <string name="morphe_ghost_play_history_no_match">Дотоод Ghost түүхээс тохирох видео олдсонгүй</string>
   <string name="morphe_ghost_play_history_search_hint">Видеоны гарчиг эсвэл сувгаар шүүх...</string>
-  <string name="morphe_ghost_play_history_subtitle_size">%d видео (%s) · Ghost горимд үргэлжлүүлэхээр товшино, устгахаар удаан дарна</string>
+  <string name="morphe_ghost_play_history_subtitle_size">%s видео (%s) · Ghost горимоор үргэлжлүүлэхийн тулд дарж, устгахийн тулд удаан дарна уу</string>
   <string name="morphe_ghost_play_local_history_title">Локал Ghost түүхийг хадгалах</string>
   <string name="morphe_ghost_play_local_history_summary">Зөвхөн энэ төхөөрөмж дээр Ghost горимын видеонууд болон тоглуулах байрлалыг санадаг (YouTube руу хэзээ ч илгээгддэггүй)</string>
   <string name="morphe_ghost_play_manage_channels_title">Сувгуудыг автоматаар ghost горимд үзэх</string>
   <string name="morphe_ghost_play_manage_channels_summary">Ghost горимд үргэлж тоглуулах сувгуудыг хайх, нэмэх, шалгах болон удирдах</string>
-  <string name="morphe_ghost_play_manage_channels_summary_count">%d суваг тохируулагдсан — хайх, шалгах эсвэл устгахын тулд тов시лоорой</string>
+  <string name="morphe_ghost_play_manage_channels_summary_count">%s суваг тохируулагдсан — хайх, шалгах эсвэл устгахын тулд дарна уу</string>
   <string name="morphe_ghost_play_mode_active_title">Ghost горим идэвхтэй байна</string>
   <string name="morphe_ghost_play_mode_active_summary">Идэвхжүүлсэн үед фийд, холбоотой дүрс бичлэг эсвэл хайлтын хэсгээс нээсэн бүх видео гурван цэгийн цэсийг ашиглахгүйгээр Ghost горимд тоглогдож, хайлт нь хайлтын түүхэнд хадгалагдахгүй</string>
   <string name="morphe_ghost_play_persist_mode_title">Дахин ачааллах үед Ghost горимыг санаж байх</string>
   <string name="morphe_ghost_play_persist_mode_summary">YouTube-ийг хаагаад дахин нээсний дараа ч Ghost горимыг Идэвхтэй байлгана</string>
   <string name="morphe_ghost_play_player_button_title">Ghost горимын товчийг харуулах</string>
   <string name="morphe_ghost_play_player_button_summary">Видео тоглуулагчид Ghost горимын шилжүүлэгч товчийг харуулна (хурдан удирдлагад удаан дарна уу)</string>
-  <string name="morphe_ghost_play_quick_channel_count">%d суваг тохируулагдсан</string>
-  <string name="morphe_ghost_play_quick_channel_manage_btn">Жагсаалт (%d)</string>
+  <string name="morphe_ghost_play_quick_channel_count">%s суваг тохируулагдсан</string>
+  <string name="morphe_ghost_play_quick_channel_manage_btn">Жагсаалт (%s)</string>
   <string name="morphe_ghost_play_quick_channel_state_off">Энэ сувагт авто-ghost Идэвхгүй</string>
   <string name="morphe_ghost_play_quick_channel_state_on">Энэ сувагт авто-ghost Идэвхтэй</string>
   <string name="morphe_ghost_play_quick_power_hint">Ghost горимыг идэвхжүүлэхийн тулд тов시лоорой</string>
   <string name="morphe_ghost_play_quick_timer_title">Хугацаат Ghost горим</string>
   <string name="morphe_ghost_play_quick_timer_cancel_keep_on">Тогтоогчийг цуцлах (ИДЭВХТЭЙ хэвээр үлдээх)</string>
   <string name="morphe_ghost_play_quick_timer_change">Цагийг өөрчлөх</string>
-  <string name="morphe_ghost_play_quick_timer_running">Тогтоогч идэвхтэй · %d мин үлдлээ</string>
+  <string name="morphe_ghost_play_quick_timer_running">Цаг хэмжигч идэвхтэй · %s мин үлдлээ</string>
   <string name="morphe_ghost_play_quick_timer_running_sub">Дууссаны дараа автоматаар энгийн горимд шилжинэ</string>
   <string name="morphe_ghost_play_quick_timer_sub">Хугацааг сонгохын тулд тов시лоорой</string>
   <string name="morphe_ghost_play_session_off_toast">Ghost горим Унтарсан — энгийн тоглуулалт руу шилжилээ</string>
@@ -2024,16 +2018,16 @@ Discovery нь YouTube-ийн cookie эсвэл бүртгэлийн мэдээ�
   <string name="morphe_ghost_play_timer_cancelled_keep_on_toast">Цаг хугацаа цуцлагдлаа — Ghost горим Идэвхтэй хэвээр байна</string>
   <string name="morphe_ghost_play_timer_custom_hint">Минутыг өөрөө заах (1–720)…</string>
   <string name="morphe_ghost_play_timer_invalid_toast">1-ээс 720 минутын хооронд хугацаа оруулна уу</string>
-  <string name="morphe_ghost_play_timer_set_toast">Ghost горим %d минутын турш идэвхтэй байна</string>
+  <string name="morphe_ghost_play_timer_set_toast">Сүнс горим %s минутын турш идэвхтэй байна</string>
   <string name="morphe_ghost_play_toolbar_button_title">Дээд мөрөнд Ghost горимын шилжүүлгүүрийг харуулах</string>
   <string name="morphe_ghost_play_toolbar_button_summary">Дээд мөрний дүрсүүдийн хажууд Ghost горимын авсаархан шилжүүлгүүрийг байрлуулна (солихын тулд товшоорой, хурдан удирдлагад удаан дарна уу)</string>
-  <string name="morphe_ghost_play_toolbar_timed_badge">%dm</string>
+  <string name="morphe_ghost_play_toolbar_timed_badge">%sm</string>
   <string name="morphe_ghost_play_video_active_toast">Ghost горим идэвхтэй байна — үзсэн түүх болон санал болгох контент хамгаалагдсан</string>
   <string name="morphe_ghost_play_video_off_toast">Энэ видеонд Ghost горим Унтарсан</string>
   <string name="morphe_ghost_play_view_history_title">Ghost түүхийг нээх</string>
   <string name="morphe_ghost_play_view_history_summary">Ghost горимд үзэх, хайх, үргэлжлүүлэн үзэх эсвэл төхөөрөмжийн түүхээ устгах</string>
   <string name="morphe_ghost_play_view_history_summary_empty">Одоогоор бичигдсэн видео байхгүй байна (зөвхөн энэ төхөөрөмж дээр хадгалагдана)</string>
-  <string name="morphe_ghost_play_view_history_summary_count">Төхөөрөмж дээр %1$d видео хадгалагдсан байна (%2$s) — үзэх эсвэл үргэлжлүүлэн үзэхийн тулд дарна уу</string>
+  <string name="morphe_ghost_play_view_history_summary_count">Төхөөрөмж дээр %1$s видео хадгалагдсан (%2$s) — үзэх эсвэл үргэлжлүүлэхээр тов시лоорой</string>
   <!-- misc.settings.settingsPatch -->
   <string name="morphe_native_snackbar_title">Зурвасуудыг YouTube snackbar-т харуулах</string>
   <string name="morphe_native_snackbar_summary">Тоглуулагчийн товчлуурын баталгаажуулалт зэрэг Morphe-ийн зурвасууд popup-ын оронд YouTube snackbar-т харагдана</string>
@@ -2451,4 +2445,7 @@ OpenRouter.ai сайтыг нээхээр энд дарна уу"</string>
   <string name="morphe_export_transcript_saved">Тэмдэглэл хадгалагдлаа</string>
   <string name="morphe_export_transcript_error">Тэмдэглэлийг хадгалах боломжгүй боллоо</string>
   <string name="morphe_captions_about_community_ass_summary">ASS/SSA хамт олны трекүүд нь зохиогчийн загвар болон хөдөлгөөнд libass-ийг ашигладаг. Тэдгээрийн бүтэц нь ердийн харагдах байдлын тохиргооноос илүүтэйгээр скриптийг дагадаг. Фонт дутуу байвал үр дүн нь өөрчлөгдөж болно. Хэрэв зарим root суулгалт шиг үндсэн сангуудыг ачаалах боломжгүй бол эдгээр трекүүд жагсаалтад гарахгүй.</string>
+  <!-- misc.assistant.settingsAssistantPatch -->
+  <string name="morphe_youtube_builtin_appearance_title">Гадаад төрх</string>
+  <string name="morphe_youtube_builtin_captions_title">Хадмал орчуулга</string>
 </resources>

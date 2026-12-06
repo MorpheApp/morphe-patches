@@ -16,6 +16,10 @@
         <string name="summary_key">"First 'item' text
 Second \"item\" text"</string>
 
+    Optional <setting key>_ai_hint strings are only read by the AI settings search and are never
+    shown in the app. Use them to describe what a setting does, or the problem it fixes, in
+    everyday words that are not already in the title or summary.
+
 -->
 <resources>
   <!-- ad.hideAdsPatch -->
@@ -58,6 +62,10 @@ Second \"item\" text"</string>
   <string name="morphe_feed_auto_scroll_speed_entry_very_fast">Napakabilis</string>
   <string name="morphe_feed_auto_scroll_start">Simulan ang auto-scroll</string>
   <string name="morphe_feed_auto_scroll_stop">Itigil ang auto-scroll</string>
+  <!-- layout.snapscroll.snapFeedScrollPatch -->
+  <string name="morphe_snap_feed_scroll_title">Pag-scroll sa snap feed</string>
+  <string name="morphe_snap_feed_scroll_summary_on">Ang bawat flick ay dumudulas sa tuktok ng susunod o nakaraang post. Ang mabagal na drag ay nag-i-scroll gaya ng dati</string>
+  <string name="morphe_snap_feed_scroll_summary_off">Ang mga flick ay nag-i-scroll sa feed nang malaya</string>
   <!-- layout.avatars.highQualityAvatarsPatch -->
   <string name="morphe_high_quality_avatars_title">Mataas na kalidad na mga avatar</string>
   <string name="morphe_high_quality_avatars_summary">Nagpapakita ng mga avatar ng user sa full resolution</string>
@@ -165,6 +173,8 @@ Second \"item\" text"</string>
   <string name="morphe_glass_navigation_bar_color_entry_auto">Awtomatiko</string>
   <string name="morphe_glass_navigation_bar_color_entry_light">Maliwanag</string>
   <string name="morphe_glass_navigation_bar_color_entry_dark">Madilim</string>
+  <string name="morphe_glass_navigation_bar_grain_title">Grain</string>
+  <string name="morphe_glass_navigation_bar_grain_summary">Pinong grain sa ibabaw ng glass, tulad ng frosted acrylic. Itinatago rin nito ang color banding sa malakas na blur</string>
   <string name="morphe_glass_navigation_bar_height_title">Taas</string>
   <string name="morphe_glass_navigation_bar_height_summary">Taas ng bar sa mga phone</string>
   <string name="morphe_glass_navigation_bar_label_beside_icon_title">Label sa tabi ng icon</string>
@@ -184,6 +194,10 @@ Second \"item\" text"</string>
   <string name="morphe_glass_navigation_bar_preset_entry_material">Material 3</string>
   <string name="morphe_glass_navigation_bar_preset_entry_one_ui">One UI</string>
   <string name="morphe_glass_navigation_bar_preset_entry_color_os">ColorOS</string>
+  <string name="morphe_glass_navigation_bar_readability_title">Pagkabasa</string>
+  <string name="morphe_glass_navigation_bar_readability_summary">Pinapaliwanag ang pahina sa likod ng light Frosted glass at pinapadilim ito sa likod ng dark glass, para manatiling malinaw ang mga icon at label</string>
+  <string name="morphe_glass_navigation_bar_refraction_title">Refraksyon</string>
+  <string name="morphe_glass_navigation_bar_refraction_summary">Binabaluktot ng frosted glass ang pahina sa likod ng mga gilid nito gaya ng isang lens</string>
   <string name="morphe_glass_navigation_bar_round_ends_title">Tapos na ang round</string>
   <string name="morphe_glass_navigation_bar_round_ends_summary_on">Ang mga dulo ay ganap na bilog</string>
   <string name="morphe_glass_navigation_bar_round_ends_summary_off">Ang mga dulo ay may rounded corners</string>
@@ -191,9 +205,14 @@ Second \"item\" text"</string>
   <string name="morphe_glass_navigation_bar_search_button_summary_on">Ang Search ay isang bilog na button sa tabi ng navigation bar, o sa ilalim ng side rail sa mga tablet. Upang ilagay ito sa loob ng bar, idagdag ang Search sa Edit navigation bar</string>
   <string name="morphe_glass_navigation_bar_search_button_summary_off">Ang Search ay nasa itaas ng Home</string>
   <string name="morphe_glass_navigation_bar_search_button_label">Hanapin</string>
+  <string name="morphe_glass_navigation_bar_shine_title">Kislap</string>
+  <string name="morphe_glass_navigation_bar_shine_summary">Tumatama ang liwanag sa gilid ng salamin, mas maliwanag sa mga kanto, na may malambot na ningning sa itaas</string>
   <string name="morphe_glass_navigation_bar_show_labels_title">Ipakita ang mga label</string>
   <string name="morphe_glass_navigation_bar_show_labels_summary_on">Ipinapakita ng mga button ang kanilang mga label</string>
   <string name="morphe_glass_navigation_bar_show_labels_summary_off">Mga button ay nagpapakita ng mga icon lamang</string>
+  <string name="morphe_glass_navigation_bar_sliding_selection_title">Sliding selection</string>
+  <string name="morphe_glass_navigation_bar_sliding_selection_summary_on">Nag-slide ang highlight patungo sa piniling button</string>
+  <string name="morphe_glass_navigation_bar_sliding_selection_summary_off">Lumilipat ang highlight sa piniling button nang hindi nag-i-slide</string>
   <string name="morphe_glass_navigation_bar_strength_title">Kontras</string>
   <string name="morphe_glass_navigation_bar_strength_entry_clear">Alisin</string>
   <string name="morphe_glass_navigation_bar_strength_entry_balanced">Balanse</string>
@@ -280,6 +299,8 @@ Second \"item\" text"</string>
   <string name="morphe_navigation_bar_shortcut_morphe_editor">Mga pagpipilian ng Morphe</string>
   <string name="morphe_navigation_bar_shortcut_popular">Sikat</string>
   <string name="morphe_navigation_bar_shortcut_popular_editor">r/popular</string>
+  <string name="morphe_navigation_bar_shortcut_saved">Na-save</string>
+  <string name="morphe_navigation_bar_shortcut_saved_editor">Mga na-save na post</string>
   <string name="morphe_navigation_bar_shortcut_settings">Mga setting</string>
   <string name="morphe_navigation_bar_shortcut_settings_editor">Mga pagpipilian ng Reddit</string>
   <string name="morphe_navigation_bar_tab_answers">Mga Sagot</string>
@@ -294,7 +315,7 @@ Second \"item\" text"</string>
   <string name="morphe_navigation_bar_tabs_title">I-edit ang navigation bar</string>
   <string name="morphe_navigation_bar_tabs_dialog_summary_profile">I-drag para baguhin ang pagkakasunod-sunod. Ang Home ay hindi maaaring alisin. Ang pag-alis sa You ay magpapakita nito bilang isang icon sa top bar. Mailalapat ang mga pagbabago pagkatapos i-restart ang Reddit.</string>
   <string name="morphe_navigation_bar_tabs_dialog_summary">I-drag para baguhin ang pagkakasunod-sunod. Ang Home at You ay hindi maaaring alisin. Mailalapat ang mga pagbabago pagkatapos i-restart ang Reddit.</string>
-  <string name="morphe_navigation_bar_tabs_full">Ang bar ay kayang humawak ng hanggang %d na button. Magtanggal ng isa para makapagdagdag ng iba pa.</string>
+  <string name="morphe_navigation_bar_tabs_full">Ang bar ay kayang humawak ng hanggang %s na button. Mag-alis ng isa para makapagdagdag ng iba.</string>
   <string name="morphe_navigation_bar_tabs_removed">Inalis</string>
   <string name="morphe_subreddit_create_button_title">Create button sa mga community</string>
   <string name="morphe_subreddit_create_button_summary">Nagpapakita ng button na Gumawa ng post sa mga community kapag tinanggal ang Gumawa mula sa navigation bar</string>
@@ -416,6 +437,8 @@ Second \"item\" text"</string>
   <!-- layout.statusbar.seeThroughStatusBarPatch -->
   <string name="morphe_see_through_status_bar_title">See-through na status bar</string>
   <string name="morphe_see_through_status_bar_summary">Ang home feed ay nag-i-scroll pataas sa ilalim ng status bar at unti-unting naglalaho rito. Para sa phone layout lamang</string>
+  <string name="morphe_see_through_status_bar_fade_title">Fade ng status bar</string>
+  <string name="morphe_see_through_status_bar_fade_summary">Nilalagyan ng shade ang itaas ng feed sa ilalim ng status bar para manatiling nababasa ang oras at mga icon. I-off para sa isang ganap na malinaw na status bar</string>
   <!-- layout.subredditdialog.removeSubRedditDialogPatch -->
   <string name="morphe_remove_mature_post_dialog_title">Dialog para sa pag-alis ng mature post</string>
   <string name="morphe_remove_mature_post_dialog_summary">Awtomatikong tinatanggap ang babala sa mature content kapag nagbubukas ng 18+ post. Kinakailangang naka-enable ang mature content sa mga setting ng Reddit</string>
@@ -638,4 +661,5 @@ Para gumamit ng mas lumang bersyon, kailangang &lt;b&gt;i-uninstall&lt;/b&gt; an
   <string name="morphe_share_post_content_preparing">Naghahanda para sa pagbabahagi…</string>
   <!-- Shared Reddit strings -->
   <string name="morphe_filters_saved">I-refresh ang feed para mailapat ang mga pagbabago</string>
+  <!-- misc.assistant.settingsAssistantPatch -->
 </resources>

@@ -16,6 +16,10 @@
         <string name="summary_key">"First 'item' text
 Second \"item\" text"</string>
 
+    Optional <setting key>_ai_hint strings are only read by the AI settings search and are never
+    shown in the app. Use them to describe what a setting does, or the problem it fixes, in
+    everyday words that are not already in the title or summary.
+
 -->
 <resources>
   <!-- misc.settings.settingsResourcePatch -->
@@ -37,6 +41,7 @@ Second \"item\" text"</string>
   <string name="morphe_settings_search_no_results_title">Engar niðurstöður fundust fyrir \'%s\'</string>
   <string name="morphe_settings_search_no_results_summary">Reyndu annað leitarorð</string>
   <string name="morphe_settings_search_recent_searches">Nýlegar leitir</string>
+  <string name="morphe_settings_search_more_results">Fleiri niðurstöður</string>
   <string name="morphe_settings_search_remove_message">Fjarlægja úr leitarsögu?</string>
   <string name="morphe_settings_search_remove">Fjarlægja úr leitarsögu</string>
   <string name="morphe_settings_search_clear_history">Hreinsa leitarsögu</string>
@@ -80,6 +85,13 @@ Til að þýða ný tungumál eða bæta núverandi þýðingar skaltu heimsækj
   <string name="morphe_settings_export_file">Flytja út í skrá</string>
   <string name="morphe_settings_export_file_success">Stillingar fluttar út</string>
   <string name="morphe_settings_export_file_failed">Útflutning mistókst</string>
+  <string name="morphe_settings_copy_too_large_title">Stillingar of stórar til að afrita</string>
+  <string name="morphe_settings_copy_too_large_message">"Stillingar þínar eru of stórar til þess að sumir lykjaþýðingar geti afritað þær og hluti stillinga gæti glataðst.
+
+flyttu stillingarnar í skrá til að vista þær allar, eða afrita án stærstu stillinganna."</string>
+  <string name="morphe_settings_copy_without_large">Afrita án stærsta</string>
+  <!-- %s is a comma separated list of the setting keys that were not copied -->
+  <string name="morphe_settings_copy_without_large_success">Stillingum afritað, eftir því að leyfa: %s</string>
   <!-- Names which part of Morphe the About dialog is about, under the name "Morphe". The Morphe app says "Manager" in the same place -->
   <string name="morphe_settings_about_component">Bætur</string>
   <string name="morphe_settings_about_version">Útgáfa</string>
@@ -284,4 +296,6 @@ Ef þú vilt sem minnst vesen, þá skaltu &lt;b&gt;fjarlægja&lt;/b&gt; þetta 
   <string name="morphe_settings_delete">Eyða</string>
   <string name="morphe_settings_remove">Fjarlægja</string>
   <string name="morphe_settings_update">Uppfæra</string>
+  <!-- Settings assistant -->
+  <string name="morphe_settings_assistant_model_download_confirm">Sækja</string>
 </resources>

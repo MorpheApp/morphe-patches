@@ -16,6 +16,10 @@
         <string name="summary_key">"First 'item' text
 Second \"item\" text"</string>
 
+    Optional <setting key>_ai_hint strings are only read by the AI settings search and are never
+    shown in the app. Use them to describe what a setting does, or the problem it fixes, in
+    everyday words that are not already in the title or summary.
+
 -->
 <resources>
   <!-- ad.hideAdsPatch -->
@@ -58,6 +62,10 @@ Second \"item\" text"</string>
   <string name="morphe_feed_auto_scroll_speed_entry_very_fast">Gelek lez</string>
   <string name="morphe_feed_auto_scroll_start">Destpêkirina auto-scroll</string>
   <string name="morphe_feed_auto_scroll_stop">Rawestandina auto-scroll</string>
+  <!-- layout.snapscroll.snapFeedScrollPatch -->
+  <string name="morphe_snap_feed_scroll_title">Skrêla feedê ya snap</string>
+  <string name="morphe_snap_feed_scroll_summary_on">Her flick bi wekîyê diçe ser postê dê paşê an yê berê. Kishandinên hêdî wekî her carê diskrêlin</string>
+  <string name="morphe_snap_feed_scroll_summary_off">Flick feedê bi azadî diskrêlin</string>
   <!-- layout.avatars.highQualityAvatarsPatch -->
   <string name="morphe_high_quality_avatars_title">Avatarên bi kalîteya bilind</string>
   <string name="morphe_high_quality_avatars_summary">Avatarên bikaraneran bi rezolûsyona tam nîşan dide</string>
@@ -165,6 +173,8 @@ Second \"item\" text"</string>
   <string name="morphe_glass_navigation_bar_color_entry_auto">Otomatîk</string>
   <string name="morphe_glass_navigation_bar_color_entry_light">Ronahî</string>
   <string name="morphe_glass_navigation_bar_color_entry_dark">Tarî</string>
+  <string name="morphe_glass_navigation_bar_grain_title">Zere</string>
+  <string name="morphe_glass_navigation_bar_grain_summary">Zereya hûr li ser camê, wek akrilîka şopandî. Her wiha bandora rengan di blurên xurt de vedişêre</string>
   <string name="morphe_glass_navigation_bar_height_title">Bilindî</string>
   <string name="morphe_glass_navigation_bar_height_summary">Bilindiya şirîtê li ser telefonan</string>
   <string name="morphe_glass_navigation_bar_label_beside_icon_title">Navnîş bi tenêyî li kêleka îkonê</string>
@@ -184,6 +194,10 @@ Second \"item\" text"</string>
   <string name="morphe_glass_navigation_bar_preset_entry_material">Material 3</string>
   <string name="morphe_glass_navigation_bar_preset_entry_one_ui">One UI</string>
   <string name="morphe_glass_navigation_bar_preset_entry_color_os">ColorOS</string>
+  <string name="morphe_glass_navigation_bar_readability_title">Xwendin</string>
+  <string name="morphe_glass_navigation_bar_readability_summary">Rûpela li pişt camê yê şopandî yê ronî ronî dike û ya li pişt camê yê tarî tarî dike, da ku îkon û navnîşan zelal bimînin</string>
+  <string name="morphe_glass_navigation_bar_refraction_title">Refraksyona ronahiyê</string>
+  <string name="morphe_glass_navigation_bar_refraction_summary">Şuşeya xîmî rûpelê li pişt kenarên xwe mîna lensê yekî dijire</string>
   <string name="morphe_glass_navigation_bar_round_ends_title">Sereyan geş bike</string>
   <string name="morphe_glass_navigation_bar_round_ends_summary_on">Sereyên wê bi temamî geş in</string>
   <string name="morphe_glass_navigation_bar_round_ends_summary_off">Sereyên wê kûncekên geş kirî ne</string>
@@ -191,9 +205,14 @@ Second \"item\" text"</string>
   <string name="morphe_glass_navigation_bar_search_button_summary_on">Lêgerîn bişkokeke gilger e li cem şirîta navberê, an li bin railê alîkariyê li ser tabletan. Ji bo ku wê bixe nav şirîtê, Lêgerînê di Edit navigation bar de zêde bike</string>
   <string name="morphe_glass_navigation_bar_search_button_summary_off">Search li serê Sêriê ye</string>
   <string name="morphe_glass_navigation_bar_search_button_label">Lêgerîn</string>
+  <string name="morphe_glass_navigation_bar_shine_title">Birûnaş</string>
+  <string name="morphe_glass_navigation_bar_shine_summary">Ronahî li kenarê şuşeyê dikeve, li quncikan gelek ronahî ye, û li serê wê şînayeke nerm heye</string>
   <string name="morphe_glass_navigation_bar_show_labels_title">Nîşanbidana navnîşanên</string>
   <string name="morphe_glass_navigation_bar_show_labels_summary_on">Bişkok navnîşanên xwe nîşan didin</string>
   <string name="morphe_glass_navigation_bar_show_labels_summary_off">Bişkokan tenê îkonan nîşan didin</string>
+  <string name="morphe_glass_navigation_bar_sliding_selection_title">Hilbijartina xizî</string>
+  <string name="morphe_glass_navigation_bar_sliding_selection_summary_on">Ronahiya destnîşankirî ber bi butonka hatî hilbijartin ve xizî dibe</string>
+  <string name="morphe_glass_navigation_bar_sliding_selection_summary_off">Ronahiya destnîşankirî bêyî xizîkirinê diçe ser butonka hatî hilbijartin</string>
   <string name="morphe_glass_navigation_bar_strength_title">Kontrast</string>
   <string name="morphe_glass_navigation_bar_strength_entry_clear">Paqij bike</string>
   <string name="morphe_glass_navigation_bar_strength_entry_balanced">Hevseng</string>
@@ -280,6 +299,8 @@ Second \"item\" text"</string>
   <string name="morphe_navigation_bar_shortcut_morphe_editor">Mîhengên Morphe</string>
   <string name="morphe_navigation_bar_shortcut_popular">Bi nav</string>
   <string name="morphe_navigation_bar_shortcut_popular_editor">r/popular</string>
+  <string name="morphe_navigation_bar_shortcut_saved">Tomarkirî</string>
+  <string name="morphe_navigation_bar_shortcut_saved_editor">Postên tomarkirî</string>
   <string name="morphe_navigation_bar_shortcut_settings">Nastîn</string>
   <string name="morphe_navigation_bar_shortcut_settings_editor">Mîhengên Reddit</string>
   <string name="morphe_navigation_bar_tab_answers">Bersiv</string>
@@ -294,7 +315,7 @@ Second \"item\" text"</string>
   <string name="morphe_navigation_bar_tabs_title">Barê navîgasyonê edîte bike</string>
   <string name="morphe_navigation_bar_tabs_dialog_summary_profile">Ji bo guherîna rêza wan bikşîne. Sêviye nayê jêbirinê. Jêbirina Tu wê wekî îkonekê di bara jorîn de nîşan bide. Guherîn piştî vekirina dîsa Redditê têne sepandin.</string>
   <string name="morphe_navigation_bar_tabs_dialog_summary">Ji bo guherîna rêza wan bikşîne. Sêviye û Tu nayên jêbirinê. Guherîn piştî vekirina dîsa Redditê têne sepandin.</string>
-  <string name="morphe_navigation_bar_tabs_full">Stora heta heta %d bişkokan. Ji bo zêdekirina yekî, yekî tune bike.</string>
+  <string name="morphe_navigation_bar_tabs_full">Bar heta %s bişkokan digire. Ji bo zêdekirina yekî, yekî jê bibe.</string>
   <string name="morphe_navigation_bar_tabs_removed">Hat jêbirin</string>
   <string name="morphe_subreddit_create_button_title">Butona çêkirinê di civakan de</string>
   <string name="morphe_subreddit_create_button_summary">Gava \'Çêkirin\' ji şirîta navîgasyonê tê jêbirin, bişkokeke Çêkirina postê di civakan de nîşan dide</string>
@@ -416,6 +437,8 @@ Second \"item\" text"</string>
   <!-- layout.statusbar.seeThroughStatusBarPatch -->
   <string name="morphe_see_through_status_bar_title">Stata bar a şaşirî</string>
   <string name="morphe_see_through_status_bar_summary">Fîda ya malperê ber bi jor ve di bin stata barê de diherike û tê nav wê. Tenê ji bo layouta telefonê</string>
+  <string name="morphe_see_through_status_bar_fade_title">Têrîbûna şirîta rewşê</string>
+  <string name="morphe_see_through_status_bar_fade_summary">Beşa jorîn a feedê di bin şirîta rewşê de tarî dike da ku saet û îkon xwendbar bin. Ji bo şirîteke rewşê ya temenî zelal, vê veguherîne</string>
   <!-- layout.subredditdialog.removeSubRedditDialogPatch -->
   <string name="morphe_remove_mature_post_dialog_title">Diyalogê jêbarkirina postê guncav</string>
   <string name="morphe_remove_mature_post_dialog_summary">Dema ku postek 18+ tê vekirin, hişyariya naveroka guncav bi şêweyekî otomatîk qebûl dike. Divê naveroka guncav di mîhengên Reddit de hatibe çalak kirin</string>
@@ -638,4 +661,6 @@ Ji bo bikaranîna versiyoneke kevin, divê hûn Reddit &lt;b&gt;jêderkeşin&lt;
   <string name="morphe_share_post_content_preparing">Amadekirina parvekirinê…</string>
   <!-- Shared Reddit strings -->
   <string name="morphe_filters_saved">Ji bo sepandina guhertinan, feedê nû bike</string>
+  <!-- misc.assistant.settingsAssistantPatch -->
+  <string name="morphe_reddit_builtin_notifications_title">Agahdarî</string>
 </resources>

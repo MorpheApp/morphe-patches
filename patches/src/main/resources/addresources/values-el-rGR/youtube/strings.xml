@@ -16,6 +16,10 @@
         <string name="summary_key">"First 'item' text
 Second \"item\" text"</string>
 
+    Optional <setting key>_ai_hint strings are only read by the AI settings search and are never
+    shown in the app. Use them to describe what a setting does, or the problem it fixes, in
+    everyday words that are not already in the title or summary.
+
 -->
 <resources>
   <!-- ad.hideAdsPatch -->
@@ -684,7 +688,8 @@ Second \"item\" text"</string>
   <string name="morphe_community_captions_title">Ενεργοποίηση υπότιτλων κοινότητας</string>
   <string name="morphe_community_captions_summary">Αποστολή του τρέχοντος ID βίντεο του YouTube στο NekoCap για την εύρεση δημόσιων υπότιτλων. Το περιεχόμενο των υπότιτλων ανακτάται μόνο όταν επιλέγετε μια τροχιά.</string>
   <string name="morphe_community_captions_provider">NekoCap</string>
-  <string name="morphe_community_captions_track">%1$s · %2$s\n%3$s · %4$d likes</string>
+  <string name="morphe_community_captions_track">"%1$s · %2$s
+%3$s · %4$s likes"</string>
   <string name="morphe_community_captions_unknown_author">Άγνωστος μεταφραστής</string>
   <string name="morphe_community_captions_verified">Επαληθευμένο</string>
   <string name="morphe_community_captions_unverified">Μη επαληθευμένο</string>
@@ -864,31 +869,18 @@ Second \"item\" text"</string>
   <string name="morphe_caption_language_order_empty">Το YouTube επιλέγει τη γλώσσα</string>
   <string name="morphe_caption_favorites_title">Αγαπημένες γλώσσες</string>
   <string name="morphe_caption_favorites_empty">Καμία αγαπημένη γλώσσα</string>
-  <string name="morphe_caption_language_add">Προσθήκη γλώσσας</string>
-  <string name="morphe_caption_language_up">Μετακίνηση πάνω</string>
-  <string name="morphe_caption_language_down">Μετακίνηση κάτω</string>
-  <string name="morphe_caption_language_remove">Αφαίρεση</string>
   <string name="morphe_caption_language_separator">", "</string>
   <string name="morphe_caption_translation_menu_title">Μενού αυτόματης μετάφρασης</string>
   <string name="morphe_caption_translation_menu_summary">Αγαπημένες, πρόσφατες γλώσσες και πρόσθετες γλώσσες</string>
-  <string name="morphe_caption_translation_menu_options">Επιλογές μενού</string>
   <string name="morphe_caption_translation_menu_recent">Εμφάνιση πρόσφατων γλωσσών</string>
   <string name="morphe_caption_translation_menu_additional">Εμφάνιση περισσότερων γλωσσών</string>
-  <string name="morphe_caption_favorites_add">Προσθήκη στα αγαπημένα</string>
   <string name="morphe_caption_language_search">Αναζήτηση γλωσσών</string>
   <string name="morphe_caption_language_app">Γλώσσα εφαρμογής</string>
   <string name="morphe_caption_language_selected">Επιλεγμένες γλώσσες</string>
   <string name="morphe_caption_language_no_matches">Δεν υπάρχουν γλώσσες που να ταιριάζουν</string>
-  <string name="morphe_caption_language_drag">Σύρτε για να αλλάξετε τη σειρά του %s</string>
-  <string name="morphe_caption_language_action">%1$s: %2$s</string>
   <string name="morphe_caption_language_priority_hint">Χρησιμοποιείται η πρώτη διαθέσιμη γλώσσα σας.</string>
   <string name="morphe_caption_language_available">Διαθέσιμες γλώσσες</string>
-  <string name="morphe_caption_language_limit">Έως και %d γλώσσες. Αφαιρέστε μία για να προσθέσετε μια άλλη.</string>
-  <string name="morphe_caption_language_modes">Λειτουργίες γλώσσας</string>
-  <string name="morphe_caption_language_priority_row">Προτεραιότητα %1$d, %2$s</string>
-  <string name="morphe_caption_language_unsaved_title">Αποθηκευμένες αλλαγές</string>
-  <string name="morphe_caption_language_unsaved_message">Να επιστρέψετε χωρίς να αποθηκεύσετε τις προτιμήσεις γλώσσας;</string>
-  <string name="morphe_caption_language_discard">Απόρριψη αλλαγών</string>
+  <string name="morphe_caption_language_limit">Έως και %s γλώσσες. Αφαιρέστε μία για να προσθέσετε μια άλλη.</string>
   <string name="morphe_caption_menu_favorites_summary">Αγαπημένα: %s</string>
   <string name="morphe_caption_menu_recent_enabled">Ενεργοποίηση πρόσφατων γλωσσών</string>
   <string name="morphe_caption_menu_additional_enabled">Ενεργοποίηση περισσότερων γλωσσών</string>
@@ -901,7 +893,6 @@ Second \"item\" text"</string>
   <string name="morphe_secondary_caption_language_summary">Αφού επιλέξετε μια γλώσσα, ενεργοποιήστε τους Διγλωσσικούς υπότιτλους στο μενού Υπότιτλοι του παίκτη. Οι ανεβασμένοι υπότιτλοι διατηρούν τον χρονισμό και τα στυλ τους. Εάν μια εξωτερική υπηρεσία μεταφράζει τους υπότιτλους, η εφαρμογή στέλνει το κείμενο των υπότιτλων σε αυτήν την υπηρεσία.</string>
   <string name="morphe_stable_caption_blocks_title">Σταθερά τμήματα υποτίτλων</string>
   <string name="morphe_stable_caption_blocks_summary">Εμφάνιση αυτόματων υπότιτλων ως πλήρεις μπλοκ</string>
-  <string name="morphe_caption_secondary_picker_hint">Επιλέξτε τη δεύτερη γλώσσα υπότιτλων. Κατά την αναπαραγωγή, ανοίξτε το μενού Υπότιτλοι του προγράμματος αναπαραγωγής και ενεργοποιήστε τους Δίγλωσσους υπότιτλους.</string>
   <string name="morphe_caption_secondary_status_preparing">Προετοιμασία δεύτερων υπότιτλων…</string>
   <string name="morphe_caption_secondary_status_unavailable">Οι δεύτεροι υπότιτλοι δεν είναι διαθέσιμοι</string>
   <string name="morphe_caption_secondary_status_retry">Η μετάφραση των δεύτερων υποτίτλων δεν είναι προσωρινά διαθέσιμη</string>
@@ -1096,6 +1087,8 @@ Second \"item\" text"</string>
   <string name="morphe_enhanced_ambient_mode_smoothing_summary">Πόσο χρόνο χρειάζεται ο φωτισμός για να ακολουθήσει το βίντεο. Με τιμή 0, ακολουθεί το βίντεο στενά</string>
   <string name="morphe_enhanced_ambient_mode_strength_title">Ένταση φωτός</string>
   <string name="morphe_enhanced_ambient_mode_strength_summary">Πόσο έντονο είναι το φως στη σελίδα του ρολογιού και στις μαύρες μπάρες</string>
+  <string name="morphe_shorts_ambient_mode_title">Λειτουργία περιβάλλοντος για τα Shorts</string>
+  <string name="morphe_shorts_ambient_mode_summary">Γεμίζει τις σκουρόχρωμες περιοχές γύρω από τα Shorts με μια απαλή λάμψη στα χρώματα του βίντεο</string>
   <!-- layout.hide.autoplaypreview.hideAutoplayPreviewPatch -->
   <string name="morphe_hide_autoplay_preview_title">Απόκρυψη προεπισκόπισης αυτόματης αναπαραγωγής</string>
   <string name="morphe_hide_autoplay_preview_summary">Κρύβει την προεπισκόπηση του επόμενου βίντεο σε πλήρη οθόνη πριν ξεκινήσει η αυτόματη αναπαραγωγή</string>
@@ -1129,6 +1122,7 @@ Second \"item\" text"</string>
   <string name="morphe_hide_channel_watermark_title">Υδατογράφημα καναλιού</string>
   <string name="morphe_hide_chapters_button_title">Απόκρυψη κουμπιού \"Κεφάλαια\"</string>
   <string name="morphe_hide_community_posts_title">Απόκρυψη \"Δημοσιεύσεων Κοινότητας\"</string>
+  <string name="morphe_hide_community_posts_screen_summary">Επιλέξτε πού να κρυφτούν οι αναρτήσεις της κοινότητας</string>
   <string name="morphe_hide_compact_banner_title">Απόκρυψη \"Συμπαγών Μπάνερ\"</string>
   <string name="morphe_hide_compact_banner_summary">Απόκρυψη συμπυκτωμένων διαφημιστικών banners και διαστήματος μεταξύ ορισμένων στοιχείων</string>
   <string name="morphe_hide_crowdfunding_box_title">Πλαίσιο δωρεών</string>
@@ -1955,13 +1949,13 @@ Second \"item\" text"</string>
   <string name="morphe_ghost_play_channels_loading_details">Φόρτωση πρόσφατων βίντεο…</string>
   <string name="morphe_ghost_play_channels_no_recent_videos">Δεν βρέθηκαν πρόσφατα βίντεο (πατήστε για επανειδοκιμή)</string>
   <string name="morphe_ghost_play_channels_recent_videos">Πρόσφατα βίντεο</string>
-  <string name="morphe_ghost_play_channels_search_count">Βρέθηκαν %d κανάλια — нажмите Προσθήκη για ενεργοποίηση του auto-ghost</string>
+  <string name="morphe_ghost_play_channels_search_count">Βρέθηκαν %s κανάλια — πατήστε «Προσθήκη» για να ενεργοποιήσετε την αυτόματη απόκρυψη</string>
   <string name="morphe_ghost_play_channels_search_error">Η αναζήτηση απέτυχε. Ελέγξτε τη σύνδεσή σας και δοκιμάστε ξανά.</string>
   <string name="morphe_ghost_play_channels_search_guide">Εισαγάγετε το όνομα ενός καναλιού, το @handle ή το URL καναλιού YouTube και πατήστε Αναζήτηση</string>
   <string name="morphe_ghost_play_channels_search_hint">Όνομα καναλιού, @handle ή URL…</string>
   <string name="morphe_ghost_play_channels_search_no_results">Δεν βρέθηκαν κανάλια για αυτό το ερώτημα</string>
   <string name="morphe_ghost_play_channels_searching">Αναζήτηση καναλιών YouTube…</string>
-  <string name="morphe_ghost_play_channels_tab_saved">Προστέθηκε (%d)</string>
+  <string name="morphe_ghost_play_channels_tab_saved">Προστέθηκε (%s)</string>
   <string name="morphe_ghost_play_channels_tab_search">Αναζήτηση &amp; Προσθήκη</string>
   <string name="morphe_ghost_play_enabled_title">Ενεργοποίηση της λειτουργίας Ghost</string>
   <string name="morphe_ghost_play_enabled_summary">Επιτρέπει την παρακολούθηση επιλεγμένων βίντεο, Shorts, αναζητήσεων, καναλιών ή ολόκληρων συνεδριών χωρίς να επηρεάζεται το ιστορικό προβολής ή οι προτάσεις</string>
@@ -1986,7 +1980,7 @@ Second \"item\" text"</string>
   <string name="morphe_ghost_play_history_item_removed_toast">Αφαιρέθηκε από το τοπικό ιστορικό Ghost</string>
   <string name="morphe_ghost_play_history_limit_title">Όριο τοπικού ιστορικού Ghost</string>
   <string name="morphe_ghost_play_history_limit_summary">Μέγιστος αριθμός βίντεο που διατηρούνται στη συσκευή (οι παλαιότερες εγγραφές αφαιρούνται αυτόματα)</string>
-  <string name="morphe_ghost_play_history_limit_summary_active">%1$s · %2$d αποθηκευμένα βίντεο (%3$s)</string>
+  <string name="morphe_ghost_play_history_limit_summary_active">%1$s · %2$s αποθηκευμένα βίντεο (%3$s)</string>
   <string name="morphe_ghost_play_history_limit_summary_empty">%1$s · Δεν υπάρχουν αποθηκευμένα βίντεο</string>
   <string name="morphe_ghost_play_history_limit_100">100 βίντεο</string>
   <string name="morphe_ghost_play_history_limit_500">500 βίντεο</string>
@@ -1994,27 +1988,27 @@ Second \"item\" text"</string>
   <string name="morphe_ghost_play_history_limit_unlimited">Απεριόριστα</string>
   <string name="morphe_ghost_play_history_no_match">Δεν υπάρχουν αντίστοιχα βίντεο στο τοπικό ιστορικό Ghost</string>
   <string name="morphe_ghost_play_history_search_hint">Φιλτράρισμα κατά τίτλο βίντεο ή κανάλι…</string>
-  <string name="morphe_ghost_play_history_subtitle_size">%d βίντεο (%s) · нажмите για επανέ gångο σε λειτουργία Ghost, κρατήστε για αφαίρεση</string>
+  <string name="morphe_ghost_play_history_subtitle_size">%s βίντεο (%s) · πατήστε για επανέ gångο σε λειτουργία Ghost, κρατήστε για αφαίρεση</string>
   <string name="morphe_ghost_play_local_history_title">Διατήρηση τοπικού ιστορικού Ghost</string>
   <string name="morphe_ghost_play_local_history_summary">Θυμάται τα βίντεο σε λειτουργία Ghost και τις θέσεις αναπαραγωγής μόνο σε αυτή τη συσκευή (δεν στέλνονται ποτέ στο YouTube)</string>
   <string name="morphe_ghost_play_manage_channels_title">Αυτόματο Ghost για κανάλια</string>
   <string name="morphe_ghost_play_manage_channels_summary">Αναζητήστε, προσθέστε, ελέγξτε και διαχειριστείτε κανάλια που αναπαράγονται πάντα σε λειτουργία Ghost</string>
-  <string name="morphe_ghost_play_manage_channels_summary_count">%d κανάλια ρυθμισμένα — πατήστε για αναζήτηση, έλεγχο ή αφαίρεση</string>
+  <string name="morphe_ghost_play_manage_channels_summary_count">%s ρυθμισμένα κανάλια — πατήστε για αναζήτηση, έλεγχο ή αφαίρεση</string>
   <string name="morphe_ghost_play_mode_active_title">Η λειτουργία Ghost είναι ενεργή</string>
   <string name="morphe_ghost_play_mode_active_summary">Όταν είναι ΕΝεργό, κάθε βίντεο που ανοίγετε κανονικά από τα feed, τα σχετικά βίντεο ή την αναζήτηση αναπαράγεται σε λειτουργία Ghost χωρίς τη χρήση του μενού τριών τελείων, και οι αναζητήσεις δεν αποθηκεύονται στο ιστορικό αναζήτησης</string>
   <string name="morphe_ghost_play_persist_mode_title">Να θυμάται τη λειτουργία Ghost μετά από επανεκκινήσεις</string>
   <string name="morphe_ghost_play_persist_mode_summary">Διατηρεί τη λειτουργία Ghost ΕΝεργή ακόμη και μετά το κλείσιμο και το ξανά άνοιγμα του YouTube</string>
   <string name="morphe_ghost_play_player_button_title">Εμφάνιση κουμπιού λειτουργίας Ghost</string>
   <string name="morphe_ghost_play_player_button_summary">Εμφανίζει ένα κουμπί ενεργοποίησης της λειτουργίας Ghost στον αναπαραγωγό βίντεο (μακρύ πάτημα για γρήγορους ελέγχους)</string>
-  <string name="morphe_ghost_play_quick_channel_count">%d ρυθμισμένα κανάλια</string>
-  <string name="morphe_ghost_play_quick_channel_manage_btn">Λίστα (%d)</string>
+  <string name="morphe_ghost_play_quick_channel_count">%s ρυθμισμένα κανάλια</string>
+  <string name="morphe_ghost_play_quick_channel_manage_btn">Λίστα (%s)</string>
   <string name="morphe_ghost_play_quick_channel_state_off">Το Auto-ghost είναι ΑΠΕΝεργό για αυτό το κανάλι</string>
   <string name="morphe_ghost_play_quick_channel_state_on">Αυτόματο ghost ΕΝΕΡΓΟ για αυτό το κανάλι</string>
   <string name="morphe_ghost_play_quick_power_hint">Πατήστε για να εναλλάξετε τη λειτουργία Ghost</string>
   <string name="morphe_ghost_play_quick_timer_title">Χρονομετρημένη λειτουργία Ghost</string>
   <string name="morphe_ghost_play_quick_timer_cancel_keep_on">Καθαρισμός χρονομετρητή (διατήρηση Ενεργοποίησης)</string>
   <string name="morphe_ghost_play_quick_timer_change">Αλλαγή χρόνου</string>
-  <string name="morphe_ghost_play_quick_timer_running">Ο χρονομετρητής είναι ενεργός · %d λεπτά απομένουν</string>
+  <string name="morphe_ghost_play_quick_timer_running">Ενεργός χρονομετρητής · %s λεπτά απομένουν</string>
   <string name="morphe_ghost_play_quick_timer_running_sub">Επιστρέφει αυτόματα στην κανονική λειτουργία όταν ολοκληρωθεί</string>
   <string name="morphe_ghost_play_quick_timer_sub">Πατήστε για να επιλέξετε τη διάρκεια</string>
   <string name="morphe_ghost_play_session_off_toast">Λειτουργία Ghost ΑΠΕΝ - επιστροφή στην κανονική αναπαραγωγή</string>
@@ -2024,16 +2018,16 @@ Second \"item\" text"</string>
   <string name="morphe_ghost_play_timer_cancelled_keep_on_toast">Ο χρονιστής εκκαθαρίστηκε - η λειτουργία Ghost παραμένει ΕΝεργή</string>
   <string name="morphe_ghost_play_timer_custom_hint">Προσαρμοσμένα λεπτά (1–720)…</string>
   <string name="morphe_ghost_play_timer_invalid_toast">Εισαγάγετε διάρκεια μεταξύ 1 και 720 λεπτών</string>
-  <string name="morphe_ghost_play_timer_set_toast">Η λειτουργία Ghost είναι ενεργή για %d λεπτά</string>
+  <string name="morphe_ghost_play_timer_set_toast">Η λειτουργία Ghost είναι ενεργή για %s λεπτά</string>
   <string name="morphe_ghost_play_toolbar_button_title">Εμφάνιση διακόπτη λειτουργίας Ghost στη γραμμή εργαλείων</string>
   <string name="morphe_ghost_play_toolbar_button_summary">Τοποθετεί έναν συμπαγή διακόπτη λειτουργίας Ghost δίπλα στα εικονίδια της γραμμής εργαλείων (πατήστε για εναλλαγή, μακρά πίεση για γρήγορους ελέγχους)</string>
-  <string name="morphe_ghost_play_toolbar_timed_badge">%dm</string>
+  <string name="morphe_ghost_play_toolbar_timed_badge">%sm</string>
   <string name="morphe_ghost_play_video_active_toast">Η λειτουργία Ghost είναι ενεργή — το ιστορικό προβολών και οι προτάσεις προστατεύονται</string>
   <string name="morphe_ghost_play_video_off_toast">Η λειτουργία Ghost είναι ΑΠΕΝεργημένη για αυτό το βίντεο</string>
   <string name="morphe_ghost_play_view_history_title">Άνοιγμα τοπικού ιστορικού Ghost</string>
   <string name="morphe_ghost_play_view_history_summary">Προβολή, αναζήτηση, συνέχιση σε λειτουργία Ghost ή εκκαθάριση του ιστορικού στη συσκευή σας</string>
   <string name="morphe_ghost_play_view_history_summary_empty">Δεν έχουν εγγραφεί ακόμα βίντεο (αποθηκεύονται μόνο σε αυτή τη συσκευή)</string>
-  <string name="morphe_ghost_play_view_history_summary_count">%1$d βίντεο αποθηκευμένα στη συσκευή (%2$s) — πατήστε για προβολή ή συνέχιση</string>
+  <string name="morphe_ghost_play_view_history_summary_count">%1$s βίντεο αποθηκευμένα στη συσκευή (%2$s) — нажмите για προβολή ή συνέχιση</string>
   <!-- misc.settings.settingsPatch -->
   <string name="morphe_native_snackbar_title">Εμφάνιση μηνυμάτων στο snackbar του YouTube</string>
   <string name="morphe_native_snackbar_summary">Τα μηνύματα του Morphe, όπως η επιβεβαίωση ενός κουμπιού αναπαραγωγής, εμφανίζονται στο snackbar του YouTube αντί για παράθυρο διαλόγου</string>
@@ -2451,4 +2445,8 @@ AVC (H.264)
   <string name="morphe_export_transcript_saved">Η μεταγραφή αποθηκεύτηκε</string>
   <string name="morphe_export_transcript_error">Δεν ήταν δυνατή η αποθήκευση της μεταγραφής</string>
   <string name="morphe_captions_about_community_ass_summary">Οι κοινοτικές τροχιές ASS/SSA χρησιμοποιούν τη libass για τους δημιουργημένους στυλ και animations. Η διάταξή τους ακολουθεί το σενάριο αντί για τους κανονικούς ελέγχους εμφάνισης. Οι ελλείπουσες γραμματοσειρές ενδέχεται να αλλάξουν το αποτέλεσμα. Εάν οι εγγενείς βιβλιοθήκες δεν μπορούν να φορτωθούν, όπως σε ορισμένες εγκαταστάσεις με root, αυτές οι τροχιές δεν εμφανίζονται.</string>
+  <!-- misc.assistant.settingsAssistantPatch -->
+  <string name="morphe_youtube_builtin_appearance_title">Εμφάνιση</string>
+  <string name="morphe_youtube_builtin_app_language_title">Γλώσσα εφαρμογής</string>
+  <string name="morphe_youtube_builtin_notifications_title">Ειδοποιήσεις</string>
 </resources>

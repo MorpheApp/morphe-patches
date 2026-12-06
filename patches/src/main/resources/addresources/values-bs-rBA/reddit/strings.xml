@@ -16,6 +16,10 @@
         <string name="summary_key">"First 'item' text
 Second \"item\" text"</string>
 
+    Optional <setting key>_ai_hint strings are only read by the AI settings search and are never
+    shown in the app. Use them to describe what a setting does, or the problem it fixes, in
+    everyday words that are not already in the title or summary.
+
 -->
 <resources>
   <!-- ad.hideAdsPatch -->
@@ -58,6 +62,10 @@ Second \"item\" text"</string>
   <string name="morphe_feed_auto_scroll_speed_entry_very_fast">Vrlo brzo</string>
   <string name="morphe_feed_auto_scroll_start">Pokreni automatsko skrolovanje</string>
   <string name="morphe_feed_auto_scroll_stop">Zaustavi automatsko skrolovanje</string>
+  <!-- layout.snapscroll.snapFeedScrollPatch -->
+  <string name="morphe_snap_feed_scroll_title">Snap skrolovanje feeda</string>
+  <string name="morphe_snap_feed_scroll_summary_on">Svaki brzi pomak klizi do vrha sljedeće ili prethodne objave. Spori pomaci skroluju kao obično</string>
+  <string name="morphe_snap_feed_scroll_summary_off">Brzi pomaci slobodno skroluju feed</string>
   <!-- layout.avatars.highQualityAvatarsPatch -->
   <string name="morphe_high_quality_avatars_title">Avatari visokog kvaliteta</string>
   <string name="morphe_high_quality_avatars_summary">Prikazuje korisničke avatare u punoj rezoluciji</string>
@@ -165,6 +173,8 @@ Second \"item\" text"</string>
   <string name="morphe_glass_navigation_bar_color_entry_auto">Automatski</string>
   <string name="morphe_glass_navigation_bar_color_entry_light">Svijetlo</string>
   <string name="morphe_glass_navigation_bar_color_entry_dark">Tamno</string>
+  <string name="morphe_glass_navigation_bar_grain_title">Zrnatost</string>
+  <string name="morphe_glass_navigation_bar_grain_summary">Fina zrnatost preko stakla, poput matiranog akrila. Također skriva trake boja pri jakom zamućenju</string>
   <string name="morphe_glass_navigation_bar_height_title">Visina</string>
   <string name="morphe_glass_navigation_bar_height_summary">Visina trake na telefonima</string>
   <string name="morphe_glass_navigation_bar_label_beside_icon_title">Oznaka pored ikone</string>
@@ -184,6 +194,10 @@ Second \"item\" text"</string>
   <string name="morphe_glass_navigation_bar_preset_entry_material">Material 3</string>
   <string name="morphe_glass_navigation_bar_preset_entry_one_ui">One UI</string>
   <string name="morphe_glass_navigation_bar_preset_entry_color_os">ColorOS</string>
+  <string name="morphe_glass_navigation_bar_readability_title">Čitljivost</string>
+  <string name="morphe_glass_navigation_bar_readability_summary">Posvjetljuje stranicu iza svijetlog matiranog stakla i potamnjuje je iza tamnog stakla, kako bi ikone i oznake ostale jasne</string>
+  <string name="morphe_glass_navigation_bar_refraction_title">Refrakcija</string>
+  <string name="morphe_glass_navigation_bar_refraction_summary">Matirano staklo savija stranicu iza svojih ivica poput leće</string>
   <string name="morphe_glass_navigation_bar_round_ends_title">Zaobljeni krajevi</string>
   <string name="morphe_glass_navigation_bar_round_ends_summary_on">Krajevi su potpuno zaobljeni</string>
   <string name="morphe_glass_navigation_bar_round_ends_summary_off">Krajevi imaju zaobljene uglove</string>
@@ -191,9 +205,14 @@ Second \"item\" text"</string>
   <string name="morphe_glass_navigation_bar_search_button_summary_on">Pretraga je okruglo dugme pored navigacijske trake ili ispod bočne trake na tabletima. Da biste je stavili unutar trake, dodajte Pretragu u Uredi navigacijsku traku</string>
   <string name="morphe_glass_navigation_bar_search_button_summary_off">Pretraga se nalazi na vrhu Početne</string>
   <string name="morphe_glass_navigation_bar_search_button_label">Pretraga</string>
+  <string name="morphe_glass_navigation_bar_shine_title">Sjaj</string>
+  <string name="morphe_glass_navigation_bar_shine_summary">Svjetlost hvata ivicu stakla, jača je u uglovima, sa blagim sjajem duž vrha</string>
   <string name="morphe_glass_navigation_bar_show_labels_title">Prikaži oznake</string>
   <string name="morphe_glass_navigation_bar_show_labels_summary_on">Dugmad prikazuju svoje oznake</string>
   <string name="morphe_glass_navigation_bar_show_labels_summary_off">Dugmad prikazuju samo ikone</string>
+  <string name="morphe_glass_navigation_bar_sliding_selection_title">Klizni odabir</string>
+  <string name="morphe_glass_navigation_bar_sliding_selection_summary_on">Istaknuti dio klizi do odabrane dugme</string>
+  <string name="morphe_glass_navigation_bar_sliding_selection_summary_off">Istaknuti dio se pomjera na odabranu dugme bez klizanja</string>
   <string name="morphe_glass_navigation_bar_strength_title">Kontrast</string>
   <string name="morphe_glass_navigation_bar_strength_entry_clear">Jasno</string>
   <string name="morphe_glass_navigation_bar_strength_entry_balanced">Uravnoteženo</string>
@@ -280,6 +299,8 @@ Second \"item\" text"</string>
   <string name="morphe_navigation_bar_shortcut_morphe_editor">Morphe postavke</string>
   <string name="morphe_navigation_bar_shortcut_popular">Popularno</string>
   <string name="morphe_navigation_bar_shortcut_popular_editor">r/popular</string>
+  <string name="morphe_navigation_bar_shortcut_saved">Sačuvano</string>
+  <string name="morphe_navigation_bar_shortcut_saved_editor">Sačuvane objave</string>
   <string name="morphe_navigation_bar_shortcut_settings">Postavke</string>
   <string name="morphe_navigation_bar_shortcut_settings_editor">Reddit postavke</string>
   <string name="morphe_navigation_bar_tab_answers">Odgovori</string>
@@ -294,7 +315,7 @@ Second \"item\" text"</string>
   <string name="morphe_navigation_bar_tabs_title">Uredi navigacijsku traku</string>
   <string name="morphe_navigation_bar_tabs_dialog_summary_profile">Povucite za promjenu redoslijeda. Početna se ne može ukloniti. Uklanjanjem stavke Vi, ona će biti prikazana kao ikona u gornjoj traci. Promjene će stupiti na snagu nakon ponovnog pokretanja Reddita.</string>
   <string name="morphe_navigation_bar_tabs_dialog_summary">Povucite za promjenu redoslijeda. Početna i Vi se ne mogu ukloniti. Promjene će stupiti na snagu nakon ponovnog pokretanja Reddita.</string>
-  <string name="morphe_navigation_bar_tabs_full">Traka može primiti %d dugmadi. Uklonite jedno da biste dodali drugo.</string>
+  <string name="morphe_navigation_bar_tabs_full">Trakom može stati do %s dugmadi. Uklonite jedno da biste dodali drugo.</string>
   <string name="morphe_navigation_bar_tabs_removed">Uklonjeno</string>
   <string name="morphe_subreddit_create_button_title">Dugme za kreiranje u zajednicama</string>
   <string name="morphe_subreddit_create_button_summary">Prikazuje dugme Kreiraj objavu u zajednicama kada je Kreiraj uklonjeno iz navigacijske trake</string>
@@ -416,6 +437,8 @@ Second \"item\" text"</string>
   <!-- layout.statusbar.seeThroughStatusBarPatch -->
   <string name="morphe_see_through_status_bar_title">Prozirna traka statusa</string>
   <string name="morphe_see_through_status_bar_summary">Početni feed se pomjera prema gore ispod trake statusa i utapa se u nju. Samo za izgled telefona</string>
+  <string name="morphe_see_through_status_bar_fade_title">Zatamnjenje trake statusa</string>
+  <string name="morphe_see_through_status_bar_fade_summary">Zatamnjuje vrh feed-a ispod trake statusa kako bi sat i ikone ostali čitljivi. Isključite za potpuno prozirnu traku statusa</string>
   <!-- layout.subredditdialog.removeSubRedditDialogPatch -->
   <string name="morphe_remove_mature_post_dialog_title">Dijalog za uklanjanje upozorenja za sadržaj za odrasle</string>
   <string name="morphe_remove_mature_post_dialog_summary">Automatski prihvata upozorenje za sadržaj za odrasle pri otvaranju objave 18+. Zahtijeva da sadržaj za odrasle bude omogućen u Reddit postavkama</string>
@@ -638,4 +661,5 @@ Da biste koristili stariju verziju, morate &lt;b&gt;deinstalirati&lt;/b&gt; Redd
   <string name="morphe_share_post_content_preparing">Priprema za dijeljenje…</string>
   <!-- Shared Reddit strings -->
   <string name="morphe_filters_saved">Osvježite feed da primijenite izmjene</string>
+  <!-- misc.assistant.settingsAssistantPatch -->
 </resources>

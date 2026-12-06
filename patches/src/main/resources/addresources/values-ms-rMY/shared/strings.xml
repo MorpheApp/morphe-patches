@@ -16,6 +16,10 @@
         <string name="summary_key">"First 'item' text
 Second \"item\" text"</string>
 
+    Optional <setting key>_ai_hint strings are only read by the AI settings search and are never
+    shown in the app. Use them to describe what a setting does, or the problem it fixes, in
+    everyday words that are not already in the title or summary.
+
 -->
 <resources>
   <!-- misc.settings.settingsResourcePatch -->
@@ -37,6 +41,7 @@ Second \"item\" text"</string>
   <string name="morphe_settings_search_no_results_title">Tiada keputusan ditemui untuk \'%s\'</string>
   <string name="morphe_settings_search_no_results_summary">Cuba kata kunci lain</string>
   <string name="morphe_settings_search_recent_searches">Carian terbaru</string>
+  <string name="morphe_settings_search_more_results">Lebih banyak keputusan</string>
   <string name="morphe_settings_search_remove_message">Alih keluar daripada sejarah carian?</string>
   <string name="morphe_settings_search_remove">Alih keluar daripada sejarah carian</string>
   <string name="morphe_settings_search_clear_history">Kosongkan sejarah carian</string>
@@ -80,6 +85,13 @@ Untuk menterjemah bahasa baharu atau menambah baik terjemahan sedia ada, layari 
   <string name="morphe_settings_export_file">Export ke fail</string>
   <string name="morphe_settings_export_file_success">Tetapan telah dieksport dengan jayanya</string>
   <string name="morphe_settings_export_file_failed">Gagal untuk membawa keluar tetapan</string>
+  <string name="morphe_settings_copy_too_large_title">Tetapan terlalu besar untuk disalin</string>
+  <string name="morphe_settings_copy_too_large_message">"Tetapan anda terlalu besar untuk disalin oleh sesetengah papan kekunci, dan sebahagian tetapan mungkin akan hilang.
+
+Eksport tetapan ke fail untuk menyimpan semuanya, atau salin tanpa tetapan yang terbesar."</string>
+  <string name="morphe_settings_copy_without_large">Salin tanpa yang terbesar</string>
+  <!-- %s is a comma separated list of the setting keys that were not copied -->
+  <string name="morphe_settings_copy_without_large_success">Tetapan disalin, tidak termasuk: %s</string>
   <!-- Names which part of Morphe the About dialog is about, under the name "Morphe". The Morphe app says "Manager" in the same place -->
   <string name="morphe_settings_about_component">Tampalan</string>
   <string name="morphe_settings_about_version">Versi</string>
@@ -284,4 +296,6 @@ Jika anda mahukan pengalaman yang paling bebas masalah, sila &lt;b&gt;nyahpasang
   <string name="morphe_settings_delete">Padam</string>
   <string name="morphe_settings_remove">Keluarkan</string>
   <string name="morphe_settings_update">Kemas kini</string>
+  <!-- Settings assistant -->
+  <string name="morphe_settings_assistant_model_download_confirm">Muat turun</string>
 </resources>

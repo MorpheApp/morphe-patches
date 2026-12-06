@@ -16,6 +16,10 @@
         <string name="summary_key">"First 'item' text
 Second \"item\" text"</string>
 
+    Optional <setting key>_ai_hint strings are only read by the AI settings search and are never
+    shown in the app. Use them to describe what a setting does, or the problem it fixes, in
+    everyday words that are not already in the title or summary.
+
 -->
 <resources>
   <!-- ad.hideAdsPatch -->
@@ -58,6 +62,10 @@ Second \"item\" text"</string>
   <string name="morphe_feed_auto_scroll_speed_entry_very_fast">Erittäin nopea</string>
   <string name="morphe_feed_auto_scroll_start">Käynnistä automaattinen vieritys</string>
   <string name="morphe_feed_auto_scroll_stop">Lopeta automaattinen vieritys</string>
+  <!-- layout.snapscroll.snapFeedScrollPatch -->
+  <string name="morphe_snap_feed_scroll_title">Syötteen snap-vieritys</string>
+  <string name="morphe_snap_feed_scroll_summary_on">Jokainen pyyhkäisy liukuu seuraavan tai edellisen julkaisun yläreunaan. Hitaat vedot vierittävät normaalisti</string>
+  <string name="morphe_snap_feed_scroll_summary_off">Pyyhkäisyt vierittävät syötettä vapaasti</string>
   <!-- layout.avatars.highQualityAvatarsPatch -->
   <string name="morphe_high_quality_avatars_title">Korkealaatuiset avatarit</string>
   <string name="morphe_high_quality_avatars_summary">Näyttää käyttäjien avatarit täydellä resoluutiolla</string>
@@ -165,6 +173,8 @@ Second \"item\" text"</string>
   <string name="morphe_glass_navigation_bar_color_entry_auto">Automaattinen</string>
   <string name="morphe_glass_navigation_bar_color_entry_light">Vaalea</string>
   <string name="morphe_glass_navigation_bar_color_entry_dark">Tumma</string>
+  <string name="morphe_glass_navigation_bar_grain_title">Rakeisuus</string>
+  <string name="morphe_glass_navigation_bar_grain_summary">Hienojakoinen rakeisuus lasin päällä, kuten huurretussa akryylissä. Piilottaa myös värijuovaisuuden voimakkaassa sumennuksessa</string>
   <string name="morphe_glass_navigation_bar_height_title">Korkeus</string>
   <string name="morphe_glass_navigation_bar_height_summary">Palkin korkeus puhelimissa</string>
   <string name="morphe_glass_navigation_bar_label_beside_icon_title">Teksti kuvakkeen vieressä</string>
@@ -184,6 +194,10 @@ Second \"item\" text"</string>
   <string name="morphe_glass_navigation_bar_preset_entry_material">Material 3</string>
   <string name="morphe_glass_navigation_bar_preset_entry_one_ui">One UI</string>
   <string name="morphe_glass_navigation_bar_preset_entry_color_os">ColorOS</string>
+  <string name="morphe_glass_navigation_bar_readability_title">Luettavuus</string>
+  <string name="morphe_glass_navigation_bar_readability_summary">Vaalentaa sivua vaalean huurrelasin takana ja tummentaa sitä tumman lasin takana, jotta kuvakkeet ja tekstit pysyvät selkeinä</string>
+  <string name="morphe_glass_navigation_bar_refraction_title">Taittuminen</string>
+  <string name="morphe_glass_navigation_bar_refraction_summary">Huurteinen lasi taittaa takana olevaa sivua reunojensa kohdalta kuin linssi</string>
   <string name="morphe_glass_navigation_bar_round_ends_title">Pyöreät päät</string>
   <string name="morphe_glass_navigation_bar_round_ends_summary_on">Päät ovat täysin pyöreät</string>
   <string name="morphe_glass_navigation_bar_round_ends_summary_off">Päissä on pyöristetyt kulmat</string>
@@ -191,9 +205,14 @@ Second \"item\" text"</string>
   <string name="morphe_glass_navigation_bar_search_button_summary_on">Haku on pyöreä painike navigointipalkin vieressä tai tableteilla sivupalkin alapuolella. Siirtääksesi sen palkin sisälle, lisää Haku kohdasta Muokkaa navigointipalkkia</string>
   <string name="morphe_glass_navigation_bar_search_button_summary_off">Haku sijaitsee Etusivun yläosassa</string>
   <string name="morphe_glass_navigation_bar_search_button_label">Haku</string>
+  <string name="morphe_glass_navigation_bar_shine_title">Kiilto</string>
+  <string name="morphe_glass_navigation_bar_shine_summary">Valo osuu lasin reunaan, on kirkkaampaa kulmissa ja hehkuu pehmeästi yläreunassa</string>
   <string name="morphe_glass_navigation_bar_show_labels_title">Näytä selitteet</string>
   <string name="morphe_glass_navigation_bar_show_labels_summary_on">Painikkeet näyttävät selitteensä</string>
   <string name="morphe_glass_navigation_bar_show_labels_summary_off">Painikkeet näyttävät vain kuvakkeet</string>
+  <string name="morphe_glass_navigation_bar_sliding_selection_title">Liukuva valinta</string>
+  <string name="morphe_glass_navigation_bar_sliding_selection_summary_on">Korostus liukuu valittuun painikkeeseen</string>
+  <string name="morphe_glass_navigation_bar_sliding_selection_summary_off">Korostus siirtyy valittuun painikkeeseen liukumatta</string>
   <string name="morphe_glass_navigation_bar_strength_title">Kontrasti</string>
   <string name="morphe_glass_navigation_bar_strength_entry_clear">Tyhjennä</string>
   <string name="morphe_glass_navigation_bar_strength_entry_balanced">Tasapainoinen</string>
@@ -280,6 +299,8 @@ Second \"item\" text"</string>
   <string name="morphe_navigation_bar_shortcut_morphe_editor">Morphe-asetukset</string>
   <string name="morphe_navigation_bar_shortcut_popular">Suositut</string>
   <string name="morphe_navigation_bar_shortcut_popular_editor">r/popular</string>
+  <string name="morphe_navigation_bar_shortcut_saved">Tallennettu</string>
+  <string name="morphe_navigation_bar_shortcut_saved_editor">Tallennetut julkaisut</string>
   <string name="morphe_navigation_bar_shortcut_settings">Asetukset</string>
   <string name="morphe_navigation_bar_shortcut_settings_editor">Reddit-asetukset</string>
   <string name="morphe_navigation_bar_tab_answers">Vastaukset</string>
@@ -294,7 +315,7 @@ Second \"item\" text"</string>
   <string name="morphe_navigation_bar_tabs_title">Muokkaa navigointipalkkia</string>
   <string name="morphe_navigation_bar_tabs_dialog_summary_profile">Vedä järjestääksesi. Etusivua ei voi poistaa. Sinun poistaminen näyttää sen kuvakkeena yläpalkissa. Muutokset tulevat voimaan Redditin uudelleenkäynnistyksen jälkeen.</string>
   <string name="morphe_navigation_bar_tabs_dialog_summary">Vedä järjestääksesi. Etusivua ja Sinua ei voi poistaa. Muutokset tulevat voimaan Redditin uudelleenkäynnistyksen jälkeen.</string>
-  <string name="morphe_navigation_bar_tabs_full">Palkki vetää enintään %d painiketta. Poista yksi lisätäksesi uuden.</string>
+  <string name="morphe_navigation_bar_tabs_full">Palkki vetää enintään %s painiketta. Poista yksi lisätäksesi toisen.</string>
   <string name="morphe_navigation_bar_tabs_removed">Poistettu</string>
   <string name="morphe_subreddit_create_button_title">Luo-painike yhteisöissä</string>
   <string name="morphe_subreddit_create_button_summary">Näyttää Luo-painikkeen yhteisöissä, kun Luo on poistettu navigointipalkista</string>
@@ -416,6 +437,8 @@ Second \"item\" text"</string>
   <!-- layout.statusbar.seeThroughStatusBarPatch -->
   <string name="morphe_see_through_status_bar_title">Läpinäkyvä tilapalkki</string>
   <string name="morphe_see_through_status_bar_summary">Koti-syöte vierittyy tilapalkin alle ja häipyy siihen. Vain puhelimen asetteluissa</string>
+  <string name="morphe_see_through_status_bar_fade_title">Tilapalkin häivytys</string>
+  <string name="morphe_see_through_status_bar_fade_summary">Varjostaa syötteen yläreunaa tilapalkin alla, jotta kello ja kuvakkeet pysyvät luettavina. Kytke pois päältä saadaksesi täysin läpinäkyvän tilapalkin</string>
   <!-- layout.subredditdialog.removeSubRedditDialogPatch -->
   <string name="morphe_remove_mature_post_dialog_title">Poista aikuisille suunnattu sisältö -valintaikkuna</string>
   <string name="morphe_remove_mature_post_dialog_summary">Hyväksyy automaattisesti aikuisille suunnatun sisällön varoituksen 18+ -postauksen avaamisessa. Edellyttää, että aikuisille suunnattu sisältö on sallittu Redditin asetuksissa</string>
@@ -638,4 +661,6 @@ Käyttääksesi vanhempaa versiota, sinun on &lt;b&gt;poistettava&lt;/b&gt; Redd
   <string name="morphe_share_post_content_preparing">Valmistellaan jakoa…</string>
   <!-- Shared Reddit strings -->
   <string name="morphe_filters_saved">Päivitä syöte, jotta muutokset tulevat voimaan</string>
+  <!-- misc.assistant.settingsAssistantPatch -->
+  <string name="morphe_reddit_builtin_notifications_title">Ilmoitukset</string>
 </resources>

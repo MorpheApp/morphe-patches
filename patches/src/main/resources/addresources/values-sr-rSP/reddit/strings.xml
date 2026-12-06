@@ -16,6 +16,10 @@
         <string name="summary_key">"First 'item' text
 Second \"item\" text"</string>
 
+    Optional <setting key>_ai_hint strings are only read by the AI settings search and are never
+    shown in the app. Use them to describe what a setting does, or the problem it fixes, in
+    everyday words that are not already in the title or summary.
+
 -->
 <resources>
   <!-- ad.hideAdsPatch -->
@@ -58,6 +62,10 @@ Second \"item\" text"</string>
   <string name="morphe_feed_auto_scroll_speed_entry_very_fast">Веома брзо</string>
   <string name="morphe_feed_auto_scroll_start">Покрени аутоматско скроловање</string>
   <string name="morphe_feed_auto_scroll_stop">Заустави аутоматско скроловање</string>
+  <!-- layout.snapscroll.snapFeedScrollPatch -->
+  <string name="morphe_snap_feed_scroll_title">Snap скроловање фида</string>
+  <string name="morphe_snap_feed_scroll_summary_on">Сваки брзи покрет клиза до врха следеће или претходне објаве. Спори покрети скролују као и обично</string>
+  <string name="morphe_snap_feed_scroll_summary_off">Брзи покрети слободно скролују фид</string>
   <!-- layout.avatars.highQualityAvatarsPatch -->
   <string name="morphe_high_quality_avatars_title">Аватари високог квалитета</string>
   <string name="morphe_high_quality_avatars_summary">Приказује аватаре корисника у пуној резолуцији</string>
@@ -165,6 +173,8 @@ Second \"item\" text"</string>
   <string name="morphe_glass_navigation_bar_color_entry_auto">Аутоматски</string>
   <string name="morphe_glass_navigation_bar_color_entry_light">Светла</string>
   <string name="morphe_glass_navigation_bar_color_entry_dark">Тамна</string>
+  <string name="morphe_glass_navigation_bar_grain_title">Зрно</string>
+  <string name="morphe_glass_navigation_bar_grain_summary">Фина зрна преко стакла, као код матираног акрила. Такође прикрива разлике у бојама код јаког замућења</string>
   <string name="morphe_glass_navigation_bar_height_title">Висина</string>
   <string name="morphe_glass_navigation_bar_height_summary">Висина траке на телефонима</string>
   <string name="morphe_glass_navigation_bar_label_beside_icon_title">Ознака поред иконице</string>
@@ -184,6 +194,10 @@ Second \"item\" text"</string>
   <string name="morphe_glass_navigation_bar_preset_entry_material">Material 3</string>
   <string name="morphe_glass_navigation_bar_preset_entry_one_ui">One UI</string>
   <string name="morphe_glass_navigation_bar_preset_entry_color_os">ColorOS</string>
+  <string name="morphe_glass_navigation_bar_readability_title">Читкивост</string>
+  <string name="morphe_glass_navigation_bar_readability_summary">Светли страницу иза светлог матираног стакла и затамњује је иза тамног стакла, како би иконице и ознаке остале јасне</string>
+  <string name="morphe_glass_navigation_bar_refraction_title">Рефракција</string>
+  <string name="morphe_glass_navigation_bar_refraction_summary">Матно стакло искривљује страницу иза својих ивица као сочиво</string>
   <string name="morphe_glass_navigation_bar_round_ends_title">Заобљени крајеви</string>
   <string name="morphe_glass_navigation_bar_round_ends_summary_on">Крајеви су потпуно заобљени</string>
   <string name="morphe_glass_navigation_bar_round_ends_summary_off">Крајеви имају заобљене углове</string>
@@ -191,9 +205,14 @@ Second \"item\" text"</string>
   <string name="morphe_glass_navigation_bar_search_button_summary_on">Претрага је кружно дугме поред навигационе траке или испод бочне траке на таблетима. Да бисте га ставили унутар траке, додајте Претрагу у Измени навигациону траку</string>
   <string name="morphe_glass_navigation_bar_search_button_summary_off">Претрага се налази на врху Почетне</string>
   <string name="morphe_glass_navigation_bar_search_button_label">Претрага</string>
+  <string name="morphe_glass_navigation_bar_shine_title">Сјај</string>
+  <string name="morphe_glass_navigation_bar_shine_summary">Светлост која допире до ивице стакла, јача на угловима, са благим сјајем дуж врха</string>
   <string name="morphe_glass_navigation_bar_show_labels_title">Прикажи ознаке</string>
   <string name="morphe_glass_navigation_bar_show_labels_summary_on">Дугмад приказују своје ознаке</string>
   <string name="morphe_glass_navigation_bar_show_labels_summary_off">Дугмад приказују само иконе</string>
+  <string name="morphe_glass_navigation_bar_sliding_selection_title">Клизајући избор</string>
+  <string name="morphe_glass_navigation_bar_sliding_selection_summary_on">Истакнути део клизаје до изабраног дугмета</string>
+  <string name="morphe_glass_navigation_bar_sliding_selection_summary_off">Истакнути део се помера на изабрано дугме без клизања</string>
   <string name="morphe_glass_navigation_bar_strength_title">Контраст</string>
   <string name="morphe_glass_navigation_bar_strength_entry_clear">Јасно</string>
   <string name="morphe_glass_navigation_bar_strength_entry_balanced">Уравнотежено</string>
@@ -280,6 +299,8 @@ Second \"item\" text"</string>
   <string name="morphe_navigation_bar_shortcut_morphe_editor">Morphe подешавања</string>
   <string name="morphe_navigation_bar_shortcut_popular">Популарно</string>
   <string name="morphe_navigation_bar_shortcut_popular_editor">r/popular</string>
+  <string name="morphe_navigation_bar_shortcut_saved">Сачувано</string>
+  <string name="morphe_navigation_bar_shortcut_saved_editor">Сачуване објаве</string>
   <string name="morphe_navigation_bar_shortcut_settings">Подешавања</string>
   <string name="morphe_navigation_bar_shortcut_settings_editor">Reddit подешавања</string>
   <string name="morphe_navigation_bar_tab_answers">Одговори</string>
@@ -294,7 +315,7 @@ Second \"item\" text"</string>
   <string name="morphe_navigation_bar_tabs_title">Измени траку за навигацију</string>
   <string name="morphe_navigation_bar_tabs_dialog_summary_profile">Превуци за промену редоследа. Почетна не може бити уклоњена. Уклањањем опције Ви, она ће се приказивати као икона у горњој траци. Измене се примењују након поновног покретања Reddit-а.</string>
   <string name="morphe_navigation_bar_tabs_dialog_summary">Превуци за промену редоследа. Почетна и Ви не могу бити уклоњени. Измене се примењују након поновног покретања Reddit-а.</string>
-  <string name="morphe_navigation_bar_tabs_full">Трака прима до %d дугмади. Уклоните једно да бисте додали друго.</string>
+  <string name="morphe_navigation_bar_tabs_full">Трака прима до %s дугмади. Уклоните једно да бисте додали друго.</string>
   <string name="morphe_navigation_bar_tabs_removed">Уклоњено</string>
   <string name="morphe_subreddit_create_button_title">Дугме „Направи” у заједницама</string>
   <string name="morphe_subreddit_create_button_summary">Приказује дугме за креирање објаве у заједницама када се \"Креирај\" уклони из навигационе траке</string>
@@ -416,6 +437,8 @@ Second \"item\" text"</string>
   <!-- layout.statusbar.seeThroughStatusBarPatch -->
   <string name="morphe_see_through_status_bar_title">Прозирна статусна трака</string>
   <string name="morphe_see_through_status_bar_summary">Почетни фид се скролује нагоре испод статусне траке и постаје невидљив у њој. Само за изглед телефона</string>
+  <string name="morphe_see_through_status_bar_fade_title">Затамњење статусне траке</string>
+  <string name="morphe_see_through_status_bar_fade_summary">Затамњује врх фида испод статусне траке како би сат и иконе остали читљиви. Искључите за потпуно прозирну статусну траку</string>
   <!-- layout.subredditdialog.removeSubRedditDialogPatch -->
   <string name="morphe_remove_mature_post_dialog_title">Дијалог за уклањање објава за одрасле</string>
   <string name="morphe_remove_mature_post_dialog_summary">Аутоматски прихвата упозорење о садржају за одрасле при отварању објаве 18+. Захтева да садржај за одрасле буде омогућен у Reddit подешавањима</string>
@@ -638,4 +661,6 @@ Second \"item\" text"</string>
   <string name="morphe_share_post_content_preparing">Припрема се за делење…</string>
   <!-- Shared Reddit strings -->
   <string name="morphe_filters_saved">Освежите фид да бисте применили измене</string>
+  <!-- misc.assistant.settingsAssistantPatch -->
+  <string name="morphe_reddit_builtin_notifications_title">Обавештења</string>
 </resources>

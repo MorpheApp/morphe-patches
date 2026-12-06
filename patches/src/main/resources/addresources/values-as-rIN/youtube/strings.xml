@@ -16,6 +16,10 @@
         <string name="summary_key">"First 'item' text
 Second \"item\" text"</string>
 
+    Optional <setting key>_ai_hint strings are only read by the AI settings search and are never
+    shown in the app. Use them to describe what a setting does, or the problem it fixes, in
+    everyday words that are not already in the title or summary.
+
 -->
 <resources>
   <!-- ad.hideAdsPatch -->
@@ -684,7 +688,8 @@ Second \"item\" text"</string>
   <string name="morphe_community_captions_title">কমিউনিটি কেপচন সক্ৰিয় কৰক</string>
   <string name="morphe_community_captions_summary">ৰাজহুৱা সাবটাইটেল বিচাৰিবলৈ বৰ্তমানৰ YouTube ভিডিঅ\' ID টো NekoCap লৈ পঠিয়াওক। আপুনি এটা ট্ৰেক বাচনি কৰিলেহে সাবটাইটেলৰ বিষয়বস্তু সংগ্ৰহ কৰা হয়।</string>
   <string name="morphe_community_captions_provider">NekoCap</string>
-  <string name="morphe_community_captions_track">%1$s · %2$s\n%3$s · %4$d টা লাইক</string>
+  <string name="morphe_community_captions_track">"%1$s · %2$s
+%3$s · %4$s লাইক"</string>
   <string name="morphe_community_captions_unknown_author">অচিন অনুবাদক</string>
   <string name="morphe_community_captions_verified">যাচাই কৰা হৈছে</string>
   <string name="morphe_community_captions_unverified">যাচাই কৰা হোৱা নাই</string>
@@ -864,31 +869,18 @@ Discovery-এ কেৱল ভিডিঅ' ID পঠিয়ায়, YouTube
   <string name="morphe_caption_language_order_empty">YouTube-এ ভাষা নিৰ্বাচন কৰে</string>
   <string name="morphe_caption_favorites_title">পচন্দ কৰা ভাষাসমূহ</string>
   <string name="morphe_caption_favorites_empty">কোনো পছন্দ কৰা ভাষা নাই</string>
-  <string name="morphe_caption_language_add">ভাষা যোগ কৰক</string>
-  <string name="morphe_caption_language_up">ওপৰলৈ সৰক</string>
-  <string name="morphe_caption_language_down">তললৈ সৰক</string>
-  <string name="morphe_caption_language_remove">আঁতৰাওক</string>
   <string name="morphe_caption_language_separator">", "</string>
   <string name="morphe_caption_translation_menu_title">স্বয়ংক্ৰিয় অনুবাদ মেনু</string>
   <string name="morphe_caption_translation_menu_summary">পচন্দ কৰা, শেহতীয়া ভাষা আৰু অতিৰিক্ত ভাষাসমূহ</string>
-  <string name="morphe_caption_translation_menu_options">মেনু বিকল্পসমূহ</string>
   <string name="morphe_caption_translation_menu_recent">শেহতীয়া ভাষাসমূহ দেখুওক</string>
   <string name="morphe_caption_translation_menu_additional">অধিক ভাষা দেখুৱাওক</string>
-  <string name="morphe_caption_favorites_add">পচন্দৰ তালিকাত যোগ কৰক</string>
   <string name="morphe_caption_language_search">ভাষাৰ সন্ধান কৰক</string>
   <string name="morphe_caption_language_app">এপৰ ভাষা</string>
   <string name="morphe_caption_language_selected">নিৰ্বাচিত ভাষাসমূহ</string>
   <string name="morphe_caption_language_no_matches">কোনো মিল থকা ভাষা নাই</string>
-  <string name="morphe_caption_language_drag">%s ৰ ক্ৰম সলনি কৰিবলৈ টানি লওক</string>
-  <string name="morphe_caption_language_action">%1$s: %2$s</string>
   <string name="morphe_caption_language_priority_hint">আপোনাৰ প্ৰথম উপলব্ধ ভাষাটো ব্যৱহাৰ কৰা হৈছে।</string>
   <string name="morphe_caption_language_available">উপলব্ধ ভাষাসমূহ</string>
-  <string name="morphe_caption_language_limit">%d টা ভাষা পৰ্যন্ত। আন এটা যোগ কৰিবলৈ এটা আঁতৰাওক।</string>
-  <string name="morphe_caption_language_modes">ভাষাৰ মোডসমূহ</string>
-  <string name="morphe_caption_language_priority_row">অগ্ৰাধিকাৰ %1$d, %2$s</string>
-  <string name="morphe_caption_language_unsaved_title">সংৰক্ষণ নকৰা পৰিৱৰ্তনসমূহ</string>
-  <string name="morphe_caption_language_unsaved_message">আপোনাৰ ভাষাৰ পছন্দসমূহ সংৰক্ষণ নকৰাকৈ উভতি যাব নেকি?</string>
-  <string name="morphe_caption_language_discard">পৰিৱৰ্তনসমূহ বৰ্জন কৰক</string>
+  <string name="morphe_caption_language_limit">%s লৈ ভাষা। আন এটা যোগ কৰিবলৈ এটা আঁতৰাওক।</string>
   <string name="morphe_caption_menu_favorites_summary">পচন্দ কৰা: %s</string>
   <string name="morphe_caption_menu_recent_enabled">সাম্প্রতিক ভাষাসমূহ সক্ৰিয়</string>
   <string name="morphe_caption_menu_additional_enabled">অধিক ভাষাসমূহ সক্ৰিয়</string>
@@ -901,7 +893,6 @@ Discovery-এ কেৱল ভিডিঅ' ID পঠিয়ায়, YouTube
   <string name="morphe_secondary_caption_language_summary">এটা ভাষা বাছাৰ পিছত, প্লেয়াৰৰ Captions মেনুত Bilingual captions অন কৰক। আপলোড কৰা ট্ৰেকবোৰে সিহঁতৰ টাইমিং আৰু ষ্টাইল বজাই ৰাখে। যদি কোনো বাহ্যিক সেৱাই কেপচন অনুবাদ কৰে, তেন্তে এপটোৱে সেই সেৱালৈ কেপচনৰ পাঠ পঠিয়াই দিয়ে।</string>
   <string name="morphe_stable_caption_blocks_title">ষ্টেবল কেপচন ব্লক</string>
   <string name="morphe_stable_caption_blocks_summary">স্বয়ংক্ৰিয় কেপচনসমূহ সম্পূৰ্ণ ব্লক হিচাপে দেখুৱাওক</string>
-  <string name="morphe_caption_secondary_picker_hint">দ্বিতীয় সাবটাইটল ভাষা বাছক। প্লেবেকৰ সময়ত, প্লেয়াৰৰ Captions মেনু খোলক আৰু Bilingual captions অন কৰক।</string>
   <string name="morphe_caption_secondary_status_preparing">দ্বিতীয় কেপচন প্ৰস্তুত কৰা হৈছে…</string>
   <string name="morphe_caption_secondary_status_unavailable">দ্বিতীয় কেপচন উপলব্ধ নহয়</string>
   <string name="morphe_caption_secondary_status_retry">দ্বিতীয় কেপচনৰ অনুবাদ সাময়িকভাৱে উপলব্ধ নহয়</string>
@@ -1096,6 +1087,8 @@ Discovery-এ কেৱল ভিডিঅ' ID পঠিয়ায়, YouTube
   <string name="morphe_enhanced_ambient_mode_smoothing_summary">পোহৰটোৱে ভিডিঅ’ৰ সৈতে খাপ খাই চলিবলৈ কিমান সময় লয়। ০ ৰ সৈতে ই ভিডিঅ’টোৰ সৈতে খুব কাছৰ পৰা খাপ খাই চলে</string>
   <string name="morphe_enhanced_ambient_mode_strength_title">পোহৰৰ শক্তি</string>
   <string name="morphe_enhanced_ambient_mode_strength_summary">ঘড়ীৰ পৃষ্ঠা আৰু ক’লা বৰ্গুলাত পোহৰ কিমান শক্তিশালী হ’ব</string>
+  <string name="morphe_shorts_ambient_mode_title">Shorts Embient mode</string>
+  <string name="morphe_shorts_ambient_mode_summary">ভিডিঅ\'ৰ ৰংৰ সৈতে এটা কোমল উজ্জ্বলতাৰে Shorts ৰ চাৰিওফালৰ ক’লা অঞ্চলবোৰ পূৰণ কৰে</string>
   <!-- layout.hide.autoplaypreview.hideAutoplayPreviewPatch -->
   <string name="morphe_hide_autoplay_preview_title">অটোপ্লে প্ৰিভিউ লুকুৱাওক</string>
   <string name="morphe_hide_autoplay_preview_summary">অটোপ্লে আৰম্ভ হোৱাৰ আগতে ফুলস্ক্ৰীণত অহা ভিডিঅ\'ৰ প্ৰিভিউটো লুকুৱায়</string>
@@ -1129,6 +1122,7 @@ Settings → Playback (বা Autoplay) → Autoplay next video"</string>
   <string name="morphe_hide_channel_watermark_title">চেনেল ৱাটাৰমাৰ্ক লুকুৱাওক</string>
   <string name="morphe_hide_chapters_button_title">Chapters বুটামটো লুকুৱাই ৰাখক</string>
   <string name="morphe_hide_community_posts_title">কমিউনিটি পোষ্টবোৰ লুকুৱাওক</string>
+  <string name="morphe_hide_community_posts_screen_summary">কমিউনটি পোষ্টবোৰ ক’ত লুকুৱাব সেইটো বাছনি কৰক</string>
   <string name="morphe_hide_compact_banner_title">কম্পেক্ট বেনাৰবোৰ লুকুৱাওক</string>
   <string name="morphe_hide_compact_banner_summary">কম্পেক্ট বেনাৰ আৰু কিছুমান উপাদানৰ মাজৰ খালী ঠাই লুকুৱাই ৰাখে</string>
   <string name="morphe_hide_crowdfunding_box_title">ক্ৰাউডফাণ্ডিং বক্সটো লুকুৱাওক</string>
@@ -1955,13 +1949,13 @@ Settings → Playback (বা Autoplay) → Autoplay next video"</string>
   <string name="morphe_ghost_play_channels_loading_details">শেহতীয়া ভিডিঅ’সমূহ লোড কৰা হৈছে…</string>
   <string name="morphe_ghost_play_channels_no_recent_videos">কোনো শেহতীয়া ভিডিঅ’ পোৱা নগ\'ল (পুনৰ চেষ্টা কৰিবলৈ টিপক)</string>
   <string name="morphe_ghost_play_channels_recent_videos">শেহতীয়া ভিডিঅ’সমূহ</string>
-  <string name="morphe_ghost_play_channels_search_count">%d টা চেনেল পোৱা গৈছে — অ’টো-ঘ’ষ্ট সক্ৰিয় কৰিবলৈ Add-ত টিপক</string>
+  <string name="morphe_ghost_play_channels_search_count">%s টা চেনেল পোৱা গৈছে — অটো-ঘোষ্ট সক্ৰিয় কৰিবলৈ Add টি ট্যাপ কৰক</string>
   <string name="morphe_ghost_play_channels_search_error">সন্ধান বিফল হৈছে। আপোনাৰ সংযোগটো পৰীক্ষা কৰক আৰু পুনৰ চেষ্টা কৰক।</string>
   <string name="morphe_ghost_play_channels_search_guide">চেনেলৰ নাম, @handle, বা YouTube চেনেল URL লিখক আৰু Search ত টিপক</string>
   <string name="morphe_ghost_play_channels_search_hint">চেনেলৰ নাম, @handle, বা URL…</string>
   <string name="morphe_ghost_play_channels_search_no_results">সেই অনুসন্ধানৰ বাবে কোনো চেনেল পোৱা নগ\'ল</string>
   <string name="morphe_ghost_play_channels_searching">YouTube চেনেলসমূহৰ সন্ধান কৰা হৈছে…</string>
-  <string name="morphe_ghost_play_channels_tab_saved">যোগ কৰা হৈছে (%d)</string>
+  <string name="morphe_ghost_play_channels_tab_saved">যোগ কৰা হৈছে (%s)</string>
   <string name="morphe_ghost_play_channels_tab_search">সন্ধান কৰক &amp; যোগ কৰক</string>
   <string name="morphe_ghost_play_enabled_title">ঘোষ্ট মোড সক্ৰিয় কৰক</string>
   <string name="morphe_ghost_play_enabled_summary">চয়ন কৰা ভিডিঅ\', Shorts, সন্ধান, চেনেল বা সম্পূৰ্ণ ছেচনসমূহক ৱাচ হিষ্টৰী বা পৰামৰ্শৰ ওপৰত প্ৰভাৱ নেপেলাই চাবলৈ অনুমতি দিয়ে</string>
@@ -1986,7 +1980,7 @@ Settings → Playback (বা Autoplay) → Autoplay next video"</string>
   <string name="morphe_ghost_play_history_item_removed_toast">স্থানীয় Ghost ইতিহাসৰ পৰা আঁতৰ কৰা হৈছে</string>
   <string name="morphe_ghost_play_history_limit_title">স্থানীয় Ghost ইতিহাসৰ সীমা</string>
   <string name="morphe_ghost_play_history_limit_summary">ডিভাইচত ৰখাৰ সৰ্বোচ্চ ভিডিঅ\' (পুৰণি এন্ট্ৰীসমূহ স্বয়ংক্ৰিয়ভাৱে আঁতৰ কৰা হয়)</string>
-  <string name="morphe_ghost_play_history_limit_summary_active">%1$s · %2$d খন ভিডিঅ\' সংৰক্ষিত (%3$s)</string>
+  <string name="morphe_ghost_play_history_limit_summary_active">%1$s · %2$s টা ভিডিঅ\' সংৰক্ষিত কৰা হৈছে (%3$s)</string>
   <string name="morphe_ghost_play_history_limit_summary_empty">%1$s · কোনো ভিডিঅ\' সংৰক্ষিত হোৱা নাই</string>
   <string name="morphe_ghost_play_history_limit_100">১০০ খন ভিডিঅ\'</string>
   <string name="morphe_ghost_play_history_limit_500">৫০০ খন ভিডিঅ\'</string>
@@ -1994,27 +1988,27 @@ Settings → Playback (বা Autoplay) → Autoplay next video"</string>
   <string name="morphe_ghost_play_history_limit_unlimited">অসীম</string>
   <string name="morphe_ghost_play_history_no_match">স্থানীয় ঘোষ্ট ইতিহাসত কোনো মিল থকা ভিডিঅ\' নাই</string>
   <string name="morphe_ghost_play_history_search_hint">ভিডিঅ\'ৰ শিৰোনাম বা চেনেলৰ দ্বাৰা ফিল্টাৰ কৰক…</string>
-  <string name="morphe_ghost_play_history_subtitle_size">%d টা ভিডিঅ\' (%s) · ঘোষ্ট মোডত পুনৰ আৰম্ভ কৰিবলৈ টেপ কৰক, আঁতৰ কৰিবলৈত ধৰি ৰাখক</string>
+  <string name="morphe_ghost_play_history_subtitle_size">%s টা ভিডিঅ\' (%s) · ঘোষ্ট মোডত পুনৰ আৰম্ভ কৰিবলৈ ট্যাপ কৰক, আঁতৰাবলৈ চেপেৰাই ধৰক</string>
   <string name="morphe_ghost_play_local_history_title">স্থানীয় Ghost ইতিহাস সংৰক্ষণ কৰক</string>
   <string name="morphe_ghost_play_local_history_summary">কেৱল এই ডিভাইচটোতহে Ghost mode ভিডিঅ’ আৰু প্লেব্যাক অৱস্থানসমূহ মনত ৰাখে (কেতিয়াও YouTube-লৈ পঠোৱা নহয়)</string>
   <string name="morphe_ghost_play_manage_channels_title">অটো-ঘোষ্ট চেনেলসমূহ</string>
   <string name="morphe_ghost_play_manage_channels_summary">যিবোৰ চেনেল সদায় Ghost mode-ত চলে, সেইবোৰ সন্ধান কৰক, যোগ কৰক, পৰীক্ষা কৰক আৰু ব্যৱস্থাপনা কৰক</string>
-  <string name="morphe_ghost_play_manage_channels_summary_count">%d টা চেনেল কনফিগাৰ কৰা হৈছে — সন্ধান কৰিবলৈ, পৰীক্ষা কৰিবলৈ বা আঁতৰাবলৈ ট্যাপ কৰক</string>
+  <string name="morphe_ghost_play_manage_channels_summary_count">%s টা চেনেল কনফিগাৰ কৰা হৈছে — অনুসন্ধান, পৰীক্ষা বা আঁতৰাবলৈ ট্যাপ কৰক</string>
   <string name="morphe_ghost_play_mode_active_title">ঘোষ্ট মোড সক্ৰিয়</string>
   <string name="morphe_ghost_play_mode_active_summary">ON থাকিলে, ফিড, সম্পৰ্কিত ভিডিঅ’, বা চাৰ্চৰ পৰা আপুনি খোলা প্ৰতিটো ভিডিঅ’ তিনিটা ডটৰ মেনু ব্যৱহাৰ নকৰাকৈ Ghost মোডত চলে আৰু চাৰ্চসমূহ চাৰ্চ ইতিহাসত সংৰক্ষণ নহয়</string>
   <string name="morphe_ghost_play_persist_mode_title">ৰিস্টাৰ্টৰ পাছতো Ghost মোড মনত ৰাখক</string>
   <string name="morphe_ghost_play_persist_mode_summary">YouTube বন্ধ কৰি পুনৰ খোলাৰ পাছতো Ghost মোড ON হৈ থাকে</string>
   <string name="morphe_ghost_play_player_button_title">Ghost মোড বুটাম দেখুৱাওক</string>
   <string name="morphe_ghost_play_player_button_summary">ভিডিঅ’ প্লেয়াৰত এটা Ghost মোড টগল বুটাম দেখুৱায় (কুইক কন্ট্রোলৰ বাবে লং প্রেচ কৰক)</string>
-  <string name="morphe_ghost_play_quick_channel_count">%d টা চেনেল কনফিগাৰ কৰা হৈছে</string>
-  <string name="morphe_ghost_play_quick_channel_manage_btn">তালিক ( %d)</string>
+  <string name="morphe_ghost_play_quick_channel_count">%s টা চেনেল কনফিগাৰ কৰা হৈছে</string>
+  <string name="morphe_ghost_play_quick_channel_manage_btn">তালিক (%s)</string>
   <string name="morphe_ghost_play_quick_channel_state_off">এই চেনেলৰ বাবে Auto-ghost নিষ্ক্ৰিয়</string>
   <string name="morphe_ghost_play_quick_channel_state_on">এই চেনেলৰ বাবে Auto-ghost সক্ৰিয়</string>
   <string name="morphe_ghost_play_quick_power_hint">ঘ’ষ্ট মোডটো সলনি কৰিবলৈ ট্যাপ কৰক</string>
   <string name="morphe_ghost_play_quick_timer_title">সময় নিৰ্ধাৰিত ঘ’ষ্ট মোড</string>
   <string name="morphe_ghost_play_quick_timer_cancel_keep_on">টাইমাৰ মচি পেলাওক (ON ৰাখক)</string>
   <string name="morphe_ghost_play_quick_timer_change">সময় সলনি কৰক</string>
-  <string name="morphe_ghost_play_quick_timer_running">টাইমাৰ সক্ৰিয় · %d মিনিট বাকী আছে</string>
+  <string name="morphe_ghost_play_quick_timer_running">টাইমাৰ সক্ৰিয় · %s মিনিট বাকী আছে</string>
   <string name="morphe_ghost_play_quick_timer_running_sub">সম্পন্ন হোৱাৰ পিছত স্বয়ংক্ৰিয়ভাৱে স্বাভাৱিক মোডলৈ উভতি যাব</string>
   <string name="morphe_ghost_play_quick_timer_sub">সময় বাছন কৰিবলৈ ট্যাপ কৰক</string>
   <string name="morphe_ghost_play_session_off_toast">Ghost মোড অফ — স্বাভাৱিক প্লেবেকলৈ উভতক</string>
@@ -2024,16 +2018,16 @@ Settings → Playback (বা Autoplay) → Autoplay next video"</string>
   <string name="morphe_ghost_play_timer_cancelled_keep_on_toast">টাইমাৰ মুছ কৰা হৈছে — ঘ’ষ্ট মোড অন হৈ থাকিব</string>
   <string name="morphe_ghost_play_timer_custom_hint">কষ্টম মিনিট (১–৭২০)…</string>
   <string name="morphe_ghost_play_timer_invalid_toast">১ ৰ পৰা ৭২০ মিনিটৰ ভিতৰত এটা সময় লিখক</string>
-  <string name="morphe_ghost_play_timer_set_toast">%d মিনিটৰ বাবে Ghost মোড সক্ৰিয়</string>
+  <string name="morphe_ghost_play_timer_set_toast">%s মিনিটৰ বাবে ঘ’ষ্ট মোড সক্ৰিয়</string>
   <string name="morphe_ghost_play_toolbar_button_title">টপ বাৰত Ghost মোড টগল দেখুৱাওক</string>
   <string name="morphe_ghost_play_toolbar_button_summary">টপ-বাৰ আইকনবোৰৰ কাষত এটা কম্পেক্ট Ghost মোড টগল স্থাপন কৰে (সুইচ কৰিবলৈ টেপ কৰক, কুইক কন্ট্রোলৰ বাবে লং প্রেচ কৰক)</string>
-  <string name="morphe_ghost_play_toolbar_timed_badge">%dm</string>
+  <string name="morphe_ghost_play_toolbar_timed_badge">%sm</string>
   <string name="morphe_ghost_play_video_active_toast">Ghost মোড সক্ৰিয় — পৰ্যবেক্ষণ ইতিহাস আৰু পৰামৰ্শসমূহ সুৰক্ষিত</string>
   <string name="morphe_ghost_play_video_off_toast">এই ভিডিঅ’টোৰ বাবে Ghost মোড বন্ধ</string>
   <string name="morphe_ghost_play_view_history_title">স্থানীয় Ghost ইতিহাস খোলক</string>
   <string name="morphe_ghost_play_view_history_summary">Ghost মোডত আপোনাৰ ডিভাইচৰ ইতিহাস দেখুন, সন্ধান কৰক, পুনৰ আৰম্ভ কৰক বা মচি পেলাওক</string>
   <string name="morphe_ghost_play_view_history_summary_empty">এতিয়ালৈকে কোনো ভিডিঅ\' ৰেকৰ্ড কৰা হোৱা নাই (কেৱল এই ডিভাইচটোত সংৰক্ষিত)</string>
-  <string name="morphe_ghost_play_view_history_summary_count">ডিভাইচত %1$d টা ভিডিঅ\' সংৰক্ষিত হৈ আছে (%2$s) — চাবলৈ বা পুনৰ আৰম্ভ কৰিবলৈ ট্যাপ কৰক</string>
+  <string name="morphe_ghost_play_view_history_summary_count">ডিভাইচত %1$s খন ভিডিঅ’ সংৰক্ষিত হৈ আছে (%2$s) — চাবলৈ বা পুনৰ আৰম্ভ কৰিবলৈ ট্যাপ কৰক</string>
   <!-- misc.settings.settingsPatch -->
   <string name="morphe_native_snackbar_title">YouTube snackbar-ত বাৰ্তাসমূহ দেখুৱাওক</string>
   <string name="morphe_native_snackbar_summary">প্লেয়াৰ বুটামৰ নিশ্চিতকৰণৰ দৰে Morphe বাৰ্তাসমূহ পপ-আপৰ পৰিৱৰ্তে YouTube snackbar-ত দেখুৱা হয়</string>
@@ -2451,4 +2445,6 @@ OpenRouter.ai খুলিবলৈ ইয়াত টিপক"</string>
   <string name="morphe_export_transcript_saved">ট্ৰান্সক্ৰিপ্ট সংৰক্ষিত হৈছে</string>
   <string name="morphe_export_transcript_error">ট্ৰান্সক্ৰিপ্ট সংৰক্ষিত কৰিব নোৱাৰিল</string>
   <string name="morphe_captions_about_community_ass_summary">ASS/SSA সম্প্ৰদায়ৰ ট্ৰেকসমূহে লেখকৰ শৈলী আৰু এনিমেশ্বনৰ বাবে libass ব্যৱহাৰ কৰে। ইয়াৰ লেআউটে সাধাৰণ উপস্থিতি নিয়ন্ত্ৰকৰ পৰিৱৰ্তে স্ক্ৰিপ্টক অনুসৰণ কৰে। ফন্টৰ অভাৱত ফলাফল সলনি হ\'ব পাৰে। যদি নেটিভ লাইব্ৰেৰীসমূহ লোড কৰিব পৰা নাযায়, যেনে কিছুমান ৰুট ইনষ্টলৰ ক্ষেত্ৰত, তেন্তে এই ট্ৰেকসমূহ তালিকাভুক্ত কৰা নহয়।</string>
+  <!-- misc.assistant.settingsAssistantPatch -->
+  <string name="morphe_youtube_builtin_appearance_title">ৰূপ</string>
 </resources>

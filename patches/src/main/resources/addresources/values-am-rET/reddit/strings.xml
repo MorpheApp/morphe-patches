@@ -16,6 +16,10 @@
         <string name="summary_key">"First 'item' text
 Second \"item\" text"</string>
 
+    Optional <setting key>_ai_hint strings are only read by the AI settings search and are never
+    shown in the app. Use them to describe what a setting does, or the problem it fixes, in
+    everyday words that are not already in the title or summary.
+
 -->
 <resources>
   <!-- ad.hideAdsPatch -->
@@ -58,6 +62,10 @@ Second \"item\" text"</string>
   <string name="morphe_feed_auto_scroll_speed_entry_very_fast">በጣም ፈጣን</string>
   <string name="morphe_feed_auto_scroll_start">ራስ-ሰር ዝርጋታን ጀምር</string>
   <string name="morphe_feed_auto_scroll_stop">ራስ-ሰር ዝርጋታን አቁም</string>
+  <!-- layout.snapscroll.snapFeedScrollPatch -->
+  <string name="morphe_snap_feed_scroll_title">የፊድ ስናፕ ስክሮሊንግ</string>
+  <string name="morphe_snap_feed_scroll_summary_on">እያንዳንዱ ፈጣን እንቅስቃሴ ወደ ቀጣዩ ወይም የቀደመው ፖስት አናት ላይ ያንሸራተታል። ዝግተኛ ስርሳቶች እንደተለመደው ይሰቅስቃሉ</string>
+  <string name="morphe_snap_feed_scroll_summary_off">ፈጣን እንቅስቃሴዎች ፊዱን በነጻነት ያስቀስቅሉታል</string>
   <!-- layout.avatars.highQualityAvatarsPatch -->
   <string name="morphe_high_quality_avatars_title">ከፍተኛ ጥራት ያላቸው አቫታሮች</string>
   <string name="morphe_high_quality_avatars_summary">የተጠቃሚ አቫታሮችን በሙሉ ጥራት ያሳያል</string>
@@ -165,6 +173,8 @@ Second \"item\" text"</string>
   <string name="morphe_glass_navigation_bar_color_entry_auto">ራስ-ሰር</string>
   <string name="morphe_glass_navigation_bar_color_entry_light">ብሩህ</string>
   <string name="morphe_glass_navigation_bar_color_entry_dark">ጨለማ</string>
+  <string name="morphe_glass_navigation_bar_grain_title">ጥራጥሬ</string>
+  <string name="morphe_glass_navigation_bar_grain_summary">እንደ በረዶማ አክሪሊክ በብርጭቆው ላይ የሚታይ ጥቃቅን ጥራጥሬ። እንዲሁም በጠንካራ ብዥታ ውስጥ የቀለም መስመሮችን ይደብቃል</string>
   <string name="morphe_glass_navigation_bar_height_title">ከፍታ</string>
   <string name="morphe_glass_navigation_bar_height_summary">በስልኮች ላይ የባሩ ከፍታ</string>
   <string name="morphe_glass_navigation_bar_label_beside_icon_title">መለያው ከሥዕለ-ምስሉ አጠገብ ይሁን</string>
@@ -184,6 +194,10 @@ Second \"item\" text"</string>
   <string name="morphe_glass_navigation_bar_preset_entry_material">Material 3</string>
   <string name="morphe_glass_navigation_bar_preset_entry_one_ui">One UI</string>
   <string name="morphe_glass_navigation_bar_preset_entry_color_os">ColorOS</string>
+  <string name="morphe_glass_navigation_bar_readability_title">የንባብ ግልጽነት</string>
+  <string name="morphe_glass_navigation_bar_readability_summary">በቀለል ያለ በረዶማ ብርጭቆ በስተጀርባ ያለውን ገጽ ያበራል እንዲሁም በጥቁር ብርጭቆ በስተጀርባ ያጠቁረዋል፤ በዚህም ምልክቶች እና መለያዎች ግልጽ ሆነው ይቆያሉ</string>
+  <string name="morphe_glass_navigation_bar_refraction_title">ሪፍራክሽን</string>
+  <string name="morphe_glass_navigation_bar_refraction_summary">የመጋረድ ብርጭቆ በጠርዞቹ በስተጀርባ ያለውን ገጽ እንደ ሌንስ ያጥመመዋል</string>
   <string name="morphe_glass_navigation_bar_round_ends_title">ክብ ጫፎች</string>
   <string name="morphe_glass_navigation_bar_round_ends_summary_on">ጫፎቹ ሙሉ በሙሉ ክብ ናቸው</string>
   <string name="morphe_glass_navigation_bar_round_ends_summary_off">ጫፎቹ ክብ ማዕዘኖች አሏቸው</string>
@@ -191,9 +205,14 @@ Second \"item\" text"</string>
   <string name="morphe_glass_navigation_bar_search_button_summary_on">ፍለጋ ከናቪጌሽን ባሩ አጠገብ ያለ ክብ ቁልፍ ነው፣ ወይም በታብሌቶች ላይ ከጎን ባለው የናቪጌሽን ዘንግ ስር ይገኛል። በባሩ ውስጥ ለማስቀመጥ፣ \"ናቪጌሽን ባሩን አርትአ የፍለጋን\" ያክሉ</string>
   <string name="morphe_glass_navigation_bar_search_button_summary_off">ፍለጋ በHome አናት ላይ ይገኛል</string>
   <string name="morphe_glass_navigation_bar_search_button_label">ፍለጋ</string>
+  <string name="morphe_glass_navigation_bar_shine_title">ብልጭታ</string>
+  <string name="morphe_glass_navigation_bar_shine_summary">ብርሃን የብርጭቆውን ጠርዝ የሚነካበት፣ በማዕዘኖቹ ላይ ይበልጥ ደማቅ የሆነ እና በበላይኛው ክፍል ላይ ለስላሳ ብርሃን ያለው</string>
   <string name="morphe_glass_navigation_bar_show_labels_title">መለያዎችን አሳይ</string>
   <string name="morphe_glass_navigation_bar_show_labels_summary_on">ቁልፎቹ መለያዎቻቸውን ያሳያሉ</string>
   <string name="morphe_glass_navigation_bar_show_labels_summary_off">አዝራሮች ምልክቶችን ብቻ ያሳያሉ</string>
+  <string name="morphe_glass_navigation_bar_sliding_selection_title">የሚንሸራተት ምርጫ</string>
+  <string name="morphe_glass_navigation_bar_sliding_selection_summary_on">ትኩረቱ ወደተመረጠው ቁልፍ ይንሸራተታል</string>
+  <string name="morphe_glass_navigation_bar_sliding_selection_summary_off">ትኩረቱ ያለ ምንም መንሸራተት ወደተመረጠው ቁልፍ ይሸጋገራል</string>
   <string name="morphe_glass_navigation_bar_strength_title">تباين</string>
   <string name="morphe_glass_navigation_bar_strength_entry_clear">ንጹህ</string>
   <string name="morphe_glass_navigation_bar_strength_entry_balanced">የተመጣጠነ</string>
@@ -280,6 +299,8 @@ Second \"item\" text"</string>
   <string name="morphe_navigation_bar_shortcut_morphe_editor">የMorphe ቅንብሮች</string>
   <string name="morphe_navigation_bar_shortcut_popular">ተወዳጅ</string>
   <string name="morphe_navigation_bar_shortcut_popular_editor">r/popular</string>
+  <string name="morphe_navigation_bar_shortcut_saved">የተቀመጠ</string>
+  <string name="morphe_navigation_bar_shortcut_saved_editor">የተቀመጡ ፖስቶች</string>
   <string name="morphe_navigation_bar_shortcut_settings">ቅንብሮች</string>
   <string name="morphe_navigation_bar_shortcut_settings_editor">የReddit ቅንብሮች</string>
   <string name="morphe_navigation_bar_tab_answers">መልሶች</string>
@@ -294,7 +315,7 @@ Second \"item\" text"</string>
   <string name="morphe_navigation_bar_tabs_title">የናቪጌሽን ባርን አርትአድርግ</string>
   <string name="morphe_navigation_bar_tabs_dialog_summary_profile">ቅደም ተከተሉን ለመቀየር ይጎትቱ። \'Home\' ሊወገድ አይችልም። \'You\'ን ማጥፋት በላዩ ባር ላይ እንደ ምልክት ያሳየዋል። ለውጦቹ የሚተገቡት Redditን እንደገና ሲያስነሱ ነው።</string>
   <string name="morphe_navigation_bar_tabs_dialog_summary">ቅደም ተከተሉን ለመቀየር ይጎትቱ። \'Home\' እና \'You\' ሊወገዱ አይችሉም። ለውጦቹ የሚተገቡት Redditን እንደገና ሲያስነሱ ነው።</string>
-  <string name="morphe_navigation_bar_tabs_full">ባሩ እስከ %d ቁልፎችን ይይዛል። ሌላ ለመጨመር አንዱን ያስወግዱ።</string>
+  <string name="morphe_navigation_bar_tabs_full">ባሩ እስከ %s ቁልፎችን ይይዛል። ሌላ ለመጨመር አንዱን ያስወግዱ።</string>
   <string name="morphe_navigation_bar_tabs_removed">ተወግዷል</string>
   <string name="morphe_subreddit_create_button_title">በማህበረሰቦች ውስጥ የፈጠራ ቁልፍ</string>
   <string name="morphe_subreddit_create_button_summary">\"ፍጠር\" ከናቪጌሽን ባሩ ሲወገድ በማህበረሰቦች ውስጥ የፖስት መፍጠሪያ ቁልፍን ያሳያል</string>
@@ -416,6 +437,8 @@ Second \"item\" text"</string>
   <!-- layout.statusbar.seeThroughStatusBarPatch -->
   <string name="morphe_see_through_status_bar_title">የሚታይ የሁኔታ አሞልገዳ</string>
   <string name="morphe_see_through_status_bar_summary">የመነሻ ፊድ በሁኔታ አሞልገዳው ስር ወደ ላይ ይንሸራተታል እንዲሁም ይጠፋል። ለስልክ አቀማመጥ ብቻ</string>
+  <string name="morphe_see_through_status_bar_fade_title">የሁኔታ አሞሌ መጋረድ</string>
+  <string name="morphe_see_through_status_bar_fade_summary">ሰዓቱ እና ምልክቶች እንዲነበቡ የፊድ የላይኛው ክፍል በሁኔታ አሞሌው ስር እንዲጋረድ ያደርጋል። ሙሉ በሙሉ ግልጽ የሆነ ሁኔታ አሞሌ ለማግኘት ያጥፉት</string>
   <!-- layout.subredditdialog.removeSubRedditDialogPatch -->
   <string name="morphe_remove_mature_post_dialog_title">የበሰሉ ፅሁፎችን ማስወገጃ የውይይት ሳጥን</string>
   <string name="morphe_remove_mature_post_dialog_summary">የ18+ ፅሁፎችን ሲከፍቱ የበሰሉ ይዘቶች ማስጠንቀቂያን በራሱ ይቀበላል። ይህ እንዲያገለግል በReddit ቅንብሮች ውስጥ የበሰሉ ይዘቶች እንዲፈቀዱ ማድረግ ያስፈልጋል</string>
@@ -638,4 +661,5 @@ Second \"item\" text"</string>
   <string name="morphe_share_post_content_preparing">ለማጋራት እየተዘጋጀ ነው…</string>
   <!-- Shared Reddit strings -->
   <string name="morphe_filters_saved">ለውጦቹን ተግባራዊ ለማድረግ ፊዱን ያድሱ</string>
+  <!-- misc.assistant.settingsAssistantPatch -->
 </resources>

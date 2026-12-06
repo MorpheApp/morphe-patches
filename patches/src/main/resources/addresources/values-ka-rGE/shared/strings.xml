@@ -16,6 +16,10 @@
         <string name="summary_key">"First 'item' text
 Second \"item\" text"</string>
 
+    Optional <setting key>_ai_hint strings are only read by the AI settings search and are never
+    shown in the app. Use them to describe what a setting does, or the problem it fixes, in
+    everyday words that are not already in the title or summary.
+
 -->
 <resources>
   <!-- misc.settings.settingsResourcePatch -->
@@ -23,6 +27,8 @@ Second \"item\" text"</string>
   <string name="morphe_settings_save">შენახვა</string>
   <string name="morphe_settings_reset">გადაყენება</string>
   <string name="morphe_settings_reset_color">ფერის გადაყენება</string>
+  <string name="morphe_settings_move_up">ზემოთ გადატანა</string>
+  <string name="morphe_settings_move_down">ჩამოწევა ქვემოთ</string>
   <string name="morphe_settings_color_invalid">არასწორი ფერი</string>
   <string name="morphe_settings_restart_title">საჭიროა გადატვირთვა</string>
   <string name="morphe_settings_restart_dialog_message">გადატვირთეთ აპლიკაცია, რათა ეს ცვლილება ძალაში შევიდეს</string>
@@ -37,6 +43,7 @@ Second \"item\" text"</string>
   <string name="morphe_settings_search_no_results_title">\'%s\'-ისთვის შედეგები ვერ მოიძებნა</string>
   <string name="morphe_settings_search_no_results_summary">სცადეთ სხვა საკვანძო სიტყვა</string>
   <string name="morphe_settings_search_recent_searches">ბოლო ძებნები</string>
+  <string name="morphe_settings_search_more_results">მეტი შედეგი</string>
   <string name="morphe_settings_search_remove_message">წაიშალოს ძებნის ისტორიიდან?</string>
   <string name="morphe_settings_search_remove">წაშლა ძებნის ისტორიიდან</string>
   <string name="morphe_settings_search_clear_history">ძებნის ისტორიის გასუფთავება</string>
@@ -68,6 +75,7 @@ Second \"item\" text"</string>
   <string name="morphe_show_menu_icons_title">Morphe-ის პარამეტრების ხატულების ჩვენება</string>
   <string name="morphe_settings_menu_copy_path">კოპირებულია: %s</string>
   <string name="morphe_language_title">Morphe-ის ენა</string>
+  <string name="morphe_language_ai_hint">გამოიყენეთ აპლიკაცია სხვა ენაზე, ვიდრე ტელეფონზეა დაყენებული logarithms</string>
   <string name="morphe_language_user_dialog_message">"ზოგიერთი ენის თარგმანები შესაძლოა იყოს ნაკლულები ან არასრული.
 
 ახალი ენების თარგმნისთვის ან არსებული თარგმანების გასაუმჯობესებლად, ეწვიეთ morphe.software/translate"</string>
@@ -80,6 +88,13 @@ Second \"item\" text"</string>
   <string name="morphe_settings_export_file">ექსპორტი ფაილში</string>
   <string name="morphe_settings_export_file_success">პარამეტრები წარმატებით იქნა ექსპორტირებული</string>
   <string name="morphe_settings_export_file_failed">პარამეტრების ექსპორტი ვერ მოხერხდა</string>
+  <string name="morphe_settings_copy_too_large_title">პარამეტრები ძალიან დიდია კოპირებისთვის</string>
+  <string name="morphe_settings_copy_too_large_message">"თქვენი პარამეტრები ძალიან დიდია ზოგიერთი კლავიატურისთვის, რის გამოც ზოგიერთი მათგანი შესაძლოა დაიკარგოს.
+
+გადმოიტანეთ პარამეტრები ფაილში ყველა მათგანის შესანახად, ან დააკოპირეთ ყველაზე დიდი პარამეტრების გარეშე."</string>
+  <string name="morphe_settings_copy_without_large">კოპირება ყველაზე დიდების გარეშე</string>
+  <!-- %s is a comma separated list of the setting keys that were not copied -->
+  <string name="morphe_settings_copy_without_large_success">პარამეტრები დაკოპირდა, გარდა: %s</string>
   <!-- Names which part of Morphe the About dialog is about, under the name "Morphe". The Morphe app says "Manager" in the same place -->
   <string name="morphe_settings_about_component">პატჩები</string>
   <string name="morphe_settings_about_version">ვერსია</string>
@@ -190,6 +205,7 @@ Second \"item\" text"</string>
 ქცევა ძიების ადრეულ ეტაპზე გაქრა, ამიტომ შესაძლოა რამდენიმე დროშა იყოს ჩართული ან ერთ-ერთი პასუხი არასწორი იყო"</string>
   <!-- Could be its own resource file, but for simplicity it's shared among all apps. -->
   <!-- misc.gms.gmsCoreSupportResourcePatch -->
+  <string name="microg_settings_ai_hint">მართეთ Google ექაუნთში შესვლის, GmsCore-ისა და ფონური push შეტყობინებების პარამეტრები</string>
   <string name="microg_settings_summary">გახსენით MicroG-ის პარამეტრები</string>
   <!-- Translations of this should not be longer than the original English text, otherwise the text can be clipped and not entirely shown. -->
   <string name="gms_core_toast_not_installed_message">MicroG არ არის დაინსტალირებული. დააინსტალირეთ</string>
@@ -284,4 +300,42 @@ MicroG-ისთვის ბატარეის ოპტიმიზაც�
   <string name="morphe_settings_delete">წაშლა</string>
   <string name="morphe_settings_remove">ამოშლა</string>
   <string name="morphe_settings_update">განახლება</string>
+  <!-- Settings assistant -->
+  <string name="morphe_settings_assistant_title">აღწერეთ, რისი სურვილი გაქვთ</string>
+  <string name="morphe_settings_assistant_summary_gemini">Gemini პოულობს თქვენთვის შესაბამის პარამეტრებს</string>
+  <string name="morphe_settings_assistant_summary_search">მოიძებნეთ შესაბამისი პარამეტრები მათი აღწერის საშუალებით</string>
+  <string name="morphe_settings_assistant_summary_local">AI ძიება თქვენს ტელეფონში პოულობს პარამეტრებს თქვენი განზრახვის მიხედვით</string>
+  <string name="morphe_settings_assistant_suggestions">AI რეკომენდაციები</string>
+  <string name="morphe_settings_assistant_best_matches">საუკეთესო დამთხვევები</string>
+  <string name="morphe_settings_ai_search_title">AI ძიება</string>
+  <string name="morphe_settings_ai_search_summary">მოძებნეთ პარამეტრები იმის აღწერით, თუ რა გსურთ</string>
+  <string name="morphe_settings_ai_search_summary_unavailable">AI ძებნა ხელმისაწვდომია ახალ ტელეფონებზე</string>
+  <string name="morphe_settings_ai_search_delete_title">წაშალოთ AI ძებნის ჩამოტვირთვა?</string>
+  <string name="morphe_settings_ai_search_delete_message">გათავისუფლებს %s-ს. თუ AI ძებნას კვლავ ჩართავთ, ის ხელახლა ჩამოიტვირთება Wi-Fi-ით.</string>
+  <string name="morphe_settings_ai_search_delete_confirm">წაშლა</string>
+  <string name="morphe_settings_ai_search_delete_keep">შენარჩუნება</string>
+  <string name="morphe_settings_assistant_downloading">Gemini-ს მომზადება... %d%%</string>
+  <string name="morphe_settings_assistant_downloading_starting">Gemini-ს მომზადება...</string>
+  <string name="morphe_settings_assistant_looking">ძებნა %1$s-ში...</string>
+  <string name="morphe_settings_assistant_unavailable">ჭკვიან პასუხებს სჭირდება Gemini Nano-ს მქონე ტელეფონი. ამის ნაცვლად გამოიყენება ძიება</string>
+  <string name="morphe_settings_assistant_unavailable_download">ამ ტელეფონს არ აქვს Gemini Nano. ჩამოტვირთეთ AI ძიება, რათა პარამეტრები თქვენი განზრახვის მიხედვით მოიძიოთ, ან განაგრძეთ სიტყვებით ძიების გამოყენება</string>
+  <string name="morphe_settings_assistant_model_failed">ამ ტელეფონზე AI ძიების გაშვება ვერ მოხერხდა. ამის ნაცვლად გამოიყენება სიტყვებით ძიება</string>
+  <string name="morphe_settings_assistant_model_download">ჩამოტვირთეთ AI ძიება</string>
+  <string name="morphe_settings_assistant_model_download_title">ჩამოტვირთოთ AI ძიება?</string>
+  <string name="morphe_settings_assistant_model_download_message">AI ძიება პოულობს პარამეტრებს იმის მიხედვით, თუ რას გულისხმობთ და არა მხოლოდ თქვენ მიერ ჩაწერილი სიტყვებით. ის ერთხელ ჩამოტვირთავს %s-ს და იმუშავებს თქვენს ტელეფონზე, ამიტომ თქვენ მიერ ჩაწერილი ინფორმაცია ტელეფონს არასოდეს ტოვებს.</string>
+  <string name="morphe_settings_assistant_model_download_confirm">ჩამოტვირთვა</string>
+  <string name="morphe_settings_assistant_model_cancel">ჩამოტვირთვის გაუქმება</string>
+  <string name="morphe_settings_assistant_model_downloading">AI ძიების ჩამოტვირთვა… %d%%</string>
+  <string name="morphe_settings_assistant_model_verifying">ჩამოტვირთვის შემოწმება…</string>
+  <string name="morphe_settings_assistant_model_loading">AI ძიების გაშვება…</string>
+  <string name="morphe_settings_assistant_model_indexing">AI ძიების მომზადება… %d%%</string>
+  <string name="morphe_settings_assistant_model_download_failed">ჩამოტვირთვა ვერ მოხერხდა. შეამოწმეთ თქვენი კავშირი და სცადეთ ხელახლა.</string>
+  <string name="morphe_settings_assistant_model_no_space">საინფორმაციო მეხსიერება არ არის საკმარისი. ჩამოტვირთვისთვის საჭიროა %s თავისუფალი ადგილი.</string>
+  <string name="morphe_settings_assistant_no_match">Morphe-ს ჯერჯერობით ამის გაკეთება არ შეუძლია</string>
+  <string name="morphe_settings_assistant_reason_match">ესადაგება „%s“-ს</string>
+  <string name="morphe_settings_assistant_linked_reason">ზემოთ ნახსენებია %1$s-ის მიერ</string>
+  <string name="morphe_settings_assistant_more">სხვა პარამეტრები, რომლებიც შესაძლოა დაგეხმაროთ</string>
+  <string name="morphe_settings_assistant_builtin_header">%1$s-ის საკუთარ პარამეტრებში</string>
+  <string name="morphe_settings_assistant_builtin_help">დააჭირეთ %1$s-ის პარამეტრების გასახსნელად, შემდეგ მიჰყევით გზას.</string>
+  <string name="morphe_settings_assistant_builtin_open_cd">%1$s, გახსენი %2$s პარამეტრები</string>
 </resources>

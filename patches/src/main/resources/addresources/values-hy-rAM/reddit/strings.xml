@@ -16,6 +16,10 @@
         <string name="summary_key">"First 'item' text
 Second \"item\" text"</string>
 
+    Optional <setting key>_ai_hint strings are only read by the AI settings search and are never
+    shown in the app. Use them to describe what a setting does, or the problem it fixes, in
+    everyday words that are not already in the title or summary.
+
 -->
 <resources>
   <!-- ad.hideAdsPatch -->
@@ -58,6 +62,10 @@ Second \"item\" text"</string>
   <string name="morphe_feed_auto_scroll_speed_entry_very_fast">Շատ արագ</string>
   <string name="morphe_feed_auto_scroll_start">Սկսել ավտոմատ թերթումը</string>
   <string name="morphe_feed_auto_scroll_stop">Կանգնեցնել ավտոմատ թերթումը</string>
+  <!-- layout.snapscroll.snapFeedScrollPatch -->
+  <string name="morphe_snap_feed_scroll_title">Լրահոսի snap-թողարկում</string>
+  <string name="morphe_snap_feed_scroll_summary_on">Յուրաքանչյուր արագ շարժումը սահում է դեպի հաջորդ կամ նախորդ հրապարակման վերևը: Դանդաղ քաշելը թողարկում է ինչպես սովորաբար</string>
+  <string name="morphe_snap_feed_scroll_summary_off">Արագ շարժումները ազատ թողարկում են լրահոսը</string>
   <!-- layout.avatars.highQualityAvatarsPatch -->
   <string name="morphe_high_quality_avatars_title">Բարձրորակ ավատարներ</string>
   <string name="morphe_high_quality_avatars_summary">Ցուցադրում է օգտատերերի ավատարները լիարժեք роздіլ resolution-ով</string>
@@ -165,6 +173,8 @@ Second \"item\" text"</string>
   <string name="morphe_glass_navigation_bar_color_entry_auto">Ավտոմատ</string>
   <string name="morphe_glass_navigation_bar_color_entry_light">Լուսավոր</string>
   <string name="morphe_glass_navigation_bar_color_entry_dark">Մուգ</string>
+  <string name="morphe_glass_navigation_bar_grain_title">Հատիկավորություն</string>
+  <string name="morphe_glass_navigation_bar_grain_summary">Նուրբ հատիկներ ապակու վրա, ինչպես մատset ապակին: Նաև թաքցնում է գույների գիծերը ուժեղ լղոզման ժամանակ</string>
   <string name="morphe_glass_navigation_bar_height_title">Բարձրություն</string>
   <string name="morphe_glass_navigation_bar_height_summary">Զώνի բարձրությունը հեռախոսների վրա</string>
   <string name="morphe_glass_navigation_bar_label_beside_icon_title">Պիտակը սիմվոլի կողքին</string>
@@ -184,6 +194,10 @@ Second \"item\" text"</string>
   <string name="morphe_glass_navigation_bar_preset_entry_material">Material 3</string>
   <string name="morphe_glass_navigation_bar_preset_entry_one_ui">One UI</string>
   <string name="morphe_glass_navigation_bar_preset_entry_color_os">ColorOS</string>
+  <string name="morphe_glass_navigation_bar_readability_title">Կարդացելիություն</string>
+  <string name="morphe_glass_navigation_bar_readability_summary">Լուսավորում է էջը բաց մատset ապակու հետևում և մգնում այն մուգ ապակու հետևում, որպեսզի պատկերակները և պիտակները մնան հստակ</string>
+  <string name="morphe_glass_navigation_bar_refraction_title">Հրկնում</string>
+  <string name="morphe_glass_navigation_bar_refraction_summary">Մատնամուտ ապակինը ծալում է իր եզրերից հետևում գտնվող էջը, ինչպես ոսպնյակը</string>
   <string name="morphe_glass_navigation_bar_round_ends_title">Կլոր ծայրեր</string>
   <string name="morphe_glass_navigation_bar_round_ends_summary_on">Ծայրերը լիովին կլոր են</string>
   <string name="morphe_glass_navigation_bar_round_ends_summary_off">Ծայրերն ունեն կլորացված անկյուններ</string>
@@ -191,9 +205,14 @@ Second \"item\" text"</string>
   <string name="morphe_glass_navigation_bar_search_button_summary_on">Որոնումը կլոր կոճակ է նավիգացիոն վահանակի կողքին, կամ պլանշետների դեպքում՝ կողային վահանակի տակ: Այն վահանակի ներսում տեղադրելու համար ավելացրեք «Որոնումը» «Խմբագրել նավիգացիոն վահանակը» բաժնում</string>
   <string name="morphe_glass_navigation_bar_search_button_summary_off">Որոնումը գտնվում է Գլխավոր էջի վերևում</string>
   <string name="morphe_glass_navigation_bar_search_button_label">Որոնում</string>
+  <string name="morphe_glass_navigation_bar_shine_title">Փայլ</string>
+  <string name="morphe_glass_navigation_bar_shine_summary">Լույսը ընկնում է ապակու եզրերին՝ ավելի պայծառ լինելով անկյուններում և մեղմ փայլ ունենալով վերևի մասով</string>
   <string name="morphe_glass_navigation_bar_show_labels_title">Ցուցադրել պիտակները</string>
   <string name="morphe_glass_navigation_bar_show_labels_summary_on">Կոճirները ցուցադրում են իրենց պիտակները</string>
   <string name="morphe_glass_navigation_bar_show_labels_summary_off">Կոճակները ցույց են տալիս միայն պատկերակները</string>
+  <string name="morphe_glass_navigation_bar_sliding_selection_title">Սահող ընտրություն</string>
+  <string name="morphe_glass_navigation_bar_sliding_selection_summary_on">Շեշտումը սահում է դեպի ընտրված կոճակը</string>
+  <string name="morphe_glass_navigation_bar_sliding_selection_summary_off">Շեշտումը տեղափոխվում է ընտրված կոճակին առանց սահելու</string>
   <string name="morphe_glass_navigation_bar_strength_title">Հակադրություն</string>
   <string name="morphe_glass_navigation_bar_strength_entry_clear">Մաքրել</string>
   <string name="morphe_glass_navigation_bar_strength_entry_balanced">Հավասարակշռված</string>
@@ -280,6 +299,8 @@ Second \"item\" text"</string>
   <string name="morphe_navigation_bar_shortcut_morphe_editor">Morphe-ի կարգավորումները</string>
   <string name="morphe_navigation_bar_shortcut_popular">Հայտնի</string>
   <string name="morphe_navigation_bar_shortcut_popular_editor">r/popular</string>
+  <string name="morphe_navigation_bar_shortcut_saved">Պահպանված</string>
+  <string name="morphe_navigation_bar_shortcut_saved_editor">Պահպանված գրառումներ</string>
   <string name="morphe_navigation_bar_shortcut_settings">Կարգավորումներ</string>
   <string name="morphe_navigation_bar_shortcut_settings_editor">Reddit-ի կարգավորումները</string>
   <string name="morphe_navigation_bar_tab_answers">Պատասխաններ</string>
@@ -294,7 +315,7 @@ Second \"item\" text"</string>
   <string name="morphe_navigation_bar_tabs_title">Խմբագրել նավիգացիայի շերտը</string>
   <string name="morphe_navigation_bar_tabs_dialog_summary_profile">Քարշեք՝ հերթականությունը փոխելու համար: «Գլխավոր»-ը չի կարող հեռացվել: «Դուք»-ի հեռացումը կցուցադրի այն որպես սիմվոլ վերին շերտում: Փոփոխությունները կկիրառվեն Reddit-ը վերագործարկելուց հետո:</string>
   <string name="morphe_navigation_bar_tabs_dialog_summary">Քարշեք՝ հերթականությունը փոխելու համար: «Գլխավոր»-ը և «Դուք»-ը չեն կարող հեռացվել: Փոփոխությունները կկիրառվեն Reddit-ը վերագործարկելուց հետո:</string>
-  <string name="morphe_navigation_bar_tabs_full">Զուգնի մեջ տեղավորվում է մինչև %d կոճակ: Հեռացրեք մեկը՝ մեկ այլն ավելացնելու համար:</string>
+  <string name="morphe_navigation_bar_tabs_full">Զուգնիչը տեղավորում է մինչև %s կոճակ: Հեռացրեք մեկը՝ մեկ այլն ավելացնելու համար:</string>
   <string name="morphe_navigation_bar_tabs_removed">Հեռացված է</string>
   <string name="morphe_subreddit_create_button_title">Ստեղծել կոճակը համայնքներում</string>
   <string name="morphe_subreddit_create_button_summary">Ցույց է տալիս գրառում ստեղծելու կոճակը համայնքներում, երբ «Ստեղծել»-ը հեռացված է navigացիայի տողից</string>
@@ -416,6 +437,8 @@ Second \"item\" text"</string>
   <!-- layout.statusbar.seeThroughStatusBarPatch -->
   <string name="morphe_see_through_status_bar_title">Թափանցիկ կարգավիճակի տող</string>
   <string name="morphe_see_through_status_bar_summary">Գլխավոր էջի ленտան թափանցում է կարգավիճակի տողի տակ և միաձուլվում է դրա հետ: Միայն հեռախոսի դասավորության համար</string>
+  <string name="morphe_see_through_status_bar_fade_title">Կարգավիճակի տողի մգլրում</string>
+  <string name="morphe_see_through_status_bar_fade_summary">Մգլում է լրահոսի վերևի մասը՝ կարգավիճակի տողի տակ, որպեսզի ժամը և սիմվոլները մնան ընթեռնելի: Անջատեք՝ լիարժեք թափանցիկ կարգավիճակի տող ունենալու համար</string>
   <!-- layout.subredditdialog.removeSubRedditDialogPatch -->
   <string name="morphe_remove_mature_post_dialog_title">Հասուն բովանդակությամբ գրառման հեռացման երկխոսություն</string>
   <string name="morphe_remove_mature_post_dialog_summary">Ավտոմատ կերպով ընդունում է հասուն բովանդակության զգուշացումը 18+ գրառումը բացելիս: Պահանջվում է, որ Reddit-ի կարգավորումներում միացված լինի հասուն բովանդակության հնարավորությունը</string>
@@ -638,4 +661,5 @@ Second \"item\" text"</string>
   <string name="morphe_share_post_content_preparing">Պատրաստվում է կիսվելուն...</string>
   <!-- Shared Reddit strings -->
   <string name="morphe_filters_saved">Թարմացրեք ленտան՝ փոփոխությունները կիրառելու համար</string>
+  <!-- misc.assistant.settingsAssistantPatch -->
 </resources>
