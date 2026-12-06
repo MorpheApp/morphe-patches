@@ -570,17 +570,8 @@ public final class WebsiteSession {
     /**
      * Runs before {@link #HOOK_SCRIPT} in the pages of the desktop website. Their player requests ask for no ads
      * in another way, and the request that gives the session is made, see {@link #ATTESTATION_REPORT_PATH}.
-     * <p>
-     * The page names the computer of the user agent, Chrome on Windows, where the WebView names the phone:
-     * the platform, the touch points and the screen. The client hints are set in the WebView,
-     * see {@link #setDesktopUserAgentMetadata(WebSettings)}.
      */
-    private static final String DESKTOP_PAGE_SCRIPT = "if(!window.__morpheDesktop){window.__morpheDesktop=true;"
-            + "(function(){function def(o,k,v){try{Object.defineProperty(o,k,{get:function(){return v;},configurable:true});}catch(e){}}"
-            + "def(Navigator.prototype,'platform','Win32');def(Navigator.prototype,'maxTouchPoints',0);"
-            + "def(Screen.prototype,'width',1920);def(Screen.prototype,'height',1080);"
-            + "def(Screen.prototype,'availWidth',1920);def(Screen.prototype,'availHeight',1032);"
-            + "def(window,'devicePixelRatio',1);})();}";
+    private static final String DESKTOP_PAGE_SCRIPT = "window.__morpheDesktop=true;";
 
     /**
      * Report of the desktop website with the attestation of a playback. The server keeps the streams of a video
@@ -775,7 +766,7 @@ public final class WebsiteSession {
     }
 
     /**
-     * Client hints of Chrome on Windows, as the user agent of the desktop website names it
+     * Client hints of Edge on Linux, as the user agent of the desktop website names it
      * (see {@link ClientType#getUserAgent()}). The WebView names itself Android WebView on a phone
      * in navigator.userAgentData and in the Sec-CH-UA headers, whatever its user agent is.
      * They are set through the WebView support library of the WebView, as androidx.webkit does,
@@ -796,12 +787,12 @@ public final class WebsiteSession {
             Map<String, Object> metadata = new HashMap<>();
             metadata.put("BRAND_VERSION_LIST", new String[][]{
                     {"Not:A-Brand", "99", "99.0.0.0"},
-                    {"Google Chrome", majorVersion, fullVersion},
+                    {"Microsoft Edge", majorVersion, majorVersion + ".0.0.0"},
                     {"Chromium", majorVersion, fullVersion},
             });
             metadata.put("FULL_VERSION", fullVersion);
-            metadata.put("PLATFORM", "Windows");
-            metadata.put("PLATFORM_VERSION", "19.0.0");
+            metadata.put("PLATFORM", "Linux");
+            metadata.put("PLATFORM_VERSION", "");
             metadata.put("ARCHITECTURE", "x86");
             metadata.put("MODEL", "");
             metadata.put("MOBILE", false);
