@@ -16,10 +16,15 @@
         <string name="summary_key">"First 'item' text
 Second \"item\" text"</string>
 
+    Optional <setting key>_ai_hint strings are only read by the AI settings search and are never
+    shown in the app. Use them to describe what a setting does, or the problem it fixes, in
+    everyday words that are not already in the title or summary.
+
 -->
 <resources>
     <!-- layout.theme.splashAnimationPatch -->
     <string name="morphe_splash_screen_style_title">Startup animation</string>
+    <string name="morphe_splash_screen_style_ai_hint">The animated logo shown while the app opens at launch</string>
     <string name="morphe_splash_screen_style_entry_1">Disabled</string>
     <string name="morphe_splash_screen_style_entry_2">Color</string>
     <string name="morphe_splash_screen_style_entry_3">Morphe Color</string>
@@ -31,6 +36,7 @@ Second \"item\" text"</string>
 
     <!-- layout.branding.baseCustomBrandingPatch -->
     <string name="morphe_custom_branding_name_title">App name</string>
+    <string name="morphe_custom_branding_name_ai_hint">The name shown under the app icon on the launcher</string>
 
     <!-- layout.theme.baseThemePatch -->
     <string name="morphe_theme_color_dark_title">Dark theme background</string>
@@ -102,6 +108,7 @@ This setting will not change the icon in any of these locations:
 
 To change the icon everywhere, patch again and change the \'App icon\' patch option"</string>
     <string name="morphe_custom_branding_notification_icon_title">Notification icon</string>
+    <string name="morphe_custom_branding_notification_icon_ai_hint">The small icon in the status bar and notifications</string>
     <string name="morphe_custom_branding_notification_icon_entry_1">Match app icon</string>
     <string name="morphe_custom_branding_notification_icon_entry_2" translatable="false">Morphe</string>
     <string name="morphe_custom_branding_notification_icon_entry_3">Morphe play</string>
@@ -116,6 +123,7 @@ To change the icon everywhere, patch again and change the \'App icon\' patch opt
     <string name="morphe_spoof_video_streams_summary">"Fixes playback issues for most users by requesting a compatible video stream
 
 If you are a YouTube Premium user, this setting may not be required"</string>
+    <string name="morphe_spoof_video_streams_ai_hint">Fixes videos that won\'t play, keep loading or buffering, or show a playback error or \'content isn\'t available\'</string>
     <string name="morphe_spoof_video_streams_no_clients_toast">Could not fetch any client streams</string>
     <!-- 'Default client' must use the same translation as morphe_spoof_video_streams_client_type_title -->
     <string name="morphe_spoof_video_streams_client_failing_dialog_title">Default client does not work</string>
@@ -259,6 +267,7 @@ To sign in, press continue below"</string>
     <string name="morphe_disable_notification_media_seekbar_title">Disable seekbar</string>
     <string name="morphe_disable_notification_media_seekbar_summary">Prevents dragging the seekbar on the lock screen and notification panel</string>
     <string name="morphe_seek_notification_media_prev_next_title">Seek with Previous &amp; Next buttons</string>
+    <string name="morphe_seek_notification_media_prev_next_ai_hint">Make the notification and lock screen buttons skip forward and back instead of changing tracks</string>
     <string name="morphe_seek_notification_media_prev_next_summary">Changes controls for media notification, lock screen, and headphone to seek instead of changing videos</string>
     <string name="morphe_seek_notification_media_rewind_length_title">Rewind length</string>
     <string name="morphe_seek_notification_media_rewind_length_summary">Seconds to rewind with the Previous button</string>
@@ -286,6 +295,7 @@ To sign in, press continue below"</string>
 
     <!-- misc.audio.silence.skipSilencePatch -->
     <string name="morphe_skip_silence_title">Skip silence</string>
+    <string name="morphe_skip_silence_ai_hint">Skip the quiet parts with no sound</string>
     <string name="morphe_skip_silence_summary">Automatically skips silent pauses in video audio</string>
     <string name="morphe_skip_silence_minimum_pause_title">Minimum pause length</string>
     <string name="morphe_skip_silence_minimum_pause_summary">Only pauses at least this long are shortened. Takes effect when the next video starts</string>
@@ -349,6 +359,7 @@ Ask the AI for shorter code, or paste the code in parts."</string>
 
     <!-- video.quality.rememberVideoQualityPatch -->
     <string name="morphe_remember_video_quality_last_selected_title">Remember video quality</string>
+    <string name="morphe_remember_video_quality_last_selected_ai_hint">Keep the resolution you picked instead of the app changing it</string>
     <string name="morphe_remember_video_quality_last_selected_summary">Applies your manual quality selection to all future videos</string>
     <string name="morphe_remember_video_quality_last_selected_toast_title">Quality change notifications</string>
     <string name="morphe_remember_video_quality_last_selected_toast_summary">Shows a notification when a new default quality is saved</string>
@@ -410,6 +421,7 @@ Turn on \'Spoof video streams\' to fix playback"</string>
 
     <!-- misc.spoof.appversion.spoofAppVersionPatch -->
     <string name="morphe_spoof_app_version_title">Spoof app version</string>
+    <string name="morphe_spoof_app_version_ai_hint">Bring back an older look and layout of the app</string>
     <string name="morphe_spoof_app_version_summary">Tricks the server into thinking you are using an older app version to restore legacy UI features</string>
     <string name="morphe_spoof_app_version_user_dialog_message">"App version will be spoofed to an older version.
 
@@ -530,6 +542,7 @@ The ID of the video you watch is sent to the Return YouTube Dislike API, and you
     <string name="morphe_change_start_page_entry_search">Search</string>
     <string name="morphe_change_start_page_entry_subscriptions">Subscriptions</string>
     <string name="morphe_change_start_page_title">Start page</string>
+    <string name="morphe_change_start_page_ai_hint">Which tab or page the app opens on, such as Subscriptions, Explore or Library</string>
     <string name="morphe_action_buttons_screen_title">Action buttons</string>
     <string name="morphe_flyout_menu_screen_title">Flyout menu</string>
     <string name="morphe_miniplayer_screen_title">Miniplayer</string>
@@ -542,6 +555,7 @@ The ID of the video you watch is sent to the Return YouTube Dislike API, and you
     <string name="morphe_download_force_4k_title">Force 4K download availability</string>
     <string name="morphe_glass_opacity_title">Glass opacity</string>
     <string name="morphe_header_logo_title">Header logo</string>
+    <string name="morphe_header_logo_ai_hint">The logo in the top left corner of the home screen</string>
     <string name="morphe_hide_action_bar_title">Hide action bar</string>
     <string name="morphe_hide_cast_button_title">Hide Cast button</string>
     <string name="morphe_hide_comments_button_title">Hide Comments button</string>

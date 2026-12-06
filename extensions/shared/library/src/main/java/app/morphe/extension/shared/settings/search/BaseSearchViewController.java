@@ -19,9 +19,11 @@ import android.app.Activity;
 import android.content.Context;
 import android.content.SharedPreferences;
 import android.graphics.Color;
+import android.graphics.Typeface;
 import android.graphics.drawable.Drawable;
 import android.graphics.drawable.GradientDrawable;
 import android.os.Build;
+import android.util.TypedValue;
 import android.preference.Preference;
 import android.preference.PreferenceCategory;
 import android.preference.PreferenceGroup;
@@ -39,6 +41,7 @@ import android.widget.EditText;
 import android.widget.FrameLayout;
 import android.widget.ListView;
 import android.widget.SearchView;
+import android.widget.TextView;
 import android.widget.Toolbar;
 import android.window.OnBackInvokedCallback;
 import android.window.OnBackInvokedDispatcher;
@@ -108,6 +111,16 @@ public abstract class BaseSearchViewController {
      */
     @Nullable
     protected Pattern currentQueryPattern;
+
+    @Nullable
+    protected SearchAssistant searchAssistant;
+    /**
+     * Rows of the search assistant, shown above the search results while the query is
+     * {@link #assistantRowsQuery}.
+     */
+    private List<SearchAssistant.Row> assistantRows = Collections.emptyList();
+    @Nullable
+    private String assistantRowsQuery;
 
     /**
      * Result rows read the preferences when they are bound, so any preference that updates itself
@@ -385,6 +398,9 @@ public abstract class BaseSearchViewController {
                     if (!queryTrimmed.isEmpty()) {
                         searchHistoryManager.saveSearchQuery(queryTrimmed);
                     }
+                    if (searchAssistant != null && isSearchActive) {
+                        searchAssistant.onQueryChanged(queryTrimmed, true);
+                    }
                 } catch (Exception ex) {
                     Logger.printException(() -> "onQueryTextSubmit failure", ex);
                 }
@@ -402,6 +418,9 @@ public abstract class BaseSearchViewController {
                         return true;
                     }
 
+                    if (!trimmedText.equals(assistantRowsQuery)) {
+                        clearAssistantRows();
+                    }
                     if (trimmedText.isEmpty()) {
                         // If empty query: show history.
                         hideSearchResults();
@@ -410,6 +429,9 @@ public abstract class BaseSearchViewController {
                         // If it has search text: hide history and show search results.
                         hideSearchHistory();
                         filterAndShowResults(newText);
+                    }
+                    if (searchAssistant != null) {
+                        searchAssistant.onQueryChanged(trimmedText, false);
                     }
                 } catch (Exception ex) {
                     Logger.printException(() -> "onQueryTextChange failure", ex);
@@ -529,12 +551,20 @@ public abstract class BaseSearchViewController {
         String queryLower = Utils.normalizeTextToLowercase(query);
         currentQueryPattern = Pattern.compile(Pattern.quote(queryLower), Pattern.CASE_INSENSITIVE);
 
+        // Settings the assistant shows are not repeated in the results.
+        Set<BaseSearchResultItem> assistantItems = new HashSet<>();
+        for (SearchAssistant.Row row : assistantRows) {
+            if (row.item != null) {
+                assistantItems.add(row.item);
+            }
+        }
+
         // Collect matched items first.
         List<BaseSearchResultItem> matched = new ArrayList<>();
         int matchCount = 0;
         for (BaseSearchResultItem item : allSearchItems) {
             if (matchCount >= MAX_SEARCH_RESULTS) break; // Stop after collecting max results.
-            if (item.matchesQuery(queryLower)) {
+            if (item.matchesQuery(queryLower) && !assistantItems.contains(item)) {
                 matched.add(item);
                 matchCount++;
             }
@@ -551,7 +581,7 @@ public abstract class BaseSearchViewController {
                     for (Setting<?> parentSetting : parentSettings) {
                         BaseSearchResultItem parentItem = keyToSearchItem.get(parentSetting.key);
                         if (parentItem != null && !addedParentKeys.contains(parentSetting.key)) {
-                            if (!parentItem.matchesQuery(queryLower)) {
+                            if (!parentItem.matchesQuery(queryLower) && !assistantItems.contains(parentItem)) {
                                 filteredSearchItems.add(parentItem);
                             }
                             addedParentKeys.add(parentSetting.key);
@@ -580,6 +610,7 @@ public abstract class BaseSearchViewController {
             filteredSearchItems.clear();
             filteredSearchItems.addAll(displayItems);
         }
+        addAssistantRows(!assistantItems.isEmpty());
         // Show "No results found" if search results are empty.
         if (filteredSearchItems.isEmpty()) {
             Preference noResultsPreference = new Preference(activity);
@@ -593,6 +624,89 @@ public abstract class BaseSearchViewController {
 
         searchResultsAdapter.notifyDataSetChanged();
         overlayContainer.setVisibility(View.VISIBLE);
+    }
+
+    /**
+     * Puts the rows of the search assistant above the search results. Each setting gets the path
+     * heading the search results have, unless the setting before it has the same path.
+     *
+     * @param hasAssistantSettings If any assistant row is a setting.
+     */
+    private void addAssistantRows(boolean hasAssistantSettings) {
+        if (assistantRows.isEmpty()) {
+            return;
+        }
+        List<BaseSearchResultItem> rows = new ArrayList<>(2 * assistantRows.size() + 1);
+        String currentPath = null;
+        for (SearchAssistant.Row row : assistantRows) {
+            if (row.view != null) {
+                rows.add(new BaseSearchResultItem.ViewItem(row.view));
+                currentPath = null;
+                continue;
+            }
+            BaseSearchResultItem item = row.item;
+            if (item == null) {
+                continue;
+            }
+            if (!item.navigationPath.isEmpty() && !item.navigationPath.equals(currentPath)) {
+                rows.add(new BaseSearchResultItem.GroupHeaderItem(item.navigationPath, item.navigationKeys));
+            }
+            currentPath = item.navigationPath;
+            rows.add(item);
+        }
+        if (hasAssistantSettings && !filteredSearchItems.isEmpty()) {
+            rows.add(new BaseSearchResultItem.ViewItem(
+                    createSectionHeader(str("morphe_settings_search_more_results"))));
+        }
+        filteredSearchItems.addAll(0, rows);
+    }
+
+    private View createSectionHeader(String text) {
+        TextView view = new TextView(activity);
+        view.setText(text);
+        view.setPadding(Dim.dp16, Dim.dp16, Dim.dp16, Dim.dp4);
+        ThemeUtils.setThemeTextStyle(view, android.R.attr.textAppearanceSmall,
+                android.R.attr.textColorSecondary);
+        view.setTextSize(TypedValue.COMPLEX_UNIT_SP, 14);
+        view.setTypeface(view.getTypeface(), Typeface.BOLD);
+        return view;
+    }
+
+    private void clearAssistantRows() {
+        assistantRows = Collections.emptyList();
+        assistantRowsQuery = null;
+    }
+
+    /**
+     * @param assistant Adds its results above the search results, or null for none.
+     */
+    public void setSearchAssistant(@Nullable SearchAssistant assistant) {
+        searchAssistant = assistant;
+    }
+
+    /**
+     * @return The trimmed text of the search field.
+     */
+    public String getCurrentQuery() {
+        CharSequence query = searchView.getQuery();
+        return query != null ? query.toString().trim() : "";
+    }
+
+    /**
+     * Shows rows of the search assistant above the search results, replacing any shown before.
+     *
+     * @param query The query the rows are for. They are dropped if the query changed since.
+     * @param rows  Empty to show only the search results.
+     */
+    public void showAssistantRows(String query, List<SearchAssistant.Row> rows) {
+        if (!isSearchActive || !query.equals(getCurrentQuery())) {
+            return;
+        }
+        assistantRows = new ArrayList<>(rows);
+        assistantRowsQuery = query;
+        if (!query.isEmpty()) {
+            filterAndShowResults(query);
+        }
     }
 
     /**
@@ -634,6 +748,10 @@ public abstract class BaseSearchViewController {
     public void closeSearch() {
         isSearchActive = false;
         isShowingSearchHistory = false;
+        clearAssistantRows();
+        if (searchAssistant != null) {
+            searchAssistant.onSearchClosed();
+        }
         Setting.preferences.preferences.unregisterOnSharedPreferenceChangeListener(preferenceChangeListener);
 
         if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.TIRAMISU && nativeBackCallback != null) {
@@ -670,7 +788,11 @@ public abstract class BaseSearchViewController {
      * Shows the search history if enabled.
      */
     protected void showSearchHistory() {
-        if (searchHistoryManager.isSearchHistoryEnabled()) {
+        View assistantHeader = searchAssistant != null
+                ? searchAssistant.getHistoryHeaderView()
+                : null;
+        searchHistoryManager.setHeaderView(assistantHeader);
+        if (searchHistoryManager.isSearchHistoryEnabled() || assistantHeader != null) {
             overlayContainer.setVisibility(View.VISIBLE);
             searchHistoryManager.showSearchHistory();
             isShowingSearchHistory = true;
@@ -706,6 +828,14 @@ public abstract class BaseSearchViewController {
         if (isSearchActive && !isShowingSearchHistory) {
             searchResultsAdapter.notifyDataSetChanged();
         }
+    }
+
+    public List<BaseSearchResultItem> getSearchItems() {
+        return Collections.unmodifiableList(allSearchItems);
+    }
+
+    public BasePreferenceFragment getFragment() {
+        return fragment;
     }
 
     @Nullable
