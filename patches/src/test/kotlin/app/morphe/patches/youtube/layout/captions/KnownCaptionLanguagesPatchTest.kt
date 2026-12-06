@@ -23,6 +23,8 @@ import com.android.tools.smali.dexlib2.iface.instruction.FiveRegisterInstruction
 import com.android.tools.smali.dexlib2.iface.instruction.OffsetInstruction
 import com.android.tools.smali.dexlib2.iface.instruction.OneRegisterInstruction
 import com.android.tools.smali.dexlib2.iface.instruction.ReferenceInstruction
+import com.android.tools.smali.dexlib2.iface.instruction.NarrowLiteralInstruction
+import com.android.tools.smali.dexlib2.iface.instruction.SwitchPayload
 import com.android.tools.smali.dexlib2.iface.instruction.TwoRegisterInstruction
 import com.android.tools.smali.dexlib2.iface.reference.FieldReference
 import com.android.tools.smali.dexlib2.iface.reference.MethodReference
@@ -253,30 +255,64 @@ class KnownCaptionLanguagesPatchTest {
                 )
                 val restore = remap.instructionMatches.single()
                 val remapCode = remap.method.implementation!!.instructions.toList()
-                val selectedTrack = remapCode[restore.index - 1] as TwoRegisterInstruction
-                val restoreCall = restore.getInstruction<FiveRegisterInstruction>()
-                assertEquals(Opcode.IGET_OBJECT, selectedTrack.opcode)
-                assertEquals(selectedTrack.registerB, restoreCall.registerC)
-                assertEquals(selectedTrack.registerA, restoreCall.registerD)
-                assertEquals(Opcode.MOVE_RESULT_OBJECT, remapCode[restore.index + 1].opcode)
+                val inputRead = restore.index - 3
+                val selectedTrack = remapCode[inputRead] as TwoRegisterInstruction
+                val candidate = (remapCode[restore.index - 2] as OneRegisterInstruction).registerA
+                assertEquals(Opcode.CONST_4, remapCode[restore.index - 2].opcode)
+                assertEquals(0, (remapCode[restore.index - 2] as NarrowLiteralInstruction).narrowLiteral)
                 assertEquals(Opcode.CHECK_CAST, remapCode[restore.index + 2].opcode)
-                assertEquals(Opcode.IF_EQZ, remapCode[restore.index + 3].opcode)
-                val keyRead = remapCode[restore.index + 4] as TwoRegisterInstruction
-                assertEquals(selectedTrack.registerA, keyRead.registerB)
-                val lookup = remapCode[restore.index + 5] as FiveRegisterInstruction
-                assertEquals(keyRead.registerA, lookup.registerD)
-                val languageLookup = (lookup as ReferenceInstruction).reference as MethodReference
-                assertEquals(listOf("Ljava/lang/String;"), languageLookup.parameterTypes.map(CharSequence::toString))
-                assertEquals(videoIdGetter.classDef.type, languageLookup.returnType)
-                val nativeResult = remapCode[restore.index + 6] as OneRegisterInstruction
-                val nullResult = remapCode[restore.index + 7] as OneRegisterInstruction
-                val nativeWrite = remapCode[restore.index + 8] as TwoRegisterInstruction
+                assertEquals(videoIdGetter.classDef.type,
+                    ((remapCode[restore.index + 2] as ReferenceInstruction).reference).toString())
+                assertEquals(Opcode.IF_NEZ, remapCode[restore.index - 1].opcode)
+                assertEquals(Opcode.MOVE_OBJECT, remapCode[restore.index + 3].opcode)
+                assertEquals(candidate, (remapCode[restore.index + 3] as TwoRegisterInstruction).registerA)
+                assertEquals(selectedTrack.registerA, (remapCode[restore.index + 3] as TwoRegisterInstruction).registerB)
+                val post = remapCode.indexOfFirst {
+                    ((it as? ReferenceInstruction)?.reference as? MethodReference)?.name == "restoreTranslationAfterAudioChange"
+                }
+                val postCall = remapCode[post] as FiveRegisterInstruction
+                assertEquals(selectedTrack.registerB, postCall.registerC)
+                assertEquals(candidate, postCall.registerD)
+                assertEquals(Opcode.IF_EQZ, remapCode[post - 1].opcode)
+                assertEquals(candidate, (remapCode[post - 1] as OneRegisterInstruction).registerA)
+                val lookupResult = remapCode[post - 2] as OneRegisterInstruction
+                assertEquals(Opcode.MOVE_RESULT_OBJECT, lookupResult.opcode)
+                assertEquals(lookupResult.registerA, postCall.registerE)
+                assertTrue(candidate !in setOf(selectedTrack.registerA, selectedTrack.registerB, lookupResult.registerA))
+                // No native instruction can overwrite the provenance local during its live interval.
+                assertTrue(remapCode.subList(restore.index + 4, post).none {
+                    it.opcode.setsRegister() && (it as OneRegisterInstruction).registerA == candidate
+                })
+                val addresses = remapCode.runningFold(0) { address, instruction -> address + instruction.codeUnits }
+                for ((i, instruction) in remapCode.withIndex()) {
+                    if (instruction is OffsetInstruction && instruction.opcode != Opcode.PACKED_SWITCH &&
+                        instruction.opcode != Opcode.SPARSE_SWITCH && instruction.opcode != Opcode.FILL_ARRAY_DATA) {
+                        val target = addresses.indexOf(addresses[i] + instruction.codeOffset)
+                        assertTrue(target >= 0)
+                        if (target in (inputRead + 1)..post) assertTrue(i in inputRead..post,
+                            "External branch must not bypass provenance initialization")
+                    }
+                }
+                for ((i, instruction) in remapCode.withIndex()) {
+                    if (instruction.opcode in setOf(Opcode.PACKED_SWITCH, Opcode.SPARSE_SWITCH)) {
+                        val payload = remapCode[addresses.indexOf(addresses[i] + (instruction as OffsetInstruction).codeOffset)] as SwitchPayload
+                        for (element in payload.switchElements) {
+                            val target = addresses.indexOf(addresses[i] + element.offset)
+                            if (target in (inputRead + 1)..post) assertTrue(i in inputRead..post,
+                                "Switch must not bypass provenance initialization")
+                        }
+                    }
+                }
+                for (block in remap.method.implementation!!.tryBlocks) for (handler in block.exceptionHandlers) {
+                    assertTrue(addresses.indexOf(handler.handlerCodeAddress) !in (inputRead + 1)..post,
+                        "Exception handler must not enter with an undefined provenance local")
+                }
+                val nullResult = remapCode[post + 4] as OneRegisterInstruction
+                val nativeWrite = remapCode[post + 5] as TwoRegisterInstruction
                 assertEquals(Opcode.IF_EQZ, nullResult.opcode)
-                assertEquals(nativeResult.registerA, nullResult.registerA)
                 assertEquals(Opcode.IPUT_OBJECT, nativeWrite.opcode)
-                assertEquals(nativeResult.registerA, nativeWrite.registerA)
+                assertEquals(lookupResult.registerA, nativeWrite.registerA)
                 assertEquals(selectedTrack.registerB, nativeWrite.registerB)
-                assertEquals((selectedTrack as ReferenceInstruction).reference, (nativeWrite as ReferenceInstruction).reference)
                 assertEquals(nullResult.codeUnits + nativeWrite.codeUnits, (nullResult as OffsetInstruction).codeOffset)
 
                 val request = Fingerprint(

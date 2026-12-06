@@ -57,7 +57,12 @@ public final class KnownCaptionLanguages {
     }
     private record Selection(WeakReference<Dispatcher> dispatcher, WeakReference<Object> catalog,
                              Event event, CaptionTrackInterface track, String video,
-                             boolean shorts, boolean suppressed) {}
+                             @Nullable Boolean shorts, boolean suppressed) {
+        AutoCaptionsPatch.ManualVisibility memory() {
+            return shorts == null ? AutoCaptionsPatch.ManualVisibility.UNSET
+                    : AutoCaptionsPatch.rememberedVisibility(shorts);
+        }
+    }
 
     private static final int MAX_SESSIONS = 8;
     private static final LinkedHashMap<String, Session> sessions = new LinkedHashMap<>(MAX_SESSIONS, 0.75f, true);
@@ -274,18 +279,19 @@ public final class KnownCaptionLanguages {
                 dispatcher instanceof SubtitleManagerInterface manager ? manager : null);
     }
 
-    static synchronized boolean selectionUsesShorts(Dispatcher dispatcher, Event event, boolean currentScope) {
+    @Nullable
+    static synchronized Boolean selectionUsesShorts(Dispatcher dispatcher, Event event, @Nullable Boolean currentScope) {
         // A replay keeps the scope of that exact native event, even if another player has moved in front.
         if (!hasSessionEvidence || Settings.CAPTION_KNOWN_AUDIO_LANGUAGES.get().isEmpty()) return currentScope;
         String nonce = selectionNonce(event.patch_captionPlaybackNonce(), dispatcher.patch_captionPlaybackNonce());
         Session current = nonce == null ? null : sessions.get(nonce);
         Selection selection = current == null ? null : current.selection;
         return selection != null && selection.event == event && selection.dispatcher.get() == dispatcher
-                ? selection.shorts : currentScope;
+                && selection.shorts != null ? selection.shorts : currentScope;
     }
 
     static synchronized boolean filter(boolean baselineDisabled, Dispatcher dispatcher, Event event,
-            CaptionTrackInterface track, boolean forced, int reason, boolean shorts,
+            CaptionTrackInterface track, boolean forced, int reason, @Nullable Boolean shorts,
             AutoCaptionsPatch.ManualVisibility memory) {
         String languages = Settings.CAPTION_KNOWN_AUDIO_LANGUAGES.get();
         if (languages.isEmpty()) return baselineDisabled;
@@ -301,9 +307,25 @@ public final class KnownCaptionLanguages {
             traceDecision("session-unavailable", reason, memory, baselineDisabled, baselineDisabled);
             return baselineDisabled;
         }
+        if (AutoCaptionsPatch.isManualSelection(reason) && !baselineDisabled
+                && PreferredCaptionLanguagePatch.canDisplayTrack(track)) {
+            session(nonce).selection = new Selection(new WeakReference<>(dispatcher), new WeakReference<>(catalog),
+                    event, track, video, shorts, false);
+            traceDecision("manual-selection", reason, memory, baselineDisabled, baselineDisabled);
+            return baselineDisabled;
+        }
+        Session previous = sessions.get(nonce);
+        Selection previousSelection = previous == null ? null : previous.selection;
+        // A manual choice belongs to the playback, and stays when its audio and caption tracks change.
+        if (previousSelection != null
+                && AutoCaptionsPatch.isManualSelection(previousSelection.event.patch_captionSelectionReason())
+                && previousSelection.dispatcher.get() == dispatcher && previousSelection.video.equals(video)
+                && selectionNonce(previousSelection.event.patch_captionPlaybackNonce(), nonce) != null) {
+            traceDecision("manual-playback", reason, memory, baselineDisabled, baselineDisabled);
+            return baselineDisabled;
+        }
         if (!eligible(baselineDisabled, forced, reason, memory)
                 || !PreferredCaptionLanguagePatch.canDisplayTrack(track)) {
-            Session previous = sessions.get(nonce);
             if (previous != null) previous.selection = null;
             traceDecision("native-selection", reason, memory, baselineDisabled, baselineDisabled);
             return baselineDisabled;
@@ -330,7 +352,9 @@ public final class KnownCaptionLanguages {
 
     static synchronized void onNativeTrackCleared(Object dispatcher, String nonce) {
         Session current = sessions.get(nonce);
-        if (current != null && current.selection != null && current.selection.dispatcher.get() == dispatcher) {
+        if (current != null && current.selection != null && current.selection.dispatcher.get() == dispatcher
+                && !AutoCaptionsPatch.isManualSelection(current.selection.event.patch_captionSelectionReason())) {
+            // A clear discards automatic replay, but does not forget a manual choice for this playback.
             current.selection = null;
             CaptionPlaybackTrace.ccNativeClear(dispatcher);
         }
@@ -362,7 +386,8 @@ public final class KnownCaptionLanguages {
             return null;
         }
         if (selection.dispatcher.get() != dispatcher
-                || selectionNonce(selection.event.patch_captionPlaybackNonce(), nonce) == null) {
+                || selectionNonce(selection.event.patch_captionPlaybackNonce(), nonce) == null
+                || AutoCaptionsPatch.captionScope(manager) == AutoCaptionsPatch.CaptionScope.NOT_OWNED) {
             CaptionPlaybackTrace.ccDubLookup(dispatcher, "selection-owner-mismatch");
             return null;
         }
@@ -372,7 +397,7 @@ public final class KnownCaptionLanguages {
             return null;
         }
         if (!eligible(false, false, selection.event.patch_captionSelectionReason(),
-                AutoCaptionsPatch.rememberedVisibility(selection.shorts))) {
+                selection.memory())) {
             CaptionPlaybackTrace.ccDubLookup(dispatcher, "selection-ineligible");
             return null;
         }
@@ -383,10 +408,35 @@ public final class KnownCaptionLanguages {
         return selection.track;
     }
 
+    /**
+     * Injection point.
+     * Called with the track of the new audio that matches the track
+     * that {@link #restoreSuppressedTrackForAudioChange} returned.
+     *
+     * @return The matching track, or if the restored track is a translation that the new audio
+     *         has no track for, the same translation of the caption source of the new audio.
+     */
+    @Nullable
+    public static synchronized CaptionTrackInterface restoreTranslationAfterAudioChange(
+            Dispatcher dispatcher, @Nullable CaptionTrackInterface saved, @Nullable CaptionTrackInterface remapped) {
+        if (remapped != null || saved == null) return remapped;
+        try {
+            if (!(saved instanceof AutoTranslateCaptionsPatch.CaptionTrackInterface translated)
+                    || !AutoTranslateCaptionsPatch.isTranslationTrack(translated)
+                    || !(dispatcher instanceof SubtitleManagerInterface manager)) return null;
+            CaptionTrackInterface source = PreferredCaptionLanguagePatch.blockTranslationSource(manager, saved);
+            if (!(source instanceof AutoTranslateCaptionsPatch.CaptionTrackInterface original)) return null;
+            return AutoTranslateCaptionsPatch.createTranslation(original,
+                    translated.patch_getLanguageCode(), Locale.getDefault());
+        } catch (Exception ex) {
+            Logger.printException(() -> "restoreTranslationAfterAudioChange failure", ex);
+            return null;
+        }
+    }
+
     static boolean eligible(boolean baselineDisabled, boolean forced, int reason,
                             AutoCaptionsPatch.ManualVisibility memory) {
         return !baselineDisabled && !forced && (reason == 0 || reason == 2)
-                && memory != AutoCaptionsPatch.ManualVisibility.ON
                 && memory != AutoCaptionsPatch.ManualVisibility.OFF;
     }
 
@@ -406,7 +456,7 @@ public final class KnownCaptionLanguages {
             audio = current.confirmed;
         }
         if (selection == null || !eligible(false, false, selection.event.patch_captionSelectionReason(),
-                AutoCaptionsPatch.rememberedVisibility(selection.shorts))) return;
+                selection.memory())) return;
         Dispatcher dispatcher = selection.dispatcher.get();
         Object catalog = selection.catalog.get();
         if (!(dispatcher instanceof SubtitleManagerInterface manager) || catalog == null

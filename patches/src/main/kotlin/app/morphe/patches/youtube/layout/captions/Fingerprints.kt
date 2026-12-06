@@ -620,7 +620,8 @@ internal object SubtitleManagerDefaultTrackGateFingerprint : Fingerprint(
     filters = listOf(
         methodCall(reference = { SubtitleManagerFingerprintClassFingerprint.originalMethod }),
         opcode(Opcode.MOVE_RESULT, MatchAfterImmediately()),
-        opcode(Opcode.IF_EQZ, MatchAfterImmediately()),
+        // Within, as the gate is matched again after Miniplayer hooks the result.
+        opcode(Opcode.IF_EQZ, MatchAfterWithin(5)),
         opcode(Opcode.NEW_INSTANCE, MatchAfterImmediately()),
         methodCall(
             reference = { DefaultCaptionTrackFingerprint.originalMethod },
@@ -639,7 +640,8 @@ internal object SubtitleManagerManifestTrackGateFingerprint : Fingerprint(
     filters = listOf(
         methodCall(reference = { SubtitleManagerFingerprintClassFingerprint.originalMethod }),
         opcode(Opcode.MOVE_RESULT, MatchAfterImmediately()),
-        opcode(Opcode.IF_EQZ, MatchAfterImmediately()),
+        // Within, as the gate is matched again after Miniplayer hooks the result.
+        opcode(Opcode.IF_EQZ, MatchAfterWithin(5)),
         opcode(Opcode.NEW_INSTANCE, MatchAfterImmediately()),
         methodCall(
             definingClass = "this",
@@ -1812,5 +1814,35 @@ internal object BottomSheetBehaviorSetStateFingerprint : Fingerprint(
     parameters = listOf("I"),
     filters = listOf(
         string("Cannot set state: 5"),
+    )
+)
+
+/**
+ * Playback modality of a player. The matched field is the surface of the player view,
+ * which is null if no view shows the video.
+ */
+internal object PlaybackModalitySurfaceFingerprint : Fingerprint(
+    accessFlags = listOf(AccessFlags.PUBLIC, AccessFlags.FINAL),
+    returnType = "V",
+    parameters = listOf("Z"),
+    filters = listOf(
+        fieldAccess(opcode = Opcode.IGET_OBJECT, definingClass = "this"),
+        opcode(Opcode.IF_EQZ, location = MatchAfterImmediately()),
+        string("Error: no UI elements available to display video"),
+    )
+)
+
+/**
+ * 21.42+ Unwraps a playback session wrapper to the session it wraps.
+ */
+internal fun playbackSessionUnwrapFingerprint(sessionType: String) = Fingerprint(
+    isStatic = true,
+    returnType = sessionType,
+    parameters = listOf(sessionType),
+    filters = listOf(
+        opcode(Opcode.INSTANCE_OF),
+        opcode(Opcode.IF_EQZ, location = MatchAfterImmediately()),
+        opcode(Opcode.CHECK_CAST, location = MatchAfterImmediately()),
+        methodCall(parameters = listOf(), returnType = sessionType, location = MatchAfterImmediately()),
     )
 )

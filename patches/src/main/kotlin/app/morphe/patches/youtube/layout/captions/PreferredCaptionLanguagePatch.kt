@@ -12,10 +12,13 @@ import app.morphe.patcher.Fingerprint
 import app.morphe.patcher.extensions.InstructionExtensions.addInstructions
 import app.morphe.patcher.patch.mutableClassDefBy
 import app.morphe.patcher.patch.patch
+import app.morphe.patcher.util.addInstructionsAtControlFlowLabel
 import app.morphe.patcher.util.addMethod
 import app.morphe.patcher.util.addPatchInterface
+import app.morphe.patcher.util.cloneParameters
 import app.morphe.patcher.util.getReference
 import app.morphe.patches.youtube.misc.extension.sharedExtensionPatch
+import app.morphe.patches.youtube.misc.playservice.is_20_51_or_greater
 import app.morphe.patches.youtube.misc.playservice.is_21_02_or_greater
 import app.morphe.patches.youtube.misc.playservice.is_21_10_or_greater
 import app.morphe.patches.youtube.misc.playservice.is_21_23_or_greater
@@ -34,6 +37,8 @@ import com.android.tools.smali.dexlib2.iface.reference.Reference
 
 private const val EXTENSION_CLASS =
     "Lapp/morphe/extension/youtube/patches/captions/PreferredCaptionLanguagePatch;"
+private const val AUTO_CAPTIONS_CLASS =
+    "Lapp/morphe/extension/youtube/patches/captions/AutoCaptionsPatch;"
 private const val EXTENSION_SUBTITLE_MANAGER_INTERFACE =
     $$"Lapp/morphe/extension/youtube/patches/captions/PreferredCaptionLanguagePatch$SubtitleManagerInterface;"
 private const val EXTENSION_CAPTION_TRACK_INTERFACE =
@@ -335,9 +340,19 @@ internal val preferredCaptionLanguagePatch = patch(
             )
         }
 
+        // 20.51+ passes the reason of the selection.
+        val normalizeReason = if (is_20_51_or_greater) {
+            """
+                invoke-static { p3 }, $EXTENSION_CLASS->normalizeSelectionReason(I)I
+                move-result p3
+            """
+        } else {
+            ""
+        }
         SetSubtitleTrackFingerprint.method.addInstructions(
             0,
             """
+                $normalizeReason
                 invoke-static { p0, p1, p2 }, $EXTENSION_CLASS->onSetSubtitleTrack($EXTENSION_SUBTITLE_MANAGER_INTERFACE${EXTENSION_CAPTION_TRACK_INTERFACE}Ljava/lang/Enum;)$EXTENSION_CAPTION_TRACK_INTERFACE
                 move-result-object p1
                 check-cast p1, $trackType
@@ -372,6 +387,38 @@ internal val preferredCaptionLanguagePatch = patch(
                     $restore
                     move-result-object v$track
                     check-cast v$track, $trackType
+                """
+            )
+        }
+
+        // Restore the remembered caption visibility when a video loads.
+        // Both gates are in the same method. Miniplayer can have hooked them already,
+        // so they are matched again in the method with cloned parameters.
+        // Native code reuses the original parameter registers, and the cloned ones keep the arguments.
+        val gates = listOf(SubtitleManagerDefaultTrackGateFingerprint, SubtitleManagerManifestTrackGateFingerprint)
+        val gateMethod = gates.first().method
+        val playbackType = gateMethod.parameterTypes.first().toString()
+        val playback = gates.first().classDef.fields.single { it.type == playbackType }
+        gateMethod.cloneParameters()
+        gates.forEach { it.clearMatch() }
+        gates.sortedByDescending { it.instructionMatches[1].index }.forEach {
+            val enabled = it.instructionMatches[1]
+            val enabledRegister = enabled.getInstruction<OneRegisterInstruction>().registerA
+
+            // Before the Miniplayer hook, so the playback session it restores still wins.
+            it.method.addInstructionsAtControlFlowLabel(
+                enabled.index + 1,
+                """
+                    move-object/from16 t0, p0
+                    iget-object t1, t0, $playback
+                    if-eqz t1, :unchanged
+                    move-object/from16 t2, p1
+                    if-ne t1, t2, :unchanged
+                    move/from16 t3, v$enabledRegister
+                    invoke-static { t3, t0 }, $AUTO_CAPTIONS_CLASS->enableRememberedCaptions(Z$EXTENSION_SUBTITLE_MANAGER_INTERFACE)Z
+                    move-result v$enabledRegister
+                    :unchanged
+                    nop
                 """
             )
         }

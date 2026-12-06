@@ -237,7 +237,9 @@ final class NekoCapPlayback {
         paint.setTypeface(style.getTypeface());
         float scale = SeekBarPreference.clampToRange(Settings.CAPTION_SCALE) / 100f;
         paint.setTextSize(Math.max(1f, video.height() * .048f * scale * (accessibility ? manager.getFontScale() : 1f)));
-        int cap = Math.max(1, video.pixelWidth() * SeekBarPreference.clampToRange(Settings.CAPTION_WIDTH) / 100);
+        boolean automatic = Settings.automaticCaptionWidth(false, Settings.CAPTION_WIDTH_MODE.get());
+        int percentage = automatic ? 100 : SeekBarPreference.clampToRange(Settings.CAPTION_WIDTH);
+        int cap = Math.max(1, video.pixelWidth() * percentage / 100);
         if (row == null) {
             row = new DualCaptionOverlay.Part(context, true);
             row.setImportantForAccessibility(View.IMPORTANT_FOR_ACCESSIBILITY_NO);
@@ -248,7 +250,6 @@ final class NekoCapPlayback {
                 true, false);
         row.setBackgroundColor(appearance.overlayWindowColor(context,
                 accessibility && style.hasWindowColor() ? style.windowColor : Color.TRANSPARENT));
-        boolean automatic = Settings.automaticCaptionWidth(false, Settings.CAPTION_WIDTH_MODE.get());
         row.setAutomaticWidth(automatic);
         int width = automatic ? row.automaticBoxWidth(cap) : cap;
         row.measure(View.MeasureSpec.makeMeasureSpec(width, View.MeasureSpec.EXACTLY),

@@ -657,6 +657,8 @@ public final class CaptionTracks {
 
         Utils.runOnMainThreadNowOrLater(() -> {
             try {
+                // Playback updates the installed producer normally; only paused playback needs a preview.
+                if (VideoState.getCurrent() != VideoState.PAUSED) return;
                 if (!(request instanceof TranslatedCaptionPensPatch.CaptionRequestInterface captionRequest)
                         || !(result instanceof StableCaptionBlocks.Timeline timeline)) return;
                 Track selected = track(captionRequest.patch_getCaptionTrack());
