@@ -16,6 +16,10 @@
         <string name="summary_key">"First 'item' text
 Second \"item\" text"</string>
 
+    Optional <setting key>_ai_hint strings are only read by the AI settings search and are never
+    shown in the app. Use them to describe what a setting does, or the problem it fixes, in
+    everyday words that are not already in the title or summary.
+
 -->
 <resources>
   <!-- misc.settings.settingsResourcePatch -->
@@ -23,6 +27,8 @@ Second \"item\" text"</string>
   <string name="morphe_settings_save">پاشکەوتکردن</string>
   <string name="morphe_settings_reset">ڕیسێت</string>
   <string name="morphe_settings_reset_color">ڕیسێتکردنی ڕەنگ</string>
+  <string name="morphe_settings_move_up">بڕۆ بۆ سەرەوە</string>
+  <string name="morphe_settings_move_down">بڕۆ بۆ خوارەوە</string>
   <string name="morphe_settings_color_invalid">ڕەنگی نادروست</string>
   <string name="morphe_settings_restart_title">پێویستە ئەپەکە دووبارە دەستپێبکرێتەوە</string>
   <string name="morphe_settings_restart_dialog_message">بۆ ئەوەی ئەم گۆڕانکارییە کار بکات، ئەپەکە دووبارە دەستپێبکەرەوە</string>
@@ -37,6 +43,7 @@ Second \"item\" text"</string>
   <string name="morphe_settings_search_no_results_title">هیچ ئەنجامێک نەدۆزرایەوە بۆ \'%s\'</string>
   <string name="morphe_settings_search_no_results_summary">وشەیەکی تر تاقی بکەرەوە</string>
   <string name="morphe_settings_search_recent_searches">گەڕانەکانی دواییەکان</string>
+  <string name="morphe_settings_search_more_results">زیاتر لە ئەنجامەکان</string>
   <string name="morphe_settings_search_remove_message">لە مێژووی گەڕان لاببرێت؟</string>
   <string name="morphe_settings_search_remove">لابردن لە مێژووی گەڕان</string>
   <string name="morphe_settings_search_clear_history">سڕینەوەی مێژووی گەڕان</string>
@@ -80,6 +87,13 @@ Second \"item\" text"</string>
   <string name="morphe_settings_export_file">هەناردەکردن بۆ فایل</string>
   <string name="morphe_settings_export_file_success">ڕێکخستنەکان بە سەرکەوتوویی هەناردەکران</string>
   <string name="morphe_settings_export_file_failed">هەناردەکردنی ڕێکخستنەکان سەرکەوتوو نەبوو</string>
+  <string name="morphe_settings_copy_too_large_title">ڕێکخستنەکان زۆر گەورەن بۆ کۆپیکردن</string>
+  <string name="morphe_settings_copy_too_large_message">"ڕێکخستنەکانت زۆر گەورەن بۆ ئەوەی هەندێک کیبۆرد کۆپیان بکەن، و ڕەنگە بەشێکی ڕێکخستنەکان ون ببن.
+
+ڕێکخستنەکان بۆ فایلێک وەربگێڕە بۆ هەموویان پاشکەوت بکەیت، یان بێ کۆپیکردنی گەورەترین ڕێکخستنەکان کۆپیان بکە."</string>
+  <string name="morphe_settings_copy_without_large">کۆپی بکە بەبێ گەورەترینەکان</string>
+  <!-- %s is a comma separated list of the setting keys that were not copied -->
+  <string name="morphe_settings_copy_without_large_success">ڕێکخستنەکان کۆپی کران، بەبێ: %s</string>
   <!-- Names which part of Morphe the About dialog is about, under the name "Morphe". The Morphe app says "Manager" in the same place -->
   <string name="morphe_settings_about_component">پاتچەکان</string>
   <string name="morphe_settings_about_version">وەشان</string>
@@ -284,4 +298,6 @@ Second \"item\" text"</string>
   <string name="morphe_settings_delete">سڕینەوە</string>
   <string name="morphe_settings_remove">لابردن</string>
   <string name="morphe_settings_update">نوێکردنەوە</string>
+  <!-- Settings assistant -->
+  <string name="morphe_settings_assistant_model_download_confirm">دابەزاندن</string>
 </resources>

@@ -16,6 +16,10 @@
         <string name="summary_key">"First 'item' text
 Second \"item\" text"</string>
 
+    Optional <setting key>_ai_hint strings are only read by the AI settings search and are never
+    shown in the app. Use them to describe what a setting does, or the problem it fixes, in
+    everyday words that are not already in the title or summary.
+
 -->
 <resources>
   <!-- ad.hideAdsPatch -->
@@ -58,12 +62,19 @@ Second \"item\" text"</string>
   <string name="morphe_feed_auto_scroll_speed_entry_very_fast">Zeer snel</string>
   <string name="morphe_feed_auto_scroll_start">Start automatisch scrollen</string>
   <string name="morphe_feed_auto_scroll_stop">Stop automatisch scrollen</string>
+  <!-- layout.snapscroll.snapFeedScrollPatch -->
+  <string name="morphe_snap_feed_scroll_title">Snap-scrollen van de feed</string>
+  <string name="morphe_snap_feed_scroll_summary_on">Elke swipe glijdt naar de bovenkant van het volgende of vorige bericht. Langzame sleepbewegingen scrollen zoals gewoonlijk</string>
+  <string name="morphe_snap_feed_scroll_summary_off">Swipes scrollen vrij door de feed</string>
   <!-- layout.avatars.highQualityAvatarsPatch -->
   <string name="morphe_high_quality_avatars_title">Hoogwaardige avatars</string>
   <string name="morphe_high_quality_avatars_summary">Toont gebruikersavatars in volledige resolutie</string>
   <!-- layout.backtoexit.disableRefreshOnBackPatch -->
   <string name="morphe_disable_refresh_on_back_title">Uitschakelen vernieuwen bij terug om te afsluiten</string>
   <string name="morphe_disable_refresh_on_back_summary">Teruggaan op de home-feed scrolt niet langer naar boven en laadt niet opnieuw. Druk twee keer op terug om de app te verlaten</string>
+  <!-- layout.exithint.hideExitHintPatch -->
+  <string name="morphe_hide_exit_hint_title">Verberg hint voor afsluiten</string>
+  <string name="morphe_hide_exit_hint_summary">Terug op de home-feed toont niet langer de hint \"swipe nogmaals om af te sluiten\". Druk twee keer op terug om de app te verlaten</string>
   <!-- layout.bottombar.disableBottomBarAutoHidePatch -->
   <string name="morphe_disable_bottom_bar_auto_hide_title">Houd balk zichtbaar tijdens het scrollen</string>
   <string name="morphe_disable_bottom_bar_auto_hide_summary">Houdt de onderste navigatiebalk zichtbaar tijdens het scrollen</string>
@@ -144,6 +155,9 @@ Second \"item\" text"</string>
   <!-- layout.fullwidth.fullWidthFeedMediaPatch -->
   <string name="morphe_full_width_feed_media_title">Feedmedia op volledige breedte</string>
   <string name="morphe_full_width_feed_media_summary">Toont afbeeldingen en video\'s van rand tot rand in de feed en bij berichtdetails, zonder padding aan de zijkanten en afgeronde hoeken</string>
+  <!-- layout.collapsedheaders.collapsedHeadersPatch -->
+  <string name="morphe_collapsed_page_headers_title">Ingeklapte paginakoppen</string>
+  <string name="morphe_collapsed_page_headers_summary">Communities, aangepaste feeds en profielen openen met de kop ingeklapt in de bovenste balk. Scroll omhoog om deze te tonen</string>
   <!-- layout.glassnav.glassNavigationBarPatch -->
   <string name="morphe_glass_navigation_bar_screen_summary_on">Aan</string>
   <string name="morphe_glass_navigation_bar_screen_summary_off">Uit</string>
@@ -159,6 +173,8 @@ Second \"item\" text"</string>
   <string name="morphe_glass_navigation_bar_color_entry_auto">Automatisch</string>
   <string name="morphe_glass_navigation_bar_color_entry_light">Licht</string>
   <string name="morphe_glass_navigation_bar_color_entry_dark">Donker</string>
+  <string name="morphe_glass_navigation_bar_grain_title">Korrel</string>
+  <string name="morphe_glass_navigation_bar_grain_summary">Fijne korrel over het glas, zoals mat acryl. Verbergt ook kleurbanden bij sterke vervaging</string>
   <string name="morphe_glass_navigation_bar_height_title">Hoogte</string>
   <string name="morphe_glass_navigation_bar_height_summary">Hoogte van de balk op telefoons</string>
   <string name="morphe_glass_navigation_bar_label_beside_icon_title">Label naast pictogram</string>
@@ -178,6 +194,10 @@ Second \"item\" text"</string>
   <string name="morphe_glass_navigation_bar_preset_entry_material">Material 3</string>
   <string name="morphe_glass_navigation_bar_preset_entry_one_ui">One UI</string>
   <string name="morphe_glass_navigation_bar_preset_entry_color_os">ColorOS</string>
+  <string name="morphe_glass_navigation_bar_readability_title">Leesbaarheid</string>
+  <string name="morphe_glass_navigation_bar_readability_summary">Verlicht de pagina achter licht matglas en verduistert deze achter donker glas, zodat iconen en labels duidelijk blijven</string>
+  <string name="morphe_glass_navigation_bar_refraction_title">Refractie</string>
+  <string name="morphe_glass_navigation_bar_refraction_summary">Gematteerd glas buigt de pagina achter de randen als een lens</string>
   <string name="morphe_glass_navigation_bar_round_ends_title">Ronde uiteinden</string>
   <string name="morphe_glass_navigation_bar_round_ends_summary_on">Uiteinden zijn volledig rond</string>
   <string name="morphe_glass_navigation_bar_round_ends_summary_off">Uiteinden hebben afgeronde hoeken</string>
@@ -185,9 +205,14 @@ Second \"item\" text"</string>
   <string name="morphe_glass_navigation_bar_search_button_summary_on">Zoeken is een ronde knop naast de navigatiebalk, of onder de zijbalk op tablets. Om deze in de balk te plaatsen, voeg je Zoeken toe in Navigatiebalk bewerken</string>
   <string name="morphe_glass_navigation_bar_search_button_summary_off">Zoeken staat bovenaan Home</string>
   <string name="morphe_glass_navigation_bar_search_button_label">Zoeken</string>
+  <string name="morphe_glass_navigation_bar_shine_title">Glans</string>
+  <string name="morphe_glass_navigation_bar_shine_summary">Licht dat de rand van het glas raakt, helderder in de hoeken, met een zachte gloed langs de bovenkant</string>
   <string name="morphe_glass_navigation_bar_show_labels_title">Labels tonen</string>
   <string name="morphe_glass_navigation_bar_show_labels_summary_on">Knoppen tonen hun labels</string>
   <string name="morphe_glass_navigation_bar_show_labels_summary_off">Knoppen tonen alleen pictogrammen</string>
+  <string name="morphe_glass_navigation_bar_sliding_selection_title">Glijdende selectie</string>
+  <string name="morphe_glass_navigation_bar_sliding_selection_summary_on">De markering glijdt naar de geselecteerde knop</string>
+  <string name="morphe_glass_navigation_bar_sliding_selection_summary_off">De markering verplaatst zich naar de geselecteerde knop zonder te glijden</string>
   <string name="morphe_glass_navigation_bar_strength_title">Contrast</string>
   <string name="morphe_glass_navigation_bar_strength_entry_clear">Wis</string>
   <string name="morphe_glass_navigation_bar_strength_entry_balanced">Gebalanceerd</string>
@@ -274,6 +299,8 @@ Second \"item\" text"</string>
   <string name="morphe_navigation_bar_shortcut_morphe_editor">Morphe-instellingen</string>
   <string name="morphe_navigation_bar_shortcut_popular">Populair</string>
   <string name="morphe_navigation_bar_shortcut_popular_editor">r/popular</string>
+  <string name="morphe_navigation_bar_shortcut_saved">Opgeslagen</string>
+  <string name="morphe_navigation_bar_shortcut_saved_editor">Opgeslagen berichten</string>
   <string name="morphe_navigation_bar_shortcut_settings">Instellingen</string>
   <string name="morphe_navigation_bar_shortcut_settings_editor">Reddit-instellingen</string>
   <string name="morphe_navigation_bar_tab_answers">Antwoorden</string>
@@ -288,7 +315,7 @@ Second \"item\" text"</string>
   <string name="morphe_navigation_bar_tabs_title">Bewerk navigatiebalk</string>
   <string name="morphe_navigation_bar_tabs_dialog_summary_profile">Sleep om de volgorde te wijzigen. Home kan niet worden verwijderd. Als je Jij verwijdert, wordt dit als een pictogram in de bovenbalk weergegeven. Wijzigingen worden toegepast na het herstarten van Reddit.</string>
   <string name="morphe_navigation_bar_tabs_dialog_summary">Sleep om de volgorde te wijzigen. Home en Jij kunnen niet worden verwijderd. Wijzigingen worden toegepast na het herstarten van Reddit.</string>
-  <string name="morphe_navigation_bar_tabs_full">De balk bevat maximaal %d knoppen. Verwijder er een om een andere toe te voegen.</string>
+  <string name="morphe_navigation_bar_tabs_full">De balk bevat maximaal %s knoppen. Verwijder er een om een andere toe te voegen.</string>
   <string name="morphe_navigation_bar_tabs_removed">Verwijderd</string>
   <string name="morphe_subreddit_create_button_title">Maak-knop in communities</string>
   <string name="morphe_subreddit_create_button_summary">Toont een knop om een bericht te maken in communities wanneer \'Maken\' is verwijderd uit de navigatiebalk</string>
@@ -369,6 +396,8 @@ Second \"item\" text"</string>
   <!-- layout.sidebar.customFeedsSidebarRowPatch -->
   <string name="morphe_custom_feeds_sidebar_row_title">Toon Aangepaste Feeds als een eigen rij</string>
   <string name="morphe_custom_feeds_sidebar_row_summary">Verplaatst Aangepaste Feeds uit Communities naar een eigen rij boven Favorieten</string>
+  <string name="morphe_custom_feeds_sidebar_section_title">Toon aangepaste feeds als een eigen sectie</string>
+  <string name="morphe_custom_feeds_sidebar_section_summary">Verplaatst aangepaste feeds vanuit Communities naar een eigen inklapbare sectie boven Favorieten, met een rij voor elk van je aangepaste feeds. Open aangepaste feeds eenmaal om de lijst te vullen</string>
   <!-- layout.sidebar.hideSidebarComponentsPatch -->
   <string name="morphe_hide_about_shelf_title">Info plank verbergen</string>
   <string name="morphe_hide_discover_communities_shelf_title">Plank \"Ontdek communities\" verbergen</string>
@@ -383,6 +412,8 @@ Second \"item\" text"</string>
   <string name="morphe_settings_in_sidebar_title">Toon Morphe-instellingen</string>
   <string name="morphe_settings_in_sidebar_summary">Toont de Morphe-instellingen bovenaan de zijbalk</string>
   <!-- layout.sidepanel.postSidePanelPatch -->
+  <string name="morphe_post_bottom_sheet_title">Post bottom sheet</string>
+  <string name="morphe_post_bottom_sheet_summary">Op smallere schermen openen posts in een sheet over de feed. Veeg bovenaan een post naar beneden, of tik op de feed om deze te sluiten</string>
   <string name="morphe_post_side_panel_title">Zijpaneel voor berichten</string>
   <string name="morphe_post_side_panel_summary">Op brede tabletschermen worden berichten geopend in een paneel naast de feed</string>
   <string name="morphe_post_side_panel_dim_title">Feed dimmen</string>
@@ -406,6 +437,8 @@ Second \"item\" text"</string>
   <!-- layout.statusbar.seeThroughStatusBarPatch -->
   <string name="morphe_see_through_status_bar_title">Transparante statusbalk</string>
   <string name="morphe_see_through_status_bar_summary">De home-feed scrollt omhoog onder de statusbalk en vervaagt erin. Alleen voor telefoon-indeling</string>
+  <string name="morphe_see_through_status_bar_fade_title">Vervaging statusbalk</string>
+  <string name="morphe_see_through_status_bar_fade_summary">Schaduwt de bovenkant van de feed onder de statusbalk zodat de klok en iconen leesbaar blijven. Schakel dit uit voor een volledig transparante statusbalk</string>
   <!-- layout.subredditdialog.removeSubRedditDialogPatch -->
   <string name="morphe_remove_mature_post_dialog_title">Dialoog voor het verwijderen van volwassen berichten</string>
   <string name="morphe_remove_mature_post_dialog_summary">Accepteert automatisch de waarschuwing voor volwassen inhoud bij het openen van een 18+ bericht. Vereist dat volwassen inhoud is ingeschakeld in de Reddit-instellingen</string>
@@ -498,6 +531,9 @@ Dit kan niet in de app worden uitgeschakeld. Alleen het wissen van de appgegeven
   <string name="morphe_video_background_pause">Pauze</string>
   <!-- layout.videosforyou.hideVideosForYouShelfPatch -->
   <string name="morphe_hide_videos_for_you_shelf_title">Verberg \"Video\'s voor jou\"-schap</string>
+  <!-- layout.volumekeys.volumeKeyNavigationPatch -->
+  <string name="morphe_volume_key_navigation_title">Navigatie via volumetoetsen</string>
+  <string name="morphe_volume_key_navigation_summary">In feeds gaat volume omlaag naar het volgende bericht en volume omhoog naar het vorige bericht. Op de pagina van een bericht springen de toetsen tussen reacties op het hoogste niveau, en passen ze het volume aan terwijl audio of video wordt afgespeeld</string>
   <!-- misc.appicon.appIconPatch -->
   <string name="morphe_app_icon_choose_title">Kies app-pictogram</string>
   <string name="morphe_app_icon_default">Standaard</string>
@@ -625,4 +661,6 @@ Om een oudere versie te gebruiken, moet je Reddit &lt;b&gt;deïnstalleren&lt;/b&
   <string name="morphe_share_post_content_preparing">Delen voorbereiden…</string>
   <!-- Shared Reddit strings -->
   <string name="morphe_filters_saved">Vernieuw de feed om de wijzigingen toe te passen</string>
+  <!-- misc.assistant.settingsAssistantPatch -->
+  <string name="morphe_reddit_builtin_notifications_title">Meldingen</string>
 </resources>

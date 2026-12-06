@@ -72,6 +72,7 @@ import app.morphe.extension.shared.settings.preference.SeekBarPreference;
 import app.morphe.extension.shared.theme.BaseThemePatch;
 import app.morphe.extension.shared.theme.ThemeColorPatch;
 import app.morphe.extension.shared.theme.ThemeUtils;
+import app.morphe.extension.youtube.ambientlight.PageAmbientColors;
 import app.morphe.extension.youtube.patches.FeedCardLayoutPatch;
 import app.morphe.extension.youtube.patches.NavigationBarPatch.NavigationBarStyle;
 import app.morphe.extension.youtube.settings.Settings;
@@ -123,6 +124,17 @@ public class ThemePatch extends BaseThemePatch {
      * The container of the navigation bar whose system bars of the Shorts player are colored.
      */
     private static WeakReference<View> shortsSystemBarsContainer = new WeakReference<>(null);
+
+    /**
+     * Injection point.
+     * <p>
+     * The flags that leave the top bar, the tabs bar and the header of a page without the background
+     * of the theme. On a page that glows with Interface ambient colors, the glow goes on below them,
+     * as the app has it. Other pages keep the background of the theme.
+     */
+    public static boolean useTransparentTopBar(boolean original) {
+        return original && PageAmbientColors.isShownPageLit();
+    }
 
     /**
      * Injection point.

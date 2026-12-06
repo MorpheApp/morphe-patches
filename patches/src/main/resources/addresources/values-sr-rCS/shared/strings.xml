@@ -16,6 +16,10 @@
         <string name="summary_key">"First 'item' text
 Second \"item\" text"</string>
 
+    Optional <setting key>_ai_hint strings are only read by the AI settings search and are never
+    shown in the app. Use them to describe what a setting does, or the problem it fixes, in
+    everyday words that are not already in the title or summary.
+
 -->
 <resources>
   <!-- misc.settings.settingsResourcePatch -->
@@ -37,6 +41,7 @@ Second \"item\" text"</string>
   <string name="morphe_settings_search_no_results_title">Nisu pronađeni rezultati za „%s”</string>
   <string name="morphe_settings_search_no_results_summary">Pokušajte sa drugom ključnom reči</string>
   <string name="morphe_settings_search_recent_searches">Nedavne pretrage</string>
+  <string name="morphe_settings_search_more_results">Više rezultata</string>
   <string name="morphe_settings_search_remove_message">Ukloniti iz istorije pretrage?</string>
   <string name="morphe_settings_search_remove">Ukloniti iz istorije pretrage</string>
   <string name="morphe_settings_search_clear_history">Očisti istoriju pretrage</string>
@@ -80,6 +85,13 @@ Da biste preveli nove jezike ili poboljšali postojeće prevode, posetite morphe
   <string name="morphe_settings_export_file">Izvoz u fajl</string>
   <string name="morphe_settings_export_file_success">Podešavanja su uspešno izvezena</string>
   <string name="morphe_settings_export_file_failed">Izvoz podešavanja nije uspeo</string>
+  <string name="morphe_settings_copy_too_large_title">Podešavanja su prevelika za kopiranje</string>
+  <string name="morphe_settings_copy_too_large_message">"Vaša podešavanja su prevelika da bi ih neke tastature kopirale, pa deo podešavanja može biti izgubljen.
+
+Izvezite podešavanja u datoteku da biste sačuvali sva, ili kopirajte bez najvećih podešavanja."</string>
+  <string name="morphe_settings_copy_without_large">Kopiraj bez najvećih</string>
+  <!-- %s is a comma separated list of the setting keys that were not copied -->
+  <string name="morphe_settings_copy_without_large_success">Podešavanja su kopirana, izuzimajući: %s</string>
   <!-- Names which part of Morphe the About dialog is about, under the name "Morphe". The Morphe app says "Manager" in the same place -->
   <string name="morphe_settings_about_component">Zakrpe</string>
   <string name="morphe_settings_about_version">Verzija</string>
@@ -284,4 +296,5 @@ Ako želite najmanje problema, &lt;b&gt;deinstalirajte&lt;/b&gt; ovu i popravite
   <string name="morphe_settings_delete">Obriši</string>
   <string name="morphe_settings_remove">Ukloni</string>
   <string name="morphe_settings_update">Ažuriraj</string>
+  <!-- Settings assistant -->
 </resources>

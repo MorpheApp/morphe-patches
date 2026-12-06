@@ -59,6 +59,7 @@ import app.morphe.extension.shared.StringRef;
 import app.morphe.extension.shared.Utils;
 import app.morphe.extension.shared.innertube.utils.AuthUtils;
 import app.morphe.extension.shared.spoof.SpoofAppVersionPatch;
+import app.morphe.extension.shared.ui.ViewDirection;
 import app.morphe.extension.youtube.innertube.PlaylistEdit;
 import app.morphe.extension.shared.innertube.queue.PlaylistQueueRenderer;
 import app.morphe.extension.youtube.patches.queue.NativePlaylistQueuePatch;
@@ -619,7 +620,7 @@ public final class FeedVideoActionsPatch {
         final int max = dp(root, MENU_BUTTON_MAX_DP);
         final int width = root.getWidth();
         // The channel avatar has the same size, at the start side.
-        final boolean atEndSide = root.getLayoutDirection() == View.LAYOUT_DIRECTION_RTL
+        final boolean atEndSide = ViewDirection.isRightToLeft(root)
                 ? rect.centerX() <= width * (1 - MENU_BUTTON_MIN_CENTER_X)
                 : rect.centerX() >= width * MENU_BUTTON_MIN_CENTER_X;
         if (rect.width() < min || rect.width() > max || rect.height() < min || rect.height() > max || !atEndSide) {
@@ -629,7 +630,7 @@ public final class FeedVideoActionsPatch {
             return rect.top >= width * THUMBNAIL_RATIO - dp(root, THUMBNAIL_OVERLAP_DP);
         }
         return rect.centerY() >= sideThumbnail.top && rect.centerY() <= sideThumbnail.bottom
-                && (root.getLayoutDirection() == View.LAYOUT_DIRECTION_RTL
+                && (ViewDirection.isRightToLeft(root)
                 ? rect.right <= sideThumbnail.left : rect.left >= sideThumbnail.right);
     }
 

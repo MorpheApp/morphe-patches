@@ -16,6 +16,10 @@
         <string name="summary_key">"First 'item' text
 Second \"item\" text"</string>
 
+    Optional <setting key>_ai_hint strings are only read by the AI settings search and are never
+    shown in the app. Use them to describe what a setting does, or the problem it fixes, in
+    everyday words that are not already in the title or summary.
+
 -->
 <resources>
   <!-- misc.settings.settingsResourcePatch -->
@@ -37,6 +41,7 @@ Second \"item\" text"</string>
   <string name="morphe_settings_search_no_results_title">Ingen resultater funnet for \'%s\'</string>
   <string name="morphe_settings_search_no_results_summary">Prøv et annet nøkkelord</string>
   <string name="morphe_settings_search_recent_searches">Nylige søk</string>
+  <string name="morphe_settings_search_more_results">Flere resultater</string>
   <string name="morphe_settings_search_remove_message">Fjern fra søkehistorikk?</string>
   <string name="morphe_settings_search_remove">Fjern fra søkehistorikken</string>
   <string name="morphe_settings_search_clear_history">Slett søkehistorikk</string>
@@ -80,6 +85,13 @@ For å oversette nye språk eller forbedre de eksisterende oversettelsene, besø
   <string name="morphe_settings_export_file">Eksporter til fil</string>
   <string name="morphe_settings_export_file_success">Innstillinger eksportert vellykket</string>
   <string name="morphe_settings_export_file_failed">Eksportering av innstillinger mislyktes</string>
+  <string name="morphe_settings_copy_too_large_title">Innstillinger er for store til å kopieres</string>
+  <string name="morphe_settings_copy_too_large_message">"Innstillingene dine er for store til at enkelte tastaturer kan kopiere dem, og deler av innstillingene kan gå tapt.
+
+Eksporter innstillingene til en fil for å lagre alle, eller kopier uten de største innstillingene."</string>
+  <string name="morphe_settings_copy_without_large">Kopier uten største</string>
+  <!-- %s is a comma separated list of the setting keys that were not copied -->
+  <string name="morphe_settings_copy_without_large_success">Innstillinger kopiert, unntatt: %s</string>
   <!-- Names which part of Morphe the About dialog is about, under the name "Morphe". The Morphe app says "Manager" in the same place -->
   <string name="morphe_settings_about_component">Patcher</string>
   <string name="morphe_settings_about_version">Versjon</string>
@@ -284,4 +296,5 @@ Hvis du vil ha den mest problemfrie opplevelsen, må du &lt;b&gt;avinstallere&lt
   <string name="morphe_settings_delete">Slett</string>
   <string name="morphe_settings_remove">Fjern</string>
   <string name="morphe_settings_update">Oppdater</string>
+  <!-- Settings assistant -->
 </resources>

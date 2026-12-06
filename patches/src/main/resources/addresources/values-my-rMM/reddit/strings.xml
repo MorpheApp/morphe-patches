@@ -16,6 +16,10 @@
         <string name="summary_key">"First 'item' text
 Second \"item\" text"</string>
 
+    Optional <setting key>_ai_hint strings are only read by the AI settings search and are never
+    shown in the app. Use them to describe what a setting does, or the problem it fixes, in
+    everyday words that are not already in the title or summary.
+
 -->
 <resources>
   <!-- ad.hideAdsPatch -->
@@ -26,8 +30,10 @@ Second \"item\" text"</string>
   <!-- layout.ask.hideAskButtonPatch -->
   <!-- layout.automod.autoModeratorCommentsPatch -->
   <!-- layout.autoscroll.feedAutoScrollPatch -->
+  <!-- layout.snapscroll.snapFeedScrollPatch -->
   <!-- layout.avatars.highQualityAvatarsPatch -->
   <!-- layout.backtoexit.disableRefreshOnBackPatch -->
+  <!-- layout.exithint.hideExitHintPatch -->
   <!-- layout.bottombar.disableBottomBarAutoHidePatch -->
   <!-- layout.bottombar.highContrastNavigationButtonsPatch -->
   <!-- layout.collapseall.collapseAllCommentsPatch -->
@@ -44,6 +50,7 @@ Second \"item\" text"</string>
   <!-- layout.flair.flairFiltersPatch -->
   <!-- layout.flair.showFlairsInHomeFeedPatch -->
   <!-- layout.fullwidth.fullWidthFeedMediaPatch -->
+  <!-- layout.collapsedheaders.collapsedHeadersPatch -->
   <!-- layout.glassnav.glassNavigationBarPatch -->
   <!-- layout.hidepost.alwaysShowHidePatch -->
   <!-- layout.interactive.hideInteractivePostsPatch -->
@@ -81,6 +88,7 @@ Second \"item\" text"</string>
   <!-- layout.trending.hideTrendingShelvesPatch -->
   <!-- layout.videopip.videoPipPatch -->
   <!-- layout.videosforyou.hideVideosForYouShelfPatch -->
+  <!-- layout.volumekeys.volumeKeyNavigationPatch -->
   <!-- misc.appicon.appIconPatch -->
   <!-- misc.autorefresh.disableHomeFeedAutoRefreshPatch -->
   <!-- misc.collapsedcomments.rememberCollapsedCommentsPatch -->
@@ -94,4 +102,5 @@ Second \"item\" text"</string>
   <!-- misc.settings.settingsPatch -->
   <!-- misc.sharecontent.sharePostContentPatch -->
   <!-- Shared Reddit strings -->
+  <!-- misc.assistant.settingsAssistantPatch -->
 </resources>

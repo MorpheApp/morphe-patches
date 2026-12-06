@@ -44,6 +44,7 @@ import app.morphe.patches.youtube.misc.playservice.is_21_02_or_greater
 import app.morphe.patches.youtube.misc.playservice.is_21_05_or_greater
 import app.morphe.patches.youtube.misc.playservice.is_21_17_or_greater
 import app.morphe.patches.youtube.misc.playservice.is_21_23_or_greater
+import app.morphe.patches.youtube.misc.playservice.is_21_49_or_greater
 import app.morphe.patches.youtube.misc.playservice.versionCheckPatch
 import app.morphe.patches.youtube.misc.settings.PreferenceScreen
 import app.morphe.patches.youtube.misc.settings.settingsPatch
@@ -331,7 +332,11 @@ val hideShortsComponentsPatch = patch(
             )
 
         // Hide the bottom bar container of the Shorts player.
-        ShortsBottomBarContainerFingerprint.let {
+        (if (is_21_49_or_greater) {
+            ShortsBottomBarContainerHeightFingerprint
+        } else {
+            ShortsBottomBarContainerFingerprint
+        }).let {
             it.method.apply {
                 val targetIndex = it.instructionMatches.last().index
                 val heightRegister = getInstruction<OneRegisterInstruction>(targetIndex).registerA

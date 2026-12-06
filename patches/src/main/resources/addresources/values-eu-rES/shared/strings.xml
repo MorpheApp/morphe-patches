@@ -16,6 +16,10 @@
         <string name="summary_key">"First 'item' text
 Second \"item\" text"</string>
 
+    Optional <setting key>_ai_hint strings are only read by the AI settings search and are never
+    shown in the app. Use them to describe what a setting does, or the problem it fixes, in
+    everyday words that are not already in the title or summary.
+
 -->
 <resources>
   <!-- misc.settings.settingsResourcePatch -->
@@ -23,6 +27,8 @@ Second \"item\" text"</string>
   <string name="morphe_settings_save">Gorde</string>
   <string name="morphe_settings_reset">Berrezarri</string>
   <string name="morphe_settings_reset_color">Berrezarri kolorea</string>
+  <string name="morphe_settings_move_up">Mugitu gora</string>
+  <string name="morphe_settings_move_down">Mugitu behera</string>
   <string name="morphe_settings_color_invalid">Kolore baliogabea</string>
   <string name="morphe_settings_restart_title">Berrabiarazia beharrezkoa da</string>
   <string name="morphe_settings_restart_dialog_message">Aldaketa hau indarrean jartzeko, berrabiarazi aplikazioa</string>
@@ -37,6 +43,7 @@ Second \"item\" text"</string>
   <string name="morphe_settings_search_no_results_title">Ez da emaitzarik aurkitu \'%s\'-rentzat</string>
   <string name="morphe_settings_search_no_results_summary">Saiatu beste gako-hitz bat</string>
   <string name="morphe_settings_search_recent_searches">Azken bilaketak</string>
+  <string name="morphe_settings_search_more_results">Emaitz المزيد</string>
   <string name="morphe_settings_search_remove_message">Kendu bilaketa historiatik?</string>
   <string name="morphe_settings_search_remove">Kendu bilaketa historiatik</string>
   <string name="morphe_settings_search_clear_history">Garbitu bilaketa historia</string>
@@ -68,6 +75,7 @@ Second \"item\" text"</string>
   <string name="morphe_show_menu_icons_title">Erakutsi Morphe ezarpenen ikonoak</string>
   <string name="morphe_settings_menu_copy_path">Kopiatuta: %s</string>
   <string name="morphe_language_title">Morphe hizkuntza</string>
+  <string name="morphe_language_ai_hint">Erabili aplikazioa telefonoak ez den hizkuntza batean</string>
   <string name="morphe_language_user_dialog_message">"Hizkuntza batzuen itzulpenak falta direla edo osatu gabe egon daitezke.
 
 Hizkuntza berriak itzultzeko edo dauden itzulpenak hobetzeko, bisitatu morphe.software/translate"</string>
@@ -80,6 +88,13 @@ Hizkuntza berriak itzultzeko edo dauden itzulpenak hobetzeko, bisitatu morphe.so
   <string name="morphe_settings_export_file">Esportatu fitxategira</string>
   <string name="morphe_settings_export_file_success">⚙️ Ezarpenak ondo esportatu dira</string>
   <string name="morphe_settings_export_file_failed">Ezarpenak esportatzeak huts egin du</string>
+  <string name="morphe_settings_copy_too_large_title">Konfigurazioa kopiatzeko handitutik dago</string>
+  <string name="morphe_settings_copy_too_large_message">"Zure konfigurazioa handitutik dagoteke z⌨️tek kopiatzeko, eta konfiguraziozko zati bat galdu daiteke.
+
+Esportatu konfigurazioa fitxategi batera dena gordetzeko, edo kopiatu konfigurazio handienesten gabe."</string>
+  <string name="morphe_settings_copy_without_large">Kopiatu handienestek gabe</string>
+  <!-- %s is a comma separated list of the setting keys that were not copied -->
+  <string name="morphe_settings_copy_without_large_success">Konfigurazioa kopiatuta, honako hauek kanpoan utzita: %s</string>
   <!-- Names which part of Morphe the About dialog is about, under the name "Morphe". The Morphe app says "Manager" in the same place -->
   <string name="morphe_settings_about_component">Patchak</string>
   <string name="morphe_settings_about_version">Bertsioa</string>
@@ -190,6 +205,7 @@ Aplikazioaren jokabidea ez dirudi ezaugarri-bandera batek kontrolatzen"</string>
 Jokabidea bilaketan goizago desagertu zen, beraz, bandera bat baino gehiago egon daitezke edo erantzunetako bat okerra izan da"</string>
   <!-- Could be its own resource file, but for simplicity it's shared among all apps. -->
   <!-- misc.gms.gmsCoreSupportResourcePatch -->
+  <string name="microg_settings_ai_hint">Kudeatu Google kontuko sarrera, GmsCore eta atzealdeko bultzada-jakinarazpenen konfigurazioak</string>
   <string name="microg_settings_summary">Ireki MicroG-ren ezarpenak</string>
   <!-- Translations of this should not be longer than the original English text, otherwise the text can be clipped and not entirely shown. -->
   <string name="gms_core_toast_not_installed_message">MicroG ez dago instalatuta. Instalatu</string>
@@ -284,4 +300,42 @@ Esperientzia arazorik gabeena nahi baduzu, &lt;b&gt;desinstalatu&lt;/b&gt; hau e
   <string name="morphe_settings_delete">Ezabatu</string>
   <string name="morphe_settings_remove">Kendu</string>
   <string name="morphe_settings_update">Eguneratu</string>
+  <!-- Settings assistant -->
+  <string name="morphe_settings_assistant_title">Deskribatu zer nahi duzun</string>
+  <string name="morphe_settings_assistant_summary_gemini">Gemini-k konfigurazio egokiak aurkitzen dizkizu</string>
+  <string name="morphe_settings_assistant_summary_search">Aurkitu konfigurazio egokiak deskribatuz</string>
+  <string name="morphe_settings_assistant_summary_local">Zure telefonoak AI bilaketak konfigurazioak aurkitzen ditu zure asmoaren arabera</string>
+  <string name="morphe_settings_assistant_suggestions">AI iradokizunak</string>
+  <string name="morphe_settings_assistant_best_matches">Irabazi onenak</string>
+  <string name="morphe_settings_ai_search_title">AI bilaketa</string>
+  <string name="morphe_settings_ai_search_summary">Aurkitu konfigurazioak zer nahi duzun deskribatuz</string>
+  <string name="morphe_settings_ai_search_summary_unavailable">AI bilaketa telefono berriagoetan dago eskuragarri</string>
+  <string name="morphe_settings_ai_search_delete_title">AI bilaketaren deskarga ezabatu?</string>
+  <string name="morphe_settings_ai_search_delete_message">%s askatzen du. AI bilaketa berriro aktibatzen baduzu, Wi-Fi bidez deskargatuko da berriz.</string>
+  <string name="morphe_settings_ai_search_delete_confirm">Ezabatu</string>
+  <string name="morphe_settings_ai_search_delete_keep">Gorde</string>
+  <string name="morphe_settings_assistant_downloading">Gemini prestatzen... %d%%</string>
+  <string name="morphe_settings_assistant_downloading_starting">Gemini prestatzen...</string>
+  <string name="morphe_settings_assistant_looking">%1$s-en bilatzen...</string>
+  <string name="morphe_settings_assistant_unavailable">Erantzun inteligenteak Gemini Nano duten telefono batek behar dituzte. Bilaketa erabiliko da ordez</string>
+  <string name="morphe_settings_assistant_unavailable_download">Telefono honek ez du Gemini Nano. Deskargatu AI bilaketa zure asmoaren arabera konfigurazioak aurkitzeko, edo jarraitu hitz bilaketa erabiltzen</string>
+  <string name="morphe_settings_assistant_model_failed">AI bilaketa ezin izan da hasi telefono honetan. Hitzen bilaketa erabiliko da ordez</string>
+  <string name="morphe_settings_assistant_model_download">Deskargatu AI bilaketa</string>
+  <string name="morphe_settings_assistant_model_download_title">AI bilaketa deskargatu?</string>
+  <string name="morphe_settings_assistant_model_download_message">AI bilaketak konfigurazioak zure asmoaren arabera aurkitzen ditu, idatzen dituzun hitzez soilik ez. %s behin deskargatzen du eta zure telefonoanra abiaratzen da, beraz, idatzen duzuna inoiz ez dabil telefono kanpoan.</string>
+  <string name="morphe_settings_assistant_model_download_confirm">Deskargatu</string>
+  <string name="morphe_settings_assistant_model_cancel">Ezeztatu deskarga</string>
+  <string name="morphe_settings_assistant_model_downloading">AI bilaketa deskargatzen... %d%%</string>
+  <string name="morphe_settings_assistant_model_verifying">Deskarga egiaztatzen...</string>
+  <string name="morphe_settings_assistant_model_loading">AI bilaketa abiaratzen...</string>
+  <string name="morphe_settings_assistant_model_indexing">AI bilaketa prestatzen ari zahizu… %d%%</string>
+  <string name="morphe_settings_assistant_model_download_failed">Deskarga huts egin du. Egiaztatu zure konexioa eta saiatu berriro.</string>
+  <string name="morphe_settings_assistant_model_no_space">Ez dago biltegi nahikoa. Deskargari %s libre behar zaizkio.</string>
+  <string name="morphe_settings_assistant_no_match">Morphek ez du hori egin dezake oraindik</string>
+  <string name="morphe_settings_assistant_reason_match">“%s”rekin bat dator</string>
+  <string name="morphe_settings_assistant_linked_reason">%1$s-ek goian aipatua</string>
+  <string name="morphe_settings_assistant_more">Lagun ditzakezun beste konfigurazio batzuk</string>
+  <string name="morphe_settings_assistant_builtin_header">%1$s-en konfigurazio propioetan</string>
+  <string name="morphe_settings_assistant_builtin_help">Sakatu %1$s-ren konfigurazioak irekitzeko, eta jarraitu bidea.</string>
+  <string name="morphe_settings_assistant_builtin_open_cd">%1$s, ireki %2$s konfigurazioak</string>
 </resources>

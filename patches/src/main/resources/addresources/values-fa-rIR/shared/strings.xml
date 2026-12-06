@@ -16,6 +16,10 @@
         <string name="summary_key">"First 'item' text
 Second \"item\" text"</string>
 
+    Optional <setting key>_ai_hint strings are only read by the AI settings search and are never
+    shown in the app. Use them to describe what a setting does, or the problem it fixes, in
+    everyday words that are not already in the title or summary.
+
 -->
 <resources>
   <!-- misc.settings.settingsResourcePatch -->
@@ -23,6 +27,8 @@ Second \"item\" text"</string>
   <string name="morphe_settings_save">ذخیره</string>
   <string name="morphe_settings_reset">بازنشانی</string>
   <string name="morphe_settings_reset_color">بازنشانی رنگ</string>
+  <string name="morphe_settings_move_up">حرکت به بالا</string>
+  <string name="morphe_settings_move_down">حرکت به پایین</string>
   <string name="morphe_settings_color_invalid">رنگ نامعتبر است</string>
   <string name="morphe_settings_restart_title">راه‌اندازی مجدد لازم است</string>
   <string name="morphe_settings_restart_dialog_message">برای اعمال این تغییر، برنامه را راه‌اندازی مجدد کنید</string>
@@ -37,6 +43,7 @@ Second \"item\" text"</string>
   <string name="morphe_settings_search_no_results_title">نتیجه‌ای برای «%s» پیدا نشد</string>
   <string name="morphe_settings_search_no_results_summary">کلیدواژهٔ دیگری را امتحان کنید</string>
   <string name="morphe_settings_search_recent_searches">جست‌وجوهای اخیر</string>
+  <string name="morphe_settings_search_more_results">نتایج بیشتر</string>
   <string name="morphe_settings_search_remove_message">از سابقهٔ جست‌وجو حذف شود؟</string>
   <string name="morphe_settings_search_remove">حذف از تاریخچه جستجو</string>
   <string name="morphe_settings_search_clear_history">پاک‌کردن سابقهٔ جست‌وجو</string>
@@ -80,6 +87,13 @@ Second \"item\" text"</string>
   <string name="morphe_settings_export_file">صادرکردن به فایل</string>
   <string name="morphe_settings_export_file_success">تنظیمات با موفقیت صادر شد</string>
   <string name="morphe_settings_export_file_failed">صادرکردن تنظیمات ناموفق بود</string>
+  <string name="morphe_settings_copy_too_large_title">تنظیمات برای کپی کردن بیش از حد بزرگ است</string>
+  <string name="morphe_settings_copy_too_large_message">"تنظیمات شما برای کپی شدن در برخی صفحه‌کلیدها بیش از حد بزرگ است و ممکن است بخشی از تنظیمات از دست برود.
+
+برای ذخیره همه آن‌ها، تنظیمات را در یک فایل خروجی بگیرید یا بدون بزرگ‌ترین تنظیمات کپی کنید."</string>
+  <string name="morphe_settings_copy_without_large">کپی بدون موارد بزرگ</string>
+  <!-- %s is a comma separated list of the setting keys that were not copied -->
+  <string name="morphe_settings_copy_without_large_success">تنظیمات کپی شد، به استثنای: %s</string>
   <!-- Names which part of Morphe the About dialog is about, under the name "Morphe". The Morphe app says "Manager" in the same place -->
   <string name="morphe_settings_about_component">پچ‌ها</string>
   <string name="morphe_settings_about_version">نسخه</string>
@@ -284,4 +298,8 @@ Second \"item\" text"</string>
   <string name="morphe_settings_delete">حذف</string>
   <string name="morphe_settings_remove">حذف</string>
   <string name="morphe_settings_update">به‌روزرسانی</string>
+  <!-- Settings assistant -->
+  <string name="morphe_settings_ai_search_delete_confirm">حذف</string>
+  <string name="morphe_settings_assistant_model_download_confirm">دانلود</string>
+  <string name="morphe_settings_assistant_model_download_failed">دانلود ناموفق بود. اتصال خود را بررسی و دوباره تلاش کنید.</string>
 </resources>

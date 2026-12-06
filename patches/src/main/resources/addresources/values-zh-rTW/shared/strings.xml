@@ -16,6 +16,10 @@
         <string name="summary_key">"First 'item' text
 Second \"item\" text"</string>
 
+    Optional <setting key>_ai_hint strings are only read by the AI settings search and are never
+    shown in the app. Use them to describe what a setting does, or the problem it fixes, in
+    everyday words that are not already in the title or summary.
+
 -->
 <resources>
   <!-- misc.settings.settingsResourcePatch -->
@@ -37,6 +41,7 @@ Second \"item\" text"</string>
   <string name="morphe_settings_search_no_results_title">沒有找到「%s」的結果</string>
   <string name="morphe_settings_search_no_results_summary">嘗試其他關鍵字</string>
   <string name="morphe_settings_search_recent_searches">最近搜尋</string>
+  <string name="morphe_settings_search_more_results">更多結果</string>
   <string name="morphe_settings_search_remove_message">要從搜尋記錄中移除嗎？</string>
   <string name="morphe_settings_search_remove">從搜尋記錄中移除</string>
   <string name="morphe_settings_search_clear_history">清除搜尋記錄</string>
@@ -80,6 +85,13 @@ Second \"item\" text"</string>
   <string name="morphe_settings_export_file">匯出至檔案</string>
   <string name="morphe_settings_export_file_success">設定匯出成功</string>
   <string name="morphe_settings_export_file_failed">匯出設定失敗</string>
+  <string name="morphe_settings_copy_too_large_title">設定太大，無法複製</string>
+  <string name="morphe_settings_copy_too_large_message">"您的設定太大，某些鍵盤無法複製，部分設定可能會遺失。
+
+請將設定匯出至檔案以儲存所有內容，或在不包含最大設定的情況下進行複製。"</string>
+  <string name="morphe_settings_copy_without_large">不含最大項複製</string>
+  <!-- %s is a comma separated list of the setting keys that were not copied -->
+  <string name="morphe_settings_copy_without_large_success">設定已複製，不含：%s</string>
   <!-- Names which part of Morphe the About dialog is about, under the name "Morphe". The Morphe app says "Manager" in the same place -->
   <string name="morphe_settings_about_component">修補程式</string>
   <string name="morphe_settings_about_version">版本</string>
@@ -284,4 +296,8 @@ Second \"item\" text"</string>
   <string name="morphe_settings_delete">刪除</string>
   <string name="morphe_settings_remove">移除</string>
   <string name="morphe_settings_update">更新</string>
+  <!-- Settings assistant -->
+  <string name="morphe_settings_ai_search_delete_confirm">刪除</string>
+  <string name="morphe_settings_ai_search_delete_keep">保留</string>
+  <string name="morphe_settings_assistant_model_download_confirm">下載</string>
 </resources>

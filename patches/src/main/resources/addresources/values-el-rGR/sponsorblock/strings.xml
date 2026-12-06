@@ -14,9 +14,14 @@
         <string name="summary_key">"First 'item' text
 Second \"item\" text"</string>
 
+    Optional <setting key>_ai_hint strings are only read by the AI settings search and are never
+    shown in the app. Use them to describe what a setting does, or the problem it fixes, in
+    everyday words that are not already in the title or summary.
+
 -->
 <resources>
   <string name="morphe_sb_enabled_title">Ενεργοποίηση του SponsorBlock</string>
+  <string name="morphe_sb_enabled_ai_hint">Παράλειψη χορηγών, εισαγωγών, επιλόγων και άλλων τμημάτων αυτόματα</string>
   <string name="morphe_sb_enabled_summary">Το SponsorBlock είναι ένα σύστημα που δημιουργείται από την κοινότητα για την παράλειψη ενοχλητικών τμημάτων σε βίντεο YouTube</string>
   <string name="morphe_sb_voting_button_title">Κουμπί ψηφοφορίας τμημάτων</string>
   <string name="morphe_sb_voting_button_summary">Προσθέτει ένα κουμπί για να ψηφίσετε θετικά ή αρνητικά τα τμήματα</string>
@@ -150,6 +155,7 @@ Second \"item\" text"</string>
   <string name="morphe_sb_vote_failed_timeout">Αδυναμία ψηφοφορίας για το τμήμα (χρονοκαθυστέρηση API)</string>
   <string name="morphe_sb_vote_failed_unknown_error">Αδυναμία ψηφοφορίας για το τμήμα (κατάσταση: %1$s %2$s)</string>
   <string name="morphe_sb_vote_failed_forbidden">Αδυναμία ψηφοφορίας για το τμήμα: %s</string>
+  <string name="morphe_sb_vote_title">Ψηφίστε για τα τμήματα</string>
   <string name="morphe_sb_vote_category">Αλλαγή κατηγορίας</string>
   <string name="morphe_sb_vote_no_segments">Δεν υπάρχουν τμήματα για να ψηφίσετε</string>
   <!-- A segment start and end time, such as "02:10 to 03:40". -->

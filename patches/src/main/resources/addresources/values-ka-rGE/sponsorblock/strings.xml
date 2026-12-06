@@ -14,9 +14,14 @@
         <string name="summary_key">"First 'item' text
 Second \"item\" text"</string>
 
+    Optional <setting key>_ai_hint strings are only read by the AI settings search and are never
+    shown in the app. Use them to describe what a setting does, or the problem it fixes, in
+    everyday words that are not already in the title or summary.
+
 -->
 <resources>
   <string name="morphe_sb_enabled_title">ჩართეთ SponsorBlock</string>
+  <string name="morphe_sb_enabled_ai_hint">სპონსორების, ინტროების, აუტროებისა და სხვა სეგმენტების ავტომატური გამოტოვება</string>
   <string name="morphe_sb_enabled_summary">SponsorBlock არის კოლექტიური სისტემა YouTube ვიდეოების გამაღიზიანებელი ნაწილების გამოსატოვებლად</string>
   <string name="morphe_sb_voting_button_title">ხმის მიცემის ღილაკის ჩვენება</string>
   <string name="morphe_sb_voting_button_summary">ამატებს ღილაკს სეგმენტების დადებითი ან უარყოფითი შეფასებისთვის</string>
@@ -150,6 +155,7 @@ Second \"item\" text"</string>
   <string name="morphe_sb_vote_failed_timeout">სეგმენტზე ხმის მიცემა ვერ მოხერხდა (API-ის დრო დასრულდა)</string>
   <string name="morphe_sb_vote_failed_unknown_error">სეგმენტზე ხმის მიცემა ვერ მოხერხდა (სტატუსი: %1$s %2$s)</string>
   <string name="morphe_sb_vote_failed_forbidden">სეგმენტზე ხმის მიცემა ვერ მოხერხდა: %s</string>
+  <string name="morphe_sb_vote_title">ხმა given სეგმენტებზე</string>
   <string name="morphe_sb_vote_category">კატეგორიის შეცვლა</string>
   <string name="morphe_sb_vote_no_segments">ხმის მისაცემად სეგმენტები არ არსებობს</string>
   <!-- A segment start and end time, such as "02:10 to 03:40". -->

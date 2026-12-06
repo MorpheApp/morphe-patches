@@ -16,6 +16,10 @@
         <string name="summary_key">"First 'item' text
 Second \"item\" text"</string>
 
+    Optional <setting key>_ai_hint strings are only read by the AI settings search and are never
+    shown in the app. Use them to describe what a setting does, or the problem it fixes, in
+    everyday words that are not already in the title or summary.
+
 -->
 <resources>
   <!-- misc.settings.settingsResourcePatch -->
@@ -37,6 +41,7 @@ Second \"item\" text"</string>
   <string name="morphe_settings_search_no_results_title">Nenašli sa žiadne výsledky pre \'%s\'</string>
   <string name="morphe_settings_search_no_results_summary">Skúste iné kľúčové slovo</string>
   <string name="morphe_settings_search_recent_searches">Nedávne vyhľadávania</string>
+  <string name="morphe_settings_search_more_results">Viac výsledkov</string>
   <string name="morphe_settings_search_remove_message">Odstrániť z histórie vyhľadávania?</string>
   <string name="morphe_settings_search_remove">Odstrániť z histórie vyhľadávania</string>
   <string name="morphe_settings_search_clear_history">Vymazať históriu vyhľadávania</string>
@@ -80,6 +85,13 @@ Ak chcete prekladať nové jazyky alebo vylepšiť existujúce preklady, navšt�
   <string name="morphe_settings_export_file">Exportovať do súboru</string>
   <string name="morphe_settings_export_file_success">Nastavenia boli úspešne exportované</string>
   <string name="morphe_settings_export_file_failed">Nepodarilo sa exportovať nastavenia</string>
+  <string name="morphe_settings_copy_too_large_title">Nastavenia sú príliš veľké na kopírovanie</string>
+  <string name="morphe_settings_copy_too_large_message">"Vaše nastavenia sú príliš veľké na to, aby ich niektoré klávesnice skopírovali, takže časť nastavení môže byť stratená.
+
+Exportujte nastavenia do súboru, aby ste ich zachovali všetky, alebo kopírujte bez najväčších nastavení."</string>
+  <string name="morphe_settings_copy_without_large">Kopírovať bez najväčších</string>
+  <!-- %s is a comma separated list of the setting keys that were not copied -->
+  <string name="morphe_settings_copy_without_large_success">Nastavenia boli skopírované, s vynechaním: %s</string>
   <!-- Names which part of Morphe the About dialog is about, under the name "Morphe". The Morphe app says "Manager" in the same place -->
   <string name="morphe_settings_about_component">Záplaty</string>
   <string name="morphe_settings_about_version">Verzia</string>
@@ -284,4 +296,7 @@ Ak sa chcete vyvarovať zbytočným problémom, potom toto radšej &lt;b&gt;odin
   <string name="morphe_settings_delete">Odstrániť</string>
   <string name="morphe_settings_remove">Vymazať</string>
   <string name="morphe_settings_update">Aktualizovať</string>
+  <!-- Settings assistant -->
+  <string name="morphe_settings_ai_search_delete_confirm">Odstrániť</string>
+  <string name="morphe_settings_assistant_model_download_confirm">Stiahnuť</string>
 </resources>

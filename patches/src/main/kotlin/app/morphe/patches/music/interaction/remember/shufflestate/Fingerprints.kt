@@ -8,9 +8,12 @@
 package app.morphe.patches.music.interaction.remember.shufflestate
 
 import app.morphe.patcher.Fingerprint
+import app.morphe.patcher.fieldAccess
 import app.morphe.patcher.literal
+import app.morphe.patcher.methodCall
 import app.morphe.patcher.string
 import com.android.tools.smali.dexlib2.AccessFlags
+import com.android.tools.smali.dexlib2.Opcode
 
 internal object ShuffleOnClickFingerprint : Fingerprint(
     name = "onClick",
@@ -19,6 +22,40 @@ internal object ShuffleOnClickFingerprint : Fingerprint(
     parameters = listOf("Landroid/view/View;"),
     filters = listOf(
         literal(45468L)
+    )
+)
+
+private val replaceQueueContentsParameters =
+    listOf("Ljava/util/List;", "Ljava/util/List;", "I", "L")
+
+/**
+ * PlaybackQueueManager.replaceQueueContents(). A new playback fills the queue through it.
+ * The first field it reads is the queue. The last match is the call that replaces the contents,
+ * which the method skips if the queue can't be replaced or the new contents are empty.
+ */
+internal object ReplaceQueueContentsFingerprint : Fingerprint(
+    returnType = "V",
+    parameters = replaceQueueContentsParameters,
+    filters = listOf(
+        fieldAccess(opcode = Opcode.IGET_OBJECT, definingClass = "this"),
+        string("Trying to call replaceQueueContents on a non replaceable queue."),
+        methodCall(opcode = Opcode.INVOKE_INTERFACE, parameters = replaceQueueContentsParameters)
+    )
+)
+
+/** The queue the queue manager holds. */
+private val queueField = { ReplaceQueueContentsFingerprint.instructionMatches.first().fieldReference }
+
+/**
+ * The PlaybackQueueManager method that swaps in a different queue. The constructor sets the
+ * queue too, but without reading it first.
+ */
+internal object SetQueueFingerprint : Fingerprint(
+    classFingerprint = ReplaceQueueContentsFingerprint,
+    returnType = "V",
+    filters = listOf(
+        fieldAccess(reference = queueField, opcodes = listOf(Opcode.IGET_OBJECT)),
+        fieldAccess(reference = queueField, opcodes = listOf(Opcode.IPUT_OBJECT))
     )
 )
 

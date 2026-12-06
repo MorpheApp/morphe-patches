@@ -10,6 +10,7 @@
 
 package app.morphe.patches.youtube.layout.hide.general
 
+import app.morphe.patcher.Fingerprint
 import app.morphe.patcher.Match
 import app.morphe.patcher.extensions.InstructionExtensions.addInstruction
 import app.morphe.patcher.extensions.InstructionExtensions.addInstructions
@@ -65,16 +66,22 @@ import app.morphe.patches.youtube.misc.playservice.is_21_20_or_greater
 import app.morphe.patches.youtube.misc.playservice.is_21_23_or_greater
 import app.morphe.patches.youtube.misc.playservice.is_21_25_or_greater
 import app.morphe.patches.youtube.misc.playservice.is_21_46_or_greater
+import app.morphe.patches.youtube.misc.playservice.is_21_49_or_greater
 import app.morphe.patches.youtube.misc.playservice.versionCheckPatch
 import app.morphe.patches.youtube.misc.proto.elementProtoParserHookPatch
 import app.morphe.patches.youtube.misc.proto.entityPayloadHookPatch
 import app.morphe.patches.youtube.misc.proto.hookEntityPayload
+import app.morphe.patches.youtube.misc.sectionlist.sectionListHookPatch
 import app.morphe.patches.youtube.misc.settings.PreferenceScreen
 import app.morphe.patches.youtube.misc.settings.settingsPatch
+import app.morphe.patches.youtube.misc.toolbar.hookToolBar
+import app.morphe.patches.youtube.misc.toolbar.toolBarHookPatch
 import app.morphe.patches.youtube.shared.Constants.COMPATIBILITY_YOUTUBE
 import app.morphe.patches.youtube.shared.ModernRelateVideoOverlayFingerprint
 import app.morphe.patches.youtube.shared.RelateVideoOverlayLayoutParamFingerprint
 import app.morphe.patches.youtube.video.speed.custom.TapAndHoldSpeedFingerprint
+import app.morphe.util.ResourceGroup
+import app.morphe.util.copyResources
 import app.morphe.util.findInstructionIndicesReversedOrThrow
 import app.morphe.util.fiveRegisters
 import app.morphe.util.indexOfFirstInstructionOrThrow
@@ -106,6 +113,12 @@ private const val VIEW_COUNT_FILTER =
     "Lapp/morphe/extension/youtube/patches/components/ViewCountFilter;"
 private const val VIDEO_DURATION_FILTER =
     "Lapp/morphe/extension/youtube/patches/components/VideoDurationFilter;"
+private const val WATCHED_VIDEO_FILTER =
+    "Lapp/morphe/extension/youtube/patches/components/WatchedVideoFilter;"
+private const val UNWATCHED_VIDEOS_BUTTON =
+    "Lapp/morphe/extension/youtube/patches/UnwatchedVideosButton;"
+private const val UNWATCHED_CHANNEL_BUTTON =
+    "Lapp/morphe/extension/youtube/patches/UnwatchedChannelButton;"
 private const val CUSTOM_FILTER =
     "Lapp/morphe/extension/youtube/patches/components/CustomFilter;"
 private const val KEYWORD_FILTER =
@@ -116,14 +129,17 @@ private const val SEARCH_LINKS_FILTER =
     "Lapp/morphe/extension/youtube/patches/spans/SearchLinksFilter;"
 
 /**
- * The method of [ChannelTabBuilderLegacyFingerprint], to find the calls to it.
- * Some versions, such as 20.26 and 20.51, have it in more than one tabs bar. They all implement
- * the same interface method, so the method of any of them is called the same way.
+ * The method of [ChannelTabBuilderFingerprint] or [ChannelTabBuilderLegacyFingerprint], to find the calls to it.
+ * Some versions have it in more than one tabs bar. They all implement the same interface method,
+ * so the call is the same for all of them.
  */
-private val channelTabBuilderLegacyMethod: Method
-    get() = ChannelTabBuilderLegacyFingerprint.matchAll().map { it.originalMethod }
+private fun Fingerprint.channelTabBuilderMethod(): Method =
+    matchAll().map { it.originalMethod }
         .distinctBy { method -> method.returnType to method.parameterTypes.map { it.toString() } }
         .single()
+
+private val channelTabBuilderLegacyMethod: Method
+    get() = ChannelTabBuilderLegacyFingerprint.channelTabBuilderMethod()
 
 val hideLayoutComponentsPatch = patch(
     name = "Hide layout components",
@@ -135,6 +151,8 @@ val hideLayoutComponentsPatch = patch(
         engagementPanelHookPatch,
         navigationBarHookPatch,
         browseIdHookPatch,
+        sectionListHookPatch,
+        toolBarHookPatch,
         versionCheckPatch,
         hideHorizontalShelvesPatch,
         hideUpdateScreenPatch,
@@ -150,6 +168,11 @@ val hideLayoutComponentsPatch = patch(
     compatibleWith(COMPATIBILITY_YOUTUBE)
 
     execute {
+        copyResources(
+            "unwatchedvideos",
+            ResourceGroup("drawable", "morphe_unwatched_videos_button.xml")
+        )
+
         setExtensionIsPatchIncluded(LAYOUT_COMPONENTS_FILTER)
 
         PreferenceScreen.PLAYER.addPreferences(
@@ -293,6 +316,39 @@ val hideLayoutComponentsPatch = patch(
         }
 
         PreferenceScreen.FEED.addPreferences(
+            PreferenceScreenPreference(
+                key = "morphe_unwatched_videos_screen",
+                sorting = Sorting.UNSORTED,
+                preferences = setOf(
+                    SwitchPreference("morphe_hide_watched_videos", summary = true),
+                    NonInteractivePreference(
+                        key = "morphe_watched_video_percentage",
+                        tag = "app.morphe.extension.shared.settings.preference.SeekBarPreference",
+                        selectable = true
+                    ),
+                    SwitchPreference("morphe_unwatched_videos_button", summary = true),
+                    PreferenceCategory(
+                        key = "morphe_unwatched_videos_screens",
+                        sorting = Sorting.UNSORTED,
+                        preferences = setOf(
+                            SwitchPreference("morphe_unwatched_videos_home"),
+                            SwitchPreference("morphe_unwatched_videos_subscriptions"),
+                            SwitchPreference("morphe_unwatched_videos_search"),
+                            SwitchPreference("morphe_unwatched_videos_channels")
+                        )
+                    ),
+                    screenInfoPreferenceCategory(
+                        key = "morphe_unwatched_videos_about_category",
+                        preferences = setOf(
+                            NonInteractivePreference(
+                                key = "morphe_unwatched_videos_about",
+                                titleKey = null,
+                                tag = "app.morphe.extension.shared.settings.preference.BulletPointPreference"
+                            )
+                        )
+                    )
+                )
+            ),
             PreferenceScreenPreference(
                 key = "morphe_hide_keyword_content_screen",
                 sorting = Sorting.UNSORTED,
@@ -475,7 +531,15 @@ val hideLayoutComponentsPatch = patch(
         )
 
         PreferenceScreen.FEED_POSTS.addPreferences(
-            SwitchPreference("morphe_hide_community_posts"),
+            PreferenceScreenPreference(
+                key = "morphe_hide_community_posts_screen",
+                titleKey = "morphe_hide_community_posts_title",
+                preferences = setOf(
+                    SwitchPreference("morphe_hide_community_posts_channel", titleKey = "morphe_hide_in_channel_page_title"),
+                    SwitchPreference("morphe_hide_community_posts_home", titleKey = "morphe_hide_shorts_home_title"),
+                    SwitchPreference("morphe_hide_community_posts_subscriptions", titleKey = "morphe_hide_shorts_subscriptions_title")
+                )
+            ),
             PreferenceScreenPreference(
                 key = "morphe_post_buttons_screen",
                 sorting = Sorting.UNSORTED,
@@ -529,6 +593,11 @@ val hideLayoutComponentsPatch = patch(
         addLithoFilter(KEYWORD_FILTER)
         addLithoFilter(VIEW_COUNT_FILTER)
         addLithoFilter(VIDEO_DURATION_FILTER)
+        addLithoFilter(WATCHED_VIDEO_FILTER)
+        // The rows of the channel pages have no video in the buffer of their path.
+        hookElement("$WATCHED_VIDEO_FILTER->filterElement")
+        hookToolBar("$UNWATCHED_VIDEOS_BUTTON->onToolbarIcon")
+        hookElement("$UNWATCHED_CHANNEL_BUTTON->onElementLoaded")
         addLithoFilter(CUSTOM_FILTER)
         addSpanFilter(SANITIZE_VIDEO_SUBTITLE_FILTER)
         addSpanFilter(SEARCH_LINKS_FILTER)
@@ -747,12 +816,15 @@ val hideLayoutComponentsPatch = patch(
 
         // region hide crowdfunding box
 
-        CrowdfundingBoxFingerprint.let {
-            it.method.injectHideViewCall(
-                it.instructionMatches.last().index,
-                LAYOUT_COMPONENTS_FILTER,
-                "hideCrowdfundingBox"
-            )
+        // 21.49+ does not have the layout.
+        if (!is_21_49_or_greater) {
+            CrowdfundingBoxFingerprint.let {
+                it.method.injectHideViewCall(
+                    it.instructionMatches.last().index,
+                    LAYOUT_COMPONENTS_FILTER,
+                    "hideCrowdfundingBox"
+                )
+            }
         }
 
         // endregion
@@ -936,7 +1008,7 @@ val hideLayoutComponentsPatch = patch(
         // region hide filter bar
 
         arrayOf(
-            if (is_20_31_or_greater) {
+            if (is_20_31_or_greater && !is_21_49_or_greater) {
                 FilterBarHeightFingerprint
             } else {
                 FilterBarHeightLegacyFingerprint
@@ -1162,8 +1234,8 @@ val hideLayoutComponentsPatch = patch(
             }
         }
 
-        // The placeholder of a conditional item, such as the download item, is not filtered,
-        // otherwise the menu leaves it out and never shows the items it is replaced with in the background,
+        // The placeholder of a conditional item, such as the download item, is not filtered.
+        // Otherwise, the menu leaves it out and never shows the items it is replaced with in the background,
         // such as the items of a downloaded video. The items it is replaced with are filtered instead.
         ConditionalMenuItemResolvedFingerprint.let {
             it.method.apply {
@@ -1223,7 +1295,7 @@ val hideLayoutComponentsPatch = patch(
             if (is_21_20_or_greater) {
                 val addMethod = ChannelTabAddFingerprint.method
                 val channelTabBuilderMethod =
-                    if (is_21_25_or_greater) ChannelTabBuilderFingerprint.method
+                    if (is_21_25_or_greater) ChannelTabBuilderFingerprint.channelTabBuilderMethod()
                     else channelTabBuilderLegacyMethod
 
                 val targetIndex = addMethod.indexOfFirstInstructionReversedOrThrow(
@@ -1248,14 +1320,14 @@ val hideLayoutComponentsPatch = patch(
 
                 val protoInstruction = getInstruction<TwoRegisterInstruction>(protoObjectIndex)
                 val protoRegister = protoInstruction.registerA
-                val auluRegister = protoInstruction.registerB
-                val auluFieldRef = getInstruction<ReferenceInstruction>(
+                val tabRegister = protoInstruction.registerB
+                val protoFieldRef = getInstruction<ReferenceInstruction>(
                     protoObjectIndex
                 ).reference as FieldReference
 
                 // Some versions (21.36 - 21.41, 21.47+) read the tab proto from a typed field.
                 // Others read an Object field and cast it.
-                val isTypedProtoField = auluFieldRef.type != "Ljava/lang/Object;"
+                val isTypedProtoField = protoFieldRef.type != "Ljava/lang/Object;"
 
                 val insertIndex = if (isTypedProtoField) {
                     protoObjectIndex + 1
@@ -1281,7 +1353,7 @@ val hideLayoutComponentsPatch = patch(
                         invoke-interface { v$iteratorRegister }, Ljava/util/Iterator;->remove()V
                         goto :next_iterator
                         :ignore
-                        iget-object v$protoRegister, v$auluRegister, $auluFieldRef
+                        iget-object v$protoRegister, v$tabRegister, $protoFieldRef
                         $checkCastInstruction
                     """,
                     ExternalLabel("next_iterator", getInstruction(iteratorIndex))

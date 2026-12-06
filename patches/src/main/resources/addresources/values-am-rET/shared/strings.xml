@@ -16,6 +16,10 @@
         <string name="summary_key">"First 'item' text
 Second \"item\" text"</string>
 
+    Optional <setting key>_ai_hint strings are only read by the AI settings search and are never
+    shown in the app. Use them to describe what a setting does, or the problem it fixes, in
+    everyday words that are not already in the title or summary.
+
 -->
 <resources>
   <!-- misc.settings.settingsResourcePatch -->
@@ -23,6 +27,8 @@ Second \"item\" text"</string>
   <string name="morphe_settings_save">አስቀምጥ</string>
   <string name="morphe_settings_reset">ዳግም አስጀምር</string>
   <string name="morphe_settings_reset_color">ቀለሙን ዳግም አስጀምር</string>
+  <string name="morphe_settings_move_up">ወደ ላይ አንቀሳቅስ</string>
+  <string name="morphe_settings_move_down">ወደ ታች አንቀሳቅስ</string>
   <string name="morphe_settings_color_invalid">ልክ ያልሆነ ቀለም</string>
   <string name="morphe_settings_restart_title">እንደገና ማስጀመር ያስፈልጋል</string>
   <string name="morphe_settings_restart_dialog_message">ይህ ለውጥ ተፈጻሚ እንዲሆን መተግበሪያውን እንደገና ያስጀምሩ</string>
@@ -37,6 +43,7 @@ Second \"item\" text"</string>
   <string name="morphe_settings_search_no_results_title">ለ \'%s\' ምንም ውጤት አልተገኘም</string>
   <string name="morphe_settings_search_no_results_summary">ሌላ ቁልፍ ቃል ይሞክሩ</string>
   <string name="morphe_settings_search_recent_searches">የቅርብ ጊዜ ፍለጋዎች</string>
+  <string name="morphe_settings_search_more_results">ተጨማሪ ውጤቶች</string>
   <string name="morphe_settings_search_remove_message">ከፍለጋ ታሪክ ይወገድ?</string>
   <string name="morphe_settings_search_remove">ከፍለጋ ታሪክ ውስጥ አስወግድ</string>
   <string name="morphe_settings_search_clear_history">የፍለጋ ታሪክን አጽዳ</string>
@@ -80,6 +87,13 @@ Second \"item\" text"</string>
   <string name="morphe_settings_export_file">ወደ ፋይል ላክ</string>
   <string name="morphe_settings_export_file_success">ቅንብሮች በተሳካ ሁኔታ ተልከዋል</string>
   <string name="morphe_settings_export_file_failed">ቅንብሮችን መላክ አልተቻለም</string>
+  <string name="morphe_settings_copy_too_large_title">ቅንብሮች ለመቅዳት በጣም ትልቅ ናቸው</string>
+  <string name="morphe_settings_copy_too_large_message">"የእርስዎ ቅንብሮች ለአንዳንድ የቁልፍ ሰሌዳዎች ለመቅዳት በጣም ትልቅ ናቸው፣ እና የቅንብሮቹ የተወሰነ ክፍል ሊጠፋ ይችላል።
+
+ሁሉንም ለማስቀመጥ ቅንብሮቹን ወደ ፋይል ይላኩ፣ ወይም ትልቁን ቅንብሮች ትቶ ይቅዱ።"</string>
+  <string name="morphe_settings_copy_without_large">ትልቁን ትቶ ቅዳ</string>
+  <!-- %s is a comma separated list of the setting keys that were not copied -->
+  <string name="morphe_settings_copy_without_large_success">ቅንብሮች ተቅዳዋል፣ የሚከተሉት ስል በይፋ አልተካተቱም፡ %s</string>
   <!-- Names which part of Morphe the About dialog is about, under the name "Morphe". The Morphe app says "Manager" in the same place -->
   <string name="morphe_settings_about_component">ፓቾች</string>
   <string name="morphe_settings_about_version">ትዕይንት</string>
@@ -284,4 +298,5 @@ Second \"item\" text"</string>
   <string name="morphe_settings_delete">ሰርዝ</string>
   <string name="morphe_settings_remove">አስወግድ</string>
   <string name="morphe_settings_update">አዘምን</string>
+  <!-- Settings assistant -->
 </resources>

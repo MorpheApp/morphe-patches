@@ -16,6 +16,7 @@ import app.morphe.patches.youtube.misc.chapters.chaptersHookPatch
 import app.morphe.patches.youtube.misc.extension.sharedExtensionPatch
 import app.morphe.patches.youtube.misc.playservice.is_21_12_or_greater
 import app.morphe.patches.youtube.misc.playservice.is_21_21_or_greater
+import app.morphe.patches.youtube.misc.playservice.is_21_49_or_greater
 import app.morphe.patches.youtube.misc.playservice.versionCheckPatch
 import app.morphe.patches.youtube.misc.settings.PreferenceScreen
 import app.morphe.patches.youtube.misc.settings.settingsPatch
@@ -130,7 +131,11 @@ val seekbarThumbnailPreviewPatch = patch(
 
         // The full screen seek preview fits in the player, also when the video is zoomed to fill the screen.
         // Scale it to the video when it is shown.
-        SeekbarBigBoardsScrubFingerprint.let {
+        (if (is_21_49_or_greater) {
+            SeekbarBigBoardsScrubFingerprint
+        } else {
+            SeekbarBigBoardsScrubLegacyFingerprint
+        }).let {
             val previewField = it.classDef.fields.single { field ->
                 field.type == "Landroid/widget/ImageView;"
             }

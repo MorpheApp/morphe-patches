@@ -22,6 +22,7 @@ import android.preference.PreferenceScreen;
 import android.view.View;
 import android.view.ViewGroup;
 import android.view.ViewTreeObserver;
+import android.view.Window;
 import android.view.WindowInsets;
 import android.widget.BaseAdapter;
 import android.widget.ListView;
@@ -44,6 +45,7 @@ import app.morphe.extension.shared.settings.preference.NewIndicatorSpan;
 import app.morphe.extension.shared.settings.preference.NewSettingsIndicator;
 import app.morphe.extension.shared.settings.preference.about.MorpheAboutPreference;
 import app.morphe.extension.shared.settings.search.BaseSearchViewController;
+import app.morphe.extension.shared.ui.LanguageDirection;
 
 /**
  * Preference fragment for Reddit Morphe settings.
@@ -92,7 +94,7 @@ public class RedditPreferenceFragment extends AbstractPreferenceFragment
         NewSettingsIndicator.markNewPreferences(preferenceScreen);
     }
 
-    public void setSearchViewController(RedditSearchViewController controller) {
+    public void setSearchViewController(@Nullable RedditSearchViewController controller) {
         searchViewController = controller;
     }
 
@@ -130,10 +132,12 @@ public class RedditPreferenceFragment extends AbstractPreferenceFragment
     private void decorateSubPageDialog(PreferenceScreen subPage) {
         try {
             Dialog dialog = subPage.getDialog();
-            RedditSettingsStyle.styleWindow(dialog.getWindow());
+            Window window = dialog.getWindow();
+            if (window != null) RedditSettingsStyle.styleWindow(window);
 
             ViewGroup rootView = (ViewGroup) dialog.findViewById(android.R.id.content).getParent();
             rootView.setBackgroundColor(RedditSettingsStyle.getBackgroundColor());
+            LanguageDirection.apply(rootView);
             if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.R) {
                 rootView.setOnApplyWindowInsetsListener((v, insets) -> {
                     Insets statusInsets = insets.getInsets(WindowInsets.Type.statusBars());

@@ -692,7 +692,7 @@ public class GmsCoreSupportPatch {
         public String toString() {
             // Uninstall removes the package for every user,
             // so the user it belongs to does not have to be stated here.
-            return Utils.getTextDirectionString() + str("gms_core_dialog_conflict_entry",
+            return str("gms_core_dialog_conflict_entry",
                     (versionName == null) ? packageName : versionName);
         }
     }

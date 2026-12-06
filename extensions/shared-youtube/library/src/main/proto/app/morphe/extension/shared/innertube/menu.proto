@@ -39,6 +39,11 @@ message MenuNavigationItemRenderer {
     optional bool morpheVideoEffect = 536870908;
     // Not a field of the app. Marks the Smart loudness item of the player menu added by Morphe.
     optional bool morpheSmartLoudness = 536870907;
+    // Not a field of the app. Marks a quality item of the quality menu added by Morphe,
+    // with the resolution of the quality.
+    optional int32 morpheVideoQualityResolution = 536870906;
+    // Not a field of the app. Marks the Smart downloads pin item added by Morphe, with the video it pins.
+    optional string morpheSmartDownloadsPinVideoId = 536870905;
 }
 
 message MenuText {

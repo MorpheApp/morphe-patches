@@ -16,6 +16,10 @@
         <string name="summary_key">"First 'item' text
 Second \"item\" text"</string>
 
+    Optional <setting key>_ai_hint strings are only read by the AI settings search and are never
+    shown in the app. Use them to describe what a setting does, or the problem it fixes, in
+    everyday words that are not already in the title or summary.
+
 -->
 <resources>
   <!-- ad.hideAdsPatch -->
@@ -58,12 +62,19 @@ Second \"item\" text"</string>
   <string name="morphe_feed_auto_scroll_speed_entry_very_fast">Sehr schnell</string>
   <string name="morphe_feed_auto_scroll_start">Auto-Scroll starten</string>
   <string name="morphe_feed_auto_scroll_stop">Auto-Scroll stoppen</string>
+  <!-- layout.snapscroll.snapFeedScrollPatch -->
+  <string name="morphe_snap_feed_scroll_title">Snap-Feed-Scrolling</string>
+  <string name="morphe_snap_feed_scroll_summary_on">Jedes Wischen gleitet zum oberen Rand des nächsten oder vorherigen Beitrags. Langsame Ziehbewegungen scrollen wie gewohnt</string>
+  <string name="morphe_snap_feed_scroll_summary_off">Wischbewegungen scrollen durch den Feed</string>
   <!-- layout.avatars.highQualityAvatarsPatch -->
   <string name="morphe_high_quality_avatars_title">Hochwertige Avatare</string>
   <string name="morphe_high_quality_avatars_summary">Zeigt Benutzer-Avatare in voller Auflösung</string>
   <!-- layout.backtoexit.disableRefreshOnBackPatch -->
   <string name="morphe_disable_refresh_on_back_title">Aktualisierung beim Zurückgehen zum Beenden deaktivieren</string>
   <string name="morphe_disable_refresh_on_back_summary">Das Zurückgehen im Home-Feed scrollt nicht mehr nach oben und lädt die Seite neu. Drücken Sie zweimal zurück, um die App zu verlassen</string>
+  <!-- layout.exithint.hideExitHintPatch -->
+  <string name="morphe_hide_exit_hint_title">Beenden-Hinweis ausblenden</string>
+  <string name="morphe_hide_exit_hint_summary">Zurück im Home-Feed zeigt nicht mehr den Hinweis \"nochmal wischen zum Beenden\" an. Drücke zweimal zurück, um die App zu verlassen</string>
   <!-- layout.bottombar.disableBottomBarAutoHidePatch -->
   <string name="morphe_disable_bottom_bar_auto_hide_title">Leiste beim Scrollen sichtbar halten</string>
   <string name="morphe_disable_bottom_bar_auto_hide_summary">Hält die untere Navigationsleiste beim Scrollen sichtbar</string>
@@ -144,6 +155,9 @@ Second \"item\" text"</string>
   <!-- layout.fullwidth.fullWidthFeedMediaPatch -->
   <string name="morphe_full_width_feed_media_title">Feed-Medien in voller Breite</string>
   <string name="morphe_full_width_feed_media_summary">Zeigt Bilder und Videos im Feed und in Beitragsdetails von Rand zu Rand an, ohne seitliche Innenabstände und abgerundete Ecken</string>
+  <!-- layout.collapsedheaders.collapsedHeadersPatch -->
+  <string name="morphe_collapsed_page_headers_title">Zusammengeklappte Seitenkopfzeilen</string>
+  <string name="morphe_collapsed_page_headers_summary">Communities, benutzerdefinierte Feeds und Profile öffnen sich mit einer in der oberen Leiste zusammengeklappten Kopfzeile. Scrolle nach oben, um sie anzuzeigen</string>
   <!-- layout.glassnav.glassNavigationBarPatch -->
   <string name="morphe_glass_navigation_bar_screen_summary_on">Ein</string>
   <string name="morphe_glass_navigation_bar_screen_summary_off">Deaktiviert</string>
@@ -159,6 +173,8 @@ Second \"item\" text"</string>
   <string name="morphe_glass_navigation_bar_color_entry_auto">Auto</string>
   <string name="morphe_glass_navigation_bar_color_entry_light">Hell</string>
   <string name="morphe_glass_navigation_bar_color_entry_dark">Dunkel</string>
+  <string name="morphe_glass_navigation_bar_grain_title">Körnung</string>
+  <string name="morphe_glass_navigation_bar_grain_summary">Feine Körnung über dem Glas, wie bei mattem Acryl. Verbirgt zudem Farbabstufungen bei starker Unschärfe</string>
   <string name="morphe_glass_navigation_bar_height_title">Höhe</string>
   <string name="morphe_glass_navigation_bar_height_summary">Höhe der Leiste auf Telefonen</string>
   <string name="morphe_glass_navigation_bar_label_beside_icon_title">Beschriftung neben Symbol</string>
@@ -178,6 +194,10 @@ Second \"item\" text"</string>
   <string name="morphe_glass_navigation_bar_preset_entry_material">Material 3</string>
   <string name="morphe_glass_navigation_bar_preset_entry_one_ui">One UI</string>
   <string name="morphe_glass_navigation_bar_preset_entry_color_os">ColorOS</string>
+  <string name="morphe_glass_navigation_bar_readability_title">Lesbarkeit</string>
+  <string name="morphe_glass_navigation_bar_readability_summary">Hellt die Seite hinter hellem Milchglas auf und dunkelt sie hinter dunklem Glas ab, damit Symbole und Beschriftungen klar bleiben</string>
+  <string name="morphe_glass_navigation_bar_refraction_title">Refraktion</string>
+  <string name="morphe_glass_navigation_bar_refraction_summary">Mattglas beugt die Seite hinter seinen Kanten wie eine Linse</string>
   <string name="morphe_glass_navigation_bar_round_ends_title">Runde Enden</string>
   <string name="morphe_glass_navigation_bar_round_ends_summary_on">Enden sind vollständig rund</string>
   <string name="morphe_glass_navigation_bar_round_ends_summary_off">Enden haben abgerundete Ecken</string>
@@ -185,9 +205,14 @@ Second \"item\" text"</string>
   <string name="morphe_glass_navigation_bar_search_button_summary_on">Die Suche ist eine runde Schaltfläche neben der Navigationsleiste oder bei Tablets unter der Seitenleiste. Um sie in die Leiste zu integrieren, füge \"Suche\" unter \"Navigationsleiste bearbeiten\" hinzu</string>
   <string name="morphe_glass_navigation_bar_search_button_summary_off">Die Suche befindet sich oben auf Start</string>
   <string name="morphe_glass_navigation_bar_search_button_label">Suche</string>
+  <string name="morphe_glass_navigation_bar_shine_title">Glanz</string>
+  <string name="morphe_glass_navigation_bar_shine_summary">Licht fängt die Kante des Glases ein, an den Ecken heller, mit einem weichen Leuchten an der Oberseite</string>
   <string name="morphe_glass_navigation_bar_show_labels_title">Beschriftungen anzeigen</string>
   <string name="morphe_glass_navigation_bar_show_labels_summary_on">Schaltflächen zeigen ihre Beschriftungen an</string>
   <string name="morphe_glass_navigation_bar_show_labels_summary_off">Schaltflächen zeigen nur Symbole</string>
+  <string name="morphe_glass_navigation_bar_sliding_selection_title">Gleitende Auswahl</string>
+  <string name="morphe_glass_navigation_bar_sliding_selection_summary_on">Die Hervorhebung gleitet zur ausgewählten Schaltfläche</string>
+  <string name="morphe_glass_navigation_bar_sliding_selection_summary_off">Die Hervorhebung bewegt sich ohne zu gleiten zur ausgewählten Schaltfläche</string>
   <string name="morphe_glass_navigation_bar_strength_title">Kontrast</string>
   <string name="morphe_glass_navigation_bar_strength_entry_clear">Löschen</string>
   <string name="morphe_glass_navigation_bar_strength_entry_balanced">Ausgewogen</string>
@@ -274,6 +299,8 @@ Second \"item\" text"</string>
   <string name="morphe_navigation_bar_shortcut_morphe_editor">Morphe-Einstellungen</string>
   <string name="morphe_navigation_bar_shortcut_popular">Beliebt</string>
   <string name="morphe_navigation_bar_shortcut_popular_editor">r/popular</string>
+  <string name="morphe_navigation_bar_shortcut_saved">Gespeichert</string>
+  <string name="morphe_navigation_bar_shortcut_saved_editor">Gespeicherte Posts</string>
   <string name="morphe_navigation_bar_shortcut_settings">Einstellungen</string>
   <string name="morphe_navigation_bar_shortcut_settings_editor">Reddit-Einstellungen</string>
   <string name="morphe_navigation_bar_tab_answers">Antworten</string>
@@ -288,7 +315,7 @@ Second \"item\" text"</string>
   <string name="morphe_navigation_bar_tabs_title">Navigationsleiste bearbeiten</string>
   <string name="morphe_navigation_bar_tabs_dialog_summary_profile">Zum Neuordnen ziehen. Startseite kann nicht entfernt werden. Durch das Entfernen von „Du“ wird dieses als Symbol in der oberen Leiste angezeigt. Änderungen werden nach dem Neustart von Reddit übernommen.</string>
   <string name="morphe_navigation_bar_tabs_dialog_summary">Zum Neuordnen ziehen. Startseite und „Du“ können nicht entfernt werden. Änderungen werden nach dem Neustart von Reddit übernommen.</string>
-  <string name="morphe_navigation_bar_tabs_full">Die Leiste bietet Platz für bis zu %d Schaltflächen. Entfernen Sie eine, um eine andere hinzuzufügen.</string>
+  <string name="morphe_navigation_bar_tabs_full">Die Leiste fasst bis zu %s Schaltflächen. Entfernen Sie eine, um eine andere hinzuzufügen.</string>
   <string name="morphe_navigation_bar_tabs_removed">Entfernt</string>
   <string name="morphe_subreddit_create_button_title">Erstellen-Button in Communities</string>
   <string name="morphe_subreddit_create_button_summary">Zeigt eine Schaltfläche zum Erstellen von Beiträgen in Communities an, wenn \"Erstellen\" aus der Navigationsleiste entfernt wurde</string>
@@ -369,6 +396,8 @@ Second \"item\" text"</string>
   <!-- layout.sidebar.customFeedsSidebarRowPatch -->
   <string name="morphe_custom_feeds_sidebar_row_title">Benutzerdefinierte Feeds als eigene Zeile anzeigen</string>
   <string name="morphe_custom_feeds_sidebar_row_summary">Verschiebt benutzerdefinierte Feeds aus den Communities in eine eigene Zeile über den Favoriten</string>
+  <string name="morphe_custom_feeds_sidebar_section_title">Benutzerdefinierte Feeds als eigenen Bereich anzeigen</string>
+  <string name="morphe_custom_feeds_sidebar_section_summary">Verschiebt benutzerdefinierte Feeds aus den Communities in einen eigenen einklappbaren Bereich oberhalb der Favoriten, mit einer Zeile für jeden Ihrer benutzerdefinierten Feeds. Öffnen Sie die benutzerdefinierten Feeds einmal, um die Liste zu füllen</string>
   <!-- layout.sidebar.hideSidebarComponentsPatch -->
   <string name="morphe_hide_about_shelf_title">\"Über\"-Bereich ausblenden</string>
   <string name="morphe_hide_discover_communities_shelf_title">\"Communities entdecken\"-Bereich ausblenden</string>
@@ -383,6 +412,8 @@ Second \"item\" text"</string>
   <string name="morphe_settings_in_sidebar_title">Morphe-Einstellungen anzeigen</string>
   <string name="morphe_settings_in_sidebar_summary">Zeigt die Morphe-Einstellungen oben in der Seitenleiste an</string>
   <!-- layout.sidepanel.postSidePanelPatch -->
+  <string name="morphe_post_bottom_sheet_title">Beitrags-Bottom-Sheet</string>
+  <string name="morphe_post_bottom_sheet_summary">Auf schmaleren Bildschirmen werden Beiträge in einem Sheet über dem Feed geöffnet. Wische oben in einem Beitrag nach unten oder tippe auf den Feed, um ihn zu schließen</string>
   <string name="morphe_post_side_panel_title">Seitenleiste für Posts</string>
   <string name="morphe_post_side_panel_summary">Auf breiten Tablet-Bildschirmen öffnen sich Posts in einer Leiste neben dem Feed</string>
   <string name="morphe_post_side_panel_dim_title">Feed-Abdunkelung</string>
@@ -406,6 +437,8 @@ Second \"item\" text"</string>
   <!-- layout.statusbar.seeThroughStatusBarPatch -->
   <string name="morphe_see_through_status_bar_title">Transparent-Statusleiste</string>
   <string name="morphe_see_through_status_bar_summary">Der Home-Feed scrollt unter der Statusleiste nach oben und blendet in diese über. Nur für Telefon-Layouts</string>
+  <string name="morphe_see_through_status_bar_fade_title">Statusleisten-Verlauf</string>
+  <string name="morphe_see_through_status_bar_fade_summary">Schattiert den oberen Teil des Feeds unter der Statusleiste, damit die Uhr und die Symbole lesbar bleiben. Deaktivieren Sie dies für eine vollständig transparente Statusleiste</string>
   <!-- layout.subredditdialog.removeSubRedditDialogPatch -->
   <string name="morphe_remove_mature_post_dialog_title">Dialog zum Entfernen von Mature-Posts</string>
   <string name="morphe_remove_mature_post_dialog_summary">Akzeptiert automatisch die Warnung für Mature-Inhalte beim Öffnen eines 18+-Posts. Erfordert, dass Mature-Inhalte in den Reddit-Einstellungen aktiviert sind</string>
@@ -498,6 +531,9 @@ Dies kann nicht in der App deaktiviert werden. Nur das Löschen der App-Daten ma
   <string name="morphe_video_background_pause">Pause</string>
   <!-- layout.videosforyou.hideVideosForYouShelfPatch -->
   <string name="morphe_hide_videos_for_you_shelf_title">Abschnitt \"Videos für dich\" ausblenden</string>
+  <!-- layout.volumekeys.volumeKeyNavigationPatch -->
+  <string name="morphe_volume_key_navigation_title">Navigation über Lautstärketasten</string>
+  <string name="morphe_volume_key_navigation_summary">In Feeds führt die Leiser-Taste zum nächsten Beitrag und die Lauter-Taste zum vorherigen. Auf der Seite eines Beitrags springen die Tasten zwischen Kommentaren der obersten Ebene und ändern die Lautstärke, während Audio oder Video abgespielt wird</string>
   <!-- misc.appicon.appIconPatch -->
   <string name="morphe_app_icon_choose_title">App-Symbol auswählen</string>
   <string name="morphe_app_icon_default">Standard</string>
@@ -625,4 +661,6 @@ Um eine ältere Version zu verwenden, musst du Reddit &lt;b&gt;deinstallieren&lt
   <string name="morphe_share_post_content_preparing">Vorbereitung zum Teilen…</string>
   <!-- Shared Reddit strings -->
   <string name="morphe_filters_saved">Aktualisieren Sie den Feed, um die Änderungen zu übernehmen</string>
+  <!-- misc.assistant.settingsAssistantPatch -->
+  <string name="morphe_reddit_builtin_notifications_title">Benachrichtigungen</string>
 </resources>

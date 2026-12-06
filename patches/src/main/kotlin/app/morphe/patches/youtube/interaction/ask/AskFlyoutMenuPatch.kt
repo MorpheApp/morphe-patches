@@ -570,6 +570,8 @@ private fun restoreMenuRowTextConstraints() {
                 if-eqz v0, :no_text_container
                 invoke-virtual { v0 }, Landroid/widget/LinearLayout;->getLayoutParams()Landroid/view/ViewGroup$LayoutParams;
                 move-result-object v1
+                instance-of v2, v1, $$constraintsClass
+                if-eqz v2, :no_text_container
                 check-cast v1, $$constraintsClass
                 const/4 v2, -0x1
                 iput v2, v1, $${startConstraintFields[0]}

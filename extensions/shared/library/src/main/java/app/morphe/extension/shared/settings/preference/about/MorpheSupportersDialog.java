@@ -81,4 +81,9 @@ class MorpheSupportersDialog extends AboutWebViewDialog {
     MorpheSupportersDialog(Context context, @Nullable AboutRoutes.People people) {
         super(context, createDialogHtml(context, people), false);
     }
+
+    @Override
+    protected boolean hasListHeader() {
+        return true;
+    }
 }

@@ -1,23 +1,30 @@
-# Dependencies must also be addded to LicensesDialog.java
+# Dependencies must also be added to LicensesDialog.java
 
 [versions]
-agp = "9.1.0"
 android-api-signature = "8.0.0_r2"
-androidx-core = "1.18.0"    # 1.19.0+ requires upgrading android compile sdk
+androidx-core = "1.19.1"
 androidx-javascriptengine = "1.1.1"
 animalsniffer = "2.0.1"
 annotation = "1.11.0"
 collections4 = "4.6.0"
+concurrent-futures = "1.2.0"
+fastfilter = "1.0.5"
 gson = "2.15.0"
-guava = "33.6.0-jre"
-hiddenapi = "6.1"
-json = "20240303"
+guava = "33.8.0-jre"
+hiddenapi = "6.2"
+json = "20260814"
 junit = "4.13.2"
 junit-jupiter = "6.1.3"
 kotlinx-coroutines = "1.11.0"
 kxml2 = "2.3.0"
+libass-jni = "0.1.2"
+# AssistantLocalModel downloads the native library of this version. Update the URL and checksum
+# there with it. 0.20 and newer are built for Java 25 and do not compile with JDK 21.
+litertlm = "0.19.1"
+mlkit-genai-prompt = "1.0.0-beta5"
 morphe-patcher = "2.8.2"
 morphe-patches-library = "2.3.3"
+pngtastic = "1.8"
 protobuf = "0.10.1"
 protoc = "4.36.2"
 quackjs-java = "0.1.4"
@@ -29,6 +36,8 @@ androidx-core = { module = "androidx.core:core", version.ref = "androidx-core" }
 androidx-javascriptengine = { module = "androidx.javascriptengine:javascriptengine", version.ref = "androidx-javascriptengine" }
 annotation = { module = "androidx.annotation:annotation", version.ref = "annotation" }
 collections4 = { module = "org.apache.commons:commons-collections4", version.ref = "collections4" }
+concurrent-futures = { module = "androidx.concurrent:concurrent-futures", version.ref = "concurrent-futures" }
+fastfilter = { module = "io.github.fastfilter.fastfilter_java:fastfilter", version.ref = "fastfilter" }
 gson = { module = "com.google.code.gson:gson", version.ref = "gson" }
 guava = { module = "com.google.guava:guava", version.ref = "guava" }
 hiddenapi = { module = "org.lsposed.hiddenapibypass:hiddenapibypass", version.ref = "hiddenapi" }
@@ -36,12 +45,18 @@ json = { module = "org.json:json", version.ref = "json" }
 junit = { module = "junit:junit", version.ref = "junit" }
 junit-jupiter-engine = { module = "org.junit.jupiter:junit-jupiter-engine", version.ref = "junit-jupiter" }
 kxml2 = { module = "net.sf.kxml:kxml2", version.ref = "kxml2" }
+libass-jni = { module = "app.morphe:libass-jni", version.ref = "libass-jni" }
+litertlm-android = { module = "com.google.ai.edge.litertlm:litertlm-android", version.ref = "litertlm" }
+mlkit-genai-prompt = { module = "com.google.mlkit:genai-prompt", version.ref = "mlkit-genai-prompt" }
 kotlinx-coroutines-core = { module = "org.jetbrains.kotlinx:kotlinx-coroutines-core", version.ref = "kotlinx-coroutines" }
 morphe-patches-library = { module = "app.morphe:morphe-patches-library", version.ref = "morphe-patches-library" }
 morphe-extensions-library = { module = "app.morphe:morphe-extensions-library", version.ref = "morphe-patches-library" }
+morphe-patcher = { module = "app.morphe:morphe-patcher", version.ref = "morphe-patcher" }
+pngtastic = { module = "com.github.depsypher:pngtastic", version.ref = "pngtastic" }
 protobuf-javalite = { module = "com.google.protobuf:protobuf-javalite", version.ref = "protoc" }
 protobuf-protoc = { module = "com.google.protobuf:protoc", version.ref = "protoc" }
 quackjs-java = { module = "app.morphe:quackjs-java", version.ref = "quackjs-java" }
+smali = { module = "com.github.MorpheApp.smali:smali", version.ref = "smali" }
 
 [plugins]
 android-library = { id = "com.android.library" }

@@ -34,6 +34,8 @@ import android.widget.ImageView;
 import androidx.annotation.NonNull;
 import androidx.annotation.Nullable;
 
+import java.util.Locale;
+
 import app.morphe.extension.shared.ResourceUtils;
 import app.morphe.extension.shared.Utils;
 import app.morphe.extension.shared.ui.Dim;
@@ -56,6 +58,14 @@ class AboutWebViewDialog extends Dialog {
      */
     @Nullable
     private ImageView loadingLogo;
+
+    /**
+     * Height of the status bar in CSS pixels, once the window knows it, for a page drawn under it.
+     */
+    @Nullable
+    private String statusBarHeight;
+
+    private boolean pageLoaded;
 
     @Nullable
     private ObjectAnimator loadingLogoPulse;
@@ -81,6 +91,21 @@ class AboutWebViewDialog extends Dialog {
      */
     protected WebViewClient createWebViewClient() {
         return new AboutLinksWebClient(getContext(), this);
+    }
+
+    /**
+     * @return If the page opens with the head of a list, see {@link AboutDialogStyle#peopleHeader}.
+     */
+    protected boolean hasListHeader() {
+        return false;
+    }
+
+    /**
+     * The head of a list takes its band up under the status bar, which the system no longer paints
+     * for the window, so the band and the status bar fade in as one.
+     */
+    private boolean drawsUnderStatusBar() {
+        return hasListHeader() && Build.VERSION.SDK_INT >= Build.VERSION_CODES.R;
     }
 
     // JS required to hide any broken images. No remote JavaScript is ever loaded.
@@ -131,11 +156,10 @@ class AboutWebViewDialog extends Dialog {
         webView.setAlpha(0f);
         FrameLayout content = new FrameLayout(getContext());
         content.addView(webView);
-        if (htmlContent != null) {
-            loadHtmlContent(webView, htmlContent);
-        } else {
+        if (htmlContent == null) {
             loadingLogo = addLoadingLogo(content);
         }
+        loadPageWhenReady();
 
         setContentView(content);
         applyInsetsToContentView();
@@ -146,9 +170,7 @@ class AboutWebViewDialog extends Dialog {
      */
     void setHtmlContent(@NonNull String htmlContent) {
         this.htmlContent = htmlContent;
-        if (webView != null) {
-            loadHtmlContent(webView, htmlContent);
-        }
+        loadPageWhenReady();
         hideLoadingLogo();
     }
 
@@ -206,9 +228,31 @@ class AboutWebViewDialog extends Dialog {
         }
     }
 
-    private static void loadHtmlContent(WebView webView, String htmlContent) {
-        webView.loadDataWithBaseURL(null, htmlContent, "text/html", "utf-8", null);
+    private void loadPageWhenReady() {
+        if (pageLoaded || webView == null || htmlContent == null) return;
+        // A page drawn under the status bar waits for its height, so it never lays out twice.
+        if (drawsUnderStatusBar() && statusBarHeight == null) return;
+
+        String page = statusBarHeight == null
+                ? htmlContent
+                : htmlContent.replaceFirst("<html ", "<html style=\"--status-bar-height: " + statusBarHeight + "\" ");
+        pageLoaded = true;
+        webView.loadDataWithBaseURL(null, page, "text/html", "utf-8", null);
         webView.animate().alpha(1f).setStartDelay(100).setDuration(200);
+    }
+
+    private void setStatusBarHeight(int heightPixels) {
+        String height = String.format(Locale.US, "%.2fpx",
+                heightPixels / getContext().getResources().getDisplayMetrics().density);
+        if (height.equals(statusBarHeight)) return;
+        statusBarHeight = height;
+
+        if (pageLoaded && webView != null) {
+            webView.evaluateJavascript("document.documentElement.style.setProperty("
+                    + "'--status-bar-height', '" + height + "');", null);
+        } else {
+            loadPageWhenReady();
+        }
     }
 
     /**
@@ -229,12 +273,16 @@ class AboutWebViewDialog extends Dialog {
             Insets navInsets = insets.getInsets(WindowInsets.Type.navigationBars());
             Insets cutoutInsets = insets.getInsets(WindowInsets.Type.displayCutout());
 
+            final boolean underStatusBar = drawsUnderStatusBar();
             v.setPadding(
                     cutoutInsets.left,
-                    statusInsets.top,
+                    underStatusBar ? 0 : statusInsets.top,
                     cutoutInsets.right,
                     navInsets.bottom
             );
+            if (underStatusBar) {
+                setStatusBarHeight(statusInsets.top);
+            }
             return insets;
         });
     }

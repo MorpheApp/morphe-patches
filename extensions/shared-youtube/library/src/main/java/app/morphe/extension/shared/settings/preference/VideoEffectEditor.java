@@ -16,8 +16,6 @@ import android.text.InputType;
 import android.util.TypedValue;
 import android.view.Gravity;
 import android.view.ViewGroup;
-import android.view.Window;
-import android.view.WindowManager;
 import android.widget.EditText;
 import android.widget.LinearLayout;
 
@@ -98,7 +96,6 @@ public final class VideoEffectEditor {
     /**
      * @param originalName The name of the effect that is changed, or null for a new effect.
      */
-    @SuppressWarnings("deprecation")
     private static void showEditDialog(Context context, @Nullable String originalName,
                                        String name, String code, Runnable onClosed) {
         try {
@@ -138,16 +135,7 @@ public final class VideoEffectEditor {
             // A tap next to the dialog would lose the code.
             dialog.setCanceledOnTouchOutside(false);
 
-            dialog.show();
-
-            Window window = dialog.getWindow();
-            if (window != null) {
-                WindowManager.LayoutParams params = window.getAttributes();
-                params.height = WindowManager.LayoutParams.MATCH_PARENT;
-                window.setAttributes(params);
-                // Keep the buttons above the keyboard.
-                window.setSoftInputMode(WindowManager.LayoutParams.SOFT_INPUT_ADJUST_RESIZE);
-            }
+            customDialog.showFullHeight(false);
         } catch (Exception ex) {
             Logger.printException(() -> "showEditDialog failure", ex);
         }

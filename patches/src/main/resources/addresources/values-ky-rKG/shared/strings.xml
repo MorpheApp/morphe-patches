@@ -16,6 +16,10 @@
         <string name="summary_key">"First 'item' text
 Second \"item\" text"</string>
 
+    Optional <setting key>_ai_hint strings are only read by the AI settings search and are never
+    shown in the app. Use them to describe what a setting does, or the problem it fixes, in
+    everyday words that are not already in the title or summary.
+
 -->
 <resources>
   <!-- misc.settings.settingsResourcePatch -->
@@ -37,6 +41,7 @@ Second \"item\" text"</string>
   <string name="morphe_settings_search_no_results_title">\'%s\' үчүн жыйынтыктар табылган жок</string>
   <string name="morphe_settings_search_no_results_summary">Башка ачкыч сөздү колдонуп көрүңүз</string>
   <string name="morphe_settings_search_recent_searches">Акыркы издөөлөр</string>
+  <string name="morphe_settings_search_more_results">Көбүрөөк натыйжалар</string>
   <string name="morphe_settings_search_remove_message">Издөө тарыхынан өчүрөсүзбү?</string>
   <string name="morphe_settings_search_remove">Издөө тарыхынан өчүрүү</string>
   <string name="morphe_settings_search_clear_history">Издөө тарыхын тазалоо</string>
@@ -80,6 +85,13 @@ Second \"item\" text"</string>
   <string name="morphe_settings_export_file">Файлга экспорттоо</string>
   <string name="morphe_settings_export_file_success">Жөндөөлөр ийгиликтүү экспорттолду</string>
   <string name="morphe_settings_export_file_failed">Жөндөөлөрдү экспорттоо мүмкүн болгон жок</string>
+  <string name="morphe_settings_copy_too_large_title">Көчүрүү үчүн жөндөөлөр өтө чоң</string>
+  <string name="morphe_settings_copy_too_large_message">"Сиздин жөндөөлөрүңүз айрым клавиатуралар көчүрө албагыс үчүн өтө чоң, жана жөндөөлөрдүн бир бөлүгү жоголушу мүмкүн.
+
+Баарын сактоо үчүн жөндөөлөрдү файлга экспорттоңуз же эң чоң жөндөөлөрсүз көчүрүңүз."</string>
+  <string name="morphe_settings_copy_without_large">Эң чоңдорусуз көчүрүү</string>
+  <!-- %s is a comma separated list of the setting keys that were not copied -->
+  <string name="morphe_settings_copy_without_large_success">Жөндөөлөр көчүрүлдү, төмөнкүлөрдү кошпогондо: %s</string>
   <!-- Names which part of Morphe the About dialog is about, under the name "Morphe". The Morphe app says "Manager" in the same place -->
   <string name="morphe_settings_about_component">Патчтар</string>
   <string name="morphe_settings_about_version">Версия</string>
@@ -284,4 +296,6 @@ MicroG үчүн батареяны оптималаштырууну өчүрүү
   <string name="morphe_settings_delete">Өчүрүү</string>
   <string name="morphe_settings_remove">Алынуу</string>
   <string name="morphe_settings_update">Жаңыртуу</string>
+  <!-- Settings assistant -->
+  <string name="morphe_settings_assistant_model_download_confirm">Жүктөө</string>
 </resources>

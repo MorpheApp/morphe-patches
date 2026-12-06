@@ -16,6 +16,10 @@
         <string name="summary_key">"First 'item' text
 Second \"item\" text"</string>
 
+    Optional <setting key>_ai_hint strings are only read by the AI settings search and are never
+    shown in the app. Use them to describe what a setting does, or the problem it fixes, in
+    everyday words that are not already in the title or summary.
+
 -->
 <resources>
   <!-- ad.hideAdsPatch -->
@@ -58,12 +62,19 @@ Second \"item\" text"</string>
   <string name="morphe_feed_auto_scroll_speed_entry_very_fast">Абдан тез</string>
   <string name="morphe_feed_auto_scroll_start">Авто-скролду баштоо</string>
   <string name="morphe_feed_auto_scroll_stop">Авто-скролду токтотуу</string>
+  <!-- layout.snapscroll.snapFeedScrollPatch -->
+  <string name="morphe_snap_feed_scroll_title">Лентаны snap-скроллинг</string>
+  <string name="morphe_snap_feed_scroll_summary_on">Ар бир сыргылоо кийинки же мурунку посттун башына жылдырат. Жай суроо кадимкидей скроллинг кылат</string>
+  <string name="morphe_snap_feed_scroll_summary_off">Сыргылоо лентаны эркин скроллинг кылат</string>
   <!-- layout.avatars.highQualityAvatarsPatch -->
   <string name="morphe_high_quality_avatars_title">Жогорку сапаттагы аватарлар</string>
   <string name="morphe_high_quality_avatars_summary">Колдонуучунун аватарларын толук резолюцияда көрсөтөт</string>
   <!-- layout.backtoexit.disableRefreshOnBackPatch -->
   <string name="morphe_disable_refresh_on_back_title">Чыгуу үчүн артка кайтууда жаңылоону өчүрүү</string>
   <string name="morphe_disable_refresh_on_back_summary">Башкы лентада артка кайтуу эми жогору жылдырбайт жана кайра жүктөбөйт. Тиркемеден чыгуу үчүн артка эки жолу басыңыз</string>
+  <!-- layout.exithint.hideExitHintPatch -->
+  <string name="morphe_hide_exit_hint_title">Чыгуу кеңешин жашыруу</string>
+  <string name="morphe_hide_exit_hint_summary">Башкы лентада артка кайтууда \"чыгуу үчүн кайра сыдырыңыз\" деген кеңеш көрсөтүлбөйт. Тиркемеден чыгуу үчүн артка баскычты эки жолу басыңыз</string>
   <!-- layout.bottombar.disableBottomBarAutoHidePatch -->
   <string name="morphe_disable_bottom_bar_auto_hide_title">Скроллинг учурунда барды көрүнүштө калтыруу</string>
   <string name="morphe_disable_bottom_bar_auto_hide_summary">Баракчаны жылдырганда төмөнкү навигациялык панелди көрүнүштө сактайт</string>
@@ -144,6 +155,9 @@ Second \"item\" text"</string>
   <!-- layout.fullwidth.fullWidthFeedMediaPatch -->
   <string name="morphe_full_width_feed_media_title">Лентадагы медиа файлдардын толук туурасы</string>
   <string name="morphe_full_width_feed_media_summary">Сүрөттөрдү жана видеолорду лентада жана посттогу толук маалыматтарда капталдагы боштуктарсыз жана тегеректелген бурчтарсыз, четинен четке чейин көрсөтөт</string>
+  <!-- layout.collapsedheaders.collapsedHeadersPatch -->
+  <string name="morphe_collapsed_page_headers_title">Жыгылган барактын башкы бөлүктөрү</string>
+  <string name="morphe_collapsed_page_headers_summary">Жамааттар, жеке ленталар жана профилдер жогорку панелге жыгылган башкы бөлүк менен ачылат. Аны көрсөтүү үчүн жогору жылдырыңыз</string>
   <!-- layout.glassnav.glassNavigationBarPatch -->
   <string name="morphe_glass_navigation_bar_screen_summary_on">Күйүк</string>
   <string name="morphe_glass_navigation_bar_screen_summary_off">Өчүк</string>
@@ -159,6 +173,8 @@ Second \"item\" text"</string>
   <string name="morphe_glass_navigation_bar_color_entry_auto">Автоматтык</string>
   <string name="morphe_glass_navigation_bar_color_entry_light">Жарык</string>
   <string name="morphe_glass_navigation_bar_color_entry_dark">Караңгы</string>
+  <string name="morphe_glass_navigation_bar_grain_title">Данданама</string>
+  <string name="morphe_glass_navigation_bar_grain_summary">Айнектин үстүндөгү майда данданама, бул бүлөңөланган акрил сыяктуу. Ошондой эле күчтүү бүлөңөлүүдөгү түстөрдүн өтүшүн жашырат</string>
   <string name="morphe_glass_navigation_bar_height_title">Бийиктиги</string>
   <string name="morphe_glass_navigation_bar_height_summary">Телефондордогу панелдин бийиктиги</string>
   <string name="morphe_glass_navigation_bar_label_beside_icon_title">Белги иконканын жанында</string>
@@ -178,6 +194,10 @@ Second \"item\" text"</string>
   <string name="morphe_glass_navigation_bar_preset_entry_material">Material 3</string>
   <string name="morphe_glass_navigation_bar_preset_entry_one_ui">One UI</string>
   <string name="morphe_glass_navigation_bar_preset_entry_color_os">ColorOS</string>
+  <string name="morphe_glass_navigation_bar_readability_title">Окулүүчүлүгү</string>
+  <string name="morphe_glass_navigation_bar_readability_summary">Ачык түстөгү бүлөңөланган айнектин артындагы баракты ачык, ал эми караңгы айнектин артындагысын караңгы кылат, ошондо иконкалар жана жазуулар так көрүнөт</string>
+  <string name="morphe_glass_navigation_bar_refraction_title">Рефракция</string>
+  <string name="morphe_glass_navigation_bar_refraction_summary">Маттуу айнек анын четтериндеги баракты линза сыяктуу ийрилетет</string>
   <string name="morphe_glass_navigation_bar_round_ends_title">Тегерек учтар</string>
   <string name="morphe_glass_navigation_bar_round_ends_summary_on">Учтары толугу менен тегерек</string>
   <string name="morphe_glass_navigation_bar_round_ends_summary_off">Учтарынын бурчтары тегеректелген</string>
@@ -185,9 +205,14 @@ Second \"item\" text"</string>
   <string name="morphe_glass_navigation_bar_search_button_summary_on">Издөө — бул навигациялык панелдин жанындагы тегерек баскыч же планшеттерде каптал панелинин астында жайгашкан. Аны панелдин ичине коюу үчүн, \"Навигациялык панелди түзөтүү\" бөлүмүнөн \"Издөө\" баскычын кошуңуз</string>
   <string name="morphe_glass_navigation_bar_search_button_summary_off">Издөө Башкы беттин жогору жагында жайгашкан</string>
   <string name="morphe_glass_navigation_bar_search_button_label">Издөө</string>
+  <string name="morphe_glass_navigation_bar_shine_title">Жалтырак</string>
+  <string name="morphe_glass_navigation_bar_shine_summary">Жарык айнектин четтерин кармап, бурчтарында ачыгыраак, ал эми жогору жагында жумшак нур берип турат</string>
   <string name="morphe_glass_navigation_bar_show_labels_title">Белгилерди көрсөтүү</string>
   <string name="morphe_glass_navigation_bar_show_labels_summary_on">Баскычтар өз белгилерин көрсөтөт</string>
   <string name="morphe_glass_navigation_bar_show_labels_summary_off">Баскычтарда иконкалар гана көрсөтүлөт</string>
+  <string name="morphe_glass_navigation_bar_sliding_selection_title">Сыргылоо менен тандоо</string>
+  <string name="morphe_glass_navigation_bar_sliding_selection_summary_on">Белгиленген баскычка карата жарык сыргылат</string>
+  <string name="morphe_glass_navigation_bar_sliding_selection_summary_off">Жарык сыргылбай эле белгиленген баскычка өтөт</string>
   <string name="morphe_glass_navigation_bar_strength_title">Контраст</string>
   <string name="morphe_glass_navigation_bar_strength_entry_clear">Тазалоо</string>
   <string name="morphe_glass_navigation_bar_strength_entry_balanced">Баланс</string>
@@ -274,6 +299,8 @@ Second \"item\" text"</string>
   <string name="morphe_navigation_bar_shortcut_morphe_editor">Morphe жөндөөлөрү</string>
   <string name="morphe_navigation_bar_shortcut_popular">Популярдуу</string>
   <string name="morphe_navigation_bar_shortcut_popular_editor">r/popular</string>
+  <string name="morphe_navigation_bar_shortcut_saved">Сакталгандыр</string>
+  <string name="morphe_navigation_bar_shortcut_saved_editor">Сакталган посттор</string>
   <string name="morphe_navigation_bar_shortcut_settings">Жөндөөлөр</string>
   <string name="morphe_navigation_bar_shortcut_settings_editor">Reddit жөндөөлөрү</string>
   <string name="morphe_navigation_bar_tab_answers">Жооптор</string>
@@ -288,7 +315,7 @@ Second \"item\" text"</string>
   <string name="morphe_navigation_bar_tabs_title">Навигация панелин түзөтүү</string>
   <string name="morphe_navigation_bar_tabs_dialog_summary_profile">Тартипке келтирүү үчүн сүйрөңүз. \"Башкы бет\" бөлүмүн алып салтыруу мүмкүн эмес. \"Сиз\" бөлүмүн алып салсаңыз, ал жогорку панельде иконка катары көрүнөт. Өзгөртүүлөр Redditти кайра başlatкандан кийин күчүнө кирет.</string>
   <string name="morphe_navigation_bar_tabs_dialog_summary">Тартипке келтирүү үчүн сүйрөңүз. \"Башкы бет\" жана \"Сиз\" бөлүмдөрүн алып салтыруу мүмкүн эмес. Өзгөртүүлөр Redditти кайра başlatкандан кийин күчүнө кирет.</string>
-  <string name="morphe_navigation_bar_tabs_full">Тилкеде максималдуу %d баскыч болот. Башкасын кошуу үчүн бирөөнү алып салыңыз.</string>
+  <string name="morphe_navigation_bar_tabs_full">Турчуда %s баскычка чейин сийөт. Башкасын кошуу үчүн бирөөнү алып салыңыз.</string>
   <string name="morphe_navigation_bar_tabs_removed">Алып салынды</string>
   <string name="morphe_subreddit_create_button_title">Жамааттардагы түзүү баскычы</string>
   <string name="morphe_subreddit_create_button_summary">Навигациялык панелден \"Жаратүү\" алынган учурда, коомдук группаларда пост жаратуу баскычын көрсөтөт</string>
@@ -369,6 +396,8 @@ Second \"item\" text"</string>
   <!-- layout.sidebar.customFeedsSidebarRowPatch -->
   <string name="morphe_custom_feeds_sidebar_row_title">Жашыруун ленталарды өзүнчө сап катары көрсөтүү</string>
   <string name="morphe_custom_feeds_sidebar_row_summary">Жашыруун ленталарды Коомчулуктардан чыгарып, Сүйүктүүлөрдүн үстүндөгү өзүнчө сапка көчүрөт</string>
+  <string name="morphe_custom_feeds_sidebar_section_title">Жашыруун ленталарды өзүнчө бөлүм катары көрсөтүү</string>
+  <string name="morphe_custom_feeds_sidebar_section_summary">Жашыруун ленталарды Коомчулук бөлүмүнөн алып чыгып, Сүйүктүүлөрдүн үстүндөгү өзүнчө бүктөлүүчү бөлүмгө көчүрөт, мында ар бир жашыруун лента үчүн өзүнчө сап болот. Тизмени толтуруу үчүн Жашыруун ленталарды бир жолу ачыңыз</string>
   <!-- layout.sidebar.hideSidebarComponentsPatch -->
   <string name="morphe_hide_about_shelf_title">Маалымат текчесин жашыруу</string>
   <string name="morphe_hide_discover_communities_shelf_title">\"Коомдоштуктарды издөө\" текчесин жашыруу</string>
@@ -383,6 +412,8 @@ Second \"item\" text"</string>
   <string name="morphe_settings_in_sidebar_title">Morphe жөндөөлөрүн көрсөтүү</string>
   <string name="morphe_settings_in_sidebar_summary">Каптал панелдин жогору жагында Morphe жөндөөлөрүн көрсөтөт</string>
   <!-- layout.sidepanel.postSidePanelPatch -->
+  <string name="morphe_post_bottom_sheet_title">Посттун төмөнкү баракчасы</string>
+  <string name="morphe_post_bottom_sheet_summary">Тар экрандарда посттор лентанын үстүндөгү баракчада ачылат. Жабуу үчүн посттун жогору жагын төмөн карай сыдырыңыз же лентаны басыңыз</string>
   <string name="morphe_post_side_panel_title">Посттун каптал панели</string>
   <string name="morphe_post_side_panel_summary">Кенен планшеттик экрандарда посттор лентанын жанындагы панелде ачылат</string>
   <string name="morphe_post_side_panel_dim_title">Лентаны карарттуу</string>
@@ -406,6 +437,8 @@ Second \"item\" text"</string>
   <!-- layout.statusbar.seeThroughStatusBarPatch -->
   <string name="morphe_see_through_status_bar_title">Тунап көрүүчү статус бар</string>
   <string name="morphe_see_through_status_bar_summary">Башкы лента статус бардын астына жогору жылдырат жана ага сиңип кетет. Телефондун макети үчүн гана</string>
+  <string name="morphe_see_through_status_bar_fade_title">Статус барды жумшартуу</string>
+  <string name="morphe_see_through_status_bar_fade_summary">Саат жана белгилер окула турган болушу үчүн статус бардын астындагы лентанын жогорку жагын көлөкөлөйт. Статус барды толугу менен тунук кылуу үчүн өчүрүңүз</string>
   <!-- layout.subredditdialog.removeSubRedditDialogPatch -->
   <string name="morphe_remove_mature_post_dialog_title">Чоңдорго гана арналган постту алып салуу диалогу</string>
   <string name="morphe_remove_mature_post_dialog_summary">18+ постту ачканда чоңдорго гана арналган мазмун боюнча эскертүүнү автоматтык түрдө кабыл алат. Reddit жөндөөлөрүндө чоңдорго гана арналган мазмун күйгүзүлгөн болушу керек</string>
@@ -498,6 +531,9 @@ Second \"item\" text"</string>
   <string name="morphe_video_background_pause">Токтотуу</string>
   <!-- layout.videosforyou.hideVideosForYouShelfPatch -->
   <string name="morphe_hide_videos_for_you_shelf_title">\"Сиз үчүн видеолор\" текчесин жашыруу</string>
+  <!-- layout.volumekeys.volumeKeyNavigationPatch -->
+  <string name="morphe_volume_key_navigation_title">Үркүнүн баскычтары аркылуу навигация</string>
+  <string name="morphe_volume_key_navigation_summary">Ленталарда үркүнү төмөндөтүү баскычы кийинки постко, ал эми үркүнү жогорулатуу баскычы мурунку постко өткөрөт. Посттун баракчасында баскычтар жогорку деңгээлдеги комментарийлердин ортосунда которушат жана аудио же видео ойноп жатканда үркүндү өзгөртөт</string>
   <!-- misc.appicon.appIconPatch -->
   <string name="morphe_app_icon_choose_title">Тиркеменин белгисин тандаңыз</string>
   <string name="morphe_app_icon_default">Негизги</string>
@@ -625,4 +661,5 @@ Second \"item\" text"</string>
   <string name="morphe_share_post_content_preparing">Бөлүшүүгө даярдалууда…</string>
   <!-- Shared Reddit strings -->
   <string name="morphe_filters_saved">Өзгөртүүлөрдү колдонуу үчүн лентаны жаңылаңыз</string>
+  <!-- misc.assistant.settingsAssistantPatch -->
 </resources>

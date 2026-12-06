@@ -16,6 +16,10 @@
         <string name="summary_key">"First 'item' text
 Second \"item\" text"</string>
 
+    Optional <setting key>_ai_hint strings are only read by the AI settings search and are never
+    shown in the app. Use them to describe what a setting does, or the problem it fixes, in
+    everyday words that are not already in the title or summary.
+
 -->
 <resources>
   <!-- misc.settings.settingsResourcePatch -->
@@ -37,6 +41,7 @@ Second \"item\" text"</string>
   <string name="morphe_settings_search_no_results_title">\'%s\' için sonuç bulunamadı</string>
   <string name="morphe_settings_search_no_results_summary">Başka bir anahtar kelime deneyin</string>
   <string name="morphe_settings_search_recent_searches">Son aramalar</string>
+  <string name="morphe_settings_search_more_results">Daha fazla sonuç</string>
   <string name="morphe_settings_search_remove_message">Arama geçmişinden kaldırılsın mı?</string>
   <string name="morphe_settings_search_remove">Arama geçmişinden kaldır</string>
   <string name="morphe_settings_search_clear_history">Arama geçmişini temizle</string>
@@ -80,6 +85,13 @@ Yeni dilleri çevirmek veya mevcut çevirileri iyileştirmek için morphe.softwa
   <string name="morphe_settings_export_file">Dosyaya aktar</string>
   <string name="morphe_settings_export_file_success">Ayarlar başarıyla dışa aktarıldı</string>
   <string name="morphe_settings_export_file_failed">Ayarlar dışa aktarılamadı</string>
+  <string name="morphe_settings_copy_too_large_title">Kopyalamak için ayarlar çok büyük</string>
+  <string name="morphe_settings_copy_too_large_message">"Ayarlarınız bazı klavyelerin kopyalaması için çok büyük ve ayarların bir kısmı kaybolabilir.
+
+Tümünü kaydetmek için ayarları bir dosyaya dışa aktarın veya en büyük ayarlar olmadan kopyalayın."</string>
+  <string name="morphe_settings_copy_without_large">En büyükler olmadan kopyala</string>
+  <!-- %s is a comma separated list of the setting keys that were not copied -->
+  <string name="morphe_settings_copy_without_large_success">Şunlar hariç ayarlar kopyalandı: %s</string>
   <!-- Names which part of Morphe the About dialog is about, under the name "Morphe". The Morphe app says "Manager" in the same place -->
   <string name="morphe_settings_about_component">Yamalar</string>
   <string name="morphe_settings_about_version">Sürüm</string>
@@ -284,4 +296,8 @@ En sorunsuz deneyimi istiyorsanız, bunu &lt;b&gt;kaldırın&lt;/b&gt; ve öneri
   <string name="morphe_settings_delete">Sil</string>
   <string name="morphe_settings_remove">Kaldır</string>
   <string name="morphe_settings_update">Güncelle</string>
+  <!-- Settings assistant -->
+  <string name="morphe_settings_ai_search_delete_confirm">Sil</string>
+  <string name="morphe_settings_ai_search_delete_keep">Koru</string>
+  <string name="morphe_settings_assistant_model_download_confirm">İndir</string>
 </resources>

@@ -16,6 +16,10 @@
         <string name="summary_key">"First 'item' text
 Second \"item\" text"</string>
 
+    Optional <setting key>_ai_hint strings are only read by the AI settings search and are never
+    shown in the app. Use them to describe what a setting does, or the problem it fixes, in
+    everyday words that are not already in the title or summary.
+
 -->
 <resources>
   <!-- ad.hideAdsPatch -->
@@ -58,12 +62,19 @@ Second \"item\" text"</string>
   <string name="morphe_feed_auto_scroll_speed_entry_very_fast">Labai greitai</string>
   <string name="morphe_feed_auto_scroll_start">Pradėti automatinį ritinimą</string>
   <string name="morphe_feed_auto_scroll_stop">Stop automatinį ritinimą</string>
+  <!-- layout.snapscroll.snapFeedScrollPatch -->
+  <string name="morphe_snap_feed_scroll_title">Tientumų srauto scrolls</string>
+  <string name="morphe_snap_feed_scroll_summary_on">Kiekvienas potrykis slypia į kitos arba ankstesnės įrašo viršų. Lėtas vilkimas scrolls įprastai</string>
+  <string name="morphe_snap_feed_scroll_summary_off">Potryksiai scrolls srautą laisvai</string>
   <!-- layout.avatars.highQualityAvatarsPatch -->
   <string name="morphe_high_quality_avatars_title">Aukštos kokybės avatarai</string>
   <string name="morphe_high_quality_avatars_summary">Rodo vartotojų avatarus pilna raišyba</string>
   <!-- layout.backtoexit.disableRefreshOnBackPatch -->
   <string name="morphe_disable_refresh_on_back_title">Išjungti atnaujinimą grįžus, kad būtų galima išeiti</string>
   <string name="morphe_disable_refresh_on_back_summary">Grįžimas pagrindinėje naujienų srauto juostoje nebereikš perkėlimo į viršų ir perkraukimo. Norėdami palikti programėlę, paspauskite grįžimo mygtuką duas kartus</string>
+  <!-- layout.exithint.hideExitHintPatch -->
+  <string name="morphe_hide_exit_hint_title">Slėpti išėjimo užuominą</string>
+  <string name="morphe_hide_exit_hint_summary">Grįžiant į pagrindinę aktualijų srautą nebebus rodoma užuomina \"dar kartą braukite, kad išeitumėte\". Norėdami palikti programėlę, paspauskite grįžimo mygtuką 두 kartus</string>
   <!-- layout.bottombar.disableBottomBarAutoHidePatch -->
   <string name="morphe_disable_bottom_bar_auto_hide_title">Laikyti juostą matomą tekstuose scrolluojant</string>
   <string name="morphe_disable_bottom_bar_auto_hide_summary">Slankstant puslapiu apatinė navigacijos juosta išlieka matoma</string>
@@ -144,6 +155,9 @@ Second \"item\" text"</string>
   <!-- layout.fullwidth.fullWidthFeedMediaPatch -->
   <string name="morphe_full_width_feed_media_title">Viso pločio srauto medija</string>
   <string name="morphe_full_width_feed_media_summary">Rodo paveikslėlius ir vaizdo įrašus nuo krašto iki krašto sraute ir įrašo išsamiame rodinyje, be šoninių tarpų ir užapvalintų kampų</string>
+  <!-- layout.collapsedheaders.collapsedHeadersPatch -->
+  <string name="morphe_collapsed_page_headers_title">Sutraukti puslapio antraštes</string>
+  <string name="morphe_collapsed_page_headers_summary">Bendruomenės, pasirinkti feed\'ai ir profiliai atsidaro su į viršutinį juostą sutraukta antrašte. Norėdami ją pamatyti, ritink aukštyn</string>
   <!-- layout.glassnav.glassNavigationBarPatch -->
   <string name="morphe_glass_navigation_bar_screen_summary_on">Įjungta</string>
   <string name="morphe_glass_navigation_bar_screen_summary_off">Išjungta</string>
@@ -159,6 +173,8 @@ Second \"item\" text"</string>
   <string name="morphe_glass_navigation_bar_color_entry_auto">Automatiniai</string>
   <string name="morphe_glass_navigation_bar_color_entry_light">Šviesi</string>
   <string name="morphe_glass_navigation_bar_color_entry_dark">Tamsi</string>
+  <string name="morphe_glass_navigation_bar_grain_title">Zrumblys</string>
+  <string name="morphe_glass_navigation_bar_grain_summary">Smulkus zrumblys ant stiklo, panašiai kaip matuotas akrilas. Taip pat slopina spalvų juostas stipraus aptapymo metu</string>
   <string name="morphe_glass_navigation_bar_height_title">Aukštis</string>
   <string name="morphe_glass_navigation_bar_height_summary">Juostos aukštis telefonuose</string>
   <string name="morphe_glass_navigation_bar_label_beside_icon_title">Etiketė šalia piktogramos</string>
@@ -178,6 +194,10 @@ Second \"item\" text"</string>
   <string name="morphe_glass_navigation_bar_preset_entry_material">Material 3</string>
   <string name="morphe_glass_navigation_bar_preset_entry_one_ui">One UI</string>
   <string name="morphe_glass_navigation_bar_preset_entry_color_os">ColorOS</string>
+  <string name="morphe_glass_navigation_bar_readability_title">Skaitomumas</string>
+  <string name="morphe_glass_navigation_bar_readability_summary">Šviesina puslapį už šviesio matuoto stiklo ir tamsina už tamsaus stiklo, kad piktogramos ir etiketės išliktų aiškios</string>
+  <string name="morphe_glass_navigation_bar_refraction_title">Lomimasis</string>
+  <string name="morphe_glass_navigation_bar_refraction_summary">Matuminis stiklas lanko puslapį už savo kraštų tarsi lęšis</string>
   <string name="morphe_glass_navigation_bar_round_ends_title">Apvalūs galai</string>
   <string name="morphe_glass_navigation_bar_round_ends_summary_on">Galai yra visiškai apvalūs</string>
   <string name="morphe_glass_navigation_bar_round_ends_summary_off">Galai turi apvalius kampus</string>
@@ -185,9 +205,14 @@ Second \"item\" text"</string>
   <string name="morphe_glass_navigation_bar_search_button_summary_on">Paieška yra apvalus mygtuką šalia navigacijos juostos arba planšetiniuose įrenginiuose – po šoninės panelės. Norėdami ją perkelti į juostą, pridėkite \"Paiešką\" skiltyje \"Redaguoti navigacijos juostą\"</string>
   <string name="morphe_glass_navigation_bar_search_button_summary_off">Paieška yra viršutinėje „Pradžios“ puslapio dalyje</string>
   <string name="morphe_glass_navigation_bar_search_button_label">Ieškoti</string>
+  <string name="morphe_glass_navigation_bar_shine_title">Blizgesys</string>
+  <string name="morphe_glass_navigation_bar_shine_summary">Šviesa krinta ant stiklo krašto, kampuose ji yra ryškesnė, o viršuje pastebimas švelnus švytėjimas</string>
   <string name="morphe_glass_navigation_bar_show_labels_title">Rodyti etiketes</string>
   <string name="morphe_glass_navigation_bar_show_labels_summary_on">Mygtukai rodo savo etiketes</string>
   <string name="morphe_glass_navigation_bar_show_labels_summary_off">Mygtukai rodo tik piktogramas</string>
+  <string name="morphe_glass_navigation_bar_sliding_selection_title">Slidžiantis pasirinkimas</string>
+  <string name="morphe_glass_navigation_bar_sliding_selection_summary_on">Akcentas nuslysta į pasirinktą mygtuką</string>
+  <string name="morphe_glass_navigation_bar_sliding_selection_summary_off">Akcentas perkelia į pasirinktą mygtuką be slidymo</string>
   <string name="morphe_glass_navigation_bar_strength_title">Kontrastas</string>
   <string name="morphe_glass_navigation_bar_strength_entry_clear">Valyti</string>
   <string name="morphe_glass_navigation_bar_strength_entry_balanced">Subalansuotas</string>
@@ -274,6 +299,8 @@ Second \"item\" text"</string>
   <string name="morphe_navigation_bar_shortcut_morphe_editor">\"Morphe\" nustatymai</string>
   <string name="morphe_navigation_bar_shortcut_popular">Populiariausieji</string>
   <string name="morphe_navigation_bar_shortcut_popular_editor">r/popular</string>
+  <string name="morphe_navigation_bar_shortcut_saved">Išsaugoti</string>
+  <string name="morphe_navigation_bar_shortcut_saved_editor">Išsaugoti įrašai</string>
   <string name="morphe_navigation_bar_shortcut_settings">Nustatymai</string>
   <string name="morphe_navigation_bar_shortcut_settings_editor">\"Reddit\" nustatymai</string>
   <string name="morphe_navigation_bar_tab_answers">Atsakymai</string>
@@ -288,7 +315,7 @@ Second \"item\" text"</string>
   <string name="morphe_navigation_bar_tabs_title">Redaguoti naršymo juostą</string>
   <string name="morphe_navigation_bar_tabs_dialog_summary_profile">Vilkite, kad pakeistumėte tvarką. „Pradžios“ skirtuko šalinti neišeis. Šalinant „Jūsų“ skirtuką, jis bus rodomas kaip piktograma viršutinėje juostoje. Pokyčiai įgalios perkrovus „Reddit“.</string>
   <string name="morphe_navigation_bar_tabs_dialog_summary">Vilkite, kad pakeistumėte tvarką. „Pradžios“ ir „Jūsų“ skirtukų šalinti neišeis. Pokyčiai įgalios perkrovus „Reddit“.</string>
-  <string name="morphe_navigation_bar_tabs_full">Juostoje gali būti iki %d mygtukų. Norėdami pridėti kitą, pašalinkite vieną.</string>
+  <string name="morphe_navigation_bar_tabs_full">Juostoje gali būti iki %s mygtukų. Norėdami pridėti kitą, pašalinkite vieną.</string>
   <string name="morphe_navigation_bar_tabs_removed">Pašalinta</string>
   <string name="morphe_subreddit_create_button_title">Kurti mygtukas bendruomenėse</string>
   <string name="morphe_subreddit_create_button_summary">Bendruomenėse rodo mygtuką „Kurti įrašą“, kai parinktis „Kurti“ pašalinta iš navigacijos juostos</string>
@@ -369,6 +396,8 @@ Second \"item\" text"</string>
   <!-- layout.sidebar.customFeedsSidebarRowPatch -->
   <string name="morphe_custom_feeds_sidebar_row_title">Rodyti pasirinktus naujienų srautus atskiroje eilutėje</string>
   <string name="morphe_custom_feeds_sidebar_row_summary">Perkelia pasirinktus naujienų srautus iš bendruomenių į atskirą eilutę virš \"Mėgiamų\"</string>
+  <string name="morphe_custom_feeds_sidebar_section_title">Rodyti pranimate feeds kaip atskirą skiltį</string>
+  <string name="morphe_custom_feeds_sidebar_section_summary">Perkelia pranimate feeds iš bendruomenių į atskirą išskleidžiamą skiltį virš \"Mėgiamų\", kur kiekviena jūsų pranimate feed užima vieną eilutę. Atidarykite pranimate feeds vieną kartą, kad užpildytumėte sąrašą</string>
   <!-- layout.sidebar.hideSidebarComponentsPatch -->
   <string name="morphe_hide_about_shelf_title">Paslepti Apie lentyną</string>
   <string name="morphe_hide_discover_communities_shelf_title">Paslepti lentyną „Atrasti bendruomenes“</string>
@@ -383,6 +412,8 @@ Second \"item\" text"</string>
   <string name="morphe_settings_in_sidebar_title">Rodyti \"Morphe\" nustatymus</string>
   <string name="morphe_settings_in_sidebar_summary">Rodyti \"Morphe\" nustatymus šoninio meniu viršuje</string>
   <!-- layout.sidepanel.postSidePanelPatch -->
+  <string name="morphe_post_bottom_sheet_title">Įrašo apatinis langas</string>
+  <string name="morphe_post_bottom_sheet_summary"> siauresniuose ekranuose įrašai atsidaro langame virš naujienų srautės. Norėdami uždaryti, braukite žemyn įrašo viršuje arba bakstelėkite naujienų srautę</string>
   <string name="morphe_post_side_panel_title">Įrašo šoninis skiltelis</string>
   <string name="morphe_post_side_panel_summary">Plačiuose planšetečių ekranuose įrašai atsidaro skiltelyje šalia naujienų srauto</string>
   <string name="morphe_post_side_panel_dim_title">Srauto prigęsinimas</string>
@@ -406,6 +437,8 @@ Second \"item\" text"</string>
   <!-- layout.statusbar.seeThroughStatusBarPatch -->
   <string name="morphe_see_through_status_bar_title">Skaidri būsenos juosta</string>
   <string name="morphe_see_through_status_bar_summary">Pagrįminės naujienų srauto tekstas juda į viršų po būsenos juostos ir joje išnyka. Tik telefono išdėkojui</string>
+  <string name="morphe_see_through_status_bar_fade_title">Būsno juostos nublankinimas</string>
+  <string name="morphe_see_through_status_bar_fade_summary">Pavėsina įsrauso viršų po būsno juosta, kad laikrodis ir piktogramos išliktų įskaitomos. Išjunkite, jei norite visiškai skaidrios būsno juostos</string>
   <!-- layout.subredditdialog.removeSubRedditDialogPatch -->
   <string name="morphe_remove_mature_post_dialog_title">Dialogas dėl suaugusiems skirtų įrašų pašalinimo</string>
   <string name="morphe_remove_mature_post_dialog_summary">Automatiškai sutinka su įspėjimu apie turinį suaugusiems atidarant 18+ įrašą. Reikia, kad Reddit nustatymuose būtų įjungtas turinys suaugusiems</string>
@@ -498,6 +531,9 @@ Programėlėje šios funkcijos įjungti nebebus galima. Galima atkurti tik išva
   <string name="morphe_video_background_pause">Pristabdyti</string>
   <!-- layout.videosforyou.hideVideosForYouShelfPatch -->
   <string name="morphe_hide_videos_for_you_shelf_title">Slėpti „Vaizdo įrašai jums“ sekciją</string>
+  <!-- layout.volumekeys.volumeKeyNavigationPatch -->
+  <string name="morphe_volume_key_navigation_title">Garsumo klavišų navigacija</string>
+  <string name="morphe_volume_key_navigation_summary">Ties srautais garsumo mažinimo klavišas nukreipia į kitą įrašą, o garsumo didinimo – į ankstesnį. Įrašo puslapyje klavišai leidžia šoktelėti tarp pagrindinių komentarų ir keisti garsumą atkuriant garsą arba vaizdo įrašą</string>
   <!-- misc.appicon.appIconPatch -->
   <string name="morphe_app_icon_choose_title">Pasirinkite programos piktogramą</string>
   <string name="morphe_app_icon_default">Numatytasis</string>
@@ -511,9 +547,12 @@ Programėlėje šios funkcijos įjungti nebebus galima. Galima atkurti tik išva
   <!-- misc.downloadall.downloadAllFromGalleryPatch -->
   <string name="morphe_download_all_dialog_message">Išsaugoti tik peržiūrimą elementą ar visus galerijos elementus?</string>
   <string name="morphe_download_all_all">Visus %s</string>
+  <string name="morphe_download_all_done">%s elementų išsaugėta</string>
   <string name="morphe_download_all_failed">Nepavyko atsisiųsti galerijos</string>
   <string name="morphe_download_all_from_gallery_title">Atsisiųsti viską iš galerijos</string>
   <string name="morphe_download_all_from_gallery_summary">Paspaudę „Atsisiųsti“ galerijos įraše bendrinimo ekrane, pasirinkite tarp peržiūrimo elemento ir visų galerijos elementų</string>
+  <string name="morphe_download_all_partial">Išsaugėta %1$s iš %2$s elementų</string>
+  <string name="morphe_download_all_started">Atsiunčiamas %s elementų</string>
   <string name="morphe_download_all_this_one">Tik šį</string>
   <!-- misc.downloadlocation.downloadLocationPatch -->
   <string name="morphe_download_location_title">Atsisiuntimo vieta</string>
@@ -622,4 +661,5 @@ Norėdami naudoti senesnę versiją, turite &lt;b&gt;pašalinti&lt;/b&gt; „Red
   <string name="morphe_share_post_content_preparing">Ruošiamas bendrinimas…</string>
   <!-- Shared Reddit strings -->
   <string name="morphe_filters_saved">Atnaujinkite naujienų srautą, kad pritaikytumėte pakeitimus</string>
+  <!-- misc.assistant.settingsAssistantPatch -->
 </resources>

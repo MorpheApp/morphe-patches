@@ -14,9 +14,14 @@
         <string name="summary_key">"First 'item' text
 Second \"item\" text"</string>
 
+    Optional <setting key>_ai_hint strings are only read by the AI settings search and are never
+    shown in the app. Use them to describe what a setting does, or the problem it fixes, in
+    everyday words that are not already in the title or summary.
+
 -->
 <resources>
   <string name="morphe_sb_enabled_title">SponsorBlock aktivieren</string>
+  <string name="morphe_sb_enabled_ai_hint">Sponsoren, Intros, Outros und andere Segmente automatisch überspringen</string>
   <string name="morphe_sb_enabled_summary">SponsorBlock ist ein auf Crowdsourcing basierendes System zum Überspringen von nervigen Segmenten in YouTube-Videos</string>
   <string name="morphe_sb_voting_button_title">Schaltfläche zum Bewerten anzeigen</string>
   <string name="morphe_sb_voting_button_summary">Fügt eine Schaltfläche hinzu, mit der Segmente positiv oder negativ bewertet werden können</string>
@@ -150,6 +155,7 @@ Existiert bereits"</string>
   <string name="morphe_sb_vote_failed_timeout">Abstimmung für Segment nicht möglich (API Timeout)</string>
   <string name="morphe_sb_vote_failed_unknown_error">Abstimmung für Segment nicht möglich (Status: %1$s %2$s)</string>
   <string name="morphe_sb_vote_failed_forbidden">Kann nicht für Segment abstimmen: %s</string>
+  <string name="morphe_sb_vote_title">Über Segmente abstimmen</string>
   <string name="morphe_sb_vote_category">Kategorie ändern</string>
   <string name="morphe_sb_vote_no_segments">Es gibt keine Segmente zur Abstimmung</string>
   <!-- A segment start and end time, such as "02:10 to 03:40". -->

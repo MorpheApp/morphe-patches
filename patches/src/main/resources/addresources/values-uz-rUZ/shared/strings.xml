@@ -16,6 +16,10 @@
         <string name="summary_key">"First 'item' text
 Second \"item\" text"</string>
 
+    Optional <setting key>_ai_hint strings are only read by the AI settings search and are never
+    shown in the app. Use them to describe what a setting does, or the problem it fixes, in
+    everyday words that are not already in the title or summary.
+
 -->
 <resources>
   <!-- misc.settings.settingsResourcePatch -->
@@ -37,6 +41,7 @@ Second \"item\" text"</string>
   <string name="morphe_settings_search_no_results_title">\'%s\' uchun natijalar topilmadi</string>
   <string name="morphe_settings_search_no_results_summary">Boshqa kalit so\'zni sinab ko\'ring</string>
   <string name="morphe_settings_search_recent_searches">Yaqinda qidirilganlar</string>
+  <string name="morphe_settings_search_more_results">Yana ko\'proq natijalar</string>
   <string name="morphe_settings_search_remove_message">Qidiruv tarixidan o\'chirilsinmi?</string>
   <string name="morphe_settings_search_remove">Qidiruv tarixidan o\'chirish</string>
   <string name="morphe_settings_search_clear_history">Qidiruv tarixini tozalash</string>
@@ -80,6 +85,13 @@ Yangi tillarni tarjima qilish yoki mavjud tarjimalarni yaxshilash uchun morphe.s
   <string name="morphe_settings_export_file">Faylga eksport qilish</string>
   <string name="morphe_settings_export_file_success">Sozlamalar muvaffaqiyatli eksport qilindi</string>
   <string name="morphe_settings_export_file_failed">Sozlamalarni eksport qilishda xato yuz berdi</string>
+  <string name="morphe_settings_copy_too_large_title">Sozlamalar nusxalash uchun juda katta</string>
+  <string name="morphe_settings_copy_too_large_message">"Sizning sozlamalaringiz ba'zi klaviaturalar nusxalashi uchun juda katta va sozlamalarning bir qismi yo'qolishi mumkin.
+
+Barcha sozlamalarni saqlash uchun ularni faylga eksport qiling yoki eng katta sozlamalarsiz nusxalang."</string>
+  <string name="morphe_settings_copy_without_large">Eng kattalarisiz nusxalash</string>
+  <!-- %s is a comma separated list of the setting keys that were not copied -->
+  <string name="morphe_settings_copy_without_large_success">Sozlamalar nusxalandi, quyidagilar mustasno: %s</string>
   <!-- Names which part of Morphe the About dialog is about, under the name "Morphe". The Morphe app says "Manager" in the same place -->
   <string name="morphe_settings_about_component">Patchlar</string>
   <string name="morphe_settings_about_version">Versiya</string>
@@ -284,4 +296,5 @@ Agar siz eng muammosiz tajribani xohlasangiz, unda buni &lt;b&gt;o'chirib tashla
   <string name="morphe_settings_delete">O\'chirish</string>
   <string name="morphe_settings_remove">Olib tashlash</string>
   <string name="morphe_settings_update">Yangilash</string>
+  <!-- Settings assistant -->
 </resources>

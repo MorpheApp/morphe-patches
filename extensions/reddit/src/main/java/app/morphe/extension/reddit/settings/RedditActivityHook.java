@@ -11,6 +11,7 @@ import static app.morphe.extension.shared.StringRef.str;
 
 import android.annotation.SuppressLint;
 import android.app.Activity;
+import android.app.Application;
 import android.app.Dialog;
 import android.app.DialogFragment;
 import android.app.FragmentManager;
@@ -29,13 +30,16 @@ import android.widget.FrameLayout;
 import android.widget.LinearLayout;
 import android.widget.Toolbar;
 
+import androidx.annotation.NonNull;
 import androidx.annotation.Nullable;
 
+import java.lang.ref.WeakReference;
 import java.lang.reflect.Field;
 import java.util.LinkedHashSet;
 import java.util.Objects;
 import java.util.Set;
 
+import app.morphe.extension.reddit.settings.assistant.RedditSettingsAssistantHost;
 import app.morphe.extension.reddit.settings.preference.RedditPreferenceFragment;
 import app.morphe.extension.reddit.settings.preference.RedditSettingsStyle;
 import app.morphe.extension.reddit.settings.search.RedditSearchViewController;
@@ -44,7 +48,10 @@ import app.morphe.extension.shared.Logger;
 import app.morphe.extension.shared.ResourceType;
 import app.morphe.extension.shared.ResourceUtils;
 import app.morphe.extension.shared.Utils;
+import app.morphe.extension.shared.patches.SettingsAssistantPatch;
+import app.morphe.extension.shared.patches.SettingsNamePatch;
 import app.morphe.extension.shared.settings.preference.AbstractPreferenceFragment;
+import app.morphe.extension.shared.ui.LanguageDirection;
 import kotlin.jvm.functions.Function0;
 import kotlin.jvm.functions.Function2;
 
@@ -95,7 +102,8 @@ public class RedditActivityHook {
      * Injection point.
      */
     public static String getSettingLabel() {
-        return MORPHE_LABEL;
+        String customName = SettingsNamePatch.getCustomSettingsName();
+        return customName != null ? customName : MORPHE_LABEL;
     }
 
     /**
@@ -172,6 +180,7 @@ public class RedditActivityHook {
         linearLayout.setTransitionGroup(true);
         linearLayout.addView(fragment);
         linearLayout.setSystemUiVisibility(View.SYSTEM_UI_FLAG_LIGHT_NAVIGATION_BAR);
+        LanguageDirection.apply(linearLayout);
         activity.setContentView(linearLayout);
 
         activity.getFragmentManager()
@@ -269,7 +278,7 @@ public class RedditActivityHook {
         return new Function0<>() {
             @Override
             public Object invoke() {
-                showSettingsDialog(activityOrLastCreated(rowActivity));
+                showSettingsDialog(activityOrFront(rowActivity));
                 return null;
             }
         };
@@ -313,16 +322,78 @@ public class RedditActivityHook {
     }
 
     /**
-     * @return The given activity, or the last created activity if the given one is null or gone.
+     * Activity that was resumed last.
+     */
+    private static WeakReference<Activity> frontActivityRef = new WeakReference<>(null);
+    private static boolean isTrackingActivities;
+
+    private static final class FrontActivityTracker implements Application.ActivityLifecycleCallbacks {
+        @Override
+        public void onActivityResumed(@NonNull Activity activity) {
+            frontActivityRef = new WeakReference<>(activity);
+        }
+
+        @Override
+        public void onActivityCreated(@NonNull Activity activity, @Nullable Bundle state) {
+        }
+
+        @Override
+        public void onActivityStarted(@NonNull Activity activity) {
+        }
+
+        @Override
+        public void onActivityPaused(@NonNull Activity activity) {
+        }
+
+        @Override
+        public void onActivityStopped(@NonNull Activity activity) {
+        }
+
+        @Override
+        public void onActivitySaveInstanceState(@NonNull Activity activity, @NonNull Bundle state) {
+        }
+
+        @Override
+        public void onActivityDestroyed(@NonNull Activity activity) {
+        }
+    }
+
+    /**
+     * Injection point.
+     */
+    public static void onMainActivityCreated(Activity activity) {
+        try {
+            frontActivityRef = new WeakReference<>(activity);
+            if (!isTrackingActivities) {
+                isTrackingActivities = true;
+                activity.getApplication().registerActivityLifecycleCallbacks(new FrontActivityTracker());
+            }
+        } catch (Exception ex) {
+            Logger.printException(() -> "onMainActivityCreated failure", ex);
+        }
+    }
+
+    private static boolean isUsable(@Nullable Activity activity) {
+        return activity != null && !activity.isFinishing() && !activity.isDestroyed();
+    }
+
+    /**
+     * @return The activity that was resumed last, or the last created activity if it is gone.
      *         The last created activity can be destroyed, such as after backing out of a link
      *         that was opened in a second MainActivity.
      */
     @Nullable
-    private static Activity activityOrLastCreated(@Nullable Activity activity) {
-        if (activity == null || activity.isFinishing() || activity.isDestroyed()) {
-            return Utils.getActivity();
-        }
-        return activity;
+    public static Activity getFrontActivity() {
+        Activity front = frontActivityRef.get();
+        return isUsable(front) ? front : Utils.getActivity();
+    }
+
+    /**
+     * @return The given activity, or the front activity if the given one is null or gone.
+     */
+    @Nullable
+    private static Activity activityOrFront(@Nullable Activity activity) {
+        return isUsable(activity) ? activity : getFrontActivity();
     }
 
     /**
@@ -333,10 +404,10 @@ public class RedditActivityHook {
     }
 
     /**
-     * Opens the Morphe settings on the given activity, or on the last created activity if it is gone.
+     * Opens the Morphe settings on the given activity, or on the front activity if it is gone.
      */
     public static void openSettings(@Nullable Activity preferred) {
-        Activity activity = activityOrLastCreated(preferred);
+        Activity activity = activityOrFront(preferred);
         if (RedditSettingsStyle.isModernStyle()) {
             showSettingsDialog(activity);
         } else if (activity != null) { // 2026.24.0 and older.
@@ -414,6 +485,14 @@ public class RedditActivityHook {
         private static final int LAYOUT_MORPHE_SETTINGS_SEARCH_BAR = ResourceUtils.getIdentifierOrThrow(
                 ResourceType.LAYOUT, "morphe_settings_search_bar");
 
+        private static WeakReference<RedditSearchViewController> currentSearchViewController =
+                new WeakReference<>(null);
+
+        @Nullable
+        public static RedditSearchViewController getCurrentSearchViewController() {
+            return currentSearchViewController.get();
+        }
+
         @Nullable
         private RedditSearchViewController searchViewController;
 
@@ -477,7 +556,7 @@ public class RedditActivityHook {
             toolbarParent.setBackgroundColor(appBackgroundColor);
             RedditSettingsStyle.applyToolbarElevation(toolbarParent);
 
-            Toolbar toolbar = RedditSettingsStyle.createToolbar(activity, MORPHE_LABEL, this::closeSettings);
+            Toolbar toolbar = RedditSettingsStyle.createToolbar(activity, getSettingLabel(), this::closeSettings);
             toolbarParent.addView(toolbar);
 
             FrameLayout searchContainer = (FrameLayout) inflater.inflate(
@@ -497,13 +576,23 @@ public class RedditActivityHook {
 
             searchViewController = new RedditSearchViewController(activity, window, toolbar,
                     searchContainer, fragmentContainer, fragment, this::closeSettings);
+            currentSearchViewController = new WeakReference<>(searchViewController);
             fragment.setSearchViewController(searchViewController);
+            if (SettingsAssistantPatch.isPatchIncluded()) {
+                RedditSettingsAssistantHost.attach(searchViewController);
+            }
 
             return linearLayout;
         }
 
         @Override
         public void onDestroyView() {
+            if (currentSearchViewController.get() == searchViewController) {
+                currentSearchViewController.clear();
+            }
+            if (SettingsAssistantPatch.isPatchIncluded()) {
+                RedditSettingsAssistantHost.closeAssistant();
+            }
             if (searchViewController != null) {
                 if (searchViewController.isSearchActive()) {
                     searchViewController.closeSearch();

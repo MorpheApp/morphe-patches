@@ -9,6 +9,7 @@ package app.morphe.patches.youtube.misc.litho.filter
 
 import app.morphe.patches.shared.misc.litho.context.conversionContextPatch
 import app.morphe.patches.shared.misc.litho.filter.sharedLithoFilterPatch
+import app.morphe.patches.youtube.layout.feedrefresh.keepPagesPatch
 import app.morphe.patches.youtube.misc.extension.sharedExtensionPatch
 import app.morphe.patches.youtube.misc.fix.backtoexitgesture.fixBackToExitGesturePatch
 import app.morphe.patches.youtube.misc.fix.descriptioncounts.fixDescriptionCountsPatch
@@ -34,6 +35,8 @@ val lithoFilterPatch = sharedLithoFilterPatch(
         fixDescriptionCountsPatch,
         fixLithoLayoutLoopPatch,
         fixVerticalScrollPatch,
-        disableRenderNextPatch
+        disableRenderNextPatch,
+        filteredListItemSpacingPatch,
+        keepPagesPatch
     )
 }

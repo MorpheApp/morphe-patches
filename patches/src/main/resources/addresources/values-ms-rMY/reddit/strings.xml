@@ -16,6 +16,10 @@
         <string name="summary_key">"First 'item' text
 Second \"item\" text"</string>
 
+    Optional <setting key>_ai_hint strings are only read by the AI settings search and are never
+    shown in the app. Use them to describe what a setting does, or the problem it fixes, in
+    everyday words that are not already in the title or summary.
+
 -->
 <resources>
   <!-- ad.hideAdsPatch -->
@@ -58,12 +62,19 @@ Second \"item\" text"</string>
   <string name="morphe_feed_auto_scroll_speed_entry_very_fast">Sangat laju</string>
   <string name="morphe_feed_auto_scroll_start">Mula skrol automatik</string>
   <string name="morphe_feed_auto_scroll_stop">Henti skrol automatik</string>
+  <!-- layout.snapscroll.snapFeedScrollPatch -->
+  <string name="morphe_snap_feed_scroll_title">Skrol suapan snap</string>
+  <string name="morphe_snap_feed_scroll_summary_on">Setiap sentuhan pantas meluncur ke bahagian atas hantaran seterusnya atau sebelumnya. Seretan perlahan skrol seperti biasa</string>
+  <string name="morphe_snap_feed_scroll_summary_off">Sentuhan pantas skrol suapan secara bebas</string>
   <!-- layout.avatars.highQualityAvatarsPatch -->
   <string name="morphe_high_quality_avatars_title">Avatar berkualiti tinggi</string>
   <string name="morphe_high_quality_avatars_summary">Menunjukkan avatar pengguna dalam resolusi penuh</string>
   <!-- layout.backtoexit.disableRefreshOnBackPatch -->
   <string name="morphe_disable_refresh_on_back_title">Nyahaktifkan segar semula apabila kembali untuk keluar</string>
   <string name="morphe_disable_refresh_on_back_summary">Kembali pada feed utama tidak lagi skrol ke atas dan memuat semula. Tekan kembali dua kali untuk keluar daripada aplikasi</string>
+  <!-- layout.exithint.hideExitHintPatch -->
+  <string name="morphe_hide_exit_hint_title">Sembunyikan pembayang keluar</string>
+  <string name="morphe_hide_exit_hint_summary">Kembali pada feed utama tidak lagi menunjukkan pembayang \"leret sekali lagi untuk keluar\". Tekan kembali dua kali untuk meninggalkan aplikasi</string>
   <!-- layout.bottombar.disableBottomBarAutoHidePatch -->
   <string name="morphe_disable_bottom_bar_auto_hide_title">Kekalkan bar kelihatan semasa skrol</string>
   <string name="morphe_disable_bottom_bar_auto_hide_summary">Kekalkan bar navigasi bawah kelihatan semasa menatal</string>
@@ -144,6 +155,9 @@ Second \"item\" text"</string>
   <!-- layout.fullwidth.fullWidthFeedMediaPatch -->
   <string name="morphe_full_width_feed_media_title">Media suapan lebar penuh</string>
   <string name="morphe_full_width_feed_media_summary">Memaparkan imej dan video dari hujung ke hujung dalam suapan dan butiran hantaran, tanpa padding sisi dan bucu bulat</string>
+  <!-- layout.collapsedheaders.collapsedHeadersPatch -->
+  <string name="morphe_collapsed_page_headers_title">Header halaman dipadatkan</string>
+  <string name="morphe_collapsed_page_headers_summary">Komuniti, suapan tersuai dan profil dibuka dengan header dipadatkan ke dalam bar atas. Skrol ke atas untuk memaparkannya</string>
   <!-- layout.glassnav.glassNavigationBarPatch -->
   <string name="morphe_glass_navigation_bar_screen_summary_on">Hidup</string>
   <string name="morphe_glass_navigation_bar_screen_summary_off">Matikan</string>
@@ -159,6 +173,8 @@ Second \"item\" text"</string>
   <string name="morphe_glass_navigation_bar_color_entry_auto">Automatik</string>
   <string name="morphe_glass_navigation_bar_color_entry_light">Cerah</string>
   <string name="morphe_glass_navigation_bar_color_entry_dark">Gelap</string>
+  <string name="morphe_glass_navigation_bar_grain_title">Grain</string>
+  <string name="morphe_glass_navigation_bar_grain_summary">Grain halus pada kaca, seperti akrilik frosted. Juga menyembunyikan jalur warna dalam kaburan yang kuat</string>
   <string name="morphe_glass_navigation_bar_height_title">Tinggi</string>
   <string name="morphe_glass_navigation_bar_height_summary">Tinggi bar pada telefon</string>
   <string name="morphe_glass_navigation_bar_label_beside_icon_title">Label di sebelah ikon</string>
@@ -178,6 +194,10 @@ Second \"item\" text"</string>
   <string name="morphe_glass_navigation_bar_preset_entry_material">Material 3</string>
   <string name="morphe_glass_navigation_bar_preset_entry_one_ui">One UI</string>
   <string name="morphe_glass_navigation_bar_preset_entry_color_os">ColorOS</string>
+  <string name="morphe_glass_navigation_bar_readability_title">Kebolehbacaan</string>
+  <string name="morphe_glass_navigation_bar_readability_summary">Mencerahkan halaman di sebalik kaca Frosted cerah dan menggelapkannya di sebalik kaca gelap, supaya ikon dan label kekal jelas</string>
+  <string name="morphe_glass_navigation_bar_refraction_title">Pembiasan</string>
+  <string name="morphe_glass_navigation_bar_refraction_summary">Kaca frosted membengkokkan halaman di belakang tepinya seperti kanta</string>
   <string name="morphe_glass_navigation_bar_round_ends_title">Hujung bulat</string>
   <string name="morphe_glass_navigation_bar_round_ends_summary_on">Hujung bulat sepenuhnya</string>
   <string name="morphe_glass_navigation_bar_round_ends_summary_off">Hujung mempunyai bucu bulat</string>
@@ -185,9 +205,14 @@ Second \"item\" text"</string>
   <string name="morphe_glass_navigation_bar_search_button_summary_on">Carian ialah butang bulat bersebelahan bar navigasi, atau di bawah rel sisi pada tablet. Untuk meletakkannya di dalam bar, tambah Carian dalam Edit bar navigasi</string>
   <string name="morphe_glass_navigation_bar_search_button_summary_off">Carian berada di bahagian atas Laman Utama</string>
   <string name="morphe_glass_navigation_bar_search_button_label">Carian</string>
+  <string name="morphe_glass_navigation_bar_shine_title">Kilauan</string>
+  <string name="morphe_glass_navigation_bar_shine_summary">Cahaya menyentuh tepi kaca, lebih terang di penjuru, dengan cahaya lembut di sepanjang bahagian atas</string>
   <string name="morphe_glass_navigation_bar_show_labels_title">Tunjukkan label</string>
   <string name="morphe_glass_navigation_bar_show_labels_summary_on">Butang menunjukkan label mereka</string>
   <string name="morphe_glass_navigation_bar_show_labels_summary_off">Butang hanya menunjukkan ikon</string>
+  <string name="morphe_glass_navigation_bar_sliding_selection_title">Pemilihan gelongsor</string>
+  <string name="morphe_glass_navigation_bar_sliding_selection_summary_on">Sorotan menggelongsor ke butang yang dipilih</string>
+  <string name="morphe_glass_navigation_bar_sliding_selection_summary_off">Sorotan berpindah ke butang yang dipilih tanpa menggelongsor</string>
   <string name="morphe_glass_navigation_bar_strength_title">Kontras</string>
   <string name="morphe_glass_navigation_bar_strength_entry_clear">Kosong</string>
   <string name="morphe_glass_navigation_bar_strength_entry_balanced">Seimbang</string>
@@ -274,6 +299,8 @@ Second \"item\" text"</string>
   <string name="morphe_navigation_bar_shortcut_morphe_editor">Pengaturan Morphe</string>
   <string name="morphe_navigation_bar_shortcut_popular">Popular</string>
   <string name="morphe_navigation_bar_shortcut_popular_editor">r/popular</string>
+  <string name="morphe_navigation_bar_shortcut_saved">Disimpan</string>
+  <string name="morphe_navigation_bar_shortcut_saved_editor">Hantaran disimpan</string>
   <string name="morphe_navigation_bar_shortcut_settings">Tetapan</string>
   <string name="morphe_navigation_bar_shortcut_settings_editor">Tetapan Reddit</string>
   <string name="morphe_navigation_bar_tab_answers">Jawapan</string>
@@ -288,7 +315,7 @@ Second \"item\" text"</string>
   <string name="morphe_navigation_bar_tabs_title">Edit bar pandu arah</string>
   <string name="morphe_navigation_bar_tabs_dialog_summary_profile">Seret untuk menyusun semula. Laman Utama tidak boleh dikeluarkan. Mengeluarkan Anda akan memaparkannya sebagai ikon dalam bar atas. Perubahan akan dikuatkuasakan selepas memulakan semula Reddit.</string>
   <string name="morphe_navigation_bar_tabs_dialog_summary">Seret untuk menyusun semula. Laman Utama dan Anda tidak boleh dikeluarkan. Perubahan akan dikuatkuasakan selepas memulakan semula Reddit.</string>
-  <string name="morphe_navigation_bar_tabs_full">Bar ini memuat sehingga %d butang. Alih keluar satu untuk menambah butang lain.</string>
+  <string name="morphe_navigation_bar_tabs_full">Bar ini memuatkan sehingga %s butang. Alih keluar satu untuk menambah yang lain.</string>
   <string name="morphe_navigation_bar_tabs_removed">Dikeluarkan</string>
   <string name="morphe_subreddit_create_button_title">Butang Cipta dalam komuniti</string>
   <string name="morphe_subreddit_create_button_summary">Memaparkan butang Cipta hantaran dalam komuniti apabila Cipta dialih keluar daripada bar navigasi</string>
@@ -369,6 +396,8 @@ Second \"item\" text"</string>
   <!-- layout.sidebar.customFeedsSidebarRowPatch -->
   <string name="morphe_custom_feeds_sidebar_row_title">Tunjukkan Feed Tersuai sebagai baris tersendiri</string>
   <string name="morphe_custom_feeds_sidebar_row_summary">Memindahkan Feed Tersuai keluar daripada Komuniti ke baris tersendiri di atas Kegemaran</string>
+  <string name="morphe_custom_feeds_sidebar_section_title">Tunjukkan Feed Tersuai sebagai seksyen tersendiri</string>
+  <string name="morphe_custom_feeds_sidebar_section_summary">Memindahkan Feed Tersuai keluar dari Komuniti ke seksyen boleh lipat tersendiri di atas Kegemaran, dengan satu baris untuk setiap feed tersuai anda. Buka Feed Tersuai sekali untuk mengisi senarai tersebut</string>
   <!-- layout.sidebar.hideSidebarComponentsPatch -->
   <string name="morphe_hide_about_shelf_title">Sorokkan laci \'Tentang\'</string>
   <string name="morphe_hide_discover_communities_shelf_title">Sorokkan laci \'Ketahui komuniti\'</string>
@@ -383,6 +412,8 @@ Second \"item\" text"</string>
   <string name="morphe_settings_in_sidebar_title">Tunjukkan tetapan Morphe</string>
   <string name="morphe_settings_in_sidebar_summary">Menunjukkan tetapan Morphe di bahagian atas bar sisi</string>
   <!-- layout.sidepanel.postSidePanelPatch -->
+  <string name="morphe_post_bottom_sheet_title">Helaian bawah hantaran</string>
+  <string name="morphe_post_bottom_sheet_summary">Pada skrin yang lebih sempit, hantaran dibuka dalam helaian di atas feed. Leret ke bawah pada bahagian atas hantaran, atau ketik feed, untuk menutupnya</string>
   <string name="morphe_post_side_panel_title">Panel sisi hantaran</string>
   <string name="morphe_post_side_panel_summary">Pada skrin tablet yang lebar, hantaran dibuka dalam panel bersebelahan suapan</string>
   <string name="morphe_post_side_panel_dim_title">Pemalaraman suapan</string>
@@ -406,6 +437,8 @@ Second \"item\" text"</string>
   <!-- layout.statusbar.seeThroughStatusBarPatch -->
   <string name="morphe_see_through_status_bar_title">Bar status telus</string>
   <string name="morphe_see_through_status_bar_summary">Feed utama tatal ke atas di bawah bar status dan pudar ke dalamnya. Hanya untuk susun atur telefon</string>
+  <string name="morphe_see_through_status_bar_fade_title">Pudar bar status</string>
+  <string name="morphe_see_through_status_bar_fade_summary">Melindungi bahagian atas suapan di bawah bar status supaya jam dan ikon kekal boleh dibaca. Matikan untuk bar status yang sepenuhnya jelas</string>
   <!-- layout.subredditdialog.removeSubRedditDialogPatch -->
   <string name="morphe_remove_mature_post_dialog_title">Dialog buang hantaran matang</string>
   <string name="morphe_remove_mature_post_dialog_summary">Menerima amaran kandungan matang secara automatik apabila membuka hantaran 18+. Memerlukan kandungan matang didayakan dalam tetapan Reddit</string>
@@ -498,6 +531,9 @@ Ini tidak boleh dimatikan dalam apl. Hanya pembersihan data apl yang boleh memba
   <string name="morphe_video_background_pause">Jeda</string>
   <!-- layout.videosforyou.hideVideosForYouShelfPatch -->
   <string name="morphe_hide_videos_for_you_shelf_title">Sembunyikan rak \'Video untuk anda\'</string>
+  <!-- layout.volumekeys.volumeKeyNavigationPatch -->
+  <string name="morphe_volume_key_navigation_title">Navigasi kunci volum</string>
+  <string name="morphe_volume_key_navigation_summary">Pada feed, volum turun pergi ke hantaran seterusnya dan volum naik ke hantaran sebelumnya. Pada halaman hantaran, kunci akan melompat antara komen peringkat teratas, dan mengubah volum semasa audio atau video dimainkan</string>
   <!-- misc.appicon.appIconPatch -->
   <string name="morphe_app_icon_choose_title">Pilih ikon aplikasi</string>
   <string name="morphe_app_icon_default">Lalai</string>
@@ -625,4 +661,5 @@ Untuk menggunakan versi yang lebih lama, anda mesti &lt;b&gt;nyahpasang&lt;/b&gt
   <string name="morphe_share_post_content_preparing">Menyediakan untuk dikongsi…</string>
   <!-- Shared Reddit strings -->
   <string name="morphe_filters_saved">Segarkan suapan untuk menerapkan perubahan</string>
+  <!-- misc.assistant.settingsAssistantPatch -->
 </resources>

@@ -16,6 +16,10 @@
         <string name="summary_key">"First 'item' text
 Second \"item\" text"</string>
 
+    Optional <setting key>_ai_hint strings are only read by the AI settings search and are never
+    shown in the app. Use them to describe what a setting does, or the problem it fixes, in
+    everyday words that are not already in the title or summary.
+
 -->
 <resources>
   <!-- misc.settings.settingsResourcePatch -->
@@ -37,6 +41,7 @@ Second \"item\" text"</string>
   <string name="morphe_settings_search_no_results_title">Nenhum resultado encontrado para \"%s\"</string>
   <string name="morphe_settings_search_no_results_summary">Experimente outra palavra-chave</string>
   <string name="morphe_settings_search_recent_searches">Pesquisas recentes</string>
+  <string name="morphe_settings_search_more_results">Mais resultados</string>
   <string name="morphe_settings_search_remove_message">Remover do histórico de pesquisa?</string>
   <string name="morphe_settings_search_remove">Remover do histórico de pesquisa</string>
   <string name="morphe_settings_search_clear_history">Limpar histórico de pesquisa</string>
@@ -80,6 +85,13 @@ Para traduzir novos idiomas ou melhorar as traduções existentes, visite morphe
   <string name="morphe_settings_export_file">Exportar para ficheiro</string>
   <string name="morphe_settings_export_file_success">Definições exportadas com sucesso</string>
   <string name="morphe_settings_export_file_failed">Falha ao exportar definições</string>
+  <string name="morphe_settings_copy_too_large_title">Configurações muito grandes para copiar</string>
+  <string name="morphe_settings_copy_too_large_message">"Suas configurações são muito grandes para que alguns teclados as copiem, e parte das configurações pode ser perdida.
+
+Exporte as configurações para um arquivo para salvar todas elas ou copie sem as maiores configurações."</string>
+  <string name="morphe_settings_copy_without_large">Copiar sem as maiores</string>
+  <!-- %s is a comma separated list of the setting keys that were not copied -->
+  <string name="morphe_settings_copy_without_large_success">Configurações copiadas, excluindo: %s</string>
   <!-- Names which part of Morphe the About dialog is about, under the name "Morphe". The Morphe app says "Manager" in the same place -->
   <string name="morphe_settings_about_component">Modificações</string>
   <string name="morphe_settings_about_version">Versão</string>
@@ -284,4 +296,7 @@ Se quiser a experiência mais tranquila, então &lt;b&gt;desinstale&lt;/b&gt; es
   <string name="morphe_settings_delete">Eliminar</string>
   <string name="morphe_settings_remove">Remover</string>
   <string name="morphe_settings_update">Atualizar</string>
+  <!-- Settings assistant -->
+  <string name="morphe_settings_ai_search_delete_confirm">Eliminar</string>
+  <string name="morphe_settings_assistant_model_download_confirm">Transferir</string>
 </resources>

@@ -22,8 +22,8 @@ import app.morphe.patcher.opcode
 import app.morphe.patcher.patch.PatchException
 import app.morphe.patcher.patch.mutableClassDefBy
 import app.morphe.patcher.patch.patch
+import app.morphe.patcher.util.addInstructionsAtControlFlowLabel
 import app.morphe.patcher.util.addPatchInterface
-import app.morphe.patcher.util.findFreeRegister
 import app.morphe.patcher.util.getReference
 import app.morphe.patcher.util.proxy.mutableTypes.MutableMethod
 import app.morphe.patches.youtube.misc.backgesture.addBackPressedHook
@@ -38,6 +38,7 @@ import app.morphe.patches.youtube.misc.playservice.versionCheckPatch
 import app.morphe.patches.youtube.shared.ActionBarSearchResultsFingerprint
 import app.morphe.util.ResourceGroup
 import app.morphe.util.copyResources
+import app.morphe.util.findInstructionIndicesReversedOrThrow
 import app.morphe.util.indexOfFirstInstructionOrThrow
 import com.android.tools.smali.dexlib2.AccessFlags
 import com.android.tools.smali.dexlib2.Opcode
@@ -91,30 +92,78 @@ fun hookNavigationButtonCreated(extensionClassDescriptor: String) {
     )
 }
 
+/**
+ * Method of the browse page that calls the hooks of [addBrowseIdHook], with the browse id in v0.
+ */
 private lateinit var browseIdMethodRef: WeakReference<MutableMethod>
-private var browseIdInsertIndex = -1
-private var browseIdRegister = -1
 
+/**
+ * Method of the search results that calls the hooks of [addSearchResultsHook].
+ */
 private lateinit var searchResultsMethodRef: WeakReference<MutableMethod>
 
 /**
  * Implemented by [browseIdHookPatch] on the native browse fragment,
- * whose method returns the browse id of its page.
+ * whose methods return the browse id of its page and call the hooks of the browse id.
  */
-private const val EXTENSION_BROWSE_PAGE_INTERFACE =
+internal const val EXTENSION_BROWSE_PAGE_INTERFACE =
     $$"Lapp/morphe/extension/youtube/shared/NavigationBar$BrowsePage;"
 
 /**
+ * Implemented by [browseIdHookPatch] on the fragment of the search results,
+ * whose method calls the hooks of the search results.
+ */
+private const val EXTENSION_SEARCH_RESULTS_PAGE_INTERFACE =
+    $$"Lapp/morphe/extension/youtube/shared/NavigationBar$SearchResultsPage;"
+
+/**
  * Calls the extension method with the browse id of every browse page that is shown, including
- * a page that is returned to and served from cache. Channel pages use the channel id as browse id.
+ * a page that is returned to and served from cache, or that was kept and is shown again.
+ * Channel pages use the channel id as browse id.
  *
  * @param descriptor Static extension method with a single String parameter, which can be null.
  */
 fun addBrowseIdHook(descriptor: String) {
     browseIdMethodRef.get()!!.addInstruction(
-        browseIdInsertIndex,
-        "invoke-static { v$browseIdRegister }, $descriptor"
+        2,
+        "invoke-static { v0 }, $descriptor"
     )
+}
+
+/**
+ * Same as [addBrowseIdHook], but the extension method is also given the page.
+ *
+ * @param descriptor Static extension method with a [EXTENSION_BROWSE_PAGE_INTERFACE]
+ *                   and a String parameter. The String can be null.
+ */
+fun addBrowsePageHook(descriptor: String) {
+    browseIdMethodRef.get()!!.addInstruction(
+        2,
+        "invoke-static { p0, v0 }, $descriptor"
+    )
+}
+
+/**
+ * Calls the extension method with the page and the view it returns when a browse page creates its view.
+ *
+ * @param descriptor Static extension method with a [EXTENSION_BROWSE_PAGE_INTERFACE]
+ *                   and a View parameter. The View can be null.
+ */
+fun addBrowseViewHook(descriptor: String) {
+    BrowseFragmentOnCreateViewFingerprint.method.apply {
+        findInstructionIndicesReversedOrThrow(Opcode.RETURN_OBJECT).forEach { index ->
+            val register = getInstruction<OneRegisterInstruction>(index).registerA
+
+            addInstructionsAtControlFlowLabel(
+                index,
+                """
+                    move-object/from16 t0, p0
+                    move-object/from16 t1, v$register
+                    invoke-static { t0, t1 }, $descriptor
+                """
+            )
+        }
+    }
 }
 
 /**
@@ -184,6 +233,19 @@ internal val browseIdHookPatch = patch(description = "Hooks the browse id of the
                     """
                 )
 
+                // The hooks of the browse id are called from a method of the page,
+                // which can also be called when a page that was kept is shown again.
+                val showBrowseIdMethod = mutableClassDefBy(definingClass).addPatchInterface(
+                    EXTENSION_BROWSE_PAGE_INTERFACE,
+                    "patch_showBrowseId",
+                    """
+                        invoke-virtual { p0 }, $definingClass->patch_getBrowseId()Ljava/lang/String;
+                        move-result-object v0
+                        return-void
+                    """
+                )
+                browseIdMethodRef = WeakReference(showBrowseIdMethod)
+
                 // The fragment is handed the endpoint of every page it shows, including a page that
                 // is returned to and served from cache, which makes no browse request to read.
                 Fingerprint(
@@ -194,27 +256,31 @@ internal val browseIdHookPatch = patch(description = "Hooks the browse id of the
                         fieldAccess(opcode = Opcode.IPUT_OBJECT, reference = endpointField)
                     )
                 ).method.apply {
-                    val insertIndex = indexOfFirstInstructionOrThrow(
+                    val endpointPutIndex = indexOfFirstInstructionOrThrow(
                         fieldAccess(opcode = Opcode.IPUT_OBJECT, reference = endpointField)
-                    ) + 1
-                    val freeRegister = findFreeRegister(insertIndex)
-
-                    addInstructions(
-                        insertIndex,
-                        """
-                            invoke-static { p1 }, $browseIdMethod
-                            move-result-object v$freeRegister
-                        """
                     )
+                    val pageRegister = getInstruction<TwoRegisterInstruction>(endpointPutIndex).registerB
 
-                    browseIdMethodRef = WeakReference(this)
-                    browseIdInsertIndex = insertIndex + 2
-                    browseIdRegister = freeRegister
+                    addInstruction(
+                        endpointPutIndex + 1,
+                        "invoke-virtual/range { v$pageRegister .. v$pageRegister }, $showBrowseIdMethod"
+                    )
                 }
             }
         }
 
-        searchResultsMethodRef = WeakReference(SearchResultsFragmentOnCreateViewFingerprint.method)
+        // The hooks of the search results are called from a method of the page,
+        // which can also be called when search results that were kept are shown again.
+        SearchResultsFragmentOnCreateViewFingerprint.let {
+            val showSearchResultsMethod = it.classDef.addPatchInterface(
+                EXTENSION_SEARCH_RESULTS_PAGE_INTERFACE,
+                "patch_showSearchResults",
+                "return-void"
+            )
+            searchResultsMethodRef = WeakReference(showSearchResultsMethod)
+
+            it.method.addInstruction(0, "invoke-virtual/range { p0 .. p0 }, $showSearchResultsMethod")
+        }
     }
 }
 

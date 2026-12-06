@@ -35,6 +35,7 @@ import androidx.annotation.Nullable;
 
 import java.lang.ref.WeakReference;
 import java.util.Collections;
+import java.util.Map;
 import java.util.Objects;
 import java.util.Set;
 import java.util.WeakHashMap;
@@ -73,7 +74,11 @@ final class GlassNavigationBarSearchButton extends View {
     private static final int SHADOW_MARGIN = GlassNavigationBarEdge.getShadowMargin();
 
     private static WeakReference<GlassNavigationBarSearchButton> buttonRef = new WeakReference<>(null);
-    private static boolean isBottomNavAttached;
+    /**
+     * Attached navigation bar views. A link opens another activity, so there can be more than one window.
+     * Weak keys ensure a missed detach cannot keep a view here.
+     */
+    private static final Set<View> bottomNavViews = Collections.newSetFromMap(new WeakHashMap<>());
     // Weak keys ensure a missed detach cannot keep the search button hidden forever.
     private static final Set<Object> openSheets = Collections.newSetFromMap(new WeakHashMap<>());
 
@@ -82,6 +87,38 @@ final class GlassNavigationBarSearchButton extends View {
      * Screens opened from Home are not detected otherwise, because all screens are in one Compose view.
      */
     private static boolean showBottomNav = true;
+
+    /**
+     * Navigation bar state of a screen in the navigation stack.
+     */
+    private static final class ScreenState {
+        final boolean showBottomNav;
+        /**
+         * Higher for states built later, or for screens attached later.
+         */
+        long order;
+        boolean attached = true;
+
+        ScreenState(boolean showBottomNav, long order) {
+            this.showBottomNav = showBottomNav;
+            this.order = order;
+        }
+    }
+
+    /**
+     * During a transition between screens, the app builds the state of both screens,
+     * and the last built state can be of the screen that is closing. The state of the
+     * front screen is then found again when the closing screen is detached.
+     * Weak keys ensure a missed detach cannot keep a screen here.
+     */
+    private static final Map<Object, ScreenState> screenStates = new WeakHashMap<>();
+    private static long stateOrder;
+
+    /**
+     * Screen whose state the app builds next.
+     */
+    @Nullable
+    private static Object composingScreen;
 
     @Nullable
     private static Function0<?> searchAction;
@@ -171,33 +208,50 @@ final class GlassNavigationBarSearchButton extends View {
         }
     }
 
-    /**
-     * Adds the button to the window of the screen with the navigation bar.
-     */
     static void onBottomNavAttached(@Nullable View bottomNavView) {
-        isBottomNavAttached = true;
-
-        // The activity can be new.
-        ViewGroup content = bottomNavView == null
-                ? null
-                : bottomNavView.getRootView().findViewById(android.R.id.content);
-        if (content == null) {
-            Logger.printDebug(() -> "No content view");
-        } else {
-            GlassNavigationBarSearchButton button = content.findViewWithTag(BUTTON_TAG);
-            if (button == null) {
-                button = new GlassNavigationBarSearchButton(content.getContext());
-                content.addView(button, new FrameLayout.LayoutParams(0, 0, Gravity.BOTTOM | Gravity.END));
-            }
-            buttonRef = new WeakReference<>(button);
+        if (bottomNavView != null) {
+            bottomNavViews.add(bottomNavView);
+            // The activity can be new.
+            useWindowOf(bottomNavView);
         }
-
         update();
     }
 
-    static void onBottomNavDetached() {
-        isBottomNavAttached = false;
+    static void onBottomNavDetached(@Nullable View bottomNavView) {
+        if (bottomNavView != null) {
+            bottomNavViews.remove(bottomNavView);
+
+            // A link opens another activity, which takes the button. When it closes,
+            // use the button of a window that still shows its navigation bar again.
+            GlassNavigationBarSearchButton button = buttonRef.get();
+            if (button != null && button.getRootView() == bottomNavView.getRootView()) {
+                for (View view : bottomNavViews) {
+                    if (view.isAttachedToWindow()) {
+                        useWindowOf(view);
+                        break;
+                    }
+                }
+            }
+        }
         update();
+    }
+
+    /**
+     * Uses the button in the window of the navigation bar, and adds it if needed.
+     */
+    private static void useWindowOf(View bottomNavView) {
+        ViewGroup content = bottomNavView.getRootView().findViewById(android.R.id.content);
+        if (content == null) {
+            Logger.printDebug(() -> "No content view");
+            return;
+        }
+
+        GlassNavigationBarSearchButton button = content.findViewWithTag(BUTTON_TAG);
+        if (button == null) {
+            button = new GlassNavigationBarSearchButton(content.getContext());
+            content.addView(button, new FrameLayout.LayoutParams(0, 0, Gravity.BOTTOM | Gravity.END));
+        }
+        buttonRef = new WeakReference<>(button);
     }
 
     static void onBottomSheetAttached(Object sheet) {
@@ -210,7 +264,51 @@ final class GlassNavigationBarSearchButton extends View {
         update();
     }
 
+    static void setComposingScreen(Object screen) {
+        composingScreen = screen;
+    }
+
     static void setShowBottomNav(boolean show) {
+        Object screen = composingScreen;
+        composingScreen = null;
+        if (screen != null) {
+            screenStates.put(screen, new ScreenState(show, ++stateOrder));
+        }
+
+        applyShowBottomNav(show);
+    }
+
+    static void onScreenAttached(Object screen) {
+        ScreenState state = screenStates.get(screen);
+        if (state != null) {
+            state.attached = true;
+            state.order = ++stateOrder;
+            applyShowBottomNav(state.showBottomNav);
+        }
+    }
+
+    /**
+     * Uses the state of the attached screen that was built or attached last.
+     */
+    static void onScreenDetached(Object screen) {
+        ScreenState detached = screenStates.get(screen);
+        if (detached == null) {
+            return;
+        }
+        detached.attached = false;
+
+        ScreenState latest = null;
+        for (ScreenState state : screenStates.values()) {
+            if (state.attached && (latest == null || state.order > latest.order)) {
+                latest = state;
+            }
+        }
+        if (latest != null) {
+            applyShowBottomNav(latest.showBottomNav);
+        }
+    }
+
+    private static void applyShowBottomNav(boolean show) {
         if (showBottomNav != show) {
             showBottomNav = show;
             update();
@@ -344,6 +442,19 @@ final class GlassNavigationBarSearchButton extends View {
         return insets.getSystemWindowInsetBottom();
     }
 
+    /**
+     * If a navigation bar is attached to the window of the button.
+     */
+    private static boolean isBottomNavInWindow(View button) {
+        View root = button.getRootView();
+        for (View bottomNavView : bottomNavViews) {
+            if (bottomNavView.isAttachedToWindow() && bottomNavView.getRootView() == root) {
+                return true;
+            }
+        }
+        return false;
+    }
+
     static void update() {
         GlassNavigationBarSearchButton button = buttonRef.get();
         if (button == null) {
@@ -352,7 +463,7 @@ final class GlassNavigationBarSearchButton extends View {
 
         final boolean show = GlassNavigationBarPatch.isSearchButtonShown()
                 && buttonSize > 0
-                && isBottomNavAttached
+                && isBottomNavInWindow(button)
                 && showBottomNav
                 && !isBarHidden
                 && openSheets.isEmpty();

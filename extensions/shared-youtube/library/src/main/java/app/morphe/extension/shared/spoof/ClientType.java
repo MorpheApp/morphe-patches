@@ -394,7 +394,7 @@ public enum ClientType {
             "Mobile Web"
     ),
     /**
-     * Desktop web (www.youtube.com), as the Chrome browser of a computer.
+     * Desktop web (www.youtube.com), as the Edge browser of a Linux computer.
      * Same as {@code MWEB} but with the desktop website, which also plays videos the mobile website does not,
      * such as movies. The desktop website rotates the cookies of the web sign in, see {@link WebsiteSession}.
      */
@@ -403,8 +403,8 @@ public enum ClientType {
             "WEB",
             "",
             "",
-            "Windows",
-            "10.0",
+            "X11",
+            "",
             "2.20261119.07.00",
             "DESKTOP",
             String.format(Locale.ENGLISH, ClientType.DESKTOP_USER_AGENT_FORMAT, ClientType.DEFAULT_CHROME_MAJOR_VERSION),
@@ -635,10 +635,11 @@ public enum ClientType {
             + " (KHTML, like Gecko) Chrome/%s.0.0.0 Mobile Safari/537.36";
 
     /**
-     * User agent of Chrome on Windows, with the version and the system hidden as Chrome sends it.
+     * User agent of Edge on Linux, with the version hidden as Edge sends it.
+     * The server does not attest the playback of a WebView that names Windows, as the WebView runs on Linux.
      */
-    private static final String DESKTOP_USER_AGENT_FORMAT = "Mozilla/5.0 (Windows NT 10.0; Win64; x64)"
-            + " AppleWebKit/537.36 (KHTML, like Gecko) Chrome/%s.0.0.0 Safari/537.36";
+    private static final String DESKTOP_USER_AGENT_FORMAT = "Mozilla/5.0 (X11; Linux x86_64)"
+            + " AppleWebKit/537.36 (KHTML, like Gecko) Chrome/%1$s.0.0.0 Safari/537.36 Edg/%1$s.0.0.0";
 
     /**
      * A recent major version of Chrome, used if the version of the WebView is not known.
@@ -658,7 +659,7 @@ public enum ClientType {
     /**
      * The user agent of the client.
      * <p>
-     * A web client is the Chrome browser of the device, or of a computer for {@code WEB},
+     * A web client is the Chrome browser of the device, or the Edge browser of a computer for {@code WEB},
      * with the Chrome version of the WebView.
      * The website opens in the WebView, so the requests name the same browser as the website session.
      */

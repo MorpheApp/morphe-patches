@@ -45,6 +45,12 @@ often. Hooks check the setting first and "do nothing" if the setting is off.
 - Use the built-in filters (`methodCall()`, `fieldAccess()`, `opcode()`) instead of custom
   `InstructionFilter { }` lambdas. Express "instruction X right before Y" with filter locations,
   not manual index checks.
+- Fingerprints often need no `InstructionLocation`. Prefer the default (no location) when the
+  fingerprint still matches precisely and `--validate` passes. Keep a location where the filters
+  would be imprecise without one, such as a pattern of plain opcodes.
+- Use `MatchAfterImmediately()` only when an instruction must directly follow, such as a
+  `move-result` after its invoke. If an instruction only happens to follow in the current app,
+  use `MatchAfterWithin(n)`.
 - With `MatchAfterWithin(n)` / `MatchBeforeWithin(n)`, use a slightly larger range than the current
   app needs (usually 1-5 extra), so future versions that add register moves or other instructions
   still match.
@@ -59,8 +65,8 @@ often. Hooks check the setting first and "do nothing" if the setting is off.
 - Use existing Patcher and project helper methods instead of hand-rolled register math:
   `p0Register` for the first parameter register, `registersUsed[N]` for the Nth register of an
   invoke.
-- If a method has no free registers for `FreeRegisterProvider`, then use `cloneParameters()`
-  and use the parameter registers as free registers.
+- When inserted smali needs a scratch register, prefer using the temporary register syntax (`t0`,
+  `t1`, ...), such as `move-result t0`, instead of `findFreeRegister()` or `FreeRegisterProvider`.
 - Prefer an inline label with `nop` at the end of the inserted smali over
   `ExternalLabel(..., getInstruction(i))`. Use `ExternalLabel` only when the target is an existing
   instruction elsewhere.
@@ -69,8 +75,18 @@ often. Hooks check the setting first and "do nothing" if the setting is off.
 
 - Prefer adding interfaces and helper methods to obfuscated app classes over reflection. Methods
   added to app classes are named `patch_...`.
+- Use `addPatchInterface()` to add an extension interface to an app class. It implements an
+  interface method by calling an existing app method, by getting or setting a field, or with
+  smali code. The extension then casts the app object to the interface.
 - For an example, see the interfaces declared in the YouTube extension's `VideoInformation` class,
-  which `VideoInformationPatch` adds to the app classes together with their `patch_...` methods.
+  which `VideoInformationPatch` adds to the app classes with `addPatchInterface()`.
+
+### Manifest changes
+
+- Avoid changing `AndroidManifest.xml` unless absolutely necessary. Root installs mount the patched
+  app over the original app and keep the original manifest, so added activities, permissions and
+  other manifest changes do not exist there. For example, show a screen as a dialog over an
+  existing activity instead of adding a new activity.
 
 ### Reuse
 

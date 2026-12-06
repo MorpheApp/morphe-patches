@@ -16,6 +16,10 @@
         <string name="summary_key">"First 'item' text
 Second \"item\" text"</string>
 
+    Optional <setting key>_ai_hint strings are only read by the AI settings search and are never
+    shown in the app. Use them to describe what a setting does, or the problem it fixes, in
+    everyday words that are not already in the title or summary.
+
 -->
 <resources>
   <!-- misc.settings.settingsResourcePatch -->
@@ -37,6 +41,7 @@ Second \"item\" text"</string>
   <string name="morphe_settings_search_no_results_title">\'%s\' бойынша нәтижелер табылмады</string>
   <string name="morphe_settings_search_no_results_summary">Басқа кілт сөзді қолданып көріңіз</string>
   <string name="morphe_settings_search_recent_searches">Соңғы іздеулер</string>
+  <string name="morphe_settings_search_more_results">Көбірек нәтижелер</string>
   <string name="morphe_settings_search_remove_message">Іздеу тарихынан жоюды қалайсыз ба?</string>
   <string name="morphe_settings_search_remove">Іздеу тарихынан жою</string>
   <string name="morphe_settings_search_clear_history">Іздеу тарихын тазалау</string>
@@ -80,6 +85,13 @@ Second \"item\" text"</string>
   <string name="morphe_settings_export_file">Файлға экспорттау</string>
   <string name="morphe_settings_export_file_success">Баптаулар сәтті экспортталды</string>
   <string name="morphe_settings_export_file_failed">Баптауларды экспорттау сәтсіз аяқталды</string>
+  <string name="morphe_settings_copy_too_large_title">Көшіру үшін баптаулар тым үлкен</string>
+  <string name="morphe_settings_copy_too_large_message">"Сіздің баптауларыңыз кейбір пернетақталар көшіруі үшін тым үлкен, сондықтан баптаулардың бір бөлігі жоғалуы мүмкін.
+
+Барлық баптауларды сақтау үшін оларды файлға экспорттаңыз немесе ең үлкен баптаулардысыз көшіріңіз."</string>
+  <string name="morphe_settings_copy_without_large">Ең үлкендерінсіз көшіру</string>
+  <!-- %s is a comma separated list of the setting keys that were not copied -->
+  <string name="morphe_settings_copy_without_large_success">Баптаулар көшірілді, келесілер қосылмады: %s</string>
   <!-- Names which part of Morphe the About dialog is about, under the name "Morphe". The Morphe app says "Manager" in the same place -->
   <string name="morphe_settings_about_component">Патчтар</string>
   <string name="morphe_settings_about_version">Нұсқасы</string>
@@ -284,4 +296,5 @@ MicroG үшін батареяны оңтайландыруды өшіру ба�
   <string name="morphe_settings_delete">Өшіру</string>
   <string name="morphe_settings_remove">Алыпа тастау</string>
   <string name="morphe_settings_update">Жаңарту</string>
+  <!-- Settings assistant -->
 </resources>

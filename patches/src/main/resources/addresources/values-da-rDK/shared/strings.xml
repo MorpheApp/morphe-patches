@@ -16,6 +16,10 @@
         <string name="summary_key">"First 'item' text
 Second \"item\" text"</string>
 
+    Optional <setting key>_ai_hint strings are only read by the AI settings search and are never
+    shown in the app. Use them to describe what a setting does, or the problem it fixes, in
+    everyday words that are not already in the title or summary.
+
 -->
 <resources>
   <!-- misc.settings.settingsResourcePatch -->
@@ -23,6 +27,8 @@ Second \"item\" text"</string>
   <string name="morphe_settings_save">Gem</string>
   <string name="morphe_settings_reset">Nulstil</string>
   <string name="morphe_settings_reset_color">Nulstil farve</string>
+  <string name="morphe_settings_move_up">Flyt op</string>
+  <string name="morphe_settings_move_down">Flyt ned</string>
   <string name="morphe_settings_color_invalid">Ugyldig farve</string>
   <string name="morphe_settings_restart_title">Genstart kræves</string>
   <string name="morphe_settings_restart_dialog_message">Genstart appen, for at ændringen træder i kraft</string>
@@ -37,6 +43,7 @@ Second \"item\" text"</string>
   <string name="morphe_settings_search_no_results_title">Ingen resultater fundet for \'%s\'</string>
   <string name="morphe_settings_search_no_results_summary">Prøv et andet søgeord</string>
   <string name="morphe_settings_search_recent_searches">Seneste søgninger</string>
+  <string name="morphe_settings_search_more_results">Flere resultater</string>
   <string name="morphe_settings_search_remove_message">Fjern fra søgehistorik?</string>
   <string name="morphe_settings_search_remove">Fjern fra søgehistorik</string>
   <string name="morphe_settings_search_clear_history">Ryd søgehistorik</string>
@@ -68,6 +75,7 @@ Second \"item\" text"</string>
   <string name="morphe_show_menu_icons_title">Vis Morphe-indstillingsikoner</string>
   <string name="morphe_settings_menu_copy_path">Kopieret: %s</string>
   <string name="morphe_language_title">Morphe-sprog</string>
+  <string name="morphe_language_ai_hint">Brug appen på et andet sprog end telefonen</string>
   <string name="morphe_language_user_dialog_message">"Oversættelser for nogle sprog kan mangle eller være ufuldstændige.
 
 For at oversætte nye sprog eller forbedre de eksisterende oversættelser, besøg morphe.software/translate"</string>
@@ -80,6 +88,13 @@ For at oversætte nye sprog eller forbedre de eksisterende oversættelser, besø
   <string name="morphe_settings_export_file">Eksportér til fil</string>
   <string name="morphe_settings_export_file_success">Indstillingerne blev eksporteret med succes</string>
   <string name="morphe_settings_export_file_failed">Eksportering af indstillinger mislykkedes</string>
+  <string name="morphe_settings_copy_too_large_title">Indstillinger er for store til at kopiere</string>
+  <string name="morphe_settings_copy_too_large_message">"Dine indstillinger er for store til, at nogle tastaturer kan kopiere dem, og dele af indstillingerne kan gå tabt.
+
+Eksporter indstillingerne til en fil for at gemme dem alle, eller kopier uden de største indstillinger."</string>
+  <string name="morphe_settings_copy_without_large">Kopier uden største</string>
+  <!-- %s is a comma separated list of the setting keys that were not copied -->
+  <string name="morphe_settings_copy_without_large_success">Indstillinger kopieret, undtagen: %s</string>
   <!-- Names which part of Morphe the About dialog is about, under the name "Morphe". The Morphe app says "Manager" in the same place -->
   <string name="morphe_settings_about_component">Patches</string>
   <string name="morphe_settings_about_version">Version</string>
@@ -190,6 +205,7 @@ App-adfærden ser ikke ud til at være styret af et funktionsflag"</string>
 Adfærden forsvandt tidligere i søgningen, så mere end ét flag kan være involveret, eller et af svarene var forkert"</string>
   <!-- Could be its own resource file, but for simplicity it's shared among all apps. -->
   <!-- misc.gms.gmsCoreSupportResourcePatch -->
+  <string name="microg_settings_ai_hint">Administrer login til Google-konto, GmsCore og indstillinger for push-meddelelser i baggrunden</string>
   <string name="microg_settings_summary">Åbn MicroG-indstillingerne</string>
   <!-- Translations of this should not be longer than the original English text, otherwise the text can be clipped and not entirely shown. -->
   <string name="gms_core_toast_not_installed_message">MicroG er ikke installeret. Installer den</string>
@@ -284,4 +300,42 @@ Hvis du ønsker den mest problemfrie oplevelse, så &lt;b&gt;afinstaller&lt;/b&g
   <string name="morphe_settings_delete">Slet</string>
   <string name="morphe_settings_remove">Fjern</string>
   <string name="morphe_settings_update">Opdater</string>
+  <!-- Settings assistant -->
+  <string name="morphe_settings_assistant_title">Beskriv, hvad du ønsker</string>
+  <string name="morphe_settings_assistant_summary_gemini">Gemini finder de rigtige indstillinger til dig</string>
+  <string name="morphe_settings_assistant_summary_search">Find de rigtige indstillinger ved at beskrive dem</string>
+  <string name="morphe_settings_assistant_summary_local">AI-søgning på din telefon finder indstillinger baseret på, hvad du mener</string>
+  <string name="morphe_settings_assistant_suggestions">AI-forslag</string>
+  <string name="morphe_settings_assistant_best_matches">Bedste træf</string>
+  <string name="morphe_settings_ai_search_title">AI-søgning</string>
+  <string name="morphe_settings_ai_search_summary">Find indstillinger ved at beskrive, hvad du ønsker</string>
+  <string name="morphe_settings_ai_search_summary_unavailable">AI-søgning er tilgængelig på nyere telefoner</string>
+  <string name="morphe_settings_ai_search_delete_title">Slet download af AI-søgning?</string>
+  <string name="morphe_settings_ai_search_delete_message">Frigør %s. Hvis du slår AI-søgning til igen, downloades den igen via Wi-Fi.</string>
+  <string name="morphe_settings_ai_search_delete_confirm">Slet</string>
+  <string name="morphe_settings_ai_search_delete_keep">Behold</string>
+  <string name="morphe_settings_assistant_downloading">Klargør Gemini… %d%%</string>
+  <string name="morphe_settings_assistant_downloading_starting">Klargør Gemini…</string>
+  <string name="morphe_settings_assistant_looking">Søger i %1$s…</string>
+  <string name="morphe_settings_assistant_unavailable">Smarte svar kræver en telefon med Gemini Nano. Bruger søgning i stedet</string>
+  <string name="morphe_settings_assistant_unavailable_download">Denne telefon har ikke Gemini Nano. Download AI-søgning for at finde indstillinger ud fra det, du mener, eller fortsæt med at bruge ordsøgning</string>
+  <string name="morphe_settings_assistant_model_failed">AI-søgning kunne ikke startes på denne telefon. Bruger ordsøgning i stedet</string>
+  <string name="morphe_settings_assistant_model_download">Download AI-søgning</string>
+  <string name="morphe_settings_assistant_model_download_title">Download AI-søgning?</string>
+  <string name="morphe_settings_assistant_model_download_message">AI-søgning finder indstillinger ud fra det, du mener, og ikke kun ud fra de ord, du skriver. Den downloader %s én gang og kører på din telefon, så det, du skriver, aldrig forlader den.</string>
+  <string name="morphe_settings_assistant_model_download_confirm">Download</string>
+  <string name="morphe_settings_assistant_model_cancel">Annuller download</string>
+  <string name="morphe_settings_assistant_model_downloading">Downloader AI-søgning… %d%%</string>
+  <string name="morphe_settings_assistant_model_verifying">Kontrollerer download...</string>
+  <string name="morphe_settings_assistant_model_loading">Starter AI-søgning...</string>
+  <string name="morphe_settings_assistant_model_indexing">Forbereder AI-søgning... %d%%</string>
+  <string name="morphe_settings_assistant_model_download_failed">Download mislykkedes. Kontroller din forbindelse og prøv igen.</string>
+  <string name="morphe_settings_assistant_model_no_space">Ikke nok lagerplads. Downloaden kræver %s ledig.</string>
+  <string name="morphe_settings_assistant_no_match">Morphe kan ikke gøre det endnu</string>
+  <string name="morphe_settings_assistant_reason_match">Matcher „%s“</string>
+  <string name="morphe_settings_assistant_linked_reason">Nævnt af %1$s ovenfor</string>
+  <string name="morphe_settings_assistant_more">Andre indstillinger, der kan hjælpe</string>
+  <string name="morphe_settings_assistant_builtin_header">I %1$s\'s egne indstillinger</string>
+  <string name="morphe_settings_assistant_builtin_help">Tryk for at åbne %1$s\'s indstillinger, og følg derefter stien.</string>
+  <string name="morphe_settings_assistant_builtin_open_cd">%1$s, åbn %2$s-indstillinger</string>
 </resources>

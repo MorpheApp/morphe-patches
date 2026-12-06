@@ -81,6 +81,10 @@ final class BlurRegion {
             samsungWindowBlurSupported = coreRune.getField("FW_WINDOW_BLUR_SUPPORTED").getBoolean(null);
         } catch (ClassNotFoundException ex) {
             Logger.printDebug(() -> "Not a Samsung device");
+        } catch (NoSuchFieldException ex) {
+            // Some versions of One UI do not have the flag, so the device is not one that blurs with its own window
+            // blur. This is not an error of the patch.
+            Logger.printDebug(() -> "Samsung window blur support is not known: " + ex);
         } catch (Throwable ex) {
             Logger.printException(() -> "Samsung window blur support is not known", ex);
         }

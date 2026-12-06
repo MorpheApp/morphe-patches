@@ -16,6 +16,10 @@
         <string name="summary_key">"First 'item' text
 Second \"item\" text"</string>
 
+    Optional <setting key>_ai_hint strings are only read by the AI settings search and are never
+    shown in the app. Use them to describe what a setting does, or the problem it fixes, in
+    everyday words that are not already in the title or summary.
+
 -->
 <resources>
   <!-- misc.settings.settingsResourcePatch -->
@@ -37,6 +41,7 @@ Second \"item\" text"</string>
   <string name="morphe_settings_search_no_results_title">Walang mahanap na resulta para sa \'%s\'</string>
   <string name="morphe_settings_search_no_results_summary">Subukan ang ibang keyword</string>
   <string name="morphe_settings_search_recent_searches">Mga kamakailang mga paghahanap</string>
+  <string name="morphe_settings_search_more_results">Higit pang mga resulta</string>
   <string name="morphe_settings_search_remove_message">Alisin mula sa kasaysayan sa paghahanap?</string>
   <string name="morphe_settings_search_remove">Alisin sa kasaysayan ng paghahanap</string>
   <string name="morphe_settings_search_clear_history">Alisin ang kasaysayan sa paghahanap</string>
@@ -80,6 +85,13 @@ Upang isalin ang mga bagong wika o pagbutihin ang mga kasalukuyang pagsasalin, b
   <string name="morphe_settings_export_file">Mag-export sa file</string>
   <string name="morphe_settings_export_file_success">Matagumpay na na-export ang mga setting</string>
   <string name="morphe_settings_export_file_failed">Nabigong ma-export ang mga setting</string>
+  <string name="morphe_settings_copy_too_large_title">Masyadong malaki ang mga setting para makopya</string>
+  <string name="morphe_settings_copy_too_large_message">"Ang iyong mga setting ay masyadong malaki para makopya ng ilang keyboard, at maaaring may mawala sa mga setting.
+
+I-export ang mga setting sa isang file para ma-save ang lahat, o kopyahin nang wala ang pinakamalaking mga setting."</string>
+  <string name="morphe_settings_copy_without_large">Kopyahin nang wala ang pinakamalaki</string>
+  <!-- %s is a comma separated list of the setting keys that were not copied -->
+  <string name="morphe_settings_copy_without_large_success">Nakopya ang mga setting, maliban sa: %s</string>
   <!-- Names which part of Morphe the About dialog is about, under the name "Morphe". The Morphe app says "Manager" in the same place -->
   <string name="morphe_settings_about_component">Mga patch</string>
   <string name="morphe_settings_about_version">Bersyon</string>
@@ -283,4 +295,7 @@ Kung hindi nagbago ang pag-optimize sa baterya, maaaring makaranas ka ng:
   <string name="morphe_settings_delete">Burahin</string>
   <string name="morphe_settings_remove">Alisin</string>
   <string name="morphe_settings_update">I-update</string>
+  <!-- Settings assistant -->
+  <string name="morphe_settings_ai_search_delete_confirm">Burahin</string>
+  <string name="morphe_settings_assistant_model_download_confirm">I-download</string>
 </resources>

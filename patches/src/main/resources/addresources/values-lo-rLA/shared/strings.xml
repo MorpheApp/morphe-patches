@@ -16,6 +16,10 @@
         <string name="summary_key">"First 'item' text
 Second \"item\" text"</string>
 
+    Optional <setting key>_ai_hint strings are only read by the AI settings search and are never
+    shown in the app. Use them to describe what a setting does, or the problem it fixes, in
+    everyday words that are not already in the title or summary.
+
 -->
 <resources>
   <!-- misc.settings.settingsResourcePatch -->
@@ -37,6 +41,7 @@ Second \"item\" text"</string>
   <string name="morphe_settings_search_no_results_title">ບໍ່ພົບຜົນລັດສຳລັບ \'%s\'</string>
   <string name="morphe_settings_search_no_results_summary">ລອງໃຊ້ຄຳຄົ້ນຫາອື່ນ</string>
   <string name="morphe_settings_search_recent_searches">ການຄົ້ນຫາຫຼ້າສຸດ</string>
+  <string name="morphe_settings_search_more_results">ຜົນລັດເພີ່ມເຕີມ</string>
   <string name="morphe_settings_search_remove_message">ລຶບອອກຈາກປະຫວັດການຄົ້ນຫາບໍ?</string>
   <string name="morphe_settings_search_remove">ລຶບອອກຈາກປະຫວັດການຄົ້ນຫາ</string>
   <string name="morphe_settings_search_clear_history">ລ້າງປະຫວັດການຄົ້ນຫາ</string>
@@ -80,6 +85,13 @@ Second \"item\" text"</string>
   <string name="morphe_settings_export_file">ສົ່ງອອກເປັນໄຟລ໌</string>
   <string name="morphe_settings_export_file_success">ສົ່ງອອກການຕັ້ງຄ່າສຳເລັດແລ້ວ</string>
   <string name="morphe_settings_export_file_failed">ສົ່ງອອກການຕັ້ງຄ່າບໍ່ສຳເລັດ</string>
+  <string name="morphe_settings_copy_too_large_title">ການຕັ້ງຄ່າໃຫຍ່ເກີນໄປທີ່ຈະຄັດລອກໄດ້</string>
+  <string name="morphe_settings_copy_too_large_message">"ການຕັ້ງຄ່າຂອງທ່ານໃຫຍ່ເກີນໄປສຳລັບບາງຄີບອດທີ່ຈະຄັດລອກໄດ້, ແລະ ບາງສ່ວນຂອງການຕັ້ງຄ່າອາດຈະສູນຫາຍ.
+
+ສົ່ງອອກການຕັ້ງຄ່າໄປເປັນໄຟລ໌ເພື່ອບັນທຶກທັງໝົດ, ຫຼື ຄັດລອກໂດຍບໍ່ລວມການຕັ້ງຄ່າທີ່ໃຫຍ່ທີ່ສຸດ."</string>
+  <string name="morphe_settings_copy_without_large">ຄັດລອກໂດຍບໍ່ລວມສ່ວນທີ່ໃຫຍ່ທີ່ສຸດ</string>
+  <!-- %s is a comma separated list of the setting keys that were not copied -->
+  <string name="morphe_settings_copy_without_large_success">ຄັດລອກການຕັ້ງຄ່າແລ້ວ, ຍົກເວັ້ນ: %s</string>
   <!-- Names which part of Morphe the About dialog is about, under the name "Morphe". The Morphe app says "Manager" in the same place -->
   <string name="morphe_settings_about_component">ແພັດຊ໌</string>
   <string name="morphe_settings_about_version">ເວີຊັນ</string>
@@ -284,4 +296,5 @@ Second \"item\" text"</string>
   <string name="morphe_settings_delete">ລຶບ</string>
   <string name="morphe_settings_remove">ເອົາອອກ</string>
   <string name="morphe_settings_update">ອັບເດດ</string>
+  <!-- Settings assistant -->
 </resources>
