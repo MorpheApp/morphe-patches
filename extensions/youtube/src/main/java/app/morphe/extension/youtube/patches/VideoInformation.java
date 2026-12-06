@@ -1118,9 +1118,8 @@ public final class VideoInformation extends BaseVideoInformation {
                         setPlaybackParameters(newlyLoadedPlaybackSpeed, pitch));
             }
 
-            // Rest of the implementation added by patch.
-            // RememberPlaybackSpeedPatch.userSelectedPlaybackSpeed(newlyLoadedPlaybackSpeed);
-            // PlaybackSpeedDialogButton.videoSpeedChanged(newlyLoadedPlaybackSpeed);
+            // The patch adds the rest: it passes the new speed to RememberPlaybackSpeedPatch
+            // and to PlaybackSpeedDialogButton.
         }
     }
 

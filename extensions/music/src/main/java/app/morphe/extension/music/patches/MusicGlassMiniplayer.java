@@ -797,11 +797,10 @@ public final class MusicGlassMiniplayer {
     private static void restoreArtworkZ() {
         for (Map.Entry<View, Float> entry : artworkElevations.entrySet()) {
             View artwork = entry.getKey();
-            if (artworkElevations.containsKey(artwork)) {
-                artwork.setElevation(artworkElevations.get(artwork));
-            }
-            if (artworkTranslationZs.containsKey(artwork)) {
-                artwork.setTranslationZ(artworkTranslationZs.get(artwork));
+            artwork.setElevation(entry.getValue());
+            Float translationZ = artworkTranslationZs.get(artwork);
+            if (translationZ != null) {
+                artwork.setTranslationZ(translationZ);
             }
         }
         artworkElevations.clear();

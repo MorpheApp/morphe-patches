@@ -30,6 +30,7 @@ import android.widget.ScrollView;
 import android.widget.Switch;
 import android.widget.TextView;
 
+import androidx.annotation.NonNull;
 import androidx.annotation.Nullable;
 
 import java.lang.ref.WeakReference;
@@ -142,12 +143,14 @@ public final class CaptionMenu {
                 row.setVisibility(found ? View.VISIBLE : View.GONE);
             }
             if (track == null) {
-                hiddenOffMarks.forEach((view, alpha) -> view.setAlpha(alpha));
+                hiddenOffMarks.forEach(ImageView::setAlpha);
                 hiddenOffMarks.clear();
             }
         });
     }
 
+    // Reads as the condition it checks, which the callers negate to bail out.
+    @SuppressWarnings("BooleanMethodIsAlwaysInverted")
     private static boolean hasControls() {
         return CaptionTracks.hasSecondaryLanguage() || NekoCapPlayback.isSupported();
     }
@@ -303,7 +306,7 @@ public final class CaptionMenu {
                 last = row;
             }
         }
-        if (first == null || last == first || last == null) return;
+        if (first == null || last == first) return;
         ImageView chevronSlot = null;
         int iconCount = 0;
         boolean rtl = ViewDirection.isRightToLeft(last);
@@ -333,7 +336,7 @@ public final class CaptionMenu {
         }
         // Litho can rebind the original image after layout. Keep its space and draw the
         // replacement in the row's own overlay so rebinding does not restore the outbound arrow.
-        if (slot.getAlpha() != 0) slot.setAlpha(0);
+        if (slot.getAlpha() != 0) slot.setAlpha(0f);
         int size = Dim.dp(18);
         int left = slot.getLeft() + (slot.getWidth() - size) / 2;
         int top = slot.getTop() + (slot.getHeight() - size) / 2;
@@ -341,7 +344,7 @@ public final class CaptionMenu {
     }
 
     private static void hideOffMark(ImageView mark) {
-        if (hiddenOffMarks.putIfAbsent(mark, mark.getAlpha()) == null) mark.setAlpha(0);
+        if (hiddenOffMarks.putIfAbsent(mark, mark.getAlpha()) == null) mark.setAlpha(0f);
     }
 
     private static void expandCaptionSheet(ScrollView scroll) {
@@ -358,7 +361,8 @@ public final class CaptionMenu {
         });
     }
 
-    // Body supplied by the stock-version-specific menu patch.
+    // Body supplied by the stock-version-specific menu patch, which reads the state.
+    @SuppressWarnings("SameParameterValue")
     private static void expandNativeSheet(View sheet, int state) {}
 
     /**
@@ -492,13 +496,13 @@ public final class CaptionMenu {
         controls.addView(status);
         status.addOnAttachStateChangeListener(new View.OnAttachStateChangeListener() {
             @Override
-            public void onViewAttachedToWindow(View view) {
+            public void onViewAttachedToWindow(@NonNull View view) {
                 statusView = new WeakReference<>(status);
                 updateStatus(status);
             }
 
             @Override
-            public void onViewDetachedFromWindow(View view) {
+            public void onViewDetachedFromWindow(@NonNull View view) {
                 if (statusView.get() == status) statusView.clear();
             }
         });

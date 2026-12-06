@@ -29,6 +29,7 @@ import android.view.WindowInsetsController;
 import android.view.animation.DecelerateInterpolator;
 import android.widget.FrameLayout;
 
+import androidx.annotation.NonNull;
 import androidx.annotation.Nullable;
 
 import com.reddit.screen.dialog.ModalBackdropView;
@@ -279,7 +280,7 @@ public final class PostSidePanelPatch {
      * Injection point.
      *
      * @return If the comment editor is shown in a panel or a bottom sheet, because a post or
-     *         profile is shown in one. Otherwise the editor opens behind it.
+     *         profile is shown in one. Otherwise, the editor opens behind it.
      */
     public static boolean useComposerPanel(Object composerScreen) {
         try {
@@ -308,16 +309,17 @@ public final class PostSidePanelPatch {
      *         so the screen opens on top of it.
      */
     public static boolean pushAsMainScreen(boolean main) {
+        if (!main) return false;
         try {
             WeakReference<View> panelViewRef = profilePanelView;
-            if (!main || panelViewRef == null) {
-                return main;
+            if (panelViewRef == null) {
+                return true;
             }
             View panelView = panelViewRef.get();
             return panelView == null || !panelView.isAttachedToWindow();
         } catch (Exception ex) {
             Logger.printException(() -> "pushAsMainScreen failure", ex);
-            return main;
+            return true;
         }
     }
 
@@ -557,14 +559,14 @@ public final class PostSidePanelPatch {
         Window window = activity != null ? activity.getWindow() : null;
         if (window != null) {
             final boolean lightStatusBar = isLightStatusBar(window);
-            // The feed stays attached behind the sheet, so it does not restore the icon colour that the post changed.
+            // The feed stays attached behind the sheet, so it does not restore the icon color that the post changed.
             root.addOnAttachStateChangeListener(new View.OnAttachStateChangeListener() {
                 @Override
-                public void onViewAttachedToWindow(View v) {
+                public void onViewAttachedToWindow(@NonNull View v) {
                 }
 
                 @Override
-                public void onViewDetachedFromWindow(View v) {
+                public void onViewDetachedFromWindow(@NonNull View v) {
                     v.removeOnAttachStateChangeListener(this);
                     setLightStatusBar(window, lightStatusBar);
                 }
@@ -578,13 +580,13 @@ public final class PostSidePanelPatch {
         } else {
             root.addOnAttachStateChangeListener(new View.OnAttachStateChangeListener() {
                 @Override
-                public void onViewAttachedToWindow(View v) {
+                public void onViewAttachedToWindow(@NonNull View v) {
                     v.removeOnAttachStateChangeListener(this);
                     applyBottomSheetTopGap(v, sheet, topGap);
                 }
 
                 @Override
-                public void onViewDetachedFromWindow(View v) {
+                public void onViewDetachedFromWindow(@NonNull View v) {
                 }
             });
         }
@@ -647,6 +649,8 @@ public final class PostSidePanelPatch {
         });
     }
 
+    // Below Android 11 the system window inset is the only way to read the status bar height.
+    @SuppressWarnings("deprecation")
     private static void applyBottomSheetTopGap(View root, View sheet, int topGap) {
         WindowInsets insets = root.getRootWindowInsets();
         int top = 0;

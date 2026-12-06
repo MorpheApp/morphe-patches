@@ -1246,6 +1246,8 @@ public final class MinimalMiniplayerPatch {
      * nothing with it, and keep it from the watch layout as well, which would otherwise drag the player
      * along with the finger behind the bar.
      */
+    // Reads as the condition it checks, which the callers negate to bail out.
+    @SuppressWarnings("BooleanMethodIsAlwaysInverted")
     private static boolean isPlayerMinimized() {
         return PlayerType.getCurrent() == PlayerType.WATCH_WHILE_MINIMIZED;
     }
