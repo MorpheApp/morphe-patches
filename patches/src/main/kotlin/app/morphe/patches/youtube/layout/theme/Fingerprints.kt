@@ -543,6 +543,17 @@ internal object ChannelHeaderBelowTopBarFeatureFlagFingerprint : Fingerprint(
 )
 
 /**
+ * 21.44+ The status bar follows the color of the scrolling top bar only on a page with a header below
+ * the top bar, such as a channel page. On the other pages, such as the home feed, the status bar is
+ * dimmed with translucent black, unless the top bar is frosted.
+ */
+internal object StatusBarScrollColorOnlyWithHeaderFeatureFlagFingerprint : Fingerprint(
+    filters = listOf(
+        literal(45873130L)
+    )
+)
+
+/**
  * Constructor of the linear gradient of an Elements component, which keeps the colors of the gradient. Matches
  * 2 classes, one for each Elements renderer of the app.
  */
