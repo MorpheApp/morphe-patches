@@ -32,7 +32,6 @@ import java.net.HttpURLConnection;
 import java.util.Map;
 
 import app.morphe.extension.music.patches.lyrics.LyricsManager;
-import app.morphe.extension.music.settings.Settings;
 import app.morphe.extension.shared.Logger;
 import app.morphe.extension.shared.Utils;
 import app.morphe.extension.shared.requests.Requester;
@@ -149,12 +148,34 @@ final class DynamicBackgroundView extends View {
     private long lastDrawUptimeMs;
     private long lastRotationTickUptimeMs;
 
+    private final boolean previewMode;
+    private boolean previewAnimated = true;
+    private boolean fullscreenSurface;
+    private long previewRotationTimeMs;
+    @Nullable
+    private Bitmap ambientPreviewArtwork;
     private final Runnable frameRunnable = this::onFrameTick;
 
     DynamicBackgroundView(Context context) {
+        this(context, false);
+    }
+
+    DynamicBackgroundView(Context context, boolean previewMode) {
         super(context);
+        this.previewMode = previewMode;
         setWillNotDraw(false);
-        currentArtwork = lastArtwork;
+        if (!previewMode) {
+            currentArtwork = lastArtwork;
+        } else {
+            Bitmap activeArtwork = LyricsManager.getInstance().getCurrentArtworkBitmap();
+            if (activeArtwork != null && !activeArtwork.isRecycled()) {
+                currentArtworkSource = activeArtwork;
+                currentArtwork = cropAndScale(activeArtwork, activeArtwork.getHeight());
+            } else {
+                ambientPreviewArtwork = createAmbientPreviewArtwork();
+                currentArtwork = ambientPreviewArtwork;
+            }
+        }
         postProcessPaint.setColorFilter(new ColorMatrixColorFilter(createPostProcessMatrix()));
     }
 
@@ -177,8 +198,48 @@ final class DynamicBackgroundView extends View {
         return matrix;
     }
 
-    private static boolean isAnimated() {
-        return Settings.LYRICS_DYNAMIC_BACKGROUND_ANIMATED.get();
+    private boolean isAnimated() {
+        return previewMode ? previewAnimated : LyricsBackgroundStyle.isDynamicBlurAnimated(fullscreenSurface);
+    }
+
+    void setFullscreenSurface(boolean fullscreen) {
+        if (previewMode || fullscreenSurface == fullscreen) {
+            return;
+        }
+        fullscreenSurface = fullscreen;
+        lastDrawUptimeMs = 0;
+        lastRotationTickUptimeMs = 0;
+        updateActive();
+        invalidate();
+    }
+
+    void setPreviewAnimated(boolean animated) {
+        if (!previewMode || previewAnimated == animated) {
+            return;
+        }
+        previewAnimated = animated;
+        lastDrawUptimeMs = 0;
+        lastRotationTickUptimeMs = 0;
+        updateActive();
+    }
+
+    /** Creates a small local gradient bitmap for settings preview when no track artwork is active. */
+    private static Bitmap createAmbientPreviewArtwork() {
+        LyricsShareCardRenderer.CardPalette palette = LyricsPaletteCache.albumPalette();
+        Bitmap fallback = Bitmap.createBitmap(ARTWORK_SIZE, ARTWORK_SIZE, Bitmap.Config.ARGB_8888);
+        Canvas canvas = new Canvas(fallback);
+        Paint paint = new Paint(Paint.ANTI_ALIAS_FLAG);
+        paint.setShader(new LinearGradient(
+                0, 0, ARTWORK_SIZE, ARTWORK_SIZE,
+                new int[]{
+                        palette.gradientStartColor(),
+                        palette.backgroundColor(),
+                        palette.gradientEndColor()
+                },
+                null,
+                Shader.TileMode.CLAMP));
+        canvas.drawRect(0, 0, ARTWORK_SIZE, ARTWORK_SIZE, paint);
+        return fallback;
     }
 
     @SuppressWarnings("BooleanMethodIsAlwaysInverted")
@@ -209,6 +270,14 @@ final class DynamicBackgroundView extends View {
                 currentArtworkSource = source;
                 showArtwork(cropAndScale(source, source.getHeight()));
             }
+            return;
+        }
+        if (previewMode) {
+            currentArtworkSource = null;
+            if (ambientPreviewArtwork == null || ambientPreviewArtwork.isRecycled()) {
+                ambientPreviewArtwork = createAmbientPreviewArtwork();
+            }
+            showArtwork(ambientPreviewArtwork);
             return;
         }
 
@@ -398,7 +467,9 @@ final class DynamicBackgroundView extends View {
         if (artwork == currentArtwork) {
             return;
         }
-        lastArtwork = artwork;
+        if (!previewMode) {
+            lastArtwork = artwork;
+        }
         previousArtwork = currentArtwork;
         currentArtwork = artwork;
         transitionProgress = 0.0f;
@@ -452,7 +523,7 @@ final class DynamicBackgroundView extends View {
 
     /** Listens to the audio output to pulse with the music. Needs the microphone permission. */
     private void initVisualizer() {
-        if (visualizer != null || visualizerFailed) {
+        if (previewMode || visualizer != null || visualizerFailed) {
             return;
         }
         if (getContext().checkSelfPermission(Manifest.permission.RECORD_AUDIO)
@@ -495,7 +566,7 @@ final class DynamicBackgroundView extends View {
 
     private boolean needsNextFrame() {
         return transitionProgress < 1.0f
-                || (isAnimated() && LyricsManager.getInstance().isPlaying());
+                || (isAnimated() && (previewMode || LyricsManager.getInstance().isPlaying()));
     }
 
     private void onFrameTick() {
@@ -520,7 +591,7 @@ final class DynamicBackgroundView extends View {
 
         final long now = SystemClock.uptimeMillis();
         final boolean animated = isAnimated();
-        final boolean moving = animated && LyricsManager.getInstance().isPlaying();
+        final boolean moving = animated && (previewMode || LyricsManager.getInstance().isPlaying());
 
         final float elapsedSeconds = lastDrawUptimeMs > 0
                 ? Math.min((now - lastDrawUptimeMs) / 1000.0f, MAX_FRAME_ELAPSED_SECONDS)
@@ -530,7 +601,8 @@ final class DynamicBackgroundView extends View {
         updateRotationTime(now, moving);
         updateTransition(now);
         updateBeatPulse(animated);
-        updateLayers(animated ? rotationTimeMs / 1000.0f : 0.0f, elapsedSeconds, animated, moving);
+        final long activeRotationMs = previewMode ? previewRotationTimeMs : rotationTimeMs;
+        updateLayers(animated ? activeRotationMs / 1000.0f : 0.0f, elapsedSeconds, animated, moving);
 
         renderToBuffer((float) width / height);
         drawBlurred(canvas, width, height);
@@ -544,15 +616,20 @@ final class DynamicBackgroundView extends View {
         }
     }
 
-    /** The rotation advances in fixed ticks, and only while the track plays. */
+    /** The rotation advances in fixed ticks, and only while the track plays (or always in preview). */
     private void updateRotationTime(long now, boolean moving) {
         if (!moving || lastRotationTickUptimeMs == 0) {
             lastRotationTickUptimeMs = now;
             return;
         }
         final long ticks = (now - lastRotationTickUptimeMs) / ROTATION_TICK_INTERVAL_MS;
-        rotationTimeMs += ticks * ROTATION_TICK_INTERVAL_MS;
-        lastRotationTickUptimeMs += ticks * ROTATION_TICK_INTERVAL_MS;
+        final long step = ticks * ROTATION_TICK_INTERVAL_MS;
+        if (previewMode) {
+            previewRotationTimeMs += step;
+        } else {
+            rotationTimeMs += step;
+        }
+        lastRotationTickUptimeMs += step;
     }
 
     private void updateTransition(long now) {
@@ -566,7 +643,7 @@ final class DynamicBackgroundView extends View {
     }
 
     private void updateBeatPulse(boolean animated) {
-        if (!animated) {
+        if (!animated || previewMode) {
             beatPulse = 0.0f;
             return;
         }

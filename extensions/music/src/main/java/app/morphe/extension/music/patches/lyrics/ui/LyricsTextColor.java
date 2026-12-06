@@ -18,6 +18,8 @@ final class LyricsTextColor {
 
     static final int DEFAULT_SLOT = 0;
     static final int AUTO_SLOT = 1;
+    /** First preset slot, plain white like the default. */
+    static final int WHITE_PRESET_SLOT = 2;
 
     private LyricsTextColor() {
     }
