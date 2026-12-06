@@ -118,7 +118,7 @@ final class LyricsFullscreenController {
     private ViewGroup.LayoutParams originalParams;
     @Nullable
     private Drawable originalPanelBackground;
-    /** Copy of the app's entity-coloured lyrics panel background, kept across fullscreen. */
+    /** Copy of the app's entity-colored lyrics panel background, kept across fullscreen. */
     @Nullable
     private Drawable entityPanelBackground;
     private int originalDynamicBackgroundVisibility = View.GONE;
@@ -352,7 +352,7 @@ final class LyricsFullscreenController {
         panel.recenterOnCurrentLineAfterLayout();
     }
 
-    /** Copies the entity-coloured background of the app panel this view is installed into. */
+    /** Copies the entity-colored background of the app panel this view is installed into. */
     @Nullable
     private static Drawable findEntityPanelBackground(View view) {
         View current = view;
@@ -379,8 +379,8 @@ final class LyricsFullscreenController {
         }
         if (!Settings.LYRICS_DYNAMIC_BACKGROUND.get()) {
             // Fullscreen reparents the panel to the content view, losing the app panel that
-            // carried the entity colour. Reuse the colour captured on entry, not the Morphe
-            // theme colour, which is black by default and was the reason this stayed black.
+            // carried the entity color. Reuse the color captured on entry, not the Morphe
+            // theme color, which is black by default and was the reason this stayed black.
             panel.setBackground(entityPanelBackground != null
                     ? entityPanelBackground
                     : LyricsBackgroundStyle.createThemeBackground());
@@ -390,13 +390,13 @@ final class LyricsFullscreenController {
         Bitmap artwork = LyricsManager.getInstance().getCurrentArtworkBitmap();
         Bitmap photo = panel.getCustomBackgroundPhoto();
         panel.setBackground(LyricsBackgroundStyle.createBackground(artwork, photo));
-        // Cover / colour / photo replace the blurred mesh; blur keeps it visible.
+        // Cover / color / photo replace the blurred mesh; blur keeps it visible.
         panel.setDynamicBackgroundVisibility(
                 LyricsBackgroundStyle.savedMode() == LyricsShareCardRenderer.BackgroundMode.BLUR_MESH
                         ? View.VISIBLE : View.GONE);
     }
 
-    /** Landscape cover labels follow the same text colour as the lyrics. */
+    /** Landscape cover labels follow the same text color as the lyrics. */
     private void applyCoverInfoColors() {
         int color = LyricsColors.lineTextColor() | 0xFF000000;
         titleView.setTextColor(color);
@@ -675,7 +675,7 @@ final class LyricsFullscreenController {
             detach(artistView);
             final boolean withCover = coverEnabled();
             if (withCover) {
-                FrameLayout pane = new FrameLayout(panel.getContext());
+                CoverPane pane = new CoverPane(panel.getContext());
                 pane.setOnTouchListener(coverTouchListener);
                 LinearLayout coverStack = new LinearLayout(panel.getContext());
                 coverStack.setOrientation(LinearLayout.VERTICAL);
@@ -844,8 +844,7 @@ final class LyricsFullscreenController {
     }
 
     private void updateArtwork() {
-        Bitmap artwork = LyricsManager.getInstance().getCurrentArtworkBitmap();
-        shownArtwork = artwork;
+        shownArtwork = LyricsManager.getInstance().getCurrentArtworkBitmap();
         applyCoverStyle();
     }
 
@@ -864,7 +863,8 @@ final class LyricsFullscreenController {
         artworkView.setImageDrawable(drawable);
         stopCoverStyleAnimator();
         boolean plainStyle = CoverStyleConfig.DEFAULT_STYLE.equals(Settings.LYRICS_COVER_STYLE.get());
-        if (plainStyle != (animatedArtworkView != null)) {
+        boolean hasAnimatedOverlay = animatedArtworkView != null;
+        if (plainStyle != hasAnimatedOverlay) {
             bindArtworkOverlay();
         }
         if (drawable.spins()) {
@@ -923,7 +923,7 @@ final class LyricsFullscreenController {
     }
 
     private void scheduleCoverSpinPoller() {
-        if (coverStyleAnimator == null || artworkView == null) {
+        if (coverStyleAnimator == null) {
             return;
         }
         coverSpinPoller = new Runnable() {
@@ -938,16 +938,14 @@ final class LyricsFullscreenController {
                 } else if (!playing && !coverStyleAnimator.isPaused()) {
                     coverStyleAnimator.pause();
                 }
-                if (artworkView != null) {
-                    artworkView.postDelayed(this, 200);
-                }
+                artworkView.postDelayed(this, 200);
             }
         };
         artworkView.postDelayed(coverSpinPoller, 200);
     }
 
     private void stopCoverStyleAnimator() {
-        if (coverSpinPoller != null && artworkView != null) {
+        if (coverSpinPoller != null) {
             artworkView.removeCallbacks(coverSpinPoller);
         }
         coverSpinPoller = null;

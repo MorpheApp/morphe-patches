@@ -232,10 +232,12 @@ tasks {
 
 // libass-jni native libraries for the YouTube captions patch. Their license texts are in
 // LicensesDialog and their source is published with the libass-jni release.
-val libassJni: Configuration by configurations.creating { isTransitive = false }
+val libassJni = configurations.create("libassJni") { isTransitive = false }
 dependencies { libassJni(libs.libass.jni) { artifact { type = "aar" } } }
 
 val libassResources = tasks.register<Sync>("libassResources") {
+    description = "Extracts the libass-jni native libraries into generated resources"
+
     val archives = libassJni
     from({ archives.map { zipTree(it) } })
     include("jni/*/*.so")

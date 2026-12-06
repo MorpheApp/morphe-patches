@@ -39,6 +39,13 @@ configure<ApplicationExtension> {
 
     // Logger calls android.util.Log, which throws in local unit tests unless stubbed.
     testOptions.unitTests.isReturnDefaultValues = true
+
+    packaging {
+        jniLibs {
+            // Extension APKs only ship classes.dex; libass-jni is packaged separately by :patches:libassResources.
+            excludes += "**/*.so"
+        }
+    }
 }
 
 protobuf {

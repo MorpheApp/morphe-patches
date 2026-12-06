@@ -39,6 +39,7 @@ import java.util.Map;
 import java.util.Set;
 import java.util.concurrent.ExecutorService;
 import java.util.concurrent.Executors;
+import java.util.concurrent.atomic.AtomicInteger;
 import java.util.function.Supplier;
 
 import app.morphe.extension.assistant.AssistantCatalog.SettingEntry;
@@ -82,16 +83,7 @@ final class AssistantSearch implements SearchAssistant {
      */
     private static final long INDEX_DELAY_MS = 1000;
 
-    private static final class CandidateBundle {
-        final String details;
-        final Set<String> keys;
-        final boolean hasBuiltIns;
-
-        CandidateBundle(String details, Set<String> keys, boolean hasBuiltIns) {
-            this.details = details;
-            this.keys = keys;
-            this.hasBuiltIns = hasBuiltIns;
-        }
+    private record CandidateBundle(String details, Set<String> keys, boolean hasBuiltIns) {
     }
 
     /**
@@ -127,7 +119,7 @@ final class AssistantSearch implements SearchAssistant {
      * If a setting changed since the entries were loaded, so their values and summaries are old.
      */
     private boolean entriesStale = true;
-    private volatile int requestId;
+    private final AtomicInteger requestId = new AtomicInteger();
     @Nullable
     private Runnable pendingSearch;
     /**
@@ -263,7 +255,7 @@ final class AssistantSearch implements SearchAssistant {
         Activity activity = host.getActivity();
         if (closed || activity == null || !SettingsAssistant.isEnabled()
                 || !AssistantModel.isUnavailable()
-                || !AssistantLocalModel.isSupported()
+                || AssistantLocalModel.isUnsupported()
                 || AssistantLocalModel.isSearchFailed()) {
             return;
         }
@@ -316,8 +308,9 @@ final class AssistantSearch implements SearchAssistant {
         guideStatusView.setText(status.text);
         guideStatusView.setVisibility(status.text != null ? View.VISIBLE : View.GONE);
         guideButton.setText(status.buttonText);
-        guideButton.setOnClickListener(status.buttonAction != null
-                ? v -> status.buttonAction.run()
+        Runnable buttonAction = status.buttonAction;
+        guideButton.setOnClickListener(buttonAction != null
+                ? v -> buttonAction.run()
                 : null);
         guideButton.setVisibility(status.buttonText != null ? View.VISIBLE : View.GONE);
         // Once closed, the card only comes back while something is busy, and then can't be closed.
@@ -335,7 +328,7 @@ final class AssistantSearch implements SearchAssistant {
         } else if (!AssistantModel.isUnavailable()) {
             // Gemini Nano is ready, or its check has not finished.
             return status;
-        } else if (!AssistantLocalModel.isSupported()) {
+        } else if (AssistantLocalModel.isUnsupported()) {
             status.text = str("morphe_settings_assistant_unavailable");
         } else if (AssistantLocalModel.isDownloading()) {
             status.text = AssistantLocalModel.isDownloadVerifying()
@@ -414,16 +407,11 @@ final class AssistantSearch implements SearchAssistant {
         titleRow.addView(guideCloseButton);
         card.addView(titleRow);
 
-        TextView summaryView = new TextView(context);
-        LinearLayout.LayoutParams summaryParams = new LinearLayout.LayoutParams(
-                ViewGroup.LayoutParams.WRAP_CONTENT,
-                ViewGroup.LayoutParams.WRAP_CONTENT);
-        summaryParams.topMargin = Dim.dp8;
-        summaryView.setLayoutParams(summaryParams);
-        summaryView.setText(SettingsAssistant.getGuideSummary() + "\n" + host.getInputHint());
-        summaryView.setTextSize(TypedValue.COMPLEX_UNIT_SP, 13);
-        setTextColor(summaryView, host.getSecondaryTextColor());
-        card.addView(summaryView);
+        card.addView(buildSubTextView(context, SettingsAssistant.getGuideSummary(), Dim.dp8));
+        String inputHint = host.getInputHint();
+        if (!inputHint.isEmpty()) {
+            card.addView(buildSubTextView(context, inputHint, 0));
+        }
 
         guideStatusView = new TextView(context);
         LinearLayout.LayoutParams statusParams = new LinearLayout.LayoutParams(
@@ -510,7 +498,7 @@ final class AssistantSearch implements SearchAssistant {
             pendingSearch = null;
         }
         searchedQuery = null;
-        requestId++;
+        requestId.incrementAndGet();
         AssistantModel.cancelReply();
         AssistantLocalModel.cancelSearch();
     }
@@ -523,7 +511,7 @@ final class AssistantSearch implements SearchAssistant {
         if (entries.isEmpty() && builtIns.isEmpty()) {
             return;
         }
-        final int reqId = ++requestId;
+        final int reqId = requestId.incrementAndGet();
         if (AssistantModel.isReady()) {
             showLoading(query, str("morphe_settings_assistant_suggestions"));
             runModelQuery(query, reqId);
@@ -535,7 +523,7 @@ final class AssistantSearch implements SearchAssistant {
     }
 
     private boolean isCurrent(int reqId) {
-        return reqId == requestId && !closed;
+        return reqId == requestId.get() && !closed;
     }
 
     /**
@@ -722,23 +710,23 @@ final class AssistantSearch implements SearchAssistant {
         Set<String> seenBuiltInKeys = new HashSet<>();
 
         for (AssistantLocalModel.SearchHit hit : hits) {
-            if (hit.key.startsWith(BuiltInSetting.KEY_PREFIX)) {
-                BuiltInSetting builtIn = builtInsByKey.get(hit.key);
+            if (hit.key().startsWith(BuiltInSetting.KEY_PREFIX)) {
+                BuiltInSetting builtIn = builtInsByKey.get(hit.key());
                 if (builtIn != null
-                        && hit.score >= LOCAL_SEARCH_MIN_SCORE
+                        && hit.score() >= LOCAL_SEARCH_MIN_SCORE
                         && builtInMatches.size() < AssistantKeywords.MAX_BUILTIN_RESULTS
                         && seenBuiltInKeys.add(builtIn.key)) {
                     builtInMatches.add(new BuiltInMatch(builtIn, null));
                 }
                 continue;
             }
-            SettingEntry entry = entriesByKey.get(hit.key);
+            SettingEntry entry = entriesByKey.get(hit.key());
             if (entry == null) {
                 continue;
             }
-            if (hit.score >= LOCAL_SEARCH_GOOD_SCORE) {
+            if (hit.score() >= LOCAL_SEARCH_GOOD_SCORE) {
                 goodHits.add(new MatchResult(entry, null));
-            } else if (hit.score >= LOCAL_SEARCH_MIN_SCORE) {
+            } else if (hit.score() >= LOCAL_SEARCH_MIN_SCORE) {
                 looseHits.add(new MatchResult(entry, null));
             }
         }
@@ -757,12 +745,12 @@ final class AssistantSearch implements SearchAssistant {
         // is taken as a request that has nothing to do with the app.
         AssistantLocalModel.SearchHit bestModHit = null;
         for (AssistantLocalModel.SearchHit hit : hits) {
-            if (!hit.key.startsWith(BuiltInSetting.KEY_PREFIX)) {
+            if (!hit.key().startsWith(BuiltInSetting.KEY_PREFIX)) {
                 bestModHit = hit;
                 break;
             }
         }
-        boolean weak = bestModHit == null || bestModHit.score < LOCAL_SEARCH_MIN_SCORE;
+        boolean weak = bestModHit == null || bestModHit.score() < LOCAL_SEARCH_MIN_SCORE;
         if ((bestModHit == null || (weak && scored.isEmpty()
                 && !AssistantKeywords.hasAppWord(host, query)))
                 && builtInMatches.isEmpty()) {
@@ -793,8 +781,8 @@ final class AssistantSearch implements SearchAssistant {
         int count = Math.min(3, hits.size());
         for (int i = 0; i < count; i++) {
             AssistantLocalModel.SearchHit hit = hits.get(i);
-            sb.append(' ').append(hit.key).append('=')
-                    .append(String.format(Locale.US, "%.3f", hit.score));
+            sb.append(' ').append(hit.key()).append('=')
+                    .append(String.format(Locale.US, "%.3f", hit.score()));
         }
         return sb.toString();
     }
@@ -878,7 +866,7 @@ final class AssistantSearch implements SearchAssistant {
         Set<String> includedKeys = new HashSet<>();
         for (SettingEntry entry : ordered) {
             String detail = AssistantCatalog.getSettingDetail(entry, entries, appName);
-            if (!appendDetailBlock(sb, detail)) {
+            if (cannotAppendDetailBlock(sb, detail)) {
                 break;
             }
             includedKeys.add(entry.key);
@@ -893,7 +881,7 @@ final class AssistantSearch implements SearchAssistant {
                     continue;
                 }
                 String detail = AssistantCatalog.getBuiltInDetail(builtIn);
-                if (!appendDetailBlock(sb, detail)) {
+                if (cannotAppendDetailBlock(sb, detail)) {
                     break;
                 }
                 includedKeys.add(builtIn.key);
@@ -903,19 +891,24 @@ final class AssistantSearch implements SearchAssistant {
         return new CandidateBundle(sb.toString(), includedKeys, hasBuiltIns);
     }
 
-    private static boolean appendDetailBlock(StringBuilder sb, String detail) {
+    /**
+     * Appends {@code detail} to {@code sb} if it fits within {@link AssistantModel#MAX_DETAIL_CHARS},
+     * returning {@code true} if appending it would exceed the limit.
+     */
+    private static boolean cannotAppendDetailBlock(StringBuilder sb, String detail) {
         if (detail.isEmpty()) {
-            return true;
-        }
-        int extra = sb.length() > 0 ? 2 + detail.length() : detail.length();
-        if (sb.length() > 0 && sb.length() + extra > AssistantModel.MAX_DETAIL_CHARS) {
             return false;
         }
-        if (sb.length() > 0) {
+        boolean hasPrevious = Utils.isNotEmpty(sb);
+        int extra = hasPrevious ? 2 + detail.length() : detail.length();
+        if (hasPrevious && sb.length() + extra > AssistantModel.MAX_DETAIL_CHARS) {
+            return true;
+        }
+        if (hasPrevious) {
             sb.append("\n\n");
         }
         sb.append(detail);
-        return true;
+        return false;
     }
 
     /**
@@ -1092,18 +1085,18 @@ final class AssistantSearch implements SearchAssistant {
         row.addView(titleView);
 
         if (!setting.path.isEmpty()) {
-            row.addView(buildBuiltInSubTextView(context, setting.path, Dim.dp2));
+            row.addView(buildSubTextView(context, setting.path, Dim.dp2));
         }
         if (!setting.does.isEmpty()) {
-            row.addView(buildBuiltInSubTextView(context, setting.does, Dim.dp2));
+            row.addView(buildSubTextView(context, setting.does, Dim.dp2));
         }
         if (match.reason != null && !match.reason.isEmpty()) {
-            row.addView(buildBuiltInSubTextView(context, match.reason, Dim.dp4));
+            row.addView(buildSubTextView(context, match.reason, Dim.dp4));
         }
         return row;
     }
 
-    private TextView buildBuiltInSubTextView(Context context, String text, int topMargin) {
+    private TextView buildSubTextView(Context context, String text, int topMargin) {
         TextView view = new TextView(context);
         LinearLayout.LayoutParams params = new LinearLayout.LayoutParams(
                 ViewGroup.LayoutParams.WRAP_CONTENT,
@@ -1141,16 +1134,7 @@ final class AssistantSearch implements SearchAssistant {
             return;
         }
         LinearLayout banner = buildBannerCard(activity, quip);
-        TextView noteView = new TextView(activity);
-        LinearLayout.LayoutParams noteParams = new LinearLayout.LayoutParams(
-                ViewGroup.LayoutParams.WRAP_CONTENT,
-                ViewGroup.LayoutParams.WRAP_CONTENT);
-        noteParams.topMargin = Dim.dp(6);
-        noteView.setLayoutParams(noteParams);
-        noteView.setText(host.getOffTopicNote());
-        noteView.setTextSize(TypedValue.COMPLEX_UNIT_SP, 13);
-        setTextColor(noteView, host.getSecondaryTextColor());
-        banner.addView(noteView);
+        banner.addView(buildSubTextView(activity, host.getOffTopicNote(), Dim.dp(6)));
         showRows(query, Collections.singletonList(Row.view(wrapBanner(banner))));
     }
 
@@ -1200,7 +1184,7 @@ final class AssistantSearch implements SearchAssistant {
         LinearLayout banner = new LinearLayout(context);
         banner.setOrientation(LinearLayout.VERTICAL);
         banner.setPaddingRelative(Dim.dp16, Dim.dp16, Dim.dp16, Dim.dp16);
-        banner.setBackground(SettingsAssistant.buildTintedBackground(host, 16f, true, 26));
+        banner.setBackground(SettingsAssistant.buildTintedBackground(host));
 
         if (titleText != null && !titleText.isEmpty()) {
             TextView titleView = new TextView(context);

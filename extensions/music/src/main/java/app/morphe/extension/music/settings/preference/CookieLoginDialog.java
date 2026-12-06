@@ -27,6 +27,7 @@ import android.widget.LinearLayout;
 
 import androidx.annotation.Nullable;
 
+import java.lang.ref.WeakReference;
 import java.util.function.Consumer;
 
 import app.morphe.extension.shared.Logger;
@@ -59,8 +60,7 @@ public final class CookieLoginDialog {
     /** The domain the cookies of the website are set on. */
     private final String cookieDomain;
 
-    @Nullable
-    private static CustomDialog activeDialog;
+    private static WeakReference<CustomDialog> activeDialogRef = new WeakReference<>(null);
 
     public CookieLoginDialog(String titleRes, String confirmMessageRes, String loginUrl,
                              String cookieName, String cookieDomain, String... websiteUrls) {
@@ -89,6 +89,7 @@ public final class CookieLoginDialog {
 
     @SuppressLint("SetJavaScriptEnabled")
     private void showLoginPage(Context context, Consumer<String> onLoggedIn) {
+        CustomDialog activeDialog = activeDialogRef.get();
         if (activeDialog != null && activeDialog.getDialog().isShowing()) {
             return;
         }
@@ -167,8 +168,8 @@ public final class CookieLoginDialog {
             return false;
         });
         customDialog.getDialog().setOnDismissListener(dialog -> {
-            if (activeDialog == customDialog) {
-                activeDialog = null;
+            if (activeDialogRef.get() == customDialog) {
+                activeDialogRef.clear();
             }
             loggedIn[0] = true; // Stops the cookie checks.
             webView.stopLoading();
@@ -180,12 +181,12 @@ public final class CookieLoginDialog {
             });
         });
 
-        activeDialog = customDialog;
+        activeDialogRef = new WeakReference<>(customDialog);
         try {
             customDialog.showFullHeight(true);
         } catch (WindowManager.BadTokenException ex) {
             Logger.printException(() -> "Could not show the login dialog", ex);
-            activeDialog = null;
+            activeDialogRef.clear();
             webView.destroy();
             return;
         }
