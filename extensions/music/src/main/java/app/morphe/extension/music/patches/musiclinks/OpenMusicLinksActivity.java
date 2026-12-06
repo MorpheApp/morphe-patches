@@ -15,18 +15,28 @@ import android.content.ComponentName;
 import android.content.Intent;
 import android.net.Uri;
 import android.os.Bundle;
+import android.widget.ProgressBar;
+import android.widget.TextView;
 
 import androidx.annotation.Nullable;
 
 import app.morphe.extension.shared.Logger;
 import app.morphe.extension.shared.Utils;
+import app.morphe.extension.shared.theme.ThemeUtils;
+import app.morphe.extension.shared.ui.CustomDialog;
 
 /**
  * Opens the music links that the patch adds to the manifest, and music links shared as text,
- * in YouTube Music. The activity has no layout and closes once the app opens.
+ * in YouTube Music. The activity has no layout and closes once the app opens. The search for the
+ * songs of a playlist shows its progress in a dialog.
  */
 @SuppressWarnings("unused")
 public final class OpenMusicLinksActivity extends Activity {
+
+    @Nullable
+    private CustomDialog progressDialog;
+    private TextView progressText;
+    private ProgressBar progressBar;
 
     @Override
     protected void onCreate(@Nullable Bundle savedInstanceState) {
@@ -41,15 +51,16 @@ public final class OpenMusicLinksActivity extends Activity {
 
         Utils.showToastShort(str("morphe_music_open_music_links_searching"));
         Utils.runOnBackgroundThread(() -> {
-            Intent target = null;
+            MusicLinks.Target target = null;
             try {
-                target = MusicLinks.findInYouTubeMusic(link);
+                target = MusicLinks.findInYouTubeMusic(link, (searched, searches, songs) ->
+                        Utils.runOnMainThread(() -> showProgress(searched, searches, songs)));
             } catch (Exception ex) {
                 // Usually no network connection, nothing to report.
                 Logger.printInfo(() -> "Could not find: " + link, ex);
             }
 
-            Intent finalTarget = target;
+            MusicLinks.Target finalTarget = target;
             Utils.runOnMainThread(() -> {
                 // Closed during the search, such as with the back button.
                 if (isFinishing()) return;
@@ -59,12 +70,48 @@ public final class OpenMusicLinksActivity extends Activity {
         });
     }
 
-    private void open(@Nullable Intent target, String link) {
+    @Override
+    protected void onDestroy() {
+        if (progressDialog != null) progressDialog.dismiss();
+        super.onDestroy();
+    }
+
+    /**
+     * Shows the number of songs of the playlist, and how far the search of the songs that start the
+     * queue is. Their number is not shown, as it could look like only those are played.
+     */
+    private void showProgress(int searched, int searches, int songs) {
+        if (isFinishing()) return;
+
+        if (progressDialog == null) {
+            progressText = new TextView(this);
+            progressText.setTextColor(ThemeUtils.getDialogTextColor());
+            progressBar = new ProgressBar(this, null, android.R.attr.progressBarStyleHorizontal);
+            progressBar.setMax(searches);
+            progressDialog = new CustomDialog.Builder(this)
+                    .setTitle(str("morphe_music_open_music_links_searching"))
+                    .addContent(progressText)
+                    .addContent(progressBar)
+                    .setCancelButton(this::finish)
+                    .show();
+            // Back button or a tap outside the dialog.
+            progressDialog.getDialog().setOnCancelListener(dialog -> finish());
+        }
+
+        // The searches finish in any order, so a later update can have a lower count.
+        progressBar.setProgress(Math.max(progressBar.getProgress(), searched));
+        progressText.setText(str("morphe_music_open_music_links_playlist_songs", songs));
+    }
+
+    private void open(@Nullable MusicLinks.Target target, String link) {
         if (target != null) {
-            target.setPackage(getPackageName());
-            target.addFlags(Intent.FLAG_ACTIVITY_NEW_TASK | Intent.FLAG_ACTIVITY_CLEAR_TOP);
-            Logger.printDebug(() -> "Opening " + link + " as " + target);
-            startActivity(target);
+            Intent intent = target.intent();
+            intent.setPackage(getPackageName());
+            intent.addFlags(Intent.FLAG_ACTIVITY_NEW_TASK | Intent.FLAG_ACTIVITY_CLEAR_TOP);
+            Logger.printDebug(() -> "Opening " + link + " as " + intent);
+            // Only now, as the queue is not opened if the search was cancelled.
+            MusicLinks.addToQueueLater(target);
+            startActivity(intent);
             return;
         }
 

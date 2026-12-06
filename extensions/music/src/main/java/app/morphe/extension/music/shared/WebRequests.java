@@ -41,6 +41,13 @@ public final class WebRequests {
     /** Limits a search to the Artists tab. */
     public static final String ARTISTS_FILTER = "EgWKAQIgAWoKEAkQAxAEEAkQBQ==";
 
+    /**
+     * Google servers only compress the response for a user agent with "gzip", and the response
+     * is indented unless pretty printing is turned off. A search is then about 13 KB instead of 680 KB.
+     */
+    private static final String USER_AGENT = "Mozilla/5.0 (gzip)";
+    private static final String NO_PRETTY_PRINT_QUERY = "prettyPrint=false";
+
     private static final long DAY_MILLISECONDS = 86_400_000L;
     private static final int CONNECT_TIMEOUT_MILLISECONDS = 5_000;
     private static final int READ_TIMEOUT_MILLISECONDS = 8_000;
@@ -63,6 +70,9 @@ public final class WebRequests {
 
     public static JSONObject requestWeb(String url, JSONObject body, String clientName,
                                         String versionMajor, String fixedVersion) throws Exception {
+        if (!url.contains(NO_PRETTY_PRINT_QUERY)) {
+            url += (url.contains("?") ? "&" : "?") + NO_PRETTY_PRINT_QUERY;
+        }
         String country = Requester.getAppLocale().getCountry();
         int status = 0;
         // Fixed version is for devices with a wrong date, those get rejected.
@@ -82,7 +92,7 @@ public final class WebRequests {
             connection.setReadTimeout(READ_TIMEOUT_MILLISECONDS);
             connection.setRequestMethod("POST");
             connection.setDoOutput(true);
-            connection.setRequestProperty("User-Agent", "Mozilla/5.0");
+            connection.setRequestProperty("User-Agent", USER_AGENT);
             connection.setRequestProperty("Content-Type", "application/json; charset=utf-8");
             try (OutputStream output = connection.getOutputStream()) {
                 output.write(payload);
