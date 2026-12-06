@@ -291,13 +291,16 @@ val navigationBarHookPatch = patch(description = "Hooks the active navigation or
         backGesturePatch,
         playerTypeHookPatch, // Required to detect the search bar in all situations.
         patch {
-            // Copy missing notification icon.
+            // The notification icon the app is missing, and the library icon the 'You' tab is
+            // shown with when the viewer would rather it were a library than a person.
             execute {
                 copyResources(
                     "navigationbuttons",
                     ResourceGroup(
                         "drawable",
-                        "morphe_fill_bell_cairo_black_24.xml"
+                        "morphe_fill_bell_cairo_black_24.xml",
+                        "morphe_outline_video_library_24.xml",
+                        "morphe_fill_video_library_24.xml"
                     )
                 )
             }

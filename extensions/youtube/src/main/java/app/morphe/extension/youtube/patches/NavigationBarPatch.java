@@ -29,6 +29,8 @@ import android.support.v7.widget.RecyclerView;
 import android.util.SparseArray;
 import android.view.MenuItem;
 import android.view.MotionEvent;
+import android.graphics.drawable.Drawable;
+import android.text.TextUtils;
 import android.view.View;
 import android.view.ViewConfiguration;
 import android.view.ViewGroup;
@@ -225,6 +227,32 @@ public final class NavigationBarPatch {
         return false;
     }
 
+    private static final boolean HIDE_ACCOUNT_PICTURE = Settings.HIDE_ACCOUNT_PICTURE.get();
+
+    /**
+     * Whether the tab that had the account picture is shown as a library rather than as a person.
+     */
+    private static final boolean ACCOUNT_PICTURE_AS_LIBRARY =
+            Settings.HIDE_ACCOUNT_PICTURE_AS_LIBRARY.get();
+
+    /**
+     * How wide the navigation icons are. The account picture is drawn smaller than the icons
+     * beside it, with room left around it for the ring that marks the tab as selected, so a
+     * replacement icon left at that size is a smaller icon than every other one in the row.
+     */
+    private static final int NAVIGATION_ICON_SIZE_DP = 24;
+
+    /**
+     * Icon YouTube itself shows in place of an account picture, or the video library icon when
+     * that is what the viewer would rather the tab were.
+     */
+    @Nullable
+    private static Drawable accountCircleOutlineDrawable;
+
+    /** Filled variant used while the tab is selected. */
+    @Nullable
+    private static Drawable accountCircleFilledDrawable;
+
     /**
      * Injection point.
      */
@@ -237,6 +265,13 @@ public final class NavigationBarPatch {
      */
     public static void navigationTabCreated(NavigationBar.NavigationButton button, View tabView) {
         YouTubeGlassNavigationBar.navigationTabCreated(button, tabView);
+
+        // Showing the tab as a library means taking the photograph off it, so it does not also
+        // need the switch that only takes the photograph off.
+        if ((HIDE_ACCOUNT_PICTURE || ACCOUNT_PICTURE_AS_LIBRARY)
+                && button == NavigationBar.NavigationButton.LIBRARY) {
+            hideAccountPicture(tabView);
+        }
 
         if (button == NavigationBar.NavigationButton.NOTIFICATIONS) {
             notificationsTabCreated = true;
@@ -287,6 +322,146 @@ public final class NavigationBarPatch {
         if (Boolean.TRUE.equals(shouldHideMap.get(button))) {
             tabView.setVisibility(View.GONE);
         }
+    }
+
+    /**
+     * Replaces the account picture of the 'You' tab with the generic account icon.
+     */
+    private static void hideAccountPicture(View tabView) {
+        try {
+            ImageView thumbnail = tabView.findViewById(ResourceUtils.getIdIdentifier("pivot_bar_thumbnail"));
+            if (thumbnail == null) {
+                Logger.printException(() -> "Could not find pivot bar thumbnail");
+                return;
+            }
+            View accountBorder = tabView.findViewById(
+                    ResourceUtils.getIdIdentifier("you_tab_border"));
+
+            if (accountCircleOutlineDrawable == null || accountCircleFilledDrawable == null) {
+                // Both come from the same family, so the tab draws the outlined icon and the
+                // filled one of the same icon rather than two that were drawn to different rules.
+                // The theme-tinted vectors are the ones that follow the navigation bar colour;
+                // the plain account circle asset is a black PNG that vanishes in dark mode.
+                // The library pair is Material's own video library icon, added by the patch:
+                // YouTube's nearest equivalent is a stack of play squares that reads as a
+                // playlist rather than as a library.
+                accountCircleOutlineDrawable = ResourceUtils.getDrawable(ACCOUNT_PICTURE_AS_LIBRARY
+                        ? "morphe_outline_video_library_24"
+                        : "yt_outline_experimental_person_circle_vd_theme_24");
+                accountCircleFilledDrawable = ResourceUtils.getDrawable(ACCOUNT_PICTURE_AS_LIBRARY
+                        ? "morphe_fill_video_library_24"
+                        : "yt_fill_experimental_person_circle_vd_theme_24");
+                if (accountCircleOutlineDrawable == null || accountCircleFilledDrawable == null) {
+                    Logger.printException(() -> "Could not find the tab icon drawable");
+                    return;
+                }
+            }
+
+            // The app's own word for a library, so the tab is renamed in the language the app is
+            // being read in rather than in English.
+            final int libraryStringId = ACCOUNT_PICTURE_AS_LIBRARY
+                    ? ResourceUtils.getStringIdentifier("library")
+                    : 0;
+            String libraryLabel = libraryStringId == 0
+                    ? null
+                    : Utils.getContext().getString(libraryStringId);
+
+            // Looked for as the tab is drawn rather than now, because the label is not always
+            // there yet when the tab is made, and the app replaces it along with the picture.
+            TextView[] label = new TextView[1];
+
+            // The account picture is loaded asynchronously and is reapplied by YouTube whenever it
+            // changes (such as when switching accounts), so the icon is restored before each draw.
+            // Setting the same drawable instance is a no-op, and this does not cause a redraw loop.
+            thumbnail.getViewTreeObserver().addOnPreDrawListener(() -> {
+                final boolean selected = NavigationBar.NavigationButton.getSelectedNavigationButton()
+                        == NavigationBar.NavigationButton.LIBRARY;
+                Drawable replacement = selected
+                        ? accountCircleFilledDrawable
+                        : accountCircleOutlineDrawable;
+
+                // YouTube dims profile pictures and draws a selection ring around them. Both
+                // treatments belong to a photograph, not to a navigation icon: the other icons
+                // use their outlined/filled variants directly and remain fully opaque.
+                thumbnail.setBackground(null);
+                thumbnail.setForeground(null);
+                thumbnail.setAlpha(1.0f);
+                thumbnail.setImageAlpha(255);
+                replacement.setAlpha(255);
+                // A photograph is dimmed and shrunk to sit inside the selection ring, and both
+                // are done by tinting and scaling the view rather than the picture in it. An icon
+                // is neither dimmed nor shrunk anywhere else in the row.
+                thumbnail.clearColorFilter();
+                thumbnail.setImageTintList(null);
+                thumbnail.setScaleX(1.0f);
+                thumbnail.setScaleY(1.0f);
+                if (thumbnail.getPaddingLeft() != 0 || thumbnail.getPaddingTop() != 0
+                        || thumbnail.getPaddingRight() != 0
+                        || thumbnail.getPaddingBottom() != 0) {
+                    thumbnail.setPadding(0, 0, 0, 0);
+                }
+                matchIconSize(thumbnail);
+                if (libraryLabel != null && !libraryLabel.isEmpty()) {
+                    if (label[0] == null) {
+                        label[0] = findLabel(tabView);
+                    }
+                    if (label[0] != null
+                            && !TextUtils.equals(libraryLabel, label[0].getText())) {
+                        label[0].setText(libraryLabel);
+                    }
+                }
+                if (accountBorder != null) {
+                    // This is a separate sibling layered over the profile photograph. YouTube
+                    // makes it visible only while You is selected, which is the second circle
+                    // around the replacement navigation icon.
+                    accountBorder.setVisibility(View.INVISIBLE);
+                    accountBorder.setAlpha(0.0f);
+                }
+                if (thumbnail.getDrawable() != replacement) {
+                    thumbnail.setImageDrawable(replacement);
+                }
+                return true;
+            });
+        } catch (Exception ex) {
+            Logger.printException(() -> "hideAccountPicture failure", ex);
+        }
+    }
+
+    /**
+     * Gives the view holding the icon the width and height the other navigation icons have, since
+     * it was laid out to hold a picture rather than an icon.
+     */
+    private static void matchIconSize(ImageView thumbnail) {
+        final int size = Math.round(NAVIGATION_ICON_SIZE_DP
+                * thumbnail.getResources().getDisplayMetrics().density);
+
+        ViewGroup.LayoutParams parameters = thumbnail.getLayoutParams();
+        if (parameters == null || (parameters.width == size && parameters.height == size)) {
+            return;
+        }
+
+        parameters.width = size;
+        parameters.height = size;
+        thumbnail.setLayoutParams(parameters);
+    }
+
+    /**
+     * @return The label under a navigation tab, or null when the labels are turned off.
+     */
+    @Nullable
+    private static TextView findLabel(View tabView) {
+        if (!(tabView instanceof ViewGroup)) {
+            return tabView instanceof TextView ? (TextView) tabView : null;
+        }
+
+        ViewGroup group = (ViewGroup) tabView;
+        for (int i = 0, children = group.getChildCount(); i < children; i++) {
+            TextView label = findLabel(group.getChildAt(i));
+            if (label != null) {
+                return label;
+            }
+        }
+        return null;
     }
 
     /**
