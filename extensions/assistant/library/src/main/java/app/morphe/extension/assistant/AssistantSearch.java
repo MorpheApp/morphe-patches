@@ -12,6 +12,7 @@ import static app.morphe.extension.shared.StringRef.str;
 import android.app.Activity;
 import android.content.Context;
 import android.content.SharedPreferences;
+import android.graphics.Color;
 import android.graphics.Typeface;
 import android.os.Handler;
 import android.os.Looper;
@@ -102,9 +103,10 @@ final class AssistantSearch implements SearchAssistant {
         @Nullable
         Runnable buttonAction;
         /**
-         * If the guide is shown even after its first days, such as while something downloads.
+         * If the card is shown even after the user closed the guide, such as while something
+         * downloads, so it can still be canceled.
          */
-        boolean important;
+        boolean busy;
     }
 
     final SettingsAssistantHost host;
@@ -116,16 +118,12 @@ final class AssistantSearch implements SearchAssistant {
     private Runnable pendingSearch;
     private boolean modelsPrepared;
     private boolean closed;
-    /**
-     * Queries counted for {@link SettingsAssistant#onAiSearchDone()}, so a query searched while
-     * typing and again when submitted counts once.
-     */
-    private final Set<String> countedQueries = new HashSet<>();
 
     @Nullable
     private LinearLayout guideView;
     private TextView guideStatusView;
     private Button guideButton;
+    private ImageView guideCloseButton;
 
     private final SharedPreferences.OnSharedPreferenceChangeListener enabledListener =
             (prefs, key) -> {
@@ -283,8 +281,8 @@ final class AssistantSearch implements SearchAssistant {
             createGuideView(activity);
         }
         GuideStatus status = getGuideStatus(activity);
-        boolean show = SettingsAssistant.isEnabled()
-                && (status.important || SettingsAssistant.isGuidePeriod());
+        boolean dismissed = SettingsAssistant.isGuideDismissed();
+        boolean show = SettingsAssistant.isEnabled() && (!dismissed || status.busy);
 
         guideStatusView.setText(status.text);
         guideStatusView.setVisibility(status.text != null ? View.VISIBLE : View.GONE);
@@ -293,6 +291,8 @@ final class AssistantSearch implements SearchAssistant {
                 ? v -> status.buttonAction.run()
                 : null);
         guideButton.setVisibility(status.buttonText != null ? View.VISIBLE : View.GONE);
+        // Once closed, the card only comes back while something is busy, and then can't be closed.
+        guideCloseButton.setVisibility(dismissed ? View.GONE : View.VISIBLE);
         guideView.setVisibility(show ? View.VISIBLE : View.GONE);
         return show;
     }
@@ -302,7 +302,7 @@ final class AssistantSearch implements SearchAssistant {
         String geminiStatus = SettingsAssistant.getGeminiStatus();
         if (geminiStatus != null) {
             status.text = geminiStatus;
-            status.important = true;
+            status.busy = true;
         } else if (!AssistantModel.isUnavailable()) {
             // Gemini Nano is ready, or its check has not finished.
             return status;
@@ -316,17 +316,17 @@ final class AssistantSearch implements SearchAssistant {
                             Math.max(0, AssistantLocalModel.getDownloadPercent()));
             status.buttonText = str("morphe_settings_assistant_model_cancel");
             status.buttonAction = SettingsAssistant::cancelDownload;
-            status.important = true;
+            status.busy = true;
         } else if (AssistantLocalModel.isSearchFailed()) {
             status.text = str("morphe_settings_assistant_model_failed");
         } else if (AssistantLocalModel.getSearchPreparePercent() >= 0) {
             status.text = String.format(Locale.getDefault(),
                     str("morphe_settings_assistant_model_indexing"),
                     AssistantLocalModel.getSearchPreparePercent());
-            status.important = true;
+            status.busy = true;
         } else if (AssistantLocalModel.isSearchPreparing()) {
             status.text = str("morphe_settings_assistant_model_loading");
-            status.important = true;
+            status.busy = true;
         } else if (!AssistantLocalModel.isModelInstalled(activity)) {
             String error = SettingsAssistant.getDownloadError();
             status.text = error != null
@@ -334,8 +334,6 @@ final class AssistantSearch implements SearchAssistant {
                     : str("morphe_settings_assistant_unavailable_download");
             status.buttonText = str("morphe_settings_assistant_model_download");
             status.buttonAction = this::showDownloadDialog;
-            // Someone who removed or canceled the download is not asked again and again.
-            status.important = !SettingsAssistant.isAutomaticDownloadDeclined();
         }
         return status;
     }
@@ -359,10 +357,32 @@ final class AssistantSearch implements SearchAssistant {
         sparkle.setImageDrawable(new SparkleDrawable());
         titleRow.addView(sparkle);
         TextView titleView = new TextView(context);
+        titleView.setLayoutParams(new LinearLayout.LayoutParams(
+                0, ViewGroup.LayoutParams.WRAP_CONTENT, 1f));
         titleView.setText(str("morphe_settings_assistant_title"));
         titleView.setTextSize(TypedValue.COMPLEX_UNIT_SP, 16);
         setTextColor(titleView, host.getTextColor());
         titleRow.addView(titleView);
+
+        guideCloseButton = new ImageView(context);
+        int closeSize = Dim.dp32;
+        LinearLayout.LayoutParams closeParams = new LinearLayout.LayoutParams(closeSize, closeSize);
+        // Centered on the title, with a touch area larger than the row and the card padding,
+        // so the row keeps the height of the icon and the X lines up with the text edge.
+        closeParams.topMargin = (iconSize - closeSize) / 2;
+        closeParams.bottomMargin = (iconSize - closeSize) / 2;
+        closeParams.setMarginEnd(-Dim.dp10);
+        guideCloseButton.setLayoutParams(closeParams);
+        int closeColor = host.getSecondaryTextColor();
+        guideCloseButton.setImageDrawable(new CloseDrawable(closeColor != 0 ? closeColor : Color.GRAY));
+        // Dimmer than the summary, so the X doesn't draw the eye away from the guide.
+        guideCloseButton.setAlpha(0.6f);
+        guideCloseButton.setContentDescription(str("morphe_settings_close"));
+        guideCloseButton.setOnClickListener(v -> {
+            SettingsAssistant.dismissGuide();
+            updateGuide();
+        });
+        titleRow.addView(guideCloseButton);
         card.addView(titleRow);
 
         TextView summaryView = new TextView(context);
@@ -471,20 +491,12 @@ final class AssistantSearch implements SearchAssistant {
         }
         final int reqId = ++requestId;
         if (submitted && AssistantModel.isReady()) {
-            countSearch(query);
             showLoading(query, str("morphe_settings_assistant_suggestions"));
             runModelQuery(query, reqId);
         } else if (AssistantLocalModel.isSearchReady()) {
-            countSearch(query);
             runLocalSearch(query, reqId);
         } else {
             renderKeywordResults(query, reqId, false);
-        }
-    }
-
-    private void countSearch(String query) {
-        if (countedQueries.add(query.toLowerCase(Locale.ROOT))) {
-            SettingsAssistant.onAiSearchDone();
         }
     }
 

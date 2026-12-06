@@ -23,8 +23,8 @@ public class SharedSettings extends BaseSettings {
     public static final StringSetting SETTINGS_SEARCH_ENTRIES = new StringSetting("morphe_settings_search_entries", "");
     /** If settings search also finds settings by meaning. Used by the Settings assistant patch. */
     public static final BooleanSetting SETTINGS_AI_SEARCH = new BooleanSetting("morphe_settings_ai_search", TRUE, new AiSearchAvailability());
-    /** If the AI search guide under the search bar was shown long enough. Not in the UI, but exported so it stays hidden after an import. */
-    public static final BooleanSetting SETTINGS_AI_SEARCH_GUIDE_DONE = new BooleanSetting("morphe_settings_ai_search_guide_done", FALSE);
+    /** If the user closed the AI search guide under the search bar. Not in the UI, but exported so it stays hidden after an import. */
+    public static final BooleanSetting SETTINGS_AI_SEARCH_GUIDE_DISMISSED = new BooleanSetting("morphe_settings_ai_search_guide_dismissed", FALSE);
 
     /** Days a dot is shown next to new settings. Used by YouTube, YouTube Music and Reddit. */
     public static final IntegerSetting SETTINGS_NEW_INDICATOR_DAYS = new IntegerSetting("morphe_settings_new_indicator_days", 2);

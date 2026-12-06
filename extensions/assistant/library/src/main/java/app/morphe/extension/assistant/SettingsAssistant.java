@@ -43,12 +43,6 @@ public final class SettingsAssistant {
      */
     private static final int MAX_QUICK_DOWNLOAD_RETRIES = 3;
     private static final long DOWNLOAD_RETRY_INTERVAL_MS = 24 * 60 * 60 * 1000L;
-    /**
-     * The guide under the search bar is shown for this long after it is first shown,
-     * or until this many searches used AI.
-     */
-    private static final long GUIDE_DURATION_MS = 2 * 24 * 60 * 60 * 1000L;
-    private static final int GUIDE_SEARCHES = 20;
 
     /**
      * Set if the user removed or canceled the download, so it is not downloaded by itself again.
@@ -59,10 +53,6 @@ public final class SettingsAssistant {
             "morphe_settings_ai_search_download_failures", 0, false, false);
     private static final LongSetting LAST_DOWNLOAD_FAILURE = new LongSetting(
             "morphe_settings_ai_search_last_download_failure", 0L, false, false);
-    private static final LongSetting GUIDE_FIRST_SHOWN = new LongSetting(
-            "morphe_settings_ai_search_guide_first_shown", 0L, false, false);
-    private static final IntegerSetting AI_SEARCH_COUNT = new IntegerSetting(
-            "morphe_settings_ai_search_count", 0, false, false);
 
     private static boolean appStarted;
     @Nullable
@@ -187,10 +177,6 @@ public final class SettingsAssistant {
     // endregion
 
     // region Download
-
-    static boolean isAutomaticDownloadDeclined() {
-        return AUTOMATIC_DOWNLOAD_DECLINED.get();
-    }
 
     @Nullable
     static String getDownloadError() {
@@ -395,39 +381,21 @@ public final class SettingsAssistant {
     // region Guide
 
     /**
-     * @return If the guide under the search bar is still in its first days. The first call
-     * starts them.
+     * @return If the user closed the guide under the search bar.
      */
-    static boolean isGuidePeriod() {
-        if (!isEnabled() || SharedSettings.SETTINGS_AI_SEARCH_GUIDE_DONE.get()) {
-            return false;
-        }
-        long firstShown = GUIDE_FIRST_SHOWN.get();
-        long now = System.currentTimeMillis();
-        if (firstShown == 0) {
-            GUIDE_FIRST_SHOWN.save(now);
-            return true;
-        }
-        if (now - firstShown > GUIDE_DURATION_MS || AI_SEARCH_COUNT.get() >= GUIDE_SEARCHES) {
-            SharedSettings.SETTINGS_AI_SEARCH_GUIDE_DONE.save(true);
-            return false;
-        }
-        return true;
+    static boolean isGuideDismissed() {
+        return SharedSettings.SETTINGS_AI_SEARCH_GUIDE_DISMISSED.get();
+    }
+
+    static void dismissGuide() {
+        SharedSettings.SETTINGS_AI_SEARCH_GUIDE_DISMISSED.save(true);
     }
 
     /**
-     * Shows the guide again for its full time once AI search is turned back on.
+     * Shows the guide again once AI search is turned back on.
      */
     private static void resetGuide() {
-        SharedSettings.SETTINGS_AI_SEARCH_GUIDE_DONE.resetToDefault();
-        GUIDE_FIRST_SHOWN.resetToDefault();
-        AI_SEARCH_COUNT.resetToDefault();
-    }
-
-    static void onAiSearchDone() {
-        if (!SharedSettings.SETTINGS_AI_SEARCH_GUIDE_DONE.get()) {
-            AI_SEARCH_COUNT.save(AI_SEARCH_COUNT.get() + 1);
-        }
+        SharedSettings.SETTINGS_AI_SEARCH_GUIDE_DISMISSED.resetToDefault();
     }
 
     static String getGuideSummary() {
