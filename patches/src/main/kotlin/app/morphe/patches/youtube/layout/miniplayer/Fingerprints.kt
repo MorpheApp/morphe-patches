@@ -878,3 +878,25 @@ internal object WatchLayoutChildrenOrderFingerprint : Fingerprint(
         methodCall(opcode = Opcode.INVOKE_SUPER, name = "bringChildToFront")
     )
 )
+
+internal object MiniplayerModernForwardButtonFingerprint : Fingerprint(
+    classFingerprint = MiniplayerModernViewParentFingerprint,
+    accessFlags = listOf(AccessFlags.PUBLIC, AccessFlags.FINAL),
+    returnType = "L",
+    parameters = listOf(),
+    filters = listOf(
+        resourceLiteral(ResourceType.ID, "modern_miniplayer_forward_button"),
+        opcode(Opcode.MOVE_RESULT_OBJECT, MatchAfterWithin(5))
+    )
+)
+
+internal object MiniplayerModernRewindButtonFingerprint : Fingerprint(
+    classFingerprint = MiniplayerModernViewParentFingerprint,
+    accessFlags = listOf(AccessFlags.PUBLIC, AccessFlags.FINAL),
+    returnType = "L",
+    parameters = listOf(),
+    filters = listOf(
+        resourceLiteral(ResourceType.ID, "modern_miniplayer_rewind_button"),
+        opcode(Opcode.MOVE_RESULT_OBJECT, MatchAfterWithin(5))
+    )
+)
