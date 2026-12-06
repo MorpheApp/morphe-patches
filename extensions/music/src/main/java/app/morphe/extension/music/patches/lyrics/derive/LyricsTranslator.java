@@ -30,8 +30,16 @@ import app.morphe.extension.shared.translation.TextTranslator;
 
 public final class LyricsTranslator {
 
+    /**
+     * Not a single thread, because a reasoning model can take minutes to answer and the next
+     * song's lyrics must not wait for it.
+     */
     private static final ExecutorService executor = Executors.newCachedThreadPool();
 
+    /**
+     * A provider found nothing to translate, so the lyrics are already in the requested language.
+     * Compared by identity.
+     */
     private static final ProviderTranslation UNCHANGED =
             new ProviderTranslation(List.of(), false, false, null);
 
@@ -67,6 +75,7 @@ public final class LyricsTranslator {
         return null;
     }
 
+    /** For background lines without a translation of their own, fall back to the parent line. */
     private static List<String> embeddedTranslationLines(Lyrics lyrics, List<LyricsLine> lines,
                                                          @Nullable List<LyricsLine> backgroundLines) {
         List<String> out = new ArrayList<>(lines.size());
@@ -114,12 +123,13 @@ public final class LyricsTranslator {
                 Settings.LYRICS_TRANSLATION_PROVIDERS.get(),
                 ProcessingProviders.TRANSLATION_ORDER);
         if (providers.isEmpty()) {
-            callback.onTranslated(null, false, false, null, false);
+            callback.onTranslated(null, false, false, null, false, null);
             return;
         }
 
+        // Nothing is sent and no failure is reported, since no provider was asked.
         if (!LyricsLanguageDetector.needsTranslation(lyrics.lines(), language)) {
-            callback.onTranslated(null, false, false, null, true);
+            callback.onTranslated(null, false, false, null, true, null);
             return;
         }
 
@@ -127,15 +137,17 @@ public final class LyricsTranslator {
                 ? embeddedTranslation(lyrics, language, lines.size())
                 : null;
 
+        // Embedded translation is already in memory, so keep the old synchronous result.
         if (ProcessingProviders.EMBEDDED.equals(providers.get(0)) && embedded != null) {
-            callback.onTranslated(embedded, false, false, null, false);
+            callback.onTranslated(embedded, false, false, null, false, null);
             return;
         }
 
         executor.execute(() -> {
             try {
+                // A later provider may still have a translation, so keep asking.
                 boolean unchanged = false;
-                String aiError = null;
+                String failureReason = null;
                 for (String provider : providers) {
                     try {
                         ProviderTranslation result = ProcessingProviders.EMBEDDED.equals(provider)
@@ -148,32 +160,27 @@ public final class LyricsTranslator {
                             continue;
                         }
                         if (result != null) {
-                            OpenAIClient.clearLastError();
                             Utils.runOnMainThread(() -> callback.onTranslated(
                                     result.lines(), result.fromGoogle(), result.fromAI(),
-                                    result.model(), false));
+                                    result.model(), false, null));
                             return;
                         }
-                        String err = OpenAIClient.consumeLastError();
-                        if (err != null) {
-                            aiError = err;
+                        final String error = OpenAIClient.consumeLastError();
+                        if (error != null) {
+                            failureReason = error;
                         }
                     } catch (Exception ex) {
                         Logger.printInfo(() -> "translation provider failed: " + provider, ex);
                     }
                 }
                 final boolean alreadyInLanguage = unchanged;
-                final String finalAiError = aiError;
-                Utils.runOnMainThread(() -> {
-                    if (!alreadyInLanguage && finalAiError != null) {
-                        Utils.showToastShort(finalAiError);
-                    }
-                    callback.onTranslated(null, false, false, null, alreadyInLanguage);
-                });
+                final String reason = alreadyInLanguage ? null : failureReason;
+                Utils.runOnMainThread(() -> callback.onTranslated(
+                        null, false, false, null, alreadyInLanguage, reason));
             } catch (Exception ex) {
                 Logger.printInfo(() -> "translate failure", ex);
                 Utils.runOnMainThread(
-                        () -> callback.onTranslated(null, false, false, null, false));
+                        () -> callback.onTranslated(null, false, false, null, false, null));
             }
         });
     }
@@ -199,6 +206,7 @@ public final class LyricsTranslator {
                 return new ProviderTranslation(translated, true, false, null);
             }
             if (isSameAsSource(translated, lines)) {
+                // Cached as the source text, so the next play does not ask again.
                 LyricsCache.putTranslation(track, source, language, lines, lines);
                 return UNCHANGED;
             }
@@ -213,6 +221,7 @@ public final class LyricsTranslator {
         List<String> aiCached = LyricsCache.getTranslationAI(
                 track, source, language, lines, provider);
         if (hasTranslation(aiCached, lines)) {
+            // The cache key includes the model that produced it; DeepL has no model.
             return new ProviderTranslation(sanitizeTranslation(aiCached), false, true,
                     deepl ? "DeepL" : Settings.LYRICS_AI_MODEL.get());
         }
@@ -228,7 +237,10 @@ public final class LyricsTranslator {
         if (ai == null) {
             return null;
         }
+        // DeepL sends back text that is already in the target language. An AI model is told
+        // to answer SKIP instead, so the source text coming back from it is a failed answer.
         if (ai.skipsEveryLine() || deepl && isSameAsSource(ai.lines(), lines)) {
+            // Cached as the source text, so the next play does not ask again.
             LyricsCache.putTranslationAI(track, source, language, lines, lines, provider);
             return UNCHANGED;
         }
@@ -249,6 +261,12 @@ public final class LyricsTranslator {
         return clean;
     }
 
+    /**
+     * Whether a provider answered every line that has letters with its source text, which means
+     * the lyrics are already written in the requested language. A line without letters, such as
+     * a music note, can come back in any form. An empty line in place of text is an incomplete
+     * answer.
+     */
     private static boolean isSameAsSource(@Nullable List<String> translated,
                                           List<String> source) {
         if (translated == null || translated.size() != source.size()) {
@@ -269,6 +287,7 @@ public final class LyricsTranslator {
         return anyText;
     }
 
+    /** A translation is usable if at least one line differs from the source. */
     private static boolean hasTranslation(@Nullable List<String> translated,
                                           List<String> source) {
         if (translated == null || translated.size() != source.size()) {
@@ -313,9 +332,14 @@ public final class LyricsTranslator {
     }
 
     public interface Callback {
+        /**
+         * @param skipped       The lyrics are already in the requested language, so a caller
+         *                      reports nothing to do instead of a failure.
+         * @param failureReason Why the AI endpoint refused, when it was asked and failed.
+         */
         void onTranslated(@Nullable List<String> translatedLines,
                           boolean fromGoogle, boolean fromAI, @Nullable String aiModel,
-                          boolean skipped);
+                          boolean skipped, @Nullable String failureReason);
     }
 
     private record ProviderTranslation(List<String> lines, boolean fromGoogle,
