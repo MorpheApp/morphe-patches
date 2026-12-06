@@ -328,4 +328,9 @@ class MorpheCreditsDialog extends AboutWebViewDialog {
     MorpheCreditsDialog(Context context, @Nullable AboutRoutes.People people) {
         super(context, createDialogHtml(context, people), false);
     }
+
+    @Override
+    protected boolean hasListHeader() {
+        return true;
+    }
 }
