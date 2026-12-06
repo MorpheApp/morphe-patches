@@ -8,6 +8,7 @@
 package app.morphe.extension.music.settings.assistant;
 
 import android.app.Activity;
+import android.content.Intent;
 
 import java.util.List;
 import java.util.Set;
@@ -15,13 +16,17 @@ import java.util.Set;
 import androidx.annotation.Nullable;
 
 import app.morphe.extension.assistant.ActivitySettingsAssistantHost;
+import app.morphe.extension.assistant.BuiltInSetting;
 import app.morphe.extension.assistant.SettingsAssistant;
 import app.morphe.extension.music.settings.MusicActivityHook;
 import app.morphe.extension.shared.settings.SharedYouTubeSettings;
+import app.morphe.extension.shared.settings.preference.AbstractPreferenceFragment;
 import app.morphe.extension.shared.settings.search.BaseSearchViewController;
 
 public final class MusicSettingsAssistantHost extends ActivitySettingsAssistantHost {
     private static final String APP_NAME = "YouTube Music";
+    private static final String YOUTUBE_MUSIC_SETTINGS_ACTIVITY_CLASS =
+            "com.google.android.apps.youtube.music.settings.SettingsCompatActivity";
 
     private static final Set<String> LOOK_SCREEN_KEYS = Set.of(
             "morphe_general_screen",
@@ -82,5 +87,25 @@ public final class MusicSettingsAssistantHost extends ActivitySettingsAssistantH
     @Override
     public List<String> getExtraStopWords() {
         return EXTRA_STOP_WORDS;
+    }
+
+    @Override
+    public List<BuiltInSetting> getBuiltInSettings() {
+        return MusicBuiltInSettings.get(this::openBuiltIn);
+    }
+
+    private void openBuiltIn() {
+        Activity activity = getActivity();
+        if (activity == null || AbstractPreferenceFragment.showRestartDialogIfNeeded(activity)) {
+            return;
+        }
+        try {
+            Intent intent = new Intent();
+            intent.setClassName(activity, YOUTUBE_MUSIC_SETTINGS_ACTIVITY_CLASS);
+            intent.addFlags(Intent.FLAG_ACTIVITY_CLEAR_TOP | Intent.FLAG_ACTIVITY_SINGLE_TOP);
+            activity.startActivity(intent);
+            activity.finish();
+        } catch (Exception ignored) {
+        }
     }
 }

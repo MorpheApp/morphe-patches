@@ -365,7 +365,8 @@ final class AssistantModel {
                 + "Request: " + userQuery + "\n"
                 + "Reply with the ids of 1 to 4 pages that could hold the answer, best first, one per line. Include pages for every part of the request.\n"
                 + (hasBuiltIns
-                        ? "Pick reddit only for things Reddit's own settings control; still list mod pages that could help.\n"
+                        ? "Pick " + AssistantCatalog.BUILTIN_PAGE_ID + " only for things " + appName
+                                + "'s own settings control; still list mod pages that could help.\n"
                         : "")
                 + "If the request is not about using or changing a " + appName + " app at all, reply exactly: offtopic\n"
                 + "If no page fits, reply exactly: none";
@@ -393,12 +394,13 @@ final class AssistantModel {
                 + "Some requests need two settings used together (one turns a feature on, another arranges or tunes it). List every setting that is part of the answer.\n"
                 + "Only pick a setting whose 'does' text does what the request asks. A different property of the same thing does not count.\n"
                 + (hasBuiltIns
-                        ? "Settings whose key starts with builtin_ are in Reddit's own settings; for those, say what to pick there.\n"
+                        ? "Settings whose key starts with " + BuiltInSetting.KEY_PREFIX
+                                + " are in " + appName + "'s own settings; for those, say what to pick there.\n"
                         : "")
                 + "Reply with 0 to " + maxLines + " lines, best first, each exactly:\n"
                 + "key | fit | what to do\n"
                 + "fit is yes (the setting does what the request asks) or partly (related, but does not do it).\n"
-                + "what to do (under 16 words): only say which option to pick or which steps to take, based on that setting's own text (for example: Turn on; Turn off; Pick Never; Add Search, then drag it between Home and Inbox). Never say the setting does something its text does not say. For an on/off switch write Turn on or Turn off. Say 'Already on' if it is already set. Leave it empty when unsure.\n"
+                + "what to do (under 16 words): only say which option to pick or which steps to take, based on that setting's own text (for example: Turn on to hide Shorts in the feed; Pick Never; Add Search, then drag it between Home and Inbox). Never say the setting does something its text does not say. For an on/off switch write Turn on or Turn off followed by what it does (for example: Turn on to hide Shorts in the feed), never just Turn on or Turn off alone. Say 'Already on' if it is already set. Leave it empty when unsure.\n"
                 + "If none fit, reply exactly: none";
     }
 
@@ -662,6 +664,13 @@ final class AssistantModel {
         String hint = rawHint.trim();
         if (hint.isEmpty() || "-".equals(hint)
                 || "none".equalsIgnoreCase(hint) || "n/a".equalsIgnoreCase(hint)) {
+            return null;
+        }
+        String withoutPeriod = hint.endsWith(".")
+                ? hint.substring(0, hint.length() - 1).trim()
+                : hint;
+        if ("turn on".equalsIgnoreCase(withoutPeriod)
+                || "turn off".equalsIgnoreCase(withoutPeriod)) {
             return null;
         }
         if (Character.isLowerCase(hint.charAt(0))) {

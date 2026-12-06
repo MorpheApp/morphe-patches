@@ -36,8 +36,7 @@ import app.morphe.extension.shared.settings.search.BaseSearchViewController;
 
 @SuppressWarnings("deprecation")
 final class AssistantCatalog {
-    static final String BUILTIN_PAGE_ID = "reddit";
-    private static final String BUILTIN_PAGE_LABEL = "Reddit's own settings (not mods)";
+    static final String BUILTIN_PAGE_ID = "builtin";
     private static final int MAX_PAGE_MAP_CHARS = 6000;
 
     static final class SettingEntry {
@@ -322,7 +321,7 @@ final class AssistantCatalog {
                 }
             }
             if (!titles.isEmpty()) {
-                pageLabels.put(BUILTIN_PAGE_ID, BUILTIN_PAGE_LABEL);
+                pageLabels.put(BUILTIN_PAGE_ID, sanitizeField(appName) + "'s own settings (not mods)");
                 pageTitles.put(BUILTIN_PAGE_ID, titles);
             }
         }

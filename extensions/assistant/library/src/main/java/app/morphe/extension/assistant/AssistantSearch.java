@@ -793,8 +793,8 @@ final class AssistantSearch implements SearchAssistant {
 
         boolean hasBuiltIns = false;
         if (!builtIns.isEmpty()) {
-            boolean redditRouted = chosenPages.contains(AssistantCatalog.BUILTIN_PAGE_ID);
-            List<BuiltInSetting> candidateBuiltIns = redditRouted ? builtIns : keywordBuiltIns;
+            boolean builtInRouted = chosenPages.contains(AssistantCatalog.BUILTIN_PAGE_ID);
+            List<BuiltInSetting> candidateBuiltIns = builtInRouted ? builtIns : keywordBuiltIns;
             for (BuiltInSetting builtIn : candidateBuiltIns) {
                 if (!seenKeys.add(builtIn.key)) {
                     continue;
@@ -926,6 +926,7 @@ final class AssistantSearch implements SearchAssistant {
                     rows.add(Row.view(buildReasonView(activity, match.reason)));
                 }
             }
+            addBuiltInRows(activity, rows, builtInMatches);
         }
         if (!looseMatches.isEmpty()) {
             rows.add(Row.view(buildHeader(activity, str("morphe_settings_assistant_more"), false)));
@@ -936,9 +937,6 @@ final class AssistantSearch implements SearchAssistant {
                 }
             }
         }
-        if (!exactMatches.isEmpty()) {
-            addBuiltInRows(activity, rows, builtInMatches);
-        }
         showRows(query, rows);
     }
 
@@ -947,8 +945,11 @@ final class AssistantSearch implements SearchAssistant {
         if (builtInMatches.isEmpty()) {
             return;
         }
-        rows.add(Row.view(buildHeader(
-                activity, str("morphe_settings_assistant_builtin_header"), false)));
+        String headerFmt = str("morphe_settings_assistant_builtin_header");
+        String header = !headerFmt.isEmpty()
+                ? String.format(Locale.getDefault(), headerFmt, host.getAppName())
+                : "";
+        rows.add(Row.view(buildHeader(activity, header, false)));
         for (BuiltInMatch builtIn : builtInMatches) {
             rows.add(Row.view(buildBuiltInRow(activity, builtIn)));
         }
@@ -970,7 +971,8 @@ final class AssistantSearch implements SearchAssistant {
         }
         String openCd = str("morphe_settings_assistant_builtin_open_cd");
         if (!openCd.isEmpty()) {
-            row.setContentDescription(String.format(Locale.getDefault(), openCd, setting.title));
+            row.setContentDescription(String.format(
+                    Locale.getDefault(), openCd, setting.title, host.getAppName()));
         }
         row.setOnClickListener(v -> {
             if (setting.open != null) {
@@ -1014,7 +1016,10 @@ final class AssistantSearch implements SearchAssistant {
     private View buildBuiltInHelpView(Context context) {
         TextView helpView = new TextView(context);
         helpView.setPaddingRelative(Dim.dp16, Dim.dp4, Dim.dp16, Dim.dp16);
-        helpView.setText(str("morphe_settings_assistant_builtin_help"));
+        String helpFmt = str("morphe_settings_assistant_builtin_help");
+        helpView.setText(!helpFmt.isEmpty()
+                ? String.format(Locale.getDefault(), helpFmt, host.getAppName())
+                : "");
         helpView.setTextSize(TypedValue.COMPLEX_UNIT_SP, 13);
         setTextColor(helpView, host.getSecondaryTextColor());
         return helpView;
