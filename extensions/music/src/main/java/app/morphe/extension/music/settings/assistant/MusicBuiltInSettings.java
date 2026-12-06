@@ -12,57 +12,69 @@ import static app.morphe.extension.shared.StringRef.str;
 import java.util.ArrayList;
 import java.util.Collections;
 import java.util.List;
+import java.util.function.Consumer;
+
+import androidx.annotation.Nullable;
 
 import app.morphe.extension.assistant.BuiltInSetting;
 import app.morphe.extension.shared.ResourceUtils;
 
 final class MusicBuiltInSettings {
+    private static final String PAGE_PREFIX = "com.google.android.apps.youtube.music.settings.fragment.";
+    private static final String PAGE_GENERAL = PAGE_PREFIX + "GeneralSettingsFragment";
+    private static final String PAGE_PLAYBACK = PAGE_PREFIX + "PlaybackSettingsFragment";
+    private static final String PAGE_DATA_SAVING = PAGE_PREFIX + "DataSavingSettingsFragment";
+    private static final String PAGE_OFFLINE = PAGE_PREFIX + "OfflineSettingsFragmentCompat";
+    private static final String PAGE_NOTIFICATIONS = PAGE_PREFIX + "NotificationsSettingsFragment";
+    private static final String PAGE_PRIVACY = PAGE_PREFIX + "PrivacyPrefsFragmentCompat";
+
     private MusicBuiltInSettings() {
     }
 
-    static List<BuiltInSetting> get(Runnable open) {
+    static List<BuiltInSetting> get(Consumer<String> openPage) {
         List<BuiltInSetting> list = new ArrayList<>(17);
-        add(list, open, "restricted_mode",
+        add(list, openPage, "restricted_mode", PAGE_GENERAL,
                 "restricted", "mature", "explicit", "kids", "filter");
-        add(list, open, "captions",
+        add(list, openPage, "captions", PAGE_GENERAL,
                 "captions", "subtitles", "lyrics", "cc");
-        add(list, open, "equalizer",
+        add(list, openPage, "equalizer", PAGE_PLAYBACK,
                 "equalizer", "eq", "bass", "treble", "sound");
-        add(list, open, "autoplay",
+        add(list, openPage, "autoplay", PAGE_PLAYBACK,
                 "autoplay", "autoplaying", "endless", "radio", "queue");
-        add(list, open, "external_devices",
+        add(list, openPage, "external_devices", PAGE_PLAYBACK,
                 "car", "bluetooth", "headset", "headphones", "auto", "start");
-        add(list, open, "double_tap_seek",
+        add(list, openPage, "double_tap_seek", PAGE_PLAYBACK,
                 "seek", "skip", "forward", "rewind", "seconds");
-        add(list, open, "audio_quality_mobile",
+        add(list, openPage, "audio_quality_mobile", PAGE_DATA_SAVING,
                 "audio", "quality", "bitrate", "mobile", "data");
-        add(list, open, "audio_quality_wifi",
+        add(list, openPage, "audio_quality_wifi", PAGE_DATA_SAVING,
                 "audio", "quality", "bitrate", "wifi", "high");
-        add(list, open, "limit_mobile_data",
+        add(list, openPage, "limit_mobile_data", PAGE_DATA_SAVING,
                 "data", "mobile", "hd", "saver");
-        add(list, open, "no_music_videos",
+        add(list, openPage, "no_music_videos", PAGE_DATA_SAVING,
                 "video", "audio", "only", "music video");
-        add(list, open, "no_podcast_videos",
+        add(list, openPage, "no_podcast_videos", PAGE_DATA_SAVING,
                 "podcast", "video", "audio", "only");
-        add(list, open, "device_files",
+        add(list, openPage, "device_files", PAGE_OFFLINE,
                 "device", "local", "files", "mp3", "offline");
-        add(list, open, "download_wifi",
+        add(list, openPage, "download_wifi", PAGE_OFFLINE,
                 "download", "wifi", "mobile", "data");
-        add(list, open, "download_quality",
+        add(list, openPage, "download_quality", PAGE_OFFLINE,
                 "download", "offline", "quality");
-        add(list, open, "smart_downloads",
+        add(list, openPage, "smart_downloads", PAGE_OFFLINE,
                 "smart", "download", "automatic", "offline");
-        add(list, open, "notifications",
+        add(list, openPage, "notifications", PAGE_NOTIFICATIONS,
                 "notification", "push", "alert", "notify");
-        add(list, open, "history",
+        add(list, openPage, "history", PAGE_PRIVACY,
                 "history", "pause", "privacy", "search");
         return Collections.unmodifiableList(list);
     }
 
     private static void add(
             List<BuiltInSetting> list,
-            Runnable open,
+            Consumer<String> openPage,
             String id,
+            @Nullable String page,
             String... keywords) {
         String prefix = "morphe_music_builtin_" + id;
         String title = optionalString(prefix + "_title");
@@ -71,7 +83,7 @@ final class MusicBuiltInSettings {
         }
         String path = optionalString(prefix + "_path");
         String does = optionalString(prefix + "_does");
-        list.add(new BuiltInSetting(id, title, path, does, keywords, open));
+        list.add(new BuiltInSetting(id, title, path, does, keywords, () -> openPage.accept(page)));
     }
 
     private static String optionalString(String key) {

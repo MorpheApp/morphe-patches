@@ -27,6 +27,9 @@ public final class YouTubeSettingsAssistantHost extends ActivitySettingsAssistan
     private static final String APP_NAME = "YouTube";
     private static final String YOUTUBE_SETTINGS_ACTIVITY_CLASS =
             "com.google.android.apps.youtube.app.settings.SettingsActivity";
+    private static final String EXTRA_SHOW_FRAGMENT = ":android:show_fragment";
+    private static final String EXTRA_NAVIGATE_BACK_FINISHES =
+            "com.google.android.apps.youtube.app.settings.NavigateBackFinishes";
 
     private static final Set<String> LOOK_SCREEN_KEYS = Set.of(
             "morphe_appearance_screen",
@@ -95,7 +98,7 @@ public final class YouTubeSettingsAssistantHost extends ActivitySettingsAssistan
         return YouTubeBuiltInSettings.get(this::openBuiltIn);
     }
 
-    private void openBuiltIn() {
+    private void openBuiltIn(@Nullable String page) {
         Activity activity = getActivity();
         if (activity == null || AbstractPreferenceFragment.showRestartDialogIfNeeded(activity)) {
             return;
@@ -103,10 +106,27 @@ public final class YouTubeSettingsAssistantHost extends ActivitySettingsAssistan
         try {
             Intent intent = new Intent();
             intent.setClassName(activity, YOUTUBE_SETTINGS_ACTIVITY_CLASS);
-            intent.addFlags(Intent.FLAG_ACTIVITY_CLEAR_TOP | Intent.FLAG_ACTIVITY_SINGLE_TOP);
+            if (canLoadPage(activity, page)) {
+                intent.putExtra(EXTRA_SHOW_FRAGMENT, page);
+                intent.putExtra(EXTRA_NAVIGATE_BACK_FINISHES, true);
+            } else {
+                intent.addFlags(Intent.FLAG_ACTIVITY_CLEAR_TOP | Intent.FLAG_ACTIVITY_SINGLE_TOP);
+            }
             activity.startActivity(intent);
             activity.finish();
         } catch (Exception ignored) {
+        }
+    }
+
+    private static boolean canLoadPage(Activity activity, @Nullable String page) {
+        if (page == null) {
+            return false;
+        }
+        try {
+            Class.forName(page, false, activity.getClassLoader());
+            return true;
+        } catch (Exception | LinkageError ignored) {
+            return false;
         }
     }
 }

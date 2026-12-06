@@ -27,6 +27,8 @@ public final class MusicSettingsAssistantHost extends ActivitySettingsAssistantH
     private static final String APP_NAME = "YouTube Music";
     private static final String YOUTUBE_MUSIC_SETTINGS_ACTIVITY_CLASS =
             "com.google.android.apps.youtube.music.settings.SettingsCompatActivity";
+    private static final String EXTRA_SHOW_FRAGMENT = ":android:show_fragment";
+    private static final String EXTRA_NO_HEADERS = ":android:no_headers";
 
     private static final Set<String> LOOK_SCREEN_KEYS = Set.of(
             "morphe_general_screen",
@@ -94,7 +96,7 @@ public final class MusicSettingsAssistantHost extends ActivitySettingsAssistantH
         return MusicBuiltInSettings.get(this::openBuiltIn);
     }
 
-    private void openBuiltIn() {
+    private void openBuiltIn(@Nullable String page) {
         Activity activity = getActivity();
         if (activity == null || AbstractPreferenceFragment.showRestartDialogIfNeeded(activity)) {
             return;
@@ -102,10 +104,27 @@ public final class MusicSettingsAssistantHost extends ActivitySettingsAssistantH
         try {
             Intent intent = new Intent();
             intent.setClassName(activity, YOUTUBE_MUSIC_SETTINGS_ACTIVITY_CLASS);
-            intent.addFlags(Intent.FLAG_ACTIVITY_CLEAR_TOP | Intent.FLAG_ACTIVITY_SINGLE_TOP);
+            if (canLoadPage(activity, page)) {
+                intent.putExtra(EXTRA_SHOW_FRAGMENT, page);
+                intent.putExtra(EXTRA_NO_HEADERS, true);
+            } else {
+                intent.addFlags(Intent.FLAG_ACTIVITY_CLEAR_TOP | Intent.FLAG_ACTIVITY_SINGLE_TOP);
+            }
             activity.startActivity(intent);
             activity.finish();
         } catch (Exception ignored) {
+        }
+    }
+
+    private static boolean canLoadPage(Activity activity, @Nullable String page) {
+        if (page == null) {
+            return false;
+        }
+        try {
+            Class.forName(page, false, activity.getClassLoader());
+            return true;
+        } catch (Exception | LinkageError ignored) {
+            return false;
         }
     }
 }
