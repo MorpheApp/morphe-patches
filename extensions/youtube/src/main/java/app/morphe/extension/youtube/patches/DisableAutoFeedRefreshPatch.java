@@ -403,6 +403,8 @@ public class DisableAutoFeedRefreshPatch {
                     transaction.patch_remove(shownPage);
                 }
                 transaction.patch_show(pageShown);
+                // The back button of the previous page stays a moment after the page sets its toolbar buttons.
+                transaction.patch_runOnCommit(NavigationBar::keptPageShown);
                 // The hooks of the page that is opened run first, as when the page is created.
                 if (pageShown instanceof NavigationBar.BrowsePage browsePage) {
                     transaction.patch_runOnCommit(browsePage::patch_showBrowseId);
