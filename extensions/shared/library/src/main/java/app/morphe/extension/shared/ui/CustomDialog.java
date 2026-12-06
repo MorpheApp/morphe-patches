@@ -37,6 +37,7 @@ import android.view.MotionEvent;
 import android.view.View;
 import android.view.ViewGroup;
 import android.view.Window;
+import android.view.WindowManager;
 import android.widget.*;
 
 import androidx.annotation.Nullable;
@@ -304,6 +305,26 @@ public final class CustomDialog {
 
     public void dismiss() {
         dialog.dismiss();
+    }
+
+    /**
+     * Shows the dialog as tall as the screen, for content that scrolls on its own, with the
+     * buttons kept above the keyboard.
+     *
+     * @param keyboardHidden If the keyboard stays closed until a text field is tapped.
+     */
+    // A dialog window is not drawn edge to edge, so resizing for the keyboard still applies to it.
+    @SuppressWarnings("deprecation")
+    public void showFullHeight(boolean keyboardHidden) {
+        dialog.show();
+        Window window = dialog.getWindow();
+        if (window == null) return;
+
+        WindowManager.LayoutParams params = window.getAttributes();
+        params.height = WindowManager.LayoutParams.MATCH_PARENT;
+        window.setAttributes(params);
+        window.setSoftInputMode(WindowManager.LayoutParams.SOFT_INPUT_ADJUST_RESIZE
+                | (keyboardHidden ? WindowManager.LayoutParams.SOFT_INPUT_STATE_HIDDEN : 0));
     }
 
     /**

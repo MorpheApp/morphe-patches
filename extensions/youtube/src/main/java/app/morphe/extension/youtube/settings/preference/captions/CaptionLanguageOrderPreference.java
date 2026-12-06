@@ -13,12 +13,16 @@ import static app.morphe.extension.shared.StringRef.str;
 import android.content.Context;
 import android.preference.Preference;
 import android.util.AttributeSet;
+import android.widget.Switch;
 
 
 import java.util.ArrayList;
 import java.util.List;
 
+import app.morphe.extension.shared.settings.BooleanSetting;
 import app.morphe.extension.shared.settings.preference.AbstractPreferenceFragment;
+import app.morphe.extension.shared.theme.ThemeUtils;
+import app.morphe.extension.shared.ui.Dim;
 import app.morphe.extension.youtube.patches.captions.CaptionLanguage;
 import app.morphe.extension.youtube.settings.Settings;
 
@@ -62,15 +66,46 @@ public final class CaptionLanguageOrderPreference extends Preference {
     protected void onClick() {
         List<String> saved = readOrder();
         boolean menu = isAutoTranslateMenu();
-        CaptionLanguagePicker.show(getContext(), getTitle(), menu ? CaptionLanguagePicker.Mode.FAVORITES
-                : CaptionLanguagePicker.Mode.ORDER, saved, pending -> {
-                    if (pending.equals(saved)) return;
-                    String order = String.join(",", pending);
-                    if (menu) Settings.CAPTION_FAVORITES.save(order);
-                    else {
-                        Settings.CAPTION_LANGUAGE_ORDER.save(order);
+        var dialog = CaptionLanguagePreference.languagesDialog(getContext(), getTitle(), saved, menu);
+        String limit = str("morphe_caption_language_limit", CaptionLanguage.ORDER_LIMIT);
+        String available = str("morphe_caption_language_available");
+        if (!menu) {
+            dialog.setMessage(str("morphe_caption_language_priority_hint"))
+                    .setOrdered(CaptionLanguage.ORDER_LIMIT, limit, str("morphe_caption_language_selected"),
+                            available, str("morphe_caption_language_order_empty"))
+                    .setOnSave(pending -> {
+                        if (pending.equals(saved)) return;
+                        Settings.CAPTION_LANGUAGE_ORDER.save(String.join(",", pending));
                         AbstractPreferenceFragment.setRestartNeeded();
-                    }
-                }, this::notifyChanged);
+                        notifyChanged();
+                    })
+                    .show();
+            return;
+        }
+
+        Switch recent = menuSwitch("morphe_caption_translation_menu_recent", Settings.CAPTION_SHOW_RECENT_LANGUAGES);
+        Switch additional = menuSwitch("morphe_caption_translation_menu_additional",
+                Settings.AUTO_TRANSLATE_ADDITIONAL_LANGUAGES);
+        dialog.setOrdered(CaptionLanguage.ORDER_LIMIT, limit, str("morphe_caption_favorites_title"),
+                        available, str("morphe_caption_favorites_empty"))
+                .addContent(recent)
+                .addContent(additional)
+                .setOnSave(pending -> {
+                    Settings.CAPTION_FAVORITES.save(String.join(",", pending));
+                    Settings.CAPTION_SHOW_RECENT_LANGUAGES.save(recent.isChecked());
+                    Settings.AUTO_TRANSLATE_ADDITIONAL_LANGUAGES.save(additional.isChecked());
+                    notifyChanged();
+                })
+                .show();
+    }
+
+    private Switch menuSwitch(String key, BooleanSetting setting) {
+        Switch view = new Switch(getContext());
+        view.setText(str(key));
+        view.setTextSize(16);
+        view.setTextColor(ThemeUtils.getDialogTextColor());
+        view.setMinHeight(Dim.dp48);
+        view.setChecked(setting.get());
+        return view;
     }
 }
