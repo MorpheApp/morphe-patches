@@ -32,7 +32,7 @@ Second \"item\" text"</string>
   <!-- app.morphe.patches.music.interaction.jam -->
   <string name="morphe_music_jam_update_host_controls">Mettre à jour le patch Jam de l\'hôte pour utiliser la mise en pause et la reprise</string>
   <string name="morphe_music_jam_probe_title">Partage de la file d\'attente Jam</string>
-  <string name="morphe_music_jam_probe_ai_hint">Écoutez ensemble avec des amis sur des appareils à proximité et partagez une seule liste de lecture via Wi-Fi</string>
+  <string name="morphe_music_jam_probe_ai_hint">Écoutez ensemble avec vos amis sur des appareils à proximité et partagez une même liste de lecture en Wi-Fi.</string>
   <string name="morphe_music_jam_probe_summary">Hébergez ou rejoignez un Jam à proximité et modifiez sa file d\'attente via Jam Layer</string>
   <string name="morphe_music_jam_enabled_title">Activer le partage de la file d\'attente Jam</string>
   <string name="morphe_music_jam_enabled_summary">Active l\'intégration Jam après le redémarrage de YouTube Music</string>
@@ -167,18 +167,18 @@ Dossier d'exportation : %s"</string>
   <string name="morphe_music_hide_podcast_episode_download_button_summary">Masque le bouton \'Télécharger\' dans les épisodes de podcast</string>
   <string name="morphe_music_hide_explore_shelf_title">Masquer l\'étagère \'Explorer\'</string>
   <string name="morphe_music_hide_filter_bar_title">Masquer la barre de filtres</string>
-  <string name="morphe_music_hide_filter_bar_ai_hint">Supprime la rangée de puces d\'humeur et d\'activité en haut du flux d\'accueil</string>
+  <string name="morphe_music_hide_filter_bar_ai_hint">Supprime la rangée de pastilles d\'humeur et d\'activité en haut du flux d\'accueil.</string>
   <string name="morphe_music_hide_grid_shelves_title">Masquer les étagères en grille</string>
-  <string name="morphe_music_hide_grid_shelves_ai_hint">Supprime les sections de cartes multicolonnes des flux d\'accueil et de navigation</string>
+  <string name="morphe_music_hide_grid_shelves_ai_hint">Supprime les sections de cartes sur plusieurs colonnes des flux d\'accueil et de découverte</string>
   <string name="morphe_music_hide_new_button_title">Masquer le bouton \'Nouveau\'</string>
   <string name="morphe_music_hide_new_button_summary">Masque le bouton \'Nouveau\' dans l\'onglet \'Bibliothèque\'</string>
   <string name="morphe_music_hide_list_shelves_title">Masquer les étagères de listes</string>
-  <string name="morphe_music_hide_list_shelves_ai_hint">Supprime les lignes verticales de chansons et de playlists des flux d\'accueil et de navigation</string>
+  <string name="morphe_music_hide_list_shelves_ai_hint">Supprime les rangées verticales de chansons et de playlist des flux d\'accueil et de découverte</string>
   <string name="morphe_music_hide_lyrics_panel_category_title">Panneau des paroles</string>
   <string name="morphe_music_hide_new_from_shelf_title">Masquer l\'étagère \'Nouveauté de\'</string>
   <string name="morphe_music_hide_playlist_shelves_title">Masquer les étagères de playlists</string>
   <string name="morphe_music_hide_speed_dial_shelf_title">Masquer l\'étagère \'Accès rapide\'</string>
-  <string name="morphe_music_hide_speed_dial_shelf_ai_hint">Supprime la grille de sélection rapide des chansons et artistes favoris en haut de l\'accueil</string>
+  <string name="morphe_music_hide_speed_dial_shelf_ai_hint">Supprime la grille de sélection rapide des chansons et des artistes favoris en haut de l\'accueil</string>
   <string name="morphe_music_hide_you_may_also_like_section_title">Masquer la section \'Vous aimerez aussi\'</string>
   <string name="morphe_music_hide_your_downloads_shelf_title">Masquer l\'étagère \'Vos téléchargements\'</string>
   <string name="morphe_music_hide_audio_video_toggle_title">Masquer le sélecteur \'Audio / Vidéo\'</string>
@@ -345,7 +345,7 @@ Mettre le fondu enchaîné en pause pour regarder un clip vidéo peut entraîner
   <!-- flyoutmenu.components.hideFlyoutMenuComponentsPatch -->
   <string name="morphe_music_hide_flyout_menu_components_screen_summary">Choisissez les composants qui apparaissent dans les menus déroulants du lecteur et de la file d\'attente</string>
   <string name="morphe_music_hide_flyout_menu_3_column_component_title">Masquer le composant à 3 colonnes</string>
-  <string name="morphe_music_hide_flyout_menu_3_column_component_ai_hint">Supprime la ligne supérieure à trois boutons dans la feuille d\'options de chanson à trois points</string>
+  <string name="morphe_music_hide_flyout_menu_3_column_component_ai_hint">Supprime la rangée supérieure à trois boutons dans le menu d\'options à trois points d\'une chanson</string>
   <string name="morphe_music_hide_flyout_menu_taste_match_title">Masquer le menu \'Affinités musicales\'</string>
   <string name="morphe_music_hide_flyout_menu_add_to_listen_later_title">Masquer le menu \'Ajouter à la playlist \"À écouter plus tard\"\'</string>
   <string name="morphe_music_hide_flyout_menu_add_to_queue_title">Masquer le menu \'Ajouter à la file d\'attente\'</string>
@@ -445,13 +445,13 @@ Mettre le fondu enchaîné en pause pour regarder un clip vidéo peut entraîner
   <string name="morphe_music_navigation_bar_glass_preview_library">Bibliothèque</string>
   <!-- 'Activity' should be translated using the same localized wording YouTube Music displays for the tab. -->
   <string name="morphe_music_hide_activity_button_title">Masquer le bouton \'Activité\'</string>
-  <string name="morphe_music_hide_activity_button_ai_hint">Supprime l\'icône de cloche de notifications de la barre supérieure</string>
+  <string name="morphe_music_hide_activity_button_ai_hint">Supprime l\'icône en forme de cloche des notifications de la barre supérieure</string>
   <!-- 'Ask Music' should be translated using the same localized wording YouTube Music displays for the tab. -->
   <string name="morphe_music_hide_ask_music_button_title">Masquer le bouton \'Demander à Music\'</string>
   <string name="morphe_music_hide_history_button_title">Masquer le bouton \'Historique\'</string>
   <string name="morphe_music_hide_voice_search_button_title">Masquer le bouton \'Recherche vocale\'</string>
   <string name="morphe_music_hide_sound_search_button_title">Masquer le bouton \'Recherche audio\'</string>
-  <string name="morphe_music_hide_sound_search_button_ai_hint">Supprime l\'icône de forme d\'onde de reconnaissance musicale de la barre de recherche</string>
+  <string name="morphe_music_hide_sound_search_button_ai_hint">Supprime l\'icône en forme d\'onde sonore de reconnaissance musicale de la barre de recherche</string>
   <!-- interaction.scrobbling.scrobblingPatch -->
   <string name="morphe_music_scrobbling_summary_logged_out">Non connecté. Appuyez pour configurer</string>
   <string name="morphe_music_scrobbling_log_out">Se déconnecter</string>

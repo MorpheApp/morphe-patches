@@ -25,6 +25,7 @@ Second \"item\" text"</string>
 <resources>
   <!-- layout.theme.splashAnimationPatch -->
   <string name="morphe_splash_screen_style_title">앱 시작 애니메이션</string>
+  <string name="morphe_splash_screen_style_ai_hint">앱 실행 시 표시되는 애니메이션 로고</string>
   <string name="morphe_splash_screen_style_entry_1">사용 안함</string>
   <string name="morphe_splash_screen_style_entry_2">컬러</string>
   <string name="morphe_splash_screen_style_entry_3">Morphe 컬러</string>
@@ -34,6 +35,7 @@ Second \"item\" text"</string>
   <string name="morphe_restart_first_run">설정을 완료하려면 다시 시작하세요</string>
   <!-- layout.branding.baseCustomBrandingPatch -->
   <string name="morphe_custom_branding_name_title">앱 이름</string>
+  <string name="morphe_custom_branding_name_ai_hint">런처의 앱 아이콘 아래에 표시되는 이름</string>
   <!-- layout.theme.baseThemePatch -->
   <string name="morphe_theme_color_dark_title">어두운 테마 배경 색상</string>
   <string name="morphe_theme_color_dark_entry_2">순수 검정색</string>
@@ -99,6 +101,7 @@ Second \"item\" text"</string>
 
 모든 위치의 아이콘을 변경하려면, 다시 패치하여 ‘App icon’ 패치 옵션을 변경하세요"</string>
   <string name="morphe_custom_branding_notification_icon_title">알림 아이콘</string>
+  <string name="morphe_custom_branding_notification_icon_ai_hint">상태 표시줄 및 알림에 표시되는 작은 아이콘</string>
   <string name="morphe_custom_branding_notification_icon_entry_1">앱 아이콘과 맞추기</string>
   <string name="morphe_custom_branding_notification_icon_entry_3">Morphe Play</string>
   <!-- misc.dns.checkWatchHistoryDomainNameResolutionPatch -->
@@ -110,6 +113,7 @@ Second \"item\" text"</string>
   <string name="morphe_spoof_video_streams_summary">"호환되는 동영상 스트림을 요청하여 대부분의 사용자의 재생 문제를 해결할 수 있습니다
 
 YouTube Premium 사용자는 이 설정이 필요하지 않을 수 있습니다"</string>
+  <string name="morphe_spoof_video_streams_ai_hint">재생되지 않거나, 계속 로딩/버퍼링 중이거나, 재생 오류 또는 \'콘텐츠를 사용할 수 없음\'이 표시되는 동영상 문제를 해결합니다</string>
   <string name="morphe_spoof_video_streams_no_clients_toast">클라이언트 스트림을 가져올 수 없습니다</string>
   <!-- 'Default client' must use the same translation as morphe_spoof_video_streams_client_type_title -->
   <string name="morphe_spoof_video_streams_client_failing_dialog_title">기본 클라이언트가 작동하지 않습니다</string>
@@ -237,6 +241,7 @@ document.addEventListener('DOMContentLoaded', () =&gt; {
   <string name="morphe_disable_notification_media_seekbar_title">재생바 비활성화하기</string>
   <string name="morphe_disable_notification_media_seekbar_summary">잠금 화면 및 알림 패널에서 재생바를 드래그하지 못하도록 합니다</string>
   <string name="morphe_seek_notification_media_prev_next_title">이전 및 다음 버튼으로 탐색하기</string>
+  <string name="morphe_seek_notification_media_prev_next_ai_hint">알림 및 잠금 화면 버튼이 트랙을 변경하는 대신 앞으로 또는 뒤로 건너뛰도록 설정합니다</string>
   <string name="morphe_seek_notification_media_prev_next_summary">미디어 알림, 잠금 화면 및 헤드폰 컨트롤 버튼을 사용하여 동영상을 변경하는 대신 재생 위치를 앞뒤로 이동하도록 변경합니다</string>
   <string name="morphe_seek_notification_media_rewind_length_title">되감기 길이</string>
   <string name="morphe_seek_notification_media_rewind_length_summary">이전 버튼으로 되감기할 시간을 지정할 수 있습니다 (초)</string>
@@ -259,6 +264,7 @@ document.addEventListener('DOMContentLoaded', () =&gt; {
   <string name="morphe_force_original_audio_summary">더빙 버전 대신 동영상의 원본 오디오 트랙을 항상 재생합니다</string>
   <!-- misc.audio.silence.skipSilencePatch -->
   <string name="morphe_skip_silence_title">무음 건너뛰기</string>
+  <string name="morphe_skip_silence_ai_hint">소리가 없는 무음 구간을 건너뜁니다</string>
   <string name="morphe_skip_silence_summary">동영상 오디오에서 무음 구간을 자동으로 건너뜁니다</string>
   <string name="morphe_skip_silence_minimum_pause_title">최소 일시 정지 길이</string>
   <string name="morphe_skip_silence_minimum_pause_summary">최소 이 시간 이상 일시 정지하는 경우에만 단축됩니다. 다음 동영상이 시작될 때 적용됩니다</string>
@@ -316,6 +322,7 @@ AI에게 더 짧은 코드를 요청하거나, 코드를 여러 부분으로 나
   <string name="morphe_replace_links_with_shortener_summary">동영상이 단축된 \'youtu.be\' URL 형식을 사용하도록 강제합니다</string>
   <!-- video.quality.rememberVideoQualityPatch -->
   <string name="morphe_remember_video_quality_last_selected_title">동영상 화질 저장하기</string>
+  <string name="morphe_remember_video_quality_last_selected_ai_hint">앱이 해상도를 자동으로 변경하는 대신 사용자가 선택한 해상도를 유지합니다</string>
   <string name="morphe_remember_video_quality_last_selected_summary">동영상 화질 값을 변경할 때마다 기본 동영상 화질으로 저장합니다</string>
   <string name="morphe_remember_video_quality_last_selected_toast_title">동영상 화질 변경 알림</string>
   <string name="morphe_remember_video_quality_last_selected_toast_summary">기본 동영상 화질 값을 변경할 때마다 알림을 표시합니다</string>
@@ -370,6 +377,7 @@ PotHelper를 다운로드하려면 여기를 탭하세요"</string>
   <string name="morphe_external_potoken_provider_expired_dialog_turn_on">활성화</string>
   <!-- misc.spoof.appversion.spoofAppVersionPatch -->
   <string name="morphe_spoof_app_version_title">앱 버전 속이기</string>
+  <string name="morphe_spoof_app_version_ai_hint">앱의 이전 모습과 레이아웃으로 되돌립니다</string>
   <string name="morphe_spoof_app_version_summary">서버가 사용 중인 앱 버전을 더 오래된 버전으로 인식하도록 속여, 이전 레이아웃 기능을 다시 복원합니다</string>
   <string name="morphe_spoof_app_version_user_dialog_message">"앱 버전이 이전 앱 버전으로 속여집니다
 
@@ -480,6 +488,7 @@ PotHelper를 다운로드하려면 여기를 탭하세요"</string>
   <string name="morphe_change_start_page_entry_search">검색</string>
   <string name="morphe_change_start_page_entry_subscriptions">구독</string>
   <string name="morphe_change_start_page_title">시작 페이지</string>
+  <string name="morphe_change_start_page_ai_hint">구독, 탐색 또는 보관함과 같이 앱이 시작될 때 열리는 탭이나 페이지</string>
   <string name="morphe_action_buttons_screen_title">작업 버튼</string>
   <string name="morphe_flyout_menu_screen_title">메뉴 구성요소</string>
   <string name="morphe_miniplayer_screen_title">미니 플레이어</string>
@@ -492,6 +501,7 @@ PotHelper를 다운로드하려면 여기를 탭하세요"</string>
   <string name="morphe_download_force_4k_title">4K 다운로드 강제 활성화</string>
   <string name="morphe_glass_opacity_title">글래스 불투명도</string>
   <string name="morphe_header_logo_title">헤더 로고</string>
+  <string name="morphe_header_logo_ai_hint">홈 화면 왼쪽 상단 모서리에 있는 로고</string>
   <string name="morphe_hide_action_bar_title">작업 버튼바 숨기기</string>
   <string name="morphe_hide_cast_button_title">크롬캐스트 버튼 숨기기</string>
   <string name="morphe_hide_comments_button_title">댓글 버튼 숨기기</string>

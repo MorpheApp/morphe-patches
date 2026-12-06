@@ -1130,7 +1130,7 @@ Second \"item\" text"</string>
   <string name="morphe_hide_ask_gemini_button_summary">يخفي زر \'اسأل Gemini\' في أسفل لوحة \'طرح سؤال حول هذا الفيديو\'</string>
   <string name="morphe_hide_auto_generated_chapters_title">إخفاء الفصول التي تم إنشاؤها تلقائيًا</string>
   <string name="morphe_hide_channel_bar_title">إخفاء شريط القناة</string>
-  <string name="morphe_hide_channel_bar_ai_hint">إزالة صورة منشئ المحتوى الرمزية واسمه وصف الاشتراك أسفل مشغل الفيديو</string>
+  <string name="morphe_hide_channel_bar_ai_hint">إزالة صورة المنشئ، الاسم، وصف الاشتراك تحت مشغل الفيديو</string>
   <string name="morphe_hide_channel_buttons_title">إخفاء أزرار القناة</string>
   <string name="morphe_hide_channel_buttons_summary">يخفي الأزرار مثل الاشتراك، الاطّلاع على القناة، المنتدى، و YouTube Music من ملفات القناة في نتائج البحث</string>
   <string name="morphe_hide_channel_watermark_title">إخفاء العلامة المائية للقناة</string>
@@ -1339,7 +1339,7 @@ Second \"item\" text"</string>
   <string name="morphe_hide_filter_bar_screen_summary">اختر مكان إخفاء شريط التصفية المتحرك</string>
   <string name="morphe_hide_filter_bar_in_comments_title">إخفاء في التعليقات</string>
   <string name="morphe_hide_filter_bar_in_feed_title">إخفاء في الخلاصات</string>
-  <string name="morphe_hide_filter_bar_in_feed_ai_hint">صف رقاقات المواضيع الموجودة في أعلى الصفحة الرئيسية، مثل \"الكل\" و\"الموسيقى\" و\"الألعاب\"</string>
+  <string name="morphe_hide_filter_bar_in_feed_ai_hint">صف علامات المواضيع في أعلى الصفحة الرئيسية، مثل الكل، الموسيقى والألعاب</string>
   <string name="morphe_hide_filter_bar_in_related_videos_title">إخفاء في الفيديوهات ذات الصلة</string>
   <string name="morphe_hide_keyword_content_screen_title">تصفية الكلمات المفتاحية</string>
   <string name="morphe_hide_keyword_content_screen_summary">اختر كلمات أو عبارات محددة لإخفاء الفيديوهات في الخلاصات ونتائج البحث</string>
@@ -1796,7 +1796,7 @@ Second \"item\" text"</string>
   <string name="morphe_shorts_player_type_shorts">مشغل Shorts</string>
   <!-- layout.snackbar.snackbarPatch -->
   <string name="morphe_snackbar_screen_title">شريط التنبيه السريع</string>
-  <string name="morphe_snackbar_screen_ai_hint">تخصيص أو إزالة لافتات الإشعارات الصغيرة التي تظهر في أسفل الشاشة</string>
+  <string name="morphe_snackbar_screen_ai_hint">تخصيص أو إزالة شرائط الإشعارات الصغيرة التي تظهر في أسفل الشاشة</string>
   <string name="morphe_snackbar_screen_summary">إخفاء أشرطة التنبيه السريعة أو تغيير ألوانها وشكلها</string>
   <string name="morphe_custom_snackbar_color_dark_title">لون خلفية المظهر الداكن</string>
   <string name="morphe_custom_snackbar_color_dark_summary">لون خلفية أشرطة التنبيه السريعة في الوضع الداكن. يكون النص أسود أو أبيض، أيهما أسهل للقراءة</string>
@@ -1998,7 +1998,7 @@ Second \"item\" text"</string>
   <string name="morphe_ghost_play_channels_tab_saved">تمت إضافة (%s)</string>
   <string name="morphe_ghost_play_channels_tab_search">البحث &amp; الإضافة</string>
   <string name="morphe_ghost_play_enabled_title">تمكين وضع الشبح</string>
-  <string name="morphe_ghost_play_enabled_ai_hint">المشاهدة المتخفية: شاهد دون الحفظ في سجل المشاهدة الخاص بك</string>
+  <string name="morphe_ghost_play_enabled_ai_hint">المشاهدة المتخفية: شاهد دون الحفظ في سجلّ المشاهدة الخاص بك</string>
   <string name="morphe_ghost_play_enabled_summary">يسمح بمشاهدة فيديوهات معينة، Shorts، عمليات بحث، قنوات، أو جلسات كاملة دون التأثير على سجلّ المشاهدة أو الاقتراحات</string>
   <string name="morphe_ghost_play_external_links_title">الفيديوهات المفتوحة من تطبيقات أخرى</string>
   <string name="morphe_ghost_play_external_links_entry_normal">فتح بشكل طبيعي</string>
@@ -2148,7 +2148,7 @@ Second \"item\" text"</string>
   <string name="morphe_channel_whitelist_channel_removed">تمت إزالة القناة من القائمة المسموح بها</string>
   <!-- video.buffer.playbackBufferPatch -->
   <string name="morphe_playback_buffer_size_title">حجم المخزن المؤقت للتشغيل</string>
-  <string name="morphe_playback_buffer_size_ai_hint">التحكم في مقدار التحميل المسبق للفيديو لتقليل التخزين المؤقت أو توفير بيانات الهاتف</string>
+  <string name="morphe_playback_buffer_size_ai_hint">التحكم في مقدار التحميل المسبق للفيديو لتقليل التخزين المؤقت أو توفير بيانات الجوّال</string>
   <string name="morphe_playback_buffer_size_entry_default">الوضع الافتراضي</string>
   <string name="morphe_playback_buffer_size_entry_low">منخفض</string>
   <string name="morphe_playback_buffer_size_entry_medium">متوسط</string>
@@ -2198,7 +2198,7 @@ AVC (H.264)
   <string name="morphe_advanced_video_quality_menu_summary">يتخطى قائمة تحديد الجودة ويفتح قائمة الجودة المتقدمة مباشرة</string>
   <!-- video.quality.hidePremiumVideoQualityPatch -->
   <string name="morphe_hide_premium_video_quality_title">إخفاء خيارات جودة Premium</string>
-  <string name="morphe_hide_premium_video_quality_ai_hint">إزالة إدخالات معدل البت المحسن بدقة 1080p التي تتطلب اشتراكاً مدفوعاً</string>
+  <string name="morphe_hide_premium_video_quality_ai_hint">إزالة إدخالات معدل البت المحسن بدقة 1080p التي تتطلب اشتراكًا مدفوعًا</string>
   <!-- video.quality.rememberVideoQualityPatch -->
   <string name="morphe_remember_shorts_quality_last_selected_title">تذكر جودة Shorts</string>
   <string name="morphe_remember_shorts_quality_last_selected_summary">يطبق تحديد الجودة اليدوي على كل فيديوهات Shorts المستقبلية</string>
@@ -2562,7 +2562,7 @@ Mistral Nemo هو الخيار الأرخص، بينما توفر Gemma 4 أعل
   <string name="morphe_youtube_builtin_notifications_title">الإشعارات</string>
   <string name="morphe_youtube_builtin_notifications_path">الإعدادات &gt; الإشعارات</string>
   <string name="morphe_youtube_builtin_notifications_does">يحدد الإشعارات التي يرسلها لك YouTube.</string>
-  <string name="morphe_youtube_builtin_watch_history_title">سجل المشاهدة</string>
+  <string name="morphe_youtube_builtin_watch_history_title">سجلّ المشاهدة</string>
   <string name="morphe_youtube_builtin_watch_history_path">الإعدادات &gt; السجلّ &amp; الخصوصية &gt; إيقاف / حذف سجلّ المشاهدة</string>
   <string name="morphe_youtube_builtin_watch_history_does">يقوم بإيقاف أو حذف سجلّ المشاهدة.</string>
   <string name="morphe_youtube_builtin_search_history_title">سجلّ البحث</string>

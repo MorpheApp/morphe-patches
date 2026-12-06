@@ -25,6 +25,7 @@ Second \"item\" text"</string>
 <resources>
   <!-- layout.theme.splashAnimationPatch -->
   <string name="morphe_splash_screen_style_title">Анимация при стартиране</string>
+  <string name="morphe_splash_screen_style_ai_hint">Анимираното лого, което се показва при стартиране на приложението</string>
   <string name="morphe_splash_screen_style_entry_1">Изключено</string>
   <string name="morphe_splash_screen_style_entry_2">Цвят</string>
   <string name="morphe_splash_screen_style_entry_3">Morphe Цвят</string>
@@ -34,6 +35,7 @@ Second \"item\" text"</string>
   <string name="morphe_restart_first_run">Рестартирайте, за да завършите настройката</string>
   <!-- layout.branding.baseCustomBrandingPatch -->
   <string name="morphe_custom_branding_name_title">Име на приложението</string>
+  <string name="morphe_custom_branding_name_ai_hint">Името, което се показва под иконата на приложението в стартера</string>
   <!-- layout.theme.baseThemePatch -->
   <string name="morphe_theme_color_dark_title">Фон на тъмната тема</string>
   <string name="morphe_theme_color_dark_entry_2">Натурално черно</string>
@@ -99,6 +101,7 @@ Second \"item\" text"</string>
 
 За да промените иконата навсякъде, приложете кръпката отново и променете опцията 'App icon'"</string>
   <string name="morphe_custom_branding_notification_icon_title">Икона на известие</string>
+  <string name="morphe_custom_branding_notification_icon_ai_hint">Малката икона в лентата за状态 и известията</string>
   <string name="morphe_custom_branding_notification_icon_entry_1">Съвпадение на иконата на приложението</string>
   <string name="morphe_custom_branding_notification_icon_entry_3">Morphe play</string>
   <!-- misc.dns.checkWatchHistoryDomainNameResolutionPatch -->
@@ -110,6 +113,7 @@ Second \"item\" text"</string>
   <string name="morphe_spoof_video_streams_summary">"Отстранява проблеми с възпроизвеждането за повечето потребители, като поиска съвместим видео поток.
 
 Ако сте потребител на YouTube Premium, тази настройка може да не е необходима."</string>
+  <string name="morphe_spoof_video_streams_ai_hint">Поправя видеоклипове, които не се възпроизвеждат, зареждат постоянно, или показват грешка при възпроизвеждане или \"съдържанието не е налично\"</string>
   <string name="morphe_spoof_video_streams_no_clients_toast">Не може да се изтеглят клиентски потоци</string>
   <!-- 'Default client' must use the same translation as morphe_spoof_video_streams_client_type_title -->
   <string name="morphe_spoof_video_streams_client_failing_dialog_title">Клиентът по подразбиране не работи</string>
@@ -237,6 +241,7 @@ document.addEventListener('DOMContentLoaded', () =&gt; {
   <string name="morphe_disable_notification_media_seekbar_title">Деактивиране на лентата за превъртане</string>
   <string name="morphe_disable_notification_media_seekbar_summary">Предотвратява плъзгането на лентата за превъртане на заключения екран и в панела за известия</string>
   <string name="morphe_seek_notification_media_prev_next_title">Превъртане с бутоните „Предишна“ и „Следваща“</string>
+  <string name="morphe_seek_notification_media_prev_next_ai_hint">Настройте бутоните за известия и заключен екран да превъртат напред и назад вместо да сменят прописите</string>
   <string name="morphe_seek_notification_media_prev_next_summary">Променя управлението на нотификацията за медиите, заключения екран и слушалките да търси вместо да сменя видеоклипове</string>
   <string name="morphe_seek_notification_media_rewind_length_title">Дължина на превъртане назад</string>
   <string name="morphe_seek_notification_media_rewind_length_summary">Секунди за превъртане назад с бутона \"Предишен\"</string>
@@ -259,6 +264,7 @@ document.addEventListener('DOMContentLoaded', () =&gt; {
   <string name="morphe_force_original_audio_summary">Винаги възпроизвежда оригиналната аудио пътека на видеото вместо дублирана версия</string>
   <!-- misc.audio.silence.skipSilencePatch -->
   <string name="morphe_skip_silence_title">Прескачане на тишината</string>
+  <string name="morphe_skip_silence_ai_hint">Пропускайте тихите части без звук</string>
   <string name="morphe_skip_silence_summary">Автоматично прескача паузите без звук в аудиото на видеото</string>
   <string name="morphe_skip_silence_minimum_pause_title">Минимална продължителност на паузата</string>
   <string name="morphe_skip_silence_minimum_pause_summary">Само паузи, които са поне толкова дълги, се съкращават. Влиза в сила при стартирането на следващото видео</string>
@@ -316,6 +322,7 @@ document.addEventListener('DOMContentLoaded', () =&gt; {
   <string name="morphe_replace_links_with_shortener_summary">Принуждава видеоклиповете да използват съкратения URL формат \"youtu.be\"</string>
   <!-- video.quality.rememberVideoQualityPatch -->
   <string name="morphe_remember_video_quality_last_selected_title">Запомни качеството на видеото</string>
+  <string name="morphe_remember_video_quality_last_selected_ai_hint">Запазете избраната от Вас резолюция вместо приложението да я променя</string>
   <string name="morphe_remember_video_quality_last_selected_summary">Прилага вашия ръчен избор на качество към всички бъдещи видеа</string>
   <string name="morphe_remember_video_quality_last_selected_toast_title">Известия при промяна на качеството</string>
   <string name="morphe_remember_video_quality_last_selected_toast_summary">Показва известие, когато се запише ново качество по подразбиране</string>
@@ -370,6 +377,7 @@ document.addEventListener('DOMContentLoaded', () =&gt; {
   <string name="morphe_external_potoken_provider_expired_dialog_turn_on">Включи</string>
   <!-- misc.spoof.appversion.spoofAppVersionPatch -->
   <string name="morphe_spoof_app_version_title">Подменя версия на приложението</string>
+  <string name="morphe_spoof_app_version_ai_hint">Върнете по-стария вид и оформление на приложението</string>
   <string name="morphe_spoof_app_version_summary">Заблуждава сървъра, карайки го да мисли, че използвате по-стара версия на приложението, за да възстанови стари функции на потребителския интерфейс.</string>
   <string name="morphe_spoof_app_version_user_dialog_message">"Версията на приложението ще бъде подменена с по-стара версия.
 
@@ -480,6 +488,7 @@ document.addEventListener('DOMContentLoaded', () =&gt; {
   <string name="morphe_change_start_page_entry_search">Търсене</string>
   <string name="morphe_change_start_page_entry_subscriptions">Абонаменти</string>
   <string name="morphe_change_start_page_title">Начална страница</string>
+  <string name="morphe_change_start_page_ai_hint">Кой раздел или страница отваря приложението, например Абонаменти, Explore или Библиотека</string>
   <string name="morphe_action_buttons_screen_title">Бутони за действие</string>
   <string name="morphe_flyout_menu_screen_title">Изскачащо меню</string>
   <string name="morphe_miniplayer_screen_title">Миниплейър</string>
@@ -492,6 +501,7 @@ document.addEventListener('DOMContentLoaded', () =&gt; {
   <string name="morphe_download_force_4k_title">Принудителна наличност на 4K изтегляне</string>
   <string name="morphe_glass_opacity_title">Прозрачност на стъклото</string>
   <string name="morphe_header_logo_title">Лого на заглавието</string>
+  <string name="morphe_header_logo_ai_hint">Логото в горния ляв ъгъл на началния екран</string>
   <string name="morphe_hide_action_bar_title">Скриване на лентата с действия</string>
   <string name="morphe_hide_cast_button_title">Скриване на бутона за предаване</string>
   <string name="morphe_hide_comments_button_title">Скриване на бутона „Коментари“</string>

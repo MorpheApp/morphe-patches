@@ -25,6 +25,7 @@ Second \"item\" text"</string>
 <resources>
   <!-- layout.theme.splashAnimationPatch -->
   <string name="morphe_splash_screen_style_title">Анімацыя запуску</string>
+  <string name="morphe_splash_screen_style_ai_hint">Анімаваны лагатып, які паказваецца пры запуску праграмы</string>
   <string name="morphe_splash_screen_style_entry_1">Адключана</string>
   <string name="morphe_splash_screen_style_entry_2">Колер</string>
   <string name="morphe_splash_screen_style_entry_3">Morphe Колер</string>
@@ -34,6 +35,7 @@ Second \"item\" text"</string>
   <string name="morphe_restart_first_run">Перазапусціце праграму, каб завяршыць налады</string>
   <!-- layout.branding.baseCustomBrandingPatch -->
   <string name="morphe_custom_branding_name_title">Назва праграмы</string>
+  <string name="morphe_custom_branding_name_ai_hint">Назва, якая паказваецца пад іконкай праграмы ў лаунчары</string>
   <!-- layout.theme.baseThemePatch -->
   <string name="morphe_theme_color_dark_title">Фон цёмнай тэмы</string>
   <string name="morphe_theme_color_dark_entry_2">Чыста чорны</string>
@@ -99,6 +101,7 @@ Second \"item\" text"</string>
 
 Каб змяніць значок усюды, выканайце патч паўторна і змяніце параметр патча \"Значок праграмы\""</string>
   <string name="morphe_custom_branding_notification_icon_title">Іконка паведамленняў</string>
+  <string name="morphe_custom_branding_notification_icon_ai_hint">Малая іконка ў панэлі статусу і паведамленнях</string>
   <string name="morphe_custom_branding_notification_icon_entry_1">Адпаведнасць іконцы праграмы</string>
   <string name="morphe_custom_branding_notification_icon_entry_3">Morphe play</string>
   <!-- misc.dns.checkWatchHistoryDomainNameResolutionPatch -->
@@ -110,6 +113,7 @@ Second \"item\" text"</string>
   <string name="morphe_spoof_video_streams_summary">"Выпраўляе праблемы з прайграваннем для большасці карыстальнікаў праз запыт сумяшчальнага відэапатоку
 
 Калі вы карыстальнік YouTube Premium, гэтая настройка можа быць не патрэбнай"</string>
+  <string name="morphe_spoof_video_streams_ai_hint">Выпраўляе відэа, якія не прайграваюцца, пастаянна загружаюцца або буферызуюцца, альбо паказваюць памылку прайгравання або \"контэнт недаступны\"</string>
   <string name="morphe_spoof_video_streams_no_clients_toast">Не ўдалося атрымаць кліенцкія патокі</string>
   <!-- 'Default client' must use the same translation as morphe_spoof_video_streams_client_type_title -->
   <string name="morphe_spoof_video_streams_client_failing_dialog_title">Кліент па змаўчанні не працуе</string>
@@ -237,6 +241,7 @@ document.addEventListener('DOMContentLoaded', () =&gt; {
   <string name="morphe_disable_notification_media_seekbar_title">Адключаць палосу пракруткі</string>
   <string name="morphe_disable_notification_media_seekbar_summary">Забараняе перацягванне палосы пракруткі на экране блакіроўкі і ў панэлі паведамленняў</string>
   <string name="morphe_seek_notification_media_prev_next_title">Пераматыванне кнопкамі \"Назад\" і \"Далей\"</string>
+  <string name="morphe_seek_notification_media_prev_next_ai_hint">Зрабіце так, каб кнопкі ў паведамленнях і на экране блакіроўкі пераматывалі ўперёд і назад замест змены трэкаў</string>
   <string name="morphe_seek_notification_media_prev_next_summary">Змяняе элементы кіравання для паведамленняў пра медыя, экрана блакіроўкі і навушнікаў, каб выконваць перамотку замест змены відэа</string>
   <string name="morphe_seek_notification_media_rewind_length_title">Даўжыня пераматывання назад</string>
   <string name="morphe_seek_notification_media_rewind_length_summary">Колькасць секунд для пераматывання назад кнопкай \"Назад\"</string>
@@ -259,6 +264,7 @@ document.addEventListener('DOMContentLoaded', () =&gt; {
   <string name="morphe_force_original_audio_summary">Заўсёды прайграе арыгінальную аўдыядарожку відэа замест дубляванай версіі</string>
   <!-- misc.audio.silence.skipSilencePatch -->
   <string name="morphe_skip_silence_title">Прапускаць цішыню</string>
+  <string name="morphe_skip_silence_ai_hint">Прапускайце ціхія ўчасткі без гуку</string>
   <string name="morphe_skip_silence_summary">Аўтаматычна прапускае ціхія паўзы ў аўдыядарожцы відэа</string>
   <string name="morphe_skip_silence_minimum_pause_title">Мінімальная працягласць паўзы</string>
   <string name="morphe_skip_silence_minimum_pause_summary">Скарачаюцца толькі тыя паўзы, якія доўжацца не менш за гэты час. Запрацуе пры запуску наступнага відэа</string>
@@ -316,6 +322,7 @@ document.addEventListener('DOMContentLoaded', () =&gt; {
   <string name="morphe_replace_links_with_shortener_summary">Прымушае відэа выкарыстоўваць скарочаны фармат URL \'youtu.be\'</string>
   <!-- video.quality.rememberVideoQualityPatch -->
   <string name="morphe_remember_video_quality_last_selected_title">Запамятаць якасць відэа</string>
+  <string name="morphe_remember_video_quality_last_selected_ai_hint">Захавайце выбраную раздзяленне замест таго, каб праграма змяняла яго</string>
   <string name="morphe_remember_video_quality_last_selected_summary">Прымяняе ваш ручны выбар якасці да ўсіх будучых відэа</string>
   <string name="morphe_remember_video_quality_last_selected_toast_title">Апавешчаньні аб змене якасці</string>
   <string name="morphe_remember_video_quality_last_selected_toast_summary">Паказвае апавешчаньне, калі захаваны новы стандартны ўзровень якасці</string>
@@ -368,6 +375,7 @@ document.addEventListener('DOMContentLoaded', () =&gt; {
   <string name="morphe_external_potoken_provider_expired_dialog_turn_on">Уключыць</string>
   <!-- misc.spoof.appversion.spoofAppVersionPatch -->
   <string name="morphe_spoof_app_version_title">Імітацыя версіі праграмы</string>
+  <string name="morphe_spoof_app_version_ai_hint">Вярніце стары выгляд і размястоўку праграмы</string>
   <string name="morphe_spoof_app_version_summary">Абманоўвае сервер, прымушаючы яго думаць, што вы выкарыстоўваеце старую версію праграмы, каб аднавіць састарэлыя функцыі інтэрфейсу</string>
   <string name="morphe_spoof_app_version_user_dialog_message">"Версія праграмы будзе заменена на больш старую.
 
@@ -478,6 +486,7 @@ ID відэа, якое вы глядзіце, адпраўляецца ў API R
   <string name="morphe_change_start_page_entry_search">Пошук</string>
   <string name="morphe_change_start_page_entry_subscriptions">Падпіскі</string>
   <string name="morphe_change_start_page_title">Стартавая старонка</string>
+  <string name="morphe_change_start_page_ai_hint">Якая ўкладка або старонка адкрываецца пры запуску праграмы, напрыклад, \"Падпіскі\", \"Даследаванне\" або \"Бібліятэка\"</string>
   <string name="morphe_action_buttons_screen_title">Кнопкі дзеянняў</string>
   <string name="morphe_flyout_menu_screen_title">Выпаднае меню</string>
   <string name="morphe_miniplayer_screen_title">Мініплэер</string>
@@ -490,6 +499,7 @@ ID відэа, якое вы глядзіце, адпраўляецца ў API R
   <string name="morphe_download_force_4k_title">Прымусовая даступнасць загрузкі 4K</string>
   <string name="morphe_glass_opacity_title">Непразрыстасць шкла</string>
   <string name="morphe_header_logo_title">Лягатып у загалоўку</string>
+  <string name="morphe_header_logo_ai_hint">Логотып у верхнім левым куце галоўнага экрана</string>
   <string name="morphe_hide_action_bar_title">Схаваць панэль дзеянняў</string>
   <string name="morphe_hide_cast_button_title">Схаваць кнопку Cast</string>
   <string name="morphe_hide_comments_button_title">Схаваць кнопку \"Каментары\"</string>
