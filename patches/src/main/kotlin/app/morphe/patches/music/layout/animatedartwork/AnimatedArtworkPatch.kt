@@ -56,6 +56,13 @@ val animatedArtworkPatch = patch(
                         selectable = true,
                         dependency = "morphe_music_spotify_canvas"
                     ),
+                    NonInteractivePreference(
+                        key = "morphe_music_spotify_canvas_brightness",
+                        summaryKey = null,
+                        tag = "app.morphe.extension.shared.settings.preference.SeekBarPreference",
+                        selectable = true,
+                        dependency = "morphe_music_spotify_canvas"
+                    ),
                     ListPreference("morphe_music_animated_artwork_priority"),
                     screenInfoPreferenceCategory(
                         key = "morphe_music_animated_artwork_about_category",
