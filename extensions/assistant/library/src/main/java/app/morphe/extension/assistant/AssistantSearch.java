@@ -1007,6 +1007,15 @@ final class AssistantSearch implements SearchAssistant {
         rows.add(Row.view(buildHeader(activity, str(ai
                 ? "morphe_settings_assistant_suggestions"
                 : "morphe_settings_assistant_best_matches"), false)));
+        final boolean onlyLooseMatches = exactMatches.isEmpty() && builtInMatches.isEmpty()
+                && !looseMatches.isEmpty();
+        if (onlyLooseMatches) {
+            // Show the loose matches as the suggestions, instead of a no match banner
+            // above settings that may be what the user wants.
+            addSettingRows(activity, rows, looseMatches);
+            showRows(query, rows);
+            return;
+        }
         if (exactMatches.isEmpty()) {
             if (builtInMatches.isEmpty()) {
                 rows.add(Row.view(wrapBanner(
@@ -1015,24 +1024,23 @@ final class AssistantSearch implements SearchAssistant {
                 addBuiltInRows(activity, rows, builtInMatches);
             }
         } else {
-            for (MatchResult match : exactMatches) {
-                rows.add(Row.setting(match.entry.searchItem));
-                if (match.reason != null && !match.reason.isEmpty()) {
-                    rows.add(Row.view(buildReasonView(activity, match.reason)));
-                }
-            }
+            addSettingRows(activity, rows, exactMatches);
             addBuiltInRows(activity, rows, builtInMatches);
         }
         if (!looseMatches.isEmpty()) {
             rows.add(Row.view(buildHeader(activity, str("morphe_settings_assistant_more"), false)));
-            for (MatchResult extra : looseMatches) {
-                rows.add(Row.setting(extra.entry.searchItem));
-                if (extra.reason != null && !extra.reason.isEmpty()) {
-                    rows.add(Row.view(buildReasonView(activity, extra.reason)));
-                }
-            }
+            addSettingRows(activity, rows, looseMatches);
         }
         showRows(query, rows);
+    }
+
+    private void addSettingRows(Activity activity, List<Row> rows, List<MatchResult> matches) {
+        for (MatchResult match : matches) {
+            rows.add(Row.setting(match.entry.searchItem));
+            if (match.reason != null && !match.reason.isEmpty()) {
+                rows.add(Row.view(buildReasonView(activity, match.reason)));
+            }
+        }
     }
 
     private void addBuiltInRows(
