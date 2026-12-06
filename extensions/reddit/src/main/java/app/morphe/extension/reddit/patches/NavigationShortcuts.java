@@ -17,6 +17,7 @@ import android.net.Uri;
 import androidx.annotation.Nullable;
 
 import java.util.ArrayList;
+import java.util.Collection;
 import java.util.Collections;
 import java.util.IdentityHashMap;
 import java.util.List;
@@ -69,17 +70,27 @@ public final class NavigationShortcuts {
         @Nullable
         final String link;
         /**
+         * If the opened page is the page of a navigation bar tab, such as the Inbox tab.
+         */
+        final boolean opensTab;
+        /**
          * Screen classes of the opened page, if the button is selected while the page is shown.
          */
         final String[] screenClasses;
 
         Shortcut(String id, String labelKey, String editorLabelKey, String iconName, @Nullable String link,
                  String... screenClasses) {
+            this(id, labelKey, editorLabelKey, iconName, link, false, screenClasses);
+        }
+
+        Shortcut(String id, String labelKey, String editorLabelKey, String iconName, @Nullable String link,
+                 boolean opensTab, String... screenClasses) {
             this.id = id;
             this.labelId = ResourceUtils.getStringIdentifier(labelKey);
             this.editorLabelKey = editorLabelKey;
             this.iconName = iconName;
             this.link = link;
+            this.opensTab = opensTab;
             this.screenClasses = screenClasses;
         }
     }
@@ -95,7 +106,10 @@ public final class NavigationShortcuts {
                     "morphe_navigation_bar_shortcut_chat",
                     "morphe_navigation_bar_shortcut_chat_editor",
                     "chat",
-                    "reddit://reddit/chat"),
+                    "reddit://reddit/chat",
+                    // The link opens the Chat tab of the Inbox.
+                    true,
+                    "com.reddit.unifiedinbox.impl.home.UnifiedInboxScreen"),
             new Shortcut("ShortcutSettings",
                     "morphe_navigation_bar_shortcut_settings",
                     "morphe_navigation_bar_shortcut_settings_editor",
@@ -144,12 +158,8 @@ public final class NavigationShortcuts {
     /**
      * Icon content of a shortcut tab, called by the app as a composable lambda.
      */
-    private static final class IconContent implements Function2<Object, Object, Object> {
-        private final HideNavigationButtonsPatch.ShortcutIconInterface icon;
-
-        IconContent(HideNavigationButtonsPatch.ShortcutIconInterface icon) {
-            this.icon = icon;
-        }
+    private record IconContent(
+            HideNavigationButtonsPatch.ShortcutIconInterface icon) implements Function2<Object, Object, Object> {
 
         @Override
         public Object invoke(Object composer, Object changed) {
@@ -229,6 +239,19 @@ public final class NavigationShortcuts {
         return list;
     }
 
+    /**
+     * @param tabNames Names of the navigation bar buttons.
+     * @return If a button is a shortcut that is selected while its page is shown.
+     */
+    static boolean hasSelectableShortcut(Collection<String> tabNames) {
+        for (Shortcut shortcut : SHORTCUTS) {
+            if (shortcut.screenClasses.length > 0 && tabNames.contains(shortcut.id)) {
+                return true;
+            }
+        }
+        return false;
+    }
+
     @Nullable
     static String getName(@Nullable Object tabModel) {
         Shortcut shortcut = modelToShortcut.get(tabModel);
@@ -255,10 +278,10 @@ public final class NavigationShortcuts {
         }
         if (SAVED_ID.equals(shortcut.id)) {
             // Expected before the screen is pushed, because pushing can attach it right away.
-            NavigationShortcutHighlight.expectPage(shortcut.labelId, shortcut.screenClasses);
+            NavigationShortcutHighlight.expectPage(shortcut.labelId, shortcut.opensTab, shortcut.screenClasses);
             if (!HideNavigationButtonsPatch.openProfileScreen(HideNavigationButtonsPatch.PROFILE_DESTINATION_SAVED)) {
                 // Signed out, the Profile tab opens instead and the button is not selected for it.
-                NavigationShortcutHighlight.expectPage(shortcut.labelId, new String[0]);
+                NavigationShortcutHighlight.expectPage(shortcut.labelId, false, new String[0]);
             }
             return true;
         }
@@ -284,7 +307,7 @@ public final class NavigationShortcuts {
             intent.setPackage(activity.getPackageName());
             intent.putExtra(EXTRA_SHORTCUT_LINK, true);
             activity.startActivity(intent);
-            NavigationShortcutHighlight.expectPage(shortcut.labelId, shortcut.screenClasses);
+            NavigationShortcutHighlight.expectPage(shortcut.labelId, shortcut.opensTab, shortcut.screenClasses);
         } catch (Exception ex) {
             // Handled here, otherwise the app would open the tab the shortcuts use.
             Logger.printException(() -> "Failed to open shortcut: " + shortcut.id, ex);

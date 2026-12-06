@@ -121,15 +121,9 @@ public final class GlassNavigationBarPatch {
     /**
      * Draws a capsule behind the content.
      */
-    private static final class CapsuleDraw implements Function1<ContentDrawScope, Object> {
+    private record CapsuleDraw(boolean isRail) implements Function1<ContentDrawScope, Object> {
         private static final CapsuleDraw BAR = new CapsuleDraw(false);
         private static final CapsuleDraw RAIL = new CapsuleDraw(true);
-
-        private final boolean isRail;
-
-        private CapsuleDraw(boolean isRail) {
-            this.isRail = isRail;
-        }
 
         @Override
         public Object invoke(ContentDrawScope scope) {
@@ -464,6 +458,13 @@ public final class GlassNavigationBarPatch {
      */
     @Nullable
     private static String lastSelectedBarLabel;
+    /**
+     * Label of a button that was selected outside a measure pass, until a bar with it measures.
+     * The selected button is composed before its bar measures, so the bar uses the new selection
+     * at once instead of measuring with the old selection first.
+     */
+    @Nullable
+    private static String pendingBarLabel;
     @Nullable
     private static Object barButtonRowPolicy;
     /**
@@ -708,6 +709,7 @@ public final class GlassNavigationBarPatch {
                     // The bars measure again, which composes their buttons again.
                     if (selected) {
                         lastSelectedBarLabel = label.patch_getLabel();
+                        pendingBarLabel = lastSelectedBarLabel;
                     }
                     measureBarsAgain();
                 } else {
@@ -835,24 +837,40 @@ public final class GlassNavigationBarPatch {
             measuringBarHasSelection = false;
 
             final BarSelection selection = findBarSelection(items);
-            final String label = selection != null ? selection.label : lastSelectedBarLabel;
+            String label = selection != null ? selection.label : lastSelectedBarLabel;
+            final String pending = pendingBarLabel;
+            if (pending != null && indexOfBarLabel(items, pending) >= 0) {
+                pendingBarLabel = null;
+                setBarSelection(items, pending);
+                label = pending;
+            }
             if (label == null) {
                 return;
             }
 
-            for (int i = 0; i < count; i++) {
-                if (label.equals(((BarLabel) items.get(i)).patch_getLabel())) {
-                    // The selected button gets two shares of the width.
-                    final int width = total / (count + 1);
-                    Arrays.fill(widths, width);
-                    widths[i] = total - width * (count - 1);
-                    barItemWidths = widths;
-                    return;
-                }
+            final int selectedIndex = indexOfBarLabel(items, label);
+            if (selectedIndex >= 0) {
+                // The selected button gets two shares of the width.
+                final int width = total / (count + 1);
+                Arrays.fill(widths, width);
+                widths[selectedIndex] = total - width * (count - 1);
+                barItemWidths = widths;
             }
         } catch (Exception ex) {
             Logger.printException(() -> "setBarItemWidths failure", ex);
         }
+    }
+
+    /**
+     * @return Index of the tab item with the label, or -1 if the bar has none.
+     */
+    private static int indexOfBarLabel(List<?> items, String label) {
+        for (int i = 0, count = items.size(); i < count; i++) {
+            if (label.equals(((BarLabel) items.get(i)).patch_getLabel())) {
+                return i;
+            }
+        }
+        return -1;
     }
 
     /**
@@ -906,7 +924,7 @@ public final class GlassNavigationBarPatch {
      * @param modifier Modifier of the search field at the top of Home.
      */
     public static Object getSearchFieldModifier(Modifier modifier) {
-        return isSearchButtonActive()
+        return SEARCH_BUTTON_ENABLED
                 ? modifier.patch_drawWithContent(EmptyDraw.INSTANCE)
                 : modifier;
     }
@@ -920,10 +938,7 @@ public final class GlassNavigationBarPatch {
         try {
             if (SEARCH_BUTTON_ENABLED) {
                 GlassNavigationBarSearchButton.setSearchAction(action);
-
-                if (isSearchButtonActive()) {
-                    return NoClick.INSTANCE;
-                }
+                return NoClick.INSTANCE;
             }
         } catch (Exception ex) {
             Logger.printException(() -> "getSearchFieldClick failure", ex);
@@ -938,7 +953,7 @@ public final class GlassNavigationBarPatch {
      * @param modifier Modifier of the menu button or of the avatar at the top of Home.
      */
     public static Object getTopBarButtonModifier(Modifier modifier) {
-        return isSearchButtonActive()
+        return SEARCH_BUTTON_ENABLED
                 ? modifier.patch_drawWithContent(TopBarButtonDraw.INSTANCE)
                 : modifier;
     }
@@ -947,7 +962,7 @@ public final class GlassNavigationBarPatch {
      * @return If the glass of the Home top bar buttons and tabs blurs the feed.
      */
     private static boolean isTopBarFrosted() {
-        return FROSTED_ENABLED && isSearchButtonActive();
+        return FROSTED_ENABLED && SEARCH_BUTTON_ENABLED;
     }
 
     /**
@@ -1077,10 +1092,6 @@ public final class GlassNavigationBarPatch {
     /**
      * @return If search is a round button next to the navigation bar or under the side rail.
      */
-    static boolean isSearchButtonActive() {
-        return SEARCH_BUTTON_ENABLED;
-    }
-
     static boolean isSearchButtonEnabled() {
         return SEARCH_BUTTON_ENABLED;
     }
@@ -1089,7 +1100,7 @@ public final class GlassNavigationBarPatch {
      * @return If the round search button is shown, which it is not while Search is a navigation bar tab.
      */
     static boolean isSearchButtonShown() {
-        return isSearchButtonActive() && !SEARCH_TAB_ADDED;
+        return SEARCH_BUTTON_ENABLED && !SEARCH_TAB_ADDED;
     }
 
     static boolean isBarPillActive() {
@@ -1214,7 +1225,7 @@ public final class GlassNavigationBarPatch {
     }
 
     /**
-     * @return How far the bottom bar is lifted up, in pixels.
+     * @return How far the bottom bar is lifted, in pixels.
      */
     static float getLift() {
         return POSITION_DP * getDensity();

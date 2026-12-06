@@ -210,6 +210,85 @@ internal object ProfileTabAvatarIconFingerprint : Fingerprint(
     )
 )
 
+/**
+ * Navigation bar tab list builder, where the Profile tab gets the long click handler that opens the account switcher.
+ */
+internal object BottomNavProfileLongClickFingerprint : Fingerprint(
+    definingClass = "Lcom/reddit/launch/bottomnav/BottomNavScreen;",
+    returnType = "L",
+    filters = listOf(
+        fieldAccess(
+            opcode = Opcode.SGET_OBJECT,
+            smali = "Lcom/reddit/launch/bottomnav/BottomNavTab;->Profile:Lcom/reddit/launch/bottomnav/BottomNavTab;"
+        ),
+        // Lambda case number.
+        intConstant(MatchAfterWithin(3)),
+        // Lambda constructor: case number, screen, tab model.
+        methodCall(
+            opcode = Opcode.INVOKE_DIRECT,
+            name = "<init>",
+            parameters = listOf("I", "Ljava/lang/Object;", "Ljava/lang/Object;"),
+            location = MatchAfterImmediately()
+        ),
+        // Tab button: tab model, click, content, long click.
+        methodCall(
+            opcode = Opcode.INVOKE_INTERFACE,
+            parameters = listOf("L", "L", "L", "L"),
+            location = MatchAfterImmediately()
+        )
+    )
+)
+
+/**
+ * Content of the design system button, which makes the button clickable.
+ */
+internal object ButtonClickableFingerprint : Fingerprint(
+    name = "invoke",
+    filters = listOf(
+        // Clickable modifier: modifier, interaction source, indication, enabled, click label, role, click.
+        methodCall(
+            opcode = Opcode.INVOKE_STATIC_RANGE,
+            returnType = "L",
+            parameters = listOf(
+                "L",
+                "L",
+                "L",
+                "Z",
+                "Ljava/lang/String;",
+                "L",
+                "Lkotlin/jvm/functions/Function0;"
+            )
+        ),
+        fieldAccess(
+            opcode = Opcode.IGET_OBJECT,
+            type = "Lcom/reddit/ui/compose/ds/ButtonSize;"
+        )
+    )
+)
+
+/**
+ * Combined clickable modifier, in the class of the clickable modifier that [ButtonClickableFingerprint] matches.
+ * Parameters: modifier, interaction source, indication, enabled, click label, role, long click label, long click,
+ * click and the default flags.
+ */
+internal object CombinedClickableFingerprint : Fingerprint(
+    definingClass = { ButtonClickableFingerprint.instructionMatches.first().methodReference.definingClass },
+    accessFlags = listOf(AccessFlags.PUBLIC, AccessFlags.STATIC),
+    returnType = "L",
+    parameters = listOf(
+        "L",
+        "L",
+        "L",
+        "Z",
+        "Ljava/lang/String;",
+        "L",
+        "Ljava/lang/String;",
+        "Lkotlin/jvm/functions/Function0;",
+        "Lkotlin/jvm/functions/Function0;",
+        "I"
+    )
+)
+
 internal object BottomNavScreenResourceBuilderLegacyFingerprint : Fingerprint(
     definingClass = "Lcom/reddit/launch/bottomnav/BottomNavScreen;",
     returnType = "L",
