@@ -42,6 +42,7 @@ import java.util.Set;
 import java.util.concurrent.Executor;
 
 import app.morphe.extension.assistant.AssistantCatalog.SettingEntry;
+import app.morphe.extension.assistant.AssistantKeywords.BuiltInMatch;
 import app.morphe.extension.assistant.AssistantKeywords.MatchResult;
 import app.morphe.extension.shared.Logger;
 import app.morphe.extension.shared.settings.StringSetting;
@@ -101,6 +102,24 @@ final class AssistantModel {
         void onReply(String replyText);
 
         void onError();
+    }
+
+    static final class ModelReply {
+        static final ModelReply EMPTY = new ModelReply(
+                Collections.emptyList(), Collections.emptyList(), Collections.emptyList());
+
+        final List<MatchResult> exactMatches;
+        final List<MatchResult> partialMatches;
+        final List<BuiltInMatch> builtIns;
+
+        ModelReply(
+                List<MatchResult> exactMatches,
+                List<MatchResult> partialMatches,
+                List<BuiltInMatch> builtIns) {
+            this.exactMatches = exactMatches;
+            this.partialMatches = partialMatches;
+            this.builtIns = builtIns;
+        }
     }
 
     private AssistantModel() {
@@ -339,11 +358,15 @@ final class AssistantModel {
         }
     }
 
-    static String buildRoutePrompt(String appName, String pageMap, String userQuery) {
+    static String buildRoutePrompt(
+            String appName, String pageMap, String userQuery, boolean hasBuiltIns) {
         return "You route a user's request to pages of a " + appName + " app's mod settings.\n"
                 + "Pages, one per line: id | page | settings on it\n" + pageMap + "\n"
                 + "Request: " + userQuery + "\n"
                 + "Reply with the ids of 1 to 4 pages that could hold the answer, best first, one per line. Include pages for every part of the request.\n"
+                + (hasBuiltIns
+                        ? "Pick reddit only for things Reddit's own settings control; still list mod pages that could help.\n"
+                        : "")
                 + "If the request is not about using or changing a " + appName + " app at all, reply exactly: offtopic\n"
                 + "If no page fits, reply exactly: none";
     }
@@ -361,14 +384,21 @@ final class AssistantModel {
                 + "Request: " + userQuery + " -> Line:";
     }
 
-    static String buildDetailPrompt(String appName, String details, String userQuery) {
+    static String buildDetailPrompt(
+            String appName, String details, String userQuery, boolean hasBuiltIns) {
+        int maxLines = hasBuiltIns ? 7 : 5;
         return "You help a user change settings of a " + appName + " app mod. Settings that may fit:\n"
                 + details + "\n"
                 + "Request: " + userQuery + "\n"
                 + "Some requests need two settings used together (one turns a feature on, another arranges or tunes it). List every setting that is part of the answer.\n"
                 + "Only pick a setting whose 'does' text does what the request asks. A different property of the same thing does not count.\n"
-                + "Reply with 0 to 5 lines, best first, each exactly:\n"
-                + "key | what to do with it for this request, under 16 words: name the option to pick or the steps (for example: pick Never; add Search, then drag it between Home and Inbox). Say 'already on' if it is already set. Never just repeat the request.\n"
+                + (hasBuiltIns
+                        ? "Settings whose key starts with builtin_ are in Reddit's own settings; for those, say what to pick there.\n"
+                        : "")
+                + "Reply with 0 to " + maxLines + " lines, best first, each exactly:\n"
+                + "key | fit | what to do\n"
+                + "fit is yes (the setting does what the request asks) or partly (related, but does not do it).\n"
+                + "what to do (under 16 words): only say which option to pick or which steps to take, based on that setting's own text (for example: Turn on; Turn off; Pick Never; Add Search, then drag it between Home and Inbox). Never say the setting does something its text does not say. For an on/off switch write Turn on or Turn off. Say 'Already on' if it is already set. Leave it empty when unsure.\n"
                 + "If none fit, reply exactly: none";
     }
 
@@ -533,18 +563,25 @@ final class AssistantModel {
         return ids;
     }
 
-    static List<MatchResult> parseModelReply(
-            List<SettingEntry> entries, Set<String> validKeys, String replyText) {
+    static ModelReply parseModelReply(
+            SettingsAssistantHost host,
+            List<SettingEntry> entries,
+            List<BuiltInSetting> builtIns,
+            Set<String> validKeys,
+            String query,
+            String replyText) {
         if (replyText == null) {
-            return Collections.emptyList();
+            return ModelReply.EMPTY;
         }
         String trimmed = replyText.trim();
         String normalizedNone = trimmed.replaceAll("[\\p{Punct}\\s]+$", "");
         if (trimmed.isEmpty() || "none".equalsIgnoreCase(normalizedNone)) {
-            return Collections.emptyList();
+            return ModelReply.EMPTY;
         }
         Set<String> seen = new HashSet<>();
-        List<MatchResult> results = new ArrayList<>();
+        List<MatchResult> exactMatches = new ArrayList<>();
+        List<MatchResult> partialMatches = new ArrayList<>();
+        List<BuiltInMatch> builtInMatches = new ArrayList<>();
         String[] lines = trimmed.split("\\r?\\n");
         for (String rawLine : lines) {
             String line = rawLine.trim();
@@ -559,18 +596,81 @@ final class AssistantModel {
             if (!validKeys.contains(key) || seen.contains(key)) {
                 continue;
             }
-            SettingEntry entry = AssistantCatalog.findEntry(entries, key);
-            if (entry == null) {
-                continue;
+            String rest = line.substring(pipe + 1);
+            boolean exact = true;
+            String rawHint;
+            int secondPipe = rest.indexOf('|');
+            if (secondPipe >= 0) {
+                String fit = rest.substring(0, secondPipe).trim().toLowerCase(Locale.ROOT);
+                rawHint = rest.substring(secondPipe + 1);
+                if (fit.startsWith("part") || "no".equals(fit)) {
+                    exact = false;
+                }
+            } else {
+                String single = rest.trim();
+                if ("partly".equalsIgnoreCase(single) || "partial".equalsIgnoreCase(single)) {
+                    exact = false;
+                    rawHint = "";
+                } else if ("yes".equalsIgnoreCase(single)) {
+                    rawHint = "";
+                } else {
+                    rawHint = single;
+                }
             }
-            String reason = line.substring(pipe + 1).trim();
-            seen.add(key);
-            results.add(new MatchResult(entry, reason));
-            if (results.size() >= AssistantKeywords.MAX_RESULTS) {
-                break;
+            String hint = exact ? cleanHint(rawHint) : null;
+            if (key.startsWith(BuiltInSetting.KEY_PREFIX)) {
+                if (builtInMatches.size() >= AssistantKeywords.MAX_BUILTIN_RESULTS) {
+                    continue;
+                }
+                BuiltInSetting builtIn = AssistantCatalog.findBuiltIn(builtIns, key);
+                if (builtIn == null) {
+                    continue;
+                }
+                if (hint != null && AssistantKeywords.repeatsQueryWord(host, query, hint, builtIn)) {
+                    hint = null;
+                }
+                seen.add(key);
+                builtInMatches.add(new BuiltInMatch(builtIn, hint));
+            } else {
+                if (exactMatches.size() + partialMatches.size() >= AssistantKeywords.MAX_RESULTS) {
+                    continue;
+                }
+                SettingEntry entry = AssistantCatalog.findEntry(entries, key);
+                if (entry == null) {
+                    continue;
+                }
+                if (hint != null && AssistantKeywords.repeatsQueryWord(host, query, hint, entry)) {
+                    hint = null;
+                    exact = false;
+                }
+                seen.add(key);
+                if (exact) {
+                    exactMatches.add(new MatchResult(entry, hint));
+                } else {
+                    partialMatches.add(new MatchResult(entry, null));
+                }
             }
         }
-        return results;
+        return new ModelReply(exactMatches, partialMatches, builtInMatches);
+    }
+
+    @Nullable
+    static String cleanHint(@Nullable String rawHint) {
+        if (rawHint == null) {
+            return null;
+        }
+        String hint = rawHint.trim();
+        if (hint.isEmpty() || "-".equals(hint)
+                || "none".equalsIgnoreCase(hint) || "n/a".equalsIgnoreCase(hint)) {
+            return null;
+        }
+        if (Character.isLowerCase(hint.charAt(0))) {
+            hint = hint.substring(0, 1).toUpperCase(Locale.getDefault()) + hint.substring(1);
+        }
+        if (Character.isLetterOrDigit(hint.charAt(hint.length() - 1))) {
+            hint = hint + '.';
+        }
+        return hint;
     }
 
     private static String cleanReplyKey(String rawKey) {

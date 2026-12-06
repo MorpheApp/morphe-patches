@@ -26,6 +26,7 @@ import app.morphe.extension.assistant.AssistantCatalog.SettingEntry;
 
 final class AssistantKeywords {
     static final int MAX_RESULTS = 5;
+    static final int MAX_BUILTIN_RESULTS = 3;
 
     private static final String[] BASE_APP_WORDS = {
             "reddit", "app", "post", "feed", "comment", "reply", "subreddit",
@@ -54,6 +55,12 @@ final class AssistantKeywords {
     private static final Set<String> ARRANGE_TRIGGERS = new HashSet<>(Arrays.asList(
             "move", "put", "place", "between", "next", "beside", "reorder",
             "rearrange", "order", "arrange", "position", "swap", "left", "right"
+    ));
+
+    private static final Set<String> BUILTIN_FILLER_WORDS = new HashSet<>(Arrays.asList(
+            "change", "set", "switch", "use", "show", "stop", "get", "add", "remove",
+            "enable", "disable", "off", "on", "see", "find", "where", "edit", "update",
+            "adjust", "let", "allow", "put", "my", "me", "hide", "turn off", "get rid"
     ));
 
     private static final String[] ARRANGE_MATCHES = {
@@ -99,6 +106,27 @@ final class AssistantKeywords {
         MatchResult(SettingEntry entry, @Nullable String reason) {
             this.entry = entry;
             this.reason = reason;
+        }
+    }
+
+    static final class BuiltInMatch {
+        final BuiltInSetting setting;
+        @Nullable
+        final String reason;
+
+        BuiltInMatch(BuiltInSetting setting, @Nullable String reason) {
+            this.setting = setting;
+            this.reason = reason;
+        }
+    }
+
+    private static final class BuiltInCandidate {
+        final BuiltInSetting setting;
+        final int score;
+
+        BuiltInCandidate(BuiltInSetting setting, int score) {
+            this.setting = setting;
+            this.score = score;
         }
     }
 
@@ -370,31 +398,146 @@ final class AssistantKeywords {
         List<MatchResult> remaining = new ArrayList<>();
         for (MatchResult candidate : candidates) {
             if (seenKeys.add(candidate.entry.key)) {
-                remaining.add(new MatchResult(candidate.entry, null));
+                remaining.add(new MatchResult(candidate.entry, candidate.reason));
             }
         }
         return remaining;
     }
 
-    static List<MatchResult> mergeKeywordFallbacks(
-            SettingsAssistantHost host,
-            List<SettingEntry> entries,
-            String query,
-            List<MatchResult> modelMatches) {
-        List<MatchResult> merged = new ArrayList<>(modelMatches);
-        Set<String> seenKeys = new HashSet<>();
-        for (MatchResult match : modelMatches) {
-            seenKeys.add(match.entry.key);
+    static List<BuiltInSetting> matchBuiltIns(
+            SettingsAssistantHost host, List<BuiltInSetting> builtIns, String query) {
+        List<QueryConcept> concepts = extractQueryConcepts(host, query);
+        if (concepts.isEmpty() || builtIns.isEmpty()) {
+            return Collections.emptyList();
         }
-        for (MatchResult kw : rankByKeywords(host, entries, query, MAX_RESULTS)) {
-            if (merged.size() >= MAX_RESULTS) {
-                break;
-            }
-            if (seenKeys.add(kw.entry.key)) {
-                merged.add(new MatchResult(kw.entry, null));
+        int countedConcepts = 0;
+        for (QueryConcept concept : concepts) {
+            if (!concept.isGeneric && !concept.isArrange && !isBuiltInFiller(concept)) {
+                countedConcepts++;
             }
         }
-        return merged;
+        int minCounted = Math.min(countedConcepts, 2);
+        List<BuiltInCandidate> scored = new ArrayList<>();
+
+        for (BuiltInSetting builtIn : builtIns) {
+            String title = normalizeText(builtIn.title);
+            if (title.isEmpty()) {
+                continue;
+            }
+            String keywords = normalizeText(String.join(" ", builtIn.keywords));
+            int score = 0;
+            int countedMatches = 0;
+            for (QueryConcept concept : concepts) {
+                if (concept.isArrange) {
+                    continue;
+                }
+                boolean matchedTitle = matchesAnyTerm(title, concept.matchTerms);
+                if (concept.isGeneric) {
+                    if (matchedTitle) {
+                        score += 3;
+                    }
+                    continue;
+                }
+                int delta = 0;
+                if (matchedTitle) {
+                    delta = 3;
+                } else if (matchesAnyTerm(keywords, concept.matchTerms)) {
+                    delta = 2;
+                }
+                if (delta > 0) {
+                    score += delta;
+                    if (!isBuiltInFiller(concept)) {
+                        countedMatches++;
+                    }
+                }
+            }
+            if (score >= 2 && countedMatches >= minCounted) {
+                scored.add(new BuiltInCandidate(builtIn, score));
+            }
+        }
+        if (scored.isEmpty()) {
+            return Collections.emptyList();
+        }
+        scored.sort((a, b) -> Integer.compare(b.score, a.score));
+        int limit = Math.min(MAX_BUILTIN_RESULTS, scored.size());
+        List<BuiltInSetting> results = new ArrayList<>(limit);
+        for (int i = 0; i < limit; i++) {
+            results.add(scored.get(i).setting);
+        }
+        return results;
+    }
+
+    private static boolean isBuiltInFiller(QueryConcept concept) {
+        if (BUILTIN_FILLER_WORDS.contains(concept.displayTerm)) {
+            return true;
+        }
+        for (String term : concept.matchTerms) {
+            if (BUILTIN_FILLER_WORDS.contains(term)) {
+                return true;
+            }
+        }
+        return false;
+    }
+
+    static boolean repeatsQueryWord(
+            SettingsAssistantHost host, String query, String hint, SettingEntry entry) {
+        String settingText = entry.title + " " + entry.summary + " " + entry.allSummaryText
+                + " " + entry.optionsText + " " + entry.aiHint;
+        return repeatsQueryWord(host, query, hint, settingText);
+    }
+
+    static boolean repeatsQueryWord(
+            SettingsAssistantHost host, String query, String hint, BuiltInSetting builtIn) {
+        String settingText = builtIn.title + " " + builtIn.path + " " + builtIn.does;
+        return repeatsQueryWord(host, query, hint, settingText);
+    }
+
+    private static boolean repeatsQueryWord(
+            SettingsAssistantHost host, String query, String hint, String rawSettingText) {
+        String normalizedQuery = normalizeText(query);
+        String normalizedHint = normalizeText(hint);
+        if (normalizedQuery.isEmpty() || normalizedHint.isEmpty()) {
+            return false;
+        }
+        String normalizedSetting = normalizeText(rawSettingText);
+        Set<String> stopWords = buildStopWords(host);
+        for (String word : normalizedQuery.split("[^\\p{L}\\p{N}]+")) {
+            if (word.length() < 3) {
+                continue;
+            }
+            String singular = word.endsWith("s") && !word.endsWith("ss") && word.length() > 3
+                    ? word.substring(0, word.length() - 1)
+                    : word;
+            if (stopWords.contains(word) || stopWords.contains(singular)
+                    || ARRANGE_TRIGGERS.contains(word) || ARRANGE_TRIGGERS.contains(singular)
+                    || BUILTIN_FILLER_WORDS.contains(word) || BUILTIN_FILLER_WORDS.contains(singular)) {
+                continue;
+            }
+            boolean inHint = matchesWholeTerm(normalizedHint, word)
+                    || (!singular.equals(word) && matchesWholeTerm(normalizedHint, singular));
+            if (inHint) {
+                boolean inSetting = matchesWholeTerm(normalizedSetting, word)
+                        || (!singular.equals(word) && matchesWholeTerm(normalizedSetting, singular));
+                if (!inSetting) {
+                    return true;
+                }
+            }
+        }
+        return false;
+    }
+
+    static String buildBuiltInSearchText(BuiltInSetting builtIn) {
+        List<String> parts = new ArrayList<>();
+        if (!builtIn.does.isEmpty()) {
+            parts.add(builtIn.does);
+        }
+        if (builtIn.keywords.length > 0) {
+            String keywordText = String.join(", ", builtIn.keywords);
+            if (!keywordText.isEmpty()) {
+                parts.add(keywordText);
+            }
+        }
+        return String.join(". ", parts);
     }
 
     private static List<QueryConcept> extractQueryConcepts(

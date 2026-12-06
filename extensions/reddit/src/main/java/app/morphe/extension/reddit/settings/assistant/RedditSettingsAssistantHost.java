@@ -10,7 +10,11 @@ package app.morphe.extension.reddit.settings.assistant;
 import static app.morphe.extension.shared.StringRef.str;
 
 import android.app.Activity;
+import android.app.DialogFragment;
+import android.app.Fragment;
 import android.content.Context;
+import android.content.Intent;
+import android.net.Uri;
 import android.preference.Preference;
 
 import androidx.annotation.Nullable;
@@ -21,14 +25,17 @@ import java.util.Locale;
 import java.util.Set;
 
 import app.morphe.extension.assistant.AiSearchSwitchPreference;
+import app.morphe.extension.assistant.BuiltInSetting;
 import app.morphe.extension.assistant.RemoveAiSearchPreference;
 import app.morphe.extension.assistant.SettingsAssistant;
 import app.morphe.extension.assistant.SettingsAssistantHost;
 import app.morphe.extension.reddit.settings.RedditActivityHook;
 import app.morphe.extension.reddit.settings.preference.RedditSettingsStyle;
 import app.morphe.extension.shared.settings.SharedSettings;
+import app.morphe.extension.shared.settings.preference.AbstractPreferenceFragment;
 import app.morphe.extension.shared.settings.search.BaseSearchViewController;
 
+@SuppressWarnings("deprecation")
 public final class RedditSettingsAssistantHost implements SettingsAssistantHost {
     private static final String APP_NAME = "Reddit";
 
@@ -132,5 +139,42 @@ public final class RedditSettingsAssistantHost implements SettingsAssistantHost 
         return !noteFmt.isEmpty()
                 ? String.format(Locale.getDefault(), noteFmt, APP_NAME)
                 : "";
+    }
+
+    @Override
+    public List<BuiltInSetting> getBuiltInSettings() {
+        return RedditBuiltInSettings.get(RedditSettingsAssistantHost::openBuiltIn);
+    }
+
+    private static void openBuiltIn(String target) {
+        Activity fallbackActivity = RedditActivityHook.getFrontActivity();
+        BaseSearchViewController controller =
+                RedditActivityHook.MorpheSettingsDialog.getCurrentSearchViewController();
+        if (controller != null && controller.getFragment() instanceof Fragment fragment) {
+            Activity hostActivity = fragment.getActivity();
+            if (hostActivity != null
+                    && AbstractPreferenceFragment.showRestartDialogIfNeeded(hostActivity)) {
+                return;
+            }
+            Fragment parent = fragment.getParentFragment();
+            if (parent instanceof DialogFragment dialog) {
+                dialog.dismissAllowingStateLoss();
+            } else if (hostActivity != null) {
+                hostActivity.finish();
+            }
+        }
+        Activity activity = RedditActivityHook.getFrontActivity();
+        if (activity == null) {
+            activity = fallbackActivity;
+        }
+        if (activity == null) {
+            return;
+        }
+        try {
+            Intent intent = new Intent(Intent.ACTION_VIEW, Uri.parse(target));
+            intent.setPackage(activity.getPackageName());
+            activity.startActivity(intent);
+        } catch (Exception ignored) {
+        }
     }
 }

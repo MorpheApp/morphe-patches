@@ -42,6 +42,7 @@ import java.net.HttpURLConnection;
 import java.security.MessageDigest;
 import java.util.ArrayList;
 import java.util.Collections;
+import java.util.Comparator;
 import java.util.HashMap;
 import java.util.HashSet;
 import java.util.List;
@@ -224,6 +225,7 @@ final class AssistantLocalModel {
     private static final int READ_TIMEOUT_MS = 30_000;
     private static final int DOWNLOAD_BUFFER_BYTES = 256 * 1024;
     private static final int MAX_SEARCH_HITS = 20;
+    private static final int MAX_BUILTIN_HITS = 3;
 
     // Prompts EmbeddingGemma was trained with for search.
     private static final String DOCUMENT_PREFIX = "title: ";
@@ -1034,7 +1036,8 @@ final class AssistantLocalModel {
     private static List<SearchHit> findClosest(float[] queryVector) {
         List<String> keys = indexKeys;
         float[][] vectors = indexVectors;
-        List<SearchHit> hits = new ArrayList<>(vectors.length);
+        List<SearchHit> modHits = new ArrayList<>(vectors.length);
+        List<SearchHit> builtInHits = new ArrayList<>();
         for (int i = 0; i < vectors.length; i++) {
             float[] vector = vectors[i];
             if (vector.length != queryVector.length) {
@@ -1045,12 +1048,24 @@ final class AssistantLocalModel {
             for (int j = 0; j < vector.length; j++) {
                 score += vector[j] * queryVector[j];
             }
-            hits.add(new SearchHit(keys.get(i), score));
+            String key = keys.get(i);
+            SearchHit hit = new SearchHit(key, score);
+            if (key.startsWith(BuiltInSetting.KEY_PREFIX)) {
+                builtInHits.add(hit);
+            } else {
+                modHits.add(hit);
+            }
         }
-        hits.sort((a, b) -> Float.compare(b.score, a.score));
-        return hits.size() > MAX_SEARCH_HITS
-                ? new ArrayList<>(hits.subList(0, MAX_SEARCH_HITS))
-                : hits;
+        Comparator<SearchHit> byScoreDesc = (a, b) -> Float.compare(b.score, a.score);
+        modHits.sort(byScoreDesc);
+        builtInHits.sort(byScoreDesc);
+        int modCount = Math.min(modHits.size(), MAX_SEARCH_HITS);
+        int builtInCount = Math.min(builtInHits.size(), MAX_BUILTIN_HITS);
+        List<SearchHit> combined = new ArrayList<>(modCount + builtInCount);
+        combined.addAll(modHits.subList(0, modCount));
+        combined.addAll(builtInHits.subList(0, builtInCount));
+        combined.sort(byScoreDesc);
+        return combined;
     }
 
     /**

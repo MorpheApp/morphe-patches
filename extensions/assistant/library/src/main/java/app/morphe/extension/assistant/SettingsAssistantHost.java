@@ -11,6 +11,7 @@ import android.app.Activity;
 
 import androidx.annotation.Nullable;
 
+import java.util.Collections;
 import java.util.List;
 import java.util.Set;
 
@@ -46,4 +47,8 @@ public interface SettingsAssistantHost {
     String getInputHint();
 
     String getOffTopicNote();
+
+    default List<BuiltInSetting> getBuiltInSettings() {
+        return Collections.emptyList();
+    }
 }

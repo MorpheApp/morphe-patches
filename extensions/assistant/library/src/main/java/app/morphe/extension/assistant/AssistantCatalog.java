@@ -36,6 +36,8 @@ import app.morphe.extension.shared.settings.search.BaseSearchViewController;
 
 @SuppressWarnings("deprecation")
 final class AssistantCatalog {
+    static final String BUILTIN_PAGE_ID = "reddit";
+    private static final String BUILTIN_PAGE_LABEL = "Reddit's own settings (not mods)";
     private static final int MAX_PAGE_MAP_CHARS = 6000;
 
     static final class SettingEntry {
@@ -296,7 +298,8 @@ final class AssistantCatalog {
         sb.append(text);
     }
 
-    static String getPageMap(List<SettingEntry> entries, String appName) {
+    static String getPageMap(
+            List<SettingEntry> entries, List<BuiltInSetting> builtIns, String appName) {
         Map<String, String> pageLabels = new LinkedHashMap<>();
         Map<String, List<String>> pageTitles = new LinkedHashMap<>();
 
@@ -308,6 +311,20 @@ final class AssistantCatalog {
                 pageTitles.put(id, new ArrayList<>());
             }
             pageTitles.get(id).add(sanitizeField(entry.title));
+        }
+
+        if (!builtIns.isEmpty()) {
+            List<String> titles = new ArrayList<>(builtIns.size());
+            for (BuiltInSetting builtIn : builtIns) {
+                String title = sanitizeField(builtIn.title);
+                if (!title.isEmpty()) {
+                    titles.add(title);
+                }
+            }
+            if (!titles.isEmpty()) {
+                pageLabels.put(BUILTIN_PAGE_ID, BUILTIN_PAGE_LABEL);
+                pageTitles.put(BUILTIN_PAGE_ID, titles);
+            }
         }
 
         List<String> ids = new ArrayList<>(pageTitles.keySet());
@@ -451,6 +468,25 @@ final class AssistantCatalog {
         return sb.toString();
     }
 
+    static String getBuiltInDetail(BuiltInSetting builtIn) {
+        String title = sanitizeField(builtIn.title);
+        if (title.isEmpty()) {
+            return "";
+        }
+        StringBuilder sb = new StringBuilder();
+        sb.append('[').append(builtIn.key).append(']');
+        String path = sanitizePath(builtIn.path);
+        if (!path.isEmpty()) {
+            sb.append("\nwhere: ").append(path);
+        }
+        sb.append("\ntitle: ").append(title);
+        String does = sanitizeField(builtIn.does);
+        if (!does.isEmpty()) {
+            sb.append("\ndoes: ").append(does);
+        }
+        return sb.toString();
+    }
+
     static List<SettingEntry> findLinkedEntries(
             SettingEntry entry, List<SettingEntry> allEntries) {
         String normalizedSummary = AssistantKeywords.normalizeText(entry.summary);
@@ -479,6 +515,19 @@ final class AssistantCatalog {
         for (SettingEntry entry : entries) {
             if (key.equals(entry.key)) {
                 return entry;
+            }
+        }
+        return null;
+    }
+
+    @Nullable
+    static BuiltInSetting findBuiltIn(List<BuiltInSetting> builtIns, @Nullable String key) {
+        if (key == null) {
+            return null;
+        }
+        for (BuiltInSetting builtIn : builtIns) {
+            if (key.equals(builtIn.key)) {
+                return builtIn;
             }
         }
         return null;
