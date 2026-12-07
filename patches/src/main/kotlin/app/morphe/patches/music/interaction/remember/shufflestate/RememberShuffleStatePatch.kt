@@ -1,6 +1,6 @@
 /*
  * Copyright 2026 Morphe.
- * https://github.com/MorpheApp/morphe-patches
+ * https://github.com/MorpheApp/morphe-patches/pull/1963
  *
  * See the included NOTICE file for GPLv3 Section 7 terms that apply to Morphe contributions.
  */
@@ -174,7 +174,8 @@ val rememberShuffleStatePatch = patch(
 
         // Adding to or removing from a shuffled queue makes the app turn shuffle off and keep
         // the current order. Shuffle is applied again only once the app holds another queue:
-        // a new playback replaces the contents of the queue, or it swaps in a different queue.
+        // a new playback replaces or clears the contents of the queue, or it swaps in a
+        // different queue.
         SetQueueFingerprint.let {
             it.method.addInstruction(
                 it.instructionMatches.last().index + 1,
@@ -186,6 +187,13 @@ val rememberShuffleStatePatch = patch(
             it.method.addInstruction(
                 it.instructionMatches.last().index,
                 "invoke-static { }, $EXTENSION_CLASS->onQueueReplaced()V"
+            )
+        }
+
+        ClearQueueFingerprint.let {
+            it.method.addInstruction(
+                it.instructionMatches.last().index,
+                "invoke-static { }, $EXTENSION_CLASS->onQueueCleared()V"
             )
         }
 

@@ -1,6 +1,6 @@
 /*
  * Copyright 2026 Morphe.
- * https://github.com/MorpheApp/morphe-patches
+ * https://github.com/MorpheApp/morphe-patches/pull/1963
  *
  * See the included NOTICE file for GPLv3 Section 7 terms that apply to Morphe contributions.
  */
@@ -25,8 +25,8 @@ public class RememberShuffleStatePatch {
     private static final long SHUFFLE_DELAY_MILLISECONDS = 500;
 
     /**
-     * Counts the queues the app has held: a new playback replaces the contents of the queue,
-     * or the app swaps in a different queue.
+     * Counts the queues the app has held: a new playback replaces or clears the contents of
+     * the queue, or the app swaps in a different queue.
      */
     private static final AtomicInteger queueGeneration = new AtomicInteger();
 
@@ -59,6 +59,17 @@ public class RememberShuffleStatePatch {
         queueGeneration.incrementAndGet();
         // The new track can start before its queue arrives.
         scheduleShuffle();
+    }
+
+    /**
+     * Injection point.
+     */
+    public static void onQueueCleared() {
+        if (isSavedShuffleOff()) return;
+
+        // The new tracks are loaded after the queue is cleared, and the first of them to play
+        // shuffles them.
+        queueGeneration.incrementAndGet();
     }
 
     /**
