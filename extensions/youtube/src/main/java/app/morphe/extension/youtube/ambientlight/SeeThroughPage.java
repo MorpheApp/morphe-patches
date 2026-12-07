@@ -32,6 +32,7 @@ import java.lang.ref.WeakReference;
 import java.util.ArrayList;
 import java.util.Arrays;
 import java.util.IdentityHashMap;
+import java.util.Iterator;
 import java.util.List;
 import java.util.Map;
 import java.util.WeakHashMap;
@@ -174,8 +175,26 @@ final class SeeThroughPage {
             hostBackground = page.getBackground();
             page.setBackground(new LightDrawable(page));
         }
-        cleared.keySet().removeIf(view -> !view.isAttachedToWindow());
-        panelBackgrounds.keySet().removeIf(view -> !view.isAttachedToWindow());
+        // Views can detach when a panel moves between the watch page and fullscreen, and reattach
+        // later. Restoring their drawables before dropping them lets them be lit again if they return.
+        for (Iterator<Map.Entry<View, Saved>> iterator = cleared.entrySet().iterator(); iterator.hasNext(); ) {
+            Map.Entry<View, Saved> entry = iterator.next();
+            if (!entry.getKey().isAttachedToWindow()) {
+                entry.getValue().drawable.setAlpha(entry.getValue().alpha);
+                iterator.remove();
+            }
+        }
+        for (Iterator<Map.Entry<View, Drawable>> iterator = panelBackgrounds.entrySet().iterator(); iterator.hasNext(); ) {
+            Map.Entry<View, Drawable> entry = iterator.next();
+            View view = entry.getKey();
+            if (!view.isAttachedToWindow()) {
+                Drawable background = view.getBackground();
+                if (background instanceof PanelLight || background instanceof RoundLight) {
+                    view.setBackground(entry.getValue());
+                }
+                iterator.remove();
+            }
+        }
         panelRowLights.keySet().removeIf(view -> !view.isAttachedToWindow());
         SeeThroughPage.pageColor = pageColor;
         SeeThroughPage.appPageColor = appPageColor;
@@ -358,9 +377,10 @@ final class SeeThroughPage {
      */
     static int panelWidth(@Nullable View view) {
         ViewGroup wrapper = panelWrapperRef.get();
-        for (int depth = 0; wrapper != null && view != null && depth <= MAX_DEPTH; depth++) {
+        ViewGroup playerPanelHolder = playerPanelHolderRef.get();
+        for (int depth = 0; (wrapper != null || playerPanelHolder != null) && view != null && depth <= MAX_DEPTH; depth++) {
             ViewParent parent = view.getParent();
-            if (parent == wrapper) return view.getWidth();
+            if (parent != null && (parent == wrapper || parent == playerPanelHolder)) return view.getWidth();
             view = parent instanceof View parentView ? parentView : null;
         }
         return 0;
