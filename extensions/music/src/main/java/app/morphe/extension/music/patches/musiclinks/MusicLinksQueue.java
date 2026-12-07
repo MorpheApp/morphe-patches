@@ -71,17 +71,23 @@ public final class MusicLinksQueue {
     }
 
     /**
-     * Adds a video to the queue. Called on a background thread.
+     * Adds a video at the end of the queue. Called on a background thread.
      *
-     * @param next  Plays the video after the current one, instead of at the end of the queue.
      * @param queue Number of the queue the video is for.
      * @return False if another queue was opened since, or if the app resolves no command.
      */
-    static boolean addVideo(String videoId, boolean next, int queue) throws InterruptedException {
-        byte[] queueAddEndpoint = next
-                ? QueueAddEndpoints.videoNext(videoId)
-                : QueueAddEndpoints.videoAtEnd(videoId);
-        return add(queueAddEndpoint, "video " + videoId, queue);
+    static boolean addVideoAtEnd(String videoId, int queue) throws InterruptedException {
+        return add(QueueAddEndpoints.videoAtEnd(videoId), "video " + videoId, queue);
+    }
+
+    /**
+     * Adds a video that plays after the current one. Called on a background thread.
+     *
+     * @param queue Number of the queue the video is for.
+     * @return False if another queue was opened since, or if the app resolves no command.
+     */
+    static boolean addVideoNext(String videoId, int queue) throws InterruptedException {
+        return add(QueueAddEndpoints.videoNext(videoId), "video " + videoId, queue);
     }
 
     private static boolean add(byte[] queueAddEndpoint, String item, int queue) throws InterruptedException {

@@ -63,6 +63,7 @@ final class SpotifyLinks {
     /** Data of the embed page, with the title and the artists of each song. */
     private static final Pattern EMBED_PAGE_DATA = Pattern.compile(
             "<script id=\"__NEXT_DATA__\" type=\"application/json\">(.+?)</script>", Pattern.DOTALL);
+    /** A playlist with this many songs on its embed page can have more. */
     private static final int MAX_EMBED_PAGE_SONGS = 100;
     /** Number of songs of a playlist, on its page. */
     private static final Pattern PAGE_SONG_COUNT = Pattern.compile(
@@ -89,16 +90,15 @@ final class SpotifyLinks {
         if (item == null) return null;
 
         ItemType type = ItemType.fromPath(item.group(1));
-        if (type == ItemType.PLAYLIST) return readPlaylist(item.group(2));
-
-        String spotifyUrl = "https://open.spotify.com/" + item.group(1) + "/" + item.group(2);
+        String spotifyUrl = "https://open.spotify.com/" + type.path + "/" + item.group(2);
+        if (type == ItemType.PLAYLIST) return readPlaylist(item.group(2), spotifyUrl);
 
         String title = readTitle(spotifyUrl);
         // The title of an artist page is already the artist.
         return Item.of(type, title, type == ItemType.ARTIST ? null : readArtist(spotifyUrl));
     }
 
-    private static Item readPlaylist(String id) throws Exception {
+    private static Item readPlaylist(String id, String spotifyUrl) throws Exception {
         HttpURLConnection connection = MusicLinks.openConnection(PLAYLIST_EMBED_URL + id);
         Matcher data = EMBED_PAGE_DATA.matcher(Requester.parseStringAndDisconnect(connection));
         if (!data.find()) throw new IOException("No data on embed page of playlist: " + id);
@@ -113,7 +113,7 @@ final class SpotifyLinks {
             queries.add(Item.query(track.getString("title"), artist));
         }
 
-        int songs = queries.size() < MAX_EMBED_PAGE_SONGS ? queries.size() : readSongCount(id);
+        int songs = queries.size() < MAX_EMBED_PAGE_SONGS ? queries.size() : readSongCount(spotifyUrl);
         return new Item(ItemType.PLAYLIST, queries, Math.max(queries.size(), songs));
     }
 
@@ -121,15 +121,14 @@ final class SpotifyLinks {
      * @return Number of songs of a playlist that can have more songs than its embed page lists.
      *         Zero if the page does not tell it, as only the listed songs are played anyway.
      */
-    private static int readSongCount(String id) {
+    private static int readSongCount(String spotifyUrl) {
         try {
-            HttpURLConnection connection = MusicLinks.openConnection(
-                    "https://open.spotify.com/playlist/" + id, MOBILE_USER_AGENT);
+            HttpURLConnection connection = MusicLinks.openConnection(spotifyUrl, MOBILE_USER_AGENT);
             Matcher count = PAGE_SONG_COUNT.matcher(Requester.parseStringAndDisconnect(connection));
             if (count.find()) return Integer.parseInt(count.group(1));
-            Logger.printInfo(() -> "No song count on page of playlist: " + id);
+            Logger.printInfo(() -> "No song count on: " + spotifyUrl);
         } catch (Exception ex) {
-            Logger.printInfo(() -> "Could not read the song count of playlist: " + id, ex);
+            Logger.printInfo(() -> "Could not read the song count of: " + spotifyUrl, ex);
         }
         return 0;
     }

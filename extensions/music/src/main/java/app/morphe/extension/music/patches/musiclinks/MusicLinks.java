@@ -297,15 +297,15 @@ final class MusicLinks {
         if (ids.isEmpty()) return null;
 
         List<String> laterSongs = songs.subList(firstSongs.size(), songs.size());
+        Uri firstSong = Uri.parse(ItemType.TRACK.youTubeMusicUrl + ids.get(0));
         String playlistId = createTemporaryPlaylist(ids);
         if (playlistId == null) {
             // The first song plays on its own, and the others are added after it.
-            return new Target(new Intent(Intent.ACTION_VIEW, Uri.parse(ItemType.TRACK.youTubeMusicUrl + ids.get(0))),
+            return new Target(new Intent(Intent.ACTION_VIEW, firstSong),
                     laterSongs, ids.subList(1, ids.size()), ids.size(), playlist.songs());
         }
 
-        Uri queue = Uri.parse(ItemType.TRACK.youTubeMusicUrl + ids.get(0)).buildUpon()
-                .appendQueryParameter("list", playlistId).build();
+        Uri queue = firstSong.buildUpon().appendQueryParameter("list", playlistId).build();
         return new Target(new Intent(Intent.ACTION_VIEW, queue), laterSongs, List.of(), ids.size(), playlist.songs());
     }
 
@@ -354,7 +354,7 @@ final class MusicLinks {
                 continue;
             }
             for (String id : part) {
-                if (!MusicLinksQueue.addVideo(id, false, queue)) return false;
+                if (!MusicLinksQueue.addVideoAtEnd(id, queue)) return false;
                 Thread.sleep(MILLISECONDS_BETWEEN_QUEUE_SONGS);
             }
         }
@@ -371,7 +371,7 @@ final class MusicLinks {
         List<String> ids = new ArrayList<>(firstIds);
         ids.addAll(laterIds);
         for (int i = ids.size() - 1; i >= 0; i--) {
-            if (!MusicLinksQueue.addVideo(ids.get(i), true, queue)) return false;
+            if (!MusicLinksQueue.addVideoNext(ids.get(i), queue)) return false;
             Thread.sleep(MILLISECONDS_BETWEEN_QUEUE_SONGS);
         }
         return true;
