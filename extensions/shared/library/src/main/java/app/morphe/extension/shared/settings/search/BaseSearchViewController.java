@@ -23,11 +23,11 @@ import android.graphics.Typeface;
 import android.graphics.drawable.Drawable;
 import android.graphics.drawable.GradientDrawable;
 import android.os.Build;
-import android.util.TypedValue;
 import android.preference.Preference;
 import android.preference.PreferenceCategory;
 import android.preference.PreferenceGroup;
 import android.preference.PreferenceScreen;
+import android.util.TypedValue;
 import android.view.Gravity;
 import android.view.MenuItem;
 import android.view.View;
@@ -334,6 +334,8 @@ public abstract class BaseSearchViewController {
         searchMenuItem.setVisible(false);
         toolbar.setTitle("");
         searchView.setQueryHint(SettingsNamePatch.getSettingsName());
+        // The hint is only the settings name, so TalkBack gets a label that says what tapping does.
+        searchEditText.setContentDescription(str("morphe_settings_search_idle_description"));
         // Not focusable, so the keyboard does not open with the settings.
         searchEditText.setFocusable(false);
         searchEditText.setOnClickListener(v -> {
@@ -716,6 +718,7 @@ public abstract class BaseSearchViewController {
         if (useWideSearchBar()) {
             searchEditText.setFocusableInTouchMode(true);
             searchView.setQueryHint(str("morphe_settings_search_hint"));
+            searchEditText.setContentDescription(null);
             setSearchViewEndMargin(Dim.dp8);
         }
         Setting.preferences.preferences.registerOnSharedPreferenceChangeListener(preferenceChangeListener);
