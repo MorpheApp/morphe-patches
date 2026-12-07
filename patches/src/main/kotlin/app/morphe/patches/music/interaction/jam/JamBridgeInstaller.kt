@@ -15,8 +15,10 @@ import app.morphe.patcher.util.cloneParameters
 import app.morphe.patcher.util.getMutableMethod
 import app.morphe.patcher.util.proxy.mutableTypes.MutableClass
 import app.morphe.util.findInstructionIndicesReversedOrThrow
+import app.morphe.util.toPublicAccessFlags
 import com.android.tools.smali.dexlib2.AccessFlags
 import com.android.tools.smali.dexlib2.Opcode
+import com.android.tools.smali.dexlib2.iface.reference.FieldReference
 import com.android.tools.smali.dexlib2.iface.reference.MethodReference
 
 private const val BRIDGE = "Lapp/morphe/extension/music/patches/jam/YouTubeMusicBridge;"
@@ -197,6 +199,8 @@ private fun installDisplayAccess(
         """
     )
     if (property == "DisplayedList") {
+        // 9.49+ declares the handler private, and the manager reads it from another class.
+        display.handler.makePublic()
         manager.addPatchInterface(
             ACCESS,
             "patch_jamViewThread",
@@ -477,3 +481,8 @@ internal fun installQueueConstructorCapture(
 }
 
 private fun MethodReference.parameters(): List<String> = parameterTypes.map { it.toString() }
+
+private fun FieldReference.makePublic() {
+    val field = mutableClassDefBy(definingClass).fields.single { it.name == name && it.type == type }
+    field.accessFlags = field.accessFlags.toPublicAccessFlags()
+}
