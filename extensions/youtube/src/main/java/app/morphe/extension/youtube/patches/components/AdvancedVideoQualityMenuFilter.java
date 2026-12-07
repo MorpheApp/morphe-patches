@@ -14,6 +14,7 @@ import app.morphe.extension.shared.patches.components.BufferAsciiStrings;
 import app.morphe.extension.shared.patches.components.ByteArrayFilterGroup;
 import app.morphe.extension.shared.patches.components.ContextInterface;
 import app.morphe.extension.shared.patches.components.Filter;
+import app.morphe.extension.shared.patches.components.FilterGroup.FilterGroupResult;
 import app.morphe.extension.shared.patches.components.StringFilterGroup;
 import app.morphe.extension.youtube.patches.playback.quality.AdvancedVideoQualityMenuPatch;
 import app.morphe.extension.youtube.settings.Settings;
@@ -28,14 +29,14 @@ import app.morphe.extension.youtube.settings.Settings;
 public final class AdvancedVideoQualityMenuFilter extends Filter {
     /**
      * Separators of the path from the quick quality menu to the list of its items,
-     * such as "quick_quality_sheet_content.eml-js-fe|hash|ContainerType|".
+     * such as "quick_quality_sheet_content.e|hash|ContainerType|".
      */
     private static final int ITEM_LIST_PATH_SEPARATORS = 3;
     /**
-     * Separators of the path from the quick quality menu to an item of the list,
-     * such as "quick_quality_sheet_content.eml-js-fe|hash|ContainerType|bottom_sheet_list_option.eml-js-fe|hash|".
+     * Key of the "Advanced" item, after {@link #ITEM_KEY_PREFIX}.
      */
-    private static final int ITEM_PATH_SEPARATORS = 5;
+    private static final int ADVANCED_ITEM_KEY = 3;
+    private static final String ITEM_KEY_PREFIX = "quick_quality_sheet_content_option_key_";
 
     // Litho filtering runs off the main thread, and the fields are used on the main thread.
     /**
@@ -46,15 +47,14 @@ public final class AdvancedVideoQualityMenuFilter extends Filter {
      * Items of the quick quality menu, to find the views of the menu among the views of other menus.
      */
     public static volatile int qualityItemCount;
+    /**
+     * Key of the item that was counted last, or -1 if no item was counted.
+     */
+    private static int lastItemKey = -1;
 
     private final ByteArrayFilterGroup qualityItem = new ByteArrayFilterGroup(
             null,
-            "quick_quality_sheet_content_option_key_"
-    );
-
-    private final ByteArrayFilterGroup advancedQualityItem = new ByteArrayFilterGroup(
-            null,
-            "quick_quality_sheet_content_option_key_3"
+            ITEM_KEY_PREFIX
     );
 
     public AdvancedVideoQualityMenuFilter() {
@@ -79,15 +79,38 @@ public final class AdvancedVideoQualityMenuFilter extends Filter {
             // The list is filtered before its items, and the items in the order they are shown.
             advancedQualityItemIndex = -1;
             qualityItemCount = 0;
-        } else if (separators == ITEM_PATH_SEPARATORS && qualityItem.check(buffer).isFiltered()) {
-            final int itemIndex = qualityItemCount;
-            if (advancedQualityItem.check(buffer).isFiltered()) {
-                advancedQualityItemIndex = itemIndex;
+            lastItemKey = -1;
+        } else if (separators > ITEM_LIST_PATH_SEPARATORS) {
+            // How deep the key of an item is depends on the template of the menu, and it can be in
+            // more than one view of the item. The items have the same path, but an item and its views
+            // are filtered one after the other, so an item is counted once by its key.
+            FilterGroupResult result = qualityItem.check(buffer);
+            if (result.isFiltered()) {
+                final int itemKey = parseItemKey(buffer, result.getMatchedIndex() + result.getMatchedLength());
+                if (itemKey != lastItemKey) {
+                    lastItemKey = itemKey;
+                    final int itemIndex = qualityItemCount;
+                    if (itemKey == ADVANCED_ITEM_KEY) {
+                        advancedQualityItemIndex = itemIndex;
+                    }
+                    qualityItemCount = itemIndex + 1;
+                }
             }
-            qualityItemCount = itemIndex + 1;
         }
 
         return false;
+    }
+
+    private static int parseItemKey(byte[] buffer, int index) {
+        int key = 0;
+        for (int length = buffer.length; index < length; index++) {
+            final int digit = buffer[index] - '0';
+            if (digit < 0 || digit > 9) {
+                break;
+            }
+            key = key * 10 + digit;
+        }
+        return key;
     }
 
     private static int countPathSeparators(CharSequence path, int fromIndex) {
