@@ -12,7 +12,8 @@ import app.morphe.extension.shared.Logger;
 import app.morphe.extension.shared.Utils;
 
 /**
- * Adds playlists to the queue of the app, with the command of the long press 'Add to queue' menu item.
+ * Adds playlists and videos to the queue of the app, with the command of the long press 'Add to queue'
+ * and 'Play next' menu items.
  */
 @SuppressWarnings("unused")
 public final class MusicLinksQueue {
@@ -66,16 +67,33 @@ public final class MusicLinksQueue {
      * @return False if another queue was opened since, or if the app resolves no command.
      */
     static boolean addPlaylist(String playlistId, int queue) throws InterruptedException {
+        return add(QueueAddEndpoints.playlistAtEnd(playlistId), "playlist " + playlistId, queue);
+    }
+
+    /**
+     * Adds a video to the queue. Called on a background thread.
+     *
+     * @param next  Plays the video after the current one, instead of at the end of the queue.
+     * @param queue Number of the queue the video is for.
+     * @return False if another queue was opened since, or if the app resolves no command.
+     */
+    static boolean addVideo(String videoId, boolean next, int queue) throws InterruptedException {
+        byte[] queueAddEndpoint = next
+                ? QueueAddEndpoints.videoNext(videoId)
+                : QueueAddEndpoints.videoAtEnd(videoId);
+        return add(queueAddEndpoint, "video " + videoId, queue);
+    }
+
+    private static boolean add(byte[] queueAddEndpoint, String item, int queue) throws InterruptedException {
         for (long waited = 0; commandResolver == null; waited += WAIT_STEP_MILLISECONDS) {
             if (waited >= MAX_MILLISECONDS_TO_WAIT_FOR_RESOLVER) {
-                Logger.printInfo(() -> "No command resolver to add playlist: " + playlistId);
+                Logger.printInfo(() -> "No command resolver to add " + item);
                 return false;
             }
             Thread.sleep(WAIT_STEP_MILLISECONDS);
         }
         if (queue != currentQueue) return false;
 
-        byte[] queueAddEndpoint = QueueAddEndpoints.playlistAtEnd(playlistId);
         CommandResolver resolver = commandResolver;
         Utils.runOnMainThread(() -> {
             // The queue can be replaced while the main thread is busy.
@@ -83,7 +101,7 @@ public final class MusicLinksQueue {
             try {
                 resolver.patch_addToQueue(queueAddEndpoint);
             } catch (Exception ex) {
-                Logger.printException(() -> "Could not add playlist to queue: " + playlistId, ex);
+                Logger.printException(() -> "Could not add to queue: " + item, ex);
             }
         });
         return true;

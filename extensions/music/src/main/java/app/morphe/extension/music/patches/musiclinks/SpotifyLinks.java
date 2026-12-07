@@ -58,11 +58,15 @@ final class SpotifyLinks {
 
     private static final String OEMBED_URL = "https://open.spotify.com/oembed?url=";
 
-    /** Lists the first 100 songs of a playlist, without the need for an account. */
+    /** Lists the first songs of a playlist, without the need for an account. */
     private static final String PLAYLIST_EMBED_URL = "https://open.spotify.com/embed/playlist/";
     /** Data of the embed page, with the title and the artists of each song. */
     private static final Pattern EMBED_PAGE_DATA = Pattern.compile(
             "<script id=\"__NEXT_DATA__\" type=\"application/json\">(.+?)</script>", Pattern.DOTALL);
+    private static final int MAX_EMBED_PAGE_SONGS = 100;
+    /** Number of songs of a playlist, on its page. */
+    private static final Pattern PAGE_SONG_COUNT = Pattern.compile(
+            "<meta[^>]+name=\"music:song_count\"[^>]+content=\"(\\d+)\"");
 
     /**
      * Spotify pages need a mobile browser, a desktop one gets the web player without the description.
@@ -108,7 +112,26 @@ final class SpotifyLinks {
             String artist = track.optString("subtitle").split(",")[0].trim();
             queries.add(Item.query(track.getString("title"), artist));
         }
-        return new Item(ItemType.PLAYLIST, queries);
+
+        int songs = queries.size() < MAX_EMBED_PAGE_SONGS ? queries.size() : readSongCount(id);
+        return new Item(ItemType.PLAYLIST, queries, Math.max(queries.size(), songs));
+    }
+
+    /**
+     * @return Number of songs of a playlist that can have more songs than its embed page lists.
+     *         Zero if the page does not tell it, as only the listed songs are played anyway.
+     */
+    private static int readSongCount(String id) {
+        try {
+            HttpURLConnection connection = MusicLinks.openConnection(
+                    "https://open.spotify.com/playlist/" + id, MOBILE_USER_AGENT);
+            Matcher count = PAGE_SONG_COUNT.matcher(Requester.parseStringAndDisconnect(connection));
+            if (count.find()) return Integer.parseInt(count.group(1));
+            Logger.printInfo(() -> "No song count on page of playlist: " + id);
+        } catch (Exception ex) {
+            Logger.printInfo(() -> "Could not read the song count of playlist: " + id, ex);
+        }
+        return 0;
     }
 
     private static String readTitle(String spotifyUrl) throws Exception {

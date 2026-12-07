@@ -74,6 +74,8 @@ final class MusicLinks {
     private static final int QUEUE_PART_SIZE = 25;
     /** Each part added to the queue is loaded before the next one is added, to keep their order. */
     private static final long MILLISECONDS_BETWEEN_QUEUE_PARTS = 2_000;
+    /** Each song added to the queue on its own is loaded before the next one is added. */
+    private static final long MILLISECONDS_BETWEEN_QUEUE_SONGS = 1_000;
     /** The songs after the first ones are added to the queue later, up to this many in all. */
     private static final int MAX_PLAYLIST_SONGS = 500;
     /** A request that fails, such as with a timeout, is tried again once after this delay. */
@@ -130,8 +132,13 @@ final class MusicLinks {
      * Type of a link, and what to search in YouTube Music to find it.
      *
      * @param queries One search, or one for each song of a playlist.
+     * @param songs   Songs of a playlist, more than the searches if the service lists only the first ones.
      */
-    record Item(ItemType type, List<String> queries) {
+    record Item(ItemType type, List<String> queries, int songs) {
+        Item(ItemType type, List<String> queries) {
+            this(type, queries, queries.size());
+        }
+
         static Item of(ItemType type, String title, @Nullable String artist) {
             return new Item(type, List.of(query(title, artist)));
         }
@@ -150,12 +157,14 @@ final class MusicLinks {
      * @param intent     Opens the song, album or artist, or plays the first songs of a playlist.
      * @param laterSongs Searches of the other songs of a playlist, which are added to the queue once
      *                   it is opened with {@link #addToQueueLater}.
-     * @param songsFound First songs of a playlist that were found and play first.
-     * @param songs      Songs of a playlist, the first ones and the later ones.
+     * @param nextSongs  IDs of first songs of a playlist that were found but are not in the queue yet,
+     *                   as YouTube did not create a temporary playlist. They play after the first song.
+     * @param songsFound First songs of a playlist that were found.
+     * @param songs      Songs of a playlist.
      */
-    record Target(Intent intent, List<String> laterSongs, int songsFound, int songs) {
+    record Target(Intent intent, List<String> laterSongs, List<String> nextSongs, int songsFound, int songs) {
         Target(Intent intent) {
-            this(intent, List.of(), 0, 0);
+            this(intent, List.of(), List.of(), 0, 0);
         }
     }
 
@@ -205,7 +214,7 @@ final class MusicLinks {
         if (item == null) return null;
 
         ItemType type = item.type();
-        if (type == ItemType.PLAYLIST) return findSongs(item.queries(), progress);
+        if (type == ItemType.PLAYLIST) return findSongs(item, progress);
 
         String query = item.queries().get(0);
         String id = search(query, type);
@@ -278,18 +287,26 @@ final class MusicLinks {
      *         with the other songs to add to the queue later. Null if none of the first songs is found.
      */
     @Nullable
-    private static Target findSongs(List<String> queries, PlaylistProgress progress) throws Exception {
+    private static Target findSongs(Item playlist, PlaylistProgress progress) throws Exception {
+        List<String> queries = playlist.queries();
         if (queries.isEmpty()) return null;
 
         List<String> songs = queries.subList(0, Math.min(queries.size(), MAX_PLAYLIST_SONGS));
         List<String> firstSongs = songs.subList(0, Math.min(songs.size(), QUEUE_PART_SIZE));
-        List<String> ids = searchAll(firstSongs, progress, songs.size());
+        List<String> ids = searchAll(firstSongs, progress, playlist.songs());
         if (ids.isEmpty()) return null;
 
-        // The YouTube Music link of the playlist is the same on its own host.
-        Uri queue = Uri.parse(createTemporaryPlaylist(ids)).buildUpon().authority("music.youtube.com").build();
-        return new Target(new Intent(Intent.ACTION_VIEW, queue),
-                songs.subList(firstSongs.size(), songs.size()), ids.size(), songs.size());
+        List<String> laterSongs = songs.subList(firstSongs.size(), songs.size());
+        String playlistId = createTemporaryPlaylist(ids);
+        if (playlistId == null) {
+            // The first song plays on its own, and the others are added after it.
+            return new Target(new Intent(Intent.ACTION_VIEW, Uri.parse(ItemType.TRACK.youTubeMusicUrl + ids.get(0))),
+                    laterSongs, ids.subList(1, ids.size()), ids.size(), playlist.songs());
+        }
+
+        Uri queue = Uri.parse(ItemType.TRACK.youTubeMusicUrl + ids.get(0)).buildUpon()
+                .appendQueryParameter("list", playlistId).build();
+        return new Target(new Intent(Intent.ACTION_VIEW, queue), laterSongs, List.of(), ids.size(), playlist.songs());
     }
 
     /**
@@ -298,8 +315,7 @@ final class MusicLinks {
      * right before the queue is opened.
      */
     static void addToQueueLater(Target target) {
-        List<String> songs = target.laterSongs();
-        if (songs.isEmpty()) return;
+        if (target.laterSongs().isEmpty() && target.nextSongs().isEmpty()) return;
 
         int queue = MusicLinksQueue.openQueue();
         Utils.showToastShort(str("morphe_music_open_music_links_playlist_loading"));
@@ -310,22 +326,55 @@ final class MusicLinks {
         try {
             List<String> songs = target.laterSongs();
             List<String> ids = searchAll(songs, (searched, searches, all) -> {}, songs.size());
-            for (int start = 0; start < ids.size(); start += QUEUE_PART_SIZE) {
-                if (start > 0) Thread.sleep(MILLISECONDS_BETWEEN_QUEUE_PARTS);
-                List<String> part = ids.subList(start, Math.min(ids.size(), start + QUEUE_PART_SIZE));
-                String location = createTemporaryPlaylist(part);
-                String playlistId = Uri.parse(location).getQueryParameter("list");
-                if (playlistId == null) {
-                    Logger.printInfo(() -> "No playlist in temporary playlist link: " + location);
-                    return;
-                }
-                if (!MusicLinksQueue.addPlaylist(playlistId, queue)) return;
-            }
+            boolean added = target.nextSongs().isEmpty()
+                    ? addAtEnd(ids, queue)
+                    : addNext(target.nextSongs(), ids, queue);
+            if (!added) return;
+
             Utils.showToastShort(str("morphe_music_open_music_links_playlist_loaded",
                     target.songsFound() + ids.size(), target.songs()));
         } catch (Exception ex) {
             Logger.printInfo(() -> "Could not add the other songs to the queue", ex);
         }
+    }
+
+    /**
+     * Adds the songs at the end of a queue of a temporary playlist, in temporary playlists of
+     * their own, or one by one if YouTube does not create them.
+     *
+     * @return False if the songs were not all added.
+     */
+    private static boolean addAtEnd(List<String> ids, int queue) throws Exception {
+        for (int start = 0; start < ids.size(); start += QUEUE_PART_SIZE) {
+            if (start > 0) Thread.sleep(MILLISECONDS_BETWEEN_QUEUE_PARTS);
+            List<String> part = ids.subList(start, Math.min(ids.size(), start + QUEUE_PART_SIZE));
+            String playlistId = createTemporaryPlaylist(part);
+            if (playlistId != null) {
+                if (!MusicLinksQueue.addPlaylist(playlistId, queue)) return false;
+                continue;
+            }
+            for (String id : part) {
+                if (!MusicLinksQueue.addVideo(id, false, queue)) return false;
+                Thread.sleep(MILLISECONDS_BETWEEN_QUEUE_SONGS);
+            }
+        }
+        return true;
+    }
+
+    /**
+     * Adds the songs one by one after the first song, which plays on its own with the songs that
+     * YouTube Music picks after it. Each song plays next, from the last one, so they play in order.
+     *
+     * @return False if the songs were not all added.
+     */
+    private static boolean addNext(List<String> firstIds, List<String> laterIds, int queue) throws Exception {
+        List<String> ids = new ArrayList<>(firstIds);
+        ids.addAll(laterIds);
+        for (int i = ids.size() - 1; i >= 0; i--) {
+            if (!MusicLinksQueue.addVideo(ids.get(i), true, queue)) return false;
+            Thread.sleep(MILLISECONDS_BETWEEN_QUEUE_SONGS);
+        }
+        return true;
     }
 
     /**
@@ -358,18 +407,24 @@ final class MusicLinks {
     }
 
     /**
-     * @return Link of the first video, in a temporary playlist of all the videos.
+     * @return ID of a temporary playlist of the videos, or null if YouTube does not create one,
+     *         such as for a connection it finds unusual (a VPN) that it redirects to a captcha page.
      */
+    @Nullable
     private static String createTemporaryPlaylist(List<String> ids) throws Exception {
         String url = TEMPORARY_PLAYLIST_URL + String.join(",", ids);
-        return retryOnce(() -> {
+        String location = retryOnce(() -> {
             HttpURLConnection connection = openConnection(url);
             connection.setInstanceFollowRedirects(false);
-            String location = connection.getHeaderField("Location");
+            String header = connection.getHeaderField("Location");
             connection.disconnect();
-            if (location == null) throw new IOException("No temporary playlist for: " + ids);
-            return location;
+            if (header == null) throw new IOException("No temporary playlist for: " + ids);
+            return header;
         });
+
+        String playlistId = Uri.parse(location).getQueryParameter("list");
+        if (playlistId == null) Logger.printInfo(() -> "No temporary playlist, redirected to: " + location);
+        return playlistId;
     }
 
     /**
