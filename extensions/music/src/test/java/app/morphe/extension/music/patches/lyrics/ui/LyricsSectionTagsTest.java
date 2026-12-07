@@ -16,6 +16,7 @@ import org.junit.Test;
 import java.util.List;
 
 import app.morphe.extension.music.patches.lyrics.LyricsTestEnv;
+import app.morphe.extension.music.patches.lyrics.model.Lyrics;
 import app.morphe.extension.music.patches.lyrics.model.LyricsLine;
 
 public class LyricsSectionTagsTest {
@@ -177,5 +178,48 @@ public class LyricsSectionTagsTest {
         assertFalse(LyricsSectionTags.isBgBeforeMain(lines, -1, 0));
         assertFalse(LyricsSectionTags.isBgBeforeMain(lines, 0, 1));
         assertFalse(LyricsSectionTags.isBgBeforeMain(lines, 1, 0));
+    }
+
+    // ── agent tag identity: reload in-place keeps agentTags only if these match ──
+
+    @Test
+    public void sameLineStructureTrueWhenAgentDataIdentical() {
+        LyricsLine line = new LyricsLine(0, 1000, "hello", List.of(), "v1", true, false, null);
+        Lyrics a = new Lyrics(List.of(line), "P", true, null, null, null, null,
+                null, null, null, null, null, java.util.Map.of("v1", "Addison Rae"));
+        Lyrics b = new Lyrics(List.of(line), "P", true, null, null, null, null,
+                null, null, null, null, null, java.util.Map.of("v1", "Addison Rae"));
+        assertTrue(LyricsPanelView.sameLineStructure(a, b, true));
+    }
+
+    @Test
+    public void sameLineStructureFalseWhenAgentNamesDiffer() {
+        LyricsLine line = new LyricsLine(0, 1000, "hello", List.of(), "v1", true, false, null);
+        Lyrics a = new Lyrics(List.of(line), "P", true, null, null, null, null,
+                null, null, null, null, null, java.util.Map.of("v1", "Addison Rae"));
+        Lyrics b = new Lyrics(List.of(line), "P", true, null, null, null, null,
+                null, null, null, null, null, java.util.Map.of("v1", "Someone Else"));
+        assertFalse(LyricsPanelView.sameLineStructure(a, b, true));
+    }
+
+    @Test
+    public void sameLineStructureFalseWhenAgentNamesDropped() {
+        LyricsLine line = new LyricsLine(0, 1000, "hello", List.of(), "v1", true, false, null);
+        Lyrics a = new Lyrics(List.of(line), "P", true, null, null, null, null,
+                null, null, null, null, null, java.util.Map.of("v1", "Addison Rae"));
+        Lyrics b = new Lyrics(List.of(line), "P", true, null, null, null, null,
+                null, null, null, null, null, null);
+        assertFalse(LyricsPanelView.sameLineStructure(a, b, true));
+    }
+
+    @Test
+    public void sameLineStructureFalseWhenAgentIdDiffers() {
+        LyricsLine x = new LyricsLine(0, 1000, "hello", List.of(), "v1", true, false, null);
+        LyricsLine y = new LyricsLine(0, 1000, "hello", List.of(), "v2", true, false, null);
+        Lyrics a = new Lyrics(List.of(x), "P", true, null, null, null, null,
+                null, null, null, null, null, java.util.Map.of("v1", "A", "v2", "B"));
+        Lyrics b = new Lyrics(List.of(y), "P", true, null, null, null, null,
+                null, null, null, null, null, java.util.Map.of("v1", "A", "v2", "B"));
+        assertFalse(LyricsPanelView.sameLineStructure(a, b, true));
     }
 }

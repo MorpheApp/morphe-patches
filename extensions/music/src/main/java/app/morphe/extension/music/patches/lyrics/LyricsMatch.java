@@ -32,6 +32,14 @@ public final class LyricsMatch {
         return !filtered.isEmpty();
     }
 
+    /** Whether a lyrics provider name refers to SpicyLyrics data, including "(via ...)" qualifiers. */
+    public static boolean isSpicyLyricsName(@Nullable String providerName) {
+        return providerName != null
+                && (providerName.startsWith("SpicyLyrics")
+                || providerName.startsWith("Spicy Lyrics")
+                || providerName.equals("RMM Revival (via SpicyLyrics)"));
+    }
+
     /**
      * The id the cache stores this under: the name shown to the user, minus any qualifier such
      * as "(via Lyrically)", so the cache keeps one entry per provider.

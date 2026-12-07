@@ -217,13 +217,15 @@ public final class LyricsTranslator {
         if (!deepl && !ProcessingProviders.isAi(provider)) {
             return null;
         }
+        final LyricsAiEndpointConfig.Endpoint endpoint = LyricsAiEndpointConfig.effective(
+                LyricsAiEndpointConfig.Feature.TRANSLATION);
 
         List<String> aiCached = LyricsCache.getTranslationAI(
                 track, source, language, lines, provider);
         if (hasTranslation(aiCached, lines)) {
             // The cache key includes the model that produced it; DeepL has no model.
             return new ProviderTranslation(sanitizeTranslation(aiCached), false, true,
-                    deepl ? "DeepL" : Settings.LYRICS_AI_MODEL.get());
+                    deepl ? "DeepL" : endpoint.model());
         }
         if (isSameAsSource(aiCached, lines)) {
             return UNCHANGED;
@@ -231,7 +233,7 @@ public final class LyricsTranslator {
 
         ProcessingProviders.Result ai = deepl
                 ? deepLTranslate(lines, language)
-                : ProcessingProviders.mapLines(provider, OpenAIClient.renderPrompt(
+                : ProcessingProviders.mapLines(provider, endpoint, OpenAIClient.renderPrompt(
                 Settings.LYRICS_AI_TRANSLATION_PROMPT.get(), "translation",
                 language, track.title(), track.artist(), lines), lines);
         if (ai == null) {

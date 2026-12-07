@@ -229,6 +229,44 @@ public final class OpenAIClient {
                 Settings.LYRICS_AI_EXTRA_BODY.get(), reasoningEffort()) == null;
     }
 
+    /** Validates the endpoint's own headers, body and effort. */
+    public static boolean validateConfig(LyricsAiEndpointConfig.Endpoint config) {
+        return validationError(config) == null;
+    }
+
+    /** Validate and detect protocol; no UI protocol selector required. */
+    public static AiProtocolDetector.ValidationResult validateAndDetect(LyricsAiEndpointConfig.Endpoint config) {
+        return AiProtocolDetector.validateAndDetect(config);
+    }
+
+    /** Null when the endpoint answers, otherwise why it did not. Native protocols dispatch here. */
+    @Nullable
+    public static String validationError(LyricsAiEndpointConfig.Endpoint config) {
+        final String baseUrl = config.baseUrl();
+        final String apiToken = config.apiToken();
+        final String model = config.model();
+        if (baseUrl == null || baseUrl.trim().isEmpty()
+                || model == null || model.trim().isEmpty()) {
+            return str("morphe_music_lyrics_ai_config_status_invalid");
+        }
+        final AiProtocol protocol = config.protocol() == null
+                ? AiProtocol.OPENAI_COMPATIBLE : config.protocol();
+        if (protocol == AiProtocol.GEMINI) {
+            return GeminiNativeClient.validationError(baseUrl, apiToken, model, config.reasoningEffort());
+        }
+        if (protocol == AiProtocol.ANTHROPIC) {
+            return AnthropicNativeClient.validationError(baseUrl, apiToken, model, config.reasoningEffort());
+        }
+        return validationError(baseUrl, apiToken, model, config.extraHeaders(), config.extraBody(),
+                effortOf(config));
+    }
+
+    /** The endpoint effort as a request field, never null. */
+    private static String effortOf(LyricsAiEndpointConfig.Endpoint config) {
+        final String effort = config.reasoningEffort();
+        return effort == null ? "" : effort.trim();
+    }
+
     /**
      * @param extraHeaders The headers to send, which may not be saved yet.
      * @param extraBody    The body keys to send, which may not be saved yet.
@@ -249,6 +287,14 @@ public final class OpenAIClient {
         final ChatResult result = sendChatWithEffortFallback(baseUrl, apiToken, model, "hi",
                 extraHeaders, extraBody, effort.trim(), READ_TIMEOUT_MS);
         if (result.ok()) {
+            // HTTP 200 alone is not protocol proof; require OpenAI-compatible content.
+            try {
+                if (parseContentFromChoices(result.body()) == null) {
+                    return "HTTP 200 but no OpenAI-compatible content";
+                }
+            } catch (JSONException e) {
+                return "HTTP 200 but the response is not OpenAI-compatible";
+            }
             return null;
         }
         Logger.printDebug(() -> "AI endpoint validation failed with " + result.code()
@@ -270,7 +316,13 @@ public final class OpenAIClient {
     }
 
     public static String[] fetchReasoningEfforts(String baseUrl, String apiToken, String model) {
-        final String models = listModels(baseUrl, apiToken);
+        return fetchReasoningEfforts(baseUrl, apiToken, model,
+                Settings.LYRICS_AI_EXTRA_HEADERS.get());
+    }
+
+    private static String[] fetchReasoningEfforts(String baseUrl, String apiToken, String model,
+                                                  @Nullable String extraHeaders) {
+        final String models = listModels(baseUrl, apiToken, extraHeaders);
         if (models == null) {
             return new String[0];
         }
@@ -282,10 +334,28 @@ public final class OpenAIClient {
         }
     }
 
+    public static String[] fetchReasoningEfforts(LyricsAiEndpointConfig.Endpoint config) {
+        final AiProtocol protocol = config.protocol() == null
+                ? AiProtocol.OPENAI_COMPATIBLE : config.protocol();
+        if (protocol == AiProtocol.GEMINI) {
+            return GeminiNativeClient.reasoningEfforts(config.model());
+        }
+        if (protocol == AiProtocol.ANTHROPIC) {
+            return AnthropicNativeClient.REASONING_EFFORTS.clone();
+        }
+        return fetchReasoningEfforts(config.baseUrl(), config.apiToken(), config.model(),
+                config.extraHeaders());
+    }
+
     /** The ids of the models the endpoint lists, empty when it lists none. */
     public static List<String> fetchModels(String baseUrl, @Nullable String apiToken) {
+        return fetchModels(baseUrl, apiToken, Settings.LYRICS_AI_EXTRA_HEADERS.get());
+    }
+
+    private static List<String> fetchModels(String baseUrl, @Nullable String apiToken,
+                                            @Nullable String extraHeaders) {
         List<String> ids = new ArrayList<>();
-        final String models = listModels(baseUrl, apiToken);
+        final String models = listModels(baseUrl, apiToken, extraHeaders);
         if (models == null) {
             return ids;
         }
@@ -305,9 +375,23 @@ public final class OpenAIClient {
         return ids;
     }
 
+    /** Endpoint-aware model list; native protocols use their own listing. */
+    public static List<String> fetchModels(LyricsAiEndpointConfig.Endpoint config) {
+        final AiProtocol protocol = config.protocol() == null
+                ? AiProtocol.OPENAI_COMPATIBLE : config.protocol();
+        if (protocol == AiProtocol.GEMINI) {
+            return GeminiNativeClient.fetchModels(config.baseUrl(), config.apiToken());
+        }
+        if (protocol == AiProtocol.ANTHROPIC) {
+            return AnthropicNativeClient.fetchModels(config.baseUrl(), config.apiToken());
+        }
+        return fetchModels(config.baseUrl(), config.apiToken(), config.extraHeaders());
+    }
+
     /** The raw response of the endpoint's model list, or null if it has none. */
     @Nullable
-    private static String listModels(String baseUrl, @Nullable String apiToken) {
+    private static String listModels(String baseUrl, @Nullable String apiToken,
+                                     @Nullable String extraHeaders) {
         final String url = modelsUrl(chatUrl(baseUrl));
         if (url == null) {
             return null;
@@ -321,7 +405,7 @@ public final class OpenAIClient {
                 if (apiToken != null && !apiToken.isEmpty()) {
                     conn.setRequestProperty("Authorization", "Bearer " + apiToken);
                 }
-                applyExtraHeaders(conn, Settings.LYRICS_AI_EXTRA_HEADERS.get());
+                applyExtraHeaders(conn, extraHeaders);
                 if (conn.getResponseCode() != 200) {
                     return null;
                 }
@@ -508,6 +592,7 @@ public final class OpenAIClient {
      * send, so an endpoint that wants its own key instead of a bearer token can drop ours.
      */
     private static void applyExtraHeaders(HttpURLConnection conn, String extra) {
+        if (extra == null) return;
         final String trimmed = extra.trim();
         if (trimmed.isEmpty()) return;
 
@@ -580,11 +665,21 @@ public final class OpenAIClient {
     @Nullable
     static String request(String baseUrl, String apiToken, String model,
                           String userPrompt) {
-        LAST_ERROR.remove();
         final String effort = reasoningEffort();
-        final ChatResult result = sendChatWithEffortFallback(baseUrl, apiToken, model, userPrompt,
+        return request(baseUrl, apiToken, model,
                 Settings.LYRICS_AI_EXTRA_HEADERS.get(), Settings.LYRICS_AI_EXTRA_BODY.get(),
-                effort, readTimeoutForEffort(effort));
+                effort, userPrompt);
+    }
+
+    /** Sends a prompt with an explicit effort, headers and body. */
+    @Nullable
+    static String request(String baseUrl, String apiToken, String model,
+                          String extraHeaders, String extraBody, String effort,
+                          String userPrompt) {
+        LAST_ERROR.remove();
+        final String trimmedEffort = effort == null ? "" : effort.trim();
+        final ChatResult result = sendChatWithEffortFallback(baseUrl, apiToken, model, userPrompt,
+                extraHeaders, extraBody, trimmedEffort, readTimeoutForEffort(trimmedEffort));
         if (!result.ok()) {
             Logger.printDebug(() -> "OpenAI request failed with " + result.code()
                     + ": " + result.body(), result.exception());
@@ -597,6 +692,23 @@ public final class OpenAIClient {
             Logger.printDebug(() -> "OpenAI response parse failed", e);
             return null;
         }
+    }
+
+    /** Endpoint-aware request that dispatches native Gemini/Claude and OpenAI-compatible. */
+    @Nullable
+    static String request(LyricsAiEndpointConfig.Endpoint config, String userPrompt) {
+        final AiProtocol protocol = config.protocol() == null
+                ? AiProtocol.OPENAI_COMPATIBLE : config.protocol();
+        if (protocol == AiProtocol.GEMINI) {
+            return GeminiNativeClient.request(config.baseUrl(), config.apiToken(),
+                    config.model(), config.reasoningEffort(), userPrompt);
+        }
+        if (protocol == AiProtocol.ANTHROPIC) {
+            return AnthropicNativeClient.request(config.baseUrl(), config.apiToken(),
+                    config.model(), config.reasoningEffort(), userPrompt);
+        }
+        return request(config.baseUrl(), config.apiToken(), config.model(),
+                config.extraHeaders(), config.extraBody(), effortOf(config), userPrompt);
     }
 
     /**
@@ -751,9 +863,12 @@ public final class OpenAIClient {
             return null;
         }
 
-        JSONObject message = choices.getJSONObject(0).optJSONObject("message");
+        JSONObject choice = choices.getJSONObject(0);
+        JSONObject message = choice.optJSONObject("message");
         if (message == null) {
-            return null;
+            // Legacy OpenAI /v1/completions returns choices[0].text instead of a message object.
+            String legacyText = choice.optString("text", "");
+            return legacyText.isEmpty() ? null : legacyText;
         }
 
         String content = message.optString("content", "");
@@ -1018,9 +1133,20 @@ public final class OpenAIClient {
     }
 
     @Nullable
+    public static String complete(LyricsAiEndpointConfig.Endpoint config, String userPrompt) {
+        return request(config, userPrompt);
+    }
+
+    @Nullable
     public static List<String> extractKeywords(String baseUrl, String apiToken, String model,
                                                String prompt, int maxItems) {
         return parseKeywordList(request(baseUrl, apiToken, model, prompt), maxItems);
+    }
+
+    @Nullable
+    public static List<String> extractKeywords(LyricsAiEndpointConfig.Endpoint config,
+                                               String prompt, int maxItems) {
+        return parseKeywordList(request(config, prompt), maxItems);
     }
 
     @Nullable
@@ -1032,12 +1158,27 @@ public final class OpenAIClient {
     }
 
     @Nullable
+    public static List<WeightedWord> extractWeightedKeywords(LyricsAiEndpointConfig.Endpoint config,
+                                                             String prompt, int maxItems) {
+        return WordCloudBuilder.parseWeightedKeywords(request(config, prompt), maxItems);
+    }
+
+    @Nullable
     public static List<String> mapLines(String baseUrl, String apiToken, String model,
                                         String prompt, List<String> sourceLines) {
         if (!fitsOneRequest(sourceLines)) {
             return null;
         }
         return mapResponse(request(baseUrl, apiToken, model, prompt), sourceLines);
+    }
+
+    @Nullable
+    public static List<String> mapLines(LyricsAiEndpointConfig.Endpoint config, String prompt,
+                                        List<String> sourceLines) {
+        if (!fitsOneRequest(sourceLines)) {
+            return null;
+        }
+        return mapResponse(request(config, prompt), sourceLines);
     }
 
     static boolean fitsOneRequest(List<String> sourceLines) {

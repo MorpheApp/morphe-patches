@@ -47,6 +47,8 @@ class LicensesDialog extends AboutWebViewDialog {
             new License("LiteRT-LM", LicenseContent.APACHE_2),
             new License("Morphe", List.of(LicenseContent.MORPHE_NOTICE, LicenseContent.GPL_3)),
             new License("pinyin-pro-data", LicenseContent.PINYIN_PRO_DATA),
+            new License("PyThaiNLP", List.of(LicenseContent.PYTHAINLP_NOTICE, LicenseContent.APACHE_2,
+                    LicenseContent.CC0_1_0)),
             new License("Stopwords ISO", LicenseContent.STOPWORDS_ISO),
             new License("ParaNames and Wikidata Gazetteer", List.of(
                     LicenseContent.PARANAMES, LicenseContent.WIKIDATA_GAZETTEER)),
@@ -1000,9 +1002,11 @@ class LicensesDialog extends AboutWebViewDialog {
                 CLDR transliteration rules
                 https://www.unicode.org/cldr/
                 
-                The rules stored by the lyrics patch are the literal letter-to-letter rules of
-                CLDR transform files, with the combining marks of the standard dropped and a few
-                readings a lyric wants replacing the standard's where they differ.
+                The lyrics patch stores both the raw CLDR transform rules (read by its own
+                contextual engine) and a literal letter-to-letter table as a fallback. Combining
+                marks of the standard are dropped and a few readings a lyric wants replace the
+                standard's where they differ. BGN/PCGN variants are included as an alternative
+                reading style.
                 """);
 
         static final LicenseContent JIEBA = new LicenseContent("MIT License", """
@@ -1151,6 +1155,22 @@ class LicensesDialog extends AboutWebViewDialog {
                 What the lyrics patch stores is the primary names, their English aliases and
                 the alternative names in the TSV, lower-cased, split into tokens and phrases,
                 and capped in size.
+                """);
+
+        static final LicenseContent CC0_1_0 = new LicenseContent("CC0 1.0", """
+                This work is dedicated to the public domain under CC0 1.0:
+                https://creativecommons.org/publicdomain/zero/1.0/
+                """);
+
+        static final LicenseContent PYTHAINLP_NOTICE = new LicenseContent("NOTICE", """
+                PyThaiNLP
+                https://github.com/PyThaiNLP/pythainlp
+
+                Thai tokenizer (Thai Character Cluster) and Royal Thai General System of
+                Transcription (RTGS) logic ported from PyThaiNLP (Apache-2.0). The dictionary
+                syllable splitter mirrors PyThaiNLP's syllable_tokenize(dict) (Apache-2.0).
+                The Thai word list words_th.txt and syllable list syllables_th.txt are
+                CC0-1.0; PyThaiNLP itself is Apache-2.0.
                 """);
 
         static final LicenseContent RIME_CANTONESE = new LicenseContent("Creative Commons Attribution 4.0", """

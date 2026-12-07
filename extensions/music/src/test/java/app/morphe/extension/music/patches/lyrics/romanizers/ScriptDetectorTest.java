@@ -89,6 +89,14 @@ public class ScriptDetectorTest {
     }
 
     @Test
+    public void detectIndicScripts() {
+        assertEquals(ScriptDetector.Script.INDIC, ScriptDetector.detect("हिन्दी"));
+        assertEquals(ScriptDetector.Script.INDIC, ScriptDetector.detect("বাংলা"));
+        assertEquals(ScriptDetector.Script.INDIC, ScriptDetector.detect("தமிழ்"));
+        assertEquals(ScriptDetector.Script.INDIC, ScriptDetector.detect("తెలుగు"));
+    }
+
+    @Test
     public void detectKoreanWithHan() {
         // Hangul majority wins even with some Han
         assertEquals(ScriptDetector.Script.KOREAN, ScriptDetector.detect("사랑해 사랑"));

@@ -24,6 +24,7 @@ import java.util.regex.Pattern;
 import app.morphe.extension.music.patches.lyrics.LyricsPresentation;
 import app.morphe.extension.music.patches.lyrics.SkipSegments;
 import app.morphe.extension.music.patches.lyrics.model.CreditInfo;
+import app.morphe.extension.music.patches.lyrics.model.CreditLink;
 import app.morphe.extension.music.patches.lyrics.model.Lyrics;
 import app.morphe.extension.music.patches.lyrics.model.LyricsLine;
 import app.morphe.extension.music.patches.lyrics.model.LyricsMerge;
@@ -163,6 +164,7 @@ public final class TTMLGenerator {
         String copyright = null;
         if (lyrics.credits() != null) {
             for (String credit : lyrics.credits()) {
+                credit = CreditLink.strip(credit);
                 if (copyright == null && isCopyright(credit)) {
                     copyright = COPYRIGHT_LABEL.matcher(credit).replaceFirst("").trim();
                 } else if (hasText(credit)) {

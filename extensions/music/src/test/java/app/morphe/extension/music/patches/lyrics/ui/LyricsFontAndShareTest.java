@@ -39,7 +39,7 @@ public class LyricsFontAndShareTest {
     @Before
     public void bootstrap() {
         app.morphe.extension.music.patches.lyrics.LyricsTestEnv.bootstrap();
-        LyricsShareCardRenderer.setStringResolverForTests(key -> key);
+        LyricsShareCardRenderer.setStringResolverForTests((key, locale) -> key);
     }
 
     @After

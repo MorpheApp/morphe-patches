@@ -40,13 +40,13 @@ public class UnisonProviderStaticTest {
 
     @Test
     public void sourceUrlBuildsUrl() {
-        assertEquals("https://unison.boidu.dev/song/abc123?variantId=42",
+        assertEquals("https://unison.betterlyrics.org/song/abc123?variantId=42",
                 UnisonProvider.sourceUrl("abc123", 42));
     }
 
     @Test
     public void sourceUrlWithoutId() {
-        assertEquals("https://unison.boidu.dev/song/abc123",
+        assertEquals("https://unison.betterlyrics.org/song/abc123",
                 UnisonProvider.sourceUrl("abc123", 0));
     }
 
