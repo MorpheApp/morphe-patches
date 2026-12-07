@@ -72,14 +72,16 @@ val hideStatusBarPatch = patch(
                     "$EXTENSION_CLASS->useEdgeToEdgeTopBar(Z)Z"
                 )
             }
-        }
 
-        // The status bar color that follows the scrolling top bar needs the edge to edge top bar.
-        StatusBarScrollColorFeatureFlagFingerprint.matchAllOrNull()?.forEach {
-            it.method.insertLiteralOverride(
-                it.instructionMatches.first().index,
-                "$EXTENSION_CLASS->useStatusBarScrollColor(Z)Z"
-            )
+            // The status bar color that follows the scrolling top bar needs the edge to edge top bar.
+            // The same flag makes the top bar transparent, which the gradient at the top of the 'You' tab
+            // goes on below, so it is left on where the edge to edge top bar can't be turned off.
+            StatusBarScrollColorFeatureFlagFingerprint.matchAllOrNull()?.forEach {
+                it.method.insertLiteralOverride(
+                    it.instructionMatches.first().index,
+                    "$EXTENSION_CLASS->useStatusBarScrollColor(Z)Z"
+                )
+            }
         }
 
         setExtensionIsPatchIncluded(EXTENSION_CLASS)
