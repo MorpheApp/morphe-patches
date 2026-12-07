@@ -10,34 +10,73 @@ package app.morphe.patches.music.interaction.jam
 import app.morphe.patcher.Fingerprint
 import app.morphe.patcher.InstructionLocation.MatchAfterImmediately
 import app.morphe.patcher.InstructionLocation.MatchAfterWithin
+import app.morphe.patcher.InstructionLocation.MatchBeforeImmediately
+import app.morphe.patcher.InstructionLocation.MatchBeforeWithin
+import app.morphe.patcher.Match
 import app.morphe.patcher.checkCast
-import app.morphe.patcher.extensions.InstructionExtensions.getInstruction
 import app.morphe.patcher.fieldAccess
 import app.morphe.patcher.literal
 import app.morphe.patcher.methodCall
 import app.morphe.patcher.opcode
-import app.morphe.patcher.patch.classDefByOrNull
 import app.morphe.patcher.resource.ResourceType
 import app.morphe.patcher.resourceLiteral
 import app.morphe.patcher.string
-import app.morphe.patcher.util.getReference
-import app.morphe.util.findInstructionIndicesReversed
-import app.morphe.util.indexOfFirstInstruction
 import com.android.tools.smali.dexlib2.AccessFlags
 import com.android.tools.smali.dexlib2.Opcode
-import com.android.tools.smali.dexlib2.iface.ClassDef
-import com.android.tools.smali.dexlib2.iface.Method
-import com.android.tools.smali.dexlib2.iface.reference.FieldReference
+import com.android.tools.smali.dexlib2.iface.instruction.ReferenceInstruction
 import com.android.tools.smali.dexlib2.iface.reference.MethodReference
 import com.android.tools.smali.dexlib2.iface.reference.TypeReference
+import com.android.tools.smali.dexlib2.immutable.reference.ImmutableMethodReference
 
 private const val OBJECT = "Ljava/lang/Object;"
+private const val STRING = "Ljava/lang/String;"
+private const val LIST = "Ljava/util/List;"
+private const val MAP = "Ljava/util/Map;"
 private const val OPTIONAL = "Lj$/util/Optional;"
 private const val VIEW = "Landroid/view/View;"
+private const val EXECUTOR = "Ljava/util/concurrent/Executor;"
+private const val LISTENABLE_FUTURE = "Lcom/google/common/util/concurrent/ListenableFuture;"
+private val INVOKE_INTERFACE = listOf(Opcode.INVOKE_INTERFACE, Opcode.INVOKE_INTERFACE_RANGE)
+
+// Native types that later fingerprints are declared relative to. Each is read from an earlier
+// fingerprint when a dependent fingerprint is first matched.
+
+private fun commandType() = QueueEnqueueFingerprint.originalMethod.parameterTypes.single().toString()
+
+private fun laneType() = QueueLaneFingerprint.originalMethod.returnType
+
+private fun displayType() = QueueDisplayFingerprint.originalClassDef.type
+
+private fun queueStateField() = QueueCurrentIndexFingerprint.instructionMatches[0].fieldReference
+
+private fun queueModeType() = QueueModeFingerprint.originalMethod.returnType
+
+private fun callbackType() =
+    QueueEnqueueFingerprint.instructionMatches[2].methodReference.definingClass
+
+internal fun queueItemType() =
+    QueueRemovalFingerprint.originalMethod.parameterTypes.single().toString()
+
+internal fun queueMetadataType() =
+    NowPlayingMetadataBindingFingerprint.instructionMatches[0].castType()
+
+private fun currentItemAccessor() =
+    CurrentPlaybackItemSourceFingerprint.instructionMatches[0].methodReference
+
+private fun menuDispatch() = NowPlayingMenuEntryFingerprint.instructionMatches[4].methodReference
+
+private fun clockModelType() =
+    ClockModelSetterFingerprint.originalMethod.parameterTypes.single().toString()
+
+private fun playbackIconStateType() =
+    PlaybackIconModelConstructorFingerprint.originalMethod.parameterTypes[0].toString()
+
+internal fun Match.InstructionMatch.castType() =
+    (getInstruction<ReferenceInstruction>().reference as TypeReference).type
 
 /**
- * The queue operation emits stable diagnostic strings from YouTube Music's queue manager. Every
- * other queue member is derived from this semantic entry point in [JamQueueAbi].
+ * The queue operation emits stable diagnostic strings from YouTube Music's queue manager.
+ * It sends the command through the menu dispatcher field, then registers the queue callback.
  */
 internal object QueueEnqueueFingerprint : Fingerprint(
     returnType = "V",
@@ -46,7 +85,406 @@ internal object QueueEnqueueFingerprint : Fingerprint(
         "com/google/android/apps/youtube/music/player/queue/MusicPlaybackQueueOperationsManager",
         "enqueue",
         "enqueue item, QueueTarget: %s, position: %s"
+    ),
+    filters = listOf(
+        methodCall(parameters = listOf("L", EXECUTOR), returnType = LISTENABLE_FUTURE),
+        fieldAccess(
+            definingClass = "this",
+            opcode = Opcode.IGET_OBJECT,
+            location = MatchBeforeWithin(4)
+        ),
+        methodCall(name = "<init>", location = MatchAfterWithin(8)),
     )
+)
+
+/** The queue callback logs its success with the received items. */
+internal object QueueCallbackSuccessFingerprint : Fingerprint(
+    definingClass = { callbackType() },
+    returnType = "V",
+    parameters = listOf(OBJECT),
+    strings = listOf("MusicQueueCallback onSuccess, numItems: %d, insertIndex: %d"),
+    filters = listOf(
+        checkCast("L"),
+        fieldAccess(type = LIST, opcode = Opcode.IGET_OBJECT),
+    )
+)
+
+internal object QueueCallbackFailureFingerprint : Fingerprint(
+    definingClass = { callbackType() },
+    returnType = "V",
+    parameters = listOf("Ljava/lang/Throwable;"),
+    strings = listOf("MusicQueueCallback onFailure")
+)
+
+/** The operations manager constructors. */
+internal object QueueManagerConstructorFingerprint : Fingerprint(
+    classFingerprint = QueueEnqueueFingerprint,
+    name = "<init>"
+)
+
+/** The playback queue store reports invalid queue replacements. */
+internal object QueueStorageFingerprint : Fingerprint(
+    strings = listOf("Trying to call replaceQueueContents with an empty queue.")
+)
+
+internal object QueueSnapshotFingerprint : Fingerprint(
+    classFingerprint = QueueStorageFingerprint,
+    parameters = listOf("I"),
+    returnType = LIST
+)
+
+/** The observable lane is the only non-List object the store returns by lane index. */
+internal object QueueLaneFingerprint : Fingerprint(
+    classFingerprint = QueueStorageFingerprint,
+    parameters = listOf("I"),
+    returnType = "L",
+    custom = { method, _ -> method.returnType != LIST }
+)
+
+/** The current index is read from the queue state held by the store. */
+internal object QueueCurrentIndexFingerprint : Fingerprint(
+    classFingerprint = QueueStorageFingerprint,
+    parameters = emptyList(),
+    returnType = "I",
+    filters = listOf(
+        fieldAccess(definingClass = "this", opcode = Opcode.IGET_OBJECT),
+        methodCall(
+            parameters = emptyList(),
+            returnType = "I",
+            opcodes = INVOKE_INTERFACE,
+            location = MatchAfterImmediately()
+        )
+    )
+)
+
+/** The queue mode is read from the same queue state as the current index. */
+internal object QueueModeFingerprint : Fingerprint(
+    classFingerprint = QueueStorageFingerprint,
+    parameters = emptyList(),
+    returnType = "L",
+    filters = listOf(
+        fieldAccess(reference = { queueStateField() }, opcode = Opcode.IGET_OBJECT),
+        methodCall(
+            definingClass = { queueStateField().type },
+            parameters = emptyList(),
+            returnType = "L",
+            location = MatchAfterImmediately()
+        )
+    )
+)
+
+internal object QueueLaneMoveFingerprint : Fingerprint(
+    definingClass = { laneType() },
+    returnType = "V",
+    parameters = listOf("I", "I")
+)
+
+/** Enum initialization binds the stable LOCAL name to its native singleton. */
+internal object LocalQueueModeFingerprint : Fingerprint(
+    definingClass = { queueModeType() },
+    name = "<clinit>",
+    filters = listOf(
+        string("LOCAL"),
+        methodCall("Ljava/lang/Enum;-><init>(Ljava/lang/String;I)V"),
+        fieldAccess(
+            definingClass = { queueModeType() },
+            type = { queueModeType() },
+            opcode = Opcode.SPUT_OBJECT
+        )
+    )
+)
+
+/** The displayed queue list reports removals of unknown items. */
+internal object QueueDisplayFingerprint : Fingerprint(
+    strings = listOf("Index to be removed is missing. Position: %d")
+)
+
+/** The manager creates one displayed list per lane, 0 for the queue and 1 for autoplay. */
+private fun queueDisplayLaneFilters(lane: Int) = listOf(
+    literal(lane),
+    methodCall(
+        parameters = listOf("I"),
+        returnType = { displayType() },
+        location = MatchAfterWithin(2)
+    ),
+    opcode(Opcode.MOVE_RESULT_OBJECT, location = MatchAfterImmediately()),
+    fieldAccess(
+        definingClass = "this",
+        type = { displayType() },
+        opcode = Opcode.IPUT_OBJECT,
+        location = MatchAfterImmediately()
+    ),
+)
+
+internal object QueueDisplayLaneFingerprint : Fingerprint(
+    classFingerprint = QueueEnqueueFingerprint,
+    name = "<init>",
+    filters = queueDisplayLaneFilters(0)
+)
+
+internal object AutoplayDisplayLaneFingerprint : Fingerprint(
+    classFingerprint = QueueEnqueueFingerprint,
+    name = "<init>",
+    filters = queueDisplayLaneFilters(1)
+)
+
+/** Refresh reconciles a sub-list through indexed List insertion and removal. */
+internal object DisplayedQueueRefreshFingerprint : Fingerprint(
+    classFingerprint = QueueDisplayFingerprint,
+    parameters = emptyList(),
+    returnType = "V",
+    filters = listOf(
+        methodCall(name = "subList", parameters = listOf("I", "I"), returnType = LIST),
+        methodCall("Ljava/util/List;->add(ILjava/lang/Object;)V"),
+        methodCall("Ljava/util/List;->remove(I)Ljava/lang/Object;"),
+    )
+)
+
+internal object DisplayedQueueCurrentFingerprint : Fingerprint(
+    classFingerprint = QueueDisplayFingerprint,
+    parameters = emptyList(),
+    returnType = "I",
+    filters = listOf(
+        methodCall(reference = { QueueCurrentIndexFingerprint.originalMethod })
+    )
+)
+
+/**
+ * Committing a drag moves the lane, notifies the native queue of the new neighbor,
+ * then clears the pending move.
+ */
+internal object DisplayedQueueMoveFingerprint : Fingerprint(
+    classFingerprint = QueueDisplayFingerprint,
+    parameters = listOf("I", "I"),
+    returnType = "V",
+    filters = listOf(
+        methodCall(reference = { QueueLaneMoveFingerprint.originalMethod }),
+        methodCall(parameters = listOf("L", "L"), returnType = "V"),
+        fieldAccess(definingClass = "this", opcode = Opcode.IPUT_OBJECT),
+    )
+)
+
+/** The displayed list implements listener registration with a listener set. */
+private fun listenerSetCall(operation: String) = methodCall(
+    definingClass = "Ljava/util/Set;",
+    name = operation,
+    parameters = listOf(OBJECT),
+    returnType = "Z",
+)
+
+internal object DisplayedQueueAttachListenerFingerprint : Fingerprint(
+    classFingerprint = QueueDisplayFingerprint,
+    parameters = listOf("L"),
+    returnType = "V",
+    filters = listOf(listenerSetCall("add"))
+)
+
+internal object DisplayedQueueDetachListenerFingerprint : Fingerprint(
+    classFingerprint = QueueDisplayFingerprint,
+    parameters = listOf("L"),
+    returnType = "V",
+    filters = listOf(listenerSetCall("remove"))
+)
+
+/** The lane contract declares the listener operations the displayed list implements. */
+internal object QueueLaneAttachListenerFingerprint : Fingerprint(
+    definingClass = { laneType() },
+    returnType = { "V" },
+    parameters = {
+        DisplayedQueueAttachListenerFingerprint.originalMethod.parameterTypes
+    },
+    custom = { method, _ ->
+        method.name == DisplayedQueueAttachListenerFingerprint.originalMethod.name
+    }
+)
+
+internal object QueueLaneDetachListenerFingerprint : Fingerprint(
+    definingClass = { laneType() },
+    returnType = { "V" },
+    parameters = {
+        DisplayedQueueDetachListenerFingerprint.originalMethod.parameterTypes
+    },
+    custom = { method, _ ->
+        method.name == DisplayedQueueDetachListenerFingerprint.originalMethod.name
+    }
+)
+
+/**
+ * Removal checks the main displayed list, notifies the native queue through its mutation
+ * provider, and then updates the autoplay displayed list.
+ */
+internal object QueueRemovalFingerprint : Fingerprint(
+    classFingerprint = QueueEnqueueFingerprint,
+    parameters = listOf("L"),
+    returnType = "V",
+    filters = listOf(
+        fieldAccess(
+            reference = { QueueDisplayLaneFingerprint.instructionMatches[3].fieldReference },
+            opcode = Opcode.IGET_OBJECT
+        ),
+        fieldAccess(
+            definingClass = "this",
+            opcode = Opcode.IGET_OBJECT,
+            location = MatchAfterWithin(5)
+        ),
+        methodCall(
+            parameters = emptyList(),
+            returnType = OBJECT,
+            location = MatchAfterImmediately()
+        ),
+        checkCast("L", location = MatchAfterWithin(2)),
+        methodCall(
+            parameters = listOf("L", "Z"),
+            returnType = "V",
+            location = MatchAfterWithin(4)
+        ),
+        fieldAccess(
+            reference = { AutoplayDisplayLaneFingerprint.instructionMatches[3].fieldReference },
+            opcode = Opcode.IGET_OBJECT
+        ),
+    )
+)
+
+/** The persistent ID is declared by the item contract that also exposes the queue command. */
+internal object QueuePersistentIdFingerprint : Fingerprint(
+    parameters = emptyList(),
+    returnType = "J",
+    custom = { _, owner ->
+        AccessFlags.INTERFACE.isSet(owner.accessFlags) &&
+                owner.methods.any { method ->
+                    method.parameterTypes.isEmpty() && method.returnType == commandType()
+                } &&
+                owner.type in interfaceClosure(queueItemType())
+    },
+)
+
+/** The video ID is declared by the item contract that has no other string accessor. */
+internal object QueueVideoIdFingerprint : Fingerprint(
+    parameters = emptyList(),
+    returnType = STRING,
+    custom = { _, owner ->
+        AccessFlags.INTERFACE.isSet(owner.accessFlags) &&
+                owner.methods.count { method ->
+                    method.parameterTypes.isEmpty() && method.returnType == STRING
+                } == 1 &&
+                owner.type in interfaceClosure(queueItemType())
+    },
+)
+
+/** Finds the current-item comparator from the resolved queue item identity contract. */
+internal object QueueItemSelectionFingerprint : Fingerprint(
+    returnType = "Z",
+    parameters = { listOf(queueItemType(), "Z") },
+    filters = listOf(
+        fieldAccess(
+            definingClass = "this",
+            type = { queueItemType() },
+            opcode = Opcode.IGET_OBJECT
+        ),
+        methodCall(
+            reference = {
+                QueuePersistentIdFingerprint.originalMethod.let {
+                    ImmutableMethodReference(
+                        queueItemType(),
+                        it.name,
+                        it.parameterTypes,
+                        it.returnType,
+                    )
+                }
+            }
+        )
+    )
+)
+
+/** Constructors of the queue items, which directly implement the item and metadata contracts. */
+internal object QueueItemImplementationFingerprint : Fingerprint(
+    name = "<init>",
+    interfaces = { listOf(queueItemType(), queueMetadataType()) },
+)
+
+/** A native item combines its persistent ID, message, and manager-owned factory. */
+internal object QueueItemConstructorFingerprint : Fingerprint(
+    name = "<init>",
+    interfaces = { listOf(queueItemType(), queueMetadataType()) },
+    parameters = listOf("J", "L", "L"),
+    custom = { method, _ ->
+        QueueEnqueueFingerprint.originalClassDef.fields.any {
+            it.type == method.parameterTypes[2].toString()
+        }
+    }
+)
+
+/** The watch page binds the title twice and then the artist of the current queue item. */
+internal object NowPlayingMetadataBindingFingerprint : Fingerprint(
+    classFingerprint = WatchPageStateFingerprint,
+    parameters = listOf(OPTIONAL),
+    returnType = "V",
+    filters = listOf(
+        checkCast("L"),
+        methodCall(
+            parameters = emptyList(),
+            returnType = STRING,
+            opcodes = INVOKE_INTERFACE,
+            location = MatchAfterImmediately()
+        ),
+        checkCast("L"),
+        methodCall(
+            parameters = emptyList(),
+            returnType = STRING,
+            opcodes = INVOKE_INTERFACE,
+            location = MatchAfterImmediately()
+        ),
+        checkCast("L"),
+        methodCall(
+            parameters = emptyList(),
+            returnType = STRING,
+            opcodes = INVOKE_INTERFACE,
+            location = MatchAfterImmediately()
+        ),
+    )
+)
+
+/**
+ * The player compares two queue items by their artwork: it checks the size of each thumbnail
+ * list, then compares the URLs of the first thumbnails.
+ */
+internal object QueueArtworkFingerprint : Fingerprint(
+    parameters = { listOf(queueMetadataType()) },
+    returnType = "V",
+    filters = listOf(
+        methodCall(
+            definingClass = { queueMetadataType() },
+            parameters = emptyList(),
+            returnType = "L"
+        ),
+        opcode(Opcode.MOVE_RESULT_OBJECT, location = MatchAfterImmediately()),
+        fieldAccess(opcode = Opcode.IGET_OBJECT, location = MatchAfterWithin(12)),
+        methodCall(
+            name = "size",
+            parameters = emptyList(),
+            returnType = "I",
+            location = MatchAfterImmediately()
+        ),
+        checkCast("L", location = MatchAfterWithin(16)),
+        fieldAccess(
+            type = STRING,
+            opcode = Opcode.IGET_OBJECT,
+            location = MatchAfterImmediately()
+        ),
+    )
+)
+
+/** Generic protobuf parser inherited by the already resolved native message type. */
+internal fun protoParserFingerprint(messageHierarchy: Set<String>) = Fingerprint(
+    name = "parseFrom",
+    isStatic = true,
+    parameters = listOf("L", "[B", "Lcom/google/protobuf/ExtensionRegistryLite;"),
+    returnType = "L",
+    custom = { method, owner ->
+        owner.type in messageHierarchy &&
+                method.returnType == owner.type &&
+                method.parameterTypes[0].toString() == owner.type
+    }
 )
 
 /** The platform MediaSession call is stable even when YouTube Music's state adapter is renamed. */
@@ -94,17 +532,16 @@ internal object PlayerMetadataViewsFingerprint : Fingerprint(
 )
 
 /** Rebind the presenter from the current-item source when a Jam snapshot changes. */
-internal fun nowPlayingRefreshFingerprint(currentAccessor: MethodReference) =
-    Fingerprint(
-        classFingerprint = PlayerMetadataViewsFingerprint,
-        returnType = "V",
-        parameters = listOf("L"),
-        filters = listOf(methodCall(reference = currentAccessor)),
-    )
+internal object NowPlayingRefreshFingerprint : Fingerprint(
+    classFingerprint = PlayerMetadataViewsFingerprint,
+    returnType = "V",
+    parameters = listOf("L"),
+    filters = listOf(methodCall(reference = { currentItemAccessor() })),
+)
 
 /** Only the resolved player presenter is intercepted, never unrelated app labels. */
-internal fun nowPlayingTextWritesFingerprint(presenterType: String) = Fingerprint(
-    definingClass = presenterType,
+internal object NowPlayingTextWritesFingerprint : Fingerprint(
+    classFingerprint = PlayerMetadataViewsFingerprint,
     filters = listOf(
         methodCall(
             name = "setText",
@@ -128,21 +565,29 @@ internal object AccountScopedCommandRouterFingerprint : Fingerprint(
     )
 )
 
-/** Finds the current-item comparator from the resolved queue item identity contract. */
-internal fun queueItemSelectionFingerprint(itemType: String, persistentId: MethodReference) =
-    Fingerprint(
-        returnType = "Z",
-        parameters = listOf(itemType, "Z"),
-        filters = listOf(
-            fieldAccess(definingClass = "this", type = itemType, opcode = Opcode.IGET_OBJECT),
-            methodCall(
-                definingClass = itemType,
-                name = persistentId.name,
-                parameters = persistentId.parameterTypes.map { it.toString() },
-                returnType = persistentId.returnType,
-            )
+/** The router checks whether the delegate handles the command, then forwards it. */
+internal object AccountRouterDispatchFingerprint : Fingerprint(
+    classFingerprint = AccountScopedCommandRouterFingerprint,
+    parameters = { listOf(commandType(), MAP) },
+    returnType = "V",
+    filters = listOf(
+        methodCall(parameters = { listOf("L", commandType()) }, returnType = "Z"),
+        methodCall(
+            parameters = { listOf(commandType(), MAP) },
+            returnType = "V",
+            opcodes = INVOKE_INTERFACE,
         )
     )
+)
+
+internal object AccountPeerDispatchFingerprint : Fingerprint(
+    definingClass = { AccountScopedCommandRouterFingerprint.originalMethod.returnType },
+    returnType = { "V" },
+    parameters = { listOf(commandType(), MAP) },
+    filters = listOf(
+        methodCall(reference = { AccountRouterDispatchFingerprint.instructionMatches[1].methodReference })
+    ),
+)
 
 /** The watch page restores the current item when its Android lifecycle starts. */
 internal object CurrentPlaybackItemSourceFingerprint : Fingerprint(
@@ -162,32 +607,28 @@ internal object CurrentPlaybackItemSourceFingerprint : Fingerprint(
 )
 
 /** Finds components that own the stable time-bar view. */
-internal fun timeBarOwnerFingerprint(timeBarType: String) = Fingerprint(
+internal object TimeBarOwnerFingerprint : Fingerprint(
     filters = listOf(
-        fieldAccess(definingClass = "this", type = timeBarType, opcode = Opcode.IGET_OBJECT)
+        fieldAccess(
+            definingClass = "this",
+            type = { PlaybackTimeBarFingerprint.originalClassDef.type },
+            opcode = Opcode.IGET_OBJECT
+        )
     )
 )
 
-/** Constructor signatures retain the control relationship when merged fields become Object. */
-internal fun seekForwarderConstructorFingerprint(ownerType: String, controlTypes: Set<String>) =
-    Fingerprint(
-        definingClass = ownerType,
-        name = "<init>",
-        custom = { method, _ -> method.parameterTypes.any { it.toString() in controlTypes } },
-    )
-
-/** Finds the seek callback that forwards a position and native seek context. */
-internal object SeekForwarderFingerprint : Fingerprint(
+/** The seek callback forwards a position and native seek context to a playback control. */
+internal fun seekForwarderFingerprint(controlTypes: Set<String>) = Fingerprint(
     returnType = "V",
     parameters = listOf("J", "L"),
     filters = listOf(methodCall(parameters = listOf("J", "L"), returnType = "V")),
-    custom = { method, _ ->
-        method.indexOfFirstInstruction(
-            methodCall(
-                parameters = method.parameterTypes.map { it.toString() },
-                returnType = "V",
-            )
-        ) >= 0
+    custom = { _, owner ->
+        // Merged classes keep the control relationship only in the constructor signature.
+        owner.fields.any { it.type in controlTypes } ||
+                owner.methods.any { method ->
+                    method.name == "<init>" &&
+                            method.parameterTypes.any { it.toString() in controlTypes }
+                }
     }
 )
 
@@ -211,6 +652,23 @@ internal object PalettePublicationFingerprint : Fingerprint(
     )
 )
 
+/** The extractor produces the same type the palette source's local apply method consumes. */
+internal object PaletteExtractorFingerprint : Fingerprint(
+    parameters = listOf("Landroid/graphics/Bitmap;"),
+    returnType = {
+        PalettePublicationFingerprint.instructionMatches[1].methodReference.parameterTypes[0]
+    },
+)
+
+/** Finds the end of the palette extractor constructor. */
+internal object PaletteExtractorConstructorFingerprint : Fingerprint(
+    classFingerprint = PaletteExtractorFingerprint,
+    name = "<init>",
+    filters = listOf(
+        opcode(Opcode.RETURN_VOID)
+    )
+)
+
 /** Finds the stable playback-control click callback. */
 internal object PlaybackControlsClickFingerprint : Fingerprint(
     definingClass = { PlaybackControlViewsFingerprint.originalClassDef.type },
@@ -219,76 +677,118 @@ internal object PlaybackControlsClickFingerprint : Fingerprint(
     parameters = listOf(VIEW)
 )
 
-/** Finds click wrappers that delegate to the stable playback controls. */
-internal fun playbackButtonClickFingerprint(controlsType: String) = Fingerprint(
+/** Before 9.35, click listeners hold the playback controls in a field. */
+internal object PlaybackControlsFieldClickFingerprint : Fingerprint(
     name = "onClick",
     returnType = "V",
     parameters = listOf(VIEW),
-    custom = { method, classDef ->
-        // Merged listeners store their target as Object and cast it in the click branch.
-        classDef.fields.any { it.type == controlsType } ||
-                method.indexOfFirstInstruction(checkCast(controlsType)) >= 0
+    custom = { _, owner ->
+        owner.fields.any { it.type == PlaybackControlViewsFingerprint.originalClassDef.type }
     }
 )
 
-/** Finds an observable queue lane's listener-set mutation implementation. */
-internal fun queueLaneListenerMutationFingerprint(listenerType: String, operation: String) = Fingerprint(
+/** Before 9.35, click listeners hold the player presenter in a field. */
+internal object PlayerMetadataFieldClickFingerprint : Fingerprint(
+    name = "onClick",
     returnType = "V",
-    parameters = listOf(listenerType),
-    filters = listOf(
-        methodCall(
-            definingClass = "Ljava/util/Set;",
-            name = operation,
-            parameters = listOf(OBJECT),
-            returnType = "Z",
-            opcodes = listOf(Opcode.INVOKE_INTERFACE, Opcode.INVOKE_INTERFACE_RANGE),
-        )
-    )
+    parameters = listOf(VIEW),
+    custom = { _, owner ->
+        owner.fields.any { it.type == PlayerMetadataViewsFingerprint.originalClassDef.type }
+    }
 )
 
-/** Finds methods that consume the resolved artwork-list field. */
-internal fun thumbnailEntryUsageFingerprint(artworkList: FieldReference) = Fingerprint(
-    filters = listOf(
-        fieldAccess(reference = artworkList)
-    )
+/** Merged click listeners store their target as Object and cast it in the click branch. */
+internal object PlaybackControlsCastClickFingerprint : Fingerprint(
+    name = "onClick",
+    returnType = "V",
+    parameters = listOf(VIEW),
+    filters = listOf(checkCast(type = { PlaybackControlViewsFingerprint.originalClassDef.type }))
 )
 
-/** Finds the watch-page current-item menu entry point. */
-internal fun nowPlayingMenuEntryFingerprint(
-    watchPageType: String,
-    currentType: String,
-    currentAccessor: MethodReference,
-) = Fingerprint(
+internal object PlayerMetadataCastClickFingerprint : Fingerprint(
+    name = "onClick",
+    returnType = "V",
+    parameters = listOf(VIEW),
+    filters = listOf(checkCast(type = { PlayerMetadataViewsFingerprint.originalClassDef.type }))
+)
+
+/** Finds the watch-page current-item menu entry point and the menu presenter it opens. */
+internal object NowPlayingMenuEntryFingerprint : Fingerprint(
     returnType = "V",
     filters = listOf(
         methodCall(name = "requireActivity", parameters = emptyList()),
         fieldAccess(
-            definingClass = watchPageType,
-            type = currentType,
+            definingClass = { WatchPageStateFingerprint.originalClassDef.type },
+            type = { currentItemAccessor().definingClass },
             opcode = Opcode.IGET_OBJECT,
         ),
-        methodCall(reference = currentAccessor),
+        methodCall(reference = { currentItemAccessor() }),
         methodCall("Lj$/util/Optional;->isPresent()Z"),
         methodCall(parameters = listOf("L", VIEW, "L", "L"), returnType = "V")
     )
 )
 
 /** Finds now-playing queue binders that retrieve a concrete native queue item. */
-internal fun queueBindingFingerprint(itemType: String) = Fingerprint(
+internal object QueueBindingFingerprint : Fingerprint(
     returnType = "V",
     parameters = listOf("L", "I"),
     filters = listOf(
-        methodCall(parameters = listOf("I"), returnType = itemType)
+        methodCall(
+            parameters = listOf("I"),
+            returnType = { QueueVideoIdFingerprint.originalClassDef.type }
+        )
     )
 )
 
-/** Finds a queue-row binder for one of the resolved concrete queue item types. */
-internal fun queueRowBindingFingerprint(itemType: String) = Fingerprint(
+/** A queue binder refreshes itself through its adapter base class when its limit changes. */
+internal fun queueBindingRefreshFingerprint(binderTypes: Set<String>, adapterType: String) = Fingerprint(
+    parameters = listOf("I"),
     returnType = "V",
-    parameters = listOf("L", "L", itemType),
     filters = listOf(
-        fieldAccess(definingClass = "this", type = itemType, opcode = Opcode.IPUT_OBJECT)
+        methodCall(definingClass = adapterType, parameters = emptyList(), returnType = "V")
+    ),
+    custom = { _, owner -> owner.type in binderTypes }
+)
+
+/** The queue binder looks up an item by position. Each lookup is hooked. */
+internal fun queueBindingLookupFingerprint(entry: MethodReference, lookup: MethodReference) = Fingerprint(
+    definingClass = entry.definingClass,
+    name = entry.name,
+    parameters = entry.parameterTypes.map { it.toString() },
+    returnType = entry.returnType,
+    filters = listOf(methodCall(reference = lookup))
+)
+
+/** Finds the queue-row binder for the resolved queue item type. */
+internal object QueueRowBindingFingerprint : Fingerprint(
+    returnType = "V",
+    parameters = { listOf("L", "L", queueItemType()) },
+    filters = listOf(
+        fieldAccess(
+            definingClass = "this",
+            type = { queueItemType() },
+            opcode = Opcode.IPUT_OBJECT
+        )
     )
+)
+
+internal object QueueRowRootFingerprint : Fingerprint(
+    classFingerprint = QueueRowBindingFingerprint,
+    parameters = emptyList(),
+    returnType = VIEW,
+)
+
+internal object QueueRowLongClickFingerprint : Fingerprint(
+    classFingerprint = QueueRowBindingFingerprint,
+    parameters = listOf(VIEW),
+    returnType = "Z",
+)
+
+/** The metadata contract exposes the menu the now-playing entry point opens. */
+internal object QueueMenuAccessorFingerprint : Fingerprint(
+    definingClass = { queueMetadataType() },
+    returnType = { menuDispatch().parameterTypes[0] },
+    parameters = { emptyList() },
 )
 
 /** The artwork view crops from bitmap pixels before displaying the bitmap. */
@@ -357,84 +857,53 @@ internal object BottomSheetPeekHeightFingerprint : Fingerprint(
     )
 )
 
-/** The operations manager has a single construction/capture point. */
-internal fun queueManagerConstructorFingerprint(managerType: String) = Fingerprint(
-    definingClass = managerType,
-    name = "<init>"
-)
-
-/** Removal updates both native queue displays, unlike lane-specific operations. */
-internal fun queueRemovalFingerprint(managerType: String, displays: QueueDisplaysAbi) = Fingerprint(
-    definingClass = managerType,
+/** The time bar's base view holds the model the setter replaces. */
+internal object ClockModelSetterFingerprint : Fingerprint(
+    definingClass = { PlaybackTimeBarFingerprint.originalClassDef.superclass!! },
     parameters = listOf("L"),
     returnType = "V",
-    filters = listOf(fieldAccess(reference = displays.primary.managerField)),
-    custom = { method, _ ->
-        method.indexOfFirstInstruction(
-            fieldAccess(reference = displays.autoplay.managerField)
-        ) >= 0
+    custom = { method, owner ->
+        owner.fields.any { it.type == method.parameterTypes[0].toString() }
     }
 )
 
-internal fun queueLaneMoveFingerprint(laneType: String) = Fingerprint(
-    definingClass = laneType,
-    returnType = "V",
-    parameters = listOf("I", "I")
-)
-
-/** Enum initialization binds the stable LOCAL name to its native singleton. */
-internal fun localQueueModeFingerprint(modeType: String) = Fingerprint(
-    definingClass = modeType,
-    name = "<clinit>",
-    filters = listOf(
-        string("LOCAL"),
-        methodCall("Ljava/lang/Enum;-><init>(Ljava/lang/String;I)V"),
-        fieldAccess(definingClass = modeType, type = modeType, opcode = Opcode.SPUT_OBJECT)
-    )
-)
-
-internal fun displayedQueueCurrentFingerprint(displayType: String, current: MethodReference) = Fingerprint(
-    definingClass = displayType,
+internal object ClockDraggingFingerprint : Fingerprint(
+    classFingerprint = ClockModelSetterFingerprint,
     parameters = emptyList(),
-    returnType = "I",
-    filters = listOf(
-        methodCall(reference = current)
-    )
+    returnType = "Z"
 )
 
-/** Refresh reconciles a sub-list through indexed List insertion and removal. */
-internal fun displayedQueueRefreshFingerprint(displayType: String) = Fingerprint(
-    definingClass = displayType,
-    parameters = emptyList(),
+/** The mutable model stores its four timestamps. */
+internal object ClockMutableModelFingerprint : Fingerprint(
+    interfaces = { listOf(clockModelType()) },
+    parameters = listOf("J", "J", "J", "J"),
     returnType = "V",
     filters = listOf(
-        methodCall(
-            name = "subList",
-            parameters = listOf("I", "I"),
-            returnType = "Ljava/util/List;",
-        )
-    ),
-    custom = { method, _ ->
-        method.indexOfFirstInstruction(
-            methodCall("Ljava/util/List;->add(ILjava/lang/Object;)V")
-        ) >= 0 && method.indexOfFirstInstruction(
-            methodCall("Ljava/util/List;->remove(I)Ljava/lang/Object;")
-        ) >= 0
-    }
-)
-
-internal fun displayedQueueMoveFingerprint(displayType: String, move: MethodReference) = Fingerprint(
-    definingClass = displayType,
-    parameters = listOf("I", "I"),
-    returnType = "V",
-    filters = listOf(
-        methodCall(reference = move)
+        fieldAccess(definingClass = "this", type = "J", opcode = Opcode.IPUT_WIDE),
+        fieldAccess(
+            definingClass = "this",
+            type = "J",
+            opcode = Opcode.IPUT_WIDE,
+            location = MatchAfterImmediately()
+        ),
+        fieldAccess(
+            definingClass = "this",
+            type = "J",
+            opcode = Opcode.IPUT_WIDE,
+            location = MatchAfterImmediately()
+        ),
+        fieldAccess(
+            definingClass = "this",
+            type = "J",
+            opcode = Opcode.IPUT_WIDE,
+            location = MatchAfterImmediately()
+        ),
     )
 )
 
 /** Runtime progress/remaining colors applied when the time bar removes its shader. */
-internal fun clockOverrideColorsFingerprint(timeBarType: String, modelType: String) = Fingerprint(
-    definingClass = timeBarType,
+internal object ClockOverrideColorsFingerprint : Fingerprint(
+    classFingerprint = PlaybackTimeBarFingerprint,
     returnType = "V",
     parameters = emptyList(),
     filters = listOf(
@@ -443,28 +912,27 @@ internal fun clockOverrideColorsFingerprint(timeBarType: String, modelType: Stri
             "Landroid/graphics/Paint;->setShader(Landroid/graphics/Shader;)Landroid/graphics/Shader;",
             location = MatchAfterImmediately(),
         ),
-        methodCall(definingClass = modelType, parameters = emptyList(), returnType = "I"),
+        methodCall(definingClass = { clockModelType() }, parameters = emptyList(), returnType = "I"),
         methodCall("Landroid/graphics/Paint;->setColor(I)V"),
-        methodCall(definingClass = modelType, parameters = emptyList(), returnType = "I"),
+        methodCall(definingClass = { clockModelType() }, parameters = emptyList(), returnType = "I"),
         methodCall("Landroid/graphics/Paint;->setColor(I)V")
     )
 )
 
 /** The drawn time label is gated by the model before the native dragging decision. */
-internal fun clockLabelEnabledFingerprint(
-    timeBarType: String,
-    modelType: String,
-    dragging: MethodReference,
-) = Fingerprint(
-    definingClass = timeBarType,
+internal object ClockLabelEnabledFingerprint : Fingerprint(
+    classFingerprint = PlaybackTimeBarFingerprint,
     name = "draw",
     parameters = listOf("Landroid/graphics/Canvas;"),
     returnType = "V",
     filters = listOf(
-        methodCall(definingClass = modelType, parameters = emptyList(), returnType = "Z"),
+        methodCall(definingClass = { clockModelType() }, parameters = emptyList(), returnType = "Z"),
         opcode(Opcode.MOVE_RESULT, location = MatchAfterImmediately()),
         opcode(Opcode.IF_EQZ, location = MatchAfterImmediately()),
-        methodCall(reference = dragging, location = MatchAfterImmediately()),
+        methodCall(
+            reference = { ClockDraggingFingerprint.originalMethod },
+            location = MatchAfterImmediately()
+        ),
     )
 )
 
@@ -479,358 +947,22 @@ internal fun clockModelFieldFingerprint(modelType: String, accessor: MethodRefer
     )
 )
 
-/** The manager owns a store that exposes both snapshots and observable, movable lanes. */
-internal fun queueStorageFingerprint(manager: ClassDef) = Fingerprint(
-    parameters = listOf("I"),
-    returnType = "Ljava/util/List;",
-    custom = { _, owner -> manager.fields.any { it.type == owner.type } },
-)
-
-internal fun queueLaneAccessorFingerprint(storageType: String) = Fingerprint(
-    definingClass = storageType,
-    parameters = listOf("I"),
-    returnType = "L",
-    custom = { method, _ ->
-        method.returnType != "Ljava/util/List;" && classDefByOrNull(method.returnType) != null
-    }
-)
-
-internal fun queueLaneSliceFingerprint(laneType: String) = Fingerprint(
-    definingClass = laneType,
-    parameters = listOf("I", "I"),
-    returnType = "Ljava/util/List;",
-)
-
-/** State accessors forward to an interface held by the resolved native store. */
-internal fun queueStateAccessorFingerprint(
-    storageType: String,
-    mode: Boolean,
-) = Fingerprint(
-    definingClass = storageType,
-    parameters = emptyList(),
-    returnType = if (mode) "L" else "I",
-    custom = { method, owner ->
-        (!mode || classDefByOrNull(method.returnType)?.let {
-            AccessFlags.ENUM.isSet(it.accessFlags)
-        } == true) && owner.fields.any { field ->
-            method.indexOfFirstInstruction(
-                methodCall(
-                    definingClass = field.type,
-                    parameters = emptyList(),
-                    returnType = method.returnType,
-                    opcodes = listOf(
-                        Opcode.INVOKE_INTERFACE,
-                        Opcode.INVOKE_INTERFACE_RANGE
-                    ),
-                )
-            ) >= 0
-        }
-    }
-)
-
-internal fun queueDisplayListenerFingerprint(laneType: String, listenerTypes: Set<String>) = Fingerprint(
-    definingClass = laneType,
-    parameters = listOf("L"),
-    returnType = "V",
-    custom = { method, _ -> method.parameterTypes[0].toString() in listenerTypes },
-)
-
-internal fun clockModelTimestampFingerprint(modelType: String) = Fingerprint(
-    definingClass = modelType,
-    parameters = emptyList(),
-    returnType = "J"
-)
-
-internal fun clockModelSetterFingerprint(timeBarType: String): Fingerprint {
-    // Resolved once, as the check runs for every method with this signature.
-    val timeBarTypes = interfaceClosure(timeBarType)
-    return Fingerprint(
-        parameters = listOf("L"),
-        returnType = "V",
-        custom = { method, owner ->
-            owner.type in timeBarTypes &&
-                    owner.fields.any { it.type == method.parameterTypes[0].toString() }
-        }
-    )
-}
-
-internal fun clockDraggingFingerprint(timeBaseType: String) = Fingerprint(
-    definingClass = timeBaseType,
-    parameters = emptyList(),
-    returnType = "Z"
-)
-
-internal fun clockMutableModelFingerprint(modelType: String) = Fingerprint(
-    parameters = listOf("J", "J", "J", "J"),
-    returnType = "V",
-    custom = { _, owner ->
-        !AccessFlags.ABSTRACT.isSet(owner.accessFlags) && implementsType(owner.type, modelType)
-    }
-)
-
-internal fun accountRouterDispatchFingerprint(routerType: String) = Fingerprint(
-    definingClass = routerType,
-    parameters = listOf("L", "Ljava/util/Map;"),
-    returnType = "V",
-    filters = listOf(
-        methodCall(
-            parameters = listOf("L", "Ljava/util/Map;"),
-            returnType = "V",
-            opcodes = listOf(Opcode.INVOKE_INTERFACE, Opcode.INVOKE_INTERFACE_RANGE),
-        )
-    ),
-    custom = { method, _ ->
-        method.findInstructionIndicesReversed(methodCall(returnType = "Z")).any { index ->
-            val parameters = method.getInstruction(index).getReference<MethodReference>()!!.parameterTypes
-            parameters.getOrNull(parameters.size - 1) == method.parameterTypes[0]
-        }
-    }
-)
-
-internal fun accountPeerDispatchFingerprint(peerType: String, forwarder: MethodReference) = Fingerprint(
-    definingClass = peerType,
-    parameters = forwarder.parameterTypes.map { it.toString() },
-    returnType = "V",
-    filters = listOf(methodCall(reference = forwarder)),
-)
-
-/** Generic protobuf parser inherited by the already resolved native message type. */
-internal fun protoParserFingerprint(messageHierarchy: Set<String>) = Fingerprint(
-    name = "parseFrom",
-    isStatic = true,
-    parameters = listOf("L", "[B", "Lcom/google/protobuf/ExtensionRegistryLite;"),
-    returnType = "L",
-    custom = { method, owner ->
-        owner.type in messageHierarchy &&
-                method.returnType == owner.type &&
-                method.parameterTypes[0].toString() == owner.type
-    }
-)
-
-/** The extractor produces the same type the palette source's local apply method consumes. */
-internal fun paletteExtractorFingerprint(paletteType: String) = Fingerprint(
-    parameters = listOf("Landroid/graphics/Bitmap;"),
-    returnType = paletteType,
-)
-
-/** Finds the end of the palette extractor constructor. */
-internal fun paletteExtractorConstructorFingerprint(extractorType: String) = Fingerprint(
-    definingClass = extractorType,
-    name = "<init>",
-    filters = listOf(
-        opcode(Opcode.RETURN_VOID)
-    )
-)
-
-internal fun queueItemEndpointFingerprint(ownerType: String, commandType: String) = Fingerprint(
-    definingClass = ownerType,
-    parameters = emptyList(),
-    returnType = commandType
-)
-
-internal fun queuePersistentIdFingerprint(itemTypes: Set<String>) = Fingerprint(
-    parameters = emptyList(),
-    returnType = "J",
-    custom = { _, owner -> owner.type in itemTypes },
-)
-
-internal fun queueTextAccessorFingerprint(ownerType: String) = Fingerprint(
-    definingClass = ownerType,
-    parameters = emptyList(),
-    returnType = "Ljava/lang/String;",
-)
-
-internal fun queueVideoIdFingerprint(itemTypes: Set<String>) = Fingerprint(
-    parameters = emptyList(),
-    returnType = "Ljava/lang/String;",
-    custom = { _, owner -> owner.type in itemTypes },
-)
-
-internal fun nowPlayingMetadataBindingFingerprint(textAccessors: List<MethodReference>) = Fingerprint(
-    classFingerprint = WatchPageStateFingerprint,
-    parameters = listOf("Lj$/util/Optional;"),
-    returnType = "V",
-    custom = { method, _ ->
-        textAccessors.all { method.indexOfFirstInstruction(methodCall(reference = it)) >= 0 }
-    }
-)
-
-internal fun queueRowRootFingerprint(rowType: String) = Fingerprint(
-    definingClass = rowType,
-    parameters = emptyList(),
-    returnType = "Landroid/view/View;",
-)
-
-internal fun queueRowLongClickFingerprint(rowType: String) = Fingerprint(
-    definingClass = rowType,
-    parameters = listOf("Landroid/view/View;"),
-    returnType = "Z",
-)
-
-internal fun queueMenuAccessorFingerprint(metadataType: String, menuType: String) = Fingerprint(
-    definingClass = metadataType,
-    parameters = emptyList(),
-    returnType = menuType
-)
-
-internal fun nowPlayingMenuDispatchFingerprint(entry: MethodReference) = Fingerprint(
-    definingClass = entry.definingClass,
-    name = entry.name,
-    parameters = entry.parameterTypes.map { it.toString() },
-    returnType = entry.returnType,
-    filters = listOf(
-        methodCall(
-            parameters = listOf("L", "Landroid/view/View;", "L", "L"),
-            returnType = "V",
-        )
-    )
-)
-
-/** A native item combines its persistent ID, message, and manager-owned factory. */
-internal fun queueItemConstructorFingerprint(itemTypes: Set<String>, factoryTypes: Set<String>) = Fingerprint(
-    name = "<init>",
-    parameters = listOf("J", "L", "L"),
-    custom = { method, owner ->
-        owner.type in itemTypes && method.parameterTypes[2].toString() in factoryTypes
-    }
-)
-
-internal fun queueCallbackCaptureFingerprint(enqueue: Method, managerType: String) = Fingerprint(
-    name = "<init>",
-    filters = listOf(fieldAccess(type = managerType, opcode = Opcode.IPUT_OBJECT)),
-    custom = { method, _ ->
-        enqueue.indexOfFirstInstruction(methodCall(reference = method)) >= 0
-    }
-)
-
-internal fun queueSuccessCallbackFingerprint(callbackType: String) = Fingerprint(
-    definingClass = callbackType,
-    parameters = listOf("L"),
-    returnType = "V",
-    custom = { method, _ ->
-        method.name != "<init>" &&
-                method.findInstructionIndicesReversed(checkCast("L")).any { index ->
-                    val responseType =
-                        method.getInstruction(index).getReference<TypeReference>()!!.type
-                    classDefByOrNull(responseType)?.fields?.any { field ->
-                        field.type == "Ljava/util/List;" ||
-                                implementsType(field.type, "Ljava/util/List;")
-                    } == true
-                }
-    }
-)
-
-internal fun queueFailureCallbackFingerprint(callbackType: String, success: MethodReference) = Fingerprint(
-    definingClass = callbackType,
-    parameters = listOf("L"),
-    returnType = "V",
-    custom = { method, _ -> method.name != "<init>" && method != success }
-)
-
-internal fun queueMenuDispatcherFingerprint(dispatcherTypes: Set<String>, commandType: String) = Fingerprint(
-    parameters = listOf(commandType, "Ljava/util/concurrent/Executor;"),
-    returnType = "L",
-    custom = { _, owner -> owner.type in dispatcherTypes }
-)
-
-internal fun queueMoveNotifierFingerprint(notifierType: String, commit: Method) = Fingerprint(
-    definingClass = notifierType,
-    parameters = listOf("L", "L"),
-    returnType = "V",
-    custom = { method, _ ->
-        method.parameterTypes[0] == method.parameterTypes[1] &&
-                commit.indexOfFirstInstruction(methodCall(reference = method)) >= 0
-    }
-)
-
-internal fun queueResponseMapperConstructorFingerprint(
-    mapperType: String,
-    providerTypes: Set<String>,
-) = Fingerprint(
-    definingClass = mapperType,
-    name = "<init>",
-    custom = { method, _ -> method.parameterTypes.any { it.toString() in providerTypes } }
-)
-
-internal fun queueResponseMapperFingerprint(mapperTypes: Set<String>) = Fingerprint(
-    parameters = listOf("Ljava/lang/Object;"),
-    returnType = "Ljava/lang/Object;",
-    custom = { _, owner -> owner.type in mapperTypes }
-)
-
-internal fun queuePresenterRefreshFingerprint(ownerTypes: Set<String>, callers: Iterable<Method>) = Fingerprint(
-    parameters = emptyList(),
-    returnType = "V",
-    custom = { method, owner ->
-        owner.type in ownerTypes &&
-                method.name != "<init>" &&
-                method.name != "<clinit>" &&
-                callers.any { it.indexOfFirstInstruction(methodCall(reference = method)) >= 0 }
-    }
-)
-
-/** Artwork container holds one repeated thumbnail list; rich text has several repeated fields. */
-internal fun queueArtworkAccessorFingerprint(metadataType: String) = Fingerprint(
-    definingClass = metadataType,
-    parameters = emptyList(),
-    returnType = "L",
-    custom = { method, _ ->
-        classDefByOrNull(method.returnType)?.fields?.count {
-            it.type == "Ljava/util/List;" || implementsType(it.type, "Ljava/util/List;")
-        } == 1
-    }
-)
-
-internal fun queueArtworkContractFingerprint(sharedTypes: Set<String>) = Fingerprint(
-    parameters = emptyList(),
-    returnType = "L",
-    custom = { method, owner ->
-        owner.type in sharedTypes &&
-                classDefByOrNull(method.returnType)?.fields?.any {
-                    it.type == "Ljava/util/List;" || implementsType(it.type, "Ljava/util/List;")
-                } == true
-    }
-)
-
-internal fun queueMenuResponseConstructorFingerprint(
-    responseTypes: Set<String>
-) = Fingerprint(
-    name = "<init>",
-    custom = { method, owner ->
-        owner.type in responseTypes && owner.fields.count {
-            it.type == "Ljava/util/List;" || implementsType(it.type, "Ljava/util/List;")
-        } == 1 && method.parameterTypes.any {
-            it.toString() == "Ljava/util/List;" ||
-                    implementsType(it.toString(), "Ljava/util/List;")
-        }
-    }
-)
-
-internal fun nativeImplementationFingerprint(contractType: String) = Fingerprint(
-    name = "<init>",
-    custom = { _, owner ->
-        !AccessFlags.ABSTRACT.isSet(owner.accessFlags) &&
-                !AccessFlags.INTERFACE.isSet(owner.accessFlags) &&
-                implementsType(owner.type, contractType)
-    }
-)
-
 /** Native queue section owns both lane adapters and the user's local autoplay setting. */
-internal fun autoplaySectionOwnerFingerprint(managerType: String, displayType: String) = Fingerprint(
+internal object AutoplaySectionOwnerFingerprint : Fingerprint(
     name = "<init>",
     strings = listOf("autoplay_enabled"),
     filters = listOf(
         methodCall(
-            definingClass = managerType,
+            definingClass = { QueueEnqueueFingerprint.originalClassDef.type },
             parameters = listOf("I"),
-            returnType = displayType,
+            returnType = "L",
         )
     )
 )
 
 /** Projects the autoplay lane through a count-limited adapter and maintains its header. */
-internal fun autoplaySectionRefreshFingerprint(ownerType: String) = Fingerprint(
-    definingClass = ownerType,
+internal object AutoplaySectionRefreshFingerprint : Fingerprint(
+    classFingerprint = AutoplaySectionOwnerFingerprint,
     parameters = emptyList(),
     returnType = "V",
     filters = listOf(
@@ -838,12 +970,24 @@ internal fun autoplaySectionRefreshFingerprint(ownerType: String) = Fingerprint(
         // First visibility check, after the constants the rest of the method reads.
         opcode(Opcode.IF_NEZ, location = MatchAfterWithin(5)),
         methodCall(parameters = listOf("I"), returnType = "V"),
+        // The count limiter the call above is made on.
+        fieldAccess(
+            definingClass = "this",
+            opcode = Opcode.IGET_OBJECT,
+            location = MatchBeforeWithin(8)
+        ),
         methodCall(name = "clear", parameters = emptyList(), returnType = "V"),
+        // The header the call above clears.
+        fieldAccess(
+            definingClass = "this",
+            opcode = Opcode.IGET_OBJECT,
+            location = MatchBeforeImmediately()
+        ),
     )
 )
 
 /** The native icon renderer owns play/pause accessibility text and drawable transitions. */
-internal fun playbackIconFingerprint(ownerTypes: Set<String>) = Fingerprint(
+internal object PlaybackIconFingerprint : Fingerprint(
     returnType = "V",
     parameters = listOf("L"),
     filters = listOf(
@@ -851,11 +995,13 @@ internal fun playbackIconFingerprint(ownerTypes: Set<String>) = Fingerprint(
         resourceLiteral(ResourceType.STRING, "accessibility_pause"),
         resourceLiteral(ResourceType.STRING, "accessibility_replay"),
     ),
-    custom = { _, owner -> owner.type in ownerTypes }
+    custom = { _, owner ->
+        PlaybackControlViewsFingerprint.originalClassDef.fields.any { it.type == owner.type }
+    }
 )
 
-internal fun playbackIconModelConstructorFingerprint(modelType: String) = Fingerprint(
-    definingClass = modelType,
+internal object PlaybackIconModelConstructorFingerprint : Fingerprint(
+    definingClass = { PlaybackIconFingerprint.originalMethod.parameterTypes.single().toString() },
     name = "<init>",
     parameters = listOf("L", "Z"),
     strings = listOf(
@@ -864,15 +1010,23 @@ internal fun playbackIconModelConstructorFingerprint(modelType: String) = Finger
 )
 
 /** Enum names survive obfuscation; the following store identifies the native state singleton. */
-internal fun playbackIconStateFingerprint(stateType: String, stateName: String) = Fingerprint(
-    definingClass = stateType,
-    name = "<clinit>",
-    filters = listOf(
-        string(stateName),
-        fieldAccess(
-            definingClass = stateType,
-            type = stateType,
-            opcode = Opcode.SPUT_OBJECT,
-        )
+private fun playbackIconStateFilters(stateName: String) = listOf(
+    string(stateName),
+    fieldAccess(
+        definingClass = { playbackIconStateType() },
+        type = { playbackIconStateType() },
+        opcode = Opcode.SPUT_OBJECT,
     )
+)
+
+internal object PlaybackIconPlayingStateFingerprint : Fingerprint(
+    definingClass = { playbackIconStateType() },
+    name = "<clinit>",
+    filters = playbackIconStateFilters("PLAYING")
+)
+
+internal object PlaybackIconPausedStateFingerprint : Fingerprint(
+    definingClass = { playbackIconStateType() },
+    name = "<clinit>",
+    filters = playbackIconStateFilters("PAUSED")
 )

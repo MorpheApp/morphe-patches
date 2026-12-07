@@ -15,14 +15,13 @@ import app.morphe.patcher.patch.patch
 import app.morphe.patcher.util.addPatchInterface
 import app.morphe.patcher.util.proxy.mutableTypes.MutableClass
 import app.morphe.patches.music.interaction.jam.QueueEnqueueFingerprint
+import app.morphe.patches.music.interaction.jam.QueueRemovalFingerprint
 import app.morphe.patches.music.interaction.jam.QueueStorageAbi
+import app.morphe.patches.music.interaction.jam.QueueVideoIdFingerprint
 import app.morphe.patches.music.interaction.jam.installNativeAccessor
 import app.morphe.patches.music.interaction.jam.installQueueConstructorCapture
 import app.morphe.patches.music.interaction.jam.invokeKind
-import app.morphe.patches.music.interaction.jam.queueManagerConstructorFingerprint
-import app.morphe.patches.music.interaction.jam.queueRemovalFingerprint
-import app.morphe.patches.music.interaction.jam.resolveDisplays
-import app.morphe.patches.music.interaction.jam.resolveQueueVideoId
+import app.morphe.patches.music.interaction.jam.resolveQueueManagerConstructor
 import app.morphe.patches.music.interaction.jam.resolveStorage
 import app.morphe.patches.music.misc.extension.sharedExtensionPatch
 import app.morphe.patches.music.misc.settings.PreferenceScreen
@@ -78,11 +77,10 @@ val queueLikeFilterPatch = patch(
 
         // The queue members are resolved the same way as in Jam queue sharing.
         val manager = QueueEnqueueFingerprint.classDef
-        val constructor = queueManagerConstructorFingerprint(manager.type).originalMethod
+        val constructor = resolveQueueManagerConstructor()
         val storage = resolveStorage(manager)
-        val displays = resolveDisplays(manager, constructor, storage)
-        val remove = queueRemovalFingerprint(manager.type, displays).originalMethod
-        val videoId = resolveQueueVideoId(remove.parameterTypes.single().toString())
+        val remove = QueueRemovalFingerprint.originalMethod
+        val videoId = QueueVideoIdFingerprint.originalMethod
         val executor = manager.fields.singleOrNull { it.type == EXECUTOR }
             ?: error("Missing or ambiguous queue executor")
 

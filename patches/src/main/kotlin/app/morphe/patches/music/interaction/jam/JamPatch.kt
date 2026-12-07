@@ -29,16 +29,9 @@ private const val EXTENSION_BAR_CLASS = "Lapp/morphe/extension/music/patches/jam
 private val jamResources = patch {
     dependsOn(versionCheckPatch)
     execute {
+        // The companion app binds to this service, and binding to the companion needs package
+        // visibility. Root installations keep the original manifest, so the patch does not support them.
         resourceXml("AndroidManifest.xml").use { manifest ->
-            if (
-                manifest.elements("uses-permission").none {
-                    it.attribute("android:name") == "android.permission.ACCESS_WIFI_STATE"
-                }
-            ) {
-                manifest.root.appendChild("uses-permission") {
-                    setAttribute("android:name", "android.permission.ACCESS_WIFI_STATE")
-                }
-            }
             manifest.elements("application").first().appendChild("service") {
                 setAttribute("android:name", "app.morphe.extension.music.patches.jam.JamBridgeService")
                 setAttribute("android:exported", "true")

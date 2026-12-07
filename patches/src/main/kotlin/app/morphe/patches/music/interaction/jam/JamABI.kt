@@ -7,47 +7,19 @@
 
 package app.morphe.patches.music.interaction.jam
 
-import app.morphe.patcher.anyInstruction
-import app.morphe.patcher.checkCast
-import app.morphe.patcher.extensions.InstructionExtensions.getInstruction
-import app.morphe.patcher.extensions.InstructionExtensions.instructionsOrNull
-import app.morphe.patcher.fieldAccess
-import app.morphe.patcher.instanceOf
-import app.morphe.patcher.methodCall
-import app.morphe.patcher.newInstance
+import app.morphe.patcher.Match
+import app.morphe.patcher.patch.PatchException
 import app.morphe.patcher.patch.classDefBy
 import app.morphe.patcher.patch.classDefByOrNull
-import app.morphe.patcher.util.getMutableMethod
-import app.morphe.patcher.util.getReference
 import app.morphe.patches.shared.misc.fix.proto.protoDefaultInstanceFingerprint
-import app.morphe.util.findInstructionIndicesReversed
-import app.morphe.util.findInstructionIndicesReversedOrThrow
-import app.morphe.util.indexOfFirstInstruction
-import app.morphe.util.indexOfFirstInstructionReversedOrThrow
 import com.android.tools.smali.dexlib2.AccessFlags
-import com.android.tools.smali.dexlib2.Opcode
 import com.android.tools.smali.dexlib2.iface.ClassDef
 import com.android.tools.smali.dexlib2.iface.Method
-import com.android.tools.smali.dexlib2.iface.instruction.FiveRegisterInstruction
-import com.android.tools.smali.dexlib2.iface.instruction.Instruction
-import com.android.tools.smali.dexlib2.iface.instruction.NarrowLiteralInstruction
-import com.android.tools.smali.dexlib2.iface.instruction.OneRegisterInstruction
-import com.android.tools.smali.dexlib2.iface.instruction.ReferenceInstruction
-import com.android.tools.smali.dexlib2.iface.instruction.RegisterRangeInstruction
-import com.android.tools.smali.dexlib2.iface.instruction.TwoRegisterInstruction
 import com.android.tools.smali.dexlib2.iface.reference.FieldReference
 import com.android.tools.smali.dexlib2.iface.reference.MethodReference
-import com.android.tools.smali.dexlib2.iface.reference.TypeReference
 
-private const val OBJECT = "Ljava/lang/Object;"
-private const val STRING = "Ljava/lang/String;"
-private const val LIST = "Ljava/util/List;"
 private const val EXECUTOR = "Ljava/util/concurrent/Executor;"
 private const val HANDLER = "Landroid/os/Handler;"
-@Suppress("unused")
-private const val OPTIONAL = "Lj$/util/Optional;"
-@Suppress("unused")
-private const val REGISTRY = "Lcom/google/protobuf/ExtensionRegistryLite;"
 
 /**
  * Native members resolved from stable queue relationships. The patch installs bridges from these
@@ -151,27 +123,27 @@ internal data class QueueMutationAbi(
 
 /**
  * Resolves Jam's native queue ABI once, from the queue-operation fingerprint outward. Every
- * candidate is constrained by an observed relationship and fails with a subsystem-specific message
- * instead of silently selecting an arbitrary host member.
+ * member comes from a fingerprint or a field of a resolved type, and fails with a
+ * subsystem-specific message instead of silently selecting an arbitrary host member.
  */
 internal fun resolveJamQueueAbi(): JamQueueAbi {
     val queueMatch = QueueEnqueueFingerprint.match()
     val manager = queueMatch.originalClassDef
     val enqueue = queueMatch.originalMethod
-    val command = resolveProto(enqueue.parameters().singleOrNull(), "queue command")
-    val managerConstructor =
-        queueManagerConstructorFingerprint(manager.type).originalMethod
+    val command = resolveProto(enqueue.parameters().single(), "queue command")
+    val managerConstructor = resolveQueueManagerConstructor()
     val executor =
         manager.fields.singleOrNull { it.type == EXECUTOR }
-            ?: error("Missing or ambiguous â€“ Jam queue executor")
+            ?: error("Missing or ambiguous Jam queue executor")
     val storage = resolveStorage(manager)
-    val displays = resolveDisplays(manager, managerConstructor, storage)
-    val remove = queueRemovalFingerprint(manager.type, displays).originalMethod
-    val item = resolveItem(manager, remove, command)
-    val callback = resolveCallback(enqueue, manager.type)
-    val menu = resolveMenu(manager, enqueue, command)
-    val selection = resolveSelection(item.type, item.persistentId)
-    val mutation = resolveMutation(manager, remove, displays.primary, item.type)
+    val displays = resolveDisplays(storage)
+    val removal = QueueRemovalFingerprint.match()
+    val remove = removal.originalMethod
+    val item = resolveItem(manager, remove)
+    val callback = resolveCallback(queueMatch.instructionMatches[2].methodReference, manager.type)
+    val menu = resolveMenu(queueMatch, callback)
+    val selection = QueueItemSelectionFingerprint.originalMethod
+    val mutation = resolveMutation(removal, displays.moveNotifier)
 
     return JamQueueAbi(
         manager.type,
@@ -180,7 +152,7 @@ internal fun resolveJamQueueAbi(): JamQueueAbi {
         command,
         executor,
         storage,
-        displays,
+        displays.abi,
         callback,
         item,
         remove,
@@ -190,11 +162,13 @@ internal fun resolveJamQueueAbi(): JamQueueAbi {
     )
 }
 
-internal fun resolveProto(type: String?, concept: String): ProtoAbi {
-    require(!type.isNullOrBlank() && type.isReferenceType()) {
-        "Unable to resolve Jam $concept protobuf type"
-    }
-    val message = classDefByOrNull(type) ?: error("Unable to resolve Jam $concept protobuf class")
+/** The operations manager has a single construction/capture point. */
+internal fun resolveQueueManagerConstructor(): Method =
+    QueueManagerConstructorFingerprint.matchAll().singleOrNull()?.originalMethod
+        ?: throw PatchException("Ambiguous Jam queue manager constructor")
+
+internal fun resolveProto(type: String, concept: String): ProtoAbi {
+    val message = classDefBy(type)
     val defaultInstance =
         protoDefaultInstanceFingerprint(message.type)
             .instructionMatches[0]
@@ -209,76 +183,26 @@ internal fun resolveProto(type: String?, concept: String): ProtoAbi {
     return ProtoAbi(type, defaultInstance, parser)
 }
 
-internal fun resolveStorage(
-    manager: ClassDef,
-): QueueStorageAbi {
-    // Start at manager-owned snapshot methods, then resolve their lane contracts.
-    val (snapshot, lanes) =
-        queueStorageFingerprint(manager)
-            .matchAll()
-            .mapNotNull { match ->
-                val lanes =
-                    queueLaneAccessorFingerprint(match.originalClassDef.type)
-                        .matchAllOrNull()
-                        .orEmpty()
-                        .map { it.originalMethod }
-                        .filter { lane ->
-                            queueLaneMoveFingerprint(lane.returnType).matchAllOrNull() != null &&
-                                queueLaneSliceFingerprint(lane.returnType).matchAllOrNull() != null
-                        }
-                if (lanes.isEmpty()) null else match to lanes
-            }
-            .singleOrNull() ?: error("Missing or ambiguous Jam queue storage")
-    val storage = snapshot.originalClassDef
+internal fun resolveStorage(manager: ClassDef): QueueStorageAbi {
+    val storage = QueueStorageFingerprint.originalClassDef
     val field =
         manager.fields.singleOrNull { it.type == storage.type }
-            ?: error("Missing or ambiguous â€“ Jam queue storage reachable from queue manager")
-    val items = snapshot.originalMethod
-    val lane = lanes.singleOrNull() ?: error("Missing or ambiguous Jam queue lane accessor")
-    val laneClass = classDefBy(lane.returnType)
-    val laneMove = queueLaneMoveFingerprint(laneClass.type).originalMethod
-    val currentIndex =
-        queueStateAccessorFingerprint(storage.type, false).originalMethod
-    val mode = queueStateAccessorFingerprint(storage.type, true).originalMethod
+            ?: error("Missing or ambiguous Jam queue storage reachable from queue manager")
+    val items = QueueSnapshotFingerprint.originalMethod
+    val lane = QueueLaneFingerprint.originalMethod
+    val laneMove = QueueLaneMoveFingerprint.originalMethod
+    val currentIndex = QueueCurrentIndexFingerprint.originalMethod
+    val mode = QueueModeFingerprint.originalMethod
     val localMode = resolveLocalMode(mode)
 
-    val listenerTypes =
-        manager.fields
-            .flatMap { field -> classDefByOrNull(field.type)?.interfaces.orEmpty() }
-            .toSet()
-    val displayListenerCandidates =
-        queueDisplayListenerFingerprint(lane.returnType, listenerTypes).matchAll().map {
-            it.originalMethod
-        }
-    val listenerType =
-        displayListenerCandidates.map { it.parameters().single() }.distinct().singleOrNull()
-            ?: error("Missing or ambiguous â€“ Jam displayed-queue listener interface")
-    val listenerMethods =
-        displayListenerCandidates.filter { it.parameters() == listOf(listenerType) }
-    fun listenerMutation(operation: String): List<Method> {
-        val mutations =
-            queueLaneListenerMutationFingerprint(listenerType, operation)
-                .matchAll()
-                .filter { match -> implementsType(match.originalClassDef.type, lane.returnType) }
-                .map { it.originalMethod }
-        return listenerMethods.filter { declaration ->
-            mutations.any { implementation ->
-                implementation.name == declaration.name &&
-                    implementation.parameters() == declaration.parameters() &&
-                    implementation.returnType == declaration.returnType
-            }
-        }
+    // The displayed list implements the lane contract, including its listener registration.
+    val attach = DisplayedQueueAttachListenerFingerprint.originalMethod
+    val detach = DisplayedQueueDetachListenerFingerprint.originalMethod
+    val listenerType = attach.parameters().single()
+    require(detach.parameters() == listOf(listenerType)) {
+        "Jam queue listener attach and detach operations disagree on the listener type"
     }
-    val attach =
-        listenerMutation("add").singleOrNull()
-            ?: error("Missing or ambiguous â€“ Jam queue listener attach operation")
-    val detach =
-        listenerMutation("remove").singleOrNull()
-            ?: error("Missing or ambiguous â€“ Jam queue listener detach operation")
 
-    check(manager.methods.any { it.indexOfFirstInstruction(fieldAccess(reference = field)) >= 0 }) {
-        "Unable to confirm Jam queue storage from queue-operation path"
-    }
     return QueueStorageAbi(
         field,
         storage.type,
@@ -290,442 +214,174 @@ internal fun resolveStorage(
         lane.returnType,
         laneMove,
         listenerType,
-        attach,
-        detach,
+        QueueLaneAttachListenerFingerprint.originalMethod,
+        QueueLaneDetachListenerFingerprint.originalMethod,
     )
 }
 
 private fun resolveLocalMode(mode: MethodReference): FieldReference {
     val enum = classDefBy(mode.returnType)
     require(AccessFlags.ENUM.isSet(enum.accessFlags)) { "Jam queue mode is not an enum" }
-    return localQueueModeFingerprint(enum.type)
-        .instructionMatches[2]
-        .fieldReference
+    return LocalQueueModeFingerprint.instructionMatches[2].fieldReference
 }
 
-internal fun resolveDisplays(
-    manager: ClassDef,
-    constructor: Method,
-    storage: QueueStorageAbi,
-): QueueDisplaysAbi {
-    val fields =
-        manager.fields.filter { field ->
-            val display = classDefByOrNull(field.type) ?: return@filter false
-            display.fields.any { it.type == storage.type } &&
-                display.fields.any { it.type == HANDLER } &&
-                display.fields.any { it.type == storage.laneType }
-        }
-    require(fields.size == 2) {
-        "Unable to resolve Jam displayed queue controllers: expected main and autoplay, found ${fields.size}"
+private class ResolvedDisplays(val abi: QueueDisplaysAbi, val moveNotifier: MethodReference)
+
+private fun resolveDisplays(storage: QueueStorageAbi): ResolvedDisplays {
+    val display = QueueDisplayFingerprint.originalClassDef
+    // The manager fields holding the main (lane 0) and autoplay (lane 1) displayed queues.
+    val primary = QueueDisplayLaneFingerprint.instructionMatches[3].fieldReference
+    val autoplay = AutoplayDisplayLaneFingerprint.instructionMatches[3].fieldReference
+    require(primary != autoplay) {
+        "Jam main and autoplay displayed queues must be distinct fields"
     }
-    val lanes = displayLaneStores(constructor, fields)
-    val primary = resolveDisplay(fields.single { lanes.getValue(it.toString()) == 0 }, storage)
-    val autoplay = resolveDisplay(fields.single { lanes.getValue(it.toString()) == 1 }, storage)
-    return QueueDisplaysAbi(primary, autoplay)
-}
 
-private fun displayLaneStores(
-    constructor: Method,
-    fields: List<FieldReference>,
-): Map<String, Int> {
-    val instructions =
-        constructor.instructionsOrNull?.toList()
-            ?: error("Unable to inspect Jam displayed queue controller construction")
-    return fields.associate { field ->
-        val storeIndex =
-            constructor
-                .findInstructionIndicesReversedOrThrow(
-                    fieldAccess(reference = field, opcode = Opcode.IPUT_OBJECT)
-                )
-                .single()
-        val store =
-            instructions[storeIndex] as? TwoRegisterInstruction
-                ?: error("Unable to read Jam displayed queue controller lane store")
-        val resultIndex = storeIndex - 1
-        val result =
-            instructions.getOrNull(resultIndex) as? OneRegisterInstruction
-                ?: error("Unable to read Jam displayed queue controller factory result")
-        require(
-            instructions[resultIndex].opcode == Opcode.MOVE_RESULT_OBJECT &&
-                result.registerA == store.registerA
-        ) {
-            "Unable to link Jam displayed queue controller factory result"
-        }
-        val factoryCall =
-            instructions.getOrNull(resultIndex - 1) as? ReferenceInstruction
-                ?: error("Unable to read Jam displayed queue controller factory call")
-        val factory =
-            factoryCall.getReference<MethodReference>()
-                ?: error("Unable to resolve Jam displayed queue controller factory")
-        require(factory.parameters() == listOf("I") && factory.returnType == field.type) {
-            "Unable to confirm Jam displayed queue controller lane factory"
-        }
-        val laneRegister =
-            factoryCall.argumentRegister(
-                AccessFlags.STATIC.isSet(factory.getMutableMethod().accessFlags)
-            ) ?: error("Unable to resolve Jam displayed queue controller lane argument")
-        val laneIndex =
-            constructor.indexOfFirstInstructionReversedOrThrow(resultIndex - 2) {
-                this is NarrowLiteralInstruction &&
-                    this is OneRegisterInstruction &&
-                    registerA == laneRegister
-            }
-        val lane = constructor.getInstruction<NarrowLiteralInstruction>(laneIndex).narrowLiteral
-        require(lane in 0..1) { "Unexpected Jam displayed queue controller lane $lane" }
-        field.toString() to lane
-    }
-}
-
-private fun ReferenceInstruction.argumentRegister(staticCall: Boolean): Int? =
-    registerAt(if (staticCall) 0 else 1)
-
-private fun resolveDisplay(
-    managerField: FieldReference,
-    storage: QueueStorageAbi,
-): QueueDisplayAbi {
-    val display = classDefBy(managerField.type)
     val list =
         display.fields.singleOrNull { it.type == storage.laneType }
-            ?: error("Missing or ambiguous â€“ Jam displayed queue list field")
+            ?: error("Missing or ambiguous Jam displayed queue list field")
     val handler =
         display.fields.singleOrNull { it.type == HANDLER }
-            ?: error("Missing or ambiguous â€“ Jam displayed queue UI handler")
-    val current =
-        displayedQueueCurrentFingerprint(display.type, storage.currentIndex).originalMethod
-    val refresh = displayedQueueRefreshFingerprint(display.type).originalMethod
-    val move =
-        displayedQueueMoveFingerprint(display.type, storage.laneMove).originalMethod
-    val pending =
-        move
-            .findInstructionIndicesReversedOrThrow(
-                fieldAccess(definingClass = display.type, opcode = Opcode.IPUT_OBJECT)
-            )
-            .map { move.getInstruction(it).getReference<FieldReference>()!! }
-            .singleOrNull() ?: error("Missing or ambiguous Jam pending move field")
-    return QueueDisplayAbi(
+            ?: error("Missing or ambiguous Jam displayed queue UI handler")
+    val current = DisplayedQueueCurrentFingerprint.originalMethod
+    val refresh = DisplayedQueueRefreshFingerprint.originalMethod
+    val moveMatch = DisplayedQueueMoveFingerprint.match()
+    val pending = moveMatch.instructionMatches[2].fieldReference
+
+    fun abi(managerField: FieldReference) = QueueDisplayAbi(
         managerField,
         display.type,
         list,
         handler,
         refresh,
         current,
-        move,
+        moveMatch.originalMethod,
         pending,
+    )
+    return ResolvedDisplays(
+        QueueDisplaysAbi(abi(primary), abi(autoplay)),
+        moveMatch.instructionMatches[1].methodReference,
     )
 }
 
-private fun resolveItem(
-    manager: ClassDef,
-    remove: Method,
-    command: ProtoAbi,
-): QueueItemAbi {
-    val itemType = remove.parameters().singleOrNull().requireValue("Jam queue item type")
-    val itemClasses = concreteImplementationsOf(itemType)
-    require(itemClasses.isNotEmpty()) {
-        "Unable to resolve concrete Jam queue item implementations"
-    }
-    val itemTypes = interfaceClosure(itemType)
-    val persistentId =
-        queuePersistentIdFingerprint(itemTypes)
-            .matchAll().singleOrNull { match ->
-                queueItemEndpointFingerprint(match.originalClassDef.type, command.type)
-                    .matchAllOrNull() != null
-            }
-            ?.originalMethod ?: error("Missing or ambiguous Jam queue persistent ID")
-    val videoId = resolveQueueVideoId(itemType)
+private fun resolveItem(manager: ClassDef, remove: Method): QueueItemAbi {
+    val itemType = remove.parameters().single()
+    val persistentId = QueuePersistentIdFingerprint.originalMethod
+    val videoId = QueueVideoIdFingerprint.originalMethod
 
-    val sharedInterfaces =
-        itemClasses
-            .map { interfaceClosure(it.type) }
-            .reduce { shared, next -> shared intersect next }
-    val metadata =
-        queueArtworkContractFingerprint(sharedInterfaces)
-            .matchAll()
-            .filter {
-                queueTextAccessorFingerprint(it.originalClassDef.type)
-                    .matchAllOrNull()
-                    .orEmpty()
-                    .size == 2
-            }
-            .map { it.originalClassDef }
-            .distinctBy { it.type }
-            .singleOrNull() ?: error("Missing or ambiguous Jam queue metadata contract")
-    val textMethods =
-        queueTextAccessorFingerprint(metadata.type).matchAll(2..2).map { it.originalMethod }
-    val nowPlayingTextBinding = nowPlayingMetadataBindingFingerprint(textMethods).originalMethod
-    val title = textMethods.singleOrNull { accessor ->
-        nowPlayingTextBinding
-            .findInstructionIndicesReversedOrThrow(methodCall(reference = accessor))
-            .size >= 2
-    } ?: error("Missing or ambiguous â€“ Jam queue title metadata accessor")
-    val artist = (textMethods - title).singleOrNull()
-        ?: error("Missing or ambiguous â€“ Jam queue artist metadata accessor")
-    val artworkCandidates =
-        queueArtworkAccessorFingerprint(metadata.type).matchAll().flatMap { match ->
-            val method = match.originalMethod
-            val artworkClass = classDefByOrNull(method.returnType) ?: return@flatMap emptyList()
-            artworkClass.fields
-                .filter { field -> field.type == LIST || implementsType(field.type, LIST) }
-                .mapNotNull { artworkList ->
-                    val thumbnailType = resolveThumbnailType(artworkList) ?: return@mapNotNull null
-                    Triple(method, artworkList, thumbnailType)
-                }
-        }
-    require(artworkCandidates.size == 1) {
-        "Unable to resolve Jam queue artwork accessor: expected one candidate, found ${artworkCandidates.size}: " +
-                artworkCandidates.joinToString()
+    // The watch page binds the title, the title again, then the artist of the current item.
+    val binding = NowPlayingMetadataBindingFingerprint.instructionMatches
+    val metadataType = queueMetadataType()
+    val title = binding[1].methodReference
+    val artist = binding[5].methodReference
+    require(
+        (2..4 step 2).all { binding[it].castType() == metadataType } &&
+            binding[3].methodReference == title && title.definingClass == metadataType &&
+            artist.definingClass == metadataType && artist != title
+    ) {
+        "Unable to confirm Jam queue title and artist metadata accessors"
     }
-    val artworkCandidate = artworkCandidates.single()
-    val artwork = artworkCandidate.first
-    val artworkList = artworkCandidate.second
-    val thumbnailType = artworkCandidate.third
-    val thumbnailUrl =
-        classDefBy(thumbnailType).fields.singleOrNull { it.type == STRING }
-            ?: error("Missing or ambiguous â€“ Jam thumbnail URL field")
 
-    val implementationCandidates =
-        itemClasses
-            .filter { itemClass -> implementsType(itemClass.type, metadata.type) }
-            .map { itemClass -> QueueItemImplementationAbi(itemClass.type) }
-    require(implementationCandidates.isNotEmpty()) {
-        "Unable to resolve concrete Jam queue item implementations with metadata access"
+    val artworkMatch = QueueArtworkFingerprint.instructionMatches
+    val artwork = artworkMatch[0].methodReference
+    val artworkList = artworkMatch[2].fieldReference
+    val thumbnailType = artworkMatch[4].castType()
+    val thumbnailUrl = artworkMatch[5].fieldReference
+    require(
+        artworkList.definingClass == artwork.returnType &&
+            thumbnailUrl.definingClass == thumbnailType
+    ) {
+        "Unable to confirm Jam queue artwork thumbnail fields"
     }
-    val constructor =
-        queueItemConstructorFingerprint(
-                implementationCandidates.map { it.type }.toSet(),
-                manager.fields.map { it.type }.toSet(),
-            )
-            .originalMethod
-    val createItem = QueueItemImplementationAbi(constructor.definingClass) to constructor
-    val itemProto = resolveProto(createItem.second.parameters()[1], "queue item")
+
+    val implementations =
+        QueueItemImplementationFingerprint.matchAll()
+            .map { it.originalClassDef.type }
+            .distinct()
+            .map(::QueueItemImplementationAbi)
+    val constructor = QueueItemConstructorFingerprint.originalMethod
+    val itemProto = resolveProto(constructor.parameters()[1], "queue item")
     val factory =
-        manager.fields.singleOrNull { it.type == createItem.second.parameters()[2] }
-            ?: error("Missing or ambiguous â€“ Jam native queue item factory")
+        manager.fields.singleOrNull { it.type == constructor.parameters()[2] }
+            ?: error("Missing or ambiguous Jam native queue item factory")
 
     return QueueItemAbi(
         itemType,
         videoId,
         persistentId,
-        metadata.type,
+        metadataType,
         title,
         artist,
         artwork,
         artworkList,
         thumbnailType,
         thumbnailUrl,
-        implementationCandidates,
-        createItem.first,
+        implementations,
+        QueueItemImplementationAbi(constructor.definingClass),
         itemProto,
         factory,
     )
 }
 
-/** The video ID accessor of a queue item, declared by exactly one of its types. */
-internal fun resolveQueueVideoId(itemType: String): Method =
-    queueVideoIdFingerprint(interfaceClosure(itemType))
-        .matchAll()
-        .groupBy { it.originalClassDef.type }
-        .values.singleOrNull { it.size == 1 }
-        ?.single()
-        ?.originalMethod ?: error("Missing or ambiguous Jam queue video ID")
-
-private fun resolveThumbnailType(artworkList: FieldReference): String? {
-    val usages =
-        thumbnailEntryUsageFingerprint(artworkList).matchAllOrNull().orEmpty().map {
-            it.originalMethod
-        }
-    val inspectedTypes = usages.flatMap(Method::typeReferences).distinct()
-    val candidates =
-        inspectedTypes.filter { type -> classDefByOrNull(type)?.isThumbnailEntry() == true }
-    require(candidates.size <= 1) {
-        "Ambiguous Jam thumbnail entry type: found ${candidates.size}: " +
-            "${candidates.joinToString()}; inspected ${inspectedTypes.joinToString()}"
-    }
-    return candidates.singleOrNull()
-}
-
 private fun resolveCallback(
-    enqueue: Method,
+    constructor: MethodReference,
     managerType: String,
 ): QueueCallbackAbi {
-    val capture = queueCallbackCaptureFingerprint(enqueue, managerType).match()
-    val callback = capture.originalClassDef
-    val constructor = capture.originalMethod
+    val callback = classDefBy(constructor.definingClass)
     val manager = callback.fields.singleOrNull { it.type == managerType }
-        ?: error("Missing or ambiguous â€“ Jam queue callback manager field")
-    val success = queueSuccessCallbackFingerprint(callback.type).originalMethod
-    val responseType =
-        success
-            .typeReferences().singleOrNull { type ->
-                classDefByOrNull(type)?.fields?.any {
-                    it.type == LIST || implementsType(it.type, LIST)
-                } == true
-            } ?: error("Missing or ambiguous â€“ Jam queue completion response type")
-    val responseItems =
-        classDefBy(responseType)
-            .fields.singleOrNull { it.type == LIST || implementsType(it.type, LIST) } ?: error("Missing or ambiguous â€“ Jam queue completion item list")
-    val failure =
-        queueFailureCallbackFingerprint(callback.type, success).originalMethod
+        ?: error("Missing or ambiguous Jam queue callback manager field")
+    val successMatch = QueueCallbackSuccessFingerprint.match()
+    val responseType = successMatch.instructionMatches[0].castType()
+    val responseItems = successMatch.instructionMatches[1].fieldReference
+    require(responseItems.definingClass == responseType) {
+        "Unable to confirm Jam queue completion item list"
+    }
+    val failure = QueueCallbackFailureFingerprint.originalMethod
     return QueueCallbackAbi(
         callback.type,
         constructor,
         manager,
-        success,
+        successMatch.originalMethod,
         failure,
         responseType,
         responseItems,
     )
 }
 
+/** The menu reuses the enqueue dispatcher, which completes with the callback's response. */
 private fun resolveMenu(
-    manager: ClassDef,
-    enqueue: Method,
-    command: ProtoAbi,
+    queueMatch: Match,
+    callback: QueueCallbackAbi,
 ): QueueMenuAbi {
-    val dispatch =
-        queueMenuDispatcherFingerprint(manager.fields.map { it.type }.toSet(), command.type)
-            .originalMethod
-    // Class merging can give unrelated manager fields the same type. Use the native enqueue path.
-    val dispatcher =
-        enqueue
-            .findInstructionIndicesReversed(
-                fieldAccess(
-                    definingClass = manager.type,
-                    type = dispatch.definingClass,
-                    opcode = Opcode.IGET_OBJECT,
-                )
-            )
-            .map { enqueue.getInstruction(it).getReference<FieldReference>()!! }
-            .distinct()
-            .singleOrNull() ?: error("Missing or ambiguous â€“ Jam native menu dispatcher field")
-    val dispatcherClass = classDefBy(dispatcher.type)
-    val mappers =
-        queueResponseMapperFingerprint(dispatch.typeReferences().toSet())
-            .matchAll()
-            .filter {
-                queueResponseMapperConstructorFingerprint(
-                        it.originalClassDef.type,
-                        dispatcherClass.fields.map { field -> field.type }.toSet(),
-                    )
-                    .matchAllOrNull() != null
-            }
-            .map { it.originalMethod }
-    val response =
-        queueMenuResponseConstructorFingerprint(mappers.flatMap(Method::typeReferences).toSet())
-            .matchAll()
-            .map { it.originalClassDef }
-            .distinctBy { it.type }
-            .singleOrNull() ?: error("Missing or ambiguous Jam menu response")
-    val items =
-        response.fields.singleOrNull { it.type == LIST || implementsType(it.type, LIST) }
-            ?: error("Missing or ambiguous â€“ Jam native menu response items")
-    return QueueMenuAbi(dispatcher, dispatch, response.type, items)
-}
-
-private fun resolveSelection(
-    itemType: String,
-    persistentId: MethodReference,
-): MethodReference =
-    queueItemSelectionFingerprint(itemType, persistentId).originalMethod
-
-private fun resolveMutation(
-    manager: ClassDef,
-    remove: Method,
-    display: QueueDisplayAbi,
-    itemType: String,
-): QueueMutationAbi {
-    val removalCalls =
-        anyInstruction(
-            *interfaceClosure(itemType)
-                .map { methodCall(parameters = listOf(it, "Z"), returnType = "V") }
-                .toTypedArray()
-        )
-    val removalNotifier = remove
-        .findInstructionIndicesReversedOrThrow(removalCalls)
-        .map { remove.getInstruction(it).getReference<MethodReference>()!! }
-        .distinct()
-        .singleOrNull() ?: error("Missing or ambiguous â€“ Jam native queue removal notifier")
-    val commitMove = display.commitMove.getMutableMethod()
-    val move =
-        queueMoveNotifierFingerprint(removalNotifier.definingClass, commitMove).originalMethod
-    val instructions = remove.instructionsOrNull?.toList()
-            ?: error("Unable to inspect Jam queue removal operation")
-    val notifierIndices =
-        remove.findInstructionIndicesReversedOrThrow(methodCall(reference = removalNotifier))
-    val providers = notifierIndices
-        .map { index ->
-            resolveMutationProvider(manager, remove, instructions, index, removalNotifier)
-        }
-        .distinctBy { (provider, method) ->
-            "${provider.definingClass}->${provider.name}:${provider.type}:$method"
-        }
-    val (provider, providerMethod) = providers.singleOrNull()
-        ?: error("Missing or ambiguous â€“ Jam native queue mutation provider")
-    return QueueMutationAbi(provider, providerMethod, removalNotifier.definingClass, move)
-}
-
-private fun resolveMutationProvider(
-    manager: ClassDef,
-    remove: Method,
-    instructions: List<Instruction>,
-    notifierIndex: Int,
-    notifier: MethodReference,
-): Pair<FieldReference, MethodReference> {
-    val notifierInstruction =
-        instructions[notifierIndex] as? ReferenceInstruction
-            ?: error("Unable to inspect Jam native queue removal notifier invocation")
-    val notifierReceiver =
-        notifierInstruction.registerAt(0)
-            ?: error("Unable to resolve Jam native queue removal notifier receiver")
-    val castIndex =
-        remove.indexOfFirstInstructionReversedOrThrow(notifierIndex - 1) {
-            opcode == Opcode.CHECK_CAST &&
-                (this as? OneRegisterInstruction)?.registerA == notifierReceiver &&
-                getReference<TypeReference>()?.type == notifier.definingClass
-        }
-    val resultIndex = castIndex - 1
-    require(resultIndex >= 1) { "Unable to resolve Jam native queue mutation provider result" }
-    val result = instructions[resultIndex] as? OneRegisterInstruction
-    require(
-        instructions[resultIndex].opcode == Opcode.MOVE_RESULT_OBJECT &&
-            result?.registerA == notifierReceiver
-    ) {
-        "Unable to resolve Jam native queue mutation provider result"
+    val dispatch = queueMatch.instructionMatches[0].methodReference
+    val dispatcher = queueMatch.instructionMatches[1].fieldReference
+    require(dispatcher.type == dispatch.definingClass) {
+        "Unable to confirm Jam native menu dispatcher field"
     }
-    val callIndex = resultIndex - 1
-    val providerCallInstruction =
-        instructions[callIndex] as? ReferenceInstruction
-            ?: error("Unable to inspect Jam native queue mutation provider call")
-    val providerMethod =
-        providerCallInstruction.getReference<MethodReference>()?.takeIf {
-            it.parameters().isEmpty() && it.returnType == OBJECT
-        } ?: error("Unable to resolve Jam native queue mutation provider method")
-    val providerReceiver =
-        providerCallInstruction.registerAt(0)
-            ?: error("Unable to resolve Jam native queue mutation provider receiver")
-    val loadIndex = callIndex - 1
-    val load = instructions[loadIndex] as? TwoRegisterInstruction
-    val provider =
-        instructions[loadIndex].getReference<FieldReference>()?.takeIf {
-            instructions[loadIndex].opcode == Opcode.IGET_OBJECT &&
-                load?.registerA == providerReceiver &&
-                it.definingClass == manager.type &&
-                it.type == providerMethod.definingClass
-        } ?: error("Unable to resolve Jam native queue mutation provider field")
-    return provider to providerMethod
+    return QueueMenuAbi(dispatcher, dispatch, callback.responseType, callback.responseItems)
 }
 
-internal fun concreteImplementationsOf(type: String): List<ClassDef> =
-    nativeImplementationFingerprint(type)
-        .matchAllOrNull()
-        .orEmpty()
-        .map { it.originalClassDef }
-        .distinctBy { it.type }
+private fun resolveMutation(removal: Match, move: MethodReference): QueueMutationAbi {
+    val provider = removal.instructionMatches[1].fieldReference
+    val providerMethod = removal.instructionMatches[2].methodReference
+    val notifierType = removal.instructionMatches[3].castType()
+    val notifier = removal.instructionMatches[4].methodReference
+    require(
+        provider.type == providerMethod.definingClass &&
+            notifier.definingClass == notifierType &&
+            move.definingClass == notifierType &&
+            move.parameterTypes[0] == move.parameterTypes[1]
+    ) {
+        "Unable to confirm Jam native queue mutation notifier"
+    }
+    return QueueMutationAbi(provider, providerMethod, notifierType, move)
+}
 
+/** The type and its supertypes, as far as the app defines them. */
 internal fun interfaceClosure(type: String): Set<String> {
     val visited = mutableSetOf<String>()
     fun visit(candidate: String) {
         if (!visited.add(candidate)) return
+        // Platform and library supertypes are not app classes and end the walk.
         val classDef = classDefByOrNull(candidate) ?: return
         classDef.interfaces.forEach(::visit)
         classDef.superclass?.let(::visit)
@@ -738,35 +394,3 @@ internal fun implementsType(type: String, parent: String): Boolean =
     parent in interfaceClosure(type)
 
 private fun Method.parameters(): List<String> = parameterTypes.map { it.toString() }
-
-private fun MethodReference.parameters(): List<String> = parameterTypes.map { it.toString() }
-
-private fun Method.typeReferences(): List<String> =
-    findInstructionIndicesReversed(
-            anyInstruction(checkCast("L"), newInstance("L"), instanceOf("L"))
-        )
-        .map { getInstruction(it).getReference<TypeReference>()!!.type }
-        .distinct()
-
-internal fun ReferenceInstruction.registerAt(index: Int): Int? =
-    when (this) {
-        is FiveRegisterInstruction ->
-            listOf(registerC, registerD, registerE, registerF, registerG)
-                .take(registerCount)
-                .getOrNull(index)
-        is RegisterRangeInstruction ->
-            (startRegister + index).takeIf { index in 0 until registerCount }
-        else -> null
-    }
-
-private fun String.isReferenceType(): Boolean = startsWith("L") || startsWith("[")
-
-private fun ClassDef.isThumbnailEntry(): Boolean {
-    val instanceFields = fields.filterNot { AccessFlags.STATIC.isSet(it.accessFlags) }
-    return instanceFields.count { it.type == STRING } == 1 &&
-        instanceFields.count { it.type == "I" } >= 2 &&
-        instanceFields.all { it.type == STRING || it.type == "I" }
-}
-
-@Suppress("SameParameterValue")
-private fun <T> T?.requireValue(concept: String): T = this ?: error("Unable to resolve $concept")

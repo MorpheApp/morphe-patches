@@ -53,11 +53,13 @@ public final class JamPlayback {
     }
 
     public static void capture(Router value) {
+        if (!JamUI.enabled()) return;
         router = new WeakReference<>(value);
     }
 
     @SuppressWarnings("unused")
     public static void observe(NowUi value) {
+        if (!JamUI.enabled()) return;
         if (views.add(value) && JamMirror.active()) refresh();
     }
 

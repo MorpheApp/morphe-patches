@@ -32,6 +32,7 @@ public final class JamPalette {
 
     @SuppressWarnings("unused")
     public static boolean intercept(Source value) {
+        if (!JamUI.enabled()) return false;
         if (source.get() != value) {
             source = new WeakReference<>(value);
             if (artwork != null) update(artwork);
