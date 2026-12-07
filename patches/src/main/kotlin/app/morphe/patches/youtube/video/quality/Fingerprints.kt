@@ -535,7 +535,7 @@ internal fun getPlayingVideoCpnFingerprint(videoIdMethod: MethodReference) = obj
     definingClass = videoIdMethod.definingClass,
     name = videoIdMethod.name,
     returnType = "V",
-    parameters = videoIdMethod.parameterTypes.map { it.toString() },
+    parameters = videoIdMethod.parameterTypes,
     filters = listOf(
         fieldAccess( // CPN of the video of the event.
             opcode = Opcode.IGET_OBJECT,

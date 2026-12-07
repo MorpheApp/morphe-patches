@@ -117,7 +117,7 @@ internal class IdentityFieldGetterFingerprint(field: FieldReference) : Fingerpri
 
 internal class IdentityInterfaceMethodFingerprint(method: MethodReference) : Fingerprint(
     name = method.name,
-    parameters = method.parameterTypes.map(CharSequence::toString),
+    parameters = method.parameterTypes,
     returnType = method.returnType,
 )
 

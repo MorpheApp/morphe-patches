@@ -110,7 +110,7 @@ internal fun pageAnimationTypeFingerprint(method: MethodReference) = Fingerprint
     definingClass = method.definingClass,
     name = method.name,
     returnType = "I",
-    parameters = method.parameterTypes.map { it.toString() },
+    parameters = method.parameterTypes,
     filters = listOf(
         // Page animation type of the endpoint.
         fieldAccess(opcode = Opcode.IGET, type = "I"),
