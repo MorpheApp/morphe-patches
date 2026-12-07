@@ -1331,6 +1331,15 @@ Settings → Playback (or Autoplay) → Autoplay next video"</string>
     <string name="morphe_hide_view_count_summary">"Limitations:
 • Shorts shelves may still show view counts
 • Does not work with automotive layout"</string>
+    <!-- 'View channel' should be translated using the same localized wording YouTube displays for the button.
+          This button appears under the account name at the top of the 'You' tab. -->
+    <string name="morphe_hide_view_channel_button_title">Hide \'View channel\' button</string>
+    <!-- 'Visit channel' should be translated using the same localized wording YouTube displays for the button.
+          This button appears in the Subscriptions feed when a channel of the subscribed channels bar is selected. -->
+    <string name="morphe_hide_visit_channel_button_title">Hide \'Visit channel\' button</string>
+    <!-- 'Visit Community' should be translated using the same localized wording YouTube displays for the button.
+          This button appears in the Subscriptions feed when a channel of the subscribed channels bar is selected. -->
+    <string name="morphe_hide_visit_community_button_title">Hide \'Visit Community\' button</string>
     <string name="morphe_hide_web_search_results_title">Hide web search results</string>
     <string name="morphe_hide_web_search_results_summary">Hides \'Result from the web\' section from search results</string>
     <string name="morphe_hide_you_may_like_section_title">Hide \'You may like\' section</string>
@@ -2570,7 +2579,7 @@ Automatic recording stops in incognito, when account identity is unavailable, or
     <string name="morphe_custom_playback_speeds_parse_exception">Invalid custom playback speeds</string>
     <string name="morphe_custom_speed_menu_title">Custom playback speed menu</string>
     <string name="morphe_enable_playback_audio_pitch_controls_title">Enable audio pitch controls</string>
-    <string name="morphe_enable_playback_audio_pitch_controls_ai_hint">Voices sound high pitched or like chipmunks when sped up</string>
+    <string name="morphe_enable_playback_audio_pitch_controls_ai_hint">Voices sound high-pitched or like chipmunks when sped up</string>
     <string name="morphe_playback_audio_time_stretching_title">Audio time stretching</string>
     <string name="morphe_playback_audio_time_stretching_summary">Allows setting speed and pitch independently, may cause audio artifacts</string>
     <string name="morphe_restore_old_speed_menu_title">Restore old playback speed menu</string>
@@ -2708,7 +2717,7 @@ Tap here to open OpenRouter.ai"</string>
 
     <!-- misc.assistant.settingsAssistantPatch -->
     <string name="morphe_settings_assistant_hint">e.g. hide Shorts, skip sponsored segments, stop videos autoplaying</string>
-    <string name="morphe_settings_assistant_offtopic_note">I only find settings to customise and mod the YouTube app. Try something like \"hide Shorts\" or \"skip sponsored segments\".</string>
+    <string name="morphe_settings_assistant_offtopic_note">I only find settings to customize and mod the YouTube app. Try something like \"hide Shorts\" or \"skip sponsored segments\".</string>
     <string name="morphe_youtube_builtin_appearance_title">Appearance</string>
     <string name="morphe_youtube_builtin_appearance_path">Settings > General > Appearance</string>
     <string name="morphe_youtube_builtin_appearance_does">Picks a light or dark theme, or follows your phone.</string>
