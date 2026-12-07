@@ -52,6 +52,7 @@ import app.morphe.extension.shared.settings.Setting;
 import app.morphe.extension.shared.settings.SharedSettings;
 import app.morphe.extension.shared.settings.search.BaseSearchViewController;
 import app.morphe.extension.shared.settings.search.SearchAssistant;
+import app.morphe.extension.shared.settings.search.SparkleDrawable;
 import app.morphe.extension.shared.theme.ThemeUtils;
 import app.morphe.extension.shared.ui.CustomDialog;
 import app.morphe.extension.shared.ui.Dim;
@@ -141,6 +142,7 @@ final class AssistantSearch implements SearchAssistant {
                 entriesStale = true;
                 if (SharedSettings.SETTINGS_AI_SEARCH_TYPE.key.equals(key)) {
                     SettingsAssistant.onTypeChanged(this);
+                    updateSearchIcon();
                 }
             };
 
@@ -155,6 +157,13 @@ final class AssistantSearch implements SearchAssistant {
         cancelSearch();
         handler.removeCallbacksAndMessages(null);
         Setting.preferences.preferences.unregisterOnSharedPreferenceChangeListener(enabledListener);
+    }
+
+    private void updateSearchIcon() {
+        BaseSearchViewController controller = host.getSearchController();
+        if (controller != null) {
+            controller.updateSearchIcon(true);
+        }
     }
 
     boolean isClosed() {

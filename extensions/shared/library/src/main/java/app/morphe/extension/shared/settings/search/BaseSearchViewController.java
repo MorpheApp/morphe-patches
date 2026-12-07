@@ -63,9 +63,11 @@ import app.morphe.extension.shared.Logger;
 import app.morphe.extension.shared.ResourceType;
 import app.morphe.extension.shared.ResourceUtils;
 import app.morphe.extension.shared.Utils;
+import app.morphe.extension.shared.patches.SettingsAssistantPatch;
 import app.morphe.extension.shared.patches.SettingsNamePatch;
 import app.morphe.extension.shared.settings.BaseSettings;
 import app.morphe.extension.shared.settings.Setting;
+import app.morphe.extension.shared.settings.SharedSettings;
 import app.morphe.extension.shared.settings.preference.AbstractPreferenceFragment;
 import app.morphe.extension.shared.settings.preference.NewIndicatorSpan;
 import app.morphe.extension.shared.settings.preference.NoTitlePreferenceCategory;
@@ -95,6 +97,12 @@ public abstract class BaseSearchViewController {
     protected final Map<String, BaseSearchResultItem> keyToSearchItem;
     protected final Toolbar toolbar;
     protected MenuItem searchMenuItem;
+    @Nullable
+    private AiSearchIconDrawable aiSearchIcon;
+    @Nullable
+    private AiSearchBorderDrawable searchFieldBorder;
+    @Nullable
+    private AiSearchIconDrawable aiSearchFieldIcon;
     /**
      * Toolbar buttons next to the search button, hidden while searching.
      */
@@ -133,6 +141,12 @@ public abstract class BaseSearchViewController {
 
     protected static final int ID_MORPHE_SEARCH_VIEW = ResourceUtils.getIdentifierOrThrow(
             ResourceType.ID, "morphe_search_view");
+
+    private static boolean isAiSearchOn() {
+        return SettingsAssistantPatch.isPatchIncluded()
+                && SharedSettings.SETTINGS_AI_SEARCH_TYPE.isAvailable()
+                && SharedSettings.SETTINGS_AI_SEARCH_TYPE.get() != AiSearchType.NONE;
+    }
 
     /**
      * @return The search icon, bold or not depending on the Morphe UI setting, and colored like
@@ -204,9 +218,9 @@ public abstract class BaseSearchViewController {
         if (useWideSearchBar()) {
             // A search icon at the start, like the search bar of YouTube.
             // The icon of the search view itself is not shown with a search view that is never iconified.
-            Drawable searchIcon = getSearchIconDrawable();
-            searchIcon.setBounds(0, 0, Dim.dp20, Dim.dp20);
-            searchEditText.setCompoundDrawablesRelative(searchIcon, null, null, null);
+            searchFieldBorder = new AiSearchBorderDrawable(createBackgroundDrawable(), Dim.dp28);
+            searchView.setBackground(searchFieldBorder);
+            updateSearchFieldIcon(false);
             searchEditText.setCompoundDrawablePadding(Dim.dp8);
         }
 
@@ -310,6 +324,7 @@ public abstract class BaseSearchViewController {
                         openSearch();
                     }
                 });
+        updateSearchIcon(true);
 
         if (showLanguageAndAboutButtons()) {
             otherMenuItems.add(ToolbarButtons.addToolbarButton(toolbar,
@@ -317,6 +332,69 @@ public abstract class BaseSearchViewController {
             otherMenuItems.add(ToolbarButtons.addToolbarButton(toolbar,
                     ToolbarButtons.APP_INFO_ICON, ToolbarButtons.APP_INFO_ICON_BOLD,
                     str("morphe_about_screen_title"), this::showAboutDialog));
+        }
+    }
+
+    /**
+     * Shows the search icon with or without the AI badge, depending on whether AI search is on.
+     * In the wide search bar the icon is in the field, and the field border spins instead of the glow.
+     *
+     * @param pulse Glows or spins briefly if the badge is shown and the search is closed.
+     */
+    public void updateSearchIcon(boolean pulse) {
+        if (useWideSearchBar()) {
+            updateSearchFieldIcon(pulse);
+            return;
+        }
+        if (searchMenuItem == null) {
+            return;
+        }
+        if (isAiSearchOn()) {
+            if (aiSearchIcon == null) {
+                aiSearchIcon = new AiSearchIconDrawable(getSearchIconDrawable());
+            }
+            searchMenuItem.setIcon(aiSearchIcon);
+            if (pulse && !isSearchActive) {
+                aiSearchIcon.startPulse();
+            }
+        } else {
+            if (aiSearchIcon != null) {
+                aiSearchIcon.cancelPulse();
+            }
+            searchMenuItem.setIcon(getSearchIconDrawable());
+        }
+    }
+
+    private void updateSearchFieldIcon(boolean spin) {
+        boolean aiOn = isAiSearchOn();
+        Drawable icon;
+        if (aiOn) {
+            if (aiSearchFieldIcon == null) {
+                aiSearchFieldIcon = new AiSearchIconDrawable(getSearchIconDrawable());
+            }
+            icon = aiSearchFieldIcon;
+        } else {
+            if (searchFieldBorder != null) {
+                searchFieldBorder.cancelSpin();
+            }
+            icon = getSearchIconDrawable();
+        }
+        icon.setBounds(0, 0, Dim.dp20, Dim.dp20);
+        searchEditText.setCompoundDrawablesRelative(icon, null, null, null);
+        if (aiOn && spin && !isSearchActive && searchFieldBorder != null) {
+            searchFieldBorder.startSpin();
+        }
+    }
+
+    /**
+     * Stops the glow or the spinning border, such as when the search opens.
+     */
+    public void stopSearchIconPulse() {
+        if (aiSearchIcon != null) {
+            aiSearchIcon.cancelPulse();
+        }
+        if (searchFieldBorder != null) {
+            searchFieldBorder.cancelSpin();
         }
     }
 
@@ -728,6 +806,7 @@ public abstract class BaseSearchViewController {
             nativeBackCallback = PredictiveBackHandler.register(window, this::handleBackPress);
         }
 
+        stopSearchIconPulse();
         searchMenuItem.setVisible(false);
         for (MenuItem item : otherMenuItems) {
             item.setVisible(false);

@@ -17,7 +17,7 @@ import android.graphics.drawable.Drawable;
 import app.morphe.extension.shared.ui.Dim;
 
 /**
- * A small X, drawn in code like {@link SparkleDrawable} so no resource is needed.
+ * A small X, drawn in code like SparkleDrawable so no resource is needed.
  */
 final class CloseDrawable extends Drawable {
     private final Paint paint = new Paint(Paint.ANTI_ALIAS_FLAG);
