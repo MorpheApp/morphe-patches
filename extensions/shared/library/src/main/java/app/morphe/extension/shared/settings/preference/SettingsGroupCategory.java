@@ -11,6 +11,7 @@ import android.content.Context;
 import android.util.AttributeSet;
 import android.util.TypedValue;
 import android.view.View;
+import android.view.ViewGroup;
 import android.widget.TextView;
 
 import app.morphe.extension.shared.ui.Dim;
@@ -39,6 +40,16 @@ public class SettingsGroupCategory extends TitledPreferenceCategory {
     }
 
     @Override
+    protected View onCreateView(ViewGroup parent) {
+        if (hideTitleWithoutIcons() && !screensShowIcons()) {
+            // Zero height view, like NoTitlePreferenceCategory.
+            return new View(getContext());
+        }
+
+        return super.onCreateView(parent);
+    }
+
+    @Override
     protected void onBindView(View view) {
         super.onBindView(view);
 
@@ -59,8 +70,17 @@ public class SettingsGroupCategory extends TitledPreferenceCategory {
      * Without the menu icons the settings use a separate preferences file with all icons removed,
      * so the first preference of the section tells for all of them.
      */
-    protected boolean screensShowIcons() {
+    private boolean screensShowIcons() {
         return getPreferenceCount() > 0 && getPreference(0).getIcon() != null;
+    }
+
+    /**
+     * Method is modified during patching to return true for apps whose settings have no section titles,
+     * like the YouTube Music settings. Without the menu icons the section then shows no title,
+     * so the screens are one list.
+     */
+    private static boolean hideTitleWithoutIcons() {
+        return false;
     }
 
     /**
