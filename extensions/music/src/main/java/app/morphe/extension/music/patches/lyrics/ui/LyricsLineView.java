@@ -236,6 +236,7 @@ final class LyricsLineView extends TextView {
 
     private final LyricsFit.FittedState fittedState = new LyricsFit.FittedState();
     private int lastContentWidthPx = -1;
+    private int lastInvariantWidthPx = -1;
 
     int transStart = -1;
     int transEnd = -1;
@@ -1817,7 +1818,7 @@ final class LyricsLineView extends TextView {
     }
 
     private int contentWidthPx() {
-        return Math.max(1, getWidth() - getPaddingLeft() - getPaddingRight());
+        return LyricsLayoutCalc.contentWidthPx(getWidth(), getPaddingLeft(), getPaddingRight());
     }
 
     private int textOriginX() {
@@ -2111,12 +2112,48 @@ final class LyricsLineView extends TextView {
     }
 
     /**
-     * Rebuilds the layouts at the next measure. The width is not read here: before the pass
-     * settles it can be narrower than the final one, and a layout wrapped to it would stay.
+     * Rebuilds the layouts at the next measure. Only reached from a panel width change, so the
+     * cache clearing cannot interrupt a background vocal animation. The width is not read here:
+     * before the pass settles it can be narrower than the final one, and a layout wrapped to it
+     * would stay.
      */
     void invalidateForPanelSizeChange() {
         lastContentWidthPx = -1;
+        cachedLayout = null;
+        fittedState.width = -1;
+        releaseSyllableCache();
+        invalidate();
         requestLayout();
+    }
+
+    /** Re-apply non-layout visual invariants after a width change so a transient can't leave a
+     * line scaled/pivoted/translated as if centered in an over-wide row. Does not touch alignment. */
+    private void reapplyVisualInvariants() {
+        final int width = getWidth();
+        if (!LyricsLayoutCalc.shouldReapplyVisualInvariants(
+                width, lastInvariantWidthPx, isSecondary && secondaryAnimator != null)) {
+            return;
+        }
+        lastInvariantWidthPx = width;
+        if (getHeight() <= 0) return;
+        // duet inset lives on the ROW; lineView itself must have no horizontal padding.
+        if (getPaddingLeft() != 0 || getPaddingRight() != 0) {
+            super.setPadding(0, getPaddingTop(), 0, getPaddingBottom());
+        }
+        setPivotX(computeLinePivotX(width));
+        // A background vocal animation owns pivotY/scale; don't reset them mid-flight.
+        if (isSecondary && secondaryAnimator != null) return;
+        setPivotY(getHeight() * 0.5f);
+        setScaleX(lookCurScale);
+        setScaleY(lookCurScale);
+        if (getTranslationX() != 0f) setTranslationX(0f);
+    }
+
+    @Override
+    public void setPadding(int left, int top, int right, int bottom) {
+        // lineView never needs horizontal padding; duet inset lives on the row. Clearing at the
+        // source keeps contentW == viewW so lines don't wrap into an over-wide row.
+        super.setPadding(0, top, 0, bottom);
     }
 
     @Override
@@ -2162,6 +2199,7 @@ final class LyricsLineView extends TextView {
     @Override
     protected void onLayout(boolean changed, int left, int top, int right, int bottom) {
         super.onLayout(changed, left, top, right, bottom);
+        if (changed) reapplyVisualInvariants();
         if (isSecondary) {
             reportSecondaryLayoutHeight();
             final int margins = getLayoutParams() instanceof ViewGroup.MarginLayoutParams mlp

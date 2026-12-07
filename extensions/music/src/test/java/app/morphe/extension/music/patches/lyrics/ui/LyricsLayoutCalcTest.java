@@ -47,6 +47,22 @@ public class LyricsLayoutCalcTest {
     }
 
     @Test
+    public void contentWidthSubtractsPaddingWithPositiveFloor() {
+        assertEquals(400, LyricsLayoutCalc.contentWidthPx(500, 36, 64));
+        assertEquals(1, LyricsLayoutCalc.contentWidthPx(60, 36, 64));
+        assertEquals(1, LyricsLayoutCalc.contentWidthPx(0, 0, 0));
+    }
+
+    @Test
+    public void visualInvariantsReappliedOnlyOnWidthChangeWithoutAnimation() {
+        assertFalse(LyricsLayoutCalc.shouldReapplyVisualInvariants(0, -1, false));
+        assertTrue(LyricsLayoutCalc.shouldReapplyVisualInvariants(400, -1, false));
+        assertFalse(LyricsLayoutCalc.shouldReapplyVisualInvariants(400, 400, false));
+        assertTrue(LyricsLayoutCalc.shouldReapplyVisualInvariants(420, 400, false));
+        assertFalse(LyricsLayoutCalc.shouldReapplyVisualInvariants(420, 400, true));
+    }
+
+    @Test
     public void ltrNonDuetAllLeftAligned() {
         List<LyricsLine> lines = List.of(
                 line(0, 5000, LTR, false, false),

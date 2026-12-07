@@ -643,6 +643,12 @@ public final class LyricsPanelView extends FrameLayout
         };
         creditView.addOnLayoutChangeListener(footerContentLayoutListener);
         footerView.addOnLayoutChangeListener(footerContentLayoutListener);
+        linesContainer.addOnLayoutChangeListener((v, left, top, right, bottom, oldLeft, oldTop, oldRight, oldBottom) -> {
+            // Only the width reflows the lines; a height change alone keeps every line layout.
+            if (right - left != oldRight - oldLeft) {
+                post(this::relayoutAllLines);
+            }
+        });
         scrollView.addView(linesContainer, new FrameLayout.LayoutParams(
                 LayoutParams.MATCH_PARENT,
                 LayoutParams.WRAP_CONTENT));
