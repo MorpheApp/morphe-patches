@@ -43,6 +43,11 @@ public interface SearchAssistant {
     }
 
     /**
+     * @return If AI search is on, so the search icon shows the AI badge.
+     */
+    boolean isEnabled();
+
+    /**
      * Called each time the search opens.
      *
      * @return A view shown under the search bar above the recent searches, or null for none.

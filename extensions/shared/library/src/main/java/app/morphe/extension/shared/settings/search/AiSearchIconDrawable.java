@@ -7,8 +7,6 @@
 
 package app.morphe.extension.shared.settings.search;
 
-import android.animation.Animator;
-import android.animation.AnimatorListenerAdapter;
 import android.animation.ValueAnimator;
 import android.graphics.Canvas;
 import android.graphics.ColorFilter;
@@ -22,6 +20,8 @@ import android.graphics.Shader;
 import android.graphics.drawable.Drawable;
 import android.view.View;
 import android.view.animation.AccelerateDecelerateInterpolator;
+
+import androidx.annotation.Nullable;
 
 /**
  * Search icon with the AI sparkle badge; a glow pulses behind it while {@link #startPulse()} runs,
@@ -52,11 +52,15 @@ public final class AiSearchIconDrawable extends Drawable {
     private float glowRadius;
     private int glowAlpha;
     private int baseAlpha = 255;
+    @Nullable
     private ValueAnimator pulseAnimator;
 
+    /**
+     * @param searchIcon A mutated search icon, such as from
+     *                   {@link BaseSearchViewController#getSearchIconDrawable()}.
+     */
     public AiSearchIconDrawable(Drawable searchIcon) {
-        this.searchIcon = searchIcon.mutate();
-        glowPaint.setStyle(Paint.Style.FILL);
+        this.searchIcon = searchIcon;
         cutoutPaint.setXfermode(new PorterDuffXfermode(PorterDuff.Mode.CLEAR));
     }
 
@@ -130,10 +134,7 @@ public final class AiSearchIconDrawable extends Drawable {
     }
 
     @Override
-    public void setColorFilter(ColorFilter colorFilter) {
-        if (colorFilter == null) {
-            return;
-        }
+    public void setColorFilter(@Nullable ColorFilter colorFilter) {
         // Tint only the base search icon so the sparkle and glow keep their own colors.
         searchIcon.setColorFilter(colorFilter);
         invalidateSelf();
@@ -168,25 +169,6 @@ public final class AiSearchIconDrawable extends Drawable {
             glowAlpha = (int) anim.getAnimatedValue();
             invalidateSelf();
         });
-        animator.addListener(new AnimatorListenerAdapter() {
-            private boolean cancelled;
-
-            @Override
-            public void onAnimationCancel(Animator animation) {
-                cancelled = true;
-            }
-
-            @Override
-            public void onAnimationEnd(Animator animation) {
-                if (pulseAnimator == animation) {
-                    pulseAnimator = null;
-                }
-                if (!cancelled) {
-                    glowAlpha = 0;
-                    invalidateSelf();
-                }
-            }
-        });
         pulseAnimator = animator;
         animator.start();
     }
@@ -196,9 +178,8 @@ public final class AiSearchIconDrawable extends Drawable {
      */
     public void cancelPulse() {
         if (pulseAnimator != null) {
-            ValueAnimator animator = pulseAnimator;
+            pulseAnimator.cancel();
             pulseAnimator = null;
-            animator.cancel();
         }
         glowAlpha = 0;
         invalidateSelf();

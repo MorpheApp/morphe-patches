@@ -302,6 +302,11 @@ final class AssistantSearch implements SearchAssistant {
 
     // endregion
 
+    @Override
+    public boolean isEnabled() {
+        return SettingsAssistant.isEnabled();
+    }
+
     // region Guide
 
     @Nullable

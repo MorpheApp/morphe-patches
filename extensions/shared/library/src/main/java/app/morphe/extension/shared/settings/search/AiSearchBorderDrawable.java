@@ -7,8 +7,6 @@
 
 package app.morphe.extension.shared.settings.search;
 
-import android.animation.Animator;
-import android.animation.AnimatorListenerAdapter;
 import android.animation.ValueAnimator;
 import android.graphics.Canvas;
 import android.graphics.ColorFilter;
@@ -20,13 +18,18 @@ import android.graphics.Rect;
 import android.graphics.RectF;
 import android.graphics.SweepGradient;
 import android.graphics.drawable.Drawable;
+import android.graphics.drawable.GradientDrawable;
 import android.view.animation.LinearInterpolator;
+
+import androidx.annotation.Nullable;
+
+import java.util.Arrays;
 
 import app.morphe.extension.shared.ui.Dim;
 
 /**
- * The search field background; while AI search is on, a Gemini-gradient border spins around it
- * briefly, then fades out.
+ * The search field background. {@link #startSpin()} spins a border with the colors of the
+ * AI sparkle around it, then fades the border out.
  */
 public final class AiSearchBorderDrawable extends Drawable {
 
@@ -35,8 +38,9 @@ public final class AiSearchBorderDrawable extends Drawable {
     // Fraction of the spin where the border starts fading out.
     private static final float FADE_START = 0.75f;
     private static final int[] BORDER_COLORS = buildBorderColors();
+    private static final float BORDER_WIDTH = Dim.dp2;
 
-    private final Drawable background;
+    private final GradientDrawable background;
     private final float cornerRadius;
     private final Paint borderPaint = new Paint(Paint.ANTI_ALIAS_FLAG);
     private final RectF borderRect = new RectF();
@@ -45,19 +49,22 @@ public final class AiSearchBorderDrawable extends Drawable {
     private SweepGradient sweepGradient;
     private float angle;
     private int borderAlpha;
+    @Nullable
     private ValueAnimator spinAnimator;
 
-    public AiSearchBorderDrawable(Drawable background, float cornerRadius) {
+    public AiSearchBorderDrawable(GradientDrawable background) {
         this.background = background;
-        this.cornerRadius = cornerRadius;
+        this.cornerRadius = background.getCornerRadius();
         borderPaint.setStyle(Paint.Style.STROKE);
-        borderPaint.setStrokeWidth(Dim.dp2);
+        borderPaint.setStrokeWidth(BORDER_WIDTH);
     }
 
+    /**
+     * @return The sparkle colors, with the first color again at the end so the sweep has no seam.
+     */
     private static int[] buildBorderColors() {
         int[] base = SparkleDrawable.GRADIENT_COLORS;
-        int[] colors = new int[base.length + 1];
-        System.arraycopy(base, 0, colors, 0, base.length);
+        int[] colors = Arrays.copyOf(base, base.length + 1);
         colors[base.length] = base[0];
         return colors;
     }
@@ -66,7 +73,7 @@ public final class AiSearchBorderDrawable extends Drawable {
     protected void onBoundsChange(Rect bounds) {
         super.onBoundsChange(bounds);
         background.setBounds(bounds);
-        float inset = Dim.dp2 * 0.5f;
+        float inset = BORDER_WIDTH * 0.5f;
         borderRect.set(bounds.left + inset, bounds.top + inset, bounds.right - inset, bounds.bottom - inset);
         if (bounds.isEmpty()) {
             sweepGradient = null;
@@ -104,28 +111,9 @@ public final class AiSearchBorderDrawable extends Drawable {
                 borderAlpha = 255;
             } else {
                 float fadeFraction = (fraction - FADE_START) / (1f - FADE_START);
-                borderAlpha = Math.max(0, Math.round(255f * (1f - fadeFraction)));
+                borderAlpha = Math.round(255f * (1f - fadeFraction));
             }
             invalidateSelf();
-        });
-        animator.addListener(new AnimatorListenerAdapter() {
-            private boolean cancelled;
-
-            @Override
-            public void onAnimationCancel(Animator animation) {
-                cancelled = true;
-            }
-
-            @Override
-            public void onAnimationEnd(Animator animation) {
-                if (spinAnimator == animation) {
-                    spinAnimator = null;
-                }
-                if (!cancelled) {
-                    borderAlpha = 0;
-                    invalidateSelf();
-                }
-            }
         });
         spinAnimator = animator;
         animator.start();
@@ -136,9 +124,8 @@ public final class AiSearchBorderDrawable extends Drawable {
      */
     public void cancelSpin() {
         if (spinAnimator != null) {
-            ValueAnimator animator = spinAnimator;
+            spinAnimator.cancel();
             spinAnimator = null;
-            animator.cancel();
         }
         borderAlpha = 0;
         invalidateSelf();
@@ -151,7 +138,7 @@ public final class AiSearchBorderDrawable extends Drawable {
     }
 
     @Override
-    public void setColorFilter(ColorFilter colorFilter) {
+    public void setColorFilter(@Nullable ColorFilter colorFilter) {
         background.setColorFilter(colorFilter);
         invalidateSelf();
     }
