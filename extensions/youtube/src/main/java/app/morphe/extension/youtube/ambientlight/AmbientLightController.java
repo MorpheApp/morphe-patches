@@ -645,7 +645,10 @@ public final class AmbientLightController {
             }
             // The page fades too, without the player moving. A panel over the player hides the
             // video, and the surfaces leave the video out, so the window draws the light.
-            if (isSliding() || SeeThroughPage.isPageContentFading() || SeeThroughPage.isPanelOverPlayer()) onMoved();
+            if (isSliding() || SeeThroughPage.isPageContentFading() || SeeThroughPage.isPanelOverPlayer()
+                    || isPlayerPanelOverVideo(layout)) {
+                onMoved();
+            }
             if (veiled) SeeThroughPage.invalidateMovedLight();
         } catch (Exception ex) {
             Logger.printException(() -> "onPreDraw failure", ex);
@@ -757,15 +760,16 @@ public final class AmbientLightController {
 
         // A panel of the player takes one side of the player, over all of its height.
         final boolean hasPanel = SeeThroughPage.playerPanel(panelBounds) && panelBounds[1] <= top
-                && panelBounds[3] >= bottom && (panelBounds[0] >= videoBounds[2] || panelBounds[2] <= videoBounds[0]);
+                && panelBounds[3] >= bottom && panelBounds[0] < right && panelBounds[2] > left
+                && panelBounds[2] > panelBounds[0];
         // This runs for every frame the app draws, and the answer rarely changes.
         int[] geometry = {left, top, right, bottom, videoBounds[0], videoBounds[1], videoBounds[2], videoBounds[3],
                 root.getWidth(), root.getHeight(), panelBounds[0], panelBounds[1], panelBounds[2], panelBounds[3]};
         if (layout != null && Arrays.equals(geometry, lastGeometry)) return;
         lastGeometry = geometry;
 
-        // A video that fills the window leaves no room for light.
-        final boolean hasLight = videoBounds[0] >= MIN_RECT_SIZE || videoBounds[1] >= MIN_RECT_SIZE
+        // A video that fills the window leaves no room for light, unless a panel lies over it.
+        final boolean hasLight = hasPanel || videoBounds[0] >= MIN_RECT_SIZE || videoBounds[1] >= MIN_RECT_SIZE
                 || root.getWidth() - videoBounds[2] >= MIN_RECT_SIZE || root.getHeight() - videoBounds[3] >= MIN_RECT_SIZE;
         // Without regions: the window draws the light until the player rests.
         layout = new Layout(videoBounds, new int[]{left, top, right, bottom}, hasPanel ? panelBounds.clone() : null,
@@ -786,6 +790,21 @@ public final class AmbientLightController {
         PlayerType type = PlayerType.getCurrent();
         return type == PlayerType.WATCH_WHILE_SLIDING_MAXIMIZED_FULLSCREEN
                 || type == PlayerType.WATCH_WHILE_SLIDING_MINIMIZED_MAXIMIZED;
+    }
+
+    /**
+     * @return If a panel of the player overlaps the video, as with a stretched or zoomed video.
+     *         The surface leaves the video out, so the window draws the light over the covered part.
+     */
+    private static boolean isPlayerPanelOverVideo(@Nullable Layout current) {
+        if (current == null || current.panel() == null) return false;
+        int[] panel = current.panel();
+        int[] video = current.video();
+        return panel[0] < video[2] && panel[2] > video[0] && panel[1] < video[3] && panel[3] > video[1];
+    }
+
+    private static boolean isPanelAtEnd(int[] panel, int[] player) {
+        return panel[0] + panel[2] >= player[0] + player[2];
     }
 
     /**
@@ -847,7 +866,7 @@ public final class AmbientLightController {
             if (!active || !veiled) return;
             final long now = SystemClock.uptimeMillis();
             // The surface cannot fade with the page, which a player that is held on its way leaves faded.
-            if (isSliding() || SeeThroughPage.isPanelOverPlayer()) lastMove = now;
+            if (isSliding() || SeeThroughPage.isPanelOverPlayer() || isPlayerPanelOverVideo(layout)) lastMove = now;
             if (now - lastMove < REST_MS) {
                 mainHandler.postDelayed(unveilRunnable, REST_MS - (now - lastMove));
                 return;
@@ -917,7 +936,7 @@ public final class AmbientLightController {
 
         // The part of the player the video does not cover. A panel of the player has text, so
         // the light under it is the light of a page.
-        int[] panel = current.panel();
+        int[] panel = isPlayerPanelOverVideo(current) ? null : current.panel();
         final int playerLeft = panel != null && panel[2] <= videoBounds[0] ? Math.max(left, panel[2]) : left;
         final int playerRight = panel != null && panel[0] >= videoBounds[2] ? Math.min(right, panel[0]) : right;
         if (current.hasLight() && player instanceof FrameLayout) {
@@ -1205,8 +1224,18 @@ public final class AmbientLightController {
             AmbientLightMath.toLinear(new int[]{pageColor}, pageLinear);
             final float toGridX = width / (float) current.windowWidth();
             final float toGridY = height / (float) current.windowHeight();
-            float[] gridVideo = {current.video()[0] * toGridX, current.video()[1] * toGridY,
-                    current.video()[2] * toGridX, current.video()[3] * toGridY};
+            int visibleLeft = current.video()[0];
+            int visibleRight = current.video()[2];
+            int[] panel = current.panel();
+            if (panel != null) {
+                if (isPanelAtEnd(panel, current.player())) {
+                    visibleRight = Math.max(visibleLeft, Math.min(visibleRight, panel[0]));
+                } else {
+                    visibleLeft = Math.min(visibleRight, Math.max(visibleLeft, panel[2]));
+                }
+            }
+            float[] gridVideo = {visibleLeft * toGridX, current.video()[1] * toGridY,
+                    visibleRight * toGridX, current.video()[3] * toGridY};
             AmbientLightMath.soften(light, lightSoft, lightScratch, width, height, gridVideo, pageLinear, blur);
             final boolean coverMoved = chooseCover(current, width, height);
 
@@ -1514,7 +1543,7 @@ public final class AmbientLightController {
             // window. What the panel leaves free counts as the player.
             final int panelLeft = panel[0] * width / current.windowWidth();
             final int panelRight = (panel[2] * width + current.windowWidth() - 1) / current.windowWidth();
-            final boolean atEnd = panel[0] >= current.video()[2];
+            final boolean atEnd = isPanelAtEnd(panel, current.player());
             wantedCover = AmbientLightMath.readabilityCover(light, width, height, height, 0,
                     atEnd ? 0 : panelRight, atEnd ? panelLeft : width, darkPage);
         } else if (SeeThroughPage.contentAlpha() == 0f) {
@@ -1543,6 +1572,7 @@ public final class AmbientLightController {
      * cover, also while the video is paused.
      */
     static void onPanelChanged() {
+        updateLayout();
         settled = false;
         stillCaptures.set(0);
         scheduleTick();
