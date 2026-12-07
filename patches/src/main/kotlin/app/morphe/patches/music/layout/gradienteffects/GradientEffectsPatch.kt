@@ -5,42 +5,62 @@
  * See the included NOTICE file for GPLv3 Section 7 terms that apply to this code.
  */
 
-package app.morphe.patches.music.layout.playerbackground
+package app.morphe.patches.music.layout.gradienteffects
 
+import app.morphe.patcher.extensions.InstructionExtensions.addInstruction
 import app.morphe.patcher.extensions.InstructionExtensions.addInstructions
 import app.morphe.patcher.extensions.InstructionExtensions.getInstruction
 import app.morphe.patcher.patch.patch
 import app.morphe.patcher.util.getReference
 import app.morphe.patches.music.layout.miniplayer.SwitchToggleColorFingerprint
 import app.morphe.patches.music.misc.extension.sharedExtensionPatch
+import app.morphe.patches.music.misc.litho.filter.lithoFilterPatch
 import app.morphe.patches.music.misc.settings.PreferenceScreen
 import app.morphe.patches.music.misc.settings.settingsPatch
 import app.morphe.patches.music.shared.Constants.COMPATIBILITY_YOUTUBE_MUSIC
+import app.morphe.patches.shared.misc.litho.filter.addLithoFilter
+import app.morphe.patches.shared.misc.settings.preference.PreferenceScreenPreference
+import app.morphe.patches.shared.misc.settings.preference.PreferenceScreenPreference.Sorting
 import app.morphe.patches.shared.misc.settings.preference.SwitchPreference
 import app.morphe.util.indexOfFirstInstructionOrThrow
 import com.android.tools.smali.dexlib2.Opcode
+import com.android.tools.smali.dexlib2.iface.instruction.OneRegisterInstruction
 import com.android.tools.smali.dexlib2.iface.instruction.ReferenceInstruction
 import com.android.tools.smali.dexlib2.iface.reference.FieldReference
 
 private const val EXTENSION_CLASS =
-    "Lapp/morphe/extension/music/patches/DisablePlayerBackgroundGradientPatch;"
+    "Lapp/morphe/extension/music/patches/GradientEffectsPatch;"
+
+private const val GRADIENT_EFFECTS_FILTER =
+    "Lapp/morphe/extension/music/patches/components/GradientEffectsFilter;"
 
 @Suppress("unused")
-val disablePlayerBackgroundGradientPatch = patch(
-    name = "Disable player background gradient",
-    description = "Adds an option to disable the album-art gradient background color effect in the music player."
+val gradientEffectsPatch = patch(
+    name = "Gradient effects",
+    description = "Adds options to disable gradient background effects in the player, Home tab, and playlist or album headers."
 ) {
     dependsOn(
         sharedExtensionPatch,
         settingsPatch,
+        lithoFilterPatch,
     )
 
     compatibleWith(COMPATIBILITY_YOUTUBE_MUSIC)
 
     execute {
-        PreferenceScreen.PLAYER.addPreferences(
-            SwitchPreference("morphe_music_disable_player_background_gradient", summary = true)
+        PreferenceScreen.APPEARANCE.addPreferences(
+            PreferenceScreenPreference(
+                key = "morphe_music_gradient_effects_screen",
+                sorting = Sorting.UNSORTED,
+                preferences = setOf(
+                    SwitchPreference("morphe_music_disable_player_background_gradient", summary = true),
+                    SwitchPreference("morphe_music_disable_home_tab_gradient", summary = true),
+                    SwitchPreference("morphe_music_disable_header_gradient", summary = true),
+                )
+            )
         )
+
+        addLithoFilter(GRADIENT_EFFECTS_FILTER)
 
         PlayerBackgroundGradientFingerprint.method.addInstructions(
             0,
@@ -86,6 +106,19 @@ val disablePlayerBackgroundGradientPatch = patch(
                     nop
                 """
             )
+        }
+
+        HomeTabBackdropFingerprint.let {
+            it.method.apply {
+                val checkCastIndex = it.instructionMatches.last().index
+                val viewRegister = getInstruction<OneRegisterInstruction>(checkCastIndex).registerA
+
+                addInstruction(
+                    checkCastIndex + 1,
+                    "invoke-static/range { v$viewRegister .. v$viewRegister }, " +
+                            "$EXTENSION_CLASS->hideHomeBackdrop(Landroid/view/View;)V"
+                )
+            }
         }
     }
 }

@@ -7,13 +7,16 @@
 
 package app.morphe.extension.music.patches;
 
+import android.view.View;
+
 import androidx.annotation.ColorInt;
+import androidx.annotation.Nullable;
 
 import app.morphe.extension.music.settings.Settings;
 import app.morphe.extension.shared.theme.ThemeUtils;
 
 @SuppressWarnings("unused")
-public final class DisablePlayerBackgroundGradientPatch {
+public final class GradientEffectsPatch {
 
     public static boolean disablePlayerBackgroundGradient() {
         return Settings.DISABLE_PLAYER_BACKGROUND_GRADIENT.get();
@@ -22,5 +25,11 @@ public final class DisablePlayerBackgroundGradientPatch {
     @ColorInt
     public static int getPlayerBackgroundColor() {
         return ThemeUtils.getThemeDarkColor();
+    }
+
+    public static void hideHomeBackdrop(@Nullable View view) {
+        if (view != null && Settings.DISABLE_HOME_TAB_GRADIENT.get()) {
+            view.setVisibility(View.GONE);
+        }
     }
 }
