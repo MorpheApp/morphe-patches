@@ -28,7 +28,7 @@ internal object Constants {
                 isExperimental = true,
             ),
             AppTarget(
-                version = "9.44.53",  // Last version for Android 8.0
+                version = "9.44.56",  // Last version for Android 8.0
                 minSdk = 26,
                 isExperimental = true,
             ),
