@@ -24,6 +24,19 @@ final class LyricsLayoutCalc {
     private LyricsLayoutCalc() {
     }
 
+    static int duetSideInsetPx(int widthPx, int minPx) {
+        return Math.max(minPx, (int) (widthPx * 0.18f));
+    }
+
+    static int contentWidthPx(int viewWidthPx, int paddingLeftPx, int paddingRightPx) {
+        return Math.max(1, viewWidthPx - paddingLeftPx - paddingRightPx);
+    }
+
+    static boolean shouldReapplyVisualInvariants(int widthPx, int lastWidthPx,
+                                                 boolean secondaryAnimating) {
+        return widthPx > 0 && widthPx != lastWidthPx && !secondaryAnimating;
+    }
+
     /** A line with no end of its own is taken to last at least this long, and at most the max. */
     static final long UNENDED_LINE_MIN_MS = 1000L;
     static final long UNENDED_LINE_MAX_MS = 4500L;

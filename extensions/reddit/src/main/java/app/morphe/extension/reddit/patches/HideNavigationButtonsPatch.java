@@ -15,7 +15,6 @@ import java.util.Collection;
 import java.util.HashMap;
 import java.util.HashSet;
 import java.util.LinkedHashMap;
-import java.util.LinkedHashSet;
 import java.util.List;
 import java.util.Map;
 import java.util.Set;
@@ -52,6 +51,13 @@ public final class HideNavigationButtonsPatch {
     public interface NavigationScreenInterface {
         // Methods are added during patching.
         void patch_openTab(Object tabModel, Object params);
+
+        @Nullable
+        Object patch_createProfileScreen(String destination);
+
+        boolean patch_pushScreen(Object screen);
+
+        void patch_longClickProfileTab(Object tabModel);
     }
 
     /**
@@ -95,6 +101,12 @@ public final class HideNavigationButtonsPatch {
     public static final String TAB_POST = "Post";
     public static final String TAB_PROFILE = "Profile";
     public static final String TAB_SEARCH = "Search";
+
+    /**
+     * Names of UserProfileDestination constants, the tab a profile screen opens at.
+     */
+    static final String PROFILE_DESTINATION_POSTS = "POSTS";
+    static final String PROFILE_DESTINATION_SAVED = "SAVED";
 
     /**
      * Prefix of a tab name in the setting that marks the tab as removed.
@@ -162,7 +174,7 @@ public final class HideNavigationButtonsPatch {
      * @return The maximum number of navigation bar buttons.
      */
     public static int getMaxVisibleTabs(boolean searchTabInBar) {
-        return GlassNavigationBarPatch.isSearchButtonActive() && !searchTabInBar
+        return GlassNavigationBarPatch.isSearchButtonEnabled() && !searchTabInBar
                 ? MAX_VISIBLE_TABS_WITH_SEARCH_BUTTON
                 : MAX_VISIBLE_TABS;
     }
@@ -197,11 +209,11 @@ public final class HideNavigationButtonsPatch {
         return reorderSupported;
     }
 
-    public static boolean isUnremovable(String name) {
+    public static boolean isRemovable(String name) {
         if (TAB_PROFILE.equals(name)) {
-            return !NavigationProfileButtonPatch.isPatchIncluded();
+            return NavigationProfileButtonPatch.isPatchIncluded();
         }
-        return TAB_HOME.equals(name);
+        return !TAB_HOME.equals(name);
     }
 
     @Nullable
@@ -215,13 +227,58 @@ public final class HideNavigationButtonsPatch {
                 && navigationParams != null;
     }
 
-    public static void openProfileTab() {
+    private static void openProfileTab() {
         Object screen = navigationScreenRef.get();
         Object model = profileTabModel;
         Object params = navigationParams;
         if (screen instanceof NavigationScreenInterface navigationScreen && model != null && params != null) {
             navigationScreen.patch_openTab(model, params);
         }
+    }
+
+    /**
+     * Does what long pressing the Profile tab does, which opens the account switcher.
+     */
+    static void longClickProfileTab() {
+        Object screen = navigationScreenRef.get();
+        Object model = profileTabModel;
+        if (screen instanceof NavigationScreenInterface navigationScreen && model != null) {
+            navigationScreen.patch_longClickProfileTab(model);
+        }
+    }
+
+    /**
+     * Opens the profile of the signed-in user over the current tab, or the Profile tab if that is not possible.
+     */
+    public static void openProfileScreen() {
+        openProfileScreen(PROFILE_DESTINATION_POSTS);
+    }
+
+    /**
+     * Opens the profile of the signed-in user over the current tab, or the Profile tab if that is not possible.
+     *
+     * @param destination Profile tab the screen opens at, one of the PROFILE_DESTINATION constants.
+     * @return If the profile screen was opened, and not the Profile tab.
+     */
+    static boolean openProfileScreen(String destination) {
+        try {
+            Object screen = navigationScreenRef.get();
+            if (screen instanceof NavigationScreenInterface navigationScreen) {
+                Object profileScreen = navigationScreen.patch_createProfileScreen(destination);
+                if (profileScreen != null) {
+                    if (PostSidePanelPatch.isPatchIncluded()) {
+                        PostSidePanelPatch.setOpenedFromProfileButton(profileScreen);
+                    }
+                    if (navigationScreen.patch_pushScreen(profileScreen)) {
+                        return true;
+                    }
+                }
+            }
+        } catch (Exception ex) {
+            Logger.printException(() -> "openProfileScreen failure", ex);
+        }
+        openProfileTab();
+        return false;
     }
 
     /**
@@ -252,7 +309,7 @@ public final class HideNavigationButtonsPatch {
             boolean removed = token.startsWith(REMOVED_PREFIX);
             String name = removed ? token.substring(REMOVED_PREFIX.length()).trim() : token;
             if (!name.isEmpty() && !tabs.containsKey(name)) {
-                tabs.put(name, removed && !isUnremovable(name));
+                tabs.put(name, removed && isRemovable(name));
             }
         }
         return tabs;
@@ -309,7 +366,7 @@ public final class HideNavigationButtonsPatch {
             extra = new HashSet<>(extraTabs);
         }
 
-        // Tabs the setting doesn't mention keep their app position relative to their neighbours.
+        // Tabs the setting doesn't mention keep their app position relative to their neighbors.
         List<String> appList = new ArrayList<>(appOrder);
         for (int i = 0, size = appList.size(); i < size; i++) {
             String tab = appList.get(i);
@@ -540,8 +597,7 @@ public final class HideNavigationButtonsPatch {
                 }
             }
             result.addAll(unmappedItems);
-            NavigationShortcutHighlight.setShortcutsInBar(visibleNames.contains(NavigationShortcuts.FAVORITE_ID)
-                    || visibleNames.contains(NavigationShortcuts.CUSTOM_FEED_ID));
+            NavigationShortcutHighlight.setShortcutsInBar(NavigationShortcuts.hasSelectableShortcut(visibleNames));
             return result;
         } catch (Exception ex) {
             Logger.printException(() -> "editNavigationTabs failure", ex);

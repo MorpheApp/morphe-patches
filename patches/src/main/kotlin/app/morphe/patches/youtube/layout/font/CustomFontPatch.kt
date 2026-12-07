@@ -11,6 +11,7 @@ package app.morphe.patches.youtube.layout.font
 import app.morphe.patcher.extensions.InstructionExtensions.addInstructions
 import app.morphe.patcher.extensions.InstructionExtensions.getInstruction
 import app.morphe.patcher.patch.PatchException
+import app.morphe.patcher.util.findFreeRegister
 import app.morphe.patches.shared.layout.font.EXTENSION_CLASS
 import app.morphe.patches.shared.layout.font.baseCustomFontPatch
 import app.morphe.patches.youtube.misc.extension.hooks.YouTubeApplicationInitFingerprint
@@ -22,6 +23,7 @@ import app.morphe.patches.youtube.misc.settings.settingsPatch
 import app.morphe.patches.youtube.shared.Constants.COMPATIBILITY_YOUTUBE
 import com.android.tools.smali.dexlib2.iface.instruction.FiveRegisterInstruction
 import com.android.tools.smali.dexlib2.iface.instruction.OneRegisterInstruction
+import com.android.tools.smali.dexlib2.iface.instruction.ReferenceInstruction
 
 @Suppress("unused")
 val customFontPatch = baseCustomFontPatch(
@@ -45,16 +47,28 @@ val customFontPatch = baseCustomFontPatch(
                     val call = getInstruction<FiveRegisterInstruction>(index)
                     val weightRegister = call.registerE
                     val styleRegister = call.registerF
-                    val fontSettingsRegister = call.registerG
                     val resultRegister = getInstruction<OneRegisterInstruction>(index + 1).registerA
-                    if (resultRegister in listOf(weightRegister, styleRegister, fontSettingsRegister)) {
+
+                    val fontNameIndex = it.instructionMatches.last().index
+                    val fontNameMethod = getInstruction<ReferenceInstruction>(fontNameIndex).reference
+                    val fontTypeRegister = getInstruction<FiveRegisterInstruction>(fontNameIndex).registerC
+                    if (resultRegister in listOf(weightRegister, styleRegister, fontTypeRegister)) {
                         throw PatchException("Font provider result overwrites a parameter register")
                     }
+                    val fontNameRegister = findFreeRegister(
+                        index + 2,
+                        resultRegister,
+                        weightRegister,
+                        styleRegister,
+                        fontTypeRegister
+                    )
 
                     addInstructions(
                         index + 2,
                         """
-                            invoke-static { v$resultRegister, v$weightRegister, v$styleRegister, v$fontSettingsRegister }, $EXTENSION_CLASS->getCustomTypeface(Landroid/graphics/Typeface;IILjava/lang/String;)Landroid/graphics/Typeface;
+                            invoke-static { v$fontTypeRegister }, $fontNameMethod
+                            move-result-object v$fontNameRegister
+                            invoke-static { v$resultRegister, v$fontNameRegister, v$weightRegister, v$styleRegister }, $EXTENSION_CLASS->getCustomTypeface(Landroid/graphics/Typeface;Ljava/lang/String;II)Landroid/graphics/Typeface;
                             move-result-object v$resultRegister
                         """
                     )

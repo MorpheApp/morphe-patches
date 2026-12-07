@@ -26,12 +26,17 @@ public class AuthUtils {
     private static String pageId = "";
     @NonNull
     private static String visitorId = "";
-    private static boolean incognitoStatus = false;
+    private static volatile boolean incognitoStatus;
+    private static volatile Object accountEpoch = new Object();
+
+    public static Object getAccountEpoch() {
+        return accountEpoch;
+    }
 
     /**
      * Injection point.
      */
-    public static void setRequestHeaders(String url, Map<String, String> requestHeaders) {
+    public static synchronized void setRequestHeaders(String url, Map<String, String> requestHeaders) {
         if (requestHeaders != null && !requestHeaders.isEmpty()) {
             String newlyLoadedAuthorization = requestHeaders.get(AUTHORIZATION_HEADER);
             String newlyLoadedVisitorId = requestHeaders.get(VISITOR_ID_HEADER);
@@ -47,19 +52,26 @@ public class AuthUtils {
     /**
      * Injection point.
      */
-    public static void setPageId(@Nullable String newlyPageIDHeaderValue) {
+    public static synchronized void setPageId(@Nullable String newlyPageIDHeaderValue) {
         if (newlyPageIDHeaderValue != null && !pageId.equals(newlyPageIDHeaderValue)) {
             pageId = newlyPageIDHeaderValue;
+            accountEpoch = new Object();
 
-            Logger.printDebug(() -> "new PageID Header value loaded: " + newlyPageIDHeaderValue);
+            Logger.printDebug(() -> "Account PageID changed");
         }
     }
 
     /**
      * Injection point.
      */
-    public static void setIncognitoStatus(boolean newlyLoadedIncognitoStatus) {
+    public static synchronized void setIncognitoStatus(boolean newlyLoadedIncognitoStatus) {
+        if (incognitoStatus == newlyLoadedIncognitoStatus) return;
         incognitoStatus = newlyLoadedIncognitoStatus;
+        accountEpoch = new Object();
+    }
+
+    public static boolean isIncognito() {
+        return incognitoStatus;
     }
 
     public static Map<String, String> getRequestHeader() {

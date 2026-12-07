@@ -1,6 +1,6 @@
 /*
  * Copyright 2026 Morphe.
- * https://github.com/MorpheApp/morphe-patches
+ * https://github.com/MorpheApp/morphe-patches/pull/5739
  *
  * Original hard forked code:
  * https://github.com/ReVanced/revanced-patches/commit/724e6d61b2ecd868c1a9a37d465a688e83a74799
@@ -15,7 +15,10 @@ import app.morphe.patcher.extensions.InstructionExtensions.addInstructions
 import app.morphe.patcher.extensions.InstructionExtensions.getInstruction
 import app.morphe.patcher.patch.patch
 import app.morphe.patches.shared.misc.settings.preference.ListPreference
+import app.morphe.patches.shared.misc.settings.preference.NonInteractivePreference
 import app.morphe.patches.youtube.misc.extension.sharedExtensionPatch
+import app.morphe.patches.youtube.misc.playservice.is_21_30_or_greater
+import app.morphe.patches.youtube.misc.playservice.versionCheckPatch
 import app.morphe.patches.youtube.misc.settings.settingsPatch
 import app.morphe.patches.youtube.shared.hookVideoStarted
 import app.morphe.patches.youtube.shared.startVideoInformerPatch
@@ -26,7 +29,7 @@ import com.android.tools.smali.dexlib2.iface.instruction.OneRegisterInstruction
 import com.android.tools.smali.dexlib2.iface.instruction.TwoRegisterInstruction
 
 private const val EXTENSION_CLASS =
-    "Lapp/morphe/extension/youtube/patches/AutoCaptionsPatch;"
+    "Lapp/morphe/extension/youtube/patches/captions/AutoCaptionsPatch;"
 
 internal val autoCaptionsPatch = patch(
     description = "Adds an option to disable captions from being automatically enabled.",
@@ -35,35 +38,54 @@ internal val autoCaptionsPatch = patch(
         sharedExtensionPatch,
         settingsPatch,
         startVideoInformerPatch,
-        videoInformationPatch
+        videoInformationPatch,
+        versionCheckPatch,
     )
 
     execute {
-        settingsMenuCaptionGroup.add(
-            ListPreference("morphe_auto_captions_style")
-        )
+        settingsMenuCaptionGroup.add(ListPreference(
+            "morphe_auto_captions_style",
+            tag = "app.morphe.extension.youtube.settings.preference.captions.CaptionVisibilityPreference",
+        ))
+
+        // Known languages use the audio accepted for playback, which is hooked in 21.30+.
+        if (is_21_30_or_greater) {
+            installKnownCaptionAudioHooks()
+            settingsMenuCaptionGroup.add(NonInteractivePreference(
+                "morphe_caption_known_audio_languages",
+                tag = "app.morphe.extension.youtube.settings.preference.captions.KnownCaptionLanguagesPreference",
+                selectable = true,
+                summaryKey = "morphe_caption_known_audio_languages_summary",
+            ))
+        }
 
         SubtitleManagerFingerprint.let {
             it.method.apply {
                 val index = it.instructionMatches.last().index
                 val register = getInstruction<OneRegisterInstruction>(index).registerA
 
+                val call = if (is_21_30_or_greater) {
+                    installKnownCaptionDispatch(index, register)
+                } else {
+                    "invoke-static { v$register }, $EXTENSION_CLASS->disableAutoCaptions(Z)Z"
+                }
                 addInstructions(
                     index,
                     """
-                        invoke-static { v$register }, $EXTENSION_CLASS->disableAutoCaptions(Z)Z
+                        $call
                         move-result v$register
                     """
                 )
 
-                // Read at the start of the method, before the hook above, so its index is not moved by it.
-                val reasonIndex = it.instructionMatches.first().index
-                val reasonRegister = getInstruction<TwoRegisterInstruction>(reasonIndex).registerA
-
-                addInstruction(
-                    reasonIndex + 1,
-                    "invoke-static { v$reasonRegister }, $EXTENSION_CLASS->setCaptionSelectionReason(I)V"
-                )
+                if (!is_21_30_or_greater) {
+                    // Older targets still use the native selection reason recorded at method entry.
+                    val reasonIndex = it.instructionMatches.first().index
+                    val reasonRegister = getInstruction<TwoRegisterInstruction>(reasonIndex).registerA
+                    addInstruction(
+                        reasonIndex + 1,
+                        "invoke-static { v$reasonRegister }, $EXTENSION_CLASS->setCaptionSelectionReason(I)V"
+                    )
+                }
             }
         }
 

@@ -52,6 +52,9 @@ public final class SeeThroughStatusBarPatch {
         @Override
         public Object invoke(ContentDrawScope scope) {
             scope.patch_drawContent();
+            if (!Settings.SEE_THROUGH_STATUS_BAR_FADE.get()) {
+                return null;
+            }
 
             try {
                 final int height = getStatusBarHeight();
@@ -99,7 +102,7 @@ public final class SeeThroughStatusBarPatch {
                 // top bar row, the top bar is drawn with the color of the page until the feed scrolls.
                 final boolean fillTopTabsBar = GlassNavigationBarTopTabs.isShown()
                         && GlassNavigationBarTopTabs.isFeedOnScreenAtTop();
-                if (fillTopTabsBar || !GlassNavigationBarPatch.isSearchButtonActive()) {
+                if (fillTopTabsBar || !GlassNavigationBarPatch.isSearchButtonEnabled()) {
                     final int statusBarHeight = getStatusBarHeight();
                     final long size = scope.patch_getSize();
 
@@ -157,6 +160,13 @@ public final class SeeThroughStatusBarPatch {
 
     private static int getStatusBarHeight() {
         return statusBarInsets == null ? 0 : statusBarInsets.patch_getTop();
+    }
+
+    /**
+     * @return Height of the status bar that the feed is drawn under, or 0 if the feed starts below it.
+     */
+    static int getFeedTopInset() {
+        return isEnabled() ? getStatusBarHeight() : 0;
     }
 
     /**

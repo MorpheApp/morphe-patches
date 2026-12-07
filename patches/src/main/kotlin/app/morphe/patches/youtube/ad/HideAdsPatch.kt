@@ -35,12 +35,14 @@ import app.morphe.patches.youtube.misc.extension.sharedExtensionPatch
 import app.morphe.patches.youtube.misc.litho.filter.lithoFilterPatch
 import app.morphe.patches.youtube.misc.playservice.is_21_25_or_greater
 import app.morphe.patches.youtube.misc.playservice.is_21_43_or_greater
+import app.morphe.patches.youtube.misc.playservice.is_21_49_or_greater
 import app.morphe.patches.youtube.misc.playservice.versionCheckPatch
 import app.morphe.patches.youtube.misc.proto.elementProtoParserHookPatch
 import app.morphe.patches.youtube.misc.settings.PreferenceScreen
 import app.morphe.patches.youtube.misc.settings.settingsPatch
 import app.morphe.patches.youtube.shared.BuildClientContextBodyConstructorFingerprint
 import app.morphe.patches.youtube.shared.Constants.COMPATIBILITY_YOUTUBE
+import app.morphe.util.setExtensionIsPatchIncluded
 import com.android.tools.smali.dexlib2.AccessFlags
 import com.android.tools.smali.dexlib2.Opcode
 import com.android.tools.smali.dexlib2.iface.instruction.FiveRegisterInstruction
@@ -99,6 +101,8 @@ val hideAdsPatch = patch(
     compatibleWith(COMPATIBILITY_YOUTUBE)
 
     execute {
+        setExtensionIsPatchIncluded(EXTENSION_CLASS)
+
         // Hide video ads
 
         PlayerBytesAdLayoutFingerprint.method.addInstructions(
@@ -218,26 +222,29 @@ val hideAdsPatch = patch(
 
         // Hide get premium
 
-        GetPremiumViewFingerprint.let {
-            val setMeasuredDimension = it.instructionMatches.first()
-            val index = setMeasuredDimension.index
-            val measuredWidthRegister = setMeasuredDimension.instruction.registersUsed[1]
-            val measuredHeightRegister = setMeasuredDimension.instruction.registersUsed[2]
+        // 21.49+ does not have the view.
+        if (!is_21_49_or_greater) {
+            GetPremiumViewFingerprint.let {
+                val setMeasuredDimension = it.instructionMatches.first()
+                val index = setMeasuredDimension.index
+                val measuredWidthRegister = setMeasuredDimension.instruction.registersUsed[1]
+                val measuredHeightRegister = setMeasuredDimension.instruction.registersUsed[2]
 
-            it.method.addInstructions(
-                index,
-                """
-                    # Override the internal measurement of the layout with zero values.
-                    invoke-static {}, $EXTENSION_CLASS->hideGetPremiumView()Z
-                    move-result t0
-                    if-eqz t0, :allow
-                    const/4 v$measuredWidthRegister, 0x0
-                    const/4 v$measuredHeightRegister, 0x0
-                    :allow
-                    nop
-                    # Layout width/height is then passed to a protected class method.
-                """
-            )
+                it.method.addInstructions(
+                    index,
+                    """
+                        # Override the internal measurement of the layout with zero values.
+                        invoke-static {}, $EXTENSION_CLASS->hideGetPremiumView()Z
+                        move-result t0
+                        if-eqz t0, :allow
+                        const/4 v$measuredWidthRegister, 0x0
+                        const/4 v$measuredHeightRegister, 0x0
+                        :allow
+                        nop
+                        # Layout width/height is then passed to a protected class method.
+                    """
+                )
+            }
         }
 
         // Hide player overlay view. This can be hidden with a regular litho filter

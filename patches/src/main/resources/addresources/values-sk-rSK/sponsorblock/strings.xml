@@ -14,9 +14,14 @@
         <string name="summary_key">"First 'item' text
 Second \"item\" text"</string>
 
+    Optional <setting key>_ai_hint strings are only read by the AI settings search and are never
+    shown in the app. Use them to describe what a setting does, or the problem it fixes, in
+    everyday words that are not already in the title or summary.
+
 -->
 <resources>
   <string name="morphe_sb_enabled_title">Povoliť SponsorBlock</string>
+  <string name="morphe_sb_enabled_ai_hint">Automaticky preskakovať sponzorov, úvody, závery a ďalšie segmenty</string>
   <string name="morphe_sb_enabled_summary">SponsorBlock je systém, ktorý umožňuje preskakovanie nepríjemných častí videí na YouTube</string>
   <string name="morphe_sb_voting_button_title">Zobraziť tlačidlo Preskočiť</string>
   <string name="morphe_sb_voting_button_summary">Pridá tlačidlo na preskočenie alebo hodnotenie segmentov</string>
@@ -150,6 +155,7 @@ Už existuje"</string>
   <string name="morphe_sb_vote_failed_timeout">Nie je možné hlasovať pre segment (vypršal časový limit API)</string>
   <string name="morphe_sb_vote_failed_unknown_error">Nie je možné hlasovať pre segment (stav: %1$s %2$s)</string>
   <string name="morphe_sb_vote_failed_forbidden">Nie je možné hlasovať pre segment: %s</string>
+  <string name="morphe_sb_vote_title">Hlasovať o segmentoch</string>
   <string name="morphe_sb_vote_category">Zmeniť kategóriu</string>
   <string name="morphe_sb_vote_no_segments">Nie sú dostupné žiadne segmenty pre hlasovanie</string>
   <!-- A segment start and end time, such as "02:10 to 03:40". -->

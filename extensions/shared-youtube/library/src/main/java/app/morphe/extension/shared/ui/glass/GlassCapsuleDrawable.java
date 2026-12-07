@@ -73,6 +73,13 @@ public final class GlassCapsuleDrawable extends Drawable {
         }
 
         /**
+         * Draws the bar around the capsule over a dark player, by default with the color given.
+         */
+        default void drawDarkPlayerBar(Canvas canvas, Rect bounds, int color) {
+            canvas.drawColor(color);
+        }
+
+        /**
          * @return If the capsule is drawn over a playing video, such as a miniplayer that shows the video
          *         behind its controls. The capsule then has the colors it has over a dark player,
          *         but nothing is drawn around it.
@@ -93,6 +100,24 @@ public final class GlassCapsuleDrawable extends Drawable {
          */
         default float getCornerRadius(RectF capsule) {
             return capsule.height() / 2;
+        }
+
+        /**
+         * @return The top edge of the selected tab indicator region, by default {@code capsule.top}.
+         *         When the navigation bar is merged with a miniplayer above it, this restricts the
+         *         full-height pill indicator to the navigation bar section of the dock.
+         */
+        default float getIndicatorTop(RectF capsule) {
+            return capsule.top;
+        }
+
+        /**
+         * @return The ancestor view used to compute the horizontal position of the selected tab,
+         *         or null to use the drawable's host view.
+         */
+        @Nullable
+        default View getTabCoordinateRoot() {
+            return null;
         }
     }
 
@@ -512,7 +537,7 @@ public final class GlassCapsuleDrawable extends Drawable {
             // The bar keeps the color the app gives it over the player, such as a dark theme color,
             // or black, as the player is always dark.
             if (style == STYLE_DARK_PLAYER && !host.isOverVideo()) {
-                canvas.drawColor(darkPlayerBarColor != 0 ? darkPlayerBarColor : Color.BLACK);
+                host.drawDarkPlayerBar(canvas, getBounds(), darkPlayerBarColor != 0 ? darkPlayerBarColor : Color.BLACK);
             }
 
             // Soft shadow below the capsule.
@@ -587,8 +612,9 @@ public final class GlassCapsuleDrawable extends Drawable {
         View tab = host.getSelectedTabView();
         if (tab == null || tab.getVisibility() != View.VISIBLE || tab.getWidth() <= 0) return;
 
-        // The position of the tab inside the navigation bar.
-        final float tabLeft = GlassNavigationBarLayout.getLeftIn(tab, view);
+        // The position of the tab inside the navigation bar or common container.
+        View root = host.getTabCoordinateRoot();
+        final float tabLeft = GlassNavigationBarLayout.getLeftIn(tab, root != null ? root : view);
         if (Float.isNaN(tabLeft)) return;
 
         final float minLeft = capsule.left + INDICATOR_INSET;
@@ -612,7 +638,8 @@ public final class GlassCapsuleDrawable extends Drawable {
         }
         if (right - left <= 0) return;
 
-        scratch.set(left, capsule.top + INDICATOR_INSET, right, capsule.bottom - INDICATOR_INSET);
+        final float indicatorTop = Math.max(capsule.top, host.getIndicatorTop(capsule));
+        scratch.set(left, indicatorTop + INDICATOR_INSET, right, capsule.bottom - INDICATOR_INSET);
         if (scratch.height() <= 0) return;
         // The corners follow the corners of the capsule, half the height with a round capsule.
         final float radius = getIndicatorRadius(host.getCornerRadius(capsule), scratch.height());

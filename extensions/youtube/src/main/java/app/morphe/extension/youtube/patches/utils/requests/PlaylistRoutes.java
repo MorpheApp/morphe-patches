@@ -112,7 +112,7 @@ public final class PlaylistRoutes {
      * The urls that report the playback of a video, which add the video to the watch history.
      */
     public static final Route.CompiledRoute GET_PLAYBACK_TRACKING = new Route(
-            Route.Method.POST, "player?fields=playbackTracking&prettyPrint=false"
+            Route.Method.POST, "player?fields=playbackTracking,videoDetails.lengthSeconds&prettyPrint=false"
     ).compile();
 
     private PlaylistRoutes() {

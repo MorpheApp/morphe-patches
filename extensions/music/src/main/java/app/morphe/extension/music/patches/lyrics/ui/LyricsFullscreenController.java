@@ -46,7 +46,7 @@ import java.io.File;
 import java.util.List;
 import java.util.Objects;
 
-import app.morphe.extension.music.patches.applemusicartwork.AppleMusicArtworkPatch;
+import app.morphe.extension.music.patches.animatedartwork.AnimatedArtworkPatch;
 import app.morphe.extension.music.patches.lyrics.LyricsManager;
 import app.morphe.extension.music.patches.lyrics.derive.CoverStyleConfig;
 import app.morphe.extension.music.settings.Settings;
@@ -97,7 +97,7 @@ final class LyricsFullscreenController {
     private String shownArtist;
     @Nullable
     private Bitmap shownArtwork;
-    private final AppleMusicArtworkPatch.ArtworkFileListener artworkFileListener =
+    private final AnimatedArtworkPatch.ArtworkFileListener artworkFileListener =
             this::onArtworkFileChanged;
     private final View.OnTouchListener coverTouchListener = (v, event) -> {
         if (onCoverTouch(v, event) && !v.performClick()) {
@@ -118,7 +118,7 @@ final class LyricsFullscreenController {
     private ViewGroup.LayoutParams originalParams;
     @Nullable
     private Drawable originalPanelBackground;
-    /** Copy of the app's entity-coloured lyrics panel background, kept across fullscreen. */
+    /** Copy of the app's entity-colored lyrics panel background, kept across fullscreen. */
     @Nullable
     private Drawable entityPanelBackground;
     @Nullable
@@ -253,7 +253,7 @@ final class LyricsFullscreenController {
         applyFullscreenBackground();
         if (splitActive && coverEnabled()) {
             refreshTrackInfo();
-            File file = AppleMusicArtworkPatch.currentArtworkFile();
+            File file = AnimatedArtworkPatch.currentArtworkFile();
             if (file == null) {
                 unbindArtworkOverlay();
                 startCoverAnimator();
@@ -351,7 +351,7 @@ final class LyricsFullscreenController {
         applyButtonLook();
     }
 
-    /** Copies the entity-coloured background of the app panel this view is installed into. */
+    /** Copies the entity-colored background of the app panel this view is installed into. */
     @Nullable
     private static Drawable findEntityPanelBackground(View view) {
         View current = view;
@@ -382,8 +382,8 @@ final class LyricsFullscreenController {
         boolean showBlurMesh = LyricsBackgroundStyle.usesSurfaceBlurMeshFallback(true, artwork, photo);
         if (showBlurMesh) {
             // Fullscreen reparents the panel to the content view, losing the app panel that
-            // carried the entity colour. Reuse the colour captured on entry, not the Morphe
-            // theme colour, which is black by default and was the reason this stayed black.
+            // carried the entity color. Reuse the color captured on entry, not the Morphe
+            // theme color, which is black by default and was the reason this stayed black.
             panel.setBackground(entityPanelBackground != null
                     ? entityPanelBackground
                     : LyricsBackgroundStyle.createThemeBackground());
@@ -396,7 +396,7 @@ final class LyricsFullscreenController {
         }
     }
 
-    /** Landscape cover labels follow the same text colour as the lyrics. */
+    /** Landscape cover labels follow the same text color as the lyrics. */
     private void applyCoverInfoColors() {
         int color = LyricsColors.lineTextColor() | 0xFF000000;
         titleView.setTextColor(color);
@@ -677,7 +677,7 @@ final class LyricsFullscreenController {
             detach(artistView);
             final boolean withCover = coverEnabled();
             if (withCover) {
-                FrameLayout pane = new FrameLayout(panel.getContext());
+                CoverPane pane = new CoverPane(panel.getContext());
                 pane.setOnTouchListener(coverTouchListener);
                 LinearLayout coverStack = new LinearLayout(panel.getContext());
                 coverStack.setOrientation(LinearLayout.VERTICAL);
@@ -740,7 +740,7 @@ final class LyricsFullscreenController {
             panel.addView(root, 1, new FrameLayout.LayoutParams(
                     FrameLayout.LayoutParams.MATCH_PARENT, FrameLayout.LayoutParams.MATCH_PARENT));
             if (withCover) {
-                AppleMusicArtworkPatch.addArtworkFileListener(artworkFileListener);
+                AnimatedArtworkPatch.addArtworkFileListener(artworkFileListener);
                 trackInfoVisible = true;
                 refreshTrackInfo();
                 bindArtworkOverlay();
@@ -748,7 +748,7 @@ final class LyricsFullscreenController {
         } else {
             // Unregister first: a queued notification must not re-enter a half-dismantled split.
             splitActive = false;
-            AppleMusicArtworkPatch.removeArtworkFileListener(artworkFileListener);
+            AnimatedArtworkPatch.removeArtworkFileListener(artworkFileListener);
             unbindArtworkOverlay();
             if (splitRoot != null) {
                 panel.removeView(splitRoot);
@@ -776,6 +776,7 @@ final class LyricsFullscreenController {
             splitRoot = null;
         }
         splitActive = active;
+        panel.onContainerGeometryChanged();
     }
 
     /** Reserves the edges the system says are occupied by a cutout, and keeps text off the
@@ -798,6 +799,7 @@ final class LyricsFullscreenController {
         final int rightPadding = Math.max(Dim.dp16, safeRight + Dim.dp8);
         if (lyricsPane.getPaddingLeft() != leftPadding || lyricsPane.getPaddingRight() != rightPadding) {
             lyricsPane.setPadding(leftPadding, 0, rightPadding, 0);
+            panel.onContainerGeometryChanged();
         }
     }
 
@@ -846,8 +848,7 @@ final class LyricsFullscreenController {
     }
 
     private void updateArtwork() {
-        Bitmap artwork = LyricsManager.getInstance().getCurrentArtworkBitmap();
-        shownArtwork = artwork;
+        shownArtwork = LyricsManager.getInstance().getCurrentArtworkBitmap();
         applyCoverStyle();
     }
 
@@ -866,7 +867,8 @@ final class LyricsFullscreenController {
         artworkView.setImageDrawable(drawable);
         stopCoverStyleAnimator();
         boolean plainStyle = CoverStyleConfig.DEFAULT_STYLE.equals(Settings.LYRICS_COVER_STYLE.get());
-        if (plainStyle != (animatedArtworkView != null)) {
+        boolean hasAnimatedOverlay = animatedArtworkView != null;
+        if (plainStyle != hasAnimatedOverlay) {
             bindArtworkOverlay();
         }
         if (drawable.spins()) {
@@ -925,7 +927,7 @@ final class LyricsFullscreenController {
     }
 
     private void scheduleCoverSpinPoller() {
-        if (coverStyleAnimator == null || artworkView == null) {
+        if (coverStyleAnimator == null) {
             return;
         }
         coverSpinPoller = new Runnable() {
@@ -940,16 +942,14 @@ final class LyricsFullscreenController {
                 } else if (!playing && !coverStyleAnimator.isPaused()) {
                     coverStyleAnimator.pause();
                 }
-                if (artworkView != null) {
-                    artworkView.postDelayed(this, 200);
-                }
+                artworkView.postDelayed(this, 200);
             }
         };
         artworkView.postDelayed(coverSpinPoller, 200);
     }
 
     private void stopCoverStyleAnimator() {
-        if (coverSpinPoller != null && artworkView != null) {
+        if (coverSpinPoller != null) {
             artworkView.removeCallbacks(coverSpinPoller);
         }
         coverSpinPoller = null;
@@ -973,7 +973,7 @@ final class LyricsFullscreenController {
             startCoverAnimator();
             return;
         }
-        animatedArtworkView = AppleMusicArtworkPatch.attachAnimatedArtwork(artworkView);
+        animatedArtworkView = AnimatedArtworkPatch.attachAnimatedArtwork(artworkView);
         if (animatedArtworkView != null) {
             animatedArtworkView.setOutlineProvider(artOutline);
             animatedArtworkView.setClipToOutline(true);
@@ -986,7 +986,7 @@ final class LyricsFullscreenController {
 
     private void unbindArtworkOverlay() {
         if (animatedArtworkView != null) {
-            AppleMusicArtworkPatch.detachAnimatedArtwork(animatedArtworkView);
+            AnimatedArtworkPatch.detachAnimatedArtwork(animatedArtworkView);
             animatedArtworkView = null;
         }
         if (coverAnimator != null) {

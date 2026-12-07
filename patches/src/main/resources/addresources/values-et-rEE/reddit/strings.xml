@@ -16,6 +16,10 @@
         <string name="summary_key">"First 'item' text
 Second \"item\" text"</string>
 
+    Optional <setting key>_ai_hint strings are only read by the AI settings search and are never
+    shown in the app. Use them to describe what a setting does, or the problem it fixes, in
+    everyday words that are not already in the title or summary.
+
 -->
 <resources>
   <!-- ad.hideAdsPatch -->
@@ -58,12 +62,19 @@ Second \"item\" text"</string>
   <string name="morphe_feed_auto_scroll_speed_entry_very_fast">Väga kiire</string>
   <string name="morphe_feed_auto_scroll_start">Alusta autoskrollimist</string>
   <string name="morphe_feed_auto_scroll_stop">Lõpeta autoskrollimine</string>
+  <!-- layout.snapscroll.snapFeedScrollPatch -->
+  <string name="morphe_snap_feed_scroll_title">Voo kerimine</string>
+  <string name="morphe_snap_feed_scroll_summary_on">Iga kiire liigutus liigutab ekraani järgmise või eelmise postituse algusesse. Aeglane lohistamine kerib nagu tavaliselt</string>
+  <string name="morphe_snap_feed_scroll_summary_off">Kiired liigutused kerivad voogu vabalt</string>
   <!-- layout.avatars.highQualityAvatarsPatch -->
   <string name="morphe_high_quality_avatars_title">Kvaliteetsed avatarid</string>
   <string name="morphe_high_quality_avatars_summary">Kuvab kasutajate avatarid täislahendusega</string>
   <!-- layout.backtoexit.disableRefreshOnBackPatch -->
   <string name="morphe_disable_refresh_on_back_title">Keela värskendamine tagasipöördumisel väljumiseks</string>
   <string name="morphe_disable_refresh_on_back_summary">Avalehel ei keri vaade enam üles ega laadi sisu uuesti. Rakenduse sulgemiseks vajutage tagasi kaks korda</string>
+  <!-- layout.exithint.hideExitHintPatch -->
+  <string name="morphe_hide_exit_hint_title">Peida väljumisvihje</string>
+  <string name="morphe_hide_exit_hint_summary">Avalehe voogus ei kuvata enam vihjett \"väljumiseks pühki uuesti\". Rakenduse sulgemiseks vajutage tagasi kaks korda</string>
   <!-- layout.bottombar.disableBottomBarAutoHidePatch -->
   <string name="morphe_disable_bottom_bar_auto_hide_title">Hoiab riba kerkimise ajal nähtavana</string>
   <string name="morphe_disable_bottom_bar_auto_hide_summary">Hoiab navigatsiooniriba kerkimise ajal nähtavana</string>
@@ -128,6 +139,7 @@ Second \"item\" text"</string>
   <string name="morphe_keep_feed_position_summary">Hoiab voo pärast postituse, pildi või video sulgemist samas kohas, selle asemel et liigutada avatud postitus üles</string>
   <!-- layout.flair.flairFiltersPatch -->
   <string name="morphe_flair_filters_title">Sildi filtrid</string>
+  <string name="morphe_flair_filters_ai_hint">Blokeeri või vaigista postitused konkreetsete teema-siltidega subredditis</string>
   <string name="morphe_flair_filters_summary">Peida voopostitused, millel on kogukonna silt. Sobivus ei sõltu suurustest</string>
   <string name="morphe_flair_filters_hint">kogukond::sildis</string>
   <string name="morphe_flair_filters_empty">Sildi filtreid pole</string>
@@ -144,6 +156,9 @@ Second \"item\" text"</string>
   <!-- layout.fullwidth.fullWidthFeedMediaPatch -->
   <string name="morphe_full_width_feed_media_title">Täislaiuses voo meedia</string>
   <string name="morphe_full_width_feed_media_summary">Kuvab voos ja postituse üksikasjades pilte ja videoid servast servani, ilma külgmiste tühimike ja ümardatud nurkadeta.</string>
+  <!-- layout.collapsedheaders.collapsedHeadersPatch -->
+  <string name="morphe_collapsed_page_headers_title">Kokkupressitud lehekülje päised</string>
+  <string name="morphe_collapsed_page_headers_summary">Kogukonnad, kohandatud vood ja profiilid avanevad nii, et päis on ahendatud ülemisele ribale. Nähtavaks tõstmiseks rullige üles</string>
   <!-- layout.glassnav.glassNavigationBarPatch -->
   <string name="morphe_glass_navigation_bar_screen_summary_on">Sees</string>
   <string name="morphe_glass_navigation_bar_screen_summary_off">Väljas</string>
@@ -159,6 +174,8 @@ Second \"item\" text"</string>
   <string name="morphe_glass_navigation_bar_color_entry_auto">Automaatne</string>
   <string name="morphe_glass_navigation_bar_color_entry_light">Hele</string>
   <string name="morphe_glass_navigation_bar_color_entry_dark">Tume</string>
+  <string name="morphe_glass_navigation_bar_grain_title">Tera</string>
+  <string name="morphe_glass_navigation_bar_grain_summary">Peen tera klaasi peal, nagu matte akrüül. Peidab ka värvireid tugeva hägususe korral</string>
   <string name="morphe_glass_navigation_bar_height_title">Kõrgus</string>
   <string name="morphe_glass_navigation_bar_height_summary">Riba kõrgus telefonides</string>
   <string name="morphe_glass_navigation_bar_label_beside_icon_title">Tekst ikooni kõrval</string>
@@ -178,6 +195,10 @@ Second \"item\" text"</string>
   <string name="morphe_glass_navigation_bar_preset_entry_material">Material 3</string>
   <string name="morphe_glass_navigation_bar_preset_entry_one_ui">One UI</string>
   <string name="morphe_glass_navigation_bar_preset_entry_color_os">ColorOS</string>
+  <string name="morphe_glass_navigation_bar_readability_title">Loetavus</string>
+  <string name="morphe_glass_navigation_bar_readability_summary">Heledab lehte hele matte klaasi taga ja pimedab seda tumeda klaasi taga, et ikoonid ja märkmed jääksid selged</string>
+  <string name="morphe_glass_navigation_bar_refraction_title">Murdumine</string>
+  <string name="morphe_glass_navigation_bar_refraction_summary">Hõimklaas kõverdab oma servade taga olevat lehte nagu lens</string>
   <string name="morphe_glass_navigation_bar_round_ends_title">Ümarad servad</string>
   <string name="morphe_glass_navigation_bar_round_ends_summary_on">Servad on täielikult ümarad</string>
   <string name="morphe_glass_navigation_bar_round_ends_summary_off">Servadel on ümarad nurgad</string>
@@ -185,9 +206,14 @@ Second \"item\" text"</string>
   <string name="morphe_glass_navigation_bar_search_button_summary_on">Otsing on ümar nupp navigatsiooniriba kõrval või tahvlite puhul külgriba all. Selle lisamiseks riba sisse lisage Otsing jaotisesse Redigeeri navigatsiooniriba</string>
   <string name="morphe_glass_navigation_bar_search_button_summary_off">Otsing on Avalehe ülaosas</string>
   <string name="morphe_glass_navigation_bar_search_button_label">Otsing</string>
+  <string name="morphe_glass_navigation_bar_shine_title">Sära</string>
+  <string name="morphe_glass_navigation_bar_shine_summary">Valgus langeb klaasi servale, olles nurkades eredam ja ülaosas pehme sära</string>
   <string name="morphe_glass_navigation_bar_show_labels_title">Näita etikette</string>
   <string name="morphe_glass_navigation_bar_show_labels_summary_on">Nupud kuvavad oma etikette</string>
   <string name="morphe_glass_navigation_bar_show_labels_summary_off">Nupud kuvavad ainult ikoone</string>
+  <string name="morphe_glass_navigation_bar_sliding_selection_title">Libisev valik</string>
+  <string name="morphe_glass_navigation_bar_sliding_selection_summary_on">Rõtkus libiseb valitud nupuni</string>
+  <string name="morphe_glass_navigation_bar_sliding_selection_summary_off">Rõtkus liigub valitud nupuni ilma libisemata</string>
   <string name="morphe_glass_navigation_bar_strength_title">Kontrast</string>
   <string name="morphe_glass_navigation_bar_strength_entry_clear">Tühjenda</string>
   <string name="morphe_glass_navigation_bar_strength_entry_balanced">Tasakaalustatud</string>
@@ -242,6 +268,7 @@ Second \"item\" text"</string>
   <string name="morphe_swipe_up_for_comments_summary">Meediavahistuse pühkimine üles avab kommentaarid järgmise postituse asemel. Järgmise postituse jaoks pühki küljele</string>
   <!-- layout.modern.disableModernHomePatch -->
   <string name="morphe_disable_modern_home_title">Keela moodne avalehe liides</string>
+  <string name="morphe_disable_modern_home_ai_hint">Taasta klassikaline Home\'i feedi paigutus ilma \"Sina jaoks\" ja \"Jälgitavad\" vahelatest</string>
   <!-- layout.modern.hideHomeTabsPatch -->
   <string name="morphe_hide_following_tab_title">Peida \"Jälgitatud\" vaheleht</string>
   <string name="morphe_hide_following_tab_summary">Peidab avalehe voo \"Jälgitatud\" vahelehe</string>
@@ -274,6 +301,8 @@ Second \"item\" text"</string>
   <string name="morphe_navigation_bar_shortcut_morphe_editor">Morphe seaded</string>
   <string name="morphe_navigation_bar_shortcut_popular">Populaarsed</string>
   <string name="morphe_navigation_bar_shortcut_popular_editor">r/popular</string>
+  <string name="morphe_navigation_bar_shortcut_saved">Salvestatud</string>
+  <string name="morphe_navigation_bar_shortcut_saved_editor">Salvestatud postitused</string>
   <string name="morphe_navigation_bar_shortcut_settings">Seaded</string>
   <string name="morphe_navigation_bar_shortcut_settings_editor">Reddit seaded</string>
   <string name="morphe_navigation_bar_tab_answers">Vastused</string>
@@ -288,7 +317,7 @@ Second \"item\" text"</string>
   <string name="morphe_navigation_bar_tabs_title">Muuda navigeerimisriba</string>
   <string name="morphe_navigation_bar_tabs_dialog_summary_profile">Järjestamiseks lohista. Avalehte ei saa eemaldada. Jaotise \"Sina\" eemaldamine kuvab selle ikoonina ülaribas. Muudatused jõustuvad pärast Redditi taaskäivitamist.</string>
   <string name="morphe_navigation_bar_tabs_dialog_summary">Järjestamiseks lohista. Avalehte ja jaotist \"Sina\" ei saa eemaldada. Muudatused jõustuvad pärast Redditi taaskäivitamist.</string>
-  <string name="morphe_navigation_bar_tabs_full">Ribas mahutab kuni %d nuppu. Lisa uue jaoks eemalda üks olemasolevast.</string>
+  <string name="morphe_navigation_bar_tabs_full">Ribal mahutab kuni %s nuppu. Lisa uue jaoks eemalda üks.</string>
   <string name="morphe_navigation_bar_tabs_removed">Eemaldatud</string>
   <string name="morphe_subreddit_create_button_title">Loo nupp kogukondades</string>
   <string name="morphe_subreddit_create_button_summary">Kuvab kogukondades nupu postituse loomiseks, kui Loomine on navigatsiooniribalt eemaldatud</string>
@@ -369,6 +398,8 @@ Second \"item\" text"</string>
   <!-- layout.sidebar.customFeedsSidebarRowPatch -->
   <string name="morphe_custom_feeds_sidebar_row_title">Kuva kohandatud voogud kui oma rea</string>
   <string name="morphe_custom_feeds_sidebar_row_summary">Liigutab kohandatud voogud kogukondadest oma rea peale, Lemistute kohale</string>
+  <string name="morphe_custom_feeds_sidebar_section_title">Kuva kohandatud voogud kui üksik sektsioon</string>
+  <string name="morphe_custom_feeds_sidebar_section_summary">Liigutab kohandatud voogud kogukondadest oma kokkupliidavasse sektsiooni Lemmiksite kohale, kus on rea iga kohandatud voogu jaoks. Ava kohandatud voogud üks kord, et nimekiri täituks</string>
   <!-- layout.sidebar.hideSidebarComponentsPatch -->
   <string name="morphe_hide_about_shelf_title">Peida \"About\" riba</string>
   <string name="morphe_hide_discover_communities_shelf_title">Peida jaotis \"Avasta kogukondi\"</string>
@@ -383,6 +414,8 @@ Second \"item\" text"</string>
   <string name="morphe_settings_in_sidebar_title">Kuva Morphe seaded</string>
   <string name="morphe_settings_in_sidebar_summary">Kuvab Morphe seaded külgmenüü ülaosas</string>
   <!-- layout.sidepanel.postSidePanelPatch -->
+  <string name="morphe_post_bottom_sheet_title">Postituse alumine paneel</string>
+  <string name="morphe_post_bottom_sheet_summary">Kitsumatel ekraanidel avanevad postitused uudistevoogi kohal paneelis. Paneel sulgemiseks pühki postituse ülaosast alla või puuduta uudistevoogi</string>
   <string name="morphe_post_side_panel_title">Postituse külgpaneel</string>
   <string name="morphe_post_side_panel_summary">Laiarematel tahvli ekraanidel avanevad postitused paneelis voo kõrval</string>
   <string name="morphe_post_side_panel_dim_title">Voo tohmutamine</string>
@@ -406,6 +439,8 @@ Second \"item\" text"</string>
   <!-- layout.statusbar.seeThroughStatusBarPatch -->
   <string name="morphe_see_through_status_bar_title">Läbipaistev staatuse riba</string>
   <string name="morphe_see_through_status_bar_summary">Avalehe voog liigub staatuse riba alla ja sulandub sellega. Ainult telefoni paigutuse puhul</string>
+  <string name="morphe_see_through_status_bar_fade_title">Staatusriba hajumine</string>
+  <string name="morphe_see_through_status_bar_fade_summary">Varjendab feedi ülaosa staatusriba all, et kell ja ikoonid püsiksid loetavad. Täielikult läbipaistva staatusriba jaoks lülita see välja</string>
   <!-- layout.subredditdialog.removeSubRedditDialogPatch -->
   <string name="morphe_remove_mature_post_dialog_title">Täiskasvanutele mõeldud postituse eemaldamise dialoogiboks</string>
   <string name="morphe_remove_mature_post_dialog_summary">Nõustub automaatselt täiskasvanute sisu hoiatusega 18+ postit avades. Nõuab täiskasvanute sisu lubamist Redditi seadetest</string>
@@ -462,6 +497,7 @@ Seda ei saa rakenduses välja lülitada. See on tühistatav ainult rakenduse and
   <string name="morphe_theme_accent_color_title">Kohandatud aktsentvärv</string>
   <string name="morphe_theme_accent_color_summary">Linkide, esiletõstuste, hääletamise oranži ja täidetud nuppude värv</string>
   <string name="morphe_theme_dark_title">Tume teema: peamine taust</string>
+  <string name="morphe_theme_dark_ai_hint">Muuda tumeda režiimi lehe värvi, sealhulgas puhtalt must AMOLED või Catppuccin</string>
   <string name="morphe_theme_dark_summary">Voogude, postituste ja kommentaaride taustal</string>
   <string name="morphe_theme_dark_color_title">Kohandatud tume taust</string>
   <string name="morphe_theme_dark_color_summary">Tume teema taustavärv</string>
@@ -487,6 +523,7 @@ Seda ei saa rakenduses välja lülitada. See on tühistatav ainult rakenduse and
   <string name="morphe_video_pip_summary_on">Kui väljute rakendusest ajal, mil esitatakse täisekraanvideot, avaneb see väikeses aknas</string>
   <string name="morphe_video_pip_summary_off">Täisekraanivideod peatuvad, kui rakendusest lahkute</string>
   <string name="morphe_video_background_playback_title">Taustal esitamine</string>
+  <string name="morphe_video_background_playback_ai_hint">Hoidu videosauna esitust ekraani väljaklappimise korral või pärast rakenduste vahetamist</string>
   <string name="morphe_video_background_playback_summary_on">Kui väikest akent ei avane, jätkab täisekraanil esitatav video pärast rakendusest lahkumist heli esitamist. Peata video teavitusest</string>
   <string name="morphe_video_background_playback_summary_off">Täisekraanivideod peatuvad, kui rakendusest lahkute</string>
   <string name="morphe_video_pip_skip_nsfw_title">Jäta NSFW videoid vahele</string>
@@ -498,6 +535,9 @@ Seda ei saa rakenduses välja lülitada. See on tühistatav ainult rakenduse and
   <string name="morphe_video_background_pause">Peata</string>
   <!-- layout.videosforyou.hideVideosForYouShelfPatch -->
   <string name="morphe_hide_videos_for_you_shelf_title">Peida riiul \"Videod sulle\"</string>
+  <!-- layout.volumekeys.volumeKeyNavigationPatch -->
+  <string name="morphe_volume_key_navigation_title">Helitugeklahvitega navigeerimine</string>
+  <string name="morphe_volume_key_navigation_summary">Voogudes liigutab helituge vähendamine järgmisele postitusele ja helituge tõstamine eelmisele. Postituse lehel liiguvad klahvid peamiste kommentaaride vahel ning muudavad helituge audio- või videoesitamise ajal</string>
   <!-- misc.appicon.appIconPatch -->
   <string name="morphe_app_icon_choose_title">Valige rakenduse ikoon</string>
   <string name="morphe_app_icon_default">Vaikimisi</string>
@@ -625,4 +665,78 @@ Vanema versiooni kasutamiseks peate Reddit'i &lt;b&gt;desinstalleerima&lt;/b&gt;
   <string name="morphe_share_post_content_preparing">Ettevalmistused jagamiseks…</string>
   <!-- Shared Reddit strings -->
   <string name="morphe_filters_saved">Muudatuste rakendamiseks värskendage voogu</string>
+  <!-- misc.assistant.settingsAssistantPatch -->
+  <string name="morphe_settings_assistant_hint">nt. tee alumine riba läbipaistvaks, peata videote automaatne esitus</string>
+  <string name="morphe_settings_assistant_offtopic_note">Leian ainult seadeid %1$s rakenduse kohandamiseks ja modifitseerimiseks. Proovi midagi nagu \"peida reklaamipostitused\" või \"tee riba läbipaistvaks\".</string>
+  <string name="morphe_navigation_bar_tabs_ai_hint">Avab redaktori: lohista nuppe, et muuta järjekorda, puuduta \"Eemalda\", et peita üks neist, kasuta \"Lisa\", et tuua tagasi Otsing, Chat, Loomine või Postituse kast, või lisa kogukonna otsetee. Taaskäivita Reddit pärast salvestamist.</string>
+  <string name="morphe_finer_text_size_ai_hint">Avab Redditi teksti suuruse liugutaja täpsamate sammudega vahemikus 85% kuni 200%.</string>
+  <string name="morphe_reddit_builtin_dark_mode_title">Tume režiim</string>
+  <string name="morphe_reddit_builtin_dark_mode_path">Seaded &gt; Tume režiim &gt; Tume režiim</string>
+  <string name="morphe_reddit_builtin_dark_mode_does">Lülitab Redditi hele ja tume režiimi vahel.</string>
+  <string name="morphe_reddit_builtin_auto_dark_mode_title">Automaatne tume režiim</string>
+  <string name="morphe_reddit_builtin_auto_dark_mode_path">Seaded &gt; Tume režiim &gt; Automaatne tume režiim</string>
+  <string name="morphe_reddit_builtin_auto_dark_mode_does">Järgneb telefoni tume režiimi või lülitub sunrise ja sunset ajal.</string>
+  <string name="morphe_reddit_builtin_themes_title">Hele teema ja tume teema</string>
+  <string name="morphe_reddit_builtin_themes_path">Seaded &gt; Tume režiim &gt; Hele teema / Tume teema</string>
+  <string name="morphe_reddit_builtin_themes_does">Valib Reddit\'i värviteema, näiteks Night või Midnight (AMOLED).</string>
+  <string name="morphe_reddit_builtin_default_view_title">Vaikevaade</string>
+  <string name="morphe_reddit_builtin_default_view_path">Seaded &gt; Vaadevalikud &gt; Vaikevaade</string>
+  <string name="morphe_reddit_builtin_default_view_does">Kuvab voogud suurte kaartide või kompaktsete ride kujul.</string>
+  <string name="morphe_reddit_builtin_thumbnails_title">Miniatuurid</string>
+  <string name="morphe_reddit_builtin_thumbnails_path">Seaded &gt; Vaadevalikud &gt; Miniatuurid</string>
+  <string name="morphe_reddit_builtin_thumbnails_does">Postituse miniatuuride puhul kuvab alati, ei kuva kunagi või järgib kogukonna seadeid.</string>
+  <string name="morphe_reddit_builtin_show_mature_title">Kuva täisvanematele mõeldud sisu</string>
+  <string name="morphe_reddit_builtin_show_mature_path">Seaded &gt; Vaatamise valikud &gt; Kuva täisvanematele mõeldud sisu</string>
+  <string name="morphe_reddit_builtin_show_mature_does">Kuvab või peidab täisvanematele mõeldud (NSFW) postitusi. Peate kinnitama, et olete üle 18-aastane.</string>
+  <string name="morphe_reddit_builtin_blur_mature_title">Hägeta täiskasvanute meelele mõeldud meedia</string>
+  <string name="morphe_reddit_builtin_blur_mature_path">Seaded &gt; Vaatamise valikud &gt; Hägeta täiskasvanute meelele mõeldud meediat, kuni puudutate seda vaatamiseks</string>
+  <string name="morphe_reddit_builtin_blur_mature_does">Hägetab täiskasvanute meelele mõeldud pilte ja videoid, kuni neid puudutatakse.</string>
+  <string name="morphe_reddit_builtin_low_data_title">Andmesäästmerežiim</string>
+  <string name="morphe_reddit_builtin_low_data_path">Seaded &gt; Andmekasutus &gt; Andmesäästmerežiim</string>
+  <string name="morphe_reddit_builtin_low_data_does">Kasutab videode, piltide ja animatsioonide puhul vähem andmeid.</string>
+  <string name="morphe_reddit_builtin_text_size_title">Suurenda teksti suurust</string>
+  <string name="morphe_reddit_builtin_text_size_path">Seaded &gt; Prantsuslikkevõime &gt; Suurenda teksti suurust</string>
+  <string name="morphe_reddit_builtin_text_size_does">Muudab Redditi teksti suuremaks või väiksemaks.</string>
+  <string name="morphe_reddit_builtin_autoplay_videos_title">Videopreviide automaatne esitus</string>
+  <string name="morphe_reddit_builtin_autoplay_videos_path">Seaded &gt; Pruukimised &gt; Meedia ja animatsioonid &gt; Videopreviide automaatne esitus</string>
+  <string name="morphe_reddit_builtin_autoplay_videos_does">Esitab videoid automaatselt alati, ainult Wi-Fi võrgus või mitte kunagi.</string>
+  <string name="morphe_reddit_builtin_autoplay_gifs_title">Animeeritud piltide automaatne esitus</string>
+  <string name="morphe_reddit_builtin_autoplay_gifs_path">Seaded &gt; Pruukimised &gt; Meedia ja animatsioonid &gt; Animeeritud piltide automaatne esitus</string>
+  <string name="morphe_reddit_builtin_autoplay_gifs_does">Esitab GIF-e automaatselt.</string>
+  <string name="morphe_reddit_builtin_reduce_motion_title">Liigutuse vähendamine</string>
+  <string name="morphe_reddit_builtin_reduce_motion_path">Seaded &gt; Pruukimised &gt; Meedia ja animatsioonid &gt; Liigutuse vähendamine</string>
+  <string name="morphe_reddit_builtin_reduce_motion_does">Eemaldab mittevajalikud animatsioonid ja ekraanide üleminekud.</string>
+  <string name="morphe_reddit_builtin_language_title">Keel ja tõlked</string>
+  <string name="morphe_reddit_builtin_language_path">Seaded &gt; Keeleseaded &gt; Keel ja tõlked</string>
+  <string name="morphe_reddit_builtin_language_does">Määrab rakenduse keele, keeled, mida loete, ja tõlked.</string>
+  <string name="morphe_reddit_builtin_open_links_title">Linkide avamine</string>
+  <string name="morphe_reddit_builtin_open_links_path">Seaded &gt; Täpsemad seaded &gt; Linkide avamine</string>
+  <string name="morphe_reddit_builtin_open_links_does">Avab veebilingid Redditis või teie vaikimisi brauseris.</string>
+  <string name="morphe_reddit_builtin_comment_sort_title">Kommentaaride vaikimisi sorteerimine</string>
+  <string name="morphe_reddit_builtin_comment_sort_path">Seaded &gt; Täpsemad seaded &gt; Kommentaaride vaikimisi sorteerimine</string>
+  <string name="morphe_reddit_builtin_comment_sort_does">Sorteerib kommentaare vaikimisi vastavalt kriteeriumidele Parim, Top, Uued, Vanad ja muud.</string>
+  <string name="morphe_reddit_builtin_comment_jump_title">Kommentaaride hüppe nupp</string>
+  <string name="morphe_reddit_builtin_comment_jump_path">Seaded &gt; Täpsemalt &gt; Kommentaaride hüppe nupp</string>
+  <string name="morphe_reddit_builtin_comment_jump_does">Kuvab nupu, mis hüppab järgmisele ülemise tasandi kommentaarile.</string>
+  <string name="morphe_reddit_builtin_keyword_highlights_title">Kommentaaride märksõnade esiletõstmine</string>
+  <string name="morphe_reddit_builtin_keyword_highlights_path">Seaded &gt; Täpsemalt &gt; Kommentaaride märksõnade esiletõstmine</string>
+  <string name="morphe_reddit_builtin_keyword_highlights_does">Tõstab esile kommentaarides märksõnad, millele puudutades saad otsingut teha.</string>
+  <string name="morphe_reddit_builtin_image_attribution_title">Salvestatud pildi allikas</string>
+  <string name="morphe_reddit_builtin_image_attribution_path">Seaded &gt; Täpsemalt &gt; Salvestatud pildi allikas</string>
+  <string name="morphe_reddit_builtin_image_attribution_does">Lisab piltidele, mida salvestad või jagad, viite Redditi.</string>
+  <string name="morphe_reddit_builtin_notifications_title">Märguanded</string>
+  <string name="morphe_reddit_builtin_notifications_path">Seaded &gt; Kontohaldus &gt; Halda märguandeid</string>
+  <string name="morphe_reddit_builtin_notifications_does">Valib, milliste sõnumite ja tegevuste puhul saad push-teavitusi või postituse märguandeid.</string>
+  <string name="morphe_reddit_builtin_chat_permissions_title">Chati lubadused</string>
+  <string name="morphe_reddit_builtin_chat_permissions_path">Seaded &gt; Kontohaldus &gt; Chati lubadused</string>
+  <string name="morphe_reddit_builtin_chat_permissions_does">Juhib, kes saab sulle saata chate ja chati päringuid.</string>
+  <string name="morphe_reddit_builtin_muted_communities_title">Vaikistatud kogukonnad</string>
+  <string name="morphe_reddit_builtin_muted_communities_path">Seaded &gt; Kontohaldus &gt; Halda vaikistatud kogukondi</string>
+  <string name="morphe_reddit_builtin_muted_communities_does">Loetleb kogukondi, mille oled mutele pannud, et need ei kuvataks sinu feedis.</string>
+  <string name="morphe_reddit_builtin_blocked_accounts_title">Blokeeritud kontod</string>
+  <string name="morphe_reddit_builtin_blocked_accounts_path">Seaded &gt; Kontode seaded &gt; Blokeeritud kontode haldamine</string>
+  <string name="morphe_reddit_builtin_blocked_accounts_does">Loetleb ja tõsib blokeerimisest kontod, mille oled blokeerinud.</string>
+  <string name="morphe_reddit_builtin_account_title">Kontode seaded</string>
+  <string name="morphe_reddit_builtin_account_path">Seaded &gt; Kontode seaded</string>
+  <string name="morphe_reddit_builtin_account_does">E-post, parool, ühendatud kontod ja asukoht.</string>
 </resources>

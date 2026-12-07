@@ -22,8 +22,8 @@ import java.util.regex.Pattern;
 
 import app.morphe.extension.shared.Logger;
 import app.morphe.extension.shared.Utils;
-import app.morphe.extension.shared.settings.BaseSettings;
 import app.morphe.extension.shared.theme.ThemeUtils;
+import app.morphe.extension.shared.ui.LanguageDirection;
 
 /**
  * HTML scaffolding shared by the About dialog and the dialogs listing people, styled to match Morphe.
@@ -325,8 +325,7 @@ final class AboutDialogStyle {
     static String documentStart(Context context) {
         final int accent = accentColor(context);
         return DOCUMENT_START
-                .replace("{dir}", Utils.isRightToLeftLocale(
-                        BaseSettings.MORPHE_LANGUAGE.get().getLocale()) ? "rtl" : "ltr")
+                .replace("{dir}", LanguageDirection.isRightToLeft() ? "rtl" : "ltr")
                 .replace("{bg}", Utils.getColorHexString(ThemeUtils.getAppBackgroundColor()))
                 .replace("{fg}", Utils.getColorHexString(ThemeUtils.getAppForegroundColor()))
                 .replace("{accent}", String.format(Locale.US, "#%06X", accent & 0xFFFFFF))

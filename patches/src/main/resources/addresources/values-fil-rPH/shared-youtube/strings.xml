@@ -17,10 +17,15 @@
         <string name="summary_key">"First 'item' text
 Second \"item\" text"</string>
 
+    Optional <setting key>_ai_hint strings are only read by the AI settings search and are never
+    shown in the app. Use them to describe what a setting does, or the problem it fixes, in
+    everyday words that are not already in the title or summary.
+
 -->
 <resources>
   <!-- layout.theme.splashAnimationPatch -->
   <string name="morphe_splash_screen_style_title">Animasyon sa pagsisimula</string>
+  <string name="morphe_splash_screen_style_ai_hint">Ang animated na logo na ipinapakita habang bumubukas ang app sa pag-launch</string>
   <string name="morphe_splash_screen_style_entry_1">Nakapatay</string>
   <string name="morphe_splash_screen_style_entry_2">Kulay</string>
   <string name="morphe_splash_screen_style_entry_3">Morphe Color</string>
@@ -30,6 +35,7 @@ Second \"item\" text"</string>
   <string name="morphe_restart_first_run">I-restart upang tapusin ang pag-setup</string>
   <!-- layout.branding.baseCustomBrandingPatch -->
   <string name="morphe_custom_branding_name_title">Pangalan ng aplikasyon</string>
+  <string name="morphe_custom_branding_name_ai_hint">Ang pangalang ipinapakita sa ilalim ng app icon sa launcher</string>
   <!-- layout.theme.baseThemePatch -->
   <string name="morphe_theme_color_dark_title">Background ng madilim na tema</string>
   <string name="morphe_theme_color_dark_entry_2">Purong itim</string>
@@ -95,6 +101,7 @@ Hindi babaguhin ng setting na ito ang icon sa alinman sa mga lokasyong ito:
 
 Para mabago ang icon sa lahat ng dako, mag-patch muli at baguhin ang opsyon sa patch na 'App icon'."</string>
   <string name="morphe_custom_branding_notification_icon_title">Icon ng abiso</string>
+  <string name="morphe_custom_branding_notification_icon_ai_hint">Ang maliit na icon sa status bar at mga notification</string>
   <string name="morphe_custom_branding_notification_icon_entry_1">Itugma ang icon ng app</string>
   <string name="morphe_custom_branding_notification_icon_entry_3">Morphe play</string>
   <!-- misc.dns.checkWatchHistoryDomainNameResolutionPatch -->
@@ -106,6 +113,7 @@ Para mabago ang icon sa lahat ng dako, mag-patch muli at baguhin ang opsyon sa p
   <string name="morphe_spoof_video_streams_summary">"Inaayos ang mga isyu sa pagpapatugtog para sa karamihan ng mga gumagamit sa pamamagitan ng paghingi ng tugmang video stream
 
 Kung ikaw ay isang gumagamit ng YouTube Premium, maaaring hindi na kailanganin ang setting na ito."</string>
+  <string name="morphe_spoof_video_streams_ai_hint">Inaayos ang mga video na hindi mag-play, patuloy na naglo-load o nagba-buffer, o nagpapakita ng playback error o \'hindi available ang content\'</string>
   <string name="morphe_spoof_video_streams_no_clients_toast">Hindi makuha ang anumang mga stream ng kliyente</string>
   <!-- 'Default client' must use the same translation as morphe_spoof_video_streams_client_type_title -->
   <string name="morphe_spoof_video_streams_client_failing_dialog_title">Hindi gumagana ang default na kliyente</string>
@@ -233,6 +241,7 @@ Para mag-sign in, pindutin ang continue sa ibaba"</string>
   <string name="morphe_disable_notification_media_seekbar_title">I-disable ang seekbar</string>
   <string name="morphe_disable_notification_media_seekbar_summary">Pinipigilan ang pag-drag sa seekbar sa lock screen at notification panel.</string>
   <string name="morphe_seek_notification_media_prev_next_title">Maghanap gamit ang mga pindutan ng Nakaraan &amp; Susunod</string>
+  <string name="morphe_seek_notification_media_prev_next_ai_hint">Gawing skip forward at back ang mga button sa notification at lock screen sa halip na magpalit ng mga track</string>
   <string name="morphe_seek_notification_media_prev_next_summary">Binabago ang kontrol para sa media notification, lock screen, at headphone upang maghanap sa halip na baguhin ang video</string>
   <string name="morphe_seek_notification_media_rewind_length_title">Haba ng Rewind</string>
   <string name="morphe_seek_notification_media_rewind_length_summary">Segundo upang mag-rewind gamit ang pindutang Nakaraan</string>
@@ -255,6 +264,7 @@ Para mag-sign in, pindutin ang continue sa ibaba"</string>
   <string name="morphe_force_original_audio_summary">Palaging pinatutugtog ang orihinal na audio track ng video sa halip na isang dubbed na bersyon</string>
   <!-- misc.audio.silence.skipSilencePatch -->
   <string name="morphe_skip_silence_title">Laktawan ang katahimikan</string>
+  <string name="morphe_skip_silence_ai_hint">Laktawan ang mga tahimik na bahagi na walang tunog</string>
   <string name="morphe_skip_silence_summary">Awtomatikong nilalaktawan ang mga tahimik na paghinto sa audio ng video</string>
   <string name="morphe_skip_silence_minimum_pause_title">Pinakamababang haba ng paghinto</string>
   <string name="morphe_skip_silence_minimum_pause_summary">Mga paghinto lamang na kasinghaba nito o mas mahaba ang paiikliin. Magkakabisa kapag nagsimula ang susunod na video</string>
@@ -312,6 +322,7 @@ Humingi sa AI ng mas maikling code, o i-paste ang code nang pira-piraso."</strin
   <string name="morphe_replace_links_with_shortener_summary">Pinipilit ang mga video na gamitin ang pinaikling format ng URL na \'youtu.be\'</string>
   <!-- video.quality.rememberVideoQualityPatch -->
   <string name="morphe_remember_video_quality_last_selected_title">Tandaan ang kalidad ng video</string>
+  <string name="morphe_remember_video_quality_last_selected_ai_hint">Panatilihin ang resolution na pinili mo sa halip na baguhin ito ng app</string>
   <string name="morphe_remember_video_quality_last_selected_summary">Ilalapat ang iyong manwal na pagpili ng kalidad sa lahat ng mga susunod na video</string>
   <string name="morphe_remember_video_quality_last_selected_toast_title">Mga notification sa pagbabago ng kalidad</string>
   <string name="morphe_remember_video_quality_last_selected_toast_summary">Nagpapakita ng notification kapag may na-save na bagong default na kalidad</string>
@@ -366,6 +377,7 @@ I-on ang 'Gayahin ang mga video stream' upang ayusin ang pag-playback"</string>
   <string name="morphe_external_potoken_provider_expired_dialog_turn_on">I-on</string>
   <!-- misc.spoof.appversion.spoofAppVersionPatch -->
   <string name="morphe_spoof_app_version_title">Pekein ang bersyon ng app</string>
+  <string name="morphe_spoof_app_version_ai_hint">Ibalik ang mas lumang hitsura at layout ng app</string>
   <string name="morphe_spoof_app_version_summary">Niloloko nito ang server para isipin na gumagamit ka ng mas lumang bersyon ng app upang maibalik ang mga dating feature ng UI</string>
   <string name="morphe_spoof_app_version_user_dialog_message">"Ang bersyon ng app ay ibababa sa mas lumang bersyon.
 
@@ -476,6 +488,7 @@ Ang ID ng video na iyong pinapanood ay ipinapadala sa Return YouTube Dislike API
   <string name="morphe_change_start_page_entry_search">Hanapin</string>
   <string name="morphe_change_start_page_entry_subscriptions">Subkripsyon</string>
   <string name="morphe_change_start_page_title">Pahina sa pagsisimula</string>
+  <string name="morphe_change_start_page_ai_hint">Kung aling tab o pahina ang bubuksan ng app, tulad ng Subscriptions, Explore o Library</string>
   <string name="morphe_action_buttons_screen_title">Mga action button</string>
   <string name="morphe_flyout_menu_screen_title">Flyout menu</string>
   <string name="morphe_miniplayer_screen_title">Miniplayer</string>
@@ -488,6 +501,7 @@ Ang ID ng video na iyong pinapanood ay ipinapadala sa Return YouTube Dislike API
   <string name="morphe_download_force_4k_title">I-force ang availability ng 4K download</string>
   <string name="morphe_glass_opacity_title">Opacity ng glass</string>
   <string name="morphe_header_logo_title">Logo ng Header</string>
+  <string name="morphe_header_logo_ai_hint">Ang logo sa kanang itaas na sulok ng home screen</string>
   <string name="morphe_hide_action_bar_title">Itago ang action bar</string>
   <string name="morphe_hide_cast_button_title">Itago ang Cast button</string>
   <string name="morphe_hide_comments_button_title">Itago ang button ng Comments</string>

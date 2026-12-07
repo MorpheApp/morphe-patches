@@ -14,9 +14,14 @@
         <string name="summary_key">"First 'item' text
 Second \"item\" text"</string>
 
+    Optional <setting key>_ai_hint strings are only read by the AI settings search and are never
+    shown in the app. Use them to describe what a setting does, or the problem it fixes, in
+    everyday words that are not already in the title or summary.
+
 -->
 <resources>
   <string name="morphe_sb_enabled_title">Gaitu SponsorBlock</string>
+  <string name="morphe_sb_enabled_ai_hint">Saltatu automatikoki patrozinadoreak, sarreraak, amaierak eta beste segmentuak</string>
   <string name="morphe_sb_enabled_summary">SponsorBlock YouTube bideoen zati gogaikarriak saltatzeko sistema kolektiboa da</string>
   <string name="morphe_sb_voting_button_title">Erakutsi bozkatzeko botoia</string>
   <string name="morphe_sb_voting_button_summary">Zatiak gora edo behera bozkatzeko botoi bat gehitzen du</string>
@@ -150,6 +155,7 @@ Jada existitzen da"</string>
   <string name="morphe_sb_vote_failed_timeout">Segmentuari bozka eman ezin zaio (APIak denbora gehiegi behar izan du)</string>
   <string name="morphe_sb_vote_failed_unknown_error">Segmentuari bozka eman ezin zaio (egoera: %1$s %2$s)</string>
   <string name="morphe_sb_vote_failed_forbidden">Segmentuari bozka egin ezin da: %s</string>
+  <string name="morphe_sb_vote_title">Bota segmentuen gainean</string>
   <string name="morphe_sb_vote_category">Kategoria alda</string>
   <string name="morphe_sb_vote_no_segments">Ez dago bozkatzeko segmenturik</string>
   <!-- A segment start and end time, such as "02:10 to 03:40". -->

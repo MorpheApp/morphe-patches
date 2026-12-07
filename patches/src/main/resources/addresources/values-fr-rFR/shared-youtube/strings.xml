@@ -17,10 +17,15 @@
         <string name="summary_key">"First 'item' text
 Second \"item\" text"</string>
 
+    Optional <setting key>_ai_hint strings are only read by the AI settings search and are never
+    shown in the app. Use them to describe what a setting does, or the problem it fixes, in
+    everyday words that are not already in the title or summary.
+
 -->
 <resources>
   <!-- layout.theme.splashAnimationPatch -->
   <string name="morphe_splash_screen_style_title">Animation de démarrage</string>
+  <string name="morphe_splash_screen_style_ai_hint">​Le logo animé affiché pendant l\'ouverture de l\'application au démarrage</string>
   <string name="morphe_splash_screen_style_entry_1">Désactivé</string>
   <string name="morphe_splash_screen_style_entry_2">Coloré</string>
   <string name="morphe_splash_screen_style_entry_3">Morphe Coloré</string>
@@ -30,6 +35,7 @@ Second \"item\" text"</string>
   <string name="morphe_restart_first_run">Redémarrez pour terminer la configuration</string>
   <!-- layout.branding.baseCustomBrandingPatch -->
   <string name="morphe_custom_branding_name_title">Nom de l\'application</string>
+  <string name="morphe_custom_branding_name_ai_hint">​Le nom affiché sous l\'icône de l\'application dans le lanceur</string>
   <!-- layout.theme.baseThemePatch -->
   <string name="morphe_theme_color_dark_title">Arrière-plan du thème sombre</string>
   <string name="morphe_theme_color_dark_entry_2">Noir pur</string>
@@ -95,6 +101,7 @@ Ce paramètre ne changera pas l'icône dans les emplacements suivants :
 
 Pour changer l'icône partout, Patchez à nouveau et changez l'option de patch 'Icône de l'application'"</string>
   <string name="morphe_custom_branding_notification_icon_title">Icône de notification</string>
+  <string name="morphe_custom_branding_notification_icon_ai_hint">La petite icône dans la barre d\'état et les notifications</string>
   <string name="morphe_custom_branding_notification_icon_entry_1">Faire correspondre l\'icône de l\'application</string>
   <string name="morphe_custom_branding_notification_icon_entry_3">Morphe play</string>
   <!-- misc.dns.checkWatchHistoryDomainNameResolutionPatch -->
@@ -106,6 +113,7 @@ Pour changer l'icône partout, Patchez à nouveau et changez l'option de patch '
   <string name="morphe_spoof_video_streams_summary">"Corrige les problèmes de lecture pour la plupart des utilisateurs en demandant un flux vidéo compatible
 
 Si vous êtes un utilisateur YouTube Premium, ce paramètre peut ne pas être nécessaire"</string>
+  <string name="morphe_spoof_video_streams_ai_hint">Corrige les vidéos qui ne se lancent pas, restent en chargement ou en mémoire tampon, ou affichent une erreur de lecture ou \'le contenu n\'est pas disponible\'</string>
   <string name="morphe_spoof_video_streams_no_clients_toast">Impossible de récupérer les flux du client</string>
   <!-- 'Default client' must use the same translation as morphe_spoof_video_streams_client_type_title -->
   <string name="morphe_spoof_video_streams_client_failing_dialog_title">Le client par défaut ne fonctionne pas</string>
@@ -233,6 +241,7 @@ Pour vous connecter, appuyez sur continuer ci-dessous"</string>
   <string name="morphe_disable_notification_media_seekbar_title">Désactiver la barre de progression</string>
   <string name="morphe_disable_notification_media_seekbar_summary">Empêche le déplacement de la barre de progression sur l\'écran de verrouillage et le panneau de notifications</string>
   <string name="morphe_seek_notification_media_prev_next_title">Naviguer avec les boutons \'Précédent\' &amp; \'Suivant\'</string>
+  <string name="morphe_seek_notification_media_prev_next_ai_hint">Faire en sorte que les boutons des notifications et de l\'écran de verrouillage avancent ou reculent au lieu de changer de morceaux</string>
   <string name="morphe_seek_notification_media_prev_next_summary">Change les contrôles des notifications multimédias, de l\'écran de verrouillage et du casque pour avancer ou reculer dans la vidéo au lieu de passer d\'une vidéo à l\'autre</string>
   <string name="morphe_seek_notification_media_rewind_length_title">Durée du retour en arrière</string>
   <string name="morphe_seek_notification_media_rewind_length_summary">Secondes de retour en arrière avec le bouton \'Précédent\'</string>
@@ -255,6 +264,7 @@ Pour vous connecter, appuyez sur continuer ci-dessous"</string>
   <string name="morphe_force_original_audio_summary">Lit toujours la piste audio originale de la vidéo au lieu d\'une version doublée</string>
   <!-- misc.audio.silence.skipSilencePatch -->
   <string name="morphe_skip_silence_title">Passer les silences</string>
+  <string name="morphe_skip_silence_ai_hint">Passer les passages silencieux sans son</string>
   <string name="morphe_skip_silence_summary">Passe automatiquement les pauses silencieuses dans l\'audio des vidéos</string>
   <string name="morphe_skip_silence_minimum_pause_title">Durée minimale de pause</string>
   <string name="morphe_skip_silence_minimum_pause_summary">Seules les pauses d\'au moins cette durée sont raccourcies. Prend effet au démarrage de la vidéo suivante</string>
@@ -312,6 +322,7 @@ Demandez un code plus court à l'IA ou collez le code en plusieurs parties."</st
   <string name="morphe_replace_links_with_shortener_summary">Force les vidéos à utiliser le format d\'URL raccourcie \'youtu.be\'</string>
   <!-- video.quality.rememberVideoQualityPatch -->
   <string name="morphe_remember_video_quality_last_selected_title">Mémoriser la qualité vidéo</string>
+  <string name="morphe_remember_video_quality_last_selected_ai_hint">Conserver la résolution que vous avez choisie au lieu que l\'application la change</string>
   <string name="morphe_remember_video_quality_last_selected_summary">Applique votre sélection de qualité manuelle à toutes les vidéos futures</string>
   <string name="morphe_remember_video_quality_last_selected_toast_title">Notifications de changement de qualité</string>
   <string name="morphe_remember_video_quality_last_selected_toast_summary">Affiche une notification lorsqu\'une nouvelle qualité par défaut est enregistrée</string>
@@ -366,6 +377,7 @@ Activez 'Falsifier les flux vidéo' pour résoudre le problème de lecture"</str
   <string name="morphe_external_potoken_provider_expired_dialog_turn_on">Activer</string>
   <!-- misc.spoof.appversion.spoofAppVersionPatch -->
   <string name="morphe_spoof_app_version_title">Falsifier la version de l\'application</string>
+  <string name="morphe_spoof_app_version_ai_hint">Rétablir une ancienne apparence et une ancienne mise en page de l\'application</string>
   <string name="morphe_spoof_app_version_summary">Fait croire au serveur que vous utilisez une ancienne version de l\'application afin de restaurer des fonctionnalités d\'interface héritées</string>
   <string name="morphe_spoof_app_version_user_dialog_message">"La version de l'application sera falsifiée pour apparaître comme une version plus ancienne.
 
@@ -476,6 +488,7 @@ L'identifiant de la vidéo que vous regardez est envoyé à l'API de Return YouT
   <string name="morphe_change_start_page_entry_search">Rechercher</string>
   <string name="morphe_change_start_page_entry_subscriptions">Abonnements</string>
   <string name="morphe_change_start_page_title">Page de démarrage</string>
+  <string name="morphe_change_start_page_ai_hint">​L\'onglet ou la page d\'ouverture de l\'application, tels que \'Abonnements\', \'Explorer\' ou \'Bibliothèque\'</string>
   <string name="morphe_action_buttons_screen_title">Boutons d\'action</string>
   <string name="morphe_flyout_menu_screen_title">Menu déroulant</string>
   <string name="morphe_miniplayer_screen_title">Mini-lecteur</string>
@@ -488,6 +501,7 @@ L'identifiant de la vidéo que vous regardez est envoyé à l'API de Return YouT
   <string name="morphe_download_force_4k_title">Forcer la disponibilité du téléchargement en 4K</string>
   <string name="morphe_glass_opacity_title">Opacité du verre</string>
   <string name="morphe_header_logo_title">Logo d\'en-tête</string>
+  <string name="morphe_header_logo_ai_hint">Le logo dans le coin supérieur gauche de l\'écran d\'accueil</string>
   <string name="morphe_hide_action_bar_title">Masquer la barre d\'action</string>
   <string name="morphe_hide_cast_button_title">Masquer le bouton \'Caster\'</string>
   <string name="morphe_hide_comments_button_title">Masquer le bouton \'Commentaires\'</string>

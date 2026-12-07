@@ -17,13 +17,19 @@
         <string name="summary_key">"First 'item' text
 Second \"item\" text"</string>
 
+    Optional <setting key>_ai_hint strings are only read by the AI settings search and are never
+    shown in the app. Use them to describe what a setting does, or the problem it fixes, in
+    everyday words that are not already in the title or summary.
+
 -->
 <resources>
   <!-- layout.theme.splashAnimationPatch -->
+  <string name="morphe_splash_screen_style_ai_hint">ஆப் தொடக்கத்தின் போது காட்டப்படும் அனிமேட்டட் லோகோ</string>
   <string name="morphe_splash_screen_style_entry_3">Morphe நிறம்</string>
   <string name="morphe_splash_screen_style_entry_5">Morphe மோனோக்ரோம்</string>
   <!-- misc.initialization.initializationPatch -->
   <!-- layout.branding.baseCustomBrandingPatch -->
+  <string name="morphe_custom_branding_name_ai_hint">லாஞ்சரில் ஆப் ஐகானுக்குக் கீழே காட்டப்படும் பெயர்</string>
   <!-- layout.theme.baseThemePatch -->
   <!-- interaction.downloads.downloadsPatch -->
   <string name="morphe_export_download_folder_dialog_title">ஏற்றுமதி கோப்புறை</string>
@@ -38,8 +44,10 @@ Second \"item\" text"</string>
   <!-- Translation should match morphe_custom_branding_notification_icon_entry_3 -->
   <!-- Translation should match morphe_custom_branding_notification_icon_entry_3 -->
   <!-- Translations of this should be identical to morphe_custom_branding_name_entry_5 -->
+  <string name="morphe_custom_branding_notification_icon_ai_hint">நிலைப்பட்டை மற்றும் அறிவிப்புகளில் உள்ள சிறிய ஐகான்</string>
   <!-- misc.dns.checkWatchHistoryDomainNameResolutionPatch -->
   <!-- misc.spoof.spoofVideoStreamsPatch -->
+  <string name="morphe_spoof_video_streams_ai_hint">இயங்காத வீடியோக்கள், தொடர்ந்து லோட் ஆகும் அல்லது பஃபரிங் ஆகும் வீடியோக்கள், அல்லது பிளேபேக் பிழை அல்லது \'உள்ளடக்கம் கிடைக்கவில்லை\' என்று காட்டும் வீடியோக்களைச் சரிசெய்கிறது</string>
   <!-- 'Default client' must use the same translation as morphe_spoof_video_streams_client_type_title -->
   <!-- "Android System WebView" is the name of the Android app and should not be translated. -->
   <string name="morphe_spoof_video_streams_webview_dialog_title">Android System WebView</string>
@@ -129,6 +137,7 @@ document.addEventListener('DOMContentLoaded', () =&gt; {
   <string name="morphe_oauth2_connection_failure_status_400">\'Android VR\' உள்நுழைவு காலாவதியாகிவிட்டது, மீண்டும் VR-இல் உள்நுழைய முயற்சிக்கவும்</string>
   <string name="morphe_oauth2_toast_reset">\'Android VR\'-லிருந்து வெளியேறப்பட்டது</string>
   <!-- misc.medianotification.mediaNotificationControlsPatch -->
+  <string name="morphe_seek_notification_media_prev_next_ai_hint">அறிவிப்பு மற்றும் லாக் ஸ்கிரீன் பொத்தான்கள் டிரேக்குகளை மாற்றுவதற்குப் பதிலாக முன்னோக்கி மற்றும் பின்னோக்கிச் செல்லுமாறு மாற்றவும்</string>
   <!-- misc.quic.disableQUICProtocolPatch -->
   <!-- video.quality.prioritizeVideoQualityPatch -->
   <string name="morphe_prioritize_video_quality_title">வீடியோ தரத்திற்கு முன்னுரிமை அளிக்கவும்</string>
@@ -141,6 +150,7 @@ document.addEventListener('DOMContentLoaded', () =&gt; {
   <string name="morphe_disable_loudness_normalization_summary">சத்தமான ஆடியோவை ஒரு தரநிலைக்குக் குறைப்பதற்குப் பதிலாக, அதன் அசல் அளவிலேயே இயக்குகிறது</string>
   <!-- misc.audio.tracks.forceOriginalAudioPatch -->
   <!-- misc.audio.silence.skipSilencePatch -->
+  <string name="morphe_skip_silence_ai_hint">ஒலி இல்லாத அமைதியான பகுதிகளைத் தவிர்க்கவும்</string>
   <!-- misc.videoeffects.videoEffectsPatch -->
   <string name="morphe_video_effect_title">வீடியோ விளைவு</string>
   <string name="morphe_video_effect_entry_none">ஆஃப்</string>
@@ -172,6 +182,7 @@ AI-யிடம் குறுகிய குறியீட்டைக் �
   <string name="morphe_replace_links_with_shortener_summary">வீடியோக்கள் சுருக்கப்பட்ட \'youtu.be\' URL வடிவத்தைப் பயன்படுத்துமாறு கட்டாயப்படுத்துகிறது</string>
   <!-- video.quality.rememberVideoQualityPatch -->
   <string name="morphe_remember_video_quality_last_selected_title">வீடியோ தரத்தை நினைவில் கொள்க</string>
+  <string name="morphe_remember_video_quality_last_selected_ai_hint">ஆப் அதை மாற்றுவதற்குப் பதிலாக நீங்கள் தேர்ந்தெடுத்த ரெசொலூஷனையே வைத்திருக்கவும்</string>
   <string name="morphe_remember_video_quality_last_selected_summary">உங்களது கைமுறை தரத் தேர்வை எதிர்கால வீடியோக்கள் அனைத்திற்கும் பயன்படுத்துகிறது</string>
   <string name="morphe_remember_video_quality_last_selected_toast_title">தரம் மாற்ற அறிவிப்புகள்</string>
   <string name="morphe_remember_video_quality_last_selected_toast_summary">புதிய இயல்பான தரம் சேமிக்கப்படும்போது ஒரு அறிவிப்பைக் காட்டுகிறது</string>
@@ -196,6 +207,7 @@ AI-யிடம் குறுகிய குறியீட்டைக் �
          'Spoof video streams' must use the same translation as morphe_spoof_video_streams_title -->
   <!-- 'Spoof video streams' must use the same translation as morphe_spoof_video_streams_title -->
   <!-- misc.spoof.appversion.spoofAppVersionPatch -->
+  <string name="morphe_spoof_app_version_ai_hint">ஆப்பின் பழைய தோற்றம் மற்றும் தளவமைப்பைக் கொண்டு வரவும்</string>
   <!-- misc.framerate.baseAppRefreshRatePatch -->
   <!-- layout.font.baseCustomFontPatch -->
   <!-- layout.glassmenus.glassMenusPatch -->
@@ -255,6 +267,7 @@ AI-யிடம் குறுகிய குறியீட்டைக் �
   <string name="morphe_change_start_page_entry_search">தேடல்</string>
   <string name="morphe_change_start_page_entry_subscriptions">சந்தாக்கள்</string>
   <string name="morphe_change_start_page_title">தொடக்கப் பக்கம்</string>
+  <string name="morphe_change_start_page_ai_hint">சந்தாக்கள், ஆராய்தல் அல்லது நூலகம் போன்ற எந்த தாவல் அல்லது பக்கத்தில் செயலி திறக்க வேண்டும் என்பது</string>
   <string name="morphe_action_buttons_screen_title">செயல் பொத்தான்கள்</string>
   <string name="morphe_flyout_menu_screen_title">பிளைஅவுட் மெனு</string>
   <string name="morphe_miniplayer_screen_title">மினிப்ளேயர்</string>
@@ -267,6 +280,7 @@ AI-யிடம் குறுகிய குறியீட்டைக் �
   <string name="morphe_download_force_4k_title">4K பதிவிறக்கக் கிடைக்கும் தன்மையை வலுப்படுத்து</string>
   <string name="morphe_glass_opacity_title">கண்ணாடி ஒளிபுகும் தன்மை</string>
   <string name="morphe_header_logo_title">தலைப்பு லோகோ</string>
+  <string name="morphe_header_logo_ai_hint">முகப்புத் திரையின் மேல் இடது மூலையில் உள்ள லோகோ</string>
   <string name="morphe_hide_action_bar_title">செயல் பாரை மறைக்கவும்</string>
   <string name="morphe_hide_cast_button_title">காஸ்ட் பொத்தானை மறைக்கவும்</string>
   <string name="morphe_hide_comments_button_title">கருத்துகள் பொத்தானை மறைக்கவும்</string>

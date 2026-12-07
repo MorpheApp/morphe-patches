@@ -60,7 +60,8 @@ internal object BottomNavRowHeightFingerprint : Fingerprint(
             parameters = listOf("L", "F"),
             returnType = "L",
             location = MatchAfterWithin(5)
-        )
+        ),
+        opcode(Opcode.MOVE_RESULT_OBJECT, MatchAfterImmediately())
     )
 )
 
@@ -223,6 +224,20 @@ private object NavScreenContentStateToStringFingerprint : Fingerprint(
 internal object NavScreenContentStateConstructorFingerprint : Fingerprint(
     classFingerprint = NavScreenContentStateToStringFingerprint,
     name = "<init>"
+)
+
+/**
+ * 2026.47.0+
+ *
+ * Composable of each screen in the navigation stack of the navigation bar screen.
+ * Builds the [NavScreenContentStateConstructorFingerprint] state of the screen.
+ */
+internal object NavScreenContentFingerprint : Fingerprint(
+    returnType = "V",
+    filters = listOf(
+        checkCast("Lcom/reddit/screen/BaseScreen;"),
+        newInstance({ NavScreenContentStateToStringFingerprint.originalClassDef.type })
+    )
 )
 
 /**

@@ -16,6 +16,10 @@
         <string name="summary_key">"First 'item' text
 Second \"item\" text"</string>
 
+    Optional <setting key>_ai_hint strings are only read by the AI settings search and are never
+    shown in the app. Use them to describe what a setting does, or the problem it fixes, in
+    everyday words that are not already in the title or summary.
+
 -->
 <resources>
   <!-- ad.hideAdsPatch -->
@@ -58,12 +62,19 @@ Second \"item\" text"</string>
   <string name="morphe_feed_auto_scroll_speed_entry_very_fast">Nagyon gyors</string>
   <string name="morphe_feed_auto_scroll_start">Automatikusan görgetésindítás</string>
   <string name="morphe_feed_auto_scroll_stop">Automatikusan görgetésleállítás</string>
+  <!-- layout.snapscroll.snapFeedScrollPatch -->
+  <string name="morphe_snap_feed_scroll_title">Ruhás feed görgetés</string>
+  <string name="morphe_snap_feed_scroll_summary_on">Minden csúsztatás egyből a következő vagy az előző bejegyzés tetejére ugrik. A lassú húzás szokásos módon görgeti a tartalmat</string>
+  <string name="morphe_snap_feed_scroll_summary_off">A csúsztatás szabadon görgeti a feedet</string>
   <!-- layout.avatars.highQualityAvatarsPatch -->
   <string name="morphe_high_quality_avatars_title">Kiváló minőségű avatarok</string>
   <string name="morphe_high_quality_avatars_summary">A felhasználói avatarokat teljes felbontásban jeleníti meg</string>
   <!-- layout.backtoexit.disableRefreshOnBackPatch -->
   <string name="morphe_disable_refresh_on_back_title">Vissza gombbal való kilépésnél tiltsd a frissítést</string>
   <string name="morphe_disable_refresh_on_back_summary">A kezdőleges feeden a vissza gomb már nem görgeti fel az oldal tetejére és nem tölti újra a tartalmat. Nyomja meg kétszer a vissza gombot az alkalmazásból a kilépéshez</string>
+  <!-- layout.exithint.hideExitHintPatch -->
+  <string name="morphe_hide_exit_hint_title">Kilépési tipp elrejtése</string>
+  <string name="morphe_hide_exit_hint_summary">A kezdő feeden a vissza gomb már nem mutatja a \"csúsztass újra a kilépéshez\" tippet. Nyomd meg kétszer a vissza gombot az alkalmazásból való kilépéshez</string>
   <!-- layout.bottombar.disableBottomBarAutoHidePatch -->
   <string name="morphe_disable_bottom_bar_auto_hide_title">Tartsa látható a sávot görgetés közben</string>
   <string name="morphe_disable_bottom_bar_auto_hide_summary">Görgetés közben is láthatóvá teszi az alsó navigációs sávot</string>
@@ -128,6 +139,7 @@ Second \"item\" text"</string>
   <string name="morphe_keep_feed_position_summary">A hírfolyamot ugyanazon a pozíción tartja egy bejegyzés, kép vagy videó bezárása után, ahelyett, hogy a megnyitott bejegyzést a tetejére mozgatná</string>
   <!-- layout.flair.flairFiltersPatch -->
   <string name="morphe_flair_filters_title">Flair szűrők</string>
+  <string name="morphe_flair_filters_ai_hint">Blokkoljon vagy némitsa el a konkrét témacímekkel ellátott bejegyzéseket egy subredditben</string>
   <string name="morphe_flair_filters_summary">Rejtse el a közösségi flairrel ellátott hírfolyam-bejegyzéseket. Az egyezés során a kis- és nagybetűk nem számítanak</string>
   <string name="morphe_flair_filters_hint">közösség::flair</string>
   <string name="morphe_flair_filters_empty">Nincsenek flair szűrők</string>
@@ -144,6 +156,9 @@ Second \"item\" text"</string>
   <!-- layout.fullwidth.fullWidthFeedMediaPatch -->
   <string name="morphe_full_width_feed_media_title">Hírfolyam médiatartalmai teljes szélességben</string>
   <string name="morphe_full_width_feed_media_summary">A képek és videók szélről szélre jelennek meg a hírfolyamban és a bejegyzés részleteinél, oldalsó margó és lekerekített sarkok nélkül</string>
+  <!-- layout.collapsedheaders.collapsedHeadersPatch -->
+  <string name="morphe_collapsed_page_headers_title">Összezsavart oldalfejek</string>
+  <string name="morphe_collapsed_page_headers_summary">A közösségek, egyedi hírfolyamok és profilok úgy nyílnak meg, hogy a fejléc összezsavarodott a felső sávba. Görgess felfelé a megjelenítéséhez</string>
   <!-- layout.glassnav.glassNavigationBarPatch -->
   <string name="morphe_glass_navigation_bar_screen_summary_on">Be</string>
   <string name="morphe_glass_navigation_bar_screen_summary_off">Ki</string>
@@ -159,6 +174,8 @@ Second \"item\" text"</string>
   <string name="morphe_glass_navigation_bar_color_entry_auto">Automatikus</string>
   <string name="morphe_glass_navigation_bar_color_entry_light">Világos</string>
   <string name="morphe_glass_navigation_bar_color_entry_dark">Sötét</string>
+  <string name="morphe_glass_navigation_bar_grain_title">Szemcsékezet</string>
+  <string name="morphe_glass_navigation_bar_grain_summary">Finom szemcsékezet az üveg felett, mint a matt akrilnél. Ez elrejti a színsávokat az erős blur esetén is</string>
   <string name="morphe_glass_navigation_bar_height_title">Magasság</string>
   <string name="morphe_glass_navigation_bar_height_summary">A sáv magassága telefonokon</string>
   <string name="morphe_glass_navigation_bar_label_beside_icon_title">Cím az ikon mellett</string>
@@ -178,6 +195,10 @@ Second \"item\" text"</string>
   <string name="morphe_glass_navigation_bar_preset_entry_material">Material 3</string>
   <string name="morphe_glass_navigation_bar_preset_entry_one_ui">One UI</string>
   <string name="morphe_glass_navigation_bar_preset_entry_color_os">ColorOS</string>
+  <string name="morphe_glass_navigation_bar_readability_title">Olvasmányosság</string>
+  <string name="morphe_glass_navigation_bar_readability_summary">Világosítja a hátteret a világos matt üveg mögött, és sötétíti azt a sötét üveg mögött, hogy az ikonok és címkék egyértelműen maradjanak</string>
+  <string name="morphe_glass_navigation_bar_refraction_title">Törés</string>
+  <string name="morphe_glass_navigation_bar_refraction_summary">A matt üveg lencs처럼 meghajlítja a mögötte lévő oldalt a széleinél</string>
   <string name="morphe_glass_navigation_bar_round_ends_title">Kerekített végek</string>
   <string name="morphe_glass_navigation_bar_round_ends_summary_on">A végek teljesen kerekek</string>
   <string name="morphe_glass_navigation_bar_round_ends_summary_off">A végek lekerekített sarkúak</string>
@@ -185,9 +206,14 @@ Second \"item\" text"</string>
   <string name="morphe_glass_navigation_bar_search_button_summary_on">A keresés egy kerek gomb a navigációs sáv mellett, vagy táblagépeken az oldalsáv alatt. Ahhoz, hogy a sávba kerüljön, adj hozzá Keresést a Navigációs sáv szerkesztése menüpontban</string>
   <string name="morphe_glass_navigation_bar_search_button_summary_off">A kereső a Kezdőlap tetején található</string>
   <string name="morphe_glass_navigation_bar_search_button_label">Keresés</string>
+  <string name="morphe_glass_navigation_bar_shine_title">Csillogás</string>
+  <string name="morphe_glass_navigation_bar_shine_summary">A fény megcsikszik az üveg szélén, a sarkoknál intenzívebb, a felső részen pedig lágy ragyogást kölcsönöz</string>
   <string name="morphe_glass_navigation_bar_show_labels_title">Címkék megjelenítése</string>
   <string name="morphe_glass_navigation_bar_show_labels_summary_on">A gombok megjelenítik a címkéiket</string>
   <string name="morphe_glass_navigation_bar_show_labels_summary_off">A gombok csak ikonokat mutatnak</string>
+  <string name="morphe_glass_navigation_bar_sliding_selection_title">Csúszló kijelölés</string>
+  <string name="morphe_glass_navigation_bar_sliding_selection_summary_on">A kiemelés csúszik a kiválasztott gombhoz</string>
+  <string name="morphe_glass_navigation_bar_sliding_selection_summary_off">A kiemelés csúszkodás nélkül kerül a kiválasztott gombhoz</string>
   <string name="morphe_glass_navigation_bar_strength_title">Kontraszt</string>
   <string name="morphe_glass_navigation_bar_strength_entry_clear">Törlés</string>
   <string name="morphe_glass_navigation_bar_strength_entry_balanced">Egyensúlyozott</string>
@@ -242,6 +268,7 @@ Second \"item\" text"</string>
   <string name="morphe_swipe_up_for_comments_summary">A médiaböngészőben a felfelé húzás a hozzászólásokat nyitja meg a következő bejegyzés helyett. A következő bejegyzéshez húzz oldalra</string>
   <!-- layout.modern.disableModernHomePatch -->
   <string name="morphe_disable_modern_home_title">A modern kezdőképernyő felület letiltása</string>
+  <string name="morphe_disable_modern_home_ai_hint">Állítsa vissza a klasszikus kezdőoldali feed elrendezést a Számodra és Követett fülekinetic</string>
   <!-- layout.modern.hideHomeTabsPatch -->
   <string name="morphe_hide_following_tab_title">Követett fül elrejtése</string>
   <string name="morphe_hide_following_tab_summary">Elrejti a kezdőleges feed „Követett” fülét</string>
@@ -274,6 +301,8 @@ Second \"item\" text"</string>
   <string name="morphe_navigation_bar_shortcut_morphe_editor">Morphe beállítások</string>
   <string name="morphe_navigation_bar_shortcut_popular">Népszerű</string>
   <string name="morphe_navigation_bar_shortcut_popular_editor">r/popular</string>
+  <string name="morphe_navigation_bar_shortcut_saved">Mentett</string>
+  <string name="morphe_navigation_bar_shortcut_saved_editor">Mentett bejegyzések</string>
   <string name="morphe_navigation_bar_shortcut_settings">Beállítások</string>
   <string name="morphe_navigation_bar_shortcut_settings_editor">Reddit beállítások</string>
   <string name="morphe_navigation_bar_tab_answers">Válaszok</string>
@@ -288,7 +317,7 @@ Second \"item\" text"</string>
   <string name="morphe_navigation_bar_tabs_title">Navigációs sáv szerkesztése</string>
   <string name="morphe_navigation_bar_tabs_dialog_summary_profile">Húzd át a sorrend módosításához. A Kezdőlap nem távolítható el. A Te eltávolítása esetén az ikon a felső sávban jelenik meg. A változtatások a Reddit újraindítása után lépnek életbe.</string>
   <string name="morphe_navigation_bar_tabs_dialog_summary">Húzd át a sorrend módosításához. A Kezdőlap és a Te nem távolíthatók el. A változtatások a Reddit újraindítása után lépnek életbe.</string>
-  <string name="morphe_navigation_bar_tabs_full">A sáv maximum %d gombot fogad fel. Törölj egyet a hozzáadásához.</string>
+  <string name="morphe_navigation_bar_tabs_full">A sáv maximum %s gombot tartalmazhat. Törölj egyet a hozzáadásához.</string>
   <string name="morphe_navigation_bar_tabs_removed">Eltávolítva</string>
   <string name="morphe_subreddit_create_button_title">L létrehozás gomb a közösségekben</string>
   <string name="morphe_subreddit_create_button_summary">Bejegyzés létrehozása gombot jelenít meg a közösségekben, ha a Létrehozás eltávolítva van a navigációs sávból</string>
@@ -369,6 +398,8 @@ Second \"item\" text"</string>
   <!-- layout.sidebar.customFeedsSidebarRowPatch -->
   <string name="morphe_custom_feeds_sidebar_row_title">Egyedi hírfolyamok megjelenítése külön sorban</string>
   <string name="morphe_custom_feeds_sidebar_row_summary">Kikeveri az Egyedi hírfolyamokat a Közösségek közül, és külön sorba helyezi őket a Kedvencek fölé</string>
+  <string name="morphe_custom_feeds_sidebar_section_title">Egy külön szekcióként jelenítse a egyedi hírfolyamokat</string>
+  <string name="morphe_custom_feeds_sidebar_section_summary">Kiköltözteti a egyedi hírfolyamokat a Közösségekből egy saját, összehajtható szekcióba a Kedvencek fölé, ahol minden egyedi hírfolyam egy sorban szerepel. Nyissa meg egyszer a Egyedi hírfolyamokat a lista kitöltéséhez</string>
   <!-- layout.sidebar.hideSidebarComponentsPatch -->
   <string name="morphe_hide_about_shelf_title">Névjegysáv elrejtése</string>
   <string name="morphe_hide_discover_communities_shelf_title">\"Közösségek felfedezése\" sáv elrejtése</string>
@@ -383,6 +414,8 @@ Second \"item\" text"</string>
   <string name="morphe_settings_in_sidebar_title">Morphe beállítások megjelenítése</string>
   <string name="morphe_settings_in_sidebar_summary">Megjeleníti a Morphe beállításokat az oldalsáv tetején</string>
   <!-- layout.sidepanel.postSidePanelPatch -->
+  <string name="morphe_post_bottom_sheet_title">Bejegyzés lapalap</string>
+  <string name="morphe_post_bottom_sheet_summary">Szűkebb képernyőken a bejegyzések egy lapalapon nyílnak meg a hírfolyam felett. Húzd le a bejegyzés tetejét, vagy koppints a hírfolyamra a bezáráshoz</string>
   <string name="morphe_post_side_panel_title">Bejegyzés oldalsávja</string>
   <string name="morphe_post_side_panel_summary">A széles táblagépernyőkön a bejegyzések egy panelben nyílnak meg a hírsímen</string>
   <string name="morphe_post_side_panel_dim_title">Hírfolyam sötkítése</string>
@@ -406,6 +439,8 @@ Second \"item\" text"</string>
   <!-- layout.statusbar.seeThroughStatusBarPatch -->
   <string name="morphe_see_through_status_bar_title">Átlátszó állapotusor</string>
   <string name="morphe_see_through_status_bar_summary">A kezdőoldal feedje felfelé görgődik az állapotusor alá, és beleolvad abba. Csak telefonos elrendezésnél</string>
+  <string name="morphe_see_through_status_bar_fade_title">Állapotsor áttetszősége</string>
+  <string name="morphe_see_through_status_bar_fade_summary">Árnyékolja a feed felső részét az állapotsor alatt, hogy az óra és az ikonok olvashatóak maradjanak. Kapcsolja ki a teljesen átlátszó állapotsor érdekében</string>
   <!-- layout.subredditdialog.removeSubRedditDialogPatch -->
   <string name="morphe_remove_mature_post_dialog_title">Felnőtt posztok törlése pálog</string>
   <string name="morphe_remove_mature_post_dialog_summary">Automatikusan elfogadja a felnőtt tartalom figyelmeztetést 18+ posztok megnyitásakor. Ehhez a felnőtt tartalomnak engedélyezve kell lennie a Reddit beállításokban</string>
@@ -462,6 +497,7 @@ Ez az alkalmazásban nem kapcsolható ki. Csak az alkalmazás adatainak törlés
   <string name="morphe_theme_accent_color_title">Egyéni kiemelő szín</string>
   <string name="morphe_theme_accent_color_summary">A linkek, kiemelések, az upvote narancssárgája és a kitöltött gombok színe</string>
   <string name="morphe_theme_dark_title">Sötét téma: fő háttér</string>
+  <string name="morphe_theme_dark_ai_hint">Módosítsa a sötét mód oldalszínét, beleértve a tiszta feketé AMOLED-et vagy a Catppuccint</string>
   <string name="morphe_theme_dark_summary">Hírcsatornák, bejegyzések és kommentek mögött</string>
   <string name="morphe_theme_dark_color_title">Egyedi sötét háttér</string>
   <string name="morphe_theme_dark_color_summary">A sötét téma háttérszíne</string>
@@ -487,6 +523,7 @@ Ez az alkalmazásban nem kapcsolható ki. Csak az alkalmazás adatainak törlés
   <string name="morphe_video_pip_summary_on">Az alkalmazásból való kilépés teljes képernyős videó lejátszása közben egy kis ablakot nyit</string>
   <string name="morphe_video_pip_summary_off">A teljes képernyős videók szünetelődnek, amikor kilép az alkalmazásból</string>
   <string name="morphe_video_background_playback_title">Háttérben történő lejátszás</string>
+  <string name="morphe_video_background_playback_ai_hint">Engedélyezze a videóhang lejátszását kikapcsolt képernyővel vagy alkalmazások közötti váltás után</string>
   <string name="morphe_video_background_playback_summary_on">Ha nincs kis ablak, a lejátszási módban lévő teljes képernyős videó hangja továbbra is hallható az alkalmazásból való kilépés után. Állítson szünetelbe a értesítésből</string>
   <string name="morphe_video_background_playback_summary_off">A teljes képernyős videók leállnak, amikor kilép az alkalmazásból</string>
   <string name="morphe_video_pip_skip_nsfw_title">NSFW videók átugrása</string>
@@ -498,6 +535,9 @@ Ez az alkalmazásban nem kapcsolható ki. Csak az alkalmazás adatainak törlés
   <string name="morphe_video_background_pause">Szünet</string>
   <!-- layout.videosforyou.hideVideosForYouShelfPatch -->
   <string name="morphe_hide_videos_for_you_shelf_title">\"Neked ajánlott videók\" polc elrejtése</string>
+  <!-- layout.volumekeys.volumeKeyNavigationPatch -->
+  <string name="morphe_volume_key_navigation_title">Hangológák navigációja</string>
+  <string name="morphe_volume_key_navigation_summary">A hírfolyamokon a hangeredcsökkentés a következő bejegyzésre, a hangeredcsapás pedig az előzőre lép. Egy bejegyzés oldalán a billentyűk a főszintahú kommentek között váltanak, illetve módosítják a hangerőt audio vagy videó lejátszása közben</string>
   <!-- misc.appicon.appIconPatch -->
   <string name="morphe_app_icon_choose_title">Alkalmazásikon kiválasztása</string>
   <string name="morphe_app_icon_default">Alapértelmezett</string>
@@ -625,4 +665,78 @@ A régebbi verzió használatához &lt;b&gt;törölnie&lt;/b&gt; kell a Redditet
   <string name="morphe_share_post_content_preparing">Megosztás előkészítése…</string>
   <!-- Shared Reddit strings -->
   <string name="morphe_filters_saved">Frissítse a hírfolyamot a változtatások alkalmazásához</string>
+  <!-- misc.assistant.settingsAssistantPatch -->
+  <string name="morphe_settings_assistant_hint">pl. tegye átlátszóvá az alsó sávot, állítsa le a videók automatikus lejátszását</string>
+  <string name="morphe_settings_assistant_offtopic_note">Csak olyan beállításokat találok, amelyekkel a %1$s alkalmazás testreszabható és módosítható. Próbáljon ki olyasmit, mint a \"elrejtett szponzorált bejegyzések\" vagy a \"tegye átlátszóvá a sávot\".</string>
+  <string name="morphe_navigation_bar_tabs_ai_hint">Megnyit egy szerkesztőt: húzza a gombokat az újrarendezéshez, koppintson a Törlésre egyre isrejtéshez, használja a Hozzáadás funkciót a Keresés, Csevegés, Létrehozás vagy Beérek sélyme visszaadásához, vagy adjon hozzá egy közösségi gyorsirányítót. A mentés után indítsa újra a Redditet.</string>
+  <string name="morphe_finer_text_size_ai_hint">Megnyitja a Reddit szömexméret-csúszkóját finomabb lépésekkel 85% és 200% között.</string>
+  <string name="morphe_reddit_builtin_dark_mode_title">Sötét mód</string>
+  <string name="morphe_reddit_builtin_dark_mode_path">Beállítások &gt; Sötét mód &gt; Sötét mód</string>
+  <string name="morphe_reddit_builtin_dark_mode_does">Váltja a Redditet világos és sötét mód között.</string>
+  <string name="morphe_reddit_builtin_auto_dark_mode_title">Automatikus sötét mód</string>
+  <string name="morphe_reddit_builtin_auto_dark_mode_path">Beállítások &gt; Sötét mód &gt; Automatikus sötét mód</string>
+  <string name="morphe_reddit_builtin_auto_dark_mode_does">Követi a telefonod sötét módját, vagy vált nappali és éjszakai időre.</string>
+  <string name="morphe_reddit_builtin_themes_title">Világos és sötét téma</string>
+  <string name="morphe_reddit_builtin_themes_path">Beállítások &gt; Sötét mód &gt; Világos téma / Sötét téma</string>
+  <string name="morphe_reddit_builtin_themes_does">Kiválasztja a Reddit színtémáját, például az Éjszakai vagy az Éjféli (AMOLED) témát.</string>
+  <string name="morphe_reddit_builtin_default_view_title">Alapértelmezett nézet</string>
+  <string name="morphe_reddit_builtin_default_view_path">Beállítások &gt; Nézeti beállítások &gt; Alapértelmezett nézet</string>
+  <string name="morphe_reddit_builtin_default_view_does">A hírfolyamokat nagy kártyákként vagy kompakt sorokként jeleníti meg.</string>
+  <string name="morphe_reddit_builtin_thumbnails_title">Miniatűrök</string>
+  <string name="morphe_reddit_builtin_thumbnails_path">Beállítások &gt; Nézeti beállítások &gt; Miniatűrök</string>
+  <string name="morphe_reddit_builtin_thumbnails_does">Mindig megjeleníts, soha ne jeleníts meg, vagy kövesse a közösség beállításait a bejegyzések bélyegképei esetén.</string>
+  <string name="morphe_reddit_builtin_show_mature_title">Felnőtt tartalom megjelenítése</string>
+  <string name="morphe_reddit_builtin_show_mature_path">Beállítások &gt; Megjelenítési lehetőségek &gt; Felnőtt tartalom megjelenítése</string>
+  <string name="morphe_reddit_builtin_show_mature_does">Megjeleníti vagy elrejti a felnőtt (NSFW) bejegyzéseket. Erre a korát kell igazolnia (18 év felett).</string>
+  <string name="morphe_reddit_builtin_blur_mature_title">Felnőtt média elmosása</string>
+  <string name="morphe_reddit_builtin_blur_mature_path">Beállítások &gt; Megjelenítési lehetőségek &gt; Felnőtt média elmosása a megtekintésig</string>
+  <string name="morphe_reddit_builtin_blur_mature_does">Elmosja a felnőtt képeket és videókat, amíg rájuk nem koppint.</string>
+  <string name="morphe_reddit_builtin_low_data_title">Alacsony adatforgalmi mód</string>
+  <string name="morphe_reddit_builtin_low_data_path">Beállítások &gt; Adathasználat &gt; Alacsony adatfelhasználási mód</string>
+  <string name="morphe_reddit_builtin_low_data_does">Kevesebb adatot használ a videók, képek és animációk esetében.</string>
+  <string name="morphe_reddit_builtin_text_size_title">Szömépcsövet növelése</string>
+  <string name="morphe_reddit_builtin_text_size_path">Beállítások &gt; Eriadók &gt; Szömépcsövet növelése</string>
+  <string name="morphe_reddit_builtin_text_size_does">Nagyobbá vagy kisebbé teszi a Reddit szövegeit.</string>
+  <string name="morphe_reddit_builtin_autoplay_videos_title">Videó-előnézetek automatikus lejátszása</string>
+  <string name="morphe_reddit_builtin_autoplay_videos_path">Beállítások &gt; Eriadók &gt; Média és animációk &gt; Videó-előnézetek automatikus lejátszása</string>
+  <string name="morphe_reddit_builtin_autoplay_videos_does">A videókat mindig, csak Wi-Fi kapcsolódás esetén vagy soha nem játsza le automatikusan.</string>
+  <string name="morphe_reddit_builtin_autoplay_gifs_title">Animált képek automatikus lejátszása</string>
+  <string name="morphe_reddit_builtin_autoplay_gifs_path">Beállítások &gt; Hozzáférehetőség &gt; Média és animációk &gt; Animált képek automatikus lejátszása</string>
+  <string name="morphe_reddit_builtin_autoplay_gifs_does">Automatikusan lejátsza a GIF-eket.</string>
+  <string name="morphe_reddit_builtin_reduce_motion_title">Mozgás csökkentése</string>
+  <string name="morphe_reddit_builtin_reduce_motion_path">Beállítások &gt; Hozzáférehetőség &gt; Média és animációk &gt; Mozgás csökkentése</string>
+  <string name="morphe_reddit_builtin_reduce_motion_does">Kikapcsolja a nem alapvető animációkat és képernyőátmeneteket.</string>
+  <string name="morphe_reddit_builtin_language_title">Nyelv és fordítások</string>
+  <string name="morphe_reddit_builtin_language_path">Beállítások &gt; Nyelvi beállítások &gt; Nyelv és fordítások</string>
+  <string name="morphe_reddit_builtin_language_does">Beállítja az alkalmazás nyelvét, azokat a nyelveket, amelyeken olvas, valamint a fordításokat.</string>
+  <string name="morphe_reddit_builtin_open_links_title">Linkek megnyitása</string>
+  <string name="morphe_reddit_builtin_open_links_path">Beállítások &gt; Felhevelt &gt; Linkek megnyitása</string>
+  <string name="morphe_reddit_builtin_open_links_does">A weblinkeket a Redditen belül vagy az alapértelmezett böngészőben nyitja meg.</string>
+  <string name="morphe_reddit_builtin_comment_sort_title">Alapértelmezett komment rendezés</string>
+  <string name="morphe_reddit_builtin_comment_sort_path">Beállítások &gt; Felhevelt &gt; Alapértelmezett komment rendezés</string>
+  <string name="morphe_reddit_builtin_comment_sort_does">Alapértelmezetten a Legjobb, Legnépszerűbb, Legújabb, Legrégebbi és egyéb szempontok szerint rendezi a kommenteket.</string>
+  <string name="morphe_reddit_builtin_comment_jump_title">Komment ugrás gomb</string>
+  <string name="morphe_reddit_builtin_comment_jump_path">Beállítások &gt; Felhevelt &gt; Komment ugrás gomb</string>
+  <string name="morphe_reddit_builtin_comment_jump_does">Megmutatja a gombot, amellyel az egy következő felső szintű hozzászóláshoz lehet ugrani.</string>
+  <string name="morphe_reddit_builtin_keyword_highlights_title">Hozzászólások kulcsszó kiemelései</string>
+  <string name="morphe_reddit_builtin_keyword_highlights_path">Beállítások &gt; Felhaladó &gt; Hozzászólások kulcsszó kiemelései</string>
+  <string name="morphe_reddit_builtin_keyword_highlights_does">Kiemeli a hozzászólásokban található kulcsszavakat, amelyekre koppintva kereshet.</string>
+  <string name="morphe_reddit_builtin_image_attribution_title">Mentett képek attribúciója</string>
+  <string name="morphe_reddit_builtin_image_attribution_path">Beállítások &gt; Felhaladó &gt; Mentett képek attribúciója</string>
+  <string name="morphe_reddit_builtin_image_attribution_does">Reddit attribúciót ad a mentett vagy megosztott képekhez.</string>
+  <string name="morphe_reddit_builtin_notifications_title">Értesítések</string>
+  <string name="morphe_reddit_builtin_notifications_path">Beállítások &gt; Fiókbeállítások &gt; Értesítések kezelése</string>
+  <string name="morphe_reddit_builtin_notifications_does">Beállíthatja, hogy mely üzenetek és tevékenységek küldjenek push vagy beépített értesítéseket.</string>
+  <string name="morphe_reddit_builtin_chat_permissions_title">Chat engedélyek</string>
+  <string name="morphe_reddit_builtin_chat_permissions_path">Beállítások &gt; Fiókbeállítások &gt; Chat engedélyek</string>
+  <string name="morphe_reddit_builtin_chat_permissions_does">Itt szabályozhatod, hogy ki küldhet neked chat üzeneteket és chat kéréseket.</string>
+  <string name="morphe_reddit_builtin_muted_communities_title">Néma közösségek</string>
+  <string name="morphe_reddit_builtin_muted_communities_path">Beállítások &gt; Fiókbeállítások &gt; Néma közösségek kezelése</string>
+  <string name="morphe_reddit_builtin_muted_communities_does">Listázza a némított közösségeket, hogy azok ne jelenjenek meg a hírfolyamodban.</string>
+  <string name="morphe_reddit_builtin_blocked_accounts_title">Letiltott fiókok</string>
+  <string name="morphe_reddit_builtin_blocked_accounts_path">Beállítások &gt; Fiókbeállítások &gt; Blokkolt fiókok kezelése</string>
+  <string name="morphe_reddit_builtin_blocked_accounts_does">Listázza és feloldja a blokkolt fiókokat.</string>
+  <string name="morphe_reddit_builtin_account_title">Fiókbeállítások</string>
+  <string name="morphe_reddit_builtin_account_path">Beállítások &gt; Fiókbeállítások</string>
+  <string name="morphe_reddit_builtin_account_does">E-mail, jelszó, csatlakoztatott fiókok és helymeghatározás.</string>
 </resources>

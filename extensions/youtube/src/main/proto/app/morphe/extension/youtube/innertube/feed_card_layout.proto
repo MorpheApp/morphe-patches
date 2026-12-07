@@ -264,6 +264,24 @@ message LockupViewModelHolder {
     ThumbnailBottomOverlayViewModel thumbnailBottomOverlayViewModel = 1214;
     // Model of compactify_video_action_bar.e.
     VideoActionBarViewModel videoActionBarViewModel = 2185;
+    // Model of reel_player_overlay.e, the buttons and texts over a Short of the Shorts player.
+    ReelPlayerOverlayViewModel reelPlayerOverlayViewModel = 2041;
+}
+
+message ReelPlayerOverlayViewModel {
+    ReelActionBar actionBar = 3;
+    // Key of the visibility of the overlay, such as reel_content_visibility_trigger_condition:<video ID of the Short>.
+    string contentVisibilityTriggerConditionIdentifier = 5;
+}
+
+message ReelActionBar {
+    ReelActionBarViewModel reelActionBarViewModel = 1092;
+}
+
+// Buttons beside a Short, such as the like and the Save buttons.
+message ReelActionBarViewModel {
+    // The buttons have the fields of the buttons of the action bar of the watch page.
+    repeated VideoActionBarItemContent buttons = 1;
 }
 
 message CompactChannelBarModel {
@@ -344,6 +362,8 @@ message VideoActionBarItemContent {
     DislikeButtonViewModel dislikeButton = 484590786;
     AddToPlaylistButtonViewModel saveButton = 484598023;
     ButtonViewModel button = 461054335;
+    // Such as the Save button of a Short loaded without the account.
+    ToggleButtonViewModel toggleButton = 479644279;
     VideoActionBarOverflow overflow = 37098; // Minimal layout.
     VideoActionBarDownloadButton downloadButton = 33561776;
     optional bytes accountLinkButton = 492031756;

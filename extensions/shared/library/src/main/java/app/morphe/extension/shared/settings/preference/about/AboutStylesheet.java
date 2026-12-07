@@ -151,8 +151,9 @@ final class AboutStylesheet {
                 position: sticky;
                 top: 0;
                 z-index: 2;
-                /* As far under the status bar as Morphe itself sets the head of a list. */
-                padding-top: 12px;
+                /* As far under the status bar as Morphe itself sets the head of a list. The page can
+                   be drawn under the status bar, which the head then takes its band up under. */
+                padding-top: calc(12px + var(--status-bar-height, 0px));
                 padding-bottom: 20px;
                 background: linear-gradient(to top, transparent, {bg} 16px);
             }

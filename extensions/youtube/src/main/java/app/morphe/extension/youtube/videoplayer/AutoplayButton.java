@@ -9,7 +9,6 @@ package app.morphe.extension.youtube.videoplayer;
 
 import static app.morphe.extension.shared.StringRef.str;
 
-import android.app.AlertDialog;
 import android.content.Context;
 import android.view.View;
 import android.widget.TextView;
@@ -20,6 +19,7 @@ import java.lang.ref.WeakReference;
 
 import app.morphe.extension.shared.Logger;
 import app.morphe.extension.shared.Utils;
+import app.morphe.extension.shared.settings.preference.CustomDialogListPreference;
 import app.morphe.extension.youtube.patches.AutoplayControlPatch;
 import app.morphe.extension.youtube.patches.AutoplayRule;
 import app.morphe.extension.youtube.patches.LegacyPlayerControlsPatch;
@@ -116,17 +116,15 @@ public final class AutoplayButton {
                         ? str("morphe_autoplay_mix_no_limit")
                         : str("morphe_autoplay_mix_length", MIX_LENGTHS[i]);
             }
-            new AlertDialog.Builder(context)
-                    .setTitle(str("morphe_autoplay_control_title"))
-                    .setItems(items, (dialog, which) -> {
+            CustomDialogListPreference.createActionListDialog(context, str("morphe_autoplay_control_title"),
+                    items, which -> {
                         if (which < modeCount) {
                             AutoplayControlPatch.setMode(modes[which]);
                         } else {
                             Settings.AUTOPLAY_MIX_STOP_AFTER.save(MIX_LENGTHS[which - modeCount]);
                             AutoplayControlPatch.setMode(AutoplayRule.Mode.AUTO);
                         }
-                    })
-                    .show();
+                    }).show();
         } catch (Exception ex) {
             Logger.printException(() -> "Autoplay button list failure", ex);
         }

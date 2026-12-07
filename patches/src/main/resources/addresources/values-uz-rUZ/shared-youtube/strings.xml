@@ -17,10 +17,15 @@
         <string name="summary_key">"First 'item' text
 Second \"item\" text"</string>
 
+    Optional <setting key>_ai_hint strings are only read by the AI settings search and are never
+    shown in the app. Use them to describe what a setting does, or the problem it fixes, in
+    everyday words that are not already in the title or summary.
+
 -->
 <resources>
   <!-- layout.theme.splashAnimationPatch -->
   <string name="morphe_splash_screen_style_title">Ishga tushirish animatsiyasi</string>
+  <string name="morphe_splash_screen_style_ai_hint">Ilova ishga tushayotganda ko\'rsatiladigan animatsiyali logotip</string>
   <string name="morphe_splash_screen_style_entry_1">O\'chirilgan</string>
   <string name="morphe_splash_screen_style_entry_2">Rang</string>
   <string name="morphe_splash_screen_style_entry_3">Morphe rangli</string>
@@ -30,6 +35,7 @@ Second \"item\" text"</string>
   <string name="morphe_restart_first_run">Sozlashni tugatish uchun qayta ishga tushirish</string>
   <!-- layout.branding.baseCustomBrandingPatch -->
   <string name="morphe_custom_branding_name_title">Ilova nomi</string>
+  <string name="morphe_custom_branding_name_ai_hint">Launcherda ilova belgisining ostida ko\'rsatiladigan nom</string>
   <!-- layout.theme.baseThemePatch -->
   <string name="morphe_theme_color_dark_title">Qorong\'i mavzu foni</string>
   <string name="morphe_theme_color_dark_entry_2">Sof qora</string>
@@ -95,6 +101,7 @@ Ushbu sozlama quyidagi joylarda belgini o'zgartirmaydi:
 
 Belgini hamma joyda o'zgartirish uchun, patchni qayta bajaring va \"Ilova belgisi\" patch variantini o'zgartiring"</string>
   <string name="morphe_custom_branding_notification_icon_title">Bildirishnoma belgisi</string>
+  <string name="morphe_custom_branding_notification_icon_ai_hint">Holat satri va bildirishnomalardagi kichik belgi</string>
   <string name="morphe_custom_branding_notification_icon_entry_1">Ilova belgisi</string>
   <string name="morphe_custom_branding_notification_icon_entry_3">Morphe play</string>
   <!-- misc.dns.checkWatchHistoryDomainNameResolutionPatch -->
@@ -106,6 +113,7 @@ Belgini hamma joyda o'zgartirish uchun, patchni qayta bajaring va \"Ilova belgis
   <string name="morphe_spoof_video_streams_summary">"Mos video oqimini so'rash orqali ko'p foydalanuvchilar uchun ijro muammolarini tuzatadi
 
 Agar siz YouTube Premium foydalanuvchisi bo'lsangiz, ushbu sozlash talab qilinmasligi mumkin"</string>
+  <string name="morphe_spoof_video_streams_ai_hint">Ijro etilmaydigan, yuklanishda qolgan yoki xatolik/\"kontent mavjud emas\" xabarini ko\'rsatadigan videolarni tuzatadi</string>
   <string name="morphe_spoof_video_streams_no_clients_toast">Klient oqimlari topilmadi</string>
   <!-- 'Default client' must use the same translation as morphe_spoof_video_streams_client_type_title -->
   <string name="morphe_spoof_video_streams_client_failing_dialog_title">Standart mijoz ishlamayapti</string>
@@ -233,6 +241,7 @@ Tizimga kirish uchun quyida davom etish tugmasini bosing"</string>
   <string name="morphe_disable_notification_media_seekbar_title">Seekbarni o\'chirish</string>
   <string name="morphe_disable_notification_media_seekbar_summary">Blokirovka ekrani va bildirishnomalar panelida seekbarni surishni cheklaydi</string>
   <string name="morphe_seek_notification_media_prev_next_title">Oldingi &amp; Keyingi tugmalari bilan qidirish</string>
+  <string name="morphe_seek_notification_media_prev_next_ai_hint">Bildirishnoma va bloklangan ekran tugmalarini trekni o\'zgartirish o\'rniga oldinga va orqaga o\'tkazishga sozlaydi</string>
   <string name="morphe_seek_notification_media_prev_next_summary">Media bildirishnomasi, bloklangan ekran va quloqchinlar uchun boshqaruvni videolarni o\'zgartirish o\'rniga qidirishga o\'zgartiradi</string>
   <string name="morphe_seek_notification_media_rewind_length_title">Orqaga qaytarish uzunligi</string>
   <string name="morphe_seek_notification_media_rewind_length_summary">\"Oldingi\" tugmasi bilan orqaga qaytarish soniyalari</string>
@@ -255,6 +264,7 @@ Tizimga kirish uchun quyida davom etish tugmasini bosing"</string>
   <string name="morphe_force_original_audio_summary">Doimo videoning asl tovush yo‘lagini dublyaj qilingan versiyasi o‘rniga ijro etadi</string>
   <!-- misc.audio.silence.skipSilencePatch -->
   <string name="morphe_skip_silence_title">Jimlikni tashlab o\'tish</string>
+  <string name="morphe_skip_silence_ai_hint">Ovoz yo\'q jim qismlarni tashlab o\'tish</string>
   <string name="morphe_skip_silence_summary">Video audiosidagi jim tanaffuslarni avtomatik ravishda tashlab o\'tadi</string>
   <string name="morphe_skip_silence_minimum_pause_title">Minimal tanaffus uzunligi</string>
   <string name="morphe_skip_silence_minimum_pause_summary">Faqat kamida shu uzunlikdagi tanaffuslar qisqartiriladi. Keyingi video boshlanganda kuchga kiradi</string>
@@ -312,6 +322,7 @@ AI dan qisqaroq kod so'rang yoki kodni qismlarga bo'lib joylashtiring."</string>
   <string name="morphe_replace_links_with_shortener_summary">Videolar uchun qisqartirilgan \"youtu.be\" URL formatidan foydalanishni majburiy qiladi</string>
   <!-- video.quality.rememberVideoQualityPatch -->
   <string name="morphe_remember_video_quality_last_selected_title">Video sifatini eslab qolish</string>
+  <string name="morphe_remember_video_quality_last_selected_ai_hint">Ilova tomonidan o\'zgartirilmasdan, siz tanlagan sifatni saqlab qolish</string>
   <string name="morphe_remember_video_quality_last_selected_summary">Qo\'lda tanlagan sifatingizni kelajakdagi barcha videolarga qo\'llang</string>
   <string name="morphe_remember_video_quality_last_selected_toast_title">Sifat o\'zgarishi haqidagi bildirishnomalar</string>
   <string name="morphe_remember_video_quality_last_selected_toast_summary">Yangi standart sifat saqlanganda bildirishnomani ko\'rsatadi</string>
@@ -366,6 +377,7 @@ Ijroni tuzatish uchun \"Video oqimlarini soxtalashtirish\" funksiyasini yoqing"<
   <string name="morphe_external_potoken_provider_expired_dialog_turn_on">Yoqish</string>
   <!-- misc.spoof.appversion.spoofAppVersionPatch -->
   <string name="morphe_spoof_app_version_title">Ilova versiyasini buzish</string>
+  <string name="morphe_spoof_app_version_ai_hint">Ilovaning eski ko\'rinishi va tuzilishini qaytarish</string>
   <string name="morphe_spoof_app_version_summary">Serverni eski ilova versiyasidan foydalanayotganingizni o\'ylashga majburlaydi, bu esa eski UI xususiyatlarini qaytarish uchun</string>
   <string name="morphe_spoof_app_version_user_dialog_message">"Ilova versiyasi eski versiyaga taqlid qilinadi.
 
@@ -476,6 +488,7 @@ Siz tomosha qilayotgan videoning ID-si Return YouTube Dislike API-ga yuboriladi,
   <string name="morphe_change_start_page_entry_search">Qidiruv</string>
   <string name="morphe_change_start_page_entry_subscriptions">Obunalar</string>
   <string name="morphe_change_start_page_title">Boshlang\'ich sahifa</string>
+  <string name="morphe_change_start_page_ai_hint">Ilova qaysi vkladka yoki sahifada ochilishi, masalan, Obunalar, Explore yoki Kutubxona</string>
   <string name="morphe_action_buttons_screen_title">Amallar tugmalari</string>
   <string name="morphe_flyout_menu_screen_title">Yon menyu</string>
   <string name="morphe_miniplayer_screen_title">Mini-pleer</string>
@@ -488,6 +501,7 @@ Siz tomosha qilayotgan videoning ID-si Return YouTube Dislike API-ga yuboriladi,
   <string name="morphe_download_force_4k_title">4K yuklab olish imkoniyatini majburiy qilish</string>
   <string name="morphe_glass_opacity_title">Shishaning shaffofligi</string>
   <string name="morphe_header_logo_title">Sarlavha logotipi</string>
+  <string name="morphe_header_logo_ai_hint">Asosiy ekranning yuqori chap burchagidagi logo</string>
   <string name="morphe_hide_action_bar_title">Amallar panelini yashirish</string>
   <string name="morphe_hide_cast_button_title">Translyatsiya tugmasini yashirish</string>
   <string name="morphe_hide_comments_button_title">Izohlar tugmasini yashirish</string>

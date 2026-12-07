@@ -14,9 +14,14 @@
         <string name="summary_key">"First 'item' text
 Second \"item\" text"</string>
 
+    Optional <setting key>_ai_hint strings are only read by the AI settings search and are never
+    shown in the app. Use them to describe what a setting does, or the problem it fixes, in
+    everyday words that are not already in the title or summary.
+
 -->
 <resources>
   <string name="morphe_sb_enabled_title">SponsorBlock সক্ৰিয় কৰক</string>
+  <string name="morphe_sb_enabled_ai_hint">স্পনছৰ, ইন্ট্ৰো, আউট্ৰো আৰু অন্যান্য খণ্ডসমূহ স্বয়ংক্ৰিয়ভাৱে স্কিপ কৰক</string>
   <string name="morphe_sb_enabled_summary">SponsorBlock হৈছে YouTube ভিডিঅ\'ৰ বিৰক্তিকৰ অংশসমূহ স্কিপ কৰিবলৈ এটা জনসাধাৰণৰ দ্বাৰা সংগ্ৰহ কৰা প্ৰণালী</string>
   <string name="morphe_sb_voting_button_title">ভোটদান বুটাম দেখুৱাওক</string>
   <string name="morphe_sb_voting_button_summary">খণ্ডসমূহক আপভোট বা ডাউনভোট দিবলৈ এটা বুটাম যোগ কৰে</string>
@@ -150,6 +155,7 @@ Second \"item\" text"</string>
   <string name="morphe_sb_vote_failed_timeout">ছেগমেণ্টটোৰ বাবে ভোট দিবলৈ অক্ষম (API টাইম আউট হৈছে)</string>
   <string name="morphe_sb_vote_failed_unknown_error">ছেগমেন্টটোৰ বাবে ভোট দিব নোৱাৰিল (স্থিতি: %1$s %2$s)</string>
   <string name="morphe_sb_vote_failed_forbidden">ছেগমেণ্টটোৰ বাবে ভোট দিবলৈ অক্ষম: %s</string>
+  <string name="morphe_sb_vote_title">খণ্ডসমূহৰ ওপৰত ভোট দিয়ক</string>
   <string name="morphe_sb_vote_category">শ্ৰেণী সলনি কৰক</string>
   <string name="morphe_sb_vote_no_segments">ভোট দিবলৈ কোনো ছেগমেণ্ট নাই</string>
   <!-- A segment start and end time, such as "02:10 to 03:40". -->

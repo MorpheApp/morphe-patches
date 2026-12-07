@@ -21,6 +21,7 @@ import java.nio.charset.StandardCharsets;
 import java.util.ArrayList;
 import java.util.Comparator;
 import java.util.List;
+import java.util.Map;
 import java.util.concurrent.atomic.AtomicLong;
 import java.util.regex.Pattern;
 
@@ -1011,7 +1012,8 @@ public final class PetitLyricsProvider implements LyricsProvider {
                 "&key_artist=" + LyricsRequests.encode(track.artist()) +
                 "&key_album=" + LyricsRequests.encode(track.album());
 
-        var connection = LyricsRequests.postForm(API_URL, form);
+        var connection = LyricsRequests.postForm(API_URL, form,
+                Map.of("User-Agent", LyricsRequests.CHROME_DESKTOP_USER_AGENT));
         int httpCode = connection.getResponseCode();
         if (httpCode != Requester.HTTP_STATUS_CODE_SUCCESS) {
             LyricsRequests.logFailure(name(), connection);

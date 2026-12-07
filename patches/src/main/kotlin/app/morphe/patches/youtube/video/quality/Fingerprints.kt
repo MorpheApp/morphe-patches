@@ -804,7 +804,7 @@ internal object OfflineVideoStreamUriFingerprint : Fingerprint(
  */
 internal object OfflineVideoLookupFingerprint : Fingerprint(
     classFingerprint = OfflineVideoStreamUriFingerprint,
-    parameters = listOf("Ljava/lang/String;"),
+    // The last parameter is the video id. 21.49+ has another parameter before it.
     filters = listOf(
         methodCall(
             smali = "Lcom/google/common/util/concurrent/ListenableFuture;->get(JLjava/util/concurrent/TimeUnit;)Ljava/lang/Object;"

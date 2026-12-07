@@ -16,9 +16,14 @@
         <string name="summary_key">"First 'item' text
 Second \"item\" text"</string>
 
+    Optional <setting key>_ai_hint strings are only read by the AI settings search and are never
+    shown in the app. Use them to describe what a setting does, or the problem it fixes, in
+    everyday words that are not already in the title or summary.
+
 -->
 <resources>
   <!-- misc.settings.settingsResourcePatch -->
+  <!-- %s is a comma separated list of the setting keys that were not copied -->
   <!-- Names which part of Morphe the About dialog is about, under the name "Morphe". The Morphe app says "Manager" in the same place -->
   <!-- Periods the contributors are listed for, picked from a menu in the header -->
   <!-- Spoken name of the button in the header that opens the menu of periods -->
@@ -44,4 +49,5 @@ Second \"item\" text"</string>
   <!-- Shared strings -->
   <!-- In languages where "About" is ambiguous, translate this as "About Morphe" (i.e., About this app). -->
   <string name="morphe_settings_continue">Continue</string>
+  <!-- Settings assistant -->
 </resources>

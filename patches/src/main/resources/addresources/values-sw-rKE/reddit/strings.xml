@@ -16,6 +16,10 @@
         <string name="summary_key">"First 'item' text
 Second \"item\" text"</string>
 
+    Optional <setting key>_ai_hint strings are only read by the AI settings search and are never
+    shown in the app. Use them to describe what a setting does, or the problem it fixes, in
+    everyday words that are not already in the title or summary.
+
 -->
 <resources>
   <!-- ad.hideAdsPatch -->
@@ -58,12 +62,19 @@ Second \"item\" text"</string>
   <string name="morphe_feed_auto_scroll_speed_entry_very_fast">Haraka sana</string>
   <string name="morphe_feed_auto_scroll_start">Anza kusogeza kiotomatiki</string>
   <string name="morphe_feed_auto_scroll_stop">Simamisha kusogeza kiotomatiki</string>
+  <!-- layout.snapscroll.snapFeedScrollPatch -->
+  <string name="morphe_snap_feed_scroll_title">Kusogeza feed kwa snap</string>
+  <string name="morphe_snap_feed_scroll_summary_on">Kila mtelezo unateleza hadi juu ya chapisho linalofuata au lililopita. Kuburuta polepole husogeza kama kawaida</string>
+  <string name="morphe_snap_feed_scroll_summary_off">Mitelezo husogeza feed kwa uhuru</string>
   <!-- layout.avatars.highQualityAvatarsPatch -->
   <string name="morphe_high_quality_avatars_title">Avatari za ubora wa juu</string>
   <string name="morphe_high_quality_avatars_summary">Inaonyesha avatari za watumiaji katika azimio kamili</string>
   <!-- layout.backtoexit.disableRefreshOnBackPatch -->
   <string name="morphe_disable_refresh_on_back_title">Zima kurefresha unaporudi nyuma ili kutoka</string>
   <string name="morphe_disable_refresh_on_back_summary">Kurudi nyuma kwenye feed ya nyumbani hakutaisogeza tena juu na kuipakia upya. Bonyeza rudi nyuma mara mbili ili kuondoka kwenye programu</string>
+  <!-- layout.exithint.hideExitHintPatch -->
+  <string name="morphe_hide_exit_hint_title">Ficha dokezo la kutoka</string>
+  <string name="morphe_hide_exit_hint_summary">Kurudi kwenye feed ya nyumbani haitaonyesha tena dokezo la \"swipe tena ili kutoka\". Bonyeza nyuma mara mbili ili kuondoka kwenye programu</string>
   <!-- layout.bottombar.disableBottomBarAutoHidePatch -->
   <string name="morphe_disable_bottom_bar_auto_hide_title">Weka baa ionekane wakati wa kusogeza</string>
   <string name="morphe_disable_bottom_bar_auto_hide_summary">Huweka kidhibiti cha usafirishaji cha chini kionekane wakati wa kusogeza</string>
@@ -128,6 +139,7 @@ Second \"item\" text"</string>
   <string name="morphe_keep_feed_position_summary">Inatunza feed katika nafasi ileile baada ya kufunga chapisho, picha au video, badala ya kusogeza chapisho kilichofunguliwa juu</string>
   <!-- layout.flair.flairFiltersPatch -->
   <string name="morphe_flair_filters_title">Vichujio vya flair</string>
+  <string name="morphe_flair_filters_ai_hint">Zuia au zima machapisho yenye lebo maalum za mada katika subreddit</string>
   <string name="morphe_flair_filters_summary">Ficha machapisho ya feed yenye flair ya jamii. Linganisho hupuuza herufi kubwa na ndogo</string>
   <string name="morphe_flair_filters_hint">jamii::lebo</string>
   <string name="morphe_flair_filters_empty">Hakuna vichujio vya flair</string>
@@ -144,6 +156,9 @@ Second \"item\" text"</string>
   <!-- layout.fullwidth.fullWidthFeedMediaPatch -->
   <string name="morphe_full_width_feed_media_title">Media ya feed yenye upana kamili</string>
   <string name="morphe_full_width_feed_media_summary">Inaonyesha picha na video kuanzia upande mmoja hadi mwingine katika feed na maelezo ya chapisho, bila nafasi za pembeni na pembe zilizoviringishwa</string>
+  <!-- layout.collapsedheaders.collapsedHeadersPatch -->
+  <string name="morphe_collapsed_page_headers_title">Vichwa vya kurasa vilivyofupishwa</string>
+  <string name="morphe_collapsed_page_headers_summary">Jamii, feed za kulingana na mapendeleo na wasifu hufunguka huku kichwa kikifupishwa kwenye bar ya juu. Skrola juu ili kukionyesha</string>
   <!-- layout.glassnav.glassNavigationBarPatch -->
   <string name="morphe_glass_navigation_bar_screen_summary_on">Washa</string>
   <string name="morphe_glass_navigation_bar_screen_summary_off">Zimwa</string>
@@ -159,6 +174,8 @@ Second \"item\" text"</string>
   <string name="morphe_glass_navigation_bar_color_entry_auto">Kiotomatiki</string>
   <string name="morphe_glass_navigation_bar_color_entry_light">Nuru</string>
   <string name="morphe_glass_navigation_bar_color_entry_dark">Giza</string>
+  <string name="morphe_glass_navigation_bar_grain_title">Kibao</string>
+  <string name="morphe_glass_navigation_bar_grain_summary">Grain laini juu ya glasi, kama akriliki iliyofifia. Pia huficha mikinga ya rangi katika blur kali</string>
   <string name="morphe_glass_navigation_bar_height_title">Kimo</string>
   <string name="morphe_glass_navigation_bar_height_summary">Kimo cha baa kwenye simu</string>
   <string name="morphe_glass_navigation_bar_label_beside_icon_title">Lebo kando ya aikoni</string>
@@ -178,6 +195,10 @@ Second \"item\" text"</string>
   <string name="morphe_glass_navigation_bar_preset_entry_material">Material 3</string>
   <string name="morphe_glass_navigation_bar_preset_entry_one_ui">One UI</string>
   <string name="morphe_glass_navigation_bar_preset_entry_color_os">ColorOS</string>
+  <string name="morphe_glass_navigation_bar_readability_title">Usomeshaji</string>
+  <string name="morphe_glass_navigation_bar_readability_summary">Huiweka ukurasa nyuma ya glasi nyepesi ya Frosted kuwa ya rangi nyepesi na kuiweka kuwa ya rangi nzito nyuma ya glasi nzito, ili aikoni na lebo ziendelee kuwa wazi</string>
+  <string name="morphe_glass_navigation_bar_refraction_title">Mchepuko</string>
+  <string name="morphe_glass_navigation_bar_refraction_summary">Kioo kilichopigwa mchanga kinapinda ukurasa nyuma ya kingo zake kama lenzi</string>
   <string name="morphe_glass_navigation_bar_round_ends_title">Mwisho wa mviringo</string>
   <string name="morphe_glass_navigation_bar_round_ends_summary_on">Mwisho ni wa mviringo kabisa</string>
   <string name="morphe_glass_navigation_bar_round_ends_summary_off">Mwisho una pembe za mviringo</string>
@@ -185,9 +206,14 @@ Second \"item\" text"</string>
   <string name="morphe_glass_navigation_bar_search_button_summary_on">Utafutaji ni kitufe cha duara kando ya baa ya urambazaji, au chini ya reli ya pembeni kwenye tableti. Ili kuweka ndani ya baa, ongeza Utatafutaji katika Hariri baa ya urambazaji</string>
   <string name="morphe_glass_navigation_bar_search_button_summary_off">Utafutaji uko juu ya Nyumbani</string>
   <string name="morphe_glass_navigation_bar_search_button_label">Tafuta</string>
+  <string name="morphe_glass_navigation_bar_shine_title">Mng\'ao</string>
+  <string name="morphe_glass_navigation_bar_shine_summary">Mwanga unaonasa kingo ya kioo, ukiwa mng\'avu zaidi kwenye pembe, na mng\'ao laini kando ya juu</string>
   <string name="morphe_glass_navigation_bar_show_labels_title">Onyesha lebo</string>
   <string name="morphe_glass_navigation_bar_show_labels_summary_on">Vitufe vinaonyesha lebo zao</string>
   <string name="morphe_glass_navigation_bar_show_labels_summary_off">Vitufe vinaonyesha aikoni pekee</string>
+  <string name="morphe_glass_navigation_bar_sliding_selection_title">Uteuzi wa kuteleza</string>
+  <string name="morphe_glass_navigation_bar_sliding_selection_summary_on">Ango anateleza hadi kwenye kitufe kilichochaguliwa</string>
+  <string name="morphe_glass_navigation_bar_sliding_selection_summary_off">Ango huhamia kwenye kitufe kilichochaguliwa bila kuteleza</string>
   <string name="morphe_glass_navigation_bar_strength_title">Utofauti</string>
   <string name="morphe_glass_navigation_bar_strength_entry_clear">Safisha</string>
   <string name="morphe_glass_navigation_bar_strength_entry_balanced">Yenye usawa</string>
@@ -242,6 +268,7 @@ Second \"item\" text"</string>
   <string name="morphe_swipe_up_for_comments_summary">Kuteleza juu katika kivuoni cha vyombo vya habari hufungua maoni badala ya chapisho linalofuata. Teleza pembeni kwa chapisho linalofuata</string>
   <!-- layout.modern.disableModernHomePatch -->
   <string name="morphe_disable_modern_home_title">Zima UI ya kisasa ya nyumbani</string>
+  <string name="morphe_disable_modern_home_ai_hint">Rejesha muonekano wa zamani wa feed ya Nyumbani bila tabu za Kwa Ajili Yako na Unazofuata</string>
   <!-- layout.modern.hideHomeTabsPatch -->
   <string name="morphe_hide_following_tab_title">Ficha tab ya Unayemfata</string>
   <string name="morphe_hide_following_tab_summary">Huficha tab ya Unayemfata ya feed ya nyumbani</string>
@@ -274,6 +301,8 @@ Second \"item\" text"</string>
   <string name="morphe_navigation_bar_shortcut_morphe_editor">Mipangilio ya Morphe</string>
   <string name="morphe_navigation_bar_shortcut_popular">Maarufu</string>
   <string name="morphe_navigation_bar_shortcut_popular_editor">r/popular</string>
+  <string name="morphe_navigation_bar_shortcut_saved">Hifadhiwa</string>
+  <string name="morphe_navigation_bar_shortcut_saved_editor">Post za kuhifadhiwa</string>
   <string name="morphe_navigation_bar_shortcut_settings">Mipangilio</string>
   <string name="morphe_navigation_bar_shortcut_settings_editor">Mipangilio ya Reddit</string>
   <string name="morphe_navigation_bar_tab_answers">Majibu</string>
@@ -288,7 +317,7 @@ Second \"item\" text"</string>
   <string name="morphe_navigation_bar_tabs_title">Hariri baa ya urambazaji</string>
   <string name="morphe_navigation_bar_tabs_dialog_summary_profile">Buruta ili kupanga upya. Nyumbani haiwezi kuondolewa. Kuondoa Wewe kunaifanya ionekane kama aikoni kwenye baa ya juu. Mabadiliko yatafanya kazi baada ya kuanzisha upya Reddit.</string>
   <string name="morphe_navigation_bar_tabs_dialog_summary">Buruta ili kupanga upya. Nyumbani na Wewe haziwezi kuondolewa. Mabadiliko yatafanya kazi baada ya kuanzisha upya Reddit.</string>
-  <string name="morphe_navigation_bar_tabs_full">Upau huu unachukua hadi vitufe %d. Ondoa kimoja ili kuongeza kingine.</string>
+  <string name="morphe_navigation_bar_tabs_full">Upau unashikilia hadi vitufe %s. Ondoa kimoja ili kuongeza kingine.</string>
   <string name="morphe_navigation_bar_tabs_removed">Imeondolewa</string>
   <string name="morphe_subreddit_create_button_title">Kitufe cha kuunda katika jamii</string>
   <string name="morphe_subreddit_create_button_summary">Inaonyesha kitufe cha Tengeneza chapisho katika jamii wakati Tengeneza imaondolewa kwenye bar ya urambazaji</string>
@@ -369,6 +398,8 @@ Second \"item\" text"</string>
   <!-- layout.sidebar.customFeedsSidebarRowPatch -->
   <string name="morphe_custom_feeds_sidebar_row_title">Onyesha Feedi Maalum kama mstari wake wenyewe</string>
   <string name="morphe_custom_feeds_sidebar_row_summary">Inahamisha Feedi Maalum kutoka kwenye Jamii kwenda kwenye mstari wake wenyewe juu ya Vipendwa</string>
+  <string name="morphe_custom_feeds_sidebar_section_title">Onyesha Feed za Kijamii kama sehemu yake yenyewe</string>
+  <string name="morphe_custom_feeds_sidebar_section_summary">Inahamisha Feed za Kijamii kutoka kwenye Jamii kwenda kwenye sehemu yake inayoweza kufungwa au kufungwa juu ya Upendavyo, ikiwa na mstari kwa kila feed yako ya kijamii. Fungua Feed za Kijamii mara moja ili kujaza orodha</string>
   <!-- layout.sidebar.hideSidebarComponentsPatch -->
   <string name="morphe_hide_about_shelf_title">Ficha rafu ya Kuhusu</string>
   <string name="morphe_hide_discover_communities_shelf_title">Ficha rafu ya \"Gundua jamii\"</string>
@@ -383,6 +414,8 @@ Second \"item\" text"</string>
   <string name="morphe_settings_in_sidebar_title">Onyesha mipangilio ya Morphe</string>
   <string name="morphe_settings_in_sidebar_summary">Inaonyesha mipangilio ya Morphe juu ya upau wa pembeni</string>
   <!-- layout.sidepanel.postSidePanelPatch -->
+  <string name="morphe_post_bottom_sheet_title">Bottom sheet ya chapisho</string>
+  <string name="morphe_post_bottom_sheet_summary">Kwenye skrini nyembamba, chapisho hufunguka katika sheet juu ya feed. Teleza chini juu ya chapisho, au gusa feed, ili kulifunga</string>
   <string name="morphe_post_side_panel_title">Paneli ya pembeni ya chapisho</string>
   <string name="morphe_post_side_panel_summary">Kwenye skrini pana za tablet, chapisho hufunguka katika paneli kando ya feed</string>
   <string name="morphe_post_side_panel_dim_title">Kufifisha feed</string>
@@ -406,6 +439,8 @@ Second \"item\" text"</string>
   <!-- layout.statusbar.seeThroughStatusBarPatch -->
   <string name="morphe_see_through_status_bar_title">Upau wa hali unaoonekana</string>
   <string name="morphe_see_through_status_bar_summary">Feed ya nyumbani inajisogeza juu chini ya upau wa hali na kupotea ndani yake. Mpangilio wa simu pekee</string>
+  <string name="morphe_see_through_status_bar_fade_title">Kufifia kwa baa ya hali</string>
+  <string name="morphe_see_through_status_bar_fade_summary">Huvia sehemu ya juu ya feed chini ya baa ya hali ili saa na aikoni ziendelee kusomeka. Zima kwa ajili ya baa ya hali iliyo wazi kabisa</string>
   <!-- layout.subredditdialog.removeSubRedditDialogPatch -->
   <string name="morphe_remove_mature_post_dialog_title">Dialog ya kuondoa chapisho la watu wazima</string>
   <string name="morphe_remove_mature_post_dialog_summary">Hukubali kiotomatiki onyo la maudhui ya watu wazima unapofungua chapisho la 18+. Inahitaji maudhui ya watu wazima yawe yamewashwa katika mipangilio ya Reddit</string>
@@ -462,6 +497,7 @@ Hii haiwezi kuzimwa ndani ya programu. Kufuta data ya programu pekee ndiko kunak
   <string name="morphe_theme_accent_color_title">Rangi ya mkazo maalum</string>
   <string name="morphe_theme_accent_color_summary">Rangi ya viungo, msisitizo, rangi ya machungwa ya upvote na vitufe vilivyojazwa</string>
   <string name="morphe_theme_dark_title">Mandhari meusi: mandhari ya nyuma kuu</string>
+  <string name="morphe_theme_dark_ai_hint">Badilisha rangi ya ukurasa wa hali ya giza, ikiwa ni pamoja na AMOLED nyeusi kabisa au Catppuccin</string>
   <string name="morphe_theme_dark_summary">Nyuma ya feed, machapisho na maoni</string>
   <string name="morphe_theme_dark_color_title">Mandhari ya giza maalum</string>
   <string name="morphe_theme_dark_color_summary">Rangi ya mandhari ya giza</string>
@@ -487,6 +523,7 @@ Hii haiwezi kuzimwa ndani ya programu. Kufuta data ya programu pekee ndiko kunak
   <string name="morphe_video_pip_summary_on">Kuacha programu wakati video ya skrini nzima inapocheza kunaifungua katika dirisha dogo</string>
   <string name="morphe_video_pip_summary_off">Video za skrini nzima husimama unapokuacha programu</string>
   <string name="morphe_video_background_playback_title">Uchezaji wa nyuma</string>
+  <string name="morphe_video_background_playback_ai_hint">Endelea kucheza sauti ya video skrini ikiwa imezimwa au baada ya kubadili programu</string>
   <string name="morphe_video_background_playback_summary_on">Wakati hakuna dirisha dogo linalofunguka, video inayocheza ya skrini nzima huendelea kuwa na sauti baada ya kuacha programu. Isitishe kupitia taarifa</string>
   <string name="morphe_video_background_playback_summary_off">Video za skrini nzima huacha unapokuacha programu</string>
   <string name="morphe_video_pip_skip_nsfw_title">Ruka video za NSFW</string>
@@ -498,6 +535,9 @@ Hii haiwezi kuzimwa ndani ya programu. Kufuta data ya programu pekee ndiko kunak
   <string name="morphe_video_background_pause">Simamisha</string>
   <!-- layout.videosforyou.hideVideosForYouShelfPatch -->
   <string name="morphe_hide_videos_for_you_shelf_title">Ficha rafu ya \"Video kwa ajili yako\"</string>
+  <!-- layout.volumekeys.volumeKeyNavigationPatch -->
+  <string name="morphe_volume_key_navigation_title">Urambazaji wa vitufe vya sauti</string>
+  <string name="morphe_volume_key_navigation_summary">Kwenye feed, kupunguza sauti huenda kwenye chapisho linalofuata na kuongeza sauti huenda kwenye chapisho lililopita. Kwenye ukurasa wa chapisho, vitufe huruka kati ya maoni ya ngazi ya juu, na kubadilisha sauti wakati sauti au video inacheza</string>
   <!-- misc.appicon.appIconPatch -->
   <string name="morphe_app_icon_choose_title">Chagua aikoni ya programu</string>
   <string name="morphe_app_icon_default">Kawaida</string>
@@ -625,4 +665,78 @@ Ili kutumia toleo la zamani, lazima &lt;b&gt;uondoe&lt;/b&gt; Reddit na kisha us
   <string name="morphe_share_post_content_preparing">Inajiandaa kushiriki…</string>
   <!-- Shared Reddit strings -->
   <string name="morphe_filters_saved">Refresh feed ili kutumia mabadiliko</string>
+  <!-- misc.assistant.settingsAssistantPatch -->
+  <string name="morphe_settings_assistant_hint">k.m. ifanye baa ya chini ionekane, zuia video kuanza kucheza zenyewe</string>
+  <string name="morphe_settings_assistant_offtopic_note">Ninapata tu mipangilio ya kubinafsisha na kurekebisha programu ya %1$s. Jaribu kitu kama \"ficha machapisho ya matangazo\" au \"ifanye baa ionekane\".</string>
+  <string name="morphe_navigation_bar_tabs_ai_hint">Inafungua mhariri: buruta vitufe ili kubadilisha mpangilio, gusa Ondoa ili kuficha kimoja, tumia Ongeza ili kurudisha Tafuta, Chat, Unda au Sanduku la Barua, au ongeza njia ya mkato ya jamii. Anzisha upya Reddit baada ya kuhifadhi.</string>
+  <string name="morphe_finer_text_size_ai_hint">Hufungua kiderezi cha ukubwa wa maandishi cha Reddit chenye hatua ndogo zaidi kuanzia 85% hadi 200%.</string>
+  <string name="morphe_reddit_builtin_dark_mode_title">Hali ya giza</string>
+  <string name="morphe_reddit_builtin_dark_mode_path">Mipangilio &gt; Hali ya giza &gt; Hali ya giza</string>
+  <string name="morphe_reddit_builtin_dark_mode_does">Hubadilisha Reddit kati ya hali ya mwanga na giza.</string>
+  <string name="morphe_reddit_builtin_auto_dark_mode_title">Hali ya Giza ya Kujiendesha</string>
+  <string name="morphe_reddit_builtin_auto_dark_mode_path">Mipangilio &gt; Hali ya giza &gt; Hali ya Giza ya Kujiendesha</string>
+  <string name="morphe_reddit_builtin_auto_dark_mode_does">Hufuata hali ya giza ya simu yako au hubadilika wakati wa kuchomoza na kuzama kwa jua.</string>
+  <string name="morphe_reddit_builtin_themes_title">Mandhari ya mwanga na Mandhari ya giza</string>
+  <string name="morphe_reddit_builtin_themes_path">Mipangilio &gt; Hali ya giza &gt; Mandhari ya mwanga / Mandhari ya giza</string>
+  <string name="morphe_reddit_builtin_themes_does">Huchagua mandhari ya rangi ya Reddit, kama vile Usiku au Usiku wa Manane (AMOLED).</string>
+  <string name="morphe_reddit_builtin_default_view_title">Muonekano wa chaguo-msingi</string>
+  <string name="morphe_reddit_builtin_default_view_path">Mipangilio &gt; Chaguzi za muonekano &gt; Muonekano wa chaguo-msingi</string>
+  <string name="morphe_reddit_builtin_default_view_does">Huonyesha feed kama kadi kubwa au mistari fupi.</string>
+  <string name="morphe_reddit_builtin_thumbnails_title">Vichogo</string>
+  <string name="morphe_reddit_builtin_thumbnails_path">Mipangilio &gt; Chaguzi za muonekano &gt; Vichogo</string>
+  <string name="morphe_reddit_builtin_thumbnails_does">Huonyesha kila wakati, haionyeshi kamwe au hufuata jamii kwa vichogo vya chapisho.</string>
+  <string name="morphe_reddit_builtin_show_mature_title">Onyesha maudhui ya watu wazima</string>
+  <string name="morphe_reddit_builtin_show_mature_path">Mipangilio &gt; Chaguo za muonekano &gt; Onyesha maudhui ya watu wazima</string>
+  <string name="morphe_reddit_builtin_show_mature_does">Inaonyesha au kuficha machapisho ya watu wazima (NSFW). Unahitaji kuthibitisha kuwa una umri wa zaidi ya miaka 18.</string>
+  <string name="morphe_reddit_builtin_blur_mature_title">Futa picha na video za watu wazima</string>
+  <string name="morphe_reddit_builtin_blur_mature_path">Mipangilio &gt; Chaguo za mtazamo &gt; Futa picha na video za watu wazima hadi utakapogusa ili kuziona</string>
+  <string name="morphe_reddit_builtin_blur_mature_does">Hufuta picha na video za watu wazima hadi utakapozigusa.</string>
+  <string name="morphe_reddit_builtin_low_data_title">Hali ya data kidogo</string>
+  <string name="morphe_reddit_builtin_low_data_path">Mipangilio &gt; Matumizi ya data &gt; Hali ya data kidogo</string>
+  <string name="morphe_reddit_builtin_low_data_does">Hutumia data kidogo kwa video, picha na vionjo.</string>
+  <string name="morphe_reddit_builtin_text_size_title">Ongeza ukubwa wa maandishi</string>
+  <string name="morphe_reddit_builtin_text_size_path">Mipangilio &gt; Ufikiaji &gt; Ongeza ukubwa wa maandishi</string>
+  <string name="morphe_reddit_builtin_text_size_does">Hufanya maandishi ya Reddit yawe makubwa au madogo.</string>
+  <string name="morphe_reddit_builtin_autoplay_videos_title">Cheza vionjo vya video kiotomatiki</string>
+  <string name="morphe_reddit_builtin_autoplay_videos_path">Mipangilio &gt; Ufikiaji &gt; Vyombo vya habari na michoro &gt; Cheza vionjo vya video kiotomatiki</string>
+  <string name="morphe_reddit_builtin_autoplay_videos_does">Inacheza video kiotomatiki kila wakati, kwenye Wi-Fi pekee au kamwe.</string>
+  <string name="morphe_reddit_builtin_autoplay_gifs_title">Cheza picha zinazohamishika kiotomatiki</string>
+  <string name="morphe_reddit_builtin_autoplay_gifs_path">Mipangilio &gt; Ufikiaji &gt; Vyombo vya habari na michoro &gt; Cheza picha zinazohamishika kiotomatiki</string>
+  <string name="morphe_reddit_builtin_autoplay_gifs_does">Inacheza GIF kiotomatiki.</string>
+  <string name="morphe_reddit_builtin_reduce_motion_title">Punguza mwendo</string>
+  <string name="morphe_reddit_builtin_reduce_motion_path">Mipangilio &gt; Ufikiaji &gt; Vyombo vya habari na michoro &gt; Punguza mwendo</string>
+  <string name="morphe_reddit_builtin_reduce_motion_does">Inapunguza michoro isiyo ya lazima na mabadiliko ya skrini.</string>
+  <string name="morphe_reddit_builtin_language_title">Lugha na tafsiri</string>
+  <string name="morphe_reddit_builtin_language_path">Mipangilio &gt; Mipangilio ya lugha &gt; Lugha na tafsiri</string>
+  <string name="morphe_reddit_builtin_language_does">Huweka lugha ya programu, lugha unazosoma na tafsiri.</string>
+  <string name="morphe_reddit_builtin_open_links_title">Fungua viungo</string>
+  <string name="morphe_reddit_builtin_open_links_path">Mipangilio &gt; Advanced &gt; Fungua viungo</string>
+  <string name="morphe_reddit_builtin_open_links_does">Hufungua viungo vya wavuti ndani ya Reddit au katika kivinjari chako cha kawaida.</string>
+  <string name="morphe_reddit_builtin_comment_sort_title">Mpangilio wa kawaida wa maoni</string>
+  <string name="morphe_reddit_builtin_comment_sort_path">Mipangilio &gt; Advanced &gt; Mpangilio wa kawaida wa maoni</string>
+  <string name="morphe_reddit_builtin_comment_sort_does">Hupanga maoni kulingana na Bora, Juu, Mapya, ya Zamani na mengineyo kwa kawaida.</string>
+  <string name="morphe_reddit_builtin_comment_jump_title">Kitufe cha kuruka maoni</string>
+  <string name="morphe_reddit_builtin_comment_jump_path">Mipangilio &gt; Advanced &gt; Kitufe cha kuruka maoni</string>
+  <string name="morphe_reddit_builtin_comment_jump_does">Huonyesha kitufe kinachokurukia maoni ya ngazi ya juu yanayofuata.</string>
+  <string name="morphe_reddit_builtin_keyword_highlights_title">Kuangazia maneno muhimu ya maoni</string>
+  <string name="morphe_reddit_builtin_keyword_highlights_path">Mipangilio &gt; Advanced &gt; Kuangazia maneno muhimu ya maoni</string>
+  <string name="morphe_reddit_builtin_keyword_highlights_does">Huangazia maneno muhimu katika maoni ambayo unaweza kugusa ili kutafuta.</string>
+  <string name="morphe_reddit_builtin_image_attribution_title">Utambuzi wa picha zilizohifadhiwa</string>
+  <string name="morphe_reddit_builtin_image_attribution_path">Mipangilio &gt; Advanced &gt; Utambuzi wa picha zilizohifadhiwa</string>
+  <string name="morphe_reddit_builtin_image_attribution_does">Huna utambuzi wa Reddit kwenye picha unazohifadhi au kushiriki.</string>
+  <string name="morphe_reddit_builtin_notifications_title">Arifa</string>
+  <string name="morphe_reddit_builtin_notifications_path">Mipangilio &gt; Mipangilio ya akaunti &gt; Simamia arifa</string>
+  <string name="morphe_reddit_builtin_notifications_does">Huchagua ujumbe na shughuli zipi zikutumie arifa za push au za kisanduku cha ujumbe.</string>
+  <string name="morphe_reddit_builtin_chat_permissions_title">Ruhusa za soga</string>
+  <string name="morphe_reddit_builtin_chat_permissions_path">Mipangilio &gt; Mipangilio ya akaunti &gt; Ruhusa za soga</string>
+  <string name="morphe_reddit_builtin_chat_permissions_does">Hudhibiti nani anaweza kukutumia soga na maombi ya soga.</string>
+  <string name="morphe_reddit_builtin_muted_communities_title">Jamii zilizonyamazishwa</string>
+  <string name="morphe_reddit_builtin_muted_communities_path">Mipangilio &gt; Mipangilio ya akaunti &gt; Simamia jamii zilizonyamazishwa</string>
+  <string name="morphe_reddit_builtin_muted_communities_does">Oorodhesha jumuiya ulizozizima ili zisitookee kwenye feed zako.</string>
+  <string name="morphe_reddit_builtin_blocked_accounts_title">Akaunti zilizozuiwa</string>
+  <string name="morphe_reddit_builtin_blocked_accounts_path">Mipangilio &gt; Mipangilio ya akaunti &gt; Simamia akaunti zilizozuiwa</string>
+  <string name="morphe_reddit_builtin_blocked_accounts_does">Oorodhesha na kufungua akaunti ulizozizuia.</string>
+  <string name="morphe_reddit_builtin_account_title">Mipangilio ya akaunti</string>
+  <string name="morphe_reddit_builtin_account_path">Mipangilio &gt; Mipangilio ya akaunti</string>
+  <string name="morphe_reddit_builtin_account_does">Barua pepe, nywila, akaunti zilizounganishwa na mahali.</string>
 </resources>

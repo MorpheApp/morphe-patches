@@ -574,14 +574,14 @@ public final class RedditSettingsStyle {
     /**
      * Color of section headers ("GENERAL", "ADS", etc.).
      */
-    private static int headerColor() {
+    public static int headerColor() {
         return palette().header;
     }
 
     /**
      * Color of subtitles, the caret, and the unchecked toggle knob.
      */
-    private static int secondaryColor() {
+    public static int secondaryColor() {
         return palette().secondary;
     }
 

@@ -17,10 +17,15 @@
         <string name="summary_key">"First 'item' text
 Second \"item\" text"</string>
 
+    Optional <setting key>_ai_hint strings are only read by the AI settings search and are never
+    shown in the app. Use them to describe what a setting does, or the problem it fixes, in
+    everyday words that are not already in the title or summary.
+
 -->
 <resources>
   <!-- layout.theme.splashAnimationPatch -->
   <string name="morphe_splash_screen_style_title">Animație de pornire</string>
+  <string name="morphe_splash_screen_style_ai_hint">Logo-ul animat afișat în timpul deschiderii aplicației la lansare</string>
   <string name="morphe_splash_screen_style_entry_1">Dezactivat</string>
   <string name="morphe_splash_screen_style_entry_2">Culoare</string>
   <string name="morphe_splash_screen_style_entry_3">Culoarea Morphe</string>
@@ -30,6 +35,7 @@ Second \"item\" text"</string>
   <string name="morphe_restart_first_run">Reporniți pentru a finaliza configurarea</string>
   <!-- layout.branding.baseCustomBrandingPatch -->
   <string name="morphe_custom_branding_name_title">Numele aplicației</string>
+  <string name="morphe_custom_branding_name_ai_hint">Numele afișat sub pictograma aplicației în lansator</string>
   <!-- layout.theme.baseThemePatch -->
   <string name="morphe_theme_color_dark_title">Fundalul temei întunecate</string>
   <string name="morphe_theme_color_dark_entry_2">Negru pur</string>
@@ -95,6 +101,7 @@ Această setare nu va schimba pictograma în niciuna dintre următoarele locați
 
 Pentru a schimba pictograma peste tot, aplicați patch-ul din nou și modificați opțiunea de patch „Pictograma aplicației”"</string>
   <string name="morphe_custom_branding_notification_icon_title">Icon de notificare</string>
+  <string name="morphe_custom_branding_notification_icon_ai_hint">Pictograma mică din bara de stare și notificări</string>
   <string name="morphe_custom_branding_notification_icon_entry_1">Potrivește pictograma aplicației</string>
   <string name="morphe_custom_branding_notification_icon_entry_3">Morphe play</string>
   <!-- misc.dns.checkWatchHistoryDomainNameResolutionPatch -->
@@ -106,6 +113,7 @@ Pentru a schimba pictograma peste tot, aplicați patch-ul din nou și modificaț
   <string name="morphe_spoof_video_streams_summary">"Remediază problemele de redare pentru majoritatea utilizatorilor prin solicitarea unui flux video compatibil
 
 Dacă ești un utilizator YouTube Premium, această setare s-ar putea să nu fie necesară"</string>
+  <string name="morphe_spoof_video_streams_ai_hint">Repară videoclipurile care nu se redau, care rămân în stare de încărcare sau buffering, sau care afișează o eroare de redare sau \"conținutul nu este disponibil\"</string>
   <string name="morphe_spoof_video_streams_no_clients_toast">Nu s-a putut încărca niciun flux de client</string>
   <!-- 'Default client' must use the same translation as morphe_spoof_video_streams_client_type_title -->
   <string name="morphe_spoof_video_streams_client_failing_dialog_title">Clientul implicit nu funcționează</string>
@@ -233,6 +241,7 @@ Pentru a te autentifica, apasă continuă mai jos"</string>
   <string name="morphe_disable_notification_media_seekbar_title">Dezactivează bara de căutare</string>
   <string name="morphe_disable_notification_media_seekbar_summary">Împiedică glisarea barei de căutare pe ecranul de blocare și în panoul de notificări</string>
   <string name="morphe_seek_notification_media_prev_next_title">Caută cu butoanele Anterior &amp; Următor</string>
+  <string name="morphe_seek_notification_media_prev_next_ai_hint">Face ca butoanele de pe ecranul de notificări și cel de blocare să înainteze sau să revină în loc să schimbe piesele</string>
   <string name="morphe_seek_notification_media_prev_next_summary">Modifică controlurile pentru notificarea media, ecranul blocat și căștile pentru a căuta în loc să schimbe videoclipurile</string>
   <string name="morphe_seek_notification_media_rewind_length_title">Lungimea derulării înapoi</string>
   <string name="morphe_seek_notification_media_rewind_length_summary">Secunde pentru derularea înapoi cu butonul Anterior</string>
@@ -255,6 +264,7 @@ Pentru a te autentifica, apasă continuă mai jos"</string>
   <string name="morphe_force_original_audio_summary">Redă întotdeauna piesa audio originală a videoclipului în loc de o versiune dublată</string>
   <!-- misc.audio.silence.skipSilencePatch -->
   <string name="morphe_skip_silence_title">Sari peste tăcere</string>
+  <string name="morphe_skip_silence_ai_hint">Omite părțile silențioase fără sunet</string>
   <string name="morphe_skip_silence_summary">Sare automat peste pauzele de tăcere din sunetul video</string>
   <string name="morphe_skip_silence_minimum_pause_title">Durata minimă a pauzei</string>
   <string name="morphe_skip_silence_minimum_pause_summary">Doar pauzele de cel puțin această durată sunt scurtate. Are efect când începe următorul videoclip</string>
@@ -312,6 +322,7 @@ Cere AI-ului un cod mai scurt sau lipește codul în fragmente."</string>
   <string name="morphe_replace_links_with_shortener_summary">Forțează videoclipurile să utilizeze formatul URL scurtat \"youtu.be\"</string>
   <!-- video.quality.rememberVideoQualityPatch -->
   <string name="morphe_remember_video_quality_last_selected_title">Memorează calitatea video</string>
+  <string name="morphe_remember_video_quality_last_selected_ai_hint">Menține rezoluția selectată în loc ca aplicația să o modifice</string>
   <string name="morphe_remember_video_quality_last_selected_summary">Aplică selecția manuală a calității pentru toate videoclipurile viitoare</string>
   <string name="morphe_remember_video_quality_last_selected_toast_title">Notificări privind schimbarea calității</string>
   <string name="morphe_remember_video_quality_last_selected_toast_summary">Afișează o notificare atunci când este salvată o nouă calitate implicită</string>
@@ -366,6 +377,7 @@ Activează „Falsifică fluxurile video” pentru a remedia redarea"</string>
   <string name="morphe_external_potoken_provider_expired_dialog_turn_on">Activează</string>
   <!-- misc.spoof.appversion.spoofAppVersionPatch -->
   <string name="morphe_spoof_app_version_title">Falsifică versiunea aplicației</string>
+  <string name="morphe_spoof_app_version_ai_hint">Revine la un aspect și o configurație mai veche a aplicației</string>
   <string name="morphe_spoof_app_version_summary">Păcălește serverul să creadă că folosești o versiune mai veche a aplicației pentru a restabili funcționalități UI vechi</string>
   <string name="morphe_spoof_app_version_user_dialog_message">"Versiunea aplicației va fi simulată ca o versiune mai veche.
 
@@ -476,6 +488,7 @@ ID-ul videoclipului pe care îl urmărești este trimis către API-ul Return You
   <string name="morphe_change_start_page_entry_search">Căutare</string>
   <string name="morphe_change_start_page_entry_subscriptions">Abonamente</string>
   <string name="morphe_change_start_page_title">Pagina de start</string>
+  <string name="morphe_change_start_page_ai_hint">Care tab sau pagină se deschide la pornirea aplicației, cum ar fi Abonamente, Explorează sau Bibliotecă</string>
   <string name="morphe_action_buttons_screen_title">Butoane de acțiune</string>
   <string name="morphe_flyout_menu_screen_title">Meniu flyout</string>
   <string name="morphe_miniplayer_screen_title">Minijucător</string>
@@ -488,6 +501,7 @@ ID-ul videoclipului pe care îl urmărești este trimis către API-ul Return You
   <string name="morphe_download_force_4k_title">Forțează disponibilitatea descărcării 4K</string>
   <string name="morphe_glass_opacity_title">Opacitatea sticlei</string>
   <string name="morphe_header_logo_title">Siglă antet</string>
+  <string name="morphe_header_logo_ai_hint">Logo-ul din colțul din stânga sus al ecranului principal</string>
   <string name="morphe_hide_action_bar_title">Ascunde bara de acțiuni</string>
   <string name="morphe_hide_cast_button_title">Ascunde butonul de transmisie</string>
   <string name="morphe_hide_comments_button_title">Ascunde butonul Comentarii</string>

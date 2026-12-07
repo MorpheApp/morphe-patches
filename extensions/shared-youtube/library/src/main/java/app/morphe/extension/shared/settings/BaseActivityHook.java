@@ -33,6 +33,7 @@ import app.morphe.extension.shared.settings.preference.AbstractPreferenceFragmen
 import app.morphe.extension.shared.settings.preference.ToolbarPreferenceFragment;
 import app.morphe.extension.shared.theme.ThemeUtils;
 import app.morphe.extension.shared.ui.Dim;
+import app.morphe.extension.shared.ui.LanguageDirection;
 
 /**
  * Base class for hooking activities to inject a custom PreferenceFragment with a toolbar.
@@ -76,6 +77,7 @@ public abstract class BaseActivityHook extends Activity {
         try {
             hook.customizeActivityTheme(activity);
             activity.setContentView(hook.getContentViewResourceId());
+            LanguageDirection.apply(activity.findViewById(android.R.id.content));
 
             // Sanity check.
             String dataString = activity.getIntent().getDataString();

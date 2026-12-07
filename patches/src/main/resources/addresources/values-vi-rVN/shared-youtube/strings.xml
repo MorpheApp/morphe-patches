@@ -17,10 +17,15 @@
         <string name="summary_key">"First 'item' text
 Second \"item\" text"</string>
 
+    Optional <setting key>_ai_hint strings are only read by the AI settings search and are never
+    shown in the app. Use them to describe what a setting does, or the problem it fixes, in
+    everyday words that are not already in the title or summary.
+
 -->
 <resources>
   <!-- layout.theme.splashAnimationPatch -->
   <string name="morphe_splash_screen_style_title">Hoạt ảnh khởi động</string>
+  <string name="morphe_splash_screen_style_ai_hint">Logo hoạt họa hiển thị khi ứng dụng mở lúc khởi chạy</string>
   <string name="morphe_splash_screen_style_entry_1">Tắt</string>
   <string name="morphe_splash_screen_style_entry_2">Màu</string>
   <string name="morphe_splash_screen_style_entry_3">Morphe Có màu</string>
@@ -30,6 +35,7 @@ Second \"item\" text"</string>
   <string name="morphe_restart_first_run">Khởi động lại để hoàn tất thiết lập</string>
   <!-- layout.branding.baseCustomBrandingPatch -->
   <string name="morphe_custom_branding_name_title">Tên ứng dụng</string>
+  <string name="morphe_custom_branding_name_ai_hint">Tên hiển thị dưới biểu tượng ứng dụng trên trình khởi chạy</string>
   <!-- layout.theme.baseThemePatch -->
   <string name="morphe_theme_color_dark_title">Nền chủ đề tối</string>
   <string name="morphe_theme_color_dark_entry_2">Đen tuyền</string>
@@ -95,6 +101,7 @@ Cài đặt này sẽ không thay đổi biểu tượng ở bất kỳ vị tr�
 
 Để thay đổi biểu tượng ở mọi nơi, hãy patch lại và thay đổi tùy chọn patch 'Biểu tượng ứng dụng'."</string>
   <string name="morphe_custom_branding_notification_icon_title">Biểu tượng thông báo</string>
+  <string name="morphe_custom_branding_notification_icon_ai_hint">Biểu tượng nhỏ trong thanh trạng thái và thông báo</string>
   <string name="morphe_custom_branding_notification_icon_entry_1">Khớp biểu tượng ứng dụng</string>
   <string name="morphe_custom_branding_notification_icon_entry_3">Morphe play</string>
   <!-- misc.dns.checkWatchHistoryDomainNameResolutionPatch -->
@@ -106,6 +113,7 @@ Cài đặt này sẽ không thay đổi biểu tượng ở bất kỳ vị tr�
   <string name="morphe_spoof_video_streams_summary">"Sửa lỗi phát cho hầu hết người dùng bằng cách đổi luồng video tương thích
 
 Nếu bạn đã mua gói Premium, có thể không cần thiết phải bật cài đặt này"</string>
+  <string name="morphe_spoof_video_streams_ai_hint">Khắc phục các video không phát được, liên tục tải hoặc đệm, hoặc hiển thị lỗi phát lại hoặc \"nội dung không khả dụng\"</string>
   <string name="morphe_spoof_video_streams_no_clients_toast">Không thể lấy bất kỳ luồng phát nào</string>
   <!-- 'Default client' must use the same translation as morphe_spoof_video_streams_client_type_title -->
   <string name="morphe_spoof_video_streams_client_failing_dialog_title">Máy khách mặc định không hoạt động</string>
@@ -233,6 +241,7 @@ document.addEventListener('DOMContentLoaded', () =&gt; {
   <string name="morphe_disable_notification_media_seekbar_title">Tắt thanh trượt</string>
   <string name="morphe_disable_notification_media_seekbar_summary">Ngăn không cho kéo thanh tiến trình trên màn hình khóa và bảng thông báo</string>
   <string name="morphe_seek_notification_media_prev_next_title">Tìm kiếm với nút Trước &amp; Sau</string>
+  <string name="morphe_seek_notification_media_prev_next_ai_hint">Khiến các nút trên thông báo và màn hình khóa tua đi và tua lại thay vì thay đổi bài hát</string>
   <string name="morphe_seek_notification_media_prev_next_summary">Thay đổi điều khiển cho thông báo phương tiện, màn hình khóa và tai nghe để tua thay vì chuyển video</string>
   <string name="morphe_seek_notification_media_rewind_length_title">Độ dài tua lại</string>
   <string name="morphe_seek_notification_media_rewind_length_summary">Giây để tua lại bằng nút Trước</string>
@@ -255,6 +264,7 @@ document.addEventListener('DOMContentLoaded', () =&gt; {
   <string name="morphe_force_original_audio_summary">Luôn phát âm thanh gốc của video thay vì bản lồng tiếng</string>
   <!-- misc.audio.silence.skipSilencePatch -->
   <string name="morphe_skip_silence_title">Bỏ qua khoảng lặng</string>
+  <string name="morphe_skip_silence_ai_hint">Bỏ qua các đoạn yên lặng không có âm thanh</string>
   <string name="morphe_skip_silence_summary">Tự động bỏ qua các khoảng dừng im lặng trong âm thanh video</string>
   <string name="morphe_skip_silence_minimum_pause_title">Độ dài khoảng dừng tối thiểu</string>
   <string name="morphe_skip_silence_minimum_pause_summary">Chỉ những khoảng dừng dài ít nhất khoảng thời gian này mới được rút ngắn. Có hiệu lực khi video tiếp theo bắt đầu</string>
@@ -312,6 +322,7 @@ Hãy yêu cầu AI cung cấp mã ngắn hơn hoặc dán mã theo từng phần
   <string name="morphe_replace_links_with_shortener_summary">Buộc các video dùng định dạng URL \'youtu.be\' rút gọn</string>
   <!-- video.quality.rememberVideoQualityPatch -->
   <string name="morphe_remember_video_quality_last_selected_title">Nhớ chất lượng video</string>
+  <string name="morphe_remember_video_quality_last_selected_ai_hint">Giữ nguyên độ phân giải bạn đã chọn thay vì để ứng dụng tự thay đổi</string>
   <string name="morphe_remember_video_quality_last_selected_summary">Áp dụng chất lượng video mà bạn đã chọn cho tất cả các video trong tương lai</string>
   <string name="morphe_remember_video_quality_last_selected_toast_title">Thông báo thay đổi chất lượng</string>
   <string name="morphe_remember_video_quality_last_selected_toast_summary">Hiển thị thông báo khi lưu chất lượng video mặc định mới</string>
@@ -366,6 +377,7 @@ Bật 'Giả mạo luồng video' để sửa lỗi phát lại"</string>
   <string name="morphe_external_potoken_provider_expired_dialog_turn_on">Bật</string>
   <!-- misc.spoof.appversion.spoofAppVersionPatch -->
   <string name="morphe_spoof_app_version_title">Giả mạo phiên bản ứng dụng</string>
+  <string name="morphe_spoof_app_version_ai_hint">Khôi phục giao diện và bố cục cũ hơn của ứng dụng</string>
   <string name="morphe_spoof_app_version_summary">Khiến server nghĩ rằng bạn đang sử dụng phiên bản cũ để khôi phục giao diện cũ</string>
   <string name="morphe_spoof_app_version_user_dialog_message">"Phiên bản ứng dụng sẽ được giả mạo thành một phiên bản cũ hơn.
 
@@ -476,6 +488,7 @@ ID của video bạn xem được gửi đến API Return YouTube Dislike, và l
   <string name="morphe_change_start_page_entry_search">Tìm kiếm</string>
   <string name="morphe_change_start_page_entry_subscriptions">Kênh đăng ký</string>
   <string name="morphe_change_start_page_title">Trang bắt đầu</string>
+  <string name="morphe_change_start_page_ai_hint">Tab hoặc trang mà ứng dụng sẽ mở, ví dụ như Gói đăng ký, Khám phá hoặc Thư viện</string>
   <string name="morphe_action_buttons_screen_title">Nút thao tác</string>
   <string name="morphe_flyout_menu_screen_title">Menu tuỳ chọn</string>
   <string name="morphe_miniplayer_screen_title">Trình phát thu nhỏ</string>
@@ -488,6 +501,7 @@ ID của video bạn xem được gửi đến API Return YouTube Dislike, và l
   <string name="morphe_download_force_4k_title">Bắt buộc khả dụng tải xuống 4K</string>
   <string name="morphe_glass_opacity_title">Độ mờ của kính</string>
   <string name="morphe_header_logo_title">Logo đầu trang</string>
+  <string name="morphe_header_logo_ai_hint">Logo ở góc trên bên trái của màn hình chính</string>
   <string name="morphe_hide_action_bar_title">Ẩn thanh thao tác</string>
   <string name="morphe_hide_cast_button_title">Ẩn nút Truyền</string>
   <string name="morphe_hide_comments_button_title">Ẩn nút Bình luận</string>

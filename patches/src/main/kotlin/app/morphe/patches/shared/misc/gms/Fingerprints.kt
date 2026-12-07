@@ -13,11 +13,29 @@ package app.morphe.patches.shared.misc.gms
 import app.morphe.patcher.Fingerprint
 import app.morphe.patcher.InstructionLocation.MatchAfterImmediately
 import app.morphe.patcher.InstructionLocation.MatchAfterWithin
+import app.morphe.patcher.fieldAccess
 import app.morphe.patcher.methodCall
 import app.morphe.patcher.opcode
 import app.morphe.patcher.string
 import com.android.tools.smali.dexlib2.AccessFlags
 import com.android.tools.smali.dexlib2.Opcode
+
+/**
+ * androidx RegisteredMediaRouteProviderWatcher.scan(), at the null check of
+ * ResolveInfo.serviceInfo in the loop over the media route provider services.
+ */
+internal object MediaRouteProviderScanFingerprint : Fingerprint(
+    returnType = "V",
+    parameters = listOf(),
+    filters = listOf(
+        string("android.media.MediaRouteProviderService"),
+        fieldAccess(
+            opcode = Opcode.IGET_OBJECT,
+            smali = "Landroid/content/pm/ResolveInfo;->serviceInfo:Landroid/content/pm/ServiceInfo;"
+        ),
+        opcode(Opcode.IF_EQZ, location = MatchAfterImmediately())
+    )
+)
 
 internal object GnpRegistrationTargetFingerprint : Fingerprint(
     filters = listOf(

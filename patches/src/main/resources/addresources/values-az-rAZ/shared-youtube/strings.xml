@@ -17,10 +17,15 @@
         <string name="summary_key">"First 'item' text
 Second \"item\" text"</string>
 
+    Optional <setting key>_ai_hint strings are only read by the AI settings search and are never
+    shown in the app. Use them to describe what a setting does, or the problem it fixes, in
+    everyday words that are not already in the title or summary.
+
 -->
 <resources>
   <!-- layout.theme.splashAnimationPatch -->
   <string name="morphe_splash_screen_style_title">Başlanğıc animasiyası</string>
+  <string name="morphe_splash_screen_style_ai_hint">Tətbiq açılış zamanı göstərilən animasiyalı loqo</string>
   <string name="morphe_splash_screen_style_entry_1">Qapalıdı</string>
   <string name="morphe_splash_screen_style_entry_2">Rəng</string>
   <string name="morphe_splash_screen_style_entry_3">Morphe Rəngi</string>
@@ -30,6 +35,7 @@ Second \"item\" text"</string>
   <string name="morphe_restart_first_run">Tənzimləməni bitirmək üçün yenidən başlat</string>
   <!-- layout.branding.baseCustomBrandingPatch -->
   <string name="morphe_custom_branding_name_title">Tətbiq adı</string>
+  <string name="morphe_custom_branding_name_ai_hint">Başlatıcıda tətbiq ikonunun altında göstərilən ad</string>
   <!-- layout.theme.baseThemePatch -->
   <string name="morphe_theme_color_dark_title">Qara kolorit fonu</string>
   <string name="morphe_theme_color_dark_entry_2">Təmiz qara</string>
@@ -95,6 +101,7 @@ Paket adının düzgün olduğunu və tətbiqin quraşdırıldığını yoxla"</
 
 Simvolu hər yerdə dəyişdirmək üçün təkrar yamaqlayın və 'Tətbiq simvolu' yamaq seçimini dəyişin"</string>
   <string name="morphe_custom_branding_notification_icon_title">Bildiriş simvolu</string>
+  <string name="morphe_custom_branding_notification_icon_ai_hint">Status panelində və bildirişlərdəki kiçik ikon</string>
   <string name="morphe_custom_branding_notification_icon_entry_1">Uyğun tətbiq simvolu</string>
   <string name="morphe_custom_branding_notification_icon_entry_3">Morphe oynat</string>
   <!-- misc.dns.checkWatchHistoryDomainNameResolutionPatch -->
@@ -106,6 +113,7 @@ Simvolu hər yerdə dəyişdirmək üçün təkrar yamaqlayın və 'Tətbiq simv
   <string name="morphe_spoof_video_streams_summary">"Uyğun video yayımı istəməklə əksər istifadəçilər üçün oynatma problemlərini düzəldir
 
 YouTube Premium istifadəçisisinizsə, bu tənzimləmə tələb olunmaya bilər"</string>
+  <string name="morphe_spoof_video_streams_ai_hint">Oxunmayan, daim yüklənən və ya buferlənməyən, yaxud oxutma xətası və ya \"məzmun əlçatan deyil\" mesajı göstərən videoları düzəldir</string>
   <string name="morphe_spoof_video_streams_no_clients_toast">Hər hansı qəbuledici yayımları əldə etmək olmadı</string>
   <!-- 'Default client' must use the same translation as morphe_spoof_video_streams_client_type_title -->
   <string name="morphe_spoof_video_streams_client_failing_dialog_title">İlkin qəbuledici işləmir</string>
@@ -233,6 +241,7 @@ Daxil olmaq üçün aşağıda davam et-i vurun"</string>
   <string name="morphe_disable_notification_media_seekbar_title">Çevirmə cizgisin qapat</string>
   <string name="morphe_disable_notification_media_seekbar_summary">Kilid ekranında və bildiriş panelində çevirmə cizgisinin sürüklənməsinə mane olur</string>
   <string name="morphe_seek_notification_media_prev_next_title">Əvvəlki &amp; Növbəti düymələri ilə çevirmə</string>
+  <string name="morphe_seek_notification_media_prev_next_ai_hint">Bildiriş və kilid ekranı düymələrinin trekləri dəyişmək əvəzinə irəli və geri keçməsini təmin edin</string>
   <string name="morphe_seek_notification_media_prev_next_summary">Media bildirişi, kilid ekranı və qulaqlıq idarəetməsini videoları dəyişmək əvəzinə çevirmək üçün dəyişir</string>
   <string name="morphe_seek_notification_media_rewind_length_title">Geri çevirmə uzunluğu</string>
   <string name="morphe_seek_notification_media_rewind_length_summary">Əvvəlki düymə ilə geri çəkmək üçün saniyə</string>
@@ -255,6 +264,7 @@ Daxil olmaq üçün aşağıda davam et-i vurun"</string>
   <string name="morphe_force_original_audio_summary">Həmişə videonun dublyaj olunan versiyası əvəzinə əsil audio trekini oynadır</string>
   <!-- misc.audio.silence.skipSilencePatch -->
   <string name="morphe_skip_silence_title">Səssizliyi ötür</string>
+  <string name="morphe_skip_silence_ai_hint">Səssiz hissələri ötürün</string>
   <string name="morphe_skip_silence_summary">Video səsindəki səssiz fasilələri avtomatik ötürür</string>
   <string name="morphe_skip_silence_minimum_pause_title">Ən qısa fasilə uzunluğu</string>
   <string name="morphe_skip_silence_minimum_pause_summary">Yalnız ən azı bu uzunluqda olan fasilələr qısaldılır. Növbəti video başlayanda qüvvədə olur</string>
@@ -312,6 +322,7 @@ Daxil olmaq üçün aşağıda davam et-i vurun"</string>
   <string name="morphe_replace_links_with_shortener_summary">Videoları qısaldılan \'youtu.be\' URL formatın istifadə etməyə zorlayır</string>
   <!-- video.quality.rememberVideoQualityPatch -->
   <string name="morphe_remember_video_quality_last_selected_title">Video keyfiyyətin xatırla</string>
+  <string name="morphe_remember_video_quality_last_selected_ai_hint">Tətbiqin onu dəyişməsi əvəzinə seçdiyiniz qətnaməni saxlayın</string>
   <string name="morphe_remember_video_quality_last_selected_summary">Əl ilə keyfiyyət seçiminizi bütün gələcək videolara tətbiq edir</string>
   <string name="morphe_remember_video_quality_last_selected_toast_title">Keyfiyyət dəyişikliyi bildirişləri</string>
   <string name="morphe_remember_video_quality_last_selected_toast_summary">Yeni ilkin keyfiyyət saxlanıldıqda bildiriş göstərir</string>
@@ -366,6 +377,7 @@ PotHelper-i yükləmək üçün buraya toxun"</string>
   <string name="morphe_external_potoken_provider_expired_dialog_turn_on">Aktivləşdir</string>
   <!-- misc.spoof.appversion.spoofAppVersionPatch -->
   <string name="morphe_spoof_app_version_title">Tətbiq versiyasını saxtalaşdır</string>
+  <string name="morphe_spoof_app_version_ai_hint">Tətbiqin köhnə görünüşünü və düzənini geri qaytarın</string>
   <string name="morphe_spoof_app_version_summary">Köhnə UI xüsusiyyətlərini qaytarmaq üçün serveri daha köhnə tətbiq versiyasını istifadə etdiyinizi düşünməyə inandırır</string>
   <string name="morphe_spoof_app_version_user_dialog_message">"Tətbiq versiyası köhnə versiyaya saxtalaşdırılacaq.
 
@@ -476,6 +488,7 @@ Sonradan qapadılarsa, UI səhvlərin önləmək üçün tətbiq məlumatların 
   <string name="morphe_change_start_page_entry_search">Axtarış</string>
   <string name="morphe_change_start_page_entry_subscriptions">Abunəliklər</string>
   <string name="morphe_change_start_page_title">Başlanğıc səhifəsi</string>
+  <string name="morphe_change_start_page_ai_hint">Tətbiqin hansı tab və ya səhifədə açılacağı, məsələn: Abunəliklər, Kəşf və ya Kitabxana</string>
   <string name="morphe_action_buttons_screen_title">Fəaliyyət düymələri</string>
   <string name="morphe_flyout_menu_screen_title">Açılan pəncərə menyusu</string>
   <string name="morphe_miniplayer_screen_title">Kiçik oynadıcı</string>
@@ -488,6 +501,7 @@ Sonradan qapadılarsa, UI səhvlərin önləmək üçün tətbiq məlumatların 
   <string name="morphe_download_force_4k_title">4K yükləmə əlçatanlığını məcbur et</string>
   <string name="morphe_glass_opacity_title">Şüşə tutqunluğu</string>
   <string name="morphe_header_logo_title">Başlıq simvolu</string>
+  <string name="morphe_header_logo_ai_hint">Ana ekranın sol yuxarı küncündəki loqo</string>
   <string name="morphe_hide_action_bar_title">Fəaliyyət cərgəsin gizlət</string>
   <string name="morphe_hide_cast_button_title">Yayımla düyməsini gizlət</string>
   <string name="morphe_hide_comments_button_title">Şərhlər düyməsin gizlət</string>

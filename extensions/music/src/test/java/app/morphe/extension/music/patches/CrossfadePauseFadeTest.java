@@ -323,6 +323,37 @@ public class CrossfadePauseFadeTest {
         assertEquals(List.of(REASON_GENERIC_PAUSE), rig.medialib.pausesReachingApp);
     }
 
+    @Test
+    public void pauseFadesAgainOnceTheCrossfadeSkipArrived() {
+        // MEDIA_NEXT from the monitor can reach stopVideo(5) without passing through playNext.
+        set("CROSSFADE_ENABLED", true);
+        set("lastAtadRef", new java.lang.ref.WeakReference<Object>(rig.medialib));
+        set("monitorTriggeredSkip", true);
+        set("queueAdvancedByMonitor", true);
+        app.morphe.extension.music.settings.Settings.CROSSFADE_ON_AUTO_ADVANCE.save(false);
+        try {
+            CrossfadePatch.onBeforeStopVideo(rig.medialib, 5);
+        } finally {
+            app.morphe.extension.music.settings.Settings.CROSSFADE_ON_AUTO_ADVANCE.resetToDefault();
+            set("CROSSFADE_ENABLED", false);
+        }
+        assertFalse((Boolean) get("monitorTriggeredSkip"));
+
+        rig.medialib.pause(REASON_GENERIC_PAUSE);
+
+        assertTrue("Every pause after the song changed went through without a fade", running());
+    }
+
+    @Test
+    public void pauseFadesAgainAfterTheCrossfadeEnds() {
+        set("monitorTriggeredSkip", true);
+
+        call("clearCrossfadeState", new Class<?>[]{});
+        rig.medialib.pause(REASON_GENERIC_PAUSE);
+
+        assertTrue(running());
+    }
+
     // endregion
 
     // region End of song monitor

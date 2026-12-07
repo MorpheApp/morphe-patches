@@ -17,10 +17,15 @@
         <string name="summary_key">"First 'item' text
 Second \"item\" text"</string>
 
+    Optional <setting key>_ai_hint strings are only read by the AI settings search and are never
+    shown in the app. Use them to describe what a setting does, or the problem it fixes, in
+    everyday words that are not already in the title or summary.
+
 -->
 <resources>
   <!-- layout.theme.splashAnimationPatch -->
   <string name="morphe_splash_screen_style_title">გაშვების ანიმაცია</string>
+  <string name="morphe_splash_screen_style_ai_hint">ანიმირებული ლოგო, რომელიც ჩნდება აპლიკაციის გაშვებისას</string>
   <string name="morphe_splash_screen_style_entry_1">გამორთული</string>
   <string name="morphe_splash_screen_style_entry_2">ფერი</string>
   <string name="morphe_splash_screen_style_entry_3">Morphe ფერადი</string>
@@ -30,6 +35,7 @@ Second \"item\" text"</string>
   <string name="morphe_restart_first_run">გადატვირთეთ კონფიგურაციის დასასრულებლად</string>
   <!-- layout.branding.baseCustomBrandingPatch -->
   <string name="morphe_custom_branding_name_title">აპლიკაციის სახელი</string>
+  <string name="morphe_custom_branding_name_ai_hint">სახელი, რომელიც ჩანს აპლიკაციის ხატულის ქვემოთ ლაუნჩერზე</string>
   <!-- layout.theme.baseThemePatch -->
   <string name="morphe_theme_color_dark_title">მუქი თემის ფონი</string>
   <string name="morphe_theme_color_dark_entry_2">სუფთა შავი</string>
@@ -95,6 +101,7 @@ Second \"item\" text"</string>
 
 ხატულის ყველგან შესაცვლელად, თავიდან გამოიყენეთ პატჩი და შეცვალეთ 'App icon' პატჩის ოფცია"</string>
   <string name="morphe_custom_branding_notification_icon_title">შეტყობინების ხატულა</string>
+  <string name="morphe_custom_branding_notification_icon_ai_hint">პატარა ხატულა სტატუსბარსა და შეტყობინებებში</string>
   <string name="morphe_custom_branding_notification_icon_entry_1">გაზიარების ბმულების შეცვლა youtu.be-ით</string>
   <string name="morphe_custom_branding_notification_icon_entry_3">Morphe play</string>
   <!-- misc.dns.checkWatchHistoryDomainNameResolutionPatch -->
@@ -106,6 +113,7 @@ Second \"item\" text"</string>
   <string name="morphe_spoof_video_streams_summary">"ასწორებს დაკვრის პრობლემებს მომხმარებელთა უმეტესობისთვის თავსებადი ვიდეო ნაკადის მოთხოვნით
 
 თუ თქვენ ხართ YouTube Premium-ის მომხმარებელი, ეს პარამეტრი შესაძლოა საჭირო არ იყოს"</string>
+  <string name="morphe_spoof_video_streams_ai_hint">ასწორებს ვიდეოებს, რომლებიც არ იტვირთება, მუდმივად ტვირთვას ახორციელებს, ან აჩვენებს დაკვრის შეცდომას ან შეტყობინებას \"კონტენტი მიუწვდომელია\"</string>
   <string name="morphe_spoof_video_streams_no_clients_toast">კლიენტის სტრიმების ჩატვირთვა ვერ მოხერხდა</string>
   <!-- 'Default client' must use the same translation as morphe_spoof_video_streams_client_type_title -->
   <string name="morphe_spoof_video_streams_client_failing_dialog_title">ნაგულისხმევი კლიენტი არ მუშაობს</string>
@@ -233,6 +241,7 @@ document.addEventListener('DOMContentLoaded', () =&gt; {
   <string name="morphe_disable_notification_media_seekbar_title">სლაიდერის გამორთვა</string>
   <string name="morphe_disable_notification_media_seekbar_summary">კრძალავს სლაიდერის გადაადგილებას ჩაკეტილ ეკრანსა და შეტყობინებების პანელზე</string>
   <string name="morphe_seek_notification_media_prev_next_title">გადახვევა „წინა“ და „შემდეგი“ ღილაკებით</string>
+  <string name="morphe_seek_notification_media_prev_next_ai_hint">გახადეთ შეტყობინებებისა და ბლოკირების ეკრანის ღილაკები წინ და უკან გადახვევისთვის, ნაცვლად ტრეკების შეცვლისა</string>
   <string name="morphe_seek_notification_media_prev_next_summary">ცვლის მედია შეტყობინების, ჩაკეტილი ეკრანისა და ყურსაზურების მართვის ღილაკებს, რათა ისინი ვიდეოების შეცვლის ნაცვლად გადახვევის ფუნქციით იმუშაონ</string>
   <string name="morphe_seek_notification_media_rewind_length_title">უკან გადახვევის ხანგრძლივობა</string>
   <string name="morphe_seek_notification_media_rewind_length_summary">წამები, რის მიხედვითაც მოხდება უკან გადახვევა წინა ღილაკით</string>
@@ -255,6 +264,7 @@ document.addEventListener('DOMContentLoaded', () =&gt; {
   <string name="morphe_force_original_audio_summary">ყოველთვის უკრავს ვიდეოს ორიგინალ აუდიოთრეკს დუბლირებული ვერსიის ნაცვლად</string>
   <!-- misc.audio.silence.skipSilencePatch -->
   <string name="morphe_skip_silence_title">სიჩუმის გამოტოვება</string>
+  <string name="morphe_skip_silence_ai_hint">გაlewatiთ ჩუმ ნაწილებს, სადაც ხმა არ არის</string>
   <string name="morphe_skip_silence_summary">ავტომატურად გამოტოვებს ჩუმ პაუზებს ვიდეოს აუდიოში</string>
   <string name="morphe_skip_silence_minimum_pause_title">პაუზის მინიმალური სიგრძე</string>
   <string name="morphe_skip_silence_minimum_pause_summary">მხოლოდ მინიმუმ ამ სიგრძის პაუზები შემცირდება. ძალაში შედის შემდეგი ვიდეოს დაწყებისას</string>
@@ -312,6 +322,7 @@ document.addEventListener('DOMContentLoaded', () =&gt; {
   <string name="morphe_replace_links_with_shortener_summary">ავალდებულებს ვიდეოებს, გამოიყენონ შემოკლებული \'youtu.be\' URL ფორმატი</string>
   <!-- video.quality.rememberVideoQualityPatch -->
   <string name="morphe_remember_video_quality_last_selected_title">ვიდეოს ხარისხის დამახსოვრება</string>
+  <string name="morphe_remember_video_quality_last_selected_ai_hint">შეინარჩუნეთ თქვენ მიერ არჩეული გარჩევადობა, ნაცვლად იმისა, რომ აპლიკაციამ ის შეცვალოს</string>
   <string name="morphe_remember_video_quality_last_selected_summary">თქვენ მიერ ხელით არჩეული ხარისხი გავრცელდება ყველა მომავალ ვიდეოზე</string>
   <string name="morphe_remember_video_quality_last_selected_toast_title">შეტყობინებები ხარისხის ცვლილების შესახებ</string>
   <string name="morphe_remember_video_quality_last_selected_toast_summary">აჩვენებს შეტყობინებას, როდესაც ახალი ნაგულისხმევი ხარისხი ინახება</string>
@@ -366,6 +377,7 @@ document.addEventListener('DOMContentLoaded', () =&gt; {
   <string name="morphe_external_potoken_provider_expired_dialog_turn_on">ჩართვა</string>
   <!-- misc.spoof.appversion.spoofAppVersionPatch -->
   <string name="morphe_spoof_app_version_title">აპლიკაციის ვერსიის იმიტაცია</string>
+  <string name="morphe_spoof_app_version_ai_hint">დააბრუნეთ აპლიკაციის ძველი ვიზუალი და განლაგება</string>
   <string name="morphe_spoof_app_version_summary">ატყუებს სერვერს, რათა ჩათვალოს, რომ იყენებთ აპლიკაციის ძველ ვერსიას, და ძველი ინტერფეისის ფუნქციები დააბრუნოს</string>
   <string name="morphe_spoof_app_version_user_dialog_message">"აპლიკაციის ვერსია ჩანაცვლებული იქნება უფრო ძველი ვერსიით.
 
@@ -476,6 +488,7 @@ document.addEventListener('DOMContentLoaded', () =&gt; {
   <string name="morphe_change_start_page_entry_search">ძიება</string>
   <string name="morphe_change_start_page_entry_subscriptions">გამოწერები</string>
   <string name="morphe_change_start_page_title">საწყისი გვერდი</string>
+  <string name="morphe_change_start_page_ai_hint">რომელ ჩანართზე ან გვერდზე გაიხსნება აპლიკაცია, მაგალითად: გამოწერები, კვლევა ან ბიბლიოთეკა</string>
   <string name="morphe_action_buttons_screen_title">მოქმედების ღილაკები</string>
   <string name="morphe_flyout_menu_screen_title">გასაშლელი მენიუ</string>
   <string name="morphe_miniplayer_screen_title">მინიპლეიერი</string>
@@ -488,6 +501,7 @@ document.addEventListener('DOMContentLoaded', () =&gt; {
   <string name="morphe_download_force_4k_title">4K ჩამოტვირთვის ხელმისაწვდომობის 강제ირება</string>
   <string name="morphe_glass_opacity_title">Glass-ის გამჭვირვალობა</string>
   <string name="morphe_header_logo_title">ზედა პანელის ლოგო</string>
+  <string name="morphe_header_logo_ai_hint">ლოგო მთავარი გვერდის ზედა მარცხენა კუთხეში</string>
   <string name="morphe_hide_action_bar_title">მოქმედებათა პანელის დამალვა</string>
   <string name="morphe_hide_cast_button_title">Cast ღილაკის დამალვა</string>
   <string name="morphe_hide_comments_button_title">კომენტარების ღილაკის დამალვა</string>

@@ -15,6 +15,10 @@
         <string name="summary_key">"First 'item' text
 Second \"item\" text"</string>
 
+    Optional <setting key>_ai_hint strings are only read by the AI settings search and are never
+    shown in the app. Use them to describe what a setting does, or the problem it fixes, in
+    everyday words that are not already in the title or summary.
+
 -->
 <resources>
     <!-- misc.settings.settingsResourcePatch -->
@@ -23,6 +27,8 @@ Second \"item\" text"</string>
     <string name="morphe_settings_save">Save</string>
     <string name="morphe_settings_reset">Reset</string>
     <string name="morphe_settings_reset_color">Reset color</string>
+    <string name="morphe_settings_move_up">Move up</string>
+    <string name="morphe_settings_move_down">Move down</string>
     <string name="morphe_settings_color_invalid">Invalid color</string>
     <string name="morphe_settings_restart_title">Restart required</string>
     <string name="morphe_settings_restart_dialog_message">Restart the app for this change to take effect</string>
@@ -33,10 +39,12 @@ Second \"item\" text"</string>
     <string name="morphe_settings_import_failure_parse">Import failed: %s</string>
     <string name="morphe_settings_navigate_up">Navigate up</string>
     <string name="morphe_settings_search_hint">Search settings</string>
+    <string name="morphe_settings_search_idle_description">Search Morphe settings</string>
     <string name="morphe_settings_screen_info_title">About</string>
     <string name="morphe_settings_search_no_results_title">No results found for \'%s\'</string>
     <string name="morphe_settings_search_no_results_summary">Try another keyword</string>
     <string name="morphe_settings_search_recent_searches">Recent searches</string>
+    <string name="morphe_settings_search_more_results">More results</string>
     <string name="morphe_settings_search_remove_message">Remove from search history?</string>
     <string name="morphe_settings_search_remove">Remove from search history</string>
     <string name="morphe_settings_search_clear_history">Clear search history</string>
@@ -69,6 +77,7 @@ Second \"item\" text"</string>
     <string name="morphe_show_menu_icons_title">Show Morphe setting icons</string>
     <string name="morphe_settings_menu_copy_path">Copied: %s</string>
     <string name="morphe_language_title">Morphe language</string>
+    <string name="morphe_language_ai_hint">Use the app in a different language than the phone</string>
     <string name="morphe_language_user_dialog_message">"Translations for some languages may be missing or incomplete.
 
 To translate new languages or improve the existing translations, visit morphe.software/translate"</string>
@@ -81,6 +90,13 @@ To translate new languages or improve the existing translations, visit morphe.so
     <string name="morphe_settings_export_file">Export to file</string>
     <string name="morphe_settings_export_file_success">Settings exported successfully</string>
     <string name="morphe_settings_export_file_failed">Failed to export settings</string>
+    <string name="morphe_settings_copy_too_large_title">Settings too large to copy</string>
+    <string name="morphe_settings_copy_too_large_message">"Your settings are too large for some keyboards to copy, and part of the settings may be lost.
+
+Export the settings to a file to save all of them, or copy without the largest settings."</string>
+    <string name="morphe_settings_copy_without_large">Copy without largest</string>
+    <!-- %s is a comma separated list of the setting keys that were not copied -->
+    <string name="morphe_settings_copy_without_large_success">Settings copied, excluding: %s</string>
 
     <!-- Names which part of Morphe the About dialog is about, under the name "Morphe". The Morphe app says "Manager" in the same place -->
     <string name="morphe_settings_about_component">Patches</string>
@@ -195,6 +211,7 @@ The behavior went away earlier in the search, so more than one flag may be invol
     <!-- Could be its own resource file, but for simplicity it's shared among all apps. -->
     <!-- misc.gms.gmsCoreSupportResourcePatch -->
     <string name="microg_settings_title" translatable="false">MicroG</string>
+    <string name="microg_settings_ai_hint">Manage Google account sign-in, GmsCore and background push notification settings</string>
     <string name="microg_settings_summary">Open the MicroG settings</string>
     <!-- Translations of this should not be longer than the original English text, otherwise the text can be clipped and not entirely shown. -->
     <string name="gms_core_toast_not_installed_message">MicroG is not installed. Install it</string>
@@ -297,4 +314,48 @@ If you want the most trouble free experience, then &lt;b>uninstall&lt;/b> this a
     <string name="morphe_settings_delete">Delete</string>
     <string name="morphe_settings_remove">Remove</string>
     <string name="morphe_settings_update">Update</string>
+
+    <!-- Settings assistant -->
+    <string name="morphe_settings_assistant_title">Describe what you want</string>
+    <string name="morphe_settings_assistant_summary_gemini">Gemini finds the right settings for you</string>
+    <string name="morphe_settings_assistant_summary_search">Find the right settings by describing them</string>
+    <string name="morphe_settings_assistant_summary_local">AI search on your phone finds settings by what you mean</string>
+    <string name="morphe_settings_assistant_suggestions">AI suggestions</string>
+    <string name="morphe_settings_assistant_best_matches">Best matches</string>
+    <string name="morphe_settings_ai_search_type_title">AI search</string>
+    <string name="morphe_settings_ai_search_type_entry_none">Non AI search</string>
+    <string name="morphe_settings_ai_search_type_entry_gemini_nano">Gemini Nano</string>
+    <string name="morphe_settings_ai_search_type_entry_gemma_embeddings">Gemma Embeddings</string>
+    <string name="morphe_settings_ai_search_gemini_nano_unavailable">Gemini Nano is not supported on this device</string>
+    <string name="morphe_settings_ai_search_summary_gemini_nano">Find settings by describing what you want. Uses on device Gemini Nano</string>
+    <string name="morphe_settings_ai_search_summary_embedding_gemma">Find settings by describing what you want. Uses on device Gemma AI</string>
+    <string name="morphe_settings_ai_search_summary_unavailable">AI search is available on newer phones</string>
+    <string name="morphe_settings_ai_search_delete_title">Delete the AI search download?</string>
+    <string name="morphe_settings_ai_search_delete_message">Frees %s. If you choose Gemma Embeddings again, it downloads again on Wi-Fi.</string>
+    <string name="morphe_settings_ai_search_delete_confirm">Delete</string>
+    <string name="morphe_settings_ai_search_delete_keep">Keep</string>
+    <string name="morphe_settings_assistant_downloading">Getting Gemini ready… %d%%</string>
+    <string name="morphe_settings_assistant_downloading_starting">Getting Gemini ready…</string>
+    <string name="morphe_settings_assistant_looking">Looking in %1$s…</string>
+    <string name="morphe_settings_assistant_unavailable">Smart answers need a phone with Gemini Nano. Using search instead</string>
+    <string name="morphe_settings_assistant_unavailable_download">This phone does not have Gemini Nano. Download AI search to find settings by what you mean, or keep using word search</string>
+    <string name="morphe_settings_assistant_model_failed">AI search could not start on this phone. Using word search instead</string>
+    <string name="morphe_settings_assistant_model_download">Download AI search</string>
+    <string name="morphe_settings_assistant_model_download_title">Download AI search?</string>
+    <string name="morphe_settings_assistant_model_download_message">AI search finds settings by what you mean, not only by the words you type. It downloads %s once and runs on your phone, so what you type never leaves it.</string>
+    <string name="morphe_settings_assistant_model_download_confirm">Download</string>
+    <string name="morphe_settings_assistant_model_cancel">Cancel download</string>
+    <string name="morphe_settings_assistant_model_downloading">Downloading AI search… %d%%</string>
+    <string name="morphe_settings_assistant_model_verifying">Checking the download…</string>
+    <string name="morphe_settings_assistant_model_loading">Starting AI search…</string>
+    <string name="morphe_settings_assistant_model_indexing">Preparing AI search… %d%%</string>
+    <string name="morphe_settings_assistant_model_download_failed">Download failed. Check your connection and try again.</string>
+    <string name="morphe_settings_assistant_model_no_space">Not enough storage. The download needs %s free.</string>
+    <string name="morphe_settings_assistant_no_match">Morphe can\'t do that yet</string>
+    <string name="morphe_settings_assistant_reason_match">Matches “%s”</string>
+    <string name="morphe_settings_assistant_linked_reason">Mentioned by %1$s above</string>
+    <string name="morphe_settings_assistant_more">Other settings that might help</string>
+    <string name="morphe_settings_assistant_builtin_header">In %1$s\'s own settings</string>
+    <string name="morphe_settings_assistant_builtin_help">Tap to open %1$s\'s settings, then follow the path.</string>
+    <string name="morphe_settings_assistant_builtin_open_cd">%1$s, open %2$s settings</string>
 </resources>

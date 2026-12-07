@@ -22,13 +22,21 @@ import app.morphe.extension.shared.settings.SharedYouTubeSettings;
 import app.morphe.extension.shared.settings.preference.NewSettingsIndicator;
 import app.morphe.extension.shared.settings.preference.ToolbarPreferenceFragment;
 import app.morphe.extension.youtube.patches.HideStatusBarPatch;
+import app.morphe.extension.youtube.settings.Settings;
 import app.morphe.extension.youtube.settings.YouTubeActivityHook;
+import app.morphe.extension.youtube.settings.preference.captions.CaptionAppearancePreference;
 
 /**
  * Preference fragment for Morphe settings.
  */
 @SuppressWarnings("deprecation")
 public class YouTubePreferenceFragment extends ToolbarPreferenceFragment {
+    @Override
+    protected String prepareImportedSettings(String replacementSettings) {
+        return CaptionAppearancePreference.prepareAppearanceBackup(replacementSettings,
+                Settings.CAPTION_STYLE.get(), Settings.BILINGUAL_CAPTION_STYLE.get());
+    }
+
     /**
      * The main PreferenceScreen used to display the current set of preferences.
      */

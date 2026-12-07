@@ -17,10 +17,15 @@
         <string name="summary_key">"First 'item' text
 Second \"item\" text"</string>
 
+    Optional <setting key>_ai_hint strings are only read by the AI settings search and are never
+    shown in the app. Use them to describe what a setting does, or the problem it fixes, in
+    everyday words that are not already in the title or summary.
+
 -->
 <resources>
   <!-- layout.theme.splashAnimationPatch -->
   <string name="morphe_splash_screen_style_title">Käynnistysanimaatio</string>
+  <string name="morphe_splash_screen_style_ai_hint">Animoitu logo, joka näytetään sovelluksen avautuessa käynnistyksen yhteydessä</string>
   <string name="morphe_splash_screen_style_entry_1">Pois käytöstä</string>
   <string name="morphe_splash_screen_style_entry_2">Väri</string>
   <string name="morphe_splash_screen_style_entry_3">Morphe Color</string>
@@ -30,6 +35,7 @@ Second \"item\" text"</string>
   <string name="morphe_restart_first_run">Käynnistä uudelleen asennuksen viimeistelemiseksi</string>
   <!-- layout.branding.baseCustomBrandingPatch -->
   <string name="morphe_custom_branding_name_title">Sovelluksen nimi</string>
+  <string name="morphe_custom_branding_name_ai_hint">Nimi, joka näytetään sovelluskuvakkeen alla käynnistimessä</string>
   <!-- layout.theme.baseThemePatch -->
   <string name="morphe_theme_color_dark_title">Tumman teeman tausta</string>
   <string name="morphe_theme_color_dark_entry_2">Täysin musta</string>
@@ -95,6 +101,7 @@ Tämä asetus ei vaihda kuvaketta missään seuraavista paikoista:
 
 Vaihtaaksesi kuvakkeen kaikkialla, paikkaa uudelleen ja muuta 'Sovelluskuvake'-paikkausvaihtoehtoa"</string>
   <string name="morphe_custom_branding_notification_icon_title">Ilmoituksen kuvake</string>
+  <string name="morphe_custom_branding_notification_icon_ai_hint">Pieni kuvake tilapalkissa ja ilmoituksissa</string>
   <string name="morphe_custom_branding_notification_icon_entry_1">Sovelluksen kuvakkeen vaihtaminen</string>
   <string name="morphe_custom_branding_notification_icon_entry_3">Morphe musta</string>
   <!-- misc.dns.checkWatchHistoryDomainNameResolutionPatch -->
@@ -106,6 +113,7 @@ Vaihtaaksesi kuvakkeen kaikkialla, paikkaa uudelleen ja muuta 'Sovelluskuvake'-p
   <string name="morphe_spoof_video_streams_summary">"Korjaa toistoon liittyviä ongelmia useimmille käyttäjille pyytämällä yhteensopivaa videovirtaa.
 
 Jos olet YouTube Premium -käyttäjä, tämä asetus ei välttämättä ole tarpeen."</string>
+  <string name="morphe_spoof_video_streams_ai_hint">Korjaa videot, jotka eivät toimi, latautuvat jatkuvasti tai näyttävät toistovirheen tai ilmoituksen \"sisältö ei ole saatavilla\"</string>
   <string name="morphe_spoof_video_streams_no_clients_toast">Asiakasvirtoja ei voitu hakea</string>
   <!-- 'Default client' must use the same translation as morphe_spoof_video_streams_client_type_title -->
   <string name="morphe_spoof_video_streams_client_failing_dialog_title">Oletusasiakas ei toimi</string>
@@ -233,6 +241,7 @@ Kirjautuaksesi paina alla olevaa Jatka-painiketta"</string>
   <string name="morphe_disable_notification_media_seekbar_title">Poista kelauspalkki käytöstä</string>
   <string name="morphe_disable_notification_media_seekbar_summary">Estää kelauspalkin vetämisen lukitusnäytössä ja ilmoituspaneelissa.</string>
   <string name="morphe_seek_notification_media_prev_next_title">Haku edellisen &amp; seuraavan painikkeilla</string>
+  <string name="morphe_seek_notification_media_prev_next_ai_hint">Aseta ilmoitus- ja lukitusnäytön painikkeet kelamaan eteen- ja taaksepäin kappaleiden vaihtamisen sijaan</string>
   <string name="morphe_seek_notification_media_prev_next_summary">Muuttaa mediatilailmoituksen, lukitusnäytön ja kuulokkeiden ohjaimia hakuun videoiden vaihtamisen sijaan</string>
   <string name="morphe_seek_notification_media_rewind_length_title">Kelauksen pituus</string>
   <string name="morphe_seek_notification_media_rewind_length_summary">Sekuntimäärä, jolla kelataan taaksepäin Edellinen-painikkeella</string>
@@ -255,6 +264,7 @@ Kirjautuaksesi paina alla olevaa Jatka-painiketta"</string>
   <string name="morphe_force_original_audio_summary">Toistaa aina videon alkuperäisen ääniraidan dubatun version sijaan</string>
   <!-- misc.audio.silence.skipSilencePatch -->
   <string name="morphe_skip_silence_title">Ohita hiljaisuus</string>
+  <string name="morphe_skip_silence_ai_hint">Ohita hiljaiset kohdat, joissa ei ole ääntä</string>
   <string name="morphe_skip_silence_summary">Ohittaa automaattisesti videon äänen hiljaiset tauot</string>
   <string name="morphe_skip_silence_minimum_pause_title">Tauon vähimmäispituus</string>
   <string name="morphe_skip_silence_minimum_pause_summary">Vain vähintään tämän pituiset tauot lyhennetään. Tulee voimaan, kun seuraava video alkaa</string>
@@ -312,6 +322,7 @@ Pyydä tekoälyä lyhyemmästä koodista tai liitä koodi osissa."</string>
   <string name="morphe_replace_links_with_shortener_summary">Pakottaa videot käyttämään lyhennettyä \'youtu.be\'-URL-muotoa</string>
   <!-- video.quality.rememberVideoQualityPatch -->
   <string name="morphe_remember_video_quality_last_selected_title">Muista videolaatu</string>
+  <string name="morphe_remember_video_quality_last_selected_ai_hint">Säilytä valitsemasi resoluutio sovelluksen automaattisen muutoksen sijaan</string>
   <string name="morphe_remember_video_quality_last_selected_summary">Käyttää manuaalista laatuvalintaasi kaikkiin tuleviin videoihin</string>
   <string name="morphe_remember_video_quality_last_selected_toast_title">Ilmoitukset laadun muutoksista</string>
   <string name="morphe_remember_video_quality_last_selected_toast_summary">Näyttää ilmoituksen, kun uusi oletuslaatu on tallennettu</string>
@@ -366,6 +377,7 @@ Ota 'Naamioi videovirrat' käyttöön korjataksesi toiston"</string>
   <string name="morphe_external_potoken_provider_expired_dialog_turn_on">Ota käyttöön</string>
   <!-- misc.spoof.appversion.spoofAppVersionPatch -->
   <string name="morphe_spoof_app_version_title">Sovellusversio naamioidaan</string>
+  <string name="morphe_spoof_app_version_ai_hint">Palauta sovelluksen vanhempi ulkoasu ja asettelu</string>
   <string name="morphe_spoof_app_version_summary">Huijaa palvelinta luulemaan, että käytät vanhempaa sovellusversiota palauttaaksesi vanhat käyttöliittymäelementit.</string>
   <string name="morphe_spoof_app_version_user_dialog_message">"Sovelluksen versio huijataan vanhemmaksi versioksi.
 
@@ -476,6 +488,7 @@ Katsomasi videon tunnus lähetetään Return YouTube Dislike -rajapintaan, ja ty
   <string name="morphe_change_start_page_entry_search">Haku</string>
   <string name="morphe_change_start_page_entry_subscriptions">Tilaukset</string>
   <string name="morphe_change_start_page_title">Aloitussivu</string>
+  <string name="morphe_change_start_page_ai_hint">Mikä välilehti tai sivu sovelluksessa avautuu, esimerkiksi Tilaukset, Tutki tai Kirjasto</string>
   <string name="morphe_action_buttons_screen_title">Toimintopainikkeet</string>
   <string name="morphe_flyout_menu_screen_title">Ponnahdusvalikko</string>
   <string name="morphe_miniplayer_screen_title">Minisoitin</string>
@@ -488,6 +501,7 @@ Katsomasi videon tunnus lähetetään Return YouTube Dislike -rajapintaan, ja ty
   <string name="morphe_download_force_4k_title">Pakota 4K-latauksen saatavuus</string>
   <string name="morphe_glass_opacity_title">Lasin läpinäkymättömyys</string>
   <string name="morphe_header_logo_title">Ylätunnisteen logo</string>
+  <string name="morphe_header_logo_ai_hint">Logo aloitusnäytön vasemmassa yläkulmassa</string>
   <string name="morphe_hide_action_bar_title">Piilota toimintopalkki</string>
   <string name="morphe_hide_cast_button_title">Piilota Cast-painike</string>
   <string name="morphe_hide_comments_button_title">Piilota Kommentit-painike</string>

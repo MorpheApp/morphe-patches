@@ -100,6 +100,7 @@ public class SheetBottomDialog {
         dragContainer.addView(contentView);
 
         wrapperLayout.addView(dragContainer);
+        LanguageDirection.apply(wrapperLayout);
         dialog.setContentView(wrapperLayout);
 
         Window window = dialog.getWindow();

@@ -17,10 +17,15 @@
         <string name="summary_key">"First 'item' text
 Second \"item\" text"</string>
 
+    Optional <setting key>_ai_hint strings are only read by the AI settings search and are never
+    shown in the app. Use them to describe what a setting does, or the problem it fixes, in
+    everyday words that are not already in the title or summary.
+
 -->
 <resources>
   <!-- layout.theme.splashAnimationPatch -->
   <string name="morphe_splash_screen_style_title">Animacija pokretanja</string>
+  <string name="morphe_splash_screen_style_ai_hint">Animirani logotip koji se prikazuje dok se aplikacija otvara pri pokretanju</string>
   <string name="morphe_splash_screen_style_entry_1">Onemogućeno</string>
   <string name="morphe_splash_screen_style_entry_2">Boja</string>
   <string name="morphe_splash_screen_style_entry_3">Morphe u boji</string>
@@ -30,6 +35,7 @@ Second \"item\" text"</string>
   <string name="morphe_restart_first_run">Ponovo pokreni za završetak konfiguracije</string>
   <!-- layout.branding.baseCustomBrandingPatch -->
   <string name="morphe_custom_branding_name_title">Naziv aplikacije</string>
+  <string name="morphe_custom_branding_name_ai_hint">Naziv koji se prikazuje ispod ikone aplikacije na pokretaču</string>
   <!-- layout.theme.baseThemePatch -->
   <string name="morphe_theme_color_dark_title">Pozadina tamne teme</string>
   <string name="morphe_theme_color_dark_entry_2">Čisto crna</string>
@@ -95,6 +101,7 @@ Ova postavka neće promijeniti ikonu na sljedećim lokacijama:
 
 Da biste promijenili ikonu svuda, ponovo zakrpite aplikaciju i promijenite opciju zakrpe 'Ikona aplikacije'"</string>
   <string name="morphe_custom_branding_notification_icon_title">Ikona obavještenja</string>
+  <string name="morphe_custom_branding_notification_icon_ai_hint">Mala ikona u statusnoj traci i obavještenjima</string>
   <string name="morphe_custom_branding_notification_icon_entry_1">Usklađivanje s ikonom aplikacije</string>
   <string name="morphe_custom_branding_notification_icon_entry_3">Morphe play</string>
   <!-- misc.dns.checkWatchHistoryDomainNameResolutionPatch -->
@@ -106,6 +113,7 @@ Da biste promijenili ikonu svuda, ponovo zakrpite aplikaciju i promijenite opcij
   <string name="morphe_spoof_video_streams_summary">"Ispravlja probleme sa reprodukcijom za većinu korisnika zahtijevanjem kompatibilnog video strima
 
 Ako ste YouTube Premium korisnik, ovo podešavanje možda nije potrebno"</string>
+  <string name="morphe_spoof_video_streams_ai_hint">Popravlja videozapise koji se ne puštaju, stalno učitavaju ili baferuju, ili prikazuju grešku pri reprodukciji ili poruku \"sadržaj nije dostupan\"</string>
   <string name="morphe_spoof_video_streams_no_clients_toast">Nije bilo moguće preuzeti klijentske strimove</string>
   <!-- 'Default client' must use the same translation as morphe_spoof_video_streams_client_type_title -->
   <string name="morphe_spoof_video_streams_client_failing_dialog_title">Zadani klijent ne radi</string>
@@ -233,6 +241,7 @@ Za prijavu pritisnite nastavite ispod"</string>
   <string name="morphe_disable_notification_media_seekbar_title">Onemogući traku napretka</string>
   <string name="morphe_disable_notification_media_seekbar_summary">Onemogućava povlačenje trake napretka na zaključanom ekranu i panelu obavještenja</string>
   <string name="morphe_seek_notification_media_prev_next_title">Premotavanje pomoću dugmadi Prethodno &amp; Sljedeće</string>
+  <string name="morphe_seek_notification_media_prev_next_ai_hint">Učinite da dugmad za obavještenja i zaključani ekran preskaču unaprijed i unatrag umjesto mijenjanja traka</string>
   <string name="morphe_seek_notification_media_prev_next_summary">Mijenja kontrole za obavijest o medijima, ekran zaključavanja i slušalice kako bi premotavale umjesto mijenjanja videozapisa</string>
   <string name="morphe_seek_notification_media_rewind_length_title">Dužina vraćanja</string>
   <string name="morphe_seek_notification_media_rewind_length_summary">Sekunde za vraćanje pomoću dugmeta Prethodno</string>
@@ -255,6 +264,7 @@ Za prijavu pritisnite nastavite ispod"</string>
   <string name="morphe_force_original_audio_summary">Uvijek reproducira originalni audio zapis videa umjesto sinkronizirane verzije</string>
   <!-- misc.audio.silence.skipSilencePatch -->
   <string name="morphe_skip_silence_title">Preskoči tišinu</string>
+  <string name="morphe_skip_silence_ai_hint">Preskačite tihe dijelove bez zvuka</string>
   <string name="morphe_skip_silence_summary">Automatski preskače tihe pauze u audio zapisu videa</string>
   <string name="morphe_skip_silence_minimum_pause_title">Minimalno trajanje pauze</string>
   <string name="morphe_skip_silence_minimum_pause_summary">Samo pauze koje traju najmanje ovoliko će biti skraćene. Stupa na snagu kada počne sljedeći video</string>
@@ -312,6 +322,7 @@ Zatražite od AI-ja kraći kod ili zalijepite kod u dijelovima."</string>
   <string name="morphe_replace_links_with_shortener_summary">Prisiljava videozapise da koriste skraćeni URL format \'youtu.be\'</string>
   <!-- video.quality.rememberVideoQualityPatch -->
   <string name="morphe_remember_video_quality_last_selected_title">Zapamti kvalitet videa</string>
+  <string name="morphe_remember_video_quality_last_selected_ai_hint">Zadržite rezoluciju koju ste odabrali umjesto da je aplikacija mijenja</string>
   <string name="morphe_remember_video_quality_last_selected_summary">Primjenjuje vaš ručni odabir kvalitete na sve buduće videozapise</string>
   <string name="morphe_remember_video_quality_last_selected_toast_title">Obavještenja o promjeni kvalitete</string>
   <string name="morphe_remember_video_quality_last_selected_toast_summary">Prikazuje obavijest kada se sačuva nova zadana kvaliteta</string>
@@ -366,6 +377,7 @@ Uključite 'Simuliraj video streamove' kako biste popravili reprodukciju"</strin
   <string name="morphe_external_potoken_provider_expired_dialog_turn_on">Uključi</string>
   <!-- misc.spoof.appversion.spoofAppVersionPatch -->
   <string name="morphe_spoof_app_version_title">Lažiranje verzije aplikacije</string>
+  <string name="morphe_spoof_app_version_ai_hint">Vratite stariji izgled i raspored aplikacije</string>
   <string name="morphe_spoof_app_version_summary">Prevari server tako što će misliti da koristite stariju verziju aplikacije kako biste vratili zastarjele funkcije korisničkog interfejsa</string>
   <string name="morphe_spoof_app_version_user_dialog_message">"Verzija aplikacije će biti imitirana kao starija verzija.
 
@@ -476,6 +488,7 @@ ID videozapisa koji gledate šalje se Return YouTube Dislike API-ju, a vaši lik
   <string name="morphe_change_start_page_entry_search">Pretraga</string>
   <string name="morphe_change_start_page_entry_subscriptions">Pretplate</string>
   <string name="morphe_change_start_page_title">Početna stranica</string>
+  <string name="morphe_change_start_page_ai_hint">Koji kartica ili stranica se otvara pri pokretanju aplikacije, kao što su Pretplate, Istražite ili Biblioteka</string>
   <string name="morphe_action_buttons_screen_title">Dugmad za akcije</string>
   <string name="morphe_flyout_menu_screen_title">Flyout meni</string>
   <string name="morphe_miniplayer_screen_title">Mini-plejer</string>
@@ -488,6 +501,7 @@ ID videozapisa koji gledate šalje se Return YouTube Dislike API-ju, a vaši lik
   <string name="morphe_download_force_4k_title">Prisili dostupnost 4K preuzimanja</string>
   <string name="morphe_glass_opacity_title">Neproziranost stakla</string>
   <string name="morphe_header_logo_title">The </string>
+  <string name="morphe_header_logo_ai_hint">Logotip u gornjem lijevom uglu početnog ekrana</string>
   <string name="morphe_hide_action_bar_title">Sakrij traku akcija</string>
   <string name="morphe_hide_cast_button_title">Sakrij dugme Cast</string>
   <string name="morphe_hide_comments_button_title">Sakrij dugme Komentari</string>

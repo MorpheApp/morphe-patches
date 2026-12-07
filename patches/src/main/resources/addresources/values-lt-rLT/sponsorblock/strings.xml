@@ -14,9 +14,14 @@
         <string name="summary_key">"First 'item' text
 Second \"item\" text"</string>
 
+    Optional <setting key>_ai_hint strings are only read by the AI settings search and are never
+    shown in the app. Use them to describe what a setting does, or the problem it fixes, in
+    everyday words that are not already in the title or summary.
+
 -->
 <resources>
   <string name="morphe_sb_enabled_title">Įjungti SponsorBlock</string>
+  <string name="morphe_sb_enabled_ai_hint">Automatiškai praleisti rėmėjų įstalas, įžagas, pabaigas ir kitus segmentus</string>
   <string name="morphe_sb_enabled_summary">SponsorBlock yra bendruomenės kuriama sistema, leidžianti praleisti erzinančias YouTube vaizdo įrašų dalis</string>
   <string name="morphe_sb_voting_button_title">Rodyti balsavimo mygtuką</string>
   <string name="morphe_sb_voting_button_summary">Prideda mygtuką balsuoti už arba prieš segmentus</string>
@@ -150,6 +155,7 @@ Jis jau egzistuoja"</string>
   <string name="morphe_sb_vote_failed_timeout">Nepavyko balsuoti už segmentą (API laikas baigėsi)</string>
   <string name="morphe_sb_vote_failed_unknown_error">Nepavyko balsuoti už segmentą (būsena: %1$s %2$s)</string>
   <string name="morphe_sb_vote_failed_forbidden">Nepavyko balsuoti už segmentą: %s</string>
+  <string name="morphe_sb_vote_title">Balsuoti už segmentus</string>
   <string name="morphe_sb_vote_category">Keisti kategoriją</string>
   <string name="morphe_sb_vote_no_segments">Nėra segmentų, už kuriuos balsuoti</string>
   <!-- A segment start and end time, such as "02:10 to 03:40". -->

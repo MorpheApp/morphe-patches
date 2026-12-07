@@ -69,8 +69,7 @@ private fun MutableMethod.addPermanentlyDisabledReturnClonedParameters(returnIns
 val permanentNsfwPatch = patch(
     name = "Permanently disable NSFW content",
     description = "Adds an option to permanently disable NSFW content and NSFW search results. " +
-            "This patch works with Reddit 2026.40.0 and newer.",
-    default = true
+            "This patch works with Reddit 2026.40.0 and newer."
 ) {
     compatibleWith(COMPATIBILITY_REDDIT)
 

@@ -14,9 +14,14 @@
         <string name="summary_key">"First 'item' text
 Second \"item\" text"</string>
 
+    Optional <setting key>_ai_hint strings are only read by the AI settings search and are never
+    shown in the app. Use them to describe what a setting does, or the problem it fixes, in
+    everyday words that are not already in the title or summary.
+
 -->
 <resources>
   <string name="morphe_sb_enabled_title">I-enable ang SponsorBlock</string>
+  <string name="morphe_sb_enabled_ai_hint">Awtomatikong laktawan ang mga sponsor, intro, outro at iba pang mga segment</string>
   <string name="morphe_sb_enabled_summary">Ang SponsorBlock ay isang sistemang batay sa kontribusyon ng mga gumagamit para laktawan ang mga nakakainis na bahagi ng mga video sa YouTube</string>
   <string name="morphe_sb_voting_button_title">Ipakita ang button na bumoto</string>
   <string name="morphe_sb_voting_button_summary">Nagdaragdag ng button para bumoto ng pabor o hindi pabor sa mga segment</string>
@@ -150,6 +155,7 @@ Na umiiral na"</string>
   <string name="morphe_sb_vote_failed_timeout">Hindi ma-boto para sa segment (Nag-time out ang API)</string>
   <string name="morphe_sb_vote_failed_unknown_error">Hindi ma-boto para sa segment (status: %1$s %2$s)</string>
   <string name="morphe_sb_vote_failed_forbidden">Hindi ma-boto para sa segment: %s</string>
+  <string name="morphe_sb_vote_title">Bumoto sa mga segment</string>
   <string name="morphe_sb_vote_category">Baguhin ang kategorya</string>
   <string name="morphe_sb_vote_no_segments">Walang segments na maaaring pagbotohan</string>
   <!-- A segment start and end time, such as "02:10 to 03:40". -->

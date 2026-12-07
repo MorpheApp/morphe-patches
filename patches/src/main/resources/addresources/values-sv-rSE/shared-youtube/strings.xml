@@ -17,10 +17,15 @@
         <string name="summary_key">"First 'item' text
 Second \"item\" text"</string>
 
+    Optional <setting key>_ai_hint strings are only read by the AI settings search and are never
+    shown in the app. Use them to describe what a setting does, or the problem it fixes, in
+    everyday words that are not already in the title or summary.
+
 -->
 <resources>
   <!-- layout.theme.splashAnimationPatch -->
   <string name="morphe_splash_screen_style_title">Startanimation</string>
+  <string name="morphe_splash_screen_style_ai_hint">Den animerade logotypen som visas när appen öppnas vid start</string>
   <string name="morphe_splash_screen_style_entry_1">Inaktiverad</string>
   <string name="morphe_splash_screen_style_entry_2">Färg</string>
   <string name="morphe_splash_screen_style_entry_3">Morphe-färg</string>
@@ -30,6 +35,7 @@ Second \"item\" text"</string>
   <string name="morphe_restart_first_run">Starta om för att slutföra konfigureringen</string>
   <!-- layout.branding.baseCustomBrandingPatch -->
   <string name="morphe_custom_branding_name_title">Appnamn</string>
+  <string name="morphe_custom_branding_name_ai_hint">Namnet som visas under appikonen i startmenyn</string>
   <!-- layout.theme.baseThemePatch -->
   <string name="morphe_theme_color_dark_title">Bakgrund för mörkt tema</string>
   <string name="morphe_theme_color_dark_entry_2">Rent svart</string>
@@ -95,6 +101,7 @@ Den här inställningen ändrar inte ikonen på någon av dessa platser:
 
 För att ändra ikonen överallt, applicera patchen igen och ändra patchalternativet 'App-ikon'."</string>
   <string name="morphe_custom_branding_notification_icon_title">Aviseringsikon</string>
+  <string name="morphe_custom_branding_notification_icon_ai_hint">Den lilla ikonen i statusfältet och aviseringarna</string>
   <string name="morphe_custom_branding_notification_icon_entry_1">Matcha appikonen</string>
   <string name="morphe_custom_branding_notification_icon_entry_3">Morphe – spela upp</string>
   <!-- misc.dns.checkWatchHistoryDomainNameResolutionPatch -->
@@ -106,6 +113,7 @@ För att ändra ikonen överallt, applicera patchen igen och ändra patchalterna
   <string name="morphe_spoof_video_streams_summary">"Åtgärdar uppspelningsproblem för de flesta användare genom att begära en kompatibel videostream
 
 Om du är en YouTube Premium-användare kan det hända att den här inställningen inte krävs"</string>
+  <string name="morphe_spoof_video_streams_ai_hint">Åtgärdar videor som inte spelas upp, fortsätter att ladda eller buffra, eller visar ett uppspelningsfel eller \"innehållet är inte tillgängligt\"</string>
   <string name="morphe_spoof_video_streams_no_clients_toast">Det gick inte att hämta några klientströmmar</string>
   <!-- 'Default client' must use the same translation as morphe_spoof_video_streams_client_type_title -->
   <string name="morphe_spoof_video_streams_client_failing_dialog_title">Standardklienten fungerar inte</string>
@@ -233,6 +241,7 @@ Tryck på fortsätt nedan för att logga in"</string>
   <string name="morphe_disable_notification_media_seekbar_title">Inaktivera sökfältet</string>
   <string name="morphe_disable_notification_media_seekbar_summary">Förhindrar att sökreglaget kan dras på låsskärmen och i aviseringspanelen</string>
   <string name="morphe_seek_notification_media_prev_next_title">Sök med föregående &amp; nästa-knappar</string>
+  <string name="morphe_seek_notification_media_prev_next_ai_hint">Gör så att knapparna för aviseringar och låsskärmen spolar framåt och bakåt istället för att byta spår</string>
   <string name="morphe_seek_notification_media_prev_next_summary">Ändrar kontrollerna för meddelandeanvisning, låsskärm och hörlurar så att de söker istället för att byta videor</string>
   <string name="morphe_seek_notification_media_rewind_length_title">Återinspelningslängd</string>
   <string name="morphe_seek_notification_media_rewind_length_summary">Antal sekunder för återinspelningsåtgärd med föregående-knapp</string>
@@ -255,6 +264,7 @@ Tryck på fortsätt nedan för att logga in"</string>
   <string name="morphe_force_original_audio_summary">Spelar alltid videons ursprungliga ljudspår istället för en dubbad version</string>
   <!-- misc.audio.silence.skipSilencePatch -->
   <string name="morphe_skip_silence_title">Hoppa över tystnad</string>
+  <string name="morphe_skip_silence_ai_hint">Hoppa över tysta partier utan ljud</string>
   <string name="morphe_skip_silence_summary">Hoppar automatiskt över tysta pauser i videoljudet</string>
   <string name="morphe_skip_silence_minimum_pause_title">Minsta pauslängd</string>
   <string name="morphe_skip_silence_minimum_pause_summary">Endast pauser som är minst så här långa förkortas. Börjar gälla när nästa video startar</string>
@@ -312,6 +322,7 @@ Be AI:n om kortare kod, eller klistra in koden i delar."</string>
   <string name="morphe_replace_links_with_shortener_summary">Tvingar videor att använda det förkortade webbadressformatet \"youtu.be\"</string>
   <!-- video.quality.rememberVideoQualityPatch -->
   <string name="morphe_remember_video_quality_last_selected_title">Kom ihåg videokvalitet</string>
+  <string name="morphe_remember_video_quality_last_selected_ai_hint">Behåll den upplösning du valt istället för att appen ändrar den</string>
   <string name="morphe_remember_video_quality_last_selected_summary">Tillämpar den kvalitet som du valt manuellt i alla framtida videor</string>
   <string name="morphe_remember_video_quality_last_selected_toast_title">Meddelanden om kvalitetsändringar</string>
   <string name="morphe_remember_video_quality_last_selected_toast_summary">Visar ett meddelande när en ny standardkvalitet sparas</string>
@@ -366,6 +377,7 @@ Aktivera 'Spoofa videoströmmar' för att åtgärda uppspelning"</string>
   <string name="morphe_external_potoken_provider_expired_dialog_turn_on">Aktivera</string>
   <!-- misc.spoof.appversion.spoofAppVersionPatch -->
   <string name="morphe_spoof_app_version_title">Förfalska appversionen</string>
+  <string name="morphe_spoof_app_version_ai_hint">Återställ ett äldre utseende och layout för appen</string>
   <string name="morphe_spoof_app_version_summary">Lurar servern att tro att du använder en äldre appversion för att återställa äldre funktioner i användargränssnittet</string>
   <string name="morphe_spoof_app_version_user_dialog_message">"Appversionen kommer att förfalskas till en äldre version.
 
@@ -476,6 +488,7 @@ ID för videon du tittar på skickas till Return YouTube Dislike API, och dina g
   <string name="morphe_change_start_page_entry_search">Sök</string>
   <string name="morphe_change_start_page_entry_subscriptions">Prenumerationer</string>
   <string name="morphe_change_start_page_title">Startsida</string>
+  <string name="morphe_change_start_page_ai_hint">Vilken flik eller sida appen öppnas på, till exempel Prenumerationer, Utforska eller Bibliotek</string>
   <string name="morphe_action_buttons_screen_title">Åtgärdsknappar</string>
   <string name="morphe_flyout_menu_screen_title">Flyout-meny</string>
   <string name="morphe_miniplayer_screen_title">Minispelare</string>
@@ -488,6 +501,7 @@ ID för videon du tittar på skickas till Return YouTube Dislike API, och dina g
   <string name="morphe_download_force_4k_title">Tvinga tillgänglighet för 4K-nedladdning</string>
   <string name="morphe_glass_opacity_title">Glasets opacitet</string>
   <string name="morphe_header_logo_title">Logotyp i sidhuvudet</string>
+  <string name="morphe_header_logo_ai_hint">Logotypen i det övre vänstra hörnet av startskärmen</string>
   <string name="morphe_hide_action_bar_title">Dölj åtgärdsfält</string>
   <string name="morphe_hide_cast_button_title">Dölj knappen Casta</string>
   <string name="morphe_hide_comments_button_title">Dölj knappen Kommentarer</string>

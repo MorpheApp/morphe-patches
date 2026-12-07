@@ -12,9 +12,7 @@ package app.morphe.extension.youtube.sponsorblock;
 
 import static app.morphe.extension.shared.StringRef.str;
 
-import android.app.AlertDialog;
 import android.content.Context;
-import android.content.DialogInterface;
 import android.graphics.Color;
 import android.graphics.Typeface;
 import android.text.Spannable;
@@ -25,7 +23,12 @@ import android.text.style.CharacterStyle;
 import android.text.style.ForegroundColorSpan;
 import android.text.style.RelativeSizeSpan;
 import android.text.style.StyleSpan;
+import android.widget.Button;
 import android.widget.EditText;
+import android.widget.LinearLayout;
+import android.widget.ListView;
+
+import androidx.annotation.Nullable;
 
 import java.lang.ref.WeakReference;
 import java.text.NumberFormat;
@@ -34,6 +37,7 @@ import java.util.ArrayList;
 import java.util.List;
 import java.util.Locale;
 import java.util.concurrent.TimeUnit;
+import java.util.function.IntConsumer;
 import java.util.regex.Matcher;
 import java.util.regex.Pattern;
 
@@ -46,6 +50,7 @@ import app.morphe.extension.shared.sponsorblock.objects.SponsorChapter;
 import app.morphe.extension.shared.sponsorblock.objects.SponsorSegment;
 import app.morphe.extension.shared.sponsorblock.objects.SponsorSegment.SegmentVote;
 import app.morphe.extension.shared.sponsorblock.requests.SBRequester;
+import app.morphe.extension.shared.settings.preference.CustomDialogListPreference;
 import app.morphe.extension.shared.sponsorblock.requests.SBRequester.SegmentSubmitAction;
 import app.morphe.extension.shared.ui.CustomDialog;
 import app.morphe.extension.youtube.patches.VideoInformation;
@@ -88,32 +93,6 @@ public class SponsorBlockUtils {
         });
     }
 
-    private static final DialogInterface.OnClickListener segmentTypeListener = new DialogInterface.OnClickListener() {
-        @Override
-        public void onClick(DialogInterface dialog, int which) {
-            try {
-                SegmentCategory category = SegmentCategory.categoriesWithoutUnsubmitted()[which];
-                final boolean enableButton;
-                if (category.behaviour == CategoryBehaviour.IGNORE) {
-                    Utils.showSnackbarLong(str("morphe_sb_new_segment_disabled_category"));
-                    enableButton = false;
-                } else {
-                    newUserCreatedSegmentCategory = category;
-                    enableButton = true;
-                }
-
-                ((AlertDialog) dialog)
-                        .getButton(DialogInterface.BUTTON_POSITIVE)
-                        .setEnabled(enableButton);
-            } catch (Exception ex) {
-                Logger.printException(() -> "segmentTypeListener failure", ex);
-            }
-        }
-    };
-    private static final DialogInterface.OnClickListener segmentCategorySelectedDialogListener = (dialog, which) -> {
-        dialog.dismiss();
-        submitNewSegment();
-    };
     private static final EditByHandSaveDialogListener editByHandSaveDialogListener = new EditByHandSaveDialogListener();
     private static void showEditByHandInputDialog(boolean isStart, Context context) {
         final EditText textView = new EditText(context);
@@ -162,8 +141,8 @@ public class SponsorBlockUtils {
                     : SegmentVote.values();
             CharSequence[] items = getVoteOptionTitles(voteOptions, segment.isLocked);
 
-            new AlertDialog.Builder(context).setItems(items, (dialog1, which1) -> {
-                SegmentVote voteOption = voteOptions[which1];
+            showActions(context, segment.category.getTitleWithColorDot(), items, which -> {
+                SegmentVote voteOption = voteOptions[which];
                 switch (voteOption) {
                     case UPVOTE:
                     case DOWNVOTE:
@@ -173,7 +152,7 @@ public class SponsorBlockUtils {
                         onNewCategorySelect(segment, context);
                         break;
                 }
-            }).show();
+            });
         } catch (Exception ex) {
             Logger.printException(() -> "onSegmentVoteClicked failure", ex);
         }
@@ -185,19 +164,73 @@ public class SponsorBlockUtils {
             SegmentVote[] voteOptions = SegmentVote.voteTypesWithoutCategoryChange;
             CharSequence[] items = getVoteOptionTitles(voteOptions, chapter.isLocked);
 
-            new AlertDialog.Builder(context).setItems(items, (dialog, which) -> {
+            showActions(context, str("morphe_sb_vote_chapter_title", chapter.title), items, which -> {
                 SegmentVote voteOption = voteOptions[which];
                 SBRequester.voteForChapterOnBackgroundThread(chapter, voteOption,
                         voteOption == SegmentVote.DOWNVOTE
                                 ? () -> SegmentPlaybackController.removeChapter(chapter)
                                 : null);
-            }).show();
+            });
         } catch (Exception ex) {
             Logger.printException(() -> "onChapterVoteClicked failure", ex);
         }
     }
 
     private SponsorBlockUtils() {
+    }
+
+    private static void showActions(Context context, CharSequence title, CharSequence[] items,
+                                    IntConsumer onSelected) {
+        CustomDialogListPreference.createActionListDialog(context, title, items, onSelected).show();
+    }
+
+    /**
+     * Picks the category of a new segment. Saving stays off until a category is picked that
+     * is turned on in the settings, as one that is off cannot be submitted.
+     */
+    private static void showNewSegmentCategoryDialog(Context context) {
+        final SegmentCategory[] categories = SegmentCategory.categoriesWithoutUnsubmitted();
+        CharSequence[] titles = getTitlesWithColorDot(categories);
+        CharSequence[] values = new CharSequence[categories.length];
+        for (int i = 0; i < categories.length; i++) {
+            values[i] = categories[i].keyValue;
+        }
+        newUserCreatedSegmentCategory = null;
+
+        var adapter = new CustomDialogListPreference.ListPreferenceArrayAdapter(context, titles, values, null);
+        ListView list = new ListView(context);
+        list.setDividerHeight(0);
+        list.setAdapter(adapter);
+
+        CustomDialog dialog = new CustomDialog.Builder(context)
+                .setTitle(str("morphe_sb_new_segment_choose_category"))
+                .setOkButton(SponsorBlockUtils::submitNewSegment)
+                .setCancelButton()
+                .build();
+        dialog.addContent(list, new LinearLayout.LayoutParams(LinearLayout.LayoutParams.MATCH_PARENT, 0, 1));
+        Button ok = dialog.getOkButton();
+        setEnabled(ok, false);
+
+        list.setOnItemClickListener((parent, view, position, id) -> {
+            SegmentCategory category = categories[position];
+            final boolean usable = category.behaviour != CategoryBehaviour.IGNORE;
+            if (usable) {
+                newUserCreatedSegmentCategory = category;
+            } else {
+                Utils.showSnackbarLong(str("morphe_sb_new_segment_disabled_category"));
+            }
+            adapter.setSelectedValue(usable ? category.keyValue : null);
+            adapter.notifyDataSetChanged();
+            setEnabled(ok, usable);
+        });
+        dialog.show();
+    }
+
+    private static void setEnabled(@Nullable Button button, boolean enabled) {
+        if (button == null) return;
+        button.setEnabled(enabled);
+        // The button keeps its look when disabled, so it is faded to show it.
+        button.setAlpha(enabled ? 1f : 0.5f);
     }
 
     static void setNewSponsorSegmentPreviewed() {
@@ -342,17 +375,7 @@ public class SponsorBlockUtils {
                             getTimeSavedString(segmentLength)))
                     .setOkButton(str("morphe_submit"), () -> {
                         SponsorBlockViewController.hideNewSegmentLayout();
-                        CharSequence[] titles = getTitlesWithColorDot(
-                                SegmentCategory.categoriesWithoutUnsubmitted());
-                        newUserCreatedSegmentCategory = null;
-                        new AlertDialog.Builder(SponsorBlockViewController.getOverLaysViewGroupContext())
-                                .setTitle(str("morphe_sb_new_segment_choose_category"))
-                                .setSingleChoiceItems(titles, -1, segmentTypeListener)
-                                .setNegativeButton(android.R.string.cancel, null)
-                                .setPositiveButton(android.R.string.ok, segmentCategorySelectedDialogListener)
-                                .show()
-                                .getButton(DialogInterface.BUTTON_POSITIVE)
-                                .setEnabled(false);
+                        showNewSegmentCategoryDialog(SponsorBlockViewController.getOverLaysViewGroupContext());
                     })
                     .setCancelButton()
                     .show();
@@ -402,9 +425,8 @@ public class SponsorBlockUtils {
                 return;
             }
 
-            CharSequence[] titles = titleList.toArray(new CharSequence[0]);
-            new AlertDialog.Builder(context).setItems(titles, (dialog, which) ->
-                    voteActions.get(which).run()).show();
+            showActions(context, str("morphe_sb_vote_title"), titleList.toArray(new CharSequence[0]),
+                    which -> voteActions.get(which).run());
         } catch (Exception ex) {
             Logger.printException(() -> "onVotingClicked failure", ex);
         }
@@ -446,10 +468,8 @@ public class SponsorBlockUtils {
             Utils.verifyOnMainThread();
             final SegmentCategory[] values = SegmentCategory.categoriesWithoutHighlights();
 
-            new AlertDialog.Builder(context)
-                    .setTitle(str("morphe_sb_new_segment_choose_category"))
-                    .setItems(getTitlesWithColorDot(values), (dialog, which) -> SBRequester.voteToChangeCategoryOnBackgroundThread(segment, values[which]))
-                    .show();
+            showActions(context, str("morphe_sb_new_segment_choose_category"), getTitlesWithColorDot(values),
+                    which -> SBRequester.voteToChangeCategoryOnBackgroundThread(segment, values[which]));
         } catch (Exception ex) {
             Logger.printException(() -> "onNewCategorySelect failure", ex);
         }

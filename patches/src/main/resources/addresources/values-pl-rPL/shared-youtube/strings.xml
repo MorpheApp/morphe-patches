@@ -17,10 +17,15 @@
         <string name="summary_key">"First 'item' text
 Second \"item\" text"</string>
 
+    Optional <setting key>_ai_hint strings are only read by the AI settings search and are never
+    shown in the app. Use them to describe what a setting does, or the problem it fixes, in
+    everyday words that are not already in the title or summary.
+
 -->
 <resources>
   <!-- layout.theme.splashAnimationPatch -->
   <string name="morphe_splash_screen_style_title">Animacja startowa</string>
+  <string name="morphe_splash_screen_style_ai_hint">Animowane logo wyświetlane podczas uruchamiania aplikacji</string>
   <string name="morphe_splash_screen_style_entry_1">Wyłączona</string>
   <string name="morphe_splash_screen_style_entry_2">Kolorowa</string>
   <string name="morphe_splash_screen_style_entry_3">Kolorowa Morphe</string>
@@ -30,6 +35,7 @@ Second \"item\" text"</string>
   <string name="morphe_restart_first_run">Uruchom ponownie, aby dokończyć konfigurację</string>
   <!-- layout.branding.baseCustomBrandingPatch -->
   <string name="morphe_custom_branding_name_title">Nazwa aplikacji</string>
+  <string name="morphe_custom_branding_name_ai_hint">Nazwa wyświetlana pod ikoną aplikacji na ekranie głównym</string>
   <!-- layout.theme.baseThemePatch -->
   <string name="morphe_theme_color_dark_title">Tło ciemnego motywu</string>
   <string name="morphe_theme_color_dark_entry_2">Głęboka czerń</string>
@@ -95,6 +101,7 @@ To ustawienie nie zmieni ikony w następujących miejscach:
 
 Aby zmienić ikonę wszędzie, zmodyfikuj ponownie i zmień opcję modyfikacji \"Ikona aplikacji\""</string>
   <string name="morphe_custom_branding_notification_icon_title">Ikona powiadomienia</string>
+  <string name="morphe_custom_branding_notification_icon_ai_hint">Mała ikona na pasku stanu i w powiadomieniach</string>
   <string name="morphe_custom_branding_notification_icon_entry_1">Zgodna z ikoną aplikacji</string>
   <string name="morphe_custom_branding_notification_icon_entry_3">Morphe Play</string>
   <!-- misc.dns.checkWatchHistoryDomainNameResolutionPatch -->
@@ -106,6 +113,7 @@ Aby zmienić ikonę wszędzie, zmodyfikuj ponownie i zmień opcję modyfikacji \
   <string name="morphe_spoof_video_streams_summary">"Naprawia problemy z odtwarzaniem u większości użytkowników, wymuszając zgodny strumień filmów
 
 Jeśli masz YouTube Premium, to ustawienie może nie być wymagane"</string>
+  <string name="morphe_spoof_video_streams_ai_hint">Naprawia filmy, które nie chcą się odtwarzać, ciągle się ładują lub buforują albo wyświetlają błąd odtwarzania lub komunikat \"Treść jest niedostępna\"</string>
   <string name="morphe_spoof_video_streams_no_clients_toast">Nie można przechwycić żadnego ze strumieni klienta</string>
   <!-- 'Default client' must use the same translation as morphe_spoof_video_streams_client_type_title -->
   <string name="morphe_spoof_video_streams_client_failing_dialog_title">Domyślny klient nie działa</string>
@@ -233,6 +241,7 @@ Aby się zalogować, naciśnij \"Kontynuuj\" poniżej"</string>
   <string name="morphe_disable_notification_media_seekbar_title">Wyłącz pasek postępu</string>
   <string name="morphe_disable_notification_media_seekbar_summary">Zapobiega przeciąganiu paska postępu na ekranie blokady i w panelu powiadomień</string>
   <string name="morphe_seek_notification_media_prev_next_title">Przewijaj przyciskami Poprzedni i Następny</string>
+  <string name="morphe_seek_notification_media_prev_next_ai_hint">Spraw, aby przyciski w powiadomieniach i na ekranie blokady przewijały do przodu i do tyłu, zamiast zmieniać utwory</string>
   <string name="morphe_seek_notification_media_prev_next_summary">Zmienia działanie przycisków w powiadomieniu multimedialnym, na ekranie blokady oraz na słuchawkach na przewijanie zamiast przełączania filmów</string>
   <string name="morphe_seek_notification_media_rewind_length_title">Czas przewijania do tyłu</string>
   <string name="morphe_seek_notification_media_rewind_length_summary">Liczba sekund przewijania do tyłu przyciskiem Poprzedni</string>
@@ -255,6 +264,7 @@ Aby się zalogować, naciśnij \"Kontynuuj\" poniżej"</string>
   <string name="morphe_force_original_audio_summary">Zawsze odtwarza oryginalną ścieżkę dźwiękową filmu zamiast wersji z dubbingiem</string>
   <!-- misc.audio.silence.skipSilencePatch -->
   <string name="morphe_skip_silence_title">Pomijaj ciszę</string>
+  <string name="morphe_skip_silence_ai_hint">Pomijaj ciche fragmenty bez dźwięku</string>
   <string name="morphe_skip_silence_summary">Automatycznie pomija ciche fragmenty w dźwięku filmu</string>
   <string name="morphe_skip_silence_minimum_pause_title">Minimalna długość pauzy</string>
   <string name="morphe_skip_silence_minimum_pause_summary">Skracane są tylko pauzy trwające co najmniej tak długo. Zmiana wejdzie w życie po uruchomieniu kolejnego filmu</string>
@@ -312,6 +322,7 @@ Poproś AI o krótszy kod lub wklej go w częściach."</string>
   <string name="morphe_replace_links_with_shortener_summary">Wymusza używanie skróconych linków \"youtu.be\" dla filmów</string>
   <!-- video.quality.rememberVideoQualityPatch -->
   <string name="morphe_remember_video_quality_last_selected_title">Zapamiętaj jakość filmu</string>
+  <string name="morphe_remember_video_quality_last_selected_ai_hint">Zachowuj wybraną rozdzielczość, zamiast pozwalać aplikacji na jej zmianę</string>
   <string name="morphe_remember_video_quality_last_selected_summary">Stosuje ręcznie wybraną jakość do wszystkich kolejnych filmów</string>
   <string name="morphe_remember_video_quality_last_selected_toast_title">Powiadomienia o zmianie jakości</string>
   <string name="morphe_remember_video_quality_last_selected_toast_summary">Wyświetla powiadomienie po zapisaniu nowej domyślnej jakości</string>
@@ -366,6 +377,7 @@ Włącz \"Fałszowanie strumieni filmów\", aby naprawić odtwarzanie"</string>
   <string name="morphe_external_potoken_provider_expired_dialog_turn_on">Włącz</string>
   <!-- misc.spoof.appversion.spoofAppVersionPatch -->
   <string name="morphe_spoof_app_version_title">Fałszuj wersję aplikacji</string>
+  <string name="morphe_spoof_app_version_ai_hint">Przywróć starszy wygląd i układ aplikacji</string>
   <string name="morphe_spoof_app_version_summary">Oszukuje serwer, że używasz starszej wersji aplikacji, aby przywrócić klasyczne elementy interfejsu</string>
   <string name="morphe_spoof_app_version_user_dialog_message">"Aplikacja będzie przedstawiać się serwerom jako starsza wersja.
 
@@ -476,6 +488,7 @@ Identyfikator oglądanego filmu jest wysyłany do API Return YouTube Dislike, a 
   <string name="morphe_change_start_page_entry_search">Wyszukiwanie</string>
   <string name="morphe_change_start_page_entry_subscriptions">Subskrypcje</string>
   <string name="morphe_change_start_page_title">Strona startowa</string>
+  <string name="morphe_change_start_page_ai_hint">Na której zakładce lub stronie otwiera się aplikacja, np. Subskrypcje, Odkrywaj lub Biblioteka</string>
   <string name="morphe_action_buttons_screen_title">Przyciski akcji</string>
   <string name="morphe_flyout_menu_screen_title">Menu wysuwane</string>
   <string name="morphe_miniplayer_screen_title">Miniodtwarzacz</string>
@@ -488,6 +501,7 @@ Identyfikator oglądanego filmu jest wysyłany do API Return YouTube Dislike, a 
   <string name="morphe_download_force_4k_title">Wymuś dostępność pobierania w 4K</string>
   <string name="morphe_glass_opacity_title">Krycie szkła</string>
   <string name="morphe_header_logo_title">Logo w nagłówku</string>
+  <string name="morphe_header_logo_ai_hint">Logo w lewym górnym rogu strony głównej</string>
   <string name="morphe_hide_action_bar_title">Ukryj pasek akcji</string>
   <string name="morphe_hide_cast_button_title">Ukryj przycisk Przesyłaj</string>
   <string name="morphe_hide_comments_button_title">Ukryj przycisk Komentarze</string>

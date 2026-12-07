@@ -14,9 +14,14 @@
         <string name="summary_key">"First 'item' text
 Second \"item\" text"</string>
 
+    Optional <setting key>_ai_hint strings are only read by the AI settings search and are never
+    shown in the app. Use them to describe what a setting does, or the problem it fixes, in
+    everyday words that are not already in the title or summary.
+
 -->
 <resources>
   <string name="morphe_sb_enabled_title">فعال‌کردن SponsorBlock</string>
+  <string name="morphe_sb_enabled_ai_hint">رد خودکار حامیان مالی، مقدمه‌ها، موخره‌ها و سایر بخش‌ها</string>
   <string name="morphe_sb_enabled_summary">SponsorBlock سامانه‌ای جمع‌سپاری‌شده برای ردکردن بخش‌های آزاردهندهٔ ویدئوهای YouTube است</string>
   <string name="morphe_sb_voting_button_title">نمایش دکمهٔ رأی‌دهی</string>
   <string name="morphe_sb_voting_button_summary">دکمه‌ای برای رأی مثبت یا منفی به بخش‌ها اضافه می‌کند</string>
@@ -150,6 +155,7 @@ Second \"item\" text"</string>
   <string name="morphe_sb_vote_failed_timeout">رأی‌دادن به بخش ناموفق بود (مهلت API تمام شد)</string>
   <string name="morphe_sb_vote_failed_unknown_error">رأی‌دادن به بخش ناموفق بود (وضعیت: %1$s %2$s)</string>
   <string name="morphe_sb_vote_failed_forbidden">رأی‌دادن به بخش ناموفق بود: %s</string>
+  <string name="morphe_sb_vote_title">رأی‌گیری درباره بخش‌ها</string>
   <string name="morphe_sb_vote_category">تغییر دسته</string>
   <string name="morphe_sb_vote_no_segments">بخشی برای رأی‌دادن وجود ندارد</string>
   <!-- A segment start and end time, such as "02:10 to 03:40". -->

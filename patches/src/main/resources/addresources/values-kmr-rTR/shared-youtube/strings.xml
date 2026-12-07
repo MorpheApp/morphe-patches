@@ -17,10 +17,15 @@
         <string name="summary_key">"First 'item' text
 Second \"item\" text"</string>
 
+    Optional <setting key>_ai_hint strings are only read by the AI settings search and are never
+    shown in the app. Use them to describe what a setting does, or the problem it fixes, in
+    everyday words that are not already in the title or summary.
+
 -->
 <resources>
   <!-- layout.theme.splashAnimationPatch -->
   <string name="morphe_splash_screen_style_title">Anîmasyona destpêkê</string>
+  <string name="morphe_splash_screen_style_ai_hint">Logoya anemîz ku di dema vekirina appê de tê nîşandan</string>
   <string name="morphe_splash_screen_style_entry_1">Neçalak</string>
   <string name="morphe_splash_screen_style_entry_2">Reng</string>
   <string name="morphe_splash_screen_style_entry_3">Rengê Morphe</string>
@@ -30,6 +35,7 @@ Second \"item\" text"</string>
   <string name="morphe_restart_first_run">Dest pê bike ku sazkirinê temam bike</string>
   <!-- layout.branding.baseCustomBrandingPatch -->
   <string name="morphe_custom_branding_name_title">Navê sepanê</string>
+  <string name="morphe_custom_branding_name_ai_hint">Navê ku li bin îkona appê li ser launcherê tê nîşandan</string>
   <!-- layout.theme.baseThemePatch -->
   <string name="morphe_theme_color_dark_title">Paşxaneya temaya tarî</string>
   <string name="morphe_theme_color_dark_entry_2">Reş saf</string>
@@ -95,6 +101,7 @@ Ev mîheng îkonê li van cihan naguherîne:
 
 Ji bo guhertina îkonê li her derê, dîsa patch bikin û vebijarka patch-a 'App icon' biguherînin"</string>
   <string name="morphe_custom_branding_notification_icon_title">Aîkona notifikasyonê</string>
+  <string name="morphe_custom_branding_notification_icon_ai_hint">Îkona piçûk di şirîtê statusê û agahdariyên de</string>
   <string name="morphe_custom_branding_notification_icon_entry_1">Wekî îkona serlêdanê</string>
   <string name="morphe_custom_branding_notification_icon_entry_3">Morphe play</string>
   <!-- misc.dns.checkWatchHistoryDomainNameResolutionPatch -->
@@ -106,6 +113,7 @@ Ji bo guhertina îkonê li her derê, dîsa patch bikin û vebijarka patch-a 'Ap
   <string name="morphe_spoof_video_streams_summary">"Pirsgirêkên lîstinê ji bo piraniya bikarhêneran bi daxwazkirina streamek vîdyoyê ya lihevhatî çareser dike
 
 Heke hûn bikarhênerê YouTube Premium bin, dibe ku ev mîheng ne hewce be"</string>
+  <string name="morphe_spoof_video_streams_ai_hint">Vîdyoyên ku nayên lîstkirin, berdewam dikin barkirin an buffering, yan jî şaşiyên lîstkirinê an \'naverok bernivîst nîn e\' nîşan didin çareser dike</string>
   <string name="morphe_spoof_video_streams_no_clients_toast">Ji klyenta streamên vîdyoyê tu stream nehat wergirtin</string>
   <!-- 'Default client' must use the same translation as morphe_spoof_video_streams_client_type_title -->
   <string name="morphe_spoof_video_streams_client_failing_dialog_title">Klîyentê default naçale</string>
@@ -233,6 +241,7 @@ Ji bo têketinê, li jêr li ser berdewam bikin"</string>
   <string name="morphe_disable_notification_media_seekbar_title">Seekbar bêkar bike</string>
   <string name="morphe_disable_notification_media_seekbar_summary">Rê li kişandina seekbarê li ser şaşana qiflişandî û panela agahdariyê digire</string>
   <string name="morphe_seek_notification_media_prev_next_title">Bi butonên Berê &amp; Paşê bigere</string>
+  <string name="morphe_seek_notification_media_prev_next_ai_hint">Bişîke ku butonên agahdariyê û şaşhiya şaşkirinê li şûma guhertina trackan, ber bi pêş û paş ve biparin</string>
   <string name="morphe_seek_notification_media_prev_next_summary">Kontrolên agahdarîya medyayê, ekrana qiflkirî, û headphonean diguherîne da ku li şûna guhertina vîdyoyan, lê bigerin</string>
   <string name="morphe_seek_notification_media_rewind_length_title">Dirêjiya paşvegerê</string>
   <string name="morphe_seek_notification_media_rewind_length_summary">Saniyan ku bi butona Berê ve bêne paşvegerandin</string>
@@ -255,6 +264,7 @@ Ji bo têketinê, li jêr li ser berdewam bikin"</string>
   <string name="morphe_force_original_audio_summary">Her dem şopa dengê orjînal ya vîdyoyê dilîze, ne guhertoya dublajkirî</string>
   <!-- misc.audio.silence.skipSilencePatch -->
   <string name="morphe_skip_silence_title">Bêdengiyê derbas bike</string>
+  <string name="morphe_skip_silence_ai_hint">Beşên bêdeng ên bê deng biparin</string>
   <string name="morphe_skip_silence_summary">Bi şêweyekî otomatîk bêdengiyên nav daxistinên dengê vîdyoyê derbas dike</string>
   <string name="morphe_skip_silence_minimum_pause_title">Dirêjahiya herî kêm a bêdengiyê</string>
   <string name="morphe_skip_silence_minimum_pause_summary">Tenê bêdengiyên ku herî kêm bi vî dirêjiyê ne tên kurtkirin. Dema vîdyoya din dest pê bike dê dest bi kar bike</string>
@@ -312,6 +322,7 @@ Ji AI'yê kodeke kurttir bixwaze, an kod bi parçan paste bike."</string>
   <string name="morphe_replace_links_with_shortener_summary">Vîdyoyan neçar dike ku forma URL-ya kurt a \'youtu.be\' bikar bînin</string>
   <!-- video.quality.rememberVideoQualityPatch -->
   <string name="morphe_remember_video_quality_last_selected_title">Kêşiya vîdyoyê bi bîr bîne</string>
+  <string name="morphe_remember_video_quality_last_selected_ai_hint">Çareseriya ku we hilbijartî biparêze li şûma ku app wê biguherîne</string>
   <string name="morphe_remember_video_quality_last_selected_summary">Hêlbijartina kêşiya we ya destan li hemû vîdyoyên pêşerojêyî biComposable dike</string>
   <string name="morphe_remember_video_quality_last_selected_toast_title">Agahdariyên guherîna kêşiyê</string>
   <string name="morphe_remember_video_quality_last_selected_toast_summary">Dema kalîteya pêşdebir a nû tê tomarkirin agahdarî nîşan dide</string>
@@ -366,6 +377,7 @@ Ji bo rastkirina lîstkirinê 'Spoof video streams' veke"</string>
   <string name="morphe_external_potoken_provider_expired_dialog_turn_on">Veke</string>
   <!-- misc.spoof.appversion.spoofAppVersionPatch -->
   <string name="morphe_spoof_app_version_title">Sextekirina guhertoya serlêdanê</string>
+  <string name="morphe_spoof_app_version_ai_hint">Sînemayek û layoutekî kevin ê appê bîneve</string>
   <string name="morphe_spoof_app_version_summary">Serverê dixapîne ku hûn guhertoyek kevntir a serlêdanê bikar tînin da ku taybetmendiyên kevn vegerînin</string>
   <string name="morphe_spoof_app_version_user_dialog_message">"Versiyona appê dê wekî versiyoneke kevin bê nîşanandin.
 
@@ -476,6 +488,7 @@ ID'ya vîdyoya ku hûn temaşe dikin ji bo Return YouTube Dislike API tê şandi
   <string name="morphe_change_start_page_entry_search">Lêgerîn</string>
   <string name="morphe_change_start_page_entry_subscriptions">Aboneman</string>
   <string name="morphe_change_start_page_title">Rûpela destpêkê</string>
+  <string name="morphe_change_start_page_ai_hint">Kîjan tab an rûpel a ku app lê vedibe, wekî Aboneman, Kolberîn yan Pirtûkxane</string>
   <string name="morphe_action_buttons_screen_title">Bişkojên çalakiyê</string>
   <string name="morphe_flyout_menu_screen_title">Menuya flyout</string>
   <string name="morphe_miniplayer_screen_title">Minilîstik</string>
@@ -488,6 +501,7 @@ ID'ya vîdyoya ku hûn temaşe dikin ji bo Return YouTube Dislike API tê şandi
   <string name="morphe_download_force_4k_title">Berhevkirina berdestbûna daxistina 4K</string>
   <string name="morphe_glass_opacity_title">Şeffafiya şûşê</string>
   <string name="morphe_header_logo_title">Logoya jorîn</string>
+  <string name="morphe_header_logo_ai_hint">Logo ya li kuna kurteya jorîn a rûpela sereke</string>
   <string name="morphe_hide_action_bar_title">Barê çalakiyan veşêre</string>
   <string name="morphe_hide_cast_button_title">Bişkoja Cast veşêre</string>
   <string name="morphe_hide_comments_button_title">Bişkoja Comments veşêre</string>

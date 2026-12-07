@@ -20,8 +20,6 @@ import java.lang.ref.WeakReference;
 import java.util.ArrayList;
 import java.util.Iterator;
 import java.util.List;
-import java.util.Map;
-import java.util.WeakHashMap;
 
 import app.morphe.extension.shared.Logger;
 import app.morphe.extension.shared.StringTrieSearch;
@@ -158,6 +156,18 @@ public final class LithoFilterPatch {
     }
 
     /**
+     * Interface added to the item of an element in a list, such as the feed.
+     */
+    public interface FilteredListItemInterface {
+        /**
+         * @return If the whole element of the item is filtered.
+         */
+        boolean patch_isFiltered();
+
+        void patch_setFiltered(boolean filtered);
+    }
+
+    /**
      * Interface added to the sections of the lists, such as the feed or the related videos.
      */
     public interface ListSectionInterface {
@@ -201,6 +211,12 @@ public final class LithoFilterPatch {
     private static final byte[] EMPTY_BYTE_ARRAY = new byte[0];
 
     /**
+     * List item without the spacing of the list. The lists look up the spacing of an item by the item,
+     * and find no spacing for this item.
+     */
+    private static final Object LIST_ITEM_WITHOUT_SPACING = new Object();
+
+    /**
      * Observable lists that hold the items of the lists, such as the feed.
      * The lists use the equality of their content, so they are kept by reference instead of in a set.
      */
@@ -210,18 +226,6 @@ public final class LithoFilterPatch {
      * Sections of the lists, such as the feed or the related videos, that hold the items.
      */
     private static final List<WeakReference<ListSectionInterface>> listSections = new ArrayList<>();
-
-    /**
-     * Positions of the items removed from the lists, by the observer that keeps the scroll position of the list.
-     * Each entry is the position and the count of the removed items, in the order they were removed.
-     * Only used on the main thread.
-     */
-    private static final Map<Object, List<int[]>> removedListItemPositions = new WeakHashMap<>();
-
-    /**
-     * If the item of a filtered element is being removed from its list. Only used on the main thread.
-     */
-    private static boolean isRemovingListItem;
 
     /**
      * Path of the position of an item in its grid in the element of the item, such as a Short of the grid of Shorts
@@ -313,11 +317,16 @@ public final class LithoFilterPatch {
             if (identifierSearchTree.matches(identifier, parameter)
                     || pathSearchTree.matches(pathBuilder, parameter)) {
                 // The root component of the element, such as 'identifier|CellType|',
-                // means that the whole element is hidden.
+                // means that the whole element is hidden. The root of some elements,
+                // such as the in-feed surveys, is a template without a component type: 'identifier|'.
                 final int identifierLength = identifier.length();
-                if (pathBuilder.length() > identifierLength + 1
+                final int pathLength = pathBuilder.length();
+                final int nextSeparatorIndex = pathBuilder.indexOf("|", identifierLength + 1);
+                if (pathLength > identifierLength
                         && pathBuilder.charAt(identifierLength) == '|'
-                        && pathBuilder.indexOf("|", identifierLength + 1) == pathBuilder.length() - 1
+                        && (nextSeparatorIndex < 0
+                            ? pathLength == identifierLength + 1
+                            : nextSeparatorIndex == pathLength - 1)
                         && Utils.startsWith(pathBuilder, identifier)) {
                     removeFilteredElementListItem(contextInterface);
                 }
@@ -391,6 +400,7 @@ public final class LithoFilterPatch {
                 if (decorator instanceof ListItemDecoratorInterface listItemDecorator) {
                     Object item = listItemDecorator.patch_getListItem();
                     if (item != null) {
+                        setListItemFiltered(item);
                         removeListItem(item);
                     }
                 }
@@ -411,11 +421,38 @@ public final class LithoFilterPatch {
     public static void removeHiddenElementListItem(Object item, @Nullable byte[] element) {
         try {
             if (element != null && element.length == 0) {
+                setListItemFiltered(item);
                 removeListItem(item);
             }
         } catch (Exception ex) {
             Logger.printException(() -> "removeHiddenElementListItem failure", ex);
         }
+    }
+
+    /**
+     * Marks the item of a filtered element, which has no spacing in its list if it is not removed from the list.
+     */
+    private static void setListItemFiltered(Object item) {
+        if (item instanceof FilteredListItemInterface listItem) {
+            listItem.patch_setFiltered(true);
+        }
+    }
+
+    /**
+     * Injection point.
+     * Called when a list, such as the feed, looks up the spacing of an item.
+     * <p>
+     * The item of a filtered element is not always found in its list when it is removed, and then stays in the list
+     * with an empty element. The lists that add a spacing to every item, such as the feed, show a gap twice as tall
+     * as the spacing between two items in its place. So the item has no spacing.
+     *
+     * @return The item, or an item without spacing if the whole element of the item is filtered.
+     */
+    public static Object getListItemSpacingItem(@Nullable Object item) {
+        if (item instanceof FilteredListItemInterface listItem && listItem.patch_isFiltered()) {
+            return LIST_ITEM_WITHOUT_SPACING;
+        }
+        return item;
     }
 
     /**
@@ -443,16 +480,11 @@ public final class LithoFilterPatch {
             }
 
             // Removing the item notifies the list observers, so it is done outside the lock.
-            isRemovingListItem = true;
-            try {
-                for (ListSectionInterface section : sections) {
-                    if (section.patch_removeListItem(item)) {
-                        Logger.printDebug(() -> "Removed list item of hidden element: " + item);
-                        return;
-                    }
+            for (ListSectionInterface section : sections) {
+                if (section.patch_removeListItem(item)) {
+                    Logger.printDebug(() -> "Removed list item of hidden element: " + item);
+                    return;
                 }
-            } finally {
-                isRemovingListItem = false;
             }
 
             List<?> itemList = null;
@@ -476,80 +508,12 @@ public final class LithoFilterPatch {
 
             // Removing the item notifies the list observers, so it is done outside the lock.
             if (itemList != null) {
-                isRemovingListItem = true;
-                try {
-                    itemList.remove(itemIndex);
-                } finally {
-                    isRemovingListItem = false;
-                }
+                itemList.remove(itemIndex);
                 Logger.printDebug(() -> "Removed list item of hidden element: " + item);
+            } else {
+                Logger.printDebug(() -> "List item of hidden element not found: " + item);
             }
         });
-    }
-
-    /**
-     * Injection point.
-     * Called on the main thread when items are removed from a list, such as the feed or the search results,
-     * with the observer that keeps the first position of the list that changed since the list was loaded.
-     */
-    public static void onListItemsRemoved(Object observer, int position, int count) {
-        try {
-            if (!isRemovingListItem) {
-                return;
-            }
-
-            List<int[]> positions = removedListItemPositions.get(observer);
-            if (positions == null) {
-                positions = new ArrayList<>();
-                removedListItemPositions.put(observer, positions);
-            }
-            positions.add(new int[]{position, count});
-        } catch (Exception ex) {
-            Logger.printException(() -> "onListItemsRemoved failure", ex);
-        }
-    }
-
-    /**
-     * Injection point.
-     * Called on the main thread when all the items of a list are loaded again, such as when the feed is refreshed.
-     */
-    public static void onListReloaded(Object observer) {
-        try {
-            removedListItemPositions.remove(observer);
-        } catch (Exception ex) {
-            Logger.printException(() -> "onListReloaded failure", ex);
-        }
-    }
-
-    /**
-     * Injection point.
-     * Called on the main thread when a list is left, such as when a video is opened from the search results.
-     * <p>
-     * The list restores its scroll position when it is loaded again, but it is loaded again
-     * with the items of the filtered elements, which are removed only when their elements are hidden again.
-     * The position is moved by the items removed before it, so the list shows the same item again.
-     *
-     * @return The position in the list with the removed items.
-     */
-    public static int getScrollPosition(Object observer, int position) {
-        try {
-            List<int[]> positions = removedListItemPositions.get(observer);
-            if (positions == null || position < 0) {
-                return position;
-            }
-
-            // The items removed later have the positions of the list without the items removed earlier.
-            for (int i = positions.size() - 1; i >= 0; i--) {
-                int[] removed = positions.get(i);
-                if (position >= removed[0]) {
-                    position += removed[1];
-                }
-            }
-        } catch (Exception ex) {
-            Logger.printException(() -> "getScrollPosition failure", ex);
-        }
-
-        return position;
     }
 
     /**

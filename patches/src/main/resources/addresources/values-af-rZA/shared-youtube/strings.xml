@@ -17,10 +17,15 @@
         <string name="summary_key">"First 'item' text
 Second \"item\" text"</string>
 
+    Optional <setting key>_ai_hint strings are only read by the AI settings search and are never
+    shown in the app. Use them to describe what a setting does, or the problem it fixes, in
+    everyday words that are not already in the title or summary.
+
 -->
 <resources>
   <!-- layout.theme.splashAnimationPatch -->
   <string name="morphe_splash_screen_style_title">Opstart-animasie</string>
+  <string name="morphe_splash_screen_style_ai_hint">Die geanimeerde logo wat gewys word terwyl die toepassing by bekendstelling oopmaak</string>
   <string name="morphe_splash_screen_style_entry_1">Deaktiveer</string>
   <string name="morphe_splash_screen_style_entry_2">Kleur</string>
   <string name="morphe_splash_screen_style_entry_3">Morphe Kleur</string>
@@ -30,6 +35,7 @@ Second \"item\" text"</string>
   <string name="morphe_restart_first_run">Herbegin om die opstelling te voltooi</string>
   <!-- layout.branding.baseCustomBrandingPatch -->
   <string name="morphe_custom_branding_name_title">Program naam</string>
+  <string name="morphe_custom_branding_name_ai_hint">Die naam wat onder die toepassing-ikoon op die lanseerder gewys word</string>
   <!-- layout.theme.baseThemePatch -->
   <string name="morphe_theme_color_dark_title">Donker tema-agtergrond</string>
   <string name="morphe_theme_color_dark_entry_2">Suiwer swart</string>
@@ -95,6 +101,7 @@ Hierdie instelling sal nie die ikoon in enige van hierdie plekke verander nie:
 
 Om die ikoon oral te verander, pas die patch weer toe en verander die patchopsie 'Program ikoon'."</string>
   <string name="morphe_custom_branding_notification_icon_title">Kennisgewingikoon</string>
+  <string name="morphe_custom_branding_notification_icon_ai_hint">Die klein ikoon in die statusbalk en kennisgewings</string>
   <string name="morphe_custom_branding_notification_icon_entry_1">Pas by app-ikoon</string>
   <string name="morphe_custom_branding_notification_icon_entry_3">Morphe speel</string>
   <!-- misc.dns.checkWatchHistoryDomainNameResolutionPatch -->
@@ -106,6 +113,7 @@ Om die ikoon oral te verander, pas die patch weer toe en verander die patchopsie
   <string name="morphe_spoof_video_streams_summary">"Los probleme met video-weergawe vir die meeste gebruikers op deur 'n versoenbare videostroom aan te vra
 
 As jy 'n YouTube Premium-gebruiker is, is hierdie instelling dalk nie vereis nie"</string>
+  <string name="morphe_spoof_video_streams_ai_hint">Herstel video\'s wat nie wil speel nie, aanhou laai of buffer, of \'n terugspeel-fout of \'inhoud is nie beskikbaar nie\' wys</string>
   <string name="morphe_spoof_video_streams_no_clients_toast">Kon nie enige kliëntstrome ophaal nie</string>
   <!-- 'Default client' must use the same translation as morphe_spoof_video_streams_client_type_title -->
   <string name="morphe_spoof_video_streams_client_failing_dialog_title">Die verstekkliënt werk nie</string>
@@ -233,6 +241,7 @@ Om in te teken, druk voortgaan hieronder"</string>
   <string name="morphe_disable_notification_media_seekbar_title">Deaktiveer soekbalk</string>
   <string name="morphe_disable_notification_media_seekbar_summary">Voorkom dat die soekbalk op die sluitskerm en kennisgewingspaneel gesleep word</string>
   <string name="morphe_seek_notification_media_prev_next_title">Soek met Vorige &amp; Volgende knoppies</string>
+  <string name="morphe_seek_notification_media_prev_next_ai_hint">Maak dit moontlik dat die kennisgewing- en slotskerm-knoppies vorentoe en agtertoe spring in plaas daarvan om snitte te verander</string>
   <string name="morphe_seek_notification_media_prev_next_summary">Verander die beheer vir die mediakennisgewing, slotskerm en koptelefoon om te soek in plaas van video\'s te verander</string>
   <string name="morphe_seek_notification_media_rewind_length_title">Terugspoellengte</string>
   <string name="morphe_seek_notification_media_rewind_length_summary">Sekondes om terug te spoel met die Vorige knoppie</string>
@@ -255,6 +264,7 @@ Om in te teken, druk voortgaan hieronder"</string>
   <string name="morphe_force_original_audio_summary">Speel altyd die oorspronklike klanksspoor van die video in plaas van \'n dubbingweergawe</string>
   <!-- misc.audio.silence.skipSilencePatch -->
   <string name="morphe_skip_silence_title">Slaan stilte oor</string>
+  <string name="morphe_skip_silence_ai_hint">Slaan die stil dele sonder klank oor</string>
   <string name="morphe_skip_silence_summary">Slaan outomaties stil pouses in video-oudio oor</string>
   <string name="morphe_skip_silence_minimum_pause_title">Minimum pouselengte</string>
   <string name="morphe_skip_silence_minimum_pause_summary">Slegs pouses van minstens hierdie lengte word verkort. Dit tree in werking wanneer die volgende video begin</string>
@@ -312,6 +322,7 @@ Vra die KI vir korter kode, of plak die kode in dele."</string>
   <string name="morphe_replace_links_with_shortener_summary">Forceer video\'s om die verkorte \'youtu.be\'-URL-formaat te gebruik</string>
   <!-- video.quality.rememberVideoQualityPatch -->
   <string name="morphe_remember_video_quality_last_selected_title">Onthou videokwaliteit</string>
+  <string name="morphe_remember_video_quality_last_selected_ai_hint">Behou die resolusie wat jy gekies het in plaas daarvan dat die toepassing dit verander</string>
   <string name="morphe_remember_video_quality_last_selected_summary">Pas jou handmatige kwaliteitskeuse op alle toekomstige video\'s toe</string>
   <string name="morphe_remember_video_quality_last_selected_toast_title">Kennisgewing van kwaliteitsverandering</string>
   <string name="morphe_remember_video_quality_last_selected_toast_summary">Wys \'n kennisgewing wanneer \'n nuwe verstek kwaliteit gestoor word</string>
@@ -366,6 +377,7 @@ Skakel 'Videostrome naboots' aan om terugspeel reg te stel"</string>
   <string name="morphe_external_potoken_provider_expired_dialog_turn_on">Skakel aan</string>
   <!-- misc.spoof.appversion.spoofAppVersionPatch -->
   <string name="morphe_spoof_app_version_title">Vervals app-weergawe</string>
+  <string name="morphe_spoof_app_version_ai_hint">Bring \'n ouer voorkoms en uitleg van die toepassing terug</string>
   <string name="morphe_spoof_app_version_summary">Mislei die bediener om te dink jy gebruik \'n ouer weergawe van die app om verouderde UI-funksies te herstel</string>
   <string name="morphe_spoof_app_version_user_dialog_message">"Die app-weergawe sal na 'n ouer weergawe vervals word.
 
@@ -476,6 +488,7 @@ Die ID van die video wat jy kyk, word na die Return YouTube Dislike API gestuur,
   <string name="morphe_change_start_page_entry_search">Soek</string>
   <string name="morphe_change_start_page_entry_subscriptions">Intekeninge</string>
   <string name="morphe_change_start_page_title">Beginbladsy</string>
+  <string name="morphe_change_start_page_ai_hint">Watter tab of bladsy die toepassing oopmaak, soos Inskrywings, Verken of Biblioteek</string>
   <string name="morphe_action_buttons_screen_title">Aksieknoppies</string>
   <string name="morphe_flyout_menu_screen_title">Vloumenu</string>
   <string name="morphe_miniplayer_screen_title">Mini-speler</string>
@@ -488,6 +501,7 @@ Die ID van die video wat jy kyk, word na die Return YouTube Dislike API gestuur,
   <string name="morphe_download_force_4k_title">Dwing 4K-aflaai beskikbaarheid</string>
   <string name="morphe_glass_opacity_title">Glas-opeksiteit</string>
   <string name="morphe_header_logo_title">Kopstuk-logo</string>
+  <string name="morphe_header_logo_ai_hint">Die logo in die boonste linkerhoek van die tuisskerm</string>
   <string name="morphe_hide_action_bar_title">Verberg aksiebalk</string>
   <string name="morphe_hide_cast_button_title">Verberg Cast-knoppie</string>
   <string name="morphe_hide_comments_button_title">Verberg Kommentaar-knoppie</string>

@@ -362,7 +362,7 @@ public final class NavigationBarTabsPreference extends Preference implements Set
             }
             row.addView(label, new LinearLayout.LayoutParams(0, LinearLayout.LayoutParams.WRAP_CONTENT, 1.0f));
 
-            if (!HideNavigationButtonsPatch.isUnremovable(tabName)) {
+            if (HideNavigationButtonsPatch.isRemovable(tabName)) {
                 View minusButton = createActionButton(
                         context, minusIconId, "−", textColor, str("morphe_settings_remove"));
                 minusButton.setOnClickListener(v -> {

@@ -14,35 +14,40 @@
         <string name="summary_key">"First 'item' text
 Second \"item\" text"</string>
 
+    Optional <setting key>_ai_hint strings are only read by the AI settings search and are never
+    shown in the app. Use them to describe what a setting does, or the problem it fixes, in
+    everyday words that are not already in the title or summary.
+
 -->
 <resources>
   <string name="morphe_sb_enabled_title">Включить SponsorBlock</string>
-  <string name="morphe_sb_enabled_summary">SponsorBlock – это краудсорсинговая система для пропуска раздражающих фрагментов видео YouTube</string>
+  <string name="morphe_sb_enabled_ai_hint">Автоматически пропускать спонсоров, вступления, концовки и другие сегменты</string>
+  <string name="morphe_sb_enabled_summary">SponsorBlock - это краудсорсинговая система для пропуска раздражающих фрагментов видео YouTube</string>
   <string name="morphe_sb_voting_button_title">Показать кнопку голосования за сегмент</string>
   <string name="morphe_sb_voting_button_summary">Добавляет кнопку для голосования за или против сегментов</string>
   <string name="morphe_sb_square_layout_title">Использовать квадратный макет</string>
   <string name="morphe_sb_square_layout_summary">Использует квадратные углы для кнопок и элементов управления SponsorBlock</string>
-  <string name="morphe_sb_compact_skip_button_title">Стиль кнопки пропуска</string>
-  <string name="morphe_sb_compact_skip_button_summary">Уменьшает ширину кнопки «Пропустить», чтобы сэкономить место</string>
+  <string name="morphe_sb_compact_skip_button_title">Компактная кнопка пропуска</string>
+  <string name="morphe_sb_compact_skip_button_summary">Уменьшает ширину кнопки \"Пропустить\", чтобы сэкономить место</string>
   <string name="morphe_sb_auto_hide_skip_button_title">Автоскрытие кнопки пропуска</string>
-  <string name="morphe_sb_auto_hide_skip_button_summary">Скрывает кнопку «Пропустить» через несколько секунд, вместо того чтобы отображать ее на протяжении всего сегмента</string>
+  <string name="morphe_sb_auto_hide_skip_button_summary">Скрывает кнопку \"Пропустить\" через несколько секунд, вместо того чтобы отображать ее на протяжении всего сегмента</string>
   <string name="morphe_sb_auto_hide_skip_button_duration_title">Длительность показа кнопки пропуска</string>
   <string name="morphe_sb_auto_hide_skip_button_duration_summary">Установите, как долго кнопка пропуска остается видимой</string>
   <string name="morphe_sb_toast_on_skip_summary">Отображает уведомление, когда сегмент пропускается автоматически</string>
   <string name="morphe_sb_toast_on_skip_duration_title">Длительность всплывающего уведомления при пропуске</string>
   <string name="morphe_sb_toast_on_skip_duration_summary">Установите, как долго остается видимым уведомление об отмене</string>
-  <string name="morphe_sb_video_length_without_segments_title">Показать длительность видео без сегментов</string>
-  <string name="morphe_sb_video_length_without_segments_summary">Вычитает все сегменты из общей продолжительности видео, отображаемой на индикаторе выполнения</string>
-  <string name="morphe_sb_chapters_title">Показывать главы SponsorBlock</string>
+  <string name="morphe_sb_video_length_without_segments_title">Показывать длительность видео без сегментов</string>
+  <string name="morphe_sb_video_length_without_segments_summary">Вычитает все сегменты из общей длительности видео, показанной на полосе прогресса</string>
+  <string name="morphe_sb_chapters_title">Показывать эпизоды SponsorBlock</string>
   <string name="morphe_sb_chapters_entry_1">Никогда</string>
-  <string name="morphe_sb_chapters_entry_2">Предпочитать оригинальные главы</string>
-  <string name="morphe_sb_chapters_entry_3">Предпочитать главы SponsorBlock</string>
-  <string name="morphe_sb_chapters_entry_4">Объединять с оригинальными главами</string>
+  <string name="morphe_sb_chapters_entry_2">Предпочитать оригинальные эпизоды</string>
+  <string name="morphe_sb_chapters_entry_3">Предпочитать эпизоды SponsorBlock</string>
+  <string name="morphe_sb_chapters_entry_4">Объединять с оригинальными эпизодами</string>
   <!-- Title of the list of chapters shown when the chapter title next to the video time is tapped. -->
-  <string name="morphe_sb_chapters_sheet_title">Разделы</string>
+  <string name="morphe_sb_chapters_sheet_title">Эпизоды</string>
   <string name="morphe_sb_create_segment_category_title">Создание новых сегментов</string>
-  <string name="morphe_sb_create_new_segment_title">Показать кнопку «Создать новый сегмент»</string>
-  <string name="morphe_sb_create_new_segment_summary">Добавляет кнопку к видеоплееру, позволяющую отправлять новые сегменты SponsorBlock</string>
+  <string name="morphe_sb_create_new_segment_title">Показать кнопку \"Создать новый сегмент\"</string>
+  <string name="morphe_sb_create_new_segment_summary">Добавляет кнопку к видеопроигрывателю, позволяющую отправлять новые сегменты SponsorBlock</string>
   <string name="morphe_sb_create_new_segment_step_summary">Значение шага изменения времени (в миллисекундах)</string>
   <string name="morphe_sb_guidelines_title">Рекомендации по отправке</string>
   <string name="morphe_sb_guidelines_summary">Инструкция содержит правила и советы по созданию новых сегментов</string>
@@ -58,13 +63,13 @@ Second \"item\" text"</string>
   <string name="morphe_sb_min_segment_duration_title">Минимальная продолжительность сегмента</string>
   <string name="morphe_sb_min_segment_duration_summary">Сегменты короче данного значения (в секундах) не будут показаны или пропущены</string>
   <string name="morphe_sb_min_segment_duration_invalid">Недопустимая длительность</string>
-  <string name="morphe_sb_private_user_id_Do_Not_Share_summary">Уникальный идентификатор пользователя должен быть конфиденциальным. Он как пароль - не должен никому передаваться. Имеющий доступ к нему может выдать себя за Вас</string>
+  <string name="morphe_sb_private_user_id_Do_Not_Share_summary">Держите его в секрете. Это как пароль, который нельзя никому передавать. Тот, у кого он есть, сможет выдавать себя за вас</string>
   <string name="morphe_sb_api_url_title">Изменить URL-адрес API</string>
   <string name="morphe_sb_api_url_summary">Адрес, используемый SponsorBlock для вызовов на сервер</string>
   <string name="morphe_sb_channel_whitelist_title">Белый список каналов</string>
   <string name="morphe_sb_channel_whitelist_summary">SponsorBlock отключен для каналов из белого списка</string>
   <string name="morphe_sb_toast_on_whitelisted_channel_title">Уведомлять о каналах из белого списка</string>
-  <string name="morphe_sb_toast_on_whitelisted_channel_summary">Показывать уведомление, когда SponsorBlock отключен для канала в списке разрешенных</string>
+  <string name="morphe_sb_toast_on_whitelisted_channel_summary">Показывать уведомление, когда SponsorBlock отключён для канала из белого списка</string>
   <string name="morphe_sb_channel_whitelisted_toast">SponsorBlock отключен для этого канала</string>
   <string name="morphe_sb_api_url_reset">URL-адрес API сброшен</string>
   <string name="morphe_sb_api_url_invalid">URL-адрес API недействителен</string>
@@ -84,19 +89,19 @@ Second \"item\" text"</string>
   <string name="morphe_sb_segments_sponsor">Спонсорская реклама</string>
   <string name="morphe_sb_segments_sponsor_summary">Платное продвижение, платные реферальные ссылки и прямая реклама. Не для саморекламы или бесплатных рекомендаций тем/авторам/сайтам/продуктам, которые им нравятся</string>
   <string name="morphe_sb_segments_selfpromo">Бесплатная реклама/самореклама</string>
-  <string name="morphe_sb_segments_selfpromo_summary">Подобно «Спонсору», за исключением неоплачиваемой рекламы или саморекламы. Включает разделы о товарах, пожертвованиях или информации о том, с кем сотрудничал автор</string>
+  <string name="morphe_sb_segments_selfpromo_summary">Подобно \"Спонсору\", за исключением неоплачиваемой рекламы или саморекламы. Включает разделы о товарах, пожертвованиях или информации о том, с кем сотрудничал автор</string>
   <string name="morphe_sb_segments_interaction">Напоминание о взаимодействии (подписка)</string>
-  <string name="morphe_sb_segments_interaction_summary">Короткое напоминание поставить лайк, подписаться на канал или соцсети посреди видеоролика. Если эта вставка длительная или о чем-то конкретном, она должна классифицироваться как самореклама</string>
+  <string name="morphe_sb_segments_interaction_summary">Короткое напоминание посреди видео поставить отметку \"Нравится\", подписаться на канал или соцсети. Если вставка длинная или посвящена чему-то конкретному, это самореклама</string>
   <string name="morphe_sb_segments_highlight">Основной момент</string>
   <string name="morphe_sb_segments_highlight_summary">Часть видео, которая интересна большинству людей</string>
-  <string name="morphe_sb_segments_intro">Пауза/Заставка </string>
+  <string name="morphe_sb_segments_intro">Пауза/Заставка</string>
   <string name="morphe_sb_segments_intro_summary">Интервал без фактического содержания. Может быть паузой, статическим кадром или повторяющейся анимацией. Не включает переходы, содержащие информацию</string>
   <string name="morphe_sb_segments_outro">Конечные заставки / Титры</string>
   <string name="morphe_sb_segments_outro_summary">Титры или время появления конечных заставок YouTube. Не для выводов с информацией</string>
-  <string name="morphe_sb_segments_hook">Вступление / Приветствие</string>
+  <string name="morphe_sb_segments_hook">Зацепка / Приветствие</string>
   <string name="morphe_sb_segments_hook_summary">Трейлеры с закадровым голосом для предстоящего видео, приветствия и прощания. Не включает разделы, добавляющие дополнительный контент</string>
   <string name="morphe_sb_segments_preview">Предпросмотр / Пересказ</string>
-  <string name="morphe_sb_segments_preview_summary">Фрагменты, повторяющие текущее видео или предыдущие серии</string>
+  <string name="morphe_sb_segments_preview_summary">Подборка фрагментов о том, что будет или что уже было в этом или других видео серии, где вся информация повторяется в другом месте</string>
   <string name="morphe_sb_segments_filler">Отвлеченные темы / Шутки</string>
   <string name="morphe_sb_segments_filler_summary">Отвлеченные сцены или шутки, которые не требуются для понимания основного содержания видео. Не включает разделы, предоставляющие контекст или фоновые детали</string>
   <string name="morphe_sb_segments_nomusic">Музыка: сегмент без музыки</string>
@@ -110,7 +115,7 @@ Second \"item\" text"</string>
   <string name="morphe_sb_skip_button_intro_beginning">Пропустить вступление</string>
   <string name="morphe_sb_skip_button_intro_middle">Пропустить паузу</string>
   <string name="morphe_sb_skip_button_outro">Пропустить концовку</string>
-  <string name="morphe_sb_skip_button_hook">Пропустить вступление</string>
+  <string name="morphe_sb_skip_button_hook">Пропустить зацепку</string>
   <string name="morphe_sb_skip_button_preview_beginning">Пропустить предпросмотр</string>
   <string name="morphe_sb_skip_button_preview_end">Пропустить пересказ</string>
   <string name="morphe_sb_skip_button_filler">Пропустить отвлеченные темы</string>
@@ -119,11 +124,11 @@ Second \"item\" text"</string>
   <string name="morphe_sb_skipped_sponsor">Спонсорская реклама пропущена</string>
   <string name="morphe_sb_skipped_selfpromo">Самореклама пропущена</string>
   <string name="morphe_sb_skipped_interaction">Назойливое напоминание пропущено</string>
-  <string name="morphe_sb_skipped_highlight">Пропущено к основному моменту</string>
+  <string name="morphe_sb_skipped_highlight">Переход к основному моменту выполнен</string>
   <string name="morphe_sb_skipped_intro_beginning">Вступление пропущено</string>
   <string name="morphe_sb_skipped_intro_middle">Пауза пропущена</string>
   <string name="morphe_sb_skipped_outro">Концовка пропущена</string>
-  <string name="morphe_sb_skipped_hook">Вступление пропущено</string>
+  <string name="morphe_sb_skipped_hook">Зацепка пропущена</string>
   <string name="morphe_sb_skipped_preview_beginning">Предпросмотр пропущен</string>
   <string name="morphe_sb_skipped_preview_end">Пересказ пропущен</string>
   <string name="morphe_sb_skipped_filler">Отвлеченные темы пропущены</string>
@@ -147,19 +152,20 @@ Second \"item\" text"</string>
   <string name="morphe_sb_sponsorblock_connection_failure_timeout">SponsorBlock временно недоступен (время API истекло)</string>
   <string name="morphe_sb_sponsorblock_connection_failure_status">SponsorBlock временно недоступен (статус %s)</string>
   <string name="morphe_sb_sponsorblock_connection_failure_generic">SponsorBlock временно недоступен</string>
-  <string name="morphe_sb_vote_failed_timeout">Невозможно проголосовать за сегмент (время API истекло)</string>
+  <string name="morphe_sb_vote_failed_timeout">Не удалось проголосовать за сегмент (истекло время ожидания API)</string>
   <string name="morphe_sb_vote_failed_unknown_error">Невозможно проголосовать за сегмент (статус: %1$s %2$s)</string>
   <string name="morphe_sb_vote_failed_forbidden">Невозможно проголосовать за сегмент: %s</string>
+  <string name="morphe_sb_vote_title">Проголосовать за сегменты</string>
   <string name="morphe_sb_vote_category">Изменить категорию</string>
   <string name="morphe_sb_vote_no_segments">Нет сегментов для голосования</string>
   <!-- A segment start and end time, such as "02:10 to 03:40". -->
-  <string name="morphe_sb_vote_segment_time_to_from">%1$s до %2$s</string>
+  <string name="morphe_sb_vote_segment_time_to_from">%1$s - %2$s</string>
   <!-- %s is the upvotes minus the downvotes of a segment, and can be negative. -->
   <string name="morphe_sb_vote_segment_votes">Голосов: %s</string>
   <!-- Shown after the score of a segment that can no longer be removed by downvotes. -->
   <string name="morphe_sb_vote_segment_locked">Заблокировано</string>
   <!-- Title of a SponsorBlock chapter in the voting dialog. %s is the chapter name. -->
-  <string name="morphe_sb_vote_chapter_title">Раздел: %s</string>
+  <string name="morphe_sb_vote_chapter_title">Эпизод: %s</string>
   <string name="morphe_sb_new_segment_choose_category">Выбрать категорию сегмента</string>
   <string name="morphe_sb_new_segment_disabled_category">Категория отключена в настройках. Включите категорию для отправки</string>
   <string name="morphe_sb_new_segment_title">Новый сегмент SponsorBlock</string>
@@ -190,15 +196,15 @@ Second \"item\" text"</string>
 
 %s
 
-Если вы не отправляете выделенный момент, нажмите «Отмена» и отметьте второе местоположение"</string>
+Если вы не отправляете выделенный момент, нажмите \"Отмена\" и отметьте второе местоположение"</string>
   <string name="morphe_sb_stats_title">Статистика</string>
   <!-- Shown in the settings preferences, and translations can be any text length. -->
   <string name="morphe_sb_stats_connection_failure">Статистика временно недоступна (API отключен)</string>
   <string name="morphe_sb_stats_sb_disabled">SponsorBlock отключен</string>
-  <string name="morphe_sb_stats_username_change">Нажмите для изменения Вашего имени пользователя</string>
+  <string name="morphe_sb_stats_username_change">Нажмите, чтобы изменить имя пользователя</string>
   <string name="morphe_sb_stats_reputation">Ваша репутация - &lt;b&gt;%.2f&lt;/b&gt;</string>
   <string name="morphe_sb_stats_submissions">Вы создали &lt;b&gt;%s&lt;/b&gt; сегментов</string>
-  <string name="morphe_sb_stats_submissions_summary">Нажмите здесь для просмотра Ваших сегментов</string>
+  <string name="morphe_sb_stats_submissions_summary">Нажмите, чтобы посмотреть ваши сегменты</string>
   <string name="morphe_sb_stats_saved_zero">Таблица лидеров SponsorBlock</string>
   <string name="morphe_sb_stats_saved">Вы избавили людей от &lt;b&gt;%s&lt;/b&gt; сегментов</string>
   <string name="morphe_sb_stats_saved_summary_zero">Нажмите для просмотра глобальной статистики и лучших участников</string>
@@ -206,12 +212,12 @@ Second \"item\" text"</string>
   <string name="morphe_sb_stats_self_saved">Вы пропустили &lt;b&gt;%s&lt;/b&gt; сегментов</string>
   <string name="morphe_sb_stats_self_saved_summary">Это &lt;b&gt;%s&lt;/b&gt;</string>
   <string name="morphe_sb_stats_self_saved_reset_title">Сбросить счетчик пропущенных сегментов?</string>
-  <string name="morphe_sb_stats_saved_hour_format">%1$s часов %2$s минут</string>
-  <string name="morphe_sb_stats_saved_minute_format">%1$s минут %2$s секунд</string>
-  <string name="morphe_sb_stats_saved_second_format">%s секунд</string>
+  <string name="morphe_sb_stats_saved_hour_format">%1$s ч %2$s мин</string>
+  <string name="morphe_sb_stats_saved_minute_format">%1$s мин %2$s с</string>
+  <string name="morphe_sb_stats_saved_second_format">%s с</string>
   <string name="morphe_sb_color_opacity_label">Непрозрачность:</string>
   <string name="morphe_sb_color_dot_label">Цвет:</string>
-  <string name="morphe_sb_about_api_summary">"SponsorBlock — это краудсорсинговая база данных видеосегментов, таких как спонсоры, интро, аутро и напоминания о подписке. Сегменты добавляются и оцениваются сообществом, а база данных открыта и бесплатна для скачивания
+  <string name="morphe_sb_about_api_summary">"SponsorBlock - это краудсорсинговая база данных видеосегментов, таких как спонсоры, интро, аутро и напоминания о подписке. Сегменты добавляются и оцениваются сообществом, а база данных открыта и бесплатна для скачивания
 
 ID просматриваемого вами видео отправляется в API SponsorBlock для получения его сегментов"</string>
 </resources>

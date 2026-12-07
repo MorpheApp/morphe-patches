@@ -17,10 +17,15 @@
         <string name="summary_key">"First 'item' text
 Second \"item\" text"</string>
 
+    Optional <setting key>_ai_hint strings are only read by the AI settings search and are never
+    shown in the app. Use them to describe what a setting does, or the problem it fixes, in
+    everyday words that are not already in the title or summary.
+
 -->
 <resources>
   <!-- layout.theme.splashAnimationPatch -->
   <string name="morphe_splash_screen_style_title">Oppstartsanimasjon</string>
+  <string name="morphe_splash_screen_style_ai_hint">Den animerte logoen som vises mens appen åpnes ved oppstart</string>
   <string name="morphe_splash_screen_style_entry_1">Deaktivert</string>
   <string name="morphe_splash_screen_style_entry_2">Farge</string>
   <string name="morphe_splash_screen_style_entry_3">Morphe Farge</string>
@@ -30,6 +35,7 @@ Second \"item\" text"</string>
   <string name="morphe_restart_first_run">Start på nytt for å fullføre oppsettet</string>
   <!-- layout.branding.baseCustomBrandingPatch -->
   <string name="morphe_custom_branding_name_title">Appnavn</string>
+  <string name="morphe_custom_branding_name_ai_hint">Navnet som vises under appikonet i starthjelperen</string>
   <!-- layout.theme.baseThemePatch -->
   <string name="morphe_theme_color_dark_title">Bakgrunn for mørkt tema</string>
   <string name="morphe_theme_color_dark_entry_2">Rent svart</string>
@@ -95,6 +101,7 @@ Denne innstillingen vil ikke endre ikonet på noen av disse stedene:
 
 For å endre ikonet overalt, må du patche på nytt og endre patch-alternativet «App-ikon»."</string>
   <string name="morphe_custom_branding_notification_icon_title">Varslingsikon</string>
+  <string name="morphe_custom_branding_notification_icon_ai_hint">Det lille ikonet i statuslinjen og varsler</string>
   <string name="morphe_custom_branding_notification_icon_entry_1">Tilpass app-ikon</string>
   <string name="morphe_custom_branding_notification_icon_entry_3">Morphe spill</string>
   <!-- misc.dns.checkWatchHistoryDomainNameResolutionPatch -->
@@ -106,6 +113,7 @@ For å endre ikonet overalt, må du patche på nytt og endre patch-alternativet 
   <string name="morphe_spoof_video_streams_summary">"Fikser avspillingsproblemer for de fleste brukere ved å be om en kompatibel videostrøm
 
 Hvis du er en YouTube Premium-bruker, er kanskje ikke denne innstillingen nødvendig."</string>
+  <string name="morphe_spoof_video_streams_ai_hint">Fixer videoer som ikke spilles av, fortsetter å laste eller bufre, eller viser en avspillingsfeil eller \"innholdet er ikke tilgjengelig\"</string>
   <string name="morphe_spoof_video_streams_no_clients_toast">Kunne ikke hente noen klientstrømmer</string>
   <!-- 'Default client' must use the same translation as morphe_spoof_video_streams_client_type_title -->
   <string name="morphe_spoof_video_streams_client_failing_dialog_title">Standardklient fungerer ikke</string>
@@ -233,6 +241,7 @@ Trykk fortsett nedenfor for å logge på"</string>
   <string name="morphe_disable_notification_media_seekbar_title">Deaktiver søkebjelken</string>
   <string name="morphe_disable_notification_media_seekbar_summary">Forhindrer at søkebjelken kan dras på låseskjermen og i varslingspanelet.</string>
   <string name="morphe_seek_notification_media_prev_next_title">Søk med forrige &amp; neste-knapper</string>
+  <string name="morphe_seek_notification_media_prev_next_ai_hint">Gjør knappene for varsler og låseskjerm slik at de spoler frem og tilbake i stedet for å bytte spor</string>
   <string name="morphe_seek_notification_media_prev_next_summary">Endrer kontrollene for meldinger om medieavspilling, låseskjerm og hodetelefoner til å søke i stedet for å bytte videoer</string>
   <string name="morphe_seek_notification_media_rewind_length_title">Tilbakespolingslengde</string>
   <string name="morphe_seek_notification_media_rewind_length_summary">Antall sekunder å tilbakespole med Forrige-knappen</string>
@@ -255,6 +264,7 @@ Trykk fortsett nedenfor for å logge på"</string>
   <string name="morphe_force_original_audio_summary">Spiller alltid av videoens originale lydspor i stedet for en dubbet versjon</string>
   <!-- misc.audio.silence.skipSilencePatch -->
   <string name="morphe_skip_silence_title">Hopp over stillhet</string>
+  <string name="morphe_skip_silence_ai_hint">Hopp over de stille partiene uten lyd</string>
   <string name="morphe_skip_silence_summary">Hopper automatisk over stillhetspauser i video-lyd</string>
   <string name="morphe_skip_silence_minimum_pause_title">Minimum pauselengde</string>
   <string name="morphe_skip_silence_minimum_pause_summary">Bare pauser som er minst så lange forkortes. Trer i kraft når neste video starter</string>
@@ -312,6 +322,7 @@ Be AI-en om kortere kode, eller lim inn koden i deler."</string>
   <string name="morphe_replace_links_with_shortener_summary">Tvinger videoer til å bruke det forkortede \"youtu.be\"-URL-formatet</string>
   <!-- video.quality.rememberVideoQualityPatch -->
   <string name="morphe_remember_video_quality_last_selected_title">Husk videokvalitet</string>
+  <string name="morphe_remember_video_quality_last_selected_ai_hint">Behold oppløsningen du valgte i stedet for at appen endrer den</string>
   <string name="morphe_remember_video_quality_last_selected_summary">Bruk ditt manuelle kvalitetsvalg på alle fremtidige videoer</string>
   <string name="morphe_remember_video_quality_last_selected_toast_title">Varsler om kvalitetsendring</string>
   <string name="morphe_remember_video_quality_last_selected_toast_summary">Viser et varsel når en ny standardkvalitet er lagret</string>
@@ -366,6 +377,7 @@ Slå på «Forfalsk videostrømmer» for å fikse avspilling"</string>
   <string name="morphe_external_potoken_provider_expired_dialog_turn_on">Slå på</string>
   <!-- misc.spoof.appversion.spoofAppVersionPatch -->
   <string name="morphe_spoof_app_version_title">Forfalske app-versjon</string>
+  <string name="morphe_spoof_app_version_ai_hint">Gjenopprett et eldre utseende og oppsett av appen</string>
   <string name="morphe_spoof_app_version_summary">Lurer serveren til å tro at du bruker en eldre app-versjon for å gjenopprette gamle brukergrensesnittfunksjoner</string>
   <string name="morphe_spoof_app_version_user_dialog_message">"App-versjonen vil bli spoofet til en eldre versjon.
 
@@ -476,6 +488,7 @@ ID-en til videoen du ser, sendes til Return YouTube Dislike API, og liker og mis
   <string name="morphe_change_start_page_entry_search">Søk</string>
   <string name="morphe_change_start_page_entry_subscriptions">Abonnementer</string>
   <string name="morphe_change_start_page_title">Startside</string>
+  <string name="morphe_change_start_page_ai_hint">Hvilken fane eller side appen åpnes på, som for eksempel Abonnementer, Utforske eller Bibliotek</string>
   <string name="morphe_action_buttons_screen_title">Handlingsknapper</string>
   <string name="morphe_flyout_menu_screen_title">Utfellingsmeny</string>
   <string name="morphe_miniplayer_screen_title">Minispiller</string>
@@ -488,6 +501,7 @@ ID-en til videoen du ser, sendes til Return YouTube Dislike API, og liker og mis
   <string name="morphe_download_force_4k_title">Tving tilgjengelighet for 4K-nedlasting</string>
   <string name="morphe_glass_opacity_title">Glassopasitet</string>
   <string name="morphe_header_logo_title">Topplogo</string>
+  <string name="morphe_header_logo_ai_hint">Logoen øverst i venstre hjørne av hjemskjermen</string>
   <string name="morphe_hide_action_bar_title">Skjul handlingslinje</string>
   <string name="morphe_hide_cast_button_title">Skjul Cast-knapp</string>
   <string name="morphe_hide_comments_button_title">Skjul kommentar-knapp</string>

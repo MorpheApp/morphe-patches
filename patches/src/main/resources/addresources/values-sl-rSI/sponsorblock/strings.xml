@@ -14,9 +14,14 @@
         <string name="summary_key">"First 'item' text
 Second \"item\" text"</string>
 
+    Optional <setting key>_ai_hint strings are only read by the AI settings search and are never
+    shown in the app. Use them to describe what a setting does, or the problem it fixes, in
+    everyday words that are not already in the title or summary.
+
 -->
 <resources>
   <string name="morphe_sb_enabled_title">Omogoči SponsorBlock</string>
+  <string name="morphe_sb_enabled_ai_hint">Samodejno preskoči sponzorje, uvode, zaključke in druge segmente</string>
   <string name="morphe_sb_enabled_summary">SponsorBlock je sistem, ki ga vzdržujejo uporabniki za preskakovanje nadležnih delov videoposnetkov na YouTubu</string>
   <string name="morphe_sb_voting_button_title">Pokaži gumb za glasovanje</string>
   <string name="morphe_sb_voting_button_summary">Dodaja gumb za pozitivno ali negativno oceno segmentov</string>
@@ -150,6 +155,7 @@ Vaš uporabniški ID je kot geslo in ga nikoli ne smete deliti"</string>
   <string name="morphe_sb_vote_failed_timeout">Ni mogoče glasovati za segment (API je potekel)</string>
   <string name="morphe_sb_vote_failed_unknown_error">Ni mogoče glasovati za segment (status: %1$s %2$s)</string>
   <string name="morphe_sb_vote_failed_forbidden">Ni mogoče glasovati za segment: %s</string>
+  <string name="morphe_sb_vote_title">Glasuj o segmentih</string>
   <string name="morphe_sb_vote_category">Spremeni kategorijo</string>
   <string name="morphe_sb_vote_no_segments">Ni segmentov za glasovanje</string>
   <!-- A segment start and end time, such as "02:10 to 03:40". -->

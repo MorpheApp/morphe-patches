@@ -17,10 +17,15 @@
         <string name="summary_key">"First 'item' text
 Second \"item\" text"</string>
 
+    Optional <setting key>_ai_hint strings are only read by the AI settings search and are never
+    shown in the app. Use them to describe what a setting does, or the problem it fixes, in
+    everyday words that are not already in the title or summary.
+
 -->
 <resources>
   <!-- layout.theme.splashAnimationPatch -->
   <string name="morphe_splash_screen_style_title">Animace při spuštění</string>
+  <string name="morphe_splash_screen_style_ai_hint">Animované logo zobrazené při spouštění aplikace</string>
   <string name="morphe_splash_screen_style_entry_1">Vypnuto</string>
   <string name="morphe_splash_screen_style_entry_2">Barva</string>
   <string name="morphe_splash_screen_style_entry_3">Morphe Barevný</string>
@@ -30,6 +35,7 @@ Second \"item\" text"</string>
   <string name="morphe_restart_first_run">Restartovat pro dokončení nastavení</string>
   <!-- layout.branding.baseCustomBrandingPatch -->
   <string name="morphe_custom_branding_name_title">Název aplikace</string>
+  <string name="morphe_custom_branding_name_ai_hint">Název zobrazený pod ikonou aplikace v spouštěči</string>
   <!-- layout.theme.baseThemePatch -->
   <string name="morphe_theme_color_dark_title">Pozadí tmavého motivu</string>
   <string name="morphe_theme_color_dark_entry_2">Čistě černá</string>
@@ -95,6 +101,7 @@ Toto nastavení nezmění ikonu v žádném z těchto umístění:
 
 Pokud chcete ikonu změnit všude, aplikujte záplatu znovu a změňte volbu záplaty „Ikona aplikace“"</string>
   <string name="morphe_custom_branding_notification_icon_title">Oznámení</string>
+  <string name="morphe_custom_branding_notification_icon_ai_hint">Malá ikona v stavovém řádku a oznámeních</string>
   <string name="morphe_custom_branding_notification_icon_entry_1">Přizpůsob ikonu aplikace</string>
   <string name="morphe_custom_branding_notification_icon_entry_3">Morphe přehrávání</string>
   <!-- misc.dns.checkWatchHistoryDomainNameResolutionPatch -->
@@ -106,6 +113,7 @@ Pokud chcete ikonu změnit všude, aplikujte záplatu znovu a změňte volbu zá
   <string name="morphe_spoof_video_streams_summary">"Opravuje problémy s přehráváním pro většinu uživatelů požadavkem na kompatibilní video stream.
 
 Pokud jste uživatel YouTube Premium, toto nastavení nemusí být potřeba."</string>
+  <string name="morphe_spoof_video_streams_ai_hint">Opravuje videa, která se nepřehrávají, neustále načítají nebo pufrují, nebo zobrazují chybu přehrávání či hlášku „obsah není k dispozici“</string>
   <string name="morphe_spoof_video_streams_no_clients_toast">Nepodařilo se načíst žádné streamy klientů</string>
   <!-- 'Default client' must use the same translation as morphe_spoof_video_streams_client_type_title -->
   <string name="morphe_spoof_video_streams_client_failing_dialog_title">Výchozí klient nefunguje</string>
@@ -233,6 +241,7 @@ Chcete-li se přihlásit, stiskněte níže tlačítko Pokračovat"</string>
   <string name="morphe_disable_notification_media_seekbar_title">Zakázat posuvník</string>
   <string name="morphe_disable_notification_media_seekbar_summary">Zabrání přetahování posuvníku na zamykací obrazovce a v panelu oznámení</string>
   <string name="morphe_seek_notification_media_prev_next_title">Hledání s předchozími a následujícími tlačítky</string>
+  <string name="morphe_seek_notification_media_prev_next_ai_hint">Nastaví tlačítka v oznámeních a na obrazovce zámku tak, aby přesunula přehrávání vpřed a vzad místo změny skladeb</string>
   <string name="morphe_seek_notification_media_prev_next_summary">Změna ovládání pro notifikaci médií, zamykací obrazovku a sluchátka pro hledání místo přepínání videí</string>
   <string name="morphe_seek_notification_media_rewind_length_title">Délka rychlého posunu zpět</string>
   <string name="morphe_seek_notification_media_rewind_length_summary">Sekundy pro rychlý posun zpět pomocí tlačítka Předchozí</string>
@@ -255,6 +264,7 @@ Chcete-li se přihlásit, stiskněte níže tlačítko Pokračovat"</string>
   <string name="morphe_force_original_audio_summary">Vždy přehrává původní zvukovou stopu videa namísto dabované verze</string>
   <!-- misc.audio.silence.skipSilencePatch -->
   <string name="morphe_skip_silence_title">Přeskočit ticho</string>
+  <string name="morphe_skip_silence_ai_hint">Přeskočí tiché části bez zvuku</string>
   <string name="morphe_skip_silence_summary">Automaticky přeskakuje tiché pauzy ve zvuku videa</string>
   <string name="morphe_skip_silence_minimum_pause_title">Minimální délka pauzy</string>
   <string name="morphe_skip_silence_minimum_pause_summary">Zkracují se pouze pauzy trvající alespoň tak dlouho. Projeví se při spuštění dalšího videa</string>
@@ -312,6 +322,7 @@ Požádejte AI o kratší kód, nebo kód vkládejte po částech."</string>
   <string name="morphe_replace_links_with_shortener_summary">Vynutí použití zkráceného formátu URL \"youtu.be\" pro videa</string>
   <!-- video.quality.rememberVideoQualityPatch -->
   <string name="morphe_remember_video_quality_last_selected_title">Pamatovat si kvalitu videa</string>
+  <string name="morphe_remember_video_quality_last_selected_ai_hint">Zachová vybrané rozlišení namísto toho, aby jej aplikace měnila</string>
   <string name="morphe_remember_video_quality_last_selected_summary">Vaše ruční nastavení kvality se aplikuje na všechna budoucí videa</string>
   <string name="morphe_remember_video_quality_last_selected_toast_title">Upozornění o změně kvality</string>
   <string name="morphe_remember_video_quality_last_selected_toast_summary">Zobrazí oznámení, když je uložena nová výchozí kvalita</string>
@@ -366,6 +377,7 @@ Zapněte „Falšovat video streamy“, abyste opravili přehrávání"</string>
   <string name="morphe_external_potoken_provider_expired_dialog_turn_on">Zapnout</string>
   <!-- misc.spoof.appversion.spoofAppVersionPatch -->
   <string name="morphe_spoof_app_version_title">Napodobit verzi aplikace</string>
+  <string name="morphe_spoof_app_version_ai_hint">Vrátí starší vzhled a rozvržení aplikace</string>
   <string name="morphe_spoof_app_version_summary">Oklame server, aby si myslel, že používáte starší verzi aplikace a tím obnovil starší prvky uživatelského rozhraní</string>
   <string name="morphe_spoof_app_version_user_dialog_message">"Verze aplikace bude předstírána jako starší verze.
 
@@ -478,6 +490,7 @@ ID videa, které sledujete, je odesláno do API Return YouTube Dislike a vaše l
   <string name="morphe_change_start_page_entry_search">Hledat</string>
   <string name="morphe_change_start_page_entry_subscriptions">Odběry</string>
   <string name="morphe_change_start_page_title">Počáteční stránka</string>
+  <string name="morphe_change_start_page_ai_hint">Která karta nebo stránka se při otevření aplikace zobrazí, například Předplatná, Objevovat nebo Knihovna</string>
   <string name="morphe_action_buttons_screen_title">Akční tlačítka</string>
   <string name="morphe_flyout_menu_screen_title">Rozbalovací nabídka</string>
   <string name="morphe_miniplayer_screen_title">Mini přehrávač</string>
@@ -490,6 +503,7 @@ ID videa, které sledujete, je odesláno do API Return YouTube Dislike a vaše l
   <string name="morphe_download_force_4k_title">Vynutit dostupnost stahování ve 4K</string>
   <string name="morphe_glass_opacity_title">Neprůhlednost skla</string>
   <string name="morphe_header_logo_title">Logo záhlaví</string>
+  <string name="morphe_header_logo_ai_hint">Logo v levém horním rohu domovské obrazovky</string>
   <string name="morphe_hide_action_bar_title">Skrýt akční lištu</string>
   <string name="morphe_hide_cast_button_title">Skrýt tlačítko odesílání</string>
   <string name="morphe_hide_comments_button_title">Skrýt tlačítko Komentáře</string>

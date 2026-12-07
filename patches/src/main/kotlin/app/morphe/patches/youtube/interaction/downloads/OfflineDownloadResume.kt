@@ -8,6 +8,7 @@
 package app.morphe.patches.youtube.interaction.downloads
 
 import app.morphe.patcher.Fingerprint
+import app.morphe.patcher.extensions.InstructionExtensions.getInstruction
 import app.morphe.patcher.patch.mutableClassDefBy
 import app.morphe.patcher.util.addInstructionsAtControlFlowLabel
 import app.morphe.patcher.util.addMethod
@@ -18,8 +19,10 @@ import app.morphe.patcher.util.proxy.mutableTypes.MutableClass
 import app.morphe.patcher.util.proxy.mutableTypes.MutableField.Companion.toMutable
 import app.morphe.patcher.util.registersUsed
 import app.morphe.patches.youtube.misc.playservice.is_21_46_or_greater
+import app.morphe.util.indexOfFirstInstructionReversedOrThrow
 import com.android.tools.smali.dexlib2.AccessFlags
 import com.android.tools.smali.dexlib2.Opcode
+import com.android.tools.smali.dexlib2.iface.instruction.ReferenceInstruction
 import com.android.tools.smali.dexlib2.iface.reference.FieldReference
 import com.android.tools.smali.dexlib2.iface.reference.MethodReference
 import com.android.tools.smali.dexlib2.immutable.ImmutableField
@@ -222,7 +225,24 @@ private fun applyDownloadStartTime(
         .match(loadMethod).instructionMatches.first().fieldReference
     val playerType = playerField.type
     val startPlayback = localDirectorStartPlaybackFingerprint(playerType).match(loadMethod)
-    val (startTimeSetter, startPlaybackCall) = startPlayback.instructionMatches
+    val (startTimeWrite, startPlaybackCall) = startPlayback.instructionMatches
+    // v2 is the player and v0-v1 the start time.
+    val setStartTime = if (startTimeWrite.instruction.opcode == Opcode.INVOKE_STATIC) {
+        "invoke-static { v2, v0, v1 }, ${startTimeWrite.methodReference}"
+    } else {
+        // The inlined setter gets the playback state of the player and writes the start time to it.
+        val stateGetter = startPlayback.method.getInstruction<ReferenceInstruction>(
+            startPlayback.method.indexOfFirstInstructionReversedOrThrow(
+                startTimeWrite.index,
+                Opcode.INVOKE_INTERFACE
+            )
+        ).reference
+        """
+            invoke-interface { v2 }, $stateGetter
+            move-result-object v2
+            iput-wide v0, v2, ${startTimeWrite.fieldReference}
+        """
+    }
 
     val helperMethod = startPlayback.classDef.addMethod(
         name = "patch_applyDownloadStartTime",
@@ -240,7 +260,7 @@ private fun applyDownloadStartTime(
             iget-object v2, p0, $playerField
             invoke-virtual { v0 }, Ljava/lang/Long;->longValue()J
             move-result-wide v0
-            invoke-static { v2, v0, v1 }, ${startTimeSetter.methodReference}
+            $setStartTime
 
             :done
             return-void

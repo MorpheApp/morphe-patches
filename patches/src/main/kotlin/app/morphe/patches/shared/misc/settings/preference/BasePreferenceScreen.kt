@@ -8,6 +8,8 @@ abstract class BasePreferenceScreen(
     private val rootScreenLayout: String,
     // Class of the titled sections of the root screen.
     private val groupTag: String = "app.morphe.extension.shared.settings.preference.SettingsGroupCategory",
+    // Layout of the titles of the sections, or null for the platform category layout.
+    private val groupLayout: String? = null,
     private val root: MutableSet<Screen> = mutableSetOf(),
 ) : Closeable {
     private val declaredScreens = mutableListOf<Screen>()
@@ -125,6 +127,7 @@ abstract class BasePreferenceScreen(
         fun transform(screens: List<Screen>) = PreferenceCategory(
             key = key,
             titleKey = titleKey,
+            layout = groupLayout,
             sorting = Sorting.UNSORTED,
             tag = groupTag,
             preferences = (screens.map { it.transform() } + preferences).toCollection(linkedSetOf()),

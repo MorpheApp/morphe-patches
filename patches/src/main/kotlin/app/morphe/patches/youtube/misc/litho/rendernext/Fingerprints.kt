@@ -36,7 +36,7 @@ internal object RenderNextFeatureFlagFingerprint : Fingerprint(
 
 /**
  * Provides ElementsServices to the section list, if the RenderNext flag is enabled.
- * 21.30+ the flag is inlined here instead of using [RenderNextFeatureFlagFingerprint].
+ * 21.30 - 21.48 the flag is inlined here instead of using [RenderNextFeatureFlagFingerprint].
  */
 internal object RenderNextPresentContextFeatureFlagFingerprint : Fingerprint(
     filters = listOf(
@@ -117,6 +117,7 @@ internal object RenderNextConfigFieldReadFingerprint : Fingerprint(
 /**
  * Checks if a component identifier is in the comma separated list of the flag 45661551
  * ("template" or "parentTemplate:template"). If true, the Litho component is converted to RenderNext.
+ * 20.29 - 21.48.
  */
 internal object RenderNextTemplateCheckFingerprint : Fingerprint(
     accessFlags = listOf(AccessFlags.STATIC),

@@ -16,6 +16,10 @@
         <string name="summary_key">"First 'item' text
 Second \"item\" text"</string>
 
+    Optional <setting key>_ai_hint strings are only read by the AI settings search and are never
+    shown in the app. Use them to describe what a setting does, or the problem it fixes, in
+    everyday words that are not already in the title or summary.
+
 -->
 <resources>
   <!-- ad.hideAdsPatch -->
@@ -41,6 +45,7 @@ Second \"item\" text"</string>
   <!-- interaction.loop.loopVideoButtonPatch -->
   <!-- interaction.loop.loopVideoPatch -->
   <!-- interaction.markwatched.markAsWatchedPatch -->
+  <!-- interaction.videobookmarks.videoBookmarksPatch -->
   <!-- interaction.nativeplaylistqueue.nativePlaylistQueuePatch -->
   <!-- interaction.onthego.onTheGoPatch -->
   <!-- 'On-the-go' should be translated using the same localized wording YouTube displays for the menu item. -->
@@ -108,6 +113,8 @@ Second \"item\" text"</string>
   <!-- layout.captions.captionCookiesPatch -->
   <!-- layout.captions.captionsPatch -->
   <!-- layout.captions.captionViewportPatch -->
+  <string name="morphe_caption_appearance_none">કોઈપણ નહિ </string>
+  <string name="morphe_caption_appearance_default">ડિફૉલ્ટ</string>
   <!-- layout.captions.copyTranscriptPatch -->
   <!-- layout.captions.preferredCaptionLanguagePatch -->
   <!-- layout.captions.stableCaptionBlocksPatch -->
@@ -239,6 +246,7 @@ Second \"item\" text"</string>
   <!-- misc.links.openLinksExternallyPatch -->
   <!-- misc.links.openSharedLinksPatch -->
   <!-- misc.playercontrols.legacyPlayerControlsPatch -->
+  <!-- misc.privacy.disablePostHistoryPatch -->
   <!-- misc.privacy.ghostplay.ghostPlayPatch -->
   <string name="morphe_ghost_play_channels_added_badge">ઉમેરાયેલ છે</string>
   <!-- misc.settings.settingsPatch -->
@@ -271,4 +279,5 @@ Second \"item\" text"</string>
   <!-- Shared YouTube strings -->
   <string name="morphe_search">શોધો</string>
   <!-- 'Watch later' should be translated using the same localized wording YouTube displays for the playlist. -->
+  <!-- misc.assistant.settingsAssistantPatch -->
 </resources>

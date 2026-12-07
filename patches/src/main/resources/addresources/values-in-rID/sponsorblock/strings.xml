@@ -14,9 +14,14 @@
         <string name="summary_key">"First 'item' text
 Second \"item\" text"</string>
 
+    Optional <setting key>_ai_hint strings are only read by the AI settings search and are never
+    shown in the app. Use them to describe what a setting does, or the problem it fixes, in
+    everyday words that are not already in the title or summary.
+
 -->
 <resources>
   <string name="morphe_sb_enabled_title">Aktifkan SponsorBlock</string>
+  <string name="morphe_sb_enabled_ai_hint">Lewati sponsor, intro, outro dan segmen lainnya secara otomatis</string>
   <string name="morphe_sb_enabled_summary">SponsorBlock adalah sistem yang bersumber dari banyak orang untuk melewatkan bagian video YouTube yang mengganggu</string>
   <string name="morphe_sb_voting_button_title">Tampilkan tombol voting</string>
   <string name="morphe_sb_voting_button_summary">Menambahkan tombol untuk memberikan suara setuju atau tidak setuju pada segmen tertentu</string>
@@ -150,6 +155,7 @@ Sudah ada"</string>
   <string name="morphe_sb_vote_failed_timeout">Tidak dapat memilih segmen (API kehabisan waktu)</string>
   <string name="morphe_sb_vote_failed_unknown_error">Tidak dapat memilih segmen (status: %1$s %2$s)</string>
   <string name="morphe_sb_vote_failed_forbidden">Tidak dapat memilih segmen: %s</string>
+  <string name="morphe_sb_vote_title">Beri suara pada segmen</string>
   <string name="morphe_sb_vote_category">Ubah kategori</string>
   <string name="morphe_sb_vote_no_segments">Tidak ada segmen untuk dipilih</string>
   <!-- A segment start and end time, such as "02:10 to 03:40". -->

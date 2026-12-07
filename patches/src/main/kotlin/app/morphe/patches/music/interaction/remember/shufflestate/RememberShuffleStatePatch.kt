@@ -1,6 +1,6 @@
 /*
  * Copyright 2026 Morphe.
- * https://github.com/MorpheApp/morphe-patches
+ * https://github.com/MorpheApp/morphe-patches/pull/1963
  *
  * See the included NOTICE file for GPLv3 Section 7 terms that apply to Morphe contributions.
  */
@@ -121,13 +121,18 @@ val rememberShuffleStatePatch = patch(
                     move-result v1
                     
                     add-int/lit8 v1, v1, -0x1
-                    if-eqz v1, :ignore
-                    
+                    if-eqz v1, :shuffled
+
                     sget-object v1, $enumClass->b:$enumClass
                     invoke-virtual { v0, v1 }, $shuffleClass->shuffleTracks($enumClass)V
-                    
+
+                    :shuffled
+                    const/4 v0, 0x1
+                    return v0
+
                     :ignore
-                    return-void
+                    const/4 v0, 0x0
+                    return v0
                 """
             )
 
@@ -165,6 +170,31 @@ val rememberShuffleStatePatch = patch(
             )
 
             mutableClassDefBy(shuffleClass).methods.add(clonedMethod)
+        }
+
+        // Adding to or removing from a shuffled queue makes the app turn shuffle off and keep
+        // the current order. Shuffle is applied again only once the app holds another queue:
+        // a new playback replaces or clears the contents of the queue, or it swaps in a
+        // different queue.
+        SetQueueFingerprint.let {
+            it.method.addInstruction(
+                it.instructionMatches.last().index + 1,
+                "invoke-static { }, $EXTENSION_CLASS->onQueueReplaced()V"
+            )
+        }
+
+        ReplaceQueueContentsFingerprint.let {
+            it.method.addInstruction(
+                it.instructionMatches.last().index,
+                "invoke-static { }, $EXTENSION_CLASS->onQueueReplaced()V"
+            )
+        }
+
+        ClearQueueFingerprint.let {
+            it.method.addInstruction(
+                it.instructionMatches.last().index,
+                "invoke-static { }, $EXTENSION_CLASS->onQueueCleared()V"
+            )
         }
 
         musicVideoIdHook("$EXTENSION_CLASS->applySavedShuffleState(Ljava/lang/String;)V")

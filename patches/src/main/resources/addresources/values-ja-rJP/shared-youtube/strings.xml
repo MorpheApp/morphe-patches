@@ -17,10 +17,15 @@
         <string name="summary_key">"First 'item' text
 Second \"item\" text"</string>
 
+    Optional <setting key>_ai_hint strings are only read by the AI settings search and are never
+    shown in the app. Use them to describe what a setting does, or the problem it fixes, in
+    everyday words that are not already in the title or summary.
+
 -->
 <resources>
   <!-- layout.theme.splashAnimationPatch -->
   <string name="morphe_splash_screen_style_title">起動時のアニメーション</string>
+  <string name="morphe_splash_screen_style_ai_hint">アプリ起動時に表示されるアニメーションロゴ</string>
   <string name="morphe_splash_screen_style_entry_1">無効</string>
   <string name="morphe_splash_screen_style_entry_2">カラー</string>
   <string name="morphe_splash_screen_style_entry_3">Morphe（カラー）</string>
@@ -30,6 +35,7 @@ Second \"item\" text"</string>
   <string name="morphe_restart_first_run">設定を完了するには再起動してください</string>
   <!-- layout.branding.baseCustomBrandingPatch -->
   <string name="morphe_custom_branding_name_title">アプリ名</string>
+  <string name="morphe_custom_branding_name_ai_hint">ランチャーのアプリアイコンの下に表示される名前</string>
   <!-- layout.theme.baseThemePatch -->
   <string name="morphe_theme_color_dark_title">ダークモードのテーマ</string>
   <string name="morphe_theme_color_dark_entry_2">ピュアブラック</string>
@@ -95,6 +101,7 @@ Second \"item\" text"</string>
 
 アイコンをすべての場所で変更するには、「App icon」パッチのパッチ オプションで変更した上で再度パッチを適用してください"</string>
   <string name="morphe_custom_branding_notification_icon_title">通知アイコン</string>
+  <string name="morphe_custom_branding_notification_icon_ai_hint">ステータスバーと通知に表示される小さなアイコン</string>
   <string name="morphe_custom_branding_notification_icon_entry_1">アプリアイコンに合わせる</string>
   <string name="morphe_custom_branding_notification_icon_entry_3">Morphe Play</string>
   <!-- misc.dns.checkWatchHistoryDomainNameResolutionPatch -->
@@ -106,6 +113,7 @@ Second \"item\" text"</string>
   <string name="morphe_spoof_video_streams_summary">"互換性のある動画ストリームを取得することによって、動画の再生が止まる問題を多くの環境で解決します
 
 YouTube Premium を利用している場合、この設定は必要ない場合があります"</string>
+  <string name="morphe_spoof_video_streams_ai_hint">再生できない、読み込みやバッファリングが続く、または再生エラーや「コンテンツを利用できません」と表示されるビデオを修正します</string>
   <string name="morphe_spoof_video_streams_no_clients_toast">クライアントの動画ストリームを取得できませんでした</string>
   <!-- 'Default client' must use the same translation as morphe_spoof_video_streams_client_type_title -->
   <string name="morphe_spoof_video_streams_client_failing_dialog_title">デフォルト クライアントが動作しません</string>
@@ -233,6 +241,7 @@ document.addEventListener('DOMContentLoaded', () =&gt; {
   <string name="morphe_disable_notification_media_seekbar_title">シークバーでのシーク操作を無効化</string>
   <string name="morphe_disable_notification_media_seekbar_summary">通知パネルとロック画面に表示されるプレーヤーのシークバーでのシーク操作を無効にします</string>
   <string name="morphe_seek_notification_media_prev_next_title"><b>次</b> &amp; <b>前</b>ボタンでシーク</string>
+  <string name="morphe_seek_notification_media_prev_next_ai_hint">通知およびロック画面のボタンを、トラックの変更ではなく早送り・巻き戻しにする</string>
   <string name="morphe_seek_notification_media_prev_next_summary">メディア通知、ロック画面、ヘッドフォンの操作を、動画切替ではなくシークに変更します</string>
   <string name="morphe_seek_notification_media_rewind_length_title">巻き戻し時間</string>
   <string name="morphe_seek_notification_media_rewind_length_summary">前の動画ボタンでの巻き戻し秒数</string>
@@ -255,6 +264,7 @@ document.addEventListener('DOMContentLoaded', () =&gt; {
   <string name="morphe_force_original_audio_summary">オリジナルの音声トラック (言語) を常に再生します。オートダビングを含む吹き替えの音声トラックは再生されなくなります</string>
   <!-- misc.audio.silence.skipSilencePatch -->
   <string name="morphe_skip_silence_title">無音の区間をスキップ</string>
+  <string name="morphe_skip_silence_ai_hint">音のない静かな部分をスキップする</string>
   <string name="morphe_skip_silence_summary">動画内の無音の部分や会話などの間を自動的にスキップします</string>
   <string name="morphe_skip_silence_minimum_pause_title">スキップする区間の長さのしきい値</string>
   <string name="morphe_skip_silence_minimum_pause_summary">この値よりも短い無音の部分や会話などの間はスキップ (短縮) しません。設定後に再生を開始する動画から適用されます</string>
@@ -312,6 +322,7 @@ AIに短いコードをリクエストするか、コードを分割して貼り
   <string name="morphe_replace_links_with_shortener_summary">動画の共有 URL を短縮ドメインである \'youtu.be\' に固定します</string>
   <!-- video.quality.rememberVideoQualityPatch -->
   <string name="morphe_remember_video_quality_last_selected_title">画質を保存</string>
+  <string name="morphe_remember_video_quality_last_selected_ai_hint">アプリによる変更ではなく、選択した解像度を維持する</string>
   <string name="morphe_remember_video_quality_last_selected_summary">画質メニューでの画質の変更を、設定の [デフォルトの画質] に反映し、すべての動画に適用します</string>
   <string name="morphe_remember_video_quality_last_selected_toast_title">画質変更の通知</string>
   <string name="morphe_remember_video_quality_last_selected_toast_summary">設定の [デフォルトの画質] または [ショートのデフォルトの画質] に新しい値が保存されたときに通知を表示します</string>
@@ -366,6 +377,7 @@ YouTube Premium を利用している場合、この設定は必要ない可能�
   <string name="morphe_external_potoken_provider_expired_dialog_turn_on">オンにする</string>
   <!-- misc.spoof.appversion.spoofAppVersionPatch -->
   <string name="morphe_spoof_app_version_title">アプリのバージョンを偽装</string>
+  <string name="morphe_spoof_app_version_ai_hint">アプリの以前のルックアンドフィールとレイアウトに戻す</string>
   <string name="morphe_spoof_app_version_summary">古いバージョンのアプリを使用しているとサーバーに認識させて、以前の UI デザインや機能を復元します</string>
   <string name="morphe_spoof_app_version_user_dialog_message">"アプリのバージョンが古いバージョンに偽装されます。
 
@@ -476,6 +488,7 @@ YouTube Premium を利用している場合、この設定は必要ない可能�
   <string name="morphe_change_start_page_entry_search">検索</string>
   <string name="morphe_change_start_page_entry_subscriptions">登録チャンネル</string>
   <string name="morphe_change_start_page_title">スタート画面</string>
+  <string name="morphe_change_start_page_ai_hint">サブスクリプション、探索、ライブラリなど、アプリ起動時に開くタブまたはページ</string>
   <string name="morphe_action_buttons_screen_title">アクション ボタン</string>
   <string name="morphe_flyout_menu_screen_title">フライアウト メニュー</string>
   <string name="morphe_miniplayer_screen_title">ミニプレーヤー</string>
@@ -488,14 +501,15 @@ YouTube Premium を利用している場合、この設定は必要ない可能�
   <string name="morphe_download_force_4k_title">4Kダウンロードの強制有効化</string>
   <string name="morphe_glass_opacity_title">グラスの不透明度</string>
   <string name="morphe_header_logo_title">ヘッダーロゴ</string>
+  <string name="morphe_header_logo_ai_hint">ホーム画面の左上隅にあるロゴ</string>
   <string name="morphe_hide_action_bar_title">アクションバーを非表示</string>
   <string name="morphe_hide_cast_button_title">キャストボタンを非表示</string>
   <string name="morphe_hide_comments_button_title">コメントボタンを非表示</string>
   <string name="morphe_hide_comments_community_guidelines_title">コミュニティ ガイドラインを非表示</string>
   <string name="morphe_hide_comments_emoji_button_title">絵文字ボタンを非表示</string>
-  <string name="morphe_hide_comments_gif_button_title">GIFボタンを非表示</string>
-  <string name="morphe_hide_comments_gifs_and_images_summary">コメントや返信に添付されたGIFと画像を非表示にします</string>
-  <string name="morphe_hide_comments_gifs_and_images_title">GIFと画像を非表示</string>
+  <string name="morphe_hide_comments_gif_button_title">GIF ボタンを非表示</string>
+  <string name="morphe_hide_comments_gifs_and_images_summary">コメントや返信に添付された GIF や画像を非表示にします</string>
+  <string name="morphe_hide_comments_gifs_and_images_title">GIF と画像を非表示</string>
   <string name="morphe_hide_comments_info_button_title">情報ボタン (i アイコン) を非表示</string>
   <string name="morphe_hide_comments_timestamp_button_title">タイムスタンプ ボタンを非表示</string>
   <string name="morphe_hide_horizontal_shelves_title">横スクロール欄を非表示</string>

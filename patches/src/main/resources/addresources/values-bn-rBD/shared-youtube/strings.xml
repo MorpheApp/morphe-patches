@@ -17,10 +17,15 @@
         <string name="summary_key">"First 'item' text
 Second \"item\" text"</string>
 
+    Optional <setting key>_ai_hint strings are only read by the AI settings search and are never
+    shown in the app. Use them to describe what a setting does, or the problem it fixes, in
+    everyday words that are not already in the title or summary.
+
 -->
 <resources>
   <!-- layout.theme.splashAnimationPatch -->
   <string name="morphe_splash_screen_style_title">স্টার্টআপ অ্যানিমেশন</string>
+  <string name="morphe_splash_screen_style_ai_hint">অ্যাপটি চালু হওয়ার সময় প্রদর্শিত অ্যানিমেটেড লোগো</string>
   <string name="morphe_splash_screen_style_entry_1">বন্ধ রাখুন</string>
   <string name="morphe_splash_screen_style_entry_2">রং</string>
   <string name="morphe_splash_screen_style_entry_3">Morphe কালার</string>
@@ -30,6 +35,7 @@ Second \"item\" text"</string>
   <string name="morphe_restart_first_run">সেটআপ সম্পন্ন করতে রিস্টার্ট করুন</string>
   <!-- layout.branding.baseCustomBrandingPatch -->
   <string name="morphe_custom_branding_name_title">অ্যাপের নাম</string>
+  <string name="morphe_custom_branding_name_ai_hint">লঞ্চারের অ্যাপ আইকনের নিচে প্রদর্শিত নাম</string>
   <!-- layout.theme.baseThemePatch -->
   <string name="morphe_theme_color_dark_title">ডার্ক থিমের পটভূমি</string>
   <string name="morphe_theme_color_dark_entry_2">খাঁটি কালো</string>
@@ -95,6 +101,7 @@ Second \"item\" text"</string>
 
 সব জায়গায় আইকন পরিবর্তন করতে, আবার প্যাচ করুন এবং 'অ্যাপ আইকন' প্যাচ বিকল্পটি পরিবর্তন করুন"</string>
   <string name="morphe_custom_branding_notification_icon_title">নোটিফিকেশন আইকন</string>
+  <string name="morphe_custom_branding_notification_icon_ai_hint">স্ট্যাটাস বার এবং নোটিফিকেশনের ছোট আইকন</string>
   <string name="morphe_custom_branding_notification_icon_entry_1">অ্যাপ আইকন মেলান</string>
   <string name="morphe_custom_branding_notification_icon_entry_3">Morphe প্লে</string>
   <!-- misc.dns.checkWatchHistoryDomainNameResolutionPatch -->
@@ -106,6 +113,7 @@ Second \"item\" text"</string>
   <string name="morphe_spoof_video_streams_summary">"বেশিরভাগ ব্যবহারকারীর জন্য প্লেব্যাক সমস্যা সমাধান করে একটি সামঞ্জস্যপূর্ণ ভিডিও স্ট্রিম অনুরোধ করে।
 
 আপনি যদি YouTube Premium ব্যবহারকারী হন, তবে এই সেটিংসের প্রয়োজন নাও হতে পারে।"</string>
+  <string name="morphe_spoof_video_streams_ai_hint">যেসব ভিডিও প্লে হয় না, লোডিং বা বাফারিং হতে থাকে, অথবা প্লেব্যাক ত্রুটি বা \'content isn\'t available\' দেখায় তা সমাধান করে</string>
   <string name="morphe_spoof_video_streams_no_clients_toast">কোনো ক্লায়েন্ট স্ট্রিম আনতে পারেনি</string>
   <!-- 'Default client' must use the same translation as morphe_spoof_video_streams_client_type_title -->
   <string name="morphe_spoof_video_streams_client_failing_dialog_title">ডিফল্ট ক্লায়েন্ট কাজ করে না</string>
@@ -233,6 +241,7 @@ document.addEventListener('DOMContentLoaded', () =&gt; {
   <string name="morphe_disable_notification_media_seekbar_title">সিকবার নিষ্ক্রিয় করুন</string>
   <string name="morphe_disable_notification_media_seekbar_summary">লক স্ক্রিনে এবং বিজ্ঞপ্তি প্যানেলে সিকবার টেনে সরানো প্রতিরোধ করে</string>
   <string name="morphe_seek_notification_media_prev_next_title">পূর্ববর্তী ও পরবর্তী বোতাম দিয়ে সিক করুন</string>
+  <string name="morphe_seek_notification_media_prev_next_ai_hint">ট্র্যাক পরিবর্তন করার পরিবর্তে নোটিফিকেশন এবং লক স্ক্রিন বাটনগুলোকে সামনে এবং পেছনে স্কিপ করার ব্যবস্থা করুন</string>
   <string name="morphe_seek_notification_media_prev_next_summary">ভিডিও পরিবর্তনের পরিবর্তে মিডিয়া নোটিফিকেশন, লক স্ক্রিন এবং হেডফোনে সিক করার জন্য নিয়ন্ত্রণ পরিবর্তন করুন</string>
   <string name="morphe_seek_notification_media_rewind_length_title">রিওয়ান্ড দৈর্ঘ্য</string>
   <string name="morphe_seek_notification_media_rewind_length_summary">পূর্ববর্তী বোতাম দিয়ে রিওয়ান্ড করার জন্য সেকেন্ড সংখ্যা</string>
@@ -255,6 +264,7 @@ document.addEventListener('DOMContentLoaded', () =&gt; {
   <string name="morphe_force_original_audio_summary">ডাব করা সংস্করণের পরিবর্তে ভিডিওর মূল অডিও ট্র্যাক সবসময় প্লে করে</string>
   <!-- misc.audio.silence.skipSilencePatch -->
   <string name="morphe_skip_silence_title">নীরবতা এড়িয়ে যান</string>
+  <string name="morphe_skip_silence_ai_hint">শব্দহীন শান্ত অংশগুলো স্কিপ করুন</string>
   <string name="morphe_skip_silence_summary">ভিডিও অডিওর নীরব বিরতিগুলি স্বয়ংক্রিয়ভাবে এড়িয়ে যাওয়া হয়</string>
   <string name="morphe_skip_silence_minimum_pause_title">সর্বনিম্ন বিরতির দৈর্ঘ্য</string>
   <string name="morphe_skip_silence_minimum_pause_summary">কেবলমাত্র এই দৈর্ঘ্যের বা তার বেশি দীর্ঘ বিরতিগুলো সংক্ষিপ্ত করা হয়। পরবর্তী ভিডিও শুরু হলে এটি কার্যকর হয়</string>
@@ -312,6 +322,7 @@ AI-এর কাছে আরও ছোট কোড চান, অথবা ক
   <string name="morphe_replace_links_with_shortener_summary">ভিডিওগুলিকে সংক্ষিপ্ত \'youtu.be\' URL ফরম্যাট ব্যবহার করতে বাধ্য করে</string>
   <!-- video.quality.rememberVideoQualityPatch -->
   <string name="morphe_remember_video_quality_last_selected_title">ভিডিও গুণমান মনে রাখুন</string>
+  <string name="morphe_remember_video_quality_last_selected_ai_hint">অ্যাপটি রেজোলিউশন পরিবর্তন করার পরিবর্তে আপনার বেছে নেওয়া রেজোলিউশনটি ধরে রাখুন</string>
   <string name="morphe_remember_video_quality_last_selected_summary">ভবিষ্যতের সমস্ত ভিডিওর জন্য আপনার ম্যানুয়াল গুণমান নির্বাচন প্রযোজ্য হবে</string>
   <string name="morphe_remember_video_quality_last_selected_toast_title">গুণমান পরিবর্তনের বিজ্ঞপ্তি</string>
   <string name="morphe_remember_video_quality_last_selected_toast_summary">একটি নতুন ডিফল্ট গুণমান সংরক্ষিত হলে একটি বিজ্ঞপ্তি দেখায়</string>
@@ -366,6 +377,7 @@ PotHelper ডাউনলোড করতে এখানে ট্যাপ ক
   <string name="morphe_external_potoken_provider_expired_dialog_turn_on">চালু করুন</string>
   <!-- misc.spoof.appversion.spoofAppVersionPatch -->
   <string name="morphe_spoof_app_version_title">অ্যাপের সংস্করণ স্পুফ করুন</string>
+  <string name="morphe_spoof_app_version_ai_hint">অ্যাপের একটি পুরনো লুক এবং লেআউট ফিরিয়ে আনুন</string>
   <string name="morphe_spoof_app_version_summary">পুরোনো ইউজার ইন্টারফেস (UI) ফিচারগুলো ফিরিয়ে আনতে সার্ভারকে এমনভাবে বিভ্রান্ত করে যেন মনে হয় আপনি অ্যাপের একটি পুরোনো সংস্করণ ব্যবহার করছেন</string>
   <string name="morphe_spoof_app_version_user_dialog_message">"অ্যাপের ভার্সন একটি পুরোনো ভার্সনে স্পুফ করা হবে।
 
@@ -476,6 +488,7 @@ PotHelper ডাউনলোড করতে এখানে ট্যাপ ক
   <string name="morphe_change_start_page_entry_search">অনুসন্ধান</string>
   <string name="morphe_change_start_page_entry_subscriptions">সাবস্ক্রিপশন</string>
   <string name="morphe_change_start_page_title">শুরুর পৃষ্ঠা</string>
+  <string name="morphe_change_start_page_ai_hint">অ্যাপটি কোন ট্যাব বা পেজে খুলবে, যেমন সাবস্ক্রিপশন, এক্সপ্লোর বা লাইব্রেরি</string>
   <string name="morphe_action_buttons_screen_title">অ্যাকশন বোতাম</string>
   <string name="morphe_flyout_menu_screen_title">ফ্লাইআউট মেনু</string>
   <string name="morphe_miniplayer_screen_title">মিনিপ্লেয়ার</string>
@@ -488,6 +501,7 @@ PotHelper ডাউনলোড করতে এখানে ট্যাপ ক
   <string name="morphe_download_force_4k_title">4K ডাউনলোড সহজলভ্যতা বাধ্যতামূলক করুন</string>
   <string name="morphe_glass_opacity_title">গ্লাস অস্বচ্ছতা</string>
   <string name="morphe_header_logo_title">হেডার লোগো</string>
+  <string name="morphe_header_logo_ai_hint">হোম স্ক্রিনের উপরের বাম কোণের লোগোটি</string>
   <string name="morphe_hide_action_bar_title">অ্যাকশন বার লুকান</string>
   <string name="morphe_hide_cast_button_title">কাস্ট বোতাম লুকান</string>
   <string name="morphe_hide_comments_button_title">কমেন্টস বোতামটি লুকান</string>
