@@ -1631,6 +1631,7 @@ public final class LyricsPanelView extends FrameLayout
                     tag.animate().alpha(1f).setDuration(SECTION_TAG_FADE_IN_MILLIS).start();
                 } else {
                     FrameLayout tagRow = new FrameLayout(context);
+                    tagRow.setClipChildren(false);
                     tagRow.addView(tag, tagLayoutParams(isRight));
                     asRow(lineRows.get(i)).addView(tagRow, 0, tagRowLayoutParams(i, showSection));
                     sectionTags.set(i, tag);
@@ -2526,6 +2527,8 @@ public final class LyricsPanelView extends FrameLayout
             gv.setHasTagBelow(showSection && (sectionTag != null || agentTag != null));
         }
         FrameLayout tagRow = new FrameLayout(context);
+        // The agent tag sits on the opposite side with a negative inset; the row must not clip it.
+        tagRow.setClipChildren(false);
         if (sectionTag != null) {
             tagRow.addView(sectionTag, tagLayoutParams(isRightAligned));
         }
