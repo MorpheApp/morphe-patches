@@ -8,11 +8,11 @@
 package app.morphe.patches.music.interaction.jam
 
 import app.morphe.patcher.Fingerprint
-import app.morphe.patcher.Match
 import app.morphe.patcher.InstructionLocation.MatchAfterImmediately
 import app.morphe.patcher.InstructionLocation.MatchAfterWithin
 import app.morphe.patcher.InstructionLocation.MatchBeforeImmediately
 import app.morphe.patcher.InstructionLocation.MatchBeforeWithin
+import app.morphe.patcher.Match
 import app.morphe.patcher.checkCast
 import app.morphe.patcher.fieldAccess
 import app.morphe.patcher.literal
@@ -291,7 +291,7 @@ internal object QueueLaneAttachListenerFingerprint : Fingerprint(
     definingClass = { laneType() },
     returnType = { "V" },
     parameters = {
-        DisplayedQueueAttachListenerFingerprint.originalMethod.parameterTypes.map { it.toString() }
+        DisplayedQueueAttachListenerFingerprint.originalMethod.parameterTypes
     },
     custom = { method, _ ->
         method.name == DisplayedQueueAttachListenerFingerprint.originalMethod.name
@@ -302,7 +302,7 @@ internal object QueueLaneDetachListenerFingerprint : Fingerprint(
     definingClass = { laneType() },
     returnType = { "V" },
     parameters = {
-        DisplayedQueueDetachListenerFingerprint.originalMethod.parameterTypes.map { it.toString() }
+        DisplayedQueueDetachListenerFingerprint.originalMethod.parameterTypes
     },
     custom = { method, _ ->
         method.name == DisplayedQueueDetachListenerFingerprint.originalMethod.name
