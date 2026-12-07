@@ -10,6 +10,9 @@
 
 package app.morphe.patches.shared.misc.settings.preference
 
+import app.morphe.patches.util.resource.BaseResource
+import app.morphe.patcher.xml.XmlElement
+
 /**
  * A switch preference.
  *
@@ -20,6 +23,7 @@ package app.morphe.patches.shared.misc.settings.preference
  * @param tag The preference tag.
  * @param icon The preference icon resource name.
  * @param layout Layout declaration.
+ * @param dependency The key of another preference that this preference depends on.
  */
 class SwitchPreference(
     key: String? = null,
@@ -29,5 +33,11 @@ class SwitchPreference(
     tag: String = "app.morphe.extension.shared.settings.preference.BooleanSettingPreference",
     icon: String? = null,
     iconBold: String? = null,
-    layout: String? = null
-) : BasePreference(key, titleKey, summaryKey, icon, iconBold, layout, tag)
+    layout: String? = null,
+    val dependency: String? = null
+) : BasePreference(key, titleKey, summaryKey, icon, iconBold, layout, tag) {
+    override fun serialize(parent: XmlElement, index: Int, resourceCallback: (BaseResource) -> Unit) =
+        super.serialize(parent, index, resourceCallback).apply {
+            dependency?.let { setAttribute("android:dependency", it) }
+        }
+}
