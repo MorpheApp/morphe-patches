@@ -11,6 +11,7 @@ package app.morphe.extension.youtube.patches.captions;
 import static app.morphe.extension.youtube.patches.captions.CaptionAppearanceStyle.declaredCaptionStyle;
 import static app.morphe.extension.youtube.patches.captions.CaptionAppearanceStyle.hasUserBackgroundPreference;
 import static app.morphe.extension.youtube.patches.captions.CaptionAppearanceStyle.hasUserEdgePreference;
+import static app.morphe.extension.youtube.patches.captions.CaptionAppearanceStyle.hasUserFontPreference;
 
 import android.content.Context;
 import android.graphics.Canvas;
@@ -64,6 +65,7 @@ public final class NativeCaptionFormatting {
         @Nullable Style patch_getCaptionStyle();
         boolean patch_hasSameWindowRowPlacement(Object other);
         default boolean patch_hasPublisherPlacement() { return false; }
+        default boolean patch_hasProtectedPublisherTrack() { return false; }
         default int patch_getPublisherAnchor() { return 0; }
         default int patch_getPublisherHorizontalPercent() { return -1; }
     }
@@ -79,10 +81,12 @@ public final class NativeCaptionFormatting {
         int patch_getUserLineColor();
         int patch_getUserWindowColor();
         void patch_setUserWindowColor(int color);
+        default void patch_setCaptionFontSize(float size) {}
     }
 
     public interface AlternateWindow extends Window {
         int patch_resolvedLineBackground();
+        Object patch_getDirectionalMeasureRow();
     }
 
     public interface Pen {
@@ -96,6 +100,7 @@ public final class NativeCaptionFormatting {
         int patch_getLegacyForegroundOpacity();
         int patch_getPenEdge();
         String patch_getPenEdgeColor();
+        default String patch_getResolvedPublisherEdgeColor() { return null; }
         int patch_getForegroundOpacity();
         @Nullable SegmentBackground patch_getSegmentBackground();
     }
@@ -158,19 +163,22 @@ public final class NativeCaptionFormatting {
                 WINDOW_APPEARANCE.getOrDefault(view, CaptionAppearanceStyle.DEFAULT))) return false;
         Object previousCue = window.patch_getStyledCue();
         if (previousCue == nextCue) return true;
+        if (PublisherCaptionPolicy.protects(previousCue) != PublisherCaptionPolicy.protects(nextCue)) return false;
         if (hasPublisherPlacement(previousCue) != hasPublisherPlacement(nextCue)) return false;
+        // The Web width constraint follows ah, so the bound window must not keep an older ah.
+        if (previousCue instanceof Cue previous && nextCue instanceof Cue next
+                && next.patch_hasPublisherPlacement()
+                && previous.patch_getPublisherHorizontalPercent() != next.patch_getPublisherHorizontalPercent()) return false;
+
         // The presenter uses the new cue for outer positioning, but the bound window
         // still reads its own cue for horizontal row alignment and scrolling.
         if (nextCue instanceof Cue next && !next.patch_hasSameWindowRowPlacement(previousCue)) return false;
         if (previousCue instanceof StableCaptionBlocks.Cue previousText
                 && nextCue instanceof StableCaptionBlocks.Cue nextText) {
-            CharSequence previousFull = previousText.patch_getOriginalCaptionFull();
-            CharSequence nextFull = nextText.patch_getOriginalCaptionFull();
-            // YouTube exposes the currently visible prefix and the complete text used for
-            // measurement separately. The presenter only compares the visible prefix.
-            if ((hasPendingCaptionText(previousText, previousFull)
-                    || hasPendingCaptionText(nextText, nextFull))
-                    && !Objects.equals(previousFull, nextFull)) return false;
+            // The native window measures the full styled text independently of the visible prefix.
+            // Equal lengths do not imply equal spans (for example, a reserved font-size change).
+            if (!Objects.equals(previousText.patch_getOriginalCaptionFull(),
+                    nextText.patch_getOriginalCaptionFull())) return false;
         }
         Style previous = style(previousCue);
         Style next = style(nextCue);
@@ -180,11 +188,6 @@ public final class NativeCaptionFormatting {
         return previous == next || (Objects.equals(color(previous), color(next))
                 && Objects.equals(opacity(previous), opacity(next))
                 && Objects.equals(windowStyle(previous), nextWindow));
-    }
-
-    private static boolean hasPendingCaptionText(StableCaptionBlocks.Cue cue, @Nullable CharSequence full) {
-        CharSequence visible = cue.patch_getOriginalCaptionVisible();
-        return visible != null && full != null && full.length() > visible.length();
     }
 
     /** Same precedence as the stock SubtitleWindowView row background. */
@@ -213,6 +216,35 @@ public final class NativeCaptionFormatting {
         view.invalidate();
     }
 
+    /** Resolve the Web pen color once, before either native parser path constructs spans. */
+    @Nullable
+    public static String readPublisherEdgeColor(Attributes attrs) {
+        try {
+            if (TranslatedCaptionPensPatch.isAutoTranslated() || TranslatedCaptionPensPatch.isParsedAutomatic()
+                    || attrs.getValue("p") != null) return null;
+            int edge = value(attrs, "et", 4, 0);
+            if (edge == 0) return null;
+            Integer opacity = value(attrs, "fo", 255, attrs.getValue("fo") == null ? 255 : null);
+            if (opacity == null) return null;
+            String raw = attrs.getValue("ec");
+            Integer rgb = hexColor(raw);
+            if (raw != null && rgb == null) return null;
+            int color = publisherEdgeColor(rgb, opacity);
+            return "#" + Long.toHexString((1L << 32) | Integer.toUnsignedLong(color))
+                    .substring(1).toUpperCase(Locale.ROOT);
+        } catch (Exception ex) {
+            Logger.printException(() -> "readPublisherEdgeColor failure", ex);
+            return null;
+        }
+    }
+
+    static int publisherEdgeColor(@Nullable Integer rgb, int foregroundOpacity) {
+        // Preserve the established invisible-spacer guard. Explicit Web edge colors
+        // otherwise retain their own alpha; the default follows foreground opacity.
+        int alpha = foregroundOpacity == 0 ? 0 : rgb == null ? foregroundOpacity : 255;
+        return (alpha << 24) | (rgb == null ? 0x222222 : rgb);
+    }
+
     public static void appendLegacyEmphasis(StringBuilder tags, Object source, boolean closing) {
         Pen pen = (Pen) source;
         int family = pen.patch_getFontFamily();
@@ -237,7 +269,8 @@ public final class NativeCaptionFormatting {
                 pen.patch_getLegacyForegroundOpacity() - 1, supportsFont(family) ? family : 0,
                 offset == 0 || offset == 2 ? offset : 1, edge, edgeColor, ruby,
                 TranslatedCaptionPensPatch.isAutoTranslated() ? 0 : pen.patch_getHorizontalGroup(),
-                pen.patch_getCaptionSize() < 0 ? 100 : pen.patch_getCaptionSize());
+                pen.patch_getCaptionSize() < 0 ? 100 : pen.patch_getCaptionSize(),
+                pen.patch_getResolvedPublisherEdgeColor() != null);
         String emphasis = legacyEmphasis(pen.patch_isBold(), pen.patch_isUnderlined(), closing);
         if (!closing) tags.append(emphasis);
         if (!style.isDefault()) tags.append(closing ? "</" : "<").append(LegacyCaptionPen.tag(style)).append('>');
@@ -247,6 +280,25 @@ public final class NativeCaptionFormatting {
     static String legacyEmphasis(boolean bold, boolean underline, boolean closing) {
         if (closing) return underline ? (bold ? "</u></b>" : "</u>") : (bold ? "</b>" : "");
         return bold ? (underline ? "<b><u>" : "<b>") : (underline ? "<u>" : "");
+    }
+
+    /** Replace the native publisher size before script spans measure their baseline. */
+    public static void applyPublisherSize(Spannable text, Object source) {
+        try {
+            if (!(source instanceof Pen pen)) return;
+            int size = pen.patch_getCaptionSize();
+            if (size < 0 || size >= 100) return;
+            for (RelativeSizeSpan span : text.getSpans(0, text.length(), RelativeSizeSpan.class)) {
+                // The Rich parser creates one plain size span covering this pen's entire segment.
+                if (span.getClass() != RelativeSizeSpan.class || text.getSpanStart(span) != 0
+                        || text.getSpanEnd(span) != text.length()) continue;
+                int flags = text.getSpanFlags(span);
+                text.removeSpan(span);
+                text.setSpan(new RelativeSizeSpan(publisherSizeScale(size)), 0, text.length(), flags);
+            }
+        } catch (Exception ex) {
+            Logger.printException(() -> "applyPublisherSize failure", ex);
+        }
     }
 
     public static void applyPen(SpannableStringBuilder text, Object source) {
@@ -272,7 +324,7 @@ public final class NativeCaptionFormatting {
         if ((edge == 1 || edge == 2) && opacity > 0) {
             try {
                 text.setSpan(new AuthorEdge(edge, Color.parseColor(pen.patch_getPenEdgeColor()),
-                                Math.min(255, opacity)),
+                                Math.min(255, opacity), pen.patch_getResolvedPublisherEdgeColor() != null),
                         0, text.length(), Spanned.SPAN_EXCLUSIVE_EXCLUSIVE);
             } catch (IllegalArgumentException ex) {
                 Logger.printDebug(() -> "Invalid pen edge color", ex);
@@ -298,56 +350,85 @@ public final class NativeCaptionFormatting {
         if (style.opacity() == 0 || style.edge() == 0) return;
         int opacity = style.opacity() < 0 ? 255 : style.opacity();
         if (style.edge() == 3) {
-            if (style.ruby() == 1 || style.ruby() == 4 || style.ruby() == 5) {
-                // Ruby delimiters are not word boundaries in the native fallback text.
-                // Wait for a validated group before applying its authored outline.
-                text.setSpan(new LegacyRubyOutline(style.edgeColor(), opacity), start, end, flags);
+            int color = style.edgeColor();
+            if (!style.resolvedEdge()) {
+                color = (color & 0xFFFFFF) | ((Color.alpha(color) * opacity / 255) << 24);
             }
-            applyLegacyOutline(text, start, end, style.edgeColor(), opacity);
+            boolean incomplete = applyLegacyOutline(text, start, end, color, opacity, false);
+            if (incomplete || style.ruby() == 1 || style.ruby() == 4 || style.ruby() == 5) {
+                // Preserve unresolved author metadata for indivisible Ruby/directional cells.
+                // The ordinary horizontal layout still uses only the native-safe outline spans.
+                text.setSpan(new DeferredLegacyOutline(color, opacity), start, end, flags);
+            }
         } else {
-            text.setSpan(new LegacyEdge(style.edge(), style.edgeColor(), opacity), start, end, flags);
+            text.setSpan(new LegacyEdge(style.edge(), style.edgeColor(), opacity, style.resolvedEdge()), start, end, flags);
         }
     }
 
     static CharSequence resolveLegacyRubyOutline(CharSequence content) {
-        if (!(content instanceof Spanned spans)) return content;
-        var outlines = spans.getSpans(0, content.length(), LegacyRubyOutline.class);
+        return resolveDeferredOutline(content, false);
+    }
+
+    static CharSequence resolveLegacyDirectionalOutline(CharSequence content) {
+        return resolveDeferredOutline(content, true);
+    }
+
+    private static CharSequence resolveDeferredOutline(CharSequence content, boolean directional) {
+        if (!(content instanceof Spanned spans)
+                || spans.nextSpanTransition(-1, content.length(), DeferredLegacyOutline.class) == content.length()) return content;
+        var outlines = spans.getSpans(0, content.length(), DeferredLegacyOutline.class);
         if (outlines.length == 0) return content;
         SpannableString result = new SpannableString(content);
-        for (LegacyRubyOutline outline : outlines) {
+        for (DeferredLegacyOutline outline : outlines) {
             int start = spans.getSpanStart(outline);
             int end = spans.getSpanEnd(outline);
-            result.removeSpan(outline);
-            applyLegacyOutline(result, start, end, outline.color, outline.opacity);
+            boolean incomplete = applyLegacyOutline(result, start, end, outline.color, outline.opacity, directional);
+            if (!incomplete) result.removeSpan(outline);
         }
         return result;
     }
 
-    private static void applyLegacyOutline(Spannable text, int start, int end, int edgeColor, int opacity) {
-        int alpha = Color.alpha(edgeColor) * opacity / 255;
-        int color = (edgeColor & 0xFFFFFF) | (alpha << 24);
+    private static boolean applyLegacyOutline(Spannable text, int start, int end, int color, int opacity,
+                                               boolean directional) {
         var words = OUTLINE_WORDS.matcher(text).region(start, end);
         BreakIterator lineBreaks = BreakIterator.getLineInstance(Locale.ROOT);
+        BreakIterator graphemes = directional ? BreakIterator.getCharacterInstance(Locale.ROOT) : null;
+        if (graphemes != null) graphemes.setText(text.toString());
+        boolean incomplete = false;
         while (words.find()) {
             int wordEnd = words.end();
             int wordStart = legacyOutlineWordStart(text, words.start(), wordEnd);
             // Replacing only part of a word can change shaping and wrapping.
-            if (wordStart == wordEnd || !isWholeLegacyOutlineWord(text, wordStart, wordEnd, lineBreaks)
+            if (wordStart == wordEnd) continue;
+            ReplacementSpan[] replacements = text.getSpans(wordStart, wordEnd, ReplacementSpan.class);
+            if (replacements.length == 1 && replacements[0] instanceof LegacyOutline
+                    && text.getSpanStart(replacements[0]) <= wordStart
+                    && text.getSpanEnd(replacements[0]) >= wordEnd) continue;
+            if (!(directional ? graphemes.isBoundary(wordStart) && graphemes.isBoundary(wordEnd)
+                        && isSafeLegacyOutlineRun(text, wordStart, wordEnd)
+                    : isWholeLegacyOutlineWord(text, wordStart, wordEnd, lineBreaks))
                     || text.nextSpanTransition(wordStart, wordEnd, MetricAffectingSpan.class) < wordEnd
-                    || text.getSpans(wordStart, wordEnd, ReplacementSpan.class).length != 0
-                    || text.getSpans(wordStart, wordEnd, UnderlineSpan.class).length != 0) continue;
+                    || replacements.length != 0
+                    || text.getSpans(wordStart, wordEnd, UnderlineSpan.class).length != 0) {
+                incomplete = true;
+                continue;
+            }
             var colors = text.getSpans(wordStart, wordEnd, ForegroundColorSpan.class);
             Integer foreground = null;
             if (colors.length != 0) {
                 foreground = colors[0].getForegroundColor();
-                if (!hasUniformLegacyForeground(text, wordStart, wordEnd, foreground)) continue;
+                if (!hasUniformLegacyForeground(text, wordStart, wordEnd, foreground)) {
+                    incomplete = true;
+                    continue;
+                }
             }
             var outline = newNativeOutline(null, color);
             if (outline != null) {
                 text.setSpan(new LegacyOutline(outline, foreground, opacity),
                         wordStart, wordEnd, Spanned.SPAN_EXCLUSIVE_EXCLUSIVE);
-            }
+            } else incomplete = true;
         }
+        return incomplete;
     }
 
     static int legacyOutlineWordStart(CharSequence text, int start, int end) {
@@ -360,6 +441,13 @@ public final class NativeCaptionFormatting {
         if (start > 0 && text.charAt(start - 1) != '\u200b'
                 && !Character.isWhitespace(text.charAt(start - 1))) return false;
         if (end < text.length() && !Character.isWhitespace(text.charAt(end))) return false;
+        if (!isSafeLegacyOutlineRun(text, start, end)) return false;
+        // A replacement must not hide ordinary break opportunities, such as between CJK glyphs.
+        lineBreaks.setText(text.subSequence(start, end).toString());
+        return lineBreaks.next() == end - start;
+    }
+
+    static boolean isSafeLegacyOutlineRun(CharSequence text, int start, int end) {
         // The stock outline measures and draws a replacement as one run without bidi context.
         for (int i = start; i < end; ) {
             int codePoint = Character.codePointAt(text, i);
@@ -374,9 +462,7 @@ public final class NativeCaptionFormatting {
             }
             i += Character.charCount(codePoint);
         }
-        // A replacement must not hide ordinary break opportunities, such as between CJK glyphs.
-        lineBreaks.setText(text.subSequence(start, end).toString());
-        return lineBreaks.next() == end - start;
+        return true;
     }
 
     private static boolean hasUniformLegacyForeground(Spanned text, int start, int end, int color) {
@@ -398,7 +484,10 @@ public final class NativeCaptionFormatting {
     private static void applyFont(Spannable text, int start, int end, int family) {
         if (!supportsFont(family)) return;
         Typeface font = font(family);
-        if (font != null) text.setSpan(new AuthorFont(font), start, end, Spanned.SPAN_EXCLUSIVE_EXCLUSIVE);
+        // Resolve the family against the native row paint before StyleSpan applies
+        // bold/italic. Otherwise a styled default Typeface can look like a user font.
+        if (font != null) text.setSpan(new AuthorFont(font, family), start, end,
+                Spanned.SPAN_EXCLUSIVE_EXCLUSIVE | (1 << Spanned.SPAN_PRIORITY_SHIFT));
     }
 
     /** Filled by the bytecode patch with the same outline span used by Rich captions. */
@@ -409,7 +498,7 @@ public final class NativeCaptionFormatting {
 
     private interface LegacyEffect {}
 
-    private record LegacyRubyOutline(int color, int opacity) implements LegacyEffect {}
+    private record DeferredLegacyOutline(int color, int opacity) implements LegacyEffect {}
 
     static final class LegacyOutline extends ReplacementSpan implements LegacyEffect {
         private final ReplacementSpan nativeOutline;
@@ -446,14 +535,14 @@ public final class NativeCaptionFormatting {
         }
     }
 
-    static float legacySizeScale(int size) {
-        // Match the stock Rich parser, including its sub-100 scale.
-        return size < 100 ? size / 100.0f : 1.0f + ((size - 100) / 100.0f) * 0.25f;
+    static float publisherSizeScale(int size) {
+        // SRV3 sizes use a quarter of the distance from 100%, including smaller text.
+        return 1.0f + ((size - 100) / 100.0f) * 0.25f;
     }
 
     static final class LegacySize extends RelativeSizeSpan {
         LegacySize(int size) {
-            super(legacySizeScale(size));
+            super(publisherSizeScale(size));
         }
 
         // Native presenters compare spans when deciding whether a window still fits its cue.
@@ -497,11 +586,11 @@ public final class NativeCaptionFormatting {
     }
 
     public static int readRubyPart(Attributes attrs, int inherited) {
-        // SRV3 documents alternate roles for the same above/below annotations.
+        // Match the Web player's ruby-position mapping (6 under, 7 over).
         int role = value(attrs, "rb", 7, inherited);
         return switch (role) {
-            case 6 -> 4;
-            case 7 -> 5;
+            case 6 -> 5;
+            case 7 -> 4;
             default -> role;
         };
     }
@@ -576,19 +665,14 @@ public final class NativeCaptionFormatting {
                     canvas.translate(row.getPaddingLeft(), 0);
                 }
                 // Android selection geometry follows the shaped runs, including bidi and wrapping.
-                Path selection = new Path();
                 paint.setAntiAlias(false);
-                for (start = 0; start < length;) {
-                    int end = spans.nextSpanTransition(start, length, SegmentBackground.class);
-                    int color = backgroundAt(spans, start, end, userColor, appearance);
-                    if (Color.alpha(color) != 0) {
-                        paint.setColor(color);
-                        drawBackgroundRange(canvas, layout, selection, paint, start, end);
-                    }
-                    start = end;
+                try {
+                    if (!NativeCaptionDirection.drawBackgrounds(canvas, layout, paint, userColor, appearance))
+                        drawBackgroundRuns(canvas, layout, new Path(), paint, userColor, appearance);
+                } finally {
+                    paint.setAntiAlias(antialias);
+                    canvas.restoreToCount(save);
                 }
-                paint.setAntiAlias(antialias);
-                canvas.restoreToCount(save);
             }
         }
         paint.setColor(original);
@@ -599,6 +683,24 @@ public final class NativeCaptionFormatting {
                                     CaptionAppearanceStyle appearance) {
         SegmentBackground[] backgrounds = text.getSpans(start, end, SegmentBackground.class);
         return appearance.lineColor(backgrounds.length == 0 ? defaultColor : backgrounds[0].resolve(defaultColor));
+    }
+
+    static void drawBackgroundRuns(Canvas canvas, Layout layout, Path selection, Paint paint,
+                                   int userColor, CaptionAppearanceStyle appearance) {
+        CharSequence text = layout.getText();
+        for (int start = 0; start < text.length();) {
+            int end = text.length();
+            int color = appearance.lineColor(userColor);
+            if (text instanceof Spanned spans) {
+                end = spans.nextSpanTransition(start, end, SegmentBackground.class);
+                color = backgroundAt(spans, start, end, userColor, appearance);
+            }
+            if (Color.alpha(color) != 0) {
+                paint.setColor(color);
+                drawBackgroundRange(canvas, layout, selection, paint, start, end);
+            }
+            start = end;
+        }
     }
 
     private static void drawRowBackground(Canvas canvas, Path path, Paint paint, int color) {
@@ -651,9 +753,11 @@ public final class NativeCaptionFormatting {
 
     private static final class AuthorFont extends MetricAffectingSpan {
         private final Typeface font;
+        private final int family;
 
-        AuthorFont(Typeface font) {
+        AuthorFont(Typeface font, int family) {
             this.font = font;
+            this.family = family;
         }
 
         @Override public void updateDrawState(TextPaint paint) {
@@ -676,6 +780,59 @@ public final class NativeCaptionFormatting {
         }
     }
 
+    // The converter positions fragments inside a fixed-width, dot-delimited row.
+    // Do not change ordinary prose or spaces in proportional fonts.
+    static boolean isPaddedMonospaceFragment(CharSequence text) {
+        int start = 0, end = text.length();
+        if (end > 256) return false;
+        while (start < end && (text.charAt(start) == '\u200b' || text.charAt(start) == ' ')) start++;
+        while (end > start && (text.charAt(end - 1) == '\u200b' || text.charAt(end - 1) == ' ')) end--;
+        if (end - start < 7 || text.charAt(start) != '.' || text.charAt(end - 1) != '.'
+                || text.charAt(start + 1) != '\u00a0' || text.charAt(start + 2) != '\u00a0'
+                || text.charAt(end - 2) != '\u00a0' || text.charAt(end - 3) != '\u00a0') return false;
+        boolean visible = false;
+        for (int i = start + 1; i < end - 1; i++) {
+            char c = text.charAt(i);
+            if (c == '\u00a0') continue;
+            if (c < ' ' || c > '~') return false;
+            visible |= c != ' ';
+        }
+        return visible;
+    }
+
+    private static CharSequence preserveMonospacePadding(CharSequence text) {
+        if (!(text instanceof Spanned spans) || !isPaddedMonospaceFragment(text)
+                || spans.getSpans(0, text.length(), ReplacementSpan.class).length != 0
+                || spans.getSpans(0, text.length(), NativeCaptionRuby.Part.class).length != 0) return text;
+        int start = text.toString().indexOf('\u00a0'), end = text.toString().lastIndexOf('\u00a0') + 1;
+        AuthorFont[] fonts = spans.getSpans(start, end, AuthorFont.class);
+        if (fonts.length != 1 || fonts[0].family != 1 || spans.getSpanStart(fonts[0]) > start
+                || spans.getSpanEnd(fonts[0]) < end) return text;
+        SpannableString result = new SpannableString(text);
+        for (int i = start; i < end;) {
+            if (text.charAt(i) != '\u00a0') { i++; continue; }
+            int next = i + 1;
+            while (next < end && text.charAt(next) == '\u00a0') next++;
+            result.setSpan(new MonospacePadding(), i, next, Spanned.SPAN_EXCLUSIVE_EXCLUSIVE);
+            i = next;
+        }
+        return result;
+    }
+
+    private static final class MonospacePadding extends ReplacementSpan {
+        @Override public int getSize(Paint paint, CharSequence text, int start, int end,
+                                     @Nullable Paint.FontMetricsInt fm) {
+            // Android can shape leading NBSPs with a fallback font even when the
+            // selected typeface contains them. Use the actual styled glyph advance.
+            return Math.round(paint.measureText("\u00a0") * (end - start));
+        }
+
+        @Override public void draw(Canvas canvas, CharSequence text, int start, int end,
+                                   float x, int top, int y, int bottom, Paint paint) {
+            // Non-breaking padding has no ink.
+        }
+    }
+
     private static class AuthorEdge extends CharacterStyle implements UpdateAppearance {
         private static final EmbossMaskFilter bevel = new EmbossMaskFilter(
                 new float[]{1, 1, 1}, 0.18f, 9, 2);
@@ -683,21 +840,26 @@ public final class NativeCaptionFormatting {
         private final int color;
         private final int opacity;
 
-        AuthorEdge(int type, int color, int opacity) {
+        private final boolean resolvedAlpha;
+
+        AuthorEdge(int type, int color, int opacity, boolean resolvedAlpha) {
             this.type = type;
             this.color = color;
             this.opacity = opacity;
+            this.resolvedAlpha = resolvedAlpha;
         }
 
         @Override public void updateDrawState(TextPaint paint) {
             if (paint.getStyle() != android.graphics.Paint.Style.FILL
                     || paint.getMaskFilter() != null
+                    || (resolvedAlpha && paint.getAlpha() == 0)
                     || (Build.VERSION.SDK_INT >= 29 && paint.getShadowLayerRadius() > 0)) return;
             if (type == 2) paint.setMaskFilter(bevel);
             float offset = type == 4 ? paint.getTextSize() * 0.0625f
                     : Math.max(1f, paint.getTextSize() * 0.065f);
             // A zero radius disables Android's shadow layer.
-            int alpha = (Color.alpha(color) * Math.min(opacity, paint.getAlpha())) / 255;
+            int alpha = resolvedAlpha ? Color.alpha(color)
+                    : (Color.alpha(color) * Math.min(opacity, paint.getAlpha())) / 255;
             paint.setShadowLayer(type == 4 ? offset : 0.25f, offset, offset, (color & 0xFFFFFF) | (alpha << 24));
         }
     }
@@ -711,8 +873,8 @@ public final class NativeCaptionFormatting {
     }
 
     private static final class LegacyEdge extends AuthorEdge implements LegacyEffect {
-        LegacyEdge(int type, int color, int opacity) {
-            super(type, color, opacity);
+        LegacyEdge(int type, int color, int opacity, boolean resolvedAlpha) {
+            super(type, color, opacity, resolvedAlpha);
         }
     }
 
@@ -735,15 +897,34 @@ public final class NativeCaptionFormatting {
         int alignment = value(attrs, "ju", 2, inherited == null ? -1 : inherited.alignment);
         int printDirection = value(attrs, "pd", 3, inherited == null ? 0 : inherited.printDirection);
         int scrollDirection = value(attrs, "sd", 3, inherited == null ? 0 : inherited.scrollDirection);
-        Integer fill = value(attrs, "wfc", 0xFFFFFF, inherited == null ? null : inherited.fillColor);
+        Integer fill = windowColor(attrs, "wfc", inherited == null ? null : inherited.fillColor);
         Integer alpha = value(attrs, "wfo", 255, inherited == null ? null : inherited.fillOpacity);
         int border = value(attrs, "wbt", Integer.MAX_VALUE, inherited == null ? 0 : inherited.border) == 1 ? 1 : 0;
-        Integer borderColor = value(attrs, "wbc", 0xFFFFFF, inherited == null ? null : inherited.borderColor);
+        Integer borderColor = windowColor(attrs, "wbc", inherited == null ? null : inherited.borderColor);
         if (alignment < 0 && printDirection == 0 && scrollDirection == 0
                 && fill == null && alpha == null && border == 0) return null;
         return new WindowStyle(alignment, printDirection == 1, fill, alpha, border, borderColor,
                 printDirection, scrollDirection,
                 printDirection >= 2 && !TranslatedCaptionPensPatch.isAutoTranslated());
+    }
+
+    @Nullable
+    private static Integer windowColor(Attributes attrs, String name, @Nullable Integer fallback) {
+        String raw = attrs.getValue(name);
+        // SRV3 XML uses CSS hexadecimal colors; retain the existing numeric representation too.
+        if (raw != null && raw.startsWith("#")) {
+            Integer rgb = hexColor(raw);
+            return rgb == null ? fallback : rgb;
+        }
+        return value(attrs, name, 0xFFFFFF, fallback);
+    }
+
+    private static final Pattern HEX_COLOR = Pattern.compile("#[0-9a-fA-F]{6}");
+
+    @Nullable
+    private static Integer hexColor(@Nullable String raw) {
+        return raw != null && HEX_COLOR.matcher(raw).matches()
+                ? Integer.parseInt(raw.substring(1), 16) : null;
     }
 
     @Nullable
@@ -779,21 +960,20 @@ public final class NativeCaptionFormatting {
 
     public static void applyWindowCue(ViewGroup view, List<CharSequence> visible, List<CharSequence> full) {
         Window window = (Window) view;
-        CaptionAppearanceStyle appearance = CaptionAppearanceStyle.forCue(window.patch_getStyledCue());
+        Object cue = window.patch_getStyledCue();
+        CaptionAppearanceStyle appearance = CaptionAppearanceStyle.forCue(cue);
         if (appearance.equals(CaptionAppearanceStyle.DEFAULT)) WINDOW_APPEARANCE.remove(view);
         else WINDOW_APPEARANCE.put(view, appearance);
-        WindowStyle style = windowStyle(style(window.patch_getStyledCue()));
-        if (style != null && (style.alignment >= 0 || style.rtl)) {
-            markLines(visible, style);
-            markLines(full, style);
-        }
+        WindowStyle style = windowStyle(style(cue));
+        CaptionViewportPatch.refreshBoundFontSize(view);
+        Object protection = PublisherCaptionPolicy.protects(cue) ? PublisherCaptionPolicy.ProtectedLine.INSTANCE : null;
+        Object alignment = style != null && (style.alignment >= 0 || style.rtl) ? style : null;
+        if (protection != null || alignment != null) markLines(visible, full, protection, alignment);
         NativeCaptionDirection.markSingleRow(view, visible, full, style);
-        var frame = window.patch_getStyledCue() instanceof StableCaptionBlocks.Cue cue
-                ? cue.patch_getBlockFrame() : null;
-        if (BilingualCaptionAppearance.independent() && frame != null && frame.nativeStyle
-                && frame.state.nativePair != null) {
-            markLines(visible, frame);
-            markLines(full, frame);
+        NativeCaptionDirection.bindMultiRow(view, visible, full, style, cue);
+        var frame = cue instanceof StableCaptionBlocks.Cue nativeCue ? nativeCue.patch_getBlockFrame() : null;
+        if (BilingualCaptionAppearance.independent() && CaptionAppearanceStyle.isNativePairFrame(frame)) {
+            markLines(visible, full, frame);
         }
         if ((style != null && style.paintsWindow()) || view.getBackground() instanceof AuthorWindowBackground
                 || appearance.overridesColor(Field.WINDOW_COLOR, Field.WINDOW_OPACITY)) {
@@ -802,21 +982,26 @@ public final class NativeCaptionFormatting {
     }
 
     public static CharSequence prepareRowText(View row, CharSequence text, int userEdge) {
-        CaptionAppearanceStyle appearance;
-        StableCaptionBlocks.Frame frame = BilingualCaptionAppearance.independent()
-                ? StableCaptionBlocks.frameOf(text) : null;
-        if (frame != null && frame.nativeStyle
-                && frame.state.nativePair != null) {
-            appearance = frame.secondaryNativeCaption()
-                    ? CaptionAppearanceStyle.bilingualSecondary() : CaptionAppearanceStyle.bilingualPrimary();
-        } else {
-            appearance = row.getParent() instanceof Window window
-                    ? CaptionAppearanceStyle.forCue(window.patch_getStyledCue()) : CaptionAppearanceStyle.current();
-        }
+        Object cue = row.getParent() instanceof Window window ? window.patch_getStyledCue() : null;
+        CaptionAppearanceStyle appearance = PublisherCaptionPolicy.protectsText(text)
+                ? CaptionAppearanceStyle.DEFAULT : CaptionAppearanceStyle.forCue(cue,
+                    BilingualCaptionAppearance.independent() ? StableCaptionBlocks.frameOf(text) : null);
+        boolean overridesFont = appearance.get(Field.FONT) >= 0;
         appearance = appearance.accessible(row.getContext());
         if (appearance.hasOutline() && (userEdge != 0
                 || (text instanceof Spanned spans && !CaptionAppearanceStyle.canDrawOutline(spans)))) {
             appearance = appearance.with(Field.SHADOW, -1);
+        }
+        if (text instanceof Spanned styled
+                && styled.nextSpanTransition(-1, text.length(), AuthorFont.class) < text.length()
+                && (overridesFont || hasUserFontPreference(row.getContext()))) {
+            // Explicit sans-serif is indistinguishable from the default native Typeface.
+            // Remove only publisher font spans, before Ruby/directional layout consumes them.
+            SpannableString adjusted = new SpannableString(text);
+            for (AuthorFont font : adjusted.getSpans(0, text.length(), AuthorFont.class)) {
+                adjusted.removeSpan(font);
+            }
+            text = adjusted;
         }
         if (text instanceof Spanned styled) {
             RichOutline[] richOutlines = styled.nextSpanTransition(-1, text.length(), RichOutline.class) < text.length()
@@ -844,7 +1029,7 @@ public final class NativeCaptionFormatting {
             if (overrideEdge || systemEdge || (effects.length != 0 && appearance.changesText())) {
                 SpannableString adjusted = new SpannableString(text);
                 for (LegacyEffect effect : effects) {
-                    if (overrideEdge || systemEdge || effect instanceof LegacyOutline || effect instanceof LegacyRubyOutline) adjusted.removeSpan(effect);
+                    if (overrideEdge || systemEdge || effect instanceof LegacyOutline || effect instanceof DeferredLegacyOutline) adjusted.removeSpan(effect);
                 }
                 if (overrideEdge || systemEdge) {
                     for (AuthorEdge edge : adjusted.getSpans(0, text.length(), AuthorEdge.class)) {
@@ -856,7 +1041,7 @@ public final class NativeCaptionFormatting {
             if (hasSoftShadow) text = suppressRichSoftShadows((Spanned) text,
                     overrideEdge || (systemEdge && userEdge == 0));
         }
-        text = appearance.applyText(NativeCaptionRuby.layoutText(text, appearance));
+        text = appearance.applyText(NativeCaptionRuby.layoutText(preserveMonospacePadding(text), appearance));
         return NativeCaptionDirection.withViewportLimit(row, text);
     }
 
@@ -903,13 +1088,20 @@ public final class NativeCaptionFormatting {
         return appearance.color(authored, Field.TEXT_COLOR, Field.TEXT_OPACITY);
     }
 
-    private static void markLines(List<CharSequence> lines, Object style) {
-        for (int i = 0, count = lines.size(); i < count; i++) {
-            CharSequence line = lines.get(i);
-            if (line.length() == 0) continue;
-            SpannableString marked = new SpannableString(line);
-            marked.setSpan(style, 0, marked.length(), Spanned.SPAN_EXCLUSIVE_EXCLUSIVE);
-            lines.set(i, marked);
+    static SpannableString markedText(CharSequence text, Object... markers) {
+        SpannableString marked = new SpannableString(text);
+        for (Object marker : markers) {
+            if (marker != null) marked.setSpan(marker, 0, marked.length(), Spanned.SPAN_EXCLUSIVE_EXCLUSIVE);
+        }
+        return marked;
+    }
+
+    private static void markLines(List<CharSequence> visible, List<CharSequence> full, Object... markers) {
+        for (List<CharSequence> lines : visible == full ? List.of(visible) : List.of(visible, full)) {
+            for (int i = 0, count = lines.size(); i < count; i++) {
+                CharSequence line = lines.get(i);
+                if (line.length() != 0) lines.set(i, markedText(line, markers));
+            }
         }
     }
 
@@ -967,6 +1159,16 @@ public final class NativeCaptionFormatting {
         }
     }
 
+    /** CSS left/right are physical sides, not paragraph-relative alignment. */
+    static Layout.Alignment publisherLayoutAlignment(WindowStyle style, Layout.Alignment fallback) {
+        return switch (style.alignment) {
+            case 0 -> style.rtl ? Layout.Alignment.ALIGN_OPPOSITE : Layout.Alignment.ALIGN_NORMAL;
+            case 1 -> style.rtl ? Layout.Alignment.ALIGN_NORMAL : Layout.Alignment.ALIGN_OPPOSITE;
+            case 2 -> Layout.Alignment.ALIGN_CENTER;
+            default -> fallback;
+        };
+    }
+
     @Nullable
     static StaticLayout layout(CharSequence text, TextPaint paint, int width, Layout.Alignment alignment,
                                float spacingMult, float spacingAdd, boolean includePad) {
@@ -975,15 +1177,12 @@ public final class NativeCaptionFormatting {
         WindowStyle[] styles = spans.getSpans(0, text.length(), WindowStyle.class);
         if (styles.length == 0) return null;
         WindowStyle style = styles[0];
-        if (!style.rtl) return null;
-        Layout.Alignment authorAlignment = switch (style.alignment) {
-            case 0 -> Layout.Alignment.ALIGN_OPPOSITE;
-            case 1 -> Layout.Alignment.ALIGN_NORMAL;
-            case 2 -> Layout.Alignment.ALIGN_CENTER;
-            default -> alignment;
-        };
+        Layout.Alignment authorAlignment = publisherLayoutAlignment(style, alignment);
+        if (!style.rtl && (style.printDirection != 0 || style.alignment < 0
+                || (style.alignment == 2 && authorAlignment == alignment))) return null;
         return StaticLayout.Builder.obtain(text, 0, text.length(), paint, width)
-                .setTextDirection(TextDirectionHeuristics.RTL)
+                .setTextDirection(style.rtl ? TextDirectionHeuristics.RTL
+                        : style.alignment == 2 ? TextDirectionHeuristics.FIRSTSTRONG_LTR : TextDirectionHeuristics.LTR)
                 .setAlignment(authorAlignment)
                 .setLineSpacing(spacingAdd, spacingMult)
                 .setIncludePad(includePad)

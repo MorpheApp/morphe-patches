@@ -15,9 +15,11 @@ import android.util.SparseArray;
 import android.view.View;
 import android.view.ViewGroup;
 
+import java.util.List;
 import java.util.Map;
 import java.util.WeakHashMap;
 
+import app.morphe.extension.shared.Logger;
 import app.morphe.extension.shared.settings.preference.SeekBarPreference;
 import app.morphe.extension.youtube.patches.captions.CaptionViewportPolicy.Bounds;
 import app.morphe.extension.youtube.patches.captions.CaptionViewportPolicy.VerticalBounds;
@@ -31,6 +33,14 @@ public final class CaptionPosition {
         int patch_getCaptionSafeInset(int dimension);
 
         int patch_getCaptionSafeSize(int dimension);
+
+        default int patch_getCaptionLeftReservation() { return -1; }
+
+        default int patch_getCaptionRightReservation() { return -1; }
+
+        default float patch_getCaptionUserScale() {
+            return Float.NaN;
+        }
     }
 
     private record Translation(float nativeValue, float appliedValue) {}
@@ -50,6 +60,42 @@ public final class CaptionPosition {
                 ? Settings.BILINGUAL_CAPTION_POSITION : Settings.CAPTION_POSITION);
     }
 
+    /** Authored non-default windows must not follow the Watch player's control-avoidance animation. */
+    public static boolean preservePublisherAnchor(Object cue) {
+        return CaptionViewportPatch.isRegularCaptionViewport()
+                && !CaptionTracks.dualCaptionEnabled()
+                && NativeCaptionFormatting.hasPublisherPlacement(cue)
+                && cue instanceof StableCaptionBlocks.Cue nativeCue
+                && !nativeCue.patch_hasDefaultCaptionPlacement();
+    }
+
+    /** Only explicit static horizontal publisher placement uses the Web safe area. */
+    public static boolean useWebPublisherPlacement(Object object) {
+        if (!preservePublisherAnchor(object) || !(object instanceof NativeCaptionFormatting.Cue cue)
+                || cue.patch_getPublisherHorizontalPercent() < 0) return false;
+        var style = cue.patch_getCaptionStyle();
+        var window = style == null ? null : style.patch_getPublisherWindowStyle();
+        return window == null || !window.directionalDrawing();
+    }
+
+    /** The native Watch rewrite only affects lists with exactly one visible, nonempty cue. */
+    public static boolean preserveSinglePublisherPlacement(List<?> cues) {
+        try {
+            if (cues == null) return false;
+            StableCaptionBlocks.Cue active = null;
+            for (Object item : cues) {
+                if (!(item instanceof StableCaptionBlocks.Cue cue)) return false;
+                if (!cue.patch_isCaptionVisible() || android.text.TextUtils.isEmpty(cue.patch_getOriginalCaptionVisible())) continue;
+                if (active != null) return false;
+                active = cue;
+            }
+            return active != null && preservePublisherAnchor(active);
+        } catch (Exception ex) {
+            Logger.printException(() -> "preserveSinglePublisherPlacement failure", ex);
+            return false;
+        }
+    }
+
     static boolean hasDefaultPlacement(View view) {
         return view instanceof StableCaptionBlocks.Window window
                 && window.patch_getCaptionCue() instanceof StableCaptionBlocks.Cue cue
@@ -63,7 +109,7 @@ public final class CaptionPosition {
     }
 
     private static boolean hasPublisherFormatting(StableCaptionBlocks.Cue cue) {
-        if (NativeCaptionFormatting.hasPublisherPlacement(cue) || cue.patch_hasAuthoredCaptionBackground() || NativeCaptionFormatting.hasSegmentBackgrounds(cue)
+        if (PublisherCaptionPolicy.protects(cue) || NativeCaptionFormatting.hasPublisherPlacement(cue) || cue.patch_hasAuthoredCaptionBackground() || NativeCaptionFormatting.hasSegmentBackgrounds(cue)
                 || NativeCaptionFormatting.hasVisibleWindowStyle(cue)) return true;
         CharSequence text = cue.patch_getOriginalCaptionFull();
         return text instanceof Spanned spans && (spans.getSpans(0, text.length(), CharacterStyle.class).length != 0

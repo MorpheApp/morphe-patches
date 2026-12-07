@@ -74,15 +74,36 @@ public class NativeCaptionDirectionTest {
         assertEquals(List.of(new Unit(0, 4, true), new Unit(4, 5, false),
                         new Unit(5, 7, true), new Unit(7, 8, false),
                         new Unit(8, 10, true), new Unit(10, 11, false)),
-                units("2019年08月25日", List.of(new Range(0, 4), new Range(5, 7), new Range(8, 10))));
+                groupedUnits("2019年08月25日", List.of(new Unit(0, 4, true), new Unit(5, 7, true), new Unit(8, 10, true))));
         assertEquals(List.of(new Unit(0, 2, false), new Unit(2, 4, false),
                         new Unit(4, 6, false)),
-                units("A\u0301か\u3099𠀀", List.of()));
-        assertNull(units("上\n下", List.of()));
+                groupedUnits("A\u0301か\u3099𠀀", List.of()));
+        assertNull(groupedUnits("上\n下", List.of()));
         assertEquals(List.of(new Unit(0, 2, true), new Unit(2, 3, false)),
-                units("A8月", List.of(new Range(0, 2))));
-        assertNull(units("12345年", List.of(new Range(0, 5))));
-        assertNull(units("字👩‍💻", List.of()));
+                groupedUnits("A8月", List.of(new Unit(0, 2, true))));
+        assertNull(groupedUnits("12345年", List.of(new Unit(0, 5, true))));
+        assertNull(groupedUnits("字👩‍💻", List.of()));
+    }
+
+    @Test
+    public void converterPaddingDoesNotConsumeVerticalCells() {
+        // ASS TextDirection.ytt inserts an unstyled ZWSP after the packed year.
+        String source = "2019\u200B年08月25日";
+        assertEquals(List.of(new Unit(0, 4, true), new Unit(5, 6, false),
+                        new Unit(6, 8, true), new Unit(8, 9, false),
+                        new Unit(9, 11, true), new Unit(11, 12, false)),
+                groupedUnits(source, List.of(new Unit(0, 4, true), new Unit(6, 8, true), new Unit(9, 11, true))));
+        assertNull(groupedUnits("\u200B\u200B", List.of()));
+        assertNull(groupedUnits("12\u200B", List.of(new Unit(0, 3, true))));
+    }
+
+    @Test
+    public void uprightPunctuationUsesExistingCellsWithoutRelaxingPackedOrClusterGuards() {
+        assertEquals(List.of(new Unit(0, 1, false), new Unit(1, 2, false),
+                        new Unit(2, 3, false), new Unit(3, 5, true), new Unit(5, 6, false)),
+                groupedUnits("\\A、12。", List.of(new Unit(3, 5, true))));
+        assertNull(groupedUnits("1-2年", List.of(new Unit(0, 3, true))));
+        assertNull(groupedUnits("字👩‍💻", List.of()));
     }
 
     @Test
@@ -94,10 +115,10 @@ public class NativeCaptionDirectionTest {
                 List.of(new Unit(0, 4, true), new Unit(4, 5, false)),
                 List.of(new Unit(6, 8, false), new Unit(8, 10, false),
                         new Unit(10, 12, true), new Unit(12, 13, false))),
-                columnRows(source, lines, List.of(new Range(0, 4), new Range(10, 12))));
-        assertNull(columnRows(source, lines, List.of(new Range(4, 7))));
-        assertNull(columnRows(source, lines, List.of(new Range(5, 6))));
-        assertNull(columnRows("A".repeat(33) + "\n" + "字".repeat(32),
+                groupedRows(source, lines, List.of(new Unit(0, 4, true), new Unit(10, 12, true))));
+        assertNull(groupedRows(source, lines, List.of(new Unit(4, 7, true))));
+        assertNull(groupedRows(source, lines, List.of(new Unit(5, 6, true))));
+        assertNull(groupedRows("A".repeat(33) + "\n" + "字".repeat(32),
                 List.of(new Range(0, 33), new Range(34, 66)), List.of()));
     }
 
@@ -125,6 +146,29 @@ public class NativeCaptionDirectionTest {
         for (String text : List.of("\n字", "字\n", "字\n\nA", "字\r\nA", "字\u2028A")) {
             assertNull(sourceLines(text));
         }
+    }
+
+    @Test
+    public void completeMultilineSourceMustMatchEveryNativeSplitRow() {
+        assertTrue(matchesSplitRows("日本語\n字幕", List.of("日本語", "字幕")));
+        assertFalse(matchesSplitRows("日本語\n字幕", List.of("日本語", "字")));
+        assertFalse(matchesSplitRows("日本語\n字幕", List.of("字幕", "日本語")));
+        assertFalse(matchesSplitRows("日本語\n\n字幕", List.of("日本語", "", "字幕")));
+        assertFalse(matchesSplitRows("日本語\n", List.of("日本語")));
+        assertFalse(matchesSplitRows("字幕", List.of("字幕")));
+    }
+
+    @Test
+    public void completeRubyAndPackedGroupsRemainIndivisibleAcrossColumns() {
+        String source = "漢(かん)字\n12月";
+        assertEquals(List.of(
+                List.of(new Unit(0, 5, false), new Unit(5, 6, false)),
+                List.of(new Unit(7, 9, true), new Unit(9, 10, false))),
+                groupedRows(source, sourceLines(source),
+                        List.of(new Unit(0, 5, false), new Unit(7, 9, true))));
+        assertNull(groupedRows(source, sourceLines(source), List.of(new Unit(0, 8, false))));
+        assertNull(groupedRows(source, sourceLines(source),
+                List.of(new Unit(0, 5, false), new Unit(2, 4, true))));
     }
 
     @Test

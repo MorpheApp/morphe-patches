@@ -7,6 +7,8 @@
  */
 package app.morphe.extension.youtube.patches.captions;
 
+import static app.morphe.extension.youtube.patches.captions.CaptionXml.attributes;
+
 import org.w3c.dom.Document;
 import org.w3c.dom.Element;
 import org.w3c.dom.Node;
@@ -178,6 +180,14 @@ public final class DarkTextCaptionPair {
         boolean dark = false;
         Node first = original.getFirstChild(), second = copy.getFirstChild();
         while (first != null && second != null) {
+            // The converter emits a bare ZWSP after the first section; delivered SRV3
+            // can instead wrap it in an unstyled s. Only match identical padding.
+            if (first.getNodeType() == Node.TEXT_NODE && second.getNodeType() == Node.TEXT_NODE
+                    && "\u200b".equals(first.getNodeValue()) && "\u200b".equals(second.getNodeValue())) {
+                first = first.getNextSibling();
+                second = second.getNextSibling();
+                continue;
+            }
             if (!(first instanceof Element a) || !(second instanceof Element b)
                     || !a.getTagName().equals("s") || !b.getTagName().equals("s")
                     || !attributes(a, Set.of("p")) || !attributes(b, Set.of("p"))
@@ -238,14 +248,6 @@ public final class DarkTextCaptionPair {
             Logger.printDebug(() -> "Invalid number: " + name + "", ex);
             return -1;
         }
-    }
-
-    private static boolean attributes(Element element, Set<String> allowed) {
-        var attrs = element.getAttributes();
-        for (int i = 0; i < attrs.getLength(); i++) {
-            if (!allowed.contains(attrs.item(i).getNodeName())) return false;
-        }
-        return true;
     }
 
     private static boolean sameAttributes(Element a, Element b, Set<String> except) {

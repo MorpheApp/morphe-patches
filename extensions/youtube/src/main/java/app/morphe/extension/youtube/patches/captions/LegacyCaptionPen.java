@@ -28,13 +28,13 @@ public final class LegacyCaptionPen {
     private static final int BACKGROUND_LENGTH = 9;
     private static final int PAYLOAD_LENGTH = 22;
     private static final int RUBY_SHIFT = 49;
-    private static final Pattern TAGS = Pattern.compile("<(/?)(" + PREFIX + "[0-9a-f]{22}1?(?:z[0-9a-f]{8})?)>");
+    private static final Pattern TAGS = Pattern.compile("<(/?)(" + PREFIX + "[0-9a-f]{22}1?a?(?:z[0-9a-f]{8})?)>");
 
     record Style(@Nullable SegmentBackground background, int opacity, int font, int offset, int edge, int edgeColor, int ruby,
-                 int horizontalGroup, int size) {
+                 int horizontalGroup, int size, boolean resolvedEdge) {
         Style(@Nullable SegmentBackground background, int opacity, int font, int offset, int edge,
               int edgeColor, int ruby, int horizontalGroup) {
-            this(background, opacity, font, offset, edge, edgeColor, ruby, horizontalGroup, 100);
+            this(background, opacity, font, offset, edge, edgeColor, ruby, horizontalGroup, 100, false);
         }
 
         Style(@Nullable SegmentBackground background, int opacity, int font, int offset, int edge,
@@ -59,6 +59,7 @@ public final class LegacyCaptionPen {
         return PREFIX + Long.toHexString((1L << 36) | background).substring(1)
                 + Long.toHexString((1L << 52) | foreground).substring(1)
                 + (style.horizontalGroup == 1 ? "1" : "")
+                + (style.resolvedEdge ? "a" : "")
                 + (style.size == 100 ? "" : "z" + Long.toHexString((1L << 32) | style.size).substring(1));
     }
 
@@ -68,6 +69,8 @@ public final class LegacyCaptionPen {
         if (!tag.startsWith(PREFIX) || tag.length() < end) return null;
         boolean packed = tag.length() > end && tag.charAt(end) == '1';
         int sizeStart = end + (packed ? 1 : 0);
+        boolean resolvedEdge = tag.length() > sizeStart && tag.charAt(sizeStart) == 'a';
+        if (resolvedEdge) sizeStart++;
         boolean hasSize = tag.length() == sizeStart + 9 && tag.charAt(sizeStart) == 'z';
         if (tag.length() != sizeStart && !hasSize) return null;
         try {
@@ -85,7 +88,7 @@ public final class LegacyCaptionPen {
                     || offset > 2 || edge > 4 || (ruby != 0 && !NativeCaptionRuby.isPart(ruby))) return null;
             SegmentBackground bg = background == 0 ? null : new SegmentBackground((int) rgb, bgOpacity);
             return new Style(bg, opacity, ((int) foreground >>> 9) & 7,
-                    offset, edge, (int) (foreground >>> 17), ruby, packed ? 1 : 0, size);
+                    offset, edge, (int) (foreground >>> 17), ruby, packed ? 1 : 0, size, resolvedEdge);
         } catch (NumberFormatException ex) {
             Logger.printDebug(() -> "Not a legacy pen tag", ex);
             // Leave unrelated tags to the existing decoders.

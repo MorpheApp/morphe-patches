@@ -62,7 +62,7 @@ public class NativeCaptionRubyTest {
     }
 
     @Test
-    public void documentedAlternateReadingRolesSurviveBothPenPaths() {
+    public void webAlternateReadingRolesSurviveBothPenPaths() {
         var reserved = new AttributesImpl();
         reserved.addAttribute("", "rb", "rb", "CDATA", "3");
         assertFalse(NativeCaptionRuby.isPart(NativeCaptionFormatting.readRubyPart(reserved, 4)));
@@ -70,13 +70,29 @@ public class NativeCaptionRubyTest {
             var attrs = new AttributesImpl();
             attrs.addAttribute("", "rb", "rb", "CDATA", Integer.toString(alternate));
             int role = NativeCaptionFormatting.readRubyPart(attrs, 0);
-            assertEquals(alternate - 2, role);
+            assertEquals(alternate == 6 ? 5 : 4, role);
             var pen = new LegacyCaptionPen.Style(null, -1, 0, 1, 0, 0, role);
             int restored = LegacyCaptionPen.parse(LegacyCaptionPen.tag(pen)).ruby();
             var group = findGroup("字(じ)", List.of(new RoleRun(1, 0, 1),
                     new RoleRun(2, 1, 2), new RoleRun(restored, 2, 3), new RoleRun(2, 3, 4)), 0);
-            assertEquals(alternate == 7, group.below());
+            assertEquals(alternate == 6, group.below());
         }
+    }
+
+    @Test
+    public void ttmlRubySquareDelimitersAreRecognizedWithoutConsumingMismatchedPairs() {
+        // YTSubConverter.Tests/Ttml/Files/Ruby.ytt, second event.
+        String source = "漢[かん] 字[じ]";
+        var runs = List.of(new RoleRun(1, 0, 1), new RoleRun(2, 1, 2),
+                new RoleRun(4, 2, 4), new RoleRun(2, 4, 5),
+                new RoleRun(1, 6, 7), new RoleRun(2, 7, 8),
+                new RoleRun(4, 8, 9), new RoleRun(2, 9, 10));
+        Group first = findGroup(source, runs, 0);
+        assertEquals(new Group(0, 1, 2, 4, 5, false, 4), first);
+        assertEquals(new Group(6, 7, 8, 9, 10, false, 8), findGroup(source, runs, first.next()));
+        assertNull(findGroup(source.replace(']', ')'), runs, 0));
+        assertFalse(isComplete(1, 2, 4, 2, "base", "(", "reading", "]"));
+        assertTrue(isComplete(1, 2, 5, 2, "base", "[", "reading", "]"));
     }
 
     @Test

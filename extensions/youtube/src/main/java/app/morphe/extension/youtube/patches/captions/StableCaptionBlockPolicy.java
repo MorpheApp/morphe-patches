@@ -15,7 +15,6 @@ import androidx.annotation.Nullable;
 
 import org.w3c.dom.Document;
 import org.w3c.dom.Element;
-import org.w3c.dom.NamedNodeMap;
 import org.w3c.dom.Node;
 import org.w3c.dom.NodeList;
 
@@ -156,7 +155,8 @@ final class StableCaptionBlockPolicy {
                 if (tag.equals("wp")) {
                     if (!attributes(e, "id", "ap", "ah", "av", "rc", "cc")
                             || !defaultValue(e, "ap", "7") || !defaultValue(e, "ah", "50")
-                            || !defaultValue(e, "av", "100")) return null;
+                            || !defaultValue(e, "av", "100")
+                            || !compatibleGrid(e)) return null;
                 } else if (!attributes(e, "id", "ju") || !defaultValue(e, "ju", "2")) return null;
             }
         }
@@ -256,13 +256,18 @@ final class StableCaptionBlockPolicy {
         return parse(d, true, false, true, traceFit);
     }
 
+    /** Only the ordinary native two-row/40-column defaults are compatible with reflow. */
+    private static boolean compatibleGrid(Element position) {
+        return CaptionXml.isDefaultGrid(position.hasAttribute("rc") ? position.getAttribute("rc") : null,
+                position.hasAttribute("cc") ? position.getAttribute("cc") : null);
+    }
+
     private static boolean compatibleWrapWindow(Document document, Element window) {
         if (window.hasAttribute("wp")) {
             Element position = windowDefinition(document, window, "wp");
             if (position == null || !attributes(position, "id", "ap", "ah", "av", "rc", "cc")
                     || !defaultValue(position, "av", "100")
-                    || !defaultValue(position, "rc", "0") && !defaultValue(position, "rc", "2")
-                    || !defaultValue(position, "cc", "0") && !defaultValue(position, "cc", "40")) return false;
+                    || !compatibleGrid(position)) return false;
             // Native bottom-center and the bottom-left two-row ASR window.
             if (!(defaultValue(position, "ap", "7") && defaultValue(position, "ah", "50"))
                     && !(position.getAttribute("ap").equals("6") && position.getAttribute("ah").equals("20")))
@@ -343,7 +348,7 @@ final class StableCaptionBlockPolicy {
                         || !window.equals(e.getAttribute("w"))
                         || !attributes(e, "t", "d", "w", "a", "p")) return null;
                 if (e.getAttribute("a").equals("1")) {
-                    if (!e.getTextContent().equals("\n") || !children(e).isEmpty()) return null;
+                    if (manual || !e.getTextContent().equals("\n") || !children(e).isEmpty()) return null;
                     continue;
                 }
                 if (!e.getAttribute("a").isEmpty() && !e.getAttribute("a").equals("0")) return null;
@@ -865,10 +870,6 @@ final class StableCaptionBlockPolicy {
 
     @SuppressWarnings("BooleanMethodIsAlwaysInverted")
     private static boolean attributes(Element e, String... allowed) {
-        List<String> keys = Arrays.asList(allowed);
-        NamedNodeMap a = e.getAttributes();
-        for (int i = 0; i < a.getLength(); i++)
-            if (!keys.contains(a.item(i).getNodeName())) return false;
-        return true;
+        return CaptionXml.attributes(e, Arrays.asList(allowed));
     }
 }

@@ -18,6 +18,8 @@ import app.morphe.extension.youtube.patches.VideoInformation;
 /** Measurement and placement for the subtitle viewport of the selected video. */
 public final class CaptionViewportPolicy {
     private static final int DEFAULT_SCALE_PERCENTAGE = 100;
+    private static final int PUBLISHER_WEB_INSET = 2;
+    private static final int PUBLISHER_WEB_SAFE_SIZE = 100 - 2 * PUBLISHER_WEB_INSET;
 
     public record Bounds(float left, float top, float right, float bottom) {
         float width() {
@@ -49,6 +51,68 @@ public final class CaptionViewportPolicy {
 
     static float scaleFontSize(float size, int percentage) {
         return percentage == DEFAULT_SCALE_PERCENTAGE ? size : size * percentage / DEFAULT_SCALE_PERCENTAGE;
+    }
+
+    // Web's base-size formula uses the video and caption surface separately.
+    static float publisherBaseFontPixels(float videoWidth, float videoHeight,
+                                         int playerWidth, int playerHeight, float nativeScale) {
+        float size = videoHeight >= videoWidth
+                ? playerWidth * (16f / (playerHeight > playerWidth * 1.3f ? 480f : 640f))
+                : videoHeight * (16f / 360f);
+        return size * nativeScale;
+    }
+
+    public static int publisherWebInset(int dimension) {
+        return (int) (dimension * (long) PUBLISHER_WEB_INSET / 100);
+    }
+
+    public static int publisherWebSafeSize(int dimension) {
+        return (int) (dimension * (long) PUBLISHER_WEB_SAFE_SIZE / 100);
+    }
+
+    private static int publisherWidthShare(int anchor, int offset, int width) {
+        return switch (anchor & 7) {
+            case 1 -> width - offset;
+            case 2 -> 2 * Math.min(offset, width - offset);
+            case 4 -> offset;
+            default -> -1;
+        };
+    }
+
+    static int publisherWebWidth(int width, int anchor, int percent) {
+        if (width <= 0 || percent < 0 || percent > 100) return -1;
+        int share = publisherWidthShare(anchor, percent, 100);
+        return share < 0 ? -1 : (int) (width * (long) PUBLISHER_WEB_SAFE_SIZE * share / 10000);
+    }
+
+    /** Retain the native presenter reservations, rather than widening into controls. */
+    static int publisherWebMeasureWidth(int width, int anchor, int percent, int nativeCap) {
+        if (nativeCap <= 0 || nativeCap > width) return nativeCap;
+        int web = publisherWebWidth(width, anchor, percent);
+        if (web <= 0) return nativeCap;
+        int x = (int) (width * (long) percent / 100);
+        int raw = publisherWidthShare(anchor, x, width);
+        if (raw < nativeCap) return nativeCap;
+        return Math.max(1, web - (raw - nativeCap));
+    }
+
+    /**
+     * Native fonts can be wider than Web fonts. The single-word rescue may use the outer
+     * 2% margin only when the measured window still fits the physical player and reservations.
+     */
+    static int publisherCenteredWidthLimit(int width, int percent, int webCap,
+                                          int leftReservation, int rightReservation) {
+        int web = publisherWebWidth(width, 2, percent);
+        if (web <= 0 || webCap <= 0 || webCap > web) return webCap;
+        int x = publisherWebInset(width) + (int) (publisherWebSafeSize(width) * (long) percent / 100);
+        int reserved = web - webCap;
+        // The native cap subtracts both reservations. At an off-center anchor only
+        // the nearer physical edge constrains a symmetric word's actual fit.
+        if (leftReservation >= 0 && rightReservation >= 0
+                && (long) leftReservation + rightReservation == reserved) {
+            return Math.max(webCap, 2 * Math.min(x - leftReservation, width - x - rightReservation));
+        }
+        return Math.max(webCap, 2 * Math.min(x, width - x) - reserved);
     }
 
     /** Places an authored anchor inside the alternate presenter's 15% safe-area margins. */

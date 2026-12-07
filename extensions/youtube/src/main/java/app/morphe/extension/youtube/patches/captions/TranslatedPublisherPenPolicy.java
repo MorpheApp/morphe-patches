@@ -62,7 +62,7 @@ final class TranslatedPublisherPenPolicy {
         Set<Integer> used = new HashSet<>();
         long previousEnd = 0;
         for (Element cue : children(body)) {
-            if (!cue.getTagName().equals("p") || !onlyAttributes(cue, CUE_ATTRIBUTES)) return Collections.emptySet();
+            if (!cue.getTagName().equals("p") || !CaptionXml.attributes(cue, CUE_ATTRIBUTES)) return Collections.emptySet();
             int start = number(cue, "t", -1);
             int duration = number(cue, "d", -1);
             long end = (long) start + duration;
@@ -92,7 +92,7 @@ final class TranslatedPublisherPenPolicy {
     }
 
     private static boolean isVisiblePen(Element pen) {
-        if (!onlyAttributes(pen, PEN_ATTRIBUTES)) return false;
+        if (!CaptionXml.attributes(pen, PEN_ATTRIBUTES)) return false;
         int foreground = color(pen, "fc");
         int background = color(pen, "bc");
         int opacity = number(pen, "fo", 255);
@@ -107,14 +107,6 @@ final class TranslatedPublisherPenPolicy {
                 && font >= 0 && font <= 7 && font != 4 && edge >= 0 && edge <= 4
                 && edgeColor != -2 && (edge == 0 || edgeColor >= 0)
                 && number(pen, "sz", 100) == 100;
-    }
-
-    private static boolean onlyAttributes(Element element, Set<String> allowed) {
-        var attributes = element.getAttributes();
-        for (int i = 0; i < attributes.getLength(); i++) {
-            if (!allowed.contains(attributes.item(i).getNodeName())) return false;
-        }
-        return true;
     }
 
     private static int color(Element element, String attribute) {
