@@ -7,54 +7,55 @@
 
 package app.morphe.extension.music.patches;
 
-import static app.morphe.extension.music.patches.AndroidAutoBrowseResponseParser.BROWSE;
-import static app.morphe.extension.music.patches.AndroidAutoBrowseResponseParser.BROWSE_ID;
-import static app.morphe.extension.music.patches.AndroidAutoBrowseResponseParser.COMPONENT_MODEL;
-import static app.morphe.extension.music.patches.AndroidAutoBrowseResponseParser.COMPONENT_TYPE;
-import static app.morphe.extension.music.patches.AndroidAutoBrowseResponseParser.ELEMENT;
-import static app.morphe.extension.music.patches.AndroidAutoBrowseResponseParser.ELEMENT_TYPE;
-import static app.morphe.extension.music.patches.AndroidAutoBrowseResponseParser.IMAGE_CONTENT;
-import static app.morphe.extension.music.patches.AndroidAutoBrowseResponseParser.INNERTUBE_COMMAND;
-import static app.morphe.extension.music.patches.AndroidAutoBrowseResponseParser.ITEM_SECTION;
-import static app.morphe.extension.music.patches.AndroidAutoBrowseResponseParser.ITEM_SECTION_CONTENTS;
-import static app.morphe.extension.music.patches.AndroidAutoBrowseResponseParser.MENU;
-import static app.morphe.extension.music.patches.AndroidAutoBrowseResponseParser.MENU_CONTENT;
-import static app.morphe.extension.music.patches.AndroidAutoBrowseResponseParser.MENU_ENDPOINT;
-import static app.morphe.extension.music.patches.AndroidAutoBrowseResponseParser.MUSIC_SHELF;
-import static app.morphe.extension.music.patches.AndroidAutoBrowseResponseParser.MUSIC_SHELF_CONTENTS;
-import static app.morphe.extension.music.patches.AndroidAutoBrowseResponseParser.NEW_ELEMENT;
-import static app.morphe.extension.music.patches.AndroidAutoBrowseResponseParser.PLAYLIST_ID;
-import static app.morphe.extension.music.patches.AndroidAutoBrowseResponseParser.RESULT_IMAGE;
-import static app.morphe.extension.music.patches.AndroidAutoBrowseResponseParser.RESULT_MENU;
-import static app.morphe.extension.music.patches.AndroidAutoBrowseResponseParser.RESULT_ROWS;
-import static app.morphe.extension.music.patches.AndroidAutoBrowseResponseParser.RESULT_ROWS_ITEMS;
-import static app.morphe.extension.music.patches.AndroidAutoBrowseResponseParser.RESULT_SUBTITLE;
-import static app.morphe.extension.music.patches.AndroidAutoBrowseResponseParser.RESULT_TAP;
-import static app.morphe.extension.music.patches.AndroidAutoBrowseResponseParser.RESULT_TITLE;
-import static app.morphe.extension.music.patches.AndroidAutoBrowseResponseParser.SECTION_LIST_CONTENTS;
-import static app.morphe.extension.music.patches.AndroidAutoBrowseResponseParser.SHELF_ITEM;
-import static app.morphe.extension.music.patches.AndroidAutoBrowseResponseParser.SHELF_ITEM_IMAGE;
-import static app.morphe.extension.music.patches.AndroidAutoBrowseResponseParser.SHELF_ITEM_MENU;
-import static app.morphe.extension.music.patches.AndroidAutoBrowseResponseParser.SHELF_ITEM_SUBTITLE;
-import static app.morphe.extension.music.patches.AndroidAutoBrowseResponseParser.SHELF_ITEM_TAP;
-import static app.morphe.extension.music.patches.AndroidAutoBrowseResponseParser.SHELF_ITEM_TITLE;
-import static app.morphe.extension.music.patches.AndroidAutoBrowseResponseParser.TEXT_CONTENT;
-import static app.morphe.extension.music.patches.AndroidAutoBrowseResponseParser.THUMBNAIL;
-import static app.morphe.extension.music.patches.AndroidAutoBrowseResponseParser.THUMBNAIL_CONTENTS;
-import static app.morphe.extension.music.patches.AndroidAutoBrowseResponseParser.TOP_RESULT;
-import static app.morphe.extension.music.patches.AndroidAutoBrowseResponseParser.TOP_RESULT_CONTENT;
-import static app.morphe.extension.music.patches.AndroidAutoBrowseResponseParser.TOP_RESULT_MENU;
-import static app.morphe.extension.music.patches.AndroidAutoBrowseResponseParser.TOP_RESULT_PRIMARY;
-import static app.morphe.extension.music.patches.AndroidAutoBrowseResponseParser.TOP_RESULT_RELATED;
-import static app.morphe.extension.music.patches.AndroidAutoBrowseResponseParser.TOP_RESULT_TAP;
-import static app.morphe.extension.music.patches.AndroidAutoBrowseResponseParser.WATCH;
-import static app.morphe.extension.music.patches.AndroidAutoBrowseResponseParser.WATCH_PLAYLIST;
-import static app.morphe.extension.music.patches.AndroidAutoBrowseResponseParser.artwork;
-import static app.morphe.extension.music.patches.AndroidAutoBrowseResponseParser.episodeSubtitle;
-import static app.morphe.extension.music.patches.AndroidAutoBrowseResponseParser.isPlayable;
-import static app.morphe.extension.music.patches.AndroidAutoBrowseResponseParser.menuSubtitle;
-import static app.morphe.extension.music.patches.AndroidAutoBrowseResponseParser.playCommand;
-import static app.morphe.extension.music.patches.AndroidAutoBrowseResponseParser.textRuns;
+import static app.morphe.extension.music.patches.MusicBrowseResponseParser.BROWSE;
+import static app.morphe.extension.music.patches.MusicBrowseResponseParser.BROWSE_ID;
+import static app.morphe.extension.music.patches.MusicBrowseResponseParser.COMPONENT_MODEL;
+import static app.morphe.extension.music.patches.MusicBrowseResponseParser.COMPONENT_TYPE;
+import static app.morphe.extension.music.patches.MusicBrowseResponseParser.ELEMENT;
+import static app.morphe.extension.music.patches.MusicBrowseResponseParser.ELEMENT_TYPE;
+import static app.morphe.extension.music.patches.MusicBrowseResponseParser.IMAGE_CONTENT;
+import static app.morphe.extension.music.patches.MusicBrowseResponseParser.INNERTUBE_COMMAND;
+import static app.morphe.extension.music.patches.MusicBrowseResponseParser.ITEM_SECTION;
+import static app.morphe.extension.music.patches.MusicBrowseResponseParser.ITEM_SECTION_CONTENTS;
+import static app.morphe.extension.music.patches.MusicBrowseResponseParser.MENU;
+import static app.morphe.extension.music.patches.MusicBrowseResponseParser.MENU_CONTENT;
+import static app.morphe.extension.music.patches.MusicBrowseResponseParser.MENU_ENDPOINT;
+import static app.morphe.extension.music.patches.MusicBrowseResponseParser.MUSIC_SHELF;
+import static app.morphe.extension.music.patches.MusicBrowseResponseParser.MUSIC_SHELF_CONTENTS;
+import static app.morphe.extension.music.patches.MusicBrowseResponseParser.NEW_ELEMENT;
+import static app.morphe.extension.music.patches.MusicBrowseResponseParser.RESULT_IMAGE;
+import static app.morphe.extension.music.patches.MusicBrowseResponseParser.RESULT_MENU;
+import static app.morphe.extension.music.patches.MusicBrowseResponseParser.RESULT_ROWS;
+import static app.morphe.extension.music.patches.MusicBrowseResponseParser.RESULT_ROWS_ITEMS;
+import static app.morphe.extension.music.patches.MusicBrowseResponseParser.RESULT_SUBTITLE;
+import static app.morphe.extension.music.patches.MusicBrowseResponseParser.RESULT_TAP;
+import static app.morphe.extension.music.patches.MusicBrowseResponseParser.RESULT_TITLE;
+import static app.morphe.extension.music.patches.MusicBrowseResponseParser.SECTION_LIST_CONTENTS;
+import static app.morphe.extension.music.patches.MusicBrowseResponseParser.SHELF_ITEM;
+import static app.morphe.extension.music.patches.MusicBrowseResponseParser.SHELF_ITEM_IMAGE;
+import static app.morphe.extension.music.patches.MusicBrowseResponseParser.SHELF_ITEM_MENU;
+import static app.morphe.extension.music.patches.MusicBrowseResponseParser.SHELF_ITEM_SUBTITLE;
+import static app.morphe.extension.music.patches.MusicBrowseResponseParser.SHELF_ITEM_TAP;
+import static app.morphe.extension.music.patches.MusicBrowseResponseParser.SHELF_ITEM_TITLE;
+import static app.morphe.extension.music.patches.MusicBrowseResponseParser.TEXT_CONTENT;
+import static app.morphe.extension.music.patches.MusicBrowseResponseParser.THUMBNAIL;
+import static app.morphe.extension.music.patches.MusicBrowseResponseParser.THUMBNAIL_CONTENTS;
+import static app.morphe.extension.music.patches.MusicBrowseResponseParser.TOP_RESULT;
+import static app.morphe.extension.music.patches.MusicBrowseResponseParser.TOP_RESULT_CONTENT;
+import static app.morphe.extension.music.patches.MusicBrowseResponseParser.TOP_RESULT_MENU;
+import static app.morphe.extension.music.patches.MusicBrowseResponseParser.TOP_RESULT_PRIMARY;
+import static app.morphe.extension.music.patches.MusicBrowseResponseParser.TOP_RESULT_RELATED;
+import static app.morphe.extension.music.patches.MusicBrowseResponseParser.TOP_RESULT_TAP;
+import static app.morphe.extension.music.patches.MusicBrowseResponseParser.WATCH;
+import static app.morphe.extension.music.patches.MusicBrowseResponseParser.artwork;
+import static app.morphe.extension.music.patches.MusicBrowseResponseParser.episodeSubtitle;
+import static app.morphe.extension.music.patches.MusicBrowseResponseParser.isPlayable;
+import static app.morphe.extension.music.patches.MusicBrowseResponseParser.menuSubtitle;
+import static app.morphe.extension.music.patches.MusicBrowseResponseParser.playCommand;
+import static app.morphe.extension.music.patches.MusicBrowseResponseParser.textRuns;
+import static app.morphe.extension.music.patches.MusicBrowseResponseParser.watchPlaylistId;
+
+import androidx.annotation.Nullable;
 
 import java.util.ArrayList;
 import java.util.Collections;
@@ -63,9 +64,12 @@ import java.util.List;
 import app.morphe.extension.shared.innertube.BrowseResponseOuterClass.PageContents;
 import app.morphe.extension.shared.innertube.BrowseResponseOuterClass.TabRenderer;
 
-/** Reads titles, artwork, and playback actions from phone search responses. */
+/**
+ * Reads phone search results for Android Auto and Gemini.
+ * Both use the catalog. Typed searches in Android Auto also include the user's uploads.
+ */
 @SuppressWarnings("unused")
-final class AndroidAutoSearchResponseParser {
+final class MusicSearchResponseParser {
     private static final String CATALOG_TAB_ID = "music_search_catalog";
     private static final String UPLOADS_TAB_ID = "music_search_upload";
 
@@ -108,8 +112,21 @@ final class AndroidAutoSearchResponseParser {
         ResultCategory(String titleResource) { this.titleResource = titleResource; }
     }
 
+    /**
+     * Android Auto can display a song under "Top result" instead of "Songs".
+     * Keep the song's category so Gemini can distinguish it from an album with the same title.
+     */
     record SearchResult(String title, String subtitle, String artworkUrl, byte[] playCommandBytes,
-                        boolean preservePlaybackCommand, ResultCategory category) {}
+                        boolean preservePlaybackCommand, ResultCategory category, boolean topResult) {
+        @Nullable
+        String mediaId() {
+            return MusicBrowserPatch.playbackMediaId(playCommandBytes, preservePlaybackCommand);
+        }
+
+        ResultCategory section() {
+            return topResult ? ResultCategory.TOP_RESULT : category;
+        }
+    }
 
     static List<SearchResult> parseSearchResults(PageContents contents, boolean uploaded) {
         if (hasNoContents(contents)) {
@@ -124,7 +141,7 @@ final class AndroidAutoSearchResponseParser {
                 hasUploadsTab |= UPLOADS_TAB_ID.equals(id);
                 if (!id.isEmpty() && !requestedTabId.equals(id)) continue;
                 if (hasNoContents(tab.getContent())) continue;
-                // Without tab IDs, prefer the selected tab.
+                // Some responses only mark the selected tab and omit the tab IDs.
                 if (resultsTab == null || (tab.getSelected() && !resultsTab.getSelected())) {
                     resultsTab = tab;
                 }
@@ -134,7 +151,7 @@ final class AndroidAutoSearchResponseParser {
             if (resultsTab == null) throw new IllegalArgumentException("Unrecognized search contents");
             contents = resultsTab.getContent();
         }
-        // YTM shows a message instead of sections if nothing was found.
+        // A search with no matches can return a message in place of the result sections.
         if (contents.hasMessageRenderer()) return Collections.emptyList();
         return readSections(new ProtoMessage(contents.getSectionListRenderer().toByteArray()));
     }
@@ -166,14 +183,14 @@ final class AndroidAutoSearchResponseParser {
                 addTopSearchResult(results, topResult.messageField(TOP_RESULT_PRIMARY));
                 for (ProtoMessage row : topResult.repeatedMessageField(TOP_RESULT_RELATED))
                     addRowSearchResult(results, row, false);
-                // Some responses carry top result cards and related rows in this component list.
+                // Some layouts put the top result and related rows in a separate list.
                 for (ProtoMessage component : topResult.repeatedMessageField(TOP_RESULT_COMPONENTS)) {
                     addTopSearchResult(results, component.messageField(TOP_RESULT_CARD));
                     addRowSearchResult(results, component.messageField(TOP_RESULT_RELATED_ROW), false);
                 }
-                // Compact cards also carry collections such as Listen again.
-                // An empty header groups the rows under Top result for display.
-                // A nonempty header keeps each row in its own category.
+
+                // YouTube Music reuses compact cards for named sections such as "Listen again".
+                // Treating those rows as top results would give them priority in voice searches.
                 ProtoMessage card = model.messagePath(COMPACT_RESULT_CARD, COMPACT_RESULT_CONTENT);
                 boolean groupAsTopResult = card.messageField(COMPACT_RESULT_HEADER).stringField(TEXT_CONTENT).isEmpty();
                 for (ProtoMessage row : card.repeatedMessageField(COMPACT_RESULT_ROWS))
@@ -235,15 +252,16 @@ final class AndroidAutoSearchResponseParser {
         boolean podcast = category == ResultCategory.PODCASTS;
         if (!isPlayable(playCommand) && podcast) {
             String browseId = tapCommand.messageField(BROWSE).stringField(BROWSE_ID);
-            playCommand = new ProtoMessage(AndroidAutoPatch.orderedPlaylistCommand(browseId.substring(4), false));
+            playCommand = new ProtoMessage(MusicBrowserPatch.orderedPlaylistCommand(browseId.substring(4), false));
         }
         boolean uploadedCollection = category == ResultCategory.UPLOADED_ALBUMS
                 || category == ResultCategory.UPLOADED_ARTISTS;
-        if (uploadedCollection) playCommand = new ProtoMessage(AndroidAutoPatch.orderedPlaylistCommand(
-                playCommand.messageField(WATCH_PLAYLIST).stringField(PLAYLIST_ID), true));
+        if (uploadedCollection) {
+            playCommand = new ProtoMessage(MusicBrowserPatch.orderedPlaylistCommand(watchPlaylistId(playCommand), true));
+        }
         results.add(new SearchResult(title, subtitle, artworkUrl,
                 playCommand.serializedBytes(), isPlayable(tapCommand) || podcast || uploadedCollection,
-                groupAsTopResult ? ResultCategory.TOP_RESULT : category));
+                category, groupAsTopResult));
     }
 
     private static String podcastSubtitle(ProtoMessage menu, ResultCategory category, String subtitle) {
@@ -260,7 +278,7 @@ final class AndroidAutoSearchResponseParser {
         if (browseId.startsWith("MPRE")) return ResultCategory.ALBUMS;
         if (browseId.startsWith("MPSP")) return ResultCategory.PODCASTS;
         if (browseId.startsWith("UC")) {
-            // Artist and profile pages share the UC prefix; the page type distinguishes them.
+            // Artist and profile pages share the "UC" prefix. Check the page type as well.
             long pageType = tapCommand.messagePath(BROWSE, BROWSE_SUPPORTED_CONFIG, BROWSE_MUSIC_CONFIG).varintField(MUSIC_PAGE_TYPE);
             return pageType == PAGE_TYPE_PROFILE ? ResultCategory.OTHER : ResultCategory.ARTISTS;
         }
@@ -268,7 +286,7 @@ final class AndroidAutoSearchResponseParser {
         if (browseId.startsWith("MPED")) return ResultCategory.EPISODES;
         ProtoMessage watchCommand = tapCommand.messageField(WATCH);
         if (!watchCommand.isEmpty()) {
-            // YTM uses a Watch command to play either a song or a video; MusicVideoType chooses the category heading.
+            // A Watch command can play a song or a video. Its video type tells us which.
             long videoType = watchCommand.messagePath(WATCH_SUPPORTED_CONFIG, WATCH_MUSIC_CONFIG).varintField(MUSIC_VIDEO_TYPE);
             if (videoType == VIDEO_TYPE_UPLOADED_TRACK) return ResultCategory.UPLOADED_SONGS;
             return videoType == VIDEO_TYPE_OFFICIAL_MUSIC_VIDEO || videoType == VIDEO_TYPE_USER_GENERATED

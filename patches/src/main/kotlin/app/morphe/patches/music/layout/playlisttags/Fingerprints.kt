@@ -17,8 +17,8 @@ import app.morphe.patcher.resource.ResourceType
 import app.morphe.patcher.resourceLiteral
 import app.morphe.patcher.string
 import app.morphe.patches.music.interaction.downloads.MusicMenuBottomSheetLayoutFingerprint
-import app.morphe.patches.music.misc.androidauto.GridRendererItemsFingerprint
-import app.morphe.patches.music.misc.androidauto.HandleMusicReloadShelfEventFingerprint
+import app.morphe.patches.music.misc.mediabrowser.GridRendererItemsFingerprint
+import app.morphe.patches.music.misc.mediabrowser.HandleMusicReloadShelfEventFingerprint
 import com.android.tools.smali.dexlib2.Opcode
 import com.android.tools.smali.dexlib2.iface.ClassDef
 

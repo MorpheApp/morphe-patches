@@ -8,128 +8,19 @@
 package app.morphe.patches.music.misc.androidauto
 
 import app.morphe.patcher.extensions.InstructionExtensions.addInstruction
-import app.morphe.patcher.extensions.InstructionExtensions.instructions
-import app.morphe.patcher.patch.classDefBy
 import app.morphe.patcher.patch.mutableClassDefBy
 import app.morphe.patcher.util.addInstructionsAtControlFlowLabel
 import app.morphe.patcher.util.addPatchInterface
-import app.morphe.patcher.util.getReference
-import app.morphe.patches.music.interaction.jam.implementsType
-import com.android.tools.smali.dexlib2.Opcode
 import com.android.tools.smali.dexlib2.iface.instruction.OneRegisterInstruction
-import com.android.tools.smali.dexlib2.iface.reference.FieldReference
-import com.android.tools.smali.dexlib2.iface.reference.MethodReference
-import com.android.tools.smali.dexlib2.iface.reference.TypeReference
-import com.android.tools.smali.dexlib2.util.MethodUtil
 
 private const val SEARCH_PATCH_CLASS =
     "Lapp/morphe/extension/music/patches/AndroidAutoSearchPatch;"
-private const val PHONE_SEARCH_CLIENT =
-    $$"Lapp/morphe/extension/music/patches/AndroidAutoSearchPatch$PhoneSearchClient;"
-private const val PHONE_SEARCH_RESPONSE =
-    $$"Lapp/morphe/extension/music/patches/AndroidAutoSearchPatch$PhoneSearchResponse;"
 private const val SEARCH_REQUEST =
     $$"Lapp/morphe/extension/music/patches/AndroidAutoSearchPatch$SearchRequest;"
 private const val FUTURE = "Lcom/google/common/util/concurrent/ListenableFuture;"
-private const val EXECUTOR = "Ljava/util/concurrent/Executor;"
-
-// region Phone search client and responses
-
-/** Uses YTM's phone search client for Android Auto's online searches. */
-internal fun patchSearch() {
-    val requestType = PhoneSearchRequestFingerprint.originalClassDef.type
-    val phoneSearchSubmissionMethod = PhoneSearchSubmissionFingerprint.originalMethod
-    val submissionCalls = phoneSearchSubmissionMethod.instructions.mapNotNull { it.getReference<MethodReference>() }.distinct()
-    val createSearchRequestMethod = submissionCalls.single { it.returnType == requestType && it.parameterTypes.isEmpty() }
-    val clientClass = mutableClassDefBy(createSearchRequestMethod.definingClass)
-
-    val submitSearchMethodReference = submissionCalls.single { call ->
-        call.returnType == "V" && call.parameterTypes.size == 3 &&
-                implementsType(requestType, call.parameterTypes.first().toString()) &&
-                clientClass.methods.any {
-                    it.parameterTypes.isEmpty() && it.returnType == call.parameterTypes.last().toString()
-                }
-    }
-    val policyType = submitSearchMethodReference.parameterTypes.last().toString()
-    val requestPolicyMethod = clientClass.methods.single { it.parameterTypes.isEmpty() && it.returnType == policyType }
-    val requestSenderField = clientClass.instanceFields.single {
-        implementsType(it.type, submitSearchMethodReference.definingClass)
-    }
-    val requestSenderClass = classDefBy(submitSearchMethodReference.definingClass)
-    val submitSearchMethod = requestSenderClass.methods.single {
-        MethodUtil.methodSignaturesMatch(it, submitSearchMethodReference)
-    }
-    val responseConverterField = submitSearchMethod.instructions.mapNotNull {
-        if (it.opcode == Opcode.SGET_OBJECT) it.getReference<FieldReference>() else null
-    }.single()
-    // Use YTM's future to read the response and cancel searches when the query changes.
-    val submitSearchFutureMethod = requestSenderClass.methods.single {
-        it.returnType == FUTURE && it.parameterTypes.map(CharSequence::toString) == listOf(
-            submitSearchMethodReference.parameterTypes.first().toString(), responseConverterField.type, EXECUTOR, policyType,
-        )
-    }
-
-    val (queryField, paramsField) = PhoneSearchRequestFingerprint.instructionMatches.mapNotNull {
-        it.instruction.getReference<FieldReference>()
-    }
-    // The phone uses the same request builder for catalog and uploaded music searches.
-    val searchType = SearchRequestTypeFingerprint.originalClassDef.type
-    val requestTypeField = classDefBy(requestType).instanceFields.single { it.type == searchType }
-    val (catalogSearchValueField, uploadedSearchValueField) = SearchRequestTypeFingerprint.instructionMatches.mapNotNull {
-        it.instruction.getReference<FieldReference>()
-    }
-
-    clientClass.addPatchInterface(
-        PHONE_SEARCH_CLIENT,
-        "patch_search",
-        """
-            invoke-virtual { p0 }, $createSearchRequestMethod
-            move-result-object v1
-            iput-object p1, v1, $queryField
-            iput-object p3, v1, $paramsField
-            if-eqz p2, :catalog
-            sget-object v0, $uploadedSearchValueField
-            goto :search_type
-            :catalog
-            sget-object v0, $catalogSearchValueField
-            :search_type
-            iput-object v0, v1, $requestTypeField
-            invoke-virtual { p0 }, $requestPolicyMethod
-            move-result-object v4
-            iget-object v0, p0, $requestSenderField
-            sget-object v2, $responseConverterField
-            move-object v3, p4
-            invoke-virtual/range { v0 .. v4 }, $submitSearchFutureMethod
-            move-result-object v0
-            return-object v0
-        """
-    )
-
-    val decodeSearchResponseMethod = classDefBy(requestSenderField.type).methods.single { method ->
-        method.parameterTypes.singleOrNull()?.toString() == "Lcom/google/protobuf/MessageLite;" &&
-                method.returnType == "Ljava/lang/Object;"
-    }
-    val responseType = decodeSearchResponseMethod.instructions.single { it.opcode == Opcode.NEW_INSTANCE }
-        .getReference<TypeReference>()!!.type
-    val responseConstructor = decodeSearchResponseMethod.instructions.mapNotNull { it.getReference<MethodReference>() }
-        .single { it.definingClass == responseType && it.name == "<init>" }
-    val responseMessageType = responseConstructor.parameterTypes.single().toString()
-    val responseClass = mutableClassDefBy(responseType)
-    val responseMessageField = responseClass.instanceFields.single { it.type == responseMessageType }
-    responseClass.addPatchInterface(PHONE_SEARCH_RESPONSE, "patch_getResponse", responseMessageField)
-    hookMusicBrowserServiceDependency(
-        clientClass.type, PHONE_SEARCH_CLIENT,
-        "$SEARCH_PATCH_CLASS->setPhoneSearchClient($PHONE_SEARCH_CLIENT)V",
-    )
-    hookSearchRequests()
-}
-
-// endregion
-
-// region Android Auto search requests
 
 /** Replaces Android Auto's online search while preserving YTM's caller checks and local Library search. */
-private fun hookSearchRequests() {
+internal fun hookSearchRequests() {
     val deliverSearchResultsMethod = SearchResultDeliveryFingerprint.method
     val searchRequestClass = mutableClassDefBy(deliverSearchResultsMethod.definingClass)
     val queryField = searchRequestClass.instanceFields.single { it.type == "Ljava/lang/String;" }
@@ -158,5 +49,3 @@ private fun hookSearchRequests() {
         method.addInstruction(0, "invoke-static { p1 }, $SEARCH_PATCH_CLASS->onSearchRequest($SEARCH_REQUEST)V")
     }
 }
-
-// endregion

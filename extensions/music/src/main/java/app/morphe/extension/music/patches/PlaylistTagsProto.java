@@ -35,7 +35,7 @@ final class PlaylistTagsProto {
     private static final int TEXT_RUNS = 1;
     private static final int TEXT_RUN_TEXT = 1;
 
-    // Command extensions. Same numbers as AndroidAutoBrowseResponseParser.
+    // Command extensions. Same numbers as MusicBrowseResponseParser.
     private static final int BROWSE_ENDPOINT = 48_687_626;
     private static final int BROWSE_ID = 2;
     private static final int WATCH_PLAYLIST_ENDPOINT = 52_666_186;

@@ -20,6 +20,7 @@ import app.morphe.patcher.util.addPatchInterface
 import app.morphe.patcher.util.cloneMutable
 import app.morphe.patcher.util.getReference
 import app.morphe.patcher.util.registersUsed
+import app.morphe.patches.music.misc.mediabrowser.hookMusicBrowserServiceDependency
 import app.morphe.util.fieldByName
 import app.morphe.util.findInstructionIndicesReversedOrThrow
 import com.android.tools.smali.dexlib2.AccessFlags

@@ -7,48 +7,38 @@
 
 package app.morphe.extension.music.patches;
 
-import static app.morphe.extension.music.patches.AndroidAutoPatch.BACKGROUND_EXECUTOR;
-import static app.morphe.extension.music.patches.AndroidAutoPatch.REQUEST_TIMEOUT_MS;
 import static app.morphe.extension.music.patches.AndroidAutoPatch.createPlayableSearchResults;
-import static app.morphe.extension.music.patches.AndroidAutoPatch.mainHandler;
+import static app.morphe.extension.music.patches.MusicBrowserPatch.BACKGROUND_EXECUTOR;
+import static app.morphe.extension.music.patches.MusicBrowserPatch.REQUEST_TIMEOUT_MS;
+import static app.morphe.extension.music.patches.MusicBrowserPatch.getPhoneSearchClient;
+import static app.morphe.extension.music.patches.MusicBrowserPatch.mainHandler;
+import static app.morphe.extension.music.patches.MusicBrowserPatch.searchCatalog;
+import static app.morphe.extension.music.patches.MusicBrowserPatch.searchUploads;
 
 import android.support.v4.media.MediaBrowserCompat;
 
 import androidx.annotation.Nullable;
 
 import com.google.common.util.concurrent.ListenableFuture;
-import com.google.protobuf.MessageLite;
 
 import java.util.ArrayList;
 import java.util.Collections;
 import java.util.List;
 import java.util.Map;
 import java.util.concurrent.CompletableFuture;
-import java.util.concurrent.Executor;
 import java.util.concurrent.atomic.AtomicBoolean;
 
-import app.morphe.extension.music.patches.AndroidAutoSearchResponseParser.SearchResult;
+import app.morphe.extension.music.patches.MusicBrowserPatch.PhoneSearchClient;
+import app.morphe.extension.music.patches.MusicSearchResponseParser.SearchResult;
 import app.morphe.extension.shared.Logger;
 import app.morphe.extension.shared.Utils;
-import app.morphe.extension.shared.innertube.BrowseResponseOuterClass.SearchResponse;
 
 /**
- * Supplies playable phone search results while retaining YTM's local Library search and caller checks.
- * Delays query submission by 250 ms so further typing can replace it.
+ * Supplies results as the user types in Android Auto. For voice playback, the Google app
+ * calls the media session's {@code onPlayFromSearch}, which {@link GeminiSupportPatch} handles.
  */
 @SuppressWarnings("unused")
 public final class AndroidAutoSearchPatch {
-    /** Added to YTM's phone search client to select catalog or uploaded music. */
-    public interface PhoneSearchClient {
-        ListenableFuture<PhoneSearchResponse> patch_search(String query, boolean uploaded,
-                                                          @Nullable String params, Executor executor);
-    }
-
-    /** Exposes the search response returned by the phone client. */
-    public interface PhoneSearchResponse {
-        MessageLite patch_getResponse();
-    }
-
     /** Added to YTM's Auto search request to read the query and return results. */
     public interface SearchRequest {
         @Nullable String patch_query();
@@ -56,18 +46,12 @@ public final class AndroidAutoSearchPatch {
         void patch_deliverSearchResults(@Nullable List<MediaBrowserCompat.MediaItem> playableResults);
     }
 
+    // Each keystroke can trigger a search. Wait for a pause before querying the catalog and uploads.
     private static final long TYPING_DELAY_MS = 250;
     @Nullable
     private static SearchLoad pendingSearch;
-    @Nullable
-    private static volatile PhoneSearchClient phoneSearchClient;
 
     private AndroidAutoSearchPatch() {}
-
-    /** Injection point. Saves YTM's search client when its Android Auto service starts. */
-    public static void setPhoneSearchClient(@Nullable PhoneSearchClient client) {
-        phoneSearchClient = client;
-    }
 
     /** Injection point. Clearing the query or searching offline can bypass handleSearch. */
     public static void onSearchRequest(SearchRequest request) {
@@ -113,7 +97,7 @@ public final class AndroidAutoSearchPatch {
      * @return true when the patch will deliver results; false to continue YTM's native search.
      */
     public static boolean handleSearch(SearchRequest request) {
-        PhoneSearchClient client = phoneSearchClient;
+        PhoneSearchClient client = getPhoneSearchClient();
         if (client == null) return false;
         String query = request.patch_query();
         if (query == null || query.trim().isEmpty()) return false;
@@ -142,7 +126,6 @@ public final class AndroidAutoSearchPatch {
         final AtomicBoolean finished = new AtomicBoolean();
         final CompletableFuture<List<SearchResult>> catalog = new CompletableFuture<>();
         final CompletableFuture<List<SearchResult>> uploads = new CompletableFuture<>();
-        final List<ListenableFuture<PhoneSearchResponse>> pendingResponses = new ArrayList<>();
         final Runnable timeout = this::finishAvailableResults;
         final Runnable submit = () -> BACKGROUND_EXECUTOR.execute(this::start);
         final List<SearchRequest> requests = new ArrayList<>();
@@ -155,14 +138,14 @@ public final class AndroidAutoSearchPatch {
 
         void start() {
             if (finished.get()) return;
-            if (client != phoneSearchClient) {
+            if (client != getPhoneSearchClient()) {
                 finish(Collections.emptyList());
                 return;
             }
             // Uploads can return no matches while the catalog is still loading.
             CompletableFuture.allOf(catalog, uploads).whenComplete((ignored, error) -> finishAvailableResults());
-            request(false, null, catalog);
-            request(true, null, uploads);
+            searchCatalog(client, query, catalog, catalog::complete);
+            searchUploads(client, query, uploads);
         }
 
         void finishAvailableResults() {
@@ -182,45 +165,11 @@ public final class AndroidAutoSearchPatch {
             synchronized (AndroidAutoSearchPatch.class) {
                 if (pendingSearch == this) pendingSearch = null;
             }
-            synchronized (pendingResponses) {
-                for (var response : pendingResponses) response.cancel(true);
-            }
+            catalog.cancel(false);
+            uploads.cancel(false);
             Utils.runOnMainThread(() -> {
                 for (SearchRequest request : requests) deliver(request, playableResults);
             });
-        }
-
-        private void request(boolean uploaded, @Nullable String params, CompletableFuture<List<SearchResult>> results) {
-            if (finished.get()) return;
-            try {
-                var response = client.patch_search(query, uploaded, params, BACKGROUND_EXECUTOR);
-                synchronized (pendingResponses) {
-                    if (finished.get()) {
-                        response.cancel(true);
-                        return;
-                    }
-                    pendingResponses.add(response);
-                }
-
-                response.addListener(() -> {
-                    if (finished.get()) return;
-                    try {
-                        var contents = SearchResponse.parseFrom(response.get().patch_getResponse().toByteArray()).getContents();
-                        String uploadParams = uploaded && params == null
-                                ? AndroidAutoSearchResponseParser.uploadedSearchParams(contents) : "";
-                        // The first response supplies the Uploads tab; follow its parameters to load the results.
-                        if (!uploadParams.isEmpty()) {
-                            request(true, uploadParams, results);
-                        } else {
-                            results.complete(AndroidAutoSearchResponseParser.parseSearchResults(contents, uploaded));
-                        }
-                    } catch (Exception ex) {
-                        results.completeExceptionally(ex);
-                    }
-                }, BACKGROUND_EXECUTOR);
-            } catch (Exception ex) {
-                results.completeExceptionally(ex);
-            }
         }
 
         /** Keep catalog or upload results if the other request fails or is still pending. */
@@ -242,5 +191,4 @@ public final class AndroidAutoSearchPatch {
             return completed ? createPlayableSearchResults(combined) : null;
         }
     }
-
 }

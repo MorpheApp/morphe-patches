@@ -15,7 +15,7 @@ import app.morphe.extension.shared.innertube.BrowseResponseOuterClass.BrowseResp
 import app.morphe.extension.shared.innertube.BrowseResponseOuterClass.TabRenderer;
 
 @SuppressWarnings("unused")
-final class AndroidAutoBrowseResponseParser {
+final class MusicBrowseResponseParser {
     // Protobuf field numbers for YTM's phone Home, Library, and search responses.
     static final int SECTION_LIST_CONTENTS = 1;
     private static final int SECTION_LIST_CONTINUATIONS = 2;
@@ -97,8 +97,9 @@ final class AndroidAutoBrowseResponseParser {
     static final int WATCH = 48_687_757;
     private static final int WATCH_VIDEO_ID = 1;
     private static final int WATCH_PLAYLIST_ID = 2;
-    static final int WATCH_PLAYLIST = 52_666_186;
-    static final int PLAYLIST_ID = 1;
+    private static final int WATCH_PLAYLIST = 52_666_186;
+    private static final int PLAYLIST_ID = 1;
+    static final String RADIO_PLAYLIST_PREFIX = "RD";
 
     static final int MENU_ENDPOINT = 98_150_882;
     static final int MENU_CONTENT = 1;
@@ -387,10 +388,19 @@ final class AndroidAutoBrowseResponseParser {
                 || browseId.startsWith("FEmusic_library_privately_owned_artist");
     }
 
+    /**
+     * A Watch command can specify both a playlist and the song to play first.
+     * Only extract IDs from WatchPlaylist commands here, since rebuilding a Watch
+     * command from just the playlist ID would lose the starting song.
+     */
+    static String watchPlaylistId(ProtoMessage command) {
+        return command.messageField(WATCH_PLAYLIST).stringField(PLAYLIST_ID);
+    }
+
     static boolean isPlayable(ProtoMessage command) {
         ProtoMessage watch = command.messageField(WATCH);
         return !watch.stringField(WATCH_VIDEO_ID).isEmpty() || !watch.stringField(WATCH_PLAYLIST_ID).isEmpty()
-                || !command.messageField(WATCH_PLAYLIST).stringField(PLAYLIST_ID).isEmpty();
+                || !watchPlaylistId(command).isEmpty();
     }
 
     /** Reads an existing play command from the menu, avoiding a separate request for playback details. */
