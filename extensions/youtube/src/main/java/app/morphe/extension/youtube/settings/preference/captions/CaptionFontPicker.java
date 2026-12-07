@@ -19,6 +19,7 @@ import android.os.Bundle;
 
 import androidx.annotation.Nullable;
 
+import java.util.List;
 import java.util.concurrent.atomic.AtomicBoolean;
 import java.util.function.IntConsumer;
 
@@ -36,6 +37,7 @@ public final class CaptionFontPicker extends Fragment {
     private static final String TAG = "MorpheCaptionFontPicker";
     private static final int REQUEST = 0xC493;
     private static final AtomicBoolean IMPORTING = new AtomicBoolean();
+    private static final String PROFILE_ARGUMENT = "profile";
     @Nullable private IntConsumer onImported;
 
     static void open(Context context, StringSetting profile, IntConsumer onImported) {
@@ -49,8 +51,7 @@ public final class CaptionFontPicker extends Fragment {
         CaptionFontPicker picker = new CaptionFontPicker();
         picker.onImported = onImported;
         Bundle args = new Bundle();
-        args.putInt("profile", profile == Settings.CAPTION_STYLE ? 0
-                : profile == Settings.BILINGUAL_CAPTION_STYLE ? 1 : 2);
+        args.putInt(PROFILE_ARGUMENT, Math.max(0, profiles().indexOf(profile)));
         picker.setArguments(args);
         try {
             manager.beginTransaction().add(picker, TAG).commitNow();
@@ -63,6 +64,11 @@ public final class CaptionFontPicker extends Fragment {
             picker.remove();
             Logger.printException(() -> "Could not open caption font picker", ex);
         }
+    }
+
+    private static List<StringSetting> profiles() {
+        return List.of(Settings.CAPTION_STYLE, Settings.BILINGUAL_CAPTION_STYLE,
+                Settings.BILINGUAL_SECONDARY_CAPTION_STYLE);
     }
 
     private void remove() {
@@ -93,11 +99,7 @@ public final class CaptionFontPicker extends Fragment {
         Activity host = getActivity();
         Bundle args = getArguments();
         // Arguments survive activity recreation even when the editor callback does not.
-        StringSetting profile = switch (args == null ? 0 : args.getInt("profile")) {
-            case 1 -> Settings.BILINGUAL_CAPTION_STYLE;
-            case 2 -> Settings.BILINGUAL_SECONDARY_CAPTION_STYLE;
-            default -> Settings.CAPTION_STYLE;
-        };
+        StringSetting profile = profiles().get(args == null ? 0 : args.getInt(PROFILE_ARGUMENT));
         remove();
         if (host == null || resultCode != Activity.RESULT_OK || data == null || data.getData() == null
                 || !IMPORTING.compareAndSet(false, true)) return;

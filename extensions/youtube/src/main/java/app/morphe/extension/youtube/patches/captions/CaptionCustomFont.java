@@ -22,6 +22,7 @@ import java.io.FileOutputStream;
 import java.io.IOException;
 import java.io.InputStream;
 import java.io.OutputStream;
+import java.nio.ByteBuffer;
 import java.util.ArrayList;
 import java.util.Arrays;
 import java.util.Comparator;
@@ -30,22 +31,30 @@ import java.util.LinkedHashMap;
 import java.util.List;
 import java.util.Locale;
 import java.util.Map;
-import java.util.UUID;
+import java.util.Random;
+import java.util.regex.Matcher;
+import java.util.regex.Pattern;
 
 import app.morphe.extension.shared.Logger;
 import app.morphe.extension.shared.Utils;
 import app.morphe.extension.shared.settings.preference.CustomFontFilePreference;
-import app.morphe.extension.youtube.settings.Settings;
 
 /** Local font library shared by the caption appearance profiles, independent of the app font. */
 public final class CaptionCustomFont {
-    private static final String FILE_NAME = "custom_caption_font";
     private static final String DIRECTORY = "caption_fonts";
     private static final int MAX_BYTES = 48 * 1024 * 1024;
+    private static final int MIN_BYTES = 12;
+    private static final int MAX_LABEL_LENGTH = 55;
+    private static final int TRUE_TYPE = 0x00010000;
+    private static final int OPEN_TYPE = 0x4F54544F; // "OTTO"
+    private static final int APPLE_TRUE_TYPE = 0x74727565; // "true"
     public static final int FIRST_IMPORTED_ID = 1024;
+    private static final int MAX_IMPORTED_ID = 999_999_999;
     public static final int IMPORT_FAILED = -1;
-    private static boolean initialized;
-    private static final Map<Integer, Entry> entries = new LinkedHashMap<>();
+    // File names are the font ID and its label. The ID range keeps the digits parseable as an int.
+    private static final Pattern ENTRY_NAME = Pattern.compile("(\\d{4,9})_(.+)");
+    private static final Random random = new Random();
+    @Nullable private static Map<Integer, Entry> entries;
     private static final Map<Integer, Typeface> cache = new HashMap<>();
 
     record Entry(File file, String label) {}
@@ -53,109 +62,99 @@ public final class CaptionCustomFont {
     private CaptionCustomFont() {}
 
     public static boolean isImported(int id) {
-        return id == CaptionAppearanceStyle.CUSTOM_FONT || id >= FIRST_IMPORTED_ID;
+        return id >= FIRST_IMPORTED_ID;
     }
 
-    private static void initialize(Context context) {
-        if (initialized) return;
-        // Keep the first prototype's ID and file readable without requiring reimport.
-        File legacy = new File(context.getFilesDir(), FILE_NAME);
-        if (legacy.isFile()) {
-            entries.put(CaptionAppearanceStyle.CUSTOM_FONT,
-                    new Entry(legacy, label(Settings.CAPTION_CUSTOM_FONT_FILE.get())));
-        }
-        entries.putAll(readEntries(new File(context.getFilesDir(), DIRECTORY)));
-        initialized = true;
+    /** Fonts are loaded from files with APIs added in Android 10. */
+    public static boolean isSupported() {
+        return Build.VERSION.SDK_INT >= Build.VERSION_CODES.Q;
+    }
+
+    private static Map<Integer, Entry> entries(Context context) {
+        if (entries == null) entries = readEntries(new File(context.getFilesDir(), DIRECTORY));
+        return entries;
     }
 
     static Map<Integer, Entry> readEntries(File directory) {
         Map<Integer, Entry> result = new LinkedHashMap<>();
         File[] files = directory.listFiles();
-        if (files != null) {
-            Arrays.sort(files, Comparator.comparingLong(File::lastModified).thenComparing(File::getName));
-            for (File file : files) {
-                String name = file.getName();
-                int separator = name.indexOf('_');
-                if (!file.isFile() || separator < 0) continue;
-                try {
-                    int id = Integer.parseInt(name.substring(0, separator));
-                    if (id >= FIRST_IMPORTED_ID && separator < name.length() - 1) {
-                        result.putIfAbsent(id, new Entry(file, name.substring(separator + 1)));
-                    }
-                } catch (NumberFormatException ignored) {
-                    // Temporary imports and unrelated files are not font options.
-                }
-            }
+        if (files == null) return result;
+        Arrays.sort(files, Comparator.comparingLong(File::lastModified).thenComparing(File::getName));
+        for (File file : files) {
+            // Temporary imports and unrelated files are not font options.
+            Matcher matcher = ENTRY_NAME.matcher(file.getName());
+            if (!file.isFile() || !matcher.matches()) continue;
+            int id = Integer.parseInt(matcher.group(1));
+            if (isImported(id)) result.putIfAbsent(id, new Entry(file, matcher.group(2)));
         }
         return result;
     }
 
     @Nullable
     public static synchronized Typeface current(int id) {
-        if (!isImported(id) || Build.VERSION.SDK_INT < Build.VERSION_CODES.Q || !Utils.isContextSet()) return null;
-        initialize(Utils.getContext());
-        Entry entry = entries.get(id);
+        if (!isImported(id) || !isSupported() || !Utils.isContextSet()) return null;
+        Entry entry = entries(Utils.getContext()).get(id);
         if (entry == null) return null;
         if (!cache.containsKey(id)) cache.put(id, load(entry.file()));
         return cache.get(id);
     }
 
     public static synchronized List<Integer> options() {
-        if (Build.VERSION.SDK_INT < Build.VERSION_CODES.Q || !Utils.isContextSet()) return List.of();
-        initialize(Utils.getContext());
+        if (!isSupported() || !Utils.isContextSet()) return List.of();
         List<Integer> result = new ArrayList<>();
-        entries.keySet().forEach(id -> {
+        for (int id : entries(Utils.getContext()).keySet()) {
             if (current(id) != null) result.add(id);
-        });
+        }
         return result;
     }
 
     public static synchronized String displayName(int id) {
         if (!Utils.isContextSet()) return "";
-        initialize(Utils.getContext());
-        Entry entry = entries.get(id);
+        Entry entry = entries(Utils.getContext()).get(id);
         return entry == null ? "" : entry.label();
     }
 
     static String label(String name) {
-        // File-provider names are untrusted. Keep a bounded, single-line filename-derived label.
+        // File provider names are untrusted. Keep a bounded, single line label derived from the file name.
         String clean = name.replaceFirst("(?i)\\.(ttf|otf)$", "").replaceAll("[\\p{Cntrl}\\p{Cf}/\\\\]", " ").trim();
         if (clean.isEmpty()) clean = "Font";
         int length = clean.codePointCount(0, clean.length());
-        return length <= 55 ? clean : clean.substring(0, clean.offsetByCodePoints(0, 55));
+        return length <= MAX_LABEL_LENGTH ? clean : clean.substring(0, clean.offsetByCodePoints(0, MAX_LABEL_LENGTH));
     }
 
     public static synchronized boolean remove(int id) {
         if (!Utils.isContextSet()) return false;
-        initialize(Utils.getContext());
-        Entry entry = entries.get(id);
+        Map<Integer, Entry> map = entries(Utils.getContext());
+        Entry entry = map.get(id);
         if (entry == null) return false;
-        if (entry.file().exists() && !entry.file().delete()) return false;
-        entries.remove(id);
+        if (entry.file().exists() && !entry.file().delete()) {
+            Logger.printException(() -> "Could not delete caption font: " + entry.file());
+            return false;
+        }
+        map.remove(id);
         cache.remove(id);
-        if (id == CaptionAppearanceStyle.CUSTOM_FONT) Settings.CAPTION_CUSTOM_FONT_FILE.resetToDefault();
         return true;
     }
 
     @Nullable
     private static Typeface load(File file) {
-        if (!file.isFile() || file.length() < 12 || file.length() > MAX_BYTES) return null;
+        if (!file.isFile() || file.length() < MIN_BYTES || file.length() > MAX_BYTES) return null;
         try {
             Font font = new Font.Builder(file).build();
             return new Typeface.CustomFallbackBuilder(new FontFamily.Builder(font).build())
                     .setSystemFallback("sans-serif").setStyle(font.getStyle()).build();
         } catch (Exception ex) {
-            Logger.printDebug(() -> "Could not load caption font", ex);
+            Logger.printDebug(() -> "Could not load caption font: " + file, ex);
             return null;
         }
     }
 
-    // Shared by validation and import tests. Never trust a provider's MIME type or reported size.
+    /** Copies a picked file, checking the header and size. Provider MIME types and sizes are not trusted. */
     static void copyFont(InputStream input, OutputStream output, int limit) throws IOException {
         byte[] header = new byte[4];
         new DataInputStream(input).readFully(header);
-        int magic = java.nio.ByteBuffer.wrap(header).getInt();
-        if (magic != 0x00010000 && magic != 0x4F54544F && magic != 0x74727565 || limit < 12) {
+        int magic = ByteBuffer.wrap(header).getInt();
+        if (magic != TRUE_TYPE && magic != OPEN_TYPE && magic != APPLE_TRUE_TYPE) {
             throw new IOException("Not a TTF or OTF font");
         }
         output.write(header);
@@ -166,12 +165,12 @@ public final class CaptionCustomFont {
             output.write(buffer, 0, n);
             count += n;
         }
-        if (count < 12) throw new IOException("Truncated caption font");
+        if (count < MIN_BYTES) throw new IOException("Truncated caption font");
     }
 
     /** Called off the main thread. A failed import leaves the previously selected font intact. */
     public static int importFile(Context context, Uri uri) {
-        if (Build.VERSION.SDK_INT < Build.VERSION_CODES.Q) return IMPORT_FAILED;
+        if (!isSupported()) return IMPORT_FAILED;
         File temp = null;
         try {
             String name = CustomFontFilePreference.getFileName(context, uri);
@@ -179,7 +178,10 @@ public final class CaptionCustomFont {
             String lower = name.toLowerCase(Locale.ROOT);
             if (!lower.endsWith(".ttf") && !lower.endsWith(".otf")) return IMPORT_FAILED;
             File directory = new File(context.getFilesDir(), DIRECTORY);
-            if (!directory.isDirectory() && !directory.mkdirs()) return IMPORT_FAILED;
+            if (!directory.isDirectory() && !directory.mkdirs()) {
+                Logger.printException(() -> "Could not create caption font directory");
+                return IMPORT_FAILED;
+            }
             temp = File.createTempFile("caption_font_", ".tmp", directory);
             try (InputStream input = context.getContentResolver().openInputStream(uri);
                  OutputStream output = new FileOutputStream(temp)) {
@@ -189,16 +191,19 @@ public final class CaptionCustomFont {
             Typeface imported = load(temp);
             if (imported == null) return IMPORT_FAILED;
             synchronized (CaptionCustomFont.class) {
-                initialize(context);
+                Map<Integer, Entry> map = entries(context);
+                // Random IDs are not reused after a removal, so a stale profile never selects a different font.
                 int id;
-                // Stable local IDs do not shift on deletion or accidentally select a new font.
                 do {
-                    id = UUID.randomUUID().hashCode() & Integer.MAX_VALUE;
-                } while (id < FIRST_IMPORTED_ID || entries.containsKey(id));
+                    id = FIRST_IMPORTED_ID + random.nextInt(MAX_IMPORTED_ID - FIRST_IMPORTED_ID + 1);
+                } while (map.containsKey(id));
                 String label = label(name);
                 File target = new File(directory, id + "_" + label);
-                if (!temp.renameTo(target)) return IMPORT_FAILED;
-                entries.put(id, new Entry(target, label));
+                if (!temp.renameTo(target)) {
+                    Logger.printException(() -> "Could not save caption font: " + target);
+                    return IMPORT_FAILED;
+                }
+                map.put(id, new Entry(target, label));
                 cache.put(id, imported);
                 return id;
             }

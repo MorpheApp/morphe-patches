@@ -633,12 +633,11 @@ public final class CaptionAppearanceEditor {
     }
 
     private int[] fontOptions() {
-        var fonts = CaptionCustomFont.options();
-        int[] values = new int[6 + fonts.size()];
-        for (int i = 0; i < 5; i++) values[i] = i - 1;
-        for (int i = 0; i < fonts.size(); i++) values[5 + i] = fonts.get(i);
-        values[values.length - 1] = ADD_FONT;
-        return values;
+        var options = java.util.stream.IntStream.builder();
+        for (int i = -1; i <= Field.FONT.max; i++) options.add(i);
+        CaptionCustomFont.options().forEach(options::add);
+        if (CaptionCustomFont.isSupported()) options.add(ADD_FONT);
+        return options.build().toArray();
     }
 
     /** Grow a row to its tallest label, including when the system font scale increases. */
@@ -750,7 +749,7 @@ public final class CaptionAppearanceEditor {
 
     private void confirmRemoveFont(int id, String name) {
         new CustomDialog.Builder(context)
-                .setTitle(str("morphe_settings_remove") + " " + name + "?")
+                .setTitle(str(PREFIX + "custom_font_remove_title", name))
                 .setMessage(str(PREFIX + "custom_font_remove_message"))
                 .setOkButton(str("morphe_settings_remove"), () -> removeFont(id))
                 .setCancelButton()
@@ -847,8 +846,7 @@ public final class CaptionAppearanceEditor {
             case 0 -> "sans_serif";
             case 1 -> "serif";
             case 2 -> "monospace";
-            case 3 -> "condensed";
-            default -> "custom_font";
+            default -> "condensed";
         });
         if (field == Field.SHADOW) return str(PREFIX + switch (option) {
             case 0 -> "hard_shadow";

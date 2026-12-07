@@ -52,8 +52,9 @@ public class CaptionAppearanceStyleTest {
         assertEquals(0, decoded.get(TEXT_OPACITY));
     }
     @Test public void importedFontOptionRoundTripsAndFallsBackWhenUnavailable() {
-        var custom = CaptionAppearanceStyle.DEFAULT.with(FONT, CaptionAppearanceStyle.CUSTOM_FONT);
-        assertEquals(4, custom.get(FONT));
+        var custom = CaptionAppearanceStyle.DEFAULT.with(FONT, CaptionCustomFont.FIRST_IMPORTED_ID);
+        assertEquals(CaptionCustomFont.FIRST_IMPORTED_ID, custom.get(FONT));
+        assertEquals(-1, CaptionAppearanceStyle.decode("1,4,-1,-1,-1,-1,-1,-1,-1,-1").get(FONT));
         assertEquals(custom, CaptionAppearanceStyle.decode(custom.encode()));
         assertFalse(custom.hasFontOverride());
         assertFalse(custom.changesText());
