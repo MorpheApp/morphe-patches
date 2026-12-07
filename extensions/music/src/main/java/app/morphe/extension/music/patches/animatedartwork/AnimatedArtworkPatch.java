@@ -200,6 +200,7 @@ public final class AnimatedArtworkPatch {
      * @param thumbnail Artwork of the player.
      */
     public static void setPlayerThumbnail(ImageView thumbnail) {
+        AnimatedArtworkActionButtons.setPlayerThumbnail(thumbnail);
         if (!ENABLED) return;
 
         try {
@@ -284,10 +285,6 @@ public final class AnimatedArtworkPatch {
 
     static boolean isMusicPlaying() {
         return musicPlaying;
-    }
-
-    static boolean isSpotifyCanvasActive() {
-        return artworkSource == ArtworkSource.SPOTIFY_CANVAS;
     }
 
     @Nullable
