@@ -139,6 +139,7 @@ Second \"item\" text"</string>
   <string name="morphe_keep_feed_position_summary">Пост, зураг эсвэл видеог хаах үед нээгдсэн постыг дээш нь зөөхийн оронд фийдийг өмнөх байрлалдаа хэвээр хадгална</string>
   <!-- layout.flair.flairFiltersPatch -->
   <string name="morphe_flair_filters_title">Flair шүүлтүүрүүд</string>
+  <string name="morphe_flair_filters_ai_hint">Subreddit-ийн тодорхой сэдвийн таг бүхий постуудыг блоклох эсвэл хаалттай болгох</string>
   <string name="morphe_flair_filters_summary">Комьюнитийн flair-тай feed-ийн постуудыг нуух. Тохируулахад том жижиг үсэг ялгахгүй</string>
   <string name="morphe_flair_filters_hint">community::flair</string>
   <string name="morphe_flair_filters_empty">Flair шүүлтүүр байхгүй</string>
@@ -267,6 +268,7 @@ Second \"item\" text"</string>
   <string name="morphe_swipe_up_for_comments_summary">Медиа үзүүлэгчид дээшээ гүйлгэх нь дараагийн нийтлэлийн оронд сэтгэгдлүүдийг нээнэ. Дараагийн нийтлэл рүү шилжих бол хажуу тийш гүйлгэнэ</string>
   <!-- layout.modern.disableModernHomePatch -->
   <string name="morphe_disable_modern_home_title">Орчин үеийн нүүр хуудасны UI-г идэвхгүй болгох</string>
+  <string name="morphe_disable_modern_home_ai_hint">\"Танд зориулсан\" болон \"Дагаж буй\" табгүйгээр Нүүр хуудасны фидийн сонгодог бүтцийг сэргээх</string>
   <!-- layout.modern.hideHomeTabsPatch -->
   <string name="morphe_hide_following_tab_title">\"Дагаж буй\" табыг нуух</string>
   <string name="morphe_hide_following_tab_summary">Нүүр хуудасны feed-ийн \"Дагаж буй\" табыг нууна</string>
@@ -495,6 +497,7 @@ Second \"item\" text"</string>
   <string name="morphe_theme_accent_color_title">Заалт акцент өнгө</string>
   <string name="morphe_theme_accent_color_summary">Холбоос, онцлол, дэмжлэг улбараа болон дүүргэсэн товчлууруудын өнгө</string>
   <string name="morphe_theme_dark_title">Харанхуй сэдэв: үндсэн арын дэвсгэр</string>
+  <string name="morphe_theme_dark_ai_hint">Харанхуй горимын хуудасны өнгийг өөрчлөх, үүнд цэвэр хар AMOLED эсвэл Catppuccin орно</string>
   <string name="morphe_theme_dark_summary">Feed, пост болон сэтгэгдлүүдийн ард</string>
   <string name="morphe_theme_dark_color_title">Бүтээлч бараан дэвсгэр</string>
   <string name="morphe_theme_dark_color_summary">Бараан сэдвийн дэвсгэрийн өнгө</string>
@@ -520,6 +523,7 @@ Second \"item\" text"</string>
   <string name="morphe_video_pip_summary_on">Бүрэн дэлгэцээр видео тоглуулж байх үед апп-аас гарах үед жижиг цонхонд нээгдэнэ</string>
   <string name="morphe_video_pip_summary_off">Апп-аас гарах үед бүрэн дэлгэцээр тоглуулж буй видео зогсоно</string>
   <string name="morphe_video_background_playback_title">Ард фон дээр тоглуулах</string>
+  <string name="morphe_video_background_playback_ai_hint">Дэлгэц унтраалттай үед эсвэл аппликейшн сольсны дараа видеоны дууг үргэлжлүүлэн тоглуулах</string>
   <string name="morphe_video_background_playback_summary_on">Жижиг цонх нээгдээгүй тохиолдолд, бүрэн дэлгэцээр тоглуулж буй видео нь апп-аас гарснаас хойш дуу нь үргэлжлэн гарна. Үүнийг мэдэгдлээс зогсоож болно</string>
   <string name="morphe_video_background_playback_summary_off">Апп-аас гарах үед бүрэн дэлгэцээр тоглуулж буй видео зогсоно</string>
   <string name="morphe_video_pip_skip_nsfw_title">NSFW видеог алгасах</string>
@@ -662,4 +666,77 @@ Second \"item\" text"</string>
   <!-- Shared Reddit strings -->
   <string name="morphe_filters_saved">Өөрчлөлтийг хэрэглэхийн тулд фийдийг шинэчлээрэй</string>
   <!-- misc.assistant.settingsAssistantPatch -->
+  <string name="morphe_settings_assistant_hint">жишээ нь: доод хэсгийн барыг тунгалаг болгох, видео автоматаар тоглуулахыг зогсоох</string>
+  <string name="morphe_settings_assistant_offtopic_note">Би зөвхөн %1$s аппликейшнийг тохируулах болон өөрчлөх тохиргоонуудыг олдог. \"Сурталчилгааны постуудыг нуух\" эсвэл \"барыг тунгалаг болгох\" гэх мэт зүйлийг туршаад үзээрэй.</string>
+  <string name="morphe_navigation_bar_tabs_ai_hint">Засварлагчийг нээнэ: товчнуудыг чирж дарааллыг өөрчлөх, устгахын тулд \"Устгах\" дээр дарах, Хайлт, Чат, Бүтээх эсвэл Оролтын хайрцгийг буцаан гарах эсвэл нийгэмлэгийн дэнлүүг нэмэхийн тулд \"Нэмэх\"-ийг ашиглана уу. Хадгалсны дараа Reddit-ийг дахин ачааллана уу.</string>
+  <string name="morphe_finer_text_size_ai_hint">Reddit-ийн текстийн хэмжээг 85%-аас 200% хүртэл нарийвчлан тохируулах глэйдерийг нээнэ.</string>
+  <string name="morphe_reddit_builtin_dark_mode_title">Харанхуй горим</string>
+  <string name="morphe_reddit_builtin_dark_mode_path">Тохиргоо &gt; Харанхуй горим &gt; Харанхуй горим</string>
+  <string name="morphe_reddit_builtin_dark_mode_does">Reddit-ийг цагаан болон харанхуй горимын хооронд сольно.</string>
+  <string name="morphe_reddit_builtin_auto_dark_mode_title">Автомат харанхуй горим</string>
+  <string name="morphe_reddit_builtin_auto_dark_mode_path">Тохиргоо &gt; Харанхуй горим &gt; Автомат харанхуй горим</string>
+  <string name="morphe_reddit_builtin_auto_dark_mode_does">Утасны харанхуй горимыг дагах эсвэл нар гарч, жаргах цагаар солигдоно.</string>
+  <string name="morphe_reddit_builtin_themes_title">Цагаан болон харанхуй сэдэв</string>
+  <string name="morphe_reddit_builtin_themes_path">Тохиргоо &gt; Харанхуй горим &gt; Гэрэлтэй сэдэв / Харанхуй сэдэв</string>
+  <string name="morphe_reddit_builtin_themes_does">Reddit-ийн Night эсвэл Midnight (AMOLED) зэрэг өнгөний сэдвийг сонгоно.</string>
+  <string name="morphe_reddit_builtin_default_view_title">Үндсэн харагдац</string>
+  <string name="morphe_reddit_builtin_default_view_path">Тохиргоо &gt; Харагдац &gt; Үндсэн харагдац</string>
+  <string name="morphe_reddit_builtin_default_view_does">Feed-ийг том карт эсвэл авцтай мөрөөр харуулна.</string>
+  <string name="morphe_reddit_builtin_thumbnails_title">Жижиг зураг</string>
+  <string name="morphe_reddit_builtin_thumbnails_path">Тохиргоо &gt; Харагдац &gt; Жижиг зураг</string>
+  <string name="morphe_reddit_builtin_thumbnails_does">Постын жижиг зургийг үргэлж харуулах, хэзээ ч харуулахгүй байх эсвэл тухайн коммюнитиг дагах сонголтыг тохируулна.</string>
+  <string name="morphe_reddit_builtin_show_mature_title">Насанд хүрэгсдийн контентыг харуулах</string>
+  <string name="morphe_reddit_builtin_show_mature_path">Тохиргоо &gt; Харагдах сонголтууд &gt; Насанд хүрэгсдийн контентыг харуулах</string>
+  <string name="morphe_reddit_builtin_show_mature_does">Насанд хүрэгсдэд зориулсан (NSFW) постуудыг харуулах эсвэл нуух. Та 18-аас дээш насны гэдгээ баталгаажуулах шаардлагатай.</string>
+  <string name="morphe_reddit_builtin_blur_mature_title">Насанд хүрэгсдийн медиаг бүдгэрүүлэх</string>
+  <string name="morphe_reddit_builtin_blur_mature_path">Тохиргоо &gt; Харагдах сонголтууд &gt; Насанд хүрэгсдийн медиаг дарах хүртлэн бүдгэрүүлэх</string>
+  <string name="morphe_reddit_builtin_blur_mature_does">Насанд хүрэгсдэд зориулсан зураг, бичлэгийг дарах хүртлэн бүдгэрүүлнэ.</string>
+  <string name="morphe_reddit_builtin_low_data_title">Өгөгдлийн хэмнэлт горим</string>
+  <string name="morphe_reddit_builtin_low_data_path">Тохиргоо &gt; Өгөгдлийн хэрэглээ &gt; Өгөгдлийн хэмнэлт горим</string>
+  <string name="morphe_reddit_builtin_low_data_does">Видео, зураг болон хөдөлгөөнт дүрсүүдэд ашиглах өгөгдлийн хэмжээг багасгана.</string>
+  <string name="morphe_reddit_builtin_text_size_title">Текстийн хэмжээг нэмэгдүүлэх</string>
+  <string name="morphe_reddit_builtin_text_size_path">Тохиргоо &gt; Хүртээмжтэй байдал &gt; Текстийн хэмжээг нэмэгдүүлэх</string>
+  <string name="morphe_reddit_builtin_text_size_does">Reddit-ийн текстийн хэмжээг томруулах эсвэл жижигрүүлнэ.</string>
+  <string name="morphe_reddit_builtin_autoplay_videos_title">Видео урьдчилж харахыг автоматаар тоглуулах</string>
+  <string name="morphe_reddit_builtin_autoplay_videos_path">Тохиргоо &gt; Хүртээмжтэй байдал &gt; Медиа ба хөдөлгөөнт дүрс &gt; Видео урьдчилж харахыг автоматаар тоглуулах</string>
+  <string name="morphe_reddit_builtin_autoplay_videos_does">Видеог үргэлж, зөвхөн Wi-Fi дээр эсвэл огт автоматаар тоглуулахгүй байх тохиргоог хийнэ.</string>
+  <string name="morphe_reddit_builtin_autoplay_gifs_title">Хөдөлгөөнт зургийг автоматаар тоглуулах</string>
+  <string name="morphe_reddit_builtin_autoplay_gifs_path">Тохиргоо &gt; Хүртээмжтэй байдал &gt; Медиа ба хөдөлгөөнт дүрс &gt; Хөдөлгөөнт зургийг автоматаар тоглуулах</string>
+  <string name="morphe_reddit_builtin_autoplay_gifs_does">GIF-ийг автоматаар тоглуулна.</string>
+  <string name="morphe_reddit_builtin_reduce_motion_title">Хөдөлгөөнийг багасгах</string>
+  <string name="morphe_reddit_builtin_reduce_motion_path">Тохиргоо &gt; Хүртээмжтэй байдал &gt; Медиа ба хөдөлгөөнт дүрс &gt; Хөдөлгөөнийг багасгах</string>
+  <string name="morphe_reddit_builtin_reduce_motion_does">Чухал бус хөдөлгөөнт дүрс болон дэлгэцийн шилжилтийг хасна.</string>
+  <string name="morphe_reddit_builtin_language_title">Хэл ба орчуулга</string>
+  <string name="morphe_reddit_builtin_language_path">Тохиргоо &gt; Хэлний тохиргоо &gt; Хэл ба орчуулга</string>
+  <string name="morphe_reddit_builtin_language_does">Аппликейшны хэл, таны уншдаг хэл болон орчуулгыг тохируулна.</string>
+  <string name="morphe_reddit_builtin_open_links_title">Холбоосыг нээх</string>
+  <string name="morphe_reddit_builtin_open_links_path">Тохиргоо &gt; Нарийвчилсан &gt; Холбоосыг нээх</string>
+  <string name="morphe_reddit_builtin_open_links_does">Веб холбоосыг Reddit дотор эсвэл таны үндсэн хөтөч дээр нээнэ.</string>
+  <string name="morphe_reddit_builtin_comment_sort_title">Сэтгэгдлийн үндсэн эрэмбэ</string>
+  <string name="morphe_reddit_builtin_comment_sort_path">Тохиргоо &gt; Нарийвчилсан &gt; Сэтгэгдлийн үндсэн эрэмбэ</string>
+  <string name="morphe_reddit_builtin_comment_sort_does">Сэтгэгдлийг Хамгийн шилдэг, Хамгийн дээгүүр, Шинэ, Хуучин гэх мэтээр үндсэн эрэмбэлнэ.</string>
+  <string name="morphe_reddit_builtin_comment_jump_title">Сэтгэгдлийн шилжих товч</string>
+  <string name="morphe_reddit_builtin_comment_jump_path">Тохиргоо &gt; Нарийвчилсан &gt; Сэтгэгдлийн шилжих товч</string>
+  <string name="morphe_reddit_builtin_comment_jump_does">Дараагийн дээд түвшний сэтгэгдэл рүү шилжих товчийг харуулна.</string>
+  <string name="morphe_reddit_builtin_keyword_highlights_title">Сэтгэгдлийн түлхүүр үг тодруулалт</string>
+  <string name="morphe_reddit_builtin_keyword_highlights_path">Тохиргоо &gt; Нарийвчилсан &gt; Сэтгэгдлийн түлхүүр үг тодруулалт</string>
+  <string name="morphe_reddit_builtin_keyword_highlights_does">Сэтгэгдлүүд дэх түлхүүр үгсийг тодруулж, тэдгээр дээр дарж хайлт хийх боломжтой болгоно.</string>
+  <string name="morphe_reddit_builtin_image_attribution_title">Хадгаласан зургийн эх сурвалж</string>
+  <string name="morphe_reddit_builtin_image_attribution_path">Тохиргоо &gt; Нарийвчилсан &gt; Хадгаласан зургийн эх сурвалж</string>
+  <string name="morphe_reddit_builtin_image_attribution_does">Таны хадгалсан эсвэл хуваалцсан зурагт Reddit-ийн эх сурвалжийг нэмнэ.</string>
+  <string name="morphe_reddit_builtin_notifications_title">Мэдэгдэл</string>
+  <string name="morphe_reddit_builtin_notifications_path">Тохиргоо &gt; Дансны тохиргоо &gt; Мэдэгдлийг удирдах</string>
+  <string name="morphe_reddit_builtin_notifications_does">Аль мессеж болон үйл ажиллагаа нь push эсвэл inbox мэдэгдэл илгээхийг сонгоно.</string>
+  <string name="morphe_reddit_builtin_chat_permissions_title">Чатын зөвшөөрөл</string>
+  <string name="morphe_reddit_builtin_chat_permissions_path">Тохиргоо &gt; Дансны тохиргоо &gt; Чатын зөвшөөрөл</string>
+  <string name="morphe_reddit_builtin_chat_permissions_does">Танд чат болон чатын хүсэлт илгээх эрхтэй хүнийг хянана.</string>
+  <string name="morphe_reddit_builtin_muted_communities_title">Хаагдсан нийгэмлэгүүд</string>
+  <string name="morphe_reddit_builtin_muted_communities_path">Тохиргоо &gt; Дансны тохиргоо &gt; Хаагдсан нийгэмлэгүүдийг удирдах</string>
+  <string name="morphe_reddit_builtin_muted_communities_does">Таны фийдэд харагдахгүй байхын тулд хаагдсан нийгэмлэгүүдийн жагсаалтыг харуулна.</string>
+  <string name="morphe_reddit_builtin_blocked_accounts_title">Блоклосон хаягууд</string>
+  <string name="morphe_reddit_builtin_blocked_accounts_path">Тохиргоо &gt; Дансны тохиргоо &gt; Блоклосон хаягуудыг удирдах</string>
+  <string name="morphe_reddit_builtin_blocked_accounts_does">Таны блоклосон хаягуудыг жагсааж, блокоос чөлөөлнө.</string>
+  <string name="morphe_reddit_builtin_account_title">Дансны тохиргоо</string>
+  <string name="morphe_reddit_builtin_account_path">Тохиргоо &gt; Дансны тохиргоо</string>
+  <string name="morphe_reddit_builtin_account_does">Имэйл, нууц үг, холбогдсон бүртгэлүүд болон байршил.</string>
 </resources>

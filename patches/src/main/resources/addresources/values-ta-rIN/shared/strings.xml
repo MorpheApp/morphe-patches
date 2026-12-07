@@ -23,6 +23,9 @@ Second \"item\" text"</string>
 -->
 <resources>
   <!-- misc.settings.settingsResourcePatch -->
+  <string name="morphe_settings_move_up">மேலே நகர்த்தவும்</string>
+  <string name="morphe_settings_move_down">கீழே நகர்த்தவும்</string>
+  <string name="morphe_settings_search_idle_description">Morphe அமைப்புகளைத் தேடுங்கள்</string>
   <string name="morphe_settings_search_more_results">கூடுதல் முடிவுகள்</string>
   <string name="morphe_settings_new_indicator_days_title">புதிய அமைப்புகளை முன்னிலைப்படுத்து</string>
   <string name="morphe_settings_new_indicator_days_summary">புதுப்பிப்பு மூலம் சேர்க்கப்பட்ட அமைப்புகள் மற்றும் விருப்பங்களின் அருகில் ஒரு புள்ளி காட்டப்படும் நாட்களின் எண்ணிக்கை</string>
@@ -31,6 +34,7 @@ Second \"item\" text"</string>
   <string name="morphe_settings_new_indicator_clear_summary">அனைத்து புதிய அமைப்புகள் மற்றும் விருப்பங்களில் இருந்தும் புள்ளியை நீக்கவும்</string>
   <string name="morphe_settings_new_indicator_clear_dialog_title">அனைத்து அமைப்புகளையும் பார்த்ததாகக் குறிக்க வேண்டுமா?</string>
   <string name="morphe_settings_new_indicator_clear_dialog_message">அனைத்து புதிய அமைப்புகள் மற்றும் விருப்பங்களில் இருந்தும் புள்ளி நீக்கப்படும். எதிர்கால புதுப்பிப்புகள் மூலம் சேர்க்கப்படும் அமைப்புகள் தொடர்ந்து முன்னிலைப்படுத்தப்படும்.</string>
+  <string name="morphe_language_ai_hint">போனை விட வேறு மொழியில் செயலியைப் பயன்படுத்தவும்</string>
   <string name="morphe_settings_copy_too_large_title">நகலெடுக்க அமைப்புகள் மிகப் பெரியவை</string>
   <string name="morphe_settings_copy_too_large_message">"சில விசைப்பலகைகளில் நகலெடுப்பதற்கு உங்கள் அமைப்புகள் மிகப் பெரியதாக உள்ளன, மேலும் அமைப்புகளின் சில பகுதிகள் இழக்கப்படலாம்.
 
@@ -71,6 +75,7 @@ Second \"item\" text"</string>
   <!-- Keep short, four of these are shown in one row. -->
   <!-- Could be its own resource file, but for simplicity it's shared among all apps. -->
   <!-- misc.gms.gmsCoreSupportResourcePatch -->
+  <string name="microg_settings_ai_hint">Google கணக்கு உள்நுழைவு, GmsCore மற்றும் பின்னணி புஷ் அறிவிப்பு அமைப்புகளை நிர்வகிக்கவும்</string>
   <!-- Translations of this should not be longer than the original English text, otherwise the text can be clipped and not entirely shown. -->
   <string name="gms_core_dialog_outdated_message">"உங்கள் MicroG v%1$s பழையதாகிவிட்டது, இது சிக்கல்களை ஏற்படுத்தக்கூடும்.
 
@@ -126,4 +131,42 @@ Second \"item\" text"</string>
   <string name="morphe_settings_remove">அகற்று</string>
   <string name="morphe_settings_update">புதுப்பி</string>
   <!-- Settings assistant -->
+  <string name="morphe_settings_assistant_title">உங்களுக்கு என்ன வேண்டும் என்பதை விவரிக்கவும்</string>
+  <string name="morphe_settings_assistant_summary_gemini">உங்களுக்கான சரியான அமைப்புகளை Gemini கண்டறியும்</string>
+  <string name="morphe_settings_assistant_summary_search">அமைப்புகளை விவரிப்பதன் மூலம் சரியானவற்றை கண்டறியவும்</string>
+  <string name="morphe_settings_assistant_summary_local">உங்கள் போனில் உள்ள AI தேடல், நீங்கள் எதைக் குறிப்பிடுகிறீர்கள் என்பதைப் பொறுத்து அமைப்புகளைக் கண்டறியும்</string>
+  <string name="morphe_settings_assistant_suggestions">AI பரிந்துரைகள்</string>
+  <string name="morphe_settings_assistant_best_matches">சிறந்த பொருத்தங்கள்</string>
+  <string name="morphe_settings_ai_search_title">AI தேடல்</string>
+  <string name="morphe_settings_ai_search_summary_gemini_nano">உங்களுக்கு என்ன வேண்டும் என்பதை விவரிப்பதன் மூலம் அமைப்புகளைக் கண்டறியவும். சாதனத்தில் உள்ள Gemini Nano-வை பயன்படுத்துகிறது</string>
+  <string name="morphe_settings_ai_search_summary_embedding_gemma">உங்களுக்கு என்ன வேண்டும் என்பதை விவரிப்பதன் மூலம் அமைப்புகளைக் கண்டறியவும். சாதனத்தில் உள்ள Gemma AI-ஐ பயன்படுத்துகிறது</string>
+  <string name="morphe_settings_ai_search_summary_unavailable">புதிய போன்களில் AI தேடல் வசதி உள்ளது</string>
+  <string name="morphe_settings_ai_search_delete_title">AI தேடல் பதிவிறக்கத்தை நீக்க வேண்டுமா?</string>
+  <string name="morphe_settings_ai_search_delete_message">%s இடவசதி கிடைக்கும். நீங்கள் AI தேடலை மீண்டும் இயக்கினால், அது Wi-Fi மூலம் மீண்டும் பதிவிறக்கப்படும்.</string>
+  <string name="morphe_settings_ai_search_delete_confirm">நீக்கு</string>
+  <string name="morphe_settings_ai_search_delete_keep">வைத்திரு</string>
+  <string name="morphe_settings_assistant_downloading">Gemini தயார் செய்யப்படுகிறது... %d%%</string>
+  <string name="morphe_settings_assistant_downloading_starting">Gemini தயார் செய்யப்படுகிறது...</string>
+  <string name="morphe_settings_assistant_looking">%1$s-இல் தேடுகிறது...</string>
+  <string name="morphe_settings_assistant_unavailable">ஸ்மார்ட் பதில்களுக்கு Gemini Nano கொண்ட போன் தேவை. அதற்குப் பதிலாக தேடல் பயன்படுத்தப்படுகிறது</string>
+  <string name="morphe_settings_assistant_unavailable_download">இந்த ஃபோனில் Gemini Nano இல்லை. நீங்கள் எதைக் குறிப்பிடுகிறீர்கள் என்பதைப் பொறுத்து அமைப்புகளைக் கண்டறிய AI தேடலைப் பதிவிறக்கவும், அல்லது வார்த்தை தேடலையே தொடர்ந்து பயன்படுத்தவும்</string>
+  <string name="morphe_settings_assistant_model_failed">இந்த ஃபோனில் AI தேடலைத் தொடங்க முடியவில்லை. அதற்குப் பதிலாக வார்த்தை தேடல் பயன்படுத்தப்படுகிறது</string>
+  <string name="morphe_settings_assistant_model_download">AI தேடலைப் பதிவிறக்கவும்</string>
+  <string name="morphe_settings_assistant_model_download_title">AI தேடலைப் பதிவிறக்க வேண்டுமா?</string>
+  <string name="morphe_settings_assistant_model_download_message">AI தேடல் நீங்கள் தட்டச்சு செய்யும் வார்த்தைகளை மட்டும் வைத்துப் பார்க்காமல், நீங்கள் எதைக் குறிப்பிடுகிறீர்கள் என்பதன் மூலம் அமைப்புகளைக் கண்டறியும். இது %s-ஐ ஒருமுறை பதிவிறக்கி உங்கள் ஃபோனிலேயே இயங்கும், எனவே நீங்கள் தட்டச்சு செய்வது ஃபோனை விட்டு வெளியேறாது.</string>
+  <string name="morphe_settings_assistant_model_download_confirm">பதிவிறக்கு</string>
+  <string name="morphe_settings_assistant_model_cancel">பதிவிறக்கத்தை ரத்து செய்</string>
+  <string name="morphe_settings_assistant_model_downloading">AI தேடல் பதிவிறக்கமடைகிறது… %d%%</string>
+  <string name="morphe_settings_assistant_model_verifying">பதிவிறக்கம் சரிபார்க்கப்படுகிறது…</string>
+  <string name="morphe_settings_assistant_model_loading">AI தேடல் தொடங்குகிறது…</string>
+  <string name="morphe_settings_assistant_model_indexing">AI தேடல் தயார் செய்யப்படுகிறது… %d%%</string>
+  <string name="morphe_settings_assistant_model_download_failed">பதிவிறக்கம் தோல்வியுற்றது. உங்கள் இணைப்பைச் சரிபார்த்து மீண்டும் முயற்சிக்கவும்.</string>
+  <string name="morphe_settings_assistant_model_no_space">போதுமான சேமிப்பு இடம் இல்லை. பதிவிறக்கத்திற்கு %s காலியிடம் தேவை.</string>
+  <string name="morphe_settings_assistant_no_match">Morphe-ஆல் இன்னும் அதைச் செய்ய முடியாது</string>
+  <string name="morphe_settings_assistant_reason_match">“%s” உடன் பொருந்துகிறது</string>
+  <string name="morphe_settings_assistant_linked_reason">மேலே %1$s-ஆல் குறிப்பிடப்பட்டுள்ளது</string>
+  <string name="morphe_settings_assistant_more">உதவியாக இருக்கக்கூடிய பிற அமைப்புகள்</string>
+  <string name="morphe_settings_assistant_builtin_header">%1$s-இன் சொந்த அமைப்புகளில்</string>
+  <string name="morphe_settings_assistant_builtin_help">%1$s-இன் அமைப்புகளைத் திறக்க தட்டவும், பின்னர் பாதையைப் பின்பற்றவும்.</string>
+  <string name="morphe_settings_assistant_builtin_open_cd">%1$s, %2$s அமைப்புகளைத் திறக்கவும்</string>
 </resources>

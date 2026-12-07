@@ -562,17 +562,22 @@ Scrobbling'in arka planda çalma sırasında senkronize olduğundan emin olmak i
 Veritabanı ODC Açık Veritabanı Lisansı (ODbL) kapsamında lisanslanmıştır. xoundbyte tarafından Soul Over AI'dan alınan kayıtlar CC BY 4.0 kapsamında lisanslanmıştır. SoundProof veya Soul Over AI ile bağlantılı değildir veya onlar tarafından onaylanmamıştır."</string>
   <!-- layout.animatedartwork.animatedArtworkPatch -->
   <string name="morphe_music_animated_artwork_screen_title">Animasyonlu kapak görseli</string>
-  <string name="morphe_music_animated_artwork_screen_summary">Oynatıcıda Spotify ve Apple Music\'in animasyonlu kapak görsellerini göster</string>
+  <string name="morphe_music_animated_artwork_screen_summary">Spotify, Apple Music ve Yandex Music\'in animasyonlu kapak görsellerini oynatıcıda göster</string>
   <string name="morphe_music_spotify_canvas_title">Spotify Canvas</string>
-  <string name="morphe_music_spotify_canvas_summary">Şarkının bir Spotify Canvas\'ı varsa, bunu oynatıcının arka planı olarak gösterir. Bir Spotify belirteci gerektirir. Her şarkının başlığı ve sanatçısı Spotify\'a gönderilir</string>
+  <string name="morphe_music_spotify_canvas_summary">Şarkının varsa Spotify Canvas\'ını oynatıcının arka planı olarak gösterir. Spotify belirteci gerektirir</string>
   <string name="morphe_music_animated_artwork_spotify_token_title">Spotify belirteci</string>
   <string name="morphe_music_animated_artwork_spotify_token_summary">Spotify\'ın sp_dc çerezi. Spotify şarkı sözleri aynı belirteci kullanır</string>
   <string name="morphe_music_animated_artwork_spotify_token_summary_rejected">Spotify artık bu belirteci kabul etmiyor. Yeni bir sp_dc çerezi yapıştırmak için dokunun</string>
+  <string name="morphe_music_yandex_music_video_shot_title">Yandex Music video klipleri</string>
+  <string name="morphe_music_yandex_music_video_shot_summary">Şarkının varsa Yandex Music video klibini oynatıcının arka planı olarak gösterir. Tüm ülkelerde mevcut değildir</string>
+  <string name="morphe_music_artwork_background_brightness_title">Arka plan videosu parlaklığı</string>
   <string name="morphe_music_apple_music_artwork_title">Apple Music hareketli kapak görseli</string>
-  <string name="morphe_music_apple_music_artwork_summary">Albümün varsa, Apple Music\'in hareketli albüm kapak görselünü oynatıcıda gösterir. Her şarkının başlığı, sanatçısı ve albümü Apple Music\'e gönderilir</string>
+  <string name="morphe_music_apple_music_artwork_summary">Albümün varsa Apple Music animasyonlu albüm kapağını oynatıcıda gösterir</string>
   <string name="morphe_music_animated_artwork_priority_title">Tercih edilen kapak görseli</string>
   <string name="morphe_music_animated_artwork_priority_entry_spotify_canvas">Spotify Canvas</string>
   <string name="morphe_music_animated_artwork_priority_entry_apple_music">Apple Music</string>
+  <string name="morphe_music_animated_artwork_priority_entry_yandex_music">Yandex Müzik</string>
+  <string name="morphe_music_animated_artwork_about_summary">&lt;b&gt;Spotify Canvas&lt;/b&gt;&lt;br&gt;Döngü halindeki Canvas videosunu oynatıcı arka planı olarak gösterir. Spotify şarkı sözlerinde olduğu gibi Spotify token\'ınızı kullanır.&lt;br&gt;&lt;br&gt;&lt;b&gt;Apple Music kapak resmi&lt;/b&gt;&lt;br&gt;Animasyonlu albüm kapağını oynatıcı kapak resminin üzerinde gösterir.&lt;br&gt;&lt;br&gt;&lt;b&gt;Yandex Music video çekimleri&lt;/b&gt;&lt;br&gt;Döngü halindeki video çekimini oynatıcı arka planı olarak gösterir. Hesap gerekmez ancak Yandex Music tüm ülkelerde mevcut değildir.&lt;br&gt;&lt;br&gt;&lt;b&gt;Tercih edilen kapak resmi&lt;/b&gt;&lt;br&gt;Birden fazlası etkinleştirilmişse, şarkının kapağı olduğunda tercih edilen kapak resmi kullanılır. Oynatıcı bir video gösterirken animasyonlu kapak resmi gösterilmez.&lt;br&gt;&lt;br&gt;&lt;b&gt;Sorumluluk Reddi&lt;/b&gt;&lt;br&gt;Spotify Canvas, Spotify hesabınızla resmi olmayan bir Spotify API\'si kullanır. Dikkatli kullanın.</string>
   <!-- layout.lyrics.lyricsPatch -->
   <string name="morphe_music_lyrics_device_unavailable">Bu cihaz dosyası için şarkı sözleri mevcut değil.</string>
   <string name="morphe_music_lyrics_enabled_title">Üçüncü taraf şarkı sözlerini kullan</string>
@@ -656,6 +661,9 @@ Her liste sizin kelime-okuma tablonuz olan ve aşağıdaki gibi satırları içe
   <string name="morphe_music_lyrics_cache_offsets_cleared">Geçici kaymalar temizlendi</string>
   <string name="morphe_music_lyrics_cache_confirm_all">Bu cihazda saklanan %1$s MB (%2$s öge) tüm önbelleğe alınmış şarkı sözü verilerini sil?</string>
   <string name="morphe_music_token_dialog_get_token">Token alın</string>
+  <string name="morphe_music_token_dialog_log_in">Giriş yap</string>
+  <string name="morphe_music_cookie_login_continue">Devam et</string>
+  <string name="morphe_music_cookie_login_no_webview">Android System WebView mevcut değil. Giriş yapmak için lütfen yükleyin veya etkinleştirin</string>
   <string name="morphe_music_apple_music_token_title">Apple Music Media-user-token</string>
   <string name="morphe_music_apple_music_token_dialog_instruction">"Music.apple.com'dan alınan media-user-token çerezini yapıştırın
 
@@ -667,17 +675,31 @@ Adımlar:
   <string name="morphe_music_apple_music_token_toast_cleared">Apple Music: media-user-token temizlendi</string>
   <string name="morphe_music_apple_music_token_toast_invalid">Apple Music: geçersiz medya-kullanıcı-belirtici - lütfen kontrol edip tekrar deneyin</string>
   <string name="morphe_music_spotify_token_title">Spotify SpDc</string>
-  <string name="morphe_music_spotify_token_dialog_instruction">"Spotify'dan sp_dc çerezini yapıştırın.
+  <string name="morphe_music_spotify_token_dialog_instruction">"Spotify'a giriş yapmak için Giriş Yap'a dokunun veya Spotify'dan sp_dc çerezini yapıştırın.
 
-Adımlar:
-1. open.spotify.com adresinde oturum açın
-2. DevTools → Application → Cookies → open.spotify.com bölümünü açın
+Çerezi yapıştırma adımları:
+1. open.spotify.com adresinden giriş yapın
+2. Geliştirici Araçları → Uygulama → Çerezler → open.spotify.com yolunu izleyin
 3. \"sp_dc\" değerini kopyalayın"</string>
+  <string name="morphe_music_spotify_login_title">Spotify\'a Giriş Yap</string>
+  <string name="morphe_music_spotify_login_confirm">"Spotify giriş sayfası bu uygulamada açılır ve giriş yaptığınızda sp_dc çerezi kaydedilir.
+
+Spotify hesabını bu şekilde kullanmak Spotify kullanım koşulları tarafından desteklenmemektedir ve Spotify hesabı engelleyebilir veya devre dışı bırakabilir.
+
+E-posta ve şifre veya bir giriş kodu ile giriş yapın. Google, Facebook veya Apple ile giriş yapmak burada çalışmayabilir."</string>
   <string name="morphe_music_spotify_token_toast_saved">Spotify: sp_dc kaydedildi</string>
   <string name="morphe_music_spotify_token_toast_cleared">Spotify: sp_dc temizlendi</string>
   <string name="morphe_music_spotify_token_toast_rejected">Spotify: sp_dc artık çalışmıyor. Ayarlara yeni bir tane yapıştırın</string>
   <string name="morphe_music_spotify_token_toast_invalid">Spotify: geçersiz sp_dc - lütfen kontrol edip tekrar deneyin</string>
   <string name="morphe_music_apple_token_optional_hint">Apple Music tokeni isteğe bağlıdır. Bu token yoksa, Lyrically yedek seçenek olarak kullanılacak.</string>
+  <string name="morphe_music_spicylyrics_key_title">Spicy Lyrics istemci anahtarı</string>
+  <string name="morphe_music_spicylyrics_key_dialog_instruction">"Spicy Lyrics uygulama kataloğundan Morphe'yi ekleyin, ardından aldığınız istemci anahtarını yapıştırın.
+
+Yayımlanabilir anahtarı (sl_pk_...) kullanın. Gizli bir anahtar (sl_sk_...) asla girmeyin; gizli anahtarlar bir sunucuda kalmalıdır."</string>
+  <string name="morphe_music_spicylyrics_key_toast_saved">Spicy Lyrics: istemci anahtarı kaydedildi</string>
+  <string name="morphe_music_spicylyrics_key_toast_cleared">Spicy Lyrics: istemci anahtarı temizlendi</string>
+  <string name="morphe_music_spicylyrics_key_toast_invalid">Spicy Lyrics: geçersiz istemci anahtarı - sl_pk_ ile başlayan yayınlanabilir bir anahtar kullanın</string>
+  <string name="morphe_music_spicylyrics_key_optional_hint">Anahtar isteğe bağlıdır. Anahtar yoksa, yedek olarak RMM Revival kullanılır</string>
   <string name="morphe_music_deezer_arl_title">Deezer ARL</string>
   <string name="morphe_music_deezer_arl_dialog_instruction">"Deezer'dan arl çerezini yapıştırın.
 
@@ -730,7 +752,7 @@ Gerekli çerezler: SID, HSID, SSID, SAPISID, __Secure-3PAPISID, __Secure-1PAPISI
   <string name="morphe_music_lyrics_fullscreen_exit">Tam ekrandan çık</string>
   <string name="morphe_music_lyrics_allow_transliteration_title">Transliterasyonu etkinleştir</string>
   <string name="morphe_music_lyrics_allow_transliteration_summary">Şarkı sözü kaynağından Latin olmayan okumalara izin ver; kapalıyken yalnızca Latin harflerini, aksanlı harfleri ve ses tonu rakamlarını koru</string>
-  <string name="morphe_music_lyrics_local_romanization_summary">Zamanlanmış şarkı sözünün her kelimesini okur (kelime senkronizasyonu açık); Korece için indirme gerekmez; on dört yazı sistemi tek bir CLDR indirmesini paylaşır; Han karakterleri Rime Kelime Listesi tarafından, kelime tablosu dili kapsadığında okunur</string>
+  <string name="morphe_music_lyrics_local_romanization_summary">Zamanlanmış bir şarkı sözünün her kelimesini okur (kelime senkronizasyonu açık); Korece için indirme gerekmez; yirmi üç alfabe tek bir CLDR indirmesini paylaşır; Han karakterleri, kelime tablosu dili kapsadığında Rime Wordlist tarafından okunur</string>
   <string name="morphe_music_lyrics_local_romanization_download_started">Okuma sözlükleri indiriliyor…</string>
   <string name="morphe_music_lyrics_local_romanization_dict_ready">Okumalar hazır (%s kayıt)</string>
   <string name="morphe_music_lyrics_local_romanization_dict_failed">İndirme başarısız oldu - yeniden denemek için bunu kapatıp tekrar açın</string>
@@ -741,6 +763,9 @@ Gerekli çerezler: SID, HSID, SSID, SAPISID, __Secure-3PAPISID, __Secure-1PAPISI
   <string name="morphe_music_lyrics_japanese_dict_engine_title">Öncelik &amp; yedekleme sırası</string>
   <string name="morphe_music_lyrics_japanese_engine_kuromoji_first">Kuromoji önceliği (SudachiDict yedek)</string>
   <string name="morphe_music_lyrics_japanese_engine_sudachi_first">SudachiDict önceliği (Kuromoji yedek)</string>
+  <string name="morphe_music_lyrics_cldr_style_title">CLDR okuma stili</string>
+  <string name="morphe_music_lyrics_cldr_style_bgn_first">BGN/PCGN önceliği (düz okuma, akademik işaretler yok)</string>
+  <string name="morphe_music_lyrics_cldr_style_standard_first">CLDR standart önceliği (akademik transliterasyon)</string>
   <string name="morphe_music_lyrics_custom_font_title">Özel şarkı sözü yazı tipi</string>
   <string name="morphe_music_lyrics_custom_font_summary_default">Varsayılan sistem yazı tipi (.ttf veya .otf yazı tipi dosyası yüklemek için dokunun)</string>
   <string name="morphe_music_lyrics_custom_font_summary_active">Aktif yazı tipi: %s</string>
@@ -825,9 +850,10 @@ Gerekli çerezler: SID, HSID, SSID, SAPISID, __Secure-3PAPISID, __Secure-1PAPISI
   <string name="morphe_music_lyrics_local_romanization_dict_unidict">Çince ve Kantonca karakterler (UniDict, ~8 MB)</string>
   <string name="morphe_music_lyrics_local_romanization_dict_chinese">Çince kelimeler (pinyin-pro, ~17 MB)</string>
   <string name="morphe_music_lyrics_local_romanization_dict_jieba">Çince kelime bölümlendirme (jieba, ~5 MB)</string>
-  <string name="morphe_music_lyrics_local_romanization_dict_cldr">Yunan, Slav Kiril alfabesi (Rusça, Ukraynaca, Bulgarca, Sırpça, Beyaz Rusça, Makedonca dahil), Gürcü, Ermeni, İbranice, Arapça, Amharca ve Süryanice transkripsiyon (CLDR, ~0.5 MB)</string>
+  <string name="morphe_music_lyrics_local_romanization_dict_cldr">Yunanca, Slav Kiril alfabesi (Rusça, Ukraynaca, Bulgarca, Sırpça, Belarusça, Makedonca dahil), Gürcüce, Ermenice, İbranice, Arapça, Amharca, Süryanice ve dokuz Hint yazısı (Devanagari, Bengalce, Guceratça, Gurmukhi, Kannada, Malayalam, Oriya, Tamil, Telugu) transliterasyonu; isteğe bağlı BGN/PCGN okuma stili (CLDR, ~0.5 MB)</string>
   <string name="morphe_music_lyrics_local_romanization_dict_stopwords_iso">Stopwords ISO: 58 dil için işlevsel sözcükler, kelime bulutu tarafından kullanılır (~0.2 MB)</string>
   <string name="morphe_music_lyrics_local_romanization_dict_proper_nouns">Özel isimler: kelime bulutu tarafından kullanılan 400\'den fazla dilde kişi, yer ve kuruluş adları (~68 MB)</string>
+  <string name="morphe_music_lyrics_local_romanization_dict_thai">Yerel bölümlendirme için Tayca kelimeler + RTGS (PyThaiNLP words_th, ~1 MB)</string>
   <string name="morphe_music_lyrics_local_romanization_dict_building">%1$s okunuyor: %2$s%%</string>
   <string name="morphe_music_lyrics_show_refresh_button_title">Yenile düğmesini göster</string>
   <string name="morphe_music_lyrics_show_refresh_button_summary">Sonraki şarkı sözleri adayına geçmek için dokunun, şarkı sözlerini şarkı başlığı ve sanatçı ile aramak için basılı tutun</string>
@@ -917,8 +943,8 @@ Her iki sınır için de geçerlidir. 1,75 değerinde, dört tam genişlikteki k
   <string name="morphe_music_lyrics_text_filter_summary">Düzenli ifade yalnızca orijinal şarkı sözü metnine uygulanır (çevirilere veya romanizasyonlara değil). Devre dışı bırakmak için boş bırakın</string>
   <string name="morphe_music_lyrics_credit_line_regex_title">Bilgi satırı belirteçleri</string>
   <string name="morphe_music_lyrics_credit_line_regex_summary">Şarkı sözleri yanlışlıkla en alta filtreleniyorsa bu ayarı düzenleyin veya temizleyin. Virgülle ayrılmış belirteçler: Bir belirteç ve ardından iki nokta üst üste içeren satırlar, en altta künye bilgisi olarak gösterilir. Devre dışı bırakmak için boş bırakın</string>
-  <string name="morphe_music_lyrics_force_capitalize_title">İlk harfi büyük yap</string>
-  <string name="morphe_music_lyrics_force_capitalize_summary">Her şarkı sözü satırının ilk harfini büyük yapar</string>
+  <string name="morphe_music_lyrics_force_capitalize_title">Metin normalleştirme</string>
+  <string name="morphe_music_lyrics_force_capitalize_summary">Şarkı sözlerinin büyük/küçük harf kullanımını normalleştirir: her satırın ilk harfi, \"Ben\" zamiri ve yaygın Latin, Kiril ve Yunan kısaltmaları büyük harfe dönüştürülürken i.e./e.g./т.д./π.χ. küçük harf olarak tutulur ve kasıtlı olarak karışık büyük/küçük harfle yazılmış kelimelere dokunulmaz</string>
   <string name="morphe_music_lyrics_strip_trailing_punctuation_title">Sondaki noktalama işaretlerini kaldır</string>
   <string name="morphe_music_lyrics_strip_trailing_punctuation_summary">Şarkı sözü satırlarının sonundaki noktaları, virgülleri, iki noktaları ve noktalı virgülleri kaldırır. Soru işaretleri, ünlem işaretleri, üç noktalar, tırnaklar ve parantezler korunur</string>
   <string name="morphe_music_lyrics_han_form_title">Çince form dönüştürme</string>
@@ -948,6 +974,7 @@ SponsorBlock segmenti kaydetmek için aşağıya iki kez dokunun"</string>
   <string name="morphe_music_lyrics_romanization_target_language">"Romanizasyon veya transliterasyon hedef dili:
 %s"</string>
   <string name="morphe_music_lyrics_translate_failed">Şarkı sözleri çevrilemedi</string>
+  <string name="morphe_music_lyrics_translate_failed_reason">Şarkı sözleri çevrilemedi: %s</string>
   <string name="morphe_music_lyrics_romanize_hide">Romanize</string>
   <string name="morphe_romanize_language_DEFAULT">Otomatik</string>
   <string name="morphe_music_lyrics_romanizing">Romanize ediliyor...</string>
@@ -984,6 +1011,7 @@ SponsorBlock segmenti kaydetmek için aşağıya iki kez dokunun"</string>
   <string name="morphe_music_lyrics_source_advice_summary">Sadece kullandığınız sağlayıcıları etkinleştirin veya varsayılanı koruyun; sürekli istekler küçük topluluk şarkı sözü sitelerini aşırı yükleyebilir</string>
   <string name="morphe_music_lyrics_hide_info_title">Katkı satırını gizle</string>
   <string name="morphe_music_lyrics_hide_info_summary">Şarkı sözlerinin altında gösterilen künye satırını gizle</string>
+  <string name="morphe_music_lyrics_save_not_allowed">Spicy Lyrics, şarkı sözlerinin dosyalara aktarılmasına izin vermez</string>
   <string name="morphe_music_lyrics_swap_trans_roma_title">Çeviri ve okunuşun yerini değiştir</string>
   <string name="morphe_music_lyrics_swap_trans_roma_summary">Çeviriyi şarkı sözlerinin üzerine taşır; okunuş ve romanizasyon altta kalır</string>
   <string name="morphe_music_lyrics_alignment_mode_title">Şarkı sözü hizalama</string>
@@ -1006,6 +1034,7 @@ SponsorBlock segmenti kaydetmek için aşağıya iki kez dokunun"</string>
   <string name="morphe_music_lyrics_ai_prompt_dialog_hint">Yer tutucular: {task}, {language}, {title}, {artist}, {count}, {lines}. Bilinmeyenler yazıldığı gibi bırakılır</string>
   <string name="morphe_music_lyrics_ai_prompt_toast_endpoint_invalid">Ayarlar kaydedildi, ancak yapay zeka uç noktası henüz kullanılamıyor</string>
   <string name="morphe_music_lyrics_ai_config_toast_saved">Ayarlar kaydedildi</string>
+  <string name="morphe_music_lyrics_ai_config_toast_slot_saved">%1$s yuvasına kaydedildi</string>
   <string name="morphe_music_lyrics_ai_config_toast_reset">Ayarlar varsayılanlara sıfırlandı</string>
   <string name="morphe_music_lyrics_ai_config_status_invalid_url">Temel URL http:// veya https:// ile başlamalıdır</string>
   <string name="morphe_music_lyrics_ai_config_status_invalid">Ayarlar eksik veya sağlayıcı tarafından reddedildi</string>
@@ -1028,8 +1057,11 @@ SponsorBlock segmenti kaydetmek için aşağıya iki kez dokunun"</string>
   <string name="morphe_music_lyrics_ai_config_extra_headers_label">Ek istek başlıkları (isteğe bağlı JSON)</string>
   <string name="morphe_music_lyrics_ai_config_extra_headers_hint">İsim ve değerleri tırnak içine alın, örn. {\"api-key\": \"abc\"}. Tırnak içine alınmamış / : veya sayı içeren bir değer reddedilir. Boş bir değer bir başlığı kaldırır.</string>
   <string name="morphe_music_lyrics_ai_config_extra_body_hint">İsim ve değerleri tırnak içine alın, örn. {\"temperature\": 0.3}. Tırnak içine alınmamış / veya : içeren bir değer reddedilir. Model ve mesajlar burada ayarlanamaz.</string>
+  <string name="morphe_music_lyrics_ai_config_protocol_label">Protokol</string>
+  <string name="morphe_music_lyrics_ai_config_protocol_title">Protokol seçin</string>
   <string name="morphe_music_lyrics_ai_config_reasoning_effort">Muhakeme çabası</string>
   <string name="morphe_music_lyrics_ai_config_reasoning_effort_default">Varsayılan</string>
+  <string name="morphe_music_lyrics_ai_config_reasoning_effort_xhigh">Çok yüksek</string>
   <string name="morphe_music_lyrics_ai_config_deepl_key_label">Kimlik doğrulama anahtarı (Ücretsiz veya Pro)</string>
   <string name="morphe_music_lyrics_ai_section_failed">Yapay zeka bu parça için bölümleri tespit edemedi</string>
   <string name="morphe_music_lyrics_ai_section_detecting">Tespit ediliyor</string>
@@ -1134,9 +1166,8 @@ Arka planda oynatma sırasında çalışmaya devam etmesi için YouTube Music'in
   <string name="morphe_music_smart_loudness_auto_limit_summary">Artırmayı +2 dB ile sınırlar. Bu özellik olmadan daha yüksek bir artırma için onay gerekir</string>
   <string name="morphe_music_smart_loudness_confirm_gain">Sessiz parçalar +%s dB\'ye kadar artırılsın mı? Yüksek kısımlar sıkıştırılır ve Crossfade üst üste binen parçaları sınırlar, ancak ses yine de kırpılabilir ve bozulabilir.</string>
   <string name="morphe_music_smart_loudness_song_boost">Şarkı ses artışı</string>
-  <string name="morphe_music_smart_loudness_song_boost_summary">Tüm şarkıların sesini genliğin iki katına (+6 dB) kadar yükseltir. Yüksek kısımlar sıkıştırılır</string>
-  <string name="morphe_music_smart_loudness_song_boost_confirm">Tüm şarkılar %s%% artırılsın mı? Yüksek kısımlar sıkıştırılır, ancak ses yine de bozulabilir. Yüksek ses işitme duyunuza, hoparlörlerinize ve kulaklıklarınıza zarar verebilir.</string>
-  <string name="morphe_music_smart_loudness_confirm_gain">Sessiz parçaları +%1$s dB\'ye kadar yükseltilsin mi? Yüksek kısımlar sıkıştırılır ve Crossfade üst üste binen parçaları sınırlar, ancak ses yine de kırpılabilir ve bozulabilir.</string>
+  <string name="morphe_music_smart_loudness_song_boost_summary">Sinyal genliğini iki kata kadar artırır (+6 dB). Daha yüksek kazanç, özellikle yüksek sesli parçalarda kırpılmaya neden olabilir.</string>
+  <string name="morphe_music_smart_loudness_song_boost_confirm">Tüm şarkılar %s%% artırılsın mı? Daha yüksek kazanç kırpılmaya ve bozulmaya neden olabilir. Yüksek ses işitme duyunuza, hoparlörlerinize ve kulaklıklarınıza zarar verebilir.</string>
   <!-- interaction.downloads.smartDownloadsPatch -->
   <string name="morphe_music_smart_downloads_screen_title">Akıllı indirmeler</string>
   <string name="morphe_music_smart_downloads_screen_summary">Sıkça çaldığınız şarkıları otomatik olarak indirin</string>

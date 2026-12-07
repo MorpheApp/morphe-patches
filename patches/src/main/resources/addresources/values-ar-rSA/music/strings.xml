@@ -562,17 +562,22 @@ Second \"item\" text"</string>
 قاعدة البيانات مرخصة بموجب رخصة قاعدة البيانات المفتوحة ODC (ODbL). المدخلات من Soul Over AI بواسطة xoundbyte مرخصة بموجب CC BY 4.0. غير تابع لـ SoundProof أو Soul Over AI أو معتمد منهما."</string>
   <!-- layout.animatedartwork.animatedArtworkPatch -->
   <string name="morphe_music_animated_artwork_screen_title">عمل فني متحرك</string>
-  <string name="morphe_music_animated_artwork_screen_summary">عرض العمل الفني المتحرك من Spotify و Apple Music في المشغل</string>
+  <string name="morphe_music_animated_artwork_screen_summary">عرض العمل الفني المتحرك لـ Spotify وApple Music وYandex Music في المشغل</string>
   <string name="morphe_music_spotify_canvas_title">Spotify Canvas</string>
-  <string name="morphe_music_spotify_canvas_summary">يعرض Spotify Canvas الخاص بالأغنية كخلفية للمشغل، إذا كانت الأغنية تحتوي على واحد. يتطلب رمز Spotify. يتم إرسال عنوان وفنان كل أغنية إلى Spotify</string>
+  <string name="morphe_music_spotify_canvas_summary">يعرض Spotify Canvas للأغنية كخلفية للمشغل، إذا كانت الأغنية تحتوي على واحد. يتطلب رمز Spotify</string>
   <string name="morphe_music_animated_artwork_spotify_token_title">رمز Spotify</string>
   <string name="morphe_music_animated_artwork_spotify_token_summary">ملف تعريف الارتباط sp_dc الخاص بـ Spotify. تستخدم كلمات أغاني Spotify نفس الرمز</string>
   <string name="morphe_music_animated_artwork_spotify_token_summary_rejected">لم يعد Spotify يقبل هذا الرمز. اضغط للصق ملف تعريف ارتباط sp_dc جديد</string>
+  <string name="morphe_music_yandex_music_video_shot_title">لقطات فيديو Yandex Music</string>
+  <string name="morphe_music_yandex_music_video_shot_summary">يعرض لقطة فيديو Yandex Music كخلفية للمشغل، إذا كانت الأغنية تحتوي على واحدة. غير متوفر في جميع البلدان</string>
+  <string name="morphe_music_artwork_background_brightness_title">سطوع فيديو الخلفية</string>
   <string name="morphe_music_apple_music_artwork_title">غلاف Apple Music المتحرك</string>
-  <string name="morphe_music_apple_music_artwork_summary">يعرض غلاف الألبوم المتحرك من Apple Music في المشغل، إذا كان الألبوم يحتوي على واحد. يتم إرسال عنوان كل أغنية والفنان والألبوم إلى Apple Music</string>
+  <string name="morphe_music_apple_music_artwork_summary">يعرض العمل الفني المتحرك للألبوم من Apple Music في المشغل، إذا كان الألبوم يحتوي على واحد</string>
   <string name="morphe_music_animated_artwork_priority_title">العمل الفني المفضل</string>
   <string name="morphe_music_animated_artwork_priority_entry_spotify_canvas">Spotify Canvas</string>
   <string name="morphe_music_animated_artwork_priority_entry_apple_music">Apple Music</string>
+  <string name="morphe_music_animated_artwork_priority_entry_yandex_music">Yandex Music</string>
+  <string name="morphe_music_animated_artwork_about_summary">&lt;b&gt;Spotify Canvas&lt;/b&gt;&lt;br&gt;يعرض فيديو Canvas المتكرر كخلفية للمشغل. يستخدم رمز Spotify الخاص بك، تمامًا مثل كلمات أغاني Spotify.&lt;br&gt;&lt;br&gt;&lt;b&gt;غلاف Apple Music&lt;/b&gt;&lt;br&gt;يعرض غلاف الألبوم المتحرك فوق غلاف المشغل.&lt;br&gt;&lt;br&gt;&lt;b&gt;لقطات فيديو Yandex Music&lt;/b&gt;&lt;br&gt;يعرض لقطة فيديو متكررة كخلفية للمشغل. لا يلزم وجود حساب، ولكن Yandex Music غير متوفر في جميع البلدان.&lt;br&gt;&lt;br&gt;&lt;b&gt;الغلاف المفضل&lt;/b&gt;&lt;br&gt;إذا تم تفعيل أكثر من خيار، يتم استخدام الغلاف المفضل عندما تكون الأغنية تحتوي عليه. لا يتم عرض الغلاف المتحرك عندما يعرض المشغل فيديو.&lt;br&gt;&lt;br&gt;&lt;b&gt;إخلاء مسؤولية&lt;/b&gt;&lt;br&gt;يستخدم Spotify Canvas واجهة برمجة تطبيقات Spotify غير رسمية مع حساب Spotify الخاص بك. استخدمه بحذر.</string>
   <!-- layout.lyrics.lyricsPatch -->
   <string name="morphe_music_lyrics_device_unavailable">كلمات الأغاني غير متوفرة لملف الجهاز هذا.</string>
   <string name="morphe_music_lyrics_enabled_title">استخدام كلمات أغاني من طرف ثالث</string>
@@ -656,6 +661,9 @@ Second \"item\" text"</string>
   <string name="morphe_music_lyrics_cache_offsets_cleared">تم مسح الإزاحات المؤقتة</string>
   <string name="morphe_music_lyrics_cache_confirm_all">حذف %1$s ميغابايت (%2$s عنصرًا) من جميع بيانات كلمات الأغاني المخزنة مؤقتًا على هذا الجهاز؟</string>
   <string name="morphe_music_token_dialog_get_token">الحصول على الرمز</string>
+  <string name="morphe_music_token_dialog_log_in">تسجيل الدخول</string>
+  <string name="morphe_music_cookie_login_continue">استمرار</string>
+  <string name="morphe_music_cookie_login_no_webview">Android System WebView غير متاح. يرجى تثبيته أو تفعيله لتسجيل الدخول</string>
   <string name="morphe_music_apple_music_token_title">Apple Music Media-user-token</string>
   <string name="morphe_music_apple_music_token_dialog_instruction">"إلصق ملف تعريف إرتباط \"media-user-token\" من Apple Music.
 
@@ -667,17 +675,31 @@ Second \"item\" text"</string>
   <string name="morphe_music_apple_music_token_toast_cleared">Apple Music: تم مسح media-user-token</string>
   <string name="morphe_music_apple_music_token_toast_invalid">Apple Music: رمز media-user-token غير صالح - يرجى التحقق والمحاولة مرة أخرى</string>
   <string name="morphe_music_spotify_token_title">Spotify SpDc</string>
-  <string name="morphe_music_spotify_token_dialog_instruction">"إلصق ملف تعريف إرتباط \"sp_dc\" من Spotify.
+  <string name="morphe_music_spotify_token_dialog_instruction">"اضغط على \"تسجيل الدخول\" لتسجيل الدخول إلى Spotify، أو ألصق ملف تعريف ارتباط \"sp_dc\" من Spotify.
 
-الخطوات:
+خطوات لصق ملف تعريف الارتباط:
 1. سجل الدخول في open.spotify.com
-2. افتح DevTools → Application → Cookies → open.spotify.com
-3. إنسخ الحقل \"sp_dc\""</string>
+2. افتح DevTools ← Application ← Cookies ← open.spotify.com
+3. انسخ قيمة \"sp_dc\""</string>
+  <string name="morphe_music_spotify_login_title">تسجيل الدخول إلى Spotify</string>
+  <string name="morphe_music_spotify_login_confirm">"تفتح صفحة تسجيل الدخول إلى Spotify في هذا التطبيق، ويتم حفظ ملف تعريف الارتباط sp_dc بمجرد تسجيل الدخول.
+
+استخدام حساب Spotify بهذه الطريقة غير معتمد في شروط استخدام Spotify، وقد تقوم Spotify بحظر الحساب أو تعطيله.
+
+سجل الدخول باستخدام بريد إلكتروني وكلمة مرور أو رمز تسجيل دخول. قد لا يعمل تسجيل الدخول باستخدام Google أو Facebook أو Apple هنا."</string>
   <string name="morphe_music_spotify_token_toast_saved">Spotify: تم حفظ sp_dc</string>
   <string name="morphe_music_spotify_token_toast_cleared">سبوتيفاي: \"sp_cd\" تم مسحه</string>
   <string name="morphe_music_spotify_token_toast_rejected">Spotify: لم يعد sp_dc يعمل. قم بلصق رمز جديد في الإعدادات</string>
   <string name="morphe_music_spotify_token_toast_invalid">Spotify: رمز sp_dc غير صالح - يرجى التحقق والمحاولة مرة أخرى</string>
   <string name="morphe_music_apple_token_optional_hint">رمز Apple Music اختياري. بدونه، سيتم استخدام Lyrically كبديل</string>
+  <string name="morphe_music_spicylyrics_key_title">مفتاح عميل Spicy Lyrics</string>
+  <string name="morphe_music_spicylyrics_key_dialog_instruction">"أضف Morphe من كتالوج تطبيق Spicy Lyrics، ثم الصق مفتاح العميل الذي تتلقاه.
+
+استخدم المفتاح القابل للنشر (sl_pk_...). لا تدخل أبداً مفتاحاً سرياً (sl_sk_...) - يجب أن تظل المفاتيح السرية على الخادم."</string>
+  <string name="morphe_music_spicylyrics_key_toast_saved">Spicy Lyrics: تم حفظ مفتاح العميل</string>
+  <string name="morphe_music_spicylyrics_key_toast_cleared">Spicy Lyrics: تم مسح مفتاح العميل</string>
+  <string name="morphe_music_spicylyrics_key_toast_invalid">Spicy Lyrics: مفتاح العميل غير صالح - استخدم مفتاحاً قابلاً للنشر يبدأ بـ sl_pk_</string>
+  <string name="morphe_music_spicylyrics_key_optional_hint">المفتاح اختياري. بدونه، سيتم استخدام RMM Revival كبديل</string>
   <string name="morphe_music_deezer_arl_title">Deezer ARL</string>
   <string name="morphe_music_deezer_arl_dialog_instruction">"إلصق ملف تعريف إرتباط \"arl\" من ديزر.
 
@@ -730,7 +752,7 @@ Second \"item\" text"</string>
   <string name="morphe_music_lyrics_fullscreen_exit">الخروج من ملء الشاشة</string>
   <string name="morphe_music_lyrics_allow_transliteration_title">تمكين النقل الحرفي</string>
   <string name="morphe_music_lyrics_allow_transliteration_summary">السماح بالقراءات غير اللاتينية من مصدر كلمات الأغنية؛ عند تعطيله، احتفظ فقط بالحروف اللاتينية والحروف المشدّدة وأرقام النغمة</string>
-  <string name="morphe_music_lyrics_local_romanization_summary">تقرأ كل كلمة من كلمات الأغنية الزمنية (مزامنة الكلمات مفعّلة)؛ لا تحتاج الكورية إلى تنزيل؛ أربع عشرة كتابة تشترك في تنزيل واحد من CLDR؛ تُقرأ الأحرف الهانية بقائمة كلمات Rime عندما يغطي جدول الكلمات اللغة</string>
+  <string name="morphe_music_lyrics_local_romanization_summary">تقرأ كل كلمة من كلمات الأغنية الزمنية (مزامنة الكلمات مفعّلة)؛ لا تحتاج الكورية إلى تنزيل؛ ثلاث وعشرون كتابة تشترك في تنزيل واحد من CLDR؛ تُقرأ الأحرف الهانية بقائمة كلمات Rime عندما يغطي جدول الكلمات اللغة</string>
   <string name="morphe_music_lyrics_local_romanization_download_started">جارٍ تحميل قواميس القراءة…</string>
   <string name="morphe_music_lyrics_local_romanization_dict_ready">النُطْقات جاهزة (%s إدخالًا)</string>
   <string name="morphe_music_lyrics_local_romanization_dict_failed">فشل التنزيل - قم بإيقاف هذا الأمر وتشغيله مرة أخرى للمحاولة مجددًا</string>
@@ -741,6 +763,9 @@ Second \"item\" text"</string>
   <string name="morphe_music_lyrics_japanese_dict_engine_title">ترتيب الأولويات &amp; البدائل</string>
   <string name="morphe_music_lyrics_japanese_engine_kuromoji_first">أولوية Kuromoji (تراجع إلى SudachiDict)</string>
   <string name="morphe_music_lyrics_japanese_engine_sudachi_first">أولوية SudachiDict (تراجع إلى Kuromoji)</string>
+  <string name="morphe_music_lyrics_cldr_style_title">نمط القراءة CLDR</string>
+  <string name="morphe_music_lyrics_cldr_style_bgn_first">أولوية BGN/PCGN (قراءة مبسطة، بدون علامات أكاديمية)</string>
+  <string name="morphe_music_lyrics_cldr_style_standard_first">أولوية معيار CLDR (نقل حرفي أكاديمي)</string>
   <string name="morphe_music_lyrics_custom_font_title">خط كلمات مخصص</string>
   <string name="morphe_music_lyrics_custom_font_summary_default">خط النظام الافتراضي (اضغط لتحميل ملف خط .ttf أو .otf)</string>
   <string name="morphe_music_lyrics_custom_font_summary_active">الخط النشط: %s</string>
@@ -825,9 +850,10 @@ Second \"item\" text"</string>
   <string name="morphe_music_lyrics_local_romanization_dict_unidict">الأحرف الصينية والكانتونية (UniDict، ~8 ميغابايت)</string>
   <string name="morphe_music_lyrics_local_romanization_dict_chinese">الكلمات الصينية (pinyin-pro، ~17 ميغابايت)</string>
   <string name="morphe_music_lyrics_local_romanization_dict_jieba">تقسيم الكلمات الصينية (jieba، حوالي 5 ميجابايت)</string>
-  <string name="morphe_music_lyrics_local_romanization_dict_cldr">النقل الحرفي لليونانية والسيريلية السلافية (بما في ذلك الروسية والأوكرانية والبلغارية والصربية والبيلاروسية والمقدونية)، والجورجية والأرمنية والعبرية والعربية والأمهرية والسريانية (CLDR، ~0.5 ميغابايت)</string>
+  <string name="morphe_music_lyrics_local_romanization_dict_cldr">نقل حرفي للغات اليونانية، والسلافية السيريلية (بما في ذلك الروسية والأوكرانية والبلغارية والصربية والبيلاروسية والمقدونية)، والجورجية، والأرمنية، والعبرية، والعربية، والأمهرية، والسريانية وتسعة خطوط هندية (الديواناغارية والبنغالية والغوجاراتية والغورموخية والكانادا والماليالامية والأوريا والتاميلية والتيلوغو)؛ نمط قراءة BGN/PCGN اختياري (CLDR، ~0.5 ميجابايت)</string>
   <string name="morphe_music_lyrics_local_romanization_dict_stopwords_iso">كلمات التوقف ISO: كلمات وظيفية لـ 58 لغة، تستخدمها سحابة الكلمات (~0.2 ميجابايت)</string>
   <string name="morphe_music_lyrics_local_romanization_dict_proper_nouns">أسماء العلم: أسماء الأشخاص والأماكن والمنظمات في أكثر من 400 لغة، تستخدمها سحابة الكلمات (~68 ميجابايت)</string>
+  <string name="morphe_music_lyrics_local_romanization_dict_thai">كلمات تايلاندية للتقسيم المحلي + RTGS (كلمات PyThaiNLP words_th، ~1 ميجابايت)</string>
   <string name="morphe_music_lyrics_local_romanization_dict_building">جارٍ تحميل %1$s: %2$s%%</string>
   <string name="morphe_music_lyrics_show_refresh_button_title">إظهار زر التحديث</string>
   <string name="morphe_music_lyrics_show_refresh_button_summary">انقر للتبديل إلى مرشح الكلمات التالي؛ اضغط مطولاً للبحث عن الكلمات بعنوان الأغنية والفنان</string>
@@ -917,8 +943,8 @@ Second \"item\" text"</string>
   <string name="morphe_music_lyrics_text_filter_summary">تعبير نمطي يُطبَّق على نص الكلمات الأصلي فقط (وليس الترجمات أو الرومنة). اتركه فارغًا لتعطيله.</string>
   <string name="morphe_music_lyrics_credit_line_regex_title">علامات سطر المعلومات</string>
   <string name="morphe_music_lyrics_credit_line_regex_summary">إذا تمت تصفية الكلمات بشكل غير صحيح إلى الأسفل، فاضبط هذا أو امسحه. علامات مفصولة بفواصل: تُعرض الأسطر التي تحتوي على علامة متبوعة بنقطتين كمعلومات اعتماد في الأسفل. اتركه فارغًا لتعطيله.</string>
-  <string name="morphe_music_lyrics_force_capitalize_title">تكبير الحرف الأول</string>
-  <string name="morphe_music_lyrics_force_capitalize_summary">يجعل الحرف الأول من كل سطر في كلمات الأغنية حرفاً كبيراً</string>
+  <string name="morphe_music_lyrics_force_capitalize_title">تسوية النص</string>
+  <string name="morphe_music_lyrics_force_capitalize_summary">يوحد حالة أحرف كلمات الأغاني: الحرف الأول من كل سطر، والضمير \"I\" والاختصارات اللاتينية والسيريلية واليونانية الشائعة، مع إبقاء i.e./e.g./т.д./π.χ. بأحرف صغيرة وترك الكلمات ذات حالة الأحرف المختلطة المقصودة دون تغيير</string>
   <string name="morphe_music_lyrics_strip_trailing_punctuation_title">إزالة علامات الترقيم الختامية</string>
   <string name="morphe_music_lyrics_strip_trailing_punctuation_summary">يزيل النقاط والفواصل والنقطتين الرأسيتين والفاصلة المنقوطة في نهاية أسطر كلمات الأغاني. مع الإبقاء على علامات الاستفهام وعلامات التعجب وعلامات الحذف وعلامات الاقتباس والأقواس</string>
   <string name="morphe_music_lyrics_han_form_title">تحويل الصيغة الصينية</string>
@@ -948,6 +974,7 @@ Second \"item\" text"</string>
   <string name="morphe_music_lyrics_romanization_target_language">"لغة هدف الرومنة أو النقل الحرفي:
 %s"</string>
   <string name="morphe_music_lyrics_translate_failed">تعذر ترجمة كلمات الأغنية</string>
+  <string name="morphe_music_lyrics_translate_failed_reason">تعذّر ترجمة كلمات الأغنية: %s</string>
   <string name="morphe_music_lyrics_romanize_hide">مُروَّن</string>
   <string name="morphe_romanize_language_DEFAULT">تلقائي</string>
   <string name="morphe_music_lyrics_romanizing">جارٍ الرومنة…</string>
@@ -984,6 +1011,7 @@ Second \"item\" text"</string>
   <string name="morphe_music_lyrics_source_advice_summary">قم بتمكين مزوّدي الخدمة الذين تستخدمهم فقط، أو احتفظ بالإعدادات الافتراضية - يمكن أن تؤدي الطلبات المستمرة إلى إرهاق مواقع الكلمات الخاصة بالمجتمعات الصغيرة</string>
   <string name="morphe_music_lyrics_hide_info_title">إخفاء سطر الإسناد</string>
   <string name="morphe_music_lyrics_hide_info_summary">إخفاء سطر الإسناد الظاهر أسفل الكلمات.</string>
+  <string name="morphe_music_lyrics_save_not_allowed">لا يسمح Spicy Lyrics بتصدير كلمات الأغاني إلى ملفات</string>
   <string name="morphe_music_lyrics_swap_trans_roma_title">تبديل موضع الترجمة والرومنة</string>
   <string name="morphe_music_lyrics_swap_trans_roma_summary">ينقل الترجمة فوق كلمات الأغاني؛ بينما يظل القراءة والرومنة بالأسفل</string>
   <string name="morphe_music_lyrics_alignment_mode_title">محاذاة كلمات الأغاني</string>
@@ -1006,6 +1034,7 @@ Second \"item\" text"</string>
   <string name="morphe_music_lyrics_ai_prompt_dialog_hint">عناصر نائبة: {task}، {language}، {title}، {artist}، {count}، {lines}. تترك العناصر غير المعروفة كما هي مكتوبة</string>
   <string name="morphe_music_lyrics_ai_prompt_toast_endpoint_invalid">تم حفظ الإعدادات، ولكن نقطة نهاية الذكاء الاصطناعي غير قابلة للاستخدام بعد</string>
   <string name="morphe_music_lyrics_ai_config_toast_saved">تم حفظ الإعدادات</string>
+  <string name="morphe_music_lyrics_ai_config_toast_slot_saved">تم الحفظ في الخانة %1$s</string>
   <string name="morphe_music_lyrics_ai_config_toast_reset">إعادة تعيين الإعدادات إلى الوضع الافتراضي</string>
   <string name="morphe_music_lyrics_ai_config_status_invalid_url">يجب أن يبدأ عنوان URL الأساسي بـ http:// أو https://</string>
   <string name="morphe_music_lyrics_ai_config_status_invalid">الإعدادات غير مكتملة أو تم رفضها من قبل المزود</string>
@@ -1028,8 +1057,11 @@ Second \"item\" text"</string>
   <string name="morphe_music_lyrics_ai_config_extra_headers_label">رؤوس الطلب الإضافية (JSON اختياري)</string>
   <string name="morphe_music_lyrics_ai_config_extra_headers_hint">قم بوضع علامات الاقتباس على الأسماء والقيم، على سبيل المثال {\"api-key\": \"abc\"}. يتم رفض القيمة غير المشمولة بعلامتي اقتباس تحتوي على / : أو رقم. القيمة الفارغة تزيل الرأس.</string>
   <string name="morphe_music_lyrics_ai_config_extra_body_hint">قم بوضع علامات الاقتباس على الأسماء والقيم، على سبيل المثال {\"temperature\": 0.3}. يتم رفض القيمة غير المشمولة بعلامتي اقتباس تحتوي على / أو : Model و messages لا يمكن تعيينهما هنا.</string>
+  <string name="morphe_music_lyrics_ai_config_protocol_label">البروتوكول</string>
+  <string name="morphe_music_lyrics_ai_config_protocol_title">اختر البروتوكول</string>
   <string name="morphe_music_lyrics_ai_config_reasoning_effort">جهد الاستدلال</string>
   <string name="morphe_music_lyrics_ai_config_reasoning_effort_default">الوضع الافتراضي</string>
+  <string name="morphe_music_lyrics_ai_config_reasoning_effort_xhigh">مرتفع جداً</string>
   <string name="morphe_music_lyrics_ai_config_deepl_key_label">مفتاح المصادقة (مجاني أو احترافي)</string>
   <string name="morphe_music_lyrics_ai_section_failed">لم يتمكن الذكاء الاصطناعي من اكتشاف المقاطع لهذا المسار</string>
   <string name="morphe_music_lyrics_ai_section_detecting">جاري الاكتشاف</string>
@@ -1134,9 +1166,8 @@ Second \"item\" text"</string>
   <string name="morphe_music_smart_loudness_auto_limit_summary">يحدد التعزيز بـ +2 ديسيبل. يتطلب التعزيز الأعلى من ذلك تأكيداً</string>
   <string name="morphe_music_smart_loudness_confirm_gain">تضخيم المسارات الهادئة حتى +%s ديسيبل؟ يتم ضغط الأجزاء الصاخبة ويقوم التلاشي المتقاطع بالحد من تداخل المسارات، ولكن قد يظل الصوت عرضة للقص والتشويه.</string>
   <string name="morphe_music_smart_loudness_song_boost">تضخيم صوت الأغنية</string>
-  <string name="morphe_music_smart_loudness_song_boost_summary">يرفع مستوى صوت جميع الأغاني، حتى ضعف السعة (+6 ديسيبل). يتم ضغط الأجزاء الصاخبة</string>
-  <string name="morphe_music_smart_loudness_song_boost_confirm">تضخيم جميع الأغاني بنسبة %s%%؟ يتم ضغط الأجزاء الصاخبة، ولكن قد يظل الصوت عرضة للتشويه. يمكن أن يؤدي مستوى الصوت المرتفع إلى إتلاف حاسة السمع لديك ومكبرات الصوت وسماعات الرأس.</string>
-  <string name="morphe_music_smart_loudness_confirm_gain">رفع مستوى المسارات الهادئة حتى +%1$s ديسيبل؟ يتم ضغط الأجزاء الصاخبة وتحدّ ميزة التلاشي المتقاطع Crossfade من تداخل المسارات، ولكن قد يحدث قص وتشويه في الصوت.</string>
+  <string name="morphe_music_smart_loudness_song_boost_summary">يرفع سعة الإشارة حتى ضعفين (+6 ديسيبل). قد يتسبب الكسب الأعلى في حدوث قص، خاصة في المقاطع الصوتية العالية.</string>
+  <string name="morphe_music_smart_loudness_song_boost_confirm">هل تريد رفع مستوى جميع الأغاني بنسبة %s%%؟ قد يتسبب الكسب الأعلى في حدوث قص وتشويه. يمكن أن يؤدي مستوى الصوت المرتفع إلى الإضرار بسمعك ومكبرات الصوت وسماعات الرأس.</string>
   <!-- interaction.downloads.smartDownloadsPatch -->
   <string name="morphe_music_smart_downloads_screen_title">التنزيلات الذكية</string>
   <string name="morphe_music_smart_downloads_screen_summary">تنزيل الأغاني التي تشغلها كثيرًا تلقائيًا</string>

@@ -39,6 +39,7 @@ Second \"item\" text"</string>
   <string name="morphe_settings_import_failure_parse">واردکردن ناموفق بود: %s</string>
   <string name="morphe_settings_navigate_up">بازگشت به بالا</string>
   <string name="morphe_settings_search_hint">جست‌وجوی تنظیمات</string>
+  <string name="morphe_settings_search_idle_description">جستجوی تنظیمات Morphe</string>
   <string name="morphe_settings_screen_info_title">درباره</string>
   <string name="morphe_settings_search_no_results_title">نتیجه‌ای برای «%s» پیدا نشد</string>
   <string name="morphe_settings_search_no_results_summary">کلیدواژهٔ دیگری را امتحان کنید</string>
@@ -75,6 +76,7 @@ Second \"item\" text"</string>
   <string name="morphe_show_menu_icons_title">نمایش آیکون‌های تنظیمات Morphe</string>
   <string name="morphe_settings_menu_copy_path">کپی شد: %s</string>
   <string name="morphe_language_title">زبان Morphe</string>
+  <string name="morphe_language_ai_hint">استفاده از برنامه با زبانی متفاوت از زبان گوشی</string>
   <string name="morphe_language_user_dialog_message">"ترجمهٔ برخی زبان‌ها ممکن است ناقص یا ناتمام باشد.
 
 برای ترجمهٔ زبان‌های جدید یا بهبود ترجمه‌های موجود، به morphe.software/translate بروید"</string>
@@ -204,6 +206,7 @@ Second \"item\" text"</string>
 رفتار پیش‌تر در جست‌وجو از بین رفت؛ بنابراین ممکن است بیش از یک پرچم دخیل باشد یا یکی از پاسخ‌ها اشتباه بوده باشد"</string>
   <!-- Could be its own resource file, but for simplicity it's shared among all apps. -->
   <!-- misc.gms.gmsCoreSupportResourcePatch -->
+  <string name="microg_settings_ai_hint">مدیریت ورود به حساب گوگل، GmsCore و تنظیمات اعلان‌های پوشه‌ای پس‌زمینه</string>
   <string name="microg_settings_summary">بازکردن تنظیمات MicroG</string>
   <!-- Translations of this should not be longer than the original English text, otherwise the text can be clipped and not entirely shown. -->
   <string name="gms_core_toast_not_installed_message">MicroG نصب نیست. آن را نصب کنید</string>
@@ -299,7 +302,42 @@ Second \"item\" text"</string>
   <string name="morphe_settings_remove">حذف</string>
   <string name="morphe_settings_update">به‌روزرسانی</string>
   <!-- Settings assistant -->
+  <string name="morphe_settings_assistant_title">توصیف آنچه می‌خواهید</string>
+  <string name="morphe_settings_assistant_summary_gemini">Gemini تنظیمات مناسب را برای شما پیدا می‌کند</string>
+  <string name="morphe_settings_assistant_summary_search">پیدا کردن تنظیمات مناسب از طریق توصیف آن‌ها</string>
+  <string name="morphe_settings_assistant_summary_local">جستجوی هوش مصنوعی در گوشی شما، تنظیمات را بر اساس منظور شما پیدا می‌کند</string>
+  <string name="morphe_settings_assistant_suggestions">پیشنهادات هوش مصنوعی</string>
+  <string name="morphe_settings_assistant_best_matches">بهترین موارد مطابقت</string>
+  <string name="morphe_settings_ai_search_title">جستجوی هوش مصنوعی</string>
+  <string name="morphe_settings_ai_search_summary_gemini_nano">تنظیمات را با توصیف آنچه می‌خواهید پیدا کنید. از Gemini Nano روی دستگاه استفاده می‌کند</string>
+  <string name="morphe_settings_ai_search_summary_embedding_gemma">تنظیمات را با توصیف آنچه می‌خواهید پیدا کنید. از Gemma AI روی دستگاه استفاده می‌کند</string>
+  <string name="morphe_settings_ai_search_summary_unavailable">جستجوی هوش مصنوعی در گوشی‌های جدیدتر در دسترس است</string>
+  <string name="morphe_settings_ai_search_delete_title">دانلود جستجوی هوش مصنوعی حذف شود؟</string>
+  <string name="morphe_settings_ai_search_delete_message">مقدار %s آزاد می‌شود. اگر جستجوی هوش مصنوعی را دوباره فعال کنید، از طریق Wi-Fi مجدداً دانلود می‌شود.</string>
   <string name="morphe_settings_ai_search_delete_confirm">حذف</string>
+  <string name="morphe_settings_ai_search_delete_keep">نگه داشتن</string>
+  <string name="morphe_settings_assistant_downloading">در حال آماده‌سازی Gemini… %d%%</string>
+  <string name="morphe_settings_assistant_downloading_starting">در حال آماده‌سازی Gemini…</string>
+  <string name="morphe_settings_assistant_looking">در حال جستجو در %1$s…</string>
+  <string name="morphe_settings_assistant_unavailable">پاسخ‌های هوشمند به گوشی دارای Gemini Nano نیاز دارند. در عوض از جستجو استفاده می‌شود</string>
+  <string name="morphe_settings_assistant_unavailable_download">این گوشی Gemini Nano ندارد. برای یافتن تنظیمات بر اساس مفهوم مورد نظرتان، جستجوی هوش مصنوعی را دانلود کنید یا به استفاده از جستجوی کلمات ادامه دهید</string>
+  <string name="morphe_settings_assistant_model_failed">جستجوی هوش مصنوعی در این گوشی فعال نشد. در عوض از جستجوی کلمات استفاده می‌شود</string>
+  <string name="morphe_settings_assistant_model_download">دانلود جستجوی هوش مصنوعی</string>
+  <string name="morphe_settings_assistant_model_download_title">جستجوی هوش مصنوعی دانلود شود؟</string>
+  <string name="morphe_settings_assistant_model_download_message">جستجوی هوش مصنوعی تنظیمات را بر اساس منظور شما پیدا می‌کند، نه فقط بر اساس کلماتی که تایپ می‌کنید. این قابلیت %s را یک‌بار دانلود کرده و روی گوشی شما اجرا می‌شود، بنابراین آنچه تایپ می‌کنید هرگز از گوشی خارج نمی‌شود.</string>
   <string name="morphe_settings_assistant_model_download_confirm">دانلود</string>
+  <string name="morphe_settings_assistant_model_cancel">لغو دانلود</string>
+  <string name="morphe_settings_assistant_model_downloading">در حال دانلود جستجوی هوش مصنوعی… %d%%</string>
+  <string name="morphe_settings_assistant_model_verifying">در حال بررسی دانلود…</string>
+  <string name="morphe_settings_assistant_model_loading">در حال شروع جستجوی هوش مصنوعی…</string>
+  <string name="morphe_settings_assistant_model_indexing">در حال آماده‌سازی جستجوی هوش مصنوعی… %d%%</string>
   <string name="morphe_settings_assistant_model_download_failed">دانلود ناموفق بود. اتصال خود را بررسی و دوباره تلاش کنید.</string>
+  <string name="morphe_settings_assistant_model_no_space">فضای ذخیره‌سازی کافی نیست. برای دانلود به %s فضای خالی نیاز است.</string>
+  <string name="morphe_settings_assistant_no_match">Morphe هنوز نمی‌تواند این کار را انجام دهد</string>
+  <string name="morphe_settings_assistant_reason_match">مطابق با «%s» است</string>
+  <string name="morphe_settings_assistant_linked_reason">در بالا توسط %1$s ذکر شده است</string>
+  <string name="morphe_settings_assistant_more">تنظیمات دیگری که ممکن است مفید باشد</string>
+  <string name="morphe_settings_assistant_builtin_header">در تنظیمات خودِ %1$s</string>
+  <string name="morphe_settings_assistant_builtin_help">برای باز کردن تنظیمات %1$s ضربه کنید، سپس مسیر را دنبال کنید.</string>
+  <string name="morphe_settings_assistant_builtin_open_cd">%1$s، تنظیمات %2$s را باز کن</string>
 </resources>

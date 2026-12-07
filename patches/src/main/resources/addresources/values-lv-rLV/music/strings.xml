@@ -562,17 +562,22 @@ Lai nodrošinātu, ka scrobbling tiek sinhronizēts fona atskaņošanas laikā, 
 Datubāze ir licencēta saskaņā ar ODC Open Database License (ODbL). Soul Over AI (autors xoundbyte) ieraksti ir licencēti saskaņā ar CC BY 4.0. Nav saistīts ar SoundProof vai Soul Over AI un nav to apstiprināts."</string>
   <!-- layout.animatedartwork.animatedArtworkPatch -->
   <string name="morphe_music_animated_artwork_screen_title">Animētais mākslas darbs</string>
-  <string name="morphe_music_animated_artwork_screen_summary">Rādīt Spotify un Apple Music animētos mākslas darbus atskaņotājā</string>
+  <string name="morphe_music_animated_artwork_screen_summary">Rādīt Spotify, Apple Music un Yandex Music animētos mākslas darbus atskaits programmā</string>
   <string name="morphe_music_spotify_canvas_title">Spotify Canvas</string>
-  <string name="morphe_music_spotify_canvas_summary">Rāda dziesmas Spotify Canvas kā atskaņotāja fonu, ja dziesmai tas ir pieejams. Nepieciešams Spotify tokens. Katras dziesmas nosaukums un izpildītājs tiek nosūtīti Spotify</string>
+  <string name="morphe_music_spotify_canvas_summary">Rāda dziesmas Spotify Canvas kā atskaits programma fona attēlu, ja dziesmai tas ir pieejams. Nepieciešams Spotify marķeris</string>
   <string name="morphe_music_animated_artwork_spotify_token_title">Spotify tokens</string>
   <string name="morphe_music_animated_artwork_spotify_token_summary">Spotify sp_dc failu parazīts (cookie). Spotify dziesmu tekstiem tiek izmantots tas pats tokens</string>
   <string name="morphe_music_animated_artwork_spotify_token_summary_rejected">Spotify vairs nepieņem šo tokenu. Pieskarieties, lai ievietotu jaunu sp_dc failu parazītu</string>
+  <string name="morphe_music_yandex_music_video_shot_title">Yandex Music video fragmenti</string>
+  <string name="morphe_music_yandex_music_video_shot_summary">Rāda Yandex Music video fragmentu kā atskaits programma fona attēlu, ja dziesmai tas ir pieejams. Nav pieejams visās valstīs</string>
+  <string name="morphe_music_artwork_background_brightness_title">Fona video spidrums</string>
   <string name="morphe_music_apple_music_artwork_title">Apple Music animētais mākslas darbs</string>
-  <string name="morphe_music_apple_music_artwork_summary">Atskaņāšanas ierīcē rāda Apple Music animēto albuma mākslas darbu, ja albumam tāds ir. Katras dziesmas nosaukums, izpildītājs un albums tiek nosūtīti Apple Music</string>
+  <string name="morphe_music_apple_music_artwork_summary">Rāda Apple Music animēto albuma mākslas darbu atskaits programmā, ja albumam tas ir pieejams</string>
   <string name="morphe_music_animated_artwork_priority_title">Preferred mākslas darbs</string>
   <string name="morphe_music_animated_artwork_priority_entry_spotify_canvas">Spotify Canvas</string>
   <string name="morphe_music_animated_artwork_priority_entry_apple_music">Apple Music</string>
+  <string name="morphe_music_animated_artwork_priority_entry_yandex_music">Yandex Music</string>
+  <string name="morphe_music_animated_artwork_about_summary">&lt;b&gt;Spotify Canvas&lt;/b&gt;&lt;br&gt;Rāda atkārtoti loopējošu Canvas video kā atskaidulatora fonu. Izmanto jūsu Spotify tokenu, tāpat kā Spotify dziesmu teksti.&lt;br&gt;&lt;br&gt;&lt;b&gt;Apple Music albuma vāršanums&lt;/b&gt;&lt;br&gt;Rāda animēto albuma vāršanumu pāri atskaidulatora vāršanumam.&lt;br&gt;&lt;br&gt;&lt;b&gt;Yandex Music video fragmenti&lt;/b&gt;&lt;br&gt;Rāda atkārtoti loopējošu video fragmentu kā atskaidulatora fonu. Konts nav nepieciešams, taču Yandex Music nav pieejams visās valstīs.&lt;br&gt;&lt;br&gt;&lt;b&gt;Preferētais vāršanums&lt;/b&gt;&lt;br&gt;Ja iespējoti vairāki varianti, tiek izmantots preferētais vāršanums, ja dziesmai tas ir pieejams. Animētais vāršanums netiek rādīts, kamēr atskaidulators rāda video.&lt;br&gt;&lt;br&gt;&lt;b&gt;Atbildības ierobežojums&lt;/b&gt;&lt;br&gt;Spotify Canvas izmanto neoficiālu Spotify API ar jūsu Spotify kontu. Izmantojiet to uzmanīgi.</string>
   <!-- layout.lyrics.lyricsPatch -->
   <string name="morphe_music_lyrics_device_unavailable">Dziesmu teksti šai ierīces failam nav pieejami.</string>
   <string name="morphe_music_lyrics_enabled_title">Izmantot trešo pušu dziesmu tekstus</string>
@@ -656,6 +661,9 @@ Pirmā kolonna ir vārds, otrā - tā izruna; papildu kolonnas un rindas bez tab
   <string name="morphe_music_lyrics_cache_offsets_cleared">Pagaidāmie novēlumi notīrīti</string>
   <string name="morphe_music_lyrics_cache_confirm_all">Dzēst %1$s MB (%2$s elementiem) visu kešēto dziesmu tekstu datu, kas saglabāti šajā ierīcē?</string>
   <string name="morphe_music_token_dialog_get_token">Iegūt marķieri</string>
+  <string name="morphe_music_token_dialog_log_in">Pieteikties</string>
+  <string name="morphe_music_cookie_login_continue">Turpināt</string>
+  <string name="morphe_music_cookie_login_no_webview">Android System WebView nav pieejams. Lai pieslēgtos, instalējiet vai iespējojiet to</string>
   <string name="morphe_music_apple_music_token_title">Apple Music mediju lietotāja marķeris</string>
   <string name="morphe_music_apple_music_token_dialog_instruction">"Ielīmēt \"media-user-token\" sīkfailu no music.apple.com
 
@@ -667,17 +675,31 @@ Soļi:
   <string name="morphe_music_apple_music_token_toast_cleared">Apple Music: media-user-token dzēsts</string>
   <string name="morphe_music_apple_music_token_toast_invalid">Apple Music: nederīgs media-user-token - lūdzu, pārbaudiet un mēģiniet vēlreiz</string>
   <string name="morphe_music_spotify_token_title">Spotify SpDc</string>
-  <string name="morphe_music_spotify_token_dialog_instruction">"Ielīmējiet sp_dc sīkfailu no Spotify.
+  <string name="morphe_music_spotify_token_dialog_instruction">"Kadzikiet \"Pieslēgties\", lai pieslēgtos Spotify, vai ielīmējiet sp_dc sīkfailu no Spotify.
 
-Soļi:
+Soļi, kā ielīmēt sīkfailu:
 1. Pieslēdzieties vietnē open.spotify.com
 2. Atveriet DevTools → Application → Cookies → open.spotify.com
 3. Kopējiet \"sp_dc\" vērtību"</string>
+  <string name="morphe_music_spotify_login_title">Pieslēgties Spotify</string>
+  <string name="morphe_music_spotify_login_confirm">"Spotify pieslēgšanās lapa atveras šajā lietotnē, un sp_dc sīkfails tiek saglabāts, tiklīdz esat pieslēdzies.
+
+Spotify lietošanas noteikumi neatbalsta Spotify konta izmantošanu šajā veidā, un Spotify var bloķēt vai deaktivēt kontu.
+
+Pieslēdzieties ar e-pastu un paroli vai pieslēgšanās kodu. Pieslēgšanās ar Google, Facebook vai Apple šeit var nedarboties."</string>
   <string name="morphe_music_spotify_token_toast_saved">Spotify: sp_dc saglabāts</string>
   <string name="morphe_music_spotify_token_toast_cleared">Spotify: sp_dc dzēsts</string>
   <string name="morphe_music_spotify_token_toast_rejected">Spotify: sp_dc vairs nedarbojas. Ielīmējiet jaunu iestatījumos</string>
   <string name="morphe_music_spotify_token_toast_invalid">Spotify: nederīgs sp_dc - lūdzu, pārbaudiet un mēģiniet vēlreiz</string>
   <string name="morphe_music_apple_token_optional_hint">Apple Music marķeris ir neobligāts. Bez tā tiks izmantots Lyrically kā rezervētais variants</string>
+  <string name="morphe_music_spicylyrics_key_title">Spicy Lyrics klienta atslēga</string>
+  <string name="morphe_music_spicylyrics_key_dialog_instruction">"Pievienojiet Morphe no Spicy Lyrics lietotņu kataloga, pēc tam ielīmējiet saņemto klienta atslēgu.
+
+Izmantojiet publicējamo atslēgu (sl_pk_...). Nekad neievadiet slepeno atslēgu (sl_sk_...) - slepenām atslēgām ir jāpaliek serverī."</string>
+  <string name="morphe_music_spicylyrics_key_toast_saved">Spicy Lyrics: klienta atslēga saglabāta</string>
+  <string name="morphe_music_spicylyrics_key_toast_cleared">Spicy Lyrics: klienta atslēga dzēsta</string>
+  <string name="morphe_music_spicylyrics_key_toast_invalid">Spicy Lyrics: nepareizs klienta atslēga - izmantojiet publicējamu atslēgu, kas sākas ar sl_pk_</string>
+  <string name="morphe_music_spicylyrics_key_optional_hint">Atslēga ir neobligāta. Bez tās rezervējamais variants ir RMM Revival</string>
   <string name="morphe_music_deezer_arl_title">Deezer ARL</string>
   <string name="morphe_music_deezer_arl_dialog_instruction">"Ielīmējiet arl sīkfailu no Deezer.
 
@@ -730,7 +752,7 @@ Obligātie sīkfaili: SID, HSID, SSID, SAPISID, __Secure-3PAPISID, __Secure-1PAP
   <string name="morphe_music_lyrics_fullscreen_exit">Iziet no pilnā ekrāna</string>
   <string name="morphe_music_lyrics_allow_transliteration_title">Iespējot transliterāciju</string>
   <string name="morphe_music_lyrics_allow_transliteration_summary">Atļaut nelatinālu nolasīšanu no dziesmu teksta avota; ja šī opcija ir izslēgta, tiek saglabāti tikai latīņu burti, burti ar akcentiem un toņu cipari</string>
-  <string name="morphe_music_lyrics_local_romanization_summary">Nolasa katru vārdu laikā novērtētos dziesmas vārdos (vārdu sinhronizācija ieslēgta); korejiešu valodai lejupielāde nav nepieciešama; četrpadsmit rakstloki izmanto vienu CLDR lejupielādi; Han rakstzīmes nolasa Rime Wordlist, ja tā vārdu tabula aptver šo valodu</string>
+  <string name="morphe_music_lyrics_local_romanization_summary">Nolasa katru vārdu no laikotām dziesmas vārdiem (vārdu sinhronizācija ir ieslēgta); korejiešu valodai lejupielāde nav nepieciešama; divdesmittrīs raksti kopīgo vienu CLDR lejupielādi; Han rakstzīmes nolasa Rime Wordlist, ja tā vārdu tabula aptver attīgo valodu</string>
   <string name="morphe_music_lyrics_local_romanization_download_started">Lejupielādē izlasīšanas vārdnīcas…</string>
   <string name="morphe_music_lyrics_local_romanization_dict_ready">Lasīšana gatava (%s ieraksti)</string>
   <string name="morphe_music_lyrics_local_romanization_dict_failed">Lejupielāde neizdevās - izslēdziet un ieslēdziet šo iespēju, lai mēģinātu vēlreiz</string>
@@ -741,6 +763,9 @@ Obligātie sīkfaili: SID, HSID, SSID, SAPISID, __Secure-3PAPISID, __Secure-1PAP
   <string name="morphe_music_lyrics_japanese_dict_engine_title">Prioritāte &amp; rezervēšanas secība</string>
   <string name="morphe_music_lyrics_japanese_engine_kuromoji_first">Kuromoji prioritāte (SudachiDict rezervē)</string>
   <string name="morphe_music_lyrics_japanese_engine_sudachi_first">SudachiDict prioritāte (Kuromoji fallback)</string>
+  <string name="morphe_music_lyrics_cldr_style_title">CLDR lasīšanas stils</string>
+  <string name="morphe_music_lyrics_cldr_style_bgn_first">BGN/PCGN prioritāte (parasta lasīšana, bez akadēmiskiem apzīmējumiem)</string>
+  <string name="morphe_music_lyrics_cldr_style_standard_first">CLDR standarta prioritāte (akadēmiskā transliterācija)</string>
   <string name="morphe_music_lyrics_custom_font_title">Pielāgots dziesmu teksta fonts</string>
   <string name="morphe_music_lyrics_custom_font_summary_default">Noklusējuma sistēmas fonts (pieskarieties, lai augšupielādētu .ttf vai .otf fonta failu)</string>
   <string name="morphe_music_lyrics_custom_font_summary_active">Aktīvais fonts: %s</string>
@@ -825,9 +850,10 @@ Obligātie sīkfaili: SID, HSID, SSID, SAPISID, __Secure-3PAPISID, __Secure-1PAP
   <string name="morphe_music_lyrics_local_romanization_dict_unidict">Ķīnas un kantonešu rakstzīmes (UniDict, ~8 MB)</string>
   <string name="morphe_music_lyrics_local_romanization_dict_chinese">Ķīnas vārdi (pinyin-pro, ~17 MB)</string>
   <string name="morphe_music_lyrics_local_romanization_dict_jieba">Ķīniešu vārdu segmentācija (jieba, ~5 MB)</string>
-  <string name="morphe_music_lyrics_local_romanization_dict_cldr">Grieķu, slāvu kirillu (ieskaitot krievu, ukraiņu, bulgāru, serbu, baltkrievu, maķedoniešu), gruzīnu, armēņu, ebreju, arābu, amharu un sīriešu transliterācija (CLDR, ~0,5 MB)</string>
+  <string name="morphe_music_lyrics_local_romanization_dict_cldr">Grieķu, slāvu kirilica (t.sk. krievu, ukraiņu, bulgāru, serbu, baltkrievu, maķedoniešu), gruzīnu, armēņu, ebraju, arābu, amharu, siru un deviņu Indijas rakstu (Devanagari, bengļu, gudžarātu, gurmukhī, kannada, malajalam, orija, tamilu, telugu) transliterācija; izvēlēts BGN/PCGN lasīšanas stils (CLDR, ~0,5 MB)</string>
   <string name="morphe_music_lyrics_local_romanization_dict_stopwords_iso">Stopvārdi ISO: funkcijas vārdi 58 valodās, ko izmanto vārdu mākonis (~0,2 MB)</string>
   <string name="morphe_music_lyrics_local_romanization_dict_proper_nouns">Īpašvārdi: personu, vietu un organizāciju nāvi 400+ valodās, ko izmanto vārdu mākonis (~68 MB)</string>
+  <string name="morphe_music_lyrics_local_romanization_dict_thai">Taiku vārdi lokālai segmentācijai + RTGS (PyThaiNLP words_th, ~1 MB)</string>
   <string name="morphe_music_lyrics_local_romanization_dict_building">Lasa %1$s: %2$s%%</string>
   <string name="morphe_music_lyrics_show_refresh_button_title">Rādīt atjaunināšanas pogu</string>
   <string name="morphe_music_lyrics_show_refresh_button_summary">Kliediet, lai pārslēgtos uz nākamo dziesmu teksta variantu; aizturiet, lai meklētu dziesmu tekstu pēc dziesmas nosaukuma un izpildītāja</string>
@@ -917,8 +943,8 @@ Sadalīt aizpildīto trekā formātu cikliski mainīgajos kadros. 0 izslēdz sad
   <string name="morphe_music_lyrics_text_filter_summary">Regulārā izteiksme tiek piemērota tikai oriģinālajam dziesmu tekstam (ne tulkojumiem vai romanizācijām). Atstājiet tukšu, lai atspējotu</string>
   <string name="morphe_music_lyrics_credit_line_regex_title">Informācijas rindu marķieri</string>
   <string name="morphe_music_lyrics_credit_line_regex_summary">Ja dziesmu teksti tiek nepareizi filtrēti uz apakšu, pielāgojiet vai notīriet šo vērtību. Ar komatu atdalīti marķieri: rindas, kas satur marķieri, kam seko kols, tiek rādītas kā kredīta informācija apakšā. Atstājiet tukšu, lai atspējotu</string>
-  <string name="morphe_music_lyrics_force_capitalize_title">Likt pirmo burtu ar lielu burtu</string>
-  <string name="morphe_music_lyrics_force_capitalize_summary">Liek katras dziesmas vārdu rindas pirmo burtu ar lielu burtu</string>
+  <string name="morphe_music_lyrics_force_capitalize_title">Teksta normalizācija</string>
+  <string name="morphe_music_lyrics_force_capitalize_summary">Normalizē dziesmu tekstu lieloturogo burtu lietojumu: katras rindas pirmās burtam,jamājam plaudā \"Es\" un izplatītākajām latīņu, kirillu un grieķu valodas saīsinājumiem, kamēr i.e./e.g./т.д./π.χ. tiek rakstīti ar mazajiem burtiem un tīšām izvēlētiem maiņotajiem burtiem vārdiem netiek veikti izmaiņas</string>
   <string name="morphe_music_lyrics_strip_trailing_punctuation_title">Noņemt interpunkcijas zīmes rindas beigās</string>
   <string name="morphe_music_lyrics_strip_trailing_punctuation_summary">Noņem punktus, komatus, divpunktus un semikolus dziesmas vārdu rindas beigās. Jautājuma zīmes, izsaukuma zīmes, daudzpunktes, pēdiņas un iekavas paliek</string>
   <string name="morphe_music_lyrics_han_form_title">Ķīniešu rakstzīmju konversija</string>
@@ -948,6 +974,7 @@ Kārtīgi pieskarieties zemāk divreiz, lai ierakstītu SponsorBlock segmentu"</
   <string name="morphe_music_lyrics_romanization_target_language">"Romanizācijas vai transliterācijas mērķvaloda:
 %s"</string>
   <string name="morphe_music_lyrics_translate_failed">Neizdevās iztulkot dziesmu tekstu</string>
+  <string name="morphe_music_lyrics_translate_failed_reason">Neizdevās iztulkot dziesmas tekstu: %s</string>
   <string name="morphe_music_lyrics_romanize_hide">Romanizēts</string>
   <string name="morphe_romanize_language_DEFAULT">Automātiski</string>
   <string name="morphe_music_lyrics_romanizing">Romanizēšana…</string>
@@ -984,6 +1011,7 @@ Dziesmu teksti nāk no trešo pušu pakalpojumiem, kas nav saistīti ar Morphe, 
   <string name="morphe_music_lyrics_source_advice_summary">Iespējojiet tikai tos pakalpojumu sniedzējus, kurus izmantojat, vai atstājiet noklusējumu - pastāvīgi pieprasījumi var pārslogot mazās kopienas dziesmu tekstu vietnes</string>
   <string name="morphe_music_lyrics_hide_info_title">Slēpt kredītlīniju</string>
   <string name="morphe_music_lyrics_hide_info_summary">Slēpt kredītlīniju, kas parādās zem dziesmu teksta</string>
+  <string name="morphe_music_lyrics_save_not_allowed">Spicy Lyrics neļauj eksportēt dziesmu tekstus failos</string>
   <string name="morphe_music_lyrics_swap_trans_roma_title">Mainīt tulkojuma un romanizācijas vietas</string>
   <string name="morphe_music_lyrics_swap_trans_roma_summary">Sūna tulkojamu augšai virs dziesmas teksta; lasīšanas veids un romanizācija paliek apakšā</string>
   <string name="morphe_music_lyrics_alignment_mode_title">Dziesmu tekstu izlīdzināšana</string>
@@ -1006,6 +1034,7 @@ Dziesmu teksti nāk no trešo pušu pakalpojumiem, kas nav saistīti ar Morphe, 
   <string name="morphe_music_lyrics_ai_prompt_dialog_hint">Vietturi: {task}, {language}, {title}, {artist}, {count}, {lines}. Nezināmie tiek atstāti tā, kā ievadīti</string>
   <string name="morphe_music_lyrics_ai_prompt_toast_endpoint_invalid">Iestatījumi saglabāti, taču AI gala punkts vēl nav izmantojams</string>
   <string name="morphe_music_lyrics_ai_config_toast_saved">Iestatījumi saglabāti</string>
+  <string name="morphe_music_lyrics_ai_config_toast_slot_saved">Saglabāts %1$s slotā</string>
   <string name="morphe_music_lyrics_ai_config_toast_reset">Iestatījumi atiestatīti uz noklusējumu</string>
   <string name="morphe_music_lyrics_ai_config_status_invalid_url">Pamata URL adresei jāsāk ar http:// vai https://</string>
   <string name="morphe_music_lyrics_ai_config_status_invalid">Iestatījumi ir nepilnīgi vai pakalpojumu sniedzējs tos ir noraidījis</string>
@@ -1028,8 +1057,11 @@ Dziesmu teksti nāk no trešo pušu pakalpojumiem, kas nav saistīti ar Morphe, 
   <string name="morphe_music_lyrics_ai_config_extra_headers_label">Papildu pieprasījuma galvenes (neobligāts JSON)</string>
   <string name="morphe_music_lyrics_ai_config_extra_headers_hint">Ietveriet nosaukumus un vērtības pēdiņās, piemēram, {\"api-key\": \"abc\"}. Vērtība bez pēdiņām, kas satur / : vai skaitli, tiks noraidīta. Tukša vērtība noņem galveni.</string>
   <string name="morphe_music_lyrics_ai_config_extra_body_hint">Ietveriet nosaukumus un vērtības pēdiņās, piemēram, {\"temperature\": 0.3}. Vērtība bez pēdiņām, kas satur / vai :, tiks noraidīta. Modelis un ziņojumi šeit nav jānorāda.</string>
+  <string name="morphe_music_lyrics_ai_config_protocol_label">Protokols</string>
+  <string name="morphe_music_lyrics_ai_config_protocol_title">Izvēlieties protokolu</string>
   <string name="morphe_music_lyrics_ai_config_reasoning_effort">Spēkumu pielades līmenis</string>
   <string name="morphe_music_lyrics_ai_config_reasoning_effort_default">Noklusējuma</string>
+  <string name="morphe_music_lyrics_ai_config_reasoning_effort_xhigh">Ļoti augsts</string>
   <string name="morphe_music_lyrics_ai_config_deepl_key_label">Autentifikācijas atslēga (Free vai Pro)</string>
   <string name="morphe_music_lyrics_ai_section_failed">AI nevarēja noteikt sadaļas šim trekam</string>
   <string name="morphe_music_lyrics_ai_section_detecting">Sadaļu noteikšana</string>
@@ -1134,9 +1166,8 @@ Lai tas turpinātu darboties fona atskaņošanas laikā, YouTube Music akumulato
   <string name="morphe_music_smart_loudness_auto_limit_summary">Ierobežo pastärkumu līdz +2 dB. Augstākam pastärkumam bez šīs funkcijas nepieciešams apstiprinājums</string>
   <string name="morphe_music_smart_loudness_confirm_gain">Pastiprināt klusākus trekus līdz +%s dB? Skaļās daļas tiek komprimētas un Crossfade ierobežo pārklājेशाus trekus, taču audio joprojām var kropļoties.</string>
   <string name="morphe_music_smart_loudness_song_boost">Dziesmas skaļuma pastiprinājums</string>
-  <string name="morphe_music_smart_loudness_song_boost_summary">Paaugstina visu dziesmu skaļumu līdz divkārtīgai amplitūdai (+6 dB). Skaļās daļas tiek komprimētas</string>
-  <string name="morphe_music_smart_loudness_song_boost_confirm">Pastiprināt visas dziesmas par %s%%? Skaļās daļas tiek komprimētas, taču audio joprojām var kropļoties. Liels skaļums var kaitēt dzirdībai, skaļruņajiem un austiņām.</string>
-  <string name="morphe_music_smart_loudness_confirm_gain">Pacelt kluso treku skaļumu līdz +%1$s dB? Skaļās daļas tiek komprimētas un Crossfade ierobežo pārklāj thoſe trekus, taču audio joprojām var klipšot un kropļoties.</string>
+  <string name="morphe_music_smart_loudness_song_boost_summary">Palielina signāla amplitūdu līdz divkārtnei (+6 dB). Augstāks pastärkums var izraisīt signāla sagriešanu, īpaši skaļos trekos.</string>
+  <string name="morphe_music_smart_loudness_song_boost_confirm">Vai jāpalielina visu dziesmu skaļums par %s%%? Augstāks pastärkums var izraisīt signāla sagriešanu un kropļojumu. Liels skaļums var bojāt dzirdes, skaļruņajus un austiņas.</string>
   <!-- interaction.downloads.smartDownloadsPatch -->
   <string name="morphe_music_smart_downloads_screen_title">Viedrās lejupielādes</string>
   <string name="morphe_music_smart_downloads_screen_summary">Automātiski lejupielādēt dziesmas, kuras bieži atskaņojat</string>

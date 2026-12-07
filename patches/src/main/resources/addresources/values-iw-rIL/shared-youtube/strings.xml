@@ -25,6 +25,7 @@ Second \"item\" text"</string>
 <resources>
   <!-- layout.theme.splashAnimationPatch -->
   <string name="morphe_splash_screen_style_title">אנימציית אתחול</string>
+  <string name="morphe_splash_screen_style_ai_hint">הלוגו המונפש המוצג בעת פתיחת האפליקציה בהפעלה</string>
   <string name="morphe_splash_screen_style_entry_1">מושבת</string>
   <string name="morphe_splash_screen_style_entry_2">צבע</string>
   <string name="morphe_splash_screen_style_entry_3">Morphe צבעוני</string>
@@ -34,6 +35,7 @@ Second \"item\" text"</string>
   <string name="morphe_restart_first_run">הפעל מחדש כדי לסיים את ההגדרות</string>
   <!-- layout.branding.baseCustomBrandingPatch -->
   <string name="morphe_custom_branding_name_title">שם האפליקציה</string>
+  <string name="morphe_custom_branding_name_ai_hint">השם המוצג תחת סמל האפליקציה במסך הבית</string>
   <!-- layout.theme.baseThemePatch -->
   <string name="morphe_theme_color_dark_title">רקע ערכת נושא כהה</string>
   <string name="morphe_theme_color_dark_entry_2">שחור טהור</string>
@@ -99,6 +101,7 @@ Second \"item\" text"</string>
 
 כדי לשנות את הסמל בכל מקום, בצע patch שוב ושנה את אפשרות ה-patch 'סמל האפליקציה'"</string>
   <string name="morphe_custom_branding_notification_icon_title">סמל התראה</string>
+  <string name="morphe_custom_branding_notification_icon_ai_hint">הסמל הקטן בשורת המצב ובהתראות</string>
   <string name="morphe_custom_branding_notification_icon_entry_1">התאם את סמל האפליקציה</string>
   <string name="morphe_custom_branding_notification_icon_entry_3">Morphe</string>
   <!-- misc.dns.checkWatchHistoryDomainNameResolutionPatch -->
@@ -110,6 +113,7 @@ Second \"item\" text"</string>
   <string name="morphe_spoof_video_streams_summary">"מתקן בעיות בהשמעה עבור רוב המשתמשים על ידי בקשת זרם וידאו תואם
 
 אם אתה משתמש YouTube Premium, ייתכן שהגדרת אפשרות זו לא תהיה נחוצה"</string>
+  <string name="morphe_spoof_video_streams_ai_hint">מתקן סרטונים שלא פועלים, ממשיכים להיטען או לבצע buffering, או מציגים שגיאת ניגון או \"התוכן אינו זמין\"</string>
   <string name="morphe_spoof_video_streams_no_clients_toast">לא ניתן לקבל זרמים מאף לקוח</string>
   <!-- 'Default client' must use the same translation as morphe_spoof_video_streams_client_type_title -->
   <string name="morphe_spoof_video_streams_client_failing_dialog_title">לקוח ברירת המחדל לא עובד</string>
@@ -237,6 +241,7 @@ document.addEventListener('DOMContentLoaded', () =&gt; {
   <string name="morphe_disable_notification_media_seekbar_title">השבת את סרגל ההתקדמות</string>
   <string name="morphe_disable_notification_media_seekbar_summary">מונע גרירה של סרגל ההתקדמות במסך הנעילה ובלוח ההתראות</string>
   <string name="morphe_seek_notification_media_prev_next_title">חיפוש באמצעות כפתורי הקודם והבא</string>
+  <string name="morphe_seek_notification_media_prev_next_ai_hint">גורם לכפתורי ההתראה ומסך הנעילה להקפיץ קדימה ואחורה במקום להחליף רצועות</string>
   <string name="morphe_seek_notification_media_prev_next_summary">משנה את פקדי התראות המדיה, מסך הנעילה והאוזניות כך שיבצעו חיפוש במקום להחליף סרטונים</string>
   <string name="morphe_seek_notification_media_rewind_length_title">אורך החזרה לאחור</string>
   <string name="morphe_seek_notification_media_rewind_length_summary">שניות להחזרה לאחור בעזרת כפתור הקודם</string>
@@ -259,6 +264,7 @@ document.addEventListener('DOMContentLoaded', () =&gt; {
   <string name="morphe_force_original_audio_summary">תמיד מנגן את רצועת האודיו המקורית של הסרטון במקום גרסה מדובבת</string>
   <!-- misc.audio.silence.skipSilencePatch -->
   <string name="morphe_skip_silence_title">דילוג על שקט</string>
+  <string name="morphe_skip_silence_ai_hint">מדלג על חלקים שקטים ללא צליל</string>
   <string name="morphe_skip_silence_summary">מדלג אוטומטית על הפסקות שקט באודיו של וידאו</string>
   <string name="morphe_skip_silence_minimum_pause_title">אורך הפסקה מינימלי</string>
   <string name="morphe_skip_silence_minimum_pause_summary">רק הפסקות שאורכן לפחות משך זה יתקצרו. ההגדרה תיכנס לתוקף כשהסרטון הבא מתחיל</string>
@@ -316,6 +322,7 @@ document.addEventListener('DOMContentLoaded', () =&gt; {
   <string name="morphe_replace_links_with_shortener_summary">מכריח סרטונים להשתמש בפורמט ה-URL המקוצר \'youtu.be\'</string>
   <!-- video.quality.rememberVideoQualityPatch -->
   <string name="morphe_remember_video_quality_last_selected_title">זכור איכות סרטון</string>
+  <string name="morphe_remember_video_quality_last_selected_ai_hint">שומר על הרזולוציה שבחרת במקום שהאפליקציה תשנה אותה</string>
   <string name="morphe_remember_video_quality_last_selected_summary">מחילה את בחירת האיכות הידנית שלך על כל הסרטונים העתידיים</string>
   <string name="morphe_remember_video_quality_last_selected_toast_title">התראות על שינוי איכות</string>
   <string name="morphe_remember_video_quality_last_selected_toast_summary">מציג התראה כאשר איכות ברירת מחדל חדשה נשמרת</string>
@@ -370,6 +377,7 @@ document.addEventListener('DOMContentLoaded', () =&gt; {
   <string name="morphe_external_potoken_provider_expired_dialog_turn_on">הפעל</string>
   <!-- misc.spoof.appversion.spoofAppVersionPatch -->
   <string name="morphe_spoof_app_version_title">זייף גרסת אפליקציה</string>
+  <string name="morphe_spoof_app_version_ai_hint">מחזיר מראה ופריסה ישנים יותר של האפליקציה</string>
   <string name="morphe_spoof_app_version_summary">מרמה את השרת לחשוב שאתה משתמש בגרסת אפליקציה ישנה יותר כדי לשחזר תכונות ממשק משתמש מדור קודם</string>
   <string name="morphe_spoof_app_version_user_dialog_message">"גרסת היישום תזויף לגרסה ישנה יותר.
 
@@ -480,6 +488,7 @@ document.addEventListener('DOMContentLoaded', () =&gt; {
   <string name="morphe_change_start_page_entry_search">חיפוש</string>
   <string name="morphe_change_start_page_entry_subscriptions">מינויים</string>
   <string name="morphe_change_start_page_title">דף התחלה</string>
+  <string name="morphe_change_start_page_ai_hint">באיזו לשונית או דף האפליקציה נפתחת, למשל מינויים, גילוי או ספרייה</string>
   <string name="morphe_action_buttons_screen_title">לחצני פעולה</string>
   <string name="morphe_flyout_menu_screen_title">תפריט נשלף</string>
   <string name="morphe_miniplayer_screen_title">מיני-נגן</string>
@@ -492,6 +501,7 @@ document.addEventListener('DOMContentLoaded', () =&gt; {
   <string name="morphe_download_force_4k_title">כפה זמינות הורדה ב-4K</string>
   <string name="morphe_glass_opacity_title">אטימות זכוכית</string>
   <string name="morphe_header_logo_title">לוגו כותרת</string>
+  <string name="morphe_header_logo_ai_hint">הלוגו בפינה השמאלית העליונה של מסך הבית</string>
   <string name="morphe_hide_action_bar_title">הסתר סרגל פעולות</string>
   <string name="morphe_hide_cast_button_title">הסתר לחצן שידור</string>
   <string name="morphe_hide_comments_button_title">הסתר לחצן תגובות</string>

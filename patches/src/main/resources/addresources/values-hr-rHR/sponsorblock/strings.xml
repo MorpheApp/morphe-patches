@@ -21,6 +21,7 @@ Second \"item\" text"</string>
 -->
 <resources>
   <string name="morphe_sb_enabled_title">Omogući SponsorBlock</string>
+  <string name="morphe_sb_enabled_ai_hint">Automatski preskoči sponzore, uvode, odjave i druge segmente</string>
   <string name="morphe_sb_enabled_summary">SponsorBlock je sustav koji stvara zajednica za preskakanje dosadnih dijelova YouTube videa</string>
   <string name="morphe_sb_voting_button_title">Prikaži gumb za glasovanje</string>
   <string name="morphe_sb_voting_button_summary">Dodaje gumb za povećanje ili smanjenje ocjene segmenata</string>
@@ -154,6 +155,7 @@ Već postoji"</string>
   <string name="morphe_sb_vote_failed_timeout">Ne može se glasati za segment (API je istekao)</string>
   <string name="morphe_sb_vote_failed_unknown_error">Ne može se glasati za segment (status: %1$s %2$s)</string>
   <string name="morphe_sb_vote_failed_forbidden">Ne može se glasati za segment: %s</string>
+  <string name="morphe_sb_vote_title">Glasaj za segmente</string>
   <string name="morphe_sb_vote_category">Promijeni kategoriju</string>
   <string name="morphe_sb_vote_no_segments">Nema segmenata za glasanje</string>
   <!-- A segment start and end time, such as "02:10 to 03:40". -->

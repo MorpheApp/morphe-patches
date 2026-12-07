@@ -25,6 +25,7 @@ Second \"item\" text"</string>
 <resources>
   <!-- layout.theme.splashAnimationPatch -->
   <string name="morphe_splash_screen_style_title">Opstartanimatie</string>
+  <string name="morphe_splash_screen_style_ai_hint">Het geanimeerde logo dat wordt getoond wanneer de app bij het opstarten opent</string>
   <string name="morphe_splash_screen_style_entry_1">Uitgeschakeld</string>
   <string name="morphe_splash_screen_style_entry_2">Kleur</string>
   <string name="morphe_splash_screen_style_entry_3">Morphe Kleur</string>
@@ -34,6 +35,7 @@ Second \"item\" text"</string>
   <string name="morphe_restart_first_run">Herstarten om de installatie te voltooien</string>
   <!-- layout.branding.baseCustomBrandingPatch -->
   <string name="morphe_custom_branding_name_title">Appnaam</string>
+  <string name="morphe_custom_branding_name_ai_hint">De naam die onder het app-pictogram op de launcher wordt getoond</string>
   <!-- layout.theme.baseThemePatch -->
   <string name="morphe_theme_color_dark_title">Achtergrond van donker thema</string>
   <string name="morphe_theme_color_dark_entry_2">Puur zwart</string>
@@ -99,6 +101,7 @@ Deze instelling wijzigt het pictogram niet op de volgende locaties:
 
 Om het pictogram overal te wijzigen, moet je opnieuw patchen en de patchoptie 'App-pictogram' aanpassen."</string>
   <string name="morphe_custom_branding_notification_icon_title">Meldingspictogram</string>
+  <string name="morphe_custom_branding_notification_icon_ai_hint">Het kleine pictogram in de statusbalk en meldingen</string>
   <string name="morphe_custom_branding_notification_icon_entry_1">Match app-icoon</string>
   <string name="morphe_custom_branding_notification_icon_entry_3">Morphe play</string>
   <!-- misc.dns.checkWatchHistoryDomainNameResolutionPatch -->
@@ -110,6 +113,7 @@ Om het pictogram overal te wijzigen, moet je opnieuw patchen en de patchoptie 'A
   <string name="morphe_spoof_video_streams_summary">"Lost afspeelproblemen voor de meeste gebruikers op door een compatibele videostream aan te vragen.
 
 Als je YouTube Premium-gebruiker bent, is deze instelling mogelijk niet nodig."</string>
+  <string name="morphe_spoof_video_streams_ai_hint">Lost problemen op met video\'s die niet worden afgespeeld, blijven laden of bufferen, of een afspeelfout of \"inhoud is niet beschikbaar\" tonen</string>
   <string name="morphe_spoof_video_streams_no_clients_toast">Kon geen client-streams opvragen</string>
   <!-- 'Default client' must use the same translation as morphe_spoof_video_streams_client_type_title -->
   <string name="morphe_spoof_video_streams_client_failing_dialog_title">Standaardclient werkt niet</string>
@@ -237,6 +241,7 @@ Druk hieronder op doorgaan om aan te melden"</string>
   <string name="morphe_disable_notification_media_seekbar_title">Schuifregelaar uitschakelen</string>
   <string name="morphe_disable_notification_media_seekbar_summary">Voorkomt dat de schuifregelaar op het vergrendelscherm en in het meldingspaneel wordt versleept</string>
   <string name="morphe_seek_notification_media_prev_next_title">Zoeken met knoppen Vorige &amp; Volgende</string>
+  <string name="morphe_seek_notification_media_prev_next_ai_hint">Zorg dat de knoppen in de meldingen en op het vergrendelscherm vooruit en terug spoelen in plaats van van track te wisselen</string>
   <string name="morphe_seek_notification_media_prev_next_summary">Bedieningselementen voor mediemeldingen, vergrendelscherm en koptelefoon wijzigen om te zoeken in plaats van video\'s te veranderen</string>
   <string name="morphe_seek_notification_media_rewind_length_title">Spoellengte achteruit</string>
   <string name="morphe_seek_notification_media_rewind_length_summary">Seconden om terug te spoelen met de vorige knop</string>
@@ -259,6 +264,7 @@ Druk hieronder op doorgaan om aan te melden"</string>
   <string name="morphe_force_original_audio_summary">Speelt altijd het originele audiospoor van de video af in plaats van een nagesynchroniseerde versie</string>
   <!-- misc.audio.silence.skipSilencePatch -->
   <string name="morphe_skip_silence_title">Stilte overslaan</string>
+  <string name="morphe_skip_silence_ai_hint">Sla de stille delen zonder geluid over</string>
   <string name="morphe_skip_silence_summary">Slaat automatisch stille pauzes in video-audio over</string>
   <string name="morphe_skip_silence_minimum_pause_title">Minimale pauzelengte</string>
   <string name="morphe_skip_silence_minimum_pause_summary">Alleen pauzes van ten minste deze lengte worden ingekort. Gaat in wanneer de volgende video start</string>
@@ -316,6 +322,7 @@ Vraag de AI om kortere code of plak de code in delen."</string>
   <string name="morphe_replace_links_with_shortener_summary">Forceert video\'s om het verkorte \'youtu.be\'-URL-formaat te gebruiken</string>
   <!-- video.quality.rememberVideoQualityPatch -->
   <string name="morphe_remember_video_quality_last_selected_title">Videokwaliteit onthouden</string>
+  <string name="morphe_remember_video_quality_last_selected_ai_hint">Behoud de door jou gekozen resolutie in plaats van dat de app deze wijzigt</string>
   <string name="morphe_remember_video_quality_last_selected_summary">Past je handmatige kwaliteitsselectie toe op alle toekomstige video\'s</string>
   <string name="morphe_remember_video_quality_last_selected_toast_title">Meldingen bij wijziging van kwaliteit</string>
   <string name="morphe_remember_video_quality_last_selected_toast_summary">Toont een melding wanneer een nieuwe standaardkwaliteit is opgeslagen</string>
@@ -370,6 +377,7 @@ Schakel 'Videostreams nabootsen' in om het afspelen te herstellen"</string>
   <string name="morphe_external_potoken_provider_expired_dialog_turn_on">Inschakelen</string>
   <!-- misc.spoof.appversion.spoofAppVersionPatch -->
   <string name="morphe_spoof_app_version_title">Vervalst de app-versie</string>
+  <string name="morphe_spoof_app_version_ai_hint">Breng een oudere look en lay-out van de app terug</string>
   <string name="morphe_spoof_app_version_summary">Misleidt de server om te denken dat je een oudere app-versie gebruikt om oude UI-functies te herstellen</string>
   <string name="morphe_spoof_app_version_user_dialog_message">"De app-versie wordt gesimuleerd naar een oudere versie.
 
@@ -480,6 +488,7 @@ De ID van de video die je bekijkt wordt naar de Return YouTube Dislike API gestu
   <string name="morphe_change_start_page_entry_search">Zoeken</string>
   <string name="morphe_change_start_page_entry_subscriptions">Abonnementen</string>
   <string name="morphe_change_start_page_title">Startpagina</string>
+  <string name="morphe_change_start_page_ai_hint">Welk tabblad of welke pagina de app opent, zoals Abonnementen, Ontdekken of Bibliotheek</string>
   <string name="morphe_action_buttons_screen_title">Actieknoppen</string>
   <string name="morphe_flyout_menu_screen_title">Uitklapmenu</string>
   <string name="morphe_miniplayer_screen_title">Minispeler</string>
@@ -492,6 +501,7 @@ De ID van de video die je bekijkt wordt naar de Return YouTube Dislike API gestu
   <string name="morphe_download_force_4k_title">Beschikbaarheid van 4K-download forceren</string>
   <string name="morphe_glass_opacity_title">Dekking van het glas</string>
   <string name="morphe_header_logo_title">Headerlogo</string>
+  <string name="morphe_header_logo_ai_hint">Het logo in de linkerbovenhoek van het startscherm</string>
   <string name="morphe_hide_action_bar_title">Actiebalk verbergen</string>
   <string name="morphe_hide_cast_button_title">Cast-knop verbergen</string>
   <string name="morphe_hide_comments_button_title">Verberg de knop \"Reacties\"</string>

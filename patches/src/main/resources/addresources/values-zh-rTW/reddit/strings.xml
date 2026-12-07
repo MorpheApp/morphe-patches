@@ -139,6 +139,7 @@ Second \"item\" text"</string>
   <string name="morphe_keep_feed_position_summary">關閉貼文、圖片或影片後，會將動態消息保持在相同位置，而不是將已開啟的貼文移到頂端</string>
   <!-- layout.flair.flairFiltersPatch -->
   <string name="morphe_flair_filters_title">Flair 篩選器</string>
+  <string name="morphe_flair_filters_ai_hint">在 subreddit 中屏蔽或靜音具有特定主題標籤的貼文</string>
   <string name="morphe_flair_filters_summary">隱藏具有特定社群 Flair 的動態消息貼文。比對時不區分大小寫</string>
   <string name="morphe_flair_filters_hint">社群::標籤</string>
   <string name="morphe_flair_filters_empty">沒有 Flair 篩選器</string>
@@ -267,6 +268,7 @@ Second \"item\" text"</string>
   <string name="morphe_swipe_up_for_comments_summary">在媒體檢視器中向上滑動將開啟評論而非下一則貼文。請向側邊滑動以查看下一則貼文</string>
   <!-- layout.modern.disableModernHomePatch -->
   <string name="morphe_disable_modern_home_title">停用現代首頁</string>
+  <string name="morphe_disable_modern_home_ai_hint">恢復經典的主頁 feed 佈局，移除「為您推薦」和「關注」分頁</string>
   <!-- layout.modern.hideHomeTabsPatch -->
   <string name="morphe_hide_following_tab_title">隱藏「關注」分頁</string>
   <string name="morphe_hide_following_tab_summary">隱藏主饋送的「關注」分頁</string>
@@ -495,6 +497,7 @@ Second \"item\" text"</string>
   <string name="morphe_theme_accent_color_title">自訂強調色彩</string>
   <string name="morphe_theme_accent_color_summary">連結、高亮顯示、頂端票數橘色和填滿按鈕的顏色</string>
   <string name="morphe_theme_dark_title">深色主題：主背景</string>
+  <string name="morphe_theme_dark_ai_hint">更改深色模式的頁面顏色，包括純黑 AMOLED 或 Catppuccin</string>
   <string name="morphe_theme_dark_summary">饋送、貼文和評論的背景</string>
   <string name="morphe_theme_dark_color_title">自訂深色背景</string>
   <string name="morphe_theme_dark_color_summary">深色主題的背景顏色</string>
@@ -520,6 +523,7 @@ Second \"item\" text"</string>
   <string name="morphe_video_pip_summary_on">在播放全螢幕影片時離開應用程式，將在小視窗中開啟影片</string>
   <string name="morphe_video_pip_summary_off">離開應用程式時，全螢幕影片將暫停</string>
   <string name="morphe_video_background_playback_title">背景播放</string>
+  <string name="morphe_video_background_playback_ai_hint">在螢幕關閉或切換應用程式後，保持影片聲音繼續播放</string>
   <string name="morphe_video_background_playback_summary_on">當沒有開啟小視窗時，離開應用程式後播放中的全螢幕影片仍會保持聲音。請從通知中將其暫停</string>
   <string name="morphe_video_background_playback_summary_off">離開應用程式時，全螢幕影片將停止</string>
   <string name="morphe_video_pip_skip_nsfw_title">跳過 NSFW 影片</string>
@@ -662,5 +666,77 @@ Second \"item\" text"</string>
   <!-- Shared Reddit strings -->
   <string name="morphe_filters_saved">重新整理動態以套用變更</string>
   <!-- misc.assistant.settingsAssistantPatch -->
+  <string name="morphe_settings_assistant_hint">例如：將底欄設為透明、停止影片自動播放</string>
+  <string name="morphe_settings_assistant_offtopic_note">我只能找到自訂和修改 %1$s 應用程式的設定。請嘗試輸入例如「隱藏推薦貼文」或「將底欄設為透明」。</string>
+  <string name="morphe_navigation_bar_tabs_ai_hint">開啟編輯器：拖動按鈕以重新排序，點擊「移除」以隱藏，使用「新增」來恢復搜尋、聊天、建立或收件匣，或新增社群快捷方式。儲存後請重新啟動 Reddit。</string>
+  <string name="morphe_finer_text_size_ai_hint">開啟 Reddit 的文字大小滑桿，提供 85% 至 200% 的更精細步進。</string>
+  <string name="morphe_reddit_builtin_dark_mode_title">深色模式</string>
+  <string name="morphe_reddit_builtin_dark_mode_path">設定 &gt; 深色模式 &gt; 深色模式</string>
+  <string name="morphe_reddit_builtin_dark_mode_does">在 Reddit 的淺色與深色模式之間切換。</string>
+  <string name="morphe_reddit_builtin_auto_dark_mode_title">自動深色模式</string>
+  <string name="morphe_reddit_builtin_auto_dark_mode_path">設定 &gt; 深色模式 &gt; 自動深色模式</string>
+  <string name="morphe_reddit_builtin_auto_dark_mode_does">遵循您手機的深色模式，或在日出與日落時切換。</string>
+  <string name="morphe_reddit_builtin_themes_title">淺色主題與深色主題</string>
+  <string name="morphe_reddit_builtin_themes_path">設定 &gt; 深色模式 &gt; 淺色主題 / 深色主題</string>
+  <string name="morphe_reddit_builtin_themes_does">選擇 Reddit 的配色主題，例如 Night 或 Midnight (AMOLED)。</string>
+  <string name="morphe_reddit_builtin_default_view_title">預設視圖</string>
+  <string name="morphe_reddit_builtin_default_view_path">設定 &gt; 視圖選項 &gt; 預設視圖</string>
+  <string name="morphe_reddit_builtin_default_view_does">將動態消息顯示為大卡片或緊湊行。</string>
+  <string name="morphe_reddit_builtin_thumbnails_title">縮圖</string>
+  <string name="morphe_reddit_builtin_thumbnails_path">設定 &gt; 視圖選項 &gt; 縮圖</string>
+  <string name="morphe_reddit_builtin_thumbnails_does">設定貼文縮圖為總是顯示、從不顯示或跟隨社群設定。</string>
+  <string name="morphe_reddit_builtin_show_mature_title">顯示成人內容</string>
+  <string name="morphe_reddit_builtin_show_mature_path">設定 &gt; 檢視選項 &gt; 顯示成人內容</string>
+  <string name="morphe_reddit_builtin_show_mature_does">顯示或隱藏成人 (NSFW) 貼文。您需要確認您已滿 18 歲。</string>
+  <string name="morphe_reddit_builtin_blur_mature_title">模糊處理成人媒體</string>
+  <string name="morphe_reddit_builtin_blur_mature_path">設定 &gt; 檢視選項 &gt; 在您點擊查看之前模糊處理成人媒體</string>
+  <string name="morphe_reddit_builtin_blur_mature_does">在您點擊之前，將成人圖片和影片模糊處理。</string>
+  <string name="morphe_reddit_builtin_low_data_title">低數據模式</string>
+  <string name="morphe_reddit_builtin_low_data_path">設定 &gt; 行動數據使用量 &gt; 低數據模式</string>
+  <string name="morphe_reddit_builtin_low_data_does">減少影片、圖片和動畫的數據使用量。</string>
+  <string name="morphe_reddit_builtin_text_size_title">增大文字大小</string>
+  <string name="morphe_reddit_builtin_text_size_path">設定 &gt; 輔助功能 &gt; 增大文字大小</string>
+  <string name="morphe_reddit_builtin_text_size_does">可將 Reddit 的文字調大或調小。</string>
+  <string name="morphe_reddit_builtin_autoplay_videos_title">自動播放影片預覽</string>
+  <string name="morphe_reddit_builtin_autoplay_videos_path">設定 &gt; 輔助功能 &gt; 媒體和動畫 &gt; 自動播放影片預覽</string>
+  <string name="morphe_reddit_builtin_autoplay_videos_does">可設定為總是自動播放影片、僅在 Wi-Fi 時播放或從不播放。</string>
+  <string name="morphe_reddit_builtin_autoplay_gifs_title">自動播放動畫圖片</string>
+  <string name="morphe_reddit_builtin_autoplay_gifs_path">設定 &gt; 輔助功能 &gt; 媒體與動畫 &gt; 自動播放動畫圖片</string>
+  <string name="morphe_reddit_builtin_autoplay_gifs_does">自動播放 GIF。</string>
+  <string name="morphe_reddit_builtin_reduce_motion_title">減少動態效果</string>
+  <string name="morphe_reddit_builtin_reduce_motion_path">設定 &gt; 輔助功能 &gt; 媒體與動畫 &gt; 減少動態效果</string>
+  <string name="morphe_reddit_builtin_reduce_motion_does">減少非必要的動畫和螢幕轉場。</string>
+  <string name="morphe_reddit_builtin_language_title">語言與翻譯</string>
+  <string name="morphe_reddit_builtin_language_path">設定 &gt; 語言設定 &gt; 語言與翻譯</string>
+  <string name="morphe_reddit_builtin_language_does">設定應用程式語言、您閱讀的語言以及翻譯。</string>
+  <string name="morphe_reddit_builtin_open_links_title">開啟連結</string>
+  <string name="morphe_reddit_builtin_open_links_path">設定 &gt; 進階 &gt; 開啟連結</string>
+  <string name="morphe_reddit_builtin_open_links_does">在 Reddit 內部或使用預設瀏覽器開啟網頁連結。</string>
+  <string name="morphe_reddit_builtin_comment_sort_title">預設評論排序</string>
+  <string name="morphe_reddit_builtin_comment_sort_path">設定 &gt; 進階 &gt; 預設評論排序</string>
+  <string name="morphe_reddit_builtin_comment_sort_does">預設按最佳、最高、最新、最舊等方式對評論進行排序。</string>
+  <string name="morphe_reddit_builtin_comment_jump_title">評論跳轉按鈕</string>
+  <string name="morphe_reddit_builtin_comment_jump_path">設定 &gt; 進階 &gt; 留言跳轉按鈕</string>
+  <string name="morphe_reddit_builtin_comment_jump_does">顯示跳轉至下一個頂層留言的按鈕。</string>
+  <string name="morphe_reddit_builtin_keyword_highlights_title">留言關鍵字高亮</string>
+  <string name="morphe_reddit_builtin_keyword_highlights_path">設定 &gt; 進階 &gt; 留言關鍵字高亮</string>
+  <string name="morphe_reddit_builtin_keyword_highlights_does">高亮留言中的關鍵字，您可以點擊進行搜尋。</string>
+  <string name="morphe_reddit_builtin_image_attribution_title">儲存圖片的來源標記</string>
+  <string name="morphe_reddit_builtin_image_attribution_path">設定 &gt; 進階 &gt; 儲存圖片的來源標記</string>
+  <string name="morphe_reddit_builtin_image_attribution_does">在您儲存或分享的圖片中加入 Reddit 的來源標記。</string>
   <string name="morphe_reddit_builtin_notifications_title">通知</string>
+  <string name="morphe_reddit_builtin_notifications_path">設定 &gt; 帳號設定 &gt; 管理通知</string>
+  <string name="morphe_reddit_builtin_notifications_does">選擇哪些訊息和活動會向您發送推送或收件箱通知。</string>
+  <string name="morphe_reddit_builtin_chat_permissions_title">聊天權限</string>
+  <string name="morphe_reddit_builtin_chat_permissions_path">設定 &gt; 帳戶設定 &gt; 聊天權限</string>
+  <string name="morphe_reddit_builtin_chat_permissions_does">控制誰可以向您發送聊天和聊天請求。</string>
+  <string name="morphe_reddit_builtin_muted_communities_title">已屏蔽的社群</string>
+  <string name="morphe_reddit_builtin_muted_communities_path">設定 &gt; 帳戶設定 &gt; 管理已屏蔽的社群</string>
+  <string name="morphe_reddit_builtin_muted_communities_does">列出您已屏蔽的社群，使其不會出現在您的動態消息中。</string>
+  <string name="morphe_reddit_builtin_blocked_accounts_title">已封鎖的帳戶</string>
+  <string name="morphe_reddit_builtin_blocked_accounts_path">設定 &gt; 帳戶設定 &gt; 管理已封鎖的帳戶</string>
+  <string name="morphe_reddit_builtin_blocked_accounts_does">列出您已封鎖的帳戶並可取消封鎖。</string>
+  <string name="morphe_reddit_builtin_account_title">帳戶設定</string>
+  <string name="morphe_reddit_builtin_account_path">設定 &gt; 帳戶設定</string>
+  <string name="morphe_reddit_builtin_account_does">電子郵件、密碼、已連結的帳戶和位置。</string>
 </resources>

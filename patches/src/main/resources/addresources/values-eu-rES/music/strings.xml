@@ -562,17 +562,22 @@ Atzealdean erreproduktu duten bitartean scrobbling-a sinkronizatua dagoela ziurt
 Datu-basea ODC Open Database License (ODbL) lizentziapean dago. xoundbyte-ren Soul Over AI-ko sarrerak CC BY 4.0 lizentziapean daude. Ez dago SoundProof edo Soul Over AI-rekin lotura edo babesik."</string>
   <!-- layout.animatedartwork.animatedArtworkPatch -->
   <string name="morphe_music_animated_artwork_screen_title">Obra animatua thanked</string>
-  <string name="morphe_music_animated_artwork_screen_summary">Erakutsi Spotify eta Apple Music-en obra animatua atarian</string>
+  <string name="morphe_music_animated_artwork_screen_summary">Erakutsi Spotify, Apple Music eta Yandex Music-en obra animatuak atarian</string>
   <string name="morphe_music_spotify_canvas_title">Spotify Canvas</string>
-  <string name="morphe_music_spotify_canvas_summary">Abestuaren Spotify Canvas-a erakutsi atariaren fondo gisa, abestuak badu. Spotify token bat behar du. Abestu bakoitzaren izenburua eta artista Spotify-ra bidaltzen dira</string>
+  <string name="morphe_music_spotify_canvas_summary">Abestuak baduenean, abestuaren Spotify Canvas-a erakutsi atariaren fondo gisa. Spotify token bat behar du</string>
   <string name="morphe_music_animated_artwork_spotify_token_title">Spotify tokena</string>
   <string name="morphe_music_animated_artwork_spotify_token_summary">Spotify-ren sp_dc cookie-a. Spotify letrak token owna erabiltzen dute</string>
   <string name="morphe_music_animated_artwork_spotify_token_summary_rejected">Spotify-k token honek ez du gehiago onartzen. Sakatu sp_dc cookie berri bat itsasteko</string>
+  <string name="morphe_music_yandex_music_video_shot_title">Yandex Music-en bideo-zatuak</string>
+  <string name="morphe_music_yandex_music_video_shot_summary">Abestuak baduenean, Yandex Music-en bideo-zatua erakutsi atariaren fondo gisa. Ez dago guzten herrialdeetan eskuragarri</string>
+  <string name="morphe_music_artwork_background_brightness_title">Fondo-bideoaren argizune</string>
   <string name="morphe_music_apple_music_artwork_title">Apple Music-en animazio artelana</string>
-  <string name="morphe_music_apple_music_artwork_summary">Apple Music-en albumeko animazio artelana erakutsi playback-ean, albumak bago bada. Kantu bakoitzaren izenburua, artista eta albuma Apple Music-era bidaltzen dira</string>
+  <string name="morphe_music_apple_music_artwork_summary">Albumak baduenean, Apple Music-en album-obra animatua erakutsi atarian</string>
   <string name="morphe_music_animated_artwork_priority_title">Lehenetsitako obra</string>
   <string name="morphe_music_animated_artwork_priority_entry_spotify_canvas">Spotify Canvas</string>
   <string name="morphe_music_animated_artwork_priority_entry_apple_music">Apple Music</string>
+  <string name="morphe_music_animated_artwork_priority_entry_yandex_music">Yandex Music</string>
+  <string name="morphe_music_animated_artwork_about_summary">&lt;b&gt;Spotify Canvas&lt;/b&gt;&lt;br&gt;Spotify Canvas bideoen berrutzeak erakusten dituatzararen atzealde gisa. Zure Spotify tokena erabiltzen du, Spotify letraekin bezala.&lt;br&gt;&lt;br&gt;&lt;b&gt;Apple Music-eko irudiak&lt;/b&gt;&lt;br&gt;Albumeko irudi animatuak erakusten ditu atzararen irudien gainean.&lt;br&gt;&lt;br&gt;&lt;b&gt;Yandex Music bideo-laburrak&lt;/b&gt;&lt;br&gt;Bideo-laburren berrutzeak erakusten ditu atzararen atzealde gisa. Konturik ez da behar, baina Yandex Music ez dago herrialde guztietan eskuragarri.&lt;br&gt;&lt;br&gt;&lt;b&gt;Irudi lehenetsua&lt;/b&gt;&lt;br&gt;Batez gehiago aktibatuta bada면, abestuak badu, lehenetsua erabiltzen da. Atzarak bideo bat erakusten duen bitartean, irudi animatuak ez dira erakusten.&lt;br&gt;&lt;br&gt;&lt;b&gt;Ohartarazpena&lt;/b&gt;&lt;br&gt;Spotify Canvas-ek Spotify API ez-ofizial bat erabiltzen du zure Spotify kontuarekin. Kontu handiz erabili.</string>
   <!-- layout.lyrics.lyricsPatch -->
   <string name="morphe_music_lyrics_device_unavailable">Letrak ez daude eskuragarriak gailuko fitxamen honek.</string>
   <string name="morphe_music_lyrics_enabled_title">Erabili hirugarren aldeko letrak</string>
@@ -656,6 +661,9 @@ Lehen zutabea hitza da, bigarrena irakurketa; zutabe gehigarriak eta tabulaziori
   <string name="morphe_music_lyrics_cache_offsets_cleared">Desplazamendu temporaleak garbituta</string>
   <string name="morphe_music_lyrics_cache_confirm_all">Ezabatu gailu honetan gordetako %1$s MB letra-datu guztiak (%2$s elementu)?</string>
   <string name="morphe_music_token_dialog_get_token">Tokena lortu</string>
+  <string name="morphe_music_token_dialog_log_in">Sartu</string>
+  <string name="morphe_music_cookie_login_continue">Jarraitu</string>
+  <string name="morphe_music_cookie_login_no_webview">Android System WebView ez dago eskuragarri. Instalatu edo aktibatu saioa hasi ahal izateko</string>
   <string name="morphe_music_apple_music_token_title">Apple Music-en Media-user-tokena</string>
   <string name="morphe_music_apple_music_token_dialog_instruction">"Itsatsi music.apple.com-eko media-user-token cookie-a
 
@@ -667,17 +675,31 @@ Urratsak:
   <string name="morphe_music_apple_music_token_toast_cleared">Apple Music: media-user-token ezabatu da</string>
   <string name="morphe_music_apple_music_token_toast_invalid">Apple Music: media-user-token baliogabea - egiaztatu eta saiatu berriro</string>
   <string name="morphe_music_spotify_token_title">Spotify SpDc</string>
-  <string name="morphe_music_spotify_token_dialog_instruction">"Itsatsi Spotify-ren sp_dc cookie-a.
+  <string name="morphe_music_spotify_token_dialog_instruction">"Sakatu Saioa hasi Spotify-n saioa hasi ahal izateko, edo itsatsi Spotify-ren sp_dc cookie-a.
 
-Urratsak:
+Cookie-a itsatzeeko urratsak:
 1. Hasi saioa open.spotify.com-en
 2. Ireki DevTools → Application → Cookies → open.spotify.com
 3. Kopiatu \"sp_dc\"-ren balioa"</string>
+  <string name="morphe_music_spotify_login_title">Hasi saioa Spotify-n</string>
+  <string name="morphe_music_spotify_login_confirm">"Spotify-ren saioa hastea orrialdea aplikazio honetan irekitzen da, eta saioa hasi ondoren sp_dc cookie-a gordetzen da.
+
+Spotify-ren kontu bat modu honetan erabiltzea ez dago Spotify-ren erabilera-baldintzen onartuta, eta Spotify-k kontua blokeatu edo desaktibatu ditzake.
+
+Saioa hasi posta elektroniko eta pasahitza edo saio-kode batekin. Google, Facebook edo Apple bidez saioa hastea agian ez dabil hemen."</string>
   <string name="morphe_music_spotify_token_toast_saved">Spotify: sp_dc gorde da</string>
   <string name="morphe_music_spotify_token_toast_cleared">Spotify: sp_dc ezabatu da</string>
   <string name="morphe_music_spotify_token_toast_rejected">Spotify: sp_dc-k ez dabil gehiago. Pastatu berri bat konfigurazioan</string>
   <string name="morphe_music_spotify_token_toast_invalid">Spotify: sp_dc baliogabea - egiaztatu eta saiatu berriro</string>
   <string name="morphe_music_apple_token_optional_hint">Apple Music tokena aukerakoa da. Hura gabe, Lyrically erabiliko da ordezko gisa</string>
+  <string name="morphe_music_spicylyrics_key_title">Spicy Lyrics-enbe kudeagile gakoa</string>
+  <string name="morphe_music_spicylyrics_key_dialog_instruction">"Gehitu Morphe Spicy Lyrics aplikazioaren katalagutik, eta gero jasotako kudeagile gakoa pastedu.
+
+Erabili argitaragarria den gakoa (sl_pk_...). Ez sartu inoiz gako sekretu bat (sl_sk_...) - gako sekretuak zerbitzari batean egon behar dute."</string>
+  <string name="morphe_music_spicylyrics_key_toast_saved">Spicy Lyrics: kudeagile gakoa gorde da</string>
+  <string name="morphe_music_spicylyrics_key_toast_cleared">Spicy Lyrics: kudeagile gakoa ezabatu da</string>
+  <string name="morphe_music_spicylyrics_key_toast_invalid">Spicy Lyrics: bezero-giltsoa ez da baliagarria - erabili sl_pk_zuzenean hasten den argitaragarri giltza bat</string>
+  <string name="morphe_music_spicylyrics_key_optional_hint">Giltza aukerakoa da. Hura gabe, RMM Revival erabiliko da ordezko gisa</string>
   <string name="morphe_music_deezer_arl_title">Deezer ARL</string>
   <string name="morphe_music_deezer_arl_dialog_instruction">"Itsatsi Deezer-en arl cookie-a.
 
@@ -730,7 +752,7 @@ Beharrezko cookie-ak: SID, HSID, SSID, SAPISID, __Secure-3PAPISID, __Secure-1PAP
   <string name="morphe_music_lyrics_fullscreen_exit">Atera pantaila osoko modutik</string>
   <string name="morphe_music_lyrics_allow_transliteration_title">Aktibatu transliterazioa</string>
   <string name="morphe_music_lyrics_allow_transliteration_summary">Permititu letra-iturritik datozen irakurketa ez-latineak; desaktibatuta dagoenean, letra latineak, axentsu duten letrak eta tonu-digitoak bakarrik gordetzen dira</string>
-  <string name="morphe_music_lyrics_local_romanization_summary">Letra sinkronizatuen hitz bakoitza irakurtzen du (hitz sinkronizazioa aktibatuta); koreerak ez du deskargarik behar; hamalau scriptek CLDR deskarga bat partekatzen dute; Han karaktereak Rime hitz-zerrendak irakurtzen ditu bere hitz-taulak hizkuntza hori estaltzen badu</string>
+  <string name="morphe_music_lyrics_local_romanization_summary">Letra sinkronizatuen hitz bakoitza irakurtzen du (hitz sinkronizazioa aktibatuta); koreerak ez du deskargarik behar; hiru eta hogeita hiru scriptek CLDR deskarga bat partekatzen dute; Han karaktereak Rime hitz-zerrendak irakurtzen ditu bere hitz-taulak hizkuntza hori estaltzen badu</string>
   <string name="morphe_music_lyrics_local_romanization_download_started">Irakurketa hiztegiak deskargatzen…</string>
   <string name="morphe_music_lyrics_local_romanization_dict_ready">Irakurketak prest (%s sarrera)</string>
   <string name="morphe_music_lyrics_local_romanization_dict_failed">Deskarga huts egin du - desaktibatu eta berriz aktibatu saiatzeko</string>
@@ -741,6 +763,9 @@ Beharrezko cookie-ak: SID, HSID, SSID, SAPISID, __Secure-3PAPISID, __Secure-1PAP
   <string name="morphe_music_lyrics_japanese_dict_engine_title">Lehentasun &amp; erfallback ordena</string>
   <string name="morphe_music_lyrics_japanese_engine_kuromoji_first">Kuromojiren lehentasuna (SudachiDict fallback)</string>
   <string name="morphe_music_lyrics_japanese_engine_sudachi_first">SudachiDict-en lehentasuna (Kuromoji fallback)</string>
+  <string name="morphe_music_lyrics_cldr_style_title">CLDR irakurtze-estiloa</string>
+  <string name="morphe_music_lyrics_cldr_style_bgn_first">BGN/PCGN lehentasuna (irakurketa soila, ez daki marka akademikoik)</string>
+  <string name="morphe_music_lyrics_cldr_style_standard_first">CLDR estandarean lehentasuna (transliterazio akademikoa)</string>
   <string name="morphe_music_lyrics_custom_font_title">Letra-tipo pertsonalizatua</string>
   <string name="morphe_music_lyrics_custom_font_summary_default">Sistemaren letra-tipo lehenagoa (sakatu .ttf edo .otf letra-tipo fitxategi bat igotzeko)</string>
   <string name="morphe_music_lyrics_custom_font_summary_active">Letra-tipo aktiboa: %s</string>
@@ -825,9 +850,10 @@ Beharrezko cookie-ak: SID, HSID, SSID, SAPISID, __Secure-3PAPISID, __Secure-1PAP
   <string name="morphe_music_lyrics_local_romanization_dict_unidict">Txinera eta kantonera karaktereak (UniDict, ~8 MB)</string>
   <string name="morphe_music_lyrics_local_romanization_dict_chinese">Txinerazko hitzak (pinyin-pro, ~17 MB)</string>
   <string name="morphe_music_lyrics_local_romanization_dict_jieba">Txinera hitzen segmentazioa (jieba, ~5 MB)</string>
-  <string name="morphe_music_lyrics_local_romanization_dict_cldr">Greziera, eslaviar zirilikoa (errusiera, ukrainiera, bulgariera, serbiera, bielorrusiera eta mazedoniera barne), georgiera, armeniera, hebreera, arabiera, amharera eta siriakoa transliterazioa (CLDR, ~0,5 MB)</string>
+  <string name="morphe_music_lyrics_local_romanization_dict_cldr">Grezierazko, eslaviko ziriloa (errusiera, ukrainera, bulgariera, serbiera, bielorrusera eta mazedoniera barne), georgiarazko, armeniarazko, hebreaerazko, arabierazko, amharazko, siriako eta bederatzi idazkera indikoen (devanagari, bengalera, gujaratera, gurmukhi, kannada, malayalam, oriya, tamilera eta teluguerazko) transliterazioa; BGN/PCGN irakurketa estiloa aukerakoa (CLDR, ~0,5 MB)</string>
   <string name="morphe_music_lyrics_local_romanization_dict_stopwords_iso">Stopwords ISO: 58 hizkuntzetako funtzionailak, hitz-hodeiak erabiltzen ditu (~0,2 MB)</string>
   <string name="morphe_music_lyrics_local_romanization_dict_proper_nouns">Izen propioak: 400+ hizkuntzetako pertsona, leku eta erakunde izenak, hitz-hodeiak erabiltzen ditu (~68 MB)</string>
+  <string name="morphe_music_lyrics_local_romanization_dict_thai">Thai hitzak segmentazio lokalarentzat + RTGS (PyThaiNLP words_th, ~1 MB)</string>
   <string name="morphe_music_lyrics_local_romanization_dict_building">%1$s irkurtzen: %2$s%%</string>
   <string name="morphe_music_lyrics_show_refresh_button_title">Aktualizatzeko botoia erakutsi</string>
   <string name="morphe_music_lyrics_show_refresh_button_summary">Sakatu hurrengo letra kandidatora aldatzeko; sakatu luze abestuaren izenaren eta artistaren arabera letra bilatzeko</string>
@@ -917,8 +943,8 @@ Bi mugei aplikatzen zaie. 1,75ean, lau zabalera osoko karaktere 7 gisa zenbatzen
   <string name="morphe_music_lyrics_text_filter_summary">Adierazpen erregularra letra originalei soilik aplikatzen zaie (ez itzulpenei edo romanizazioei). Desaktibatzeko, utzi hutsik</string>
   <string name="morphe_music_lyrics_credit_line_regex_title">Informazio-lerren markatzaileak</string>
   <string name="morphe_music_lyrics_credit_line_regex_summary">Letrak modu okerrean behealdera iragazi badira, egokitu edo garbitu hau. Komaz banatutako markatzaileak: markatzaile bat eta ondoren kolona duten lerroak kreditu-informazio gisa erakutsiko dira behean. Desaktibatzeko, utzi hutsik</string>
-  <string name="morphe_music_lyrics_force_capitalize_title">Lehen letra maiuskulaz idatzi</string>
-  <string name="morphe_music_lyrics_force_capitalize_summary">Letra lerro bakoitzaren lehen letra maiuskulaz jartzen du</string>
+  <string name="morphe_music_lyrics_force_capitalize_title">Testu normalizazioa</string>
+  <string name="morphe_music_lyrics_force_capitalize_summary">Letraen letra kapitalak normalizatzen ditu: lerroka bakoitzaren lehen letra, \"Ni\" pronomea eta ohiko laburpen latinak, ziriloak eta grekoak, i.e./e.g./т.д./π.χ. txikiz mantenituz eta kasu nahasiaren hitzak ukitu gabe</string>
   <string name="morphe_music_lyrics_strip_trailing_punctuation_title">Kendu amaierako puntuazioa</string>
   <string name="morphe_music_lyrics_strip_trailing_punctuation_summary">Letra lerroen amaierako puntu, koma, kolon eta puntu-koma kentzen ditu. Galdera-, harridura-markak, elipsiak, aipu-markak eta parentesiak mantentzen dira</string>
   <string name="morphe_music_lyrics_han_form_title">Txinerazko formaren konbertsioa</string>
@@ -948,6 +974,7 @@ Sakatu behera bi aldiz SponsorBlock segmentu bat grabatzeko"</string>
   <string name="morphe_music_lyrics_romanization_target_language">"Romanizazio edo transliterazio helburu hizkuntza:
 %s"</string>
   <string name="morphe_music_lyrics_translate_failed">Ezin izan dira letrak itzuli</string>
+  <string name="morphe_music_lyrics_translate_failed_reason">Ezin izan da letrak itzuli: %s</string>
   <string name="morphe_music_lyrics_romanize_hide">Romanizatua</string>
   <string name="morphe_romanize_language_DEFAULT">Automatikoa</string>
   <string name="morphe_music_lyrics_romanizing">Romanizatzen...</string>
@@ -984,6 +1011,7 @@ Letrak Morphe-rekin afiliatuta, babestuta edo onartuta ez dauden hirugarren zerb
   <string name="morphe_music_lyrics_source_advice_summary">Gaitu erabiltzen dituzun hornitzaileak soilik, edo utzi lehenetsia - eskaera etengabeek komunitateko letra gune txikiak gainezka ditzakete</string>
   <string name="morphe_music_lyrics_hide_info_title">Ezkutatu kreditu-lerroa</string>
   <string name="morphe_music_lyrics_hide_info_summary">Ezkutatu letren azpian agertzen den kreditu-lerroa</string>
+  <string name="morphe_music_lyrics_save_not_allowed">Spicy Lyrics-ek ez du letra fitxategietara esportatzea onartzen eastbound</string>
   <string name="morphe_music_lyrics_swap_trans_roma_title">Trukatu itzulpena eta romanizazioa</string>
   <string name="morphe_music_lyrics_swap_trans_roma_summary">Itzulpena letren gainera lekuko; irakurketa eta romanizazioa behean geratzen dira</string>
   <string name="morphe_music_lyrics_alignment_mode_title">Letren lerrokatzea</string>
@@ -1006,6 +1034,7 @@ Letrak Morphe-rekin afiliatuta, babestuta edo onartuta ez dauden hirugarren zerb
   <string name="morphe_music_lyrics_ai_prompt_dialog_hint">Leku-markak: {task}, {language}, {title}, {artist}, {count}, {lines}. Ezagunak ez direnak idatzitako moduan geratzen dira</string>
   <string name="morphe_music_lyrics_ai_prompt_toast_endpoint_invalid">Kumeak gorde dira, baina AI endpoint-a ez da erabilizkoa orain</string>
   <string name="morphe_music_lyrics_ai_config_toast_saved">Konfigurazioa gorde da</string>
+  <string name="morphe_music_lyrics_ai_config_toast_slot_saved">%1$s sloteko gorde da</string>
   <string name="morphe_music_lyrics_ai_config_toast_reset">Ezarpenak lehenetsira berrezarri dira</string>
   <string name="morphe_music_lyrics_ai_config_status_invalid_url">Oinarri URL-ak http:// edo https:// hasi behar du</string>
   <string name="morphe_music_lyrics_ai_config_status_invalid">Konfigurazioa osatu gabe dago edo hornitzaileak onartu ez du</string>
@@ -1028,8 +1057,11 @@ Letrak Morphe-rekin afiliatuta, babestuta edo onartuta ez dauden hirugarren zerb
   <string name="morphe_music_lyrics_ai_config_extra_headers_label">Eskaeraren goiburu gehigarriak (JSON, aukerakoa)</string>
   <string name="morphe_music_lyrics_ai_config_extra_headers_hint">Aipu-markak jarri izenen eta balioen inguruan, adibidez {\"api-key\": \"abc\"}. Aipatu gabeko balio batek / : edo zenbakia dituenean ez da onartzen. Balio hutsak goiburua ezabatzen du.</string>
   <string name="morphe_music_lyrics_ai_config_extra_body_hint">Aipu-markak jarri izenen eta balioen inguruan, adibidez {\"temperature\": 0.3}. Aipatu gabeko balio batek / edo : dituenean ez da onartzen. Modeloa eta mezuak ezin dira hemen ezarri.</string>
+  <string name="morphe_music_lyrics_ai_config_protocol_label">Protokoloa</string>
+  <string name="morphe_music_lyrics_ai_config_protocol_title">Aukeratu protokoloa</string>
   <string name="morphe_music_lyrics_ai_config_reasoning_effort">Arrazoitze ahalorra</string>
   <string name="morphe_music_lyrics_ai_config_reasoning_effort_default">Lehenetsia</string>
+  <string name="morphe_music_lyrics_ai_config_reasoning_effort_xhigh">Oso alta</string>
   <string name="morphe_music_lyrics_ai_config_deepl_key_label">Autentifikazio-gakoa (Doakoa edo Pro)</string>
   <string name="morphe_music_lyrics_ai_section_failed">AI-ak ezin izan ditu track honen atalak detektatu</string>
   <string name="morphe_music_lyrics_ai_section_detecting">Detektatzen</string>
@@ -1134,9 +1166,8 @@ Atzealdean erreproduzitzen ari den bitartean funtzionatzen jarraitzeko, YouTube 
   <string name="morphe_music_smart_loudness_auto_limit_summary">Indarkorea +2 dB-ra mugatzen du. Aukera honek gabe indarkora handiago bat izateko konfirmazioa behar da</string>
   <string name="morphe_music_smart_loudness_confirm_gain">Pista isilak +%s dB arte handitu? Parte okerrak konprimatzen dira eta Crossfade-ak pista gaindistantzeak mugatzen ditu, baina audioak oraindik clip eta distortsioa izan dezake.</string>
   <string name="morphe_music_smart_loudness_song_boost">Abestu bolumen boosting-a</string>
-  <string name="morphe_music_smart_loudness_song_boost_summary">Abestu guztien bolumena ig own ditu, amplitude bikoitzera arte (+6 dB). Parte okerrak konprimatzen dira</string>
-  <string name="morphe_music_smart_loudness_song_boost_confirm">Abestu guztiak %s%% boosting-ekin? Parte okerrak konprimatzen dira, baina audioak oraindik distorsioa izan dezake. Bolumen altuak zure entzunmenari, bostiloiari eta earphone-ei kalte egin diezakiak.</string>
-  <string name="morphe_music_smart_loudness_confirm_gain">Pista isilak +%1$s dB arte handitu? Parte otsakorrak konprimatzen dira eta Crossfade-ak pista gainjarekin mugatzen ditu, baina audiok oraindik moztu eta distorsionatu egin daiteke.</string>
+  <string name="morphe_music_smart_loudness_song_boost_summary">Seinalearen amplitudea bi aldiz arte handitzea (+6 dB). Ganadura handiagoak clipping eragin dezake, batez ere pista otsaletan.</string>
+  <string name="morphe_music_smart_loudness_song_boost_confirm">Abestu guztiak %s%% handitu? Ganadura handiagoak clipping eta distorsioa eragin ditzake. Bolumen altuak zure entzunagutza, bokalteak eta🎧🎧aurikulariak kaltetu ditzake.</string>
   <!-- interaction.downloads.smartDownloadsPatch -->
   <string name="morphe_music_smart_downloads_screen_title">Deskargak pintarrak</string>
   <string name="morphe_music_smart_downloads_screen_summary">Automatikoki deskargatu sarri joko zuen kantuak</string>

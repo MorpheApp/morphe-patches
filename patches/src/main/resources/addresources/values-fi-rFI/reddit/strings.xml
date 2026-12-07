@@ -139,6 +139,7 @@ Second \"item\" text"</string>
   <string name="morphe_keep_feed_position_summary">Säilyttää syötteen samassa kohdassa, kun suljet julkaisun, kuvan tai videon, sen sijaan, että siirtäisi avatun julkaisun ylös</string>
   <!-- layout.flair.flairFiltersPatch -->
   <string name="morphe_flair_filters_title">Flair-suodattimet</string>
+  <string name="morphe_flair_filters_ai_hint">Estä tai mykistä postauksia, joissa on tiettyjä aihetunnisteita subredditissä</string>
   <string name="morphe_flair_filters_summary">Piilota syötteen postaukset, joilla on yhteisön flair. Haku ei huomioi kirjainkoon eroja</string>
   <string name="morphe_flair_filters_hint">yhteisö::tunniste</string>
   <string name="morphe_flair_filters_empty">Ei flair-suodattimia</string>
@@ -267,6 +268,7 @@ Second \"item\" text"</string>
   <string name="morphe_swipe_up_for_comments_summary">Ylöspäin pyyhkäisy mediaselaajassa avaa kommentit seuraavan julkaisun sijaan. Pyyhkäise sivusuunnassa siirtyäksesi seuraavaan julkaisuun</string>
   <!-- layout.modern.disableModernHomePatch -->
   <string name="morphe_disable_modern_home_title">Poista käytöstä moderni käyttöliittymä</string>
+  <string name="morphe_disable_modern_home_ai_hint">Palauta klassinen Kotisivun syötteen asettelu ilman Sinulle- ja Seurataan-välilehtiä</string>
   <!-- layout.modern.hideHomeTabsPatch -->
   <string name="morphe_hide_following_tab_title">Piilota Seurataan-välilehti</string>
   <string name="morphe_hide_following_tab_summary">Piilottaa kotisyötteen Seurataan-välilehden</string>
@@ -495,6 +497,7 @@ Tätä ei voi kytkeä pois päältä sovelluksessa. Vain sovelluksen tietojen ty
   <string name="morphe_theme_accent_color_title">Mukautettu korostusväri</string>
   <string name="morphe_theme_accent_color_summary">Linkkien, korostusten, ylääänten oranssin ja täytettyjen painikkeiden väri</string>
   <string name="morphe_theme_dark_title">Tumma teema: päätausta</string>
+  <string name="morphe_theme_dark_ai_hint">Muuta tumman tilan sivun väriä, mukaan lukien täysin musta AMOLED tai Catppuccin</string>
   <string name="morphe_theme_dark_summary">Syötteiden, postausten ja kommenttien taustalla</string>
   <string name="morphe_theme_dark_color_title">Mukautettu tumma tausta</string>
   <string name="morphe_theme_dark_color_summary">Tumman teeman taustaväri</string>
@@ -520,6 +523,7 @@ Tätä ei voi kytkeä pois päältä sovelluksessa. Vain sovelluksen tietojen ty
   <string name="morphe_video_pip_summary_on">Sovelluksesta poistuminen koko näytöllä toistuvan videon aikana avaa sen pieneen ikkunaan</string>
   <string name="morphe_video_pip_summary_off">Koko näytön videot taukoon, kun poistut sovelluksesta</string>
   <string name="morphe_video_background_playback_title">Taustatoisto</string>
+  <string name="morphe_video_background_playback_ai_hint">Pidä videon ääni käynnissä, kun näyttö on pois päältä tai sovelluksen vaihtamisen jälkeen</string>
   <string name="morphe_video_background_playback_summary_on">Kun pientä ikkunaa ei avaudu, koko näytöllä toistuva video jatkaa äänen toistoa sovelluksesta poistumisen jälkeen. Tauota se ilmoituksesta</string>
   <string name="morphe_video_background_playback_summary_off">Koko näytön videot pysähtyvät, kun poistut sovelluksesta</string>
   <string name="morphe_video_pip_skip_nsfw_title">Ohita NSFW-videot</string>
@@ -662,5 +666,77 @@ Käyttääksesi vanhempaa versiota, sinun on &lt;b&gt;poistettava&lt;/b&gt; Redd
   <!-- Shared Reddit strings -->
   <string name="morphe_filters_saved">Päivitä syöte, jotta muutokset tulevat voimaan</string>
   <!-- misc.assistant.settingsAssistantPatch -->
+  <string name="morphe_settings_assistant_hint">esim. tee alapalkista läpinäkyvä, estä videoiden automaattinen toisto</string>
+  <string name="morphe_settings_assistant_offtopic_note">Löydän vain asetuksia %1$s-sovelluksen mukauttamiseen ja modaukseen. Kokeile esimerkiksi \"piilota mainostetut postaukset\" tai \"tee palkista läpinäkyvä\".</string>
+  <string name="morphe_navigation_bar_tabs_ai_hint">Avaa editori: vedä painikkeita järjestääksesi ne, napauta Poista piilottaaksesi yhden, käytä Lisää tuodaksesi takaisin Haun, Chatit, Luo tai Postilaatikon tai lisätäksesi yhteisön pikanäppäimen. Käynnistä Reddit uudelleen tallennuksen jälkeen.</string>
+  <string name="morphe_finer_text_size_ai_hint">Avaa Redditin tekstikoon liukusäätimen hienommilla askeleilla välillä 85 %–200 %.</string>
+  <string name="morphe_reddit_builtin_dark_mode_title">Tumma tila</string>
+  <string name="morphe_reddit_builtin_dark_mode_path">Asetukset &gt; Tumma tila &gt; Tumma tila</string>
+  <string name="morphe_reddit_builtin_dark_mode_does">Vaihtaa Redditin vaalean ja tumman tilan välillä.</string>
+  <string name="morphe_reddit_builtin_auto_dark_mode_title">Automaattinen tumma tila</string>
+  <string name="morphe_reddit_builtin_auto_dark_mode_path">Asetukset &gt; Tumma tila &gt; Automaattinen tumma tila</string>
+  <string name="morphe_reddit_builtin_auto_dark_mode_does">Seuraa puhelimesi tummaa tilaa tai vaihtuu auringonnousun ja -laskun mukaan.</string>
+  <string name="morphe_reddit_builtin_themes_title">Vaalea teema ja tumma teema</string>
+  <string name="morphe_reddit_builtin_themes_path">Asetukset &gt; Tumma tila &gt; Vaalea teema / Tumma teema</string>
+  <string name="morphe_reddit_builtin_themes_does">Valitsee Redditin väriteeman, kuten Night tai Midnight (AMOLED).</string>
+  <string name="morphe_reddit_builtin_default_view_title">Oletusnäkymä</string>
+  <string name="morphe_reddit_builtin_default_view_path">Asetukset &gt; Näkymäasetukset &gt; Oletusnäkymä</string>
+  <string name="morphe_reddit_builtin_default_view_does">Näyttää syötteet suurina kortteina tai tiiviinä riveinä.</string>
+  <string name="morphe_reddit_builtin_thumbnails_title">Pikkukuvat</string>
+  <string name="morphe_reddit_builtin_thumbnails_path">Asetukset &gt; Näkymäasetukset &gt; Pikkukuvat</string>
+  <string name="morphe_reddit_builtin_thumbnails_does">Näyttää aina, ei koskaan näytä tai seuraa yhteisön asetuksia julkaisujen pikkukuville.</string>
+  <string name="morphe_reddit_builtin_show_mature_title">Näytä aikuisille suunnattu sisältö</string>
+  <string name="morphe_reddit_builtin_show_mature_path">Asetukset &gt; Näyttöasetukset &gt; Näytä aikuisille suunnattu sisältö</string>
+  <string name="morphe_reddit_builtin_show_mature_does">Näyttää tai piilottaa aikuisille suunnatut (NSFW) julkaisut. Sinun on vahvistettava olevasi yli 18-vuotias.</string>
+  <string name="morphe_reddit_builtin_blur_mature_title">Sumeuta aikuisille suunnattu media</string>
+  <string name="morphe_reddit_builtin_blur_mature_path">Asetukset &gt; Näyttöasetukset &gt; Sumeuta aikuisille suunnattu media, kunnes napautat sitä nähdäksesi</string>
+  <string name="morphe_reddit_builtin_blur_mature_does">Sumeuttaa aikuisille suunnatut kuvat ja videot, kunnes napautat niitä.</string>
+  <string name="morphe_reddit_builtin_low_data_title">Vähäisen datan käyttötila</string>
+  <string name="morphe_reddit_builtin_low_data_path">Asetukset &gt; Tiedonkäyttö &gt; Vähäisen tiedonkäytön tila</string>
+  <string name="morphe_reddit_builtin_low_data_does">Käyttää vähemmän tietoa videoihin, kuviin ja animaatioihin.</string>
+  <string name="morphe_reddit_builtin_text_size_title">Suurenna tekstin kokoa</string>
+  <string name="morphe_reddit_builtin_text_size_path">Asetukset &gt; Saavutettavuus &gt; Suurenna tekstin kokoa</string>
+  <string name="morphe_reddit_builtin_text_size_does">Muuttaa Redditin tekstin kokoa suuremmaksi tai pienemmäksi.</string>
+  <string name="morphe_reddit_builtin_autoplay_videos_title">Videoiden esikatselujen automaattinen toisto</string>
+  <string name="morphe_reddit_builtin_autoplay_videos_path">Asetukset &gt; Saavutettavuus &gt; Mediat ja animaatiot &gt; Videoiden esikatselujen automaattinen toisto</string>
+  <string name="morphe_reddit_builtin_autoplay_videos_does">Toistaa videot automaattisesti aina, vain Wi-Fi-yhteydellä tai ei koskaan.</string>
+  <string name="morphe_reddit_builtin_autoplay_gifs_title">Animoitujen kuvien automaattinen toisto</string>
+  <string name="morphe_reddit_builtin_autoplay_gifs_path">Asetukset &gt; Käytettävyys &gt; Mediat ja animaatiot &gt; Toista animoidut kuvat automaattisesti</string>
+  <string name="morphe_reddit_builtin_autoplay_gifs_does">Toistaa GIF-tiedostot automaattisesti.</string>
+  <string name="morphe_reddit_builtin_reduce_motion_title">Vähennä liikettä</string>
+  <string name="morphe_reddit_builtin_reduce_motion_path">Asetukset &gt; Käytettävyys &gt; Mediat ja animaatiot &gt; Vähennä liikettä</string>
+  <string name="morphe_reddit_builtin_reduce_motion_does">Poistaa ei-välttämättömät animaatiot ja näyttösiirtymät.</string>
+  <string name="morphe_reddit_builtin_language_title">Kieli ja käännökset</string>
+  <string name="morphe_reddit_builtin_language_path">Asetukset &gt; Kieliasetukset &gt; Kieli ja käännökset</string>
+  <string name="morphe_reddit_builtin_language_does">Asettaa sovelluksen kielen, kielet, joita luet, sekä käännökset.</string>
+  <string name="morphe_reddit_builtin_open_links_title">Avaa linkit</string>
+  <string name="morphe_reddit_builtin_open_links_path">Asetukset &gt; Lisäasetukset &gt; Avaa linkit</string>
+  <string name="morphe_reddit_builtin_open_links_does">Avaa verkkolinkit Redditin sisällä tai oletusselaimessasi.</string>
+  <string name="morphe_reddit_builtin_comment_sort_title">Kommenttien oletusjärjestys</string>
+  <string name="morphe_reddit_builtin_comment_sort_path">Asetukset &gt; Lisäasetukset &gt; Kommenttien oletusjärjestys</string>
+  <string name="morphe_reddit_builtin_comment_sort_does">Järjestää kommentit oletuksena parhaiden, suosituimpien, uusimpien, vanhimpien ja muiden mukaan.</string>
+  <string name="morphe_reddit_builtin_comment_jump_title">Kommenttihyppypainike</string>
+  <string name="morphe_reddit_builtin_comment_jump_path">Asetukset &gt; Lisäasetukset &gt; Kommenttihyppypainike</string>
+  <string name="morphe_reddit_builtin_comment_jump_does">Näyttää painikkeen, jolla hypätään seuraavaan ylimmän tason kommenttiin.</string>
+  <string name="morphe_reddit_builtin_keyword_highlights_title">Kommenttien avainsanojen korostukset</string>
+  <string name="morphe_reddit_builtin_keyword_highlights_path">Asetukset &gt; Lisäasetukset &gt; Kommenttien avainsanojen korostukset</string>
+  <string name="morphe_reddit_builtin_keyword_highlights_does">Korostaa kommenteissa avainsanoja, joita napauttamalla voit hakea.</string>
+  <string name="morphe_reddit_builtin_image_attribution_title">Tallennettujen kuvien tekijätiedot</string>
+  <string name="morphe_reddit_builtin_image_attribution_path">Asetukset &gt; Lisäasetukset &gt; Tallennettujen kuvien tekijätiedot</string>
+  <string name="morphe_reddit_builtin_image_attribution_does">Lisää Reddit-tekijätiedot tallentamiisi tai jakamiisi kuviin.</string>
   <string name="morphe_reddit_builtin_notifications_title">Ilmoitukset</string>
+  <string name="morphe_reddit_builtin_notifications_path">Asetukset &gt; Tilin asetukset &gt; Hallitse ilmoituksia</string>
+  <string name="morphe_reddit_builtin_notifications_does">Valitsee, mitkä viestit ja toiminnot lähettävät push-ilmoituksia tai saapuneet-ilmoituksia.</string>
+  <string name="morphe_reddit_builtin_chat_permissions_title">Chatin luvat</string>
+  <string name="morphe_reddit_builtin_chat_permissions_path">Asetukset &gt; Tilin asetukset &gt; Chatin luvat</string>
+  <string name="morphe_reddit_builtin_chat_permissions_does">Hallitsee sitä, kuka voi lähettää sinulle chat-viestejä ja chat-pyyntöjä.</string>
+  <string name="morphe_reddit_builtin_muted_communities_title">Mykistetyt yhteisöt</string>
+  <string name="morphe_reddit_builtin_muted_communities_path">Asetukset &gt; Tilin asetukset &gt; Hallinnoi mykistettyjä yhteisöjä</string>
+  <string name="morphe_reddit_builtin_muted_communities_does">Luettelee yhteisöt, jotka olet mykistänyt, jotta ne eivät näy syötteissäsi.</string>
+  <string name="morphe_reddit_builtin_blocked_accounts_title">Estetyt tilit</string>
+  <string name="morphe_reddit_builtin_blocked_accounts_path">Asetukset &gt; Tilin asetukset &gt; Hallinnoi estettyjä tilejä</string>
+  <string name="morphe_reddit_builtin_blocked_accounts_does">Luetteloi ja poista estot tileiltä, jotka olet estänyt.</string>
+  <string name="morphe_reddit_builtin_account_title">Tilin asetukset</string>
+  <string name="morphe_reddit_builtin_account_path">Asetukset &gt; Tilin asetukset</string>
+  <string name="morphe_reddit_builtin_account_does">Sähköposti, salasana, yhdistetyt tilit ja sijainti.</string>
 </resources>

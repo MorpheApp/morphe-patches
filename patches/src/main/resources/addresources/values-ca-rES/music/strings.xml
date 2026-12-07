@@ -562,17 +562,22 @@ Per assegurar que el scrobbling es sincronitzi durant la reproducció en segon p
 La base de dades està llicenciada sota la llicència ODC Open Database License (ODbL). Les entrades de Soul Over AI de xoundbyte estan llicenciades sota CC BY 4.0. No està afiliat ni recolzat per SoundProof o Soul Over AI."</string>
   <!-- layout.animatedartwork.animatedArtworkPatch -->
   <string name="morphe_music_animated_artwork_screen_title">Obra artística animada</string>
-  <string name="morphe_music_animated_artwork_screen_summary">Mostra l\'obra artística animada de Spotify i Apple Music al reproductor</string>
+  <string name="morphe_music_animated_artwork_screen_summary">Mostra l\'art animat de Spotify, Apple Music i Yandex Music al reproductor</string>
   <string name="morphe_music_spotify_canvas_title">Spotify Canvas</string>
-  <string name="morphe_music_spotify_canvas_summary">Mostra el Spotify Canvas de la cançó com a fons del reproductor, si la cançó en té un. Requereix un token de Spotify. El títol i l\'artista de cada cançó s\'envien a Spotify</string>
+  <string name="morphe_music_spotify_canvas_summary">Mostra el Spotify Canvas de la cançó com a fons del reproductor, si la cançó en té un. Requereix un token de Spotify</string>
   <string name="morphe_music_animated_artwork_spotify_token_title">Token de Spotify</string>
   <string name="morphe_music_animated_artwork_spotify_token_summary">La cookie sp_dc de Spotify. Les lletres de Spotify utilitzen el mateix token</string>
   <string name="morphe_music_animated_artwork_spotify_token_summary_rejected">Spotify ja no accepta aquest token. Toqueu per enganxar una nova cookie sp_dc</string>
+  <string name="morphe_music_yandex_music_video_shot_title">Plans de vídeo de Yandex Music</string>
+  <string name="morphe_music_yandex_music_video_shot_summary">Mostra el pla de vídeo de Yandex Music com a fons del reproductor, si la cançó en té un. No està disponible a tots els països</string>
+  <string name="morphe_music_artwork_background_brightness_title">Bril·lança del vídeo de fons</string>
   <string name="morphe_music_apple_music_artwork_title">Portada animada d\'Apple Music</string>
-  <string name="morphe_music_apple_music_artwork_summary">Mostra la portada animada de l\'àlbum d\'Apple Music al reproductor, si l\'àlbum en té una. El títol, l\'artista i l\'àlbum de cada cançó s\'envien a Apple Music</string>
+  <string name="morphe_music_apple_music_artwork_summary">Mostra l\'art animat de l\'àlbum d\'Apple Music al reproductor, si l\'àlbum en té un</string>
   <string name="morphe_music_animated_artwork_priority_title">Obra artística preferida</string>
   <string name="morphe_music_animated_artwork_priority_entry_spotify_canvas">Spotify Canvas</string>
   <string name="morphe_music_animated_artwork_priority_entry_apple_music">Apple Music</string>
+  <string name="morphe_music_animated_artwork_priority_entry_yandex_music">Yandex Music</string>
+  <string name="morphe_music_animated_artwork_about_summary">&lt;b&gt;Spotify Canvas&lt;/b&gt;&lt;br&gt;Mostra el vídeo Canvas en bucle com a fons del reproductor. Utilitza el teu token de Spotify, el mateix que per a les lletres de Spotify.&lt;br&gt;&lt;br&gt;&lt;b&gt;Artwork d\'Apple Music&lt;/b&gt;&lt;br&gt;Mostra l\'artwork animat de l\'àlbum sobre l\'artwork del reproductor.&lt;br&gt;&lt;br&gt;&lt;b&gt;Video shots de Yandex Music&lt;/b&gt;&lt;br&gt;Mostra el vídeo curt en bucle com a fons del reproductor. No cal compte, però Yandex Music no està disponible a tots els països.&lt;br&gt;&lt;br&gt;&lt;b&gt;Artwork preferit&lt;/b&gt;&lt;br&gt;Si n\'hi ha més d\'un activat, s\'utilitza l\'artwork preferit quan la cançó en tingui. L\'artwork animat no es mostra mentre el reproductor mostra un vídeo.&lt;br&gt;&lt;br&gt;&lt;b&gt;Avís legal&lt;/b&gt;&lt;br&gt;Spotify Canvas utilitza una API de Spotify no oficial amb el teu compte de Spotify. Utilitza\'l amb precaució.</string>
   <!-- layout.lyrics.lyricsPatch -->
   <string name="morphe_music_lyrics_device_unavailable">La lletra no està disponible per a aquest arxiu del dispositiu.</string>
   <string name="morphe_music_lyrics_enabled_title">Utilitzar lletres de tercers</string>
@@ -656,6 +661,9 @@ La primera columna és la paraula i la segona la seva lectura; les columnes addi
   <string name="morphe_music_lyrics_cache_offsets_cleared">Desplaçaments temporals netejats</string>
   <string name="morphe_music_lyrics_cache_confirm_all">Esborrar %1$s MB (%2$s elements) de totes les dades de lets emmagatzemades en aquest dispositiu?</string>
   <string name="morphe_music_token_dialog_get_token">Obté el token</string>
+  <string name="morphe_music_token_dialog_log_in">Inicia sessió</string>
+  <string name="morphe_music_cookie_login_continue">Continuar</string>
+  <string name="morphe_music_cookie_login_no_webview">Android System WebView no està disponible. Instal·la\'l o activa\'l per iniciar sessió</string>
   <string name="morphe_music_apple_music_token_title">Token d\'usuari de mitjans d\'Apple Music</string>
   <string name="morphe_music_apple_music_token_dialog_instruction">"Enganxa la cookie media-user-token de music.apple.com
 
@@ -667,17 +675,31 @@ Passos:
   <string name="morphe_music_apple_music_token_toast_cleared">Apple Music: media-user-token esborrat</string>
   <string name="morphe_music_apple_music_token_toast_invalid">Apple Music: media-user-token no vàlid; si us plau, comprova-ho i torna-ho a intentar</string>
   <string name="morphe_music_spotify_token_title">Spotify SpDc</string>
-  <string name="morphe_music_spotify_token_dialog_instruction">"Enganxa la cookie sp_dc de Spotify.
+  <string name="morphe_music_spotify_token_dialog_instruction">"Toca Iniciar sessió per entrar a Spotify, o enganxa la cookie sp_dc de Spotify.
 
-Passos:
+Passos per enganxar la cookie:
 1. Inicia sessió a open.spotify.com
-2. Obre DevTools → Application → Cookies → open.spotify.com
+2. Obre DevTools $\rightarrow$ Application $\rightarrow$ Cookies $\rightarrow$ open.spotify.com
 3. Copia el valor de \"sp_dc\""</string>
+  <string name="morphe_music_spotify_login_title">Inicia sessió a Spotify</string>
+  <string name="morphe_music_spotify_login_confirm">"La pàgina d'inici de sessió de Spotify s'obre en aquesta aplicació, i la cookie sp_dc s'enregistra un cop hagis iniciat la sessió.
+
+L'ús d'un compte de Spotify d'aquesta manera no està recolzat per els termes d'ús de Spotify, i Spotify podria bloquejar o desactivar el compte.
+
+Inicia sessió amb un correu electrònic i contrasenya o un codi d'accés. L'inici de sessió amb Google, Facebook o Apple potser no funcioni aquí."</string>
   <string name="morphe_music_spotify_token_toast_saved">Spotify: sp_dc desat</string>
   <string name="morphe_music_spotify_token_toast_cleared">Spotify: sp_dc eliminat</string>
   <string name="morphe_music_spotify_token_toast_rejected">Spotify: sp_dc ja no funciona. Engaltieu-ne un de nou a la configuració</string>
   <string name="morphe_music_spotify_token_toast_invalid">Spotify: sp_dc no vàlid; si us plau, comprova-ho i torna-ho a intentar</string>
   <string name="morphe_music_apple_token_optional_hint">El token d\'Apple Music és opcional. Sense ell, s\'utilitzarà Lyrically com a alternativa</string>
+  <string name="morphe_music_spicylyrics_key_title">Clau de client de Spicy Lyrics</string>
+  <string name="morphe_music_spicylyrics_key_dialog_instruction">"Afegeix Morphe des del catàleg d'aplicacions de Spicy Lyrics i, després, enganxa la clau de client que rebis.
+
+Utilitza la clau publicable (sl_pk_...). No introdueix mai una clau secreta (sl_sk_...) - les claus secretes han de quedar en un servidor."</string>
+  <string name="morphe_music_spicylyrics_key_toast_saved">Spicy Lyrics: clau de client des guardedada</string>
+  <string name="morphe_music_spicylyrics_key_toast_cleared">Spicy Lyrics: clau de client eliminada</string>
+  <string name="morphe_music_spicylyrics_key_toast_invalid">Spicy Lyrics: clau de client invàlida - utilitzeu una clau publicable que comencin per sl_pk_</string>
+  <string name="morphe_music_spicylyrics_key_optional_hint">La clau és opcional. Sense ella, s\'utilitza RMM Revival com a alternativa</string>
   <string name="morphe_music_deezer_arl_title">Deezer ARL</string>
   <string name="morphe_music_deezer_arl_dialog_instruction">"Enganxa la cookie arl de Deezer.
 
@@ -730,7 +752,7 @@ Cookies requerides: SID, HSID, SSID, SAPISID, __Secure-3PAPISID, __Secure-1PAPIS
   <string name="morphe_music_lyrics_fullscreen_exit">Sortir de la pantalla completa</string>
   <string name="morphe_music_lyrics_allow_transliteration_title">Habilita la transliteració</string>
   <string name="morphe_music_lyrics_allow_transliteration_summary">Permet lectures no llatines de la font de les lletres; quan està desactivat, manté només les lletres llatines, les lletres amb accent i els dígits de tons</string>
-  <string name="morphe_music_lyrics_local_romanization_summary">Llegeix cada paraula d\'una lletra sincronitzada (sincronització de paraules activada); el coreà no requereix descàrrega; catorze sistemes d\'escriptura comparteixen una descàrrega de CLDR; els caràcters Han són llegits per Rime Wordlist quan la seva taula de paraules cobreix l\'idioma</string>
+  <string name="morphe_music_lyrics_local_romanization_summary">Llegeix cada paraula d\'una lletra temporitzada (sincronització de paraules activada); el coreà no necessita descàrrega; vint-i-tres scripts comparteixen una descàrrega de CLDR; els caràcters Han són llegits per Rime Wordlist quan la seva taula de paraules cobreix l\'idioma</string>
   <string name="morphe_music_lyrics_local_romanization_download_started">Descarregant diccionaris de lectura…</string>
   <string name="morphe_music_lyrics_local_romanization_dict_ready">Lectures llestes (%s entrades)</string>
   <string name="morphe_music_lyrics_local_romanization_dict_failed">Error de descàrrega: desactiva i torna a activar aquesta opció per tornar-ho a intentar</string>
@@ -741,6 +763,9 @@ Cookies requerides: SID, HSID, SSID, SAPISID, __Secure-3PAPISID, __Secure-1PAPIS
   <string name="morphe_music_lyrics_japanese_dict_engine_title">Ordre de prioritat &amp; de reserva</string>
   <string name="morphe_music_lyrics_japanese_engine_kuromoji_first">Prioritat de Kuromoji (reserva de SudachiDict)</string>
   <string name="morphe_music_lyrics_japanese_engine_sudachi_first">Prioritat de SudachiDict (reserva de Kuromoji)</string>
+  <string name="morphe_music_lyrics_cldr_style_title">Estil de lectura CLDR</string>
+  <string name="morphe_music_lyrics_cldr_style_bgn_first">Prioritat BGN/PCGN (lectura senzilla, sense marques acadèmiques)</string>
+  <string name="morphe_music_lyrics_cldr_style_standard_first">Prioritat estàndard CLDR (transliteració acadèmica)</string>
   <string name="morphe_music_lyrics_custom_font_title">Tipografia de les lets personalitzada</string>
   <string name="morphe_music_lyrics_custom_font_summary_default">Tipografia predeterminada del sistema (toca per pujar un fitxer de tipografia .ttf o .otf)</string>
   <string name="morphe_music_lyrics_custom_font_summary_active">Tipografia activa: %s</string>
@@ -825,9 +850,10 @@ Cookies requerides: SID, HSID, SSID, SAPISID, __Secure-3PAPISID, __Secure-1PAPIS
   <string name="morphe_music_lyrics_local_romanization_dict_unidict">Caràcters xinesos i cantonesos (UniDict, ~8 MB)</string>
   <string name="morphe_music_lyrics_local_romanization_dict_chinese">Paraules xineses (pinyin-pro, ~17 MB)</string>
   <string name="morphe_music_lyrics_local_romanization_dict_jieba">Segmentació de paraules xineses (jieba, ~5 MB)</string>
-  <string name="morphe_music_lyrics_local_romanization_dict_cldr">Transliteració de grec, ciríl·lic eslav (inclòs rus, ucraïnès, búlgar, serbi, belarús, macedoni), georgià, armeni, hebreu, àrab, amhàric i siriac (CLDR, ~0,5 MB)</string>
+  <string name="morphe_music_lyrics_local_romanization_dict_cldr">Transliteració de grec, ciríllic eslavic (inclòs rus, ucraïnès, búlgar, serbi, bielorus, macedoni), georgià, armeni, hebreu, àrab, amhàric, siriac i nou escrits índics (devanagari, bengali, gujarati, gurmukhi, kannada, malayalam, oriya, tamil, telugu); estil de lectura BGN/PCGN opcional (CLDR, ~0,5 MB)</string>
   <string name="morphe_music_lyrics_local_romanization_dict_stopwords_iso">Stopwords ISO: paraules funcions per a 58 idiomes, utilitzades pel núvol de paraules (~0,2 MB)</string>
   <string name="morphe_music_lyrics_local_romanization_dict_proper_nouns">Noms propis: noms de persona, lloc i organització en més de 400 idiomes, utilitzats pel núvol de paraules (~68 MB)</string>
+  <string name="morphe_music_lyrics_local_romanization_dict_thai">Paraules tailandeses per a la segmentació local + RTGS (PyThaiNLP words_th, ~1 MB)</string>
   <string name="morphe_music_lyrics_local_romanization_dict_building">Llegint %1$s: %2$s%%</string>
   <string name="morphe_music_lyrics_show_refresh_button_title">Mostrar botó d\'actualització</string>
   <string name="morphe_music_lyrics_show_refresh_button_summary">Toca per canviar al següent candidat de lletres; manté premut per buscar lletres pel títol de la cançó i l\'artista</string>
@@ -917,8 +943,8 @@ S'aplica a ambdós límits. A 1,75, quatre caràcters de ple ampleur compten com
   <string name="morphe_music_lyrics_text_filter_summary">Expressió regular aplicada només al text original de les lletres (no a les traduccions ni a les romanitzacions). Deixa\'ho buit per desactivar-ho</string>
   <string name="morphe_music_lyrics_credit_line_regex_title">Marcadors de línies d\'informació</string>
   <string name="morphe_music_lyrics_credit_line_regex_summary">Si les lletres es filtren incorrectament cap a sota, ajusta o neteja això. Marcadors separats per comes: les línies que contenen un marcador seguit de dos punts es mostren com a informació de crèdits a la part inferior. Deixa\'ho buit per desactivar-ho</string>
-  <string name="morphe_music_lyrics_force_capitalize_title">Posa la primera lletra en majúscula</string>
-  <string name="morphe_music_lyrics_force_capitalize_summary">Posa en majúscula la primera lletra de cada línia de la lletra</string>
+  <string name="morphe_music_lyrics_force_capitalize_title">Normalització del text</string>
+  <string name="morphe_music_lyrics_force_capitalize_summary">Normalitza les majúscules de les lletres: la primera lletra de cada línia, el pronom \"I\" i les abreviacions comunes llatines, ciríliques i gregues, mentre manté i.e./e.g./т.д./π.χ. en minúscules i deixa intactes les paraules amb majúscules i minúscules mixtes intencionals</string>
   <string name="morphe_music_lyrics_strip_trailing_punctuation_title">Elimina la puntuació final</string>
   <string name="morphe_music_lyrics_strip_trailing_punctuation_summary">Elimina els punts finals, les comes, els dos punts i els punts i coma al final de les línies de la lletra. Es mantenen els signes d\'interrogació, els signes d\'exclamació, les el·lipsis, les cometes i els parèntesis</string>
   <string name="morphe_music_lyrics_han_form_title">Conversió de forma xinesa</string>
@@ -948,6 +974,7 @@ Toca dues vegades a sota per gravar un segment de SponsorBlock"</string>
   <string name="morphe_music_lyrics_romanization_target_language">"Idioma de destí de la romanització o transliteració:
 %s"</string>
   <string name="morphe_music_lyrics_translate_failed">No s\'han pogut traduir les lletres</string>
+  <string name="morphe_music_lyrics_translate_failed_reason">No s\'han pogut traduir les lletres: %s</string>
   <string name="morphe_music_lyrics_romanize_hide">Romanitzat</string>
   <string name="morphe_romanize_language_DEFAULT">Automàtic</string>
   <string name="morphe_music_lyrics_romanizing">Romanitzant…</string>
@@ -984,6 +1011,7 @@ Les lletres provenen de serveis de tercers que no estan afiliats, patrocinats ni
   <string name="morphe_music_lyrics_source_advice_summary">Activa només els proveïdors que utilitzes, o mantén els per defecte: les sol·licituds constants poden saturar les lletres de petits llocs comunitaris</string>
   <string name="morphe_music_lyrics_hide_info_title">Ocultar línia de crèdits</string>
   <string name="morphe_music_lyrics_hide_info_summary">Oculta la línia de crèdits que apareix sota la lletra</string>
+  <string name="morphe_music_lyrics_save_not_allowed">Spicy Lyrics no permet exportar les lletres a fitxers</string>
   <string name="morphe_music_lyrics_swap_trans_roma_title">Intercanvia la traducció i la romanització</string>
   <string name="morphe_music_lyrics_swap_trans_roma_summary">Moveix la traducció per sobre de les lletres; la lectura i la romanització es mantenen per sota</string>
   <string name="morphe_music_lyrics_alignment_mode_title">Alineació de la lletra</string>
@@ -1006,6 +1034,7 @@ Les lletres provenen de serveis de tercers que no estan afiliats, patrocinats ni
   <string name="morphe_music_lyrics_ai_prompt_dialog_hint">Marcadors de posició: {task}, {language}, {title}, {artist}, {count}, {lines}. Els desconeguts es deixen tal com s\'han escrit</string>
   <string name="morphe_music_lyrics_ai_prompt_toast_endpoint_invalid">S\'han desat els ajustos, però el punt final de la IA encara no s\'està utilitzant</string>
   <string name="morphe_music_lyrics_ai_config_toast_saved">Ajustos desats</string>
+  <string name="morphe_music_lyrics_ai_config_toast_slot_saved">Desat al slot %1$s</string>
   <string name="morphe_music_lyrics_ai_config_toast_reset">Configuració restablerta als valors predeterminats</string>
   <string name="morphe_music_lyrics_ai_config_status_invalid_url">L\'URL base ha de començar per http:// o https://</string>
   <string name="morphe_music_lyrics_ai_config_status_invalid">Configuració incompleta o rebutjada pel proveïdor</string>
@@ -1028,8 +1057,11 @@ Les lletres provenen de serveis de tercers que no estan afiliats, patrocinats ni
   <string name="morphe_music_lyrics_ai_config_extra_headers_label">Capçaleres de sol·licitud addicionals (JSON opcional)</string>
   <string name="morphe_music_lyrics_ai_config_extra_headers_hint">Posa cometes als noms i valors, per exemple {\"api-key\": \"abc\"}. Es rebutja qualsevol valor sense cometes que contingui / : o un número. Un valor buit elimina una capçalera.</string>
   <string name="morphe_music_lyrics_ai_config_extra_body_hint">Posa cometes als noms i valors, per exemple {\"temperature\": 0.3}. Es rebutja qualsevol valor sense cometes que contingui / o :. El model i els missatges no es poden configurar aquí.</string>
+  <string name="morphe_music_lyrics_ai_config_protocol_label">Protocol</string>
+  <string name="morphe_music_lyrics_ai_config_protocol_title">Trieu el protocol</string>
   <string name="morphe_music_lyrics_ai_config_reasoning_effort">Esforç de raonament</string>
   <string name="morphe_music_lyrics_ai_config_reasoning_effort_default">Per defecte</string>
+  <string name="morphe_music_lyrics_ai_config_reasoning_effort_xhigh">Extra alt</string>
   <string name="morphe_music_lyrics_ai_config_deepl_key_label">Clau d\'autenticació (Gratuïta o Pro)</string>
   <string name="morphe_music_lyrics_ai_section_failed">La IA no ha pogut detectar seccions per a aquesta cançó</string>
   <string name="morphe_music_lyrics_ai_section_detecting">Detectant</string>
@@ -1134,9 +1166,8 @@ Perquè continuï funcionant durant la reproducció en segon pla, configura l'ú
   <string name="morphe_music_smart_loudness_auto_limit_summary">Limita el reforç a +2 dB. Un reforç més alt sense aquesta opció ha de ser confirmat</string>
   <string name="morphe_music_smart_loudness_confirm_gain">Augmentar les pistes silencioses fins a +%s dB? Les parts fortes es comprimen i el Crossfade limita les pistes que es solapen, però l\'àudio encara pot saturar i distorsionar.</string>
   <string name="morphe_music_smart_loudness_song_boost">Augment del volum de la cançó</string>
-  <string name="morphe_music_smart_loudness_song_boost_summary">Puja el volum de totes les cançons, fins al doble de l\'amplitud (+6 dB). Les parts fortes es comprimen</string>
-  <string name="morphe_music_smart_loudness_song_boost_confirm">Augmentar totes les cançons un %s%%? Les parts fortes es comprimen, però l\'àudio encara pot distorsionar. Un volum elevat pot danyar l\'audició, els altaveus i els auriculars.</string>
-  <string name="morphe_music_smart_loudness_confirm_gain">Augmentar les pistes silencioses fins a +%1$s dB? Les parts fortes es comprimen i el Crossfade limita les pistes que es solapen, però l\'àudio encara pot saturar i distorsionar.</string>
+  <string name="morphe_music_smart_loudness_song_boost_summary">Sol·licita fins al doble de l\'amplitud del senyal (+6 dB). Una amplificació més alta pot causar talls, especialment en pistes sorolls.</string>
+  <string name="morphe_music_smart_loudness_song_boost_confirm">Augmentar totes les cançons un %s%%? Una amplificació més alta pot causar talls i distorsió. Un volum elevat pot danyar l\'audició, els altaveus i els auriculars.</string>
   <!-- interaction.downloads.smartDownloadsPatch -->
   <string name="morphe_music_smart_downloads_screen_title">Descàrregues intel·ligents</string>
   <string name="morphe_music_smart_downloads_screen_summary">Descarrega automàticament les cançons que reproduis sovint</string>

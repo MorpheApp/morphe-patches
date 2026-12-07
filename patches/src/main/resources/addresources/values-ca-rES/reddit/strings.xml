@@ -139,6 +139,7 @@ Second \"item\" text"</string>
   <string name="morphe_keep_feed_position_summary">Manté el feed a la mateixa posició després de tancar una publicació, imatge o vídeo, en lloc de moure la publicació oberta a la part superior</string>
   <!-- layout.flair.flairFiltersPatch -->
   <string name="morphe_flair_filters_title">Filtres de flair</string>
+  <string name="morphe_flair_filters_ai_hint">Bloqueja o silencia publicacions amb etiquetes de temes específics en un subreddit</string>
   <string name="morphe_flair_filters_summary">Oculta les publicacions del feed amb un flair d\'una comunitat. La coincidència ignora les majúscules i minúscules</string>
   <string name="morphe_flair_filters_hint">comunitat::etiqueta</string>
   <string name="morphe_flair_filters_empty">No hi ha filtres de flair</string>
@@ -267,6 +268,7 @@ Second \"item\" text"</string>
   <string name="morphe_swipe_up_for_comments_summary">Si desllisces cap amunt al visor de mitjans, s\'obriran els comentaris en lloc de la publicació següent. Desllisa lateralment per anar a la publicació següent</string>
   <!-- layout.modern.disableModernHomePatch -->
   <string name="morphe_disable_modern_home_title">Desactiva la UI moderna de l\'inici</string>
+  <string name="morphe_disable_modern_home_ai_hint">Restaura el disseny clàssic del feed d\'Inici sense les pestanyes Per a tu i Seguint</string>
   <!-- layout.modern.hideHomeTabsPatch -->
   <string name="morphe_hide_following_tab_title">Ocultar la pestanya Seguint</string>
   <string name="morphe_hide_following_tab_summary">Oculta la pestanya Seguint del feed d\'inici</string>
@@ -495,6 +497,7 @@ Això no es pot desactivar des de l'aplicació. Només es pot desfer esborrant l
   <string name="morphe_theme_accent_color_title">Color d\'accent personalitzat</string>
   <string name="morphe_theme_accent_color_summary">Color dels enllaços, ressalts, el taronja de vots positius i els botons omplits</string>
   <string name="morphe_theme_dark_title">Tema fosc: fons principal</string>
+  <string name="morphe_theme_dark_ai_hint">Canvia el color de la pàgina en mode fosc, incloent el negre pur AMOLED o Catppuccin</string>
   <string name="morphe_theme_dark_summary">Darrere dels feeds, publicacions i comentaris</string>
   <string name="morphe_theme_dark_color_title">Fons fosc personalitzat</string>
   <string name="morphe_theme_dark_color_summary">Color de fons del tema fosc</string>
@@ -520,6 +523,7 @@ Això no es pot desactivar des de l'aplicació. Només es pot desfer esborrant l
   <string name="morphe_video_pip_summary_on">Si surts de l\'aplicació mentre es reprodueix un vídeo a pantalla completa, s\'obrirà en una finestra petita</string>
   <string name="morphe_video_pip_summary_off">Els vídeos a pantalla completa es paused quan surts de l\'aplicació</string>
   <string name="morphe_video_background_playback_title">Reproducció en segon pla</string>
+  <string name="morphe_video_background_playback_ai_hint">Mantingues l\'àudio del vídeo reproduint amb la pantalla apagada o després de canviar d\'aplicació</string>
   <string name="morphe_video_background_playback_summary_on">Quan no s\'obriu cap finestra petita, un vídeo a pantalla completa que s\'estigui reproduint manté l\'àudio després de sortir de l\'aplicació. Pots posar-lo en pausa des de la notificació</string>
   <string name="morphe_video_background_playback_summary_off">Els vídeos a pantalla completa s\'aturen quan surts de l\'aplicació</string>
   <string name="morphe_video_pip_skip_nsfw_title">Omitir vídeos NSFW</string>
@@ -662,4 +666,77 @@ Per utilitzar una versió més antiga, heu de &lt;b&gt;desinstal·lar&lt;/b&gt; 
   <!-- Shared Reddit strings -->
   <string name="morphe_filters_saved">Actualitza el feed per aplicar els canvis</string>
   <!-- misc.assistant.settingsAssistantPatch -->
+  <string name="morphe_settings_assistant_hint">p. ex. fes que la barra inferior sigui transparent, atura la reproducció automàtica de vídeos</string>
+  <string name="morphe_settings_assistant_offtopic_note">Només trobo ajustos per personalitzar i modificar l\'aplicació %1$s. Prova alguna cosa com \"oculta les publicacions promocionades\" o \"fes que la barra sigui transparent\".</string>
+  <string name="morphe_navigation_bar_tabs_ai_hint">Obre un editor: arrossega els botons per reordenar-los, toca Eliminar per ocultar-ne un, usa Afegir per recuperar Cerca, Xat, Crear o Entrada, o afegeix un accés directe a una comunitat. Reinicia Reddit després d\'enregistrar els canvis.</string>
+  <string name="morphe_finer_text_size_ai_hint">Obre el lliscator de mida de text de Reddit amb passos més precisos des del 85% al 200%.</string>
+  <string name="morphe_reddit_builtin_dark_mode_title">Mode fosc</string>
+  <string name="morphe_reddit_builtin_dark_mode_path">Configuració &gt; Mode fosc &gt; Mode fosc</string>
+  <string name="morphe_reddit_builtin_dark_mode_does">Canvia Reddit entre el mode clar i el fosc.</string>
+  <string name="morphe_reddit_builtin_auto_dark_mode_title">Mode fosc automàtic</string>
+  <string name="morphe_reddit_builtin_auto_dark_mode_path">Configuració &gt; Mode fosc &gt; Mode fosc automàtic</string>
+  <string name="morphe_reddit_builtin_auto_dark_mode_does">Segueix el mode fosc del vostre telèfon o canvia a la sortida i posta de sol.</string>
+  <string name="morphe_reddit_builtin_themes_title">Tema clar i tema fosc</string>
+  <string name="morphe_reddit_builtin_themes_path">Ajustos &gt; Mode fosca &gt; Tema clar / Tema fosc</string>
+  <string name="morphe_reddit_builtin_themes_does">Tria el tema de color de Reddit, com ara Nit o Mitjanit (AMOLED).</string>
+  <string name="morphe_reddit_builtin_default_view_title">Vista per defecte</string>
+  <string name="morphe_reddit_builtin_default_view_path">Ajustos &gt; Opcions de vista &gt; Vista per defecte</string>
+  <string name="morphe_reddit_builtin_default_view_does">Mostra els feeds com a targetes grans o files compactes.</string>
+  <string name="morphe_reddit_builtin_thumbnails_title">Miniatures</string>
+  <string name="morphe_reddit_builtin_thumbnails_path">Ajustos &gt; Opcions de vista &gt; Miniatures</string>
+  <string name="morphe_reddit_builtin_thumbnails_does">Sempre mostra, mai mostra o segueix la comunitat per a les miniatures de les publicacions.</string>
+  <string name="morphe_reddit_builtin_show_mature_title">Mostra contingut per adults</string>
+  <string name="morphe_reddit_builtin_show_mature_path">Configuració &gt; Opcions de visualització &gt; Mostra contingut per adults</string>
+  <string name="morphe_reddit_builtin_show_mature_does">Mostra o oculta publicacions per adults (NSFW). Heu de confirmar que sou major de 18 anys.</string>
+  <string name="morphe_reddit_builtin_blur_mature_title">Desenfoca els mitjans per adults</string>
+  <string name="morphe_reddit_builtin_blur_mature_path">Configuració &gt; Opcions de visualització &gt; Desenfoca els mitjans per adults fins que no toquis per veure\'ls</string>
+  <string name="morphe_reddit_builtin_blur_mature_does">Desenfoca imatges i vídeos per adults fins que no els toquis.</string>
+  <string name="morphe_reddit_builtin_low_data_title">Mode de dades baixes</string>
+  <string name="morphe_reddit_builtin_low_data_path">Configuració &gt; Ús de dades &gt; Mode de dades baixes</string>
+  <string name="morphe_reddit_builtin_low_data_does">Utilitza menys dades per a vídeos, imatges i animacions.</string>
+  <string name="morphe_reddit_builtin_text_size_title">Augmentar la mida del text</string>
+  <string name="morphe_reddit_builtin_text_size_path">Configuració &gt; Accessibilitat &gt; Augmentar la mida del text</string>
+  <string name="morphe_reddit_builtin_text_size_does">Fa que el text de Reddit sigui més gran o més petit.</string>
+  <string name="morphe_reddit_builtin_autoplay_videos_title">Reproducció automàtica de previsualitzacions de vídeo</string>
+  <string name="morphe_reddit_builtin_autoplay_videos_path">Configuració &gt; Accessibilitat &gt; Mitjans i animacions &gt; Reproducció automàtica de previsualitzacions de vídeo</string>
+  <string name="morphe_reddit_builtin_autoplay_videos_does">Reprodueix els vídeos automàticament sempre, només amb Wi-Fi o mai.</string>
+  <string name="morphe_reddit_builtin_autoplay_gifs_title">Reproducció automàtica d\'imatges animades</string>
+  <string name="morphe_reddit_builtin_autoplay_gifs_path">Configuració &gt; Accessibilitat &gt; Mitjans i animacions &gt; Reproducció automàtica d\'imatges animades</string>
+  <string name="morphe_reddit_builtin_autoplay_gifs_does">Reprodueix els GIF automàticament.</string>
+  <string name="morphe_reddit_builtin_reduce_motion_title">Reduir el moviment</string>
+  <string name="morphe_reddit_builtin_reduce_motion_path">Ajustos &gt; Accessibilitat &gt; Mitjans i animacions &gt; Reduir el moviment</string>
+  <string name="morphe_reddit_builtin_reduce_motion_does">Elimina les animacions no essencials i les transicions de pantalla.</string>
+  <string name="morphe_reddit_builtin_language_title">Idioma i traduccions</string>
+  <string name="morphe_reddit_builtin_language_path">Ajustos &gt; Ajustos d\'idioma &gt; Idioma i traduccions</string>
+  <string name="morphe_reddit_builtin_language_does">Estableix l\'idioma de l\'aplicació, els idiomes que llegiu i les traduccions.</string>
+  <string name="morphe_reddit_builtin_open_links_title">Obrir enllaços</string>
+  <string name="morphe_reddit_builtin_open_links_path">Ajustos &gt; Avançat &gt; Obrir enllaços</string>
+  <string name="morphe_reddit_builtin_open_links_does">Obre els enllaços web dins de Reddit o al vostre navegador per defecte.</string>
+  <string name="morphe_reddit_builtin_comment_sort_title">Ordenació de comentaris per defecte</string>
+  <string name="morphe_reddit_builtin_comment_sort_path">Configuració &gt; Avançat &gt; Ordenació de comentaris per defecte</string>
+  <string name="morphe_reddit_builtin_comment_sort_does">Ordena els comentaris per Millor, Top, Nous, Antics i més per defecte.</string>
+  <string name="morphe_reddit_builtin_comment_jump_title">Botó de salt de comentari</string>
+  <string name="morphe_reddit_builtin_comment_jump_path">Configuració &gt; Avançat &gt; Botó de salt de comentari</string>
+  <string name="morphe_reddit_builtin_comment_jump_does">Mostra el botó que salta al següent comentari de primer nivell.</string>
+  <string name="morphe_reddit_builtin_keyword_highlights_title">Resaltat de paraules clau en els comentaris</string>
+  <string name="morphe_reddit_builtin_keyword_highlights_path">Configuració &gt; Avançat &gt; Resaltat de paraules clau en els comentaris</string>
+  <string name="morphe_reddit_builtin_keyword_highlights_does">Ressalta les paraules clau als comentaris que pots tocar per buscar.</string>
+  <string name="morphe_reddit_builtin_image_attribution_title">Atribució d\'imatges desades</string>
+  <string name="morphe_reddit_builtin_image_attribution_path">Configuració &gt; Avançat &gt; Atribució d\'imatges desades</string>
+  <string name="morphe_reddit_builtin_image_attribution_does">Afegeix l\'atribució de Reddit a les imatges que deses o comparteixes.</string>
+  <string name="morphe_reddit_builtin_notifications_title">Notificacions</string>
+  <string name="morphe_reddit_builtin_notifications_path">Configuració &gt; Configuració del compte &gt; Gestionar notificacions</string>
+  <string name="morphe_reddit_builtin_notifications_does">Permet triar quins missatges i activitats t\'enviïn notificacions push o a l\'estat de missatges.</string>
+  <string name="morphe_reddit_builtin_chat_permissions_title">Permisos del xat</string>
+  <string name="morphe_reddit_builtin_chat_permissions_path">Configuració &gt; Configuració del compte &gt; Permisos del xat</string>
+  <string name="morphe_reddit_builtin_chat_permissions_does">Controla qui pot enviar-te xats i sol·licituds de xat.</string>
+  <string name="morphe_reddit_builtin_muted_communities_title">Comunitats silenciades</string>
+  <string name="morphe_reddit_builtin_muted_communities_path">Configuració &gt; Configuració del compte &gt; Gestionar comunitats silenciades</string>
+  <string name="morphe_reddit_builtin_muted_communities_does">Llista les comunitats que has silenciat perquè no apareguin als teus feeds.</string>
+  <string name="morphe_reddit_builtin_blocked_accounts_title">Comptes bloquejats</string>
+  <string name="morphe_reddit_builtin_blocked_accounts_path">Configuració &gt; Configuració del compte &gt; Gestionar comptes bloquejats</string>
+  <string name="morphe_reddit_builtin_blocked_accounts_does">Llista i desbloqueja els comptes que has bloquejat.</string>
+  <string name="morphe_reddit_builtin_account_title">Configuració del compte</string>
+  <string name="morphe_reddit_builtin_account_path">Configuració &gt; Configuració del compte</string>
+  <string name="morphe_reddit_builtin_account_does">Correu electrònic, contrasenya, comptes connectats i ubicació.</string>
 </resources>

@@ -139,6 +139,7 @@ Second \"item\" text"</string>
   <string name="morphe_keep_feed_position_summary">Зберігає стрічку в тій самій позиції після закриття допису, зображення чи відео, замість переміщення відкритого допису вгору</string>
   <!-- layout.flair.flairFiltersPatch -->
   <string name="morphe_flair_filters_title">Фільтри флейрів</string>
+  <string name="morphe_flair_filters_ai_hint">Блокуйте або приглушуйте дописи з певними тегами теми в сабреддиті</string>
   <string name="morphe_flair_filters_summary">Приховує дописи стрічки з флейром спільноти. Регістр не враховується</string>
   <string name="morphe_flair_filters_hint">спільнота::флейр</string>
   <string name="morphe_flair_filters_empty">Немає фільтрів флейрів</string>
@@ -174,7 +175,7 @@ Second \"item\" text"</string>
   <string name="morphe_glass_navigation_bar_color_entry_light">Світле</string>
   <string name="morphe_glass_navigation_bar_color_entry_dark">Темне</string>
   <string name="morphe_glass_navigation_bar_grain_title">Зернистість</string>
-  <string name="morphe_glass_navigation_bar_grain_summary">Дрібна зернистість поверх скла, як у матового акрилу. Також приховує кольоровий бандинг при сильному розмитті</string>
+  <string name="morphe_glass_navigation_bar_grain_summary">Дрібна зернистість поверх скла, як у матового акрилу. Також приховує кольоровий бандинг за сильного розмиття</string>
   <string name="morphe_glass_navigation_bar_height_title">Висота</string>
   <string name="morphe_glass_navigation_bar_height_summary">Висота панелі на телефонах</string>
   <string name="morphe_glass_navigation_bar_label_beside_icon_title">Підпис поруч зі значком</string>
@@ -195,7 +196,7 @@ Second \"item\" text"</string>
   <string name="morphe_glass_navigation_bar_preset_entry_one_ui">One UI</string>
   <string name="morphe_glass_navigation_bar_preset_entry_color_os">ColorOS</string>
   <string name="morphe_glass_navigation_bar_readability_title">Читабельність</string>
-  <string name="morphe_glass_navigation_bar_readability_summary">Посвітлює сторінку за світлим матовим склом і затемнює за темним склом, щоб іконки та підписи залишалися чіткими</string>
+  <string name="morphe_glass_navigation_bar_readability_summary">Посвітлює сторінку за світлим матовим склом і затемнює за темним склом, щоб значки та підписи залишалися чіткими</string>
   <string name="morphe_glass_navigation_bar_refraction_title">Рефракція</string>
   <string name="morphe_glass_navigation_bar_refraction_summary">Матове скло викривляє сторінку за своїми краями, як лінза</string>
   <string name="morphe_glass_navigation_bar_round_ends_title">Закруглені краї</string>
@@ -267,6 +268,7 @@ Second \"item\" text"</string>
   <string name="morphe_swipe_up_for_comments_summary">Жест угору в переглядачі медіа відкриває коментарі замість наступного допису. Жест убік переходить до наступного допису</string>
   <!-- layout.modern.disableModernHomePatch -->
   <string name="morphe_disable_modern_home_title">Вимкнути сучасний домашній екран</string>
+  <string name="morphe_disable_modern_home_ai_hint">Відновіть класичний макет стрічки \"Головна\" без вкладок \"Для вас\" та \"Підписки\"</string>
   <!-- layout.modern.hideHomeTabsPatch -->
   <string name="morphe_hide_following_tab_title">Приховати вкладку \"Підписки\"</string>
   <string name="morphe_hide_following_tab_summary">Приховує вкладку \"Підписки\" на головній стрічці</string>
@@ -495,6 +497,7 @@ Second \"item\" text"</string>
   <string name="morphe_theme_accent_color_title">Власний акцентний колір</string>
   <string name="morphe_theme_accent_color_summary">Колір посилань, виділення, помаранчевого кольору голосу \"за\" та заповнених кнопок</string>
   <string name="morphe_theme_dark_title">Темна тема: основний фон</string>
+  <string name="morphe_theme_dark_ai_hint">Змініть колір сторінки в темному режимі, зокрема суцільно чорний AMOLED або Catppuccin</string>
   <string name="morphe_theme_dark_summary">Фон стрічок, дописів та коментарів</string>
   <string name="morphe_theme_dark_color_title">Власний фон темної теми</string>
   <string name="morphe_theme_dark_color_summary">Колір фону темної теми</string>
@@ -520,6 +523,7 @@ Second \"item\" text"</string>
   <string name="morphe_video_pip_summary_on">Вихід із застосунку під час відтворення відео на весь екран відкриває його в маленькому вікні</string>
   <string name="morphe_video_pip_summary_off">Відео на весь екран ставиться на паузу, коли ви виходите із застосунку</string>
   <string name="morphe_video_background_playback_title">Фонове відтворення</string>
+  <string name="morphe_video_background_playback_ai_hint">Залишайте звук відео під час вимкненого екрана або після перемикання між застосунками</string>
   <string name="morphe_video_background_playback_summary_on">Якщо маленьке вікно не відкривається, відео на весь екран продовжує відтворювати звук після виходу із застосунку. Поставте його на паузу через сповіщення</string>
   <string name="morphe_video_background_playback_summary_off">Відео на весь екран зупиняються, коли ви виходите із застосунку</string>
   <string name="morphe_video_pip_skip_nsfw_title">Пропускати NSFW-відео</string>
@@ -662,6 +666,77 @@ Second \"item\" text"</string>
   <!-- Shared Reddit strings -->
   <string name="morphe_filters_saved">Оновіть стрічку, щоб застосувати зміни</string>
   <!-- misc.assistant.settingsAssistantPatch -->
+  <string name="morphe_settings_assistant_hint">наприклад, зробити нижню панель прозорою, вимкнути автовідтворення відео</string>
+  <string name="morphe_settings_assistant_offtopic_note">Я знаходжу лише налаштування для зміни вигляду та роботи застосунку %1$s. Спробуйте щось на кшталт \"приховати рекламні дописи\" або \"зробити панель прозорою\".</string>
+  <string name="morphe_navigation_bar_tabs_ai_hint">Відкриває редактор: перетягуйте кнопки, щоб змінити їхній порядок, натисніть \"Видалити\", щоб приховати одну, використовуйте \"Додати\", щоб повернути \"Пошук\", \"Чат\", \"Створити\" або \"Вхідні\", або додайте ярлик спільноти. Перезапустіть Reddit після збереження.</string>
+  <string name="morphe_finer_text_size_ai_hint">Відкриває повзунок розміру тексту Reddit із точнішими кроками від 85% до 200%.</string>
+  <string name="morphe_reddit_builtin_dark_mode_title">Темний режим</string>
+  <string name="morphe_reddit_builtin_dark_mode_path">Налаштування &gt; Темний режим &gt; Темний режим</string>
+  <string name="morphe_reddit_builtin_dark_mode_does">Перемикає Reddit між світлим і темним режимами.</string>
+  <string name="morphe_reddit_builtin_auto_dark_mode_title">Автоматичний темний режим</string>
+  <string name="morphe_reddit_builtin_auto_dark_mode_path">Налаштування &gt; Темний режим &gt; Автоматичний темний режим</string>
+  <string name="morphe_reddit_builtin_auto_dark_mode_does">Відповідає темному режиму вашого телефону або перемикається під час сходу та заходу сонця.</string>
+  <string name="morphe_reddit_builtin_themes_title">Світла та темна теми</string>
+  <string name="morphe_reddit_builtin_themes_path">Налаштування &gt; Темний режим &gt; Світла тема / Темна тема</string>
+  <string name="morphe_reddit_builtin_themes_does">Вибирає кольорову тему Reddit, наприклад Нічну або Midnight (AMOLED).</string>
+  <string name="morphe_reddit_builtin_default_view_title">Типовий вигляд</string>
+  <string name="morphe_reddit_builtin_default_view_path">Налаштування &gt; Параметри вигляду &gt; Типовий вигляд</string>
+  <string name="morphe_reddit_builtin_default_view_does">Показує стрічки як великі картки або компактні рядки.</string>
   <string name="morphe_reddit_builtin_thumbnails_title">Мініатюри</string>
+  <string name="morphe_reddit_builtin_thumbnails_path">Налаштування &gt; Параметри вигляду &gt; Мініатюри</string>
+  <string name="morphe_reddit_builtin_thumbnails_does">Завжди показувати, ніколи не показувати або дотримуватися налаштувань спільноти для мініатюр дописів.</string>
+  <string name="morphe_reddit_builtin_show_mature_title">Показувати контент для дорослих</string>
+  <string name="morphe_reddit_builtin_show_mature_path">Налаштування &gt; Параметри вигляду &gt; Показувати контент для дорослих</string>
+  <string name="morphe_reddit_builtin_show_mature_does">Показує або приховує дописи для дорослих (NSFW). Потрібно підтвердити, що вам виповнилося 18 років.</string>
+  <string name="morphe_reddit_builtin_blur_mature_title">Розмивати медіаконтент для дорослих</string>
+  <string name="morphe_reddit_builtin_blur_mature_path">Налаштування &gt; Параметри вигляду &gt; Розмивати медіаконтент для дорослих, доки ви не натиснете для перегляду</string>
+  <string name="morphe_reddit_builtin_blur_mature_does">Розмиває зображення та відео для дорослих, доки ви на них не натиснете.</string>
+  <string name="morphe_reddit_builtin_low_data_title">Режим економії даних</string>
+  <string name="morphe_reddit_builtin_low_data_path">Налаштування &gt; Використання даних &gt; Режим економії даних</string>
+  <string name="morphe_reddit_builtin_low_data_does">Використовує менше даних для відео, зображень та анімацій.</string>
+  <string name="morphe_reddit_builtin_text_size_title">Збільшити розмір тексту</string>
+  <string name="morphe_reddit_builtin_text_size_path">Налаштування &gt; Спеціальні можливості &gt; Збільшити розмір тексту</string>
+  <string name="morphe_reddit_builtin_text_size_does">Збільшує або зменшує текст у Reddit.</string>
+  <string name="morphe_reddit_builtin_autoplay_videos_title">Автоматичне відтворення попереднього перегляду відео</string>
+  <string name="morphe_reddit_builtin_autoplay_videos_path">Налаштування &gt; Спеціальні можливості &gt; Медіа та анімація &gt; Автоматичне відтворення попереднього перегляду відео</string>
+  <string name="morphe_reddit_builtin_autoplay_videos_does">Відтворює відео автоматично завжди, лише через Wi-Fi або ніколи.</string>
+  <string name="morphe_reddit_builtin_autoplay_gifs_title">Автоматичне відтворення анімованих зображень</string>
+  <string name="morphe_reddit_builtin_autoplay_gifs_path">Налаштування &gt; Спеціальні можливості &gt; Медіа та анімація &gt; Автоматичне відтворення анімованих зображень</string>
+  <string name="morphe_reddit_builtin_autoplay_gifs_does">Автоматично відтворює GIF-файли.</string>
+  <string name="morphe_reddit_builtin_reduce_motion_title">Зменшити рух</string>
+  <string name="morphe_reddit_builtin_reduce_motion_path">Налаштування &gt; Спеціальні можливості &gt; Медіа та анімація &gt; Зменшити рух</string>
+  <string name="morphe_reddit_builtin_reduce_motion_does">Вимикає другорядні анімації та переходи екрана.</string>
+  <string name="morphe_reddit_builtin_language_title">Мова та переклад</string>
+  <string name="morphe_reddit_builtin_language_path">Налаштування &gt; Налаштування мови &gt; Мова та переклад</string>
+  <string name="morphe_reddit_builtin_language_does">Встановлює мову застосунку, мови, якими ви користуєтеся, та переклади.</string>
+  <string name="morphe_reddit_builtin_open_links_title">Відкрити посилання</string>
+  <string name="morphe_reddit_builtin_open_links_path">Налаштування &gt; Додатково &gt; Відкрити посилання</string>
+  <string name="morphe_reddit_builtin_open_links_does">Відкриває вебпосилання всередині Reddit або у вашому типовому браузері.</string>
+  <string name="morphe_reddit_builtin_comment_sort_title">Сортування коментарів за замовчуванням</string>
+  <string name="morphe_reddit_builtin_comment_sort_path">Налаштування &gt; Додатково &gt; Сортування коментарів за замовчуванням</string>
+  <string name="morphe_reddit_builtin_comment_sort_does">Сортує коментарі за замовчуванням за параметрами: Найкращі, Топові, Нові, Старі та іншими.</string>
+  <string name="morphe_reddit_builtin_comment_jump_title">Кнопка переходу до коментарів</string>
+  <string name="morphe_reddit_builtin_comment_jump_path">Налаштування &gt; Додатково &gt; Кнопка переходу до коментарів</string>
+  <string name="morphe_reddit_builtin_comment_jump_does">Показує кнопку, яка переходить до наступного коментаря верхнього рівня.</string>
+  <string name="morphe_reddit_builtin_keyword_highlights_title">Підсвічування ключових слів у коментарях</string>
+  <string name="morphe_reddit_builtin_keyword_highlights_path">Налаштування &gt; Додатково &gt; Підсвічування ключових слів у коментарях</string>
+  <string name="morphe_reddit_builtin_keyword_highlights_does">Підсвічує ключові слова в коментарях, на які можна натиснути для пошуку.</string>
+  <string name="morphe_reddit_builtin_image_attribution_title">Атрибуція збережених зображень</string>
+  <string name="morphe_reddit_builtin_image_attribution_path">Налаштування &gt; Додатково &gt; Атрибуція збережених зображень</string>
+  <string name="morphe_reddit_builtin_image_attribution_does">Додає посилання на Reddit до зображень, які ви зберігаєте або надсилаєте.</string>
   <string name="morphe_reddit_builtin_notifications_title">Сповіщення</string>
+  <string name="morphe_reddit_builtin_notifications_path">Налаштування &gt; Налаштування облікового запису &gt; Керування сповіщеннями</string>
+  <string name="morphe_reddit_builtin_notifications_does">Визначає, які повідомлення та дії надсилатимуть вам push-сповіщення або сповіщення в папку \"Вхідні\".</string>
+  <string name="morphe_reddit_builtin_chat_permissions_title">Дозволи чату</string>
+  <string name="morphe_reddit_builtin_chat_permissions_path">Налаштування &gt; Налаштування облікового запису &gt; Дозволи чату</string>
+  <string name="morphe_reddit_builtin_chat_permissions_does">Керує тим, хто може надсилати вам повідомлення в чаті та запити на чат.</string>
+  <string name="morphe_reddit_builtin_muted_communities_title">Приглушені спільноти</string>
+  <string name="morphe_reddit_builtin_muted_communities_path">Налаштування &gt; Налаштування облікового запису &gt; Керування приглушеними спільнотами</string>
+  <string name="morphe_reddit_builtin_muted_communities_does">Список спільнот, які ви приглушили, щоб вони не показувалися у ваших стрічках.</string>
+  <string name="morphe_reddit_builtin_blocked_accounts_title">Заблоковані облікові записи</string>
+  <string name="morphe_reddit_builtin_blocked_accounts_path">Налаштування &gt; Налаштування облікового запису &gt; Керування заблокованими обліковими записами</string>
+  <string name="morphe_reddit_builtin_blocked_accounts_does">Виводить список і дозволяє розблокувати облікові записи, які ви заблокували.</string>
+  <string name="morphe_reddit_builtin_account_title">Налаштування облікового запису</string>
+  <string name="morphe_reddit_builtin_account_path">Налаштування &gt; Налаштування облікового запису</string>
+  <string name="morphe_reddit_builtin_account_does">Електронна пошта, пароль, підключені облікові записи та місцезнаходження.</string>
 </resources>

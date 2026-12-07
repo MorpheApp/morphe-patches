@@ -39,6 +39,7 @@ Second \"item\" text"</string>
   <string name="morphe_settings_import_failure_parse">Importēšana neizdevās: %s</string>
   <string name="morphe_settings_navigate_up">Navigēt uz augšu</string>
   <string name="morphe_settings_search_hint">Meklēt iestatījumos</string>
+  <string name="morphe_settings_search_idle_description">Meklēt Morphe iestatījumos</string>
   <string name="morphe_settings_screen_info_title">Par</string>
   <string name="morphe_settings_search_no_results_title">Rezultāti \'%s\' netika atrasti</string>
   <string name="morphe_settings_search_no_results_summary">Pamēģiniet citu atslēgvārdu</string>
@@ -75,6 +76,7 @@ Second \"item\" text"</string>
   <string name="morphe_show_menu_icons_title">Rādīt Morphe iestatījumu ikonas</string>
   <string name="morphe_settings_menu_copy_path">Kopēts: %s</string>
   <string name="morphe_language_title">Morphe valoda</string>
+  <string name="morphe_language_ai_hint">Izmantojiet lietotni citā valodā nekā tālrunī</string>
   <string name="morphe_language_user_dialog_message">"Dažu valodu tulkojumi var būt nepilnīgi vai trūkst.
 
 Lai tulkotu jaunas valodas vai uzlabotu esošos tulkojumus, apmeklējiet morphe.software/translate"</string>
@@ -204,6 +206,7 @@ Tas tagad ir bloķēts"</string>
 Uzvedība pazuda agrāk meklēšanas gaitā, tāpēc iespējams, ka iesaistīti vairāki karogi vai viena no atbildēm bija nepareiza"</string>
   <!-- Could be its own resource file, but for simplicity it's shared among all apps. -->
   <!-- misc.gms.gmsCoreSupportResourcePatch -->
+  <string name="microg_settings_ai_hint">Pārvaldiet Google konta pierakstīšanos, GmsCore un fona paziņojumu iestatījumus</string>
   <string name="microg_settings_summary">Atvērt MicroG iestatījumus</string>
   <!-- Translations of this should not be longer than the original English text, otherwise the text can be clipped and not entirely shown. -->
   <string name="gms_core_toast_not_installed_message">MicroG nav instalēts. Instalējiet to</string>
@@ -299,5 +302,42 @@ Ja vēlaties vismazāk problēmu, tad &lt;b&gt;atinstalējiet&lt;/b&gt; šo un l
   <string name="morphe_settings_remove">Noņemt</string>
   <string name="morphe_settings_update">Atjaunīt</string>
   <!-- Settings assistant -->
+  <string name="morphe_settings_assistant_title">Aprakstiet, ko vēlaties</string>
+  <string name="morphe_settings_assistant_summary_gemini">Gemini atradīs jums piemērotākos iestatījumus</string>
+  <string name="morphe_settings_assistant_summary_search">Atrodiet piemērotākos iestatījumus, aprakstot tos</string>
+  <string name="morphe_settings_assistant_summary_local">AI meklēšana tālrunī atrod iestatījumus pēc jūsu nodomiem</string>
+  <string name="morphe_settings_assistant_suggestions">AI ieteikumi</string>
+  <string name="morphe_settings_assistant_best_matches">Labākās atbilstības</string>
+  <string name="morphe_settings_ai_search_title">AI meklēšana</string>
+  <string name="morphe_settings_ai_search_summary_gemini_nano">Meklējiet iestatījumus, aprakstot to, ko vēlaties. Izmanto ierīces Gemini Nano</string>
+  <string name="morphe_settings_ai_search_summary_embedding_gemma">Meklējiet iestatījumus, aprakstot to, ko vēlaties. Izmanto ierīces Gemma AI</string>
+  <string name="morphe_settings_ai_search_summary_unavailable">AI meklēšana ir pieejama jaunākos tālruņos</string>
+  <string name="morphe_settings_ai_search_delete_title">Dzēst AI meklēšanas lejupielādi?</string>
+  <string name="morphe_settings_ai_search_delete_message">Atbrīvo %s. Ja jūs atkal ieslēgsiet AI meklēšanu, tā tiks lejupielādāta vēlreiz, izmantojot Wi-Fi.</string>
+  <string name="morphe_settings_ai_search_delete_confirm">Dzēst</string>
   <string name="morphe_settings_ai_search_delete_keep">Atstāt</string>
+  <string name="morphe_settings_assistant_downloading">Sagatavoju Gemini… %d%%</string>
+  <string name="morphe_settings_assistant_downloading_starting">Sagatavoju Gemini…</string>
+  <string name="morphe_settings_assistant_looking">Meklēju %1$s…</string>
+  <string name="morphe_settings_assistant_unavailable">Viedajām atbildēm nepieciešams tālrunis ar Gemini Nano. Tā vietā tiek izmantota meklēšana</string>
+  <string name="morphe_settings_assistant_unavailable_download">Šim tālrunim nav Gemini Nano. Lejupielādējiet AI meklēšanu, lai atrastu iestatījumus pēc jūsu nodoma, vai turpiniet izmantot vārdu meklēšanu</string>
+  <string name="morphe_settings_assistant_model_failed">AI meklēšanu šajā tālrunī neizdevās startēt. Tā vietā tiek izmantota vārdu meklēšana</string>
+  <string name="morphe_settings_assistant_model_download">Lejupielādēt AI meklēšanu</string>
+  <string name="morphe_settings_assistant_model_download_title">Lejupielādēt AI meklēšanu?</string>
+  <string name="morphe_settings_assistant_model_download_message">AI meklēšana atrod iestatījumus pēc jūsu nodoma, nevis tikai pēc ievadītajiem vārdiem. Tā vienreiz lejupielādē %s un darbojas jūsu tālrunī, tāpēc jūsu ievadītie dati tālruni nepamet.</string>
+  <string name="morphe_settings_assistant_model_download_confirm">Lejupielādēt</string>
+  <string name="morphe_settings_assistant_model_cancel">Atcelt lejupielādi</string>
+  <string name="morphe_settings_assistant_model_downloading">AI meklēšanas lejupielāde... %d%%</string>
+  <string name="morphe_settings_assistant_model_verifying">Lejupielādes pārbaude...</string>
+  <string name="morphe_settings_assistant_model_loading">AI meklēšanas startēšana...</string>
+  <string name="morphe_settings_assistant_model_indexing">Sagatavojam AI meklēšanu… %d%%</string>
+  <string name="morphe_settings_assistant_model_download_failed">Leielāde neizdevās. Pārbaudiet savienojumu un mēģiniet vēlreiz.</string>
+  <string name="morphe_settings_assistant_model_no_space">Nepieciešams vairāk vietas. Leielādei nepieciešams %s brīvas vietas.</string>
+  <string name="morphe_settings_assistant_no_match">Morphe vēl neprot to izdarīt</string>
+  <string name="morphe_settings_assistant_reason_match">Atbilst \"%s\"</string>
+  <string name="morphe_settings_assistant_linked_reason">Augšāk pieminējis %1$s</string>
+  <string name="morphe_settings_assistant_more">Citi iestatījumi, kas varētu palīdzēt</string>
+  <string name="morphe_settings_assistant_builtin_header">%1$s pašos iestatījumos</string>
+  <string name="morphe_settings_assistant_builtin_help">Kies, lai atvērtu %1$s iestatījumus, pēc tam seko ceļam.</string>
+  <string name="morphe_settings_assistant_builtin_open_cd">%1$s, atver %2$s iestatījumus</string>
 </resources>

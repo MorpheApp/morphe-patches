@@ -25,6 +25,7 @@ Second \"item\" text"</string>
 <resources>
   <!-- layout.theme.splashAnimationPatch -->
   <string name="morphe_splash_screen_style_title">Başlangıç animasyonu</string>
+  <string name="morphe_splash_screen_style_ai_hint">Uygulama açılışta başlarken gösterilen animasyonlu logo</string>
   <string name="morphe_splash_screen_style_entry_1">Devre dışı</string>
   <string name="morphe_splash_screen_style_entry_2">Renkli</string>
   <string name="morphe_splash_screen_style_entry_3">Morphe Renkli</string>
@@ -34,6 +35,7 @@ Second \"item\" text"</string>
   <string name="morphe_restart_first_run">Kurulumu tamamlamak için yeniden başlatın</string>
   <!-- layout.branding.baseCustomBrandingPatch -->
   <string name="morphe_custom_branding_name_title">Uygulama adı</string>
+  <string name="morphe_custom_branding_name_ai_hint">Başlatıcıda uygulama simgesinin altında gösterilen ad</string>
   <!-- layout.theme.baseThemePatch -->
   <string name="morphe_theme_color_dark_title">Koyu tema arka planı</string>
   <string name="morphe_theme_color_dark_entry_2">Saf siyah</string>
@@ -98,6 +100,7 @@ Bu ayar aşağıdaki konumlardaki simgeyi değiştirmez:
 • Android Auto simgesi
 Simgeyi her yerde değiştirmek için uygulamayı tekrar yamalayın ve 'Uygulama simgesi' yama seçeneğini değiştirin"</string>
   <string name="morphe_custom_branding_notification_icon_title">Bildirim simgesi</string>
+  <string name="morphe_custom_branding_notification_icon_ai_hint">Durum çubuğundaki ve bildirimlerdeki küçük simge</string>
   <string name="morphe_custom_branding_notification_icon_entry_1">Uygulama simgesini takip et</string>
   <string name="morphe_custom_branding_notification_icon_entry_3">Morphe play</string>
   <!-- misc.dns.checkWatchHistoryDomainNameResolutionPatch -->
@@ -109,6 +112,7 @@ Simgeyi her yerde değiştirmek için uygulamayı tekrar yamalayın ve 'Uygulama
   <string name="morphe_spoof_video_streams_summary">"Çoğu kullanıcı için oynatma sorunlarını uyumlu bir video akışı isteyerek düzeltir
 
 YouTube Premium kullanıcısıysanız, bu ayar gerekli olmayabilir"</string>
+  <string name="morphe_spoof_video_streams_ai_hint">Oynatılamayan, yüklenmeye devam eden veya tamponlanan ya da oynatma hatası veya \"içerik mevcut değil\" uyarısı veren videoları düzeltir</string>
   <string name="morphe_spoof_video_streams_no_clients_toast">Hiçbir istemci akışı alınamadı</string>
   <!-- 'Default client' must use the same translation as morphe_spoof_video_streams_client_type_title -->
   <string name="morphe_spoof_video_streams_client_failing_dialog_title">Varsayılan istemci çalışmıyor</string>
@@ -236,6 +240,7 @@ Oturum açmak için aşağıdan devam'a basın"</string>
   <string name="morphe_disable_notification_media_seekbar_title">Sardırma çubuğunu devre dışı bırak</string>
   <string name="morphe_disable_notification_media_seekbar_summary">Bildirim paneli ve kilit ekranındaki sardırma çubuğunu sürüklemeyi engeller</string>
   <string name="morphe_seek_notification_media_prev_next_title">Önceki &amp; Sonraki düğmeleriyle sardırma</string>
+  <string name="morphe_seek_notification_media_prev_next_ai_hint">Bildirim ve kilit ekranı düğmelerinin parçaları değiştirmek yerine ileri ve geri sarmasını sağlar</string>
   <string name="morphe_seek_notification_media_prev_next_summary">Medya bildirimi, kilit ekranı ve kulaklık kontrollerinin videoları değiştirmek yerine sardırma yapmasını sağlar</string>
   <string name="morphe_seek_notification_media_rewind_length_title">Geri sarma süresi</string>
   <string name="morphe_seek_notification_media_rewind_length_summary">Önceki düğmesiyle geri sarılacak saniye sayısı</string>
@@ -258,6 +263,7 @@ Oturum açmak için aşağıdan devam'a basın"</string>
   <string name="morphe_force_original_audio_summary">Videoda dublajlı versiyon yerine her zaman orijinal ses parçasını oynatır</string>
   <!-- misc.audio.silence.skipSilencePatch -->
   <string name="morphe_skip_silence_title">Sessizliği atla</string>
+  <string name="morphe_skip_silence_ai_hint">Ses olmayan sessiz bölümleri atla</string>
   <string name="morphe_skip_silence_summary">Video sesindeki sessiz duraklamaları otomatik olarak atlar.</string>
   <string name="morphe_skip_silence_minimum_pause_title">Minimum duraklama süresi</string>
   <string name="morphe_skip_silence_minimum_pause_summary">Yalnızca en az bu uzunluktaki duraklamalar kısaltılır. Bir sonraki video başladığında geçerli olur.</string>
@@ -315,6 +321,7 @@ Yapay zekadan daha kısa bir kod isteyin veya kodu parçalar halinde yapıştır
   <string name="morphe_replace_links_with_shortener_summary">Videoları kısaltılmış \'youtu.be\' URL formatını kullanmaya zorlar</string>
   <!-- video.quality.rememberVideoQualityPatch -->
   <string name="morphe_remember_video_quality_last_selected_title">Video kalitesini hatırla</string>
+  <string name="morphe_remember_video_quality_last_selected_ai_hint">Uygulamanın çözünürlüğü değiştirmesi yerine seçtiğiniz çözünürlüğü korur</string>
   <string name="morphe_remember_video_quality_last_selected_summary">Manuel kalite seçiminizi gelecekteki tüm videolara uygular</string>
   <string name="morphe_remember_video_quality_last_selected_toast_title">Kalite değişikliği bildirimleri</string>
   <string name="morphe_remember_video_quality_last_selected_toast_summary">Yeni bir varsayılan kalite kaydedildiğinde bir bildirim gösterir</string>
@@ -369,6 +376,7 @@ Oynatmayı düzeltmek için 'Video akışlarını taklit et' seçeneğini aç."<
   <string name="morphe_external_potoken_provider_expired_dialog_turn_on">Aç</string>
   <!-- misc.spoof.appversion.spoofAppVersionPatch -->
   <string name="morphe_spoof_app_version_title">Uygulama sürümünü taklit et</string>
+  <string name="morphe_spoof_app_version_ai_hint">Uygulamanın eski bir görünümünü ve düzenini geri getirir</string>
   <string name="morphe_spoof_app_version_summary">Sunucuya daha eski bir uygulama sürümü kullandığınızı düşündürerek eski arayüz özelliklerini geri yükler</string>
   <string name="morphe_spoof_app_version_user_dialog_message">"Uygulama sürümü, daha eski bir sürüm gibi gösterilecektir.
 
@@ -479,6 +487,7 @@ Daha sonra bu özellik kapatılırsa, arayüz hatalarını önlemek için uygula
   <string name="morphe_change_start_page_entry_search">Arama</string>
   <string name="morphe_change_start_page_entry_subscriptions">Abonelikler</string>
   <string name="morphe_change_start_page_title">Başlangıç sayfası</string>
+  <string name="morphe_change_start_page_ai_hint">Uygulamanın Abonelikler, Keşfet veya Kitaplık gibi hangi sekme veya sayfada açılacağı</string>
   <string name="morphe_action_buttons_screen_title">Eylem düğmeleri</string>
   <string name="morphe_flyout_menu_screen_title">Açılır menü</string>
   <string name="morphe_miniplayer_screen_title">Mini oynatıcı</string>
@@ -491,6 +500,7 @@ Daha sonra bu özellik kapatılırsa, arayüz hatalarını önlemek için uygula
   <string name="morphe_download_force_4k_title">4K indirme kullanılabilirliğini zorla</string>
   <string name="morphe_glass_opacity_title">Cam opaklığı</string>
   <string name="morphe_header_logo_title">Başlık logosu</string>
+  <string name="morphe_header_logo_ai_hint">Ana ekranın sol üst köşesindeki logo</string>
   <string name="morphe_hide_action_bar_title">Eylem çubuğunu gizle</string>
   <string name="morphe_hide_cast_button_title">Yayınla düğmesini gizle</string>
   <string name="morphe_hide_comments_button_title">Yorumlar düğmesini gizle</string>

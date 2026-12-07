@@ -139,6 +139,7 @@ Second \"item\" text"</string>
   <string name="morphe_keep_feed_position_summary">Zatrzymuje kanał w tym samym miejscu po zamknięciu posta, obrazu lub filmu, zamiast przewijać otwarty post na samą górę</string>
   <!-- layout.flair.flairFiltersPatch -->
   <string name="morphe_flair_filters_title">Filtry wyróżników</string>
+  <string name="morphe_flair_filters_ai_hint">Blokuj lub wyciszaj posty z określonymi tagami tematycznymi na subreddicie</string>
   <string name="morphe_flair_filters_summary">Ukrywaj na kanale posty z określonym wyróżnikiem danej społeczności. Dopasowywanie ignoruje wielkość liter</string>
   <string name="morphe_flair_filters_hint">społeczność::wyróżnik</string>
   <string name="morphe_flair_filters_empty">Brak filtrów wyróżników</string>
@@ -267,6 +268,7 @@ Second \"item\" text"</string>
   <string name="morphe_swipe_up_for_comments_summary">Przesunięcie w górę w przeglądarce multimediów otwiera komentarze zamiast następnego posta. Przesuń w bok, aby przejść do następnego posta</string>
   <!-- layout.modern.disableModernHomePatch -->
   <string name="morphe_disable_modern_home_title">Wyłącz nowoczesną stronę główną</string>
+  <string name="morphe_disable_modern_home_ai_hint">Przywróć klasyczny układ kanału głównego bez zakładek \"Dla Ciebie\" i \"Obserwujesz\"</string>
   <!-- layout.modern.hideHomeTabsPatch -->
   <string name="morphe_hide_following_tab_title">Ukryj zakładkę Obserwujesz</string>
   <string name="morphe_hide_following_tab_summary">Ukrywa zakładkę Obserwujesz na kanale głównym</string>
@@ -495,6 +497,7 @@ Second \"item\" text"</string>
   <string name="morphe_theme_accent_color_title">Własny kolor akcentu</string>
   <string name="morphe_theme_accent_color_summary">Kolor linków, wyróżnień, pomarańczowego głosu w górę i wypełnionych przycisków</string>
   <string name="morphe_theme_dark_title">Ciemny motyw: główne tło</string>
+  <string name="morphe_theme_dark_ai_hint">Zmień kolor strony w trybie ciemnym, w tym głęboką czerń AMOLED lub Catppuccin</string>
   <string name="morphe_theme_dark_summary">Za kanałami, postami i komentarzami</string>
   <string name="morphe_theme_dark_color_title">Własne ciemne tło</string>
   <string name="morphe_theme_dark_color_summary">Kolor tła ciemnego motywu</string>
@@ -520,6 +523,7 @@ Second \"item\" text"</string>
   <string name="morphe_video_pip_summary_on">Opuszczenie aplikacji podczas odtwarzania filmu na pełnym ekranie otwiera go w małym oknie</string>
   <string name="morphe_video_pip_summary_off">Filmy na pełnym ekranie zostają wstrzymane po opuszczeniu aplikacji</string>
   <string name="morphe_video_background_playback_title">Odtwarzanie w tle</string>
+  <string name="morphe_video_background_playback_ai_hint">Pozwól na odtwarzanie dźwięku filmu przy wyłączonym ekranie lub po przełączeniu aplikacji</string>
   <string name="morphe_video_background_playback_summary_on">Gdy małe okno się nie otwiera, dźwięk odtwarzanego filmu na pełnym ekranie gra dalej po opuszczeniu aplikacji. Wstrzymaj go z poziomu powiadomienia</string>
   <string name="morphe_video_background_playback_summary_off">Filmy na pełnym ekranie zatrzymują się po opuszczeniu aplikacji</string>
   <string name="morphe_video_pip_skip_nsfw_title">Pomiń filmy NSFW</string>
@@ -662,6 +666,77 @@ Aby korzystać ze starszej wersji, musisz &lt;b&gt;odinstalować&lt;/b&gt; aplik
   <!-- Shared Reddit strings -->
   <string name="morphe_filters_saved">Odśwież kanał, aby zastosować zmiany</string>
   <!-- misc.assistant.settingsAssistantPatch -->
-  <string name="morphe_reddit_builtin_thumbnails_title">Miniaturki</string>
+  <string name="morphe_settings_assistant_hint">np. zrób przezroczysty dolny pasek, wyłącz autoodtwarzanie filmów</string>
+  <string name="morphe_settings_assistant_offtopic_note">Wyszukuję tylko ustawienia do dostosowywania i modyfikowania aplikacji %1$s. Spróbuj wpisać np. \"ukryj promowane posty\" lub \"zrób przezroczysty pasek\".</string>
+  <string name="morphe_navigation_bar_tabs_ai_hint">Otwiera edytor: przeciągaj przyciski, aby zmienić kolejność, dotknij \"Usuń\", aby ukryć przycisk, użyj \"Dodaj\", aby przywrócić \"Szukaj\", \"Czat\", \"Utwórz\" lub \"Skrzynkę odbiorczą\" albo dodać skrót do społeczności. Uruchom ponownie Reddit po zapisaniu.</string>
+  <string name="morphe_finer_text_size_ai_hint">Otwiera suwak rozmiaru tekstu w Reddit z dokładniejszymi krokami od 85% do 200%.</string>
+  <string name="morphe_reddit_builtin_dark_mode_title">Tryb ciemny</string>
+  <string name="morphe_reddit_builtin_dark_mode_path">Ustawienia &gt; Tryb ciemny &gt; Tryb ciemny</string>
+  <string name="morphe_reddit_builtin_dark_mode_does">Przełącza Reddit między trybem jasnym i ciemnym.</string>
+  <string name="morphe_reddit_builtin_auto_dark_mode_title">Automatyczny tryb ciemny</string>
+  <string name="morphe_reddit_builtin_auto_dark_mode_path">Ustawienia &gt; Tryb ciemny &gt; Automatyczny tryb ciemny</string>
+  <string name="morphe_reddit_builtin_auto_dark_mode_does">Dostosowuje się do trybu ciemnego telefonu lub przełącza o wschodzie i zachodzie słońca.</string>
+  <string name="morphe_reddit_builtin_themes_title">Jasny i ciemny motyw</string>
+  <string name="morphe_reddit_builtin_themes_path">Ustawienia &gt; Tryb ciemny &gt; Jasny motyw / Ciemny motyw</string>
+  <string name="morphe_reddit_builtin_themes_does">Wybiera motyw kolorystyczny Reddita, taki jak Noc lub Północ (AMOLED).</string>
+  <string name="morphe_reddit_builtin_default_view_title">Widok domyślny</string>
+  <string name="morphe_reddit_builtin_default_view_path">Ustawienia &gt; Opcje widoku &gt; Widok domyślny</string>
+  <string name="morphe_reddit_builtin_default_view_does">Wyświetla kanały jako duże karty lub kompaktowe wiersze.</string>
+  <string name="morphe_reddit_builtin_thumbnails_title">Miniatury</string>
+  <string name="morphe_reddit_builtin_thumbnails_path">Ustawienia &gt; Opcje widoku &gt; Miniatury</string>
+  <string name="morphe_reddit_builtin_thumbnails_does">Zawsze pokazuje, nigdy nie pokazuje lub dostosowuje miniatury postów do ustawień społeczności.</string>
+  <string name="morphe_reddit_builtin_show_mature_title">Wyświetl zawartość dla dorosłych</string>
+  <string name="morphe_reddit_builtin_show_mature_path">Ustawienia &gt; Opcje widoku &gt; Wyświetl zawartość dla dorosłych</string>
+  <string name="morphe_reddit_builtin_show_mature_does">Pokazuje lub ukrywa posty dla dorosłych (NSFW). Wymaga potwierdzenia ukończenia 18 lat.</string>
+  <string name="morphe_reddit_builtin_blur_mature_title">Rozmyj obrazy i multimedia dla dorosłych</string>
+  <string name="morphe_reddit_builtin_blur_mature_path">Ustawienia &gt; Opcje widoku &gt; Rozmyj obrazy i multimedia dla dorosłych do momentu dotknięcia</string>
+  <string name="morphe_reddit_builtin_blur_mature_does">Rozmywa obrazy i filmy dla dorosłych do momentu ich dotknięcia.</string>
+  <string name="morphe_reddit_builtin_low_data_title">Tryb niskiego zużycia danych</string>
+  <string name="morphe_reddit_builtin_low_data_path">Ustawienia &gt; Wykorzystanie danych &gt; Tryb niskiego zużycia danych</string>
+  <string name="morphe_reddit_builtin_low_data_does">Zużywa mniej danych dla filmów, obrazów i animacji.</string>
+  <string name="morphe_reddit_builtin_text_size_title">Zwiększ rozmiar tekstu</string>
+  <string name="morphe_reddit_builtin_text_size_path">Ustawienia &gt; Ułatwienia dostępu &gt; Zwiększ rozmiar tekstu</string>
+  <string name="morphe_reddit_builtin_text_size_does">Powiększa lub pomniejsza tekst w Reddit.</string>
+  <string name="morphe_reddit_builtin_autoplay_videos_title">Automatyczny podgląd filmów</string>
+  <string name="morphe_reddit_builtin_autoplay_videos_path">Ustawienia &gt; Ułatwienia dostępu &gt; Multimedia i animacje &gt; Automatyczny podgląd filmów</string>
+  <string name="morphe_reddit_builtin_autoplay_videos_does">Odtwarza filmy automatycznie zawsze, tylko przez Wi-Fi lub nigdy.</string>
+  <string name="morphe_reddit_builtin_autoplay_gifs_title">Automatyczne odtwarzanie animacji obrazów</string>
+  <string name="morphe_reddit_builtin_autoplay_gifs_path">Ustawienia &gt; Ułatwienia dostępu &gt; Multimedia i animacje &gt; Automatyczne odtwarzanie animacji obrazów</string>
+  <string name="morphe_reddit_builtin_autoplay_gifs_does">Odtwarza GIF-y automatycznie.</string>
+  <string name="morphe_reddit_builtin_reduce_motion_title">Ograniczenie ruchu</string>
+  <string name="morphe_reddit_builtin_reduce_motion_path">Ustawienia &gt; Ułatwienia dostępu &gt; Multimedia i animacje &gt; Ograniczenie ruchu</string>
+  <string name="morphe_reddit_builtin_reduce_motion_does">Ogranicza zbędne animacje i przejścia ekranu.</string>
+  <string name="morphe_reddit_builtin_language_title">Język i tłumaczenia</string>
+  <string name="morphe_reddit_builtin_language_path">Ustawienia &gt; Ustawienia językowe &gt; Język i tłumaczenia</string>
+  <string name="morphe_reddit_builtin_language_does">Ustawia język aplikacji, czytane języki oraz tłumaczenia.</string>
+  <string name="morphe_reddit_builtin_open_links_title">Otwórz linki</string>
+  <string name="morphe_reddit_builtin_open_links_path">Ustawienia &gt; Zaawansowane &gt; Otwórz linki</string>
+  <string name="morphe_reddit_builtin_open_links_does">Otwiera linki wewnątrz Reddita lub w domyślnej przeglądarce.</string>
+  <string name="morphe_reddit_builtin_comment_sort_title">Domyślne sortowanie komentarzy</string>
+  <string name="morphe_reddit_builtin_comment_sort_path">Ustawienia &gt; Zaawansowane &gt; Domyślne sortowanie komentarzy</string>
+  <string name="morphe_reddit_builtin_comment_sort_does">Domyślnie sortuje komentarze według Najlepszych, Hitów, Nowych, Starych i innych.</string>
+  <string name="morphe_reddit_builtin_comment_jump_title">Przycisk przeskakiwania do komentarza</string>
+  <string name="morphe_reddit_builtin_comment_jump_path">Ustawienia &gt; Zaawansowane &gt; Przycisk przeskakiwania do komentarza</string>
+  <string name="morphe_reddit_builtin_comment_jump_does">Wyświetla przycisk, który przeskakuje do następnego głównego komentarza.</string>
+  <string name="morphe_reddit_builtin_keyword_highlights_title">Wyróżnianie słów kluczowych komentarzy</string>
+  <string name="morphe_reddit_builtin_keyword_highlights_path">Ustawienia &gt; Zaawansowane &gt; Wyróżnianie słów kluczowych komentarzy</string>
+  <string name="morphe_reddit_builtin_keyword_highlights_does">Wyróżnia słowa kluczowe w komentarzach, które można dotknąć, aby je wyszukać.</string>
+  <string name="morphe_reddit_builtin_image_attribution_title">Atrybucja zapisanego obrazu</string>
+  <string name="morphe_reddit_builtin_image_attribution_path">Ustawienia &gt; Zaawansowane &gt; Atrybucja zapisanego obrazu</string>
+  <string name="morphe_reddit_builtin_image_attribution_does">Dodaje informację o źródle Reddita do zapisywanych lub udostępnianych obrazów.</string>
   <string name="morphe_reddit_builtin_notifications_title">Powiadomienia</string>
+  <string name="morphe_reddit_builtin_notifications_path">Ustawienia &gt; Ustawienia konta &gt; Zarządzaj powiadomieniami</string>
+  <string name="morphe_reddit_builtin_notifications_does">Pozwala wybrać, które wiadomości i aktywności wysyłają powiadomienia push lub do skrzynki odbiorczej.</string>
+  <string name="morphe_reddit_builtin_chat_permissions_title">Uprawnienia do czatu</string>
+  <string name="morphe_reddit_builtin_chat_permissions_path">Ustawienia &gt; Ustawienia konta &gt; Uprawnienia do czatu</string>
+  <string name="morphe_reddit_builtin_chat_permissions_does">Określa, kto może wysyłać Ci wiadomości i zaproszenia do czatu.</string>
+  <string name="morphe_reddit_builtin_muted_communities_title">Wyciszone społeczności</string>
+  <string name="morphe_reddit_builtin_muted_communities_path">Ustawienia &gt; Ustawienia konta &gt; Zarządzaj wyciszonymi społecznościami</string>
+  <string name="morphe_reddit_builtin_muted_communities_does">Wyświetla listę wyciszonych społeczności, aby nie pojawiały się w Twoich kanałach.</string>
+  <string name="morphe_reddit_builtin_blocked_accounts_title">Zablokowane konta</string>
+  <string name="morphe_reddit_builtin_blocked_accounts_path">Ustawienia &gt; Ustawienia konta &gt; Zarządzaj zablokowanymi kontami</string>
+  <string name="morphe_reddit_builtin_blocked_accounts_does">Wyświetla i pozwala odblokować zablokowane konta.</string>
+  <string name="morphe_reddit_builtin_account_title">Ustawienia konta</string>
+  <string name="morphe_reddit_builtin_account_path">Ustawienia &gt; Ustawienia konta</string>
+  <string name="morphe_reddit_builtin_account_does">Adres e-mail, hasło, połączone konta i lokalizacja.</string>
 </resources>

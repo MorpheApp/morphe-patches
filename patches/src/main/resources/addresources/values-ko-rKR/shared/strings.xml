@@ -39,6 +39,7 @@ Second \"item\" text"</string>
   <string name="morphe_settings_import_failure_parse">설정을 가져올 수 없습니다: %s</string>
   <string name="morphe_settings_navigate_up">위로 이동</string>
   <string name="morphe_settings_search_hint">설정 검색</string>
+  <string name="morphe_settings_search_idle_description">Morphe 설정 검색</string>
   <string name="morphe_settings_screen_info_title">정보</string>
   <string name="morphe_settings_search_no_results_title">\'%s\'에 대한 검색 결과가 없습니다</string>
   <string name="morphe_settings_search_no_results_summary">다른 키워드를 검색해 보세요</string>
@@ -304,7 +305,8 @@ MicroG 앱 배터리 최적화를 비활성화(제한 없음)하더라도, 배�
   <string name="morphe_settings_assistant_suggestions">AI 추천</string>
   <string name="morphe_settings_assistant_best_matches">가장 일치하는 항목</string>
   <string name="morphe_settings_ai_search_title">AI 검색</string>
-  <string name="morphe_settings_ai_search_summary">원하는 내용을 설명하여 설정을 찾으세요</string>
+  <string name="morphe_settings_ai_search_summary_gemini_nano">원하는 내용을 설명하여 설정을 찾으세요. 온디바이스 Gemini Nano를 사용합니다</string>
+  <string name="morphe_settings_ai_search_summary_embedding_gemma">원하는 내용을 설명하여 설정을 찾으세요. 온디바이스 Gemma AI를 사용합니다</string>
   <string name="morphe_settings_ai_search_summary_unavailable">AI 검색은 최신 휴대전화에서 사용할 수 있습니다</string>
   <string name="morphe_settings_ai_search_delete_title">AI 검색 다운로드를 삭제하시겠습니까?</string>
   <string name="morphe_settings_ai_search_delete_message">%s의 공간을 확보합니다. AI 검색을 다시 켜면 Wi-Fi에서 다시 다운로드됩니다.</string>

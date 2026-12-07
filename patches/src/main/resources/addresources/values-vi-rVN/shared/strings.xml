@@ -39,6 +39,7 @@ Second \"item\" text"</string>
   <string name="morphe_settings_import_failure_parse">Không thể nhập: %s</string>
   <string name="morphe_settings_navigate_up">Điều hướng lên</string>
   <string name="morphe_settings_search_hint">Tìm kiếm cài đặt</string>
+  <string name="morphe_settings_search_idle_description">Tìm kiếm cài đặt Morphe</string>
   <string name="morphe_settings_screen_info_title">Giới thiệu</string>
   <string name="morphe_settings_search_no_results_title">Không tìm thấy kết quả nào cho \"%s\"</string>
   <string name="morphe_settings_search_no_results_summary">Hãy thử từ khóa khác</string>
@@ -75,6 +76,7 @@ Second \"item\" text"</string>
   <string name="morphe_show_menu_icons_title">Hiện biểu tượng cài đặt Morphe</string>
   <string name="morphe_settings_menu_copy_path">Đã sao chép: %s</string>
   <string name="morphe_language_title">Ngôn ngữ thiết lập Morphe</string>
+  <string name="morphe_language_ai_hint">Sử dụng ứng dụng bằng ngôn ngữ khác với ngôn ngữ của điện thoại</string>
   <string name="morphe_language_user_dialog_message">"Một số ngôn ngữ có thể bị thiếu hoặc chưa hoàn thiện.
 
 Bạn có thể yêu cầu thêm ngôn ngữ hoặc cải thiện bản dịch hiện tại bằng cách truy cập morphe.software/translate"</string>
@@ -204,6 +206,7 @@ Hành vi của ứng dụng có vẻ không do một cờ tính năng điều kh
 Hành vi đã biến mất trước đó trong quá trình tìm kiếm, vì vậy có thể có nhiều cờ liên quan hoặc một trong các câu trả lời đã sai"</string>
   <!-- Could be its own resource file, but for simplicity it's shared among all apps. -->
   <!-- misc.gms.gmsCoreSupportResourcePatch -->
+  <string name="microg_settings_ai_hint">Quản lý đăng nhập tài khoản Google, GmsCore và cài đặt thông báo đẩy trong nền</string>
   <string name="microg_settings_summary">Mở cài đặt microG</string>
   <!-- Translations of this should not be longer than the original English text, otherwise the text can be clipped and not entirely shown. -->
   <string name="gms_core_toast_not_installed_message">microG chưa được cài đặt. Hãy cài đặt nó đi</string>
@@ -299,6 +302,42 @@ Nếu bạn muốn có trải nghiệm ổn định và ít lỗi, thì hãy &lt
   <string name="morphe_settings_remove">Xóa</string>
   <string name="morphe_settings_update">Cập nhật</string>
   <!-- Settings assistant -->
+  <string name="morphe_settings_assistant_title">Mô tả điều bạn muốn</string>
+  <string name="morphe_settings_assistant_summary_gemini">Gemini sẽ tìm các cài đặt phù hợp cho bạn</string>
+  <string name="morphe_settings_assistant_summary_search">Tìm các cài đặt phù hợp bằng cách mô tả chúng</string>
+  <string name="morphe_settings_assistant_summary_local">Tìm kiếm AI trên điện thoại tìm thấy các cài đặt theo ý muốn của bạn</string>
+  <string name="morphe_settings_assistant_suggestions">Gợi ý từ AI</string>
+  <string name="morphe_settings_assistant_best_matches">Kết quả phù hợp nhất</string>
+  <string name="morphe_settings_ai_search_title">Tìm kiếm AI</string>
+  <string name="morphe_settings_ai_search_summary_gemini_nano">Tìm cài đặt bằng cách mô tả điều bạn muốn. Sử dụng Gemini Nano trên thiết bị</string>
+  <string name="morphe_settings_ai_search_summary_embedding_gemma">Tìm cài đặt bằng cách mô tả điều bạn muốn. Sử dụng Gemma AI trên thiết bị</string>
+  <string name="morphe_settings_ai_search_summary_unavailable">Tìm kiếm AI khả dụng trên các điện thoại mới hơn</string>
+  <string name="morphe_settings_ai_search_delete_title">Xóa bản tải xuống tìm kiếm AI?</string>
+  <string name="morphe_settings_ai_search_delete_message">Giải phóng %s. Nếu bạn bật lại tìm kiếm AI, nội dung sẽ được tải lại qua Wi-Fi.</string>
   <string name="morphe_settings_ai_search_delete_confirm">Xoá</string>
+  <string name="morphe_settings_ai_search_delete_keep">Giữ lại</string>
+  <string name="morphe_settings_assistant_downloading">Đang chuẩn bị Gemini… %d%%</string>
+  <string name="morphe_settings_assistant_downloading_starting">Đang chuẩn bị Gemini…</string>
+  <string name="morphe_settings_assistant_looking">Đang tìm trong %1$s…</string>
+  <string name="morphe_settings_assistant_unavailable">Câu trả lời thông minh yêu cầu điện thoại có Gemini Nano. Đang sử dụng tìm kiếm để thay thế</string>
+  <string name="morphe_settings_assistant_unavailable_download">Điện thoại này không có Gemini Nano. Hãy tải xuống Tìm kiếm AI để tìm cài đặt theo ý muốn của bạn hoặc tiếp tục sử dụng tìm kiếm theo từ khóa</string>
+  <string name="morphe_settings_assistant_model_failed">Không thể khởi động Tìm kiếm AI trên điện thoại này. Thay vào đó sẽ sử dụng tìm kiếm theo từ khóa</string>
+  <string name="morphe_settings_assistant_model_download">Tải xuống Tìm kiếm AI</string>
+  <string name="morphe_settings_assistant_model_download_title">Tải xuống Tìm kiếm AI?</string>
+  <string name="morphe_settings_assistant_model_download_message">Tìm kiếm AI tìm cài đặt theo ý muốn của bạn, không chỉ dựa trên những từ bạn nhập. Tính năng này tải xuống %s một lần và chạy trên điện thoại của bạn, vì vậy nội dung bạn nhập sẽ không bao giờ rời khỏi thiết bị.</string>
   <string name="morphe_settings_assistant_model_download_confirm">Tải về</string>
+  <string name="morphe_settings_assistant_model_cancel">Hủy tải xuống</string>
+  <string name="morphe_settings_assistant_model_downloading">Đang tải xuống tìm kiếm AI… %d%%</string>
+  <string name="morphe_settings_assistant_model_verifying">Đang kiểm tra bản tải xuống…</string>
+  <string name="morphe_settings_assistant_model_loading">Đang khởi động tìm kiếm AI…</string>
+  <string name="morphe_settings_assistant_model_indexing">Đang chuẩn bị tìm kiếm AI… %d%%</string>
+  <string name="morphe_settings_assistant_model_download_failed">Tải xuống thất bại. Vui lòng kiểm tra kết nối và thử lại.</string>
+  <string name="morphe_settings_assistant_model_no_space">Không đủ dung lượng lưu trữ. Bản tải xuống cần %s trống.</string>
+  <string name="morphe_settings_assistant_no_match">Morphe chưa thể thực hiện điều đó</string>
+  <string name="morphe_settings_assistant_reason_match">Khớp với “%s”</string>
+  <string name="morphe_settings_assistant_linked_reason">Được %1$s đề cập ở trên</string>
+  <string name="morphe_settings_assistant_more">Các cài đặt khác có thể hữu ích</string>
+  <string name="morphe_settings_assistant_builtin_header">Trong cài đặt riêng của %1$s</string>
+  <string name="morphe_settings_assistant_builtin_help">Nhấn để mở cài đặt của %1$s, sau đó làm theo đường dẫn.</string>
+  <string name="morphe_settings_assistant_builtin_open_cd">%1$s, mở cài đặt %2$s</string>
 </resources>

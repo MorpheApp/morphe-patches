@@ -27,6 +27,8 @@ Second \"item\" text"</string>
   <string name="morphe_settings_save">Сохранить</string>
   <string name="morphe_settings_reset">Сбросить</string>
   <string name="morphe_settings_reset_color">Сбросить цвет</string>
+  <string name="morphe_settings_move_up">Переместить вверх</string>
+  <string name="morphe_settings_move_down">Переместить вниз</string>
   <string name="morphe_settings_color_invalid">Неверный цвет</string>
   <string name="morphe_settings_restart_title">Требуется перезапуск</string>
   <string name="morphe_settings_restart_dialog_message">Перезапустите приложение, чтобы изменения вступили в силу</string>
@@ -37,6 +39,7 @@ Second \"item\" text"</string>
   <string name="morphe_settings_import_failure_parse">Ошибка импорта: %s</string>
   <string name="morphe_settings_navigate_up">Назад</string>
   <string name="morphe_settings_search_hint">Поиск настроек</string>
+  <string name="morphe_settings_search_idle_description">Поиск в настройках Morphe</string>
   <string name="morphe_settings_screen_info_title">Информация</string>
   <string name="morphe_settings_search_no_results_title">По запросу \"%s\" ничего не найдено</string>
   <string name="morphe_settings_search_no_results_summary">Попробуйте другое ключевое слово</string>
@@ -73,6 +76,7 @@ Second \"item\" text"</string>
   <string name="morphe_show_menu_icons_title">Показывать значки в настройках Morphe</string>
   <string name="morphe_settings_menu_copy_path">Скопировано: %s</string>
   <string name="morphe_language_title">Язык настроек Morphe</string>
+  <string name="morphe_language_ai_hint">Использовать приложение на языке, отличном от языка телефона</string>
   <string name="morphe_language_user_dialog_message">"Переводы для некоторых языков могут быть неполными или отсутствовать.
 
 Чтобы перевести новые языки или улучшить существующие переводы, посетите morphe.software/translate"</string>
@@ -202,6 +206,7 @@ Second \"item\" text"</string>
 Поведение исчезло ранее в поиске, поэтому, возможно, задействовано более одного флага или один из ответов был неверным"</string>
   <!-- Could be its own resource file, but for simplicity it's shared among all apps. -->
   <!-- misc.gms.gmsCoreSupportResourcePatch -->
+  <string name="microg_settings_ai_hint">Управление входом в аккаунт Google, GmsCore и настройками фоновых push-уведомлений</string>
   <string name="microg_settings_summary">Откройте настройки MicroG</string>
   <!-- Translations of this should not be longer than the original English text, otherwise the text can be clipped and not entirely shown. -->
   <string name="gms_core_toast_not_installed_message">MicroG не установлен. Установите его</string>
@@ -297,6 +302,42 @@ Second \"item\" text"</string>
   <string name="morphe_settings_remove">Удалить</string>
   <string name="morphe_settings_update">Обновить</string>
   <!-- Settings assistant -->
+  <string name="morphe_settings_assistant_title">Опишите, что вам нужно</string>
+  <string name="morphe_settings_assistant_summary_gemini">Gemini подберет для вас подходящие настройки</string>
+  <string name="morphe_settings_assistant_summary_search">Поиск подходящих настроек с помощью описания</string>
+  <string name="morphe_settings_assistant_summary_local">ИИ-поиск на вашем телефоне находит настройки по смыслу вашего запроса</string>
+  <string name="morphe_settings_assistant_suggestions">Рекомендации ИИ</string>
+  <string name="morphe_settings_assistant_best_matches">Лучшие совпадения</string>
+  <string name="morphe_settings_ai_search_title">ИИ-поиск</string>
+  <string name="morphe_settings_ai_search_summary_gemini_nano">Ищите настройки, описывая то, что вам нужно. Использует Gemini Nano на устройстве</string>
+  <string name="morphe_settings_ai_search_summary_embedding_gemma">Ищите настройки, описывая то, что вам нужно. Использует Gemma AI на устройстве</string>
+  <string name="morphe_settings_ai_search_summary_unavailable">Поиск с ИИ доступен на новых моделях телефонов</string>
+  <string name="morphe_settings_ai_search_delete_title">Удалить загруженные данные поиска с ИИ?</string>
+  <string name="morphe_settings_ai_search_delete_message">Это освободит %s. Если вы снова включите поиск с ИИ, он будет загружен через Wi-Fi.</string>
   <string name="morphe_settings_ai_search_delete_confirm">Удалить</string>
+  <string name="morphe_settings_ai_search_delete_keep">Оставить</string>
+  <string name="morphe_settings_assistant_downloading">Подготовка Gemini… %d%%</string>
+  <string name="morphe_settings_assistant_downloading_starting">Подготовка Gemini…</string>
+  <string name="morphe_settings_assistant_looking">Поиск в %1$s…</string>
+  <string name="morphe_settings_assistant_unavailable">Для умных ответов нужен телефон с Gemini Nano. Вместо этого используется обычный поиск</string>
+  <string name="morphe_settings_assistant_unavailable_download">В этом телефоне нет Gemini Nano. Загрузите поиск с ИИ, чтобы находить настройки по смыслу, или продолжайте использовать поиск по словам</string>
+  <string name="morphe_settings_assistant_model_failed">ИИ-поиск не удалось запустить на этом телефоне. Вместо этого используется поиск по словам</string>
+  <string name="morphe_settings_assistant_model_download">Загрузить ИИ-поиск</string>
+  <string name="morphe_settings_assistant_model_download_title">Загрузить ИИ-поиск?</string>
+  <string name="morphe_settings_assistant_model_download_message">ИИ-поиск находит настройки по смыслу, а не только по словам, которые вы вводите. Он один раз загружает %s и работает на вашем телефоне, поэтому вводимый текст никогда не покидает устройство.</string>
+  <string name="morphe_settings_assistant_model_download_confirm">Загрузить</string>
+  <string name="morphe_settings_assistant_model_cancel">Отменить загрузку</string>
+  <string name="morphe_settings_assistant_model_downloading">Загрузка AI-поиска… %d%%</string>
+  <string name="morphe_settings_assistant_model_verifying">Проверка загрузки…</string>
+  <string name="morphe_settings_assistant_model_loading">Запуск AI-поиска…</string>
+  <string name="morphe_settings_assistant_model_indexing">Подготовка AI-поиска… %d%%</string>
   <string name="morphe_settings_assistant_model_download_failed">Ошибка загрузки. Проверьте подключение и попробуйте снова.</string>
+  <string name="morphe_settings_assistant_model_no_space">Недостаточно места. Для загрузки требуется %s свободного места.</string>
+  <string name="morphe_settings_assistant_no_match">Morphe пока не умеет этого делать</string>
+  <string name="morphe_settings_assistant_reason_match">Соответствует «%s»</string>
+  <string name="morphe_settings_assistant_linked_reason">Упомянуто %1$s выше</string>
+  <string name="morphe_settings_assistant_more">Другие настройки, которые могут помочь</string>
+  <string name="morphe_settings_assistant_builtin_header">В собственных настройках %1$s</string>
+  <string name="morphe_settings_assistant_builtin_help">Нажмите, чтобы открыть настройки %1$s, затем перейдите по указанному пути.</string>
+  <string name="morphe_settings_assistant_builtin_open_cd">%1$s, открой настройки %2$s</string>
 </resources>

@@ -562,17 +562,22 @@ Second \"item\" text"</string>
 데이터베이스는 ODC Open Database License (ODbL)에 따라 라이선스가 부여됩니다. xoundbyte의 Soul Over AI 항목은 CC BY 4.0 라이선스를 따릅니다. SoundProof 또는 Soul Over AI와 제휴하거나 보증받지 않았습니다."</string>
   <!-- layout.animatedartwork.animatedArtworkPatch -->
   <string name="morphe_music_animated_artwork_screen_title">애니메이션 아트워크</string>
-  <string name="morphe_music_animated_artwork_screen_summary">플레이어에 Spotify 및 Apple Music의 애니메이션 아트워크를 표시합니다</string>
+  <string name="morphe_music_animated_artwork_screen_summary">플레이어에 Spotify, Apple Music 및 Yandex Music의 애니메이션 아트워크를 표시합니다</string>
   <string name="morphe_music_spotify_canvas_title">Spotify Canvas</string>
-  <string name="morphe_music_spotify_canvas_summary">곡에 Canvas가 있는 경우, 해당 Spotify Canvas를 플레이어의 배경으로 표시합니다. Spotify 토큰이 필요합니다. 각 곡의 제목과 아티스트 정보가 Spotify로 전송됩니다</string>
+  <string name="morphe_music_spotify_canvas_summary">곡에 Spotify Canvas가 있는 경우 이를 플레이어 배경으로 표시합니다. Spotify 토큰이 필요합니다</string>
   <string name="morphe_music_animated_artwork_spotify_token_title">Spotify 토큰</string>
   <string name="morphe_music_animated_artwork_spotify_token_summary">Spotify의 sp_dc 쿠키입니다. Spotify 가사 기능에서도 동일한 토큰을 사용합니다</string>
   <string name="morphe_music_animated_artwork_spotify_token_summary_rejected">Spotify에서 더 이상 이 토큰을 허용하지 않습니다. 탭하여 새 sp_dc 쿠키를 붙여넣으세요</string>
+  <string name="morphe_music_yandex_music_video_shot_title">Yandex Music 비디오 샷</string>
+  <string name="morphe_music_yandex_music_video_shot_summary">곡에 Yandex Music 비디오 샷이 있는 경우 이를 플레이어 배경으로 표시합니다. 일부 국가에서는 사용할 수 없습니다</string>
+  <string name="morphe_music_artwork_background_brightness_title">배경 비디오 밝기</string>
   <string name="morphe_music_apple_music_artwork_title">Apple Music 애니메이션 아트워크</string>
-  <string name="morphe_music_apple_music_artwork_summary">앨범에 애니메이션 아트워크가 있는 경우, 플레이어에 Apple Music의 애니메이션 앨범 아트워크를 표시합니다. 각 곡의 제목, 아티스트 및 앨범 정보가 Apple Music으로 전송됩니다</string>
+  <string name="morphe_music_apple_music_artwork_summary">앨범에 Apple Music 애니메이션 앨범 아트워크가 있는 경우 플레이어에 표시합니다</string>
   <string name="morphe_music_animated_artwork_priority_title">선호하는 아트워크</string>
   <string name="morphe_music_animated_artwork_priority_entry_spotify_canvas">Spotify Canvas</string>
   <string name="morphe_music_animated_artwork_priority_entry_apple_music">Apple Music</string>
+  <string name="morphe_music_animated_artwork_priority_entry_yandex_music">Yandex Music</string>
+  <string name="morphe_music_animated_artwork_about_summary">&lt;b&gt;Spotify Canvas&lt;/b&gt;&lt;br&gt;루프 형태의 Canvas 비디오를 플레이어 배경으로 표시합니다. Spotify 가사와 마찬가지로 Spotify 토큰을 사용합니다.&lt;br&gt;&lt;br&gt;&lt;b&gt;Apple Music 아트워크&lt;/b&gt;&lt;br&gt;플레이어 아트워크 위에 애니메이션 앨범 아트워크를 표시합니다.&lt;br&gt;&lt;br&gt;&lt;b&gt;Yandex Music 비디오 샷&lt;/b&gt;&lt;br&gt;루프 형태의 비디오 샷을 플레이어 배경으로 표시합니다. 계정은 필요하지 않으나, Yandex Music은 모든 국가에서 이용 가능하지 않습니다.&lt;br&gt;&lt;br&gt;&lt;b&gt;기본 아트워크&lt;/b&gt;&lt;br&gt;둘 이상 활성화된 경우, 곡에 해당 아트워크가 있을 때 기본 아트워크가 사용됩니다. 플레이어에서 비디오를 표시하는 동안에는 애니메이션 아트워크가 표시되지 않습니다.&lt;br&gt;&lt;br&gt;&lt;b&gt;면책 조항&lt;/b&gt;&lt;br&gt;Spotify Canvas는 Spotify 계정을 통해 비공식 Spotify API를 사용합니다. 주의해서 사용하시기 바랍니다.</string>
   <!-- layout.lyrics.lyricsPatch -->
   <string name="morphe_music_lyrics_device_unavailable">이 기기 파일에서는 가사를 사용할 수 없습니다.</string>
   <string name="morphe_music_lyrics_enabled_title">서드파티 가사 사용하기</string>
@@ -656,6 +661,9 @@ Rime 단어 목록에서 읽어 올 단어 목록에 체크한 다음 '저장'�
   <string name="morphe_music_lyrics_cache_offsets_cleared">임시 오프셋이 삭제되었습니다</string>
   <string name="morphe_music_lyrics_cache_confirm_all">이 기기에 저장된 모든 캐시 가사 데이터 %1$s MB (%2$s개 항목)를 삭제하시겠습니까?</string>
   <string name="morphe_music_token_dialog_get_token">토큰 가져오기</string>
+  <string name="morphe_music_token_dialog_log_in">로그인</string>
+  <string name="morphe_music_cookie_login_continue">계속</string>
+  <string name="morphe_music_cookie_login_no_webview">Android System WebView를 사용할 수 없습니다. 로그인하려면 설치하거나 활성화하세요</string>
   <string name="morphe_music_apple_music_token_title">Apple Music Media-user-token</string>
   <string name="morphe_music_apple_music_token_dialog_instruction">"music.apple.com에서 media-user-token 쿠키를 붙여넣으세요
 
@@ -667,17 +675,31 @@ Rime 단어 목록에서 읽어 올 단어 목록에 체크한 다음 '저장'�
   <string name="morphe_music_apple_music_token_toast_cleared">Apple Music: media-user-token이 삭제됨</string>
   <string name="morphe_music_apple_music_token_toast_invalid">Apple Music: 잘못된 media-user-token - 확인 후 다시 시도하세요</string>
   <string name="morphe_music_spotify_token_title">Spotify SpDc</string>
-  <string name="morphe_music_spotify_token_dialog_instruction">"Spotify에서 sp_dc 쿠키를 붙여넣으세요
+  <string name="morphe_music_spotify_token_dialog_instruction">"로그인 버튼을 눌러 Spotify에 로그인하거나, Spotify에서 sp_dc 쿠키를 붙여넣으세요.
 
-단계:
-1. open.spotify.com에 로그인합니다
+쿠키를 붙여넣는 단계:
+1. open.spotify.com에서 로그인합니다
 2. 개발자 도구 → 애플리케이션 → 쿠키 → open.spotify.com을 엽니다
-3. 'sp_dc' 값을 복사합니다"</string>
+3. \"sp_dc\" 값을 복사합니다"</string>
+  <string name="morphe_music_spotify_login_title">Spotify 로그인</string>
+  <string name="morphe_music_spotify_login_confirm">"이 앱에서 Spotify 로그인 페이지가 열리며, 로그인하면 sp_dc 쿠키가 저장됩니다.
+
+이런 방식으로 Spotify 계정을 사용하는 것은 Spotify 이용 약관에서 권장하지 않으며, Spotify가 계정을 차단하거나 비활성화할 수 있습니다.
+
+이메일과 비밀번호 또는 로그인 코드로 로그인하세요. Google, Facebook 또는 Apple 계정을 통한 로그인은 여기에서 작동하지 않을 수 있습니다."</string>
   <string name="morphe_music_spotify_token_toast_saved">Spotify: sp_dc가 저장됨</string>
   <string name="morphe_music_spotify_token_toast_cleared">Spotify: sp_dc가 삭제됨</string>
   <string name="morphe_music_spotify_token_toast_rejected">Spotify: sp_dc가 더 이상 작동하지 않습니다. 설정에서 새 토큰을 붙여넣으세요</string>
   <string name="morphe_music_spotify_token_toast_invalid">Spotify: 잘못된 sp_dc - 확인 후 다시 시도하세요</string>
   <string name="morphe_music_apple_token_optional_hint">Apple Music 토큰은 선택 사항입니다. 토큰이 없으면 Lyrically가 대체 서비스로 사용됩니다</string>
+  <string name="morphe_music_spicylyrics_key_title">Spicy Lyrics 클라이언트 키</string>
+  <string name="morphe_music_spicylyrics_key_dialog_instruction">"Spicy Lyrics 앱 카탈로그에서 Morphe를 추가한 다음, 받은 클라이언트 키를 붙여넣으세요.
+
+게시 가능한 키(sl_pk_...)를 사용하세요. 비밀 키(sl_sk_...)는 절대 입력하지 마세요. 비밀 키는 반드시 서버에 보관되어야 합니다."</string>
+  <string name="morphe_music_spicylyrics_key_toast_saved">Spicy Lyrics: 클라이언트 키가 저장되었습니다</string>
+  <string name="morphe_music_spicylyrics_key_toast_cleared">Spicy Lyrics: 클라이언트 키가 삭제되었습니다</string>
+  <string name="morphe_music_spicylyrics_key_toast_invalid">Spicy Lyrics: 잘못된 클라이언트 키입니다 - sl_pk_로 시작하는 게시 가능 키를 사용하세요</string>
+  <string name="morphe_music_spicylyrics_key_optional_hint">키는 선택 사항입니다. 키가 없으면 RMM Revival이 대체 서비스로 사용됩니다</string>
   <string name="morphe_music_deezer_arl_title">Deezer ARL</string>
   <string name="morphe_music_deezer_arl_dialog_instruction">"Deezer에서 arl 쿠키를 붙여넣으세요
 
@@ -732,7 +754,7 @@ LOGIN_INFO"</string>
   <string name="morphe_music_lyrics_fullscreen_exit">전체 화면 종료</string>
   <string name="morphe_music_lyrics_allow_transliteration_title">음역 활성화하기</string>
   <string name="morphe_music_lyrics_allow_transliteration_summary">가사 소스에서 제공하는 비라틴 문자 발음을 허용합니다; 이 설정을 비활성화하면 라틴 문자, 악센트가 있는 문자 및 성조 숫자만 유지합니다</string>
-  <string name="morphe_music_lyrics_local_romanization_summary">시간이 지정된 가사의 각 단어를 읽습니다 (단어 단위 동기화 활성화). 한국어는 별도의 다운로드가 필요하지 않습니다. 14개 문자 체계는 하나의 CLDR 다운로드 파일을 공유합니다. 한자는 Rime 단어 목록의 단어 표가 해당 언어를 지원하는 경우 읽을 수 있습니다</string>
+  <string name="morphe_music_lyrics_local_romanization_summary">시간이 지정된 가사의 각 단어를 읽습니다 (단어 단위 동기화 활성화); 한국어는 별도의 다운로드가 필요하지 않습니다; 23개 문자 체계는 하나의 CLDR 다운로드 파일을 공유합니다; 한자는 Rime 단어 목록의 단어 표가 해당 언어를 지원하는 경우 읽을 수 있습니다</string>
   <string name="morphe_music_lyrics_local_romanization_download_started">읽기 사전을 다운로드 중…</string>
   <string name="morphe_music_lyrics_local_romanization_dict_ready">읽기 준비 완료 (%s 항목)</string>
   <string name="morphe_music_lyrics_local_romanization_dict_failed">다운로드 실패 - 다시 시도하려면 껐다가 다시 켜세요</string>
@@ -743,6 +765,9 @@ LOGIN_INFO"</string>
   <string name="morphe_music_lyrics_japanese_dict_engine_title">우선순위 &amp; 폴백 순서</string>
   <string name="morphe_music_lyrics_japanese_engine_kuromoji_first">Kuromoji 우선 (SudachiDict 폴백)</string>
   <string name="morphe_music_lyrics_japanese_engine_sudachi_first">SudachiDict 우선 (Kuromoji 폴백)</string>
+  <string name="morphe_music_lyrics_cldr_style_title">CLDR 읽기 스타일</string>
+  <string name="morphe_music_lyrics_cldr_style_bgn_first">BGN/PCGN 우선순위 (일반 읽기, 학술적 표시 없음)</string>
+  <string name="morphe_music_lyrics_cldr_style_standard_first">CLDR 표준 우선순위 (학술적 전사)</string>
   <string name="morphe_music_lyrics_custom_font_title">사용자 정의 가사 글꼴</string>
   <string name="morphe_music_lyrics_custom_font_summary_default">기본 시스템 글꼴 (.ttf 또는 .otf 글꼴 파일을 업로드하려면 탭하세요)</string>
   <string name="morphe_music_lyrics_custom_font_summary_active">활성 글꼴: %s</string>
@@ -827,9 +852,10 @@ LOGIN_INFO"</string>
   <string name="morphe_music_lyrics_local_romanization_dict_unidict">중국 및 광둥어 문자 (UniDict, ~8 MB)</string>
   <string name="morphe_music_lyrics_local_romanization_dict_chinese">중국 단어 (pinyin-pro, ~17 MB)</string>
   <string name="morphe_music_lyrics_local_romanization_dict_jieba">중국어 단어 분절 (jieba, ~5 MB)</string>
-  <string name="morphe_music_lyrics_local_romanization_dict_cldr">그리스어, 슬라브어 키릴 문자 (러시아, 우크라이나, 불가리아, 세르비아, 벨라루시, 마케도니아 포함), 조지아어, 아르메니아어, 히브리어, 아랍어, 암하라어, 시리아어 음차 (CLDR, ~0.5 MB)</string>
+  <string name="morphe_music_lyrics_local_romanization_dict_cldr">그리스어, 슬라브 키릴 문자(러시아어, 우크라이나어, 불가리아어, 세르비아어, 벨라루스어, 마케도니아어 포함), 조지아어, 아르메니아어, 히브리어, 아랍어, 암하라어, 시리아어 및 9가지 인도 문자(데바나가리, 벵골, 구자라트, 구르무키, 칸나다, 말라얄람, 오리야, 타밀, 텔루구) 전사; BGN/PCGN 읽기 스타일 선택 사항 (CLDR, ~0.5 MB)</string>
   <string name="morphe_music_lyrics_local_romanization_dict_stopwords_iso">불용어 ISO: 워드 클라우드에 사용되는 58개 언어의 기능어 (~0.2 MB)</string>
   <string name="morphe_music_lyrics_local_romanization_dict_proper_nouns">고유 명사: 워드 클라우드에 사용되는 400개 이상의 언어로 된 인물, 장소 및 조직 이름 (~68 MB)</string>
+  <string name="morphe_music_lyrics_local_romanization_dict_thai">로컬 세그멘테이션을 위한 태국어 단어 + RTGS (PyThaiNLP words_th, ~1 MB)</string>
   <string name="morphe_music_lyrics_local_romanization_dict_building">%1$s 읽는 중: %2$s%%</string>
   <string name="morphe_music_lyrics_show_refresh_button_title">새로고침 버튼 표시하기</string>
   <string name="morphe_music_lyrics_show_refresh_button_summary">버튼을 탭하여 다음 우선순위의 가사 제공자로 전환할 수 있고, 길게 탭하면 노래 제목과 아티스트로 가사를 검색할 수 있습니다</string>
@@ -919,8 +945,8 @@ LOGIN_INFO"</string>
   <string name="morphe_music_lyrics_text_filter_summary">원본 가사 텍스트에만 적용되는 정규식입니다. 번역이나 로마자 표기에는 적용되지 않습니다. 비워두면 비활성화됩니다</string>
   <string name="morphe_music_lyrics_credit_line_regex_title">정보 줄 마커</string>
   <string name="morphe_music_lyrics_credit_line_regex_summary">가사가 잘못 필터링되어 하단으로 내려가는 경우 이 설정을 조정하거나 비워 두세요. 쉼표로 구분된 마커: 마커가 포함된 줄에 콜론(:)이 뒤따르면 해당 줄은 크레딧 정보로 간주되어 하단에 표시됩니다. 비워두면 비활성화됩니다</string>
-  <string name="morphe_music_lyrics_force_capitalize_title">첫 글자 대문자로 표시하기</string>
-  <string name="morphe_music_lyrics_force_capitalize_summary">각 가사 줄의 첫 글자를 대문자로 표시합니다</string>
+  <string name="morphe_music_lyrics_force_capitalize_title">텍스트 정규화</string>
+  <string name="morphe_music_lyrics_force_capitalize_summary">가사 대문자 표기를 표준화합니다. 각 줄의 첫 글자, 대명사 \"I\" 및 일반적인 라틴어, 키릴 문자, 그리스어 약어는 대문자로 바꾸는 반면, i.e./e.g./т.д./π.χ.는 소문자로 유지하고 의도적으로 대소문자가 혼합된 단어는 그대로 둡니다</string>
   <string name="morphe_music_lyrics_strip_trailing_punctuation_title">끝 문장 부호 제거하기</string>
   <string name="morphe_music_lyrics_strip_trailing_punctuation_summary">가사 줄 끝에 있는 마침표, 쉼표, 콜론 및 세미콜론을 제거합니다. 물음표, 느낌표, 말줄임표, 따옴표 및 괄호는 유지됩니다</string>
   <string name="morphe_music_lyrics_han_form_title">중국어 간체/번체 변환</string>
@@ -950,6 +976,7 @@ LOGIN_INFO"</string>
   <string name="morphe_music_lyrics_romanization_target_language">"로마자 표기 또는 음역 대상 언어:
 %s"</string>
   <string name="morphe_music_lyrics_translate_failed">가사를 번역할 수 없습니다</string>
+  <string name="morphe_music_lyrics_translate_failed_reason">가사를 번역할 수 없습니다: %s</string>
   <string name="morphe_music_lyrics_romanize_hide">로마자 표기됨</string>
   <string name="morphe_romanize_language_DEFAULT">자동</string>
   <string name="morphe_music_lyrics_romanizing">로마자 표기 중…</string>
@@ -986,6 +1013,7 @@ LOGIN_INFO"</string>
   <string name="morphe_music_lyrics_source_advice_summary">사용하는 제공자만 활성화하거나 기본값을 유지하세요 - 지속적인 요청은 소규모 커뮤니티 가사 사이트에 과부하를 줄 수 있습니다</string>
   <string name="morphe_music_lyrics_hide_info_title">크레딧 라인 숨기기</string>
   <string name="morphe_music_lyrics_hide_info_summary">가사 아래에 표시되는 크레딧 라인을 숨깁니다</string>
+  <string name="morphe_music_lyrics_save_not_allowed">Spicy Lyrics는 가사를 파일로 내보내는 것을 허용하지 않습니다</string>
   <string name="morphe_music_lyrics_swap_trans_roma_title">번역과 로마자 표기 위치 바꾸기</string>
   <string name="morphe_music_lyrics_swap_trans_roma_summary">번역을 가사 위에 표시합니다; 독음과 로마자 표기는 아래에 유지됩니다</string>
   <string name="morphe_music_lyrics_alignment_mode_title">가사 정렬</string>
@@ -1008,6 +1036,7 @@ LOGIN_INFO"</string>
   <string name="morphe_music_lyrics_ai_prompt_dialog_hint">자리 표시자: {task}, {language}, {title}, {artist}, {count}, {lines}. 알 수 없는 항목은 입력한 그대로 유지됩니다</string>
   <string name="morphe_music_lyrics_ai_prompt_toast_endpoint_invalid">설정이 저장되었지만, 아직 AI 엔드포인트를 사용할 수 없습니다</string>
   <string name="morphe_music_lyrics_ai_config_toast_saved">설정이 저장되었습니다</string>
+  <string name="morphe_music_lyrics_ai_config_toast_slot_saved">%1$s 슬롯에 저장되었습니다</string>
   <string name="morphe_music_lyrics_ai_config_toast_reset">설정을 기본값으로 초기화하였습니다</string>
   <string name="morphe_music_lyrics_ai_config_status_invalid_url">기본 URL은 http:// 또는 https://로 시작해야 합니다</string>
   <string name="morphe_music_lyrics_ai_config_status_invalid">설정이 불완전하거나 제공자가 설정을 거부하였습니다</string>
@@ -1030,8 +1059,11 @@ LOGIN_INFO"</string>
   <string name="morphe_music_lyrics_ai_config_extra_headers_label">추가 요청 헤더 (선택 사항 JSON)</string>
   <string name="morphe_music_lyrics_ai_config_extra_headers_hint">이름과 값을 모두 큰따옴표로 묶어 입력하세요 (예시: {\"api-key\": \"abc\"}). 따옴표로 묶지 않은 값에 /, : 또는 숫자가 포함되어 있으면 입력이 거부됩니다. 값을 비워 두면 해당 헤더가 제거됩니다</string>
   <string name="morphe_music_lyrics_ai_config_extra_body_hint">이름과 값을 큰따옴표로 묶어 입력하세요 (예시: {\"temperature\": 0.3}). 따옴표로 묶지 않은 값에 / 또는 :가 포함되어 있으면 입력이 거부됩니다. 모델과 메시지는 여기에서 설정할 수 없습니다</string>
+  <string name="morphe_music_lyrics_ai_config_protocol_label">프로토콜</string>
+  <string name="morphe_music_lyrics_ai_config_protocol_title">프로토콜 선택</string>
   <string name="morphe_music_lyrics_ai_config_reasoning_effort">추론 강도</string>
   <string name="morphe_music_lyrics_ai_config_reasoning_effort_default">기본값</string>
+  <string name="morphe_music_lyrics_ai_config_reasoning_effort_xhigh">매우 높음</string>
   <string name="morphe_music_lyrics_ai_config_deepl_key_label">인증 키 (무료 또는 프로)</string>
   <string name="morphe_music_lyrics_ai_section_failed">AI가 이 트랙의 구간을 감지하지 못했습니다</string>
   <string name="morphe_music_lyrics_ai_section_detecting">감지하는 중</string>
@@ -1136,9 +1168,8 @@ LOGIN_INFO"</string>
   <string name="morphe_music_smart_loudness_auto_limit_summary">부스트를 +2 dB로 제한합니다. 이 기능 없이 더 높은 부스트를 사용하려면 확인이 필요합니다</string>
   <string name="morphe_music_smart_loudness_confirm_gain">조용한 트랙을 최대 +%s dB까지 부스트하시겠습니까? 큰 소리 부분은 압축되고 크로스페이드가 겹치는 트랙을 제한하지만, 오디오 클리핑 및 왜곡이 발생할 수 있습니다.</string>
   <string name="morphe_music_smart_loudness_song_boost">곡 볼륨 부스트</string>
-  <string name="morphe_music_smart_loudness_song_boost_summary">모든 곡의 볼륨을 최대 진폭의 2배(+6 dB)까지 높입니다. 큰 소리 부분은 압축됩니다</string>
-  <string name="morphe_music_smart_loudness_song_boost_confirm">모든 곡을 %s%% 부스트하시겠습니까? 큰 소리 부분은 압축되지만, 오디오 왜곡이 발생할 수 있습니다. 높은 볼륨은 청력, 스피커 및 헤드폰에 손상을 줄 수 있습니다.</string>
-  <string name="morphe_music_smart_loudness_confirm_gain">조용한 트랙의 볼륨을 최대 +%1$s dB까지 높이시겠습니까? 큰 부분은 압축되고 크로스페이드가 중첩되는 트랙을 제한하지만, 여전히 오디오 클리핑 및 왜곡이 발생할 수 있습니다.</string>
+  <string name="morphe_music_smart_loudness_song_boost_summary">신호 진폭을 최대 2배(+6 dB)까지 높입니다. 게인이 너무 높으면 특히 소리가 큰 트랙에서 클리핑이 발생할 수 있습니다.</string>
+  <string name="morphe_music_smart_loudness_song_boost_confirm">모든 곡을 %s%%만큼 증폭하시겠습니까? 게인이 높으면 클리핑과 왜곡이 발생할 수 있습니다. 높은 볼륨은 청력, 스피커 및 헤드폰에 손상을 줄 수 있습니다.</string>
   <!-- interaction.downloads.smartDownloadsPatch -->
   <string name="morphe_music_smart_downloads_screen_title">스마트 다운로드</string>
   <string name="morphe_music_smart_downloads_screen_summary">자주 재생하는 곡을 자동으로 다운로드합니다</string>

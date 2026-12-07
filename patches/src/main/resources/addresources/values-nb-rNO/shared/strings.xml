@@ -27,6 +27,8 @@ Second \"item\" text"</string>
   <string name="morphe_settings_save">Lagre</string>
   <string name="morphe_settings_reset">Tilbakestill</string>
   <string name="morphe_settings_reset_color">Tilbakestill farge</string>
+  <string name="morphe_settings_move_up">Flytt opp</string>
+  <string name="morphe_settings_move_down">Flytt ned</string>
   <string name="morphe_settings_color_invalid">Ugyldig farge</string>
   <string name="morphe_settings_restart_title">Omstart kreves</string>
   <string name="morphe_settings_restart_dialog_message">Start appen på nytt for at denne endringen skal tre i kraft</string>
@@ -37,6 +39,7 @@ Second \"item\" text"</string>
   <string name="morphe_settings_import_failure_parse">Import mislyktes: %s</string>
   <string name="morphe_settings_navigate_up">Naviger opp</string>
   <string name="morphe_settings_search_hint">Søk i innstillinger</string>
+  <string name="morphe_settings_search_idle_description">Søk i Morphe-innstillinger</string>
   <string name="morphe_settings_screen_info_title">Om</string>
   <string name="morphe_settings_search_no_results_title">Ingen resultater funnet for \'%s\'</string>
   <string name="morphe_settings_search_no_results_summary">Prøv et annet nøkkelord</string>
@@ -73,6 +76,7 @@ Second \"item\" text"</string>
   <string name="morphe_show_menu_icons_title">Vis Morphe-innstillingsikoner</string>
   <string name="morphe_settings_menu_copy_path">Kopiert: %s</string>
   <string name="morphe_language_title">Morphe språk</string>
+  <string name="morphe_language_ai_hint">Bruk appen på et annet språk enn telefonen</string>
   <string name="morphe_language_user_dialog_message">"Oversettelser for noen språk kan mangle eller være ufullstendige.
 
 For å oversette nye språk eller forbedre de eksisterende oversettelsene, besøk morphe.software/translate"</string>
@@ -202,6 +206,7 @@ App-atferden ser ikke ut til å være styrt av et funksjonsflagg"</string>
 Atferden forsvant tidligere i søket, så mer enn ett flagg kan være involvert, eller ett av svarene var feil"</string>
   <!-- Could be its own resource file, but for simplicity it's shared among all apps. -->
   <!-- misc.gms.gmsCoreSupportResourcePatch -->
+  <string name="microg_settings_ai_hint">Administrer pålogging til Google-konto, GmsCore og innstillinger for push-varslinger i bakgrunnen</string>
   <string name="microg_settings_summary">Åpne MicroG-innstillingene</string>
   <!-- Translations of this should not be longer than the original English text, otherwise the text can be clipped and not entirely shown. -->
   <string name="gms_core_toast_not_installed_message">MicroG er ikke installert. Installer det</string>
@@ -297,4 +302,42 @@ Hvis du vil ha den mest problemfrie opplevelsen, må du &lt;b&gt;avinstallere&lt
   <string name="morphe_settings_remove">Fjern</string>
   <string name="morphe_settings_update">Oppdater</string>
   <!-- Settings assistant -->
+  <string name="morphe_settings_assistant_title">Beskriv hva du ønsker</string>
+  <string name="morphe_settings_assistant_summary_gemini">Gemini finner de riktige innstillingene for deg</string>
+  <string name="morphe_settings_assistant_summary_search">Finn de riktige innstillingene ved å beskrive dem</string>
+  <string name="morphe_settings_assistant_summary_local">AI-søk på telefonen din finner innstillinger basert på hva du mener</string>
+  <string name="morphe_settings_assistant_suggestions">AI-forslag</string>
+  <string name="morphe_settings_assistant_best_matches">Beste treff</string>
+  <string name="morphe_settings_ai_search_title">AI-søk</string>
+  <string name="morphe_settings_ai_search_summary_gemini_nano">Finn innstillinger ved å beskrive hva du ønsker. Bruker Gemini Nano på enheten</string>
+  <string name="morphe_settings_ai_search_summary_embedding_gemma">Finn innstillinger ved å beskrive hva du ønsker. Bruker Gemma AI på enheten</string>
+  <string name="morphe_settings_ai_search_summary_unavailable">AI-søk er tilgjengelig på nyere telefoner</string>
+  <string name="morphe_settings_ai_search_delete_title">Slette nedlastingen av AI-søk?</string>
+  <string name="morphe_settings_ai_search_delete_message">Frigjør %s. Hvis du slår på AI-søk igjen, lastes det ned på nytt via Wi-Fi.</string>
+  <string name="morphe_settings_ai_search_delete_confirm">Slett</string>
+  <string name="morphe_settings_ai_search_delete_keep">Behold</string>
+  <string name="morphe_settings_assistant_downloading">Klargjør Gemini… %d%%</string>
+  <string name="morphe_settings_assistant_downloading_starting">Klargjør Gemini…</string>
+  <string name="morphe_settings_assistant_looking">Søker i %1$s…</string>
+  <string name="morphe_settings_assistant_unavailable">Smarte svar krever en telefon med Gemini Nano. Bruker søk i stedet</string>
+  <string name="morphe_settings_assistant_unavailable_download">Denne telefonen har ikke Gemini Nano. Last ned AI-søk for å finne innstillinger basert på hva du mener, eller fortsett å bruke ordsøk</string>
+  <string name="morphe_settings_assistant_model_failed">AI-søk kunne ikke startes på denne telefonen. Bruker ordsøk i stedet</string>
+  <string name="morphe_settings_assistant_model_download">Last ned AI-søk</string>
+  <string name="morphe_settings_assistant_model_download_title">Last ned AI-søk?</string>
+  <string name="morphe_settings_assistant_model_download_message">AI-søk finner innstillinger basert på hva du mener, ikke bare ordene du skriver. Den laster ned %s én gang og kjører på telefonen din, slik at det du skriver aldri forlater den.</string>
+  <string name="morphe_settings_assistant_model_download_confirm">Last ned</string>
+  <string name="morphe_settings_assistant_model_cancel">Avbryt nedlasting</string>
+  <string name="morphe_settings_assistant_model_downloading">Laster ned AI-søk… %d%%</string>
+  <string name="morphe_settings_assistant_model_verifying">Kontrollerer nedlastingen…</string>
+  <string name="morphe_settings_assistant_model_loading">Starter AI-søk…</string>
+  <string name="morphe_settings_assistant_model_indexing">Forbereder AI-søk… %d%%</string>
+  <string name="morphe_settings_assistant_model_download_failed">Nedlasting mislyktes. Kontroller tilkoblingen og prøv på nytt.</string>
+  <string name="morphe_settings_assistant_model_no_space">Ikke nok lagringsplass. Nedlastingen krever %s ledig.</string>
+  <string name="morphe_settings_assistant_no_match">Morphe kan ikke gjøre det ennå</string>
+  <string name="morphe_settings_assistant_reason_match">Samsvarer med «%s»</string>
+  <string name="morphe_settings_assistant_linked_reason">Nevnt av %1$s ovenfor</string>
+  <string name="morphe_settings_assistant_more">Andre innstillinger som kan hjelpe</string>
+  <string name="morphe_settings_assistant_builtin_header">I %1$s sine egne innstillinger</string>
+  <string name="morphe_settings_assistant_builtin_help">Trykk for å åpne %1$s sine innstillinger, og følg deretter banen.</string>
+  <string name="morphe_settings_assistant_builtin_open_cd">%1$s, åpne %2$s-innstillinger</string>
 </resources>

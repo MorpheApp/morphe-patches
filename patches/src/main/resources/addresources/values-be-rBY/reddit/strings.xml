@@ -139,6 +139,7 @@ Second \"item\" text"</string>
   <string name="morphe_keep_feed_position_summary">Захоўвае стужку ў той жа пазіцыі пасля закрыцця паста, выявы або відэа, замест таго, каб перамясціць адкрыты паст уверх</string>
   <!-- layout.flair.flairFiltersPatch -->
   <string name="morphe_flair_filters_title">Фільтры флэраў</string>
+  <string name="morphe_flair_filters_ai_hint">Блакаваць або прыглушаць пасты з пэўнымі тэгамі тэм у сабрэдыцеを</string>
   <string name="morphe_flair_filters_summary">Схаваць пасты ў стужцы з флэрам супольнасці. Пры супаданні рэгістр ігнаруецца</string>
   <string name="morphe_flair_filters_hint">супольнасць::флер</string>
   <string name="morphe_flair_filters_empty">Няма фільтраў флэраў</string>
@@ -267,6 +268,7 @@ Second \"item\" text"</string>
   <string name="morphe_swipe_up_for_comments_summary">Свайп ўверх у праглядальніку медыя адкрывае каментарыі замест наступнага паста. Свайпайце ўбок для пераходу да наступнага паста</string>
   <!-- layout.modern.disableModernHomePatch -->
   <string name="morphe_disable_modern_home_title">Адключаць сучасны інтэрфейс галоўнай старонкі</string>
+  <string name="morphe_disable_modern_home_ai_hint">Аднавіць класічны выгляд галоўнай стужкі без ўкладак \"Для вас\" і \"Падпіскі\"</string>
   <!-- layout.modern.hideHomeTabsPatch -->
   <string name="morphe_hide_following_tab_title">Схаваць ўкладку \"Падпіскі\"</string>
   <string name="morphe_hide_following_tab_summary">Схаваць ўкладку \"Падпіскі\" галоўнай стужкі</string>
@@ -495,6 +497,7 @@ Second \"item\" text"</string>
   <string name="morphe_theme_accent_color_title">Свой акцэнтны колер</string>
   <string name="morphe_theme_accent_color_summary">Колер спасылак, падсветкі, аранжавага колеру галасавання \"за\" і запоўненых кнопак</string>
   <string name="morphe_theme_dark_title">Цёмная тэма: асноўны фон</string>
+  <string name="morphe_theme_dark_ai_hint">Змяніць колер старонкі ў цёмным рэжыме, уключаючы чысты чорны AMOLED або Catppuccin</string>
   <string name="morphe_theme_dark_summary">За стрычкамі навін, пастамі і каментарамі</string>
   <string name="morphe_theme_dark_color_title">Свой цёмны фон</string>
   <string name="morphe_theme_dark_color_summary">Колер фона цёмнай тэмы</string>
@@ -520,6 +523,7 @@ Second \"item\" text"</string>
   <string name="morphe_video_pip_summary_on">Пры выхадзе з праграмы падчас прайгравання відэа на ўвесь экран яно адкрыецца ў маленькім акне</string>
   <string name="morphe_video_pip_summary_off">Відэа на ўвесь экран ставяцца на паўзу пры выхадзе з праграмы</string>
   <string name="morphe_video_background_playback_title">Фонавае прайграванне</string>
+  <string name="morphe_video_background_playback_ai_hint">Працягваць прайграванне гуку відэа пры выключаным экране або пасля пераключэння праграм</string>
   <string name="morphe_video_background_playback_summary_on">Калі маленькае акно не адкрываецца, відэа на ўвесь экран працягвае прайграваць гук пасля выхаду з праграмы. Паўзабіце яго з паведамлення</string>
   <string name="morphe_video_background_playback_summary_off">Відэа на ўвесь экран спыняецца пры выхадзе з праграмы</string>
   <string name="morphe_video_pip_skip_nsfw_title">Прапускаць NSFW-відэа</string>
@@ -662,4 +666,77 @@ Second \"item\" text"</string>
   <!-- Shared Reddit strings -->
   <string name="morphe_filters_saved">Абнавіце стужку, каб прымяніць змены</string>
   <!-- misc.assistant.settingsAssistantPatch -->
+  <string name="morphe_settings_assistant_hint">напрыклад, зрабіць ніжнюю панэль празрыстай, спыніць аўтазапуск відэа</string>
+  <string name="morphe_settings_assistant_offtopic_note">Я знаходжу толькі налады для налады і мадыфікацыі праграмы %1$s. Паспрабуйце нешта накшталт \"схаваць рэкламныя пасты\" або \"зрабіць панэль празрыстай\".</string>
+  <string name="morphe_navigation_bar_tabs_ai_hint">Адкрывае рэдактар: перацягвайце кнопкі, каб змяніць іх парадность, націсніце \"Выдаліць\", каб схаваць кнопку, выкарыстоўвайце \"Дадаць\", каб вернуць Пошук, Чат, Стварыць або Уваходныя, або дадаць спасылку на супольнасць. Перазапусціце Reddit пасля захавання.</string>
+  <string name="morphe_finer_text_size_ai_hint">Адкрывае паўсувак памераў тэксту Reddit з больш дакладнымі крокамі ад 85% да 200%.</string>
+  <string name="morphe_reddit_builtin_dark_mode_title">Цёмны рэжым</string>
+  <string name="morphe_reddit_builtin_dark_mode_path">Налады &gt; Цёмны рэжым &gt; Цёмны рэжым</string>
+  <string name="morphe_reddit_builtin_dark_mode_does">Пераключае Reddit паміж светлым і цёмным рэжымамі.</string>
+  <string name="morphe_reddit_builtin_auto_dark_mode_title">Аўтаматычны цёмны рэжым</string>
+  <string name="morphe_reddit_builtin_auto_dark_mode_path">Налады &gt; Цёмны рэжым &gt; Аўтаматычны цёмны рэжым</string>
+  <string name="morphe_reddit_builtin_auto_dark_mode_does">Слідуе за цёмным рэжымам вашага тэлефона або пераключаецца пры восходзе і заходзе сонца.</string>
+  <string name="morphe_reddit_builtin_themes_title">Светлая і цёмная тэмы</string>
+  <string name="morphe_reddit_builtin_themes_path">Налады &gt; Цёмны рэжым &gt; Светлая тэма / Цёмная тэма</string>
+  <string name="morphe_reddit_builtin_themes_does">Выбірае каляровую тэму Reddit, напрыклад, Ночную або Паўночную (AMOLED).</string>
+  <string name="morphe_reddit_builtin_default_view_title">Віддмелг па памілчанні</string>
+  <string name="morphe_reddit_builtin_default_view_path">Налады &gt; Параметры прагляду &gt; Віддмелг па памілчанні</string>
+  <string name="morphe_reddit_builtin_default_view_does">Паказвае стужкі ў выглядзе вялікіх карт або кампактных радкоў.</string>
+  <string name="morphe_reddit_builtin_thumbnails_title">Мініатюры</string>
+  <string name="morphe_reddit_builtin_thumbnails_path">Налады &gt; Параметры прагляду &gt; Мініатюры</string>
+  <string name="morphe_reddit_builtin_thumbnails_does">Заўсёды паказваць, ніколі не паказваць або выкарыстоўваць налады супольнасці для мініатюр пастоў.</string>
+  <string name="morphe_reddit_builtin_show_mature_title">Паказваць кантэнт для дарослых</string>
+  <string name="morphe_reddit_builtin_show_mature_path">Налады &gt; Параметры прагляду &gt; Паказваць кантэнт для дарослых</string>
+  <string name="morphe_reddit_builtin_show_mature_does">Паказвае або схаўвае пасты для дарослых (NSFW). Вам трэба пацвердзіць, што вам больш за 18 гадоў.</string>
+  <string name="morphe_reddit_builtin_blur_mature_title">Размыць медыя для дарослых</string>
+  <string name="morphe_reddit_builtin_blur_mature_path">Налады &gt; Параметры прагляду &gt; Размыць медыя для дарослых да моманту націскання для прагляду</string>
+  <string name="morphe_reddit_builtin_blur_mature_does">Размывае выявы і відэа для дарослых да моманту націскання на іх.</string>
+  <string name="morphe_reddit_builtin_low_data_title">Рэжым эканоміі трафіку</string>
+  <string name="morphe_reddit_builtin_low_data_path">Налады &gt; Выкарыстанне даных &gt; Рэжым эканоміі трафіку</string>
+  <string name="morphe_reddit_builtin_low_data_does">Выкарыстоўвае менш даных для відэа, выяў і анімацый.</string>
+  <string name="morphe_reddit_builtin_text_size_title">Павялічыць памер тэксту</string>
+  <string name="morphe_reddit_builtin_text_size_path">Налады &gt; Спецыяльныя магчымасці &gt; Павялічыць памер тэксту</string>
+  <string name="morphe_reddit_builtin_text_size_does">Робіць тэкст Reddit большім або меншым.</string>
+  <string name="morphe_reddit_builtin_autoplay_videos_title">Аўтаматычны запуск папярэдняга прагляду відэа</string>
+  <string name="morphe_reddit_builtin_autoplay_videos_path">Налады &gt; Спецыяльныя магчымасці &gt; Медыя і анімацыі &gt; Аўтаматычны запуск папярэдняга прагляду відэа</string>
+  <string name="morphe_reddit_builtin_autoplay_videos_does">Запускае відэа аўтаматычна заўсёды, толькі праз Wi-Fi або ніколі.</string>
+  <string name="morphe_reddit_builtin_autoplay_gifs_title">Аўтаматычны запуск анімаваных выяваў</string>
+  <string name="morphe_reddit_builtin_autoplay_gifs_path">Налады &gt; Спецыяльныя магчымасці &gt; Медыя і анімацыі &gt; Аўтаматычны запуск анімаваных выяваў</string>
+  <string name="morphe_reddit_builtin_autoplay_gifs_does">Запускае GIF-анімацыі аўтаматычна.</string>
+  <string name="morphe_reddit_builtin_reduce_motion_title">Зменшыць рух</string>
+  <string name="morphe_reddit_builtin_reduce_motion_path">Налады &gt; Спецыяльныя магчымасці &gt; Медыя і анімацыі &gt; Зменшыць рух</string>
+  <string name="morphe_reddit_builtin_reduce_motion_does">Адключае другарадныя анімацыі і пераходы па экране.</string>
+  <string name="morphe_reddit_builtin_language_title">Мова і пераклады</string>
+  <string name="morphe_reddit_builtin_language_path">Налады &gt; Налады мовы &gt; Мова і пераклады</string>
+  <string name="morphe_reddit_builtin_language_does">Усталёўвае мову праграмы, мовы, на якіх вы чытаеце, і пераклады.</string>
+  <string name="morphe_reddit_builtin_open_links_title">Адкрываць спасылкі</string>
+  <string name="morphe_reddit_builtin_open_links_path">Налады &gt; Дадатковыя &gt; Адкрываць спасылкі</string>
+  <string name="morphe_reddit_builtin_open_links_does">Адкрывае вэб-спасылкі ўнутры Reddit або ў вашым браўзеры па змаўчанні.</string>
+  <string name="morphe_reddit_builtin_comment_sort_title">Параметры сартавання каментарыяў па змаўчанні</string>
+  <string name="morphe_reddit_builtin_comment_sort_path">Налады &gt; Дадаткова &gt; Параметры сартавання каментарыяў па змаўчанні</string>
+  <string name="morphe_reddit_builtin_comment_sort_does">Па змаўчанні сартуе каментарыі па крытэрыях \"Найлепшыя\", \"Верхнія\", \"Новыя\", \"Старыя\" і іншых.</string>
+  <string name="morphe_reddit_builtin_comment_jump_title">Кнопка пераскоку па каментарыях</string>
+  <string name="morphe_reddit_builtin_comment_jump_path">Налады &gt; Дадаткова &gt; Кнопка пераскоку па каментарыях</string>
+  <string name="morphe_reddit_builtin_comment_jump_does">Паказвае кнопку, якая перашкакуе да наступнага каментарыя верхняга ўзроўню.</string>
+  <string name="morphe_reddit_builtin_keyword_highlights_title">Падсветка ключавых слоў у каментарыях</string>
+  <string name="morphe_reddit_builtin_keyword_highlights_path">Налады &gt; Дадаткова &gt; Падсветка ключавых слоў у каментарыях</string>
+  <string name="morphe_reddit_builtin_keyword_highlights_does">Падсвечвае ключавыя словы ў каментарыях, на якія можна націснуць для пошуку.</string>
+  <string name="morphe_reddit_builtin_image_attribution_title">Атрыбуцыя захаваных выяваў</string>
+  <string name="morphe_reddit_builtin_image_attribution_path">Налады &gt; Додатковыя &gt; Атрыбуцыя захаваных выяваў</string>
+  <string name="morphe_reddit_builtin_image_attribution_does">Дадае атрыбуцыю Reddit да выяваў, якія вы захоўваеце або дзеліцеся імі.</string>
+  <string name="morphe_reddit_builtin_notifications_title">Апавешчэнні</string>
+  <string name="morphe_reddit_builtin_notifications_path">Налады &gt; Налады ўліковава запісу &gt; Кіраванне апавешчэннямі</string>
+  <string name="morphe_reddit_builtin_notifications_does">Вызначае, якія паведамленні і актыўнасць будуць адпраўляць вам push-апавешчэнні або апавешчэнні ў паштовую скрыню.</string>
+  <string name="morphe_reddit_builtin_chat_permissions_title">Дазволы чата</string>
+  <string name="morphe_reddit_builtin_chat_permissions_path">Налады &gt; Налады ўліковава запісу &gt; Дазволы чата</string>
+  <string name="morphe_reddit_builtin_chat_permissions_does">Кіруе тым, хто можа адпраўляць вам паведамленні ў чаце і запыты на чат.</string>
+  <string name="morphe_reddit_builtin_muted_communities_title">Заглушаныя супольнасці</string>
+  <string name="morphe_reddit_builtin_muted_communities_path">Налады &gt; Налады ўліковага запісу &gt; Кіраваць заглушанымі супольнасцямі</string>
+  <string name="morphe_reddit_builtin_muted_communities_does">Спіс супольнасцей, якія вы заглушылі, каб яны не з\'яўляліся ў вашых стужках.</string>
+  <string name="morphe_reddit_builtin_blocked_accounts_title">Заблакаваныя ўліковыя запісы</string>
+  <string name="morphe_reddit_builtin_blocked_accounts_path">Налады &gt; Налады ўліковага запісу &gt; Кіраваць заблакаванымі ўліковымі запісамі</string>
+  <string name="morphe_reddit_builtin_blocked_accounts_does">Спіс і разблакіроўка ўліковых запісаў, якія вы заблакавалі.</string>
+  <string name="morphe_reddit_builtin_account_title">Налады ўліковага запісу</string>
+  <string name="morphe_reddit_builtin_account_path">Налады &gt; Налады ўліковага запісу</string>
+  <string name="morphe_reddit_builtin_account_does">Электронная пошта, пароль, падключаныя ўліхоўкі і месцазнаходжанне.</string>
 </resources>

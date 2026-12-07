@@ -21,6 +21,7 @@ Second \"item\" text"</string>
 -->
 <resources>
   <string name="morphe_sb_enabled_title">Омогући SponsorBlock</string>
+  <string name="morphe_sb_enabled_ai_hint">Аутоматски прескочи спонзоре, уводе, одјаве и друге сегменте</string>
   <string name="morphe_sb_enabled_summary">SponsorBlock је систем заснован на доприносима корисника и служи за прескакање досадних делова YouTube видеа</string>
   <string name="morphe_sb_voting_button_title">Прикажи дугме за гласање</string>
   <string name="morphe_sb_voting_button_summary">Додаје дугме за гласање за или против сегмената</string>
@@ -152,6 +153,7 @@ Second \"item\" text"</string>
   <string name="morphe_sb_vote_failed_timeout">Није могуће гласати за сегмент (API истекао)</string>
   <string name="morphe_sb_vote_failed_unknown_error">Није могуће гласати за сегмент (статус: %1$s %2$s)</string>
   <string name="morphe_sb_vote_failed_forbidden">Није могуће гласати за сегмент: %s</string>
+  <string name="morphe_sb_vote_title">Гласај за сегменте</string>
   <string name="morphe_sb_vote_category">Промени категорију</string>
   <string name="morphe_sb_vote_no_segments">Нема ниједног сегмента за гласање</string>
   <!-- A segment start and end time, such as "02:10 to 03:40". -->

@@ -25,6 +25,7 @@ Second \"item\" text"</string>
 <resources>
   <!-- layout.theme.splashAnimationPatch -->
   <string name="morphe_splash_screen_style_title">ئەنیمەیشنی دەستپێکردن</string>
+  <string name="morphe_splash_screen_style_ai_hint">لۆگۆ ئەنیمەیشنەکەی کە لە کاتی کردنەوەی ئەپەکەدا دەردەکەوێت</string>
   <string name="morphe_splash_screen_style_entry_1">لەکارخراو</string>
   <string name="morphe_splash_screen_style_entry_2">ڕەنگ</string>
   <string name="morphe_splash_screen_style_entry_3">ڕەنگی Morphe</string>
@@ -34,6 +35,7 @@ Second \"item\" text"</string>
   <string name="morphe_restart_first_run">دەستپێکردنەوە بۆ تەواوکردنی ئامادەکردن</string>
   <!-- layout.branding.baseCustomBrandingPatch -->
   <string name="morphe_custom_branding_name_title">ناوی ئەپ</string>
+  <string name="morphe_custom_branding_name_ai_hint">ئەو ناوەی کە لە ژێر ئایکۆنی ئەپەکەدا لە لۆنچەر دەردەکەوێت</string>
   <!-- layout.theme.baseThemePatch -->
   <string name="morphe_theme_color_dark_title">پاشبنەمای تێمای تاریک</string>
   <string name="morphe_theme_color_dark_entry_2">ڕەشی بێگەرد</string>
@@ -99,6 +101,7 @@ Second \"item\" text"</string>
 
 بۆ گۆڕینی وێنۆکەکە لە هەموو شوێنێک، دووبارە پاتچ بکەرەوە و بژاردەی پاتچی 'App icon' بگۆڕە"</string>
   <string name="morphe_custom_branding_notification_icon_title">وێنۆکەی ئاگانامە</string>
+  <string name="morphe_custom_branding_notification_icon_ai_hint">ئایکۆنە بچووکەکە لە شریتی ئاگادارکردنەوە و ئاگادارکردنەوەکاندا</string>
   <string name="morphe_custom_branding_notification_icon_entry_1">هاوتاکردنی وێنۆکەی ئەپ</string>
   <string name="morphe_custom_branding_notification_icon_entry_3">Morphe play</string>
   <!-- misc.dns.checkWatchHistoryDomainNameResolutionPatch -->
@@ -110,6 +113,7 @@ Second \"item\" text"</string>
   <string name="morphe_spoof_video_streams_summary">"کێشەکانی لێدانی ڤیدیۆ بۆ زۆربەی بەکارهێنەران چاک دەکات لە ڕێگەی داواکردنی ستریمێکی ڤیدیۆی گونجاو
 
 ئەگەر تۆ بەکارهێنەری YouTube Premium بیت، ڕەنگە ئەم ڕێکخستنە پێویست نەبێت"</string>
+  <string name="morphe_spoof_video_streams_ai_hint">چاککردنی ئەو ڤیدیۆیانەی کە لێنادرێن، یان بەردەوام لۆد دەکەن، یان هەڵەی لێدان دەدەن یان دەڵێت \'ناوەڕۆکەکە بەردەست نییە\'</string>
   <string name="morphe_spoof_video_streams_no_clients_toast">نەتوانرا هیچ ڕەوتێکی کلاینت بهێنرێت</string>
   <!-- 'Default client' must use the same translation as morphe_spoof_video_streams_client_type_title -->
   <string name="morphe_spoof_video_streams_client_failing_dialog_title">کلاینتی پێشنیارکراو کار ناکات</string>
@@ -237,6 +241,7 @@ document.addEventListener('DOMContentLoaded', () =&gt; {
   <string name="morphe_disable_notification_media_seekbar_title">ناچالاککردنی seekbar</string>
   <string name="morphe_disable_notification_media_seekbar_summary">ڕێگە نادات seekbar ڕابکێشرێت لەسەر شاشەی قفڵ و پانێڵی ئاگانامە</string>
   <string name="morphe_seek_notification_media_prev_next_title">گەڕان بە دوگمەکانی پێشوو و دواتر</string>
+  <string name="morphe_seek_notification_media_prev_next_ai_hint">کردنی دوگمەکانی ئاگادارکردنەوە و شاشەی قفڵ بۆ ئەوەی لەجیاتی گۆڕینی تراکەکان، بەرەو پێش و دواوە بڕۆن</string>
   <string name="morphe_seek_notification_media_prev_next_summary">گۆڕانی کۆنترۆڵەکانی ئاگانامەی میدیا، شاشەی قفڵ و هێدفۆن بۆ گەڕان لەجیاتی گۆڕینی ڤیدیۆکان</string>
   <string name="morphe_seek_notification_media_rewind_length_title">درێژی گەڕانەوە</string>
   <string name="morphe_seek_notification_media_rewind_length_summary">چەند چرکە بگەڕێنەوە بە دوگمەی Previous</string>
@@ -259,6 +264,7 @@ document.addEventListener('DOMContentLoaded', () =&gt; {
   <string name="morphe_force_original_audio_summary">هەمیشە تراکی دەنگی ڕەسەنی ڤیدیۆکە لێدەدات لەجیاتی وەشانی دۆبلاژکراو</string>
   <!-- misc.audio.silence.skipSilencePatch -->
   <string name="morphe_skip_silence_title">پەڕاندنی بێدەنگی</string>
+  <string name="morphe_skip_silence_ai_hint">تێپەڕاندنی بەشە بێدەنگەکانی کە هیچ دەنگێکیان نییە</string>
   <string name="morphe_skip_silence_summary">بە شێوەیەکی ئۆتۆماتیکی وەستانە بێدەنگەکانی لە دەنگی ڤیدیۆدا دەپەڕێنێت</string>
   <string name="morphe_skip_silence_minimum_pause_title">کەمترین درێژی وەستان</string>
   <string name="morphe_skip_silence_minimum_pause_summary">تەنها ئەو وەستانەی کە بە لانی کەم بەم درێژییەن کورت دەکرێنەوە. کاتێک ڤیدیۆی داهاتوو دەست پێ دەکات کاریگەر دەبێت</string>
@@ -316,6 +322,7 @@ document.addEventListener('DOMContentLoaded', () =&gt; {
   <string name="morphe_replace_links_with_shortener_summary">ڤیدیۆکان ناچار دەکات بۆ بەکارهێنانی فۆرماتی کورتکراوەی \'youtu.be\' URL</string>
   <!-- video.quality.rememberVideoQualityPatch -->
   <string name="morphe_remember_video_quality_last_selected_title">بیرهێنانەوەی کوالیتی ڤیدیۆ</string>
+  <string name="morphe_remember_video_quality_last_selected_ai_hint">پاراستنی ئەو کوالێتییەی کە هەڵتبژاردووە لەجیاتی ئەوەی ئەپەکە بیگۆڕێت</string>
   <string name="morphe_remember_video_quality_last_selected_summary">Applies your manual quality selection to all future videos</string>
   <string name="morphe_remember_video_quality_last_selected_toast_title">Quality change notifications</string>
   <string name="morphe_remember_video_quality_last_selected_toast_summary">کاتێک کوالێتییەکی بنەڕەتی نوێ پاشکەوت دەکرێت، ئاگادارکردنەوەک یەک دەردەکەوێت</string>
@@ -370,6 +377,7 @@ document.addEventListener('DOMContentLoaded', () =&gt; {
   <string name="morphe_external_potoken_provider_expired_dialog_turn_on">چالاککردن</string>
   <!-- misc.spoof.appversion.spoofAppVersionPatch -->
   <string name="morphe_spoof_app_version_title">شێوەگۆڕینی وەشانی ئەپڵیکەیشن</string>
+  <string name="morphe_spoof_app_version_ai_hint">گەڕانەوەی شێواز و ڕێکخستنی کۆنی ئەپەکە</string>
   <string name="morphe_spoof_app_version_summary">سێرڤەر فریو دەدات بە بیرکردنەوەی ئەوەی کە وەشانێکی کۆنتری ئەپ بەکاردەهێنیت، بۆ گەڕاندنەوەی تایبەتمەندییە کۆنەکانی ڕووکار</string>
   <string name="morphe_spoof_app_version_user_dialog_message">"وەشانی ئەپەکە دەگۆڕدرێت بۆ وەشانێکی کۆنتر.
 
@@ -480,6 +488,7 @@ document.addEventListener('DOMContentLoaded', () =&gt; {
   <string name="morphe_change_start_page_entry_search">گەڕان</string>
   <string name="morphe_change_start_page_entry_subscriptions">بەشداربوونەکان</string>
   <string name="morphe_change_start_page_title">Start page</string>
+  <string name="morphe_change_start_page_ai_hint">ئەو تاپ یان لاپەڕەیەی کە ئەپەکە لێی دەکرێتەوە، وەک بەشدارکێرییەکان، گەڕان یان کتێبخانە</string>
   <string name="morphe_action_buttons_screen_title">دووگمەکانی کردار</string>
   <string name="morphe_flyout_menu_screen_title">مەنیوی فلاین ئاوت</string>
   <string name="morphe_miniplayer_screen_title">مینیپڵەیەر</string>
@@ -492,6 +501,7 @@ document.addEventListener('DOMContentLoaded', () =&gt; {
   <string name="morphe_download_force_4k_title">زۆرکردنی بەردەستبوونی داگرتنی 4K</string>
   <string name="morphe_glass_opacity_title">لێڵی شیشە</string>
   <string name="morphe_header_logo_title">لۆگۆی سەروونی</string>
+  <string name="morphe_header_logo_ai_hint">لۆگۆکە لە گۆشەی سەرەوەی لای چەپی شاشەی سەرەکی</string>
   <string name="morphe_hide_action_bar_title">شاردنەوەی باری کردار</string>
   <string name="morphe_hide_cast_button_title">دوگمەی پەخشکردن بشارەوە</string>
   <string name="morphe_hide_comments_button_title">شاردنەوەی دوگمەی کۆمێنتەکان</string>

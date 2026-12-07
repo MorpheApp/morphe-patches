@@ -562,17 +562,22 @@ A háttérlejátszás közbeni szinkronizálás biztosításához győződjön m
 Az adatbázis az ODC Open Database License (ODbL) licenc alatt áll. Az xoundbyte által készített Soul Over AI bejegyzések CC BY 4.0 licenc alatt vannak. Nem áll kapcsolatban a SoundProof-fal vagy a Soul Over AI-jal, és nem is támogatják őket."</string>
   <!-- layout.animatedartwork.animatedArtworkPatch -->
   <string name="morphe_music_animated_artwork_screen_title">Animált borítókép</string>
-  <string name="morphe_music_animated_artwork_screen_summary">Mutasd a Spotify és az Apple Music animált borítóképét a lejátszóban</string>
+  <string name="morphe_music_animated_artwork_screen_summary">Mutassa a Spotify, az Apple Music és a Yandex Music animált borítását a lejátszóban</string>
   <string name="morphe_music_spotify_canvas_title">Spotify Canvas</string>
-  <string name="morphe_music_spotify_canvas_summary">Megjeleníti a dal Spotify Canvasját a lejátszó háttérben, ha a dal rendelkezik vele. Spotify tokent igényel. Minden dal címe és előadója továbbítva kerül a Spotify-hoz</string>
+  <string name="morphe_music_spotify_canvas_summary">Megjeleníti a dal Spotify Canvasját a lejátszó háttereként, ha a dal rendelkezik vele. Spotify tokent igényel</string>
   <string name="morphe_music_animated_artwork_spotify_token_title">Spotify token</string>
   <string name="morphe_music_animated_artwork_spotify_token_summary">A Spotify sp_dc sütije. A Spotify dalszövegek ugyan सरफेस tokenjét használják</string>
   <string name="morphe_music_animated_artwork_spotify_token_summary_rejected">A Spotify már nem fogadja ezt a tokent. Koppints a beillesztéshez egy új sp_dc sütihez</string>
+  <string name="morphe_music_yandex_music_video_shot_title">Yandex Music videócszletek</string>
+  <string name="morphe_music_yandex_music_video_shot_summary">Megjeleníti a Yandex Music videócszletét a lejátszó háttereként, ha a dal rendelkezik vele. Nem minden országban érhető el</string>
+  <string name="morphe_music_artwork_background_brightness_title">Háttérvideó fényerője</string>
   <string name="morphe_music_apple_music_artwork_title">Apple Music animált albumborítók</string>
-  <string name="morphe_music_apple_music_artwork_summary">Megjeleníti az Apple Music animált albumborítóját a lejátszóban, ha az albumnak van ilyen. Minden dal címe, előাদítója és albuma továbbítva kerül az Apple Musichez</string>
+  <string name="morphe_music_apple_music_artwork_summary">Megjeleníti az Apple Music animált albumborítását a lejátszóban, ha az album rendelkezik vele</string>
   <string name="morphe_music_animated_artwork_priority_title">Preferált borítókép</string>
   <string name="morphe_music_animated_artwork_priority_entry_spotify_canvas">Spotify Canvas</string>
   <string name="morphe_music_animated_artwork_priority_entry_apple_music">Apple Music</string>
+  <string name="morphe_music_animated_artwork_priority_entry_yandex_music">Yandex Music</string>
+  <string name="morphe_music_animated_artwork_about_summary">&lt;b&gt;Spotify Canvas&lt;/b&gt;&lt;br&gt;A lejátszó háttérben egy ciklikusan ismétlődő Canvas videót jelenít meg. A Spotify tokenét használja, ugyanúgy, mint a Spotify dalszövegek esetében.&lt;br&gt;&lt;br&gt;&lt;b&gt;Apple Music borítókép&lt;/b&gt;&lt;br&gt;A lejátszó borítóképén egy animált albumborítót jelenít meg.&lt;br&gt;&lt;br&gt;&lt;b&gt;Yandex Music videócszeletek&lt;/b&gt;&lt;br&gt;A lejátszó háttérben egy ciklikusan ismétlődő videócszelét jelenít meg. Nincs szükség fiókra, de a Yandex Music nem minden országban érhető el.&lt;br&gt;&lt;br&gt;&lt;b&gt;Preferált borítókép&lt;/b&gt;&lt;br&gt;Ha több beállítás is aktív, a preferált borítókép kerül használatra, amennyiben a dal rendelkezik azzal. Animált borítókép nem jelenik meg, amíg a lejátszó videót mutat.&lt;br&gt;&lt;br&gt;&lt;b&gt;Jogi nyilatkozat&lt;/b&gt;&lt;br&gt;A Spotify Canvas egy nem hivatalos Spotify API-t használ a Spotify fiókjával. Használja óvatosan.</string>
   <!-- layout.lyrics.lyricsPatch -->
   <string name="morphe_music_lyrics_device_unavailable">Ehhez az eszközfájlhoz nincsenek elérhető dalszövegek.</string>
   <string name="morphe_music_lyrics_enabled_title">Külső szolgáltató dalszövegeinek használata</string>
@@ -656,6 +661,9 @@ Az első oszlop a szó, a második a hangzása; a további oszlopok és a tabul�
   <string name="morphe_music_lyrics_cache_offsets_cleared">Ideiglenes eltolások törölve</string>
   <string name="morphe_music_lyrics_cache_confirm_all">Töröljük a ezen a készüléken tárolt összes %1$s MB (%2$s elem) gyorsít anzi dalszövegadatot?</string>
   <string name="morphe_music_token_dialog_get_token">Token lekérése</string>
+  <string name="morphe_music_token_dialog_log_in">Bejelentkezés</string>
+  <string name="morphe_music_cookie_login_continue">Folytatás</string>
+  <string name="morphe_music_cookie_login_no_webview">Az Android System WebView nem érhető el. Telepítse vagy engedélyezze a bejelentkezéshez</string>
   <string name="morphe_music_apple_music_token_title">Apple Music médiafelhasználói token</string>
   <string name="morphe_music_apple_music_token_dialog_instruction">"Illeszd be a media-user-token cookie-t a music.apple.com oldalról
 
@@ -667,17 +675,31 @@ Lépések:
   <string name="morphe_music_apple_music_token_toast_cleared">Apple Music: media-user-token törölve</string>
   <string name="morphe_music_apple_music_token_toast_invalid">Apple Music: érvénytelen média-felhasználói token – kérjük, ellenőrizze, majd próbálja újra</string>
   <string name="morphe_music_spotify_token_title">Spotify SpDc</string>
-  <string name="morphe_music_spotify_token_dialog_instruction">"Illeszd be a Spotify sp_dc cookie-ját.
+  <string name="morphe_music_spotify_token_dialog_instruction">"Koppintson a Bejelentkezés gombra a Spotifybe való bejelentkezéshez, vagy illessze be a Spotify sp_dc sütit.
 
-Lépések:
-1. Jelentkezz be az open.spotify.com oldalon
-2. Nyisd meg a DevTools → Application → Cookies → open.spotify.com menüt
-3. Másold ki a \"sp_dc\" értékét"</string>
+A süti beillesztéséhez szükséges lépések:
+1. Jelentkezzen be az open.spotify.com oldalon
+2. Nyissa meg a DevTools → Application → Cookies → open.spotify.com
+3. Másolja ki az \"sp_dc\" értéket"</string>
+  <string name="morphe_music_spotify_login_title">Bejelentkezés a Spotifybe</string>
+  <string name="morphe_music_spotify_login_confirm">"A Spotify bejelentkezési oldala ebben az alkalmazásban nyílik meg, és a bejelentkezés után az sp_dc süti mentésre kerül.
+
+A Spotify fiók így történő használatát a Spotify felhasználási feltételei nem támogatják, és a Spotify blokkolhatja vagy letilthatja a fiókot.
+
+Jelentkezzen be e-mail címmel és jelszóval vagy bejelentkezési kóddal. A Google, Facebook vagy Apple fiókkal történő bejelentkezés itt nem működhet."</string>
   <string name="morphe_music_spotify_token_toast_saved">Spotify: sp_dc elmentve</string>
   <string name="morphe_music_spotify_token_toast_cleared">Spotify: sp_dc törölve</string>
   <string name="morphe_music_spotify_token_toast_rejected">Spotify: az sp_dc már nem működik. Másoljon be egy újat a beállításokban</string>
   <string name="morphe_music_spotify_token_toast_invalid">Spotify: érvénytelen sp_dc – kérjük, ellenőrizze, majd próbálja újra</string>
   <string name="morphe_music_apple_token_optional_hint">Az Apple Music token opcionális. Enélkül a Lyrically szolgál tartalékként.</string>
+  <string name="morphe_music_spicylyrics_key_title">Spicy Lyrics klienskulcs</string>
+  <string name="morphe_music_spicylyrics_key_dialog_instruction">"Adja hozzá a Morphe-t a Spicy Lyrics alkalmazás katalógusból, majd illessze be a kapott klienskulcsot.
+
+Használja a közzétehető kulcsot (sl_pk_...). Soha ne adjon meg titkos kulcsot (sl_sk_...) - a titkos kulcsoknak szerveren kell maradni."</string>
+  <string name="morphe_music_spicylyrics_key_toast_saved">Spicy Lyrics: klienskulcs mentve</string>
+  <string name="morphe_music_spicylyrics_key_toast_cleared">Spicy Lyrics: klienskulcs törölve</string>
+  <string name="morphe_music_spicylyrics_key_toast_invalid">Spicy Lyrics: érvénytelen klienskulcs - használjon egy sl_pk_-vel kezdődő közzétehető kulcsot</string>
+  <string name="morphe_music_spicylyrics_key_optional_hint">A kulcs opcionális. Nélküle az RMM Revival kerül használatra visszaaláshoz</string>
   <string name="morphe_music_deezer_arl_title">Deezer ARL</string>
   <string name="morphe_music_deezer_arl_dialog_instruction">"Illeszd be a Deezer arl cookie-ját.
 
@@ -730,7 +752,7 @@ Szükséges cookie-k: SID, HSID, SSID, SAPISID, __Secure-3PAPISID, __Secure-1PAP
   <string name="morphe_music_lyrics_fullscreen_exit">Kilépés a teljes képernyőből</string>
   <string name="morphe_music_lyrics_allow_transliteration_title">Átirat engedélyezése</string>
   <string name="morphe_music_lyrics_allow_transliteration_summary">Engedélyezi a nem Latin ábécés írásjelekkel való kiejtések megjelenítését; kikapcsoláskor csak a Latin betűket, az ékezetes betűket és a hangjegy számokat tartja meg</string>
-  <string name="morphe_music_lyrics_local_romanization_summary">Felolvassa a időzített dalszöveg minden szavát (szó szinkron be van kapcsolva); Koreához nem szükséges letöltés; tizennégy írások egyetlen CLDR letöltéssel osztják meg az ábécésítést; Han karaktereket a Rime szótár olvas fel, ha a szótárában szerepel a nyelv</string>
+  <string name="morphe_music_lyrics_local_romanization_summary">Elolvassa az időzített dalszöveg minden egyes szavát (szavas szinkronizálás bekapcsolva); a koreai nyelv nem igényel letöltést; huszonhárom írás egyetlen CLDR letöltést használ; a Han karaktereket a Rime Wordlist olvassa fel, ha a szótára lefedi az adott nyelvet</string>
   <string name="morphe_music_lyrics_local_romanization_download_started">Olvasószótárak letöltése folyamatban…</string>
   <string name="morphe_music_lyrics_local_romanization_dict_ready">Olvasások készen állnak (%s bejegyzés)</string>
   <string name="morphe_music_lyrics_local_romanization_dict_failed">Letöltés sikertelen – kapcsolja ki és be újra a próbálkozáshoz</string>
@@ -741,6 +763,9 @@ Szükséges cookie-k: SID, HSID, SSID, SAPISID, __Secure-3PAPISID, __Secure-1PAP
   <string name="morphe_music_lyrics_japanese_dict_engine_title">Prioritás &amp; tartalék sorrend</string>
   <string name="morphe_music_lyrics_japanese_engine_kuromoji_first">Kuromoji prioritás (SudachiDict tartalékként)</string>
   <string name="morphe_music_lyrics_japanese_engine_sudachi_first">SudachiDict prioritás (Kuromoji tartalékként)</string>
+  <string name="morphe_music_lyrics_cldr_style_title">CLDR olvasási stílus</string>
+  <string name="morphe_music_lyrics_cldr_style_bgn_first">BGN/PCGN prioritás (egyszerű olvasás, akadémiai jelek nélkül)</string>
+  <string name="morphe_music_lyrics_cldr_style_standard_first">CLDR standard prioritás (akadémiai transzliteráció)</string>
   <string name="morphe_music_lyrics_custom_font_title">Egyedi dalszöveg betűtípusa</string>
   <string name="morphe_music_lyrics_custom_font_summary_default">Alapértelmezett rendszerbetűtípus (koppints a .ttf vagy .otf betűtípus fájl feltöltéséhez)</string>
   <string name="morphe_music_lyrics_custom_font_summary_active">Aktív betűtípus: %s</string>
@@ -825,9 +850,10 @@ Szükséges cookie-k: SID, HSID, SSID, SAPISID, __Secure-3PAPISID, __Secure-1PAP
   <string name="morphe_music_lyrics_local_romanization_dict_unidict">Kínai és kantoni karakterek (UniDict, ~8 MB)</string>
   <string name="morphe_music_lyrics_local_romanization_dict_chinese">Kínai szavak (pinyin-pro, ~17 MB)</string>
   <string name="morphe_music_lyrics_local_romanization_dict_jieba">Kínai szótagolás (jieba, ~5 MB)</string>
-  <string name="morphe_music_lyrics_local_romanization_dict_cldr">Görög, szláv cirill (beleértve az orosz, ukrán, bolgár, szerb, belorusz, macedon), grúz, örmény, héber, arab, amhara és szír ábécésítés (CLDR, ~0.5 MB)</string>
+  <string name="morphe_music_lyrics_local_romanization_dict_cldr">Görög, szláv cirill (beleértve az orosz, ukrán, bolgár, szerb, fehérorosz, macedón), georgiai, örmény, héber, arab, amhara, sziriák és kilenc indik nyelvű írás (devanagari, bengáli, gujarati, gurmukhi, kannada, malayalmi, orija, tamil, telugu) átírása; opcionális BGN/PCGN olvasási stílus (CLDR, ~0,5 MB)</string>
   <string name="morphe_music_lyrics_local_romanization_dict_stopwords_iso">Stopwords ISO: funkcionális szavak 58 nyelvben, a szónapfelhő használja (~0,2 MB)</string>
   <string name="morphe_music_lyrics_local_romanization_dict_proper_nouns">Tulajdonnevek: személy-, hely- és szervezetnevek több mint 400 nyelvben, a szónapfelhő használja (~68 MB)</string>
+  <string name="morphe_music_lyrics_local_romanization_dict_thai">Thai szavak a helyi szegmentáláshoz + RTGS (PyThaiNLP words_th, ~1 MB)</string>
   <string name="morphe_music_lyrics_local_romanization_dict_building">Olvasás %1$s: %2$s%%</string>
   <string name="morphe_music_lyrics_show_refresh_button_title">Frissítés gomb megjelenítése</string>
   <string name="morphe_music_lyrics_show_refresh_button_summary">Érintse meg a következő dalszöveg-jelöltre váltáshoz; nyomja meg hosszan a dalszöveg kereséséhez a dal címe és előadója alapján</string>
@@ -917,8 +943,8 @@ Mindkét limitre vonatkozik. 1,75 esetén négy teljes szélességű karakter 7-
   <string name="morphe_music_lyrics_text_filter_summary">Csak az eredeti dalszövegre alkalmazott reguláris kifejezés (nem a fordításokra vagy romanizációkra). A letiltáshoz hagyd üresen.</string>
   <string name="morphe_music_lyrics_credit_line_regex_title">Információs sorok jelölői</string>
   <string name="morphe_music_lyrics_credit_line_regex_summary">Ha a dalszövegek hibásan az aljára szűrődnek, módosítsd vagy töröld ezt a mezőt. Vesszővel elválasztott jelölők: azok a sorok, amelyek egy, kettősponttal követett jelölőt tartalmaznak, alul forrásmegjelölésként jelennek meg. A letiltáshoz hagyd üresen.</string>
-  <string name="morphe_music_lyrics_force_capitalize_title">Első betű nagybetűsre írása</string>
-  <string name="morphe_music_lyrics_force_capitalize_summary">Nagybetűvel kezdi minden dalszövegsor első betűjét</string>
+  <string name="morphe_music_lyrics_force_capitalize_title">Szöveg normalizálása</string>
+  <string name="morphe_music_lyrics_force_capitalize_summary">Normalizálja a dalszövegek kis- és nagybetűzését: minden sor első betűjét, az \"Én\" névmást, valamint a gyakori latin, cirill és görög rövidítéseket, miközben az i.e./e.g./т.д./π.χ. kisbetűs marad, és a szándékosan vegyes kis- és nagybetűs szavakat érintetlenül hagyja</string>
   <string name="morphe_music_lyrics_strip_trailing_punctuation_title">Záró írásjelek eltávolítása</string>
   <string name="morphe_music_lyrics_strip_trailing_punctuation_summary">Eltávolítja a pontokat, vesszőket, kettőspontokat és pontosvesszőket a dalszövegsorok végéről. A kérdőjeleket, felkiáltójeleket, hárompontokat, idézőjeleket és zárójeleket megtartja</string>
   <string name="morphe_music_lyrics_han_form_title">Kínai írásmód váltás</string>
@@ -948,6 +974,7 @@ Kattints kétszer alul egy SponsorBlock szegmens rögzítéséhez"</string>
   <string name="morphe_music_lyrics_romanization_target_language">"Átirat vagy transliteráció célnyelv:
 %s"</string>
   <string name="morphe_music_lyrics_translate_failed">A dalszöveg fordítása sikertelen</string>
+  <string name="morphe_music_lyrics_translate_failed_reason">Nem sikerült lefordítani a dalszöveget: %s</string>
   <string name="morphe_music_lyrics_romanize_hide">Romanizált</string>
   <string name="morphe_romanize_language_DEFAULT">Automatikus</string>
   <string name="morphe_music_lyrics_romanizing">Romanizálás…</string>
@@ -984,6 +1011,7 @@ A dalszövegek harmadik fél szolgáltatásaitól származnak, amelyekkel a Morp
   <string name="morphe_music_lyrics_source_advice_summary">Csak engedélyezze azokat a szolgáltatókat, amelyeket használ, vagy tartsa meg az alapértelmezettet – a folyamatos kérések túlterhelhetik a kis közösségi dalszövegoldalakokat</string>
   <string name="morphe_music_lyrics_hide_info_title">Forrásmegjelölés elrejtése</string>
   <string name="morphe_music_lyrics_hide_info_summary">A dalszöveg alatt látható forrásmegjelölés elrejtése</string>
+  <string name="morphe_music_lyrics_save_not_allowed">A Spicy Lyrics nem engedélyezi a dalszövegek fájlokba történő exportálását</string>
   <string name="morphe_music_lyrics_swap_trans_roma_title">A fordítás és a romanizáció felcserélése</string>
   <string name="morphe_music_lyrics_swap_trans_roma_summary">A fordítást a dalszöveg fölé helyezi; az olvasás és a romanizálás alul marad</string>
   <string name="morphe_music_lyrics_alignment_mode_title">Szöveg igazítása</string>
@@ -1006,6 +1034,7 @@ A dalszövegek harmadik fél szolgáltatásaitól származnak, amelyekkel a Morp
   <string name="morphe_music_lyrics_ai_prompt_dialog_hint">Helyőrzők: {task}, {language}, {title}, {artist}, {count}, {lines}. Az ismeretlenek úgy maradnak, ahogy be vannak írva</string>
   <string name="morphe_music_lyrics_ai_prompt_toast_endpoint_invalid">A beállítások mentve, de az AI végpont még nem használható</string>
   <string name="morphe_music_lyrics_ai_config_toast_saved">Beállítások mentve</string>
+  <string name="morphe_music_lyrics_ai_config_toast_slot_saved">Mentve a %1$s slotba</string>
   <string name="morphe_music_lyrics_ai_config_toast_reset">A beállítások visszaállítva az alapértelmezettre</string>
   <string name="morphe_music_lyrics_ai_config_status_invalid_url">A Base URL-nek http:// vagy https:// előtaggal kell kezdődnie</string>
   <string name="morphe_music_lyrics_ai_config_status_invalid">A beállítások hiányosak vagy a szolgáltató elutasította azokat</string>
@@ -1028,8 +1057,11 @@ A dalszövegek harmadik fél szolgáltatásaitól származnak, amelyekkel a Morp
   <string name="morphe_music_lyrics_ai_config_extra_headers_label">Extra kérelem fejlécek (opcionális JSON)</string>
   <string name="morphe_music_lyrics_ai_config_extra_headers_hint">Idézze a neveket és értékeket, például {\"api-key\": \"abc\"}. Egy idézetlen érték, amely / : vagy számot tartalmaz, elutasításra kerül. Egy üres érték eltávolítja a fejlécet.</string>
   <string name="morphe_music_lyrics_ai_config_extra_body_hint">Idézze a neveket és értékeket, például {\"temperature\": 0.3}. Egy idézetlen érték, amely / vagy : karaktert tartalmaz, elutasításra kerül. A modellt és az üzeneteket itt nem lehet beállítani.</string>
+  <string name="morphe_music_lyrics_ai_config_protocol_label">Protokoll</string>
+  <string name="morphe_music_lyrics_ai_config_protocol_title">Protokoll választása</string>
   <string name="morphe_music_lyrics_ai_config_reasoning_effort">Gondolkodási erőfeszítés</string>
   <string name="morphe_music_lyrics_ai_config_reasoning_effort_default">Alapértelmezett</string>
+  <string name="morphe_music_lyrics_ai_config_reasoning_effort_xhigh">Nagyon magas</string>
   <string name="morphe_music_lyrics_ai_config_deepl_key_label">Hitelesítési kulcs (Ingyenes vagy Pro)</string>
   <string name="morphe_music_lyrics_ai_section_failed">Az AI nem tudott szakzolatokat detektálni ehhez a számhoz</string>
   <string name="morphe_music_lyrics_ai_section_detecting">Detektálás</string>
@@ -1134,8 +1166,7 @@ A háttérben történő lejátszás során való működéshez állítsd a YouT
   <string name="morphe_music_smart_loudness_auto_limit_summary">Korlátozza az erősítést +2 dB-re. Enélkül a magasabb erősítés megerősítést igényel</string>
   <string name="morphe_music_smart_loudness_confirm_gain">A halk számok erősítése +%s dB-ig? A hangos részek tömörítve kerülnek, a Crossfade pedig korlátozza az átfedő számokat, de a hang még mindig lecsúcsozhat és torzíthat.</string>
   <string name="morphe_music_smart_loudness_song_boost">Dalok hangerősítése</string>
-  <string name="morphe_music_smart_loudness_song_boost_summary">Emeli minden szám hangerőjét, az amplitúdó kétszereseig (+6 dB). A hangos részek tömörítve kerülnek</string>
-  <string name="morphe_music_smart_loudness_confirm_gain">Emeljük a halk számok hangergəségét +%1$s dB-re? A hangos részek tömörítve lesznek, és a Crossfade korlátozza az átfedő számokat, de a hang még mindig torzíthat.</string>
+  <string name="morphe_music_smart_loudness_song_boost_summary">Akár kétszer növeli a jel amplitúdóját (+6 dB). A magasabb erősítés torzításhoz (clipping) vezethet, különösen a hangos számoknál.</string>
   <!-- interaction.downloads.smartDownloadsPatch -->
   <string name="morphe_music_smart_downloads_screen_title">Okos letöltések</string>
   <string name="morphe_music_smart_downloads_screen_summary">Automatikusan töltse le azokat a dalokat, amelyeket gyakran játszik</string>

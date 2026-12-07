@@ -21,6 +21,7 @@ Second \"item\" text"</string>
 -->
 <resources>
   <string name="morphe_sb_enabled_title">Bật SponsorBlock</string>
+  <string name="morphe_sb_enabled_ai_hint">Tự động bỏ qua nhà tài trợ, giới thiệu, kết thúc và các phân đoạn khác</string>
   <string name="morphe_sb_enabled_summary">SponsorBlock là một hệ thống dựa trên đóng góp bởi cộng đồng để bỏ qua các phần gây khó chịu trong video YouTube</string>
   <string name="morphe_sb_voting_button_title">Hiện nút bỏ phiếu</string>
   <string name="morphe_sb_voting_button_summary">Thêm nút để bình chọn cho các phân đoạn</string>
@@ -153,6 +154,7 @@ Mã định danh người dùng giống như mật khẩu, và nó không bao gi
   <string name="morphe_sb_vote_failed_timeout">Không thể bỏ phiếu phân đoạn (hết thời gian chờ API)</string>
   <string name="morphe_sb_vote_failed_unknown_error">Không thể bỏ phiếu phân đoạn (trạng thái: %1$s %2$s)</string>
   <string name="morphe_sb_vote_failed_forbidden">Không thể bỏ phiếu cho phân đoạn: %s</string>
+  <string name="morphe_sb_vote_title">Bình chọn cho các phân đoạn</string>
   <string name="morphe_sb_vote_category">Thay đổi danh mục</string>
   <string name="morphe_sb_vote_no_segments">Không có phân đoạn nào để bỏ phiếu</string>
   <!-- A segment start and end time, such as "02:10 to 03:40". -->

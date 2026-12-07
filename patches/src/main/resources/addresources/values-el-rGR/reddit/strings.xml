@@ -139,6 +139,7 @@ Second \"item\" text"</string>
   <string name="morphe_keep_feed_position_summary">Διατηρεί τη ροή στην ίδια θέση μετά το κλείσιμο μιας ανάρτησης, εικόνας ή βίντεο, αντί να μετακινεί την ανοιχτή ανάρτηση στην κορυφή</string>
   <!-- layout.flair.flairFiltersPatch -->
   <string name="morphe_flair_filters_title">Φίλτρα flair</string>
+  <string name="morphe_flair_filters_ai_hint">Αποκλεισμός ή σίγαση αναρτήσεων με συγκεκριμένες ετικέτες θεμάτων σε ένα subreddit</string>
   <string name="morphe_flair_filters_summary">Απόκρυψη αναρτήσεων της ροής με ένα flair κοινότητας. Η αντιστοίχιση αγνοεί την περίπτωση των γράμμάτων</string>
   <string name="morphe_flair_filters_hint">community::flair</string>
   <string name="morphe_flair_filters_empty">Δεν υπάρχουν φίλτρα flair</string>
@@ -267,6 +268,7 @@ Second \"item\" text"</string>
   <string name="morphe_swipe_up_for_comments_summary">Το σύρσιμο προς τα πάνω στο προβολέα πολυμέσων ανοίγει τα σχόλια αντί για την επόμενη ανάρτηση. Σύρτε πλευρικά για την επόμενη ανάρτηση</string>
   <!-- layout.modern.disableModernHomePatch -->
   <string name="morphe_disable_modern_home_title">Απενεργοποίηση σύγχρονης διεπαφής αρχικής οθόνης</string>
+  <string name="morphe_disable_modern_home_ai_hint">Επαναφορά της κλασικής διάταξης του feed Αρχική χωρίς τις καρτέλες \"Για εσάς\" και \"Ακολουθούμε</string>
   <!-- layout.modern.hideHomeTabsPatch -->
   <string name="morphe_hide_following_tab_title">Απόκρυψη καρτέλας «Ακολουθούμενοι»</string>
   <string name="morphe_hide_following_tab_summary">Απόκρυψη της καρτέλας «Ακολουθούμενοι» του feed αρχικής σελίδας</string>
@@ -495,6 +497,7 @@ Second \"item\" text"</string>
   <string name="morphe_theme_accent_color_title">Προσαρμοσμένο χρώμα έμφασης</string>
   <string name="morphe_theme_accent_color_summary">Χρώμα συνδέσμων, επισημάνσεων, του πορτοκαλί χρώματος των upvote και των γεμισμένων κουμπιών</string>
   <string name="morphe_theme_dark_title">Σκούρο θέμα: κύριο φόντο</string>
+  <string name="morphe_theme_dark_ai_hint">Αλλαγή του χρώματος της σελίδας σε σκοτεινή λειτουργία, συμπεριλαμβανομένου του καθαρού μαύρου AMOLED ή του Catppuccin</string>
   <string name="morphe_theme_dark_summary">Πίσω από feeds, αναρτήσεις και σχόλια</string>
   <string name="morphe_theme_dark_color_title">Προσαρμοσμένο σκοτεινό φόντο</string>
   <string name="morphe_theme_dark_color_summary">Χρώμα φόντου του σκούρου θέματος</string>
@@ -520,6 +523,7 @@ Second \"item\" text"</string>
   <string name="morphe_video_pip_summary_on">Η έξοδος από την εφαρμογή ενώ αναπαράγεται ένα βίντεο σε πλήρη οθόνη το ανοίγει σε ένα μικρό παράθυρο</string>
   <string name="morphe_video_pip_summary_off">Τα βίντεο σε πλήρη οθόνη ανασταλούν όταν εξέρχεστε από την εφαρμογή</string>
   <string name="morphe_video_background_playback_title">Αναπαραγωγή στο υπόπλοθλο</string>
+  <string name="morphe_video_background_playback_ai_hint">Διατήρηση της αναπαραγωγής ήχου βίντεο με την οθόνη κλειστή ή μετά την εναλλαγή εφαρμογών</string>
   <string name="morphe_video_background_playback_summary_on">Όταν δεν ανοίγει μικρό παράθυρο, ένα βίντεο σε πλήρη οθόνη που αναπαράγεται διατηρεί τον ήχο του αφού εξέρχεστε από την εφαρμογή. Ανασταλήτε το από την ειδοποίηση</string>
   <string name="morphe_video_background_playback_summary_off">Τα βίντεο σε πλήρη οθόνη σταματούν όταν εξέρχεστε από την εφαρμογή</string>
   <string name="morphe_video_pip_skip_nsfw_title">Παράλειψη βίντεο NSFW</string>
@@ -662,5 +666,77 @@ Second \"item\" text"</string>
   <!-- Shared Reddit strings -->
   <string name="morphe_filters_saved">Ανανεώστε τη ροή για να εφαρμοστούν οι αλλαγές</string>
   <!-- misc.assistant.settingsAssistantPatch -->
+  <string name="morphe_settings_assistant_hint">π.χ. κάντε τη κάτω γραμμή διαφανής, σταματήστε την αυτόματη αναπαραγωγή βίντεο</string>
+  <string name="morphe_settings_assistant_offtopic_note">Βρίσκω μόνο ρυθμίσεις για την προσαρμογή και τη τροποποίηση της εφαρμογής %1$s. Δοκιμάστε κάτι όπως \"απόκρυψη προωθούμενων αναρτήσεων\" ή \"κάντε τη γραμμή διαφανής\".</string>
+  <string name="morphe_navigation_bar_tabs_ai_hint">Ανοίγει έναν επεξεργαστή: σύρετε τα κουμπιά για να αλλάξετε τη σειρά, πατήστε Αφαίρεση για να κρύψετε ένα, χρησιμοποιήστε Προσθήκη για να επαναφέρετε την Αναζήτηση, τη Συνομιλία, τη Δημιουργία ή τα Μηνύματα, ή προσθέστε μια σύντομη διαδρομή κοινότητας. Επανεκκινήστε το Reddit μετά την αποθήκευση.</string>
+  <string name="morphe_finer_text_size_ai_hint">Ανοίγει τον σύνδρομο μεγέθους κειμένου του Reddit με πιο λεπτομερή βήματα από 85% έως 200%.</string>
+  <string name="morphe_reddit_builtin_dark_mode_title">Σκοτεινή λειτουργία</string>
+  <string name="morphe_reddit_builtin_dark_mode_path">Ρυθμίσεις &gt; Σκοτεινή λειτουργία &gt; Σκοτεινή λειτουργία</string>
+  <string name="morphe_reddit_builtin_dark_mode_does">Αλλάζει το Reddit μεταξύ ανοιχτής και σκοτεινής λειτουργίας.</string>
+  <string name="morphe_reddit_builtin_auto_dark_mode_title">Αυτόματη Σκοτεινή Λειτουργία</string>
+  <string name="morphe_reddit_builtin_auto_dark_mode_path">Ρυθμίσεις &gt; Σκοτεινή λειτουργία &gt; Αυτόματη Σκοτεινή Λειτουργία</string>
+  <string name="morphe_reddit_builtin_auto_dark_mode_does">Ακολουθεί τη σκοτεινή λειτουργία του τηλεφώνου σας ή αλλάζει κατά την ανατολή και τη δύση του ηλίου.</string>
+  <string name="morphe_reddit_builtin_themes_title">Ανοιχτόχρωμο θέμα και Σκουρόχρωμο θέμα</string>
+  <string name="morphe_reddit_builtin_themes_path">Ρυθμίσεις &gt; Σκουρόχρωμη λειτουργία &gt; Ανοιχτόχρωμο θέμα / Σκουρόχρωμο θέμα</string>
+  <string name="morphe_reddit_builtin_themes_does">Επιλέγει το χρωματικό θέμα του Reddit, όπως το Night ή το Midnight (AMOLED).</string>
+  <string name="morphe_reddit_builtin_default_view_title">Προεπιλεγμένη προβολή</string>
+  <string name="morphe_reddit_builtin_default_view_path">Ρυθμίσεις &gt; Επιλογές προβολής &gt; Προεπιλεγμένη προβολή</string>
+  <string name="morphe_reddit_builtin_default_view_does">Εμφανίζει τα feeds ως μεγάλες κάρτες ή συμπαγείς σειρές.</string>
+  <string name="morphe_reddit_builtin_thumbnails_title">Μικρογραφίες</string>
+  <string name="morphe_reddit_builtin_thumbnails_path">Ρυθμίσεις &gt; Επιλογές προβολής &gt; Μικρογραφίες</string>
+  <string name="morphe_reddit_builtin_thumbnails_does">Πάντα να εμφανίζονται, ποτέ να μην εμφανίζονται ή να ακολουθούν την κοινότητα για τις μικρογραφίες των αναρτήσεων.</string>
+  <string name="morphe_reddit_builtin_show_mature_title">Εμφάνιση περιεχομένου για ενήλικες</string>
+  <string name="morphe_reddit_builtin_show_mature_path">Ρυθμίσεις &gt; Επιλογές προβολής &gt; Εμφάνιση περιεχομένου για ενήλικες</string>
+  <string name="morphe_reddit_builtin_show_mature_does">Εμφανίζει ή κρύβει αναρτήσεις για ενήλικες (NSFW). Πρέπει να επιβεβαιώσετε ότι είστε πάνω από 18 ετών.</string>
+  <string name="morphe_reddit_builtin_blur_mature_title">Θόλωμα מדיών για ενήλικες</string>
+  <string name="morphe_reddit_builtin_blur_mature_path">Ρυθμίσεις &gt; Επιλογές προβολής &gt; Θόλωμα מדיών για ενήλικες μέχρι να πατήσετε για να τις δείτε</string>
+  <string name="morphe_reddit_builtin_blur_mature_does">Θολώνει τις εικόνες και τα βίντεο για ενήλικες μέχρι να τα πατήσετε.</string>
+  <string name="morphe_reddit_builtin_low_data_title">Λειτουργία χαμηλής χρήσης δεδομένων</string>
+  <string name="morphe_reddit_builtin_low_data_path">Ρυθμίσεις &gt; Χρήση δεδομένων &gt; Λειτουργία χαμηλής χρήσης δεδομένων</string>
+  <string name="morphe_reddit_builtin_low_data_does">Χρησιμοποιεί λιγότερα δεδομένα για βίντεο, εικόνες και animations.</string>
+  <string name="morphe_reddit_builtin_text_size_title">Αύξηση μεγέθους κειμένου</string>
+  <string name="morphe_reddit_builtin_text_size_path">Ρυθμίσεις &gt; Προσβασιμότητα &gt; Αύξηση μεγέθους κειμένου</string>
+  <string name="morphe_reddit_builtin_text_size_does">Κάνει το κείμενο του Reddit μεγαλύτερο ή μικρότερο.</string>
+  <string name="morphe_reddit_builtin_autoplay_videos_title">Αυτόματη αναπαραγωγή προεπισκοπήσεων βίντεο</string>
+  <string name="morphe_reddit_builtin_autoplay_videos_path">Ρυθμίσεις &gt; Προσβασιμότητα &gt; Μέσα και animations &gt; Αυτόματη αναπαραγωγή προεπισκοπήσεων βίντεο</string>
+  <string name="morphe_reddit_builtin_autoplay_videos_does">Αναπαραγωγή βίντεο αυτόματα πάντα, μόνο μέσω Wi-Fi ή ποτέ.</string>
+  <string name="morphe_reddit_builtin_autoplay_gifs_title">Αυτόματη αναπαραγωγή κινούμενων εικόνων</string>
+  <string name="morphe_reddit_builtin_autoplay_gifs_path">Ρυθμίσεις &gt; Προσβασιμότητα &gt; Μέσα και animations &gt; Αυτόματη αναπαραγωγή κινούμενων εικόνων</string>
+  <string name="morphe_reddit_builtin_autoplay_gifs_does">Αυτόματη αναπαραγωγή GIF.</string>
+  <string name="morphe_reddit_builtin_reduce_motion_title">Μείωση κίνησης</string>
+  <string name="morphe_reddit_builtin_reduce_motion_path">Ρυθμίσεις &gt; Προσβασιμότητα &gt; Μέσα και animations &gt; Μείωση κίνησης</string>
+  <string name="morphe_reddit_builtin_reduce_motion_does">Απενεργοποιεί τα μη απαραίτητα animations και τις μεταβάσεις οθόνης.</string>
+  <string name="morphe_reddit_builtin_language_title">Γλώσσα και μεταφράσεις</string>
+  <string name="morphe_reddit_builtin_language_path">Ρυθμίσεις &gt; Ρυθμίσεις γλώσσας &gt; Γλώσσα και μεταφράσεις</string>
+  <string name="morphe_reddit_builtin_language_does">Ορίζει τη γλώσσα της εφαρμογής, τις γλώσσες που διαβάζετε και τις μεταφράσεις.</string>
+  <string name="morphe_reddit_builtin_open_links_title">Άνοιγμα συνδέσμων</string>
+  <string name="morphe_reddit_builtin_open_links_path">Ρυθμίσεις &gt; Προ nângαω &gt; Άνοιγμα συνδέσμων</string>
+  <string name="morphe_reddit_builtin_open_links_does">Ανοίγει ιστόδες συνδέσμους μέσα στο Reddit ή στον προεπιλεγμένο σας περιηγητή.</string>
+  <string name="morphe_reddit_builtin_comment_sort_title">Προεπιλεγμένη ταξινόμηση σχολίων</string>
+  <string name="morphe_reddit_builtin_comment_sort_path">Ρυθμίσεις &gt; Προ nângαω &gt; Προεπιλεγμένη ταξινόμηση σχολίων</string>
+  <string name="morphe_reddit_builtin_comment_sort_does">Ταξινομεί τα σχόλια προεπιλεγμένα κατά Καλύτερα, Κορυφαία, Νέα, Παλιά και άλλα.</string>
+  <string name="morphe_reddit_builtin_comment_jump_title">Κουμπί μετάβασης σε σχόλιο</string>
+  <string name="morphe_reddit_builtin_comment_jump_path">Ρυθμίσεις &gt; Προ nânged &gt; Κουμπί μετάβασης σε σχόλιο</string>
+  <string name="morphe_reddit_builtin_comment_jump_does">Εμφανίζει το κουμπί που μεταπηδά στο επόμενο σχόλιο øυψηλού επιπέδου.</string>
+  <string name="morphe_reddit_builtin_keyword_highlights_title">Επισημάνσεις λέξεων-κλειδιών σχολίων</string>
+  <string name="morphe_reddit_builtin_keyword_highlights_path">Ρυθμίσεις &gt; Προ nânged &gt; Επισημάνσεις λέξεων-κλειδιών σχολίων</string>
+  <string name="morphe_reddit_builtin_keyword_highlights_does">Επισημαίνει λέξεις-κλειδιά στα σχόλια στις οποίες μπορείτε να πατήσετε για αναζήτηση.</string>
+  <string name="morphe_reddit_builtin_image_attribution_title">Απόδοση σε αποθηκευμένη εικόνα</string>
+  <string name="morphe_reddit_builtin_image_attribution_path">Ρυθμίσεις &gt; Προ nângрованные &gt; Απόδοση εικόνας που αποθηκεύτηκε</string>
+  <string name="morphe_reddit_builtin_image_attribution_does">Προσθέτει την απόδοση του Reddit στις εικόνες που αποθηκεύετε ή μοιράζεστε.</string>
   <string name="morphe_reddit_builtin_notifications_title">Ειδοποιήσεις</string>
+  <string name="morphe_reddit_builtin_notifications_path">Ρυθμίσεις &gt; Ρυθμίσεις λογαριασμού &gt; Διαχείριση ειδοποιήσεων</string>
+  <string name="morphe_reddit_builtin_notifications_does">Επιλέγει ποια μηνύματα και δραστηριότητες στέλνουν ειδοποιήσεις push ή ειδοποιήσεις στο εισερχόμενο ταξυδρομείο.</string>
+  <string name="morphe_reddit_builtin_chat_permissions_title">Άδειες συνομιλίας</string>
+  <string name="morphe_reddit_builtin_chat_permissions_path">Ρυθμίσεις &gt; Ρυθμίσεις λογαριασμού &gt; Άδειες συνομιλίας</string>
+  <string name="morphe_reddit_builtin_chat_permissions_does">Ελέγχει ποιος μπορεί να σας στείλει συνομιλίες και αιτήματα συνομιλίας.</string>
+  <string name="morphe_reddit_builtin_muted_communities_title">Απενεργοποιημένες κοινότητες</string>
+  <string name="morphe_reddit_builtin_muted_communities_path">Ρυθμίσεις &gt; Ρυθμίσεις λογαριασμού &gt; Διαχείριση κοινοτήτων σε σίγαλο</string>
+  <string name="morphe_reddit_builtin_muted_communities_does">Εμφανίζει τις κοινότητες που έχετε θέσει σε σίγαλο, ώστε να μην εμφανίζονται στα feed σας.</string>
+  <string name="morphe_reddit_builtin_blocked_accounts_title">Αποблокиρισμένοι λογαριασμοί</string>
+  <string name="morphe_reddit_builtin_blocked_accounts_path">Ρυθμίσεις &gt; Ρυθμίσεις λογαριασμού &gt; Διαχείριση αποблокиρισμένων λογαριασμών</string>
+  <string name="morphe_reddit_builtin_blocked_accounts_does">Εμφανίζει και απομπλοκάρει τους λογαριασμούς που έχετε μπλοκάρει.</string>
+  <string name="morphe_reddit_builtin_account_title">Ρυθμίσεις λογαριασμού</string>
+  <string name="morphe_reddit_builtin_account_path">Ρυθμίσεις &gt; Ρυθμίσεις λογαριασμού</string>
+  <string name="morphe_reddit_builtin_account_does">Email, κωδικός πρόσβασης, συνδεδεμένοι λογαριασμοί και τοποθεσία.</string>
 </resources>

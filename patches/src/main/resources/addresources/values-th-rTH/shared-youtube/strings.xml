@@ -25,6 +25,7 @@ Second \"item\" text"</string>
 <resources>
   <!-- layout.theme.splashAnimationPatch -->
   <string name="morphe_splash_screen_style_title">แอนิเมชันเริ่มต้น</string>
+  <string name="morphe_splash_screen_style_ai_hint">โลโก้แอนิเมชันที่แสดงในขณะที่แอปเปิดขึ้นตอนเริ่มใช้งาน</string>
   <string name="morphe_splash_screen_style_entry_1">ปิดการใช้งาน</string>
   <string name="morphe_splash_screen_style_entry_2">สี</string>
   <string name="morphe_splash_screen_style_entry_3">Morphe แบบมีสี</string>
@@ -34,6 +35,7 @@ Second \"item\" text"</string>
   <string name="morphe_restart_first_run">รีสตาร์ทเพื่อดำเนินการตั้งค่าให้เสร็จสิ้น</string>
   <!-- layout.branding.baseCustomBrandingPatch -->
   <string name="morphe_custom_branding_name_title">ชื่อแอป</string>
+  <string name="morphe_custom_branding_name_ai_hint">ชื่อที่แสดงใต้ไอคอนแอปบนตัวเรียกใช้งาน</string>
   <!-- layout.theme.baseThemePatch -->
   <string name="morphe_theme_color_dark_title">พื้นหลังธีมมืด</string>
   <string name="morphe_theme_color_dark_entry_2">ดำสนิท</string>
@@ -99,6 +101,7 @@ Second \"item\" text"</string>
 
 หากต้องการเปลี่ยนไอคอนทุกที่ ให้แพตช์อีกครั้งและเปลี่ยนตัวเลือกแพตช์ “ไอคอนแอป”"</string>
   <string name="morphe_custom_branding_notification_icon_title">ไอคอนการแจ้งเตือน</string>
+  <string name="morphe_custom_branding_notification_icon_ai_hint">ไอคอนขนาดเล็กในแถบสถานะและการแจ้งเตือน</string>
   <string name="morphe_custom_branding_notification_icon_entry_1">ตรงกับไอคอนแอป</string>
   <string name="morphe_custom_branding_notification_icon_entry_3">Morphe play</string>
   <!-- misc.dns.checkWatchHistoryDomainNameResolutionPatch -->
@@ -110,6 +113,7 @@ Second \"item\" text"</string>
   <string name="morphe_spoof_video_streams_summary">"แก้ไขปัญหาการเล่นวิดีโอสำหรับผู้ใช้ส่วนใหญ่ โดยการขอสตรีมวิดีโอที่เข้ากันได้
 
 หากคุณเป็นผู้ใช้ YouTube Premium การตั้งค่านี้อาจไม่จำเป็น"</string>
+  <string name="morphe_spoof_video_streams_ai_hint">แก้ไขวิดีโอที่เล่นไม่ได้, โหลดหรือบัฟเฟอร์ค้าง, หรือแสดงข้อผิดพลาดในการเล่น หรือ \'ไม่มีเนื้อหาที่พร้อมใช้งาน\'</string>
   <string name="morphe_spoof_video_streams_no_clients_toast">ไม่สามารถดึงข้อมูลไคลเอ็นต์ทั้งหมดได้</string>
   <!-- 'Default client' must use the same translation as morphe_spoof_video_streams_client_type_title -->
   <string name="morphe_spoof_video_streams_client_failing_dialog_title">ไคลเอ็นต์เริ่มต้นไม่ทำงาน</string>
@@ -237,6 +241,7 @@ document.addEventListener('DOMContentLoaded', () =&gt; {
   <string name="morphe_disable_notification_media_seekbar_title">ปิดใช้งานแถบเลื่อน</string>
   <string name="morphe_disable_notification_media_seekbar_summary">ป้องกันการลากแถบเลื่อนบนหน้าจอล็อกและแผงการแจ้งเตือน</string>
   <string name="morphe_seek_notification_media_prev_next_title">เลื่อนเวลาด้วยปุ่มก่อนหน้า &amp; ถัดไป</string>
+  <string name="morphe_seek_notification_media_prev_next_ai_hint">ทำให้ปุ่มในการแจ้งเตือนและหน้าจอล็อกเป็นการเลื่อนไปข้างหน้าและย้อนกลับแทนการเปลี่ยนแทร็ก</string>
   <string name="morphe_seek_notification_media_prev_next_summary">เปลี่ยนการควบคุมสำหรับการแจ้งเตือนสื่อ หน้าจอล็อก และหูฟังให้เป็นการเลื่อนแทนที่จะเปลี่ยนวิดีโอ</string>
   <string name="morphe_seek_notification_media_rewind_length_title">ความยาวของการย้อนกลับ</string>
   <string name="morphe_seek_notification_media_rewind_length_summary">จำนวนวินาทีเพื่อย้อนกลับเมื่อใช้ปุ่มก่อนหน้า</string>
@@ -259,6 +264,7 @@ document.addEventListener('DOMContentLoaded', () =&gt; {
   <string name="morphe_force_original_audio_summary">เล่นแทร็กเสียงต้นฉบับของวิดีโอเสมอแทนที่จะเป็นฉบับพากย์</string>
   <!-- misc.audio.silence.skipSilencePatch -->
   <string name="morphe_skip_silence_title">ข้ามความเงียบ</string>
+  <string name="morphe_skip_silence_ai_hint">ข้ามช่วงที่เงียบซึ่งไม่มีเสียง</string>
   <string name="morphe_skip_silence_summary">ข้ามช่วงความเงียบในเสียงวิดีโอโดยอัตโนมัติ</string>
   <string name="morphe_skip_silence_minimum_pause_title">ระยะเวลาหยุดขั้นต่ำ</string>
   <string name="morphe_skip_silence_minimum_pause_summary">เฉพาะช่วงหยุดที่ยาวอย่างน้อยเท่านี้เท่านั้นที่จะถูกย่อให้สั้นลง จะมีผลเมื่อเริ่มวิดีโอถัดไป</string>
@@ -316,6 +322,7 @@ document.addEventListener('DOMContentLoaded', () =&gt; {
   <string name="morphe_replace_links_with_shortener_summary">บังคับให้วิดีโอใช้รูปแบบ URL แบบย่อ \'youtu.be\'</string>
   <!-- video.quality.rememberVideoQualityPatch -->
   <string name="morphe_remember_video_quality_last_selected_title">จำคุณภาพวิดีโอ</string>
+  <string name="morphe_remember_video_quality_last_selected_ai_hint">คงความละเอียดที่คุณเลือกไว้แทนที่จะให้แอปเปลี่ยนความละเอียดเอง</string>
   <string name="morphe_remember_video_quality_last_selected_summary">ใช้การเลือกคุณภาพด้วยตนเองของคุณกับวิดีโอทั้งหมดในอนาคต</string>
   <string name="morphe_remember_video_quality_last_selected_toast_title">การแจ้งเตือนการเปลี่ยนคุณภาพ</string>
   <string name="morphe_remember_video_quality_last_selected_toast_summary">แสดงการแจ้งเตือนเมื่อบันทึกคุณภาพเริ่มต้นใหม่</string>
@@ -370,6 +377,7 @@ document.addEventListener('DOMContentLoaded', () =&gt; {
   <string name="morphe_external_potoken_provider_expired_dialog_turn_on">เปิดใช้</string>
   <!-- misc.spoof.appversion.spoofAppVersionPatch -->
   <string name="morphe_spoof_app_version_title">ปลอมแปลงเวอร์ชันแอป</string>
+  <string name="morphe_spoof_app_version_ai_hint">นำรูปลักษณ์และเลย์เอาต์แบบเก่าของแอปกลับมาใช้</string>
   <string name="morphe_spoof_app_version_summary">หลอกให้เซิร์ฟเวอร์คิดว่าคุณกำลังใช้แอปเวอร์ชันเก่าเพื่อเรียกคืนคุณสมบัติ UI แบบเดิม</string>
   <string name="morphe_spoof_app_version_user_dialog_message">"เวอร์ชันแอปจะถูกปลอมแปลงเป็นเวอร์ชันที่เก่ากว่า
 
@@ -480,6 +488,7 @@ document.addEventListener('DOMContentLoaded', () =&gt; {
   <string name="morphe_change_start_page_entry_search">ค้นหา</string>
   <string name="morphe_change_start_page_entry_subscriptions">การติดตาม</string>
   <string name="morphe_change_start_page_title">หน้าเริ่มต้น</string>
+  <string name="morphe_change_start_page_ai_hint">แท็บหรือหน้าที่แอปเปิดขึ้นมา เช่น การสมัครรับข้อมูล, สำรวจ หรือคลัง</string>
   <string name="morphe_action_buttons_screen_title">ปุ่มการกระทำ</string>
   <string name="morphe_flyout_menu_screen_title">เมนูแบบเลื่อนออก</string>
   <string name="morphe_miniplayer_screen_title">มินิเพลเยอร์</string>
@@ -492,6 +501,7 @@ document.addEventListener('DOMContentLoaded', () =&gt; {
   <string name="morphe_download_force_4k_title">บังคับให้ดาวน์โหลด 4K ได้</string>
   <string name="morphe_glass_opacity_title">ความทึบแสงของกระจก</string>
   <string name="morphe_header_logo_title">โลโก้ส่วนหัว</string>
+  <string name="morphe_header_logo_ai_hint">โลโก้ที่มุมซ้ายบนของหน้าจอหลัก</string>
   <string name="morphe_hide_action_bar_title">ซ่อนแถบเครื่องมือ</string>
   <string name="morphe_hide_cast_button_title">ซ่อนปุ่มแคสต์</string>
   <string name="morphe_hide_comments_button_title">ซ่อนปุ่มแสดงความคิดเห็น</string>

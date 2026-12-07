@@ -562,17 +562,22 @@ Per garantire che lo scrobbling sia sincronizzato durante la riproduzione in bac
 Il database è rilasciato sotto la licenza ODC Open Database License (ODbL). Le voci di Soul Over AI di xoundbyte sono rilasciate sotto CC BY 4.0. Non affiliato né approvato da SoundProof o Soul Over AI."</string>
   <!-- layout.animatedartwork.animatedArtworkPatch -->
   <string name="morphe_music_animated_artwork_screen_title">Artwork animata</string>
-  <string name="morphe_music_animated_artwork_screen_summary">Mostra l\'artwork animata di Spotify e Apple Music nel player</string>
+  <string name="morphe_music_animated_artwork_screen_summary">Mostra l\'artwork animato di Spotify, Apple Music e Yandex Music nel player</string>
   <string name="morphe_music_spotify_canvas_title">Spotify Canvas</string>
-  <string name="morphe_music_spotify_canvas_summary">Mostra lo Spotify Canvas della canzone come sfondo del player, se disponibile. Richiede un token Spotify. Il titolo e l\'artista di ogni canzone vengono inviati a Spotify</string>
+  <string name="morphe_music_spotify_canvas_summary">Mostra lo Spotify Canvas del brano come sfondo del player, se disponibile. Richiede un token Spotify</string>
   <string name="morphe_music_animated_artwork_spotify_token_title">Token Spotify</string>
   <string name="morphe_music_animated_artwork_spotify_token_summary">Il cookie sp_dc di Spotify. I testi di Spotify utilizzano lo stesso token</string>
   <string name="morphe_music_animated_artwork_spotify_token_summary_rejected">Spotify non accetta più questo token. Tocca per incollare un nuovo cookie sp_dc</string>
+  <string name="morphe_music_yandex_music_video_shot_title">Video shot di Yandex Music</string>
+  <string name="morphe_music_yandex_music_video_shot_summary">Mostra il video shot di Yandex Music come sfondo del player, se disponibile. Non disponibile in tutti i paesi</string>
+  <string name="morphe_music_artwork_background_brightness_title">Luminosità video di sfondo</string>
   <string name="morphe_music_apple_music_artwork_title">Copertina animata di Apple Music</string>
-  <string name="morphe_music_apple_music_artwork_summary">Mostra nel player la copertina animata dell\'album di Apple Music, se l\'album ne possiede una. Il titolo, l\'artista e l\'album di ogni brano vengono inviati ad Apple Music</string>
+  <string name="morphe_music_apple_music_artwork_summary">Mostra l\'artwork animato dell\'album di Apple Music nel player, se disponibile</string>
   <string name="morphe_music_animated_artwork_priority_title">Artwork preferita</string>
   <string name="morphe_music_animated_artwork_priority_entry_spotify_canvas">Spotify Canvas</string>
   <string name="morphe_music_animated_artwork_priority_entry_apple_music">Apple Music</string>
+  <string name="morphe_music_animated_artwork_priority_entry_yandex_music">Yandex Music</string>
+  <string name="morphe_music_animated_artwork_about_summary">&lt;b&gt;Spotify Canvas&lt;/b&gt;&lt;br&gt;Mostra il video Canvas in loop come sfondo del player. Utilizza il tuo token Spotify, lo stesso dei testi di Spotify.&lt;br&gt;&lt;br&gt;&lt;b&gt;Artwork di Apple Music&lt;/b&gt;&lt;br&gt;Mostra l\'artwork dell\'album animato sopra l\'artwork del player.&lt;br&gt;&lt;br&gt;&lt;b&gt;Video shot di Yandex Music&lt;/b&gt;&lt;br&gt;Mostra il video shot in loop come sfondo del player. Non è necessario alcun account, ma Yandex Music non è disponibile in tutti i paesi.&lt;br&gt;&lt;br&gt;&lt;b&gt;Artwork preferito&lt;/b&gt;&lt;br&gt;Se ne è abilitato più di uno, l\'artwork preferito viene utilizzato quando la canzone lo possiede. L\'artwork animato non viene mostrato mentre il player riproduce un video.&lt;br&gt;&lt;br&gt;&lt;b&gt;Esclusione di responsabilità&lt;/b&gt;&lt;br&gt;Spotify Canvas utilizza un\'API di Spotify non ufficiale con il tuo account Spotify. Usalo con cautela.</string>
   <!-- layout.lyrics.lyricsPatch -->
   <string name="morphe_music_lyrics_device_unavailable">I testi non sono disponibili per questo file del dispositivo.</string>
   <string name="morphe_music_lyrics_enabled_title">Usa testi di terze parti</string>
@@ -656,6 +661,9 @@ La prima colonna è la parola, la seconda la sua lettura; le colonne extra e le 
   <string name="morphe_music_lyrics_cache_offsets_cleared">Offset temporanei svuotati</string>
   <string name="morphe_music_lyrics_cache_confirm_all">Eliminare %1$s MB (%2$s elementi) di tutti i dati dei testi memorizzati nella cache di questo dispositivo?</string>
   <string name="morphe_music_token_dialog_get_token">Ottieni token</string>
+  <string name="morphe_music_token_dialog_log_in">Accedi</string>
+  <string name="morphe_music_cookie_login_continue">Continua</string>
+  <string name="morphe_music_cookie_login_no_webview">Android System WebView non è disponibile. Installalo o abilitalo per effettuare l\'accesso</string>
   <string name="morphe_music_apple_music_token_title">Token utente multimediale di Apple Music</string>
   <string name="morphe_music_apple_music_token_dialog_instruction">"Incolla il cookie media-user-token di music.apple.com
 
@@ -667,17 +675,31 @@ Passaggi:
   <string name="morphe_music_apple_music_token_toast_cleared">Apple Music: media-user-token cancellato</string>
   <string name="morphe_music_apple_music_token_toast_invalid">Apple Music: token utente-media non valido — controlla e riprova</string>
   <string name="morphe_music_spotify_token_title">Spotify SpDc</string>
-  <string name="morphe_music_spotify_token_dialog_instruction">"Incolla il cookie sp_dc di Spotify.
+  <string name="morphe_music_spotify_token_dialog_instruction">"Tocca Accedi per accedere a Spotify, oppure incolla il cookie sp_dc di Spotify.
 
-Passaggi:
+Passaggi per incollare il cookie:
 1. Accedi a open.spotify.com
 2. Apri DevTools → Applicazione → Cookie → open.spotify.com
 3. Copia il valore di \"sp_dc\""</string>
+  <string name="morphe_music_spotify_login_title">Accedi a Spotify</string>
+  <string name="morphe_music_spotify_login_confirm">"La pagina di accesso di Spotify si apre in questa app e il cookie sp_dc viene salvato una volta effettuato l'accesso.
+
+L'utilizzo di un account Spotify in questo modo non è supportato dai termini di utilizzo di Spotify, e Spotify potrebbe bloccare o disattivare l'account.
+
+Accedi con un'email e una password o con un codice di accesso. L'accesso tramite Google, Facebook o Apple potrebbe non funzionare qui."</string>
   <string name="morphe_music_spotify_token_toast_saved">Spotify: sp_dc salvato</string>
   <string name="morphe_music_spotify_token_toast_cleared">Spotify: sp_dc cancellato</string>
   <string name="morphe_music_spotify_token_toast_rejected">Spotify: sp_dc non funziona più. Incolla un nuovo token nelle impostazioni</string>
   <string name="morphe_music_spotify_token_toast_invalid">Spotify: sp_dc non valido — controlla e riprova</string>
   <string name="morphe_music_apple_token_optional_hint">Il token di Apple Music è facoltativo. Senza di esso, Lyrically verrà utilizzato come fallback.</string>
+  <string name="morphe_music_spicylyrics_key_title">Chiave client di Spicy Lyrics</string>
+  <string name="morphe_music_spicylyrics_key_dialog_instruction">"Aggiungi Morphe dal catalogo app di Spicy Lyrics, quindi incolla la chiave client che riceverai.
+
+Usa la chiave pubblicabile (sl_pk_...). Non inserire mai una chiave segreta (sl_sk_...) - le chiavi segrete devono rimanere su un server."</string>
+  <string name="morphe_music_spicylyrics_key_toast_saved">Spicy Lyrics: chiave client salvata</string>
+  <string name="morphe_music_spicylyrics_key_toast_cleared">Spicy Lyrics: chiave client cancellata</string>
+  <string name="morphe_music_spicylyrics_key_toast_invalid">Spicy Lyrics: chiave client non valida - usa una chiave pubblicabile che inizi con sl_pk_</string>
+  <string name="morphe_music_spicylyrics_key_optional_hint">La chiave è facoltativa. Senza di essa, RMM Revival verrà utilizzato come fallback</string>
   <string name="morphe_music_deezer_arl_title">Deezer ARL</string>
   <string name="morphe_music_deezer_arl_dialog_instruction">"Incolla il cookie arl di Deezer.
 
@@ -725,7 +747,7 @@ Cookie richiesti: SID, HSID, SSID, SAPISID, __Secure-3PAPISID, __Secure-1PAPISID
   <string name="morphe_music_lyrics_fullscreen_exit">Esci dallo schermo intero</string>
   <string name="morphe_music_lyrics_allow_transliteration_title">Abilita traslitterazione</string>
   <string name="morphe_music_lyrics_allow_transliteration_summary">Consenti letture non latine dalla fonte dei testi; quando disattivato, mantieni solo lettere latine, lettere accentate e cifre dei toni</string>
-  <string name="morphe_music_lyrics_local_romanization_summary">Legge ciascuna parola di un testo temporizzato (sincronizzazione parole attiva); il coreano non necessita di download; quattordici script condividono un download CLDR; i caratteri Han sono letti dall\'elenco parole Rime quando la sua tabella di parole copre la lingua</string>
+  <string name="morphe_music_lyrics_local_romanization_summary">Legge ogni parola di un testo sincronizzato (sincronizzazione parole attiva); il coreano non richiede download; ventitré script condividono un unico download CLDR; i caratteri Han sono letti da Rime Wordlist quando la sua tabella di parole copre la lingua</string>
   <string name="morphe_music_lyrics_local_romanization_download_started">Download dizionari di lettura…</string>
   <string name="morphe_music_lyrics_local_romanization_dict_ready">Letture pronte (%s voci)</string>
   <string name="morphe_music_lyrics_local_romanization_dict_failed">Scaricamento non riuscito: disattiva e riattiva per riprovare</string>
@@ -736,6 +758,9 @@ Cookie richiesti: SID, HSID, SSID, SAPISID, __Secure-3PAPISID, __Secure-1PAPISID
   <string name="morphe_music_lyrics_japanese_dict_engine_title">Ordine di priorità e fallback</string>
   <string name="morphe_music_lyrics_japanese_engine_kuromoji_first">Priorità Kuromoji (fallback SudachiDict)</string>
   <string name="morphe_music_lyrics_japanese_engine_sudachi_first">Priorità SudachiDict (fallback Kuromoji)</string>
+  <string name="morphe_music_lyrics_cldr_style_title">Stile di lettura CLDR</string>
+  <string name="morphe_music_lyrics_cldr_style_bgn_first">Priorità BGN/PCGN (lettura semplice, senza segni accademici)</string>
+  <string name="morphe_music_lyrics_cldr_style_standard_first">Priorità standard CLDR (traslitterazione accademica)</string>
   <string name="morphe_music_lyrics_custom_font_title">Carattere personalizzato per i testi</string>
   <string name="morphe_music_lyrics_custom_font_summary_default">Carattere di sistema predefinito (tocca per caricare un file di carattere .ttf o .otf)</string>
   <string name="morphe_music_lyrics_custom_font_summary_active">Carattere attivo: %s</string>
@@ -820,9 +845,10 @@ Cookie richiesti: SID, HSID, SSID, SAPISID, __Secure-3PAPISID, __Secure-1PAPISID
   <string name="morphe_music_lyrics_local_romanization_dict_unidict">Caratteri cinesi e cantonesi (UniDict, ~8 MB)</string>
   <string name="morphe_music_lyrics_local_romanization_dict_chinese">Parole cinesi (pinyin-pro, ~17 MB)</string>
   <string name="morphe_music_lyrics_local_romanization_dict_jieba">Segmentazione parole cinese (jieba, ~5 MB)</string>
-  <string name="morphe_music_lyrics_local_romanization_dict_cldr">Traslitterazione greca, slava cirillica (incl. russo, ucraino, bulgaro, serbo, bielorusso, macedone), georgiana, armena, ebraica, araba, amarica e siriaca (CLDR, ~0.5 MB)</string>
+  <string name="morphe_music_lyrics_local_romanization_dict_cldr">Traslitterazione di greco, cirillico slavo (incl. russo, ucraino, bulgaro, serbo, bielorusso, macedone), georgiano, armeno, ebraico, arabo, amarico, siriaco e nove scritture indiche (Devanagari, bengalese, gujarati, gurmukhi, kannada, malayalam, oriya, tamil, telugu); stile di lettura BGN/PCGN opzionale (CLDR, ~0,5 MB)</string>
   <string name="morphe_music_lyrics_local_romanization_dict_stopwords_iso">Stopwords ISO: parole funzionali per 58 lingue, utilizzate dalla nuvola di parole (~0,2 MB)</string>
   <string name="morphe_music_lyrics_local_romanization_dict_proper_nouns">Nomi propri: nomi di persone, luoghi e organizzazioni in oltre 400 lingue, utilizzati dalla nuvola di parole (~68 MB)</string>
+  <string name="morphe_music_lyrics_local_romanization_dict_thai">Parole thailandesi per la segmentazione locale + RTGS (PyThaiNLP words_th, ~1 MB)</string>
   <string name="morphe_music_lyrics_local_romanization_dict_building">Lettura di %1$s: %2$s%%</string>
   <string name="morphe_music_lyrics_show_refresh_button_title">Mostra il pulsante Aggiorna</string>
   <string name="morphe_music_lyrics_show_refresh_button_summary">Tocca per passare al candidato di testo successivo; tieni premuto per cercare i testi per titolo del brano e artista</string>
@@ -912,8 +938,8 @@ Si applica a entrambi i limiti. A 1,75, quattro caratteri a larghezza intera con
   <string name="morphe_music_lyrics_text_filter_summary">L\'espressione regolare viene applicata solo al testo originale dei testi (non alle traduzioni o alle romanizzazioni). Lascia vuoto per disattivare</string>
   <string name="morphe_music_lyrics_credit_line_regex_title">Indicatori di riga delle informazioni</string>
   <string name="morphe_music_lyrics_credit_line_regex_summary">Se i testi vengono filtrati erroneamente in fondo, modifica o svuota questo campo. Marcatori separati da virgole: le righe che contengono un marcatore seguito da due punti vengono mostrate in fondo come riconoscimenti. Lascia vuoto per disattivare</string>
-  <string name="morphe_music_lyrics_force_capitalize_title">Maiuscola alla prima lettera</string>
-  <string name="morphe_music_lyrics_force_capitalize_summary">Rende maiuscola la prima lettera di ogni riga del testo</string>
+  <string name="morphe_music_lyrics_force_capitalize_title">Normalizzazione del testo</string>
+  <string name="morphe_music_lyrics_force_capitalize_summary">Normalizza l\'uso delle maiuscole nei testi: la prima lettera di ogni riga, il pronome \"io\" e le comuni abbreviazioni latine, cirilliche e greche, mantenendo in minuscolo i.e./e.g./т.д./π.χ. e lasciando invariate le parole con maiuscole e minuscole alternate intenzionali</string>
   <string name="morphe_music_lyrics_strip_trailing_punctuation_title">Rimuovi punteggiatura finale</string>
   <string name="morphe_music_lyrics_strip_trailing_punctuation_summary">Rimuove punti, virgole, due punti e punti e virgola alla fine delle righe del testo. I punti interrogativi, i punti esclamativi, i puntini di sospensione, le virgolette e le parentesi vengono mantenuti</string>
   <string name="morphe_music_lyrics_han_form_title">Conversione forma cinese</string>
@@ -943,6 +969,7 @@ Tocca due volte sotto per registrare un segmento SponsorBlock"</string>
   <string name="morphe_music_lyrics_romanization_target_language">"Lingua di traslitterazione o romanizzazione target:
 %s"</string>
   <string name="morphe_music_lyrics_translate_failed">Impossibile tradurre il testo</string>
+  <string name="morphe_music_lyrics_translate_failed_reason">Impossibile tradurre il testo: %s</string>
   <string name="morphe_music_lyrics_romanize_hide">Romanizzato</string>
   <string name="morphe_romanize_language_DEFAULT">Automatico</string>
   <string name="morphe_music_lyrics_romanizing">Romanizzazione…</string>
@@ -979,6 +1006,7 @@ I testi provengono da servizi di terze parti che non sono affiliati, sponsorizza
   <string name="morphe_music_lyrics_source_advice_summary">Abilita solo i provider che utilizzi, oppure mantieni le impostazioni predefinite — richieste costanti possono sovraccaricare i siti di testi della community</string>
   <string name="morphe_music_lyrics_hide_info_title">Nascondi la riga dei crediti</string>
   <string name="morphe_music_lyrics_hide_info_summary">Nascondi la riga dei crediti mostrata sotto i testi</string>
+  <string name="morphe_music_lyrics_save_not_allowed">Spicy Lyrics non consente l\'esportazione dei testi in file</string>
   <string name="morphe_music_lyrics_swap_trans_roma_title">Scambia traduzione e romanizzazione</string>
   <string name="morphe_music_lyrics_swap_trans_roma_summary">Sposta la traduzione sopra i testi; la lettura e la romanizzazione rimangono sotto</string>
   <string name="morphe_music_lyrics_alignment_mode_title">Allineamento testi</string>
@@ -1001,6 +1029,7 @@ I testi provengono da servizi di terze parti che non sono affiliati, sponsorizza
   <string name="morphe_music_lyrics_ai_prompt_dialog_hint">Segnaposto: {task}, {language}, {title}, {artist}, {count}, {lines}. Quelli sconosciuti vengono lasciati come digitati</string>
   <string name="morphe_music_lyrics_ai_prompt_toast_endpoint_invalid">Impostazioni salvate, ma l\'endpoint dell\'IA non è ancora utilizzabile</string>
   <string name="morphe_music_lyrics_ai_config_toast_saved">Impostazioni salvate</string>
+  <string name="morphe_music_lyrics_ai_config_toast_slot_saved">Salvato nello slot %1$s</string>
   <string name="morphe_music_lyrics_ai_config_toast_reset">Impostazioni ripristinate ai valori predefiniti</string>
   <string name="morphe_music_lyrics_ai_config_status_invalid_url">L\'URL di base deve iniziare con http:// o https://</string>
   <string name="morphe_music_lyrics_ai_config_status_invalid">Impostazioni incomplete o rifiutate dal provider</string>
@@ -1023,8 +1052,11 @@ I testi provengono da servizi di terze parti che non sono affiliati, sponsorizza
   <string name="morphe_music_lyrics_ai_config_extra_headers_label">Intestazioni richiesta extra (JSON opzionale)</string>
   <string name="morphe_music_lyrics_ai_config_extra_headers_hint">Cita nomi e valori, es. {\"api-key\": \"abc\"}. Un valore non citato contenente / : o un numero viene rifiutato. Un valore vuoto rimuove un\'intestazione.</string>
   <string name="morphe_music_lyrics_ai_config_extra_body_hint">Cita nomi e valori, es. {\"temperature\": 0.3}. Un valore non citato contenente / o : viene rifiutato. Model e messages non possono essere impostati qui.</string>
+  <string name="morphe_music_lyrics_ai_config_protocol_label">Protocollo</string>
+  <string name="morphe_music_lyrics_ai_config_protocol_title">Scegli il protocollo</string>
   <string name="morphe_music_lyrics_ai_config_reasoning_effort">Sforzo di ragionamento</string>
   <string name="morphe_music_lyrics_ai_config_reasoning_effort_default">Predefinita</string>
+  <string name="morphe_music_lyrics_ai_config_reasoning_effort_xhigh">Molto elevato</string>
   <string name="morphe_music_lyrics_ai_config_deepl_key_label">Chiave di autenticazione (Free o Pro)</string>
   <string name="morphe_music_lyrics_ai_section_failed">L\'IA non è riuscita a rilevare le sezioni per questa traccia</string>
   <string name="morphe_music_lyrics_ai_section_detecting">Rilevamento in corso</string>
@@ -1129,9 +1161,8 @@ Per mantenerlo attivo durante la riproduzione in background, imposta l'utilizzo 
   <string name="morphe_music_smart_loudness_auto_limit_summary">Limita il boost a +2 dB. Un boost superiore senza questa opzione deve essere confermato</string>
   <string name="morphe_music_smart_loudness_confirm_gain">Aumentare le tracce silenziose fino a +%s dB? Le parti ad alto volume vengono compresse e il Crossfade limita le tracce sovrapposte, ma l\'audio può comunque andare in clipping e distorcere.</string>
   <string name="morphe_music_smart_loudness_song_boost">Aumenta il volume delle canzoni</string>
-  <string name="morphe_music_smart_loudness_song_boost_summary">Aumenta il volume di tutte le canzoni, fino al doppio dell\'ampiezza (+6 dB). Le parti ad alto volume vengono compresse</string>
-  <string name="morphe_music_smart_loudness_song_boost_confirm">Aumentare il volume di tutte le canzoni del %s%%? Le parti ad alto volume vengono compresse, ma l\'audio può comunque distorcere. Un volume elevato può danneggiare l\'udito, gli altoparlanti e le cuffie.</string>
-  <string name="morphe_music_smart_loudness_confirm_gain">Aumentare le tracce silenziose fino a +%1$s dB? Le parti forti vengono compresse e il Crossfade limita le tracce sovrapposte, ma l\'audio può comunque clipping e distorcere.</string>
+  <string name="morphe_music_smart_loudness_song_boost_summary">Richiede fino al doppio dell\'ampiezza del segnale (+6 dB). Un guadagno maggiore può causare clipping, specialmente nelle tracce ad alto volume.</string>
+  <string name="morphe_music_smart_loudness_song_boost_confirm">Aumentare il volume di tutte le canzoni del %s%%? Un guadagno maggiore può causare clipping e distorsione. Un volume elevato può danneggiare l\'udito, gli altoparlanti e le cuffie.</string>
   <!-- interaction.downloads.smartDownloadsPatch -->
   <string name="morphe_music_smart_downloads_screen_title">Download intelligenti</string>
   <string name="morphe_music_smart_downloads_screen_summary">Scarica automaticamente i brani che ascolti più spesso</string>

@@ -27,6 +27,8 @@ Second \"item\" text"</string>
   <string name="morphe_settings_save">Gcina</string>
   <string name="morphe_settings_reset">Buyisela emuva</string>
   <string name="morphe_settings_reset_color">Buyisela umbala</string>
+  <string name="morphe_settings_move_up">Yisa phezulu</string>
+  <string name="morphe_settings_move_down">Yisa phansi</string>
   <string name="morphe_settings_color_invalid">Umbala ongalungile</string>
   <string name="morphe_settings_restart_title">Kudingeka ukuqalisa kabusha</string>
   <string name="morphe_settings_restart_dialog_message">Qala futhi uhlelo lwe-app ukuze lolu shintsho lusebenze</string>
@@ -37,6 +39,7 @@ Second \"item\" text"</string>
   <string name="morphe_settings_import_failure_parse">Ukungenisa kuhlulekile: %s</string>
   <string name="morphe_settings_navigate_up">Hamba uye phezulu</string>
   <string name="morphe_settings_search_hint">Funa izilungiselelo</string>
+  <string name="morphe_settings_search_idle_description">Funa izilungiselelo ze-Morphe</string>
   <string name="morphe_settings_screen_info_title">Mayelana</string>
   <string name="morphe_settings_search_no_results_title">Akukho imiphumela etholakele ngo \'%s\'</string>
   <string name="morphe_settings_search_no_results_summary">Zama elinye igama lokufuna</string>
@@ -73,6 +76,7 @@ Second \"item\" text"</string>
   <string name="morphe_show_menu_icons_title">Khombisa ama-icon ezilungiselelo ze-Morphe</string>
   <string name="morphe_settings_menu_copy_path">Kukopishwe: %s</string>
   <string name="morphe_language_title">Ulimi lwe-Morphe</string>
+  <string name="morphe_language_ai_hint">Sebenzisa i-app olimini oluhlukile kolu lwefoni</string>
   <string name="morphe_language_user_dialog_message">"Izihumushi zezilimi ezithile zingase zingabikho noma zingaphelele.
 
 Ukuze uhumushe izilimi ezintsha noma uthuthukise izihumushi ezikhona, vusela i-morphe.software/translate"</string>
@@ -202,6 +206,7 @@ Ukuziphatha kohlelo lwe-app akubonakali ukuthi lulawulwa yinkomba yesici"</strin
 Ukuziphatha kunyamalale ekuqaleni kokusesha, ngakho kungenzeka ukuthi kukhona izinkomba eziningi noma enye yezimpendulo yayingelona iqiniso"</string>
   <!-- Could be its own resource file, but for simplicity it's shared among all apps. -->
   <!-- misc.gms.gmsCoreSupportResourcePatch -->
+  <string name="microg_settings_ai_hint">Phatha ukungena ku-akhawunti ye-Google, i-GmsCore kanye nezilungiselelo zezaziso zengemuva (push notifications)</string>
   <string name="microg_settings_summary">Vula izilungiselelo ze-MicroG</string>
   <!-- Translations of this should not be longer than the original English text, otherwise the text can be clipped and not entirely shown. -->
   <string name="gms_core_toast_not_installed_message">IMicroG ayifakile. Iyifake</string>
@@ -297,5 +302,42 @@ Uma ufuna uhlelo olungenazo izinkinga, &lt;b&gt;susa&lt;/b&gt; lolu bese ufaka i
   <string name="morphe_settings_remove">Susa</string>
   <string name="morphe_settings_update">Vuselela</string>
   <!-- Settings assistant -->
+  <string name="morphe_settings_assistant_title">Chaza lokho okufunayo</string>
+  <string name="morphe_settings_assistant_summary_gemini">UGemini ukutholela izilungiselelo ezifanele</string>
+  <string name="morphe_settings_assistant_summary_search">Thola izilungiselelo ezifanele ngokuzichaza</string>
+  <string name="morphe_settings_assistant_summary_local">Ukusesha kwe-AI efonini yakho kuthola izilungiselelo ngokwalokho okushoyo</string>
+  <string name="morphe_settings_assistant_suggestions">Izincomo ze-AI</string>
+  <string name="morphe_settings_assistant_best_matches">Okufana kakhulu</string>
+  <string name="morphe_settings_ai_search_title">Ukusesha kwe-AI</string>
+  <string name="morphe_settings_ai_search_summary_gemini_nano">Thola izilungiselelo ngokuchaza lokho okufunayo. Isebenzisa i-Gemini Nano kudivayisi</string>
+  <string name="morphe_settings_ai_search_summary_embedding_gemma">Thola izilungiselelo ngokuchaza lokho okufunayo. Isebenzisa i-Gemma AI kudivayisi</string>
+  <string name="morphe_settings_ai_search_summary_unavailable">Ukusesha kwe-AI kutholakala kumakhelifoni amasha</string>
+  <string name="morphe_settings_ai_search_delete_title">Sisuse ukulandwa kokusesha kwe-AI?</string>
+  <string name="morphe_settings_ai_search_delete_message">Kukhulula %s. Uma uvula futhi ukusesha kwe-AI, kuzolanda futhi ku-Wi-Fi.</string>
+  <string name="morphe_settings_ai_search_delete_confirm">Susa</string>
+  <string name="morphe_settings_ai_search_delete_keep">Gcina</string>
+  <string name="morphe_settings_assistant_downloading">Kulungiswa uGemini… %d%%</string>
+  <string name="morphe_settings_assistant_downloading_starting">Kulungiswa uGemini…</string>
+  <string name="morphe_settings_assistant_looking">Kufunwa ku %1$s…</string>
+  <string name="morphe_settings_assistant_unavailable">Izimpendulo ezihlakaniphile zidinga ifoni eneGemini Nano. Kusetshenziswa ukusesha esikhundleni sayo</string>
+  <string name="morphe_settings_assistant_unavailable_download">Leli foni alinalo iGemini Nano. Landa ukusesha kwe-AI ukuze uthole izilungiselelo ngokwalokho okushoyo, noma uqhubeke usebenzisa ukusesha ngamagama</string>
+  <string name="morphe_settings_assistant_model_failed">Ukusesha kwe-AI akukwazanga ukuqala kule foni. Kusebenzisa ukusesha ngamagama esikhundleni salokho</string>
+  <string name="morphe_settings_assistant_model_download">Landa ukusesha kwe-AI</string>
+  <string name="morphe_settings_assistant_model_download_title">Ulandele ukusesha kwe-AI?</string>
+  <string name="morphe_settings_assistant_model_download_message">Ukusesha kwe-AI uthola izilungiselelo ngokwalokho okushoyo, hhayi kuphela ngamagama owbhala. Landa u-%s kanye bese usebenza kufoni yakho, ngakho lokho okubhalayo akaphumi nakancane kuyo.</string>
   <string name="morphe_settings_assistant_model_download_confirm">Landa</string>
+  <string name="morphe_settings_assistant_model_cancel">Khansela ukulanda</string>
+  <string name="morphe_settings_assistant_model_downloading">Kulandwa ukusesha kwe-AI… %d%%</string>
+  <string name="morphe_settings_assistant_model_verifying">Kuhlolwa ukulanda…</string>
+  <string name="morphe_settings_assistant_model_loading">Kuqaliswa ukusesha kwe-AI…</string>
+  <string name="morphe_settings_assistant_model_indexing">Kulungiswa ukusesha kwe-AI… %d%%</string>
+  <string name="morphe_settings_assistant_model_download_failed">Ukulanda kwephuthe. Hlola ukuxhumana kwakho bese uzama futhi.</string>
+  <string name="morphe_settings_assistant_model_no_space">Isikhala sokugcina asanele. Ukulanda kudinga %s okukhululekile.</string>
+  <string name="morphe_settings_assistant_no_match">UMorphe akakwazi ukwenza lokho okwamanje</string>
+  <string name="morphe_settings_assistant_reason_match">Kufana ne“%s”</string>
+  <string name="morphe_settings_assistant_linked_reason">Kukhulunywe ngu %1$s ngenhla</string>
+  <string name="morphe_settings_assistant_more">Ezinye izilungiselelo ezingasiza</string>
+  <string name="morphe_settings_assistant_builtin_header">Kuzilungiselelo zika %1$s</string>
+  <string name="morphe_settings_assistant_builtin_help">Thinta ukuvula izilungiselelo zika %1$s, bese ulandela indlela.</string>
+  <string name="morphe_settings_assistant_builtin_open_cd">%1$s, vula izilungiselelo zika %2$s</string>
 </resources>

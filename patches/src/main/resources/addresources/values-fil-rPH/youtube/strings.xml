@@ -44,6 +44,7 @@ Second \"item\" text"</string>
   <string name="morphe_ask_summarize_unavailable">Hindi available ang Ask para sa iyong account o kasalukuyang bansa</string>
   <!-- interaction.autoplay.autoplayControlPatch -->
   <string name="morphe_autoplay_control_title">Kontrol ng Autoplay</string>
+  <string name="morphe_autoplay_control_ai_hint">Itigil ang kusa na pag-play ng susunod na video kapag natapos ang isa</string>
   <string name="morphe_autoplay_control_summary">Nagdaragdag ng button ng player at isang panuntunan para sa susunod na video. Magpapatuloy ang mga playlist at queue, hihinto ang Mix pagkatapos ng ilang video, at hindi kailanman magpe-play ang isang suggested video. I-tap ang button para sa susunod na mode, i-tap at i-hold para sa listahan</string>
   <string name="morphe_autoplay_mix_length">Mix: %s na mga video</string>
   <string name="morphe_autoplay_mix_no_limit">Mix: walang limitasyon</string>
@@ -257,6 +258,21 @@ Folder ng export: %s"</string>
   <string name="morphe_mark_as_watched_flyout_action">Markahan bilang napanood</string>
   <string name="morphe_mark_as_watched_done">Namarkahan bilang napanood</string>
   <string name="morphe_mark_as_watched_failed">Hindi nagawang markahan bilang napanood</string>
+  <!-- interaction.videobookmarks.videoBookmarksPatch -->
+  <string name="morphe_video_bookmarks_button_title">Ipakita ang button na Bookmark</string>
+  <string name="morphe_video_bookmarks_button_summary">I-tap para i-bookmark ang kasalukuyang oras ng video, i-tap at i-hold para ipakita ang mga bookmark ng video</string>
+  <string name="morphe_video_bookmarks_library_button_title">Ipakita ang button na Lahat ng bookmark</string>
+  <string name="morphe_video_bookmarks_library_button_summary">I-tap para ipakita ang mga bookmark ng lahat ng video</string>
+  <string name="morphe_video_bookmarks_library_title">Lahat ng bookmark</string>
+  <string name="morphe_video_bookmarks_library_summary">Ipakita, palitan ang pangalan at burahin ang mga bookmark ng lahat ng video</string>
+  <string name="morphe_video_bookmarks_title">Mga Bookmark</string>
+  <string name="morphe_video_bookmarks_search_hint">Maghanap ng mga video at bookmark</string>
+  <string name="morphe_video_bookmarks_empty">Wala pang mga bookmark. I-tap ang button na Bookmark sa video player para i-bookmark ang kasalukuyang oras</string>
+  <string name="morphe_video_bookmarks_no_results">Walang nahanap na mga bookmark</string>
+  <string name="morphe_video_bookmarks_added">Na-bookmark na %s</string>
+  <string name="morphe_video_bookmarks_already_added">Na-bookmark na sa %s</string>
+  <string name="morphe_video_bookmarks_label_hint">Pangalan ng bookmark</string>
+  <string name="morphe_video_bookmarks_delete">Burahin</string>
   <!-- interaction.nativeplaylistqueue.nativePlaylistQueuePatch -->
   <string name="morphe_native_playlist_queue_clear">Linisin ang pila</string>
   <string name="morphe_native_playlist_queue_cleared">Nalinis ang pila</string>
@@ -270,6 +286,7 @@ Folder ng export: %s"</string>
   <!-- interaction.onthego.onTheGoPatch -->
   <!-- 'On-the-go' should be translated using the same localized wording YouTube displays for the menu item. -->
   <string name="morphe_on_the_go_title">I-enable ang Morphe on-the-go</string>
+  <string name="morphe_on_the_go_ai_hint">Magdagdag ng shortcut na On-the-go sa player menu para sa audio mode at custom controls</string>
   <!-- 'On-the-go' should be translated using the same localized wording YouTube displays for the menu item. -->
   <string name="morphe_on_the_go_summary">Ang player flyout na \'on-the-go\' ay nagbubukas ng mga custom player control ng Morphe</string>
   <string name="morphe_on_the_go_audio_mode">Lumipat sa audio mode</string>
@@ -419,6 +436,7 @@ Impormasyon: Maaaring hindi gumana sa mga live stream"</string>
   <string name="morphe_hide_seekbar_thumbnail_summary">Itinatago ang watch progress bar na ipinapakita sa mga thumbnail ng mga video na iyong napanood na</string>
   <!-- interaction.seekbar.liveStreamDVRPatch -->
   <string name="morphe_live_stream_dvr_title">Paganahin ang DVR ng live stream</string>
+  <string name="morphe_live_stream_dvr_ai_hint">I-rewind at i-scrub pabalik sa mga live broadcast kahit naka-disable ang DVR</string>
   <string name="morphe_live_stream_dvr_summary">Nagbibigay-daan sa pag-seek sa lahat ng live stream, kahit sa mga karaniwang naghihigpit dito</string>
   <!-- interaction.seekbar.seekbarThumbnailPreviewPatch -->
   <string name="morphe_expand_live_stream_dvr_duration_title">Palawigin ang tagal ng DVR ng live stream</string>
@@ -838,6 +856,7 @@ Ang Discovery ay nagpapadala ng video ID, hindi mga YouTube cookie o account cre
 
 Dapat may available na transcript. Ginagamit ng SRT at WebVTT ang available na timestamps nito; hindi nirereproduce ng mga exported na file ang lahat ng visual publisher effects."</string>
   <string name="morphe_copy_transcript_title">Kopyahin ang transcript</string>
+  <string name="morphe_copy_transcript_ai_hint">Kopyahin ang buong text ng lahat ng sinabi sa video</string>
   <string name="morphe_copy_transcript_summary">Nagdaragdag ng button sa transcript panel na kumokopya ng transcript sa wikang ginamit sa pagbubukas ng panel. Long press ang button para baguhin ang mga option at wika ng isang kopya</string>
   <string name="morphe_copy_transcript_copied">Kinopya ang transcript sa clipboard</string>
   <string name="morphe_copy_transcript_empty">Walang magagamit na transcript</string>
@@ -848,6 +867,7 @@ Dapat may available na transcript. Ginagamit ng SRT at WebVTT ang available na t
   <string name="morphe_copy_transcript_timestamps_summary">Ang bawat linya ng kinopyang transcript ay nagsisimula sa oras nito</string>
   <string name="morphe_copy_transcript_chapters_title">Isama ang mga kabanata</string>
   <string name="morphe_copy_transcript_chapters_summary">Ang nakopyang transcript ay may pamagat ng bawat kabanata bago ang mga linya nito</string>
+  <string name="morphe_copy_transcript_chapter_number">Kabanata %1$d</string>
   <string name="morphe_copy_transcript_language_title">Wika</string>
   <string name="morphe_copy_transcript_auto_generated">%s (awtomatikong nabuo)</string>
   <!-- layout.captions.preferredCaptionLanguagePatch -->
@@ -866,6 +886,7 @@ Dapat may available na transcript. Ginagamit ng SRT at WebVTT ang available na t
   <string name="morphe_caption_show_recent_languages_title">Ipakita ang mga kamakailang piniling wika ng caption</string>
   <string name="morphe_caption_show_recent_languages_summary">Nagpapakita ng hanggang limang manwal na piniling wika pagkatapos ng mga paborito sa menu ng Auto-translate</string>
   <string name="morphe_caption_language_order_title">Mga ginustong wika</string>
+  <string name="morphe_caption_language_order_ai_hint">Ang mga subtitle ay lumalabas sa maling wika</string>
   <string name="morphe_caption_language_order_empty">Ang YouTube ang pipili ng wika</string>
   <string name="morphe_caption_favorites_title">Mga paboritong wika</string>
   <string name="morphe_caption_favorites_empty">Walang mga paboritong wika</string>
@@ -892,6 +913,7 @@ Dapat may available na transcript. Ginagamit ng SRT at WebVTT ang available na t
   <string name="morphe_secondary_caption_language_title">Pangalawang wika</string>
   <string name="morphe_secondary_caption_language_summary">Pagkatapos pumili ng wika, i-on ang Bilingual captions sa menu ng Captions ng player. Pinapanatili ng mga uploaded na track ang kanilang timing at style. Kung may external service na nagsasalin ng mga caption, ipapadala ng app ang text ng caption sa service na iyon.</string>
   <string name="morphe_stable_caption_blocks_title">Stable na mga caption block</string>
+  <string name="morphe_stable_caption_blocks_ai_hint">I-grupo ang mga auto-generated subtitle sa mga buong pangungusap sa halip na kumukurap na salita-por-salita</string>
   <string name="morphe_stable_caption_blocks_summary">Ipakita ang mga automatic caption bilang mga kumpletong block</string>
   <string name="morphe_caption_secondary_status_preparing">Inihahanda ang pangalawang mga caption…</string>
   <string name="morphe_caption_secondary_status_unavailable">Hindi available ang pangalawang mga caption</string>
@@ -934,6 +956,7 @@ Ang mga video ay hinihiling ng isang maikling prefix ng hashed video ID, kaya hi
   <string name="morphe_dearrow_thumbnail_options_entry_2">DeArrow &amp; Mga orihinal na thumbnail</string>
   <string name="morphe_dearrow_thumbnail_options_entry_3">DeArrow &amp; Kinukuha pa rin</string>
   <string name="morphe_dearrow_thumbnail_options_entry_4">Kinukuha pa rin</string>
+  <string name="morphe_dearrow_thumbnail_home_ai_hint">Palitan ang mga clickbait thumbnail ng isang frame mula sa video</string>
   <string name="morphe_dearrow_thumbnail_stills_about_title">Mga still na kuha ng video</string>
   <string name="morphe_dearrow_thumbnail_stills_about_summary">Kinukuha pa rin ang mga larawan mula sa simula / gitna / dulo ng bawat video. Ang mga larawang ito ay nasa loob ng YouTube at walang panlabas na API na ginagamit</string>
   <string name="morphe_dearrow_thumbnail_stills_time_title">Kumuha ng frame ng video mula sa</string>
@@ -941,8 +964,10 @@ Ang mga video ay hinihiling ng isang maikling prefix ng hashed video ID, kaya hi
   <string name="morphe_dearrow_thumbnail_stills_time_entry_2">Gitna</string>
   <string name="morphe_dearrow_thumbnail_stills_time_entry_3">Dulo</string>
   <string name="morphe_dearrow_thumbnails_title">Mga thumbnail ng DeArrow</string>
+  <string name="morphe_dearrow_thumbnails_ai_hint">Palitan ang mga clickbait video thumbnail ng mga community pick o still video frame</string>
   <!-- "DeArrow" must be kept untranslated. -->
   <string name="morphe_dearrow_titles_title">Mga pamagat ng DeArrow</string>
+  <string name="morphe_dearrow_titles_ai_hint">Palitan ang mga clickbait na pamagat ng video ng mga tumpak na crowdsourced na pamagat</string>
   <!-- 'Home' should be translated using the same localized wording YouTube displays for the tab. -->
   <string name="morphe_dearrow_titles_home_title">Tab na Home</string>
   <string name="morphe_dearrow_titles_icon_title">Ipakita ang icon ng DeArrow</string>
@@ -1041,6 +1066,7 @@ Kasama sa mga pagbabago ang:
   <string name="morphe_queue_type_entry_4">Pila ng Morphe client-side</string>
   <!-- layout.formfactor.changeFormFactorPatch -->
   <string name="morphe_change_form_factor_title">Layout ng device</string>
+  <string name="morphe_change_form_factor_ai_hint">Gawing mukhang tablet, TV o bersyon ng kotse ang app</string>
   <string name="morphe_change_form_factor_entry_1">Default</string>
   <string name="morphe_change_form_factor_entry_2">Telepono</string>
   <string name="morphe_change_form_factor_entry_4">Automotive</string>
@@ -1068,10 +1094,12 @@ Automotive layout
   <string name="morphe_change_form_factor_car_display_hide_navigation_bar_delay_summary">Gaano katagal mananatili ang navigation bar pagkatapos itong ipakita o hawakan</string>
   <!-- layout.hide.ambientmode.ambientModePatch -->
   <string name="morphe_ambient_mode_screen_title">Ambient mode</string>
+  <string name="morphe_ambient_mode_screen_ai_hint">Mga setting para sa may kulay na glow sa paligid ng video player at gawi ng liwanag</string>
   <string name="morphe_ambient_mode_screen_summary">Pamahalaan ang visibility ng Ambient mode at mga paghihigpit sa kuryente</string>
   <string name="morphe_bypass_ambient_mode_restrictions_title">Bypass ang Ambient mode restrictions</string>
   <string name="morphe_bypass_ambient_mode_restrictions_summary">Pinapayagan ang Ambient mode na manatiling aktibo sa battery saver mode</string>
   <string name="morphe_disable_ambient_mode_title">I-disable ang Ambient mode</string>
+  <string name="morphe_disable_ambient_mode_ai_hint">Ang glow ng mga kulay ng video sa paligid ng player sa dark mode</string>
   <string name="morphe_disable_fullscreen_ambient_mode_title">I-disable ang ambient mode sa fullscreen</string>
   <string name="morphe_enhanced_ambient_mode_title">Pinahusay na Ambient mode</string>
   <string name="morphe_enhanced_ambient_mode_summary">Nililiwanagan ang buong watch page at ang mga black bar kasabay ng video, bilang kapalit ng Ambient mode</string>
@@ -1087,6 +1115,8 @@ Automotive layout
   <string name="morphe_enhanced_ambient_mode_smoothing_summary">Gaano katagal bago sumunod ang ilaw sa video. Sa 0, sinusunod nito nang maigi ang video</string>
   <string name="morphe_enhanced_ambient_mode_strength_title">Lakas ng liwanag</string>
   <string name="morphe_enhanced_ambient_mode_strength_summary">Kung gaano kalakas ang liwanag sa pahina ng relo at sa mga itim na bar</string>
+  <string name="morphe_interface_ambient_colors_title">Ambient colors ng interface</string>
+  <string name="morphe_interface_ambient_colors_summary">Kinukulayan ang itaas ng mga page ng home at channel ng isang soft glow mula sa kanilang mga thumbnail, banner o avatar</string>
   <string name="morphe_shorts_ambient_mode_title">Ambient mode ng Shorts</string>
   <string name="morphe_shorts_ambient_mode_summary">Pinupunan ang mga madidilim na bahagi sa paligid ng Shorts ng malambot na liwanag sa mga kulay ng video</string>
   <!-- layout.hide.autoplaypreview.hideAutoplayPreviewPatch -->
@@ -1117,6 +1147,7 @@ Mga Setting → Playback (o Autoplay) → Autoplay ng susunod na video."</string
   <string name="morphe_hide_ask_gemini_button_summary">Itinatago ang \'Ask Gemini\' na button sa ibaba ng panel na \'Ask about this video\'</string>
   <string name="morphe_hide_auto_generated_chapters_title">Itago ang mga auto-generated na kabanata</string>
   <string name="morphe_hide_channel_bar_title">Itago ang channel bar</string>
+  <string name="morphe_hide_channel_bar_ai_hint">Alisin ang avatar, pangalan ng creator, at row ng subscribe sa ibaba ng video player</string>
   <string name="morphe_hide_channel_buttons_title">Itago ang mga button ng channel</string>
   <string name="morphe_hide_channel_buttons_summary">Itinatago ang mga button tulad ng Mag-subscribe, Tingnan ang Channel, Komunidad, at YouTube Music mula sa mga profile ng channel sa mga resulta ng paghahanap</string>
   <string name="morphe_hide_channel_watermark_title">Itago ang watermark sa channel</string>
@@ -1127,7 +1158,9 @@ Mga Setting → Playback (o Autoplay) → Autoplay ng susunod na video."</string
   <string name="morphe_hide_compact_banner_summary">Itinatago ang mga compact banner at espasyo sa pagitan ng ilang component</string>
   <string name="morphe_hide_crowdfunding_box_title">Itago ang kahon ng crowdfunding</string>
   <string name="morphe_hide_emergency_box_title">Itago ang mga kahon ng emerhensiya</string>
+  <string name="morphe_hide_emergency_box_ai_hint">Alisin ang mga banner ng crisis helpline at emergency resource sa itaas ng paghahanap o mga video</string>
   <string name="morphe_hide_expandable_card_title">Mga expandable card sa ilalim ng mga video</string>
+  <string name="morphe_hide_expandable_card_ai_hint">Alisin o i-collapse ang mga card ng paksa, produkto, at impormasyon sa ibaba ng player</string>
   <string name="morphe_hide_expandable_card_entry_1">Ipakita lahat</string>
   <string name="morphe_hide_expandable_card_entry_2">Itago lamang ang summary card</string>
   <string name="morphe_hide_expandable_card_entry_3">Itago ang lahat</string>
@@ -1146,6 +1179,7 @@ Mga Setting → Playback (o Autoplay) → Autoplay ng susunod na video."</string
   <string name="morphe_hide_image_shelf_summary">Itinatago ang mga image shelf sa mga resulta ng paghahanap</string>
   <string name="morphe_hide_in_this_video_button_title">Itago ang button na \'Sa videong ito\'</string>
   <string name="morphe_hide_info_panels_title">Itago ang mga panel ng impormasyon</string>
+  <string name="morphe_hide_info_panels_ai_hint">Alisin ang mga box ng fact-check, Wikipedia, at konteksto na ipinapakita sa ilalim ng mga video</string>
   <string name="morphe_hide_info_panels_summary">Itinatago ang mga informational context panel, tulad ng medical information</string>
   <!-- 'Invite others to message' should be translated using the same localized wording YouTube displays
           for the card in the Messages section at the top of the Notifications tab. -->
@@ -1183,6 +1217,7 @@ Mga Setting → Playback (o Autoplay) → Autoplay ng susunod na video."</string
   <string name="morphe_hide_show_more_button_title">Itago ang button na \'Magpakita ng higit pa\'</string>
   <string name="morphe_hide_show_more_button_summary">Itinatago ang expand button sa ilalim ng mga video sa mga resulta ng paghahanap</string>
   <string name="morphe_hide_subscribed_channels_bar_title">Itago ang subscribed channels bar</string>
+  <string name="morphe_hide_subscribed_channels_bar_ai_hint">Alisin ang pahalang na row ng mga avatar ng channel sa itaas ng Subscriptions</string>
   <string name="morphe_hide_subscribed_channels_bar_names_title">Itago ang mga pangalan ng mga naka-subscribe na channel</string>
   <string name="morphe_hide_subscribed_channels_bar_names_summary">Itinatago ang mga pangalan ng channel sa bar ng mga naka-subscribe na channel</string>
   <string name="morphe_hide_subscribers_community_guidelines_title">Itago ang mga alituntunin ng mga subscriber</string>
@@ -1308,6 +1343,7 @@ Mga Setting → Playback (o Autoplay) → Autoplay ng susunod na video."</string
   <string name="morphe_hide_featured_videos_section_title">Itago ang seksyon ng Featured videos</string>
   <string name="morphe_hide_hashtag_section_title">Itago ang seksyon ng Hashtag</string>
   <string name="morphe_hide_how_this_was_made_section_title">Itago ang seksyong \'Paano ito ginawa\'</string>
+  <string name="morphe_hide_how_this_was_made_section_ai_hint">Alisin ang pagbubunyag ng binagong o synthetic na AI content sa loob ng paglalarawan</string>
   <string name="morphe_hide_hype_points_title">Itago ang mga puntos ng Hype</string>
   <string name="morphe_hide_info_cards_section_title">Itago ang seksyon ng Info cards</string>
   <string name="morphe_hide_key_concepts_section_title">Itago ang seksyon ng \'Key Concepts\'</string>
@@ -1320,6 +1356,7 @@ Mga Setting → Playback (o Autoplay) → Autoplay ng susunod na video."</string
   <string name="morphe_hide_filter_bar_screen_summary">Pumili kung saan itatago ang scrolling filter bar</string>
   <string name="morphe_hide_filter_bar_in_comments_title">Itago sa mga komento</string>
   <string name="morphe_hide_filter_bar_in_feed_title">Itago sa mga feed</string>
+  <string name="morphe_hide_filter_bar_in_feed_ai_hint">Ang row ng mga topic chip sa itaas ng Home, gaya ng All, Music at Gaming</string>
   <string name="morphe_hide_filter_bar_in_related_videos_title">Itago sa mga kaugnay na video</string>
   <string name="morphe_hide_keyword_content_screen_title">Filter ng keyword</string>
   <string name="morphe_hide_keyword_content_screen_summary">Pumili ng mga partikular na salita o parirala upang itago ang mga video sa feed at paghahanap</string>
@@ -1358,6 +1395,7 @@ Ang mga keyword ay maaaring anumang text na ipinapakita sa mga titulo ng video. 
   <string name="morphe_hide_watched_videos_title">Itago ang mga pinanood na video</string>
   <string name="morphe_hide_watched_videos_summary">Itago ang mga video na ang pag-unlad sa panonood ay umabot sa napiling porsyento</string>
   <string name="morphe_watched_video_percentage_title">Porsyento ng panonood</string>
+  <string name="morphe_watched_video_percentage_ai_hint">Kung gaano karami ng video ang pinanood mo, na ipinapakita bilang isang bar sa thumbnail</string>
   <string name="morphe_watched_video_percentage_summary">Pinakamababang progreso ng panonood para maituring na napanood ang isang video</string>
   <string name="morphe_unwatched_videos_button_title">Ipakita ang toggle ng toolbar</string>
   <string name="morphe_unwatched_videos_button_summary">Magpalit sa pagitan ng lahat ng video at mga hindi pa napanood na video mula sa toolbar</string>
@@ -1383,6 +1421,7 @@ Mga Limitasyon:
 • Ang mga Live stream, Shorts, playlist at mix ay hindi nakatago
 • Ang mga video na hindi alam ang tagal ay hindi nakatago"</string>
   <string name="morphe_hide_videos_by_duration_home_title">Itago ang mga video sa Home ayon sa tagal</string>
+  <string name="morphe_hide_videos_by_duration_home_ai_hint">Itago ang mga maikli o napakahabang video mula sa feed</string>
   <string name="morphe_hide_videos_by_duration_maximum_title">Maximum na tagal (minuto)</string>
   <string name="morphe_hide_videos_by_duration_maximum_summary">Ang mga video na mas mahaba rito ay nakatago. 0 = walang maximum</string>
   <string name="morphe_hide_videos_by_duration_minimum_title">Minimum na tagal (minuto)</string>
@@ -1434,6 +1473,7 @@ Mga Limitasyon:
   <string name="morphe_post_buttons_layout_entry_2">Ipinatupad</string>
   <!-- layout.hide.infocards.hideInfoCardsPatch -->
   <string name="morphe_hide_info_cards_title">Itago ang mga card ng impormasyon</string>
+  <string name="morphe_hide_info_cards_ai_hint">Alisin ang mga popup i-icon banner at mga iminumungkahing link sa kanto ng video</string>
   <!-- layout.hide.player.flyoutmenu.hidePlayerFlyoutMenuComponentsPatch -->
   <!-- 'Lock screen' should be translated using the same localized wording YouTube displays for the menu item. -->
   <string name="morphe_hide_player_flyout_lock_screen_title">Itago ang \'Lock screen\' menu</string>
@@ -1476,6 +1516,7 @@ Upang ipakita ang menu na 'Audio Track', baguhin ang 'I-spoof ang mga video stre
   <string name="morphe_hide_player_flyout_watch_in_vr_title">Itago ang \'Watch in VR\' menu</string>
   <!-- layout.hide.player.popup.disablePlayerPopupPanelsPatch -->
   <string name="morphe_disable_player_popup_panels_title">I-disable ang mga panel ng popup ng player</string>
+  <string name="morphe_disable_player_popup_panels_ai_hint">Pinipigilan ang pagbukas ng paglalarawan, mga comment o mga chapter nang kusa kapag nagsimula ang isang video</string>
   <string name="morphe_disable_player_popup_panels_summary">Hindi pinapayagan ang mga playlist at live chat panel na awtomatikong magbukas</string>
   <!-- layout.hide.relatedvideooverlay.hideRelatedVideoOverlayPatch -->
   <string name="morphe_hide_player_related_videos_overlay_title">Itago ang \'Higit pang mga video\' overlay</string>
@@ -1484,6 +1525,7 @@ Upang ipakita ang menu na 'Audio Track', baguhin ang 'I-spoof ang mga video stre
   <string name="morphe_hide_player_related_videos_title">Itago ang mga kaugnay na video</string>
   <!-- layout.hide.rollingnumber.disableRollingNumberAnimationPatch -->
   <string name="morphe_disable_rolling_number_animations_title">I-disable ang rolling number animations</string>
+  <string name="morphe_disable_rolling_number_animations_ai_hint">Ang spinning counter animation kapag nagbabago ang bilang ng like o view</string>
   <string name="morphe_disable_rolling_number_animations_summary">Pinipigilan ang pagbibilang ng animation sa mga bilang ng like at view</string>
   <!-- layout.hide.shorts.hideShortsComponentsPatch -->
   <string name="morphe_disable_shorts_double_tap_to_like_title">I-disable ang double-tap to like</string>
@@ -1494,6 +1536,7 @@ Upang ipakita ang menu na 'Audio Track', baguhin ang 'I-spoof ang mga video stre
   <string name="morphe_hide_shorts_category_title">Itago ang Shorts</string>
   <string name="morphe_hide_shorts_effect_button_title">Itago ang button na Effect</string>
   <string name="morphe_hide_shorts_full_video_link_label_title">Itago ang label ng video link</string>
+  <string name="morphe_hide_shorts_full_video_link_label_ai_hint">Alisin ang kaugnay na full-length clip pill sa itaas ng pamagat ng Shorts</string>
   <string name="morphe_hide_shorts_gesture_hints_title">Itago ang mga gesture hint</string>
   <string name="morphe_hide_shorts_green_screen_button_title">Itago ang button ng \'Green screen\'</string>
   <string name="morphe_hide_shorts_hashtag_button_title">Itago ang button na Hashtag</string>
@@ -1584,6 +1627,7 @@ Upang ipakita ang menu na 'Audio Track', baguhin ang 'I-spoof ang mga video stre
   <string name="morphe_miniplayer_swipe_up_expand_title">I-expand gamit ang swipe up</string>
   <string name="morphe_miniplayer_swipe_up_expand_summary">Ang pag-swipe paitaas sa miniplayer ay mag-e-expand sa player, sa halip na ilipat ang miniplayer sa itaas ng screen</string>
   <string name="morphe_miniplayer_type_title">Uri ng miniplayer</string>
+  <string name="morphe_miniplayer_type_ai_hint">Ang maliit na floating video player na lumalabas kapag lumalabas ka o nag-i-scroll palayo sa isang video</string>
   <string name="morphe_miniplayer_type_entry_0">Na-disable</string>
   <string name="morphe_miniplayer_type_entry_1">Default</string>
   <string name="morphe_miniplayer_type_entry_2">Minimal</string>
@@ -1602,6 +1646,7 @@ Upang ipakita ang menu na 'Audio Track', baguhin ang 'I-spoof ang mga video stre
   <string name="morphe_override_youtube_music_buttons_summary">Binubuksan ang iyong gustong music app sa halip na ang default na YouTube Music app</string>
   <!-- layout.niconicocomments.niconicoCommentsPatch -->
   <string name="morphe_niconico_comments_screen_title">Mga komento ng Niconico</string>
+  <string name="morphe_niconico_comments_screen_ai_hint">Ipakita ang danmaku o bullet-style na nag-i-scroll na mga chat message na lumilipad sa video</string>
   <string name="morphe_niconico_comments_screen_summary">Ipakita ang live chat at chat replay bilang mga komentong gumugulong sa video</string>
   <string name="morphe_niconico_comments_summary">Nagpapakita ng isang overlay button sa video player. I-tap para ipakita o itago ang mga komento, i-tap at i-hold para sa mabilis na settings</string>
   <string name="morphe_niconico_comments_display_area_title">Area ng pagpapakita</string>
@@ -1651,6 +1696,7 @@ Upang ipakita ang menu na 'Audio Track', baguhin ang 'I-spoof ang mga video stre
   <string name="morphe_restore_original_titles_loading">Naglo-load ng pamagat…</string>
   <!-- layout.playbackinfeeds.playbackInFeedsPatch -->
   <string name="morphe_playback_in_feeds_title">Pagpapalabas sa mga feed</string>
+  <string name="morphe_playback_in_feeds_ai_hint">Kusang nagsisimulang mag-play ang mga video sa feed habang nag-i-scroll ka</string>
   <string name="morphe_playback_in_feeds_entry_always_on">Palaging naka-on</string>
   <string name="morphe_playback_in_feeds_entry_wifi_only">Wi-Fi lamang</string>
   <string name="morphe_playback_in_feeds_entry_off">Naka-off</string>
@@ -1663,6 +1709,7 @@ Upang ipakita ang menu na 'Audio Track', baguhin ang 'I-spoof ang mga video stre
   <string name="morphe_disable_fullscreen_gestures_title">Mga galaw para sa buong screen</string>
   <string name="morphe_disable_fullscreen_gestures_summary">Mga galaw ng player sa fullscreen mode</string>
   <string name="morphe_disable_fullscreen_pulled_up_gesture_title">Huwag paganahin ang portrait swipe-up gesture</string>
+  <string name="morphe_disable_fullscreen_pulled_up_gesture_ai_hint">Ang pag-swipe pataas sa fullscreen ay nagbubukas ng listahan ng iba pang mga video</string>
   <string name="morphe_disable_fullscreen_sliding_down_gesture_title">Huwag paganahin ang kilos ng pag-swipe pababa sa portrait mode</string>
   <string name="morphe_disable_fullscreen_zoom_gesture_title">I-disable ang galaw na pinch-to-zoom</string>
   <string name="morphe_restore_pinch_to_zoom_title">Ibalik ang pinch to zoom</string>
@@ -1683,6 +1730,7 @@ Upang ipakita ang menu na 'Audio Track', baguhin ang 'I-spoof ang mga video stre
   <string name="morphe_fullscreen_video_alignment_button_title">Ipakita ang button ng alignment ng video</string>
   <string name="morphe_fullscreen_video_alignment_button_summary">I-tap para magpalit-palit sa Itaas, Gitna, at Ibaba sa fullscreen</string>
   <string name="morphe_fullscreen_video_scale_title">Sukat ng video sa fullscreen</string>
+  <string name="morphe_fullscreen_video_scale_ai_hint">I-zoom o i-crop para alisin ang mga black bar at punan ang buong screen</string>
   <string name="morphe_fullscreen_video_scale_entry_default">Default</string>
   <string name="morphe_fullscreen_video_scale_entry_stretch">Iunat (punan ang screen)</string>
   <string name="morphe_fullscreen_video_scale_entry_zoom">Mag-zoom (i-crop upang punan)</string>
@@ -1692,6 +1740,7 @@ Upang ipakita ang menu na 'Audio Track', baguhin ang 'I-spoof ang mga video stre
   <string name="morphe_fullscreen_video_scale_button_fullscreen_only_summary">Itago ang video scale button sa portrait player</string>
   <!-- layout.player.fullscreen.openVideosFullscreenPatch -->
   <string name="morphe_open_videos_fullscreen_title">Buksan ang mga video sa fullscreen mode</string>
+  <string name="morphe_open_videos_fullscreen_ai_hint">Simulan ang bawat video sa fullscreen landscape</string>
   <string name="morphe_open_videos_fullscreen_entry_1">Nakapatay</string>
   <string name="morphe_open_videos_fullscreen_entry_3">Pahiga</string>
   <!-- layout.player.icons.playerIconStylePatch -->
@@ -1753,6 +1802,7 @@ Upang ipakita ang menu na 'Audio Track', baguhin ang 'I-spoof ang mga video stre
   <string name="morphe_shorts_icon_style_title">Estilo ng icon ng Shorts</string>
   <!-- layout.shortsincognito.enableShortsIncognitoScrollingPatch -->
   <string name="morphe_enable_shorts_incognito_scrolling_title">I-enable ang pag-scroll sa incognito</string>
+  <string name="morphe_enable_shorts_incognito_scrolling_ai_hint">Manood ng Shorts nang hindi idinaragdag ang mga ito sa iyong watch history</string>
   <string name="morphe_enable_shorts_incognito_scrolling_summary">Nagpapakita ng mga inirerekomendang Shorts habang naka-incognito, nang hindi ginagamit ang iyong watch history</string>
   <!-- layout.shortsnoresume.disableShortsResumingOnStartupPatch -->
   <string name="morphe_disable_shorts_resuming_on_startup_title">I-disable ang resuming sa startup</string>
@@ -1763,6 +1813,7 @@ Upang ipakita ang menu na 'Audio Track', baguhin ang 'I-spoof ang mga video stre
   <string name="morphe_shorts_player_type_shorts">Shorts player</string>
   <!-- layout.snackbar.snackbarPatch -->
   <string name="morphe_snackbar_screen_title">Snackbar</string>
+  <string name="morphe_snackbar_screen_ai_hint">I-customize o tanggalin ang mga maliit na toast banner na lumalabas sa ibaba ng screen</string>
   <string name="morphe_snackbar_screen_summary">Itago ang mga snackbar o baguhin ang kanilang mga kulay at hugis</string>
   <string name="morphe_custom_snackbar_color_dark_title">Kulay ng likuran sa madilim na tema</string>
   <string name="morphe_custom_snackbar_color_dark_summary">Kulay ng background ng mga snackbar sa dark theme. Ang teksto ay itim o puti, alinman ang mas madaling basahin</string>
@@ -1774,6 +1825,7 @@ Upang ipakita ang menu na 'Audio Track', baguhin ang 'I-spoof ang mga video stre
   <string name="morphe_custom_snackbar_theme_title">Pasadyang snackbar</string>
   <string name="morphe_custom_snackbar_theme_summary">Gumagamit ang mga Snackbar ng mga kulay at corner radius sa ibaba sa halip na ang mga kulay ng kabaligtarang theme</string>
   <string name="morphe_hide_snackbar_title">Itago ang snackbar</string>
+  <string name="morphe_hide_snackbar_ai_hint">Ang maliit na message bar na lumalabas sa ibaba, gaya ng \'Saved to Watch later\'</string>
   <!-- layout.startpage.changeStartPagePatch -->
   <string name="morphe_change_start_page_entry_all_subscriptions">Lahat ng subscriptions</string>
   <string name="morphe_change_start_page_entry_browse">I-browse ang channels</string>
@@ -1795,6 +1847,7 @@ Upang ipakita ang menu na 'Audio Track', baguhin ang 'I-spoof ang mga video stre
   <string name="morphe_fix_status_bar_layout_title">Ayusin ang layout ng status bar na sumasakop sa mga itaas na bar</string>
   <string name="morphe_fix_status_bar_layout_summary">Pinapanatiling pare-pareho ang layout ng status bar upang hindi ito sumakop sa mga itaas na bar at walang bakanteng espasyo sa itaas ng player. I-off ito kung nagka-crash ang app o mali ang itsura ng mga itaas na bar</string>
   <string name="morphe_hide_status_bar_title">Itago ang status bar</string>
+  <string name="morphe_hide_status_bar_ai_hint">Itago ang system bar sa itaas kung nasaan ang oras, baterya at mga notification</string>
   <string name="morphe_hide_status_bar_summary">Itinatago ang system status bar. Mag-swipe pababa mula sa tuktok na gilid upang maipakita ito sandali</string>
   <string name="morphe_hide_status_bar_avoid_cutout_title">Panatilihin ang player sa ibaba ng display cutout</string>
   <string name="morphe_hide_status_bar_avoid_cutout_summary">Inililipat ang portrait video player sa ibaba ng display cutout kapag nakatago ang status bar, na nag-iiwan ng bakanteng bar sa itaas. I-off ito upang hayaang punan ng video ang screen sa likod ng cutout</string>
@@ -1804,6 +1857,7 @@ Upang ipakita ang menu na 'Audio Track', baguhin ang 'I-spoof ang mga video stre
   <string name="morphe_gradient_loading_screen_title">I-enable ang gradient loading screen</string>
   <string name="morphe_gradient_loading_screen_summary">Ipinapakita ang gradient background sa loading screen sa halip na solid color</string>
   <string name="morphe_seekbar_custom_color_title">I-enable ang custom seekbar color</string>
+  <string name="morphe_seekbar_custom_color_ai_hint">Ang kulay ng video progress bar, na pula by default</string>
   <string name="morphe_seekbar_custom_color_invalid">Hindi wastong halaga ng seekbar color</string>
   <string name="morphe_seekbar_custom_color_accent_title">Seekbar accent color</string>
   <string name="morphe_seekbar_custom_color_accent_summary">Itakda ang pangalawang kulay ng video progress bar</string>
@@ -1838,6 +1892,7 @@ Upang ipakita ang menu na 'Audio Track', baguhin ang 'I-spoof ang mga video stre
   <string name="morphe_searchbar_type_entry_extra_wide">Napakalawak</string>
   <!-- misc.aislist.aiSListPatch -->
   <string name="morphe_hide_aislist_screen_title">AI channel filter</string>
+  <string name="morphe_hide_aislist_screen_ai_hint">I-block ang slop at synthetic voice o visual uploads gamit ang AiSList database</string>
   <string name="morphe_hide_aislist_screen_summary">Itago ang mga video mula sa mga channel na minarkahan bilang AI-generated content ng listahan ng AiSList community</string>
   <string name="morphe_aislist_submit_title">Iulat ang AI channel</string>
   <string name="morphe_aislist_submit_dialog_message">"Isumite ang %s sa AiSList, gamit ang video na ito bilang ebidensiya?
@@ -1890,6 +1945,7 @@ Ang listahan ay idinada-download mula sa GitHub at ang mga video ay sinasala sa 
   <string name="morphe_auto_pause_on_screen_lock_always">Palaging i-pause kapag naka-lock</string>
   <string name="morphe_auto_pause_on_screen_lock_except_wireless">I-pause maliban kung nakakonekta ang wireless audio</string>
   <string name="morphe_remove_background_playback_restrictions_title">Alisin ang mga paghihigpit sa pagtugtog sa likuran</string>
+  <string name="morphe_remove_background_playback_restrictions_ai_hint">Panatilihing tumutugtog ang audio kahit nakapatay ang screen, naka-lock ang phone, o pagkatapos lumipat sa ibang app</string>
   <string name="morphe_shorts_disable_background_playback_title">Patayin ang pag-play ng Shorts sa likuran</string>
   <!-- misc.debugging.enableDebuggingPatch -->
   <string name="morphe_debug_save_push_notifications_title">I-save ang mga push notification</string>
@@ -1926,8 +1982,12 @@ Ang listahan ay idinada-download mula sa GitHub at ang mga video ay sinasala sa 
   <!-- misc.playercontrols.legacyPlayerControlsPatch -->
   <string name="morphe_restore_old_player_buttons_title">Ibalik ang lumang estilo ng button ng player</string>
   <string name="morphe_restore_old_player_buttons_summary">Ibabalik ang bold video player controls sa mas lumang, mas manipis na visual style</string>
+  <!-- misc.privacy.disablePostHistoryPatch -->
+  <string name="morphe_disable_post_history_title">I-disable ang post history</string>
+  <string name="morphe_disable_post_history_summary">Ang mga community post na binubuksan mo o nilalagpasan ay hindi idaragdag sa iyong YouTube history</string>
   <!-- misc.privacy.ghostplay.ghostPlayPatch -->
   <string name="morphe_ghost_play_screen_title">Ghost mode</string>
+  <string name="morphe_ghost_play_screen_ai_hint">Private incognito playback na nagpapanatiling wala sa history at feed suggestions ang iyong mga pinapanood</string>
   <string name="morphe_ghost_play_screen_summary">Manood ng mga video nang hindi naaapektuhan ang watch history o mga rekomendasyon</string>
   <string name="morphe_ghost_play_anonymize_requests_title">I-anonymize ang mga playback request</string>
   <string name="morphe_ghost_play_anonymize_requests_summary">Inaalis ang mga account header mula sa ghost playback at event request para sa mas matibay na isolation. Ang mga feature na Age-restricted, members-only, at Premium ay hindi magagamit habang naka-enable ito</string>
@@ -1958,6 +2018,7 @@ Ang listahan ay idinada-download mula sa GitHub at ang mga video ay sinasala sa 
   <string name="morphe_ghost_play_channels_tab_saved">Idinagdag (%s)</string>
   <string name="morphe_ghost_play_channels_tab_search">Maghanap &amp; Magdagdag</string>
   <string name="morphe_ghost_play_enabled_title">Paganahin ang Ghost mode</string>
+  <string name="morphe_ghost_play_enabled_ai_hint">Incognito viewing: manood nang hindi nagsasave sa iyong watch history</string>
   <string name="morphe_ghost_play_enabled_summary">Nagbibigay-daan sa panonood ng mga napiling video, Shorts, paghahanap, channel, o buong session nang hindi naaapektuhan ang kasaysayan ng panonood o mga rekomendasyon</string>
   <string name="morphe_ghost_play_external_links_title">Mga video na binuksan mula sa ibang app</string>
   <string name="morphe_ghost_play_external_links_entry_normal">Buksan nang normal</string>
@@ -2056,6 +2117,7 @@ Ang listahan ay idinada-download mula sa GitHub at ang mga video ay sinasala sa 
   <string name="morphe_spoof_app_version_target_entry_20_13">20.13.41 - Ibalik ang pangalan ng channel sa ibaba ng video player</string>
   <!-- misc.spoof.dimensions.spoofDeviceDimensionsPatch -->
   <string name="morphe_spoof_device_dimensions_title">I-spoof ang device dimensions</string>
+  <string name="morphe_spoof_device_dimensions_ai_hint">Magkunwari na may mas malaking screen resolution para mag-alok ang YouTube ng mga playback option na 1440p o 4K</string>
   <string name="morphe_spoof_device_dimensions_summary">Ang pagpapagana nito ay maaaring mag-unlock ng mas mataas na kalidad ng video</string>
   <string name="morphe_spoof_device_dimensions_user_dialog_message">Ang pag-enable nito ay maaaring magdulot ng stuttering sa video playback, mas mabilis maubos ang baterya, at hindi kilalang side effects</string>
   <!-- misc.spoof.spoofVideoStreamsPatch -->
@@ -2106,12 +2168,14 @@ Ang video playback na may AV1 ay maaaring mag-stutter o mag-drop ng frames"</str
   <string name="morphe_channel_whitelist_channel_removed">Tinanggal ang channel sa whitelist</string>
   <!-- video.buffer.playbackBufferPatch -->
   <string name="morphe_playback_buffer_size_title">Laki ng buffer ng playback</string>
+  <string name="morphe_playback_buffer_size_ai_hint">Kontrolin kung gaano karaming video ang mag-pre-load nang maaga para mabawasan ang buffering o makatipid sa mobile data</string>
   <string name="morphe_playback_buffer_size_entry_default">Default</string>
   <string name="morphe_playback_buffer_size_entry_low">Mababa</string>
   <string name="morphe_playback_buffer_size_entry_medium">Katamtaman</string>
   <string name="morphe_playback_buffer_size_entry_maximum">Pinakamataas</string>
   <!-- video.codecs.disableVideoCodecsPatch -->
   <string name="morphe_disable_hdr_video_title">Patayin ang HDR video</string>
+  <string name="morphe_disable_hdr_video_ai_hint">Masyadong maliwanag ang mga HDR video, kupas ang kulay o mali ang hitsura ng mga kulay</string>
   <string name="morphe_force_hdr_video_title">Pilitin ang HDR video</string>
   <string name="morphe_force_hdr_video_summary">Pinipilit ang app na kilalanin ang device na ito bilang may kakayahang HDR</string>
   <string name="morphe_force_hdr_video_user_dialog_message">"Gamitin ito kung gumagana ang HDR decoding ngunit hindi nag-aalok ng HDR ang YouTube, tulad ng ilang HyperOS device na nagtatago ng HLG.
@@ -2121,6 +2185,7 @@ Mga Limitasyon:
 • Maaaring mabigo ang playback kung hindi kayang hawakan ng decoder ang HDR
 • Nakadepende pa rin ang HDR sa client na nagpapanggap ng video streams"</string>
   <string name="morphe_video_codec_title">Codec ng video</string>
+  <string name="morphe_video_codec_ai_hint">Pumili ng mas magaan na video format para makatipid sa battery at mabawasan ang init</string>
   <string name="morphe_video_codec_entry_default">Awtomatiko</string>
   <string name="morphe_video_codec_user_dialog_message">"VP9
 • Maaaring mapahaba ang buhay ng baterya at ayusin ang pag-stutter ng playback
@@ -2153,6 +2218,7 @@ AVC (H.264)
   <string name="morphe_advanced_video_quality_menu_summary">Nilalaktawan ang menu ng pagpili ng kalidad at direktang binubuksan ang Advanced na menu ng kalidad</string>
   <!-- video.quality.hidePremiumVideoQualityPatch -->
   <string name="morphe_hide_premium_video_quality_title">Itago ang mga opsyon ng Premium na kalidad</string>
+  <string name="morphe_hide_premium_video_quality_ai_hint">Alisin ang mga entry ng 1080p Enhanced bitrate na nangangailangan ng paid subscription</string>
   <!-- video.quality.rememberVideoQualityPatch -->
   <string name="morphe_remember_shorts_quality_last_selected_title">Tandaan ang kalidad ng Shorts</string>
   <string name="morphe_remember_shorts_quality_last_selected_summary">Inilalapat ang iyong manual na pagpili ng kalidad sa lahat ng Shorts sa hinaharap</string>
@@ -2324,6 +2390,7 @@ Humihinto ang automatic recording sa incognito, kapag hindi available ang identi
   <string name="morphe_custom_playback_speeds_parse_exception">Hindi balido ang custom na bilis ng pag-playback</string>
   <string name="morphe_custom_speed_menu_title">Menu ng pasadyang bilis ng playback</string>
   <string name="morphe_enable_playback_audio_pitch_controls_title">Paganahin ang mga kontrol sa pitch ng audio</string>
+  <string name="morphe_enable_playback_audio_pitch_controls_ai_hint">Tumutunog na mataas ang pitch ng mga boses o parang chipmunk kapag pinabilis</string>
   <string name="morphe_playback_audio_time_stretching_title">Pag-unat ng oras ng audio</string>
   <string name="morphe_playback_audio_time_stretching_summary">Pinapayagan ang pagtatakda ng bilis at pitch nang hiwalay, maaaring magdulot ng mga artifact sa audio</string>
   <string name="morphe_restore_old_speed_menu_title">Ibalik ang lumang menu ng bilis ng playback</string>
@@ -2364,6 +2431,7 @@ Humihinto ang automatic recording sa incognito, kapag hindi available ang identi
   <string name="morphe_shorts_playback_speed_flyout_button_summary">Nagdaragdag ng item na Playback speed sa menu ng Shorts player</string>
   <!-- video.voiceovertranslation.voiceOverTranslationPatch -->
   <string name="morphe_vot_screen_title">Pagsasalin ng boses</string>
+  <string name="morphe_vot_screen_ai_hint">I-dub ang mga dayuhang video sa pamamagitan ng pagbigkas nang malakas ng mga translated subtitle gamit ang TTS</string>
   <string name="morphe_vot_screen_summary">Basahin nang malakas ang mga caption ng video gamit ang text-to-speech sa iyong device, na naka-synchronize sa pagpapatugtog</string>
   <string name="morphe_vot_caption_language_title">Wika</string>
   <string name="morphe_vot_cost_free">Libre</string>
@@ -2446,7 +2514,75 @@ I-tap dito upang buksan ang OpenRouter.ai"</string>
   <string name="morphe_export_transcript_error">Hindi ma-save ang transcript</string>
   <string name="morphe_captions_about_community_ass_summary">Ang mga community track ng ASS/SSA ay gumagamit ng libass para sa mga authored style at animation. Ang layout ng mga ito ay sumusunod sa script sa halip na sa mga normal na appearance control. Maaaring mabago ang resulta kung may mga kulang na font. Kung hindi ma-load ang mga native library, gaya ng sa ilang root install, hindi nakalista ang mga track na ito.</string>
   <!-- misc.assistant.settingsAssistantPatch -->
+  <string name="morphe_settings_assistant_hint">hal. itago ang Shorts, laktawan ang mga sponsored segment, itigil ang autoplay ng mga video</string>
+  <string name="morphe_settings_assistant_offtopic_note">Mga setting lang para i-customise at i-mod ang YouTube app ang nakikita ko. Subukan ang gaya ng \"itago ang Shorts\" o \"laktawan ang mga sponsored segment\".</string>
   <string name="morphe_youtube_builtin_appearance_title">Hitsura</string>
+  <string name="morphe_youtube_builtin_appearance_path">Settings &gt; General &gt; Appearance</string>
+  <string name="morphe_youtube_builtin_appearance_does">Pipili ng light o dark theme, o susunod sa iyong phone.</string>
+  <string name="morphe_youtube_builtin_playback_in_feeds_title">Pag-play sa mga feed</string>
+  <string name="morphe_youtube_builtin_playback_in_feeds_path">Settings &gt; General &gt; Pag-play sa mga feed</string>
+  <string name="morphe_youtube_builtin_playback_in_feeds_does">Pipili kung magpe-play ang mga video habang nag-i-scroll sa mga feed.</string>
+  <string name="morphe_youtube_builtin_rotate_shorts_title">I-rotate ang Shorts</string>
+  <string name="morphe_youtube_builtin_rotate_shorts_path">Settings &gt; General &gt; Rotate Shorts</string>
+  <string name="morphe_youtube_builtin_rotate_shorts_does">Ipinapakita ang Shorts sa landscape kapag iniharap mo ang iyong telepono.</string>
+  <string name="morphe_youtube_builtin_location_title">Lokasyon</string>
+  <string name="morphe_youtube_builtin_location_path">Settings &gt; General &gt; Lokasyon</string>
+  <string name="morphe_youtube_builtin_location_does">Binabago ang bansa kung saan nagpapakita ng content ang YouTube.</string>
+  <string name="morphe_youtube_builtin_restricted_mode_title">Restricted Mode</string>
+  <string name="morphe_youtube_builtin_restricted_mode_path">Settings &gt; General &gt; Restricted Mode</string>
+  <string name="morphe_youtube_builtin_restricted_mode_does">Itinatago ang mga video na maaaring para sa matatanda sa device na ito.</string>
+  <string name="morphe_youtube_builtin_stats_for_nerds_title">I-enable ang stats for nerds</string>
+  <string name="morphe_youtube_builtin_stats_for_nerds_path">Settings &gt; General &gt; I-enable ang stats for nerds</string>
+  <string name="morphe_youtube_builtin_stats_for_nerds_does">Nagdaragdag ng mga teknikal na stats ng video sa menu ng player.</string>
+  <string name="morphe_youtube_builtin_autoplay_next_title">Autoplay ng susunod na video</string>
+  <string name="morphe_youtube_builtin_autoplay_next_path">Settings &gt; Playback &gt; Autoplay ng susunod na video</string>
+  <string name="morphe_youtube_builtin_autoplay_next_does">Nagpe-play ng iminumungkahi na video kapag natapos na ang kasalukuyan.</string>
+  <string name="morphe_youtube_builtin_double_tap_seek_title">I-double-tap para mag-seek</string>
+  <string name="morphe_youtube_builtin_double_tap_seek_path">Settings &gt; Playback &gt; I-double-tap para mag-seek</string>
+  <string name="morphe_youtube_builtin_double_tap_seek_does">Itinatakda kung ilang segundo ang nilalaktawan ng double-tap.</string>
+  <string name="morphe_youtube_builtin_zoom_to_fill_title">I-zoom para punan ang screen</string>
+  <string name="morphe_youtube_builtin_zoom_to_fill_path">Mga Setting &gt; Pag-play &gt; I-zoom para punan ang screen</string>
+  <string name="morphe_youtube_builtin_zoom_to_fill_does">Laging ini-zoom ang mga video para punan ang screen sa full screen.</string>
+  <string name="morphe_youtube_builtin_picture_in_picture_title">Picture-in-picture</string>
+  <string name="morphe_youtube_builtin_picture_in_picture_path">Mga Setting &gt; Pag-play &gt; Picture-in-picture</string>
+  <string name="morphe_youtube_builtin_picture_in_picture_does">Patuloy na nag-pe-play sa isang maliit na window kapag umalis ka sa app.</string>
   <string name="morphe_youtube_builtin_captions_title">Mga caption</string>
+  <string name="morphe_youtube_builtin_captions_path">Mga Setting &gt; Mga Caption</string>
+  <string name="morphe_youtube_builtin_captions_does">Binubuksan ang mga caption at itinatakda ang laki at istilo ng mga ito.</string>
+  <string name="morphe_youtube_builtin_data_saving_title">Mode ng pagtitipid ng data</string>
+  <string name="morphe_youtube_builtin_data_saving_path">Settings &gt; Pagtitipid ng data &gt; Mode ng pagtitipid ng data</string>
+  <string name="morphe_youtube_builtin_data_saving_does">Inaayos ang mga setting para gumamit ng mas kaunting mobile data.</string>
+  <string name="morphe_youtube_builtin_video_quality_title">Mga preference sa kalidad ng video</string>
+  <string name="morphe_youtube_builtin_video_quality_path">Settings &gt; Mga preference sa kalidad ng video</string>
+  <string name="morphe_youtube_builtin_video_quality_does">Itinatakda ang default na kalidad ng video sa mobile at Wi-Fi.</string>
+  <string name="morphe_youtube_builtin_background_play_title">Pagpapatugtog sa background</string>
+  <string name="morphe_youtube_builtin_background_play_path">Settings &gt; Background &amp; downloads &gt; Background play</string>
+  <string name="morphe_youtube_builtin_background_play_does">Patuloy na magpapatugtog ng audio kahit naka-off ang screen o nasa ibang app.</string>
+  <string name="morphe_youtube_builtin_download_quality_title">Kalidad ng download</string>
+  <string name="morphe_youtube_builtin_download_quality_path">Settings &gt; Background &amp; downloads &gt; Kalidad ng download</string>
+  <string name="morphe_youtube_builtin_download_quality_does">Itinatakda ang kalidad ng mga na-download na video.</string>
+  <string name="morphe_youtube_builtin_download_wifi_title">Mag-download gamit ang Wi-Fi lamang</string>
+  <string name="morphe_youtube_builtin_download_wifi_path">Settings &gt; Background &amp; downloads &gt; Mag-download gamit ang Wi-Fi lamang</string>
+  <string name="morphe_youtube_builtin_download_wifi_does">Nag-da-download lamang sa Wi-Fi.</string>
   <string name="morphe_youtube_builtin_app_language_title">Wika ng aplikasyon</string>
+  <string name="morphe_youtube_builtin_app_language_path">Settings &gt; Languages &gt; Wika ng app</string>
+  <string name="morphe_youtube_builtin_app_language_does">Itinatakda ang wika ng mga menu ng YouTube.</string>
+  <string name="morphe_youtube_builtin_preferred_languages_title">Mga ginustong wika</string>
+  <string name="morphe_youtube_builtin_preferred_languages_path">Settings &gt; Mga Wika &gt; Mga Ninanais na Wika</string>
+  <string name="morphe_youtube_builtin_preferred_languages_does">Pinipili ang mga wika kung saan mo gustong manood ng mga video.</string>
+  <string name="morphe_youtube_builtin_bedtime_reminder_title">Paalalahanan ako kapag oras na ng pagtulog</string>
+  <string name="morphe_youtube_builtin_bedtime_reminder_path">Settings &gt; Pamamahala ng oras &gt; Paalalahanan ako kapag oras na ng pagtulog</string>
+  <string name="morphe_youtube_builtin_bedtime_reminder_does">Pinapaalalahanan ka na huminto sa panonood sa oras ng pagtulog.</string>
+  <string name="morphe_youtube_builtin_break_reminder_title">Paalalahanan akong magpahinga</string>
+  <string name="morphe_youtube_builtin_break_reminder_path">Settings &gt; Pamamahala ng oras &gt; Paalalahanan akong magpahinga</string>
+  <string name="morphe_youtube_builtin_break_reminder_does">Pinapaalalahanan kang magpahinga pagkatapos ng itinakdang oras.</string>
+  <string name="morphe_youtube_builtin_notifications_title">Mga Abiso</string>
+  <string name="morphe_youtube_builtin_notifications_path">Settings &gt; Mga Abiso</string>
+  <string name="morphe_youtube_builtin_notifications_does">Pinipili kung aling mga abiso ang ipapadala sa iyo ng YouTube.</string>
+  <string name="morphe_youtube_builtin_watch_history_title">Kasaysayan ng panonood</string>
+  <string name="morphe_youtube_builtin_watch_history_path">Settings &gt; History &amp; privacy &gt; Pause / Clear watch history</string>
+  <string name="morphe_youtube_builtin_watch_history_does">Inii-pause o inaalis ang iyong kasaysayan ng panonood.</string>
+  <string name="morphe_youtube_builtin_search_history_title">Kasaysayan sa paghahanap</string>
+  <string name="morphe_youtube_builtin_search_history_path">Settings &gt; History &amp; privacy &gt; Pause / Clear search history</string>
+  <string name="morphe_youtube_builtin_search_history_does">Ihinto o linisin ang iyong search history.</string>
 </resources>

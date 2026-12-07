@@ -562,17 +562,22 @@ Om te verseker dat scrobbling tydens agtergrondweergawe gesinkroniseer word, ver
 Die databasis is gelisensieer onder die ODC Open Database License (ODbL). Inskrywings vanaf Soul Over AI deur xoundbyte is gelisensieer onder CC BY 4.0. Nie geaffilieerd met of goedgekeur deur SoundProof of Soul Over AI nie."</string>
   <!-- layout.animatedartwork.animatedArtworkPatch -->
   <string name="morphe_music_animated_artwork_screen_title">Geanimeerde kunswerk</string>
-  <string name="morphe_music_animated_artwork_screen_summary">Wys die geanimeerde kunswerk van Spotify en Apple Music in die speler</string>
+  <string name="morphe_music_animated_artwork_screen_summary">Wys die geanimeerde kunswerk van Spotify, Apple Music en Yandex Music in die speler</string>
   <string name="morphe_music_spotify_canvas_title">Spotify Canvas</string>
-  <string name="morphe_music_spotify_canvas_summary">Wys die Spotify Canvas van die liedjie as die agtergrond van die speler, indien die liedjie een het. Vereis \'n Spotify-token. Die titel en kunstenaar van elke liedjie word na Spotify gestuur</string>
+  <string name="morphe_music_spotify_canvas_summary">Wys die Spotify Canvas van die liedjie as die agtergrond van die speler, as die liedjie een het. Vereis \'n Spotify-token</string>
   <string name="morphe_music_animated_artwork_spotify_token_title">Spotify-token</string>
   <string name="morphe_music_animated_artwork_spotify_token_summary">Die sp_dc-koekie van Spotify. Spotify-lirieke gebruik dieselfde token</string>
   <string name="morphe_music_animated_artwork_spotify_token_summary_rejected">Spotify aanvaar nie meer hierdie token nie. Tik om \'n nuwe sp_dc-koekie te plak</string>
+  <string name="morphe_music_yandex_music_video_shot_title">Yandex Music-videobeelde</string>
+  <string name="morphe_music_yandex_music_video_shot_summary">Wys die videobeeld van Yandex Music as die agtergrond van die speler, as die liedjie een het. Nie beskikbaar in alle lande nie</string>
+  <string name="morphe_music_artwork_background_brightness_title">Agtergrondvideo-helderheid</string>
   <string name="morphe_music_apple_music_artwork_title">Apple Music geanimeerde kunswerk</string>
-  <string name="morphe_music_apple_music_artwork_summary">Wys die geanimeerde albumkunswerk van Apple Music in die speler, indien die album een het. Die titel, kunstenaar en album van elke lied is na Apple Music gestuur</string>
+  <string name="morphe_music_apple_music_artwork_summary">Wys die geanimeerde albumkunswerk van Apple Music in die speler, as die album een het</string>
   <string name="morphe_music_animated_artwork_priority_title">Voorkeur kunswerk</string>
   <string name="morphe_music_animated_artwork_priority_entry_spotify_canvas">Spotify Canvas</string>
   <string name="morphe_music_animated_artwork_priority_entry_apple_music">Apple Music</string>
+  <string name="morphe_music_animated_artwork_priority_entry_yandex_music">Yandex Music</string>
+  <string name="morphe_music_animated_artwork_about_summary">&lt;b&gt;Spotify Canvas&lt;/b&gt;&lt;br&gt;Wys die lusende Canvas-video as die speleragtergrond. Gebruik jou Spotify-token, dieselfde as Spotify-lirieke.&lt;br&gt;&lt;br&gt;&lt;b&gt;Apple Music-kunswerk&lt;/b&gt;&lt;br&gt;Wys die geanimeerde albumkunswerk oor die spelerkunswerk.&lt;br&gt;&lt;br&gt;&lt;b&gt;Yandex Music-videobeelde&lt;/b&gt;&lt;br&gt;Wys die lusende videobeeld as die speleragtergrond. Geen rekening is nodig nie, maar Yandex Music is nie in alle lande beskikbaar nie.&lt;br&gt;&lt;br&gt;&lt;b&gt;Voorkeurkunswerk&lt;/b&gt;&lt;br&gt;As meer as een geaktiveer is, word die voorkeurkunswerk gebruik wanneer die liedjie dit het. Geanimeerde kunswerk word nie gewys terwyl die speler \'n video wys nie.&lt;br&gt;&lt;br&gt;&lt;b&gt;Vrywaring&lt;/b&gt;&lt;br&gt;Spotify Canvas gebruik \'n nie-amptelike Spotify-API met jou Spotify-rekening. Gebruik dit met versigtigheid.</string>
   <!-- layout.lyrics.lyricsPatch -->
   <string name="morphe_music_lyrics_device_unavailable">Lirieke is nie beskikbaar vir hierdie toestel-lêer nie.</string>
   <string name="morphe_music_lyrics_enabled_title">Gebruik derdeparty lirieke</string>
@@ -656,6 +661,9 @@ Die eerste kolom is die woord, die tweede sy lesing; ekstra kolomme en lyne sond
   <string name="morphe_music_lyrics_cache_offsets_cleared">Tydelike versetzings is weggevee</string>
   <string name="morphe_music_lyrics_cache_confirm_all">Vee %1$s MB (%2$s items) van alle gekasde lirieke-data uit wat op hierdie toestel gestoor is?</string>
   <string name="morphe_music_token_dialog_get_token">Kry token</string>
+  <string name="morphe_music_token_dialog_log_in">Meld aan</string>
+  <string name="morphe_music_cookie_login_continue">Gaan voort</string>
+  <string name="morphe_music_cookie_login_no_webview">Android System WebView is nie beskikbaar nie. Installeer of aktiveer dit om aan te meld</string>
   <string name="morphe_music_apple_music_token_title">Apple Music-mediagebruikerstoken</string>
   <string name="morphe_music_apple_music_token_dialog_instruction">"Plak die media-user-token-koekie van music.apple.com
 
@@ -667,17 +675,31 @@ Stappe:
   <string name="morphe_music_apple_music_token_toast_cleared">Apple Music: media-user-token verwyder</string>
   <string name="morphe_music_apple_music_token_toast_invalid">Apple Music: ongeldige media-gebruikertoken - kontroleer asseblief en probeer weer</string>
   <string name="morphe_music_spotify_token_title">Spotify SpDc</string>
-  <string name="morphe_music_spotify_token_dialog_instruction">"Plak die sp_dc-koekie van Spotify.
+  <string name="morphe_music_spotify_token_dialog_instruction">"Tik Teken in om by Spotify aan te meld, of plak die sp_dc-koekie vanaf Spotify.
 
-Stappe:
-1. Meld aan by open.spotify.com
-2. Maak DevTools oop → Toepassing → Koekies → open.spotify.com
+Stappe om die koekie te plak:
+1. Teken in by open.spotify.com
+2. Maak DevTools $\rightarrow$ Application $\rightarrow$ Cookies $\rightarrow$ open.spotify.com oop
 3. Kopieer die waarde van \"sp_dc\""</string>
+  <string name="morphe_music_spotify_login_title">Teken in by Spotify</string>
+  <string name="morphe_music_spotify_login_confirm">"Die Spotify-aanmeldingsblad maak in hierdie toepassing oop, en die sp_dc-koekie word gestoor sodra jy aangemeld het.
+
+Die gebruik van 'n Spotify-rekening op hierdie manier word nie deur Spotify se gebruiksvoorwaardes goedgekeur nie, en Spotify mag die rekening blokkeer of uitsakel.
+
+Teken in met 'n e-posadres en wagwoord of 'n aanmeldingskode. Om met Google, Facebook of Apple aan te meld, werk moontlik nie hier nie."</string>
   <string name="morphe_music_spotify_token_toast_saved">Spotify: sp_dc gestoor</string>
   <string name="morphe_music_spotify_token_toast_cleared">Spotify: sp_dc verwyder</string>
   <string name="morphe_music_spotify_token_toast_rejected">Spotify: sp_dc werk nie meer nie. Plak \'n nuwe een in instellings</string>
   <string name="morphe_music_spotify_token_toast_invalid">Spotify: ongeldige sp_dc - kontroleer asseblief en probeer weer</string>
   <string name="morphe_music_apple_token_optional_hint">Apple Music-token is opsioneel. Sonder dit sal Lyrically as terugval gebruik word.</string>
+  <string name="morphe_music_spicylyrics_key_title">Spicy Lyrics kliëntsleutel</string>
+  <string name="morphe_music_spicylyrics_key_dialog_instruction">"Voeg Morphe by vanuit die Spicy Lyrics-toepassingskatalogus, en plak dan die kliëntsleutel wat jy ontvang.
+
+Gebruik die publiseerbare sleutel (sl_pk_...). Moet nooit 'n geheime sleutel (sl_sk_...) invoer nie - geheime sleutels moet op 'n bediener bly."</string>
+  <string name="morphe_music_spicylyrics_key_toast_saved">Spicy Lyrics: kliëntsleutel gestoor</string>
+  <string name="morphe_music_spicylyrics_key_toast_cleared">Spicy Lyrics: kliëntsleutel skoongemaak</string>
+  <string name="morphe_music_spicylyrics_key_toast_invalid">Spicy Lyrics: ongeldige kliëntsleutel - gebruik \'n publiseerbare sleutel wat begin met sl_pk_</string>
+  <string name="morphe_music_spicylyrics_key_optional_hint">Die sleutel is opsioneel. Sonder dit, word RMM Revival as terugval gebruik</string>
   <string name="morphe_music_deezer_arl_title">Deezer ARL</string>
   <string name="morphe_music_deezer_arl_dialog_instruction">"Plak die arl-koekie van Deezer.
 
@@ -730,7 +752,7 @@ Vereiste koekies: SID, HSID, SSID, SAPISID, __Secure-3PAPISID, __Secure-1PAPISID
   <string name="morphe_music_lyrics_fullscreen_exit">Verlaat volskerm</string>
   <string name="morphe_music_lyrics_allow_transliteration_title">Aktiveer transliterasie</string>
   <string name="morphe_music_lyrics_allow_transliteration_summary">Laat nie-Latynse lesings toe vanaf die liriekbron; wanneer af, hou slegs Latynse letters, geaksenteerde letters en toonsiffers</string>
-  <string name="morphe_music_lyrics_local_romanization_summary">Lees elke woord van \'n gesinchroniseerde liriek (woordsinkronisasie aan); Koreaans benodig geen aflaai nie; veertien skrifte deel een CLDR-aflaai; Han-karakters word deur Rime-woordlys gelees wanneer sy woordetabel die taal dek</string>
+  <string name="morphe_music_lyrics_local_romanization_summary">Lees elke woord van \'n gesinchroniseerde liriek (woordsinkronisasie aan); Koreaans benodig geen aflaai nie; drie-en-twintig skrifte deel een CLDR-aflaai; Han-karakters word deur Rime-woordlys gelees wanneer sy woordetabel die taal dek</string>
   <string name="morphe_music_lyrics_local_romanization_download_started">Aflaai van lesingswoordeboeke…</string>
   <string name="morphe_music_lyrics_local_romanization_dict_ready">Lesings gereed (%s inskrywings)</string>
   <string name="morphe_music_lyrics_local_romanization_dict_failed">Laai misluk - skakel dit af en aan weer om te herprobeer</string>
@@ -741,6 +763,9 @@ Vereiste koekies: SID, HSID, SSID, SAPISID, __Secure-3PAPISID, __Secure-1PAPISID
   <string name="morphe_music_lyrics_japanese_dict_engine_title">Prioriteit &amp; terugvalorde</string>
   <string name="morphe_music_lyrics_japanese_engine_kuromoji_first">Kuromoji-prioriteit (SudachiDict-terugval)</string>
   <string name="morphe_music_lyrics_japanese_engine_sudachi_first">SudachiDict-prioriteit (Kuromoji-terugval)</string>
+  <string name="morphe_music_lyrics_cldr_style_title">CLDR-leesstyl</string>
+  <string name="morphe_music_lyrics_cldr_style_bgn_first">BGN/PCGN-prioriteit (eenvoudige leesmetode, geen akademiese merke)</string>
+  <string name="morphe_music_lyrics_cldr_style_standard_first">CLDR standaard prioriteit (akademiese transliterasie)</string>
   <string name="morphe_music_lyrics_custom_font_title">Pasgemaakte lirieke-lettertipe</string>
   <string name="morphe_music_lyrics_custom_font_summary_default">Standaard stelsellettertipe (tik om \'n .ttf- of .otf-lettertiplê op te laai)</string>
   <string name="morphe_music_lyrics_custom_font_summary_active">Aktiewe lettertipe: %s</string>
@@ -825,9 +850,10 @@ Vereiste koekies: SID, HSID, SSID, SAPISID, __Secure-3PAPISID, __Secure-1PAPISID
   <string name="morphe_music_lyrics_local_romanization_dict_unidict">Chinees en Kantonees karakters (UniDict, ~8 MB)</string>
   <string name="morphe_music_lyrics_local_romanization_dict_chinese">Chinees-woorde (pinyin-pro, ~17 MB)</string>
   <string name="morphe_music_lyrics_local_romanization_dict_jieba">Chinese woordsegmentasie (jieba, ~5 MB)</string>
-  <string name="morphe_music_lyrics_local_romanization_dict_cldr">Grieks, Slawiese Cyrillies (insluitend Russies, Oekraïens, Bulgaars, Serwies, Wit-Russies, Masedonies), Georgies, Armeens, Hebreeus, Arabies, Amharaties en Siries transliterasie (CLDR, ~0.5 MB)</string>
+  <string name="morphe_music_lyrics_local_romanization_dict_cldr">Grieks, Slawiese Sirillies (insluitend Russies, Oekraïens, Bulgaars, Servies, Wit-Russies, Macedonies), Georgies, Armeens, Hebreeus, Arabies, Amhaars, Siries en nege Indiese skrifte (Devanagari, Bengaals, Gujarati, Gurmukhi, Kannada, Malayalam, Oriya, Tamil, Telugu) transliterasie; BGN/PCGN leesstyl opsioneel (CLDR, ~0.5 MB)</string>
   <string name="morphe_music_lyrics_local_romanization_dict_stopwords_iso">Stopwoorde ISO: funksiewoorde vir 58 tale, gebruik deur die woordwolk (~0.2 MB)</string>
   <string name="morphe_music_lyrics_local_romanization_dict_proper_nouns">Eiename: name van persone, plekke en organisasies in 400+ tale, gebruik deur die woordwolk (~68 MB)</string>
+  <string name="morphe_music_lyrics_local_romanization_dict_thai">Thai-woorde vir plaaslike segmentasie + RTGS (PyThaiNLP words_th, ~1 MB)</string>
   <string name="morphe_music_lyrics_local_romanization_dict_building">Lees %1$s: %2$s%%</string>
   <string name="morphe_music_lyrics_show_refresh_button_title">Wys verfris-knoppie</string>
   <string name="morphe_music_lyrics_show_refresh_button_summary">Tik om na die volgende liriekkandidaat te skakel; hou ingedruk om lirieke volgens titel en kunstenaar te soek</string>
@@ -917,8 +943,8 @@ Word op beide limiete toegepas. By 1.75 tel vier volbreedte-karakters as 7."</st
   <string name="morphe_music_lyrics_text_filter_summary">Reguliere uitdrukking wat slegs op die oorspronklike lirieketeks toegepas word (nie op vertalings of romanisasies nie). Laat leeg om te deaktiveer</string>
   <string name="morphe_music_lyrics_credit_line_regex_title">Inligtingreël-merkers</string>
   <string name="morphe_music_lyrics_credit_line_regex_summary">As lirieke verkeerdelik na onder gefiltreer word, pas dit aan of maak dit skoon. Kommageskeide merkers: reëls met \'n merker gevolg deur \'n dubbelpunt word onderaan as krediete gewys. Laat leeg om te deaktiveer</string>
-  <string name="morphe_music_lyrics_force_capitalize_title">Maak eerste letter hoofletter</string>
-  <string name="morphe_music_lyrics_force_capitalize_summary">Maak die eerste letter van elke liriekreël \'n hoofletter</string>
+  <string name="morphe_music_lyrics_force_capitalize_title">Teksnormalisering</string>
+  <string name="morphe_music_lyrics_force_capitalize_summary">Normaliseer lirieke se hoofletters: die eerste letter van elke reël, die voornaamwoord \"Ek\" en algemene Latynse, Sirilliese en Griekse afkortings, terwyl i.e./e.g./т.д./π.χ. klein letters bly en woorde met doelbewuste gemengde hoofletters ongeskonde gelaat word</string>
   <string name="morphe_music_lyrics_strip_trailing_punctuation_title">Verwyder leestekens aan die einde</string>
   <string name="morphe_music_lyrics_strip_trailing_punctuation_summary">Verwyder punte, kommas, dubbelpunte en puntkommas aan die einde van liriekreëls. Vraagtekens, uitroeptekens, ellipses, aanhalingstekens en hakies word behou</string>
   <string name="morphe_music_lyrics_han_form_title">Chinese vorm-omskakeling</string>
@@ -948,6 +974,7 @@ Tik twee keer hieronder om 'n SponsorBlock-segment op te teken"</string>
   <string name="morphe_music_lyrics_romanization_target_language">"Teikentaal vir romanisering of transliterasie:
 %s"</string>
   <string name="morphe_music_lyrics_translate_failed">Kon nie die lirieke vertaal nie</string>
+  <string name="morphe_music_lyrics_translate_failed_reason">Kon nie die lirieke vertaal nie: %s</string>
   <string name="morphe_music_lyrics_romanize_hide">Geromaniseer</string>
   <string name="morphe_romanize_language_DEFAULT">Outomaties</string>
   <string name="morphe_music_lyrics_romanizing">Romaniseer tans…</string>
@@ -984,6 +1011,7 @@ Liriek kom van derdeparty diensverskaffers wat nie aan Morphe gelink, gesponsord
   <string name="morphe_music_lyrics_source_advice_summary">Aktiveer slegs die verskaffers wat jy gebruik, of behou die verstek – konstante versoekings kan klein gemeenskapsliedjie-bladsye oorweldig</string>
   <string name="morphe_music_lyrics_hide_info_title">Versteek kredietreël</string>
   <string name="morphe_music_lyrics_hide_info_summary">Versteek die kredietreël onder die lirieke</string>
+  <string name="morphe_music_lyrics_save_not_allowed">Spicy Lyrics laat nie toe om lirieke na lêers uit te voer nie</string>
   <string name="morphe_music_lyrics_swap_trans_roma_title">Ruil vertaling en romanisering</string>
   <string name="morphe_music_lyrics_swap_trans_roma_summary">Skuif die vertaling bo die lirieke; die leeswyse en romanisering bly onder</string>
   <string name="morphe_music_lyrics_alignment_mode_title">Lirieke-belyning</string>
@@ -1006,6 +1034,7 @@ Liriek kom van derdeparty diensverskaffers wat nie aan Morphe gelink, gesponsord
   <string name="morphe_music_lyrics_ai_prompt_dialog_hint">Plekhouers: {task}, {language}, {title}, {artist}, {count}, {lines}. Onbekendes word gelaat soos getik</string>
   <string name="morphe_music_lyrics_ai_prompt_toast_endpoint_invalid">Instellings gestoor, maar die KI-stroompunt is nog nie bruikbaar nie</string>
   <string name="morphe_music_lyrics_ai_config_toast_saved">Instellings gestoor</string>
+  <string name="morphe_music_lyrics_ai_config_toast_slot_saved">Gestoor in die %1$s-slot</string>
   <string name="morphe_music_lyrics_ai_config_toast_reset">Instellings is teruggesit na verstek</string>
   <string name="morphe_music_lyrics_ai_config_status_invalid_url">Basis-URL moet met http:// of https:// begin</string>
   <string name="morphe_music_lyrics_ai_config_status_invalid">Instellings onvolledig of deur die verskaffer verwerp</string>
@@ -1028,8 +1057,11 @@ Liriek kom van derdeparty diensverskaffers wat nie aan Morphe gelink, gesponsord
   <string name="morphe_music_lyrics_ai_config_extra_headers_label">Ekstra versoekopskrifte (opsionele JSON)</string>
   <string name="morphe_music_lyrics_ai_config_extra_headers_hint">Plaas name en waardes tussen aanhalingstekens, bv. {\"api-key\": \"abc\"}. \'n Waarde sonder aanhalingstekens wat / : of \'n getal bevat, word verwerp. \'n Leë waarde verwyder \'n kopskrif.</string>
   <string name="morphe_music_lyrics_ai_config_extra_body_hint">Plaas name en waardes tussen aanhalingstekens, bv. {\"temperature\": 0.3}. \'n Waarde sonder aanhalingstekens wat / of : bevat, word verwerp. Model en berigte kan hier nie gestel word nie.</string>
+  <string name="morphe_music_lyrics_ai_config_protocol_label">Protokol</string>
+  <string name="morphe_music_lyrics_ai_config_protocol_title">Kies protokol</string>
   <string name="morphe_music_lyrics_ai_config_reasoning_effort">Redeneringspoging</string>
   <string name="morphe_music_lyrics_ai_config_reasoning_effort_default">Verstek</string>
+  <string name="morphe_music_lyrics_ai_config_reasoning_effort_xhigh">Ekstra hoog</string>
   <string name="morphe_music_lyrics_ai_config_deepl_key_label">Outentiseringssleutel (Gratis of Pro)</string>
   <string name="morphe_music_lyrics_ai_section_failed">KI kon nie sleutels vir hierdie snit bespeur nie</string>
   <string name="morphe_music_lyrics_ai_section_detecting">Bespeur besig</string>
@@ -1134,9 +1166,8 @@ Om dit tydens agtergrondterugspeeling te laat werk, stel die batterygebruik van 
   <string name="morphe_music_smart_loudness_auto_limit_summary">Beperk die hupstoot tot +2 dB. \'n Hoër hupstoot sonder dit moet bevestig word</string>
   <string name="morphe_music_smart_loudness_confirm_gain">Versterk stil snitte tot +%s dB? Harde dele word saamgepers en Crossfade beperk oorvleuelende snitte, maar die klank kan steeds knip en vervorm.</string>
   <string name="morphe_music_smart_loudness_song_boost">Liedjie-volume versterking</string>
-  <string name="morphe_music_smart_loudness_song_boost_summary">Verhoog die volume van alle liedjies, tot twee keer die amplitude (+6 dB). Harde dele word saamgepers</string>
-  <string name="morphe_music_smart_loudness_song_boost_confirm">Versterk alle liedjies met %s%%? Harde dele word saamgepers, maar die klank kan steeds vervorm. Hoë volume kan jou gehoor, luidsprekers en oorfone beskadig.</string>
-  <string name="morphe_music_smart_loudness_confirm_gain">Versterk stilte spore tot +%1$s dB? Harde dele word saamgepers en Crossfade beperk oorvleuelende spore, maar die klank kan steeds knip en vervorm.</string>
+  <string name="morphe_music_smart_loudness_song_boost_summary">Versoek tot twee keer die seinamplitude (+6 dB). Hoër versterking kan knip veroorsaak, veral op harde snitte.</string>
+  <string name="morphe_music_smart_loudness_song_boost_confirm">Versterk alle liedjies met %s%%? Hoër versterking kan knip en vervorming veroorsaak. Hoë volume kan jou gehoor, luidsprekers en koptelefoone beskadig.</string>
   <!-- interaction.downloads.smartDownloadsPatch -->
   <string name="morphe_music_smart_downloads_screen_title">Slimte aflaaiings</string>
   <string name="morphe_music_smart_downloads_screen_summary">Laai outomaties die liedjies wat jy dikwels speel af</string>

@@ -21,6 +21,7 @@ Second \"item\" text"</string>
 -->
 <resources>
   <string name="morphe_sb_enabled_title">Włącz SponsorBlock</string>
+  <string name="morphe_sb_enabled_ai_hint">Automatycznie pomijaj segmenty sponsorowane, wstępy, zakończenia i inne fragmenty</string>
   <string name="morphe_sb_enabled_summary">SponsorBlock to system społecznościowy służący do pomijania uciążliwych fragmentów filmów na YouTube</string>
   <string name="morphe_sb_voting_button_title">Pokaż przycisk Głosuj</string>
   <string name="morphe_sb_voting_button_summary">Dodaje przycisk do oceniania zgłoszonych segmentów</string>
@@ -154,6 +155,7 @@ Już istnieje"</string>
   <string name="morphe_sb_vote_failed_timeout">Nie można ocenić segmentu (API nie reaguje)</string>
   <string name="morphe_sb_vote_failed_unknown_error">Nie można ocenić segmentu (status: %1$s %2$s)</string>
   <string name="morphe_sb_vote_failed_forbidden">Nie można ocenić segmentu: %s</string>
+  <string name="morphe_sb_vote_title">Głosuj na segmenty</string>
   <string name="morphe_sb_vote_category">Zmień kategorię</string>
   <string name="morphe_sb_vote_no_segments">Brak segmentów, które można ocenić</string>
   <!-- A segment start and end time, such as "02:10 to 03:40". -->

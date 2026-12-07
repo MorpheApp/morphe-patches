@@ -44,6 +44,7 @@ Second \"item\" text"</string>
   <string name="morphe_ask_summarize_unavailable">Ask არ არის ხელმისაწვდომი თქვენი ანგარიშისთვის ან მიმდინარე ქვეყნისთვის</string>
   <!-- interaction.autoplay.autoplayControlPatch -->
   <string name="morphe_autoplay_control_title">ავტომატური დაკვრის მართვა</string>
+  <string name="morphe_autoplay_control_ai_hint">შეაჩერეთ შემდეგი ვიდეოს ავტომატურად ჩართვა ერთი დასრულების შემდეგ</string>
   <string name="morphe_autoplay_control_summary">ამატებს დაკვრის ღილაკს და წესს შემდეგი ვიდეოსთვის. პლეილისტები და რიგები გრძელდება, მიქსი წყდება ვიდეოების გარკვეული რაოდენობის შემდეგ, რეკომენდებული ვიდეო კი აღარ ისვრება. შეეხლებით ღილაკს შემდეგი რეჟიმისთვის, დააჭირეთ და გეჭიროთ სიისთვის</string>
   <string name="morphe_autoplay_mix_length">მიქსი: %s ვიდეო</string>
   <string name="morphe_autoplay_mix_no_limit">მიქსი: შეზღუდვა არ არის</string>
@@ -257,6 +258,21 @@ Second \"item\" text"</string>
   <string name="morphe_mark_as_watched_flyout_action">მონიშნეთ როგორც ნანახი</string>
   <string name="morphe_mark_as_watched_done">მონიშნულია როგორც ნანახი</string>
   <string name="morphe_mark_as_watched_failed">ვერ მოხერხდა ნანახად მონიშვნა</string>
+  <!-- interaction.videobookmarks.videoBookmarksPatch -->
+  <string name="morphe_video_bookmarks_button_title">ნიშნულების ღილაკის ჩვენება</string>
+  <string name="morphe_video_bookmarks_button_summary">დააჭირეთ ვიდეოს მიმდინარე დროის აღსანიშნავად, დააჭირეთ და გეჭიროთ ვიდეოს ნიშნულების სანახავად</string>
+  <string name="morphe_video_bookmarks_library_button_title">ყველა ნიშნულის ღილაკის ჩვენება</string>
+  <string name="morphe_video_bookmarks_library_button_summary">დააჭირეთ ყველა ვიდეოს ნიშნულების სანახავად</string>
+  <string name="morphe_video_bookmarks_library_title">ყველა ნიშნული</string>
+  <string name="morphe_video_bookmarks_library_summary">ყველა ვიდეოს ნიშნულების ნახვა, გადარქმევა და წაშლა</string>
+  <string name="morphe_video_bookmarks_title">ნიშნულებები</string>
+  <string name="morphe_video_bookmarks_search_hint">ვიდეოებისა და ნიშნულების ძებნა</string>
+  <string name="morphe_video_bookmarks_empty">ჯერჯერობით არ გაქვთ ჩანიშნულები. მი स्पर्शეთ ჩანიშვნის ღილაკს ვიდეო პლეიერში მიმდინარე დროის ჩასანიშნად</string>
+  <string name="morphe_video_bookmarks_no_results">ჩანიშნულებები ვერ მოიძებნა</string>
+  <string name="morphe_video_bookmarks_added">ჩანიშნულია %s</string>
+  <string name="morphe_video_bookmarks_already_added">უკვე ჩანიშნულია %s-ზე</string>
+  <string name="morphe_video_bookmarks_label_hint">ჩანიშვნის სახელი</string>
+  <string name="morphe_video_bookmarks_delete">წაშლა</string>
   <!-- interaction.nativeplaylistqueue.nativePlaylistQueuePatch -->
   <string name="morphe_native_playlist_queue_clear">რიგის გასუფთავება</string>
   <string name="morphe_native_playlist_queue_cleared">რიგი გასუფთავებულია</string>
@@ -270,6 +286,7 @@ Second \"item\" text"</string>
   <!-- interaction.onthego.onTheGoPatch -->
   <!-- 'On-the-go' should be translated using the same localized wording YouTube displays for the menu item. -->
   <string name="morphe_on_the_go_title">გააქტიურეთ Morphe მოგზაურობისას</string>
+  <string name="morphe_on_the_go_ai_hint">დაამატეთ „გზაში“ ჩაკვეთი მოთამაშის მენიუში აუდიო რეჟიმისა და მორგებული კონტროლებისთვის</string>
   <!-- 'On-the-go' should be translated using the same localized wording YouTube displays for the menu item. -->
   <string name="morphe_on_the_go_summary">პლეერის „მოგზაურობისას“ მენიუ ხსნის Morphe-ის პლეერის მორგებულ მართვებს</string>
   <string name="morphe_on_the_go_audio_mode">გადართეთ აუდიო რეჟიმზე</string>
@@ -419,6 +436,7 @@ Second \"item\" text"</string>
   <string name="morphe_hide_seekbar_thumbnail_summary">მალავს ნახვის პროგრესის ზოლს, რომელიც ჩანს უკვე ნანახი ვიდეოების მინიატურებზე</string>
   <!-- interaction.seekbar.liveStreamDVRPatch -->
   <string name="morphe_live_stream_dvr_title">ჩართეთ პირდაპირი ეთერის DVR</string>
+  <string name="morphe_live_stream_dvr_ai_hint">გადაwinding-ეთ და უკან გადაწიეთ პირდაპირ ეთერებში DVR-ის გამორთვრის შემთხვევაშიც კი</string>
   <string name="morphe_live_stream_dvr_summary">იძლევა ყველა პირდაპირ ტრანსლაციაზე გადახვევის შესაძლებლობას, იმ შემთხვევაშიც კი, როდესაც ეს ჩვეულებრივ შეზღუდულია</string>
   <!-- interaction.seekbar.seekbarThumbnailPreviewPatch -->
   <string name="morphe_expand_live_stream_dvr_duration_title">პირდაპირი ტრანსლაციის DVR-ის ხანგრძლივობის გაზრდა</string>
@@ -838,6 +856,7 @@ Android-ის ხელმისაწვდომობის პარამ�
 
 ტრანსკრიპტი ხელმისაწვდომი უნდა იყოს. SRT და WebVTT იყენებენ არსებულ დროის აღნიშვნებს; ექსპორტირებული ფაილები არ აღადგენს გამომტებლის ყველა ვიზუალურ ეფექტს."</string>
   <string name="morphe_copy_transcript_title">ტრანსკრიპტის კოპირება</string>
+  <string name="morphe_copy_transcript_ai_hint">დააკოპირეთ ვიდეოში ნათქვამი ყველაფრის სრული ტექსტი</string>
   <string name="morphe_copy_transcript_summary">ამატებს ღილაკს ტრანსკრიპტის პანელზე, რომელიც აკოპირებს ტრანსკრიპტს იმ ენაზე, რომლითაც პანელი იხსნება. ღილაკზე გრძელად დაჭერით შეცვალეთ ერთი ასლის ოფციები და ენა</string>
   <string name="morphe_copy_transcript_copied">ტრანსკრიპტი დაკოპირდა ბუფერში</string>
   <string name="morphe_copy_transcript_empty">ტრანსკრიპტი ხელმისაწვდომი არ არის</string>
@@ -848,6 +867,7 @@ Android-ის ხელმისაწვდომობის პარამ�
   <string name="morphe_copy_transcript_timestamps_summary">გკოპირებული ტრანსკრიპტის თითოეული ხაზი იწყება მისი დროით</string>
   <string name="morphe_copy_transcript_chapters_title">თავების ჩართვა</string>
   <string name="morphe_copy_transcript_chapters_summary">გკოპირებულ ტრანსკრიპტს თითოეული თავის სათაური ახლავს შესაბამის სტრიქონებს</string>
+  <string name="morphe_copy_transcript_chapter_number">თავი %1$d</string>
   <string name="morphe_copy_transcript_language_title">ენა</string>
   <string name="morphe_copy_transcript_auto_generated">%s (ავტომატურად გენერირებული)</string>
   <!-- layout.captions.preferredCaptionLanguagePatch -->
@@ -866,6 +886,7 @@ Android-ის ხელმისაწვდომობის პარამ�
   <string name="morphe_caption_show_recent_languages_title">სუბტიტრების ახლახან არჩეული ენების ჩვენება</string>
   <string name="morphe_caption_show_recent_languages_summary">ავტომატური თარგმანის მენიუში, საყვარელი ენების შემდეგ, აჩვენებს ხელით არჩეულ მაქსიმუმ ხუთ ენას</string>
   <string name="morphe_caption_language_order_title">გირჩეული ენები</string>
+  <string name="morphe_caption_language_order_ai_hint">სუბტიტრები არასწორი ენით ჩნდება</string>
   <string name="morphe_caption_language_order_empty">ენას YouTube ირჩევს</string>
   <string name="morphe_caption_favorites_title">საყვარელი ენები</string>
   <string name="morphe_caption_favorites_empty">საყვარელი ენები არ არის</string>
@@ -892,6 +913,7 @@ Android-ის ხელმისაწვდომობის პარამ�
   <string name="morphe_secondary_caption_language_title">მეორადი ენა</string>
   <string name="morphe_secondary_caption_language_summary">ენის არჩევის შემდეგ, ჩართეთ ორენოვანი სუბტიტრები პლეერის სუბტიტრების მენიუში. ატვირთული ტრეკები ინარჩუნებენ თავიანთ ტაიმინგებსა და სტილებს. თუ სუბტიტრებს გითარგმნით გარე სერვისი, აპლიკაცია სუბტიტრების ტექსტს ამ სერვისს გადასცემს.</string>
   <string name="morphe_stable_caption_blocks_title">სუბტიტრების სტაბილური ბლოკები</string>
+  <string name="morphe_stable_caption_blocks_ai_hint">დააჯგუფეთ ავტომატურად გენერირებული სუბტიტრები სრულ წინადადებებად სიტყვების ცალ-ცალკე ციმციმის ნაცვლად</string>
   <string name="morphe_stable_caption_blocks_summary">ავტომატური სუბტიტრების ჩვენება სრული ბლოკების სახით</string>
   <string name="morphe_caption_secondary_status_preparing">მეორე სუბტიტრების მომზადება...</string>
   <string name="morphe_caption_secondary_status_unavailable">მეორე სუბტიტრები недоступებელია</string>
@@ -934,6 +956,7 @@ Android-ის ხელმისაწვდომობის პარამ�
   <string name="morphe_dearrow_thumbnail_options_entry_2">DeArrow &amp; ორიგინალი მინიატურები</string>
   <string name="morphe_dearrow_thumbnail_options_entry_3">DeArrow &amp; სტატიკური კადრები</string>
   <string name="morphe_dearrow_thumbnail_options_entry_4">სტატიკური კადრები</string>
+  <string name="morphe_dearrow_thumbnail_home_ai_hint">შეცვალეთ კლიკბეითი მინიატურები ვიდეოს კადრით</string>
   <string name="morphe_dearrow_thumbnail_stills_about_title">ვიდეოს სტატიკური კადრები</string>
   <string name="morphe_dearrow_thumbnail_stills_about_summary">სტატიკური კადრები იღება თითოეული ვიდეოს დასაწყისიდან / შუაშიდან / დასასრულიდან. ეს სურათები ჩაშენებულია YouTube-ში და არ გამოიყენება გარე API</string>
   <string name="morphe_dearrow_thumbnail_stills_time_title">ვიდეოს კადრის ამოღების ადგილი</string>
@@ -941,8 +964,10 @@ Android-ის ხელმისაწვდომობის პარამ�
   <string name="morphe_dearrow_thumbnail_stills_time_entry_2">შუა</string>
   <string name="morphe_dearrow_thumbnail_stills_time_entry_3">დასასრული</string>
   <string name="morphe_dearrow_thumbnails_title">DeArrow მინიატურები</string>
+  <string name="morphe_dearrow_thumbnails_ai_hint">შეცვალეთ ვიდეოს კლიკბეითი მინიატურები საზოგადოების მიერ შერჩეული ვერსიებით ან ვიდეოს სტატიკური კადრებით</string>
   <!-- "DeArrow" must be kept untranslated. -->
   <string name="morphe_dearrow_titles_title">DeArrow სათაურები</string>
+  <string name="morphe_dearrow_titles_ai_hint">შეცვალეთ კლიკბეით ვიდეოს სათაურები ზუსტი, საზოგადოებრივი წყაროებით მოწოდებული სათაურებით</string>
   <!-- 'Home' should be translated using the same localized wording YouTube displays for the tab. -->
   <string name="morphe_dearrow_titles_home_title">მთავარი ჩანართი</string>
   <string name="morphe_dearrow_titles_icon_title">DeArrow ხატულის ჩვენება</string>
@@ -1041,6 +1066,7 @@ Android-ის ხელმისაწვდომობის პარამ�
   <string name="morphe_queue_type_entry_4">Morphe რიგი კლიენტის მხარეს</string>
   <!-- layout.formfactor.changeFormFactorPatch -->
   <string name="morphe_change_form_factor_title">მოწყობილობის განლაგება</string>
+  <string name="morphe_change_form_factor_ai_hint">გაუკეთეთ აპლიკაციას პლანშეტის, ტელევიზორის ან ავტომობილის ვერსიის იერიშე</string>
   <string name="morphe_change_form_factor_entry_1">ნაგულისხმები</string>
   <string name="morphe_change_form_factor_entry_2">ტელეფონი</string>
   <string name="morphe_change_form_factor_entry_4">ავტომობილი</string>
@@ -1068,10 +1094,12 @@ Android-ის ხელმისაწვდომობის პარამ�
   <string name="morphe_change_form_factor_car_display_hide_navigation_bar_delay_summary">რამდენ ხანს რჩება ნავიგაციის პანელი მისი გამოჩენის ან შეხების შემდეგ</string>
   <!-- layout.hide.ambientmode.ambientModePatch -->
   <string name="morphe_ambient_mode_screen_title">Ambient რეჟიმი</string>
+  <string name="morphe_ambient_mode_screen_ai_hint">პლეერის გარშემო ფერადი განათებისა და სიკაშკაშის მუშაობის პარამეტრები</string>
   <string name="morphe_ambient_mode_screen_summary">მართეთ Ambient რეჟიმის ხილვადობა და ენერგიის შეზღუდვები</string>
   <string name="morphe_bypass_ambient_mode_restrictions_title">Ambient რეჟიმის შეზღუდვების გვერდის ავლით</string>
   <string name="morphe_bypass_ambient_mode_restrictions_summary">Ambient რეჟიმი აქტიური რჩება ბატარეის დაზოგვის რეჟიმშიც</string>
   <string name="morphe_disable_ambient_mode_title">Ambient რეჟიმის გამორთვა</string>
+  <string name="morphe_disable_ambient_mode_ai_hint">ვიდეოს ფერების განათება პლეერის გარშემო მუქ რეჟიმში</string>
   <string name="morphe_disable_fullscreen_ambient_mode_title">Ambient რეჟიმის გამორთვა სრული ეკრანის დროს</string>
   <string name="morphe_enhanced_ambient_mode_title">გაუმჯობესებული Ambient რეჟიმი</string>
   <string name="morphe_enhanced_ambient_mode_summary">Ambient რეჟიმის ნაცვლად, ვიდეოს ფერებში განანათებს მთელ გვერდსა და შავ ზოლებს</string>
@@ -1087,6 +1115,8 @@ Android-ის ხელმისაწვდომობის პარამ�
   <string name="morphe_enhanced_ambient_mode_smoothing_summary">რამდენი ხნით დააგვიანებს განათება ვიდეოს მიდევნებისას. 0-ის შემთხვევაში ის ვიდეოს ზუსტად მიყვება</string>
   <string name="morphe_enhanced_ambient_mode_strength_title">სინათლის ინტენსივობა</string>
   <string name="morphe_enhanced_ambient_mode_strength_summary">სინათლის სიმძლავრე საათის გვერდზე და შავ ზოლებზე</string>
+  <string name="morphe_interface_ambient_colors_title">ინტერფეისის გარემო ფერები</string>
+  <string name="morphe_interface_ambient_colors_summary">მთავარი გვერდისა და არხების გვერდების ზედა ნაწილს შეღებავს რბილი ნათებით მათი მინიატურებიდან, ბანერიდან ან ავატარიდან</string>
   <string name="morphe_shorts_ambient_mode_title">Shorts-ის გარემო განათება</string>
   <string name="morphe_shorts_ambient_mode_summary">Shorts-ის გარშემო არსებულ მუქ სივრცეებს ავსებს რბილი განათებათი, რომელიც ვიდეოს ფერებს იმეორებს</string>
   <!-- layout.hide.autoplaypreview.hideAutoplayPreviewPatch -->
@@ -1117,6 +1147,7 @@ Android-ის ხელმისაწვდომობის პარამ�
   <string name="morphe_hide_ask_gemini_button_summary">მალავს ღილაკს \'Ask Gemini\' პანელის \'Ask about this video\' ქვედა ნაწილში</string>
   <string name="morphe_hide_auto_generated_chapters_title">숨기기 ავტომატურად გენერირებული თავები</string>
   <string name="morphe_hide_channel_bar_title">არხის პანელის დამალვა</string>
+  <string name="morphe_hide_channel_bar_ai_hint">წაშალეთ ავტორის ავატარი, სახელი და გამოწერის ღილაკის ზოლი ვიდეო პლეერის ქვემოთ</string>
   <string name="morphe_hide_channel_buttons_title">დამალეთ არხის ღილაკები</string>
   <string name="morphe_hide_channel_buttons_summary">მალავს ისეთ ღილაკებს, როგორიცაა გამოწერა, არხის ნახვა, საზოგადოება და YouTube Music, საძიებო შედეგებში არხების პროფილებიდან</string>
   <string name="morphe_hide_channel_watermark_title">არხის წყალსანიშნულის დამალვა</string>
@@ -1127,7 +1158,9 @@ Android-ის ხელმისაწვდომობის პარამ�
   <string name="morphe_hide_compact_banner_summary">მალავს კომპაქტურ ბანერებს და დაშორებებს ზოგიერთ კომპონენტს შორის</string>
   <string name="morphe_hide_crowdfunding_box_title">ქრაუდფანდინგის ბლოკის დამალვა</string>
   <string name="morphe_hide_emergency_box_title">საგანგებო შეტყობინებების ბლოკების დამალვა</string>
+  <string name="morphe_hide_emergency_box_ai_hint">წაშალეთ კრიზისული დახმარების ხაზისა და გადაუდებელი რესურსების ბანერები ძებნისა თუ ვიდეოების ზემოთ</string>
   <string name="morphe_hide_expandable_card_title">გასაშლელი ბარათები ვიდეოების ქვემოთ</string>
+  <string name="morphe_hide_expandable_card_ai_hint">წაშალეთ ან ჩაკეცით თემების, პროდუქტებისა და ინფორმაციის ბარათები პლეერის ქვემოთ</string>
   <string name="morphe_hide_expandable_card_entry_1">ყველას ჩვენება</string>
   <string name="morphe_hide_expandable_card_entry_2">დამალეთ მხოლოდ შეჯამების ბარათი</string>
   <string name="morphe_hide_expandable_card_entry_3">ყველას დამალვა</string>
@@ -1146,6 +1179,7 @@ Android-ის ხელმისაწვდომობის პარამ�
   <string name="morphe_hide_image_shelf_summary">მალავს სურათების თაროებს ძებნის შედეგებში</string>
   <string name="morphe_hide_in_this_video_button_title">\'ამ ვიდეოში\' ღილაკის დამალვა</string>
   <string name="morphe_hide_info_panels_title">ინფორმაციული პანელების დამალვა</string>
+  <string name="morphe_hide_info_panels_ai_hint">წაშალეთ ფაქტების შემოწმების, ვიკიპედიისა და კონტექსტური ინფორმაციის ბლოკები ვიდეოების ქვემოთ</string>
   <string name="morphe_hide_info_panels_summary">მალავს საინფორმაციო კონტექსტური პანელებს, მაგალითად, სამედიცინო ინფორმაციას</string>
   <!-- 'Invite others to message' should be translated using the same localized wording YouTube displays
           for the card in the Messages section at the top of the Notifications tab. -->
@@ -1183,6 +1217,7 @@ Android-ის ხელმისაწვდომობის პარამ�
   <string name="morphe_hide_show_more_button_title">\'მეტი\' ღილაკის დამალვა</string>
   <string name="morphe_hide_show_more_button_summary">მალავს გაფართოების ღილაკს ძიების შედეგებში ვიდეოების ქვემოთ</string>
   <string name="morphe_hide_subscribed_channels_bar_title">დამალეთ გამოწერილი არხების პანელი</string>
+  <string name="morphe_hide_subscribed_channels_bar_ai_hint">წაშალეთ არხების ავატარების ჰორიზონტალური ზოლი „გამოწერები“-ს ზედა ნაწილში</string>
   <string name="morphe_hide_subscribed_channels_bar_names_title">გამოწერილი არხების სახელების დამალვა</string>
   <string name="morphe_hide_subscribed_channels_bar_names_summary">მალავს არხების სახელებს გამოწერილი არხების პანელში</string>
   <string name="morphe_hide_subscribers_community_guidelines_title">გამოწერების წესებისა და გაიდლაინების დამალვა</string>
@@ -1308,6 +1343,7 @@ Android-ის ხელმისაწვდომობის პარამ�
   <string name="morphe_hide_featured_videos_section_title">დამალეთ რეკომენდებული ვიდეოების სექცია</string>
   <string name="morphe_hide_hashtag_section_title">ჰეშთეგების სექციის დამალვა</string>
   <string name="morphe_hide_how_this_was_made_section_title">დამალეთ სექცია \"როგორ შეიქმნა ეს\"</string>
+  <string name="morphe_hide_how_this_was_made_section_ai_hint">წაშალოს შეცვლილი ან სინთეზური AI კონტენტის შესახებ შეტყობინება აღწერილობაში</string>
   <string name="morphe_hide_hype_points_title">Hype ქულების დამალვა</string>
   <string name="morphe_hide_info_cards_section_title">ინფო ბარათების სექციის დამალვა</string>
   <string name="morphe_hide_key_concepts_section_title">\'ძირითადი კონცეფციების\' სექციის დამალვა</string>
@@ -1320,6 +1356,7 @@ Android-ის ხელმისაწვდომობის პარამ�
   <string name="morphe_hide_filter_bar_screen_summary">აირჩიეთ, სად დამალოთ სქროლვადი ფილტრების პანელი</string>
   <string name="morphe_hide_filter_bar_in_comments_title">დამალეთ კომენტარებში</string>
   <string name="morphe_hide_filter_bar_in_feed_title">დამალეთ ფიდებში</string>
+  <string name="morphe_hide_filter_bar_in_feed_ai_hint">თემების ჩიპების მწკრივი მთავარ გვერდზე ზემოთ, როგორიცაა „ყველა“, „მუსიკა“ და „გეიმინგი“</string>
   <string name="morphe_hide_filter_bar_in_related_videos_title">დამალეთ დაკავშირებულ ვიდეოებში</string>
   <string name="morphe_hide_keyword_content_screen_title">საკვანძო სიტყვების ფილტრი</string>
   <string name="morphe_hide_keyword_content_screen_summary">აირჩიეთ კონკრეტული სიტყვები ან ფრაზები ვიდეოების დასამალად ფიდებში და ძებნაში</string>
@@ -1358,6 +1395,7 @@ Android-ის ხელმისაწვდომობის პარამ�
   <string name="morphe_hide_watched_videos_title">ნანახი ვიდეოების დამალვა</string>
   <string name="morphe_hide_watched_videos_summary">დამალეთ ვიდეოები, რომელთა ნახვის პროგრესი აღწევს არჩეულ პროცენტს</string>
   <string name="morphe_watched_video_percentage_title">ნახვის პროცენტი</string>
+  <string name="morphe_watched_video_percentage_ai_hint">ვიდეოს ნახვის პროცენტი, რომელიც მინიატურაზე ზოლით არის გამოსახული</string>
   <string name="morphe_watched_video_percentage_summary">ვიდეოს ნახვის მინიმალური პროცენტული მაჩვენებელი, რათა ის ჩაითვალოს ნახულად</string>
   <string name="morphe_unwatched_videos_button_title">ინსტრუმენტების პანელის გადამრთველის ჩვენება</string>
   <string name="morphe_unwatched_videos_button_summary">გადართეთ ყველა ვიდეოსა და სანახავ ვიდეოებს შორის ინსტრუმენტების პანელიდან</string>
@@ -1383,6 +1421,7 @@ Android-ის ხელმისაწვდომობის პარამ�
 • პირდაპირი ჩანართები, Shorts, ფლეილისტები და მიქსები არ იმალება
 • ვიდეოები უცნობი ხანგრძლივებით არ იმალება"</string>
   <string name="morphe_hide_videos_by_duration_home_title">მთავარი გვერდის ვიდეოების დამალვა ხანგრძლივობით</string>
+  <string name="morphe_hide_videos_by_duration_home_ai_hint">დამალოს მოკლე ან ძალიან გრძელი ვიდეოები ფიდიდან</string>
   <string name="morphe_hide_videos_by_duration_maximum_title">მაქსიმალური ხანგრძლივება (წუთი)</string>
   <string name="morphe_hide_videos_by_duration_maximum_summary">ამაზე გრძელი ვიდეოები დამალულია. 0 = მაქსიმუმის გარეშე</string>
   <string name="morphe_hide_videos_by_duration_minimum_title">მინიმალური ხანგრძლივება (წუთი)</string>
@@ -1434,6 +1473,7 @@ Android-ის ხელმისაწვდომობის პარამ�
   <string name="morphe_post_buttons_layout_entry_2">აიძულებული</string>
   <!-- layout.hide.infocards.hideInfoCardsPatch -->
   <string name="morphe_hide_info_cards_title">ინფორმაციული ბარათების დამალვა</string>
+  <string name="morphe_hide_info_cards_ai_hint">წაშალოს ინფორმაციის i-ხატულას ბანერები და რეკომენდებული ბმულები ვიდეოს კუთხიდან</string>
   <!-- layout.hide.player.flyoutmenu.hidePlayerFlyoutMenuComponentsPatch -->
   <!-- 'Lock screen' should be translated using the same localized wording YouTube displays for the menu item. -->
   <string name="morphe_hide_player_flyout_lock_screen_title">დამალეთ მენიუ „ეკრანის დაბლოკვა“</string>
@@ -1476,6 +1516,7 @@ Android-ის ხელმისაწვდომობის პარამ�
   <string name="morphe_hide_player_flyout_watch_in_vr_title">დამალეთ მენიუ „ნახვა VR-ით“</string>
   <!-- layout.hide.player.popup.disablePlayerPopupPanelsPatch -->
   <string name="morphe_disable_player_popup_panels_title">მოთამაშის ფანჯრის პანელების გამორთვა</string>
+  <string name="morphe_disable_player_popup_panels_ai_hint">თიშავს აღწერილობის, კომენტარების ან თავების ავტომატურ გახსნას ვიდეოს დაწყებისას</string>
   <string name="morphe_disable_player_popup_panels_summary">გამორთავს პლეილისტისა და პირდაპირი ჩატის პანელების ავტომატურად გახსნას</string>
   <!-- layout.hide.relatedvideooverlay.hideRelatedVideoOverlayPatch -->
   <string name="morphe_hide_player_related_videos_overlay_title">\'მეტი ვიდეო\' ფენის დამალვა</string>
@@ -1484,6 +1525,7 @@ Android-ის ხელმისაწვდომობის პარამ�
   <string name="morphe_hide_player_related_videos_title">დამალეთ დაკავშირებული ვიდეოები</string>
   <!-- layout.hide.rollingnumber.disableRollingNumberAnimationPatch -->
   <string name="morphe_disable_rolling_number_animations_title">ციფრების ანიმაციების გამორთვა</string>
+  <string name="morphe_disable_rolling_number_animations_ai_hint">მრიცხველის ბრუნვის ანიმაცია მოწონებების ან ნახვების რაოდენობის ცვლილებისას</string>
   <string name="morphe_disable_rolling_number_animations_summary">აჩერებს დათვლის ანიმაციას მოწონებებისა და ნახვების რაოდენობისას</string>
   <!-- layout.hide.shorts.hideShortsComponentsPatch -->
   <string name="morphe_disable_shorts_double_tap_to_like_title">გამოთიშეთ ორჯერ დაჭერით მოწონება</string>
@@ -1494,6 +1536,7 @@ Android-ის ხელმისაწვდომობის პარამ�
   <string name="morphe_hide_shorts_category_title">Shorts-ების დამალვა</string>
   <string name="morphe_hide_shorts_effect_button_title">ეფექტის ღილაკის დამალვა</string>
   <string name="morphe_hide_shorts_full_video_link_label_title">ვიდეოს ბმულის ეტიკეტის დამალვა</string>
+  <string name="morphe_hide_shorts_full_video_link_label_ai_hint">წაშალეთ შესაბამისი სრულმეტრაჟიანი კლიპის ღილაკი Shorts-ის სათაურის ზემოთ</string>
   <string name="morphe_hide_shorts_gesture_hints_title">ჟესტების მინიშნებების დამალვა</string>
   <string name="morphe_hide_shorts_green_screen_button_title">\"მწვანე ეკრანის\" ღილაკის დამალვა</string>
   <string name="morphe_hide_shorts_hashtag_button_title">ჰეშთეგის ღილაკის დამალვა</string>
@@ -1584,6 +1627,7 @@ Android-ის ხელმისაწვდომობის პარამ�
   <string name="morphe_miniplayer_swipe_up_expand_title">გაფართოება ზემოთ გადაადგილებით</string>
   <string name="morphe_miniplayer_swipe_up_expand_summary">მინი-პლეერის ზემოთ გადაადგილებით ხდება პლეერის გაფართოება, მინი-პლეერის ეკრანის ზედა ნაწილში გადატანის ნაცვლად</string>
   <string name="morphe_miniplayer_type_title">მინიპლეიერის ტიპი</string>
+  <string name="morphe_miniplayer_type_ai_hint">მცირე მცურავი ვიდეოპლეიერი, რომელიც ჩნდება, როდესაც ვიდეოს ტოვებთ ან სქროლვთ</string>
   <string name="morphe_miniplayer_type_entry_0">გამორთულია</string>
   <string name="morphe_miniplayer_type_entry_1">ნაგულისხმები</string>
   <string name="morphe_miniplayer_type_entry_2">მინიმალისტური</string>
@@ -1602,6 +1646,7 @@ Android-ის ხელმისაწვდომობის პარამ�
   <string name="morphe_override_youtube_music_buttons_summary">ხსნის თქვენს სასურველ მუსიკალურ აპლიკაციას YouTube Music-ის სტანდარტული აპლიკაციის ნაცვლად</string>
   <!-- layout.niconicocomments.niconicoCommentsPatch -->
   <string name="morphe_niconico_comments_screen_title">Niconico-ს კომენტარები</string>
+  <string name="morphe_niconico_comments_screen_ai_hint">აჩვენეთ danmaku ან bullet-სტილის სქროლვადი ჩატის შეტყობინებები, რომლებიც ვიდეოს ზემოთ გადაადგილდებიან</string>
   <string name="morphe_niconico_comments_screen_summary">აჩვენეთ პირდაპირი ჩატი და ჩატის ჩანაწერი კომენტარების სახით, რომლებიც ვიდეოზე გადაადგილდება</string>
   <string name="morphe_niconico_comments_summary">ვიდეოპლეერში ჩნდება გადაფარვის ღილაკი. დააჭირეთ კომენტარების გამოსაჩენად ან დასამალად, დააჭირეთ და გეჭიროთ სწრაფი პარამეტრებისთვის</string>
   <string name="morphe_niconico_comments_display_area_title">გამოჩენის არეა</string>
@@ -1651,6 +1696,7 @@ Android-ის ხელმისაწვდომობის პარამ�
   <string name="morphe_restore_original_titles_loading">სათაურის ჩატვირთვა…</string>
   <!-- layout.playbackinfeeds.playbackInFeedsPatch -->
   <string name="morphe_playback_in_feeds_title">დაკვრა ფიდებში</string>
+  <string name="morphe_playback_in_feeds_ai_hint">ვრცელვად სქროლვისას ფიდში ვიდეოები ავტომატურად იწყებენ უკვამკვროვად დაკვრას</string>
   <string name="morphe_playback_in_feeds_entry_always_on">ყოველთვის ჩართული</string>
   <string name="morphe_playback_in_feeds_entry_wifi_only">მხოლოდ Wi-Fi-ით</string>
   <string name="morphe_playback_in_feeds_entry_off">გამორთული</string>
@@ -1663,6 +1709,7 @@ Android-ის ხელმისაწვდომობის პარამ�
   <string name="morphe_disable_fullscreen_gestures_title">სრულეკრანიანი ჟესტები</string>
   <string name="morphe_disable_fullscreen_gestures_summary">მოთამაშის ჟესტები სრული ეკრანის რეჟიმში</string>
   <string name="morphe_disable_fullscreen_pulled_up_gesture_title">გამორთეთ პორტრეტული რეჟიმის ზემოთ გადაფურცლის ჟესტი</string>
+  <string name="morphe_disable_fullscreen_pulled_up_gesture_ai_hint">სრულეკრანულ რეჟიმში ზემოთ სქროლვით იხსნება სხვა ვიდეოების სია</string>
   <string name="morphe_disable_fullscreen_sliding_down_gesture_title">გამორთეთ პორტრეტული რეჟიმის ქვემოთ გადაფურცლის ჟესტი</string>
   <string name="morphe_disable_fullscreen_zoom_gesture_title">გამორთეთ pinch-to-zoom ჟესტი</string>
   <string name="morphe_restore_pinch_to_zoom_title">Pinch to zoom-ის აღდგენა</string>
@@ -1683,6 +1730,7 @@ Android-ის ხელმისაწვდომობის პარამ�
   <string name="morphe_fullscreen_video_alignment_button_title">ვიდეოს გასწორების ღილაკის ჩვენება</string>
   <string name="morphe_fullscreen_video_alignment_button_summary">დააჭირეთ ზედა, ცენტრალური და ქვედა მდებარეობების შესაცვლელად სრული ეკრანის რეჟიმში</string>
   <string name="morphe_fullscreen_video_scale_title">სრულეკრანიანი ვიდეოს მასშტაბი</string>
+  <string name="morphe_fullscreen_video_scale_ai_hint">გამოიყენეთ მასშტაბირება ან ჩამოჭრა შავი ზოლების მოსაშორებლად და მთელი ეკრანის შესავსებად</string>
   <string name="morphe_fullscreen_video_scale_entry_default">ნაგულისხმები</string>
   <string name="morphe_fullscreen_video_scale_entry_stretch">გაწელვა (ეკრანის შევსება)</string>
   <string name="morphe_fullscreen_video_scale_entry_zoom">ზუმი (ჩამოჭრა შევსებისთვის)</string>
@@ -1692,6 +1740,7 @@ Android-ის ხელმისაწვდომობის პარამ�
   <string name="morphe_fullscreen_video_scale_button_fullscreen_only_summary">ვიდეოს მასშტაბირების ღილაკის დამალვა პორტრეტულ პლეიერში</string>
   <!-- layout.player.fullscreen.openVideosFullscreenPatch -->
   <string name="morphe_open_videos_fullscreen_title">ვიდეოების გახსნა სრული ეკრანის რეჟიმში</string>
+  <string name="morphe_open_videos_fullscreen_ai_hint">გახსენით ყველა ვიდეო სრულეკრანულ ჰორიზონტალურ რეჟიმში</string>
   <string name="morphe_open_videos_fullscreen_entry_1">გამორთულია</string>
   <string name="morphe_open_videos_fullscreen_entry_3">ჰორიზონტალური</string>
   <!-- layout.player.icons.playerIconStylePatch -->
@@ -1753,6 +1802,7 @@ Android-ის ხელმისაწვდომობის პარამ�
   <string name="morphe_shorts_icon_style_title">Shorts-ის ხატულის სტილი</string>
   <!-- layout.shortsincognito.enableShortsIncognitoScrollingPatch -->
   <string name="morphe_enable_shorts_incognito_scrolling_title">ჩართეთ სქროლვა ინკოგნიტო რეჟიმში</string>
+  <string name="morphe_enable_shorts_incognito_scrolling_ai_hint">უყურეთ Shorts-ებს ისე, რომ ისინი არ დაემატოს თქვენს ნახვების ისტორიას</string>
   <string name="morphe_enable_shorts_incognito_scrolling_summary">ინკოგნიტო რეჟიმის დროს აჩვენებს რეკომენდირებულ Shorts-ებს თქვენი ნახვების ისტორიის გამოყენების გარეშე</string>
   <!-- layout.shortsnoresume.disableShortsResumingOnStartupPatch -->
   <string name="morphe_disable_shorts_resuming_on_startup_title">გათიშეთ გაგრძელება გაშვებისას</string>
@@ -1763,6 +1813,7 @@ Android-ის ხელმისაწვდომობის პარამ�
   <string name="morphe_shorts_player_type_shorts">Shorts-ის პლეერი</string>
   <!-- layout.snackbar.snackbarPatch -->
   <string name="morphe_snackbar_screen_title">სნექბარი</string>
+  <string name="morphe_snackbar_screen_ai_hint">მოარგეთ ან წაშალეთ პატარა შეტყობინების ბანერები, რომლებიც ეკრანის ქვედა ნაწილში ჩნდება</string>
   <string name="morphe_snackbar_screen_summary">დამალეთ snackbar-ები ან შეცვალეთ მათი ფერები და ფორმა</string>
   <string name="morphe_custom_snackbar_color_dark_title">მუქი თემის ფონის ფერი</string>
   <string name="morphe_custom_snackbar_color_dark_summary">სნეკბარების ფონის ფერი მუქ თემაში. ტექსტი იქნება შავი ან თეთრი, იმის მიხედვით, თუ რომელია უფრო ადვილად წასაკითხი</string>
@@ -1774,6 +1825,7 @@ Android-ის ხელმისაწვდომობის პარამ�
   <string name="morphe_custom_snackbar_theme_title">საკუთარი snackbar</string>
   <string name="morphe_custom_snackbar_theme_summary">სნეკბარები იყენებენ ქვემოთ მოცემულ ფერებსა და კუთხის რადიუსს საპირისპირო თემის ფერების ნაცვლად</string>
   <string name="morphe_hide_snackbar_title">Snackbar-ის დამალვა</string>
+  <string name="morphe_hide_snackbar_ai_hint">პატარა შეტყობინებების ზოლი, რომელიც ქვემოდან ჩნდება, მაგალითად: \'შენახულია მოგვიანებით სანახავად\'</string>
   <!-- layout.startpage.changeStartPagePatch -->
   <string name="morphe_change_start_page_entry_all_subscriptions">ყველა გამოწერა</string>
   <string name="morphe_change_start_page_entry_browse">არხების დათვალიერება</string>
@@ -1795,6 +1847,7 @@ Android-ის ხელმისაწვდომობის პარამ�
   <string name="morphe_fix_status_bar_layout_title">სტატუსის პანელის გამოსწორება, რომელიც ფარავს ზედა პანელებს</string>
   <string name="morphe_fix_status_bar_layout_summary">ინარჩუნებს სტატუსის პანელის განლაგების თანმიმდევრულობას, რათა მან არ დაფაროს ზედა პანელები და არ დატოვოს ცარიელი სივრცე პლეერის ზემოთ. გამორთეთ ეს ფუნქცია, თუ აპლიკაცია ავარიულად იხურება ან ზედა პანელები არასწორად გამოიყურება</string>
   <string name="morphe_hide_status_bar_title">სტატუსის პანელის დამალვა</string>
+  <string name="morphe_hide_status_bar_ai_hint">დამალეთ სისტემური ზოლი ზედა ნაწილში, სადაც განთავსებულია საათი, ელემენტი და შეტყობინებები</string>
   <string name="morphe_hide_status_bar_summary">მალავს სისტემის სტატუსის პანელს. მისი დროებითი გამოჩენისთვის ჩამოაცურეთ ზედა კიდიდან</string>
   <string name="morphe_hide_status_bar_avoid_cutout_title">დატოვეთ პლეერი ეკრანის ღრუეთის ქვემოთ</string>
   <string name="morphe_hide_status_bar_avoid_cutout_summary">სტატუსის პანელის დამალვისას, პორტრეტული ვიდეო პლეერი გადაინაცვლებს ეკრანის ღრუეთის ქვემოთ, რის შედეგንም ზედა ნაწილში ცარიელი ზოლი დარჩება. გამორთეთ ეს ფუნქცია, რათა ვიდეომ შეავსოს ეკრანი ღრუეთის უკისკენ</string>
@@ -1804,6 +1857,7 @@ Android-ის ხელმისაწვდომობის პარამ�
   <string name="morphe_gradient_loading_screen_title">ჩატვირთვის ეკრანის გრადიენტის ჩართვა</string>
   <string name="morphe_gradient_loading_screen_summary">ჩატვირთვის ეკრანზე ერთფეროვანი ფერის ნაცვლად გრადიენტული ფონი გამოჩნდება</string>
   <string name="morphe_seekbar_custom_color_title">seekbar-ის მორგებული ფერის ჩართვა</string>
+  <string name="morphe_seekbar_custom_color_ai_hint">ვიდეოს პროგრესის ზოლის ფერი, რომელიც ნაგულისხმევად წითელია</string>
   <string name="morphe_seekbar_custom_color_invalid">seekbar-ის ფერის არასწორი მნიშვნელობა</string>
   <string name="morphe_seekbar_custom_color_accent_title">Seekbar-ის აქცენტირებული ფერი</string>
   <string name="morphe_seekbar_custom_color_accent_summary">განსაზღვრეთ ვიდეოს პროგრესის ზოლის მეორადი ფერი</string>
@@ -1838,6 +1892,7 @@ Android-ის ხელმისაწვდომობის პარამ�
   <string name="morphe_searchbar_type_entry_extra_wide">ზედმეტად ფართო</string>
   <!-- misc.aislist.aiSListPatch -->
   <string name="morphe_hide_aislist_screen_title">AI არხების ფილტრი</string>
+  <string name="morphe_hide_aislist_screen_ai_hint">დაბლოკეთ slop-ი და სინთეზური ხმის ან ვიზუალური ატვირთვები AiSList-ის მონაცემთა ბაზის გამოყენებით</string>
   <string name="morphe_hide_aislist_screen_summary">დამალეთ ვიდეოები იმ არხებიდან, რომლებიც AiSList-ის საზოგადოების სიის მიერ მონიშნულია როგორც AI-გენერირებული კონტენტი</string>
   <string name="morphe_aislist_submit_title">AI არხის რეპორტირება</string>
   <string name="morphe_aislist_submit_dialog_message">"გსურთ %s-ის გაგზავნა AiSList-ში, ამ ვიდეოს მტკიცებულებად?
@@ -1890,6 +1945,7 @@ Android-ის ხელმისაწვდომობის პარამ�
   <string name="morphe_auto_pause_on_screen_lock_always">ყოველთვის დააპაუზეთ დაბლოკვისას</string>
   <string name="morphe_auto_pause_on_screen_lock_except_wireless">დააპაუზეთ, თუ უსადენო აუდიო არ არის დაკავშირებული</string>
   <string name="morphe_remove_background_playback_restrictions_title">ფონური დაკვრის შეზღუდვების მოხსნა</string>
+  <string name="morphe_remove_background_playback_restrictions_ai_hint">აუდიოს გაგრძელება ეკრანის გამორთვრისას, ტელეფონის დაბლოკვისას ან სხვა აპლიკაციაზე გადართვის შემდეგも</string>
   <string name="morphe_shorts_disable_background_playback_title">ფონური დაკვრის გათიშვა</string>
   <!-- misc.debugging.enableDebuggingPatch -->
   <string name="morphe_debug_save_push_notifications_title">Push შეტყობინებების შენახვა</string>
@@ -1926,8 +1982,12 @@ Android-ის ხელმისაწვდომობის პარამ�
   <!-- misc.playercontrols.legacyPlayerControlsPatch -->
   <string name="morphe_restore_old_player_buttons_title">დააბრუნეთ მოთამაშის ღილაკების ძველი სტილი</string>
   <string name="morphe_restore_old_player_buttons_summary">აბრუნებს ვიდეო პლეერის მუქ მართვის ღილაკებს ძველ, უფრო თხელ ვიზუალურ სტილზე</string>
+  <!-- misc.privacy.disablePostHistoryPatch -->
+  <string name="morphe_disable_post_history_title">პოსტების ისტორიის გამორთვა</string>
+  <string name="morphe_disable_post_history_summary">საზოგადოების პოსტები, რომლებსაც გახსნით ან რომლებსაც ჩამოკრវდით, აღარ დაემატება თქვენს YouTube ისტორიას</string>
   <!-- misc.privacy.ghostplay.ghostPlayPatch -->
   <string name="morphe_ghost_play_screen_title">Ghost რეჟიმი</string>
+  <string name="morphe_ghost_play_screen_ai_hint">კონფიდენციალური ინკოგნიტო რეჟიმი, რომელიც თქვენს ნახვებს ისტორიიდან და ფიდის რეკომენდაციებიდან აქრობს</string>
   <string name="morphe_ghost_play_screen_summary">უყურეთ ვიდეოებს ისე, რომ ეს არ повлияოს ნახვების ისტორიასა თუ რეკომენდაციებზე</string>
   <string name="morphe_ghost_play_anonymize_requests_title">აღსვლის მოთხოვნების ანონიმიზაცია</string>
   <string name="morphe_ghost_play_anonymize_requests_summary">ამოჭრის ანგარიშის ჰედერებს ghost აღსვლისა და მოვლენების მოთხოვნებიდან უფრო ძლიერი იზოლაციისთვის. ჩართვისას недоступებელია ასაკობრივი შეზღუდვების მქონე, მხოლოდ წევრებისთვის განკუთვნილი და Premium ფუნქციები</string>
@@ -1958,6 +2018,7 @@ Android-ის ხელმისაწვდომობის პარამ�
   <string name="morphe_ghost_play_channels_tab_saved">დამატებულია (%s)</string>
   <string name="morphe_ghost_play_channels_tab_search">ძებნა &amp; დამატება</string>
   <string name="morphe_ghost_play_enabled_title">Ghost რეჟიმის ჩართვა</string>
+  <string name="morphe_ghost_play_enabled_ai_hint">ინკოგნიტო ნახვა: უყურეთ ისე, რომ ის არ сохраниდეს თქვენს ნახვების ისტორიაში</string>
   <string name="morphe_ghost_play_enabled_summary">ნებადავებს არჩეული ვიდეოების, Shorts-ების, ძიებების, არხების ან მთლიანი სესიების ნახვას ისე, რომ ეს არ იმოქმედოს ნახვის ისტორიასა და რეკომენდაციებზე</string>
   <string name="morphe_ghost_play_external_links_title">სხვა აპლიკაციებიდან გახსნილი ვიდეოები</string>
   <string name="morphe_ghost_play_external_links_entry_normal">გახსენით ჩვეულებრივად</string>
@@ -2056,6 +2117,7 @@ Android-ის ხელმისაწვდომობის პარამ�
   <string name="morphe_spoof_app_version_target_entry_20_13">20.13.41 - აღადგინეთ არხის სახელი ვიდეო პლეერის ქვემოთ</string>
   <!-- misc.spoof.dimensions.spoofDeviceDimensionsPatch -->
   <string name="morphe_spoof_device_dimensions_title">მოწყობილობის ზომების იმიტაცია</string>
+  <string name="morphe_spoof_device_dimensions_ai_hint">ეკრანის რეზოლუციის გაყალბება, რათა YouTube-მა შემოგთავაზოთ 1440p ან 4K გამოსახულების ვარიანტები</string>
   <string name="morphe_spoof_device_dimensions_summary">ამ ფუნქციის ჩართვამ შესაძლოა განაპირობოს ვიდეოს უფრო მაღალი ხარისხის ხელმისაწვდომობა</string>
   <string name="morphe_spoof_device_dimensions_user_dialog_message">ამის ჩართვამ შესაძლოა გამოიწვიოს ვიდეოს დაკვრის შეფერხება, ბატარეის უფრო სწრაფად დაცლა და გაურკვეველი გვერდითი ეფექტები</string>
   <!-- misc.spoof.spoofVideoStreamsPatch -->
@@ -2106,12 +2168,14 @@ AV1-ით ვიდეოს დაკვრა შესაძლოა იყ
   <string name="morphe_channel_whitelist_channel_removed">არხი წაიშალა თეთრი სიიდან</string>
   <!-- video.buffer.playbackBufferPatch -->
   <string name="morphe_playback_buffer_size_title">დაკვრის ბუფერის ზომა</string>
+  <string name="morphe_playback_buffer_size_ai_hint">მართეთ ვიდეოს წინასწარი ჩატვირთვის მოცულობა ბუფერიზაციის შესამცირებლად ან მობილური მონაცემების დასაზოგად</string>
   <string name="morphe_playback_buffer_size_entry_default">ნაგულისხმები</string>
   <string name="morphe_playback_buffer_size_entry_low">დაბალი</string>
   <string name="morphe_playback_buffer_size_entry_medium">საშუალო</string>
   <string name="morphe_playback_buffer_size_entry_maximum">მაქსიმალური</string>
   <!-- video.codecs.disableVideoCodecsPatch -->
   <string name="morphe_disable_hdr_video_title">გამორთეთ HDR ვიდეო</string>
+  <string name="morphe_disable_hdr_video_ai_hint">HDR ვიდეოები ზედმეტად კაშკაშაა, ფერგამომცლელია ან ფერები არასწორად ჩანს</string>
   <string name="morphe_force_hdr_video_title">HDR ვიდეოს იძულება</string>
   <string name="morphe_force_hdr_video_summary">აიძულებს აპლიკაციას, აღიქვას ეს მოწყობილობა როგორც HDR-ის მხარდამჭერი</string>
   <string name="morphe_force_hdr_video_user_dialog_message">"გამოიყენეთ ეს, თუ HDR დეკოდირება მუშაობს, მაგრამ YouTube არ გვთავაზობს HDR-ს, მაგალითად, ზოგიერთ HyperOS მოწყობილობაზე, რომლებიც მალავენ HLG-ს.
@@ -2121,6 +2185,7 @@ AV1-ით ვიდეოს დაკვრა შესაძლოა იყ
 • დაკვრა შესაძლოა ჩაიშალოს, თუ დეკოდერს არ შეუძლია HDR-ის დამუშავება
 • HDR კვლავ დამოკიდებულია ვიდეო ნაკადების იმიტაციის კლიენტზე (spoof)"</string>
   <string name="morphe_video_codec_title">ვიდეოკოდეკი</string>
+  <string name="morphe_video_codec_ai_hint">აირჩიეთ ვიდეოს უფრო მსუბუქი ფორმატი ბატარეის დასაზოგად და გადახურების შესამცირებლად</string>
   <string name="morphe_video_codec_entry_default">ნაგულისხმები</string>
   <string name="morphe_video_codec_user_dialog_message">"VP9
 • შესაძლოა გააუმჯობესოს ბატარეის ხანგრძლივობა და აღმოფხვრას დაკვრის შეფერხებები
@@ -2153,6 +2218,7 @@ AVC (H.264)
   <string name="morphe_advanced_video_quality_menu_summary">პირდაპირ ხსნის გაფართოებულ ხარისხის მენიუს</string>
   <!-- video.quality.hidePremiumVideoQualityPatch -->
   <string name="morphe_hide_premium_video_quality_title">Premium ხარისხის ოფციების დამალვა</string>
+  <string name="morphe_hide_premium_video_quality_ai_hint">წაშალეთ 1080p გაძლიერებული ბიტრეიტის ჩანაწერები, რომლებიც მოითხოვს ფასიან გამოწერას</string>
   <!-- video.quality.rememberVideoQualityPatch -->
   <string name="morphe_remember_shorts_quality_last_selected_title">Shorts-ის ხარისხის დამახსოვრება</string>
   <string name="morphe_remember_shorts_quality_last_selected_summary">თქვენ მიერ ხელით არჩეული ხარისხი გავრცელდება ყველა მომავალ Shorts-ზე</string>
@@ -2324,6 +2390,7 @@ AVC (H.264)
   <string name="morphe_custom_playback_speeds_parse_exception">არასწორი მორგებული დაკვრის სიჩქარეები</string>
   <string name="morphe_custom_speed_menu_title">მორგებული დაკვრის სიჩქარის მენიუ</string>
   <string name="morphe_enable_playback_audio_pitch_controls_title">აუდიო ტონალობის მართვის ჩართვა</string>
+  <string name="morphe_enable_playback_audio_pitch_controls_ai_hint">გა속რებულ რეჟიმში ხმები ზედა ტონალობით ან ციპმენკების მსგავსად ისმება</string>
   <string name="morphe_playback_audio_time_stretching_title">აუდიო დროის გაწელვა</string>
   <string name="morphe_playback_audio_time_stretching_summary">საშუალებას გაძლევთ დამოუკიდებლად დააყენოთ სიჩქარე და ტონალობა, რამაც შესაძლოა აუდიოში არტეფაქტები გამოიწვიოს</string>
   <string name="morphe_restore_old_speed_menu_title">დააბრუნეთ დაკვრის სიჩქარის ძველი მენიუ</string>
@@ -2364,6 +2431,7 @@ AVC (H.264)
   <string name="morphe_shorts_playback_speed_flyout_button_summary">ამატებს დაკვრის სიჩქარის პუნქტს Shorts-ების პლეერის მენიუში</string>
   <!-- video.voiceovertranslation.voiceOverTranslationPatch -->
   <string name="morphe_vot_screen_title">ხმოვანი თარგმანი</string>
+  <string name="morphe_vot_screen_ai_hint">გაადუბეთ უცხოური ვიდეოები თარგმნილი სუბტიტრების TTS-ის საშუალებით ხმოვრნით წარმოთქმით</string>
   <string name="morphe_vot_screen_summary">წაიკითხეთ ვიდეოს სუბტიტრები ხმამაღლა მოწყობილობის ტექსტის მეტყველების ფუნქციით, დაკვრასთან სინქრონულად</string>
   <string name="morphe_vot_caption_language_title">ენა</string>
   <string name="morphe_vot_cost_free">უფასო</string>
@@ -2446,6 +2514,75 @@ AVC (H.264)
   <string name="morphe_export_transcript_error">ტრანსკრიპტის შენახვა ვერ მოხერხდა</string>
   <string name="morphe_captions_about_community_ass_summary">ASS/SSA საზოგადოებო ტრეკები იყენებენ libass-ს ავტორისთვის განსაზღვრული სტილებისა და ანიმაციებისთვის. მათი განლაგება მიყვება სკრიპტს და არა ჩვეულ გარეგნულ კონტროლებს. დაკარგვულმა შრიფტებმა შესაძლოა შეცვალოს შედეგი. თუ ნატიური ბიბლიოთეკების ჩატვირთვა შეუძლებელია, მაგალითად, ზოგიერთ root ინსტალაციაზე, ეს ტრეკები სიაში არ ჩნდება.</string>
   <!-- misc.assistant.settingsAssistantPatch -->
+  <string name="morphe_settings_assistant_hint">მაგ. დამალეთ Shorts, გამოტოვეთ სპონსორირებული სეგმენტები, გათიშეთ ვიდეოების ავტომატური ჩართვა</string>
+  <string name="morphe_settings_assistant_offtopic_note">მე მხოლოდ YouTube აპლიკაციის მორგებისა და მოდიფიკაციის პარამეტრებს ვპოულობ. სცადეთ რამე, როგორიცაა \"დამალეთ Shorts\" ან \"გამოტოვეთ სპონსორირებული სეგმენტები\".</string>
   <string name="morphe_youtube_builtin_appearance_title">გარეგნობა</string>
+  <string name="morphe_youtube_builtin_appearance_path">პარამეტრები &gt; ზოგადი &gt; გარეგნული სახე</string>
+  <string name="morphe_youtube_builtin_appearance_does">ირჩევს ღია ან მუქ თემას, ან მიყვება თქვენი ტელეფონის პარამეტრებს.</string>
   <string name="morphe_youtube_builtin_playback_in_feeds_title">დაკვრა ფიდებში</string>
+  <string name="morphe_youtube_builtin_playback_in_feeds_path">პარამეტრები &gt; ზოგადი &gt; დაკვრა ფიდებში</string>
+  <string name="morphe_youtube_builtin_playback_in_feeds_does">საზღვრავს, ჩაირთვეს თუ არა ვიდეოები ფიდებში სქროლვისას.</string>
+  <string name="morphe_youtube_builtin_rotate_shorts_title">Shorts-ების როტაცია</string>
+  <string name="morphe_youtube_builtin_rotate_shorts_path">პარამეტრები &gt; ზოგადი &gt; Shorts-ების როტაცია</string>
+  <string name="morphe_youtube_builtin_rotate_shorts_does">აჩვენებს Shorts-ებს ჰორიზონტალურ რეჟიმში ტელეფონის მობრუნებისას.</string>
+  <string name="morphe_youtube_builtin_location_title">ლოკაცია</string>
+  <string name="morphe_youtube_builtin_location_path">პარამეტრები &gt; ზოგადი &gt; ლოკაცია</string>
+  <string name="morphe_youtube_builtin_location_does">ცვლის ქვეყანას, რომლისთვისაც YouTube აჩვენებს კონტენტს.</string>
+  <string name="morphe_youtube_builtin_restricted_mode_title">შეზღუდული რეჟიმი</string>
+  <string name="morphe_youtube_builtin_restricted_mode_path">პარამეტრები &gt; ზოგადი &gt; შეზღუდული რეჟიმი</string>
+  <string name="morphe_youtube_builtin_restricted_mode_does">მალავს პოტენციურად სრულასაკიანი ვიდეოებს ამ მოწყობილობაზე.</string>
+  <string name="morphe_youtube_builtin_stats_for_nerds_title">ჩართეთ სტატისტიკა „ნერდებისთვის“</string>
+  <string name="morphe_youtube_builtin_stats_for_nerds_path">პარამეტრები &gt; ზოგადი &gt; ჩართეთ სტატისტიკა პროფესიონალებისთვის</string>
+  <string name="morphe_youtube_builtin_stats_for_nerds_does">ამატებს ვიდეოს ტექნიკურ სტატისტიკას პლეერის მენიუში.</string>
+  <string name="morphe_youtube_builtin_autoplay_next_title">შემდეგი ვიდეოს ავტომატური ჩართვა</string>
+  <string name="morphe_youtube_builtin_autoplay_next_path">პარამეტრები &gt; მოს◄ალება &gt; შემდეგი ვიდეოს ავტომატური ჩართვა</string>
+  <string name="morphe_youtube_builtin_autoplay_next_does">აჩართავს რეკომენდირებულ ვიდეოს მიმდინარის დასრულების შემდეგ.</string>
+  <string name="morphe_youtube_builtin_double_tap_seek_title">ორმაგი დაჭერით გადახვევა</string>
+  <string name="morphe_youtube_builtin_double_tap_seek_path">პარამეტრები &gt; მოს◄ალება &gt; ორმაგი დაჭერით გადახვევა</string>
+  <string name="morphe_youtube_builtin_double_tap_seek_does">განსაზღვრავს, რამდენი წამით გადახტება ორმაგი დაჭერისას.</string>
+  <string name="morphe_youtube_builtin_zoom_to_fill_title">ეკრანის შესავსებად მასშტაბირება</string>
+  <string name="morphe_youtube_builtin_zoom_to_fill_path">პარამეტრები &gt; დაკვრა &gt; მასშტაბირება ეკრანის შესავსებად</string>
+  <string name="morphe_youtube_builtin_zoom_to_fill_does">სრულეკრანულ რეჟიმში ყოველთვის მასშტაბირებს ვიდეოებს ეკრანის შესავსებად.</string>
+  <string name="morphe_youtube_builtin_picture_in_picture_title">სურათში სურათი</string>
+  <string name="morphe_youtube_builtin_picture_in_picture_path">პარამეტრები &gt; დაკვრა &gt; სურათში სურათი</string>
+  <string name="morphe_youtube_builtin_picture_in_picture_does">აგრძელებს დაკვრას პატარა ფანჯარაში, როდესაც ტოვებთ აპლიკაციას.</string>
+  <string name="morphe_youtube_builtin_captions_title">სუბტიტრები</string>
+  <string name="morphe_youtube_builtin_captions_path">პარამეტრები &gt; სუბტიტრები</string>
+  <string name="morphe_youtube_builtin_captions_does">რთავს სუბტიტრებს და განსაზღვრავს მათ ზომასა და სტილს.</string>
+  <string name="morphe_youtube_builtin_data_saving_title">მონაცემების დაზოგვის რეჟიმი</string>
+  <string name="morphe_youtube_builtin_data_saving_path">პარამეტრები &gt; მონაცემების დაზოგვა &gt; მონაცემების დაზოგვის რეჟიმი</string>
+  <string name="morphe_youtube_builtin_data_saving_does">აკორექტირებს პარამეტრებს მობილური მონაცემების ნაკლები მოხმარებისთვის.</string>
+  <string name="morphe_youtube_builtin_video_quality_title">ვიდეოს ხარისხის პარამეტრები</string>
+  <string name="morphe_youtube_builtin_video_quality_path">პარამეტრები &gt; ვიდეოს ხარისხის პარამეტრები</string>
+  <string name="morphe_youtube_builtin_video_quality_does">ადგენს ვიდეოს ნაგულისხმევ ხარისხს მობილურ ქსელში და Wi-Fi-ზე.</string>
+  <string name="morphe_youtube_builtin_background_play_title">უკანა პლანზე დაკვრა</string>
+  <string name="morphe_youtube_builtin_background_play_path">პარამეტრები &gt; ფონი &amp; ჩამოტვირთვები &gt; ფონური დაკვრა</string>
+  <string name="morphe_youtube_builtin_background_play_does">აგრძელებს აუდიოს დაკვრას ეკრანის გამორთვას ან სხვა აპლიკაციებში ყოფნისას.</string>
+  <string name="morphe_youtube_builtin_download_quality_title">ჩამოტვირთვის ხარისხი</string>
+  <string name="morphe_youtube_builtin_download_quality_path">პარამეტრები &gt; ფონი &amp; ჩამოტვირთვები &gt; ჩამოტვირთვის ხარისხი</string>
+  <string name="morphe_youtube_builtin_download_quality_does">საზღვრავს ჩამოტვირთული ვიდეოების ხარისხს.</string>
+  <string name="morphe_youtube_builtin_download_wifi_title">ჩამოტვირთვა მხოლოდ Wi-Fi-ით</string>
+  <string name="morphe_youtube_builtin_download_wifi_path">პარამეტრები &gt; ფონი &amp; ჩამოტვირთვები &gt; ჩამოტვირთვა მხოლოდ Wi-Fi-ით</string>
+  <string name="morphe_youtube_builtin_download_wifi_does">ჩამოტვირთვას ახორციელებს მხოლოდ Wi-Fi-ით.</string>
+  <string name="morphe_youtube_builtin_app_language_title">აპლიკაციის ენა</string>
+  <string name="morphe_youtube_builtin_app_language_path">პარამეტრები &gt; ენები &gt; აპლიკაციის ენა</string>
+  <string name="morphe_youtube_builtin_app_language_does">საზღვრავს YouTube-ის მენიუების ენას.</string>
+  <string name="morphe_youtube_builtin_preferred_languages_title">სასურველი ენები</string>
+  <string name="morphe_youtube_builtin_preferred_languages_path">პარამეტრები &gt; ენები &gt; სასურველი ენები</string>
+  <string name="morphe_youtube_builtin_preferred_languages_does">ირჩევს ენებს, რომლებზეც გსურთ ვიდეოების ნახვა.</string>
+  <string name="morphe_youtube_builtin_bedtime_reminder_title">შემახსენეთ დაწოლის 시간이 მოვიდა</string>
+  <string name="morphe_youtube_builtin_bedtime_reminder_path">პარამეტრები &gt; დროის მართვა &gt; შემახსენეთ დაწოლის 시간이 მოვიდა</string>
+  <string name="morphe_youtube_builtin_bedtime_reminder_does">გახსენებთ, რომ დაწოლის დროს შეწყვიტოთ ყურება.</string>
+  <string name="morphe_youtube_builtin_break_reminder_title">შემმახსენოს შესვენების აღება</string>
+  <string name="morphe_youtube_builtin_break_reminder_path">პარამეტრები &gt; დროის მართვა &gt; შემმახსენოს შესვენების აღება</string>
+  <string name="morphe_youtube_builtin_break_reminder_does">გახსენებთ შესვენების აღების შესახებ განსაზღვრული დროის შემდეგ.</string>
+  <string name="morphe_youtube_builtin_notifications_title">შეტყობინებები</string>
+  <string name="morphe_youtube_builtin_notifications_path">პარამეტრები &gt; შეტყობინებები</string>
+  <string name="morphe_youtube_builtin_notifications_does">რჩევს, თუ რომელი შეტყობინებები გამოგიგზავნოთ YouTube-მა.</string>
+  <string name="morphe_youtube_builtin_watch_history_title">ნახვის ისტორია</string>
+  <string name="morphe_youtube_builtin_watch_history_path">პარამეტრები &gt; ისტორია &amp; კონფიდენციალურობა &gt; ნახვის ისტორიის შეჩერება / გასუფთავება</string>
+  <string name="morphe_youtube_builtin_watch_history_does">აშប់ებს ან სუფთავებს თქვენს ნახვის ისტორიას.</string>
+  <string name="morphe_youtube_builtin_search_history_title">ძებნის ისტორია</string>
+  <string name="morphe_youtube_builtin_search_history_path">პარამეტრები &gt; ისტორია &amp; კონფიდენციალურობა &gt; ძებნის ისტორიის შეჩერება / წაშლა</string>
+  <string name="morphe_youtube_builtin_search_history_does">აშប់ებს ან შლის თქვენს ძებნის ისტორიას.</string>
 </resources>

@@ -139,6 +139,7 @@ Second \"item\" text"</string>
   <string name="morphe_keep_feed_position_summary">پێگەی فیدەکە لە هەمان شوێن دەپارێزێت دوای داخستنی پۆستێک، وێنە یان ڤیدیۆ، لە جیاتی ئەوەی پۆستە کراوەکە بباتە سەرەوە</string>
   <!-- layout.flair.flairFiltersPatch -->
   <string name="morphe_flair_filters_title">فلتەرەکانی Flair</string>
+  <string name="morphe_flair_filters_ai_hint">بلۆککردن یان بێدەنگکردنی پۆستەکان بە تاگی بابەتێکی دیاریکراو لە ساب ڕێدیت</string>
   <string name="morphe_flair_filters_summary">پۆستەکانی فیدەکە بشارە 그것 کە Flair-ی کۆمەڵگەیەکیان هەبێت. گەڕانەکە جیاوازی پیتی گەورە و بچووک ناناسێت</string>
   <string name="morphe_flair_filters_hint">کۆمەڵگە::فلێر</string>
   <string name="morphe_flair_filters_empty">هیچ فلتەرێکی Flair نییە</string>
@@ -267,6 +268,7 @@ Second \"item\" text"</string>
   <string name="morphe_swipe_up_for_comments_summary">ڕاکێشانی بەرەو سەرەوە لە بینەری میدیا کۆمێنتەکان دەکاتەوە لە جیاتی پۆستی داهاتوو. بۆ پۆستی داهاتوو بەرەو لایەکان ڕابکێشە</string>
   <!-- layout.modern.disableModernHomePatch -->
   <string name="morphe_disable_modern_home_title">ناچالاککردنی ڕووکاری نوێی لاپەڕەی سەرەکی</string>
+  <string name="morphe_disable_modern_home_ai_hint">گەڕاندنەوەی شێوازی کلاسیکی فیدی سەرەکی بەبێ تاپەکانی \"بۆ تۆ\" و \"شوێنکەوتووان\"</string>
   <!-- layout.modern.hideHomeTabsPatch -->
   <string name="morphe_hide_following_tab_title">شاردنی табы Following</string>
   <string name="morphe_hide_following_tab_summary">شاردنی табы Following لە فیدى سەرەکی</string>
@@ -495,6 +497,7 @@ Second \"item\" text"</string>
   <string name="morphe_theme_accent_color_title">ڕەنگی جەختکراوەی تایبەت</string>
   <string name="morphe_theme_accent_color_summary">ڕەنگی لینکەکان، نیشانەکان، پرتەقاڵیی Upvote و دوگمە پڕکراوەکان</string>
   <string name="morphe_theme_dark_title">تێمای تاریک: پاشبنەمای سەرەکی</string>
+  <string name="morphe_theme_dark_ai_hint">گۆڕینی ڕەنگی لاپەڕەی شێوازی تاریک، لەوانە ڕەشی تەواوی AMOLED یان Catppuccin</string>
   <string name="morphe_theme_dark_summary">لە پشت فییدەکان، پۆستەکان و کۆمێنتەکان</string>
   <string name="morphe_theme_dark_color_title">پاشبنەمای تاریکی تایبەت</string>
   <string name="morphe_theme_dark_color_summary">ڕەنگی پاشبنەمای تێمای تاریک</string>
@@ -520,6 +523,7 @@ Second \"item\" text"</string>
   <string name="morphe_video_pip_summary_on">چۆڵکردنی ئەپەکە لە کاتی لێدانی ڤیدیۆی تەواوی شاشەدا، وای لێدەکات لە پەنجەرەیەکی بچووکدا بکرێتەوە</string>
   <string name="morphe_video_pip_summary_off">ڤیدیۆکانی تەواوی شاشە ڕادەوەستن کاتێک ئەپەکە جێدەهێڵیت</string>
   <string name="morphe_video_background_playback_title">لێدانی پشتەوە</string>
+  <string name="morphe_video_background_playback_ai_hint">بەردەوامبوونی دەنگی ڤیدیۆ کاتێک شاشەکە کوژاوەتەوە یان دوای گۆڕینی ئەپەکان</string>
   <string name="morphe_video_background_playback_summary_on">کاتێک هیچ پەنجەرەیەکی بچووک ناکرێتەوە، ڤیدیۆیەکی تەواوی شاشە کە لێدەدرێت دەنگەکەی دەمێنێتەوە دوای ئەوەی ئەپەکە جێدەهێڵیت. لە ڕێگەی ئاگادارکردنەوەوە ڕایوەستێنە</string>
   <string name="morphe_video_background_playback_summary_off">ڤیدیۆکانی تەواوی شاشە دەوەستن کاتێک ئەپەکە جێدەهێڵیت</string>
   <string name="morphe_video_pip_skip_nsfw_title">پەڕاندنی ڤیدیۆکانی NSFW</string>
@@ -662,5 +666,77 @@ Second \"item\" text"</string>
   <!-- Shared Reddit strings -->
   <string name="morphe_filters_saved">فیدەکە نوێ بکەرەوە بۆ جێبەجێکردنی گۆڕانکارییەکان</string>
   <!-- misc.assistant.settingsAssistantPatch -->
+  <string name="morphe_settings_assistant_hint">بۆ نموونە: شریتی خوارەوە بکە بە شەفاف، ڕاگرتنی لێدانی خۆکارى ڤیدیۆکان</string>
+  <string name="morphe_settings_assistant_offtopic_note">تەنها ڕێکخستنەکان دەدۆزمەوە بۆ مۆدکردن و گۆڕینی ئەپی %1$s. تاقیکردنەوەی شتێکی وەک \"شاردنەوەی پۆستە ریکلامییەکان\" یان \"شریتەکە بکە بە شەفاف\".</string>
+  <string name="morphe_navigation_bar_tabs_ai_hint">ئەدیتەرێک دەکاتەوە: دوگمەکان ڕابکێشە بۆ گۆڕینی ڕیزبەندی، کلیک لەسەر لابدان بکە بۆ شاردنی یەکێکیان، Add بەکاربهێنە بۆ گەڕاندنەوەی گەڕان، چات، دروستکردن یان Inbox، یان کورتکراوەی کۆمینێتییەکی زیاد بکە. دوای پاشکەوتکردن ڕێدیت دووبارە پێدەست پێ بکەوە.</string>
+  <string name="morphe_finer_text_size_ai_hint">سلایدەری قەبارەی دەقی ڕێدیت دەکاتەوە بە هەنگاوی وردتر لە ٨٥٪ بۆ ٢٠٠٪.</string>
+  <string name="morphe_reddit_builtin_dark_mode_title">مۆدی تاریک</string>
+  <string name="morphe_reddit_builtin_dark_mode_path">ڕێکخستنەکان &gt; مۆدی تاریک &gt; مۆدی تاریک</string>
+  <string name="morphe_reddit_builtin_dark_mode_does">ڕێدیت لە نێوان ڕووناک و تاریک دەگۆڕێت.</string>
+  <string name="morphe_reddit_builtin_auto_dark_mode_title">مۆدی تاریکی ئۆتۆماتیکی</string>
+  <string name="morphe_reddit_builtin_auto_dark_mode_path">ڕێکخستنەکان &gt; مۆدی تاریک &gt; مۆدی تاریکی ئۆتۆماتیکی</string>
+  <string name="morphe_reddit_builtin_auto_dark_mode_does">پەیڕەوی مۆدی تاریکی تەلەفۆنەکەت دەکات یان لە کاتی خۆرهەڵات و خۆرئاوادا دەگۆڕێت.</string>
+  <string name="morphe_reddit_builtin_themes_title">تێمای ڕووناک و تێمای تاریک</string>
+  <string name="morphe_reddit_builtin_themes_path">ڕێکخستنەکان &gt; شێوەزی تاریک &gt; تێمای ڕوون / تێمای تاریک</string>
+  <string name="morphe_reddit_builtin_themes_does">تێمای ڕەنگی ڕێدیت هەڵدەبژێرێت، وەک شەو یان نیوەشەو (AMOLED).</string>
+  <string name="morphe_reddit_builtin_default_view_title">دیمەنی پێشنیارکراو</string>
+  <string name="morphe_reddit_builtin_default_view_path">ڕێکخستنەکان &gt; بژاردەکانی دیمەن &gt; دیمەنی پێشنیارکراو</string>
+  <string name="morphe_reddit_builtin_default_view_does">فیدەکان وەک کارتی گەورە یان ڕیزبەندی کورت پیشان دەدات.</string>
+  <string name="morphe_reddit_builtin_thumbnails_title">وێنەی پێشوەختە</string>
+  <string name="morphe_reddit_builtin_thumbnails_path">ڕێکخستنەکان &gt; بژاردەکانی دیمەن &gt; وێنەی پێشوەختە</string>
+  <string name="morphe_reddit_builtin_thumbnails_does">بۆ وێنەی پێشوەختەی پۆستەکان، هەمیشە پیشانی دەدات، هەرگیز پیشانی نادات یان گوێڕایەتی کۆمۆنێتییەکە دەگرێت.</string>
+  <string name="morphe_reddit_builtin_show_mature_title">پیشاندانی ناوەڕۆکی پێگەیشتوو</string>
+  <string name="morphe_reddit_builtin_show_mature_path">ڕێکخستنەکان &gt; بژاردەکانی بینین &gt; پیشاندانی ناوەڕۆکی پێگەیشتوو</string>
+  <string name="morphe_reddit_builtin_show_mature_does">پۆستە پێگەیشتووەکان (NSFW) پیشان دەدات یان دەشاردووەتەوە. پێویستە پشتڕاست بکەیتەوە کە تەمەنت لە ١٨ ساڵ زیاترە.</string>
+  <string name="morphe_reddit_builtin_blur_mature_title">لێڵکردنی میدیای پێگەیشتوو</string>
+  <string name="morphe_reddit_builtin_blur_mature_path">ڕێکخستنەکان &gt; بژاردەکانی بینین &gt; لێڵکردنی میدیای پێگەیشتوو تاوەکو کلیکی لێدەکەیت بۆ بینین</string>
+  <string name="morphe_reddit_builtin_blur_mature_does">وێنە و ڤیدیۆ پێگەیشتووەکان لێڵ دەکات تاوەکو کلیکیان لێدەکەیت.</string>
+  <string name="morphe_reddit_builtin_low_data_title">مۆدی داتای کەم</string>
+  <string name="morphe_reddit_builtin_low_data_path">ڕێکخستنەکان &gt; بەکارهێنانی داتا &gt; مۆدی داتای کەم</string>
+  <string name="morphe_reddit_builtin_low_data_does">داتای کەمتر بەکاردێنێت بۆ ڤیدیۆ، وێنە و ئەنیمەیشنەکان.</string>
+  <string name="morphe_reddit_builtin_text_size_title">قەبارەی دەقەکە زیاد بکە</string>
+  <string name="morphe_reddit_builtin_text_size_path">ڕێکخستنەکان &gt; دەستگەیشتن &gt; قەبارەی دەقەکە زیاد بکە</string>
+  <string name="morphe_reddit_builtin_text_size_does">دەقەکانی ڕێدیت گەورەتر یان بچووکتر دەکات.</string>
+  <string name="morphe_reddit_builtin_autoplay_videos_title">لەکۆڵاگیانی ڤیدیۆییەکان بە شێوەی خۆکار</string>
+  <string name="morphe_reddit_builtin_autoplay_videos_path">ڕێکخستنەکان &gt; دەستگەیشتن &gt; میدیا و ئەنیمەیشنەکان &gt; لەکۆڵاگیانی ڤیدیۆییەکان بە شێوەی خۆکار</string>
+  <string name="morphe_reddit_builtin_autoplay_videos_does">ڤیدیۆکان بە شێوەی خۆکار لێدەدات، هەمیشە، تەنها لەسەر Wi-Fi یان هەرگیز.</string>
+  <string name="morphe_reddit_builtin_autoplay_gifs_title">وێنەی ئەنیمەیشنی بە شێوەی خۆکار</string>
+  <string name="morphe_reddit_builtin_autoplay_gifs_path">ڕێکخستنەکان &gt; دەستگەیشتن &gt; میدیا و ئەنیمەیشنەکان &gt; وێنەی ئەنیمەیشنی بە شێوەی خۆکار</string>
+  <string name="morphe_reddit_builtin_autoplay_gifs_does">GIF-ـەکان بە شێوەی ئۆتۆماتیک لێدەدات.</string>
+  <string name="morphe_reddit_builtin_reduce_motion_title">کەمکردنەوەی جوڵە</string>
+  <string name="morphe_reddit_builtin_reduce_motion_path">ڕێکخستنەکان &gt; دەستڕێسا &gt; میدیا و ئەنیمەیشنەکان &gt; کەمکردنەوەی جوڵە</string>
+  <string name="morphe_reddit_builtin_reduce_motion_does">ئەنیمەیشن و گواستنەوەی شاشە نەپێویستەکان لادەبات.</string>
+  <string name="morphe_reddit_builtin_language_title">زمان و وەرگێڕانەکان</string>
+  <string name="morphe_reddit_builtin_language_path">ڕێکخستنەکان &gt; ڕێکخستنەکانی زمان &gt; زمان و وەرگێڕانەکان</string>
+  <string name="morphe_reddit_builtin_language_does">زمانی ئەپەکە، ئەو زمانانەی دەیانخوێنیتەوە و وەرگێڕانەکان دیاری دەکات.</string>
+  <string name="morphe_reddit_builtin_open_links_title">کردنەوەی لینکەکان</string>
+  <string name="morphe_reddit_builtin_open_links_path">ڕێکخستنەکان &gt; پێشکەوتوو &gt; کردنەوەی لینکەکان</string>
+  <string name="morphe_reddit_builtin_open_links_does">لینکەکانی وێب لە ناو ڕێدیت یان لە وێبگەڕی بنەڕەتیتدا دەکاتەوە.</string>
+  <string name="morphe_reddit_builtin_comment_sort_title">ڕیزبەندی بنەڕەتی کۆمێنتەکان</string>
+  <string name="morphe_reddit_builtin_comment_sort_path">ڕێکخستنەکان &gt; پێشکەوتوو &gt; ڕیزبەندی بنەڕەتی کۆمێنتەکان</string>
+  <string name="morphe_reddit_builtin_comment_sort_does">کۆمێنتەکان بە شێوەی بنەڕەتی بەپێی باشترین، سەرەتا، نوێترین، کۆنترین و زیاتر ڕیز دەکات.</string>
+  <string name="morphe_reddit_builtin_comment_jump_title">دوگمەی بازدان بۆ کۆمێنت</string>
+  <string name="morphe_reddit_builtin_comment_jump_path">ڕێکخستنەکان &gt; پێشکەوتوو &gt; دوگمەی بازدان بۆ کۆمێنت</string>
+  <string name="morphe_reddit_builtin_comment_jump_does">ئەو دوگمەیە نیشان دەدات کە باز دەدات بۆ کۆمێنتی ئاستی یەکی داهاتوو.</string>
+  <string name="morphe_reddit_builtin_keyword_highlights_title">دیارکردنی وشە سەرەکییەکانی کۆمێنت</string>
+  <string name="morphe_reddit_builtin_keyword_highlights_path">ڕێکخستنەکان &gt; پێشکەوتوو &gt; دیارکردنی وشە سەرەکییەکانی کۆمێنت</string>
+  <string name="morphe_reddit_builtin_keyword_highlights_does">وشە سەرەکییەکان لە کۆمێنتەکاندا دیار دەکات کە دەتوانیت کلیکیان لێ بکەیت بۆ گەڕان.</string>
+  <string name="morphe_reddit_builtin_image_attribution_title">ناساندنی وێنەی پاشەکەوتکراو</string>
+  <string name="morphe_reddit_builtin_image_attribution_path">ڕێکخستنەکان &gt; پێشکەوتوو &gt; ناساندنی وێنەی پاشەکەوتکراو</string>
+  <string name="morphe_reddit_builtin_image_attribution_does">ناساندنی Reddit زیاد دەکات بۆ ئەو وێنانەی کە پاشەکەوتی دەکەیت یان بڵاوی دەکەیتەوە.</string>
   <string name="morphe_reddit_builtin_notifications_title">ئاگادارکردنەوەکان</string>
+  <string name="morphe_reddit_builtin_notifications_path">ڕێکخستنەکان &gt; ڕێکخستنەکانی ئەکاونت &gt; بەڕێوەبردنی ئاگادارکردنەوەکان</string>
+  <string name="morphe_reddit_builtin_notifications_does">دیاری دەکات کام نامە و چالاکییەکان ئاگادارکردنەوەی push یان inboxت بۆ بنێرن.</string>
+  <string name="morphe_reddit_builtin_chat_permissions_title">ڕێگەپێدانەکانی چات</string>
+  <string name="morphe_reddit_builtin_chat_permissions_path">ڕێکخستنەکان &gt; ڕێکخستنەکانی هەژمار &gt; ڕێگەپێدانەکانی چات</string>
+  <string name="morphe_reddit_builtin_chat_permissions_does">کۆنترۆڵ دەکات کێ دەتوانێت چات و داواکاری چاتت بۆ بنێرێت.</string>
+  <string name="morphe_reddit_builtin_muted_communities_title">کۆمەڵگەکانی بێدەنگکراو</string>
+  <string name="morphe_reddit_builtin_muted_communities_path">ڕێکخستنەکان &gt; ڕێکخستنەکانی هەژمار &gt; بەڕێوەبردنی کۆمەڵگەکانی بێدەنگکراو</string>
+  <string name="morphe_reddit_builtin_muted_communities_does">لیستێکی کۆمەڵگەکانی بێدەنگکراوت نیشان دەدات بۆ ئەوەی لە فیدەکانیتدا نەمێنن.</string>
+  <string name="morphe_reddit_builtin_blocked_accounts_title">هەژمارە بلۆککراوەکان</string>
+  <string name="morphe_reddit_builtin_blocked_accounts_path">ڕێکخستنەکان &gt; ڕێکخستنەکانی ئەکاونت &gt; بەڕێوەبردنی ئەکاونتە بلۆککراوەکان</string>
+  <string name="morphe_reddit_builtin_blocked_accounts_does">لیستی ئەکاونتە بلۆککراوەکانت نیشان دەدات و دەتوانیت بلۆکەکەی لادەیت.</string>
+  <string name="morphe_reddit_builtin_account_title">ڕێکخستنەکانی ئەکاونت</string>
+  <string name="morphe_reddit_builtin_account_path">ڕێکخستنەکان &gt; ڕێکخستنەکانی ئەکاونت</string>
+  <string name="morphe_reddit_builtin_account_does">ئیمەیڵ، وشەی نهێنی، ئەکاونتە بەستراوەکان و شوێن.</string>
 </resources>

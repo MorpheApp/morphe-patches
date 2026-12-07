@@ -20,6 +20,7 @@ Second \"item\" text"</string>
 
 -->
 <resources>
+  <string name="morphe_sb_enabled_ai_hint">ஸ்பான்சர்கள், அறிமுகங்கள், முடிவுரைகள் மற்றும் பிற பகுதிகளைத் தானாகவே தவிர்க்கவும்</string>
   <string name="morphe_sb_chapters_title">SponsorBlock அத்தியாயங்களைக் காட்டு</string>
   <string name="morphe_sb_chapters_entry_1">ஒருபோதும் இல்லை</string>
   <string name="morphe_sb_chapters_entry_2">அசல் அத்தியாயங்களை முன்னுரிமைப்படுத்து</string>
@@ -36,6 +37,7 @@ Second \"item\" text"</string>
   <!-- Notification (toast) shown if network connection times out. Translations of this should not be longer than the original English text, otherwise the text can be clipped and not entirely shown. -->
   <string name="morphe_sb_sponsorblock_connection_failure_status">SponsorBlock தற்காலிகமாக கிடைக்கவில்லை (நிலை %s)</string>
   <string name="morphe_sb_vote_failed_unknown_error">பகுதிக்கு வாக்களிக்க முடியவில்லை (நிலை: %1$s %2$s)</string>
+  <string name="morphe_sb_vote_title">பகுதிகள் குறித்து வாக்களிக்கவும்</string>
   <!-- A segment start and end time, such as "02:10 to 03:40". -->
   <!-- %s is the upvotes minus the downvotes of a segment, and can be negative. -->
   <string name="morphe_sb_vote_segment_votes">வாக்குகள் %s</string>

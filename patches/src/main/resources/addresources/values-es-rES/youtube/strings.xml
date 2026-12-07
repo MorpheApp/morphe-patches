@@ -258,6 +258,21 @@ Carpeta de exportación: %s"</string>
   <string name="morphe_mark_as_watched_flyout_action">Marcar como visto</string>
   <string name="morphe_mark_as_watched_done">Marcado como visto</string>
   <string name="morphe_mark_as_watched_failed">No se pudo marcar como visto</string>
+  <!-- interaction.videobookmarks.videoBookmarksPatch -->
+  <string name="morphe_video_bookmarks_button_title">Mostrar botón Marcador</string>
+  <string name="morphe_video_bookmarks_button_summary">Toca para marcar el momento actual del vídeo; mantén pulsado para mostrar los marcadores del vídeo</string>
+  <string name="morphe_video_bookmarks_library_button_title">Mostrar botón Todos los marcadores</string>
+  <string name="morphe_video_bookmarks_library_button_summary">Toca para mostrar los marcadores de todos los vídeos</string>
+  <string name="morphe_video_bookmarks_library_title">Todos los marcadores</string>
+  <string name="morphe_video_bookmarks_library_summary">Muestra, cambia el nombre y elimina los marcadores de todos los vídeos</string>
+  <string name="morphe_video_bookmarks_title">Marcadores</string>
+  <string name="morphe_video_bookmarks_search_hint">Buscar vídeos y marcadores</string>
+  <string name="morphe_video_bookmarks_empty">Aún no hay marcadores. Toca el botón Marcador del reproductor de vídeo para marcar el momento actual</string>
+  <string name="morphe_video_bookmarks_no_results">No se encontraron marcadores</string>
+  <string name="morphe_video_bookmarks_added">Marcador añadido en %s</string>
+  <string name="morphe_video_bookmarks_already_added">Ya hay un marcador en %s</string>
+  <string name="morphe_video_bookmarks_label_hint">Nombre del marcador</string>
+  <string name="morphe_video_bookmarks_delete">Eliminar</string>
   <!-- interaction.nativeplaylistqueue.nativePlaylistQueuePatch -->
   <string name="morphe_native_playlist_queue_clear">Vaciar la cola</string>
   <string name="morphe_native_playlist_queue_cleared">Cola vaciada</string>
@@ -852,6 +867,7 @@ Debe haber una transcripción disponible. SRT y WebVTT utilizan sus marcas de ti
   <string name="morphe_copy_transcript_timestamps_summary">Cada línea de una transcripción copiada comienza con su marca de tiempo</string>
   <string name="morphe_copy_transcript_chapters_title">Incluir capítulos</string>
   <string name="morphe_copy_transcript_chapters_summary">Una transcripción copiada tiene el título de cada capítulo antes de sus líneas</string>
+  <string name="morphe_copy_transcript_chapter_number">Capítulo %1$d</string>
   <string name="morphe_copy_transcript_language_title">Idioma</string>
   <string name="morphe_copy_transcript_auto_generated">%s (generado automáticamente)</string>
   <!-- layout.captions.preferredCaptionLanguagePatch -->
@@ -1099,6 +1115,8 @@ Diseño para automóviles
   <string name="morphe_enhanced_ambient_mode_smoothing_summary">Cuánto tarda la luz en seguir el video. Con 0, sigue el video estrechamente</string>
   <string name="morphe_enhanced_ambient_mode_strength_title">Intensidad de la luz</string>
   <string name="morphe_enhanced_ambient_mode_strength_summary">Qué tan intensa es la luz en la página del reloj y en las barras negras</string>
+  <string name="morphe_interface_ambient_colors_title">Colores ambientales de la interfaz</string>
+  <string name="morphe_interface_ambient_colors_summary">Colorea la parte superior de las páginas de inicio y de los canales con un resplandor suave proveniente de sus miniaturas, banners o avatares</string>
   <string name="morphe_shorts_ambient_mode_title">Modo ambiente de Shorts</string>
   <string name="morphe_shorts_ambient_mode_summary">Rellena las zonas oscuras alrededor de Shorts con un resplandor suave en los colores del vídeo</string>
   <!-- layout.hide.autoplaypreview.hideAutoplayPreviewPatch -->
@@ -1964,6 +1982,9 @@ La lista se descarga de GitHub y los vídeos se filtran en tu dispositivo"</stri
   <!-- misc.playercontrols.legacyPlayerControlsPatch -->
   <string name="morphe_restore_old_player_buttons_title">Restaurar estilo antiguo de los botones del reproductor</string>
   <string name="morphe_restore_old_player_buttons_summary">Restaura los controles de reproductor en negrita al estilo visual anterior y más delgado</string>
+  <!-- misc.privacy.disablePostHistoryPatch -->
+  <string name="morphe_disable_post_history_title">Desactivar historial de publicaciones</string>
+  <string name="morphe_disable_post_history_summary">Las publicaciones de la comunidad que abras o pases al desplazarte no se añadirán a tu historial de YouTube</string>
   <!-- misc.privacy.ghostplay.ghostPlayPatch -->
   <string name="morphe_ghost_play_screen_title">Modo fantasma</string>
   <string name="morphe_ghost_play_screen_ai_hint">Reproducción privada e incógnita que mantiene lo que ves fuera del historial y de las sugerencias del feed</string>

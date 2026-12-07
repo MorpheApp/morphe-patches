@@ -139,6 +139,7 @@ Second \"item\" text"</string>
   <string name="morphe_keep_feed_position_summary">คงฟีดไว้ที่ตำแหน่งเดิมหลังจากปิดโพสต์ รูปภาพ หรือวิดีโอ แทนที่จะเลื่อนโพสต์ที่เปิดไปไว้ด้านบน</string>
   <!-- layout.flair.flairFiltersPatch -->
   <string name="morphe_flair_filters_title">ตัวกรองแฟลร์</string>
+  <string name="morphe_flair_filters_ai_hint">บล็อกหรือปิดการแจ้งเตือนโพสต์ที่มีแท็กหัวข้อเฉพาะใน subreddit</string>
   <string name="morphe_flair_filters_summary">ซ่อนโพสต์ในฟีดที่มีแฟลร์ของชุมชน การจับคู่จะไม่คำนึงถึงตัวพิมพ์เล็กหรือตัวพิมพ์ใหญ่</string>
   <string name="morphe_flair_filters_hint">ชุมชน::แฟลร์</string>
   <string name="morphe_flair_filters_empty">ไม่มีตัวกรองแฟลร์</string>
@@ -267,6 +268,7 @@ Second \"item\" text"</string>
   <string name="morphe_swipe_up_for_comments_summary">การปัดขึ้นในโปรแกรมดูสื่อจะเปิดความคิดเห็นแทนที่จะเป็นโพสต์ถัดไป ปัดไปด้านข้างสำหรับโพสต์ถัดไป</string>
   <!-- layout.modern.disableModernHomePatch -->
   <string name="morphe_disable_modern_home_title">ปิด UI หน้าแรกแบบใหม่</string>
+  <string name="morphe_disable_modern_home_ai_hint">คืนค่าเลย์เอาต์ฟีดหน้าแรกแบบคลาสสิกโดยไม่มีแท็บ For You และ Following</string>
   <!-- layout.modern.hideHomeTabsPatch -->
   <string name="morphe_hide_following_tab_title">ซ่อนแท็บ \'กำลังติดตาม\'</string>
   <string name="morphe_hide_following_tab_summary">ซ่อนแท็บ \'กำลังติดตาม\' ของฟีดหน้าหลัก</string>
@@ -495,6 +497,7 @@ Second \"item\" text"</string>
   <string name="morphe_theme_accent_color_title">สีเน้นแบบกำหนดเอง</string>
   <string name="morphe_theme_accent_color_summary">สีของลิงก์ จุดไฮไลต์ สีส้มของการโหวตขึ้น และปุ่มแบบเติมสี</string>
   <string name="morphe_theme_dark_title">ธีมมืด: พื้นหลังหลัก</string>
+  <string name="morphe_theme_dark_ai_hint">เปลี่ยนสีหน้าโหมดมืด รวมถึง AMOLED สีดำสนิท หรือ Catppuccin</string>
   <string name="morphe_theme_dark_summary">ด้านหลังฟีด โพสต์ และความคิดเห็น</string>
   <string name="morphe_theme_dark_color_title">พื้นหลังสีมืดแบบกำหนดเอง</string>
   <string name="morphe_theme_dark_color_summary">สีพื้นหลังของธีมมืด</string>
@@ -520,6 +523,7 @@ Second \"item\" text"</string>
   <string name="morphe_video_pip_summary_on">เมื่อออกจากแอปในขณะที่วิดีโอแบบเต็มหน้าจอกำลังเล่นอยู่ วิดีโอจะเปิดในหน้าต่างขนาดเล็ก</string>
   <string name="morphe_video_pip_summary_off">วิดีโอแบบเต็มหน้าจอจะหยุดชั่วคราวเมื่อคุณออกจากแอป</string>
   <string name="morphe_video_background_playback_title">การเล่นในเบื้องหลัง</string>
+  <string name="morphe_video_background_playback_ai_hint">ให้เสียงวิดีโอดังต่อไปแม้จะปิดหน้าจอหรือหลังจากสลับแอป</string>
   <string name="morphe_video_background_playback_summary_on">เมื่อไม่มีหน้าต่างขนาดเล็กเปิดขึ้น วิดีโอแบบเต็มหน้าจอที่กำลังเล่นอยู่จะยังคงมีเสียงหลังจากที่คุณออกจากแอป คุณสามารถหยุดชั่วคราวได้จากการแจ้งเตือน</string>
   <string name="morphe_video_background_playback_summary_off">วิดีโอแบบเต็มหน้าจอจะหยุดทำงานเมื่อคุณออกจากแอป</string>
   <string name="morphe_video_pip_skip_nsfw_title">ข้ามวิดีโอ NSFW</string>
@@ -662,5 +666,77 @@ Second \"item\" text"</string>
   <!-- Shared Reddit strings -->
   <string name="morphe_filters_saved">รีเฟรชฟีดเพื่อใช้การเปลี่ยนแปลง</string>
   <!-- misc.assistant.settingsAssistantPatch -->
+  <string name="morphe_settings_assistant_hint">เช่น ทำให้แถบด้านล่างโปร่งใส, หยุดการเล่นวิดีโออัตโนมัติ</string>
+  <string name="morphe_settings_assistant_offtopic_note">ฉันพบเพียงการตั้งค่าสำหรับปรับแต่งและม็อดแอป %1$s ลองใช้คำอย่าง \"ซ่อนโพสต์ที่ได้รับการโปรโมต\" หรือ \"ทำให้แถบโปร่งใส\"</string>
+  <string name="morphe_navigation_bar_tabs_ai_hint">เปิดตัวแก้ไข: ลากปุ่มเพื่อจัดลำดับใหม่, แตะ Remove เพื่อซ่อน, ใช้ Add เพื่อนำ Search, Chat, Create หรือ Inbox กลับมา หรือเพิ่มทางลัดชุมชน ให้รีสตาร์ท Reddit หลังจากบันทึก</string>
+  <string name="morphe_finer_text_size_ai_hint">เปิดแถบเลื่อนขนาดข้อความของ Reddit ด้วยขั้นตอนที่ละเอียดขึ้นตั้งแต่ 85% ถึง 200%</string>
+  <string name="morphe_reddit_builtin_dark_mode_title">โหมดมืด</string>
+  <string name="morphe_reddit_builtin_dark_mode_path">การตั้งค่า &gt; โหมดมืด &gt; โหมดมืด</string>
+  <string name="morphe_reddit_builtin_dark_mode_does">สลับ Reddit ระหว่างโหมดสว่างและโหมดมืด</string>
+  <string name="morphe_reddit_builtin_auto_dark_mode_title">โหมดมืดอัตโนมัติ</string>
+  <string name="morphe_reddit_builtin_auto_dark_mode_path">การตั้งค่า &gt; โหมดมืด &gt; โหมดมืดอัตโนมัติ</string>
+  <string name="morphe_reddit_builtin_auto_dark_mode_does">ทำตามโหมดมืดของโทรศัพท์หรือสลับตามเวลาพระอาทิตย์ขึ้นและพระอาทิตย์ตก</string>
+  <string name="morphe_reddit_builtin_themes_title">ธีมสว่างและธีมมืด</string>
+  <string name="morphe_reddit_builtin_themes_path">การตั้งค่า &gt; โหมดมืด &gt; ธีมสว่าง / ธีมมืด</string>
+  <string name="morphe_reddit_builtin_themes_does">เลือกธีมสีของ Reddit เช่น Night หรือ Midnight (AMOLED)</string>
+  <string name="morphe_reddit_builtin_default_view_title">มุมมองเริ่มต้น</string>
+  <string name="morphe_reddit_builtin_default_view_path">การตั้งค่า &gt; ตัวเลือกมุมมอง &gt; มุมมองเริ่มต้น</string>
+  <string name="morphe_reddit_builtin_default_view_does">แสดงฟีดเป็นแบบการ์ดขนาดใหญ่หรือแถวแบบกะทัดรัด</string>
+  <string name="morphe_reddit_builtin_thumbnails_title">รูปภาพย่อ</string>
+  <string name="morphe_reddit_builtin_thumbnails_path">การตั้งค่า &gt; ตัวเลือกมุมมอง &gt; รูปภาพย่อ</string>
+  <string name="morphe_reddit_builtin_thumbnails_does">แสดงเสมอ ไม่แสดงเลย หรือทำตามการตั้งค่าของคอมมูนิตี้สำหรับรูปภาพตัวอย่างของโพสต์</string>
+  <string name="morphe_reddit_builtin_show_mature_title">แสดงเนื้อหาสำหรับผู้ใหญ่</string>
+  <string name="morphe_reddit_builtin_show_mature_path">การตั้งค่า &gt; ตัวเลือกการมุมมอง &gt; แสดงเนื้อหาสำหรับผู้ใหญ่</string>
+  <string name="morphe_reddit_builtin_show_mature_does">แสดงหรือซ่อนโพสต์สำหรับผู้ใหญ่ (NSFW) คุณต้องยืนยันว่าคุณมีอายุเกิน 18 ปี</string>
+  <string name="morphe_reddit_builtin_blur_mature_title">เบลอสื่อสำหรับผู้ใหญ่</string>
+  <string name="morphe_reddit_builtin_blur_mature_path">การตั้งค่า &gt; ตัวเลือกการดู &gt; เบลอสื่อสำหรับผู้ใหญ่จนกว่าคุณจะแตะเพื่อดู</string>
+  <string name="morphe_reddit_builtin_blur_mature_does">เบลอรูปภาพและวิดีโอสำหรับผู้ใหญ่จนกว่าคุณจะแตะ</string>
+  <string name="morphe_reddit_builtin_low_data_title">โหมดใช้ข้อมูลต่ำ</string>
+  <string name="morphe_reddit_builtin_low_data_path">การตั้งค่า &gt; การใช้ข้อมูล &gt; โหมดใช้ข้อมูลต่ำ</string>
+  <string name="morphe_reddit_builtin_low_data_does">ใช้ข้อมูลน้อยลงสำหรับวิดีโอ รูปภาพ และแอนิเมชัน</string>
+  <string name="morphe_reddit_builtin_text_size_title">เพิ่มขนาดข้อความ</string>
+  <string name="morphe_reddit_builtin_text_size_path">การตั้งค่า &gt; การช่วยการเข้าถึง &gt; เพิ่มขนาดข้อความ</string>
+  <string name="morphe_reddit_builtin_text_size_does">ปรับขนาดข้อความของ Reddit ให้ใหญ่ขึ้นหรือเล็กลง</string>
+  <string name="morphe_reddit_builtin_autoplay_videos_title">เล่นตัวอย่างวิดีโออัตโนมัติ</string>
+  <string name="morphe_reddit_builtin_autoplay_videos_path">การตั้งค่า &gt; การช่วยการเข้าถึง &gt; สื่อและแอนิเมชัน &gt; เล่นตัวอย่างวิดีโออัตโนมัติ</string>
+  <string name="morphe_reddit_builtin_autoplay_videos_does">เล่นวิดีโอโดยอัตโนมัติเสมอ เฉพาะบน Wi-Fi หรือไม่เล่นเลย</string>
+  <string name="morphe_reddit_builtin_autoplay_gifs_title">เล่นภาพเคลื่อนไหวอัตโนมัติ</string>
+  <string name="morphe_reddit_builtin_autoplay_gifs_path">การตั้งค่า &gt; การช่วยการเข้าถึง &gt; สื่อและแอนิเมชัน &gt; เล่นภาพเคลื่อนไหวอัตโนมัติ</string>
+  <string name="morphe_reddit_builtin_autoplay_gifs_does">เล่น GIF โดยอัตโนมัติ</string>
+  <string name="morphe_reddit_builtin_reduce_motion_title">ลดการเคลื่อนไหว</string>
+  <string name="morphe_reddit_builtin_reduce_motion_path">การตั้งค่า &gt; การช่วยการเข้าถึง &gt; สื่อและแอนิเมชัน &gt; ลดการเคลื่อนไหว</string>
+  <string name="morphe_reddit_builtin_reduce_motion_does">ตัดแอนิเมชันและการเปลี่ยนหน้าจอที่ไม่จำเป็นออก</string>
+  <string name="morphe_reddit_builtin_language_title">ภาษาและการแปล</string>
+  <string name="morphe_reddit_builtin_language_path">การตั้งค่า &gt; การตั้งค่าภาษา &gt; ภาษาและการแปล</string>
+  <string name="morphe_reddit_builtin_language_does">ตั้งค่าภาษาของแอป ภาษาที่คุณอ่าน และการแปล</string>
+  <string name="morphe_reddit_builtin_open_links_title">เปิดลิงก์</string>
+  <string name="morphe_reddit_builtin_open_links_path">การตั้งค่า &gt; ขั้นสูง &gt; เปิดลิงก์</string>
+  <string name="morphe_reddit_builtin_open_links_does">เปิดลิงก์เว็บภายใน Reddit หรือในเบราว์เซอร์เริ่มต้นของคุณ</string>
+  <string name="morphe_reddit_builtin_comment_sort_title">การเรียงลำดับความคิดเห็นเริ่มต้น</string>
+  <string name="morphe_reddit_builtin_comment_sort_path">การตั้งค่า &gt; ขั้นสูง &gt; การเรียงลำดับความคิดเห็นเริ่มต้น</string>
+  <string name="morphe_reddit_builtin_comment_sort_does">จัดเรียงความคิดเห็นตาม ดีที่สุด, สูงสุด, ใหม่, เก่า และอื่นๆ เป็นค่าเริ่มต้น</string>
+  <string name="morphe_reddit_builtin_comment_jump_title">ปุ่มกระโดดข้ามความคิดเห็น</string>
+  <string name="morphe_reddit_builtin_comment_jump_path">การตั้งค่า &gt; ขั้นสูง &gt; ปุ่มกระโดดข้ามความคิดเห็น</string>
+  <string name="morphe_reddit_builtin_comment_jump_does">แสดงปุ่มที่ใช้กระโดดไปยังความคิดเห็นระดับบนสุดถัดไป</string>
+  <string name="morphe_reddit_builtin_keyword_highlights_title">ไฮไลต์คำสำคัญในความคิดเห็น</string>
+  <string name="morphe_reddit_builtin_keyword_highlights_path">การตั้งค่า &gt; ขั้นสูง &gt; ไฮไลต์คำสำคัญในความคิดเห็น</string>
+  <string name="morphe_reddit_builtin_keyword_highlights_does">ไฮไลต์คำสำคัญในความคิดเห็นที่คุณสามารถแตะเพื่อค้นหาได้</string>
+  <string name="morphe_reddit_builtin_image_attribution_title">การระบุแหล่งที่มาของรูปภาพที่บันทึกไว้</string>
+  <string name="morphe_reddit_builtin_image_attribution_path">การตั้งค่า &gt; ขั้นสูง &gt; การระบุที่มาของรูปภาพที่บันทึกไว้</string>
+  <string name="morphe_reddit_builtin_image_attribution_does">เพิ่มการระบุที่มาของ Reddit ลงในรูปภาพที่คุณบันทึกหรือแชร์</string>
   <string name="morphe_reddit_builtin_notifications_title">การแจ้งเตือน</string>
+  <string name="morphe_reddit_builtin_notifications_path">การตั้งค่า &gt; การตั้งค่าบัญชี &gt; จัดการการแจ้งเตือน</string>
+  <string name="morphe_reddit_builtin_notifications_does">เลือกข้อความและกิจกรรมที่จะส่งการแจ้งเตือนแบบพุชหรือการแจ้งเตือนในกล่องจดหมายถึงคุณ</string>
+  <string name="morphe_reddit_builtin_chat_permissions_title">การอนุญาตการแชท</string>
+  <string name="morphe_reddit_builtin_chat_permissions_path">การตั้งค่า &gt; การตั้งค่าบัญชี &gt; การอนุญาตการแชท</string>
+  <string name="morphe_reddit_builtin_chat_permissions_does">ควบคุมว่าใครสามารถส่งแชทและคำขอแชทถึงคุณได้</string>
+  <string name="morphe_reddit_builtin_muted_communities_title">ชุมชนที่ปิดเสียง</string>
+  <string name="morphe_reddit_builtin_muted_communities_path">การตั้งค่า &gt; การตั้งค่าบัญชี &gt; จัดการชุมชนที่ปิดเสียง</string>
+  <string name="morphe_reddit_builtin_muted_communities_does">แสดงรายการชุมชนที่คุณปิดการแจ้งเตือนไว้เพื่อให้ไม่ปรากฏในฟีดของคุณ</string>
+  <string name="morphe_reddit_builtin_blocked_accounts_title">บัญชีที่ถูกบล็อก</string>
+  <string name="morphe_reddit_builtin_blocked_accounts_path">การตั้งค่า &gt; การตั้งค่าบัญชี &gt; จัดการบัญชีที่ถูกบล็อก</string>
+  <string name="morphe_reddit_builtin_blocked_accounts_does">แสดงรายการและปลดบล็อกบัญชีที่คุณบล็อกไว้</string>
+  <string name="morphe_reddit_builtin_account_title">การตั้งค่าบัญชี</string>
+  <string name="morphe_reddit_builtin_account_path">การตั้งค่า &gt; การตั้งค่าบัญชี</string>
+  <string name="morphe_reddit_builtin_account_does">อีเมล, รหัสผ่าน, บัญชีที่เชื่อมต่อ และตำแหน่งที่ตั้ง</string>
 </resources>

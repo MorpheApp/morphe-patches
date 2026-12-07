@@ -25,6 +25,7 @@ Second \"item\" text"</string>
 <resources>
   <!-- layout.theme.splashAnimationPatch -->
   <string name="morphe_splash_screen_style_title">Beochan tosaithe</string>
+  <string name="morphe_splash_screen_style_ai_hint">An lógó beoite a thaispeántar agus an aip á hoscailt nuair a sheoltar í</string>
   <string name="morphe_splash_screen_style_entry_1">Díchumasaithe</string>
   <string name="morphe_splash_screen_style_entry_2">Dath</string>
   <string name="morphe_splash_screen_style_entry_3">Dath Morphe</string>
@@ -34,6 +35,7 @@ Second \"item\" text"</string>
   <string name="morphe_restart_first_run">Atosaigh chun an socrú a chríochnú</string>
   <!-- layout.branding.baseCustomBrandingPatch -->
   <string name="morphe_custom_branding_name_title">Ainm an aip</string>
+  <string name="morphe_custom_branding_name_ai_hint">An t-ainm a thaispeántar faoi dheilbhín an aip ar an lainseálaí</string>
   <!-- layout.theme.baseThemePatch -->
   <string name="morphe_theme_color_dark_title">Cúlra téama dorcha</string>
   <string name="morphe_theme_color_dark_entry_2">Dubh íon</string>
@@ -99,6 +101,7 @@ Ní athróidh an socrú seo an deilbhín sna háiteanna seo a leanas:
 
 Chun an deilbhín a athrú i ngach áit, déan an paisteáil arís agus athraigh an rogha paiste 'Deilbhín na haipe'"</string>
   <string name="morphe_custom_branding_notification_icon_title">Deilbhín fógra</string>
+  <string name="morphe_custom_branding_notification_icon_ai_hint">An deilbhín beag sa bharra stádais agus sna fógraí</string>
   <string name="morphe_custom_branding_notification_icon_entry_1">Deilbhín aip mheaitseála</string>
   <string name="morphe_custom_branding_notification_icon_entry_3">Morphe play</string>
   <!-- misc.dns.checkWatchHistoryDomainNameResolutionPatch -->
@@ -110,6 +113,7 @@ Chun an deilbhín a athrú i ngach áit, déan an paisteáil arís agus athraigh
   <string name="morphe_spoof_video_streams_summary">"Deisíonn sé fadhbanna athsheinm do fhormhór na n-úsáideoirí trí shruth físe comhoiriúnach a iarraidh
 
 Mura n-úsáideoir YouTube Premium thú, b'fhéidir nach mbeidh an socrú seo ag teastáil"</string>
+  <string name="morphe_spoof_video_streams_ai_hint">Réitíonn sé fadhbanna le físeáin nach n-imríonn, a bhíonn i gcónaí ag luchtú nó ag maolánú, nó a thaispeánann earráid athsheinm nó an teachtaireacht \'níl an t-ábhar ar fáil\'</string>
   <string name="morphe_spoof_video_streams_no_clients_toast">Níorbh fhéidir aon sruthanna cliant a fháil</string>
   <!-- 'Default client' must use the same translation as morphe_spoof_video_streams_client_type_title -->
   <string name="morphe_spoof_video_streams_client_failing_dialog_title">Ní oibríonn an cliant réamhshocraithe</string>
@@ -237,6 +241,7 @@ Chun logáil isteach, brúigh 'lean ar aghaidh' thíos"</string>
   <string name="morphe_disable_notification_media_seekbar_title">Díchumasaigh an barra cuardaigh</string>
   <string name="morphe_disable_notification_media_seekbar_summary">Coscann sé an barra cuardaigh a tharraingt ar an scáileán glasála agus ar an bpainéal fógraí</string>
   <string name="morphe_seek_notification_media_prev_next_title">Lorg le cnaipe Roimhe &amp; Ar Aghaidh</string>
+  <string name="morphe_seek_notification_media_prev_next_ai_hint">Socraigh cnaipí an fhógra agus an scáileáin ghlais chun léim ar aghaidh agus ar ais, in áit rianta a athrú.</string>
   <string name="morphe_seek_notification_media_prev_next_summary">Athraíonn sé rialuithe le haghaidh fógraí meán, scáileán glasála agus cluasáin chun físeáin a lorg in ionad iad a athrú</string>
   <string name="morphe_seek_notification_media_rewind_length_title">Fad an athchasadh</string>
   <string name="morphe_seek_notification_media_rewind_length_summary">Soicindí le dul siar leis an gcnaipe Roimhe Seo</string>
@@ -259,6 +264,7 @@ Chun logáil isteach, brúigh 'lean ar aghaidh' thíos"</string>
   <string name="morphe_force_original_audio_summary">Seinneann sé rian fuaime bunaidh an fhíseáin i gcónaí in ionad leagan dubáilte</string>
   <!-- misc.audio.silence.skipSilencePatch -->
   <string name="morphe_skip_silence_title">Scipeáil ciúnas</string>
+  <string name="morphe_skip_silence_ai_hint">Scipeáil na codanna ciúine gan fuaim</string>
   <string name="morphe_skip_silence_summary">Scipeálann sé go huathoibríoch sosanna ciúine i bhfuaim físeáin</string>
   <string name="morphe_skip_silence_minimum_pause_title">Fad íosta an tsosa</string>
   <string name="morphe_skip_silence_minimum_pause_summary">Ní ghiorraítear ach sosanna atá chomh fada seo ar a laghad. Tagann sé i bhfeidhm nuair a thosaíonn an chéad fhíseán eile</string>
@@ -316,6 +322,7 @@ Iarr ar an AI cód níos giorra a sholáthar, nó greamaigh an cód ina chodanna
   <string name="morphe_replace_links_with_shortener_summary">Éilíonn sé físeáin chun an fhormáid URL giorraithe \'youtu.be\' a úsáid</string>
   <!-- video.quality.rememberVideoQualityPatch -->
   <string name="morphe_remember_video_quality_last_selected_title">Cuimhnigh ar cháilíocht an fhíseáin</string>
+  <string name="morphe_remember_video_quality_last_selected_ai_hint">Coinnigh an taifeach a roghnaigh tú, in áit ligean don aip é a athrú</string>
   <string name="morphe_remember_video_quality_last_selected_summary">Cuireann sé do rogha cáilíochta láimhe i bhfeidhm ar gach físeán sa todhchaí</string>
   <string name="morphe_remember_video_quality_last_selected_toast_title">Fógraí faoi athruithe cáilíochta</string>
   <string name="morphe_remember_video_quality_last_selected_toast_summary">Taispeánann sé fógra nuair a shábháiltear cáilíocht réamhshocraithe nua</string>
@@ -370,6 +377,7 @@ Cuir 'Sruthanna físe bréige' ar siúl chun athsheinm a dheisiú"</string>
   <string name="morphe_external_potoken_provider_expired_dialog_turn_on">Cuir ar siúl</string>
   <!-- misc.spoof.appversion.spoofAppVersionPatch -->
   <string name="morphe_spoof_app_version_title">Leagan aip bréige</string>
+  <string name="morphe_spoof_app_version_ai_hint">Tabhair ar ais stíl agus leagan amach níos sine den aip</string>
   <string name="morphe_spoof_app_version_summary">Meallann sé an freastalaí le go gceapfá go bhfuil tú ag úsáid seanleagan den aip chun gnéithe oidhreachta den chomhéadan úsáideora a athbhunú.</string>
   <string name="morphe_spoof_app_version_user_dialog_message">"Déanfar leagan an aip a bhréagshocrú chun leagan níos sine a thaispeáint.
 
@@ -480,6 +488,7 @@ Seoltar ID an fhíseáin a fhéachann tú chuig API Return YouTube Dislike, agus
   <string name="morphe_change_start_page_entry_search">Cuardaigh</string>
   <string name="morphe_change_start_page_entry_subscriptions">Síntiúis</string>
   <string name="morphe_change_start_page_title">Leathanach tosaigh</string>
+  <string name="morphe_change_start_page_ai_hint">An cluaisín nó an leathanach a n-osclaíonn an aip air, mar shampla Síntiúis, Déan Iniúchadh nó Leabharlann</string>
   <string name="morphe_action_buttons_screen_title">Cnaipí gníomhaíochta</string>
   <string name="morphe_flyout_menu_screen_title">Roghchlár eitilte amach</string>
   <string name="morphe_miniplayer_screen_title">Mionimreoir</string>
@@ -492,6 +501,7 @@ Seoltar ID an fhíseáin a fhéachann tú chuig API Return YouTube Dislike, agus
   <string name="morphe_download_force_4k_title">Cuir iachall ar infhaighteacht íoslódála 4K</string>
   <string name="morphe_glass_opacity_title">Teimhneacht ghloine</string>
   <string name="morphe_header_logo_title">Lógó ceanntásca</string>
+  <string name="morphe_header_logo_ai_hint">An lógó sa chúinne uachtarach ar chlé den scáileán baile</string>
   <string name="morphe_hide_action_bar_title">Folaigh an barra gníomhaíochta</string>
   <string name="morphe_hide_cast_button_title">Folaigh an cnaipe Cast</string>
   <string name="morphe_hide_comments_button_title">Folaigh an cnaipe Tráchtanna</string>

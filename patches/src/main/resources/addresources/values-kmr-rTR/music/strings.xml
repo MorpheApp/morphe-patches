@@ -562,17 +562,22 @@ Ji bo ku bêyî astengiyê scrobbling li ser lîstikên paşnavê were hevdengki
 Database bi lisansa ODC Open Database License (ODbL) ye. Tomarên ji Soul Over AI ji aliyê xoundbyte ve bi lisansa CC BY 4.0 in. Ne bi SoundProof an Soul Over AI ve girêdayî ye û ne jî ji aliyê wan ve hatiye pesendkirin."</string>
   <!-- layout.animatedartwork.animatedArtworkPatch -->
   <string name="morphe_music_animated_artwork_screen_title">Hunera animated</string>
-  <string name="morphe_music_animated_artwork_screen_summary">Hunera animated a Spotify û Apple Music di playerê de nîşan bide</string>
+  <string name="morphe_music_animated_artwork_screen_summary">Hunereyên animate yên Spotify, Apple Music û Yandex Music di deryarekê de nîşan bide</string>
   <string name="morphe_music_spotify_canvas_title">Spotify Canvas</string>
-  <string name="morphe_music_spotify_canvas_summary">Heke stranek xwedî be, Spotify Canvas a stranê wekîleleka playerê nîşan dide. Tokenek Spotify pêwîst e. Nav û hunermendê her stranê ji Spotify re tên şandin</string>
+  <string name="morphe_music_spotify_canvas_summary">Heke stranek xwedî be, Spotify Canvasê strana wekîleya paşperdeyê ya deryarekê nîşan dide. Tokenek Spotify pêwîst e</string>
   <string name="morphe_music_animated_artwork_spotify_token_title">Tokenê Spotify</string>
   <string name="morphe_music_animated_artwork_spotify_token_summary">Kukiya sp_dc ya Spotify. Gotinên Spotify heman tokenê bikar tînin</string>
   <string name="morphe_music_animated_artwork_spotify_token_summary_rejected">Spotify êdî vê tokenê qebûl nake. Ji bo pastekirina cookie-yeke nû ya sp_dc lê bitikîne</string>
+  <string name="morphe_music_yandex_music_video_shot_title">Wêne-vîdyoyên Yandex Music</string>
+  <string name="morphe_music_yandex_music_video_shot_summary">Heke stranek xwedî be, wêne-vîdyoya Yandex Music wekîleya paşperdeyê ya deryarekê nîşan dide. Di hemû welatan de berdest nîn e</string>
+  <string name="morphe_music_artwork_background_brightness_title">Ronahiya vîdyoya paşperdeyê</string>
   <string name="morphe_music_apple_music_artwork_title">Hunerê animate yê Apple Music</string>
-  <string name="morphe_music_apple_music_artwork_summary">Hunerê albûma animate ya Apple Music di deryayê de nîşan dide, heger albûm yek hebe. Nav, hunermend û albûma her stranê ji bo Apple Music têne şandin</string>
+  <string name="morphe_music_apple_music_artwork_summary">Heke albûmek xwedî be, hunereya albûma animate ya Apple Music di deryarekê de nîşan dide</string>
   <string name="morphe_music_animated_artwork_priority_title">Hunera tercîhkirî</string>
   <string name="morphe_music_animated_artwork_priority_entry_spotify_canvas">Spotify Canvas</string>
   <string name="morphe_music_animated_artwork_priority_entry_apple_music">Apple Music</string>
+  <string name="morphe_music_animated_artwork_priority_entry_yandex_music">Yandex Music</string>
+  <string name="morphe_music_animated_artwork_about_summary">&lt;b&gt;Spotify Canvas&lt;/b&gt;&lt;br&gt;Vîdyoya Canvas a ku li ser xwe dubare dibe wekî paşbingehê playerê nîşan dide. Tokena we ya Spotify bikar tîne, wekî gotinên Spotify.&lt;br&gt;&lt;br&gt;&lt;b&gt;Artwork-a Apple Music&lt;/b&gt;&lt;br&gt;Artwork-a albûma animate li ser artwork-a playerê nîşan dide.&lt;br&gt;&lt;br&gt;&lt;b&gt;Vîdyoyên kurt ên Yandex Music&lt;/b&gt;&lt;br&gt;Vîdyoya kurt a ku li ser xwe dubare dibe wekî paşbingehê playerê nîşan dide. Hesab nabe, lê Yandex Music li hemû welatan nîn e.&lt;br&gt;&lt;br&gt;&lt;b&gt;Artwork-a pêşîtrast&lt;/b&gt;&lt;br&gt;Heke ji yekê zêdetir hatbin çalakkirin, gava stran wê hebe, artwork-a pêşîtrast tê bikaranîn. Gava player vîdyoyekê nîşan dide, artwork-a animate nayê nîşandan.&lt;br&gt;&lt;br&gt;&lt;b&gt;Agahdariya girîng&lt;/b&gt;&lt;br&gt;Spotify Canvas APIyeke nefermî ya Spotify bi hesaba we ya Spotify re bikar tîne. Bi baldarî bikar bînin.</string>
   <!-- layout.lyrics.lyricsPatch -->
   <string name="morphe_music_lyrics_device_unavailable">Ji bo vê şopa amûrê, gotinên stranê nîn in.</string>
   <string name="morphe_music_lyrics_enabled_title">Şarkîyên partiyê sêyemîn bikar bîne</string>
@@ -656,6 +661,9 @@ Stûna yekem peyv e, ya duyem xwendina wê ye; stûnên zêde û xetên bê tab 
   <string name="morphe_music_lyrics_cache_offsets_cleared">Offsetên gegere hatin paqijkirin</string>
   <string name="morphe_music_lyrics_cache_confirm_all">%1$s MB (%2$s yek) ji hemû daneyên lyrics yên cachekirî yên li ser vê ampirê jê bibe?</string>
   <string name="morphe_music_token_dialog_get_token">Token bistîne</string>
+  <string name="morphe_music_token_dialog_log_in">Têkeve</string>
+  <string name="morphe_music_cookie_login_continue">Berdewam bike</string>
+  <string name="morphe_music_cookie_login_no_webview">Android System WebView bernivê ye. Ji bo têketinê wêyî instalação bike an jî çalak bike</string>
   <string name="morphe_music_apple_music_token_title">Apple Music Media-user-token</string>
   <string name="morphe_music_apple_music_token_dialog_instruction">"Kukiyên \"media-user-token\" ji music.apple.com bisekin
 
@@ -667,17 +675,31 @@ Gav:
   <string name="morphe_music_apple_music_token_toast_cleared">Apple Music: media-user-token hat paqijkirin</string>
   <string name="morphe_music_apple_music_token_toast_invalid">Apple Music: media-user-token ne rast e - ji kerema xwe kontrol bike û dîsa biceribîne</string>
   <string name="morphe_music_spotify_token_title">Spotify SpDc</string>
-  <string name="morphe_music_spotify_token_dialog_instruction">"Cookie-ya sp_dc ji Spotify bikelepe.
+  <string name="morphe_music_spotify_token_dialog_instruction">"Ji bo têketina Spotify li \"Log in\" bitikîne, an jî kûkiya sp_dc ji Spotify bikoşîne.
 
-Gav:
+Pingên ji bo koşandina kûkiyê:
 1. Li open.spotify.com têkeve
 2. DevTools → Application → Cookies → open.spotify.com veke
-3. Nirxa \"sp_dc\" kopî bike"</string>
+3. Nirxa \"sp_dc\" kopye bike"</string>
+  <string name="morphe_music_spotify_login_title">Bi Spotify re têkeve</string>
+  <string name="morphe_music_spotify_login_confirm">"Rûpela têketina Spotify di vê aplikasyonê de vedibe û kûkiya sp_dc piştî ku tu têkçûyî hatî parastin.
+
+Bi vî rengî bikaranîna hesabek Spotify ji aliyê şertên bikaranîna Spotify ve nayê pesendkirin, û dibe ku Spotify hesabê bloke bike an jî betal bike.
+
+Bi e-mail û şîfre an jî bi koda têketinê têkeve. Têketina bi Google, Facebook an Apple re dibe ku li vir nekaribe bibe."</string>
   <string name="morphe_music_spotify_token_toast_saved">Spotify: sp_dc hat savekirin</string>
   <string name="morphe_music_spotify_token_toast_cleared">Spotify: sp_dc hat paqijkirin</string>
   <string name="morphe_music_spotify_token_toast_rejected">Spotify: sp_dc êdî naxebite. Yekî nû di mîhengên de bikele</string>
   <string name="morphe_music_spotify_token_toast_invalid">Spotify: sp_dc ne rast e - ji kerema xwe kontrol bike û dîsa biceribîne</string>
   <string name="morphe_music_apple_token_optional_hint">Tokenê Apple Music vebijêr e. Bêyî wê, Lyrically dê wekî alternatîv bê bikaranîn</string>
+  <string name="morphe_music_spicylyrics_key_title">Kliyeta ya Spicy Lyrics</string>
+  <string name="morphe_music_spicylyrics_key_dialog_instruction">"Morphe ji kataloga aplikasyona Spicy Lyrics zêde bike, piştre kliyeta ku te wergirt paste bike.
+
+Kliyeta weşarkirinê (sl_pk_...) bikar bîne. Tu carî kliyeta veşartî (sl_sk_...) neyênî - kliyetên veşartî divê li ser serverê bimînin."</string>
+  <string name="morphe_music_spicylyrics_key_toast_saved">Spicy Lyrics: kliyeta klîyent hat saved kirin</string>
+  <string name="morphe_music_spicylyrics_key_toast_cleared">Spicy Lyrics: kliyeta klîyent hat paqijkirin</string>
+  <string name="morphe_music_spicylyrics_key_toast_invalid">Spicy Lyrics: kîlîda klîyentê ne rast e - kîlîyekî weşkirî bikar bîne ku bi sl_pk_ dest pê dike</string>
+  <string name="morphe_music_spicylyrics_key_optional_hint">Kîlîd optional e. Bêyî wê, RMM Revival wekî alternatîv tê bikaranîn</string>
   <string name="morphe_music_deezer_arl_title">Deezer ARL</string>
   <string name="morphe_music_deezer_arl_dialog_instruction">"Cookie-ya arl ji Deezer bikelepe.
 
@@ -730,7 +752,7 @@ Kukiyên pêwîst: SID, HSID, SSID, SAPISID, __Secure-3PAPISID, __Secure-1PAPISI
   <string name="morphe_music_lyrics_fullscreen_exit">Ji tam-ekranê derkeve</string>
   <string name="morphe_music_lyrics_allow_transliteration_title">Translîterasyonê çalak bike</string>
   <string name="morphe_music_lyrics_allow_transliteration_summary">Xwendinên ne-Latîn ji çavkaniya lyrican bidest bixe; gava kapatî be, tenê tîpên Latîn, tîpên bi aksan û rojên tonan bipare</string>
-  <string name="morphe_music_lyrics_local_romanization_summary">Her peyva lyricekî bi dem (word sync çalak) dixwîne; Koreyî hewcedariya daxînan nîne; çarda skrîpt ji bo yek daxîna CLDR têne bikaranîn; karakterên Han ji hêla Rime Wordlist ve têne xwendin gava tabloya peyvan zimanî wekîyî dike</string>
+  <string name="morphe_music_lyrics_local_romanization_summary">Her peyvekî ji lyricekî bi dem (word sync on) dixwîne; Koreyî hewcedariya daxistinê nîne; bîst û sê skript downloadekî CLDR ê hevbeşle; karakterên Han ji hêla Rime Wordlist ve tên xwendin gava tabloya peyvan zimanê wê weş dike</string>
   <string name="morphe_music_lyrics_local_romanization_download_started">Danêkirina ferhengên xwendinê…</string>
   <string name="morphe_music_lyrics_local_romanization_dict_ready">Xwendin amade ne (%s qeyd)</string>
   <string name="morphe_music_lyrics_local_romanization_dict_failed">Dawberdan bi ser neket - ji bo dubarekirinê vê yekê veguherîne ser \'off\' û paşê dîsa \'on\' bike</string>
@@ -741,6 +763,9 @@ Kukiyên pêwîst: SID, HSID, SSID, SAPISID, __Secure-3PAPISID, __Secure-1PAPISI
   <string name="morphe_music_lyrics_japanese_dict_engine_title">Priorîte &amp; rêza fallback</string>
   <string name="morphe_music_lyrics_japanese_engine_kuromoji_first">Priorîteya Kuromoji (SudachiDict fallback)</string>
   <string name="morphe_music_lyrics_japanese_engine_sudachi_first">Priorîteya SudachiDict (Kuromoji fallback)</string>
+  <string name="morphe_music_lyrics_cldr_style_title">Stîlê xwendina CLDR</string>
+  <string name="morphe_music_lyrics_cldr_style_bgn_first">Priorîteda BGN/PCGN (xwendina sade, bêyî nîşanên akademîk)</string>
+  <string name="morphe_music_lyrics_cldr_style_standard_first">Priorîteda standarda CLDR (transliterasyona akademîk)</string>
   <string name="morphe_music_lyrics_custom_font_title">Fontê lyrics ê taybet</string>
   <string name="morphe_music_lyrics_custom_font_summary_default">Fontê pêkhate yê sîstemê (li vir bitikîne da ku fîla fontê .ttf an .otf upload bikî)</string>
   <string name="morphe_music_lyrics_custom_font_summary_active">Fontê çalak: %s</string>
@@ -825,9 +850,10 @@ Kukiyên pêwîst: SID, HSID, SSID, SAPISID, __Secure-3PAPISID, __Secure-1PAPISI
   <string name="morphe_music_lyrics_local_romanization_dict_unidict">Karakterên Çînî û Kantonî (UniDict, ~8 MB)</string>
   <string name="morphe_music_lyrics_local_romanization_dict_chinese">Peyvên Çînî (pinyin-pro, ~17 MB)</string>
   <string name="morphe_music_lyrics_local_romanization_dict_jieba">Parçekirina peyvên Çînî (jieba, ~5 MB)</string>
-  <string name="morphe_music_lyrics_local_romanization_dict_cldr">Transliterasyona Yewnanî, Slavî Kirîlî (bi Rusî, Ukrayînî, Bulgarî, Serbî, Belarusî, Makedonî), Gurcî, Ermenî, Îbranî, Erebî, Amharî û Suryanî (CLDR, ~0.5 MB)</string>
+  <string name="morphe_music_lyrics_local_romanization_dict_cldr">Transliterasyona ya Yewnanî, Slavî ya Kîrîlî (bi navê Rûsî, Ukraynayî, Bulgarî, Serbî, Belarusî, Makedonyayî), Gurcî, Ermenî, Îbranî, Erebî, Amharî, Suryanî û neh skrîptên Îndî (Devanagarî, Bengalî, Gujaratî, Gurmukhî, Kannadî, Malayalam, Oriya, Tamil, Telugu); şêwaza xwendina BGN/PCGN wextê we be (CLDR, ~0.5 MB)</string>
   <string name="morphe_music_lyrics_local_romanization_dict_stopwords_iso">Stopwords ISO: peyvên fonksiyonan ji bo 58 zimanan, ji hêla ewriya peyvan ve têne bikaran­în (~0.2 MB)</string>
   <string name="morphe_music_lyrics_local_romanization_dict_proper_nouns">Navên taybet: navên kes, cih û saziyan di 400+ zimanan de, ku ji hêla ewriya peyvan ve têne bikaranîn (~68 MB)</string>
+  <string name="morphe_music_lyrics_local_romanization_dict_thai">Peyvên Taylandî ji bo seqandina herêmî + RTGS (PyThaiNLP words_th, ~1 MB)</string>
   <string name="morphe_music_lyrics_local_romanization_dict_building">Xwendina %1$s: %2$s%%</string>
   <string name="morphe_music_lyrics_show_refresh_button_title">Bişkoja Nûkirinê nîşan bide</string>
   <string name="morphe_music_lyrics_show_refresh_button_summary">Ji bo guhartina berhevê gotinên din bitapîne; ji bo lêgerîna gotinan bi navê stran û hunermend dirêj bitapîne</string>
@@ -917,8 +943,8 @@ Li her du sînoran tê sepandin. Li ser 1.75, çar karakterên tam-berz wekî 7 
   <string name="morphe_music_lyrics_text_filter_summary"> îfadeya regular tenê li ser teksta gotinên stranê yên orîjînal tê sepandin (ne li ser wergeran an romanîzasyonan). Ji bo bêkar kirinê vala bihêle</string>
   <string name="morphe_music_lyrics_credit_line_regex_title">Nîşanên hêlên agahiyê</string>
   <string name="morphe_music_lyrics_credit_line_regex_summary">Heke gotinên stranê bi şaşî ber bi jêr ve hatin filtrarkirin, vê rast bike an paqij bike. Nîşanên bi komayê veqetandî: rêzên ku nîşanek û piştî wê du-nuqteyek hebe, wekî agahiyên kredîtê li jêr têne nîşandan. Ji bo bêkar kirin vala bihêle</string>
-  <string name="morphe_music_lyrics_force_capitalize_title">Tîpa yekem mezin bike</string>
-  <string name="morphe_music_lyrics_force_capitalize_summary">Tîpa yekem a her xeta gotinên stranê mezin dike</string>
+  <string name="morphe_music_lyrics_force_capitalize_title">Normalîzekirina nivîsê</string>
+  <string name="morphe_music_lyrics_force_capitalize_summary">Kapîtalîzekirina gotinên stranê normal dike: tîpa yekem a her rêzê, cînav \"Ez\" û kurtên Latînî, Kîrîlî û Yewnanî yên yayî, lê i.e./e.g./т.д./π.χ. bi tîpên piçûk dihêle û peyvên ku bi awayekî qewt hatine nivîsandin nagedure</string>
   <string name="morphe_music_lyrics_strip_trailing_punctuation_title">Nîşanên xutmekirinê yên dawiyê jêbide</string>
   <string name="morphe_music_lyrics_strip_trailing_punctuation_summary">Xalan, komayan, kolonan û nîşanên nîv-xutmekirinê yên li dawiya xetên gotinên stranê jêdide. Nîşanên pirsê, nîşanên bangsaziyê, xalên sê, quotation mark û bracket tên parastin</string>
   <string name="morphe_music_lyrics_han_form_title">Veguhastina formê ya Çînî</string>
@@ -948,6 +974,7 @@ Ji bo tomarkirina beşek SponsorBlock du caran li jêr bitikîne"</string>
   <string name="morphe_music_lyrics_romanization_target_language">"Zimanê armancê yê romanîzasyonê an translîterasyonê:
 %s"</string>
   <string name="morphe_music_lyrics_translate_failed">Nefibû ku nivîs were wergerandin</string>
+  <string name="morphe_music_lyrics_translate_failed_reason">Nexerandina lyrican nekarî: %s</string>
   <string name="morphe_music_lyrics_romanize_hide">Hat romanîzekirin</string>
   <string name="morphe_romanize_language_DEFAULT">Otomatîk</string>
   <string name="morphe_music_lyrics_romanizing">Romanîzekirinê...</string>
@@ -984,6 +1011,7 @@ Gotinên stranê ji xizmetên third-party tên ku bi Morphe ve girêdayî nîn i
   <string name="morphe_music_lyrics_source_advice_summary">Tenê wan dabinkeran çalak bike yên ku tu bikar tînî, an jî yên pêşîn bihêle - daxwazên berdewam dikarin malperên lyrics ên piçûk ên civakî winda bikin</string>
   <string name="morphe_music_lyrics_hide_info_title">Xuşana xeta kredê veşêre</string>
   <string name="morphe_music_lyrics_hide_info_summary">Hêla kredîtê ya ku li xwarê gotinên stranê tê nîşandan veşire</string>
+  <string name="morphe_music_lyrics_save_not_allowed">Spicy Lyrics rênadide ku gotinên stranê ber bi faylan ve bêne eksportkirin</string>
   <string name="morphe_music_lyrics_swap_trans_roma_title">Wergera û romanîzasyonê biguherîne</string>
   <string name="morphe_music_lyrics_swap_trans_roma_summary">Wergerê dide ser gotinên stranê; xwendin û romanîzasyon li jêr dimînin</string>
   <string name="morphe_music_lyrics_alignment_mode_title">Rêzkirina lyricsan</string>
@@ -1006,6 +1034,7 @@ Gotinên stranê ji xizmetên third-party tên ku bi Morphe ve girêdayî nîn i
   <string name="morphe_music_lyrics_ai_prompt_dialog_hint">Placeholder: {task}, {language}, {title}, {artist}, {count}, {lines}. Yênên nezan hatine hiştin wekî ku hatine nivîsandin</string>
   <string name="morphe_music_lyrics_ai_prompt_toast_endpoint_invalid">Mîheng hate tomarkirin, lê xalê dawî yê AI hîn neyê bikaranîn</string>
   <string name="morphe_music_lyrics_ai_config_toast_saved">Mîheng hate tomarkirin</string>
+  <string name="morphe_music_lyrics_ai_config_toast_slot_saved">Hatî tomar kirin di slotê %1$s de</string>
   <string name="morphe_music_lyrics_ai_config_toast_reset">Mîheng hatin vegerandin ser default</string>
   <string name="morphe_music_lyrics_ai_config_status_invalid_url">URL-ê bingehîn divê bi http:// an https:// dest pê bike</string>
   <string name="morphe_music_lyrics_ai_config_status_invalid">Mîhengên kêm in an ji hêla dabinker ve hatine redkirin</string>
@@ -1028,8 +1057,11 @@ Gotinên stranê ji xizmetên third-party tên ku bi Morphe ve girêdayî nîn i
   <string name="morphe_music_lyrics_ai_config_extra_headers_label">Sernavên daxwaza zêde (JSON-ê vebijartî)</string>
   <string name="morphe_music_lyrics_ai_config_extra_headers_hint">Nav û nirxan bi nîşanên quote bike, mînak {\"api-key\": \"abc\"}. Nirxekî bê-quote ku / : yan jimareyek tê de hebe tê red kirin. Nirxek vala sernavê radike.</string>
   <string name="morphe_music_lyrics_ai_config_extra_body_hint">Nav û nirxan bi nîşanên quote bike, mînak {\"temperature\": 0.3}. Nirxekî bê-quote ku / yan : tê de hebe tê red kirin. Model û peyamning bi vî awayî nayên danîn.</string>
+  <string name="morphe_music_lyrics_ai_config_protocol_label">Protokol</string>
+  <string name="morphe_music_lyrics_ai_config_protocol_title">Protokolê hilbijêre</string>
   <string name="morphe_music_lyrics_ai_config_reasoning_effort">Hevdengiya reasoning</string>
   <string name="morphe_music_lyrics_ai_config_reasoning_effort_default">Bixweber</string>
+  <string name="morphe_music_lyrics_ai_config_reasoning_effort_xhigh">Zêde bilind</string>
   <string name="morphe_music_lyrics_ai_config_deepl_key_label">Kîleya otentîkasyonê (Belaş an Pro)</string>
   <string name="morphe_music_lyrics_ai_section_failed">AI nekarî beşan ji bo vê stranê bibîne</string>
   <string name="morphe_music_lyrics_ai_section_detecting">Tê dîtin</string>
@@ -1134,9 +1166,8 @@ Ji bo ku di lîstinkirina li piştperdeyê de dewam bike, bikaranîna bataryayê
   <string name="morphe_music_smart_loudness_auto_limit_summary">Zêdekirinê heta +2 dB sînordar dike. Zêdekirineke بلندtir bêyî vê yekê divê bê pejirandin</string>
   <string name="morphe_music_smart_loudness_confirm_gain">Trackên bêdeng heta +%s dB zêde bikin? Beşên bilind tên kêmkirin û Crossfade trackên li hev dipêçînin, lê audio hîn jî dikare xerab bibe û tîr bibe.</string>
   <string name="morphe_music_smart_loudness_song_boost">Zêdekirina dengê stranê</string>
-  <string name="morphe_music_smart_loudness_song_boost_summary">Dengê hemû stranê zêde dike, heta du caran amplitude (+6 dB). Beşên bilind tên kêmkirin</string>
-  <string name="morphe_music_smart_loudness_song_boost_confirm">Hemû stranan bi %s%% zêde bikin? Beşên bilind tên kêmkirin, lê audio hîn jî dikare xerab bibe. Dengekî pir bilind dikare zirarê bide guhên we, speakeran û headphonean.</string>
-  <string name="morphe_music_smart_loudness_confirm_gain">Trackên bêdeng heta +%1$s dB zêde bike? Beşên bilind tên sivîk kirin û Crossfade trackên wekhev sînur dike, lê deng hîn dikare bikeve klîp û xira bibe.</string>
+  <string name="morphe_music_smart_loudness_song_boost_summary">Daxwaza heta du caran amplitude ya sînyalê (+6 dB) dike. Gainê bilind dikare bibe sedema clippingê, bi taybetî li ser trackên bilind.</string>
+  <string name="morphe_music_smart_loudness_song_boost_confirm">Hemû stran %s%% zêde bikin? Gainê bilind dikare bibe sedema clipping û distortionê. Dengê bilind dikare zirarê bide guhên we, speakeran û headphonean.</string>
   <!-- interaction.downloads.smartDownloadsPatch -->
   <string name="morphe_music_smart_downloads_screen_title">Daxistinên zîrek</string>
   <string name="morphe_music_smart_downloads_screen_summary">Bi awayê otomatîk stranên ku tu pir guhdarî dikî daxistine</string>

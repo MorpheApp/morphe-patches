@@ -27,6 +27,8 @@ Second \"item\" text"</string>
   <string name="morphe_settings_save">保存</string>
   <string name="morphe_settings_reset">重置</string>
   <string name="morphe_settings_reset_color">重置颜色</string>
+  <string name="morphe_settings_move_up">上移</string>
+  <string name="morphe_settings_move_down">下移</string>
   <string name="morphe_settings_color_invalid">无效的颜色</string>
   <string name="morphe_settings_restart_title">需要重启</string>
   <string name="morphe_settings_restart_dialog_message">重启应用使更改生效</string>
@@ -37,6 +39,7 @@ Second \"item\" text"</string>
   <string name="morphe_settings_import_failure_parse">导入失败：%s</string>
   <string name="morphe_settings_navigate_up">向上导航</string>
   <string name="morphe_settings_search_hint">搜索设置</string>
+  <string name="morphe_settings_search_idle_description">搜索 Morphe 设置</string>
   <string name="morphe_settings_screen_info_title">关于</string>
   <string name="morphe_settings_search_no_results_title">未找到“%s”的结果</string>
   <string name="morphe_settings_search_no_results_summary">尝试其他关键字</string>
@@ -73,6 +76,7 @@ Second \"item\" text"</string>
   <string name="morphe_show_menu_icons_title">显示Morphe设置图标</string>
   <string name="morphe_settings_menu_copy_path">已复制：%s</string>
   <string name="morphe_language_title">Morphe 语言</string>
+  <string name="morphe_language_ai_hint">使用与手机不同的语言运行应用</string>
   <string name="morphe_language_user_dialog_message">"某些语言的翻译可能缺失或不完整。
 
 要翻译新语言或改进现有翻译，请访问 morphe.software/translate"</string>
@@ -202,6 +206,7 @@ Second \"item\" text"</string>
 在搜索早期行为就消失了，因此可能有多个开关涉及，或者某个答案有误。"</string>
   <!-- Could be its own resource file, but for simplicity it's shared among all apps. -->
   <!-- misc.gms.gmsCoreSupportResourcePatch -->
+  <string name="microg_settings_ai_hint">管理 Google 账号登录、GmsCore 和后台推送通知设置</string>
   <string name="microg_settings_summary">打开 MicroG 设置</string>
   <!-- Translations of this should not be longer than the original English text, otherwise the text can be clipped and not entirely shown. -->
   <string name="gms_core_toast_not_installed_message">未安装 MicroG。请安装</string>
@@ -297,6 +302,42 @@ Second \"item\" text"</string>
   <string name="morphe_settings_remove">移除</string>
   <string name="morphe_settings_update">更新</string>
   <!-- Settings assistant -->
+  <string name="morphe_settings_assistant_title">描述您的需求</string>
+  <string name="morphe_settings_assistant_summary_gemini">Gemini 为您寻找合适的设置</string>
+  <string name="morphe_settings_assistant_summary_search">通过描述来寻找合适的设置</string>
+  <string name="morphe_settings_assistant_summary_local">手机上的 AI 搜索可根据您的意图查找设置</string>
+  <string name="morphe_settings_assistant_suggestions">AI 建议</string>
+  <string name="morphe_settings_assistant_best_matches">最佳匹配</string>
+  <string name="morphe_settings_ai_search_title">AI 搜索</string>
+  <string name="morphe_settings_ai_search_summary_gemini_nano">通过描述您的需求来查找设置。使用设备端 Gemini Nano</string>
+  <string name="morphe_settings_ai_search_summary_embedding_gemma">通过描述您的需求来查找设置。使用设备端 Gemma AI</string>
+  <string name="morphe_settings_ai_search_summary_unavailable">AI 搜索可在较新的手机上使用</string>
+  <string name="morphe_settings_ai_search_delete_title">删除 AI 搜索下载的内容吗？</string>
+  <string name="morphe_settings_ai_search_delete_message">可释放 %s 空间。如果您重新开启 AI 搜索，它将在 Wi-Fi 环境下重新下载。</string>
   <string name="morphe_settings_ai_search_delete_confirm">删除</string>
+  <string name="morphe_settings_ai_search_delete_keep">保留</string>
+  <string name="morphe_settings_assistant_downloading">正在准备 Gemini… %d%%</string>
+  <string name="morphe_settings_assistant_downloading_starting">正在准备 Gemini……</string>
+  <string name="morphe_settings_assistant_looking">正在 %1$s 中查找……</string>
+  <string name="morphe_settings_assistant_unavailable">智能回答需要搭载 Gemini Nano 的手机。将改用搜索</string>
+  <string name="morphe_settings_assistant_unavailable_download">此手机未搭载 Gemini Nano。请下载 AI 搜索以通过意图查找设置，或继续使用关键词搜索</string>
+  <string name="morphe_settings_assistant_model_failed">此手机无法启动 AI 搜索。将改为使用词语搜索</string>
+  <string name="morphe_settings_assistant_model_download">下载 AI 搜索</string>
+  <string name="morphe_settings_assistant_model_download_title">下载 AI 搜索吗？</string>
+  <string name="morphe_settings_assistant_model_download_message">AI 搜索能根据您的意图而不仅仅是您输入的词语来查找设置。它仅下载一次 %s 并在您的手机上运行，因此您输入的内容永远不会离开设备。</string>
   <string name="morphe_settings_assistant_model_download_confirm">下载</string>
+  <string name="morphe_settings_assistant_model_cancel">取消下载</string>
+  <string name="morphe_settings_assistant_model_downloading">正在下载 AI 搜索… %d%%</string>
+  <string name="morphe_settings_assistant_model_verifying">正在检查下载内容……</string>
+  <string name="morphe_settings_assistant_model_loading">正在启动 AI 搜索……</string>
+  <string name="morphe_settings_assistant_model_indexing">正在准备 AI 搜索… %d%%</string>
+  <string name="morphe_settings_assistant_model_download_failed">下载失败。请检查您的网络连接并重试。</string>
+  <string name="morphe_settings_assistant_model_no_space">存储空间不足。下载需要 %s 剩余空间。</string>
+  <string name="morphe_settings_assistant_no_match">Morphe 尚不支持此操作</string>
+  <string name="morphe_settings_assistant_reason_match">匹配 “%s”</string>
+  <string name="morphe_settings_assistant_linked_reason">由上方的 %1$s 提及</string>
+  <string name="morphe_settings_assistant_more">其他可能有所帮助的设置</string>
+  <string name="morphe_settings_assistant_builtin_header">在 %1$s 的自有设置中</string>
+  <string name="morphe_settings_assistant_builtin_help">点击打开 %1$s 的设置，然后按照路径操作。</string>
+  <string name="morphe_settings_assistant_builtin_open_cd">%1$s，打开 %2$s 设置</string>
 </resources>

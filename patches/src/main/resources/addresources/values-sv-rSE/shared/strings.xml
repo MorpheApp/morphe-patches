@@ -39,6 +39,7 @@ Second \"item\" text"</string>
   <string name="morphe_settings_import_failure_parse">Importen misslyckades: %s</string>
   <string name="morphe_settings_navigate_up">Navigera upp</string>
   <string name="morphe_settings_search_hint">Sök i inställningar</string>
+  <string name="morphe_settings_search_idle_description">Sök i Morphe-inställningar</string>
   <string name="morphe_settings_screen_info_title">Om</string>
   <string name="morphe_settings_search_no_results_title">Inga resultat hittades för \"%s\"</string>
   <string name="morphe_settings_search_no_results_summary">Försök med ett annat sökord</string>
@@ -75,6 +76,7 @@ Second \"item\" text"</string>
   <string name="morphe_show_menu_icons_title">Visa ikoner för Morphe-inställningar</string>
   <string name="morphe_settings_menu_copy_path">Kopierat: %s</string>
   <string name="morphe_language_title">Språk för Morphe</string>
+  <string name="morphe_language_ai_hint">Använd appen på ett annat språk än telefonens</string>
   <string name="morphe_language_user_dialog_message">"Översättningar till vissa språk kan vara ofullständiga eller saknas.
 
 Om du vill översätta till nya språk eller förbättra befintliga översättningar, besök morphe.software/translate"</string>
@@ -204,6 +206,7 @@ Appbeteendet verkar inte styras av en funktionsflagga"</string>
 Beteendet försvann tidigare i sökningen, så fler än en flagga kan vara inblandad eller så var något av svaren fel"</string>
   <!-- Could be its own resource file, but for simplicity it's shared among all apps. -->
   <!-- misc.gms.gmsCoreSupportResourcePatch -->
+  <string name="microg_settings_ai_hint">Hantera inloggning på Google-konto, GmsCore och inställningar för pushaviseringar i bakgrunden</string>
   <string name="microg_settings_summary">Öppna MicroG-inställningarna</string>
   <!-- Translations of this should not be longer than the original English text, otherwise the text can be clipped and not entirely shown. -->
   <string name="gms_core_toast_not_installed_message">MicroG är inte installerat. Installera det</string>
@@ -299,6 +302,42 @@ Om du vill ha den mest problemfria upplevelsen &lt;b&gt;avinstallerar&lt;/b&gt; 
   <string name="morphe_settings_remove">Ta bort</string>
   <string name="morphe_settings_update">Uppdatera</string>
   <!-- Settings assistant -->
+  <string name="morphe_settings_assistant_title">Beskriv vad du vill ha</string>
+  <string name="morphe_settings_assistant_summary_gemini">Gemini hittar rätt inställningar åt dig</string>
+  <string name="morphe_settings_assistant_summary_search">Hitta rätt inställningar genom att beskriva dem</string>
+  <string name="morphe_settings_assistant_summary_local">AI-sökning på din telefon hittar inställningar baserat på vad du menar</string>
+  <string name="morphe_settings_assistant_suggestions">AI-förslag</string>
+  <string name="morphe_settings_assistant_best_matches">Bästa matchningar</string>
+  <string name="morphe_settings_ai_search_title">AI-sökning</string>
+  <string name="morphe_settings_ai_search_summary_gemini_nano">Hitta inställningar genom att beskriva vad du vill ha. Använder Gemini Nano på enheten</string>
+  <string name="morphe_settings_ai_search_summary_embedding_gemma">Hitta inställningar genom att beskriva vad du vill ha. Använder Gemma AI på enheten</string>
+  <string name="morphe_settings_ai_search_summary_unavailable">AI-sökning är tillgänglig på nyare telefoner</string>
+  <string name="morphe_settings_ai_search_delete_title">Ta bort nedladdningen av AI-sökning?</string>
+  <string name="morphe_settings_ai_search_delete_message">Frigör %s. Om du aktiverar AI-sökning igen laddas den ner på nytt via Wi-Fi.</string>
   <string name="morphe_settings_ai_search_delete_confirm">Radera</string>
+  <string name="morphe_settings_ai_search_delete_keep">Behåll</string>
+  <string name="morphe_settings_assistant_downloading">Förbereder Gemini… %d%%</string>
+  <string name="morphe_settings_assistant_downloading_starting">Förbereder Gemini…</string>
+  <string name="morphe_settings_assistant_looking">Söker i %1$s…</string>
+  <string name="morphe_settings_assistant_unavailable">Smarta svar kräver en telefon med Gemini Nano. Använder sökning istället</string>
+  <string name="morphe_settings_assistant_unavailable_download">Den här telefonen har inte Gemini Nano. Ladda ner AI-sökning för att hitta inställningar baserat på vad du menar, eller fortsätt använda ordsökning</string>
+  <string name="morphe_settings_assistant_model_failed">AI-sökning kunde inte startas på den här telefonen. Använder ordsökning istället</string>
+  <string name="morphe_settings_assistant_model_download">Ladda ned AI-sökning</string>
+  <string name="morphe_settings_assistant_model_download_title">Ladda ned AI-sökning?</string>
+  <string name="morphe_settings_assistant_model_download_message">AI-sökning hittar inställningar baserat på vad du menar, inte bara efter orden du skriver. Den laddar ned %s en gång och körs på din telefon, så det du skriver lämnar aldrig enheten.</string>
   <string name="morphe_settings_assistant_model_download_confirm">Ladda ned</string>
+  <string name="morphe_settings_assistant_model_cancel">Avbryt nedladdning</string>
+  <string name="morphe_settings_assistant_model_downloading">Laddar ned AI-sökning… %d%%</string>
+  <string name="morphe_settings_assistant_model_verifying">Kontrollerar nedladdningen…</string>
+  <string name="morphe_settings_assistant_model_loading">Startar AI-sökning…</string>
+  <string name="morphe_settings_assistant_model_indexing">Förbereder AI-sökning… %d%%</string>
+  <string name="morphe_settings_assistant_model_download_failed">Nedladdningen misslyckades. Kontrollera anslutningen och försök igen.</string>
+  <string name="morphe_settings_assistant_model_no_space">Otillräckligt lagringsutrymme. Nedladdningen kräver %s ledigt.</string>
+  <string name="morphe_settings_assistant_no_match">Morphe kan inte göra det än</string>
+  <string name="morphe_settings_assistant_reason_match">Matchar ”%s”</string>
+  <string name="morphe_settings_assistant_linked_reason">Nämndes av %1$s ovan</string>
+  <string name="morphe_settings_assistant_more">Andra inställningar som kan hjälpa</string>
+  <string name="morphe_settings_assistant_builtin_header">I %1$s egna inställningar</string>
+  <string name="morphe_settings_assistant_builtin_help">Tryck för att öppna %1$s inställningar, följ sedan sökvägen.</string>
+  <string name="morphe_settings_assistant_builtin_open_cd">%1$s, öppna %2$s inställningar</string>
 </resources>

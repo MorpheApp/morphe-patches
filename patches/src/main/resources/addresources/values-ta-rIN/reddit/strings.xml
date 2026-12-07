@@ -120,6 +120,7 @@ Second \"item\" text"</string>
   <!-- layout.feedscroll.keepFeedPositionPatch -->
   <!-- layout.flair.flairFiltersPatch -->
   <string name="morphe_flair_filters_title">Flair வடிகட்டிகள்</string>
+  <string name="morphe_flair_filters_ai_hint">ஒரு subreddit-இல் குறிப்பிட்ட தலைப்பு குறிச்சொற்களைக் கொண்ட பதிவுகளைத் தடுக்கவும் அல்லது மியூட் செய்யவும்</string>
   <string name="morphe_flair_filters_summary">ஒரு சமூகத்தின் flair கொண்ட feed பதிவுகளை மறைக்கவும். பொருத்தம் கண்டறிதலில் எழுத்து வடிவங்கள் புறக்கணிக்கப்படும்</string>
   <string name="morphe_flair_filters_hint">சமூகம்::ஃப்ளையர்</string>
   <string name="morphe_flair_filters_empty">Flair வடிகட்டிகள் எதுவும் இல்லை</string>
@@ -235,6 +236,7 @@ Second \"item\" text"</string>
   <string name="morphe_swipe_up_for_comments_title">கருத்துக்களுக்கு மேலே ஸ்வைப் செய்யவும்</string>
   <string name="morphe_swipe_up_for_comments_summary">மீடியா வியூவரில் மேலே ஸ்வைப் செய்வது அடுத்த பதிவிற்குப் பதிலாக கருத்துக்களைத் திறக்கும். அடுத்த பதிவிற்கு பக்கவாட்டில் ஸ்வைப் செய்யவும்</string>
   <!-- layout.modern.disableModernHomePatch -->
+  <string name="morphe_disable_modern_home_ai_hint">For You மற்றும் Following டேப்கள் இல்லாத கிளாசிக் Home ஃபீட் லேஅவுட்டை மீட்டமைக்கவும்</string>
   <!-- layout.modern.hideHomeTabsPatch -->
   <string name="morphe_hide_following_tab_title">பின்பற்றுபவர்கள் என்ற தாவலை மறைக்கவும்</string>
   <string name="morphe_hide_following_tab_summary">முகப்பு ஃபீடின் பின்பற்றுபவர்கள் என்ற தாவலை மறைக்கிறது</string>
@@ -451,6 +453,7 @@ Second \"item\" text"</string>
   <string name="morphe_theme_accent_color_title">தனிப்பயன் accent நிறம்</string>
   <string name="morphe_theme_accent_color_summary">இணைப்புகள், சிறப்பம்சங்கள், upvote ஆரஞ்சு மற்றும் நிரப்பப்பட்ட பொத்தான்களின் நிறம்</string>
   <string name="morphe_theme_dark_title">இருண்ட தீம்: முதன்மைப் பின்னணி</string>
+  <string name="morphe_theme_dark_ai_hint">தூய கருப்பு AMOLED அல்லது Catppuccin உட்பட, டார்க் மோட் பக்க நிறத்தை மாற்றவும்</string>
   <string name="morphe_theme_dark_summary">ஃபீட்கள், பதிவுகள் மற்றும் கருத்துக்களுக்குப் பின்னால்</string>
   <string name="morphe_theme_dark_color_title">தனிப்பயன் இருண்ட பின்னணி</string>
   <string name="morphe_theme_dark_color_summary">இருண்ட தீமின் பின்னணி நிறம்</string>
@@ -474,6 +477,7 @@ Second \"item\" text"</string>
   <string name="morphe_video_pip_summary_on">முழுத்திரை வீடியோ இயங்கும்போது செயலியை விட்டு வெளியேறினால், அது ஒரு சிறிய விண்டோவில் திறக்கும்</string>
   <string name="morphe_video_pip_summary_off">நீங்கள் செயலியை விட்டு வெளியேறும்போது முழுத்திரை வீடியோக்கள் நிறுத்தப்படும்</string>
   <string name="morphe_video_background_playback_title">பின்னணி இயக்கம்</string>
+  <string name="morphe_video_background_playback_ai_hint">திரை அணைந்திருக்கும் போதோ அல்லது செயலிகளை மாற்றிய பின்னரோ வீடியோ ஒலியைத் தொடர்ந்து இயக்கவும்</string>
   <string name="morphe_video_background_playback_summary_on">சிறிய விண்டோ திறக்காதபோது, இயங்கிக் கொண்டிருக்கும் முழுத்திரை வீடியோவின் ஒலி நீங்கள் செயலியை விட்டு வெளியேறினாலும் தொடரும். அறிவிப்பிலிருந்து அதை நிறுத்தவும்</string>
   <string name="morphe_video_background_playback_summary_off">நீங்கள் செயலியை விட்டு வெளியேறும்போது முழுத்திரை வீடியோக்கள் நிறுத்தப்படும்</string>
   <string name="morphe_video_pip_skip_nsfw_title">NSFW வீடியோக்களைத் தவிர்க்கவும்</string>
@@ -606,4 +610,77 @@ Second \"item\" text"</string>
   <!-- Shared Reddit strings -->
   <string name="morphe_filters_saved">மாற்றங்களைப் பயன்படுத்த ஃபீடைப் புதுப்பிக்கவும்</string>
   <!-- misc.assistant.settingsAssistantPatch -->
+  <string name="morphe_settings_assistant_hint">உதாரணமாக: கீழ் பட்டையை வெளிப்படையாக மாற்றுவது, வீடியோக்கள் தானாக இயங்குவதை நிறுத்துவது</string>
+  <string name="morphe_settings_assistant_offtopic_note">%1$s செயலியைத் தனிப்பயனாக்கவும் மற்றும் மாற்றி அமைக்கவும் தேவையான அமைப்புகளை மட்டுமே என்னால் கண்டறிய முடிகிறது. \"promoted பதிவுகளை மறைக்கவும்\" அல்லது \"பட்டையை வெளிப்படையாக மாற்றவும்\" என்பது போன்றவற்றை முயற்சிக்கவும்.</string>
+  <string name="morphe_navigation_bar_tabs_ai_hint">ஒரு எடிட்டரைத் திறக்கிறது: வரிசையை மாற்ற பட்டன்களை இழுக்கவும், ஒன்றை மறைக்க Remove என்பதைத் தட்டவும், Search, Chat, Create அல்லது Inbox ஆகியவற்றை மீண்டும் கொண்டு வர Add-ஐப் பயன்படுத்தவும், அல்லது ஒரு கம்யூனிட்டி ஷார்ட்கட்டைச் சேர்க்கவும். சேமித்த பிறகு Reddit-ஐ மீண்டும் தொடங்கவும்.</string>
+  <string name="morphe_finer_text_size_ai_hint">85% முதல் 200% வரை நுணுக்கமான நிலைகளைக் கொண்ட Reddit-இன் உரை அளவு ஸ்லைடரைத் திறக்கிறது.</string>
+  <string name="morphe_reddit_builtin_dark_mode_title">இருண்ட பயன்முறை</string>
+  <string name="morphe_reddit_builtin_dark_mode_path">அமைப்புகள் &gt; இருண்ட பயன்முறை &gt; இருண்ட பயன்முறை</string>
+  <string name="morphe_reddit_builtin_dark_mode_does">Reddit-ஐ வெளிச்சம் மற்றும் இருண்ட நிலைகளுக்கு இடையே மாற்றுகிறது.</string>
+  <string name="morphe_reddit_builtin_auto_dark_mode_title">தானியங்கி இருண்ட பயன்முறை</string>
+  <string name="morphe_reddit_builtin_auto_dark_mode_path">அமைப்புகள் &gt; இருண்ட பயன்முறை &gt; தானியங்கி இருண்ட பயன்முறை</string>
+  <string name="morphe_reddit_builtin_auto_dark_mode_does">உங்கள் தொலைபேசியின் இருண்ட பயன்முறையைப் பின்பற்றுகிறது அல்லது சூரிய உதயம் மற்றும் மறைவின் போது மாறுகிறது.</string>
+  <string name="morphe_reddit_builtin_themes_title">வெளிச்சமான தீம் மற்றும் இருண்ட தீம்</string>
+  <string name="morphe_reddit_builtin_themes_path">அமைப்புகள் &gt; இருண்ட பயன்முறை &gt; வெளிச்சப் பயன்முறை / இருண்ட பயன்முறை</string>
+  <string name="morphe_reddit_builtin_themes_does">இரவு அல்லது மிட்நைட் (AMOLED) போன்ற ரெடிட்டின் வண்ணக் கருப்பொருளைத் தேர்ந்தெடுக்கிறது.</string>
+  <string name="morphe_reddit_builtin_default_view_title">இயல்பான காட்சி</string>
+  <string name="morphe_reddit_builtin_default_view_path">அமைப்புகள் &gt; காட்சி விருப்பங்கள் &gt; இயல்பான காட்சி</string>
+  <string name="morphe_reddit_builtin_default_view_does">ஃபீட்களை பெரிய கார்டுகளாக அல்லது சுருக்கமான வரிசைகளாகக் காட்டுகிறது.</string>
+  <string name="morphe_reddit_builtin_thumbnails_title">தம்புனைல்கள்</string>
+  <string name="morphe_reddit_builtin_thumbnails_path">அமைப்புகள் &gt; காட்சி விருப்பங்கள் &gt; தம்புனைல்கள்</string>
+  <string name="morphe_reddit_builtin_thumbnails_does">பதிவு தம்புனைல்களுக்கு எப்போதும் காட்டவும், ஒருபோதும் காட்ட வேண்டாம் அல்லது சமூகத்தைப் பின்பற்றவும்.</string>
+  <string name="morphe_reddit_builtin_show_mature_title">முதிர்ந்த உள்ளடக்கத்தைக் காட்டு</string>
+  <string name="morphe_reddit_builtin_show_mature_path">அமைப்புகள் &gt; காட்சி விருப்பங்கள் &gt; முதிர்ந்த உள்ளடக்கத்தைக் காட்டு</string>
+  <string name="morphe_reddit_builtin_show_mature_does">முதிர்ந்த (NSFW) பதிவுகளைக் காட்டுகிறது அல்லது மறைக்கிறது. உங்களுக்கு 18 வயதுக்கு மேல் என்பதை நீங்கள் உறுதிப்படுத்த வேண்டும்.</string>
+  <string name="morphe_reddit_builtin_blur_mature_title">முதிர்ந்த ஊடகத்தை மங்கலாக்கு</string>
+  <string name="morphe_reddit_builtin_blur_mature_path">அமைப்புகள் &gt; காட்சி விருப்பங்கள் &gt; நீங்கள் தட்டிப் பார்க்கும் வரை முதிர்ந்த ஊடகத்தை மங்கலாக்கு</string>
+  <string name="morphe_reddit_builtin_blur_mature_does">நீங்கள் தட்டிப் பார்க்கும் வரை முதிர்ந்த படங்கள் மற்றும் வீடியோக்களை மங்கலாக்குகிறது.</string>
+  <string name="morphe_reddit_builtin_low_data_title">குறைந்த தரவு பயன்முறை</string>
+  <string name="morphe_reddit_builtin_low_data_path">அமைப்புகள் &gt; தரவு பயன்பாடு &gt; குறைந்த தரவு பயன்முறை</string>
+  <string name="morphe_reddit_builtin_low_data_does">வீடியோக்கள், படங்கள் மற்றும் அனிமேஷன்களுக்குக் குறைந்த அளவு தரவைப் பயன்படுத்துகிறது.</string>
+  <string name="morphe_reddit_builtin_text_size_title">உரை அளவை அதிகரிக்கவும்</string>
+  <string name="morphe_reddit_builtin_text_size_path">அமைப்புகள் &gt; அணுகல்தன்மை &gt; உரை அளவை அதிகரிக்கவும்</string>
+  <string name="morphe_reddit_builtin_text_size_does">Reddit-இன் உரையை பெரியதாகவோ அல்லது சிறியதாகவோ மாற்றுகிறது.</string>
+  <string name="morphe_reddit_builtin_autoplay_videos_title">வீடியோ முன்னோட்டங்களை தானாகவே இயக்கு</string>
+  <string name="morphe_reddit_builtin_autoplay_videos_path">அமைப்புகள் &gt; அணுகல்தன்மை &gt; ஊடகம் மற்றும் அனிமேஷன்கள் &gt; வீடியோ முன்னோட்டங்களை தானாகவே இயக்கு</string>
+  <string name="morphe_reddit_builtin_autoplay_videos_does">வீடியோக்களை எப்போதும், வைஃபை-யில் மட்டும் அல்லது ஒருபோதும் இயக்காமல் தானாகவே இயக்குகிறது.</string>
+  <string name="morphe_reddit_builtin_autoplay_gifs_title">அனிமேஷன் படங்களை தானாகவே இயக்கு</string>
+  <string name="morphe_reddit_builtin_autoplay_gifs_path">அமைப்புகள் &gt; அணுகல்தன்மை &gt; ஊடகம் மற்றும் அனிமேஷன்கள் &gt; அனிமேஷன் படங்களை தானாகவே இயக்கு</string>
+  <string name="morphe_reddit_builtin_autoplay_gifs_does">GIF-களை தானாகவே இயக்குகிறது.</string>
+  <string name="morphe_reddit_builtin_reduce_motion_title">இயக்கத்தைக் குறைக்கவும்</string>
+  <string name="morphe_reddit_builtin_reduce_motion_path">அமைப்புகள் &gt; அணுகல்தன்மை &gt; மீடியா மற்றும் அனிமேஷன்கள் &gt; இயக்கத்தைக் குறைக்கவும்</string>
+  <string name="morphe_reddit_builtin_reduce_motion_does">அத்தியாவசியமற்ற அனிமேஷன்கள் மற்றும் திரை மாற்றங்களைக் குறைக்கிறது.</string>
+  <string name="morphe_reddit_builtin_language_title">மொழியும் மொழிபெயர்ப்புகளும்</string>
+  <string name="morphe_reddit_builtin_language_path">அமைப்புகள் &gt; மொழி அமைப்புகள் &gt; மொழியும் மொழிபெயர்ப்புகளும்</string>
+  <string name="morphe_reddit_builtin_language_does">ஆப் மொழி, நீங்கள் படிக்கும் மொழிகள் மற்றும் மொழிபெயர்ப்புகளை அமைக்கிறது.</string>
+  <string name="morphe_reddit_builtin_open_links_title">இணைப்புகளைத் திறக்கவும்</string>
+  <string name="morphe_reddit_builtin_open_links_path">அமைப்புகள் &gt; மேம்பட்டவை &gt; இணைப்புகளைத் திறக்கவும்</string>
+  <string name="morphe_reddit_builtin_open_links_does">இணைய இணைப்புகளை Reddit-க்கு உள்ளேயோ அல்லது உங்கள் இயல்புநிலை உலாவியிலோ திறக்கிறது.</string>
+  <string name="morphe_reddit_builtin_comment_sort_title">இயல்பான கருத்து வரிசையாக்கம்</string>
+  <string name="morphe_reddit_builtin_comment_sort_path">அமைப்புகள் &gt; மேம்பட்டவை &gt; இயல்பான கருத்து வரிசையாக்கம்</string>
+  <string name="morphe_reddit_builtin_comment_sort_does">கருத்துகளை இயல்பாகவே சிறந்தவை, முதன்மையானவை, புதியவை, பழையவை மற்றும் பலவற்றின் அடிப்படையில் வரிசைப்படுத்துகிறது.</string>
+  <string name="morphe_reddit_builtin_comment_jump_title">கருத்துத் தாவு பொத்தான்</string>
+  <string name="morphe_reddit_builtin_comment_jump_path">அமைப்புகள் &gt; மேம்பட்டவை &gt; கருத்துத் தாவு பொத்தான்</string>
+  <string name="morphe_reddit_builtin_comment_jump_does">அடுத்த முதன்மை நிலை கருத்துக்குத் தாவும் பொத்தானைக் காட்டுகிறது.</string>
+  <string name="morphe_reddit_builtin_keyword_highlights_title">கருத்து முக்கிய வார்த்தை முன்னிலைப்படுத்தல்கள்</string>
+  <string name="morphe_reddit_builtin_keyword_highlights_path">அமைப்புகள் &gt; மேம்பட்டவை &gt; கருத்து முக்கிய வார்த்தை முன்னிலைப்படுத்தல்கள்</string>
+  <string name="morphe_reddit_builtin_keyword_highlights_does">கருத்துகளில் உள்ள முக்கிய வார்த்தைகளை முன்னிலைப்படுத்துகிறது, அவற்றை நீங்கள் தேடத் தட்டலாம்.</string>
+  <string name="morphe_reddit_builtin_image_attribution_title">சேமிக்கப்பட்ட படத்தின் அங்கீகாரம்</string>
+  <string name="morphe_reddit_builtin_image_attribution_path">அமைப்புகள் &gt; மேம்பட்டவை &gt; சேமிக்கப்பட்ட படத்தின் பண்புக்கூறு</string>
+  <string name="morphe_reddit_builtin_image_attribution_does">நீங்கள் சேமிக்கும் அல்லது பகிரும் படங்களில் Reddit அங்கீகாரத்தைச் சேர்க்கிறது.</string>
+  <string name="morphe_reddit_builtin_notifications_title">அறிவிப்புகள்</string>
+  <string name="morphe_reddit_builtin_notifications_path">அமைப்புகள் &gt; கணக்கு அமைப்புகள் &gt; அறிவிப்புகளை நிர்வகித்தல்</string>
+  <string name="morphe_reddit_builtin_notifications_does">எந்த செய்திகள் மற்றும் செயல்பாடுகள் உங்களுக்கு புஷ் அல்லது இன்பாக்ஸ் அறிவிப்புகளை அனுப்ப வேண்டும் என்பதைத் தேர்வு செய்கிறது.</string>
+  <string name="morphe_reddit_builtin_chat_permissions_title">சாட் அனுமதிகள்</string>
+  <string name="morphe_reddit_builtin_chat_permissions_path">அமைப்புகள் &gt; கணக்கு அமைப்புகள் &gt; அரட்டை அனுமதிகள்</string>
+  <string name="morphe_reddit_builtin_chat_permissions_does">உங்களுக்கு யார் சாட்களையும் சாட் கோரிக்கைகளையும் அனுப்பலாம் என்பதைக் கட்டுப்படுத்துகிறது.</string>
+  <string name="morphe_reddit_builtin_muted_communities_title">மியூட் செய்யப்பட்ட சமூகங்கள்</string>
+  <string name="morphe_reddit_builtin_muted_communities_path">அமைப்புகள் &gt; கணக்கு அமைப்புகள் &gt; மியூட் செய்யப்பட்ட சமூகங்களை நிர்வகித்தல்</string>
+  <string name="morphe_reddit_builtin_muted_communities_does">உங்கள் ஃபீட்களில் வராதபடி நீங்கள் மியூட் செய்த சமூகங்களின் பட்டியலை இது காட்டுகிறது.</string>
+  <string name="morphe_reddit_builtin_blocked_accounts_title">தடுக்கப்பட்ட கணக்குகள்</string>
+  <string name="morphe_reddit_builtin_blocked_accounts_path">அமைப்புகள் &gt; கணக்கு அமைப்புகள் &gt; முடக்கப்பட்ட கணக்குகளை நிர்வகித்தல்</string>
+  <string name="morphe_reddit_builtin_blocked_accounts_does">நீங்கள் தடுத்த கணக்குகளின் பட்டியலைக் காட்டி அவற்றை நீக்க அனுமதிக்கிறது.</string>
+  <string name="morphe_reddit_builtin_account_title">கணக்கு அமைப்புகள்</string>
+  <string name="morphe_reddit_builtin_account_path">அமைப்புகள் &gt; கணக்கு அமைப்புகள்</string>
+  <string name="morphe_reddit_builtin_account_does">மின்னஞ்சல், கடவுச்சொல், இணைக்கப்பட்ட கணக்குகள் மற்றும் இருப்பிடம்.</string>
 </resources>

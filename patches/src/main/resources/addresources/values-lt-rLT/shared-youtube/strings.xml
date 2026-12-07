@@ -25,6 +25,7 @@ Second \"item\" text"</string>
 <resources>
   <!-- layout.theme.splashAnimationPatch -->
   <string name="morphe_splash_screen_style_title">Paleidimo animacija</string>
+  <string name="morphe_splash_screen_style_ai_hint">Animuotas logotipas, rodomas programelės paleidimo metu</string>
   <string name="morphe_splash_screen_style_entry_1">Išjungta</string>
   <string name="morphe_splash_screen_style_entry_2">Spalva</string>
   <string name="morphe_splash_screen_style_entry_3">Morphe spalvota versija</string>
@@ -34,6 +35,7 @@ Second \"item\" text"</string>
   <string name="morphe_restart_first_run">Paleiskite iš naujo, kad užbaigtumėte sąranką</string>
   <!-- layout.branding.baseCustomBrandingPatch -->
   <string name="morphe_custom_branding_name_title">Programos pavadinimas</string>
+  <string name="morphe_custom_branding_name_ai_hint">Pavadinimas, rodomas po programėlės piktogramos paleidimo ekrane</string>
   <!-- layout.theme.baseThemePatch -->
   <string name="morphe_theme_color_dark_title">Tamsiosios temos fonas</string>
   <string name="morphe_theme_color_dark_entry_2">Gryna juoda</string>
@@ -99,6 +101,7 @@ Patikrinkite, ar paketo pavadinimas teisingas ir ar programa įdiegta"</string>
 
 Norėdami pakeisti piktogramą visur, įdiekite pataisą iš naujo ir pakeiskite pataisos parinktį „Programos piktograma“"</string>
   <string name="morphe_custom_branding_notification_icon_title">Pranešimo piktograma</string>
+  <string name="morphe_custom_branding_notification_icon_ai_hint">Maža piktograma būsenos juostoje ir pranešimuose</string>
   <string name="morphe_custom_branding_notification_icon_entry_1">Atitikti programos piktogramą</string>
   <string name="morphe_custom_branding_notification_icon_entry_3">Morphe paleisti</string>
   <!-- misc.dns.checkWatchHistoryDomainNameResolutionPatch -->
@@ -110,6 +113,7 @@ Norėdami pakeisti piktogramą visur, įdiekite pataisą iš naujo ir pakeiskite
   <string name="morphe_spoof_video_streams_summary">"Išsprendžia atkūrimo problemas daugumai vartotojų, paprašydamas suderinamo vaizdo įrašų srauto
 
 Jei esate „YouTube Premium“ vartotojas, šis nustatymas gali būti nereikalingas"</string>
+  <string name="morphe_spoof_video_streams_ai_hint">Ištaiko vaizdo įrašus, kurie nenori groti, nuolat įkraunasi arba buferizuojasi, arba rodo grojimo klaidą arba pranešimą „turinys neprieinamus“</string>
   <string name="morphe_spoof_video_streams_no_clients_toast">Nepavyko gauti jokių kliento srautų</string>
   <!-- 'Default client' must use the same translation as morphe_spoof_video_streams_client_type_title -->
   <string name="morphe_spoof_video_streams_client_failing_dialog_title">Numatytasis klientas neveikia</string>
@@ -237,6 +241,7 @@ Norėdami prisijungti, žemiau spauskite „Tęsti“"</string>
   <string name="morphe_disable_notification_media_seekbar_title">Išjungti slankiklį</string>
   <string name="morphe_disable_notification_media_seekbar_summary">Neleidžia vilkti slankiklio užrakintame ekrane ir pranešimų skydelyje</string>
   <string name="morphe_seek_notification_media_prev_next_title">Ieškoti su mygtukais „Ankstesnis“ ir „Kitas“</string>
+  <string name="morphe_seek_notification_media_prev_next_ai_hint">Nustato, kad pranešimų ir užrakinto ekrano mygtukai perkeltų į pirmą arba paskutinį įrašą, vietoj to, kad keistų takelius</string>
   <string name="morphe_seek_notification_media_prev_next_summary">Medijos pranešimo, užrakinto ekrano ir ausinių valdikliai vietoj vaizdo įrašų keitimo atlieka paiešką</string>
   <string name="morphe_seek_notification_media_rewind_length_title">Gręžimo ilgis</string>
   <string name="morphe_seek_notification_media_rewind_length_summary">Ankstesnio mygtuko gręžimo sekundžių skaičius</string>
@@ -259,6 +264,7 @@ Norėdami prisijungti, žemiau spauskite „Tęsti“"</string>
   <string name="morphe_force_original_audio_summary">Visada leidžia originalų vaizdo įrašo garso takelį vietoj dubliuoto</string>
   <!-- misc.audio.silence.skipSilencePatch -->
   <string name="morphe_skip_silence_title">Praleisti tylą</string>
+  <string name="morphe_skip_silence_ai_hint">Praleidžia tylias vietas, kuriose nėra garso</string>
   <string name="morphe_skip_silence_summary">Automatiškai praleidžia tylos pauzes vaizdo įrašo garse</string>
   <string name="morphe_skip_silence_minimum_pause_title">Minimali pauzės trukmė</string>
   <string name="morphe_skip_silence_minimum_pause_summary">Sutrumpinamos tik tokios pauzės, kurios trunka bent tiek. Įsigalioja, kai prasideda kitas vaizdo įrašas</string>
@@ -316,6 +322,7 @@ Papraskaite dirbtinio intelekto pagalbą sutrumpinti kodą arba įklijuokite jį
   <string name="morphe_replace_links_with_shortener_summary">Kite vaizdo įrašus, kad būtų naudojamas trumpintas \"youtu.be\" URL formatas</string>
   <!-- video.quality.rememberVideoQualityPatch -->
   <string name="morphe_remember_video_quality_last_selected_title">Įsiminti vaizdo kokybę</string>
+  <string name="morphe_remember_video_quality_last_selected_ai_hint">Išlaiko pasirinktą raišką, nepriklausomai nuo to, ar programėlė ją keičia</string>
   <string name="morphe_remember_video_quality_last_selected_summary">Jūsų rankenai pasirinkta kokybė bus taikoma visiems būsimiems vaizdo įrašams</string>
   <string name="morphe_remember_video_quality_last_selected_toast_title">Pranešimai apie kokybės pakeitimą</string>
   <string name="morphe_remember_video_quality_last_selected_toast_summary">Rodo pranešimą, kai yra išsaugota nauja numatytinė kokybė</string>
@@ -370,6 +377,7 @@ Bakstelėkite čia, kad atsisiųstumėte PotHelper"</string>
   <string name="morphe_external_potoken_provider_expired_dialog_turn_on">Įjungti</string>
   <!-- misc.spoof.appversion.spoofAppVersionPatch -->
   <string name="morphe_spoof_app_version_title">Maskuoti programos versiją</string>
+  <string name="morphe_spoof_app_version_ai_hint">Grąžina senesnį programėlės vaizdą ir išdėstymą</string>
   <string name="morphe_spoof_app_version_summary">Apgauna serverį, kad jis manytų, jog naudojate senesnę programos versiją, siekiant atkurti senosios sąsajos funkcijas</string>
   <string name="morphe_spoof_app_version_user_dialog_message">"Programos versija bus apgaunama kaip senesnė versija.
 
@@ -480,6 +488,7 @@ Jei vėliau išjungiate, rekomenduojama išvalyti programos duomenis, kad būtų
   <string name="morphe_change_start_page_entry_search">Ieškoti</string>
   <string name="morphe_change_start_page_entry_subscriptions">Prenumeratos</string>
   <string name="morphe_change_start_page_title">Pradinis puslapis</string>
+  <string name="morphe_change_start_page_ai_hint">Kuri skirtukas arba puslapis atsidaro programai paleidus, pavyzdžiui, \"Prenumeratos\", \"Tyrinėti“ arba „Biblioteka“</string>
   <string name="morphe_action_buttons_screen_title">Veiksmo mygtukai</string>
   <string name="morphe_flyout_menu_screen_title">Išskleidžiamas meniu</string>
   <string name="morphe_miniplayer_screen_title">Miniplayeris</string>
@@ -492,6 +501,7 @@ Jei vėliau išjungiate, rekomenduojama išvalyti programos duomenis, kad būtų
   <string name="morphe_download_force_4k_title">Pristygstyti 4K atsisiuntimo galimybę</string>
   <string name="morphe_glass_opacity_title">Stiklo skaidrumas</string>
   <string name="morphe_header_logo_title">Antraštės logotipas</string>
+  <string name="morphe_header_logo_ai_hint">Logotipas viršutiniame kairiajame pagrindinio ekrano kampe</string>
   <string name="morphe_hide_action_bar_title">Slėpti veiksmų juostą</string>
   <string name="morphe_hide_cast_button_title">Paslėpti transliacijos mygtuką</string>
   <string name="morphe_hide_comments_button_title">Paslėpti komentarų mygtuką</string>

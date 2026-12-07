@@ -562,17 +562,22 @@ Second \"item\" text"</string>
 该数据库根据 ODC 开放数据库许可 (ODbL) 授权。来自 xoundbyte 的 Soul Over AI 的条目根据 CC BY 4.0 授权。不隶属于或由 SoundProof 或 Soul Over AI 背书。"</string>
   <!-- layout.animatedartwork.animatedArtworkPatch -->
   <string name="morphe_music_animated_artwork_screen_title">动态封面</string>
-  <string name="morphe_music_animated_artwork_screen_summary">在播放器中显示 Spotify 和 Apple Music 的动态封面</string>
+  <string name="morphe_music_animated_artwork_screen_summary">在播放器中显示 Spotify、Apple Music 和 Yandex Music 的动态封面</string>
   <string name="morphe_music_spotify_canvas_title">Spotify Canvas</string>
-  <string name="morphe_music_spotify_canvas_summary">如果歌曲包含 Spotify Canvas，则将其显示为播放器的背景。需要 Spotify 令牌。每首歌曲的标题和艺术家将发送至 Spotify</string>
+  <string name="morphe_music_spotify_canvas_summary">如果歌曲具有 Spotify Canvas，则将其显示为播放器的背景。需要 Spotify 令牌</string>
   <string name="morphe_music_animated_artwork_spotify_token_title">Spotify 令牌</string>
   <string name="morphe_music_animated_artwork_spotify_token_summary">Spotify 的 sp_dc cookie。Spotify 歌词使用相同的令牌</string>
   <string name="morphe_music_animated_artwork_spotify_token_summary_rejected">Spotify 不再接受此令牌。点击以粘贴新的 sp_dc cookie</string>
+  <string name="morphe_music_yandex_music_video_shot_title">Yandex Music 视频片段</string>
+  <string name="morphe_music_yandex_music_video_shot_summary">如果歌曲具有 Yandex Music 视频片段，则将其显示为播放器的背景。并非所有国家/地区均可用</string>
+  <string name="morphe_music_artwork_background_brightness_title">背景视频亮度</string>
   <string name="morphe_music_apple_music_artwork_title">Apple Music 动态封面</string>
-  <string name="morphe_music_apple_music_artwork_summary">如果在播放器中播放的专辑拥有动态封面，则显示 Apple Music 的动态专辑封面。每首歌的标题、艺术家和专辑信息将被发送至 Apple Music</string>
+  <string name="morphe_music_apple_music_artwork_summary">如果专辑具有动态封面，则在播放器中显示 Apple Music 的动态专辑封面</string>
   <string name="morphe_music_animated_artwork_priority_title">首选封面</string>
   <string name="morphe_music_animated_artwork_priority_entry_spotify_canvas">Spotify Canvas</string>
   <string name="morphe_music_animated_artwork_priority_entry_apple_music">Apple Music</string>
+  <string name="morphe_music_animated_artwork_priority_entry_yandex_music">Yandex Music</string>
+  <string name="morphe_music_animated_artwork_about_summary">&lt;b&gt;Spotify Canvas&lt;/b&gt;&lt;br&gt;将循环播放的 Canvas 视频显示为播放器背景。使用与 Spotify 歌词相同的 Spotify 令牌。&lt;br&gt;&lt;br&gt;&lt;b&gt;Apple Music 封面&lt;/b&gt;&lt;br&gt;在播放器封面之上显示动态专辑封面。&lt;br&gt;&lt;br&gt;&lt;b&gt;Yandex Music 视频片段&lt;/b&gt;&lt;br&gt;将循环播放的视频片段显示为播放器背景。无需账号，但 Yandex Music 并非在所有国家/地区都可用。&lt;br&gt;&lt;br&gt;&lt;b&gt;首选封面&lt;/b&gt;&lt;br&gt;如果启用了多个选项，当歌曲拥有相应封面时将使用首选封面。当播放器显示视频时，不会显示动态封面。&lt;br&gt;&lt;br&gt;&lt;b&gt;免责声明&lt;/b&gt;&lt;br&gt;Spotify Canvas 通过您的 Spotify 账户使用非官方的 Spotify API。请谨慎使用。</string>
   <!-- layout.lyrics.lyricsPatch -->
   <string name="morphe_music_lyrics_device_unavailable">此设备文件不支持歌词。</string>
   <string name="morphe_music_lyrics_enabled_title">使用第三方歌词</string>
@@ -656,6 +661,9 @@ Second \"item\" text"</string>
   <string name="morphe_music_lyrics_cache_offsets_cleared">临时偏移已清除</string>
   <string name="morphe_music_lyrics_cache_confirm_all">删除保存在此设备上的 %1$s MB (%2$s 项) 所有缓存歌词数据？</string>
   <string name="morphe_music_token_dialog_get_token">获取令牌</string>
+  <string name="morphe_music_token_dialog_log_in">登录</string>
+  <string name="morphe_music_cookie_login_continue">继续</string>
+  <string name="morphe_music_cookie_login_no_webview">Android System WebView 不可用。请安装或启用它以进行登录</string>
   <string name="morphe_music_apple_music_token_title">Apple Music 媒体用户令牌</string>
   <string name="morphe_music_apple_music_token_dialog_instruction">"粘贴来自 music.apple.com 的 media-user-token cookie
 
@@ -667,17 +675,31 @@ Second \"item\" text"</string>
   <string name="morphe_music_apple_music_token_toast_cleared">Apple Music：media-user-token 已清除</string>
   <string name="morphe_music_apple_music_token_toast_invalid">Apple Music：无效媒体用户令牌 - 请检查并重试</string>
   <string name="morphe_music_spotify_token_title">Spotify SpDc</string>
-  <string name="morphe_music_spotify_token_dialog_instruction">"粘贴来自 Spotify 的 sp_dc cookie。
+  <string name="morphe_music_spotify_token_dialog_instruction">"点击“登录”以登录 Spotify，或粘贴来自 Spotify 的 sp_dc cookie。
 
-步骤：
+粘贴 cookie 的步骤：
 1. 在 open.spotify.com 登录
-2. 打开 DevTools → 应用程序 → Cookie → open.spotify.com
+2. 打开 DevTools → Application → Cookies → open.spotify.com
 3. 复制 \"sp_dc\" 的值"</string>
+  <string name="morphe_music_spotify_login_title">登录 Spotify</string>
+  <string name="morphe_music_spotify_login_confirm">"Spotify 登录页面将在本应用中打开，登录后 sp_dc cookie 将被保存。
+
+以这种方式使用 Spotify 账户不被 Spotify 使用条款所认可，Spotify 可能会封禁或禁用该账户。
+
+请使用电子邮件和密码或登录码登录。使用 Google、Facebook 或 Apple 登录在此可能无法正常工作。"</string>
   <string name="morphe_music_spotify_token_toast_saved">Spotify：sp_dc 已保存</string>
   <string name="morphe_music_spotify_token_toast_cleared">Spotify：sp_dc 已清除</string>
   <string name="morphe_music_spotify_token_toast_rejected">Spotify：sp_dc 不再有效。请在设置中粘贴一个新的</string>
   <string name="morphe_music_spotify_token_toast_invalid">Spotify：无效 sp_dc - 请检查并重试</string>
   <string name="morphe_music_apple_token_optional_hint">Apple Music 令牌是可选的。没有它时，将使用 Lyrically 作为后备方案。</string>
+  <string name="morphe_music_spicylyrics_key_title">Spicy Lyrics 客户端密钥</string>
+  <string name="morphe_music_spicylyrics_key_dialog_instruction">"从 Spicy Lyrics 应用目录中添加 Morphe，然后粘贴您收到的客户端密钥。
+
+请使用可发布密钥 (sl_pk_...)。切勿输入密钥 (sl_sk_...) - 密钥必须保存在服务器上。"</string>
+  <string name="morphe_music_spicylyrics_key_toast_saved">Spicy Lyrics：客户端密钥已保存</string>
+  <string name="morphe_music_spicylyrics_key_toast_cleared">Spicy Lyrics：客户端密钥已清除</string>
+  <string name="morphe_music_spicylyrics_key_toast_invalid">Spicy Lyrics：客户端密钥无效 - 请使用以 sl_pk_ 开头的可发布密钥</string>
+  <string name="morphe_music_spicylyrics_key_optional_hint">密钥是可选的。如果不提供，将使用 RMM Revival 作为后备</string>
   <string name="morphe_music_deezer_arl_title">Deezer ARL</string>
   <string name="morphe_music_deezer_arl_dialog_instruction">"粘贴来自 Deezer 的 arl cookie。
 
@@ -730,7 +752,7 @@ Second \"item\" text"</string>
   <string name="morphe_music_lyrics_fullscreen_exit">退出全屏</string>
   <string name="morphe_music_lyrics_allow_transliteration_title">启用意译</string>
   <string name="morphe_music_lyrics_allow_transliteration_summary">允许来自歌词源的非拉丁读音；关闭时，仅保留拉丁字母、带重音的字母和声调数字</string>
-  <string name="morphe_music_lyrics_local_romanization_summary">读取时间对齐歌词（词同步开启）中的每个词；韩语无需下载；十四个脚本共享一个CLDR下载；当Rime词表的词表覆盖该语言时，汉字由Rime词表读取</string>
+  <string name="morphe_music_lyrics_local_romanization_summary">读取时间轴歌词的每个词（开启词级同步）；韩语无需下载；二十三种脚本共用一个 CLDR 下载；当 Rime 词库的词表覆盖该语言时，汉字由 Rime 词库读取</string>
   <string name="morphe_music_lyrics_local_romanization_download_started">正在下载读音字典……</string>
   <string name="morphe_music_lyrics_local_romanization_dict_ready">读音已就绪（%s 条记录）</string>
   <string name="morphe_music_lyrics_local_romanization_dict_failed">下载失败 - 请关闭后重新开启以重试</string>
@@ -741,6 +763,9 @@ Second \"item\" text"</string>
   <string name="morphe_music_lyrics_japanese_dict_engine_title">优先级 &amp; 回退顺序</string>
   <string name="morphe_music_lyrics_japanese_engine_kuromoji_first">Kuromoji 优先（SudachiDict 回退）</string>
   <string name="morphe_music_lyrics_japanese_engine_sudachi_first">SudachiDict 优先（Kuromoji 回退）</string>
+  <string name="morphe_music_lyrics_cldr_style_title">CLDR 读取风格</string>
+  <string name="morphe_music_lyrics_cldr_style_bgn_first">BGN/PCGN 优先级（普通读取，无学术标记）</string>
+  <string name="morphe_music_lyrics_cldr_style_standard_first">CLDR 标准优先级（学术转写）</string>
   <string name="morphe_music_lyrics_custom_font_title">自定义歌词字体</string>
   <string name="morphe_music_lyrics_custom_font_summary_default">默认系统字体（点击上传 .ttf 或 .otf 字体文件）</string>
   <string name="morphe_music_lyrics_custom_font_summary_active">当前字体：%s</string>
@@ -825,9 +850,10 @@ Second \"item\" text"</string>
   <string name="morphe_music_lyrics_local_romanization_dict_unidict">中文及粤语字（UniDict，约8 MB）</string>
   <string name="morphe_music_lyrics_local_romanization_dict_chinese">中文词（pinyin-pro，约17 MB）</string>
   <string name="morphe_music_lyrics_local_romanization_dict_jieba">中文分词 (jieba, ~5 MB)</string>
-  <string name="morphe_music_lyrics_local_romanization_dict_cldr">希腊语、斯拉夫西里尔字母（包括俄语、乌克兰语、保加利亚语、塞尔维亚语、白俄罗斯语、马其顿语）、格鲁吉亚语、亚美尼亚语、希伯来语、阿拉伯语、阿姆哈拉语和叙利亚语意译（CLDR，约0.5 MB）</string>
+  <string name="morphe_music_lyrics_local_romanization_dict_cldr">希腊语、斯拉夫西里尔字母（包括俄语、乌克兰语、保加利亚语、塞尔维亚语、白俄罗斯语、马其顿语）、格鲁吉亚语、亚美尼亚语、希伯来语、阿拉伯语、阿姆哈拉语、叙利亚语以及九种印度文字（天城文、孟加拉文、古吉拉特文、古木基文、卡纳达文、马拉雅拉姆文、奥里亚文、泰米尔文、泰卢固文）的转写；可选 BGN/PCGN 阅读风格 (CLDR, ~0.5 MB)</string>
   <string name="morphe_music_lyrics_local_romanization_dict_stopwords_iso">ISO 停用词：58 种语言的功能词，用于词云 (~0.2 MB)</string>
   <string name="morphe_music_lyrics_local_romanization_dict_proper_nouns">专有名词：400 多种语言的人名、地名和组织名称，用于词云 (~68 MB)</string>
+  <string name="morphe_music_lyrics_local_romanization_dict_thai">用于本地分词的泰语词汇 + RTGS (PyThaiNLP words_th, ~1 MB)</string>
   <string name="morphe_music_lyrics_local_romanization_dict_building">正在读取 %1$s：%2$s%%</string>
   <string name="morphe_music_lyrics_show_refresh_button_title">显示刷新按钮</string>
   <string name="morphe_music_lyrics_show_refresh_button_summary">点击切换下一个歌词候选项；长按通过歌曲标题和歌手搜索歌词</string>
@@ -917,8 +943,8 @@ Second \"item\" text"</string>
   <string name="morphe_music_lyrics_text_filter_summary">仅应用于原始歌词文本的正则表达式（不应用于翻译或音译）。留空以禁用</string>
   <string name="morphe_music_lyrics_credit_line_regex_title">信息行标记</string>
   <string name="morphe_music_lyrics_credit_line_regex_summary">如果歌词被错误地过滤到底部，请调整或清除此项。以逗号分隔的标记：包含标记且后跟冒号的行会作为署名信息显示在底部。留空以禁用</string>
-  <string name="morphe_music_lyrics_force_capitalize_title">首字母大写</string>
-  <string name="morphe_music_lyrics_force_capitalize_summary">将每行歌词的首字母大写</string>
+  <string name="morphe_music_lyrics_force_capitalize_title">文本规范化</string>
+  <string name="morphe_music_lyrics_force_capitalize_summary">规范化歌词的大小写：每行首字母、代词 \"I\" 以及常见的拉丁、西里尔和希腊语缩写，同时保持 i.e./e.g./т.д./π.χ. 为小写，并保留特意混用大小写的单词不变</string>
   <string name="morphe_music_lyrics_strip_trailing_punctuation_title">移除末尾标点</string>
   <string name="morphe_music_lyrics_strip_trailing_punctuation_summary">移除歌词行末尾的句号、逗号、冒号和分号。保留问号、感叹号、省略号、引号和括号</string>
   <string name="morphe_music_lyrics_han_form_title">中文形式转换</string>
@@ -948,6 +974,7 @@ Second \"item\" text"</string>
   <string name="morphe_music_lyrics_romanization_target_language">"罗马化或转写目标语言：
 %s"</string>
   <string name="morphe_music_lyrics_translate_failed">无法翻译歌词</string>
+  <string name="morphe_music_lyrics_translate_failed_reason">无法翻译歌词：%s</string>
   <string name="morphe_music_lyrics_romanize_hide">已音译</string>
   <string name="morphe_romanize_language_DEFAULT">自动</string>
   <string name="morphe_music_lyrics_romanizing">正在音译…</string>
@@ -984,6 +1011,7 @@ Second \"item\" text"</string>
   <string name="morphe_music_lyrics_source_advice_summary">仅启用您使用的提供者，或保留默认值 - 频繁请求可能会压垮小型社区歌词网站</string>
   <string name="morphe_music_lyrics_hide_info_title">隐藏署名行</string>
   <string name="morphe_music_lyrics_hide_info_summary">隐藏显示在歌词下方的署名行</string>
+  <string name="morphe_music_lyrics_save_not_allowed">Spicy Lyrics 不允许将歌词导出到文件</string>
   <string name="morphe_music_lyrics_swap_trans_roma_title">交换翻译和音译</string>
   <string name="morphe_music_lyrics_swap_trans_roma_summary">将翻译移至歌词上方；读音和罗马字保持在下方</string>
   <string name="morphe_music_lyrics_alignment_mode_title">歌词对齐方式</string>
@@ -1006,6 +1034,7 @@ Second \"item\" text"</string>
   <string name="morphe_music_lyrics_ai_prompt_dialog_hint">占位符：{task}、{language}、{title}、{artist}、{count}、{lines}。未知占位符将按原样保留</string>
   <string name="morphe_music_lyrics_ai_prompt_toast_endpoint_invalid">设置已保存，但 AI 端点尚不可用</string>
   <string name="morphe_music_lyrics_ai_config_toast_saved">设置已保存</string>
+  <string name="morphe_music_lyrics_ai_config_toast_slot_saved">已保存至 %1$s 插槽</string>
   <string name="morphe_music_lyrics_ai_config_toast_reset">设置已重置为默认</string>
   <string name="morphe_music_lyrics_ai_config_status_invalid_url">基础 URL 必须以 http:// 或 https:// 开头</string>
   <string name="morphe_music_lyrics_ai_config_status_invalid">设置不完整或被提供商拒绝</string>
@@ -1028,8 +1057,11 @@ Second \"item\" text"</string>
   <string name="morphe_music_lyrics_ai_config_extra_headers_label">额外请求头（可选JSON）</string>
   <string name="morphe_music_lyrics_ai_config_extra_headers_hint">引号名称和值，例如 {\"api-key\": \"abc\"}。包含/ : 或数字的未引用值将被拒绝。空值将移除标头。</string>
   <string name="morphe_music_lyrics_ai_config_extra_body_hint">引号名称和值，例如 {\"temperature\": 0.3}。包含/或: 的未引用值将被拒绝。模型和消息不能在此处设置。</string>
+  <string name="morphe_music_lyrics_ai_config_protocol_label">协议</string>
+  <string name="morphe_music_lyrics_ai_config_protocol_title">选择协议</string>
   <string name="morphe_music_lyrics_ai_config_reasoning_effort">推理强度</string>
   <string name="morphe_music_lyrics_ai_config_reasoning_effort_default">默认</string>
+  <string name="morphe_music_lyrics_ai_config_reasoning_effort_xhigh">极高</string>
   <string name="morphe_music_lyrics_ai_config_deepl_key_label">身份验证密钥（免费版或专业版）</string>
   <string name="morphe_music_lyrics_ai_section_failed">AI 无法检测到此曲目的段落</string>
   <string name="morphe_music_lyrics_ai_section_detecting">检测中</string>
@@ -1134,9 +1166,8 @@ Second \"item\" text"</string>
   <string name="morphe_music_smart_loudness_auto_limit_summary">将增益限制在 +2 dB。若不启用此项且增益较高，则需要确认</string>
   <string name="morphe_music_smart_loudness_confirm_gain">将安静曲目的增益提升至 +%s dB？大音量部分将被压缩，且交叉渐变会限制重叠曲目，但音频仍可能出现削波和失真。</string>
   <string name="morphe_music_smart_loudness_song_boost">歌曲音量提升</string>
-  <string name="morphe_music_smart_loudness_song_boost_summary">提升所有歌曲的音量，最高可达两倍振幅 (+6 dB)。大音量部分将被压缩</string>
-  <string name="morphe_music_smart_loudness_song_boost_confirm">将所有歌曲提升 %s%%？大音量部分将被压缩，但音频仍可能失真。高音量可能会损害您的听力、扬声器和耳机。</string>
-  <string name="morphe_music_smart_loudness_confirm_gain">将安静曲目的音量提升至 +%1$s dB？大音量部分将被压缩，且交叉淡入淡出将限制重叠曲目，但音频仍可能出现削波和失真。</string>
+  <string name="morphe_music_smart_loudness_song_boost_summary">请求最高两倍的信号幅度 (+6 dB)。较高的增益可能会导致削波，尤其是在大音量的轨道上。</string>
+  <string name="morphe_music_smart_loudness_song_boost_confirm">将所有歌曲提升 %s%%？较高的增益可能会导致削波和失真。高音量可能会损害您的听力、扬声器和耳机。</string>
   <!-- interaction.downloads.smartDownloadsPatch -->
   <string name="morphe_music_smart_downloads_screen_title">智能下载</string>
   <string name="morphe_music_smart_downloads_screen_summary">自动下载您经常播放的歌曲</string>

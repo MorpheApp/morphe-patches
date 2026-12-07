@@ -258,6 +258,21 @@ Folder de export: %s"</string>
   <string name="morphe_mark_as_watched_flyout_action">Marchează ca vizionat</string>
   <string name="morphe_mark_as_watched_done">Marcat ca vizionat</string>
   <string name="morphe_mark_as_watched_failed">Nu a putut fi marcat ca vizionat</string>
+  <!-- interaction.videobookmarks.videoBookmarksPatch -->
+  <string name="morphe_video_bookmarks_button_title">Afișează butonul Marcaj</string>
+  <string name="morphe_video_bookmarks_button_summary">Apasă pentru a marca momentul actual al videoclipului, apasă și menține pentru a afișa marcajele videoclipului</string>
+  <string name="morphe_video_bookmarks_library_button_title">Afișează butonul Toate marcajele</string>
+  <string name="morphe_video_bookmarks_library_button_summary">Apasă pentru a afișa marcajele tuturor videoclipurilor</string>
+  <string name="morphe_video_bookmarks_library_title">Toate marcajele</string>
+  <string name="morphe_video_bookmarks_library_summary">Afișează, redenumește și șterge marcajele tuturor videoclipurilor</string>
+  <string name="morphe_video_bookmarks_title">Marcaje</string>
+  <string name="morphe_video_bookmarks_search_hint">Caută videoclipuri și marcaje</string>
+  <string name="morphe_video_bookmarks_empty">Nu există încă marcaje. Apasă butonul Marcaj din playerul video pentru a marca momentul actual</string>
+  <string name="morphe_video_bookmarks_no_results">Nu au fost găsite marcaje</string>
+  <string name="morphe_video_bookmarks_added">Adăugat la marcaje la %s</string>
+  <string name="morphe_video_bookmarks_already_added">Deja marcat la %s</string>
+  <string name="morphe_video_bookmarks_label_hint">Numele marcajului</string>
+  <string name="morphe_video_bookmarks_delete">Șterge</string>
   <!-- interaction.nativeplaylistqueue.nativePlaylistQueuePatch -->
   <string name="morphe_native_playlist_queue_clear">Golește coada</string>
   <string name="morphe_native_playlist_queue_cleared">Coada a fost golită</string>
@@ -852,6 +867,7 @@ O transcriere trebuie să fie disponibilă. Formatele SRT și WebVTT utilizează
   <string name="morphe_copy_transcript_timestamps_summary">Fiecare linie a unei transcrieri copiate începe cu marcajul temporal</string>
   <string name="morphe_copy_transcript_chapters_title">Include capitolele</string>
   <string name="morphe_copy_transcript_chapters_summary">O transcriere copiată are titlul fiecărui capitol înainte de liniile sale</string>
+  <string name="morphe_copy_transcript_chapter_number">Capitolul %1$d</string>
   <string name="morphe_copy_transcript_language_title">Limbă</string>
   <string name="morphe_copy_transcript_auto_generated">%s (generat automat)</string>
   <!-- layout.captions.preferredCaptionLanguagePatch -->
@@ -1099,6 +1115,8 @@ Aspect pentru automotive
   <string name="morphe_enhanced_ambient_mode_smoothing_summary">Timpul necesar pentru ca lumina să urmărească videoclipul. Cu valoarea 0, aceasta îl urmărește îndeaproape</string>
   <string name="morphe_enhanced_ambient_mode_strength_title">Intensitatea luminii</string>
   <string name="morphe_enhanced_ambient_mode_strength_summary">Cât de intensă este lumina pe pagina ceasului și pe barele negre</string>
+  <string name="morphe_interface_ambient_colors_title">Culori ambientale ale interfeței</string>
+  <string name="morphe_interface_ambient_colors_summary">Colorează partea superioară a paginilor de start și de canal cu o strălucire soft provenită din miniaturile, bannerul sau avatarul acestora</string>
   <string name="morphe_shorts_ambient_mode_title">Modul ambient pentru Shorts</string>
   <string name="morphe_shorts_ambient_mode_summary">Umple zonele întunecate din jurul Shorts cu o strălucire soft în culorile videoclipului</string>
   <!-- layout.hide.autoplaypreview.hideAutoplayPreviewPatch -->
@@ -1964,6 +1982,9 @@ Lista este descărcată de pe GitHub și videoclipurile sunt filtrate pe dispozi
   <!-- misc.playercontrols.legacyPlayerControlsPatch -->
   <string name="morphe_restore_old_player_buttons_title">Restaurare stil butoane player vechi</string>
   <string name="morphe_restore_old_player_buttons_summary">Restabilește comenzile playerului video îndrăznețe la stilul vizual mai vechi, mai subțire</string>
+  <!-- misc.privacy.disablePostHistoryPatch -->
+  <string name="morphe_disable_post_history_title">Dezactivare istoric postări</string>
+  <string name="morphe_disable_post_history_summary">Postările din comunitate pe care le deschizi sau pe lângă care derulezi nu sunt adăugate în istoricul tău YouTube</string>
   <!-- misc.privacy.ghostplay.ghostPlayPatch -->
   <string name="morphe_ghost_play_screen_title">Modul Ghost</string>
   <string name="morphe_ghost_play_screen_ai_hint">Redare privată în mod incognito, care menține vizionările în afara istoricului și a sugestiilor din feed</string>

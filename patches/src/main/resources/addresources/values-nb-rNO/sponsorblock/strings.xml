@@ -21,6 +21,7 @@ Second \"item\" text"</string>
 -->
 <resources>
   <string name="morphe_sb_enabled_title">Aktiver SponsorBlock</string>
+  <string name="morphe_sb_enabled_ai_hint">Hopp over sponsorer, introer, outroer og andre segmenter automatisk</string>
   <string name="morphe_sb_enabled_summary">SponsorBlock er et crowdsourcet system for å hoppe over irriterende deler av YouTube-videoer</string>
   <string name="morphe_sb_voting_button_title">Vis avstemmingsknapp</string>
   <string name="morphe_sb_voting_button_summary">Legger til en knapp for å stemme opp eller ned segmenter</string>
@@ -154,6 +155,7 @@ Eksisterer allerede"</string>
   <string name="morphe_sb_vote_failed_timeout">Kunne ikke stemme på segment (API-timeout)</string>
   <string name="morphe_sb_vote_failed_unknown_error">Kunne ikke stemme på segment (status: %1$s %2$s)</string>
   <string name="morphe_sb_vote_failed_forbidden">Kunne ikke stemme på segment: %s</string>
+  <string name="morphe_sb_vote_title">Stem på segmenter</string>
   <string name="morphe_sb_vote_category">Endre kategori</string>
   <string name="morphe_sb_vote_no_segments">Det er ingen segmenter å stemme på</string>
   <!-- A segment start and end time, such as "02:10 to 03:40". -->

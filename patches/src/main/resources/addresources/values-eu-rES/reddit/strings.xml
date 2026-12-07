@@ -139,6 +139,7 @@ Second \"item\" text"</string>
   <string name="morphe_keep_feed_position_summary">Postu, irudi edo bideo bat itxi ondoren, feed-a leku berean mantentzen du, irekitako postua goialdera mugitu beharrean</string>
   <!-- layout.flair.flairFiltersPatch -->
   <string name="morphe_flair_filters_title">Flair-irako iragazkiak</string>
+  <string name="morphe_flair_filters_ai_hint">Blokeatu edo mutatu gai-etiketa zehatzak dituzten postak subreddit batean</string>
   <string name="morphe_flair_filters_summary">Ezagutzaile baten flair-a duten feed-eko postak ezkutatu. Kok تطابق-ak maiuskulak eta txikulak ez ditu kontuan hartzen</string>
   <string name="morphe_flair_filters_hint">komunitatea::markatzailea</string>
   <string name="morphe_flair_filters_empty">Ez da flair-irako iragazkiik</string>
@@ -267,6 +268,7 @@ Second \"item\" text"</string>
   <string name="morphe_swipe_up_for_comments_summary">Media-ikusgarrian gora irroisteak komentarioak irekitzen ditu hurrengo postuaren ordez. Irrosi albo ownitzeko hurrengo postuari joateko</string>
   <!-- layout.modern.disableModernHomePatch -->
   <string name="morphe_disable_modern_home_title">Desaktibatu etxeko UI moderno</string>
+  <string name="morphe_disable_modern_home_ai_hint">Itzuli Home feed-eko diseinu klasikoa, \"Zuretzat\" eta \"Jarraitu\" fitxak gabe</string>
   <!-- layout.modern.hideHomeTabsPatch -->
   <string name="morphe_hide_following_tab_title">Ezkutatu Jarraitzen fitxala</string>
   <string name="morphe_hide_following_tab_summary">Ezkutatzen du etxeko feed-eko Jarraitzen fitxala</string>
@@ -495,6 +497,7 @@ Aplikazioan ezin da haudesgaitu. Aplikazioaren datuak garbitzeak bakarrik undo e
   <string name="morphe_theme_accent_color_title">Azentu-kolore pertsonalizatua</string>
   <string name="morphe_theme_accent_color_summary">Estekien, nabarmenen, botoi positiboen laranja kolorearen eta botoi betetuen kolorea</string>
   <string name="morphe_theme_dark_title">Gaia iluna: atzeko plano nagusia</string>
+  <string name="morphe_theme_dark_ai_hint">Aldatu modo iluneko orrian kolorea, AMOLED beltz purua edo Catppuccin barne</string>
   <string name="morphe_theme_dark_summary">Feed-en, postuen eta komentarioen atzean</string>
   <string name="morphe_theme_dark_color_title">Atzeko plano iluna pertsonalizatua</string>
   <string name="morphe_theme_dark_color_summary">Gai ilunaren atzeko planoaren kolorea</string>
@@ -520,6 +523,7 @@ Aplikazioan ezin da haudesgaitu. Aplikazioaren datuak garbitzeak bakarrik undo e
   <string name="morphe_video_pip_summary_on">Pantaila osoko bideo bat erreproduzitzen ari zaren bitartean aplikazioa utzi honek leiho txiki batean irekiko du</string>
   <string name="morphe_video_pip_summary_off">Pantaila osoko bideoak pausedu egiten dira aplikazioa utzi zuenean</string>
   <string name="morphe_video_background_playback_title">Atzeko planoko erreprodukzioa</string>
+  <string name="morphe_video_background_playback_ai_hint">Jarrai bideoaren soinua entzuten pantaila txita dagoen bitartean edo aplikazioak aldatu ondoren</string>
   <string name="morphe_video_background_playback_summary_on">Leiho txikirik ez den irekitzen ownon, pantaila osoko bideo batek bere soinua mantentzen du aplikazioa utzi ondoren. Pausedu jak notification-tik</string>
   <string name="morphe_video_background_playback_summary_off">Pantaila osoko bideoak gelditu egiten dira aplikazioa utzi zuenean</string>
   <string name="morphe_video_pip_skip_nsfw_title">Saltatu NSFW bideoak</string>
@@ -662,4 +666,77 @@ Bertsio zaharragoa erabiltzeko, Reddit &lt;b&gt;desinstalatu&lt;/b&gt; behar duz
   <!-- Shared Reddit strings -->
   <string name="morphe_filters_saved">Aktualizatu feed-a aldaketak aplikatzeko</string>
   <!-- misc.assistant.settingsAssistantPatch -->
+  <string name="morphe_settings_assistant_hint">adib. egin beheko barra garduna, stop bideoen autoplaya</string>
+  <string name="morphe_settings_assistant_offtopic_note">%1$s aplikazioa pertsonalizatzeko eta modifikatzeko arauak bakarrik aurkitzen ditut. Saiatu \"ezagutu postak ezkutatu\" edo \"egin barra garduna\" bezalako zerbait.</string>
+  <string name="morphe_navigation_bar_tabs_ai_hint">Editatzailea irekitzen du: arrastatu botoiak ordena aldatzeko, sakatu Kendu bat ezkutatzeko, erabili Gehitu Bilaketa, Txat, Sortu edo Sarrera berreskuratzeko, edo komunitate-bilakaia bat gehitu. Reddit berrantzarazi gorde ondoren.</string>
+  <string name="morphe_finer_text_size_ai_hint">Ireki Redditren testu-tamainako irpuskaileak %85tik %200ra arteko urrats zehatzagoekin.</string>
+  <string name="morphe_reddit_builtin_dark_mode_title">Modo iluna</string>
+  <string name="morphe_reddit_builtin_dark_mode_path">Konfigurazioa &gt; Modo iluna &gt; Modo iluna</string>
+  <string name="morphe_reddit_builtin_dark_mode_does">Redditen modu argia eta iluna aldatzen ditu.</string>
+  <string name="morphe_reddit_builtin_auto_dark_mode_title">Modo Ilun Automatikoa</string>
+  <string name="morphe_reddit_builtin_auto_dark_mode_path">Konfigurazioa &gt; Modo iluna &gt; Modo ilun automatikoa</string>
+  <string name="morphe_reddit_builtin_auto_dark_mode_does">Zure telefonoaren modo ilunari jarraitzen dio edo egunez egunean, eguzkiak ateratzen eta sartzen denean aldatzen da.</string>
+  <string name="morphe_reddit_builtin_themes_title">Tema argia eta iluna</string>
+  <string name="morphe_reddit_builtin_themes_path">Konfigurazioa &gt; Modo iluna &gt; Tema argia / Tema iluna</string>
+  <string name="morphe_reddit_builtin_themes_does">Reddit-en kolore-tema aukeratzen du, Night edo Midnight (AMOLED) bezalakoak.</string>
+  <string name="morphe_reddit_builtin_default_view_title">Lehenetsitako ikuspegia</string>
+  <string name="morphe_reddit_builtin_default_view_path">Konfigurazioa &gt; Ikuspegi aukerak &gt; Lehenetsitako ikuspegia</string>
+  <string name="morphe_reddit_builtin_default_view_does">Feed-ak txerto handi edo lerro konpaktsu gisa erakusten ditu.</string>
+  <string name="morphe_reddit_builtin_thumbnails_title">Miniaturak</string>
+  <string name="morphe_reddit_builtin_thumbnails_path">Konfigurazioa &gt; Ikuspegi aukerak &gt; Miniaturak</string>
+  <string name="morphe_reddit_builtin_thumbnails_does">Beti erakusten du, inoiz ez du erakusten edo komunitateari jarraitzen dio postuen miniaturrengatik.</string>
+  <string name="morphe_reddit_builtin_show_mature_title">Kontenua helduentzat erakutsi</string>
+  <string name="morphe_reddit_builtin_show_mature_path">⚙️ Konfigurazioa &gt; Ikusi aukerak &gt; Kontenua helduentzat erakutsi</string>
+  <string name="morphe_reddit_builtin_show_mature_does">Postuen helduen (NSFW) edukia erakusten edo ezkutzen du. 18 urteهاء baino gehiago zudela berrestu behar duzu.</string>
+  <string name="morphe_reddit_builtin_blur_mature_title">Helduen multimedia blurratu</string>
+  <string name="morphe_reddit_builtin_blur_mature_path">⚙️ Konfigurazioa &gt; Ikusi aukerak &gt; Helduen multimedia blurratu klik egin arte</string>
+  <string name="morphe_reddit_builtin_blur_mature_does">Helduen irudiak eta bideoak blurratzen ditu klik egin arte.</string>
+  <string name="morphe_reddit_builtin_low_data_title">Datu txikiko modua</string>
+  <string name="morphe_reddit_builtin_low_data_path">⚙️ Konfigurazioa &gt; Datuen erabilera &gt; Datu txikiko modua</string>
+  <string name="morphe_reddit_builtin_low_data_does">Bideo, irudi eta animazioetarako datu gutxiago erabiltzen ditu.</string>
+  <string name="morphe_reddit_builtin_text_size_title">Testu neurria handitu</string>
+  <string name="morphe_reddit_builtin_text_size_path">Konfigurazioa &gt; Irisgarritasuna &gt; Testu neurria handitu</string>
+  <string name="morphe_reddit_builtin_text_size_does">Reddit-en testua handiagoa edo txikiagoa egiten du.</string>
+  <string name="morphe_reddit_builtin_autoplay_videos_title">Bideo aurbitziak automatikoki erreproduzi</string>
+  <string name="morphe_reddit_builtin_autoplay_videos_path">Konfigurazioa &gt; Irisgarritasuna &gt; Multimedia eta animazioak &gt; Bideo aurbitzak automatikoki erreproduzi</string>
+  <string name="morphe_reddit_builtin_autoplay_videos_does">Bideoak automatikoki erreproduzitzen ditu beti, Wi-Fi bidean soilik edo inoiz ez.</string>
+  <string name="morphe_reddit_builtin_autoplay_gifs_title">Irudi animatuak automatikoki erreproduzi</string>
+  <string name="morphe_reddit_builtin_autoplay_gifs_path">Konfigurazioa &gt; Irisgarritasuna &gt; Multimedia eta animazioak &gt; Irudi animatuak automatikoki erreproduzi</string>
+  <string name="morphe_reddit_builtin_autoplay_gifs_does">GIFak automatikoki erreproduzitzen ditu.</string>
+  <string name="morphe_reddit_builtin_reduce_motion_title">Gutxitu mugimendua</string>
+  <string name="morphe_reddit_builtin_reduce_motion_path">Konfigurazioa &gt; Irisgarritasuna &gt; Multimedia eta animazioak &gt; Mugimendua gutxitu</string>
+  <string name="morphe_reddit_builtin_reduce_motion_does">Animazio ez-ezinbestekoak eta pantailako trantsizioak ezabatzen ditu.</string>
+  <string name="morphe_reddit_builtin_language_title">Hizkuntza eta itzulpenak</string>
+  <string name="morphe_reddit_builtin_language_path">Konfigurazioa &gt; Hizkuntza konfigurazioa &gt; Hizkuntza eta itzulpenak</string>
+  <string name="morphe_reddit_builtin_language_does">Aplikazioaren hizkuntza, irakurtzen dituzun hizkuntzak eta itzulpenak konfiguratzen ditu.</string>
+  <string name="morphe_reddit_builtin_open_links_title">Estekak ireki</string>
+  <string name="morphe_reddit_builtin_open_links_path">Konfigurazioa &gt; Aurreratua &gt; Estekak ireki</string>
+  <string name="morphe_reddit_builtin_open_links_does">Web estekak Reddit barruan edo zure nabigatzaile lehenetsian irekitzen ditu.</string>
+  <string name="morphe_reddit_builtin_comment_sort_title">Komentarioen ordena lehenetsia</string>
+  <string name="morphe_reddit_builtin_comment_sort_path">Konfigurazioa &gt; Aurreratu &gt; Komentarioen ordena lehenetsia</string>
+  <string name="morphe_reddit_builtin_comment_sort_does">Komentarioak Best, Top, New, Old eta beste moduez ordenatzen ditu lehenetsian.</string>
+  <string name="morphe_reddit_builtin_comment_jump_title">Komentarioetara salto egiteko botoia</string>
+  <string name="morphe_reddit_builtin_comment_jump_path">Konfigurazioa &gt; Aurreratu &gt; Komentarioetara salto egiteko botoia</string>
+  <string name="morphe_reddit_builtin_comment_jump_does">Hurrengo maila-goi komentarioari salto egiten 하는 botoia erakusten du.</string>
+  <string name="morphe_reddit_builtin_keyword_highlights_title">Komentarioen gako-hitzen nabarmenduak</string>
+  <string name="morphe_reddit_builtin_keyword_highlights_path">Konfigurazioa &gt; Aurreratu &gt; Komentarioen gako-hitzen nabarmenduak</string>
+  <string name="morphe_reddit_builtin_keyword_highlights_does">Komentariotako gako-hitzak nabarmen dutzat, ukituz bilatu ditzakezu.</string>
+  <string name="morphe_reddit_builtin_image_attribution_title">Gorde duten iruzkiak</string>
+  <string name="morphe_reddit_builtin_image_attribution_path">Konfigurazioa &gt; Aurreratu &gt; Gorde duten iruzkiak</string>
+  <string name="morphe_reddit_builtin_image_attribution_does">Gorde edo partekatzen dituzun irudiak Redditeko iruzkiak gehitzen ditu.</string>
+  <string name="morphe_reddit_builtin_notifications_title">Jakinarazpenak</string>
+  <string name="morphe_reddit_builtin_notifications_path">Konfigurazioa &gt; Kontu-konfigurazioa &gt; Jakinarazpenak kudeatu</string>
+  <string name="morphe_reddit_builtin_notifications_does">Zein mezu eta ekintzek bidali behar dizuten push-jakinarazpenak edo sarrera-ontzeko jakinarazpenak aukeratzen ditu.</string>
+  <string name="morphe_reddit_builtin_chat_permissions_title">Txat-baimenak</string>
+  <string name="morphe_reddit_builtin_chat_permissions_path">Konfigurazioa &gt; Kontu-konfigurazioa &gt; Txat-baimenak</string>
+  <string name="morphe_reddit_builtin_chat_permissions_does">Kontrolatzen du nork bidali diezazkeun txat eta txat-eskaerak.</string>
+  <string name="morphe_reddit_builtin_muted_communities_title">Komunitate isilaraztuteak</string>
+  <string name="morphe_reddit_builtin_muted_communities_path">Konfigurazioa &gt; Kontu-konfigurazioa &gt; Kudeatu komunitate isilaraztuteak</string>
+  <string name="morphe_reddit_builtin_muted_communities_does">Isilaraztuteak dituzun komunitateen zerrenda erakusten du, zure feed-etatik kanpo geratza.</string>
+  <string name="morphe_reddit_builtin_blocked_accounts_title">Kontu blokeatuek</string>
+  <string name="morphe_reddit_builtin_blocked_accounts_path">Konfigurazioa &gt; Kontu-konfigurazioa &gt; Kudeatu kontu blokeatuak</string>
+  <string name="morphe_reddit_builtin_blocked_accounts_does">Blokeatu dituzun kontuen zerrenda erakusten du eta blokeatzeat kentzen die.</string>
+  <string name="morphe_reddit_builtin_account_title">Kontu-konfigurazioa</string>
+  <string name="morphe_reddit_builtin_account_path">⚙️ Konfigurazioa &gt; Kontuaren konfigurazioa</string>
+  <string name="morphe_reddit_builtin_account_does">Posta elektronikoa, pasahitza, konektatutako kontuak eta kokapena.</string>
 </resources>

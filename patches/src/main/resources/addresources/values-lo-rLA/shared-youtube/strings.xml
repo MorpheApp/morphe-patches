@@ -25,6 +25,7 @@ Second \"item\" text"</string>
 <resources>
   <!-- layout.theme.splashAnimationPatch -->
   <string name="morphe_splash_screen_style_title">ແອນິເມຊັນຕອນເລີ່ມຕົ້ນ</string>
+  <string name="morphe_splash_screen_style_ai_hint">ໂລໂກ້ເຄື່ອນໄຫວທີ່ສະແດງໃນຂະນະທີ່ແອັບເປີດຂຶ້ນໃນຕອນເລີ່ມຕົ້ນ</string>
   <string name="morphe_splash_screen_style_entry_1">ປິດການໃຊ້ງານ</string>
   <string name="morphe_splash_screen_style_entry_2">ສີ</string>
   <string name="morphe_splash_screen_style_entry_3">Morphe ແບບມີສີ</string>
@@ -34,6 +35,7 @@ Second \"item\" text"</string>
   <string name="morphe_restart_first_run">ເລີ່ມແອັບໃໝ່ເພື່ອຕັ້ງຄ່າໃຫ້ສຳເລັດ</string>
   <!-- layout.branding.baseCustomBrandingPatch -->
   <string name="morphe_custom_branding_name_title">ຊື່ແອັບ</string>
+  <string name="morphe_custom_branding_name_ai_hint">ຊື່ທີ່ສະແດງຢູ່ກ້ອງໄອຄອນຂອງແອັບໃນໜ້າ Launcher</string>
   <!-- layout.theme.baseThemePatch -->
   <string name="morphe_theme_color_dark_title">ພື້ນຫຼັງຂອງຮູບແບບມືດ</string>
   <string name="morphe_theme_color_dark_entry_2">ສີດຳລ້ວນ</string>
@@ -99,6 +101,7 @@ Second \"item\" text"</string>
 
 ເພື່ອປ່ຽນໄອຄອນໃນທຸກບ່ອນ, ໃຫ້ patch ອີກຄັ້ງ ແລະ ປ່ຽນຕົວເລືອກ patch 'ໄອຄອນແອັບ'"</string>
   <string name="morphe_custom_branding_notification_icon_title">ໄອຄອນການແຈ້ງເຕືອນ</string>
+  <string name="morphe_custom_branding_notification_icon_ai_hint">ໄອຄອນຂະໜາດນ້ອຍໃນແຖບສະຖານະ ແລະ ການແຈ້ງເຕືອນ</string>
   <string name="morphe_custom_branding_notification_icon_entry_1">ໃຫ້ຄືກັບໄອຄອນແອັບ</string>
   <string name="morphe_custom_branding_notification_icon_entry_3">ຫຼິ້ນ Morphe</string>
   <!-- misc.dns.checkWatchHistoryDomainNameResolutionPatch -->
@@ -110,6 +113,7 @@ Second \"item\" text"</string>
   <string name="morphe_spoof_video_streams_summary">"ແກ້ໄຂບັນຫາການຫຼິ້ນສຳລັບຜູ້ໃຊ້ສ່ວນໃຫຍ່ ໂດຍການຮ້ອງຂໍສະຕຣີມວິດີໂອທີ່ເຂົ້າກັນໄດ້
 
 ຖ້າທ່ານເປັນຜູ້ໃຊ້ YouTube Premium, ການຕັ້ງຄ່ານີ້ອາດຈະບໍ່ຈຳເປັນ"</string>
+  <string name="morphe_spoof_video_streams_ai_hint">ແກ້ໄຂວິດີໂອທີ່ບໍ່ສາມາດຫຼິ້ນໄດ້, ໂຫຼດຕະຫຼອດ ຫຼື ບັບເຟີລິງ, ຫຼື ສະແດງຂໍ້ຜິດພາດໃນການຫຼິ້ນ ຫຼື \'ເນື້ອຫາບໍ່ມີໃຫ້ໃຊ້ງານ\'</string>
   <string name="morphe_spoof_video_streams_no_clients_toast">ບໍ່ສາມາດດຶງຂໍ້ມູນສະຕຣີມຂອງລູກຄ້າໄດ້</string>
   <!-- 'Default client' must use the same translation as morphe_spoof_video_streams_client_type_title -->
   <string name="morphe_spoof_video_streams_client_failing_dialog_title">ຄລາຍເອັນເລີ່ມຕົ້ນບໍ່ເຮັດວຽກ</string>
@@ -237,6 +241,7 @@ document.addEventListener('DOMContentLoaded', () =&gt; {
   <string name="morphe_disable_notification_media_seekbar_title">ປິດການໃຊ້ງານ seekbar</string>
   <string name="morphe_disable_notification_media_seekbar_summary">ປ້ອງກັນການລາກ seekbar ຢູ່ໜ້າຈໍລັອກ ແລະ ແຜງການແຈ້ງເຕືອນ</string>
   <string name="morphe_seek_notification_media_prev_next_title">ຊອກຫາດ້ວຍປຸ່ມ ກ່ອນໜ້ານີ້ &amp; ຖັດໄປ</string>
+  <string name="morphe_seek_notification_media_prev_next_ai_hint">ເຮັດໃຫ້ປຸ່ມໃນການແຈ້ງເຕືອນ ແລະ ໜ້າຈໍລັອກ ຂ້າມໄປຂ້າງໜ້າ ແລະ ຍ້ອນກັບຫຼັງ ແທນທີ່ຈະປ່ຽນແທຣັກ</string>
   <string name="morphe_seek_notification_media_prev_next_summary">ປ່ຽນການຄວບຄຸມສຳລັບການແຈ້ງເຕືອນສື່, ໜ້າຈໍລັອກ, ແລະ ຫູຟັງ ເພື່ອຊອກຫາແທນການປ່ຽນວິດີໂອ</string>
   <string name="morphe_seek_notification_media_rewind_length_title">ຄວາມຍາວໃນການຍ້ອນກັບ</string>
   <string name="morphe_seek_notification_media_rewind_length_summary">ຈຳນວນວິນາທີທີ່ຈະຍ້ອນກັບດ້ວຍປຸ່ມ ກ່ອນໜ້ານີ້</string>
@@ -259,6 +264,7 @@ document.addEventListener('DOMContentLoaded', () =&gt; {
   <string name="morphe_force_original_audio_summary">ຫຼິ້ນແທຣັກສຽງດັ້ງເດີມຂອງວິດີໂອສະເໝີ ແທນທີ່ເວີຊັນພາກສຽງ</string>
   <!-- misc.audio.silence.skipSilencePatch -->
   <string name="morphe_skip_silence_title">ຂ້າມຄວາມງຽບ</string>
+  <string name="morphe_skip_silence_ai_hint">ຂ້າມສ່ວນທີ່ງຽບທີ່ບໍ່ມີສຽງ</string>
   <string name="morphe_skip_silence_summary">ຂ້າມຊ່ວງເວລາທີ່ງຽບໃນສຽງຂອງວິດີໂອໂດຍອັດຕະໂນມັດ</string>
   <string name="morphe_skip_silence_minimum_pause_title">ຄວາມຍາວຂອງການຢຸດທີ່ຕ່ຳສຸດ</string>
   <string name="morphe_skip_silence_minimum_pause_summary">ມີພຽງແຕ່ການຢຸດພັກທີ່ຍາວຢ່າງໜ້ອຍເທົ່ານີ້ເທົ່ານັ້ນທີ່ຈະຖືກເຮັດໃຫ້ສັ້ນລົງ. ຈະມີຜົນເມື່ອວິດີໂອຖັດໄປເລີ່ມເຮັດວຽກ</string>
@@ -316,6 +322,7 @@ document.addEventListener('DOMContentLoaded', () =&gt; {
   <string name="morphe_replace_links_with_shortener_summary">ບັງຄັບໃຫ້ວິດີໂອໃຊ້ຮູບແບບ URL \'youtu.be\' ທີ່ສັ້ນລົງ</string>
   <!-- video.quality.rememberVideoQualityPatch -->
   <string name="morphe_remember_video_quality_last_selected_title">ຈື່ຄຸນນະພາບວິດີໂອ</string>
+  <string name="morphe_remember_video_quality_last_selected_ai_hint">ຮັກສາຄວາມລະອຽດທີ່ທ່ານເລືອກ ແທນທີ່ຈະໃຫ້ແອັບປ່ຽນມັນ</string>
   <string name="morphe_remember_video_quality_last_selected_summary">ນຳໃຊ້ການເລືອກຄຸນນະພາບດ້ວຍຕົນເອງຂອງທ່ານໃຫ້ກັບທຸກວິດີໂອໃນອະນາຄົດ</string>
   <string name="morphe_remember_video_quality_last_selected_toast_title">ການແຈ້ງເຕືອນການປ່ຽນແປງຄຸນນະພາບ</string>
   <string name="morphe_remember_video_quality_last_selected_toast_summary">ສະແດງການແຈ້ງເຕືອນເມື່ອມີການບັນທຶກຄຸນນະພາບເລີ່ມຕົ້ນໃໝ່</string>
@@ -370,6 +377,7 @@ document.addEventListener('DOMContentLoaded', () =&gt; {
   <string name="morphe_external_potoken_provider_expired_dialog_turn_on">ເປີດ</string>
   <!-- misc.spoof.appversion.spoofAppVersionPatch -->
   <string name="morphe_spoof_app_version_title">ປອມແປງເວີຊັນຂອງແອັບ</string>
+  <string name="morphe_spoof_app_version_ai_hint">ນຳເອົາຮູບລັກສະນະ ແລະ ເຄົ້າໂຄງແບບເກົ່າຂອງແອັບກັບຄືນມາ</string>
   <string name="morphe_spoof_app_version_summary">ຫຼອກເຊີເວີໃຫ້ຄິດວ່າທ່ານກຳລັງໃຊ້ແອັບເວີຊັນເກົ່າ ເພື່ອຟື້ນຟູຄຸນສົມບັດ UI ແບບເກົ່າ</string>
   <string name="morphe_spoof_app_version_user_dialog_message">"ເວີຊັນຂອງແອັບຈະຖືກປອມແປງເປັນເວີຊັນທີ່ເກົ່າກວ່າ.
 
@@ -480,6 +488,7 @@ ID ຂອງວິດີໂອທີ່ທ່ານເບິ່ງຈະຖື�
   <string name="morphe_change_start_page_entry_search">ຄົ້ນຫາ</string>
   <string name="morphe_change_start_page_entry_subscriptions">ການຕິດຕາມ</string>
   <string name="morphe_change_start_page_title">ໜ້າເລີ່ມຕົ້ນ</string>
+  <string name="morphe_change_start_page_ai_hint">ແທັບ ຫຼື ໜ້າໃດທີ່ແອັບຈະເປີດຂຶ້ນມາ, ເຊັ່ນ: ການສະໝັກຮັບຂໍ້ມູນ, ສຳຫຼວດ ຫຼື ຫໍສະໝຸດ</string>
   <string name="morphe_action_buttons_screen_title">ປຸ່ມການເຮັດວຽກ</string>
   <string name="morphe_flyout_menu_screen_title">ເມນູ Flyout</string>
   <string name="morphe_miniplayer_screen_title">ເຄື່ອງຫຼິ້ນຂະໜາດນ້ອຍ</string>
@@ -492,6 +501,7 @@ ID ຂອງວິດີໂອທີ່ທ່ານເບິ່ງຈະຖື�
   <string name="morphe_download_force_4k_title">ບັງຄັບໃຫ້ມີການດາວໂຫຼດ 4K</string>
   <string name="morphe_glass_opacity_title">ຄວາມໂປ່ງໃສຂອງແກ້ວ</string>
   <string name="morphe_header_logo_title">ໂລໂກ້ສ່ວນຫົວ</string>
+  <string name="morphe_header_logo_ai_hint">ໂລໂກ້ທີ່ຢູ່ມຸມຊ້າຍເທິງຂອງໜ້າຈໍຫຼັກ</string>
   <string name="morphe_hide_action_bar_title">ເຊື່ອງແຖບການເຮັດວຽກ</string>
   <string name="morphe_hide_cast_button_title">ເຊື່ອງປຸ່ມ Cast</string>
   <string name="morphe_hide_comments_button_title">ເຊື່ອງປຸ່ມຄຳຄິດເຫັນ</string>

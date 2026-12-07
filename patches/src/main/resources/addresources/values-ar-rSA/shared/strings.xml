@@ -39,6 +39,7 @@ Second \"item\" text"</string>
   <string name="morphe_settings_import_failure_parse">فشل الاستيراد: %s</string>
   <string name="morphe_settings_navigate_up">الانتقال لأعلى</string>
   <string name="morphe_settings_search_hint">بحث الإعدادات</string>
+  <string name="morphe_settings_search_idle_description">البحث في إعدادات Morphe</string>
   <string name="morphe_settings_screen_info_title">لمحة</string>
   <string name="morphe_settings_search_no_results_title">لم يتم العثور على نتائج لـ \'%s\'</string>
   <string name="morphe_settings_search_no_results_summary">جرّب كلمة مفتاحية أخرى</string>
@@ -75,7 +76,7 @@ Second \"item\" text"</string>
   <string name="morphe_show_menu_icons_title">عرض أيقونات إعدادات Morphe</string>
   <string name="morphe_settings_menu_copy_path">تم نسخ: %s</string>
   <string name="morphe_language_title">لغة Morphe</string>
-  <string name="morphe_language_ai_hint">استخدام التطبيق بلغة مختلفة عن لغة الجوّال</string>
+  <string name="morphe_language_ai_hint">استخدام التطبيق بلغة مختلفة عن لغة الهاتف</string>
   <string name="morphe_language_user_dialog_message">"قد تكون ترجمات بعض اللغات مفقودة أو غير مكتملة.
 
 لترجمة لغات جديدة أو تحسين الترجمات الحالية، تفضل بزيارة morphe.software/translate"</string>
@@ -306,12 +307,13 @@ Second \"item\" text"</string>
   <string name="morphe_settings_assistant_title">صف ما تريده</string>
   <string name="morphe_settings_assistant_summary_gemini">سيعثر Gemini على الإعدادات المناسبة لك</string>
   <string name="morphe_settings_assistant_summary_search">العثور على الإعدادات المناسبة من خلال وصفها</string>
-  <string name="morphe_settings_assistant_summary_local">يجد البحث بالذكاء الاصطناعي على جوّالك الإعدادات بناءً على ما تقصده</string>
+  <string name="morphe_settings_assistant_summary_local">يجد البحث بالذكاء الاصطناعي على هاتفك الإعدادات بناءً على ما تقصده</string>
   <string name="morphe_settings_assistant_suggestions">اقتراحات الذكاء الاصطناعي</string>
   <string name="morphe_settings_assistant_best_matches">أفضل التطابقات</string>
   <string name="morphe_settings_ai_search_title">البحث بالذكاء الاصطناعي</string>
-  <string name="morphe_settings_ai_search_summary">العثور على الإعدادات من خلال وصف ما تريده</string>
-  <string name="morphe_settings_ai_search_summary_unavailable">البحث بالذكاء الاصطناعي متاح في الجوّالات الأحدث</string>
+  <string name="morphe_settings_ai_search_summary_gemini_nano">العثور على الإعدادات من خلال وصف ما تريده. يستخدم Gemini Nano على الجهاز</string>
+  <string name="morphe_settings_ai_search_summary_embedding_gemma">العثور على الإعدادات من خلال وصف ما تريده. يستخدم Gemma AI على الجهاز</string>
+  <string name="morphe_settings_ai_search_summary_unavailable">البحث بالذكاء الاصطناعي متاح في الهواتف الأحدث</string>
   <string name="morphe_settings_ai_search_delete_title">هل تريد حذف تنزيلات البحث بالذكاء الاصطناعي؟</string>
   <string name="morphe_settings_ai_search_delete_message">سيؤدي ذلك إلى توفير %s. إذا قمت بتشغيل البحث بالذكاء الاصطناعي مرة أخرى، فسيتم تنزيله مجددًا عبر Wi-Fi.</string>
   <string name="morphe_settings_ai_search_delete_confirm">حذف</string>

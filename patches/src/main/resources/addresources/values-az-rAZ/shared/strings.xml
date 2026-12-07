@@ -39,6 +39,7 @@ Second \"item\" text"</string>
   <string name="morphe_settings_import_failure_parse">İdxal uğursuz oldu: %s</string>
   <string name="morphe_settings_navigate_up">Yuxarı keç</string>
   <string name="morphe_settings_search_hint">Tənzimləmələri axtar</string>
+  <string name="morphe_settings_search_idle_description">Morphe tənzimləmələrində axtar</string>
   <string name="morphe_settings_screen_info_title">Haqqında</string>
   <string name="morphe_settings_search_no_results_title">‘%s’ üçün nəticə tapılmadı</string>
   <string name="morphe_settings_search_no_results_summary">Başqa açar sözü yoxla</string>
@@ -75,6 +76,7 @@ Second \"item\" text"</string>
   <string name="morphe_show_menu_icons_title">Morphe tənzimləmə nişanların göstər</string>
   <string name="morphe_settings_menu_copy_path">Köçürüldü: %s</string>
   <string name="morphe_language_title">Morphe dili</string>
+  <string name="morphe_language_ai_hint">Tətbiqi telefondan fərqli dildə istifadə edin</string>
   <string name="morphe_language_user_dialog_message">"Bəzi dillər üçün tərcümələr yarımçıq və ya qüsurlu ola bilər.
 
 Yeni dilləri tərcümə etmək və ya mövcud tərcümələri təkmilləşdirmək üçün morphe.software/translate 'i ziyarət et"</string>
@@ -204,6 +206,7 @@ Tətbiq davranışının xüsusiyyət nişançısı tərəfindən idarə olundu�
 Davranış axtarışın əvvəlində itdi, buna görə də birdən çox nişançı rol oynaya bilər və ya cavablardan biri yanlış idi"</string>
   <!-- Could be its own resource file, but for simplicity it's shared among all apps. -->
   <!-- misc.gms.gmsCoreSupportResourcePatch -->
+  <string name="microg_settings_ai_hint">Google hesabına giriş, GmsCore və fon bildirişlərinin parametrlərini idarə edin</string>
   <string name="microg_settings_summary">MicroG tənzimləmələrin aç</string>
   <!-- Translations of this should not be longer than the original English text, otherwise the text can be clipped and not entirely shown. -->
   <string name="gms_core_toast_not_installed_message">MicroG quraşdırılmayıb. Onu quraşdır</string>
@@ -300,8 +303,42 @@ Batareya optimallaşmaları dəyişdirilməsə, görə bilərsiniz:
   <string name="morphe_settings_remove">Sil</string>
   <string name="morphe_settings_update">Yenilə</string>
   <!-- Settings assistant -->
+  <string name="morphe_settings_assistant_title">Nə istədiyinizi təsvir edin</string>
+  <string name="morphe_settings_assistant_summary_gemini">Gemini sizin üçün düzgün parametrləri tapır</string>
+  <string name="morphe_settings_assistant_summary_search">Parametrləri təsvir edərək onları tapın</string>
+  <string name="morphe_settings_assistant_summary_local">Telefonunuzdakı Süni İntellekt axtarışı nə demək istədiyinizə görə parametrləri tapır</string>
+  <string name="morphe_settings_assistant_suggestions">Sİ təklifləri</string>
+  <string name="morphe_settings_assistant_best_matches">Ən yaxşı uyğunluqlar</string>
+  <string name="morphe_settings_ai_search_title">Sİ axtarışı</string>
+  <string name="morphe_settings_ai_search_summary_gemini_nano">İstədiyinizi təsvir edərək parametrləri tapın. Cihazdakı Gemini Nano-dan istifadə edir</string>
+  <string name="morphe_settings_ai_search_summary_embedding_gemma">İstədiyinizi təsvir edərək parametrləri tapın. Cihazdakı Gemma AI-dan istifadə edir</string>
+  <string name="morphe_settings_ai_search_summary_unavailable">Süni intellekt axtarışı yeni telefonlarda mövcuddur</string>
+  <string name="morphe_settings_ai_search_delete_title">Süni intellekt axtarışının yükləmələri silinsin?</string>
+  <string name="morphe_settings_ai_search_delete_message">%s boşaldır. Süni intellekt axtarışını yenidən aktiv etsəniz, o, Wi-Fi vasitəsilə yenidən yüklənəcək.</string>
   <string name="morphe_settings_ai_search_delete_confirm">Sil</string>
   <string name="morphe_settings_ai_search_delete_keep">Saxla</string>
+  <string name="morphe_settings_assistant_downloading">Gemini hazırlanır… %d%%</string>
+  <string name="morphe_settings_assistant_downloading_starting">Gemini hazırlanır…</string>
+  <string name="morphe_settings_assistant_looking">%1$s-də axtarılır…</string>
+  <string name="morphe_settings_assistant_unavailable">Ağıllı cavablar üçün Gemini Nano dəstəkli telefon lazımdır. Bunun əvəzinə axtarışdan istifadə olunur</string>
+  <string name="morphe_settings_assistant_unavailable_download">Bu telefonda Gemini Nano yoxdur. Nə demək istədiyinizə uyğun parametrləri tapmaq üçün süni intellekt axtarışını yükləyin və ya sözlə axtarışdan istifadə etməyə davam edin</string>
+  <string name="morphe_settings_assistant_model_failed">Süni intellekt axtarışı bu telefonda başladılmadı. Bunun əvəzinə söz axtarışından istifadə olunur</string>
+  <string name="morphe_settings_assistant_model_download">Süni intellekt axtarışını yükləyin</string>
+  <string name="morphe_settings_assistant_model_download_title">Süni intellekt axtarışı yüklənsin?</string>
+  <string name="morphe_settings_assistant_model_download_message">Süni intellekt axtarışı parametrləri təkcə yazdığınız sözlərlə deyil, həm də nəyi nəzərdə tutduğunuzla tapır. O, %s faylını bir dəfə yükləyir və telefonunuzda işləyir, buna görə də yazdığınız heç nə cihazdan kənara çıxmır.</string>
   <string name="morphe_settings_assistant_model_download_confirm">Yüklə</string>
+  <string name="morphe_settings_assistant_model_cancel">Yükləməni ləğv et</string>
+  <string name="morphe_settings_assistant_model_downloading">Süni intellekt axtarışı yüklənir… %d%%</string>
+  <string name="morphe_settings_assistant_model_verifying">Yükləmə yoxlanılır…</string>
+  <string name="morphe_settings_assistant_model_loading">AI axtarışı başladılır…</string>
+  <string name="morphe_settings_assistant_model_indexing">AI axtarışı hazırlanır… %d%%</string>
   <string name="morphe_settings_assistant_model_download_failed">Yükləmə alınmadı. Bağlantınızı yoxlayın və təkrar cəhd edin.</string>
+  <string name="morphe_settings_assistant_model_no_space">Yaddaş kifayət deyil. Yükləmə üçün %s boş yer lazımdır.</string>
+  <string name="morphe_settings_assistant_no_match">Morphe hələ bunu edə bilmir</string>
+  <string name="morphe_settings_assistant_reason_match">“%s” ilə uyğundur</string>
+  <string name="morphe_settings_assistant_linked_reason">Yuxarıda %1$s tərəfindən qeyd edilmişdir</string>
+  <string name="morphe_settings_assistant_more">Kömək edə biləcək digər tənzimləmələr</string>
+  <string name="morphe_settings_assistant_builtin_header">%1$s-in öz tənzimləmələrində</string>
+  <string name="morphe_settings_assistant_builtin_help">%1$s parametrlərini açmaq üçün toxunun, sonra yolu izləyin.</string>
+  <string name="morphe_settings_assistant_builtin_open_cd">%1$s, %2$s parametrlərini aç</string>
 </resources>

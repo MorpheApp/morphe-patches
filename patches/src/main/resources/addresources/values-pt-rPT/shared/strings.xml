@@ -27,6 +27,8 @@ Second \"item\" text"</string>
   <string name="morphe_settings_save">Guardar</string>
   <string name="morphe_settings_reset">Repor</string>
   <string name="morphe_settings_reset_color">Redefinir cor</string>
+  <string name="morphe_settings_move_up">Mover para cima</string>
+  <string name="morphe_settings_move_down">Mover para baixo</string>
   <string name="morphe_settings_color_invalid">Cor inválida</string>
   <string name="morphe_settings_restart_title">Reinicialização necessária</string>
   <string name="morphe_settings_restart_dialog_message">Reiniciar a aplicação para que esta alteração entre em vigor</string>
@@ -37,6 +39,7 @@ Second \"item\" text"</string>
   <string name="morphe_settings_import_failure_parse">A importação falhou: %s</string>
   <string name="morphe_settings_navigate_up">Navegar para cima</string>
   <string name="morphe_settings_search_hint">Definições de pesquisa</string>
+  <string name="morphe_settings_search_idle_description">Pesquisar definições do Morphe</string>
   <string name="morphe_settings_screen_info_title">Acerca de</string>
   <string name="morphe_settings_search_no_results_title">Nenhum resultado encontrado para \"%s\"</string>
   <string name="morphe_settings_search_no_results_summary">Experimente outra palavra-chave</string>
@@ -73,6 +76,7 @@ Second \"item\" text"</string>
   <string name="morphe_show_menu_icons_title">Mostrar ícones das definições do Morphe</string>
   <string name="morphe_settings_menu_copy_path">Copiado: %s</string>
   <string name="morphe_language_title">Idioma do Morphe</string>
+  <string name="morphe_language_ai_hint">Use o app em um idioma diferente do telefone</string>
   <string name="morphe_language_user_dialog_message">"As traduções para alguns idiomas podem estar ausentes ou incompletas.
 
 Para traduzir novos idiomas ou melhorar as traduções existentes, visite morphe.software/translate"</string>
@@ -202,6 +206,7 @@ O comportamento da aplicação não parece ser controlado por uma feature flag"<
 O comportamento desapareceu numa etapa anterior da pesquisa, por isso mais de uma flag pode estar envolvida ou uma das respostas estava errada"</string>
   <!-- Could be its own resource file, but for simplicity it's shared among all apps. -->
   <!-- misc.gms.gmsCoreSupportResourcePatch -->
+  <string name="microg_settings_ai_hint">Gerencie o login na conta do Google, o GmsCore e as configurações de notificações push em segundo plano</string>
   <string name="microg_settings_summary">Abrir as definições do MicroG</string>
   <!-- Translations of this should not be longer than the original English text, otherwise the text can be clipped and not entirely shown. -->
   <string name="gms_core_toast_not_installed_message">O MicroG não está instalado. Instale-o</string>
@@ -297,6 +302,42 @@ Se quiser a experiência mais tranquila, então &lt;b&gt;desinstale&lt;/b&gt; es
   <string name="morphe_settings_remove">Remover</string>
   <string name="morphe_settings_update">Atualizar</string>
   <!-- Settings assistant -->
+  <string name="morphe_settings_assistant_title">Descreva o que você deseja</string>
+  <string name="morphe_settings_assistant_summary_gemini">O Gemini encontra as configurações certas para você</string>
+  <string name="morphe_settings_assistant_summary_search">Encontre as configurações certas descrevendo-as</string>
+  <string name="morphe_settings_assistant_summary_local">A pesquisa por IA no seu telefone encontra configurações pelo que você quer dizer</string>
+  <string name="morphe_settings_assistant_suggestions">Sugestões de IA</string>
+  <string name="morphe_settings_assistant_best_matches">Melhores correspondências</string>
+  <string name="morphe_settings_ai_search_title">Pesquisa por IA</string>
+  <string name="morphe_settings_ai_search_summary_gemini_nano">Encontre configurações descrevendo o que você deseja. Usa o Gemini Nano no dispositivo</string>
+  <string name="morphe_settings_ai_search_summary_embedding_gemma">Encontre configurações descrevendo o que você deseja. Usa o Gemma AI no dispositivo</string>
+  <string name="morphe_settings_ai_search_summary_unavailable">A pesquisa por IA está disponível em telefones mais recentes</string>
+  <string name="morphe_settings_ai_search_delete_title">Excluir o download da pesquisa por IA?</string>
+  <string name="morphe_settings_ai_search_delete_message">Libera %s. Se você ativar a pesquisa por IA novamente, ela será baixada novamente via Wi-Fi.</string>
   <string name="morphe_settings_ai_search_delete_confirm">Eliminar</string>
+  <string name="morphe_settings_ai_search_delete_keep">Manter</string>
+  <string name="morphe_settings_assistant_downloading">Preparando o Gemini… %d%%</string>
+  <string name="morphe_settings_assistant_downloading_starting">Preparando o Gemini…</string>
+  <string name="morphe_settings_assistant_looking">Procurando em %1$s…</string>
+  <string name="morphe_settings_assistant_unavailable">Respostas inteligentes exigem um telefone com Gemini Nano. Usando a pesquisa em vez disso</string>
+  <string name="morphe_settings_assistant_unavailable_download">Este telefone não possui o Gemini Nano. Baixe a pesquisa por IA para encontrar configurações pelo sentido do que você quer dizer ou continue usando a pesquisa por palavras</string>
+  <string name="morphe_settings_assistant_model_failed">A pesquisa por IA não pôde ser iniciada neste telefone. Usando a pesquisa por palavra em vez disso</string>
+  <string name="morphe_settings_assistant_model_download">Transferir pesquisa por IA</string>
+  <string name="morphe_settings_assistant_model_download_title">Transferir pesquisa por IA?</string>
+  <string name="morphe_settings_assistant_model_download_message">A pesquisa por IA encontra definições pelo que pretende dizer, não apenas pelas palavras que digita. É transferida %s uma vez e funciona no seu telefone, portanto, o que digita nunca sai dele.</string>
   <string name="morphe_settings_assistant_model_download_confirm">Transferir</string>
+  <string name="morphe_settings_assistant_model_cancel">Cancelar transferência</string>
+  <string name="morphe_settings_assistant_model_downloading">A transferir pesquisa por IA… %d%%</string>
+  <string name="morphe_settings_assistant_model_verifying">A verificar a transferência…</string>
+  <string name="morphe_settings_assistant_model_loading">Iniciando a pesquisa de IA…</string>
+  <string name="morphe_settings_assistant_model_indexing">Preparando a pesquisa de IA… %d%%</string>
+  <string name="morphe_settings_assistant_model_download_failed">Falha no download. Verifique a sua ligação e tente novamente.</string>
+  <string name="morphe_settings_assistant_model_no_space">Armazenamento insuficiente. O download precisa de %s livres.</string>
+  <string name="morphe_settings_assistant_no_match">O Morphe ainda não consegue fazer isso</string>
+  <string name="morphe_settings_assistant_reason_match">Corresponde a “%s”</string>
+  <string name="morphe_settings_assistant_linked_reason">Mencionado por %1$s acima</string>
+  <string name="morphe_settings_assistant_more">Outras definições que podem ajudar</string>
+  <string name="morphe_settings_assistant_builtin_header">Nas próprias configurações de %1$s</string>
+  <string name="morphe_settings_assistant_builtin_help">Toque para abrir as configurações de %1$s e siga o caminho.</string>
+  <string name="morphe_settings_assistant_builtin_open_cd">%1$s, abra as configurações de %2$s</string>
 </resources>

@@ -27,6 +27,8 @@ Second \"item\" text"</string>
   <string name="morphe_settings_save">सेव करें</string>
   <string name="morphe_settings_reset">रीसेट करें</string>
   <string name="morphe_settings_reset_color">रंग रीसेट करें</string>
+  <string name="morphe_settings_move_up">ऊपर ले जाएं</string>
+  <string name="morphe_settings_move_down">नीचे ले जाएं</string>
   <string name="morphe_settings_color_invalid">अमान्य रंग</string>
   <string name="morphe_settings_restart_title">रीस्टार्ट करना ज़रूरी है</string>
   <string name="morphe_settings_restart_dialog_message">इस परिवर्तन को लागू करने के लिए ऐप को रीस्टार्ट करें।</string>
@@ -37,6 +39,7 @@ Second \"item\" text"</string>
   <string name="morphe_settings_import_failure_parse">इंपोर्ट नहीं हो सका: %s</string>
   <string name="morphe_settings_navigate_up">वापस जाएँ</string>
   <string name="morphe_settings_search_hint">सेटिंग्स खोजें</string>
+  <string name="morphe_settings_search_idle_description">Morphe सेटिंग्स खोजें</string>
   <string name="morphe_settings_screen_info_title">इसके बारे में</string>
   <string name="morphe_settings_search_no_results_title">\'%s\' के लिए कोई परिणाम नहीं मिला</string>
   <string name="morphe_settings_search_no_results_summary">कोई दूसरा शब्द आज़माएँ</string>
@@ -73,6 +76,7 @@ Second \"item\" text"</string>
   <string name="morphe_show_menu_icons_title">Morphe सेटिंग्स आइकन दिखाएँ</string>
   <string name="morphe_settings_menu_copy_path">कॉपी किया गया: %s</string>
   <string name="morphe_language_title">Morphe की भाषा</string>
+  <string name="morphe_language_ai_hint">फ़ोन से अलग भाषा में ऐप का उपयोग करें</string>
   <string name="morphe_language_user_dialog_message">"कुछ भाषाओं के अनुवाद उपलब्ध नहीं हो सकते या अधूरे हो सकते हैं।
 
 नई भाषाओं का अनुवाद करने या मौजूदा अनुवादों को बेहतर बनाने के लिए, morphe.software/translate पर जाएँ"</string>
@@ -202,6 +206,7 @@ Second \"item\" text"</string>
 व्यवहार खोज में पहले ही गायब हो गया, इसलिए एक से अधिक फ्लैग शामिल हो सकते हैं या कोई एक उत्तर गलत था"</string>
   <!-- Could be its own resource file, but for simplicity it's shared among all apps. -->
   <!-- misc.gms.gmsCoreSupportResourcePatch -->
+  <string name="microg_settings_ai_hint">Google अकाउंट साइन-इन, GmsCore और बैकग्राउंड पुश नोटिफिकेशन सेटिंग मैनेज करें</string>
   <string name="microg_settings_summary">माइक्रोजी सेटिंग्स खोलें</string>
   <!-- Translations of this should not be longer than the original English text, otherwise the text can be clipped and not entirely shown. -->
   <string name="gms_core_toast_not_installed_message">MicroG इंस्टॉल नहीं है। इसे इंस्टॉल करें</string>
@@ -297,6 +302,42 @@ MicroG के लिए बैटरी ऑप्टिमाइजेशन क
   <string name="morphe_settings_remove">हटाएँ</string>
   <string name="morphe_settings_update">अपडेट</string>
   <!-- Settings assistant -->
+  <string name="morphe_settings_assistant_title">बताएं कि आप क्या चाहते हैं</string>
+  <string name="morphe_settings_assistant_summary_gemini">Gemini आपके लिए सही सेटिंग ढूँढता है</string>
+  <string name="morphe_settings_assistant_summary_search">विवरण देकर सही सेटिंग ढूँढें</string>
+  <string name="morphe_settings_assistant_summary_local">आपके फ़ोन पर AI सर्च आपके मतलब के आधार पर सेटिंग ढूँढता है</string>
+  <string name="morphe_settings_assistant_suggestions">AI सुझाव</string>
+  <string name="morphe_settings_assistant_best_matches">सबसे अच्छे परिणाम</string>
+  <string name="morphe_settings_ai_search_title">AI सर्च</string>
+  <string name="morphe_settings_ai_search_summary_gemini_nano">आप जो चाहते हैं उसका वर्णन करके सेटिंग खोजें। यह डिवाइस पर Gemini Nano का उपयोग करता है</string>
+  <string name="morphe_settings_ai_search_summary_embedding_gemma">आप जो चाहते हैं उसका वर्णन करके सेटिंग खोजें। यह डिवाइस पर Gemma AI का उपयोग करता है</string>
+  <string name="morphe_settings_ai_search_summary_unavailable">AI खोज नए फ़ोन पर उपलब्ध है</string>
+  <string name="morphe_settings_ai_search_delete_title">AI खोज डाउनलोड को हटा दें?</string>
+  <string name="morphe_settings_ai_search_delete_message">इससे %s खाली हो जाएगा। यदि आप AI खोज को फिर से चालू करते हैं, तो यह वाई-फाई पर फिर से डाउनलोड हो जाएगा।</string>
   <string name="morphe_settings_ai_search_delete_confirm">हटाएँ</string>
+  <string name="morphe_settings_ai_search_delete_keep">रखें</string>
+  <string name="morphe_settings_assistant_downloading">Gemini तैयार हो रहा है… %d%%</string>
+  <string name="morphe_settings_assistant_downloading_starting">Gemini तैयार हो रहा है…</string>
+  <string name="morphe_settings_assistant_looking">%1$s में खोज रहे हैं…</string>
+  <string name="morphe_settings_assistant_unavailable">स्मार्ट उत्तरों के लिए Gemini Nano वाले फ़ोन की आवश्यकता है। इसके बजाय खोज का उपयोग किया जा रहा है</string>
+  <string name="morphe_settings_assistant_unavailable_download">इस फ़ोन में Gemini Nano नहीं है। आपके मतलब के हिसाब से सेटिंग्स खोजने के लिए AI सर्च डाउनलोड करें, या वर्ड सर्च का उपयोग करना जारी रखें</string>
+  <string name="morphe_settings_assistant_model_failed">इस फ़ोन पर AI सर्च शुरू नहीं हो सका। इसके बजाय वर्ड सर्च का उपयोग किया जा रहा है</string>
+  <string name="morphe_settings_assistant_model_download">AI सर्च डाउनलोड करें</string>
+  <string name="morphe_settings_assistant_model_download_title">AI सर्च डाउनलोड करें?</string>
+  <string name="morphe_settings_assistant_model_download_message">AI सर्च आपके मतलब के हिसाब से सेटिंग्स खोजता है, न कि केवल आपके द्वारा टाइप किए गए शब्दों से। यह एक बार %s डाउनलोड करता है और आपके फ़ोन पर चलता है, इसलिए आप जो टाइप करते हैं वह कभी फ़ोन से बाहर नहीं जाता।</string>
   <string name="morphe_settings_assistant_model_download_confirm">डाउनलोड करें</string>
+  <string name="morphe_settings_assistant_model_cancel">डाउनलोड रद्द करें</string>
+  <string name="morphe_settings_assistant_model_downloading">AI सर्च डाउनलोड हो रहा है… %d%%</string>
+  <string name="morphe_settings_assistant_model_verifying">डाउनलोड की जांच की जा रही है…</string>
+  <string name="morphe_settings_assistant_model_loading">AI सर्च शुरू हो रहा है…</string>
+  <string name="morphe_settings_assistant_model_indexing">AI सर्च तैयार किया जा रहा है… %d%%</string>
+  <string name="morphe_settings_assistant_model_download_failed">डाउनलोड विफल रहा। अपना कनेक्शन जांचें और फिर से प्रयास करें।</string>
+  <string name="morphe_settings_assistant_model_no_space">पर्याप्त स्टोरेज नहीं है। डाउनलोड के लिए %s खाली जगह की आवश्यकता है।</string>
+  <string name="morphe_settings_assistant_no_match">Morphe अभी ऐसा नहीं कर सकता</string>
+  <string name="morphe_settings_assistant_reason_match">“%s” से मेल खाता है</string>
+  <string name="morphe_settings_assistant_linked_reason">ऊपर %1$s द्वारा उल्लेख किया गया</string>
+  <string name="morphe_settings_assistant_more">अन्य सेटिंग्स जो मदद कर सकती हैं</string>
+  <string name="morphe_settings_assistant_builtin_header">%1$s की अपनी सेटिंग्स में</string>
+  <string name="morphe_settings_assistant_builtin_help">%1$s की सेटिंग्स खोलने के लिए टैप करें, फिर पथ का पालन करें।</string>
+  <string name="morphe_settings_assistant_builtin_open_cd">%1$s, %2$s सेटिंग्स खोलें</string>
 </resources>

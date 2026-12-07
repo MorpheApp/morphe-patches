@@ -139,6 +139,7 @@ Second \"item\" text"</string>
   <string name="morphe_keep_feed_position_summary">Heldur straumnum í sömu stöðu eftir að færslu, mynd eða myndbandi er lokað, í stað þess að færa opnu færsluna efst</string>
   <!-- layout.flair.flairFiltersPatch -->
   <string name="morphe_flair_filters_title">Merki-síur</string>
+  <string name="morphe_flair_filters_ai_hint">Banna eða hljóðlausa innlegg með tilteknum efnismerkjum í subreddit</string>
   <string name="morphe_flair_filters_summary">Fela færslur í feed-inu með merki af samfélagi. Samsvar tekur ekki tillit til stórleika stafra</string>
   <string name="morphe_flair_filters_hint">samfélag::merki</string>
   <string name="morphe_flair_filters_empty">Engar merki-síur</string>
@@ -267,6 +268,7 @@ Second \"item\" text"</string>
   <string name="morphe_swipe_up_for_comments_summary">Með því að strika upp í miðlavýsinum opnast athugasemdir í stað næsta færslu. Strikað til hliðar fyrir næstu færslu</string>
   <!-- layout.modern.disableModernHomePatch -->
   <string name="morphe_disable_modern_home_title">Slökkva á nýja heimaskjánum</string>
+  <string name="morphe_disable_modern_home_ai_hint">Endursetja klassíska uppsetningu heimasýnisins án „Fyrir þig“ og „Fylgja“ reitunum</string>
   <!-- layout.modern.hideHomeTabsPatch -->
   <string name="morphe_hide_following_tab_title">Fela Following-fanann</string>
   <string name="morphe_hide_following_tab_summary">Felur Following-fanann í heimasýningunni</string>
@@ -495,6 +497,7 @@ Second \"item\" text"</string>
   <string name="morphe_theme_accent_color_title">Sérsniðinn áherslulitur</string>
   <string name="morphe_theme_accent_color_summary">Litur tengla, hálitna, appelsínugla upvote-hnappa og fylltra hnappa</string>
   <string name="morphe_theme_dark_title">Dökkt þema: aðalbakgrunnur</string>
+  <string name="morphe_theme_dark_ai_hint">Breyta lit síðu í dökkum ham, þar á meðal hreinn svartur AMOLED eða Catppuccin</string>
   <string name="morphe_theme_dark_summary">Bak við strauma, færslur og athugasemdir</string>
   <string name="morphe_theme_dark_color_title">Sérsniðinn dökkur bakgrunnur</string>
   <string name="morphe_theme_dark_color_summary">Bakgrunnslit á dimmu þema</string>
@@ -520,6 +523,7 @@ Second \"item\" text"</string>
   <string name="morphe_video_pip_summary_on">Ef yfirleitt er farið úr appinu á meðan myndspilun er í fullum skjá opnast hún í litlu glugga</string>
   <string name="morphe_video_pip_summary_off">Myndspilun í fullum skjá stððvar þegar þú yfirleitt ferð úr appinu</string>
   <string name="morphe_video_background_playback_title">Spilun í bakgrunni</string>
+  <string name="morphe_video_background_playback_ai_hint">Haldast hljóðmyndband áfram þegar skjárinn er slökkuð eða eftir að hafa skipt um forrit</string>
   <string name="morphe_video_background_playback_summary_on">Þegar enginn litli gluggi opnast heldur myndspilun í fullum skjá hljóðinu eftir að þú ferð úr appinu. Stöðvaðu hana úr tilkynningunni</string>
   <string name="morphe_video_background_playback_summary_off">Myndspilun í fullum skjá stöðvar þegar þú yfirleitt ferð úr appinu</string>
   <string name="morphe_video_pip_skip_nsfw_title">Hleypa hjá NSFW myndum</string>
@@ -662,5 +666,77 @@ Til að nota eldri útgáfu þarftu að &lt;b&gt;fjarlægja&lt;/b&gt; Reddit og 
   <!-- Shared Reddit strings -->
   <string name="morphe_filters_saved">Endurnýrðu feed-ið til að beita breytingunum</string>
   <!-- misc.assistant.settingsAssistantPatch -->
+  <string name="morphe_settings_assistant_hint">t.d. gera neðra slána gegnsæja, stöðva sjálfspilun myndbanda</string>
+  <string name="morphe_settings_assistant_offtopic_note">Ég finn aðeins stillingar til að sérsniða og breyta %1$s forritinu. Prófaðu eitthvað eins og \"fela kynnt innlegg\" eða \"gera slána gegnsæja\".</string>
+  <string name="morphe_navigation_bar_tabs_ai_hint">Opnar ritstjórn: draga hnappa til að endurskipuleggja, smella á Fجirra til að fela einn, nota Bæta við til að fá Leitar, Spjall, Búa til eða Innkassa aftur, eða bæta við flýttileið fyrir samfélag. Endurræsa Reddit eftir að hafa vistað.</string>
+  <string name="morphe_finer_text_size_ai_hint">Opnar stærðarstika texta hjá Reddit með nákvæmari skrefum frá 85% til 200%.</string>
+  <string name="morphe_reddit_builtin_dark_mode_title">Myrkur hamur</string>
+  <string name="morphe_reddit_builtin_dark_mode_path">Stillingar &gt; Myrkur hamur &gt; Myrkur hamur</string>
+  <string name="morphe_reddit_builtin_dark_mode_does">Skiptir Reddit á milli ljóss og myrkurs.</string>
+  <string name="morphe_reddit_builtin_auto_dark_mode_title">Sjálfvirkur myrkur hamur</string>
+  <string name="morphe_reddit_builtin_auto_dark_mode_path">Stillingar &gt; Myrkur hamur &gt; Sjálfvirkur myrkur hamur</string>
+  <string name="morphe_reddit_builtin_auto_dark_mode_does">Fylgir myrkum ham fyrir símanum eða skiptir við sólarupprás og sólarsetning.</string>
+  <string name="morphe_reddit_builtin_themes_title">Ljóst þema og dökkt þema</string>
+  <string name="morphe_reddit_builtin_themes_path">Stillingar &gt; Dökkur hamur &gt; Ljóst þema / Dökkt þema</string>
+  <string name="morphe_reddit_builtin_themes_does">Velur litatema Reddit, eins og Night eða Midnight (AMOLED).</string>
+  <string name="morphe_reddit_builtin_default_view_title">Sjálfgefin sýnishorn</string>
+  <string name="morphe_reddit_builtin_default_view_path">Stillingar &gt; Sýnisvalkostir &gt; Sjálfgefin sýnishorn</string>
+  <string name="morphe_reddit_builtin_default_view_does">Sýnir feed sem stóra kort eða þéttar rásir.</string>
+  <string name="morphe_reddit_builtin_thumbnails_title">Þumblíkn</string>
+  <string name="morphe_reddit_builtin_thumbnails_path">Stillingar &gt; Sýningsvalkostir &gt; Þumblísteinar</string>
+  <string name="morphe_reddit_builtin_thumbnails_does">Sýnir alltaf, sýnir aldrei eða fylgir samfélaginu hvað varðar þumblistina fyrir færslur.</string>
+  <string name="morphe_reddit_builtin_show_mature_title">Sýna fullorðið efni</string>
+  <string name="morphe_reddit_builtin_show_mature_path">Stillingar &gt; Sýningsvalkostir &gt; Sýna fullorðið efni</string>
+  <string name="morphe_reddit_builtin_show_mature_does">Sýnir eða felur fullorðnar (NSFW) færslur. Þú þarft að staðfesta að þú sért yfir 18 ára.</string>
+  <string name="morphe_reddit_builtin_blur_mature_title">Sléra fullorðin miðil</string>
+  <string name="morphe_reddit_builtin_blur_mature_path">Stillingar &gt; Sýningsvalkostir &gt; Sléra fullorðin miðil þar til smellið er til að skoða</string>
+  <string name="morphe_reddit_builtin_blur_mature_does">Slérar fullorðnar myndir og myndbönd þar til þú smellir á þau.</string>
+  <string name="morphe_reddit_builtin_low_data_title">Lágstigs gagnatilgangur</string>
+  <string name="morphe_reddit_builtin_low_data_path">Stillingar &gt; Gagnanýting &gt; Lágt gagnamagn</string>
+  <string name="morphe_reddit_builtin_low_data_does">Nota minna gagnamagn fyrir myndbönd, myndir og hreyfingar.</string>
+  <string name="morphe_reddit_builtin_text_size_title">Auka textastærð</string>
+  <string name="morphe_reddit_builtin_text_size_path">Stillingar &gt; Aðgengi &gt; Auka textastærð</string>
+  <string name="morphe_reddit_builtin_text_size_does">Gerir texta á Reddit stærra eða minna.</string>
+  <string name="morphe_reddit_builtin_autoplay_videos_title">Sjálfvirkt spilun myndbandsfyrirsýna</string>
+  <string name="morphe_reddit_builtin_autoplay_videos_path">Stillingar &gt; Aðgengi &gt; Fjölmiðlar og hreyfingar &gt; Sjálfvirkt spilun myndbandsfyrirsýna</string>
+  <string name="morphe_reddit_builtin_autoplay_videos_does">Spilar myndböndum sjálfkrafa alltaf, að sameiginlegum Wi-Fi eða aldrei.</string>
+  <string name="morphe_reddit_builtin_autoplay_gifs_title">Sjálfvirkt spilun hreyfimynda</string>
+  <string name="morphe_reddit_builtin_autoplay_gifs_path">Stillingar &gt; Aðgengi &gt; Fjölmiðlar og hreyfingamyndir &gt; Sjálfvirk spilun hreyfimynda</string>
+  <string name="morphe_reddit_builtin_autoplay_gifs_does">Spilar GIF-skráum sjálfkrafa.</string>
+  <string name="morphe_reddit_builtin_reduce_motion_title">Minnka hreyfingu</string>
+  <string name="morphe_reddit_builtin_reduce_motion_path">Stillingar &gt; Aðgengi &gt; Fjölmiðlar og hreyfingamyndir &gt; Minnka hreyfingu</string>
+  <string name="morphe_reddit_builtin_reduce_motion_does">Fjarlægir ónauðsynlegar hreyfingar og umskipti á skjá.</string>
+  <string name="morphe_reddit_builtin_language_title">Tungumál og þýðingar</string>
+  <string name="morphe_reddit_builtin_language_path">Stillingar &gt; Tungumálsstillingar &gt; Tungumál og þýðingar</string>
+  <string name="morphe_reddit_builtin_language_does">Stillar tungumál forritsins, tungumál sem þú lest og þýðingar.</string>
+  <string name="morphe_reddit_builtin_open_links_title">Opna tengla</string>
+  <string name="morphe_reddit_builtin_open_links_path">Stillingar &gt; Háþróað &gt; Opna tengla</string>
+  <string name="morphe_reddit_builtin_open_links_does">Opnar veftengla innan Reddit eða í sjálfgefnunni vafra þinni.</string>
+  <string name="morphe_reddit_builtin_comment_sort_title">Sjálfgefin raðgreining athugasemda</string>
+  <string name="morphe_reddit_builtin_comment_sort_path">Stillingar &gt; Háþróað &gt; Sjálfgefin raðgreining athugasemda</string>
+  <string name="morphe_reddit_builtin_comment_sort_does">Raðgreinir athugasemdir eftir Bestu, Topp, Nýjar, Eldstar og fleiri að sjálfgefðu.</string>
+  <string name="morphe_reddit_builtin_comment_jump_title">Hlekkja hnapp fyrir athugasemdir</string>
+  <string name="morphe_reddit_builtin_comment_jump_path">Stillingar &gt; Háþróað &gt; Hlekkja hnapp fyrir athugasemdir</string>
+  <string name="morphe_reddit_builtin_comment_jump_does">Sýnir hnappinn sem hoppar til næsta aðalathugasemdar.</string>
+  <string name="morphe_reddit_builtin_keyword_highlights_title">Hátónn lykilorða í athugasemdum</string>
+  <string name="morphe_reddit_builtin_keyword_highlights_path">Stillingar &gt; Háþróað &gt; Hátónn lykilorða í athugasemdum</string>
+  <string name="morphe_reddit_builtin_keyword_highlights_does">Upplýsir lykilorð í athugasemdum sem hægt er að smella á til að leita.</string>
+  <string name="morphe_reddit_builtin_image_attribution_title">Tilvísun í vistuðar myndir</string>
+  <string name="morphe_reddit_builtin_image_attribution_path">Stillingar &gt; Háþróað &gt; Tilvísun í vistuðar myndir</string>
+  <string name="morphe_reddit_builtin_image_attribution_does">Bætir Reddit-tilvísun við myndir sem þú vistar eða deilir.</string>
   <string name="morphe_reddit_builtin_notifications_title">Tilkynningar</string>
+  <string name="morphe_reddit_builtin_notifications_path">Stillingar &gt; Reikningsstillingar &gt; Stýra tilkynningum</string>
+  <string name="morphe_reddit_builtin_notifications_does">Velur hvaða skilaboð og virkni sendir þér ýtila tilkynningar eða tilkynningar í pósthólf.</string>
+  <string name="morphe_reddit_builtin_chat_permissions_title">Heimildir fyrir spjall</string>
+  <string name="morphe_reddit_builtin_chat_permissions_path">Stillingar &gt; Stillingar aðgangs &gt; Heimildir fyrir spjall</string>
+  <string name="morphe_reddit_builtin_chat_permissions_does">Stýrir hverjum mága senda þér spjall og spjallbeiðnir.</string>
+  <string name="morphe_reddit_builtin_muted_communities_title">Þögð samfélög</string>
+  <string name="morphe_reddit_builtin_muted_communities_path">Stillingar &gt; Stillingar aðgangs &gt; Stýra þögðum samfélögum</string>
+  <string name="morphe_reddit_builtin_muted_communities_does">Sýnir lista yfir samfélög sem þú hefur þögð svo þau komist ekki í feed-ið þitt.</string>
+  <string name="morphe_reddit_builtin_blocked_accounts_title">Blókkaðir aðgangar</string>
+  <string name="morphe_reddit_builtin_blocked_accounts_path">Stillingar &gt; Stillingar reiknings &gt; Stýra blokkuðum reikningum</string>
+  <string name="morphe_reddit_builtin_blocked_accounts_does">Listar og afblokkar reikninga sem þú hefur blokkað.</string>
+  <string name="morphe_reddit_builtin_account_title">Stillingar reiknings</string>
+  <string name="morphe_reddit_builtin_account_path">Stillingar &gt; Stillingar reiknings</string>
+  <string name="morphe_reddit_builtin_account_does">Netfang, lykilorð, tengdir reikningar og staðsetning.</string>
 </resources>

@@ -27,6 +27,8 @@ Second \"item\" text"</string>
   <string name="morphe_settings_save">Opslaan</string>
   <string name="morphe_settings_reset">Terugzetten</string>
   <string name="morphe_settings_reset_color">Kleur opnieuw instellen</string>
+  <string name="morphe_settings_move_up">Omhoog verplaatsen</string>
+  <string name="morphe_settings_move_down">Omlaag verplaatsen</string>
   <string name="morphe_settings_color_invalid">Ongeldige kleur</string>
   <string name="morphe_settings_restart_title">Opnieuw opstarten vereist</string>
   <string name="morphe_settings_restart_dialog_message">Start de app opnieuw op om deze wijziging door te voeren</string>
@@ -37,6 +39,7 @@ Second \"item\" text"</string>
   <string name="morphe_settings_import_failure_parse">Importeren mislukt: %s</string>
   <string name="morphe_settings_navigate_up">Omhoog navigeren</string>
   <string name="morphe_settings_search_hint">Zoekinstellingen</string>
+  <string name="morphe_settings_search_idle_description">Zoek in Morphe-instellingen</string>
   <string name="morphe_settings_screen_info_title">Over</string>
   <string name="morphe_settings_search_no_results_title">Geen resultaten gevonden voor \'%s\'</string>
   <string name="morphe_settings_search_no_results_summary">Probeer een ander trefwoord</string>
@@ -73,6 +76,7 @@ Second \"item\" text"</string>
   <string name="morphe_show_menu_icons_title">Pictogrammen voor Morphe-instellingen weergeven</string>
   <string name="morphe_settings_menu_copy_path">Gekopieerd: %s</string>
   <string name="morphe_language_title">Morphe-taal</string>
+  <string name="morphe_language_ai_hint">Gebruik de app in een andere taal dan de telefoon</string>
   <string name="morphe_language_user_dialog_message">"Vertalingen voor sommige talen kunnen ontbreken of onvolledig zijn.
 
 Om nieuwe talen te vertalen of bestaande vertalingen te verbeteren, bezoek morphe.software/translate"</string>
@@ -202,6 +206,7 @@ Het app-gedrag lijkt niet door een feature flag te worden bepaald"</string>
 Het gedrag verdween eerder in de zoektocht, dus er kan meer dan één flag bij betrokken zijn of één van de antwoorden was fout"</string>
   <!-- Could be its own resource file, but for simplicity it's shared among all apps. -->
   <!-- misc.gms.gmsCoreSupportResourcePatch -->
+  <string name="microg_settings_ai_hint">Beheer Google-accountaanmelding, GmsCore en instellingen voor pushmeldingen op de achtergrond</string>
   <string name="microg_settings_summary">Open de MicroG-instellingen</string>
   <!-- Translations of this should not be longer than the original English text, otherwise the text can be clipped and not entirely shown. -->
   <string name="gms_core_toast_not_installed_message">MicroG is niet geïnstalleerd. Installeer het</string>
@@ -297,6 +302,42 @@ Als je de meest probleemloze ervaring wilt, &lt;b&gt;verwijder&lt;/b&gt; dit dan
   <string name="morphe_settings_remove">Verwijderen</string>
   <string name="morphe_settings_update">Bijwerken</string>
   <!-- Settings assistant -->
+  <string name="morphe_settings_assistant_title">Beschrijf wat u wilt</string>
+  <string name="morphe_settings_assistant_summary_gemini">Gemini vindt de juiste instellingen voor u</string>
+  <string name="morphe_settings_assistant_summary_search">Vind de juiste instellingen door ze te beschrijven</string>
+  <string name="morphe_settings_assistant_summary_local">AI-zoekopdracht op uw telefoon vindt instellingen op basis van wat u bedoelt</string>
+  <string name="morphe_settings_assistant_suggestions">AI-suggesties</string>
+  <string name="morphe_settings_assistant_best_matches">Beste overeenkomsten</string>
+  <string name="morphe_settings_ai_search_title">AI-zoekopdracht</string>
+  <string name="morphe_settings_ai_search_summary_gemini_nano">Vind instellingen door te beschrijven wat u wilt. Maakt gebruik van Gemini Nano op het apparaat</string>
+  <string name="morphe_settings_ai_search_summary_embedding_gemma">Vind instellingen door te beschrijven wat u wilt. Maakt gebruik van Gemma AI op het apparaat</string>
+  <string name="morphe_settings_ai_search_summary_unavailable">AI-zoeken is beschikbaar op nieuwere telefoons</string>
+  <string name="morphe_settings_ai_search_delete_title">De download van AI-zoeken verwijderen?</string>
+  <string name="morphe_settings_ai_search_delete_message">Maakt %s vrij. Als u AI-zoeken opnieuw inschakelt, wordt het via wifi opnieuw gedownload.</string>
   <string name="morphe_settings_ai_search_delete_confirm">Verwijderen</string>
+  <string name="morphe_settings_ai_search_delete_keep">Behouden</string>
+  <string name="morphe_settings_assistant_downloading">Gemini wordt klaargemaakt… %d%%</string>
+  <string name="morphe_settings_assistant_downloading_starting">Gemini wordt klaargemaakt…</string>
+  <string name="morphe_settings_assistant_looking">Zoeken in %1$s…</string>
+  <string name="morphe_settings_assistant_unavailable">Slimme antwoorden vereisen een telefoon met Gemini Nano. Er wordt in plaats daarvan gezocht</string>
+  <string name="morphe_settings_assistant_unavailable_download">Deze telefoon heeft geen Gemini Nano. Download AI-zoeken om instellingen te vinden op basis van wat u bedoelt, of blijf zoeken op trefwoord</string>
+  <string name="morphe_settings_assistant_model_failed">AI-zoeken kon niet worden gestart op deze telefoon. Er wordt in plaats daarvan gezocht op trefwoord</string>
+  <string name="morphe_settings_assistant_model_download">AI-zoeken downloaden</string>
+  <string name="morphe_settings_assistant_model_download_title">AI-zoeken downloaden?</string>
+  <string name="morphe_settings_assistant_model_download_message">AI-zoeken vindt instellingen op basis van wat u bedoelt, niet alleen op basis van de woorden die u typt. Het downloadt %s één keer en draait op uw telefoon, zodat wat u typt uw toestel nooit verlaat.</string>
   <string name="morphe_settings_assistant_model_download_confirm">Download</string>
+  <string name="morphe_settings_assistant_model_cancel">Download annuleren</string>
+  <string name="morphe_settings_assistant_model_downloading">AI-zoeken downloaden… %d%%</string>
+  <string name="morphe_settings_assistant_model_verifying">Download controleren…</string>
+  <string name="morphe_settings_assistant_model_loading">AI-zoeken starten…</string>
+  <string name="morphe_settings_assistant_model_indexing">AI-zoeken voorbereiden… %d%%</string>
+  <string name="morphe_settings_assistant_model_download_failed">Download mislukt. Controleer je verbinding en probeer het opnieuw.</string>
+  <string name="morphe_settings_assistant_model_no_space">Onvoldoende opslagruimte. De download vereist %s vrije ruimte.</string>
+  <string name="morphe_settings_assistant_no_match">Morphe kan dat nog niet</string>
+  <string name="morphe_settings_assistant_reason_match">Komt overeen met “%s”</string>
+  <string name="morphe_settings_assistant_linked_reason">Bovenstaande vermeld door %1$s</string>
+  <string name="morphe_settings_assistant_more">Andere instellingen die kunnen helpen</string>
+  <string name="morphe_settings_assistant_builtin_header">In de eigen instellingen van %1$s</string>
+  <string name="morphe_settings_assistant_builtin_help">Tik om de instellingen van %1$s te openen en volg dan het pad.</string>
+  <string name="morphe_settings_assistant_builtin_open_cd">%1$s, open %2$s-instellingen</string>
 </resources>

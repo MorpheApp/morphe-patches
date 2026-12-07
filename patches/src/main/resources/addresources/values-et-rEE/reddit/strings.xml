@@ -139,6 +139,7 @@ Second \"item\" text"</string>
   <string name="morphe_keep_feed_position_summary">Hoiab voo pärast postituse, pildi või video sulgemist samas kohas, selle asemel et liigutada avatud postitus üles</string>
   <!-- layout.flair.flairFiltersPatch -->
   <string name="morphe_flair_filters_title">Sildi filtrid</string>
+  <string name="morphe_flair_filters_ai_hint">Blokeeri või vaigista postitused konkreetsete teema-siltidega subredditis</string>
   <string name="morphe_flair_filters_summary">Peida voopostitused, millel on kogukonna silt. Sobivus ei sõltu suurustest</string>
   <string name="morphe_flair_filters_hint">kogukond::sildis</string>
   <string name="morphe_flair_filters_empty">Sildi filtreid pole</string>
@@ -267,6 +268,7 @@ Second \"item\" text"</string>
   <string name="morphe_swipe_up_for_comments_summary">Meediavahistuse pühkimine üles avab kommentaarid järgmise postituse asemel. Järgmise postituse jaoks pühki küljele</string>
   <!-- layout.modern.disableModernHomePatch -->
   <string name="morphe_disable_modern_home_title">Keela moodne avalehe liides</string>
+  <string name="morphe_disable_modern_home_ai_hint">Taasta klassikaline Home\'i feedi paigutus ilma \"Sina jaoks\" ja \"Jälgitavad\" vahelatest</string>
   <!-- layout.modern.hideHomeTabsPatch -->
   <string name="morphe_hide_following_tab_title">Peida \"Jälgitatud\" vaheleht</string>
   <string name="morphe_hide_following_tab_summary">Peidab avalehe voo \"Jälgitatud\" vahelehe</string>
@@ -495,6 +497,7 @@ Seda ei saa rakenduses välja lülitada. See on tühistatav ainult rakenduse and
   <string name="morphe_theme_accent_color_title">Kohandatud aktsentvärv</string>
   <string name="morphe_theme_accent_color_summary">Linkide, esiletõstuste, hääletamise oranži ja täidetud nuppude värv</string>
   <string name="morphe_theme_dark_title">Tume teema: peamine taust</string>
+  <string name="morphe_theme_dark_ai_hint">Muuda tumeda režiimi lehe värvi, sealhulgas puhtalt must AMOLED või Catppuccin</string>
   <string name="morphe_theme_dark_summary">Voogude, postituste ja kommentaaride taustal</string>
   <string name="morphe_theme_dark_color_title">Kohandatud tume taust</string>
   <string name="morphe_theme_dark_color_summary">Tume teema taustavärv</string>
@@ -520,6 +523,7 @@ Seda ei saa rakenduses välja lülitada. See on tühistatav ainult rakenduse and
   <string name="morphe_video_pip_summary_on">Kui väljute rakendusest ajal, mil esitatakse täisekraanvideot, avaneb see väikeses aknas</string>
   <string name="morphe_video_pip_summary_off">Täisekraanivideod peatuvad, kui rakendusest lahkute</string>
   <string name="morphe_video_background_playback_title">Taustal esitamine</string>
+  <string name="morphe_video_background_playback_ai_hint">Hoidu videosauna esitust ekraani väljaklappimise korral või pärast rakenduste vahetamist</string>
   <string name="morphe_video_background_playback_summary_on">Kui väikest akent ei avane, jätkab täisekraanil esitatav video pärast rakendusest lahkumist heli esitamist. Peata video teavitusest</string>
   <string name="morphe_video_background_playback_summary_off">Täisekraanivideod peatuvad, kui rakendusest lahkute</string>
   <string name="morphe_video_pip_skip_nsfw_title">Jäta NSFW videoid vahele</string>
@@ -662,4 +666,77 @@ Vanema versiooni kasutamiseks peate Reddit'i &lt;b&gt;desinstalleerima&lt;/b&gt;
   <!-- Shared Reddit strings -->
   <string name="morphe_filters_saved">Muudatuste rakendamiseks värskendage voogu</string>
   <!-- misc.assistant.settingsAssistantPatch -->
+  <string name="morphe_settings_assistant_hint">nt. tee alumine riba läbipaistvaks, peata videote automaatne esitus</string>
+  <string name="morphe_settings_assistant_offtopic_note">Leian ainult seadeid %1$s rakenduse kohandamiseks ja modifitseerimiseks. Proovi midagi nagu \"peida reklaamipostitused\" või \"tee riba läbipaistvaks\".</string>
+  <string name="morphe_navigation_bar_tabs_ai_hint">Avab redaktori: lohista nuppe, et muuta järjekorda, puuduta \"Eemalda\", et peita üks neist, kasuta \"Lisa\", et tuua tagasi Otsing, Chat, Loomine või Postituse kast, või lisa kogukonna otsetee. Taaskäivita Reddit pärast salvestamist.</string>
+  <string name="morphe_finer_text_size_ai_hint">Avab Redditi teksti suuruse liugutaja täpsamate sammudega vahemikus 85% kuni 200%.</string>
+  <string name="morphe_reddit_builtin_dark_mode_title">Tume režiim</string>
+  <string name="morphe_reddit_builtin_dark_mode_path">Seaded &gt; Tume režiim &gt; Tume režiim</string>
+  <string name="morphe_reddit_builtin_dark_mode_does">Lülitab Redditi hele ja tume režiimi vahel.</string>
+  <string name="morphe_reddit_builtin_auto_dark_mode_title">Automaatne tume režiim</string>
+  <string name="morphe_reddit_builtin_auto_dark_mode_path">Seaded &gt; Tume režiim &gt; Automaatne tume režiim</string>
+  <string name="morphe_reddit_builtin_auto_dark_mode_does">Järgneb telefoni tume režiimi või lülitub sunrise ja sunset ajal.</string>
+  <string name="morphe_reddit_builtin_themes_title">Hele teema ja tume teema</string>
+  <string name="morphe_reddit_builtin_themes_path">Seaded &gt; Tume režiim &gt; Hele teema / Tume teema</string>
+  <string name="morphe_reddit_builtin_themes_does">Valib Reddit\'i värviteema, näiteks Night või Midnight (AMOLED).</string>
+  <string name="morphe_reddit_builtin_default_view_title">Vaikevaade</string>
+  <string name="morphe_reddit_builtin_default_view_path">Seaded &gt; Vaadevalikud &gt; Vaikevaade</string>
+  <string name="morphe_reddit_builtin_default_view_does">Kuvab voogud suurte kaartide või kompaktsete ride kujul.</string>
+  <string name="morphe_reddit_builtin_thumbnails_title">Miniatuurid</string>
+  <string name="morphe_reddit_builtin_thumbnails_path">Seaded &gt; Vaadevalikud &gt; Miniatuurid</string>
+  <string name="morphe_reddit_builtin_thumbnails_does">Postituse miniatuuride puhul kuvab alati, ei kuva kunagi või järgib kogukonna seadeid.</string>
+  <string name="morphe_reddit_builtin_show_mature_title">Kuva täisvanematele mõeldud sisu</string>
+  <string name="morphe_reddit_builtin_show_mature_path">Seaded &gt; Vaatamise valikud &gt; Kuva täisvanematele mõeldud sisu</string>
+  <string name="morphe_reddit_builtin_show_mature_does">Kuvab või peidab täisvanematele mõeldud (NSFW) postitusi. Peate kinnitama, et olete üle 18-aastane.</string>
+  <string name="morphe_reddit_builtin_blur_mature_title">Hägeta täiskasvanute meelele mõeldud meedia</string>
+  <string name="morphe_reddit_builtin_blur_mature_path">Seaded &gt; Vaatamise valikud &gt; Hägeta täiskasvanute meelele mõeldud meediat, kuni puudutate seda vaatamiseks</string>
+  <string name="morphe_reddit_builtin_blur_mature_does">Hägetab täiskasvanute meelele mõeldud pilte ja videoid, kuni neid puudutatakse.</string>
+  <string name="morphe_reddit_builtin_low_data_title">Andmesäästmerežiim</string>
+  <string name="morphe_reddit_builtin_low_data_path">Seaded &gt; Andmekasutus &gt; Andmesäästmerežiim</string>
+  <string name="morphe_reddit_builtin_low_data_does">Kasutab videode, piltide ja animatsioonide puhul vähem andmeid.</string>
+  <string name="morphe_reddit_builtin_text_size_title">Suurenda teksti suurust</string>
+  <string name="morphe_reddit_builtin_text_size_path">Seaded &gt; Prantsuslikkevõime &gt; Suurenda teksti suurust</string>
+  <string name="morphe_reddit_builtin_text_size_does">Muudab Redditi teksti suuremaks või väiksemaks.</string>
+  <string name="morphe_reddit_builtin_autoplay_videos_title">Videopreviide automaatne esitus</string>
+  <string name="morphe_reddit_builtin_autoplay_videos_path">Seaded &gt; Pruukimised &gt; Meedia ja animatsioonid &gt; Videopreviide automaatne esitus</string>
+  <string name="morphe_reddit_builtin_autoplay_videos_does">Esitab videoid automaatselt alati, ainult Wi-Fi võrgus või mitte kunagi.</string>
+  <string name="morphe_reddit_builtin_autoplay_gifs_title">Animeeritud piltide automaatne esitus</string>
+  <string name="morphe_reddit_builtin_autoplay_gifs_path">Seaded &gt; Pruukimised &gt; Meedia ja animatsioonid &gt; Animeeritud piltide automaatne esitus</string>
+  <string name="morphe_reddit_builtin_autoplay_gifs_does">Esitab GIF-e automaatselt.</string>
+  <string name="morphe_reddit_builtin_reduce_motion_title">Liigutuse vähendamine</string>
+  <string name="morphe_reddit_builtin_reduce_motion_path">Seaded &gt; Pruukimised &gt; Meedia ja animatsioonid &gt; Liigutuse vähendamine</string>
+  <string name="morphe_reddit_builtin_reduce_motion_does">Eemaldab mittevajalikud animatsioonid ja ekraanide üleminekud.</string>
+  <string name="morphe_reddit_builtin_language_title">Keel ja tõlked</string>
+  <string name="morphe_reddit_builtin_language_path">Seaded &gt; Keeleseaded &gt; Keel ja tõlked</string>
+  <string name="morphe_reddit_builtin_language_does">Määrab rakenduse keele, keeled, mida loete, ja tõlked.</string>
+  <string name="morphe_reddit_builtin_open_links_title">Linkide avamine</string>
+  <string name="morphe_reddit_builtin_open_links_path">Seaded &gt; Täpsemad seaded &gt; Linkide avamine</string>
+  <string name="morphe_reddit_builtin_open_links_does">Avab veebilingid Redditis või teie vaikimisi brauseris.</string>
+  <string name="morphe_reddit_builtin_comment_sort_title">Kommentaaride vaikimisi sorteerimine</string>
+  <string name="morphe_reddit_builtin_comment_sort_path">Seaded &gt; Täpsemad seaded &gt; Kommentaaride vaikimisi sorteerimine</string>
+  <string name="morphe_reddit_builtin_comment_sort_does">Sorteerib kommentaare vaikimisi vastavalt kriteeriumidele Parim, Top, Uued, Vanad ja muud.</string>
+  <string name="morphe_reddit_builtin_comment_jump_title">Kommentaaride hüppe nupp</string>
+  <string name="morphe_reddit_builtin_comment_jump_path">Seaded &gt; Täpsemalt &gt; Kommentaaride hüppe nupp</string>
+  <string name="morphe_reddit_builtin_comment_jump_does">Kuvab nupu, mis hüppab järgmisele ülemise tasandi kommentaarile.</string>
+  <string name="morphe_reddit_builtin_keyword_highlights_title">Kommentaaride märksõnade esiletõstmine</string>
+  <string name="morphe_reddit_builtin_keyword_highlights_path">Seaded &gt; Täpsemalt &gt; Kommentaaride märksõnade esiletõstmine</string>
+  <string name="morphe_reddit_builtin_keyword_highlights_does">Tõstab esile kommentaarides märksõnad, millele puudutades saad otsingut teha.</string>
+  <string name="morphe_reddit_builtin_image_attribution_title">Salvestatud pildi allikas</string>
+  <string name="morphe_reddit_builtin_image_attribution_path">Seaded &gt; Täpsemalt &gt; Salvestatud pildi allikas</string>
+  <string name="morphe_reddit_builtin_image_attribution_does">Lisab piltidele, mida salvestad või jagad, viite Redditi.</string>
+  <string name="morphe_reddit_builtin_notifications_title">Märguanded</string>
+  <string name="morphe_reddit_builtin_notifications_path">Seaded &gt; Kontohaldus &gt; Halda märguandeid</string>
+  <string name="morphe_reddit_builtin_notifications_does">Valib, milliste sõnumite ja tegevuste puhul saad push-teavitusi või postituse märguandeid.</string>
+  <string name="morphe_reddit_builtin_chat_permissions_title">Chati lubadused</string>
+  <string name="morphe_reddit_builtin_chat_permissions_path">Seaded &gt; Kontohaldus &gt; Chati lubadused</string>
+  <string name="morphe_reddit_builtin_chat_permissions_does">Juhib, kes saab sulle saata chate ja chati päringuid.</string>
+  <string name="morphe_reddit_builtin_muted_communities_title">Vaikistatud kogukonnad</string>
+  <string name="morphe_reddit_builtin_muted_communities_path">Seaded &gt; Kontohaldus &gt; Halda vaikistatud kogukondi</string>
+  <string name="morphe_reddit_builtin_muted_communities_does">Loetleb kogukondi, mille oled mutele pannud, et need ei kuvataks sinu feedis.</string>
+  <string name="morphe_reddit_builtin_blocked_accounts_title">Blokeeritud kontod</string>
+  <string name="morphe_reddit_builtin_blocked_accounts_path">Seaded &gt; Kontode seaded &gt; Blokeeritud kontode haldamine</string>
+  <string name="morphe_reddit_builtin_blocked_accounts_does">Loetleb ja tõsib blokeerimisest kontod, mille oled blokeerinud.</string>
+  <string name="morphe_reddit_builtin_account_title">Kontode seaded</string>
+  <string name="morphe_reddit_builtin_account_path">Seaded &gt; Kontode seaded</string>
+  <string name="morphe_reddit_builtin_account_does">E-post, parool, ühendatud kontod ja asukoht.</string>
 </resources>

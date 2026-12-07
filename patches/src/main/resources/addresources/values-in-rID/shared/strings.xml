@@ -27,6 +27,8 @@ Second \"item\" text"</string>
   <string name="morphe_settings_save">Simpan</string>
   <string name="morphe_settings_reset">Setel ulang</string>
   <string name="morphe_settings_reset_color">Setel ulang warna</string>
+  <string name="morphe_settings_move_up">Pindahkan ke atas</string>
+  <string name="morphe_settings_move_down">Pindahkan ke bawah</string>
   <string name="morphe_settings_color_invalid">Warna tidak sah</string>
   <string name="morphe_settings_restart_title">Memerlukan mulai ulang</string>
   <string name="morphe_settings_restart_dialog_message">Mulai ulang aplikasi agar perubahan ini dapat diterapkan</string>
@@ -37,6 +39,7 @@ Second \"item\" text"</string>
   <string name="morphe_settings_import_failure_parse">Impor gagal: %s</string>
   <string name="morphe_settings_navigate_up">Navigasi ke atas</string>
   <string name="morphe_settings_search_hint">Cari setelan</string>
+  <string name="morphe_settings_search_idle_description">Cari setelan Morphe</string>
   <string name="morphe_settings_screen_info_title">Tentang</string>
   <string name="morphe_settings_search_no_results_title">Tidak ada hasil yang ditemukan untuk \'%s\'</string>
   <string name="morphe_settings_search_no_results_summary">Coba kata kunci lain</string>
@@ -73,6 +76,7 @@ Second \"item\" text"</string>
   <string name="morphe_show_menu_icons_title">Tampilkan ikon setelan Morphe</string>
   <string name="morphe_settings_menu_copy_path">Disalin: %s</string>
   <string name="morphe_language_title">Bahasa Morphe</string>
+  <string name="morphe_language_ai_hint">Gunakan aplikasi dalam bahasa yang berbeda dengan ponsel</string>
   <string name="morphe_language_user_dialog_message">"Terjemahan untuk beberapa bahasa mungkin hilang atau tidak lengkap.
 
 Untuk menerjemahkan bahasa baru atau meningkatkan terjemahan yang sudah ada, kunjungi morphe.software/translate"</string>
@@ -202,6 +206,7 @@ Perilaku aplikasi tampaknya tidak dikendalikan oleh feature flag"</string>
 Perilaku tersebut menghilang lebih awal pada saat pencarian, sehingga kemungkinan ada lebih dari satu flag yang terlibat, atau salah satu jawabannya keliru"</string>
   <!-- Could be its own resource file, but for simplicity it's shared among all apps. -->
   <!-- misc.gms.gmsCoreSupportResourcePatch -->
+  <string name="microg_settings_ai_hint">Kelola login akun Google, GmsCore, dan pengaturan pemberitahuan push latar belakang</string>
   <string name="microg_settings_summary">Buka setelan MicroG</string>
   <!-- Translations of this should not be longer than the original English text, otherwise the text can be clipped and not entirely shown. -->
   <string name="gms_core_toast_not_installed_message">MicroG belum dipasang. Pasang dulu</string>
@@ -297,6 +302,42 @@ Jika Anda ingin pengalaman tanpa kendala, silakan &lt;b&gt;copot&lt;/b&gt; ini d
   <string name="morphe_settings_remove">Hapus</string>
   <string name="morphe_settings_update">Perbarui</string>
   <!-- Settings assistant -->
+  <string name="morphe_settings_assistant_title">Jelaskan apa yang Anda inginkan</string>
+  <string name="morphe_settings_assistant_summary_gemini">Gemini menemukan pengaturan yang tepat untuk Anda</string>
+  <string name="morphe_settings_assistant_summary_search">Temukan pengaturan yang tepat dengan menjelaskannya</string>
+  <string name="morphe_settings_assistant_summary_local">Pencarian AI di ponsel Anda menemukan pengaturan berdasarkan maksud Anda</string>
+  <string name="morphe_settings_assistant_suggestions">Saran AI</string>
+  <string name="morphe_settings_assistant_best_matches">Kecocokan terbaik</string>
+  <string name="morphe_settings_ai_search_title">Pencarian AI</string>
+  <string name="morphe_settings_ai_search_summary_gemini_nano">Temukan setelan dengan menjelaskan apa yang Anda inginkan. Menggunakan Gemini Nano di perangkat</string>
+  <string name="morphe_settings_ai_search_summary_embedding_gemma">Temukan setelan dengan menjelaskan apa yang Anda inginkan. Menggunakan Gemma AI di perangkat</string>
+  <string name="morphe_settings_ai_search_summary_unavailable">Pencarian AI tersedia di ponsel yang lebih baru</string>
+  <string name="morphe_settings_ai_search_delete_title">Hapus unduhan pencarian AI?</string>
+  <string name="morphe_settings_ai_search_delete_message">Membebaskan %s. Jika Anda mengaktifkan kembali pencarian AI, fitur ini akan diunduh kembali melalui Wi-Fi.</string>
   <string name="morphe_settings_ai_search_delete_confirm">Hapus</string>
+  <string name="morphe_settings_ai_search_delete_keep">Simpan</string>
+  <string name="morphe_settings_assistant_downloading">Menyiapkan Gemini… %d%%</string>
+  <string name="morphe_settings_assistant_downloading_starting">Menyiapkan Gemini…</string>
+  <string name="morphe_settings_assistant_looking">Mencari di %1$s…</string>
+  <string name="morphe_settings_assistant_unavailable">Jawaban pintar membutuhkan ponsel dengan Gemini Nano. Menggunakan pencarian sebagai gantinya</string>
+  <string name="morphe_settings_assistant_unavailable_download">Ponsel ini tidak memiliki Gemini Nano. Unduh pencarian AI untuk menemukan pengaturan berdasarkan maksud Anda, atau tetap gunakan pencarian kata</string>
+  <string name="morphe_settings_assistant_model_failed">Pencarian AI tidak dapat dimulai di ponsel ini. Menggunakan pencarian kata sebagai gantinya</string>
+  <string name="morphe_settings_assistant_model_download">Unduh pencarian AI</string>
+  <string name="morphe_settings_assistant_model_download_title">Unduh pencarian AI?</string>
+  <string name="morphe_settings_assistant_model_download_message">Pencarian AI menemukan pengaturan berdasarkan maksud Anda, bukan hanya berdasarkan kata yang Anda ketik. Fitur ini mengunduh %s satu kali dan berjalan di ponsel Anda, sehingga apa yang Anda ketik tidak pernah keluar dari perangkat.</string>
   <string name="morphe_settings_assistant_model_download_confirm">Unduh</string>
+  <string name="morphe_settings_assistant_model_cancel">Batalkan unduhan</string>
+  <string name="morphe_settings_assistant_model_downloading">Mengunduh pencarian AI… %d%%</string>
+  <string name="morphe_settings_assistant_model_verifying">Memeriksa unduhan…</string>
+  <string name="morphe_settings_assistant_model_loading">Memulai pencarian AI…</string>
+  <string name="morphe_settings_assistant_model_indexing">Menyiapkan pencarian AI… %d%%</string>
+  <string name="morphe_settings_assistant_model_download_failed">Unduhan gagal. Periksa koneksi Anda dan coba lagi.</string>
+  <string name="morphe_settings_assistant_model_no_space">Ruang penyimpanan tidak cukup. Unduhan membutuhkan %s ruang kosong.</string>
+  <string name="morphe_settings_assistant_no_match">Morphe belum bisa melakukan itu</string>
+  <string name="morphe_settings_assistant_reason_match">Cocok dengan “%s”</string>
+  <string name="morphe_settings_assistant_linked_reason">Disebutkan oleh %1$s di atas</string>
+  <string name="morphe_settings_assistant_more">Pengaturan lain yang mungkin membantu</string>
+  <string name="morphe_settings_assistant_builtin_header">Dalam pengaturan %1$s itu sendiri</string>
+  <string name="morphe_settings_assistant_builtin_help">Ketuk untuk membuka pengaturan %1$s, lalu ikuti jalurnya.</string>
+  <string name="morphe_settings_assistant_builtin_open_cd">%1$s, buka pengaturan %2$s</string>
 </resources>

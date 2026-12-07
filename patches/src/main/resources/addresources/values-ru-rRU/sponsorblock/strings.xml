@@ -21,6 +21,7 @@ Second \"item\" text"</string>
 -->
 <resources>
   <string name="morphe_sb_enabled_title">Включить SponsorBlock</string>
+  <string name="morphe_sb_enabled_ai_hint">Автоматически пропускать спонсоров, вступления, концовки и другие сегменты</string>
   <string name="morphe_sb_enabled_summary">SponsorBlock - это краудсорсинговая система для пропуска раздражающих фрагментов видео YouTube</string>
   <string name="morphe_sb_voting_button_title">Показать кнопку голосования за сегмент</string>
   <string name="morphe_sb_voting_button_summary">Добавляет кнопку для голосования за или против сегментов</string>
@@ -154,6 +155,7 @@ Second \"item\" text"</string>
   <string name="morphe_sb_vote_failed_timeout">Не удалось проголосовать за сегмент (истекло время ожидания API)</string>
   <string name="morphe_sb_vote_failed_unknown_error">Невозможно проголосовать за сегмент (статус: %1$s %2$s)</string>
   <string name="morphe_sb_vote_failed_forbidden">Невозможно проголосовать за сегмент: %s</string>
+  <string name="morphe_sb_vote_title">Проголосовать за сегменты</string>
   <string name="morphe_sb_vote_category">Изменить категорию</string>
   <string name="morphe_sb_vote_no_segments">Нет сегментов для голосования</string>
   <!-- A segment start and end time, such as "02:10 to 03:40". -->

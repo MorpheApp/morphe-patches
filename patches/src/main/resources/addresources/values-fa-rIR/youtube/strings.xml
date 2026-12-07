@@ -44,6 +44,7 @@ Second \"item\" text"</string>
   <string name="morphe_ask_summarize_unavailable">Ask برای حساب کاربری یا کشور فعلی شما در دسترس نیست</string>
   <!-- interaction.autoplay.autoplayControlPatch -->
   <string name="morphe_autoplay_control_title">کنترل پخش خودکار</string>
+  <string name="morphe_autoplay_control_ai_hint">جلوگیری از پخش خودکار ویدیوی بعدی پس از پایان ویدیو</string>
   <string name="morphe_autoplay_control_summary">یک دکمه پخش‌کننده و یک قانون برای ویدیوی بعدی اضافه می‌کند. لیست‌های پخش و صف‌ها ادامه می‌یابند، یک میکس پس از تعدادی ویدیو متوقف می‌شود و یک ویدیوی پیشنهادی هرگز پخش نمی‌شود. برای حالت بعدی روی دکمه ضربه بزنید و برای مشاهده لیست، ضربه زده و نگه دارید</string>
   <string name="morphe_autoplay_mix_length">Mix: %s ویدیو</string>
   <string name="morphe_autoplay_mix_no_limit">میکس: بدون محدودیت</string>
@@ -257,6 +258,21 @@ Second \"item\" text"</string>
   <string name="morphe_mark_as_watched_flyout_action">علامت‌گذاری به عنوان تماشا شده</string>
   <string name="morphe_mark_as_watched_done">به عنوان تماشا شده علامت‌گذاری شد</string>
   <string name="morphe_mark_as_watched_failed">علامت‌گذاری به عنوان تماشا شده انجام نشد</string>
+  <!-- interaction.videobookmarks.videoBookmarksPatch -->
+  <string name="morphe_video_bookmarks_button_title">نمایش دکمهٔ علامت‌گذاری</string>
+  <string name="morphe_video_bookmarks_button_summary">برای علامت‌گذاری زمان فعلی ویدیو ضربه بزنید، برای نمایش علامت‌گذاری‌های ویدیو ضربه داده و نگه دارید</string>
+  <string name="morphe_video_bookmarks_library_button_title">نمایش دکمهٔ تمام علامت‌گذاری‌ها</string>
+  <string name="morphe_video_bookmarks_library_button_summary">برای نمایش علامت‌گذاری‌های تمام ویدیوها ضربه بزنید</string>
+  <string name="morphe_video_bookmarks_library_title">تمام علامت‌گذاری‌ها</string>
+  <string name="morphe_video_bookmarks_library_summary">نمایش، تغییر نام و حذف علامت‌گذاری‌های تمام ویدیوها</string>
+  <string name="morphe_video_bookmarks_title">علامت‌گذاری‌ها</string>
+  <string name="morphe_video_bookmarks_search_hint">جستجوی ویدیوها و علامت‌گذاری‌ها</string>
+  <string name="morphe_video_bookmarks_empty">هنوز هیچ علامت‌گذاری وجود ندارد. برای علامت‌گذاری زمان فعلی، روی دکمهٔ علامت‌گذاری در پخش‌کننده ویدیو ضربه بزنید</string>
+  <string name="morphe_video_bookmarks_no_results">هیچ نشانه‌ای پیدا نشد</string>
+  <string name="morphe_video_bookmarks_added">نشانه‌گذاری شد در %s</string>
+  <string name="morphe_video_bookmarks_already_added">قبلاً در %s نشانه‌گذاری شده است</string>
+  <string name="morphe_video_bookmarks_label_hint">نام نشانه</string>
+  <string name="morphe_video_bookmarks_delete">حذف</string>
   <!-- interaction.nativeplaylistqueue.nativePlaylistQueuePatch -->
   <string name="morphe_native_playlist_queue_clear">پاک کردن صف</string>
   <string name="morphe_native_playlist_queue_cleared">صف پاک شد</string>
@@ -270,6 +286,7 @@ Second \"item\" text"</string>
   <!-- interaction.onthego.onTheGoPatch -->
   <!-- 'On-the-go' should be translated using the same localized wording YouTube displays for the menu item. -->
   <string name="morphe_on_the_go_title">فعال‌سازی Morphe در حالت در حال حرکت</string>
+  <string name="morphe_on_the_go_ai_hint">افزودن یک میانبر \"در حال حرکت\" در منوی پخش‌کننده برای حالت صوتی و کنترل‌های سفارشی</string>
   <!-- 'On-the-go' should be translated using the same localized wording YouTube displays for the menu item. -->
   <string name="morphe_on_the_go_summary">بخش flyout پخش‌کننده در حالت \"در حال حرکت\"، کنترل‌های سفارشی پخش‌کننده Morphe را باز می‌کند</string>
   <string name="morphe_on_the_go_audio_mode">تغییر به حالت صوتی</string>
@@ -419,6 +436,7 @@ Second \"item\" text"</string>
   <string name="morphe_hide_seekbar_thumbnail_summary">نوار پیشرفت تماشا را که روی تصاویر بندانگشتی ویدئوهای دیده‌شده نمایش داده می‌شود پنهان می‌کند</string>
   <!-- interaction.seekbar.liveStreamDVRPatch -->
   <string name="morphe_live_stream_dvr_title">فعال‌کردن DVR پخش زنده</string>
+  <string name="morphe_live_stream_dvr_ai_hint">عقب بردن و پیمایش رو به عقب در پخش‌های زنده، حتی زمانی که DVR غیرفعال است</string>
   <string name="morphe_live_stream_dvr_summary">امکان جست‌وجو در همهٔ پخش‌های زنده را فراهم می‌کند، حتی مواردی که معمولاً آن را محدود می‌کنند</string>
   <!-- interaction.seekbar.seekbarThumbnailPreviewPatch -->
   <string name="morphe_expand_live_stream_dvr_duration_title">افزایش مدت DVR پخش زنده</string>
@@ -838,6 +856,7 @@ Discovery تنها شناسه ویدیو را ارسال می‌کند و کوک
 
 متن پیاده‌شده باید در دسترس باشد. SRT و WebVTT از برچسب‌های زمانی موجود استفاده می‌کنند؛ فایل‌های خروجی تمام جلوه‌های بصری ناشر را بازتولید نمی‌کنند."</string>
   <string name="morphe_copy_transcript_title">کپی متن پیاده‌شده</string>
+  <string name="morphe_copy_transcript_ai_hint">کپی کردن متن کامل تمام گفته‌های داخل ویدیو</string>
   <string name="morphe_copy_transcript_summary">دکمه‌ای را به پنل متن پیاده‌شده اضافه می‌کند که متن را به زبانی که پنل با آن باز شده است، کپی می‌کند. برای تغییر گزینه‌ها و زبان تک کپی، دکمه را فشار دهید و نگه دارید</string>
   <string name="morphe_copy_transcript_copied">متن در کلیپ‌بورد کپی شد</string>
   <string name="morphe_copy_transcript_empty">هیچ متنی در دسترس نیست</string>
@@ -848,6 +867,7 @@ Discovery تنها شناسه ویدیو را ارسال می‌کند و کوک
   <string name="morphe_copy_transcript_timestamps_summary">هر خط از متن کپی شده با زمان آن شروع می‌شود</string>
   <string name="morphe_copy_transcript_chapters_title">شامل فصل‌ها شود</string>
   <string name="morphe_copy_transcript_chapters_summary">در متن کپی‌شده، عنوان هر فصل پیش از خطوط مربوط به آن قرار می‌گیرد</string>
+  <string name="morphe_copy_transcript_chapter_number">فصل %1$d</string>
   <string name="morphe_copy_transcript_language_title">زبان</string>
   <string name="morphe_copy_transcript_auto_generated">%s (تولید شده به‌صورت خودکار)</string>
   <!-- layout.captions.preferredCaptionLanguagePatch -->
@@ -866,6 +886,7 @@ Discovery تنها شناسه ویدیو را ارسال می‌کند و کوک
   <string name="morphe_caption_show_recent_languages_title">نمایش زبان‌های زیرنویس اخیراً انتخاب‌شده</string>
   <string name="morphe_caption_show_recent_languages_summary">تا پنج زبان که به‌صورت دستی انتخاب شده‌اند را پس از علاقه‌مندی‌ها در منوی ترجمه خودکار نمایش می‌دهد</string>
   <string name="morphe_caption_language_order_title">زبان‌های ترجیحی</string>
+  <string name="morphe_caption_language_order_ai_hint">زیرنویس‌ها با زبان اشتباه نمایش داده می‌شوند</string>
   <string name="morphe_caption_language_order_empty">YouTube زبان را انتخاب می‌کند</string>
   <string name="morphe_caption_favorites_title">زبان‌های علاقه‌مندی</string>
   <string name="morphe_caption_favorites_empty">هیچ زبان علاقه‌مندی وجود ندارد</string>
@@ -892,6 +913,7 @@ Discovery تنها شناسه ویدیو را ارسال می‌کند و کوک
   <string name="morphe_secondary_caption_language_title">زبان ثانویه</string>
   <string name="morphe_secondary_caption_language_summary">پس از انتخاب یک زبان، زیرنویس‌های دوزبانه را در منوی زیرنویس‌های پخش‌کننده فعال کنید. ترک‌های آپلود شده زمان‌بندی و استایل‌های خود را حفظ می‌کنند. اگر یک سرویس خارجی زیرنویس‌ها را ترجمه کند، برنامه متن زیرنویس را به آن سرویس ارسال می‌کند.</string>
   <string name="morphe_stable_caption_blocks_title">بلاک‌های کپشن پایدار</string>
+  <string name="morphe_stable_caption_blocks_ai_hint">گروه‌بندی زیرنویس‌های تولید شده خودکار در جملات کامل به جای نمایش لرزان کلمه به کلمه</string>
   <string name="morphe_stable_caption_blocks_summary">نمایش زیرنویس‌های خودکار به صورت بلوک‌های کامل</string>
   <string name="morphe_caption_secondary_status_preparing">در حال آماده‌سازی زیرنویس دوم…</string>
   <string name="morphe_caption_secondary_status_unavailable">زیرنویس دوم در دسترس نیست</string>
@@ -934,6 +956,7 @@ Discovery تنها شناسه ویدیو را ارسال می‌کند و کوک
   <string name="morphe_dearrow_thumbnail_options_entry_2">DeArrow و تصاویر بندانگشتی اصلی</string>
   <string name="morphe_dearrow_thumbnail_options_entry_3">DeArrow و تصاویر ثابت</string>
   <string name="morphe_dearrow_thumbnail_options_entry_4">تصاویر ثابت</string>
+  <string name="morphe_dearrow_thumbnail_home_ai_hint">جایگزینی تصاویر بندانگشتی کلیک‌بیت با فریم‌هایی از خود ویدیو</string>
   <string name="morphe_dearrow_thumbnail_stills_about_title">تصاویر ثابت ویدئو</string>
   <string name="morphe_dearrow_thumbnail_stills_about_summary">تصاویر ثابت از ابتدا / میانه / انتهای هر ویدئو گرفته می‌شوند. این تصاویر در YouTube تعبیه شده‌اند و از API خارجی استفاده نمی‌شود</string>
   <string name="morphe_dearrow_thumbnail_stills_time_title">استخراج قاب ویدئو از</string>
@@ -941,8 +964,10 @@ Discovery تنها شناسه ویدیو را ارسال می‌کند و کوک
   <string name="morphe_dearrow_thumbnail_stills_time_entry_2">میانه</string>
   <string name="morphe_dearrow_thumbnail_stills_time_entry_3">انتها</string>
   <string name="morphe_dearrow_thumbnails_title">بندانگشتی‌های DeArrow</string>
+  <string name="morphe_dearrow_thumbnails_ai_hint">جایگزینی تصاویر بندانگشتی کلیک‌بیت ویدیو با انتخاب‌های جامعه یا فریم‌های ثابت ویدیو</string>
   <!-- "DeArrow" must be kept untranslated. -->
   <string name="morphe_dearrow_titles_title">عنوان‌های DeArrow</string>
+  <string name="morphe_dearrow_titles_ai_hint">جایگزینی عناوین کلیک‌بیت ویدیوها با عناوین دقیق crowdsourced</string>
   <!-- 'Home' should be translated using the same localized wording YouTube displays for the tab. -->
   <string name="morphe_dearrow_titles_home_title">برگه خانه</string>
   <string name="morphe_dearrow_titles_icon_title">نمایش آیکون DeArrow</string>
@@ -1041,6 +1066,7 @@ Discovery تنها شناسه ویدیو را ارسال می‌کند و کوک
   <string name="morphe_queue_type_entry_4">کلاینت صف Morphe</string>
   <!-- layout.formfactor.changeFormFactorPatch -->
   <string name="morphe_change_form_factor_title">طرح‌بندی دستگاه</string>
+  <string name="morphe_change_form_factor_ai_hint">تغییر ظاهر برنامه به نسخه تبلت، تلویزیون یا خودرو</string>
   <string name="morphe_change_form_factor_entry_1">پیش‌فرض</string>
   <string name="morphe_change_form_factor_entry_2">تلفن</string>
   <string name="morphe_change_form_factor_entry_4">خودرویی</string>
@@ -1067,10 +1093,12 @@ Discovery تنها شناسه ویدیو را ارسال می‌کند و کوک
   <string name="morphe_change_form_factor_car_display_hide_navigation_bar_delay_summary">مدت زمانی که نوار ناوبری پس از نمایش یا لمس، باقی می‌ماند</string>
   <!-- layout.hide.ambientmode.ambientModePatch -->
   <string name="morphe_ambient_mode_screen_title">حالت محیطی</string>
+  <string name="morphe_ambient_mode_screen_ai_hint">تنظیمات مربوط به درخشش رنگی اطراف پخش‌کننده ویدیو و رفتار روشنایی</string>
   <string name="morphe_ambient_mode_screen_summary">قابل‌مشاهده‌بودن و محدودیت‌های توان حالت محیطی را مدیریت کنید</string>
   <string name="morphe_bypass_ambient_mode_restrictions_title">دورزدن محدودیت‌های حالت محیطی</string>
   <string name="morphe_bypass_ambient_mode_restrictions_summary">اجازه می‌دهد حالت محیطی در حالت صرفه‌جویی باتری فعال بماند</string>
   <string name="morphe_disable_ambient_mode_title">غیرفعال‌کردن حالت محیطی</string>
+  <string name="morphe_disable_ambient_mode_ai_hint">درخشش رنگ‌های ویدیو در اطراف پخش‌کننده در حالت تاریک</string>
   <string name="morphe_disable_fullscreen_ambient_mode_title">غیرفعال‌کردن حالت محیطی در تمام‌صفحه</string>
   <string name="morphe_enhanced_ambient_mode_title">حالت محیطی پیشرفته</string>
   <string name="morphe_enhanced_ambient_mode_summary">به جای حالت محیطی، تمام صفحه تماشا و نوارهای سیاه را با رنگ ویدیو روشن می‌کند</string>
@@ -1086,6 +1114,8 @@ Discovery تنها شناسه ویدیو را ارسال می‌کند و کوک
   <string name="morphe_enhanced_ambient_mode_smoothing_summary">مدت زمانی که طول می‌کشد تا نور ویدیو را دنبال کند. با مقدار ۰، نور به‌طور دقیق ویدیو را دنبال می‌کند</string>
   <string name="morphe_enhanced_ambient_mode_strength_title">شدت نور</string>
   <string name="morphe_enhanced_ambient_mode_strength_summary">میزان شدت نور در صفحه ساعت و نوارهای سیاه</string>
+  <string name="morphe_interface_ambient_colors_title">رنگ‌های محیطی رابط کاربری</string>
+  <string name="morphe_interface_ambient_colors_summary">بخش بالای صفحات خانه و کانال را با درخششی ملایم از تصاویر بندانگشتی، بنر یا آواتار آن‌ها رنگ‌آمیزی می‌کند</string>
   <string name="morphe_shorts_ambient_mode_title">حالت محیطی Shorts</string>
   <string name="morphe_shorts_ambient_mode_summary">ناحیه‌های تاریک اطراف Shorts را با درخششی ملایم به رنگ‌های ویدیو پر می‌کند</string>
   <!-- layout.hide.autoplaypreview.hideAutoplayPreviewPatch -->
@@ -1116,6 +1146,7 @@ Discovery تنها شناسه ویدیو را ارسال می‌کند و کوک
   <string name="morphe_hide_ask_gemini_button_summary">دکمه «Ask Gemini» را در پایین پنل «Ask about this video» پنهان می‌کند</string>
   <string name="morphe_hide_auto_generated_chapters_title">پنهان کردن فصل‌های تولید شده به صورت خودکار</string>
   <string name="morphe_hide_channel_bar_title">پنهان‌کردن نوار کانال</string>
+  <string name="morphe_hide_channel_bar_ai_hint">حذف آواتار سازنده، نام و ردیف عضویت در زیر پخش‌کننده ویدیو</string>
   <string name="morphe_hide_channel_buttons_title">پنهان کردن دکمه‌های کانال</string>
   <string name="morphe_hide_channel_buttons_summary">دکمه‌هایی مانند اشتراک، مشاهده کانال، انجمن و YouTube Music را از نمایه کانال‌ها در نتایج جستجو پنهان می‌کند</string>
   <string name="morphe_hide_channel_watermark_title">پنهان‌کردن واترمارک کانال</string>
@@ -1126,7 +1157,9 @@ Discovery تنها شناسه ویدیو را ارسال می‌کند و کوک
   <string name="morphe_hide_compact_banner_summary">بنرهای فشرده و فاصلهٔ بین بعضی مؤلفه‌ها را پنهان می‌کند</string>
   <string name="morphe_hide_crowdfunding_box_title">پنهان‌کردن کادر تأمین مالی جمعی</string>
   <string name="morphe_hide_emergency_box_title">پنهان‌کردن کادرهای اضطراری</string>
+  <string name="morphe_hide_emergency_box_ai_hint">حذف بنرهای خط کمک بحران و منابع اضطراری در بالای جستجو یا ویدیوها</string>
   <string name="morphe_hide_expandable_card_title">کارت‌های بازشدنی زیر ویدئوها</string>
+  <string name="morphe_hide_expandable_card_ai_hint">حذف یا جمع کردن کارت‌های موضوع، محصول و اطلاعات در زیر پخش‌کننده</string>
   <string name="morphe_hide_expandable_card_entry_1">نمایش همه</string>
   <string name="morphe_hide_expandable_card_entry_2">فقط پنهان‌کردن کارت خلاصه</string>
   <string name="morphe_hide_expandable_card_entry_3">پنهان‌کردن همه</string>
@@ -1145,6 +1178,7 @@ Discovery تنها شناسه ویدیو را ارسال می‌کند و کوک
   <string name="morphe_hide_image_shelf_summary">قفسه‌های تصویر در نتایج جست‌وجو را پنهان می‌کند</string>
   <string name="morphe_hide_in_this_video_button_title">پنهان‌کردن دکمهٔ «در این ویدئو»</string>
   <string name="morphe_hide_info_panels_title">پنهان‌کردن پنل‌های اطلاعاتی</string>
+  <string name="morphe_hide_info_panels_ai_hint">حذف کادرهای بررسی حقیقت، ویکی‌پدیا و کادرهای زمینه‌ای نمایش داده شده در زیر ویدیوها</string>
   <string name="morphe_hide_info_panels_summary">پنل‌های اطلاعات زمینه‌ای مانند اطلاعات پزشکی را پنهان می‌کند</string>
   <!-- 'Invite others to message' should be translated using the same localized wording YouTube displays
           for the card in the Messages section at the top of the Notifications tab. -->
@@ -1182,6 +1216,7 @@ Discovery تنها شناسه ویدیو را ارسال می‌کند و کوک
   <string name="morphe_hide_show_more_button_title">پنهان‌کردن دکمهٔ «نمایش بیشتر»</string>
   <string name="morphe_hide_show_more_button_summary">دکمهٔ بازکردن زیر ویدئوها در نتایج جست‌وجو را پنهان می‌کند</string>
   <string name="morphe_hide_subscribed_channels_bar_title">پنهان‌کردن نوار کانال‌های عضو‌شده</string>
+  <string name="morphe_hide_subscribed_channels_bar_ai_hint">حذف ردیف افقی آواتارهای کانال‌ها در بالای بخش اشتراکات</string>
   <string name="morphe_hide_subscribed_channels_bar_names_title">پنهان کردن نام کانال‌های مشترک‌شده</string>
   <string name="morphe_hide_subscribed_channels_bar_names_summary">نام کانال‌ها را در نوار کانال‌های مشترک‌شده پنهان می‌کند</string>
   <string name="morphe_hide_subscribers_community_guidelines_title">پنهان‌کردن دستورالعمل‌های مشترکان</string>
@@ -1307,6 +1342,7 @@ Discovery تنها شناسه ویدیو را ارسال می‌کند و کوک
   <string name="morphe_hide_featured_videos_section_title">پنهان‌کردن بخش ویدئوهای ویژه</string>
   <string name="morphe_hide_hashtag_section_title">پنهان‌کردن بخش هشتگ</string>
   <string name="morphe_hide_how_this_was_made_section_title">پنهان‌کردن بخش «این چگونه ساخته شد»</string>
+  <string name="morphe_hide_how_this_was_made_section_ai_hint">حذف افشای محتوای تغییریافته یا مصنوعی AI در توضیحات</string>
   <string name="morphe_hide_hype_points_title">پنهان‌کردن امتیازهای Hype</string>
   <string name="morphe_hide_info_cards_section_title">پنهان‌کردن بخش کارت‌های اطلاعاتی</string>
   <string name="morphe_hide_key_concepts_section_title">مخفی کردن بخش «مفاهیم کلیدی»</string>
@@ -1319,6 +1355,7 @@ Discovery تنها شناسه ویدیو را ارسال می‌کند و کوک
   <string name="morphe_hide_filter_bar_screen_summary">انتخاب کنید نوار فیلتر پیمایشی کجا پنهان شود</string>
   <string name="morphe_hide_filter_bar_in_comments_title">پنهان‌کردن در دیدگاه‌ها</string>
   <string name="morphe_hide_filter_bar_in_feed_title">پنهان‌کردن در خوراک‌ها</string>
+  <string name="morphe_hide_filter_bar_in_feed_ai_hint">ردیف چیپ‌های موضوعی در بالای صفحه اصلی، مانند همه، موسیقی و گیمینگ</string>
   <string name="morphe_hide_filter_bar_in_related_videos_title">پنهان‌کردن در ویدئوهای مرتبط</string>
   <string name="morphe_hide_keyword_content_screen_title">فیلتر کلمهٔ کلیدی</string>
   <string name="morphe_hide_keyword_content_screen_summary">کلمه‌ها یا عبارت‌های خاصی را انتخاب کنید تا ویدئوها در خوراک‌ها و جست‌وجو پنهان شوند</string>
@@ -1357,6 +1394,7 @@ Discovery تنها شناسه ویدیو را ارسال می‌کند و کوک
   <string name="morphe_hide_watched_videos_title">پنهان‌کردن ویدئوهای تماشا شده</string>
   <string name="morphe_hide_watched_videos_summary">پنهان کردن ویدئوهایی که درصد پیشرفت تماشای آن‌ها به مقدار انتخاب شده می‌رسد</string>
   <string name="morphe_watched_video_percentage_title">درصد تماشا شده</string>
+  <string name="morphe_watched_video_percentage_ai_hint">مقدار تماشای یک ویدیو که به صورت یک نوار روی تصویر بندانگشتی نمایش داده می‌شود</string>
   <string name="morphe_watched_video_percentage_summary">حداقل پیشرفت تماشای یک ویدیو برای اینکه به‌عنوان تماشا شده محسوب شود</string>
   <string name="morphe_unwatched_videos_button_title">نمایش دکمه تغییر وضعیت نوار ابزار</string>
   <string name="morphe_unwatched_videos_button_summary">تغییر بین نمایش همه ویدیوها و ویدیوهای تماشا نشده از طریق نوار ابزار</string>
@@ -1382,6 +1420,7 @@ Discovery تنها شناسه ویدیو را ارسال می‌کند و کوک
 • پخش‌های زنده، Shorts، لیست‌های پخش و میکس‌ها پنهان نمی‌شوند
 • ویدئوهایی با مدت‌زمان نامشخص پنهان نمی‌شوند"</string>
   <string name="morphe_hide_videos_by_duration_home_title">پنهان‌کردن ویدئوهای خانه بر اساس مدت‌زمان</string>
+  <string name="morphe_hide_videos_by_duration_home_ai_hint">مخفی کردن ویدیوهای کوتاه یا بسیار طولانی از فید</string>
   <string name="morphe_hide_videos_by_duration_maximum_title">حداکثر مدت‌زمان (دقیقه)</string>
   <string name="morphe_hide_videos_by_duration_maximum_summary">ویدئوهای بلندتر از این مقدار پنهان می‌شوند. ۰ = بدون حداکثر</string>
   <string name="morphe_hide_videos_by_duration_minimum_title">حداقل مدت‌زمان (دقیقه)</string>
@@ -1433,6 +1472,7 @@ Discovery تنها شناسه ویدیو را ارسال می‌کند و کوک
   <string name="morphe_post_buttons_layout_entry_2">اجباری</string>
   <!-- layout.hide.infocards.hideInfoCardsPatch -->
   <string name="morphe_hide_info_cards_title">پنهان‌کردن کارت‌های اطلاعاتی</string>
+  <string name="morphe_hide_info_cards_ai_hint">حذف بنرهای پاپ‌آپ آیکون i و لینک‌های پیشنهادی در گوشه ویدیو</string>
   <!-- layout.hide.player.flyoutmenu.hidePlayerFlyoutMenuComponentsPatch -->
   <!-- 'Lock screen' should be translated using the same localized wording YouTube displays for the menu item. -->
   <string name="morphe_hide_player_flyout_lock_screen_title">پنهان‌کردن منوی «قفل صفحه»</string>
@@ -1475,6 +1515,7 @@ Discovery تنها شناسه ویدیو را ارسال می‌کند و کوک
   <string name="morphe_hide_player_flyout_watch_in_vr_title">پنهان‌کردن منوی «تماشا در VR»</string>
   <!-- layout.hide.player.popup.disablePlayerPopupPanelsPatch -->
   <string name="morphe_disable_player_popup_panels_title">غیرفعال‌کردن پنل‌های بازشوی پخش‌کننده</string>
+  <string name="morphe_disable_player_popup_panels_ai_hint">جلوگیری از باز شدن خودکار توضیحات، نظرات یا فصل‌ها هنگام شروع ویدیو</string>
   <string name="morphe_disable_player_popup_panels_summary">از بازشدن خودکار پنل‌های فهرست پخش و گفت‌وگوی زنده جلوگیری می‌کند</string>
   <!-- layout.hide.relatedvideooverlay.hideRelatedVideoOverlayPatch -->
   <string name="morphe_hide_player_related_videos_overlay_title">پنهان‌کردن روی‌هم‌افتادگی «ویدئوهای بیشتر»</string>
@@ -1483,6 +1524,7 @@ Discovery تنها شناسه ویدیو را ارسال می‌کند و کوک
   <string name="morphe_hide_player_related_videos_title">پنهان‌کردن ویدئوهای مرتبط</string>
   <!-- layout.hide.rollingnumber.disableRollingNumberAnimationPatch -->
   <string name="morphe_disable_rolling_number_animations_title">غیرفعال‌کردن انیمیشن اعداد چرخان</string>
+  <string name="morphe_disable_rolling_number_animations_ai_hint">انیمیشن شمارنده چرخان هنگام تغییر تعداد لایک‌ها یا بازدیدها</string>
   <string name="morphe_disable_rolling_number_animations_summary">انیمیشن شمارش تعداد پسندیدن و بازدید را متوقف می‌کند</string>
   <!-- layout.hide.shorts.hideShortsComponentsPatch -->
   <string name="morphe_disable_shorts_double_tap_to_like_title">غیرفعال‌کردن دو ضربه برای پسندیدن</string>
@@ -1493,6 +1535,7 @@ Discovery تنها شناسه ویدیو را ارسال می‌کند و کوک
   <string name="morphe_hide_shorts_category_title">پنهان‌کردن Shorts</string>
   <string name="morphe_hide_shorts_effect_button_title">پنهان‌کردن دکمهٔ افکت</string>
   <string name="morphe_hide_shorts_full_video_link_label_title">پنهان‌کردن برچسب پیوند ویدئوی کامل</string>
+  <string name="morphe_hide_shorts_full_video_link_label_ai_hint">حذف دکمه مربوط به کلیپ کامل در بالای عنوان Shorts</string>
   <string name="morphe_hide_shorts_gesture_hints_title">پنهان‌کردن راهنمای حرکت‌ها</string>
   <string name="morphe_hide_shorts_green_screen_button_title">پنهان‌کردن دکمهٔ «پردهٔ سبز»</string>
   <string name="morphe_hide_shorts_hashtag_button_title">پنهان‌کردن دکمهٔ هشتگ</string>
@@ -1583,6 +1626,7 @@ Discovery تنها شناسه ویدیو را ارسال می‌کند و کوک
   <string name="morphe_miniplayer_swipe_up_expand_title">بسط دادن با کشیدن به بالا</string>
   <string name="morphe_miniplayer_swipe_up_expand_summary">کشیدن پخش‌کننده کوچک به بالا، به جای انتقال آن به بالای صفحه، پخش‌کننده را گسترش می‌دهد</string>
   <string name="morphe_miniplayer_type_title">نوع مینی‌پخش‌کننده</string>
+  <string name="morphe_miniplayer_type_ai_hint">پخش‌کننده شناور کوچکی که هنگام خروج یا اسکرول کردن از یک ویدیو ظاهر می‌شود</string>
   <string name="morphe_miniplayer_type_entry_0">غیرفعال</string>
   <string name="morphe_miniplayer_type_entry_1">پیش‌فرض</string>
   <string name="morphe_miniplayer_type_entry_2">حداقلی</string>
@@ -1601,6 +1645,7 @@ Discovery تنها شناسه ویدیو را ارسال می‌کند و کوک
   <string name="morphe_override_youtube_music_buttons_summary">به‌جای برنامهٔ اصلی YouTube Music، برنامهٔ موسیقی دلخواه شما را باز می‌کند</string>
   <!-- layout.niconicocomments.niconicoCommentsPatch -->
   <string name="morphe_niconico_comments_screen_title">دیدگاه‌های Niconico</string>
+  <string name="morphe_niconico_comments_screen_ai_hint">نمایش پیام‌های چت متحرک به سبک danmaku یا bullet که روی ویدیو حرکت می‌کنند</string>
   <string name="morphe_niconico_comments_screen_summary">نمایش چت زنده و بازپخش چت به صورت دیدگاه‌هایی که روی ویدیو حرکت می‌کنند</string>
   <string name="morphe_niconico_comments_summary">یک دکمه روی پخش‌کننده ویدیو نمایش می‌دهد. برای نمایش یا پنهان کردن دیدگاه‌ها ضربه بزنید و برای تنظیمات سریع لمس کرده و نگه دارید</string>
   <string name="morphe_niconico_comments_display_area_title">ناحیه نمایش</string>
@@ -1650,6 +1695,7 @@ Discovery تنها شناسه ویدیو را ارسال می‌کند و کوک
   <string name="morphe_restore_original_titles_loading">در حال بارگذاری عنوان…</string>
   <!-- layout.playbackinfeeds.playbackInFeedsPatch -->
   <string name="morphe_playback_in_feeds_title">پخش در خوراک‌ها</string>
+  <string name="morphe_playback_in_feeds_ai_hint">ویدیوها در فید هنگام اسکرول کردن به طور خودکار شروع به پخش می‌کنند</string>
   <string name="morphe_playback_in_feeds_entry_always_on">همیشه روشن</string>
   <string name="morphe_playback_in_feeds_entry_wifi_only">فقط Wi-Fi</string>
   <string name="morphe_playback_in_feeds_entry_off">خاموش</string>
@@ -1662,6 +1708,7 @@ Discovery تنها شناسه ویدیو را ارسال می‌کند و کوک
   <string name="morphe_disable_fullscreen_gestures_title">حرکات حالت تمام‌صفحه</string>
   <string name="morphe_disable_fullscreen_gestures_summary">حرکات پخش‌کننده در حالت تمام‌صفحه</string>
   <string name="morphe_disable_fullscreen_pulled_up_gesture_title">غیرفعال‌کردن حرکت کشیدن به بالا در حالت عمودی</string>
+  <string name="morphe_disable_fullscreen_pulled_up_gesture_ai_hint">سوییپ به بالا در حالت تمام‌صفحه، فهرستی از ویدیوهای دیگر را باز می‌کند</string>
   <string name="morphe_disable_fullscreen_sliding_down_gesture_title">غیرفعال‌کردن حرکت کشیدن به پایین در حالت عمودی</string>
   <string name="morphe_disable_fullscreen_zoom_gesture_title">غیرفعال‌کردن حرکت نیشگون برای بزرگ‌نمایی</string>
   <string name="morphe_restore_pinch_to_zoom_title">بازگرداندن بزرگ‌نمایی با حرکت دو انگشتی</string>
@@ -1682,6 +1729,7 @@ Discovery تنها شناسه ویدیو را ارسال می‌کند و کوک
   <string name="morphe_fullscreen_video_alignment_button_title">نمایش دکمهٔ تراز ویدئو</string>
   <string name="morphe_fullscreen_video_alignment_button_summary">برای جابجایی بین حالت‌های بالا، مرکز و پایین در حالت تمام‌صفحه ضرب کنید</string>
   <string name="morphe_fullscreen_video_scale_title">مقیاس ویدئو در حالت تمام‌صفحه</string>
+  <string name="morphe_fullscreen_video_scale_ai_hint">بزرگ‌نمایی یا برش برای حذف نوارهای سیاه و پر کردن کل صفحه</string>
   <string name="morphe_fullscreen_video_scale_entry_default">پیش‌فرض</string>
   <string name="morphe_fullscreen_video_scale_entry_stretch">کشیده (پرکردن صفحه)</string>
   <string name="morphe_fullscreen_video_scale_entry_zoom">بزرگ‌نمایی (برش برای پرکردن)</string>
@@ -1691,6 +1739,7 @@ Discovery تنها شناسه ویدیو را ارسال می‌کند و کوک
   <string name="morphe_fullscreen_video_scale_button_fullscreen_only_summary">دکمه مقیاس ویدئو را در پخش‌کننده حالت عمودی مخفی کنید</string>
   <!-- layout.player.fullscreen.openVideosFullscreenPatch -->
   <string name="morphe_open_videos_fullscreen_title">بازکردن ویدئوها در حالت تمام‌صفحه</string>
+  <string name="morphe_open_videos_fullscreen_ai_hint">شروع تمام ویدیوها در حالت تمام‌صفحه افقی</string>
   <string name="morphe_open_videos_fullscreen_entry_1">غیرفعال</string>
   <string name="morphe_open_videos_fullscreen_entry_3">افقی</string>
   <!-- layout.player.icons.playerIconStylePatch -->
@@ -1752,6 +1801,7 @@ Discovery تنها شناسه ویدیو را ارسال می‌کند و کوک
   <string name="morphe_shorts_icon_style_title">سبک آیکون Shorts</string>
   <!-- layout.shortsincognito.enableShortsIncognitoScrollingPatch -->
   <string name="morphe_enable_shorts_incognito_scrolling_title">فعال کردن اسکرول در حالت ناشناس</string>
+  <string name="morphe_enable_shorts_incognito_scrolling_ai_hint">تماشای Shorts بدون افزودن آن‌ها به تاریخچه تماشا</string>
   <string name="morphe_enable_shorts_incognito_scrolling_summary">نمایش Shorts پیشنهادی در حالت ناشناس، بدون استفاده از تاریخچه تماشای شما</string>
   <!-- layout.shortsnoresume.disableShortsResumingOnStartupPatch -->
   <string name="morphe_disable_shorts_resuming_on_startup_title">غیرفعال‌کردن ادامهٔ پخش هنگام راه‌اندازی</string>
@@ -1762,6 +1812,7 @@ Discovery تنها شناسه ویدیو را ارسال می‌کند و کوک
   <string name="morphe_shorts_player_type_shorts">پخش‌کنندهٔ Shorts</string>
   <!-- layout.snackbar.snackbarPatch -->
   <string name="morphe_snackbar_screen_title">اسنک‌بار</string>
+  <string name="morphe_snackbar_screen_ai_hint">سفارشی‌سازی یا حذف بنرهای اعلان کوچک که در پایین صفحه ظاهر می‌شوند</string>
   <string name="morphe_snackbar_screen_summary">پنهان کردن اسنک‌بارها یا تغییر رنگ و شکل آن‌ها</string>
   <string name="morphe_custom_snackbar_color_dark_title">رنگ پس‌زمینهٔ طرح تاریک</string>
   <string name="morphe_custom_snackbar_color_dark_summary">رنگ پس‌زمینهٔ اسنک‌بارها در طرح تاریک. متن، بسته به اینکه کدام خواناتر باشد، سیاه یا سفید خواهد بود</string>
@@ -1773,6 +1824,7 @@ Discovery تنها شناسه ویدیو را ارسال می‌کند و کوک
   <string name="morphe_custom_snackbar_theme_title">اسنک‌بار سفارشی</string>
   <string name="morphe_custom_snackbar_theme_summary">اسنک‌بارها به جای رنگ‌های طرح متضاد، از رنگ‌ها و شعاع گوشه‌های زیر استفاده می‌کنند</string>
   <string name="morphe_hide_snackbar_title">پنهان‌کردن نوار پیام</string>
+  <string name="morphe_hide_snackbar_ai_hint">نوار پیام کوچک که در پایین ظاهر می‌شود، مانند \"ذخیره شد در موردای بعداً تماشا شود\"</string>
   <!-- layout.startpage.changeStartPagePatch -->
   <string name="morphe_change_start_page_entry_all_subscriptions">همهٔ اشتراک‌ها</string>
   <string name="morphe_change_start_page_entry_browse">مرور کانال‌ها</string>
@@ -1794,6 +1846,7 @@ Discovery تنها شناسه ویدیو را ارسال می‌کند و کوک
   <string name="morphe_fix_status_bar_layout_title">رفع پوشانده شدن نوارهای بالا توسط نوار وضعیت</string>
   <string name="morphe_fix_status_bar_layout_summary">چیدمان نوار وضعیت را یکپارچه نگه می‌دارد، بنابراین بر نوارهای بالایی پوشانده نمی‌شود و فضای خالی در بالای پخش‌کننده باقی نمی‌گذارد. اگر برنامه کرش کرد یا نوارهای بالایی به درستی نمایش داده نشدند، این گزینه را غیرفعال کنید</string>
   <string name="morphe_hide_status_bar_title">پنهان کردن نوار وضعیت</string>
+  <string name="morphe_hide_status_bar_ai_hint">مخفی کردن نوار سیستم در بالا شامل ساعت، باتری و اعلان‌ها</string>
   <string name="morphe_hide_status_bar_summary">نوار وضعیت سیستم را پنهان می‌کند. برای نمایش لحظه‌ای آن، از لبه بالایی به پایین بکشید</string>
   <string name="morphe_hide_status_bar_avoid_cutout_title">نگه‌داشتن پخش‌کننده پایین‌تر از بریدگی نمایشگر</string>
   <string name="morphe_hide_status_bar_avoid_cutout_summary">هنگامی که نوار وضعیت پنهان است، پخش‌کننده ویدئوی عمودی را به پایین‌تر از بریدگی نمایشگر منتقل می‌کند و یک نوار خالی در بالا باقی می‌گذارد. برای اینکه ویدئو کل صفحه را حتی پشت بریدگی پر کند، این گزینه را خاموش کنید</string>
@@ -1803,6 +1856,7 @@ Discovery تنها شناسه ویدیو را ارسال می‌کند و کوک
   <string name="morphe_gradient_loading_screen_title">فعال‌کردن صفحهٔ بارگیری گرادیانی</string>
   <string name="morphe_gradient_loading_screen_summary">به‌جای رنگ یک‌دست، پس‌زمینهٔ گرادیانی را در صفحهٔ بارگیری نمایش می‌دهد</string>
   <string name="morphe_seekbar_custom_color_title">فعال‌کردن رنگ سفارشی نوار جست‌وجو</string>
+  <string name="morphe_seekbar_custom_color_ai_hint">رنگ نوار پیشرفت ویدیو که به طور پیش‌فرض قرمز است</string>
   <string name="morphe_seekbar_custom_color_invalid">مقدار رنگ نوار جست‌وجو نامعتبر است</string>
   <string name="morphe_seekbar_custom_color_accent_title">رنگ تأکیدی نوار جست‌وجو</string>
   <string name="morphe_seekbar_custom_color_accent_summary">رنگ ثانویهٔ نوار پیشرفت ویدئو را تنظیم کنید</string>
@@ -1837,6 +1891,7 @@ Discovery تنها شناسه ویدیو را ارسال می‌کند و کوک
   <string name="morphe_searchbar_type_entry_extra_wide">بسیار عریض</string>
   <!-- misc.aislist.aiSListPatch -->
   <string name="morphe_hide_aislist_screen_title">فیلتر کانال‌های هوش مصنوعی</string>
+  <string name="morphe_hide_aislist_screen_ai_hint">مسدود کردن محتوای بی‌کیفیت و آپلودهای صوتی یا بصری مصنوعی با استفاده از پایگاه داده AiSList</string>
   <string name="morphe_hide_aislist_screen_summary">ویدئوهای کانال‌هایی را که فهرست جامعهٔ AiSList محتوای تولیدشده با هوش مصنوعی اعلام کرده است پنهان می‌کند</string>
   <string name="morphe_aislist_submit_title">گزارش کانال هوش مصنوعی</string>
   <string name="morphe_aislist_submit_dialog_message">"%s به AiSList گزارش شود و از این ویدئو به‌عنوان مدرک استفاده شود؟
@@ -1889,6 +1944,7 @@ Discovery تنها شناسه ویدیو را ارسال می‌کند و کوک
   <string name="morphe_auto_pause_on_screen_lock_always">همیشه هنگام قفل مکث شود</string>
   <string name="morphe_auto_pause_on_screen_lock_except_wireless">مکث مگر اینکه صدای بی‌سیم متصل باشد</string>
   <string name="morphe_remove_background_playback_restrictions_title">حذف محدودیت‌های پخش در پس‌زمینه</string>
+  <string name="morphe_remove_background_playback_restrictions_ai_hint">پخش صدا را در حالت خاموش بودن صفحه، قفل بودن گوشی یا پس از رفتن به برنامه‌ای دیگر حفظ کنید</string>
   <string name="morphe_shorts_disable_background_playback_title">غیرفعال‌کردن پخش در پس‌زمینه</string>
   <!-- misc.debugging.enableDebuggingPatch -->
   <string name="morphe_debug_save_push_notifications_title">ذخیره اعلان‌های فشاری</string>
@@ -1925,8 +1981,12 @@ Discovery تنها شناسه ویدیو را ارسال می‌کند و کوک
   <!-- misc.playercontrols.legacyPlayerControlsPatch -->
   <string name="morphe_restore_old_player_buttons_title">بازیابی سبک قدیمی دکمه‌های پخش‌کننده</string>
   <string name="morphe_restore_old_player_buttons_summary">کنترل‌های پررنگ پخش‌کنندهٔ ویدئو را به سبک بصری قدیمی و باریک‌تر برمی‌گرداند</string>
+  <!-- misc.privacy.disablePostHistoryPatch -->
+  <string name="morphe_disable_post_history_title">غیرفعال‌کردن تاریخچه پست‌ها</string>
+  <string name="morphe_disable_post_history_summary">پست‌های Community که باز می‌کنید یا از روی آن‌ها عبور می‌کنید، به تاریخچه YouTube شما اضافه نمی‌شوند</string>
   <!-- misc.privacy.ghostplay.ghostPlayPatch -->
   <string name="morphe_ghost_play_screen_title">حالت شبح</string>
+  <string name="morphe_ghost_play_screen_ai_hint">پخش خصوصی و ناشناس که بازدیدهای شما را از تاریخچه و پیشنهادات فید دور نگه می‌دارد</string>
   <string name="morphe_ghost_play_screen_summary">تماشای ویدیوها بدون تأثیر بر تاریخچه تماشا یا توصیه‌ها</string>
   <string name="morphe_ghost_play_anonymize_requests_title">ناشناس‌سازی درخواست‌های پخش</string>
   <string name="morphe_ghost_play_anonymize_requests_summary">برای جداسازی بیشتر، سرآیندهای حساب کاربری را از درخواست‌های پخش Ghost و رویدادها حذف می‌کند. هنگام فعال بودن این گزینه، ویژگی‌های دارای محدودیت سنی، مخصوص اعضا و Premium در دسترس نیستند</string>
@@ -1957,6 +2017,7 @@ Discovery تنها شناسه ویدیو را ارسال می‌کند و کوک
   <string name="morphe_ghost_play_channels_tab_saved">افزوده شد (%s)</string>
   <string name="morphe_ghost_play_channels_tab_search">جست‌وجو &amp; افزودن</string>
   <string name="morphe_ghost_play_enabled_title">فعال کردن حالت Ghost</string>
+  <string name="morphe_ghost_play_enabled_ai_hint">مشاهده ناشناس: تماشا بدون ذخیره در تاریخچه بازدید</string>
   <string name="morphe_ghost_play_enabled_summary">اجازه می‌دهد ویدیوهای انتخابی، Shorts، جستجوها، کانال‌ها یا کل نشست‌ها را بدون تأثیر بر تاریخچه تماشا یا پیشنهادات مشاهده کنید</string>
   <string name="morphe_ghost_play_external_links_title">ویدیوهای باز شده از سایر برنامه‌ها</string>
   <string name="morphe_ghost_play_external_links_entry_normal">باز کردن به صورت عادی</string>
@@ -2055,6 +2116,7 @@ Discovery تنها شناسه ویدیو را ارسال می‌کند و کوک
   <string name="morphe_spoof_app_version_target_entry_20_13">20.13.41 - بازگرداندن نام کانال به زیر پخش‌کنندهٔ ویدئو</string>
   <!-- misc.spoof.dimensions.spoofDeviceDimensionsPatch -->
   <string name="morphe_spoof_device_dimensions_title">جعل ابعاد دستگاه</string>
+  <string name="morphe_spoof_device_dimensions_ai_hint">رزولوشن صفحه را بزرگ‌تر نشان دهید تا YouTube گزینه‌های پخش 1440p یا 4K را ارائه دهد</string>
   <string name="morphe_spoof_device_dimensions_summary">فعال‌کردن این گزینه می‌تواند کیفیت‌های بالاتر ویدئو را باز کند</string>
   <string name="morphe_spoof_device_dimensions_user_dialog_message">فعال‌کردن این گزینه می‌تواند باعث لکنت در پخش ویدئو، عمر باتری کمتر و عوارض جانبی ناشناخته شود</string>
   <!-- misc.spoof.spoofVideoStreamsPatch -->
@@ -2105,12 +2167,14 @@ Discovery تنها شناسه ویدیو را ارسال می‌کند و کوک
   <string name="morphe_channel_whitelist_channel_removed">کانال از فهرست مجاز حذف شد</string>
   <!-- video.buffer.playbackBufferPatch -->
   <string name="morphe_playback_buffer_size_title">اندازه بافر پخش</string>
+  <string name="morphe_playback_buffer_size_ai_hint">کنترل مقدار پیش‌بارگذاری ویدیو برای کاهش بافرینگ یا صرفه‌جویی در داده‌های موبایل</string>
   <string name="morphe_playback_buffer_size_entry_default">پیش‌فرض</string>
   <string name="morphe_playback_buffer_size_entry_low">کم</string>
   <string name="morphe_playback_buffer_size_entry_medium">متوسط</string>
   <string name="morphe_playback_buffer_size_entry_maximum">حداکثر</string>
   <!-- video.codecs.disableVideoCodecsPatch -->
   <string name="morphe_disable_hdr_video_title">غیرفعال‌کردن ویدئوی HDR</string>
+  <string name="morphe_disable_hdr_video_ai_hint">ویدیوهای HDR بیش از حد روشن یا رنگ‌پریده به نظر می‌رسند یا رنگ‌ها اشتباه هستند</string>
   <string name="morphe_force_hdr_video_title">اجبار ویدئوی HDR</string>
   <string name="morphe_force_hdr_video_summary">برنامه را مجبور می‌کند این دستگاه را سازگار با HDR تشخیص دهد</string>
   <string name="morphe_force_hdr_video_user_dialog_message">"اگر رمزگشایی HDR کار می‌کند اما YouTube HDR را ارائه نمی‌دهد، از این گزینه استفاده کنید؛ مانند برخی دستگاه‌های HyperOS که HLG را پنهان می‌کنند.
@@ -2120,6 +2184,7 @@ Discovery تنها شناسه ویدیو را ارسال می‌کند و کوک
 • اگر رمزگشا نتواند HDR را مدیریت کند، پخش ممکن است شکست بخورد
 • HDR همچنان به کلاینت جریان‌های ویدئویی جعلی وابسته است"</string>
   <string name="morphe_video_codec_title">کدک ویدیو</string>
+  <string name="morphe_video_codec_ai_hint">یک فرمت ویدیویی سبک‌تر را برای صرفه‌جویی در باتری و کاهش گرمای دستگاه انتخاب کنید</string>
   <string name="morphe_video_codec_entry_default">پیش‌فرض</string>
   <string name="morphe_video_codec_user_dialog_message">"VP9
 • می‌تواند عمر باتری را بهبود بخشد و مشکل لکنت پخش را برطرف کند
@@ -2152,6 +2217,7 @@ AVC (H.264)
   <string name="morphe_advanced_video_quality_menu_summary">منوی انتخاب کیفیت را رد می‌کند و مستقیماً منوی کیفیت پیشرفته را باز می‌کند</string>
   <!-- video.quality.hidePremiumVideoQualityPatch -->
   <string name="morphe_hide_premium_video_quality_title">پنهان‌کردن گزینه‌های کیفیت Premium</string>
+  <string name="morphe_hide_premium_video_quality_ai_hint">حذف ورودی‌های نرخ بیت بهبودیافته 1080p که به اشتراک خریداری‌شده نیاز دارند</string>
   <!-- video.quality.rememberVideoQualityPatch -->
   <string name="morphe_remember_shorts_quality_last_selected_title">به‌خاطر سپردن کیفیت Shorts</string>
   <string name="morphe_remember_shorts_quality_last_selected_summary">انتخاب دستی کیفیت شما را برای همهٔ Shortsهای آینده اعمال می‌کند</string>
@@ -2323,6 +2389,7 @@ AVC (H.264)
   <string name="morphe_custom_playback_speeds_parse_exception">سرعت‌های پخش سفارشی نامعتبرند</string>
   <string name="morphe_custom_speed_menu_title">منوی سرعت پخش سفارشی</string>
   <string name="morphe_enable_playback_audio_pitch_controls_title">فعال‌کردن کنترل‌های زیر و بمی صدا</string>
+  <string name="morphe_enable_playback_audio_pitch_controls_ai_hint">هنگام افزایش سرعت، صداها زیر و شبیه به سنجاب‌ها می‌شوند</string>
   <string name="morphe_playback_audio_time_stretching_title">کشش زمانی صدا</string>
   <string name="morphe_playback_audio_time_stretching_summary">امکان تنظیم مستقل سرعت و زیر و بمی را فراهم می‌کند؛ ممکن است باعث ایجاد اختلال‌های صوتی شود</string>
   <string name="morphe_restore_old_speed_menu_title">بازیابی منوی قدیمی سرعت پخش</string>
@@ -2363,6 +2430,7 @@ AVC (H.264)
   <string name="morphe_shorts_playback_speed_flyout_button_summary">یک مورد سرعت پخش را به منوی پخش‌کننده Shorts اضافه می‌کند</string>
   <!-- video.voiceovertranslation.voiceOverTranslationPatch -->
   <string name="morphe_vot_screen_title">ترجمهٔ صوتی</string>
+  <string name="morphe_vot_screen_ai_hint">دوبله ویدیوهای خارجی از طریق خواندن بلند زیرنویس‌های ترجمه‌شده با TTS</string>
   <string name="morphe_vot_screen_summary">زیرنویس‌های ویدئو را با تبدیل متن به گفتار روی دستگاه و همگام با پخش، بلند می‌خواند</string>
   <string name="morphe_vot_caption_language_title">زبان</string>
   <string name="morphe_vot_cost_free">رایگان</string>
@@ -2445,10 +2513,75 @@ AVC (H.264)
   <string name="morphe_export_transcript_error">امکان ذخیره متن پیاده‌شده وجود نداشت</string>
   <string name="morphe_captions_about_community_ass_summary">ترک‌های جامعه ASS/SSA برای استایل‌ها و انیمیشن‌های طراحی‌شده از libass استفاده می‌کنند. چیدمان آن‌ها به جای کنترل‌های ظاهری معمول، از اسکریپت پیروی می‌کند. نبود فونت‌های مورد نیاز ممکن است نتیجه را تغییر دهد. اگر کتابخانه‌های بومی قابل بارگذاری نباشند، مانند برخی از نصب‌های روت، این ترک‌ها فهرست نمی‌شوند.</string>
   <!-- misc.assistant.settingsAssistantPatch -->
+  <string name="morphe_settings_assistant_hint">به‌عنوان مثال، پنهان کردن Shorts، رد کردن بخش‌های اسپانسرشده، متوقف کردن پخش خودکار ویدیوها</string>
+  <string name="morphe_settings_assistant_offtopic_note">من فقط تنظیماتی برای سفارشی‌سازی و ماد کردن اپلیکیشن YouTube پیدا می‌کنم. چیزی شبیه به \"پنهان کردن Shorts\" یا \"رد کردن بخش‌های اسپانسرشده\" را امتحان کنید.</string>
   <string name="morphe_youtube_builtin_appearance_title">ظاهر</string>
+  <string name="morphe_youtube_builtin_appearance_path">تنظیمات &gt; عمومی &gt; ظاهر</string>
+  <string name="morphe_youtube_builtin_appearance_does">یک تم روشن یا تاریک را انتخاب می‌کند یا از تنظیمات گوشی شما پیروی می‌کند.</string>
   <string name="morphe_youtube_builtin_playback_in_feeds_title">پخش در خوراک‌ها</string>
+  <string name="morphe_youtube_builtin_playback_in_feeds_path">تنظیمات &gt; عمومی &gt; پخش در فیدها</string>
+  <string name="morphe_youtube_builtin_playback_in_feeds_does">تعیین می‌کند که آیا هنگام پیمایش در فیدها، ویدیوها پخش شوند یا خیر.</string>
+  <string name="morphe_youtube_builtin_rotate_shorts_title">چرخاندن Shorts</string>
+  <string name="morphe_youtube_builtin_rotate_shorts_path">تنظیمات &gt; عمومی &gt; چرخش Shorts</string>
+  <string name="morphe_youtube_builtin_rotate_shorts_does">وقتی گوشی خود را می‌چرخانید، Shorts را در حالت افقی نمایش می‌دهد.</string>
   <string name="morphe_youtube_builtin_location_title">مکان</string>
+  <string name="morphe_youtube_builtin_location_path">تنظیمات &gt; عمومی &gt; مکان</string>
+  <string name="morphe_youtube_builtin_location_does">کشوری را که YouTube محتوا را برای آن نمایش می‌دهد، تغییر می‌دهد.</string>
+  <string name="morphe_youtube_builtin_restricted_mode_title">حالت محدود شده</string>
+  <string name="morphe_youtube_builtin_restricted_mode_path">تنظیمات &gt; عمومی &gt; حالت محدود شده</string>
+  <string name="morphe_youtube_builtin_restricted_mode_does">ویدیوهایی که احتمالاً برای بزرگسالان هستند را در این دستگاه مخفی می‌کند.</string>
+  <string name="morphe_youtube_builtin_stats_for_nerds_title">فعال‌سازی آمار برای متخصصان</string>
+  <string name="morphe_youtube_builtin_stats_for_nerds_path">تنظیمات &gt; عمومی &gt; فعال‌سازی آمار برای متخصصان</string>
+  <string name="morphe_youtube_builtin_stats_for_nerds_does">آمار فنی ویدیو را به منوی پخش‌کننده اضافه می‌کند.</string>
+  <string name="morphe_youtube_builtin_autoplay_next_title">پخش خودکار ویدیوی بعدی</string>
+  <string name="morphe_youtube_builtin_autoplay_next_path">تنظیمات &gt; پخش &gt; پخش خودکار ویدیوی بعدی</string>
+  <string name="morphe_youtube_builtin_autoplay_next_does">وقتی ویدیوی فعلی تمام شود، یک ویدیوی پیشنهادی را پخش می‌کند.</string>
+  <string name="morphe_youtube_builtin_double_tap_seek_title">ضربه دوگانه برای جست‌وجو</string>
+  <string name="morphe_youtube_builtin_double_tap_seek_path">تنظیمات &gt; پخش &gt; ضربه دوگانه برای جست‌وجو</string>
+  <string name="morphe_youtube_builtin_double_tap_seek_does">تعیین می‌کند که هر ضربه دوگانه چند ثانیه جلو یا عقب برود.</string>
+  <string name="morphe_youtube_builtin_zoom_to_fill_title">بزرگنمایی برای پر کردن صفحه</string>
+  <string name="morphe_youtube_builtin_zoom_to_fill_path">تنظیمات &gt; پخش &gt; بزرگنمایی برای پر کردن صفحه</string>
+  <string name="morphe_youtube_builtin_zoom_to_fill_does">ویدیوها را در حالت تمام صفحه، همیشه برای پر کردن صفحه بزرگنمایی می‌کند.</string>
+  <string name="morphe_youtube_builtin_picture_in_picture_title">تصویر در تصویر</string>
+  <string name="morphe_youtube_builtin_picture_in_picture_path">تنظیمات &gt; پخش &gt; تصویر در تصویر</string>
+  <string name="morphe_youtube_builtin_picture_in_picture_does">هنگام خروج از برنامه، پخش را در یک پنجره کوچک ادامه می‌دهد.</string>
   <string name="morphe_youtube_builtin_captions_title">زیرنویس‌ها</string>
+  <string name="morphe_youtube_builtin_captions_path">تنظیمات &gt; زیرنویس‌ها</string>
+  <string name="morphe_youtube_builtin_captions_does">زیرنویس‌ها را فعال کرده و اندازه و سبک آن‌ها را تنظیم می‌کند.</string>
+  <string name="morphe_youtube_builtin_data_saving_title">حالت ذخیره داده‌ها</string>
+  <string name="morphe_youtube_builtin_data_saving_path">تنظیمات &gt; ذخیره داده‌ها &gt; حالت ذخیره داده‌ها</string>
+  <string name="morphe_youtube_builtin_data_saving_does">تنظیمات را برای استفاده کمتر از داده‌های موبایل تنظیم می‌کند.</string>
+  <string name="morphe_youtube_builtin_video_quality_title">ترجیحات کیفیت ویدیو</string>
+  <string name="morphe_youtube_builtin_video_quality_path">تنظیمات &gt; ترجیحات کیفیت ویدیو</string>
+  <string name="morphe_youtube_builtin_video_quality_does">کیفیت پیش‌فرض ویدئو را در شبکه تلفن همراه و Wi-Fi تنظیم می‌کند.</string>
+  <string name="morphe_youtube_builtin_background_play_title">پخش در پس‌زمینه</string>
+  <string name="morphe_youtube_builtin_background_play_path">تنظیمات &gt; پس‌زمینه &amp; دانلودها &gt; پخش در پس‌زمینه</string>
+  <string name="morphe_youtube_builtin_background_play_does">پخش صدا را هنگام خاموش بودن صفحه یا در سایر اپلیکیشن‌ها ادامه می‌دهد.</string>
+  <string name="morphe_youtube_builtin_download_quality_title">کیفیت دانلود</string>
+  <string name="morphe_youtube_builtin_download_quality_path">تنظیمات &gt; پس‌زمینه &amp; دانلودها &gt; کیفیت دانلود</string>
+  <string name="morphe_youtube_builtin_download_quality_does">کیفیت ویدئوهای دانلودشده را تنظیم می‌کند.</string>
+  <string name="morphe_youtube_builtin_download_wifi_title">دانلود فقط از طریق Wi-Fi</string>
+  <string name="morphe_youtube_builtin_download_wifi_path">تنظیمات &gt; پس‌زمینه &amp; دانلودها &gt; دانلود فقط از طریق Wi-Fi</string>
+  <string name="morphe_youtube_builtin_download_wifi_does">دانلودها فقط در Wi-Fi انجام می‌شوند.</string>
   <string name="morphe_youtube_builtin_app_language_title">زبان برنامه</string>
+  <string name="morphe_youtube_builtin_app_language_path">تنظیمات &gt; زبان‌ها &gt; زبان برنامه</string>
+  <string name="morphe_youtube_builtin_app_language_does">زبان منوهای YouTube را تنظیم می‌کند.</string>
+  <string name="morphe_youtube_builtin_preferred_languages_title">زبان‌های ترجیحی</string>
+  <string name="morphe_youtube_builtin_preferred_languages_path">تنظیمات &gt; زبان‌ها &gt; زبان‌های ترجیحی</string>
+  <string name="morphe_youtube_builtin_preferred_languages_does">زبان‌هایی را که می‌خواهید ویدیوها را به آن‌ها تماشا کنید، انتخاب می‌کند.</string>
+  <string name="morphe_youtube_builtin_bedtime_reminder_title">وقتی وقت خواب شد به من یادآوری کن</string>
+  <string name="morphe_youtube_builtin_bedtime_reminder_path">تنظیمات &gt; مدیریت زمان &gt; هنگام وقت خواب به من یادآوری کن</string>
+  <string name="morphe_youtube_builtin_bedtime_reminder_does">به شما یادآوری می‌کند که در وقت خواب تماشا کردن را متوقف کنید.</string>
+  <string name="morphe_youtube_builtin_break_reminder_title">به من یادآوری کن که استراحت کنم</string>
+  <string name="morphe_youtube_builtin_break_reminder_path">تنظیمات &gt; مدیریت زمان &gt; به من یادآوری کن که استراحت کنم</string>
+  <string name="morphe_youtube_builtin_break_reminder_does">به شما یادآوری می‌کند که پس از مدت زمان مشخصی استراحت کنید.</string>
   <string name="morphe_youtube_builtin_notifications_title">اعلان‌ها</string>
+  <string name="morphe_youtube_builtin_notifications_path">تنظیمات &gt; اعلان‌ها</string>
+  <string name="morphe_youtube_builtin_notifications_does">انتخاب می‌کند که YouTube چه اعلان‌هایی را برای شما ارسال کند.</string>
+  <string name="morphe_youtube_builtin_watch_history_title">تاریخچه تماشا</string>
+  <string name="morphe_youtube_builtin_watch_history_path">تنظیمات &gt; تاریخچه &amp; حریم خصوصی &gt; توقف / پاک‌کردن تاریخچه تماشا</string>
+  <string name="morphe_youtube_builtin_watch_history_does">تاریخچه تماشای شما را متوقف یا پاک می‌کند.</string>
+  <string name="morphe_youtube_builtin_search_history_title">تاریخچه جست‌وجو</string>
+  <string name="morphe_youtube_builtin_search_history_path">تنظیمات &gt; تاریخچه و حریم خصوصی &gt; توقف / پاک‌کردن تاریخچه جست‌وجو</string>
+  <string name="morphe_youtube_builtin_search_history_does">تاریخچه جست‌وجوی شما را متوقف یا پاک می‌کند.</string>
 </resources>

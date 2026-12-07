@@ -27,6 +27,8 @@ Second \"item\" text"</string>
   <string name="morphe_settings_save">I-save</string>
   <string name="morphe_settings_reset">Ipawalang-bisa</string>
   <string name="morphe_settings_reset_color">Ipawalang-bisa ang kulay</string>
+  <string name="morphe_settings_move_up">Itaas</string>
+  <string name="morphe_settings_move_down">Ibaba</string>
   <string name="morphe_settings_color_invalid">Imbalido na kulay</string>
   <string name="morphe_settings_restart_title">Kailangan ng restart</string>
   <string name="morphe_settings_restart_dialog_message">I-restart ang aplikasyon upang magkabisa ang pagbabagong ito</string>
@@ -37,6 +39,7 @@ Second \"item\" text"</string>
   <string name="morphe_settings_import_failure_parse">Nabigong ma-import: %s</string>
   <string name="morphe_settings_navigate_up">Mag-navigate pataas</string>
   <string name="morphe_settings_search_hint">Maghanap sa mga pagpipilian</string>
+  <string name="morphe_settings_search_idle_description">Maghanap sa mga pagpipilian ng Morphe</string>
   <string name="morphe_settings_screen_info_title">Tungkol</string>
   <string name="morphe_settings_search_no_results_title">Walang mahanap na resulta para sa \'%s\'</string>
   <string name="morphe_settings_search_no_results_summary">Subukan ang ibang keyword</string>
@@ -73,6 +76,7 @@ Second \"item\" text"</string>
   <string name="morphe_show_menu_icons_title">Ipakita ang mga icon ng pagpipilian ng Morphe</string>
   <string name="morphe_settings_menu_copy_path">Kinopya: %s</string>
   <string name="morphe_language_title">Wika ng Morphe</string>
+  <string name="morphe_language_ai_hint">Gamitin ang app sa wikang iba sa ginagamit ng telepono</string>
   <string name="morphe_language_user_dialog_message">"Maaaring nawawala o hindi kumpleto ang mga pagsasalin-wika para sa ilang mga wika.
 
 Upang isalin ang mga bagong wika o pagbutihin ang mga kasalukuyang pagsasalin, bisitahin ang morphe.software/translate"</string>
@@ -202,6 +206,7 @@ Ang pag-uugali ng app ay tila hindi kontrolado ng isang flag"</string>
 Nawala ang pag-uugali noong mas maaga sa paghahanap, kaya maaaring kasangkot ang higit sa isang flag o mali ang isa sa mga sagot"</string>
   <!-- Could be its own resource file, but for simplicity it's shared among all apps. -->
   <!-- misc.gms.gmsCoreSupportResourcePatch -->
+  <string name="microg_settings_ai_hint">Pamahalaan ang sign-in sa account ng Google, GmsCore at mga setting ng background push notification</string>
   <string name="microg_settings_summary">Buksan ang mga pagpipilian sa MicroG</string>
   <!-- Translations of this should not be longer than the original English text, otherwise the text can be clipped and not entirely shown. -->
   <string name="gms_core_toast_not_installed_message">Hindi naka-install ang MicroG. I-install ito</string>
@@ -296,6 +301,42 @@ Kung hindi nagbago ang pag-optimize sa baterya, maaaring makaranas ka ng:
   <string name="morphe_settings_remove">Alisin</string>
   <string name="morphe_settings_update">I-update</string>
   <!-- Settings assistant -->
+  <string name="morphe_settings_assistant_title">Ilarawan ang iyong gusto</string>
+  <string name="morphe_settings_assistant_summary_gemini">Hahanapin ng Gemini ang tamang mga setting para sa iyo</string>
+  <string name="morphe_settings_assistant_summary_search">Hanapin ang tamang mga setting sa pamamagitan ng paglalarawan sa mga ito</string>
+  <string name="morphe_settings_assistant_summary_local">Hahanapin ng AI search sa iyong telepono ang mga setting base sa iyong ibig sabihin</string>
+  <string name="morphe_settings_assistant_suggestions">Mga mungkahi ng AI</string>
+  <string name="morphe_settings_assistant_best_matches">Pinakamahusay na mga tugma</string>
+  <string name="morphe_settings_ai_search_title">AI search</string>
+  <string name="morphe_settings_ai_search_summary_gemini_nano">Hanapin ang mga setting sa pamamagitan ng paglalarawan ng gusto mo. Gumagamit ng Gemini Nano sa device</string>
+  <string name="morphe_settings_ai_search_summary_embedding_gemma">Hanapin ang mga setting sa pamamagitan ng paglalarawan ng gusto mo. Gumagamit ng Gemma AI sa device</string>
+  <string name="morphe_settings_ai_search_summary_unavailable">Available ang AI search sa mga mas bagong phone</string>
+  <string name="morphe_settings_ai_search_delete_title">Burahin ang download ng AI search?</string>
+  <string name="morphe_settings_ai_search_delete_message">Magpapalaya ito ng %s. Kung muling i-on ang AI search, muli itong magda-download sa Wi-Fi.</string>
   <string name="morphe_settings_ai_search_delete_confirm">Burahin</string>
+  <string name="morphe_settings_ai_search_delete_keep">Panatilihin</string>
+  <string name="morphe_settings_assistant_downloading">Inihahanda ang Gemini… %d%%</string>
+  <string name="morphe_settings_assistant_downloading_starting">Inihahanda ang Gemini…</string>
+  <string name="morphe_settings_assistant_looking">Naghahanap sa %1$s…</string>
+  <string name="morphe_settings_assistant_unavailable">Kailangan ng smart answers ng phone na may Gemini Nano. Gagamit na lang ng search</string>
+  <string name="morphe_settings_assistant_unavailable_download">Walang Gemini Nano ang phone na ito. I-download ang AI search para mahanap ang mga settings base sa ibig mong sabihin, o patuloy na gumamit ng word search</string>
+  <string name="morphe_settings_assistant_model_failed">Hindi maumpisahan ang AI search sa phone na ito. Gagamitin ang word search bilang kapalit</string>
+  <string name="morphe_settings_assistant_model_download">I-download ang AI search</string>
+  <string name="morphe_settings_assistant_model_download_title">I-download ang AI search?</string>
+  <string name="morphe_settings_assistant_model_download_message">Hinahanap ng AI search ang mga setting base sa iyong ibig sabihin, hindi lang sa mga salitang itina-type mo. I-da-download nito ang %s nang isang beses at tatakbo sa iyong phone, kaya ang itina-type mo ay hindi kailanman lalabas dito.</string>
   <string name="morphe_settings_assistant_model_download_confirm">I-download</string>
+  <string name="morphe_settings_assistant_model_cancel">Kanselahin ang pag-download</string>
+  <string name="morphe_settings_assistant_model_downloading">I-da-download ang AI search… %d%%</string>
+  <string name="morphe_settings_assistant_model_verifying">Sinisuri ang pag-download…</string>
+  <string name="morphe_settings_assistant_model_loading">Sinisimulan ang AI search…</string>
+  <string name="morphe_settings_assistant_model_indexing">Inihahanda ang AI search… %d%%</string>
+  <string name="morphe_settings_assistant_model_download_failed">Nabigo ang pag-download. Suriin ang iyong koneksyon at subukan muli.</string>
+  <string name="morphe_settings_assistant_model_no_space">Hindi sapat ang storage. Ang pag-download ay nangangailangan ng %s na bakante.</string>
+  <string name="morphe_settings_assistant_no_match">Hindi pa iyan kayang gawin ng Morphe</string>
+  <string name="morphe_settings_assistant_reason_match">Tumutugma sa “%s”</string>
+  <string name="morphe_settings_assistant_linked_reason">Binanggit ni %1$s sa itaas</string>
+  <string name="morphe_settings_assistant_more">Iba pang mga setting na maaaring makatulong</string>
+  <string name="morphe_settings_assistant_builtin_header">Sa sariling mga setting ng %1$s</string>
+  <string name="morphe_settings_assistant_builtin_help">I-tap para buksan ang mga setting ng %1$s, pagkatapos ay sundin ang path.</string>
+  <string name="morphe_settings_assistant_builtin_open_cd">%1$s, buksan ang mga setting ng %2$s</string>
 </resources>

@@ -27,6 +27,7 @@ Second \"item\" text"</string>
   <string name="morphe_settings_save">Salvesta</string>
   <string name="morphe_settings_reset">Lähtesta</string>
   <string name="morphe_settings_reset_color">Lähtesta värv</string>
+  <string name="morphe_settings_move_up">Liiguta üles</string>
   <string name="morphe_settings_move_down">Liiguta alla</string>
   <string name="morphe_settings_color_invalid">Vigane värv</string>
   <string name="morphe_settings_restart_title">Vajalik taaskäivitus</string>
@@ -38,6 +39,7 @@ Second \"item\" text"</string>
   <string name="morphe_settings_import_failure_parse">Importimine ebaõnnestus: %s</string>
   <string name="morphe_settings_navigate_up">Navigeeri üles</string>
   <string name="morphe_settings_search_hint">Otsi seadetest</string>
+  <string name="morphe_settings_search_idle_description">Otsi Morphe seadeid</string>
   <string name="morphe_settings_screen_info_title">Teave</string>
   <string name="morphe_settings_search_no_results_title">Tulemusteid otsingu \'%s\' jaoks ei leitud</string>
   <string name="morphe_settings_search_no_results_summary">Proovige teist märksõna</string>
@@ -74,6 +76,7 @@ Second \"item\" text"</string>
   <string name="morphe_show_menu_icons_title">Kuva Morphe seadete ikoonid</string>
   <string name="morphe_settings_menu_copy_path">Kopeeritud: %s</string>
   <string name="morphe_language_title">Morphe keel</string>
+  <string name="morphe_language_ai_hint">Kasuta rakendust teises keeles kui telefonil</string>
   <string name="morphe_language_user_dialog_message">"Mõne keele tõlked võivad puududa või olla mittäielikud.
 
 Uute keelte tõlkimiseks või olemasolevate tõlgete parandamiseks külastage morphe.software/translate"</string>
@@ -203,6 +206,7 @@ Rakenduse käitumist ei paista kontrollivat ükski funktsioonilipp"</string>
 Käitumine kadus otsingu käigus, seega võib olla kaasatud rohkem kui üks lipp või oli üks vastustest vale"</string>
   <!-- Could be its own resource file, but for simplicity it's shared among all apps. -->
   <!-- misc.gms.gmsCoreSupportResourcePatch -->
+  <string name="microg_settings_ai_hint">Halda Google\'i kontole sisselogimist, GmsCore\'i ja taustateavituste sätteid</string>
   <string name="microg_settings_summary">Ava MicroG seaded</string>
   <!-- Translations of this should not be longer than the original English text, otherwise the text can be clipped and not entirely shown. -->
   <string name="gms_core_toast_not_installed_message">MicroG ei ole installitud. Installige see</string>
@@ -298,7 +302,42 @@ Kui soovite võimalikult tõrgetemat kogemust, siis &lt;b&gt;eemaldage&lt;/b&gt;
   <string name="morphe_settings_remove">Eemalda</string>
   <string name="morphe_settings_update">Uuenda</string>
   <!-- Settings assistant -->
+  <string name="morphe_settings_assistant_title">Kirjelda, mida soovid</string>
+  <string name="morphe_settings_assistant_summary_gemini">Gemini leiab sulle sobivad seaded</string>
+  <string name="morphe_settings_assistant_summary_search">Leia sobivad seaded, kirjeldes neid</string>
+  <string name="morphe_settings_assistant_summary_local">AI-otsing telefonis leiab seaded vastavalt sinu soovile</string>
+  <string name="morphe_settings_assistant_suggestions">AI-soovitused</string>
+  <string name="morphe_settings_assistant_best_matches">Parimad vasted</string>
+  <string name="morphe_settings_ai_search_title">AI-otsing</string>
+  <string name="morphe_settings_ai_search_summary_gemini_nano">Leidke seadeid, kirjeldades, mida soovite. Kasutab seadmes Gemini Nanot</string>
+  <string name="morphe_settings_ai_search_summary_embedding_gemma">Leidke seadeid, kirjeldades, mida soovite. Kasutab seadmes Gemma AI-d</string>
+  <string name="morphe_settings_ai_search_summary_unavailable">AI-otsing on saadaval uuematel telefonidel</string>
+  <string name="morphe_settings_ai_search_delete_title">Kustutada AI-otsingu allalaadimine?</string>
+  <string name="morphe_settings_ai_search_delete_message">Vabastab %s. Kui lülitate AI-otsingu uuesti sisse, laaditakse see Wi-Fi abil uuesti alla.</string>
   <string name="morphe_settings_ai_search_delete_confirm">Kustuta</string>
   <string name="morphe_settings_ai_search_delete_keep">Säilita</string>
+  <string name="morphe_settings_assistant_downloading">Valmistatakse Gemini ette… %d%%</string>
+  <string name="morphe_settings_assistant_downloading_starting">Valmistatakse Gemini ette…</string>
+  <string name="morphe_settings_assistant_looking">Otsitakse %1$s-st…</string>
+  <string name="morphe_settings_assistant_unavailable">Nutikad vastused vajavad telefoni Gemini Nanoga. Kasutatakse selle asemel otsingut</string>
+  <string name="morphe_settings_assistant_unavailable_download">Selles telefonis ei ole Gemini Nanot. Laadige alla AI-otsing, et leida seadeid vastavalt oma sõnastustele, või kasutage edasi sõnaotsingut</string>
+  <string name="morphe_settings_assistant_model_failed">AI-otsingut ei õnnistunud selles telefonis käivitada. Kasutatakse selle asemel sõnaotsingut</string>
+  <string name="morphe_settings_assistant_model_download">Laadi alla AI-otsing</string>
+  <string name="morphe_settings_assistant_model_download_title">Laadi AI-otsing alla?</string>
+  <string name="morphe_settings_assistant_model_download_message">AI otsing leiab seaded vastavalt sellele, mida sa mõtled, mitte ainult sõnade põhjal, mida sa trükid. See laadib %s üks kord alla ja töötab sinu telefonis, nii et trükitud tekst ei lahi seadmest kunagi välja.</string>
+  <string name="morphe_settings_assistant_model_download_confirm">Laadi alla</string>
+  <string name="morphe_settings_assistant_model_cancel">Loetu allalaadimine</string>
+  <string name="morphe_settings_assistant_model_downloading">Laaditakse AI otsingut alla… %d%%</string>
+  <string name="morphe_settings_assistant_model_verifying">Kontrollitakse allalaadimist…</string>
+  <string name="morphe_settings_assistant_model_loading">Käivitatakse AI-otsingut…</string>
+  <string name="morphe_settings_assistant_model_indexing">AI-otsingut valmistatakse… %d%%</string>
   <string name="morphe_settings_assistant_model_download_failed">Allalaadimine nurjus. Kontrolli ühendust ja proovi uuesti.</string>
+  <string name="morphe_settings_assistant_model_no_space">Salvestusruumi ei ole piisavalt. Allalaadimiseks on vaja %s vaba ruumi.</string>
+  <string name="morphe_settings_assistant_no_match">Morphe ei suuda seda veel teha</string>
+  <string name="morphe_settings_assistant_reason_match">Vastab sõnale „%s”</string>
+  <string name="morphe_settings_assistant_linked_reason">Ülalpool mainitud %1$s poolt</string>
+  <string name="morphe_settings_assistant_more">Muud seaded, mis võivad aidata</string>
+  <string name="morphe_settings_assistant_builtin_header">%1$s own seadetes</string>
+  <string name="morphe_settings_assistant_builtin_help">Puuduta, et avada %1$s seaded, ja järgi seejärel teed.</string>
+  <string name="morphe_settings_assistant_builtin_open_cd">%1$s, ava %2$s seaded</string>
 </resources>

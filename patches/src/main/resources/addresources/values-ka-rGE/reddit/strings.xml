@@ -139,6 +139,7 @@ Second \"item\" text"</string>
   <string name="morphe_keep_feed_position_summary">ინარჩუნებს ფიდს იმავე პოზიციაზე პოსტის, სურათის ან ვიდეოს დახურვის შემდეგ, ნაცვლად იმისა, რომ გახსნილი პოსტი გადაიტანოს ზედა ნაწილში</string>
   <!-- layout.flair.flairFiltersPatch -->
   <string name="morphe_flair_filters_title">ფლეირის ფილტრები</string>
+  <string name="morphe_flair_filters_ai_hint">დააბლოკეთ ან გათიშეთ პოსტები კონკრეტული თემის თეგებით სუბრედიტში</string>
   <string name="morphe_flair_filters_summary">დამალეთ ფიდის პოსტები საზოგადოების კონკრეტული ფლეირის მიხედვით. შესაბამისობის შემოწმებისას რეგისტრი მნიშვნელობას არ კარგავს</string>
   <string name="morphe_flair_filters_hint">კომუნიტეტის ნიშნები</string>
   <string name="morphe_flair_filters_empty">ფლეირის ფილტრები არ არის</string>
@@ -267,6 +268,7 @@ Second \"item\" text"</string>
   <string name="morphe_swipe_up_for_comments_summary">მედია ფაილებისნახვევისას ზემოთ გადასმევა ხსნის კომენტარებს შემდეგი პოსტის ნაცვლად. შემდეგი პოსტის სანახავად გადაისმით გვერდულად</string>
   <!-- layout.modern.disableModernHomePatch -->
   <string name="morphe_disable_modern_home_title">გამორთეთ მთავარი გვერდის თანამედროვე ინტერფეისი</string>
+  <string name="morphe_disable_modern_home_ai_hint">აღადგინეთ მთავარი ფიდის კლასიკური განლაგება \"შენთვის“ და \"გამოწერა“ ჩანართების გარეშე</string>
   <!-- layout.modern.hideHomeTabsPatch -->
   <string name="morphe_hide_following_tab_title">숨기기 \"გამოცვრის\" ჩანართი</string>
   <string name="morphe_hide_following_tab_summary">მალავს მთავარი ფიდის \"გამოცვრის\" ჩანართს</string>
@@ -495,6 +497,7 @@ Second \"item\" text"</string>
   <string name="morphe_theme_accent_color_title">აქცენტის პერსონალური ფერი</string>
   <string name="morphe_theme_accent_color_summary">ბმულების, გამორჩეული ელემენტების, დაფიქსირებული ნარინჯისფრისა და შევსებული ღილაკების ფერი</string>
   <string name="morphe_theme_dark_title">ბნელი თემა: მთავარი ფონი</string>
+  <string name="morphe_theme_dark_ai_hint">შეცვალეთ ღამის რეჟიმის გვერდის ფერი, მათ შორის სუფთა შავი AMOLED ან Catppuccin</string>
   <string name="morphe_theme_dark_summary">ფიდების, პოსტებისა და კომენტარების უკან</string>
   <string name="morphe_theme_dark_color_title">მუქი ფონის პერსონალიზაცია</string>
   <string name="morphe_theme_dark_color_summary">მუქი თემის ფონის ფერი</string>
@@ -520,6 +523,7 @@ Second \"item\" text"</string>
   <string name="morphe_video_pip_summary_on">აპლიკაციიდან გასვლისას, სანამ სრულეკრანიანი ვიდეო იმართება, ის გაიხსნება პატარა ფანჯარაში</string>
   <string name="morphe_video_pip_summary_off">სრულეკრანიანი ვიდეოები ჩერდება, როდესაც ტოვებთ აპლიკაციას</string>
   <string name="morphe_video_background_playback_title">უკეფონო დაკვრა</string>
+  <string name="morphe_video_background_playback_ai_hint">გააგრძელეთ ვიდეოს ბგერის დაკვრა ეკრანის გამორთვას შემდეგ ან აპლიკაციების გადართვისას</string>
   <string name="morphe_video_background_playback_summary_on">როდესაც პატარა ფანჯარა არ იხსნება, სრულეკრანიანი ვიდეოს ხმა რჩება აპლიკაციიდან გასვლის შემდეგაც. შეაჩერეთ იგი შეტყობინებიდან</string>
   <string name="morphe_video_background_playback_summary_off">სრულეკრანიანი ვიდეოები წყდება, როდესაც ტოვებთ აპლიკაციას</string>
   <string name="morphe_video_pip_skip_nsfw_title">NSFW ვიდეოების გამოტოვება</string>
@@ -662,4 +666,77 @@ Second \"item\" text"</string>
   <!-- Shared Reddit strings -->
   <string name="morphe_filters_saved">გააახლეთ ფიდი ცვლილებების ასასახად</string>
   <!-- misc.assistant.settingsAssistantPatch -->
+  <string name="morphe_settings_assistant_hint">მაგ. გახადეთ ქვედა პანელი გამჭვირვალე, გათიშეთ ვიდეოების ავტომატური დაკვრა</string>
+  <string name="morphe_settings_assistant_offtopic_note">მე მხოლოდ %1$s აპლიკაციის მორგებისა და მოდიფიკაციის პარამეტრებს ვპოულობ. სცადეთ რამე, როგორიცაა \"დამალეთ რეკლამირებული პოსტები\" ან \"გახადეთ პანელი გამჭვირვალე\".</string>
+  <string name="morphe_navigation_bar_tabs_ai_hint">აღებს რედაქტორს: გადააადგილეთ ღილაკები თანმიმდევრობის შესაცვლელად, დააჭირეთ „წაშლას“ ერთ-ერთის დასამალად, გამოიყენეთ „დამატება“ ძიების, ჩატის, შექმნისა ან შემოსულების აღსადგენად, ან დაამატეთ საზოგადოების ჩემოფანი. შენახვის შემდეგ გადატვირთეთ Reddit.</string>
+  <string name="morphe_finer_text_size_ai_hint">ხსნის Reddit-ის ტექსტის ზომის სლაიდერს უფრო ზუსტი ნაბიჯებით 85%-დან 200%-მდე.</string>
+  <string name="morphe_reddit_builtin_dark_mode_title">ბნელი რეჟიმი</string>
+  <string name="morphe_reddit_builtin_dark_mode_path">პარამეტრები &gt; ბნელი რეჟიმი &gt; ბნელი რეჟიმი</string>
+  <string name="morphe_reddit_builtin_dark_mode_does">რთვერს Reddit-ს ღია და ბნელ რეჟიმებს შორის.</string>
+  <string name="morphe_reddit_builtin_auto_dark_mode_title">ავტომატური ბნელი რეჟიმი</string>
+  <string name="morphe_reddit_builtin_auto_dark_mode_path">პარამეტრები &gt; ბნელი რეჟიმი &gt; ავტომატური ბნელი რეჟიმი</string>
+  <string name="morphe_reddit_builtin_auto_dark_mode_does">მიჰყვება თქვენი ტელეფონის ბნელ რეჟიმს ან იცვლება მზის ამოსვლისა და ჩასვლის დროს.</string>
+  <string name="morphe_reddit_builtin_themes_title">ღია თემა და ბნელი თემა</string>
+  <string name="morphe_reddit_builtin_themes_path">პარამეტრები &gt; ღამის რეჟიმი &gt; ღია თემა / მუქი თემა</string>
+  <string name="morphe_reddit_builtin_themes_does">ირჩევს Reddit-ის ფერების თემას, მაგალითად, Night ან Midnight (AMOLED).</string>
+  <string name="morphe_reddit_builtin_default_view_title">ნაგულისხმევი ხედი</string>
+  <string name="morphe_reddit_builtin_default_view_path">პარამეტრები &gt; ხედის პარამეტრები &gt; ნაგულისხმევი ხედი</string>
+  <string name="morphe_reddit_builtin_default_view_does">აჩვენებს ფიდებს დიდი ბარათების ან კომპაქტური სტრიქონების სახით.</string>
+  <string name="morphe_reddit_builtin_thumbnails_title">მინიატურები</string>
+  <string name="morphe_reddit_builtin_thumbnails_path">პარამეტრები &gt; ხედის პარამეტრები &gt; მინიატურები</string>
+  <string name="morphe_reddit_builtin_thumbnails_does">პოსტების მინიატურებისთვის ყოველთვის აჩვენებს, არასოდეს აჩვენებს ან მიყვება საზოგადოების პარამეტრებს.</string>
+  <string name="morphe_reddit_builtin_show_mature_title">ზრდასრულთა კონტენტის ჩვენება</string>
+  <string name="morphe_reddit_builtin_show_mature_path">პარამეტრები &gt; ჩვენების პარამეტრები &gt; ზრდასრულთა კონტენტის ჩვენება</string>
+  <string name="morphe_reddit_builtin_show_mature_does">აჩვენებს ან იმალავს ზრდასრულთა (NSFW) პოსტებს. საჭიროა დაადასტუროთ, რომ ხართ 18 წლის ზემოთ.</string>
+  <string name="morphe_reddit_builtin_blur_mature_title">ზრდასრულთა მედიის გაბუნდოვნება</string>
+  <string name="morphe_reddit_builtin_blur_mature_path">პარამეტრები &gt; ჩვენების პარამეტრები &gt; ზრდასრულთა მედიის გაბუნდოვნება სანამ მასს დააჭერთ სანახავად</string>
+  <string name="morphe_reddit_builtin_blur_mature_does">აბუნდოვებს ზრდასრულთა სურათებსა და ვიდეოებს, სანამ მათ არ დააჭერთ.</string>
+  <string name="morphe_reddit_builtin_low_data_title">მონაცემების დაზოგვის რეჟიმი</string>
+  <string name="morphe_reddit_builtin_low_data_path">პარამეტრები &gt; მონაცემების გამოყენება &gt; მონაცემების დაზოგვის რეჟიმი</string>
+  <string name="morphe_reddit_builtin_low_data_does">იყენებს ნაკლებ მონაცემებს ვიდეოებისთვის, სურათებისა და ანიმაციებისთვის.</string>
+  <string name="morphe_reddit_builtin_text_size_title">ტექსტის ზომის გაზრდა</string>
+  <string name="morphe_reddit_builtin_text_size_path">პარამეტრები &gt; ხელმისაწვდომობა &gt; ტექსტის ზომის გაზრდა</string>
+  <string name="morphe_reddit_builtin_text_size_does">Reddit-ის ტექსტის გაზრდას ან შემცირებას.</string>
+  <string name="morphe_reddit_builtin_autoplay_videos_title">ვიდეო პრევიუების ავტომატური დაკვრა</string>
+  <string name="morphe_reddit_builtin_autoplay_videos_path">პარამეტრები &gt; ხელმისაწვდომობა &gt; მედია და ანიმაციები &gt; ვიდეო პრევიუების ავტომატური დაკვრა</string>
+  <string name="morphe_reddit_builtin_autoplay_videos_does">ვიდეოების ავტომატურად დაკვრა ყოველთვის, მხოლოდ Wi-Fi-ზე ან არასოდეს.</string>
+  <string name="morphe_reddit_builtin_autoplay_gifs_title">ანიმირებული სურათების ავტომატური დაკვრა</string>
+  <string name="morphe_reddit_builtin_autoplay_gifs_path">პარამეტრები &gt; ხელმისაწვდომობა &gt; მედია და ანიმაციები &gt; ანიმირებული სურათების ავტომატური დაკვრა</string>
+  <string name="morphe_reddit_builtin_autoplay_gifs_does">GIF-ების ავტომატური დაკვრა.</string>
+  <string name="morphe_reddit_builtin_reduce_motion_title">მოძრაობის შემცირება</string>
+  <string name="morphe_reddit_builtin_reduce_motion_path">პარამეტრები &gt; ხელმისაწვდომობა &gt; მედია და ანიმაციები &gt; მოძრაობის შემცირება</string>
+  <string name="morphe_reddit_builtin_reduce_motion_does">აქრობს არასაჭირო ანიმაციებსა და ეკრანის გადასვლებას.</string>
+  <string name="morphe_reddit_builtin_language_title">ენა და თარგმანები</string>
+  <string name="morphe_reddit_builtin_language_path">პარამეტრები &gt; ენის პარამეტრები &gt; ენა და თარგმანები</string>
+  <string name="morphe_reddit_builtin_language_does">საზღვრავს აპლიკაციის ენას, ენებს, რომლებსაც კითხულობთ და თარგმანებს.</string>
+  <string name="morphe_reddit_builtin_open_links_title">ბმულების გახსნა</string>
+  <string name="morphe_reddit_builtin_open_links_path">პარამეტრები &gt; გაფართოებული &gt; ბმულების გახსნა</string>
+  <string name="morphe_reddit_builtin_open_links_does">ხსნის ვებ-ბმულებს Reddit-ის შიგნით ან თქვენს ნაგულისხმევ ბრაუზერში.</string>
+  <string name="morphe_reddit_builtin_comment_sort_title">კომენტარების სორტირების ნაგबातდად设定</string>
+  <string name="morphe_reddit_builtin_comment_sort_path">პარამეტრები &gt; გაფართოებული &gt; კომენტარების სორტირების ნაგებად设定</string>
+  <string name="morphe_reddit_builtin_comment_sort_does">ნაგებად ასორტირებს კომენტარებს საუკეთესოს, ტოპის, ახლის, ძველისა და სხვა კრიტერიუმებით.</string>
+  <string name="morphe_reddit_builtin_comment_jump_title">კომენტარზე გადასვლის ღილაკი</string>
+  <string name="morphe_reddit_builtin_comment_jump_path">პარამეტრები &gt; გაფართოებული &gt; კომენტარზე გადასვლის ღილაკი</string>
+  <string name="morphe_reddit_builtin_comment_jump_does">აჩვენებს ღილაკს, რომელიც გადაგიყვანთ შემდეგ ზედა დონის კომენტარზე.</string>
+  <string name="morphe_reddit_builtin_keyword_highlights_title">კომენტარების საკვანძო სიტყვების გამოკვეთა</string>
+  <string name="morphe_reddit_builtin_keyword_highlights_path">პარამეტრები &gt; გაფართოებული &gt; კომენტარების საკვანძო სიტყვების გამოკვეთა</string>
+  <string name="morphe_reddit_builtin_keyword_highlights_does">კომენტარებში გამოკვეთს საკვანძო სიტყვებს, რომელთა დაჭერითაც შეგიძლიათ განხორციელოთ ძიება.</string>
+  <string name="morphe_reddit_builtin_image_attribution_title">შენახული სურათის ავტორობის მითითება</string>
+  <string name="morphe_reddit_builtin_image_attribution_path">პარამეტრები &gt; გაფართოებული &gt; შენახული სურათის ავტორობის მითითება</string>
+  <string name="morphe_reddit_builtin_image_attribution_does">ამატებს Reddit-ის ავტორობის მითითებას თქვენ მიერ შენახულ ან გაზიარებულ სურათებზე.</string>
+  <string name="morphe_reddit_builtin_notifications_title">შეტყობინებები</string>
+  <string name="morphe_reddit_builtin_notifications_path">პარამეტრები &gt; ანგარიშის პარამეტრები &gt; შეტყობინებების მართვა</string>
+  <string name="morphe_reddit_builtin_notifications_does">საზღვრავს, რომელმა შეტყობინებებმა და აქტივობამ გამოგზავნოს push-შეტყობინებები ან შეტყობინებები შემოსულებში.</string>
+  <string name="morphe_reddit_builtin_chat_permissions_title">ჩატის ნებართვები</string>
+  <string name="morphe_reddit_builtin_chat_permissions_path">პარამეტრები &gt; ანგარიშის პარამეტრები &gt; ჩატის ნებართვები</string>
+  <string name="morphe_reddit_builtin_chat_permissions_does">აკონტროლებს, თუ ვის შეუძლია გამოგიგზავნოთ ჩატები და ჩატის მოთხოვნები.</string>
+  <string name="morphe_reddit_builtin_muted_communities_title">გათიშული საზოგადოებები</string>
+  <string name="morphe_reddit_builtin_muted_communities_path">პარამეტრები &gt; ანგარიშის პარამეტრები &gt; გათიშული საზოგადოებების მართვა</string>
+  <string name="morphe_reddit_builtin_muted_communities_does">აჩვენებს თქვენ მიერ გათიშულ საზოგადოებებს, რათა ისინი არ გამოჩნდნენ თქვენს ფიდებში.</string>
+  <string name="morphe_reddit_builtin_blocked_accounts_title">დაბლოკილი ანგარიშები</string>
+  <string name="morphe_reddit_builtin_blocked_accounts_path">პარამეტრები &gt; ანგარიშის პარამეტრები &gt; დაბლოკილი ანგარიშების მართვა</string>
+  <string name="morphe_reddit_builtin_blocked_accounts_does">აჩვენებს და განაბლოკავს თქვენ მიერ დაბლოკილ ანგარიშებს.</string>
+  <string name="morphe_reddit_builtin_account_title">ანგარიშის პარამეტრები</string>
+  <string name="morphe_reddit_builtin_account_path">პარამეტრები &gt; ანგარიშის პარამეტრები</string>
+  <string name="morphe_reddit_builtin_account_does">ელ-ფოსტა, პაროლი, დაკავშირებული ანგარიშები და მდებარეობა.</string>
 </resources>

@@ -44,6 +44,7 @@ Second \"item\" text"</string>
   <string name="morphe_ask_summarize_unavailable">Ask तुमच्या खात्यासाठी किंवा सध्याच्या देशासाठी उपलब्ध नाही</string>
   <!-- interaction.autoplay.autoplayControlPatch -->
   <string name="morphe_autoplay_control_title">ऑटोप्ले नियंत्रण</string>
+  <string name="morphe_autoplay_control_ai_hint">एक व्हिडिओ संपल्यानंतर पुढचा व्हिडिओ आपोआप सुरू होण्यापासून थांबवा</string>
   <string name="morphe_autoplay_control_summary">एक प्लेयर बटण आणि पुढील व्हिडिओसाठी नियम जोडतो. प्लेलिस्ट आणि क्यू सुरू राहतात, मिक्स व्हिडिओंच्या एका ठराविक संख्ये नंतर थांबते, सुचवलेला व्हिडिओ कधीही चालत नाही. पुढील मोडसाठी बटण टॅप करा, यादीसाठी टॅप करून धरा</string>
   <string name="morphe_autoplay_mix_length">मिक्स: %s व्हिडिओ</string>
   <string name="morphe_autoplay_mix_no_limit">मिक्स: कोणतीही मर्यादा नाही</string>
@@ -257,6 +258,21 @@ Second \"item\" text"</string>
   <string name="morphe_mark_as_watched_flyout_action">पाहिले म्हणून मार्क करा</string>
   <string name="morphe_mark_as_watched_done">पाहिले म्हणून मार्क केले</string>
   <string name="morphe_mark_as_watched_failed">पाहिले म्हणून मार्क करता आले नाही</string>
+  <!-- interaction.videobookmarks.videoBookmarksPatch -->
+  <string name="morphe_video_bookmarks_button_title">बुकमार्क बटण दाखवा</string>
+  <string name="morphe_video_bookmarks_button_summary">व्हिडिओची सध्याची वेळ बुकमार्क करण्यासाठी टॅप करा, व्हिडिओचे बुकमार्क्स दाखवण्यासाठी टॅप करून धरून ठेवा</string>
+  <string name="morphe_video_bookmarks_library_button_title">सर्व बुकमार्क्स दाखवा बटण</string>
+  <string name="morphe_video_bookmarks_library_button_summary">सर्व व्हिडिओंचे बुकमार्क्स दाखवण्यासाठी टॅप करा</string>
+  <string name="morphe_video_bookmarks_library_title">सर्व बुकमार्क्स</string>
+  <string name="morphe_video_bookmarks_library_summary">सर्व व्हिडिओंचे बुकमार्क्स पहा, त्यांचे नाव बदला आणि ते हटवा</string>
+  <string name="morphe_video_bookmarks_title">बुकमार्क्स</string>
+  <string name="morphe_video_bookmarks_search_hint">व्हिडिओ आणि बुकमार्क्स शोधा</string>
+  <string name="morphe_video_bookmarks_empty">अद्याप कोणतेही बुकमार्क्स नाहीत. सध्याची वेळ बुकमार्क करण्यासाठी व्हिडिओ प्लेयरमधील बुकमार्क बटणावर टॅप करा</string>
+  <string name="morphe_video_bookmarks_no_results">कोणतेही बुकमार्क्स आढळले नाहीत</string>
+  <string name="morphe_video_bookmarks_added">%s बुकमार्क केले</string>
+  <string name="morphe_video_bookmarks_already_added">आधीच %s ला बुकमार्क केले आहे</string>
+  <string name="morphe_video_bookmarks_label_hint">बुकमार्कचे नाव</string>
+  <string name="morphe_video_bookmarks_delete">हटवा</string>
   <!-- interaction.nativeplaylistqueue.nativePlaylistQueuePatch -->
   <string name="morphe_native_playlist_queue_clear">रांग रिकामी करा</string>
   <string name="morphe_native_playlist_queue_cleared">रांग रिकामी केली</string>
@@ -270,6 +286,7 @@ Second \"item\" text"</string>
   <!-- interaction.onthego.onTheGoPatch -->
   <!-- 'On-the-go' should be translated using the same localized wording YouTube displays for the menu item. -->
   <string name="morphe_on_the_go_title">ऑन-द-गो वर Morphe सक्षम करा</string>
+  <string name="morphe_on_the_go_ai_hint">ऑडिओ मोड आणि कस्टम कंट्रोल्ससाठी प्लेयर मेनूमध्ये \'ऑन-द-गो\' शॉर्टकट जोडा</string>
   <!-- 'On-the-go' should be translated using the same localized wording YouTube displays for the menu item. -->
   <string name="morphe_on_the_go_summary">प्लेयर फ्लायआउट \'ऑन-द-गो\' Morphe चे सानुकूल प्लेयर कंट्रोल्स उघडते</string>
   <string name="morphe_on_the_go_audio_mode">ऑडिओ मोडवर स्विच करा</string>
@@ -419,6 +436,7 @@ Second \"item\" text"</string>
   <string name="morphe_hide_seekbar_thumbnail_summary">तुम्ही आधीच पाहिलेल्या व्हिडिओंच्या थंबनेलवर दर्शविलेला वॉच प्रोग्रेस बार लपवा</string>
   <!-- interaction.seekbar.liveStreamDVRPatch -->
   <string name="morphe_live_stream_dvr_title">लाईव्ह स्ट्रीम DVR सक्षम करा</string>
+  <string name="morphe_live_stream_dvr_ai_hint">DVR अक्षम असतानाही लाइव्ह ब्रॉडकास्टमध्ये रिव्हिंड आणि मागे स्क्रब करा</string>
   <string name="morphe_live_stream_dvr_summary">सर्व लाईव्ह स्ट्रीम्सवर सीकिंग करण्याची परवानगी देते, अगदी अशा स्ट्रीम्सवर देखील ज्या सहसा त्यावर निर्बंध घालतात</string>
   <!-- interaction.seekbar.seekbarThumbnailPreviewPatch -->
   <string name="morphe_expand_live_stream_dvr_duration_title">लाईव्ह स्ट्रीम DVR कालावधी वाढवा</string>
@@ -838,6 +856,7 @@ Discovery व्हिडिओ ID पाठवते, YouTube कुकीज �
 
 ट्रान्सक्रिप्ट उपलब्ध असणे आवश्यक आहे. SRT आणि WebVTT उपलब्ध टाइमस्टॅम्प्स वापरतात; एक्सपोर्ट केलेल्या फाईल्समध्ये प्रकाशकाचे सर्व व्हिज्युअल इफेक्ट्स पुन्हा तयार होत नाहीत."</string>
   <string name="morphe_copy_transcript_title">ट्रान्सक्रिप्ट कॉपी करा</string>
+  <string name="morphe_copy_transcript_ai_hint">व्हिडिओमध्ये बोललेल्या सर्व गोष्टींचा पूर्ण मजकूर कॉपी करा</string>
   <string name="morphe_copy_transcript_summary">ट्रान्स्क्रिप्ट पॅनेलमध्ये एक बटण जोडते जे पॅनेल ज्या भाषेत उघडते त्या भाषेतील ट्रान्स्क्रिप्ट कॉपी करते. एका कॉपीचे पर्याय आणि भाषा बदलण्यासाठी बटण दीर्घकाळ दाबा</string>
   <string name="morphe_copy_transcript_copied">ट्रान्स्क्रिप्ट क्लिपबोर्डवर कॉपी केले</string>
   <string name="morphe_copy_transcript_empty">कोणतेही ट्रान्स्क्रिप्ट उपलब्ध नाही</string>
@@ -848,6 +867,7 @@ Discovery व्हिडिओ ID पाठवते, YouTube कुकीज �
   <string name="morphe_copy_transcript_timestamps_summary">कॉपी केलेल्या ट्रान्स्क्रिप्टची प्रत्येक ओळ तिच्या वेळेने सुरू होते</string>
   <string name="morphe_copy_transcript_chapters_title">प्रकरणे समाविष्ट करा</string>
   <string name="morphe_copy_transcript_chapters_summary">कॉपी केलेल्या ट्रान्सक्रिप्टमध्ये प्रत्येक प्रकरणाच्या ओळींच्या आधी त्या प्रकरणाचे शीर्षक असते</string>
+  <string name="morphe_copy_transcript_chapter_number">प्रकरण %1$d</string>
   <string name="morphe_copy_transcript_language_title">भाषा</string>
   <string name="morphe_copy_transcript_auto_generated">%s (स्वयंचलितपणे तयार केलेले)</string>
   <!-- layout.captions.preferredCaptionLanguagePatch -->
@@ -866,6 +886,7 @@ Discovery व्हिडिओ ID पाठवते, YouTube कुकीज �
   <string name="morphe_caption_show_recent_languages_title">नुकत्याच निवडलेल्या कॅप्शन भाषा दाखवा</string>
   <string name="morphe_caption_show_recent_languages_summary">ऑटो-ट्रान्सलेट मेनूमध्ये आवडत्या भाषांनंतर मॅन्युअली निवडलेल्या जास्तीत जास्त पाच भाषा दाखवते</string>
   <string name="morphe_caption_language_order_title">पसंतीच्या भाषा</string>
+  <string name="morphe_caption_language_order_ai_hint">सबटायटल्स चुकीच्या भाषेत दिसत आहेत</string>
   <string name="morphe_caption_language_order_empty">YouTube भाषा निवडते</string>
   <string name="morphe_caption_favorites_title">आवडत्या भाषा</string>
   <string name="morphe_caption_favorites_empty">कोणतीही आवडती भाषा नाही</string>
@@ -892,6 +913,7 @@ Discovery व्हिडिओ ID पाठवते, YouTube कुकीज �
   <string name="morphe_secondary_caption_language_title">दुय्यम भाषा</string>
   <string name="morphe_secondary_caption_language_summary">भाषा निवडल्यानंतर, प्लेयरच्या कॅप्शन्स मेनूमध्ये द्विभाषिक कॅप्शन्स चालू करा. अपलोड केलेले ट्रॅक त्यांची वेळ आणि शैली कायम ठेवतात. जर एखादी बाह्य सेवा कॅप्शन्सचे भाषांतर करत असेल, तर ॲप कॅप्शन मजकूर त्या सेवेला पाठवते.</string>
   <string name="morphe_stable_caption_blocks_title">स्थिर कॅप्शन ब्लॉक्स</string>
+  <string name="morphe_stable_caption_blocks_ai_hint">शब्दशः फ्लिकर होण्याऐवजी ऑटो-जनरेटेड सबटायटल्सना पूर्ण वाक्यांमध्ये ग्रुप करा</string>
   <string name="morphe_stable_caption_blocks_summary">स्वयंचलित कॅप्शन्स पूर्ण ब्लॉक्स म्हणून दाखवा</string>
   <string name="morphe_caption_secondary_status_preparing">दुसरे कॅप्शन्स तयार होत आहेत…</string>
   <string name="morphe_caption_secondary_status_unavailable">दुसरे कॅप्शन्स उपलब्ध नाहीत</string>
@@ -934,6 +956,7 @@ Discovery व्हिडिओ ID पाठवते, YouTube कुकीज �
   <string name="morphe_dearrow_thumbnail_options_entry_2">DeArrow आणि मूळ थंबनेल</string>
   <string name="morphe_dearrow_thumbnail_options_entry_3">DeArrow आणि स्टिल कॅप्चर</string>
   <string name="morphe_dearrow_thumbnail_options_entry_4">स्टिल कॅप्चर</string>
+  <string name="morphe_dearrow_thumbnail_home_ai_hint">क्लिकबेट थंबनेल्स बदलून व्हिडिओमधील एक फ्रेम वापरा</string>
   <string name="morphe_dearrow_thumbnail_stills_about_title">व्हिडिओ कॅप्चर</string>
   <string name="morphe_dearrow_thumbnail_stills_about_summary">व्हिडिओच्या सुरुवाती / मध्यात / शेवटी स्टिल कॅप्चर्स घेतले जातात. ही चित्रे YouTube मध्ये तयार केली जातात आणि कोणत्याही बाह्य API चा वापर केला जात नाही</string>
   <string name="morphe_dearrow_thumbnail_stills_time_title">व्हिडिओ फ्रेममधून (Video frame) काढा</string>
@@ -941,8 +964,10 @@ Discovery व्हिडिओ ID पाठवते, YouTube कुकीज �
   <string name="morphe_dearrow_thumbnail_stills_time_entry_2">मध्य</string>
   <string name="morphe_dearrow_thumbnail_stills_time_entry_3">शेवट</string>
   <string name="morphe_dearrow_thumbnails_title">DeArrow थंबनेल्स</string>
+  <string name="morphe_dearrow_thumbnails_ai_hint">क्लिकबेट व्हिडिओ थंबनेल्स बदलून कम्युनिटी पिक्स किंवा स्थिर व्हिडिओ फ्रेम्स वापरा</string>
   <!-- "DeArrow" must be kept untranslated. -->
   <string name="morphe_dearrow_titles_title">DeArrow शीर्षके</string>
+  <string name="morphe_dearrow_titles_ai_hint">क्लिकबेट व्हिडिओ शीर्षकांसह अचूक क्राउडसोर्स केलेले शीर्षक बदला</string>
   <!-- 'Home' should be translated using the same localized wording YouTube displays for the tab. -->
   <string name="morphe_dearrow_titles_home_title">होम टॅब</string>
   <string name="morphe_dearrow_titles_icon_title">DeArrow आयकॉन दाखवा</string>
@@ -1041,6 +1066,7 @@ Discovery व्हिडिओ ID पाठवते, YouTube कुकीज �
   <string name="morphe_queue_type_entry_4">Morphe रांग क्लायंट साइड</string>
   <!-- layout.formfactor.changeFormFactorPatch -->
   <string name="morphe_change_form_factor_title">डिव्हाइस लेआउट</string>
+  <string name="morphe_change_form_factor_ai_hint">ॲप टॅब्लेट, टीव्ही किंवा कार आवृत्तीसारखे दिसेल असे करा</string>
   <string name="morphe_change_form_factor_entry_1">डीफॉल्ट</string>
   <string name="morphe_change_form_factor_entry_2">फोन</string>
   <string name="morphe_change_form_factor_entry_4">ऑटोमोटिव्ह</string>
@@ -1068,10 +1094,12 @@ Discovery व्हिडिओ ID पाठवते, YouTube कुकीज �
   <string name="morphe_change_form_factor_car_display_hide_navigation_bar_delay_summary">नेव्हिगेशन बार दिसल्यानंतर किंवा त्याला स्पर्श केल्यानंतर तो किती वेळ राहतो</string>
   <!-- layout.hide.ambientmode.ambientModePatch -->
   <string name="morphe_ambient_mode_screen_title">ॲम्बियंट मोड</string>
+  <string name="morphe_ambient_mode_screen_ai_hint">व्हिडिओ प्लेयरच्या भोवतीचा रंगीत ग्लो आणि ब्राइटनेस बिहेविअरसाठी सेटिंग्ज</string>
   <string name="morphe_ambient_mode_screen_summary">एम्बियंट मोड दृश्यमानता आणि उर्जा निर्बंध व्यवस्थापित करा</string>
   <string name="morphe_bypass_ambient_mode_restrictions_title">ॲम्बियंट मोड निर्बंध बायपास करा</string>
   <string name="morphe_bypass_ambient_mode_restrictions_summary">बॅटरी सेव्हर मोडमध्ये एम्बियंट मोड सक्रिय राहण्याची परवानगी देते</string>
   <string name="morphe_disable_ambient_mode_title">ॲम्बियंट मोड अक्षम करा</string>
+  <string name="morphe_disable_ambient_mode_ai_hint">डार्क मोडमध्ये प्लेयरच्या भोवती व्हिडिओ रंगांचा ग्लो</string>
   <string name="morphe_disable_fullscreen_ambient_mode_title">पूर्ण स्क्रीनमध्ये एंबियंट मोड अक्षम करा</string>
   <string name="morphe_enhanced_ambient_mode_title">सुधारित अ‍ॅम्बियंट मोड</string>
   <string name="morphe_enhanced_ambient_mode_summary">अ‍ॅम्बियंट मोडऐवजी, व्हिडिओनुसार संपूर्ण वॉच पेज आणि ब्लॅक बार उजळते</string>
@@ -1087,6 +1115,8 @@ Discovery व्हिडिओ ID पाठवते, YouTube कुकीज �
   <string name="morphe_enhanced_ambient_mode_smoothing_summary">लाईटला व्हिडिओचे अनुसरण करण्यासाठी किती वेळ लागतो. 0 असताना ती व्हिडिओचे जवळून अनुसरण करते</string>
   <string name="morphe_enhanced_ambient_mode_strength_title">प्रकाशाची तीव्रता</string>
   <string name="morphe_enhanced_ambient_mode_strength_summary">वॉच पेज आणि काळ्या पट्ट्यांवरील प्रकाश किती तीव्र असावा</string>
+  <string name="morphe_interface_ambient_colors_title">इंटरफेस एम्बियंट कलर्स</string>
+  <string name="morphe_interface_ambient_colors_summary">होम आणि चॅनेल पेजेसच्या वरच्या भागाला त्यांच्या थंबनेल, बॅनर किंवा अवतारापासून एक मऊ चमक देणारे रंग देते</string>
   <string name="morphe_shorts_ambient_mode_title">Shorts ॲम्बियंट मोड</string>
   <string name="morphe_shorts_ambient_mode_summary">व्हिडिओच्या रंगांमधील सॉफ्ट ग्लोद्वारे Shorts च्या सभोवतालचे गडद भाग भरले जातात</string>
   <!-- layout.hide.autoplaypreview.hideAutoplayPreviewPatch -->
@@ -1117,6 +1147,7 @@ Discovery व्हिडिओ ID पाठवते, YouTube कुकीज �
   <string name="morphe_hide_ask_gemini_button_summary">\'या व्हिडिओबद्दल विचारा\' पॅनेलच्या तळाशी असलेले \'Gemini ला विचारा\' बटण लपवते</string>
   <string name="morphe_hide_auto_generated_chapters_title">स्वयंचलितपणे तयार केलेले चॅप्टर्स लपवा</string>
   <string name="morphe_hide_channel_bar_title">चॅनेल बार लपवा</string>
+  <string name="morphe_hide_channel_bar_ai_hint">व्हिडिओ प्लेयरच्या खाली क्रिएटर अवतार, नाव आणि सबस्क्राईब रो काढून टाका</string>
   <string name="morphe_hide_channel_buttons_title">चॅनेल बटणे लपवा</string>
   <string name="morphe_hide_channel_buttons_summary">शोध निकालांमधील चॅनेल प्रोफाइलमधून Subscribe, View Channel, Community आणि YouTube Music सारखी बटणे लपवते</string>
   <string name="morphe_hide_channel_watermark_title">चॅनेल वॉटरमार्क लपवा</string>
@@ -1127,7 +1158,9 @@ Discovery व्हिडिओ ID पाठवते, YouTube कुकीज �
   <string name="morphe_hide_compact_banner_summary">कॉम्पॅक्ट बॅनर आणि काही घटकांमधील अंतर लपवते</string>
   <string name="morphe_hide_crowdfunding_box_title">क्राउडफंडिंग बॉक्स लपवा</string>
   <string name="morphe_hide_emergency_box_title">आणीबाणीचे बॉक्स लपवा</string>
+  <string name="morphe_hide_emergency_box_ai_hint">सर्च किंवा व्हिडिओच्या वर संकट हेल्पलाइन आणि आपत्कालीन रिसोर्स बॅनर्स काढून टाका</string>
   <string name="morphe_hide_expandable_card_title">व्हिडिओंच्या खाली विस्तारण्यायोग्य कार्ड</string>
+  <string name="morphe_hide_expandable_card_ai_hint">प्लेयरच्या खाली टॉपिक, प्रॉडक्ट आणि इन्फो कार्ड्स काढून टाका किंवा कोलॅप्स करा</string>
   <string name="morphe_hide_expandable_card_entry_1">सर्व दर्शवा</string>
   <string name="morphe_hide_expandable_card_entry_2">सारांश कार्ड फक्त लपवा</string>
   <string name="morphe_hide_expandable_card_entry_3">सर्व लपवा</string>
@@ -1146,6 +1179,7 @@ Discovery व्हिडिओ ID पाठवते, YouTube कुकीज �
   <string name="morphe_hide_image_shelf_summary">शोध परिणामांमधील इमेज शेल्फ लपवते</string>
   <string name="morphe_hide_in_this_video_button_title">\'In this video\' बटण लपवा</string>
   <string name="morphe_hide_info_panels_title">माहिती पॅनेल लपवा</string>
+  <string name="morphe_hide_info_panels_ai_hint">व्हिडिओच्या खाली दिसणारे फॅक्ट-चेक, विकिपीडिया आणि कॉन्टेक्स्ट बॉक्सेस काढून टाका</string>
   <string name="morphe_hide_info_panels_summary">वैद्यकीय माहितीसारखे माहितीपूर्ण संदर्भ पॅनेल लपवते</string>
   <!-- 'Invite others to message' should be translated using the same localized wording YouTube displays
           for the card in the Messages section at the top of the Notifications tab. -->
@@ -1183,6 +1217,7 @@ Discovery व्हिडिओ ID पाठवते, YouTube कुकीज �
   <string name="morphe_hide_show_more_button_title">\'अधिक दाखवा\' बटण लपवा</string>
   <string name="morphe_hide_show_more_button_summary">शोध परिणामांमधील व्हिडिओंच्या खालील विस्तार बटण लपवते</string>
   <string name="morphe_hide_subscribed_channels_bar_title">सबस्क्राईब केलेले चॅनेल बार लपवा</string>
+  <string name="morphe_hide_subscribed_channels_bar_ai_hint">सबस्क्रिप्शनच्या वरच्या बाजूला असलेल्या चॅनेल अवतारांची हॉरिझॉन्टल रो काढून टाका</string>
   <string name="morphe_hide_subscribed_channels_bar_names_title">सबस्क्राइब केलेल्या चॅनेलची नावे लपवा</string>
   <string name="morphe_hide_subscribed_channels_bar_names_summary">सबस्क्राईब केलेल्या चॅनेल बारमधील चॅनेलची नावे लपवते</string>
   <string name="morphe_hide_subscribers_community_guidelines_title">सदस्य मार्गदर्शक तत्त्वे लपवा</string>
@@ -1308,6 +1343,7 @@ Discovery व्हिडिओ ID पाठवते, YouTube कुकीज �
   <string name="morphe_hide_featured_videos_section_title">\'वैशिष्ट्यीकृत व्हिडिओ\' विभाग लपवा</string>
   <string name="morphe_hide_hashtag_section_title">हॅशटॅग विभाग लपवा</string>
   <string name="morphe_hide_how_this_was_made_section_title">\'हे कसे बनवले\' विभाग लपवा</string>
+  <string name="morphe_hide_how_this_was_made_section_ai_hint">वर्णनामधील बदललेले किंवा कृत्रिम AI कंटेंट डिस्क्लोजर काढून टाका</string>
   <string name="morphe_hide_hype_points_title">\'उत्साह बिंदू\' लपवा</string>
   <string name="morphe_hide_info_cards_section_title">\'माहिती कार्ड्स\' विभाग लपवा</string>
   <string name="morphe_hide_key_concepts_section_title">\'मुख्य संकल्पना\' विभाग लपवा</string>
@@ -1320,6 +1356,7 @@ Discovery व्हिडिओ ID पाठवते, YouTube कुकीज �
   <string name="morphe_hide_filter_bar_screen_summary">स्क्रोलिंग फिल्टर बार लपवण्यासाठी ठिकाण निवडा.</string>
   <string name="morphe_hide_filter_bar_in_comments_title">टिप्पण्यांमध्ये लपवा</string>
   <string name="morphe_hide_filter_bar_in_feed_title">फीडमध्ये लपवा</string>
+  <string name="morphe_hide_filter_bar_in_feed_ai_hint">होमच्या वरच्या बाजूला असलेल्या टॉपिक चिप्सची ओळ, जसे की सर्व, संगीत आणि गेमिंग</string>
   <string name="morphe_hide_filter_bar_in_related_videos_title">संबंधित व्हिडिओमध्ये लपवा</string>
   <string name="morphe_hide_keyword_content_screen_title">कीवर्ड फिल्टर</string>
   <string name="morphe_hide_keyword_content_screen_summary">फीड आणि शोधात व्हिडिओ लपवण्यासाठी विशिष्ट शब्द किंवा वाक्यांश निवडा</string>
@@ -1358,6 +1395,7 @@ Discovery व्हिडिओ ID पाठवते, YouTube कुकीज �
   <string name="morphe_hide_watched_videos_title">पाहिलेले व्हिडिओ लपवा</string>
   <string name="morphe_hide_watched_videos_summary">ज्या व्हिडिओंची पाहण्याची प्रगती निवडलेल्या टक्केवारीपर्यंत पोहोचली आहे ते व्हिडिओ लपवा</string>
   <string name="morphe_watched_video_percentage_title">पाहिलेली टक्केवारी</string>
+  <string name="morphe_watched_video_percentage_ai_hint">तुम्ही व्हिडिओ किती पाहिला आहे, जे थंबनेलवर बारच्या स्वरूपात दाखवले जाते</string>
   <string name="morphe_watched_video_percentage_summary">व्हिडिओ पाहिला गेला आहे असे मानण्यासाठी किमान किती प्रगती आवश्यक आहे</string>
   <string name="morphe_unwatched_videos_button_title">टूलबार टॉगल दाखवा</string>
   <string name="morphe_unwatched_videos_button_summary">टूलबारवरून सर्व व्हिडिओ आणि न पाहिलेले व्हिडिओ यांच्यात स्विच करा</string>
@@ -1383,6 +1421,7 @@ Discovery व्हिडिओ ID पाठवते, YouTube कुकीज �
 • लाईव्ह स्ट्रीम्स, Shorts, प्लेलिस्ट आणि मिक्स लपवले जात नाहीत
 • अज्ञात कालावधी असलेले व्हिडिओ लपवले जात नाहीत"</string>
   <string name="morphe_hide_videos_by_duration_home_title">कालावधीनुसार होम व्हिडिओ लपवा</string>
+  <string name="morphe_hide_videos_by_duration_home_ai_hint">फीडमधून छोटे किंवा खूप मोठे व्हिडिओ लपवा</string>
   <string name="morphe_hide_videos_by_duration_maximum_title">कमाल कालावधी (मिनिटे)</string>
   <string name="morphe_hide_videos_by_duration_maximum_summary">यापेक्षा जास्त कालावधीचे व्हिडिओ लपवले जातात. 0 = कोणतीही कमाल मर्यादा नाही</string>
   <string name="morphe_hide_videos_by_duration_minimum_title">किमान कालावधी (मिनिटे)</string>
@@ -1434,6 +1473,7 @@ Discovery व्हिडिओ ID पाठवते, YouTube कुकीज �
   <string name="morphe_post_buttons_layout_entry_2">लागू केले</string>
   <!-- layout.hide.infocards.hideInfoCardsPatch -->
   <string name="morphe_hide_info_cards_title">माहिती कार्ड्स लपवा</string>
+  <string name="morphe_hide_info_cards_ai_hint">व्हिडिओच्या कोपऱ्यातील पॉपअप i-चिन्हाचे बॅनर्स आणि सुचवलेल्या लिंक्स काढून टाका</string>
   <!-- layout.hide.player.flyoutmenu.hidePlayerFlyoutMenuComponentsPatch -->
   <!-- 'Lock screen' should be translated using the same localized wording YouTube displays for the menu item. -->
   <string name="morphe_hide_player_flyout_lock_screen_title">\'लॉक स्क्रीन\' (Lock screen) मेनू लपवा</string>
@@ -1476,6 +1516,7 @@ Discovery व्हिडिओ ID पाठवते, YouTube कुकीज �
   <string name="morphe_hide_player_flyout_watch_in_vr_title">\'VR मध्ये पहा\' (Watch in VR) मेनू लपवा</string>
   <!-- layout.hide.player.popup.disablePlayerPopupPanelsPatch -->
   <string name="morphe_disable_player_popup_panels_title">प्लेअर पॉपअप पॅनेल अक्षम करा</string>
+  <string name="morphe_disable_player_popup_panels_ai_hint">व्हिडिओ सुरू झाल्यावर वर्णन, कमेंट्स किंवा चॅप्टर्स आपोआप उघडणे थांबवा</string>
   <string name="morphe_disable_player_popup_panels_summary">स्वयंचलितपणे उघडणाऱ्या प्लेलिस्ट आणि लाइव्ह चॅट पॅनेल अक्षम करते</string>
   <!-- layout.hide.relatedvideooverlay.hideRelatedVideoOverlayPatch -->
   <string name="morphe_hide_player_related_videos_overlay_title">‘अधिक व्हिडिओ’ ओव्हरले लपवा</string>
@@ -1484,6 +1525,7 @@ Discovery व्हिडिओ ID पाठवते, YouTube कुकीज �
   <string name="morphe_hide_player_related_videos_title">संबंधित व्हिडिओ लपवा</string>
   <!-- layout.hide.rollingnumber.disableRollingNumberAnimationPatch -->
   <string name="morphe_disable_rolling_number_animations_title">रोलिंग नंबर ॲनिमेशन अक्षम करा</string>
+  <string name="morphe_disable_rolling_number_animations_ai_hint">लाईक किंवा व्ह्यूची संख्या बदलताना दिसणारे फिरणारे काउंटर ॲनिमेशन</string>
   <string name="morphe_disable_rolling_number_animations_summary">लाईक्स आणि व्ह्यूजच्या आकडेवारीवरील गणना ॲनिमेशन थांबवते</string>
   <!-- layout.hide.shorts.hideShortsComponentsPatch -->
   <string name="morphe_disable_shorts_double_tap_to_like_title">डबल-टॅप करून लाईक करणे अक्षम करा</string>
@@ -1494,6 +1536,7 @@ Discovery व्हिडिओ ID पाठवते, YouTube कुकीज �
   <string name="morphe_hide_shorts_category_title">Shorts लपवा</string>
   <string name="morphe_hide_shorts_effect_button_title">इफेक्ट बटण</string>
   <string name="morphe_hide_shorts_full_video_link_label_title">व्हिडिओ लिंक लेबल लपवा</string>
+  <string name="morphe_hide_shorts_full_video_link_label_ai_hint">Shorts शीर्षकाच्या वर संबंधित पूर्ण-लांबीच्या क्लिपची पिल काढून टाका</string>
   <string name="morphe_hide_shorts_gesture_hints_title">जेस्चर हिंट्स लपवा</string>
   <string name="morphe_hide_shorts_green_screen_button_title">\'ग्रीन स्क्रीन\' बटन लपवा</string>
   <string name="morphe_hide_shorts_hashtag_button_title">हॅशटॅग बटण</string>
@@ -1584,6 +1627,7 @@ Discovery व्हिडिओ ID पाठवते, YouTube कुकीज �
   <string name="morphe_miniplayer_swipe_up_expand_title">वर स्वाइप करून विस्तारित करा</string>
   <string name="morphe_miniplayer_swipe_up_expand_summary">मिनीप्लेयर वरच्या दिशेला स्वाइप केल्याने तो स्क्रीनच्या वरच्या बाजूला जाण्याऐवजी विस्तारला जातो</string>
   <string name="morphe_miniplayer_type_title">मिनीप्लेअर प्रकार</string>
+  <string name="morphe_miniplayer_type_ai_hint">जेव्हा तुम्ही व्हिडिओ सोडून जाता किंवा स्क्रोल करून दूर जाता तेव्हा दिसणारा छोटा फ्लोटिंग व्हिडिओ प्लेयर</string>
   <string name="morphe_miniplayer_type_entry_0">अक्षम</string>
   <string name="morphe_miniplayer_type_entry_1">डीफॉल्ट</string>
   <string name="morphe_miniplayer_type_entry_2">किमान</string>
@@ -1602,6 +1646,7 @@ Discovery व्हिडिओ ID पाठवते, YouTube कुकीज �
   <string name="morphe_override_youtube_music_buttons_summary">तुमच्या पसंतीचे म्युझिक ॲप उघडते, स्टॉक YouTube Music ॲपऐवजी</string>
   <!-- layout.niconicocomments.niconicoCommentsPatch -->
   <string name="morphe_niconico_comments_screen_title">Niconico टिप्पण्या</string>
+  <string name="morphe_niconico_comments_screen_ai_hint">व्हिडिओवरून उडणारे डॅनमाकु किंवा बुलेट-शैलीतील स्क्रोलिंग चॅट संदेश दाखवा</string>
   <string name="morphe_niconico_comments_screen_summary">लाईव्ह चॅट आणि चॅट रिप्ले व्हिडिओवरून स्क्रोल होणाऱ्या टिप्पण्या म्हणून दाखवा</string>
   <string name="morphe_niconico_comments_summary">व्हिडिओ प्लेयरमध्ये एक ओव्हरले बटण दाखवते. टिप्पण्या दाखवण्यासाठी किंवा लपवण्यासाठी टॅप करा, क्विक सेटिंग्ससाठी टॅप करून धरा</string>
   <string name="morphe_niconico_comments_display_area_title">प्रदर्शन क्षेत्र</string>
@@ -1651,6 +1696,7 @@ Discovery व्हिडिओ ID पाठवते, YouTube कुकीज �
   <string name="morphe_restore_original_titles_loading">शीर्षक लोड होत आहे…</string>
   <!-- layout.playbackinfeeds.playbackInFeedsPatch -->
   <string name="morphe_playback_in_feeds_title">फीडमधील प्लेबॅक</string>
+  <string name="morphe_playback_in_feeds_ai_hint">तुम्ही स्क्रोल करताना फीडमधील व्हिडिओ आपोआप प्ले होऊ लागतात</string>
   <string name="morphe_playback_in_feeds_entry_always_on">नेहमी चालू</string>
   <string name="morphe_playback_in_feeds_entry_wifi_only">फक्त वाय-फाय</string>
   <string name="morphe_playback_in_feeds_entry_off">बंद</string>
@@ -1663,6 +1709,7 @@ Discovery व्हिडिओ ID पाठवते, YouTube कुकीज �
   <string name="morphe_disable_fullscreen_gestures_title">पूर्ण स्क्रीन हावभाव</string>
   <string name="morphe_disable_fullscreen_gestures_summary">फुलस्क्रीन मोडमधील प्लेयर जेश्चर</string>
   <string name="morphe_disable_fullscreen_pulled_up_gesture_title">पोर्ट्रेट स्वाइप-अप हावभाव अक्षम करा</string>
+  <string name="morphe_disable_fullscreen_pulled_up_gesture_ai_hint">फुलस्क्रीनमध्ये वर स्वाइप केल्यास इतर व्हिडिओंची यादी उघडते</string>
   <string name="morphe_disable_fullscreen_sliding_down_gesture_title">पोर्ट्रेट स्वाइप-डाउन हावभाव अक्षम करा</string>
   <string name="morphe_disable_fullscreen_zoom_gesture_title">पिंच-टू-झूम जेश्चर अक्षम करा</string>
   <string name="morphe_restore_pinch_to_zoom_title">पिंच टू झूम पुनर्संचयित करा</string>
@@ -1683,6 +1730,7 @@ Discovery व्हिडिओ ID पाठवते, YouTube कुकीज �
   <string name="morphe_fullscreen_video_alignment_button_title">व्हिडिओ अलाइनमेंट बटण दाखवा</string>
   <string name="morphe_fullscreen_video_alignment_button_summary">फुलस्क्रीनमध्ये टॉप, सेंटर आणि बॉटम दरम्यान स्विच करण्यासाठी टॅप करा</string>
   <string name="morphe_fullscreen_video_scale_title">फुलस्क्रीन व्हिडिओ स्केल</string>
+  <string name="morphe_fullscreen_video_scale_ai_hint">काळ्या पट्ट्या काढून टाकण्यासाठी आणि संपूर्ण स्क्रीन भरण्यासाठी झूम किंवा क्रॉप करा</string>
   <string name="morphe_fullscreen_video_scale_entry_default">डिफॉल्ट</string>
   <string name="morphe_fullscreen_video_scale_entry_stretch">स्ट्रेच (स्क्रीन भरा)</string>
   <string name="morphe_fullscreen_video_scale_entry_zoom">झूम (भरण्यासाठी क्रॉप करा)</string>
@@ -1692,6 +1740,7 @@ Discovery व्हिडिओ ID पाठवते, YouTube कुकीज �
   <string name="morphe_fullscreen_video_scale_button_fullscreen_only_summary">पोर्ट्रेट प्लेयरमधील व्हिडिओ स्केल बटण लपवा</string>
   <!-- layout.player.fullscreen.openVideosFullscreenPatch -->
   <string name="morphe_open_videos_fullscreen_title">व्हिडिओ फुलस्क्रीन मोडमध्ये उघडा</string>
+  <string name="morphe_open_videos_fullscreen_ai_hint">प्रत्येक व्हिडिओ फुलस्क्रीन लँडस्केपमध्ये सुरू करा</string>
   <string name="morphe_open_videos_fullscreen_entry_1">अक्षम</string>
   <string name="morphe_open_videos_fullscreen_entry_3">लँडस्केप</string>
   <!-- layout.player.icons.playerIconStylePatch -->
@@ -1753,6 +1802,7 @@ Discovery व्हिडिओ ID पाठवते, YouTube कुकीज �
   <string name="morphe_shorts_icon_style_title">Shorts आयकॉनची शैली</string>
   <!-- layout.shortsincognito.enableShortsIncognitoScrollingPatch -->
   <string name="morphe_enable_shorts_incognito_scrolling_title">इन्कॉग्निटोमध्ये स्क्रोलिंग सक्षम करा</string>
+  <string name="morphe_enable_shorts_incognito_scrolling_ai_hint">तुमच्या वॉच हिस्ट्रीमध्ये न जोडता Shorts पहा</string>
   <string name="morphe_enable_shorts_incognito_scrolling_summary">तुमच्या वॉच हिस्ट्रीचा वापर न करता, इन्कॉग्निटोमध्ये असताना शिफारस केलेले Shorts दाखवते</string>
   <!-- layout.shortsnoresume.disableShortsResumingOnStartupPatch -->
   <string name="morphe_disable_shorts_resuming_on_startup_title">सुरुवातीला पुन्हा सुरू करणे अक्षम करा</string>
@@ -1763,6 +1813,7 @@ Discovery व्हिडिओ ID पाठवते, YouTube कुकीज �
   <string name="morphe_shorts_player_type_shorts">Shorts प्लेयर</string>
   <!-- layout.snackbar.snackbarPatch -->
   <string name="morphe_snackbar_screen_title">स्नॅकबार</string>
+  <string name="morphe_snackbar_screen_ai_hint">स्क्रीनच्या तळाशी दिसणारे छोटे नोटिफिकेशन बॅनर्स कस्टमाइझ करा किंवा काढून टाका</string>
   <string name="morphe_snackbar_screen_summary">स्नॅकबार लपवा किंवा त्यांचे रंग आणि आकार बदला</string>
   <string name="morphe_custom_snackbar_color_dark_title">डार्क थीम बॅकग्राउंड रंग</string>
   <string name="morphe_custom_snackbar_color_dark_summary">डार्क थीममधील स्नॅकबार्‌सचा बॅकग्राउंड रंग. मजकूर काळा किंवा पांढरा असेल, जो वाचायला सोपा असेल</string>
@@ -1774,6 +1825,7 @@ Discovery व्हिडिओ ID पाठवते, YouTube कुकीज �
   <string name="morphe_custom_snackbar_theme_title">कस्टम स्नॅकबार</string>
   <string name="morphe_custom_snackbar_theme_summary">स्नॅकबार्स् विरुद्ध थीमच्या रंगांऐवजी खालील रंग आणि कॉर्नर रेडियस वापरतात</string>
   <string name="morphe_hide_snackbar_title">स्नॅकबार लपवा</string>
+  <string name="morphe_hide_snackbar_ai_hint">तळाशी दिसणारी लहान मेसेज बार, जसे की \'Saved to Watch later\'</string>
   <!-- layout.startpage.changeStartPagePatch -->
   <string name="morphe_change_start_page_entry_all_subscriptions">सर्व सदस्यता</string>
   <string name="morphe_change_start_page_entry_browse">चॅनेल ब्राउझ करा</string>
@@ -1795,6 +1847,7 @@ Discovery व्हिडिओ ID पाठवते, YouTube कुकीज �
   <string name="morphe_fix_status_bar_layout_title">स्टेटस बार टॉप बार्सना झाकणे ठीक करा</string>
   <string name="morphe_fix_status_bar_layout_summary">स्टेटस बारची लेआउट सुसंगत ठेवते, जेणेकरून तो टॉप बार्सना झाकणार नाही आणि प्लेयरच्या वर रिकामी जागा राहणार नाही. जर ॲप क्रॅश झाले किंवा टॉप बार्स चुकीचे दिसत असतील तर हे बंद करा</string>
   <string name="morphe_hide_status_bar_title">स्टेटस बार लपवा</string>
+  <string name="morphe_hide_status_bar_ai_hint">घड्याळ, बॅटरी आणि नोटिफिकेशन असलेला वरचा सिस्टम बार लपवा</string>
   <string name="morphe_hide_status_bar_summary">सिस्टम स्टेटस बार लपवते. ते थोड्या वेळासाठी पाहण्यासाठी वरच्या कडेकडून खाली स्वाइप करा</string>
   <string name="morphe_hide_status_bar_avoid_cutout_title">प्लेयर डिस्प्ले कटआउटच्या खाली ठेवा</string>
   <string name="morphe_hide_status_bar_avoid_cutout_summary">स्टेटस बार लपवलेला असताना पोर्ट्रेट व्हिडिओ प्लेयर डिस्प्ले कटआउटच्या खाली हलवला जातो, ज्यामुळे वरच्या बाजूला एक रिकामी पट्टी राहते. व्हिडिओला कटआउटच्या मागे पूर्ण स्क्रीनवर भरण्यासाठी हे बंद करा</string>
@@ -1804,6 +1857,7 @@ Discovery व्हिडिओ ID पाठवते, YouTube कुकीज �
   <string name="morphe_gradient_loading_screen_title">ग्रेडियंट लोडिंग स्क्रीन सक्षम करा</string>
   <string name="morphe_gradient_loading_screen_summary">लोडिंग (Loading) स्क्रीनवर सॉलिड (Solid) रंगाऐवजी ग्रेडियंट (Gradient) पार्श्वभूमी दर्शवते</string>
   <string name="morphe_seekbar_custom_color_title">सानुकूल सीकबार रंग सक्षम करा</string>
+  <string name="morphe_seekbar_custom_color_ai_hint">व्हिडिओ प्रोग्रेस बारचा रंग, जो डीफॉल्टनुसार लाल असतो</string>
   <string name="morphe_seekbar_custom_color_invalid">अवैध सीकबार रंग मूल्य</string>
   <string name="morphe_seekbar_custom_color_accent_title">सीकबार ॲक्सेंट रंग</string>
   <string name="morphe_seekbar_custom_color_accent_summary">व्हिडिओ प्रगती बारचा दुय्यम रंग सेट करा</string>
@@ -1838,6 +1892,7 @@ Discovery व्हिडिओ ID पाठवते, YouTube कुकीज �
   <string name="morphe_searchbar_type_entry_extra_wide">अतिशय रुंद</string>
   <!-- misc.aislist.aiSListPatch -->
   <string name="morphe_hide_aislist_screen_title">AI चॅनेल फिल्टर</string>
+  <string name="morphe_hide_aislist_screen_ai_hint">AiSList डेटाबेस वापरून स्लोप आणि सिंथेटिक व्हॉइस किंवा व्हिज्युअल अपलोड्स ब्लॉक करा</string>
   <string name="morphe_hide_aislist_screen_summary">AiSList समुदायाद्वारे AI-व्युत्पन्न सामग्री म्हणून झेंडे ठरवलेल्या चॅनेलवरून व्हिडिओ लपवा.</string>
   <string name="morphe_aislist_submit_title">AI चॅनेल रिपोर्ट करा</string>
   <string name="morphe_aislist_submit_dialog_message">"या व्हिडिओचा पुरावा म्हणून वापरून %s ला AiSList मध्ये सबमिट करायचे आहे का?
@@ -1890,6 +1945,7 @@ Discovery व्हिडिओ ID पाठवते, YouTube कुकीज �
   <string name="morphe_auto_pause_on_screen_lock_always">लॉक झाल्यावर नेहमी पॉज करा</string>
   <string name="morphe_auto_pause_on_screen_lock_except_wireless">वायरलेस ऑडिओ कनेक्ट नसल्यास पॉज करा</string>
   <string name="morphe_remove_background_playback_restrictions_title">पार्श्वभूमीतील प्ले निर्बंध काढून टाका</string>
+  <string name="morphe_remove_background_playback_restrictions_ai_hint">स्क्रीन बंद असताना, फोन लॉक असताना किंवा दुसऱ्या ॲपवर स्विच केल्यानंतरही ऑडिओ प्ले होत ठेवा</string>
   <string name="morphe_shorts_disable_background_playback_title">पार्श्वभूमीतील प्लेबॅक बंद करा</string>
   <!-- misc.debugging.enableDebuggingPatch -->
   <string name="morphe_debug_save_push_notifications_title">पुश नोटिफिकेशन्स सेव्ह करा</string>
@@ -1926,8 +1982,12 @@ Discovery व्हिडिओ ID पाठवते, YouTube कुकीज �
   <!-- misc.playercontrols.legacyPlayerControlsPatch -->
   <string name="morphe_restore_old_player_buttons_title">जुने प्लेयर बटण शैली पुनर्संचयित करा</string>
   <string name="morphe_restore_old_player_buttons_summary">व्हिडिओ प्लेयर (Video player) बटणांचा बोल्ड (Bold) आकार जुन्या, पातळ व्हिज्युअल (Visual) शैलीवर परत आणते</string>
+  <!-- misc.privacy.disablePostHistoryPatch -->
+  <string name="morphe_disable_post_history_title">पोस्ट इतिहास अक्षम करा</string>
+  <string name="morphe_disable_post_history_summary">तुम्ही उघडलेल्या किंवा स्क्रोल केलेल्या समुदायाच्या पोस्ट तुमच्या YouTube इतिहासात जोडल्या जात नाहीत</string>
   <!-- misc.privacy.ghostplay.ghostPlayPatch -->
   <string name="morphe_ghost_play_screen_title">घोस्ट मोड</string>
+  <string name="morphe_ghost_play_screen_ai_hint">खाजगी इनकॉग्निटो प्लेबॅक जे तुमचे पाहणे हिस्ट्री आणि फीड सूचनांपासून दूर ठेवते</string>
   <string name="morphe_ghost_play_screen_summary">वॉच हिस्ट्री किंवा शिफारसींवर परिणाम न करता व्हिडिओ पहा</string>
   <string name="morphe_ghost_play_anonymize_requests_title">प्लेबॅक विनंत्या अनामित करा</string>
   <string name="morphe_ghost_play_anonymize_requests_summary">अधिक चांगल्या विलगीकरणासाठी ghost playback आणि इव्हेंट विनंत्यांमधून अकाउंट हेडर्स काढून टाकते. हे सक्षम असताना वयोमर्यादित, केवळ सदस्यांसाठी आणि Premium वैशिष्ट्ये उपलब्ध नसतील</string>
@@ -1958,6 +2018,7 @@ Discovery व्हिडिओ ID पाठवते, YouTube कुकीज �
   <string name="morphe_ghost_play_channels_tab_saved">जोडले (%s)</string>
   <string name="morphe_ghost_play_channels_tab_search">शोधा आणि जोडा</string>
   <string name="morphe_ghost_play_enabled_title">Ghost मोड सक्षम करा</string>
+  <string name="morphe_ghost_play_enabled_ai_hint">इनकॉग्निटो व्ह्यूइंग: तुमच्या वॉच हिस्ट्रीमध्ये सेव्ह न करता पहा</string>
   <string name="morphe_ghost_play_enabled_summary">वॉच हिस्ट्री किंवा शिफारसींवर परिणाम न करता निवडलेले व्हिडिओ, Shorts, शोध, चॅनेल किंवा संपूर्ण सेशन्स पाहण्याची परवानगी देते</string>
   <string name="morphe_ghost_play_external_links_title">इतर ॲप्समधून उघडलेले व्हिडिओ</string>
   <string name="morphe_ghost_play_external_links_entry_normal">सामान्यपणे उघडा</string>
@@ -2056,6 +2117,7 @@ Discovery व्हिडिओ ID पाठवते, YouTube कुकीज �
   <string name="morphe_spoof_app_version_target_entry_20_13">20.13.41 - व्हिडिओ प्लेयरच्या खाली चॅनेलचे नाव पुनर्संचयित करा</string>
   <!-- misc.spoof.dimensions.spoofDeviceDimensionsPatch -->
   <string name="morphe_spoof_device_dimensions_title">डिव्हाइसचे आकारमान Spoof करा</string>
+  <string name="morphe_spoof_device_dimensions_ai_hint">मोठ्या स्क्रीन रिझोल्यूशनचा आभास निर्माण करा जेणेकरून YouTube 1440p किंवा 4K प्लेबॅक पर्याय देईल</string>
   <string name="morphe_spoof_device_dimensions_summary">हे सक्षम केल्याने उच्च व्हिडिओ गुणवत्ता अनलॉक होऊ शकते</string>
   <string name="morphe_spoof_device_dimensions_user_dialog_message">हे सक्षम केल्यामुळे व्हिडिओ प्लेबॅक मध्ये अडथळे, बॅटरीचे आयुष्य कमी होणे आणि अज्ञात दुष्परिणाम होऊ शकतात</string>
   <!-- misc.spoof.spoofVideoStreamsPatch -->
@@ -2106,12 +2168,14 @@ AV1 सह व्हिडिओ प्लेबॅक अडखळू शकत
   <string name="morphe_channel_whitelist_channel_removed">चॅनेल व्हाइलिस्टमधून काढले</string>
   <!-- video.buffer.playbackBufferPatch -->
   <string name="morphe_playback_buffer_size_title">प्लेबॅक बफर आकार</string>
+  <string name="morphe_playback_buffer_size_ai_hint">बफरिंग कमी करण्यासाठी किंवा मोबाईल डेटा वाचवण्यासाठी किती व्हिडिओ प्रीलोड करायचे याचे नियंत्रण करा</string>
   <string name="morphe_playback_buffer_size_entry_default">डीफॉल्ट</string>
   <string name="morphe_playback_buffer_size_entry_low">कमी</string>
   <string name="morphe_playback_buffer_size_entry_medium">मध्यम</string>
   <string name="morphe_playback_buffer_size_entry_maximum">कमाल</string>
   <!-- video.codecs.disableVideoCodecsPatch -->
   <string name="morphe_disable_hdr_video_title">एचडीआर व्हिडिओ अक्षम करा</string>
+  <string name="morphe_disable_hdr_video_ai_hint">HDR व्हिडिओ खूप जास्त ब्राइट, फिके किंवा रंग चुकीचे दिसतात</string>
   <string name="morphe_force_hdr_video_title">Force HDR व्हिडिओ</string>
   <string name="morphe_force_hdr_video_summary">अॅपला हे डिव्हाइस HDR-सक्षम म्हणून ओळखण्यास भाग पाडते</string>
   <string name="morphe_force_hdr_video_user_dialog_message">"जर HDR डिकोडिंग काम करत असेल पण YouTube HDR ऑफर करत नसेल, तर याचा वापर करा, जसे की काही HyperOS डिव्हाइसेस जे HLG लपवतात.
@@ -2121,6 +2185,7 @@ AV1 सह व्हिडिओ प्लेबॅक अडखळू शकत
 • जर डिकोडर HDR हाताळू शकत नसेल तर प्लेबॅक अयशस्वी होऊ शकतो
 • HDR अजूनही स्पूफ व्हिडिओ स्ट्रीम्स क्लायंटवर अवलंबून असते"</string>
   <string name="morphe_video_codec_title">व्हिडिओ कोडेक</string>
+  <string name="morphe_video_codec_ai_hint">बॅटरी वाचवण्यासाठी आणि उष्णता कमी करण्यासाठी हलका व्हिडिओ फॉरमॅट निवडा</string>
   <string name="morphe_video_codec_entry_default">डिफॉल्ट</string>
   <string name="morphe_video_codec_user_dialog_message">"VP9
 • बॅटरी आयुष्य सुधारू शकते आणि प्लेबॅकमधील अडथळे दूर करू शकते
@@ -2153,6 +2218,7 @@ AVC (H.264)
   <string name="morphe_advanced_video_quality_menu_summary">गुणवत्ता निवड मेनू वगळून थेट \"Advanced\" गुणवत्ता मेनू उघडतो</string>
   <!-- video.quality.hidePremiumVideoQualityPatch -->
   <string name="morphe_hide_premium_video_quality_title">प्रीमियम गुणवत्ता पर्याय लपवा</string>
+  <string name="morphe_hide_premium_video_quality_ai_hint">पेड सबस्क्रिप्शन आवश्यक असलेले 1080p Enhanced बिटरेट एन्ट्रीज काढून टाका</string>
   <!-- video.quality.rememberVideoQualityPatch -->
   <string name="morphe_remember_shorts_quality_last_selected_title">शॉर्ट्स गुणवत्ता लक्षात ठेवा</string>
   <string name="morphe_remember_shorts_quality_last_selected_summary">तुमची मॅन्युअल (Manual) गुणवत्ता निवड भविष्यातील सर्व शॉर्ट्सवर (Shorts) लागू (Apply) करते</string>
@@ -2324,6 +2390,7 @@ AVC (H.264)
   <string name="morphe_custom_playback_speeds_parse_exception">अवैध कस्टम प्लेबॅक गती</string>
   <string name="morphe_custom_speed_menu_title">कस्टम प्लेबॅक गती मेनू</string>
   <string name="morphe_enable_playback_audio_pitch_controls_title">ऑडिओ पिच कंट्रोल्स सक्षम करा</string>
+  <string name="morphe_enable_playback_audio_pitch_controls_ai_hint">वेग वाढवल्यावर आवाज उच्च पट्टीत किंवा चिपमंक्ससारखा येतो</string>
   <string name="morphe_playback_audio_time_stretching_title">ऑडिओ टाइम स्ट्रेचिंग</string>
   <string name="morphe_playback_audio_time_stretching_summary">वेग आणि पिच स्वतंत्रपणे सेट करण्याची परवानगी देते, ज्यामुळे ऑडिओ आर्टिफॅक्ट्स होऊ शकतात</string>
   <string name="morphe_restore_old_speed_menu_title">जुना प्लेबॅक गती मेनू पुनर्संचयित करा</string>
@@ -2364,6 +2431,7 @@ AVC (H.264)
   <string name="morphe_shorts_playback_speed_flyout_button_summary">Shorts प्लेयर मेनूमध्ये प्लेबॅक स्पीड आइटम जोडते</string>
   <!-- video.voiceovertranslation.voiceOverTranslationPatch -->
   <string name="morphe_vot_screen_title">व्हॉईस ओव्हर भाषांतर</string>
+  <string name="morphe_vot_screen_ai_hint">TTS द्वारे अनुवादित सबटायटल्स मोठ्याने बोलून परदेशी व्हिडिओज डब करा</string>
   <string name="morphe_vot_screen_summary">डिव्हाइसवरील टेक्स्ट-टू-स्पीच वापरून व्हिडिओ कॅप्शन मोठ्याने वाचा, जे प्लेबॅकसह सिंक्रोनाइझ केलेले असेल.</string>
   <string name="morphe_vot_caption_language_title">भाषा</string>
   <string name="morphe_vot_cost_free">मोफत</string>
@@ -2446,7 +2514,75 @@ OpenRouter.ai उघडण्यासाठी येथे टॅप करा
   <string name="morphe_export_transcript_error">ट्रान्स्क्रिप्ट सेव्ह होऊ शकले नाही</string>
   <string name="morphe_captions_about_community_ass_summary">ASS/SSA कम्युनिटी ट्रॅक्स authored स्टाईल्स आणि ॲनिमेशन्ससाठी libass वापरतात. त्यांचे लेआउट सामान्य अपिअरन्स कंट्रोल्सऐवजी स्क्रिप्टचे पालन करते. गहाळ फॉन्ट्समुळे निकाल बदलू शकतो. जर नेटिव्ह लायब्ररीज लोड होऊ शकल्या नाहीत, जसे की काही रूट इन्स्टॉल्सवर, तर हे ट्रॅक्स सूचीबद्ध केले जात नाहीत.</string>
   <!-- misc.assistant.settingsAssistantPatch -->
+  <string name="morphe_settings_assistant_hint">उदा. Shorts लपवा, प्रायोजित विभाग वगळा, व्हिडिओज ऑटोप्ले होणे थांबवा</string>
+  <string name="morphe_settings_assistant_offtopic_note">मला YouTube अॅप कस्टमाइझ आणि मॉड करण्यासाठीची सेटिंग्ज आढळतात. \"Shorts लपवा\" किंवा \"प्रायोजित विभाग वगळा\" यासारखे काहीतरी वापरून पहा.</string>
+  <string name="morphe_youtube_builtin_appearance_title">दिसणे</string>
+  <string name="morphe_youtube_builtin_appearance_path">सेटिंग्ज &gt; सामान्य &gt; स्वरूप</string>
+  <string name="morphe_youtube_builtin_appearance_does">लाईट किंवा डार्क थीम निवडते, किंवा तुमच्या फोनचे अनुसरण करते.</string>
   <string name="morphe_youtube_builtin_playback_in_feeds_title">फीडमधील प्लेबॅक</string>
+  <string name="morphe_youtube_builtin_playback_in_feeds_path">सेटिंग्ज &gt; जनरल &gt; फीडमध्ये प्लेबॅक</string>
+  <string name="morphe_youtube_builtin_playback_in_feeds_does">तुम्ही फीडमधून स्क्रोल करत असताना व्हिडिओ प्ले व्हावेत की नाही हे निवडते.</string>
+  <string name="morphe_youtube_builtin_rotate_shorts_title">Shorts फिरवा</string>
+  <string name="morphe_youtube_builtin_rotate_shorts_path">सेटिंग्स &gt; जनरल &gt; Rotate Shorts</string>
+  <string name="morphe_youtube_builtin_rotate_shorts_does">तुम्ही तुमचा फोन फिरवल्यावर Shorts लँडस्केपमध्ये दाखवते.</string>
+  <string name="morphe_youtube_builtin_location_title">लोकेशन</string>
+  <string name="morphe_youtube_builtin_location_path">सेटिंग्स &gt; जनरल &gt; लोकेशन</string>
+  <string name="morphe_youtube_builtin_location_does">YouTube ज्या देशासाठी आशय दाखवते तो देश बदलते.</string>
+  <string name="morphe_youtube_builtin_restricted_mode_title">प्रतिबंधित मोड</string>
+  <string name="morphe_youtube_builtin_restricted_mode_path">सेटिंग्स &gt; जनरल &gt; प्रतिबंधित मोड</string>
+  <string name="morphe_youtube_builtin_restricted_mode_does">या डिव्हाइसवर संभाव्य प्रौढ व्हिडिओ लपवते.</string>
+  <string name="morphe_youtube_builtin_stats_for_nerds_title">Nerds साठीचे सांख्यिकी सक्षम करा</string>
+  <string name="morphe_youtube_builtin_stats_for_nerds_path">सेटिंग्ज &gt; सामान्य &gt; nerds साठीचे सांख्यिकी सक्षम करा</string>
+  <string name="morphe_youtube_builtin_stats_for_nerds_does">प्लेयर मेनूमध्ये तांत्रिक व्हिडिओ सांख्यिकी जोडते.</string>
+  <string name="morphe_youtube_builtin_autoplay_next_title">पुढील व्हिडिओ ऑटोप्ले करा</string>
+  <string name="morphe_youtube_builtin_autoplay_next_path">सेटिंग्ज &gt; प्लेबॅक &gt; पुढील व्हिडिओ ऑटोप्ले करा</string>
+  <string name="morphe_youtube_builtin_autoplay_next_does">सध्याचा व्हिडिओ संपल्यावर सुचवलेला व्हिडिओ प्ले करते.</string>
+  <string name="morphe_youtube_builtin_double_tap_seek_title">सीक करण्यासाठी डबल-टॅप करा</string>
+  <string name="morphe_youtube_builtin_double_tap_seek_path">सेटिंग्ज &gt; प्लेबॅक &gt; सीक करण्यासाठी डबल-टॅप करा</string>
+  <string name="morphe_youtube_builtin_double_tap_seek_does">डबल-टॅप केल्यावर किती सेकंद स्किप करायचे ते सेट करते.</string>
+  <string name="morphe_youtube_builtin_zoom_to_fill_title">स्क्रीन भरण्यासाठी झूम करा</string>
+  <string name="morphe_youtube_builtin_zoom_to_fill_path">सेटिंग्ज &gt; प्लेबॅक &gt; स्क्रीन भरण्यासाठी झूम करा</string>
+  <string name="morphe_youtube_builtin_zoom_to_fill_does">फुल स्क्रीन मोडमध्ये व्हिडिओ नेहमी स्क्रीन भरण्यासाठी झूम करतो.</string>
+  <string name="morphe_youtube_builtin_picture_in_picture_title">पिक्चर-इन-पिक्चर</string>
+  <string name="morphe_youtube_builtin_picture_in_picture_path">सेटिंग्ज &gt; प्लेबॅक &gt; पिक्चर-इन-पिक्चर</string>
+  <string name="morphe_youtube_builtin_picture_in_picture_does">जेव्हा तुम्ही ॲपमधून बाहेर पडता तेव्हा एका लहान विंडोमध्ये प्ले होत राहते.</string>
   <string name="morphe_youtube_builtin_captions_title">कॅप्शन्स</string>
+  <string name="morphe_youtube_builtin_captions_path">सेटिंग्ज &gt; कॅप्शन्स</string>
+  <string name="morphe_youtube_builtin_captions_does">कॅप्शन्स सुरू करते आणि त्यांचा आकार आणि शैली सेट करते.</string>
+  <string name="morphe_youtube_builtin_data_saving_title">डेटा सेव्हिंग मोड</string>
+  <string name="morphe_youtube_builtin_data_saving_path">सेटिंग्ज &gt; डेटा सेव्हिंग &gt; डेटा सेव्हिंग मोड</string>
+  <string name="morphe_youtube_builtin_data_saving_does">कमी मोबाईल डेटा वापरण्यासाठी सेटिंग्ज समायोजित करते.</string>
+  <string name="morphe_youtube_builtin_video_quality_title">व्हिडिओ गुणवत्तेची पसंती</string>
+  <string name="morphe_youtube_builtin_video_quality_path">सेटिंग्ज &gt; व्हिडिओ गुणवत्तेची पसंती</string>
+  <string name="morphe_youtube_builtin_video_quality_does">मोबाईल आणि वाय-फायवर डीफॉल्ट व्हिडिओ गुणवत्ता सेट करते.</string>
+  <string name="morphe_youtube_builtin_background_play_title">बॅकग्राउंड प्ले</string>
+  <string name="morphe_youtube_builtin_background_play_path">सेटिंग्ज &gt; बॅकग्राउंड आणि डाउनलोड्स &gt; बॅकग्राउंड प्ले</string>
+  <string name="morphe_youtube_builtin_background_play_does">स्क्रीन बंद असताना किंवा इतर ॲप्समध्ये असताना ऑडिओ प्लेत ठेवते.</string>
+  <string name="morphe_youtube_builtin_download_quality_title">डाउनलोड गुणवत्ता</string>
+  <string name="morphe_youtube_builtin_download_quality_path">सेटिंग्ज &gt; बॅकग्राउंड आणि डाउनलोड्स &gt; डाउनलोड गुणवत्ता</string>
+  <string name="morphe_youtube_builtin_download_quality_does">डाउनलोड केलेल्या व्हिडिओंची गुणवत्ता सेट करते.</string>
+  <string name="morphe_youtube_builtin_download_wifi_title">केवळ वाय-फायवर डाउनलोड करा</string>
+  <string name="morphe_youtube_builtin_download_wifi_path">सेटिंग्ज &gt; बॅकग्राउंड आणि डाउनलोड्स &gt; केवळ वाय-फायवर डाउनलोड करा</string>
+  <string name="morphe_youtube_builtin_download_wifi_does">केवळ वाय-फायवर डाउनलोड होते.</string>
   <string name="morphe_youtube_builtin_app_language_title">ॲप भाषा</string>
+  <string name="morphe_youtube_builtin_app_language_path">सेटिंग्ज &gt; भाषा &gt; ॲपची भाषा</string>
+  <string name="morphe_youtube_builtin_app_language_does">YouTube च्या मेनूची भाषा सेट करते.</string>
+  <string name="morphe_youtube_builtin_preferred_languages_title">पसंतीची भाषा</string>
+  <string name="morphe_youtube_builtin_preferred_languages_path">सेटिंग्ज &gt; भाषा &gt; पसंतीची भाषा</string>
+  <string name="morphe_youtube_builtin_preferred_languages_does">तुम्हाला ज्या भाषेत व्हिडिओ पाहायचे आहेत त्या भाषा निवडा.</string>
+  <string name="morphe_youtube_builtin_bedtime_reminder_title">झोपण्याची वेळ झाली असताना मला आठवण करून द्या</string>
+  <string name="morphe_youtube_builtin_bedtime_reminder_path">सेटिंग्ज &gt; वेळेचे व्यवस्थापन &gt; झोपण्याची वेळ झाली असताना मला आठवण करून द्या</string>
+  <string name="morphe_youtube_builtin_bedtime_reminder_does">झोपण्याच्या वेळी व्हिडिओ पाहणे थांबवण्याची आठवण करून देते.</string>
+  <string name="morphe_youtube_builtin_break_reminder_title">विश्रांती घेण्याची आठवण करून द्या</string>
+  <string name="morphe_youtube_builtin_break_reminder_path">सेटिंग्ज &gt; वेळेचे व्यवस्थापन &gt; विश्रांती घेण्याची आठवण करून द्या</string>
+  <string name="morphe_youtube_builtin_break_reminder_does">ठरलेल्या वेळेनंतर विश्रांती घेण्याची आठवण करून देते.</string>
+  <string name="morphe_youtube_builtin_notifications_title">सूचना</string>
+  <string name="morphe_youtube_builtin_notifications_path">सेटिंग्ज &gt; सूचना</string>
+  <string name="morphe_youtube_builtin_notifications_does">YouTube तुम्हाला कोणत्या सूचना पाठवेल हे निवडते.</string>
+  <string name="morphe_youtube_builtin_watch_history_title">वॉच हिस्ट्री</string>
+  <string name="morphe_youtube_builtin_watch_history_path">सेटिंग्ज &gt; हिस्ट्री आणि गोपनीयता &gt; वॉच हिस्ट्री थांबवा / हटवा</string>
+  <string name="morphe_youtube_builtin_watch_history_does">तुमची वॉच हिस्ट्री थांबवते किंवा हटवते.</string>
+  <string name="morphe_youtube_builtin_search_history_title">सर्च हिस्ट्री</string>
+  <string name="morphe_youtube_builtin_search_history_path">सेटिंग्ज &gt; हिस्ट्री आणि गोपनीयता &gt; सर्च हिस्ट्री थांबवा / हटवा</string>
+  <string name="morphe_youtube_builtin_search_history_does">तुमची सर्च हिस्ट्री थांबवते किंवा हटवते.</string>
 </resources>

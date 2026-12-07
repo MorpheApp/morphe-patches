@@ -562,17 +562,22 @@ Second \"item\" text"</string>
 ডেটাবেসটি ODC Open Database License (ODbL) এর অধীনে লাইসেন্সপ্রাপ্ত। xoundbyte-এর Soul Over AI থেকে প্রাপ্ত এন্ট্রিগুলো CC BY 4.0 এর অধীনে লাইসেন্সপ্রাপ্ত। SoundProof বা Soul Over AI-এর সাথে কোনো সংশ্লিষ্টতা বা সমর্থন নেই।"</string>
   <!-- layout.animatedartwork.animatedArtworkPatch -->
   <string name="morphe_music_animated_artwork_screen_title">অ্যানিমেটেড আর্টওয়ার্ক</string>
-  <string name="morphe_music_animated_artwork_screen_summary">প্লেয়ারে Spotify এবং Apple Music-এর অ্যানিমেটেড আর্টওয়ার্ক দেখান</string>
+  <string name="morphe_music_animated_artwork_screen_summary">প্লেয়ারে Spotify, Apple Music এবং Yandex Music-এর অ্যানিমেটেড আর্টওয়ার্ক দেখান</string>
   <string name="morphe_music_spotify_canvas_title">Spotify Canvas</string>
-  <string name="morphe_music_spotify_canvas_summary">গানের Spotify Canvas থাকলে তা প্লেয়ারের ব্যাকগ্রাউন্ড হিসেবে দেখাবে। এর জন্য একটি Spotify টোকেন প্রয়োজন। প্রতিটি গানের শিরোনাম এবং শিল্পী Spotify-এর কাছে পাঠানো হয়</string>
+  <string name="morphe_music_spotify_canvas_summary">গানের Spotify Canvas থাকলে তা প্লেয়ারের ব্যাকগ্রাউন্ড হিসেবে দেখায়। এর জন্য একটি Spotify টোকেন প্রয়োজন</string>
   <string name="morphe_music_animated_artwork_spotify_token_title">Spotify টোকেন</string>
   <string name="morphe_music_animated_artwork_spotify_token_summary">Spotify-এর sp_dc কুকি। Spotify লিরিক্স একই টোকেন ব্যবহার করে</string>
   <string name="morphe_music_animated_artwork_spotify_token_summary_rejected">Spotify আর এই টোকেনটি গ্রহণ করছে না। নতুন sp_dc কুকি পেস্ট করতে ট্যাপ করুন</string>
+  <string name="morphe_music_yandex_music_video_shot_title">Yandex Music ভিডিও শট</string>
+  <string name="morphe_music_yandex_music_video_shot_summary">গানের Yandex Music ভিডিও শট থাকলে তা প্লেয়ারের ব্যাকগ্রাউন্ড হিসেবে দেখায়। সব দেশে উপলব্ধ নয়</string>
+  <string name="morphe_music_artwork_background_brightness_title">ব্যাকগ্রাউন্ড ভিডিওর উজ্জ্বলতা</string>
   <string name="morphe_music_apple_music_artwork_title">Apple Music অ্যানিমেটেড আর্টওয়ার্ক</string>
-  <string name="morphe_music_apple_music_artwork_summary">প্লেয়ারে Apple Music-এর অ্যানিমেটেড অ্যালবাম আর্টওয়ার্ক দেখায়, যদি অ্যালবামে তেমন কিছু থাকে। প্রতিটি গানের শিরোনাম, শিল্পী এবং অ্যালবাম Apple Music-এ পাঠানো হয়</string>
+  <string name="morphe_music_apple_music_artwork_summary">অ্যালবামের Apple Music অ্যানিমেটেড আর্টওয়ার্ক থাকলে তা প্লেয়ারে দেখায়</string>
   <string name="morphe_music_animated_artwork_priority_title">পছন্দসই আর্টওয়ার্ক</string>
   <string name="morphe_music_animated_artwork_priority_entry_spotify_canvas">Spotify Canvas</string>
   <string name="morphe_music_animated_artwork_priority_entry_apple_music">Apple Music</string>
+  <string name="morphe_music_animated_artwork_priority_entry_yandex_music">Yandex Music</string>
+  <string name="morphe_music_animated_artwork_about_summary">&lt;b&gt;Spotify Canvas&lt;/b&gt;&lt;br&gt;প্লেয়ার ব্যাকগ্রাউন্ড হিসেবে লুপ করা ক্যানভাস ভিডিও দেখায়। Spotify লিরিক্সের মতোই আপনার Spotify টোকেন ব্যবহার করে।&lt;br&gt;&lt;br&gt;&lt;b&gt;Apple Music artwork&lt;/b&gt;&lt;br&gt;প্লেয়ার আর্টওয়ার্কের উপর অ্যানিমেটেড অ্যালবাম আর্টওয়ার্ক দেখায়।&lt;br&gt;&lt;br&gt;&lt;b&gt;Yandex Music video shots&lt;/b&gt;&lt;br&gt;প্লেয়ার ব্যাকগ্রাউন্ড হিসেবে লুপ করা ভিডিও শট দেখায়। কোনো অ্যাকাউন্টের প্রয়োজন নেই, তবে Yandex Music সব দেশে উপলব্ধ নয়।&lt;br&gt;&lt;br&gt;&lt;b&gt;পছন্দসই আর্টওয়ার্ক&lt;/b&gt;&lt;br&gt;একাধিক সক্রিয় থাকলে, গানের জন্য উপলব্ধ পছন্দসই আর্টওয়ার্কটি ব্যবহার করা হয়। প্লেয়ার যখন ভিডিও দেখায় তখন অ্যানিমেটেড আর্টওয়ার্ক দেখানো হয় না।&lt;br&gt;&lt;br&gt;&lt;b&gt;দাবিত্যাগ&lt;/b&gt;&lt;br&gt;Spotify Canvas আপনার Spotify অ্যাকাউন্টের সাথে একটি আনঅফিসিয়াল Spotify API ব্যবহার করে। এটি সতর্কতার সাথে ব্যবহার করুন।</string>
   <!-- layout.lyrics.lyricsPatch -->
   <string name="morphe_music_lyrics_device_unavailable">এই ডিভাইস ফাইলের জন্য লিরিক্স উপলব্ধ নেই।</string>
   <string name="morphe_music_lyrics_enabled_title">তৃতীয় পক্ষের লিরিক্স ব্যবহার করুন</string>
@@ -656,6 +661,9 @@ Second \"item\" text"</string>
   <string name="morphe_music_lyrics_cache_offsets_cleared">অস্থায়ী অফসেট মুছে ফেলা হয়েছে</string>
   <string name="morphe_music_lyrics_cache_confirm_all">এই ডিভাইসে রাখা %1$s MB (%2$s আইটেম) সমস্ত ক্যাশ করা লিরিক্স ডেটা মুছে ফেলবেন?</string>
   <string name="morphe_music_token_dialog_get_token">টোকেন পান</string>
+  <string name="morphe_music_token_dialog_log_in">লগ ইন করুন</string>
+  <string name="morphe_music_cookie_login_continue">চালিয়ে যান</string>
+  <string name="morphe_music_cookie_login_no_webview">Android System WebView উপলব্ধ নেই। লগ ইন করতে এটি ইনস্টল বা এনাবল করুন</string>
   <string name="morphe_music_apple_music_token_title">Apple Music মিডিয়া-ব্যবহারকারী-টোকেন</string>
   <string name="morphe_music_apple_music_token_dialog_instruction">"music.apple.com থেকে media-user-token কুকি পেস্ট করুন
 
@@ -667,17 +675,31 @@ Second \"item\" text"</string>
   <string name="morphe_music_apple_music_token_toast_cleared">Apple Music: media-user-token মুছে ফেলা হয়েছে</string>
   <string name="morphe_music_apple_music_token_toast_invalid">Apple Music: অকার্যকর মিডিয়া-ইউজার-টোকেন - দয়া করে পরীক্ষা করুন এবং আবার চেষ্টা করুন</string>
   <string name="morphe_music_spotify_token_title">Spotify SpDc</string>
-  <string name="morphe_music_spotify_token_dialog_instruction">"Spotify থেকে sp_dc কুকিটি পেস্ট করুন।
+  <string name="morphe_music_spotify_token_dialog_instruction">"Spotify-তে লগ ইন করতে Log in-এ ট্যাপ করুন, অথবা Spotify থেকে sp_dc কুকিটি পেস্ট করুন।
 
-পদক্ষেপ:
-1. open.spotify.com-এ সাইন ইন করুন
-2. DevTools → Application → Cookies → open.spotify.com খুলুন
-3. \"sp_dc\"-এর মান কপি করুন"</string>
+কুকি পেস্ট করার ধাপসমূহ:
+১. open.spotify.com-এ সাইন ইন করুন
+২. DevTools → Application → Cookies → open.spotify.com ওপেন করুন
+৩. \"sp_dc\"-এর ভ্যালু কপি করুন"</string>
+  <string name="morphe_music_spotify_login_title">Spotify-তে লগ ইন করুন</string>
+  <string name="morphe_music_spotify_login_confirm">"Spotify লগ ইন পেজটি এই অ্যাপেই ওপেন হবে এবং আপনি লগ ইন করার পর sp_dc কুকিটি সেভ হয়ে যাবে।
+
+এইভাবে Spotify অ্যাকাউন্ট ব্যবহার করা Spotify-এর ব্যবহারের শর্তাবলি দ্বারা সমর্থিত নয় এবং Spotify অ্যাকাউন্টটি ব্লক বা নিষ্ক্রিয় করে দিতে পারে।
+
+ইমেল এবং পাসওয়ার্ড অথবা একটি লগ ইন কোড দিয়ে লগ ইন করুন। Google, Facebook বা Apple দিয়ে লগ ইন করা এখানে কাজ নাও করতে পারে।"</string>
   <string name="morphe_music_spotify_token_toast_saved">Spotify: sp_dc সংরক্ষিত হয়েছে</string>
   <string name="morphe_music_spotify_token_toast_cleared">Spotify: sp_dc মুছে ফেলা হয়েছে</string>
   <string name="morphe_music_spotify_token_toast_rejected">Spotify: sp_dc আর কাজ করছে না। সেটিংস-এ একটি নতুন টোকেন পেস্ট করুন</string>
   <string name="morphe_music_spotify_token_toast_invalid">Spotify: অকার্যকর sp_dc - দয়া করে পরীক্ষা করুন এবং আবার চেষ্টা করুন</string>
   <string name="morphe_music_apple_token_optional_hint">Apple Music টোকেন ঐচ্ছিক। এটি না থাকলে, Lyrically ফলব্যাক হিসেবে ব্যবহৃত হবে।</string>
+  <string name="morphe_music_spicylyrics_key_title">Spicy Lyrics ক্লায়েন্ট কি</string>
+  <string name="morphe_music_spicylyrics_key_dialog_instruction">"Spicy Lyrics অ্যাপ ক্যাটালগ থেকে Morphe যোগ করুন, তারপর আপনার প্রাপ্ত ক্লায়েন্ট কি-টি পেস্ট করুন।
+
+পাবলিশেবল কি (sl_pk_...) ব্যবহার করুন। কখনোই সিক্রেট কি (sl_sk_...) প্রবেশ করাবেন না - সিক্রেট কি অবশ্যই সার্ভারে থাকতে হবে।"</string>
+  <string name="morphe_music_spicylyrics_key_toast_saved">Spicy Lyrics: ক্লায়েন্ট কি সেভ করা হয়েছে</string>
+  <string name="morphe_music_spicylyrics_key_toast_cleared">Spicy Lyrics: ক্লায়েন্ট কি মুছে ফেলা হয়েছে</string>
+  <string name="morphe_music_spicylyrics_key_toast_invalid">Spicy Lyrics: অকার্যকর ক্লায়েন্ট কী - sl_pk_ দিয়ে শুরু হওয়া একটি পাবলিশেবল কী ব্যবহার করুন</string>
+  <string name="morphe_music_spicylyrics_key_optional_hint">কী-টি ঐচ্ছিক। এটি ছাড়া, RMM Revival ফলব্যাক হিসেবে ব্যবহৃত হবে</string>
   <string name="morphe_music_deezer_arl_title">Deezer ARL</string>
   <string name="morphe_music_deezer_arl_dialog_instruction">"Deezer থেকে arl কুকিটি পেস্ট করুন।
 
@@ -730,7 +752,7 @@ Second \"item\" text"</string>
   <string name="morphe_music_lyrics_fullscreen_exit">ফুল স্ক্রিন থেকে প্রস্থান করুন</string>
   <string name="morphe_music_lyrics_allow_transliteration_title">ট্রান্সলিটারেশন সক্রিয় করুন</string>
   <string name="morphe_music_lyrics_allow_transliteration_summary">লিরিক্স সোর্স থেকে নন-ল্যাটিন পাঠ অনুমতি দিন; বন্ধ থাকলে শুধুমাত্র ল্যাটিন অক্ষর, অ্যাকসেন্টযুক্ত অক্ষর এবং টোন ডিজিট রাখুন</string>
-  <string name="morphe_music_lyrics_local_romanization_summary">সময়যুক্ত লিরিক্সের প্রতিটি শব্দ পড়ে (শব্দ সমন্বয় চালু); কোরিয়ানের কোনো ডাউনলোডের প্রয়োজন নেই; চৌদ্দটি স্ক্রিপ্ট একটি CLDR ডাউনলোড ভাগ করে; হান অক্ষর রাইম ওয়ার্ডলিস্ট দ্বারা পড়ে যখন এর ওয়ার্ড টেবিল ভাষা কভার করে</string>
+  <string name="morphe_music_lyrics_local_romanization_summary">সময়যুক্ত লিরিক্সের প্রতিটি শব্দ পড়ে (শব্দ সমন্বয় চালু); কোরিয়ানের কোনো ডাউনলোডের প্রয়োজন নেই; তেইশটি স্ক্রিপ্ট একটি CLDR ডাউনলোড ভাগ করে; হান অক্ষর রাইম ওয়ার্ডলিস্ট দ্বারা পড়ে যখন এর ওয়ার্ড টেবিল ভাষা কভার করে</string>
   <string name="morphe_music_lyrics_local_romanization_download_started">পাঠ অভিধান ডাউনলোড করা হচ্ছে…</string>
   <string name="morphe_music_lyrics_local_romanization_dict_ready">রিডিং প্রস্তুত (%s এন্ট্রি)</string>
   <string name="morphe_music_lyrics_local_romanization_dict_failed">ডাউনলোড ব্যর্থ - আবার চেষ্টা করতে এটি বন্ধ এবং চালু করুন</string>
@@ -741,6 +763,9 @@ Second \"item\" text"</string>
   <string name="morphe_music_lyrics_japanese_dict_engine_title">অগ্রাধিকার &amp; ফলব্যাক ক্রম</string>
   <string name="morphe_music_lyrics_japanese_engine_kuromoji_first">Kuromoji অগ্রাধিকার (SudachiDict ফলব্যাক)</string>
   <string name="morphe_music_lyrics_japanese_engine_sudachi_first">SudachiDict অগ্রাধিকার (Kuromoji ফলব্যাক)</string>
+  <string name="morphe_music_lyrics_cldr_style_title">CLDR রিডিং স্টাইল</string>
+  <string name="morphe_music_lyrics_cldr_style_bgn_first">BGN/PCGN অগ্রাধিকার (সাধারণ পাঠ, কোনো একাডেমিক চিহ্ন নেই)</string>
+  <string name="morphe_music_lyrics_cldr_style_standard_first">CLDR স্ট্যান্ডার্ড অগ্রাধিকার (একাডেমিক লিপ্যন্তর)</string>
   <string name="morphe_music_lyrics_custom_font_title">কাস্টম লিরিক্স ফন্ট</string>
   <string name="morphe_music_lyrics_custom_font_summary_default">ডিফল্ট সিস্টেম ফন্ট (.ttf বা .otf ফন্ট ফাইল আপলোড করতে ট্যাপ করুন)</string>
   <string name="morphe_music_lyrics_custom_font_summary_active">সক্রিয় ফন্ট: %s</string>
@@ -825,9 +850,10 @@ Second \"item\" text"</string>
   <string name="morphe_music_lyrics_local_romanization_dict_unidict">চীনা এবং ক্যান্টোনিজ অক্ষর (UniDict, ~8 MB)</string>
   <string name="morphe_music_lyrics_local_romanization_dict_chinese">চীনা শব্দ (pinyin-pro, ~17 MB)</string>
   <string name="morphe_music_lyrics_local_romanization_dict_jieba">চীনা শব্দ বিভাজন (jieba, ~৫ MB)</string>
-  <string name="morphe_music_lyrics_local_romanization_dict_cldr">গ্রিক, স্লাভিক সাইরিলিক (রাশিয়ান, ইউক্রেনিয়ান, বলগেরিয়ান, সার্বিয়ান, বেলারুশিয়ান, ম্যাসেডোনিয়ান সহ), জর্জিয়ান, আর্মেনিয়ান, হিব্রু, আরবি, আমহারিক এবং সিরিয়াক ট্রান্সলিটারেশন (CLDR, ~0.5 MB)</string>
+  <string name="morphe_music_lyrics_local_romanization_dict_cldr">গ্রিক, স্লাভিক সিরিলিক (রুশ, ইউক্রেনীয়, বুলগেরীয়, সার্বীয়, বেলারুশীয়, মেসিডোনীয় সহ), জর্জীয়, আর্মেনীয়, হিব্রু, আরবি, আমহারিক, সিরিয়াক এবং নয়টিIndic স্ক্রিপ্ট (দেবনাগরী, বাংলা, গুজরাটি, গুরুমুখী, কন্নড়, মালয়ালম, ওড়িয়া, তামিল, তেলুগু) লিপ্যন্তর; BGN/PCGN রিডিং স্টাইল ঐচ্ছিক (CLDR, ~০.৫ MB)</string>
   <string name="morphe_music_lyrics_local_romanization_dict_stopwords_iso">Stopwords ISO: ৫৮টি ভাষার জন্য ফাংশন শব্দ, যা ওয়ার্ড ক্লাউডে ব্যবহৃত হয় (~০.২ এমবি)</string>
   <string name="morphe_music_lyrics_local_romanization_dict_proper_nouns">Proper nouns: ৪০০+ ভাষার ব্যক্তি, স্থান এবং সংস্থার নাম, যা ওয়ার্ড ক্লাউডে ব্যবহৃত হয় (~৬৮ এমবি)</string>
+  <string name="morphe_music_lyrics_local_romanization_dict_thai">লোকাল সেগমেন্টেশনের জন্য থাই শব্দ + RTGS (PyThaiNLP words_th, ~১ MB)</string>
   <string name="morphe_music_lyrics_local_romanization_dict_building">পাঠ করা হচ্ছে %1$s: %2$s%%</string>
   <string name="morphe_music_lyrics_show_refresh_button_title">রিফ্রেশ বোতাম দেখান</string>
   <string name="morphe_music_lyrics_show_refresh_button_summary">পরবর্তী লিরিক্স প্রার্থীতে পরিবর্তন করতে ট্যাপ করুন; গানের নাম এবং শিল্পী দিয়ে লিরিক্স খুঁজতে দীর্ঘক্ষণ চাপুন</string>
@@ -917,8 +943,8 @@ Second \"item\" text"</string>
   <string name="morphe_music_lyrics_text_filter_summary">শুধুমাত্র মূল লিরিক্স টেক্সটে প্রযোজ্য রেগুলার এক্সপ্রেশন (অনুবাদ বা রোমানাইজেশনে নয়)। খালি রাখলে এটি নিষ্ক্রিয় থাকবে।</string>
   <string name="morphe_music_lyrics_credit_line_regex_title">তথ্য লাইনের মার্কার</string>
   <string name="morphe_music_lyrics_credit_line_regex_summary">যদি লিরিক্স ভুলভাবে নিচে ফিল্টার করা হয়, তবে এটি সামঞ্জস্য করুন বা মুছে ফেলুন। কমা-বিভাজিত মার্কার: একটি মার্কারের পরে কোলন থাকে এমন লাইনগুলো নিচে ক্রেডিট তথ্য হিসেবে দেখানো হয়। খালি রাখলে এটি নিষ্ক্রিয় থাকবে।</string>
-  <string name="morphe_music_lyrics_force_capitalize_title">প্রথম অক্ষরটি বড় হাতের করুন</string>
-  <string name="morphe_music_lyrics_force_capitalize_summary">লিরিক্সের প্রতিটি লাইনের প্রথম অক্ষরটি বড় হাতের করে</string>
+  <string name="morphe_music_lyrics_force_capitalize_title">টেক্সট নরমালাইজেশন</string>
+  <string name="morphe_music_lyrics_force_capitalize_summary">লিরিক্সের ক্যাপিটালাইজেশন নরমালাইজ করে: প্রতিটি লাইনের প্রথম অক্ষর, সর্বনাম \"I\" এবং সাধারণ ল্যাটিন, সিরিলিক এবং গ্রিক সংক্ষিপ্ত রূপসমূহ, যেখানে i.e./e.g./т.д./π.χ. ছোট হাতের রাখা হয় এবং ইচ্ছাকৃতভাবে মিশ্র-কেস শব্দগুলোকে অপরিবর্তিত রাখা হয়</string>
   <string name="morphe_music_lyrics_strip_trailing_punctuation_title">শেষের বিরামচিহ্ন সরিয়ে ফেলুন</string>
   <string name="morphe_music_lyrics_strip_trailing_punctuation_summary">লিরিক্স লাইনের শেষে থাকা ফুল স্টপ, কমা, কোলন এবং সেমিকোলন সরিয়ে ফেলে। প্রশ্নচিহ্ন, বিস্ময়চিহ্ন, ইলিপসিস, উদ্ধৃতি চিহ্ন এবং ব্র্যাকেট রাখা হয়</string>
   <string name="morphe_music_lyrics_han_form_title">চীনা ফর্ম রূপান্তর</string>
@@ -948,6 +974,7 @@ SponsorBlock সেগমেন্ট রেকর্ড করতে নিচ�
   <string name="morphe_music_lyrics_romanization_target_language">"রোমানাইজেশন বা ট্রান্সলিটারেশন লক্ষ্য ভাষা:
 %s"</string>
   <string name="morphe_music_lyrics_translate_failed">লিরিক্স অনুবাদ করা যায়নি</string>
+  <string name="morphe_music_lyrics_translate_failed_reason">লিরিক্স অনুবাদ করা যায়নি: %s</string>
   <string name="morphe_music_lyrics_romanize_hide">রোমানাইজ করা হয়েছে</string>
   <string name="morphe_romanize_language_DEFAULT">স্বয়ংক্রিয়</string>
   <string name="morphe_music_lyrics_romanizing">রোমানাইজ করা হচ্ছে…</string>
@@ -984,6 +1011,7 @@ SponsorBlock সেগমেন্ট রেকর্ড করতে নিচ�
   <string name="morphe_music_lyrics_source_advice_summary">শুধুমাত্র যেসব প্রোভাইডার আপনি ব্যবহার করেন সেগুলিকে চালু করুন, অথবা ডিফল্ট সেট রাখুন। ধারাবাহিক অনুরোধ ছোট কমিউনিটি লিরিক্স সাইটগুলিকে ভারাক্রান্ত করতে পারে</string>
   <string name="morphe_music_lyrics_hide_info_title">ক্রেডিট লাইন লুকান</string>
   <string name="morphe_music_lyrics_hide_info_summary">লিরিক্সের নিচে দেখানো ক্রেডিট লাইন লুকান</string>
+  <string name="morphe_music_lyrics_save_not_allowed">Spicy Lyrics লিরিক্স ফাইল হিসেবে এক্সপোর্ট করার অনুমতি দেয় না</string>
   <string name="morphe_music_lyrics_swap_trans_roma_title">অনুবাদ এবং রোমানাইজেশন অদলবদল করুন</string>
   <string name="morphe_music_lyrics_swap_trans_roma_summary">অনুবাদটি লিরিক্সের উপরে স্থানান্তরিত করে; পাঠ এবং রোমানাইজেশন নিচে থাকে</string>
   <string name="morphe_music_lyrics_alignment_mode_title">লিরিকস অ্যালাইনমেন্ট</string>
@@ -1006,6 +1034,7 @@ SponsorBlock সেগমেন্ট রেকর্ড করতে নিচ�
   <string name="morphe_music_lyrics_ai_prompt_dialog_hint">প্লেসহোল্ডারগুলি: {task}, {language}, {title}, {artist}, {count}, {lines}। অজানাগুলি টাইপ করা অনুযায়ী রাখা হয়েছে</string>
   <string name="morphe_music_lyrics_ai_prompt_toast_endpoint_invalid">সেটিংস সংরক্ষিত হয়েছে, তবে AI এন্ডপয়েন্টটি এখনও ব্যবহারযোগ্য নয়</string>
   <string name="morphe_music_lyrics_ai_config_toast_saved">সেটিংস সংরক্ষিত হয়েছে</string>
+  <string name="morphe_music_lyrics_ai_config_toast_slot_saved">%1$s স্লটে সংরক্ষণ করা হয়েছে</string>
   <string name="morphe_music_lyrics_ai_config_toast_reset">সেটিংস ডিফল্টে রিসেট করা হয়েছে</string>
   <string name="morphe_music_lyrics_ai_config_status_invalid_url">বেস URL http:// বা https:// দিয়ে শুরু হতে হবে</string>
   <string name="morphe_music_lyrics_ai_config_status_invalid">সেটিংস অসম্পূর্ণ বা প্রদানকারীর দ্বারা প্রত্যাখ্যাত</string>
@@ -1028,8 +1057,11 @@ SponsorBlock সেগমেন্ট রেকর্ড করতে নিচ�
   <string name="morphe_music_lyrics_ai_config_extra_headers_label">অতিরিক্ত অনুরোধ হেডার (ঐচ্ছিক JSON)</string>
   <string name="morphe_music_lyrics_ai_config_extra_headers_hint">নাম এবং মান উদ্ধৃতি চিহ্নের মধ্যে লিখুন, যেমন {\"api-key\": \"abc\"}। / : বা সংখ্যা সম্বলিত উদ্ধৃতি চিহ্নহীন মান প্রত্যাখ্যাত হয়। একটি খালি মান হেডারটি সরিয়ে দেয়।</string>
   <string name="morphe_music_lyrics_ai_config_extra_body_hint">নাম এবং মান উদ্ধৃতি চিহ্নের মধ্যে লিখুন, যেমন {\"temperature\": 0.3}। / বা : সম্বলিত উদ্ধৃতি চিহ্নহীন মান প্রত্যাখ্যাত হয়। মডেল এবং বার্তা এখানে সেট করা যায় না।</string>
+  <string name="morphe_music_lyrics_ai_config_protocol_label">প্রোটোকল</string>
+  <string name="morphe_music_lyrics_ai_config_protocol_title">প্রোটোকল বেছে নিন</string>
   <string name="morphe_music_lyrics_ai_config_reasoning_effort">তর্কের প্রচেষ্টা</string>
   <string name="morphe_music_lyrics_ai_config_reasoning_effort_default">ডিফল্ট</string>
+  <string name="morphe_music_lyrics_ai_config_reasoning_effort_xhigh">অতিরিক্ত উচ্চ</string>
   <string name="morphe_music_lyrics_ai_config_deepl_key_label">অথেন্টিকেশন কী (ফ্রি বা প্রো)</string>
   <string name="morphe_music_lyrics_ai_section_failed">AI এই ট্র্যাকটির জন্য কোনো সেকশন সনাক্ত করতে পারেনি</string>
   <string name="morphe_music_lyrics_ai_section_detecting">সনাক্ত করা হচ্ছে</string>
@@ -1134,9 +1166,8 @@ SponsorBlock সেগমেন্ট রেকর্ড করতে নিচ�
   <string name="morphe_music_smart_loudness_auto_limit_summary">বুস্টকে +২ dB-তে সীমাবদ্ধ করে। এটি ছাড়া উচ্চতর বুস্টের জন্য নিশ্চিতকরণের প্রয়োজন হয়</string>
   <string name="morphe_music_smart_loudness_confirm_gain">শান্ত ট্র্যাকগুলিকে +%s dB পর্যন্ত বুস্ট করবেন? উচ্চ শব্দযুক্ত অংশগুলো সংকুচিত করা হয় এবং ক্রসফেড ওভারল্যাপিং ট্র্যাকগুলিকে সীমিত করে, তবে অডিওতে এখনও ক্লিপিং এবং বিকৃতি হতে পারে।</string>
   <string name="morphe_music_smart_loudness_song_boost">গানের ভলিউম বুস্ট</string>
-  <string name="morphe_music_smart_loudness_song_boost_summary">সমস্ত গানের ভলিউম বৃদ্ধি করে, যা সর্বোচ্চ অ্যাম্প্লিটিউডের দ্বিগুণ (+6 dB) পর্যন্ত হতে পারে। উচ্চ শব্দযুক্ত অংশগুলো সংকুচিত করা হয়</string>
-  <string name="morphe_music_smart_loudness_song_boost_confirm">সমস্ত গান %s%% বুস্ট করবেন? উচ্চ শব্দযুক্ত অংশগুলো সংকুচিত করা হয়, তবে অডিওতে এখনও বিকৃতি হতে পারে। উচ্চ ভলিউম আপনার শ্রবণশক্তি, স্পিকার এবং হেডফোনের ক্ষতি করতে পারে।</string>
-  <string name="morphe_music_smart_loudness_confirm_gain">শান্ত ট্র্যাকগুলোকে +%1$s dB পর্যন্ত বুস্ট করবেন? উচ্চ শব্দযুক্ত অংশগুলো কমপ্রেস করা হয় এবং ক্রসফেড ওভারল্যাপিং ট্র্যাকগুলোকে সীমিত করে, তবে অডিওতে ক্লিপিং এবং ডিস্টরশন হতে পারে।</string>
+  <string name="morphe_music_smart_loudness_song_boost_summary">সিগন্যাল অ্যাম্প্লিটিউড দ্বিগুণ পর্যন্ত অনুরোধ করে (+6 dB)। উচ্চ গেইন ক্লিপিং ঘটাতে পারে, বিশেষ করে উচ্চ শব্দযুক্ত ট্র্যাকগুলিতে।</string>
+  <string name="morphe_music_smart_loudness_song_boost_confirm">সব গান %s%% বুস্ট করবেন? উচ্চ গেইন ক্লিপিং এবং ডিস্টোরশন ঘটাতে পারে। উচ্চ ভলিউম আপনার শ্রবণশক্তি, স্পিকার এবং হেডফোনের ক্ষতি করতে পারে।</string>
   <!-- interaction.downloads.smartDownloadsPatch -->
   <string name="morphe_music_smart_downloads_screen_title">স্মার্ট ডাউনলোডস</string>
   <string name="morphe_music_smart_downloads_screen_summary">আপনি ঘন ঘন যেসব গান শোনেন সেগুলো স্বয়ংক্রিয়ভাবে ডাউনলোড করুন</string>

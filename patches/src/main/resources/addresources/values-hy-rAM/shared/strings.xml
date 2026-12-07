@@ -39,6 +39,7 @@ Second \"item\" text"</string>
   <string name="morphe_settings_import_failure_parse">Ներմուծումը ձախողվեց՝ %s</string>
   <string name="morphe_settings_navigate_up">Նավարկել վերև</string>
   <string name="morphe_settings_search_hint">Որոնել կարգավորումները</string>
+  <string name="morphe_settings_search_idle_description">Փնտրել Morphe-ի կարգավորումներում</string>
   <string name="morphe_settings_screen_info_title">Մասին</string>
   <string name="morphe_settings_search_no_results_title">«%s»-ի համար արդյունքներ չեն գտնվել</string>
   <string name="morphe_settings_search_no_results_summary">Փորձեք մեկ այլ բանալի բառ</string>
@@ -308,7 +309,8 @@ MicroG-ի համար մարտկոցի օպտիմիզացիայի անջատու�
   <string name="morphe_settings_assistant_suggestions">AI առաջարկներ</string>
   <string name="morphe_settings_assistant_best_matches">Լավագույն համընկնումները</string>
   <string name="morphe_settings_ai_search_title">AI որոնում</string>
-  <string name="morphe_settings_ai_search_summary">Գտեք կարգավորումները՝ նկարագրելով այն, ինչ ցանկանում եք</string>
+  <string name="morphe_settings_ai_search_summary_gemini_nano">Գտեք կարգավորումները՝ նկարագրելով այն, ինչ ցանկանում եք: Օգտագործում է սարքի վրա տեղադրված Gemini Nano-ն</string>
+  <string name="morphe_settings_ai_search_summary_embedding_gemma">Գտեք կարգավորումները՝ նկարագրելով այն, ինչ ցանկանում եք: Օգտագործում է սարքի վրա տեղադրված Gemma AI-ն</string>
   <string name="morphe_settings_ai_search_summary_unavailable">ԱԻ որոնումը հասանելի է ավելի նոր հեռախոսների վրա</string>
   <string name="morphe_settings_ai_search_delete_title">Ջնջե՞լ ԱԻ որոնման ներբեռնումը:</string>
   <string name="morphe_settings_ai_search_delete_message">Ազատում է %s: Եթե նորից միացնեք ԱԻ որոնումը, այն կկրկնակի ներբեռնվի Wi-Fi-ով:</string>

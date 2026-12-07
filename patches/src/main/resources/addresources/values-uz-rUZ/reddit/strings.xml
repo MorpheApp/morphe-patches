@@ -139,6 +139,7 @@ Second \"item\" text"</string>
   <string name="morphe_keep_feed_position_summary">Post, rasm yoki videoni yopgandan so\'ng, ochilgan postni yuqoriga ko\'tarmasdan, lentani avvalgi holatida saqlaydi</string>
   <!-- layout.flair.flairFiltersPatch -->
   <string name="morphe_flair_filters_title">Flair filtrlari</string>
+  <string name="morphe_flair_filters_ai_hint">Subredditdagi maxsus mavzu teglari bo\"lgan postlarni bloklash yoki ovozsiz qilish</string>
   <string name="morphe_flair_filters_summary">Hamjamiyatning flairiga ega bo\'lgan lenta postlarini yashirish. Moslikda registrlarga e\'tibor berilmaydi</string>
   <string name="morphe_flair_filters_hint">hamjamiyat::belgi</string>
   <string name="morphe_flair_filters_empty">Flair filtrlari yo\'q</string>
@@ -267,6 +268,7 @@ Second \"item\" text"</string>
   <string name="morphe_swipe_up_for_comments_summary">Media ko\'rish oynasida yuqoriga surish keyingi post o\'rniga izohlarni ochadi. Keyingi post uchun yon tomonga suring</string>
   <!-- layout.modern.disableModernHomePatch -->
   <string name="morphe_disable_modern_home_title">Zamonaviy bosh menyuni o\'chirish</string>
+  <string name="morphe_disable_modern_home_ai_hint">\"Siz uchun\" va \"Kuzatilayotganlar\" bo\"limlarisiz klassik Bosh sahifa feed taklifini tiklash</string>
   <!-- layout.modern.hideHomeTabsPatch -->
   <string name="morphe_hide_following_tab_title">\"Kuzatilayotganlar\" vkladkasini yashirish</string>
   <string name="morphe_hide_following_tab_summary">Asosiy lentaning \"Kuzatilayotganlar\" vkladkasini yashiradi</string>
@@ -495,6 +497,7 @@ Buni ilova ichida qayta yoqib bo\"lmaydi. Faqat ilova ma\"lumotlarini tozalash o
   <string name="morphe_theme_accent_color_title">Maxsus urg\'u rangi</string>
   <string name="morphe_theme_accent_color_summary">Havolalar, ajratilgan qismlar, upvote to\'q sariq rangi va to\'ldirilgan tugmalarning rangi</string>
   <string name="morphe_theme_dark_title">Tungi mavzu: asosiy fon</string>
+  <string name="morphe_theme_dark_ai_hint">Tungi rejim sahifa rangini o\'zgartirish, jumladan, toza qora AMOLED yoki Catppuccin</string>
   <string name="morphe_theme_dark_summary">Lentalar, postlar va izohlar orqasida</string>
   <string name="morphe_theme_dark_color_title">Maxsus to\'q rangli fon</string>
   <string name="morphe_theme_dark_color_summary">To\'q mavzu fon rangi</string>
@@ -520,6 +523,7 @@ Buni ilova ichida qayta yoqib bo\"lmaydi. Faqat ilova ma\"lumotlarini tozalash o
   <string name="morphe_video_pip_summary_on">To\'liq ekranli video ijro etilayotganda ilovadan chiqish uni kichik oynada ochadi</string>
   <string name="morphe_video_pip_summary_off">Ilovadan chiqqanda to\'liq ekranli videolar to\'xtatiladi</string>
   <string name="morphe_video_background_playback_title">Fon rejimidagi ijro</string>
+  <string name="morphe_video_background_playback_ai_hint">Ekran o\'chiq holda yoki ilovalar almashirilganda video ovozini ijro etishda saqlash</string>
   <string name="morphe_video_background_playback_summary_on">Kichik oyna ochilmaganda, to\'liq ekranli video ijro etilayotgan bo\'lsa, ilovadan chiqqaningizdan keyin ham uning ovozi saqlanib qoladi. Uni bildirishnoma orqali to\'xtating</string>
   <string name="morphe_video_background_playback_summary_off">Ilovadan chiqqanda to\'liq ekranli videolar to\'xtaydi</string>
   <string name="morphe_video_pip_skip_nsfw_title">NSFW videolarni tashlab o\'tish</string>
@@ -662,4 +666,77 @@ Eski versiyadan foydalanish uchun, Reddit ilovasini &lt;b&gt;o'chirishingiz&lt;/
   <!-- Shared Reddit strings -->
   <string name="morphe_filters_saved">Oïzgarishlarni qo´llash uchun lentani yangilang</string>
   <!-- misc.assistant.settingsAssistantPatch -->
+  <string name="morphe_settings_assistant_hint">masalan, pastki panelni shaffof qilish, videolarning avtomatik ijrosini to\'xtatish</string>
+  <string name="morphe_settings_assistant_offtopic_note">Men faqat %1$s ilovasini sozlash va modifikatsiya qilish sozlamalarini topaman. Masalan, \"reklama postlarini yashirish\" yoki \"panelni shaffof qilish\" kabi narsalarni sinab ko\'ring.</string>
+  <string name="morphe_navigation_bar_tabs_ai_hint">Tahrirlovchini ochadi: tugmalarni tartibini o\'zgartirish uchun suring, yashirish uchun \"O\'chirish\" tugmasini bosing, Qidiruv, Chat, Yaratish yoki Inbox\'ni qaytarish uchun \"Qo\'shish\"dan foydalaning yoki hamjamiyat qisqa yo\'llarini qo\'shing. Saqlagandan so\'ng Redditni qayta ishga tushiring.</string>
+  <string name="morphe_finer_text_size_ai_hint">Reddit\'ning matn hajmi slayderini 85% dan 200% gacha bo\'lgan aniqroq qadamlar bilan ochadi.</string>
+  <string name="morphe_reddit_builtin_dark_mode_title">Tungi rejim</string>
+  <string name="morphe_reddit_builtin_dark_mode_path">Sozlamalar &gt; Tungi rejim &gt; Tungi rejim</string>
+  <string name="morphe_reddit_builtin_dark_mode_does">Reddit\'ni yorug\' va tungi rejimlar orasida almashiradi.</string>
+  <string name="morphe_reddit_builtin_auto_dark_mode_title">Avtomatik tungi rejim</string>
+  <string name="morphe_reddit_builtin_auto_dark_mode_path">Sozlamalar &gt; Tungi rejim &gt; Avtomatik tungi rejim</string>
+  <string name="morphe_reddit_builtin_auto_dark_mode_does">Telefoningizning tungi rejimiga moslashadi yoki quyosh chiqishi va botishi vaqtida almashadi.</string>
+  <string name="morphe_reddit_builtin_themes_title">Yorug\' mavzu va Tungi mavzu</string>
+  <string name="morphe_reddit_builtin_themes_path">Sozlamalar &gt; Tungi rejim &gt; Yorugư mavzu / Tungi mavzu</string>
+  <string name="morphe_reddit_builtin_themes_does">Redditning ranglar mavzusini, masalan, Night yoki Midnight (AMOLED) tanlaydi.</string>
+  <string name="morphe_reddit_builtin_default_view_title">Standart koưrinish</string>
+  <string name="morphe_reddit_builtin_default_view_path">Sozlamalar &gt; Koưrinish variantlari &gt; Standart koưrinish</string>
+  <string name="morphe_reddit_builtin_default_view_does">Lentalarni katta kartochkalar yoki ixcham qatorlar koưrinishida koưrsatadi.</string>
+  <string name="morphe_reddit_builtin_thumbnails_title">Miniyometrlar</string>
+  <string name="morphe_reddit_builtin_thumbnails_path">Sozlamalar &gt; Koưrinish variantlari &gt; Miniyometrlar</string>
+  <string name="morphe_reddit_builtin_thumbnails_does">Post miniyometrlarini doim koưrsatadi, hech qachon koưrsatmaydi yoki hamjamiyat sozlamalariga amal qiladi.</string>
+  <string name="morphe_reddit_builtin_show_mature_title">Kattalar uchun kontentni ko\'rsatish</string>
+  <string name="morphe_reddit_builtin_show_mature_path">Sozlamalar &gt; Ko\'rish variantlari &gt; Kattalar uchun kontentni ko\'rsatish</string>
+  <string name="morphe_reddit_builtin_show_mature_does">Kattalar uchun (NSFW) postlarni ko\'rsatadi yoki yashiradi. Siz 18 yoshdan oshganingizni tasdiqlashingiz kerak.</string>
+  <string name="morphe_reddit_builtin_blur_mature_title">Kattalar uchun media kontentni xiralashtirish</string>
+  <string name="morphe_reddit_builtin_blur_mature_path">Sozlamalar &gt; Ko\'rinish variantlari &gt; Ko\'rish uchun bosguningizga qadar kattalar uchun media kontentni xiralashtirish</string>
+  <string name="morphe_reddit_builtin_blur_mature_does">Kattalar uchun mo\'ljallangan tasvirlar va videolarni bosguningizga qadar xiralashtiradi.</string>
+  <string name="morphe_reddit_builtin_low_data_title">Kam ma\'lumot rejimi</string>
+  <string name="morphe_reddit_builtin_low_data_path">Sozlamalar &gt; Ma\'lumotlardan foydalanish &gt; Kam ma\'lumot rejimi</string>
+  <string name="morphe_reddit_builtin_low_data_does">Videolar, tasvirlar va animatsiyalar uchun kamroq ma\'lumot ishlatadi.</string>
+  <string name="morphe_reddit_builtin_text_size_title">Matn hajmini oshirish</string>
+  <string name="morphe_reddit_builtin_text_size_path">Sozlamalar &gt; Maxsus imkoniyatlar &gt; Matn hajmini oshirish</string>
+  <string name="morphe_reddit_builtin_text_size_does">Reddit matnini kattalashtiradi yoki kichiklashtiradi.</string>
+  <string name="morphe_reddit_builtin_autoplay_videos_title">Videolarning avtomatik oldindan ko\'rishlari</string>
+  <string name="morphe_reddit_builtin_autoplay_videos_path">Sozlamalar &gt; Maxsus imkoniyatlar &gt; Media va animatsiyalar &gt; Videolarning avtomatik oldindan ko\'rishlari</string>
+  <string name="morphe_reddit_builtin_autoplay_videos_does">Videolarni har doim, faqat Wi-Fi orqali yoki hech qachon avtomatik ravishda ijro etadi.</string>
+  <string name="morphe_reddit_builtin_autoplay_gifs_title">Animatsiyali tasvirlarning avtomatik ijrosi</string>
+  <string name="morphe_reddit_builtin_autoplay_gifs_path">Sozlamalar &gt; Maxsus imkoniyatlar &gt; Media va animatsiyalar &gt; Animatsiyali tasvirlarning avtomatik ijrosi</string>
+  <string name="morphe_reddit_builtin_autoplay_gifs_does">GIF-larni avtomatik ravishda ijro etadi.</string>
+  <string name="morphe_reddit_builtin_reduce_motion_title">Harakatni kamaytirish</string>
+  <string name="morphe_reddit_builtin_reduce_motion_path">Sozlamalar &gt; Maxsus imkoniyatlar &gt; Media va animatsiyalar &gt; Harakatni kamaytirish</string>
+  <string name="morphe_reddit_builtin_reduce_motion_does">Muhim bo\'lmagan animatsiyalar va ekran o\'tishlarini olib tashlaydi.</string>
+  <string name="morphe_reddit_builtin_language_title">Til va tarjimalar</string>
+  <string name="morphe_reddit_builtin_language_path">Sozlamalar &gt; Til sozlamalari &gt; Til va tarjimalar</string>
+  <string name="morphe_reddit_builtin_language_does">Ilova tilini, siz o\'qiydigan tillarni va tarjimalarni belgilaydi.</string>
+  <string name="morphe_reddit_builtin_open_links_title">Havolalarni ochish</string>
+  <string name="morphe_reddit_builtin_open_links_path">Sozlamalar &gt; Kengaytirilgan &gt; Havolalarni ochish</string>
+  <string name="morphe_reddit_builtin_open_links_does">Veb-havolalarni Reddit ichida yoki standart brauzeringizda ochadi.</string>
+  <string name="morphe_reddit_builtin_comment_sort_title">Izohlarni saralashning standart varianti</string>
+  <string name="morphe_reddit_builtin_comment_sort_path">Sozlamalar &gt; Kengaytirilgan &gt; Izohlarni saralashning standart varianti</string>
+  <string name="morphe_reddit_builtin_comment_sort_does">Izohlarni standart holatda Eng yaxshilar, Top, Yangilar, Eskilar va boshqalar bo\'yicha saralaydi.</string>
+  <string name="morphe_reddit_builtin_comment_jump_title">Izohga o´tish tugmasi</string>
+  <string name="morphe_reddit_builtin_comment_jump_path">Sozlamalar &gt; Kengaytirilgan &gt; Izohga o´tish tugmasi</string>
+  <string name="morphe_reddit_builtin_comment_jump_does">Keyingi yuqori darajali izohga o´tuvchi tugmani ko´rsatadi.</string>
+  <string name="morphe_reddit_builtin_keyword_highlights_title">Izohlardagi kalit so´zlarni ajratib ko´rsatish</string>
+  <string name="morphe_reddit_builtin_keyword_highlights_path">Sozlamalar &gt; Kengaytirilgan &gt; Izohlardagi kalit so´zlarni ajratib ko´rsatish</string>
+  <string name="morphe_reddit_builtin_keyword_highlights_does">Izohlarda qidiruv uchun bosish mumkin bo´lgan kalit so´zlarni ajratib ko´rsatadi.</string>
+  <string name="morphe_reddit_builtin_image_attribution_title">Saqlangan tasvir muallifligi</string>
+  <string name="morphe_reddit_builtin_image_attribution_path">Sozlamalar &gt; Kengaytirilgan &gt; Saqlangan tasvir muallifligi</string>
+  <string name="morphe_reddit_builtin_image_attribution_does">Siz saqlagan yoki ulashgan tasvirlarga Reddit muallifligini qo´shadi.</string>
+  <string name="morphe_reddit_builtin_notifications_title">Bildirishnomalar</string>
+  <string name="morphe_reddit_builtin_notifications_path">Sozlamalar &gt; Hisob sozlamalari &gt; Bildirishnomalarni boshqarish</string>
+  <string name="morphe_reddit_builtin_notifications_does">Qaysi xabarlar va faoliyatlar sizga push yoki kirish xabarlari bildirishnomalarini yuborishini belgilaydi.</string>
+  <string name="morphe_reddit_builtin_chat_permissions_title">Chat ruxsatnomalari</string>
+  <string name="morphe_reddit_builtin_chat_permissions_path">Sozlamalar &gt; Hisob sozlamalari &gt; Chat ruxsatnomalari</string>
+  <string name="morphe_reddit_builtin_chat_permissions_does">Sizga kimlar chatlar va chat so\'rovlarini yuborishini boshqaradi.</string>
+  <string name="morphe_reddit_builtin_muted_communities_title">O‘chirilgan hamjamiyatlar</string>
+  <string name="morphe_reddit_builtin_muted_communities_path">Sozlamalar &gt; Hisob sozlamalari &gt; O‘chirilgan hamjamiyatlarni boshqarish</string>
+  <string name="morphe_reddit_builtin_muted_communities_does">Sizni feedlaringizda ko\'rinmasligi uchun o\'chirib qo\'ygan jamoalaringiz ro\'yxatini ko\'rsatadi.</string>
+  <string name="morphe_reddit_builtin_blocked_accounts_title">Bloklangan akkauntlar</string>
+  <string name="morphe_reddit_builtin_blocked_accounts_path">Sozlamalar &gt; Akkaunt sozlamalari &gt; Bloklangan akkauntlarni boshqarish</string>
+  <string name="morphe_reddit_builtin_blocked_accounts_does">Siz bloklagan akkauntlar ro\'yxatini ko\'rsatadi va ularni blokdan chiqaradi.</string>
+  <string name="morphe_reddit_builtin_account_title">Akkaunt sozlamalari</string>
+  <string name="morphe_reddit_builtin_account_path">Sozlamalar &gt; Akkaunt sozlamalari</string>
+  <string name="morphe_reddit_builtin_account_does">Elektron pochta, parol, ulangan akkauntlar va joylashuv.</string>
 </resources>

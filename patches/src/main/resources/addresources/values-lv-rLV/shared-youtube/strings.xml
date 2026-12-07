@@ -25,6 +25,7 @@ Second \"item\" text"</string>
 <resources>
   <!-- layout.theme.splashAnimationPatch -->
   <string name="morphe_splash_screen_style_title">Palaišanas animācija</string>
+  <string name="morphe_splash_screen_style_ai_hint">Animētais logotips, kas tiek rādīts lietotnes atvēršanas laikā</string>
   <string name="morphe_splash_screen_style_entry_1">Atspējots</string>
   <string name="morphe_splash_screen_style_entry_2">Krāsa</string>
   <string name="morphe_splash_screen_style_entry_3">Morphe krāsains</string>
@@ -34,6 +35,7 @@ Second \"item\" text"</string>
   <string name="morphe_restart_first_run">Restartējiet, lai pabeigtu konfigurēšanu</string>
   <!-- layout.branding.baseCustomBrandingPatch -->
   <string name="morphe_custom_branding_name_title">Lietotnes nosaukums</string>
+  <string name="morphe_custom_branding_name_ai_hint">Nosaukums, kas tiek rādīts zem lietotnes ikonas palaiidējam</string>
   <!-- layout.theme.baseThemePatch -->
   <string name="morphe_theme_color_dark_title">Tumšās tēmas fons</string>
   <string name="morphe_theme_color_dark_entry_2">Tīrs melns</string>
@@ -99,6 +101,7 @@ Pārbaudiet, vai paketes nosaukums ir pareizs un vai lietotne ir instalēta"</st
 
 Lai mainītu ikonu visur, veiciet lāpīšanu vēlreiz un mainiet 'Lietotnes ikona' lāpīšanas opciju"</string>
   <string name="morphe_custom_branding_notification_icon_title">Paziņojumu ikona</string>
+  <string name="morphe_custom_branding_notification_icon_ai_hint">Mazā ikona statusa joslā un paziņojumos</string>
   <string name="morphe_custom_branding_notification_icon_entry_1">Saskaņot ar lietotnes ikonu</string>
   <string name="morphe_custom_branding_notification_icon_entry_3">Morphe atskaņošana</string>
   <!-- misc.dns.checkWatchHistoryDomainNameResolutionPatch -->
@@ -110,6 +113,7 @@ Lai mainītu ikonu visur, veiciet lāpīšanu vēlreiz un mainiet 'Lietotnes iko
   <string name="morphe_spoof_video_streams_summary">"Novērš atskaņošanas problēmas lielākajai lietotāju daļai, pieprasot saderīgu video straumi
 
 Ja esat YouTube Premium lietotājs, šis iestatījums var nebūt nepieciešams"</string>
+  <string name="morphe_spoof_video_streams_ai_hint">Labo video, kas neatšķiras, nepārtraukti ielādējas vai buferē, vai rāda atskaītes kļūdu vai ziņojumu \"saturs nav pieejams\"</string>
   <string name="morphe_spoof_video_streams_no_clients_toast">Neizdevās iegūt nevienas klienta straumes</string>
   <!-- 'Default client' must use the same translation as morphe_spoof_video_streams_client_type_title -->
   <string name="morphe_spoof_video_streams_client_failing_dialog_title">Noklusējumalients nedarbojas</string>
@@ -237,6 +241,7 @@ Lai pierakstītos, nospiediet turpmākālīgo pogu \"Turpināt\""</string>
   <string name="morphe_disable_notification_media_seekbar_title">Atslēgt meklēšanas joslu</string>
   <string name="morphe_disable_notification_media_seekbar_summary">Novērš iespēju velkt meklēšanas joslu uz slēgtā ekrāna un paziņojumu panelī</string>
   <string name="morphe_seek_notification_media_prev_next_title">Meklēt ar pogām \"Iepriekšējais\" &amp; \"Nākamais\"</string>
+  <string name="morphe_seek_notification_media_prev_next_ai_hint">Iestatiet tā, lai paziņojumu un bloķēšanas ekrāna pogas pārlēktu uz priekšu un atpakaļ, nevis mainītu trekus</string>
   <string name="morphe_seek_notification_media_prev_next_summary">Maina mediju paziņojuma, bloķēšanas ekrāna un austiņu vadības elementus, lai meklētu, nevis mainītu video</string>
   <string name="morphe_seek_notification_media_rewind_length_title">Attīšanas garums</string>
   <string name="morphe_seek_notification_media_rewind_length_summary">Sekundes, par cik attīt atpakaļ ar pogu \"Iepriekšējais\"</string>
@@ -259,6 +264,7 @@ Lai pierakstītos, nospiediet turpmākālīgo pogu \"Turpināt\""</string>
   <string name="morphe_force_original_audio_summary">Vienmēr atskaņo video oriģinālo audio celiņu, nevis dublētu versiju</string>
   <!-- misc.audio.silence.skipSilencePatch -->
   <string name="morphe_skip_silence_title">Izlaist klusumu</string>
+  <string name="morphe_skip_silence_ai_hint">Pārlēciet klusus fragmentus bez skaņas</string>
   <string name="morphe_skip_silence_summary">Automātiski izlaiž klusās pauzes video audio ierakstos</string>
   <string name="morphe_skip_silence_minimum_pause_title">Minimālais pauzes garums</string>
   <string name="morphe_skip_silence_minimum_pause_summary">Tiek saīsinātas tikai tās pauzes, kas ir vismaz šāda garuma. Stājas spēkā, kad sāks nākamais video</string>
@@ -316,6 +322,7 @@ Lūdziet AI īsāku kodu vai ielīmējiet kodu daļām."</string>
   <string name="morphe_replace_links_with_shortener_summary">Piespiež video izmantot saīsināto \'youtu.be\' URL formātu</string>
   <!-- video.quality.rememberVideoQualityPatch -->
   <string name="morphe_remember_video_quality_last_selected_title">Atcerēties video kvalitāti</string>
+  <string name="morphe_remember_video_quality_last_selected_ai_hint">Saglabājiet izvēlēto izšķirtspēju, lai lietotne to nemainītu</string>
   <string name="morphe_remember_video_quality_last_selected_summary">Pielieto jūsu manuālo kvalitātes izvēli visiem turpmākajiem video</string>
   <string name="morphe_remember_video_quality_last_selected_toast_title">Paziņojumi par kvalitātes maiņu</string>
   <string name="morphe_remember_video_quality_last_selected_toast_summary">Rāda paziņojumu, kad tiek saglabāta jaunā noklusējuma kvalitāte</string>
@@ -370,6 +377,7 @@ Ieslēdziet \"Viltot video straumes\", lai labotu atskaņošanu"</string>
   <string name="morphe_external_potoken_provider_expired_dialog_turn_on">Ieslēgt</string>
   <!-- misc.spoof.appversion.spoofAppVersionPatch -->
   <string name="morphe_spoof_app_version_title">Imitēt lietotnes versiju</string>
+  <string name="morphe_spoof_app_version_ai_hint">Atgriezieties pie vecāka lietotnes izskata un izkārtojuma</string>
   <string name="morphe_spoof_app_version_summary">Maldina serveri, liekot domāt, ka izmantojat vecāku lietotnes versiju, lai atjaunotu novecojušas UI funkcijas</string>
   <string name="morphe_spoof_app_version_user_dialog_message">"Lietotnes versija tiks imitēta kā vecāka versija.
 
@@ -480,6 +488,7 @@ Video ID, kuru jūs skatāties, tiek nosūtīts Return YouTube Dislike API, bet 
   <string name="morphe_change_start_page_entry_search">Meklēt</string>
   <string name="morphe_change_start_page_entry_subscriptions">Abonementi</string>
   <string name="morphe_change_start_page_title">Sākuma lapa</string>
+  <string name="morphe_change_start_page_ai_hint">Kurā cilnē vai lapā lietotne atvēras, piemēram, Abonementi, Izpētīt vai Bibliotēka</string>
   <string name="morphe_action_buttons_screen_title">Rīcības pogas</string>
   <string name="morphe_flyout_menu_screen_title">Uznirstošā izvēlne</string>
   <string name="morphe_miniplayer_screen_title">Miniatūrais atskaņotājs</string>
@@ -492,6 +501,7 @@ Video ID, kuru jūs skatāties, tiek nosūtīts Return YouTube Dislike API, bet 
   <string name="morphe_download_force_4k_title">Piespiedu 4K lejupielādēšanas pieejamība</string>
   <string name="morphe_glass_opacity_title">Stikla caurspīdums</string>
   <string name="morphe_header_logo_title">Galvenes logotips</string>
+  <string name="morphe_header_logo_ai_hint">Logotips sākuma ekrāna augšējā kreisajā stūrī</string>
   <string name="morphe_hide_action_bar_title">Slēpt rīcību joslu</string>
   <string name="morphe_hide_cast_button_title">Slēpt Cast pogu</string>
   <string name="morphe_hide_comments_button_title">Slēpt pogu Komentāri</string>

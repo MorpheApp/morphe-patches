@@ -258,6 +258,21 @@ Second \"item\" text"</string>
   <string name="morphe_mark_as_watched_flyout_action">Նշել որպես դիտված</string>
   <string name="morphe_mark_as_watched_done">Նշվեց որպես դիտված</string>
   <string name="morphe_mark_as_watched_failed">Չհաջողվեց նշել որպես դիտված</string>
+  <!-- interaction.videobookmarks.videoBookmarksPatch -->
+  <string name="morphe_video_bookmarks_button_title">Ցուցադրել նշումների կոճակը</string>
+  <string name="morphe_video_bookmarks_button_summary">Հպեք՝ տեսանյութի ընթացիկ ժամանակը նշելու համար, հպեք և պահեք՝ տեսանյութի նշումները ցուցադրելու համար</string>
+  <string name="morphe_video_bookmarks_library_button_title">Ցուցադրել բոլոր նշումների կոճակը</string>
+  <string name="morphe_video_bookmarks_library_button_summary">Հպեք՝ բոլոր տեսանյութերի նշումները ցուցադրելու համար</string>
+  <string name="morphe_video_bookmarks_library_title">Բոլոր նշումները</string>
+  <string name="morphe_video_bookmarks_library_summary">Ցուցադրել, վերանվանել և ջնջել բոլոր տեսանյութերի նշումները</string>
+  <string name="morphe_video_bookmarks_title">Նշումներ</string>
+  <string name="morphe_video_bookmarks_search_hint">Փնտրել տեսանյութեր և նշումներ</string>
+  <string name="morphe_video_bookmarks_empty">Դեռ չկան նշումներ: Պատկերակավորելու համար սեղմեք Նշում կոճակը տեսահոլովակի նվագարկիչում</string>
+  <string name="morphe_video_bookmarks_no_results">Նշումներ չեն գտնվել</string>
+  <string name="morphe_video_bookmarks_added">Նշված է %s</string>
+  <string name="morphe_video_bookmarks_already_added">Արդեն նշված է %s-ին</string>
+  <string name="morphe_video_bookmarks_label_hint">Նշման անվանումը</string>
+  <string name="morphe_video_bookmarks_delete">Ջնջել</string>
   <!-- interaction.nativeplaylistqueue.nativePlaylistQueuePatch -->
   <string name="morphe_native_playlist_queue_clear">Մաքրել հերթը</string>
   <string name="morphe_native_playlist_queue_cleared">Հերթը մաքրվեց</string>
@@ -852,6 +867,7 @@ Android-ի հասանելիության կարգավորումները և հրա
   <string name="morphe_copy_transcript_timestamps_summary">Պատճենված տրանսկրիբի յուրաքանչյուր տող սկսվում է իր ժամանակային նշումով</string>
   <string name="morphe_copy_transcript_chapters_title">Ներառել գլուխները</string>
   <string name="morphe_copy_transcript_chapters_summary">Պատճենված տառադարձման մեջ յուրաքանչյուր գլխի վերնագիրը նշված է տողերից առաջ</string>
+  <string name="morphe_copy_transcript_chapter_number">Գլուխ %1$d</string>
   <string name="morphe_copy_transcript_language_title">Լեզու</string>
   <string name="morphe_copy_transcript_auto_generated">%s (ավտոմատ գեներացված)</string>
   <!-- layout.captions.preferredCaptionLanguagePatch -->
@@ -1099,6 +1115,8 @@ Android-ի հասանելիության կարգավորումները և հրա
   <string name="morphe_enhanced_ambient_mode_smoothing_summary">Որքան ժամանակ է պահանջվում լույսին հետևել տեսանյութին: 0-ի դեպքում այն սերտորեն հետևում է տեսանյութին</string>
   <string name="morphe_enhanced_ambient_mode_strength_title">Լույսի ուժգնությունը</string>
   <string name="morphe_enhanced_ambient_mode_strength_summary">Որքան ուժեղ է լույսը ժամացույցի էջում և սև զուգագծերի վրա</string>
+  <string name="morphe_interface_ambient_colors_title">Ինտերֆեյսի շրջապատող գույներ</string>
+  <string name="morphe_interface_ambient_colors_summary">Գունավորում է գլխավոր էջի և ալիքների էջերի վերնամասը՝ օգտագործելով նրանց նկարների, բաների կամ ավատարների մեղմ փայլը</string>
   <string name="morphe_shorts_ambient_mode_title">Shorts-ի շրջապատող լույսի ռեժիմը</string>
   <string name="morphe_shorts_ambient_mode_summary">Shorts-ի շուրջը գտնվող մութ հատվածները լցնում է տեսանյութի գույների մեղմ փայլով</string>
   <!-- layout.hide.autoplaypreview.hideAutoplayPreviewPatch -->
@@ -1964,6 +1982,9 @@ Android-ի հասանելիության կարգավորումները և հրա
   <!-- misc.playercontrols.legacyPlayerControlsPatch -->
   <string name="morphe_restore_old_player_buttons_title">Վերականգնել նվագարկիչի կոճակների հին ոճը</string>
   <string name="morphe_restore_old_player_buttons_summary">Վերադարձնում է տեսանյութի նվագարկիչի հաստ կառավարման կոճակները հին, ավելի բարակ տեսողական ոճին</string>
+  <!-- misc.privacy.disablePostHistoryPatch -->
+  <string name="morphe_disable_post_history_title">Անջատել գրառումների պատմությունը</string>
+  <string name="morphe_disable_post_history_summary">Համայնքի այն գրառումները, որոնք բացում եք կամ թերթում, չեն ավելացվի ձեր YouTube պատմության մեջ</string>
   <!-- misc.privacy.ghostplay.ghostPlayPatch -->
   <string name="morphe_ghost_play_screen_title">👻 Ուղնկալի ռեժիմ</string>
   <string name="morphe_ghost_play_screen_ai_hint">Անանուն վերարտադրում, որը ձեր դիտումները հեռացնում է պատմությունից և ֆիդի առաջարկներից</string>

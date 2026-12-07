@@ -25,6 +25,7 @@ Second \"item\" text"</string>
 <resources>
   <!-- layout.theme.splashAnimationPatch -->
   <string name="morphe_splash_screen_style_title">啟動動畫</string>
+  <string name="morphe_splash_screen_style_ai_hint">應用程式啟動時顯示的動畫標誌</string>
   <string name="morphe_splash_screen_style_entry_1">已停用</string>
   <string name="morphe_splash_screen_style_entry_2">顏色</string>
   <string name="morphe_splash_screen_style_entry_3">Morphe 彩色</string>
@@ -34,6 +35,7 @@ Second \"item\" text"</string>
   <string name="morphe_restart_first_run">重新啟動以完成設定</string>
   <!-- layout.branding.baseCustomBrandingPatch -->
   <string name="morphe_custom_branding_name_title">應用程式名稱</string>
+  <string name="morphe_custom_branding_name_ai_hint">啟動器中應用程式圖標下方顯示的名稱</string>
   <!-- layout.theme.baseThemePatch -->
   <string name="morphe_theme_color_dark_title">深色主題背景</string>
   <string name="morphe_theme_color_dark_entry_2">純黑</string>
@@ -99,6 +101,7 @@ Second \"item\" text"</string>
 
 若要變更所有位置的圖示，請再次修補，並變更「App icon」修補選項。"</string>
   <string name="morphe_custom_branding_notification_icon_title">通知圖示</string>
+  <string name="morphe_custom_branding_notification_icon_ai_hint">狀態列和通知中的小圖標</string>
   <string name="morphe_custom_branding_notification_icon_entry_1">符合應用程式圖示</string>
   <string name="morphe_custom_branding_notification_icon_entry_3">Morphe 遊戲</string>
   <!-- misc.dns.checkWatchHistoryDomainNameResolutionPatch -->
@@ -110,6 +113,7 @@ Second \"item\" text"</string>
   <string name="morphe_spoof_video_streams_summary">"透過要求相容的影片串流，修正大多數使用者的播放問題
 
 如果您是 YouTube Premium 使用者，則可能不需要此設定"</string>
+  <string name="morphe_spoof_video_streams_ai_hint">修復無法播放、持續載入或緩衝，或顯示播放錯誤或「內容不可用」的影片</string>
   <string name="morphe_spoof_video_streams_no_clients_toast">未能擷取任何用戶端串流</string>
   <!-- 'Default client' must use the same translation as morphe_spoof_video_streams_client_type_title -->
   <string name="morphe_spoof_video_streams_client_failing_dialog_title">預設客戶端無法執行</string>
@@ -237,6 +241,7 @@ document.addEventListener('DOMContentLoaded', () =&gt; {
   <string name="morphe_disable_notification_media_seekbar_title">停用進度列</string>
   <string name="morphe_disable_notification_media_seekbar_summary">防止在鎖定畫面和通知面板上拖曳進度列</string>
   <string name="morphe_seek_notification_media_prev_next_title">使用上一首 &amp; 下一首按鈕搜尋</string>
+  <string name="morphe_seek_notification_media_prev_next_ai_hint">將通知和鎖定螢幕按鈕設置為快進和快退，而非切換曲目</string>
   <string name="morphe_seek_notification_media_prev_next_summary">變更媒體通知、鎖定畫面和耳機的控制項，改為搜尋而非切換影片</string>
   <string name="morphe_seek_notification_media_rewind_length_title">倒帶長度</string>
   <string name="morphe_seek_notification_media_rewind_length_summary">使用「上一首」按鈕倒帶的秒數</string>
@@ -259,6 +264,7 @@ document.addEventListener('DOMContentLoaded', () =&gt; {
   <string name="morphe_force_original_audio_summary">一律播放影片的原始音軌，而非配音版本</string>
   <!-- misc.audio.silence.skipSilencePatch -->
   <string name="morphe_skip_silence_title">跳過無聲停頓</string>
+  <string name="morphe_skip_silence_ai_hint">跳過沒有聲音的靜音部分</string>
   <string name="morphe_skip_silence_summary">自動跳過影片音訊中的無聲停頓</string>
   <string name="morphe_skip_silence_minimum_pause_title">最短無聲停頓長度</string>
   <string name="morphe_skip_silence_minimum_pause_summary">無聲停頓至少要足夠這個時間長度才會被縮短。會在下一段影片開始時生效。</string>
@@ -316,6 +322,7 @@ document.addEventListener('DOMContentLoaded', () =&gt; {
   <string name="morphe_replace_links_with_shortener_summary">強制影片使用縮短的 \"youtu.be\" URL 格式</string>
   <!-- video.quality.rememberVideoQualityPatch -->
   <string name="morphe_remember_video_quality_last_selected_title">記住影片畫質</string>
+  <string name="morphe_remember_video_quality_last_selected_ai_hint">保留您選擇的分辨率，而非由應用程式變更</string>
   <string name="morphe_remember_video_quality_last_selected_summary">將你手動選擇的畫質套用到之後的所有影片</string>
   <string name="morphe_remember_video_quality_last_selected_toast_title">畫質變更通知</string>
   <string name="morphe_remember_video_quality_last_selected_toast_summary">儲存新的預設畫質時顯示通知</string>
@@ -370,6 +377,7 @@ document.addEventListener('DOMContentLoaded', () =&gt; {
   <string name="morphe_external_potoken_provider_expired_dialog_turn_on">開啟</string>
   <!-- misc.spoof.appversion.spoofAppVersionPatch -->
   <string name="morphe_spoof_app_version_title">偽裝應用程式版本</string>
+  <string name="morphe_spoof_app_version_ai_hint">恢復應用程式較舊的外觀和佈局</string>
   <string name="morphe_spoof_app_version_summary">欺騙伺服器，使其認為您正在使用較舊的應用程式版本，以恢復舊版使用者介面功能</string>
   <string name="morphe_spoof_app_version_user_dialog_message">"應用程式版本將被偽裝成較舊的版本。
 
@@ -480,6 +488,7 @@ document.addEventListener('DOMContentLoaded', () =&gt; {
   <string name="morphe_change_start_page_entry_search">搜尋</string>
   <string name="morphe_change_start_page_entry_subscriptions">訂閱內容</string>
   <string name="morphe_change_start_page_title">起始頁</string>
+  <string name="morphe_change_start_page_ai_hint">應用程式開啟時顯示的分頁或頁面，例如「訂閱」、「探索」或「媒體庫」</string>
   <string name="morphe_action_buttons_screen_title">動作按鈕</string>
   <string name="morphe_flyout_menu_screen_title">彈出式選單</string>
   <string name="morphe_miniplayer_screen_title">迷你播放器</string>
@@ -492,6 +501,7 @@ document.addEventListener('DOMContentLoaded', () =&gt; {
   <string name="morphe_download_force_4k_title">強制 4K 下載可用性</string>
   <string name="morphe_glass_opacity_title">玻璃效果的不透明度</string>
   <string name="morphe_header_logo_title">標題標誌</string>
+  <string name="morphe_header_logo_ai_hint">主螢幕左上角的標誌</string>
   <string name="morphe_hide_action_bar_title">隱藏操作列</string>
   <string name="morphe_hide_cast_button_title">隱藏投放按鈕</string>
   <string name="morphe_hide_comments_button_title">隱藏「留言」按鈕</string>

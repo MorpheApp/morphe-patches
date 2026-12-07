@@ -139,6 +139,7 @@ Second \"item\" text"</string>
   <string name="morphe_keep_feed_position_summary">שומר על הפיד באותו מיקום לאחר סגירת פוסט, תמונה או סרטון, במקום להעביר את הפוסט שנפתח לראש</string>
   <!-- layout.flair.flairFiltersPatch -->
   <string name="morphe_flair_filters_title">מסנני Flair</string>
+  <string name="morphe_flair_filters_ai_hint">חסימה או השתקה של פוסטים עם תגי נושא ספציפיים ב-subreddit</string>
   <string name="morphe_flair_filters_summary">הסתר פוסטים בפיד עם תגית של קהילה. התאמה אינה רגישה לאותיות רישיות</string>
   <string name="morphe_flair_filters_hint">קהילה::תג</string>
   <string name="morphe_flair_filters_empty">אין מסנני Flair</string>
@@ -267,6 +268,7 @@ Second \"item\" text"</string>
   <string name="morphe_swipe_up_for_comments_summary">החלקה למעלה בצפייה במדיה תפתח את התגובות במקום את הפוסט הבא. החליקו הצידה לפוסט הבא</string>
   <!-- layout.modern.disableModernHomePatch -->
   <string name="morphe_disable_modern_home_title">השבת ממשק ביתי מודרני</string>
+  <string name="morphe_disable_modern_home_ai_hint">שחזור פריסת פיד הבית הקלאסית ללא לשוניות \"עבורך\" ו-\"מעקב\"</string>
   <!-- layout.modern.hideHomeTabsPatch -->
   <string name="morphe_hide_following_tab_title">הסתר לשונית \'נבחרים\'</string>
   <string name="morphe_hide_following_tab_summary">מסתיר את לשונית \'נבחרים\' של פיד הבית</string>
@@ -495,6 +497,7 @@ Second \"item\" text"</string>
   <string name="morphe_theme_accent_color_title">צבע הדגשה מותאם אישית</string>
   <string name="morphe_theme_accent_color_summary">צבע של קישורים, הדגשות, הכתום של ההצבעה למעלה וכפתורים מלאים</string>
   <string name="morphe_theme_dark_title">ערכת נושא כהה: רקע ראשי</string>
+  <string name="morphe_theme_dark_ai_hint">שנה את צבע הדף במצב כהה, כולל שחור AMOLED מוחלט או Catppuccin</string>
   <string name="morphe_theme_dark_summary">מאחורי פידים, פוסטים ותגובות</string>
   <string name="morphe_theme_dark_color_title">רקע כהה מותאם אישית</string>
   <string name="morphe_theme_dark_color_summary">צבע הרקע של הנושא הכהה</string>
@@ -520,6 +523,7 @@ Second \"item\" text"</string>
   <string name="morphe_video_pip_summary_on">יציאה מהאפליקציה בזמן שסרטון במסך מלא מתנגן תפתח אותו בחלון קטן</string>
   <string name="morphe_video_pip_summary_off">סרטונים במסך מלא נעצרים כשיוצאים מהאפליקציה</string>
   <string name="morphe_video_background_playback_title">ניגון ברקע</string>
+  <string name="morphe_video_background_playback_ai_hint">השמעת סאונד של וידאו כאשר המסך כבוי או לאחר מעבר בין אפליקציות</string>
   <string name="morphe_video_background_playback_summary_on">כאשר לא נפתח חלון קטן, סרטון במסך מלא שנמצא בניגון ממשיך להשמיע קול לאחר היציאה מהאפליקציה. ניתן להשהות אותו מההתראה</string>
   <string name="morphe_video_background_playback_summary_off">סרטונים במסך מלא נעצרים כשיוצאים מהאפליקציה</string>
   <string name="morphe_video_pip_skip_nsfw_title">דלג על סרטוני NSFW</string>
@@ -662,5 +666,77 @@ Second \"item\" text"</string>
   <!-- Shared Reddit strings -->
   <string name="morphe_filters_saved">רענן את הפיד כדי להחיל את השינויים</string>
   <!-- misc.assistant.settingsAssistantPatch -->
+  <string name="morphe_settings_assistant_hint">למשל: הפיכת הסרגל התחתון לשקוף, עצירת הפעלה אוטומטית של סרטונים</string>
+  <string name="morphe_settings_assistant_offtopic_note">אני מוצא רק הגדרות להתאמה אישית ומודים של אפליקציית %1$s. נסה משהו כמו \"הסתר פוסטים מקודמים\" או \"הפוך את הסרגל לשקוף\".</string>
+  <string name="morphe_navigation_bar_tabs_ai_hint">פותח עורך: גררו כפתורים כדי לשנות את הסדר, הקישו על \"הסר\" כדי להסתיר אחד, השתמשו ב-\"הוסף\" כדי להחזיר את החיפוש, הצ\'אט, היצירה או תיבת הדואר, או הוסיפו קיצור דרך לקהילה. הפעילו מחדש את Reddit לאחר השמירה.</string>
+  <string name="morphe_finer_text_size_ai_hint">פותח את סרגל גודל הטקסט של Reddit עם שלבים מדויקים יותר מ-85% עד 200%.</string>
+  <string name="morphe_reddit_builtin_dark_mode_title">מצב כהה</string>
+  <string name="morphe_reddit_builtin_dark_mode_path">הגדרות &gt; מצב כהה &gt; מצב כהה</string>
+  <string name="morphe_reddit_builtin_dark_mode_does">מעביר את Reddit בין מצב בהיר למצב כהה.</string>
+  <string name="morphe_reddit_builtin_auto_dark_mode_title">מצב כהה אוטומטי</string>
+  <string name="morphe_reddit_builtin_auto_dark_mode_path">הגדרות &gt; מצב כהה &gt; מצב כהה אוטומטי</string>
+  <string name="morphe_reddit_builtin_auto_dark_mode_does">עוקב אחר המצב הכהה של הטלפון שלך או מחליף אותו בזריחה ובשקיעה.</string>
+  <string name="morphe_reddit_builtin_themes_title">ערכת נושא בהירה וערכת נושא כהה</string>
+  <string name="morphe_reddit_builtin_themes_path">הגדרות &gt; מצב כהה &gt; ערכת נושא בהירה / ערכת נושא כהה</string>
+  <string name="morphe_reddit_builtin_themes_does">בוחר את ערכת הצבעים של Reddit, כגון Night או Midnight (AMOLED).</string>
+  <string name="morphe_reddit_builtin_default_view_title">תצוגת ברירת מחדל</string>
+  <string name="morphe_reddit_builtin_default_view_path">הגדרות &gt; אפשרויות תצוגה &gt; תצוגת ברירת מחדל</string>
+  <string name="morphe_reddit_builtin_default_view_does">מציג פידים ככרטיסים גדולים או כשורות דחוסות.</string>
+  <string name="morphe_reddit_builtin_thumbnails_title">תמונות תצוגה מקדימה</string>
+  <string name="morphe_reddit_builtin_thumbnails_path">הגדרות &gt; אפשרויות תצוגה &gt; תמונות תצוגה מקדימה</string>
+  <string name="morphe_reddit_builtin_thumbnails_does">מציג תמיד, לא מציג לעולם או עוקב אחר הקהילה עבור תמוניות של פוסטים.</string>
+  <string name="morphe_reddit_builtin_show_mature_title">הצג תוכן למבוגרים</string>
+  <string name="morphe_reddit_builtin_show_mature_path">הגדרות &gt; אפשרויות תצוגה &gt; הצג תוכן למבוגרים</string>
+  <string name="morphe_reddit_builtin_show_mature_does">מציג או מסתיר פוסטים למבוגרים (NSFW). עליך לאשר שאתה מעל גיל 18.</string>
+  <string name="morphe_reddit_builtin_blur_mature_title">טשטש מדיה למבוגרים</string>
+  <string name="morphe_reddit_builtin_blur_mature_path">הגדרות &gt; אפשרויות תצוגה &gt; טשטש מדיה למבוגרים עד ללחיצה לצפייה</string>
+  <string name="morphe_reddit_builtin_blur_mature_does">מטשטש תמונות וסרטונים למבוגרים עד ללחיצה עליהם.</string>
+  <string name="morphe_reddit_builtin_low_data_title">מצב חיסכון בנתונים</string>
+  <string name="morphe_reddit_builtin_low_data_path">הגדרות &gt; שימוש בנתונים &gt; מצב חיסכון בנתונים</string>
+  <string name="morphe_reddit_builtin_low_data_does">משתמש בפחות נתונים עבור סרטונים, תמונות ואנימציות.</string>
+  <string name="morphe_reddit_builtin_text_size_title">הגדלת גודל הטקסט</string>
+  <string name="morphe_reddit_builtin_text_size_path">הגדרות &gt; נגישות &gt; הגדלת גודל הטקסט</string>
+  <string name="morphe_reddit_builtin_text_size_does">הופך את הטקסט של Reddit לגדול יותר או קטן יותר.</string>
+  <string name="morphe_reddit_builtin_autoplay_videos_title">הפעלה אוטומטית של תצוגה מקדימה לסרטונים</string>
+  <string name="morphe_reddit_builtin_autoplay_videos_path">הגדרות &gt; נגישות &gt; מדיה ואנימציות &gt; הפעלה אוטומטית של תצוגה מקדימה לסרטונים</string>
+  <string name="morphe_reddit_builtin_autoplay_videos_does">מפעיל סרטונים באופן אוטומטי תמיד, רק ב-Wi-Fi או אף פעם.</string>
+  <string name="morphe_reddit_builtin_autoplay_gifs_title">הפעלה אוטומטית של תמונות מונפשות</string>
+  <string name="morphe_reddit_builtin_autoplay_gifs_path">הגדרות &gt; נגישות &gt; מדיה ואנימציות &gt; הפעלה אוטומטית של תמונות מונפשות</string>
+  <string name="morphe_reddit_builtin_autoplay_gifs_does">מפעיל תמונות GIF באופן אוטומטי.</string>
+  <string name="morphe_reddit_builtin_reduce_motion_title">הפחתת תנועה</string>
+  <string name="morphe_reddit_builtin_reduce_motion_path">הגדרות &gt; נגישות &gt; מדיה ואנימציות &gt; הפחתת תנועה</string>
+  <string name="morphe_reddit_builtin_reduce_motion_does">מבטל אנימציות ומעברי מסך שאינם חיוניים.</string>
+  <string name="morphe_reddit_builtin_language_title">שפה ותרגומים</string>
+  <string name="morphe_reddit_builtin_language_path">הגדרות &gt; הגדרות שפה &gt; שפה ותרגומים</string>
+  <string name="morphe_reddit_builtin_language_does">קובע את שפת האפליקציה, השפות שבהן תקרא ואת התרגומים.</string>
+  <string name="morphe_reddit_builtin_open_links_title">פתיחת קישורים</string>
+  <string name="morphe_reddit_builtin_open_links_path">הגדרות &gt; מתקדם &gt; פתיחת קישורים</string>
+  <string name="morphe_reddit_builtin_open_links_does">פותח קישורי אינטרנט בתוך Reddit או בדפדפן ברירת המחדל שלך.</string>
+  <string name="morphe_reddit_builtin_comment_sort_title">מיון תגובות ברירת מחדל</string>
+  <string name="morphe_reddit_builtin_comment_sort_path">הגדרות &gt; מתקדם &gt; מיון תגובות ברירת מחדל</string>
+  <string name="morphe_reddit_builtin_comment_sort_does">ממיין תגובות לפי הטוב ביותר, המובילים, החדשים, הישנים ועוד כברירת מחדל.</string>
+  <string name="morphe_reddit_builtin_comment_jump_title">לחצן קפיצה לתגובה</string>
+  <string name="morphe_reddit_builtin_comment_jump_path">הגדרות &gt; מתקדם &gt; כפתור דילוג לתגובה</string>
+  <string name="morphe_reddit_builtin_comment_jump_does">מציג את הכפתור שמדלג לתגובה הבאה ברמה הראשונה.</string>
+  <string name="morphe_reddit_builtin_keyword_highlights_title">הדגשת מילות מפתח בתגובות</string>
+  <string name="morphe_reddit_builtin_keyword_highlights_path">הגדרות &gt; מתקדם &gt; הדגשת מילות מפתח בתגובות</string>
+  <string name="morphe_reddit_builtin_keyword_highlights_does">מדגיש מילות מפתח בתגובות שניתן ללחוץ עליהן כדי לחפש.</string>
+  <string name="morphe_reddit_builtin_image_attribution_title">ייחוס לתמונה שמורה</string>
+  <string name="morphe_reddit_builtin_image_attribution_path">הגדרות &gt; הגדרות חשבון &gt; ניהול התראות</string>
+  <string name="morphe_reddit_builtin_image_attribution_does">מוסיף ייחוס של Reddit לתמונות שאתה שומר או משתף.</string>
   <string name="morphe_reddit_builtin_notifications_title">התראות</string>
+  <string name="morphe_reddit_builtin_notifications_path">הגדרות &gt; הגדרות חשבון &gt; ניהול התראות</string>
+  <string name="morphe_reddit_builtin_notifications_does">בוחר אילו הודעות ופעילויות ישלחו לך התראות פוש או הודעות בתיבת הדואר הנכנס.</string>
+  <string name="morphe_reddit_builtin_chat_permissions_title">הרשאות צ\'אט</string>
+  <string name="morphe_reddit_builtin_chat_permissions_path">הגדרות &gt; הגדרות חשבון &gt; הרשאות צ\'אט</string>
+  <string name="morphe_reddit_builtin_chat_permissions_does">שולט במי יכול לשלוח לך הודעות צ\'אט ובקשות לצ\'אט.</string>
+  <string name="morphe_reddit_builtin_muted_communities_title">קהילות מושתקות</string>
+  <string name="morphe_reddit_builtin_muted_communities_path">הגדרות &gt; הגדרות חשבון &gt; ניהול קהילות מושתקות</string>
+  <string name="morphe_reddit_builtin_muted_communities_does">מציג רשימה של קהילות שהשתקת כדי שיישארו מחוץ לפידים שלך.</string>
+  <string name="morphe_reddit_builtin_blocked_accounts_title">חשבונות חסומים</string>
+  <string name="morphe_reddit_builtin_blocked_accounts_path">הגדרות &gt; הגדרות חשבון &gt; ניהול חשבונות חסומים</string>
+  <string name="morphe_reddit_builtin_blocked_accounts_does">מציג רשימה ומבטל חסימה של חשבונות שחסמת.</string>
+  <string name="morphe_reddit_builtin_account_title">הגדרות חשבון</string>
+  <string name="morphe_reddit_builtin_account_path">הגדרות &gt; הגדרות חשבון</string>
+  <string name="morphe_reddit_builtin_account_does">אימייל, סיסמה, חשבונות מחוברים ומיקום.</string>
 </resources>

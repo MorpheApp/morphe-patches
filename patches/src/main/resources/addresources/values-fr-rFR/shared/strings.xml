@@ -39,6 +39,7 @@ Second \"item\" text"</string>
   <string name="morphe_settings_import_failure_parse">Importation échouée : %s</string>
   <string name="morphe_settings_navigate_up">Revenir en haut</string>
   <string name="morphe_settings_search_hint">Rechercher des paramètres</string>
+  <string name="morphe_settings_search_idle_description">Rechercher les paramètres de Morphe</string>
   <string name="morphe_settings_screen_info_title">À propos</string>
   <string name="morphe_settings_search_no_results_title">Aucun résultat trouvé pour \"%s\"</string>
   <string name="morphe_settings_search_no_results_summary">Essayez un autre mot-clé</string>
@@ -302,14 +303,15 @@ Si vous souhaitez une expérience la plus stable possible, &lt;b&gt;désinstalle
   <string name="morphe_settings_remove">Retirer</string>
   <string name="morphe_settings_update">Mettre à jour</string>
   <!-- Settings assistant -->
-  <string name="morphe_settings_assistant_title">Décrivez ce que vous voulez</string>
+  <string name="morphe_settings_assistant_title">Décrivez ce que vous recherchez</string>
   <string name="morphe_settings_assistant_summary_gemini">Gemini trouve les bons paramètres pour vous</string>
   <string name="morphe_settings_assistant_summary_search">Trouvez les bons paramètres en les décrivant</string>
   <string name="morphe_settings_assistant_summary_local">La recherche par IA sur votre téléphone trouve les paramètres selon ce que vous voulez dire</string>
   <string name="morphe_settings_assistant_suggestions">Suggestions de l\'IA</string>
   <string name="morphe_settings_assistant_best_matches">Meilleures correspondances</string>
   <string name="morphe_settings_ai_search_title">Recherche par IA</string>
-  <string name="morphe_settings_ai_search_summary">Trouvez des paramètres en décrivant ce que vous voulez</string>
+  <string name="morphe_settings_ai_search_summary_gemini_nano">Trouvez des paramètres en décrivant ce que vous recherchez. Utilise Gemini Nano sur l\'appareil</string>
+  <string name="morphe_settings_ai_search_summary_embedding_gemma">Trouvez des paramètres en décrivant ce que vous recherchez. Utilise l\'IA Gemma sur l\'appareil</string>
   <string name="morphe_settings_ai_search_summary_unavailable">La recherche par IA est disponible sur les téléphones plus récents</string>
   <string name="morphe_settings_ai_search_delete_title">Supprimer le téléchargement de la recherche par IA ?</string>
   <string name="morphe_settings_ai_search_delete_message">Libère %s. Si vous réactivez la recherche par IA, elle sera téléchargée à nouveau en Wi-Fi.</string>

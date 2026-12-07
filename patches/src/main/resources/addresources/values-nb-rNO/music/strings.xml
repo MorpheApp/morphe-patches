@@ -562,17 +562,22 @@ For å sikre at scrobbling synkroniseres under avspilling i bakgrunnen, må du s
 Databasen er lisensiert under ODC Open Database License (ODbL). Oppføringer fra Soul Over AI av xoundbyte er lisensiert under CC BY 4.0. Ikke tilknyttet eller støttet av SoundProof eller Soul Over AI."</string>
   <!-- layout.animatedartwork.animatedArtworkPatch -->
   <string name="morphe_music_animated_artwork_screen_title">Animert kunstverk</string>
-  <string name="morphe_music_animated_artwork_screen_summary">Vis animert kunstverk fra Spotify og Apple Music i spilleren</string>
+  <string name="morphe_music_animated_artwork_screen_summary">Vis animert artwork fra Spotify, Apple Music og Yandex Music i spilleren</string>
   <string name="morphe_music_spotify_canvas_title">Spotify Canvas</string>
-  <string name="morphe_music_spotify_canvas_summary">Viser sangens Spotify Canvas som bakgrunnen i spilleren, hvis sangen har en. Krever en Spotify-token. Tittelen og artisten for hver sang sendes til Spotify</string>
+  <string name="morphe_music_spotify_canvas_summary">Viser sangens Spotify Canvas som bakgrunn i spilleren, hvis sangen har en. Krever en Spotify-token</string>
   <string name="morphe_music_animated_artwork_spotify_token_title">Spotify-token</string>
   <string name="morphe_music_animated_artwork_spotify_token_summary">sp_dc-informasjonskapselen til Spotify. Spotify-lyrikk bruker samme token</string>
   <string name="morphe_music_animated_artwork_spotify_token_summary_rejected">Spotify godtar ikke lenger denne tokenen. Trykk for å lime inn en ny sp_dc-informasjonskapsel</string>
+  <string name="morphe_music_yandex_music_video_shot_title">Yandex Music-videoklipp</string>
+  <string name="morphe_music_yandex_music_video_shot_summary">Viser videoklippet fra Yandex Music som bakgrunn i spilleren, hvis sangen har et. Tilgjengelig i ikke alle land</string>
+  <string name="morphe_music_artwork_background_brightness_title">Lysstyrke for bakgrunnsvideo</string>
   <string name="morphe_music_apple_music_artwork_title">Animert coverkunst fra Apple Music</string>
-  <string name="morphe_music_apple_music_artwork_summary">Viser det animerte albumcoveret fra Apple Music i spilleren, hvis albumet har et. Tittel, artist og album for hver sang sendes til Apple Music</string>
+  <string name="morphe_music_apple_music_artwork_summary">Viser animert albumartwork fra Apple Music i spilleren, hvis albumet har en</string>
   <string name="morphe_music_animated_artwork_priority_title">Foretrukket kunstverk</string>
   <string name="morphe_music_animated_artwork_priority_entry_spotify_canvas">Spotify Canvas</string>
   <string name="morphe_music_animated_artwork_priority_entry_apple_music">Apple Music</string>
+  <string name="morphe_music_animated_artwork_priority_entry_yandex_music">Yandex Music</string>
+  <string name="morphe_music_animated_artwork_about_summary">&lt;b&gt;Spotify Canvas&lt;/b&gt;&lt;br&gt;Viser den loopende Canvas-videoen som bakgrunn i spilleren. Bruker Spotify-tokenet ditt, på samme måte som Spotify-sangtekster.&lt;br&gt;&lt;br&gt;&lt;b&gt;Apple Music-omslag&lt;/b&gt;&lt;br&gt;Viser det animerte albumomslaget over spillerens omslag.&lt;br&gt;&lt;br&gt;&lt;b&gt;Yandex Music-videoklipp&lt;/b&gt;&lt;br&gt;Viser det loopende videoklippet som bakgrunn i spilleren. Ingen konto er nødvendig, men Yandex Music er ikke tilgjengelig i alle land.&lt;br&gt;&lt;br&gt;&lt;b&gt;Foretrukket omslag&lt;/b&gt;&lt;br&gt;Hvis mer enn ett er aktivert, brukes det foretrukne omslaget når sangen har det. Animert omslag vises ikke mens spilleren viser en video.&lt;br&gt;&lt;br&gt;&lt;b&gt;Ansvarsfraskrivelse&lt;/b&gt;&lt;br&gt;Spotify Canvas bruker et uoffisielt Spotify-API med din Spotify-konto. Bruk det med forsiktighet.</string>
   <!-- layout.lyrics.lyricsPatch -->
   <string name="morphe_music_lyrics_device_unavailable">Sangtekster er ikke tilgjengelige for denne enhetsfilen.</string>
   <string name="morphe_music_lyrics_enabled_title">Bruk eksterne tekster</string>
@@ -656,6 +661,9 @@ Første kolonne er ordet, andre kolonne er uttalen; ekstra kolonner og linjer ut
   <string name="morphe_music_lyrics_cache_offsets_cleared">Midlertidige offsetter tømt</string>
   <string name="morphe_music_lyrics_cache_confirm_all">Slett %1$s MB (%2$s elementer) med alle bufrede sangtekstdata lagret på denne enheten?</string>
   <string name="morphe_music_token_dialog_get_token">Hent token</string>
+  <string name="morphe_music_token_dialog_log_in">Logg inn</string>
+  <string name="morphe_music_cookie_login_continue">Fortsett</string>
+  <string name="morphe_music_cookie_login_no_webview">Android System WebView er ikke tilgjengelig. Installer eller aktiver den for å logge inn</string>
   <string name="morphe_music_apple_music_token_title">Apple Music Media-brukertoken</string>
   <string name="morphe_music_apple_music_token_dialog_instruction">"Lim inn informasjonskapselen for media-user-token fra music.apple.com
 
@@ -667,17 +675,31 @@ Fremgangsmåte:
   <string name="morphe_music_apple_music_token_toast_cleared">Apple Music: media-user-token slettet</string>
   <string name="morphe_music_apple_music_token_toast_invalid">Apple Music: ugyldig media-user-token – vennligst sjekk og prøv igjen</string>
   <string name="morphe_music_spotify_token_title">Spotify SpDc</string>
-  <string name="morphe_music_spotify_token_dialog_instruction">"Lim inn informasjonskapselen for sp_dc fra Spotify
+  <string name="morphe_music_spotify_token_dialog_instruction">"Trykk Logg inn for å logge inn på Spotify, eller lim inn sp_dc-infokapselen fra Spotify.
 
-Fremgangsmåte:
+Trinn for å lime inn infokapselen:
 1. Logg inn på open.spotify.com
-2. Åpne DevTools → Applikasjon → Informasjonskapsler → open.spotify.com
-3. Kopier verdien til \"sp_dc\""</string>
+2. Åpne DevTools $\rightarrow$ Application $\rightarrow$ Cookies $\rightarrow$ open.spotify.com
+3. Kopier verdien av \"sp_dc\""</string>
+  <string name="morphe_music_spotify_login_title">Logg inn på Spotify</string>
+  <string name="morphe_music_spotify_login_confirm">"Spotify-innloggingssiden åpnes i denne appen, og sp_dc-infokapselen lagres når du har logget inn.
+
+Bruk av en Spotify-konto på denne måten er ikke godkjent i Spotifys brukervilkår, og Spotify kan blokkere eller deaktivere kontoen.
+
+Logg inn med e-post og passord eller en innloggingskode. Innlogging med Google, Facebook eller Apple fungerer kanskje ikke her."</string>
   <string name="morphe_music_spotify_token_toast_saved">Spotify: sp_dc lagret</string>
   <string name="morphe_music_spotify_token_toast_cleared">Spotify: sp_dc slettet</string>
   <string name="morphe_music_spotify_token_toast_rejected">Spotify: sp_dc fungerer ikke lenger. Lim inn en ny i innstillingene</string>
   <string name="morphe_music_spotify_token_toast_invalid">Spotify: ugyldig sp_dc – vennligst sjekk og prøv igjen</string>
   <string name="morphe_music_apple_token_optional_hint">Apple Music-token er valgfritt. Uten det vil Lyrically bli brukt som fallback</string>
+  <string name="morphe_music_spicylyrics_key_title">Klientnøkkel for Spicy Lyrics</string>
+  <string name="morphe_music_spicylyrics_key_dialog_instruction">"Legg til Morphe fra Spicy Lyrics-appkatalogen, og lim deretter inn klientnøkkelen du mottar.
+
+Bruk den publiserbare nøkkelen (sl_pk_...). Oppgi aldri en hemmelig nøkkel (sl_sk_...) - hemmelige nøkler må oppbevares på en server."</string>
+  <string name="morphe_music_spicylyrics_key_toast_saved">Spicy Lyrics: klientnøkkel lagret</string>
+  <string name="morphe_music_spicylyrics_key_toast_cleared">Spicy Lyrics: klientnøkkel slettet</string>
+  <string name="morphe_music_spicylyrics_key_toast_invalid">Spicy Lyrics: ugyldig klientnøkkel - bruk en publiserbar nøkkel som starter med sl_pk_</string>
+  <string name="morphe_music_spicylyrics_key_optional_hint">Nøkkelen er valgfri. Uten den brukes RMM Revival som reserve</string>
   <string name="morphe_music_deezer_arl_title">Deezer ARL</string>
   <string name="morphe_music_deezer_arl_dialog_instruction">"Lim inn informasjonskapselen for arl fra Deezer
 
@@ -730,7 +752,7 @@ Nødvendige informasjonskapsler: SID, HSID, SSID, SAPISID, __Secure-1PAPISID, __
   <string name="morphe_music_lyrics_fullscreen_exit">Avslutt fullskjerm</string>
   <string name="morphe_music_lyrics_allow_transliteration_title">Aktiver translitterasjon</string>
   <string name="morphe_music_lyrics_allow_transliteration_summary">Tillat ikke-latinske uttaler fra tekstkilden; når den er av, behold kun latinske bokstaver, aksentuerte bokstaver og toneciffer</string>
-  <string name="morphe_music_lyrics_local_romanization_summary">Lese hvert ord i en tidsstemt tekst (ordsynkronisering på); koreanske språk trenger ingen nedlasting; fjorten skriftsystemer deler én CLDR-nedlasting; kinesiske tegn leses av Rime-ordlisten når ordtabellen dekker språket</string>
+  <string name="morphe_music_lyrics_local_romanization_summary">Leser hvert ord i en tidsinnstilt sangtekst (ordsynkronisering på); koreansk krever ingen nedlasting; tre og tjue skrifter deler én CLDR-nedlasting; Han-tegn leses av Rime Wordlist når ordtabellen dekker språket</string>
   <string name="morphe_music_lyrics_local_romanization_download_started">Laster inn uttaloradbøker…</string>
   <string name="morphe_music_lyrics_local_romanization_dict_ready">Lesninger klare (%s oppføringer)</string>
   <string name="morphe_music_lyrics_local_romanization_dict_failed">Nedlastingen mislyktes - skru dette av og på igjen for å prøve på nytt</string>
@@ -741,6 +763,9 @@ Nødvendige informasjonskapsler: SID, HSID, SSID, SAPISID, __Secure-1PAPISID, __
   <string name="morphe_music_lyrics_japanese_dict_engine_title">Prioritet &amp; fallback-rekkefølge</string>
   <string name="morphe_music_lyrics_japanese_engine_kuromoji_first">Kuromoji-prioritet (SudachiDict fallback)</string>
   <string name="morphe_music_lyrics_japanese_engine_sudachi_first">SudachiDict-prioritet (Kuromoji fallback)</string>
+  <string name="morphe_music_lyrics_cldr_style_title">CLDR-lesestil</string>
+  <string name="morphe_music_lyrics_cldr_style_bgn_first">BGN/PCGN-prioritet (enkel lesing, ingen akademiske tegn)</string>
+  <string name="morphe_music_lyrics_cldr_style_standard_first">CLDR-standardprioritet (akademisk translitterasjon)</string>
   <string name="morphe_music_lyrics_custom_font_title">Egendefinert font for sangtekster</string>
   <string name="morphe_music_lyrics_custom_font_summary_default">Standard systemfont (trykk for å laste opp en .ttf- eller .otf-fontfil)</string>
   <string name="morphe_music_lyrics_custom_font_summary_active">Aktiv font: %s</string>
@@ -825,9 +850,10 @@ Nødvendige informasjonskapsler: SID, HSID, SSID, SAPISID, __Secure-1PAPISID, __
   <string name="morphe_music_lyrics_local_romanization_dict_unidict">Kinesiske og kantonesiske tegn (UniDict, ~8 MB)</string>
   <string name="morphe_music_lyrics_local_romanization_dict_chinese">Kinesiske ord (pinyin-pro, ~17 MB)</string>
   <string name="morphe_music_lyrics_local_romanization_dict_jieba">Kinesisk ordsegmentering (jieba, ~5 MB)</string>
-  <string name="morphe_music_lyrics_local_romanization_dict_cldr">Gresk, slavisk kyrillisk (inkl. russisk, ukrainsk, bulgarsk, serbisk, belarusisk, makedonsk), georgisk, armensk, hebraisk, arabisk, amharisk og syrisk translitterasjon (CLDR, ~0,5 MB)</string>
+  <string name="morphe_music_lyrics_local_romanization_dict_cldr">Gresk, slavisk kyrillisk (inkl. russisk, ukrainsk, bulgarsk, serbisk, hviterussisk, makedonsk), georgisk, armensk, hebraisk, arabisk, amharisk, syrisk og ni indiske skrifter (devanagari, bengalsk, gujarati, gurmukhi, kannada, malayalam, oriya, tamil, telugu) translitterasjon; valgfri BGN/PCGN-lesestil (CLDR, ~0,5 MB)</string>
   <string name="morphe_music_lyrics_local_romanization_dict_stopwords_iso">Stoppord ISO: funksjonsord for 58 språk, brukt av ordskyen (~0,2 MB)</string>
   <string name="morphe_music_lyrics_local_romanization_dict_proper_nouns">Egennavn: navn på personer, steder og organisasjoner på 400+ språk, brukt av ordskyen (~68 MB)</string>
+  <string name="morphe_music_lyrics_local_romanization_dict_thai">Thai-ord for lokal segmentering + RTGS (PyThaiNLP words_th, ~1 MB)</string>
   <string name="morphe_music_lyrics_local_romanization_dict_building">Leser %1$s: %2$s%%</string>
   <string name="morphe_music_lyrics_show_refresh_button_title">Vis oppdater-knappen</string>
   <string name="morphe_music_lyrics_show_refresh_button_summary">Trykk for å bytte til neste kandidat til tekst; lang-trykk for å søke etter tekst basert på sangtittel og artist</string>
@@ -917,8 +943,8 @@ Gjelder for begge grenser. Ved 1,75 teller fire tegn med full bredde som 7."</st
   <string name="morphe_music_lyrics_text_filter_summary">Regulært uttrykk brukes bare på originalteksten (ikke oversettelser eller romanisering). La feltet stå tomt for å deaktivere</string>
   <string name="morphe_music_lyrics_credit_line_regex_title">Markører for info-linjer</string>
   <string name="morphe_music_lyrics_credit_line_regex_summary">Hvis tekster blir feilaktig filtrert til bunnen, justerer eller tømmer du dette. Kommaseparerte markører: linjer som inneholder en markør etterfulgt av kolon, vises som kredittinformasjon nederst. La feltet stå tomt for å deaktivere</string>
-  <string name="morphe_music_lyrics_force_capitalize_title">Stor forbokstav</string>
-  <string name="morphe_music_lyrics_force_capitalize_summary">Gjør den første bokstaven i hver sangtekstlinje stor</string>
+  <string name="morphe_music_lyrics_force_capitalize_title">Tekstnormalisering</string>
+  <string name="morphe_music_lyrics_force_capitalize_summary">Normaliserer bruk av store bokstaver i sangtekster: første bokstav i hver linje, pronomenet \"Jeg\" og vanlige latinske, kyrilliske og greske forkortelser, mens i.e./e.g./т.д./π.χ. forblir med små bokstaver og ord med bevisst blandet bruk av store og små bokstaver forblir uendret</string>
   <string name="morphe_music_lyrics_strip_trailing_punctuation_title">Fjern tegnsetting på slutten</string>
   <string name="morphe_music_lyrics_strip_trailing_punctuation_summary">Fjerner punktum, komma, kolon og semikolon på slutten av sangtekstlinjer. Spørsmålstegn, utropstegn, ellipse, sitattegn og parenteser beholdes</string>
   <string name="morphe_music_lyrics_han_form_title">Konvertering av kinesisk form</string>
@@ -948,6 +974,7 @@ Trykk to ganger nedenfor for å ta opp et SponsorBlock-segment"</string>
   <string name="morphe_music_lyrics_romanization_target_language">"Målspråk for romanisering eller transkripteringsformål:
 %s"</string>
   <string name="morphe_music_lyrics_translate_failed">Kunne ikke oversette sangteksten</string>
+  <string name="morphe_music_lyrics_translate_failed_reason">Kunne ikke oversette sangteksten: %s</string>
   <string name="morphe_music_lyrics_romanize_hide">Romanisert</string>
   <string name="morphe_romanize_language_DEFAULT">Automatisk</string>
   <string name="morphe_music_lyrics_romanizing">Romaniserer…</string>
@@ -984,6 +1011,7 @@ Sangtekster kommer fra tredjepartstjenester som ikke er tilknyttet, sponset av e
   <string name="morphe_music_lyrics_source_advice_summary">Aktiver kun leverandørene du bruker, eller behold standardverdien – kontinuerlige forespørsler kan overbelaste små samfunnsbaserte tekstnettsider</string>
   <string name="morphe_music_lyrics_hide_info_title">Skjul krediteringslinjen</string>
   <string name="morphe_music_lyrics_hide_info_summary">Skjul krediteringslinjen som vises under teksten</string>
+  <string name="morphe_music_lyrics_save_not_allowed">Spicy Lyrics tillater ikke eksport av sangtekster til filer</string>
   <string name="morphe_music_lyrics_swap_trans_roma_title">Bytt om oversettelse og romanisering</string>
   <string name="morphe_music_lyrics_swap_trans_roma_summary">Flytter oversettelsen over sangtekstene; lesing og romanisering forblir under</string>
   <string name="morphe_music_lyrics_alignment_mode_title">Justering av sangtekster</string>
@@ -1006,6 +1034,7 @@ Sangtekster kommer fra tredjepartstjenester som ikke er tilknyttet, sponset av e
   <string name="morphe_music_lyrics_ai_prompt_dialog_hint">Plassholdere: {task}, {language}, {title}, {artist}, {count}, {lines}. Ukjente beholdes slik de er skrevet</string>
   <string name="morphe_music_lyrics_ai_prompt_toast_endpoint_invalid">Innstillinger lagret, men AI-endepunktet er ikke anvendelig ennå</string>
   <string name="morphe_music_lyrics_ai_config_toast_saved">Innstillinger lagret</string>
+  <string name="morphe_music_lyrics_ai_config_toast_slot_saved">Lagret i spor %1$s</string>
   <string name="morphe_music_lyrics_ai_config_toast_reset">Innstillinger tilbakestilt til standard</string>
   <string name="morphe_music_lyrics_ai_config_status_invalid_url">Base-URL må starte med http:// eller https://</string>
   <string name="morphe_music_lyrics_ai_config_status_invalid">Innstillingene er ufullstendige eller avvist av leverandøren</string>
@@ -1028,8 +1057,11 @@ Sangtekster kommer fra tredjepartstjenester som ikke er tilknyttet, sponset av e
   <string name="morphe_music_lyrics_ai_config_extra_headers_label">Ekstra forespørselsheader (valgfritt JSON)</string>
   <string name="morphe_music_lyrics_ai_config_extra_headers_hint">Sitat navn og verdier, f.eks. {\"api-key\": \"abc\"}. En usitatert verdi som inneholder / : eller tall blir avvist. En tom verdi fjerner en header.</string>
   <string name="morphe_music_lyrics_ai_config_extra_body_hint">Sitatnavn og verdier, f.eks. {\"temperature\": 0.3}. En ukotiert verdi som inneholder / eller : forkastes. Modell og meldinger kan ikke angis her.</string>
+  <string name="morphe_music_lyrics_ai_config_protocol_label">Protokoll</string>
+  <string name="morphe_music_lyrics_ai_config_protocol_title">Velg protokoll</string>
   <string name="morphe_music_lyrics_ai_config_reasoning_effort">Resonneringsinnsats</string>
   <string name="morphe_music_lyrics_ai_config_reasoning_effort_default">Standard</string>
+  <string name="morphe_music_lyrics_ai_config_reasoning_effort_xhigh">Ekstra høy</string>
   <string name="morphe_music_lyrics_ai_config_deepl_key_label">Autentiseringsnøkkel (Gratis eller Pro)</string>
   <string name="morphe_music_lyrics_ai_section_failed">AI kunne ikke oppdage seksjoner for dette sporet</string>
   <string name="morphe_music_lyrics_ai_section_detecting">Oppdager</string>
@@ -1134,9 +1166,8 @@ For at dette skal fungere under avspilling i bakgrunnen, må batteribruken for Y
   <string name="morphe_music_smart_loudness_auto_limit_summary">Begrenser forsterkningen til +2 dB. En høyere forsterkning uten dette må bekreftes</string>
   <string name="morphe_music_smart_loudness_confirm_gain">Forsterke lave spor opp til +%s dB? Høye partier komprimeres og Crossfade begrenser overlappende spor, men lyden kan fortsatt klippe og forvrenges.</string>
   <string name="morphe_music_smart_loudness_song_boost">Volumforsterkning for sanger</string>
-  <string name="morphe_music_smart_loudness_song_boost_summary">Øker volumet på alle sanger, opptil dobbelt så stor amplitude (+6 dB). Høye partier komprimeres</string>
-  <string name="morphe_music_smart_loudness_song_boost_confirm">Forsterke alle sanger med %s%%? Høye partier komprimeres, men lyden kan fortsatt forvrenges. Høyt volum kan skade hørselen, høyttalere og hodetelefoner.</string>
-  <string name="morphe_music_smart_loudness_confirm_gain">Forsterk stille spor med opptil +%1$s dB? Høye partier komprimeres og Crossfade begrenser overlappende spor, men lyden kan fortsatt klippe og forvrenges.</string>
+  <string name="morphe_music_smart_loudness_song_boost_summary">Øker signalamplituden med opptil det dobbelte (+6 dB). Høyere forsterkning kan føre til klipping, spesielt på høye spor.</string>
+  <string name="morphe_music_smart_loudness_song_boost_confirm">Øke alle sanger med %s%%? Høyere forsterkning kan føre til klipping og forvrengning. Høyt volum kan skade hørselen, høyttalerne og hodetelefonene dine.</string>
   <!-- interaction.downloads.smartDownloadsPatch -->
   <string name="morphe_music_smart_downloads_screen_title">Smarte nedlastinger</string>
   <string name="morphe_music_smart_downloads_screen_summary">Last ned sangene du spiller ofte automatisk</string>

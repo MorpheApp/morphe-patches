@@ -562,17 +562,22 @@ Na zabezpečenie synchronizácie scrobblingu počas prehrievania na pozadí sa u
 Databáza je licencovaná podľa ODC Open Database License (ODbL). Zápisy zo Soul Over AI od xoundbyte sú licencované podľa CC BY 4.0. Nie je pridružená k SoundProof ani Soul Over AI a nimi nie je podporovaná."</string>
   <!-- layout.animatedartwork.animatedArtworkPatch -->
   <string name="morphe_music_animated_artwork_screen_title">Animované albumové grafiky</string>
-  <string name="morphe_music_animated_artwork_screen_summary">Zobrazovať animované albumové grafiky zo Spotify a Apple Music v prehrávači</string>
+  <string name="morphe_music_animated_artwork_screen_summary">Zobrazovať animovaný obeydný obraz Spotify, Apple Music a Yandex Music v prehrávači</string>
   <string name="morphe_music_spotify_canvas_title">Spotify Canvas</string>
-  <string name="morphe_music_spotify_canvas_summary">Zobrazuje Spotify Canvas skladby ako pozadie prehrávača, ak ho skladba má. Vyžaduje token Spotify. Názov a interpret každej skladby sa posielajú do Spotify</string>
+  <string name="morphe_music_spotify_canvas_summary">Zobrazuje Spotify Canvas skladby ako pozadie prehrávača, ak ho skladba má. Vyžaduje token Spotify</string>
   <string name="morphe_music_animated_artwork_spotify_token_title">Token Spotify</string>
   <string name="morphe_music_animated_artwork_spotify_token_summary">Cookie sp_dc zo Spotify. Texty piesní Spotify používajú rovnaký token</string>
   <string name="morphe_music_animated_artwork_spotify_token_summary_rejected">Spotify už tento token neakceptuje. Klepnutím vložte novú cookie sp_dc</string>
+  <string name="morphe_music_yandex_music_video_shot_title">Videoklipy Yandex Music</string>
+  <string name="morphe_music_yandex_music_video_shot_summary">Zobrazuje videoklip Yandex Music ako pozadie prehrávača, ak ho skladba má. Nie je dostupné vo všetkých krajinách</string>
+  <string name="morphe_music_artwork_background_brightness_title">Jas pozadia videa</string>
   <string name="morphe_music_apple_music_artwork_title">Animovaný obal Apple Music</string>
-  <string name="morphe_music_apple_music_artwork_summary">V prehrávači zobrazuje animovaný obal albumu z Apple Music, ak ho album obsahuje. Názov, interpret a album každej skladby sa posielajú do služby Apple Music</string>
+  <string name="morphe_music_apple_music_artwork_summary">Zobrazuje animovaný obal albumu Apple Music v prehrávači, ak ho album má</string>
   <string name="morphe_music_animated_artwork_priority_title">Preferovaná grafika</string>
   <string name="morphe_music_animated_artwork_priority_entry_spotify_canvas">Spotify Canvas</string>
   <string name="morphe_music_animated_artwork_priority_entry_apple_music">Apple Music</string>
+  <string name="morphe_music_animated_artwork_priority_entry_yandex_music">Yandex Music</string>
+  <string name="morphe_music_animated_artwork_about_summary">&lt;b&gt;Spotify Canvas&lt;/b&gt;&lt;br&gt;Zobrazuje slučkované video Canvas ako pozadie prehrávača. Používa váš token Spotify, rovnako ako texty skladieb Spotify.&lt;br&gt;&lt;br&gt;&lt;b&gt;Obal Apple Music&lt;/b&gt;&lt;br&gt;Zobrazuje animovaný obal albumu nad obalom prehrávača.&lt;br&gt;&lt;br&gt;&lt;b&gt;Videoklipy Yandex Music&lt;/b&gt;&lt;br&gt;Zobrazuje slučkovaný videoklip ako pozadie prehrávača. Účet nie je potrebný, ale Yandex Music nie je dostupný vo všetkých krajinách.&lt;br&gt;&lt;br&gt;&lt;b&gt;Preferovaný obal&lt;/b&gt;&lt;br&gt;Ak je povolených viacero možností, pri dostupnosti skladby sa použije preferovaný obal. Animovaný obal sa nezobrazuje, kým prehrávač zobrazuje video.&lt;br&gt;&lt;br&gt;&lt;b&gt;Vyhlásenie&lt;/b&gt;&lt;br&gt;Spotify Canvas používa neoficiálne API Spotify s vaším účtom Spotify. Používajte s opatrnosťou.</string>
   <!-- layout.lyrics.lyricsPatch -->
   <string name="morphe_music_lyrics_device_unavailable">Pre súbor zariadenia nie sú k dispozícii texty piesní.</string>
   <string name="morphe_music_lyrics_enabled_title">Použiť texty od tretej strany</string>
@@ -656,6 +661,9 @@ Prvý stĺpec je slovo, druhý jeho výslovnosť; extra stĺpce a riadky bez tab
   <string name="morphe_music_lyrics_cache_offsets_cleared">Dočasné posuny boli vymazané</string>
   <string name="morphe_music_lyrics_cache_confirm_all">Vymazať %1$s MB (%2$s položiek) všetkých vycacheovaných textov piesní uložených v tomto zariadení?</string>
   <string name="morphe_music_token_dialog_get_token">Získať token</string>
+  <string name="morphe_music_token_dialog_log_in">Prihlásiť sa</string>
+  <string name="morphe_music_cookie_login_continue">Pokračovať</string>
+  <string name="morphe_music_cookie_login_no_webview">Android System WebView nie je k dispozícii. Ak sa chcete prihlásiť, nainštalujte ho alebo zapnite</string>
   <string name="morphe_music_apple_music_token_title">Apple Music token mediálneho používateľa</string>
   <string name="morphe_music_apple_music_token_dialog_instruction">"Vložte cookie media-user-token z music.apple.com
 
@@ -667,17 +675,31 @@ Postup:
   <string name="morphe_music_apple_music_token_toast_cleared">Apple Music: media-user-token bol vymazaný</string>
   <string name="morphe_music_apple_music_token_toast_invalid">Apple Music: neplatný token používateľa média – skontrolujte a skúste to znova</string>
   <string name="morphe_music_spotify_token_title">Spotify SpDc</string>
-  <string name="morphe_music_spotify_token_dialog_instruction">"Vložte cookie sp_dc zo Spotify.
+  <string name="morphe_music_spotify_token_dialog_instruction">"Ťuknite na Prihlásiť, aby ste sa prihlásili do Spotify, alebo vložte cookie sp_dc zo Spotify.
 
-Postup:
+Kroky na vloženie cookie:
 1. Prihláste sa na open.spotify.com
-2. Otvorte DevTools → Application → Cookies → open.spotify.com
+2. Otvorte DevTools $\rightarrow$ Application $\rightarrow$ Cookies $\rightarrow$ open.spotify.com
 3. Skopírujte hodnotu \"sp_dc\""</string>
+  <string name="morphe_music_spotify_login_title">Prihlásiť sa do Spotify</string>
+  <string name="morphe_music_spotify_login_confirm">"Stránka prihlásenia do Spotify sa otvorí v tejto aplikácii a cookie sp_dc sa uloží po prihlásení.
+
+Používanie účtu Spotify týmto spôsobom nie je schválené podmienkami používania Spotify a Spotify môže účet zablokovať alebo deaktivovať.
+
+Prihláste sa pomocou e-mailu a hesla alebo prihlasovacieho kódu. Prihlásenie cez Google, Facebook alebo Apple tu nemusí fungovať."</string>
   <string name="morphe_music_spotify_token_toast_saved">Spotify: sp_dc uložené.</string>
   <string name="morphe_music_spotify_token_toast_cleared">Spotify: sp_dc bol vymazaný</string>
   <string name="morphe_music_spotify_token_toast_rejected">Spotify: sp_dc už nefunguje. Vložte nový do nastavení</string>
   <string name="morphe_music_spotify_token_toast_invalid">Spotify: neplatný sp_dc – skontrolujte a skúste to znova</string>
   <string name="morphe_music_apple_token_optional_hint">Token Apple Music je voliteľný. Bez neho bude Lyrically použitý ako náhradná možnosť</string>
+  <string name="morphe_music_spicylyrics_key_title">Klientsky kľúč Spicy Lyrics</string>
+  <string name="morphe_music_spicylyrics_key_dialog_instruction">"Pridajte Morphe z katalógu aplikácií Spicy Lyrics a následne vložte klientsky kľúč, ktorý obdržíte.
+
+Použite publikovateľný kľúč (sl_pk_...). Nikdy nezadávajte tajný kľúč (sl_sk_...) – tajné kľúče musia zostať na serveri."</string>
+  <string name="morphe_music_spicylyrics_key_toast_saved">Spicy Lyrics: klientsky kľúč bol uložený</string>
+  <string name="morphe_music_spicylyrics_key_toast_cleared">Spicy Lyrics: klientsky kľúč bol vymazaný</string>
+  <string name="morphe_music_spicylyrics_key_toast_invalid">Spicy Lyrics: neplatný kľúč klienta - použite zverejniteľný kľúč začínajúci sl_pk_</string>
+  <string name="morphe_music_spicylyrics_key_optional_hint">Kľúč je voliteľný. Bez neho sa ako záložná možnosť používa RMM Revival</string>
   <string name="morphe_music_deezer_arl_title">Deezer ARL</string>
   <string name="morphe_music_deezer_arl_dialog_instruction">"Vložte cookie arl z Deezer.
 
@@ -730,7 +752,7 @@ Vyžadované cookies: SID, HSID, SSID, SAPISID, __Secure-3PAPISID, __Secure-1PAP
   <string name="morphe_music_lyrics_fullscreen_exit">Koniec celoblastnej obrazovky</string>
   <string name="morphe_music_lyrics_allow_transliteration_title">Povoliť transliteráciu</string>
   <string name="morphe_music_lyrics_allow_transliteration_summary">Povoliť ne-latinské čítania zo zdroja textov piesní; ak je vypnuté, ponechať iba latinské písmená, písmená s diakritikou a číslice tónov</string>
-  <string name="morphe_music_lyrics_local_romanization_summary">Číta každé slovo časovo synchronizovaného textu (synchronizácia slov zapnutá); kórejčina nevyžaduje stiahnutie; štrnásť scriptov zdieľa jedno stiahnutie CLDR; znaky Han sú čítané pomocou zoznamu slov Rime, keď jeho tabuľka slov pokrýva daný jazyk</string>
+  <string name="morphe_music_lyrics_local_romanization_summary">Číta každé slovo časovo synchronizovaného textu (synchronizácia slov zapnutá); kórejčina nevyžaduje stiahnutie; dvadsaťtri scriptov zdieľa jedno stiahnutie CLDR; znaky Han sú čítané pomocou zoznamu slov Rime, keď jeho tabuľka slov pokrýva daný jazyk</string>
   <string name="morphe_music_lyrics_local_romanization_download_started">Sťahovanie slovníkov...</string>
   <string name="morphe_music_lyrics_local_romanization_dict_ready">Čítania sú pripravené (%s záznamov)</string>
   <string name="morphe_music_lyrics_local_romanization_dict_failed">Stiahnutie zlyhalo – vypnite a znovu zapnite toto nastavenie, aby ste skúsili opakované stiahnutie</string>
@@ -741,6 +763,9 @@ Vyžadované cookies: SID, HSID, SSID, SAPISID, __Secure-3PAPISID, __Secure-1PAP
   <string name="morphe_music_lyrics_japanese_dict_engine_title">Priorita &amp; poradie záložných riešení</string>
   <string name="morphe_music_lyrics_japanese_engine_kuromoji_first">Priorita Kuromoji (záložný SudachiDict)</string>
   <string name="morphe_music_lyrics_japanese_engine_sudachi_first">Priorita SudachiDict (záložný Kuromoji)</string>
+  <string name="morphe_music_lyrics_cldr_style_title">Štýl čítania CLDR</string>
+  <string name="morphe_music_lyrics_cldr_style_bgn_first">Priorita BGN/PCGN (plain čítanie, bez akademických značiek)</string>
+  <string name="morphe_music_lyrics_cldr_style_standard_first">Štandardná priorita CLDR (akademická transliterácia)</string>
   <string name="morphe_music_lyrics_custom_font_title">Vlastné písmo textov piesní</string>
   <string name="morphe_music_lyrics_custom_font_summary_default">Predvolené systémové písmo (kliknutím nahrajte súbor písma .ttf alebo .otf)</string>
   <string name="morphe_music_lyrics_custom_font_summary_active">Aktívne písmo: %s</string>
@@ -825,9 +850,10 @@ Vyžadované cookies: SID, HSID, SSID, SAPISID, __Secure-3PAPISID, __Secure-1PAP
   <string name="morphe_music_lyrics_local_romanization_dict_unidict">Čínske kantonské znaky (UniDict, ~8 MB)</string>
   <string name="morphe_music_lyrics_local_romanization_dict_chinese">Čínske slová (pinyin-pro, ~17 MB)</string>
   <string name="morphe_music_lyrics_local_romanization_dict_jieba">Segmentácia čínskych slov (jieba, ~5 MB)</string>
-  <string name="morphe_music_lyrics_local_romanization_dict_cldr">Transliterácia gréčtiny, slovanských cyrilík (vrátane ruštiny, ukrajinčiny, bulharčiny, srbčiny, bielorumčiny, macedónčiny), gruzínčiny, arménčiny, hebrejčiny, arabčiny, amharčiny a syriáčiny (CLDR, ~0,5 MB)</string>
+  <string name="morphe_music_lyrics_local_romanization_dict_cldr">Transliterácia gréčtiny, slovanského cyrilického písma (vrátane ruštiny, ukrajinčiny, bulharsky, srbštiny, bieloruský, makedónčiny), gruzínčiny, arménčiny, hebrejčiny, arabčiny, amharčiny, syrizčiny a deviatich indických písem (devanágari, bengálčiny, gudžaratčiny, gurmukhi, kannada, malajálčiny, orijja, tamilčiny, telugu); voliteľný štýl čítania BGN/PCGN (CLDR, ~0,5 MB)</string>
   <string name="morphe_music_lyrics_local_romanization_dict_stopwords_iso">Stopwords ISO: funkčné slová pre 58 jazykov, používané v oblačnom slove (~0,2 MB)</string>
   <string name="morphe_music_lyrics_local_romanization_dict_proper_nouns">Vlastné mená: názvy osôb, miest a organizácií vo 400+ jazykoch, používané v oblačnom slove (~68 MB)</string>
+  <string name="morphe_music_lyrics_local_romanization_dict_thai">Tajské slová pre lokálnu segmentáciu + RTGS (PyThaiNLP words_th, ~1 MB)</string>
   <string name="morphe_music_lyrics_local_romanization_dict_building">Čítanie %1$s: %2$s%%</string>
   <string name="morphe_music_lyrics_show_refresh_button_title">Zobraziť tlačidlo Obnoviť</string>
   <string name="morphe_music_lyrics_show_refresh_button_summary">Klepnutím prepnite na ďalší kandidát na text; dlhým podržaním hľadajte texty podľa názvu pesničky a interpreta</string>
@@ -917,8 +943,8 @@ Platí pre oba limity. Pri hodnote 1,75 sa štyri znaky plnej šírky započíta
   <string name="morphe_music_lyrics_text_filter_summary">Regulárny výraz použitý iba na pôvodný text piesne (nie na preklady ani romanizácie). Ak chcete funkciu vypnúť, nechajte prázdne</string>
   <string name="morphe_music_lyrics_credit_line_regex_title">Značky informačných riadkov</string>
   <string name="morphe_music_lyrics_credit_line_regex_summary">Ak sa text nesprávne filtruje na spodok, upravte alebo vymažte toto pole. Značky oddelené čiarkami: riadky obsahujúce značku, za ktorou nasleduje dvojbodka, sa zobrazia dole ako informácie o autoroch. Ak chcete funkciu vypnúť, nechajte prázdne</string>
-  <string name="morphe_music_lyrics_force_capitalize_title">Začať veľkým písmenom</string>
-  <string name="morphe_music_lyrics_force_capitalize_summary">Zapíše prvé písmeno každého riadku textu piesne veľkým písmenom</string>
+  <string name="morphe_music_lyrics_force_capitalize_title">Normalizácia textu</string>
+  <string name="morphe_music_lyrics_force_capitalize_summary">Normalizuje veľké písmená v texte piesní: prvé písmeno každého riadku, zámen \"Ja\" a bežné latinské, cyrilické a grécke skratky, pričom ponecháva i.e./e.g./т.д./π.χ. v malých písmenách a nedotýka sa slov s úmyselne zmiešanými veľkými a malými písmenami</string>
   <string name="morphe_music_lyrics_strip_trailing_punctuation_title">Odstrániť interpunkciu na konci</string>
   <string name="morphe_music_lyrics_strip_trailing_punctuation_summary">Odstraňuje bodky, čiarky, dvojbodky a polobodky na konci riadkov textu piesne. Otazníky, výkričníky, trojbodkovia, úvodzovky a zátvorky zostávajú</string>
   <string name="morphe_music_lyrics_han_form_title">Konverzia čínskych znakov</string>
@@ -948,6 +974,7 @@ Kliknite nižšie dvakrát na zaznamenanie segmentu SponsorBlock"</string>
   <string name="morphe_music_lyrics_romanization_target_language">"Cieľový jazyk romanizácie alebo transkripcie:
 %s"</string>
   <string name="morphe_music_lyrics_translate_failed">Text piesne sa nepodarilo preložiť</string>
+  <string name="morphe_music_lyrics_translate_failed_reason">Nepodarilo sa preložiť text piesne: %s</string>
   <string name="morphe_music_lyrics_romanize_hide">Romanizované</string>
   <string name="morphe_romanize_language_DEFAULT">Automaticky</string>
   <string name="morphe_music_lyrics_romanizing">Romanizuje sa…</string>
@@ -984,6 +1011,7 @@ Texty piesní pochádzajú zo služieb tretích strán, ktoré nie sú spojené,
   <string name="morphe_music_lyrics_source_advice_summary">Povolte iba poskytovateľov, ktoré používate, alebo ponechajte predvolené – konštantné žiadosti môžu preťažiť malé komunitné stránky s textami</string>
   <string name="morphe_music_lyrics_hide_info_title">Skryť informačný riadok</string>
   <string name="morphe_music_lyrics_hide_info_summary">Skryje informačný riadok zobrazený pod textom piesne</string>
+  <string name="morphe_music_lyrics_save_not_allowed">Spicy Lyrics nedovoľuje exportovať texty piesní do súborov</string>
   <string name="morphe_music_lyrics_swap_trans_roma_title">Prehodiť preklad a romanizáciu</string>
   <string name="morphe_music_lyrics_swap_trans_roma_summary">Presunie preklad nad text piesne; čítanie a romanizácia zostanú pod ním</string>
   <string name="morphe_music_lyrics_alignment_mode_title">Zarovnanie textu piesne</string>
@@ -1006,6 +1034,7 @@ Texty piesní pochádzajú zo služieb tretích strán, ktoré nie sú spojené,
   <string name="morphe_music_lyrics_ai_prompt_dialog_hint">Zástupné znaky: {task}, {language}, {title}, {artist}, {count}, {lines}. Neznáme zostanú tak, ako boli napísané</string>
   <string name="morphe_music_lyrics_ai_prompt_toast_endpoint_invalid">Nastavenia boli uložené, ale koncový bod AI ešte nie je použiteľný</string>
   <string name="morphe_music_lyrics_ai_config_toast_saved">Nastavenia uložené</string>
+  <string name="morphe_music_lyrics_ai_config_toast_slot_saved">Uložené do slotu %1$s</string>
   <string name="morphe_music_lyrics_ai_config_toast_reset">Nastavenia boli obnovené na predvolené</string>
   <string name="morphe_music_lyrics_ai_config_status_invalid_url">Základná URL musí začínať s http:// alebo https://</string>
   <string name="morphe_music_lyrics_ai_config_status_invalid">Nastavenia sú nekompletné alebo zamietnuté poskytovateľom</string>
@@ -1028,8 +1057,11 @@ Texty piesní pochádzajú zo služieb tretích strán, ktoré nie sú spojené,
   <string name="morphe_music_lyrics_ai_config_extra_headers_label">Dodatočné hlavičky požiadaviek (voliteľný JSON)</string>
   <string name="morphe_music_lyrics_ai_config_extra_headers_hint">Uveďte názvy a hodnoty v úvodzovkách, napr. {\"api-key\": \"abc\"}. Hodnota bez úvodzoviek obsahujúca / : alebo číslo je zamietnutá. Prázdna hodnota odoberá hlavičku.</string>
   <string name="morphe_music_lyrics_ai_config_extra_body_hint">Uveďte názvy a hodnoty v úvodzovkách, napr. {\"temperature\": 0.3}. Hodnota bez úvodzoviek obsahujúca / alebo : je zamietnutá. Model a správy sa tu nemôžu nastaviť.</string>
+  <string name="morphe_music_lyrics_ai_config_protocol_label">Protokol</string>
+  <string name="morphe_music_lyrics_ai_config_protocol_title">Vyberte protokol</string>
   <string name="morphe_music_lyrics_ai_config_reasoning_effort">Úsilie pri uvažovaní</string>
   <string name="morphe_music_lyrics_ai_config_reasoning_effort_default">Predvolený</string>
+  <string name="morphe_music_lyrics_ai_config_reasoning_effort_xhigh">Veľmi vysoká</string>
   <string name="morphe_music_lyrics_ai_config_deepl_key_label">Kľúč na autentifikáciu (Free alebo Pro)</string>
   <string name="morphe_music_lyrics_ai_section_failed">AI nedokázala detekovať sekcie pre túto skladbu</string>
   <string name="morphe_music_lyrics_ai_section_detecting">Detekovanie</string>
@@ -1134,9 +1166,8 @@ Aby funkcia fungovala aj pri prehrávaní na pozadí, nastavte používanie bat�
   <string name="morphe_music_smart_loudness_auto_limit_summary">Obmedzuje zosilnenie na +2 dB. Vyššie zosilnenie bez tejto možnosti vyžaduje potvrdenie</string>
   <string name="morphe_music_smart_loudness_confirm_gain">Zosilniť tiché skladby až o +%s dB? Hlasné časti sú komprimované a Crossfade obmedzuje prekrývajúce sa skladby, ale audio môže stále klipovať a skresľovať.</string>
   <string name="morphe_music_smart_loudness_song_boost">Zosilnenie hlasitosti skladby</string>
-  <string name="morphe_music_smart_loudness_song_boost_summary">Zvyšuje hlasitosť všetkých skladieb až na dvojnásobnú amplitudu (+6 dB). Hlasné časti sú komprimované</string>
-  <string name="morphe_music_smart_loudness_song_boost_confirm">Zosilniť všetky skladby o %s%%? Hlasné časti sú komprimované, ale audio môže stále skresľovať. Vysoká hlasitosť môže poškodiť váš sluch, reproduktory a slúchadlá.</string>
-  <string name="morphe_music_smart_loudness_confirm_gain">Zvýšiť tiché stopy až o +%1$s dB? Hlasné časti sú komprimované a Crossfade obmedzuje prekrývajúce sa stopy, ale audio môže stále klipovať a distordovať.</string>
+  <string name="morphe_music_smart_loudness_song_boost_summary">Zvyšuje amplitudu signálu až na dvojnásobok (+6 dB). Vyšší zisk môže spôsobiť zastrehanie, najmä pri hlasných skladbách.</string>
+  <string name="morphe_music_smart_loudness_song_boost_confirm">Zvýšiť všetky skladby o %s%%? Vyšší zisk môže spôsobiť zastrehanie a skreslenie. Vysoká hlasnosť môže poškodiť váš sluch, reproduktory a slúchadlá.</string>
   <!-- interaction.downloads.smartDownloadsPatch -->
   <string name="morphe_music_smart_downloads_screen_title">Inteligentné sťahovanie</string>
   <string name="morphe_music_smart_downloads_screen_summary">Automaticky sťahujte skladby, ktoré často prehrávate</string>

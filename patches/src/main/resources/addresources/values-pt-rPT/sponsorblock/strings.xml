@@ -21,6 +21,7 @@ Second \"item\" text"</string>
 -->
 <resources>
   <string name="morphe_sb_enabled_title">Ativar SponsorBlock</string>
+  <string name="morphe_sb_enabled_ai_hint">Pule patrocinadores, introduções, encerramentos e outros segmentos automaticamente</string>
   <string name="morphe_sb_enabled_summary">SponsorBlock é um sistema de crowdsourcing para saltar partes irritantes de vídeos do YouTube</string>
   <string name="morphe_sb_voting_button_title">Mostrar o botão de votação</string>
   <string name="morphe_sb_voting_button_summary">Adiciona um botão para avaliar segmentos positivamente ou negativamente</string>
@@ -154,6 +155,7 @@ Já existe"</string>
   <string name="morphe_sb_vote_failed_timeout">Não foi possível votar no segmento (API expirou)</string>
   <string name="morphe_sb_vote_failed_unknown_error">Não é possível votar (%1$s %2$s)</string>
   <string name="morphe_sb_vote_failed_forbidden">Não foi possível votar: %s</string>
+  <string name="morphe_sb_vote_title">Vote nos segmentos</string>
   <string name="morphe_sb_vote_category">Alterar categoria</string>
   <string name="morphe_sb_vote_no_segments">Não há segmentos para votar em</string>
   <!-- A segment start and end time, such as "02:10 to 03:40". -->

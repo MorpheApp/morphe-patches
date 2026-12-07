@@ -25,6 +25,7 @@ Second \"item\" text"</string>
 <resources>
   <!-- layout.theme.splashAnimationPatch -->
   <string name="morphe_splash_screen_style_title">تأثير حركة بدء التشغيل</string>
+  <string name="morphe_splash_screen_style_ai_hint">الشعار المتحرك الذي يظهر عند فتح التطبيق عند الإطلاق</string>
   <string name="morphe_splash_screen_style_entry_1">معطّل</string>
   <string name="morphe_splash_screen_style_entry_2">اللون</string>
   <string name="morphe_splash_screen_style_entry_3">لون Morphe</string>
@@ -34,6 +35,7 @@ Second \"item\" text"</string>
   <string name="morphe_restart_first_run">إعادة التشغيل لإنهاء الإعداد</string>
   <!-- layout.branding.baseCustomBrandingPatch -->
   <string name="morphe_custom_branding_name_title">اسم التطبيق</string>
+  <string name="morphe_custom_branding_name_ai_hint">الاسم المعروض تحت أيقونة التطبيق على الشاشة الرئيسية</string>
   <!-- layout.theme.baseThemePatch -->
   <string name="morphe_theme_color_dark_title">خلفية المظهر الداكن</string>
   <string name="morphe_theme_color_dark_entry_2">أسود خالص</string>
@@ -99,6 +101,7 @@ Second \"item\" text"</string>
 
 لتغيير الأيقونة في كل الأماكن، قم بالتعديل مرة أخرى وغيّر خيارات تعديل 'أيقونة التطبيق'"</string>
   <string name="morphe_custom_branding_notification_icon_title">رمز الإشعار</string>
+  <string name="morphe_custom_branding_notification_icon_ai_hint">الأيقونة الصغيرة في شريط الحالة والإشعارات</string>
   <string name="morphe_custom_branding_notification_icon_entry_1">مطابقة أيقونة التطبيق</string>
   <string name="morphe_custom_branding_notification_icon_entry_3">Morphe Play</string>
   <!-- misc.dns.checkWatchHistoryDomainNameResolutionPatch -->
@@ -110,6 +113,7 @@ Second \"item\" text"</string>
   <string name="morphe_spoof_video_streams_summary">"يُصلح مشاكل التشغيل لدى معظم المستخدمين عبر طلب تدفق فيديو متوافق
 
 إذا كنت من مستخدمي YouTube Premium، فقد لا تحتاج إلى هذا الإعداد"</string>
+  <string name="morphe_spoof_video_streams_ai_hint">يصلح الفيديوهات التي لا تعمل، أو تستمر في التحميل أو التوقف المؤقت، أو تظهر بها رسالة خطأ في التشغيل أو \'المحتوى غير متاح\'</string>
   <string name="morphe_spoof_video_streams_no_clients_toast">تعذر جلب أي تدفقات عميل</string>
   <!-- 'Default client' must use the same translation as morphe_spoof_video_streams_client_type_title -->
   <string name="morphe_spoof_video_streams_client_failing_dialog_title">العميل الافتراضي لا يعمل</string>
@@ -237,6 +241,7 @@ document.addEventListener('DOMContentLoaded', () =&gt; {
   <string name="morphe_disable_notification_media_seekbar_title">تعطيل شريط التمرير</string>
   <string name="morphe_disable_notification_media_seekbar_summary">يمنع سحب شريط التقدم على شاشة القفل ولوحة الإشعارات</string>
   <string name="morphe_seek_notification_media_prev_next_title">التمرير باستخدام أزرار السابق &amp; التالي</string>
+  <string name="morphe_seek_notification_media_prev_next_ai_hint">يجعل أزرار الإشعارات وشاشة القفل تتقدم للأمام والخلف بدلًا من تغيير المسارات</string>
   <string name="morphe_seek_notification_media_prev_next_summary">يغير عناصر التحكم لإشعار الوسائط، قفل الشاشة، وسماعات الرأس للتمرير بدلًا من تغيير الفيديوهات</string>
   <string name="morphe_seek_notification_media_rewind_length_title">مدة الترجيع</string>
   <string name="morphe_seek_notification_media_rewind_length_summary">عدد الثواني للترجيع باستخدام زر السابق</string>
@@ -259,6 +264,7 @@ document.addEventListener('DOMContentLoaded', () =&gt; {
   <string name="morphe_force_original_audio_summary">يقوم دائمًا بتشغيل المقطع الصوتي الأصلي للفيديو بدلًا عن النسخة المدبلجة</string>
   <!-- misc.audio.silence.skipSilencePatch -->
   <string name="morphe_skip_silence_title">تخطي الصمت</string>
+  <string name="morphe_skip_silence_ai_hint">يتخطَّى الأجزاء الهادئة التي لا تحتوي على صوت</string>
   <string name="morphe_skip_silence_summary">يتخطى تلقائيًا فترات الصمت في صوت الفيديو</string>
   <string name="morphe_skip_silence_minimum_pause_title">الحد الأدنى لمدة التوقف</string>
   <string name="morphe_skip_silence_minimum_pause_summary">يتم تقصير فترات التوقف التي تبلغ هذه المدة أو أكثر فقط. ويسري هذا عند بدء الفيديو التالي</string>
@@ -316,6 +322,7 @@ document.addEventListener('DOMContentLoaded', () =&gt; {
   <string name="morphe_replace_links_with_shortener_summary">يُلزم استخدام تنسيق رابط \'youtu.be\' المختصر للفيديوهات</string>
   <!-- video.quality.rememberVideoQualityPatch -->
   <string name="morphe_remember_video_quality_last_selected_title">تذكر جودة الفيديو</string>
+  <string name="morphe_remember_video_quality_last_selected_ai_hint">يحتفظ بالجودة التي اخترتها بدلًا من أن يقوم التطبيق بتغييرها</string>
   <string name="morphe_remember_video_quality_last_selected_summary">يطبق تحديد الجودة اليدوي على كل الفيديوهات المستقبلية</string>
   <string name="morphe_remember_video_quality_last_selected_toast_title">إشعارات تغيير الجودة</string>
   <string name="morphe_remember_video_quality_last_selected_toast_summary">يعرض إشعارًا عند حفظ جودة افتراضية جديدة</string>
@@ -370,6 +377,7 @@ document.addEventListener('DOMContentLoaded', () =&gt; {
   <string name="morphe_external_potoken_provider_expired_dialog_turn_on">تشغيل</string>
   <!-- misc.spoof.appversion.spoofAppVersionPatch -->
   <string name="morphe_spoof_app_version_title">إصدار تطبيق وهمي</string>
+  <string name="morphe_spoof_app_version_ai_hint">إعادة مظهر وتخطيط أقدم للتطبيق</string>
   <string name="morphe_spoof_app_version_summary">يجعل الخادم يعتقد أنك تستخدم إصدارًا أقدم من التطبيق لاستعادة ميزات الواجهة القديمة</string>
   <string name="morphe_spoof_app_version_user_dialog_message">"سيتم تغيير إصدار التطبيق إلى إصدار أقدم.
 
@@ -480,6 +488,7 @@ document.addEventListener('DOMContentLoaded', () =&gt; {
   <string name="morphe_change_start_page_entry_search">البحث</string>
   <string name="morphe_change_start_page_entry_subscriptions">الاشتراكات</string>
   <string name="morphe_change_start_page_title">صفحة البدء</string>
+  <string name="morphe_change_start_page_ai_hint">أي تبويب أو صفحة يفتح عليها التطبيق، مثل الاشتراكات، استكشاف أو المكتبة</string>
   <string name="morphe_action_buttons_screen_title">أزرار الإجراء</string>
   <string name="morphe_flyout_menu_screen_title">القائمة المنبثقة</string>
   <string name="morphe_miniplayer_screen_title">المشغل المصغر</string>
@@ -492,6 +501,7 @@ document.addEventListener('DOMContentLoaded', () =&gt; {
   <string name="morphe_download_force_4k_title">فرض توفُّر تنزيل 4K</string>
   <string name="morphe_glass_opacity_title">شفافية الزجاج</string>
   <string name="morphe_header_logo_title">علامة الشعار</string>
+  <string name="morphe_header_logo_ai_hint">الشعار في الزاوية العليا اليمنى من شاشة البداية</string>
   <string name="morphe_hide_action_bar_title">إخفاء شريط الإجراءات</string>
   <string name="morphe_hide_cast_button_title">إخفاء زر البث</string>
   <string name="morphe_hide_comments_button_title">إخفاء زر التعليقات</string>

@@ -562,17 +562,22 @@ Za zagotovitev sinhronizacije med predvajanjem v ozadju poskrbite, da je uporaba
 Baza podatkov je licencirana pod licenco ODC Open Database License (ODbL). Vnosi iz Soul Over AI avtorja xoundbyte so licencirani pod CC BY 4.0. Ni povezano s SoundProof ali Soul Over AI, prav tako nima njihove podpore."</string>
   <!-- layout.animatedartwork.animatedArtworkPatch -->
   <string name="morphe_music_animated_artwork_screen_title">Animirano umetniško delo</string>
-  <string name="morphe_music_animated_artwork_screen_summary">Prikaži animirano umetniško delo storitev Spotify in Apple Music v predvajalniku</string>
+  <string name="morphe_music_animated_artwork_screen_summary">V predzalniku prikaži animirane umetnine storitev Spotify, Apple Music in Yandex Music</string>
   <string name="morphe_music_spotify_canvas_title">Spotify Canvas</string>
-  <string name="morphe_music_spotify_canvas_summary">Prikaže Spotify Canvas pesmi kot ozadje predvajalnika, če ga pesem ima. Zahteva Spotify žeton. Naslov in izvajalec vsake pesmi sta poslana storitvi Spotify</string>
+  <string name="morphe_music_spotify_canvas_summary">Če pesem ima Spotify Canvas, ga prikaže kot ozadje predzalnika. Zahteva Spotify žeton</string>
   <string name="morphe_music_animated_artwork_spotify_token_title">Spotify žeton</string>
   <string name="morphe_music_animated_artwork_spotify_token_summary">Spotifyev sp_dc piškotek. Spotify besedila uporabljajo isti žeton</string>
   <string name="morphe_music_animated_artwork_spotify_token_summary_rejected">Spotify tega žetona ne sprejema več. Dotaknite se za prilepek novega sp_dc piškotka</string>
+  <string name="morphe_music_yandex_music_video_shot_title">Yandex Music videoposnetki</string>
+  <string name="morphe_music_yandex_music_video_shot_summary">Če pesem ima videoposnetek Yandex Music, ga prikaže kot ozadje predzalnika. Ni na voljo v vseh državah</string>
+  <string name="morphe_music_artwork_background_brightness_title">Jasnost ozadnjega videoposnetka</string>
   <string name="morphe_music_apple_music_artwork_title">Animirane naslovnice Apple Music</string>
-  <string name="morphe_music_apple_music_artwork_summary">V predvorniku predvajalnika prikaže animirano naslovnico albuma Apple Music, če jo album ima. Naslov, izvajalec in album vsake pesmi so poslani storitvi Apple Music</string>
+  <string name="morphe_music_apple_music_artwork_summary">Če album ima animirano umetnino Apple Music, jo prikaže v predzalniku</string>
   <string name="morphe_music_animated_artwork_priority_title">Prednostno umetniško delo</string>
   <string name="morphe_music_animated_artwork_priority_entry_spotify_canvas">Spotify Canvas</string>
   <string name="morphe_music_animated_artwork_priority_entry_apple_music">Apple Music</string>
+  <string name="morphe_music_animated_artwork_priority_entry_yandex_music">Yandex Music</string>
+  <string name="morphe_music_animated_artwork_about_summary">&lt;b&gt;Spotify Canvas&lt;/b&gt;&lt;br&gt;Kot ozadje predvajalnika prikazuje video v zanko Canvas. Uporablja vaš Spotify žeton, isto kot za besedila pesmi Spotify.&lt;br&gt;&lt;br&gt;&lt;b&gt;Apple Music umetniški izraz&lt;/b&gt;&lt;br&gt;Čez umetniški izraz predvajalnika prikazuje animirano umetniško delo albuma.&lt;br&gt;&lt;br&gt;&lt;b&gt;Yandex Music video posnetki&lt;/b&gt;&lt;br&gt;Kot ozadje predvajalnika prikazuje video posnetek v zanko. Račun ni potreben, vendar Yandex Music ni na voljo v vseh državah.&lt;br&gt;&lt;br&gt;&lt;b&gt;Prednostni umetniški izraz&lt;/b&gt;&lt;br&gt;Če je omogočen več kot eden, se uporabi prednostni umetniški izraz, če ga pesem ima. Animiran umetniški izraz se ne prikazuje, ko predvajalnik prikazuje video.&lt;br&gt;&lt;br&gt;&lt;b&gt;Izjava o omejitvi odgovornosti&lt;/b&gt;&lt;br&gt;Spotify Canvas uporablja neuradni Spotify API z vašim Spotify računom. Uporabljajte previdno.</string>
   <!-- layout.lyrics.lyricsPatch -->
   <string name="morphe_music_lyrics_device_unavailable">Besedilo za to datoteko na napravi ni na voljo.</string>
   <string name="morphe_music_lyrics_enabled_title">Uporaba besedil tretje strani</string>
@@ -656,6 +661,9 @@ Prvi stolpec je beseda, drugi je njeno branje; dodatni stolpci in vrstice brez t
   <string name="morphe_music_lyrics_cache_offsets_cleared">Privremeni pomiki so bili počiščeni</string>
   <string name="morphe_music_lyrics_cache_confirm_all">Izbrisati %1$s MB (%2$s elementov) vseh predpomnjevanih podatkov o besedilih, shranjenih na tej napravi?</string>
   <string name="morphe_music_token_dialog_get_token">Pridobi žeton</string>
+  <string name="morphe_music_token_dialog_log_in">Prijava</string>
+  <string name="morphe_music_cookie_login_continue">Nadaljuj</string>
+  <string name="morphe_music_cookie_login_no_webview">Android System WebView ni na voljo. Namestite ga ali omogočite, da se lahko prijavite</string>
   <string name="morphe_music_apple_music_token_title">Apple Music medijski uporabniški žeton</string>
   <string name="morphe_music_apple_music_token_dialog_instruction">"Prilepite piškotek media-user-token s spletnega mesta music.apple.com
 
@@ -667,17 +675,31 @@ Koraki:
   <string name="morphe_music_apple_music_token_toast_cleared">Apple Music: media-user-token je izbrisan</string>
   <string name="morphe_music_apple_music_token_toast_invalid">Apple Music: neveljaven žeton sredstev-uporabnika - preverite in poskusite znova</string>
   <string name="morphe_music_spotify_token_title">Spotify SpDc</string>
-  <string name="morphe_music_spotify_token_dialog_instruction">"Prilepite piškotek sp_dc s storitve Spotify.
+  <string name="morphe_music_spotify_token_dialog_instruction">"Tapnite Prijava, da se prijavite v Spotify, ali prilepite piškotek sp_dc s storitve Spotify.
 
-Koraki:
+Koraki za prilepljanje piškotka:
 1. Prijavite se na open.spotify.com
 2. Odprite DevTools → Application → Cookies → open.spotify.com
 3. Kopirajte vrednost \"sp_dc\""</string>
+  <string name="morphe_music_spotify_login_title">Prijava v Spotify</string>
+  <string name="morphe_music_spotify_login_confirm">"Kajalna stran za prijavo v Spotify se odpre v tej aplikaciji, piškotek sp_dc pa se shrani, ko se prijavite.
+
+Uporaba računa Spotify na ta način ni skladna s pogoji uporabe storitve Spotify, Spotify pa lahko račun blokira ali onemogoči.
+
+Prijavite se z elektronskim naslovom in geslom ali s kodo za prijavo. Prijava z Googlom, Facebookom ali Applom morda ne bo delovala."</string>
   <string name="morphe_music_spotify_token_toast_saved">Spotify: sp_dc je shranjen.</string>
   <string name="morphe_music_spotify_token_toast_cleared">Spotify: sp_dc je izbrisan</string>
   <string name="morphe_music_spotify_token_toast_rejected">Spotify: sp_dc ne deluje več. V nastavitve prilepite nov žeton</string>
   <string name="morphe_music_spotify_token_toast_invalid">Spotify: neveljaven sp_dc - preverite in poskusite znova</string>
   <string name="morphe_music_apple_token_optional_hint">Žeton za Apple Music ni obvezen. Brez njega bo Lyrically uporabljen kot rezerva</string>
+  <string name="morphe_music_spicylyrics_key_title">Ključ leptonica Spicy Lyrics</string>
+  <string name="morphe_music_spicylyrics_key_dialog_instruction">"Dodajte Morphe iz kataloga aplikacij Spicy Lyrics, nato prilepite prejeti ključ leptonica.
+
+Uporabite objavable ključ (sl_pk_...). Nikoli ne vnesite skrivnega ključa (sl_sk_...) - skrivni ključi morajo ostati na strežniku."</string>
+  <string name="morphe_music_spicylyrics_key_toast_saved">Spicy Lyrics: ključ leptonica shranjen</string>
+  <string name="morphe_music_spicylyrics_key_toast_cleared">Spicy Lyrics: ključ leptonica izbrisan</string>
+  <string name="morphe_music_spicylyrics_key_toast_invalid">Spicy Lyrics: neveljaven ključ stranke - uporabite objavljablev ključ, ki se začne s sl_pk_</string>
+  <string name="morphe_music_spicylyrics_key_optional_hint">Ključ je neobvezen. Brez njega se uporabi RMM Revival kot nadomestna možnost</string>
   <string name="morphe_music_deezer_arl_title">Deezer ARL</string>
   <string name="morphe_music_deezer_arl_dialog_instruction">"Prilepite piškotek arl iz Deezerja.
 
@@ -725,7 +747,7 @@ Zahtevani piškotki: SID, HSID, SSID, SAPISID, __Secure-3PAPISID, __Secure-1PAPI
   <string name="morphe_music_lyrics_fullscreen_exit">Zapri celozaslon</string>
   <string name="morphe_music_lyrics_allow_transliteration_title">Omogoči transliteracijo</string>
   <string name="morphe_music_lyrics_allow_transliteration_summary">Dovoli nelatinske načine branja iz vira besedil; ko je izklopljeno, ohranite le latinske črke, črke z diakritičnimi znaki in številke tonov</string>
-  <string name="morphe_music_lyrics_local_romanization_summary">Prebere vsako besedo časovno sinhroniziranega besedila (sinhronizacija besed vklopljena); za korejščino ni potreben prenos; štirinajst pisav deli en CLDR prenos; kitajski znaki se berejo s seznamom besed Rime, ko njegova tabela besed pokriva jezik</string>
+  <string name="morphe_music_lyrics_local_romanization_summary">Prebere vsako besedo časovno omejenega besedila (sinhronizacija besed vklopljena); korejski jezik ne potrebuje prenosa; treba je prenesti eno CLDR datoteko za triage pisamov; znake Han bere Rime Wordlist, če njegova tabela besed pokriva jezik</string>
   <string name="morphe_music_lyrics_local_romanization_download_started">Prenašanje slovarjev branja…</string>
   <string name="morphe_music_lyrics_local_romanization_dict_ready">Branja pripravljena (%s vnosov)</string>
   <string name="morphe_music_lyrics_local_romanization_dict_failed">Prenos ni uspel - izklopite in ponovno vklopite za poskus ponovnega prenosa</string>
@@ -736,6 +758,9 @@ Zahtevani piškotki: SID, HSID, SSID, SAPISID, __Secure-3PAPISID, __Secure-1PAPI
   <string name="morphe_music_lyrics_japanese_dict_engine_title">Prioriteta &amp; vrstni red nadomestitve</string>
   <string name="morphe_music_lyrics_japanese_engine_kuromoji_first">Prioriteta Kuromoji (nadomestitev SudachiDict)</string>
   <string name="morphe_music_lyrics_japanese_engine_sudachi_first">Prioriteta SudachiDict (nadomestitev Kuromoji)</string>
+  <string name="morphe_music_lyrics_cldr_style_title">Slog branja CLDR</string>
+  <string name="morphe_music_lyrics_cldr_style_bgn_first">Prioriteta BGN/PCGN (preprosto branje, brez akademskih znakov)</string>
+  <string name="morphe_music_lyrics_cldr_style_standard_first">Prioriteta CLDR standarda (akademska transliteracija)</string>
   <string name="morphe_music_lyrics_custom_font_title">Po meri prilagojena pisava besedil</string>
   <string name="morphe_music_lyrics_custom_font_summary_default">Privzeta sistemska pisava (tapnite za naložitev datoteke pisave .ttf ali .otf)</string>
   <string name="morphe_music_lyrics_custom_font_summary_active">Aktivna pisava: %s</string>
@@ -820,9 +845,10 @@ Zahtevani piškotki: SID, HSID, SSID, SAPISID, __Secure-3PAPISID, __Secure-1PAPI
   <string name="morphe_music_lyrics_local_romanization_dict_unidict">Kitajski in kantonski znaki (UniDict, ~8 MB)</string>
   <string name="morphe_music_lyrics_local_romanization_dict_chinese">Kitajske besede (pinyin-pro, ~17 MB)</string>
   <string name="morphe_music_lyrics_local_romanization_dict_jieba">Kitajsko segmentiranje besed (jieba, ~5 MB)</string>
-  <string name="morphe_music_lyrics_local_romanization_dict_cldr">Grščina, slovanski cirilici (vključno z rusko, ukrajinsko, bolgarsko, srbsko, belorusko, makedonsko), gruzijska, armenska, hebrejska, arabska, amharska in sirijaska transliteracija (CLDR, ~0,5 MB)</string>
+  <string name="morphe_music_lyrics_local_romanization_dict_cldr">Grška, slavska kirilica (vključno z rusko, ukrajinsko, bolgarsko, srbsko, beloruskim in makedonsko), gruzinska, armenska, hebrejska, arabska, amharska, sirska in devet indijskih pisam (devanagari, bengalska, gudžarati, gurmukhi, kannada, malayalam, orija, tamilsko, telugu) transliteracija; slog branja BGN/PCGN je neobvezen (CLDR, ~0,5 MB)</string>
   <string name="morphe_music_lyrics_local_romanization_dict_stopwords_iso">Stopwords ISO: funkcionalne besede za 58 jezikov, uporablja jih oblak besed (~0,2 MB)</string>
   <string name="morphe_music_lyrics_local_romanization_dict_proper_nouns">Vlastna imena: imena oseb, krajev in organizacij v 400+ jezikih, uporablja jih oblak besed (~68 MB)</string>
+  <string name="morphe_music_lyrics_local_romanization_dict_thai">Tajske besede za lokalno segmentacijo + RTGS (PyThaiNLP words_th, ~1 MB)</string>
   <string name="morphe_music_lyrics_local_romanization_dict_building">Branje %1$s: %2$s%%</string>
   <string name="morphe_music_lyrics_show_refresh_button_title">Prikaži gumb Osveži</string>
   <string name="morphe_music_lyrics_show_refresh_button_summary">Kliknite za preklop na naslednjega kandidata za besedilo; dolgotrajni klik išče besedila po naslovu pesmi in izvajalcu</string>
@@ -912,8 +938,8 @@ Velja za obe omejitvi. Pri 1,75 štirje polnoširinski znaki štejejo kot 7."</s
   <string name="morphe_music_lyrics_text_filter_summary">Regularni izraz se uporabi samo za izvirno besedilo (ne za prevode ali romanizacije). Pustite prazno, da onemogočite.</string>
   <string name="morphe_music_lyrics_credit_line_regex_title">Oznake informacijskih vrstic</string>
   <string name="morphe_music_lyrics_credit_line_regex_summary">Če so vrstice besedila nepravilno filtrirane na dno, prilagodite ali počistite to. Oznake, ločene z vejico: vrstice, ki vsebujejo oznako in dvopičje, so prikazane kot podatki o avtorjih na dnu. Pustite prazno, da onemogočite.</string>
-  <string name="morphe_music_lyrics_force_capitalize_title">Zapiši prvo črko z veliko</string>
-  <string name="morphe_music_lyrics_force_capitalize_summary">Zapiše prvo črko vsake vrstice besedila z veliko</string>
+  <string name="morphe_music_lyrics_force_capitalize_title">Normalizacija besedila</string>
+  <string name="morphe_music_lyrics_force_capitalize_summary">Normalizira veliko začetnico besedila zapisi: prvo črko vsake vrstice, zaimek \"jaz\" ter pogoste latinske, kirilične in grške kratic, medtem ko ohranja kratici i.e./e.g./т.д./π.χ. z malimi črkami in pusti besede z namenom mešanimi velikimi in malimi črkami nedotaknene</string>
   <string name="morphe_music_lyrics_strip_trailing_punctuation_title">Odstrani končna interpunkcijska znamenja</string>
   <string name="morphe_music_lyrics_strip_trailing_punctuation_summary">Odstrani pike, vejice, dvopičja in podpičja na koncu vrstic besedila. Vprašaji, klicaji, tri pike, narekovaji in oklepaji se ohranijo</string>
   <string name="morphe_music_lyrics_han_form_title">Preobrazba kitajske oblike</string>
@@ -943,6 +969,7 @@ Kliknite spodaj dvakrat za posnetek segmenta SponsorBlock"</string>
   <string name="morphe_music_lyrics_romanization_target_language">"Jezik cilja romanizacije ali transliteracije:
 %s"</string>
   <string name="morphe_music_lyrics_translate_failed">Besedila ni bilo mogoče prevesti.</string>
+  <string name="morphe_music_lyrics_translate_failed_reason">Besedila ni bilo mogoče prevesti: %s</string>
   <string name="morphe_music_lyrics_romanize_hide">Romanizirano</string>
   <string name="morphe_romanize_language_DEFAULT">Samodejno</string>
   <string name="morphe_music_lyrics_romanizing">Poteka romanizacija …</string>
@@ -979,6 +1006,7 @@ Besedila prihajajo iz storitev tretjih oseb, ki niso povezane s podjetjem Morphe
   <string name="morphe_music_lyrics_source_advice_summary">Vklopite le ponudnike, ki jih uporabljate, ali pustite privzete - stalne zahteve lahko obremenijo majhna spletna mesta s skupnostnimi besedili</string>
   <string name="morphe_music_lyrics_hide_info_title">Skrijte vrstico z avtorstvom</string>
   <string name="morphe_music_lyrics_hide_info_summary">Skrijte vrstico z avtorstvom, prikazano pod besedilom.</string>
+  <string name="morphe_music_lyrics_save_not_allowed">Spicy Lyrics ne dovoljuje izvoza besedil v datoteke</string>
   <string name="morphe_music_lyrics_swap_trans_roma_title">Zamenjajte prevod in romanizacijo.</string>
   <string name="morphe_music_lyrics_swap_trans_roma_summary">Premakne prevod nad besedilo pesmi; branje in romanizacija ostaneta spodaj</string>
   <string name="morphe_music_lyrics_alignment_mode_title">Poravnavanje besedila</string>
@@ -1001,6 +1029,7 @@ Besedila prihajajo iz storitev tretjih oseb, ki niso povezane s podjetjem Morphe
   <string name="morphe_music_lyrics_ai_prompt_dialog_hint">Označevalci mest: {task}, {language}, {title}, {artist}, {count}, {lines}. Neznani ostanejo, kot so vneseni</string>
   <string name="morphe_music_lyrics_ai_prompt_toast_endpoint_invalid">Nastavitve so shranjene, vendar končna točka AI še ni uporabna</string>
   <string name="morphe_music_lyrics_ai_config_toast_saved">Nastavitve so shranjene</string>
+  <string name="morphe_music_lyrics_ai_config_toast_slot_saved">Shranjeno v režijo %1$s</string>
   <string name="morphe_music_lyrics_ai_config_toast_reset">Nastavitve so ponastavljene na privzete</string>
   <string name="morphe_music_lyrics_ai_config_status_invalid_url">Osnovni URL se mora začeti z http:// ali https://</string>
   <string name="morphe_music_lyrics_ai_config_status_invalid">Nastavitve nepopolne ali zavrnjene s strani ponudnika</string>
@@ -1023,8 +1052,11 @@ Besedila prihajajo iz storitev tretjih oseb, ki niso povezane s podjetjem Morphe
   <string name="morphe_music_lyrics_ai_config_extra_headers_label">Dodatni zahtevani glavi (opcijsko JSON)</string>
   <string name="morphe_music_lyrics_ai_config_extra_headers_hint">Imena in vrednosti zapišite v narekovajih, npr. {\"api-key\": \"abc\"}. Vrednost brez narekovajev, ki vsebuje / : ali število, je zavrnjena. Prazna vrednost odstrani glavo.</string>
   <string name="morphe_music_lyrics_ai_config_extra_body_hint">Imena in vrednosti zapišite v narekovajih, npr. {\"temperature\": 0.3}. Vrednost brez narekovajev, ki vsebuje / ali :, je zavrnjena. Model in sporočila tu ne moreta biti nastavljena.</string>
+  <string name="morphe_music_lyrics_ai_config_protocol_label">Protokol</string>
+  <string name="morphe_music_lyrics_ai_config_protocol_title">Izberite protokol</string>
   <string name="morphe_music_lyrics_ai_config_reasoning_effort">Prizadevanje pri razmišljanju</string>
   <string name="morphe_music_lyrics_ai_config_reasoning_effort_default">Privzeto</string>
+  <string name="morphe_music_lyrics_ai_config_reasoning_effort_xhigh">Izjemno visoko</string>
   <string name="morphe_music_lyrics_ai_config_deepl_key_label">Ključ za avtentikacijo (Brezplačni ali Pro)</string>
   <string name="morphe_music_lyrics_ai_section_failed">AI ni lahko zaznal odločkov za to skladbo</string>
   <string name="morphe_music_lyrics_ai_section_detecting">Zaznavanje</string>
@@ -1129,9 +1161,8 @@ Da bi funkcija delovala tudi med predvajanjem v ozadju, nastavite porabo baterij
   <string name="morphe_music_smart_loudness_auto_limit_summary">Omeji povečanje na +2 dB. Višje povečanje brez te možnosti zahteva potrditev</string>
   <string name="morphe_music_smart_loudness_confirm_gain">Krepčati tihe skladbe do +%s dB? Glasovni deli so stisnjeni in Crossfade omejuje prekrivanje skladb, vendar lahko pride do izrezovanja in izkrivitev zvoka.</string>
   <string name="morphe_music_smart_loudness_song_boost">Krepčanje glasnosti pesmi</string>
-  <string name="morphe_music_smart_loudness_song_boost_summary">Povrča glasnost vseh pesmi, do dvakratne amplitude (+6 dB). Glasovni deli so stisnjeni</string>
-  <string name="morphe_music_smart_loudness_song_boost_confirm">Krepčati vse pesmi za %s%%? Glasovni deli so stisnjeni, vendar lahko pride do izkrivitev zvoka. Visoka glasnost lahko poškoduje vaš sluh, zvočnike in slušalke.</string>
-  <string name="morphe_music_smart_loudness_confirm_gain">Krepčanje tiših skladb do +%1$s dB? Glasovni deli so komprimirani in Crossfade omejuje prekrivajoče se skladbe, vendar lahko pride do izrezanja in izobličenja zvoka.</string>
+  <string name="morphe_music_smart_loudness_song_boost_summary">Zahteva do dvakrat večjo amplitudo signala (+6 dB). Višji stopnja ojačanja lahko povzroči clipping, še posebej pri glasnih skladbah.</string>
+  <string name="morphe_music_smart_loudness_song_boost_confirm">Krepčanje vseh pesmi za %s%%? Višja stopnja ojačanja lahko povzroči clipping in distorzijo. Visoka glasnost lahko poškoduje vaš sluh, zvočnike in slušalke.</string>
   <!-- interaction.downloads.smartDownloadsPatch -->
   <string name="morphe_music_smart_downloads_screen_title">Pametni prenosi</string>
   <string name="morphe_music_smart_downloads_screen_summary">Samodejno prenesite pesmi, ki jih pogosto predvajate</string>

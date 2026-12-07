@@ -139,6 +139,7 @@ Second \"item\" text"</string>
   <string name="morphe_keep_feed_position_summary">投稿、画像、または動画を閉じた後、開いた投稿を上部に移動する代わりに、フィードを同じ位置に維持します</string>
   <!-- layout.flair.flairFiltersPatch -->
   <string name="morphe_flair_filters_title">フレアフィルタ</string>
+  <string name="morphe_flair_filters_ai_hint">subreddit内の特定のトピックタグが付いた投稿をブロックまたはミュートします</string>
   <string name="morphe_flair_filters_summary">コミュニティのフレアが付いたフィード投稿を非表示にします。一致判定では大文字と小文字を区別しません</string>
   <string name="morphe_flair_filters_hint">コミュニティ::フレア</string>
   <string name="morphe_flair_filters_empty">フレアフィルタはありません</string>
@@ -267,6 +268,7 @@ Second \"item\" text"</string>
   <string name="morphe_swipe_up_for_comments_summary">メディアビューアで上にスワイプすると、次の投稿ではなくコメントが開きます。次の投稿へは横にスワイプしてください</string>
   <!-- layout.modern.disableModernHomePatch -->
   <string name="morphe_disable_modern_home_title">モダンホーム UI を無効化</string>
+  <string name="morphe_disable_modern_home_ai_hint">「おすすめ」や「フォロー中」タブのない、従来のホームフィードレイアウトに復元します</string>
   <!-- layout.modern.hideHomeTabsPatch -->
   <string name="morphe_hide_following_tab_title">「フォロー中」タブを非表示</string>
   <string name="morphe_hide_following_tab_summary">ホームフィードの「フォロー中」タブを非表示にします</string>
@@ -495,6 +497,7 @@ Second \"item\" text"</string>
   <string name="morphe_theme_accent_color_title">カスタム アクセント カラー</string>
   <string name="morphe_theme_accent_color_summary">リンク、ハイライト、アップボートのオレンジ、および塗りつぶしボタンの色</string>
   <string name="morphe_theme_dark_title">ダークテーマ：メイン背景</string>
+  <string name="morphe_theme_dark_ai_hint">純粋な黒のAMOLEDやCatppuccinを含む、ダークモードのページカラーを変更します</string>
   <string name="morphe_theme_dark_summary">フィード、投稿、コメントの背面</string>
   <string name="morphe_theme_dark_color_title">ダークモードのカスタムテーマ</string>
   <string name="morphe_theme_dark_color_summary">ダークテーマの背景色</string>
@@ -520,6 +523,7 @@ Second \"item\" text"</string>
   <string name="morphe_video_pip_summary_on">全画面ビデオの再生中にアプリを閉じると、小さなウィンドウで開きます</string>
   <string name="morphe_video_pip_summary_off">アプリを閉じると全画面ビデオは一時停止します</string>
   <string name="morphe_video_background_playback_title">バックグラウンド再生</string>
+  <string name="morphe_video_background_playback_ai_hint">画面オフ時やアプリ切り替え後もビデオの音声を再生し続けます</string>
   <string name="morphe_video_background_playback_summary_on">小さなウィンドウが開かない場合、全画面ビデオを再生したままアプリを閉じても音声が流れ続けます。通知から一時停止してください</string>
   <string name="morphe_video_background_playback_summary_off">アプリを閉じると全画面ビデオは停止します</string>
   <string name="morphe_video_pip_skip_nsfw_title">NSFWビデオをスキップ</string>
@@ -662,5 +666,77 @@ Second \"item\" text"</string>
   <!-- Shared Reddit strings -->
   <string name="morphe_filters_saved">変更を適用するにはフィードを更新してください</string>
   <!-- misc.assistant.settingsAssistantPatch -->
+  <string name="morphe_settings_assistant_hint">例：ボトムバーを透過させる、ビデオの自動再生を停止するなど</string>
+  <string name="morphe_settings_assistant_offtopic_note">%1$sアプリのカスタマイズや改造に関する設定のみを検索しています。「プロモーション投稿を非表示にする」や「バーを透過させる」などを試してください。</string>
+  <string name="morphe_navigation_bar_tabs_ai_hint">エディタを開きます。ボタンをドラッグして並べ替え、「削除」をタップして非表示にし、「追加」を使用して検索、チャット、作成、受信トレイを戻すか、コミュニティのショートカットを追加します。保存後、Redditを再起動してください。</string>
+  <string name="morphe_finer_text_size_ai_hint">85%から200%まで、より細かなステップで調整可能なRedditのテキストサイズスライダーを開きます。</string>
+  <string name="morphe_reddit_builtin_dark_mode_title">ダークモード</string>
+  <string name="morphe_reddit_builtin_dark_mode_path">設定 &gt; ダークモード &gt; ダークモード</string>
+  <string name="morphe_reddit_builtin_dark_mode_does">Redditをライトモードとダークモードで切り替えます。</string>
+  <string name="morphe_reddit_builtin_auto_dark_mode_title">自動ダークモード</string>
+  <string name="morphe_reddit_builtin_auto_dark_mode_path">設定 &gt; ダークモード &gt; 自動ダークモード</string>
+  <string name="morphe_reddit_builtin_auto_dark_mode_does">スマートフォンのダークモード設定に従うか、日の出と日の入りに合わせて切り替わります。</string>
+  <string name="morphe_reddit_builtin_themes_title">ライトテーマとダークテーマ</string>
+  <string name="morphe_reddit_builtin_themes_path">設定 &gt; ダークモード &gt; ライトテーマ / ダークテーマ</string>
+  <string name="morphe_reddit_builtin_themes_does">NightやMidnight (AMOLED)など、Redditの配色テーマを選択します。</string>
+  <string name="morphe_reddit_builtin_default_view_title">デフォルトのビュー</string>
+  <string name="morphe_reddit_builtin_default_view_path">設定 &gt; 表示オプション &gt; デフォルトのビュー</string>
+  <string name="morphe_reddit_builtin_default_view_does">フィードを大きなカード形式またはコンパクトな行形式で表示します。</string>
+  <string name="morphe_reddit_builtin_thumbnails_title">サムネイル</string>
+  <string name="morphe_reddit_builtin_thumbnails_path">設定 &gt; 表示オプション &gt; サムネイル</string>
+  <string name="morphe_reddit_builtin_thumbnails_does">投稿サムネイルを常に表示するか、表示しないか、またはコミュニティの設定に従うかを選択します。</string>
+  <string name="morphe_reddit_builtin_show_mature_title">成人向けコンテンツを表示</string>
+  <string name="morphe_reddit_builtin_show_mature_path">設定 &gt; 表示オプション &gt; 成人向けコンテンツを表示</string>
+  <string name="morphe_reddit_builtin_show_mature_does">成人向け (NSFW) の投稿を表示または非表示にします。18歳以上であることを確認する必要があります。</string>
+  <string name="morphe_reddit_builtin_blur_mature_title">成人向けメディアをぼかす</string>
+  <string name="morphe_reddit_builtin_blur_mature_path">設定 &gt; 表示オプション &gt; タップして表示するまで成人向けメディアをぼかす</string>
+  <string name="morphe_reddit_builtin_blur_mature_does">タップするまで成人向けの画像や動画をぼかして表示します。</string>
+  <string name="morphe_reddit_builtin_low_data_title">データ節約モード</string>
+  <string name="morphe_reddit_builtin_low_data_path">設定 &gt; データ使用量 &gt; データ節約モード</string>
+  <string name="morphe_reddit_builtin_low_data_does">動画、画像、アニメーションに使用するデータ量を削減します。</string>
+  <string name="morphe_reddit_builtin_text_size_title">テキストサイズを大きくする</string>
+  <string name="morphe_reddit_builtin_text_size_path">設定 &gt; アクセシビリティ &gt; テキストサイズを大きくする</string>
+  <string name="morphe_reddit_builtin_text_size_does">Redditのテキストを大きくしたり小さくしたりします。</string>
+  <string name="morphe_reddit_builtin_autoplay_videos_title">動画プレビューの自動再生</string>
+  <string name="morphe_reddit_builtin_autoplay_videos_path">設定 &gt; アクセシビリティ &gt; メディアとアニメーション &gt; 動画プレビューの自動再生</string>
+  <string name="morphe_reddit_builtin_autoplay_videos_does">動画を常に自動再生するか、Wi-Fi接続時のみにするか、またはしないかを選択できます。</string>
+  <string name="morphe_reddit_builtin_autoplay_gifs_title">アニメーション画像の自動再生</string>
+  <string name="morphe_reddit_builtin_autoplay_gifs_path">設定 &gt; アクセシビリティ &gt; メディアとアニメーション &gt; アニメーション画像の自動再生</string>
+  <string name="morphe_reddit_builtin_autoplay_gifs_does">GIFを自動的に再生します。</string>
+  <string name="morphe_reddit_builtin_reduce_motion_title">動きを抑える</string>
+  <string name="morphe_reddit_builtin_reduce_motion_path">設定 &gt; アクセシビリティ &gt; メディアとアニメーション &gt; 動きを抑える</string>
+  <string name="morphe_reddit_builtin_reduce_motion_does">不要なアニメーションや画面遷移を削減します。</string>
+  <string name="morphe_reddit_builtin_language_title">言語と翻訳</string>
+  <string name="morphe_reddit_builtin_language_path">設定 &gt; 言語設定 &gt; 言語と翻訳</string>
+  <string name="morphe_reddit_builtin_language_does">アプリの言語、閲覧する言語、および翻訳を設定します。</string>
+  <string name="morphe_reddit_builtin_open_links_title">リンクを開く</string>
+  <string name="morphe_reddit_builtin_open_links_path">設定 &gt; 詳細設定 &gt; リンクを開く</string>
+  <string name="morphe_reddit_builtin_open_links_does">ウェブリンクをReddit内またはデフォルトのブラウザで開きます。</string>
+  <string name="morphe_reddit_builtin_comment_sort_title">デフォルトのコメント並べ替え</string>
+  <string name="morphe_reddit_builtin_comment_sort_path">設定 &gt; 詳細設定 &gt; デフォルトのコメント並べ替え</string>
+  <string name="morphe_reddit_builtin_comment_sort_does">デフォルトで、コメントを「Best」、「Top」、「New」、「Old」などで並べ替えます。</string>
+  <string name="morphe_reddit_builtin_comment_jump_title">コメントジャンプボタン</string>
+  <string name="morphe_reddit_builtin_comment_jump_path">設定 &gt; 詳細設定 &gt; コメントジャンプボタン</string>
+  <string name="morphe_reddit_builtin_comment_jump_does">次のトップレベルコメントへジャンプするボタンを表示します。</string>
+  <string name="morphe_reddit_builtin_keyword_highlights_title">コメントのキーワードハイライト</string>
+  <string name="morphe_reddit_builtin_keyword_highlights_path">設定 &gt; 詳細設定 &gt; コメントのキーワードハイライト</string>
+  <string name="morphe_reddit_builtin_keyword_highlights_does">コメント内のキーワードをハイライトし、タップして検索できるようにします。</string>
+  <string name="morphe_reddit_builtin_image_attribution_title">保存済み画像の帰属表示</string>
+  <string name="morphe_reddit_builtin_image_attribution_path">設定 &gt; 詳細設定 &gt; 保存済み画像の帰属表示</string>
+  <string name="morphe_reddit_builtin_image_attribution_does">保存または共有する画像にRedditの帰属情報を追加します。</string>
   <string name="morphe_reddit_builtin_notifications_title">通知</string>
+  <string name="morphe_reddit_builtin_notifications_path">設定 &gt; アカウント設定 &gt; 通知の管理</string>
+  <string name="morphe_reddit_builtin_notifications_does">どのメッセージやアクティビティでプッシュ通知や受信トレイ通知を受け取るかを選択します。</string>
+  <string name="morphe_reddit_builtin_chat_permissions_title">チャット権限</string>
+  <string name="morphe_reddit_builtin_chat_permissions_path">設定 &gt; アカウント設定 &gt; チャット権限</string>
+  <string name="morphe_reddit_builtin_chat_permissions_does">誰がチャットやチャットリクエストを送信できるかを制御します。</string>
+  <string name="morphe_reddit_builtin_muted_communities_title">ミュートしたコミュニティ</string>
+  <string name="morphe_reddit_builtin_muted_communities_path">設定 &gt; アカウント設定 &gt; ミュートしたコミュニティの管理</string>
+  <string name="morphe_reddit_builtin_muted_communities_does">フィードに表示されないようにミュートしたコミュニティの一覧を表示します。</string>
+  <string name="morphe_reddit_builtin_blocked_accounts_title">ブロック済みアカウント</string>
+  <string name="morphe_reddit_builtin_blocked_accounts_path">設定 &gt; アカウント設定 &gt; ブロック済みアカウントの管理</string>
+  <string name="morphe_reddit_builtin_blocked_accounts_does">ブロックしたアカウントの一覧表示およびブロック解除を行います。</string>
+  <string name="morphe_reddit_builtin_account_title">アカウント設定</string>
+  <string name="morphe_reddit_builtin_account_path">設定 &gt; アカウント設定</string>
+  <string name="morphe_reddit_builtin_account_does">メールアドレス、パスワード、連携アカウント、および位置情報。</string>
 </resources>

@@ -21,6 +21,7 @@ Second \"item\" text"</string>
 -->
 <resources>
   <string name="morphe_sb_enabled_title">Aktivera SponsorBlock</string>
+  <string name="morphe_sb_enabled_ai_hint">Hoppa automatiskt över sponsorer, intron, outron och andra segment</string>
   <string name="morphe_sb_enabled_summary">SponsorBlock är ett crowdsourcing-baserat system för att hoppa över irriterande delar av YouTube-videor</string>
   <string name="morphe_sb_voting_button_title">Visa röstningsknapp</string>
   <string name="morphe_sb_voting_button_summary">Lägger till en knapp för att uppåtrösta eller nedåtrösta segment</string>
@@ -154,6 +155,7 @@ Det finns redan"</string>
   <string name="morphe_sb_vote_failed_timeout">Det gick inte att rösta på segment (API-tidsgräns nådd)</string>
   <string name="morphe_sb_vote_failed_unknown_error">Det gick inte att rösta på segment (status: %1$s %2$s)</string>
   <string name="morphe_sb_vote_failed_forbidden">Det gick inte att rösta på segment: %s</string>
+  <string name="morphe_sb_vote_title">Rösta på segment</string>
   <string name="morphe_sb_vote_category">Ändra kategori</string>
   <string name="morphe_sb_vote_no_segments">Det finns inga segment att rösta på</string>
   <!-- A segment start and end time, such as "02:10 to 03:40". -->

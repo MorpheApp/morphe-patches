@@ -27,6 +27,8 @@ Second \"item\" text"</string>
   <string name="morphe_settings_save">Vista</string>
   <string name="morphe_settings_reset">Endurstilla</string>
   <string name="morphe_settings_reset_color">Endurstilla lit</string>
+  <string name="morphe_settings_move_up">Flytja upp</string>
+  <string name="morphe_settings_move_down">Flytja niður</string>
   <string name="morphe_settings_color_invalid">Ógildur litur</string>
   <string name="morphe_settings_restart_title">Endurræsing krafist</string>
   <string name="morphe_settings_restart_dialog_message">Endurræstu forritið til að breytingin taki gildi</string>
@@ -37,6 +39,7 @@ Second \"item\" text"</string>
   <string name="morphe_settings_import_failure_parse">Innflutning mistókst: %s</string>
   <string name="morphe_settings_navigate_up">Fara upp</string>
   <string name="morphe_settings_search_hint">Leita í stillingum</string>
+  <string name="morphe_settings_search_idle_description">Leita í Morphe-stillingum</string>
   <string name="morphe_settings_screen_info_title">Um</string>
   <string name="morphe_settings_search_no_results_title">Engar niðurstöður fundust fyrir \'%s\'</string>
   <string name="morphe_settings_search_no_results_summary">Reyndu annað leitarorð</string>
@@ -73,6 +76,7 @@ Second \"item\" text"</string>
   <string name="morphe_show_menu_icons_title">Sýna Morphe stillingartákn</string>
   <string name="morphe_settings_menu_copy_path">Afritað: %s</string>
   <string name="morphe_language_title">Morphe tungumál</string>
+  <string name="morphe_language_ai_hint">Notað appið á öðru tungumáli en síminn</string>
   <string name="morphe_language_user_dialog_message">"Þýðingar fyrir sum tungumál gætu vantað eða verið ófullkomnar.
 
 Til að þýða ný tungumál eða bæta núverandi þýðingar skaltu heimsækja morphe.software/translate"</string>
@@ -202,6 +206,7 @@ Hegðun appsins virðist ekki stjórnast af eiginleikaflöggum"</string>
 Hegðunin hvarf fyrr í leitinni, svo líklega eru fleiri en eitt flögg að verki, eða eitt af svörunum var rangt."</string>
   <!-- Could be its own resource file, but for simplicity it's shared among all apps. -->
   <!-- misc.gms.gmsCoreSupportResourcePatch -->
+  <string name="microg_settings_ai_hint">Stýra innsláttarstillingum Google-reikningsins, GmsCore og stillingum fyrir tilkynningar í bakgrunni</string>
   <string name="microg_settings_summary">Opna MicroG stillingar</string>
   <!-- Translations of this should not be longer than the original English text, otherwise the text can be clipped and not entirely shown. -->
   <string name="gms_core_toast_not_installed_message">MicroG er ekki uppsett. Settu það upp</string>
@@ -297,5 +302,42 @@ Ef þú vilt sem minnst vesen, þá skaltu &lt;b&gt;fjarlægja&lt;/b&gt; þetta 
   <string name="morphe_settings_remove">Fjarlægja</string>
   <string name="morphe_settings_update">Uppfæra</string>
   <!-- Settings assistant -->
+  <string name="morphe_settings_assistant_title">Lýsið því sem þið vilið</string>
+  <string name="morphe_settings_assistant_summary_gemini">Gemini finnur réttaru stellingarnar fyrir þig</string>
+  <string name="morphe_settings_assistant_summary_search">Finna réttaru stellingarnar með því að lýsa þeim</string>
+  <string name="morphe_settings_assistant_summary_local">Gervigreindarleit á símanum þínum finnur stillingar eftir því hvað þú átt við</string>
+  <string name="morphe_settings_assistant_suggestions">Tillögur frá gervigreind</string>
+  <string name="morphe_settings_assistant_best_matches">Bestu samsvörunir</string>
+  <string name="morphe_settings_ai_search_title">Gervigreindarleit</string>
+  <string name="morphe_settings_ai_search_summary_gemini_nano">Finndu stillingar með því að lýsa því sem þú vilt. Notað er Gemini Nano á tækinu</string>
+  <string name="morphe_settings_ai_search_summary_embedding_gemma">Finndu stillingar með því að lýsa því sem þú vilt. Notað er Gemma AI á tækinu</string>
+  <string name="morphe_settings_ai_search_summary_unavailable">Gervigreindarleit er í boði á nýrri símanum</string>
+  <string name="morphe_settings_ai_search_delete_title">Eyða niðurhlaðningi gervigreindarleitar?</string>
+  <string name="morphe_settings_ai_search_delete_message">Frelsar %s. Ef þú virðir gervigreindarleit aftur, verður hún niðurhlaðin aftur yfir Wi-Fi.</string>
+  <string name="morphe_settings_ai_search_delete_confirm">Eyða</string>
+  <string name="morphe_settings_ai_search_delete_keep">Helda</string>
+  <string name="morphe_settings_assistant_downloading">Búi Gemini til… %d%%</string>
+  <string name="morphe_settings_assistant_downloading_starting">Búi Gemini til…</string>
+  <string name="morphe_settings_assistant_looking">Leitar í %1$s…</string>
+  <string name="morphe_settings_assistant_unavailable">Snjöll svör krefjast síma með Gemini Nano. Notast er við leit í stað</string>
+  <string name="morphe_settings_assistant_unavailable_download">Þessi sími hefur ekki Gemini Nano. Sækðu AI-leit til að finna stillingar eftir því hvað þú átt við, eða haltu áfram að nota orðaleit</string>
+  <string name="morphe_settings_assistant_model_failed">AI-leit gat ekki byrjað á þessum síma. Notast er við orðaleit í stað þess</string>
+  <string name="morphe_settings_assistant_model_download">Sækja AI-leit</string>
+  <string name="morphe_settings_assistant_model_download_title">Sækja AI-leit?</string>
+  <string name="morphe_settings_assistant_model_download_message">AI-leit finnur stillingar eftir því hvað þú átt við, ekki aðeins eftir orðunum sem þú slærð inn. Hún sækir %s einu sinni og keyrir á símanum þínum, svo það sem þú slærð inn fer aldrei út úr honum.</string>
   <string name="morphe_settings_assistant_model_download_confirm">Sækja</string>
+  <string name="morphe_settings_assistant_model_cancel">Hætta við niðurhal</string>
+  <string name="morphe_settings_assistant_model_downloading">Sæki AI-leit… %d%%</string>
+  <string name="morphe_settings_assistant_model_verifying">Athugum niðurhal…</string>
+  <string name="morphe_settings_assistant_model_loading">Hefur átt á AI-leit…</string>
+  <string name="morphe_settings_assistant_model_indexing">Búir til AI-leit… %d%%</string>
+  <string name="morphe_settings_assistant_model_download_failed">Niðurhaling mislaukast. Athugaðu tenginguna og prófaðu aftur.</string>
+  <string name="morphe_settings_assistant_model_no_space">Ekki nóg pláss. Niðurhalingin þarf %s frítt pláss.</string>
+  <string name="morphe_settings_assistant_no_match">Morphe getur ekki gert það enn þá</string>
+  <string name="morphe_settings_assistant_reason_match">Samsvarar „%s“</string>
+  <string name="morphe_settings_assistant_linked_reason">Nefnd af %1$s hér að ofan</string>
+  <string name="morphe_settings_assistant_more">Aðrar stillingar sem gætu hjálpað</string>
+  <string name="morphe_settings_assistant_builtin_header">Í eigin stillingum %1$s</string>
+  <string name="morphe_settings_assistant_builtin_help">Ýttu til að opna stillingar %1$s, og fylgðu svo leiðinni.</string>
+  <string name="morphe_settings_assistant_builtin_open_cd">%1$s, opnaðu stillingar %2$s</string>
 </resources>

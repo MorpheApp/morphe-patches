@@ -139,6 +139,7 @@ Second \"item\" text"</string>
   <string name="morphe_keep_feed_position_summary">Paylaşım, şəkil və ya videonu bağladıqdan sonra açılmış paylaşımı yuxarıya çəkmək əvəzinə, lenti eyni mövqedə saxlayır</string>
   <!-- layout.flair.flairFiltersPatch -->
   <string name="morphe_flair_filters_title">Flair filtrləri</string>
+  <string name="morphe_flair_filters_ai_hint">Subreddit-də xüsusi mövzu teqləri olan postları bloklayın və ya səssizə alın</string>
   <string name="morphe_flair_filters_summary">İcmanın etiketi olan lent postlarını gizlət. Uyğunluq böyük-kiçik hərfləri nəzərə almır</string>
   <string name="morphe_flair_filters_hint">icma::flair</string>
   <string name="morphe_flair_filters_empty">Flair filtrləri yoxdur</string>
@@ -267,6 +268,7 @@ Second \"item\" text"</string>
   <string name="morphe_swipe_up_for_comments_summary">Media baxıcısında yuxarı sürüşdürmək növbəti post əvəzinə şərhləri açır. Növbəti post üçün yanlara sürüşdür</string>
   <!-- layout.modern.disableModernHomePatch -->
   <string name="morphe_disable_modern_home_title">Müasir əsas səhifə UI-ın qapat</string>
+  <string name="morphe_disable_modern_home_ai_hint">\"Sizin üçün\" və \"İzlənilənlər\" tabları olmadan klassik Ana səhifə feed düzənini bərpa edin</string>
   <!-- layout.modern.hideHomeTabsPatch -->
   <string name="morphe_hide_following_tab_title">İzlənilənlər səhifəsini gizlət</string>
   <string name="morphe_hide_following_tab_summary">Əsas lentin İzləmə səhifəsini gizlədir</string>
@@ -495,6 +497,7 @@ Second \"item\" text"</string>
   <string name="morphe_theme_accent_color_title">Xüsusi vurğu rəngi</string>
   <string name="morphe_theme_accent_color_summary">Linklərin, vurğuların, müsbət səs narıncısının və dolu düymələrin rəngi</string>
   <string name="morphe_theme_dark_title">Qaranlıq kolorit: əsas fon</string>
+  <string name="morphe_theme_dark_ai_hint">Tünd rejim səhifə rəngini dəyişin, o cümlədən təmiz qara AMOLED və ya Catppuccin</string>
   <string name="morphe_theme_dark_summary">Lentlərin, postların və şərhlərin arxasında</string>
   <string name="morphe_theme_dark_color_title">Fərdi qaranlıq fon</string>
   <string name="morphe_theme_dark_color_summary">Qaranlıq koloritin fon rəngi</string>
@@ -520,6 +523,7 @@ Second \"item\" text"</string>
   <string name="morphe_video_pip_summary_on">Tam ekran video oynadılarkən tətbiqdən çıxdıqda onu kiçik pəncərədə açır</string>
   <string name="morphe_video_pip_summary_off">Tətbiqdən çıxdığınız zaman tam ekran videoları fasilə edir</string>
   <string name="morphe_video_background_playback_title">Fon oynatma</string>
+  <string name="morphe_video_background_playback_ai_hint">Ekran sönülü olduqda və ya tətbiqlər arasında keçid etdikdən sonra video səsini oxutmağa davam edin</string>
   <string name="morphe_video_background_playback_summary_on">Kiçik pəncərə açılmadıqda, tam ekran video siz tətbiqdən çıxdıqdan sonra səsini davam etdirir. Onu bildirişdən dayandır</string>
   <string name="morphe_video_background_playback_summary_off">Tətbiqdən çıxdığınız zaman tam ekran videoları dayandırılır</string>
   <string name="morphe_video_pip_skip_nsfw_title">NSFW videolarını ötür</string>
@@ -662,6 +666,77 @@ Köhnə versiyanı istifadə etmək üçün Reddit-i &lt;b&gt;silməlisiz&lt;/b&
   <!-- Shared Reddit strings -->
   <string name="morphe_filters_saved">Dəyişiklikləri tətbiq etmək üçün axını yenilə</string>
   <!-- misc.assistant.settingsAssistantPatch -->
+  <string name="morphe_settings_assistant_hint">məsələn, alt paneli şəffaf edin, videoların avtomatik oxutulmasını dayandırın</string>
+  <string name="morphe_settings_assistant_offtopic_note">Mən yalnız %1$s tətbiqini fərdiləşdirmək və modifikasiya etmək üçün parametrlər tapıram. \"Təşviq olunan postları gizlə\" və ya \"paneli şəffaf et\" kimi bir şey yoxlayın.</string>
+  <string name="morphe_navigation_bar_tabs_ai_hint">Redaktoru açır: düymələrin sırasını dəyişmək üçün onları sürüşdürün, birini gizlətmək üçün Sil düyməsinə toxunun, Axtarış, Çat, Yarat və ya Gələnlər qutusunu geri qaytarmaq üçün Əlavə et düyməsindən istifadə edin və ya icma qısayolu əlavə edin. Yadda saxladıqdan sonra Reddit-i yenidən başladın.</string>
+  <string name="morphe_finer_text_size_ai_hint">Reddit-in mətn ölçüsü sürgüsünü 85%-dən 200%-ə qədər daha dəqiq addımlarla açır.</string>
+  <string name="morphe_reddit_builtin_dark_mode_title">Tünd rejim</string>
+  <string name="morphe_reddit_builtin_dark_mode_path">Ayarlar &gt; Tünd rejim &gt; Tünd rejim</string>
+  <string name="morphe_reddit_builtin_dark_mode_does">Reddit-i açıq və tünd rejimlər arasında dəyişdirir.</string>
+  <string name="morphe_reddit_builtin_auto_dark_mode_title">Avtomatik Tünd Rejim</string>
+  <string name="morphe_reddit_builtin_auto_dark_mode_path">Ayarlar &gt; Tünd rejim &gt; Avtomatik Tünd Rejim</string>
+  <string name="morphe_reddit_builtin_auto_dark_mode_does">Telefonunuzun tünd rejiminə uyğunlaşır və ya günəşin doğuşu və batışı zamanı dəyişir.</string>
+  <string name="morphe_reddit_builtin_themes_title">Açıq mövzu və Tünd mövzu</string>
+  <string name="morphe_reddit_builtin_themes_path">Ayarlar &gt; Tünd rejim &gt; Açıq mövzu / Tünd mövzu</string>
+  <string name="morphe_reddit_builtin_themes_does">Reddit-in rəng mövzusunu seçir, məsələn, Gecə və ya Gecə yarısı (AMOLED).</string>
+  <string name="morphe_reddit_builtin_default_view_title">İlkin görünüş</string>
+  <string name="morphe_reddit_builtin_default_view_path">Ayarlar &gt; Görünüş seçimləri &gt; İlkin görünüş</string>
+  <string name="morphe_reddit_builtin_default_view_does">Lentləri böyük kartlar və ya sıx sətirlər şəklində göstərir.</string>
   <string name="morphe_reddit_builtin_thumbnails_title">Miniatürlər</string>
+  <string name="morphe_reddit_builtin_thumbnails_path">Ayarlar &gt; Görünüş seçimləri &gt; Kiçik şəkillər</string>
+  <string name="morphe_reddit_builtin_thumbnails_does">Post kiçik şəkilləri üçün həmişə göstər, heç vaxt göstərmə və ya icmaya uyğunlaşdır.</string>
+  <string name="morphe_reddit_builtin_show_mature_title">Yetkinlər üçün məzmunu göstər</string>
+  <string name="morphe_reddit_builtin_show_mature_path">Ayarlar &gt; Baxış seçimləri &gt; Yetkinlər üçün məzmunu göstər</string>
+  <string name="morphe_reddit_builtin_show_mature_does">Yetkinlər üçün (NSFW) postları göstərir və ya gizlədir. 18 yaşdan yuxarı olduğunuzu təsdiqləməlisiniz.</string>
+  <string name="morphe_reddit_builtin_blur_mature_title">Yetkinlər üçün nəzərdə tutulmuş medianı bulandır</string>
+  <string name="morphe_reddit_builtin_blur_mature_path">Parametrlər &gt; Baxış seçimləri &gt; Baxmaq üçün toxunana qədər yetkinlər üçün nəzərdə tutulmuş medianı bulandır</string>
+  <string name="morphe_reddit_builtin_blur_mature_does">Siz onlara toxunana qədər yetkinlər üçün nəzərdə tutulmuş şəkilləri və videoları bulandırır.</string>
+  <string name="morphe_reddit_builtin_low_data_title">Aşağı məlumat rejimi</string>
+  <string name="morphe_reddit_builtin_low_data_path">Parametrlər &gt; Məlumat istifadəsi &gt; Aşağı məlumat rejimi</string>
+  <string name="morphe_reddit_builtin_low_data_does">Videolar, şəkillər və animasiyalar üçün daha az məlumat istifadə edir.</string>
+  <string name="morphe_reddit_builtin_text_size_title">Mətn ölçüsünü artır</string>
+  <string name="morphe_reddit_builtin_text_size_path">Parametrlər &gt; Əlçatanlıq &gt; Mətn ölçüsünü artır</string>
+  <string name="morphe_reddit_builtin_text_size_does">Reddit-in mətnini böyüdür və ya kiçildir.</string>
+  <string name="morphe_reddit_builtin_autoplay_videos_title">Video önizləmələrinin avtomatik oxudulması</string>
+  <string name="morphe_reddit_builtin_autoplay_videos_path">Ayarlar &gt; Əlçatanlıq &gt; Media və animasiyalar &gt; Video önizləmələrinin avtomatik oxudulması</string>
+  <string name="morphe_reddit_builtin_autoplay_videos_does">Videoları həmişə, yalnız Wi-Fi ilə və ya heç vaxt avtomatik oxudur.</string>
+  <string name="morphe_reddit_builtin_autoplay_gifs_title">Animasiyalı şəkillərin avtomatik oxudulması</string>
+  <string name="morphe_reddit_builtin_autoplay_gifs_path">Ayarlar &gt; Əlçatanlıq &gt; Media və animasiyalar &gt; Animasiyalı şəkillərin avtomatik oxudulması</string>
+  <string name="morphe_reddit_builtin_autoplay_gifs_does">GIF-ləri avtomatik oxudur.</string>
+  <string name="morphe_reddit_builtin_reduce_motion_title">Hərəkətliliyi azalt</string>
+  <string name="morphe_reddit_builtin_reduce_motion_path">Ayarlar &gt; Əlçatanlıq &gt; Media və animasiyalar &gt; Hərəkətliliyi azaldın</string>
+  <string name="morphe_reddit_builtin_reduce_motion_does">Vacib olmayan animasiyaları və ekran keçidlərini ləğv edir.</string>
+  <string name="morphe_reddit_builtin_language_title">Dil və tərcümələr</string>
+  <string name="morphe_reddit_builtin_language_path">Ayarlar &gt; Dil parametrləri &gt; Dil və tərcümələr</string>
+  <string name="morphe_reddit_builtin_language_does">Tətbiq dilini, oxuduğunuz dilləri və tərcümələri təyin edir.</string>
+  <string name="morphe_reddit_builtin_open_links_title">Keçidləri aç</string>
+  <string name="morphe_reddit_builtin_open_links_path">Ayarlar &gt; Təkmil &gt; Keçidləri aç</string>
+  <string name="morphe_reddit_builtin_open_links_does">Veb keçidləri Reddit-in daxilində və ya standart brauzerinizdə açır.</string>
+  <string name="morphe_reddit_builtin_comment_sort_title">Şərhlərin standart sıralanması</string>
+  <string name="morphe_reddit_builtin_comment_sort_path">Ayarlar &gt; Təkmil &gt; Şərhlərin standart sıralanması</string>
+  <string name="morphe_reddit_builtin_comment_sort_does">Şərhləri standart olaraq Ən yaxşı, Top, Yeni, Köhnə və digərləri üzrə sıralayır.</string>
+  <string name="morphe_reddit_builtin_comment_jump_title">Şərhə keçid düyməsi</string>
+  <string name="morphe_reddit_builtin_comment_jump_path">Ayarlar &gt; Təkmil &gt; Şərhə keçid düyməsi</string>
+  <string name="morphe_reddit_builtin_comment_jump_does">Növbəti yuxarı səviyyəli şərhə keçid edən düyməni göstərir.</string>
+  <string name="morphe_reddit_builtin_keyword_highlights_title">Şərhdə açar sözlərin vurğulanması</string>
+  <string name="morphe_reddit_builtin_keyword_highlights_path">Ayarlar &gt; Təkmil &gt; Şərhdə açar sözlərin vurğulanması</string>
+  <string name="morphe_reddit_builtin_keyword_highlights_does">Şərhlərdə axtarış etmək üçün toxuna biləcəyiniz açar sözləri vurğulayır.</string>
+  <string name="morphe_reddit_builtin_image_attribution_title">Yadda saxlanılan şəkil atributu</string>
+  <string name="morphe_reddit_builtin_image_attribution_path">Ayarlar &gt; Təkmil &gt; Yadda saxlanılan şəkil atributu</string>
+  <string name="morphe_reddit_builtin_image_attribution_does">Yadda saxladığınız və ya paylaşdığınız şəkillərə Reddit atributu əlavə edir.</string>
   <string name="morphe_reddit_builtin_notifications_title">Bildirişlər</string>
+  <string name="morphe_reddit_builtin_notifications_path">Ayarlar &gt; Hesab ayarları &gt; Bildirişləri idarə et</string>
+  <string name="morphe_reddit_builtin_notifications_does">Hansı mesajların və fəaliyyətlərin sizə push və ya gələnlər qutusunda bildiriş göndərəcəyini seçir.</string>
+  <string name="morphe_reddit_builtin_chat_permissions_title">Çat icazələri</string>
+  <string name="morphe_reddit_builtin_chat_permissions_path">Ayarlar &gt; Hesab ayarları &gt; Çat icazələri</string>
+  <string name="morphe_reddit_builtin_chat_permissions_does">Sizə kimlərin çat və çat sorğuları göndərə biləcəyini idarə edir.</string>
+  <string name="morphe_reddit_builtin_muted_communities_title">Səssizə alınmış icmalar</string>
+  <string name="morphe_reddit_builtin_muted_communities_path">Tənzimləmələr &gt; Hesab tənzimləmələri &gt; Səssizə alınan icmaları idarə et</string>
+  <string name="morphe_reddit_builtin_muted_communities_does">Lenti-nizdə görünməməsi üçün səssizə aldığınız icmaların siyahısını göstərir.</string>
+  <string name="morphe_reddit_builtin_blocked_accounts_title">Bloklanmış hesablar</string>
+  <string name="morphe_reddit_builtin_blocked_accounts_path">Tənzimləmələr &gt; Hesab tənzimləmələri &gt; Bloklanmış hesabları idarə et</string>
+  <string name="morphe_reddit_builtin_blocked_accounts_does">Blokladığınız hesabların siyahısını göstərir və onları blokdan çıxarır.</string>
+  <string name="morphe_reddit_builtin_account_title">Hesab tənzimləmələri</string>
+  <string name="morphe_reddit_builtin_account_path">Tənzimləmələr &gt; Hesab tənzimləmələri</string>
+  <string name="morphe_reddit_builtin_account_does">E-poçt, şifrə, qoşulmuş hesablar və məkan.</string>
 </resources>

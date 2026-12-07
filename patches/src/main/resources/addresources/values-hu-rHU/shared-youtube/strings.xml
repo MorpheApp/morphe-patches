@@ -25,6 +25,7 @@ Second \"item\" text"</string>
 <resources>
   <!-- layout.theme.splashAnimationPatch -->
   <string name="morphe_splash_screen_style_title">Indítási animáció</string>
+  <string name="morphe_splash_screen_style_ai_hint">Az animált logó, amely az alkalmazás indításakor megjelenik</string>
   <string name="morphe_splash_screen_style_entry_1">Kikapcsolva</string>
   <string name="morphe_splash_screen_style_entry_2">Színes</string>
   <string name="morphe_splash_screen_style_entry_3">Morphe Szín</string>
@@ -34,6 +35,7 @@ Second \"item\" text"</string>
   <string name="morphe_restart_first_run">Indítsa újra a beállítások befejezéséhez</string>
   <!-- layout.branding.baseCustomBrandingPatch -->
   <string name="morphe_custom_branding_name_title">Alkalmazás neve</string>
+  <string name="morphe_custom_branding_name_ai_hint">A launcherben, az alkalmazás ikonja alatt megjelenő név</string>
   <!-- layout.theme.baseThemePatch -->
   <string name="morphe_theme_color_dark_title">Sötét téma háttér</string>
   <string name="morphe_theme_color_dark_entry_2">Tiszta fekete</string>
@@ -99,6 +101,7 @@ Ez a beállítás nem módosítja az ikont a következő helyeken:
 
 Az ikon mindenhol történő megváltoztatásához futtasd újra a javítást, és módosítsd az „Alkalmazásikon” javítási beállítást."</string>
   <string name="morphe_custom_branding_notification_icon_title">Értesítési ikon</string>
+  <string name="morphe_custom_branding_notification_icon_ai_hint">A kis ikon az állapotjelző sávban és az értesítésekben</string>
   <string name="morphe_custom_branding_notification_icon_entry_1">Alkalmazásikon használata</string>
   <string name="morphe_custom_branding_notification_icon_entry_3">Morphe lejátszás</string>
   <!-- misc.dns.checkWatchHistoryDomainNameResolutionPatch -->
@@ -110,6 +113,7 @@ Az ikon mindenhol történő megváltoztatásához futtasd újra a javítást, �
   <string name="morphe_spoof_video_streams_summary">"Javítja a lejátszási problémákat a legtöbb felhasználó számára azáltal, hogy kompatibilis videostreamet kér
 
 Ha YouTube Premium-felhasználó vagy, ez a beállítás nem feltétlenül szükséges."</string>
+  <string name="morphe_spoof_video_streams_ai_hint">Javítja azokat a videókat, amelyek nem futnak le, folyamatosan töltődnek vagy püféleznek, vagy lejátszási hibát vagy \"a tartalom nem érhető el\" üzenetet mutatnak</string>
   <string name="morphe_spoof_video_streams_no_clients_toast">Nem sikerült ügyfélfolyamokat lekérni</string>
   <!-- 'Default client' must use the same translation as morphe_spoof_video_streams_client_type_title -->
   <string name="morphe_spoof_video_streams_client_failing_dialog_title">Az alapértelmezett kliens nem működik</string>
@@ -237,6 +241,7 @@ A bejelentkezéshez nyomja meg alul a folytatás gombot"</string>
   <string name="morphe_disable_notification_media_seekbar_title">Keresősáv letiltása</string>
   <string name="morphe_disable_notification_media_seekbar_summary">Megakadályozza a keresősáv húzását a lezárási képernyőn és az értesítési panelen</string>
   <string name="morphe_seek_notification_media_prev_next_title">Keresés Előző &amp; Következő gombokkal</string>
+  <string name="morphe_seek_notification_media_prev_next_ai_hint">Állítsa úgy, hogy az értesítési és a zárolt képernyő gombjai előre és hátra ugorjanak a számok helyett</string>
   <string name="morphe_seek_notification_media_prev_next_summary">A médiaértesítés, a zárolási képernyő és a fejhallgató vezérlőit keresésre használja a videócsere helyett</string>
   <string name="morphe_seek_notification_media_rewind_length_title">Visszatekerés hossza</string>
   <string name="morphe_seek_notification_media_rewind_length_summary">Másodpercek visszatekerése az Előző gombbal</string>
@@ -259,6 +264,7 @@ A bejelentkezéshez nyomja meg alul a folytatás gombot"</string>
   <string name="morphe_force_original_audio_summary">Mindig a videó eredeti hangsávját játssza le, nem a szinkronizált változatot</string>
   <!-- misc.audio.silence.skipSilencePatch -->
   <string name="morphe_skip_silence_title">Csend kihagyása</string>
+  <string name="morphe_skip_silence_ai_hint">Ugron át a hang nélküli, csendes részeken</string>
   <string name="morphe_skip_silence_summary">Automatikusan kihagyja a néma szüneteket a videó hangjában</string>
   <string name="morphe_skip_silence_minimum_pause_title">Minimális szünet hossza</string>
   <string name="morphe_skip_silence_minimum_pause_summary">Csak a legalább ilyen hosszú szünetek rövidülnek le. A következő videó indításakor lép érvénybe</string>
@@ -316,6 +322,7 @@ Kérj rövidebb kódot a MI-tól, vagy illeszd be a kódot részletben."</string
   <string name="morphe_replace_links_with_shortener_summary">Arra kényszeríti a videókat, hogy a rövidített \"youtu.be\" URL-formátumot használják</string>
   <!-- video.quality.rememberVideoQualityPatch -->
   <string name="morphe_remember_video_quality_last_selected_title">Videóminőség megjegyzése</string>
+  <string name="morphe_remember_video_quality_last_selected_ai_hint">Tartsa meg a választott felbontást az alkalmazás automatikus változtatása helyett</string>
   <string name="morphe_remember_video_quality_last_selected_summary">Az egyéni minőségválasztást alkalmazza minden jövőbeli videóra</string>
   <string name="morphe_remember_video_quality_last_selected_toast_title">Minőségváltás értesítései</string>
   <string name="morphe_remember_video_quality_last_selected_toast_summary">Értesítést mutat, amikor egy új alapértelmezett minőség được mentve</string>
@@ -370,6 +377,7 @@ A lejátszás javításához kapcsolja be a „Videófolyamok hamisítása” be
   <string name="morphe_external_potoken_provider_expired_dialog_turn_on">Bekapcsolás</string>
   <!-- misc.spoof.appversion.spoofAppVersionPatch -->
   <string name="morphe_spoof_app_version_title">Alkalmazásverzió hamisítása</string>
+  <string name="morphe_spoof_app_version_ai_hint">Hozza vissza az alkalmazás korábbi megjelenését és elrendezését</string>
   <string name="morphe_spoof_app_version_summary">A szervert tévedésbe vezeti, hogy egy régebbi alkalmazásverziót használ, ezzel helyreállítva a korábbi felhasználói felület funkcióit.</string>
   <string name="morphe_spoof_app_version_user_dialog_message">"Az alkalmazás verzióját régebbi verzióra hamisítjuk.
 
@@ -480,6 +488,7 @@ A megtekintett videó azonosítóját elküldjük a Return YouTube Dislike API-n
   <string name="morphe_change_start_page_entry_search">Keresés</string>
   <string name="morphe_change_start_page_entry_subscriptions">Feliratkozások</string>
   <string name="morphe_change_start_page_title">Kezdőlap</string>
+  <string name="morphe_change_start_page_ai_hint">Hogy melyik fülön vagy oldalon nyílik meg az alkalmazás, például az Előfizetések, a Feltárás vagy a Könyvtár</string>
   <string name="morphe_action_buttons_screen_title">Művelet gombok</string>
   <string name="morphe_flyout_menu_screen_title">Előugró menü</string>
   <string name="morphe_miniplayer_screen_title">Minilejátszó</string>
@@ -492,6 +501,7 @@ A megtekintett videó azonosítóját elküldjük a Return YouTube Dislike API-n
   <string name="morphe_download_force_4k_title">4K letöltési elérhetőség kényszerítése</string>
   <string name="morphe_glass_opacity_title">Üveg átlátszósága</string>
   <string name="morphe_header_logo_title">Fejléclogó</string>
+  <string name="morphe_header_logo_ai_hint">A kezdőképernyő bal felső sarkában található logó</string>
   <string name="morphe_hide_action_bar_title">Action bar elrejtése</string>
   <string name="morphe_hide_cast_button_title">Átküldés gomb elrejtése</string>
   <string name="morphe_hide_comments_button_title">Hozzászólások gomb elrejtése</string>

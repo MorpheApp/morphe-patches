@@ -139,6 +139,7 @@ Second \"item\" text"</string>
   <string name="morphe_keep_feed_position_summary">पोस्ट, इमेज किंवा व्हिडिओ बंद केल्यानंतर, उघडलेली पोस्ट वर नेण्याऐवजी फीड त्याच स्थितीत ठेवते</string>
   <!-- layout.flair.flairFiltersPatch -->
   <string name="morphe_flair_filters_title">फ्लेअर फिल्टर्स</string>
+  <string name="morphe_flair_filters_ai_hint">एका सबरेडिटमधील विशिष्ट विषय टॅग असलेल्या पोस्ट ब्लॉक करा किंवा म्यूट करा</string>
   <string name="morphe_flair_filters_summary">कम्युनिटीच्या फ्लेअर असलेल्या फीड पोस्ट्स लपवा. मॅचिंग करताना केस इग्नोर केला जाईल</string>
   <string name="morphe_flair_filters_hint">समुदाय::फ्लेअर</string>
   <string name="morphe_flair_filters_empty">कोणतेही फ्लेअर फिल्टर्स नाहीत</string>
@@ -267,6 +268,7 @@ Second \"item\" text"</string>
   <string name="morphe_swipe_up_for_comments_summary">मीडिया व्ह्यूअरमध्ये वर स्वाइप केल्यावर पुढील पोस्टऐवजी कमेंट्स उघडतात. पुढील पोस्टसाठी बाजूला स्वाइप करा</string>
   <!-- layout.modern.disableModernHomePatch -->
   <string name="morphe_disable_modern_home_title">आधुनिक होम UI अक्षम करा</string>
+  <string name="morphe_disable_modern_home_ai_hint">\'For You\' आणि \'Following\' टॅबशिवाय क्लासिक होम फीड लेआउट रिस्टोअर करा</string>
   <!-- layout.modern.hideHomeTabsPatch -->
   <string name="morphe_hide_following_tab_title">\'Following\' टॅब लपवा</string>
   <string name="morphe_hide_following_tab_summary">होम फीडमधील \'Following\' टॅब लपवते</string>
@@ -495,6 +497,7 @@ Second \"item\" text"</string>
   <string name="morphe_theme_accent_color_title">कस्टम ॲक्सेंट रंग</string>
   <string name="morphe_theme_accent_color_summary">लिंक्स, हायलाइट्स, अपवोट ऑरेंज आणि भरलेल्या बटणांचा रंग</string>
   <string name="morphe_theme_dark_title">डार्क थीम: मुख्य बॅकग्राउंड</string>
+  <string name="morphe_theme_dark_ai_hint">डार्क मोड पेजचा रंग बदला, ज्यामध्ये प्युअर ब्लॅक AMOLED किंवा Catppuccin चा समावेश आहे</string>
   <string name="morphe_theme_dark_summary">फीड्स, पोस्ट्स आणि कमेंट्सच्या मागे</string>
   <string name="morphe_theme_dark_color_title">सानुकूल गडद पार्श्वभूमी</string>
   <string name="morphe_theme_dark_color_summary">गडद थीमचा पार्श्वभूमी रंग</string>
@@ -520,6 +523,7 @@ Second \"item\" text"</string>
   <string name="morphe_video_pip_summary_on">पूर्ण स्क्रीन व्हिडिओ चालू असताना ॲप सोडल्यास तो एका लहान विंडोमध्ये उघडतो</string>
   <string name="morphe_video_pip_summary_off">तुम्ही ॲप सोडल्यास पूर्ण स्क्रीन व्हिडिओ थांबवले जातात</string>
   <string name="morphe_video_background_playback_title">बॅकग्राउंड प्लेबॅक</string>
+  <string name="morphe_video_background_playback_ai_hint">स्क्रीन ऑफ असताना किंवा ॲप्स बदलल्यानंतरही व्हिडिओ साउंड चालू ठेवा</string>
   <string name="morphe_video_background_playback_summary_on">जेव्हा कोणतीही लहान विंडो उघडत नाही, तेव्हा तुम्ही ॲप सोडल्यानंतरही चालू असलेला पूर्ण स्क्रीन व्हिडिओत आवाज येत राहतो. नोटिफिकेशनमधून तो पॉज करा</string>
   <string name="morphe_video_background_playback_summary_off">तुम्ही ॲप सोडल्यास पूर्ण स्क्रीन व्हिडिओ थांबतात</string>
   <string name="morphe_video_pip_skip_nsfw_title">NSFW व्हिडिओ वगळा</string>
@@ -662,4 +666,77 @@ Second \"item\" text"</string>
   <!-- Shared Reddit strings -->
   <string name="morphe_filters_saved">बदल लागू करण्यासाठी फीड रिफ्रेश करा</string>
   <!-- misc.assistant.settingsAssistantPatch -->
+  <string name="morphe_settings_assistant_hint">उदा. खालचा बार पारदर्शक करा, व्हिडिओ ऑटोप्ले होणे थांबवा</string>
+  <string name="morphe_settings_assistant_offtopic_note">मला फक्त %1$s ॲप कस्टमाइझ आणि मॉड करण्यासाठीच्या सेटिंग्ज मिळतात. \"प्रमोटेड पोस्ट लपवा\" किंवा \"बार पारदर्शक करा\" सारखे काहीतरी वापरून पहा.</string>
+  <string name="morphe_navigation_bar_tabs_ai_hint">एडीटर उघडतो: बटणे रीऑर्डर करण्यासाठी ड्रॅग करा, एक लपवण्यासाठी \'Remove\' वर टॅप करा, Search, Chat, Create किंवा Inbox परत आणण्यासाठी \'Add\' वापरा, किंवा कम्युनिटी शॉर्टकट जोडा. सेव्ह केल्यानंतर Reddit रीस्टार्ट करा.</string>
+  <string name="morphe_finer_text_size_ai_hint">८५% ते २००% पर्यंतच्या अधिक सूक्ष्म स्टेप्ससह Reddit चा टेक्स्ट साईझ स्लाइडर उघडते.</string>
+  <string name="morphe_reddit_builtin_dark_mode_title">डार्क मोड</string>
+  <string name="morphe_reddit_builtin_dark_mode_path">सेटिंग्ज &gt; डार्क मोड &gt; डार्क मोड</string>
+  <string name="morphe_reddit_builtin_dark_mode_does">Reddit ला लाईट आणि डार्क मोड दरम्यान स्विच करते.</string>
+  <string name="morphe_reddit_builtin_auto_dark_mode_title">ऑटो डार्क मोड</string>
+  <string name="morphe_reddit_builtin_auto_dark_mode_path">सेटिंग्ज &gt; डार्क मोड &gt; ऑटो डार्क मोड</string>
+  <string name="morphe_reddit_builtin_auto_dark_mode_does">तुमच्या फोनच्या डार्क मोडचे अनुसरण करते किंवा सूर्योदय आणि सूर्यास्ताच्या वेळी स्विच होते.</string>
+  <string name="morphe_reddit_builtin_themes_title">लाईट थीम आणि डार्क थीम</string>
+  <string name="morphe_reddit_builtin_themes_path">सेटिंग्ज &gt; डार्क मोड &gt; लाईट थीम / डार्क थीम</string>
+  <string name="morphe_reddit_builtin_themes_does">Reddit ची रंग थीम निवडते, जसे की Night किंवा Midnight (AMOLED).</string>
+  <string name="morphe_reddit_builtin_default_view_title">डिफॉल्ट व्ह्यू</string>
+  <string name="morphe_reddit_builtin_default_view_path">सेटिंग्ज &gt; व्ह्यू ऑप्शन्स &gt; डिफॉल्ट व्ह्यू</string>
+  <string name="morphe_reddit_builtin_default_view_does">फीड्स मोठ्या कार्ड्स किंवा कॉम्पॅक्ट रोज् म्हणून दर्शवते.</string>
+  <string name="morphe_reddit_builtin_thumbnails_title">थंबनेल्स</string>
+  <string name="morphe_reddit_builtin_thumbnails_path">सेटिंग्ज &gt; व्ह्यू ऑप्शन्स &gt; थंबनेल्स</string>
+  <string name="morphe_reddit_builtin_thumbnails_does">पोस्ट थंबनेल्ससाठी नेहमी दर्शवा, कधीही दर्शवू नका किंवा कम्युनिटीचे अनुसरण करा.</string>
+  <string name="morphe_reddit_builtin_show_mature_title">प्रौढ सामग्री दाखवा</string>
+  <string name="morphe_reddit_builtin_show_mature_path">सेटिंग्स &gt; व्ह्यू ऑप्शन्स &gt; प्रौढ सामग्री दाखवा</string>
+  <string name="morphe_reddit_builtin_show_mature_does">प्रौढ (NSFW) पोस्ट्स दाखवा किंवा लपवा. तुम्ही १८ वर्षांवरील आहात याची पुष्टी करणे आवश्यक आहे.</string>
+  <string name="morphe_reddit_builtin_blur_mature_title">प्रौढ मीडिया ब्लर करा</string>
+  <string name="morphe_reddit_builtin_blur_mature_path">सेटिंग्ज &gt; व्ह्यू ऑप्शन्स &gt; पाहण्यासाठी टॅप करेपर्यंत प्रौढ मीडिया ब्लर करा</string>
+  <string name="morphe_reddit_builtin_blur_mature_does">तुम्ही टॅप करेपर्यंत प्रौढ प्रतिमा आणि व्हिडिओ ब्लर करते.</string>
+  <string name="morphe_reddit_builtin_low_data_title">लो डेटा मोड</string>
+  <string name="morphe_reddit_builtin_low_data_path">सेटिंग्ज &gt; डेटा वापर &gt; लो डेटा मोड</string>
+  <string name="morphe_reddit_builtin_low_data_does">व्हिडिओ, प्रतिमा आणि अ‍ॅनिमेशनसाठी कमी डेटा वापरते.</string>
+  <string name="morphe_reddit_builtin_text_size_title">मजकूराचा आकार वाढवा</string>
+  <string name="morphe_reddit_builtin_text_size_path">सेटिंग्ज &gt; अ‍ॅक्सेसिबिलिटी &gt; मजकूराचा आकार वाढवा</string>
+  <string name="morphe_reddit_builtin_text_size_does">Reddit चा मजकूर मोठा किंवा लहान करते.</string>
+  <string name="morphe_reddit_builtin_autoplay_videos_title">व्हिडिओ प्रिव्ह्यू ऑटोप्ले करा</string>
+  <string name="morphe_reddit_builtin_autoplay_videos_path">सेटिंग्ज &gt; अ‍ॅक्सेसिबिलिटी &gt; मीडिया आणि अ‍ॅनिमेशन्स &gt; व्हिडिओ प्रिव्ह्यू ऑटोप्ले करा</string>
+  <string name="morphe_reddit_builtin_autoplay_videos_does">व्हिडिओ नेहमी, फक्त वाय-फायवर किंवा कधीच ऑटोमॅटिकली प्ले होतात.</string>
+  <string name="morphe_reddit_builtin_autoplay_gifs_title">अ‍ॅनिमेटेड इमेजेस ऑटोप्ले करा</string>
+  <string name="morphe_reddit_builtin_autoplay_gifs_path">सेटिंग्ज &gt; अ‍ॅक्सेसिबिलिटी &gt; मीडिया आणि अ‍ॅनिमेशन्स &gt; अ‍ॅनिमेटेड इमेजेस ऑटोप्ले करा</string>
+  <string name="morphe_reddit_builtin_autoplay_gifs_does">GIFs ऑटोमॅटिकली प्ले होतात.</string>
+  <string name="morphe_reddit_builtin_reduce_motion_title">मोशन कमी करा</string>
+  <string name="morphe_reddit_builtin_reduce_motion_path">सेटिंग्ज &gt; अ‍ॅक्सेसिबिलिटी &gt; मीडिया आणि अ‍ॅनिमेशन्स &gt; मोशन कमी करा</string>
+  <string name="morphe_reddit_builtin_reduce_motion_does">अनावश्यक अ‍ॅनिमेशन्स आणि स्क्रीन ट्रान्झिशन्स कमी करते.</string>
+  <string name="morphe_reddit_builtin_language_title">भाषा आणि भाषांतरे</string>
+  <string name="morphe_reddit_builtin_language_path">सेटिंग्ज &gt; भाषा सेटिंग्ज &gt; भाषा आणि भाषांतरे</string>
+  <string name="morphe_reddit_builtin_language_does">ॲपची भाषा, तुम्ही वाचत असलेल्या भाषा आणि भाषांतरे सेट करते.</string>
+  <string name="morphe_reddit_builtin_open_links_title">लिंक्स उघडा</string>
+  <string name="morphe_reddit_builtin_open_links_path">सेटिंग्ज &gt; प्रगत &gt; लिंक्स उघडा</string>
+  <string name="morphe_reddit_builtin_open_links_does">वेब लिंक्स Reddit मध्ये किंवा तुमच्या डिफॉल्ट ब्राउझरमध्ये उघडते.</string>
+  <string name="morphe_reddit_builtin_comment_sort_title">डिफॉल्ट कमेंट सॉर्ट</string>
+  <string name="morphe_reddit_builtin_comment_sort_path">सेटिंग्ज &gt; प्रगत &gt; डिफॉल्ट कमेंट सॉर्ट</string>
+  <string name="morphe_reddit_builtin_comment_sort_does">कमेंट्सना डिफॉल्टनुसार Best, Top, New, Old आणि इतर प्रकारे सॉर्ट करते.</string>
+  <string name="morphe_reddit_builtin_comment_jump_title">कमेंट जंप बटण</string>
+  <string name="morphe_reddit_builtin_comment_jump_path">सेटिंग्ज &gt; प्रगत &gt; कमेंट जंप बटण</string>
+  <string name="morphe_reddit_builtin_comment_jump_does">पुढील टॉप-लेव्हल कमेंटवर जाण्यासाठी बटण दर्शवते.</string>
+  <string name="morphe_reddit_builtin_keyword_highlights_title">कमेंट कीवर्ड हायलाइट्स</string>
+  <string name="morphe_reddit_builtin_keyword_highlights_path">सेटिंग्ज &gt; प्रगत &gt; कमेंट कीवर्ड हायलाइट्स</string>
+  <string name="morphe_reddit_builtin_keyword_highlights_does">कमेंट्समधील कीवर्ड हायलाइट करते ज्यावर तुम्ही शोधण्यासाठी टॅप करू शकता.</string>
+  <string name="morphe_reddit_builtin_image_attribution_title">सेव्ह केलेल्या इमेजचे एट्रिब्युशन</string>
+  <string name="morphe_reddit_builtin_image_attribution_path">सेटिंग्ज &gt; प्रगत &gt; सेव्ह केलेल्या इमेजचे एट्रिब्युशन</string>
+  <string name="morphe_reddit_builtin_image_attribution_does">तुम्ही सेव्ह केलेल्या किंवा शेअर केलेल्या इमेजेसना Reddit एट्रिब्युशन जोडते.</string>
+  <string name="morphe_reddit_builtin_notifications_title">सूचना</string>
+  <string name="morphe_reddit_builtin_notifications_path">सेटिंग्ज &gt; खाते सेटिंग्ज &gt; सूचना व्यवस्थापित करा</string>
+  <string name="morphe_reddit_builtin_notifications_does">कोणते संदेश आणि क्रियाकलाप तुम्हाला पुश किंवा इनबॉक्स सूचना पाठवतील हे निवडा.</string>
+  <string name="morphe_reddit_builtin_chat_permissions_title">चॅट परवानग्या</string>
+  <string name="morphe_reddit_builtin_chat_permissions_path">सेटिंग्ज &gt; खाते सेटिंग्ज &gt; चॅट परवानग्या</string>
+  <string name="morphe_reddit_builtin_chat_permissions_does">तुम्हाला चॅट्स आणि चॅट विनंत्या कोण पाठवू शकते याचे नियंत्रण करा.</string>
+  <string name="morphe_reddit_builtin_muted_communities_title">म्युट केलेले समुदाय</string>
+  <string name="morphe_reddit_builtin_muted_communities_path">सेटिंग्ज &gt; खाते सेटिंग्ज &gt; म्युट केलेले समुदाय व्यवस्थापित करा</string>
+  <string name="morphe_reddit_builtin_muted_communities_does">तुम्ही म्यूट केलेल्या समुदायांची यादी दाखवते जेणेकरून ते तुमच्या फीडमधून बाहेर राहतील.</string>
+  <string name="morphe_reddit_builtin_blocked_accounts_title">ब्लॉक केलेली खाती</string>
+  <string name="morphe_reddit_builtin_blocked_accounts_path">सेटिंग्ज &gt; खाते सेटिंग्ज &gt; ब्लॉक केलेली खाती व्यवस्थापित करा</string>
+  <string name="morphe_reddit_builtin_blocked_accounts_does">तुम्ही ब्लॉक केलेल्या खात्यांची यादी दाखवते आणि त्यांना अनब्लॉक करते.</string>
+  <string name="morphe_reddit_builtin_account_title">खाते सेटिंग्ज</string>
+  <string name="morphe_reddit_builtin_account_path">सेटिंग्ज &gt; खाते सेटिंग्ज</string>
+  <string name="morphe_reddit_builtin_account_does">ईमेल, पासवर्ड, कनेक्ट केलेली खाती आणि लोकेशन.</string>
 </resources>

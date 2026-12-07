@@ -258,6 +258,21 @@ Uitvoergids: %s"</string>
   <string name="morphe_mark_as_watched_flyout_action">Merk as gekyk</string>
   <string name="morphe_mark_as_watched_done">Gemerke as gekyk</string>
   <string name="morphe_mark_as_watched_failed">Kon nie as gekyk merk nie</string>
+  <!-- interaction.videobookmarks.videoBookmarksPatch -->
+  <string name="morphe_video_bookmarks_button_title">Wys Boekmerk-knoppie</string>
+  <string name="morphe_video_bookmarks_button_summary">Tik om die huidige tyd van die video te boekmerk, tik en hou in om die boekmerke van die video te wys</string>
+  <string name="morphe_video_bookmarks_library_button_title">Wys Alle boekmerke-knoppie</string>
+  <string name="morphe_video_bookmarks_library_button_summary">Tik om die boekmerke van alle video\'s te wys</string>
+  <string name="morphe_video_bookmarks_library_title">Alle boekmerke</string>
+  <string name="morphe_video_bookmarks_library_summary">Wys, hernoem en skrap die boekmerke van alle video\'s</string>
+  <string name="morphe_video_bookmarks_title">Boekmerke</string>
+  <string name="morphe_video_bookmarks_search_hint">Soek video\'s en boekmerke</string>
+  <string name="morphe_video_bookmarks_empty">Geen bladmerkies nog nie. Tik op die Bladmerkie-knoppie in die videospeler om die huidige tyd te merk</string>
+  <string name="morphe_video_bookmarks_no_results">Geen bladmerkies gevind nie</string>
+  <string name="morphe_video_bookmarks_added">%s gemerk</string>
+  <string name="morphe_video_bookmarks_already_added">Reeds gemerk by %s</string>
+  <string name="morphe_video_bookmarks_label_hint">Bladmerkienaam</string>
+  <string name="morphe_video_bookmarks_delete">Vee uit</string>
   <!-- interaction.nativeplaylistqueue.nativePlaylistQueuePatch -->
   <string name="morphe_native_playlist_queue_clear">Maak wagtelys skoon</string>
   <string name="morphe_native_playlist_queue_cleared">Wagtelys skoongemaak</string>
@@ -852,6 +867,7 @@ Ontdekking stuur die video-ID, nie YouTube-koekies of rekeningbesonderhede nie. 
   <string name="morphe_copy_transcript_timestamps_summary">Elke reël van \'n gekopieerde transkripsie begin met sy tydstempel</string>
   <string name="morphe_copy_transcript_chapters_title">Sluit hoofstukke in</string>
   <string name="morphe_copy_transcript_chapters_summary">\'n Gekopieerde transkripsie het die titel van elke hoofstuk voor sy lyne</string>
+  <string name="morphe_copy_transcript_chapter_number">Hoofstuk %1$d</string>
   <string name="morphe_copy_transcript_language_title">Taal</string>
   <string name="morphe_copy_transcript_auto_generated">%s (outomaties gegenereer)</string>
   <!-- layout.captions.preferredCaptionLanguagePatch -->
@@ -1099,6 +1115,8 @@ Automotive-uitleg
   <string name="morphe_enhanced_ambient_mode_smoothing_summary">Hoe lank die lig neem om die video te volg. Met 0 volg dit die video nou</string>
   <string name="morphe_enhanced_ambient_mode_strength_title">Ligsterkte</string>
   <string name="morphe_enhanced_ambient_mode_strength_summary">Hoe sterk die lig op die horlosiebladsy en die swart stroke is</string>
+  <string name="morphe_interface_ambient_colors_title">Koppelvlak-omgewingskleure</string>
+  <string name="morphe_interface_ambient_colors_summary">Kleur die bokant van die tuis- en kanaalbladsye met \'n sagte gloed vanaf hul miniature, banier of avatar</string>
   <string name="morphe_shorts_ambient_mode_title">Shorts-omgewingsmodus</string>
   <string name="morphe_shorts_ambient_mode_summary">Vul die donker areas rondom Shorts met \'n sagte gloed in die kleure van die video</string>
   <!-- layout.hide.autoplaypreview.hideAutoplayPreviewPatch -->
@@ -1964,6 +1982,9 @@ Die lys word van GitHub afgelaai en video's word op jou toestel gefiltreer"</str
   <!-- misc.playercontrols.legacyPlayerControlsPatch -->
   <string name="morphe_restore_old_player_buttons_title">Herstel ou spelerknoppiestyl</string>
   <string name="morphe_restore_old_player_buttons_summary">Herstel die vet videospelerkontroles na die ouer, dunner visuele styl</string>
+  <!-- misc.privacy.disablePostHistoryPatch -->
+  <string name="morphe_disable_post_history_title">Deaktiveer plasingeskiedenis</string>
+  <string name="morphe_disable_post_history_summary">Gemeenskapsplasings wat jy oopmaak of verbyblaai, word nie by jou YouTube-geskiedenis gevoeg nie</string>
   <!-- misc.privacy.ghostplay.ghostPlayPatch -->
   <string name="morphe_ghost_play_screen_title">Spookmodus</string>
   <string name="morphe_ghost_play_screen_ai_hint">Privaat inkognito-terugspeeling wat jou kyke uit die geskiedenis en voer-voorstelle hou</string>

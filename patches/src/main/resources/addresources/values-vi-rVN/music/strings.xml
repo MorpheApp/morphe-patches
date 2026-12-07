@@ -562,17 +562,22 @@ Tạm dừng crossfade để xem video ca nhạc có thể khiến một số vi
 Cơ sở dữ liệu được cấp phép theo Giấy phép Cơ sở Dữ liệu Mở ODC (ODbL). Các mục từ Soul Over AI của xoundbyte được cấp phép theo CC BY 4.0. Không liên kết với hoặc được xác nhận bởi SoundProof hoặc Soul Over AI."</string>
   <!-- layout.animatedartwork.animatedArtworkPatch -->
   <string name="morphe_music_animated_artwork_screen_title">Tác phẩm nghệ thuật động</string>
-  <string name="morphe_music_animated_artwork_screen_summary">Hiển thị tác phẩm nghệ thuật động của Spotify và Apple Music trong trình phát</string>
+  <string name="morphe_music_animated_artwork_screen_summary">Hiển thị tác phẩm nghệ thuật hoạt hình của Spotify, Apple Music và Yandex Music trong trình phát</string>
   <string name="morphe_music_spotify_canvas_title">Spotify Canvas</string>
-  <string name="morphe_music_spotify_canvas_summary">Hiển thị Spotify Canvas của bài hát làm nền của trình phát, nếu bài hát có sẵn. Yêu cầu mã token Spotify. Tiêu đề và nghệ sĩ của mỗi bài hát sẽ được gửi đến Spotify</string>
+  <string name="morphe_music_spotify_canvas_summary">Hiển thị Spotify Canvas của bài hát làm nền của trình phát, nếu bài hát có. Yêu cầu mã thông báo Spotify</string>
   <string name="morphe_music_animated_artwork_spotify_token_title">Token Spotify</string>
   <string name="morphe_music_animated_artwork_spotify_token_summary">Cookie sp_dc của Spotify. Lời bài hát Spotify sử dụng cùng một token này</string>
   <string name="morphe_music_animated_artwork_spotify_token_summary_rejected">Spotify không còn chấp nhận token này. Nhấn để dán cookie sp_dc mới</string>
+  <string name="morphe_music_yandex_music_video_shot_title">Đoạn video Yandex Music</string>
+  <string name="morphe_music_yandex_music_video_shot_summary">Hiển thị đoạn video của Yandex Music làm nền của trình phát, nếu bài hát có. Không có sẵn ở tất cả các quốc gia</string>
+  <string name="morphe_music_artwork_background_brightness_title">Độ sáng video nền</string>
   <string name="morphe_music_apple_music_artwork_title">Ảnh bìa động Apple Music</string>
-  <string name="morphe_music_apple_music_artwork_summary">Hiển thị ảnh bìa album động của Apple Music trong trình phát, nếu album đó có. Tiêu đề, nghệ sĩ và album của mỗi bài hát sẽ được gửi đến Apple Music</string>
+  <string name="morphe_music_apple_music_artwork_summary">Hiển thị tác phẩm nghệ thuật album hoạt hình của Apple Music trong trình phát, nếu album có</string>
   <string name="morphe_music_animated_artwork_priority_title">Tác phẩm nghệ thuật ưu tiên</string>
   <string name="morphe_music_animated_artwork_priority_entry_spotify_canvas">Spotify Canvas</string>
   <string name="morphe_music_animated_artwork_priority_entry_apple_music">Apple Music</string>
+  <string name="morphe_music_animated_artwork_priority_entry_yandex_music">Yandex Music</string>
+  <string name="morphe_music_animated_artwork_about_summary">&lt;b&gt;Spotify Canvas&lt;/b&gt;&lt;br&gt;Hiển thị video Canvas lặp lại làm nền trình phát. Sử dụng mã thông báo Spotify của bạn, tương tự như lời bài hát Spotify.&lt;br&gt;&lt;br&gt;&lt;b&gt;Ảnh bìa Apple Music&lt;/b&gt;&lt;br&gt;Hiển thị ảnh bìa album động đè lên ảnh bìa trình phát.&lt;br&gt;&lt;br&gt;&lt;b&gt;Video ngắn Yandex Music&lt;/b&gt;&lt;br&gt;Hiển thị đoạn video ngắn lặp lại làm nền trình phát. Không cần tài khoản, nhưng Yandex Music không khả dụng ở tất cả các quốc gia.&lt;br&gt;&lt;br&gt;&lt;b&gt;Ảnh bìa ưu tiên&lt;/b&gt;&lt;br&gt;Nếu bật nhiều hơn một tùy chọn, ảnh bìa ưu tiên sẽ được sử dụng khi bài hát có sẵn. Ảnh bìa động sẽ không hiển thị khi trình phát đang phát video.&lt;br&gt;&lt;br&gt;&lt;b&gt;Miễn trừ trách nhiệm&lt;/b&gt;&lt;br&gt;Spotify Canvas sử dụng API Spotify không chính thức với tài khoản Spotify của bạn. Hãy thận trọng khi sử dụng.</string>
   <!-- layout.lyrics.lyricsPatch -->
   <string name="morphe_music_lyrics_device_unavailable">Lời bài hát không khả dụng cho tệp thiết bị này.</string>
   <string name="morphe_music_lyrics_enabled_title">Dùng lời nhạc từ bên thứ ba</string>
@@ -656,6 +661,9 @@ Cột đầu tiên là từ, cột thứ hai là cách đọc; các cột và d�
   <string name="morphe_music_lyrics_cache_offsets_cleared">Đã xóa các độ lệch tạm thời</string>
   <string name="morphe_music_lyrics_cache_confirm_all">Xóa %1$s MB (%2$s mục) tất cả dữ liệu lời bài hát lưu trong bộ nhớ đệm trên thiết bị này?</string>
   <string name="morphe_music_token_dialog_get_token">Lấy mã truy cập</string>
+  <string name="morphe_music_token_dialog_log_in">Đăng nhập</string>
+  <string name="morphe_music_cookie_login_continue">Tiếp</string>
+  <string name="morphe_music_cookie_login_no_webview">Android System WebView không khả dụng. Hãy cài đặt hoặc bật nó để đăng nhập</string>
   <string name="morphe_music_apple_music_token_title">Mã thông tin người dùng Apple Music</string>
   <string name="morphe_music_apple_music_token_dialog_instruction">"Dán cookie media-user-token từ music.apple.com.
 
@@ -667,17 +675,31 @@ Các bước:
   <string name="morphe_music_apple_music_token_toast_cleared">Apple Music: đã xóa media-user-token</string>
   <string name="morphe_music_apple_music_token_toast_invalid">Apple Music: token media-user không hợp lệ - vui lòng kiểm tra và thử lại</string>
   <string name="morphe_music_spotify_token_title">Spotify SpDc</string>
-  <string name="morphe_music_spotify_token_dialog_instruction">"Dán cookie sp_dc từ Spotify.
+  <string name="morphe_music_spotify_token_dialog_instruction">"Nhấn Đăng nhập để đăng nhập vào Spotify, hoặc dán cookie sp_dc từ Spotify.
 
-Các bước:
+Các bước để dán cookie:
 1. Đăng nhập tại open.spotify.com
 2. Mở DevTools → Application → Cookies → open.spotify.com
 3. Sao chép giá trị của \"sp_dc\""</string>
+  <string name="morphe_music_spotify_login_title">Đăng nhập vào Spotify</string>
+  <string name="morphe_music_spotify_login_confirm">"Trang đăng nhập Spotify sẽ mở trong ứng dụng này, và cookie sp_dc sẽ được lưu sau khi bạn đăng nhập.
+
+Việc sử dụng tài khoản Spotify theo cách này không được chấp thuận bởi các điều khoản sử dụng của Spotify, và Spotify có thể chặn hoặc vô hiệu hóa tài khoản.
+
+Đăng nhập bằng email và mật khẩu hoặc mã đăng nhập. Đăng nhập bằng Google, Facebook hoặc Apple có thể không hoạt động ở đây."</string>
   <string name="morphe_music_spotify_token_toast_saved">Spotify: đã lưu sp_dc</string>
   <string name="morphe_music_spotify_token_toast_cleared">Spotify: đã xóa sp_dc</string>
   <string name="morphe_music_spotify_token_toast_rejected">Spotify: sp_dc không còn hoạt động. Hãy dán mã mới vào phần cài đặt</string>
   <string name="morphe_music_spotify_token_toast_invalid">Spotify: sp_dc không hợp lệ - vui lòng kiểm tra và thử lại</string>
   <string name="morphe_music_apple_token_optional_hint">Token Apple Music là tùy chọn. Nếu không có nó, Lyrically sẽ được dùng làm phương án dự phòng.</string>
+  <string name="morphe_music_spicylyrics_key_title">Khóa client Spicy Lyrics</string>
+  <string name="morphe_music_spicylyrics_key_dialog_instruction">"Thêm Morphe từ danh mục ứng dụng Spicy Lyrics, sau đó dán khóa client bạn nhận được.
+
+Sử dụng khóa có thể công khai (sl_pk_...). Tuyệt đối không nhập khóa bí mật (sl_sk_...) - các khóa bí mật phải được lưu trữ trên máy chủ."</string>
+  <string name="morphe_music_spicylyrics_key_toast_saved">Spicy Lyrics: đã lưu khóa client</string>
+  <string name="morphe_music_spicylyrics_key_toast_cleared">Spicy Lyrics: đã xóa khóa client</string>
+  <string name="morphe_music_spicylyrics_key_toast_invalid">Spicy Lyrics: mã khóa client không hợp lệ - hãy sử dụng mã khóa công khai bắt đầu bằng sl_pk_</string>
+  <string name="morphe_music_spicylyrics_key_optional_hint">Mã khóa là tùy chọn. Nếu không có, RMM Revival sẽ được sử dụng làm phương án dự phòng</string>
   <string name="morphe_music_deezer_arl_title">Deezer ARL</string>
   <string name="morphe_music_deezer_arl_dialog_instruction">"Dán cookie arl từ Deezer.
 
@@ -730,7 +752,7 @@ Cookie bắt buộc: SID, HSID, SSID, SAPISID, __Secure-3PAPISID, __Secure-1PAPI
   <string name="morphe_music_lyrics_fullscreen_exit">Thoát toàn màn hình</string>
   <string name="morphe_music_lyrics_allow_transliteration_title">Cho phép phiên âm</string>
   <string name="morphe_music_lyrics_allow_transliteration_summary">Cho phép các âm đọc không phải La-tinh từ nguồn lời bài hát; khi tắt, chỉ giữ lại các chữ cái La-tinh, chữ cái có dấu thanh và chữ số thanh</string>
-  <string name="morphe_music_lyrics_local_romanization_summary">Đọc từng từ của lời bài hát có thời gian (đồng bộ từ trên); tiếng Hàn không cần tải xuống; mười bốn kịch bản chia sẻ một lần tải xuống CLDR; ký tự Hán được đọc bởi Danh sách từ Rime khi bảng từ của nó bao phủ ngôn ngữ đó</string>
+  <string name="morphe_music_lyrics_local_romanization_summary">Đọc từng từ của lời bài hát theo thời gian (bật đồng bộ từ); tiếng Hàn không cần tải xuống; hai mươi ba bộ chữ dùng chung một bản tải xuống CLDR; các ký tự Hán được đọc bởi Rime Wordlist khi bảng từ của nó bao gồm ngôn ngữ đó</string>
   <string name="morphe_music_lyrics_local_romanization_download_started">Đang tải xuống từ điển âm đọc…</string>
   <string name="morphe_music_lyrics_local_romanization_dict_ready">Cách đọc đã sẵn sàng (%s mục)</string>
   <string name="morphe_music_lyrics_local_romanization_dict_failed">Tải xuống thất bại - hãy tắt và bật lại để thử lại</string>
@@ -741,6 +763,9 @@ Cookie bắt buộc: SID, HSID, SSID, SAPISID, __Secure-3PAPISID, __Secure-1PAPI
   <string name="morphe_music_lyrics_japanese_dict_engine_title">Thứ tự ưu tiên &amp; dự phòng</string>
   <string name="morphe_music_lyrics_japanese_engine_kuromoji_first">Ưu tiên Kuromoji (dự phòng SudachiDict)</string>
   <string name="morphe_music_lyrics_japanese_engine_sudachi_first">Ưu tiên SudachiDict (dự phòng Kuromoji)</string>
+  <string name="morphe_music_lyrics_cldr_style_title">Kiểu đọc CLDR</string>
+  <string name="morphe_music_lyrics_cldr_style_bgn_first">Ưu tiên BGN/PCGN (đọc thông thường, không có dấu học thuật)</string>
+  <string name="morphe_music_lyrics_cldr_style_standard_first">Ưu tiên tiêu chuẩn CLDR (phiên âm học thuật)</string>
   <string name="morphe_music_lyrics_custom_font_title">Phông chữ lời bài hát tùy chỉnh</string>
   <string name="morphe_music_lyrics_custom_font_summary_default">Phông chữ hệ thống mặc định (nhấn để tải lên tệp phông chữ .ttf hoặc .otf)</string>
   <string name="morphe_music_lyrics_custom_font_summary_active">Phông chữ đang hoạt động: %s</string>
@@ -825,9 +850,10 @@ Cookie bắt buộc: SID, HSID, SSID, SAPISID, __Secure-3PAPISID, __Secure-1PAPI
   <string name="morphe_music_lyrics_local_romanization_dict_unidict">Ký tự Trung Quốc và Quảng Đông (UniDict, ~8 MB)</string>
   <string name="morphe_music_lyrics_local_romanization_dict_chinese">Từ tiếng Trung (pinyin-pro, ~17 MB)</string>
   <string name="morphe_music_lyrics_local_romanization_dict_jieba">Phân đoạn từ tiếng Trung (jieba, ~5 MB)</string>
-  <string name="morphe_music_lyrics_local_romanization_dict_cldr">Phiên âm ngôn ngữ Hy Lạp, Cyrillic Slavơ (bao gồm Nga, Ukraina, Bungari, Serbia, Belarus, Macedonia), Georgia, Armenia, Hebrew, Ả Rập, Amharic và Syriac (CLDR, ~0.5 MB)</string>
+  <string name="morphe_music_lyrics_local_romanization_dict_cldr">Phiên âm tiếng Hy Lạp, tiếng Slav Cyrillic (bao gồm tiếng Nga, tiếng Ukraina, tiếng Bulgaria, tiếng Serbia, tiếng Belarus, tiếng Macedonia), tiếng Georgia, tiếng Armenia, tiếng Do Thái, tiếng Ả Rập, tiếng Amharic, tiếng Syriac và chín chữ viết Ấn Độ (Devanagari, Bengali, Gujarati, Gurmukhi, Kannada, Malayalam, Oriya, Tamil, Telugu); tùy chọn phong cách đọc BGN/PCGN (CLDR, ~0,5 MB)</string>
   <string name="morphe_music_lyrics_local_romanization_dict_stopwords_iso">Stopwords ISO: các từ chức năng cho 58 ngôn ngữ, được sử dụng bởi word cloud (~0.2 MB)</string>
   <string name="morphe_music_lyrics_local_romanization_dict_proper_nouns">Danh từ riêng: tên người, địa điểm và tổ chức trong hơn 400 ngôn ngữ, được sử dụng bởi word cloud (~68 MB)</string>
+  <string name="morphe_music_lyrics_local_romanization_dict_thai">Từ tiếng Thái cho phân đoạn cục bộ + RTGS (PyThaiNLP words_th, ~1 MB)</string>
   <string name="morphe_music_lyrics_local_romanization_dict_building">Đang đọc %1$s: %2$s%%</string>
   <string name="morphe_music_lyrics_show_refresh_button_title">Hiển thị nút Làm mới</string>
   <string name="morphe_music_lyrics_show_refresh_button_summary">Chạm để chuyển sang ứng viên lời tiếp theo; nhấn giữ để tìm kiếm lời theo tên bài hát và nghệ sĩ</string>
@@ -917,8 +943,8 @@ Chia định dạng bản nhạc đã điền thành các khung hình xoay vòng
   <string name="morphe_music_lyrics_text_filter_summary">Biểu thức chính quy chỉ áp dụng cho văn bản lời bài hát gốc (không phải bản dịch hoặc chuyển tự). Để trống để vô hiệu hóa</string>
   <string name="morphe_music_lyrics_credit_line_regex_title">Đánh dấu dòng thông tin</string>
   <string name="morphe_music_lyrics_credit_line_regex_summary">Nếu lời bài hát bị lọc sai xuống cuối, hãy điều chỉnh hoặc xóa mục này. Các dấu hiệu phân tách bằng dấu phẩy: các dòng chứa dấu hiệu theo sau bởi dấu hai chấm sẽ được hiển thị dưới dạng thông tin ghi công ở cuối. Để trống để vô hiệu hóa</string>
-  <string name="morphe_music_lyrics_force_capitalize_title">Viết hoa chữ cái đầu</string>
-  <string name="morphe_music_lyrics_force_capitalize_summary">Viết hoa chữ cái đầu của mỗi dòng lời bài hát</string>
+  <string name="morphe_music_lyrics_force_capitalize_title">Chuẩn hóa văn bản</string>
+  <string name="morphe_music_lyrics_force_capitalize_summary">Chuẩn hóa viết hoa lời bài hát: chữ cái đầu tiên của mỗi dòng, đại từ \"I\" và các từ viết tắt Latinh, Cyrillic và Hy Lạp phổ biến, trong khi giữ i.e./e.g./т.д./π.χ. viết thường và không thay đổi các từ cố tình viết hoa hỗn hợp</string>
   <string name="morphe_music_lyrics_strip_trailing_punctuation_title">Xóa dấu câu ở cuối</string>
   <string name="morphe_music_lyrics_strip_trailing_punctuation_summary">Xóa dấu chấm, dấu phẩy, dấu hai chấm và dấu chấm phẩy ở cuối các dòng lời bài hát. Dấu hỏi, dấu chấm than, dấu ba chấm, dấu ngoặc kép và dấu ngoặc đơn được giữ nguyên</string>
   <string name="morphe_music_lyrics_han_form_title">Chuyển đổi hình thức tiếng Trung</string>
@@ -948,6 +974,7 @@ Nhấn đúp vào bên dưới để ghi lại một phân đoạn SponsorBlock"
   <string name="morphe_music_lyrics_romanization_target_language">"Ngôn ngữ đích của phiên âm latin hoặc chuyển tự:
 %s"</string>
   <string name="morphe_music_lyrics_translate_failed">Không thể dịch lời bài hát</string>
+  <string name="morphe_music_lyrics_translate_failed_reason">Không thể dịch lời bài hát: %s</string>
   <string name="morphe_music_lyrics_romanize_hide">Đã chuyển tự</string>
   <string name="morphe_romanize_language_DEFAULT">Tự động</string>
   <string name="morphe_music_lyrics_romanizing">Đang chuyển tự…</string>
@@ -984,6 +1011,7 @@ Lời bài hát đến từ các dịch vụ bên thứ ba không liên quan, t�
   <string name="morphe_music_lyrics_source_advice_summary">Chỉ kích hoạt các nhà cung cấp bạn sử dụng, hoặc giữ mặc định - các yêu cầu liên tục có thể làm quá tải các trang lời bài hát cộng đồng nhỏ</string>
   <string name="morphe_music_lyrics_hide_info_title">Ẩn dòng ghi công</string>
   <string name="morphe_music_lyrics_hide_info_summary">Ẩn dòng ghi công hiển thị bên dưới lời bài hát</string>
+  <string name="morphe_music_lyrics_save_not_allowed">Spicy Lyrics không cho phép xuất lời bài hát ra tệp</string>
   <string name="morphe_music_lyrics_swap_trans_roma_title">Hoán đổi bản dịch và chuyển tự</string>
   <string name="morphe_music_lyrics_swap_trans_roma_summary">Di chuyển bản dịch lên trên lời bài hát; phần phiên âm và La-tinh hóa vẫn ở bên dưới</string>
   <string name="morphe_music_lyrics_alignment_mode_title">Căn lề lời bài hát</string>
@@ -1006,6 +1034,7 @@ Lời bài hát đến từ các dịch vụ bên thứ ba không liên quan, t�
   <string name="morphe_music_lyrics_ai_prompt_dialog_hint">Trình giữ chỗ: {task}, {language}, {title}, {artist}, {count}, {lines}. Những trình giữ chỗ không xác định sẽ được giữ nguyên như khi nhập</string>
   <string name="morphe_music_lyrics_ai_prompt_toast_endpoint_invalid">Đã lưu cài đặt, nhưng điểm cuối AI hiện chưa khả dụng</string>
   <string name="morphe_music_lyrics_ai_config_toast_saved">Đã lưu cài đặt</string>
+  <string name="morphe_music_lyrics_ai_config_toast_slot_saved">Đã lưu vào khe %1$s</string>
   <string name="morphe_music_lyrics_ai_config_toast_reset">Đặt lại cài đặt về mặc định</string>
   <string name="morphe_music_lyrics_ai_config_status_invalid_url">URL cơ sở phải bắt đầu bằng http:// hoặc https://</string>
   <string name="morphe_music_lyrics_ai_config_status_invalid">Cài đặt chưa đầy đủ hoặc bị nhà cung cấp từ chối</string>
@@ -1028,8 +1057,11 @@ Lời bài hát đến từ các dịch vụ bên thứ ba không liên quan, t�
   <string name="morphe_music_lyrics_ai_config_extra_headers_label">Tiêu đề yêu cầu bổ sung (JSON tùy chọn)</string>
   <string name="morphe_music_lyrics_ai_config_extra_headers_hint">Trích dẫn tên và giá trị, ví dụ {\"api-key\": \"abc\"}. Giá trị không được trích dẫn chứa / : hoặc số sẽ bị từ chối. Giá trị rỗng sẽ xóa tiêu đề.</string>
   <string name="morphe_music_lyrics_ai_config_extra_body_hint">Trích dẫn tên và giá trị, ví dụ {\"temperature\": 0.3}. Giá trị không được trích dẫn chứa / hoặc : sẽ bị từ chối. Model và tin nhắn không thể được đặt ở đây.</string>
+  <string name="morphe_music_lyrics_ai_config_protocol_label">Giao thức</string>
+  <string name="morphe_music_lyrics_ai_config_protocol_title">Chọn giao thức</string>
   <string name="morphe_music_lyrics_ai_config_reasoning_effort">Nỗ lực suy luận</string>
   <string name="morphe_music_lyrics_ai_config_reasoning_effort_default">Mặc định</string>
+  <string name="morphe_music_lyrics_ai_config_reasoning_effort_xhigh">Rất cao</string>
   <string name="morphe_music_lyrics_ai_config_deepl_key_label">Khóa xác thực (Miễn phí hoặc Pro)</string>
   <string name="morphe_music_lyrics_ai_section_failed">AI không thể phát hiện các đoạn cho bản nhạc này</string>
   <string name="morphe_music_lyrics_ai_section_detecting">Đang phát hiện</string>
@@ -1134,9 +1166,8 @@ Nếu bài hát không hiển thị, hãy bật \"Chia sẻ hoạt động đư�
   <string name="morphe_music_smart_loudness_auto_limit_summary">Giới hạn mức tăng ở +2 dB. Mức tăng cao hơn mức này cần phải được xác nhận</string>
   <string name="morphe_music_smart_loudness_confirm_gain">Tăng các bài hát nhỏ lên đến +%s dB? Các đoạn âm thanh lớn sẽ được nén và Crossfade giới hạn các bài hát chồng chéo, nhưng âm thanh vẫn có thể bị xén và méo tiếng.</string>
   <string name="morphe_music_smart_loudness_song_boost">Tăng âm lượng bài hát</string>
-  <string name="morphe_music_smart_loudness_song_boost_summary">Tăng âm lượng của tất cả bài hát, lên đến gấp đôi biên độ (+6 dB). Các đoạn âm thanh lớn sẽ được nén</string>
-  <string name="morphe_music_smart_loudness_song_boost_confirm">Tăng tất cả bài hát thêm %s%%? Các đoạn âm thanh lớn sẽ được nén, nhưng âm thanh vẫn có thể bị méo. Âm lượng cao có thể gây hại cho thính giác, loa và tai nghe của bạn.</string>
-  <string name="morphe_music_smart_loudness_confirm_gain">Tăng âm lượng các bài hát nhỏ lên đến +%1$s dB? Các phần âm thanh lớn sẽ được nén và Crossfade giới hạn các bài hát chồng chéo, nhưng âm thanh vẫn có thể bị xén và méo.</string>
+  <string name="morphe_music_smart_loudness_song_boost_summary">Yêu cầu biên độ tín hiệu lên đến gấp đôi (+6 dB). Độ lợi cao hơn có thể gây hiện tượng xén tín hiệu, đặc biệt là đối với các bản nhạc lớn.</string>
+  <string name="morphe_music_smart_loudness_song_boost_confirm">Tăng cường tất cả các bài hát thêm %s%%? Độ lợi cao hơn có thể gây xén tín hiệu và biến dạng. Âm lượng cao có thể gây tổn hại cho thính giác, loa và tai nghe của bạn.</string>
   <!-- interaction.downloads.smartDownloadsPatch -->
   <string name="morphe_music_smart_downloads_screen_title">Tải xuống thông minh</string>
   <string name="morphe_music_smart_downloads_screen_summary">Tự động tải xuống những bài hát bạn thường xuyên phát</string>

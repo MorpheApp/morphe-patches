@@ -139,6 +139,7 @@ Second \"item\" text"</string>
   <string name="morphe_keep_feed_position_summary">Жазбаны, кескінді немесе бейнені жапқаннан кейін, ашылған жазбаны жоғарыға жылжытудың орнына, лентаны сол позициясында сақтайды</string>
   <!-- layout.flair.flairFiltersPatch -->
   <string name="morphe_flair_filters_title">Флейр сүзгілері</string>
+  <string name="morphe_flair_filters_ai_hint">Subreddit-тегіндегі белгілі бір тақырып тагтері бар жазбаларды бұғаттаңыз немесе дыбысын өшіріңіз</string>
   <string name="morphe_flair_filters_summary">Қауымдастық флейрі бар лента жазбаларын жасыру. Сәйкестік регистрге тәуелсіз</string>
   <string name="morphe_flair_filters_hint">қауымдастық::белгілегіш</string>
   <string name="morphe_flair_filters_empty">Флейр сүзгілері жоқ</string>
@@ -267,6 +268,7 @@ Second \"item\" text"</string>
   <string name="morphe_swipe_up_for_comments_summary">Медиа қарағышта жоғары сырғыту келесі жазбаның орнына пікірлерді ашады. Келесі жазбаға өту үшін бүйірге сырғытыңыз</string>
   <!-- layout.modern.disableModernHomePatch -->
   <string name="morphe_disable_modern_home_title">Заманауи басты бет UI-ін өшіру</string>
+  <string name="morphe_disable_modern_home_ai_hint">\"Сіз үшін\" және \"Жазылымдар\" қойындылары жоқ классикалық Басты бет лентасының іргетасына қайтыңыз</string>
   <!-- layout.modern.hideHomeTabsPatch -->
   <string name="morphe_hide_following_tab_title">«Жазылулар» қойындысын жасыру</string>
   <string name="morphe_hide_following_tab_summary">Басты лентаның \"Жазылулар\" қойындысын жасырады</string>
@@ -495,6 +497,7 @@ Second \"item\" text"</string>
   <string name="morphe_theme_accent_color_title">Жеке accent түсі</string>
   <string name="morphe_theme_accent_color_summary">Сілтемелердің, ерекшелеулердің, дауыс беру қызғылт сары түсінің және толтырылған батырмалардың түсі</string>
   <string name="morphe_theme_dark_title">Қараңғы тақырып: негізгі фон</string>
+  <string name="morphe_theme_dark_ai_hint">Қара режимнің бет түсін өзгертіңіз, соның ішінде таза қара AMOLED немесе Catppuccin</string>
   <string name="morphe_theme_dark_summary">Ленталардың, жазбалардың және пікірлердің артында</string>
   <string name="morphe_theme_dark_color_title">Теңшелетін қою фон</string>
   <string name="morphe_theme_dark_color_summary">Қою тақырыптың фон түсі</string>
@@ -520,6 +523,7 @@ Second \"item\" text"</string>
   <string name="morphe_video_pip_summary_on">Толық экранды бейне ойнатылып тұрғанда қосымшадан шыққанда, ол кіші терезеде ашылады</string>
   <string name="morphe_video_pip_summary_off">Қосымшадан шыққанда толық экранды бейнелер тоқтатылады</string>
   <string name="morphe_video_background_playback_title">Фонда ойнату</string>
+  <string name="morphe_video_background_playback_ai_hint">Экран өшіп тұрғанда немесе басқа қосымшаларға ауысқанда бейне дыбысының ойнатылуын сақтаңыз</string>
   <string name="morphe_video_background_playback_summary_on">Кіші терезе ашылмағанда, толық экранды бейне ойнатылып жатса, қосымшадан шыққаннан кейін де дыбысы сақталады. Оны хабарламадан тоқтатыңыз</string>
   <string name="morphe_video_background_playback_summary_off">Қосымшадан шыққанда толық экранды бейнелер тоқтайды</string>
   <string name="morphe_video_pip_skip_nsfw_title">NSFW бейнелерін өткізіп жіберу</string>
@@ -662,4 +666,77 @@ Second \"item\" text"</string>
   <!-- Shared Reddit strings -->
   <string name="morphe_filters_saved">Өзгерістерді қолдану үшін лентаны жаңартыңыз</string>
   <!-- misc.assistant.settingsAssistantPatch -->
+  <string name="morphe_settings_assistant_hint">мысалы, төменгі панельді мөлдір жасаңыз, бейнелердің автоматты түрде ойнатылуын тоқтатыңыз</string>
+  <string name="morphe_settings_assistant_offtopic_note">Мен тек %1$s қосымшасын баптау және модификациялау параметрлерін табамын. \"Жарнамалық жазбаларды жасыру\" немесе \"панельді мөлдір жасау\" сияқты нәрселерді байқап көріңіз.</string>
+  <string name="morphe_navigation_bar_tabs_ai_hint">Редакторды ашады: реттеу үшін батырмаларды сүйреңіз, жасыру үшін \"Жою\" түймесін басыңыз, \"Іздеу\", \"Чат\", \"Құрастыру\" немесе \"Кіріс жәшігін\" қайтару үшін \"Қосу\" функциясын пайдаланыңыз немесе қауымдастыққа жылдам сілтеме қосыңыз. Сақтағаннан кейін Reddit-ті қайта іске қосыңыз.</string>
+  <string name="morphe_finer_text_size_ai_hint">Reddit-тің мәтін өлшемі слайдерін 85%-дан 200%-ға дейінгі дәлірек қадамдармен ашады.</string>
+  <string name="morphe_reddit_builtin_dark_mode_title">Қою режим</string>
+  <string name="morphe_reddit_builtin_dark_mode_path">Баптаулар &gt; Қою режим &gt; Қою режим</string>
+  <string name="morphe_reddit_builtin_dark_mode_does">Reddit-ті ашық және қою режимдері арасында ауыстырады.</string>
+  <string name="morphe_reddit_builtin_auto_dark_mode_title">Автоматты қою режим</string>
+  <string name="morphe_reddit_builtin_auto_dark_mode_path">Баптаулар &gt; Қою режим &gt; Автоматты қою режим</string>
+  <string name="morphe_reddit_builtin_auto_dark_mode_does">Телефоныңыздың қою режиміне сәйкес келеді немесе күн шығымы мен батуына байланысты ауысады.</string>
+  <string name="morphe_reddit_builtin_themes_title">Ашық тақырып және Қою тақырып</string>
+  <string name="morphe_reddit_builtin_themes_path">Баптаулар &gt; Қараңғы режим &gt; Ашық тақырып / Қараңғы тақырып</string>
+  <string name="morphe_reddit_builtin_themes_does">Reddit-тің түс тақырыбын, мысалы, Түнгі немесе Түнгі (AMOLED) таңдайды.</string>
+  <string name="morphe_reddit_builtin_default_view_title">Әдепкі көрініс</string>
+  <string name="morphe_reddit_builtin_default_view_path">Баптаулар &gt; Көрініс параметрлері &gt; Әдепкі көрініс</string>
+  <string name="morphe_reddit_builtin_default_view_does">Ленталарды үлкен карточкалар немесе ықшам жолдар түрінде көрсетеді.</string>
+  <string name="morphe_reddit_builtin_thumbnails_title">Шағын суреттер</string>
+  <string name="morphe_reddit_builtin_thumbnails_path">Баптаулар &gt; Көрініс параметрлері &gt; Шағын суреттер</string>
+  <string name="morphe_reddit_builtin_thumbnails_does">Жазбалардың шағын суреттерін әрқашан көрсету, ешқашан көрсетпеу немесе қауымдастықтың параметрлеріне сүйену.</string>
+  <string name="morphe_reddit_builtin_show_mature_title">Ересектерге арналған контентті көрсету</string>
+  <string name="morphe_reddit_builtin_show_mature_path">Баптаулар &gt; Көрініс параметрлері &gt; Ересектерге арналған контентті көрсету</string>
+  <string name="morphe_reddit_builtin_show_mature_does">Ересектерге арналған (NSFW) жазбаларды көрсетеді немесе жасырады. Сізге 18 жастан асқаныңызды растау қажет.</string>
+  <string name="morphe_reddit_builtin_blur_mature_title">Ересектерге арналған медиафайлдарды бұлдырату</string>
+  <string name="morphe_reddit_builtin_blur_mature_path">Баптаулар &gt; Көрініс параметрлері &gt; Көру үшін түртуіңіз мәліні ересектерге арналған медиафайлдарды бұлдырату</string>
+  <string name="morphe_reddit_builtin_blur_mature_does">Ересектерге арналған суреттер мен бейнелерді түрткенге дейін бұлдыратады.</string>
+  <string name="morphe_reddit_builtin_low_data_title">Деректерді аз қолдану режимі</string>
+  <string name="morphe_reddit_builtin_low_data_path">Баптаулар &gt; Деректерді пайдалану &gt; Деректерді аз қолдану режимі</string>
+  <string name="morphe_reddit_builtin_low_data_does">Бейнелер, суреттер және анимациялар үшін деректерді аз қолданады.</string>
+  <string name="morphe_reddit_builtin_text_size_title">Мәтін өлшемін арттыру</string>
+  <string name="morphe_reddit_builtin_text_size_path">Баптаулар &gt; Қолжетімділік &gt; Мәтін өлшемін арттыру</string>
+  <string name="morphe_reddit_builtin_text_size_does">Reddit мәтінін үлкейтуді немесе кішірейтуді қамтамасыз етеді.</string>
+  <string name="morphe_reddit_builtin_autoplay_videos_title">Бейнеалдын алашақтарын автоматты түрде ойнату</string>
+  <string name="morphe_reddit_builtin_autoplay_videos_path">Баптаулар &gt; Қолжетімділік &gt; Медиа және анимациялар &gt; Бейнеалдын алашақтарын автоматты түрде ойнату</string>
+  <string name="morphe_reddit_builtin_autoplay_videos_does">Бейнелерді әрдайым, тек Wi-Fi желісінде немесе мүлдем автоматты түрде ойнатады.</string>
+  <string name="morphe_reddit_builtin_autoplay_gifs_title">Анимацияланған кескіндерді автоматты түрде ойнату</string>
+  <string name="morphe_reddit_builtin_autoplay_gifs_path">Баптаулар &gt; Қолжетімділік &gt; Медиа және анимациялар &gt; Анимацияланған кескіндерді автоматты түрде ойнату</string>
+  <string name="morphe_reddit_builtin_autoplay_gifs_does">GIF-терді автоматты түрде ойнатады.</string>
+  <string name="morphe_reddit_builtin_reduce_motion_title">Қозғалысты азайту</string>
+  <string name="morphe_reddit_builtin_reduce_motion_path">Баптаулар &gt; Қолжетімділік &gt; Медиа және анимациялар &gt; Қозғалысты азайту</string>
+  <string name="morphe_reddit_builtin_reduce_motion_does">Маңызды емес анимациялар мен экран ауысуларын жояды.</string>
+  <string name="morphe_reddit_builtin_language_title">Тіл және аудармалар</string>
+  <string name="morphe_reddit_builtin_language_path">Баптаулар &gt; Тіл баптаулары &gt; Тіл және аудармалар</string>
+  <string name="morphe_reddit_builtin_language_does">Қосымша тілін, сіз оқитын тілдерді және аудармаларды орнатады.</string>
+  <string name="morphe_reddit_builtin_open_links_title">Сілтемелерді ашу</string>
+  <string name="morphe_reddit_builtin_open_links_path">Баптаулар &gt; Кеңейтілген &gt; Сілтемелерді ашу</string>
+  <string name="morphe_reddit_builtin_open_links_does">Веб-сілтемелерді Reddit ішінде немесе әдепкі браузеріңізде ашады.</string>
+  <string name="morphe_reddit_builtin_comment_sort_title">Пікірлердің әдепкі сұрыпталуы</string>
+  <string name="morphe_reddit_builtin_comment_sort_path">Баптаулар &gt; Кеңейтілген &gt; Пікірлердің әдепкі сұрыпталуы</string>
+  <string name="morphe_reddit_builtin_comment_sort_does">Пікірлерді әдепкі бойынша Ең жақсы, Топ, Жаңа, Ескі және т.б. бойынша сұрыптайды.</string>
+  <string name="morphe_reddit_builtin_comment_jump_title">Пікірге секіру батырмасы</string>
+  <string name="morphe_reddit_builtin_comment_jump_path">Баптаулар &gt; Кеңейтілген &gt; Пікірге секіру батырмасы</string>
+  <string name="morphe_reddit_builtin_comment_jump_does">Келесі жоғарғы деңгейлі пікірге секіретін батырманы көрсетеді.</string>
+  <string name="morphe_reddit_builtin_keyword_highlights_title">Пікірдегі кілт сөздерді белгілеу</string>
+  <string name="morphe_reddit_builtin_keyword_highlights_path">Баптаулар &gt; Кеңейтілген &gt; Пікірдегі кілт сөздерді белгілеу</string>
+  <string name="morphe_reddit_builtin_keyword_highlights_does">Пікірлердегі іздеу үшін басуға болатын кілт сөздерді белгілейді.</string>
+  <string name="morphe_reddit_builtin_image_attribution_title">Сақталған кескінді attribution белгісі</string>
+  <string name="morphe_reddit_builtin_image_attribution_path">Баптаулар &gt; Кеңейтілген &gt; Сақталған кескінді attribution белгісі</string>
+  <string name="morphe_reddit_builtin_image_attribution_does">Сіз сақтайтын немесе бөлісетін кескіндерге Reddit attribution белгісін қосады.</string>
+  <string name="morphe_reddit_builtin_notifications_title">Хабарландырулар</string>
+  <string name="morphe_reddit_builtin_notifications_path">Баптаулар &gt; Аккаунт баптаулары &gt; Хабарландыруларды басқару</string>
+  <string name="morphe_reddit_builtin_notifications_does">Қай хабарламалар мен белсенділіктер push немесе кіріс хабарландыруларын жіберетінін таңдайды.</string>
+  <string name="morphe_reddit_builtin_chat_permissions_title">Чат рұқсаттары</string>
+  <string name="morphe_reddit_builtin_chat_permissions_path">Баптаулар &gt; Аккаунт баптаулары &gt; Чат рұқсаттары</string>
+  <string name="morphe_reddit_builtin_chat_permissions_does">Сізге кім чаттар мен чат сұраныстарын жібере алатынын басқарады.</string>
+  <string name="morphe_reddit_builtin_muted_communities_title">Бөгеген қауымдастықтар</string>
+  <string name="morphe_reddit_builtin_muted_communities_path">Баптаулар &gt; Аккаунт баптаулары &gt; Бөгеген қауымдастықтарды басқару</string>
+  <string name="morphe_reddit_builtin_muted_communities_does">Олар та feeds-те көрінбеуі үшін сіз өшірген қауымдастықтардың тізімі.</string>
+  <string name="morphe_reddit_builtin_blocked_accounts_title">Блокталған аккаунттар</string>
+  <string name="morphe_reddit_builtin_blocked_accounts_path">Баптаулар &gt; Аккаунт баптаулары &gt; Блокталған аккаунттарды басқару</string>
+  <string name="morphe_reddit_builtin_blocked_accounts_does">Сіз бұғаттаған аккаунттардың тізімін көрсетеді және бұғаттауды алып тастайды.</string>
+  <string name="morphe_reddit_builtin_account_title">Аккаунт баптаулары</string>
+  <string name="morphe_reddit_builtin_account_path">Баптаулар &gt; Аккаунт баптаулары</string>
+  <string name="morphe_reddit_builtin_account_does">Электрондық пошта, құпия сөз, қосылған аккаунттар және орналасқан жері.</string>
 </resources>

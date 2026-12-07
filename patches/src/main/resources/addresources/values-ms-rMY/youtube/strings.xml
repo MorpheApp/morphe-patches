@@ -44,6 +44,7 @@ Second \"item\" text"</string>
   <string name="morphe_ask_summarize_unavailable">Ask tidak tersedia untuk akaun atau negara semasa anda</string>
   <!-- interaction.autoplay.autoplayControlPatch -->
   <string name="morphe_autoplay_control_title">Kawalan Main automatik</string>
+  <string name="morphe_autoplay_control_ai_hint">Hentikan video seterusnya daripada bermula sendiri apabila satu video berakhir</string>
   <string name="morphe_autoplay_control_summary">Menambah butang pemain dan peraturan untuk video seterusnya. Senarai main dan barisan akan diteruskan, Mix akan berhenti selepas beberapa video, video yang dicadangkan tidak akan dimainkan. Ketik butang untuk mod seterusnya, ketik dan tahan untuk senarai</string>
   <string name="morphe_autoplay_mix_length">Mix: %s video</string>
   <string name="morphe_autoplay_mix_no_limit">Mix: tiada had</string>
@@ -257,6 +258,21 @@ Folder eksport: %s"</string>
   <string name="morphe_mark_as_watched_flyout_action">Tanda sebagai ditonton</string>
   <string name="morphe_mark_as_watched_done">Ditanda sebagai ditonton</string>
   <string name="morphe_mark_as_watched_failed">Tidak dapat menandakan sebagai ditonton</string>
+  <!-- interaction.videobookmarks.videoBookmarksPatch -->
+  <string name="morphe_video_bookmarks_button_title">Butang Tunjukkan Penanda Buku</string>
+  <string name="morphe_video_bookmarks_button_summary">Ketik untuk menandakan masa semasa video, ketik dan tahan untuk menunjukkan penanda buku video</string>
+  <string name="morphe_video_bookmarks_library_button_title">Butang Tunjukkan Semua penanda buku</string>
+  <string name="morphe_video_bookmarks_library_button_summary">Ketik untuk menunjukkan penanda buku semua video</string>
+  <string name="morphe_video_bookmarks_library_title">Semua penanda buku</string>
+  <string name="morphe_video_bookmarks_library_summary">Tunjukkan, namakan semula dan padam penanda buku semua video</string>
+  <string name="morphe_video_bookmarks_title">Penanda Buku</string>
+  <string name="morphe_video_bookmarks_search_hint">Cari video dan penanda buku</string>
+  <string name="morphe_video_bookmarks_empty">Belum ada penanda buku. Ketik butang Penanda Buku dalam pemain video untuk menandakan masa semasa</string>
+  <string name="morphe_video_bookmarks_no_results">Tiada penanda buku dijumpai</string>
+  <string name="morphe_video_bookmarks_added">Ditandakan %s</string>
+  <string name="morphe_video_bookmarks_already_added">Sudah ditandakan pada %s</string>
+  <string name="morphe_video_bookmarks_label_hint">Nama penanda buku</string>
+  <string name="morphe_video_bookmarks_delete">Padam</string>
   <!-- interaction.nativeplaylistqueue.nativePlaylistQueuePatch -->
   <string name="morphe_native_playlist_queue_clear">Kosongkan baris gilir</string>
   <string name="morphe_native_playlist_queue_cleared">Barisan telah dikosongkan</string>
@@ -270,6 +286,7 @@ Folder eksport: %s"</string>
   <!-- interaction.onthego.onTheGoPatch -->
   <!-- 'On-the-go' should be translated using the same localized wording YouTube displays for the menu item. -->
   <string name="morphe_on_the_go_title">Dayakan Morphe semasa dalam perjalanan</string>
+  <string name="morphe_on_the_go_ai_hint">Tambah pintasan On-the-go dalam menu pemain untuk mod audio dan kawalan tersuai</string>
   <!-- 'On-the-go' should be translated using the same localized wording YouTube displays for the menu item. -->
   <string name="morphe_on_the_go_summary">Flyout pemain \'semasa dalam perjalanan\' membuka kawalan pemain tersuai Morphe</string>
   <string name="morphe_on_the_go_audio_mode">Tukar ke mod audio</string>
@@ -419,6 +436,7 @@ Info: Mungkin tidak berfungsi pada strim langsung"</string>
   <string name="morphe_hide_seekbar_thumbnail_summary">Sembunyikan bar kemajuan tontonan yang dipaparkan pada imej kecil video yang telah anda tonton</string>
   <!-- interaction.seekbar.liveStreamDVRPatch -->
   <string name="morphe_live_stream_dvr_title">Dayakan DVR strim langsung</string>
+  <string name="morphe_live_stream_dvr_ai_hint">Putar balik dan skrub ke belakang pada siaran langsung walaupun DVR dinyahaktifkan</string>
   <string name="morphe_live_stream_dvr_summary">Membenarkan carian pada semua strim langsung, termasuk strim yang biasanya menyekatnya</string>
   <!-- interaction.seekbar.seekbarThumbnailPreviewPatch -->
   <string name="morphe_expand_live_stream_dvr_duration_title">Luaskan tempoh DVR strim langsung</string>
@@ -838,6 +856,7 @@ Pencarian menghantar ID video, bukan kuki atau kredensial akaun YouTube. Kandung
 
 Transkrip mestilah tersedia. SRT dan WebVTT menggunakan penanda masa yang tersedia; fail yang dieksport tidak menghasilkan semula semua kesan visual penerbit."</string>
   <string name="morphe_copy_transcript_title">Salin transkrip</string>
+  <string name="morphe_copy_transcript_ai_hint">Salin teks penuh bagi semua yang diperkatakan dalam video</string>
   <string name="morphe_copy_transcript_summary">Menambah butang ke panel transkrip yang menyalin transkrip dalam bahasa yang digunakan semasa panel dibuka. Tekan lama butang tersebut untuk menukar pilihan dan bahasa bagi satu salinan</string>
   <string name="morphe_copy_transcript_copied">Transkrip disalin ke papan keratan</string>
   <string name="morphe_copy_transcript_empty">Tiada transkrip tersedia</string>
@@ -848,6 +867,7 @@ Transkrip mestilah tersedia. SRT dan WebVTT menggunakan penanda masa yang tersed
   <string name="morphe_copy_transcript_timestamps_summary">Setiap baris transkrip yang disalin bermula dengan masanya</string>
   <string name="morphe_copy_transcript_chapters_title">Sertakan bab</string>
   <string name="morphe_copy_transcript_chapters_summary">Transkrip yang disalin mempunyai tajuk setiap bab sebelum barisnya</string>
+  <string name="morphe_copy_transcript_chapter_number">Bab %1$d</string>
   <string name="morphe_copy_transcript_language_title">Bahasa</string>
   <string name="morphe_copy_transcript_auto_generated">%s (dijana secara automatik)</string>
   <!-- layout.captions.preferredCaptionLanguagePatch -->
@@ -866,6 +886,7 @@ Transkrip mestilah tersedia. SRT dan WebVTT menggunakan penanda masa yang tersed
   <string name="morphe_caption_show_recent_languages_title">Tunjukkan bahasa sarikata yang dipilih baru-baru ini</string>
   <string name="morphe_caption_show_recent_languages_summary">Menunjukkan sehingga lima bahasa yang dipilih secara manual selepas kegemaran dalam menu Terjemah automatik</string>
   <string name="morphe_caption_language_order_title">Bahasa pilihan</string>
+  <string name="morphe_caption_language_order_ai_hint">Sari kata muncul dalam bahasa yang salah</string>
   <string name="morphe_caption_language_order_empty">YouTube memilih bahasa</string>
   <string name="morphe_caption_favorites_title">Bahasa kegemaran</string>
   <string name="morphe_caption_favorites_empty">Tiada bahasa kegemaran</string>
@@ -892,6 +913,7 @@ Transkrip mestilah tersedia. SRT dan WebVTT menggunakan penanda masa yang tersed
   <string name="morphe_secondary_caption_language_title">Bahasa sekunder</string>
   <string name="morphe_secondary_caption_language_summary">Selepas memilih bahasa, hidupkan Sari kata Dwibahasa dalam menu Sari kata pemain. Trek yang dimuat naik akan mengekalkan masa dan gayanya. Jika perkhidmatan luaran menterjemah sari kata, apl akan menghantar teks sari kata ke perkhidmatan tersebut.</string>
   <string name="morphe_stable_caption_blocks_title">Blok sari kata stabil</string>
+  <string name="morphe_stable_caption_blocks_ai_hint">Kumpulkan sari kata jana automatik menjadi ayat penuh dan bukannya berkelip perkataan demi perkataan</string>
   <string name="morphe_stable_caption_blocks_summary">Tunjukkan sari kata automatik sebagai blok lengkap</string>
   <string name="morphe_caption_secondary_status_preparing">Menyediakan sari kata kedua…</string>
   <string name="morphe_caption_secondary_status_unavailable">Sari kata kedua tidak tersedia</string>
@@ -934,6 +956,7 @@ Video diminta melalui awalan pendek ID video yang dihash, jadi pelayan tidak dap
   <string name="morphe_dearrow_thumbnail_options_entry_2">Thumbnail DeArrow &amp; Asal</string>
   <string name="morphe_dearrow_thumbnail_options_entry_3">DeArrow &amp; Tangkapan pegun</string>
   <string name="morphe_dearrow_thumbnail_options_entry_4">Tangkapan pegun</string>
+  <string name="morphe_dearrow_thumbnail_home_ai_hint">Gantikan gambar kenit clickbait dengan bingkai daripada video</string>
   <string name="morphe_dearrow_thumbnail_stills_about_title">Tangkapan video pegun</string>
   <string name="morphe_dearrow_thumbnail_stills_about_summary">Tangkapan pegun masih diambil dari permulaan / tengah / akhir setiap video. Imej ini terbina dalam YouTube dan tiada API luaran digunakan</string>
   <string name="morphe_dearrow_thumbnail_stills_time_title">Ekstrak bingkai video daripada</string>
@@ -941,8 +964,10 @@ Video diminta melalui awalan pendek ID video yang dihash, jadi pelayan tidak dap
   <string name="morphe_dearrow_thumbnail_stills_time_entry_2">Tengah</string>
   <string name="morphe_dearrow_thumbnail_stills_time_entry_3">Akhir</string>
   <string name="morphe_dearrow_thumbnails_title">Thumbnail DeArrow</string>
+  <string name="morphe_dearrow_thumbnails_ai_hint">Gantikan gambar kenit video clickbait dengan pilihan komuniti atau bingkai video pegun</string>
   <!-- "DeArrow" must be kept untranslated. -->
   <string name="morphe_dearrow_titles_title">Tajuk DeArrow</string>
+  <string name="morphe_dearrow_titles_ai_hint">Gantikan tajuk video clickbait dengan tajuk sumber khalayak yang tepat</string>
   <!-- 'Home' should be translated using the same localized wording YouTube displays for the tab. -->
   <string name="morphe_dearrow_titles_home_title">Tab Utama</string>
   <string name="morphe_dearrow_titles_icon_title">Tunjukkan ikon DeArrow</string>
@@ -1041,6 +1066,7 @@ Perubahan termasuk:
   <string name="morphe_queue_type_entry_4">Baris gilir Morphe sebelah klien</string>
   <!-- layout.formfactor.changeFormFactorPatch -->
   <string name="morphe_change_form_factor_title">Reka letak peranti</string>
+  <string name="morphe_change_form_factor_ai_hint">Jadikan aplikasi kelihatan seperti versi tablet, TV atau kereta</string>
   <string name="morphe_change_form_factor_entry_1">Lalai</string>
   <string name="morphe_change_form_factor_entry_2">Telefon</string>
   <string name="morphe_change_form_factor_entry_4">Automotif</string>
@@ -1068,10 +1094,12 @@ Tata letak automotif
   <string name="morphe_change_form_factor_car_display_hide_navigation_bar_delay_summary">Berapa lama bar navigasi kekal selepas ia dipaparkan atau disentuh</string>
   <!-- layout.hide.ambientmode.ambientModePatch -->
   <string name="morphe_ambient_mode_screen_title">Mod ambien</string>
+  <string name="morphe_ambient_mode_screen_ai_hint">Tetapan untuk cahaya berwarna di sekeliling pemain video dan tingkah laku kecerahan</string>
   <string name="morphe_ambient_mode_screen_summary">Urus kebolehlihatan mod Ambien dan sekatan kuasa</string>
   <string name="morphe_bypass_ambient_mode_restrictions_title">Pintas sekatan mod Ambient</string>
   <string name="morphe_bypass_ambient_mode_restrictions_summary">Membenarkan mod Ambien kekal aktif dalam mod penjimat bateri</string>
   <string name="morphe_disable_ambient_mode_title">Nyahaktifkan mod Ambient</string>
+  <string name="morphe_disable_ambient_mode_ai_hint">Cahaya warna video di sekeliling pemain dalam mod gelap</string>
   <string name="morphe_disable_fullscreen_ambient_mode_title">Nyahaktifkan mod Ambien dalam skrin penuh</string>
   <string name="morphe_enhanced_ambient_mode_title">Mod Ambien yang dipertingkatkan</string>
   <string name="morphe_enhanced_ambient_mode_summary">Menerangi keseluruhan halaman tontonan dan bar hitam dengan video, bagi menggantikan mod Ambien</string>
@@ -1087,6 +1115,8 @@ Tata letak automotif
   <string name="morphe_enhanced_ambient_mode_smoothing_summary">Berapa lama cahaya mengambil masa untuk mengikut video. Dengan 0, ia mengikut video dengan rapat</string>
   <string name="morphe_enhanced_ambient_mode_strength_title">Kekuatan cahaya</string>
   <string name="morphe_enhanced_ambient_mode_strength_summary">Tahap kekuatan cahaya pada halaman jam dan bar hitam</string>
+  <string name="morphe_interface_ambient_colors_title">Warna ambien antara muka</string>
+  <string name="morphe_interface_ambient_colors_summary">Mewarnai bahagian atas halaman utama dan saluran dengan cahaya lembut daripada gambar kenit, sepanduk atau avatar mereka</string>
   <string name="morphe_shorts_ambient_mode_title">Mod ambient Shorts</string>
   <string name="morphe_shorts_ambient_mode_summary">Mengisi kawasan gelap di sekeliling Shorts dengan cahaya lembut mengikut warna video</string>
   <!-- layout.hide.autoplaypreview.hideAutoplayPreviewPatch -->
@@ -1117,6 +1147,7 @@ Tetapan → Main balik (atau Main automatik) → Main automatik video seterusnya
   <string name="morphe_hide_ask_gemini_button_summary">Menyembunyikan butang \'Tanya Gemini\' di bahagian bawah panel \'Tanya tentang video ini\'</string>
   <string name="morphe_hide_auto_generated_chapters_title">Sembunyikan bab yang dijana secara automatik</string>
   <string name="morphe_hide_channel_bar_title">Sorokkan bar saluran</string>
+  <string name="morphe_hide_channel_bar_ai_hint">Alihkan avatar pencipta, nama, dan bar langganan di bawah pemain video</string>
   <string name="morphe_hide_channel_buttons_title">Sorokkan butang saluran</string>
   <string name="morphe_hide_channel_buttons_summary">Menyembunyikan butang seperti Langgan, Lihat Saluran, Komuniti, dan YouTube Music daripada profil saluran dalam hasil carian</string>
   <string name="morphe_hide_channel_watermark_title">Sorokkan tanda air saluran</string>
@@ -1127,7 +1158,9 @@ Tetapan → Main balik (atau Main automatik) → Main automatik video seterusnya
   <string name="morphe_hide_compact_banner_summary">Sorokkan sepanduk padat dan ruangan di antara beberapa komponen</string>
   <string name="morphe_hide_crowdfunding_box_title">Sorokkan kotak pembiayaan khalayak</string>
   <string name="morphe_hide_emergency_box_title">Sorokkan kotak kecemasan</string>
+  <string name="morphe_hide_emergency_box_ai_hint">Alihkan sepanduk talian bantuan krisis dan sumber kecemasan di atas carian atau video</string>
   <string name="morphe_hide_expandable_card_title">Kad boleh kembang di bawah video</string>
+  <string name="morphe_hide_expandable_card_ai_hint">Alihkan atau kecilkan kad topik, produk, dan maklumat di bawah pemain</string>
   <string name="morphe_hide_expandable_card_entry_1">Tunjukkan semua</string>
   <string name="morphe_hide_expandable_card_entry_2">Sembunyikan kad ringkasan sahaja</string>
   <string name="morphe_hide_expandable_card_entry_3">Sorokkan semua</string>
@@ -1146,6 +1179,7 @@ Tetapan → Main balik (atau Main automatik) → Main automatik video seterusnya
   <string name="morphe_hide_image_shelf_summary">Menyorokkan laci imej di hasil carian</string>
   <string name="morphe_hide_in_this_video_button_title">Sorokkan butang \'Dalam video ini\'</string>
   <string name="morphe_hide_info_panels_title">Sorokkan panel info</string>
+  <string name="morphe_hide_info_panels_ai_hint">Alihkan kotak semakan fakta, Wikipedia, dan kotak konteks yang dipaparkan di bawah video</string>
   <string name="morphe_hide_info_panels_summary">Menyembunyikan panel konteks maklumat, seperti maklumat perubatan</string>
   <!-- 'Invite others to message' should be translated using the same localized wording YouTube displays
           for the card in the Messages section at the top of the Notifications tab. -->
@@ -1183,6 +1217,7 @@ Tetapan → Main balik (atau Main automatik) → Main automatik video seterusnya
   <string name="morphe_hide_show_more_button_title">Sorokkan butang \'Tunjukkan lebih banyak\'</string>
   <string name="morphe_hide_show_more_button_summary">Menyembunyikan butang kembang di bawah video dalam hasil carian</string>
   <string name="morphe_hide_subscribed_channels_bar_title">Sorokkan bar saluran dilanggan</string>
+  <string name="morphe_hide_subscribed_channels_bar_ai_hint">Alihkan bar mendatar avatar saluran di bahagian atas Langganan</string>
   <string name="morphe_hide_subscribed_channels_bar_names_title">Sorokkan nama saluran yang dilanggan</string>
   <string name="morphe_hide_subscribed_channels_bar_names_summary">Menyembunyikan nama saluran dalam bar saluran yang dilanggan</string>
   <string name="morphe_hide_subscribers_community_guidelines_title">Sorokkan garis panduan pelanggan</string>
@@ -1308,6 +1343,7 @@ Tetapan → Main balik (atau Main automatik) → Main automatik video seterusnya
   <string name="morphe_hide_featured_videos_section_title">Sorokkan bahagian video Pilihan</string>
   <string name="morphe_hide_hashtag_section_title">Sorokkan bahagian Hashtag</string>
   <string name="morphe_hide_how_this_was_made_section_title">Sembunyikan bahagian \'Cara ini dibuat\'</string>
+  <string name="morphe_hide_how_this_was_made_section_ai_hint">Alih keluar pendedahan kandungan AI yang diubah atau sintetik di dalam penerangan</string>
   <string name="morphe_hide_hype_points_title">Sorokkan mata Hype</string>
   <string name="morphe_hide_info_cards_section_title">Sorokkan bahagian kad Info</string>
   <string name="morphe_hide_key_concepts_section_title">Sembunyikan bahagian \'Konsep Utama\'</string>
@@ -1320,6 +1356,7 @@ Tetapan → Main balik (atau Main automatik) → Main automatik video seterusnya
   <string name="morphe_hide_filter_bar_screen_summary">Pilih tempat untuk menyembunyikan bar penapis tatal</string>
   <string name="morphe_hide_filter_bar_in_comments_title">Sembunyikan dalam komen</string>
   <string name="morphe_hide_filter_bar_in_feed_title">Sembunyikan dalam suapan</string>
+  <string name="morphe_hide_filter_bar_in_feed_ai_hint">Baris cip topik di bahagian atas Laman Utama, seperti Semua, Muzik dan Permainan</string>
   <string name="morphe_hide_filter_bar_in_related_videos_title">Sembunyikan dalam video berkaitan</string>
   <string name="morphe_hide_keyword_content_screen_title">Penapis kata kunci</string>
   <string name="morphe_hide_keyword_content_screen_summary">Pilih perkataan atau frasa tertentu untuk menyembunyikan video dalam feed dan carian</string>
@@ -1358,6 +1395,7 @@ Kata kunci boleh jadi sebarang teks yang dipaparkan dalam tajuk video. Kata kunc
   <string name="morphe_hide_watched_videos_title">Sembunyikan video yang telah ditonton</string>
   <string name="morphe_hide_watched_videos_summary">Sembunyikan video yang kemajuan tontonannya mencapai peratusan yang dipilih</string>
   <string name="morphe_watched_video_percentage_title">Peratusan ditonton</string>
+  <string name="morphe_watched_video_percentage_ai_hint">Jumlah video yang telah anda tonton, dipaparkan sebagai bar pada imej kenit</string>
   <string name="morphe_watched_video_percentage_summary">Kemajuan tontonan minimum untuk video dikira sebagai telah ditonton</string>
   <string name="morphe_unwatched_videos_button_title">Tunjukkan suis bar alatan</string>
   <string name="morphe_unwatched_videos_button_summary">Tukar antara semua video dan video yang belum ditonton daripada bar alatan</string>
@@ -1383,6 +1421,7 @@ Had:
 • Penstriman langsung, Shorts, senarai main dan campuran tidak disembunyikan
 • Video dengan tempoh yang tidak diketahui tidak disembunyikan"</string>
   <string name="morphe_hide_videos_by_duration_home_title">Sembunyikan video Laman Utama mengikut tempoh</string>
+  <string name="morphe_hide_videos_by_duration_home_ai_hint">Sembunyikan video pendek atau sangat panjang daripada feed</string>
   <string name="morphe_hide_videos_by_duration_maximum_title">Tempoh maksimum (minit)</string>
   <string name="morphe_hide_videos_by_duration_maximum_summary">Video yang lebih panjang daripada ini akan disembunyikan. 0 = tiada maksimum</string>
   <string name="morphe_hide_videos_by_duration_minimum_title">Tempoh minimum (minit)</string>
@@ -1434,6 +1473,7 @@ Had:
   <string name="morphe_post_buttons_layout_entry_2">Dikuatkuasakan</string>
   <!-- layout.hide.infocards.hideInfoCardsPatch -->
   <string name="morphe_hide_info_cards_title">Sorokkan kad info</string>
+  <string name="morphe_hide_info_cards_ai_hint">Alih keluar sepanduk ikon-i timbul dan pautan yang dicadangkan di penjuru video</string>
   <!-- layout.hide.player.flyoutmenu.hidePlayerFlyoutMenuComponentsPatch -->
   <!-- 'Lock screen' should be translated using the same localized wording YouTube displays for the menu item. -->
   <string name="morphe_hide_player_flyout_lock_screen_title">Sembunyikan menu \'Kunci skrin\'</string>
@@ -1476,6 +1516,7 @@ Untuk memaparkan menu 'Audio Track', tukar 'Spoof video streams' kepada mana-man
   <string name="morphe_hide_player_flyout_watch_in_vr_title">Sembunyikan menu \'Tonton dalam VR\'</string>
   <!-- layout.hide.player.popup.disablePlayerPopupPanelsPatch -->
   <string name="morphe_disable_player_popup_panels_title">Nyahdayakan panel timbul pemain</string>
+  <string name="morphe_disable_player_popup_panels_ai_hint">Menghalang penerangan, komen atau bab daripada terbuka dengan sendiri apabila video bermula</string>
   <string name="morphe_disable_player_popup_panels_summary">Menyahaktifkan panel senarai main dan sembang langsung daripada dibuka secara automatik</string>
   <!-- layout.hide.relatedvideooverlay.hideRelatedVideoOverlayPatch -->
   <string name="morphe_hide_player_related_videos_overlay_title">Sembunyikan hamparan \'Lagi video\'</string>
@@ -1484,6 +1525,7 @@ Untuk memaparkan menu 'Audio Track', tukar 'Spoof video streams' kepada mana-man
   <string name="morphe_hide_player_related_videos_title">Sorokkan video berkaitan</string>
   <!-- layout.hide.rollingnumber.disableRollingNumberAnimationPatch -->
   <string name="morphe_disable_rolling_number_animations_title">Nyahaktifkan animasi nombor bergulir</string>
+  <string name="morphe_disable_rolling_number_animations_ai_hint">Animasi pengkaun berputar apabila jumlah suka atau tontonan berubah</string>
   <string name="morphe_disable_rolling_number_animations_summary">Menghentikan animasi pengiraan pada jumlah suka dan jumlah tontonan</string>
   <!-- layout.hide.shorts.hideShortsComponentsPatch -->
   <string name="morphe_disable_shorts_double_tap_to_like_title">Matkan ketik dua kali untuk suka</string>
@@ -1494,6 +1536,7 @@ Untuk memaparkan menu 'Audio Track', tukar 'Spoof video streams' kepada mana-man
   <string name="morphe_hide_shorts_category_title">Sembunyikan Shorts</string>
   <string name="morphe_hide_shorts_effect_button_title">Sorokkan butang Kesan</string>
   <string name="morphe_hide_shorts_full_video_link_label_title">Sorokkan label pautan video</string>
+  <string name="morphe_hide_shorts_full_video_link_label_ai_hint">Alih keluar pil klip panjang penuh yang berkaitan di atas tajuk Shorts</string>
   <string name="morphe_hide_shorts_gesture_hints_title">Sembunyikan petunjuk gerak isyarat</string>
   <string name="morphe_hide_shorts_green_screen_button_title">Sorokkan butang \'Skrin hijau\'</string>
   <string name="morphe_hide_shorts_hashtag_button_title">Sorokkan butang Hashtag</string>
@@ -1584,6 +1627,7 @@ Untuk memaparkan menu 'Audio Track', tukar 'Spoof video streams' kepada mana-man
   <string name="morphe_miniplayer_swipe_up_expand_title">Kembangkan dengan leret ke atas</string>
   <string name="morphe_miniplayer_swipe_up_expand_summary">Meleret pemain kecil ke atas akan mengembangkan pemain, bukannya memindahkan pemain kecil ke bahagian atas skrin</string>
   <string name="morphe_miniplayer_type_title">Jenis pemain mini</string>
+  <string name="morphe_miniplayer_type_ai_hint">Pemain video terapung kecil yang muncul apabila anda meninggalkan atau tatal menjauhi video</string>
   <string name="morphe_miniplayer_type_entry_0">Dilumpuhkan</string>
   <string name="morphe_miniplayer_type_entry_1">Lalai</string>
   <string name="morphe_miniplayer_type_entry_2">Minimalis</string>
@@ -1602,6 +1646,7 @@ Untuk memaparkan menu 'Audio Track', tukar 'Spoof video streams' kepada mana-man
   <string name="morphe_override_youtube_music_buttons_summary">Membuka aplikasi muzik pilihan anda berbanding aplikasi stok YouTube Music</string>
   <!-- layout.niconicocomments.niconicoCommentsPatch -->
   <string name="morphe_niconico_comments_screen_title">Komen Niconico</string>
+  <string name="morphe_niconico_comments_screen_ai_hint">Tunjukkan mesej sembang tatal gaya danmaku atau peluru yang terbang merentasi video</string>
   <string name="morphe_niconico_comments_screen_summary">Tunjukkan sembang langsung dan ulangan sembang sebagai komen yang skrol merentasi video</string>
   <string name="morphe_niconico_comments_summary">Menunjukkan butang tindanan dalam pemain video. Ketik untuk menunjukkan atau menyembunyikan komen, ketik dan tahan untuk tetapan pantas</string>
   <string name="morphe_niconico_comments_display_area_title">Kawasan paparan</string>
@@ -1651,6 +1696,7 @@ Untuk memaparkan menu 'Audio Track', tukar 'Spoof video streams' kepada mana-man
   <string name="morphe_restore_original_titles_loading">Memuatkan tajuk…</string>
   <!-- layout.playbackinfeeds.playbackInFeedsPatch -->
   <string name="morphe_playback_in_feeds_title">Main balik dalam suapan</string>
+  <string name="morphe_playback_in_feeds_ai_hint">Video dalam suapan mula dimainkan sendiri apabila anda tatal</string>
   <string name="morphe_playback_in_feeds_entry_always_on">Sentiasa aktif</string>
   <string name="morphe_playback_in_feeds_entry_wifi_only">Wi-Fi sahaja</string>
   <string name="morphe_playback_in_feeds_entry_off">Mati</string>
@@ -1663,6 +1709,7 @@ Untuk memaparkan menu 'Audio Track', tukar 'Spoof video streams' kepada mana-man
   <string name="morphe_disable_fullscreen_gestures_title">Gerak isyarat skrin penuh</string>
   <string name="morphe_disable_fullscreen_gestures_summary">Gerakan pemain dalam mod skrin penuh</string>
   <string name="morphe_disable_fullscreen_pulled_up_gesture_title">Nyahdayakan gerak isyarat leret ke atas potret</string>
+  <string name="morphe_disable_fullscreen_pulled_up_gesture_ai_hint">Meleret ke atas dalam skrin penuh membuka senarai video lain</string>
   <string name="morphe_disable_fullscreen_sliding_down_gesture_title">Nyahdayakan gerak isyarat leret ke bawah potret</string>
   <string name="morphe_disable_fullscreen_zoom_gesture_title">Nyahaktifkan gerakan cubit-untuk-zum</string>
   <string name="morphe_restore_pinch_to_zoom_title">Pulihkan cubit untuk zum</string>
@@ -1683,6 +1730,7 @@ Untuk memaparkan menu 'Audio Track', tukar 'Spoof video streams' kepada mana-man
   <string name="morphe_fullscreen_video_alignment_button_title">Tunjukkan butang penjajaran video</string>
   <string name="morphe_fullscreen_video_alignment_button_summary">Ketik untuk kitaran Atas, Tengah, dan Bawah dalam skrin penuh</string>
   <string name="morphe_fullscreen_video_scale_title">Skala video skrin penuh</string>
+  <string name="morphe_fullscreen_video_scale_ai_hint">Zum atau potong untuk mengalih keluar bar hitam dan penuhi seluruh skrin</string>
   <string name="morphe_fullscreen_video_scale_entry_default">Lalai</string>
   <string name="morphe_fullscreen_video_scale_entry_stretch">Regang (isi skrin)</string>
   <string name="morphe_fullscreen_video_scale_entry_zoom">Zum (potong untuk isi)</string>
@@ -1692,6 +1740,7 @@ Untuk memaparkan menu 'Audio Track', tukar 'Spoof video streams' kepada mana-man
   <string name="morphe_fullscreen_video_scale_button_fullscreen_only_summary">Sembunyikan butang skala video dalam pemain potret</string>
   <!-- layout.player.fullscreen.openVideosFullscreenPatch -->
   <string name="morphe_open_videos_fullscreen_title">Buka video dalam mod skrin penuh</string>
+  <string name="morphe_open_videos_fullscreen_ai_hint">Mulakan setiap video dalam landskap skrin penuh</string>
   <string name="morphe_open_videos_fullscreen_entry_1">Dilumpuhkan</string>
   <string name="morphe_open_videos_fullscreen_entry_3">Landskap</string>
   <!-- layout.player.icons.playerIconStylePatch -->
@@ -1753,6 +1802,7 @@ Untuk memaparkan menu 'Audio Track', tukar 'Spoof video streams' kepada mana-man
   <string name="morphe_shorts_icon_style_title">Gaya ikon Shorts</string>
   <!-- layout.shortsincognito.enableShortsIncognitoScrollingPatch -->
   <string name="morphe_enable_shorts_incognito_scrolling_title">Dayakan tatalan dalam mod inkognito</string>
+  <string name="morphe_enable_shorts_incognito_scrolling_ai_hint">Tonton Shorts tanpa menambahkannya ke sejarah tontonan anda</string>
   <string name="morphe_enable_shorts_incognito_scrolling_summary">Menunjukkan Shorts yang disyorkan semasa dalam mod inkognito, tanpa menggunakan sejarah tontonan anda</string>
   <!-- layout.shortsnoresume.disableShortsResumingOnStartupPatch -->
   <string name="morphe_disable_shorts_resuming_on_startup_title">Nyahaktifkan sambung semula semasa permulaan</string>
@@ -1763,6 +1813,7 @@ Untuk memaparkan menu 'Audio Track', tukar 'Spoof video streams' kepada mana-man
   <string name="morphe_shorts_player_type_shorts">Player Shorts</string>
   <!-- layout.snackbar.snackbarPatch -->
   <string name="morphe_snackbar_screen_title">Snackbar</string>
+  <string name="morphe_snackbar_screen_ai_hint">Ubah suai atau buang sepanduk notifikasi kecil yang muncul di bahagian bawah skrin</string>
   <string name="morphe_snackbar_screen_summary">Sembunyikan snackbar atau tukar warna dan bentuknya</string>
   <string name="morphe_custom_snackbar_color_dark_title">Warna latar belakang tema gelap</string>
   <string name="morphe_custom_snackbar_color_dark_summary">Warna latar belakang snackbar dalam tema gelap. Teks berwarna hitam atau putih, bergantung kepada mana yang lebih mudah dibaca</string>
@@ -1774,6 +1825,7 @@ Untuk memaparkan menu 'Audio Track', tukar 'Spoof video streams' kepada mana-man
   <string name="morphe_custom_snackbar_theme_title">Snackbar tersuai</string>
   <string name="morphe_custom_snackbar_theme_summary">Snackbar menggunakan warna dan jejari bucu di bawah menggantikan warna tema bertentangan</string>
   <string name="morphe_hide_snackbar_title">Sembunyikan snackbar</string>
+  <string name="morphe_hide_snackbar_ai_hint">Bar mesej kecil yang muncul di bahagian bawah, seperti \'Disimpan ke Tonton kemudian\'</string>
   <!-- layout.startpage.changeStartPagePatch -->
   <string name="morphe_change_start_page_entry_all_subscriptions">Semua langganan</string>
   <string name="morphe_change_start_page_entry_browse">Semak saluran</string>
@@ -1795,6 +1847,7 @@ Untuk memaparkan menu 'Audio Track', tukar 'Spoof video streams' kepada mana-man
   <string name="morphe_fix_status_bar_layout_title">Betulkan bar status yang menutup bar atas</string>
   <string name="morphe_fix_status_bar_layout_summary">Kekalkan susun atur bar status agar konsisten, supaya ia tidak menutup bar atas dan tidak meninggalkan ruang kosong di atas pemain. Matikan fungsi ini jika aplikasi terhenti atau bar atas kelihatan tidak betul</string>
   <string name="morphe_hide_status_bar_title">Sorokkan bar status</string>
+  <string name="morphe_hide_status_bar_ai_hint">Sembunyikan bar sistem di bahagian atas yang mempunyai jam, bateri dan notifikasi</string>
   <string name="morphe_hide_status_bar_summary">Sembunyikan bar status sistem. Leret ke bawah dari tepi atas untuk memaparkannya seketika</string>
   <string name="morphe_hide_status_bar_avoid_cutout_title">Kekalkan pemain di bawah potongan paparan</string>
   <string name="morphe_hide_status_bar_avoid_cutout_summary">Mengalihkan pemain video potret ke bawah potongan paparan apabila bar status disembunyikan, meninggalkan bar kosong di bahagian atas. Matikan fungsi ini untuk membiarkan video memenuhi skrin di belakang potongan tersebut</string>
@@ -1804,6 +1857,7 @@ Untuk memaparkan menu 'Audio Track', tukar 'Spoof video streams' kepada mana-man
   <string name="morphe_gradient_loading_screen_title">Dayakan skrin pemuatan gradien</string>
   <string name="morphe_gradient_loading_screen_summary">Memaparkan latar belakang kecerunan pada skrin pemuatan berbanding warna pepejal</string>
   <string name="morphe_seekbar_custom_color_title">Dayakan warna seekbar tersuai</string>
+  <string name="morphe_seekbar_custom_color_ai_hint">Warna bar kemajuan video, yang secara lalai berwarna merah</string>
   <string name="morphe_seekbar_custom_color_invalid">Nilai warna seekbar tidak sah</string>
   <string name="morphe_seekbar_custom_color_accent_title">Warna aksen seekbar</string>
   <string name="morphe_seekbar_custom_color_accent_summary">Tetapkan warna sekunder bar kemajuan video</string>
@@ -1838,6 +1892,7 @@ Untuk memaparkan menu 'Audio Track', tukar 'Spoof video streams' kepada mana-man
   <string name="morphe_searchbar_type_entry_extra_wide">Ekstra lebar</string>
   <!-- misc.aislist.aiSListPatch -->
   <string name="morphe_hide_aislist_screen_title">Penapis saluran AI</string>
+  <string name="morphe_hide_aislist_screen_ai_hint">Sekat slop dan muat naik suara atau visual sintetik menggunakan pangkalan data AiSList</string>
   <string name="morphe_hide_aislist_screen_summary">Sembunyikan video daripada saluran yang ditandakan sebagai kandungan dijana AI oleh senarai komuniti AiSList</string>
   <string name="morphe_aislist_submit_title">Laporkan saluran AI</string>
   <string name="morphe_aislist_submit_dialog_message">"Hantar %s ke AiSList, menggunakan video ini sebagai bukti?
@@ -1890,6 +1945,7 @@ Senarai ini dimuat turun daripada GitHub dan video ditapis pada peranti anda"</s
   <string name="morphe_auto_pause_on_screen_lock_always">Sentiasa jeda apabila dikunci</string>
   <string name="morphe_auto_pause_on_screen_lock_except_wireless">Jeda kecuali audio tanpa wayar disambungkan</string>
   <string name="morphe_remove_background_playback_restrictions_title">Keluarkan sekatan main di latar belakang</string>
+  <string name="morphe_remove_background_playback_restrictions_ai_hint">Teruskan memainkan audio dengan skrin dimatikan, semasa telefon dikunci, atau selepas bertukar ke aplikasi lain</string>
   <string name="morphe_shorts_disable_background_playback_title">Lumpuhkan main di latar belakang</string>
   <!-- misc.debugging.enableDebuggingPatch -->
   <string name="morphe_debug_save_push_notifications_title">Simpan notifikasi tolak</string>
@@ -1926,8 +1982,12 @@ Senarai ini dimuat turun daripada GitHub dan video ditapis pada peranti anda"</s
   <!-- misc.playercontrols.legacyPlayerControlsPatch -->
   <string name="morphe_restore_old_player_buttons_title">Pulihkan gaya butang pemain lama</string>
   <string name="morphe_restore_old_player_buttons_summary">Mengembalikan kawalan pemain video yang tebal kepada gaya visual lama yang lebih nipis</string>
+  <!-- misc.privacy.disablePostHistoryPatch -->
+  <string name="morphe_disable_post_history_title">Nyahaktifkan sejarah hantaran</string>
+  <string name="morphe_disable_post_history_summary">Hantaran Komuniti yang anda buka atau tatal tidak akan ditambah ke dalam sejarah YouTube anda</string>
   <!-- misc.privacy.ghostplay.ghostPlayPatch -->
   <string name="morphe_ghost_play_screen_title">Mod hantu</string>
+  <string name="morphe_ghost_play_screen_ai_hint">Mainan incognito peribadi yang memastikan tontonan anda tidak disimpan dalam sejarah dan cadangan feed</string>
   <string name="morphe_ghost_play_screen_summary">Tonton video tanpa menjejaskan sejarah tontonan atau syor</string>
   <string name="morphe_ghost_play_anonymize_requests_title">Anonimkan permintaan main balik</string>
   <string name="morphe_ghost_play_anonymize_requests_summary">Membuang pengepala akaun daripada main balik ghost dan permintaan acara untuk pengasingan yang lebih kuat. Ciri terhad umur, hanya ahli, dan Premium tidak tersedia semasa didayakan</string>
@@ -1958,6 +2018,7 @@ Senarai ini dimuat turun daripada GitHub dan video ditapis pada peranti anda"</s
   <string name="morphe_ghost_play_channels_tab_saved">Ditambah (%s)</string>
   <string name="morphe_ghost_play_channels_tab_search">Cari &amp; Tambah</string>
   <string name="morphe_ghost_play_enabled_title">Dayakan mod Ghost</string>
+  <string name="morphe_ghost_play_enabled_ai_hint">Tontonan incognito: tonton tanpa menyimpan ke sejarah tontonan anda</string>
   <string name="morphe_ghost_play_enabled_summary">Membolehkan menonton video, Shorts, carian, saluran yang dipilih, atau keseluruhan sesi tanpa menjejaskan sejarah tontonan atau syor</string>
   <string name="morphe_ghost_play_external_links_title">Video yang dibuka daripada aplikasi lain</string>
   <string name="morphe_ghost_play_external_links_entry_normal">Buka secara biasa</string>
@@ -2056,6 +2117,7 @@ Senarai ini dimuat turun daripada GitHub dan video ditapis pada peranti anda"</s
   <string name="morphe_spoof_app_version_target_entry_20_13">20.13.41 - Pulihkan nama saluran di bawah pemain video</string>
   <!-- misc.spoof.dimensions.spoofDeviceDimensionsPatch -->
   <string name="morphe_spoof_device_dimensions_title">Tiru dimensi peranti</string>
+  <string name="morphe_spoof_device_dimensions_ai_hint">Palsu resolusi skrin yang lebih besar supaya YouTube menawarkan pilihan mainan 1440p atau 4K</string>
   <string name="morphe_spoof_device_dimensions_summary">Mengaktifkan ini boleh membuka kunci kualiti video yang lebih tinggi</string>
   <string name="morphe_spoof_device_dimensions_user_dialog_message">Mendayakan ciri ini boleh menyebabkan gangguan pada mainan balik video, jangka hayat bateri yang lebih teruk, dan kesan sampingan yang tidak diketahui</string>
   <!-- misc.spoof.spoofVideoStreamsPatch -->
@@ -2106,12 +2168,14 @@ Playback video dengan AV1 mungkin tersekat-sekat atau mengalami keguguran bingka
   <string name="morphe_channel_whitelist_channel_removed">Saluran dikeluarkan daripada senarai putih</string>
   <!-- video.buffer.playbackBufferPatch -->
   <string name="morphe_playback_buffer_size_title">Saiz penimbal main balik</string>
+  <string name="morphe_playback_buffer_size_ai_hint">Kawal jumlah pramuat video untuk mengurangkan penimbalan atau menjimatkan data mudah alih</string>
   <string name="morphe_playback_buffer_size_entry_default">Lalai</string>
   <string name="morphe_playback_buffer_size_entry_low">Rendah</string>
   <string name="morphe_playback_buffer_size_entry_medium">Sederhana</string>
   <string name="morphe_playback_buffer_size_entry_maximum">Maksimum</string>
   <!-- video.codecs.disableVideoCodecsPatch -->
   <string name="morphe_disable_hdr_video_title">Nyahaktifkan video HDR</string>
+  <string name="morphe_disable_hdr_video_ai_hint">Video HDR kelihatan terlalu terang, pudar atau warnanya kelihatan salah</string>
   <string name="morphe_force_hdr_video_title">Paksa video HDR</string>
   <string name="morphe_force_hdr_video_summary">Memaksa aplikasi untuk mengecam peranti ini sebagai mampu HDR</string>
   <string name="morphe_force_hdr_video_user_dialog_message">"Gunakan ini jika penyahkodan HDR berfungsi tetapi YouTube tidak menawarkan HDR, seperti beberapa peranti HyperOS yang menyembunyikan HLG.
@@ -2121,6 +2185,7 @@ Had:
 • Main balik mungkin gagal jika penyahkod tidak dapat mengendalikan HDR
 • HDR masih bergantung pada klien penyamaran strim video"</string>
   <string name="morphe_video_codec_title">Kod video</string>
+  <string name="morphe_video_codec_ai_hint">Pilih format video yang lebih ringan untuk menjimatkan bateri dan mengurangkan haba</string>
   <string name="morphe_video_codec_entry_default">Lalai</string>
   <string name="morphe_video_codec_user_dialog_message">"VP9
 • Boleh meningkatkan jangka hayat bateri dan membetulkan gangguan main balik
@@ -2153,6 +2218,7 @@ AVC (H.264)
   <string name="morphe_advanced_video_quality_menu_summary">Melangkau menu pemilihan kualiti dan membuka menu kualiti Lanjutan secara terus</string>
   <!-- video.quality.hidePremiumVideoQualityPatch -->
   <string name="morphe_hide_premium_video_quality_title">Sorokkan pilihan kualiti Premium</string>
+  <string name="morphe_hide_premium_video_quality_ai_hint">Alih keluar entri kadar bit Dipertingkat 1080p yang memerlukan langganan berbayar</string>
   <!-- video.quality.rememberVideoQualityPatch -->
   <string name="morphe_remember_shorts_quality_last_selected_title">Ingat kualiti Shorts</string>
   <string name="morphe_remember_shorts_quality_last_selected_summary">Gunakan pilihan kualiti manual anda untuk semua Shorts akan datang</string>
@@ -2324,6 +2390,7 @@ Rakaman automatik terhenti dalam mod inkognito, apabila identiti akaun tidak ter
   <string name="morphe_custom_playback_speeds_parse_exception">Kelajuan main balik tersuai tidak sah</string>
   <string name="morphe_custom_speed_menu_title">Menu kelajuan main balik tersuai</string>
   <string name="morphe_enable_playback_audio_pitch_controls_title">Dayakan kawalan pic audio</string>
+  <string name="morphe_enable_playback_audio_pitch_controls_ai_hint">Suara kedengaran bernada tinggi atau seperti chipmunk apabila dipercepatkan</string>
   <string name="morphe_playback_audio_time_stretching_title">Regangan masa audio</string>
   <string name="morphe_playback_audio_time_stretching_summary">Membenarkan penetapan kelajuan dan pic secara berasingan, mungkin menyebabkan artifak audio</string>
   <string name="morphe_restore_old_speed_menu_title">Pulihkan menu kelajuan main balik lama</string>
@@ -2364,6 +2431,7 @@ Rakaman automatik terhenti dalam mod inkognito, apabila identiti akaun tidak ter
   <string name="morphe_shorts_playback_speed_flyout_button_summary">Menambah item kelajuan Main balik kepada menu pemain Shorts</string>
   <!-- video.voiceovertranslation.voiceOverTranslationPatch -->
   <string name="morphe_vot_screen_title">Terjemahan alihan suara</string>
+  <string name="morphe_vot_screen_ai_hint">Alih suara video asing dengan membacakan sarikata terjemahan dengan kuat menggunakan TTS</string>
   <string name="morphe_vot_screen_summary">Baca sari kata video dengan kuat menggunakan teks-ke-ucapan peranti, diselaraskan dengan main balik</string>
   <string name="morphe_vot_caption_language_title">Bahasa</string>
   <string name="morphe_vot_cost_free">Percuma</string>
@@ -2446,5 +2514,75 @@ Ketik di sini untuk membuka OpenRouter.ai"</string>
   <string name="morphe_export_transcript_error">Tidak dapat menyimpan transkrip</string>
   <string name="morphe_captions_about_community_ass_summary">Jejak komuniti ASS/SSA menggunakan libass untuk gaya dan animasi yang dihasilkan. Susun aturnya mengikut skrip dan bukannya kawalan rupa biasa. Fon yang hilang mungkin mengubah hasilnya. Jika pustaka asli tidak dapat dimuatkan, seperti pada beberapa pemasangan root, jejak ini tidak disenaraikan.</string>
   <!-- misc.assistant.settingsAssistantPatch -->
+  <string name="morphe_settings_assistant_hint">cth. sembunyikan Shorts, langkau segmen ditaja, hentikan putaran automatik video</string>
+  <string name="morphe_settings_assistant_offtopic_note">Saya hanya menemui tetapan untuk menyesuaikan dan mengubah suai aplikasi YouTube. Cuba sesuatu seperti \"sembunyikan Shorts\" atau \"langkau segmen ditaja\".</string>
   <string name="morphe_youtube_builtin_appearance_title">Penampilan</string>
+  <string name="morphe_youtube_builtin_appearance_path">Tetapan &gt; Umum &gt; Rupa</string>
+  <string name="morphe_youtube_builtin_appearance_does">Memilih tema cerah atau gelap, atau mengikut tetapan telefon anda.</string>
+  <string name="morphe_youtube_builtin_playback_in_feeds_title">Main balik dalam suapan</string>
+  <string name="morphe_youtube_builtin_playback_in_feeds_path">Tetapan &gt; Umum &gt; Main balik dalam suapan</string>
+  <string name="morphe_youtube_builtin_playback_in_feeds_does">Memilih sama ada video dimainkan semasa anda skrol melalui suapan.</string>
+  <string name="morphe_youtube_builtin_rotate_shorts_title">Putar Shorts</string>
+  <string name="morphe_youtube_builtin_rotate_shorts_path">Tetapan &gt; Umum &gt; Putar Shorts</string>
+  <string name="morphe_youtube_builtin_rotate_shorts_does">Memaparkan Shorts dalam landskap apabila anda memutar telefon anda.</string>
+  <string name="morphe_youtube_builtin_location_title">Lokasi</string>
+  <string name="morphe_youtube_builtin_location_path">Tetapan &gt; Umum &gt; Lokasi</string>
+  <string name="morphe_youtube_builtin_location_does">Menukar negara untuk kandungan yang dipaparkan oleh YouTube.</string>
+  <string name="morphe_youtube_builtin_restricted_mode_title">Mod Terhad</string>
+  <string name="morphe_youtube_builtin_restricted_mode_path">Tetapan &gt; Umum &gt; Mod Terhad</string>
+  <string name="morphe_youtube_builtin_restricted_mode_does">Menyembunyikan video yang berpotensi matang pada peranti ini.</string>
+  <string name="morphe_youtube_builtin_stats_for_nerds_title">Dayakan statistik untuk pakar</string>
+  <string name="morphe_youtube_builtin_stats_for_nerds_path">Tetapan &gt; Umum &gt; Dayakan statistik untuk pakar</string>
+  <string name="morphe_youtube_builtin_stats_for_nerds_does">Menambah statistik teknikal video ke menu pemain.</string>
+  <string name="morphe_youtube_builtin_autoplay_next_title">Mainkan video seterusnya secara automatik</string>
+  <string name="morphe_youtube_builtin_autoplay_next_path">Tetapan &gt; Main balik &gt; Mainkan video seterusnya secara automatik</string>
+  <string name="morphe_youtube_builtin_autoplay_next_does">Memainkan video yang dicadangkan apabila video semasa tamat.</string>
+  <string name="morphe_youtube_builtin_double_tap_seek_title">Ketik dua kali untuk mencari</string>
+  <string name="morphe_youtube_builtin_double_tap_seek_path">Tetapan &gt; Main balik &gt; Ketik dua kali untuk mencari</string>
+  <string name="morphe_youtube_builtin_double_tap_seek_does">Menetapkan berapa saat yang dilangkau oleh ketukan dua kali.</string>
+  <string name="morphe_youtube_builtin_zoom_to_fill_title">Zum untuk penuhi skrin</string>
+  <string name="morphe_youtube_builtin_zoom_to_fill_path">Tetapan &gt; Main balik &gt; Zum untuk penuhi skrin</string>
+  <string name="morphe_youtube_builtin_zoom_to_fill_does">Sentiasa zum video untuk penuhi skrin dalam skrin penuh.</string>
+  <string name="morphe_youtube_builtin_picture_in_picture_title">Gambar dalam gambar</string>
+  <string name="morphe_youtube_builtin_picture_in_picture_path">Tetapan &gt; Main balik &gt; Gambar dalam gambar</string>
+  <string name="morphe_youtube_builtin_picture_in_picture_does">Kekal dimainkan dalam tetingkap kecil apabila anda meninggalkan apl.</string>
+  <string name="morphe_youtube_builtin_captions_title">Sarikata</string>
+  <string name="morphe_youtube_builtin_captions_path">Tetapan &gt; Sarikata</string>
+  <string name="morphe_youtube_builtin_captions_does">Menghidupkan sari kata serta menetapkan saiz dan gayanya.</string>
+  <string name="morphe_youtube_builtin_data_saving_title">Mod penjimatan data</string>
+  <string name="morphe_youtube_builtin_data_saving_path">Tetapan &gt; Penjimatan data &gt; Mod penjimatan data</string>
+  <string name="morphe_youtube_builtin_data_saving_does">Melaraskan tetapan untuk menggunakan kurang data mudah alih.</string>
+  <string name="morphe_youtube_builtin_video_quality_title">Keutamaan kualiti video</string>
+  <string name="morphe_youtube_builtin_video_quality_path">Tetapan &gt; Keutamaan kualiti video</string>
+  <string name="morphe_youtube_builtin_video_quality_does">Menetapkan kualiti video lalai pada mudah alih dan Wi-Fi.</string>
+  <string name="morphe_youtube_builtin_background_play_title">Mainan latar belakang</string>
+  <string name="morphe_youtube_builtin_background_play_path">Tetapan &gt; Latar belakang &amp; muat turun &gt; Mainan latar belakang</string>
+  <string name="morphe_youtube_builtin_background_play_does">Terus memainkan audio dengan skrin dimatikan atau dalam aplikasi lain.</string>
+  <string name="morphe_youtube_builtin_download_quality_title">Kualiti muat turun</string>
+  <string name="morphe_youtube_builtin_download_quality_path">Tetapan &gt; Latar belakang &amp; muat turun &gt; Kualiti muat turun</string>
+  <string name="morphe_youtube_builtin_download_quality_does">Menetapkan kualiti video yang dimuat turun.</string>
+  <string name="morphe_youtube_builtin_download_wifi_title">Muat turun melalui Wi-Fi sahaja</string>
+  <string name="morphe_youtube_builtin_download_wifi_path">Tetapan &gt; Latar belakang &amp; muat turun &gt; Muat turun melalui Wi-Fi sahaja</string>
+  <string name="morphe_youtube_builtin_download_wifi_does">Muat turun hanya melalui Wi-Fi.</string>
+  <string name="morphe_youtube_builtin_app_language_title">Bahasa aplikasi</string>
+  <string name="morphe_youtube_builtin_app_language_path">Tetapan &gt; Bahasa &gt; Bahasa aplikasi</string>
+  <string name="morphe_youtube_builtin_app_language_does">Menetapkan bahasa menu YouTube.</string>
+  <string name="morphe_youtube_builtin_preferred_languages_title">Bahasa pilihan</string>
+  <string name="morphe_youtube_builtin_preferred_languages_path">Tetapan &gt; Bahasa &gt; Bahasa Pilihan</string>
+  <string name="morphe_youtube_builtin_preferred_languages_does">Memilih bahasa yang anda ingin gunakan untuk menonton video.</string>
+  <string name="morphe_youtube_builtin_bedtime_reminder_title">Ingatkan saya apabila tiba masa tidur</string>
+  <string name="morphe_youtube_builtin_bedtime_reminder_path">Tetapan &gt; Pengurusan masa &gt; Ingatkan saya apabila tiba masa tidur</string>
+  <string name="morphe_youtube_builtin_bedtime_reminder_does">Mengingatkan anda untuk berhenti menonton apabila tiba masa tidur.</string>
+  <string name="morphe_youtube_builtin_break_reminder_title">Ingatkan saya untuk berehat</string>
+  <string name="morphe_youtube_builtin_break_reminder_path">Tetapan &gt; Pengurusan masa &gt; Ingatkan saya untuk berehat</string>
+  <string name="morphe_youtube_builtin_break_reminder_does">Mengingatkan anda untuk berehat selepas masa yang ditetapkan.</string>
+  <string name="morphe_youtube_builtin_notifications_title">Pemberitahuan</string>
+  <string name="morphe_youtube_builtin_notifications_path">Tetapan &gt; Pemberitahuan</string>
+  <string name="morphe_youtube_builtin_notifications_does">Memilih pemberitahuan yang YouTube hantarkan kepada anda.</string>
+  <string name="morphe_youtube_builtin_watch_history_title">Sejarah tontonan</string>
+  <string name="morphe_youtube_builtin_watch_history_path">Tetapan &gt; Sejarah &amp; privasi &gt; Jeda / Kosongkan sejarah tontonan</string>
+  <string name="morphe_youtube_builtin_watch_history_does">Menjeda atau mengosongkan sejarah tontonan anda.</string>
+  <string name="morphe_youtube_builtin_search_history_title">Sejarah carian</string>
+  <string name="morphe_youtube_builtin_search_history_path">Tetapan &gt; Sejarah &amp; privasi &gt; Jeda / Kosongkan sejarah carian</string>
+  <string name="morphe_youtube_builtin_search_history_does">Menangguhkan atau mengosongkan sejarah carian anda.</string>
 </resources>

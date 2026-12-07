@@ -562,17 +562,22 @@ Varmistaaksesi, että scrobbling synkronoidaan taustatoiston aikana, varmista, e
 Tietokanta on lisensoitu ODC Open Database License (ODbL) -lisenssillä. xoundbyten Soul Over AI -merkinnät on lisensoitu CC BY 4.0 -lisenssillä. Ei liity SoundProofiin tai Soul Over AI:hin, eikä niillä ole tämän tukea."</string>
   <!-- layout.animatedartwork.animatedArtworkPatch -->
   <string name="morphe_music_animated_artwork_screen_title">Animoidet taideteokset</string>
-  <string name="morphe_music_animated_artwork_screen_summary">Näytä Spotifyn ja Apple Musicin animoidut taideteokset soittimessa</string>
+  <string name="morphe_music_animated_artwork_screen_summary">Näytä Spotifyn, Apple Musicin ja Yandex Musicin animoidut kansikuvat soittimessa</string>
   <string name="morphe_music_spotify_canvas_title">Spotify Canvas</string>
-  <string name="morphe_music_spotify_canvas_summary">Näyttää kappaleen Spotify Canvasin soittimen taustana, jos kappaleella on sellainen. Vaatii Spotify-tokenin. Jokaisen kappaleen nimi ja artisti lähetetään Spotifyyn</string>
+  <string name="morphe_music_spotify_canvas_summary">Näyttää kappaleen Spotify Canvasin soittimen taustana, jos kappaleella on sellainen. Vaatii Spotify-tunnuksen</string>
   <string name="morphe_music_animated_artwork_spotify_token_title">Spotify-token</string>
   <string name="morphe_music_animated_artwork_spotify_token_summary">Spotifyn sp_dc-eväste. Spotify-lyriikat käyttävät samaa tokenia</string>
   <string name="morphe_music_animated_artwork_spotify_token_summary_rejected">Spotify ei enää hyväksy tätä tokenia. Napauta liittääksesi uuden sp_dc-evästeen</string>
+  <string name="morphe_music_yandex_music_video_shot_title">Yandex Musicin videopätkät</string>
+  <string name="morphe_music_yandex_music_video_shot_summary">Näyttää Yandex Musicin videopätkän soittimen taustana, jos kappaleella on sellainen. Ei saatavilla kaikissa maissa</string>
+  <string name="morphe_music_artwork_background_brightness_title">Taustavideon kirkkaus</string>
   <string name="morphe_music_apple_music_artwork_title">Apple Musicin animoitu kansikuva</string>
-  <string name="morphe_music_apple_music_artwork_summary">Näyttää Apple Musicin animoidun albuminkansikuvan soittimessa, jos albumilla on sellainen. Jokaisen kappaleen nimi, artisti ja albumi lähetetään Apple Musicille</string>
+  <string name="morphe_music_apple_music_artwork_summary">Näyttää Apple Musicin animoidun albuminkansikuvan soittimessa, jos albumilla on sellainen</string>
   <string name="morphe_music_animated_artwork_priority_title">Ensisijainen taideteos</string>
   <string name="morphe_music_animated_artwork_priority_entry_spotify_canvas">Spotify Canvas</string>
   <string name="morphe_music_animated_artwork_priority_entry_apple_music">Apple Music</string>
+  <string name="morphe_music_animated_artwork_priority_entry_yandex_music">Yandex Music</string>
+  <string name="morphe_music_animated_artwork_about_summary">&lt;b&gt;Spotify Canvas&lt;/b&gt;&lt;br&gt;Näyttää silmukassa pyörivän Canvas-videon soittimen taustana. Käyttää Spotify-tokeniasi, samoin kuin Spotifyn sanoitukset.&lt;br&gt;&lt;br&gt;&lt;b&gt;Apple Music -kansikuva&lt;/b&gt;&lt;br&gt;Näyttää animoidun albumikannen soittimen kansikuvan päällä.&lt;br&gt;&lt;br&gt;&lt;b&gt;Yandex Music -videopätkät&lt;/b&gt;&lt;br&gt;Näyttää silmukassa pyörivän videopätkän soittimen taustana. Tiliä ei tarvita, mutta Yandex Music ei ole saatavilla kaikissa maissa.&lt;br&gt;&lt;br&gt;&lt;b&gt;Ensisijainen kansikuva&lt;/b&gt;&lt;br&gt;Jos useampi on käytössä, ensisijaista kansikuvaa käytetään, kun kappaleella on sellainen. Animoitua kansikuvaa ei näytetä, kun soitin näyttää videota.&lt;br&gt;&lt;br&gt;&lt;b&gt;Vastuuvapauslauseke&lt;/b&gt;&lt;br&gt;Spotify Canvas käyttää epävirallista Spotify-rajapintaa Spotify-tililläsi. Käytä sitä varovaisuudella.</string>
   <!-- layout.lyrics.lyricsPatch -->
   <string name="morphe_music_lyrics_device_unavailable">Sanoituksia ei ole saatavilla tämän laitetyypin tiedostolle.</string>
   <string name="morphe_music_lyrics_enabled_title">Käytä kolmannen osapuolen lyriikoita</string>
@@ -656,6 +661,9 @@ Ensimmäinen sarake on sana, toinen sen ääntäminen; ylimääräiset sarakkeet
   <string name="morphe_music_lyrics_cache_offsets_cleared">Väliaikaiset siirtymät tyhjennetty</string>
   <string name="morphe_music_lyrics_cache_confirm_all">Poistetaanko %1$s MB (%2$s kohdetta) kaikkia tämän laitteen välimuistiin tallennettuja sanoitustietoja?</string>
   <string name="morphe_music_token_dialog_get_token">Hae tunnus</string>
+  <string name="morphe_music_token_dialog_log_in">Kirjaudu sisään</string>
+  <string name="morphe_music_cookie_login_continue">Jatka</string>
+  <string name="morphe_music_cookie_login_no_webview">Android System WebView ei ole käytettävissä. Asenna tai ota se käyttöön kirjautuaksesi sisään</string>
   <string name="morphe_music_apple_music_token_title">Apple Music -median käyttäjätunnus</string>
   <string name="morphe_music_apple_music_token_dialog_instruction">"Liitä media-user-token-eväste music.apple.comista.
 
@@ -667,17 +675,31 @@ Vaiheet:
   <string name="morphe_music_apple_music_token_toast_cleared">Apple Music: media-user-token tyhjennetty</string>
   <string name="morphe_music_apple_music_token_toast_invalid">Apple Music: virheellinen media-user-token - tarkista ja yritä uudelleen</string>
   <string name="morphe_music_spotify_token_title">Spotify SpDc</string>
-  <string name="morphe_music_spotify_token_dialog_instruction">"Liitä sp_dc-eväste Spotifysta.
+  <string name="morphe_music_spotify_token_dialog_instruction">"Napauta Kirjaudu sisään kirjautuaksesi Spotifyyn tai liitä sp_dc-eväste Spotifysta.
 
-Vaiheet:
+Ohjeet evästeen liittämiseen:
 1. Kirjaudu sisään osoitteessa open.spotify.com
-2. Avaa DevTools → Sovellus → Evästeet → open.spotify.com
-3. Kopioi \"sp_dc\":n arvo"</string>
+2. Avaa DevTools → Application → Cookies → open.spotify.com
+3. Kopioi \"sp_dc\"-arvo"</string>
+  <string name="morphe_music_spotify_login_title">Kirjaudu Spotifyyn</string>
+  <string name="morphe_music_spotify_login_confirm">"Spotifyn kirjautumissivu avautuu tässä sovelluksessa, ja sp_dc-eväste tallennetaan, kun olet kirjautunut sisään.
+
+Spotify-tilin käyttö tällä tavoin ei ole Spotifyn käyttöehtojen mukaista, ja Spotify voi estää tai poistaa tilin käytöstä.
+
+Kirjaudu sisään sähköpostilla ja salasanalla tai kirjautumiskoodilla. Kirjautuminen Googlen, Facebookin tai Applen kautta ei välttämättä toimi tässä."</string>
   <string name="morphe_music_spotify_token_toast_saved">Spotify: sp_dc tallennettu</string>
   <string name="morphe_music_spotify_token_toast_cleared">Spotify: sp_dc tyhjennetty</string>
   <string name="morphe_music_spotify_token_toast_rejected">Spotify: sp_dc ei enää toimi. Liitä uusi asetuksiin</string>
   <string name="morphe_music_spotify_token_toast_invalid">Spotify: virheellinen sp_dc - tarkista ja yritä uudelleen</string>
   <string name="morphe_music_apple_token_optional_hint">Apple Music -token on valinnainen. Ilman sitä käytetään Lyricallyä varavaihtoehtona.</string>
+  <string name="morphe_music_spicylyrics_key_title">Spicy Lyrics -asiakasavain</string>
+  <string name="morphe_music_spicylyrics_key_dialog_instruction">"Lisää Morphe Spicy Lyrics -sovelluskatalogiin ja liitä sitten saamasi asiakasavain.
+
+Käytä julkaistavaa avainta (sl_pk_...). Älä koskaan syötä salaista avainta (sl_sk_...) - salaisten avainten on pysyttävä palvelimella."</string>
+  <string name="morphe_music_spicylyrics_key_toast_saved">Spicy Lyrics: asiakasavain tallennettu</string>
+  <string name="morphe_music_spicylyrics_key_toast_cleared">Spicy Lyrics: asiakasavain tyhjennetty</string>
+  <string name="morphe_music_spicylyrics_key_toast_invalid">Spicy Lyrics: virheellinen asiakasavain - käytä julkaistavaa avainta, joka alkaa merkeillä sl_pk_</string>
+  <string name="morphe_music_spicylyrics_key_optional_hint">Avain on valinnainen. Ilman sitä käytetään RMM Revivalia varajärjestelmänä</string>
   <string name="morphe_music_deezer_arl_title">Deezer ARL</string>
   <string name="morphe_music_deezer_arl_dialog_instruction">"Liitä arl-eväste Deezeristä.
 
@@ -730,7 +752,7 @@ Vaaditut evästeet: SID, HSID, SSID, SAPISID, __Secure-3PAPISID, __Secure-1PAPIS
   <string name="morphe_music_lyrics_fullscreen_exit">Poistu koko näytöltä</string>
   <string name="morphe_music_lyrics_allow_transliteration_title">Salli transkriptio</string>
   <string name="morphe_music_lyrics_allow_transliteration_summary">Salli latinankirjaimisten ulkopuoliset lukemat sanoituslähteestä; jos pois päältä, pidä vain latinan aakkoset, aksentit äänneasut ja tonivärit</string>
-  <string name="morphe_music_lyrics_local_romanization_summary">Lukee ajastetun sanoituksen jokaisen sanan (sanarytmitys käytössä); Koreaa ei tarvitse ladata; neljäntoista kirjoitusjärjestelmän yhteinen CLDR-lataus; Han-merkit lukee Rime-sanaluettelo, kun sen sanataulukko kattaa kielen</string>
+  <string name="morphe_music_lyrics_local_romanization_summary">Lukee jokaisen ajastetun sanoituksen sanan (sanojen synkronointi päällä); korea ei vaadi latausta; twenty-three kirjoitusjärjestelmää jakavat yhden CLDR-latauksen; Han-merkit luetaan Rime Wordlistillä, kun sen sanataulukko kattaa kyseisen kielen</string>
   <string name="morphe_music_lyrics_local_romanization_download_started">Ladataan lukemisanastoja…</string>
   <string name="morphe_music_lyrics_local_romanization_dict_ready">Lukemat valmiit (%s merkintää)</string>
   <string name="morphe_music_lyrics_local_romanization_dict_failed">Lataus epäonnistui - kytke tämä pois ja päälle uudelleen yrittääksesi</string>
@@ -741,6 +763,9 @@ Vaaditut evästeet: SID, HSID, SSID, SAPISID, __Secure-3PAPISID, __Secure-1PAPIS
   <string name="morphe_music_lyrics_japanese_dict_engine_title">Prioriteetti &amp; varajärjestys</string>
   <string name="morphe_music_lyrics_japanese_engine_kuromoji_first">Kuromojin prioriteetti (SudachiDict varana)</string>
   <string name="morphe_music_lyrics_japanese_engine_sudachi_first">SudachiDictin prioriteetti (Kuromoji varana)</string>
+  <string name="morphe_music_lyrics_cldr_style_title">CLDR-lukutyyli</string>
+  <string name="morphe_music_lyrics_cldr_style_bgn_first">BGN/PCGN-prioriteetti (pelkkä lukutapa, ei akateemisia merkkejä)</string>
+  <string name="morphe_music_lyrics_cldr_style_standard_first">CLDR-standardiprioriteetti (akateeminen translitterointi)</string>
   <string name="morphe_music_lyrics_custom_font_title">Mukautettu sanoitusten fontti</string>
   <string name="morphe_music_lyrics_custom_font_summary_default">Oletusjärjestelmäfontti (napauta ladataksesi .ttf- tai .otf-fonttitiedoston)</string>
   <string name="morphe_music_lyrics_custom_font_summary_active">Aktiivinen fontti: %s</string>
@@ -825,9 +850,10 @@ Vaaditut evästeet: SID, HSID, SSID, SAPISID, __Secure-3PAPISID, __Secure-1PAPIS
   <string name="morphe_music_lyrics_local_romanization_dict_unidict">Kiina ja kantoni (UniDict, n. 8 Mt)</string>
   <string name="morphe_music_lyrics_local_romanization_dict_chinese">Kiinan sanat (pinyin-pro, n. 17 Mt)</string>
   <string name="morphe_music_lyrics_local_romanization_dict_jieba">Kiinankielinen sanajaottelu (jieba, ~5 Mt)</string>
-  <string name="morphe_music_lyrics_local_romanization_dict_cldr">Kreikka, slaavilaiset kyrilliset (myös venäjä, ukrainaksi, bulgariksi, serbiaksi, belorussiksi, makedoniksi), georgia, armenia, heprea, arabia, amhara ja syrian transkriptio (CLDR, n. 0,5 Mt)</string>
+  <string name="morphe_music_lyrics_local_romanization_dict_cldr">Kreikan, slaavilaisten kyrillisten aakkosten (mukaan lukien venäjä, ukraina, bulgaria, serbia, valkovenäjä, makedonia), georgian, armenian, heprean, arabian, amharan, syrian ja yhdeksän intialaisen kirjaimiston (devanagari, bengali, gujarati, gurmukhi, kannada, malayalam, oriya, tamili, telugu) translitterointi; BGN/PCGN-lukutapa valinnainen (CLDR, ~0,5 Mt)</string>
   <string name="morphe_music_lyrics_local_romanization_dict_stopwords_iso">Stop-sanat ISO: 58 kielen funktionaaliset sanat, joita käytetään sanapilvessä (~0,2 MB)</string>
   <string name="morphe_music_lyrics_local_romanization_dict_proper_nouns">Erisnimet: yli 400 kielen henkilö-, paikka- ja organisaationimet, joita käytetään sanapilvessä (~68 MB)</string>
+  <string name="morphe_music_lyrics_local_romanization_dict_thai">Thain kielen sanoja paikalliseen segmentointiin + RTGS (PyThaiNLP words_th, ~1 Mt)</string>
   <string name="morphe_music_lyrics_local_romanization_dict_building">Luetaan %1$s: %2$s %</string>
   <string name="morphe_music_lyrics_show_refresh_button_title">Näytä Päivitä-painike</string>
   <string name="morphe_music_lyrics_show_refresh_button_summary">Napauta vaihtaaksesi seuraavaan sanoitusehdokkaaseen; paina pitkään hakeaksesi sanoituksia kappaleen nimen ja artistin mukaan</string>
@@ -917,8 +943,8 @@ Koskee molempia rajoja. Arvolla 1,75 neljä täyslevyistä merkkiä lasketaan se
   <string name="morphe_music_lyrics_text_filter_summary">Säännöllinen lauseke, jota sovelletaan vain alkuperäiseen lyriikkatekstiin (ei käännöksiin tai romanisointeihin). Jätä tyhjäksi poistaaksesi käytöstä</string>
   <string name="morphe_music_lyrics_credit_line_regex_title">Tietorivien merkinnät</string>
   <string name="morphe_music_lyrics_credit_line_regex_summary">Jos lyriikat suodatetaan virheellisesti alareunaan, säädä tai tyhjennä tämä. Pilkulla erotetut merkinnät: rivit, jotka sisältävät merkinnän ja sen jälkeen kaksoispisteen, näytetään tekijätietoina alareunassa. Jätä tyhjäksi poistaaksesi käytöstä</string>
-  <string name="morphe_music_lyrics_force_capitalize_title">Kirjoita ensimmäinen kirjain suurella</string>
-  <string name="morphe_music_lyrics_force_capitalize_summary">Kirjoittaa jokaisen lyriikkarivin ensimmäisen kirjaimen suurella</string>
+  <string name="morphe_music_lyrics_force_capitalize_title">Tekstin normalisointi</string>
+  <string name="morphe_music_lyrics_force_capitalize_summary">Normalisoi sanoitusten isot alkukirjaimet: jokaisen rivin ensimmäinen kirjain, pronomini \"minä\" sekä yleiset latinalaiset, kyrilliset ja kreikkalaiset lyhenteet, pitäen i.e./e.g./т.д./π.χ. pienellä ja jättäen tarkoituksella sekaisin kirjoitetut sanat ennalleen</string>
   <string name="morphe_music_lyrics_strip_trailing_punctuation_title">Poista loppuvälimerkit</string>
   <string name="morphe_music_lyrics_strip_trailing_punctuation_summary">Poistaa pisteet, pilkut, kaksoispisteet ja puolipisteet lyriikkarivien lopusta. Kysymysmerkit, huutomerkit, kolme pistettä, lainausmerkit ja sulkeet säilytetään</string>
   <string name="morphe_music_lyrics_han_form_title">Kiinalaisen kirjoitusmuodon muunnos</string>
@@ -948,6 +974,7 @@ Napauta alapuolelle kahdesti tallentaaksesi SponsorBlock-segmentin"</string>
   <string name="morphe_music_lyrics_romanization_target_language">"Romanisoinnin tai transkription kohdekieli:
 %s"</string>
   <string name="morphe_music_lyrics_translate_failed">Sanoituksia ei voitu kääntää</string>
+  <string name="morphe_music_lyrics_translate_failed_reason">Sanoitusten kääntäminen epäonnistui: %s</string>
   <string name="morphe_music_lyrics_romanize_hide">Romanisoitu</string>
   <string name="morphe_romanize_language_DEFAULT">Automaattinen</string>
   <string name="morphe_music_lyrics_romanizing">Romanisoidaan…</string>
@@ -984,6 +1011,7 @@ Laulutekstit tulevat kolmannen osapuolen palveluista, jotka eivät ole Morphen a
   <string name="morphe_music_lyrics_source_advice_summary">Ota käyttöön vain käyttämäsi palveluntarjoajat tai jätä oletusarvo - jatkuvat pyynnöt voivat kuormittaa pienet yhteisön sanoitussivustot</string>
   <string name="morphe_music_lyrics_hide_info_title">Piilota tekijätietorivi</string>
   <string name="morphe_music_lyrics_hide_info_summary">Piilota lyriikoiden alla näkyvä tekijätietorivi</string>
+  <string name="morphe_music_lyrics_save_not_allowed">Spicy Lyrics ei salli sanoitusten viemistä tiedostoihin</string>
   <string name="morphe_music_lyrics_swap_trans_roma_title">Vaihda käännöksen ja romanisoinnin paikkaa</string>
   <string name="morphe_music_lyrics_swap_trans_roma_summary">Siirtää käännöksen sanoitusten yläpuolelle; lukutapa ja romanisointi pysyvät alapuolella</string>
   <string name="morphe_music_lyrics_alignment_mode_title">Sanoitusten tasaus</string>
@@ -1006,6 +1034,7 @@ Laulutekstit tulevat kolmannen osapuolen palveluista, jotka eivät ole Morphen a
   <string name="morphe_music_lyrics_ai_prompt_dialog_hint">Paikkamerkit: {task}, {language}, {title}, {artist}, {count}, {lines}. Tuntemattomat jätetään sellaisinaan</string>
   <string name="morphe_music_lyrics_ai_prompt_toast_endpoint_invalid">Asetukset tallennettu, mutta tekoälyn päätepiste ei ole vielä käytettävissä</string>
   <string name="morphe_music_lyrics_ai_config_toast_saved">Asetukset tallennettu</string>
+  <string name="morphe_music_lyrics_ai_config_toast_slot_saved">Tallennettu paikkaan %1$s</string>
   <string name="morphe_music_lyrics_ai_config_toast_reset">Asetukset nollattiin</string>
   <string name="morphe_music_lyrics_ai_config_status_invalid_url">Perus-URL-osoitteen on alettava http:// tai https://</string>
   <string name="morphe_music_lyrics_ai_config_status_invalid">Asetukset ovat puutteellisia tai provider hylkäsi ne</string>
@@ -1028,8 +1057,11 @@ Laulutekstit tulevat kolmannen osapuolen palveluista, jotka eivät ole Morphen a
   <string name="morphe_music_lyrics_ai_config_extra_headers_label">Lisäotsikot (valinnainen JSON)</string>
   <string name="morphe_music_lyrics_ai_config_extra_headers_hint">Laita nimet ja arvot lainausmerkkeihin, esim. {\"api-key\": \"abc\"}. Lainausmerkittömät arvot, joissa on / tai : tai numero, hylätään. Tyhjä arvo poistaa otsikon.</string>
   <string name="morphe_music_lyrics_ai_config_extra_body_hint">Laita nimet ja arvot lainausmerkkeihin, esim. {\"temperature\": 0.3}. Lainausmerkittömät arvot, joissa on / tai :, hylätään. Mallia ja viestejä ei voi asettaa tässä.</string>
+  <string name="morphe_music_lyrics_ai_config_protocol_label">Protokolla</string>
+  <string name="morphe_music_lyrics_ai_config_protocol_title">Valitse protokolla</string>
   <string name="morphe_music_lyrics_ai_config_reasoning_effort">Päättelyn vaivannäkö</string>
   <string name="morphe_music_lyrics_ai_config_reasoning_effort_default">Oletus</string>
+  <string name="morphe_music_lyrics_ai_config_reasoning_effort_xhigh">Erittäin korkea</string>
   <string name="morphe_music_lyrics_ai_config_deepl_key_label">Autentikointiavain (Free tai Pro)</string>
   <string name="morphe_music_lyrics_ai_section_failed">Tekoäly ei pystynyt tunnistamaan osioita tälle kappaleelle</string>
   <string name="morphe_music_lyrics_ai_section_detecting">Tunnistetaan</string>
@@ -1134,9 +1166,8 @@ Jotta toiminto pysyy käytössä taustatoiston aikana, aseta YouTube Musicin aku
   <string name="morphe_music_smart_loudness_auto_limit_summary">Rajoittaa vahvistuksen +2 dB:iin. Suurempi vahvistus ilman tätä asetusta on vahvistettava</string>
   <string name="morphe_music_smart_loudness_confirm_gain">Vahvistetaanko hiljaiset kappaleet jopa +%s dB:hen? Kovat kohdat kompressoidaan ja Crossfade rajoittaa päällekkäisiä kappaleita, mutta audio voi silti leikata ja säröytyä.</string>
   <string name="morphe_music_smart_loudness_song_boost">Kappaleen voimakkuuden vahvistus</string>
-  <string name="morphe_music_smart_loudness_song_boost_summary">Nostaa kaikkien kappaleiden voimakkuutta jopa kaksinkertaiseksi (+6 dB). Kovat kohdat kompressoidaan</string>
-  <string name="morphe_music_smart_loudness_song_boost_confirm">Vahvistetaanko kaikki kappaleet %s%%? Kovat kohdat kompressoidaan, mutta audio voi silti säröytyä. Suuri voimakkuus voi vahingoittaa kuuloasi, kaiuttimia ja kuulokkeita.</string>
-  <string name="morphe_music_smart_loudness_confirm_gain">Vahvistetaanko hiljaisten kappaleiden voimakkuus jopa +%1$s dB? Kovat kohdat kompressoidaan ja Crossfade rajoittaa päällekkäisiä kappaleita, mutta ääni voi silti säröytyä.</string>
+  <string name="morphe_music_smart_loudness_song_boost_summary">Vahvistaa signaalin amplitudia jopa kaksinkertaisesti (+6 dB). Suurempi vahvistus voi aiheuttaa leikkausta, erityisesti kovissa raidoissa.</string>
+  <string name="morphe_music_smart_loudness_song_boost_confirm">Vahvistetaanko kaikkia kappaleita %s%%? Suurempi vahvistus voi aiheuttaa leikkausta ja säröä. Korkea äänenvoimakkuus voi vahingoittaa kuuloasi, kaiuttimia ja kuulokkeita.</string>
   <!-- interaction.downloads.smartDownloadsPatch -->
   <string name="morphe_music_smart_downloads_screen_title">Älykkäät lataukset</string>
   <string name="morphe_music_smart_downloads_screen_summary">Lataa automaattisesti usein soittamasi kappaleet</string>

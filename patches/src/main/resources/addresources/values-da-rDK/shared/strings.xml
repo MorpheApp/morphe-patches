@@ -39,6 +39,7 @@ Second \"item\" text"</string>
   <string name="morphe_settings_import_failure_parse">Import mislykkedes: %s</string>
   <string name="morphe_settings_navigate_up">Naviger op</string>
   <string name="morphe_settings_search_hint">Søg i indstillinger</string>
+  <string name="morphe_settings_search_idle_description">Søg i Morphe-indstillinger</string>
   <string name="morphe_settings_screen_info_title">Om</string>
   <string name="morphe_settings_search_no_results_title">Ingen resultater fundet for \'%s\'</string>
   <string name="morphe_settings_search_no_results_summary">Prøv et andet søgeord</string>
@@ -308,7 +309,8 @@ Hvis du ønsker den mest problemfrie oplevelse, så &lt;b&gt;afinstaller&lt;/b&g
   <string name="morphe_settings_assistant_suggestions">AI-forslag</string>
   <string name="morphe_settings_assistant_best_matches">Bedste træf</string>
   <string name="morphe_settings_ai_search_title">AI-søgning</string>
-  <string name="morphe_settings_ai_search_summary">Find indstillinger ved at beskrive, hvad du ønsker</string>
+  <string name="morphe_settings_ai_search_summary_gemini_nano">Find indstillinger ved at beskrive, hvad du ønsker. Bruger on-device Gemini Nano</string>
+  <string name="morphe_settings_ai_search_summary_embedding_gemma">Find indstillinger ved at beskrive, hvad du ønsker. Bruger on-device Gemma AI</string>
   <string name="morphe_settings_ai_search_summary_unavailable">AI-søgning er tilgængelig på nyere telefoner</string>
   <string name="morphe_settings_ai_search_delete_title">Slet download af AI-søgning?</string>
   <string name="morphe_settings_ai_search_delete_message">Frigør %s. Hvis du slår AI-søgning til igen, downloades den igen via Wi-Fi.</string>

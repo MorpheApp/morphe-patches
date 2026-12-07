@@ -25,6 +25,7 @@ Second \"item\" text"</string>
 <resources>
   <!-- layout.theme.splashAnimationPatch -->
   <string name="morphe_splash_screen_style_title">Анимация запуска</string>
+  <string name="morphe_splash_screen_style_ai_hint">Анимированный логотип, который отображается при запуске приложения</string>
   <string name="morphe_splash_screen_style_entry_1">Выключено</string>
   <string name="morphe_splash_screen_style_entry_2">Цветной</string>
   <string name="morphe_splash_screen_style_entry_3">Цвет Morphe</string>
@@ -34,6 +35,7 @@ Second \"item\" text"</string>
   <string name="morphe_restart_first_run">Перезапустите для завершения настройки</string>
   <!-- layout.branding.baseCustomBrandingPatch -->
   <string name="morphe_custom_branding_name_title">Название приложения</string>
+  <string name="morphe_custom_branding_name_ai_hint">Имя, отображаемое под иконкой приложения в лаунчере</string>
   <!-- layout.theme.baseThemePatch -->
   <string name="morphe_theme_color_dark_title">Фон темной темы</string>
   <string name="morphe_theme_color_dark_entry_2">Чисто черный</string>
@@ -99,6 +101,7 @@ Second \"item\" text"</string>
 
 Чтобы изменить значок везде, повторите патчинг и выберите другой вариант в опции \"Значок приложения\"."</string>
   <string name="morphe_custom_branding_notification_icon_title">Значок уведомления</string>
+  <string name="morphe_custom_branding_notification_icon_ai_hint">Маленькая иконка в строке состояния и уведомлениях</string>
   <string name="morphe_custom_branding_notification_icon_entry_1">Соответствие значку приложения</string>
   <string name="morphe_custom_branding_notification_icon_entry_3">Morphe play</string>
   <!-- misc.dns.checkWatchHistoryDomainNameResolutionPatch -->
@@ -110,6 +113,7 @@ Second \"item\" text"</string>
   <string name="morphe_spoof_video_streams_summary">"Устраняет проблемы с воспроизведением для большинства пользователей, запрашивая совместимый видеопоток.
 
 Если вы являетесь пользователем YouTube Premium, эта настройка может не потребоваться."</string>
+  <string name="morphe_spoof_video_streams_ai_hint">Исправляет видео, которые не воспроизводятся, постоянно загружаются или буферизуются, либо выдают ошибку воспроизведения или сообщение \"контент недоступен\"</string>
   <string name="morphe_spoof_video_streams_no_clients_toast">Не удалось получить ни одного клиентского потока</string>
   <!-- 'Default client' must use the same translation as morphe_spoof_video_streams_client_type_title -->
   <string name="morphe_spoof_video_streams_client_failing_dialog_title">Клиент по умолчанию не работает</string>
@@ -237,6 +241,7 @@ document.addEventListener('DOMContentLoaded', () =&gt; {
   <string name="morphe_disable_notification_media_seekbar_title">Отключить ползунок перемотки</string>
   <string name="morphe_disable_notification_media_seekbar_summary">Предотвращает перетаскивание ползунка перемотки на экране блокировки и в панели уведомлений</string>
   <string name="morphe_seek_notification_media_prev_next_title">Перемотка кнопками \"Предыдущий\" и \"Следующий\"</string>
+  <string name="morphe_seek_notification_media_prev_next_ai_hint">Заменяет переключение треков в уведомлениях и на экране блокировки на перемотку вперед и назад</string>
   <string name="morphe_seek_notification_media_prev_next_summary">Изменяет управление в медиауведомлении, на экране блокировки и в наушниках: перемотка вместо переключения видео</string>
   <string name="morphe_seek_notification_media_rewind_length_title">Длина перемотки назад</string>
   <string name="morphe_seek_notification_media_rewind_length_summary">Количество секунд для перемотки назад кнопкой \"Предыдущий\"</string>
@@ -259,6 +264,7 @@ document.addEventListener('DOMContentLoaded', () =&gt; {
   <string name="morphe_force_original_audio_summary">Всегда воспроизводит оригинальную аудиодорожку видео вместо дублированной версии</string>
   <!-- misc.audio.silence.skipSilencePatch -->
   <string name="morphe_skip_silence_title">Пропускать тишину</string>
+  <string name="morphe_skip_silence_ai_hint">Пропускать тихие участки без звука</string>
   <string name="morphe_skip_silence_summary">Автоматически пропускает паузы тишины в аудиодорожке видео</string>
   <string name="morphe_skip_silence_minimum_pause_title">Минимальная длительность паузы</string>
   <string name="morphe_skip_silence_minimum_pause_summary">Сокращаются только паузы длительностью не менее этого значения. Вступает в силу при запуске следующего видео</string>
@@ -316,6 +322,7 @@ document.addEventListener('DOMContentLoaded', () =&gt; {
   <string name="morphe_replace_links_with_shortener_summary">Принудительно использовать сокращенный формат URL \"youtu.be\" для видео</string>
   <!-- video.quality.rememberVideoQualityPatch -->
   <string name="morphe_remember_video_quality_last_selected_title">Запоминать качество видео</string>
+  <string name="morphe_remember_video_quality_last_selected_ai_hint">Сохранять выбранное вами разрешение вместо того, чтобы приложение меняло его</string>
   <string name="morphe_remember_video_quality_last_selected_summary">Применяет выбранное вами качество ко всем последующим видео</string>
   <string name="morphe_remember_video_quality_last_selected_toast_title">Уведомления об изменении качества</string>
   <string name="morphe_remember_video_quality_last_selected_toast_summary">Показывает уведомление при сохранении нового качества по умолчанию</string>
@@ -370,6 +377,7 @@ document.addEventListener('DOMContentLoaded', () =&gt; {
   <string name="morphe_external_potoken_provider_expired_dialog_turn_on">Включить</string>
   <!-- misc.spoof.appversion.spoofAppVersionPatch -->
   <string name="morphe_spoof_app_version_title">Подменить версию приложения</string>
+  <string name="morphe_spoof_app_version_ai_hint">Вернуть прежний внешний вид и макет приложения</string>
   <string name="morphe_spoof_app_version_summary">Обманывает сервер, заставляя его думать, что вы используете более старую версию приложения, чтобы восстановить функции устаревшего интерфейса</string>
   <string name="morphe_spoof_app_version_user_dialog_message">"Версия приложения будет подменена на более раннюю.
 
@@ -480,6 +488,7 @@ document.addEventListener('DOMContentLoaded', () =&gt; {
   <string name="morphe_change_start_page_entry_search">Поиск</string>
   <string name="morphe_change_start_page_entry_subscriptions">Подписки</string>
   <string name="morphe_change_start_page_title">Стартовая страница</string>
+  <string name="morphe_change_start_page_ai_hint">Какая вкладка или страница открывается при запуске приложения, например, \"Подписки\", \"Обзор» или \"Библиотека\"</string>
   <string name="morphe_action_buttons_screen_title">Кнопки действий</string>
   <string name="morphe_flyout_menu_screen_title">Всплывающее меню</string>
   <string name="morphe_miniplayer_screen_title">Мини-проигрыватель</string>
@@ -492,6 +501,7 @@ document.addEventListener('DOMContentLoaded', () =&gt; {
   <string name="morphe_download_force_4k_title">Принудительно включать скачивание в 4K</string>
   <string name="morphe_glass_opacity_title">Прозрачность стекла</string>
   <string name="morphe_header_logo_title">Логотип в заголовке</string>
+  <string name="morphe_header_logo_ai_hint">Логотип в верхнем левом углу главного экрана</string>
   <string name="morphe_hide_action_bar_title">Скрыть панель действий</string>
   <string name="morphe_hide_cast_button_title">Скрыть кнопку \"Трансляция\"</string>
   <string name="morphe_hide_comments_button_title">Скрыть кнопку \"Комментарии\"</string>

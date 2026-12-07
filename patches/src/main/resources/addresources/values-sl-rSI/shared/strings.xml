@@ -27,6 +27,8 @@ Second \"item\" text"</string>
   <string name="morphe_settings_save">Shrani</string>
   <string name="morphe_settings_reset">Ponastavi</string>
   <string name="morphe_settings_reset_color">Ponastavi barvo</string>
+  <string name="morphe_settings_move_up">Premakni navzgor</string>
+  <string name="morphe_settings_move_down">Premakni navzdol</string>
   <string name="morphe_settings_color_invalid">Neveljavna barva</string>
   <string name="morphe_settings_restart_title">Potreben je ponovni zagon</string>
   <string name="morphe_settings_restart_dialog_message">Ponovno zaženite aplikacijo, da bo ta sprememba začela veljati</string>
@@ -37,6 +39,7 @@ Second \"item\" text"</string>
   <string name="morphe_settings_import_failure_parse">Uvoz je spodletel: %s</string>
   <string name="morphe_settings_navigate_up">Pomakni se nazaj</string>
   <string name="morphe_settings_search_hint">Iskanje nastavitev</string>
+  <string name="morphe_settings_search_idle_description">Iskanje nastavitev Morphe</string>
   <string name="morphe_settings_screen_info_title">O nas</string>
   <string name="morphe_settings_search_no_results_title">Ni rezultatov za \'%s\'</string>
   <string name="morphe_settings_search_no_results_summary">Poskusite z drugo ključno besedo</string>
@@ -73,6 +76,7 @@ Second \"item\" text"</string>
   <string name="morphe_show_menu_icons_title">Prikaži ikone nastavitev Morphe</string>
   <string name="morphe_settings_menu_copy_path">Kopirano: %s</string>
   <string name="morphe_language_title">Jezik Morphe</string>
+  <string name="morphe_language_ai_hint">Uporabite aplikacijo v drugem jeziku kot na telefonu</string>
   <string name="morphe_language_user_dialog_message">"Prevodi za nekatere jezike morda manjkajo ali so nepopolni.
 
 Za prevajanje novih jezikov ali izboljšanje že obstoječih prevodov obiščite morphe.software/translate"</string>
@@ -201,6 +205,7 @@ Videti je, da vedenja aplikacije ne nadzoruje nobena funkcijska zastavica"</stri
 Vedenje je med iskanjem izginilo že prej, zato je lahko vpletenih več zastavic ali pa je bil eden od odgovorov napačen"</string>
   <!-- Could be its own resource file, but for simplicity it's shared among all apps. -->
   <!-- misc.gms.gmsCoreSupportResourcePatch -->
+  <string name="microg_settings_ai_hint">Upravljanje prijave v račun Google, GmsCore in nastavitev potisnih obvestil v ozadju</string>
   <string name="microg_settings_summary">Odprite nastavitve MicroG</string>
   <!-- Translations of this should not be longer than the original English text, otherwise the text can be clipped and not entirely shown. -->
   <string name="gms_core_toast_not_installed_message">MicroG ni nameščen. Namestite ga</string>
@@ -296,4 +301,42 @@ Tapnite gumba Nadaljuj in dovolite spremembe optimizacij"</string>
   <string name="morphe_settings_remove">Odstrani</string>
   <string name="morphe_settings_update">Posodobi</string>
   <!-- Settings assistant -->
+  <string name="morphe_settings_assistant_title">Opišite, kaj želite</string>
+  <string name="morphe_settings_assistant_summary_gemini">Gemini za vas najde prave nastavitve</string>
+  <string name="morphe_settings_assistant_summary_search">Poiščite prave nastavitve z njihovim opisom</string>
+  <string name="morphe_settings_assistant_summary_local">AI iskanje na vašem telefonu najde nastavitve na podlagi vašega namena</string>
+  <string name="morphe_settings_assistant_suggestions">AI predlogi</string>
+  <string name="morphe_settings_assistant_best_matches">Najboljša ujemanja</string>
+  <string name="morphe_settings_ai_search_title">AI iskanje</string>
+  <string name="morphe_settings_ai_search_summary_gemini_nano">Poi nastavitve tako, da opišete, kaj želite. Uporablja Gemini Nano na napravi</string>
+  <string name="morphe_settings_ai_search_summary_embedding_gemma">Poi nastavitve tako, da opišete, kaj želite. Uporablja Gemma AI na napravi</string>
+  <string name="morphe_settings_ai_search_summary_unavailable">AI iskanje je na voljo na novejših telefonih</string>
+  <string name="morphe_settings_ai_search_delete_title">Izbrisati prenos AI iskanja?</string>
+  <string name="morphe_settings_ai_search_delete_message">Projesti %s. Če AI iskanje ponovno vklopite, se bo ponovno preneslo preko Wi-Fija.</string>
+  <string name="morphe_settings_ai_search_delete_confirm">Izbriši</string>
+  <string name="morphe_settings_ai_search_delete_keep">Obhrani</string>
+  <string name="morphe_settings_assistant_downloading">Priprava Geminija… %d%%</string>
+  <string name="morphe_settings_assistant_downloading_starting">Priprava Geminija…</string>
+  <string name="morphe_settings_assistant_looking">Iskanje v %1$s…</string>
+  <string name="morphe_settings_assistant_unavailable">Pametni odgovori zahtevajo telefon z Gemini Nano. Namesto tega se uporablja iskanje</string>
+  <string name="morphe_settings_assistant_unavailable_download">Ta telefon nima Gemini Nano. Prenesite AI iskanje, da najdete nastavitve glede na vaše namere, ali pa še naprej uporabljajte iskanje po besedah</string>
+  <string name="morphe_settings_assistant_model_failed">AI iskanja na tem telefonu ni bilo mogoče zagnati. Namesto tega se uporablja iskanje po besedah</string>
+  <string name="morphe_settings_assistant_model_download">Prenesite AI iskanje</string>
+  <string name="morphe_settings_assistant_model_download_title">Prenesti AI iskanje?</string>
+  <string name="morphe_settings_assistant_model_download_message">AI iskanje najde nastavitve glede na vaše namere, ne le glede na besede, ki jih vpišete. %s prenese enkrat in deluje na vašem telefonu, zato vpisani podatki telefona nikoli ne zapustijo.</string>
+  <string name="morphe_settings_assistant_model_download_confirm">Prenesi</string>
+  <string name="morphe_settings_assistant_model_cancel">Prekliči prenos</string>
+  <string name="morphe_settings_assistant_model_downloading">Prenos AI iskanja... %d%%</string>
+  <string name="morphe_settings_assistant_model_verifying">Preverjanje prenosa...</string>
+  <string name="morphe_settings_assistant_model_loading">Začetek AI iskanja…</string>
+  <string name="morphe_settings_assistant_model_indexing">Priprava AI iskanja… %d%%</string>
+  <string name="morphe_settings_assistant_model_download_failed">Prenos je odpovedal. Preverite svojo povezavo in poskusite znova.</string>
+  <string name="morphe_settings_assistant_model_no_space">Ni dovolj prostega prostora. Za prenos je treba %s prostega prostora.</string>
+  <string name="morphe_settings_assistant_no_match">Morphe tega še ne zna</string>
+  <string name="morphe_settings_assistant_reason_match">Ustreza „%s“</string>
+  <string name="morphe_settings_assistant_linked_reason">Zgoraj omenja %1$s</string>
+  <string name="morphe_settings_assistant_more">Druge nastavitve, ki bi lahko pomagale</string>
+  <string name="morphe_settings_assistant_builtin_header">V lastnih nastavitvah %1$s</string>
+  <string name="morphe_settings_assistant_builtin_help">Tapnite za odpiranje nastavitev %1$s, nato sledite poti.</string>
+  <string name="morphe_settings_assistant_builtin_open_cd">%1$s, odpri nastavitve %2$s</string>
 </resources>

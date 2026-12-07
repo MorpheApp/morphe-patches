@@ -39,6 +39,7 @@ Second \"item\" text"</string>
   <string name="morphe_settings_import_failure_parse">Uvoz nije uspio: %s</string>
   <string name="morphe_settings_navigate_up">Idi gore</string>
   <string name="morphe_settings_search_hint">Postavke pretraživanja</string>
+  <string name="morphe_settings_search_idle_description">Pretraži Morphe postavke</string>
   <string name="morphe_settings_screen_info_title">O aplikaciji</string>
   <string name="morphe_settings_search_no_results_title">Nema rezultata za \'%s\'</string>
   <string name="morphe_settings_search_no_results_summary">Pokušajte s drugom ključnom riječi</string>
@@ -75,6 +76,7 @@ Second \"item\" text"</string>
   <string name="morphe_show_menu_icons_title">Prikaži ikone postavki Morphea</string>
   <string name="morphe_settings_menu_copy_path">Kopirano: %s</string>
   <string name="morphe_language_title">Morphe jezik</string>
+  <string name="morphe_language_ai_hint">Koristite aplikaciju na jeziku koji se razlikuje od jezika telefona</string>
   <string name="morphe_language_user_dialog_message">"Prijevodi za neke jezike mogu nedostajati ili biti nepotpuni.
 
 Za prevođenje novih jezika ili poboljšanje postojećih prijevoda posjetite morphe.software/translate"</string>
@@ -204,6 +206,7 @@ Sada je blokirana."</string>
 Ponašanje je nestalo ranije u pretraživanju, pa je možda uključeno više zastavica ili je jedan od odgovora bio pogrešan."</string>
   <!-- Could be its own resource file, but for simplicity it's shared among all apps. -->
   <!-- misc.gms.gmsCoreSupportResourcePatch -->
+  <string name="microg_settings_ai_hint">Upravljanje prijavom u Google račun, GmsCore-om i postavkama push obavijesti u pozadini</string>
   <string name="microg_settings_summary">Otvorite MicroG postavke </string>
   <!-- Translations of this should not be longer than the original English text, otherwise the text can be clipped and not entirely shown. -->
   <string name="gms_core_toast_not_installed_message">MicroG nije instaliran. Instalirajte ga</string>
@@ -299,6 +302,42 @@ Ako želite iskustvo bez problema, tada &lt;b&gt;deinstalirajte&lt;/b&gt; ovo i 
   <string name="morphe_settings_remove">Ukloni</string>
   <string name="morphe_settings_update">Ažuriraj</string>
   <!-- Settings assistant -->
+  <string name="morphe_settings_assistant_title">Opišite što želite</string>
+  <string name="morphe_settings_assistant_summary_gemini">Gemini pronalazi prave postavke za vas</string>
+  <string name="morphe_settings_assistant_summary_search">Pronađite prave postavke opisivanjem istih</string>
+  <string name="morphe_settings_assistant_summary_local">AI pretraživanje na vašem telefonu pronalazi postavke prema onome što mislite</string>
+  <string name="morphe_settings_assistant_suggestions">AI prijedlozi</string>
+  <string name="morphe_settings_assistant_best_matches">Najbolja podudaranja</string>
+  <string name="morphe_settings_ai_search_title">AI pretraživanje</string>
+  <string name="morphe_settings_ai_search_summary_gemini_nano">Pronađite postavke opisivanjem onoga što želite. Koristi Gemini Nano na uređaju</string>
+  <string name="morphe_settings_ai_search_summary_embedding_gemma">Pronađite postavke opisivanjem onoga što želite. Koristi Gemma AI na uređaju</string>
+  <string name="morphe_settings_ai_search_summary_unavailable">AI pretraživanje je dostupno na novijim telefonima</string>
+  <string name="morphe_settings_ai_search_delete_title">Izbrisati preuzeto AI pretraživanje?</string>
+  <string name="morphe_settings_ai_search_delete_message">Oslobađa %s. Ako ponovno uključite AI pretraživanje, ponovno će se preuzeti putem Wi-Fi mreže.</string>
   <string name="morphe_settings_ai_search_delete_confirm">Izbriši</string>
+  <string name="morphe_settings_ai_search_delete_keep">Zadrži</string>
+  <string name="morphe_settings_assistant_downloading">Priprema Geminija… %d%%</string>
+  <string name="morphe_settings_assistant_downloading_starting">Priprema Geminija…</string>
+  <string name="morphe_settings_assistant_looking">Pretraživanje u %1$s…</string>
+  <string name="morphe_settings_assistant_unavailable">Pametnim odgovorima je potreban telefon s Gemini Nano modelom. Umjesto toga koristi se pretraživanje</string>
+  <string name="morphe_settings_assistant_unavailable_download">Ovaj telefon nema Gemini Nano. Preuzmite AI pretraživanje kako biste pronašli postavke prema značenju ili nastavite koristiti pretraživanje po riječima</string>
+  <string name="morphe_settings_assistant_model_failed">AI pretraživanje nije moglo započeti na ovom telefonu. Umjesto toga se koristi pretraživanje riječi</string>
+  <string name="morphe_settings_assistant_model_download">Preuzmite AI pretraživanje</string>
+  <string name="morphe_settings_assistant_model_download_title">Preuzeti AI pretraživanje?</string>
+  <string name="morphe_settings_assistant_model_download_message">AI pretraživanje pronalazi postavke prema onome što mislite, a ne samo prema riječima koje upišete. Preuzima %s jednom i pokreće se na vašem telefonu, tako da ono što upišete nikada ne napušta uređaj.</string>
   <string name="morphe_settings_assistant_model_download_confirm">Preuzmi</string>
+  <string name="morphe_settings_assistant_model_cancel">Otkaži preuzimanje</string>
+  <string name="morphe_settings_assistant_model_downloading">Preuzimanje AI pretraživanja… %d%%</string>
+  <string name="morphe_settings_assistant_model_verifying">Provjera preuzimanja…</string>
+  <string name="morphe_settings_assistant_model_loading">Pokretanje AI pretraživanja…</string>
+  <string name="morphe_settings_assistant_model_indexing">Priprema AI pretraživanja… %d%%</string>
+  <string name="morphe_settings_assistant_model_download_failed">Preuzimanje nije uspjelo. Provjerite svoju vezu i pokušajte ponovno.</string>
+  <string name="morphe_settings_assistant_model_no_space">Nema dovoljno prostora. Za preuzimanje je potrebno %s slobodno.</string>
+  <string name="morphe_settings_assistant_no_match">Morphe to još uvijek ne može</string>
+  <string name="morphe_settings_assistant_reason_match">Podudara se s „%s”</string>
+  <string name="morphe_settings_assistant_linked_reason">Spomenuo je %1$s iznad</string>
+  <string name="morphe_settings_assistant_more">Ostale postavke koje bi mogle pomoći</string>
+  <string name="morphe_settings_assistant_builtin_header">U vlastitim postavkama %1$s</string>
+  <string name="morphe_settings_assistant_builtin_help">Dodirnite za otvaranje postavki za %1$s, a zatim slijedite putanju.</string>
+  <string name="morphe_settings_assistant_builtin_open_cd">%1$s, otvori postavke za %2$s</string>
 </resources>

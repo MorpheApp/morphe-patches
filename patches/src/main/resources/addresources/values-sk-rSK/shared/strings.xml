@@ -27,6 +27,8 @@ Second \"item\" text"</string>
   <string name="morphe_settings_save">Uložiť</string>
   <string name="morphe_settings_reset">Reset</string>
   <string name="morphe_settings_reset_color">Pôvodná farba</string>
+  <string name="morphe_settings_move_up">Presunúť hore</string>
+  <string name="morphe_settings_move_down">Presunúť dolú</string>
   <string name="morphe_settings_color_invalid">Neplatná farba</string>
   <string name="morphe_settings_restart_title">Vyžaduje sa reštart</string>
   <string name="morphe_settings_restart_dialog_message">Restartujte aplikáciu, aby sa táto zmena prejavila</string>
@@ -37,6 +39,7 @@ Second \"item\" text"</string>
   <string name="morphe_settings_import_failure_parse">Importovanie zlyhalo: %s</string>
   <string name="morphe_settings_navigate_up">Späť</string>
   <string name="morphe_settings_search_hint">Nastavenia vyhľadávania</string>
+  <string name="morphe_settings_search_idle_description">Hľadať v nastaveniach Morphe</string>
   <string name="morphe_settings_screen_info_title">O aplikácii</string>
   <string name="morphe_settings_search_no_results_title">Nenašli sa žiadne výsledky pre \'%s\'</string>
   <string name="morphe_settings_search_no_results_summary">Skúste iné kľúčové slovo</string>
@@ -73,6 +76,7 @@ Second \"item\" text"</string>
   <string name="morphe_show_menu_icons_title">Zobraziť ikony nastavení Morphe</string>
   <string name="morphe_settings_menu_copy_path">Kopírované: %s</string>
   <string name="morphe_language_title">Jazyk Morphe</string>
+  <string name="morphe_language_ai_hint">Používať aplikáciu v inom jazyku ako v telefóne</string>
   <string name="morphe_language_user_dialog_message">"Preklady pre niektoré jazyky sa môžu byť neúplné.
 
 Ak chcete prekladať nové jazyky alebo vylepšiť existujúce preklady, navštívte morphe.software/translate"</string>
@@ -202,6 +206,7 @@ Zdá sa, že správanie aplikácie nie je riadené žiadnym funkčným prepína�
 Správanie sa počas hľadania stratilo, takže môže byť zapojených viac prepínačov alebo bola jedna z odpovedí nesprávna"</string>
   <!-- Could be its own resource file, but for simplicity it's shared among all apps. -->
   <!-- misc.gms.gmsCoreSupportResourcePatch -->
+  <string name="microg_settings_ai_hint">Spravovať prihlasovanie do účtu Google, GmsCore a nastavenia push oznámení na pozadí</string>
   <string name="microg_settings_summary">Otvorte nastavenia microG</string>
   <!-- Translations of this should not be longer than the original English text, otherwise the text can be clipped and not entirely shown. -->
   <string name="gms_core_toast_not_installed_message">microG nie je nainštalovaný. Nainštalujte ho</string>
@@ -297,6 +302,42 @@ Ak sa chcete vyvarovať zbytočným problémom, potom toto radšej &lt;b&gt;odin
   <string name="morphe_settings_remove">Vymazať</string>
   <string name="morphe_settings_update">Aktualizovať</string>
   <!-- Settings assistant -->
+  <string name="morphe_settings_assistant_title">Popíšte, čo chcete</string>
+  <string name="morphe_settings_assistant_summary_gemini">Gemini pre vás nájde správne nastavenia</string>
+  <string name="morphe_settings_assistant_summary_search">Nájdite správne nastavenia ich popisom</string>
+  <string name="morphe_settings_assistant_summary_local">AI vyhľadávanie vo vašom telefóne nájde nastavenia podľa toho, čo máte na mysli</string>
+  <string name="morphe_settings_assistant_suggestions">Odporúčania AI</string>
+  <string name="morphe_settings_assistant_best_matches">Najlepšie zhody</string>
+  <string name="morphe_settings_ai_search_title">AI vyhľadávanie</string>
+  <string name="morphe_settings_ai_search_summary_gemini_nano">Nájdite nastavenia opisom toho, čo chcete. Používa Gemini Nano priamo v zariadení</string>
+  <string name="morphe_settings_ai_search_summary_embedding_gemma">Nájdite nastavenia opisom toho, čo chcete. Používa Gemma AI priamo v zariadení</string>
+  <string name="morphe_settings_ai_search_summary_unavailable">AI vyhľadávanie je k dispozícii na novších telefónoch</string>
+  <string name="morphe_settings_ai_search_delete_title">Chcete vymazať sťahovanie AI vyhľadávania?</string>
+  <string name="morphe_settings_ai_search_delete_message">Uvoľní to %s. Ak AI vyhľadávanie znova zapnete, sťahuje sa znova cez Wi-Fi.</string>
   <string name="morphe_settings_ai_search_delete_confirm">Odstrániť</string>
+  <string name="morphe_settings_ai_search_delete_keep">Ponechať</string>
+  <string name="morphe_settings_assistant_downloading">Príprava Gemini… %d%%</string>
+  <string name="morphe_settings_assistant_downloading_starting">Príprava Gemini…</string>
+  <string name="morphe_settings_assistant_looking">Hľadanie v %1$s…</string>
+  <string name="morphe_settings_assistant_unavailable">Smart odpovede vyžadujú telefón s Gemini Nano. Namiesto toho sa použije vyhľadávanie</string>
+  <string name="morphe_settings_assistant_unavailable_download">Tento telefón nemá Gemini Nano. Stiahnite si AI vyhľadávanie, aby ste našli nastavenia podľa toho, čo máte na mysli, alebo používajte vyhľadávanie podľa slov</string>
+  <string name="morphe_settings_assistant_model_failed">V tomto telefóne nebolo možné spustiť AI vyhľadávanie. Namiesto toho sa použije vyhľadávanie slov</string>
+  <string name="morphe_settings_assistant_model_download">Stiahnuť AI vyhľadávanie</string>
+  <string name="morphe_settings_assistant_model_download_title">Stiahnuť AI vyhľadávanie?</string>
+  <string name="morphe_settings_assistant_model_download_message">AI vyhľadávanie nájde nastavenia podľa toho, čo máte na mysli, nielen podľa slov, ktoré napíšete. Stiahne si %s raz a spustí sa vo vašom telefóne, takže to, čo napíšete, z neho nikdy neodíde.</string>
   <string name="morphe_settings_assistant_model_download_confirm">Stiahnuť</string>
+  <string name="morphe_settings_assistant_model_cancel">Zrušiť sťahovanie</string>
+  <string name="morphe_settings_assistant_model_downloading">Sťahovanie AI vyhľadávania… %d%%</string>
+  <string name="morphe_settings_assistant_model_verifying">Kontrola sťahovania…</string>
+  <string name="morphe_settings_assistant_model_loading">Spustenie AI vyhľadávania…</string>
+  <string name="morphe_settings_assistant_model_indexing">Príprava AI vyhľadávania… %d%%</string>
+  <string name="morphe_settings_assistant_model_download_failed">Stiahnutie zlyhalo. Skontrolujte pripojenie a skúste to znova.</string>
+  <string name="morphe_settings_assistant_model_no_space">Nedostatočný úložný priestor. Na stiahnutie je potrebných %s voľného miesta.</string>
+  <string name="morphe_settings_assistant_no_match">Morphe to zatiaľ neumie</string>
+  <string name="morphe_settings_assistant_reason_match">Zodpovedá výrazu „%s“</string>
+  <string name="morphe_settings_assistant_linked_reason">Vyššie spomenuté %1$s</string>
+  <string name="morphe_settings_assistant_more">Ďalšie nastavenia, ktoré môžu pomôcť</string>
+  <string name="morphe_settings_assistant_builtin_header">Vo vlastných nastaveniach %1$s</string>
+  <string name="morphe_settings_assistant_builtin_help">Ťuknutím otvorte nastavenia %1$s a potom postupujte podľa cesty.</string>
+  <string name="morphe_settings_assistant_builtin_open_cd">%1$s, otvor nastavenia %2$s</string>
 </resources>

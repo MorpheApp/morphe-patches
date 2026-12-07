@@ -25,6 +25,7 @@ Second \"item\" text"</string>
 <resources>
   <!-- layout.theme.splashAnimationPatch -->
   <string name="morphe_splash_screen_style_title">Ишке киргизүү анимациясы</string>
+  <string name="morphe_splash_screen_style_ai_hint">Тиркеме иштей баштаганда көрсөтүлгөн анимацияланган логотип</string>
   <string name="morphe_splash_screen_style_entry_1">Иштен чыгарылган</string>
   <string name="morphe_splash_screen_style_entry_2">Түсү</string>
   <string name="morphe_splash_screen_style_entry_3">Morphe түсү</string>
@@ -34,6 +35,7 @@ Second \"item\" text"</string>
   <string name="morphe_restart_first_run">Орнотууну бүтүрүү үчүн кайра баштаңыз</string>
   <!-- layout.branding.baseCustomBrandingPatch -->
   <string name="morphe_custom_branding_name_title">Тиркеменин аталышы</string>
+  <string name="morphe_custom_branding_name_ai_hint">Лаунчерде тиркеменин айконуна астында көрсөтүлгөн аталышы</string>
   <!-- layout.theme.baseThemePatch -->
   <string name="morphe_theme_color_dark_title">Коңуру теманын фону</string>
   <string name="morphe_theme_color_dark_entry_2">Таза кара</string>
@@ -99,6 +101,7 @@ Second \"item\" text"</string>
 
 Белгини бардык жерде өзгөртүү үчүн, кайра патч жасаңыз жана 'Тиркеменин белгиси' патч опциясын өзгөртүңүз"</string>
   <string name="morphe_custom_branding_notification_icon_title">Билдирүүнүн белгиси</string>
+  <string name="morphe_custom_branding_notification_icon_ai_hint">Статус панелиндеги жана билдирүүлөрдөгү кичинекей айкон</string>
   <string name="morphe_custom_branding_notification_icon_entry_1">Тиркеменин белгисине ылайыкташтыруу</string>
   <string name="morphe_custom_branding_notification_icon_entry_3">Morphe play</string>
   <!-- misc.dns.checkWatchHistoryDomainNameResolutionPatch -->
@@ -110,6 +113,7 @@ Second \"item\" text"</string>
   <string name="morphe_spoof_video_streams_summary">"Шайкеш видео агымын суроо менен көпчүлүк колдонуучулар үчүн ойнотуу көйгөйлөрүн оңдойт
 
 Эгер сиз YouTube Premium колдонуучусу болсоңуз, бул жөндөө талап кылынбашы мүмкүн"</string>
+  <string name="morphe_spoof_video_streams_ai_hint">Оynалбаган, жүктөлө берген же буферизацияланган, же ойнотуу катасын же \"мазмун жеткиликсиз\" деген билдирүүнү көрсөткөн видеолорду оңдойт</string>
   <string name="morphe_spoof_video_streams_no_clients_toast">Клиенттик стримдерди алуу мүмкүн болгон жок</string>
   <!-- 'Default client' must use the same translation as morphe_spoof_video_streams_client_type_title -->
   <string name="morphe_spoof_video_streams_client_failing_dialog_title">Стандарттуу клиент иштебей жатат</string>
@@ -237,6 +241,7 @@ document.addEventListener('DOMContentLoaded', () =&gt; {
   <string name="morphe_disable_notification_media_seekbar_title">Издөө тилкесин өчүрүү</string>
   <string name="morphe_disable_notification_media_seekbar_summary">Бөгөттөөчү экранда жана билдирүүлөр панелинде издөө тилкесин сүйрөөнү болтурбайт</string>
   <string name="morphe_seek_notification_media_prev_next_title">Мурунку &amp; Кийинки баскычтары менен издөө</string>
+  <string name="morphe_seek_notification_media_prev_next_ai_hint">Билдирүү жана লক-экран баскычтары тректерди алмаштыруунун ордуна алдыга жана артка өткөрүп жиберүү функциясын аткарат</string>
   <string name="morphe_seek_notification_media_prev_next_summary">Видеолорду алмаштыруунун ордуна издөө үчүн медиа билдирүүлөрүнүн, кулпуланган экрандын жана кулакчындын башкаруу элементтерин өзгөртөт</string>
   <string name="morphe_seek_notification_media_rewind_length_title">Кайтуу узундугу</string>
   <string name="morphe_seek_notification_media_rewind_length_summary">Мурунку баскычы менен кайтуу секундтары</string>
@@ -259,6 +264,7 @@ document.addEventListener('DOMContentLoaded', () =&gt; {
   <string name="morphe_force_original_audio_summary">Дубляждалган версиянын ордуна ар дайым видеонун түпкү аудио жологун ойнотуу</string>
   <!-- misc.audio.silence.skipSilencePatch -->
   <string name="morphe_skip_silence_title">Тыныгууларды өткөрүп жиберүү</string>
+  <string name="morphe_skip_silence_ai_hint">Үнсүз жерлерин өткөрүп жибериңиз</string>
   <string name="morphe_skip_silence_summary">Видео аудиосундагы унсуз тыныгууларды автоматтуу түрдө өткөрүп жиберет</string>
   <string name="morphe_skip_silence_minimum_pause_title">Тыныгуунун минималдуу узундугу</string>
   <string name="morphe_skip_silence_minimum_pause_summary">Кеминде ушунча узалыктагы тыныгуулар гана кыскартылат. Кийинки видео башталганда күчүнө кирет</string>
@@ -316,6 +322,7 @@ document.addEventListener('DOMContentLoaded', () =&gt; {
   <string name="morphe_replace_links_with_shortener_summary">Видеолорго кыскартылган \'youtu.be\' URL форматын колдонууга мажбурлайт</string>
   <!-- video.quality.rememberVideoQualityPatch -->
   <string name="morphe_remember_video_quality_last_selected_title">Видео сапатын эстеп калуу</string>
+  <string name="morphe_remember_video_quality_last_selected_ai_hint">Тиркеме аны өзгөрткөнү вместо сиз тандаган резолюцияны сактаңыз</string>
   <string name="morphe_remember_video_quality_last_selected_summary">Сиз тандаган сапаты бардык кийинки видеолорго колдонулат</string>
   <string name="morphe_remember_video_quality_last_selected_toast_title">Сапаттын өзгөрүүсү жөнүндө билдирүүлөр</string>
   <string name="morphe_remember_video_quality_last_selected_toast_summary">Жаңы стандарттык сапат сакталгандыкта билдирүүнү көрсөтөт</string>
@@ -370,6 +377,7 @@ PotHelper тиркемесин жүктөө үчүн бул жерди басы�
   <string name="morphe_external_potoken_provider_expired_dialog_turn_on">Күйгүзүү</string>
   <!-- misc.spoof.appversion.spoofAppVersionPatch -->
   <string name="morphe_spoof_app_version_title">Тиркеменин версиясын имитациялоо</string>
+  <string name="morphe_spoof_app_version_ai_hint">Тиркеменин мурунку көрүнүшүн жана түзүлүшүн кайтарыңыз</string>
   <string name="morphe_spoof_app_version_summary">Эски UI функцияларын калыбына келтирүү үчүн серверди тиркеменин эски версиясын колдонуп жатканыңызга ишендирет</string>
   <string name="morphe_spoof_app_version_user_dialog_message">"Тиркеменин версиясы эски версияга окшотулат.
 
@@ -480,6 +488,7 @@ PotHelper тиркемесин жүктөө үчүн бул жерди басы�
   <string name="morphe_change_start_page_entry_search">Издөө</string>
   <string name="morphe_change_start_page_entry_subscriptions">Жазылуулар</string>
   <string name="morphe_change_start_page_title">Баштапкы барак</string>
+  <string name="morphe_change_start_page_ai_hint">Тиркеме кайсы өтмөккө же баракка ачылары, мисалы, Жазылуулар, Изилдөө же Китепкана</string>
   <string name="morphe_action_buttons_screen_title">Аракет баскычтары</string>
   <string name="morphe_flyout_menu_screen_title">Ачыла турган меню</string>
   <string name="morphe_miniplayer_screen_title">Мини-плеер</string>
@@ -492,6 +501,7 @@ PotHelper тиркемесин жүктөө үчүн бул жерди басы�
   <string name="morphe_download_force_4k_title">4K жүктөнүн жеткиликтүүлүгүн мажбурлоо</string>
   <string name="morphe_glass_opacity_title">Айнектин тунуктугу</string>
   <string name="morphe_header_logo_title">Жогорку бөлүктүн логотиби</string>
+  <string name="morphe_header_logo_ai_hint">Башкы экрандын жогорку сол бурчундагы логотип</string>
   <string name="morphe_hide_action_bar_title">Аракет панелин жашыруу</string>
   <string name="morphe_hide_cast_button_title">Cast баскычын жашыруу</string>
   <string name="morphe_hide_comments_button_title">Комментарийлер баскычын жашыруу</string>

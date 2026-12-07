@@ -562,17 +562,22 @@ Kad scrobbling būtų sinchronizuojamas foninio atkūrimo metu, įsitikinkite, k
 Duomenų bazė licencijuota pagal ODC Open Database License (ODbL). Įrašai iš Soul Over AI (aut. xoundbyte) licencijuoti pagal CC BY 4.0. Nėra susieta su SoundProof ar Soul Over AI ir jie to nepatvirtino."</string>
   <!-- layout.animatedartwork.animatedArtworkPatch -->
   <string name="morphe_music_animated_artwork_screen_title">Animuotas dirbinys</string>
-  <string name="morphe_music_animated_artwork_screen_summary">Rodyti „Spotify“ ir „Apple Music“ animuotus dirbinius grotuve</string>
+  <string name="morphe_music_animated_artwork_screen_summary">Rodyti animuotus \"Spotify\", \"Apple Music\" ir \"Yandex Music\" albumų viršelius grotuve</string>
   <string name="morphe_music_spotify_canvas_title">„Spotify Canvas“</string>
-  <string name="morphe_music_spotify_canvas_summary">Rodo dainos „Spotify Canvas“ kaip grotuvo foną, jei daina jį turi. Reikalingas „Spotify“ žymenelis. Kiekvienos dainos pavadinimas ir atlikėjas siunčiami į „Spotify“</string>
+  <string name="morphe_music_spotify_canvas_summary">Rodo dainios \"Spotify Canvas\" kaip grotuvo foną, jei daina jį turi. Reikalingas \"Spotify\" raktas</string>
   <string name="morphe_music_animated_artwork_spotify_token_title">„Spotify“ žymenelis</string>
   <string name="morphe_music_animated_artwork_spotify_token_summary">„Spotify“ sp_dc slapukas. „Spotify“ dainų tekstams naudojamas tas pats žymenelis</string>
   <string name="morphe_music_animated_artwork_spotify_token_summary_rejected">„Spotify“ daugiau nepriima šio žymenelio. Bakstelėkite, kad įklijuotumėte naują sp_dc slapuką</string>
+  <string name="morphe_music_yandex_music_video_shot_title">\"Yandex Music\" vaizdo fragmentai</string>
+  <string name="morphe_music_yandex_music_video_shot_summary">Rodo \"Yandex Music\" vaizdo fragmentą kaip grotuvo foną, jei daina jį turi. Pas可labiam ne visose šalyse</string>
+  <string name="morphe_music_artwork_background_brightness_title">Fono vaizdo ryškumas</string>
   <string name="morphe_music_apple_music_artwork_title">\"Apple Music\" animuota viršutinė iliustracija</string>
-  <string name="morphe_music_apple_music_artwork_summary">Leiduvyje rodo animuotą \"Apple Music\" albumo viršutinę iliustraciją, jei albumas ją turi. Kiekvienos dainos pavadinimas, atlikėjas ir albumas siunčiami į \"Apple Music\"</string>
+  <string name="morphe_music_apple_music_artwork_summary">Rodo animuotą \"Apple Music\" albumo viršelį grotuve, jei albumas jį turi</string>
   <string name="morphe_music_animated_artwork_priority_title">Kiršmingiausias dirbinys</string>
   <string name="morphe_music_animated_artwork_priority_entry_spotify_canvas">Spotify Canvas</string>
   <string name="morphe_music_animated_artwork_priority_entry_apple_music">Apple Music</string>
+  <string name="morphe_music_animated_artwork_priority_entry_yandex_music">Yandex Music</string>
+  <string name="morphe_music_animated_artwork_about_summary">&lt;b&gt;Spotify Canvas&lt;/b&gt;&lt;br&gt;Rodo ciklinį „Canvas“ vaizdo įrašą kaip grotuvo foną. Naudojamas jūsų „Spotify“ žymenelis (token), tas pats, kuris naudojamas „Spotify“ dainų tekstams.&lt;br&gt;&lt;br&gt;&lt;b&gt;„Apple Music“ viršelis&lt;/b&gt;&lt;br&gt;Rodo animuotą albumo viršelį virš grotuvo viršelio.&lt;br&gt;&lt;br&gt;&lt;b&gt;„Yandex Music“ vaizdo fragmentai&lt;/b&gt;&lt;br&gt;Rodo ciklinį vaizdo fragmentą kaip grotuvo foną. Sąskaitaitą kurti nereikia, tačiau „Yandex Music“ paslauga prieinama ne visose šalyse.&lt;br&gt;&lt;br&gt;&lt;b&gt;Kirtomas viršelis&lt;/b&gt;&lt;br&gt;Jei įjungta daugiau nei viena parinktis, kirtomas viršelis naudojamas tada, kai daina jį turi. Animuotas viršelis nerodomas, kai grotuve rodomas vaizdo įrašas.&lt;br&gt;&lt;br&gt;&lt;b&gt;Atsakomybės apribojimas&lt;/b&gt;&lt;br&gt;„Spotify Canvas“ naudoja neoficialų „Spotify“ API su jūsų „Spotify“ paskyra. Naudokite atsargiai.</string>
   <!-- layout.lyrics.lyricsPatch -->
   <string name="morphe_music_lyrics_device_unavailable">Šiam įrenginio failui dainos žodžiai nepriejengimi.</string>
   <string name="morphe_music_lyrics_enabled_title">Naudoti trečiųjų šalių dainų tekstus</string>
@@ -656,6 +661,9 @@ Pirmas stulpelis yra žodis, antras – jo tarimas; papildomi stulpeliai ir eilu
   <string name="morphe_music_lyrics_cache_offsets_cleared">Laikini poslinkiai išvalyti</string>
   <string name="morphe_music_lyrics_cache_confirm_all">Ištrinti %1$s MB (%2$s elementų) visų talpinamųjų dainų tekstų duomenų, saugomų šiame įrenginyje?</string>
   <string name="morphe_music_token_dialog_get_token">Gauti prieigos raktą</string>
+  <string name="morphe_music_token_dialog_log_in">Prisijungti</string>
+  <string name="morphe_music_cookie_login_continue">Tęsti</string>
+  <string name="morphe_music_cookie_login_no_webview">\"Android System WebView\" nepriejengama. Įsistalkykite arba įjunkite ją, kad galėtumėte prisijungti</string>
   <string name="morphe_music_apple_music_token_title">„Apple Music“ media-user-token</string>
   <string name="morphe_music_apple_music_token_dialog_instruction">"Įklijuokite media-user-token slapuką iš music.apple.com
 
@@ -667,17 +675,31 @@ Veiksmai:
   <string name="morphe_music_apple_music_token_toast_cleared">„Apple Music“: media-user-token išvalytas</string>
   <string name="morphe_music_apple_music_token_toast_invalid">Apple Music: neteisingas media-user-token - prašom patikrinti ir bandyti dar kartą</string>
   <string name="morphe_music_spotify_token_title">Spotify SpDc</string>
-  <string name="morphe_music_spotify_token_dialog_instruction">"Įklijuokite sp_dc slapuką iš „Spotify“.
+  <string name="morphe_music_spotify_token_dialog_instruction">"Bakstelėkite „Prisijungti“, kad prisijungtumėte prie „Spotify“, arba įklijuokite „sp_dc“ slapuką iš „Spotify“.
 
-Veiksmai:
-1. Prisijunkite prie open.spotify.com
-2. Atidarykite „DevTools“ → „Application“ → „Cookies“ → open.spotify.com
-3. Nukopijuokite „sp_dc“ reikšmę"</string>
+Žingsniai, kaip įklijuoti slapuką:
+1. Prisijunkite adresu open.spotify.com
+2. Atidarykite DevTools $\rightarrow$ Application $\rightarrow$ Cookies $\rightarrow$ open.spotify.com
+3. Nukopijuokite \"sp_dc\" reikšmę"</string>
+  <string name="morphe_music_spotify_login_title">Prisijungti prie „Spotify“</string>
+  <string name="morphe_music_spotify_login_confirm">"„Spotify“ prisijungimo puslapis atidaromas šioje programėlėje, o prisijungus išsaugomas „sp_dc“ slapukas.
+
+Tokiu būdu naudojantis „Spotify“ paskyros „Spotify“ naudojimo sąlygos nepalaiko, todėl „Spotify“ gali užblokuoti arba panaikinti paskyrą.
+
+Prisijunkite naudojant el. pašto adresą ir slaptažodį arba prisijungimo kodą. Prisijungimas per „Google“, „Facebook“ arba „Apple“ čia gali neveikti."</string>
   <string name="morphe_music_spotify_token_toast_saved">„Spotify“: sp_dc išsaugotas</string>
   <string name="morphe_music_spotify_token_toast_cleared">„Spotify“: sp_dc išvalytas</string>
   <string name="morphe_music_spotify_token_toast_rejected">Spotify: sp_dc nebeveikia. Įklijuokite naują nustatymuose</string>
   <string name="morphe_music_spotify_token_toast_invalid">Spotify: neteisingas sp_dc - prašom patikrinti ir bandyti dar kartą</string>
   <string name="morphe_music_apple_token_optional_hint">„Apple Music“ prieigos raktas neprivalomas. Be jo atsarginiu šaltiniu naudojama „Lyrically“</string>
+  <string name="morphe_music_spicylyrics_key_title">\"Spicy Lyrics\" kliento raktas</string>
+  <string name="morphe_music_spicylyrics_key_dialog_instruction">"Pridėkite \"Morphe\" iš \"Spicy Lyrics\" programėlės katalogą, tada įklijuokite gautą kliento raktą.
+
+Naudokite viešą raktą (sl_pk_...). Niekada neįvedkite slaptos raktų (sl_sk_...) – slaptieji raktai turi būti saugomi serveryje."</string>
+  <string name="morphe_music_spicylyrics_key_toast_saved">\"Spicy Lyrics\": kliento raktas išsaugotas</string>
+  <string name="morphe_music_spicylyrics_key_toast_cleared">\"Spicy Lyrics\": kliento raktas ištrintas</string>
+  <string name="morphe_music_spicylyrics_key_toast_invalid">Spicy Lyrics: netinkamas kliento raktas – naudokite viešai paskelbiamą raktą, prasidedantį iš \"sl_pk_\"</string>
+  <string name="morphe_music_spicylyrics_key_optional_hint">Raktas neprivalomas. Be jo atsarginiu šaltiniu naudojama „RMM Revival“</string>
   <string name="morphe_music_deezer_arl_title">Deezer ARL</string>
   <string name="morphe_music_deezer_arl_dialog_instruction">"Įklijuokite arl slapuką iš „Deezer“.
 
@@ -730,7 +752,7 @@ Reikalingi slapukai: SID, HSID, SSID, SAPISID, __Secure-3PAPISID, __Secure-1PAPI
   <string name="morphe_music_lyrics_fullscreen_exit">Išeiti iš visos ekrano režimo</string>
   <string name="morphe_music_lyrics_allow_transliteration_title">Įjungti transliteravimą</string>
   <string name="morphe_music_lyrics_allow_transliteration_summary">Leisti ne lotyniškus tarimus iš teksto šaltinio; kai išjungta, paliekamos tik lotyniškos raidės, raidės su diakritiniais ženklais ir tonų skaitmenys</string>
-  <string name="morphe_music_lyrics_local_romanization_summary">Skaito kiekvieną laiku suderintą dainų teksto žodį (žodžių sinchronizavimas įjungtas); korėjiečiams atsisiųsti nereikia; keturiolika raštų naudoja vieną bendrą CLDR atsisiuntimą; Han rašmenis skaito Rime žodynas, kai jo žodžių lentelė apima kalbą</string>
+  <string name="morphe_music_lyrics_local_romanization_summary">Skaito kiekvieną laiku suderintą dainų teksto žodį (žodžių sinchronizavimas įjungtas); korėjiečiams atsisiųsti nereikia; dvidešimt trys raštai naudoja vieną bendrą CLDR atsisiuntimą; Han rašmenis skaito Rime žodynas, kai jo žodžių lentelė apima kalbą</string>
   <string name="morphe_music_lyrics_local_romanization_download_started">Atsisiunčiami tarimo žodynai…</string>
   <string name="morphe_music_lyrics_local_romanization_dict_ready">Skaitymai pasiruošę (%s įrašų)</string>
   <string name="morphe_music_lyrics_local_romanization_dict_failed">Atsisiuntimas nepavyko. Perkraukite nustatymą ir bandykite dar kartą</string>
@@ -741,6 +763,9 @@ Reikalingi slapukai: SID, HSID, SSID, SAPISID, __Secure-3PAPISID, __Secure-1PAPI
   <string name="morphe_music_lyrics_japanese_dict_engine_title">Prioritetas &amp; atsarginė tvarka</string>
   <string name="morphe_music_lyrics_japanese_engine_kuromoji_first">Kuromoji prioritetas (atsarginis SudachiDict)</string>
   <string name="morphe_music_lyrics_japanese_engine_sudachi_first">SudachiDict prioritetas (atsarginis Kuromoji)</string>
+  <string name="morphe_music_lyrics_cldr_style_title">CLDR skaitymo stilius</string>
+  <string name="morphe_music_lyrics_cldr_style_bgn_first">BGN/PCGN prioritetas (paprastas skaitymas, be akademinių ženklų)</string>
+  <string name="morphe_music_lyrics_cldr_style_standard_first">CLDR standartinis prioritetas (akademinė transliteracija)</string>
   <string name="morphe_music_lyrics_custom_font_title">Individualizuotas dainų teksto šriftas</string>
   <string name="morphe_music_lyrics_custom_font_summary_default">Paprastasis sistemos šriftas (bakstelėkite, kad įkeltumėte .ttf arba .otf šrifto failą)</string>
   <string name="morphe_music_lyrics_custom_font_summary_active">Aktyvus šriftas: %s</string>
@@ -825,9 +850,10 @@ Reikalingi slapukai: SID, HSID, SSID, SAPISID, __Secure-3PAPISID, __Secure-1PAPI
   <string name="morphe_music_lyrics_local_romanization_dict_unidict">Kinų ir kantonų kalbų simboliai (UniDict, ~8 MB)</string>
   <string name="morphe_music_lyrics_local_romanization_dict_chinese">Kinų žodžiai (pinyin-pro, ~17 MB)</string>
   <string name="morphe_music_lyrics_local_romanization_dict_jieba">Kinų kalbos žodžių segmentavimas (jieba, ~5 MB)</string>
-  <string name="morphe_music_lyrics_local_romanization_dict_cldr">Graikų, slavų kirilikos (įskaitant rusų, ukrainiečių, bulgarų, serbų, baltarusių, makedonų), gruzinų, armėnų, hebrajų, arabų, amharų ir sirų kalbų transliteravimas (CLDR, ~0.5 MB)</string>
+  <string name="morphe_music_lyrics_local_romanization_dict_cldr">Graikų, slavų kirilica (įskaitant rusų, ukrainiečių, bulgarų, serbų, Baltarusijos, makedonų), gruzinų, armėnų, hebrajų, arabių, amharų, sirų ir devynių indiškų rašytinių (devanagari, bengali, gudžaratų, gurmukhi, kannada, malayalam, oriya, tamil, telugu) transliteracija; pasireikiamas BGN/PCGN skaitymo stilius (CLDR, ~0,5 MB)</string>
   <string name="morphe_music_lyrics_local_romanization_dict_stopwords_iso">Stop-žodžiai ISO: 58 kalbų funkciniai žodžiai, naudojami žodžių debesėliu (~0,2 MB)</string>
   <string name="morphe_music_lyrics_local_romanization_dict_proper_nouns">Kiti vardai: asmenų, vietų ir organizacijų pavadinimai daugiau nei 400 kalbomis, naudojami žodžių debesėliu (~68 MB)</string>
+  <string name="morphe_music_lyrics_local_romanization_dict_thai">Thai kalbos žodžiai vietinei segmentacijai + RTGS (PyThaiNLP words_th, ~1 MB)</string>
   <string name="morphe_music_lyrics_local_romanization_dict_building">Skaityjama %1$s: %2$s%%</string>
   <string name="morphe_music_lyrics_show_refresh_button_title">Rodyti atnaujinimo mygtuką</string>
   <string name="morphe_music_lyrics_show_refresh_button_summary">Paspauskite, kad pereitumėte prie kitos teksto kandidatūros; ilgai paspauskite, kad ieškotumėte tekstų pagal dainos pavadinimą ir atlikėją</string>
@@ -917,8 +943,8 @@ Taikoma abiems riboms. Nustatant 1,75, keturi pilno pločio simboliai skaičiuoj
   <string name="morphe_music_lyrics_text_filter_summary">Reguliarioji išraiška taikoma tik originaliam dainų tekstui (ne vertimams ar romanizacijoms). Palikite tuščią, kad išjungtumėte</string>
   <string name="morphe_music_lyrics_credit_line_regex_title">Informacinių eilučių žymekliai</string>
   <string name="morphe_music_lyrics_credit_line_regex_summary">Jei dainų tekstai klaidingai nukeliami į apačią, pakoreguokite arba išvalykite šį lauką. Žymekliai, atskirti kableliais: eilutės, turinčios žymeklį, po kurio yra dvitaškis, rodomos kaip informacija apie autorius apačioje. Palikite tuščią, kad išjungtumėte</string>
-  <string name="morphe_music_lyrics_force_capitalize_title">Rašyti pirmą raidę didžiuoju</string>
-  <string name="morphe_music_lyrics_force_capitalize_summary">Kiekvienos dainos žodžių eilutės pirmą raidę rašo didžiuoju</string>
+  <string name="morphe_music_lyrics_force_capitalize_title">Teksto normalizavimas</string>
+  <string name="morphe_music_lyrics_force_capitalize_summary">Normalizuoja dainų žodžių didžąsmenis: kiekvienos eilutės pirmą raidę, įvardį \"Aš\" bei bendrus lotynų, kirilės ir graikų raidų trumpininius, kartu palikdami i.e./e.g./т.д./π.χ. mažąsmenimis ir neprieisdami prie žodžių, kurių registras yra sumaišytas tyčia</string>
   <string name="morphe_music_lyrics_strip_trailing_punctuation_title">Pašalinti skyrybos ženklus pabaigoje</string>
   <string name="morphe_music_lyrics_strip_trailing_punctuation_summary">Pašalina taškus, kvertes, dvitaškius ir pusetaškius dainos žodžių eilučių pabaigoje. Klausmės ženklai, šaukeliai, daugtaškiai, citatos ir skliaustai išlieka</string>
   <string name="morphe_music_lyrics_han_form_title">Kinų kalbos formos konversija</string>
@@ -948,6 +974,7 @@ Bakstelėkite žemiau 두 gånger, kad įrašytumėte \"SponsorBlock\" segmentą
   <string name="morphe_music_lyrics_romanization_target_language">"Romanizavimo arba transliteravimo tikslinė kalba:
 %s"</string>
   <string name="morphe_music_lyrics_translate_failed">Nepavyko išversti dainų tekstų</string>
+  <string name="morphe_music_lyrics_translate_failed_reason">Nepavyko išversti dainos žodžių: %s</string>
   <string name="morphe_music_lyrics_romanize_hide">Romanizuota</string>
   <string name="morphe_romanize_language_DEFAULT">Automatinis</string>
   <string name="morphe_music_lyrics_romanizing">Romanizuojama…</string>
@@ -984,6 +1011,7 @@ Dainų tekstai ateina iš trečiųjų paslaugų, kurios nėra susijusios su Morp
   <string name="morphe_music_lyrics_source_advice_summary">Įjunkite tik tuos teikėjus, kuriuos naudojate, arba palikite numatytuosius - nuolatiniai prašymai gali apsunkinti mažoms bendruomenės tekstų svetaines</string>
   <string name="morphe_music_lyrics_hide_info_title">Slėpti autorių eilutę</string>
   <string name="morphe_music_lyrics_hide_info_summary">Slėpti žemiau dainų tekstų rodomą autorių eilutę</string>
+  <string name="morphe_music_lyrics_save_not_allowed">\"Spicy Lyrics\" nepaleidžia dainų žodžių eksportuoti į failus</string>
   <string name="morphe_music_lyrics_swap_trans_roma_title">Sukeisti vertimą ir romanizaciją</string>
   <string name="morphe_music_lyrics_swap_trans_roma_summary">Perkelia vertimą virš lyrics; skaitymas ir romanizacija lieka žemiau</string>
   <string name="morphe_music_lyrics_alignment_mode_title">Žodžių išdėstymas</string>
@@ -1006,6 +1034,7 @@ Dainų tekstai ateina iš trečiųjų paslaugų, kurios nėra susijusios su Morp
   <string name="morphe_music_lyrics_ai_prompt_dialog_hint">Placeholderiai: {task}, {language}, {title}, {artist}, {count}, {lines}. Nežinomi paliekami tokie, kokie buvo įvesti</string>
   <string name="morphe_music_lyrics_ai_prompt_toast_endpoint_invalid">Nustatymai išsaugoti, tačiau dirbinis dirbtinio intelekto gali endpointas dar neyra naudojamas</string>
   <string name="morphe_music_lyrics_ai_config_toast_saved">Nustatymai išsaugoti</string>
+  <string name="morphe_music_lyrics_ai_config_toast_slot_saved">Išsaugota į %1$s vietą</string>
   <string name="morphe_music_lyrics_ai_config_toast_reset">Nustatymai grąžinti į standartinius</string>
   <string name="morphe_music_lyrics_ai_config_status_invalid_url">Pagrindinis URL turi prasidėti http:// arba https://</string>
   <string name="morphe_music_lyrics_ai_config_status_invalid">Nustatymai neišsamūs arba atmesti tiekėjo</string>
@@ -1028,8 +1057,11 @@ Dainų tekstai ateina iš trečiųjų paslaugų, kurios nėra susijusios su Morp
   <string name="morphe_music_lyrics_ai_config_extra_headers_label">Papildomi prašymo antraščių parametrai (pasirenkamas JSON)</string>
   <string name="morphe_music_lyrics_ai_config_extra_headers_hint">Rašykite pavadinimus ir reikšmes kabutėse, pvz., {\"api-key\": \"abc\"}. Reikšmė be kabučių, turinti / : arba skaičių, atmetama. Tuščia reikšmė pašalina antraštę.</string>
   <string name="morphe_music_lyrics_ai_config_extra_body_hint">Rašykite pavadinimus ir reikšmes kabutėse, pvz., {\"temperature\": 0.3}. Reikšmė be kabučių, turinti / arba :, atmetama. Modelio ir žinučių čia nustatyti negalima.</string>
+  <string name="morphe_music_lyrics_ai_config_protocol_label">Protokolas</string>
+  <string name="morphe_music_lyrics_ai_config_protocol_title">Pasirinkite protokolą</string>
   <string name="morphe_music_lyrics_ai_config_reasoning_effort">Mąstymo pastangos</string>
   <string name="morphe_music_lyrics_ai_config_reasoning_effort_default">Numatytasis</string>
+  <string name="morphe_music_lyrics_ai_config_reasoning_effort_xhigh">Labai didelis</string>
   <string name="morphe_music_lyrics_ai_config_deepl_key_label">Autentifikavimo raktas (nemokamas arba „Pro“)</string>
   <string name="morphe_music_lyrics_ai_section_failed">DI nepateiko šios dainos skiltelių</string>
   <string name="morphe_music_lyrics_ai_section_detecting">Aptinkama</string>
@@ -1134,9 +1166,8 @@ Norėdami, kad funkcija veiktų grojant fone, \"YouTube Music\" baterijos naudoj
   <string name="morphe_music_smart_loudness_auto_limit_summary">Riboja stiprinimą iki +2 dB. Didesnį stiprinimą be šios funkcijos reikia patvirtinti</string>
   <string name="morphe_music_smart_loudness_confirm_gain">Padidinti tylias takelius iki +%s dB? Garsiosios dalys yra suslaopinamos, o „Crossfade“ riboja persidengiančius takelius, tačiau garsas vis tiek gali būti perkrautas ir iškraipytas.</string>
   <string name="morphe_music_smart_loudness_song_boost">Dainos garsumo padidinimas</string>
-  <string name="morphe_music_smart_loudness_song_boost_summary">Padidina visų dainų garsumą iki dvigubo amplitudės (+6 dB). Garsiosios dalys yra suslaopinamos</string>
-  <string name="morphe_music_smart_loudness_song_boost_confirm">Padidinti visas dainas %s%%? Garsiosios dalys yra suslaopinamos, tačiau garsas vis tiek gali būti iškraipytas. Didelis garsumas gali pakenkti jūsų girdėjimui, garsiakalbiams ir ausinėms.</string>
-  <string name="morphe_music_smart_loudness_confirm_gain">Padidinti tylių takelių garsumą iki +%1$s dB? Garsiosios dalys yra suspaudžiamos, o „Crossfade“ riboja persidengiančius takelius, tačiau garsas vis tiek gali būti perkrautas ir iškraipytas.</string>
+  <string name="morphe_music_smart_loudness_song_boost_summary">Signalio amplitudę didina iki dviejų kartų (+6 dB). Didesnis stiprinimas gali sukelti signalo apklippavimą, ypač garsiųose takeliuose.</string>
+  <string name="morphe_music_smart_loudness_song_boost_confirm">Padidinti visų dainų garsumą %s%%? Didesnis stiprinimas gali sukelti signalo apklippavimą ir iškraipymą. Didelis garsumas gali pakenkti jūsų girdėjimui, garsiakalbiams ir ausinėms.</string>
   <!-- interaction.downloads.smartDownloadsPatch -->
   <string name="morphe_music_smart_downloads_screen_title">Išmanie atsisiuntimai</string>
   <string name="morphe_music_smart_downloads_screen_summary">Automatiškai atsisiunkti dainas, kurias dažnai grojate</string>

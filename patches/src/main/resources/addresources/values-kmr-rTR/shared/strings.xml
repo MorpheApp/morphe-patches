@@ -39,6 +39,7 @@ Second \"item\" text"</string>
   <string name="morphe_settings_import_failure_parse">Importkirin serneket: %s</string>
   <string name="morphe_settings_navigate_up">Biçe jor</string>
   <string name="morphe_settings_search_hint">Mîhengan bigere</string>
+  <string name="morphe_settings_search_idle_description">Li mîhengên Morphe bigere</string>
   <string name="morphe_settings_screen_info_title">Derbarê</string>
   <string name="morphe_settings_search_no_results_title">Ji bo \'%s\' tu encam ne dîtin</string>
   <string name="morphe_settings_search_no_results_summary">Peyveke din biceribîne</string>
@@ -75,6 +76,7 @@ Second \"item\" text"</string>
   <string name="morphe_show_menu_icons_title">Îkonên mîhengên Morphe nîşan bide</string>
   <string name="morphe_settings_menu_copy_path">Kopîkirî: %s</string>
   <string name="morphe_language_title">Zimanê Morphe</string>
+  <string name="morphe_language_ai_hint">Appê bi zimanekî cuda ji ya telefonê bikar bîne</string>
   <string name="morphe_language_user_dialog_message">"Wergerandinên hin zimanan dibe ku tune an ne temam bin.
 
 Ji bo wergerandina zimanên nû an baştirkirina wergerandinên heyî, here morphe.software/translate."</string>
@@ -204,6 +206,7 @@ Xuya dike ku tevgera serlêdanê ji hêla alayek taybetmendiyê ve nayê kontrol
 Tevger di destpêka lêgerînê de winda bû, ji ber vê yekê dibe ku ji yekê zêdetir alay tevlî bin an yek ji bersivan şaş bû"</string>
   <!-- Could be its own resource file, but for simplicity it's shared among all apps. -->
   <!-- misc.gms.gmsCoreSupportResourcePatch -->
+  <string name="microg_settings_ai_hint">Têketina hesabê Google, GmsCore û mîhengên agahdariya push a li piştperdeyê birêve bibe</string>
   <string name="microg_settings_summary">Sazîna MicroG veke</string>
   <!-- Translations of this should not be longer than the original English text, otherwise the text can be clipped and not entirely shown. -->
   <string name="gms_core_toast_not_installed_message">MicroG nehatiye sazkirin. Saz bike</string>
@@ -299,6 +302,42 @@ Heke hûn ezmûna herî bêpirsgirêk dixwazin, vê yekê &lt;b&gt;rakin&lt;/b&g
   <string name="morphe_settings_remove">Jê bibe</string>
   <string name="morphe_settings_update">Nûkirin</string>
   <!-- Settings assistant -->
+  <string name="morphe_settings_assistant_title">Wesif bike ka tu çi dixwazî</string>
+  <string name="morphe_settings_assistant_summary_gemini">Gemini mîhengên rast ji bo te dibîne</string>
+  <string name="morphe_settings_assistant_summary_search">Bi wesifkirinê mîhengên rast bibîne</string>
+  <string name="morphe_settings_assistant_summary_local">Lêgerîna AI ya li ser telefona te mîhengan li gorî wêya tu weke wate dixwazî dibîne</string>
+  <string name="morphe_settings_assistant_suggestions">Pêşniyarên AI</string>
+  <string name="morphe_settings_assistant_best_matches">Yên herî rast</string>
+  <string name="morphe_settings_ai_search_title">Lêgerîna AI</string>
+  <string name="morphe_settings_ai_search_summary_gemini_nano">Bi şirovekirina tiştê ku tu dixwazî, mîhengên xwe bibîne. Gemini Nano ya li ser amûrê bikar tîne</string>
+  <string name="morphe_settings_ai_search_summary_embedding_gemma">Bi şirovekirina tiştê ku tu dixwazî, mîhengên xwe bibîne. Gemma AI ya li ser amûrê bikar tîne</string>
+  <string name="morphe_settings_ai_search_summary_unavailable">Lêgerîna AI li ser telefonên nûyî heye</string>
+  <string name="morphe_settings_ai_search_delete_title">Daxistina lêgerîna AI jê bibe?</string>
+  <string name="morphe_settings_ai_search_delete_message">%s rizgar dike. Heke hûn lêgerîna AI dîsa vekin, wê li ser Wi-Fi dîsa were daxistin.</string>
   <string name="morphe_settings_ai_search_delete_confirm">Jêbirin</string>
+  <string name="morphe_settings_ai_search_delete_keep">Bipehive</string>
+  <string name="morphe_settings_assistant_downloading">Amadekirina Gemini… %d%%</string>
+  <string name="morphe_settings_assistant_downloading_starting">Amadekirina Gemini…</string>
+  <string name="morphe_settings_assistant_looking">Li %1$s lêgerînê…</string>
+  <string name="morphe_settings_assistant_unavailable">Bersivên jîr hewceyî telefoneke bi Gemini Nano ne. Li şûma wê lêgerîn tê bikaranîn</string>
+  <string name="morphe_settings_assistant_unavailable_download">Ev telefon Gemini Nano tune ye. Lêgerîna AI daxbikişîne da ku rênivîşan bi wateya xwe bibîne, yan jî lêgerîna peyvan bikar bîne</string>
+  <string name="morphe_settings_assistant_model_failed">Lêgerîna AI li ser vê telefonê dest pê nekir. Li şûma wê lêgerîna peyvan tê bikaranîn</string>
+  <string name="morphe_settings_assistant_model_download">Lêgerîna AI daxistine</string>
+  <string name="morphe_settings_assistant_model_download_title">Lêgerîna AI daxistine?</string>
+  <string name="morphe_settings_assistant_model_download_message">Lêgerîna AI mîhengên li gorî wîneyê te digere, ne tenê li gorî peyvên ku tu dinivîsî. Ew %s carekê daxistine û li ser telefona te dixebite, lewma tiştên ku tu dinivîsî qet jê naçin.</string>
   <string name="morphe_settings_assistant_model_download_confirm">Daxistin</string>
+  <string name="morphe_settings_assistant_model_cancel">Daxistinê betal bike</string>
+  <string name="morphe_settings_assistant_model_downloading">Lêgerîna AI tê daxistin… %d%%</string>
+  <string name="morphe_settings_assistant_model_verifying">Daxistin tê kontrolkirin…</string>
+  <string name="morphe_settings_assistant_model_loading">Lêgerîna AI dest pê dike…</string>
+  <string name="morphe_settings_assistant_model_indexing">Lêgerîna AI tê amadekirin… %d%%</string>
+  <string name="morphe_settings_assistant_model_download_failed">Daxîyandin bi ser neket. Girêdana xwe kontrol bike û dîsa biceribîne.</string>
+  <string name="morphe_settings_assistant_model_no_space">Cihê vala nîn e. Ji bo daxîyandinê %s cihê vala pêwîst e.</string>
+  <string name="morphe_settings_assistant_no_match">Morphe hîn nikare wê bikar bîne</string>
+  <string name="morphe_settings_assistant_reason_match">Li gel “%s” diguhere</string>
+  <string name="morphe_settings_assistant_linked_reason">Ji hêla %1$s ve li jor hat gotin</string>
+  <string name="morphe_settings_assistant_more">Mîsakên din ên mîhengên ku dibe ku alîkar bin</string>
+  <string name="morphe_settings_assistant_builtin_header">Di mîhengên %1$s de</string>
+  <string name="morphe_settings_assistant_builtin_help">Ji bo vekirina mîhengên %1$s bitikîne, piştre rêyê bişopîne.</string>
+  <string name="morphe_settings_assistant_builtin_open_cd">%1$s, mîhengên %2$s veke</string>
 </resources>

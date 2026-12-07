@@ -562,17 +562,22 @@ Pentru a vă asigura că scrobbling-ul este sincronizat în timpul redării în 
 Baza de date este licențiată sub Licența de Bază de Date Deschisă ODC (ODbL). Intrările de la Soul Over AI de xoundbyte sunt licențiate sub CC BY 4.0. Neafiliat și neaprobat de SoundProof sau Soul Over AI."</string>
   <!-- layout.animatedartwork.animatedArtworkPatch -->
   <string name="morphe_music_animated_artwork_screen_title">Copertă animată</string>
-  <string name="morphe_music_animated_artwork_screen_summary">Afișează coperta animată de la Spotify și Apple Music în player</string>
+  <string name="morphe_music_animated_artwork_screen_summary">Afișează coperta animată de la Spotify, Apple Music și Yandex Music în player</string>
   <string name="morphe_music_spotify_canvas_title">Spotify Canvas</string>
-  <string name="morphe_music_spotify_canvas_summary">Afișează Spotify Canvas al piesei ca fundal al playerului, dacă piesa are unul. Necesită un token Spotify. Titlul și artistul fiecărei piese sunt trimise către Spotify</string>
+  <string name="morphe_music_spotify_canvas_summary">Afișează Spotify Canvas al piesei ca fundal al playerului, dacă piesa are unul. Necesită un token Spotify</string>
   <string name="morphe_music_animated_artwork_spotify_token_title">Token Spotify</string>
   <string name="morphe_music_animated_artwork_spotify_token_summary">Cookie-ul sp_dc de la Spotify. Versurile Spotify utilizează același token</string>
   <string name="morphe_music_animated_artwork_spotify_token_summary_rejected">Spotify nu mai acceptă acest token. Apasați pentru a insera un nou cookie sp_dc</string>
+  <string name="morphe_music_yandex_music_video_shot_title">Cadre video Yandex Music</string>
+  <string name="morphe_music_yandex_music_video_shot_summary">Afișează cadrul video de la Yandex Music ca fundal al playerului, dacă piesa are unul. Nu este disponibil în toate țările</string>
+  <string name="morphe_music_artwork_background_brightness_title">Luminozitatea videoclipului de fundal</string>
   <string name="morphe_music_apple_music_artwork_title">Coperta animată Apple Music</string>
-  <string name="morphe_music_apple_music_artwork_summary">Afișează coperta animată a albumului din Apple Music în player, dacă albumul are una. Titlul, artistul și albumul fiecărei melodii sunt trimise către Apple Music</string>
+  <string name="morphe_music_apple_music_artwork_summary">Afișează coperta animată a albumului de la Apple Music în player, dacă albumul are una</string>
   <string name="morphe_music_animated_artwork_priority_title">Copertă preferată</string>
   <string name="morphe_music_animated_artwork_priority_entry_spotify_canvas">Spotify Canvas</string>
   <string name="morphe_music_animated_artwork_priority_entry_apple_music">Apple Music</string>
+  <string name="morphe_music_animated_artwork_priority_entry_yandex_music">Yandex Music</string>
+  <string name="morphe_music_animated_artwork_about_summary">&lt;b&gt;Spotify Canvas&lt;/b&gt;&lt;br&gt;Afișează videoclipul Canvas în buclă ca fundal al playerului. Folosește token-ul tău Spotify, la fel ca versurile Spotify.&lt;br&gt;&lt;br&gt;&lt;b&gt;Coperta Apple Music&lt;/b&gt;&lt;br&gt;Afișează coperta albumului animată peste coperta playerului.&lt;br&gt;&lt;br&gt;&lt;b&gt;Cadre video Yandex Music&lt;/b&gt;&lt;br&gt;Afișează cadrul video în buclă ca fundal al playerului. Nu este nevoie de cont, dar Yandex Music nu este disponibil în toate țările.&lt;br&gt;&lt;br&gt;&lt;b&gt;Coperta preferată&lt;/b&gt;&lt;br&gt;Dacă mai multe sunt activate, coperta preferată este utilizată atunci când piesa o are. Coperta animată nu este afișată în timp ce playerul rulează un videoclip.&lt;br&gt;&lt;br&gt;&lt;b&gt;Disclaimer&lt;/b&gt;&lt;br&gt;Spotify Canvas utilizează un API Spotify neoficial cu contul tău Spotify. Folosește-l cu precauție.</string>
   <!-- layout.lyrics.lyricsPatch -->
   <string name="morphe_music_lyrics_device_unavailable">Versurile nu sunt disponibile pentru acest fișier de pe dispozitiv.</string>
   <string name="morphe_music_lyrics_enabled_title">Utilizați versuri de la terți</string>
@@ -656,6 +661,9 @@ Prima coloană este cuvântul, a doua citirea sa; coloanele suplimentare și lin
   <string name="morphe_music_lyrics_cache_offsets_cleared">Offset-urile temporare au fost șterse</string>
   <string name="morphe_music_lyrics_cache_confirm_all">Șterge %1$s MB (%2$s elemente) din toate datele de versuri cache păstrate pe acest dispozitiv?</string>
   <string name="morphe_music_token_dialog_get_token">Obțineți tokenul</string>
+  <string name="morphe_music_token_dialog_log_in">Autentificare</string>
+  <string name="morphe_music_cookie_login_continue">Continuă</string>
+  <string name="morphe_music_cookie_login_no_webview">Android System WebView nu este disponibil. Instalați-l sau activați-l pentru a vă autentifica</string>
   <string name="morphe_music_apple_music_token_title">Token de utilizator media Apple Music</string>
   <string name="morphe_music_apple_music_token_dialog_instruction">"Lipiți cookie-ul media-user-token de pe music.apple.com.
 
@@ -667,17 +675,31 @@ Pași:
   <string name="morphe_music_apple_music_token_toast_cleared">Apple Music: token media-user șters.</string>
   <string name="morphe_music_apple_music_token_toast_invalid">Apple Music: token media-user nevalid. Verificați și încercați din nou</string>
   <string name="morphe_music_spotify_token_title">Spotify SpDc</string>
-  <string name="morphe_music_spotify_token_dialog_instruction">"Lipiți cookie-ul sp_dc de pe Spotify.
+  <string name="morphe_music_spotify_token_dialog_instruction">"Atingeți Autentificare pentru a vă conecta la Spotify sau lipiți cookie-ul sp_dc de pe Spotify.
 
-Pași:
+Pași pentru a lipi cookie-ul:
 1. Conectați-vă la open.spotify.com
 2. Deschideți DevTools → Application → Cookies → open.spotify.com
 3. Copiați valoarea \"sp_dc\""</string>
+  <string name="morphe_music_spotify_login_title">Autentificare la Spotify</string>
+  <string name="morphe_music_spotify_login_confirm">"Pagina de autentificare Spotify se deschide în această aplicație, iar cookie-ul sp_dc este salvat odată ce v-ați autentificat.
+
+Utilizarea unui cont Spotify în acest mod nu este aprobată de termenii de utilizare Spotify, iar Spotify poate bloca sau dezactiva contul.
+
+Autentificați-vă cu o adresă de e-mail și o parolă sau cu un cod de autentificare. Autentificarea prin Google, Facebook sau Apple ar putea să nu funcționeze aici."</string>
   <string name="morphe_music_spotify_token_toast_saved">Spotify: sp_dc salvat</string>
   <string name="morphe_music_spotify_token_toast_cleared">Spotify: sp_dc șters</string>
   <string name="morphe_music_spotify_token_toast_rejected">Spotify: sp_dc nu mai funcționează. Inserează unul nou în setări</string>
   <string name="morphe_music_spotify_token_toast_invalid">Spotify: sp_dc nevalid. Verificați și încercați din nou</string>
   <string name="morphe_music_apple_token_optional_hint">Tokenul Apple Music este opțional. Fără el, Lyrically va fi folosit ca rezervă</string>
+  <string name="morphe_music_spicylyrics_key_title">Cheie client Spicy Lyrics</string>
+  <string name="morphe_music_spicylyrics_key_dialog_instruction">"Adaugă Morphe din catalogul aplicației Spicy Lyrics, apoi lipește cheia client primită.
+
+Folosește cheia publicabilă (sl_pk_...). Nu introduce niciodată o cheie secretă (sl_sk_...) - cheile secrete trebuie să rămână pe un server."</string>
+  <string name="morphe_music_spicylyrics_key_toast_saved">Spicy Lyrics: cheia client a fost salvată</string>
+  <string name="morphe_music_spicylyrics_key_toast_cleared">Spicy Lyrics: cheia client a fost ștearsă</string>
+  <string name="morphe_music_spicylyrics_key_toast_invalid">Spicy Lyrics: cheie client invalidă - utilizați o cheie publicabilă care începe cu sl_pk_</string>
+  <string name="morphe_music_spicylyrics_key_optional_hint">Cheia este opțională. Fără aceasta, RMM Revival este utilizat ca fallback</string>
   <string name="morphe_music_deezer_arl_title">Deezer ARL</string>
   <string name="morphe_music_deezer_arl_dialog_instruction">"Lipiți cookie-ul arl de pe Deezer.
 
@@ -725,7 +747,7 @@ Cookie-uri necesare: SID, HSID, SSID, SAPISID, __Secure-3PAPISID, __Secure-1PAPI
   <string name="morphe_music_lyrics_fullscreen_exit">Ieșire din ecran complet</string>
   <string name="morphe_music_lyrics_allow_transliteration_title">Activați transliterarea</string>
   <string name="morphe_music_lyrics_allow_transliteration_summary">Permiteți citirile non-latine din sursa versurilor; când este dezactivat, păstrați doar litere latine, litere diacritice și cifre de ton</string>
-  <string name="morphe_music_lyrics_local_romanization_summary">Citește fiecare cuvânt dintr-un vers sincronizat (sincronizare pe cuvânt activată); Coreana nu necesită descărcare; paisprezece scrieri împart o singură descărcare CLDR; caracterele Han sunt citite de Lista de cuvinte Rime atunci când tabela sa de cuvinte acoperă limba</string>
+  <string name="morphe_music_lyrics_local_romanization_summary">Citește fiecare cuvânt al unui vers temporizat (sincronizarea cuvintelor activată); coreana nu necesită descărcare; douăzeci și trei de scripturi partajează o singură descărcare CLDR; caracterele Han sunt citite de Rime Wordlist atunci când tabelul său de cuvinte acoperă limba respectivă</string>
   <string name="morphe_music_lyrics_local_romanization_download_started">Se descarcă dicționarele de citiri…</string>
   <string name="morphe_music_lyrics_local_romanization_dict_ready">Citirile sunt gata (%s intrări)</string>
   <string name="morphe_music_lyrics_local_romanization_dict_failed">Descărcare eșuată - dezactivați și activați din nou pentru a reîncerca</string>
@@ -736,6 +758,9 @@ Cookie-uri necesare: SID, HSID, SSID, SAPISID, __Secure-3PAPISID, __Secure-1PAPI
   <string name="morphe_music_lyrics_japanese_dict_engine_title">Prioritate &amp; ordine de rezervă</string>
   <string name="morphe_music_lyrics_japanese_engine_kuromoji_first">Prioritate Kuromoji (rezervă SudachiDict)</string>
   <string name="morphe_music_lyrics_japanese_engine_sudachi_first">Prioritate SudachiDict (rezervă Kuromoji)</string>
+  <string name="morphe_music_lyrics_cldr_style_title">Stil de citire CLDR</string>
+  <string name="morphe_music_lyrics_cldr_style_bgn_first">Prioritate BGN/PCGN (citire simplă, fără semne academice)</string>
+  <string name="morphe_music_lyrics_cldr_style_standard_first">Prioritate standard CLDR (transliterare academică)</string>
   <string name="morphe_music_lyrics_custom_font_title">Font personalizat pentru versuri</string>
   <string name="morphe_music_lyrics_custom_font_summary_default">Font de sistem implicit (apasă pentru a încărca un fișier de font .ttf sau .otf)</string>
   <string name="morphe_music_lyrics_custom_font_summary_active">Font activ: %s</string>
@@ -820,9 +845,10 @@ Cookie-uri necesare: SID, HSID, SSID, SAPISID, __Secure-3PAPISID, __Secure-1PAPI
   <string name="morphe_music_lyrics_local_romanization_dict_unidict">Caractere chinezești și cantoneze (UniDict, ~8 MB)</string>
   <string name="morphe_music_lyrics_local_romanization_dict_chinese">Cuvinte chinezești (pinyin-pro, ~17 MB)</string>
   <string name="morphe_music_lyrics_local_romanization_dict_jieba">Segmentarea cuvintelor chinezești (jieba, ~5 MB)</string>
-  <string name="morphe_music_lyrics_local_romanization_dict_cldr">Transliterare greacă, slavă chirilică (inclusiv rusă, ucraineană, bulgară, sârbă, belarusă, macedoneană), georgiană, armeană, ebraică, arabă, amharică și siriacă (CLDR, ~0,5 MB)</string>
+  <string name="morphe_music_lyrics_local_romanization_dict_cldr">Transliterare pentru greacă, slavă chirilică (incl. rusă, ucraineană, bulgară, sârbă, беларуană, macedoneană), georgiană, armeană, ebraică, arabă, amharică, siriacă și nouă scripturi indic (Devanagari, bengaleză, gujarati, gurmukhi, kannada, malayalam, oriya, tamil, telugu); stil de citire BGN/PCGN opțional (CLDR, ~0,5 MB)</string>
   <string name="morphe_music_lyrics_local_romanization_dict_stopwords_iso">Stopwords ISO: cuvinte funcționale pentru 58 de limbi, utilizate de norul de cuvinte (~0,2 MB)</string>
   <string name="morphe_music_lyrics_local_romanization_dict_proper_nouns">Nume proprii: nume de persoane, locuri și organizații în peste 400 de limbi, utilizate de norul de cuvinte (~68 MB)</string>
+  <string name="morphe_music_lyrics_local_romanization_dict_thai">Cuvinte thaise pentru segmentare locală + RTGS (PyThaiNLP words_th, ~1 MB)</string>
   <string name="morphe_music_lyrics_local_romanization_dict_building">Se citește %1$s: %2$s%%</string>
   <string name="morphe_music_lyrics_show_refresh_button_title">Afișați butonul Reîmprospătare.</string>
   <string name="morphe_music_lyrics_show_refresh_button_summary">Atingeți pentru a comuta la candidatul următor pentru versuri; apăsați lung pentru a căuta versurile după titlu și artist</string>
@@ -912,8 +938,8 @@ Se aplică ambelor limite. La 1,75, patru caractere cu lățime completă sunt c
   <string name="morphe_music_lyrics_text_filter_summary">Expresie regulată aplicată doar textului original al versurilor (nu și traducerilor sau romanizărilor). Lăsați gol pentru a dezactiva</string>
   <string name="morphe_music_lyrics_credit_line_regex_title">Marcatori pentru linia de informații</string>
   <string name="morphe_music_lyrics_credit_line_regex_summary">Dacă versurile sunt filtrate greșit în partea de jos, ajustați sau goliți acest câmp. Marcatori separați prin virgulă: rândurile care conțin un marcator urmat de două puncte sunt afișate ca informații despre autori în partea de jos. Lăsați gol pentru a dezactiva</string>
-  <string name="morphe_music_lyrics_force_capitalize_title">Majusculă prima literă</string>
-  <string name="morphe_music_lyrics_force_capitalize_summary">Transformă prima literă a fiecărei linii de versuri în majusculă</string>
+  <string name="morphe_music_lyrics_force_capitalize_title">Normalizarea textului</string>
+  <string name="morphe_music_lyrics_force_capitalize_summary">Normalizează capitalizarea versurilor: prima literă a fiecărui rând, pronumele \"I\" și abrevierile comune latine, chirilice și grecești, menținând în același timp i.e./e.g./т.д./π.χ. cu litere mici și lăsând neatese cuvintele cu majuscule mixte intenționate</string>
   <string name="morphe_music_lyrics_strip_trailing_punctuation_title">Elimină punctuația de la final</string>
   <string name="morphe_music_lyrics_strip_trailing_punctuation_summary">Elimină punctele, virgulele, două puncte și punctele și virgulele de la sfârșitul liniilor de versuri. Semnele de întrebare, semnele exclamative, punctele de suspensie, ghilimelele și parantezele sunt păstrate</string>
   <string name="morphe_music_lyrics_han_form_title">Conversia formelor chinezești</string>
@@ -943,6 +969,7 @@ Apasă de două ori mai jos pentru a înregistra un segment SponsorBlock"</strin
   <string name="morphe_music_lyrics_romanization_target_language">"Limba țintă pentru romanizare sau transliterare:
 %s"</string>
   <string name="morphe_music_lyrics_translate_failed">Nu s-au putut traduce versurile</string>
+  <string name="morphe_music_lyrics_translate_failed_reason">Nu s-au putut traduce versurile: %s</string>
   <string name="morphe_music_lyrics_romanize_hide">Romanizat</string>
   <string name="morphe_romanize_language_DEFAULT">Automat</string>
   <string name="morphe_music_lyrics_romanizing">Se romanizează…</string>
@@ -979,6 +1006,7 @@ Versurile provin de la servicii terțe care nu sunt afiliate, sponsorizate sau s
   <string name="morphe_music_lyrics_source_advice_summary">Activați doar furnizorii pe care îi utilizați sau păstrați setările implicite. Solicitările constante pot copleși site-urile comunitare mici de versuri</string>
   <string name="morphe_music_lyrics_hide_info_title">Ascunde linia de credit</string>
   <string name="morphe_music_lyrics_hide_info_summary">Ascunde linia de credit afișată sub versuri</string>
+  <string name="morphe_music_lyrics_save_not_allowed">Spicy Lyrics nu permite exportarea versurilor în fișiere</string>
   <string name="morphe_music_lyrics_swap_trans_roma_title">Inversează traducerea și romanizarea</string>
   <string name="morphe_music_lyrics_swap_trans_roma_summary">Mută traducerea deasupra versurilor; lectura și romanizarea rămân dedesubt</string>
   <string name="morphe_music_lyrics_alignment_mode_title">Alinierea versurilor</string>
@@ -1001,6 +1029,7 @@ Versurile provin de la servicii terțe care nu sunt afiliate, sponsorizate sau s
   <string name="morphe_music_lyrics_ai_prompt_dialog_hint">Placeholder-e: {task}, {language}, {title}, {artist}, {count}, {lines}. Cele necunoscute sunt lăsate așa cum au fost tastate</string>
   <string name="morphe_music_lyrics_ai_prompt_toast_endpoint_invalid">Setările au fost salvate, dar endpoint-ul AI nu este încă utilizabil</string>
   <string name="morphe_music_lyrics_ai_config_toast_saved">Setări salvate</string>
+  <string name="morphe_music_lyrics_ai_config_toast_slot_saved">Salvat în slotul %1$s</string>
   <string name="morphe_music_lyrics_ai_config_toast_reset">Setările au fost resetate la valorile implicite</string>
   <string name="morphe_music_lyrics_ai_config_status_invalid_url">URL-ul de bază trebuie să înceapă cu http:// sau https://</string>
   <string name="morphe_music_lyrics_ai_config_status_invalid">Setările incomplete sau respinse de furnizor</string>
@@ -1023,8 +1052,11 @@ Versurile provin de la servicii terțe care nu sunt afiliate, sponsorizate sau s
   <string name="morphe_music_lyrics_ai_config_extra_headers_label">Antete suplimentare de cerere (JSON opțional)</string>
   <string name="morphe_music_lyrics_ai_config_extra_headers_hint">Cotați numele și valorile, de ex. {\"api-key\": \"abc\"}. O valoare necotată care conține / : sau o cifră este respinsă. O valoare goală elimină un antet.</string>
   <string name="morphe_music_lyrics_ai_config_extra_body_hint">Cotați numele și valorile, de ex. {\"temperature\": 0.3}. O valoare necotată care conține / sau : este respinsă. Modelul și mesajele nu pot fi setate aici.</string>
+  <string name="morphe_music_lyrics_ai_config_protocol_label">Protocol</string>
+  <string name="morphe_music_lyrics_ai_config_protocol_title">Alegeți protocolul</string>
   <string name="morphe_music_lyrics_ai_config_reasoning_effort">Efort de raționament</string>
   <string name="morphe_music_lyrics_ai_config_reasoning_effort_default">Implicit</string>
+  <string name="morphe_music_lyrics_ai_config_reasoning_effort_xhigh">Extra ridicat</string>
   <string name="morphe_music_lyrics_ai_config_deepl_key_label">Cheie de autentificare (Free sau Pro)</string>
   <string name="morphe_music_lyrics_ai_section_failed">AI nu a putut detecta secțiunile pentru această piesă</string>
   <string name="morphe_music_lyrics_ai_section_detecting">Detectare</string>
@@ -1129,9 +1161,8 @@ Activarea crossfade modifică aceste setări pentru tine. Aplicația va reporni 
   <string name="morphe_music_smart_loudness_auto_limit_summary">Limitează boost-ul la +2 dB. Un boost mai ridicat fără această setare trebuie confirmat</string>
   <string name="morphe_music_smart_loudness_confirm_gain">Amplificarea pistelor silențioase până la +%s dB? Părțile zgomotoase sunt comprimate, iar Crossfade limitează pistele suprapuse, însă audio-ul poate prezenta în continuare clipping și distorsiuni.</string>
   <string name="morphe_music_smart_loudness_song_boost">Amplificarea volumului melodiei</string>
-  <string name="morphe_music_smart_loudness_song_boost_summary">Crește volumul tuturor melodiilor, până la dublarea amplitudinii (+6 dB). Părțile zgomotoase sunt comprimate</string>
-  <string name="morphe_music_smart_loudness_song_boost_confirm">Amplificarea tuturor melodiilor cu %s%%? Părțile zgomotoase sunt comprimate, însă audio-ul poate prezenta în continuare distorsiuni. Volumul ridicat vă poate afecta auzul, difuzoarele și căștile.</string>
-  <string name="morphe_music_smart_loudness_confirm_gain">Amplifică pistele liniștite până la +%1$s dB? Părțile zgomotoase sunt comprimate, iar Crossfade limitează pistele suprapuse, însă audio-ul poate prezenta în continuare clipping și distorsiuni.</string>
+  <string name="morphe_music_smart_loudness_song_boost_summary">Crește amplitudinea semnalului până la două ori (+6 dB). Un câștig mai ridicat poate cauza clipping, în special pe pistele zgomotoase.</string>
+  <string name="morphe_music_smart_loudness_song_boost_confirm">Să crescă volumul tuturor melodiilor cu %s%%? Un câștig mai ridicat poate cauza clipping și distorsiuni. Volumul ridicat vă poate afecta auzul, difuzoarele și căștile.</string>
   <!-- interaction.downloads.smartDownloadsPatch -->
   <string name="morphe_music_smart_downloads_screen_title">Descărcări inteligente</string>
   <string name="morphe_music_smart_downloads_screen_summary">Descarcă automat melodiile pe care le asculți des</string>

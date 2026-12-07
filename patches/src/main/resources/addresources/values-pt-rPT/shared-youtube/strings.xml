@@ -25,6 +25,7 @@ Second \"item\" text"</string>
 <resources>
   <!-- layout.theme.splashAnimationPatch -->
   <string name="morphe_splash_screen_style_title">Animação de inicialização</string>
+  <string name="morphe_splash_screen_style_ai_hint">O logotipo animado exibido enquanto o aplicativo abre ao iniciar</string>
   <string name="morphe_splash_screen_style_entry_1">Desativado</string>
   <string name="morphe_splash_screen_style_entry_2">Cor</string>
   <string name="morphe_splash_screen_style_entry_3">Morphe Color</string>
@@ -34,6 +35,7 @@ Second \"item\" text"</string>
   <string name="morphe_restart_first_run">Reinicie para concluir a configuração</string>
   <!-- layout.branding.baseCustomBrandingPatch -->
   <string name="morphe_custom_branding_name_title">Nome da aplicação</string>
+  <string name="morphe_custom_branding_name_ai_hint">O nome exibido sob o ícone do aplicativo no lançador</string>
   <!-- layout.theme.baseThemePatch -->
   <string name="morphe_theme_color_dark_title">Plano de fundo do tema escuro</string>
   <string name="morphe_theme_color_dark_entry_2">Preto puro</string>
@@ -99,6 +101,7 @@ Esta definição não altera o ícone em nenhum destes locais:
 
 Para alterar o ícone em todos os locais, aplique o patch novamente e altere a opção de patch 'Ícone da aplicação'"</string>
   <string name="morphe_custom_branding_notification_icon_title">Ícone de notificação</string>
+  <string name="morphe_custom_branding_notification_icon_ai_hint">O ícone pequeno na barra de status e nas notificações</string>
   <string name="morphe_custom_branding_notification_icon_entry_1">Combinar ícone da aplicação</string>
   <string name="morphe_custom_branding_notification_icon_entry_3">Morphe play</string>
   <!-- misc.dns.checkWatchHistoryDomainNameResolutionPatch -->
@@ -110,6 +113,7 @@ Para alterar o ícone em todos os locais, aplique o patch novamente e altere a o
   <string name="morphe_spoof_video_streams_summary">"Corrige problemas de reprodução para a maioria dos utilizadores ao pedir um fluxo de vídeo compatível
 
 Se é utilizador do YouTube Premium, esta definição pode não ser necessária"</string>
+  <string name="morphe_spoof_video_streams_ai_hint">Corrige vídeos que não reproduzem, ficam carregando ou em buffer, ou mostram um erro de reprodução ou \"o conteúdo não está disponível\"</string>
   <string name="morphe_spoof_video_streams_no_clients_toast">Não foi possível recuperar nenhum fluxo de cliente</string>
   <!-- 'Default client' must use the same translation as morphe_spoof_video_streams_client_type_title -->
   <string name="morphe_spoof_video_streams_client_failing_dialog_title">O cliente padrão não funciona</string>
@@ -238,6 +242,7 @@ Para fazer login, pressione continuar abaixo"</string>
   <string name="morphe_disable_notification_media_seekbar_title">Desativar a barra de progresso</string>
   <string name="morphe_disable_notification_media_seekbar_summary">Impede que a barra de progresso seja arrastada no ecrã de bloqueio e no painel de notificações</string>
   <string name="morphe_seek_notification_media_prev_next_title">Procurar com botões Anterior &amp; Seguinte</string>
+  <string name="morphe_seek_notification_media_prev_next_ai_hint">Faz com que os botões de notificação e da tela de bloqueio avancem e retrocedam em vez de alterar as faixas</string>
   <string name="morphe_seek_notification_media_prev_next_summary">Altera os controlos de notificação multimédia, ecrã de bloqueio e auscultadores para procurar em vez de mudar de vídeo</string>
   <string name="morphe_seek_notification_media_rewind_length_title">Duração do retrocesso</string>
   <string name="morphe_seek_notification_media_rewind_length_summary">Segundos para retroceder com o botão Anterior</string>
@@ -260,6 +265,7 @@ Para fazer login, pressione continuar abaixo"</string>
   <string name="morphe_force_original_audio_summary">Sempre reproduz a faixa de áudio original do vídeo em vez de uma versão dublada</string>
   <!-- misc.audio.silence.skipSilencePatch -->
   <string name="morphe_skip_silence_title">Saltar silêncio</string>
+  <string name="morphe_skip_silence_ai_hint">Pule as partes silenciosas sem som</string>
   <string name="morphe_skip_silence_summary">Salta automaticamente as pausas silenciosas no áudio do vídeo</string>
   <string name="morphe_skip_silence_minimum_pause_title">Duração mínima da pausa</string>
   <string name="morphe_skip_silence_minimum_pause_summary">Só são encurtadas as pausas com pelo menos esta duração. O efeito entra em vigor quando o vídeo seguinte começa</string>
@@ -317,6 +323,7 @@ Peça ao IA um código mais curto ou cole o código em partes."</string>
   <string name="morphe_replace_links_with_shortener_summary">Força os vídeos a usarem o formato de URL encurtado \'youtu.be\'</string>
   <!-- video.quality.rememberVideoQualityPatch -->
   <string name="morphe_remember_video_quality_last_selected_title">Lembrar qualidade do vídeo</string>
+  <string name="morphe_remember_video_quality_last_selected_ai_hint">Mantém a resolução que você escolheu em vez de o aplicativo alterá-la</string>
   <string name="morphe_remember_video_quality_last_selected_summary">Aplica a sua seleção manual de qualidade a todos os vídeos futuros</string>
   <string name="morphe_remember_video_quality_last_selected_toast_title">Notificações de alteração de qualidade</string>
   <string name="morphe_remember_video_quality_last_selected_toast_summary">Mostra uma notificação quando uma nova qualidade padrão é guardada</string>
@@ -371,6 +378,7 @@ Ativar 'Disfarçar streams de vídeo' para corrigir a reprodução"</string>
   <string name="morphe_external_potoken_provider_expired_dialog_turn_on">Ativar</string>
   <!-- misc.spoof.appversion.spoofAppVersionPatch -->
   <string name="morphe_spoof_app_version_title">Versão do Spoof app</string>
+  <string name="morphe_spoof_app_version_ai_hint">Recupera um visual e layout mais antigo do aplicativo</string>
   <string name="morphe_spoof_app_version_summary">Engana o servidor, levando-o a pensar que está a usar uma versão mais antiga da aplicação, para repor funcionalidades legadas da interface.</string>
   <string name="morphe_spoof_app_version_user_dialog_message">"A versão da aplicação será simulada como uma versão mais antiga.
 
@@ -481,6 +489,7 @@ O ID do vídeo que assiste é enviado para a API do Return YouTube Dislike, e os
   <string name="morphe_change_start_page_entry_search">Pesquisa</string>
   <string name="morphe_change_start_page_entry_subscriptions">Subscrições</string>
   <string name="morphe_change_start_page_title">Página inicial</string>
+  <string name="morphe_change_start_page_ai_hint">Em qual guia ou página o app abre, como Inscrições, Explorar ou Biblioteca</string>
   <string name="morphe_action_buttons_screen_title">Botões de ação</string>
   <string name="morphe_flyout_menu_screen_title">Menu pendente</string>
   <string name="morphe_miniplayer_screen_title">Minijogador</string>
@@ -493,6 +502,7 @@ O ID do vídeo que assiste é enviado para a API do Return YouTube Dislike, e os
   <string name="morphe_download_force_4k_title">Forçar disponibilidade de download em 4K</string>
   <string name="morphe_glass_opacity_title">Opacidade do vidro</string>
   <string name="morphe_header_logo_title">Logotipo do cabeçalho</string>
+  <string name="morphe_header_logo_ai_hint">O logotipo no canto superior esquerdo da tela inicial</string>
   <string name="morphe_hide_action_bar_title">Ocultar barra de ações</string>
   <string name="morphe_hide_cast_button_title">Ocultar botão de transmissão</string>
   <string name="morphe_hide_comments_button_title">Ocultar botão de comentários</string>

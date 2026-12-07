@@ -44,6 +44,7 @@ Second \"item\" text"</string>
   <string name="morphe_ask_summarize_unavailable">Асуух функц нь таны хаяг эсвэл одоогийн улсад боломжгүй байна</string>
   <!-- interaction.autoplay.autoplayControlPatch -->
   <string name="morphe_autoplay_control_title">Автоматаар тоглуулах удирдлага</string>
+  <string name="morphe_autoplay_control_ai_hint">Нэг видео дуусах үед дараагийн видео автоматаар эхлэхээ зогсоох</string>
   <string name="morphe_autoplay_control_summary">Тоглуулагчийн товчлуур болон дараагийн бичлэгт зориулсан дүрэм нэмнэ. Тоглуулах жагсаалт болон дараалал үргэлжлэн, Mix-ийн хувьд тодорхой тооны бичлэгийн дараа зогсоно, санал болгосон бичлэг хэзээ ч тоглогдохгүй. Дараагийн горилыг сонгохын тулд товчлуурыг дарж, жагсаалтыг харахын тулд удаан дарна уу.</string>
   <string name="morphe_autoplay_mix_length">Mix: %s бичлэг</string>
   <string name="morphe_autoplay_mix_no_limit">Mix: хязгааргүй</string>
@@ -257,6 +258,21 @@ Second \"item\" text"</string>
   <string name="morphe_mark_as_watched_flyout_action">Үзсэн гэж тэмдэглэх</string>
   <string name="morphe_mark_as_watched_done">Үзсэн гэж тэмдэглэв</string>
   <string name="morphe_mark_as_watched_failed">Үзсэн гэж тэмдэглэж чадсангүй</string>
+  <!-- interaction.videobookmarks.videoBookmarksPatch -->
+  <string name="morphe_video_bookmarks_button_title">Хаягдсан цэгийг харуулах товчлуур</string>
+  <string name="morphe_video_bookmarks_button_summary">Видеоны одоогийн цагийг хаяглахын тулд товшоорой, видеоны хаягдсан цэгүүдийг харахын тулд удаан дарна уу</string>
+  <string name="morphe_video_bookmarks_library_button_title">Бүх хаягдсан цэгүүдийг харуулах товчлуур</string>
+  <string name="morphe_video_bookmarks_library_button_summary">Бүх видеоны хаягдсан цэгүүдийг харахын тулд товшоорой</string>
+  <string name="morphe_video_bookmarks_library_title">Бүх хаягдсан цэгүүд</string>
+  <string name="morphe_video_bookmarks_library_summary">Бүх видеоны хаягдсан цэгүүдийг харах, нэريйг нь өөрчлөх болон устгах</string>
+  <string name="morphe_video_bookmarks_title">Хаягдсан цэгүүд</string>
+  <string name="morphe_video_bookmarks_search_hint">Видео болон хаягдсан цэгүүдийг хайх</string>
+  <string name="morphe_video_bookmarks_empty">Одоогоор хаягдсан цэг байхгүй байна. Одоогийн цагийг хаяглахын тулд видео тоглуулагчийн Хаягдсан цэг товчлуур дээр товшоорой</string>
+  <string name="morphe_video_bookmarks_no_results">Хаягдсан цэг олдсонгүй</string>
+  <string name="morphe_video_bookmarks_added">%s цаг дээр тэмдэглэв</string>
+  <string name="morphe_video_bookmarks_already_added">%s цаг дээр аль хэдийн тэмдэглэгдсэн байна</string>
+  <string name="morphe_video_bookmarks_label_hint">Тэмдэглэгээний нэр</string>
+  <string name="morphe_video_bookmarks_delete">Устгах</string>
   <!-- interaction.nativeplaylistqueue.nativePlaylistQueuePatch -->
   <string name="morphe_native_playlist_queue_clear">Дарааллыг цэвэрлэх</string>
   <string name="morphe_native_playlist_queue_cleared">Дараалал цэвэрлэгдлээ</string>
@@ -270,6 +286,7 @@ Second \"item\" text"</string>
   <!-- interaction.onthego.onTheGoPatch -->
   <!-- 'On-the-go' should be translated using the same localized wording YouTube displays for the menu item. -->
   <string name="morphe_on_the_go_title">Morphe-ийг явдал бүрд идэвхжүүлэх</string>
+  <string name="morphe_on_the_go_ai_hint">Тоглуулагчийн цэсэнд аудио горим болон тусгай удирдлагын \"Явдал зуурын\" товчлуур нэмэх</string>
   <!-- 'On-the-go' should be translated using the same localized wording YouTube displays for the menu item. -->
   <string name="morphe_on_the_go_summary">Тоглуулагчийн \'явдал бүрд\' цонх нь Morphe-ийн тоглуулагчийн тусгай удирдлагыг нээнэ</string>
   <string name="morphe_on_the_go_audio_mode">Аудио горим руу шилжих</string>
@@ -419,6 +436,7 @@ Second \"item\" text"</string>
   <string name="morphe_hide_seekbar_thumbnail_summary">Таны үзсэн видеонуудын miniature дээр гардаг үзсэн явцын зурвасыг нуух</string>
   <!-- interaction.seekbar.liveStreamDVRPatch -->
   <string name="morphe_live_stream_dvr_title">Шууд дамжуулалтын DVR-ийг идэвхжүүлэх</string>
+  <string name="morphe_live_stream_dvr_ai_hint">DVR идэвхгүй байсан ч шууд дамжуулалтыг ухрааж, хэсгээр нь үзэх</string>
   <string name="morphe_live_stream_dvr_summary">Ердийн тохиргоогоор хязгаарлагдсан байдаг шууд дамжуулалтууд дээр ч ухрааж үзэх боломжийг олгоно</string>
   <!-- interaction.seekbar.seekbarThumbnailPreviewPatch -->
   <string name="morphe_expand_live_stream_dvr_duration_title">Шууд дамжуулалтын DVR-ийн хугацааг өргөтгэх</string>
@@ -838,6 +856,7 @@ Discovery нь YouTube-ийн cookie эсвэл бүртгэлийн мэдээ�
 
 Тэмдэглэл бэлэн байх ёстой. SRT болон WebVTT нь бэлэн байгаа цаг хугацааны тэмдэглэгээг ашиглах бөгөөд экспорт хийсэн файлууд нь нийтлэгчийн бүх харааны эффектүүдийг дахин дүрслэхгүй."</string>
   <string name="morphe_copy_transcript_title">Тэмдэглэлийг хуулах</string>
+  <string name="morphe_copy_transcript_ai_hint">Видеоны бүх яриаг текст хэлбэрээр хуулах</string>
   <string name="morphe_copy_transcript_summary">Тэмдэглэлийн хэсэг нээгдсэн хэлээр тэмдэглэлийг хуулдаг товчийг нэмнэ. Товчлуур дээр удаан дарж хуулбарын сонголт болон хэлийг өөрчилнө</string>
   <string name="morphe_copy_transcript_copied">Транскрипт хуулах самбарт хуулагдлаа</string>
   <string name="morphe_copy_transcript_empty">Боломжтой транскрипт байхгүй байна</string>
@@ -848,6 +867,7 @@ Discovery нь YouTube-ийн cookie эсвэл бүртгэлийн мэдээ�
   <string name="morphe_copy_transcript_timestamps_summary">Хуулсан транскриптын мөр бүр цаг хугацаагаараа эхэлнэ</string>
   <string name="morphe_copy_transcript_chapters_title">Бүлгүүдийг багтаах</string>
   <string name="morphe_copy_transcript_chapters_summary">Хуулбарласан хэвлэлд бүлэг бүрийн гарчиг мөрүүдийнх нь өмнө байрлана</string>
+  <string name="morphe_copy_transcript_chapter_number">Бүлэг %1$d</string>
   <string name="morphe_copy_transcript_language_title">Хэл</string>
   <string name="morphe_copy_transcript_auto_generated">%s (автоматаар үүсгэсэн)</string>
   <!-- layout.captions.preferredCaptionLanguagePatch -->
@@ -866,6 +886,7 @@ Discovery нь YouTube-ийн cookie эсвэл бүртгэлийн мэдээ�
   <string name="morphe_caption_show_recent_languages_title">Сүүлд сонгосон хадмал орчуулгын хэлнүүдийг харуулах</string>
   <string name="morphe_caption_show_recent_languages_summary">Автоматаар орчуулах цэсний дуртай хэлнүүдийн дараа гараар сонгосон дээд тал нь таван хэлийг харуулна</string>
   <string name="morphe_caption_language_order_title">Тохиромжтой хэлнүүд</string>
+  <string name="morphe_caption_language_order_ai_hint">Ха TextInput-ууд буруу хэл дээр гарч байна</string>
   <string name="morphe_caption_language_order_empty">YouTube хэлийг сонгоно</string>
   <string name="morphe_caption_favorites_title">Дуртай хэлнүүд</string>
   <string name="morphe_caption_favorites_empty">Дуртай хэл байхгүй байна</string>
@@ -892,6 +913,7 @@ Discovery нь YouTube-ийн cookie эсвэл бүртгэлийн мэдээ�
   <string name="morphe_secondary_caption_language_title">Туслах хэл</string>
   <string name="morphe_secondary_caption_language_summary">Хэл сонгосны дараа тоглуулагчийн Хадмал цэснээс Хоёр хэлтэй хадмал функцийг асаана уу. Хуулсан трекүүд нь хугацаа болон загвараа хадгална. Хэрэв гадаад үйлчилгээ хадмалыг орчуулдаг бол апп нь хадмал текстийг тухайн үйлчилгээ рүү илгээнэ.</string>
   <string name="morphe_stable_caption_blocks_title">Тогтвортой хадмал текстийн блокууд</string>
+  <string name="morphe_stable_caption_blocks_ai_hint">Автоматаар үүссэн ха TextInput-уудыг үг бүрээр нь гялбахын оронд бүрэн өгүүлбэрээр бүлэглэх</string>
   <string name="morphe_stable_caption_blocks_summary">Автомат хадмалыг бүрэн блок хэлбэрээр харуулах</string>
   <string name="morphe_caption_secondary_status_preparing">Хоёр дахь хадмалыг бэлтгэж байна…</string>
   <string name="morphe_caption_secondary_status_unavailable">Хоёр дахь хадмал боломжгүй байна</string>
@@ -934,6 +956,7 @@ Discovery нь YouTube-ийн cookie эсвэл бүртгэлийн мэдээ�
   <string name="morphe_dearrow_thumbnail_options_entry_2">DeArrow &amp; Эх хувийн miniature-ууд</string>
   <string name="morphe_dearrow_thumbnail_options_entry_3">DeArrow &amp; Хөдөлгөөнгүй зураг</string>
   <string name="morphe_dearrow_thumbnail_options_entry_4">Хөдөлгөөнгүй зураг авна</string>
+  <string name="morphe_dearrow_thumbnail_home_ai_hint">Анхаарал татах зорилготой miniature зургуудыг видеоны хэсгээр солих</string>
   <string name="morphe_dearrow_thumbnail_stills_about_title">Видеоны хөдөлгөөнгүй дүрстүүд</string>
   <string name="morphe_dearrow_thumbnail_stills_about_summary">Статик зургуудыг видео бүрийн эхлэл / дунд / төгсгөлөөс авдаг. Эдгээр зургууд нь YouTube-д суурилуулсан бөгөөд гадны API ашигладаггүй</string>
   <string name="morphe_dearrow_thumbnail_stills_time_title">Видеоны фрэймийг гаргаж авах</string>
@@ -941,8 +964,10 @@ Discovery нь YouTube-ийн cookie эсвэл бүртгэлийн мэдээ�
   <string name="morphe_dearrow_thumbnail_stills_time_entry_2">Дунд</string>
   <string name="morphe_dearrow_thumbnail_stills_time_entry_3">Төгсгөл</string>
   <string name="morphe_dearrow_thumbnails_title">DeArrow-ийн miniature-үүд</string>
+  <string name="morphe_dearrow_thumbnails_ai_hint">Анхаарал татах зорилготой видео miniature зургуудыг олон нийтийн сонголт эсвэл видеоны хэсгээр солих</string>
   <!-- "DeArrow" must be kept untranslated. -->
   <string name="morphe_dearrow_titles_title">DeArrow гарчиг</string>
+  <string name="morphe_dearrow_titles_ai_hint">Clickbait видеоны гарчигуудыг олон нийтийн тусламжтайгаар үнэн зөв гарчигаар солих</string>
   <!-- 'Home' should be translated using the same localized wording YouTube displays for the tab. -->
   <string name="morphe_dearrow_titles_home_title">Нүүр хуудас</string>
   <string name="morphe_dearrow_titles_icon_title">DeArrow дүрс тэмдгийг харуулах</string>
@@ -1041,6 +1066,7 @@ Discovery нь YouTube-ийн cookie эсвэл бүртгэлийн мэдээ�
   <string name="morphe_queue_type_entry_4">Morphe queue клиент тал</string>
   <!-- layout.formfactor.changeFormFactorPatch -->
   <string name="morphe_change_form_factor_title">Төхөөрөмжийн бүтэц</string>
+  <string name="morphe_change_form_factor_ai_hint">Аппликейшнийг таблет, ТВ эсвэл автомашины хувилбарынх шиг харагдуулах</string>
   <string name="morphe_change_form_factor_entry_1">Үндсэн</string>
   <string name="morphe_change_form_factor_entry_2">Утас</string>
   <string name="morphe_change_form_factor_entry_4">Автомашин</string>
@@ -1068,10 +1094,12 @@ Discovery нь YouTube-ийн cookie эсвэл бүртгэлийн мэдээ�
   <string name="morphe_change_form_factor_car_display_hide_navigation_bar_delay_summary">Навигацийн самбар гарсан эсвэл түүнд хүрсний дараа хэр удаан харагдахыг тохируулна</string>
   <!-- layout.hide.ambientmode.ambientModePatch -->
   <string name="morphe_ambient_mode_screen_title">Орчин тойрны горим</string>
+  <string name="morphe_ambient_mode_screen_ai_hint">Видео тоглуулагчийн эргэн тойрон дахь өнгөт гэрэлтүүлэг болон гэрэлтүүлгийн тохиргоо</string>
   <string name="morphe_ambient_mode_screen_summary">Ambient горимын харагдах байдал болон тэжээлийн хязгаарлалтыг удирдах</string>
   <string name="morphe_bypass_ambient_mode_restrictions_title">Орчин тойрны горимын хязгаарлалтыг алгасах</string>
   <string name="morphe_bypass_ambient_mode_restrictions_summary">Батерей хэмнэх горимд Ambient горимыг идэвхтэй байлгах боломжийг олгоно</string>
   <string name="morphe_disable_ambient_mode_title">Ambient горимыг идэвхгүй болгох</string>
+  <string name="morphe_disable_ambient_mode_ai_hint">Харанхуй горимд тоглуулагчийн эргэн тойронд гардаг видеоны өнгөний гэрэлтүүлэг</string>
   <string name="morphe_disable_fullscreen_ambient_mode_title">Бүрэн дэлгэц дээрх Ambient горимыг идэвхгүй болгох</string>
   <string name="morphe_enhanced_ambient_mode_title">Сайжруулсан Ambient горим</string>
   <string name="morphe_enhanced_ambient_mode_summary">Ambient горимын оронд видеог ашиглан үзлэлтийн хуудас болон хар хэсгүүдийг бүхэлд нь гэрэлтүүлнэ</string>
@@ -1087,6 +1115,8 @@ Discovery нь YouTube-ийн cookie эсвэл бүртгэлийн мэдээ�
   <string name="morphe_enhanced_ambient_mode_smoothing_summary">Гэрэл видеог дагах хугацаа. 0 дээр видеог яг дагана</string>
   <string name="morphe_enhanced_ambient_mode_strength_title">Гэрлийн хүч</string>
   <string name="morphe_enhanced_ambient_mode_strength_summary">Цагны нүүр болон хар зурааснууд дээрх гэрлийн хүчийг тохируулна</string>
+  <string name="morphe_interface_ambient_colors_title">Интерфейсийн орчны өнгөнүүд</string>
+  <string name="morphe_interface_ambient_colors_summary">Нүүр болон сувгийн хуудасны дээд хэсгийг тэдгээрийн миниатюр, баннер эсвэл аватар зургаас зөөлөн гэрэлтүүлэгээр будах болно</string>
   <string name="morphe_shorts_ambient_mode_title">Shorts-ийн орчны горим</string>
   <string name="morphe_shorts_ambient_mode_summary">Shorts-ийг тойрсон бараан хэсгүүдийг видеоны өнгөөр зөөлөн гэрэлтүүлнэ</string>
   <!-- layout.hide.autoplaypreview.hideAutoplayPreviewPatch -->
@@ -1117,6 +1147,7 @@ Discovery нь YouTube-ийн cookie эсвэл бүртгэлийн мэдээ�
   <string name="morphe_hide_ask_gemini_button_summary">\'Энэ видеоны талаар асуух\' хэсгийн доор байрлах \'Gemini-ээс асуух\' товчийг нуух</string>
   <string name="morphe_hide_auto_generated_chapters_title">Автоматаар үүссэн бүлгүүдийг нуух</string>
   <string name="morphe_hide_channel_bar_title">Сувгийн хэсгийг нуух</string>
+  <string name="morphe_hide_channel_bar_ai_hint">Видео тоглуулагчийн доорх бүтээгчийн аватар, нэр болон бүртгүүлэх мөрсийг устгах</string>
   <string name="morphe_hide_channel_buttons_title">Сувгийн товчнуудыг нуух</string>
   <string name="morphe_hide_channel_buttons_summary">Хайлтын үр дүнд гарч ирэх сувгийн профайл дээрх Бүртгүүлэх, Сувгийг үзэх, Нийгэмлэг, YouTube Music зэрэг товчнуудыг нууна</string>
   <string name="morphe_hide_channel_watermark_title">Сувгийн усан тэмдгийг нуух</string>
@@ -1127,7 +1158,9 @@ Discovery нь YouTube-ийн cookie эсвэл бүртгэлийн мэдээ�
   <string name="morphe_hide_compact_banner_summary">Жижиг баннерууд болон зарим хэсгүүдийн хоорондох зайг нуух</string>
   <string name="morphe_hide_crowdfunding_box_title">Кроудфандинг хэсгийг нуух</string>
   <string name="morphe_hide_emergency_box_title">Онцгой байдлын мэдээллийн хэсгийг нуух</string>
+  <string name="morphe_hide_emergency_box_ai_hint">Хайлт эсвэл видеоны дээрх хямралын тусламжийн шугам болон онგანц нөөцийн баннеруудыг устгах</string>
   <string name="morphe_hide_expandable_card_title">Видеоны доорх дэлгэрээж болдог картууд</string>
+  <string name="morphe_hide_expandable_card_ai_hint">Тоглуулагчийн доорх сэдэв, бүтээгдэхүүн болон мэдээллийн картуудыг устгах эсвэл хураах</string>
   <string name="morphe_hide_expandable_card_entry_1">Бүгдийг харах</string>
   <string name="morphe_hide_expandable_card_entry_2">Зөвхөн хураангуй картыг нуух</string>
   <string name="morphe_hide_expandable_card_entry_3">Бүгдийг нуух</string>
@@ -1146,6 +1179,7 @@ Discovery нь YouTube-ийн cookie эсвэл бүртгэлийн мэдээ�
   <string name="morphe_hide_image_shelf_summary">Хайлтын үр дүнд гарч ирэх зургийн жагсаалтыг нууна</string>
   <string name="morphe_hide_in_this_video_button_title">\'Энэ видеонд\' товчийг нуух</string>
   <string name="morphe_hide_info_panels_title">Мэдээлэл харуулах хэсгийг нуух</string>
+  <string name="morphe_hide_info_panels_ai_hint">Видеоны доор гардаг баримт шалгагч, Википедиа болон нөхцөл байдлын мэдээллийн хэсгүүдийг устгах</string>
   <string name="morphe_hide_info_panels_summary">Анагаах ухааны мэдээлэл гэх мэт мэдээлэл өгөх контекст панелуудыг нуух</string>
   <!-- 'Invite others to message' should be translated using the same localized wording YouTube displays
           for the card in the Messages section at the top of the Notifications tab. -->
@@ -1183,6 +1217,7 @@ Discovery нь YouTube-ийн cookie эсвэл бүртгэлийн мэдээ�
   <string name="morphe_hide_show_more_button_title">\"Дэлгэрэнгүй үзэх\" товчийг нуух</string>
   <string name="morphe_hide_show_more_button_summary">Хайлтын үр дүнгийн видеонуудын доор байрлах дэлгэх товчийг нууна</string>
   <string name="morphe_hide_subscribed_channels_bar_title">Бүртгүүлсэн сувгуудын хэсгийг нуух</string>
+  <string name="morphe_hide_subscribed_channels_bar_ai_hint">Бүртгүүлсэн сувгуудын дээд хэсэгт байх сувгийн аватаруудын хэвтээ мөрсийг устгах</string>
   <string name="morphe_hide_subscribed_channels_bar_names_title">Бүртгүүлсэн сувгуудын нэрийг нуух</string>
   <string name="morphe_hide_subscribed_channels_bar_names_summary">Бүртгүүлсэн сувгуудын хэсэг дэх сувгийн нэрсийг нууна</string>
   <string name="morphe_hide_subscribers_community_guidelines_title">Бүртгүүлэгчдийн удирдамжийг нуух</string>
@@ -1308,6 +1343,7 @@ Discovery нь YouTube-ийн cookie эсвэл бүртгэлийн мэдээ�
   <string name="morphe_hide_featured_videos_section_title">Онцгой видеонуудын хэсгийг нуух</string>
   <string name="morphe_hide_hashtag_section_title">Хаштаг хэсгийг нуух</string>
   <string name="morphe_hide_how_this_was_made_section_title">\'Хэрхэн хийгдсэн бэ\' хэсгийг нуух</string>
+  <string name="morphe_hide_how_this_was_made_section_ai_hint">Тайлбарт байгаа хиймэл оюун ухаанаар өөрчилсөн эсвэл бүтээсэн агуулгын мэдэгдлийг устгах</string>
   <string name="morphe_hide_hype_points_title">Hype оноог нуух</string>
   <string name="morphe_hide_info_cards_section_title">Мэдээллийн картуудын хэсгийг нуух</string>
   <string name="morphe_hide_key_concepts_section_title">\'Гол ойлголтууд\' хэсгийг нуух</string>
@@ -1320,6 +1356,7 @@ Discovery нь YouTube-ийн cookie эсвэл бүртгэлийн мэдээ�
   <string name="morphe_hide_filter_bar_screen_summary">Гүйлгэдэг шүүлтүүрийн хэсгийг хаана нуухыг сонгоно уу</string>
   <string name="morphe_hide_filter_bar_in_comments_title">Сэтгэгдэл хэсэгт нуух</string>
   <string name="morphe_hide_filter_bar_in_feed_title">Фийд дээр нуух</string>
+  <string name="morphe_hide_filter_bar_in_feed_ai_hint">Нүүр хуудасны дээд хэсэгт байрлах Бүгд, Хөгжим, Тоглоом гэх мэт сэдвийн чипүүдийн мөр</string>
   <string name="morphe_hide_filter_bar_in_related_videos_title">Холбоотой видеонууд дээр нуух</string>
   <string name="morphe_hide_keyword_content_screen_title">Түлхүүр үгээр шүүх</string>
   <string name="morphe_hide_keyword_content_screen_summary">Фийд болон хайлтаас видеонуудыг нуухын тулд тодорхой үгс эсвэл хэллэгийг сонгоно уу</string>
@@ -1358,6 +1395,7 @@ Discovery нь YouTube-ийн cookie эсвэл бүртгэлийн мэдээ�
   <string name="morphe_hide_watched_videos_title">Үзсэн видеонуудыг нуух</string>
   <string name="morphe_hide_watched_videos_summary">Үзсэн хувь нь сонгосон хувиас хүрсэн видеонуудыг нуух</string>
   <string name="morphe_watched_video_percentage_title">Үзсэн хувь</string>
+  <string name="morphe_watched_video_percentage_ai_hint">Видеог хэдэн хувь үзсэн бэ гэдгийг thumbnail дээрх зураасаар харуулах</string>
   <string name="morphe_watched_video_percentage_summary">Видеог үзсэн гэж тооцох хамгийн бага үзэлтийн хувь</string>
   <string name="morphe_unwatched_videos_button_title">Баруун дээд хэсгийн хэрэгслийн самбарын товчлуурыг харуулах</string>
   <string name="morphe_unwatched_videos_button_summary">Хэрэгслийн самбараас бүх видео болон үзээгүй видеонуудын хооронд шилжих</string>
@@ -1383,6 +1421,7 @@ Discovery нь YouTube-ийн cookie эсвэл бүртгэлийн мэдээ�
 • Шууд дамжуулалт, Shorts, тоглоцны жагсаалт болон миксүүдийг нуухгүй
 • Хугацаа нь тодорхойгүй видеонуудыг нуухгүй"</string>
   <string name="morphe_hide_videos_by_duration_home_title">Нүүр хуудасны видеог үргэлжлэх хугацаагаар нь нуух</string>
+  <string name="morphe_hide_videos_by_duration_home_ai_hint">Feed-ээс хэт богино эсвэл хэт урт видеонуудыг нуух</string>
   <string name="morphe_hide_videos_by_duration_maximum_title">Хамгийн их хугацаа (минут)</string>
   <string name="morphe_hide_videos_by_duration_maximum_summary">Үүнээс урт видеонуудыг нуух болно. 0 = дээд хязгааргүй</string>
   <string name="morphe_hide_videos_by_duration_minimum_title">Хамгийн бага хугацаа (минут)</string>
@@ -1434,6 +1473,7 @@ Discovery нь YouTube-ийн cookie эсвэл бүртгэлийн мэдээ�
   <string name="morphe_post_buttons_layout_entry_2">Албадсан</string>
   <!-- layout.hide.infocards.hideInfoCardsPatch -->
   <string name="morphe_hide_info_cards_title">Мэдээллийн картуудыг нуух</string>
+  <string name="morphe_hide_info_cards_ai_hint">Видеоны буланд гардаг i-дүрстэй цонхнууд болон санал болгох холбоосуудыг устгах</string>
   <!-- layout.hide.player.flyoutmenu.hidePlayerFlyoutMenuComponentsPatch -->
   <!-- 'Lock screen' should be translated using the same localized wording YouTube displays for the menu item. -->
   <string name="morphe_hide_player_flyout_lock_screen_title">\'Дэлгэцийг түгжих\' цэснүүдийг нуух</string>
@@ -1476,6 +1516,7 @@ Discovery нь YouTube-ийн cookie эсвэл бүртгэлийн мэдээ�
   <string name="morphe_hide_player_flyout_watch_in_vr_title">\'VR-аар үзэх\' цэснүүдийг нуух</string>
   <!-- layout.hide.player.popup.disablePlayerPopupPanelsPatch -->
   <string name="morphe_disable_player_popup_panels_title">Тоглуулагчийн поп-ап панелуудыг идэвхгүй болгох</string>
+  <string name="morphe_disable_player_popup_panels_ai_hint">Видео эхлэхэд тайлбар, сэтгэгдэл эсвэл бүлгүүд автоматаар нээгдэхээ зогсоох</string>
   <string name="morphe_disable_player_popup_panels_summary">Жагсаалт болон шууд чатын панелыг автоматаар нээгдэхээс сэргийлнэ</string>
   <!-- layout.hide.relatedvideooverlay.hideRelatedVideoOverlayPatch -->
   <string name="morphe_hide_player_related_videos_overlay_title">\'Илүү олон видео\' overlay-г нуух</string>
@@ -1484,6 +1525,7 @@ Discovery нь YouTube-ийн cookie эсвэл бүртгэлийн мэдээ�
   <string name="morphe_hide_player_related_videos_title">Холбоотой видеонуудыг нуух</string>
   <!-- layout.hide.rollingnumber.disableRollingNumberAnimationPatch -->
   <string name="morphe_disable_rolling_number_animations_title">Тоон гүйлгээнх хөдөлгөөг идэвхгүй болгох</string>
+  <string name="morphe_disable_rolling_number_animations_ai_hint">Like эсвэл үзэлтийн тоо өөрчлөгдөх үед тоо эргэлдэж харагддаг хөдөлгөөнт дүрслэл</string>
   <string name="morphe_disable_rolling_number_animations_summary">Like болон үзэлтийн тооны тооллогын хөдөлгөөнийг зогсооно</string>
   <!-- layout.hide.shorts.hideShortsComponentsPatch -->
   <string name="morphe_disable_shorts_double_tap_to_like_title">Хоёр удаа товшлон лайк дарахыг идэвхгүй болгох</string>
@@ -1494,6 +1536,7 @@ Discovery нь YouTube-ийн cookie эсвэл бүртгэлийн мэдээ�
   <string name="morphe_hide_shorts_category_title">Shorts-ыг нуух</string>
   <string name="morphe_hide_shorts_effect_button_title">Эффект товчийг нуух</string>
   <string name="morphe_hide_shorts_full_video_link_label_title">Видео холбоосын шовгийг нуух</string>
+  <string name="morphe_hide_shorts_full_video_link_label_ai_hint">Shorts гарчигнээс дээр байгаа холбоотой бүтэн хэмжээний клип товчлуурыг устгах</string>
   <string name="morphe_hide_shorts_gesture_hints_title">Дохио заагчийг нуух</string>
   <string name="morphe_hide_shorts_green_screen_button_title">\'Ногоон дэлгэц\' товчийг нуух</string>
   <string name="morphe_hide_shorts_hashtag_button_title">Хаштаг товчийг нуух</string>
@@ -1584,6 +1627,7 @@ Discovery нь YouTube-ийн cookie эсвэл бүртгэлийн мэдээ�
   <string name="morphe_miniplayer_swipe_up_expand_title">Дээшлүүлэн гүйлгэж томруулах</string>
   <string name="morphe_miniplayer_swipe_up_expand_summary">Мини тоглуулагчийг дээшлүүлэн гүйлгэхэд мини тоглуулагчийг дэлгэцийн дээд хэсэгт шилжүүлэхгүйгээр тоглуулагчийг томруулна</string>
   <string name="morphe_miniplayer_type_title">Жижиг тоглуулагчийн төрөл</string>
+  <string name="morphe_miniplayer_type_ai_hint">Видеог орхиж гарсан эсвэл доош гүйлгэхэд гарч ирдэг жижиг хөвөгч видео тоглуулагч</string>
   <string name="morphe_miniplayer_type_entry_0">Идэвхгүй болгосон</string>
   <string name="morphe_miniplayer_type_entry_1">Үндсэн</string>
   <string name="morphe_miniplayer_type_entry_2">Минималист</string>
@@ -1602,6 +1646,7 @@ Discovery нь YouTube-ийн cookie эсвэл бүртгэлийн мэдээ�
   <string name="morphe_override_youtube_music_buttons_summary">Үндсэн YouTube Music апп-ын оронд таны илүүд үзэх хөгжмийн апп-ыг нээнэ</string>
   <!-- layout.niconicocomments.niconicoCommentsPatch -->
   <string name="morphe_niconico_comments_screen_title">Niconico сэтгэгдэл</string>
+  <string name="morphe_niconico_comments_screen_ai_hint">Видео дээгүүр гүйдэг danmaku эсвэл сум хэлбэрийн чат мессежийг харуулах</string>
   <string name="morphe_niconico_comments_screen_summary">Шууд чат болон чатын давталтыг видео дээр гүйдэг сэтгэгдэл хэлбэрээр харуулах</string>
   <string name="morphe_niconico_comments_summary">Видео тоглуулагч дээр давхарлуулсан товчлуур харуулна. Сэтгэгдлийг харуулах эсвэл нуухын тулд товшилно, хурдан тохиргоо руу орохын тулд татаж барьна</string>
   <string name="morphe_niconico_comments_display_area_title">Дэлгэцлэх талбай</string>
@@ -1651,6 +1696,7 @@ Discovery нь YouTube-ийн cookie эсвэл бүртгэлийн мэдээ�
   <string name="morphe_restore_original_titles_loading">Гарчиг ачаалж байна…</string>
   <!-- layout.playbackinfeeds.playbackInFeedsPatch -->
   <string name="morphe_playback_in_feeds_title">Feed дээр тоглуулах</string>
+  <string name="morphe_playback_in_feeds_ai_hint">Feed-ийг гүйлгэх үед видеонууд өөрөө тоглогдож эхлэх</string>
   <string name="morphe_playback_in_feeds_entry_always_on">Үргэлж асаалттай</string>
   <string name="morphe_playback_in_feeds_entry_wifi_only">Зөвхөн Wi-Fi</string>
   <string name="morphe_playback_in_feeds_entry_off">Унтраах</string>
@@ -1663,6 +1709,7 @@ Discovery нь YouTube-ийн cookie эсвэл бүртгэлийн мэдээ�
   <string name="morphe_disable_fullscreen_gestures_title">Бүрэн дэлгэцийн дохиолт</string>
   <string name="morphe_disable_fullscreen_gestures_summary">Дүүрэн дэлгэцийн горим дахь тоглуулах дохио</string>
   <string name="morphe_disable_fullscreen_pulled_up_gesture_title">Босоо дэлгэцийн дээшээ гүйлгэх дохиолтыг идэвхгүй болгох</string>
+  <string name="morphe_disable_fullscreen_pulled_up_gesture_ai_hint">Бүрэн дэлгэц дээр дээшлүүлэн гүйлгэхэд бусад видеонуудын жагсаалтыг нээх</string>
   <string name="morphe_disable_fullscreen_sliding_down_gesture_title">Босоо дэлгэцийн доошоо гүйлгэх дохиолтыг идэвхгүй болгох</string>
   <string name="morphe_disable_fullscreen_zoom_gesture_title">Томруулах дохиог идэвхгүй болгох</string>
   <string name="morphe_restore_pinch_to_zoom_title">Хуруугаар чихэж томруулахыг сэргээх</string>
@@ -1683,6 +1730,7 @@ Discovery нь YouTube-ийн cookie эсвэл бүртгэлийн мэдээ�
   <string name="morphe_fullscreen_video_alignment_button_title">Видеоны байрлалын товчийг харуулах</string>
   <string name="morphe_fullscreen_video_alignment_button_summary">Бүрэн дэлгэц дээр Дээд, Төв, Доод байрлалыг солихын тулд товчлоорой</string>
   <string name="morphe_fullscreen_video_scale_title">Видеог бүтэн дэлгэцээр томруулах хэмжээ</string>
+  <string name="morphe_fullscreen_video_scale_ai_hint">Хар хэсгийг устгаж, дэлгэцийг бүхэлд нь дүүргэхийн тулд томруулах эсвэл таслах</string>
   <string name="morphe_fullscreen_video_scale_entry_default">Үндсэн</string>
   <string name="morphe_fullscreen_video_scale_entry_stretch">Сунах (дэлгэцийг дүүргэх)</string>
   <string name="morphe_fullscreen_video_scale_entry_zoom">Томруулах (дүүргэж таслах)</string>
@@ -1692,6 +1740,7 @@ Discovery нь YouTube-ийн cookie эсвэл бүртгэлийн мэдээ�
   <string name="morphe_fullscreen_video_scale_button_fullscreen_only_summary">Босоо тоглуулагч дээрх видеоны хэмжээг өөрчлөх товчийг нуух</string>
   <!-- layout.player.fullscreen.openVideosFullscreenPatch -->
   <string name="morphe_open_videos_fullscreen_title">Видеог бүтэн дэлгэц горимоор нээх</string>
+  <string name="morphe_open_videos_fullscreen_ai_hint">Видео бүрийг бүрэн дэлгэцийн хэвтээ горимоор эхлүүлэх</string>
   <string name="morphe_open_videos_fullscreen_entry_1">Идэвхгүй</string>
   <string name="morphe_open_videos_fullscreen_entry_3">Хэвтээ</string>
   <!-- layout.player.icons.playerIconStylePatch -->
@@ -1753,6 +1802,7 @@ Discovery нь YouTube-ийн cookie эсвэл бүртгэлийн мэдээ�
   <string name="morphe_shorts_icon_style_title">Shorts дүрсгийн загвар</string>
   <!-- layout.shortsincognito.enableShortsIncognitoScrollingPatch -->
   <string name="morphe_enable_shorts_incognito_scrolling_title">Нууц горимд гүйлгэхийг идэвхжүүлэх</string>
+  <string name="morphe_enable_shorts_incognito_scrolling_ai_hint">Shorts-ийг үзсэн түүхэндээ нэмэхгүйгээр үзэх</string>
   <string name="morphe_enable_shorts_incognito_scrolling_summary">Таны үзсэн түүхийг ашиглалгүйгээр, нууц горимд байх үед санал болгох Shorts-уудыг харуулна</string>
   <!-- layout.shortsnoresume.disableShortsResumingOnStartupPatch -->
   <string name="morphe_disable_shorts_resuming_on_startup_title">Эхлэхэд үргэлжлүүлэн тоглуулахыг идэвхгүй болгох</string>
@@ -1763,6 +1813,7 @@ Discovery нь YouTube-ийн cookie эсвэл бүртгэлийн мэдээ�
   <string name="morphe_shorts_player_type_shorts">Shorts тоглуулагч</string>
   <!-- layout.snackbar.snackbarPatch -->
   <string name="morphe_snackbar_screen_title">Снэкбар</string>
+  <string name="morphe_snackbar_screen_ai_hint">Дэлгэцийн доод хэсэгт гардаг жижиг мэдэгдлийн баннеруудыг тохируулах эсвэл устгах</string>
   <string name="morphe_snackbar_screen_summary">Снэкбарыг нуух эсвэл өнгө, хэлбэрийг нь өөрчлөх</string>
   <string name="morphe_custom_snackbar_color_dark_title">Харанхуй сэдвийн арын өнгө</string>
   <string name="morphe_custom_snackbar_color_dark_summary">Харанхуй сэдэв дэх snackbar-ын арын өнгө. Текст нь уншихад хялбар хар эсвэл цагаан өнгөтэй байна</string>
@@ -1774,6 +1825,7 @@ Discovery нь YouTube-ийн cookie эсвэл бүртгэлийн мэдээ�
   <string name="morphe_custom_snackbar_theme_title">Захиалгат снэкбар</string>
   <string name="morphe_custom_snackbar_theme_summary">Snackbar-ууд эсрэг сэдвийн өнгийн оронд доорх өнгө болон булангийн радиусыг ашиглана</string>
   <string name="morphe_hide_snackbar_title">Снэкбарыг нуух</string>
+  <string name="morphe_hide_snackbar_ai_hint">\'Дараа үзэхэд хадгалалаа\' гэх мэт доод хэсэгт гардаг жижиг зурвас</string>
   <!-- layout.startpage.changeStartPagePatch -->
   <string name="morphe_change_start_page_entry_all_subscriptions">Бүх бүртгэлүүд</string>
   <string name="morphe_change_start_page_entry_browse">Сувгуудыг үзэх</string>
@@ -1795,6 +1847,7 @@ Discovery нь YouTube-ийн cookie эсвэл бүртгэлийн мэдээ�
   <string name="morphe_fix_status_bar_layout_title">Статус баар дээд хэсгийг халхлахыг засах</string>
   <string name="morphe_fix_status_bar_layout_summary">Статус баарыг тогтмол байлгаж, дээд хэсгийг халхлахгүй, тоглуулагчийн дээр хоосон зай үлдээхгүй болгоно. Хэрэв апп гацах эсвэл дээд хэсэг буруу харагдах бол үүнийг унтраагаарай</string>
   <string name="morphe_hide_status_bar_title">Төлөвийн мэдэгдлийн зургийг нуух</string>
+  <string name="morphe_hide_status_bar_ai_hint">Цаг, батерей болон мэдэгдэл бүхий дээд талын системийн мөрийг нуух</string>
   <string name="morphe_hide_status_bar_summary">Системийн төлөвийн мэдэгдлийн зургийг нууна. Түр зуур харахын тулд дээд ирмэгээс доошоо гүйлгээрэй</string>
   <string name="morphe_hide_status_bar_avoid_cutout_title">Тоглуулагчийг дэлгэцийн заагны доор байлгах</string>
   <string name="morphe_hide_status_bar_avoid_cutout_summary">Төлөвийн мэдэгдэх баарыг нуусан үед босоо видео тоглуулагчийг дэлгэцийн заагны доор шилжүүлж, дээр нь хоосон зай үлдээнэ. Видеог заагны ард дэлгэцийг бүхэлд нь дүүргэхийн тулд үүнийг унтраагаарай</string>
@@ -1804,6 +1857,7 @@ Discovery нь YouTube-ийн cookie эсвэл бүртгэлийн мэдээ�
   <string name="morphe_gradient_loading_screen_title">Градиент ачааллын дэлгэцийг идэвхжүүлэх</string>
   <string name="morphe_gradient_loading_screen_summary">Ачаалах дэлгэц дээр нэг өнгөний оронд градиент фон харуулна</string>
   <string name="morphe_seekbar_custom_color_title">Seekbar-ын өөрийн гэсэн өнгийг идэвхжүүлэх</string>
+  <string name="morphe_seekbar_custom_color_ai_hint">Видеоны явцын тэмдэгчийн өнгө, анхнаасаа улаан байдаг</string>
   <string name="morphe_seekbar_custom_color_invalid">Seekbar-ийн өнгөний утга буруу байна</string>
   <string name="morphe_seekbar_custom_color_accent_title">Урсгал заагчийн тодотгох өнгө</string>
   <string name="morphe_seekbar_custom_color_accent_summary">Видеоны явцын хэрэглүүрийн туслах өнгийг тохируулна</string>
@@ -1838,6 +1892,7 @@ Discovery нь YouTube-ийн cookie эсвэл бүртгэлийн мэдээ�
   <string name="morphe_searchbar_type_entry_extra_wide">Маш өргөн</string>
   <!-- misc.aislist.aiSListPatch -->
   <string name="morphe_hide_aislist_screen_title">AI суваг шүүлтүүр</string>
+  <string name="morphe_hide_aislist_screen_ai_hint">AiSList өгөгдлийн санг ашиглан хэрэгцээгүй контент болон хиймэл дуу хоолой, дүрслэл бүхий илгээмжүүдийг хаах</string>
   <string name="morphe_hide_aislist_screen_summary">AiSList хамт олны жагсаалтаар AI-аар бүтээгдсэн контент гэж тэмдэглэгдсэн сувгуудын видеог нуух</string>
   <string name="morphe_aislist_submit_title">AI сувгийг мэдээлэх</string>
   <string name="morphe_aislist_submit_dialog_message">"Энэхүү видеог нотолгоо болгон ашиглан %s-г AiSList-д илгээх үү?
@@ -1890,6 +1945,7 @@ Discovery нь YouTube-ийн cookie эсвэл бүртгэлийн мэдээ�
   <string name="morphe_auto_pause_on_screen_lock_always">Түгжигдэх үед үргэлж зогсоох</string>
   <string name="morphe_auto_pause_on_screen_lock_except_wireless">Утасгүй аудио холбогдоогүй бол зогсоох</string>
   <string name="morphe_remove_background_playback_restrictions_title">Арын горимын тоглуулалтын хязгаарлалтыг авч хаяха</string>
+  <string name="morphe_remove_background_playback_restrictions_ai_hint">Дэлгэц унтрах үед, утас түгжигдсэн үед эсвэл өөр апп руу шилжсэн үед аудиог үргэлжлүүлэн тоглуулах</string>
   <string name="morphe_shorts_disable_background_playback_title">Ард талд тоглуулахыг идэвхгүй болгох</string>
   <!-- misc.debugging.enableDebuggingPatch -->
   <string name="morphe_debug_save_push_notifications_title">Push мэдэгдлүүдийг хадгалах</string>
@@ -1926,8 +1982,12 @@ Discovery нь YouTube-ийн cookie эсвэл бүртгэлийн мэдээ�
   <!-- misc.playercontrols.legacyPlayerControlsPatch -->
   <string name="morphe_restore_old_player_buttons_title">Тоглуулагчийн хуучин товчлуурын загварыг сэргээх</string>
   <string name="morphe_restore_old_player_buttons_summary">Видео тоглуулагчийн товчлууруудыг өмнөх нарийн загвар руу буцаана</string>
+  <!-- misc.privacy.disablePostHistoryPatch -->
+  <string name="morphe_disable_post_history_title">Постын түүхийг идэвхгүй болгох</string>
+  <string name="morphe_disable_post_history_summary">Таны нээсэн эсвэл гүйлгэж өнгөрүүлсэн олон нийтийн постууд YouTube түүхэнд нэмэгдэхгүй</string>
   <!-- misc.privacy.ghostplay.ghostPlayPatch -->
   <string name="morphe_ghost_play_screen_title">Дарандаа горим</string>
+  <string name="morphe_ghost_play_screen_ai_hint">Таны үзсэн түүх болон feed-ийн санал болголт дээр харагдахгүй хувийн нууц горимын тоглолт</string>
   <string name="morphe_ghost_play_screen_summary">Үзсэн түүх эсвэл санал болгох хэсэгт нөлөөлөхгүйгээр видео үзэх</string>
   <string name="morphe_ghost_play_anonymize_requests_title">Тоглуулах хүсэлтүүдийг нэрээ нууцлах</string>
   <string name="morphe_ghost_play_anonymize_requests_summary">Ghost playback болон event хүсэлтүүдээс бүртгэлийн толгой хэсгийг хасаж, илүү хүчтэй тусгаарлалтыг хангана. Идэвхжүүлсэн үед насны хязгаарлалттай, зөвхөн гишүүдэд зориулсан болон Premium функцууд ажиллахгүй болно</string>
@@ -1958,6 +2018,7 @@ Discovery нь YouTube-ийн cookie эсвэл бүртгэлийн мэдээ�
   <string name="morphe_ghost_play_channels_tab_saved">Нэмэгдсэн (%s)</string>
   <string name="morphe_ghost_play_channels_tab_search">Хайх &amp; Нэмэх</string>
   <string name="morphe_ghost_play_enabled_title">Ghost горимыг идэвхжүүлэх</string>
+  <string name="morphe_ghost_play_enabled_ai_hint">Нууц горимын үзэлт: үзсэн түүхэндээ хадгалахгүйгээр үзэх</string>
   <string name="morphe_ghost_play_enabled_summary">Сонгосон видео, Shorts, хайлт, суваг эсвэл бүх сессийг үзэх түүх болон зөвлөмжид нөлөөлөхгүйгээр үзэх боломжийг олгоно</string>
   <string name="morphe_ghost_play_external_links_title">Бусад аппликейшнээс нээгдсэн видеонууд</string>
   <string name="morphe_ghost_play_external_links_entry_normal">Хэвийн байдлаар нээх</string>
@@ -2056,6 +2117,7 @@ Discovery нь YouTube-ийн cookie эсвэл бүртгэлийн мэдээ�
   <string name="morphe_spoof_app_version_target_entry_20_13">20.13.41 - Видео тоглуулагчийн доор сувгийн нэрийг сэргээх</string>
   <!-- misc.spoof.dimensions.spoofDeviceDimensionsPatch -->
   <string name="morphe_spoof_device_dimensions_title">Төхөөрөмжийн хэмжээг хуурах</string>
+  <string name="morphe_spoof_device_dimensions_ai_hint">YouTube-ээс 1440p эсвэл 4K тоглолтын сонголтуудыг санал болгохын тулд дэлгэцийн нягтаршлыг ихэсгэж хууран мэхлэх</string>
   <string name="morphe_spoof_device_dimensions_summary">Үүнийг идэвхжүүлснээр видеоны илүү өндөр чанаруудыг нээх боломжтой</string>
   <string name="morphe_spoof_device_dimensions_user_dialog_message">Үүнийг идэвхжүүлснээр видео тоглуулах үед гацалт үүсэх, батерейны нас буурах болон бусад тодорхойгүй сөрөг нөлөөг үзүүлж болзошгүй</string>
   <!-- misc.spoof.spoofVideoStreamsPatch -->
@@ -2106,12 +2168,14 @@ AV1-тэй видеог тоглуулах үед гацалт үүсэх эсв
   <string name="morphe_channel_whitelist_channel_removed">Сувгийг цагаан жагсаалтаас хаслаа</string>
   <!-- video.buffer.playbackBufferPatch -->
   <string name="morphe_playback_buffer_size_title">Тоглуулах буферын хэмжээ</string>
+  <string name="morphe_playback_buffer_size_ai_hint">Буфферинг-ийг багасгах эсвэл мобайл дата хэмнэхийн тулд видеог урьдчилж ачаалах хэмжээг удирдах</string>
   <string name="morphe_playback_buffer_size_entry_default">Өгөгдсөн</string>
   <string name="morphe_playback_buffer_size_entry_low">Бага</string>
   <string name="morphe_playback_buffer_size_entry_medium">Дунд</string>
   <string name="morphe_playback_buffer_size_entry_maximum">Хамгийн их</string>
   <!-- video.codecs.disableVideoCodecsPatch -->
   <string name="morphe_disable_hdr_video_title">HDR видеог идэвхгүй болгох</string>
+  <string name="morphe_disable_hdr_video_ai_hint">HDR видеонууд хэтэрхий тод, өнгө нь бүдгэрсэн эсвэл буруу харагдаж байна</string>
   <string name="morphe_force_hdr_video_title">HDR видеог албадлагаар ажиллуулах</string>
   <string name="morphe_force_hdr_video_summary">Аппликейшнийг энэ төхөөрөмжийг HDR дэмждэг гэж таниулна</string>
   <string name="morphe_force_hdr_video_user_dialog_message">"HDR тайлал ажиллаж байгаа боловч HLG-г нуусан зарим HyperOS төхөөрөмжүүдийнхээ адил YouTube-ээс HDR санал болгохгүй байгаа тохиолдолд үүнийг ашиглана.
@@ -2121,6 +2185,7 @@ AV1-тэй видеог тоглуулах үед гацалт үүсэх эсв
 • Тайлагч HDR-ийг дэмжихгүй бол тоглуулалт амжилтгүй болж болно
 • HDR нь видео урсгалыг хуурамчаалах клиентээс хамаарагдсаар байх болно"</string>
   <string name="morphe_video_codec_title">Видео кодек</string>
+  <string name="morphe_video_codec_ai_hint">Батерей хэмнэж, халалтыг багасгахын тулд видеоны хөнгөн форматыг сонгох</string>
   <string name="morphe_video_codec_entry_default">Үндсэн</string>
   <string name="morphe_video_codec_user_dialog_message">"VP9
 • Баттерейны ашиглалтыг сайжруулж, тоглуулах үеийн гацах үзэгдлийг засаж болно
@@ -2153,6 +2218,7 @@ AVC (H.264)
   <string name="morphe_advanced_video_quality_menu_summary">Чанарын сонголтын цэснээс алгасаж, Нарийвчилсан чанарын цэсийг шууд нээнэ</string>
   <!-- video.quality.hidePremiumVideoQualityPatch -->
   <string name="morphe_hide_premium_video_quality_title">Premium чанарын сонголтуудыг нуух</string>
+  <string name="morphe_hide_premium_video_quality_ai_hint">Төлбөрт бүртгэл шаарддаг 1080p Enhanced битрейтын сонголтуудыг устгах</string>
   <!-- video.quality.rememberVideoQualityPatch -->
   <string name="morphe_remember_shorts_quality_last_selected_title">Shorts чанарыг санахаа</string>
   <string name="morphe_remember_shorts_quality_last_selected_summary">Таны гараар сонгосон чанарыг цаашдын бүх Shorts-д хэрэглэнэ</string>
@@ -2324,6 +2390,7 @@ AVC (H.264)
   <string name="morphe_custom_playback_speeds_parse_exception">Тоглолтын хурдны тусгай тохиргоо буруу байна</string>
   <string name="morphe_custom_speed_menu_title">Тоглолтын хурдны тусгай цэс</string>
   <string name="morphe_enable_playback_audio_pitch_controls_title">Аудио өнгийн хяналтыг идэвхжүүлэх</string>
+  <string name="morphe_enable_playback_audio_pitch_controls_ai_hint">Хурд нэмэхэд дуу хоолой нь хэт өндөр эсвэл хөрсөнд төстэй сонсогдож байна</string>
   <string name="morphe_playback_audio_time_stretching_title">Аудио хугацааг сунгах</string>
   <string name="morphe_playback_audio_time_stretching_summary">Хурд болон өнгийг тус тусад нь тохируулах боломжийг олгоно, энэ нь аудио дохио алдаа үүсгэж болзошгүй</string>
   <string name="morphe_restore_old_speed_menu_title">Тоглолтын хурдны хуучин цэсийг сэргээх</string>
@@ -2364,6 +2431,7 @@ AVC (H.264)
   <string name="morphe_shorts_playback_speed_flyout_button_summary">Shorts тоглуулагчийн цэсэнд тоглуулах хурдны хэсгийг нэмнэ</string>
   <!-- video.voiceovertranslation.voiceOverTranslationPatch -->
   <string name="morphe_vot_screen_title">Дууг орчуулах</string>
+  <string name="morphe_vot_screen_ai_hint">TTS-ийг ашиглан орчуулсан хадмал хуягийг уншуулж гадаад видеог дууор орчуулах</string>
   <string name="morphe_vot_screen_summary">Видеоны хадмал орчуулгыг төхөөрөмжийн текстээс яриа хөрвүүлэгчийг ашиглан, тоглуулалттай синхрончилж унших</string>
   <string name="morphe_vot_caption_language_title">Хэл</string>
   <string name="morphe_vot_cost_free">Үнэгүй</string>
@@ -2446,6 +2514,75 @@ OpenRouter.ai сайтыг нээхээр энд дарна уу"</string>
   <string name="morphe_export_transcript_error">Тэмдэглэлийг хадгалах боломжгүй боллоо</string>
   <string name="morphe_captions_about_community_ass_summary">ASS/SSA хамт олны трекүүд нь зохиогчийн загвар болон хөдөлгөөнд libass-ийг ашигладаг. Тэдгээрийн бүтэц нь ердийн харагдах байдлын тохиргооноос илүүтэйгээр скриптийг дагадаг. Фонт дутуу байвал үр дүн нь өөрчлөгдөж болно. Хэрэв зарим root суулгалт шиг үндсэн сангуудыг ачаалах боломжгүй бол эдгээр трекүүд жагсаалтад гарахгүй.</string>
   <!-- misc.assistant.settingsAssistantPatch -->
+  <string name="morphe_settings_assistant_hint">жишээ нь Shorts-ыг нуух, ивээн тэтгэгчийн хэсгийг алгасах, видео автоматаар тоглуулалтыг зогсоох</string>
+  <string name="morphe_settings_assistant_offtopic_note">Би зөвхөн YouTube аппликейшнийг тохируулах болон өөрчлөх тохиргоонуудыг олж байна. \"Shorts-ыг нуух\" эсвэл \"ивээн тэтгэгчийн хэсгийг алгасах\" гэх мэт зүйлийг туршаад үзээрэй.</string>
   <string name="morphe_youtube_builtin_appearance_title">Гадаад төрх</string>
+  <string name="morphe_youtube_builtin_appearance_path">Тохиргоо &gt; Ерөнхий &gt; Гадаад төрх</string>
+  <string name="morphe_youtube_builtin_appearance_does">Цайвар эсвэл бараан өвийг сонгох, эсвэл утсандаа тохируулах боломжтой.</string>
+  <string name="morphe_youtube_builtin_playback_in_feeds_title">Фийд дээрх тоглуулалт</string>
+  <string name="morphe_youtube_builtin_playback_in_feeds_path">Тохиргоо &gt; Ерөнхий &gt; Фийд дээрх тоглуулалт</string>
+  <string name="morphe_youtube_builtin_playback_in_feeds_does">Фийдээр гүйлгэж үзэх үед видеог автоматаар тоглуулах эсэхийг сонгоно.</string>
+  <string name="morphe_youtube_builtin_rotate_shorts_title">Shorts-ийг эргүүлэх</string>
+  <string name="morphe_youtube_builtin_rotate_shorts_path">Тохиргоо &gt; Ерөнхий &gt; Shorts-ыг эргүүлэх</string>
+  <string name="morphe_youtube_builtin_rotate_shorts_does">Утсаа эргүүлэхэд Shorts-ыг хэвтээ горимд харуулна.</string>
+  <string name="morphe_youtube_builtin_location_title">Байршил</string>
+  <string name="morphe_youtube_builtin_location_path">Тохиргоо &gt; Ерөнхий &gt; Байршил</string>
+  <string name="morphe_youtube_builtin_location_does">YouTube-ийн контент харуулах улсыг өөрчилнө.</string>
+  <string name="morphe_youtube_builtin_restricted_mode_title">Хязгаарлагдмал горим</string>
+  <string name="morphe_youtube_builtin_restricted_mode_path">Тохиргоо &gt; Ерөнхий &gt; Хязгаарлагдмал горим</string>
+  <string name="morphe_youtube_builtin_restricted_mode_does">Энэ төхөөрөмж дээрх насанд хүрэгсдэд зориулсан байж болзошгүй видеог нуух.</string>
+  <string name="morphe_youtube_builtin_stats_for_nerds_title">Мэргэжилтнүүдэд зориулсан статистикийг идэвхжүүлэх</string>
+  <string name="morphe_youtube_builtin_stats_for_nerds_path">Тохиргоо &gt; Ерөнхий &gt; Мэргэжилтнүүдэд зориулсан статистикийг идэвхжүүлэх</string>
+  <string name="morphe_youtube_builtin_stats_for_nerds_does">Тоглуулагчийн цэсэнд видеоны техникийн статистикийг нэмнэ.</string>
+  <string name="morphe_youtube_builtin_autoplay_next_title">Дараагийн видеог автоматаар тоглуулах</string>
+  <string name="morphe_youtube_builtin_autoplay_next_path">Тохиргоо &gt; Тоглуулах &gt; Дараагийн видеог автоматаар тоглуулах</string>
+  <string name="morphe_youtube_builtin_autoplay_next_does">Одоогийн видео дуусах үед санал болгосон видеог тоглуулах.</string>
+  <string name="morphe_youtube_builtin_double_tap_seek_title">Хоёр удаа товшиж ухрах/урагшлах</string>
+  <string name="morphe_youtube_builtin_double_tap_seek_path">Тохиргоо &gt; Тоглуулах &gt; Хоёр удаа товшиж ухрах/урагшлах</string>
+  <string name="morphe_youtube_builtin_double_tap_seek_does">Хоёр товшилтоор алгасах секундын тоог тохируулна.</string>
+  <string name="morphe_youtube_builtin_zoom_to_fill_title">Дэлгэц дүүргэж томруулах</string>
+  <string name="morphe_youtube_builtin_zoom_to_fill_path">Тохиргоо &gt; Тоглуулах &gt; Дэлгэц дүүргэж томруулах</string>
+  <string name="morphe_youtube_builtin_zoom_to_fill_does">Бичлэгийг бүтэн дэлгэц дээр үргэлж дэлгэц дүүргэж томруулна.</string>
+  <string name="morphe_youtube_builtin_picture_in_picture_title">Зургийн дотор зураг</string>
+  <string name="morphe_youtube_builtin_picture_in_picture_path">Тохиргоо &gt; Тоглуулах &gt; Зургийн дотор зураг</string>
+  <string name="morphe_youtube_builtin_picture_in_picture_does">Апп-аас гарах үед жижиг цонхоор үргэлжлүүлэн тоглуулах боломжтой.</string>
   <string name="morphe_youtube_builtin_captions_title">Хадмал орчуулга</string>
+  <string name="morphe_youtube_builtin_captions_path">Тохиргоо &gt; Хадмал</string>
+  <string name="morphe_youtube_builtin_captions_does">Хадмалыг асааж, хэмжээ болон загварыг нь тохируулна.</string>
+  <string name="morphe_youtube_builtin_data_saving_title">Өгөгдөл хэмнэх горим</string>
+  <string name="morphe_youtube_builtin_data_saving_path">Тохиргоо &gt; Өгөгдөл хэмнэх &gt; Өгөгдөл хэмнэх горим</string>
+  <string name="morphe_youtube_builtin_data_saving_does">Мобайл өгөгдлийг бага ashиглахын тулд тохиргоог өөрчилнө.</string>
+  <string name="morphe_youtube_builtin_video_quality_title">Видео чанарын сонголт</string>
+  <string name="morphe_youtube_builtin_video_quality_path">Тохиргоо &gt; Видео чанарын сонголт</string>
+  <string name="morphe_youtube_builtin_video_quality_does">Мобайл болон Wi-Fi сүлжээнд видео чанарын үндсэн тохиргоог хийнэ.</string>
+  <string name="morphe_youtube_builtin_background_play_title">Арын дэвсгүүрт тоглуулах</string>
+  <string name="morphe_youtube_builtin_background_play_path">Тохиргоо &gt; Арын дэвсгэр &amp; татаж авах &gt; Арын дэвсгүүрт тоглуулах</string>
+  <string name="morphe_youtube_builtin_background_play_does">Дэлгэц унтарсан үед эсвэл бусад аппликейшн ашиглаж байх үед аудиог үргэлжлүүлэн тоглуулах.</string>
+  <string name="morphe_youtube_builtin_download_quality_title">Татаж авах чанар</string>
+  <string name="morphe_youtube_builtin_download_quality_path">Тохиргоо &gt; Арын дэвсгэр &amp; татаж авах &gt; Татаж авах чанар</string>
+  <string name="morphe_youtube_builtin_download_quality_does">Татаж авсан видеонуудын чанарыг тохируулна.</string>
+  <string name="morphe_youtube_builtin_download_wifi_title">Зөвхөн Wi-Fi-аар татаж авах</string>
+  <string name="morphe_youtube_builtin_download_wifi_path">Тохиргоо &gt; Арын дэвсгэр &amp; татаж авах &gt; Зөвхөн Wi-Fi-аар татаж авах</string>
+  <string name="morphe_youtube_builtin_download_wifi_does">Зөвхөн Wi-Fi холболтоор татаж авна.</string>
+  <string name="morphe_youtube_builtin_app_language_title">Аппликейшны хэл</string>
+  <string name="morphe_youtube_builtin_app_language_path">Тохиргоо &gt; Хэл &gt; Аппликейшны хэл</string>
+  <string name="morphe_youtube_builtin_app_language_does">YouTube цэсний хэлийг тохируулна.</string>
+  <string name="morphe_youtube_builtin_preferred_languages_title">Тохиромжтой хэлнүүд</string>
+  <string name="morphe_youtube_builtin_preferred_languages_path">Тохиргоо &gt; Хэл &gt; Тохиромжтой хэлнүүд</string>
+  <string name="morphe_youtube_builtin_preferred_languages_does">Таны видео үзэхэд хүсэж буй хэлнүүдийг сонгоно.</string>
+  <string name="morphe_youtube_builtin_bedtime_reminder_title">Унтах цаг болоход надагт сануулах</string>
+  <string name="morphe_youtube_builtin_bedtime_reminder_path">Тохиргоо &gt; Цаг хугацааны удирдлага &gt; Унтах цаг болоход надагт сануулах</string>
+  <string name="morphe_youtube_builtin_bedtime_reminder_does">Унтах цагт видео үзэхээ зогсоохыг танд сануулна.</string>
+  <string name="morphe_youtube_builtin_break_reminder_title">Засрал авахыг надагт сануулах</string>
+  <string name="morphe_youtube_builtin_break_reminder_path">Тохиргоо &gt; Цаг хугацааны удирдлага &gt; Заавал амрах сануулга</string>
+  <string name="morphe_youtube_builtin_break_reminder_does">Тогтоосон хугацааны дараа амраарай гэж сануулна.</string>
+  <string name="morphe_youtube_builtin_notifications_title">Мэдэгдэл</string>
+  <string name="morphe_youtube_builtin_notifications_path">Тохиргоо &gt; Мэдэгдэл</string>
+  <string name="morphe_youtube_builtin_notifications_does">YouTube-ээс танд илгээх мэдэгдлүүдийг сонгоно.</string>
+  <string name="morphe_youtube_builtin_watch_history_title">Үзсэн түүх</string>
+  <string name="morphe_youtube_builtin_watch_history_path">Тохиргоо &gt; Түүх &amp; нууцлал &gt; Үзсэн түүхийг түр зогсоох / устгах</string>
+  <string name="morphe_youtube_builtin_watch_history_does">Таны үзсэн түүхийг түр зогсоох эсвэл устгана.</string>
+  <string name="morphe_youtube_builtin_search_history_title">Хайлтын түүх</string>
+  <string name="morphe_youtube_builtin_search_history_path">Тохиргоо &gt; Түүх &amp; нууцлал &gt; Хайлтын түүхийг түр зогсоох / устгах</string>
+  <string name="morphe_youtube_builtin_search_history_does">Хайлтын түүхийг түр зогсоох эсвэл устгана.</string>
 </resources>

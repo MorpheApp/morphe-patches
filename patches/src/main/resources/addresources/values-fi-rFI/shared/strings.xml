@@ -39,6 +39,7 @@ Second \"item\" text"</string>
   <string name="morphe_settings_import_failure_parse">Tuonti epäonnistui: %s</string>
   <string name="morphe_settings_navigate_up">Siirry ylös</string>
   <string name="morphe_settings_search_hint">Hae asetuksista</string>
+  <string name="morphe_settings_search_idle_description">Hae Morphen asetuksista</string>
   <string name="morphe_settings_screen_info_title">Tietoja</string>
   <string name="morphe_settings_search_no_results_title">Tuloksia ei löytynyt haulle \"%s\"</string>
   <string name="morphe_settings_search_no_results_summary">Kokeile toista hakusanaa</string>
@@ -308,7 +309,8 @@ Jos haluat mahdollisimman toimintavarman kokemuksen, &lt;b&gt;poista&lt;/b&gt; t
   <string name="morphe_settings_assistant_suggestions">Tekoälyehdotukset</string>
   <string name="morphe_settings_assistant_best_matches">Parhaat osumat</string>
   <string name="morphe_settings_ai_search_title">Tekoälyhaku</string>
-  <string name="morphe_settings_ai_search_summary">Etsi asetuksia kuvailemalla mitä haluat</string>
+  <string name="morphe_settings_ai_search_summary_gemini_nano">Etsi asetuksia kuvaamalla, mitä haluat. Käyttää laitteen Gemini Nanoa</string>
+  <string name="morphe_settings_ai_search_summary_embedding_gemma">Etsi asetuksia kuvaamalla, mitä haluat. Käyttää laitteen Gemma AI:ta</string>
   <string name="morphe_settings_ai_search_summary_unavailable">Tekoälyhaku on saatavilla uudemmissa puhelimissa</string>
   <string name="morphe_settings_ai_search_delete_title">Poistetaanko tekoälyhaun lataus?</string>
   <string name="morphe_settings_ai_search_delete_message">Vapauttaa %s. Jos otat tekoälyhaun uudelleen käyttöön, se ladataan uudelleen Wi-Fi-yhteydellä.</string>

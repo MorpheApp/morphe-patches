@@ -139,6 +139,7 @@ Second \"item\" text"</string>
   <string name="morphe_keep_feed_position_summary">게시물, 이미지 또는 동영상을 열었다가 닫아도 피드가 원래 위치에 그대로 유지됩니다. 열린 게시물이 피드 맨 위로 이동하지 않습니다</string>
   <!-- layout.flair.flairFiltersPatch -->
   <string name="morphe_flair_filters_title">플레어 필터</string>
+  <string name="morphe_flair_filters_ai_hint">서브레딧에서 특정 주제 태그가 포함된 게시물을 차단하거나 숨기기</string>
   <string name="morphe_flair_filters_summary">커뮤니티의 특정 플레어가 지정된 피드 게시물을 숨깁니다. 일치 여부 확인 시 대소문자는 구분하지 않습니다</string>
   <string name="morphe_flair_filters_hint">커뮤니티::플레어</string>
   <string name="morphe_flair_filters_empty">플레어 필터 없음</string>
@@ -267,6 +268,7 @@ Second \"item\" text"</string>
   <string name="morphe_swipe_up_for_comments_summary">미디어 뷰어에서 위로 밀면 다음 게시물 대신 댓글이 열립니다. 다음 게시물을 보려면 옆으로 미세요</string>
   <!-- layout.modern.disableModernHomePatch -->
   <string name="morphe_disable_modern_home_title">모던 홈 비활성화하기</string>
+  <string name="morphe_disable_modern_home_ai_hint">\'추천\' 및 \'팔로우\' 탭이 없는 클래식 홈 피드 레이아웃으로 복구</string>
   <!-- layout.modern.hideHomeTabsPatch -->
   <string name="morphe_hide_following_tab_title">팔로잉 탭 숨기기</string>
   <string name="morphe_hide_following_tab_summary">홈 피드의 팔로잉 탭을 숨깁니다</string>
@@ -495,6 +497,7 @@ Second \"item\" text"</string>
   <string name="morphe_theme_accent_color_title">사용자 정의 강조 색상</string>
   <string name="morphe_theme_accent_color_summary">링크, 하이라이트, 추천 오렌지색 및 채워진 버튼의 색상</string>
   <string name="morphe_theme_dark_title">어두운 테마: 기본 배경</string>
+  <string name="morphe_theme_dark_ai_hint">순수 블랙 AMOLED 또는 Catppuccin을 포함하여 다크 모드 페이지 색상 변경</string>
   <string name="morphe_theme_dark_summary">피드, 게시물 및 댓글 뒤 배경</string>
   <string name="morphe_theme_dark_color_title">사용자 정의 어두운 배경 색상</string>
   <string name="morphe_theme_dark_color_summary">어두운 테마의 배경 색상</string>
@@ -520,6 +523,7 @@ Second \"item\" text"</string>
   <string name="morphe_video_pip_summary_on">전체 화면 비디오가 재생되는 동안 앱을 나가면 작은 창으로 열립니다</string>
   <string name="morphe_video_pip_summary_off">앱을 나가면 전체 화면 비디오가 일시 중지됩니다</string>
   <string name="morphe_video_background_playback_title">백그라운드 재생</string>
+  <string name="morphe_video_background_playback_ai_hint">화면이 꺼져 있거나 앱을 전환한 후에도 비디오 소리가 계속 재생되도록 유지</string>
   <string name="morphe_video_background_playback_summary_on">작은 창이 열리지 않을 때, 재생 중인 전체 화면 비디오는 앱을 나간 후에도 소리가 계속 유지됩니다. 알림에서 일시 중지하세요</string>
   <string name="morphe_video_background_playback_summary_off">앱을 나가면 전체 화면 비디오가 중지됩니다</string>
   <string name="morphe_video_pip_skip_nsfw_title">NSFW 비디오 건너뛰기</string>
@@ -658,5 +662,77 @@ Second \"item\" text"</string>
   <!-- Shared Reddit strings -->
   <string name="morphe_filters_saved">변경 사항을 적용하려면 피드를 새로 고침하세요</string>
   <!-- misc.assistant.settingsAssistantPatch -->
+  <string name="morphe_settings_assistant_hint">예: 하단 바를 투명하게 만들기, 비디오 자동 재생 중지</string>
+  <string name="morphe_settings_assistant_offtopic_note">%1$s 앱을 커스터마이징하고 모딩하는 설정만 찾을 수 있습니다. \"홍보 게시물 숨기기\" 또는 \"바를 투명하게 만들기\"와 같은 내용을 시도해 보세요.</string>
+  <string name="morphe_navigation_bar_tabs_ai_hint">편집기를 엽니다. 버튼을 드래그하여 순서를 변경하고, \'제거\'를 탭하여 숨기거나, \'추가\'를 사용하여 검색, 채팅, 만들기 또는 받은 편지함을 다시 가져오거나 커뮤니티 바로가기를 추가하세요. 저장 후 Reddit을 재시작하세요.</string>
+  <string name="morphe_finer_text_size_ai_hint">85%에서 200%까지 더 세밀한 단계로 Reddit의 텍스트 크기 슬라이더를 엽니다.</string>
+  <string name="morphe_reddit_builtin_dark_mode_title">다크 모드</string>
+  <string name="morphe_reddit_builtin_dark_mode_path">설정 &gt; 다크 모드 &gt; 다크 모드</string>
+  <string name="morphe_reddit_builtin_dark_mode_does">Reddit을 라이트 모드와 다크 모드 간에 전환합니다.</string>
+  <string name="morphe_reddit_builtin_auto_dark_mode_title">자동 다크 모드</string>
+  <string name="morphe_reddit_builtin_auto_dark_mode_path">설정 &gt; 다크 모드 &gt; 자동 다크 모드</string>
+  <string name="morphe_reddit_builtin_auto_dark_mode_does">휴대전화의 다크 모드 설정을 따르거나 일출 및 일몰 시간에 맞춰 전환합니다.</string>
+  <string name="morphe_reddit_builtin_themes_title">밝은 테마 및 어두운 테마</string>
+  <string name="morphe_reddit_builtin_themes_path">설정 &gt; 다크 모드 &gt; 밝은 테마 / 어두운 테마</string>
+  <string name="morphe_reddit_builtin_themes_does">Night 또는 Midnight (AMOLED)와 같은 Reddit의 색상 테마를 선택합니다.</string>
+  <string name="morphe_reddit_builtin_default_view_title">기본 보기</string>
+  <string name="morphe_reddit_builtin_default_view_path">설정 &gt; 보기 옵션 &gt; 기본 보기</string>
+  <string name="morphe_reddit_builtin_default_view_does">피드를 큰 카드 또는 콤팩트한 행으로 표시합니다.</string>
+  <string name="morphe_reddit_builtin_thumbnails_title">썸네일</string>
+  <string name="morphe_reddit_builtin_thumbnails_path">설정 &gt; 보기 옵션 &gt; 썸네일</string>
+  <string name="morphe_reddit_builtin_thumbnails_does">게시물 썸네일을 항상 표시, 표시 안 함 또는 커뮤니티 설정을 따릅니다.</string>
+  <string name="morphe_reddit_builtin_show_mature_title">성인용 콘텐츠 표시</string>
+  <string name="morphe_reddit_builtin_show_mature_path">설정 &gt; 보기 옵션 &gt; 성인용 콘텐츠 표시</string>
+  <string name="morphe_reddit_builtin_show_mature_does">성인용(NSFW) 게시물을 표시하거나 숨깁니다. 18세 이상임을 확인해야 합니다.</string>
+  <string name="morphe_reddit_builtin_blur_mature_title">성인용 미디어 흐리게 처리</string>
+  <string name="morphe_reddit_builtin_blur_mature_path">설정 &gt; 보기 옵션 &gt; 탭하여 보기 전까지 성인용 미디어 흐리게 처리</string>
+  <string name="morphe_reddit_builtin_blur_mature_does">성인용 이미지와 동영상을 탭하기 전까지 흐리게 처리합니다.</string>
+  <string name="morphe_reddit_builtin_low_data_title">데이터 절약 모드</string>
+  <string name="morphe_reddit_builtin_low_data_path">설정 &gt; 데이터 사용량 &gt; 데이터 절약 모드</string>
+  <string name="morphe_reddit_builtin_low_data_does">동영상, 이미지 및 애니메이션에 사용되는 데이터 양을 줄입니다.</string>
+  <string name="morphe_reddit_builtin_text_size_title">텍스트 크기 조절</string>
+  <string name="morphe_reddit_builtin_text_size_path">설정 &gt; 접근성 &gt; 텍스트 크기 조절</string>
+  <string name="morphe_reddit_builtin_text_size_does">Reddit의 텍스트 크기를 더 크게 또는 더 작게 설정합니다.</string>
+  <string name="morphe_reddit_builtin_autoplay_videos_title">동영상 미리보기 자동 재생</string>
+  <string name="morphe_reddit_builtin_autoplay_videos_path">설정 &gt; 접근성 &gt; 미디어 및 애니메이션 &gt; 동영상 미리보기 자동 재생</string>
+  <string name="morphe_reddit_builtin_autoplay_videos_does">동영상을 항상, Wi-Fi에서만 또는 사용하지 않도록 자동으로 재생합니다.</string>
+  <string name="morphe_reddit_builtin_autoplay_gifs_title">애니메이션 이미지 자동 재생</string>
+  <string name="morphe_reddit_builtin_autoplay_gifs_path">설정 &gt; 접근성 &gt; 미디어 및 애니메이션 &gt; 애니메이션 이미지 자동 재생</string>
+  <string name="morphe_reddit_builtin_autoplay_gifs_does">GIF를 자동으로 재생합니다.</string>
+  <string name="morphe_reddit_builtin_reduce_motion_title">동작 줄이기</string>
+  <string name="morphe_reddit_builtin_reduce_motion_path">설정 &gt; 접근성 &gt; 미디어 및 애니메이션 &gt; 동작 줄이기</string>
+  <string name="morphe_reddit_builtin_reduce_motion_does">필수적이지 않은 애니메이션과 화면 전환을 줄입니다.</string>
+  <string name="morphe_reddit_builtin_language_title">언어 및 번역</string>
+  <string name="morphe_reddit_builtin_language_path">설정 &gt; 언어 설정 &gt; 언어 및 번역</string>
+  <string name="morphe_reddit_builtin_language_does">앱 언어, 읽기 언어 및 번역 설정을 지정합니다.</string>
+  <string name="morphe_reddit_builtin_open_links_title">링크 열기</string>
+  <string name="morphe_reddit_builtin_open_links_path">설정 &gt; 고급 &gt; 링크 열기</string>
+  <string name="morphe_reddit_builtin_open_links_does">웹 링크를 Reddit 내부 또는 기본 브라우저에서 엽니다.</string>
+  <string name="morphe_reddit_builtin_comment_sort_title">기본 댓글 정렬</string>
+  <string name="morphe_reddit_builtin_comment_sort_path">설정 &gt; 고급 &gt; 기본 댓글 정렬</string>
+  <string name="morphe_reddit_builtin_comment_sort_does">기본적으로 추천순, 최신순, 오래된순 등으로 댓글을 정렬합니다.</string>
+  <string name="morphe_reddit_builtin_comment_jump_title">댓글 점프 버튼</string>
+  <string name="morphe_reddit_builtin_comment_jump_path">설정 &gt; 고급 &gt; 댓글 이동 버튼</string>
+  <string name="morphe_reddit_builtin_comment_jump_does">다음 최상위 댓글로 이동하는 버튼을 표시합니다.</string>
+  <string name="morphe_reddit_builtin_keyword_highlights_title">댓글 키워드 강조 표시</string>
+  <string name="morphe_reddit_builtin_keyword_highlights_path">설정 &gt; 고급 &gt; 댓글 키워드 강조 표시</string>
+  <string name="morphe_reddit_builtin_keyword_highlights_does">댓글에서 탭하여 검색할 수 있는 키워드를 강조 표시합니다.</string>
+  <string name="morphe_reddit_builtin_image_attribution_title">저장된 이미지 출처 표기</string>
+  <string name="morphe_reddit_builtin_image_attribution_path">설정 &gt; 고급 &gt; 저장된 이미지 출처 표기</string>
+  <string name="morphe_reddit_builtin_image_attribution_does">저장하거나 공유하는 이미지에 Reddit 출처를 추가합니다.</string>
   <string name="morphe_reddit_builtin_notifications_title">알림</string>
+  <string name="morphe_reddit_builtin_notifications_path">설정 &gt; 계정 설정 &gt; 알림 관리</string>
+  <string name="morphe_reddit_builtin_notifications_does">어떤 메시지와 활동에 대해 푸시 또는 받은 편지함 알림을 받을지 선택합니다.</string>
+  <string name="morphe_reddit_builtin_chat_permissions_title">채팅 권한</string>
+  <string name="morphe_reddit_builtin_chat_permissions_path">설정 &gt; 계정 설정 &gt; 채팅 권한</string>
+  <string name="morphe_reddit_builtin_chat_permissions_does">채팅 및 채팅 요청을 보낼 수 있는 사용자를 제어합니다.</string>
+  <string name="morphe_reddit_builtin_muted_communities_title">뮤트된 커뮤니티</string>
+  <string name="morphe_reddit_builtin_muted_communities_path">설정 &gt; 계정 설정 &gt; 뮤트된 커뮤니티 관리</string>
+  <string name="morphe_reddit_builtin_muted_communities_does">피드에 표시되지 않도록 뮤트한 커뮤니티 목록을 표시합니다.</string>
+  <string name="morphe_reddit_builtin_blocked_accounts_title">차단된 계정</string>
+  <string name="morphe_reddit_builtin_blocked_accounts_path">설정 &gt; 계정 설정 &gt; 차단된 계정 관리</string>
+  <string name="morphe_reddit_builtin_blocked_accounts_does">차단한 계정 목록을 확인하고 차단을 해제합니다.</string>
+  <string name="morphe_reddit_builtin_account_title">계정 설정</string>
+  <string name="morphe_reddit_builtin_account_path">설정 &gt; 계정 설정</string>
+  <string name="morphe_reddit_builtin_account_does">이메일, 비밀번호, 연결된 계정 및 위치 정보입니다.</string>
 </resources>

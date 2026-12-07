@@ -27,6 +27,8 @@ Second \"item\" text"</string>
   <string name="morphe_settings_save">Сақтау</string>
   <string name="morphe_settings_reset">Қайта орнату</string>
   <string name="morphe_settings_reset_color">Түсті қайта орнату</string>
+  <string name="morphe_settings_move_up">Жоғары жылжыту</string>
+  <string name="morphe_settings_move_down">Төмен жылжыту</string>
   <string name="morphe_settings_color_invalid">Жарамсыз түс</string>
   <string name="morphe_settings_restart_title">Қайта қосу қажет</string>
   <string name="morphe_settings_restart_dialog_message">Осы өзгерістер күшіне енуі үшін қолданбаны қайта қосыңыз</string>
@@ -37,6 +39,7 @@ Second \"item\" text"</string>
   <string name="morphe_settings_import_failure_parse">Импорт сәтсіз аяқталды: %s</string>
   <string name="morphe_settings_navigate_up">Жоғарыға өту</string>
   <string name="morphe_settings_search_hint">Баптауларды іздеу</string>
+  <string name="morphe_settings_search_idle_description">Morphe параметрлерін іздеу</string>
   <string name="morphe_settings_screen_info_title">Туралы</string>
   <string name="morphe_settings_search_no_results_title">\'%s\' бойынша нәтижелер табылмады</string>
   <string name="morphe_settings_search_no_results_summary">Басқа кілт сөзді қолданып көріңіз</string>
@@ -73,6 +76,7 @@ Second \"item\" text"</string>
   <string name="morphe_show_menu_icons_title">Morphe баптауларының белгішелерін көрсету</string>
   <string name="morphe_settings_menu_copy_path">Көшірілді: %s</string>
   <string name="morphe_language_title">Morphe тілі</string>
+  <string name="morphe_language_ai_hint">Қосымшаны телефон тілінен өзге тілде қолданыңыз</string>
   <string name="morphe_language_user_dialog_message">"Кейбір тілдер үшін аудармалар жоқ немесе толық емес болуы мүмкін.
 
 Жаңа тілдерді аудару немесе қолданыстағы аудармаларды жақсарту үшін morphe.software/translate бетіне өтіңіз"</string>
@@ -202,6 +206,7 @@ Second \"item\" text"</string>
 Іздеу кезінде мінез-құлық ерте жоғалды, сондықтан бірнеше белгі қатысуы мүмкін немесе жауаптардың бірі қате болды"</string>
   <!-- Could be its own resource file, but for simplicity it's shared among all apps. -->
   <!-- misc.gms.gmsCoreSupportResourcePatch -->
+  <string name="microg_settings_ai_hint">Google аккаунтына кіруді, GmsCore және фондық push-хабарлама параметрлерін басқарыңыз</string>
   <string name="microg_settings_summary">MicroG параметрлерін ашу</string>
   <!-- Translations of this should not be longer than the original English text, otherwise the text can be clipped and not entirely shown. -->
   <string name="gms_core_toast_not_installed_message">MicroG орнатылмаған. Оны орнатыңыз</string>
@@ -297,4 +302,42 @@ MicroG үшін батареяны оңтайландыруды өшіру ба�
   <string name="morphe_settings_remove">Алыпа тастау</string>
   <string name="morphe_settings_update">Жаңарту</string>
   <!-- Settings assistant -->
+  <string name="morphe_settings_assistant_title">Не қалайтыныңызды сипаттаңыз</string>
+  <string name="morphe_settings_assistant_summary_gemini">Gemini сіз үшін тиісті параметрлерді табады</string>
+  <string name="morphe_settings_assistant_summary_search">Параметрлерді сипаттау арқылы табыңыз</string>
+  <string name="morphe_settings_assistant_summary_local">Телефоныңыздағы AI іздеу параметрлерді сіздің мағынаңыз бойынша табады</string>
+  <string name="morphe_settings_assistant_suggestions">AI ұсыныстары</string>
+  <string name="morphe_settings_assistant_best_matches">Ең сәйкес нәтижелер</string>
+  <string name="morphe_settings_ai_search_title">AI іздеу</string>
+  <string name="morphe_settings_ai_search_summary_gemini_nano">Баптауларды өзіңізге қажетті нәрсені сипаттау арқылы табыңыз. Құрылғыдағы Gemini Nano қолданылады</string>
+  <string name="morphe_settings_ai_search_summary_embedding_gemma">Баптауларды өзіңізге қажетті нәрсені сипаттау арқылы табыңыз. Құрылғыдағы Gemma AI қолданылады</string>
+  <string name="morphe_settings_ai_search_summary_unavailable">ЖИ іздеу жаңа телефондарда қолжетімді</string>
+  <string name="morphe_settings_ai_search_delete_title">ЖИ іздеу жүктемесін жою керек пе?</string>
+  <string name="morphe_settings_ai_search_delete_message">%s босатылады. Егер ЖИ іздеуді қайта қоссаңыз, ол Wi-Fi арқылы қайта жүктеледі.</string>
+  <string name="morphe_settings_ai_search_delete_confirm">Жою</string>
+  <string name="morphe_settings_ai_search_delete_keep">Сақтау</string>
+  <string name="morphe_settings_assistant_downloading">Gemini дайындалуда… %d%%</string>
+  <string name="morphe_settings_assistant_downloading_starting">Gemini дайындалуда…</string>
+  <string name="morphe_settings_assistant_looking">%1$s ізіндеуде…</string>
+  <string name="morphe_settings_assistant_unavailable">Ақылды жауаптар үшін Gemini Nano бар телефон қажет. Оның орнына іздеу қолданылады</string>
+  <string name="morphe_settings_assistant_unavailable_download">Бұл телефонда Gemini Nano жоқ. Мағынасына қарай параметрлерді табу үшін AI іздеуді жүктеңіз немесе сөзбен іздеуді қолдана беріңіз</string>
+  <string name="morphe_settings_assistant_model_failed">Бұл телефонда AI іздеуді іске қосу мүмкін болмады. Оның орнына сөзбен іздеу қолданылады</string>
+  <string name="morphe_settings_assistant_model_download">AI іздеуді жүктеу</string>
+  <string name="morphe_settings_assistant_model_download_title">AI іздеуді жүктеу керек пе?</string>
+  <string name="morphe_settings_assistant_model_download_message">AI іздеу параметрлерді тек жазылған сөздер бойынша емес, мағынасына қарай табады. Ол %s файлын бір рет жүктеп алып, телефоныңызда жұмыс істейді, сондықтан жазғандарыңыз құрылғыдан ешқашан шықпайды.</string>
+  <string name="morphe_settings_assistant_model_download_confirm">Жүктеу</string>
+  <string name="morphe_settings_assistant_model_cancel">Жүктеуді болдырмау</string>
+  <string name="morphe_settings_assistant_model_downloading">AI іздеу жүктелуде... %d%%</string>
+  <string name="morphe_settings_assistant_model_verifying">Жүктеу тексерілуде…</string>
+  <string name="morphe_settings_assistant_model_loading">ЖИ іздеу басталуда…</string>
+  <string name="morphe_settings_assistant_model_indexing">ЖИ іздеу дайындалуда… %d%%</string>
+  <string name="morphe_settings_assistant_model_download_failed">Жүктеу сәтсіз аяқталды. Байланысты тексеріп, қайтадан көріңіз.</string>
+  <string name="morphe_settings_assistant_model_no_space">Жад жеткіліксіз. Жүктеу үшін %s бос орын қажет.</string>
+  <string name="morphe_settings_assistant_no_match">Morphe әлі мұны жасай алмайды</string>
+  <string name="morphe_settings_assistant_reason_match">«%s» сәйкес келеді</string>
+  <string name="morphe_settings_assistant_linked_reason">Жоғарыда %1$s атап өткен</string>
+  <string name="morphe_settings_assistant_more">Көмектесуі мүмкін басқа параметрлер</string>
+  <string name="morphe_settings_assistant_builtin_header">%1$s-тің өз параметрлерінде</string>
+  <string name="morphe_settings_assistant_builtin_help">%1$s параметрлерін ашу үшін түртіңіз, содан кейін жолды орындаңыз.</string>
+  <string name="morphe_settings_assistant_builtin_open_cd">%1$s, %2$s параметрлерін аш</string>
 </resources>

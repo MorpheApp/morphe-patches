@@ -44,6 +44,7 @@ Second \"item\" text"</string>
   <string name="morphe_ask_summarize_unavailable">Ask ບໍ່ມີໃຫ້ບໍລິການສຳລັບບັນຊີ ຫຼື ປະເທດປັດຈຸບັນຂອງທ່ານ</string>
   <!-- interaction.autoplay.autoplayControlPatch -->
   <string name="morphe_autoplay_control_title">ການຄວບຄຸມການຫຼິ້ນອັດຕະໂນມັດ</string>
+  <string name="morphe_autoplay_control_ai_hint">ຢຸດບໍ່ໃຫ້ວິດີໂອຕໍ່ໄປເລີ່ມເຮັດວຽກເອງເມື່ອວິດີໂອໜຶ່ງສິ້ນສຸດລົງ</string>
   <string name="morphe_autoplay_control_summary">ເພີ່ມປຸ່ມເຄື່ອງຫຼິ້ນ ແລະ ກົດເກນສຳລັບວິດີໂອຖັດໄປ. ຫຼິ້ນລາຍການຫຼິ້ນ ແລະ ຄິວຕໍ່ໄປ, Mix ຈະຢຸດຫຼັງຈາກຈຳນວນວິດີໂອທີ່ກຳນົດ, ວິດີໂອທີ່ແນະນຳຈະບໍ່ຖືກຫຼິ້ນ. ແຕະປຸ່ມເພື່ອປ່ຽນໂໝດຖັດໄປ, ແຕະຄ້າງໄວ້ເພື່ອເບິ່ງລາຍການ</string>
   <string name="morphe_autoplay_mix_length">Mix: %s ວິດີໂອ</string>
   <string name="morphe_autoplay_mix_no_limit">Mix: ບໍ່ມີຂີດຈຳກັດ</string>
@@ -257,6 +258,21 @@ Second \"item\" text"</string>
   <string name="morphe_mark_as_watched_flyout_action">ໝາຍວ່າເບິ່ງແລ້ວ</string>
   <string name="morphe_mark_as_watched_done">ໝາຍວ່າເບິ່ງແລ້ວແລ້ວ</string>
   <string name="morphe_mark_as_watched_failed">ບໍ່ສາມາດໝາຍວ່າເບິ່ງແລ້ວໄດ້</string>
+  <!-- interaction.videobookmarks.videoBookmarksPatch -->
+  <string name="morphe_video_bookmarks_button_title">ປຸ່ມສະແດງບຸກມາກ</string>
+  <string name="morphe_video_bookmarks_button_summary">ແຕະເພື່ອບຸກມາກເວລາປັດຈຸບັນຂອງວິດີໂອ, ແຕະຄ້າງໄວ້ເພື່ອສະແດງບຸກມາກຂອງວິດີໂອ</string>
+  <string name="morphe_video_bookmarks_library_button_title">ປຸ່ມສະແດງບຸກມາກທັງໝົດ</string>
+  <string name="morphe_video_bookmarks_library_button_summary">ແຕະເພື່ອສະແດງບຸກມາກຂອງທຸກວິດີໂອ</string>
+  <string name="morphe_video_bookmarks_library_title">ບຸກມາກທັງໝົດ</string>
+  <string name="morphe_video_bookmarks_library_summary">ສະແດງ, ປ່ຽນຊື່ ແລະ ລຶບບຸກມາກຂອງທຸກວິດີໂອ</string>
+  <string name="morphe_video_bookmarks_title">ບຸກມາກ</string>
+  <string name="morphe_video_bookmarks_search_hint">ຄົ້ນຫາວິດີໂອ ແລະ ບຸກມາກ</string>
+  <string name="morphe_video_bookmarks_empty">ຍັງບໍ່ມີບຸກມາກ. ແຕະປຸ່ມບຸກມາກໃນເຄື່ອງຫຼິ້ນວິດີໂອເພື່ອບຸກມາກເວລາປັດຈຸບັນ</string>
+  <string name="morphe_video_bookmarks_no_results">ບໍ່ພົບບຸກມາກ</string>
+  <string name="morphe_video_bookmarks_added">ບຸກມາກແລ້ວ %s</string>
+  <string name="morphe_video_bookmarks_already_added">ໄດ້ບຸກມາກໄວ້ແລ້ວທີ່ %s</string>
+  <string name="morphe_video_bookmarks_label_hint">ຊື່ບຸກມາກ</string>
+  <string name="morphe_video_bookmarks_delete">ລົບ</string>
   <!-- interaction.nativeplaylistqueue.nativePlaylistQueuePatch -->
   <string name="morphe_native_playlist_queue_clear">ລ້າງຄິວ</string>
   <string name="morphe_native_playlist_queue_cleared">ລ້າງຄິວແລ້ວ</string>
@@ -270,6 +286,7 @@ Second \"item\" text"</string>
   <!-- interaction.onthego.onTheGoPatch -->
   <!-- 'On-the-go' should be translated using the same localized wording YouTube displays for the menu item. -->
   <string name="morphe_on_the_go_title">ເປີດໃຊ້ Morphe ໃນລະຫວ່າງການເດີນທາງ</string>
+  <string name="morphe_on_the_go_ai_hint">ເພີ່ມທາງລັດ On-the-go ໃນເມນູເຄື່ອງຫຼິ້ນສຳລັບໂໝດສຽງ ແລະ ປຸ່ມຄວບຄຸມທີ່ກຳນົດເອງ</string>
   <!-- 'On-the-go' should be translated using the same localized wording YouTube displays for the menu item. -->
   <string name="morphe_on_the_go_summary">ເມນູ \'ໃນລະຫວ່າງການເດີນທາງ\' ຂອງເຄື່ອງຫຼິ້ນຈະເປີດການຄວບຄຸມເຄື່ອງຫຼິ້ນທີ່ປັບແຕ່ງຂອງ Morphe</string>
   <string name="morphe_on_the_go_audio_mode">ປ່ຽນເປັນໂໝດສຽງ</string>
@@ -419,6 +436,7 @@ Second \"item\" text"</string>
   <string name="morphe_hide_seekbar_thumbnail_summary">ເຊື່ອງແຖບຄວາມຄືບໜ້າການເບິ່ງ ທີ່ສະແດງໃນຮູບຕົວຢ່າງຂອງວິດີໂອທີ່ທ່ານໄດ້ເບິ່ງແລ້ວ</string>
   <!-- interaction.seekbar.liveStreamDVRPatch -->
   <string name="morphe_live_stream_dvr_title">ເປີດໃຊ້ DVR ສຳລັບໄລຟ໌ສະຕຣີມ</string>
+  <string name="morphe_live_stream_dvr_ai_hint">ຍ້ອນກັບ ແລະ ລາກຖອຍຫຼັງໃນການຖ່າຍທອດສົດ ເຖິງແມ່ນວ່າ DVR ຈະຖືກປິດໃຊ້ງານຢູ່ກໍຕາມ</string>
   <string name="morphe_live_stream_dvr_summary">ອະນຸຍາດໃຫ້ເລື່ອນຫາຈຸດທີ່ຕ້ອງການໃນທຸກໄລຟ໌ສະຕຣີມ, ແມ່ນແຕ່ໄລຟ໌ທີ່ປົກກະຕິຈະຈຳກັດການເຮັດດັ່ງກ່າວ</string>
   <!-- interaction.seekbar.seekbarThumbnailPreviewPatch -->
   <string name="morphe_expand_live_stream_dvr_duration_title">ຂະຫຍາຍໄລຍະເວລາ DVR ຂອງການຖ່າຍທອດສົດ</string>
@@ -838,6 +856,7 @@ Second \"item\" text"</string>
 
 ຕ້ອງມີບົດບັນທຶກທີ່ມີຢູ່. SRT ແລະ WebVTT ຈະໃຊ້ປະທັບເວລາທີ່ມີຢູ່; ໄຟລ໌ທີ່ສົ່ງອອກຈະບໍ່ສະແດງຜົນທາງສາຍຕາທັງໝົດຂອງຜູ້ຈັດພິມ."</string>
   <string name="morphe_copy_transcript_title">ຄັດລອກບົດບັນທຶກ</string>
+  <string name="morphe_copy_transcript_ai_hint">ຄັດລອກຂໍ້ຄວາມທັງໝົດຂອງທຸກສິ່ງທີ່ເວົ້າໃນວິດີໂອ</string>
   <string name="morphe_copy_transcript_summary">ເພີ່ມປຸ່ມລົງໃນແຜງບົດບັນທຶກທີ່ຄັດລອກບົດບັນທຶກໃນພາສາທີ່ແຜງນັ້ນເປີດຂຶ້ນມາ. ກົດປຸ່ມຄ້າງໄວ້ເພື່ອປ່ຽນຕົວເລືອກ ແລະ ພາສາຂອງການຄັດລອກຄັ້ງດຽວ</string>
   <string name="morphe_copy_transcript_copied">ຄັດລອກບົດບັນທຶກໄປຍັງຄລິບບອດແລ້ວ</string>
   <string name="morphe_copy_transcript_empty">ບໍ່ມີບົດບັນທຶກ</string>
@@ -848,6 +867,7 @@ Second \"item\" text"</string>
   <string name="morphe_copy_transcript_timestamps_summary">ແຕ່ລະແຖວຂອງບົດບັນທຶກທີ່ຄັດລອກມາຈະເລີ່ມດ້ວຍເວລາຂອງມັນ</string>
   <string name="morphe_copy_transcript_chapters_title">ລວມເອົາບົດ</string>
   <string name="morphe_copy_transcript_chapters_summary">ບົດບັນທຶກທີ່ຄັດລອກມາຈະມີຫົວຂໍ້ຂອງແຕ່ລະບົດຢູ່ກ່ອນແຖວຂອງມັນ</string>
+  <string name="morphe_copy_transcript_chapter_number">ບົດທີ %1$d</string>
   <string name="morphe_copy_transcript_language_title">ພາສາ</string>
   <string name="morphe_copy_transcript_auto_generated">%s (ສ້າງຂຶ້ນໂດຍອັດຕະໂນມັດ)</string>
   <!-- layout.captions.preferredCaptionLanguagePatch -->
@@ -866,6 +886,7 @@ Second \"item\" text"</string>
   <string name="morphe_caption_show_recent_languages_title">ສະແດງພາສາຄຳບັນຍາກຳທີ່ເລືອກຫຼ້າສຸດ</string>
   <string name="morphe_caption_show_recent_languages_summary">ສະແດງພາສາທີ່ເລືອກດ້ວຍຕົນເອງສູງສຸດຫ້າພາສາ ຫຼັງຈາກພາສາທີ່ມັກໃນເມນູ ແປອັດຕະໂນມັດ</string>
   <string name="morphe_caption_language_order_title">ພາສາທີ່ມັກ</string>
+  <string name="morphe_caption_language_order_ai_hint">ຄຳບັນຍາງອອກມາເປັນພາສາທີ່ບໍ່ຖືກຕ້ອງ</string>
   <string name="morphe_caption_language_order_empty">YouTube ເປັນຜູ້ເລືອກພາສາ</string>
   <string name="morphe_caption_favorites_title">ພາສາທີ່ມັກ</string>
   <string name="morphe_caption_favorites_empty">ບໍ່ມີພາສາທີ່ມັກ</string>
@@ -892,6 +913,7 @@ Second \"item\" text"</string>
   <string name="morphe_secondary_caption_language_title">ພາສາສຳຮອງ</string>
   <string name="morphe_secondary_caption_language_summary">ຫຼັງຈາກເລືອກພາສາແລ້ວ, ໃຫ້ເປີດໃຊ້ຄຳບັນຍາງສອງພາສາໃນເມນູຄຳບັນຍາຂອງເຄື່ອງຫຼິ້ນ. ແທຣັກທີ່ອັບໂຫຼດຈະຍັງຄົງຮັກສາເວລາ ແລະ ຮູບແບບຂອງມັນໄວ້. ຖ້າບໍລິການພາຍນອກແປຄຳບັນຍາ, ແອັບຈະສົ່ງຂໍ້ຄວາມຄຳບັນຍານັ້ນໄປຍັງບໍລິການດັ່ງກ່າວ.</string>
   <string name="morphe_stable_caption_blocks_title">ບລັອກຄຳບັນຍາຍທີ່ຄົງທີ່</string>
+  <string name="morphe_stable_caption_blocks_ai_hint">ຈັດກຸ່ມຄຳບັນຍາທີ່ສ້າງຂຶ້ນໂດຍອັດຕະໂນມັດໃຫ້ເປັນປະໂຫຍກທີ່ສົມບູນ ແທນທີ່ຈະສະແດງເປັນຄຳໆ ທີ່ກະພິບໄປມາ</string>
   <string name="morphe_stable_caption_blocks_summary">ສະແດງຄຳບັນຍາຍອັດຕະໂນມັດເປັນບລັອກທີ່ສົມບູນ</string>
   <string name="morphe_caption_secondary_status_preparing">ກຳລັງກຽມຄຳບັນຍາຍທີສອງ…</string>
   <string name="morphe_caption_secondary_status_unavailable">ຄຳບັນຍາຍທີສອງບໍ່ສາມາດນຳໃຊ້ໄດ້</string>
@@ -934,6 +956,7 @@ Second \"item\" text"</string>
   <string name="morphe_dearrow_thumbnail_options_entry_2">DeArrow &amp; ຮູບຕົວຢ່າງຕົ້ນສະບັບ</string>
   <string name="morphe_dearrow_thumbnail_options_entry_3">DeArrow &amp; ຮູບທີ່ຈັບພາບໄວ້</string>
   <string name="morphe_dearrow_thumbnail_options_entry_4">ຮູບພາບນິ່ງ</string>
+  <string name="morphe_dearrow_thumbnail_home_ai_hint">ປ່ຽນຮູບຕົວຢ່າງທີ່ດຶງດູດຄວາມສົນໃຈເກີນຈິງ ດ້ວຍເຟຣມຈາກວິດີໂອ</string>
   <string name="morphe_dearrow_thumbnail_stills_about_title">ການຈັບພາບວິດີໂອແບບນິ່ງ</string>
   <string name="morphe_dearrow_thumbnail_stills_about_summary">ການຈັບພາບນິ່ງຖືກເອົາມາຈາກຕອນເລີ່ມຕົ້ນ / ກາງ / ຕອນທ້າຍຂອງແຕ່ລະວິດີໂອ. ຮູບພາບເຫຼົ່ານີ້ຖືກສ້າງຂຶ້ນໃນ YouTube ແລະ ບໍ່ມີການໃຊ້ API ພາຍນອກ</string>
   <string name="morphe_dearrow_thumbnail_stills_time_title">ດຶງເຟຣມວິດີໂອຈາກ</string>
@@ -941,8 +964,10 @@ Second \"item\" text"</string>
   <string name="morphe_dearrow_thumbnail_stills_time_entry_2">ກາງ</string>
   <string name="morphe_dearrow_thumbnail_stills_time_entry_3">ທ້າຍ</string>
   <string name="morphe_dearrow_thumbnails_title">ຮູບຕົວຢ່າງ DeArrow</string>
+  <string name="morphe_dearrow_thumbnails_ai_hint">ປ່ຽນຮູບຕົວຢ່າງວິດີໂອທີ່ດຶງດູດຄວາມສົນໃຈເກີນຈິງ ດ້ວຍຮູບທີ່ຊຸມຊົນເລືອກ ຫຼື ເຟຣມວິດີໂອທີ່ນິ່ງ</string>
   <!-- "DeArrow" must be kept untranslated. -->
   <string name="morphe_dearrow_titles_title">ຫົວຂໍ້ DeArrow</string>
+  <string name="morphe_dearrow_titles_ai_hint">ປ່ຽນຫົວຂໍ້ວິດີໂອທີ່ດຶງດູດຄວາມສົນໃຈເກີນຈິງ ດ້ວຍຫົວຂໍ້ທີ່ຖືກຕ້ອງຈາກການລວບລວມຂອງຝູງຊົນ</string>
   <!-- 'Home' should be translated using the same localized wording YouTube displays for the tab. -->
   <string name="morphe_dearrow_titles_home_title">ແທັບໜ້າຫຼັກ</string>
   <string name="morphe_dearrow_titles_icon_title">ສະແດງໄອຄອນ DeArrow</string>
@@ -1041,6 +1066,7 @@ Second \"item\" text"</string>
   <string name="morphe_queue_type_entry_4">ຄິວ Morphe ຝັ່ງລູກຄ້າ</string>
   <!-- layout.formfactor.changeFormFactorPatch -->
   <string name="morphe_change_form_factor_title">ຮູບແບບອຸປະກອນ</string>
+  <string name="morphe_change_form_factor_ai_hint">ເຮັດໃຫ້ແອັບເບິ່ງຄືກັບເວີຊັນແທັບເລັດ, ທີວີ ຫຼື ລົດ</string>
   <string name="morphe_change_form_factor_entry_1">ຄ່າເລີ່ມຕົ້ນ</string>
   <string name="morphe_change_form_factor_entry_2">ໂທລະສັບ</string>
   <string name="morphe_change_form_factor_entry_4">ຍານພາຫະນະ</string>
@@ -1068,10 +1094,12 @@ Second \"item\" text"</string>
   <string name="morphe_change_form_factor_car_display_hide_navigation_bar_delay_summary">ໄລຍະເວລາທີ່ແຖບນຳທາງຈະສະແດງຢູ່ ຫຼັງຈາກທີ່ມັນຖືກສະແດງ ຫຼື ຖືກສຳຜັດ</string>
   <!-- layout.hide.ambientmode.ambientModePatch -->
   <string name="morphe_ambient_mode_screen_title">ໂໝດ Ambient</string>
+  <string name="morphe_ambient_mode_screen_ai_hint">ການຕັ້ງຄ່າສຳລັບແສງສະຫວ່າງອ້ອມຕົວຫຼິ້ນວິດີໂອ ແລະ ພຶດຕິກຳຂອງຄວາມສະຫວ່າງ</string>
   <string name="morphe_ambient_mode_screen_summary">ຈັດການການເບິ່ງເຫັນໂໝດ Ambient ແລະ ຂໍ້ຈຳກັດດ້ານພະລັງງານ</string>
   <string name="morphe_bypass_ambient_mode_restrictions_title">ຂ້າມຂໍ້ຈຳກັດຂອງໂໝດ Ambient</string>
   <string name="morphe_bypass_ambient_mode_restrictions_summary">ອະນຸຍາດໃຫ້ໂໝດ Ambient ຍັງຄົງເຮັດວຽກໃນໂໝດປະຢັດແບັດເຕີຣີ</string>
   <string name="morphe_disable_ambient_mode_title">ປິດການນຳໃຊ້ໂໝດ Ambient</string>
+  <string name="morphe_disable_ambient_mode_ai_hint">ແສງສະຫວ່າງຂອງສີວິດີໂອອ້ອມຕົວຫຼິ້ນໃນໂໝດມືດ</string>
   <string name="morphe_disable_fullscreen_ambient_mode_title">ປິດໂໝດ Ambient ໃນໜ້າຈໍເຕັມ</string>
   <string name="morphe_enhanced_ambient_mode_title">ໂໝດ Ambient ທີ່ປັບປຸງໃໝ່</string>
   <string name="morphe_enhanced_ambient_mode_summary">ເຮັດໃຫ້ໜ້າເບິ່ງວິດີໂອທັງໝົດ ແລະ ແຖບສີດຳມີແສງຕາມວິດີໂອ ເພື່ອໃຊ້ແທນໂໝດ Ambient</string>
@@ -1087,6 +1115,8 @@ Second \"item\" text"</string>
   <string name="morphe_enhanced_ambient_mode_smoothing_summary">ໄລຍະເວລາທີ່ແສງໃຊ້ເພື່ອຕິດຕາມວິດີໂອ. ຖ້າເປັນ 0 ມັນຈະຕິດຕາມວິດີໂອຢ່າງໃກ້ຊິດ</string>
   <string name="morphe_enhanced_ambient_mode_strength_title">ຄວາມເຂັ້ມຂອງແສງ</string>
   <string name="morphe_enhanced_ambient_mode_strength_summary">ຄວາມເຂັ້ມຂອງແສງໃນໜ້າໂມງ ແລະ ແຖບສີດຳ</string>
+  <string name="morphe_interface_ambient_colors_title">ສີ Ambient ຂອງອິນເຕີເຟສ</string>
+  <string name="morphe_interface_ambient_colors_summary">ລະບາຍສີສ່ວນເທິງຂອງໜ້າຫຼັກ ແລະ ໜ້າຊ່ອງດ້ວຍແສງສະຫວ່າງອ່ອນໆ ຈາກຮູບຕົວຢ່າງ, ແບນເນີ ຫຼື ຮູບໂປຣໄຟລ໌</string>
   <string name="morphe_shorts_ambient_mode_title">ໂໝດແສງອ້ອມຂອງ Shorts</string>
   <string name="morphe_shorts_ambient_mode_summary">ຕື່ມພື້ນທີ່ມືດອ້ອມຮອບ Shorts ດ້ວຍແສງນຸ້ມໃນສີຂອງວິດີໂອ</string>
   <!-- layout.hide.autoplaypreview.hideAutoplayPreviewPatch -->
@@ -1117,6 +1147,7 @@ Second \"item\" text"</string>
   <string name="morphe_hide_ask_gemini_button_summary">ເຊື່ອງປຸ່ມ \'ຖາມ Gemini\' ຢູ່ລຸ່ມສຸດຂອງແຜງ \'ຖາມກ່ຽວກັບວິດີໂອນີ້\'</string>
   <string name="morphe_hide_auto_generated_chapters_title">ເຊື່ອງບົດທີ່ສ້າງຂຶ້ນໂດຍອັດຕະໂນມັດ</string>
   <string name="morphe_hide_channel_bar_title">ເຊື່ອງແຖບຊ່ອງ</string>
+  <string name="morphe_hide_channel_bar_ai_hint">ລຶບຮູບໂປຣຟາຍຂອງຜູ້ສ້າງ, ຊື່, ແລະ ແຖວຕິດຕາມລຸ່ມຕົວຫຼິ້ນວິດີໂອ</string>
   <string name="morphe_hide_channel_buttons_title">ເຊື່ອງປຸ່ມຊ່ອງ</string>
   <string name="morphe_hide_channel_buttons_summary">ເຊື່ອງປຸ່ມຕ່າງໆ ເຊັ່ນ: ຕິດຕາມ, ເບິ່ງຊ່ອງ, ຊຸມຊົນ, ແລະ YouTube Music ຈາກໂປຣໄຟລ໌ຊ່ອງໃນຜົນການຄົ້ນຫາ</string>
   <string name="morphe_hide_channel_watermark_title">ເຊື່ອງລາຍນ້ຳຂອງຊ່ອງ</string>
@@ -1127,7 +1158,9 @@ Second \"item\" text"</string>
   <string name="morphe_hide_compact_banner_summary">ເຊື່ອງແບນເນີແບບກະທັດຮັດ ແລະ ໄລຍະຫ່າງລະຫວ່າງບາງອົງປະກອບ</string>
   <string name="morphe_hide_crowdfunding_box_title">ເຊື່ອງກ່ອງລະດົມທຶນ</string>
   <string name="morphe_hide_emergency_box_title">ເຊື່ອງກ່ອງຂໍ້ຄວາມສຸກເສີນ</string>
+  <string name="morphe_hide_emergency_box_ai_hint">ລຶບແບນເນີສາຍດ່ວນຊ່ວຍເຫຼືອວິກິດ ແລະ ຊັບພະຍາກອນສຸກເສີນ ເໜືອການຄົ້ນຫາ ຫຼື ວິດີໂອ</string>
   <string name="morphe_hide_expandable_card_title">ບັດທີ່ຂະຫຍາຍໄດ້ ພາຍໃຕ້ວິດີໂອ</string>
+  <string name="morphe_hide_expandable_card_ai_hint">ລຶບ ຫຼື ຍຸບກາດຫົວຂໍ້, ຜະລິດຕະພັນ, ແລະ ຂໍ້ມູນລຸ່ມຕົວຫຼິ້ນ</string>
   <string name="morphe_hide_expandable_card_entry_1">ສະແດງທັງໝົດ</string>
   <string name="morphe_hide_expandable_card_entry_2">ເຊື່ອງສະເພາະບັດສະຫຼຸບ</string>
   <string name="morphe_hide_expandable_card_entry_3">ເຊື່ອງທັງໝົດ</string>
@@ -1146,6 +1179,7 @@ Second \"item\" text"</string>
   <string name="morphe_hide_image_shelf_summary">ເຊື່ອງຊັ້ນຮູບພາບ ໃນຜົນການຄົ້ນຫາ</string>
   <string name="morphe_hide_in_this_video_button_title">ເຊື່ອງປຸ່ມ \'ໃນວິດີໂອນີ້\'</string>
   <string name="morphe_hide_info_panels_title">ເຊື່ອງແຜງຂໍ້ມູນ</string>
+  <string name="morphe_hide_info_panels_ai_hint">ລຶບກ່ອງກວດສອບຂໍ້ເທ็จຈິງ, Wikipedia, ແລະ ກ່ອງຂໍ້ມູນທີ່ສະແດງຢູ່ລຸ່ມວິດີໂອ</string>
   <string name="morphe_hide_info_panels_summary">ເຊື່ອງແຜງຂໍ້ມູນບໍລິບົດ, ເຊັ່ນ ຂໍ້ມູນທາງການແພດ</string>
   <!-- 'Invite others to message' should be translated using the same localized wording YouTube displays
           for the card in the Messages section at the top of the Notifications tab. -->
@@ -1183,6 +1217,7 @@ Second \"item\" text"</string>
   <string name="morphe_hide_show_more_button_title">ເຊື່ອງປຸ່ມ \'ເບິ່ງເພີ່ມເຕີມ\'</string>
   <string name="morphe_hide_show_more_button_summary">ເຊື່ອງປຸ່ມຂະຫຍາຍຢູ່ກ້ອງວິດີໂອໃນຜົນການຄົ້ນຫາ</string>
   <string name="morphe_hide_subscribed_channels_bar_title">ເຊື່ອງແຖບຊ່ອງທີ່ຕິດຕາມ</string>
+  <string name="morphe_hide_subscribed_channels_bar_ai_hint">ລຶບແຖວຮູບໂປຣຟາຍຂອງຊ່ອງໃນແນວນອນ ຢູ່ທາງເທິງຂອງການຕິດຕາມ</string>
   <string name="morphe_hide_subscribed_channels_bar_names_title">ເຊື່ອງຊື່ຊ່ອງທີ່ຕິດຕາມແລ້ວ</string>
   <string name="morphe_hide_subscribed_channels_bar_names_summary">ເຊື່ອງຊື່ຊ່ອງໃນແຖບຊ່ອງທີ່ຕິດຕາມແລ້ວ</string>
   <string name="morphe_hide_subscribers_community_guidelines_title">ເຊື່ອງຄຳແນະນຳສຳລັບຜູ້ຕິດຕາມ</string>
@@ -1308,6 +1343,7 @@ Second \"item\" text"</string>
   <string name="morphe_hide_featured_videos_section_title">ເຊື່ອງພາກວິດີໂອທີ່ໂດດເດັ່ນ</string>
   <string name="morphe_hide_hashtag_section_title">ເຊື່ອງສ່ວນ Hashtag</string>
   <string name="morphe_hide_how_this_was_made_section_title">ເຊື່ອງພາກ \'ວິທີສ້າງສິ່ງນີ້\'</string>
+  <string name="morphe_hide_how_this_was_made_section_ai_hint">ລຶບການເປີດເຜີຍເນື້ອຫາ AI ທີ່ຖືກປ່ຽນແປງ ຫຼື ສັງເຄາະພາຍໃນຄຳອະທິບາຍ</string>
   <string name="morphe_hide_hype_points_title">ເຊື່ອງຄະແນນ Hype</string>
   <string name="morphe_hide_info_cards_section_title">ເຊື່ອງພາກບັດຂໍ້ມູນ</string>
   <string name="morphe_hide_key_concepts_section_title">ເຊື່ອງພາກ \'ແນວຄິດຫຼັກ\'</string>
@@ -1320,6 +1356,7 @@ Second \"item\" text"</string>
   <string name="morphe_hide_filter_bar_screen_summary">ເລືອກບ່ອນທີ່ຈະເຊື່ອງແຖບຕົວຕອງແບບເລື່ອນ</string>
   <string name="morphe_hide_filter_bar_in_comments_title">ເຊື່ອງໃນຄຳຄິດເຫັນ</string>
   <string name="morphe_hide_filter_bar_in_feed_title">ເຊື່ອງໃນຟີດ</string>
+  <string name="morphe_hide_filter_bar_in_feed_ai_hint">ແຖວຂອງຊິບຫົວຂໍ້ຢູ່ທາງເທິງຂອງໜ້າຫຼັກ ເຊັ່ນ: ທັງໝົດ, ດົນຕີ ແລະ ການຫຼິ້ນເກມ</string>
   <string name="morphe_hide_filter_bar_in_related_videos_title">ເຊື່ອງໃນວິດີໂອທີ່ກ່ຽວຂ້ອງ</string>
   <string name="morphe_hide_keyword_content_screen_title">ຕົວຕອງຄຳສັບຫຼັກ</string>
   <string name="morphe_hide_keyword_content_screen_summary">ເລືອກຄໍາ ຫຼື ວະລີສະເພາະເພື່ອເຊື່ອງວິດີໂອໃນ feed ແລະ ການຄົ້ນຫາ</string>
@@ -1358,6 +1395,7 @@ Second \"item\" text"</string>
   <string name="morphe_hide_watched_videos_title">ເຊື່ອງວິດີໂອທີ່ເບິ່ງແລ້ວ</string>
   <string name="morphe_hide_watched_videos_summary">ເຊື່ອງວິດີໂອທີ່ຄວາມຄືບໜ້າໃນການເບິ່ງຮອດເປີເຊັນທີ່ເລືອກ</string>
   <string name="morphe_watched_video_percentage_title">ເປີເຊັນທີ່ເບິ່ງແລ້ວ</string>
+  <string name="morphe_watched_video_percentage_ai_hint">ປະລິມານຂອງວິດີໂອທີ່ທ່ານໄດ້ເບິ່ງ, ເຊິ່ງສະແດງເປັນແຖບໃນຮູບຕົວຢ່າງ</string>
   <string name="morphe_watched_video_percentage_summary">ຄວາມຄືບໜ້າໃນການເບິ່ງຂັ້ນຕ່ຳສຳລັບວິດີໂອເພື່ອໃຫ້ນັບວ່າໄດ້ເບິ່ງແລ້ວ</string>
   <string name="morphe_unwatched_videos_button_title">ສະແດງປຸ່ມປ່ຽນແຖບເຄື່ອງມື</string>
   <string name="morphe_unwatched_videos_button_summary">ປ່ຽນລະຫວ່າງວິດີໂອທັງໝົດ ແລະ ວິດີໂອທີ່ຍັງບໍ່ທັນໄດ້ເບິ່ງ ຈາກແຖບເຄື່ອງມື</string>
@@ -1383,6 +1421,7 @@ Second \"item\" text"</string>
 • ການຖ່າຍທອດສົດ, Shorts, ພລິສເຕລິດ ແລະ ມິກສ໌ ຈະບໍ່ຖືກເຊື່ອງ
 • ວິດີໂອທີ່ບໍ່ຮູ້ໄລຍະເວລາຈະບໍ່ຖືກເຊື່ອງ"</string>
   <string name="morphe_hide_videos_by_duration_home_title">ເຊື່ອງວິດີໂອໃນໜ້າຫຼັກຕາມໄລຍະເວລາ</string>
+  <string name="morphe_hide_videos_by_duration_home_ai_hint">ເຊື່ອງວິດີໂອທີ່ສັ້ນ ຫຼື ຍາວເກີນໄປຈາກ feed</string>
   <string name="morphe_hide_videos_by_duration_maximum_title">ໄລຍະເວລາສູງສຸດ (ນາທີ)</string>
   <string name="morphe_hide_videos_by_duration_maximum_summary">ວິດີໂອທີ່ຍາວກວ່ານີ້ຈະຖືກເຊື່ອງ. 0 = ບໍ່ມີຂີດຈຳກັດສູງສຸດ</string>
   <string name="morphe_hide_videos_by_duration_minimum_title">ໄລຍະເວລາຕ່ຳສຸດ (ນາທີ)</string>
@@ -1434,6 +1473,7 @@ Second \"item\" text"</string>
   <string name="morphe_post_buttons_layout_entry_2">ບັງຄັບໃຊ້</string>
   <!-- layout.hide.infocards.hideInfoCardsPatch -->
   <string name="morphe_hide_info_cards_title">ເຊື່ອງບັດຂໍ້ມູນ</string>
+  <string name="morphe_hide_info_cards_ai_hint">ລຶບແບນເນີໄອຄອນ i ປັອບອັບ ແລະ ລິ້ງທີ່ແນະນຳໃນມຸມຂອງວິດີໂອ</string>
   <!-- layout.hide.player.flyoutmenu.hidePlayerFlyoutMenuComponentsPatch -->
   <!-- 'Lock screen' should be translated using the same localized wording YouTube displays for the menu item. -->
   <string name="morphe_hide_player_flyout_lock_screen_title">ເຊື່ອງເມນູ \'ລັອກໜ້າຈໍ\'</string>
@@ -1476,6 +1516,7 @@ Second \"item\" text"</string>
   <string name="morphe_hide_player_flyout_watch_in_vr_title">ເຊື່ອງເມນູ \'ເບິ່ງໃນ VR\'</string>
   <!-- layout.hide.player.popup.disablePlayerPopupPanelsPatch -->
   <string name="morphe_disable_player_popup_panels_title">ປິດໃຊ້ແຜງປັອບອັບຂອງເຄື່ອງຫຼິ້ນ</string>
+  <string name="morphe_disable_player_popup_panels_ai_hint">ຢຸດການເປີດຄຳອະທິບາຍ, ຄຳຄິດເຫັນ ຫຼື ບົດໃນວິດີໂອໂດຍອັດຕະໂນມັດເມື່ອວິດີໂອເລີ່ມຫຼິ້ນ</string>
   <string name="morphe_disable_player_popup_panels_summary">ປິດການເປີດແຜງລາຍການຫຼິ້ນ ແລະ ແຊັດສົດໂດຍອັດຕະໂນມັດ</string>
   <!-- layout.hide.relatedvideooverlay.hideRelatedVideoOverlayPatch -->
   <string name="morphe_hide_player_related_videos_overlay_title">ເຊື່ອງສ່ວນທັບຊ້ອນ \'ວິດີໂອເພີ່ມເຕີມ\'</string>
@@ -1484,6 +1525,7 @@ Second \"item\" text"</string>
   <string name="morphe_hide_player_related_videos_title">ເຊື່ອງວິດີໂອທີ່ກ່ຽວຂ້ອງ</string>
   <!-- layout.hide.rollingnumber.disableRollingNumberAnimationPatch -->
   <string name="morphe_disable_rolling_number_animations_title">ປິດແອນິເມຊັນຕົວເລກກິ້ງ</string>
+  <string name="morphe_disable_rolling_number_animations_ai_hint">ແອນິເມຊັນຕົວເລກໝຸນເມື່ອຈຳນວນການກົດໄລຄ໌ ຫຼື ການເຂົ້າເບິ່ງປ່ຽນແປງ</string>
   <string name="morphe_disable_rolling_number_animations_summary">ຢຸດການເຄື່ອນໄຫວການນັບຈຳນວນໄລອ໌ ແລະ ຈຳນວນການເບິ່ງ</string>
   <!-- layout.hide.shorts.hideShortsComponentsPatch -->
   <string name="morphe_disable_shorts_double_tap_to_like_title">ປິດການໃຊ້ງານການແຕະສອງຄັ້ງເພື່ອຖືກໃຈ</string>
@@ -1494,6 +1536,7 @@ Second \"item\" text"</string>
   <string name="morphe_hide_shorts_category_title">ເຊື່ອງ Shorts</string>
   <string name="morphe_hide_shorts_effect_button_title">ເຊື່ອງປຸ່ມເອັບເຟັກ</string>
   <string name="morphe_hide_shorts_full_video_link_label_title">ເຊື່ອງປ້າຍລິ້ງວິດີໂອ</string>
+  <string name="morphe_hide_shorts_full_video_link_label_ai_hint">ລຶບປຸ່ມລິງກ໌ວິດີໂອຕົວເຕັມທີ່ກ່ຽວຂ້ອງ ຢູ່ເໜືອຫົວຂໍ້ Shorts</string>
   <string name="morphe_hide_shorts_gesture_hints_title">ເຊື່ອງຄຳແນະນຳການໃຊ້ທ່າທາງ</string>
   <string name="morphe_hide_shorts_green_screen_button_title">ເຊື່ອງປຸ່ມ \'ຈໍສີຂຽວ\'</string>
   <string name="morphe_hide_shorts_hashtag_button_title">ເຊື່ອງປຸ່ມແຮຊແທັກ</string>
@@ -1584,6 +1627,7 @@ Second \"item\" text"</string>
   <string name="morphe_miniplayer_swipe_up_expand_title">ຂະຫຍາຍດ້ວຍການປັດຂຶ້ນ</string>
   <string name="morphe_miniplayer_swipe_up_expand_summary">ການປັດເຄື່ອງຫຼິ້ນຂະໜາດນ້ອຍຂຶ້ນເທິງ ຈະຂະຫຍາຍເຄື່ອງຫຼິ້ນ, ແທນທີ່ຈະຍ້າຍເຄື່ອງຫຼິ້ນຂະໜາດນ້ອຍໄປໄວ້ທາງເທິງຂອງໜ້າຈໍ</string>
   <string name="morphe_miniplayer_type_title">ປະເພດເຄື່ອງຫຼິ້ນຂະໜາດນ້ອຍ</string>
+  <string name="morphe_miniplayer_type_ai_hint">ເຄື່ອງຫຼິ້ນວິດີໂອລອຍຂະໜາດນ້ອຍ ທີ່ຈະປາກົດຂຶ້ນເມື່ອທ່ານອອກຈາກວິດີໂອ ຫຼື ເລື່ອນໜ້າຈໍອອກຈາກວິດີໂອ</string>
   <string name="morphe_miniplayer_type_entry_0">ປິດການໃຊ້ງານ</string>
   <string name="morphe_miniplayer_type_entry_1">ຄ່າເລີ່ມຕົ້ນ</string>
   <string name="morphe_miniplayer_type_entry_2">ແບບລຽບງ່າຍ</string>
@@ -1602,6 +1646,7 @@ Second \"item\" text"</string>
   <string name="morphe_override_youtube_music_buttons_summary">ເປີດແອັບເພງທີ່ທ່ານມັກ ແທນທີ່ແອັບ YouTube Music ທີ່ຕິດຕັ້ງມາພ້ອມກັບເຄື່ອງ</string>
   <!-- layout.niconicocomments.niconicoCommentsPatch -->
   <string name="morphe_niconico_comments_screen_title">ຄຳຄິດເຫັນແບບ Niconico</string>
+  <string name="morphe_niconico_comments_screen_ai_hint">ສະແດງ danmaku ຫຼື ຂໍ້ຄວາມແຊັດແບບເລື່ອນເປັນລູກປືນ ທີ່ປິວຜ່ານໜ້າຈໍວິດີໂອ</string>
   <string name="morphe_niconico_comments_screen_summary">ສະແດງແຊັດສົດ ແລະ ການຫຼິ້ນແຊັດຄືນໃໝ່ເປັນຄຳຄິດເຫັນທີ່ເລື່ອນຜ່ານວິດີໂອ</string>
   <string name="morphe_niconico_comments_summary">ສະແດງປຸ່ມຊ້ອນທັບໃນເຄື່ອງຫຼິ້ນວິດີໂອ. ແຕະເພື່ອສະແດງ ຫຼື ຊ່ອນຄຳຄິດເຫັນ, ແຕະຄ້າງໄວ້ສຳລັບການຕັ້ງຄ່າແບບດ່ວນ</string>
   <string name="morphe_niconico_comments_display_area_title">ພື້ນທີ່ສະແດງຜົນ</string>
@@ -1651,6 +1696,7 @@ Second \"item\" text"</string>
   <string name="morphe_restore_original_titles_loading">ກຳລັງໂຫຼດຫົວຂໍ້…</string>
   <!-- layout.playbackinfeeds.playbackInFeedsPatch -->
   <string name="morphe_playback_in_feeds_title">ການຫຼິ້ນໃນຟີດ</string>
+  <string name="morphe_playback_in_feeds_ai_hint">ວິດີໂອໃນຟີດຈະເລີ່ມຫຼິ້ນໂດຍອັດຕະໂນມັດ ໃນຂະນະທີ່ທ່ານເລື່ອນເບິ່ງ</string>
   <string name="morphe_playback_in_feeds_entry_always_on">ເປີດຕະຫຼອດ</string>
   <string name="morphe_playback_in_feeds_entry_wifi_only">ສະເພາະ Wi-Fi ເທົ່ານັ້ນ</string>
   <string name="morphe_playback_in_feeds_entry_off">ປິດ</string>
@@ -1663,6 +1709,7 @@ Second \"item\" text"</string>
   <string name="morphe_disable_fullscreen_gestures_title">ທ່າທາງໜ້າຈໍເຕັມ</string>
   <string name="morphe_disable_fullscreen_gestures_summary">ທ່າທາງຂອງເຄື່ອງຫຼິ້ນໃນໂໝດເຕັມຈໍ</string>
   <string name="morphe_disable_fullscreen_pulled_up_gesture_title">ປິດການໃຊ້ທ່າທາງປັດຂຶ້ນໃນແນວຕັ້ງ</string>
+  <string name="morphe_disable_fullscreen_pulled_up_gesture_ai_hint">ການປັດຂຶ້ນໃນໂໝດເຕັມຈໍ ຈະເປີດລາຍການວິດີໂອອື່ນໆ</string>
   <string name="morphe_disable_fullscreen_sliding_down_gesture_title">ປິດການໃຊ້ທ່າທາງປັດລົງໃນແນວຕັ້ງ</string>
   <string name="morphe_disable_fullscreen_zoom_gesture_title">ປິດການນຳໃຊ້ທ່າທາງໜີບເພື່ອຊູມ</string>
   <string name="morphe_restore_pinch_to_zoom_title">ກູ້ຄືນການໃຊ້ສອງນິ້ວເພື່ອຊູມ</string>
@@ -1683,6 +1730,7 @@ Second \"item\" text"</string>
   <string name="morphe_fullscreen_video_alignment_button_title">ສະແດງປຸ່ມຈັດຕຳແໜ່ງວິດີໂອ</string>
   <string name="morphe_fullscreen_video_alignment_button_summary">ແຕະເພື່ອປ່ຽນລະຫວ່າງ ດ້ານເທິງ, ກາງ, ແລະ ດ້ານລຸ່ມ ໃນໂໝດເຕັມຈໍ</string>
   <string name="morphe_fullscreen_video_scale_title">ຂະໜາດວິດີໂອເຕັມຈໍ</string>
+  <string name="morphe_fullscreen_video_scale_ai_hint">ຊູມ ຫຼື ຕັດຂອບ ເພື່ອລຶບແຖບສີດໍາ ແລະ ໃຫ້ວິດີໂອເຕັມໜ້າຈໍ</string>
   <string name="morphe_fullscreen_video_scale_entry_default">ຄ່າເລີ່ມຕົ້ນ</string>
   <string name="morphe_fullscreen_video_scale_entry_stretch">ຢືດ (ເຕັມຈໍ)</string>
   <string name="morphe_fullscreen_video_scale_entry_zoom">ຊູມ (ຕັດໃຫ້ເຕັມ)</string>
@@ -1692,6 +1740,7 @@ Second \"item\" text"</string>
   <string name="morphe_fullscreen_video_scale_button_fullscreen_only_summary">ເຊື່ອງປຸ່ມປັບຂະໜາດວິດີໂອໃນເຄື່ອງຫຼິ້ນແນວຕັ້ງ</string>
   <!-- layout.player.fullscreen.openVideosFullscreenPatch -->
   <string name="morphe_open_videos_fullscreen_title">ເປີດວິດີໂອໃນໂໝດເຕັມຈໍ</string>
+  <string name="morphe_open_videos_fullscreen_ai_hint">ເລີ່ມຫຼິ້ນທຸກວິດີໂອໃນໂໝດເຕັມຈໍ ແນວນອນ</string>
   <string name="morphe_open_videos_fullscreen_entry_1">ປິດການໃຊ້ງານ</string>
   <string name="morphe_open_videos_fullscreen_entry_3">ແນວນອນ</string>
   <!-- layout.player.icons.playerIconStylePatch -->
@@ -1753,6 +1802,7 @@ Second \"item\" text"</string>
   <string name="morphe_shorts_icon_style_title">ຮູບແບບໄອຄອນ Shorts</string>
   <!-- layout.shortsincognito.enableShortsIncognitoScrollingPatch -->
   <string name="morphe_enable_shorts_incognito_scrolling_title">ເປີດໃຊ້ການເລື່ອນໃນໂໝດບໍ່ລະບຸຕົວຕົນ</string>
+  <string name="morphe_enable_shorts_incognito_scrolling_ai_hint">ເບິ່ງ Shorts ໂດຍບໍ່ເພີ່ມພວກມັນເຂົ້າໃນປະຫວັດການເບິ່ງຂອງທ່ານ</string>
   <string name="morphe_enable_shorts_incognito_scrolling_summary">ສະແດງ Shorts ທີ່ແນະນຳໃນຂະນະທີ່ຢູ່ໃນໂໝດບໍ່ລະບຸຕົວຕົນ ໂດຍບໍ່ໃຊ້ປະຫວັດການເບິ່ງຂອງທ່ານ</string>
   <!-- layout.shortsnoresume.disableShortsResumingOnStartupPatch -->
   <string name="morphe_disable_shorts_resuming_on_startup_title">ປິດການດຳເນີນການຕໍ່ໃນຕອນເລີ່ມຕົ້ນ</string>
@@ -1763,6 +1813,7 @@ Second \"item\" text"</string>
   <string name="morphe_shorts_player_type_shorts">ເຄື່ອງຫຼິ້ນ Shorts</string>
   <!-- layout.snackbar.snackbarPatch -->
   <string name="morphe_snackbar_screen_title">ສະແນັກບາ</string>
+  <string name="morphe_snackbar_screen_ai_hint">ປັບແຕ່ງ ຫຼື ລຶບແຖບການແຈ້ງເຕືອນນ້ອຍໆ ທີ່ປະກົດຂຶ້ນຢູ່ດ້ານລຸ່ມຂອງໜ້າຈໍ</string>
   <string name="morphe_snackbar_screen_summary">ເຊື່ອງ snackbars ຫຼື ປ່ຽນສີ ແລະ ຮູບຊົງຂອງພວກມັນ</string>
   <string name="morphe_custom_snackbar_color_dark_title">ສີພື້ນຫຼັງຂອງຮູບແບບມືດ</string>
   <string name="morphe_custom_snackbar_color_dark_summary">ສີພື້ນຫຼັງຂອງ snackbars ໃນຮູບແບບມືດ. ຂໍ້ຄວາມຈະເປັນສີດຳ ຫຼື ສີຂາວ ຂຶ້ນກັບວ່າສີໃດອ່ານງ່າຍກວ່າ</string>
@@ -1774,6 +1825,7 @@ Second \"item\" text"</string>
   <string name="morphe_custom_snackbar_theme_title">Snackbar ແບບກຳໜົດເອງ</string>
   <string name="morphe_custom_snackbar_theme_summary">Snackbar ຈະໃຊ້ສີ ແລະ ຄວາມມົນຂອງມຸມລຸ່ມນີ້ ແທນທີ່ຈະໃຊ້ສີຂອງຮູບແບບທີ່ກົງກັນຂ້າມ</string>
   <string name="morphe_hide_snackbar_title">ເຊື່ອງ snackbar</string>
+  <string name="morphe_hide_snackbar_ai_hint">ແຖບຂໍ້ຄວາມນ້ອຍໆ ທີ່ປະກົດຂຶ້ນຢູ່ດ້ານລຸ່ມ, ເຊັ່ນ \'ບັນທຶກໄວ້ເບິ່ງພາຍຫຼັງ\'</string>
   <!-- layout.startpage.changeStartPagePatch -->
   <string name="morphe_change_start_page_entry_all_subscriptions">ການຕິດຕາມທັງໝົດ</string>
   <string name="morphe_change_start_page_entry_browse">ຊອກຫາຊ່ອງ</string>
@@ -1795,6 +1847,7 @@ Second \"item\" text"</string>
   <string name="morphe_fix_status_bar_layout_title">ແກ້ໄຂແຖບສະຖານະທີ່ປິດບັງແຖບດ້ານເທິງ</string>
   <string name="morphe_fix_status_bar_layout_summary">ຮັກສາຮູບແບບຂອງແຖບສະຖານະໃຫ້ຄົງທີ່ ເພື່ອບໍ່ໃຫ້ມັນປິດບັງແຖບດ້ານເທິງ ແລະ ບໍ່ໃຫ້ມີຊ່ອງວ່າງເປົ່າຢູ່ເໜືອເຄື່ອງຫຼິ້ນ. ປິດຟັງຊັນນີ້ ຫາກແອັບມີບັນຫາ ຫຼື ແຖບດ້ານເທິງສະແດງຜົນຜິດພາດ</string>
   <string name="morphe_hide_status_bar_title">ເຊື່ອງແຖບສະຖານະ</string>
+  <string name="morphe_hide_status_bar_ai_hint">ເຊື່ອງແຖບລະບົບຢູ່ດ້ານເທິງ ທີ່ມີໂມງ, ແບັດເຕີຣີ ແລະ ການແຈ້ງເຕືອນ</string>
   <string name="morphe_hide_status_bar_summary">ເຊື່ອງແຖບສະຖານະຂອງລະບົບ. ປັດລົງຈາກຂອບເທິງເພື່ອສະແດງມັນຊົ່ວຄາວ</string>
   <string name="morphe_hide_status_bar_avoid_cutout_title">ໃຫ້ເຄື່ອງຫຼິ້ນວິດີໂອຢູ່ລຸ່ມສ່ວນທີ່ຖືກຕັດຂອງໜ້າຈໍ</string>
   <string name="morphe_hide_status_bar_avoid_cutout_summary">ຍ້າຍເຄື່ອງຫຼິ້ນວິດີໂອແນວຕັ້ງໃຫ້ຢູ່ລຸ່ມສ່ວນທີ່ຖືກຕັດຂອງໜ້າຈໍ ເມື່ອແຖບສະຖານະຖືກເຊື່ອງໄວ້, ເຊິ່ງຈະເຮັດໃຫ້ມີແຖບວ່າງຢູ່ດ້ານເທິງ. ປິດຟັງຊັນນີ້ເພື່ອໃຫ້ວິດີໂອເຕັມໜ້າຈໍຢູ່ເບື້ອງຫຼັງສ່ວນທີ່ຖືກຕັດ</string>
@@ -1804,6 +1857,7 @@ Second \"item\" text"</string>
   <string name="morphe_gradient_loading_screen_title">ເປີດໃຊ້ໜ້າຈໍໂຫຼດແບບໄລ່ສີ</string>
   <string name="morphe_gradient_loading_screen_summary">ສະແດງພື້ນຫຼັງແບບໄລ່ສີໃນໜ້າຈໍກຳລັງໂຫລດ ແທນທີ່ຈະເປັນສີດຽວ</string>
   <string name="morphe_seekbar_custom_color_title">ເປີດໃຊ້ສີແຖບເລື່ອນທີ່ກຳນົດເອງ</string>
+  <string name="morphe_seekbar_custom_color_ai_hint">ສີຂອງແຖບຄວາມຄືບໜ້າຂອງວິດີໂອ, ເຊິ່ງໂດຍທົ່ວໄປແມ່ນສີແດງ</string>
   <string name="morphe_seekbar_custom_color_invalid">ຄ່າສີຂອງ seekbar ບໍ່ຖືກຕ້ອງ</string>
   <string name="morphe_seekbar_custom_color_accent_title">ສີເນັ້ນຂອງແຖບເລື່ອນ</string>
   <string name="morphe_seekbar_custom_color_accent_summary">ຕັ້ງຄ່າສີສຳຮອງຂອງແຖບຄວາມຄືບໜ້າຂອງວິດີໂອ</string>
@@ -1838,6 +1892,7 @@ Second \"item\" text"</string>
   <string name="morphe_searchbar_type_entry_extra_wide">ກວ້າງພິເສດ</string>
   <!-- misc.aislist.aiSListPatch -->
   <string name="morphe_hide_aislist_screen_title">ຕົວຕອງຊ່ອງ AI</string>
+  <string name="morphe_hide_aislist_screen_ai_hint">ບລັອກ slop ແລະ ສຽງ ຫຼື ພາບທີ່ສ້າງຂຶ້ນໂດຍສັງເຄາະ ໂດຍໃຊ້ຖານຂໍ້ມູນ AiSList</string>
   <string name="morphe_hide_aislist_screen_summary">ເຊື່ອງວິດີໂອຈາກຊ່ອງທີ່ຖືກໝາຍວ່າເປັນເນື້ອຫາທີ່ສ້າງໂດຍ AI ໂດຍລາຍການຊຸມຊົນ AiSList</string>
   <string name="morphe_aislist_submit_title">ລາຍງານຊ່ອງ AI</string>
   <string name="morphe_aislist_submit_dialog_message">"ສົ່ງ %s ໄປຍັງ AiSList ໂດຍໃຊ້ວິດີໂອນີ້ເປັນຫຼັກຖານ?
@@ -1890,6 +1945,7 @@ Second \"item\" text"</string>
   <string name="morphe_auto_pause_on_screen_lock_always">ຢຸດຊົ່ວຄາວສະເໝີເມື່ອລັອກ</string>
   <string name="morphe_auto_pause_on_screen_lock_except_wireless">ຢຸດຊົ່ວຄາວ ຍົກເວັ້ນແຕ່ເຊື່ອມຕໍ່ສຽງແບບໄຮ້ສາຍ</string>
   <string name="morphe_remove_background_playback_restrictions_title">ເອົາຂໍ້ຈຳກັດການຫຼິ້ນເບື້ອງຫຼັງອອກ</string>
+  <string name="morphe_remove_background_playback_restrictions_ai_hint">ໃຫ້ສຽງດັງຕໍ່ເນື່ອງໃນຂະນະທີ່ປິດໜ້າຈໍ, ໃນຂະນະທີ່ລັອກໂທລະສັບ, ຫຼື ຫຼັງຈາກສະຫຼັບໄປໃຊ້ແອັບອື່ນ</string>
   <string name="morphe_shorts_disable_background_playback_title">ປິດການຫຼິ້ນເບື້ອງຫຼັງ</string>
   <!-- misc.debugging.enableDebuggingPatch -->
   <string name="morphe_debug_save_push_notifications_title">ບັນທຶກການແຈ້ງເຕືອນ push</string>
@@ -1926,8 +1982,12 @@ Second \"item\" text"</string>
   <!-- misc.playercontrols.legacyPlayerControlsPatch -->
   <string name="morphe_restore_old_player_buttons_title">ກູ້ຄືນຮູບແບບປຸ່ມເຄື່ອງຫຼິ້ນແບບເກົ່າ</string>
   <string name="morphe_restore_old_player_buttons_summary">ປ່ຽນປຸ່ມຄວບຄຸມເຄື່ອງຫຼິ້ນວິດີໂອແບບໜາ ໃຫ້ກັບໄປເປັນຮູບແບບທີ່ບາງກວ່າໃນສະບັບກ່ອນ</string>
+  <!-- misc.privacy.disablePostHistoryPatch -->
+  <string name="morphe_disable_post_history_title">ປິດການໃຊ້ງານປະຫວັດໂພສ</string>
+  <string name="morphe_disable_post_history_summary">ໂພສຊຸມຊົນທີ່ທ່ານເປີດ ຫຼື ເລື່ອນຜ່ານ ຈະບໍ່ຖືກເພີ່ມເຂົ້າໃນປະຫວັດ YouTube ຂອງທ່ານ</string>
   <!-- misc.privacy.ghostplay.ghostPlayPatch -->
   <string name="morphe_ghost_play_screen_title">ໂໝດຜີດຸ</string>
+  <string name="morphe_ghost_play_screen_ai_hint">ການຫຼິ້ນແບບບໍ່ລະບຸຕົວຕົນສ່ວນຕົວ ທີ່ຈະບໍ່ເກັບປະຫວັດການເບິ່ງ ແລະ ຂໍ້ສະເໜີໃນ feed ຂອງທ່ານ</string>
   <string name="morphe_ghost_play_screen_summary">ເບິ່ງວິດີໂອໂດຍບໍ່ສົ່ງຜົນກະທົບຕໍ່ປະຫວັດການເບິ່ງ ຫຼື ຄຳແນະນຳ</string>
   <string name="morphe_ghost_play_anonymize_requests_title">ປິດບັງຕົວຕົນຂອງຄຳຮ້ອງຂໍການຫຼິ້ນ</string>
   <string name="morphe_ghost_play_anonymize_requests_summary">ຕັດສ່ວນຫົວຂອງບັນຊີອອກຈາກການຫຼິ້ນແບບ ghost ແລະ ການຮ້ອງຂໍເຫດການ ເພື່ອການແຍກທີ່ເຂັ້ມງວດຂຶ້ນ. ຟີເຈີທີ່ຈຳກັດອາຍຸ, ສຳລັບສະມາຊິກເທົ່ານັ້ນ, ແລະ Premium ຈະບໍ່ສາມາດນຳໃຊ້ໄດ້ໃນຂະນະທີ່ເປີດໃຊ້ງານ</string>
@@ -1958,6 +2018,7 @@ Second \"item\" text"</string>
   <string name="morphe_ghost_play_channels_tab_saved">ເພີ່ມແລ້ວ (%s)</string>
   <string name="morphe_ghost_play_channels_tab_search">ຄົ້ນຫາ &amp; ເພີ່ມ</string>
   <string name="morphe_ghost_play_enabled_title">ເປີດໃຊ້ໂໝດ Ghost</string>
+  <string name="morphe_ghost_play_enabled_ai_hint">ການເບິ່ງແບບບໍ່ລະບຸຕົວຕົນ: ເບິ່ງໂດຍທີ່ບໍ່ບັນທຶກລົງໃນປະຫວັດການເບິ່ງຂອງທ່ານ</string>
   <string name="morphe_ghost_play_enabled_summary">ອະນຸຍາດໃຫ້ເບິ່ງວິດີໂອ, Shorts, ການຄົ້ນຫາ, ຊ່ອງ ທີ່ເລືອກ ຫຼື ທັງໝົດຂອງເຊດຊັນ ໂດຍບໍ່ມີຜົນກະທົບຕໍ່ປະຫວັດການເບິ່ງ ຫຼື ການແນະນຳ</string>
   <string name="morphe_ghost_play_external_links_title">ວິດີໂອທີ່ເປີດຈາກແອັບອື່ນ</string>
   <string name="morphe_ghost_play_external_links_entry_normal">ເປີດແບບປົກກະຕິ</string>
@@ -2056,6 +2117,7 @@ Second \"item\" text"</string>
   <string name="morphe_spoof_app_version_target_entry_20_13">20.13.41 - ຄືນຄ່າຊື່ຊ່ອງລຸ່ມເຄື່ອງຫຼິ້ນວິດີໂອ</string>
   <!-- misc.spoof.dimensions.spoofDeviceDimensionsPatch -->
   <string name="morphe_spoof_device_dimensions_title">ປອມແປງຂະໜາດຂອງອຸປະກອນ</string>
+  <string name="morphe_spoof_device_dimensions_ai_hint">ປອມຄວາມລະອຽດຂອງໜ້າຈໍໃຫ້ໃຫຍ່ຂຶ້ນ ເພື່ອໃຫ້ YouTube ສະເໜີຕົວເລືອກການຫຼິ້ນແບບ 1440p ຫຼື 4K</string>
   <string name="morphe_spoof_device_dimensions_summary">ການເປີດໃຊ້ງານສິ່ງນີ້ສາມາດປົດລັອກຄຸນນະພາບວິດີໂອທີ່ສູງຂຶ້ນ</string>
   <string name="morphe_spoof_device_dimensions_user_dialog_message">ການເປີດໃຊ້ສິ່ງນີ້ອາດເຮັດໃຫ້ການຫຼິ້ນວິດີໂອກະຕຸກ, ແບັດເຕີຣີໝົດໄວຂຶ້ນ, ແລະ ມີຜົນກະທົບດ້ານລົບອື່ນໆທີ່ບໍ່ທັນຮູ້</string>
   <!-- misc.spoof.spoofVideoStreamsPatch -->
@@ -2106,12 +2168,14 @@ Second \"item\" text"</string>
   <string name="morphe_channel_whitelist_channel_removed">ລຶບຊ່ອງອອກຈາກລາຍການອະນຸຍາດແລ້ວ</string>
   <!-- video.buffer.playbackBufferPatch -->
   <string name="morphe_playback_buffer_size_title">ຂະໜາດບັບເຟີການຫຼິ້ນ</string>
+  <string name="morphe_playback_buffer_size_ai_hint">ຄວບຄຸມປະລິມານການໂຫຼດວິດີໂອລ່ວງໜ້າ ເພື່ອຫຼຸດຜ່ອນການບັບເຟີ ຫຼື ປະຢັດຂໍ້ມູນມືຖື</string>
   <string name="morphe_playback_buffer_size_entry_default">ຄ່າເລີ່ມຕົ້ນ</string>
   <string name="morphe_playback_buffer_size_entry_low">ຕ່ຳ</string>
   <string name="morphe_playback_buffer_size_entry_medium">ປານກາງ</string>
   <string name="morphe_playback_buffer_size_entry_maximum">ສູງສຸດ</string>
   <!-- video.codecs.disableVideoCodecsPatch -->
   <string name="morphe_disable_hdr_video_title">ປິດການໃຊ້ງານວິດີໂອ HDR</string>
+  <string name="morphe_disable_hdr_video_ai_hint">ວິດີໂອ HDR ເບິ່ງສว่างເກີນໄປ, ສີຈືດ ຫຼື ສີຜິດພ້ຽນ</string>
   <string name="morphe_force_hdr_video_title">ບັງຄັບວິດີໂອ HDR</string>
   <string name="morphe_force_hdr_video_summary">ບັງຄັບໃຫ້ແອັບຮັບຮູ້ວ່າອຸປະກອນນີ້ຮອງຮັບ HDR</string>
   <string name="morphe_force_hdr_video_user_dialog_message">"ໃຊ້ສິ່ງນີ້ຖ້າການຖອດລະຫັດ HDR ໃຊ້ງານໄດ້ ແຕ່ YouTube ບໍ່ສະເໜີ HDR, ເຊັ່ນ ອຸປະກອນ HyperOS ບາງລຸ້ນທີ່ເຊື່ອງ HLG.
@@ -2121,6 +2185,7 @@ Second \"item\" text"</string>
 • ການຫຼິ້ນອາດຈະລົ້ມເຫຼວ ຖ້າຕົວຖອດລະຫັດບໍ່ສາມາດຈັດການ HDR ໄດ້
 • HDR ຍັງຂຶ້ນກັບການປອມແປງ stream ວິດີໂອຂອງ client"</string>
   <string name="morphe_video_codec_title">ໂຄເດັກວິດີໂອ</string>
+  <string name="morphe_video_codec_ai_hint">ເລືອກຮູບແບບວິດີໂອທີ່ເບົາກວ່າ ເພື່ອປະຢັດແບັດເຕີຣີ ແລະ ຫຼຸດຜ່ອນຄວາມຮ້ອນ</string>
   <string name="morphe_video_codec_entry_default">ຄ່າເລີ່ມຕົ້ນ</string>
   <string name="morphe_video_codec_user_dialog_message">"VP9
 • ສາມາດປັບປຸງອາຍຸການໃຊ້ງານແບັດເຕີຣີ ແລະ ແກ້ໄຂການຕິດຂັດຂອງການຫຼິ້ນ
@@ -2153,6 +2218,7 @@ AVC (H.264)
   <string name="morphe_advanced_video_quality_menu_summary">ຂ້າມເມນູເລືອກຄຸນນະພາບ ແລະ ເປີດເມນູຄຸນນະພາບຂັ້ນສູງໂດຍກົງ</string>
   <!-- video.quality.hidePremiumVideoQualityPatch -->
   <string name="morphe_hide_premium_video_quality_title">ເຊື່ອງຕົວເລືອກຄຸນນະພາບ Premium</string>
+  <string name="morphe_hide_premium_video_quality_ai_hint">ລຶບລາຍການອັດຕາບິດແບບປັບປຸງ 1080p ທີ່ຕ້ອງມີການສະໝັກສະມາຊິກແບບເສຍເງິນ</string>
   <!-- video.quality.rememberVideoQualityPatch -->
   <string name="morphe_remember_shorts_quality_last_selected_title">ຈື່ຄຸນນະພາບ Shorts</string>
   <string name="morphe_remember_shorts_quality_last_selected_summary">ນຳໃຊ້ການເລືອກຄຸນນະພາບດ້ວຍຕົນເອງຂອງທ່ານກັບທຸກໆ Shorts ໃນອະນາຄົດ</string>
@@ -2324,6 +2390,7 @@ AVC (H.264)
   <string name="morphe_custom_playback_speeds_parse_exception">ຄວາມໄວໃນການຫຼິ້ນແບບກຳນົດເອງບໍ່ຖືກຕ້ອງ</string>
   <string name="morphe_custom_speed_menu_title">ເມນູຄວາມໄວໃນການຫຼິ້ນແບບກຳນົດເອງ</string>
   <string name="morphe_enable_playback_audio_pitch_controls_title">ເປີດໃຊ້ການຄວບຄຸມລະດັບສຽງ</string>
+  <string name="morphe_enable_playback_audio_pitch_controls_ai_hint">ສຽງເວົ້າຈະມີໂທນສູງ ຫຼື ຄືກັບສຽງກະຮອກ ເມື່ອເພີ່ມຄວາມໄວ</string>
   <string name="morphe_playback_audio_time_stretching_title">ການຍືດເວລາຂອງສຽງ</string>
   <string name="morphe_playback_audio_time_stretching_summary">ອະນຸຍາດໃຫ້ຕັ້ງຄ່າຄວາມໄວ ແລະ ລະດັບສຽງແຍກກັນ, ເຊິ່ງອາດເຮັດໃຫ້ເກີດສຽງລົບກວນ</string>
   <string name="morphe_restore_old_speed_menu_title">ຄືນຄ່າເມນູຄວາມໄວໃນການຫຼິ້ນແບບເກົ່າ</string>
@@ -2364,6 +2431,7 @@ AVC (H.264)
   <string name="morphe_shorts_playback_speed_flyout_button_summary">ເພີ່ມລາຍການຄວາມໄວໃນການຫຼິ້ນລົງໃນເມນູເຄື່ອງຫຼິ້ນ Shorts</string>
   <!-- video.voiceovertranslation.voiceOverTranslationPatch -->
   <string name="morphe_vot_screen_title">ການແປແບບພາກສຽງ</string>
+  <string name="morphe_vot_screen_ai_hint">ພາກສຽງວິດີໂອຕ່າງປະເທດ ໂດຍການອ່ານຄຳບຳລາງທີ່ຖືກແປແລ້ວດ້ວຍ TTS</string>
   <string name="morphe_vot_screen_summary">ອ່ານຄຳບັນຍາຍວິດີໂອອອກສຽງໂດຍໃຊ້ລະບົບປ່ຽນຂໍ້ຄວາມເປັນສຽງໃນເຄື່ອງ, ເຊິ່ງຈະເຮັດວຽກສອດຄ່ອງກັບການຫຼິ້ນວິດີໂອ</string>
   <string name="morphe_vot_caption_language_title">ພາສາ</string>
   <string name="morphe_vot_cost_free">ຟຣີ</string>
@@ -2446,4 +2514,75 @@ AVC (H.264)
   <string name="morphe_export_transcript_error">ບໍ່ສາມາດບັນທຶກບົດຖອດຄວາມໄດ້</string>
   <string name="morphe_captions_about_community_ass_summary">ແທຣັກຊຸມຊົນ ASS/SSA ໃຊ້ libass ສຳລັບຮູບແບບ ແລະ ແອນິເມຊັນທີ່ຖືກສ້າງຂຶ້ນ. ການຈັດວາງຂອງພວກມັນຈະປະຕິບັດຕາມສະຄຣິບ ແທນທີ່ຈະເປັນການຄວບຄຸມຮູບລັກສະນະປົກກະຕິ. ຟອນທີ່ຫາຍໄປອາດເຮັດໃຫ້ຜົນລັບປ່ຽນແປງ. ຖ້າບໍ່ສາມາດໂຫຼດໄລບຣາຣີທ້ອງຖິ່ນໄດ້, ເຊັ່ນໃນບາງການຕິດຕັ້ງ root, ແທຣັກເຫຼົ່ານີ້ຈະບໍ່ຖືກສະແດງລາຍຊື່.</string>
   <!-- misc.assistant.settingsAssistantPatch -->
+  <string name="morphe_settings_assistant_hint">ຕົວຢ່າງ: ຊ່ອນ Shorts, ຂ້າມສ່ວນທີ່ໄດ້ຮັບການອຸປະຖຳ, ຢຸດການຫຼິ້ນວິດີໂອອັດຕະໂນມັດ</string>
+  <string name="morphe_settings_assistant_offtopic_note">ຂ້ອຍພົບພຽງແຕ່ການຕັ້ງຄ່າເພື່ອປັບແຕ່ງ ແລະ ດັດແກ້ແອັບ YouTube ເທົ່ານັ້ນ. ລອງໃຊ້ຄຳສັ່ງເຊັ່ນ \"ຊ່ອນ Shorts\" ຫຼື \"ຂ້າມສ່ວນທີ່ໄດ້ຮັບການອຸປະຖຳ\".</string>
+  <string name="morphe_youtube_builtin_appearance_title">ຮູບລັກສະນະ</string>
+  <string name="morphe_youtube_builtin_appearance_path">ການຕັ້ງຄ່າ &gt; ທົ່ວໄປ &gt; ຮູບລັກສະນະ</string>
+  <string name="morphe_youtube_builtin_appearance_does">ເລືອກຮູບແບບສີອ່ອນ ຫຼື ສີເຂັ້ມ, ຫຼື ໃຫ້ເປັນໄປຕາມໂທລະສັບຂອງທ່ານ.</string>
+  <string name="morphe_youtube_builtin_playback_in_feeds_title">ການຫຼິ້ນໃນຟີດ</string>
+  <string name="morphe_youtube_builtin_playback_in_feeds_path">ການຕັ້ງຄ່າ &gt; ທົ່ວໄປ &gt; ການຫຼິ້ນໃນຟີດ</string>
+  <string name="morphe_youtube_builtin_playback_in_feeds_does">ເລືອກວ່າຈະໃຫ້ວິດີໂອຫຼິ້ນໃນຂະນະທີ່ທ່ານເລື່ອນເບິ່ງຟີດຫຼືບໍ່.</string>
+  <string name="morphe_youtube_builtin_rotate_shorts_title">ໝຸນ Shorts</string>
+  <string name="morphe_youtube_builtin_rotate_shorts_path">ການຕັ້ງຄ່າ &gt; ທົ່ວໄປ &gt; ໝຸນ Shorts</string>
+  <string name="morphe_youtube_builtin_rotate_shorts_does">ສະແດງ Shorts ໃນແນວນອນເມື່ອທ່ານໝຸນໂທລະສັບຂອງທ່ານ.</string>
+  <string name="morphe_youtube_builtin_location_title">ສະຖານທີ່</string>
+  <string name="morphe_youtube_builtin_location_path">ການຕັ້ງຄ່າ &gt; ທົ່ວໄປ &gt; ສະຖານທີ່</string>
+  <string name="morphe_youtube_builtin_location_does">ປ່ຽນປະເທດທີ່ YouTube ສະແດງເນື້ອຫາໃຫ້.</string>
+  <string name="morphe_youtube_builtin_restricted_mode_title">ໂໝດຈຳກັດ</string>
+  <string name="morphe_youtube_builtin_restricted_mode_path">ການຕັ້ງຄ່າ &gt; ທົ່ວໄປ &gt; ໂໝດຈຳກັດ</string>
+  <string name="morphe_youtube_builtin_restricted_mode_does">ເຊື່ອງວິດີໂອທີ່ອາດມີເນື້ອຫາສຳລັບຜູ້ໃຫຍ່ໃນອຸປະກອນນີ້.</string>
+  <string name="morphe_youtube_builtin_stats_for_nerds_title">ເປີດໃຊ້ງານສະຖິຕິສຳລັບນັກວິຊາການ</string>
+  <string name="morphe_youtube_builtin_stats_for_nerds_path">ການຕັ້ງຄ່າ &gt; ທົ່ວໄປ &gt; ເປີດໃຊ້ງານສະຖິຕິສຳລັບນັກວິຊາການ</string>
+  <string name="morphe_youtube_builtin_stats_for_nerds_does">ເພີ່ມສະຖິຕິທາງດ້ານເຕັກນິກຂອງວິດີໂອລົງໃນເມນູຂອງເຄື່ອງຫຼິ້ນ.</string>
+  <string name="morphe_youtube_builtin_autoplay_next_title">ຫຼິ້ນວິດີໂອຖັດໄປໂດຍອັດຕະໂນມັດ</string>
+  <string name="morphe_youtube_builtin_autoplay_next_path">ການຕັ້ງຄ່າ &gt; ການຫຼິ້ນ &gt; ຫຼິ້ນວິດີໂອຖັດໄປໂດຍອັດຕະໂນມັດ</string>
+  <string name="morphe_youtube_builtin_autoplay_next_does">ຫຼິ້ນວິດີໂອທີ່ແນະນຳເມື່ອວິດີໂອປັດຈຸບັນສິ້ນສຸດລົງ.</string>
+  <string name="morphe_youtube_builtin_double_tap_seek_title">ແຕະສອງຄັ້ງເພື່ອເລື່ອນໄປຫາ</string>
+  <string name="morphe_youtube_builtin_double_tap_seek_path">ການຕັ້ງຄ່າ &gt; ການຫຼິ້ນ &gt; ແຕະສອງຄັ້ງເພື່ອເລື່ອນໄປຫາ</string>
+  <string name="morphe_youtube_builtin_double_tap_seek_does">ກຳນົດຈຳນວນວິນາທີທີ່ຈະຂ້າມເມື່ອແຕະສອງຄັ້ງ.</string>
+  <string name="morphe_youtube_builtin_zoom_to_fill_title">ຊູມໃຫ້ເຕັມຈໍ</string>
+  <string name="morphe_youtube_builtin_zoom_to_fill_path">ການຕັ້ງຄ່າ &gt; ການຫຼິ້ນຄືນ &gt; ຊູມໃຫ້ເຕັມໜ້າຈໍ</string>
+  <string name="morphe_youtube_builtin_zoom_to_fill_does">ຊູມວິດີໂອໃຫ້ເຕັມໜ້າຈໍສະເໝີໃນໂໝດໜ້າຈໍເຕັມ.</string>
+  <string name="morphe_youtube_builtin_picture_in_picture_title">ຮູບພາບໃນຮູບພາບ</string>
+  <string name="morphe_youtube_builtin_picture_in_picture_path">ການຕັ້ງຄ່າ &gt; ການຫຼິ້ນຄືນ &gt; ຮູບພາບໃນຮູບພາບ</string>
+  <string name="morphe_youtube_builtin_picture_in_picture_does">ຫຼິ້ນຕໍ່ໃນໜ້າຕ່າງນ້ອຍເມື່ອທ່ານອອກຈາກແອັບ.</string>
+  <string name="morphe_youtube_builtin_captions_title">ຄຳບັນຍາກຳກັບ</string>
+  <string name="morphe_youtube_builtin_captions_path">ການຕັ້ງຄ່າ &gt; ຄຳບັນຍາງ</string>
+  <string name="morphe_youtube_builtin_captions_does">ເປີດໃຊ້ຄຳບັນຍາງ ແລະ ຕັ້ງຄ່າຂະໜາດ ແລະ ຮູບແບບຂອງມັນ.</string>
+  <string name="morphe_youtube_builtin_data_saving_title">ໂໝດປະຢັດຂໍ້ມູນ</string>
+  <string name="morphe_youtube_builtin_data_saving_path">ການຕັ້ງຄ່າ &gt; ການປະຢັດຂໍ້ມູນ &gt; ໂໝດປະຢັດຂໍ້ມູນ</string>
+  <string name="morphe_youtube_builtin_data_saving_does">ປັບການຕັ້ງຄ່າເພື່ອໃຊ້ຂໍ້ມູນມືຖືໃຫ້ໜ້ອຍລົງ.</string>
+  <string name="morphe_youtube_builtin_video_quality_title">ການຕັ້ງຄ່າຄວາມມັກດ້ານຄຸນນະພາບຂອງວິດີໂອ</string>
+  <string name="morphe_youtube_builtin_video_quality_path">ການຕັ້ງຄ່າ &gt; ການຕັ້ງຄ່າຄວາມມັກດ້ານຄຸນນະພາບຂອງວິດີໂອ</string>
+  <string name="morphe_youtube_builtin_video_quality_does">ກຳນົດຄຸນນະພາບວິດີໂອເລີ່ມຕົ້ນໃນມືຖື ແລະ Wi-Fi.</string>
+  <string name="morphe_youtube_builtin_background_play_title">ການຫຼິ້ນເບື້ອງຫຼັງ</string>
+  <string name="morphe_youtube_builtin_background_play_path">ການຕັ້ງຄ່າ &gt; ການຫຼິ້ນເບື້ອງຫຼັງ &amp; ການດາວໂຫຼດ &gt; ການຫຼິ້ນເບື້ອງຫຼັງ</string>
+  <string name="morphe_youtube_builtin_background_play_does">ສືບຕໍ່ຫຼິ້ນສຽງໃນຂະນະທີ່ປິດໜ້າຈໍ ຫຼື ຢູ່ໃນແອັບອື່ນ.</string>
+  <string name="morphe_youtube_builtin_download_quality_title">ຄຸນນະພາບການດາວໂຫຼດ</string>
+  <string name="morphe_youtube_builtin_download_quality_path">ການຕັ້ງຄ່າ &gt; ພື້ນຫຼັງ &amp; ການດາວໂຫຼດ &gt; ຄຸນນະພາບການດາວໂຫຼດ</string>
+  <string name="morphe_youtube_builtin_download_quality_does">ກຳນົດຄຸນນະພາບຂອງວິດີໂອທີ່ດາວໂຫຼດ.</string>
+  <string name="morphe_youtube_builtin_download_wifi_title">ດາວໂຫຼດຜ່ານ Wi-Fi ເທົ່ານັ້ນ</string>
+  <string name="morphe_youtube_builtin_download_wifi_path">ການຕັ້ງຄ່າ &gt; ພື້ນຫຼັງ &amp; ການດາວໂຫຼດ &gt; ດາວໂຫຼດຜ່ານ Wi-Fi ເທົ່ານັ້ນ</string>
+  <string name="morphe_youtube_builtin_download_wifi_does">ດາວໂຫຼດຜ່ານ Wi-Fi ເທົ່ານັ້ນ.</string>
+  <string name="morphe_youtube_builtin_app_language_title">ພາສາຂອງແອັບ</string>
+  <string name="morphe_youtube_builtin_app_language_path">ການຕັ້ງຄ່າ &gt; ພາສາ &gt; ພາສາຂອງແອັບ</string>
+  <string name="morphe_youtube_builtin_app_language_does">ກຳນົດພາສາຂອງເມນູໃນ YouTube.</string>
+  <string name="morphe_youtube_builtin_preferred_languages_title">ພາສາທີ່ມັກ</string>
+  <string name="morphe_youtube_builtin_preferred_languages_path">ການຕັ້ງຄ່າ &gt; ພາສາ &gt; ພາສາທີ່ມັກ</string>
+  <string name="morphe_youtube_builtin_preferred_languages_does">ເລືອກພາສາທີ່ທ່ານຕ້ອງການໃຊ້ໃນການເບິ່ງວິດີໂອ.</string>
+  <string name="morphe_youtube_builtin_bedtime_reminder_title">ເຕືອນຂ້ອຍເມື່ອຮອດເວລານອນ</string>
+  <string name="morphe_youtube_builtin_bedtime_reminder_path">ການຕັ້ງຄ່າ &gt; ການຈັດການເວລາ &gt; ເຕືອນຂ້ອຍເມື່ອຮອດເວລານອນ</string>
+  <string name="morphe_youtube_builtin_bedtime_reminder_does">ເຕືອນໃຫ້ທ່ານຢຸດເບິ່ງເມື່ອຮອດເວລານອນ.</string>
+  <string name="morphe_youtube_builtin_break_reminder_title">ເຕືອນໃຫ້ຂ້ອຍພັກຜ່ອນ</string>
+  <string name="morphe_youtube_builtin_break_reminder_path">ການຕັ້ງຄ່າ &gt; ການຈັດການເວລາ &gt; ເຕືອນໃຫ້ຂ້ອຍພັກຜ່ອນ</string>
+  <string name="morphe_youtube_builtin_break_reminder_does">ເຕືອນໃຫ້ທ່ານພັກຜ່ອນຫຼັງຈາກເວລາທີ່ກຳນົດໄວ້.</string>
+  <string name="morphe_youtube_builtin_notifications_title">ການແຈ້ງເຕືອນ</string>
+  <string name="morphe_youtube_builtin_notifications_path">ການຕັ້ງຄ່າ &gt; ການແຈ້ງເຕືອນ</string>
+  <string name="morphe_youtube_builtin_notifications_does">ເລືອກການແຈ້ງເຕືອນທີ່ YouTube ຈະສົ່ງໃຫ້ທ່ານ.</string>
+  <string name="morphe_youtube_builtin_watch_history_title">ປະຫວັດການຮັບຊົມ</string>
+  <string name="morphe_youtube_builtin_watch_history_path">ການຕັ້ງຄ່າ &gt; ປະຫວັດ &amp; ຄວາມເປັນສ່ວນຕົວ &gt; ຢຸດຊົ່ວຄາວ / ລຶບປະຫວັດການຮັບຊົມ</string>
+  <string name="morphe_youtube_builtin_watch_history_does">ຢຸດຊົ່ວຄາວ ຫຼື ລຶບປະຫວັດການຮັບຊົມຂອງທ່ານ.</string>
+  <string name="morphe_youtube_builtin_search_history_title">ປະຫວັດການຄົ້ນຫາ</string>
+  <string name="morphe_youtube_builtin_search_history_path">ການຕັ້ງຄ່າ &gt; ປະຫວັດ &amp; ຄວາມເປັນສ່ວນຕົວ &gt; ຢຸດຊົ່ວຄາວ / ລຶບປະຫວັດການຄົ້ນຫາ</string>
+  <string name="morphe_youtube_builtin_search_history_does">ຢຸດຊົ່ວຄາວ ຫຼື ລຶບປະຫວັດການຄົ້ນຫາຂອງທ່ານ.</string>
 </resources>

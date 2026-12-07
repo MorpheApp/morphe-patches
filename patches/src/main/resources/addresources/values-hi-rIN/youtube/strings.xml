@@ -44,6 +44,7 @@ Second \"item\" text"</string>
   <string name="morphe_ask_summarize_unavailable">Ask आपके खाते या वर्तमान देश के लिए उपलब्ध नहीं है</string>
   <!-- interaction.autoplay.autoplayControlPatch -->
   <string name="morphe_autoplay_control_title">ऑटोप्ले कंट्रोल</string>
+  <string name="morphe_autoplay_control_ai_hint">एक वीडियो खत्म होने पर अगले वीडियो को अपने आप शुरू होने से रोकें</string>
   <string name="morphe_autoplay_control_summary">अगले वीडियो के लिए एक प्लेयर बटन और एक नियम जोड़ता है। प्लेलिस्ट और कतारें चलती रहती हैं, एक मिक्स वीडियो की एक निश्चित संख्या के बाद रुक जाता है, और सुझाया गया वीडियो कभी नहीं चलता है। अगले मोड के लिए बटन पर टैप करें, सूची के लिए टैप करके रखें</string>
   <string name="morphe_autoplay_mix_length">मिक्स: %s वीडियो</string>
   <string name="morphe_autoplay_mix_no_limit">मिक्स: कोई सीमा नहीं</string>
@@ -257,6 +258,21 @@ Second \"item\" text"</string>
   <string name="morphe_mark_as_watched_flyout_action">देखा गया चिह्नित करें</string>
   <string name="morphe_mark_as_watched_done">देखा गया चिह्नित किया गया</string>
   <string name="morphe_mark_as_watched_failed">देखे गए के रूप में चिह्नित नहीं किया जा सका</string>
+  <!-- interaction.videobookmarks.videoBookmarksPatch -->
+  <string name="morphe_video_bookmarks_button_title">बुकमार्क बटन दिखाएं</string>
+  <string name="morphe_video_bookmarks_button_summary">वीडियो के वर्तमान समय को बुकमार्क करने के लिए टैप करें, वीडियो के बुकमार्क्स देखने के लिए टैप करके रखें</string>
+  <string name="morphe_video_bookmarks_library_button_title">सभी बुकमार्क्स बटन दिखाएं</string>
+  <string name="morphe_video_bookmarks_library_button_summary">सभी वीडियो के बुकमार्क्स देखने के लिए टैप करें</string>
+  <string name="morphe_video_bookmarks_library_title">सभी बुकमार्क्स</string>
+  <string name="morphe_video_bookmarks_library_summary">सभी वीडियो के बुकमार्क्स देखें, उनका नाम बदलें और उन्हें हटाएं</string>
+  <string name="morphe_video_bookmarks_title">बुकमार्क्स</string>
+  <string name="morphe_video_bookmarks_search_hint">वीडियो और बुकमार्क्स खोजें</string>
+  <string name="morphe_video_bookmarks_empty">अभी तक कोई बुकमार्क नहीं है। वर्तमान समय को बुकमार्क करने के लिए वीडियो प्लेयर में बुकमार्क बटन पर टैप करें</string>
+  <string name="morphe_video_bookmarks_no_results">कोई बुकमार्क नहीं मिला</string>
+  <string name="morphe_video_bookmarks_added">%s बुकमार्क किया गया</string>
+  <string name="morphe_video_bookmarks_already_added">%s पर पहले से ही बुकमार्क किया गया है</string>
+  <string name="morphe_video_bookmarks_label_hint">बुकमार्क का नाम</string>
+  <string name="morphe_video_bookmarks_delete">हटाएँ</string>
   <!-- interaction.nativeplaylistqueue.nativePlaylistQueuePatch -->
   <string name="morphe_native_playlist_queue_clear">कतार खाली करें</string>
   <string name="morphe_native_playlist_queue_cleared">कतार खाली की गई</string>
@@ -270,6 +286,7 @@ Second \"item\" text"</string>
   <!-- interaction.onthego.onTheGoPatch -->
   <!-- 'On-the-go' should be translated using the same localized wording YouTube displays for the menu item. -->
   <string name="morphe_on_the_go_title">चलते-फिरते Morphe सक्षम करें</string>
+  <string name="morphe_on_the_go_ai_hint">ऑडियो मोड और कस्टम कंट्रोल के लिए प्लेयर मेनू में एक On-the-go शॉर्टकट जोड़ें</string>
   <!-- 'On-the-go' should be translated using the same localized wording YouTube displays for the menu item. -->
   <string name="morphe_on_the_go_summary">प्लेयर फ्लाईआउट \'चलते-फिरते\' Morphe कस्टम प्लेयर कंट्रोल खोलता है</string>
   <string name="morphe_on_the_go_audio_mode">ऑडियो मोड पर स्विच करें</string>
@@ -419,6 +436,7 @@ Second \"item\" text"</string>
   <string name="morphe_hide_seekbar_thumbnail_summary">उन वीडियो के थंबनेल पर दिखाए जाने वाले वॉच प्रोग्रेस बार को छुपाता है जिन्हें आपने पहले ही देख लिया है</string>
   <!-- interaction.seekbar.liveStreamDVRPatch -->
   <string name="morphe_live_stream_dvr_title">लाइव स्ट्रीम DVR सक्षम करें</string>
+  <string name="morphe_live_stream_dvr_ai_hint">लाइव ब्रॉडकास्ट पर रिवाइंड और पीछे की ओर स्क्रब करें, तब भी जब DVR अक्षम हो</string>
   <string name="morphe_live_stream_dvr_summary">सभी लाइव स्ट्रीम पर सीक करने की अनुमति देता है, यहाँ तक कि उन पर भी जो सामान्य रूप से इसे प्रतिबंधित करती हैं</string>
   <!-- interaction.seekbar.seekbarThumbnailPreviewPatch -->
   <string name="morphe_expand_live_stream_dvr_duration_title">लाइव स्ट्रीम DVR अवधि बढ़ाएँ</string>
@@ -838,6 +856,7 @@ Android एक्सेसिबिलिटी सेटिंग्स और 
 
 एक ट्रांसक्रिप्ट उपलब्ध होना चाहिए। SRT और WebVTT इसके उपलब्ध टाइमस्टैम्प का उपयोग करते हैं; एक्सपोर्ट की गई फाइलें सभी विजुअल पब्लिशर इफेक्ट्स को दोबारा नहीं बनाती हैं।"</string>
   <string name="morphe_copy_transcript_title">ट्रांसक्रिप्ट कॉपी करें</string>
+  <string name="morphe_copy_transcript_ai_hint">वीडियो में कही गई हर बात का पूरा टेक्स्ट कॉपी करें</string>
   <string name="morphe_copy_transcript_summary">ट्रांसक्रिप्ट पैनल में एक बटन जोड़ता है जो उस भाषा में ट्रांसक्रिप्ट कॉपी करता है जिसमें पैनल खुलता है। एक कॉपी के विकल्पों और भाषा को बदलने के लिए बटन को देर तक दबाएं</string>
   <string name="morphe_copy_transcript_copied">ट्रांसक्रिप्ट क्लिपबोर्ड पर कॉपी किया गया</string>
   <string name="morphe_copy_transcript_empty">कोई ट्रांसक्रिप्ट उपलब्ध नहीं है</string>
@@ -848,6 +867,7 @@ Android एक्सेसिबिलिटी सेटिंग्स और 
   <string name="morphe_copy_transcript_timestamps_summary">कॉपी किए गए ट्रांसक्रिप्ट की प्रत्येक पंक्ति उसके समय के साथ शुरू होती है</string>
   <string name="morphe_copy_transcript_chapters_title">अध्यायों को शामिल करें</string>
   <string name="morphe_copy_transcript_chapters_summary">कॉपी किए गए ट्रांसक्रिप्ट में उसकी लाइनों से पहले प्रत्येक अध्याय का शीर्षक होता है</string>
+  <string name="morphe_copy_transcript_chapter_number">अध्याय %1$d</string>
   <string name="morphe_copy_transcript_language_title">भाषा</string>
   <string name="morphe_copy_transcript_auto_generated">%s (स्वचालित रूप से जनरेट किया गया)</string>
   <!-- layout.captions.preferredCaptionLanguagePatch -->
@@ -866,6 +886,7 @@ Android एक्सेसिबिलिटी सेटिंग्स और 
   <string name="morphe_caption_show_recent_languages_title">हाल ही में चुनी गई कैप्शन भाषाएं दिखाएं</string>
   <string name="morphe_caption_show_recent_languages_summary">ऑटो-ट्रांसलेट मेनू में पसंदीदा भाषाओं के बाद पांच तक मैन्युअल रूप से चुनी गई भाषाएं दिखाता है</string>
   <string name="morphe_caption_language_order_title">पसंदीदा भाषाएं</string>
+  <string name="morphe_caption_language_order_ai_hint">सबटाइटल गलत भाषा में दिखाई दे रहे हैं</string>
   <string name="morphe_caption_language_order_empty">YouTube भाषा चुनता है</string>
   <string name="morphe_caption_favorites_title">पसंदीदा भाषाएं</string>
   <string name="morphe_caption_favorites_empty">कोई पसंदीदा भाषा नहीं है</string>
@@ -892,6 +913,7 @@ Android एक्सेसिबिलिटी सेटिंग्स और 
   <string name="morphe_secondary_caption_language_title">द्वितीयक भाषा</string>
   <string name="morphe_secondary_caption_language_summary">भाषा चुनने के बाद, प्लेयर के कैप्शन मेनू में द्विभाषी कैप्शन चालू करें। अपलोड किए गए ट्रैक अपनी टाइमिंग और स्टाइल बनाए रखते हैं। यदि कोई बाहरी सेवा कैप्शन का अनुवाद करती है, तो ऐप कैप्शन टेक्स्ट उस सेवा को भेजता है।</string>
   <string name="morphe_stable_caption_blocks_title">स्थिर कैप्शन ब्लॉक</string>
+  <string name="morphe_stable_caption_blocks_ai_hint">ऑटो-जेनरेटेड सबटाइटल को एक-एक शब्द टिमटिमाने के बजाय पूरे वाक्यों में ग्रुप करें</string>
   <string name="morphe_stable_caption_blocks_summary">ऑटोमैटिक कैप्शन को पूर्ण ब्लॉक के रूप में दिखाएं</string>
   <string name="morphe_caption_secondary_status_preparing">दूसरे कैप्शन तैयार किए जा रहे हैं…</string>
   <string name="morphe_caption_secondary_status_unavailable">दूसरे कैप्शन उपलब्ध नहीं हैं</string>
@@ -934,6 +956,7 @@ Android एक्सेसिबिलिटी सेटिंग्स और 
   <string name="morphe_dearrow_thumbnail_options_entry_2">DeArrow और मूल थंबनेल</string>
   <string name="morphe_dearrow_thumbnail_options_entry_3">DeArrow और स्टिल कैप्चर</string>
   <string name="morphe_dearrow_thumbnail_options_entry_4">स्टिल कैप्चर</string>
+  <string name="morphe_dearrow_thumbnail_home_ai_hint">क्लिकबेट थंबनेल को वीडियो के एक फ्रेम से बदलें</string>
   <string name="morphe_dearrow_thumbnail_stills_about_title">अभी भी वीडियो कैप्चर</string>
   <string name="morphe_dearrow_thumbnail_stills_about_summary">स्टिल कैप्चर वीडियो के शुरुआत / मिडिल / अंत से ली गई हैं। ये इमेजेज यूट्यूब में शामिल हैं और कोई बाहरी एपीआई का उपयोग नहीं किया जाता है</string>
   <string name="morphe_dearrow_thumbnail_stills_time_title">वीडियो फ़्रेम निकालें</string>
@@ -941,8 +964,10 @@ Android एक्सेसिबिलिटी सेटिंग्स और 
   <string name="morphe_dearrow_thumbnail_stills_time_entry_2">मध्य</string>
   <string name="morphe_dearrow_thumbnail_stills_time_entry_3">अंत</string>
   <string name="morphe_dearrow_thumbnails_title">DeArrow थंबनेल</string>
+  <string name="morphe_dearrow_thumbnails_ai_hint">क्लिकबेट वीडियो थंबनेल को कम्युनिटी पिक्स या स्थिर वीडियो फ्रेम से बदलें</string>
   <!-- "DeArrow" must be kept untranslated. -->
   <string name="morphe_dearrow_titles_title">DeArrow टाइटल</string>
+  <string name="morphe_dearrow_titles_ai_hint">क्लिकबेट वीडियो शीर्षकों को सटीक क्राउडसोर्स्ड शीर्षकों से बदलें</string>
   <!-- 'Home' should be translated using the same localized wording YouTube displays for the tab. -->
   <string name="morphe_dearrow_titles_home_title">होम टैब</string>
   <string name="morphe_dearrow_titles_icon_title">DeArrow आइकन दिखाएँ</string>
@@ -1041,6 +1066,7 @@ Android एक्सेसिबिलिटी सेटिंग्स और 
   <string name="morphe_queue_type_entry_4">Morphe क्लाइंट-साइड कतार</string>
   <!-- layout.formfactor.changeFormFactorPatch -->
   <string name="morphe_change_form_factor_title">डिवाइस लेआउट</string>
+  <string name="morphe_change_form_factor_ai_hint">ऐप को टैबलेट, टीवी या कार वर्ज़न जैसा दिखाएं</string>
   <string name="morphe_change_form_factor_entry_1">डिफ़ॉल्ट</string>
   <string name="morphe_change_form_factor_entry_2">फ़ोन</string>
   <string name="morphe_change_form_factor_entry_4">ऑटोमोटिव</string>
@@ -1068,10 +1094,12 @@ Android एक्सेसिबिलिटी सेटिंग्स और 
   <string name="morphe_change_form_factor_car_display_hide_navigation_bar_delay_summary">नेविगेशन बार दिखने या उसे छूने के बाद वह कितनी देर तक रहता है</string>
   <!-- layout.hide.ambientmode.ambientModePatch -->
   <string name="morphe_ambient_mode_screen_title">परिवेश मोड</string>
+  <string name="morphe_ambient_mode_screen_ai_hint">वीडियो प्लेयर के चारों ओर रंगीन ग्लो और ब्राइटनेस व्यवहार के लिए सेटिंग्स</string>
   <string name="morphe_ambient_mode_screen_summary">परिवेश मोड दृश्यता और पावर प्रतिबंधों का प्रबंधन करें</string>
   <string name="morphe_bypass_ambient_mode_restrictions_title">परिवेश मोड की पाबंदियां बायपास करें</string>
   <string name="morphe_bypass_ambient_mode_restrictions_summary">परिवेश मोड को बैटरी सेवर मोड में सक्रिय रहने की अनुमति देता है</string>
   <string name="morphe_disable_ambient_mode_title">परिवेश मोड बंद करें</string>
+  <string name="morphe_disable_ambient_mode_ai_hint">डार्क मोड में प्लेयर के चारों ओर वीडियो रंगों का ग्लो</string>
   <string name="morphe_disable_fullscreen_ambient_mode_title">फुलस्क्रीन में एम्बिएंट मोड अक्षम करें</string>
   <string name="morphe_enhanced_ambient_mode_title">बेहतर एम्बिएंट मोड</string>
   <string name="morphe_enhanced_ambient_mode_summary">एम्बिएंट मोड के स्थान पर, पूरे वॉच पेज और ब्लैक बार को वीडियो के साथ रोशन करता है</string>
@@ -1087,6 +1115,8 @@ Android एक्सेसिबिलिटी सेटिंग्स और 
   <string name="morphe_enhanced_ambient_mode_smoothing_summary">लाइट को वीडियो का अनुसरण करने में कितना समय लगता है। 0 के साथ यह वीडियो का बारीकी से अनुसरण करती है</string>
   <string name="morphe_enhanced_ambient_mode_strength_title">प्रकाश की तीव्रता</string>
   <string name="morphe_enhanced_ambient_mode_strength_summary">वॉच पेज और ब्लैक बार्स पर प्रकाश कितना तेज़ है</string>
+  <string name="morphe_interface_ambient_colors_title">इंटरफ़ेस एम्बिएंट कलर्स</string>
+  <string name="morphe_interface_ambient_colors_summary">होम और चैनल पेजों के ऊपरी हिस्से को उनके थंबनेल, बैनर या अवतार से एक हल्की चमक के साथ रंग देता है</string>
   <string name="morphe_shorts_ambient_mode_title">Shorts एम्बिएंट मोड</string>
   <string name="morphe_shorts_ambient_mode_summary">Shorts के आस-पास के अंधेरे क्षेत्रों को वीडियो के रंगों की हल्की चमक से भरता है</string>
   <!-- layout.hide.autoplaypreview.hideAutoplayPreviewPatch -->
@@ -1117,6 +1147,7 @@ Android एक्सेसिबिलिटी सेटिंग्स और 
   <string name="morphe_hide_ask_gemini_button_summary">\'Ask about this video\' पैनल के नीचे \'Ask Gemini\' बटन को छिपाता है</string>
   <string name="morphe_hide_auto_generated_chapters_title">ऑटो-जनरेटेड चैप्टर छिपाएं</string>
   <string name="morphe_hide_channel_bar_title">चैनल बार को छुपाएं</string>
+  <string name="morphe_hide_channel_bar_ai_hint">वीडियो प्लेयर के नीचे क्रिएटर अवतार, नाम और सब्सक्राइब रो को हटा दें</string>
   <string name="morphe_hide_channel_buttons_title">चैनल बटन छिपाएँ</string>
   <string name="morphe_hide_channel_buttons_summary">सर्च रिज़ल्ट में चैनल प्रोफ़ाइल से सब्सक्राइब, चैनल देखें, कम्युनिटी और YouTube Music जैसे बटन छिपाता है</string>
   <string name="morphe_hide_channel_watermark_title">चैनल वॉटरमार्क को छुपाएं</string>
@@ -1127,7 +1158,9 @@ Android एक्सेसिबिलिटी सेटिंग्स और 
   <string name="morphe_hide_compact_banner_summary">कॉम्पैक्ट बैनर और कुछ घटकों के बीच का खाली स्पेस छिपाता है</string>
   <string name="morphe_hide_crowdfunding_box_title">crowdfunding बॉक्स को छुपाएं</string>
   <string name="morphe_hide_emergency_box_title">आपात बॉक्स छुपाएं</string>
+  <string name="morphe_hide_emergency_box_ai_hint">सर्च या वीडियो के ऊपर क्राइसिस हेल्पलाइन और इमरजेंसी रिसोर्स बैनर हटा दें</string>
   <string name="morphe_hide_expandable_card_title">वीडियो के नीचे खुलने वाले कार्ड</string>
+  <string name="morphe_hide_expandable_card_ai_hint">प्लेयर के नीचे टॉपिक, प्रोडक्ट और इन्फो कार्ड्स को हटाएं या कोलैप्स करें</string>
   <string name="morphe_hide_expandable_card_entry_1">सभी दिखाएँ</string>
   <string name="morphe_hide_expandable_card_entry_2">सारांश कार्ड केवल छिपाएं</string>
   <string name="morphe_hide_expandable_card_entry_3">सभी छिपाएं</string>
@@ -1146,6 +1179,7 @@ Android एक्सेसिबिलिटी सेटिंग्स और 
   <string name="morphe_hide_image_shelf_summary">सर्च नतीजों में इमेज शेल्फ़ छिपाता है</string>
   <string name="morphe_hide_in_this_video_button_title">\'इस वीडियो में\' बटन छिपाएँ</string>
   <string name="morphe_hide_info_panels_title">इन्फो पैनल्स को छुपाएं</string>
+  <string name="morphe_hide_info_panels_ai_hint">वीडियो के नीचे दिखाए गए फैक्ट-चेक, विकिपीडिया और कॉन्टेक्स्ट बॉक्स हटा दें</string>
   <string name="morphe_hide_info_panels_summary">जानकारी पैनल को छुपाता है, जैसे कि चिकित्सा जानकारी</string>
   <!-- 'Invite others to message' should be translated using the same localized wording YouTube displays
           for the card in the Messages section at the top of the Notifications tab. -->
@@ -1183,6 +1217,7 @@ Android एक्सेसिबिलिटी सेटिंग्स और 
   <string name="morphe_hide_show_more_button_title">\'और दिखाएं\' बटन छुपाएं</string>
   <string name="morphe_hide_show_more_button_summary">खोज परिणामों में वीडियो के नीचे विस्तार बटन को छुपाता है</string>
   <string name="morphe_hide_subscribed_channels_bar_title">सब्सक्राइब किए गए चैनल बार छुपाएं</string>
+  <string name="morphe_hide_subscribed_channels_bar_ai_hint">सब्सक्रिप्शन के टॉप पर चैनल अवतारों की हॉरिज़ोंटल रो हटा दें</string>
   <string name="morphe_hide_subscribed_channels_bar_names_title">सब्सक्राइब किए गए चैनलों के नाम छिपाएँ</string>
   <string name="morphe_hide_subscribed_channels_bar_names_summary">सब्सक्राइब किए गए चैनल बार में चैनलों के नाम छिपाता है</string>
   <string name="morphe_hide_subscribers_community_guidelines_title">सदस्यों के दिशानिर्देश छुपाएं</string>
@@ -1308,6 +1343,7 @@ Android एक्सेसिबिलिटी सेटिंग्स और 
   <string name="morphe_hide_featured_videos_section_title">फीचर्ड वीडियो अनुभाग छुपाएं</string>
   <string name="morphe_hide_hashtag_section_title">हैशटैग अनुभाग छुपाएं</string>
   <string name="morphe_hide_how_this_was_made_section_title">\'यह कैसे बनाया गया\' अनुभाग छिपाएँ</string>
+  <string name="morphe_hide_how_this_was_made_section_ai_hint">विवरण के अंदर परिवर्तित या सिंथेटिक AI सामग्री प्रकटीकरण को हटाएँ</string>
   <string name="morphe_hide_hype_points_title">हाइप पॉइंट्स छिपाएं</string>
   <string name="morphe_hide_info_cards_section_title">जानकारी कार्ड अनुभाग छुपाएं</string>
   <string name="morphe_hide_key_concepts_section_title">\'मुख्य अवधारणाएं\' सेक्शन छुपाएं</string>
@@ -1320,6 +1356,7 @@ Android एक्सेसिबिलिटी सेटिंग्स और 
   <string name="morphe_hide_filter_bar_screen_summary">स्क्रॉलिंग फ़िल्टर बार को छिपाने के लिए स्थान चुनें</string>
   <string name="morphe_hide_filter_bar_in_comments_title">टिप्पणियों में छिपाएं</string>
   <string name="morphe_hide_filter_bar_in_feed_title">फ़ीड में छुपाएं</string>
+  <string name="morphe_hide_filter_bar_in_feed_ai_hint">होम के शीर्ष पर टॉपिक चिप्स की पंक्ति, जैसे कि All, Music और Gaming</string>
   <string name="morphe_hide_filter_bar_in_related_videos_title">संबंधित वीडियो में छुपाएं</string>
   <string name="morphe_hide_keyword_content_screen_title">कीवर्ड फ़िल्टर</string>
   <string name="morphe_hide_keyword_content_screen_summary">फ़ीड और खोज में वीडियो को छिपाने के लिए विशिष्ट शब्द या वाक्यांश चुनें</string>
@@ -1358,6 +1395,7 @@ Android एक्सेसिबिलिटी सेटिंग्स और 
   <string name="morphe_hide_watched_videos_title">देखे गए वीडियो छिपाएं</string>
   <string name="morphe_hide_watched_videos_summary">उन वीडियो को छिपाएं जिनकी देखने की प्रगति चयनित प्रतिशत तक पहुँच गई है</string>
   <string name="morphe_watched_video_percentage_title">देखे गए प्रतिशत</string>
+  <string name="morphe_watched_video_percentage_ai_hint">आपने वीडियो का कितना हिस्सा देखा, जो थंबनेल पर एक बार के रूप में दिखाया गया है</string>
   <string name="morphe_watched_video_percentage_summary">किसी वीडियो को देखे गए के रूप में गिनने के लिए न्यूनतम वॉच प्रोग्रेस</string>
   <string name="morphe_unwatched_videos_button_title">टूलबार टॉगल दिखाएँ</string>
   <string name="morphe_unwatched_videos_button_summary">टूलबार से सभी वीडियो और अनदेखे वीडियो के बीच स्विच करें</string>
@@ -1383,6 +1421,7 @@ Android एक्सेसिबिलिटी सेटिंग्स और 
 • लाइव स्ट्रीम, Shorts, प्लेलिस्ट और मिक्स नहीं छुपेंगे
 • अज्ञात अवधि वाले वीडियो नहीं छुपेंगे"</string>
   <string name="morphe_hide_videos_by_duration_home_title">अवधि के आधार पर होम वीडियो छुपाएं</string>
+  <string name="morphe_hide_videos_by_duration_home_ai_hint">फीड से छोटे या बहुत लंबे वीडियो छिपाएँ</string>
   <string name="morphe_hide_videos_by_duration_maximum_title">अधिकतम अवधि (मिनट)</string>
   <string name="morphe_hide_videos_by_duration_maximum_summary">इससे लंबी अवधि के वीडियो छुप जाएंगे। 0 = कोई अधिकतम नहीं</string>
   <string name="morphe_hide_videos_by_duration_minimum_title">न्यूनतम अवधि (मिनट)</string>
@@ -1434,6 +1473,7 @@ Android एक्सेसिबिलिटी सेटिंग्स और 
   <string name="morphe_post_buttons_layout_entry_2">लागू किया गया</string>
   <!-- layout.hide.infocards.hideInfoCardsPatch -->
   <string name="morphe_hide_info_cards_title">इन्फो कार्ड्स को छुपाएं</string>
+  <string name="morphe_hide_info_cards_ai_hint">वीडियो के कोने में पॉपअप i-आइकन बैनर और सुझाए गए लिंक हटाएँ</string>
   <!-- layout.hide.player.flyoutmenu.hidePlayerFlyoutMenuComponentsPatch -->
   <!-- 'Lock screen' should be translated using the same localized wording YouTube displays for the menu item. -->
   <string name="morphe_hide_player_flyout_lock_screen_title">\'लॉक स्क्रीन\' मेनू छुपाएं</string>
@@ -1476,6 +1516,7 @@ Android एक्सेसिबिलिटी सेटिंग्स और 
   <string name="morphe_hide_player_flyout_watch_in_vr_title">\'VR में देखें\' मेनू छुपाएं</string>
   <!-- layout.hide.player.popup.disablePlayerPopupPanelsPatch -->
   <string name="morphe_disable_player_popup_panels_title">प्लेयर पॉपअप पैनल्स अक्षम करें</string>
+  <string name="morphe_disable_player_popup_panels_ai_hint">वीडियो शुरू होने पर विवरण, कमेंट या चैप्टर को अपने आप खुलने से रोकता है</string>
   <string name="morphe_disable_player_popup_panels_summary">प्लेलिस्ट और लाइव चैट पैनल को स्वचालित रूप से खुलने से अक्षम करता है</string>
   <!-- layout.hide.relatedvideooverlay.hideRelatedVideoOverlayPatch -->
   <string name="morphe_hide_player_related_videos_overlay_title">\'अधिक वीडियो\' ओवरले छुपाएं</string>
@@ -1484,6 +1525,7 @@ Android एक्सेसिबिलिटी सेटिंग्स और 
   <string name="morphe_hide_player_related_videos_title">संबंधित वीडियो छिपाएं</string>
   <!-- layout.hide.rollingnumber.disableRollingNumberAnimationPatch -->
   <string name="morphe_disable_rolling_number_animations_title">रोलिंग नंबर एनिमेशन अक्षम करें</string>
+  <string name="morphe_disable_rolling_number_animations_ai_hint">लाइक या व्यू काउंट बदलने पर घूमने वाला काउंटर एनिमेशन</string>
   <string name="morphe_disable_rolling_number_animations_summary">लाइक काउंट और व्यू काउंट पर गिनती वाला एनीमेशन बंद करता है</string>
   <!-- layout.hide.shorts.hideShortsComponentsPatch -->
   <string name="morphe_disable_shorts_double_tap_to_like_title">डबल टैप से लाइक को अक्षम करें</string>
@@ -1494,6 +1536,7 @@ Android एक्सेसिबिलिटी सेटिंग्स और 
   <string name="morphe_hide_shorts_category_title">Shorts बटन छिपाएं</string>
   <string name="morphe_hide_shorts_effect_button_title">इफेक्ट बटन छिपाएं</string>
   <string name="morphe_hide_shorts_full_video_link_label_title">वीडियो लिंक लेबल छुपाएं</string>
+  <string name="morphe_hide_shorts_full_video_link_label_ai_hint">Shorts टाइटल के ऊपर संबंधित फुल-लेंथ क्लिप पिल को हटाएँ</string>
   <string name="morphe_hide_shorts_gesture_hints_title">जेस्चर संकेत छिपाएँ</string>
   <string name="morphe_hide_shorts_green_screen_button_title">\'ग्रीन स्क्रीन\' बटन छुपाएं</string>
   <string name="morphe_hide_shorts_hashtag_button_title">हैशटैग बटन छिपाएं</string>
@@ -1584,6 +1627,7 @@ Android एक्सेसिबिलिटी सेटिंग्स और 
   <string name="morphe_miniplayer_swipe_up_expand_title">ऊपर की ओर स्वाइप करके विस्तार करें</string>
   <string name="morphe_miniplayer_swipe_up_expand_summary">मिनीप्लेयर को ऊपर की ओर स्वाइप करने से प्लेयर विस्तार करता है, बजाय मिनीप्लेयर को स्क्रीन के शीर्ष पर ले जाने के</string>
   <string name="morphe_miniplayer_type_title">मिनीप्लेयर प्रकार</string>
+  <string name="morphe_miniplayer_type_ai_hint">छोटा फ्लोटिंग वीडियो प्लेयर जो तब दिखाई देता है जब आप वीडियो से बाहर जाते हैं या स्क्रॉल करके दूर जाते हैं</string>
   <string name="morphe_miniplayer_type_entry_0">अक्षम</string>
   <string name="morphe_miniplayer_type_entry_1">डिफ़ॉल्ट</string>
   <string name="morphe_miniplayer_type_entry_2">न्यूनतम</string>
@@ -1602,6 +1646,7 @@ Android एक्सेसिबिलिटी सेटिंग्स और 
   <string name="morphe_override_youtube_music_buttons_summary">आपके पसंदीदा संगीत ऐप को खोलता है, डिफ़ॉल्ट YouTube Music ऐप के बजाय</string>
   <!-- layout.niconicocomments.niconicoCommentsPatch -->
   <string name="morphe_niconico_comments_screen_title">Niconico कमेंट्स</string>
+  <string name="morphe_niconico_comments_screen_ai_hint">वीडियो पर उड़ते हुए डैनमकु या बुलेट-स्टाइल स्क्रॉलिंग चैट मैसेज दिखाएं</string>
   <string name="morphe_niconico_comments_screen_summary">लाइव चैट और चैट रिप्ले को कमेंट्स के रूप में दिखाएं जो वीडियो में स्क्रॉल होते हैं</string>
   <string name="morphe_niconico_comments_summary">वीडियो प्लेयर में एक ओवरले बटन दिखाता है। कमेंट्स दिखाने या छिपाने के लिए टैप करें, क्विक सेटिंग्स के लिए टैप करके रखें</string>
   <string name="morphe_niconico_comments_display_area_title">डिस्प्ले एरिया</string>
@@ -1651,6 +1696,7 @@ Android एक्सेसिबिलिटी सेटिंग्स और 
   <string name="morphe_restore_original_titles_loading">टाइटल लोड हो रहा है…</string>
   <!-- layout.playbackinfeeds.playbackInFeedsPatch -->
   <string name="morphe_playback_in_feeds_title">फ़ीड में प्लेबैक</string>
+  <string name="morphe_playback_in_feeds_ai_hint">जैसे ही आप स्क्रॉल करते हैं, फीड में वीडियो अपने आप चलने लगते हैं</string>
   <string name="morphe_playback_in_feeds_entry_always_on">हमेशा चालू</string>
   <string name="morphe_playback_in_feeds_entry_wifi_only">केवल वाई-फाई पर</string>
   <string name="morphe_playback_in_feeds_entry_off">बंद</string>
@@ -1663,6 +1709,7 @@ Android एक्सेसिबिलिटी सेटिंग्स और 
   <string name="morphe_disable_fullscreen_gestures_title">फ़ुलस्क्रीन जेस्चर</string>
   <string name="morphe_disable_fullscreen_gestures_summary">फुलस्क्रीन मोड में प्लेयर जेस्चर</string>
   <string name="morphe_disable_fullscreen_pulled_up_gesture_title">पोर्ट्रेट स्वाइप-अप जेस्चर को अक्षम करें</string>
+  <string name="morphe_disable_fullscreen_pulled_up_gesture_ai_hint">फुलस्क्रीन में ऊपर स्वाइप करने से अन्य वीडियो की सूची खुल जाती है</string>
   <string name="morphe_disable_fullscreen_sliding_down_gesture_title">पोर्ट्रेट स्वाइप-डाउन इशारा अक्षम करें</string>
   <string name="morphe_disable_fullscreen_zoom_gesture_title">पिंच-टू-ज़ूम जेस्चर अक्षम करें</string>
   <string name="morphe_restore_pinch_to_zoom_title">पिंच टू ज़ूम पुनर्स्थापित करें</string>
@@ -1683,6 +1730,7 @@ Android एक्सेसिबिलिटी सेटिंग्स और 
   <string name="morphe_fullscreen_video_alignment_button_title">वीडियो एलाइनमेंट बटन दिखाएं</string>
   <string name="morphe_fullscreen_video_alignment_button_summary">फुलस्क्रीन में Top, Center, और Bottom के बीच स्विच करने के लिए टैप करें</string>
   <string name="morphe_fullscreen_video_scale_title">फुलस्क्रीन वीडियो स्केल</string>
+  <string name="morphe_fullscreen_video_scale_ai_hint">ब्लैक बार को हटाने और पूरी स्क्रीन भरने के लिए ज़ूम या क्रॉप करें</string>
   <string name="morphe_fullscreen_video_scale_entry_default">डिफ़ॉल्ट</string>
   <string name="morphe_fullscreen_video_scale_entry_stretch">स्ट्रेच (स्क्रीन भरें)</string>
   <string name="morphe_fullscreen_video_scale_entry_zoom">ज़ूम (भरने के लिए क्रॉप करें)</string>
@@ -1692,6 +1740,7 @@ Android एक्सेसिबिलिटी सेटिंग्स और 
   <string name="morphe_fullscreen_video_scale_button_fullscreen_only_summary">पोर्ट्रेट प्लेयर में वीडियो स्केल बटन छिपाएँ</string>
   <!-- layout.player.fullscreen.openVideosFullscreenPatch -->
   <string name="morphe_open_videos_fullscreen_title">फ़ुलस्क्रीन मोड में वीडियो खोलें</string>
+  <string name="morphe_open_videos_fullscreen_ai_hint">हर वीडियो को फुलस्क्रीन लैंडस्केप में शुरू करें</string>
   <string name="morphe_open_videos_fullscreen_entry_1">अक्षम</string>
   <string name="morphe_open_videos_fullscreen_entry_3">लैंडस्केप</string>
   <!-- layout.player.icons.playerIconStylePatch -->
@@ -1753,6 +1802,7 @@ Android एक्सेसिबिलिटी सेटिंग्स और 
   <string name="morphe_shorts_icon_style_title">Shorts आइकन शैली</string>
   <!-- layout.shortsincognito.enableShortsIncognitoScrollingPatch -->
   <string name="morphe_enable_shorts_incognito_scrolling_title">इन्कॉग्निटो में स्क्रॉलिंग सक्षम करें</string>
+  <string name="morphe_enable_shorts_incognito_scrolling_ai_hint">Shorts को अपनी वॉच हिस्ट्री में जोड़े बिना देखें</string>
   <string name="morphe_enable_shorts_incognito_scrolling_summary">इन्कॉग्निटो के दौरान, आपकी वॉच हिस्ट्री का उपयोग किए बिना अनुशंसित Shorts दिखाता है</string>
   <!-- layout.shortsnoresume.disableShortsResumingOnStartupPatch -->
   <string name="morphe_disable_shorts_resuming_on_startup_title">स्टार्टअप पर फिर से शुरू करने को अक्षम करें</string>
@@ -1763,6 +1813,7 @@ Android एक्सेसिबिलिटी सेटिंग्स और 
   <string name="morphe_shorts_player_type_shorts">शॉर्ट्स प्लेयर</string>
   <!-- layout.snackbar.snackbarPatch -->
   <string name="morphe_snackbar_screen_title">स्नैकबार</string>
+  <string name="morphe_snackbar_screen_ai_hint">स्क्रीन के नीचे दिखाई देने वाले छोटे नोटिफिकेशन बैनरों को कस्टमाइज़ करें या हटा दें</string>
   <string name="morphe_snackbar_screen_summary">स्नैकबार्स को छिपाएं या उनके रंगों और आकार को बदलें</string>
   <string name="morphe_custom_snackbar_color_dark_title">डार्क थीम बैकग्राउंड कलर</string>
   <string name="morphe_custom_snackbar_color_dark_summary">डार्क थीम में स्नैकबार्ज़ का बैकग्राउंड कलर। टेक्स्ट काला या सफेद होगा, जो भी पढ़ने में आसान हो</string>
@@ -1774,6 +1825,7 @@ Android एक्सेसिबिलिटी सेटिंग्स और 
   <string name="morphe_custom_snackbar_theme_title">कस्टम स्नैकबार</string>
   <string name="morphe_custom_snackbar_theme_summary">स्नैकबार्ज़ विपरीत थीम के रंगों के बजाय नीचे दिए गए रंगों और कॉर्नर रेडियस का उपयोग करते हैं</string>
   <string name="morphe_hide_snackbar_title">स्नैकबार छिपाएं</string>
+  <string name="morphe_hide_snackbar_ai_hint">नीचे दिखाई देने वाली छोटी मैसेज बार, जैसे कि \'Saved to Watch later\'</string>
   <!-- layout.startpage.changeStartPagePatch -->
   <string name="morphe_change_start_page_entry_all_subscriptions">सभी सदस्यताएँ</string>
   <string name="morphe_change_start_page_entry_browse">चैनल ब्राउज़ करें</string>
@@ -1795,6 +1847,7 @@ Android एक्सेसिबिलिटी सेटिंग्स और 
   <string name="morphe_fix_status_bar_layout_title">स्टेटस बार से टॉप बार्स ढकने की समस्या ठीक करें</string>
   <string name="morphe_fix_status_bar_layout_summary">स्टेटस बार की लेआउट को स्थिर रखता है, ताकि यह टॉप बार्स को न कवर करे और प्लेयर के ऊपर खाली जगह न छोड़े। अगर ऐप क्रैश हो जाए या टॉप बार्स गलत दिखें तो इसे बंद करें</string>
   <string name="morphe_hide_status_bar_title">स्टेटस बार छिपाएँ</string>
+  <string name="morphe_hide_status_bar_ai_hint">घड़ी, बैटरी और नोटिफिकेशन वाले सिस्टम बार को छिपाएं</string>
   <string name="morphe_hide_status_bar_summary">सिस्टम स्टेटस बार छिपाता है। इसे एक पल के लिए दिखाने के लिए ऊपरी किनारे से नीचे की ओर स्वाइप करें</string>
   <string name="morphe_hide_status_bar_avoid_cutout_title">प्लेयर को डिस्प्ले कटआउट के नीचे रखें</string>
   <string name="morphe_hide_status_bar_avoid_cutout_summary">जब स्टेटस बार छिपा होता है, तो यह पोर्ट्रेट वीडियो प्लेयर को डिस्प्ले कटआउट के नीचे ले जाता है, जिससे ऊपर एक खाली बार रह जाता है। वीडियो को कटआउट के पीछे स्क्रीन भरने देने के लिए इसे बंद करें</string>
@@ -1804,6 +1857,7 @@ Android एक्सेसिबिलिटी सेटिंग्स और 
   <string name="morphe_gradient_loading_screen_title">ग्रेडिएंट लोडिंग स्क्रीन सक्षम करें</string>
   <string name="morphe_gradient_loading_screen_summary">लोडिंग स्क्रीन पर एक ठोस रंग के बजाय एक ग्रेडिएंट पृष्ठभूमि दिखाता है</string>
   <string name="morphe_seekbar_custom_color_title">कस्टम सीकबार रंग सक्षम करें</string>
+  <string name="morphe_seekbar_custom_color_ai_hint">वीडियो प्रोग्रेस बार का रंग, जो डिफ़ॉल्ट रूप से लाल होता है</string>
   <string name="morphe_seekbar_custom_color_invalid">अमान्य सर्च बार रंग मूल्य</string>
   <string name="morphe_seekbar_custom_color_accent_title">सीकबार एक्सेंट रंग</string>
   <string name="morphe_seekbar_custom_color_accent_summary">वीडियो प्रोग्रेस बार का माध्यमिक रंग सेट करें</string>
@@ -1838,6 +1892,7 @@ Android एक्सेसिबिलिटी सेटिंग्स और 
   <string name="morphe_searchbar_type_entry_extra_wide">अतिरिक्त चौड़ा</string>
   <!-- misc.aislist.aiSListPatch -->
   <string name="morphe_hide_aislist_screen_title">AI चैनल फ़िल्टर</string>
+  <string name="morphe_hide_aislist_screen_ai_hint">AiSList डेटाबेस का उपयोग करके स्लोप और सिंथेटिक वॉयस या विजुअल अपलोड्स को ब्लॉक करें</string>
   <string name="morphe_hide_aislist_screen_summary">AiSList समुदाय सूची द्वारा AI-जनित सामग्री के रूप में चिह्नित चैनलों से वीडियो छिपाएँ</string>
   <string name="morphe_aislist_submit_title">AI चैनल की रिपोर्ट करें</string>
   <string name="morphe_aislist_submit_dialog_message">"क्या इस वीडियो को साक्ष्य के रूप में उपयोग करके %s को AiSList में सबमिट करें?
@@ -1890,6 +1945,7 @@ Android एक्सेसिबिलिटी सेटिंग्स और 
   <string name="morphe_auto_pause_on_screen_lock_always">लॉक होने पर हमेशा पॉज़ करें</string>
   <string name="morphe_auto_pause_on_screen_lock_except_wireless">वायरलेस ऑडियो कनेक्ट न होने पर ही पॉज़ करें</string>
   <string name="morphe_remove_background_playback_restrictions_title">बैकग्राउंड प्ले से पाबंदियाँ हटाएँ</string>
+  <string name="morphe_remove_background_playback_restrictions_ai_hint">स्क्रीन बंद होने पर, फ़ोन लॉक होने पर, या किसी अन्य ऐप पर स्विच करने के बाद भी ऑडियो चलाते रहें</string>
   <string name="morphe_shorts_disable_background_playback_title">बैकग्राउंड प्ले बंद करें</string>
   <!-- misc.debugging.enableDebuggingPatch -->
   <string name="morphe_debug_save_push_notifications_title">पुश नोटिफ़िकेशन सेव करें</string>
@@ -1926,8 +1982,12 @@ Android एक्सेसिबिलिटी सेटिंग्स और 
   <!-- misc.playercontrols.legacyPlayerControlsPatch -->
   <string name="morphe_restore_old_player_buttons_title">पुराने प्लेयर बटन स्टाइल पुनर्स्थापित करें</string>
   <string name="morphe_restore_old_player_buttons_summary">पुराने, पतले दृश्य शैली में बोल्ड वीडियो प्लेयर नियंत्रण को पुनर्स्थापित करता है</string>
+  <!-- misc.privacy.disablePostHistoryPatch -->
+  <string name="morphe_disable_post_history_title">पोस्ट इतिहास अक्षम करें</string>
+  <string name="morphe_disable_post_history_summary">आपके द्वारा खोले गए या स्क्रॉल किए गए कम्युनिटी पोस्ट आपके YouTube इतिहास में नहीं जोड़े जाते हैं</string>
   <!-- misc.privacy.ghostplay.ghostPlayPatch -->
   <string name="morphe_ghost_play_screen_title">घोस्ट मोड</string>
+  <string name="morphe_ghost_play_screen_ai_hint">प्राइवेट इनकॉग्निटो प्लेबैक जो आपके देखने के अनुभव को हिस्ट्री और feed सुझावों से बाहर रखता है</string>
   <string name="morphe_ghost_play_screen_summary">वॉच हिस्ट्री या रिकमेंडेशन को प्रभावित किए बिना वीडियो देखें</string>
   <string name="morphe_ghost_play_anonymize_requests_title">प्लेबैक अनुरोधों को गुमनाम बनाएँ</string>
   <string name="morphe_ghost_play_anonymize_requests_summary">बेहतर आइसोलेशन के लिए ghost प्लेबैक और इवेंट अनुरोधों से अकाउंट हेडर हटा देता है। सक्षम होने पर आयु-प्रतिबंधित, केवल सदस्यों के लिए और Premium सुविधाएँ अनुपलब्ध होती हैं</string>
@@ -1958,6 +2018,7 @@ Android एक्सेसिबिलिटी सेटिंग्स और 
   <string name="morphe_ghost_play_channels_tab_saved">जोड़ा गया (%s)</string>
   <string name="morphe_ghost_play_channels_tab_search">खोजें और जोड़ें</string>
   <string name="morphe_ghost_play_enabled_title">घोस्ट मोड सक्षम करें</string>
+  <string name="morphe_ghost_play_enabled_ai_hint">इनकॉग्निटो व्यूइंग: अपनी वॉच हिस्ट्री में सेव किए बिना देखें</string>
   <string name="morphe_ghost_play_enabled_summary">वॉच हिस्ट्री या अनुशंसाओं को प्रभावित किए बिना चयनित वीडियो, Shorts, खोज, चैनल या पूरे सत्र देखने की अनुमति देता है</string>
   <string name="morphe_ghost_play_external_links_title">अन्य ऐप्स से खोले गए वीडियो</string>
   <string name="morphe_ghost_play_external_links_entry_normal">सामान्य रूप से खोलें</string>
@@ -2056,6 +2117,7 @@ Android एक्सेसिबिलिटी सेटिंग्स और 
   <string name="morphe_spoof_app_version_target_entry_20_13">20.13.41 - वीडियो प्लेयर के नीचे चैनल का नाम पुनर्स्थापित करें</string>
   <!-- misc.spoof.dimensions.spoofDeviceDimensionsPatch -->
   <string name="morphe_spoof_device_dimensions_title">डिवाइस आयामों को स्पूफ करें</string>
+  <string name="morphe_spoof_device_dimensions_ai_hint">बड़ी स्क्रीन रिज़ॉल्यूशन का दिखावा करें ताकि YouTube 1440p या 4K प्लेबैक विकल्प दे सके</string>
   <string name="morphe_spoof_device_dimensions_summary">इसे सक्षम करने से उच्च वीडियो गुणवत्ता अनलॉक हो सकती है</string>
   <string name="morphe_spoof_device_dimensions_user_dialog_message">इसे सक्षम करने से वीडियो प्लेबैक में झटके, खराब बैटरी लाइफ और अज्ञात दुष्प्रभाव हो सकते हैं</string>
   <!-- misc.spoof.spoofVideoStreamsPatch -->
@@ -2106,12 +2168,14 @@ AV1 के साथ वीडियो प्लेबैक में झट�
   <string name="morphe_channel_whitelist_channel_removed">चैनल को व्हाइटलिस्ट से हटा दिया गया</string>
   <!-- video.buffer.playbackBufferPatch -->
   <string name="morphe_playback_buffer_size_title">प्लेबैक बफ़र साइज़</string>
+  <string name="morphe_playback_buffer_size_ai_hint">बफरिंग कम करने या मोबाइल डेटा बचाने के लिए यह नियंत्रित करें कि वीडियो आगे कितना प्रीलोड हो</string>
   <string name="morphe_playback_buffer_size_entry_default">डिफ़ॉल्ट</string>
   <string name="morphe_playback_buffer_size_entry_low">कम</string>
   <string name="morphe_playback_buffer_size_entry_medium">मध्यम</string>
   <string name="morphe_playback_buffer_size_entry_maximum">अधिकतम</string>
   <!-- video.codecs.disableVideoCodecsPatch -->
   <string name="morphe_disable_hdr_video_title">HDR वीडियो अक्षम करें</string>
+  <string name="morphe_disable_hdr_video_ai_hint">HDR वीडियो बहुत अधिक ब्राइट, धुंधले दिखते हैं या रंग गलत लगते हैं</string>
   <string name="morphe_force_hdr_video_title">HDR वीडियो जबरन लागू करें</string>
   <string name="morphe_force_hdr_video_summary">ऐप को इस डिवाइस को HDR-क्षम के रूप में पहचानने के लिए बाध्य करें</string>
   <string name="morphe_force_hdr_video_user_dialog_message">"यदि HDR डिकोडिंग काम करती है लेकिन YouTube HDR प्रदान नहीं करता है, तो इसका उपयोग करें, जैसे कुछ HyperOS डिवाइस जो HLG छिपाते हैं।
@@ -2121,6 +2185,7 @@ AV1 के साथ वीडियो प्लेबैक में झट�
 • यदि डिकोडर HDR संभाल नहीं सकता तो प्लेबैक विफल हो सकता है
 • HDR अभी भी स्पूफ वीडियो स्ट्रीम क्लाइंट पर निर्भर करता है"</string>
   <string name="morphe_video_codec_title">वीडियो कोडेक</string>
+  <string name="morphe_video_codec_ai_hint">बैटरी बचाने और गर्मी कम करने के लिए हल्का वीडियो फॉर्मेट चुनें</string>
   <string name="morphe_video_codec_entry_default">डिफ़ॉल्ट</string>
   <string name="morphe_video_codec_user_dialog_message">"VP9
 • बैटरी जीवन में सुधार कर सकता है और प्लेबैक की रुकावट को ठीक कर सकता है
@@ -2153,6 +2218,7 @@ AVC (H.264)
   <string name="morphe_advanced_video_quality_menu_summary">गुणवत्ता चयन मेनू को छोड़ता है और सीधे \'उन्नत\' गुणवत्ता मेनू खोलता है</string>
   <!-- video.quality.hidePremiumVideoQualityPatch -->
   <string name="morphe_hide_premium_video_quality_title">प्रीमियम गुणवत्ता विकल्प छुपाएं</string>
+  <string name="morphe_hide_premium_video_quality_ai_hint">1080p Enhanced बिटरेट प्रविष्टियों को हटा दें जिनके लिए सशुल्क सदस्यता की आवश्यकता होती है</string>
   <!-- video.quality.rememberVideoQualityPatch -->
   <string name="morphe_remember_shorts_quality_last_selected_title">शॉर्ट्स गुणवत्ता याद रखें</string>
   <string name="morphe_remember_shorts_quality_last_selected_summary">सभी भविष्य के शॉर्ट्स पर अपनी मैन्युअल गुणवत्ता चयन लागू करता है</string>
@@ -2324,6 +2390,7 @@ AVC (H.264)
   <string name="morphe_custom_playback_speeds_parse_exception">अमान्य कस्टम प्लेबैक स्पीड</string>
   <string name="morphe_custom_speed_menu_title">कस्टम प्लेबैक गति मेनू</string>
   <string name="morphe_enable_playback_audio_pitch_controls_title">ऑडियो पिच नियंत्रण सक्षम करें</string>
+  <string name="morphe_enable_playback_audio_pitch_controls_ai_hint">गति बढ़ाने पर आवाज़ें बहुत तीखी या चिपमंक्स की तरह लगती हैं</string>
   <string name="morphe_playback_audio_time_stretching_title">ऑडियो समय विस्तारण</string>
   <string name="morphe_playback_audio_time_stretching_summary">गति और पिच को स्वतंत्र रूप से सेट करने की अनुमति देता है, इससे ऑडियो कलाकृतियाँ हो सकती हैं</string>
   <string name="morphe_restore_old_speed_menu_title">पुराने प्लेबैक स्पीड मेनू को पुनर्स्थापित करें</string>
@@ -2364,6 +2431,7 @@ AVC (H.264)
   <string name="morphe_shorts_playback_speed_flyout_button_summary">Shorts प्लेयर मेनू में प्लेबैक स्पीड आइटम जोड़ता है</string>
   <!-- video.voiceovertranslation.voiceOverTranslationPatch -->
   <string name="morphe_vot_screen_title">वॉइस ओवर अनुवाद</string>
+  <string name="morphe_vot_screen_ai_hint">TTS के साथ अनुवादित सबटाइटल्स को ज़ोर से बोलकर विदेशी वीडियो को डब करें</string>
   <string name="morphe_vot_screen_summary">डिवाइस पर टेक्स्ट-टू-स्पीच का उपयोग करके वीडियो कैप्शन को ज़ोर से पढ़ें, जो प्लेबैक के साथ सिंक्रनाइज़ किया गया है।</string>
   <string name="morphe_vot_caption_language_title">भाषा</string>
   <string name="morphe_vot_cost_free">मुफ्त</string>
@@ -2446,8 +2514,75 @@ OpenRouter.ai खोलने के लिए यहां टैप करे�
   <string name="morphe_export_transcript_error">ट्रांसक्रिप्ट सेव नहीं किया जा सका</string>
   <string name="morphe_captions_about_community_ass_summary">ASS/SSA कम्युनिटी ट्रैक ऑथर्ड स्टाइल और एनिमेशन के लिए libass का उपयोग करते हैं। उनका लेआउट सामान्य अपीयरेंस कंट्रोल के बजाय स्क्रिप्ट का पालन करता है। अनुपस्थित फ़ॉन्ट परिणाम को बदल सकते हैं। यदि नेटिव लाइब्रेरी लोड नहीं की जा सकती हैं, जैसा कि कुछ रूट इंस्टॉल पर होता है, तो ये ट्रैक सूचीबद्ध नहीं होते हैं।</string>
   <!-- misc.assistant.settingsAssistantPatch -->
+  <string name="morphe_settings_assistant_hint">जैसे Shorts छिपाएं, प्रायोजित सेगमेंट छोड़ें, वीडियो ऑटोप्ले बंद करें</string>
+  <string name="morphe_settings_assistant_offtopic_note">मुझे केवल YouTube ऐप को कस्टमाइज़ और मोड करने की सेटिंग्स मिलती हैं। \"Shorts छिपाएं\" या \"प्रायोजित सेगमेंट छोड़ें\" जैसा कुछ आज़माएं।</string>
   <string name="morphe_youtube_builtin_appearance_title">दिखावट</string>
+  <string name="morphe_youtube_builtin_appearance_path">सेटिंग्स &gt; सामान्य &gt; अपीयरेंस</string>
+  <string name="morphe_youtube_builtin_appearance_does">एक लाइट या डार्क थीम चुनता है, या आपके फ़ोन का अनुसरण करता है।</string>
+  <string name="morphe_youtube_builtin_playback_in_feeds_title">फ़ीड में प्लेबैक</string>
+  <string name="morphe_youtube_builtin_playback_in_feeds_path">Settings &gt; General &gt; फ़ीड में प्लेबैक</string>
+  <string name="morphe_youtube_builtin_playback_in_feeds_does">यह चुनता है कि जब आप फ़ीड के माध्यम से स्क्रॉल करते हैं तो वीडियो चलें या नहीं।</string>
+  <string name="morphe_youtube_builtin_rotate_shorts_title">Shorts घुमाएं</string>
+  <string name="morphe_youtube_builtin_rotate_shorts_path">सेटिंग्स &gt; सामान्य &gt; Shorts घुमाएँ</string>
+  <string name="morphe_youtube_builtin_rotate_shorts_does">जब आप अपना फ़ोन घुमाते हैं तो Shorts लैंडस्केप में दिखते हैं।</string>
   <string name="morphe_youtube_builtin_location_title">लोकेशन</string>
+  <string name="morphe_youtube_builtin_location_path">सेटिंग्स &gt; सामान्य &gt; लोकेशन</string>
+  <string name="morphe_youtube_builtin_location_does">उस देश को बदलता है जिसके लिए YouTube कंटेंट दिखाता है।</string>
+  <string name="morphe_youtube_builtin_restricted_mode_title">प्रतिबंधित मोड</string>
+  <string name="morphe_youtube_builtin_restricted_mode_path">सेटिंग्स &gt; सामान्य &gt; रिस्ट्रिक्टेड मोड</string>
+  <string name="morphe_youtube_builtin_restricted_mode_does">इस डिवाइस पर संभावित परिपक्व वीडियो को छुपाता है।</string>
+  <string name="morphe_youtube_builtin_stats_for_nerds_title">Stats for nerds सक्षम करें</string>
+  <string name="morphe_youtube_builtin_stats_for_nerds_path">सेटिंग्स &gt; सामान्य &gt; नर्ड्स के लिए आँकड़े सक्षम करें</string>
+  <string name="morphe_youtube_builtin_stats_for_nerds_does">प्लेयर मेनू में तकनीकी वीडियो आँकड़े जोड़ता है।</string>
+  <string name="morphe_youtube_builtin_autoplay_next_title">अगला वीडियो ऑटोप्ले करें</string>
+  <string name="morphe_youtube_builtin_autoplay_next_path">सेटिंग्स &gt; प्लेबैक &gt; अगला वीडियो ऑटोप्ले करें</string>
+  <string name="morphe_youtube_builtin_autoplay_next_does">जब वर्तमान वीडियो समाप्त होता है, तो एक सुझाया गया वीडियो चलाता है।</string>
+  <string name="morphe_youtube_builtin_double_tap_seek_title">सीक करने के लिए डबल-टैप करें</string>
+  <string name="morphe_youtube_builtin_double_tap_seek_path">Settings &gt; Playback &gt; सीक करने के लिए डबल-टैप करें</string>
+  <string name="morphe_youtube_builtin_double_tap_seek_does">यह सेट करता है कि डबल-टैप करने पर कितने सेकंड स्किप हों।</string>
+  <string name="morphe_youtube_builtin_zoom_to_fill_title">स्क्रीन भरने के लिए ज़ूम करें</string>
+  <string name="morphe_youtube_builtin_zoom_to_fill_path">Settings &gt; Playback &gt; स्क्रीन भरने के लिए ज़ूम करें</string>
+  <string name="morphe_youtube_builtin_zoom_to_fill_does">फुल स्क्रीन में वीडियो को हमेशा स्क्रीन भरने के लिए ज़ूम करता है।</string>
+  <string name="morphe_youtube_builtin_picture_in_picture_title">पिक्चर-इन-पिक्चर</string>
+  <string name="morphe_youtube_builtin_picture_in_picture_path">सेटिंग्स &gt; प्लेबैक &gt; पिक्चर-इन-पिक्चर</string>
+  <string name="morphe_youtube_builtin_picture_in_picture_does">जब आप ऐप छोड़ देते हैं तो यह एक छोटी विंडो में चलता रहता है।</string>
   <string name="morphe_youtube_builtin_captions_title">कैप्शन</string>
+  <string name="morphe_youtube_builtin_captions_path">सेटिंग्स &gt; कैप्शन</string>
+  <string name="morphe_youtube_builtin_captions_does">कैप्शन चालू करता है और उनके आकार और स्टाइल को सेट करता है।</string>
+  <string name="morphe_youtube_builtin_data_saving_title">डेटा सेविंग मोड</string>
+  <string name="morphe_youtube_builtin_data_saving_path">सेटिंग्स &gt; डेटा सेविंग &gt; डेटा सेविंग मोड</string>
+  <string name="morphe_youtube_builtin_data_saving_does">कम मोबाइल डेटा का उपयोग करने के लिए सेटिंग्स को एडजस्ट करता है।</string>
+  <string name="morphe_youtube_builtin_video_quality_title">वीडियो क्वालिटी प्राथमिकताएं</string>
+  <string name="morphe_youtube_builtin_video_quality_path">सेटिंग्स &gt; वीडियो क्वालिटी प्राथमिकताएं</string>
+  <string name="morphe_youtube_builtin_video_quality_does">मोबाइल और वाई-फाई पर डिफ़ॉल्ट वीडियो क्वालिटी सेट करता है।</string>
+  <string name="morphe_youtube_builtin_background_play_title">बैकग्राउंड प्ले</string>
+  <string name="morphe_youtube_builtin_background_play_path">सेटिंग्स &gt; बैकग्राउंड और डाउनलोड &gt; बैकग्राउंड प्ले</string>
+  <string name="morphe_youtube_builtin_background_play_does">स्क्रीन बंद होने पर या अन्य ऐप्स में ऑडियो चालू रखता है।</string>
+  <string name="morphe_youtube_builtin_download_quality_title">डाउनलोड क्वालिटी</string>
+  <string name="morphe_youtube_builtin_download_quality_path">सेटिंग्स &gt; बैकग्राउंड और डाउनलोड &gt; डाउनलोड क्वालिटी</string>
+  <string name="morphe_youtube_builtin_download_quality_does">डाउनलोड किए गए वीडियो की क्वालिटी सेट करता है।</string>
+  <string name="morphe_youtube_builtin_download_wifi_title">केवल वाई-फाई पर डाउनलोड करें</string>
+  <string name="morphe_youtube_builtin_download_wifi_path">सेटिंग्स &gt; बैकग्राउंड और डाउनलोड &gt; केवल वाई-फाई पर डाउनलोड करें</string>
+  <string name="morphe_youtube_builtin_download_wifi_does">केवल वाई-फाई पर डाउनलोड।</string>
   <string name="morphe_youtube_builtin_app_language_title">ऐप की भाषा</string>
+  <string name="morphe_youtube_builtin_app_language_path">सेटिंग्स &gt; भाषाएं &gt; ऐप की भाषा</string>
+  <string name="morphe_youtube_builtin_app_language_does">YouTube के मेनू की भाषा सेट करता है।</string>
+  <string name="morphe_youtube_builtin_preferred_languages_title">पसंदीदा भाषाएं</string>
+  <string name="morphe_youtube_builtin_preferred_languages_path">सेटिंग्स &gt; भाषाएं &gt; पसंदीदा भाषाएं</string>
+  <string name="morphe_youtube_builtin_preferred_languages_does">उन भाषाओं को चुनें जिनमें आप वीडियो देखना चाहते हैं।</string>
+  <string name="morphe_youtube_builtin_bedtime_reminder_title">सोने के समय मुझे याद दिलाएं</string>
+  <string name="morphe_youtube_builtin_bedtime_reminder_path">सेटिंग्स &gt; समय प्रबंधन &gt; सोने के समय मुझे याद दिलाएं</string>
+  <string name="morphe_youtube_builtin_bedtime_reminder_does">सोने के समय आपको वीडियो देखना बंद करने की याद दिलाता है।</string>
+  <string name="morphe_youtube_builtin_break_reminder_title">मुझे ब्रेक लेने की याद दिलाएं</string>
+  <string name="morphe_youtube_builtin_break_reminder_path">सेटिंग्स &gt; समय प्रबंधन &gt; मुझे ब्रेक लेने की याद दिलाएं</string>
+  <string name="morphe_youtube_builtin_break_reminder_does">एक निर्धारित समय के बाद आपको ब्रेक लेने की याद दिलाता है।</string>
+  <string name="morphe_youtube_builtin_notifications_title">सूचनाएं</string>
+  <string name="morphe_youtube_builtin_notifications_path">सेटिंग्स &gt; नोटिफिकेशन</string>
+  <string name="morphe_youtube_builtin_notifications_does">यह चुनता है कि YouTube आपको कौन सी सूचनाएं भेजता है।</string>
+  <string name="morphe_youtube_builtin_watch_history_title">वॉच हिस्ट्री</string>
+  <string name="morphe_youtube_builtin_watch_history_path">सेटिंग्स &gt; इतिहास और गोपनीयता &gt; वॉच हिस्ट्री को रोकें / साफ़ करें</string>
+  <string name="morphe_youtube_builtin_watch_history_does">आपकी वॉच हिस्ट्री को रोकता है या मिटाता है।</string>
+  <string name="morphe_youtube_builtin_search_history_title">सर्च हिस्ट्री</string>
+  <string name="morphe_youtube_builtin_search_history_path">सेटिंग्स &gt; इतिहास और गोपनीयता &gt; सर्च हिस्ट्री को रोकें / साफ़ करें</string>
+  <string name="morphe_youtube_builtin_search_history_does">आपके खोज इतिहास को रोकता है या उसे मिटाता है।</string>
 </resources>

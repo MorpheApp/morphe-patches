@@ -25,6 +25,7 @@ Second \"item\" text"</string>
 <resources>
   <!-- layout.theme.splashAnimationPatch -->
   <string name="morphe_splash_screen_style_title">स्टार्टअप ॲनिमेशन</string>
+  <string name="morphe_splash_screen_style_ai_hint">ॲप सुरू होताना दिसणारा अ‍ॅनिमेटेड लोगो</string>
   <string name="morphe_splash_screen_style_entry_1">बंद</string>
   <string name="morphe_splash_screen_style_entry_2">रंग</string>
   <string name="morphe_splash_screen_style_entry_3">Morphe कलर</string>
@@ -34,6 +35,7 @@ Second \"item\" text"</string>
   <string name="morphe_restart_first_run">सेटअप पूर्ण करण्यासाठी रीस्टार्ट करा</string>
   <!-- layout.branding.baseCustomBrandingPatch -->
   <string name="morphe_custom_branding_name_title">ॲपचे नाव</string>
+  <string name="morphe_custom_branding_name_ai_hint">लॉन्चरवरील ॲप आयकॉनच्या खाली दिसणारे नाव</string>
   <!-- layout.theme.baseThemePatch -->
   <string name="morphe_theme_color_dark_title">गडद थीमची पार्श्वभूमी</string>
   <string name="morphe_theme_color_dark_entry_2">शुद्ध काळा</string>
@@ -99,6 +101,7 @@ Second \"item\" text"</string>
 
 सर्वत्र आयकॉन बदलण्यासाठी, पुन्हा पॅच करा आणि 'App icon' पॅच पर्याय बदला"</string>
   <string name="morphe_custom_branding_notification_icon_title">सूचना चिन्ह</string>
+  <string name="morphe_custom_branding_notification_icon_ai_hint">स्टेटस बार आणि नोटिफिकेशन्समधील लहान आयकॉन</string>
   <string name="morphe_custom_branding_notification_icon_entry_1">ॲप आयकॉन जुळवा</string>
   <string name="morphe_custom_branding_notification_icon_entry_3">Morphe प्ले</string>
   <!-- misc.dns.checkWatchHistoryDomainNameResolutionPatch -->
@@ -110,6 +113,7 @@ Second \"item\" text"</string>
   <string name="morphe_spoof_video_streams_summary">"अधिकांश वापरकर्त्यांसाठी प्लेबॅक समस्यांचे निराकरण करण्यासाठी सुसंगत व्हिडिओ स्ट्रीमची विनंती केली जाते.
 
 जर तुम्ही YouTube Premium वापरकर्ता असाल, तर ही सेटिंग आवश्यक नसेल."</string>
+  <string name="morphe_spoof_video_streams_ai_hint">असे व्हिडिओ दुरुस्त करते जे प्ले होत नाहीत, लोड किंवा बफरिंग होत राहतात, किंवा प्लेबॅक त्रुटी किंवा \'सामग्री उपलब्ध नाही\' असे दर्शवतात</string>
   <string name="morphe_spoof_video_streams_no_clients_toast">कोणत्याही क्लायंट स्ट्रीम्स मिळवता आल्या नाहीत</string>
   <!-- 'Default client' must use the same translation as morphe_spoof_video_streams_client_type_title -->
   <string name="morphe_spoof_video_streams_client_failing_dialog_title">डिफॉल्ट क्लायंट काम करत नाही</string>
@@ -237,6 +241,7 @@ document.addEventListener('DOMContentLoaded', () =&gt; {
   <string name="morphe_disable_notification_media_seekbar_title">सीकबार अक्षम करा</string>
   <string name="morphe_disable_notification_media_seekbar_summary">लॉक स्क्रीन आणि नोटिफिकेशन पॅनेलवर सीकबार ड्रॅग करणे रोखते</string>
   <string name="morphe_seek_notification_media_prev_next_title">Previous &amp; Next बटणांसह सीक करा</string>
+  <string name="morphe_seek_notification_media_prev_next_ai_hint">ट्रॅक्स बदलण्याऐवजी नोटिफिकेशन आणि लॉक स्क्रीन बटणे फॉरवर्ड आणि बॅक स्किप करतील असे करा</string>
   <string name="morphe_seek_notification_media_prev_next_summary">व्हिडिओ बदलण्याऐवजी मीडिया नोटिफिकेशन, लॉक स्क्रीन आणि हेडफोनवरील नियंत्रणे सीक करण्यासाठी बदल करा</string>
   <string name="morphe_seek_notification_media_rewind_length_title">रिवाइंड लांबी</string>
   <string name="morphe_seek_notification_media_rewind_length_summary">Previous बटणाद्वारे रिवाइंड करण्यासाठी सेकंद</string>
@@ -259,6 +264,7 @@ document.addEventListener('DOMContentLoaded', () =&gt; {
   <string name="morphe_force_original_audio_summary">डब केलेल्या आवृत्तीऐवजी व्हिडिओचा मूळ ऑडिओ ट्रॅक नेहमी प्ले करा</string>
   <!-- misc.audio.silence.skipSilencePatch -->
   <string name="morphe_skip_silence_title">शांतता वगळा</string>
+  <string name="morphe_skip_silence_ai_hint">ध्वनी नसलेले शांत भाग स्किप करा</string>
   <string name="morphe_skip_silence_summary">व्हिडिओ ऑडिओमधील शांत विरामांना आपोआप वगळते</string>
   <string name="morphe_skip_silence_minimum_pause_title">किमान विरामाची लांबी</string>
   <string name="morphe_skip_silence_minimum_pause_summary">केवळ किमान इतक्या लांबीचे विरामच कमी केले जातात. पुढील व्हिडिओ सुरू झाल्यावर याचा प्रभाव पडेल</string>
@@ -316,6 +322,7 @@ AI ला संक्षिप्त कोड विचारण्यास�
   <string name="morphe_replace_links_with_shortener_summary">व्हिडिओसाठी संक्षिप्त \'youtu.be\' URL फॉरमॅट वापरणे अनिवार्य करते</string>
   <!-- video.quality.rememberVideoQualityPatch -->
   <string name="morphe_remember_video_quality_last_selected_title">व्हिडिओ गुणवत्ता लक्षात ठेवा</string>
+  <string name="morphe_remember_video_quality_last_selected_ai_hint">ॲपद्वारे रिझोल्यूशन बदलण्याऐवजी तुम्ही निवडलेले रिझोल्यूशन कायम ठेवा</string>
   <string name="morphe_remember_video_quality_last_selected_summary">तुमची मॅन्युअल गुणवत्ता निवड भविष्यातील सर्व व्हिडिओंना लागू होईल</string>
   <string name="morphe_remember_video_quality_last_selected_toast_title">गुणवत्ता बदल सूचना</string>
   <string name="morphe_remember_video_quality_last_selected_toast_summary">जेव्हा नवीन डीफॉल्ट गुणवत्ता जतन केली जाते तेव्हा सूचना दाखवते</string>
@@ -370,6 +377,7 @@ PotHelper डाउनलोड करण्यासाठी येथे ट�
   <string name="morphe_external_potoken_provider_expired_dialog_turn_on">चालू करा</string>
   <!-- misc.spoof.appversion.spoofAppVersionPatch -->
   <string name="morphe_spoof_app_version_title">ॲपची आवृत्ती बदलणे</string>
+  <string name="morphe_spoof_app_version_ai_hint">ॲपचा जुना लूक आणि लेआउट परत आणा</string>
   <string name="morphe_spoof_app_version_summary">सर्व्हरला जुन्या ॲप आवृत्ती वापरत आहात असे दर्शवून जुन्या UI वैशिष्ट्यांची पुनर्संचयित करणे</string>
   <string name="morphe_spoof_app_version_user_dialog_message">"ॲपची आवृत्ती जुन्या आवृत्तीप्रमाणे दाखवली जाईल.
 
@@ -480,6 +488,7 @@ PotHelper डाउनलोड करण्यासाठी येथे ट�
   <string name="morphe_change_start_page_entry_search">शोध</string>
   <string name="morphe_change_start_page_entry_subscriptions">सबस्क्रिप्शन्स</string>
   <string name="morphe_change_start_page_title">स्टार्ट पेज</string>
+  <string name="morphe_change_start_page_ai_hint">ॲप कोणत्या टॅब किंवा पेजवर उघडते, जसे की सबस्क्रिप्शन, एक्सप्लोर किंवा लायब्ररी</string>
   <string name="morphe_action_buttons_screen_title">ॲक्शन बटणे</string>
   <string name="morphe_flyout_menu_screen_title">फ्लायआउट मेनू</string>
   <string name="morphe_miniplayer_screen_title">मिनीप्लेअर</string>
@@ -492,6 +501,7 @@ PotHelper डाउनलोड करण्यासाठी येथे ट�
   <string name="morphe_download_force_4k_title">4K डाउनलोड उपलब्धता सक्तीची करा</string>
   <string name="morphe_glass_opacity_title">ग्लास अपॅसिटी</string>
   <string name="morphe_header_logo_title">हेडर लोगो</string>
+  <string name="morphe_header_logo_ai_hint">होम स्क्रीनच्या वरच्या डाव्या कोपऱ्यातील लोगो</string>
   <string name="morphe_hide_action_bar_title">ॲक्शन बार लपवा</string>
   <string name="morphe_hide_cast_button_title">\'कास्ट\' बटण लपवा</string>
   <string name="morphe_hide_comments_button_title">\'कमेंट्स\' बटण लपवा</string>

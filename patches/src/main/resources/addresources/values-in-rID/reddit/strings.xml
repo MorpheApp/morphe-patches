@@ -139,6 +139,7 @@ Second \"item\" text"</string>
   <string name="morphe_keep_feed_position_summary">Menjaga posisi feed tetap sama setelah menutup postingan, gambar, atau video, alih-alih memindahkan postingan yang dibuka ke atas</string>
   <!-- layout.flair.flairFiltersPatch -->
   <string name="morphe_flair_filters_title">Filter flair</string>
+  <string name="morphe_flair_filters_ai_hint">Blokir atau bisukan postingan dengan tag topik tertentu di subreddit</string>
   <string name="morphe_flair_filters_summary">Sembunyikan postingan feed dengan flair komunitas. Pencocokan mengabaikan huruf besar/kecil</string>
   <string name="morphe_flair_filters_hint">komunitas::flair</string>
   <string name="morphe_flair_filters_empty">Tidak ada filter flair</string>
@@ -267,6 +268,7 @@ Second \"item\" text"</string>
   <string name="morphe_swipe_up_for_comments_summary">Menggeser ke atas di penampil media akan membuka komentar alih-alih postingan berikutnya. Geser ke samping untuk postingan berikutnya</string>
   <!-- layout.modern.disableModernHomePatch -->
   <string name="morphe_disable_modern_home_title">Nonaktifkan tampilan beranda modern</string>
+  <string name="morphe_disable_modern_home_ai_hint">Pulihkan tata letak feed Beranda klasik tanpa tab Untuk Anda dan Mengikuti</string>
   <!-- layout.modern.hideHomeTabsPatch -->
   <string name="morphe_hide_following_tab_title">Sembunyikan tab Mengikuti</string>
   <string name="morphe_hide_following_tab_summary">Menyembunyikan tab Mengikuti pada feed beranda</string>
@@ -495,6 +497,7 @@ Ini tidak dapat dimatikan di dalam aplikasi. Hanya menghapus data aplikasi yang 
   <string name="morphe_theme_accent_color_title">Warna aksen khusus</string>
   <string name="morphe_theme_accent_color_summary">Warna tautan, sorotan, warna oranye upvote, dan tombol terisi</string>
   <string name="morphe_theme_dark_title">Tema gelap: latar belakang utama</string>
+  <string name="morphe_theme_dark_ai_hint">Ubah warna halaman mode gelap, termasuk AMOLED hitam pekat atau Catppuccin</string>
   <string name="morphe_theme_dark_summary">Di belakang feed, postingan, dan komentar</string>
   <string name="morphe_theme_dark_color_title">Latar belakang gelap kustom</string>
   <string name="morphe_theme_dark_color_summary">Warna latar belakang tema gelap</string>
@@ -520,6 +523,7 @@ Ini tidak dapat dimatikan di dalam aplikasi. Hanya menghapus data aplikasi yang 
   <string name="morphe_video_pip_summary_on">Keluar dari aplikasi saat video layar penuh diputar akan membukanya di jendela kecil</string>
   <string name="morphe_video_pip_summary_off">Video layar penuh akan dijeda saat Anda keluar dari aplikasi</string>
   <string name="morphe_video_background_playback_title">Pemutaran latar belakang</string>
+  <string name="morphe_video_background_playback_ai_hint">Tetap putar suara video saat layar mati atau setelah berpindah aplikasi</string>
   <string name="morphe_video_background_playback_summary_on">Saat tidak ada jendela kecil yang terbuka, video layar penuh yang sedang diputar akan tetap mengeluarkan suara setelah Anda keluar dari aplikasi. Jeda melalui notifikasi</string>
   <string name="morphe_video_background_playback_summary_off">Video layar penuh akan berhenti saat Anda keluar dari aplikasi</string>
   <string name="morphe_video_pip_skip_nsfw_title">Lewati video NSFW</string>
@@ -662,5 +666,77 @@ Untuk menggunakan versi yang lebih lama, Anda harus &lt;b&gt;mencopot pemasangan
   <!-- Shared Reddit strings -->
   <string name="morphe_filters_saved">Segarkan feed untuk menerapkan perubahan</string>
   <!-- misc.assistant.settingsAssistantPatch -->
+  <string name="morphe_settings_assistant_hint">contoh: buat bilah bawah transparan, hentikan putar otomatis video</string>
+  <string name="morphe_settings_assistant_offtopic_note">Saya hanya menemukan pengaturan untuk menyesuaikan dan memodifikasi aplikasi %1$s. Coba sesuatu seperti \"sembunyikan postingan promosi\" atau \"buat bilah transparan\".</string>
+  <string name="morphe_navigation_bar_tabs_ai_hint">Membuka editor: seret tombol untuk mengatur ulang urutan, ketuk Hapus untuk menyembunyikan satu tombol, gunakan Tambah untuk mengembalikan Pencarian, Chat, Buat atau Kotak Masuk, atau tambahkan pintasan komunitas. Mulai ulang Reddit setelah menyimpan.</string>
+  <string name="morphe_finer_text_size_ai_hint">Membuka slider ukuran teks Reddit dengan langkah yang lebih halus dari 85% hingga 200%.</string>
+  <string name="morphe_reddit_builtin_dark_mode_title">Mode gelap</string>
+  <string name="morphe_reddit_builtin_dark_mode_path">Pengaturan &gt; Mode gelap &gt; Mode gelap</string>
+  <string name="morphe_reddit_builtin_dark_mode_does">Mengalihkan Reddit antara mode terang dan gelap.</string>
+  <string name="morphe_reddit_builtin_auto_dark_mode_title">Mode Gelap Otomatis</string>
+  <string name="morphe_reddit_builtin_auto_dark_mode_path">Pengaturan &gt; Mode gelap &gt; Mode Gelap Otomatis</string>
+  <string name="morphe_reddit_builtin_auto_dark_mode_does">Mengikuti mode gelap ponsel Anda atau beralih saat matahari terbit dan terbenam.</string>
+  <string name="morphe_reddit_builtin_themes_title">Tema terang dan Tema gelap</string>
+  <string name="morphe_reddit_builtin_themes_path">Pengaturan &gt; Mode gelap &gt; Tema terang / Tema gelap</string>
+  <string name="morphe_reddit_builtin_themes_does">Memilih tema warna Reddit, seperti Night atau Midnight (AMOLED).</string>
+  <string name="morphe_reddit_builtin_default_view_title">Tampilan bawaan</string>
+  <string name="morphe_reddit_builtin_default_view_path">Pengaturan &gt; Opsi tampilan &gt; Tampilan bawaan</string>
+  <string name="morphe_reddit_builtin_default_view_does">Menampilkan feed sebagai kartu besar atau baris ringkas.</string>
+  <string name="morphe_reddit_builtin_thumbnails_title">Thumbnail</string>
+  <string name="morphe_reddit_builtin_thumbnails_path">Pengaturan &gt; Opsi tampilan &gt; Thumbnail</string>
+  <string name="morphe_reddit_builtin_thumbnails_does">Selalu tampilkan, jangan pernah tampilkan, atau ikuti komunitas untuk thumbnail postingan.</string>
+  <string name="morphe_reddit_builtin_show_mature_title">Tampilkan konten dewasa</string>
+  <string name="morphe_reddit_builtin_show_mature_path">Pengaturan &gt; Opsi tampilan &gt; Tampilkan konten dewasa</string>
+  <string name="morphe_reddit_builtin_show_mature_does">Menampilkan atau menyembunyikan postingan dewasa (NSFW). Anda perlu mengonfirmasi bahwa Anda berusia di atas 18 tahun.</string>
+  <string name="morphe_reddit_builtin_blur_mature_title">Buramkan media dewasa</string>
+  <string name="morphe_reddit_builtin_blur_mature_path">Pengaturan &gt; Opsi tampilan &gt; Buramkan media dewasa sampai Anda mengetuk untuk melihatnya</string>
+  <string name="morphe_reddit_builtin_blur_mature_does">Memburamkan gambar dan video dewasa sampai Anda mengetuknya.</string>
+  <string name="morphe_reddit_builtin_low_data_title">Mode data rendah</string>
+  <string name="morphe_reddit_builtin_low_data_path">Pengaturan &gt; Penggunaan data &gt; Mode data rendah</string>
+  <string name="morphe_reddit_builtin_low_data_does">Menggunakan lebih sedikit data untuk video, gambar, dan animasi.</string>
+  <string name="morphe_reddit_builtin_text_size_title">Tingkatkan ukuran teks</string>
+  <string name="morphe_reddit_builtin_text_size_path">Setelan &gt; Aksesibilitas &gt; Tingkatkan ukuran teks</string>
+  <string name="morphe_reddit_builtin_text_size_does">Membuat teks Reddit menjadi lebih besar atau lebih kecil.</string>
+  <string name="morphe_reddit_builtin_autoplay_videos_title">Putar otomatis pratinjau video</string>
+  <string name="morphe_reddit_builtin_autoplay_videos_path">Setelan &gt; Aksesibilitas &gt; Media dan animasi &gt; Putar otomatis pratinjau video</string>
+  <string name="morphe_reddit_builtin_autoplay_videos_does">Memutar video secara otomatis selalu, hanya di Wi-Fi, atau tidak pernah.</string>
+  <string name="morphe_reddit_builtin_autoplay_gifs_title">Putar otomatis gambar animasi</string>
+  <string name="morphe_reddit_builtin_autoplay_gifs_path">Setelan &gt; Aksesibilitas &gt; Media dan animasi &gt; Putar otomatis gambar animasi</string>
+  <string name="morphe_reddit_builtin_autoplay_gifs_does">Memutar GIF secara otomatis.</string>
+  <string name="morphe_reddit_builtin_reduce_motion_title">Kurangi gerakan</string>
+  <string name="morphe_reddit_builtin_reduce_motion_path">Setelan &gt; Aksesibilitas &gt; Media dan animasi &gt; Kurangi gerakan</string>
+  <string name="morphe_reddit_builtin_reduce_motion_does">Memotong animasi dan transisi layar yang tidak penting.</string>
+  <string name="morphe_reddit_builtin_language_title">Bahasa dan terjemahan</string>
+  <string name="morphe_reddit_builtin_language_path">Setelan &gt; Setelan bahasa &gt; Bahasa dan terjemahan</string>
+  <string name="morphe_reddit_builtin_language_does">Mengatur bahasa aplikasi, bahasa yang Anda baca, dan terjemahan.</string>
+  <string name="morphe_reddit_builtin_open_links_title">Buka tautan</string>
+  <string name="morphe_reddit_builtin_open_links_path">Pengaturan &gt; Lanjutan &gt; Buka tautan</string>
+  <string name="morphe_reddit_builtin_open_links_does">Membuka tautan web di dalam Reddit atau di browser default Anda.</string>
+  <string name="morphe_reddit_builtin_comment_sort_title">Pengurutan komentar default</string>
+  <string name="morphe_reddit_builtin_comment_sort_path">Pengaturan &gt; Lanjutan &gt; Pengurutan komentar default</string>
+  <string name="morphe_reddit_builtin_comment_sort_does">Mengurutkan komentar berdasarkan Terbaik, Teratas, Terbaru, Terlama dan lainnya secara default.</string>
+  <string name="morphe_reddit_builtin_comment_jump_title">Tombol lompatan komentar</string>
+  <string name="morphe_reddit_builtin_comment_jump_path">Pengaturan &gt; Lanjutan &gt; Tombol lompatan komentar</string>
+  <string name="morphe_reddit_builtin_comment_jump_does">Menampilkan tombol yang melompat ke komentar tingkat atas berikutnya.</string>
+  <string name="morphe_reddit_builtin_keyword_highlights_title">Sorotan kata kunci komentar</string>
+  <string name="morphe_reddit_builtin_keyword_highlights_path">Pengaturan &gt; Lanjutan &gt; Sorotan kata kunci komentar</string>
+  <string name="morphe_reddit_builtin_keyword_highlights_does">Menyorot kata kunci dalam komentar yang dapat Anda ketuk untuk mencari.</string>
+  <string name="morphe_reddit_builtin_image_attribution_title">Atribusi gambar yang disimpan</string>
+  <string name="morphe_reddit_builtin_image_attribution_path">Pengaturan &gt; Lanjutan &gt; Atribusi gambar yang disimpan</string>
+  <string name="morphe_reddit_builtin_image_attribution_does">Menambahkan atribusi Reddit ke gambar yang Anda simpan atau bagikan.</string>
   <string name="morphe_reddit_builtin_notifications_title">Notifikasi</string>
+  <string name="morphe_reddit_builtin_notifications_path">Pengaturan &gt; Pengaturan akun &gt; Kelola notifikasi</string>
+  <string name="morphe_reddit_builtin_notifications_does">Memilih pesan dan aktivitas mana yang mengirimkan notifikasi push atau kotak masuk kepada Anda.</string>
+  <string name="morphe_reddit_builtin_chat_permissions_title">Perizinan chat</string>
+  <string name="morphe_reddit_builtin_chat_permissions_path">Pengaturan &gt; Pengaturan akun &gt; Izin chat</string>
+  <string name="morphe_reddit_builtin_chat_permissions_does">Mengontrol siapa yang dapat mengirimi Anda chat dan permintaan chat.</string>
+  <string name="morphe_reddit_builtin_muted_communities_title">Komunitas yang dibisukan</string>
+  <string name="morphe_reddit_builtin_muted_communities_path">Pengaturan &gt; Pengaturan akun &gt; Kelola komunitas yang dibisukan</string>
+  <string name="morphe_reddit_builtin_muted_communities_does">Mencantumkan komunitas yang Anda bisukan agar tidak muncul di feed Anda.</string>
+  <string name="morphe_reddit_builtin_blocked_accounts_title">Akun yang diblokir</string>
+  <string name="morphe_reddit_builtin_blocked_accounts_path">Pengaturan &gt; Pengaturan akun &gt; Kelola akun yang diblokir</string>
+  <string name="morphe_reddit_builtin_blocked_accounts_does">Menampilkan daftar dan membuka blokir akun yang telah Anda blokir.</string>
+  <string name="morphe_reddit_builtin_account_title">Setelan akun</string>
+  <string name="morphe_reddit_builtin_account_path">Setelan &gt; Setelan akun</string>
+  <string name="morphe_reddit_builtin_account_does">Email, kata sandi, akun yang terhubung, dan lokasi.</string>
 </resources>

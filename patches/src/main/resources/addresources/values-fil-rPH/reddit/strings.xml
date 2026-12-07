@@ -139,6 +139,7 @@ Second \"item\" text"</string>
   <string name="morphe_keep_feed_position_summary">Pinapanatili ang feed sa parehong posisyon pagkatapos isara ang isang post, larawan o video, sa halip na ilipat sa itaas ang binuksang post</string>
   <!-- layout.flair.flairFiltersPatch -->
   <string name="morphe_flair_filters_title">Mga filter ng flair</string>
+  <string name="morphe_flair_filters_ai_hint">I-block o i-mute ang mga post na may partikular na topic tag sa isang subreddit</string>
   <string name="morphe_flair_filters_summary">Itago ang mga post sa feed na may flair ng isang community. Ang pagtutugma ay hindi sensitibo sa case</string>
   <string name="morphe_flair_filters_hint">community::flair</string>
   <string name="morphe_flair_filters_empty">Walang mga filter ng flair</string>
@@ -267,6 +268,7 @@ Second \"item\" text"</string>
   <string name="morphe_swipe_up_for_comments_summary">Ang pag-swipe pataas sa media viewer ay magbubukas ng mga komento sa halip na ang susunod na post. I-swipe nang patagilid para sa susunod na post</string>
   <!-- layout.modern.disableModernHomePatch -->
   <string name="morphe_disable_modern_home_title">I-disable ang modernong UI ng home screen</string>
+  <string name="morphe_disable_modern_home_ai_hint">Ibalik ang classic na layout ng Home feed nang wala ang mga tab na For You at Following</string>
   <!-- layout.modern.hideHomeTabsPatch -->
   <string name="morphe_hide_following_tab_title">Itago ang tab na Following</string>
   <string name="morphe_hide_following_tab_summary">Itinatago ang tab na Following ng home feed</string>
@@ -495,6 +497,7 @@ Hindi na ito maaaring i-off sa app. Mababawi lamang ito sa pamamagitan ng pag-cl
   <string name="morphe_theme_accent_color_title">Pasadyang accent color</string>
   <string name="morphe_theme_accent_color_summary">Kulay ng mga link, highlight, orange ng upvote at mga filled button</string>
   <string name="morphe_theme_dark_title">Madilim na tema: pangunahing background</string>
+  <string name="morphe_theme_dark_ai_hint">Baguhin ang kulay ng pahina sa dark mode, kabilang ang pure black AMOLED o Catppuccin</string>
   <string name="morphe_theme_dark_summary">Sa likod ng mga feed, post at comment</string>
   <string name="morphe_theme_dark_color_title">Custom na madilim na likuran</string>
   <string name="morphe_theme_dark_color_summary">Kulay ng likuran ng madilim na tema</string>
@@ -520,6 +523,7 @@ Hindi na ito maaaring i-off sa app. Mababawi lamang ito sa pamamagitan ng pag-cl
   <string name="morphe_video_pip_summary_on">Ang pag-alis sa app habang may pinapatugtog na full screen video ay magbubukas nito sa isang maliit na window</string>
   <string name="morphe_video_pip_summary_off">Napa-pause ang mga full screen video kapag umalis ka sa app</string>
   <string name="morphe_video_background_playback_title">Pagpapatugtog sa background</string>
+  <string name="morphe_video_background_playback_ai_hint">Panatilihing tumutugtog ang tunog ng video kahit naka-off ang screen o pagkatapos lumipat ng app</string>
   <string name="morphe_video_background_playback_summary_on">Kapag walang bumukas na maliit na window, mananatili ang tunog ng pinapatugtog na full screen video pagkatapos mong umalis sa app. I-pause ito mula sa notification</string>
   <string name="morphe_video_background_playback_summary_off">Humihinto ang mga full screen video kapag umalis ka sa app</string>
   <string name="morphe_video_pip_skip_nsfw_title">Laktawan ang mga NSFW video</string>
@@ -662,4 +666,77 @@ Para gumamit ng mas lumang bersyon, kailangang &lt;b&gt;i-uninstall&lt;/b&gt; an
   <!-- Shared Reddit strings -->
   <string name="morphe_filters_saved">I-refresh ang feed para mailapat ang mga pagbabago</string>
   <!-- misc.assistant.settingsAssistantPatch -->
+  <string name="morphe_settings_assistant_hint">hal. gawing transparent ang bottom bar, itigil ang autoplay ng mga video</string>
+  <string name="morphe_settings_assistant_offtopic_note">Mga setting lang para i-customize at i-mod ang %1$s app ang nahahanap ko. Subukan ang gaya ng \"hide promoted posts\" o \"make the bar see-through\".</string>
+  <string name="morphe_navigation_bar_tabs_ai_hint">Nagbubukas ng editor: i-drag ang mga button para i-reorder, i-tap ang Remove para itago ang isa, gamitin ang Add para ibalik ang Search, Chat, Create o Inbox, o magdagdag ng shortcut ng community. I-restart ang Reddit pagkatapos i-save.</string>
+  <string name="morphe_finer_text_size_ai_hint">Binubuksan ang text size slider ng Reddit na may mas maliliit na hakbang mula 85% hanggang 200%.</string>
+  <string name="morphe_reddit_builtin_dark_mode_title">Dark mode</string>
+  <string name="morphe_reddit_builtin_dark_mode_path">Settings &gt; Dark mode &gt; Dark mode</string>
+  <string name="morphe_reddit_builtin_dark_mode_does">Nagpapalit sa Reddit sa pagitan ng light at dark.</string>
+  <string name="morphe_reddit_builtin_auto_dark_mode_title">Awtomatikong Dark Mode</string>
+  <string name="morphe_reddit_builtin_auto_dark_mode_path">Settings &gt; Dark mode &gt; Awtomatikong Dark Mode</string>
+  <string name="morphe_reddit_builtin_auto_dark_mode_does">Sumusunod sa dark mode ng iyong phone o nagpapalit sa pagsikat at paglubog ng araw.</string>
+  <string name="morphe_reddit_builtin_themes_title">Light theme at Dark theme</string>
+  <string name="morphe_reddit_builtin_themes_path">Settings &gt; Dark mode &gt; Light theme / Dark theme</string>
+  <string name="morphe_reddit_builtin_themes_does">Pinipili ang colour theme ng Reddit, gaya ng Night o Midnight (AMOLED).</string>
+  <string name="morphe_reddit_builtin_default_view_title">Default na view</string>
+  <string name="morphe_reddit_builtin_default_view_path">Settings &gt; View options &gt; Default view</string>
+  <string name="morphe_reddit_builtin_default_view_does">Ipinapakita ang mga feed bilang malalaking card o compact na row.</string>
+  <string name="morphe_reddit_builtin_thumbnails_title">Mga Thumbnail</string>
+  <string name="morphe_reddit_builtin_thumbnails_path">Settings &gt; View options &gt; Thumbnails</string>
+  <string name="morphe_reddit_builtin_thumbnails_does">Laging nagpapakita, hindi kailanman nagpapakita o sumusunod sa community para sa mga thumbnail ng post.</string>
+  <string name="morphe_reddit_builtin_show_mature_title">Ipakita ang mature content</string>
+  <string name="morphe_reddit_builtin_show_mature_path">Settings &gt; View options &gt; Ipakita ang mature content</string>
+  <string name="morphe_reddit_builtin_show_mature_does">Ipinapakita o itinatago ang mga mature (NSFW) na post. Kailangan mong kumpirmahin na ikaw ay lampas 18 taong gulang.</string>
+  <string name="morphe_reddit_builtin_blur_mature_title">I-blur ang mature na media</string>
+  <string name="morphe_reddit_builtin_blur_mature_path">Settings &gt; View options &gt; I-blur ang mature media hanggang sa i-tap ito para tingnan</string>
+  <string name="morphe_reddit_builtin_blur_mature_does">I-bublur ang mga mature na imahe at video hanggang sa i-tap mo ang mga ito.</string>
+  <string name="morphe_reddit_builtin_low_data_title">Low data mode</string>
+  <string name="morphe_reddit_builtin_low_data_path">Settings &gt; Data usage &gt; Low data mode</string>
+  <string name="morphe_reddit_builtin_low_data_does">Gumagamit ng mas kaunting data para sa mga video, imahe at animation.</string>
+  <string name="morphe_reddit_builtin_text_size_title">Lakihan ang laki ng teksto</string>
+  <string name="morphe_reddit_builtin_text_size_path">Settings &gt; Accessibility &gt; Lakihan ang laki ng teksto</string>
+  <string name="morphe_reddit_builtin_text_size_does">Ginagawang mas malaki o mas maliit ang teksto ng Reddit.</string>
+  <string name="morphe_reddit_builtin_autoplay_videos_title">Awtomatikong pag-play ng mga video preview</string>
+  <string name="morphe_reddit_builtin_autoplay_videos_path">Settings &gt; Accessibility &gt; Media and animations &gt; Autoplay video previews</string>
+  <string name="morphe_reddit_builtin_autoplay_videos_does">Awtomatikong pinapatugtog ang mga video palagi, sa Wi-Fi lang, o hindi kailanman.</string>
+  <string name="morphe_reddit_builtin_autoplay_gifs_title">Awtomatikong pag-play ng mga animated image</string>
+  <string name="morphe_reddit_builtin_autoplay_gifs_path">Settings &gt; Accessibility &gt; Media and animations &gt; Autoplay animated images</string>
+  <string name="morphe_reddit_builtin_autoplay_gifs_does">Awtomatikong pinapatugtog ang mga GIF.</string>
+  <string name="morphe_reddit_builtin_reduce_motion_title">Bawasan ang motion</string>
+  <string name="morphe_reddit_builtin_reduce_motion_path">Settings &gt; Accessibility &gt; Media and animations &gt; Bawasan ang motion</string>
+  <string name="morphe_reddit_builtin_reduce_motion_does">Binabawasan ang mga hindi mahalagang animation at transition ng screen.</string>
+  <string name="morphe_reddit_builtin_language_title">Wika at mga pagsasalin</string>
+  <string name="morphe_reddit_builtin_language_path">Settings &gt; Language settings &gt; Wika at mga pagsasalin</string>
+  <string name="morphe_reddit_builtin_language_does">Itinatakda ang wika ng app, ang mga wikang binabasa mo at ang mga pagsasalin.</string>
+  <string name="morphe_reddit_builtin_open_links_title">Buksan ang mga link</string>
+  <string name="morphe_reddit_builtin_open_links_path">Settings &gt; Advanced &gt; Buksan ang mga link</string>
+  <string name="morphe_reddit_builtin_open_links_does">Binubuksan ang mga web link sa loob ng Reddit o sa iyong default na browser.</string>
+  <string name="morphe_reddit_builtin_comment_sort_title">Default na pag-sort ng comment</string>
+  <string name="morphe_reddit_builtin_comment_sort_path">Settings &gt; Advanced &gt; Default comment sort</string>
+  <string name="morphe_reddit_builtin_comment_sort_does">Ini-sort ang mga comment ayon sa Best, Top, New, Old at iba pa bilang default.</string>
+  <string name="morphe_reddit_builtin_comment_jump_title">Comment jump button</string>
+  <string name="morphe_reddit_builtin_comment_jump_path">Settings &gt; Advanced &gt; Comment jump button</string>
+  <string name="morphe_reddit_builtin_comment_jump_does">Ipinapakita ang button na tumatalon sa susunod na top-level comment.</string>
+  <string name="morphe_reddit_builtin_keyword_highlights_title">Comment keyword highlights</string>
+  <string name="morphe_reddit_builtin_keyword_highlights_path">Settings &gt; Advanced &gt; Comment keyword highlights</string>
+  <string name="morphe_reddit_builtin_keyword_highlights_does">Ine-highlight ang mga keyword sa mga comment na maaari mong i-tap para mag-search.</string>
+  <string name="morphe_reddit_builtin_image_attribution_title">Atribusyon ng nakasave na imahe</string>
+  <string name="morphe_reddit_builtin_image_attribution_path">Settings &gt; Advanced &gt; Atribusyon ng nakasave na imahe</string>
+  <string name="morphe_reddit_builtin_image_attribution_does">Nagdaragdag ng attribution ng Reddit sa mga imaheng ini-save o ibinabahagi mo.</string>
+  <string name="morphe_reddit_builtin_notifications_title">Mga Abiso</string>
+  <string name="morphe_reddit_builtin_notifications_path">Settings &gt; Account settings &gt; Pamahalaan ang mga notification</string>
+  <string name="morphe_reddit_builtin_notifications_does">Pipili kung aling mga mensahe at aktibidad ang magpapadala sa iyo ng mga push o inbox notification.</string>
+  <string name="morphe_reddit_builtin_chat_permissions_title">Mga pahintulot sa chat</string>
+  <string name="morphe_reddit_builtin_chat_permissions_path">Settings &gt; Account settings &gt; Mga pahintulot sa chat</string>
+  <string name="morphe_reddit_builtin_chat_permissions_does">Kinokontrol kung sino ang maaaring magpadala sa iyo ng mga chat at chat request.</string>
+  <string name="morphe_reddit_builtin_muted_communities_title">Mga muted community</string>
+  <string name="morphe_reddit_builtin_muted_communities_path">Settings &gt; Account settings &gt; Pamahalaan ang mga muted community</string>
+  <string name="morphe_reddit_builtin_muted_communities_does">Inililista ang mga community na ni-mute mo para manatili silang wala sa iyong mga feed.</string>
+  <string name="morphe_reddit_builtin_blocked_accounts_title">Mga blocked account</string>
+  <string name="morphe_reddit_builtin_blocked_accounts_path">Settings &gt; Account settings &gt; Pamahalaan ang mga blocked account</string>
+  <string name="morphe_reddit_builtin_blocked_accounts_does">Inililista at ina-unblock ang mga account na ni-block mo.</string>
+  <string name="morphe_reddit_builtin_account_title">Mga setting ng account</string>
+  <string name="morphe_reddit_builtin_account_path">Settings &gt; Mga setting ng account</string>
+  <string name="morphe_reddit_builtin_account_does">Email, password, mga nakakonektang account at lokasyon.</string>
 </resources>

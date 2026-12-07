@@ -562,17 +562,22 @@ Second \"item\" text"</string>
 Деректер қоры ODC Open Database License (ODbL) лицензиясы бойынша берілген. xoundbyte жасаған Soul Over AI жазбалары CC BY 4.0 лицензиясы бойынша берілген. SoundProof немесе Soul Over AI ұйымдарымен байланысы жоқ және олардың қолдауымен жасалмаған."</string>
   <!-- layout.animatedartwork.animatedArtworkPatch -->
   <string name="morphe_music_animated_artwork_screen_title">Анимацияланған көркемдеме</string>
-  <string name="morphe_music_animated_artwork_screen_summary">Плеерде Spotify және Apple Music-тің анимацияланған көркемдемесін көрсету</string>
+  <string name="morphe_music_animated_artwork_screen_summary">Плеерде Spotify, Apple Music және Yandex Music-тің анимациялық мұқабаларын көрсету</string>
   <string name="morphe_music_spotify_canvas_title">Spotify Canvas</string>
-  <string name="morphe_music_spotify_canvas_summary">Егер әнде болса, оның Spotify Canvas-ын плеердің фоны ретінде көрсетеді. Spotify токені қажет. Әр әннің атауы мен орындаушысы Spotify-ға жіберіледі</string>
+  <string name="morphe_music_spotify_canvas_summary">Егер әнге қолжетімді болса, плеердің фоны ретінде әннің Spotify Canvas мұқабасын көрсетеді. Spotify токені қажет</string>
   <string name="morphe_music_animated_artwork_spotify_token_title">Spotify токені</string>
   <string name="morphe_music_animated_artwork_spotify_token_summary">Spotify-дың sp_dc cookie-і. Spotify мәтіндері дәл осы токенді қолданады</string>
   <string name="morphe_music_animated_artwork_spotify_token_summary_rejected">Spotify бұл токенді енді қабылдамайды. Жаңа sp_dc cookie-ін қою үшін түктіңіз</string>
+  <string name="morphe_music_yandex_music_video_shot_title">Yandex Music бейне кадрлары</string>
+  <string name="morphe_music_yandex_music_video_shot_summary">Егер әнге қолжетімді болса, плеердің фоны ретінде Yandex Music-тің бейне кадрын көрсетеді. Барлық елдерде қолжетімді емес</string>
+  <string name="morphe_music_artwork_background_brightness_title">Фондық бейненің жарықтығы</string>
   <string name="morphe_music_apple_music_artwork_title">Apple Music анимацияланған мұқабасы</string>
-  <string name="morphe_music_apple_music_artwork_summary">Егер альбомда болса, плеерде Apple Music-тің анимацияланған альбом мұқабасын көрсетеді. Әр әннің атауы, орындаушысы және альбомы Apple Music-ке жіберіледі</string>
+  <string name="morphe_music_apple_music_artwork_summary">Егер альбомға қолжетімді болса, плеерде Apple Music-тің анимациялық альбом мұқабасын көрсетеді</string>
   <string name="morphe_music_animated_artwork_priority_title">Басымдық берілген көркемдеме</string>
   <string name="morphe_music_animated_artwork_priority_entry_spotify_canvas">Spotify Canvas</string>
   <string name="morphe_music_animated_artwork_priority_entry_apple_music">Apple Music</string>
+  <string name="morphe_music_animated_artwork_priority_entry_yandex_music">Yandex Music</string>
+  <string name="morphe_music_animated_artwork_about_summary">&lt;b&gt;Spotify Canvas&lt;/b&gt;&lt;br&gt;Плеер фоны ретінде циклдік Canvas видеосын көрсетеді. Spotify мәтіндері сияқты, сіздің Spotify токеніңізді қолданады.&lt;br&gt;&lt;br&gt;&lt;b&gt;Apple Music artwork&lt;/b&gt;&lt;br&gt;Плеер суретінің үстінде анимацияланған альбом мұқабасын көрсетеді.&lt;br&gt;&lt;br&gt;&lt;b&gt;Yandex Music video shots&lt;/b&gt;&lt;br&gt;Плеер фоны ретінде циклдік видео кадрын көрсетеді. Аккаунт қажет емес, бірақ Yandex Music барлық елдерде қолжетімді емес.&lt;br&gt;&lt;br&gt;&lt;b&gt;Preferred artwork&lt;/b&gt;&lt;br&gt;Біреуден көп нұсқа қосылған болса, әнде ол болған жағдайда артықшылықты мұқаба қолданылады. Плеер видеоны көрсетіп тұрғанда анимацияланған мұқаба көрсетілмейді.&lt;br&gt;&lt;br&gt;&lt;b&gt;Жауапкершіліктен бас тарту&lt;/b&gt;&lt;br&gt;Spotify Canvas сіздің Spotify аккаунтыңызбен ресми емес Spotify API-ін қолданады. Оны абайлап қолданыңыз.</string>
   <!-- layout.lyrics.lyricsPatch -->
   <string name="morphe_music_lyrics_device_unavailable">Бұл құрылғы файлы үшін мәтіндер қолжетімді емес.</string>
   <string name="morphe_music_lyrics_enabled_title">Үшінші тарап мәтіндерін қолдану</string>
@@ -656,6 +661,9 @@ Rime Wordlist оқуы тиіс тізімдерді белгілеңіз, со�
   <string name="morphe_music_lyrics_cache_offsets_cleared">Уақытша ығысулар тазаланды</string>
   <string name="morphe_music_lyrics_cache_confirm_all">Осы құрылғыда сақталған %1$s МБ (%2$s элемент) бар барлық кэштелген мәтін деректерін жою?</string>
   <string name="morphe_music_token_dialog_get_token">Токен алу</string>
+  <string name="morphe_music_token_dialog_log_in">Кіру</string>
+  <string name="morphe_music_cookie_login_continue">Жалғастыру</string>
+  <string name="morphe_music_cookie_login_no_webview">Android System WebView қолжетімді емес. Кіру үшін оны орнатыңыз немесе қосыңыз</string>
   <string name="morphe_music_apple_music_token_title">Apple Music Media-user-token</string>
   <string name="morphe_music_apple_music_token_dialog_instruction">"music.apple.com сайтынан media-user-token кукиін қойыңыз
 
@@ -667,17 +675,31 @@ Rime Wordlist оқуы тиіс тізімдерді белгілеңіз, со�
   <string name="morphe_music_apple_music_token_toast_cleared">Apple Music: media-user-token жойылды</string>
   <string name="morphe_music_apple_music_token_toast_invalid">Apple Music: жарамсыз media-user-token - тексеріп, қайтадан көріңіз</string>
   <string name="morphe_music_spotify_token_title">Spotify SpDc</string>
-  <string name="morphe_music_spotify_token_dialog_instruction">"Spotify-ден sp_dc кукиін қойыңыз.
+  <string name="morphe_music_spotify_token_dialog_instruction">"Spotify-ге кіру үшін \"Кіру\" батырмасын басыңыз немесе Spotify-ден sp_dc cookie-ін қойыңыз.
 
-Қадамдар:
-1. open.spotify.com сайтына кіріңіз
+Cookie-ді қою қадамдары:
+1. open.spotify.com сайтында кіріңіз
 2. DevTools → Application → Cookies → open.spotify.com бөлімін ашыңыз
 3. \"sp_dc\" мәнін көшіріңіз"</string>
+  <string name="morphe_music_spotify_login_title">Spotify-ге кіру</string>
+  <string name="morphe_music_spotify_login_confirm">"Spotify кіру беті осы қолданбада ашылады және сіз кіргеннен кейін sp_dc cookie сақталады.
+
+Spotify аккаунтын осылай қолдану Spotify пайдалану шарттарымен мақұлданбаған, сондықтан Spotify аккаунтты бұғаттауы немесе өшіруі мүмкін.
+
+Электрондық пошта мен құпия сөз немесе кіру коды арқылы кіріңіз. Google, Facebook немесе Apple арқылы кіру мұнда жұмыс істемеуі мүмкін."</string>
   <string name="morphe_music_spotify_token_toast_saved">Spotify: sp_dc сақталды</string>
   <string name="morphe_music_spotify_token_toast_cleared">Spotify: sp_dc тазартылды</string>
   <string name="morphe_music_spotify_token_toast_rejected">Spotify: sp_dc енді жұмыс істемейді. Баптауларға жаңасын қойыңыз</string>
   <string name="morphe_music_spotify_token_toast_invalid">Spotify: жарамсыз sp_dc - тексеріп, қайтадан көріңіз</string>
   <string name="morphe_music_apple_token_optional_hint">Apple Music токені қосымша болып табылады. Ол болмаса, резервті нұсқа ретінде Lyrically қолданылады</string>
+  <string name="morphe_music_spicylyrics_key_title">Spicy Lyrics клиенттік кілті</string>
+  <string name="morphe_music_spicylyrics_key_dialog_instruction">"Spicy Lyrics қолданбасының каталогынан Morphe-ні қосыңыз, содан кейін алған клиенттік кілтіңізді қойыңыз.
+
+Жариялануы мүмкін кілтті (sl_pk_...) қолданыңыз. Құпия кілтті (sl_sk_...) ешқашан енгізбеңіз - құпия кілттер серверде қалуы тиіс."</string>
+  <string name="morphe_music_spicylyrics_key_toast_saved">Spicy Lyrics: клиенттік кілт сақталды</string>
+  <string name="morphe_music_spicylyrics_key_toast_cleared">Spicy Lyrics: клиенттік кілт жойылды</string>
+  <string name="morphe_music_spicylyrics_key_toast_invalid">Spicy Lyrics: клиент кілті дұрыс емес - sl_pk_ басталатын жариялану кілтін қолданыңыз</string>
+  <string name="morphe_music_spicylyrics_key_optional_hint">Кілт міндетті емес. Ол болмаса, резервті нұсқа ретінде RMM Revival қолданылады</string>
   <string name="morphe_music_deezer_arl_title">Deezer ARL</string>
   <string name="morphe_music_deezer_arl_dialog_instruction">"Deezer-ден arl cookie-ін қойыңыз.
 
@@ -730,7 +752,7 @@ Rime Wordlist оқуы тиіс тізімдерді белгілеңіз, со�
   <string name="morphe_music_lyrics_fullscreen_exit">Толық экраннан шығу</string>
   <string name="morphe_music_lyrics_allow_transliteration_title">Транслитерацияны қосу</string>
   <string name="morphe_music_lyrics_allow_transliteration_summary">Лирика көзінен латын әліпбисіне жатпайтын оқылымдарға рұқсат беру; өшірілгенде тек латын әріптері, екпінді әріптер және тон цифрлары сақталады</string>
-  <string name="morphe_music_lyrics_local_romanization_summary">Уақыт бойынша синхрондалған лириканың әр сөзін оқиды (сөз синхронизациясы қосулы); корей тілі үшін жүктеу қажет емес; он төрт скрипт бір CLDR жүктемесін қолданады; Хан таңбалары Rime Wordlist арқылы оқылады, егер оның сөздер кестесі тілді қамтитын болса</string>
+  <string name="morphe_music_lyrics_local_romanization_summary">Уақыттық мәтіннің әрбір сөзін оқиды (сөздердің синхрондауы қосулы); Корей тілі үшін жүктеу қажет емес; жиырма үш скрипт бір CLDR жүктемесін бөліседі; Хан таңбалары, егер оның сөздер кестесі тілді қамтыса, Rime Wordlist арқылы оқылады</string>
   <string name="morphe_music_lyrics_local_romanization_download_started">Оқу сөздіктері жүктелуде…</string>
   <string name="morphe_music_lyrics_local_romanization_dict_ready">Оқулар дайын (%s жазба)</string>
   <string name="morphe_music_lyrics_local_romanization_dict_failed">Жүктеу сәтсіз аяқталды - қайталау үшін бұл функцияны өшіріп, қайта қосыңыз</string>
@@ -741,6 +763,9 @@ Rime Wordlist оқуы тиіс тізімдерді белгілеңіз, со�
   <string name="morphe_music_lyrics_japanese_dict_engine_title">Басымдық &amp; резервтік реттілік</string>
   <string name="morphe_music_lyrics_japanese_engine_kuromoji_first">Kuromoji басымдығы (SudachiDict резерві)</string>
   <string name="morphe_music_lyrics_japanese_engine_sudachi_first">SudachiDict басымдығы (Kuromoji резерві)</string>
+  <string name="morphe_music_lyrics_cldr_style_title">CLDR оқу стилі</string>
+  <string name="morphe_music_lyrics_cldr_style_bgn_first">BGN/PCGN басымдығы (қарапайым оқу, академиялық белгілерсіз)</string>
+  <string name="morphe_music_lyrics_cldr_style_standard_first">CLDR стандартты басымдығы (академиялық транслитерация)</string>
   <string name="morphe_music_lyrics_custom_font_title">Мәтіннің жеке шрифті</string>
   <string name="morphe_music_lyrics_custom_font_summary_default">Жүйенің стандартты шрифті (.ttf немесе .otf шрифт файлын жүктеу үшін түртіңіз)</string>
   <string name="morphe_music_lyrics_custom_font_summary_active">Белсенді шрифт: %s</string>
@@ -825,9 +850,10 @@ Rime Wordlist оқуы тиіс тізімдерді белгілеңіз, со�
   <string name="morphe_music_lyrics_local_romanization_dict_unidict">Қытай және кантондық таңбалар (UniDict, ~8 МБ)</string>
   <string name="morphe_music_lyrics_local_romanization_dict_chinese">Қытай сөздері (pinyin-pro, ~17 МБ)</string>
   <string name="morphe_music_lyrics_local_romanization_dict_jieba">Қытай сөздерінің сегментациясы (jieba, ~5 МБ)</string>
-  <string name="morphe_music_lyrics_local_romanization_dict_cldr">Грек, славян кириллицасы (соның ішінде орыс, украин, болгар, серб, белорус, македон тілдері), грузин, армян, иврит, араб, амхара және сирияк транслитерациясы (CLDR, ~0.5 МБ)</string>
+  <string name="morphe_music_lyrics_local_romanization_dict_cldr">Грек, славян кириллицасы (соның ішінде орыс, украин, болгар, серб, белорус, македон тілдері), грузин, армян, иврит, араб, амхара, сирияк және тоғыз индикалық жазу (деванагари, бенгаль, гуджарати, гурмукхи, каннада, малаялам, ория, тамиль, телугу) транслитерациясы; BGN/PCGN оқу стилі қосымша (CLDR, ~0.5 МБ)</string>
   <string name="morphe_music_lyrics_local_romanization_dict_stopwords_iso">Stopwords ISO: сөз бұлтында қолданылатын 58 тіл үшін функциялық сөздер (~0.2 МБ)</string>
   <string name="morphe_music_lyrics_local_romanization_dict_proper_nouns">Жалпы атаулар: сөз бұлтында қолданылатын 400-ден астам тілдегі адам, орын және ұйым атаулары (~68 МБ)</string>
+  <string name="morphe_music_lyrics_local_romanization_dict_thai">Жергілікті сегментация үшін тай сөздері + RTGS (PyThaiNLP words_th, ~1 МБ)</string>
   <string name="morphe_music_lyrics_local_romanization_dict_building">%1$s оқылуда: %2$s%%</string>
   <string name="morphe_music_lyrics_show_refresh_button_title">Жаңарту түймесін көрсету</string>
   <string name="morphe_music_lyrics_show_refresh_button_summary">Келесі мәтін нұсқасына ауысу үшін түртіңіз; ән атауы мен орындаушы бойынша мәтінді іздеу үшін ұзақ басыңыз</string>
@@ -917,8 +943,8 @@ Rime Wordlist оқуы тиіс тізімдерді белгілеңіз, со�
   <string name="morphe_music_lyrics_text_filter_summary">Тек түпнұсқа мәтінге қолданылатын тұрақты өрнек (аудармаларға немесе романизацияға қолданылмайды). Өшіру үшін бос қалдырыңыз</string>
   <string name="morphe_music_lyrics_credit_line_regex_title">Ақпараттық жол маркерлері</string>
   <string name="morphe_music_lyrics_credit_line_regex_summary">Егер мәтіндер төменгі жаққа қате сүзілсе, мұны реттеңіз немесе тазалаңыз. Үтірмен бөлінген маркерлер: маркерден кейін қос нүкте келетін жолдар төменгі жақта кредиттік ақпарат ретінде көрсетіледі. Өшіру үшін бос қалдырыңыз</string>
-  <string name="morphe_music_lyrics_force_capitalize_title">Бірінші әріпті бас әріппен жазу</string>
-  <string name="morphe_music_lyrics_force_capitalize_summary">Мәтін жолдарының әрқайсысының бірінші әріптерін бас әріппен жазады</string>
+  <string name="morphe_music_lyrics_force_capitalize_title">Мәтінді нормализациялау</string>
+  <string name="morphe_music_lyrics_force_capitalize_summary">Мәтін капитализациясын нормализациялайды: әр жолдың бірінші әрпі, \"Мен\" есімдігі және жиі қолданылатын латын, кирилл және грек қысқартулары, ал i.e./e.g./т.д./π.χ. сияқтыларды кіші әріппен қалдырып, әдейі аралас регистрде жазылған сөздерге қол тигізбейді</string>
   <string name="morphe_music_lyrics_strip_trailing_punctuation_title">Соңғы тыныс белгілерін жою</string>
   <string name="morphe_music_lyrics_strip_trailing_punctuation_summary">Лирика жолдарының соңындағы нүктелерді, үтірлерді, қос нүктелерді және нүктелі үтірлерді жояды. Сұрақ белгілері, леп белгілері, көп нүктелер, тырнақшалар мен жақшалар сақталады</string>
   <string name="morphe_music_lyrics_han_form_title">Қытай формасын түрлендіру</string>
@@ -948,6 +974,7 @@ SponsorBlock сегментін жазу үшін төменгі жағын ек
   <string name="morphe_music_lyrics_romanization_target_language">"Романизация немесе транслитерацияның мақсатты тілі:
 %s"</string>
   <string name="morphe_music_lyrics_translate_failed">Мәтінді аудару мүмкін болмады</string>
+  <string name="morphe_music_lyrics_translate_failed_reason">Мәтінді аудару мүмкін болмады: %s</string>
   <string name="morphe_music_lyrics_romanize_hide">Романизацияланды</string>
   <string name="morphe_romanize_language_DEFAULT">Автоматты</string>
   <string name="morphe_music_lyrics_romanizing">Романизациялау...</string>
@@ -984,6 +1011,7 @@ SponsorBlock сегментін жазу үшін төменгі жағын ек
   <string name="morphe_music_lyrics_source_advice_summary">Тек қолданатын провайдерлеріңізді қосыңыз немесе әдепкі мәнді қалдырыңыз - тұрақты сұраныстар кішігірім қоғамдық мәтін сайттарын шамадан тыс жүктеуі мүмкін</string>
   <string name="morphe_music_lyrics_hide_info_title">Кредит жолын жасыру</string>
   <string name="morphe_music_lyrics_hide_info_summary">Мәтін төменінде көрсетілген кредит жолын жасыру</string>
+  <string name="morphe_music_lyrics_save_not_allowed">Spicy Lyrics мәтіндерді файлдарға экспорттауға мүмкіндік бермейді</string>
   <string name="morphe_music_lyrics_swap_trans_roma_title">Аударма мен романизацияны алмастыру</string>
   <string name="morphe_music_lyrics_swap_trans_roma_summary">Аударманы мәтіннен жоғары жылжытады; оқу және романизация төменде қалады</string>
   <string name="morphe_music_lyrics_alignment_mode_title">Мәтін түзету</string>
@@ -1006,6 +1034,7 @@ SponsorBlock сегментін жазу үшін төменгі жағын ек
   <string name="morphe_music_lyrics_ai_prompt_dialog_hint">Плейсхолдерлер: {task}, {language}, {title}, {artist}, {count}, {lines}. Белгісіз плейсхолдерлер жазылған күйінде қалдырылады</string>
   <string name="morphe_music_lyrics_ai_prompt_toast_endpoint_invalid">Баптаулар сақталды, бірақ AI нүктесі әлі қолжетімді емес</string>
   <string name="morphe_music_lyrics_ai_config_toast_saved">Баптаулар сақталды</string>
+  <string name="morphe_music_lyrics_ai_config_toast_slot_saved">%1$s слотқа сақталды</string>
   <string name="morphe_music_lyrics_ai_config_toast_reset">Баптаулар әдепті мәнге қайтарылды</string>
   <string name="morphe_music_lyrics_ai_config_status_invalid_url">Базалық URL http:// немесе https:// басталуы керек</string>
   <string name="morphe_music_lyrics_ai_config_status_invalid">Баптаулар толық емес немесе провайдермен қабылданбады</string>
@@ -1028,8 +1057,11 @@ SponsorBlock сегментін жазу үшін төменгі жағын ек
   <string name="morphe_music_lyrics_ai_config_extra_headers_label">Қосымша сұраныс тақырыптары (міндетті емес JSON)</string>
   <string name="morphe_music_lyrics_ai_config_extra_headers_hint">Атаулар мен мәндерді тырнақшаға алыңыз, мысалы: {\"api-key\": \"abc\"}. / : белгілері бар немесе саннан тұратын тырнақшасыз мән қабылданбайды. Бос мән тақырыпты жояды.</string>
   <string name="morphe_music_lyrics_ai_config_extra_body_hint">Атаулар мен мәндерді тырнақшаға алыңыз, мысалы: {\"temperature\": 0.3}. / немесе : белгілері бар тырнақшасыз мән қабылданбайды. Модель мен хабарламаларды мұнда орнату мүмкін емес.</string>
+  <string name="morphe_music_lyrics_ai_config_protocol_label">Хаттама</string>
+  <string name="morphe_music_lyrics_ai_config_protocol_title">Хаттаманы таңдаңыз</string>
   <string name="morphe_music_lyrics_ai_config_reasoning_effort">Пайындалған күш</string>
   <string name="morphe_music_lyrics_ai_config_reasoning_effort_default">Әдепкі</string>
+  <string name="morphe_music_lyrics_ai_config_reasoning_effort_xhigh">Өте жоғары</string>
   <string name="morphe_music_lyrics_ai_config_deepl_key_label">Аутентификация кілті (Free немесе Pro)</string>
   <string name="morphe_music_lyrics_ai_section_failed">AI бұл трек үшін бөлімдерді анықтай алмады</string>
   <string name="morphe_music_lyrics_ai_section_detecting">Анықталуда</string>
@@ -1134,9 +1166,8 @@ Crossfade-ті қосу бұл параметрлерді сіз үшін өзг
   <string name="morphe_music_smart_loudness_auto_limit_summary">Күшейтуді +2 дБ-пен шектейді. Бұл функциясыз жоғары күшейтуді растау қажет</string>
   <string name="morphe_music_smart_loudness_confirm_gain">Тынық тректерді +%s дБ-ке дейін күшейту керек пе? Дауысы қатты бөліктер сығылады және Crossfade қабаттасқан тректерді шектейді, бірақ аудио әлі де қиылуы және бұзылуы мүмкін.</string>
   <string name="morphe_music_smart_loudness_song_boost">Ән дауысын күшейту</string>
-  <string name="morphe_music_smart_loudness_song_boost_summary">Барлық әндердің дауысын амплитуданың екі еселіне дейін (+6 дБ) көтереді. Дауысы қатты бөліктер сығылады</string>
-  <string name="morphe_music_smart_loudness_song_boost_confirm">Барлық әндерді %s%%-ге күшейту керек пе? Дауысы қатты бөліктер сығылады, бірақ аудио әлі де бұзылуы мүмкін. Жоғары дыбыс есту қабілетіңізге, динамиктер мен құлаққаптарға зиян келтіруі мүмкін.</string>
-  <string name="morphe_music_smart_loudness_confirm_gain">Тыныш тректерді +%1$s дБ-қа дейін күшейту? Дауысты бөліктер сығылады және Crossfade қабаттасқан тректерді шектейді, бірақ аудио әлі де қиылып, бұрмалануы мүмкін.</string>
+  <string name="morphe_music_smart_loudness_song_boost_summary">Сигнал амплитудасын екі есеге дейін арттырады (+6 дБ). Жоғары күшейту, әсіресе дыбысы қатты тректерде, қиылуға әкелуі мүмкін.</string>
+  <string name="morphe_music_smart_loudness_song_boost_confirm">Барлық әндерді %s%%-ге арттыру керек пе? Жоғары күшейту қиылуға және бұрмалануға әкелуі мүмкін. Қатты дыбыс есту қабілетіңізге, динамиктер мен құлаққаптарға зиян келтіруі мүмкін.</string>
   <!-- interaction.downloads.smartDownloadsPatch -->
   <string name="morphe_music_smart_downloads_screen_title">Ақылды жүктеулер</string>
   <string name="morphe_music_smart_downloads_screen_summary">Жиі тыңдайтын әндеріңізді автоматты түрде жүктеңіз</string>

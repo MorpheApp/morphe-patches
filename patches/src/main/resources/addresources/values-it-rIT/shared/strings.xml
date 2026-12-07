@@ -39,6 +39,7 @@ Second \"item\" text"</string>
   <string name="morphe_settings_import_failure_parse">Importazione non riuscita: %s</string>
   <string name="morphe_settings_navigate_up">Torna su</string>
   <string name="morphe_settings_search_hint">Cerca impostazioni</string>
+  <string name="morphe_settings_search_idle_description">Cerca impostazioni Morphe</string>
   <string name="morphe_settings_screen_info_title">A proposito</string>
   <string name="morphe_settings_search_no_results_title">Nessun risultato trovato per \"%s\"</string>
   <string name="morphe_settings_search_no_results_summary">Prova con un\'altra parola chiave</string>
@@ -308,7 +309,8 @@ Se desideri un'esperienza più stabile, allora &lt;b&gt;disinstalla&lt;/b&gt; qu
   <string name="morphe_settings_assistant_suggestions">Suggerimenti AI</string>
   <string name="morphe_settings_assistant_best_matches">Corrispondenze migliori</string>
   <string name="morphe_settings_ai_search_title">Ricerca AI</string>
-  <string name="morphe_settings_ai_search_summary">Trova le impostazioni descrivendo ciò che desideri</string>
+  <string name="morphe_settings_ai_search_summary_gemini_nano">Trova le impostazioni descrivendo ciò che desideri. Utilizza Gemini Nano sul dispositivo</string>
+  <string name="morphe_settings_ai_search_summary_embedding_gemma">Trova le impostazioni descrivendo ciò che desideri. Utilizza Gemma AI sul dispositivo</string>
   <string name="morphe_settings_ai_search_summary_unavailable">La ricerca AI è disponibile sui telefoni più recenti</string>
   <string name="morphe_settings_ai_search_delete_title">Eliminare il download della ricerca AI?</string>
   <string name="morphe_settings_ai_search_delete_message">Libera %s. Se riattivi la ricerca AI, verrà scaricata nuovamente tramite Wi-Fi.</string>

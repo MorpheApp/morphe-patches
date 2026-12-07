@@ -21,6 +21,7 @@ Second \"item\" text"</string>
 -->
 <resources>
   <string name="morphe_sb_enabled_title">เปิดใช้งาน SponsorBlock</string>
+  <string name="morphe_sb_enabled_ai_hint">ข้ามสปอนเซอร์ อินโทร เอาโทร และส่วนอื่นๆ โดยอัตโนมัติ</string>
   <string name="morphe_sb_enabled_summary">SponsorBlock เป็นระบบ crowdsourced สำหรับการข้ามส่วนที่น่ารำคาญของวิดีโอ YouTube</string>
   <string name="morphe_sb_voting_button_title">แสดงปุ่มโหวต</string>
   <string name="morphe_sb_voting_button_summary">เพิ่มปุ่มเพื่อโหวตให้หรือไม่ชอบส่วนต่างๆ ของวิดีโอ</string>
@@ -154,6 +155,7 @@ Second \"item\" text"</string>
   <string name="morphe_sb_vote_failed_timeout">ไม่สามารถโหวตส่วน (API หมดเวลา)</string>
   <string name="morphe_sb_vote_failed_unknown_error">ไม่สามารถโหวตส่วน (สถานะ: %1$s %2$s)</string>
   <string name="morphe_sb_vote_failed_forbidden">ไม่สามารถโหวตส่วน: %s</string>
+  <string name="morphe_sb_vote_title">โหวตส่วนของวิดีโอ</string>
   <string name="morphe_sb_vote_category">เปลี่ยนหมวดหมู่</string>
   <string name="morphe_sb_vote_no_segments">ไม่มีส่วนใดจะให้โหวต</string>
   <!-- A segment start and end time, such as "02:10 to 03:40". -->

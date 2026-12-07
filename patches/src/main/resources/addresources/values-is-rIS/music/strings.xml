@@ -562,17 +562,22 @@ Til að tryggja að skrobbun samstillist við spilun í bakgrunni skaltu ganga �
 Gagnagrunnurinn er gefinn út undir ODC Open Database License (ODbL). Færslur frá Soul Over AI eftir xoundbyte eru með leyfi samkvæmt CC BY 4.0. Ekki tengt SoundProof eða Soul Over AI og ekki stutt af þeim."</string>
   <!-- layout.animatedartwork.animatedArtworkPatch -->
   <string name="morphe_music_animated_artwork_screen_title">Hreyfimynduð listverk</string>
-  <string name="morphe_music_animated_artwork_screen_summary">Sýna hreyfimynduð listverk frá Spotify og Apple Music í spilaranum</string>
+  <string name="morphe_music_animated_artwork_screen_summary">Sýna hreyfðu artworks frá Spotify, Apple Music og Yandex Music í spilaranum</string>
   <string name="morphe_music_spotify_canvas_title">Spotify Canvas</string>
-  <string name="morphe_music_spotify_canvas_summary">Sýnir Spotify Canvas lagsins sem bakgrunn spilarans, ef lagið hefur slíkt. Krafist er Spotify-toka. Titill og listamaður hvers lags eru sendir til Spotify</string>
+  <string name="morphe_music_spotify_canvas_summary">Sýnir Spotify Canvas lagsins sem bakgrunn í spilaranum, ef lagið hefur slíkan. Krefst Spotify-toka</string>
   <string name="morphe_music_animated_artwork_spotify_token_title">Spotify-toki</string>
   <string name="morphe_music_animated_artwork_spotify_token_summary">sp_dc keks frá Spotify. Spotify textar nota sama toka</string>
   <string name="morphe_music_animated_artwork_spotify_token_summary_rejected">Spotify tekur ekki lengur við þessum toka. Ýttu til að líma nýja sp_dc keks</string>
+  <string name="morphe_music_yandex_music_video_shot_title">Yandex Music myndbandabrot</string>
+  <string name="morphe_music_yandex_music_video_shot_summary">Sýnir myndbandabrot frá Yandex Music sem bakgrunn í spilaranum, ef lagið hefur slíkan. Ekki í boði í öllum löndum</string>
+  <string name="morphe_music_artwork_background_brightness_title">Bjarta bakgrunnsmyndbands</string>
   <string name="morphe_music_apple_music_artwork_title">Hreyfð myndlist Apple Music</string>
-  <string name="morphe_music_apple_music_artwork_summary">Sýnir hreyfðu albúmmyndlist Apple Music í spilaranum ef albúmið býr yfir slíkri. Titill, listamaður og albúm hvers lags eru send til Apple Music</string>
+  <string name="morphe_music_apple_music_artwork_summary">Sýnir hreyfðu artworks albúms Apple Music í spilaranum, ef albúmið hefur slíkan</string>
   <string name="morphe_music_animated_artwork_priority_title">Fjöldrað listverk</string>
   <string name="morphe_music_animated_artwork_priority_entry_spotify_canvas">Spotify Canvas</string>
   <string name="morphe_music_animated_artwork_priority_entry_apple_music">Apple Music</string>
+  <string name="morphe_music_animated_artwork_priority_entry_yandex_music">Yandex Music</string>
+  <string name="morphe_music_animated_artwork_about_summary">&lt;b&gt;Spotify Canvas&lt;/b&gt;&lt;br&gt;Sýnir lykkjuvídeó Canvas sem bakgrunn spilara. Notað er Spotify-token þitt, sama og fyrir Spotify-texta.&lt;br&gt;&lt;br&gt;&lt;b&gt;Apple Music myndlist&lt;/b&gt;&lt;br&gt;Sýnir hreyfimyndlist albúms yfir myndlist spilarans.&lt;br&gt;&lt;br&gt;&lt;b&gt;Yandex Music vídeóklipp&lt;/b&gt;&lt;br&gt;Sýnir lykkjuvídeóklipp sem bakgrunn spilara. Engin aðgangsskýrsla er nauðsynleg, en Yandex Music er ekki í boði í öllum löndum.&lt;br&gt;&lt;br&gt;&lt;b&gt;Forembi myndlist&lt;/b&gt;&lt;br&gt;Ef meira en einn valkur er virkur er forembi myndlistin notuð þegar lagið býr yfir henni. Hreyfimyndlist er ekki sýnd á meðan spilarinn sýnir vídeó.&lt;br&gt;&lt;br&gt;&lt;b&gt;Fyrirvari&lt;/b&gt;&lt;br&gt;Spotify Canvas notar óformlegt Spotify API með Spotify-aðgang þínum. Notaðu það með varúð.</string>
   <!-- layout.lyrics.lyricsPatch -->
   <string name="morphe_music_lyrics_device_unavailable">Lög eru ekki aðgengileg fyrir þessa tækjatáknskrár.</string>
   <string name="morphe_music_lyrics_enabled_title">Nota texta frá þriðja aðila</string>
@@ -656,6 +661,9 @@ Fyrsti dálkurinn er orðið, annar er lesturinn; aukadálkar og línur án tab 
   <string name="morphe_music_lyrics_cache_offsets_cleared">Tímabundnar færingar hreinsaðar</string>
   <string name="morphe_music_lyrics_cache_confirm_all">Eyða %1$s MB (%2$s atölyfum) af öllum vistuðum textagögnum á þessu tæki?</string>
   <string name="morphe_music_token_dialog_get_token">Sækja lykil</string>
+  <string name="morphe_music_token_dialog_log_in">Skráðu þig inn</string>
+  <string name="morphe_music_cookie_login_continue">Haldast</string>
+  <string name="morphe_music_cookie_login_no_webview">Android System WebView er ekki aðgengilegt. Uppsetja eða virkja það til að skrá sig inn</string>
   <string name="morphe_music_apple_music_token_title">Apple Music media-user-token</string>
   <string name="morphe_music_apple_music_token_dialog_instruction">"Límdu vafrakökuna media-user-token úr music.apple.com
 
@@ -667,17 +675,31 @@ Skref:
   <string name="morphe_music_apple_music_token_toast_cleared">Apple Music: media-user-token hreinsað</string>
   <string name="morphe_music_apple_music_token_toast_invalid">Apple Music: Ógilt miðlunar-notanda-tökn – athugaðu og reyndu aftur</string>
   <string name="morphe_music_spotify_token_title">Spotify SpDc</string>
-  <string name="morphe_music_spotify_token_dialog_instruction">"Límdu vafrakökuna sp_dc úr Spotify.
+  <string name="morphe_music_spotify_token_dialog_instruction">"Snertu Skrá sig inn til að skrá þig inn á Spotify, eða límdu inn sp_dc kökuna frá Spotify.
 
-Skref:
+Skref til að líma inn kökuna:
 1. Skráðu þig inn á open.spotify.com
 2. Opnaðu DevTools → Application → Cookies → open.spotify.com
-3. Afritaðu gildið af \"sp_dc\""</string>
+3. Afritaðu gildið í \"sp_dc\""</string>
+  <string name="morphe_music_spotify_login_title">Skráðu þig inn á Spotify</string>
+  <string name="morphe_music_spotify_login_confirm">"Innskráningarsíða Spotify opnast í þessari forritinu og sp_dc kakan er vistuð þegar þú hefur skráð þig inn.
+
+Notkun Spotify reiknings á þennan hátt er ekki samþykkt samkvæmt notandaskráningu Spotify og Spotify gæti lokað eða óvirkjað reikninginn.
+
+Skráðu þig inn með netfangi og lykilorði eða innskráningarkóða. Innskráning með Google, Facebook eða Apple gæti ekki virkað hér."</string>
   <string name="morphe_music_spotify_token_toast_saved">Spotify: sp_dc vistað</string>
   <string name="morphe_music_spotify_token_toast_cleared">Spotify: sp_dc hreinsað</string>
   <string name="morphe_music_spotify_token_toast_rejected">Spotify: sp_dc virkar ekki lengur. límdu nýtt í stillingar</string>
   <string name="morphe_music_spotify_token_toast_invalid">Spotify: Ógilt sp_dc – athugaðu og reyndu aftur</string>
   <string name="morphe_music_apple_token_optional_hint">Apple Music-lykill er valfrjáls. Án hans verður Lyrically notað sem varaleið</string>
+  <string name="morphe_music_spicylyrics_key_title">Clientlykill Spicy Lyrics</string>
+  <string name="morphe_music_spicylyrics_key_dialog_instruction">"Bættu Morphe í vörulista Spicy Lyrics appsins og límdu þá inn clientlykilinn sem þú færð.
+
+Notaðu birgtan lykil (sl_pk_...). Settu aldrei inn leyndlykil (sl_sk_...) - leyndlyklar verða að vera á þjónara."</string>
+  <string name="morphe_music_spicylyrics_key_toast_saved">Spicy Lyrics: clientlykill vistuð</string>
+  <string name="morphe_music_spicylyrics_key_toast_cleared">Spicy Lyrics: clientlykill hreinsaður</string>
+  <string name="morphe_music_spicylyrics_key_toast_invalid">Spicy Lyrics: ógildur lykill fyrir notandann - notaðu birtningarlykil sem byrjar á sl_pk_</string>
+  <string name="morphe_music_spicylyrics_key_optional_hint">Lykillinn er valfrjáls. Án hans verður RMM Revival notað sem varaleið</string>
   <string name="morphe_music_deezer_arl_title">Deezer ARL</string>
   <string name="morphe_music_deezer_arl_dialog_instruction">"Límdu vafrakökuna arl úr Deezer.
 
@@ -730,7 +752,7 @@ Nauðsynlegar vafrakökur: SID, HSID, SSID, SAPISID, __Secure-3PAPISID, __Secure
   <string name="morphe_music_lyrics_fullscreen_exit">Yfirfæra úr fullskjá</string>
   <string name="morphe_music_lyrics_allow_transliteration_title">Virkja translitereringu</string>
   <string name="morphe_music_lyrics_allow_transliteration_summary">Leyfa lestur sem ekki er með latneskt letur úr textaveitunni; þegar slökkt er, haltu aðeins latneskum stöfum, stöfum með broddmerkjum og tónatölum</string>
-  <string name="morphe_music_lyrics_local_romanization_summary">Les hvert orð í tímasettum texta (orðasamstilling kveikt); kóresku þarf ekki að sækja; fjórtán ritmál deila einu CLDR-niðurhali; Han-stafi les Rime orðalisti þegar orðataflan nær yfir tungumálið</string>
+  <string name="morphe_music_lyrics_local_romanization_summary">Les hvert orð í tímasettum texta (orðasamstilling kveikt); kóresku þarf ekki að sækja; tuttugu og þrý ritmál deila einu CLDR-niðurhali; Han-stafi les Rime orðalisti þegar orðataflan nær yfir tungumálið</string>
   <string name="morphe_music_lyrics_local_romanization_download_started">Sæki lestrarorðabækur…</string>
   <string name="morphe_music_lyrics_local_romanization_dict_ready">Lestrarorðabækur tilbúnar (%s færslur)</string>
   <string name="morphe_music_lyrics_local_romanization_dict_failed">Niðurhal mistókst - slökktu á og kveiktu aftur til að reyna aftur</string>
@@ -741,6 +763,9 @@ Nauðsynlegar vafrakökur: SID, HSID, SSID, SAPISID, __Secure-3PAPISID, __Secure
   <string name="morphe_music_lyrics_japanese_dict_engine_title">Forgangs- &amp; varaforritunarröð</string>
   <string name="morphe_music_lyrics_japanese_engine_kuromoji_first">Kuromoji forgangur (SudachiDict fallback)</string>
   <string name="morphe_music_lyrics_japanese_engine_sudachi_first">SudachiDict forgangur (Kuromoji fallback)</string>
+  <string name="morphe_music_lyrics_cldr_style_title">Lesnaðsstíll CLDR</string>
+  <string name="morphe_music_lyrics_cldr_style_bgn_first">BGN/PCGN forgangsrað ( einfald viðlestur, engir fræðilegir merki)</string>
+  <string name="morphe_music_lyrics_cldr_style_standard_first">CLDR staðall forgangsrað (fræðileg stafsetning)</string>
   <string name="morphe_music_lyrics_custom_font_title">Sérsniðinn leturstíll fyrir lagatexta</string>
   <string name="morphe_music_lyrics_custom_font_summary_default">By default kerfisletur (snertu til að hlaða upp .ttf eða .otf leturskrá)</string>
   <string name="morphe_music_lyrics_custom_font_summary_active">Virkur leturstíll: %s</string>
@@ -825,9 +850,10 @@ Nauðsynlegar vafrakökur: SID, HSID, SSID, SAPISID, __Secure-3PAPISID, __Secure
   <string name="morphe_music_lyrics_local_romanization_dict_unidict">Kínverskir og kantónskir stafir (UniDict, ~8 MB)</string>
   <string name="morphe_music_lyrics_local_romanization_dict_chinese">Kínversk orð (pinyin-pro, ~17 MB)</string>
   <string name="morphe_music_lyrics_local_romanization_dict_jieba">Orðskipting kínísks (jieba, ~5 MB)</string>
-  <string name="morphe_music_lyrics_local_romanization_dict_cldr">Gríska, slavnesk kýrillíska (þ.m.t. rússneska, úkraínska, búlgarska, serbneska, hvítrússneska, makedónska), georgíska, armenska, hebreska, arabíska, amharíska og sýrlenska rómverjun (CLDR, ~0,5 MB)</string>
+  <string name="morphe_music_lyrics_local_romanization_dict_cldr">Stafsetning fyrir grískt, slavískt kyrillískt (þar á meðal rússneskt, úkraínskt, bulgarískt, serbiskt, hvítrússneskt, makedónskt), georgískt, armenska, hebreu, arabískt, amharískt, syríískt og níu indíska útgáfur (devanagari, bengalskt, gujaratískt, gurmukhi, kannada, malayalam, oriya, tamil, telugu); BGN/PCGN viðlestur valfrjáls (CLDR, ~0,5 MB)</string>
   <string name="morphe_music_lyrics_local_romanization_dict_stopwords_iso">Stopwords ISO: funktíonorð fyrir 58 tungumál, notuð í orðský (~0,2 MB)</string>
   <string name="morphe_music_lyrics_local_romanization_dict_proper_nouns">Einkennisnöfn: nöfn á persons, staðum og stofnunum á 400+ tungumálum, notuð af orðskýlinu (~68 MB)</string>
+  <string name="morphe_music_lyrics_local_romanization_dict_thai">Taisk orð fyrir staðbundna skiptingu + RTGS (PyThaiNLP words_th, ~1 MB)</string>
   <string name="morphe_music_lyrics_local_romanization_dict_building">Les %1$s: %2$s%%</string>
   <string name="morphe_music_lyrics_show_refresh_button_title">Sýna endurnýjunarhnapp</string>
   <string name="morphe_music_lyrics_show_refresh_button_summary">Ýttuðu til að skipta yfir í næstu lagatextamöguleika; haltu lengi til að leita að lagatexta eftir lagi og listamanni</string>
@@ -917,8 +943,8 @@ Gildir fyrir bæði mörk. Við 1,75 teljast fjórar fullbreiddarteiknir sem 7."
   <string name="morphe_music_lyrics_text_filter_summary">Regluleg segð sem er eingöngu beitt á upprunalega textann (ekki þýðingar eða rómavæðingar). Skildu eftir autt til að slökkva á.</string>
   <string name="morphe_music_lyrics_credit_line_regex_title">Upplýsingalínumerki</string>
   <string name="morphe_music_lyrics_credit_line_regex_summary">Ef textar eru ranglega síaðir neðst, stilltu þetta eða hreinsaðu. Kommuaðskildar merkingar: línur sem innihalda merkingu á eftir kólon birtast sem upplýsingar neðst. Skildu eftir autt til að slökkva á</string>
-  <string name="morphe_music_lyrics_force_capitalize_title">Hástafa fyrsta stafinn</string>
-  <string name="morphe_music_lyrics_force_capitalize_summary">Setur fyrsta staf hverrar textalínu í hástaf</string>
+  <string name="morphe_music_lyrics_force_capitalize_title">Efnahvörf texta</string>
+  <string name="morphe_music_lyrics_force_capitalize_summary">Réttar stórfletningu lagatexta: fyrsti bókstafur hverrar línu, persónan \"Ég\" og algengar latneskar, kyrillískar og grískar styttingar, á meðan i.e./e.g./т.д./π.χ. haldast lágstafir og orð sem eru viljandi blandaðar stórfletningu breytast ekki</string>
   <string name="morphe_music_lyrics_strip_trailing_punctuation_title">Fjarlægja punktamerki í lok</string>
   <string name="morphe_music_lyrics_strip_trailing_punctuation_summary">Fjarlægir punkta, kommur, tvípunkta og semíkommur í lok textalína. Spurningarmerki, upphrópunarmerki, þrípunktar, gæsalappir og sviga eru varðveitt</string>
   <string name="morphe_music_lyrics_han_form_title">Umbreyting á kínnesku formi</string>
@@ -948,6 +974,7 @@ Tappaðu tvífallt hér að neðan til að skrá SponsorBlock hluta"</string>
   <string name="morphe_music_lyrics_romanization_target_language">"Markmálstungumál rómverjunar eða translitereringar:
 %s"</string>
   <string name="morphe_music_lyrics_translate_failed">Gat ekki þýtt textann</string>
+  <string name="morphe_music_lyrics_translate_failed_reason">Tókst ekki að þýða textann: %s</string>
   <string name="morphe_music_lyrics_romanize_hide">Rómanserað</string>
   <string name="morphe_romanize_language_DEFAULT">Sjálfvirkt</string>
   <string name="morphe_music_lyrics_romanizing">Rómanserar…</string>
@@ -984,6 +1011,7 @@ Textar koma frá þjónustum þriðja aðila sem hvorki tengjast, eru styrktar n
   <string name="morphe_music_lyrics_source_advice_summary">Virkjaðu einungis þær veitur sem þú notar, eða haltu sjálfgefnu stillingunni - stöðugar beiðnir geta yfirhlaðið litlar samfélagssíður með textum</string>
   <string name="morphe_music_lyrics_hide_info_title">Fela upplýsingalínu</string>
   <string name="morphe_music_lyrics_hide_info_summary">Fela upplýsingalínuna sem sýnd er fyrir neðan textann</string>
+  <string name="morphe_music_lyrics_save_not_allowed">Spicy Lyrics leyfir ekki að exporters texta í skrár</string>
   <string name="morphe_music_lyrics_swap_trans_roma_title">Víxla þýðingu og rómaniseringu</string>
   <string name="morphe_music_lyrics_swap_trans_roma_summary">Flyttir þýðinguna yfir lögini; lestur og rómönun haldast undir</string>
   <string name="morphe_music_lyrics_alignment_mode_title">Jöfnun texta</string>
@@ -1006,6 +1034,7 @@ Textar koma frá þjónustum þriðja aðila sem hvorki tengjast, eru styrktar n
   <string name="morphe_music_lyrics_ai_prompt_dialog_hint">Plássgaldrar: {task}, {language}, {title}, {artist}, {count}, {lines}. Óþekkt gildi eru látin óbreytt</string>
   <string name="morphe_music_lyrics_ai_prompt_toast_endpoint_invalid">Stillingum vistaðt, en AI endapunktur er ekki enn notátt</string>
   <string name="morphe_music_lyrics_ai_config_toast_saved">Stillingum vistaðt</string>
+  <string name="morphe_music_lyrics_ai_config_toast_slot_saved">Vistað í %1$s slot</string>
   <string name="morphe_music_lyrics_ai_config_toast_reset">Stillingar afturstilltar í upphafsvirðum</string>
   <string name="morphe_music_lyrics_ai_config_status_invalid_url">Grunnslóð verður að byrja á http:// eða https://</string>
   <string name="morphe_music_lyrics_ai_config_status_invalid">Stillingar ófullkomnar eða hafnaðar af veitunni</string>
@@ -1028,8 +1057,11 @@ Textar koma frá þjónustum þriðja aðila sem hvorki tengjast, eru styrktar n
   <string name="morphe_music_lyrics_ai_config_extra_headers_label">Auk beiðna hausar (valfrjálst JSON)</string>
   <string name="morphe_music_lyrics_ai_config_extra_headers_hint">Settu nöfn og gildi í gæsalappir, t.d. {\"api-key\": \"abc\"}. Gildi án gæsalappa sem innihalda / : eða tölu er hafnað. Tómt gildi fjarlægir haus.</string>
   <string name="morphe_music_lyrics_ai_config_extra_body_hint">Settu nöfn og gildi í gæsalappir, t.d. {\"temperature\": 0.3}. Gildi án gæsalappa sem innihalda / eða : er hafnað. Ekki er hægt að stilla líkan og skilaboð hér.</string>
+  <string name="morphe_music_lyrics_ai_config_protocol_label">Samskiptareglur</string>
+  <string name="morphe_music_lyrics_ai_config_protocol_title">Veldu samskiptareglur</string>
   <string name="morphe_music_lyrics_ai_config_reasoning_effort">Rökrétt ákefni</string>
   <string name="morphe_music_lyrics_ai_config_reasoning_effort_default">Sjálfgefið</string>
+  <string name="morphe_music_lyrics_ai_config_reasoning_effort_xhigh">Mjög há</string>
   <string name="morphe_music_lyrics_ai_config_deepl_key_label">Aðgangslykill (Ókeypis eða Pro)</string>
   <string name="morphe_music_lyrics_ai_section_failed">AI gat ekki greint hluta fyrir þetta lag</string>
   <string name="morphe_music_lyrics_ai_section_detecting">Greini á</string>
@@ -1134,9 +1166,8 @@ Til að halda þessu virku við spilun í bakgrunni, stilltu rafhlutunotkun YouT
   <string name="morphe_music_smart_loudness_auto_limit_summary">Takmarkar aukningu við +2 dB. Hærri aukning án þessa þarf að staðfesta</string>
   <string name="morphe_music_smart_loudness_confirm_gain">Auka hljóðstýra hljóðlátra laga upp í +%s dB? Háhljóðhlutir eru þrýstir saman og Crossfade takmarkar overlap laga, en hljóðið getur samt klippt og sprungið.</string>
   <string name="morphe_music_smart_loudness_song_boost">Hljóðstyrksaukning laga</string>
-  <string name="morphe_music_smart_loudness_song_boost_summary">Hækkar hljóðstyrk allra laga, upp í tvöfalt amplitúð (+6 dB). Háhljóðhlutir eru þrýstir saman</string>
-  <string name="morphe_music_smart_loudness_song_boost_confirm">Auka hljóðstyrk allra laga um %s%%? Háhljóðhlutir eru þrýstir saman, en hljóðið getur samt sprungið. Mikill hljóðstyrkur getur skaðað heyrsjuna, hátalara og heyrnartæki.</string>
-  <string name="morphe_music_smart_loudness_confirm_gain">Hækka hljóðstyrk hljóðlátra laga um +%1$s dB? Háhljóð eru þrýst niður og Crossfade takmarkar overlap á lögum, en hljóðið getur samt klippt og sprungið.</string>
+  <string name="morphe_music_smart_loudness_song_boost_summary">Aukinn merkiamplitude allt að tvisvar (+6 dB). Hærri gráðu getur valdið klippingu, sérstaklega á háum lögum.</string>
+  <string name="morphe_music_smart_loudness_song_boost_confirm">Auka alla lögin um %s%%? Hærri gráðu getur valdið klippingu og breytileika. Hátt hljóð getur skemmt heyringuna, hátalara og heyrnartól.</string>
   <!-- interaction.downloads.smartDownloadsPatch -->
   <string name="morphe_music_smart_downloads_screen_title">Snjallniðurhal</string>
   <string name="morphe_music_smart_downloads_screen_summary">Hlaðu sjálfkrafa niður þeim löngum sem þú spilar oft</string>

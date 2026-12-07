@@ -21,6 +21,7 @@ Second \"item\" text"</string>
 -->
 <resources>
   <string name="morphe_sb_enabled_title">启用 SponsorBlock</string>
+  <string name="morphe_sb_enabled_ai_hint">自动跳过赞助内容、片头、片尾及其他片段</string>
   <string name="morphe_sb_enabled_summary">SponsorBlock 是一个众包平台，旨在帮助人们跳过 YouTube 视频中烦人的部分</string>
   <string name="morphe_sb_voting_button_title">显示投票按钮</string>
   <string name="morphe_sb_voting_button_summary">添加一个按钮来对 SponsorBlock 片段进行点赞或点踩</string>
@@ -154,6 +155,7 @@ SponsorBlock 私人用户 ID 就和密码一样，绝不应分享"</string>
   <string name="morphe_sb_vote_failed_timeout">无法为片段投票 (API 超时未响应)</string>
   <string name="morphe_sb_vote_failed_unknown_error">无法为片段投票 (状态: %1$s %2$s)</string>
   <string name="morphe_sb_vote_failed_forbidden">无法为片段投票: %s</string>
+  <string name="morphe_sb_vote_title">对片段进行投票</string>
   <string name="morphe_sb_vote_category">变更类别</string>
   <string name="morphe_sb_vote_no_segments">没有要投票的片段</string>
   <!-- A segment start and end time, such as "02:10 to 03:40". -->

@@ -139,6 +139,7 @@ Second \"item\" text"</string>
   <string name="morphe_keep_feed_position_summary">Houdt de feed op dezelfde positie na het sluiten van een bericht, afbeelding of video, in plaats van het geopende bericht naar boven te verplaatsen</string>
   <!-- layout.flair.flairFiltersPatch -->
   <string name="morphe_flair_filters_title">Flair-filters</string>
+  <string name="morphe_flair_filters_ai_hint">Blokkeer of demp berichten met specifieke onderwerp-tags in een subreddit</string>
   <string name="morphe_flair_filters_summary">Verberg feed-berichten met een flair van een community. Bij het matchen wordt geen onderscheid gemaakt tussen hoofdletters en kleine letters</string>
   <string name="morphe_flair_filters_hint">community::flair</string>
   <string name="morphe_flair_filters_empty">Geen flair-filters</string>
@@ -267,6 +268,7 @@ Second \"item\" text"</string>
   <string name="morphe_swipe_up_for_comments_summary">Omhoog vegen in de mediabeviewer opent de reacties in plaats van het volgende bericht. Veeg zijwaarts voor het volgende bericht</string>
   <!-- layout.modern.disableModernHomePatch -->
   <string name="morphe_disable_modern_home_title">Schakel moderne home-interface uit</string>
+  <string name="morphe_disable_modern_home_ai_hint">Herstel de klassieke lay-out van de Home-feed zonder de tabbladen Voor jou en Volgend</string>
   <!-- layout.modern.hideHomeTabsPatch -->
   <string name="morphe_hide_following_tab_title">Verberg tabblad Volgend</string>
   <string name="morphe_hide_following_tab_summary">Verbergt het tabblad Volgend van de homefeed</string>
@@ -495,6 +497,7 @@ Dit kan niet in de app worden uitgeschakeld. Alleen het wissen van de appgegeven
   <string name="morphe_theme_accent_color_title">Aangepaste accentkleur</string>
   <string name="morphe_theme_accent_color_summary">Kleur van links, markeringen, het oranje van upvotes en gevulde knoppen</string>
   <string name="morphe_theme_dark_title">Donker thema: hoofdachtergrond</string>
+  <string name="morphe_theme_dark_ai_hint">Wijzig de paginakleur van de donkere modus, inclusief puur zwart AMOLED of Catppuccin</string>
   <string name="morphe_theme_dark_summary">Achter feeds, posts en reacties</string>
   <string name="morphe_theme_dark_color_title">Aangepaste donkere achtergrond</string>
   <string name="morphe_theme_dark_color_summary">Achtergrondkleur van het donkere thema</string>
@@ -520,6 +523,7 @@ Dit kan niet in de app worden uitgeschakeld. Alleen het wissen van de appgegeven
   <string name="morphe_video_pip_summary_on">Als u de app verlaat terwijl er een video op volledig scherm wordt afgespeeld, wordt deze geopend in een klein venster</string>
   <string name="morphe_video_pip_summary_off">Video\'s op volledig scherm worden gepauzeerd wanneer u de app verlaat</string>
   <string name="morphe_video_background_playback_title">Achtergrondafspelen</string>
+  <string name="morphe_video_background_playback_ai_hint">Blijf het geluid van video\'s afspelen als het scherm uit is of na het wisselen van apps</string>
   <string name="morphe_video_background_playback_summary_on">Wanneer er geen klein venster wordt geopend, behoudt een afspelende video op volledig scherm het geluid nadat u de app verlaat. Pauzeer deze via de melding</string>
   <string name="morphe_video_background_playback_summary_off">Video\'s op volledig scherm stoppen wanneer u de app verlaat</string>
   <string name="morphe_video_pip_skip_nsfw_title">NSFW-video\'s overslaan</string>
@@ -662,5 +666,77 @@ Om een oudere versie te gebruiken, moet je Reddit &lt;b&gt;deïnstalleren&lt;/b&
   <!-- Shared Reddit strings -->
   <string name="morphe_filters_saved">Vernieuw de feed om de wijzigingen toe te passen</string>
   <!-- misc.assistant.settingsAssistantPatch -->
+  <string name="morphe_settings_assistant_hint">bijv. maak de onderste balk transparant, stop het automatisch afspelen van video\'s</string>
+  <string name="morphe_settings_assistant_offtopic_note">Ik vind alleen instellingen om de %1$s-app aan te passen en te modden. Probeer iets als \"verberg gesponsorde berichten\" of \"maak de balk transparant\".</string>
+  <string name="morphe_navigation_bar_tabs_ai_hint">Opent een editor: sleep knoppen om de volgorde te wijzigen, tik op Verwijderen om er een te verbergen, gebruik Toevoegen om Zoeken, Chat, Maak of Inbox terug te brengen, of voeg een snelkoppeling naar een community toe. Start Reddit opnieuw op na het opslaan.</string>
+  <string name="morphe_finer_text_size_ai_hint">Opent de schuifregelaar voor tekstgrootte van Reddit met fijnere stappen van 85% tot 200%.</string>
+  <string name="morphe_reddit_builtin_dark_mode_title">Donkere modus thanked</string>
+  <string name="morphe_reddit_builtin_dark_mode_path">Instellingen &gt; Donkere modus &gt; Donkere modus remercie</string>
+  <string name="morphe_reddit_builtin_dark_mode_does">Schakelt Reddit tussen licht en donker.</string>
+  <string name="morphe_reddit_builtin_auto_dark_mode_title">Automatische donkere modus remercie</string>
+  <string name="morphe_reddit_builtin_auto_dark_mode_path">Instellingen &gt; Donkere modus &gt; Automatische donkere modus</string>
+  <string name="morphe_reddit_builtin_auto_dark_mode_does">Volgt de donkere modus van je telefoon of schakelt bij zonsopgang en zonsondergang.</string>
+  <string name="morphe_reddit_builtin_themes_title">Licht thema en donker thema</string>
+  <string name="morphe_reddit_builtin_themes_path">Instellingen &gt; Donkere modus &gt; Licht thema / Donker thema</string>
+  <string name="morphe_reddit_builtin_themes_does">Kiest het kleurthema van Reddit, zoals Night of Midnight (AMOLED).</string>
+  <string name="morphe_reddit_builtin_default_view_title">Standaardweergave</string>
+  <string name="morphe_reddit_builtin_default_view_path">Instellingen &gt; Weergave-opties &gt; Standaardweergave</string>
+  <string name="morphe_reddit_builtin_default_view_does">Toont feeds als grote kaarten of compacte rijen.</string>
+  <string name="morphe_reddit_builtin_thumbnails_title">Miniaturen</string>
+  <string name="morphe_reddit_builtin_thumbnails_path">Instellingen &gt; Weergave-opties &gt; Miniaturen</string>
+  <string name="morphe_reddit_builtin_thumbnails_does">Toont miniaturen voor berichten altijd, nooit of volgt de community.</string>
+  <string name="morphe_reddit_builtin_show_mature_title">Volwassen inhoud tonen</string>
+  <string name="morphe_reddit_builtin_show_mature_path">Instellingen &gt; Weergave-opties &gt; Volwassen inhoud tonen</string>
+  <string name="morphe_reddit_builtin_show_mature_does">Toont of verbergt volwassen (NSFW) berichten. Je moet bevestigen dat je 18 jaar of ouder bent.</string>
+  <string name="morphe_reddit_builtin_blur_mature_title">Volwassen media vervagen</string>
+  <string name="morphe_reddit_builtin_blur_mature_path">Instellingen &gt; Weergave-opties &gt; Volwassen media vervagen tot je erop tikt om ze te bekijken</string>
+  <string name="morphe_reddit_builtin_blur_mature_does">Vervaagt volwassen afbeeldingen en video\'s totdat je erop tikt.</string>
+  <string name="morphe_reddit_builtin_low_data_title">Modus voor laag dataverbruik</string>
+  <string name="morphe_reddit_builtin_low_data_path">Instellingen &gt; Datagebruik &gt; Modus voor laag dataverbruik</string>
+  <string name="morphe_reddit_builtin_low_data_does">Gebruikt minder data voor video\'s, afbeeldingen en animaties.</string>
+  <string name="morphe_reddit_builtin_text_size_title">Tekstgrootte vergroten</string>
+  <string name="morphe_reddit_builtin_text_size_path">Instellingen &gt; Toegankelijkheid &gt; Tekstgrootte vergroten</string>
+  <string name="morphe_reddit_builtin_text_size_does">Maakt de tekst van Reddit groter of kleiner.</string>
+  <string name="morphe_reddit_builtin_autoplay_videos_title">Videovoorvertoningen automatisch afspelen</string>
+  <string name="morphe_reddit_builtin_autoplay_videos_path">Instellingen &gt; Toegankelijkheid &gt; Media en animaties &gt; Videovoorvertoningen automatisch afspelen</string>
+  <string name="morphe_reddit_builtin_autoplay_videos_does">Speelt video\'s altijd automatisch af, alleen via wifi of nooit.</string>
+  <string name="morphe_reddit_builtin_autoplay_gifs_title">Geanimeerde afbeeldingen automatisch afspelen</string>
+  <string name="morphe_reddit_builtin_autoplay_gifs_path">Instellingen &gt; Toegankelijkheid &gt; Media en animaties &gt; Geanimeerde afbeeldingen automatisch afspelen</string>
+  <string name="morphe_reddit_builtin_autoplay_gifs_does">Speelt GIF\'s automatisch af.</string>
+  <string name="morphe_reddit_builtin_reduce_motion_title">Beweging beperken</string>
+  <string name="morphe_reddit_builtin_reduce_motion_path">Instellingen &gt; Toegankelijkheid &gt; Media en animaties &gt; Beweging beperken</string>
+  <string name="morphe_reddit_builtin_reduce_motion_does">Verwijdert niet-essentiële animaties en schermovergangen.</string>
+  <string name="morphe_reddit_builtin_language_title">Taal en vertalingen</string>
+  <string name="morphe_reddit_builtin_language_path">Instellingen &gt; Taalinstellingen &gt; Taal en vertalingen</string>
+  <string name="morphe_reddit_builtin_language_does">Stelt de app-taal in, de talen waarin u leest en de vertalingen.</string>
+  <string name="morphe_reddit_builtin_open_links_title">Links openen</string>
+  <string name="morphe_reddit_builtin_open_links_path">Instellingen &gt; Geavanceerd &gt; Koppelingen openen</string>
+  <string name="morphe_reddit_builtin_open_links_does">Opent weblinks binnen Reddit of in je standaardbrowser.</string>
+  <string name="morphe_reddit_builtin_comment_sort_title">Standaard sortering reacties</string>
+  <string name="morphe_reddit_builtin_comment_sort_path">Instellingen &gt; Geavanceerd &gt; Standaard sortering reacties</string>
+  <string name="morphe_reddit_builtin_comment_sort_does">Sorteert reacties standaard op Beste, Top, Nieuw, Oud en meer.</string>
+  <string name="morphe_reddit_builtin_comment_jump_title">Knop voor reactiesprong</string>
+  <string name="morphe_reddit_builtin_comment_jump_path">Instellingen &gt; Geavanceerd &gt; Knop voor reactiesprong</string>
+  <string name="morphe_reddit_builtin_comment_jump_does">Toont de knop die springt naar de volgende reactie op het hoogste niveau.</string>
+  <string name="morphe_reddit_builtin_keyword_highlights_title">Markeringen van trefwoorden in reacties</string>
+  <string name="morphe_reddit_builtin_keyword_highlights_path">Instellingen &gt; Geavanceerd &gt; Markeringen van trefwoorden in reacties</string>
+  <string name="morphe_reddit_builtin_keyword_highlights_does">Markeert trefwoorden in reacties waarop je kunt tikken om te zoeken.</string>
+  <string name="morphe_reddit_builtin_image_attribution_title">Toeschrijving van opgeslagen afbeeldingen</string>
+  <string name="morphe_reddit_builtin_image_attribution_path">Instellingen &gt; Geavanceerd &gt; Toeschrijving van opgeslagen afbeeldingen</string>
+  <string name="morphe_reddit_builtin_image_attribution_does">Voegt Reddit-toeschrijving toe aan afbeeldingen die je opslaat of deelt.</string>
   <string name="morphe_reddit_builtin_notifications_title">Meldingen</string>
+  <string name="morphe_reddit_builtin_notifications_path">Instellingen &gt; Accountinstellingen &gt; Meldingen beheren</string>
+  <string name="morphe_reddit_builtin_notifications_does">Bepaalt welke berichten en activiteiten pushmeldingen of inboxmeldingen sturen.</string>
+  <string name="morphe_reddit_builtin_chat_permissions_title">Chatmachtigingen</string>
+  <string name="morphe_reddit_builtin_chat_permissions_path">Instellingen &gt; Accountinstellingen &gt; Chatmachtigingen</string>
+  <string name="morphe_reddit_builtin_chat_permissions_does">Bepaalt wie u chats en chataanvragen kan sturen.</string>
+  <string name="morphe_reddit_builtin_muted_communities_title">Gedempte communities</string>
+  <string name="morphe_reddit_builtin_muted_communities_path">Instellingen &gt; Accountinstellingen &gt; Gedempte communities beheren</string>
+  <string name="morphe_reddit_builtin_muted_communities_does">Toont een lijst met communities die u hebt gedempt, zodat deze uit uw feeds blijven.</string>
+  <string name="morphe_reddit_builtin_blocked_accounts_title">Geblokkeerde accounts</string>
+  <string name="morphe_reddit_builtin_blocked_accounts_path">Instellingen &gt; Accountinstellingen &gt; Geblokkeerde accounts beheren</string>
+  <string name="morphe_reddit_builtin_blocked_accounts_does">Lijst accounts op die je hebt geblokkeerd en ontblokkeer deze.</string>
+  <string name="morphe_reddit_builtin_account_title">Accountinstellingen</string>
+  <string name="morphe_reddit_builtin_account_path">Instellingen &gt; Accountinstellingen</string>
+  <string name="morphe_reddit_builtin_account_does">E-mail, wachtwoord, gekoppelde accounts en locatie.</string>
 </resources>
