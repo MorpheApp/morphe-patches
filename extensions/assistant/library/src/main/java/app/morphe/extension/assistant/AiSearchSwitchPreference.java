@@ -21,6 +21,8 @@ import app.morphe.extension.shared.ui.CustomDialog;
 
 /**
  * The AI search switch. Turning it off asks if the downloaded search model should be deleted.
+ * The summary names the model that AI search uses: Gemini Nano if the phone has it, otherwise
+ * the downloaded EmbeddingGemma model.
  * On phones that can't run AI search it is shown off and disabled, with a summary that says why.
  * The saved value is kept, so it still applies after a settings import on another phone.
  */
@@ -64,6 +66,12 @@ public final class AiSearchSwitchPreference extends BooleanSettingPreference {
                 showingOffOnly = false;
             }
             setSummary(str("morphe_settings_ai_search_summary_unavailable"));
+        } else {
+            // Gemini Nano is checked the first time the search opens. Until then the downloaded
+            // model is named, as most phones use it.
+            setSummary(str(AssistantModel.hasGeminiLastStatus()
+                    ? "morphe_settings_ai_search_summary_gemini_nano"
+                    : "morphe_settings_ai_search_summary_embedding_gemma"));
         }
     }
 

@@ -64,7 +64,6 @@ public final class RedditSettingsAssistantHost implements SettingsAssistantHost 
         AiSearchSwitchPreference preference =
                 new AiSearchSwitchPreference(context, SharedSettings.SETTINGS_AI_SEARCH);
         preference.setTitle(str("morphe_settings_ai_search_title"));
-        preference.setSummary(str("morphe_settings_ai_search_summary"));
         return preference;
     }
 

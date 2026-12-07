@@ -43,7 +43,6 @@ val settingsAssistantPatch = patch(
             noTitleUnsortedPreferenceCategory(
                 SwitchPreference(
                     key = "morphe_settings_ai_search",
-                    summary = true,
                     tag = "app.morphe.extension.assistant.AiSearchSwitchPreference"
                 )
             )
