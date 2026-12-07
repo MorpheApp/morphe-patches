@@ -77,7 +77,7 @@ public final class ShortsActionButtonsPatch {
 
         @Override
         public boolean isAvailable() {
-            return ShortsDownloadButton.isPatchIncluded() && downloadMode.isAvailable();
+            return isPatchIncluded() && ShortsDownloadButton.isPatchIncluded() && downloadMode.isAvailable();
         }
 
         @Override
@@ -421,6 +421,9 @@ public final class ShortsActionButtonsPatch {
 
         @Nullable
         private static LinearLayout createLayout(Context context) {
+            if (!isPatchIncluded()) {
+                return null;
+            }
             LinearLayout layout = new LinearLayout(context);
             layout.setOrientation(LinearLayout.VERTICAL);
             layout.setGravity(Gravity.CENTER_HORIZONTAL);
