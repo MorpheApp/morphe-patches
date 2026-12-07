@@ -51,8 +51,8 @@ public final class CaptionCustomFont {
     public static final int FIRST_IMPORTED_ID = 1024;
     private static final int MAX_IMPORTED_ID = 999_999_999;
     public static final int IMPORT_FAILED = -1;
-    // File names are the font ID and its label. The ID range keeps the digits parseable as an int.
-    private static final Pattern ENTRY_NAME = Pattern.compile("(\\d{4,9})_(.+)");
+    // Accept older 10-digit IDs and all filename characters; validate the integer range below.
+    private static final Pattern ENTRY_NAME = Pattern.compile("(\\d{4,10})_(.+)", Pattern.DOTALL);
     private static final Random random = new Random();
     @Nullable private static Map<Integer, Entry> entries;
     private static final Map<Integer, Typeface> cache = new HashMap<>();
@@ -84,8 +84,9 @@ public final class CaptionCustomFont {
             // Temporary imports and unrelated files are not font options.
             Matcher matcher = ENTRY_NAME.matcher(file.getName());
             if (!file.isFile() || !matcher.matches()) continue;
-            int id = Integer.parseInt(matcher.group(1));
-            if (isImported(id)) result.putIfAbsent(id, new Entry(file, matcher.group(2)));
+            long id = Long.parseLong(matcher.group(1));
+            if (id >= FIRST_IMPORTED_ID && id <= Integer.MAX_VALUE)
+                result.putIfAbsent((int) id, new Entry(file, matcher.group(2)));
         }
         return result;
     }

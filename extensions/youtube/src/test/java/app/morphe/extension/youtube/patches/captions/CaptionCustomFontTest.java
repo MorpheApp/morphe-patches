@@ -52,6 +52,21 @@ public class CaptionCustomFontTest {
         assertEquals("Font", CaptionCustomFont.label(".ttf"));
         assertEquals(55, CaptionCustomFont.label("x".repeat(100) + ".ttf").length());
     }
+
+    @Test public void rescanAcceptsOlderIdsAndUnicodeLabelsButRejectsOverflow() throws IOException {
+        var directory = folder.newFolder();
+        for (String name : List.of("1023_Invalid", "1024_Pacifico", "999999999_Current",
+                "1000000000_Older", "2147483647_Maximum", "2147483648_Overflow",
+                "9999999999_Overflow", "12345678901_Overflow", "2048_", "caption_font_pending.tmp",
+                "3072_Line\u2028Separator", "4096_Paragraph\u2029Separator")) {
+            assertTrue(new java.io.File(directory, name).createNewFile());
+        }
+        var entries = CaptionCustomFont.readEntries(directory);
+        assertEquals(java.util.Set.of(1024, 999999999, 1000000000, Integer.MAX_VALUE, 3072, 4096),
+                entries.keySet());
+        assertEquals("Line\u2028Separator", entries.get(3072).label());
+        assertEquals("Paragraph\u2029Separator", entries.get(4096).label());
+    }
     @Test public void copiesSupportedHeadersWithoutChangingBytes() throws IOException {
         for (int magic : new int[]{0x00010000, 0x4F54544F, 0x74727565}) {
             byte[] data = ByteBuffer.allocate(16).putInt(magic).array();
