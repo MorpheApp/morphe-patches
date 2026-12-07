@@ -219,18 +219,23 @@ public final class NativeCaptionFormatting {
     /** Resolve the Web pen color once, before either native parser path constructs spans. */
     @Nullable
     public static String readPublisherEdgeColor(Attributes attrs) {
-        if (TranslatedCaptionPensPatch.isAutoTranslated() || TranslatedCaptionPensPatch.isParsedAutomatic()
-                || attrs.getValue("p") != null) return null;
-        int edge = value(attrs, "et", 4, 0);
-        if (edge == 0) return null;
-        Integer opacity = value(attrs, "fo", 255, attrs.getValue("fo") == null ? 255 : null);
-        if (opacity == null) return null;
-        String raw = attrs.getValue("ec");
-        Integer rgb = hexColor(raw);
-        if (raw != null && rgb == null) return null;
-        int color = publisherEdgeColor(rgb, opacity);
-        return "#" + Long.toHexString((1L << 32) | Integer.toUnsignedLong(color))
-                .substring(1).toUpperCase(Locale.ROOT);
+        try {
+            if (TranslatedCaptionPensPatch.isAutoTranslated() || TranslatedCaptionPensPatch.isParsedAutomatic()
+                    || attrs.getValue("p") != null) return null;
+            int edge = value(attrs, "et", 4, 0);
+            if (edge == 0) return null;
+            Integer opacity = value(attrs, "fo", 255, attrs.getValue("fo") == null ? 255 : null);
+            if (opacity == null) return null;
+            String raw = attrs.getValue("ec");
+            Integer rgb = hexColor(raw);
+            if (raw != null && rgb == null) return null;
+            int color = publisherEdgeColor(rgb, opacity);
+            return "#" + Long.toHexString((1L << 32) | Integer.toUnsignedLong(color))
+                    .substring(1).toUpperCase(Locale.ROOT);
+        } catch (Exception ex) {
+            Logger.printException(() -> "readPublisherEdgeColor failure", ex);
+            return null;
+        }
     }
 
     static int publisherEdgeColor(@Nullable Integer rgb, int foregroundOpacity) {
@@ -279,16 +284,20 @@ public final class NativeCaptionFormatting {
 
     /** Replace the native publisher size before script spans measure their baseline. */
     public static void applyPublisherSize(Spannable text, Object source) {
-        if (!(source instanceof Pen pen)) return;
-        int size = pen.patch_getCaptionSize();
-        if (size < 0 || size >= 100) return;
-        for (RelativeSizeSpan span : text.getSpans(0, text.length(), RelativeSizeSpan.class)) {
-            // The Rich parser creates one plain size span covering this pen's entire segment.
-            if (span.getClass() != RelativeSizeSpan.class || text.getSpanStart(span) != 0
-                    || text.getSpanEnd(span) != text.length()) continue;
-            int flags = text.getSpanFlags(span);
-            text.removeSpan(span);
-            text.setSpan(new RelativeSizeSpan(publisherSizeScale(size)), 0, text.length(), flags);
+        try {
+            if (!(source instanceof Pen pen)) return;
+            int size = pen.patch_getCaptionSize();
+            if (size < 0 || size >= 100) return;
+            for (RelativeSizeSpan span : text.getSpans(0, text.length(), RelativeSizeSpan.class)) {
+                // The Rich parser creates one plain size span covering this pen's entire segment.
+                if (span.getClass() != RelativeSizeSpan.class || text.getSpanStart(span) != 0
+                        || text.getSpanEnd(span) != text.length()) continue;
+                int flags = text.getSpanFlags(span);
+                text.removeSpan(span);
+                text.setSpan(new RelativeSizeSpan(publisherSizeScale(size)), 0, text.length(), flags);
+            }
+        } catch (Exception ex) {
+            Logger.printException(() -> "applyPublisherSize failure", ex);
         }
     }
 

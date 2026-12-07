@@ -19,6 +19,7 @@ import java.util.List;
 import java.util.Map;
 import java.util.WeakHashMap;
 
+import app.morphe.extension.shared.Logger;
 import app.morphe.extension.shared.settings.preference.SeekBarPreference;
 import app.morphe.extension.youtube.patches.captions.CaptionViewportPolicy.Bounds;
 import app.morphe.extension.youtube.patches.captions.CaptionViewportPolicy.VerticalBounds;
@@ -79,15 +80,20 @@ public final class CaptionPosition {
 
     /** The native Watch rewrite only affects lists with exactly one visible, nonempty cue. */
     public static boolean preserveSinglePublisherPlacement(List<?> cues) {
-        if (cues == null) return false;
-        StableCaptionBlocks.Cue active = null;
-        for (Object item : cues) {
-            if (!(item instanceof StableCaptionBlocks.Cue cue)) return false;
-            if (!cue.patch_isCaptionVisible() || android.text.TextUtils.isEmpty(cue.patch_getOriginalCaptionVisible())) continue;
-            if (active != null) return false;
-            active = cue;
+        try {
+            if (cues == null) return false;
+            StableCaptionBlocks.Cue active = null;
+            for (Object item : cues) {
+                if (!(item instanceof StableCaptionBlocks.Cue cue)) return false;
+                if (!cue.patch_isCaptionVisible() || android.text.TextUtils.isEmpty(cue.patch_getOriginalCaptionVisible())) continue;
+                if (active != null) return false;
+                active = cue;
+            }
+            return active != null && preservePublisherAnchor(active);
+        } catch (Exception ex) {
+            Logger.printException(() -> "preserveSinglePublisherPlacement failure", ex);
+            return false;
         }
-        return active != null && preservePublisherAnchor(active);
     }
 
     static boolean hasDefaultPlacement(View view) {

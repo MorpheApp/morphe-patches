@@ -32,6 +32,8 @@ import java.util.Collection;
 import java.util.regex.Matcher;
 import java.util.regex.Pattern;
 
+import androidx.annotation.Nullable;
+
 import app.morphe.extension.shared.Logger;
 
 /** Bounded, fail-closed srv3 reader shared by source capture and translated-caption repair. */
@@ -64,9 +66,15 @@ final class CaptionXml {
         return true;
     }
 
-    static int integer(String value, int fallback) {
-        try { return Integer.parseInt(value); }
-        catch (NumberFormatException ignored) { return fallback; }
+    static int integer(@Nullable String value, int fallback) {
+        // Element.getAttribute returns an empty string for an absent attribute.
+        if (value == null || value.isEmpty()) return fallback;
+        try {
+            return Integer.parseInt(value);
+        } catch (NumberFormatException ex) {
+            Logger.printDebug(() -> "Invalid number: " + value, ex);
+            return fallback;
+        }
     }
 
     static byte[] write(Document document) throws TransformerException {

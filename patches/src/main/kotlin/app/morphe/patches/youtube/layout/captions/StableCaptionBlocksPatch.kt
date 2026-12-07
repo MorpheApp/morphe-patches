@@ -17,6 +17,7 @@ import app.morphe.patcher.extensions.InstructionExtensions.getInstruction
 import app.morphe.patcher.extensions.InstructionExtensions.removeInstruction
 import app.morphe.patcher.extensions.InstructionExtensions.replaceInstruction
 import app.morphe.patcher.patch.mutableClassDefBy
+import app.morphe.patcher.patch.classDefByOrNull
 import app.morphe.patcher.patch.patch
 import app.morphe.patcher.util.addInstructionsAtControlFlowLabel
 import app.morphe.patcher.util.p0Register
@@ -768,7 +769,7 @@ private fun installPublisherPlacement(nativePlacement: MethodReference, basePres
         } ?: return@mapNotNull null
         val parent = owner.superclass ?: return@mapNotNull null
         if (parent != nativePlacement.definingClass &&
-            runCatching { mutableClassDefBy(parent).superclass }.getOrNull() != nativePlacement.definingClass)
+            classDefByOrNull(parent)?.superclass != nativePlacement.definingClass)
             return@mapNotNull null
         override
     }

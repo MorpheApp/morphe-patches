@@ -38,6 +38,7 @@ import java.util.List;
 import java.util.Locale;
 import java.util.WeakHashMap;
 
+import app.morphe.extension.shared.Logger;
 import app.morphe.extension.youtube.patches.captions.NativeCaptionFormatting.SegmentBackground;
 import app.morphe.extension.youtube.patches.captions.NativeCaptionFormatting.WindowStyle;
 
@@ -171,39 +172,48 @@ public final class NativeCaptionDirection {
     }
 
     public static void prepareMultiRow(View view) {
-        MultiRow state = multiRows.get(view);
-        if (state == null) return;
-        state.restore();
-        if (CaptionViewportPatch.isCompactCaptionViewport()
-                || !state.visible.equals(state.nativeVisible) || !state.full.equals(state.nativeFull)
-                || !(view.getParent() instanceof View viewport) || viewportHeight(viewport) <= 0) return;
-        state.visible.clear();
-        state.visible.add(state.candidateVisible);
-        state.full.clear();
-        state.full.add(state.candidateFull);
+        try {
+            MultiRow state = multiRows.get(view);
+            if (state == null) return;
+            state.restore();
+            if (CaptionViewportPatch.isCompactCaptionViewport()
+                    || !state.visible.equals(state.nativeVisible) || !state.full.equals(state.nativeFull)
+                    || !(view.getParent() instanceof View viewport) || viewportHeight(viewport) <= 0) return;
+            state.visible.clear();
+            state.visible.add(state.candidateVisible);
+            state.full.clear();
+            state.full.add(state.candidateFull);
+        } catch (Exception ex) {
+            Logger.printException(() -> "prepareMultiRow failure", ex);
+        }
     }
 
     public static boolean restoreMultiRowAfterMismatch(View view) {
         MultiRow state = multiRows.get(view);
         if (state == null || !state.mounted()) return false;
-        Object measureRow = view instanceof NativeCaptionFormatting.AlternateWindow alternate
-                ? alternate.patch_getDirectionalMeasureRow()
-                : view instanceof StableCaptionBlocks.Window window ? window.patch_getCaptionMeasureRow() : null;
-        Plan measured = directionalLayout(measureRow);
-        if (measured != null && view instanceof ViewGroup group) {
-            int visible = 0;
-            boolean mounted = false;
-            for (int i = 0; i < group.getChildCount(); i++) {
-                View row = group.getChildAt(i);
-                if (row.getVisibility() != View.VISIBLE) continue;
-                visible++;
-                Plan plan = directionalLayout(row);
-                mounted = plan != null && plan.width == measured.width && plan.height == measured.height
-                        && row.getMeasuredWidth() <= view.getMeasuredWidth()
-                        && row.getMeasuredHeight() <= view.getMeasuredHeight();
+        try {
+            Object measureRow = view instanceof NativeCaptionFormatting.AlternateWindow alternate
+                    ? alternate.patch_getDirectionalMeasureRow()
+                    : view instanceof StableCaptionBlocks.Window window ? window.patch_getCaptionMeasureRow() : null;
+            Plan measured = directionalLayout(measureRow);
+            if (measured != null && view instanceof ViewGroup group) {
+                int visible = 0;
+                boolean mounted = false;
+                for (int i = 0; i < group.getChildCount(); i++) {
+                    View row = group.getChildAt(i);
+                    if (row.getVisibility() != View.VISIBLE) continue;
+                    visible++;
+                    Plan plan = directionalLayout(row);
+                    mounted = plan != null && plan.width == measured.width && plan.height == measured.height
+                            && row.getMeasuredWidth() <= view.getMeasuredWidth()
+                            && row.getMeasuredHeight() <= view.getMeasuredHeight();
+                }
+                if (visible == 1 && mounted) return false;
             }
-            if (visible == 1 && mounted) return false;
+        } catch (Exception ex) {
+            Logger.printException(() -> "restoreMultiRowAfterMismatch failure", ex);
         }
+        // On failure, fall back to the unchanged native rows.
         state.restore();
         return true;
     }
@@ -311,17 +321,22 @@ public final class NativeCaptionDirection {
 
     public static float desiredWidth(CharSequence text, TextPaint paint) {
         float nativeWidth = Layout.getDesiredWidth(text, paint);
-        if (!(text instanceof Spanned spans) || !hasSpan(spans, Limit.class)
-                || (!hasSpan(spans, NativeCaptionRuby.RubySpan.class)
-                    && !hasSpan(spans, NativeCaptionFormatting.RichOutline.class)
-                    && !hasSpan(spans, NativeCaptionFormatting.LegacyOutline.class)
-                    && text.toString().indexOf('\n') < 0)
-                || !nativeStylesSupported(text, true)) return nativeWidth;
-        Limit[] limits = spans.getSpans(0, text.length(), Limit.class);
-        if (limits.length != 1) return nativeWidth;
-        // A vertical reading beside the base or several columns can need more
-        // width than the horizontal advance. The native measure spec still caps it.
-        return Math.max(nativeWidth, limits[0].requiredWidth(spans, paint));
+        try {
+            if (!(text instanceof Spanned spans) || !hasSpan(spans, Limit.class)
+                    || (!hasSpan(spans, NativeCaptionRuby.RubySpan.class)
+                        && !hasSpan(spans, NativeCaptionFormatting.RichOutline.class)
+                        && !hasSpan(spans, NativeCaptionFormatting.LegacyOutline.class)
+                        && text.toString().indexOf('\n') < 0)
+                    || !nativeStylesSupported(text, true)) return nativeWidth;
+            Limit[] limits = spans.getSpans(0, text.length(), Limit.class);
+            if (limits.length != 1) return nativeWidth;
+            // A vertical reading beside the base or several columns can need more
+            // width than the horizontal advance. The native measure spec still caps it.
+            return Math.max(nativeWidth, limits[0].requiredWidth(spans, paint));
+        } catch (Exception ex) {
+            Logger.printException(() -> "desiredWidth failure", ex);
+            return nativeWidth;
+        }
     }
 
     @Nullable
