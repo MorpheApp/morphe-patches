@@ -249,7 +249,11 @@ fun newIntent(settingsName: String) = IntentPreference.Intent(
     setOrGetFallbackPackageName(MUSIC_PACKAGE_NAME)
 }
 
-object PreferenceScreen : BasePreferenceScreen(rootScreenLayout = "@layout/morphe_preference_with_icon") {
+object PreferenceScreen : BasePreferenceScreen(
+    rootScreenLayout = "@layout/morphe_preference_with_icon",
+    // Sections without titles when the menu icons are off, like the YouTube Music settings.
+    groupTag = "app.morphe.extension.music.settings.preference.MusicSettingsGroupCategory"
+) {
     // Groups and the screens of a group are shown in the order they are declared.
     // If no preferences are added to a screen, the screen will not be added to the settings.
     private val CONTENT = Group("morphe_settings_group_content")

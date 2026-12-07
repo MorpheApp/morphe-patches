@@ -9,6 +9,7 @@ package app.morphe.extension.shared.settings.preference;
 
 import android.content.Context;
 import android.util.AttributeSet;
+import android.util.TypedValue;
 import android.view.View;
 import android.widget.TextView;
 
@@ -18,7 +19,7 @@ import app.morphe.extension.shared.ui.Dim;
  * Titled section of the main settings screen that groups related screens.
  * The section only labels the main screen, so search results leave it out of their path.
  */
-@SuppressWarnings("unused")
+@SuppressWarnings({"unused", "deprecation"})
 public class SettingsGroupCategory extends TitledPreferenceCategory {
 
     public SettingsGroupCategory(Context context, AttributeSet attrs) {
@@ -42,10 +43,32 @@ public class SettingsGroupCategory extends TitledPreferenceCategory {
         super.onBindView(view);
 
         // The category layouts of the apps indent the title differently,
-        // so the title is aligned with the icons of the screens by itself.
+        // so the title is aligned with the icons of the screens by itself,
+        // or with the titles of the screens if the screens show no icons.
         if (view.findViewById(android.R.id.title) instanceof TextView title) {
+            final int titleStart = screensShowIcons()
+                    ? Dim.dp16
+                    : getListItemPaddingStart(title.getContext());
             view.setPaddingRelative(0, view.getPaddingTop(), view.getPaddingEnd(), view.getPaddingBottom());
-            title.setPaddingRelative(Dim.dp16, title.getPaddingTop(), title.getPaddingEnd(), title.getPaddingBottom());
+            title.setPaddingRelative(titleStart, title.getPaddingTop(), title.getPaddingEnd(), title.getPaddingBottom());
         }
+    }
+
+    /**
+     * If the screens of this section show icons.
+     * Without the menu icons the settings use a separate preferences file with all icons removed,
+     * so the first preference of the section tells for all of them.
+     */
+    protected boolean screensShowIcons() {
+        return getPreferenceCount() > 0 && getPreference(0).getIcon() != null;
+    }
+
+    /**
+     * Start padding of the list items, where the platform preference layout starts the title.
+     */
+    private static int getListItemPaddingStart(Context context) {
+        TypedValue value = new TypedValue();
+        context.getTheme().resolveAttribute(android.R.attr.listPreferredItemPaddingStart, value, true);
+        return TypedValue.complexToDimensionPixelSize(value.data, context.getResources().getDisplayMetrics());
     }
 }
