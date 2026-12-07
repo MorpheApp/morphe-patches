@@ -139,8 +139,8 @@ final class AssistantSearch implements SearchAssistant {
     private final SharedPreferences.OnSharedPreferenceChangeListener enabledListener =
             (prefs, key) -> {
                 entriesStale = true;
-                if (SharedSettings.SETTINGS_AI_SEARCH.key.equals(key)) {
-                    SettingsAssistant.onEnabledChanged(this);
+                if (SharedSettings.SETTINGS_AI_SEARCH_TYPE.key.equals(key)) {
+                    SettingsAssistant.onTypeChanged(this);
                 }
             };
 
@@ -226,6 +226,10 @@ final class AssistantSearch implements SearchAssistant {
             return;
         }
         modelsPrepared = true;
+        if (!SettingsAssistant.allowsGeminiNano()) {
+            prepareLocalSearch();
+            return;
+        }
         AssistantModel.prepare(activity, new AssistantModel.StatusListener() {
             @Override
             public void onReady() {
@@ -242,6 +246,11 @@ final class AssistantSearch implements SearchAssistant {
             @Override
             public void onUnavailable() {
                 SettingsAssistant.setGeminiStatus(null);
+                if (!SettingsAssistant.allowsLocalModel()) {
+                    // Changes the type, which prepares the models again.
+                    SettingsAssistant.onGeminiNanoUnavailable();
+                    return;
+                }
                 prepareLocalSearch();
                 refreshGuide();
             }
@@ -249,12 +258,24 @@ final class AssistantSearch implements SearchAssistant {
     }
 
     /**
+     * Prepares the models of a new AI search type. Gemini Nano is checked once the search opens.
+     */
+    void restartModels() {
+        modelsPrepared = false;
+        if (isSearchActive()) {
+            prepareModels();
+        } else {
+            prepareLocalSearch();
+        }
+        refreshGuide();
+    }
+
+    /**
      * Starts the downloaded search model, or starts the download if it can run by itself.
      */
     void prepareLocalSearch() {
         Activity activity = host.getActivity();
-        if (closed || activity == null || !SettingsAssistant.isEnabled()
-                || !AssistantModel.isUnavailable()
+        if (closed || activity == null || !SettingsAssistant.usesLocalModel()
                 || AssistantLocalModel.isUnsupported()
                 || AssistantLocalModel.isSearchFailed()) {
             return;
@@ -325,7 +346,7 @@ final class AssistantSearch implements SearchAssistant {
         if (geminiStatus != null) {
             status.text = geminiStatus;
             status.busy = true;
-        } else if (!AssistantModel.isUnavailable()) {
+        } else if (!SettingsAssistant.usesLocalModel()) {
             // Gemini Nano is ready, or its check has not finished.
             return status;
         } else if (AssistantLocalModel.isUnsupported()) {

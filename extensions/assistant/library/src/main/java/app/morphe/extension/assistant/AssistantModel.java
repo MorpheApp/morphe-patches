@@ -159,6 +159,15 @@ final class AssistantModel {
     }
 
     static void closeQuietly() {
+        closeGemini();
+        AssistantLocalModel.resetSearch();
+        AssistantLocalModel.closeEngine();
+    }
+
+    /**
+     * Closes Gemini Nano, so its availability is checked again the next time it is prepared.
+     */
+    static void closeGemini() {
         cancelReply();
         downloadInProgress = false;
         lastDownloadPercent = -1;
@@ -174,8 +183,6 @@ final class AssistantModel {
                 Logger.printException(() -> "close failure", ex);
             }
         }
-        AssistantLocalModel.resetSearch();
-        AssistantLocalModel.closeEngine();
     }
 
     private static void ensureModel(Context context) {

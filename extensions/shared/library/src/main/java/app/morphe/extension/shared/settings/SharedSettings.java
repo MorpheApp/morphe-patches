@@ -9,6 +9,7 @@ import app.morphe.extension.shared.patches.PatchesUpdateNoticePatch.UpdateNotice
 import app.morphe.extension.shared.settings.preference.SeekBarPreference;
 import app.morphe.extension.shared.settings.preference.SeekBarPreference.SeekBarConfig;
 import app.morphe.extension.shared.settings.search.AiSearchAvailability;
+import app.morphe.extension.shared.settings.search.AiSearchType;
 
 public class SharedSettings extends BaseSettings {
     public static final IntegerSetting CHECK_ENVIRONMENT_WARNINGS_ISSUED = new IntegerSetting("morphe_check_environment_warnings_issued", 0, true, false);
@@ -21,8 +22,8 @@ public class SharedSettings extends BaseSettings {
 
     public static final BooleanSetting SETTINGS_SEARCH_HISTORY = new BooleanSetting("morphe_settings_search_history", TRUE, true);
     public static final StringSetting SETTINGS_SEARCH_ENTRIES = new StringSetting("morphe_settings_search_entries", "");
-    /** If settings search also finds settings by meaning. Used by the Settings assistant patch. */
-    public static final BooleanSetting SETTINGS_AI_SEARCH = new BooleanSetting("morphe_settings_ai_search", TRUE, new AiSearchAvailability());
+    /** What settings search uses to also find settings by meaning. Used by the Settings assistant patch. */
+    public static final EnumSetting<AiSearchType> SETTINGS_AI_SEARCH_TYPE = new EnumSetting<>("morphe_settings_ai_search_type", AiSearchType.DEFAULT, new AiSearchAvailability());
     /** If the user closed the AI search guide under the search bar. Not in the UI, but exported so it stays hidden after an import. */
     public static final BooleanSetting SETTINGS_AI_SEARCH_GUIDE_DISMISSED = new BooleanSetting("morphe_settings_ai_search_guide_dismissed", FALSE);
 

@@ -24,7 +24,7 @@ import java.util.List;
 import java.util.Locale;
 import java.util.Set;
 
-import app.morphe.extension.assistant.AiSearchSwitchPreference;
+import app.morphe.extension.assistant.AiSearchTypePreference;
 import app.morphe.extension.assistant.BuiltInSetting;
 import app.morphe.extension.assistant.SettingsAssistant;
 import app.morphe.extension.assistant.SettingsAssistantHost;
@@ -60,11 +60,8 @@ public final class RedditSettingsAssistantHost implements SettingsAssistantHost 
                 new RedditSettingsAssistantHost()));
     }
 
-    public static Preference createSwitchPreference(Context context) {
-        AiSearchSwitchPreference preference =
-                new AiSearchSwitchPreference(context, SharedSettings.SETTINGS_AI_SEARCH);
-        preference.setTitle(str("morphe_settings_ai_search_title"));
-        return preference;
+    public static Preference createTypePreference(Context context) {
+        return new AiSearchTypePreference(context, SharedSettings.SETTINGS_AI_SEARCH_TYPE);
     }
 
     public static void closeAssistant() {
