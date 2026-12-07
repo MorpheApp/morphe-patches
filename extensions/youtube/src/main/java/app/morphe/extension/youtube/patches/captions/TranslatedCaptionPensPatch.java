@@ -110,6 +110,7 @@ public class TranslatedCaptionPensPatch {
         }
         // A failed native getter must not leave the previous track state enabled.
         visiblePublisherPens.remove();
+        PublisherCaptionPolicy.resetParsing();
         isTranslatedPublisherTrack.set(publisher);
         isAutoTranslatedTrack.set(translated);
         isParsedAutomaticTrack.set(automatic);
@@ -140,6 +141,7 @@ public class TranslatedCaptionPensPatch {
 
     private static InputStream repairInput(@Nullable InputStream input, boolean publisher, boolean darkPairBridge) throws IOException {
         visiblePublisherPens.remove();
+        PublisherCaptionPolicy.resetParsing();
         boolean repair = isAutoTranslated() && isParsedAutomatic();
         boolean darkPair = darkPairBridge && !isAutoTranslated();
         if (darkPairBridge) DarkTextCaptionPair.finish();
@@ -152,6 +154,7 @@ public class TranslatedCaptionPensPatch {
             return copy.input;
         }
         Document document = CaptionXml.read(copy.bytes);
+        PublisherCaptionPolicy.capture(document, isParsedAutomatic());
         // Capture the source captions before the repair removes events from the document.
         StableCaptionBlocks.capture(document);
         if (darkPair) DarkTextCaptionPair.capture(document);
@@ -161,7 +164,9 @@ public class TranslatedCaptionPensPatch {
         }
         byte[] repaired = repair
                 ? TranslatedRollingCaptionPolicy.repair(copy.bytes, document)
-                : copy.bytes;
+                : darkPair && !isParsedAutomatic()
+                    ? PublisherCaptionLayers.repair(copy.bytes, document)
+                    : copy.bytes;
         if (repaired == copy.bytes) return copy.input;
         return new FilterInputStream(new ByteArrayInputStream(repaired)) {
             @Override

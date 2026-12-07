@@ -21,6 +21,52 @@ public class CaptionViewportPolicyTest {
     private static final String A = "videoA00001", B = "videoB00002";
 
     @Test
+    public void publisherWebCoordinatesAndWidthUseTheSameSafeArea() {
+        int width = 1968;
+        assertEquals(39, CaptionViewportPolicy.publisherWebInset(width));
+        assertEquals(1889, CaptionViewportPolicy.publisherWebSafeSize(width));
+        assertEquals(209, CaptionViewportPolicy.publisherWebInset(width)
+                + CaptionViewportPolicy.publisherWebSafeSize(width) * 9 / 100);
+        assertEquals(340, CaptionViewportPolicy.publisherWebWidth(width, 34, 9));
+        assertEquals(310, CaptionViewportPolicy.publisherWebMeasureWidth(width, 34, 9, 324));
+        assertEquals(585, CaptionViewportPolicy.publisherWebWidth(width, 17, 69));
+        assertEquals(1303, CaptionViewportPolicy.publisherWebWidth(width, 20, 69));
+        assertEquals(418, CaptionViewportPolicy.publisherCenteredWidthLimit(width, 9, 340, -1, -1));
+        assertEquals(388, CaptionViewportPolicy.publisherCenteredWidthLimit(width, 9, 310, -1, -1));
+        assertEquals(340, CaptionViewportPolicy.publisherCenteredWidthLimit(width, -1, 340, -1, -1));
+    }
+
+    @Test
+    public void publisherWordRescueRespectsIndependentNativeReservations() {
+        int cap = CaptionViewportPolicy.publisherWebMeasureWidth(1080, 34, 9, 164);
+        assertEquals(156, cap);
+        // 188px native word plus 16px window padding fits at the authored anchor.
+        assertEquals(198, CaptionViewportPolicy.publisherCenteredWidthLimit(1080, 9, cap, -1, -1));
+        assertEquals(208, CaptionViewportPolicy.publisherCenteredWidthLimit(1080, 9, cap, 10, 20));
+        assertEquals(188, CaptionViewportPolicy.publisherCenteredWidthLimit(1080, 9, cap, 20, 10));
+        assertEquals(214, CaptionViewportPolicy.publisherCenteredWidthLimit(1080, 91, cap, 20, 10));
+        assertEquals(198, CaptionViewportPolicy.publisherCenteredWidthLimit(1080, 9, cap, 0, 0));
+        assertEquals(228, CaptionViewportPolicy.publisherCenteredWidthLimit(1080, 9, 186, 0, 0));
+    }
+
+    @Test
+    public void publisherBaseSizeUsesWebVideoAndPlayerBranches() {
+        assertEquals(48f, CaptionViewportPolicy.publisherBaseFontPixels(1920, 1080, 2520, 1080, 1f), .001f);
+        assertEquals(49.2f, CaptionViewportPolicy.publisherBaseFontPixels(1968, 1107, 1968, 2184, 1f), .001f);
+        assertEquals(27.02222f, CaptionViewportPolicy.publisherBaseFontPixels(1080, 608, 1080, 608, 1f), .001f);
+        assertEquals(72f, CaptionViewportPolicy.publisherBaseFontPixels(1920, 1080, 2520, 1080, 1.5f), .001f);
+        assertEquals(36f, CaptionViewportPolicy.publisherBaseFontPixels(600, 1080, 1080, 1920, 1f), .001f);
+        assertEquals(49.2f, CaptionViewportPolicy.publisherBaseFontPixels(1107, 1968, 1968, 2184, 1f), .001f);
+    }
+
+    @Test
+    public void automaticSettingsRemainNeutralAtTheCustomizationLayer() {
+        assertEquals(67.5f, CaptionViewportPolicy.scaleFontSize(67.5f, 100), 0f);
+        assertEquals(0f, CaptionViewportPolicy.positionOffset(-1, 80, 120, 0, 200), 0f);
+        assertTrue(CaptionViewportPolicy.automaticWidthEnabled(1, true, true));
+    }
+
+    @Test
     public void alternatePublisherAnchorUsesMeasuredWindowAndViewportWidth() {
         int left = CaptionViewportPolicy.publisherWindowLeft(960, 101, 1, 22, 72);
         int center = CaptionViewportPolicy.publisherWindowLeft(960, 101, 2, 54, 72);

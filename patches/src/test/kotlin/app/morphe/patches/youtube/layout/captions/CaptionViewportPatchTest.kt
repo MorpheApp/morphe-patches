@@ -41,6 +41,8 @@ class CaptionViewportPatchTest {
         var stockVersion: String? = null
         val fixture = patch {
             dependsOn(captionsPatch)
+            // The YouTube extension references the optional assistant extension.
+            extendWith("extensions/assistant.mpe")
             execute {
                 stockVersion = packageMetadata.versionName
                 val extension = "Lapp/morphe/extension/youtube/patches/captions/"
@@ -52,9 +54,65 @@ class CaptionViewportPatchTest {
                     val nativeMeasurements = retry.implementation!!.instructions.mapNotNull {
                         (it as? ReferenceInstruction)?.reference as? MethodReference
                     }.filter { it.name == "patch_measureNativeCaption" }
-                    assertEquals(2, nativeMeasurements.size)
-                    assertEquals(nativeMeasurements.first(), nativeMeasurements.last())
+                    assertEquals(3, nativeMeasurements.size)
+                    assertTrue(nativeMeasurements.all { it == nativeMeasurements.first() })
+                    assertEquals(1, retry.implementation!!.instructions.count {
+                        val call = (it as? ReferenceInstruction)?.reference as? MethodReference
+                        call?.name == "retryPublisherWidth" && call.definingClass == "${extension}CaptionViewportPatch;"
+                    })
                     assertEquals(listOf("I", "I"), nativeMeasurements.first().parameterTypes.map(CharSequence::toString))
+                    val alternate = Fingerprint(filters = listOf(methodCall(
+                        name = "restoreMultiRowAfterMismatch", definingClass = "${extension}NativeCaptionDirection;",
+                    ))).matchAllOrNull().orEmpty().filterNot { it.classDef.type.startsWith(extension) }.single().method
+                    assertEquals("onMeasure", alternate.name)
+                    val alternateCalls = alternate.implementation!!.instructions.mapNotNull {
+                        (it as? ReferenceInstruction)?.reference as? MethodReference
+                    }
+                    val alternateBodies = alternateCalls.filter { it.name == "patch_measureNativeDirection" }
+                    assertEquals(2, alternateBodies.size)
+                    assertEquals(alternateBodies.first(), alternateBodies.last())
+                    assertEquals(1, alternateCalls.count { it.name == "prepareMultiRow" })
+                    assertEquals(1, alternateCalls.count { it.name == "restoreMultiRowAfterMismatch" })
+                    val widthHooks = Fingerprint(filters = listOf(methodCall(
+                        name = "desiredWidth", definingClass = "${extension}NativeCaptionDirection;",
+                    ))).matchAllOrNull().orEmpty().filterNot { it.classDef.type.startsWith(extension) }
+                    assertEquals(1, widthHooks.size, "Only the native row width method is adapted")
+                    val nativePlacement = Fingerprint(filters = listOf(methodCall(
+                        name = "useWebPublisherPlacement", definingClass = "${extension}CaptionPosition;",
+                    ))).matchAllOrNull().orEmpty().filterNot { it.classDef.type.startsWith(extension) }.single().method
+                    val positionCalls = nativePlacement.implementation!!.instructions.mapNotNull {
+                        (it as? ReferenceInstruction)?.reference as? MethodReference
+                    }.filter { it.definingClass == "${extension}CaptionViewportPolicy;" }
+                    assertEquals(2, positionCalls.count { it.name == "publisherWebInset" })
+                    assertEquals(2, positionCalls.count { it.name == "publisherWebSafeSize" })
+                    val policyHooks = Fingerprint(filters = listOf(methodCall(
+                        name = "isParsingProtectedTrack", definingClass = "${extension}PublisherCaptionPolicy;",
+                    ))).matchAllOrNull().orEmpty().filterNot { it.classDef.type.startsWith(extension) }
+                    assertEquals(1, policyHooks.size, "Only native cue settings capture publisher ownership")
+                    val sizeHooks = Fingerprint(filters = listOf(methodCall(
+                        name = "scaleFontSize", definingClass = "${extension}CaptionViewportPatch;",
+                    ))).matchAllOrNull().orEmpty().filterNot { it.classDef.type.startsWith(extension) }
+                    assertEquals(1, sizeHooks.size, "All native font sizes use the cue-aware setter")
+                    val sizeCall = sizeHooks.single().method.implementation!!.instructions.mapNotNull {
+                        (it as? ReferenceInstruction)?.reference as? MethodReference
+                    }.single { it.name == "scaleFontSize" && it.definingClass == "${extension}CaptionViewportPatch;" }
+                    assertEquals(listOf("Landroid/view/View;", "F"), sizeCall.parameterTypes.map(CharSequence::toString))
+                    val fontHooks = Fingerprint(filters = listOf(methodCall(
+                        name = "publisherFontSize", definingClass = "${extension}CaptionViewportPatch;",
+                    ))).matchAllOrNull().orEmpty().filterNot { it.classDef.type.startsWith(extension) }
+                    assertTrue(fontHooks.size <= 1, "Only the native presenter font assignment may be changed")
+                    println("Minimal presenter font hook on ${packageMetadata.versionName}: ${fontHooks.size}")
+                    val reservationGetters = listOf("patch_getCaptionLeftReservation", "patch_getCaptionRightReservation").map { name ->
+                        Fingerprint(definingClass = nativePlacement.definingClass, name = name,
+                            returnType = "I", parameters = emptyList()).matchAllOrNull().orEmpty().size
+                    }
+                    assertEquals(listOf(1, 1), reservationGetters, "Recognized native left/right reservations")
+                    println("Native reservation getters on ${packageMetadata.versionName}: ${reservationGetters.sum()}")
+
+                    if (packageMetadata.versionName == "21.30.216") {
+                        assertEquals(1, fontHooks.size, "Publisher font must be corrected before the native setter")
+                        assertEquals(nativePlacement.definingClass, fontHooks.single().method.definingClass)
+                    }
                     val replacement = Fingerprint(
                         definingClass = "${extension}StableCaptionBlocks;",
                         name = "replace",
@@ -65,6 +123,21 @@ class CaptionViewportPatchTest {
                             "Landroid/text/SpannableStringBuilder;", "Ljava/lang/CharSequence;",
                         )
                     }, "Translated text replacement must work on Android 13")
+                }
+                val preserveAnchor = Fingerprint(filters = listOf(methodCall(
+                    name = "preservePublisherAnchor", definingClass = "${extension}CaptionPosition;",
+                ))).matchAllOrNull().orEmpty().filterNot { it.classDef.type.startsWith(extension) }
+                assertTrue(preserveAnchor.size <= 1, "Only the Watch placement override may be changed")
+                if (packageMetadata.versionName == "21.30.216") {
+                    assertEquals(1, preserveAnchor.size, "Watch presenter must retain authored placement")
+                    val method = preserveAnchor.single().method
+                    val instructions = method.implementation!!.instructions
+                    assertEquals(Opcode.INVOKE_SUPER_RANGE, instructions[3].opcode)
+                    val target = (instructions[3] as ReferenceInstruction).reference as MethodReference
+                    assertEquals(method.name, target.name)
+                    assertEquals(method.parameterTypes.map(CharSequence::toString),
+                        target.parameterTypes.map(CharSequence::toString))
+                    assertEquals(Opcode.RETURN_VOID, instructions[4].opcode)
                 }
                 val menuInstalled = Fingerprint(
                     definingClass = "${extension}CaptionMenu;", name = "menuPresentationPatched",
@@ -93,9 +166,41 @@ class CaptionViewportPatchTest {
                 ).method.implementation!!.instructions.first() as WideLiteralInstruction
                 val publisherCapability = appearance.wideLiteral == 1L
                 println("Publisher caption capability on ${packageMetadata.versionName}: $publisherCapability")
+                val sizeHooks = Fingerprint(filters = listOf(methodCall(name = "applyPublisherSize",
+                    definingClass = "${extension}NativeCaptionFormatting;"))).matchAllOrNull().orEmpty()
+                    .filterNot { it.classDef.type.startsWith(extension) }
+                assertEquals(if (publisherCapability) 1 else 0, sizeHooks.size)
+                for (hook in sizeHooks) {
+                    val instructions = hook.method.implementation!!.instructions.toList()
+                    val index = instructions.indexOfFirst {
+                        ((it as? ReferenceInstruction)?.reference as? MethodReference)?.name == "applyPublisherSize"
+                    }
+                    val size = instructions[index] as com.android.tools.smali.dexlib2.iface.instruction.FiveRegisterInstruction
+                    val script = instructions[index + 1] as com.android.tools.smali.dexlib2.iface.instruction.FiveRegisterInstruction
+                    val pen = instructions[index + 2] as com.android.tools.smali.dexlib2.iface.instruction.FiveRegisterInstruction
+                    assertEquals("applyScriptOffset", ((script as ReferenceInstruction).reference as MethodReference).name)
+                    assertEquals("applyPen", ((pen as ReferenceInstruction).reference as MethodReference).name)
+                    assertEquals(size.registerC, script.registerC)
+                    assertEquals(size.registerC, pen.registerC)
+                    assertEquals(size.registerD, pen.registerD)
+                    val offset = instructions[index - 1] as com.android.tools.smali.dexlib2.iface.instruction.TwoRegisterInstruction
+                    assertEquals(size.registerD, offset.registerB, "Use the pen owning the native script offset")
+                    assertEquals(script.registerD, offset.registerA)
+                    assertTrue(instructions.take(index).any {
+                        val ref = (it as? ReferenceInstruction)?.reference as? MethodReference
+                        ref?.definingClass == "Landroid/text/style/RelativeSizeSpan;" && ref.name == "<init>"
+                    }, "Replace the already-created Rich size span before applying the script offset")
+                }
+                println("Web publisher size hook on ${packageMetadata.versionName}: ${sizeHooks.size}")
                 if (packageMetadata.versionName in setOf("21.30.216", "21.47.483")) {
                     assertTrue(publisherCapability, "Preserve the accepted publisher contract")
                 }
+                val edgeHooks = Fingerprint(filters = listOf(methodCall(name = "readPublisherEdgeColor",
+                    definingClass = "${extension}NativeCaptionFormatting;"))).matchAllOrNull().orEmpty()
+                    .filterNot { it.classDef.type.startsWith(extension) }
+                assertEquals(if (publisherCapability) 1 else 0, edgeHooks.size,
+                    "Resolved edge colors must be assigned in the native pen parser")
+                println("Publisher edge color hook on ${packageMetadata.versionName}: ${edgeHooks.size}")
                 val outlines = Fingerprint(filters = listOf(methodCall(name = "drawCaptionLayout",
                     definingClass = "${extension}CaptionAppearanceStyle;"))).matchAllOrNull().orEmpty()
                     .filterNot { it.classDef.type.startsWith(extension) }

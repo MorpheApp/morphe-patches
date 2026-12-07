@@ -14,15 +14,23 @@ import android.graphics.Matrix;
 import android.graphics.Rect;
 import android.graphics.RectF;
 import android.os.Build;
+import android.text.Layout;
+import android.text.Spanned;
+import android.text.style.ParagraphStyle;
+import android.text.style.ReplacementSpan;
+import android.util.TypedValue;
 import android.view.SurfaceView;
 import android.view.TextureView;
 import android.view.View;
 import android.view.ViewGroup;
 
 import java.lang.ref.WeakReference;
+import java.text.BreakIterator;
 import java.util.ArrayList;
 import java.util.List;
+import java.util.Locale;
 import java.util.Objects;
+import java.util.WeakHashMap;
 
 import app.morphe.extension.shared.Logger;
 import app.morphe.extension.shared.Utils;
@@ -37,6 +45,9 @@ import app.morphe.extension.youtube.shared.PlayerType;
 @SuppressWarnings("unused")
 public final class CaptionViewportPatch {
     private static final CaptionViewportPolicy policy = new CaptionViewportPolicy();
+    // Native font setter can run before a window receives its first cue.
+    private record FontSize(float raw, float applied) {}
+    private static final WeakHashMap<View, FontSize> fontSizes = new WeakHashMap<>();
     private static volatile WeakReference<View> latestView = new WeakReference<>(null);
     private static WeakReference<ViewGroup> latestWidthViewport = new WeakReference<>(null);
     private static WeakReference<View> videoPlayer = new WeakReference<>(null);
@@ -69,13 +80,87 @@ public final class CaptionViewportPatch {
 
     /** Applied before YouTube measures both its visible row and its sample layout. */
     public static int limitWindowWidth(View window, int widthSpec) {
-        if (Build.VERSION.SDK_INT < Build.VERSION_CODES.Q || !isRegularCaptionViewport()) return widthSpec;
+        if (Build.VERSION.SDK_INT < Build.VERSION_CODES.Q) return widthSpec;
         try {
-            return limitWatchWindowWidth(window, widthSpec);
+            NativeCaptionFormatting.Cue cue = View.MeasureSpec.getMode(widthSpec) == View.MeasureSpec.UNSPECIFIED
+                    ? webPublisherCue(window) : null;
+            if (cue != null && window.getParent() instanceof ViewGroup parent
+                    && parent instanceof CaptionPosition.Viewport) {
+                int cap = CaptionViewportPolicy.publisherWebMeasureWidth(parent.getMeasuredWidth(),
+                        cue.patch_getPublisherAnchor(), cue.patch_getPublisherHorizontalPercent(),
+                        View.MeasureSpec.getSize(widthSpec));
+                return cap > window.getPaddingLeft() + window.getPaddingRight()
+                        ? View.MeasureSpec.makeMeasureSpec(cap, View.MeasureSpec.UNSPECIFIED) : widthSpec;
+            }
+            return isRegularCaptionViewport() ? limitWatchWindowWidth(window, widthSpec) : widthSpec;
         } catch (Exception ex) {
             Logger.printException(() -> "limitWindowWidth failure", ex);
             return widthSpec;
         }
+    }
+
+    /** Both width hooks must use the same bound cue and eligibility rules. */
+    private static NativeCaptionFormatting.Cue webPublisherCue(View view) {
+        if (!(view instanceof NativeCaptionFormatting.Window window)
+                || view instanceof NativeCaptionFormatting.AlternateWindow) return null;
+        Object boundCue = window.patch_getStyledCue();
+        return boundCue instanceof NativeCaptionFormatting.Cue cue
+                && CaptionPosition.useWebPublisherPlacement(cue) ? cue : null;
+    }
+
+    /**
+     * A native font may need slightly more space than Web's font. Retry only a forcibly
+     * split word that fits within the physical player with the Web anchor unchanged.
+     */
+    public static int retryPublisherWidth(View view, int spec) {
+        try {
+            if (Build.VERSION.SDK_INT < Build.VERSION_CODES.Q
+                    || View.MeasureSpec.getMode(spec) != View.MeasureSpec.UNSPECIFIED
+                    || !(view instanceof StableCaptionBlocks.Window window)) return spec;
+            NativeCaptionFormatting.Cue cue = webPublisherCue(view);
+            if (cue == null || (cue.patch_getPublisherAnchor() & 7) != 2
+                    || !(view.getParent() instanceof ViewGroup parent)
+                    || !(parent instanceof CaptionPosition.Viewport viewport)
+                    || window.patch_getFullCaptionLines().size() != 1
+                    || !(window.patch_getCaptionMeasureRow() instanceof StableCaptionBlocks.Row row)
+                    || !(row instanceof View sample)) return spec;
+            int width = parent.getMeasuredWidth(), cap = View.MeasureSpec.getSize(spec);
+            int limit = CaptionViewportPolicy.publisherCenteredWidthLimit(width,
+                    cue.patch_getPublisherHorizontalPercent(), cap,
+                    viewport.patch_getCaptionLeftReservation(), viewport.patch_getCaptionRightReservation());
+            if (limit <= cap) return spec;
+            var layout = row.patch_getCaptionLayout();
+            if (layout == null || layout.getLineCount() < 2 || layout.getParagraphDirection(0) != 1) return spec;
+            CharSequence text = layout.getText();
+            if (text instanceof Spanned spans && (spans.getSpans(0, text.length(), ParagraphStyle.class).length != 0
+                    || spans.getSpans(0, text.length(), ReplacementSpan.class).length != 0)) return spec;
+            String value = text.toString();
+            if (value.indexOf('\n') >= 0 || value.indexOf('\r') >= 0) return spec;
+            BreakIterator breaks = BreakIterator.getLineInstance(Locale.ROOT);
+            breaks.setText(value);
+            int padding = view.getPaddingLeft() + view.getPaddingRight()
+                    + (row.patch_usesCaptionRowPadding() ? sample.getPaddingLeft() + sample.getPaddingRight() : 0);
+            int required = cap;
+            for (int line = 0; line + 1 < layout.getLineCount(); line++) {
+                int end = layout.getLineEnd(line);
+                if (end <= 0 || end >= text.length() || breaks.isBoundary(end)) continue;
+                int start = breaks.preceding(end), finish = breaks.following(end);
+                if (start == BreakIterator.DONE || finish == BreakIterator.DONE) continue;
+                while (start < end && isPublisherSpacer(value.charAt(start))) start++;
+                while (finish > end && isPublisherSpacer(value.charAt(finish - 1))) finish--;
+                int wordWidth = (int) Math.ceil(Layout.getDesiredWidth(text, start, finish, layout.getPaint()));
+                if (wordWidth > layout.getWidth() && wordWidth + padding <= limit)
+                    required = Math.max(required, wordWidth + padding);
+            }
+            return required == cap ? spec : View.MeasureSpec.makeMeasureSpec(required, View.MeasureSpec.UNSPECIFIED);
+        } catch (Exception ex) {
+            Logger.printException(() -> "retryPublisherWidth failure", ex);
+            return spec;
+        }
+    }
+
+    private static boolean isPublisherSpacer(char c) {
+        return Character.isWhitespace(c) || c == '\u200b';
     }
 
     static boolean automaticWidthProfile() {
@@ -97,6 +182,7 @@ public final class CaptionViewportPatch {
     }
 
     private static int limitWatchWindowWidth(View window, int widthSpec) {
+        if (PublisherCaptionPolicy.protectsWindow(window)) return widthSpec;
         boolean automatic = automaticWidthProfile();
         if (automatic && !eligibleForAutomaticWidth(window)) return widthSpec;
         int percentage = automatic ? 100 : SeekBarPreference.clampToRange(
@@ -224,8 +310,8 @@ public final class CaptionViewportPatch {
         pendingMeasurement = request;
         Utils.runOnMainThread(() -> {
             if (pendingMeasurement != request) return;
-            pendingMeasurement.clear();
             ViewGroup target = request.get();
+            pendingMeasurement.clear();
             if (target != null && target == latestWidthViewport.get() && target.isAttachedToWindow()) onWidthChanged();
         });
     }
@@ -392,13 +478,52 @@ public final class CaptionViewportPatch {
         viewport.requestLayout();
     }
 
-    /**
-     * Injection point.
-     */
-    public static float scaleFontSize(float size) {
+    public static float scaleFontSize(View view, float size) {
+        float applied = resolvedFontSize(view, size);
+        if (view instanceof NativeCaptionFormatting.Window) {
+            FontSize previous = fontSizes.get(view);
+            if (previous == null || previous.raw != size || previous.applied != applied)
+                fontSizes.put(view, new FontSize(size, applied));
+        }
+        return applied;
+    }
+
+    private static float resolvedFontSize(View view, float size) {
         boolean bilingual = useBilingualAppearance();
-        return CaptionViewportPolicy.scaleFontSize(size, SeekBarPreference.clampToRange(
-                bilingual ? Settings.BILINGUAL_CAPTION_SCALE : Settings.CAPTION_SCALE));
+        return PublisherCaptionPolicy.scale(size, SeekBarPreference.clampToRange(
+                bilingual ? Settings.BILINGUAL_CAPTION_SCALE : Settings.CAPTION_SCALE),
+                PublisherCaptionPolicy.protectsWindow(view));
+    }
+
+    static void refreshBoundFontSize(View view) {
+        FontSize previous = fontSizes.get(view);
+        if (previous != null && view instanceof NativeCaptionFormatting.Window window
+                && previous.applied != resolvedFontSize(view, previous.raw))
+            window.patch_setCaptionFontSize(previous.raw);
+    }
+
+    /** Change the native presenter's font argument before the existing user-scale setter. */
+    public static float publisherFontSize(ViewGroup presenter, View window, float size) {
+        try {
+            if (!(presenter instanceof CaptionPosition.Viewport viewport)
+                    || !(window instanceof NativeCaptionFormatting.Window styled)
+                    || !CaptionPosition.preservePublisherAnchor(styled.patch_getStyledCue())
+                    || Settings.FULLSCREEN_VIDEO_SCALE.get() != FullscreenVideoScalePatch.VideoScaleMode.DEFAULT)
+                return size;
+            var video = contentBounds(presenter);
+            float scale = viewport.patch_getCaptionUserScale();
+            if (video == null || !Float.isFinite(scale) || scale <= 0) return size;
+            var metrics = window.getResources().getDisplayMetrics();
+            float pixels = CaptionViewportPolicy.publisherBaseFontPixels(video.width(), video.height(),
+                    presenter.getMeasuredWidth(), presenter.getMeasuredHeight(), scale);
+            float sp = Build.VERSION.SDK_INT >= 34
+                    ? TypedValue.deriveDimension(TypedValue.COMPLEX_UNIT_SP, pixels, metrics)
+                    : pixels / metrics.scaledDensity;
+            return Float.isFinite(sp) && sp > 0 ? sp : size;
+        } catch (Exception ex) {
+            Logger.printException(() -> "publisherFontSize fallback", ex);
+            return size;
+        }
     }
 
     private static boolean isCaptionPictureInPicture() {

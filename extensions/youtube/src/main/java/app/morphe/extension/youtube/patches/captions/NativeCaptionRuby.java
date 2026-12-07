@@ -49,7 +49,8 @@ final class NativeCaptionRuby {
     static boolean isComplete(int baseRole, int openingRole, int readingRole, int closingRole,
                               String base, String opening, String reading, String closing) {
         return baseRole == 1 && openingRole == 2 && (readingRole == 4 || readingRole == 5) && closingRole == 2
-                && "(".equals(opening) && ")".equals(closing)
+                && (("(".equals(opening) && ")".equals(closing))
+                        || ("[".equals(opening) && "]".equals(closing)))
                 && isSingleLineText(base) && isSingleLineText(reading);
     }
 
@@ -258,6 +259,10 @@ final class NativeCaptionRuby {
             this.below = below;
             this.fallback = fallback;
         }
+
+        CharSequence base() { return base; }
+        CharSequence reading() { return reading; }
+        boolean below() { return below; }
 
         @Override
         public int getSize(Paint paint, CharSequence text, int start, int end, @Nullable Paint.FontMetricsInt fm) {

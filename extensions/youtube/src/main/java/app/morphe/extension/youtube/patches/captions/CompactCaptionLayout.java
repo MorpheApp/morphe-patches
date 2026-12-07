@@ -58,25 +58,35 @@ final class CompactCaptionLayout {
         var vertical = CaptionPosition.safeVerticalBounds(parent, parent.getHeight());
         Bounds area = new Bounds(parent.getPaddingLeft(), vertical.top(),
                 parent.getWidth() - parent.getPaddingRight(), vertical.bottom());
-        Bounds group = null;
+        Bounds authored = null, ordinary = null;
         for (int i = 0; i < parent.getChildCount(); i++) {
             View child = parent.getChildAt(i);
             if (!isCaptionWindow(child)) continue;
             float x = child.getX() + child.getPivotX() * (1 - child.getScaleX());
             float y = child.getY() + child.getPivotY() * (1 - child.getScaleY());
-            float right = x + child.getWidth() * child.getScaleX();
-            float bottom = y + child.getHeight() * child.getScaleY();
-            group = group == null ? new Bounds(x, y, right, bottom)
-                    : new Bounds(Math.min(group.left(), x), Math.min(group.top(), y),
-                            Math.max(group.right(), right), Math.max(group.bottom(), bottom));
+            Bounds bounds = new Bounds(x, y, x + child.getWidth() * child.getScaleX(),
+                    y + child.getHeight() * child.getScaleY());
+            if (PublisherCaptionPolicy.protectsWindow(child)) authored = union(authored, bounds);
+            else ordinary = union(ordinary, bounds);
         }
-        if (group == null) return;
+        // A custom-sized secondary subtitle must not change the author's compact scale.
+        if (authored != null) fitGroup(parent, area, authored, true);
+        if (ordinary != null) fitGroup(parent, area, ordinary, false);
+    }
+
+    private static Bounds union(Bounds group, Bounds bounds) {
+        return group == null ? bounds : new Bounds(Math.min(group.left(), bounds.left()),
+                Math.min(group.top(), bounds.top()), Math.max(group.right(), bounds.right()),
+                Math.max(group.bottom(), bounds.bottom()));
+    }
+
+    private static void fitGroup(ViewGroup parent, Bounds area, Bounds group, boolean protectedTrack) {
         CompactFit fit = CaptionViewportPolicy.compactFit(group, area);
         if (CaptionPlaybackTrace.enabled()) CaptionPlaybackTrace.compactFit(parent, group, area, fit);
         if (fit.scale() == 1 && fit.shiftX() == 0 && fit.shiftY() == 0) return;
         for (int i = 0; i < parent.getChildCount(); i++) {
             View child = parent.getChildAt(i);
-            if (!isCaptionWindow(child)) continue;
+            if (!isCaptionWindow(child) || PublisherCaptionPolicy.protectsWindow(child) != protectedTrack) continue;
             Transform original = Transform.read(child);
             float pivotX = child.getLeft() + child.getPivotX();
             float pivotY = child.getTop() + child.getPivotY();

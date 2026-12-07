@@ -106,6 +106,35 @@ public class NativeCaptionPlacementTest {
         assertTrue(130+p.offsets()[1] <= 140);
     }
 
+    @Test public void publisherPrimaryRemainsFixedAsSecondarySizeChanges() {
+        var first = List.of(b(0, 80, 40, 20), b(0, 75, 40, 20));
+        for (int height : new int[]{10, 20, 40, 60}) {
+            var second = List.of(b(0, 100 - height, 40, height));
+            var placed = NativeCaptionPlacement.fitProtected(first, second, -1, -1, 0, 100, 2, true);
+            assertArrayEquals(new int[]{0, 0}, placed.primaryOffsets());
+            assertTrue(second.get(0).bottom() + placed.offsets()[0] + 2 <= 75);
+            assertEquals(1f, placed.scale(), 0f);
+        }
+    }
+
+    @Test public void publisherSecondaryRemainsFixedAndOnlyTranslationMayShrink() {
+        var first = List.of(b(0, 20, 40, 80));
+        var second = List.of(b(0, 60, 40, 40));
+        var placed = NativeCaptionPlacement.fitProtected(first, second, 0, -1, 0, 100, 2, false);
+        assertArrayEquals(new int[]{0}, placed.offsets());
+        assertTrue(placed.scale() < 1f);
+        assertTrue(first.get(0).scaled(placed.scale()).bottom() + placed.primaryOffsets()[0] + 2 <= 60);
+    }
+
+    @Test public void impossibleMixedFitDoesNotDisplaceProtectedEffect() {
+        var first = List.of(b(0, 0, 40, 100));
+        var second = List.of(b(0, 0, 40, 100));
+        var placed = NativeCaptionPlacement.fitProtected(first, second, -1, -1, 0, 100, 2, true);
+        assertArrayEquals(new int[]{0}, placed.primaryOffsets());
+        assertArrayEquals(new int[]{0}, placed.offsets());
+        assertEquals(1f, placed.scale(), 0f);
+    }
+
     @Test
     public void reversingUsesActualWindowSizesAndKeepsOffsetsInLanguageOrder() {
         var first = List.of(b(0, 80, 40, 20));

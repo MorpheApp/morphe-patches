@@ -79,8 +79,14 @@ final class NativeCaptionPlacement {
                 && firstViews.stream().allMatch(CaptionPosition::hasDefaultPlacement)
                 && views.stream().allMatch(CaptionPosition::hasDefaultPlacement);
         if (active) gap = BilingualCaptionAppearance.gapPixels(BilingualCaptionAppearance.gap(), density, gap);
-        Placement placement = fitLanguages(primary, secondary, primaryTranslation, secondaryTranslation,
-                top, bottom, gap, compact, active && BilingualCaptionAppearance.primaryBelow());
+        boolean protectPrimary = firstViews.stream().anyMatch(PublisherCaptionPolicy::protectsWindow);
+        boolean protectSecondary = views.stream().anyMatch(PublisherCaptionPolicy::protectsWindow);
+        boolean mixed = !primary.isEmpty() && !secondary.isEmpty() && protectPrimary != protectSecondary;
+        Placement placement = mixed
+                ? fitProtected(primary, secondary, primaryTranslation, secondaryTranslation,
+                        top, bottom, gap, protectPrimary)
+                : fitLanguages(primary, secondary, primaryTranslation, secondaryTranslation,
+                        top, bottom, gap, compact, active && BilingualCaptionAppearance.primaryBelow());
         if (translation != null) {
             if (placement.scale < 1) {
                 Scale original = new Scale(translation.getScaleX(), translation.getScaleY());
@@ -106,20 +112,34 @@ final class NativeCaptionPlacement {
 
     /** Arrange both languages at full size for the later, uniform viewport fit. */
     static Placement fitCompact(List<Bounds> primary, List<Bounds> secondary, int top, int bottom, int gap) {
-        Placement placed = ordered(primary, secondary, top, bottom, gap);
+        Placement placed = ordered(primary, secondary, top, bottom, gap, -1);
         if (placed != null) return placed;
         int extra = 0;
         for (List<Bounds> language : List.of(primary, secondary)) {
             for (Bounds window : language) extra += window.bottom - window.top + gap;
         }
-        placed = ordered(primary, secondary, Math.min(top, bottom - extra), bottom, gap);
+        placed = ordered(primary, secondary, Math.min(top, bottom - extra), bottom, gap, -1);
         return placed != null ? placed : new Placement(new int[secondary.size()], 1, new int[primary.size()]);
     }
 
     /** Keep the first language above the second; only unstyled translation may shrink. */
     static Placement fit(List<Bounds> primary, List<Bounds> secondary,
                          int primaryTranslation, int secondaryTranslation, int top, int bottom, int gap) {
-        Placement placed = ordered(primary, secondary, top, bottom, gap);
+        return fit(primary, secondary, primaryTranslation, secondaryTranslation, top, bottom, gap, -1);
+    }
+
+    /** In a mixed pair the other language may move, but never an authored effect. */
+    static Placement fitProtected(List<Bounds> primary, List<Bounds> secondary,
+                                  int primaryTranslation, int secondaryTranslation,
+                                  int top, int bottom, int gap, boolean protectPrimary) {
+        return fit(primary, secondary, protectPrimary ? -1 : primaryTranslation,
+                protectPrimary ? secondaryTranslation : -1, top, bottom, gap, protectPrimary ? 0 : 1);
+    }
+
+    private static Placement fit(List<Bounds> primary, List<Bounds> secondary,
+                                 int primaryTranslation, int secondaryTranslation,
+                                 int top, int bottom, int gap, int fixedLanguage) {
+        Placement placed = orderedWithFallback(primary, secondary, top, bottom, gap, fixedLanguage);
         if (placed != null) return placed;
         if (primaryTranslation >= 0 || secondaryTranslation >= 0) {
             Bounds translation = primaryTranslation >= 0 ? primary.get(primaryTranslation) : secondary.get(secondaryTranslation);
@@ -128,7 +148,7 @@ final class NativeCaptionPlacement {
                 List<Bounds> first = new ArrayList<>(primary), second = new ArrayList<>(secondary);
                 if (primaryTranslation >= 0) first.set(primaryTranslation, translation.scaled(scale));
                 else second.set(secondaryTranslation, translation.scaled(scale));
-                placed = ordered(first, second, top, bottom, gap);
+                placed = orderedWithFallback(first, second, top, bottom, gap, fixedLanguage);
                 if (placed != null) return new Placement(placed.offsets, scale, placed.primaryOffsets);
             }
         }
@@ -136,9 +156,19 @@ final class NativeCaptionPlacement {
         return new Placement(new int[secondary.size()], 1, new int[primary.size()]);
     }
 
+    private static Placement orderedWithFallback(List<Bounds> primary, List<Bounds> secondary,
+                                                  int top, int bottom, int gap, int fixedLanguage) {
+        Placement placed = ordered(primary, secondary, top, bottom, gap, fixedLanguage);
+        if (placed != null || fixedLanguage < 0) return placed;
+        // If the fixed caption is already near an edge, prefer the other side over moving it.
+        placed = ordered(secondary, primary, top, bottom, gap, 1 - fixedLanguage);
+        return placed == null ? null : new Placement(placed.primaryOffsets, placed.scale, placed.offsets);
+    }
+
     private record Relation(int before, int after, int distance) {}
 
-    private static Placement ordered(List<Bounds> primary, List<Bounds> secondary, int top, int bottom, int gap) {
+    private static Placement ordered(List<Bounds> primary, List<Bounds> secondary,
+                                     int top, int bottom, int gap, int fixedLanguage) {
         List<Bounds> windows = new ArrayList<>(primary);
         windows.addAll(secondary);
         List<List<Integer>> groups = groups(primary);
@@ -157,6 +187,8 @@ final class NativeCaptionPlacement {
                 lower[g] = Math.max(lower[g], top - windows.get(i).top);
                 upper[g] = Math.min(upper[g], bottom - windows.get(i).bottom);
             }
+            int language = groups.get(g).get(0) < primary.size() ? 0 : 1;
+            if (language == fixedLanguage) lower[g] = upper[g] = 0;
             if (lower[g] > upper[g]) return null;
         }
         List<Relation> relations = new ArrayList<>();

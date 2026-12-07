@@ -1002,6 +1002,30 @@ public class StableCaptionBlockPolicyTest {
         assertNull(StableCaptionBlockPolicy.parseManual(CaptionXml.read(xml.replace("ju='2'", "ju='0'").getBytes(StandardCharsets.UTF_8))));
         assertNull(StableCaptionBlockPolicy.parseManual(CaptionXml.read(xml.replace("ws='1'", "ws='9'").getBytes(StandardCharsets.UTF_8))));
     }
+    @Test public void manualWindowWithNonstandardGridStaysNative() {
+        String xml = "<timedtext format='3'><head><wp id='1' ap='7' ah='50' av='100' rc='2' cc='40'/>"
+                + "</head><body><w t='0' id='1' wp='1'/>"
+                + p(1000, 1000, "One.") + "</body></timedtext>";
+        for (String grid : List.of("rc='2' cc='40'", "rc='0' cc='0'", "")) {
+            assertNotNull(grid, StableCaptionBlockPolicy.parseManual(CaptionXml.read(
+                    xml.replace("rc='2' cc='40'", grid).getBytes(StandardCharsets.UTF_8))));
+        }
+        for (String grid : List.of("rc='1' cc='40'", "rc='3' cc='40'", "rc='2' cc='12'",
+                "rc='2' cc='80'", "rc='-1' cc='40'", "rc='2' cc='bad'")) {
+            assertNull(grid, StableCaptionBlockPolicy.parseManual(CaptionXml.read(
+                    xml.replace("rc='2' cc='40'", grid).getBytes(StandardCharsets.UTF_8))));
+        }
+    }
+
+    @Test public void manualAppendNewlineIsNotSilentlyDropped() {
+        String body = p(1000, 1000, "One.")
+                + "<p t='1500' d='500' w='1' a='1'>&#10;</p>"
+                + p(2200, 1000, "Two.");
+        assertNull(StableCaptionBlockPolicy.parseManual(doc(body)));
+        // Keep the existing automatic source-wrap policy.
+        assertNotNull(StableCaptionBlockPolicy.parseSource(doc(body)));
+    }
+
     @Test public void manualOverlapsAndTimedKaraokeStayNative() {
         assertNull(StableCaptionBlockPolicy.parseManual(doc(p(1000, 3000, "one") + p(2000, 3000, "two"))));
         assertNull(StableCaptionBlockPolicy.parseManual(doc(p(1000, 3000, s(0, "one") + s(500, " two")))));

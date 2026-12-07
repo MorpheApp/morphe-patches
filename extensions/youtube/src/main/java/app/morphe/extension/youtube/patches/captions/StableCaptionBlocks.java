@@ -80,7 +80,7 @@ public final class StableCaptionBlocks {
     }
 
     @SuppressLint("NewApi")
-    private static boolean sameMetrics(TextPaint first, TextPaint second) {
+    static boolean sameMetrics(TextPaint first, TextPaint second) {
         return first.baselineShift == second.baselineShift && first.density == second.density
                 && first.equalsForTextMeasurement(second);
     }
@@ -509,6 +509,7 @@ public final class StableCaptionBlocks {
      * Called before native window measurement, after its font/typeface/style have been configured.
      */
     public static void prepare(View view, int widthSpec) {
+        NativeCaptionDirection.prepareMultiRow(view);
         if (!ENABLED) return;
         try {
             DualCaptionOverlay.begin(view);
@@ -636,6 +637,7 @@ public final class StableCaptionBlocks {
      * the unchanged native cue, bypassing prepare and the planner on the retry.
      */
     public static boolean restoreAfterLayoutMismatch(View view) {
+        if (NativeCaptionDirection.restoreMultiRowAfterMismatch(view)) return true;
         if (!ENABLED || !(view instanceof Window window)
                 || !(window.patch_getCaptionCue() instanceof Cue cue)) return false;
         Frame frame = cue.patch_getBlockFrame();

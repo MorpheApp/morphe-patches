@@ -9,16 +9,10 @@ package app.morphe.extension.youtube.patches.captions;
 
 import static app.morphe.extension.youtube.patches.captions.CaptionXml.children;
 
-import javax.xml.transform.OutputKeys;
-import javax.xml.transform.Transformer;
-import javax.xml.transform.TransformerFactory;
-import javax.xml.transform.dom.DOMSource;
-import javax.xml.transform.stream.StreamResult;
 import org.w3c.dom.Document;
 import org.w3c.dom.Element;
 import org.w3c.dom.NamedNodeMap;
 
-import java.io.ByteArrayOutputStream;
 import java.util.ArrayList;
 import java.util.HashMap;
 import java.util.HashSet;
@@ -108,13 +102,7 @@ final class TranslatedRollingCaptionPolicy {
             }
             if (remove.isEmpty()) return input;
             for (Element e : remove) body.removeChild(e);
-            Transformer transformer = TransformerFactory.newInstance().newTransformer();
-            transformer.setOutputProperty(OutputKeys.ENCODING, "UTF-8");
-            transformer.setOutputProperty(OutputKeys.OMIT_XML_DECLARATION, "yes");
-            transformer.setOutputProperty(OutputKeys.INDENT, "no");
-            ByteArrayOutputStream out = new ByteArrayOutputStream();
-            transformer.transform(new DOMSource(doc), new StreamResult(out));
-            return out.toByteArray();
+            return CaptionXml.write(doc);
         } catch (Exception ex) {
             Logger.printException(() -> "repair failure", ex);
             return input;

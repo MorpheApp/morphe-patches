@@ -59,6 +59,19 @@ public class DarkTextCaptionPairTest {
     }
 
     @Test
+    public void acceptsOnlyIdenticalBareZeroWidthWriterPadding() {
+        String original = ORIGINAL.replace("<s>&#8203;</s>", "&#8203;");
+        String copy = COPY.replace("<s>&#8203;</s>", "&#8203;");
+        assertEquals(Map.of(8, List.of(new DarkTextCaptionPair.Interval(100, 400))),
+                DarkTextCaptionPair.read(document(HEAD, original + copy)));
+        assertTrue(DarkTextCaptionPair.read(document(HEAD, original + copy.replace(
+                "</s>&#8203;<s", "</s>visible<s"))).isEmpty());
+        assertTrue(DarkTextCaptionPair.read(document(HEAD,
+                original.replace("</s>&#8203;<s", "</s> <s")
+                        + copy.replace("</s>&#8203;<s", "</s> <s"))).isEmpty());
+    }
+
+    @Test
     public void rejectsStandaloneTransparencyAndAmbiguousOperations() {
         for (String events : List.of(COPY, COPY + ORIGINAL, ORIGINAL + COPY + COPY,
                 ORIGINAL + COPY.replace(" t=", " a=\"1\" t="),

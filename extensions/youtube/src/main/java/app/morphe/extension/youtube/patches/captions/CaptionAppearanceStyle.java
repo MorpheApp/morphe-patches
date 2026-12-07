@@ -179,12 +179,20 @@ public final class CaptionAppearanceStyle {
         return result;
     }
 
+    static boolean isNativePairFrame(StableCaptionBlocks.Frame frame) {
+        return frame != null && frame.nativeStyle && frame.state.nativePair != null;
+    }
+
     static CaptionAppearanceStyle forCue(Object cue) {
-        if (BilingualCaptionAppearance.independent() && cue instanceof StableCaptionBlocks.Cue nativeCue) {
-            StableCaptionBlocks.Frame frame = nativeCue.patch_getBlockFrame();
-            if (frame != null && frame.nativeStyle && frame.state.nativePair != null) {
-                return frame.secondaryNativeCaption() ? bilingualSecondary() : bilingualPrimary();
-            }
+        return forCue(cue, null);
+    }
+
+    static CaptionAppearanceStyle forCue(Object cue, StableCaptionBlocks.Frame frame) {
+        if (PublisherCaptionPolicy.protects(cue)) return DEFAULT;
+        if (BilingualCaptionAppearance.independent()) {
+            if (!isNativePairFrame(frame) && cue instanceof StableCaptionBlocks.Cue nativeCue)
+                frame = nativeCue.patch_getBlockFrame();
+            if (isNativePairFrame(frame)) return frame.secondaryNativeCaption() ? bilingualSecondary() : bilingualPrimary();
         }
         return current();
     }
@@ -226,10 +234,8 @@ public final class CaptionAppearanceStyle {
 
     CaptionAppearanceStyle accessible(Context context) {
         CaptionAppearanceStyle result = this;
-        if (get(Field.FONT) != INHERIT) {
-            CaptioningManager.CaptionStyle system = declaredCaptionStyle(
-                    context, "accessibility_captioning_typeface");
-            if (system != null && system.getTypeface() != null) result = result.with(Field.FONT, INHERIT);
+        if (get(Field.FONT) != INHERIT && hasUserFontPreference(context)) {
+            result = result.with(Field.FONT, INHERIT);
         }
         if (overridesColor(Field.TEXT_COLOR, Field.TEXT_OPACITY)) {
             CaptioningManager.CaptionStyle system = declaredCaptionStyle(
@@ -345,6 +351,11 @@ public final class CaptionAppearanceStyle {
         if (!hasDeclaredStylePreference(preset, customFieldPresent)) return null;
         CaptioningManager manager = context.getSystemService(CaptioningManager.class);
         return manager == null ? null : manager.getUserStyle();
+    }
+
+    static boolean hasUserFontPreference(Context context) {
+        CaptioningManager.CaptionStyle style = declaredCaptionStyle(context, "accessibility_captioning_typeface");
+        return style != null && style.getTypeface() != null;
     }
 
     static boolean hasUserEdgePreference(Context context) {
