@@ -39,6 +39,13 @@ public class TitledPreferenceCategory extends PreferenceCategory {
      */
     private static final int DIVIDER_ALPHA = 0x1F;
 
+    /**
+     * Style of the section titles of the app settings, or null if the app has no such style.
+     */
+    @Nullable
+    private static AppTitleStyle appTitleStyle;
+    private static boolean appTitleStyleResolved;
+
     public TitledPreferenceCategory(Context context, AttributeSet attrs) {
         super(context, attrs);
     }
@@ -62,10 +69,9 @@ public class TitledPreferenceCategory extends PreferenceCategory {
         // Not the accent colored title of the platform category.
         if (view.findViewById(android.R.id.title) instanceof TextView title) {
             title.setAllCaps(false);
-            if (!applyAppTitleStyle(title)) {
-                title.setTextSize(TypedValue.COMPLEX_UNIT_SP, 18);
-                title.setTypeface(Typeface.create(title.getTypeface(), Typeface.BOLD));
-            }
+            title.setTextSize(TypedValue.COMPLEX_UNIT_SP, 18);
+            title.setTypeface(Typeface.create(title.getTypeface(), Typeface.BOLD));
+            applyAppTitleStyle(title);
             title.setTextColor(ThemeUtils.getAppForegroundColor());
         }
 
@@ -100,24 +106,50 @@ public class TitledPreferenceCategory extends PreferenceCategory {
     /**
      * Shows the text in the font, size and line spacing of the section titles of the app settings.
      * The app shows the title of its settings toolbar in the same style.
-     *
-     * @return If the style was applied. False if the app has no such style.
+     * The text is left as it is if the app has no such style.
      */
-    public static boolean applyAppTitleStyle(TextView view) {
-        TextView style = null;
-        try {
-            style = getAppTitleStyle(view.getContext());
-        } catch (Exception ex) {
-            Logger.printException(() -> "getAppTitleStyle failure", ex);
-        }
-        if (style == null) {
-            return false;
+    public static void applyAppTitleStyle(TextView view) {
+        Context context = view.getContext();
+        final float scaledDensity = context.getResources().getDisplayMetrics().scaledDensity;
+        // The text size is in pixels, so the style is read again if the font or display size changes.
+        if (!appTitleStyleResolved
+                || (appTitleStyle != null && appTitleStyle.scaledDensity != scaledDensity)) {
+            appTitleStyleResolved = true;
+            appTitleStyle = null;
+            try {
+                TextView style = getAppTitleStyle(context);
+                if (style != null) {
+                    appTitleStyle = new AppTitleStyle(style, scaledDensity);
+                }
+            } catch (Exception ex) {
+                Logger.printException(() -> "getAppTitleStyle failure", ex);
+            }
         }
 
-        view.setTypeface(style.getTypeface());
-        view.setTextSize(TypedValue.COMPLEX_UNIT_PX, style.getTextSize());
-        view.setLineSpacing(style.getLineSpacingExtra(), style.getLineSpacingMultiplier());
-        return true;
+        AppTitleStyle style = appTitleStyle;
+        if (style == null) {
+            return;
+        }
+
+        view.setTypeface(style.typeface);
+        view.setTextSize(TypedValue.COMPLEX_UNIT_PX, style.textSize);
+        view.setLineSpacing(style.lineSpacingExtra, style.lineSpacingMultiplier);
+    }
+
+    private static final class AppTitleStyle {
+        final Typeface typeface;
+        final float textSize;
+        final float lineSpacingExtra;
+        final float lineSpacingMultiplier;
+        final float scaledDensity;
+
+        AppTitleStyle(TextView view, float scaledDensity) {
+            typeface = view.getTypeface();
+            textSize = view.getTextSize();
+            lineSpacingExtra = view.getLineSpacingExtra();
+            lineSpacingMultiplier = view.getLineSpacingMultiplier();
+            this.scaledDensity = scaledDensity;
+        }
     }
 
     /**

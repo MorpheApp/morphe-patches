@@ -133,13 +133,12 @@ public class ToolbarPreferenceFragment extends AbstractPreferenceFragment {
                             TextView toolbarTextView = Utils.getChildView(toolbar,
                                     true, TextView.class::isInstance);
                             if (toolbarTextView != null) {
-                                toolbarTextView.setTextColor(ThemeUtils.getAppForegroundColor());
-                                toolbarTextView.setTextSize(20);
-                                TitledPreferenceCategory.applyAppTitleStyle(toolbarTextView);
+                                applyToolbarTitleStyle(toolbarTextView);
                             }
 
                             if (screenInfo != null) {
-                                ToolbarButtons.addToolbarButton(toolbar, "morphe_settings_screen_about",
+                                ToolbarButtons.addToolbarButton(toolbar,
+                                        ToolbarButtons.APP_INFO_ICON, ToolbarButtons.APP_INFO_ICON_BOLD,
                                         str("morphe_settings_screen_info_title"),
                                         () -> screenInfo.showDialog(toolbar.getContext(), childScreen.getTitle().toString()));
                             }
@@ -172,6 +171,15 @@ public class ToolbarPreferenceFragment extends AbstractPreferenceFragment {
             }
         }
         return null;
+    }
+
+    /**
+     * Styles the title of a settings toolbar like the title of the app settings toolbar.
+     */
+    public static void applyToolbarTitleStyle(TextView title) {
+        title.setTextColor(ThemeUtils.getAppForegroundColor());
+        title.setTextSize(20);
+        TitledPreferenceCategory.applyAppTitleStyle(title);
     }
 
     /**

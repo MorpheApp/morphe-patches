@@ -151,9 +151,9 @@ private val settingsResourcePatch = patch {
                 "morphe_settings_icon_bold_light.xml",
                 "morphe_settings_icon_dark.xml",
                 "morphe_settings_icon_bold_dark.xml",
-                // Icon of the About and screen info buttons of the toolbar, not of a screen.
-                "morphe_settings_screen_about.xml",
-                "morphe_settings_screen_about_bold.xml",
+                // Icon of the playback speed channel whitelist button, not of a screen.
+                "morphe_settings_screen_video.xml",
+                "morphe_settings_screen_video_bold.xml",
                 *PreferenceScreen.screenIconFiles
             )
         )
@@ -527,7 +527,7 @@ object PreferenceScreen : BasePreferenceScreen(
     )
     val VIDEO = rootScreen(
         key = "morphe_video_screen",
-        icon = "video",
+        appIcon = "@drawable/yt_outline_hd_vd_theme_24",
         appIconBold = "@drawable/yt_outline_experimental_hd_vd_theme_24",
         sorting = Sorting.UNSORTED,
         group = PLAYBACK,
@@ -540,7 +540,7 @@ object PreferenceScreen : BasePreferenceScreen(
     )
     val CAPTIONS = rootScreen(
         key = "morphe_captions_screen",
-        icon = "captions",
+        appIcon = "@drawable/yt_outline_closed_caption_vd_theme_24",
         appIconBold = "@drawable/yt_outline_experimental_closed_captions_vd_theme_24",
         sorting = Sorting.UNSORTED,
         group = PLAYBACK

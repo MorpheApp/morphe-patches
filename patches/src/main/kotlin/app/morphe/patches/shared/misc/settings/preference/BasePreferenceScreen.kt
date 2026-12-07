@@ -5,6 +5,10 @@ import java.io.Closeable
 
 private const val SCREEN_ICON_PREFIX = "@drawable/morphe_settings_screen_"
 
+// Info icons of the app, found in both YouTube and YouTube Music.
+private const val APP_INFO_ICON = "@drawable/yt_outline_info_circle_vd_theme_24"
+private const val APP_INFO_ICON_BOLD = "@drawable/yt_outline_experimental_info_circle_vd_theme_24"
+
 abstract class BasePreferenceScreen(
     // Layout of the screens of the root screen, which show an icon.
     private val rootScreenLayout: String,
@@ -78,6 +82,9 @@ abstract class BasePreferenceScreen(
         sorting: Sorting = Sorting.BY_TITLE,
         legacyKey: String? = null,
     ): Screen {
+        require(icon != null || (appIcon != null && appIconBold != null)) {
+            "Screen $key has no icon"
+        }
         val normalIcon = appIcon ?: "$SCREEN_ICON_PREFIX$icon"
 
         return object : Screen(
@@ -110,8 +117,8 @@ abstract class BasePreferenceScreen(
                 key = "morphe_about",
                 titleKey = "morphe_about_screen_title",
                 summaryKey = null,
-                icon = "@drawable/morphe_settings_screen_about",
-                iconBold = "@drawable/morphe_settings_screen_about_bold",
+                icon = APP_INFO_ICON,
+                iconBold = if (hasAppBoldIcons()) APP_INFO_ICON_BOLD else APP_INFO_ICON,
                 layout = rootScreenLayout,
                 tag = "app.morphe.extension.shared.settings.preference.about.MorpheAboutPreference",
                 selectable = true

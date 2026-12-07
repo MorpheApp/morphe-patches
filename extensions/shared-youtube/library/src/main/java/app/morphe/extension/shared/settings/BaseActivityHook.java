@@ -30,9 +30,7 @@ import app.morphe.extension.shared.ResourceUtils;
 import app.morphe.extension.shared.Utils;
 import app.morphe.extension.shared.patches.SettingsNamePatch;
 import app.morphe.extension.shared.settings.preference.AbstractPreferenceFragment;
-import app.morphe.extension.shared.settings.preference.TitledPreferenceCategory;
 import app.morphe.extension.shared.settings.preference.ToolbarPreferenceFragment;
-import app.morphe.extension.shared.theme.ThemeUtils;
 import app.morphe.extension.shared.ui.Dim;
 import app.morphe.extension.shared.ui.LanguageDirection;
 
@@ -156,9 +154,7 @@ public abstract class BaseActivityHook extends Activity {
         toolbar.setTitleMarginEnd(Dim.dp16);
         TextView toolbarTextView = Utils.getChildView(toolbar, false, view -> view instanceof TextView);
         if (toolbarTextView != null) {
-            toolbarTextView.setTextColor(ThemeUtils.getAppForegroundColor());
-            toolbarTextView.setTextSize(20);
-            TitledPreferenceCategory.applyAppTitleStyle(toolbarTextView);
+            ToolbarPreferenceFragment.applyToolbarTitleStyle(toolbarTextView);
         }
         setToolbarLayoutParams(toolbar);
 

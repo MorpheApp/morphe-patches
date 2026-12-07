@@ -315,7 +315,8 @@ public abstract class BaseSearchViewController {
             otherMenuItems.add(ToolbarButtons.addToolbarButton(toolbar,
                     "morphe_settings_language", str("morphe_language_title"), this::showLanguageDialog));
             otherMenuItems.add(ToolbarButtons.addToolbarButton(toolbar,
-                    "morphe_settings_screen_about", str("morphe_about_screen_title"), this::showAboutDialog));
+                    ToolbarButtons.APP_INFO_ICON, ToolbarButtons.APP_INFO_ICON_BOLD,
+                    str("morphe_about_screen_title"), this::showAboutDialog));
         }
     }
 
