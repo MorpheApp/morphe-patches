@@ -35,14 +35,14 @@ All modifications made by Morphe, along with their dates, can be found in the Gi
 ## 🩹 Patches list
 
 <!-- PATCHES_START -->
-> **[v2.6.0-dev.3](https://github.com/MorpheApp/morphe-patches/releases/tag/v2.6.0-dev.3)**&nbsp;&nbsp;•&nbsp;&nbsp;`dev`&nbsp;&nbsp;•&nbsp;&nbsp;299 patches total
+> **[v2.6.0-dev.4](https://github.com/MorpheApp/morphe-patches/releases/tag/v2.6.0-dev.4)**&nbsp;&nbsp;•&nbsp;&nbsp;`dev`&nbsp;&nbsp;•&nbsp;&nbsp;299 patches total
 <details>
 <summary>📦 YouTube Music&nbsp;&nbsp;•&nbsp;&nbsp;69 patches</summary>
 <br>
 
 **🎯 Supported versions:**
 
-| 🧪&nbsp;9.47.53 | 🧪&nbsp;9.46.55 | 🧪&nbsp;9.44.56 | 9.35.54 | 9.30.53 | 9.15.51 |
+| 🧪&nbsp;9.49.51 | 🧪&nbsp;9.47.53 | 🧪&nbsp;9.44.56 | 9.35.54 | 9.30.53 | 9.15.51 |
 | :---: | :---: | :---: | :---: | :---: | :---: |
 
 | 💊&nbsp;Patch | 📜&nbsp;Description | ⚙️&nbsp;Options |
