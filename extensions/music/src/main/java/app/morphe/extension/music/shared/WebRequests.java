@@ -42,11 +42,10 @@ public final class WebRequests {
     public static final String ARTISTS_FILTER = "EgWKAQIgAWoKEAkQAxAEEAkQBQ==";
 
     /**
-     * Google servers only compress the response for a user agent with "gzip", and the response
-     * is indented unless pretty printing is turned off. A search is then about 13 KB instead of 680 KB.
+     * Google servers only compress the response for a user agent with "gzip".
+     * A search is then about 40 KB instead of 690 KB.
      */
     private static final String USER_AGENT = "Mozilla/5.0 (gzip)";
-    private static final String NO_PRETTY_PRINT_QUERY = "prettyPrint=false";
 
     private static final long DAY_MILLISECONDS = 86_400_000L;
     private static final int CONNECT_TIMEOUT_MILLISECONDS = 5_000;
@@ -70,9 +69,6 @@ public final class WebRequests {
 
     public static JSONObject requestWeb(String url, JSONObject body, String clientName,
                                         String versionMajor, String fixedVersion) throws Exception {
-        if (!url.contains(NO_PRETTY_PRINT_QUERY)) {
-            url += (url.contains("?") ? "&" : "?") + NO_PRETTY_PRINT_QUERY;
-        }
         String country = Requester.getAppLocale().getCountry();
         int status = 0;
         // Fixed version is for devices with a wrong date, those get rejected.
