@@ -10,18 +10,24 @@
 
 package app.morphe.extension.music.settings.preference;
 
+import android.app.Activity;
 import android.app.Dialog;
 import android.content.Intent;
 import android.preference.PreferenceScreen;
+import android.widget.FrameLayout;
 import android.widget.Toolbar;
 
+import androidx.annotation.Nullable;
+
 import app.morphe.extension.music.settings.MusicActivityHook;
+import app.morphe.extension.music.settings.search.MusicSearchViewController;
 import app.morphe.extension.shared.Logger;
 import app.morphe.extension.shared.patches.GmsCoreSupportPatch;
 import app.morphe.extension.shared.settings.SharedSettings;
 import app.morphe.extension.shared.settings.SharedYouTubeSettings;
 import app.morphe.extension.shared.settings.preference.NewSettingsIndicator;
 import app.morphe.extension.shared.settings.preference.ToolbarPreferenceFragment;
+import app.morphe.extension.shared.settings.search.BaseSearchViewController;
 
 /**
  * Preference fragment for Morphe settings.
@@ -112,6 +118,18 @@ public class MusicPreferenceFragment extends ToolbarPreferenceFragment {
                 && MusicActivityHook.searchViewController.isSearchActive()) {
             toolbar.post(() -> MusicActivityHook.searchViewController.closeSearch());
         }
+    }
+
+    @Override
+    @Nullable
+    protected BaseSearchViewController createSubPageSearchController(Dialog dialog, Toolbar toolbar,
+                                                                     FrameLayout searchContainer,
+                                                                     PreferenceScreen subPage) {
+        Activity activity = getActivity();
+        if (activity == null) {
+            return null;
+        }
+        return new MusicSearchViewController(activity, dialog, toolbar, searchContainer, subPage, this);
     }
 
     /**

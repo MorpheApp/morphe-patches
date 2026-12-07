@@ -8,13 +8,19 @@
 package app.morphe.extension.reddit.settings.search;
 
 import android.app.Activity;
+import android.app.Dialog;
 import android.content.res.ColorStateList;
 import android.graphics.drawable.Drawable;
 import android.graphics.drawable.GradientDrawable;
+import android.preference.PreferenceScreen;
 import android.view.MenuItem;
 import android.view.Window;
 import android.widget.FrameLayout;
 import android.widget.Toolbar;
+
+import androidx.annotation.Nullable;
+
+import java.util.Objects;
 
 import app.morphe.extension.reddit.patches.ThemePatch;
 import app.morphe.extension.reddit.settings.preference.RedditPreferenceFragment;
@@ -26,14 +32,41 @@ import app.morphe.extension.shared.settings.search.BaseSearchViewController;
 /**
  * Search view controller of the Reddit settings dialog.
  */
+@SuppressWarnings("deprecation")
 public class RedditSearchViewController extends BaseSearchViewController {
 
     private final Runnable closeSettings;
 
+    /**
+     * Constructs a search controller for the main Reddit settings dialog.
+     */
     public RedditSearchViewController(Activity activity, Window window, Toolbar toolbar,
                                       FrameLayout searchContainer, FrameLayout overlayParent,
                                       RedditPreferenceFragment fragment, Runnable closeSettings) {
-        super(activity, window, toolbar, searchContainer, overlayParent, fragment);
+        this(activity, window, toolbar, searchContainer, overlayParent, fragment, closeSettings, null);
+    }
+
+    /**
+     * Constructs a search controller for a nested Reddit settings sub-page dialog.
+     */
+    public RedditSearchViewController(Activity activity, Dialog dialog, Toolbar toolbar,
+                                      FrameLayout searchContainer, PreferenceScreen subPage,
+                                      RedditPreferenceFragment fragment) {
+        this(activity,
+                Objects.requireNonNull(dialog.getWindow()),
+                toolbar,
+                searchContainer,
+                dialog.findViewById(android.R.id.content),
+                fragment,
+                dialog::dismiss,
+                subPage);
+    }
+
+    private RedditSearchViewController(Activity activity, Window window, Toolbar toolbar,
+                                       FrameLayout searchContainer, FrameLayout overlayParent,
+                                       RedditPreferenceFragment fragment, Runnable closeSettings,
+                                       @Nullable PreferenceScreen scopeScreen) {
+        super(activity, window, toolbar, searchContainer, overlayParent, fragment, scopeScreen);
         this.closeSettings = closeSettings;
 
         if (RedditSettingsStyle.isModernStyle()) {

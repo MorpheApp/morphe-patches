@@ -14,7 +14,10 @@ import android.app.Activity;
 import android.app.Dialog;
 import android.content.Intent;
 import android.preference.PreferenceScreen;
+import android.widget.FrameLayout;
 import android.widget.Toolbar;
+
+import androidx.annotation.Nullable;
 
 import app.morphe.extension.shared.Logger;
 import app.morphe.extension.shared.patches.GmsCoreSupportPatch;
@@ -22,10 +25,12 @@ import app.morphe.extension.shared.settings.SharedSettings;
 import app.morphe.extension.shared.settings.SharedYouTubeSettings;
 import app.morphe.extension.shared.settings.preference.NewSettingsIndicator;
 import app.morphe.extension.shared.settings.preference.ToolbarPreferenceFragment;
+import app.morphe.extension.shared.settings.search.BaseSearchViewController;
 import app.morphe.extension.youtube.patches.HideStatusBarPatch;
 import app.morphe.extension.youtube.settings.Settings;
 import app.morphe.extension.youtube.settings.YouTubeActivityHook;
 import app.morphe.extension.youtube.settings.preference.captions.CaptionAppearancePreference;
+import app.morphe.extension.youtube.settings.search.YouTubeSearchViewController;
 
 /**
  * Preference fragment for Morphe settings.
@@ -133,6 +138,18 @@ public class YouTubePreferenceFragment extends ToolbarPreferenceFragment {
                 && YouTubeActivityHook.searchViewController.isSearchActive()) {
             toolbar.post(() -> YouTubeActivityHook.searchViewController.closeSearch());
         }
+    }
+
+    @Override
+    @Nullable
+    protected BaseSearchViewController createSubPageSearchController(Dialog dialog, Toolbar toolbar,
+                                                                     FrameLayout searchContainer,
+                                                                     PreferenceScreen subPage) {
+        Activity activity = getActivity();
+        if (activity == null) {
+            return null;
+        }
+        return new YouTubeSearchViewController(activity, dialog, toolbar, searchContainer, subPage, this);
     }
 
     /**

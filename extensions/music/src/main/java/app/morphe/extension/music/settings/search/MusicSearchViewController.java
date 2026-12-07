@@ -14,8 +14,10 @@
 package app.morphe.extension.music.settings.search;
 
 import android.app.Activity;
+import android.app.Dialog;
 import android.preference.PreferenceScreen;
 import android.view.View;
+import android.widget.FrameLayout;
 import android.widget.Toolbar;
 
 import app.morphe.extension.music.settings.preference.MusicPreferenceFragment;
@@ -34,6 +36,15 @@ public class MusicSearchViewController extends BaseYouTubeSearchViewController {
 
     private MusicSearchViewController(Activity activity, Toolbar toolbar, MusicPreferenceFragment fragment) {
         super(activity, toolbar, new PreferenceFragmentAdapter(fragment));
+    }
+
+    /**
+     * Constructs a search controller for a nested YT Music settings sub-page dialog.
+     */
+    public MusicSearchViewController(Activity activity, Dialog dialog, Toolbar toolbar,
+                                     FrameLayout searchContainer, PreferenceScreen subPage,
+                                     MusicPreferenceFragment fragment) {
+        super(activity, dialog, toolbar, searchContainer, subPage, new PreferenceFragmentAdapter(fragment));
     }
 
     // Static method for handling Activity finish

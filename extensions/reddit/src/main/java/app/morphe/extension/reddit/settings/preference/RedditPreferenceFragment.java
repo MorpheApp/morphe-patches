@@ -19,12 +19,14 @@ import android.os.Bundle;
 import android.preference.Preference;
 import android.preference.PreferenceGroup;
 import android.preference.PreferenceScreen;
+import android.view.KeyEvent;
 import android.view.View;
 import android.view.ViewGroup;
 import android.view.ViewTreeObserver;
 import android.view.Window;
 import android.view.WindowInsets;
 import android.widget.BaseAdapter;
+import android.widget.FrameLayout;
 import android.widget.ListView;
 import android.widget.Toolbar;
 
@@ -160,15 +162,38 @@ public class RedditPreferenceFragment extends AbstractPreferenceFragment
 
             Toolbar toolbar = RedditSettingsStyle.createToolbar(
                     subPage.getContext(), NewIndicatorSpan.removeFrom(subPage.getTitle()), dialog::dismiss);
-            RedditSettingsStyle.applyToolbarElevation(toolbar);
-            rootView.addView(toolbar, 0);
+            FrameLayout toolbarHolder = BaseSearchViewController.wrapToolbarWithSearchBar(toolbar);
+            toolbarHolder.setBackgroundColor(RedditSettingsStyle.getSettingsBackgroundColor());
+            RedditSettingsStyle.applyToolbarElevation(toolbarHolder);
+            rootView.addView(toolbarHolder, 0);
 
             // The list view and its pre-draw listener go away with the dialog.
             RedditSettingsStyle.styleList(dialog.findViewById(android.R.id.list));
 
+            Activity activity = getActivity();
+            RedditSearchViewController subPageSearchController = activity == null
+                    ? null
+                    : new RedditSearchViewController(
+                            activity,
+                            dialog,
+                            toolbar,
+                            (FrameLayout) toolbarHolder.getChildAt(1),
+                            subPage,
+                            this);
+            if (subPageSearchController != null) {
+                subPageSearchController.initializeSearchData();
+                dialog.setOnKeyListener((d, keyCode, event) ->
+                        keyCode == KeyEvent.KEYCODE_BACK
+                                && event.getAction() == KeyEvent.ACTION_UP
+                                && subPageSearchController.handleBackPress());
+            }
+
             // Rows of any open screen that change while a sub-page covers it, such as a
             // nested page summary, are not redrawn until its adapter is notified.
             dialog.setOnDismissListener(dialogInterface -> {
+                if (subPageSearchController != null && subPageSearchController.isSearchActive()) {
+                    subPageSearchController.closeSearch();
+                }
                 subPage.onDismiss(dialogInterface);
                 PreferenceScreen rootScreen = getPreferenceScreen();
                 if (rootScreen != null) {

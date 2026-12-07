@@ -30,6 +30,8 @@ import android.preference.PreferenceGroup;
 import android.preference.PreferenceScreen;
 import android.util.TypedValue;
 import android.view.Gravity;
+import android.view.LayoutInflater;
+import android.view.Menu;
 import android.view.MenuItem;
 import android.view.MotionEvent;
 import android.view.View;
@@ -117,6 +119,9 @@ public abstract class BaseSearchViewController {
     protected SearchView searchView;
     protected EditText searchEditText;
 
+    @Nullable
+    protected PreferenceScreen scopeScreen;
+
     /**
      * The query the result rows highlight, or null when nothing is being searched.
      */
@@ -144,6 +149,26 @@ public abstract class BaseSearchViewController {
 
     protected static final int ID_MORPHE_SEARCH_VIEW = ResourceUtils.getIdentifierOrThrow(
             ResourceType.ID, "morphe_search_view");
+    protected static final int LAYOUT_MORPHE_SETTINGS_SEARCH_BAR = ResourceUtils.getIdentifierOrThrow(
+            ResourceType.LAYOUT, "morphe_settings_search_bar");
+
+    /**
+     * @return A frame that holds the toolbar and, over it, the search bar layout used by this class.
+     *         The search bar is the second child of the returned frame.
+     */
+    public static FrameLayout wrapToolbarWithSearchBar(Toolbar toolbar) {
+        Context context = toolbar.getContext();
+        FrameLayout frame = new FrameLayout(context);
+        frame.setLayoutParams(new ViewGroup.LayoutParams(
+                ViewGroup.LayoutParams.MATCH_PARENT,
+                ViewGroup.LayoutParams.WRAP_CONTENT));
+        frame.addView(toolbar);
+
+        View searchContainer = LayoutInflater.from(context).inflate(
+                LAYOUT_MORPHE_SETTINGS_SEARCH_BAR, frame, false);
+        frame.addView(searchContainer);
+        return frame;
+    }
 
     /**
      * @return The search icon, bold or not depending on the Morphe UI setting, and colored like
@@ -167,11 +192,30 @@ public abstract class BaseSearchViewController {
     protected BaseSearchViewController(Activity activity, Window window, Toolbar toolbar,
                                        FrameLayout searchContainer, FrameLayout overlayParent,
                                        BasePreferenceFragment fragment) {
+        this(activity, window, toolbar, searchContainer, overlayParent, fragment, null);
+    }
+
+    /**
+     * Constructs a new BaseSearchViewController instance.
+     *
+     * @param activity        The activity hosting the search view.
+     * @param window          The window that shows the settings, such as the window of a dialog.
+     * @param toolbar         The toolbar containing the search action.
+     * @param searchContainer The morphe_search_view_container view that is shown over the toolbar.
+     * @param overlayParent   The container of the preference fragment, the search results are shown over it.
+     * @param fragment        The preference fragment to manage search preferences.
+     * @param scopeScreen     The sub-page screen this search runs on, or null for the main screen.
+     */
+    protected BaseSearchViewController(Activity activity, Window window, Toolbar toolbar,
+                                       FrameLayout searchContainer, FrameLayout overlayParent,
+                                       BasePreferenceFragment fragment,
+                                       @Nullable PreferenceScreen scopeScreen) {
         this.activity = activity;
         this.window = window;
         this.toolbar = toolbar;
         this.searchContainer = searchContainer;
         this.fragment = fragment;
+        this.scopeScreen = scopeScreen;
         this.originalTitle = toolbar.getTitle();
         this.allSearchItems = new ArrayList<>();
         this.filteredSearchItems = new ArrayList<>();
@@ -400,6 +444,33 @@ public abstract class BaseSearchViewController {
     }
 
     /**
+     * @return Hint shown in the idle search bar when search is not active:
+     *         the settings name, or the sub-page title.
+     */
+    protected CharSequence getIdleSearchHint() {
+        if (scopeScreen != null) {
+            CharSequence title = NewIndicatorSpan.removeFrom(scopeScreen.getTitle());
+            return title != null ? title : "";
+        }
+        return SettingsNamePatch.getSettingsName();
+    }
+
+    /**
+     * Sets the sub-page screen whose results are prioritized by this search controller.
+     */
+    public void setScopeScreen(@Nullable PreferenceScreen screen) {
+        scopeScreen = screen;
+    }
+
+    /**
+     * @return The sub-page screen this search controller runs on, or null for the main screen.
+     */
+    @Nullable
+    public PreferenceScreen getScopeScreen() {
+        return scopeScreen;
+    }
+
+    /**
      * Shows the search field without searching, with the settings name as the hint.
      * Tapping it starts the search.
      */
@@ -407,7 +478,7 @@ public abstract class BaseSearchViewController {
     private void showIdleSearchBar() {
         searchMenuItem.setVisible(false);
         toolbar.setTitle("");
-        searchView.setQueryHint(SettingsNamePatch.getSettingsName());
+        searchView.setQueryHint(getIdleSearchHint());
         // The hint is only the settings name, so TalkBack gets a label that says what tapping does.
         searchEditText.setContentDescription(str("morphe_settings_search_idle_description"));
         // Not focusable, so the keyboard does not open with the settings.
@@ -426,7 +497,7 @@ public abstract class BaseSearchViewController {
             return false;
         });
         // The buttons next to the field stay visible while not searching.
-        setSearchViewEndMargin(Dim.dp8 + otherMenuItems.size() * Dim.dp48);
+        setSearchViewEndMargin(Dim.dp8 + (toolbar.getMenu().size() - 1) * Dim.dp48);
         searchContainer.setVisibility(View.VISIBLE);
     }
 
@@ -655,14 +726,24 @@ public abstract class BaseSearchViewController {
             }
         }
 
-        // Collect matched items first.
+        String scopeKey = scopeScreen != null ? scopeScreen.getKey() : null;
+        boolean hasScope = Utils.isNotEmpty(scopeKey);
+        // Collect matched items first, prioritizing items in the active scope.
         List<BaseSearchResultItem> matched = new ArrayList<>();
-        int matchCount = 0;
+        if (hasScope) {
+            for (BaseSearchResultItem item : allSearchItems) {
+                if (matched.size() >= MAX_SEARCH_RESULTS) break; // Stop after collecting max results.
+                if (item.navigationKeys.contains(scopeKey)
+                        && item.matchesQuery(queryLower) && !assistantItems.contains(item)) {
+                    matched.add(item);
+                }
+            }
+        }
         for (BaseSearchResultItem item : allSearchItems) {
-            if (matchCount >= MAX_SEARCH_RESULTS) break; // Stop after collecting max results.
-            if (item.matchesQuery(queryLower) && !assistantItems.contains(item)) {
+            if (matched.size() >= MAX_SEARCH_RESULTS) break; // Stop after collecting max results.
+            if ((!hasScope || !item.navigationKeys.contains(scopeKey))
+                    && item.matchesQuery(queryLower) && !assistantItems.contains(item)) {
                 matched.add(item);
-                matchCount++;
             }
         }
 
@@ -692,7 +773,13 @@ public abstract class BaseSearchViewController {
         }
 
         if (!filteredSearchItems.isEmpty()) {
-            filteredSearchItems.sort(Comparator.comparing(item -> item.navigationPath));
+            Comparator<BaseSearchResultItem> comparator = Comparator.comparing(item -> item.navigationPath);
+            if (hasScope) {
+                comparator = Comparator
+                        .<BaseSearchResultItem, Boolean>comparing(item -> !item.navigationKeys.contains(scopeKey))
+                        .thenComparing(comparator);
+            }
+            filteredSearchItems.sort(comparator);
             List<BaseSearchResultItem> displayItems = new ArrayList<>();
             String currentPath = null;
             for (BaseSearchResultItem item : filteredSearchItems) {
@@ -872,9 +959,9 @@ public abstract class BaseSearchViewController {
         filteredSearchItems.clear();
 
         searchContainer.setVisibility(View.GONE);
-        searchMenuItem.setVisible(true);
-        for (MenuItem item : otherMenuItems) {
-            item.setVisible(true);
+        Menu menu = toolbar.getMenu();
+        for (int i = 0, size = menu.size(); i < size; i++) {
+            menu.getItem(i).setVisible(true);
         }
         toolbar.setTitle(originalTitle);
         searchView.setQuery("", false);

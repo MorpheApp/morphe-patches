@@ -21,9 +21,11 @@ import android.os.Build;
 import android.preference.Preference;
 import android.preference.PreferenceGroup;
 import android.preference.PreferenceScreen;
+import android.view.KeyEvent;
 import android.view.ViewGroup;
 import android.view.Window;
 import android.view.WindowInsets;
+import android.widget.FrameLayout;
 import android.widget.TextView;
 import android.widget.Toolbar;
 
@@ -35,6 +37,7 @@ import app.morphe.extension.shared.Utils;
 import app.morphe.extension.shared.patches.BaseAppRefreshRatePatch;
 import app.morphe.extension.shared.patches.CustomFontPatch;
 import app.morphe.extension.shared.settings.BaseActivityHook;
+import app.morphe.extension.shared.settings.search.BaseSearchViewController;
 import app.morphe.extension.shared.theme.ThemeUtils;
 import app.morphe.extension.shared.ui.Dim;
 import app.morphe.extension.shared.ui.LanguageDirection;
@@ -149,7 +152,21 @@ public class ToolbarPreferenceFragment extends AbstractPreferenceFragment {
                             // Allow package-specific post-toolbar setup.
                             onPostToolbarSetup(toolbar, preferenceScreenDialog);
 
-                            rootView.addView(toolbar, 0);
+                            FrameLayout toolbarHolder = BaseSearchViewController.wrapToolbarWithSearchBar(toolbar);
+                            rootView.addView(toolbarHolder, 0);
+
+                            BaseSearchViewController subPageSearchController = createSubPageSearchController(
+                                    preferenceScreenDialog,
+                                    toolbar,
+                                    (FrameLayout) toolbarHolder.getChildAt(1),
+                                    (PreferenceScreen) childScreen);
+                            if (subPageSearchController != null) {
+                                subPageSearchController.initializeSearchData();
+                                preferenceScreenDialog.setOnKeyListener((d, keyCode, event) ->
+                                        keyCode == KeyEvent.KEYCODE_BACK
+                                                && event.getAction() == KeyEvent.ACTION_UP
+                                                && subPageSearchController.handleBackPress());
+                            }
                             return false;
                         }
                 );
@@ -246,4 +263,14 @@ public class ToolbarPreferenceFragment extends AbstractPreferenceFragment {
      * Allows subclasses to perform actions after toolbar setup.
      */
     protected void onPostToolbarSetup(Toolbar toolbar, Dialog preferenceScreenDialog) {}
+
+    /**
+     * Creates a search controller for a sub-page dialog, or null if search is not supported.
+     */
+    @Nullable
+    protected BaseSearchViewController createSubPageSearchController(Dialog dialog, Toolbar toolbar,
+                                                                     FrameLayout searchContainer,
+                                                                     PreferenceScreen subPage) {
+        return null;
+    }
 }

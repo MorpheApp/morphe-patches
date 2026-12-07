@@ -16,6 +16,7 @@ package app.morphe.extension.shared.settings.search;
 import android.animation.AnimatorSet;
 import android.animation.ArgbEvaluator;
 import android.animation.ObjectAnimator;
+import android.app.Dialog;
 import android.content.Context;
 import android.graphics.Typeface;
 import android.os.Handler;
@@ -29,6 +30,7 @@ import android.util.TypedValue;
 import android.view.LayoutInflater;
 import android.view.View;
 import android.view.ViewGroup;
+import android.view.Window;
 import android.widget.AbsListView;
 import android.widget.ArrayAdapter;
 import android.widget.ImageView;
@@ -358,14 +360,22 @@ public class SearchResultsAdapter extends ArrayAdapter<BaseSearchResultItem> {
 
         Preference targetPreference = prefItem.preference;
 
-        if (targetScreen == fragment.getPreferenceScreenForSearch()) {
+        PreferenceScreen scopeScreen = searchViewController.getScopeScreen();
+        if (targetScreen == fragment.getPreferenceScreenForSearch() || targetScreen == scopeScreen) {
             searchViewController.closeSearch();
         }
 
-        fragment.getView().post(() -> {
+        Dialog scopeDialog = scopeScreen != null ? scopeScreen.getDialog() : null;
+        Window scopeWindow = scopeDialog != null ? scopeDialog.getWindow() : null;
+        View postView = scopeWindow != null ? scopeWindow.getDecorView() : fragment.getView();
+        if (postView == null) return;
+
+        postView.post(() -> {
             ListView listView = targetScreen == fragment.getPreferenceScreenForSearch()
                     ? getPreferenceListView()
-                    : targetScreen.getDialog().findViewById(android.R.id.list);
+                    : targetScreen.getDialog() != null
+                            ? targetScreen.getDialog().findViewById(android.R.id.list)
+                            : null;
 
             if (listView == null) return;
 
@@ -450,7 +460,9 @@ public class SearchResultsAdapter extends ArrayAdapter<BaseSearchResultItem> {
         }
 
         if (targetPref instanceof PreferenceScreen targetScreen) {
-            handlePreferenceClick(targetScreen);
+            if (targetScreen != searchViewController.getScopeScreen()) {
+                handlePreferenceClick(targetScreen);
+            }
             return targetScreen;
         }
 

@@ -8,9 +8,16 @@
 package app.morphe.extension.shared.settings.search;
 
 import android.app.Activity;
+import android.app.Dialog;
 import android.preference.Preference;
+import android.preference.PreferenceScreen;
 import android.view.View;
+import android.widget.FrameLayout;
 import android.widget.Toolbar;
+
+import androidx.annotation.Nullable;
+
+import java.util.Objects;
 
 import app.morphe.extension.shared.ResourceType;
 import app.morphe.extension.shared.ResourceUtils;
@@ -29,11 +36,31 @@ public abstract class BaseYouTubeSearchViewController extends BaseSearchViewCont
     private static final int ID_MORPHE_SETTINGS_FRAGMENTS = ResourceUtils.getIdentifierOrThrow(
             ResourceType.ID, "morphe_settings_fragments");
 
+    @Nullable
+    private final Dialog dialog;
+
     protected BaseYouTubeSearchViewController(Activity activity, Toolbar toolbar, BasePreferenceFragment fragment) {
         super(activity, activity.getWindow(), toolbar,
                 activity.findViewById(ID_MORPHE_SEARCH_VIEW_CONTAINER),
                 activity.findViewById(ID_MORPHE_SETTINGS_FRAGMENTS),
                 fragment);
+        this.dialog = null;
+    }
+
+    /**
+     * Constructs a search controller for a nested settings sub-page dialog.
+     */
+    protected BaseYouTubeSearchViewController(Activity activity, Dialog dialog, Toolbar toolbar,
+                                              FrameLayout searchContainer, PreferenceScreen subPage,
+                                              BasePreferenceFragment fragment) {
+        super(activity,
+                Objects.requireNonNull(dialog.getWindow()),
+                toolbar,
+                searchContainer,
+                dialog.findViewById(android.R.id.content),
+                fragment,
+                subPage);
+        this.dialog = dialog;
     }
 
     @Override
@@ -48,7 +75,11 @@ public abstract class BaseYouTubeSearchViewController extends BaseSearchViewCont
 
     @Override
     protected void closeSettings() {
-        BaseActivityHook.closeSettings(activity);
+        if (dialog != null) {
+            dialog.dismiss();
+        } else {
+            BaseActivityHook.closeSettings(activity);
+        }
     }
 
     @Override
