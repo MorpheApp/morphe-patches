@@ -35,9 +35,9 @@ public final class LyricsMatch {
     /** Whether a lyrics provider name refers to SpicyLyrics data, including "(via ...)" qualifiers. */
     public static boolean isSpicyLyricsName(@Nullable String providerName) {
         return providerName != null
-                && (providerName.startsWith("SpicyLyrics")
-                || providerName.startsWith("SpicyLyrics")
-                || providerName.equals("SpicyLyrics"));
+                && (providerName.startsWith("Spicy Lyrics")
+                || providerName.startsWith("Spicy Lyrics")
+                || providerName.equals("Spicy Lyrics"));
     }
 
     /**
