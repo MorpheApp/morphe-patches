@@ -12,6 +12,7 @@ package app.morphe.patches.music.interaction.downloads
 
 import app.morphe.patcher.extensions.InstructionExtensions.addInstructions
 import app.morphe.patcher.extensions.InstructionExtensions.getInstruction
+import app.morphe.patcher.methodCall
 import app.morphe.patcher.patch.PatchException
 import app.morphe.patcher.patch.patch
 import app.morphe.patcher.util.addInstructionsAtControlFlowLabel
@@ -22,6 +23,8 @@ import app.morphe.patcher.util.numberOfParameterRegistersLogical
 import app.morphe.patcher.util.registersUsed
 import app.morphe.patches.music.misc.extension.sharedExtensionPatch
 import app.morphe.patches.music.misc.litho.filter.lithoFilterPatch
+import app.morphe.patches.music.misc.playservice.is_9_49_or_greater
+import app.morphe.patches.music.misc.playservice.versionCheckPatch
 import app.morphe.patches.music.misc.settings.PreferenceScreen
 import app.morphe.patches.music.misc.settings.settingsPatch
 import app.morphe.patches.music.misc.spoof.spoofVideoStreamsPatch
@@ -110,6 +113,7 @@ val downloadsPatch = patch(
         spoofVideoStreamsPatch,
         musicVideoInformationPatch,
         fixProtoLibraryPatch,
+        versionCheckPatch,
     )
 
     compatibleWith(COMPATIBILITY_YOUTUBE_MUSIC)
@@ -226,7 +230,10 @@ val downloadsPatch = patch(
         }
 
         // Save the track with streams of another client, if the server declines to save the track.
-        MusicOfflinePlayerResponseFingerprint.let {
+        (
+            if (is_9_49_or_greater) MusicOfflinePlayerResponseFingerprint
+            else MusicOfflinePlayerResponseLegacyFingerprint
+        ).let {
             val playerResponseModelType = it.method.returnType
 
             val fromBytesFingerprint = playerResponseModelFromBytesFingerprint(playerResponseModelType)
@@ -269,16 +276,26 @@ val downloadsPatch = patch(
                 """
             )
 
-            val moveResult = it.instructionMatches.last()
-            val playerResponseModelRegister = moveResult.instruction.registersUsed.first()
+            // Hook every call of the player response fetch, 9.49+ calls it twice.
+            val fetchMethod = it.instructionMatches[it.instructionMatches.size - 2]
+                .instruction.getReference<MethodReference>()!!
+            it.method.apply {
+                findInstructionIndicesReversedOrThrow(
+                    methodCall(reference = fetchMethod)
+                ).forEach { index ->
+                    val moveResultIndex = index + 1
+                    val playerResponseModelRegister =
+                        getInstruction<OneRegisterInstruction>(moveResultIndex).registerA
 
-            it.method.addInstructions(
-                moveResult.index + 1,
-                """
-                    invoke-static/range { v$playerResponseModelRegister .. v$playerResponseModelRegister }, $helperMethod
-                    move-result-object v$playerResponseModelRegister
-                """
-            )
+                    addInstructions(
+                        moveResultIndex + 1,
+                        """
+                            invoke-static/range { v$playerResponseModelRegister .. v$playerResponseModelRegister }, $helperMethod
+                            move-result-object v$playerResponseModelRegister
+                        """
+                    )
+                }
+            }
         }
 
         // Keep saved tracks playable if the server disables them during background policy refreshes.

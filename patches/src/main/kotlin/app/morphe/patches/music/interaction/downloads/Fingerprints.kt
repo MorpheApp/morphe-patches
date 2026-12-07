@@ -70,7 +70,36 @@ internal object MusicOfflineUpsellResponseFingerprint : Fingerprint(
     )
 )
 
+/**
+ * Fetches the player response of a track to save. 9.49+ fetches it in two places: with and without
+ * the shared in-flight request.
+ */
 internal object MusicOfflinePlayerResponseFingerprint : Fingerprint(
+    accessFlags = listOf(AccessFlags.PUBLIC, AccessFlags.FINAL),
+    returnType = "L",
+    parameters = listOf("L"),
+    filters = listOf(
+        string("Shared in-flight offline player request did not complete for "),
+        // Builds the player request.
+        methodCall(
+            opcode = Opcode.INVOKE_DIRECT,
+            parameters = listOf("L", "I"),
+            returnType = "L"
+        ),
+        methodCall(
+            opcode = Opcode.INVOKE_VIRTUAL,
+            parameters = listOf("L"),
+            returnType = "L",
+            location = MatchAfterWithin(10)
+        ),
+        opcode(Opcode.MOVE_RESULT_OBJECT, location = MatchAfterImmediately())
+    )
+)
+
+/**
+ * Fetches the player response of a track to save. Before 9.49.
+ */
+internal object MusicOfflinePlayerResponseLegacyFingerprint : Fingerprint(
     accessFlags = listOf(AccessFlags.PUBLIC, AccessFlags.FINAL),
     returnType = "L",
     parameters = listOf("L"),

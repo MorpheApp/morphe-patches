@@ -332,19 +332,26 @@ internal object PlaybackControlViewsFingerprint : Fingerprint(
 )
 
 /**
- * Reads the bottomSheetPeekHeight attribute, styleable index 3. Each measure pass adds it to the
- * drag handle and tab strip heights to get the collapsed player bottom sheet peek height.
+ * Reads the bottomSheetPeekHeight attribute, styleable index 3, right after styleable index 1.
+ * Each measure pass adds it to the drag handle and tab strip heights to get the collapsed player
+ * bottom sheet peek height. 9.49+ reads index 3 from a register set at the start of the method.
  */
 internal object BottomSheetPeekHeightFingerprint : Fingerprint(
     definingClass = "Lcom/google/android/apps/youtube/music/watchpage/ui/WatchWhileLayout;",
     name = "<init>",
     parameters = listOf("Landroid/content/Context;", "Landroid/util/AttributeSet;"),
     filters = listOf(
-        literal(3),
+        literal(1),
         methodCall(
             definingClass = "Landroid/content/res/TypedArray;",
             name = "getDimensionPixelSize",
             location = MatchAfterImmediately(),
+        ),
+        opcode(Opcode.MOVE_RESULT, location = MatchAfterImmediately()),
+        methodCall(
+            definingClass = "Landroid/content/res/TypedArray;",
+            name = "getDimensionPixelSize",
+            location = MatchAfterWithin(5),
         ),
         opcode(Opcode.MOVE_RESULT, location = MatchAfterImmediately()),
     )
