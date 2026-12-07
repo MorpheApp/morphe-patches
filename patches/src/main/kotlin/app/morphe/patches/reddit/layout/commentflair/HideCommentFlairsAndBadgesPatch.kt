@@ -7,6 +7,7 @@
 
 package app.morphe.patches.reddit.layout.commentflair
 
+import app.morphe.patcher.extensions.InstructionExtensions.addInstructions
 import app.morphe.patcher.extensions.InstructionExtensions.getInstruction
 import app.morphe.patcher.patch.patch
 import app.morphe.patcher.util.addInstructionsAtControlFlowLabel
@@ -24,7 +25,7 @@ private const val EXTENSION_CLASS =
 @Suppress("unused")
 val hideCommentFlairsAndBadgesPatch = patch(
     name = "Hide comment flairs and badges",
-    description = "Adds options to hide user flairs and community badges next to the authors of comments."
+    description = "Adds options to hide user avatars, user flairs and community badges next to the authors of comments."
 ) {
     compatibleWith(COMPATIBILITY_REDDIT)
 
@@ -43,6 +44,19 @@ val hideCommentFlairsAndBadgesPatch = patch(
             "getCommunityBadge",
             "Ljava/lang/Object;",
             "Lcom/reddit/domain/model/AchievementBadge;"
+        )
+
+        // The avatar is not shown if its composable returns at the start.
+        CommentAuthorAvatarFingerprint.method.addInstructions(
+            0,
+            """
+                invoke-static { }, $EXTENSION_CLASS->hideAvatar()Z
+                move-result t0
+                if-eqz t0, :show_avatar
+                return-void
+                :show_avatar
+                nop
+            """
         )
 
         setExtensionIsPatchIncluded(EXTENSION_CLASS)
