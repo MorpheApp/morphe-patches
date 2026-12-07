@@ -18,6 +18,7 @@ import android.annotation.SuppressLint;
 import android.app.Activity;
 import android.app.Dialog;
 import android.app.SearchManager;
+import android.content.ActivityNotFoundException;
 import android.content.Context;
 import android.content.DialogInterface;
 import android.content.Intent;
@@ -84,11 +85,11 @@ public class GmsCoreSupportPatch {
             = Build.MANUFACTURER.toLowerCase(Locale.ROOT).replace(" ", "-");
 
     /**
-     * GitHub API URL for the latest stable MicroG-RE release.
-     * The /releases/latest endpoint only returns non-prerelease, non-draft releases.
+     * Latest stable MicroG-RE release, written by its release workflow. A raw file is used
+     * instead of the GitHub API, which has a low rate limit for requests without a login.
      */
-    private static final String MICROG_LATEST_RELEASE_API_URL =
-            "https://api.github.com/repos/MorpheApp/MicroG-RE/releases/latest";
+    private static final String MICROG_LATEST_RELEASE_URL =
+            "https://raw.githubusercontent.com/MorpheApp/MicroG-RE/main/app-release.json";
 
     /**
      * SHA-256 digest of the signing certificate used by official MicroG-RE releases.
@@ -96,6 +97,23 @@ public class GmsCoreSupportPatch {
      */
     private static final String OFFICIAL_MICROG_SIGNING_CERT_SHA256 =
             "0b6c9515afb195fac59601696ba0a7907a0b217ccf720b43148427ccf64343e7";
+
+    /**
+     * MicroG-RE settings activity. It checks for updates and shows its own update dialog
+     * when started with {@link #MICROG_EXTRA_CHECK_UPDATE}.
+     */
+    private static final String MICROG_SETTINGS_ACTIVITY = "org.microg.gms.ui.MainSettingsActivity";
+
+    /**
+     * Intent extra that makes MicroG-RE check for an update and show it, even if the user
+     * ignored that version in MicroG before.
+     */
+    private static final String MICROG_EXTRA_CHECK_UPDATE = "extra_check_update";
+
+    /**
+     * Oldest MicroG-RE version that can update itself.
+     */
+    private static final int[] MICROG_SELF_UPDATE_MIN_VERSION = {7, 2, 2};
 
     /**
      * Other package names that may hold a different MicroG install, which prevents MicroG-RE
@@ -704,7 +722,7 @@ public class GmsCoreSupportPatch {
             CustomDialog customDialog = new CustomDialog.Builder(context)
                     .setTitle(str("gms_core_dialog_title"))
                     .setMessage(str("gms_core_dialog_outdated_message", installedVersion, latestVersion))
-                    .setOkButton(str("morphe_settings_update"), () -> open(context, getGmsCoreDownload()))
+                    .setOkButton(str("morphe_settings_update"), () -> updateMicroG(context, installedVersion))
                     // Persist and dismiss.
                     .setNeutralButton(str("gms_core_dialog_ignore_text"),
                             () -> GMS_CORE_IGNORED_VERSION.save(latestVersion))
@@ -714,6 +732,46 @@ public class GmsCoreSupportPatch {
             dialog.setCancelable(true);
             Utils.showDialog(context, dialog);
         }, 100);
+    }
+
+    /**
+     * Opens the update dialog of MicroG-RE if it can update itself,
+     * otherwise opens the MicroG download page.
+     */
+    private static void updateMicroG(Activity context, String installedVersion) {
+        if (canMicroGSelfUpdate(installedVersion)) {
+            try {
+                Logger.printInfo(() -> "Opening MicroG update");
+                Intent intent = new Intent()
+                        .setClassName(GMS_CORE_PACKAGE_NAME, MICROG_SETTINGS_ACTIVITY)
+                        .putExtra(MICROG_EXTRA_CHECK_UPDATE, true)
+                        .addFlags(Intent.FLAG_ACTIVITY_NEW_TASK | Intent.FLAG_ACTIVITY_CLEAR_TOP);
+                context.startActivity(intent);
+
+                // Exit, since updating MicroG stops the GmsCore connections of this app.
+                System.exit(0);
+                return;
+            } catch (ActivityNotFoundException ex) {
+                Logger.printException(() -> "Could not open MicroG update", ex);
+            }
+        }
+
+        open(context, getGmsCoreDownload());
+    }
+
+    /**
+     * @return If the installed MicroG-RE can update itself. Only called for MicroG-RE
+     *         signed by the official key.
+     */
+    private static boolean canMicroGSelfUpdate(String installedVersion) {
+        int[] version = parseVersion(installedVersion);
+        if (version == null) return false;
+        for (int i = 0; i < MICROG_SELF_UPDATE_MIN_VERSION.length; i++) {
+            if (version[i] != MICROG_SELF_UPDATE_MIN_VERSION[i]) {
+                return version[i] > MICROG_SELF_UPDATE_MIN_VERSION[i];
+            }
+        }
+        return true;
     }
 
     /**
@@ -756,7 +814,7 @@ public class GmsCoreSupportPatch {
      */
     @Nullable
     private static String fetchLatestMicroGVersion() throws IOException {
-        HttpURLConnection connection = Requester.openConnection(MICROG_LATEST_RELEASE_API_URL);
+        HttpURLConnection connection = Requester.openConnection(MICROG_LATEST_RELEASE_URL);
         connection.setFixedLengthStreamingMode(0);
         connection.setConnectTimeout(5000);
         connection.setReadTimeout(5000);
@@ -766,9 +824,12 @@ public class GmsCoreSupportPatch {
             return null;
         }
         try {
-            // The latest release endpoint returns the newest stable (non-prerelease) tag.
-            String tagName = Requester.parseJSONObjectAndDisconnect(connection).optString("tag_name");
-            return tagName.isEmpty() ? null : tagName;
+            String version = Requester.parseJSONObjectAndDisconnect(connection).optString("version");
+            // Merging the dev branch into main briefly brings a dev release file to main.
+            if (version.isEmpty() || version.contains("-")) {
+                return null;
+            }
+            return version;
         } catch (JSONException ex) {
             return null;
         }
