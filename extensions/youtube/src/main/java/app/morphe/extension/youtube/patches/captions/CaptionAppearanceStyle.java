@@ -44,6 +44,7 @@ public final class CaptionAppearanceStyle {
     // Persisted option IDs. Keep the first delivery's hard and soft shadow values.
     public static final int OUTLINE = 2;
     public static final int NONE = 3;
+    public static final int CUSTOM_FONT = 4;
     // An empty secondary setting follows the primary. An explicit Default removes its overrides.
     public static final String EXPLICIT_DEFAULT = "1,-1,-1,-1,-1,-1,-1,-1,-1,-1";
     private static final ThreadLocal<Boolean> outlinePass = new ThreadLocal<>();
@@ -62,18 +63,27 @@ public final class CaptionAppearanceStyle {
                                     int primarySize, int secondarySize, CaptionAppearanceStyle resolved) {}
     private final int[] values;
     private final float sizeMultiplier;
+    @Nullable private final Typeface customFont;
 
-    private record Cached(String setting, CaptionAppearanceStyle style) {}
+    private record Cached(String setting, CaptionAppearanceStyle style) {
+        boolean matches(String value) {
+            return setting.equals(value) && (!CaptionCustomFont.isImported(style.get(Field.FONT))
+                    || style.customFont == CaptionCustomFont.current(style.get(Field.FONT)));
+        }
+    }
 
     private CaptionAppearanceStyle() {
         values = new int[FIELDS.length];
         Arrays.fill(values, INHERIT);
         sizeMultiplier = 1f;
+        customFont = null;
     }
 
     private CaptionAppearanceStyle(int[] values, float sizeMultiplier) {
         this.values = values;
         this.sizeMultiplier = sizeMultiplier;
+        int font = values[Field.FONT.ordinal()];
+        this.customFont = CaptionCustomFont.isImported(font) ? CaptionCustomFont.current(font) : null;
     }
 
     CaptionAppearanceStyle withSizeMultiplier(float multiplier) {
@@ -81,6 +91,10 @@ public final class CaptionAppearanceStyle {
     }
 
     public static Typeface fontSample(int index) {
+        if (CaptionCustomFont.isImported(index)) {
+            Typeface imported = CaptionCustomFont.current(index);
+            return imported == null ? Typeface.DEFAULT : imported;
+        }
         return Typeface.create(index == INHERIT ? null : FONTS[index], Typeface.NORMAL);
     }
 
@@ -96,13 +110,13 @@ public final class CaptionAppearanceStyle {
         try {
             for (Field field : FIELDS) {
                 int value = Integer.parseInt(fields[field.ordinal() + 1]);
-                if (value >= INHERIT && value <= field.max) style.values[field.ordinal()] = value;
+                if (validOption(field, value)) style.values[field.ordinal()] = value;
             }
         } catch (NumberFormatException ex) {
             Logger.printDebug(() -> "Invalid caption appearance style: " + setting, ex);
             return DEFAULT;
         }
-        return style;
+        return CaptionCustomFont.isImported(style.get(Field.FONT)) ? new CaptionAppearanceStyle(style.values, 1f) : style;
     }
 
     public String encode() {
@@ -117,15 +131,23 @@ public final class CaptionAppearanceStyle {
 
     @Override public boolean equals(Object other) {
         return other instanceof CaptionAppearanceStyle style && sizeMultiplier == style.sizeMultiplier
-                && Arrays.equals(values, style.values);
+                && customFont == style.customFont && Arrays.equals(values, style.values);
     }
 
-    @Override public int hashCode() { return 31 * Arrays.hashCode(values) + Float.hashCode(sizeMultiplier); }
+    @Override public int hashCode() {
+        int hash = 31 * Arrays.hashCode(values) + Float.hashCode(sizeMultiplier);
+        return 31 * hash + System.identityHashCode(customFont);
+    }
 
     public int get(Field field) { return values[field.ordinal()]; }
 
+    private static boolean validOption(Field field, int value) {
+        return (value >= INHERIT && value <= field.max)
+                || (field == Field.FONT && CaptionCustomFont.isImported(value));
+    }
+
     public CaptionAppearanceStyle with(Field field, int value) {
-        if (value < INHERIT || value > field.max) throw new IllegalArgumentException(field.name());
+        if (!validOption(field, value)) throw new IllegalArgumentException(field.name());
         int[] copy = values.clone();
         copy[field.ordinal()] = value;
         return new CaptionAppearanceStyle(copy, sizeMultiplier);
@@ -134,7 +156,7 @@ public final class CaptionAppearanceStyle {
     private static CaptionAppearanceStyle current(boolean bilingual) {
         String setting = (bilingual ? Settings.BILINGUAL_CAPTION_STYLE : Settings.CAPTION_STYLE).get();
         Cached cached = bilingual ? dual : single;
-        if (cached.setting.equals(setting)) return cached.style;
+        if (cached.matches(setting)) return cached.style;
         cached = new Cached(setting, decode(setting));
         if (bilingual) dual = cached;
         else single = cached;
@@ -162,7 +184,7 @@ public final class CaptionAppearanceStyle {
         if (!BilingualCaptionAppearance.independent()) return primary;
         String setting = Settings.BILINGUAL_SECONDARY_CAPTION_STYLE.get();
         Cached cached = secondary;
-        if (!setting.isEmpty() && !cached.setting.equals(setting)) {
+        if (!setting.isEmpty() && !cached.matches(setting)) {
             secondary = cached = new Cached(setting, decode(setting));
         }
         CaptionAppearanceStyle style = setting.isEmpty() ? primary : cached.style;
@@ -263,8 +285,13 @@ public final class CaptionAppearanceStyle {
                 ? windowColor(nativeColor) : nativeColor;
     }
 
+    boolean hasFontOverride() {
+        int font = get(Field.FONT);
+        return font != INHERIT && (!CaptionCustomFont.isImported(font) || customFont != null);
+    }
+
     boolean changesText() {
-        return sizeMultiplier != 1f || get(Field.FONT) != INHERIT || overridesColor(Field.TEXT_COLOR, Field.TEXT_OPACITY)
+        return sizeMultiplier != 1f || hasFontOverride() || overridesColor(Field.TEXT_COLOR, Field.TEXT_OPACITY)
                 || get(Field.SHADOW) != INHERIT;
     }
 
@@ -369,9 +396,17 @@ public final class CaptionAppearanceStyle {
         @Override public void updateMeasureState(TextPaint paint) {
             if (sizeMultiplier != 1f) paint.setTextSize(paint.getTextSize() * sizeMultiplier);
             int font = get(Field.FONT);
-            if (font != INHERIT) {
+            if (hasFontOverride()) {
                 Typeface current = paint.getTypeface();
-                paint.setTypeface(Typeface.create(FONTS[font], current == null ? Typeface.NORMAL : current.getStyle()));
+                int style = current == null ? Typeface.NORMAL : current.getStyle();
+                if (customFont != null) {
+                    // Preserve the imported font's own weight and slant as well as native emphasis.
+                    paint.setTypeface(style == Typeface.NORMAL ? customFont : Typeface.create(customFont,
+                            Math.max(customFont.getWeight(), (style & Typeface.BOLD) != 0 ? 700 : 1),
+                            customFont.isItalic() || (style & Typeface.ITALIC) != 0));
+                } else {
+                    paint.setTypeface(Typeface.create(FONTS[font], style));
+                }
             }
         }
 

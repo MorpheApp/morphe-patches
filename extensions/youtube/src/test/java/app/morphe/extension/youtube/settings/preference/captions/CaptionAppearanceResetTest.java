@@ -51,4 +51,30 @@ public class CaptionAppearanceResetTest {
         assertEquals("", reset.secondaryStyle());
         assertEquals(-1, reset.secondarySize());
     }
+
+    @Test
+    public void importedFontsAreIndependentAndDeletingOnePreservesOtherFields() {
+        var single = CaptionFontPicker.withCustomFont("", "", false, 1024);
+        var primary = CaptionFontPicker.withCustomFont(
+                CaptionAppearanceStyle.DEFAULT.with(TEXT_OPACITY, 3).encode(), "", false, 2048);
+        var secondary = CaptionFontPicker.withCustomFont("", primary, true, 3072);
+        assertEquals(1024, CaptionAppearanceStyle.decode(single).get(FONT));
+        assertEquals(2048, CaptionAppearanceStyle.decode(primary).get(FONT));
+        assertEquals(3072, CaptionAppearanceStyle.decode(secondary).get(FONT));
+        assertEquals(3, CaptionAppearanceStyle.decode(secondary).get(TEXT_OPACITY));
+        assertEquals("", CaptionAppearanceEditor.withoutFont(single, 1024, false));
+        assertEquals(primary, CaptionAppearanceEditor.withoutFont(primary, 1024, false));
+        assertEquals(secondary, CaptionAppearanceEditor.withoutFont(secondary, 1024, true));
+        var reset = CaptionAppearanceStyle.decode(CaptionAppearanceEditor.withoutFont(secondary, 3072, true));
+        assertEquals(-1, reset.get(FONT));
+        assertEquals(3, reset.get(TEXT_OPACITY));
+    }
+
+    @Test
+    public void deletingExplicitSecondaryFontDoesNotRestorePrimaryInheritance() {
+        var explicit = CaptionAppearanceStyle.DEFAULT.with(FONT, 2048).encode();
+        assertEquals(CaptionAppearanceStyle.EXPLICIT_DEFAULT,
+                CaptionAppearanceEditor.withoutFont(explicit, 2048, true));
+        assertEquals("", CaptionAppearanceEditor.withoutFont("", 2048, true));
+    }
 }

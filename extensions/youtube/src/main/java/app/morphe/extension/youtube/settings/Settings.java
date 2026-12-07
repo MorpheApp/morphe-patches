@@ -680,6 +680,9 @@ public class Settings extends SharedYouTubeSettings {
     }
 
     public static final IntegerSetting BILINGUAL_CAPTION_POSITION = new IntegerSetting("morphe_bilingual_caption_position", -1);
+    // The font itself is local to this installation, not part of settings exports.
+    public static final StringSetting CAPTION_CUSTOM_FONT_FILE =
+            new StringSetting("morphe_caption_custom_font_file", "", false, false);
     public static final StringSetting CAPTION_STYLE = new StringSetting("morphe_caption_style_profile", "", true);
     public static final StringSetting BILINGUAL_CAPTION_STYLE = new StringSetting("morphe_bilingual_caption_style_profile", "", true);
     public static final BooleanSetting BILINGUAL_CAPTION_INDEPENDENT =
