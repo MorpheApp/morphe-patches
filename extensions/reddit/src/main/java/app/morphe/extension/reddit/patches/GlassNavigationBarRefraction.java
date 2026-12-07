@@ -19,6 +19,8 @@ import android.os.Build;
 import androidx.annotation.Nullable;
 import androidx.annotation.RequiresApi;
 
+import org.intellij.lang.annotations.Language;
+
 import app.morphe.extension.reddit.settings.Settings;
 import app.morphe.extension.shared.Logger;
 import app.morphe.extension.shared.settings.preference.SeekBarPreference;
@@ -32,35 +34,38 @@ final class GlassNavigationBarRefraction {
     private static final float MAX_SHIFT_DP = 12f;
     private static final float BAND_DP = 20f;
 
+    @Language("AGSL")
     private static final String AGSL =
-            "uniform shader content;\n"
-            + "uniform float2 origin;\n"
-            + "uniform float2 size;\n"
-            + "uniform float radius;\n"
-            + "uniform float shift;\n"
-            + "uniform float band;\n"
-            + "float sdRoundRect(float2 p, float2 halfSize, float r) {\n"
-            + "    float2 q = abs(p) - halfSize + float2(r);\n"
-            + "    return length(max(q, float2(0.0))) + min(max(q.x, q.y), 0.0) - r;\n"
-            + "}\n"
-            + "half4 main(float2 coord) {\n"
-            + "    float2 halfSize = size * 0.5;\n"
-            + "    float2 p = coord - origin - halfSize;\n"
-            + "    float d = sdRoundRect(p, halfSize, radius);\n"
-            + "    if (d > 0.0 || d < -band) {\n"
-            + "        return content.eval(coord);\n"
-            + "    }\n"
-            + "    float dx = sdRoundRect(p + float2(1.0, 0.0), halfSize, radius)\n"
-            + "             - sdRoundRect(p - float2(1.0, 0.0), halfSize, radius);\n"
-            + "    float dy = sdRoundRect(p + float2(0.0, 1.0), halfSize, radius)\n"
-            + "             - sdRoundRect(p - float2(0.0, 1.0), halfSize, radius);\n"
-            + "    float2 grad = float2(dx, dy);\n"
-            + "    float len = length(grad);\n"
-            + "    float2 n = len > 1e-4 ? grad / len : float2(0.0);\n"
-            + "    float t = 1.0 + d / band;\n"
-            + "    float bump = sin(3.14159265 * t);\n"
-            + "    return content.eval(coord + n * (shift * bump));\n"
-            + "}\n";
+            """
+                    uniform shader content;
+                    uniform float2 origin;
+                    uniform float2 size;
+                    uniform float radius;
+                    uniform float shift;
+                    uniform float band;
+                    float sdRoundRect(float2 p, float2 halfSize, float r) {
+                        float2 q = abs(p) - halfSize + float2(r);
+                        return length(max(q, float2(0.0))) + min(max(q.x, q.y), 0.0) - r;
+                    }
+                    half4 main(float2 coord) {
+                        float2 halfSize = size * 0.5;
+                        float2 p = coord - origin - halfSize;
+                        float d = sdRoundRect(p, halfSize, radius);
+                        if (d > 0.0 || d < -band) {
+                            return content.eval(coord);
+                        }
+                        float dx = sdRoundRect(p + float2(1.0, 0.0), halfSize, radius)
+                                 - sdRoundRect(p - float2(1.0, 0.0), halfSize, radius);
+                        float dy = sdRoundRect(p + float2(0.0, 1.0), halfSize, radius)
+                                 - sdRoundRect(p - float2(0.0, 1.0), halfSize, radius);
+                        float2 grad = float2(dx, dy);
+                        float len = length(grad);
+                        float2 n = len > 1e-4 ? grad / len : float2(0.0);
+                        float t = 1.0 + d / band;
+                        float bump = sin(3.14159265 * t);
+                        return content.eval(coord + n * (shift * bump));
+                    }
+                    """;
 
     private static final float SHIFT_PX;
     private static final int MARGIN_PX;
@@ -120,7 +125,10 @@ final class GlassNavigationBarRefraction {
                 }
             }
 
+            // The display list is discarded once nothing draws the node, such as while the bar
+            // is hidden or the app is in the background.
             if (!recorded
+                    || !node.hasDisplayList()
                     || this.sourceLeft != sourceLeft
                     || this.sourceTop != sourceTop
                     || this.width != width
