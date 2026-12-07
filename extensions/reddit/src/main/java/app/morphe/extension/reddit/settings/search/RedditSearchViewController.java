@@ -71,14 +71,8 @@ public class RedditSearchViewController extends BaseSearchViewController {
 
         if (RedditSettingsStyle.isModernStyle()) {
             overlayContainer.setBackgroundColor(RedditSettingsStyle.getBackgroundColor());
-            if (ThemePatch.isPatchIncluded()
-                    && searchView.getBackground() instanceof GradientDrawable background) {
-                // Same fill as the Reddit search fields.
-                ColorStateList fill = background.getColor();
-                if (fill != null) {
-                    background.setColor(ThemePatch.getSecondaryBackgroundColor(
-                            fill.getDefaultColor(), Utils.isDarkModeEnabled()));
-                }
+            if (searchView.getBackground() instanceof GradientDrawable background) {
+                applyThemeBackground(background);
             }
             // Same color as the back button.
             final int textColor = RedditSettingsStyle.getTextColor();
@@ -114,6 +108,38 @@ public class RedditSearchViewController extends BaseSearchViewController {
     @Override
     protected String getAboutIconBoldName() {
         return "morphe_settings_about_bold";
+    }
+
+    /**
+     * Applies the Reddit theme's secondary fill to a search bar background when {@link ThemePatch} is included.
+     */
+    private static void applyThemeBackground(GradientDrawable background) {
+        if (ThemePatch.isPatchIncluded()) {
+            ColorStateList fill = background.getColor();
+            if (fill != null) {
+                background.setColor(ThemePatch.getSecondaryBackgroundColor(
+                        fill.getDefaultColor(), Utils.isDarkModeEnabled()));
+            }
+        }
+    }
+
+    /**
+     * Creates a rounded search bar background with the same fill as the Morphe settings search field.
+     */
+    public static GradientDrawable createSearchBarBackground(float cornerRadius) {
+        GradientDrawable background = createBackgroundDrawable();
+        background.setCornerRadius(cornerRadius);
+        applyThemeBackground(background);
+        return background;
+    }
+
+    /**
+     * Opens the search UI when the settings are opened from the search bar of the Reddit settings.
+     */
+    public void openSearchFromOutside() {
+        if (!isSearchActive) {
+            openSearch();
+        }
     }
 
     @Override

@@ -22,12 +22,17 @@ import android.content.res.Configuration;
 import android.graphics.drawable.Drawable;
 import android.net.Uri;
 import android.os.Bundle;
+import android.text.TextUtils;
+import android.util.TypedValue;
+import android.view.Gravity;
 import android.view.LayoutInflater;
 import android.view.View;
 import android.view.ViewGroup;
 import android.view.Window;
 import android.widget.FrameLayout;
+import android.widget.ImageView;
 import android.widget.LinearLayout;
+import android.widget.TextView;
 import android.widget.Toolbar;
 
 import androidx.annotation.NonNull;
@@ -51,8 +56,11 @@ import app.morphe.extension.shared.Utils;
 import app.morphe.extension.shared.patches.SettingsAssistantPatch;
 import app.morphe.extension.shared.patches.SettingsNamePatch;
 import app.morphe.extension.shared.settings.preference.AbstractPreferenceFragment;
+import app.morphe.extension.shared.settings.search.BaseSearchViewController;
+import app.morphe.extension.shared.ui.Dim;
 import app.morphe.extension.shared.ui.LanguageDirection;
 import kotlin.jvm.functions.Function0;
+import kotlin.jvm.functions.Function1;
 import kotlin.jvm.functions.Function2;
 
 @SuppressWarnings({"deprecation", "unused"})
@@ -71,11 +79,29 @@ public class RedditActivityHook {
     private static final String MORPHE_SETTING_ROW_KEY = "key_pref_morphe";
     private static final String MORPHE_SETTINGS_DIALOG_TAG = "morphe_settings";
     private static final String MORPHE_SETTINGS_ICON_DRAWABLE = "morphe_settings_icon_reddit";
+    private static final String ARG_OPEN_SEARCH = "open_search";
 
     /**
      * Draws the Morphe icon in the leading icon slot of the Compose settings row.
      */
     private static final Function2<Object, Object, Object> MORPHE_ICON_COMPOSABLE = new MorpheIconComposable();
+    private static final SettingsSearchHeaderComposable EMPTY_SETTINGS_HEADER =
+            new SettingsSearchHeaderComposable(null);
+
+    // Must use anonymous declaration so the extension shrinker keeps invoke().
+    // noinspection Convert2Lambda
+    private static final Function1<Object, Object> SEARCH_BAR_FACTORY = new Function1<>() {
+        @Override
+        public Object invoke(Object contextObj) {
+            Context context = (Context) contextObj;
+            try {
+                return createSearchBarView(context);
+            } catch (Exception ex) {
+                Logger.printException(() -> "createSearchBarView failure", ex);
+                return new View(context);
+            }
+        }
+    };
 
     /**
      * Compose settings row of the app. The interface and its methods are added during patching.
@@ -416,9 +442,34 @@ public class RedditActivityHook {
     }
 
     /**
+     * Injection point.
+     * 2026.46.0+
+     *
+     * @param original The original header composable of Reddit's Compose settings list, or null.
+     * @return A header composable that renders the original header (if any) and the Morphe search bar.
+     */
+    @SuppressWarnings("unchecked")
+    public static Function2<Object, Object, Object> getSettingsHeader(@Nullable Function2<?, ?, ?> original) {
+        if (original instanceof SettingsSearchHeaderComposable) {
+            return (Function2<Object, Object, Object>) original;
+        }
+        if (original == null) {
+            return EMPTY_SETTINGS_HEADER;
+        }
+        return new SettingsSearchHeaderComposable((Function2<Object, Object, Object>) original);
+    }
+
+    /**
      * Shows the Morphe settings on top of the current screen.
      */
     public static void showSettingsDialog(Activity activity) {
+        showSettingsDialog(activity, false);
+    }
+
+    /**
+     * Shows the Morphe settings on top of the current screen, optionally opening search immediately.
+     */
+    public static void showSettingsDialog(Activity activity, boolean openSearch) {
         try {
             if (activity == null || activity.isFinishing() || activity.isDestroyed()) {
                 Logger.printDebug(() -> "No activity to show the settings");
@@ -435,7 +486,13 @@ public class RedditActivityHook {
                 return;
             }
 
-            new MorpheSettingsDialog().show(fragmentManager, MORPHE_SETTINGS_DIALOG_TAG);
+            MorpheSettingsDialog dialog = new MorpheSettingsDialog();
+            if (openSearch) {
+                Bundle args = new Bundle();
+                args.putBoolean(ARG_OPEN_SEARCH, true);
+                dialog.setArguments(args);
+            }
+            dialog.show(fragmentManager, MORPHE_SETTINGS_DIALOG_TAG);
         } catch (Exception ex) {
             Logger.printException(() -> "showSettingsDialog failure", ex);
         }
@@ -464,6 +521,107 @@ public class RedditActivityHook {
      */
     static void drawSettingIcon(Object composer, int resourceId) {
         // Replaced during patching.
+    }
+
+    /**
+     * Placeholder that is replaced during patching with a call to Compose AndroidView.
+     * Not private, so the nested class calls it directly and not through a synthetic accessor.
+     * 2026.46.0+
+     *
+     * @param composer Compose composer.
+     * @param factory  View factory Function1<Context, View>.
+     */
+    static void drawSearchBar(Object composer, Object factory) {
+        // Replaced during patching.
+    }
+
+    static final class SettingsSearchHeaderComposable implements Function2<Object, Object, Object> {
+        @Nullable
+        private final Function2<Object, Object, Object> original;
+
+        SettingsSearchHeaderComposable(@Nullable Function2<Object, Object, Object> original) {
+            this.original = original;
+        }
+
+        @Override
+        public Object invoke(Object composer, Object changed) {
+            try {
+                if (original != null) {
+                    original.invoke(composer, changed);
+                }
+                drawSearchBar(composer, SEARCH_BAR_FACTORY);
+            } catch (Exception ex) {
+                Logger.printException(() -> "SettingsSearchHeaderComposable failure", ex);
+            }
+            return null;
+        }
+
+        @Override
+        public boolean equals(@Nullable Object other) {
+            if (this == other) return true;
+            if (!(other instanceof SettingsSearchHeaderComposable that)) return false;
+            return Objects.equals(original, that.original);
+        }
+
+        @Override
+        public int hashCode() {
+            return Objects.hashCode(original);
+        }
+    }
+
+    private static View createSearchBarView(Context context) {
+        Activity activity = activityOrFront(unwrapActivity(context));
+        updateDarkModeStatus(activity);
+        if (RedditSettingsStyle.isModernStyle()) {
+            RedditSettingsStyle.loadThemeColors(activity);
+        }
+
+        FrameLayout container = new FrameLayout(context);
+        container.setLayoutParams(new ViewGroup.LayoutParams(
+                ViewGroup.LayoutParams.MATCH_PARENT,
+                ViewGroup.LayoutParams.WRAP_CONTENT
+        ));
+
+        LinearLayout pill = new LinearLayout(context);
+        pill.setOrientation(LinearLayout.HORIZONTAL);
+        pill.setGravity(Gravity.CENTER_VERTICAL);
+        pill.setPaddingRelative(Dim.dp16, 0, Dim.dp16, 0);
+        pill.setBackground(RedditSearchViewController.createSearchBarBackground(Dim.dp24));
+        pill.setContentDescription(str("morphe_settings_search_idle_description"));
+        pill.setClickable(true);
+        pill.setFocusable(true);
+        LanguageDirection.apply(pill);
+        pill.setOnClickListener(v ->
+                showSettingsDialog(activityOrFront(unwrapActivity(v.getContext())), true));
+
+        ImageView searchIcon = new ImageView(context);
+        Drawable iconDrawable = BaseSearchViewController.getSearchIconDrawable();
+        iconDrawable.setTint(RedditSettingsStyle.getTextColor());
+        searchIcon.setImageDrawable(iconDrawable);
+        searchIcon.setImportantForAccessibility(View.IMPORTANT_FOR_ACCESSIBILITY_NO);
+        LinearLayout.LayoutParams iconParams = new LinearLayout.LayoutParams(Dim.dp20, Dim.dp20);
+        iconParams.setMarginEnd(Dim.dp12);
+        pill.addView(searchIcon, iconParams);
+
+        TextView hint = new TextView(context);
+        hint.setText(str("morphe_settings_search_hint"));
+        hint.setTextColor(RedditSettingsStyle.secondaryColor());
+        hint.setTextSize(TypedValue.COMPLEX_UNIT_SP, 16);
+        hint.setSingleLine(true);
+        hint.setEllipsize(TextUtils.TruncateAt.END);
+        pill.addView(hint, new LinearLayout.LayoutParams(
+                ViewGroup.LayoutParams.MATCH_PARENT,
+                ViewGroup.LayoutParams.WRAP_CONTENT
+        ));
+
+        FrameLayout.LayoutParams pillParams = new FrameLayout.LayoutParams(
+                FrameLayout.LayoutParams.MATCH_PARENT,
+                Dim.dp48
+        );
+        pillParams.setMargins(Dim.dp16, Dim.dp8, Dim.dp16, Dim.dp8);
+        container.addView(pill, pillParams);
+
+        return container;
     }
 
     static final class MorpheIconComposable implements Function2<Object, Object, Object> {
@@ -580,6 +738,12 @@ public class RedditActivityHook {
             fragment.setSearchViewController(searchViewController);
             if (SettingsAssistantPatch.isPatchIncluded()) {
                 RedditSettingsAssistantHost.attach(searchViewController);
+            }
+
+            Bundle args = getArguments();
+            if (savedInstanceState == null && args != null && args.getBoolean(ARG_OPEN_SEARCH)) {
+                args.remove(ARG_OPEN_SEARCH);
+                searchContainer.post(searchViewController::openSearchFromOutside);
             }
 
             return linearLayout;

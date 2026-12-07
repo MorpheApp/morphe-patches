@@ -17,6 +17,7 @@ import app.morphe.patcher.patch.patch
 import app.morphe.patcher.patch.resourceXml
 import app.morphe.patcher.util.addMethod
 import app.morphe.patcher.util.addPatchInterface
+import app.morphe.patcher.util.getFreeRegisterProvider
 import app.morphe.patcher.util.proxy.mutableTypes.MutableMethod
 import app.morphe.patcher.util.registersUsed
 import app.morphe.patcher.util.returnEarly
@@ -36,6 +37,7 @@ import app.morphe.patches.reddit.misc.version.is_2026_14_0_or_greater
 import app.morphe.patches.reddit.misc.version.is_2026_25_0_or_greater
 import app.morphe.patches.reddit.misc.version.is_2026_30_0_or_greater
 import app.morphe.patches.reddit.misc.version.is_2026_40_0_or_greater
+import app.morphe.patches.reddit.misc.version.is_2026_46_0_or_greater
 import app.morphe.patches.reddit.misc.version.versionCheckPatch
 import app.morphe.patches.reddit.shared.Constants.COMPATIBILITY_REDDIT
 import app.morphe.patches.shared.misc.announcements.patchesUpdateNoticePatch
@@ -44,6 +46,7 @@ import app.morphe.patches.shared.misc.settings.settingsSearchResources
 import app.morphe.util.ResourceGroup
 import app.morphe.util.copyResources
 import com.android.tools.smali.dexlib2.AccessFlags
+import com.android.tools.smali.dexlib2.iface.Method
 import com.android.tools.smali.dexlib2.iface.instruction.OneRegisterInstruction
 import com.android.tools.smali.dexlib2.iface.instruction.RegisterRangeInstruction
 import com.android.tools.smali.dexlib2.iface.reference.FieldReference
@@ -424,6 +427,70 @@ private fun addComposeSettingRow() {
             return v0
         """
     )
+
+    if (is_2026_46_0_or_greater) {
+        addSettingsSearchBar()
+    }
+}
+
+/**
+ * Adds a search bar pill above the first section of Reddit's own Compose settings screen.
+ *
+ * 2026.46.0+
+ */
+private fun addSettingsSearchBar() {
+    val listMethod = UserSettingsListFingerprint.methodOrNull ?: return
+    val androidViewMethod = AndroidViewFingerprint.originalMethodOrNull ?: return
+
+    implementSearchBarComposable(androidViewMethod)
+
+    listMethod.apply {
+        val parameterStart = implementation!!.registerCount - MethodUtil.getParameterRegisterCount(this)
+        val headerRegister = parameterStart + 6
+        val freeRegister = getFreeRegisterProvider(0, 1, headerRegister).getFreeRegister4Bit()
+
+        addInstructions(
+            0,
+            """
+                invoke-static/range { p6 .. p6 }, $EXTENSION_CLASS->getSettingsHeader(Lkotlin/jvm/functions/Function2;)Lkotlin/jvm/functions/Function2;
+                move-result-object p6
+                move/from16 v$freeRegister, p9
+                and-int/lit16 v$freeRegister, v$freeRegister, -0x41
+                move/from16 p9, v$freeRegister
+            """
+        )
+    }
+}
+
+/**
+ * Implements the extension placeholder that embeds the search bar View via AndroidView.
+ */
+private fun implementSearchBarComposable(androidViewMethod: Method) {
+    val composerType = androidViewMethod.parameterTypes[3]
+
+    mutableClassDefBy(EXTENSION_CLASS).apply {
+        val placeholder = methods.single { it.name == "drawSearchBar" }
+        methods.remove(placeholder)
+
+        // Parameters: composer, view factory.
+        addMethod(
+            name = placeholder.name,
+            accessFlags = AccessFlags.getAccessFlagsForMethod(placeholder.accessFlags).toList(),
+            parameters = listOf("Ljava/lang/Object;", "Ljava/lang/Object;"),
+            smali = """
+                move-object v0, p1
+                check-cast v0, Lkotlin/jvm/functions/Function1;
+                const/4 v1, 0x0
+                const/4 v2, 0x0
+                move-object v3, p0
+                check-cast v3, $composerType
+                const/4 v4, 0x0
+                const/4 v5, 0x6
+                invoke-static/range { v0 .. v5 }, $androidViewMethod
+                return-void
+            """
+        )
+    }
 }
 
 /**
