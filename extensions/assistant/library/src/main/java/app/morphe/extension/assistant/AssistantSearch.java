@@ -98,8 +98,9 @@ final class AssistantSearch implements SearchAssistant {
         @Nullable
         Runnable buttonAction;
         /**
-         * If the card is shown even after the user closed the guide, such as while something
-         * downloads, so it can still be canceled.
+         * If the card is shown even after the user closed the guide: only while a model
+         * downloads, so it can still be canceled. Loading and indexing are not, because they
+         * often take only a moment and would make the closed card flash.
          */
         boolean busy;
     }
@@ -403,10 +404,8 @@ final class AssistantSearch implements SearchAssistant {
             status.text = String.format(Locale.getDefault(),
                     str("morphe_settings_assistant_model_indexing"),
                     AssistantLocalModel.getSearchPreparePercent());
-            status.busy = true;
         } else if (AssistantLocalModel.isSearchPreparing()) {
             status.text = str("morphe_settings_assistant_model_loading");
-            status.busy = true;
         } else if (!AssistantLocalModel.isModelInstalled(activity)) {
             String error = SettingsAssistant.getDownloadError();
             status.text = error != null
