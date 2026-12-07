@@ -9,7 +9,9 @@ package app.morphe.extension.reddit.settings.search;
 
 import android.app.Activity;
 import android.content.res.ColorStateList;
+import android.graphics.drawable.Drawable;
 import android.graphics.drawable.GradientDrawable;
+import android.view.MenuItem;
 import android.view.Window;
 import android.widget.FrameLayout;
 import android.widget.Toolbar;
@@ -18,6 +20,7 @@ import app.morphe.extension.reddit.patches.ThemePatch;
 import app.morphe.extension.reddit.settings.preference.RedditPreferenceFragment;
 import app.morphe.extension.reddit.settings.preference.RedditSettingsStyle;
 import app.morphe.extension.shared.Utils;
+import app.morphe.extension.shared.settings.SharedSettings;
 import app.morphe.extension.shared.settings.search.BaseSearchViewController;
 
 /**
@@ -45,8 +48,39 @@ public class RedditSearchViewController extends BaseSearchViewController {
                 }
             }
             // Same color as the back button.
-            searchMenuItem.getIcon().setTint(RedditSettingsStyle.getTextColor());
+            final int textColor = RedditSettingsStyle.getTextColor();
+            searchMenuItem.getIcon().setTint(textColor);
+            for (MenuItem item : otherMenuItems) {
+                Drawable icon = item.getIcon();
+                if (icon != null) {
+                    icon.setTint(textColor);
+                }
+            }
+            Drawable startIcon = searchEditText.getCompoundDrawablesRelative()[0];
+            if (startIcon != null) {
+                startIcon.setTint(textColor);
+            }
         }
+    }
+
+    @Override
+    protected boolean useWideSearchBar() {
+        return SharedSettings.SETTINGS_SEARCH_BAR.get();
+    }
+
+    @Override
+    protected boolean showLanguageAndAboutButtons() {
+        return SharedSettings.SETTINGS_SEARCH_BAR.get();
+    }
+
+    @Override
+    protected String getAboutIconName() {
+        return "morphe_settings_about";
+    }
+
+    @Override
+    protected String getAboutIconBoldName() {
+        return "morphe_settings_about_bold";
     }
 
     @Override

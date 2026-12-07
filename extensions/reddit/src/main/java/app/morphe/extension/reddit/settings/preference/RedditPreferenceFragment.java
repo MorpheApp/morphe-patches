@@ -40,6 +40,7 @@ import app.morphe.extension.reddit.settings.preference.categories.NavigationBarP
 import app.morphe.extension.reddit.settings.preference.categories.PostsPreferenceCategory;
 import app.morphe.extension.reddit.settings.search.RedditSearchViewController;
 import app.morphe.extension.shared.Logger;
+import app.morphe.extension.shared.settings.SharedSettings;
 import app.morphe.extension.shared.settings.preference.AbstractPreferenceFragment;
 import app.morphe.extension.shared.settings.preference.NewIndicatorSpan;
 import app.morphe.extension.shared.settings.preference.NewSettingsIndicator;
@@ -72,10 +73,12 @@ public class RedditPreferenceFragment extends AbstractPreferenceFragment
 
         // About is at the top, like the YouTube and YouTube Music settings.
         MorpheAboutPreference.showVancedAsPastContributor(false);
-        Preference about = new MorpheAboutPreference(context);
-        about.setTitle(str("morphe_about_screen_title"));
-        about.setSummary(str("morphe_about_summary"));
-        preferenceScreen.addPreference(about);
+        if (!SharedSettings.SETTINGS_SEARCH_BAR.get()) {
+            Preference about = new MorpheAboutPreference(context);
+            about.setTitle(str("morphe_about_screen_title"));
+            about.setSummary(str("morphe_about_summary"));
+            preferenceScreen.addPreference(about);
+        }
 
         // Custom categories reference app specific Settings class.
         new AdsPreferenceCategory(context, preferenceScreen);

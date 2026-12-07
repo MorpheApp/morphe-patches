@@ -325,7 +325,7 @@ public abstract class BaseSearchViewController {
             otherMenuItems.add(ToolbarButtons.addToolbarButton(toolbar,
                     "morphe_settings_language", str("morphe_language_title"), this::showLanguageDialog));
             otherMenuItems.add(ToolbarButtons.addToolbarButton(toolbar,
-                    ToolbarButtons.APP_INFO_ICON, ToolbarButtons.APP_INFO_ICON_BOLD,
+                    getAboutIconName(), getAboutIconBoldName(),
                     str("morphe_about_screen_title"), this::showAboutDialog));
         }
     }
@@ -442,6 +442,20 @@ public abstract class BaseSearchViewController {
      */
     protected boolean showLanguageAndAboutButtons() {
         return false;
+    }
+
+    /**
+     * @return Drawable name of the About button icon.
+     */
+    protected String getAboutIconName() {
+        return ToolbarButtons.APP_INFO_ICON;
+    }
+
+    /**
+     * @return Drawable name of the About button icon used with bold icons.
+     */
+    protected String getAboutIconBoldName() {
+        return ToolbarButtons.APP_INFO_ICON_BOLD;
     }
 
     private void showLanguageDialog() {
