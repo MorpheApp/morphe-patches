@@ -268,7 +268,18 @@ public class Settings extends SharedYouTubeSettings {
         return WORD_ANIM_KARAOKE.equals(wordAnimationMode());
     }
 
-    public enum WordHighlightMode { SMOOTH, SHARP, CHARACTER, KARAOKE }
+    public enum WordHighlightMode {
+        SMOOTH(WORD_ANIM_SMOOTH),
+        SHARP(WORD_ANIM_SHARP),
+        CHARACTER(WORD_ANIM_CHARACTER),
+        KARAOKE(WORD_ANIM_KARAOKE);
+
+        public final String value;
+
+        WordHighlightMode(String value) {
+            this.value = value;
+        }
+    }
 
     public static WordHighlightMode wordHighlightMode() {
         final String mode = wordAnimationMode();
@@ -351,7 +362,7 @@ public class Settings extends SharedYouTubeSettings {
     public static final String TIME_MODE_LITERARY = "literary";
     public static final StringSetting LYRICS_SHARE_TIME_MODE = new StringSetting(
             "morphe_music_lyrics_share_time_mode", TIME_MODE_LITERARY, false, parent(LYRICS_ENABLED));
-    /** Remembered share-card background style, reused as the fullscreen lyrics background. */
+    /** Remembered share-card background style (isolated from lyrics panel and fullscreen backgrounds). */
     public static final String SHARE_BG_BLUR = "blur";
     public static final String SHARE_BG_COVER = "cover";
     public static final String SHARE_BG_COLOR = "color";
@@ -359,12 +370,50 @@ public class Settings extends SharedYouTubeSettings {
     public static final StringSetting LYRICS_SHARE_BG_MODE = new StringSetting("morphe_music_lyrics_share_bg_mode", SHARE_BG_BLUR, false, parent(LYRICS_ENABLED));
     /** Remembered ARGB of the chosen share-card solid background (custom colours included). */
     public static final StringSetting LYRICS_SHARE_BG_COLOR = new StringSetting("morphe_music_lyrics_share_bg_color", "", false, parent(LYRICS_ENABLED));
-    /** Solid background swatch slot: -1 custom, 0 live album colour, 1..6 fixed presets. */
+    /** Solid background swatch slot for share cards: -1 custom, 0 live album colour, 1..6 fixed presets. */
     public static final IntegerSetting LYRICS_SHARE_BG_COLOR_SLOT = new IntegerSetting("morphe_music_lyrics_share_bg_color_slot", 0, false, parent(LYRICS_ENABLED));
-    /** Text colour slot: 0 default white, 1 auto (album sampled), 2..9 presets, -1 custom. */
+    /** Share card text colour slot: 0 default white, 1 auto (album sampled), 2..9 presets, -1 custom. */
+    public static final IntegerSetting LYRICS_SHARE_TEXT_COLOR_SLOT = new IntegerSetting("morphe_music_lyrics_share_text_color_slot", 0, false, parent(LYRICS_ENABLED));
+    /** Custom share card text colour used when LYRICS_SHARE_TEXT_COLOR_SLOT is -1. */
+    public static final StringSetting LYRICS_SHARE_TEXT_COLOR = new StringSetting("morphe_music_lyrics_share_text_color", "#FFFFFF", false, parent(LYRICS_ENABLED));
+    /** Dedicated background style for lyrics panel (and shared default when separate is off). */
+    public static final StringSetting LYRICS_PANEL_BG_MODE = new StringSetting("morphe_music_lyrics_panel_bg_mode", SHARE_BG_BLUR, false, parent(LYRICS_ENABLED));
+    /** Dedicated ARGB solid colour for lyrics panel (and shared default when separate is off). */
+    public static final StringSetting LYRICS_PANEL_BG_COLOR = new StringSetting("morphe_music_lyrics_panel_bg_color", "", false, parent(LYRICS_ENABLED));
+    /** Dedicated solid swatch slot for lyrics panel: -1 custom, 0 album, 1..6 presets. */
+    public static final IntegerSetting LYRICS_PANEL_BG_COLOR_SLOT = new IntegerSetting("morphe_music_lyrics_panel_bg_color_slot", 0, false, parent(LYRICS_ENABLED));
+    /** Whether fullscreen lyrics use separate background settings from the lyrics panel. */
+    public static final BooleanSetting LYRICS_PANEL_BG_SEPARATE = new BooleanSetting("morphe_music_lyrics_panel_bg_separate", FALSE, false, parent(LYRICS_ENABLED));
+    /** Dedicated fullscreen dynamic blur setting when LYRICS_PANEL_BG_SEPARATE is enabled. */
+    public static final BooleanSetting LYRICS_FULLSCREEN_DYNAMIC_BACKGROUND = new BooleanSetting("morphe_music_lyrics_fullscreen_dynamic_background", TRUE, false, parent(LYRICS_ENABLED));
+    /** Dedicated fullscreen dynamic blur animation setting when LYRICS_PANEL_BG_SEPARATE is enabled. */
+    public static final BooleanSetting LYRICS_FULLSCREEN_DYNAMIC_BACKGROUND_ANIMATED = new BooleanSetting("morphe_music_lyrics_fullscreen_dynamic_background_animated", TRUE, false, parent(LYRICS_ENABLED));
+    /** Dedicated fullscreen background style when LYRICS_PANEL_BG_SEPARATE is enabled. */
+    public static final StringSetting LYRICS_FULLSCREEN_BG_MODE = new StringSetting("morphe_music_lyrics_fullscreen_bg_mode", SHARE_BG_BLUR, false, parent(LYRICS_ENABLED));
+    /** Dedicated fullscreen ARGB solid colour when LYRICS_PANEL_BG_SEPARATE is enabled. */
+    public static final StringSetting LYRICS_FULLSCREEN_BG_COLOR = new StringSetting("morphe_music_lyrics_fullscreen_bg_color", "", false, parent(LYRICS_ENABLED));
+    /** Dedicated fullscreen solid swatch slot when LYRICS_PANEL_BG_SEPARATE is enabled. */
+    public static final IntegerSetting LYRICS_FULLSCREEN_BG_COLOR_SLOT = new IntegerSetting("morphe_music_lyrics_fullscreen_bg_color_slot", 0, false, parent(LYRICS_ENABLED));
+    /** Whether fullscreen lyrics use a separate text colour from the lyrics panel. */
+    public static final BooleanSetting LYRICS_TEXT_COLOR_SEPARATE = new BooleanSetting("morphe_music_lyrics_text_color_separate", FALSE, false, parent(LYRICS_ENABLED));
+    /** Panel (or shared) text colour slot: 0 default white, 1 auto (album sampled), 2..9 presets, -1 custom. */
     public static final IntegerSetting LYRICS_TEXT_COLOR_SLOT = new IntegerSetting("morphe_music_lyrics_text_color_slot", 0, false, parent(LYRICS_ENABLED));
-    /** Custom text colour used when LYRICS_TEXT_COLOR_SLOT is -1. */
+    /**
+     * Panel (or shared) custom text colour used when LYRICS_TEXT_COLOR_SLOT is -1.
+     * Retains the legacy key name for backward preference compatibility.
+     */
     public static final StringSetting LYRICS_FULLSCREEN_TEXT_COLOR = new StringSetting("morphe_music_lyrics_fullscreen_text_color", "#FFFFFF", false, parent(LYRICS_ENABLED));
+    /** Dedicated fullscreen text colour slot when LYRICS_TEXT_COLOR_SEPARATE is enabled. */
+    public static final IntegerSetting LYRICS_FULLSCREEN_TEXT_COLOR_SLOT = new IntegerSetting("morphe_music_lyrics_fullscreen_text_color_slot", 0, false, parent(LYRICS_ENABLED));
+    /** Dedicated fullscreen custom text colour when LYRICS_FULLSCREEN_TEXT_COLOR_SLOT is -1. */
+    public static final StringSetting LYRICS_FULLSCREEN_CUSTOM_TEXT_COLOR = new StringSetting("morphe_music_lyrics_fullscreen_custom_text_color", "#FFFFFF", false, parent(LYRICS_ENABLED));
+    /** Whether multi-agent duet lyrics are color-coded by TTML vocal role. */
+    public static final BooleanSetting LYRICS_DUET_COLORS_ENABLED = new BooleanSetting("morphe_music_lyrics_duet_colors_enabled", FALSE, false, parent(LYRICS_ENABLED));
+    /** Custom hex colors for TTML duet vocal agents: v1, v2, v3+, and centered group (v1000/v2000). */
+    public static final StringSetting LYRICS_DUET_COLOR_V1 = new StringSetting("morphe_music_lyrics_duet_color_v1", "#7AC4FF", false, parent(LYRICS_ENABLED));
+    public static final StringSetting LYRICS_DUET_COLOR_V2 = new StringSetting("morphe_music_lyrics_duet_color_v2", "#FF8FB8", false, parent(LYRICS_ENABLED));
+    public static final StringSetting LYRICS_DUET_COLOR_V3 = new StringSetting("morphe_music_lyrics_duet_color_v3", "#FFD479", false, parent(LYRICS_ENABLED));
+    public static final StringSetting LYRICS_DUET_COLOR_GROUP = new StringSetting("morphe_music_lyrics_duet_color_group", "#C69CFF", false, parent(LYRICS_ENABLED));
 
     // Lyrics metadata and line filtering live with the filter itself. Touching that class
     // is what puts the three settings into the framework's registry.

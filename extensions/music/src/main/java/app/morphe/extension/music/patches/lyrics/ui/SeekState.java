@@ -18,12 +18,15 @@ final class SeekState {
     private static final long SEEK_SETTLE_MAX_MS = 1500L;
     private static final long SEEK_REACHED_BEFORE_MS = 200L;
     private static final long SEEK_REACHED_AFTER_MS = 2500L;
+    private static final long PAUSED_PIN_TOLERANCE_MS = 400L;
 
     private boolean seekPending;
     private long lastLivePosMs;
     private long pendingSeekPosMs = -1L;
     private long pendingSeekUptimeMs;
     private int pendingSeekMainIndex = -1;
+    private int pinnedTappedMainIndex = -1;
+    private long pinnedTappedPosMs = -1L;
 
     void reset() {
         lastLivePosMs = 0L;
@@ -31,6 +34,8 @@ final class SeekState {
         pendingSeekPosMs = -1L;
         pendingSeekUptimeMs = 0L;
         pendingSeekMainIndex = -1;
+        pinnedTappedMainIndex = -1;
+        pinnedTappedPosMs = -1L;
     }
 
     void markSeekPending() {
@@ -60,7 +65,29 @@ final class SeekState {
         pendingSeekPosMs = Math.max(0L, lyricSeekPosMs);
         pendingSeekUptimeMs = nowUptimeMs;
         pendingSeekMainIndex = mainIndex;
+        pinnedTappedMainIndex = mainIndex;
+        pinnedTappedPosMs = pendingSeekPosMs;
         lastLivePosMs = pendingSeekPosMs;
+    }
+
+    /**
+     * {@return the tapped lead line while the seek is settling, or while paused at the seek target}
+     * Retiming extends the preceding line up to the tapped line's start, so staying paused at
+     * the seek target would otherwise reactivate the finished preceding line once pending clears.
+     */
+    int pinnedTappedMainIndex(long resolvedPosMs, boolean isPlaying) {
+        if (pinnedTappedMainIndex < 0) {
+            return -1;
+        }
+        if (hasPendingSeek()) {
+            return pinnedTappedMainIndex;
+        }
+        if (!isPlaying && Math.abs(resolvedPosMs - pinnedTappedPosMs) <= PAUSED_PIN_TOLERANCE_MS) {
+            return pinnedTappedMainIndex;
+        }
+        pinnedTappedMainIndex = -1;
+        pinnedTappedPosMs = -1L;
+        return -1;
     }
 
     boolean hasPendingSeek() {

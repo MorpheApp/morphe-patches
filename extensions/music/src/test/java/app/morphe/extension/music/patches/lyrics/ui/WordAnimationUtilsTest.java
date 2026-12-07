@@ -217,7 +217,7 @@ public class WordAnimationUtilsTest {
         // Leading edge grow ramp when localX < halfGradientWidth (gradientWidth = 20f, half = 10f, localX = 5f -> growWidth = 10.0f)
         WordAnimationUtils.computeWipe(
                 vc0, false, 0f, 200f, 0f, 50f,
-                0, 0, 5f, false, 0.25f, 20f, 0L, 0L, 0L, wipe);
+                0, 0, 5f, false, 0.25f, 20f, 0L, 0L, 0L, false, wipe);
         Assert.assertEquals(WordAnimationUtils.WIPE_BAND, wipe.mode);
         Assert.assertEquals(0f, wipe.bandStart, 0.001f);
         Assert.assertEquals(10.0f, wipe.bandEnd, 0.001f);
@@ -538,13 +538,13 @@ public class WordAnimationUtilsTest {
     @Test
     public void testShouldForceRomanPastWaitsForActiveFinishingSweep() {
         // Deactivating while still finishing the final word sweep must NOT force romaji past.
-        Assert.assertFalse(WordSweepAnimator.shouldForceRomanPast(false, false, true, true, true));
+        Assert.assertFalse(WordSweepAnimator.shouldForceRomanPast(false, false, true, true, true, WordHighlightMode.SMOOTH));
         // Once finishing completes while deactivating fade is still running, allow forcing past.
-        Assert.assertTrue(WordSweepAnimator.shouldForceRomanPast(false, false, true, false, true));
+        Assert.assertTrue(WordSweepAnimator.shouldForceRomanPast(false, false, true, false, true, WordHighlightMode.SMOOTH));
         // Explicit allSung always forces past.
-        Assert.assertTrue(WordSweepAnimator.shouldForceRomanPast(true, true, true, true, false));
+        Assert.assertTrue(WordSweepAnimator.shouldForceRomanPast(true, true, true, true, false, WordHighlightMode.SMOOTH));
         // Active line never forces past unless allSung.
-        Assert.assertFalse(WordSweepAnimator.shouldForceRomanPast(false, true, true, false, true));
+        Assert.assertFalse(WordSweepAnimator.shouldForceRomanPast(false, true, true, false, true, WordHighlightMode.SMOOTH));
     }
 
     @Test
@@ -562,15 +562,10 @@ public class WordAnimationUtilsTest {
 
     @Test
     public void testKaraokeDoesNotForceRomanizationPastWhileLineEnds() {
-        app.morphe.extension.music.settings.Settings.LYRICS_WORD_ANIMATION_MODE.save(
-                app.morphe.extension.music.settings.Settings.WORD_ANIM_KARAOKE);
-        try {
-            Assert.assertFalse(WordSweepAnimator.shouldForceRomanPast(false, false, true, false, true));
-            Assert.assertFalse(WordSweepAnimator.shouldForceRomanPast(true, false, true, false, true));
-            Assert.assertTrue(WordSweepAnimator.shouldForceRomanPast(true, true, true, true, false));
-        } finally {
-            app.morphe.extension.music.settings.Settings.LYRICS_WORD_ANIMATION_MODE.resetToDefault();
-        }
+        final WordHighlightMode karaoke = WordHighlightMode.KARAOKE;
+        Assert.assertFalse(WordSweepAnimator.shouldForceRomanPast(false, false, true, false, true, karaoke));
+        Assert.assertFalse(WordSweepAnimator.shouldForceRomanPast(true, false, true, false, true, karaoke));
+        Assert.assertTrue(WordSweepAnimator.shouldForceRomanPast(true, true, true, true, false, karaoke));
     }
 
     @Test
@@ -595,7 +590,7 @@ public class WordAnimationUtilsTest {
         // Mid-line active syllable (not last of line): gradient band stays centered on curGX (no lineProg advance).
         WordAnimationUtils.computeWipe(
                 midCluster, false, 0f, 200f, 100f, 140f,
-                1, 0, 120f, false, 0.5f, 40f, 0L, 0L, 0L, out);
+                1, 0, 120f, false, 0.5f, 40f, 0L, 0L, 0L, false, out);
         Assert.assertEquals(WordAnimationUtils.WIPE_BAND, out.mode);
         Assert.assertEquals(0f, out.bandStart, 0.01f);
         Assert.assertEquals(40f, out.bandEnd, 0.01f);
@@ -603,7 +598,7 @@ public class WordAnimationUtilsTest {
         // Final syllable on line advances by activeSylProgress * halfGradientWidth (0.5 * 20 = 10px).
         WordAnimationUtils.computeWipe(
                 midCluster, false, 0f, 200f, 100f, 140f,
-                1, 0, 120f, true, 0.5f, 40f, 0L, 0L, 0L, out);
+                1, 0, 120f, true, 0.5f, 40f, 0L, 0L, 0L, false, out);
         Assert.assertEquals(WordAnimationUtils.WIPE_BAND, out.mode);
         Assert.assertEquals(10f, out.bandStart, 0.01f);
         Assert.assertEquals(50f, out.bandEnd, 0.01f);

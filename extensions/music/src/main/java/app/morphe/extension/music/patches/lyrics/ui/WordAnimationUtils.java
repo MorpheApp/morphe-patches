@@ -62,8 +62,9 @@ public final class WordAnimationUtils {
         };
     }
 
-    public static boolean karaokeWordActive(long wordStartMs, long wordEndMs, long nowMs) {
-        if (Settings.wordHighlightMode() != Settings.WordHighlightMode.KARAOKE) return true;
+    public static boolean karaokeWordActive(long wordStartMs, long wordEndMs, long nowMs,
+                                            boolean karaokeEnabled) {
+        if (!karaokeEnabled) return true;
         // No reliable word timing (e.g. a cluster with no syllable): do not filter it out.
         if (wordEndMs <= 0) return true;
         return nowMs >= wordStartMs && nowMs < wordEndMs;
@@ -2160,9 +2161,10 @@ public final class WordAnimationUtils {
             long wordStartMs,
             long wordEndMs,
             long nowMs,
+            boolean karaokeEnabled,
             WipeResult out) {
         // Karaoke dims every word but the one being sung.
-        if (!karaokeWordActive(wordStartMs, wordEndMs, nowMs)) {
+        if (!karaokeWordActive(wordStartMs, wordEndMs, nowMs, karaokeEnabled)) {
             // Karaoke does not keep sung words lit: only the word being sung stays bright,
             // every other word returns to the unsung colour.
             out.mode = WIPE_UNLIT;
@@ -2277,12 +2279,15 @@ public final class WordAnimationUtils {
             long wordStartMs,
             long wordEndMs,
             long nowMs,
+            boolean smoothSweep,
+            boolean karaokeEnabled,
             WipeResult wipe) {
         computeWipe(
                 vc, isRtlLine, lineStart, lineWidth, localStart, localEnd,
                 activeSylIdx, activeLineIdx, curGX, isActiveSylLastOfLine,
-                activeSylProgress, gradientWidth, wordStartMs, wordEndMs, nowMs, wipe);
-        if (!Settings.isWordAnimSmooth()) {
+                activeSylProgress, gradientWidth, wordStartMs, wordEndMs, nowMs,
+                karaokeEnabled, wipe);
+        if (!smoothSweep) {
             if (wipe.mode == WIPE_PAST || (!isRtlLine && wipe.clipEdge >= vc.width) || (isRtlLine && wipe.clipEdge <= 0f)) {
                 drawLayoutWithPaint(canvas, vc.subLayout, topLeftX, topLeftY, pastColor, null);
             } else if (wipe.mode == WIPE_UNLIT || (!isRtlLine && wipe.clipEdge <= 0f) || (isRtlLine && wipe.clipEdge >= vc.width)) {
@@ -2751,6 +2756,7 @@ public final class WordAnimationUtils {
             float viewWidth,
             boolean allowRasterizeMask,
             boolean independentTimeSweep,
+            boolean smoothSweep,
             boolean karaokeFilter,
             long currentPosMs,
             int activeWordStartSylIdx,
@@ -2900,7 +2906,6 @@ public final class WordAnimationUtils {
                         : 0f;
             }
             float localX = curRomGX + brushShift;
-            final boolean smoothSweep = Settings.isWordAnimSmooth();
 
             for (int i = 0; i < n; i++) {
                 RomanizedWordCluster rwc = cs.get(i);
@@ -2913,7 +2918,7 @@ public final class WordAnimationUtils {
                 // Wrapped lines above the singer must stay dark unless the line is completing.
                 boolean linePastKeepsLit = isLineInPast && completionFlash;
                 if (karaokeFilter && isActiveLine && !forcePast && !linePastKeepsLit
-                        && !karaokeWordActive(rwc.wordStartMs, rwc.wordEndMs, currentPosMs)) {
+                        && !karaokeWordActive(rwc.wordStartMs, rwc.wordEndMs, currentPosMs, true)) {
                     drawLayoutWithPaint(canvas, rwc.subLayout, topLeftX, drawTopY,
                             unlitColor, null);
                     continue;

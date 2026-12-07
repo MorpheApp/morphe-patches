@@ -121,7 +121,6 @@ final class LyricsFullscreenController {
     /** Copy of the app's entity-colored lyrics panel background, kept across fullscreen. */
     @Nullable
     private Drawable entityPanelBackground;
-    private int originalDynamicBackgroundVisibility = View.GONE;
     @Nullable
     private LinearLayout splitRoot;
     @Nullable
@@ -242,13 +241,10 @@ final class LyricsFullscreenController {
 
     void onDetached() {
         if (!isFullscreen) return;
-        setSystemBarsHidden(false);
-        if (splitActive) setSplitActive(false);
-        applyControlButtonsForSplit(false);
         isFullscreen = false;
-        LyricsColors.applyFullscreenOverride(null);
         originalParent = null;
         originalParams = null;
+        restorePanelAfterFullscreen();
     }
 
     void onLyricsChanged() {
@@ -296,7 +292,6 @@ final class LyricsFullscreenController {
         originalParams = panel.getLayoutParams();
         originalPanelBackground = panel.getBackground();
         entityPanelBackground = findEntityPanelBackground(parent);
-        originalDynamicBackgroundVisibility = panel.getDynamicBackgroundVisibility();
         parent.removeView(panel);
         ViewGroup content = activity.findViewById(android.R.id.content);
         content.addView(panel, new FrameLayout.LayoutParams(
@@ -325,6 +320,9 @@ final class LyricsFullscreenController {
         isFullscreen = false;
         ViewGroup content = (ViewGroup) panel.getParent();
         if (content != null) content.removeView(panel);
+        originalParent = null;
+        originalParams = null;
+        restorePanelAfterFullscreen();
         if (restoreParent != null && restoreParams != null) {
             try {
                 int index = Math.min(restoreIndex, restoreParent.getChildCount());
@@ -335,21 +333,22 @@ final class LyricsFullscreenController {
         }
         if (panel.getParent() != null) {
             LyricsPanelInstaller.updateKeepScreenOnAfterReparent(panel);
+            panel.syncOverlay();
         }
-        originalParent = null;
-        originalParams = null;
+        panel.recenterOnCurrentLineAfterLayout();
+    }
+
+    private void restorePanelAfterFullscreen() {
         panel.setBackground(originalPanelBackground);
-        panel.setDynamicBackgroundVisibility(originalDynamicBackgroundVisibility);
         originalPanelBackground = null;
         entityPanelBackground = null;
-        LyricsColors.applyFullscreenOverride(null);
-        panel.applyLyricColors();
-        applyCoverInfoColors();
-        applyButtonLook();
+        applyLayout();
         panel.restoreButtonRowAfterFullscreen();
         setSystemBarsHidden(false);
-        applyLayout();
-        panel.recenterOnCurrentLineAfterLayout();
+        panel.applyBackground();
+        panel.applyTextColorForCurrentState();
+        applyCoverInfoColors();
+        applyButtonLook();
     }
 
     /** Copies the entity-colored background of the app panel this view is installed into. */
@@ -377,23 +376,24 @@ final class LyricsFullscreenController {
         if (!isFullscreen) {
             return;
         }
-        if (!Settings.LYRICS_DYNAMIC_BACKGROUND.get()) {
+        panel.setDynamicBackgroundFullscreen(true);
+        Bitmap artwork = LyricsManager.getInstance().getCurrentArtworkBitmap();
+        Bitmap photo = LyricsBackgroundStyle.getCachedSurfacePhoto(panel.getContext(), true);
+        boolean showBlurMesh = LyricsBackgroundStyle.usesSurfaceBlurMeshFallback(true, artwork, photo);
+        if (showBlurMesh) {
             // Fullscreen reparents the panel to the content view, losing the app panel that
             // carried the entity color. Reuse the color captured on entry, not the Morphe
             // theme color, which is black by default and was the reason this stayed black.
             panel.setBackground(entityPanelBackground != null
                     ? entityPanelBackground
                     : LyricsBackgroundStyle.createThemeBackground());
+            panel.setDynamicBackgroundVisibility(
+                    LyricsBackgroundStyle.shouldShowSurfaceDynamicBlur(true, artwork, photo)
+                            ? View.VISIBLE : View.GONE);
+        } else {
+            panel.setBackground(LyricsBackgroundStyle.createSurfaceBackground(true, artwork, photo));
             panel.setDynamicBackgroundVisibility(View.GONE);
-            return;
         }
-        Bitmap artwork = LyricsManager.getInstance().getCurrentArtworkBitmap();
-        Bitmap photo = panel.getCustomBackgroundPhoto();
-        panel.setBackground(LyricsBackgroundStyle.createBackground(artwork, photo));
-        // Cover / color / photo replace the blurred mesh; blur keeps it visible.
-        panel.setDynamicBackgroundVisibility(
-                LyricsBackgroundStyle.savedMode() == LyricsShareCardRenderer.BackgroundMode.BLUR_MESH
-                        ? View.VISIBLE : View.GONE);
     }
 
     /** Landscape cover labels follow the same text color as the lyrics. */
@@ -415,10 +415,17 @@ final class LyricsFullscreenController {
         return Settings.LYRICS_FULLSCREEN_LANDSCAPE_COVER.get();
     }
 
-    private void applyTextColorOverride() {
-        LyricsColors.applyFullscreenOverride(LyricsTextColor.resolve(
-                Settings.LYRICS_TEXT_COLOR_SLOT.get(),
-                Settings.LYRICS_FULLSCREEN_TEXT_COLOR.get()));
+    void applyTextColorOverride() {
+        LyricsColors.applyFullscreenOverride(LyricsBackgroundStyle.resolveSurfaceTextColor(true));
+    }
+
+    void applyChromeColors() {
+        applyCoverInfoColors();
+        if (splitActive && coverEnabled()) {
+            applyCoverStyle();
+        }
+        // The fullscreen button belongs to this controller, so applyLyricColors cannot reach it.
+        applyButtonLook();
     }
 
     void applyTextColorSetting() {
@@ -427,12 +434,7 @@ final class LyricsFullscreenController {
         }
         applyTextColorOverride();
         panel.applyLyricColors();
-        applyCoverInfoColors();
-        if (splitActive && coverEnabled()) {
-            applyCoverStyle();
-        }
-        // The fullscreen button belongs to this controller, so applyLyricColors cannot reach it.
-        applyButtonLook();
+        applyChromeColors();
     }
 
     private void cycleCoverStyle() {

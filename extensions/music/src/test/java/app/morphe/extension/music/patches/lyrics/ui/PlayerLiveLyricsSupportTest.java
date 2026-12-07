@@ -23,6 +23,8 @@ import app.morphe.extension.music.patches.lyrics.ui.GapLineView.GapInterval;
 import app.morphe.extension.music.patches.lyrics.ui.PlayerLiveLyricsSupport.DotPhase;
 import app.morphe.extension.music.patches.lyrics.ui.PlayerLiveLyricsSupport.GapKind;
 import app.morphe.extension.music.patches.lyrics.ui.PlayerLiveLyricsSupport.StateSnapshot;
+import app.morphe.extension.music.patches.lyrics.ui.PlayerLiveLyricsSupport.WordPaintState;
+import app.morphe.extension.music.settings.Settings.WordHighlightMode;
 
 public class PlayerLiveLyricsSupportTest {
 
@@ -371,5 +373,67 @@ public class PlayerLiveLyricsSupportTest {
         assertTrue(dualPlan.uses(PlayerLiveLyricsSupport.LiveTextSource.ROMANIZED));
         assertTrue(dualPlan.uses(PlayerLiveLyricsSupport.LiveTextSource.TRANSLATED));
         assertFalse(dualPlan.uses(PlayerLiveLyricsSupport.LiveTextSource.ORIGINAL));
+    }
+
+    @Test
+    public void resolveWordPaintStateFollowsHighlightModes() {
+        // Sample word [1000..1500ms] occupying [100..200px], halfEdge = 10px, sweep at 105px.
+        assertEquals(WordPaintState.SWEEP, PlayerLiveLyricsSupport.resolveWordPaintState(
+                WordHighlightMode.SMOOTH, 1000L, 1500L, 1025L, 105f, 100f, 200f, 10f));
+        assertEquals(WordPaintState.SWEEP, PlayerLiveLyricsSupport.resolveWordPaintState(
+                WordHighlightMode.SHARP, 1000L, 1500L, 1025L, 105f, 100f, 200f, 10f));
+
+        // Smooth edge bleeds by halfEdge; sharp ignores halfEdge and keeps words unlit/lit right at boundary.
+        assertEquals(WordPaintState.SWEEP, PlayerLiveLyricsSupport.resolveWordPaintState(
+                WordHighlightMode.SMOOTH, 1000L, 1500L, 990L, 95f, 100f, 200f, 10f));
+        assertEquals(WordPaintState.UNLIT, PlayerLiveLyricsSupport.resolveWordPaintState(
+                WordHighlightMode.SHARP, 1000L, 1500L, 990L, 95f, 100f, 200f, 10f));
+        assertEquals(WordPaintState.UNLIT, PlayerLiveLyricsSupport.resolveWordPaintState(
+                WordHighlightMode.SHARP, 1000L, 1500L, 1000L, 100f, 100f, 200f, 10f));
+        assertEquals(WordPaintState.LIT, PlayerLiveLyricsSupport.resolveWordPaintState(
+                WordHighlightMode.SHARP, 1000L, 1500L, 1500L, 200f, 100f, 200f, 10f));
+
+        // Character boundaries light the full word once its start timestamp arrives and keep earlier words lit.
+        assertEquals(WordPaintState.UNLIT, PlayerLiveLyricsSupport.resolveWordPaintState(
+                WordHighlightMode.CHARACTER, 1000L, 1500L, 999L, 99f, 100f, 200f, 10f));
+        assertEquals(WordPaintState.LIT, PlayerLiveLyricsSupport.resolveWordPaintState(
+                WordHighlightMode.CHARACTER, 1000L, 1500L, 1000L, 100f, 100f, 200f, 10f));
+        assertEquals(WordPaintState.LIT, PlayerLiveLyricsSupport.resolveWordPaintState(
+                WordHighlightMode.CHARACTER, 1000L, 1500L, 2200L, 300f, 100f, 200f, 10f));
+
+        // Karaoke lights only during [startMs, endMs) and dims the word again afterward.
+        assertEquals(WordPaintState.UNLIT, PlayerLiveLyricsSupport.resolveWordPaintState(
+                WordHighlightMode.KARAOKE, 1000L, 1500L, 999L, 99f, 100f, 200f, 10f));
+        assertEquals(WordPaintState.LIT, PlayerLiveLyricsSupport.resolveWordPaintState(
+                WordHighlightMode.KARAOKE, 1000L, 1500L, 1000L, 100f, 100f, 200f, 10f));
+        assertEquals(WordPaintState.LIT, PlayerLiveLyricsSupport.resolveWordPaintState(
+                WordHighlightMode.KARAOKE, 1000L, 1500L, 1499L, 199f, 100f, 200f, 10f));
+        assertEquals(WordPaintState.UNLIT, PlayerLiveLyricsSupport.resolveWordPaintState(
+                WordHighlightMode.KARAOKE, 1000L, 1500L, 1500L, 200f, 100f, 200f, 10f));
+    }
+
+    @Test
+    public void computeSteppedSweepXSnapsToWordBoundariesInLtrAndRtl() {
+        float[] ltrEnd = {100f, 200f, 300f};
+        long[] startMs = {1000L, 1400L, 1900L};
+
+        assertEquals(0f, PlayerLiveLyricsSupport.computeSteppedSweepX(
+                ltrEnd, startMs, 3, 300f, 999L, false), 0.01f);
+        assertEquals(100f, PlayerLiveLyricsSupport.computeSteppedSweepX(
+                ltrEnd, startMs, 3, 300f, 1000L, false), 0.01f);
+        assertEquals(200f, PlayerLiveLyricsSupport.computeSteppedSweepX(
+                ltrEnd, startMs, 3, 300f, 1400L, false), 0.01f);
+        assertEquals(300f, PlayerLiveLyricsSupport.computeSteppedSweepX(
+                ltrEnd, startMs, 3, 300f, 1900L, false), 0.01f);
+
+        float[] rtlEnd = {200f, 100f, 0f};
+        assertEquals(300f, PlayerLiveLyricsSupport.computeSteppedSweepX(
+                rtlEnd, startMs, 3, 300f, 999L, true), 0.01f);
+        assertEquals(200f, PlayerLiveLyricsSupport.computeSteppedSweepX(
+                rtlEnd, startMs, 3, 300f, 1000L, true), 0.01f);
+        assertEquals(100f, PlayerLiveLyricsSupport.computeSteppedSweepX(
+                rtlEnd, startMs, 3, 300f, 1500L, true), 0.01f);
+        assertEquals(0f, PlayerLiveLyricsSupport.computeSteppedSweepX(
+                rtlEnd, startMs, 3, 300f, 2100L, true), 0.01f);
     }
 }

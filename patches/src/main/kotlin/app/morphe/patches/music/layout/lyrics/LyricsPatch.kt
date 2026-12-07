@@ -122,6 +122,7 @@ val lyricsPatch = patch(
                 copyResources(
                     "lyricsfullscreenbutton",
                     ResourceGroup("drawable",
+                        "morphe_duet_swap.xml",
                         "morphe_fullscreen_enter.xml",
                         "morphe_fullscreen_exit.xml")
                 )
@@ -212,7 +213,14 @@ val lyricsPatch = patch(
                         dependency = "morphe_music_lyrics_enabled"
                     ),
                     SwitchPreference("morphe_music_lyrics_word_sync", summary = true),
-                    ListPreference("morphe_music_lyrics_word_animation_mode"),
+                    NonInteractivePreference(
+                        key = "morphe_music_lyrics_word_animation_mode",
+                        titleKey = "morphe_music_lyrics_word_animation_mode_title",
+                        summaryKey = "morphe_music_lyrics_word_anim_smooth",
+                        tag = "app.morphe.extension.music.settings.preference.LyricsWordHighlightPreference",
+                        selectable = true,
+                        dependency = "morphe_music_lyrics_word_sync"
+                    ),
                     SwitchPreference("morphe_music_lyrics_spring_scroll", summary = true),
                     SwitchPreference("morphe_music_lyrics_relax_scroll", summary = true),
                     SwitchPreference("morphe_music_lyrics_gap_dots", summary = true),
@@ -255,8 +263,30 @@ val lyricsPatch = patch(
                     SwitchPreference("morphe_music_lyrics_tap_to_seek", summary = true),
                     SwitchPreference("morphe_music_lyrics_long_press_share_mode", summary = true),
                     SwitchPreference("morphe_music_lyrics_keep_screen_on", summary = true),
-                    SwitchPreference("morphe_music_lyrics_dynamic_background", summary = true),
-                    SwitchPreference("morphe_music_lyrics_dynamic_background_animated", summary = true),
+                    NonInteractivePreference(
+                        key = "morphe_music_lyrics_panel_bg_mode",
+                        titleKey = "morphe_music_lyrics_panel_bg_title",
+                        summaryKey = "morphe_music_lyrics_panel_bg_summary",
+                        tag = "app.morphe.extension.music.settings.preference.LyricsBackgroundPreference",
+                        selectable = true,
+                        dependency = "morphe_music_lyrics_enabled"
+                    ),
+                    NonInteractivePreference(
+                        key = "morphe_music_lyrics_text_color_slot",
+                        titleKey = "morphe_music_lyrics_text_color_title",
+                        summaryKey = "morphe_music_lyrics_text_color_summary",
+                        tag = "app.morphe.extension.music.settings.preference.LyricsTextColorPreference",
+                        selectable = true,
+                        dependency = "morphe_music_lyrics_enabled"
+                    ),
+                    NonInteractivePreference(
+                        key = "morphe_music_lyrics_duet_colors_enabled",
+                        titleKey = "morphe_music_lyrics_duet_colors_title",
+                        summaryKey = "morphe_music_lyrics_duet_colors_summary",
+                        tag = "app.morphe.extension.music.settings.preference.LyricsDuetColorsPreference",
+                        selectable = true,
+                        dependency = "morphe_music_lyrics_enabled"
+                    ),
                     SwitchPreference("morphe_music_lyrics_show_copy_button", summary = true),
                     SwitchPreference("morphe_music_lyrics_show_refresh_button", summary = true),
                     SwitchPreference("morphe_music_lyrics_show_translate_button", summary = true),
