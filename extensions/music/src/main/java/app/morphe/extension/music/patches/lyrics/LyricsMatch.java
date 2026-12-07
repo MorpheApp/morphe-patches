@@ -36,8 +36,8 @@ public final class LyricsMatch {
     public static boolean isSpicyLyricsName(@Nullable String providerName) {
         return providerName != null
                 && (providerName.startsWith("SpicyLyrics")
-                || providerName.startsWith("Spicy Lyrics")
-                || providerName.equals("Spicy Lyrics"));
+                || providerName.startsWith("SpicyLyrics")
+                || providerName.equals("SpicyLyrics"));
     }
 
     /**
