@@ -18,6 +18,7 @@ import app.morphe.patcher.patch.patch
 import app.morphe.patcher.patch.resourceXml
 import app.morphe.patcher.util.addInstructionsAtControlFlowLabel
 import app.morphe.patcher.util.addMethod
+import app.morphe.patcher.util.returnEarly
 import app.morphe.patcher.xml.XmlElement
 import app.morphe.patches.all.misc.clone.setOrGetFallbackPackageName
 import app.morphe.patches.all.misc.crashlog.crashLogPatch
@@ -320,7 +321,13 @@ val settingsPatch = patch(
             }
         }
 
-        // Show the section titles of the Morphe settings in the font of the app section titles.
+        // Show a line above the titled categories of the Morphe settings, like the YouTube settings.
+        Fingerprint(
+            definingClass = TITLED_PREFERENCE_CATEGORY_CLASS,
+            name = "showDividers"
+        ).method.returnEarly(true)
+
+        // Show the section and toolbar titles of the Morphe settings in the style of the app section titles.
         if (is_21_45_or_greater) {
             SettingsSectionHeaderCategoryBindFingerprint.let {
                 val headerClass = it.classDef.type
@@ -328,11 +335,11 @@ val settingsPatch = patch(
                 val styleField = it.instructionMatches[2].fieldReference
                 val setFontMethod = it.instructionMatches[3].methodReference
 
-                // A new section of the app chooses the font as for the sections of the app settings.
+                // A new section of the app chooses the style as for the sections of the app settings.
                 it.classDef.addMethod(
-                    name = "patch_getTitleTypeface",
+                    name = "patch_getTitleStyle",
                     accessFlags = listOf(AccessFlags.PUBLIC, AccessFlags.STATIC),
-                    returnType = "Landroid/graphics/Typeface;",
+                    returnType = "Landroid/widget/TextView;",
                     parameters = listOf("Landroid/content/Context;"),
                     smali = """
                         new-instance v0, $headerClass
@@ -343,9 +350,7 @@ val settingsPatch = patch(
                         invoke-direct { v1, p0 }, $YOUTUBE_TEXT_VIEW_CLASS-><init>(Landroid/content/Context;)V
                         sget-object v2, $styleField
                         invoke-virtual { v0, v2, p0, v1 }, $setFontMethod
-                        invoke-virtual { v1 }, Landroid/widget/TextView;->getTypeface()Landroid/graphics/Typeface;
-                        move-result-object v0
-                        return-object v0
+                        return-object v1
                         :no_font
                         const/4 v0, 0x0
                         return-object v0
@@ -354,11 +359,11 @@ val settingsPatch = patch(
 
                 Fingerprint(
                     definingClass = TITLED_PREFERENCE_CATEGORY_CLASS,
-                    name = "getAppTitleTypeface"
+                    name = "getAppTitleStyle"
                 ).method.addInstructions(
                     0,
                     """
-                        invoke-static { p0 }, $headerClass->patch_getTitleTypeface(Landroid/content/Context;)Landroid/graphics/Typeface;
+                        invoke-static { p0 }, $headerClass->patch_getTitleStyle(Landroid/content/Context;)Landroid/widget/TextView;
                         move-result-object p0
                         return-object p0
                     """
@@ -474,9 +479,9 @@ fun newIntent(settingsName: String) = IntentPreference.Intent(
 
 object PreferenceScreen : BasePreferenceScreen(
     rootScreenLayout = "@layout/preference_with_icon",
-    // Sections with a line above them, like the YouTube settings.
-    groupTag = "app.morphe.extension.youtube.settings.preference.YouTubeSettingsGroupCategory",
-    groupLayout = "@layout/preference_group_title"
+    groupLayout = "@layout/preference_group_title",
+    // The bold app icons are found starting in 20.31, the first version that shows bold icons.
+    hasAppBoldIcons = { is_20_31_or_greater }
 ) {
     // Groups and the screens of a group are shown in the order they are declared.
     // If no preferences are added to a screen, the screen will not be added to the settings.
@@ -495,30 +500,35 @@ object PreferenceScreen : BasePreferenceScreen(
     val FEED = rootScreen(
         key = "morphe_feed_screen",
         icon = "feed",
+        appIconBold = "@drawable/yt_outline_experimental_play_square_stack_vd_theme_24",
         group = CONTENT,
         legacyKey = "morphe_settings_screen_03_feed"
     )
     val SHORTS = rootScreen(
         key = "morphe_shorts_screen",
         icon = "shorts",
+        appIconBold = "@drawable/yt_outline_experimental_shorts_vd_theme_24",
         titleKey = "morphe_shorts_title",
         group = CONTENT,
         legacyKey = "morphe_settings_screen_09_shorts"
     )
     val COMMENTS = rootScreen(
         key = "morphe_comments_screen",
-        icon = "comments",
+        appIcon = "@drawable/yt_outline_message_bubble_left_vd_theme_24",
+        appIconBold = "@drawable/yt_outline_experimental_text_bubble_vd_theme_24",
         group = CONTENT
     )
     val PLAYER = rootScreen(
         key = "morphe_player_screen",
-        icon = "player",
+        appIcon = "@drawable/yt_outline_play_arrow_vd_theme_24",
+        appIconBold = "@drawable/yt_outline_experimental_play_vd_theme_24",
         group = PLAYBACK,
         legacyKey = "morphe_settings_screen_06_player"
     )
     val VIDEO = rootScreen(
         key = "morphe_video_screen",
         icon = "video",
+        appIconBold = "@drawable/yt_outline_experimental_hd_vd_theme_24",
         sorting = Sorting.UNSORTED,
         group = PLAYBACK,
         legacyKey = "morphe_settings_screen_12_video"
@@ -531,6 +541,7 @@ object PreferenceScreen : BasePreferenceScreen(
     val CAPTIONS = rootScreen(
         key = "morphe_captions_screen",
         icon = "captions",
+        appIconBold = "@drawable/yt_outline_experimental_closed_captions_vd_theme_24",
         sorting = Sorting.UNSORTED,
         group = PLAYBACK
     )
@@ -552,6 +563,7 @@ object PreferenceScreen : BasePreferenceScreen(
     val RETURN_YOUTUBE_DISLIKE = rootScreen(
         key = "morphe_return_youtube_dislike_screen",
         icon = "return_youtube_dislike",
+        appIconBold = "@drawable/yt_outline_experimental_thumb_down_vd_theme_24",
         titleKey = "morphe_ryd_screen_title",
         sorting = Sorting.UNSORTED,
         group = INTEGRATIONS,
@@ -559,7 +571,8 @@ object PreferenceScreen : BasePreferenceScreen(
     )
     val GENERAL = rootScreen(
         key = "morphe_general_screen",
-        icon = "general",
+        appIcon = "@drawable/yt_outline_gear_vd_theme_24",
+        appIconBold = "@drawable/yt_outline_experimental_gear_vd_theme_24",
         titleKey = "morphe_general_title",
         group = APP,
         legacyKey = "morphe_settings_screen_04_general"
