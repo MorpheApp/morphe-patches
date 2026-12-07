@@ -1,3 +1,33 @@
+## [2.6.0-dev.3](https://github.com/MorpheApp/morphe-patches/compare/v2.6.0-dev.2...v2.6.0-dev.3) (2026-12-07)
+
+### ✨ New Features
+
+* **GmsCore support:** Open the MicroG updater to update MicroG ([f1e8800](https://github.com/MorpheApp/morphe-patches/commit/f1e88000745ad8843231ff7d1f4468681ac642c3))
+* **YouTube - Ambient mode:** Add `Interface ambient colors` setting ([#5968](https://github.com/MorpheApp/morphe-patches/issues/5968)) ([1c8cdf6](https://github.com/MorpheApp/morphe-patches/commit/1c8cdf6035ca3668466cf4bf16515e2550f1a258))
+* **YouTube Music - Animated artwork:** Add Yandex Music animated artwork ([#6001](https://github.com/MorpheApp/morphe-patches/issues/6001)) ([5993c2f](https://github.com/MorpheApp/morphe-patches/commit/5993c2f1b88aa0d5fda76532a4a30b2314233b48))
+* **YouTube:** Add `Disable post history` patch ([#5950](https://github.com/MorpheApp/morphe-patches/issues/5950)) ([7d2d067](https://github.com/MorpheApp/morphe-patches/commit/7d2d067e21bdef0e87920b99beaa84a343ed6e1d))
+* **YouTube:** Add `Video bookmarks` patch ([#5917](https://github.com/MorpheApp/morphe-patches/issues/5917)) ([b9dfc37](https://github.com/MorpheApp/morphe-patches/commit/b9dfc375a867ec9eda06806382e45f8844cc24bc))
+
+### 🐛 Bug Fixes
+
+* **Settings assistant:** Show AI search results without pressing enter on the keyboard ([e17b2cb](https://github.com/MorpheApp/morphe-patches/commit/e17b2cbb26bc5ff0ca7dc41dbdfd35a320ed1f0b))
+* **Settings assistant:** Show what AI model is active in the ai search setting summary ([e407c7d](https://github.com/MorpheApp/morphe-patches/commit/e407c7d9c9eb1a605ee62ebb1efda7d60e560b53)), closes [#6013](https://github.com/MorpheApp/morphe-patches/issues/6013)
+* **YouTube - Captions:** "Customize captions" crashes with root installs ([393eae4](https://github.com/MorpheApp/morphe-patches/commit/393eae4ac25c644c97f0a0e56a4ee9910ab4a40e))
+* **YouTube - Captions:** Fix caption visibility and language restoration ([#5945](https://github.com/MorpheApp/morphe-patches/issues/5945)) ([878592f](https://github.com/MorpheApp/morphe-patches/commit/878592fbc3598feff3c5fb177c2362b0e1a38a8e))
+* **YouTube - Captions:** Shorts menus crash with app builds missing the chapter string ([3ea0fad](https://github.com/MorpheApp/morphe-patches/commit/3ea0fadc950f422cdc348638d4c1590d00c70adf)), closes [#5973](https://github.com/MorpheApp/morphe-patches/issues/5973)
+* **YouTube - Hold gesture:** Keep the speed badge at the same height in landscape ([#5969](https://github.com/MorpheApp/morphe-patches/issues/5969)) ([2242c28](https://github.com/MorpheApp/morphe-patches/commit/2242c286e081b6429d2bdac48317570612f803ab))
+* **YouTube - Settings:** Match the native spacing under section titles ([98fb358](https://github.com/MorpheApp/morphe-patches/commit/98fb3581d0251c58b45c6dae8422d585599f620e))
+* **YouTube - Shorts action buttons:** Download button still shows when the patch is excluded ([492e4fd](https://github.com/MorpheApp/morphe-patches/commit/492e4fda9df4b33b24688f1b645d249f6c866243))
+* **YouTube Music - Animated artwork:** Add artwork brightness setting, add embedded webview login ([#5984](https://github.com/MorpheApp/morphe-patches/issues/5984)) ([ef38f14](https://github.com/MorpheApp/morphe-patches/commit/ef38f14cd1c172c87bb5f9a630b52fa5fc62d3e6))
+* **YouTube Music - Lyrics:** Fix AI reasoning effort selector, timeouts, and error feedback ([#5960](https://github.com/MorpheApp/morphe-patches/issues/5960)) ([2b049db](https://github.com/MorpheApp/morphe-patches/commit/2b049db833e9372f2440a7aea2f53a4bc11108f8))
+* **YouTube Music - Smart Loudness Control:** Restore original Song Volume Boost behavior ([#5967](https://github.com/MorpheApp/morphe-patches/issues/5967)) ([10ca788](https://github.com/MorpheApp/morphe-patches/commit/10ca78871d7a024055889e39bbd6d8c7898ffdea))
+* **YouTube Music - Third-party lyrics:** Provider compliance, Thai fix ([#5757](https://github.com/MorpheApp/morphe-patches/issues/5757)) ([ce4ec18](https://github.com/MorpheApp/morphe-patches/commit/ce4ec18a764717d02cdc04f5f6ab0040e5fdbc15))
+* **YouTube:** "Search bar was not closed" error when search results are kept hidden under another page ([0353d65](https://github.com/MorpheApp/morphe-patches/commit/0353d65d73b388645e53a271e3eb4de0b197e973))
+
+### 🚀 Updated App Support
+
+* **YouTube Music:** Add experimental support for `9.49.51` ([8f2564a](https://github.com/MorpheApp/morphe-patches/commit/8f2564a71c248810492002dedcf0ab3d7422e81b))
+
 ## [2.6.0-dev.2](https://github.com/MorpheApp/morphe-patches/compare/v2.6.0-dev.1...v2.6.0-dev.2) (2026-12-06)
 
 ### ✨ New Features
