@@ -14,9 +14,12 @@ import static org.junit.Assert.assertNull;
 import static org.junit.Assert.assertSame;
 import static org.junit.Assert.assertTrue;
 
+import org.json.JSONArray;
 import org.json.JSONObject;
 import org.junit.Before;
 import org.junit.Test;
+
+import app.morphe.extension.youtube.patches.utils.requests.MarkWatchedRequest;
 
 import java.io.ByteArrayOutputStream;
 import java.nio.charset.StandardCharsets;
@@ -292,5 +295,40 @@ public class GhostPlayLogicTest {
         assertEquals("1:30", GhostHistoryDialog.formatDuration(90_000L));
         assertEquals("1:01:05", GhostHistoryDialog.formatDuration(3_665_000L));
         assertNull(GhostPlayPatch.extractQueryParam("https://example.com/noquery", "id"));
+    }
+
+    @Test
+    public void persistsSavedToYouTubeFlagWithoutBloatingUnsavedJson() throws Exception {
+        GhostHistoryStore.Entry unsaved = new GhostHistoryStore.Entry(
+                "vidA", "Unsaved Video", "Ch A", 30_000L, 120_000L, 1000L);
+        GhostHistoryStore.Entry saved = new GhostHistoryStore.Entry(
+                "vidB", "Saved Video", "Ch B", 45_000L, 120_000L, 2000L, true);
+
+        JSONArray json = GhostHistoryStore.toJson(List.of(unsaved, saved));
+        assertFalse(json.getJSONObject(0).has("s"));
+        assertTrue(json.getJSONObject(1).getBoolean("s"));
+
+        List<GhostHistoryStore.Entry> restored = GhostHistoryStore.fromJson(json);
+        assertEquals(2, restored.size());
+        assertFalse(restored.get(0).savedToYouTube());
+        assertTrue(restored.get(1).savedToYouTube());
+        assertTrue(restored.get(0).withSavedToYouTube(true).savedToYouTube());
+    }
+
+    @Test
+    public void resolvesMarkWatchedReportPositionSafely() {
+        // Negative position keeps the default "watched to end" behavior.
+        assertEquals(119.0, MarkWatchedRequest.resolveReportPositionSeconds(120.0, -1L), 0.001);
+        assertEquals(0.5, MarkWatchedRequest.resolveReportPositionSeconds(0.0, -1L), 0.001);
+
+        // Actual playback position is preserved and clamped into [1.5, length - 1].
+        assertEquals(862.0, MarkWatchedRequest.resolveReportPositionSeconds(2025.0, 862_000L), 0.001);
+        assertEquals(1.5, MarkWatchedRequest.resolveReportPositionSeconds(2025.0, 0L), 0.001);
+        assertEquals(2024.0, MarkWatchedRequest.resolveReportPositionSeconds(2025.0, 2_025_000L), 0.001);
+        assertEquals(1.0, MarkWatchedRequest.resolveReportPositionSeconds(2.0, 0L), 0.001);
+
+        // Unknown / live length falls back to at least 1.5 s or the requested position.
+        assertEquals(1.5, MarkWatchedRequest.resolveReportPositionSeconds(0.0, 0L), 0.001);
+        assertEquals(2525.0, MarkWatchedRequest.resolveReportPositionSeconds(0.0, 2_525_000L), 0.001);
     }
 }

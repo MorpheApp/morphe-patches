@@ -126,7 +126,7 @@ public final class GhostPlayButton {
 
     private static void handleShortClick() {
         try {
-            GhostPlayPatch.toggleFromPlayerButton();
+            GhostPlayPatch.onPlayerButtonShortClick();
             updateButtonIcon(true);
         } catch (Exception ex) {
             Logger.printException(() -> "GhostPlayButton.handleShortClick failure", ex);
@@ -166,6 +166,11 @@ public final class GhostPlayButton {
     }
 
     private static String getIconBaseName() {
+        if (GhostPlayPatch.isPlayerButtonSaveActionActive()) {
+            return GhostPlayPatch.isCurrentVideoSavedToHistory()
+                    ? "morphe_ghost_play_button_saved"
+                    : "morphe_ghost_play_button_save";
+        }
         return GhostPlayPatch.isCurrentVideoGhost()
                 ? "morphe_ghost_play_button_on"
                 : "morphe_ghost_play_button_off";

@@ -13,6 +13,10 @@ import android.app.Activity;
 import android.app.Dialog;
 import android.content.Context;
 import android.content.ContextWrapper;
+import android.graphics.Bitmap;
+import android.graphics.BitmapFactory;
+import android.graphics.Color;
+import android.graphics.Outline;
 import android.graphics.PorterDuff;
 import android.graphics.Typeface;
 import android.graphics.drawable.Animatable;
@@ -25,6 +29,7 @@ import android.view.Gravity;
 import android.view.HapticFeedbackConstants;
 import android.view.View;
 import android.view.ViewGroup;
+import android.view.ViewOutlineProvider;
 import android.widget.BaseAdapter;
 import android.widget.EditText;
 import android.widget.FrameLayout;
@@ -35,19 +40,28 @@ import android.widget.TextView;
 
 import androidx.annotation.Nullable;
 
+import java.io.InputStream;
+import java.lang.ref.WeakReference;
+import java.net.HttpURLConnection;
 import java.util.ArrayList;
 import java.util.Collections;
+import java.util.HashSet;
+import java.util.LinkedHashMap;
 import java.util.List;
 import java.util.Locale;
+import java.util.Map;
+import java.util.Set;
 
 import app.morphe.extension.shared.Logger;
 import app.morphe.extension.shared.ResourceType;
 import app.morphe.extension.shared.ResourceUtils;
 import app.morphe.extension.shared.Utils;
+import app.morphe.extension.shared.requests.Requester;
 import app.morphe.extension.shared.theme.ThemeUtils;
 import app.morphe.extension.shared.ui.CustomDialog;
 import app.morphe.extension.shared.ui.Dim;
 import app.morphe.extension.youtube.patches.VideoInformation;
+import app.morphe.extension.youtube.settings.Settings;
 import app.morphe.extension.youtube.settings.YouTubeActivityHook;
 
 /**
@@ -58,6 +72,21 @@ public final class GhostHistoryDialog {
     private static final String GHOST_SETTINGS_SCREEN_KEY = "morphe_ghost_play_screen";
     private static final int[] TIMER_PRESET_MINUTES = {15, 30, 60, 120};
     private static final int TIMER_MAX_MINUTES = 720;
+    private static final int THUMBNAIL_CACHE_MAX_ENTRIES = 72;
+    private static final int THUMBNAIL_TIMEOUT_MS = 6_000;
+
+    /**
+     * In-memory thumbnail cache for the local Ghost history list (never written to disk).
+     */
+    private static final Map<String, Bitmap> thumbnailCache = Collections.synchronizedMap(
+            new LinkedHashMap<>(32, 0.75f, true) {
+                @Override
+                protected boolean removeEldestEntry(Map.Entry<String, Bitmap> eldest) {
+                    return size() > THUMBNAIL_CACHE_MAX_ENTRIES;
+                }
+            }
+    );
+    private static final Set<String> thumbnailInFlight = Collections.synchronizedSet(new HashSet<>());
 
     private GhostHistoryDialog() {
     }
@@ -122,6 +151,13 @@ public final class GhostHistoryDialog {
         final ImageView powerRingIcon;
         final TextView powerBadge;
 
+        final LinearLayout saveHistoryCard;
+        final ImageView saveHistoryIcon;
+        final TextView saveHistoryTitle;
+        final TextView saveHistorySub;
+        final TextView saveHistoryBtn;
+        boolean savingCurrentVideo = false;
+
         final LinearLayout timerCard;
         final ImageView timerIcon;
         final TextView timerTitle;
@@ -131,6 +167,9 @@ public final class GhostHistoryDialog {
         boolean timerPickerOpen = false;
 
         final LinearLayout channelContent;
+
+        final LinearLayout localHistoryCard;
+        final TextView localHistorySub;
 
         QuickMenuController(Context context, Dialog dialog) {
             this.context = context;
@@ -202,6 +241,51 @@ public final class GhostHistoryDialog {
                 renderAll(true);
             });
             root.addView(powerCard);
+
+            // Save current ghost video to YouTube watch history section.
+            saveHistoryCard = new LinearLayout(context);
+            saveHistoryCard.setOrientation(LinearLayout.HORIZONTAL);
+            saveHistoryCard.setGravity(Gravity.CENTER_VERTICAL);
+            saveHistoryCard.setPadding(Dim.dp12, Dim.dp10, Dim.dp12, Dim.dp10);
+            LinearLayout.LayoutParams saveLp = new LinearLayout.LayoutParams(
+                    ViewGroup.LayoutParams.MATCH_PARENT, ViewGroup.LayoutParams.WRAP_CONTENT);
+            saveLp.bottomMargin = Dim.dp10;
+            saveHistoryCard.setLayoutParams(saveLp);
+
+            saveHistoryIcon = new ImageView(context);
+            saveHistoryIcon.setLayoutParams(new LinearLayout.LayoutParams(Dim.dp(22), Dim.dp(22)));
+            saveHistoryCard.addView(saveHistoryIcon);
+
+            LinearLayout saveTexts = new LinearLayout(context);
+            saveTexts.setOrientation(LinearLayout.VERTICAL);
+            LinearLayout.LayoutParams stLp = new LinearLayout.LayoutParams(0, ViewGroup.LayoutParams.WRAP_CONTENT, 1f);
+            stLp.leftMargin = Dim.dp10;
+            stLp.rightMargin = Dim.dp8;
+            saveTexts.setLayoutParams(stLp);
+
+            saveHistoryTitle = new TextView(context);
+            saveHistoryTitle.setTextColor(ThemeUtils.getAppForegroundColor());
+            saveHistoryTitle.setTextSize(13.5f);
+            saveHistoryTitle.setTypeface(null, Typeface.BOLD);
+            saveHistoryTitle.setMaxLines(1);
+            saveHistoryTitle.setEllipsize(TextUtils.TruncateAt.END);
+            saveTexts.addView(saveHistoryTitle);
+
+            saveHistorySub = new TextView(context);
+            saveHistorySub.setTextColor(GhostTheme.mutedText());
+            saveHistorySub.setTextSize(11.5f);
+            saveHistorySub.setMaxLines(1);
+            saveHistorySub.setEllipsize(TextUtils.TruncateAt.END);
+            saveTexts.addView(saveHistorySub);
+            saveHistoryCard.addView(saveTexts);
+
+            saveHistoryBtn = new TextView(context);
+            saveHistoryBtn.setTextSize(11.5f);
+            saveHistoryBtn.setTypeface(null, Typeface.BOLD);
+            saveHistoryBtn.setPadding(Dim.dp10, Dim.dp6, Dim.dp10, Dim.dp6);
+            saveHistoryBtn.setOnClickListener(v -> triggerSaveCurrentVideo(v));
+            saveHistoryCard.addView(saveHistoryBtn);
+            root.addView(saveHistoryCard);
 
             // Timer section.
             timerCard = new LinearLayout(context);
@@ -276,13 +360,155 @@ public final class GhostHistoryDialog {
             channelCard.addView(channelContent);
             root.addView(channelCard);
 
+            // Local Ghost history shortcut section.
+            localHistoryCard = new LinearLayout(context);
+            localHistoryCard.setOrientation(LinearLayout.HORIZONTAL);
+            localHistoryCard.setGravity(Gravity.CENTER_VERTICAL);
+            localHistoryCard.setPadding(Dim.dp12, Dim.dp10, Dim.dp12, Dim.dp10);
+            localHistoryCard.setBackground(GhostTheme.roundedRect(Dim.dp12, GhostTheme.cardSurface()));
+            LinearLayout.LayoutParams lhLp = new LinearLayout.LayoutParams(
+                    ViewGroup.LayoutParams.MATCH_PARENT, ViewGroup.LayoutParams.WRAP_CONTENT);
+            lhLp.topMargin = Dim.dp10;
+            localHistoryCard.setLayoutParams(lhLp);
+
+            ImageView historyIcon = new ImageView(context);
+            historyIcon.setLayoutParams(new LinearLayout.LayoutParams(Dim.dp(20), Dim.dp(20)));
+            setDrawable(historyIcon, "morphe_ghost_play_history");
+            historyIcon.setColorFilter(ThemeUtils.getAppForegroundColor(), PorterDuff.Mode.SRC_IN);
+            localHistoryCard.addView(historyIcon);
+
+            LinearLayout historyTexts = new LinearLayout(context);
+            historyTexts.setOrientation(LinearLayout.VERTICAL);
+            LinearLayout.LayoutParams htLp = new LinearLayout.LayoutParams(0, ViewGroup.LayoutParams.WRAP_CONTENT, 1f);
+            htLp.leftMargin = Dim.dp10;
+            htLp.rightMargin = Dim.dp8;
+            historyTexts.setLayoutParams(htLp);
+
+            TextView historyTitle = new TextView(context);
+            historyTitle.setText(str("morphe_ghost_play_history_title"));
+            historyTitle.setTextColor(ThemeUtils.getAppForegroundColor());
+            historyTitle.setTextSize(13.5f);
+            historyTitle.setTypeface(null, Typeface.BOLD);
+            historyTitle.setMaxLines(1);
+            historyTitle.setEllipsize(TextUtils.TruncateAt.END);
+            historyTexts.addView(historyTitle);
+
+            localHistorySub = new TextView(context);
+            localHistorySub.setTextColor(GhostTheme.mutedText());
+            localHistorySub.setTextSize(11.5f);
+            localHistorySub.setMaxLines(1);
+            localHistorySub.setEllipsize(TextUtils.TruncateAt.END);
+            historyTexts.addView(localHistorySub);
+            localHistoryCard.addView(historyTexts);
+
+            ImageView chevron = new ImageView(context);
+            chevron.setLayoutParams(new LinearLayout.LayoutParams(Dim.dp(16), Dim.dp(16)));
+            setDrawable(chevron, "morphe_ghost_play_chevron");
+            chevron.setColorFilter(GhostTheme.mutedText(), PorterDuff.Mode.SRC_IN);
+            localHistoryCard.addView(chevron);
+
+            localHistoryCard.setOnClickListener(v -> {
+                v.performHapticFeedback(HapticFeedbackConstants.CONTEXT_CLICK);
+                dialog.dismiss();
+                showHistoryDialog(context, null);
+            });
+            root.addView(localHistoryCard);
+
             renderAll(false);
         }
 
         private void renderAll(boolean animatePower) {
             renderPower(animatePower);
+            renderSaveToHistory();
             renderTimer();
             renderChannel();
+            renderLocalHistory();
+        }
+
+        private void renderSaveToHistory() {
+            if (!GhostPlayPatch.canSaveCurrentVideoToHistory()) {
+                saveHistoryCard.setVisibility(View.GONE);
+                return;
+            }
+            saveHistoryCard.setVisibility(View.VISIBLE);
+
+            String videoId = GhostPlayPatch.getCurrentVideoId();
+            String videoTitle = VideoInformation.getVideoTitle();
+            boolean saved = GhostPlayPatch.isVideoSavedToHistory(videoId);
+
+            saveHistorySub.setText(Utils.isNotEmpty(videoTitle) ? videoTitle : (videoId != null ? videoId : ""));
+
+            if (saved) {
+                saveHistoryCard.setBackground(GhostTheme.outlinedRect(
+                        Dim.dp12, GhostTheme.accentSoft(), Dim.dp(1), GhostTheme.accentBorder()));
+                setDrawable(saveHistoryIcon, "morphe_ghost_play_saved");
+                saveHistoryIcon.setColorFilter(GhostTheme.accent(), PorterDuff.Mode.SRC_IN);
+                saveHistoryTitle.setText(str("morphe_ghost_play_quick_saved_history_title"));
+                saveHistoryBtn.setText(str("morphe_ghost_play_quick_saved_btn"));
+                saveHistoryBtn.setTextColor(GhostTheme.accent());
+                saveHistoryBtn.setBackground(GhostTheme.outlinedRect(
+                        Dim.dp10, GhostTheme.accentSoft(), Dim.dp(1), GhostTheme.accentBorder()));
+                saveHistoryBtn.setEnabled(false);
+            } else if (savingCurrentVideo) {
+                saveHistoryCard.setBackground(GhostTheme.outlinedRect(
+                        Dim.dp12, GhostTheme.cardSurface(), Dim.dp(1), GhostTheme.accentBorder()));
+                setDrawable(saveHistoryIcon, "morphe_ghost_play_save_history");
+                saveHistoryIcon.setColorFilter(GhostTheme.accent(), PorterDuff.Mode.SRC_IN);
+                saveHistoryTitle.setText(str("morphe_ghost_play_quick_save_history_title"));
+                saveHistoryBtn.setText(str("morphe_ghost_play_quick_saving_btn"));
+                saveHistoryBtn.setTextColor(GhostTheme.mutedText());
+                saveHistoryBtn.setBackground(GhostTheme.roundedRect(Dim.dp10, GhostTheme.subtleSurface()));
+                saveHistoryBtn.setEnabled(false);
+            } else {
+                saveHistoryCard.setBackground(GhostTheme.outlinedRect(
+                        Dim.dp12, GhostTheme.cardSurface(), Dim.dp(1), GhostTheme.accentBorder()));
+                setDrawable(saveHistoryIcon, "morphe_ghost_play_save_history");
+                saveHistoryIcon.setColorFilter(GhostTheme.accent(), PorterDuff.Mode.SRC_IN);
+                saveHistoryTitle.setText(str("morphe_ghost_play_quick_save_history_title"));
+                saveHistoryBtn.setText(str("morphe_ghost_play_quick_save_btn"));
+                saveHistoryBtn.setTextColor(GhostTheme.onAccent());
+                saveHistoryBtn.setBackground(GhostTheme.morpheGradientRect(Dim.dp10));
+                saveHistoryBtn.setEnabled(true);
+            }
+        }
+
+        private void triggerSaveCurrentVideo(View view) {
+            if (savingCurrentVideo) return;
+            String videoId = GhostPlayPatch.getCurrentVideoId();
+            if (!Utils.isNotEmpty(videoId) || GhostPlayPatch.isVideoSavedToHistory(videoId)) {
+                return;
+            }
+            view.performHapticFeedback(HapticFeedbackConstants.CONTEXT_CLICK);
+            savingCurrentVideo = true;
+            renderSaveToHistory();
+
+            GhostPlayPatch.saveCurrentVideoToYouTubeHistory(marked -> {
+                savingCurrentVideo = false;
+                if (dialog.isShowing()) {
+                    renderSaveToHistory();
+                }
+                Utils.showSnackbarShort(str(marked
+                        ? "morphe_ghost_play_saved_to_history_toast"
+                        : "morphe_ghost_play_save_to_history_failed_toast"));
+            });
+        }
+
+        private void renderLocalHistory() {
+            int count = GhostHistoryStore.count();
+            if (!Settings.GHOST_PLAY_LOCAL_HISTORY.get() && count == 0) {
+                localHistoryCard.setVisibility(View.GONE);
+                return;
+            }
+            localHistoryCard.setVisibility(View.VISIBLE);
+            if (count == 0) {
+                localHistorySub.setText(str("morphe_ghost_play_history_empty"));
+            } else {
+                localHistorySub.setText(str(
+                        GhostPlayPatch.canSaveToYouTubeHistory()
+                                ? "morphe_ghost_play_quick_history_sub"
+                                : "morphe_ghost_play_quick_history_sub_signed_out",
+                        count));
+            }
         }
 
         private void renderPower(boolean animate) {
@@ -588,15 +814,15 @@ public final class GhostHistoryDialog {
             boolean hasEntries = !allEntries.isEmpty();
             String sizeText = GhostHistoryStore.getFormattedSize();
 
-            CustomDialog customDialog = new CustomDialog.Builder(context)
+            CustomDialog.Builder builder = new CustomDialog.Builder(context)
                     .setTitle(str("morphe_ghost_play_history_title"))
-                    .setMessage(hasEntries
-                            ? str("morphe_ghost_play_history_subtitle_size", allEntries.size(), sizeText)
-                            : str("morphe_ghost_play_history_empty"))
                     .setOkButton(str("morphe_settings_close"))
                     .setNeutralButton(hasEntries ? str("morphe_clear_all") : null,
-                            hasEntries ? () -> showClearHistoryConfirm(context, onDismiss) : null)
-                    .build();
+                            hasEntries ? () -> showClearHistoryConfirm(context, onDismiss) : null);
+            if (!hasEntries) {
+                builder.setMessage(str("morphe_ghost_play_history_empty"));
+            }
+            CustomDialog customDialog = builder.build();
             Dialog dialog = customDialog.getDialog();
             if (onDismiss != null) {
                 dialog.setOnDismissListener(d -> onDismiss.run());
@@ -605,6 +831,18 @@ public final class GhostHistoryDialog {
             if (hasEntries) {
                 LinearLayout container = new LinearLayout(context);
                 container.setOrientation(LinearLayout.VERTICAL);
+
+                // Placed directly in the content container instead of Builder.setMessage,
+                // which wraps the message in a weighted ScrollView and steals height from the list.
+                TextView subtitleView = new TextView(context);
+                subtitleView.setText(str("morphe_ghost_play_history_subtitle_size", allEntries.size(), sizeText));
+                subtitleView.setTextColor(GhostTheme.mutedText());
+                subtitleView.setTextSize(12.5f);
+                LinearLayout.LayoutParams subLp = new LinearLayout.LayoutParams(
+                        ViewGroup.LayoutParams.MATCH_PARENT, ViewGroup.LayoutParams.WRAP_CONTENT);
+                subLp.bottomMargin = Dim.dp8;
+                subtitleView.setLayoutParams(subLp);
+                container.addView(subtitleView);
 
                 EditText filterInput = CustomDialog.createEditText(context);
                 filterInput.setHint(str("morphe_ghost_play_history_search_hint"));
@@ -617,6 +855,9 @@ public final class GhostHistoryDialog {
                 container.addView(filterInput);
 
                 List<GhostHistoryStore.Entry> filtered = new ArrayList<>(allEntries);
+                Set<String> savingVideoIds = new HashSet<>();
+                boolean canSaveToYouTube = GhostPlayPatch.canSaveToYouTubeHistory();
+
                 TextView emptyView = new TextView(context);
                 emptyView.setText(str("morphe_ghost_play_history_no_match"));
                 emptyView.setTextColor(GhostTheme.mutedText());
@@ -625,14 +866,44 @@ public final class GhostHistoryDialog {
                 emptyView.setPadding(Dim.dp12, Dim.dp20, Dim.dp12, Dim.dp20);
                 emptyView.setVisibility(View.GONE);
 
-                HistoryAdapter adapter = new HistoryAdapter(context, filtered);
+                HistoryAdapter[] adapterRef = new HistoryAdapter[1];
+                HistoryAdapter adapter = new HistoryAdapter(
+                        context,
+                        filtered,
+                        canSaveToYouTube,
+                        savingVideoIds,
+                        entry -> {
+                            String videoId = entry.videoId();
+                            if (savingVideoIds.contains(videoId)
+                                    || entry.savedToYouTube()
+                                    || GhostPlayPatch.isVideoSavedToHistory(videoId)) {
+                                return;
+                            }
+                            savingVideoIds.add(videoId);
+                            if (adapterRef[0] != null) {
+                                adapterRef[0].notifyDataSetChanged();
+                            }
+                            GhostPlayPatch.saveVideoToYouTubeHistory(videoId, entry.positionMs(), marked -> {
+                                savingVideoIds.remove(videoId);
+                                if (marked) {
+                                    markEntrySaved(allEntries, videoId);
+                                    markEntrySaved(filtered, videoId);
+                                }
+                                if (dialog.isShowing() && adapterRef[0] != null) {
+                                    adapterRef[0].notifyDataSetChanged();
+                                }
+                                Utils.showSnackbarShort(str(marked
+                                        ? "morphe_ghost_play_saved_to_history_toast"
+                                        : "morphe_ghost_play_save_to_history_failed_toast"));
+                            });
+                        }
+                );
+                adapterRef[0] = adapter;
                 ListView listView = new ListView(context);
                 listView.setDivider(null);
                 listView.setDividerHeight(Dim.dp6);
-                listView.setLayoutParams(new LinearLayout.LayoutParams(
-                        ViewGroup.LayoutParams.MATCH_PARENT,
-                        Math.min(Dim.dp(340), Math.max(Dim.dp(140), allEntries.size() * Dim.dp(74)))
-                ));
+                listView.setLayoutParams(new FrameLayout.LayoutParams(
+                        ViewGroup.LayoutParams.MATCH_PARENT, ViewGroup.LayoutParams.MATCH_PARENT));
                 listView.setAdapter(adapter);
                 listView.setOnItemClickListener((parent, view, position, id) -> {
                     if (position < 0 || position >= filtered.size()) return;
@@ -652,8 +923,12 @@ public final class GhostHistoryDialog {
                     return true;
                 });
 
-                container.addView(listView);
-                container.addView(emptyView);
+                FrameLayout listContainer = new FrameLayout(context);
+                listContainer.setLayoutParams(new LinearLayout.LayoutParams(
+                        ViewGroup.LayoutParams.MATCH_PARENT, 0, 1f));
+                listContainer.addView(listView);
+                listContainer.addView(emptyView);
+                container.addView(listContainer);
 
                 filterInput.addTextChangedListener(new TextWatcher() {
                     @Override public void beforeTextChanged(CharSequence s, int start, int count, int after) {}
@@ -672,10 +947,12 @@ public final class GhostHistoryDialog {
                     }
                 });
 
-                customDialog.addContent(container);
+                customDialog.addContent(container, new LinearLayout.LayoutParams(
+                        ViewGroup.LayoutParams.MATCH_PARENT, 0, 1f));
+                customDialog.showFullHeight(true);
+            } else {
+                dialog.show();
             }
-
-            dialog.show();
         } catch (Exception ex) {
             Logger.printException(() -> "showHistoryDialog failure", ex);
         }
@@ -687,6 +964,7 @@ public final class GhostHistoryDialog {
                 .setMessage(str("morphe_ghost_play_history_clear_confirm_message"))
                 .setOkButton(str("morphe_clear_all"), () -> {
                     GhostHistoryStore.clear();
+                    thumbnailCache.clear();
                     Utils.showSnackbarShort(str("morphe_ghost_play_history_cleared_toast"));
                     if (onCleared != null) onCleared.run();
                 })
@@ -694,13 +972,104 @@ public final class GhostHistoryDialog {
                 .show();
     }
 
+    private static void markEntrySaved(List<GhostHistoryStore.Entry> list, String videoId) {
+        for (int i = 0; i < list.size(); i++) {
+            GhostHistoryStore.Entry e = list.get(i);
+            if (e.videoId().equals(videoId) && !e.savedToYouTube()) {
+                list.set(i, e.withSavedToYouTube(true));
+            }
+        }
+    }
+
+    private static void bindThumbnail(
+            String videoId,
+            ImageView thumbImage,
+            ImageView placeholder
+    ) {
+        thumbImage.setTag(videoId);
+        Bitmap cached = thumbnailCache.get(videoId);
+        if (cached != null) {
+            thumbImage.setImageBitmap(cached);
+            placeholder.setVisibility(View.GONE);
+            return;
+        }
+
+        thumbImage.setImageDrawable(null);
+        placeholder.setVisibility(View.VISIBLE);
+
+        if (!thumbnailInFlight.add(videoId)) {
+            return;
+        }
+        WeakReference<ImageView> imageRef = new WeakReference<>(thumbImage);
+        WeakReference<ImageView> placeholderRef = new WeakReference<>(placeholder);
+        Utils.runOnBackgroundThread(() -> {
+            Bitmap loaded = downloadThumbnail(videoId);
+            thumbnailInFlight.remove(videoId);
+            if (loaded == null) {
+                return;
+            }
+            thumbnailCache.put(videoId, loaded);
+            Utils.runOnMainThread(() -> {
+                ImageView iv = imageRef.get();
+                if (iv != null && videoId.equals(iv.getTag())) {
+                    iv.setImageBitmap(loaded);
+                    ImageView ph = placeholderRef.get();
+                    if (ph != null) {
+                        ph.setVisibility(View.GONE);
+                    }
+                }
+            });
+        });
+    }
+
+    @Nullable
+    private static Bitmap downloadThumbnail(String videoId) {
+        HttpURLConnection connection = null;
+        try {
+            connection = Requester.openConnection("https://i.ytimg.com/vi/" + videoId + "/mqdefault.jpg");
+            connection.setConnectTimeout(THUMBNAIL_TIMEOUT_MS);
+            connection.setReadTimeout(THUMBNAIL_TIMEOUT_MS);
+            if (connection.getResponseCode() != HttpURLConnection.HTTP_OK) {
+                return null;
+            }
+            BitmapFactory.Options opts = new BitmapFactory.Options();
+            opts.inPreferredConfig = Bitmap.Config.RGB_565;
+            try (InputStream stream = connection.getInputStream()) {
+                return BitmapFactory.decodeStream(stream, null, opts);
+            }
+        } catch (Exception ex) {
+            Logger.printDebug(() -> "Thumbnail load failed for " + videoId + ": " + ex.getMessage());
+            return null;
+        } finally {
+            if (connection != null) {
+                connection.disconnect();
+            }
+        }
+    }
+
+    private interface OnSaveHistoryClickListener {
+        void onSaveClick(GhostHistoryStore.Entry entry);
+    }
+
     private static final class HistoryAdapter extends BaseAdapter {
         private final Context context;
         private final List<GhostHistoryStore.Entry> items;
+        private final boolean canSaveToYouTube;
+        private final Set<String> savingVideoIds;
+        private final OnSaveHistoryClickListener saveListener;
 
-        HistoryAdapter(Context context, List<GhostHistoryStore.Entry> items) {
+        HistoryAdapter(
+                Context context,
+                List<GhostHistoryStore.Entry> items,
+                boolean canSaveToYouTube,
+                Set<String> savingVideoIds,
+                OnSaveHistoryClickListener saveListener
+        ) {
             this.context = context;
             this.items = items;
+            this.canSaveToYouTube = canSaveToYouTube;
+            this.savingVideoIds = savingVideoIds;
+            this.saveListener = saveListener;
         }
 
         @Override
@@ -724,31 +1093,60 @@ public final class GhostHistoryDialog {
             View row;
             if (convertView == null) {
                 LinearLayout layout = new LinearLayout(context);
-                layout.setOrientation(LinearLayout.VERTICAL);
-                layout.setPadding(Dim.dp12, Dim.dp10, Dim.dp12, Dim.dp10);
+                layout.setOrientation(LinearLayout.HORIZONTAL);
+                layout.setGravity(Gravity.CENTER_VERTICAL);
+                layout.setPadding(Dim.dp(9), Dim.dp8, Dim.dp(9), Dim.dp8);
                 layout.setBackground(GhostTheme.roundedRect(Dim.dp10, GhostTheme.cardSurface()));
 
-                TextView titleView = new TextView(context);
-                titleView.setTextColor(ThemeUtils.getAppForegroundColor());
-                titleView.setTextSize(13.5f);
-                titleView.setTypeface(null, Typeface.BOLD);
-                titleView.setMaxLines(2);
-                titleView.setEllipsize(TextUtils.TruncateAt.END);
-                layout.addView(titleView);
+                // 16:9 thumbnail with rounded clip, duration badge, and bottom progress bar.
+                FrameLayout thumbFrame = new FrameLayout(context);
+                thumbFrame.setLayoutParams(new LinearLayout.LayoutParams(Dim.dp(84), Dim.dp(47)));
+                thumbFrame.setBackground(GhostTheme.outlinedRect(
+                        Dim.dp(7), GhostTheme.subtleSurface(), Dim.dp(1), GhostTheme.subtleBorder()));
+                final float thumbRadius = Dim.dp(7);
+                thumbFrame.setOutlineProvider(new ViewOutlineProvider() {
+                    @Override
+                    public void getOutline(View view, Outline outline) {
+                        outline.setRoundRect(0, 0, view.getWidth(), view.getHeight(), thumbRadius);
+                    }
+                });
+                thumbFrame.setClipToOutline(true);
 
-                TextView metaView = new TextView(context);
-                metaView.setTextColor(GhostTheme.mutedText());
-                metaView.setTextSize(11.5f);
-                metaView.setPadding(0, Dim.dp2, 0, Dim.dp4);
-                metaView.setMaxLines(1);
-                metaView.setEllipsize(TextUtils.TruncateAt.END);
-                layout.addView(metaView);
+                ImageView placeholder = new ImageView(context);
+                placeholder.setLayoutParams(new FrameLayout.LayoutParams(
+                        Dim.dp(20), Dim.dp(20), Gravity.CENTER));
+                setDrawable(placeholder, "morphe_ghost_play_thumb_placeholder");
+                placeholder.setColorFilter(
+                        GhostTheme.adjustAlpha(ThemeUtils.getAppForegroundColor(), 0.30f),
+                        PorterDuff.Mode.SRC_IN);
+                thumbFrame.addView(placeholder);
+
+                ImageView thumbImage = new ImageView(context);
+                thumbImage.setLayoutParams(new FrameLayout.LayoutParams(
+                        ViewGroup.LayoutParams.MATCH_PARENT, ViewGroup.LayoutParams.MATCH_PARENT));
+                thumbImage.setScaleType(ImageView.ScaleType.CENTER_CROP);
+                thumbFrame.addView(thumbImage);
+
+                TextView durationBadge = new TextView(context);
+                durationBadge.setTextColor(Color.WHITE);
+                durationBadge.setTextSize(9f);
+                durationBadge.setTypeface(null, Typeface.BOLD);
+                durationBadge.setPadding(Dim.dp4, Dim.dp(1), Dim.dp4, Dim.dp(1));
+                durationBadge.setBackground(GhostTheme.roundedRect(Dim.dp(3), 0xC8000000));
+                FrameLayout.LayoutParams durLp = new FrameLayout.LayoutParams(
+                        ViewGroup.LayoutParams.WRAP_CONTENT,
+                        ViewGroup.LayoutParams.WRAP_CONTENT,
+                        Gravity.BOTTOM | Gravity.END);
+                durLp.rightMargin = Dim.dp(3);
+                durLp.bottomMargin = Dim.dp(5);
+                durationBadge.setLayoutParams(durLp);
+                thumbFrame.addView(durationBadge);
 
                 LinearLayout track = new LinearLayout(context);
                 track.setOrientation(LinearLayout.HORIZONTAL);
-                track.setLayoutParams(new LinearLayout.LayoutParams(
-                        ViewGroup.LayoutParams.MATCH_PARENT, Dim.dp(3)));
-                track.setBackgroundColor(GhostTheme.adjustAlpha(ThemeUtils.getAppForegroundColor(), 0.16f));
+                track.setLayoutParams(new FrameLayout.LayoutParams(
+                        ViewGroup.LayoutParams.MATCH_PARENT, Dim.dp(3), Gravity.BOTTOM));
+                track.setBackgroundColor(0x73000000);
 
                 View fill = new View(context);
                 fill.setBackgroundColor(GhostTheme.accent());
@@ -756,9 +1154,49 @@ public final class GhostHistoryDialog {
 
                 View rest = new View(context);
                 track.addView(rest);
-                layout.addView(track);
+                thumbFrame.addView(track);
 
-                holder = new RowHolder(titleView, metaView, track, fill, rest);
+                layout.addView(thumbFrame);
+
+                // Middle text column.
+                LinearLayout textCol = new LinearLayout(context);
+                textCol.setOrientation(LinearLayout.VERTICAL);
+                LinearLayout.LayoutParams textLp = new LinearLayout.LayoutParams(
+                        0, ViewGroup.LayoutParams.WRAP_CONTENT, 1f);
+                textLp.leftMargin = Dim.dp(9);
+                textLp.rightMargin = Dim.dp8;
+                textCol.setLayoutParams(textLp);
+
+                TextView titleView = new TextView(context);
+                titleView.setTextColor(ThemeUtils.getAppForegroundColor());
+                titleView.setTextSize(12.5f);
+                titleView.setTypeface(null, Typeface.BOLD);
+                titleView.setMaxLines(2);
+                titleView.setEllipsize(TextUtils.TruncateAt.END);
+                textCol.addView(titleView);
+
+                TextView metaView = new TextView(context);
+                metaView.setTextColor(GhostTheme.mutedText());
+                metaView.setTextSize(11f);
+                metaView.setPadding(0, Dim.dp(3), 0, 0);
+                metaView.setMaxLines(1);
+                metaView.setEllipsize(TextUtils.TruncateAt.END);
+                textCol.addView(metaView);
+
+                layout.addView(textCol);
+
+                // Right action button: save this video to YouTube watch history.
+                ImageView saveBtn = new ImageView(context);
+                saveBtn.setLayoutParams(new LinearLayout.LayoutParams(Dim.dp(34), Dim.dp(34)));
+                saveBtn.setPadding(Dim.dp8, Dim.dp8, Dim.dp8, Dim.dp8);
+                saveBtn.setScaleType(ImageView.ScaleType.FIT_CENTER);
+                saveBtn.setFocusable(false);
+                saveBtn.setFocusableInTouchMode(false);
+                layout.addView(saveBtn);
+
+                holder = new RowHolder(
+                        thumbImage, placeholder, durationBadge,
+                        titleView, metaView, track, fill, rest, saveBtn);
                 layout.setTag(holder);
                 row = layout;
             } else {
@@ -767,6 +1205,15 @@ public final class GhostHistoryDialog {
             }
 
             GhostHistoryStore.Entry entry = items.get(position);
+            bindThumbnail(entry.videoId(), holder.thumbImage, holder.placeholder);
+
+            if (entry.durationMs() > 0L) {
+                holder.durationBadge.setVisibility(View.VISIBLE);
+                holder.durationBadge.setText(formatDuration(entry.durationMs()));
+            } else {
+                holder.durationBadge.setVisibility(View.GONE);
+            }
+
             holder.titleView.setText(entry.title().isEmpty() ? entry.videoId() : entry.title());
 
             StringBuilder meta = new StringBuilder();
@@ -776,9 +1223,6 @@ public final class GhostHistoryDialog {
             if (entry.positionMs() > 0L) {
                 if (Utils.isNotEmpty(meta)) meta.append(" · ");
                 meta.append(formatDuration(entry.positionMs()));
-                if (entry.durationMs() > 0L) {
-                    meta.append(" / ").append(formatDuration(entry.durationMs()));
-                }
             }
             holder.metaView.setText(meta.toString());
 
@@ -791,16 +1235,50 @@ public final class GhostHistoryDialog {
                 holder.track.setVisibility(View.GONE);
             }
 
+            if (!canSaveToYouTube) {
+                holder.saveBtn.setVisibility(View.GONE);
+            } else {
+                holder.saveBtn.setVisibility(View.VISIBLE);
+                boolean saved = entry.savedToYouTube() || GhostPlayPatch.isVideoSavedToHistory(entry.videoId());
+                boolean saving = savingVideoIds.contains(entry.videoId());
+                if (saved) {
+                    setDrawable(holder.saveBtn, "morphe_ghost_play_saved");
+                    holder.saveBtn.setColorFilter(GhostTheme.accent(), PorterDuff.Mode.SRC_IN);
+                    holder.saveBtn.setBackground(GhostTheme.outlinedRect(
+                            Dim.dp10, GhostTheme.accentSoft(), Dim.dp(1), GhostTheme.accentBorder()));
+                    holder.saveBtn.setAlpha(1f);
+                    holder.saveBtn.setContentDescription(str("morphe_ghost_play_history_saved_cd"));
+                    holder.saveBtn.setOnClickListener(null);
+                    holder.saveBtn.setClickable(false);
+                } else {
+                    setDrawable(holder.saveBtn, "morphe_ghost_play_save_history");
+                    holder.saveBtn.setColorFilter(ThemeUtils.getAppForegroundColor(), PorterDuff.Mode.SRC_IN);
+                    holder.saveBtn.setBackground(GhostTheme.outlinedRect(
+                            Dim.dp10, GhostTheme.subtleSurface(), Dim.dp(1), GhostTheme.accentBorder()));
+                    holder.saveBtn.setAlpha(saving ? 0.45f : 1f);
+                    holder.saveBtn.setContentDescription(str("morphe_ghost_play_history_save_cd"));
+                    holder.saveBtn.setClickable(!saving);
+                    holder.saveBtn.setOnClickListener(saving ? null : v -> {
+                        v.performHapticFeedback(HapticFeedbackConstants.CONTEXT_CLICK);
+                        saveListener.onSaveClick(entry);
+                    });
+                }
+            }
+
             return row;
         }
     }
 
     private record RowHolder(
+            ImageView thumbImage,
+            ImageView placeholder,
+            TextView durationBadge,
             TextView titleView,
             TextView metaView,
             LinearLayout track,
             View fill,
-            View rest
+            View rest,
+            ImageView saveBtn
     ) {}
 
     static String formatDuration(long millis) {
