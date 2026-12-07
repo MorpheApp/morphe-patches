@@ -198,18 +198,27 @@ public final class LyricsShareCardRenderer {
             @Nullable String bgAfterText,
             boolean isRightAligned,
             boolean isRtl,
-            boolean isCentered
+            boolean isCentered,
+            int duetColor
     ) {
         ShareLineEntry(String originalText, @Nullable String romanizationText,
                        @Nullable String translationText, @Nullable String bgBeforeText,
                        @Nullable String bgAfterText, boolean isRightAligned, boolean isRtl) {
             this(originalText, romanizationText, translationText, bgBeforeText, bgAfterText,
-                    isRightAligned, isRtl, false);
+                    isRightAligned, isRtl, false, 0);
+        }
+
+        ShareLineEntry(String originalText, @Nullable String romanizationText,
+                       @Nullable String translationText, @Nullable String bgBeforeText,
+                       @Nullable String bgAfterText, boolean isRightAligned, boolean isRtl,
+                       boolean isCentered) {
+            this(originalText, romanizationText, translationText, bgBeforeText, bgAfterText,
+                    isRightAligned, isRtl, isCentered, 0);
         }
 
         static ShareLineEntry plain(String text) {
             return new ShareLineEntry(text, null, null, null, null, false,
-                    ScriptDetector.isLineRtl(text), false);
+                    ScriptDetector.isLineRtl(text), false, 0);
         }
 
         boolean hasBgVocals() {
@@ -1001,31 +1010,46 @@ public final class LyricsShareCardRenderer {
         paint.setLetterSpacing(LyricsViewSupport.lineLetterSpacing(sampleOrig, fontSizeLogicalSp));
 
         int transColor = withAlpha(palette.secondaryTextColor(), 0xD8);
+        boolean lightSolidCard = options.backgroundMode() == BackgroundMode.SOLID_COLOR
+                && isLightColor(palette.backgroundColor());
         for (int i = 0; i < entries.size(); i++) {
             ShareLineEntry e = entries.get(i);
             SpannableStringBuilder sb = new SpannableStringBuilder();
+            boolean useDuetColor = e.duetColor() != 0 && options.textColor() == null;
+            int rawDuet = e.duetColor();
+            if (useDuetColor && lightSolidCard && isLightColor(rawDuet)) {
+                rawDuet = darkenColor(rawDuet, 0.42f);
+            }
+            int entryMainColor = useDuetColor ? rawDuet : palette.textColor();
+            int entrySecondaryColor = useDuetColor ? withAlpha(entryMainColor, 0xCC) : palette.secondaryTextColor();
+            int entryTransColor = useDuetColor ? withAlpha(entryMainColor, 0xD8) : transColor;
 
             if (options.includeBgVocals() && e.bgBeforeText() != null && !e.bgBeforeText().trim().isEmpty()) {
-                appendStyledSubLine(sb, e.bgBeforeText().trim(), 0.80f, palette.secondaryTextColor(), false);
+                appendStyledSubLine(sb, e.bgBeforeText().trim(), 0.80f, entrySecondaryColor, false);
             }
             if (!e.originalText().isEmpty()) {
                 if (sb.length() > 0) sb.append('\n');
+                int mainStart = sb.length();
                 sb.append(e.originalText());
+                if (useDuetColor) {
+                    sb.setSpan(new ForegroundColorSpan(entryMainColor), mainStart, sb.length(),
+                            Spanned.SPAN_EXCLUSIVE_EXCLUSIVE);
+                }
             }
             if (options.includeBgVocals() && e.bgAfterText() != null && !e.bgAfterText().trim().isEmpty()) {
-                appendStyledSubLine(sb, e.bgAfterText().trim(), 0.80f, palette.secondaryTextColor(), false);
+                appendStyledSubLine(sb, e.bgAfterText().trim(), 0.80f, entrySecondaryColor, false);
             }
 
             String roma = (options.includeRomaji() && e.hasRomanization()) ? e.romanizationText().trim() : null;
             String trans = (options.includeTranslation() && e.hasTranslation()) ? e.translationText().trim() : null;
             if (options.swapTransRoma()) {
-                if (trans != null) appendStyledSubLine(sb, trans, 0.75f, transColor, false);
+                if (trans != null) appendStyledSubLine(sb, trans, 0.75f, entryTransColor, false);
                 if (roma != null)
-                    appendStyledSubLine(sb, roma, 0.73f, palette.secondaryTextColor(), false);
+                    appendStyledSubLine(sb, roma, 0.73f, entrySecondaryColor, false);
             } else {
                 if (roma != null)
-                    appendStyledSubLine(sb, roma, 0.73f, palette.secondaryTextColor(), false);
-                if (trans != null) appendStyledSubLine(sb, trans, 0.75f, transColor, false);
+                    appendStyledSubLine(sb, roma, 0.73f, entrySecondaryColor, false);
+                if (trans != null) appendStyledSubLine(sb, trans, 0.75f, entryTransColor, false);
             }
 
             if (sb.length() == 0) {

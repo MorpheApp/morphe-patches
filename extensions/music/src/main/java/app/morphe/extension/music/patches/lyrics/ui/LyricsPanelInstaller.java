@@ -232,6 +232,8 @@ public final class LyricsPanelInstaller {
                     || Settings.LYRICS_FULLSCREEN_TEXT_COLOR_SLOT.key.equals(key)
                     || Settings.LYRICS_FULLSCREEN_CUSTOM_TEXT_COLOR.key.equals(key)) {
                 panelView.applyFullscreenTextColorSetting();
+            } else if (LyricsDuetColors.isSettingKey(key)) {
+                panelView.applyDuetColorSettings();
             } else if (Settings.LYRICS_TEXT_SIZE.key.equals(key)
                     || Settings.LYRICS_LINE_SCALE.key.equals(key)) {
                 panelView.applyTextSize();
@@ -287,7 +289,8 @@ public final class LyricsPanelInstaller {
                 || Settings.LYRICS_SB_MATCHING.key.equals(key)
                 || Settings.LYRICS_TRANSLATE_ONLY.key.equals(key)
                 || Settings.LYRICS_ROMANIZE_ONLY.key.equals(key)
-                || Settings.LYRICS_SWAP_TRANS_ROMA.key.equals(key);
+                || Settings.LYRICS_SWAP_TRANS_ROMA.key.equals(key)
+                || LyricsDuetColors.isSettingKey(key);
     }
 
     private static boolean affectsPlayerLiveLyricsDerived(String key) {

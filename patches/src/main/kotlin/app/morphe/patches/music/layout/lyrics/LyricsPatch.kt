@@ -122,6 +122,7 @@ val lyricsPatch = patch(
                 copyResources(
                     "lyricsfullscreenbutton",
                     ResourceGroup("drawable",
+                        "morphe_duet_swap.xml",
                         "morphe_fullscreen_enter.xml",
                         "morphe_fullscreen_exit.xml")
                 )
@@ -275,6 +276,14 @@ val lyricsPatch = patch(
                         titleKey = "morphe_music_lyrics_text_color_title",
                         summaryKey = "morphe_music_lyrics_text_color_summary",
                         tag = "app.morphe.extension.music.settings.preference.LyricsTextColorPreference",
+                        selectable = true,
+                        dependency = "morphe_music_lyrics_enabled"
+                    ),
+                    NonInteractivePreference(
+                        key = "morphe_music_lyrics_duet_colors_enabled",
+                        titleKey = "morphe_music_lyrics_duet_colors_title",
+                        summaryKey = "morphe_music_lyrics_duet_colors_summary",
+                        tag = "app.morphe.extension.music.settings.preference.LyricsDuetColorsPreference",
                         selectable = true,
                         dependency = "morphe_music_lyrics_enabled"
                     ),

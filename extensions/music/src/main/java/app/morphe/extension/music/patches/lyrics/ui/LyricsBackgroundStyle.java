@@ -331,6 +331,32 @@ public final class LyricsBackgroundStyle {
                 && isLightColor(surfaceSolidColor(fullscreen, ThemeUtils.getAppBackgroundColor()));
     }
 
+    /** Resolved preview backdrop state shared across lyrics appearance dialogs. */
+    public record PreviewBackground(
+            boolean useDynamicBlur,
+            boolean animateBlur,
+            @Nullable Drawable drawable,
+            boolean lightSolidBackground) {
+    }
+
+    public static PreviewBackground resolvePreviewBackground(Context appContext, boolean fullscreen) {
+        BackgroundMode mode = savedSurfaceMode(fullscreen);
+        boolean dynamicBlur = isDynamicBlurEnabled(fullscreen);
+        boolean animateBlur = isDynamicBlurAnimated(fullscreen);
+        boolean useDynamic = dynamicBlur
+                && (mode == BackgroundMode.BLUR_MESH
+                        || (mode == BackgroundMode.ALBUM_COVER && !hasAvailableArtwork()));
+        int solidArgb = savedSurfaceColorSlot(fullscreen) == 0
+                ? albumBackgroundColor()
+                : surfaceSolidColor(fullscreen, albumBackgroundColor());
+        boolean lightSolid = mode == BackgroundMode.SOLID_COLOR && isLightColor(solidArgb);
+        Drawable drawable = useDynamic
+                ? null
+                : createPanelPreviewDrawable(
+                        mode, dynamicBlur, solidArgb, getCachedSurfacePhoto(appContext, fullscreen));
+        return new PreviewBackground(useDynamic, animateBlur, drawable, lightSolid);
+    }
+
     /** {@return the saved text colour of the panel or fullscreen surface} */
     static int resolveSurfaceTextColor(boolean fullscreen) {
         return resolveTextColor(savedTextColorSlot(fullscreen), savedCustomTextColor(fullscreen),

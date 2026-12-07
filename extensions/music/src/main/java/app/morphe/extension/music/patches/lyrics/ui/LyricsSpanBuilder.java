@@ -200,6 +200,16 @@ public final class LyricsSpanBuilder {
                                      List<String> translatedLines,
                                      OnlyModeState.Mode onlyMode, Paint basePaint,
                                      boolean isRightAligned, boolean embeddedReading) {
+        return buildLineText(line, timings, index, perWordRomaji, romanizedLines,
+                translatedLines, onlyMode, basePaint, isRightAligned, embeddedReading, 0);
+    }
+
+    static BuildResult buildLineText(LyricsLine line, List<WordTiming> timings, int index,
+                                     boolean perWordRomaji, List<LyricsLine> romanizedLines,
+                                     List<String> translatedLines,
+                                     OnlyModeState.Mode onlyMode, Paint basePaint,
+                                     boolean isRightAligned, boolean embeddedReading,
+                                     int baseColorOverride) {
         Paint.FontMetricsInt baseFm = new Paint.FontMetricsInt();
         basePaint.getFontMetricsInt(baseFm);
         String original = LyricsTextUtils.displayLineText(line);
@@ -264,7 +274,7 @@ public final class LyricsSpanBuilder {
                 applySpans(dual, Collections.emptyList(), 0, smallStart - 1,
                         smallIsRoma ? -1 : smallStart, smallIsRoma ? -1 : smallEnd,
                         smallIsRoma ? smallStart : -1, smallIsRoma ? smallEnd : -1,
-                        isRightAligned, centered, false);
+                        isRightAligned, centered, false, baseColorOverride);
             } else {
                 boolean isRtl = isRtlText(dual);
                 dual.setSpan(new AlignmentSpan.Standard(
@@ -347,11 +357,14 @@ public final class LyricsSpanBuilder {
         ForegroundColorSpan unsungSpan = applySpans(text,
                 activeTimings,
                 originalStart, originalEnd, romaStart, romaEnd, transStart, transEnd,
-                isRightAligned, centered, hasActiveWordTimings);
+                isRightAligned, centered, hasActiveWordTimings, baseColorOverride);
         final int splitOffset = (!swap && romaStart >= 0 && transStart > romaStart) ? transStart : -1;
         attachUniformSpacing(text, spacing, splitOffset);
         if (rubyStart >= 0 && rubyEnd > rubyStart) {
-            text.setSpan(new ForegroundColorSpan(LyricsColors.secondaryTextColor()),
+            int rubyColor = baseColorOverride != 0
+                    ? LyricsDuetColors.toSecondaryColor(baseColorOverride)
+                    : LyricsColors.secondaryTextColor();
+            text.setSpan(new ForegroundColorSpan(rubyColor),
                     rubyStart, rubyEnd, Spanned.SPAN_EXCLUSIVE_EXCLUSIVE);
         }
         return new BuildResult(text, unsungSpan, transStart, transEnd, romaStart, romaEnd,
@@ -473,18 +486,20 @@ public final class LyricsSpanBuilder {
     private static ForegroundColorSpan applySpans(SpannableString text, List<WordTiming> timings,
                                                   int originalStart, int originalEnd,
                                                   int romaStart, int romaEnd, int transStart, int transEnd,
-                                                  boolean isRightAligned, boolean centered, boolean applyKaraoke) {
+                                                  boolean isRightAligned, boolean centered, boolean applyKaraoke,
+                                                  int baseColorOverride) {
+        final int lineRgb = (baseColorOverride != 0 ? baseColorOverride : LyricsColors.lineTextColor()) | 0xFF000000;
         ForegroundColorSpan unsungSpan = null;
         if (romaStart >= 0 && romaEnd > romaStart) {
             text.setSpan(new RelativeSizeSpan(TRANSLATION_RELATIVE_SIZE), romaStart, romaEnd,
                     Spanned.SPAN_EXCLUSIVE_EXCLUSIVE);
-            text.setSpan(new ForegroundColorSpan(LyricsColors.lineTextColor() | 0xFF000000),
+            text.setSpan(new ForegroundColorSpan(lineRgb),
                     romaStart, romaEnd, Spanned.SPAN_EXCLUSIVE_EXCLUSIVE);
         }
         if (transStart >= 0 && transEnd > transStart) {
             text.setSpan(new RelativeSizeSpan(TRANSLATION_RELATIVE_SIZE), transStart, transEnd,
                     Spanned.SPAN_EXCLUSIVE_EXCLUSIVE);
-            text.setSpan(new ForegroundColorSpan(LyricsColors.lineTextColor() | 0xFF000000),
+            text.setSpan(new ForegroundColorSpan(lineRgb),
                     transStart, transEnd, Spanned.SPAN_EXCLUSIVE_EXCLUSIVE);
         }
 
@@ -492,7 +507,9 @@ public final class LyricsSpanBuilder {
         // its source has nothing real to sweep through. Synthesised timings still fill the word
         // spans for snap alignment and romanization, but they must not drive the highlight.
         if (Settings.LYRICS_WORD_SYNC.get() && !timings.isEmpty() && applyKaraoke) {
-            int unsung = LyricsColors.unsungWordColor() | 0xFF000000;
+            int unsung = baseColorOverride != 0
+                    ? lineRgb
+                    : (LyricsColors.unsungWordColor() | 0xFF000000);
             unsungSpan = new ForegroundColorSpan(unsung);
             text.setSpan(unsungSpan, originalStart, originalEnd,
                     Spanned.SPAN_EXCLUSIVE_EXCLUSIVE);

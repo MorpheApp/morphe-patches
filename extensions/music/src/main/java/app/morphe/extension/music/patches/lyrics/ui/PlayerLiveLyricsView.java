@@ -55,6 +55,7 @@ import app.morphe.extension.music.patches.lyrics.model.LyricsLine;
 import app.morphe.extension.music.patches.lyrics.model.LyricsTextFormatter;
 import app.morphe.extension.music.patches.lyrics.model.TrackInfo;
 import app.morphe.extension.music.patches.lyrics.romanizers.ScriptDetector;
+import app.morphe.extension.music.patches.lyrics.storage.TrackDuetSwapStore;
 import app.morphe.extension.music.patches.lyrics.ui.GapLineView.GapInterval;
 import app.morphe.extension.music.patches.lyrics.ui.LyricsGlyphMaskCache.ClusterMaskCache;
 import app.morphe.extension.music.patches.lyrics.ui.PlayerLiveLyricsSupport.DotPhase;
@@ -181,6 +182,8 @@ public final class PlayerLiveLyricsView extends View
     @Nullable
     private Lyrics currentLyrics;
     @Nullable
+    private LyricsDuetColors.DuetPlan duetPlan;
+    @Nullable
     private Lyrics derivedForLyrics;
     private boolean requestedTranslation;
     private boolean requestedRomanization;
@@ -272,6 +275,7 @@ public final class PlayerLiveLyricsView extends View
     private GapKind lastGapKind = GapKind.NONE;
     private String lastGapLabel = "";
 
+    private int defaultForegroundRgb = 0xFFFFFF;
     private int foregroundRgb = 0xFFFFFF;
     private boolean launchAvailable = true;
     private boolean launchFailedForTrack;
@@ -280,10 +284,11 @@ public final class PlayerLiveLyricsView extends View
     private float lastLineSweepX;
 
     private int tintColor(int alpha) {
-        return Color.argb(alpha,
-                Color.red(foregroundRgb),
-                Color.green(foregroundRgb),
-                Color.blue(foregroundRgb));
+        return tintRgb(foregroundRgb, alpha);
+    }
+
+    private static int tintRgb(int rgb, int alpha) {
+        return (alpha << 24) | (rgb & 0x00FFFFFF);
     }
 
     private int activeViewportWidth() {
@@ -412,12 +417,31 @@ public final class PlayerLiveLyricsView extends View
                 }
             }
         }
-        if (foregroundRgb != resolvedRgb) {
-            foregroundRgb = resolvedRgb;
+        if (defaultForegroundRgb != resolvedRgb) {
+            defaultForegroundRgb = resolvedRgb;
+            foregroundRgb = cachedLineIndex >= 0 ? activeForegroundRgb(cachedLineIndex) : resolvedRgb;
             invalidate();
         }
         textPaint.setColor(tintColor(SUNG_BASE_ALPHA));
-        chevronPaint.setColor(tintColor(CHEVRON_BASE_ALPHA));
+        chevronPaint.setColor(tintRgb(defaultForegroundRgb, CHEVRON_BASE_ALPHA));
+    }
+
+    private int activeForegroundRgb(int lineIndex) {
+        if (duetPlan == null) {
+            TrackInfo track = LyricsManager.getInstance().getCurrentTrack();
+            duetPlan = LyricsDuetColors.activePlanFor(
+                    currentLyrics, TrackDuetSwapStore.isSwapped(track));
+        }
+        int duet = duetPlan.colorForLine(lineIndex);
+        return duet != 0 ? (duet & 0x00FFFFFF) : defaultForegroundRgb;
+    }
+
+    private void setActiveForegroundRgb(int nextRgb) {
+        if (foregroundRgb != nextRgb) {
+            foregroundRgb = nextRgb;
+            textPaint.setColor(tintColor(SUNG_BASE_ALPHA));
+            invalidate();
+        }
     }
 
     private void updateLaunchAvailability() {
@@ -641,6 +665,7 @@ public final class PlayerLiveLyricsView extends View
     }
 
     private void invalidateLineCache() {
+        duetPlan = null;
         cachedLineIndex = -2;
         cachedInGap = false;
         cachedGapNextStartMs = -1L;
@@ -1018,6 +1043,7 @@ public final class PlayerLiveLyricsView extends View
         if (lastFrameKind != KIND_NONE && lastFrameKind != KIND_LOADING) {
             captureOutgoingSnapshot(now, viewportWidth);
         }
+        setActiveForegroundRgb(defaultForegroundRgb);
         final float inProgress = computeTransitionInAlpha(now);
         final float inOffsetY = (1f - inProgress) * transitionSlidePx;
         drawOutgoingIfActive(canvas, inProgress, revealAlpha);
@@ -1040,6 +1066,7 @@ public final class PlayerLiveLyricsView extends View
                             && cachedGapKind == snapshot.gapKind())) {
                 captureOutgoingSnapshot(now, viewportWidth);
             }
+            setActiveForegroundRgb(defaultForegroundRgb);
             cachedInGap = true;
             cachedGapNextStartMs = snapshot.gapNextStartMs();
             cachedGapKind = snapshot.gapKind();
@@ -1319,9 +1346,11 @@ public final class PlayerLiveLyricsView extends View
 
         final Lyrics lyrics = currentLyrics;
         if (lyrics == null || lineIndex < 0 || lineIndex >= lyrics.lines().size()) {
+            setActiveForegroundRgb(defaultForegroundRgb);
             resetPreparedLine();
             return;
         }
+        setActiveForegroundRgb(activeForegroundRgb(lineIndex));
 
         final List<LyricsLine> lines = lyrics.lines();
         final LyricsLine line = lines.get(lineIndex);
@@ -2036,7 +2065,7 @@ public final class PlayerLiveLyricsView extends View
         if (alpha <= 0) {
             return;
         }
-        chevronPaint.setColor(tintColor(alpha));
+        chevronPaint.setColor(tintRgb(defaultForegroundRgb, alpha));
         final float rightEdge = getWidth() - chevronRightInsetPx;
         final float leftEdge = rightEdge - chevronWidthPx;
         final float cy = topPaddingPx + (desiredHeightPx() - topPaddingPx - bottomPaddingPx) * 0.5f;

@@ -163,25 +163,8 @@ public class LyricsTextColorPreference extends Preference {
         Runnable refreshUi = () -> {
             boolean editingFullscreen = surfaceTabs.isEditingFullscreen();
             ColorDraft activeDraft = editingFullscreen ? fullscreenDraft : panelDraft;
-
-            BackgroundMode activeBgMode = LyricsBackgroundStyle.savedSurfaceMode(editingFullscreen);
-            boolean activeDynamicBlur = LyricsBackgroundStyle.isDynamicBlurEnabled(editingFullscreen);
-            boolean activeAnimateBlur = LyricsBackgroundStyle.isDynamicBlurAnimated(editingFullscreen);
-            boolean useDynamicBlur = activeDynamicBlur
-                    && (activeBgMode == BackgroundMode.BLUR_MESH
-                            || (activeBgMode == BackgroundMode.ALBUM_COVER
-                                    && !LyricsBackgroundStyle.hasAvailableArtwork()));
-            int activeSolidArgb = LyricsBackgroundStyle.savedSurfaceColorSlot(editingFullscreen) == 0
-                    ? LyricsBackgroundStyle.albumBackgroundColor()
-                    : LyricsBackgroundStyle.surfaceSolidColor(
-                            editingFullscreen, LyricsBackgroundStyle.albumBackgroundColor());
-            boolean lightSolidActive = activeBgMode == BackgroundMode.SOLID_COLOR
-                    && LyricsBackgroundStyle.isLightColor(activeSolidArgb);
-            Bitmap savedPhoto = LyricsBackgroundStyle.getCachedSurfacePhoto(appContext, editingFullscreen);
-            Drawable previewBg = useDynamicBlur
-                    ? null
-                    : LyricsBackgroundStyle.createPanelPreviewDrawable(
-                            activeBgMode, activeDynamicBlur, activeSolidArgb, savedPhoto);
+            LyricsBackgroundStyle.PreviewBackground previewBg =
+                    LyricsBackgroundStyle.resolvePreviewBackground(appContext, editingFullscreen);
 
             for (int i = 0; i < slots.length; i++) {
                 int slot = slots[i];
@@ -196,10 +179,12 @@ public class LyricsTextColorPreference extends Preference {
                     activeDraft.slot == -1, fg, dialogBg);
 
             int inkColor = LyricsBackgroundStyle.resolveTextColor(
-                    activeDraft.slot, activeDraft.customHex, lightSolidActive);
+                    activeDraft.slot, activeDraft.customHex, previewBg.lightSolidBackground());
             String badgeText = colorNameForSlot(activeDraft.slot, activeDraft.customHex)
                     + " · " + LyricsAppearanceUi.activeSurfaceBadgeSuffix(draftSeparate[0], editingFullscreen);
-            previewCard.update(useDynamicBlur, activeAnimateBlur, previewBg, inkColor, badgeText);
+            previewCard.update(
+                    previewBg.useDynamicBlur(), previewBg.animateBlur(),
+                    previewBg.drawable(), inkColor, badgeText);
         };
         refreshRef[0] = refreshUi;
 

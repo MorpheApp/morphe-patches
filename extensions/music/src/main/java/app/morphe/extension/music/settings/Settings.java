@@ -394,6 +394,13 @@ public class Settings extends SharedYouTubeSettings {
     public static final IntegerSetting LYRICS_FULLSCREEN_TEXT_COLOR_SLOT = new IntegerSetting("morphe_music_lyrics_fullscreen_text_color_slot", 0, false, parent(LYRICS_ENABLED));
     /** Dedicated fullscreen custom text colour when LYRICS_FULLSCREEN_TEXT_COLOR_SLOT is -1. */
     public static final StringSetting LYRICS_FULLSCREEN_CUSTOM_TEXT_COLOR = new StringSetting("morphe_music_lyrics_fullscreen_custom_text_color", "#FFFFFF", false, parent(LYRICS_ENABLED));
+    /** Whether multi-agent duet lyrics are color-coded by TTML vocal role. */
+    public static final BooleanSetting LYRICS_DUET_COLORS_ENABLED = new BooleanSetting("morphe_music_lyrics_duet_colors_enabled", FALSE, false, parent(LYRICS_ENABLED));
+    /** Custom hex colors for TTML duet vocal agents: v1, v2, v3+, and centered group (v1000/v2000). */
+    public static final StringSetting LYRICS_DUET_COLOR_V1 = new StringSetting("morphe_music_lyrics_duet_color_v1", "#7AC4FF", false, parent(LYRICS_ENABLED));
+    public static final StringSetting LYRICS_DUET_COLOR_V2 = new StringSetting("morphe_music_lyrics_duet_color_v2", "#FF8FB8", false, parent(LYRICS_ENABLED));
+    public static final StringSetting LYRICS_DUET_COLOR_V3 = new StringSetting("morphe_music_lyrics_duet_color_v3", "#FFD479", false, parent(LYRICS_ENABLED));
+    public static final StringSetting LYRICS_DUET_COLOR_GROUP = new StringSetting("morphe_music_lyrics_duet_color_group", "#C69CFF", false, parent(LYRICS_ENABLED));
 
     // Lyrics metadata and line filtering live with the filter itself. Touching that class
     // is what puts the three settings into the framework's registry.

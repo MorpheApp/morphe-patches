@@ -73,6 +73,7 @@ final class LyricsLineView extends TextView {
     long positionMs = Long.MIN_VALUE;
     boolean allSung = false;
     private int unsungColor;
+    private int customBaseColor;
     private boolean sweepEnabled;
     int originalTextStart;
     private float[] lineMaxSungX;
@@ -1620,6 +1621,35 @@ final class LyricsLineView extends TextView {
         readingTimings = timings != null ? timings : Collections.emptyList();
     }
 
+    void setCustomBaseColor(int color) {
+        int normalized = color != 0 ? (color | 0xFF000000) : 0;
+        if (this.customBaseColor != normalized) {
+            this.customBaseColor = normalized;
+            releaseSyllableCache();
+            invalidate();
+        }
+    }
+
+    int getCustomBaseColor() {
+        return customBaseColor;
+    }
+
+    int effectiveLineTextColor() {
+        return customBaseColor != 0 ? customBaseColor : LyricsColors.lineTextColor();
+    }
+
+    int effectiveSecondaryTextColor() {
+        return customBaseColor != 0
+                ? LyricsDuetColors.toSecondaryColor(customBaseColor)
+                : LyricsColors.secondaryTextColor();
+    }
+
+    int effectiveUnsungWordColor() {
+        return customBaseColor != 0
+                ? LyricsDuetColors.toUnsungColor(customBaseColor)
+                : LyricsColors.unsungWordColor();
+    }
+
     void setHighlight(List<WordTiming> timings, long posMs, boolean sung,
                       int unsungCol, int origStart) {
         if (this.positionMs == posMs && this.allSung == sung
@@ -1997,10 +2027,10 @@ final class LyricsLineView extends TextView {
         if (widthPx <= 0) return;
         final int originX = textOriginX();
         final int originY = textOriginY();
-        final int baseMainRgb = (LyricsColors.lineTextColor() | 0xFF000000);
+        final int baseMainRgb = (effectiveLineTextColor() | 0xFF000000);
         final int readingRgb = (activeLine
                 ? baseMainRgb
-                : (LyricsColors.secondaryTextColor() | 0xFF000000)) & 0x00FFFFFF;
+                : (effectiveSecondaryTextColor() | 0xFF000000)) & 0x00FFFFFF;
 
         if (romaStart < 0 && exitingRomaText != null && romaReveal > 0f) {
             StaticLayout exRoma = ensureExitingRomaLayout(widthPx);
@@ -2403,8 +2433,8 @@ final class LyricsLineView extends TextView {
             final float sungReadingAlphaFactor = lineLookInitialized
                     ? lookCurReadingAlpha
                     : (lineAlpha * (activeLine ? LyricsColors.ACTIVE_READING_ALPHA
-                                    : (Color.alpha(LyricsColors.secondaryTextColor()) / 255f)));
-            final int baseRgb = LyricsColors.lineTextColor() & 0x00FFFFFF;
+                                    : (Color.alpha(effectiveSecondaryTextColor()) / 255f)));
+            final int baseRgb = effectiveLineTextColor() & 0x00FFFFFF;
             final int lyricColor = baseRgb | (alpha255(sungMainAlphaFactor) << 24);
             final int readingColor = baseRgb | (alpha255(sungReadingAlphaFactor) << 24);
             final boolean rtlRomaFullBrightness = perWordReading && !smallRunHoldsWords
@@ -2878,6 +2908,7 @@ final class LyricsLineView extends TextView {
         final float fontSizePx = getTextSize();
         if (syllableCache == null || syllableCache.widthPx != widthPx
                 || Math.abs(syllableCache.fontSizePx - fontSizePx) >= 0.5f
+                || syllableCache.accentColorKey != (effectiveLineTextColor() | 0xFF000000)
                 || (syllableCache.pendingDeferredAnimator && !deferSyllableBuild)) {
             if (syllableCache != null) {
                 if (syllableCache.pendingDeferredAnimator) {
@@ -3044,7 +3075,7 @@ final class LyricsLineView extends TextView {
 
         final String animatorRomArg = (showSyllableRomanization || exitSylRoma)
                 ? (romLineText != null ? romLineText : exitingRomaText) : null;
-        final int accentColor = LyricsColors.lineTextColor() | 0xFF000000;
+        final int accentColor = effectiveLineTextColor() | 0xFF000000;
         Long adjEnd = adjustedEndTimeMs;
         if (adjEnd == null) {
             long lastEnd = getLastWordEndMs();
@@ -3282,7 +3313,7 @@ final class LyricsLineView extends TextView {
                 && Settings.LYRICS_WORD_SYNC.get();
         final boolean hasWordSweep = hasWordSweep();
 
-        final int baseMainRgb = (LyricsColors.lineTextColor() | 0xFF000000);
+        final int baseMainRgb = (effectiveLineTextColor() | 0xFF000000);
         final int baseSung = withAlpha(baseMainRgb, contentNow);
         final float activeMainAlpha = lineLookInitialized ? lookCurAlpha : lineAlpha;
         final int dynamicLineColor = withAlpha(baseMainRgb, activeMainAlpha * contentNow);
@@ -3318,7 +3349,7 @@ final class LyricsLineView extends TextView {
 
         final int readingRgb = (activeLine
                 ? baseMainRgb
-                : (LyricsColors.secondaryTextColor() | 0xFF000000)) & 0x00FFFFFF;
+                : (effectiveSecondaryTextColor() | 0xFF000000)) & 0x00FFFFFF;
 
         StaticLayout romaToDraw = cache.romaLayout != null
                 ? cache.romaLayout
