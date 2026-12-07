@@ -23,10 +23,12 @@ import androidx.annotation.Nullable;
 import java.util.Objects;
 
 import app.morphe.extension.reddit.patches.ThemePatch;
+import app.morphe.extension.reddit.settings.RedditActivityHook;
 import app.morphe.extension.reddit.settings.preference.RedditPreferenceFragment;
 import app.morphe.extension.reddit.settings.preference.RedditSettingsStyle;
 import app.morphe.extension.shared.Utils;
 import app.morphe.extension.shared.settings.SharedSettings;
+import app.morphe.extension.shared.settings.search.AiSearchBorderDrawable;
 import app.morphe.extension.shared.settings.search.BaseSearchViewController;
 
 /**
@@ -71,23 +73,33 @@ public class RedditSearchViewController extends BaseSearchViewController {
 
         if (RedditSettingsStyle.isModernStyle()) {
             overlayContainer.setBackgroundColor(RedditSettingsStyle.getBackgroundColor());
-            if (searchView.getBackground() instanceof GradientDrawable background) {
-                applyThemeBackground(background);
+            Drawable background = searchView.getBackground();
+            if (background instanceof AiSearchBorderDrawable border) {
+                applyThemeBackground(border.getBackground());
+            } else if (background instanceof GradientDrawable gradient) {
+                applyThemeBackground(gradient);
             }
             // Same color as the back button.
             final int textColor = RedditSettingsStyle.getTextColor();
-            searchMenuItem.getIcon().setTint(textColor);
             for (MenuItem item : otherMenuItems) {
                 Drawable icon = item.getIcon();
                 if (icon != null) {
                     icon.setTint(textColor);
                 }
             }
-            Drawable startIcon = searchEditText.getCompoundDrawablesRelative()[0];
-            if (startIcon != null) {
-                startIcon.setTint(textColor);
-            }
         }
+    }
+
+    @Override
+    protected void styleSearchIcon(Drawable icon) {
+        if (RedditSettingsStyle.isModernStyle()) {
+            icon.setTint(RedditSettingsStyle.getTextColor());
+        }
+    }
+
+    @Override
+    protected boolean animatesOnOpen() {
+        return !RedditActivityHook.isSettingsSearchPillShown();
     }
 
     @Override

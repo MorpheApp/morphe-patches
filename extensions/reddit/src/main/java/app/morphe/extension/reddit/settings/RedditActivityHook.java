@@ -20,6 +20,7 @@ import android.content.ContextWrapper;
 import android.content.Intent;
 import android.content.res.Configuration;
 import android.graphics.drawable.Drawable;
+import android.graphics.drawable.GradientDrawable;
 import android.net.Uri;
 import android.os.Bundle;
 import android.text.TextUtils;
@@ -55,7 +56,11 @@ import app.morphe.extension.shared.ResourceUtils;
 import app.morphe.extension.shared.Utils;
 import app.morphe.extension.shared.patches.SettingsAssistantPatch;
 import app.morphe.extension.shared.patches.SettingsNamePatch;
+import app.morphe.extension.shared.settings.SharedSettings;
 import app.morphe.extension.shared.settings.preference.AbstractPreferenceFragment;
+import app.morphe.extension.shared.settings.search.AiSearchBorderDrawable;
+import app.morphe.extension.shared.settings.search.AiSearchIconDrawable;
+import app.morphe.extension.shared.settings.search.AiSearchType;
 import app.morphe.extension.shared.settings.search.BaseSearchViewController;
 import app.morphe.extension.shared.ui.Dim;
 import app.morphe.extension.shared.ui.LanguageDirection;
@@ -87,6 +92,7 @@ public class RedditActivityHook {
     private static final Function2<Object, Object, Object> MORPHE_ICON_COMPOSABLE = new MorpheIconComposable();
     private static final SettingsSearchHeaderComposable EMPTY_SETTINGS_HEADER =
             new SettingsSearchHeaderComposable(null);
+    private static boolean settingsSearchPillShown;
 
     // Must use anonymous declaration so the extension shrinker keeps invoke().
     // noinspection Convert2Lambda
@@ -569,6 +575,20 @@ public class RedditActivityHook {
         }
     }
 
+    /**
+     * @return If the search bar of Reddit's Settings is on screen, so the Morphe settings opened
+     *         from there do not animate again.
+     */
+    public static boolean isSettingsSearchPillShown() {
+        return settingsSearchPillShown;
+    }
+
+    private static boolean isAiSearchOn() {
+        return SettingsAssistantPatch.isPatchIncluded()
+                && SharedSettings.SETTINGS_AI_SEARCH_TYPE.isAvailable()
+                && SharedSettings.SETTINGS_AI_SEARCH_TYPE.get() != AiSearchType.NONE;
+    }
+
     private static View createSearchBarView(Context context) {
         Activity activity = activityOrFront(unwrapActivity(context));
         updateDarkModeStatus(activity);
@@ -582,21 +602,49 @@ public class RedditActivityHook {
                 ViewGroup.LayoutParams.WRAP_CONTENT
         ));
 
+        final boolean aiSearchOn = isAiSearchOn();
+        GradientDrawable pillBackground = RedditSearchViewController.createSearchBarBackground(Dim.dp24);
+        AiSearchBorderDrawable border = aiSearchOn ? new AiSearchBorderDrawable(pillBackground) : null;
+
         LinearLayout pill = new LinearLayout(context);
         pill.setOrientation(LinearLayout.HORIZONTAL);
         pill.setGravity(Gravity.CENTER_VERTICAL);
         pill.setPaddingRelative(Dim.dp16, 0, Dim.dp16, 0);
-        pill.setBackground(RedditSearchViewController.createSearchBarBackground(Dim.dp24));
+        pill.setBackground(border != null ? border : pillBackground);
         pill.setContentDescription(str("morphe_settings_search_idle_description"));
         pill.setClickable(true);
         pill.setFocusable(true);
         LanguageDirection.apply(pill);
         pill.setOnClickListener(v ->
                 showSettingsDialog(activityOrFront(unwrapActivity(v.getContext())), true));
+        pill.addOnAttachStateChangeListener(new View.OnAttachStateChangeListener() {
+            private boolean spun;
+
+            @Override
+            public void onViewAttachedToWindow(@NonNull View v) {
+                settingsSearchPillShown = true;
+                if (border != null && !spun && !SharedSettings.SETTINGS_AI_SEARCH_GUIDE_DISMISSED.get()) {
+                    spun = true;
+                    border.startSpin();
+                }
+            }
+
+            @Override
+            public void onViewDetachedFromWindow(@NonNull View v) {
+                settingsSearchPillShown = false;
+                if (border != null) {
+                    border.cancelAnimation();
+                }
+            }
+        });
 
         ImageView searchIcon = new ImageView(context);
         Drawable iconDrawable = BaseSearchViewController.getSearchIconDrawable();
-        iconDrawable.setTint(RedditSettingsStyle.getTextColor());
+        if (aiSearchOn) {
+            iconDrawable = new AiSearchIconDrawable(iconDrawable);
+        } else {
+            iconDrawable.setTint(RedditSettingsStyle.getTextColor());
+        }
         searchIcon.setImageDrawable(iconDrawable);
         searchIcon.setImportantForAccessibility(View.IMPORTANT_FOR_ACCESSIBILITY_NO);
         LinearLayout.LayoutParams iconParams = new LinearLayout.LayoutParams(Dim.dp20, Dim.dp20);
@@ -604,7 +652,7 @@ public class RedditActivityHook {
         pill.addView(searchIcon, iconParams);
 
         TextView hint = new TextView(context);
-        hint.setText(str("morphe_settings_search_hint"));
+        hint.setText(BaseSearchViewController.getSearchHint());
         hint.setTextColor(RedditSettingsStyle.secondaryColor());
         hint.setTextSize(TypedValue.COMPLEX_UNIT_SP, 16);
         hint.setSingleLine(true);

@@ -180,6 +180,13 @@ public abstract class BaseSearchViewController {
     }
 
     /**
+     * @return Hint of the settings search fields, such as "Morphe Search".
+     */
+    public static String getSearchHint() {
+        return str("morphe_settings_search_bar_hint", SettingsNamePatch.getSettingsName());
+    }
+
+    /**
      * Constructs a new BaseSearchViewController instance.
      *
      * @param activity        The activity hosting the search view.
@@ -252,7 +259,7 @@ public abstract class BaseSearchViewController {
         // Set background and query hint.
         searchViewBorder = new AiSearchBorderDrawable(createBackgroundDrawable());
         searchView.setBackground(searchViewBorder);
-        searchView.setQueryHint(str("morphe_settings_search_hint"));
+        searchView.setQueryHint(getSearchHint());
 
         // Set text size.
         searchEditText.setTextSize(16);
@@ -260,7 +267,9 @@ public abstract class BaseSearchViewController {
         if (useWideSearchBar()) {
             // A search icon at the start, like the search bar of YouTube.
             // The icon of the search view itself is not shown with a search view that is never iconified.
-            setSearchFieldIcon(getSearchIconDrawable());
+            Drawable icon = getSearchIconDrawable();
+            styleSearchIcon(icon);
+            setSearchFieldIcon(icon);
             searchEditText.setCompoundDrawablePadding(Dim.dp8);
         }
 
@@ -364,6 +373,10 @@ public abstract class BaseSearchViewController {
                         openSearch();
                     }
                 });
+        Drawable searchMenuIcon = searchMenuItem.getIcon();
+        if (searchMenuIcon != null) {
+            styleSearchIcon(searchMenuIcon);
+        }
 
         if (showLanguageAndAboutButtons()) {
             otherMenuItems.add(ToolbarButtons.addToolbarButton(toolbar,
@@ -392,6 +405,7 @@ public abstract class BaseSearchViewController {
         } else {
             stopSearchIconAnimation();
             icon = getSearchIconDrawable();
+            styleSearchIcon(icon);
         }
 
         if (useWideSearchBar()) {
@@ -437,22 +451,23 @@ public abstract class BaseSearchViewController {
     }
 
     /**
+     * Lets the app tint the plain search icon.
+     */
+    protected void styleSearchIcon(Drawable icon) {
+    }
+
+    /**
+     * @return If the search icon or bar animates when the settings open.
+     */
+    protected boolean animatesOnOpen() {
+        return true;
+    }
+
+    /**
      * @return If the main screen shows the search field in place of the title, instead of a search button.
      */
     protected boolean useWideSearchBar() {
         return false;
-    }
-
-    /**
-     * @return Hint shown in the idle search bar when search is not active:
-     *         the settings name, or the sub-page title.
-     */
-    protected CharSequence getIdleSearchHint() {
-        if (scopeScreen != null) {
-            CharSequence title = NewIndicatorSpan.removeFrom(scopeScreen.getTitle());
-            return title != null ? title : "";
-        }
-        return SettingsNamePatch.getSettingsName();
     }
 
     /**
@@ -478,7 +493,7 @@ public abstract class BaseSearchViewController {
     private void showIdleSearchBar() {
         searchMenuItem.setVisible(false);
         toolbar.setTitle("");
-        searchView.setQueryHint(getIdleSearchHint());
+        searchView.setQueryHint(getSearchHint());
         // The hint is only the settings name, so TalkBack gets a label that says what tapping does.
         searchEditText.setContentDescription(str("morphe_settings_search_idle_description"));
         // Not focusable, so the keyboard does not open with the settings.
@@ -865,7 +880,7 @@ public abstract class BaseSearchViewController {
      */
     public void setSearchAssistant(@Nullable SearchAssistant assistant) {
         searchAssistant = assistant;
-        updateSearchIcon(true);
+        updateSearchIcon(animatesOnOpen());
     }
 
     /**
@@ -901,7 +916,7 @@ public abstract class BaseSearchViewController {
         isSearchActive = true;
         if (useWideSearchBar()) {
             searchEditText.setFocusableInTouchMode(true);
-            searchView.setQueryHint(str("morphe_settings_search_hint"));
+            searchView.setQueryHint(getSearchHint());
             searchEditText.setContentDescription(null);
             setSearchViewEndMargin(Dim.dp8);
         }
@@ -920,9 +935,9 @@ public abstract class BaseSearchViewController {
             // Not started yet on touch down, such as with the search button or TalkBack.
             searchViewBorder.startGlow();
         }
-        searchMenuItem.setVisible(false);
-        for (MenuItem item : otherMenuItems) {
-            item.setVisible(false);
+        Menu menu = toolbar.getMenu();
+        for (int i = 0, size = menu.size(); i < size; i++) {
+            menu.getItem(i).setVisible(false);
         }
         toolbar.setTitle("");
         searchContainer.setVisibility(View.VISIBLE);
