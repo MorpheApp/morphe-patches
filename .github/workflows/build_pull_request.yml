@@ -35,6 +35,11 @@ jobs:
       - name: Make Gradle wrapper executable
         run: chmod +x gradlew
 
+      - name: Check string resources
+        env:
+          GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+        run: ./gradlew :patches:checkStringResources --no-daemon
+
       - name: Test
         timeout-minutes: 30
         env:
