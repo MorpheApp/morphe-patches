@@ -286,6 +286,10 @@ public final class AnimatedArtworkPatch {
         return musicPlaying;
     }
 
+    static boolean isSpotifyCanvasActive() {
+        return artworkSource == ArtworkSource.SPOTIFY_CANVAS;
+    }
+
     @Nullable
     private static String getMetadataString(MediaMetadata metadata, String key) {
         String value = metadata.getString(key);
