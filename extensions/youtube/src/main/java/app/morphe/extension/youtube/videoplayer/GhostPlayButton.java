@@ -31,7 +31,8 @@ import app.morphe.extension.youtube.settings.Settings;
 
 /**
  * Player overlay button for Ghost mode (supports both modern and legacy player controls).
- * Short tap: toggles Ghost mode.
+ * Short tap: toggles Ghost mode, or saves the current Ghost video to YouTube watch history
+ * if that is the chosen action.
  * Long tap: opens the Ghost mode quick menu (timer, channel rules, local history).
  */
 @SuppressWarnings("unused")

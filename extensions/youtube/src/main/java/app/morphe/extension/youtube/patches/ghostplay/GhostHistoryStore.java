@@ -40,21 +40,6 @@ public final class GhostHistoryStore {
             long watchedAtMs,
             boolean savedToYouTube
     ) {
-        public Entry(
-                String videoId,
-                String title,
-                String channelName,
-                long positionMs,
-                long durationMs,
-                long watchedAtMs
-        ) {
-            this(videoId, title, channelName, positionMs, durationMs, watchedAtMs, false);
-        }
-
-        public Entry withSavedToYouTube(boolean saved) {
-            return new Entry(videoId, title, channelName, positionMs, durationMs, watchedAtMs, saved);
-        }
-
         public int progressPercent() {
             if (durationMs <= 0L || positionMs <= 0L) return 0;
             return (int) Math.min(100L, (positionMs * 100L) / durationMs);
@@ -145,22 +130,20 @@ public final class GhostHistoryStore {
         save(entries);
     }
 
-    public static synchronized boolean markSavedToYouTube(String videoId) {
-        if (videoId.isEmpty()) return false;
+    public static synchronized void markSavedToYouTube(String videoId) {
         ensureLoaded();
         List<Entry> entries = new ArrayList<>(cachedEntries);
         for (int i = 0; i < entries.size(); i++) {
             Entry e = entries.get(i);
             if (e.videoId().equals(videoId)) {
-                if (e.savedToYouTube()) {
-                    return true;
+                if (!e.savedToYouTube()) {
+                    entries.set(i, new Entry(e.videoId(), e.title(), e.channelName(),
+                            e.positionMs(), e.durationMs(), e.watchedAtMs(), true));
+                    save(entries);
                 }
-                entries.set(i, e.withSavedToYouTube(true));
-                save(entries);
-                return true;
+                return;
             }
         }
-        return false;
     }
 
     public static synchronized boolean isSavedToYouTube(@Nullable String videoId) {

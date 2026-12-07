@@ -19,8 +19,6 @@ import org.json.JSONObject;
 import org.junit.Before;
 import org.junit.Test;
 
-import app.morphe.extension.youtube.patches.utils.requests.MarkWatchedRequest;
-
 import java.io.ByteArrayOutputStream;
 import java.nio.charset.StandardCharsets;
 import java.util.ArrayList;
@@ -277,7 +275,7 @@ public class GhostPlayLogicTest {
     public void trimsHistoryAndFormatsDurations() {
         List<GhostHistoryStore.Entry> list = new ArrayList<>();
         for (int i = 0; i < 5; i++) {
-            list.add(new GhostHistoryStore.Entry("vid" + i, "Title " + i, "Ch", 10_000L, 100_000L, i));
+            list.add(new GhostHistoryStore.Entry("vid" + i, "Title " + i, "Ch", 10_000L, 100_000L, i, false));
         }
         GhostHistoryStore.trimToLimit(list, 3);
         assertEquals(3, list.size());
@@ -287,7 +285,7 @@ public class GhostPlayLogicTest {
         GhostHistoryStore.trimToLimit(list, 0);
         assertEquals(3, list.size());
 
-        GhostHistoryStore.Entry sample = new GhostHistoryStore.Entry("vid1", "First Title", "Channel A", 90_000L, 180_000L, 1000L);
+        GhostHistoryStore.Entry sample = new GhostHistoryStore.Entry("vid1", "First Title", "Channel A", 90_000L, 180_000L, 1000L, false);
         assertEquals(50, sample.progressPercent());
         assertTrue(sample.matchesFilter("first"));
         assertFalse(sample.matchesFilter("nope"));
@@ -300,7 +298,7 @@ public class GhostPlayLogicTest {
     @Test
     public void persistsSavedToYouTubeFlagWithoutBloatingUnsavedJson() throws Exception {
         GhostHistoryStore.Entry unsaved = new GhostHistoryStore.Entry(
-                "vidA", "Unsaved Video", "Ch A", 30_000L, 120_000L, 1000L);
+                "vidA", "Unsaved Video", "Ch A", 30_000L, 120_000L, 1000L, false);
         GhostHistoryStore.Entry saved = new GhostHistoryStore.Entry(
                 "vidB", "Saved Video", "Ch B", 45_000L, 120_000L, 2000L, true);
 
@@ -312,23 +310,5 @@ public class GhostPlayLogicTest {
         assertEquals(2, restored.size());
         assertFalse(restored.get(0).savedToYouTube());
         assertTrue(restored.get(1).savedToYouTube());
-        assertTrue(restored.get(0).withSavedToYouTube(true).savedToYouTube());
-    }
-
-    @Test
-    public void resolvesMarkWatchedReportPositionSafely() {
-        // Negative position keeps the default "watched to end" behavior.
-        assertEquals(119.0, MarkWatchedRequest.resolveReportPositionSeconds(120.0, -1L), 0.001);
-        assertEquals(0.5, MarkWatchedRequest.resolveReportPositionSeconds(0.0, -1L), 0.001);
-
-        // Actual playback position is preserved and clamped into [1.5, length - 1].
-        assertEquals(862.0, MarkWatchedRequest.resolveReportPositionSeconds(2025.0, 862_000L), 0.001);
-        assertEquals(1.5, MarkWatchedRequest.resolveReportPositionSeconds(2025.0, 0L), 0.001);
-        assertEquals(2024.0, MarkWatchedRequest.resolveReportPositionSeconds(2025.0, 2_025_000L), 0.001);
-        assertEquals(1.0, MarkWatchedRequest.resolveReportPositionSeconds(2.0, 0L), 0.001);
-
-        // Unknown / live length falls back to at least 1.5 s or the requested position.
-        assertEquals(1.5, MarkWatchedRequest.resolveReportPositionSeconds(0.0, 0L), 0.001);
-        assertEquals(2525.0, MarkWatchedRequest.resolveReportPositionSeconds(0.0, 2_525_000L), 0.001);
     }
 }

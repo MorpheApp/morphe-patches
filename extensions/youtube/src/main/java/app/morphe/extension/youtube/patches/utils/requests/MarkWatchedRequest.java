@@ -26,7 +26,7 @@ import app.morphe.extension.shared.innertube.utils.AuthUtils;
 import app.morphe.extension.shared.requests.Requester;
 
 /**
- * Adds a video to the watch history of the account, as if it was watched to the end,
+ * Adds a video to the watch history of the account, as if it was watched to the end or to a given position,
  * the same way as the {@code --mark-watched} option of yt-dlp.
  */
 public final class MarkWatchedRequest {
@@ -131,11 +131,11 @@ public final class MarkWatchedRequest {
     }
 
     /**
-     * Resolves the playback position (in seconds) to report for watch history.
-     * When {@code positionMillis} is negative, reports right before the end of the video.
-     * Otherwise clamps the requested position into a valid range for the video length.
+     * @param videoLengthSeconds The length of the video, or 0 if unknown.
+     * @param positionMillis     Playback position, or negative for right before the end of the video.
+     * @return The playback position to report in seconds, within the length of the video.
      */
-    public static double resolveReportPositionSeconds(double videoLengthSeconds, long positionMillis) {
+    static double resolveReportPositionSeconds(double videoLengthSeconds, long positionMillis) {
         double length = videoLengthSeconds > 0 ? videoLengthSeconds : FALLBACK_LENGTH_SECONDS;
         double maxPosition = Math.max(0.0, length - 1.0);
         if (positionMillis < 0L) {

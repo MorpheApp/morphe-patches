@@ -25,13 +25,13 @@ import java.nio.charset.StandardCharsets;
 import java.util.ArrayList;
 import java.util.Collections;
 import java.util.HashMap;
+import java.util.HashSet;
 import java.util.LinkedHashMap;
 import java.util.List;
 import java.util.Locale;
 import java.util.Map;
 import java.util.Set;
 import java.util.concurrent.atomic.AtomicInteger;
-import java.util.function.Consumer;
 import java.util.zip.GZIPInputStream;
 
 import app.morphe.extension.shared.Logger;
@@ -122,6 +122,11 @@ public final class GhostPlayPatch {
     private static final Set<String> savedToHistoryVideoIds = newVideoIdSet();
 
     /**
+     * Video IDs being saved to YouTube watch history. Main thread only.
+     */
+    private static final Set<String> savingToHistoryVideoIds = new HashSet<>();
+
+    /**
      * Video IDs of the watch pages and of the Shorts loaded without the signed in account.
      * The Save button of these pages signs in, instead of saving the video.
      */
@@ -151,7 +156,6 @@ public final class GhostPlayPatch {
     private static final String REEL_VIDEO_ID_KEY_PREFIX = "reel_content_visibility_trigger_condition:";
 
     private static volatile boolean runtimeInitialized = false;
-    private static volatile boolean savingFromPlayerButton = false;
     private static volatile long timedGhostUntilMs = 0L;
 
     @Nullable
@@ -219,8 +223,6 @@ public final class GhostPlayPatch {
                 }
                 VideoInformation.onChannelIdChange.addObserver((String channelId) ->
                         markCurrentVideoIfMatchesChannel());
-                PlayerType.getOnChange().addObserver((PlayerType type) ->
-                        GhostPlayButton.refreshButtonState());
             } catch (Exception ex) {
                 Logger.printException(() -> "GhostPlayPatch.ensureRuntimeInitialized failure", ex);
             }
@@ -316,25 +318,11 @@ public final class GhostPlayPatch {
             toggleFromPlayerButton();
             return;
         }
-        String videoId = getCurrentVideoId();
-        if (!Utils.isNotEmpty(videoId)) {
-            return;
-        }
-        if (isVideoSavedToHistory(videoId)) {
+        if (isCurrentVideoSavedToHistory()) {
             Utils.showSnackbarShort(str("morphe_ghost_play_already_saved_to_history_toast"));
             return;
         }
-        if (savingFromPlayerButton) {
-            return;
-        }
-        savingFromPlayerButton = true;
-        saveCurrentVideoToYouTubeHistory(marked -> {
-            savingFromPlayerButton = false;
-            GhostPlayButton.refreshButtonState();
-            Utils.showSnackbarShort(str(marked
-                    ? "morphe_ghost_play_saved_to_history_toast"
-                    : "morphe_ghost_play_save_to_history_failed_toast"));
-        });
+        saveCurrentVideoToHistory(null);
     }
 
     /**
@@ -676,11 +664,9 @@ public final class GhostPlayPatch {
             return headers;
         }
         try {
-            // Capture signed-in headers before anonymization strips them, so Save to watch history
-            // works even on cold external-link launches with Ghost mode already active.
-            if (AuthUtils.getAuthorization().isEmpty()) {
-                AuthUtils.setRequestHeaders(url, headers);
-            }
+            // The account hook runs after this hook, and is given the headers without the account.
+            // Saving to watch history needs the account headers.
+            AuthUtils.setRequestHeaders(url, headers);
             // A search sent with the account is saved to its search history.
             // Not a playback request, so it does not depend on the setting to anonymize them.
             if (isSearchRequest(url)) {
@@ -1180,58 +1166,66 @@ public final class GhostPlayPatch {
         return null;
     }
 
-    public static boolean canSaveToYouTubeHistory() {
+    static boolean canSaveToYouTubeHistory() {
         return isEnabled() && !AuthUtils.isNotLoggedIn();
     }
 
-    public static boolean canSaveCurrentVideoToHistory() {
+    static boolean canSaveCurrentVideoToHistory() {
         return canSaveToYouTubeHistory()
                 && isCurrentVideoGhost()
                 && !PlayerType.getCurrent().isNoneOrHidden()
                 && Utils.isNotEmpty(getCurrentVideoId());
     }
 
-    public static boolean isVideoSavedToHistory(@Nullable String videoId) {
-        return Utils.isNotEmpty(videoId)
-                && (savedToHistoryVideoIds.contains(videoId)
-                || GhostHistoryStore.isSavedToYouTube(videoId));
+    /**
+     * Also looks up the local Ghost history, so this is not for every row of a list.
+     */
+    static boolean isVideoSavedToHistory(@Nullable String videoId) {
+        return isSavedToHistoryInSession(videoId) || GhostHistoryStore.isSavedToYouTube(videoId);
     }
 
     static boolean isSavedToHistoryInSession(@Nullable String videoId) {
-        return Utils.isNotEmpty(videoId) && savedToHistoryVideoIds.contains(videoId);
+        return videoId != null && savedToHistoryVideoIds.contains(videoId);
     }
 
-    public static void saveCurrentVideoToYouTubeHistory(@Nullable Consumer<Boolean> onResult) {
+    static boolean isSavingToHistory(@Nullable String videoId) {
+        return videoId != null && savingToHistoryVideoIds.contains(videoId);
+    }
+
+    /**
+     * Saves the current video to YouTube watch history at the current playback position.
+     */
+    static void saveCurrentVideoToHistory(@Nullable Runnable onDone) {
         String videoId = getCurrentVideoId();
-        if (!Utils.isNotEmpty(videoId)) {
-            if (onResult != null) {
-                Utils.runOnMainThread(() -> onResult.accept(false));
-            }
-            return;
+        if (Utils.isNotEmpty(videoId)) {
+            saveToHistory(videoId, Math.max(0L, VideoInformation.getVideoTime()), onDone);
         }
-        long positionMs = Math.max(0L, VideoInformation.getVideoTime());
-        saveVideoToYouTubeHistory(videoId, positionMs, onResult);
     }
 
-    public static void saveVideoToYouTubeHistory(
-            String videoId,
-            long positionMs,
-            @Nullable Consumer<Boolean> onResult
-    ) {
-        if (!Utils.isNotEmpty(videoId) || AuthUtils.isNotLoggedIn()) {
-            if (onResult != null) {
-                Utils.runOnMainThread(() -> onResult.accept(false));
-            }
+    /**
+     * Adds a video to the watch history of the signed in account, and shows the result.
+     * Must be called from the main thread.
+     *
+     * @param onDone Called on the main thread when the request ends, unless the request is not sent
+     *               because no account is signed in or the video is already being saved.
+     */
+    static void saveToHistory(String videoId, long positionMs, @Nullable Runnable onDone) {
+        Utils.verifyOnMainThread();
+        if (AuthUtils.isNotLoggedIn() || !savingToHistoryVideoIds.add(videoId)) {
             return;
         }
-        MarkWatchedRequest.markWatched(videoId, Math.max(0L, positionMs), marked -> {
+        MarkWatchedRequest.markWatched(videoId, positionMs, marked -> {
+            savingToHistoryVideoIds.remove(videoId);
             if (marked) {
                 savedToHistoryVideoIds.add(videoId);
                 GhostHistoryStore.markSavedToYouTube(videoId);
-                GhostPlayButton.refreshButtonState();
             }
-            if (onResult != null) {
-                onResult.accept(marked);
+            GhostPlayButton.refreshButtonState();
+            Utils.showSnackbarShort(str(marked
+                    ? "morphe_ghost_play_saved_to_history_toast"
+                    : "morphe_ghost_play_save_to_history_failed_toast"));
+            if (onDone != null) {
+                onDone.run();
             }
         });
     }
@@ -1291,7 +1285,7 @@ public final class GhostPlayPatch {
     static void resetForTests() {
         ghostVideoIds.clear();
         savedToHistoryVideoIds.clear();
-        savingFromPlayerButton = false;
+        savingToHistoryVideoIds.clear();
         anonymousWatchPageVideoIds.clear();
         anonymousShortsWithoutVideoId.set(0);
         timedGhostUntilMs = 0L;
