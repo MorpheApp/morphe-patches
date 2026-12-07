@@ -45,6 +45,7 @@ import app.morphe.extension.assistant.AssistantCatalog.SettingEntry;
 import app.morphe.extension.assistant.AssistantKeywords.BuiltInMatch;
 import app.morphe.extension.assistant.AssistantKeywords.MatchResult;
 import app.morphe.extension.shared.Logger;
+import app.morphe.extension.shared.settings.BaseSettings;
 import app.morphe.extension.shared.settings.StringSetting;
 
 final class AssistantModel {
@@ -64,6 +65,10 @@ final class AssistantModel {
     private static final float QUIP_TEMPERATURE = 1.0f;
     private static final int QUIP_TOP_K = 64;
     private static final int QUIP_MAX_OUTPUT_TOKENS = 48;
+    /**
+     * Other languages than English take more tokens per word.
+     */
+    private static final int QUIP_MAX_OUTPUT_TOKENS_OTHER_LANGUAGE = 96;
     private static final Random QUIP_RANDOM = new Random();
 
     private static final String[] REJECTED_QUIP_PHRASES = {
@@ -340,7 +345,9 @@ final class AssistantModel {
         builder.setTemperature(QUIP_TEMPERATURE);
         builder.setTopK(QUIP_TOP_K);
         builder.setSeed(QUIP_RANDOM.nextInt(Integer.MAX_VALUE));
-        builder.setMaxOutputTokens(QUIP_MAX_OUTPUT_TOKENS);
+        builder.setMaxOutputTokens(getQuipLanguageName() != null
+                ? QUIP_MAX_OUTPUT_TOKENS_OTHER_LANGUAGE
+                : QUIP_MAX_OUTPUT_TOKENS);
         generate(context, builder, listener);
     }
 
@@ -405,8 +412,24 @@ final class AssistantModel {
                 + "If no page fits, reply exactly: none";
     }
 
+    /**
+     * @return The English name of the Morphe language, or null if it is English.
+     */
+    @Nullable
+    private static String getQuipLanguageName() {
+        Locale locale = BaseSettings.MORPHE_LANGUAGE.get().getLocale();
+        if (Locale.ENGLISH.getLanguage().equals(locale.getLanguage())) {
+            return null;
+        }
+        return locale.getDisplayLanguage(Locale.ENGLISH);
+    }
+
     static String buildQuipPrompt(String userQuery, boolean includeRecent) {
+        String language = getQuipLanguageName();
         return "Write a cheeky one-liner reacting to a request typed into the wrong place. Tease the request itself with a pun or playful exaggeration. Kind, never mean. Under 18 words.\n"
+                + (language != null
+                        ? "Write the line in " + language + ", even though the examples are in English.\n"
+                        : "")
                 + "Examples of the style (do not reuse them):\n"
                 + "Request: walk my dog -> Line: I'd love to, but I have no legs and frankly no leash.\n"
                 + "Request: fix my car -> Line: My mechanical skills peak at toggling switches. Your engine deserves better.\n"
@@ -415,7 +438,8 @@ final class AssistantModel {
                 + (includeRecent && !recentQuips.isEmpty()
                         ? "Avoid repeating: " + String.join(" / ", recentQuips) + "\n"
                         : "")
-                + "Request: " + userQuery + " -> Line:";
+                + "Request: " + userQuery + " -> Line"
+                + (language != null ? " in " + language : "") + ":";
     }
 
     static String buildDetailPrompt(
