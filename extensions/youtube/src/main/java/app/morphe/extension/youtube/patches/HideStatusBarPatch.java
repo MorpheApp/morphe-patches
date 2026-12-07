@@ -35,6 +35,7 @@ import app.morphe.extension.shared.Logger;
 import app.morphe.extension.youtube.settings.Settings;
 import app.morphe.extension.youtube.shared.EngagementPanel;
 import app.morphe.extension.youtube.shared.PlayerType;
+import app.morphe.extension.youtube.shared.ShortsPlayerState;
 
 @SuppressWarnings({"unused", "deprecation"})
 public final class HideStatusBarPatch {
@@ -160,6 +161,13 @@ public final class HideStatusBarPatch {
      * so the video is laid out below the cutout.
      */
     private static volatile boolean isWatchingVideo;
+
+    /**
+     * If the Shorts player is open. The top inset is then left out the same as while watching
+     * a video, so Shorts fills the screen behind the display cutout, see
+     * {@link #setSystemWindowInsetTop(Rect, View)}.
+     */
+    private static volatile boolean isShortsOpen;
 
     /**
      * Value of the edge to edge top bar feature flag used by the whole app, or null if not read yet.
@@ -305,21 +313,33 @@ public final class HideStatusBarPatch {
                 activityLifecycleCallbacksRegistered = true;
                 activity.getApplication().registerActivityLifecycleCallbacks(ACTIVITY_LIFECYCLE_CALLBACKS);
 
-                // The display cutout inset depends on the player, so it is applied again
-                // when the player fills the screen or leaves it.
                 PlayerType.getOnChange().addObserver((PlayerType type) -> {
                     final boolean watchingVideo = type == PlayerType.WATCH_WHILE_MAXIMIZED;
                     if (watchingVideo != isWatchingVideo) {
                         isWatchingVideo = watchingVideo;
-                        for (Activity hiddenStatusBarActivity : activities) {
-                            hiddenStatusBarActivity.getWindow().getDecorView().requestApplyInsets();
-                        }
+                        applyInsetsAgain();
+                    }
+                });
+                ShortsPlayerState.getOnChange().addObserver((Boolean open) -> {
+                    if (open != isShortsOpen) {
+                        isShortsOpen = open;
+                        applyInsetsAgain();
                     }
                 });
             }
             hideStatusBar(activity);
         } catch (Exception ex) {
             Logger.printException(() -> "initialize failure", ex);
+        }
+    }
+
+    /**
+     * The top inset depends on the player, so it is applied again
+     * when the player or Shorts fills the screen or leaves it.
+     */
+    private static void applyInsetsAgain() {
+        for (Activity hiddenStatusBarActivity : activities) {
+            hiddenStatusBarActivity.getWindow().getDecorView().requestApplyInsets();
         }
     }
 
@@ -651,7 +671,7 @@ public final class HideStatusBarPatch {
      * The top inset is replaced by the inset of a display cutout at the top, so the top bars
      * are still laid out below a front camera hole, the same as with the status bar inset.
      * <p>
-     * While watching a video the top inset is removed, so the player fills the screen behind
+     * While watching a video or Shorts the top inset is removed, so the player fills the screen behind
      * the cutout. With {@link Settings#HIDE_STATUS_BAR_AVOID_CUTOUT} it is kept, so the top bars
      * stay aligned with the player below the cutout. The status bar hidden in the tabletop layout
      * is only hidden while watching a video.
@@ -663,7 +683,7 @@ public final class HideStatusBarPatch {
 
         final boolean watchingVideo;
         if (HIDE_STATUS_BAR) {
-            watchingVideo = isWatchingVideo;
+            watchingVideo = isWatchingVideo || isShortsOpen;
         } else {
             TabletopStatusBar tabletop = getHiddenTabletopStatusBar();
             if (tabletop == null || !tabletop.isInWindow(view)) {
@@ -684,6 +704,19 @@ public final class HideStatusBarPatch {
         } catch (Exception ex) {
             Logger.printException(() -> "setSystemWindowInsetTop failure", ex);
         }
+    }
+
+    /**
+     * Injection point.
+     * <p>
+     * Without the edge to edge top bar, Shorts pads its player with the top inset of the window
+     * from {@link #setSystemWindowInsetTop(Rect, View)}. The window is already laid out below
+     * that inset, so with the status bar hidden the top padding is left out. Otherwise, with
+     * {@link Settings#HIDE_STATUS_BAR_AVOID_CUTOUT}, the Shorts player is laid out below
+     * the display cutout twice.
+     */
+    public static void setShortsPlayerPadding(View view, int left, int top, int right, int bottom) {
+        view.setPadding(left, HIDE_STATUS_BAR ? 0 : top, right, bottom);
     }
 
     /**

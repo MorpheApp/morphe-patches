@@ -12,6 +12,8 @@ import app.morphe.patcher.InstructionLocation.MatchAfterImmediately
 import app.morphe.patcher.fieldAccess
 import app.morphe.patcher.literal
 import app.morphe.patcher.methodCall
+import app.morphe.patcher.resource.ResourceType
+import app.morphe.patcher.resourceLiteral
 import com.android.tools.smali.dexlib2.AccessFlags
 import com.android.tools.smali.dexlib2.Opcode
 
@@ -75,6 +77,21 @@ internal object PlayerStableInsetsFingerprint : Fingerprint(
         ),
         methodCall(name = "isInMultiWindowMode"),
         methodCall(smali = "Landroid/graphics/Rect;-><init>(IIII)V")
+    )
+)
+
+/**
+ * Pads the Shorts player with the top inset of the window, without the edge to edge top bar.
+ * The padding is set in two places, before and after the static header is looked up.
+ */
+internal object ShortsPlayerTopInsetPaddingFingerprint : Fingerprint(
+    accessFlags = listOf(AccessFlags.PUBLIC, AccessFlags.FINAL),
+    returnType = "V",
+    parameters = listOf("Ljava/lang/Object;"),
+    filters = listOf(
+        methodCall(name = "setPadding"),
+        resourceLiteral(ResourceType.ID, "reel_static_header_group"),
+        methodCall(name = "setPadding")
     )
 )
 
