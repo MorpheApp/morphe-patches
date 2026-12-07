@@ -78,20 +78,19 @@ internal val keepPagesPatch = patch(
         val fragmentType = hideMethod.parameterTypes.first().toString()
         val fragmentManagerField = FragmentTransactionHideFingerprint.instructionMatches[0].fieldReference
         val transactionManagerField = FragmentTransactionHideFingerprint.instructionMatches[2].fieldReference
-        val commitRunnablesField = fragmentManagerCommitRunnablesFingerprint(fragmentManagerField.type)
-            .instructionMatches.first().fieldReference
+        val commitRunnablesField = FragmentManagerCommitRunnablesFingerprint.instructionMatches.first().fieldReference
 
         // The pane navigator shows the pages in place of the fragment navigator on some app versions,
         // such as 21.30, and it shows all the pages on 20.26.
-        val paneNavigatorShowPaneMatch = paneNavigatorShowPaneFingerprint(fragmentType).match()
+        val paneNavigatorShowPaneMatch = PaneNavigatorShowPaneFingerprint.match()
         val showPageMatch = if (is_21_30_or_greater) {
-            fragmentNavigatorShowPageFingerprint(fragmentType).match()
+            FragmentNavigatorShowPageFingerprint.match()
         } else {
             null
         }
         // Before 21.30, the fragment navigator shows the pages with a replace call without a tag.
         val legacyShowPageMatch = if (is_20_51_or_greater && !is_21_30_or_greater) {
-            fragmentNavigatorShowPageLegacyFingerprint(fragmentManagerField.type, fragmentType).match()
+            FragmentNavigatorShowPageLegacyFingerprint.match()
         } else {
             null
         }
@@ -158,31 +157,16 @@ internal val keepPagesPatch = patch(
         // The page tells the toolbar when it resumes, and the toolbar then shows the buttons of the page.
         // A page shown again was not paused under the other page, so it tells the toolbar when it is shown,
         // after the page above it was paused.
-        val paneFragmentOnResume = paneFragmentOnResumeFingerprint(
-            paneFragmentType,
-            if (is_20_51_or_greater) {
-                fieldAccess(
-                    opcode = Opcode.SGET_OBJECT,
-                    reference = FragmentOnResumeTraceEventFingerprint.instructionMatches[1].fieldReference
-                )
-            } else {
-                val resumeMethod = fragmentResumeLegacyFingerprint(fragmentType)
-                    .instructionMatches.first().methodReference
-                methodCall(
-                    opcode = Opcode.INVOKE_SUPER,
-                    definingClass = resumeMethod.definingClass,
-                    name = resumeMethod.name,
-                    parameters = listOf(),
-                    returnType = "V"
-                )
-            }
-        )
+        val paneFragmentOnResume = if (is_20_51_or_greater) {
+            PaneFragmentToolbarOnResumeFingerprint
+        } else {
+            PaneFragmentToolbarOnResumeBefore2051Fingerprint
+        }
         val toolbarFlagCall = paneFragmentOnResume.instructionMatches[1]
         val toolbarProviderField = paneFragmentOnResume.instructionMatches[4].fieldReference
         val toolbarProviderCall = paneFragmentOnResume.instructionMatches[5]
         val viewLifecycleOwnerMethod = paneFragmentOnResume.instructionMatches[7].methodReference
         val toolbarOnResumeMethod = paneFragmentOnResume.instructionMatches[9].methodReference
-        val toolbarType = toolbarOnResumeMethod.definingClass
 
         // The page tells the toolbar when it resumes, and the toolbar then shows the buttons of the page.
         // A page shown again was not paused under the other page, so it tells the toolbar when it is shown,
@@ -202,11 +186,11 @@ internal val keepPagesPatch = patch(
 
         // The pages share the bar of the tabs under the toolbar, and the page opened from a page
         // puts its own tabs in it. A page shown again puts its tabs back, as it does when it is created.
-        val paneFragmentToolbarMethod = paneFragmentToolbarFingerprint(paneFragmentType, toolbarType).method
+        val paneFragmentToolbarMethod = PaneFragmentToolbarFingerprint.method
         mutableClassDefBy(paneFragmentType).apply {
             listOf(
-                "patch_getTabsBar" to toolbarTabsBarFingerprint(toolbarType).method,
-                "patch_getTabsBarContainer" to toolbarTabsBarContainerFingerprint(toolbarType).method
+                "patch_getTabsBar" to ToolbarTabsBarFingerprint.method,
+                "patch_getTabsBarContainer" to ToolbarTabsBarContainerFingerprint.method
             ).forEach { (name, toolbarMethod) ->
                 addPatchInterface(
                     EXTENSION_PANE_FRAGMENT_INTERFACE,
@@ -227,7 +211,7 @@ internal val keepPagesPatch = patch(
         }
 
         mutableClassDefBy(DEFAULT_TABS_BAR_CLASS).apply {
-            val clearTabs = tabsBarClearTabsFingerprint(superclass!!)
+            val clearTabs = TabsBarClearTabsFingerprint
             val tabsLayoutField = clearTabs.instructionMatches[0].fieldReference
             val tabsField = clearTabs.instructionMatches[2].fieldReference
             val selectedTabField = clearTabs.instructionMatches[5].fieldReference
@@ -240,7 +224,7 @@ internal val keepPagesPatch = patch(
                         && field.name != tabsLayoutField.name
                         && field.name != tabsField.name
             }
-            val clearIndicator = tabsBarClearIndicatorFingerprint(clearTabs.method)
+            val clearIndicator = TabsBarClearIndicatorFingerprint
             val indicatorTabField = clearIndicator.instructionMatches[1].fieldReference
             val indicatorOffsetField = clearIndicator.instructionMatches[2].fieldReference
 
@@ -265,7 +249,7 @@ internal val keepPagesPatch = patch(
                     if-ltz p1, :done
                     iput p1, p0, $selectedTabField
                     const/4 v0, 0x1
-                    invoke-virtual { p0, p1, v0 }, ${tabsBarShowTabSelectedFingerprint(superclass!!).method}
+                    invoke-virtual { p0, p1, v0 }, ${TabsBarShowTabSelectedFingerprint.method}
                     :done
                     return-void
                 """
@@ -277,7 +261,7 @@ internal val keepPagesPatch = patch(
                 "patch_moveIndicator",
                 """
                     const/4 v0, 0x1
-                    invoke-virtual { p0, p1, p2, v0 }, ${tabsBarMoveIndicatorFingerprint(indicatorTabField, indicatorOffsetField).method}
+                    invoke-virtual { p0, p1, p2, v0 }, ${TabsBarMoveIndicatorFingerprint.method}
                     return-void
                 """
             )
@@ -317,7 +301,7 @@ internal val keepPagesPatch = patch(
         }
 
         if (is_21_49_or_greater) {
-            paneFragmentOnStartFingerprint(paneFragmentType).let {
+            PaneFragmentOnStartFingerprint.let {
                 val pageStyleProviderField = it.instructionMatches[0].fieldReference
                 val pageStyleProviderMethod = it.instructionMatches[2].methodReference
                 val pageStyleType = it.instructionMatches[4].getInstruction<ReferenceInstruction>().reference
@@ -344,7 +328,7 @@ internal val keepPagesPatch = patch(
                 )
             }
         } else if (is_20_51_or_greater) {
-            paneFragmentOnStartLegacyFingerprint(paneFragmentType).let {
+            PaneFragmentOnStartLegacyFingerprint.let {
                 val currentPageListenerField = it.instructionMatches[0].fieldReference
                 val currentPageListenerMethod = it.instructionMatches[1].methodReference
                 val updatesPageStyleCall = it.instructionMatches[2]
@@ -374,19 +358,19 @@ internal val keepPagesPatch = patch(
                 )
             }
         } else {
-            val onResumeMatch = paneFragmentOnResumeBefore2051Fingerprint(paneFragmentType).match()
+            val onResumeMatch = PaneFragmentOnResumeBefore2051Fingerprint.match()
             val navigatorField = onResumeMatch.instructionMatches[1].fieldReference
             val currentPageListenersField = onResumeMatch.instructionMatches[2].fieldReference
             val currentPageListenersMethod = onResumeMatch.instructionMatches[3].methodReference
             val currentPageObserversField = onResumeMatch.instructionMatches[4].fieldReference
             val currentPageObserversMethod = onResumeMatch.instructionMatches[5].methodReference
 
-            paneFragmentOnStartBefore2051Fingerprint(paneFragmentType).let {
+            PaneFragmentOnStartBefore2051Fingerprint.let {
                 val updatesPageStyleCall = it.instructionMatches[0]
                 val pageStyleProviderField = it.instructionMatches[3].fieldReference
                 val pageStyleProviderMethod = it.instructionMatches[4].methodReference
-                val lifecycleOwnerMethod = it.instructionMatches[6].methodReference
-                val pageStyleMethod = it.instructionMatches[8].methodReference
+                val pageStyleType = it.instructionMatches[6].getInstruction<ReferenceInstruction>().reference
+                val pageStyleMethod = it.instructionMatches[7].methodReference
 
                 mutableClassDefBy(paneFragmentType).addPatchInterface(
                     EXTENSION_PANE_FRAGMENT_INTERFACE,
@@ -403,9 +387,8 @@ internal val keepPagesPatch = patch(
                         iget-object v0, p0, $pageStyleProviderField
                         invoke-interface { v0 }, $pageStyleProviderMethod
                         move-result-object v0
-                        invoke-virtual { p0 }, $lifecycleOwnerMethod
-                        move-result-object v1
-                        invoke-interface { v0, v1 }, $pageStyleMethod
+                        check-cast v0, $pageStyleType
+                        invoke-interface { v0, p0 }, $pageStyleMethod
                         :done
                         $showsToolbarButtons
                         return-void
@@ -421,21 +404,27 @@ internal val keepPagesPatch = patch(
         // The inline playback of the feeds plays above the pages, and it stops when its page is removed.
         // A page hidden under the page opened from it stops the inline playback instead,
         // so the video of the feed and its buttons do not stay above the page opened.
-        InlinePlaybackLifecycleControllerFingerprint.classDef.addPatchInterface(
-            EXTENSION_INLINE_PLAYBACK_CONTROLLER_INTERFACE,
-            "patch_stopInlinePlayback",
-            """
-                invoke-virtual { p0 }, ${InlinePlaybackStopFingerprint.method}
-                return-void
-            """
-        )
-        InlinePlaybackLifecycleControllerConstructorFingerprint.method.apply {
-            addInstruction(
-                indexOfFirstInstructionReversedOrThrow(Opcode.RETURN_VOID),
-                "invoke-static { p0 }, $EXTENSION_CLASS->" +
-                        "setInlinePlaybackController($EXTENSION_INLINE_PLAYBACK_CONTROLLER_INTERFACE)V"
-            )
-        }
+        InlinePlaybackLifecycleControllerFingerprint.matchAll().map { it.classDef.type }.distinct()
+            .forEach { controllerType ->
+                mutableClassDefBy(controllerType).apply {
+                    val stopMethod = InlinePlaybackStopFingerprint.match(this).method
+                    addPatchInterface(
+                        EXTENSION_INLINE_PLAYBACK_CONTROLLER_INTERFACE,
+                        "patch_stopInlinePlayback",
+                        """
+                            invoke-virtual { p0 }, $stopMethod
+                            return-void
+                        """
+                    )
+                    InlinePlaybackLifecycleControllerConstructorFingerprint.match(this).method.apply {
+                        addInstruction(
+                            indexOfFirstInstructionReversedOrThrow(Opcode.RETURN_VOID),
+                            "invoke-static { p0 }, $EXTENSION_CLASS->" +
+                                    "setInlinePlaybackController($EXTENSION_INLINE_PLAYBACK_CONTROLLER_INTERFACE)V"
+                        )
+                    }
+                }
+            }
 
         if (showPageMatch != null) {
             val navigatorType = showPageMatch.classDef.type
@@ -443,12 +432,11 @@ internal val keepPagesPatch = patch(
             mutableClassDefBy(navigatorType).addPatchInterface(
                 EXTENSION_FRAGMENT_NAVIGATOR_INTERFACE,
                 "patch_getBackStack",
-                fragmentNavigatorBackStackFingerprint(navigatorType, fragmentType)
-                    .instructionMatches[1].fieldReference
+                FragmentNavigatorBackStackFingerprint.instructionMatches[1].fieldReference
             )
 
             showPageMatch.method.apply {
-                findInstructionIndicesReversedOrThrow(fragmentTransactionReplaceCall(fragmentType)).forEach { index ->
+                findInstructionIndicesReversedOrThrow(fragmentTransactionReplaceCall()).forEach { index ->
                     val call = getInstruction<FiveRegisterInstruction>(index)
                     val navigatorRegister = getInstruction<TwoRegisterInstruction>(
                         indexOfFirstInstructionReversedOrThrow(
@@ -484,11 +472,8 @@ internal val keepPagesPatch = patch(
             mutableClassDefBy(navigatorType).addPatchInterface(
                 EXTENSION_FRAGMENT_NAVIGATOR_INTERFACE,
                 "patch_getBackStack",
-                fragmentNavigatorBackStackLegacyFingerprint(
-                    legacyShowPageMatch.classDef.type,
-                    legacyShowPageMatch.method.name,
-                    navigatorType
-                ).instructionMatches[1].fieldReference
+                FragmentNavigatorBackStackLegacyFingerprint.match(legacyShowPageMatch.method)
+                    .instructionMatches[1].fieldReference
             )
 
             legacyShowPageMatch.method.apply {
@@ -528,7 +513,7 @@ internal val keepPagesPatch = patch(
 
         listOf(
             paneNavigatorShowPaneMatch,
-            paneNavigatorShowPaneWithEndpointFingerprint(fragmentType).match()
+            PaneNavigatorShowPaneWithEndpointFingerprint.match()
         ).forEach { match ->
             val replaceIndex = match.instructionMatches.last().index
             match.method.apply {
