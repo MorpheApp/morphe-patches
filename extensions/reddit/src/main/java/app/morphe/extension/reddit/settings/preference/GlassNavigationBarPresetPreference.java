@@ -16,6 +16,9 @@ import android.preference.PreferenceManager;
 
 import androidx.annotation.Nullable;
 
+import org.json.JSONException;
+import org.json.JSONObject;
+
 import java.util.ArrayList;
 import java.util.List;
 
@@ -26,6 +29,7 @@ import app.morphe.extension.reddit.patches.HighContrastNavigationButtonsPatch;
 import app.morphe.extension.reddit.settings.Settings;
 import app.morphe.extension.shared.Logger;
 import app.morphe.extension.shared.ResourceUtils;
+import app.morphe.extension.shared.Utils;
 import app.morphe.extension.shared.settings.Setting;
 import app.morphe.extension.shared.settings.preference.AbstractPreferenceFragment;
 import app.morphe.extension.shared.settings.preference.CustomDialogListPreference;
@@ -34,8 +38,8 @@ import app.morphe.extension.shared.settings.preference.CustomDialogListPreferenc
  * Sets the glass navigation bar settings and {@link Settings#HIGH_CONTRAST_NAVIGATION_BUTTONS}
  * to a preset look.
  * <p>
- * The preset is not stored. The summary shows the preset the settings match, or Custom if they
- * match none, so it stays correct however the settings change, such as by an import.
+ * Only My preset's values are stored. The summary shows the preset the settings match, or Custom
+ * if they match none, so it stays correct however the settings change, such as by an import.
  */
 @SuppressWarnings("deprecation")
 public final class GlassNavigationBarPresetPreference extends Preference {
@@ -60,7 +64,6 @@ public final class GlassNavigationBarPresetPreference extends Preference {
                 value(Settings.GLASS_NAVIGATION_BAR_OPACITY, 60),
                 value(Settings.GLASS_NAVIGATION_BAR_WIDTH, 90),
                 value(Settings.GLASS_NAVIGATION_BAR_POSITION, 16),
-                value(Settings.GLASS_NAVIGATION_BAR_SEARCH_BUTTON, true),
                 value(Settings.GLASS_NAVIGATION_BAR_SHINE, 70),
                 value(Settings.GLASS_NAVIGATION_BAR_READABILITY, 40),
                 value(Settings.GLASS_NAVIGATION_BAR_GRAIN, 10),
@@ -71,20 +74,24 @@ public final class GlassNavigationBarPresetPreference extends Preference {
                 value(Settings.GLASS_NAVIGATION_BAR, true),
                 value(Settings.GLASS_NAVIGATION_BAR_OPACITY, 100),
                 value(Settings.GLASS_NAVIGATION_BAR_STRENGTH, GlassStrength.SOLID),
-                value(Settings.GLASS_NAVIGATION_BAR_ROUND_ENDS, false),
                 value(Settings.GLASS_NAVIGATION_BAR_HEIGHT, 115),
-                value(Settings.GLASS_NAVIGATION_BAR_SLIDING_SELECTION, true),
+                value(Settings.GLASS_NAVIGATION_BAR_WIDTH, 90),
+                value(Settings.GLASS_NAVIGATION_BAR_POSITION, 16),
+                value(Settings.GLASS_NAVIGATION_BAR_SEARCH_BUTTON, true),
                 value(Settings.HIGH_CONTRAST_NAVIGATION_BUTTONS, true)
         ),
         ONE_UI(
                 value(Settings.GLASS_NAVIGATION_BAR, true),
                 value(Settings.GLASS_NAVIGATION_BAR_STYLE, GlassStyle.FROSTED),
-                value(Settings.GLASS_NAVIGATION_BAR_OPACITY, 80),
+                value(Settings.GLASS_NAVIGATION_BAR_OPACITY, 85),
                 value(Settings.GLASS_NAVIGATION_BAR_STRENGTH, GlassStrength.BALANCED),
                 value(Settings.GLASS_NAVIGATION_BAR_BLUR, 80),
-                value(Settings.GLASS_NAVIGATION_BAR_ROUND_ENDS, false),
-                value(Settings.GLASS_NAVIGATION_BAR_SHINE, 30),
-                value(Settings.GLASS_NAVIGATION_BAR_READABILITY, 30)
+                value(Settings.GLASS_NAVIGATION_BAR_WIDTH, 90),
+                value(Settings.GLASS_NAVIGATION_BAR_POSITION, 12),
+                value(Settings.GLASS_NAVIGATION_BAR_SHINE, 60),
+                value(Settings.GLASS_NAVIGATION_BAR_READABILITY, 30),
+                value(Settings.GLASS_NAVIGATION_BAR_REFRACTION, 10),
+                value(Settings.GLASS_NAVIGATION_BAR_SLIDING_SELECTION, true)
         ),
         COLOR_OS(
                 value(Settings.GLASS_NAVIGATION_BAR, true),
@@ -95,10 +102,22 @@ public final class GlassNavigationBarPresetPreference extends Preference {
                 value(Settings.GLASS_NAVIGATION_BAR_HEIGHT, 90),
                 value(Settings.GLASS_NAVIGATION_BAR_WIDTH, 85),
                 value(Settings.GLASS_NAVIGATION_BAR_POSITION, 12),
-                value(Settings.GLASS_NAVIGATION_BAR_SHOW_LABELS, false),
+                value(Settings.GLASS_NAVIGATION_BAR_SEARCH_BUTTON, true),
                 value(Settings.GLASS_NAVIGATION_BAR_SHINE, 40),
                 value(Settings.GLASS_NAVIGATION_BAR_READABILITY, 30),
                 value(Settings.GLASS_NAVIGATION_BAR_REFRACTION, 30),
+                value(Settings.GLASS_NAVIGATION_BAR_SLIDING_SELECTION, true)
+        ),
+        HARMONY_OS(
+                value(Settings.GLASS_NAVIGATION_BAR, true),
+                value(Settings.GLASS_NAVIGATION_BAR_STYLE, GlassStyle.FROSTED),
+                value(Settings.GLASS_NAVIGATION_BAR_OPACITY, 40),
+                value(Settings.GLASS_NAVIGATION_BAR_BLUR, 80),
+                value(Settings.GLASS_NAVIGATION_BAR_WIDTH, 90),
+                value(Settings.GLASS_NAVIGATION_BAR_POSITION, 16),
+                value(Settings.GLASS_NAVIGATION_BAR_SHINE, 90),
+                value(Settings.GLASS_NAVIGATION_BAR_READABILITY, 30),
+                value(Settings.GLASS_NAVIGATION_BAR_REFRACTION, 80),
                 value(Settings.GLASS_NAVIGATION_BAR_SLIDING_SELECTION, true)
         );
 
@@ -185,6 +204,7 @@ public final class GlassNavigationBarPresetPreference extends Preference {
     }
 
     private static final String KEY = "morphe_glass_navigation_bar_preset";
+    private static final String MY_PRESET_VALUE = "MY";
 
     private final CharSequence[] entries = ResourceUtils.getStringArray(KEY + "_entries");
     private final CharSequence[] entryValues = ResourceUtils.getStringArray(KEY + "_entry_values");
@@ -215,15 +235,35 @@ public final class GlassNavigationBarPresetPreference extends Preference {
 
     @Override
     protected void onClick() {
+        JSONObject saved = savedPreset();
+        boolean matchesMy = matchesSaved(saved);
+        CharSequence[] dialogEntries;
+        CharSequence[] dialogValues;
+        if (saved != null) {
+            int insertIndex = customInsertIndex();
+            dialogEntries = insertAt(entries, insertIndex, str(KEY + "_entry_my_preset"));
+            dialogValues = insertAt(entryValues, insertIndex, MY_PRESET_VALUE);
+        } else {
+            dialogEntries = entries;
+            dialogValues = entryValues;
+        }
+
         CustomDialogListPreference.createListDialog(
                 getContext(),
                 getTitle().toString(),
-                entries,
-                entryValues,
-                Preset.current().name(),
+                dialogEntries,
+                dialogValues,
+                currentValue(saved),
                 position -> {
                     try {
-                        Preset preset = Preset.valueOf(entryValues[position].toString());
+                        String value = dialogValues[position].toString();
+                        if (MY_PRESET_VALUE.equals(value)) {
+                            if (saved != null && !matchesMy) {
+                                applySaved(saved);
+                            }
+                            return;
+                        }
+                        Preset preset = Preset.valueOf(value);
                         // Custom only shows that the settings match no preset.
                         if (preset != Preset.CUSTOM && !preset.matches()) {
                             preset.apply();
@@ -231,17 +271,123 @@ public final class GlassNavigationBarPresetPreference extends Preference {
                     } catch (Exception ex) {
                         Logger.printException(() -> "onClick failure", ex);
                     }
+                },
+                str(KEY + (matchesMy ? "_remove" : "_save")),
+                () -> {
+                    if (matchesMy) {
+                        Settings.GLASS_NAVIGATION_BAR_MY_PRESET.resetToDefault();
+                        Utils.showToastShort(str(KEY + "_removed"));
+                    } else {
+                        saveCurrentPreset();
+                    }
+                    updateSummary();
                 }
         ).show();
     }
 
     private void updateSummary() {
-        String current = Preset.current().name();
+        String current = currentValue(savedPreset());
+        if (MY_PRESET_VALUE.equals(current)) {
+            setSummary(str(KEY + "_entry_my_preset"));
+            return;
+        }
         for (int i = 0; i < entryValues.length; i++) {
             if (entryValues[i].toString().equals(current)) {
                 setSummary(entries[i]);
                 return;
             }
         }
+    }
+
+    private int customInsertIndex() {
+        for (int i = 0; i < entryValues.length; i++) {
+            if (Preset.CUSTOM.name().equals(entryValues[i].toString())) {
+                return i + 1;
+            }
+        }
+        return entryValues.length;
+    }
+
+    private static CharSequence[] insertAt(CharSequence[] source, int index, CharSequence value) {
+        CharSequence[] result = new CharSequence[source.length + 1];
+        System.arraycopy(source, 0, result, 0, index);
+        result[index] = value;
+        System.arraycopy(source, index, result, index + 1, source.length - index);
+        return result;
+    }
+
+    @Nullable
+    private static JSONObject savedPreset() {
+        String raw = Settings.GLASS_NAVIGATION_BAR_MY_PRESET.get();
+        if (raw.isEmpty()) {
+            return null;
+        }
+        try {
+            return new JSONObject(raw);
+        } catch (JSONException ex) {
+            Logger.printException(() -> "Invalid saved preset", ex);
+            return null;
+        }
+    }
+
+    private static void saveCurrentPreset() {
+        try {
+            JSONObject json = new JSONObject();
+            for (Setting<?> setting : PRESET_SETTINGS) {
+                json.put(setting.key, String.valueOf(setting.get()));
+            }
+            Settings.GLASS_NAVIGATION_BAR_MY_PRESET.save(json.toString());
+            Utils.showToastShort(str(KEY + "_saved"));
+        } catch (JSONException ex) {
+            Logger.printException(() -> "Failed to save preset", ex);
+        }
+    }
+
+    private static void applySaved(JSONObject saved) {
+        for (Setting<?> setting : PRESET_SETTINGS) {
+            if (saved.has(setting.key)) {
+                try {
+                    setting.saveFromString(saved.getString(setting.key));
+                } catch (JSONException | RuntimeException ex) {
+                    Logger.printException(() -> "Invalid saved value for " + setting.key, ex);
+                    saveDefault(setting);
+                }
+            } else {
+                saveDefault(setting);
+            }
+        }
+        AbstractPreferenceFragment.setRestartNeeded();
+    }
+
+    private static <T> void saveDefault(Setting<T> setting) {
+        setting.save(setting.defaultValue);
+    }
+
+    private static boolean matchesSaved(@Nullable JSONObject saved) {
+        if (saved == null) {
+            return false;
+        }
+        try {
+            for (Setting<?> setting : PRESET_SETTINGS) {
+                String expected = saved.has(setting.key)
+                        ? saved.getString(setting.key)
+                        : String.valueOf(setting.defaultValue);
+                if (!String.valueOf(setting.get()).equals(expected)) {
+                    return false;
+                }
+            }
+            return true;
+        } catch (JSONException ex) {
+            Logger.printException(() -> "Invalid saved preset", ex);
+            return false;
+        }
+    }
+
+    private static String currentValue(@Nullable JSONObject saved) {
+        Preset preset = Preset.current();
+        if (preset != Preset.CUSTOM) {
+            return preset.name();
+        }
+        return matchesSaved(saved) ? MY_PRESET_VALUE : Preset.CUSTOM.name();
     }
 }
