@@ -380,6 +380,41 @@ Info: May not work on live streams"</string>
     <string name="morphe_playlist_panel_button_title">Show Playlist button</string>
     <string name="morphe_playlist_panel_button_summary">Tap to open the playlist panel. Shown only when playing a playlist</string>
 
+    <!-- interaction.playlistcleanup.playlistCleanupPatch -->
+    <string name="morphe_playlist_cleanup_title">Show playlist cleanup</string>
+    <string name="morphe_playlist_cleanup_summary">Adds an item to the menu of playlist pages that removes many videos of the playlist at once</string>
+    <string name="morphe_playlist_cleanup_menu_item">Clean up playlist</string>
+    <string name="morphe_playlist_cleanup_open_title">Clean up a playlist</string>
+    <string name="morphe_playlist_cleanup_open_summary">Choose one of your playlists, such as Watch later, and remove many of its videos at once</string>
+    <string name="morphe_playlist_cleanup_choose">Choose a playlist</string>
+    <string name="morphe_playlist_cleanup_loading_playlists">Loading your playlists…</string>
+    <string name="morphe_playlist_cleanup_load_playlists_failed">Could not load your playlists</string>
+    <string name="morphe_playlist_cleanup_not_logged_in">Sign in to clean up your playlists</string>
+    <string name="morphe_playlist_cleanup_not_editable">Only your own playlists can be cleaned up</string>
+    <string name="morphe_playlist_cleanup_title_dialog">Clean up playlist</string>
+    <string name="morphe_playlist_cleanup_message">%1$s has %2$s videos. First and last refer to the order shown on the playlist page.</string>
+    <string name="morphe_playlist_cleanup_keep_first">Keep the first videos, remove the rest</string>
+    <string name="morphe_playlist_cleanup_keep_first_number">Number of videos to keep:</string>
+    <string name="morphe_playlist_cleanup_keep_last">Keep the last videos, remove the rest</string>
+    <string name="morphe_playlist_cleanup_keep_last_number">Number of videos to keep:</string>
+    <string name="morphe_playlist_cleanup_remove_watched">Remove watched videos</string>
+    <string name="morphe_playlist_cleanup_remove_watched_number">Watched at least this percentage of the video:</string>
+    <string name="morphe_playlist_cleanup_remove_unavailable">Remove private and deleted videos</string>
+    <string name="morphe_playlist_cleanup_remove_shorts">Remove Shorts</string>
+    <string name="morphe_playlist_cleanup_remove_all">Remove all videos</string>
+    <string name="morphe_playlist_cleanup_preview">Removes %1$s of %2$s videos</string>
+    <string name="morphe_playlist_cleanup_remove">Remove</string>
+    <string name="morphe_playlist_cleanup_confirm">Remove %1$s of %2$s videos from %3$s? This cannot be undone.</string>
+    <string name="morphe_playlist_cleanup_progress">Removed %1$s of %2$s videos</string>
+    <string name="morphe_playlist_cleanup_stop">Stop</string>
+    <string name="morphe_playlist_cleanup_done">Removed %s videos. Refresh the playlist to see the change</string>
+    <string name="morphe_playlist_cleanup_partial">Removed %1$s of %2$s videos</string>
+    <string name="morphe_playlist_cleanup_loading">Loading playlist…</string>
+    <string name="morphe_playlist_cleanup_load_failed">Could not load the whole playlist</string>
+    <string name="morphe_playlist_cleanup_empty">This playlist has no videos</string>
+    <string name="morphe_playlist_cleanup_nothing">No video matches</string>
+    <string name="morphe_playlist_cleanup_running">A playlist cleanup is already running</string>
+
     <!-- interaction.playlistsearch.playlistSearchPatch -->
     <string name="morphe_playlist_search_title">Search within playlist</string>
     <string name="morphe_playlist_search_summary">Adds a second search button on playlist pages to search only that playlist</string>
