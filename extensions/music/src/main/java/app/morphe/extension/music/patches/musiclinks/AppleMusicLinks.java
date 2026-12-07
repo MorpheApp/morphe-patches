@@ -101,6 +101,7 @@ final class AppleMusicLinks {
             Matcher songId = SONG_ID.matcher(tracks.getJSONObject(i).getString("url"));
             if (songId.find()) songIds.add(songId.group(1));
         }
+        if (songIds.isEmpty()) throw new IOException("No songs on playlist page: " + playlistUrl);
 
         // One lookup finds the artists of all songs, in the order of the IDs.
         JSONArray results = Requester.parseJSONObjectAndDisconnect(MusicLinks.openConnection(

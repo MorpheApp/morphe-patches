@@ -82,6 +82,12 @@ final class MusicLinks {
     private static final int PLAYLIST_SEARCH_THREADS = 16;
 
     /**
+     * YouTube redirects this link with comma separated video IDs to the first video, in a temporary
+     * playlist of all of them.
+     */
+    private static final String TEMPORARY_PLAYLIST_URL = "https://www.youtube.com/watch_videos?video_ids=";
+
+    /**
      * Type of a link, and how to find it in YouTube Music.
      */
     enum ItemType {
@@ -91,12 +97,9 @@ final class MusicLinks {
                 "https://music.youtube.com/playlist?list="),
         ARTIST("artist", ARTISTS_FILTER, "browseEndpoint", "browseId",
                 "https://music.youtube.com/channel/"),
-        /**
-         * Each song is searched as a track. YouTube redirects the link of the videos found to the
-         * first one, in a temporary playlist of all of them.
-         */
+        /** Each song of a playlist is searched as a {@link #TRACK}. */
         PLAYLIST("playlist", SONGS_FILTER, "playlistItemData", "videoId",
-                "https://www.youtube.com/watch_videos?video_ids=");
+                "https://music.youtube.com/watch?v=");
 
         /** Path segment of the link. */
         final String path;
@@ -310,8 +313,13 @@ final class MusicLinks {
             for (int start = 0; start < ids.size(); start += QUEUE_PART_SIZE) {
                 if (start > 0) Thread.sleep(MILLISECONDS_BETWEEN_QUEUE_PARTS);
                 List<String> part = ids.subList(start, Math.min(ids.size(), start + QUEUE_PART_SIZE));
-                String playlistId = Uri.parse(createTemporaryPlaylist(part)).getQueryParameter("list");
-                if (playlistId == null || !MusicLinksQueue.addPlaylist(playlistId, queue)) return;
+                String location = createTemporaryPlaylist(part);
+                String playlistId = Uri.parse(location).getQueryParameter("list");
+                if (playlistId == null) {
+                    Logger.printInfo(() -> "No playlist in temporary playlist link: " + location);
+                    return;
+                }
+                if (!MusicLinksQueue.addPlaylist(playlistId, queue)) return;
             }
             Utils.showToastShort(str("morphe_music_open_music_links_playlist_loaded",
                     target.songsFound() + ids.size(), target.songs()));
@@ -334,7 +342,7 @@ final class MusicLinks {
             List<Future<String>> searches = new ArrayList<>();
             for (String query : queries) {
                 searches.add(executor.submit(() -> {
-                    String id = search(query, ItemType.PLAYLIST);
+                    String id = search(query, ItemType.TRACK);
                     progress.onSongSearched(searched.incrementAndGet(), queries.size(), songs);
                     return id;
                 }));
@@ -353,7 +361,7 @@ final class MusicLinks {
      * @return Link of the first video, in a temporary playlist of all the videos.
      */
     private static String createTemporaryPlaylist(List<String> ids) throws Exception {
-        String url = ItemType.PLAYLIST.youTubeMusicUrl + String.join(",", ids);
+        String url = TEMPORARY_PLAYLIST_URL + String.join(",", ids);
         return retryOnce(() -> {
             HttpURLConnection connection = openConnection(url);
             connection.setInstanceFollowRedirects(false);

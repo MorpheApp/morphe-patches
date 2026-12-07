@@ -33,9 +33,12 @@ import app.morphe.extension.shared.ui.CustomDialog;
 @SuppressWarnings("unused")
 public final class OpenMusicLinksActivity extends Activity {
 
+    /** Set together, once the search of the songs of a playlist starts. */
     @Nullable
     private CustomDialog progressDialog;
+    @Nullable
     private TextView progressText;
+    @Nullable
     private ProgressBar progressBar;
 
     @Override
@@ -83,15 +86,19 @@ public final class OpenMusicLinksActivity extends Activity {
     private void showProgress(int searched, int searches, int songs) {
         if (isFinishing()) return;
 
-        if (progressDialog == null) {
-            progressText = new TextView(this);
-            progressText.setTextColor(ThemeUtils.getDialogTextColor());
-            progressBar = new ProgressBar(this, null, android.R.attr.progressBarStyleHorizontal);
-            progressBar.setMax(searches);
+        TextView text = progressText;
+        ProgressBar bar = progressBar;
+        if (text == null || bar == null) {
+            text = new TextView(this);
+            text.setTextColor(ThemeUtils.getDialogTextColor());
+            bar = new ProgressBar(this, null, android.R.attr.progressBarStyleHorizontal);
+            bar.setMax(searches);
+            progressText = text;
+            progressBar = bar;
             progressDialog = new CustomDialog.Builder(this)
                     .setTitle(str("morphe_music_open_music_links_searching"))
-                    .addContent(progressText)
-                    .addContent(progressBar)
+                    .addContent(text)
+                    .addContent(bar)
                     .setCancelButton(this::finish)
                     .show();
             // Back button or a tap outside the dialog.
@@ -99,8 +106,8 @@ public final class OpenMusicLinksActivity extends Activity {
         }
 
         // The searches finish in any order, so a later update can have a lower count.
-        progressBar.setProgress(Math.max(progressBar.getProgress(), searched));
-        progressText.setText(str("morphe_music_open_music_links_playlist_songs", songs));
+        bar.setProgress(Math.max(bar.getProgress(), searched));
+        text.setText(str("morphe_music_open_music_links_playlist_songs", songs));
     }
 
     private void open(@Nullable MusicLinks.Target target, String link) {

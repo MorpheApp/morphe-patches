@@ -8,19 +8,16 @@
 package app.morphe.patches.music.misc.musiclinks
 
 import app.morphe.patcher.extensions.InstructionExtensions.addInstructions
-import app.morphe.patcher.patch.classDefBy
 import app.morphe.patcher.patch.mutableClassDefBy
 import app.morphe.patcher.patch.patch
 import app.morphe.patcher.patch.resourceXml
 import app.morphe.patcher.util.addPatchInterface
 import app.morphe.patcher.xml.XmlElement
 import app.morphe.patches.music.interaction.playlisttracktap.CommandResolverFingerprint
-import app.morphe.patches.music.interaction.playlisttracktap.QueueAddEndpointCommandFingerprint
-import app.morphe.patches.music.interaction.playlisttracktap.WatchEndpointCommandBuilderFingerprint
+import app.morphe.patches.music.interaction.playlisttracktap.createQueueAddCommandSmali
 import app.morphe.patches.music.misc.extension.sharedExtensionPatch
 import app.morphe.patches.music.misc.settings.settingsPatch
 import app.morphe.patches.music.shared.Constants.COMPATIBILITY_YOUTUBE_MUSIC
-import com.android.tools.smali.dexlib2.AccessFlags
 
 private const val EXTENSION_ACTIVITY =
     "app.morphe.extension.music.patches.musiclinks.OpenMusicLinksActivity"
@@ -54,42 +51,13 @@ val openMusicLinksPatch = patch(
         // region Let the extension add the songs of a playlist link after the first ones to the queue,
         // with the command of the 'Add to queue' menu item.
 
-        val builderMatches = WatchEndpointCommandBuilderFingerprint.instructionMatches
-
-        // GeneratedMessageLite and its builder, whose method names are not obfuscated.
-        val createBuilderMethod = builderMatches[1].getMethodCalled()
-        val messageClass = createBuilderMethod.definingClass
-        val messageBuilderClass = createBuilderMethod.returnType
-
-        val commandDefaultInstanceField = builderMatches[7].fieldReference
-        val setExtensionMethod = builderMatches[9].getMethodCalled()
-        val extendableBuilderClass = setExtensionMethod.definingClass
-
-        val queueAddEndpointExtensionField = QueueAddEndpointCommandFingerprint
-            .instructionMatches.first().fieldReference
-        val queueAddEndpointClass = queueAddEndpointExtensionField.definingClass
-        val queueAddEndpointDefaultInstanceField = classDefBy(queueAddEndpointClass).fields.first {
-            AccessFlags.STATIC.isSet(it.accessFlags) && it.type == queueAddEndpointClass
-        }
-
         val resolveMethod = CommandResolverFingerprint.method
         val commandClass = resolveMethod.parameterTypes.first()
 
         mutableClassDefBy(resolveMethod.definingClass).addPatchInterface(
             EXTENSION_RESOLVER_INTERFACE,
             "patch_addToQueue",
-            """
-                sget-object v0, $queueAddEndpointDefaultInstanceField
-                invoke-static { v0, p1 }, $messageClass->parseFrom($messageClass[B)$messageClass
-                move-result-object v0
-                sget-object v1, $commandDefaultInstanceField
-                invoke-virtual { v1 }, $messageClass->createBuilder()$messageBuilderClass
-                move-result-object v1
-                check-cast v1, $extendableBuilderClass
-                sget-object v2, $queueAddEndpointExtensionField
-                invoke-virtual { v1, v2, v0 }, $setExtensionMethod
-                invoke-virtual { v1 }, $messageBuilderClass->build()$messageClass
-                move-result-object v0
+            createQueueAddCommandSmali("p1") + """
                 check-cast v0, $commandClass
                 invoke-static { }, Ljava/util/Collections;->emptyMap()Ljava/util/Map;
                 move-result-object v1
