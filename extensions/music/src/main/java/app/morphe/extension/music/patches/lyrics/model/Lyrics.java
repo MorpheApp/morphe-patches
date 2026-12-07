@@ -9,6 +9,7 @@ package app.morphe.extension.music.patches.lyrics.model;
 
 import androidx.annotation.NonNull;
 import androidx.annotation.Nullable;
+import app.morphe.extension.music.patches.lyrics.LyricsMatch;
 
 import java.util.ArrayList;
 import java.util.Collections;
@@ -47,6 +48,10 @@ public record Lyrics(List<LyricsLine> lines, String providerName, boolean synced
                      @Nullable String sourceUrl,
                      @Nullable String about,
                      @Nullable Map<String, String> agentNames) {
+
+    public Lyrics {
+        providerName = LyricsMatch.formatProviderName(providerName);
+    }
 
     /** Marker for a track that was looked up successfully but has no lyrics anywhere. */
     public static final Lyrics NOT_FOUND = new Lyrics(Collections.emptyList(), "", false,
