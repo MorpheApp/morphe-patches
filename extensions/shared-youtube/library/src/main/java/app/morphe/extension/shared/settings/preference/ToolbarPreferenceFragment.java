@@ -135,6 +135,7 @@ public class ToolbarPreferenceFragment extends AbstractPreferenceFragment {
                             if (toolbarTextView != null) {
                                 toolbarTextView.setTextColor(ThemeUtils.getAppForegroundColor());
                                 toolbarTextView.setTextSize(20);
+                                TitledPreferenceCategory.applyAppTitleStyle(toolbarTextView);
                             }
 
                             if (screenInfo != null) {
