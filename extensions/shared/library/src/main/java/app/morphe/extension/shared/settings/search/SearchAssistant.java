@@ -48,6 +48,12 @@ public interface SearchAssistant {
     boolean isEnabled();
 
     /**
+     * @return If the user closed the guide of the assistant. Then the search icon does not
+     *         animate when the settings open, and the search bar glows briefly when tapped instead.
+     */
+    boolean isGuideDismissed();
+
+    /**
      * Called each time the search opens.
      *
      * @return A view shown under the search bar above the recent searches, or null for none.

@@ -28,15 +28,23 @@ import java.util.Arrays;
 import app.morphe.extension.shared.ui.Dim;
 
 /**
- * The search field background. {@link #startSpin()} spins a border with the colors of the
- * AI sparkle around it, then fades the border out.
+ * The search field background. {@link #startSpin()} and {@link #startGlow()} show a border with
+ * the colors of the AI sparkle that turns around the field, then fades out.
  */
 public final class AiSearchBorderDrawable extends Drawable {
 
     private static final long SPIN_DURATION_MS = 2700L;
-    private static final int SPIN_TURNS = 2;
+    private static final float SPIN_DEGREES = 720f;
     // Fraction of the spin where the border starts fading out.
-    private static final float FADE_START = 0.75f;
+    private static final float SPIN_FADE_OUT_START = 0.75f;
+
+    private static final long GLOW_DURATION_MS = 600L;
+    private static final float GLOW_DEGREES = 90f;
+    // Fractions of the glow where the border is fully shown and where it starts fading out.
+    private static final float GLOW_FADE_IN_END = 0.05f;
+    private static final float GLOW_FADE_OUT_START = 0.3f;
+    // The glow is more subdued than the spin.
+    private static final float GLOW_MAX_ALPHA = 0.7f;
     private static final int[] BORDER_COLORS = buildBorderColors();
     private static final float BORDER_WIDTH = Dim.dp2;
 
@@ -97,22 +105,43 @@ public final class AiSearchBorderDrawable extends Drawable {
     }
 
     /**
-     * Spins the gradient border around the search field, then fades it out.
+     * Spins the border around the search field twice, then fades it out.
      */
     public void startSpin() {
-        cancelSpin();
+        startAnimation(SPIN_DURATION_MS, SPIN_DEGREES, 1f, 0f, SPIN_FADE_OUT_START);
+    }
+
+    /**
+     * Briefly fades the border in and out while it turns a little.
+     */
+    public void startGlow() {
+        startAnimation(GLOW_DURATION_MS, GLOW_DEGREES, GLOW_MAX_ALPHA, GLOW_FADE_IN_END, GLOW_FADE_OUT_START);
+    }
+
+    /**
+     * @param maxAlpha     Alpha of the border while it is fully shown, from 0 to 1.
+     * @param fadeInEnd    Fraction of the animation where the border is fully shown,
+     *                     0 to show it at once.
+     * @param fadeOutStart Fraction of the animation where the border starts fading out.
+     */
+    private void startAnimation(long durationMs, float degrees, float maxAlpha,
+                                float fadeInEnd, float fadeOutStart) {
+        cancelAnimation();
         ValueAnimator animator = ValueAnimator.ofFloat(0f, 1f);
-        animator.setDuration(SPIN_DURATION_MS);
+        animator.setDuration(durationMs);
         animator.setInterpolator(new LinearInterpolator());
         animator.addUpdateListener(anim -> {
             float fraction = (float) anim.getAnimatedValue();
-            angle = fraction * 360f * SPIN_TURNS;
-            if (fraction <= FADE_START) {
-                borderAlpha = 255;
+            angle = fraction * degrees;
+            float visibility;
+            if (fraction < fadeInEnd) {
+                visibility = fraction / fadeInEnd;
+            } else if (fraction <= fadeOutStart) {
+                visibility = 1f;
             } else {
-                float fadeFraction = (fraction - FADE_START) / (1f - FADE_START);
-                borderAlpha = Math.round(255f * (1f - fadeFraction));
+                visibility = 1f - (fraction - fadeOutStart) / (1f - fadeOutStart);
             }
+            borderAlpha = Math.round(255f * maxAlpha * visibility);
             invalidateSelf();
         });
         spinAnimator = animator;
@@ -120,9 +149,16 @@ public final class AiSearchBorderDrawable extends Drawable {
     }
 
     /**
-     * Stops any running border spin and hides the border.
+     * @return If a border animation was started and has not ended.
      */
-    public void cancelSpin() {
+    public boolean isAnimating() {
+        return spinAnimator != null && spinAnimator.isStarted();
+    }
+
+    /**
+     * Stops any running border animation and hides the border.
+     */
+    public void cancelAnimation() {
         if (spinAnimator != null) {
             spinAnimator.cancel();
             spinAnimator = null;
