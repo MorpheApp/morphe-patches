@@ -38,6 +38,9 @@ public class PreferredCaptionLanguagePatch {
     public interface SubtitleManagerInterface {
         /** Native track catalog installed for the current playback. */
         default Object patch_getCaptionCatalogIdentity() { return null; }
+        /** Playback session of the manager. Added in 21.30+. */
+        @Nullable
+        default Object patch_getCaptionNativeSession() { return null; }
         // Methods are added during patching.
 
         /**
@@ -172,13 +175,13 @@ public class PreferredCaptionLanguagePatch {
             if (AutoCaptionsPatch.isManualSelection(reason)) {
                 if (track != null && AUTO_TRANSLATE_OPTION.equals(track.patch_getLanguageCode())) return track;
                 boolean enabled = canDisplayTrack(track);
-                AutoCaptionsPatch.rememberManualChoice(enabled, "player-button");
+                AutoCaptionsPatch.rememberManualChoice(enabled, "player-button", subtitleManager);
                 rememberSelectedLanguage(enabled ? track : null);
                 if (CaptionPlaybackTrace.enabled()) CaptionPlaybackTrace.ccSelection(track, "player");
                 return track;
             }
             if (canDisplayTrack(track)) return track;
-            if (!AutoCaptionsPatch.shouldRestoreRememberedTrack(reason)) return track;
+            if (!AutoCaptionsPatch.shouldRestoreRememberedTrack(reason, subtitleManager)) return track;
             CaptionTrackInterface fallback = subtitleManager.patch_getCurrentAudioCaptionSource();
             if (!canDisplayTrack(fallback)) {
                 fallback = firstDisplayableTrack(subtitleManager.patch_getDirectCaptionTracks());
@@ -414,7 +417,7 @@ public class PreferredCaptionLanguagePatch {
             if (manualTrack && track != null && !AUTO_TRANSLATE_OPTION.equals(track.patch_getLanguageCode())) {
                 boolean disabled = isExplicitlyDisabled(track);
                 if (disabled) NekoCapPlayback.onNativeOff();
-                AutoCaptionsPatch.rememberManualChoice(!disabled, "track-menu");
+                AutoCaptionsPatch.rememberManualChoice(!disabled, "track-menu", subtitleManager);
             }
             final boolean interactionAllowed = SystemClock.uptimeMillis() >= userInteractionAllowedAt.get();
             final boolean userSelection = interactionAllowed && selectType != null
@@ -545,6 +548,15 @@ public class PreferredCaptionLanguagePatch {
         activeManager.clear();
         activeTrack = null;
         managerVideo = null;
+    }
+
+    /**
+     * Injection point.
+     * A selection that is applied again is not a manual selection.
+     */
+    public static int normalizeSelectionReason(int reason) {
+        return AutoCaptionsPatch.isManualSelection(reason) && Boolean.TRUE.equals(replayingSelection.get())
+                ? AutoCaptionsPatch.SELECTION_REASON_TRACKS_LOADED : reason;
     }
 
     /**

@@ -11,6 +11,7 @@ package app.morphe.extension.youtube.settings.preference.captions;
 import static app.morphe.extension.shared.StringRef.str;
 
 import android.content.Context;
+import android.os.Bundle;
 import android.util.AttributeSet;
 
 
@@ -90,6 +91,27 @@ public final class CaptionLanguagePreference extends CustomDialogListPreference 
         }
         String name = AutoTranslateCaptionsPatch.translationLanguageName(code, locale);
         return name.isEmpty() ? code : name;
+    }
+
+    @Override
+    protected void showDialog(Bundle state) {
+        CharSequence[] entries = getEntriesForDialog();
+        CharSequence[] values = getEntryValues();
+        List<Choice> choices = new ArrayList<>(values.length);
+        for (int i = 0; i < values.length; i++) {
+            choices.add(new Choice(values[i].toString(), entries[i]));
+        }
+        clearHighlightedEntriesForDialog();
+        String selected = findIndexOfValue(getValue()) >= 0 ? getValue() : "off";
+        new MultiChoiceDialog.Builder(getContext(), getTitle(), choices, List.of(selected))
+                .setSearch(str("morphe_caption_language_search"), str("morphe_caption_language_no_matches"))
+                .setSingleChoice()
+                .setOnSave(picked -> {
+                    String value = picked.get(0);
+                    if (!value.equals(getValue()) && callChangeListener(value)) setValue(value);
+                    notifyChanged();
+                })
+                .show();
     }
 
     @Override

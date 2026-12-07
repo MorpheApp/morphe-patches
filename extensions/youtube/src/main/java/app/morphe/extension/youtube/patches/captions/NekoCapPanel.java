@@ -10,8 +10,12 @@ package app.morphe.extension.youtube.patches.captions;
 
 import static app.morphe.extension.shared.StringRef.str;
 
+import android.app.Activity;
+import android.app.Application;
 import android.app.Dialog;
 import android.content.Context;
+import android.content.ContextWrapper;
+import android.os.Bundle;
 import android.view.Gravity;
 import android.widget.Button;
 import android.widget.LinearLayout;
@@ -37,7 +41,21 @@ import app.morphe.extension.shared.ui.Dim;
  */
 final class NekoCapPanel {
     private final Context context;
+    private final Activity host;
     private final NekoCapPlayback.Session communitySession;
+    @Nullable
+    private Dialog communityTracksDialog;
+    private final Application.ActivityLifecycleCallbacks lifecycle = new Application.ActivityLifecycleCallbacks() {
+        public void onActivityDestroyed(Activity activity) {
+            if (activity == host) close();
+        }
+        public void onActivityCreated(Activity activity, Bundle state) {}
+        public void onActivityStarted(Activity activity) {}
+        public void onActivityResumed(Activity activity) {}
+        public void onActivityPaused(Activity activity) {}
+        public void onActivityStopped(Activity activity) {}
+        public void onActivitySaveInstanceState(Activity activity, Bundle state) {}
+    };
     @Nullable
     private FutureTask<Void> communityLoad;
     @Nullable
@@ -50,20 +68,39 @@ final class NekoCapPanel {
             message("morphe_community_captions_no_video");
             return false;
         }
+        Activity host = findActivity(context);
+        if (host == null || host.isFinishing() || host.isDestroyed()) return false;
         NekoCap.observe(capture.video());
+        var panel = new NekoCapPanel(context, host, capture);
         try {
-            new NekoCapPanel(context, capture).showCommunityTracks();
+            host.getApplication().registerActivityLifecycleCallbacks(panel.lifecycle);
+            panel.showCommunityTracks();
             return true;
         } catch (RuntimeException ex) {
+            panel.close();
             Logger.printInfo(() -> "Could not open community captions", ex);
             message("morphe_community_captions_error");
             return false;
         }
     }
 
-    private NekoCapPanel(Context context, NekoCapPlayback.Session communitySession) {
+    private NekoCapPanel(Context context, Activity host, NekoCapPlayback.Session communitySession) {
         this.context = context;
+        this.host = host;
         this.communitySession = communitySession;
+    }
+
+    @Nullable
+    private static Activity findActivity(Context context) {
+        while (context instanceof ContextWrapper wrapper) {
+            if (context instanceof Activity activity) return activity;
+            context = wrapper.getBaseContext();
+        }
+        return null;
+    }
+
+    private boolean hostUnavailable() {
+        return host.isFinishing() || host.isDestroyed();
     }
 
     private void showCommunityTracks() {
@@ -80,6 +117,11 @@ final class NekoCapPanel {
         var panel = new LinearLayout(context);
         panel.setOrientation(LinearLayout.VERTICAL);
         var dialog = panelDialog(panel, str("morphe_community_captions_provider"));
+        communityTracksDialog = dialog;
+        dialog.setOnDismissListener(ignored -> {
+            communityTracksDialog = null;
+            if (communityLoadingDialog == null) close();
+        });
         if (active != null) {
             addPanelButton(panel, CustomDialog.createButton(context, str("morphe_community_captions_off"), () -> {
                 NekoCapPlayback.disable(communitySession);
@@ -143,7 +185,7 @@ final class NekoCapPanel {
     }
 
     private void loadCommunity(NekoCap.Track track) {
-        if (!NekoCapPlayback.owns(communitySession)) {
+        if (hostUnavailable() || !NekoCapPlayback.owns(communitySession)) {
             NekoCap.trace("session-before-load");
             done("morphe_community_captions_no_video");
             return;
@@ -154,6 +196,7 @@ final class NekoCapPanel {
         message.setTextColor(ThemeUtils.getDialogTextColor());
         panel.addView(message);
         communityLoadingDialog = panelDialog(panel, str("morphe_community_captions_provider"));
+        communityLoadingDialog.setOnDismissListener(ignored -> close());
         communityLoadingDialog.show();
         communityLoad = new FutureTask<>(() -> {
             try {
@@ -163,8 +206,9 @@ final class NekoCapPanel {
                 var ass = loaded.ass() == null ? null : NekoCapAssLayer.open(loaded.ass());
                 NekoCap.trace(ass == null ? "plain-parsed" : "ass-parsed");
                 Utils.runOnMainThread(() -> {
-                    if (closed || communityLoad.isCancelled()) {
+                    if (closed || hostUnavailable() || communityLoad.isCancelled()) {
                         if (ass != null) Utils.runOnBackgroundThread(ass::close);
+                        close();
                         return;
                     }
                     if (NekoCapPlayback.enable(communitySession, track, cues, ass)) {
@@ -200,14 +244,17 @@ final class NekoCapPanel {
     }
 
     private void close() {
+        if (closed) return;
         closed = true;
-        if (communityLoadingDialog != null) communityLoadingDialog.dismiss();
+        host.getApplication().unregisterActivityLifecycleCallbacks(lifecycle);
         if (communityLoad != null) communityLoad.cancel(true);
+        if (communityTracksDialog != null) communityTracksDialog.dismiss();
+        if (communityLoadingDialog != null) communityLoadingDialog.dismiss();
     }
 
     private void done(String message) {
         if (closed) return;
-        message(message);
+        if (!hostUnavailable()) message(message);
         close();
     }
 

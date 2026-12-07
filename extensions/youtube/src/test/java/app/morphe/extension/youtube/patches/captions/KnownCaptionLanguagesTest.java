@@ -169,7 +169,7 @@ public class KnownCaptionLanguagesTest {
         assertTrue(KnownCaptionLanguages.eligible(false, false, 0, UNSET));
         assertFalse(KnownCaptionLanguages.eligible(false, false, 1, UNSET));
         assertFalse(KnownCaptionLanguages.eligible(false, false, 5, UNSET));
-        assertFalse(KnownCaptionLanguages.eligible(false, false, 2, ON));
+        assertTrue(KnownCaptionLanguages.eligible(false, false, 2, ON));
         assertFalse(KnownCaptionLanguages.eligible(false, false, 2, OFF));
         assertFalse(KnownCaptionLanguages.eligible(true, false, 2, UNSET));
         assertFalse(KnownCaptionLanguages.eligible(false, true, 2, UNSET));
@@ -214,14 +214,14 @@ public class KnownCaptionLanguagesTest {
     }
 
     @Test
-    public void manualCcWinsForEachConfirmedDubAndTheNextNativeButtonEvent() {
+    public void rememberedOnAllowsFilteringButManualEventsAndOffRemainRespected() {
         var turkish = dubAudio("tr.4");
         var english = dubAudio("en.0");
         KnownCaptionLanguages.Audio confirmed = null;
         for (var selected : List.of(turkish, english, turkish)) {
             confirmed = confirmedTrack(confirmed, selected, selected);
             assertEquals(selected, confirmed);
-            assertFalse(disabledForDub(confirmed, ON, 2, true));
+            assertEquals(selected == turkish, disabledForDub(confirmed, ON, 2, true));
             assertTrue(disabledForDub(confirmed, OFF, 2, false));
         }
         assertFalse(disabledForDub(confirmed, OFF, 1, false)); // CC button turns it on.

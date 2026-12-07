@@ -94,11 +94,13 @@ public final class CaptionAppearanceEditor {
     /**
      * Shows the editor over the activity of the context.
      */
-    public static void show(Context context) {
+    public static boolean show(Context context) {
         try {
             new CaptionAppearanceEditor(context).dialog.show();
+            return true;
         } catch (Exception ex) {
             Logger.printException(() -> "show failure", ex);
+            return false;
         }
     }
 
@@ -108,8 +110,6 @@ public final class CaptionAppearanceEditor {
         context = dialog.getContext();
         full = Build.VERSION.SDK_INT >= Build.VERSION_CODES.Q && CaptionAppearancePreference.isPatchIncluded();
         styling = full && CaptionAppearanceStyle.isPatchIncluded();
-        dual = full && Settings.DUAL_CAPTIONS_ENABLED.get()
-                && !"off".equals(Settings.SECONDARY_CAPTION_LANGUAGE.get());
 
         container = new FrameLayout(context) {
             @Override
