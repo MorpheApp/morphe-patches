@@ -35,6 +35,10 @@ public final class JamMetadata {
 
     /** Replaces only setText calls inside the fingerprinted native player presenter. */
     public static void setText(TextView view, CharSequence text) {
+        if (!JamUI.enabled()) {
+            view.setText(text);
+            return;
+        }
         Label label = labels.get(view);
         if (label == null) {
             String name = "";

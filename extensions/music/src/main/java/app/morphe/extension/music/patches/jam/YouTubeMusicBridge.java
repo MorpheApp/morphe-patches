@@ -49,14 +49,6 @@ public final class YouTubeMusicBridge {
             throw new UnsupportedOperationException();
         }
 
-        default void patch_jamRemove(int index) {
-            patch_jamRemoveFrom(0, index);
-        }
-
-        default void patch_jamMove(int from, int to) {
-            patch_jamMoveFrom(0, from, to);
-        }
-
         default String patch_jamArtist(Object item) {
             return item instanceof MetadataAccess
                 ? ((MetadataAccess) item).patch_jamArtist()
@@ -170,10 +162,6 @@ public final class YouTubeMusicBridge {
         String patch_jamThumbnailUrl();
     }
 
-    public interface DispatchCallback {
-        void complete(String error);
-    }
-
     private static volatile WeakReference<QueueAccess> queue =
         new WeakReference<>(null);
 
@@ -206,46 +194,7 @@ public final class YouTubeMusicBridge {
 
     // Called only after the native operations-manager constructor finishes.
     public static void capture(QueueAccess access) {
+        if (!JamUI.enabled()) return;
         queue = new WeakReference<>(access);
-    }
-
-    /** Completion means dispatch, NOT server resolution or a confirmed queue mutation. */
-    public static void enqueue(
-        String videoId,
-        boolean playNext,
-        DispatchCallback callback
-    ) {
-        byte[] command = QueueCommand.encode(videoId, playNext);
-        QueueAccess access = queue.get();
-        if (access == null) {
-            callback.complete(
-                "Queue bridge not ready. Start playing a song first."
-            );
-            return;
-        }
-        try {
-            access.patch_jamExecutor().execute(() -> {
-                if (queue.get() != access) {
-                    callback.complete(
-                        "Player changed. Retry from the current player."
-                    );
-                    return;
-                }
-                try {
-                    access.patch_jamEnqueue(command);
-                    callback.complete(null);
-                } catch (RuntimeException error) {
-                    callback.complete(
-                        "Native queue dispatch failed: " +
-                            error.getClass().getSimpleName()
-                    );
-                }
-            });
-        } catch (RuntimeException error) {
-            callback.complete(
-                "Player executor unavailable: " +
-                    error.getClass().getSimpleName()
-            );
-        }
     }
 }
