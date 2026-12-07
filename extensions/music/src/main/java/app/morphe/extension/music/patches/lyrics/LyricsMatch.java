@@ -37,7 +37,7 @@ public final class LyricsMatch {
         return providerName != null
                 && (providerName.startsWith("SpicyLyrics")
                 || providerName.startsWith("Spicy Lyrics")
-                || providerName.equals("RMM Revival (via SpicyLyrics)"));
+                || providerName.equals("Spicy Lyrics"));
     }
 
     /**
