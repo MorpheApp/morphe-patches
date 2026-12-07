@@ -242,7 +242,7 @@ public final class CaptionAppearanceStyle {
                 || hasUserBackgroundPreference(context, true)
                 || hasUserBackgroundPreference(context, false)
                 || hasUserEdgePreference(context)
-                || declaredCaptionStyle(context, "accessibility_captioning_edge_color") != null;
+                || hasUserEdgeColorPreference(context);
     }
 
     /** Exposes the existing precedence to the editor without changing the resolved style. */
@@ -267,7 +267,7 @@ public final class CaptionAppearanceStyle {
             }
         }
         if (get(Field.SHADOW) != INHERIT && (hasUserEdgePreference(context)
-                || declaredCaptionStyle(context, "accessibility_captioning_edge_color") != null)) {
+                || hasUserEdgeColorPreference(context))) {
             result = result.with(Field.SHADOW, INHERIT);
         }
         return result;
@@ -388,6 +388,11 @@ public final class CaptionAppearanceStyle {
     static boolean hasUserEdgePreference(Context context) {
         CaptioningManager.CaptionStyle style = declaredCaptionStyle(context, "accessibility_captioning_edge_type");
         return style != null && style.hasEdgeType();
+    }
+
+    static boolean hasUserEdgeColorPreference(Context context) {
+        CaptioningManager.CaptionStyle style = declaredCaptionStyle(context, "accessibility_captioning_edge_color");
+        return style != null && style.hasEdgeColor();
     }
 
     final class TextStyle extends MetricAffectingSpan {
