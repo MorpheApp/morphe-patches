@@ -967,8 +967,13 @@ public final class LyricsPanelView extends FrameLayout
 
     /** Re-applies row geometry first, then re-lays-out lines, in one ordered pass. */
     private void relayoutAllLines() {
-        if (linesContainer == null || linesContainer.getWidth() <= 0) {
-            return;  // a zero width is a transient pass, applied again once laid out
+        if (linesContainer == null) {
+            return;
+        }
+        if (linesContainer.getWidth() <= 0) {
+            // Geometry is a zero-width transient pass, but tag visibility/alpha still need repair.
+            applyShowSection();
+            return;
         }
         refreshRowGeometry();
         invalidateLineWidths();
@@ -1596,71 +1601,72 @@ public final class LyricsPanelView extends FrameLayout
         Context context = getContext();
         final boolean showSection = Settings.LYRICS_SHOW_SECTION.get();
         String previousLeadSongPart = null;
-        for (int i = 0; i < newLines.size(); i++) {
-            LyricsLine line = newLines.get(i);
-            String songPart = sectionLabel(line);
-            final boolean opensSection = !line.isBG()
-                    && songPart != null && !songPart.isEmpty()
-                    && !songPart.equals(previousLeadSongPart);
-            if (!line.isBG()) {
-                previousLeadSongPart = songPart;
-            }
+        try {
+            for (int i = 0; i < newLines.size(); i++) {
+                LyricsLine line = newLines.get(i);
+                TextView agentTag = agentTags.get(i);
+                if (agentTag != null && !(agentTag.getParent() instanceof FrameLayout)) {
+                    return false;  // bail out before touching any row
+                }
+                String songPart = sectionLabel(line);
+                final boolean opensSection = !line.isBG()
+                        && songPart != null && !songPart.isEmpty()
+                        && !songPart.equals(previousLeadSongPart);
+                if (!line.isBG()) {
+                    previousLeadSongPart = songPart;
+                }
 
-            TextView builtTag = sectionTags.get(i);
-            if (opensSection && builtTag != null) {
-                builtTag.setText(songPart);
-                continue;
-            }
-            TextView agentTag = agentTags.get(i);
-            if (opensSection) {
-                TextView tag = createSectionTag(context, songPart);
-                if (tag == null) {
+                TextView builtTag = sectionTags.get(i);
+                if (opensSection && builtTag != null) {
+                    builtTag.setText(songPart);
                     continue;
                 }
-                if (agentTag != null && !(agentTag.getParent() instanceof FrameLayout)) {
-                    return false;
-                }
-                boolean isRight = (lineViews.get(i) instanceof LyricsLineView llv)
-                        ? llv.isRightAligned()
-                        : ((lineViews.get(i).getGravity()
-                            & Gravity.RELATIVE_HORIZONTAL_GRAVITY_MASK) == Gravity.END);
-                if (agentTag != null && agentTag.getParent() instanceof FrameLayout existingTagRow) {
-                    existingTagRow.addView(tag, tagLayoutParams(isRight));
+                if (opensSection) {
+                    TextView tag = createSectionTag(context, songPart);
+                    if (tag == null) {
+                        continue;
+                    }
+                    boolean isRight = (lineViews.get(i) instanceof LyricsLineView llv)
+                            ? llv.isRightAligned()
+                            : ((lineViews.get(i).getGravity()
+                                & Gravity.RELATIVE_HORIZONTAL_GRAVITY_MASK) == Gravity.END);
+                    if (agentTag != null && agentTag.getParent() instanceof FrameLayout existingTagRow) {
+                        existingTagRow.addView(tag, tagLayoutParams(isRight));
+                    } else {
+                        FrameLayout tagRow = new FrameLayout(context);
+                        tagRow.setClipChildren(false);
+                        tagRow.addView(tag, tagLayoutParams(isRight));
+                        asRow(lineRows.get(i)).addView(tagRow, 0, tagRowLayoutParams(i, showSection));
+                    }
                     sectionTags.set(i, tag);
+                    // Fade the label, never the whole row: a row stuck at alpha 0 hides every tag in it.
                     tag.setAlpha(0f);
                     tag.animate().alpha(1f).setDuration(SECTION_TAG_FADE_IN_MILLIS).start();
-                } else {
-                    FrameLayout tagRow = new FrameLayout(context);
-                    tagRow.setClipChildren(false);
-                    tagRow.addView(tag, tagLayoutParams(isRight));
-                    asRow(lineRows.get(i)).addView(tagRow, 0, tagRowLayoutParams(i, showSection));
-                    sectionTags.set(i, tag);
-                    tagRow.setAlpha(0f);
-                    tagRow.animate().alpha(1f).setDuration(SECTION_TAG_FADE_IN_MILLIS).start();
-                }
-            } else if (builtTag != null) {
-                if (builtTag.getParent() instanceof FrameLayout existingTagRow) {
-                    if (agentTag != null && agentTag.getParent() == existingTagRow) {
-                        existingTagRow.removeView(builtTag);
-                    } else {
-                        asRow(lineRows.get(i)).removeView(existingTagRow);
+                } else if (builtTag != null) {
+                    if (builtTag.getParent() instanceof FrameLayout existingTagRow) {
+                        if (agentTag != null && agentTag.getParent() == existingTagRow) {
+                            existingTagRow.removeView(builtTag);
+                        } else {
+                            asRow(lineRows.get(i)).removeView(existingTagRow);
+                        }
                     }
+                    sectionTags.set(i, null);
+                } else {
+                    continue;
                 }
-                sectionTags.set(i, null);
-            } else {
-                continue;
+                GapLineView gap = gapLineViewsByLine.get(i);
+                if (gap != null) {
+                    gap.setHasTagBelow(showSection && (sectionTags.get(i) != null || agentTag != null));
+                }
             }
-            GapLineView gap = gapLineViewsByLine.get(i);
-            if (gap != null) {
-                gap.setHasTagBelow(showSection && (sectionTags.get(i) != null || agentTag != null));
-            }
+            lyrics = newLyrics;
+            lastBuiltLyrics = newLyrics;
+            rawLyrics = newLyrics;
+        } finally {
+            // Agent metadata is unchanged (sameLineStructure checked it), but a reload can leave a
+            // stale visibility on an agent tag; re-apply visibility/spacing even on an early out.
+            applyShowSection();
         }
-        lyrics = newLyrics;
-        lastBuiltLyrics = newLyrics;
-        rawLyrics = newLyrics;
-        // Agent metadata is unchanged (sameLineStructure checked it), but a reload can leave a
-        // stale visibility on an agent tag; re-apply visibility/spacing rather than dropping it.
-        applyShowSection();
         return true;
     }
 
@@ -6600,10 +6606,16 @@ public final class LyricsPanelView extends FrameLayout
             if (tag.getVisibility() != visibility) {
                 tag.setVisibility(visibility);
             }
-            if (tag.getParent() instanceof View tagRow
-                    && tagRow.getLayoutParams() instanceof ViewGroup.MarginLayoutParams mlp) {
-                applyTagRowMargins(mlp, i, showSection);
-                tagRow.setLayoutParams(mlp);
+            if (tag.getParent() instanceof View tagRow) {
+                // Share selection dims the row on purpose; otherwise a row left at alpha 0 by an
+                // interrupted fade would keep every label invisible despite the show-section setting.
+                if (!isShareSelectionMode) {
+                    tagRow.setAlpha(1f);
+                }
+                if (tagRow.getLayoutParams() instanceof ViewGroup.MarginLayoutParams mlp) {
+                    applyTagRowMargins(mlp, i, showSection);
+                    tagRow.setLayoutParams(mlp);
+                }
             }
         }
     }
