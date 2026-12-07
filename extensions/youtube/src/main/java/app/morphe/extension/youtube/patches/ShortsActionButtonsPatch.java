@@ -66,6 +66,11 @@ public final class ShortsActionButtonsPatch {
          * Turns on the clear screen, the same as its item in the Shorts player menu.
          */
         void patch_enterClearScreen();
+
+        /**
+         * @return If the clear screen is on, which hides the action buttons.
+         */
+        boolean patch_isClearScreenActive();
     }
 
     /**
@@ -190,6 +195,17 @@ public final class ShortsActionButtonsPatch {
     }
 
     /**
+     * @return If the clear screen of the Shorts fragment that started playback last is on.
+     */
+    private static boolean isClearScreenActive() {
+        if (!isClearScreenIncluded()) {
+            return false;
+        }
+        ReelWatchFragment fragment = reelWatchFragmentRef.get();
+        return fragment != null && fragment.patch_isClearScreenActive();
+    }
+
+    /**
      * Injection point. Called when a Shorts fragment starts playback.
      */
     public static void setReelWatchFragment(ReelWatchFragment fragment) {
@@ -266,8 +282,9 @@ public final class ShortsActionButtonsPatch {
                     lastScan = now;
                     attachColumns();
                 }
+                final boolean clearScreen = isClearScreenActive();
                 for (Column column : columns.values()) {
-                    column.update(scan);
+                    column.update(scan, clearScreen);
                 }
             } catch (Exception ex) {
                 Logger.printException(() -> "onPreDraw failure", ex);
@@ -509,7 +526,10 @@ public final class ShortsActionButtonsPatch {
             return text;
         }
 
-        void update(boolean scan) {
+        /**
+         * @param clearScreen If the clear screen is on, which hides the action buttons and so the added buttons.
+         */
+        void update(boolean scan, boolean clearScreen) {
             ViewGroup overlay = overlayRef.get();
             if (overlay == null || !overlay.isAttachedToWindow()) {
                 return;
@@ -538,6 +558,10 @@ public final class ShortsActionButtonsPatch {
             }
 
             if (layout == null) {
+                return;
+            }
+            if (clearScreen) {
+                hideLayout();
                 return;
             }
             if (buttons.isEmpty()) {

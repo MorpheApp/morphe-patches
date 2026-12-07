@@ -81,6 +81,23 @@ val shortsActionButtonsPatch = patch(
                         return-void
                     """
                 )
+
+                // The added buttons are hidden while the clear screen hides the action buttons.
+                val controllerField = it.instructionMatches.first().fieldReference
+                it.classDef.addPatchInterface(
+                    EXTENSION_REEL_WATCH_FRAGMENT_INTERFACE,
+                    "patch_isClearScreenActive",
+                    """
+                        iget-object v0, p0, $controllerField
+                        if-eqz v0, :inactive
+                        invoke-virtual { v0 }, ${IsClearScreenActiveFingerprint.method}
+                        move-result v0
+                        return v0
+                        :inactive
+                        const/4 v0, 0x0
+                        return v0
+                    """
+                )
             }
 
             ReelWatchFragmentStartPlaybackFingerprint.method.addInstruction(
