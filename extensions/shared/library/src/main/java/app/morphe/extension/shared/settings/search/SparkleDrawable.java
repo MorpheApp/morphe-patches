@@ -5,7 +5,7 @@
  * See the included NOTICE file for GPLv3 Section 7 terms that apply to this code.
  */
 
-package app.morphe.extension.assistant;
+package app.morphe.extension.shared.settings.search;
 
 import android.graphics.Canvas;
 import android.graphics.ColorFilter;
@@ -17,13 +17,16 @@ import android.graphics.Rect;
 import android.graphics.Shader;
 import android.graphics.drawable.Drawable;
 
-final class SparkleDrawable extends Drawable {
-    private static final int[] GRADIENT_COLORS = {0xFF4285F4, 0xFF9B72CB, 0xFFD96570};
+/**
+ * The four-pointed Gemini sparkle, drawn in code.
+ */
+public final class SparkleDrawable extends Drawable {
+    static final int[] GRADIENT_COLORS = {0xFF4285F4, 0xFF9B72CB, 0xFFD96570};
 
     private final Paint paint = new Paint(Paint.ANTI_ALIAS_FLAG);
     private final Path path = new Path();
 
-    SparkleDrawable() {
+    public SparkleDrawable() {
         paint.setStyle(Paint.Style.FILL);
     }
 

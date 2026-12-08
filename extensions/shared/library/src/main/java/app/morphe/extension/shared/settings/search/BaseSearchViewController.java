@@ -15,6 +15,7 @@ package app.morphe.extension.shared.settings.search;
 
 import static app.morphe.extension.shared.StringRef.str;
 
+import android.annotation.SuppressLint;
 import android.app.Activity;
 import android.content.Context;
 import android.content.SharedPreferences;
@@ -30,6 +31,7 @@ import android.preference.PreferenceScreen;
 import android.util.TypedValue;
 import android.view.Gravity;
 import android.view.MenuItem;
+import android.view.MotionEvent;
 import android.view.View;
 import android.view.ViewGroup;
 import android.view.Window;
@@ -95,6 +97,15 @@ public abstract class BaseSearchViewController {
     protected final Map<String, BaseSearchResultItem> keyToSearchItem;
     protected final Toolbar toolbar;
     protected MenuItem searchMenuItem;
+    /**
+     * The search icon with the AI badge, created once AI search is on.
+     */
+    @Nullable
+    private AiSearchIconDrawable aiSearchIcon;
+    /**
+     * The search field background, with a border that shows when AI search is on.
+     */
+    private AiSearchBorderDrawable searchViewBorder;
     /**
      * Toolbar buttons next to the search button, hidden while searching.
      */
@@ -195,7 +206,8 @@ public abstract class BaseSearchViewController {
         searchEditText.setImeOptions(searchEditText.getImeOptions() | EditorInfo.IME_FLAG_NO_EXTRACT_UI);
 
         // Set background and query hint.
-        searchView.setBackground(createBackgroundDrawable());
+        searchViewBorder = new AiSearchBorderDrawable(createBackgroundDrawable());
+        searchView.setBackground(searchViewBorder);
         searchView.setQueryHint(str("morphe_settings_search_hint"));
 
         // Set text size.
@@ -204,9 +216,7 @@ public abstract class BaseSearchViewController {
         if (useWideSearchBar()) {
             // A search icon at the start, like the search bar of YouTube.
             // The icon of the search view itself is not shown with a search view that is never iconified.
-            Drawable searchIcon = getSearchIconDrawable();
-            searchIcon.setBounds(0, 0, Dim.dp20, Dim.dp20);
-            searchEditText.setCompoundDrawablesRelative(searchIcon, null, null, null);
+            setSearchFieldIcon(getSearchIconDrawable());
             searchEditText.setCompoundDrawablePadding(Dim.dp8);
         }
 
@@ -321,6 +331,68 @@ public abstract class BaseSearchViewController {
     }
 
     /**
+     * Shows the search icon with or without the AI badge, depending on whether AI search is on.
+     *
+     * @param animate If the badge is shown, the search is closed and the user has not closed the
+     *                assistant guide, glows the icon briefly, or spins a border around the wide
+     *                search bar.
+     */
+    public void updateSearchIcon(boolean animate) {
+        final boolean aiSearchOn = isAiSearchOn();
+        Drawable icon;
+        if (aiSearchOn) {
+            if (aiSearchIcon == null) {
+                aiSearchIcon = new AiSearchIconDrawable(getSearchIconDrawable());
+            }
+            icon = aiSearchIcon;
+        } else {
+            stopSearchIconAnimation();
+            icon = getSearchIconDrawable();
+        }
+
+        if (useWideSearchBar()) {
+            setSearchFieldIcon(icon);
+        } else {
+            searchMenuItem.setIcon(icon);
+        }
+
+        if (aiSearchOn && animate && !isSearchActive && !searchAssistant.isGuideDismissed()) {
+            if (useWideSearchBar()) {
+                searchViewBorder.startSpin();
+            } else {
+                aiSearchIcon.startPulse();
+            }
+        }
+    }
+
+    /**
+     * Sets the icon at the start of the wide search bar.
+     */
+    private void setSearchFieldIcon(Drawable icon) {
+        icon.setBounds(0, 0, Dim.dp20, Dim.dp20);
+        searchEditText.setCompoundDrawablesRelative(icon, null, null, null);
+    }
+
+    private boolean isAiSearchOn() {
+        return searchAssistant != null && searchAssistant.isEnabled();
+    }
+
+    /**
+     * @return If the search bar glows briefly when the search opens. The guide of the assistant
+     *         is then not shown, so the glow shows that the search is an AI search.
+     */
+    private boolean glowsOnOpen() {
+        return isAiSearchOn() && searchAssistant.isGuideDismissed();
+    }
+
+    private void stopSearchIconAnimation() {
+        if (aiSearchIcon != null) {
+            aiSearchIcon.cancelPulse();
+        }
+        searchViewBorder.cancelAnimation();
+    }
+
+    /**
      * @return If the main screen shows the search field in place of the title, instead of a search button.
      */
     protected boolean useWideSearchBar() {
@@ -331,6 +403,7 @@ public abstract class BaseSearchViewController {
      * Shows the search field without searching, with the settings name as the hint.
      * Tapping it starts the search.
      */
+    @SuppressLint("ClickableViewAccessibility") // The touch listener does not consume the touch.
     private void showIdleSearchBar() {
         searchMenuItem.setVisible(false);
         toolbar.setTitle("");
@@ -343,6 +416,14 @@ public abstract class BaseSearchViewController {
             if (!isSearchActive) {
                 openSearch();
             }
+        });
+        // Glow on touch down. Opening the search the first time takes a while, and the glow
+        // would only start after that if it was started by the click.
+        searchEditText.setOnTouchListener((v, event) -> {
+            if (event.getActionMasked() == MotionEvent.ACTION_DOWN && !isSearchActive && glowsOnOpen()) {
+                searchViewBorder.startGlow();
+            }
+            return false;
         });
         // The buttons next to the field stay visible while not searching.
         setSearchViewEndMargin(Dim.dp8 + otherMenuItems.size() * Dim.dp48);
@@ -683,6 +764,7 @@ public abstract class BaseSearchViewController {
      */
     public void setSearchAssistant(@Nullable SearchAssistant assistant) {
         searchAssistant = assistant;
+        updateSearchIcon(true);
     }
 
     /**
@@ -728,6 +810,15 @@ public abstract class BaseSearchViewController {
             nativeBackCallback = PredictiveBackHandler.register(window, this::handleBackPress);
         }
 
+        if (aiSearchIcon != null) {
+            aiSearchIcon.cancelPulse();
+        }
+        if (!glowsOnOpen()) {
+            searchViewBorder.cancelAnimation();
+        } else if (!searchViewBorder.isAnimating()) {
+            // Not started yet on touch down, such as with the search button or TalkBack.
+            searchViewBorder.startGlow();
+        }
         searchMenuItem.setVisible(false);
         for (MenuItem item : otherMenuItems) {
             item.setVisible(false);

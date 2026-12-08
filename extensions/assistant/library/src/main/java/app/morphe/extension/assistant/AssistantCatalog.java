@@ -23,6 +23,8 @@ import java.util.LinkedHashMap;
 import java.util.List;
 import java.util.Map;
 import java.util.Set;
+import java.util.concurrent.ConcurrentHashMap;
+import java.util.concurrent.Executor;
 
 import app.morphe.extension.shared.ResourceUtils;
 import app.morphe.extension.shared.settings.IntegerSetting;
@@ -103,6 +105,13 @@ final class AssistantCatalog {
             return false;
         }
     }
+
+    /**
+     * Resource ids of the AI hints by setting key, 0 if a setting has none. Looking up a
+     * resource by name is slow, and doing it for every setting blocked the main thread for over
+     * 200 ms, so each key is looked up only once.
+     */
+    private static final Map<String, Integer> AI_HINT_IDS = new ConcurrentHashMap<>();
 
     private AssistantCatalog() {
     }
@@ -234,7 +243,8 @@ final class AssistantCatalog {
 
         // Optional words people use to describe what the setting does or the problem it fixes.
         // Only AI search reads it, so it can say what the title and summary don't.
-        String aiHint = optionalString(key + "_ai_hint");
+        int aiHintId = getAiHintId(key);
+        String aiHint = aiHintId != 0 ? ResourceUtils.getString(aiHintId) : "";
 
         return new SettingEntry(
                 prefItem,
@@ -549,6 +559,45 @@ final class AssistantCatalog {
             return "";
         }
         return value.replace('|', ' ').replace('\n', ' ').replace('\r', ' ').trim();
+    }
+
+    /**
+     * Looks up the AI hints of the settings on a background thread, so loading the entries
+     * does not have to. Call on the main thread once the settings search has its items.
+     */
+    static void loadAiHintIdsInBackground(SettingsAssistantHost host, Executor executor) {
+        BaseSearchViewController controller = host.getSearchController();
+        if (controller == null) {
+            return;
+        }
+        List<String> keys = new ArrayList<>();
+        for (BaseSearchResultItem item : controller.getSearchItems()) {
+            if (item instanceof PreferenceSearchItem prefItem && prefItem.preference != null) {
+                String key = prefItem.preference.getKey();
+                if (key != null && !AI_HINT_IDS.containsKey(key)) {
+                    keys.add(key);
+                }
+            }
+        }
+        if (!keys.isEmpty()) {
+            executor.execute(() -> {
+                for (String key : keys) {
+                    getAiHintId(key);
+                }
+            });
+        }
+    }
+
+    /**
+     * @return The resource id of the AI hint of a setting, or 0 if it has none.
+     */
+    private static int getAiHintId(String key) {
+        Integer id = AI_HINT_IDS.get(key);
+        if (id == null) {
+            id = ResourceUtils.getStringIdentifier(key + "_ai_hint");
+            AI_HINT_IDS.put(key, id);
+        }
+        return id;
     }
 
     private static String optionalString(String key) {
