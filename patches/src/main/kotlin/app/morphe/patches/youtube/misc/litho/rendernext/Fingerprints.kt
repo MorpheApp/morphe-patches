@@ -151,3 +151,17 @@ internal object PageFragmentRouteFingerprint : Fingerprint(
         opcode(Opcode.MOVE_RESULT, location = MatchAfterImmediately())
     )
 )
+
+/**
+ * Gets the Elements runtime metadata that is sent with every InnerTube request,
+ * if the client flag 45864244 (enableRuntimeMetadataTracking) is enabled.
+ * 21.46+.
+ */
+internal object ElementsRuntimeMetadataFingerprint : Fingerprint(
+    returnType = $$"Lcom/google/protos/youtube/api/innertube/ElementsRuntimeMetadataOuterClass$ElementsRuntimeMetadata;",
+    parameters = listOf(),
+    filters = listOf(
+        literal(45864244L),
+        string("Failed to read Elements runtime metadata")
+    )
+)

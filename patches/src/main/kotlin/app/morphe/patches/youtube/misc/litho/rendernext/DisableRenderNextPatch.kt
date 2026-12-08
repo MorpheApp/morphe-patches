@@ -17,6 +17,7 @@ import app.morphe.patches.youtube.misc.fix.imagegradient.fixImageGradientEdgesPa
 import app.morphe.patches.youtube.misc.playservice.is_20_29_or_greater
 import app.morphe.patches.youtube.misc.playservice.is_21_30_or_greater
 import app.morphe.patches.youtube.misc.playservice.is_21_35_or_greater
+import app.morphe.patches.youtube.misc.playservice.is_21_46_or_greater
 import app.morphe.patches.youtube.misc.playservice.is_21_49_or_greater
 import app.morphe.patches.youtube.misc.playservice.versionCheckPatch
 import app.morphe.util.insertLiteralOverride
@@ -60,7 +61,7 @@ val disableRenderNextPatch = patch(
         // Do not present elements with RenderNext, even if the server enables it.
         // An element is RenderNext if the enablement check of its proto
         // or the RenderNext field of its config is true.
-        // The elements styled with CSS keep the check, as Litho cannot style them and they are
+        // The elements styled with CSS keep the check, as Litho cannot style them, and they are
         // presented with RenderNext as the stock app does. The other elements are checked as an empty
         // element, so they are never RenderNext. Some versions, such as 20.51 and 21.45, pass the bytes
         // of the element to the check, the others a proto reader created from the bytes.
@@ -113,6 +114,18 @@ val disableRenderNextPatch = patch(
             PageFragmentRouteFingerprint.let {
                 it.method.insertLiteralOverride(
                     it.instructionMatches[1].index,
+                    false
+                )
+            }
+        }
+
+        if (is_21_46_or_greater) {
+            // Do not send the Elements runtime metadata with the requests. With it, the server sends
+            // elements materialized by the app from a component template, which can style them with
+            // CSS that Litho cannot style.
+            ElementsRuntimeMetadataFingerprint.let {
+                it.method.insertLiteralOverride(
+                    it.instructionMatches.first().index,
                     false
                 )
             }
