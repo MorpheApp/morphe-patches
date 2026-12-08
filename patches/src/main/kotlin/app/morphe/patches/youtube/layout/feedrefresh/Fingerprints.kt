@@ -79,6 +79,19 @@ internal object FragmentTransactionHideFingerprint : Fingerprint(
     )
 )
 
+/**
+ * Gives the view of a fragment, and throws if the fragment has no view.
+ * The first filter reads the view of the fragment.
+ */
+internal object FragmentRequireViewFingerprint : Fingerprint(
+    returnType = "Landroid/view/View;",
+    parameters = listOf(),
+    filters = listOf(
+        fieldAccess(opcode = Opcode.IGET_OBJECT, definingClass = "this", type = "Landroid/view/View;"),
+        string(" did not return a View from onCreateView() or this was called before onCreateView().")
+    )
+)
+
 internal object FragmentTransactionShowFingerprint : Fingerprint(
     returnType = "V",
     filters = listOf(

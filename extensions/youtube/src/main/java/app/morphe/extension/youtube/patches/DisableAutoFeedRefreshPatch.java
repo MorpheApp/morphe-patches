@@ -7,6 +7,7 @@
 
 package app.morphe.extension.youtube.patches;
 
+import android.os.Build;
 import android.os.SystemClock;
 import android.view.View;
 import android.view.ViewGroup;
@@ -84,6 +85,12 @@ public class DisableAutoFeedRefreshPatch {
          */
         @Nullable
         View patch_getTabsBarContainer();
+
+        /**
+         * @return The view of the page, or null if the page has no view.
+         */
+        @Nullable
+        View patch_getView();
     }
 
     /**
@@ -393,6 +400,7 @@ public class DisableAutoFeedRefreshPatch {
                                           @Nullable String tag, @Nullable Object entry, @Nullable List<?> backStack) {
         Object shownPage = shownPageRef.get();
         Object shownPageEntry = shownPageEntryRef.get();
+        final boolean hadHiddenPages = !hiddenPages.isEmpty();
         Object pageShown = page;
         String action;
         try {
@@ -511,6 +519,11 @@ public class DisableAutoFeedRefreshPatch {
             action = "Replacing the page after a failure";
         }
 
+        if (Build.VERSION.SDK_INT < Build.VERSION_CODES.R && (hadHiddenPages || !hiddenPages.isEmpty())) {
+            final Object pageShownOnCommit = pageShown;
+            transaction.patch_runOnCommit(() -> moveHiddenPagesAfterShownPage(containerId, pageShownOnCommit));
+        }
+
         if (Logger.isDebugEnabled()) {
             final Object pageShownFinal = pageShown;
             final String actionFinal = action;
@@ -527,6 +540,51 @@ public class DisableAutoFeedRefreshPatch {
         shownPageRef = new WeakReference<>(pageShown);
         shownPageEntryRef = new WeakReference<>(entry);
         return pageShown;
+    }
+
+    /**
+     * Before Android 11, a view gives the window insets to its children in order, and stops at the first child
+     * that consumes them, also if that child is hidden. A hidden page is before the page opened from it in the
+     * container of the pages and takes the insets, so the page shown gets no room for the status bar, and its
+     * search bar is behind the status bar (<a href="https://github.com/MorpheApp/morphe-patches/issues/6086">issue 6086</a>).
+     * The hidden pages are moved after the page shown, which then gets the insets first, as when it is the only page.
+     * <p>
+     * The hidden pages then get the insets that the page shown leaves, so the insets are applied again
+     * also when a hidden page is shown again.
+     */
+    private static void moveHiddenPagesAfterShownPage(int containerId, Object pageShown) {
+        try {
+            ViewGroup container = getPageContainer(pageShown, containerId);
+            for (HiddenPage hidden : hiddenPages) {
+                if (!(hidden.pageRef.get() instanceof PaneFragment paneFragment)) {
+                    continue;
+                }
+                ViewGroup parent = getPageContainer(paneFragment, containerId);
+                if (parent != null) {
+                    paneFragment.patch_getView().bringToFront();
+                    container = parent;
+                }
+            }
+            if (container != null) {
+                container.requestApplyInsets();
+            }
+        } catch (Exception ex) {
+            Logger.printException(() -> "moveHiddenPagesAfterShownPage failure", ex);
+        }
+    }
+
+    /**
+     * @return The container of the pages that holds the view of the page, or null if the page is not in it.
+     */
+    @Nullable
+    private static ViewGroup getPageContainer(@Nullable Object page, int containerId) {
+        if (page instanceof PaneFragment paneFragment) {
+            View view = paneFragment.patch_getView();
+            if (view != null && view.getParent() instanceof ViewGroup parent && parent.getId() == containerId) {
+                return parent;
+            }
+        }
+        return null;
     }
 
     private static boolean isKeptBrowsePage(Object page, String browseId) {
