@@ -220,7 +220,7 @@ final class LightGl {
             GLES20.glDrawArrays(GLES20.GL_TRIANGLE_STRIP, 0, 4);
         }
         if (shownAt != 0 || timed) {
-            // The least value lets the screen show the frame as soon as it can again without raising refresh rate.
+            // A set time stays for later frames. Long.MIN_VALUE is the automatic time of the window.
             EGLExt.eglPresentationTimeANDROID(display, eglSurface, shownAt != 0 ? shownAt : Long.MIN_VALUE);
             timed = shownAt != 0;
         }

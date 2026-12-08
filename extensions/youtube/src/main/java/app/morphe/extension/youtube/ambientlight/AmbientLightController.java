@@ -119,8 +119,8 @@ public final class AmbientLightController {
      */
     public enum BatterySaving {
         OFF(CAPTURE_INTERVAL_MS, 1),
-        ON(2 * CAPTURE_INTERVAL_MS, 2),
-        MORE(3 * CAPTURE_INTERVAL_MS, 3);
+        BALANCED(2 * CAPTURE_INTERVAL_MS, 2),
+        MAXIMUM(3 * CAPTURE_INTERVAL_MS, 3);
 
         /** Milliseconds from one capture to the next. */
         final long captureInterval;
@@ -132,6 +132,12 @@ public final class AmbientLightController {
             this.steps = steps;
         }
     }
+
+    /**
+     * Read once, as the codec hooks must follow every frame of a decoder from its start.
+     */
+    private static final BatterySaving BATTERY_SAVING = ENABLED
+            ? Settings.ENHANCED_AMBIENT_MODE_BATTERY_SAVING.get() : BatterySaving.OFF;
 
     private static final long STILL_CAPTURE_INTERVAL_MS = 500;
     /** Failed captures in a row after which capturing slows down, as with DRM protected video. */
@@ -1261,7 +1267,7 @@ public final class AmbientLightController {
             pendingCut.set(shownAt);
             if (!again && !captureInFlight.get()) {
                 final long pending = pendingCut.getAndSet(0);
-                if (pending != 0) captureCut(pending, size, true);
+                if (pending != 0) captureCut(pending, pendingCutSize, true);
             }
             return;
         }
@@ -1296,8 +1302,7 @@ public final class AmbientLightController {
      */
     private static BatterySaving saving() {
         LightSurface surface = lightSurface;
-        return surface != null && surface.mixesLights() && !veiled
-                ? Settings.ENHANCED_AMBIENT_MODE_BATTERY_SAVING.get() : BatterySaving.OFF;
+        return surface != null && surface.mixesLights() && !veiled ? BATTERY_SAVING : BatterySaving.OFF;
     }
 
     /**
@@ -1333,10 +1338,6 @@ public final class AmbientLightController {
         captureInFlight.set(false);
     }
 
-    private static boolean isBatterySavingConfigured() {
-        return Settings.ENHANCED_AMBIENT_MODE_BATTERY_SAVING.get() != BatterySaving.OFF;
-    }
-
     /**
      * Injection point. Thread of the player. A coded frame goes into a codec. For video decoders,
      * each codec keeps its own PTS-ordered queue so multiple simultaneous decoders and AVC/HEVC
@@ -1345,8 +1346,8 @@ public final class AmbientLightController {
     public static void onCodecInput(MediaCodec codec, int index, int offset, int size, long presentationTimeUs,
                                     int flags) {
         try {
-            if (!ENABLED || !isBatterySavingConfigured()
-                    || size <= 0 || (flags & MediaCodec.BUFFER_FLAG_CODEC_CONFIG) != 0) {
+            if (BATTERY_SAVING == BatterySaving.OFF || size <= 0
+                    || (flags & MediaCodec.BUFFER_FLAG_CODEC_CONFIG) != 0) {
                 return;
             }
             CodecState state;
@@ -1358,8 +1359,8 @@ public final class AmbientLightController {
                 String mime = null;
                 try {
                     if (!codec.getCodecInfo().isEncoder()) mime = codec.getInputFormat().getString(MediaFormat.KEY_MIME);
-                } catch (RuntimeException ignored) {
-                    // A codec that does not report its format yet.
+                } catch (RuntimeException ex) {
+                    Logger.printDebug(() -> "Codec does not report its input format", ex);
                 }
                 synchronized (codedLock) {
                     if (mime == null || !mime.startsWith("video/")) {
@@ -1368,7 +1369,7 @@ public final class AmbientLightController {
                     }
                     state = videoCodecs.get(codec);
                     if (state == null) {
-                        state = new CodecState(CodedFrame.isRead(mime) ? mime : null);
+                        state = new CodecState(CodedFrame.canRead(mime) ? mime : null);
                         videoCodecs.put(codec, state);
                     }
                 }
@@ -1385,6 +1386,8 @@ public final class AmbientLightController {
                         ByteBuffer data = codec.getInputBuffer(index);
                         if (data != null) kind = CodedFrame.kind(mime, data, offset, size);
                     } catch (RuntimeException ex) {
+                        // Frames of this codec are then told apart by their size.
+                        Logger.printDebug(() -> "Codec input buffer cannot be read", ex);
                         state.readMime = null;
                     }
                 }
@@ -1406,7 +1409,7 @@ public final class AmbientLightController {
      */
     public static void onVideoFrameReleased(MediaCodec codec, int index, long releaseTime) {
         try {
-            if (!ENABLED || !isBatterySavingConfigured()) return;
+            if (BATTERY_SAVING == BatterySaving.OFF) return;
             final boolean cut;
             final int size;
             synchronized (codedLock) {
@@ -1428,7 +1431,7 @@ public final class AmbientLightController {
      */
     public static void onOutputBufferReleased(MediaCodec codec, int index, boolean render) {
         try {
-            if (!ENABLED || !isBatterySavingConfigured()) return;
+            if (BATTERY_SAVING == BatterySaving.OFF) return;
             synchronized (codedLock) {
                 CodecState state = videoCodecs.get(codec);
                 if (state != null) state.queue.dequeue();
@@ -1443,7 +1446,7 @@ public final class AmbientLightController {
      */
     public static void onCodecFlushed(MediaCodec codec) {
         try {
-            if (!ENABLED || !isBatterySavingConfigured()) return;
+            if (BATTERY_SAVING == BatterySaving.OFF) return;
             synchronized (codedLock) {
                 CodecState state = videoCodecs.get(codec);
                 if (state != null) state.queue.clear();

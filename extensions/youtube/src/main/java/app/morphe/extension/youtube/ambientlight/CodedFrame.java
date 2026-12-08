@@ -34,7 +34,7 @@ final class CodedFrame {
     private CodedFrame() {
     }
 
-    static boolean isRead(String mime) {
+    static boolean canRead(String mime) {
         return VP9.equals(mime) || AV1.equals(mime) || AVC.equals(mime) || HEVC.equals(mime);
     }
 
