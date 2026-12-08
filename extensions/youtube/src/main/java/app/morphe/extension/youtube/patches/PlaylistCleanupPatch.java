@@ -19,6 +19,7 @@ import android.util.Pair;
 import android.view.Menu;
 import android.view.MenuItem;
 import android.view.View;
+import android.view.ViewGroup;
 import android.widget.EditText;
 import android.widget.LinearLayout;
 import android.widget.RadioButton;
@@ -34,6 +35,7 @@ import java.util.HashSet;
 import java.util.List;
 import java.util.Map;
 import java.util.Set;
+import java.util.concurrent.atomic.AtomicBoolean;
 
 import app.morphe.extension.shared.Logger;
 import app.morphe.extension.shared.ResourceUtils;
@@ -91,27 +93,36 @@ public final class PlaylistCleanupPatch {
     @Nullable
     private static Drawable icon;
 
+    private static final int NO_NUMBER = -1;
+
     private enum Mode {
-        KEEP_FIRST("morphe_playlist_cleanup_keep_first", 20),
-        KEEP_LAST("morphe_playlist_cleanup_keep_last", 20),
-        REMOVE_WATCHED("morphe_playlist_cleanup_remove_watched", 90),
-        REMOVE_UNAVAILABLE("morphe_playlist_cleanup_remove_unavailable", -1),
-        REMOVE_SHORTS("morphe_playlist_cleanup_remove_shorts", -1),
-        REMOVE_ALL("morphe_playlist_cleanup_remove_all", -1);
+        KEEP_FIRST("morphe_playlist_cleanup_keep_first", "morphe_playlist_cleanup_keep_number", 20),
+        KEEP_LAST("morphe_playlist_cleanup_keep_last", "morphe_playlist_cleanup_keep_number", 20),
+        REMOVE_WATCHED("morphe_playlist_cleanup_remove_watched", "morphe_playlist_cleanup_remove_watched_number", 90),
+        REMOVE_UNAVAILABLE("morphe_playlist_cleanup_remove_unavailable"),
+        REMOVE_SHORTS("morphe_playlist_cleanup_remove_shorts"),
+        REMOVE_ALL("morphe_playlist_cleanup_remove_all");
 
         final String label;
+        @Nullable
+        final String numberLabel;
         /**
-         * Default of the number the mode uses, or -1 if it uses none.
+         * Default of the number the mode uses, or {@link #NO_NUMBER} if it uses none.
          */
         final int defaultNumber;
 
-        Mode(String label, int defaultNumber) {
+        Mode(String label) {
+            this(label, null, NO_NUMBER);
+        }
+
+        Mode(String label, @Nullable String numberLabel, int defaultNumber) {
             this.label = label;
+            this.numberLabel = numberLabel;
             this.defaultNumber = defaultNumber;
         }
 
         boolean hasNumber() {
-            return defaultNumber >= 0;
+            return defaultNumber != NO_NUMBER;
         }
 
         boolean removes(Entry entry, int position, int total, int number) {
@@ -208,7 +219,8 @@ public final class PlaylistCleanupPatch {
                     choice.setText(playlists.get(i).second);
                     choice.setTextColor(textColor);
                     choice.setMinHeight(Dim.dp36);
-                    choices.addView(choice, new RadioGroup.LayoutParams(-1, -2));
+                    choices.addView(choice, new RadioGroup.LayoutParams(
+                            ViewGroup.LayoutParams.MATCH_PARENT, ViewGroup.LayoutParams.WRAP_CONTENT));
                 }
                 choices.check(1);
                 ScrollView scroll = new ScrollView(context);
@@ -303,7 +315,7 @@ public final class PlaylistCleanupPatch {
     /**
      * Loads the playlist and shows what can be removed from it.
      */
-    public static void startCleanup(Context context, String playlistId) {
+    private static void startCleanup(Context context, String playlistId) {
         if (isRunning) {
             Utils.showToastShort(str("morphe_playlist_cleanup_running"));
             return;
@@ -343,26 +355,30 @@ public final class PlaylistCleanupPatch {
             option.setText(str(values[i].label));
             option.setTextColor(textColor);
             option.setMinHeight(Dim.dp36);
-            modes.addView(option, new RadioGroup.LayoutParams(-1, -2));
+            modes.addView(option, new RadioGroup.LayoutParams(
+                    ViewGroup.LayoutParams.MATCH_PARENT, ViewGroup.LayoutParams.WRAP_CONTENT));
         }
         content.addView(modes);
 
         // A label above the field, as its hint is hidden once the field has a value.
         TextView numberLabel = new TextView(activity);
         numberLabel.setTextColor(textColor);
-        LinearLayout.LayoutParams numberLabelParams = new LinearLayout.LayoutParams(-1, -2);
+        LinearLayout.LayoutParams numberLabelParams = new LinearLayout.LayoutParams(
+                ViewGroup.LayoutParams.MATCH_PARENT, ViewGroup.LayoutParams.WRAP_CONTENT);
         numberLabelParams.topMargin = Dim.dp12;
         content.addView(numberLabel, numberLabelParams);
 
         EditText number = CustomDialog.createEditText(activity);
         number.setInputType(InputType.TYPE_CLASS_NUMBER);
-        LinearLayout.LayoutParams numberParams = new LinearLayout.LayoutParams(-1, -2);
+        LinearLayout.LayoutParams numberParams = new LinearLayout.LayoutParams(
+                ViewGroup.LayoutParams.MATCH_PARENT, ViewGroup.LayoutParams.WRAP_CONTENT);
         numberParams.topMargin = Dim.dp4;
         content.addView(number, numberParams);
 
         TextView preview = new TextView(activity);
         preview.setTextColor(textColor);
-        LinearLayout.LayoutParams previewParams = new LinearLayout.LayoutParams(-1, -2);
+        LinearLayout.LayoutParams previewParams = new LinearLayout.LayoutParams(
+                ViewGroup.LayoutParams.MATCH_PARENT, ViewGroup.LayoutParams.WRAP_CONTENT);
         previewParams.topMargin = Dim.dp12;
         content.addView(preview, previewParams);
 
@@ -380,7 +396,7 @@ public final class PlaylistCleanupPatch {
             numberLabel.setVisibility(visibility);
             number.setVisibility(visibility);
             if (mode.hasNumber()) {
-                numberLabel.setText(str(mode.label + "_number"));
+                numberLabel.setText(str(mode.numberLabel));
                 number.setText(String.valueOf(mode.defaultNumber));
             }
             updatePreview.run();
@@ -402,7 +418,7 @@ public final class PlaylistCleanupPatch {
         modes.check(1);
 
         new CustomDialog.Builder(activity)
-                .setTitle(str("morphe_playlist_cleanup_title_dialog"))
+                .setTitle(str("morphe_playlist_cleanup_menu_item"))
                 .setMessage(str("morphe_playlist_cleanup_message", playlist.title, total))
                 .addContent(content)
                 .setOkButton(str("morphe_playlist_cleanup_remove"), () -> {
@@ -420,7 +436,7 @@ public final class PlaylistCleanupPatch {
     private static void showConfirmDialog(Context activity, String playlistId, Playlist playlist,
                                           List<Entry> toRemove, Map<String, String> requestHeader) {
         new CustomDialog.Builder(activity)
-                .setTitle(str("morphe_playlist_cleanup_title_dialog"))
+                .setTitle(str("morphe_playlist_cleanup_menu_item"))
                 .setMessage(str("morphe_playlist_cleanup_confirm", toRemove.size(), playlist.entries.size(),
                         playlist.title))
                 .setOkButton(str("morphe_playlist_cleanup_remove"),
@@ -431,16 +447,21 @@ public final class PlaylistCleanupPatch {
 
     private static void removeEntries(Context activity, String playlistId, List<Entry> toRemove,
                                       Map<String, String> requestHeader) {
+        // Two option dialogs can be open, as the playlist loads before the cleanup runs.
+        if (isRunning) {
+            Utils.showToastShort(str("morphe_playlist_cleanup_running"));
+            return;
+        }
         isRunning = true;
-        final boolean[] cancelled = {false};
+        AtomicBoolean cancelled = new AtomicBoolean();
 
         TextView progress = new TextView(activity);
         progress.setTextColor(ThemeUtils.getDialogTextColor());
         progress.setText(str("morphe_playlist_cleanup_progress", 0, toRemove.size()));
         CustomDialog dialog = new CustomDialog.Builder(activity)
-                .setTitle(str("morphe_playlist_cleanup_title_dialog"))
+                .setTitle(str("morphe_playlist_cleanup_menu_item"))
                 .addContent(progress)
-                .setCancelButton(str("morphe_playlist_cleanup_stop"), () -> cancelled[0] = true)
+                .setCancelButton(str("morphe_playlist_cleanup_stop"), () -> cancelled.set(true))
                 .build();
         dialog.getDialog().setCancelable(false);
         dialog.show();
@@ -449,7 +470,7 @@ public final class PlaylistCleanupPatch {
             int removed = 0;
             try {
                 removed = PlaylistCleanupRequest.remove(playlistId, toRemove, requestHeader,
-                        () -> cancelled[0],
+                        cancelled::get,
                         (done, total) -> Utils.runOnMainThread(() ->
                                 progress.setText(str("morphe_playlist_cleanup_progress", done, total))));
             } finally {
@@ -459,7 +480,7 @@ public final class PlaylistCleanupPatch {
                     dialog.dismiss();
                     Utils.showToastLong(removedCount == toRemove.size()
                             ? str("morphe_playlist_cleanup_done", removedCount)
-                            : str("morphe_playlist_cleanup_partial", removedCount, toRemove.size()));
+                            : str("morphe_playlist_cleanup_progress", removedCount, toRemove.size()));
                 });
             }
         });

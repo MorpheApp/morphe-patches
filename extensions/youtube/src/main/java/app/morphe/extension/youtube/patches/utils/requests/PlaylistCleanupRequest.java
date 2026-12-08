@@ -1,6 +1,6 @@
 /*
  * Copyright 2026 Morphe.
- * https://github.com/MorpheApp/morphe-patches
+ * https://github.com/MorpheApp/morphe-patches/pull/6059
  *
  * See the included NOTICE file for GPLv3 Section 7 terms that apply to this code.
  */
@@ -17,8 +17,10 @@ import java.net.HttpURLConnection;
 import java.net.SocketTimeoutException;
 import java.util.ArrayList;
 import java.util.Collections;
+import java.util.LinkedHashSet;
 import java.util.List;
 import java.util.Map;
+import java.util.Set;
 import java.util.function.BooleanSupplier;
 
 import app.morphe.extension.shared.Logger;
@@ -81,6 +83,18 @@ public final class PlaylistCleanupRequest {
             this.isEditable = isEditable;
             this.entries = Collections.unmodifiableList(entries);
         }
+    }
+
+    private enum RemoveResult {
+        SUCCESS,
+        /**
+         * The server refused the edit, such as when an entry is already gone.
+         */
+        REJECTED,
+        /**
+         * No response, so the next requests would fail the same way.
+         */
+        NETWORK_ERROR
     }
 
     public interface ProgressCallback {
@@ -153,24 +167,21 @@ public final class PlaylistCleanupRequest {
         }
 
         // Only structured fields are read, as the texts of the renderer are in the language of the app.
+        JSONObject navigation = renderer.optJSONObject("navigationEndpoint");
+        boolean isShort = navigation != null && navigation.has("reelWatchEndpoint");
         int watchedPercent = 0;
         JSONArray overlays = renderer.optJSONArray("thumbnailOverlays");
         if (overlays != null) {
             for (int i = 0, length = overlays.length(); i < length; i++) {
                 JSONObject overlay = overlays.optJSONObject(i);
-                JSONObject resume = overlay == null ? null : overlay.optJSONObject("thumbnailOverlayResumePlaybackRenderer");
+                if (overlay == null) {
+                    continue;
+                }
+                JSONObject resume = overlay.optJSONObject("thumbnailOverlayResumePlaybackRenderer");
                 if (resume != null) {
                     watchedPercent = resume.optInt("percentDurationWatched");
                 }
-            }
-        }
-
-        JSONObject navigation = renderer.optJSONObject("navigationEndpoint");
-        boolean isShort = navigation != null && navigation.has("reelWatchEndpoint");
-        if (!isShort && overlays != null) {
-            for (int i = 0, length = overlays.length(); i < length; i++) {
-                JSONObject overlay = overlays.optJSONObject(i);
-                JSONObject timeStatus = overlay == null ? null : overlay.optJSONObject("thumbnailOverlayTimeStatusRenderer");
+                JSONObject timeStatus = overlay.optJSONObject("thumbnailOverlayTimeStatusRenderer");
                 if (timeStatus != null && "SHORTS".equals(timeStatus.optString("style"))) {
                     isShort = true;
                 }
@@ -194,27 +205,35 @@ public final class PlaylistCleanupRequest {
         int removed = 0;
         for (int start = 0, total = entries.size(); start < total && !isCancelled.getAsBoolean(); start += REMOVE_BATCH_SIZE) {
             List<Entry> batch = entries.subList(start, Math.min(total, start + REMOVE_BATCH_SIZE));
-            if (sendRemove(playlistId, batch, requestHeader)) {
+            RemoveResult result = sendRemove(playlistId, batch, requestHeader);
+            if (result == RemoveResult.SUCCESS) {
                 removed += batch.size();
-            } else {
+            } else if (result == RemoveResult.REJECTED) {
                 // A single entry that is already gone fails the whole request, so the others are removed one by one.
                 for (Entry entry : batch) {
                     if (isCancelled.getAsBoolean()) {
                         break;
                     }
-                    if (sendRemove(playlistId, Collections.singletonList(entry), requestHeader)) {
+                    result = sendRemove(playlistId, Collections.singletonList(entry), requestHeader);
+                    if (result == RemoveResult.SUCCESS) {
                         removed++;
+                    } else if (result == RemoveResult.NETWORK_ERROR) {
+                        break;
                     }
                 }
             }
             callback.onProgress(removed, total);
+            if (result == RemoveResult.NETWORK_ERROR) {
+                break;
+            }
         }
         return removed;
     }
 
-    private static boolean sendRemove(String playlistId, List<Entry> entries, Map<String, String> requestHeader) {
+    private static RemoveResult sendRemove(String playlistId, List<Entry> entries, Map<String, String> requestHeader) {
         List<String> setVideoIds = new ArrayList<>();
-        List<String> videoIds = new ArrayList<>();
+        // A video removed twice in one request fails the request.
+        Set<String> videoIds = new LinkedHashSet<>();
         for (Entry entry : entries) {
             if (entry.setVideoId.isEmpty()) {
                 videoIds.add(entry.videoId);
@@ -231,17 +250,20 @@ public final class PlaylistCleanupRequest {
             final int responseCode = connection.getResponseCode();
             if (responseCode != Requester.HTTP_STATUS_CODE_SUCCESS) {
                 Logger.printInfo(() -> "Remove from playlist failed with code: " + responseCode);
-                return false;
+                return RemoveResult.REJECTED;
             }
             JSONObject json = Requester.parseJSONObject(connection);
-            return "STATUS_SUCCEEDED".equals(json.optString("status"));
+            return "STATUS_SUCCEEDED".equals(json.optString("status"))
+                    ? RemoveResult.SUCCESS
+                    : RemoveResult.REJECTED;
         } catch (SocketTimeoutException ex) {
             Logger.printInfo(() -> "Connection timeout", ex);
         } catch (IOException ex) {
             Logger.printInfo(() -> "Network error", ex);
         } catch (Exception ex) {
             Logger.printException(() -> "sendRemove failed", ex);
+            return RemoveResult.REJECTED;
         }
-        return false;
+        return RemoveResult.NETWORK_ERROR;
     }
 }

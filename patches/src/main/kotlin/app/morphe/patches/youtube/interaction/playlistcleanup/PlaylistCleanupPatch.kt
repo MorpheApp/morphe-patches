@@ -71,8 +71,8 @@ val playlistCleanupPatch = patch(
 
         // The overflow menu of a playlist page belongs to an action bar of its own.
         // Playlist search hooks the same return, so the match is redone after its instructions.
-        ActionBarCreateMenuFingerprint.clearMatch()
         ActionBarCreateMenuFingerprint.let {
+            it.clearMatch()
             it.method.addInstructionsAtControlFlowLabel(
                 it.instructionMatches.last().index,
                 "invoke-static { p0 }, $EXTENSION_CLASS->addMenuItem(Landroid/view/Menu;)V"

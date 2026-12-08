@@ -18,7 +18,7 @@ import org.json.JSONObject;
 import java.io.IOException;
 import java.net.HttpURLConnection;
 import java.nio.charset.StandardCharsets;
-import java.util.List;
+import java.util.Collection;
 import java.util.Locale;
 import java.util.Map;
 import java.util.concurrent.ExecutionException;
@@ -230,7 +230,7 @@ public final class PlaylistRoutes {
      * @param setVideoIds Entries to remove by their id in the playlist.
      * @param videoIds    Videos to remove whose entry id is not known. Every entry of such a video is removed.
      */
-    public static byte[] removeVideosBody(String playlistId, List<String> setVideoIds, List<String> videoIds) {
+    public static byte[] removeVideosBody(String playlistId, Collection<String> setVideoIds, Collection<String> videoIds) {
         try {
             JSONObject body = getBaseContentJson();
             body.put("playlistId", playlistId);

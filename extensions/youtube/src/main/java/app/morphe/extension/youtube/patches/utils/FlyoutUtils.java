@@ -579,6 +579,11 @@ public final class FlyoutUtils {
         }
     }
 
+    /**
+     * Playlist pages use the playlist id with this prefix as their browse id.
+     */
+    private static final String PLAYLIST_BROWSE_ID_PREFIX = "VL";
+
     private static final byte[] PLAYLIST_ID_PREFIX_BYTES =
             getAsciiBytes("playlist?list=");
     private static final List<byte[]> VIDEO_ID_PREFIXES_BYTES = List.of(
@@ -767,12 +772,14 @@ public final class FlyoutUtils {
         // The link can be followed by a length byte that looks like part of the id.
         for (int candidateEnd = end; candidateEnd > start + 1; candidateEnd--) {
             String candidate = new String(buffer, start, candidateEnd - start, StandardCharsets.US_ASCII);
-            byte[] browseId = getAsciiBytes("VL" + candidate);
-            for (int browseIndex : byteIndexesOf(buffer, Collections.singletonList(browseId))) {
+            byte[] browseId = getAsciiBytes(PLAYLIST_BROWSE_ID_PREFIX + candidate);
+            int browseIndex = byteIndexOf(buffer, browseId);
+            while (browseIndex >= 0) {
                 final int after = browseIndex + browseId.length;
                 if (after >= buffer.length || !isPlaylistIdByte(buffer[after])) {
                     return candidate;
                 }
+                browseIndex = byteIndexOf(buffer, browseId, browseIndex + 1);
             }
         }
         return "";
@@ -2038,10 +2045,7 @@ public final class FlyoutUtils {
 
             int playlistIdEnd = playlistIdStart;
             while (playlistIdEnd < flyoutBuffer.length) {
-                byte b = flyoutBuffer[playlistIdEnd];
-                if (!((b >= 'A' && b <= 'Z') || (b >= 'a' && b <= 'z') || (b >= '0' && b <= '9') ||
-                        b == '-' ||
-                        b == '_')) {
+                if (!isPlaylistIdByte(flyoutBuffer[playlistIdEnd])) {
                     break;
                 }
                 playlistIdEnd++;
