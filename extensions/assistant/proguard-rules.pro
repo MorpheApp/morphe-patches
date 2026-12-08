@@ -6,12 +6,10 @@
 -keep class com.google.protobuf.** {
   *;
 }
--keep class com.google.gson.** {
-  *;
-}
+# Gson and Kotlin class names are not kept: the patcher keeps the app's class where a name is in
+# both, and the app's Gson and kotlin.jvm.functions classes do not match the ones bundled here.
 -dontwarn java.lang.reflect.AnnotatedType
 -dontwarn javax.lang.model.element.Modifier
--keepnames class kotlin.jvm.functions.** { *; }
 -keep,allowobfuscation @com.google.android.apps.common.proguard.UsedBy* class * { <init>(); }
 -keepclassmembers,allowobfuscation class * { @com.google.android.apps.common.proguard.UsedBy* *; }
 -keep,allowobfuscation class * implements com.google.firebase.components.ComponentRegistrar
