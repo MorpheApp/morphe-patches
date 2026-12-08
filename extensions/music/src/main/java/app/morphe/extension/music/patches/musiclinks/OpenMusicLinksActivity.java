@@ -15,31 +15,19 @@ import android.content.ComponentName;
 import android.content.Intent;
 import android.net.Uri;
 import android.os.Bundle;
-import android.widget.ProgressBar;
-import android.widget.TextView;
 
 import androidx.annotation.Nullable;
 
 import app.morphe.extension.shared.Logger;
 import app.morphe.extension.shared.Utils;
-import app.morphe.extension.shared.theme.ThemeUtils;
-import app.morphe.extension.shared.ui.CustomDialog;
 
 /**
  * Opens the music links that the patch adds to the manifest, and music links shared as text,
- * in YouTube Music. The activity has no layout and closes once the app opens. The search for the
- * songs of a playlist shows its progress in a dialog.
+ * in YouTube Music. The activity has no layout and closes once the app opens. Toasts tell how far
+ * the search is, and the back button cancels it.
  */
 @SuppressWarnings("unused")
 public final class OpenMusicLinksActivity extends Activity {
-
-    /** Set together, once the search of the songs of a playlist starts. */
-    @Nullable
-    private CustomDialog progressDialog;
-    @Nullable
-    private TextView progressText;
-    @Nullable
-    private ProgressBar progressBar;
 
     @Override
     protected void onCreate(@Nullable Bundle savedInstanceState) {
@@ -56,8 +44,7 @@ public final class OpenMusicLinksActivity extends Activity {
         Utils.runOnBackgroundThread(() -> {
             MusicLinks.Target target = null;
             try {
-                target = MusicLinks.findInYouTubeMusic(link, (searched, searches, songs) ->
-                        Utils.runOnMainThread(() -> showProgress(searched, searches, songs)));
+                target = MusicLinks.findInYouTubeMusic(link);
             } catch (Exception ex) {
                 // Usually no network connection, nothing to report.
                 Logger.printInfo(() -> "Could not find: " + link, ex);
@@ -71,43 +58,6 @@ public final class OpenMusicLinksActivity extends Activity {
                 finish();
             });
         });
-    }
-
-    @Override
-    protected void onDestroy() {
-        if (progressDialog != null) progressDialog.dismiss();
-        super.onDestroy();
-    }
-
-    /**
-     * Shows the number of songs of the playlist, and how far the search of the songs that start the
-     * queue is. Their number is not shown, as it could look like only those are played.
-     */
-    private void showProgress(int searched, int searches, int songs) {
-        if (isFinishing()) return;
-
-        TextView text = progressText;
-        ProgressBar bar = progressBar;
-        if (text == null || bar == null) {
-            text = new TextView(this);
-            text.setTextColor(ThemeUtils.getDialogTextColor());
-            bar = new ProgressBar(this, null, android.R.attr.progressBarStyleHorizontal);
-            bar.setMax(searches);
-            progressText = text;
-            progressBar = bar;
-            progressDialog = new CustomDialog.Builder(this)
-                    .setTitle(str("morphe_music_open_music_links_searching"))
-                    .addContent(text)
-                    .addContent(bar)
-                    .setCancelButton(this::finish)
-                    .show();
-            // Back button or a tap outside the dialog.
-            progressDialog.getDialog().setOnCancelListener(dialog -> finish());
-        }
-
-        // The searches finish in any order, so a later update can have a lower count.
-        bar.setProgress(Math.max(bar.getProgress(), searched));
-        text.setText(str("morphe_music_open_music_links_playlist_songs", songs));
     }
 
     private void open(@Nullable MusicLinks.Target target, String link) {

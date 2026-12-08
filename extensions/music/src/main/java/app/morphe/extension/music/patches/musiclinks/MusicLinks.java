@@ -33,7 +33,6 @@ import java.util.concurrent.Callable;
 import java.util.concurrent.ExecutorService;
 import java.util.concurrent.Executors;
 import java.util.concurrent.Future;
-import java.util.concurrent.atomic.AtomicInteger;
 import java.util.regex.Matcher;
 import java.util.regex.Pattern;
 
@@ -74,8 +73,8 @@ final class MusicLinks {
     private static final int QUEUE_PART_SIZE = 25;
     /** Each part added to the queue is loaded before the next one is added, to keep their order. */
     private static final long MILLISECONDS_BETWEEN_QUEUE_PARTS = 2_000;
-    /** Each song added to the queue on its own is loaded before the next one is added. */
-    private static final long MILLISECONDS_BETWEEN_QUEUE_SONGS = 1_000;
+    /** Songs added to the queue one by one are this far apart. Two of them can sometimes swap places. */
+    private static final long MILLISECONDS_BETWEEN_QUEUE_SONGS = 500;
     /** The songs after the first ones are added to the queue later, up to this many in all. */
     private static final int MAX_PLAYLIST_SONGS = 500;
     /** A request that fails, such as with a timeout, is tried again once after this delay. */
@@ -168,21 +167,6 @@ final class MusicLinks {
         }
     }
 
-    /**
-     * Progress of the search for the songs of a playlist.
-     */
-    interface PlaylistProgress {
-        /**
-         * Called before the first search, then on a search thread after each song. Only the first
-         * songs are searched before the queue opens, the others are searched afterwards.
-         *
-         * @param searched Songs searched so far.
-         * @param searches Songs searched before the queue opens.
-         * @param songs    Songs of the playlist.
-         */
-        void onSongSearched(int searched, int searches, int songs);
-    }
-
     private MusicLinks() {
     }
 
@@ -209,12 +193,12 @@ final class MusicLinks {
      *         an artist or a playlist, or if no song of the playlist is found.
      */
     @Nullable
-    static Target findInYouTubeMusic(String link, PlaylistProgress progress) throws Exception {
+    static Target findInYouTubeMusic(String link) throws Exception {
         Item item = retryOnce(() -> readItem(link));
         if (item == null) return null;
 
         ItemType type = item.type();
-        if (type == ItemType.PLAYLIST) return findSongs(item, progress);
+        if (type == ItemType.PLAYLIST) return findSongs(item);
 
         String query = item.queries().get(0);
         String id = search(query, type);
@@ -287,13 +271,17 @@ final class MusicLinks {
      *         with the other songs to add to the queue later. Null if none of the first songs is found.
      */
     @Nullable
-    private static Target findSongs(Item playlist, PlaylistProgress progress) throws Exception {
+    private static Target findSongs(Item playlist) throws Exception {
         List<String> queries = playlist.queries();
         if (queries.isEmpty()) return null;
 
         List<String> songs = queries.subList(0, Math.min(queries.size(), MAX_PLAYLIST_SONGS));
+        // The service lists only the first songs, such as Spotify, or the playlist is too long.
+        if (songs.size() < playlist.songs()) {
+            Utils.showToastLong(str("morphe_music_open_music_links_playlist_partial", songs.size(), playlist.songs()));
+        }
         List<String> firstSongs = songs.subList(0, Math.min(songs.size(), QUEUE_PART_SIZE));
-        List<String> ids = searchAll(firstSongs, progress, playlist.songs());
+        List<String> ids = searchAll(firstSongs);
         if (ids.isEmpty()) return null;
 
         List<String> laterSongs = songs.subList(firstSongs.size(), songs.size());
@@ -311,52 +299,78 @@ final class MusicLinks {
 
     /**
      * Searches the later songs of a playlist and adds them to the queue that is about to be opened.
-     * Toasts tell that the songs are being added, and when they all are. Called on the main thread,
-     * right before the queue is opened.
+     * Toasts tell how many songs are loaded, every {@link #QUEUE_PART_SIZE} songs, and when they all
+     * are. Called on the main thread, right before the queue is opened.
      */
     static void addToQueueLater(Target target) {
-        if (target.laterSongs().isEmpty() && target.nextSongs().isEmpty()) return;
+        // Not a playlist.
+        if (target.songs() == 0) return;
+
+        int loaded = target.songsFound() - target.nextSongs().size();
+        if (target.laterSongs().isEmpty() && target.nextSongs().isEmpty()) {
+            showLoaded(loaded, target);
+            return;
+        }
 
         int queue = MusicLinksQueue.openQueue();
-        Utils.showToastShort(str("morphe_music_open_music_links_playlist_loading"));
-        Utils.runOnBackgroundThread(() -> addToQueue(target, queue));
+        showProgress(loaded, target);
+        Utils.runOnBackgroundThread(() -> {
+            try {
+                if (target.nextSongs().isEmpty()) {
+                    addAtEnd(target, queue);
+                } else {
+                    addNext(target, queue);
+                }
+            } catch (Exception ex) {
+                Logger.printInfo(() -> "Could not add the other songs to the queue", ex);
+            }
+        });
     }
 
-    private static void addToQueue(Target target, int queue) {
-        try {
-            List<String> songs = target.laterSongs();
-            List<String> ids = searchAll(songs, (searched, searches, all) -> {}, songs.size());
-            boolean added = target.nextSongs().isEmpty()
-                    ? addAtEnd(ids, queue)
-                    : addNext(target.nextSongs(), ids, queue);
-            if (!added) return;
+    private static void showProgress(int loaded, Target target) {
+        Utils.showToastShort(str("morphe_music_open_music_links_playlist_progress", loaded, target.songs()));
+    }
 
-            Utils.showToastShort(str("morphe_music_open_music_links_playlist_loaded",
-                    target.songsFound() + ids.size(), target.songs()));
-        } catch (Exception ex) {
-            Logger.printInfo(() -> "Could not add the other songs to the queue", ex);
-        }
+    private static void showLoaded(int loaded, Target target) {
+        Utils.showToastShort(str("morphe_music_open_music_links_playlist_loaded", loaded, target.songs()));
     }
 
     /**
-     * Adds the songs at the end of a queue of a temporary playlist, in temporary playlists of
-     * their own, or one by one if YouTube does not create them.
+     * Searches the later songs part by part, and adds each part at the end of the queue of a
+     * temporary playlist.
+     */
+    private static void addAtEnd(Target target, int queue) throws Exception {
+        List<String> songs = target.laterSongs();
+        int loaded = target.songsFound();
+        long lastAdded = 0;
+        for (int start = 0; start < songs.size(); start += QUEUE_PART_SIZE) {
+            List<String> ids = searchAll(songs.subList(start, Math.min(songs.size(), start + QUEUE_PART_SIZE)));
+            if (ids.isEmpty()) continue;
+
+            // The previous part is loaded while this one is searched.
+            Thread.sleep(Math.max(0, lastAdded + MILLISECONDS_BETWEEN_QUEUE_PARTS - System.currentTimeMillis()));
+            if (!addPartAtEnd(ids, queue)) return;
+            lastAdded = System.currentTimeMillis();
+
+            loaded += ids.size();
+            if (start + QUEUE_PART_SIZE < songs.size()) showProgress(loaded, target);
+        }
+        showLoaded(loaded, target);
+    }
+
+    /**
+     * Adds the songs at the end of the queue in a temporary playlist of their own, or one by one if
+     * YouTube does not create it.
      *
      * @return False if the songs were not all added.
      */
-    private static boolean addAtEnd(List<String> ids, int queue) throws Exception {
-        for (int start = 0; start < ids.size(); start += QUEUE_PART_SIZE) {
-            if (start > 0) Thread.sleep(MILLISECONDS_BETWEEN_QUEUE_PARTS);
-            List<String> part = ids.subList(start, Math.min(ids.size(), start + QUEUE_PART_SIZE));
-            String playlistId = createTemporaryPlaylist(part);
-            if (playlistId != null) {
-                if (!MusicLinksQueue.addPlaylist(playlistId, queue)) return false;
-                continue;
-            }
-            for (String id : part) {
-                if (!MusicLinksQueue.addVideoAtEnd(id, queue)) return false;
-                Thread.sleep(MILLISECONDS_BETWEEN_QUEUE_SONGS);
-            }
+    private static boolean addPartAtEnd(List<String> ids, int queue) throws Exception {
+        String playlistId = createTemporaryPlaylist(ids);
+        if (playlistId != null) return MusicLinksQueue.addPlaylist(playlistId, queue);
+
+        for (String id : ids) {
+            if (!MusicLinksQueue.addVideoAtEnd(id, queue)) return false;
+            Thread.sleep(MILLISECONDS_BETWEEN_QUEUE_SONGS);
         }
         return true;
     }
@@ -364,37 +378,32 @@ final class MusicLinks {
     /**
      * Adds the songs one by one after the first song, which plays on its own with the songs that
      * YouTube Music picks after it. Each song plays next, from the last one, so they play in order.
-     *
-     * @return False if the songs were not all added.
      */
-    private static boolean addNext(List<String> firstIds, List<String> laterIds, int queue) throws Exception {
-        List<String> ids = new ArrayList<>(firstIds);
-        ids.addAll(laterIds);
+    private static void addNext(Target target, int queue) throws Exception {
+        List<String> ids = new ArrayList<>(target.nextSongs());
+        ids.addAll(searchAll(target.laterSongs()));
+
+        int loaded = target.songsFound() - target.nextSongs().size();
         for (int i = ids.size() - 1; i >= 0; i--) {
-            if (!MusicLinksQueue.addVideoNext(ids.get(i), queue)) return false;
+            if (!MusicLinksQueue.addVideoNext(ids.get(i), queue)) return;
             Thread.sleep(MILLISECONDS_BETWEEN_QUEUE_SONGS);
+
+            loaded++;
+            if (i > 0 && (ids.size() - i) % QUEUE_PART_SIZE == 0) showProgress(loaded, target);
         }
-        return true;
+        showLoaded(loaded, target);
     }
 
     /**
      * @return IDs of the songs found, in the order of the searches.
      */
-    private static List<String> searchAll(List<String> queries, PlaylistProgress progress, int songs)
-            throws Exception {
-        progress.onSongSearched(0, queries.size(), songs);
-
+    private static List<String> searchAll(List<String> queries) throws Exception {
         List<String> ids = new ArrayList<>();
-        AtomicInteger searched = new AtomicInteger();
         ExecutorService executor = Executors.newFixedThreadPool(PLAYLIST_SEARCH_THREADS);
         try {
             List<Future<String>> searches = new ArrayList<>();
             for (String query : queries) {
-                searches.add(executor.submit(() -> {
-                    String id = search(query, ItemType.TRACK);
-                    progress.onSongSearched(searched.incrementAndGet(), queries.size(), songs);
-                    return id;
-                }));
+                searches.add(executor.submit(() -> search(query, ItemType.TRACK)));
             }
             for (Future<String> search : searches) {
                 String id = search.get();
