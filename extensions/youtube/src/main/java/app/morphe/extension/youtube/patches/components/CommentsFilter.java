@@ -337,6 +337,38 @@ public class CommentsFilter extends Filter {
     }
 
     /**
+     * Hides a button container of the chat input bar, including its size and margins.
+     * The app can show the container again later, so its size stays zero.
+     */
+    private static void collapseLiveChatButtonContainer(@Nullable View view) {
+        if (view == null) {
+            return;
+        }
+
+        ViewGroup.LayoutParams lp = view.getLayoutParams();
+        // Can be called each time the app gets the button container, so it is hidden only once.
+        if (view.getVisibility() == View.GONE && lp != null && lp.width == 0 && lp.height == 0) {
+            return;
+        }
+
+        if (lp != null) {
+            lp.width = 0;
+            lp.height = 0;
+
+            if (lp instanceof ViewGroup.MarginLayoutParams marginLp) {
+                marginLp.setMargins(0, 0, 0, 0);
+                marginLp.setMarginStart(0);
+                marginLp.setMarginEnd(0);
+            }
+
+            view.setLayoutParams(lp);
+        }
+
+        view.setPadding(0, 0, 0, 0);
+        view.setVisibility(View.GONE);
+    }
+
+    /**
      * Injection point.
      */
     public static void hideCommentsFilterBarOptions(CharSequence path, List<Object> treeNodeResultList) {
@@ -391,43 +423,6 @@ public class CommentsFilter extends Filter {
             }
         } catch (Exception ex) {
             Logger.printException(() -> "hideGuidelinesSheet failure", ex);
-        }
-
-        return payload;
-    }
-
-    /**
-     * Injection point.
-     * <p>
-     * Tapping a comment of the comment threads changed by {@link CommentsElements#removeReplyShortening(NewElement)}
-     * opens its replies on their own page, with the commands of the thread. These commands are removed,
-     * so tapping the comment does nothing, and the replies are still shown below the comment by its replies button.
-     *
-     * @param entityType Field number of the payload in its mutation, the type of the entity.
-     */
-    public static byte[] removeRepliesPageCommands(int entityType, byte[] payload) {
-        if (entityType != COMMENT_THREAD_COMMANDS_ENTITY_TYPE || !Settings.DISABLE_COMMENT_REPLIES_COLLAPSE.get()) {
-            return payload;
-        }
-
-        try {
-            List<ProtoNode> entity = ProtoNode.parse(payload);
-            if (entity == null) {
-                return payload;
-            }
-
-            List<ProtoNode> withoutCommands = new ArrayList<>(entity.size());
-            for (ProtoNode field : entity) {
-                if (field.children == null || !new String(field.getPayload(), StandardCharsets.ISO_8859_1)
-                        .contains(REPLIES_PAGE_BROWSE_ID)) {
-                    withoutCommands.add(field);
-                }
-            }
-            if (withoutCommands.size() != entity.size()) {
-                return ProtoNode.write(withoutCommands);
-            }
-        } catch (Exception ex) {
-            Logger.printException(() -> "removeRepliesPageCommands failure", ex);
         }
 
         return payload;
@@ -490,28 +485,8 @@ public class CommentsFilter extends Filter {
      * Injection point.
      */
     public static void hideLiveChatGiftButton(@Nullable View view) {
-        if (Settings.HIDE_LIVE_CHAT_GIFT_BUTTON.get() && view != null) {
-            ViewGroup.LayoutParams lp = view.getLayoutParams();
-            // Called each time the app gets the button container, so it is hidden only once.
-            if (view.getVisibility() == View.GONE && lp != null && lp.width == 0 && lp.height == 0) {
-                return;
-            }
-
-            if (lp != null) {
-                lp.width = 0;
-                lp.height = 0;
-
-                if (lp instanceof ViewGroup.MarginLayoutParams marginLp) {
-                    marginLp.setMargins(0, 0, 0, 0);
-                    marginLp.setMarginStart(0);
-                    marginLp.setMarginEnd(0);
-                }
-
-                view.setLayoutParams(lp);
-            }
-
-            view.setPadding(0, 0, 0, 0);
-            view.setVisibility(View.GONE);
+        if (Settings.HIDE_LIVE_CHAT_GIFT_BUTTON.get()) {
+            collapseLiveChatButtonContainer(view);
         }
     }
 
@@ -539,6 +514,17 @@ public class CommentsFilter extends Filter {
     public static void hideLiveChatShopButton(ImageView view, Enum<?> iconType) {
         if (Settings.HIDE_LIVE_CHAT_SHOP_BUTTON.get() && SHOP_BUTTON_ICON_TYPES.contains(iconType.name())) {
             view.setVisibility(View.GONE);
+        }
+    }
+
+    /**
+     * Injection point.
+     * <p>
+     * The reactions button that opens the timed reactions panel in the chat input bar.
+     */
+    public static void hideLiveChatTimedReactionsButton(@Nullable View view) {
+        if (Settings.HIDE_LIVE_CHAT_TIMED_REACTIONS.get()) {
+            collapseLiveChatButtonContainer(view);
         }
     }
 
@@ -640,6 +626,43 @@ public class CommentsFilter extends Filter {
             Logger.printException(() -> "onLithoTextLoaded failure", ex);
         }
         return original;
+    }
+
+    /**
+     * Injection point.
+     * <p>
+     * Tapping a comment of the comment threads changed by {@link CommentsElements#removeReplyShortening(NewElement)}
+     * opens its replies on their own page, with the commands of the thread. These commands are removed,
+     * so tapping the comment does nothing, and the replies are still shown below the comment by its replies button.
+     *
+     * @param entityType Field number of the payload in its mutation, the type of the entity.
+     */
+    public static byte[] removeRepliesPageCommands(int entityType, byte[] payload) {
+        if (entityType != COMMENT_THREAD_COMMANDS_ENTITY_TYPE || !Settings.DISABLE_COMMENT_REPLIES_COLLAPSE.get()) {
+            return payload;
+        }
+
+        try {
+            List<ProtoNode> entity = ProtoNode.parse(payload);
+            if (entity == null) {
+                return payload;
+            }
+
+            List<ProtoNode> withoutCommands = new ArrayList<>(entity.size());
+            for (ProtoNode field : entity) {
+                if (field.children == null || !new String(field.getPayload(), StandardCharsets.ISO_8859_1)
+                        .contains(REPLIES_PAGE_BROWSE_ID)) {
+                    withoutCommands.add(field);
+                }
+            }
+            if (withoutCommands.size() != entity.size()) {
+                return ProtoNode.write(withoutCommands);
+            }
+        } catch (Exception ex) {
+            Logger.printException(() -> "removeRepliesPageCommands failure", ex);
+        }
+
+        return payload;
     }
 
     /**

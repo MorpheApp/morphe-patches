@@ -1486,6 +1486,21 @@ val hideLayoutComponentsPatch = patch(
 
         // endregion
 
+        // region hide live chat timed reactions button
+
+        // 21.46+ shows the reactions button in the chat input bar, outside the Litho emoji panel.
+        if (is_21_46_or_greater) {
+            LiveChatHeartButtonContainerFingerprint.matchAll().forEach {
+                it.method.injectHideViewCall(
+                    it.instructionMatches.last().index,
+                    COMMENTS_FILTER,
+                    "hideLiveChatTimedReactionsButton"
+                )
+            }
+        }
+
+        // endregion
+
         // region fix live chat text field behind the navigation bar
 
         // https://github.com/MorpheApp/morphe-patches/issues/3453
