@@ -7,7 +7,9 @@
 
 package app.morphe.patches.reddit.layout.snapscroll
 
+import app.morphe.patcher.extensions.InstructionExtensions.addInstruction
 import app.morphe.patcher.extensions.InstructionExtensions.addInstructions
+import app.morphe.patcher.extensions.InstructionExtensions.getInstruction
 import app.morphe.patcher.patch.mutableClassDefBy
 import app.morphe.patcher.patch.patch
 import app.morphe.patcher.util.addMethod
@@ -20,6 +22,7 @@ import app.morphe.patches.reddit.misc.version.versionCheckPatch
 import app.morphe.patches.reddit.shared.Constants.COMPATIBILITY_REDDIT
 import app.morphe.util.setExtensionIsPatchIncluded
 import com.android.tools.smali.dexlib2.AccessFlags
+import com.android.tools.smali.dexlib2.iface.instruction.OneRegisterInstruction
 import java.util.logging.Logger
 
 private const val EXTENSION_CLASS =
@@ -135,6 +138,18 @@ val snapFeedScrollPatch = patch(
                     move-result v0
                     return v0
                 """
+            )
+        }
+
+        // Custom feeds are not tracked by 'Volume key navigation', so record their list state.
+        CustomFeedContentFingerprint.let {
+            val castIndex = it.instructionMatches.first().index
+            val stateRegister = it.method.getInstruction<OneRegisterInstruction>(castIndex).registerA
+
+            it.method.addInstruction(
+                castIndex + 1,
+                "invoke-static/range { v$stateRegister .. v$stateRegister }, " +
+                    "$EXTENSION_CLASS->onCustomFeedListState(Ljava/lang/Object;)V"
             )
         }
 
