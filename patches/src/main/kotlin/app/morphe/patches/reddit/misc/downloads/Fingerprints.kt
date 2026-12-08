@@ -194,8 +194,6 @@ internal object ShareSheetPostIdFingerprint : Fingerprint(
     )
 )
 
-private val videoPageType get() = CommentVideoPageToStringFingerprint.originalClassDef.type
-
 /**
  * Returns the url Reddit downloads a video from. Reddit offers no download of a video without one.
  */
@@ -229,8 +227,10 @@ internal object CommentVideoPageToStringFingerprint : Fingerprint(
     )
 )
 
+private val videoPageType get() = CommentVideoPageToStringFingerprint.originalClassDef.type
+
 /**
- * Opens the menu of the comment video viewer. The match casts the video page it's opened for.
+ * Opens the menu of the comment video viewer. The match checks if the page it's opened for is a video page.
  */
 internal object CommentVideoOpenMenuFingerprint : Fingerprint(
     filters = listOf(

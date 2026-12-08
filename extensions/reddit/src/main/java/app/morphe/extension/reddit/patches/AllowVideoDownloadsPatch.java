@@ -10,6 +10,7 @@ package app.morphe.extension.reddit.patches;
 import android.app.DownloadManager;
 import android.net.Uri;
 import android.os.Environment;
+import android.text.TextUtils;
 
 import androidx.annotation.Nullable;
 
@@ -36,6 +37,7 @@ import app.morphe.extension.shared.Utils;
  * <p>
  * The viewer of videos in comments has no Download at all, so a Download item is added to its menu.
  * The item sends a video click event with the video url, which is handled here instead.
+ * The url is in the media id of the event, because the event is parcelable and may not be the same instance.
  */
 @SuppressWarnings("unused")
 public final class AllowVideoDownloadsPatch {
@@ -100,10 +102,10 @@ public final class AllowVideoDownloadsPatch {
     @Nullable
     public static String getDownloadUrl(RedditVideo video, @Nullable String original) {
         try {
-            if (!Settings.ALLOW_VIDEO_DOWNLOADS.get() || !isEmpty(original)) return original;
+            if (!Settings.ALLOW_VIDEO_DOWNLOADS.get() || !TextUtils.isEmpty(original)) return original;
 
             String packagedUrl = video.getPackagedMp4Url();
-            return isEmpty(packagedUrl) ? original : packagedUrl;
+            return TextUtils.isEmpty(packagedUrl) ? original : packagedUrl;
         } catch (Exception ex) {
             Logger.printException(() -> "getDownloadUrl failure", ex);
         }
@@ -113,20 +115,22 @@ public final class AllowVideoDownloadsPatch {
 
     /**
      * Injection point. Called when the menu of the comment video viewer opens, before its items are created.
+     *
+     * @param page The page the menu is opened for, which is not a video page for images.
      */
-    public static void setMenuVideoPage(Object page) {
+    public static void setMenuPage(@Nullable Object page) {
         try {
             menuVideoUrl = null;
-            if (!Settings.ALLOW_VIDEO_DOWNLOADS.get()) return;
+            if (!Settings.ALLOW_VIDEO_DOWNLOADS.get() || !(page instanceof CommentVideoPage videoPage)) return;
 
-            VideoUrls urls = ((CommentVideoPage) page).patch_getVideoUrls();
+            VideoUrls urls = videoPage.patch_getVideoUrls();
             // The url is the packaged mp4 of the video, or its DASH playlist if it has none.
             String url = urls == null ? null : urls.getLegacyUrl();
             if (isVideoFile(url)) {
                 menuVideoUrl = url;
             }
         } catch (Exception ex) {
-            Logger.printException(() -> "setMenuVideoPage failure", ex);
+            Logger.printException(() -> "setMenuPage failure", ex);
         }
     }
 
@@ -157,26 +161,25 @@ public final class AllowVideoDownloadsPatch {
      * @return If the event is a click of the Download item, which is then handled here.
      */
     public static boolean handleEvent(Object event) {
-        String url;
         try {
             if (!(event instanceof VideoClickedEvent clicked)) return false;
 
             String mediaId = clicked.patch_getMediaId();
             if (mediaId == null || !mediaId.startsWith(DOWNLOAD_EVENT_PREFIX)) return false;
-            url = mediaId.substring(DOWNLOAD_EVENT_PREFIX.length());
+
+            try {
+                downloadVideo(mediaId.substring(DOWNLOAD_EVENT_PREFIX.length()));
+                Utils.showToastShort(ResourceUtils.getString("download_media_start"));
+            } catch (Exception ex) {
+                Logger.printException(() -> "downloadVideo failure", ex);
+                Utils.showToastLong(ResourceUtils.getString("error_unable_download_media"));
+            }
+            return true;
         } catch (Exception ex) {
             Logger.printException(() -> "handleEvent failure", ex);
-            return false;
         }
 
-        try {
-            downloadVideo(url);
-            showToast("download_media_start", false);
-        } catch (Exception ex) {
-            Logger.printException(() -> "downloadVideo failure", ex);
-            showToast("error_unable_download_media", true);
-        }
-        return true;
+        return false;
     }
 
     /**
@@ -212,27 +215,9 @@ public final class AllowVideoDownloadsPatch {
         return items.size();
     }
 
-    /**
-     * Shows a toast with a string of Reddit.
-     */
-    private static void showToast(String name, boolean longDuration) {
-        String text = ResourceUtils.getString(name);
-        if (text == null) return;
-
-        if (longDuration) {
-            Utils.showToastLong(text);
-        } else {
-            Utils.showToastShort(text);
-        }
-    }
-
     private static boolean isVideoFile(@Nullable String url) {
         if (url == null) return false;
         String path = Uri.parse(url).getPath();
         return path != null && path.toLowerCase(Locale.ROOT).endsWith(VIDEO_EXTENSION);
-    }
-
-    private static boolean isEmpty(@Nullable String url) {
-        return url == null || url.isEmpty();
     }
 }

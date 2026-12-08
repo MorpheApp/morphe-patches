@@ -14,7 +14,6 @@ import app.morphe.patcher.util.addPatchInterface
 import app.morphe.patcher.util.registersUsed
 import app.morphe.patcher.util.smali.ExternalLabel
 import app.morphe.util.setExtensionIsPatchIncluded
-import com.android.tools.smali.dexlib2.iface.instruction.OneRegisterInstruction
 import com.android.tools.smali.dexlib2.iface.instruction.TwoRegisterInstruction
 
 private const val EXTENSION_VIDEO_DOWNLOADS_CLASS =
@@ -79,13 +78,14 @@ internal fun hookCommentVideoDownloads() {
         )
     }
 
+    // Called before the page type check, so the url of the previous menu is cleared for image pages.
     CommentVideoOpenMenuFingerprint.let {
-        val castIndex = it.instructionMatches.last().index
-        val pageRegister = it.method.getInstruction<OneRegisterInstruction>(castIndex).registerA
+        val instanceOfIndex = it.instructionMatches[1].index
+        val pageRegister = it.method.getInstruction<TwoRegisterInstruction>(instanceOfIndex).registerB
 
         it.method.addInstruction(
-            castIndex + 1,
-            "invoke-static { v$pageRegister }, $EXTENSION_VIDEO_DOWNLOADS_CLASS->setMenuVideoPage(Ljava/lang/Object;)V"
+            instanceOfIndex,
+            "invoke-static/range { v$pageRegister .. v$pageRegister }, $EXTENSION_VIDEO_DOWNLOADS_CLASS->setMenuPage(Ljava/lang/Object;)V"
         )
     }
 
@@ -95,7 +95,7 @@ internal fun hookCommentVideoDownloads() {
 
         it.method.addInstruction(
             buildMatch.index,
-            "invoke-static { v$listRegister }, $EXTENSION_VIDEO_DOWNLOADS_CLASS->addMenuItems(Ljava/util/List;)V"
+            "invoke-static/range { v$listRegister .. v$listRegister }, $EXTENSION_VIDEO_DOWNLOADS_CLASS->addMenuItems(Ljava/util/List;)V"
         )
     }
 
@@ -107,7 +107,7 @@ internal fun hookCommentVideoDownloads() {
             addInstructions(
                 eventTypeIndex,
                 """
-                    invoke-static { v$eventRegister }, $EXTENSION_VIDEO_DOWNLOADS_CLASS->handleEvent(Ljava/lang/Object;)Z
+                    invoke-static/range { v$eventRegister .. v$eventRegister }, $EXTENSION_VIDEO_DOWNLOADS_CLASS->handleEvent(Ljava/lang/Object;)Z
                     move-result t0
                     if-nez t0, :handled
                 """,
