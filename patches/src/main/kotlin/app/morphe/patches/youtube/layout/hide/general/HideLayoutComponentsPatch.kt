@@ -256,7 +256,8 @@ val hideLayoutComponentsPatch = patch(
                     SwitchPreference("morphe_hide_live_chat_thanks_button", titleKey = "morphe_hide_thanks_button_title"),
                     SwitchPreference("morphe_hide_live_chat_timed_reactions", summary = true),
                     SwitchPreference("morphe_hide_live_chat_tooltips", summary = true),
-                    SwitchPreference("morphe_hide_live_chat_top_fans_button")
+                    SwitchPreference("morphe_hide_live_chat_top_fans_button"),
+                    SwitchPreference("morphe_show_live_chat_all_messages", summary = true)
                 )
             )
         )
@@ -1653,6 +1654,31 @@ val hideLayoutComponentsPatch = patch(
                 iconTypeMatch.index,
                 "invoke-static { v$imageViewRegister, v$iconTypeRegister }, " +
                         "$COMMENTS_FILTER->hideLiveChatShopButton(Landroid/widget/ImageView;Ljava/lang/Enum;)V"
+            )
+        }
+
+        // endregion
+
+        // region show all live chat messages
+
+        // The chat filter is a parameter of the continuation the live chat starts with.
+        LiveChatControllerStartFingerprint.let {
+            val readContinuationData = it.instructionMatches[2]
+            val continuationDataRegister = readContinuationData.getInstruction<TwoRegisterInstruction>().registerA
+            val continuationField = mutableClassDefBy(readContinuationData.fieldReference.type)
+                .fields.single { field -> field.type == "Ljava/lang/String;" }
+
+            it.method.addInstructions(
+                readContinuationData.index + 1,
+                """
+                    if-eqz v$continuationDataRegister, :no_continuation_data
+                    iget-object t0, v$continuationDataRegister, $continuationField
+                    invoke-static { t0 }, $COMMENTS_FILTER->setLiveChatInitialFilter(Ljava/lang/String;)Ljava/lang/String;
+                    move-result-object t0
+                    iput-object t0, v$continuationDataRegister, $continuationField
+                    :no_continuation_data
+                    nop
+                """
             )
         }
 
