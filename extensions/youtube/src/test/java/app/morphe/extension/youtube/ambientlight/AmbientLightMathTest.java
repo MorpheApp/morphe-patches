@@ -494,4 +494,54 @@ public class AmbientLightMathTest {
         int b = ((src[0] & 0xFF) + (src[1] & 0xFF) + (src[8] & 0xFF) + (src[9] & 0xFF)) / 4;
         assertEquals(0xFF000000 | r << 16 | g << 8 | b, fast[0]);
     }
+
+    @Test
+    public void softenCompressesBrightHighlightsOnDarkPageOnly() {
+        // Pure white on dark page is smoothly rolled off below 0.70 linear.
+        float[] darkWhite = new float[3 * 4 * 8];
+        Arrays.fill(darkWhite, 1f);
+        soften(darkWhite, 4, 8, new float[]{0f, 0f, 4f, 8f});
+        float expectedWhite = 0.35f + 0.35f * 0.65f / (0.65f + 0.35f);
+        assertEquals(expectedWhite, darkWhite[0], 0.002f);
+        assertEquals(darkWhite[0], darkWhite[1], 0.0001f);
+        assertEquals(darkWhite[0], darkWhite[2], 0.0001f);
+
+        // Pure white on light page is untouched.
+        float[] lightWhite = new float[3 * 4 * 8];
+        Arrays.fill(lightWhite, 1f);
+        AmbientLightMath.soften(lightWhite, new float[lightWhite.length], new float[lightWhite.length],
+                4, 8, new float[]{0f, 0f, 4f, 8f}, new float[]{1f, 1f, 1f}, 0f);
+        assertEquals(1f, lightWhite[0], 0.001f);
+
+        // Saturated mid-dark colors below the knee (luma <= 0.35) are untouched on dark page.
+        float[] neonCyan = new float[3 * 4 * 8];
+        for (int i = 0; i < neonCyan.length; i += 3) {
+            neonCyan[i] = 0.05f;
+            neonCyan[i + 1] = 0.30f;
+            neonCyan[i + 2] = 0.50f;
+        }
+        soften(neonCyan, 4, 8, new float[]{0f, 0f, 4f, 8f});
+        float gray = 0.2126f * 0.05f + 0.7152f * 0.30f + 0.0722f * 0.50f;
+        assertEquals(gray + (0.30f - gray) * 1.25f, neonCyan[1], 0.002f);
+        assertEquals(gray + (0.50f - gray) * 1.25f, neonCyan[2], 0.002f);
+    }
+
+    @Test
+    public void softenHighlightCompressionPreservesHue() {
+        float[] brightWarm = new float[3 * 4 * 8];
+        for (int i = 0; i < brightWarm.length; i += 3) {
+            brightWarm[i] = 1.0f;
+            brightWarm[i + 1] = 0.8f;
+            brightWarm[i + 2] = 0.5f;
+        }
+        soften(brightWarm, 4, 8, new float[]{0f, 0f, 4f, 8f});
+        float gray = 0.2126f * 1.0f + 0.7152f * 0.8f + 0.0722f * 0.5f;
+        float satR = gray + (1.0f - gray) * 1.25f;
+        float satG = gray + (0.8f - gray) * 1.25f;
+        float satB = gray + (0.5f - gray) * 1.25f;
+        // Uniform scaling keeps exact R:G and G:B ratios.
+        assertEquals(satR / satG, brightWarm[0] / brightWarm[1], 0.002f);
+        assertEquals(satG / satB, brightWarm[1] / brightWarm[2], 0.002f);
+        assertTrue(brightWarm[0] < satR);
+    }
 }

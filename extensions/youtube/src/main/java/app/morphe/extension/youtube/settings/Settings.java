@@ -38,6 +38,8 @@ import app.morphe.extension.shared.settings.preference.SeekBarPreference;
 import app.morphe.extension.shared.settings.preference.SeekBarPreference.SeekBarConfig;
 import app.morphe.extension.shared.sponsorblock.SegmentPlaybackController.SponsorBlockDuration;
 import app.morphe.extension.shared.spoof.ClientType;
+import app.morphe.extension.youtube.ambientlight.AmbientLightController.AmbientPlacement;
+import app.morphe.extension.youtube.ambientlight.AmbientSettingsMigration;
 import app.morphe.extension.youtube.cast.CastCodecs;
 import app.morphe.extension.youtube.cast.CastQuality;
 import app.morphe.extension.youtube.holdgesture.HoldGestureController.LauncherSlotAvailability;
@@ -610,9 +612,10 @@ public class Settings extends SharedYouTubeSettings {
     // Ambient mode (Player)
     public static final BooleanSetting ENHANCED_AMBIENT_MODE = new BooleanSetting("morphe_enhanced_ambient_mode", FALSE, true,
             () -> Build.VERSION.SDK_INT >= Build.VERSION_CODES.Q);
-    public static final IntegerSetting ENHANCED_AMBIENT_MODE_STRENGTH = new IntegerSetting("morphe_enhanced_ambient_mode_strength", 100, parent(ENHANCED_AMBIENT_MODE));
-    public static final IntegerSetting ENHANCED_AMBIENT_MODE_SMOOTHING = new IntegerSetting("morphe_enhanced_ambient_mode_smoothing", 0, parent(ENHANCED_AMBIENT_MODE));
-    public static final IntegerSetting ENHANCED_AMBIENT_MODE_BLUR = new IntegerSetting("morphe_enhanced_ambient_mode_blur", 0, parent(ENHANCED_AMBIENT_MODE));
+    public static final EnumSetting<AmbientPlacement> ENHANCED_AMBIENT_MODE_PLACEMENT = new EnumSetting<>("morphe_enhanced_ambient_mode_placement", AmbientPlacement.EVERYWHERE, parent(ENHANCED_AMBIENT_MODE));
+    public static final IntegerSetting ENHANCED_AMBIENT_MODE_STRENGTH = new IntegerSetting("morphe_enhanced_ambient_mode_strength", 60, parent(ENHANCED_AMBIENT_MODE));
+    public static final IntegerSetting ENHANCED_AMBIENT_MODE_SMOOTHING = new IntegerSetting("morphe_enhanced_ambient_mode_smoothing", 2, parent(ENHANCED_AMBIENT_MODE));
+    public static final IntegerSetting ENHANCED_AMBIENT_MODE_BLUR = new IntegerSetting("morphe_enhanced_ambient_mode_blur", 25, parent(ENHANCED_AMBIENT_MODE));
     public static final BooleanSetting ENHANCED_AMBIENT_MODE_READABLE_TEXT =new BooleanSetting("morphe_enhanced_ambient_mode_readable_text", FALSE, parent(ENHANCED_AMBIENT_MODE));
     public static final BooleanSetting ENHANCED_AMBIENT_MODE_DIM_WHILE_SCROLLING = new BooleanSetting("morphe_enhanced_ambient_mode_dim_while_scrolling", TRUE, parent(ENHANCED_AMBIENT_MODE));
     public static final IntegerSetting ENHANCED_AMBIENT_MODE_DIM_DURATION = new IntegerSetting("morphe_enhanced_ambient_mode_dim_duration", 3, parentsAll(ENHANCED_AMBIENT_MODE, ENHANCED_AMBIENT_MODE_DIM_WHILE_SCROLLING));
@@ -1180,6 +1183,8 @@ public class Settings extends SharedYouTubeSettings {
     private static final BooleanSetting COMMENTS_VISIT_THE_COMMUNITY_MIGRATED = new BooleanSetting("morphe_comments_visit_the_community_migrated", FALSE, false, false);
     private static final BooleanSetting AUTO_CAPTIONS_DEFAULT_MIGRATED = new BooleanSetting("morphe_auto_captions_default_migrated", FALSE, false, false);
     private static final BooleanSetting LIVE_CHAT_BUTTONS_MIGRATED = new BooleanSetting("morphe_live_chat_buttons_migrated", FALSE, false, false);
+    private static final BooleanSetting ENHANCED_AMBIENT_MODE_DEFAULTS_MIGRATED = new BooleanSetting("morphe_enhanced_ambient_mode_defaults_migrated", FALSE, false, false);
+    private static final BooleanSetting ENHANCED_AMBIENT_MODE_PLACEMENT_MIGRATED = new BooleanSetting("morphe_enhanced_ambient_mode_placement_migrated", FALSE, false, false);
     private static final EnumSetting<ThumbnailOption> DEPRECATED_ALT_THUMBNAIL_HOME = new EnumSetting<>("morphe_alt_thumbnail_home", ThumbnailOption.ORIGINAL);
     private static final EnumSetting<ThumbnailOption> DEPRECATED_ALT_THUMBNAIL_SUBSCRIPTIONS = new EnumSetting<>("morphe_alt_thumbnail_subscription", ThumbnailOption.ORIGINAL);
     private static final EnumSetting<ThumbnailOption> DEPRECATED_ALT_THUMBNAIL_LIBRARY = new EnumSetting<>("morphe_alt_thumbnail_library", ThumbnailOption.ORIGINAL);
@@ -1416,6 +1421,8 @@ public class Settings extends SharedYouTubeSettings {
         migrateToolbarCastButton();
         migrateCommentsVisitTheCommunity();
         migrateLiveChatButtons();
+        migrateEnhancedAmbientModeDefaults();
+        migrateEnhancedAmbientModePlacement();
 
         // SponsorBlock key namespace unification (sb_* -> morphe_sb_*).
         migrateOldSettingToNew(DEPRECATED_SB_ENABLED, SB_ENABLED);
@@ -1711,6 +1718,61 @@ public class Settings extends SharedYouTubeSettings {
             AUTO_CAPTIONS_STYLE.save(AutoCaptionsStyle.BOTH_ENABLED);
         }
         AUTO_CAPTIONS_DEFAULT_MIGRATED.save(true);
+    }
+
+    /**
+     * Enhanced Ambient mode originally defaulted to 100% strength, 0s smoothing, and 0% blur.
+     * Preserve those values once for users who already had Enhanced Ambient mode enabled, checking
+     * raw preference key presence so existing users who already customized a slider to a value
+     * matching the new default keep their explicit choice.
+     */
+    private static void migrateEnhancedAmbientModeDefaults() {
+        if (AmbientSettingsMigration.migrateDefaults(
+                ENHANCED_AMBIENT_MODE_DEFAULTS_MIGRATED.get(),
+                ENHANCED_AMBIENT_MODE.get(),
+                intSettingAccess(ENHANCED_AMBIENT_MODE_STRENGTH),
+                intSettingAccess(ENHANCED_AMBIENT_MODE_SMOOTHING),
+                intSettingAccess(ENHANCED_AMBIENT_MODE_BLUR))) {
+            ENHANCED_AMBIENT_MODE_DEFAULTS_MIGRATED.save(true);
+        }
+    }
+
+    private static AmbientSettingsMigration.IntSettingAccess intSettingAccess(IntegerSetting setting) {
+        return new AmbientSettingsMigration.IntSettingAccess() {
+            @Override
+            public boolean isStored() {
+                return Setting.preferences.preferences.contains(setting.key);
+            }
+
+            @Override
+            public void save(int value) {
+                setting.save(value);
+            }
+        };
+    }
+
+    /**
+     * Enhanced Ambient mode previously followed "Disable Ambient mode in fullscreen". Preserve
+     * watch-page-only behavior once for users who had both enabled.
+     */
+    private static void migrateEnhancedAmbientModePlacement() {
+        if (AmbientSettingsMigration.migratePlacement(
+                ENHANCED_AMBIENT_MODE_PLACEMENT_MIGRATED.get(),
+                ENHANCED_AMBIENT_MODE.get(),
+                DISABLE_FULLSCREEN_AMBIENT_MODE.get(),
+                new AmbientSettingsMigration.PlacementSettingAccess() {
+                    @Override
+                    public boolean isStored() {
+                        return Setting.preferences.preferences.contains(ENHANCED_AMBIENT_MODE_PLACEMENT.key);
+                    }
+
+                    @Override
+                    public void save(AmbientPlacement value) {
+                        ENHANCED_AMBIENT_MODE_PLACEMENT.save(value);
+                    }
+                })) {
+            ENHANCED_AMBIENT_MODE_PLACEMENT_MIGRATED.save(true);
+        }
     }
 
     /**

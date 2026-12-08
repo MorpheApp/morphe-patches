@@ -26,6 +26,7 @@ import app.morphe.patches.shared.layout.theme.lithoColorHookPatch
 import app.morphe.patches.shared.layout.theme.lithoDrawableColorHook
 import app.morphe.patches.shared.misc.fix.proto.fixProtoLibraryPatch
 import app.morphe.patches.shared.misc.fix.proto.parseByteArrayMethodRef
+import app.morphe.patches.shared.misc.settings.preference.ListPreference
 import app.morphe.patches.shared.misc.settings.preference.NonInteractivePreference
 import app.morphe.patches.shared.misc.settings.preference.PreferenceScreenPreference
 import app.morphe.patches.shared.misc.settings.preference.SwitchPreference
@@ -122,18 +123,19 @@ val ambientModePatch = patch(
                 sorting = PreferenceScreenPreference.Sorting.UNSORTED,
                 preferences = setOf(
                     SwitchPreference("morphe_enhanced_ambient_mode", summary = true),
+                    ListPreference("morphe_enhanced_ambient_mode_placement"),
                     NonInteractivePreference(
                         key = "morphe_enhanced_ambient_mode_strength",
                         tag = "app.morphe.extension.shared.settings.preference.SeekBarPreference",
                         selectable = true
                     ),
                     NonInteractivePreference(
-                        key = "morphe_enhanced_ambient_mode_smoothing",
+                        key = "morphe_enhanced_ambient_mode_blur",
                         tag = "app.morphe.extension.shared.settings.preference.SeekBarPreference",
                         selectable = true
                     ),
                     NonInteractivePreference(
-                        key = "morphe_enhanced_ambient_mode_blur",
+                        key = "morphe_enhanced_ambient_mode_smoothing",
                         tag = "app.morphe.extension.shared.settings.preference.SeekBarPreference",
                         selectable = true
                     ),
