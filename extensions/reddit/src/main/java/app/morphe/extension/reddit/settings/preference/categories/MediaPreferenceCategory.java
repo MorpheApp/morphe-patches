@@ -13,6 +13,7 @@ import android.content.Context;
 import android.preference.PreferenceGroup;
 import android.preference.PreferenceScreen;
 
+import app.morphe.extension.reddit.patches.AllowVideoDownloadsPatch;
 import app.morphe.extension.reddit.patches.DefaultVideoQualityPatch;
 import app.morphe.extension.reddit.patches.DownloadAllFromGalleryPatch;
 import app.morphe.extension.reddit.patches.DownloadLocationPatch;
@@ -48,6 +49,7 @@ public class MediaPreferenceCategory extends ConditionalPreferenceCategory {
                 DefaultVideoQualityPatch.isPatchIncluded() ||
                 RedgifsAudioPatch.isPatchIncluded() ||
                 VideoPipPatch.isPatchIncluded() ||
+                AllowVideoDownloadsPatch.isPatchIncluded() ||
                 DownloadAllFromGalleryPatch.isPatchIncluded() ||
                 DownloadLocationPatch.isPatchIncluded();
     }
@@ -153,6 +155,13 @@ public class MediaPreferenceCategory extends ConditionalPreferenceCategory {
     }
 
     private void addDownloadsPreferences(Context context, PreferenceGroup group) {
+        if (AllowVideoDownloadsPatch.isPatchIncluded()) {
+            group.addPreference(new BooleanSettingPreference(
+                    context,
+                    Settings.ALLOW_VIDEO_DOWNLOADS
+            ));
+        }
+
         if (DownloadAllFromGalleryPatch.isPatchIncluded()) {
             group.addPreference(new BooleanSettingPreference(
                     context,

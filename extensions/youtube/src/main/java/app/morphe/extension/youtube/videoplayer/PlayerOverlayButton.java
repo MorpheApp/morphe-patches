@@ -335,13 +335,13 @@ public class PlayerOverlayButton {
             final float spacingPercentage = getButtonWidthPercentage(effectiveCustomButtons, source);
 
             // Convert from 0 indexing to 1 indexing.
-            final int buttonNumber = getEnabledButtonIndex(source) + (HIDE_FULLSCREEN_BUTTON_ENABLED ? 0 : 1);
-            final float buttonSpacing = spacingPercentage * source.getWidth();
-            // The buttons after the mute button continue from its left, and a button in the place
+            int buttonNumber = getEnabledButtonIndex(source) + (HIDE_FULLSCREEN_BUTTON_ENABLED ? 0 : 1);
+            // The buttons after the mute button skip its slot, and a button in the place
             // of the hidden fullscreen button stays there.
-            final float xOffset = muteButton != null && buttonNumber > 0
-                    ? (int) (muteButton.getX() - buttonNumber * buttonSpacing)
-                    : (int) (source.getX() - buttonNumber * buttonSpacing);
+            if (muteButton != null && buttonNumber >= MUTE_BUTTON_SLOT) {
+                buttonNumber++;
+            }
+            final float xOffset = (int) (source.getX() - buttonNumber * spacingPercentage * source.getWidth());
 
             if (button.getX() != xOffset) {
                 button.setX(xOffset);
@@ -407,6 +407,11 @@ public class PlayerOverlayButton {
     private static final int MUTE_TOGGLE_BUTTON_ID =
             ResourceUtils.getIdentifier(ResourceType.ID, "mute_toggle_button");
     private static WeakReference<View> ytMuteButtonRef = new WeakReference<>(null);
+
+    /**
+     * Slot of the mute button of YouTube, counted from the fullscreen button.
+     */
+    private static final int MUTE_BUTTON_SLOT = 1;
 
     private static final List<PlayerOverlayButtonController> buttonControllers = new ArrayList<>();
 
@@ -702,6 +707,22 @@ public class PlayerOverlayButton {
         return muteButton.getVisibility() == View.VISIBLE ? muteButton : null;
     }
 
+    /**
+     * Moves the mute button of YouTube to its slot, so it has the same spacing as the overlay
+     * buttons beside it. Without overlay buttons it is left where YouTube places it.
+     */
+    private static void updateMuteButtonPosition(View source, View muteButton, float spacingPercentage) {
+        float translationX = 0;
+        if (getNumberOfEnabledButtons(source) > 0 && source.getWidth() > 0) {
+            final float x = (int) (source.getX() - MUTE_BUTTON_SLOT * spacingPercentage * source.getWidth());
+            translationX = x - muteButton.getLeft();
+        }
+
+        if (muteButton.getTranslationX() != translationX) {
+            muteButton.setTranslationX(translationX);
+        }
+    }
+
     private static int getNumberOfEnabledButtons(View source) {
         return (int) buttonControllers.stream().filter(controller ->
                 controller.sourceRef.get() == source && controller.isEnabled()).count();
@@ -721,9 +742,10 @@ public class PlayerOverlayButton {
                     styleSourceButtonBackground(controlsViewGroup);
 
                     // The view is the fullscreen button the buttons of this layout follow.
+                    View muteButton = getShownMuteButton(controlsViewGroup);
                     final int effectiveCustomButtons = Math.max(0, getNumberOfEnabledButtons(controlsViewGroup)
                             - (Settings.HIDE_FULLSCREEN_BUTTON.get() ? 1 : 0))
-                            + (getShownMuteButton(controlsViewGroup) != null ? 1 : 0);
+                            + (muteButton != null ? 1 : 0);
 
                     int buttonWidth = BUTTON_WIDTH;
                     if (controlsViewGroup.getWidth() > 0) {
@@ -732,6 +754,10 @@ public class PlayerOverlayButton {
 
                     float spacingPercentage = getButtonWidthPercentage(effectiveCustomButtons, controlsViewGroup);
                     chapterTitleContainer.updateMargin(buttonWidth, effectiveCustomButtons, spacingPercentage);
+
+                    if (muteButton != null) {
+                        updateMuteButtonPosition(controlsViewGroup, muteButton, spacingPercentage);
+                    }
                 } catch (Exception ex) {
                     Logger.printDebug(() -> "Could not update overlay button layout", ex);
                 }

@@ -16,7 +16,7 @@ import app.morphe.patches.reddit.layout.postbuttons.ActionBarActionToStringFinge
 import app.morphe.patches.reddit.layout.postbuttons.ActionBarButtonFingerprint
 import app.morphe.patches.reddit.layout.postbuttons.PostFooterFingerprint
 import app.morphe.patches.reddit.misc.compose.composePatch
-import app.morphe.patches.reddit.misc.downloadall.ShareActionDownloadMediaFingerprint
+import app.morphe.patches.reddit.misc.downloads.ShareActionDownloadMediaFingerprint
 import app.morphe.patches.reddit.misc.settings.settingsPatch
 import app.morphe.patches.reddit.misc.version.is_2026_45_0_or_greater
 import app.morphe.patches.reddit.misc.version.is_2026_47_0_or_greater
@@ -354,19 +354,16 @@ private fun buildClickItemSmali(clickEventType: String): String {
     val setupLines = buildList {
         for (rawType in actionItemCtor.parameterTypes) {
             val type = rawType.toString()
-            when {
-                type == "I" && !setFirstInt -> {
+            when (type) {
+                "I" if !setFirstInt -> {
                     add("move/from16 v$reg, p1")
                     setFirstInt = true
                 }
-
-                type == "Ljava/lang/String;" && !setFirstString -> {
+                "Ljava/lang/String;" if !setFirstString -> {
                     add("move-object/from16 v$reg, p2")
                     setFirstString = true
                 }
-
-                type == "J" || type == "D" -> add("const-wide/16 v$reg, 0x0")
-
+                "J", "D" -> add("const-wide/16 v$reg, 0x0")
                 else -> add("const/16 v$reg, 0x0")
             }
             reg += if (type == "J" || type == "D") 2 else 1

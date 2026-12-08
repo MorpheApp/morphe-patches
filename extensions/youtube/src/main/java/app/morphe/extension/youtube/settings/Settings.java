@@ -790,6 +790,7 @@ public class Settings extends SharedYouTubeSettings {
     public static final BooleanSetting HIDE_LIVE_CHAT_TIMED_REACTIONS = new BooleanSetting("morphe_hide_live_chat_timed_reactions", TRUE);
     public static final BooleanSetting HIDE_LIVE_CHAT_TOOLTIPS = new BooleanSetting("morphe_hide_live_chat_tooltips", FALSE, true);
     public static final BooleanSetting HIDE_LIVE_CHAT_TOP_FANS_BUTTON = new BooleanSetting("morphe_hide_live_chat_top_fans_button", FALSE);
+    public static final BooleanSetting SHOW_LIVE_CHAT_ALL_MESSAGES = new BooleanSetting("morphe_show_live_chat_all_messages", FALSE);
 
     // Live chat translation (Player)
     public static final int LIVE_CHAT_TRANSLATE_MAX_LENGTH_NO_LIMIT = 500;

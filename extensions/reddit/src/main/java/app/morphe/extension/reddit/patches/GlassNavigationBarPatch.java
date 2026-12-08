@@ -214,8 +214,42 @@ public final class GlassNavigationBarPatch {
     }
 
     /**
-     * Keeps the touch ripple of a bottom bar button inside the glass. The button itself is not clipped,
-     * since the notification badge reaches above it.
+     * Makes the icon and the label of a bottom bar button smaller, in the middle of the button.
+     */
+    private static final class BarButtonContentDraw implements Function1<ContentDrawScope, Object> {
+        private static final BarButtonContentDraw INSTANCE = new BarButtonContentDraw();
+
+        private BarButtonContentDraw() {
+        }
+
+        @Override
+        public Object invoke(ContentDrawScope scope) {
+            Canvas canvas = null;
+            int saveCount = 0;
+
+            try {
+                final long size = scope.patch_getSize();
+                canvas = scope.patch_getCanvas().patch_getNativeCanvas();
+                saveCount = canvas.save();
+                canvas.scale(BAR_BUTTON_CONTENT_SCALE, BAR_BUTTON_CONTENT_SCALE,
+                        unpackFirst(size) / 2, unpackSecond(size) / 2);
+            } catch (Exception ex) {
+                Logger.printException(() -> "BarButtonContentDraw failure", ex);
+            }
+
+            scope.patch_drawContent();
+
+            if (canvas != null) {
+                canvas.restoreToCount(saveCount);
+            }
+            return null;
+        }
+    }
+
+    /**
+     * Keeps the touch ripple of a bottom bar button inside the glass.
+     * The icon, the label and the notification badge above the icon fit in the glass,
+     * since they are made smaller if the glass is shorter than they are.
      */
     private static final class BarButtonClipDraw implements Function1<ContentDrawScope, Object> {
         private static final BarButtonClipDraw INSTANCE = new BarButtonClipDraw();
@@ -232,12 +266,9 @@ public final class GlassNavigationBarPatch {
 
             try {
                 if (barCapsuleHeightPx > 0) {
-                    final long size = scope.patch_getSize();
-                    final float width = unpackFirst(size);
-                    // Content that fits in the button or the badge room is never clipped,
-                    // even if the glass is shorter.
-                    final float top = Math.min(barCapsuleTopPx, -BAR_BUTTON_BADGE_ROOM_DP * getDensity());
-                    final float bottom = Math.max(barCapsuleTopPx + barCapsuleHeightPx, unpackSecond(size));
+                    final float width = unpackFirst(scope.patch_getSize());
+                    final float top = barCapsuleTopPx;
+                    final float bottom = barCapsuleTopPx + barCapsuleHeightPx;
                     // The first and last buttons end where the glass ends.
                     final float radius = Math.min(barCapsuleRadiusPx, Math.min(width, bottom - top) / 2);
 
@@ -325,9 +356,9 @@ public final class GlassNavigationBarPatch {
     private static final float BAR_CAPSULE_INSET_DP = 20;
     private static final float BAR_PILL_INSET_DP = 6;
     /**
-     * Room kept above a bottom bar button, where Reddit draws the top of the notification badge.
+     * Height of the icon and the label below it in a bottom bar button.
      */
-    private static final float BAR_BUTTON_BADGE_ROOM_DP = 4;
+    private static final float BAR_BUTTON_CONTENT_HEIGHT_DP = 44;
     private static final float LABEL_GAP_DP = 6;
     /**
      * Black at 7% opacity.
@@ -397,6 +428,14 @@ public final class GlassNavigationBarPatch {
     private static final boolean SLIDING_SELECTION = GLASS_ENABLED
             && isLabelBesideIconSupported()
             && Settings.GLASS_NAVIGATION_BAR_SLIDING_SELECTION.get();
+    /**
+     * How much smaller the icon and the label of a bottom bar button are, so they fit in a shorter pill.
+     * An icon without a label below it always fits.
+     */
+    private static final float BAR_BUTTON_CONTENT_SCALE = GLASS_ENABLED && !HIDE_LABELS && !LABEL_BESIDE_ICON
+            ? Math.min(1, (BAR_CAPSULE_HEIGHT_DP * HEIGHT_PERCENT / 100 - 2 * BAR_PILL_INSET_DP)
+                    / BAR_BUTTON_CONTENT_HEIGHT_DP)
+            : 1;
     private static final boolean SEARCH_BUTTON_ENABLED = GLASS_ENABLED
             && isSearchButtonSupported()
             && Settings.GLASS_NAVIGATION_BAR_SEARCH_BUTTON.get();
@@ -798,6 +837,26 @@ public final class GlassNavigationBarPatch {
         return drawn instanceof Modifier drawnModifier
                 ? drawnModifier.patch_drawWithContent(BarButtonClipDraw.INSTANCE)
                 : drawn;
+    }
+
+    /**
+     * Injection point.
+     *
+     * @param modifier Modifier of the bottom navigation bar button, after the modifier that draws its ripple.
+     */
+    @Nullable
+    public static Object getBarButtonContentModifier(@Nullable Modifier modifier) {
+        if (modifier == null || BAR_BUTTON_CONTENT_SCALE >= 1 || !isBarPillActive()) {
+            return modifier;
+        }
+
+        try {
+            return modifier.patch_drawWithContent(BarButtonContentDraw.INSTANCE);
+        } catch (Exception ex) {
+            Logger.printException(() -> "getBarButtonContentModifier failure", ex);
+        }
+
+        return modifier;
     }
 
     /**

@@ -1282,6 +1282,10 @@ Settings → Playback (or Autoplay) → Autoplay next video"</string>
           This button usually appears in the Home feed for refreshing the feed. -->
     <string name="morphe_hide_latest_videos_button_title">Hide \'Latest videos\' button</string>
     <string name="morphe_hide_latest_videos_button_summary">Hides the blue \'Latest videos\' banner that appears at the top of the Home feed</string>
+    <!-- 'Live chat replay' should be translated using the same localized wording YouTube displays for the button.
+          This button usually appears when in fullscreen for live-streamed videos after opening live chat. -->
+    <string name="morphe_hide_live_chat_replay_button_title">Hide \'Live chat replay\' button</string>
+    <string name="morphe_hide_live_chat_replay_button_summary">Hides the chat replay button in the fullscreen mode</string>
     <string name="morphe_hide_live_streams_title">Hide live streams</string>
     <string name="morphe_hide_live_streams_summary">Hides videos that are live now in the home feed and search results</string>
     <string name="morphe_hide_medical_panels_title">Hide medical panels</string>
@@ -1566,16 +1570,16 @@ Limitations:
     <string name="morphe_hide_live_chat_donators_bar_title">Hide donators bar</string>
     <string name="morphe_hide_live_chat_gift_animation_and_cards_title">Hide gift animation and cards</string>
     <string name="morphe_hide_live_chat_gift_button_title">Hide Gift button</string>
-    <!-- 'Live chat replay' should be translated using the same localized wording YouTube displays for the button.
-          This button usually appears when in fullscreen for live-streamed videos after opening live chat. -->
-    <string name="morphe_hide_live_chat_replay_button_title">Hide \'Live chat replay\' button</string>
-    <string name="morphe_hide_live_chat_replay_button_summary">Hides the chat replay button in the fullscreen mode</string>
     <string name="morphe_hide_live_chat_scroll_to_bottom_button_title">Hide scroll to bottom button</string>
     <string name="morphe_hide_live_chat_timed_reactions_title">Hide timed reactions</string>
     <string name="morphe_hide_live_chat_timed_reactions_summary">Hides the button that allows users to react with emojis in the live chat</string>
     <string name="morphe_hide_live_chat_tooltips_title">Hide tooltips</string>
     <string name="morphe_hide_live_chat_tooltips_summary">Hides tooltip popups shown near the chat input bar, such as the subscriber-only chat notice</string>
     <string name="morphe_hide_live_chat_top_fans_button_title">Hide \'Top fans\' button</string>
+    <!-- 'All messages' and 'Top messages' should be translated using the same localized wording YouTube displays
+          for the live chat filter options in the menu at the top of the live chat. -->
+    <string name="morphe_show_live_chat_all_messages_title">Show \'All messages\'</string>
+    <string name="morphe_show_live_chat_all_messages_summary">Live chat opens with \'All messages\' instead of \'Top messages\'</string>
 
     <string name="morphe_post_buttons_screen_summary">Choose the layout of the buttons below the community posts and which buttons to hide</string>
     <string name="morphe_hide_post_comments_preview_title">Hide comments preview</string>
