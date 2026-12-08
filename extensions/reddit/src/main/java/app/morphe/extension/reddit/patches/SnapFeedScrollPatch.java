@@ -58,6 +58,10 @@ public final class SnapFeedScrollPatch {
      * List states of custom feeds, which are not tracked by 'Volume key navigation'.
      */
     private static final Map<Object, Boolean> customFeedStates = new WeakHashMap<>();
+    /**
+     * List states of post screens, which show the comments in a feed list.
+     */
+    private static final Map<Object, Boolean> postListStates = new WeakHashMap<>();
     private static final SnapLayoutProvider provider = new SnapLayoutProvider();
 
     /**
@@ -80,6 +84,19 @@ public final class SnapFeedScrollPatch {
             }
         } catch (Exception ex) {
             Logger.printException(() -> "onCustomFeedListState failure", ex);
+        }
+    }
+
+    /**
+     * Injection point. Called when the list of a post screen is composed.
+     */
+    public static void onPostListState(Object state) {
+        try {
+            if (Settings.SNAP_FEED_SCROLL.get()) {
+                postListStates.put(state, Boolean.TRUE);
+            }
+        } catch (Exception ex) {
+            Logger.printException(() -> "onPostListState failure", ex);
         }
     }
 
@@ -115,6 +132,10 @@ public final class SnapFeedScrollPatch {
             }
 
             Object scrollableState = fling.patch_getScrollableState();
+            if (postListStates.containsKey(scrollableState)) {
+                return behavior;
+            }
+
             FeedEntry feed = VolumeKeyNavigationPatch.getFeed(scrollableState);
             final LazyListState state;
             final float contentOffsetTop;

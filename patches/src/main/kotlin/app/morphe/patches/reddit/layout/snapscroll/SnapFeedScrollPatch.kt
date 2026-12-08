@@ -153,6 +153,18 @@ val snapFeedScrollPatch = patch(
             )
         }
 
+        // Post screens use a feed list for their comments, which must not snap.
+        PostDetailListStateFingerprint.matchAll().forEach {
+            val moveResultIndex = it.instructionMatches[1].index
+            val stateRegister = it.method.getInstruction<OneRegisterInstruction>(moveResultIndex).registerA
+
+            it.method.addInstruction(
+                moveResultIndex + 1,
+                "invoke-static/range { v$stateRegister .. v$stateRegister }, " +
+                    "$EXTENSION_CLASS->onPostListState(Ljava/lang/Object;)V"
+            )
+        }
+
         setExtensionIsPatchIncluded(EXTENSION_CLASS)
     }
 }

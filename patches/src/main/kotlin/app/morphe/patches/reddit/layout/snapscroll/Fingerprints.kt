@@ -14,6 +14,7 @@ import app.morphe.patcher.checkCast
 import app.morphe.patcher.fieldAccess
 import app.morphe.patcher.literal
 import app.morphe.patcher.methodCall
+import app.morphe.patcher.newInstance
 import app.morphe.patcher.opcode
 import app.morphe.patcher.string
 import app.morphe.patches.reddit.layout.volumekeys.LazyListRequestScrollToItemFingerprint
@@ -121,5 +122,28 @@ internal object CustomFeedContentFingerprint : Fingerprint(
             name = "CUSTOM",
             location = MatchAfterWithin(5)
         )
+    )
+)
+
+/**
+ * Remembers the list state of a feed, with the feed list state holder that 'Volume key navigation' tracks.
+ */
+internal object FeedListStateFingerprint : Fingerprint(
+    definingClass = "Lcom/reddit/feeds/ui/composables/feed/",
+    // Not the create method of a holder lambda, which also makes a new instance of its own class.
+    isStatic = true,
+    filters = listOf(
+        newInstance($$"Lcom/reddit/feeds/ui/composables/feed/LazyListStateWithPostTrackingKt$rememberFeedListStateHolder$")
+    )
+)
+
+/**
+ * A post screen, which also shows its comments in a list from [FeedListStateFingerprint].
+ */
+internal object PostDetailListStateFingerprint : Fingerprint(
+    definingClass = "Lcom/reddit/postdetail/",
+    filters = listOf(
+        methodCall(reference = { FeedListStateFingerprint.originalMethod }),
+        opcode(Opcode.MOVE_RESULT_OBJECT, location = MatchAfterImmediately())
     )
 )
