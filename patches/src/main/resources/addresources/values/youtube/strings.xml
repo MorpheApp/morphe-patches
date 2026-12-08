@@ -2107,6 +2107,15 @@ The list is downloaded from GitHub and videos are filtered on your device"</stri
     <string name="morphe_remove_background_playback_restrictions_ai_hint">Keep audio playing with the screen off, while the phone is locked, or after switching to another app</string>
     <string name="morphe_shorts_disable_background_playback_title">Disable background play</string>
 
+    <!-- misc.dailylimit.dailyLimitPatch -->
+    <string name="morphe_daily_video_limit_screen_title">Daily video limit</string>
+    <string name="morphe_daily_video_limit_screen_summary">Hide Home and Subscriptions feeds after watching a daily number of videos</string>
+    <string name="morphe_daily_video_limit_enabled_title">Enable daily video limit</string>
+    <string name="morphe_daily_video_limit_enabled_summary">Hides Home and Subscriptions feed videos once the daily limit is reached. Search continues to work normally</string>
+    <string name="morphe_daily_video_limit_max_title">Maximum videos per day</string>
+    <string name="morphe_daily_video_limit_max_summary">Maximum number of unique videos to watch per day before hiding feeds. Resets automatically at midnight</string>
+    <string name="morphe_daily_video_limit_reached_message">Daily video limit reached (%1$s / %2$s)</string>
+
     <!-- misc.debugging.enableDebuggingPatch -->
     <string name="morphe_debug_save_push_notifications_title">Save push notifications</string>
     <string name="morphe_debug_save_push_notifications_summary">Saves received push notifications to a file in the app data. The file can include private information, such as notification texts and channel names</string>

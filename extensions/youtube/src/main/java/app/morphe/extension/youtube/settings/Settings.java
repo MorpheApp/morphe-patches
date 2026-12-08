@@ -280,6 +280,10 @@ public class Settings extends SharedYouTubeSettings {
     public static final BooleanSetting HIDE_STORE_BUTTON = new BooleanSetting("morphe_hide_store_button", TRUE);
     public static final BooleanSetting HIDE_SUBSCRIBE_BUTTON_IN_CHANNEL_PAGE = new BooleanSetting("morphe_hide_subscribe_button_in_channel_page", FALSE);
 
+    // Daily video limit (Feed)
+    public static final BooleanSetting DAILY_VIDEO_LIMIT_ENABLED = new BooleanSetting("morphe_daily_video_limit_enabled", FALSE, true);
+    public static final IntegerSetting DAILY_VIDEO_LIMIT_MAX = new IntegerSetting("morphe_daily_video_limit_max", 5, parent(DAILY_VIDEO_LIMIT_ENABLED));
+
     // Watched video filter
     public static final BooleanSetting HIDE_WATCHED_VIDEOS = new BooleanSetting("morphe_hide_watched_videos", FALSE);
     public static final BooleanSetting UNWATCHED_VIDEOS_BUTTON = new BooleanSetting("morphe_unwatched_videos_button", FALSE, true);
