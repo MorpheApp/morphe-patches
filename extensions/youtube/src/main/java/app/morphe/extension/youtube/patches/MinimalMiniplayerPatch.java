@@ -782,6 +782,14 @@ public final class MinimalMiniplayerPatch {
                 return currentBounds;
             }
 
+            // YouTube lays the miniplayer out again with the bounds the offscreen handler got back,
+            // which are already the bar. Taken as where YouTube rests the player, the margin would be
+            // taken off again while the navigation bar is away, and the bar would stop above the bottom.
+            if (barShapeApplied && PlayerType.getCurrent() == PlayerType.WATCH_WHILE_MINIMIZED
+                    && original.equals(currentBounds)) {
+                return original;
+            }
+
             // Prevents the video from anchoring into one of the display corners by spanning the
             // bounds to full display width, making the transition to miniplayer smoother.
             updateBarSpan();
