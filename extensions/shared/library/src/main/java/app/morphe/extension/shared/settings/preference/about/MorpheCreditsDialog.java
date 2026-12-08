@@ -244,7 +244,10 @@ class MorpheCreditsDialog extends AboutWebViewDialog {
                     card.querySelector('.contribution-profile').setAttribute('href', person.getAttribute('href'));
                 }
 
-                // Under the person, or over them if there is more room there, pointing at their picture.
+                // Under the person, or over them if it fits there and not under them, pointing at their
+                // picture. A card fitting neither side goes where scrolling makes the most of it: the
+                // page can only scroll back as far as its start, so near the top a card over someone
+                // would be cut off, while under them the page always scrolls on.
                 function place(person) {
                     var target = person.getBoundingClientRect();
                     var picture = person.querySelector('.avatar').getBoundingClientRect();
@@ -252,10 +255,12 @@ class MorpheCreditsDialog extends AboutWebViewDialog {
                     var height = card.offsetHeight;
                     var viewWidth = document.documentElement.clientWidth;
                     var top = document.querySelector('.list-header').getBoundingClientRect().bottom;
-                    var bottom = document.querySelector('.footer').getBoundingClientRect().top;
+                    // The footer fades in over the list, so the card can stand over it down to its button.
+                    var bottom = document.querySelector('.footer .close').getBoundingClientRect().top - GAP;
                     var spaceBelow = bottom - target.bottom - GAP;
                     var spaceAbove = picture.top - GAP - top;
-                    var below = spaceBelow >= height || spaceBelow >= spaceAbove;
+                    var below = spaceBelow >= height
+                            || (spaceAbove < height && (spaceBelow >= spaceAbove || spaceAbove + window.scrollY < height));
                     var center = picture.left + picture.width / 2;
                     var left = Math.max(MARGIN, Math.min(viewWidth - MARGIN - width, center - width / 2));
                     var cardTop = below ? target.bottom + GAP : picture.top - GAP - height;
@@ -267,8 +272,11 @@ class MorpheCreditsDialog extends AboutWebViewDialog {
                     arrow.style.left = arrowLeft + 'px';
                     card.style.transformOrigin = arrowLeft + 'px ' + (below ? '0' : '100%');
 
-                    // A card taller than the room on either side scrolls the list until it is all in view.
-                    var overflow = below ? cardTop + height - (bottom - MARGIN) : top + MARGIN - cardTop;
+                    // A card taller than the room on either side scrolls the list until it is all in view,
+                    // or for a card taller than the screen, until its top is under the head of the list.
+                    var overflow = below
+                            ? Math.min(cardTop + height - bottom, cardTop - (top + MARGIN))
+                            : top + MARGIN - cardTop;
                     if (overflow > 0) {
                         window.scrollBy({
                             top: below ? overflow : -overflow,
