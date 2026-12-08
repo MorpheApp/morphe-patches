@@ -12,7 +12,7 @@ package app.morphe.extension.shared.patches;
 
 import static app.morphe.extension.shared.StringRef.str;
 import static app.morphe.extension.shared.settings.SharedYouTubeSettings.GMS_CORE_IGNORED_CONFLICTS;
-import static app.morphe.extension.shared.settings.SharedYouTubeSettings.GMS_CORE_IGNORED_VERSION;
+import static app.morphe.extension.shared.settings.SharedYouTubeSettings.GMS_CORE_UPDATE_DIALOG_LAST_SHOWN;
 
 import android.annotation.SuppressLint;
 import android.app.Activity;
@@ -114,6 +114,12 @@ public class GmsCoreSupportPatch {
      * Oldest MicroG-RE version that can update itself.
      */
     private static final int[] MICROG_SELF_UPDATE_MIN_VERSION = {7, 2, 2};
+
+    /**
+     * Minimum time between two MicroG update dialogs, so a user who ignores the update
+     * is reminded again later.
+     */
+    private static final long MICROG_UPDATE_DIALOG_INTERVAL_MILLIS = 48 * 60 * 60 * 1000L;
 
     /**
      * Other package names that may hold a different MicroG install, which prevents MicroG-RE
@@ -723,9 +729,8 @@ public class GmsCoreSupportPatch {
                     .setTitle(str("gms_core_dialog_title"))
                     .setMessage(str("gms_core_dialog_outdated_message", installedVersion, latestVersion))
                     .setOkButton(str("morphe_settings_update"), () -> updateMicroG(context, installedVersion))
-                    // Persist and dismiss.
-                    .setNeutralButton(str("gms_core_dialog_ignore_text"),
-                            () -> GMS_CORE_IGNORED_VERSION.save(latestVersion))
+                    // Dismiss. The dialog is shown again after the update dialog interval.
+                    .setNeutralButton(str("gms_core_dialog_ignore_text"), () -> {})
                     .build();
 
             Dialog dialog = customDialog.getDialog();
@@ -794,11 +799,13 @@ public class GmsCoreSupportPatch {
                     return;
                 }
 
-                String ignoredVersion = GMS_CORE_IGNORED_VERSION.get();
-                if (!ignoredVersion.isEmpty() && compareVersions(latestVersionName, ignoredVersion) <= 0) {
-                    // The user already ignored this version (or a newer one), do not ask again.
+                final long now = System.currentTimeMillis();
+                final long lastShown = GMS_CORE_UPDATE_DIALOG_LAST_SHOWN.get();
+                if (now >= lastShown && now - lastShown < MICROG_UPDATE_DIALOG_INTERVAL_MILLIS) {
+                    // The user was already asked recently.
                     return;
                 }
+                GMS_CORE_UPDATE_DIALOG_LAST_SHOWN.save(now);
 
                 Utils.runOnMainThread(() -> showOutdatedMicroGDialog(context, installedVersionName, latestVersionName));
             } catch (Exception ex) {
