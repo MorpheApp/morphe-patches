@@ -128,6 +128,17 @@ public class ThemePatch extends BaseThemePatch {
     /**
      * Injection point.
      * <p>
+     * The background color the server sends for a page, such as the gray of the home feed with the light theme,
+     * replaces the color of the theme. With the color of the app itself, the page keeps it as unpatched,
+     * and the feed video cards stand out from it.
+     */
+    public static boolean usePageServerBackgroundColor(boolean original) {
+        return original && ThemeColorPatch.isAppDefaultColor();
+    }
+
+    /**
+     * Injection point.
+     * <p>
      * The flags that leave the top bar, the tabs bar and the header of a page without the background
      * of the theme. On a page that glows with Interface ambient colors, the glow goes on below them,
      * as the app has it. Other pages keep the background of the theme.

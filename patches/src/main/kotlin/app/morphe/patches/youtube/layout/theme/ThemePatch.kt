@@ -693,11 +693,12 @@ val themePatch = baseThemePatch(
 
         // The color the server sends for a page is neither a color resource nor a Litho color, and it replaces
         // the color of the theme. Without it, the page shows the base background of the theme.
+        // With the color of the app itself, the page keeps the color of the server.
         if (is_21_44_or_greater) {
             PageServerBackgroundColorFeatureFlagFingerprint.matchAll().forEach {
                 it.method.insertLiteralOverride(
                     it.instructionMatches.first().index,
-                    false
+                    "$EXTENSION_CLASS->usePageServerBackgroundColor(Z)Z"
                 )
             }
         }
