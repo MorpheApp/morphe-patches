@@ -94,6 +94,15 @@ public final class AmbientLightController {
     private static final int LIGHT_CHANNELS = 3;
     private static final int BITMAP_CHANNELS = 4;
 
+    /**
+     * Where Enhanced Ambient mode renders its glow.
+     */
+    public enum AmbientPlacement {
+        EVERYWHERE,
+        WATCH_PAGE_ONLY,
+        FULLSCREEN_ONLY
+    }
+
     private static final long CAPTURE_INTERVAL_MS = 66;
     private static final long STILL_CAPTURE_INTERVAL_MS = 500;
     /** Failed captures in a row after which capturing slows down, as with DRM protected video. */
@@ -119,8 +128,8 @@ public final class AmbientLightController {
     private static final int MIN_RECT_SIZE = 4;
 
     /** Strength of the light while the page is being used, out of 256. */
-    private static final int DIMMED_STRENGTH = 64;
-    private static final int FULL_STRENGTH = 256;
+    private static final int DIMMED_STRENGTH = AmbientLightPolicy.DIMMED_STRENGTH;
+    private static final int FULL_STRENGTH = AmbientLightPolicy.FULL_STRENGTH;
     private static final long DIM_DURATION_MS = 180;
     private static final long RESTORE_DURATION_MS = 1_600;
     /** Scrolling has stopped once no scroll was seen for this long, as the scrolls are throttled. */
@@ -212,6 +221,10 @@ public final class AmbientLightController {
     private static long lastInteraction;
     private static long lastFadeStep;
     private static boolean dimmed;
+    /** Smooth entry fade-in multiplier, out of {@link #FULL_STRENGTH}. */
+    private static volatile int entryAlpha = FULL_STRENGTH;
+    /** Main-thread uptime timestamp when the entry fade-in started, or 0 when idle. */
+    private static long entryFadeStart;
     private static WeakReference<View> touchWatcherRef = new WeakReference<>(null);
     /** Shows the light under the window. Written on the main thread. */
     @Nullable
@@ -508,13 +521,10 @@ public final class AmbientLightController {
     private static void update() {
         try {
             PlayerType type = PlayerType.getCurrent();
-            // Ambient mode can be turned off in fullscreen. The light stays off while a fullscreen
-            // player is pulled down, and comes back once the player is no longer fullscreen.
-            final boolean fullscreenOff = Settings.DISABLE_FULLSCREEN_AMBIENT_MODE.get()
-                    && (type == PlayerType.WATCH_WHILE_FULLSCREEN
-                    || (type == PlayerType.WATCH_WHILE_SLIDING_MAXIMIZED_FULLSCREEN && !active));
+            AmbientPlacement placement = Settings.ENHANCED_AMBIENT_MODE_PLACEMENT.get();
+            final boolean allowedHere = AmbientLightPolicy.allowsPlacement(placement, type, active);
             // Battery saver turns the light off like Ambient mode, unless that restriction is bypassed.
-            final boolean on = ambientModeToggle && !fullscreenOff && !AmbientModePatch.bypassAmbientModeRestrictions(
+            final boolean on = ambientModeToggle && allowedHere && !AmbientModePatch.bypassAmbientModeRestrictions(
                     (PowerManager) Utils.getContext().getSystemService(Context.POWER_SERVICE));
             // The page content can be built before the light shows, and must be see-through already.
             // On its way to the miniplayer, the page fades out, and the light with it. On its way
@@ -542,18 +552,18 @@ public final class AmbientLightController {
             if (!on) {
                 stop();
             } else if (type == PlayerType.WATCH_WHILE_MAXIMIZED || type == PlayerType.WATCH_WHILE_FULLSCREEN) {
-                if (!active && !start() && retries++ < MAX_RETRIES) scheduleUpdate();
+                if (!active && !start(false) && retries++ < MAX_RETRIES) scheduleUpdate();
             } else if (!sliding) {
                 stop();
             } else if (miniplayerSlide && !active) {
-                start();
+                start(true);
             }
         } catch (Exception ex) {
             Logger.printException(() -> "update failure", ex);
         }
     }
 
-    private static boolean start() {
+    private static boolean start(boolean fromMiniplayer) {
         ViewGroup overlay = overlayRef.get();
         // The controls are detached while the player is in the miniplayer and on its way back.
         if (overlay == null || !(overlay.isAttachedToWindow() ? findPlayer(overlay) : playerIsShown())) return false;
@@ -574,6 +584,9 @@ public final class AmbientLightController {
         active = true;
         settled = false;
         pageCleared = false;
+        // Cold entry smoothly fades the glow in from the page color; miniplayer slide uses SeeThroughPage's fade.
+        entryAlpha = fromMiniplayer ? FULL_STRENGTH : 0;
+        entryFadeStart = 0;
         // Failed captures of an earlier video must not slow the first ones of this video down.
         captureFailures.set(0);
         stillCaptures.set(0);
@@ -633,6 +646,8 @@ public final class AmbientLightController {
         mainHandler.removeCallbacks(fadeStep);
         dimmed = false;
         strength = FULL_STRENGTH;
+        entryAlpha = FULL_STRENGTH;
+        entryFadeStart = 0;
         SeeThroughPage.restore();
         // The next video must not start from the black bars and colors of this one.
         if (worker != null) worker.post(AmbientLightController::resetPicture);
@@ -1596,13 +1611,11 @@ public final class AmbientLightController {
     }
 
     /**
-     * @return The strength the light is shown with: the strength set by the user at rest, and on
-     *         the way from there to the dimmed light while the light fades.
+     * @return The strength the light is shown with: the strength set by the user at rest, faded by
+     *         both scroll dimming and the smooth entry fade-in on video start.
      */
     private static int shownStrength() {
-        final int rest = restStrength();
-        final int low = Math.min(DIMMED_STRENGTH, rest);
-        return low + (rest - low) * (strength - DIMMED_STRENGTH) / (FULL_STRENGTH - DIMMED_STRENGTH);
+        return AmbientLightPolicy.computeShownStrength(restStrength(), strength, entryAlpha);
     }
 
     /**
@@ -1709,7 +1722,8 @@ public final class AmbientLightController {
     }
 
     /**
-     * The only time the light is drawn without a new capture, so the fade is smooth.
+     * The only time the light is drawn without a new capture, so scroll dimming and entry fade-in
+     * are smooth without extra video readbacks.
      */
     private static void stepFade() {
         if (!active) return;
@@ -1718,12 +1732,22 @@ public final class AmbientLightController {
         lastFadeStep = now;
         final int range = FULL_STRENGTH - DIMMED_STRENGTH;
         final int current = strength;
+        final int targetScroll = dimmed ? DIMMED_STRENGTH : FULL_STRENGTH;
         final int next = dimmed
                 ? Math.max(DIMMED_STRENGTH, current - (int) (range * elapsed / DIM_DURATION_MS))
                 : Math.min(FULL_STRENGTH, current + Math.max(1, (int) (range * elapsed / RESTORE_DURATION_MS)));
         strength = next;
+
+        int nextEntry = entryAlpha;
+        if (entryFadeStart != 0 && nextEntry < FULL_STRENGTH) {
+            nextEntry = AmbientLightPolicy.entryFadeAlpha(now - entryFadeStart);
+            entryAlpha = nextEntry;
+            if (nextEntry >= FULL_STRENGTH) entryFadeStart = 0;
+        }
+
+        if (veiled) invalidateWindowLight();
         worker().post(AmbientLightController::presentFade);
-        if (next != (dimmed ? DIMMED_STRENGTH : FULL_STRENGTH)) mainHandler.postDelayed(fadeStep, FADE_STEP_MS);
+        if (next != targetScroll || nextEntry < FULL_STRENGTH) mainHandler.postDelayed(fadeStep, FADE_STEP_MS);
     }
 
     private static void presentFade() {
@@ -1833,6 +1857,12 @@ public final class AmbientLightController {
         if (active && !pageCleared) {
             pageCleared = true;
             clearPage();
+            if (entryAlpha < FULL_STRENGTH) {
+                entryFadeStart = SystemClock.uptimeMillis();
+                lastFadeStep = entryFadeStart;
+                mainHandler.removeCallbacks(fadeStep);
+                mainHandler.post(fadeStep);
+            }
         }
     }
 

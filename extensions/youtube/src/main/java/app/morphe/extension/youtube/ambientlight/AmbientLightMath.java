@@ -36,6 +36,12 @@ final class AmbientLightMath {
     private static final int BLUR_PASSES = 3;
     /** Share of the page color at the bottom of the screen. */
     private static final float BOTTOM_PAGE_COLOR = 0.25f;
+    /** Linear page luminance below which dark-page highlight roll-off applies. */
+    static final float DARK_PAGE_MAX_LUMA = 0.25f;
+    /** Linear luminance where soft highlight compression begins on dark pages (untouched below). */
+    static final float HIGHLIGHT_KNEE = 0.35f;
+    /** Asymptotic headroom above {@link #HIGHLIGHT_KNEE}, approaching 0.70 linear on pure white. */
+    static final float HIGHLIGHT_HEADROOM = 0.35f;
     private static final float[] LINEAR = new float[256];
     // Reused between frames. The light is only computed on one thread.
     private static float[] nearRows = new float[0];
@@ -545,6 +551,7 @@ final class AmbientLightMath {
         final float redPage = pageColor[0];
         final float greenPage = pageColor[1];
         final float bluePage = pageColor[2];
+        final boolean darkPage = 0.2126f * redPage + 0.7152f * greenPage + 0.0722f * bluePage < DARK_PAGE_MAX_LUMA;
         if (softColumnDistance.length != width) {
             softColumnDistance = new float[width];
             softColumnWeight = new float[width];
@@ -587,9 +594,21 @@ final class AmbientLightMath {
                     final float green = soft[index + 1];
                     final float blue = soft[index + 2];
                     final float gray = 0.2126f * red + 0.7152f * green + 0.0722f * blue;
-                    final float saturatedRed = Math.max(0f, gray + (red - gray) * SATURATION);
-                    final float saturatedGreen = Math.max(0f, gray + (green - gray) * SATURATION);
-                    final float saturatedBlue = Math.max(0f, gray + (blue - gray) * SATURATION);
+                    float saturatedRed = Math.max(0f, gray + (red - gray) * SATURATION);
+                    float saturatedGreen = Math.max(0f, gray + (green - gray) * SATURATION);
+                    float saturatedBlue = Math.max(0f, gray + (blue - gray) * SATURATION);
+                    if (darkPage) {
+                        final float luma = 0.2126f * saturatedRed + 0.7152f * saturatedGreen + 0.0722f * saturatedBlue;
+                        if (luma > HIGHLIGHT_KNEE) {
+                            final float excess = luma - HIGHLIGHT_KNEE;
+                            final float compressed = HIGHLIGHT_KNEE
+                                    + HIGHLIGHT_HEADROOM * excess / (excess + HIGHLIGHT_HEADROOM);
+                            final float scale = compressed / luma;
+                            saturatedRed *= scale;
+                            saturatedGreen *= scale;
+                            saturatedBlue *= scale;
+                        }
+                    }
                     if (same) {
                         sameRowColors[x * 3] = saturatedRed;
                         sameRowColors[x * 3 + 1] = saturatedGreen;
@@ -613,9 +632,21 @@ final class AmbientLightMath {
                 final float green = light[index + 1] + (soft[index + 1] - light[index + 1]) * softWeight;
                 final float blue = light[index + 2] + (soft[index + 2] - light[index + 2]) * softWeight;
                 final float gray = 0.2126f * red + 0.7152f * green + 0.0722f * blue;
-                final float saturatedRed = Math.max(0f, gray + (red - gray) * SATURATION);
-                final float saturatedGreen = Math.max(0f, gray + (green - gray) * SATURATION);
-                final float saturatedBlue = Math.max(0f, gray + (blue - gray) * SATURATION);
+                float saturatedRed = Math.max(0f, gray + (red - gray) * SATURATION);
+                float saturatedGreen = Math.max(0f, gray + (green - gray) * SATURATION);
+                float saturatedBlue = Math.max(0f, gray + (blue - gray) * SATURATION);
+                if (darkPage) {
+                    final float luma = 0.2126f * saturatedRed + 0.7152f * saturatedGreen + 0.0722f * saturatedBlue;
+                    if (luma > HIGHLIGHT_KNEE) {
+                        final float excess = luma - HIGHLIGHT_KNEE;
+                        final float compressed = HIGHLIGHT_KNEE
+                                + HIGHLIGHT_HEADROOM * excess / (excess + HIGHLIGHT_HEADROOM);
+                        final float scale = compressed / luma;
+                        saturatedRed *= scale;
+                        saturatedGreen *= scale;
+                        saturatedBlue *= scale;
+                    }
+                }
                 light[index] = saturatedRed + (redPage - saturatedRed) * pageWeight;
                 light[index + 1] = saturatedGreen + (greenPage - saturatedGreen) * pageWeight;
                 light[index + 2] = saturatedBlue + (bluePage - saturatedBlue) * pageWeight;
