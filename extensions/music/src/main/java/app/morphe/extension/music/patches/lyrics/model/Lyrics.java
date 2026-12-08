@@ -49,10 +49,6 @@ public record Lyrics(List<LyricsLine> lines, String providerName, boolean synced
                      @Nullable String about,
                      @Nullable Map<String, String> agentNames) {
 
-    public Lyrics {
-        providerName = LyricsMatch.formatProviderName(providerName);
-    }
-
     /** Marker for a track that was looked up successfully but has no lyrics anywhere. */
     public static final Lyrics NOT_FOUND = new Lyrics(Collections.emptyList(), "", false,
             null, null, null, null, null, null, null, null, null);
@@ -89,6 +85,7 @@ public record Lyrics(List<LyricsLine> lines, String providerName, boolean synced
     public Lyrics {
         lines = Collections.unmodifiableList(lines);
         romanization = (romanization == null) ? null : Collections.unmodifiableList(romanization);
+providerName = LyricsMatch.formatProviderName(providerName);
         translations = (translations == null) ? null : unmodifiableTranslations(translations);
         romanizations = (romanizations == null) ? null : unmodifiableTranslations(romanizations);
         credits = (credits == null) ? null : Collections.unmodifiableList(credits);
