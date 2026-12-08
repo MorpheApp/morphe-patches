@@ -659,8 +659,6 @@ The database is licensed under the ODC Open Database License (ODbL). Entries fro
     <string name="morphe_music_animated_artwork_screen_summary">Show the animated artwork of Spotify, Apple Music and Yandex Music in the player</string>
     <string name="morphe_music_spotify_canvas_title">Spotify Canvas</string>
     <string name="morphe_music_spotify_canvas_summary">Shows the Spotify Canvas of the song as the background of the player, if the song has one. Requires a Spotify token</string>
-    <string name="morphe_music_animated_artwork_improved_action_buttons_title">Improved action buttons</string>
-    <string name="morphe_music_animated_artwork_improved_action_buttons_summary">Applies a frosted-glass style to each action button whenever the full player is shown</string>
     <string name="morphe_music_animated_artwork_spotify_token_title">Spotify token</string>
     <string name="morphe_music_animated_artwork_spotify_token_summary">The sp_dc cookie of Spotify. Spotify lyrics use the same token</string>
     <string name="morphe_music_animated_artwork_spotify_token_summary_rejected">Spotify no longer accepts this token. Tap to paste a new sp_dc cookie</string>
@@ -673,7 +671,9 @@ The database is licensed under the ODC Open Database License (ODbL). Entries fro
     <string name="morphe_music_animated_artwork_priority_entry_spotify_canvas">Spotify Canvas</string>
     <string name="morphe_music_animated_artwork_priority_entry_apple_music">Apple Music</string>
     <string name="morphe_music_animated_artwork_priority_entry_yandex_music">Yandex Music</string>
-    <string name="morphe_music_animated_artwork_about_summary">&lt;b>Spotify Canvas&lt;/b>&lt;br>Shows the looping Canvas video as the player background. Uses your Spotify token, the same as Spotify lyrics.&lt;br>&lt;br>&lt;b>Apple Music artwork&lt;/b>&lt;br>Shows the animated album artwork over the player artwork.&lt;br>&lt;br>&lt;b>Yandex Music video shots&lt;/b>&lt;br>Shows the looping video shot as the player background. No account is needed, but Yandex Music is not available in all countries.&lt;br>&lt;br>&lt;b>Preferred artwork&lt;/b>&lt;br>If more than one is enabled, the preferred artwork is used when the song has it. Animated artwork is not shown while the player shows a video.&lt;br>&lt;br>&lt;b>Disclaimer&lt;/b>&lt;br>Spotify Canvas uses an unofficial Spotify API with your Spotify account. Use it with caution.</string>
+    <string name="morphe_music_glass_action_buttons_title">Glass action buttons</string>
+    <string name="morphe_music_glass_action_buttons_summary">Shows the action buttons of the player, such as like and share, with a glass style, so they stay readable over animated artwork</string>
+    <string name="morphe_music_animated_artwork_about_summary">&lt;b>Spotify Canvas&lt;/b>&lt;br>Shows the looping Canvas video as the player background. Uses your Spotify token, the same as Spotify lyrics.&lt;br>&lt;br>&lt;b>Apple Music artwork&lt;/b>&lt;br>Shows the animated album artwork over the player artwork.&lt;br>&lt;br>&lt;b>Yandex Music video shots&lt;/b>&lt;br>Shows the looping video shot as the player background. No account is needed, but Yandex Music is not available in all countries.&lt;br>&lt;br>&lt;b>Preferred artwork&lt;/b>&lt;br>If more than one is enabled, the preferred artwork is used when the song has it. Animated artwork is not shown while the player shows a video.&lt;br>&lt;br>&lt;b>Glass action buttons&lt;/b>&lt;br>Draws the action buttons of the player, such as like and share, as glass capsules. Works with or without animated artwork.&lt;br>&lt;br>&lt;b>Disclaimer&lt;/b>&lt;br>Spotify Canvas uses an unofficial Spotify API with your Spotify account. Use it with caution.</string>
     <!-- layout.lyrics.lyricsPatch -->
     <string name="morphe_music_lyrics_device_unavailable">Lyrics are not available for this device file.</string>
     <string name="morphe_music_lyrics_enabled_title">Use third-party lyrics</string>

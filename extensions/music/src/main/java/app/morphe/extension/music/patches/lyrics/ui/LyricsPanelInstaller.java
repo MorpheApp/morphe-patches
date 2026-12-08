@@ -31,6 +31,7 @@ import app.morphe.extension.music.patches.lyrics.model.LyricsFilterDefaults;
 import app.morphe.extension.music.patches.lyrics.session.LockScreenLyrics;
 import app.morphe.extension.music.patches.lyrics.session.MiniplayerLyrics;
 import app.morphe.extension.music.settings.Settings;
+import app.morphe.extension.music.shared.PlayerActionBar;
 import app.morphe.extension.shared.Logger;
 import app.morphe.extension.shared.ResourceType;
 import app.morphe.extension.shared.ResourceUtils;
@@ -998,7 +999,7 @@ public final class LyricsPanelInstaller {
         if (actionBar == null) {
             return false;
         }
-        ViewGroup itemsHost = findActionBarItemsHost(actionBar);
+        ViewGroup itemsHost = PlayerActionBar.findItemsHost(actionBar);
         return itemsHost != null && itemsHost.getChildCount() > 0;
     }
 
@@ -1049,11 +1050,11 @@ public final class LyricsPanelInstaller {
         if (index < 0) {
             return null;
         }
-        ViewGroup itemsHost = findActionBarItemsHost(actionBar);
+        ViewGroup itemsHost = PlayerActionBar.findItemsHost(actionBar);
         if (itemsHost == null || index >= itemsHost.getChildCount()) {
             return null;
         }
-        return findFirstClickable(itemsHost.getChildAt(index));
+        return PlayerActionBar.findFirstClickable(itemsHost.getChildAt(index));
     }
 
     @Nullable
@@ -1076,40 +1077,6 @@ public final class LyricsPanelInstaller {
                 View match = findClickableWithTitle(group.getChildAt(i), title);
                 if (match != null) {
                     return match;
-                }
-            }
-        }
-        return null;
-    }
-
-    @Nullable
-    private static ViewGroup findActionBarItemsHost(View view) {
-        if (view instanceof ViewGroup group) {
-            // Skip container wrappers until reaching the RecyclerView-like host holding the cells.
-            if (group.getChildCount() >= 2 && findFirstClickable(group.getChildAt(0)) != null
-                    && findFirstClickable(group.getChildAt(1)) != null) {
-                return group;
-            }
-            for (int i = 0, count = group.getChildCount(); i < count; i++) {
-                ViewGroup found = findActionBarItemsHost(group.getChildAt(i));
-                if (found != null) {
-                    return found;
-                }
-            }
-        }
-        return null;
-    }
-
-    @Nullable
-    private static View findFirstClickable(View view) {
-        if (view.isClickable() && view.getVisibility() == View.VISIBLE) {
-            return view;
-        }
-        if (view instanceof ViewGroup group) {
-            for (int i = 0, count = group.getChildCount(); i < count; i++) {
-                View found = findFirstClickable(group.getChildAt(i));
-                if (found != null) {
-                    return found;
                 }
             }
         }

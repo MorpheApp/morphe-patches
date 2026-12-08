@@ -3,6 +3,7 @@
  * https://github.com/MorpheApp/morphe-patches/pull/5082
  * https://github.com/MorpheApp/morphe-patches/pull/5858
  * https://github.com/MorpheApp/morphe-patches/pull/6001
+ * https://github.com/MorpheApp/morphe-patches/pull/6024
  *
  * See the included NOTICE file for GPLv3 Section 7 terms that apply to this code.
  */
@@ -34,7 +35,8 @@ private const val EXTENSION_CLASS =
 val animatedArtworkPatch = patch(
     name = "Animated artwork",
     description = "Adds options to show the animated artwork of Spotify (Canvas), " +
-            "Apple Music and Yandex Music (video shots) in the player."
+            "Apple Music and Yandex Music (video shots) in the player, " +
+            "and to show the player action buttons with a glass style."
 ) {
     dependsOn(
         sharedExtensionPatch,
@@ -52,7 +54,6 @@ val animatedArtworkPatch = patch(
                 preferences = setOf(
                     SwitchPreference("morphe_music_apple_music_artwork", summary = true),
                     SwitchPreference("morphe_music_spotify_canvas", summary = true),
-                    SwitchPreference("morphe_music_animated_artwork_improved_action_buttons", summary = true),
                     NonInteractivePreference(
                         key = "morphe_music_animated_artwork_spotify_token",
                         tag = "app.morphe.extension.music.settings.preference.SpotifyTokenPreference",
@@ -67,6 +68,7 @@ val animatedArtworkPatch = patch(
                         selectable = true
                     ),
                     ListPreference("morphe_music_animated_artwork_priority"),
+                    SwitchPreference("morphe_music_glass_action_buttons", summary = true),
                     screenInfoPreferenceCategory(
                         key = "morphe_music_animated_artwork_about_category",
                         preferences = setOf(
