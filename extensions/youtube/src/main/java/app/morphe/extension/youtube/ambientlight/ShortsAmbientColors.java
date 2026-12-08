@@ -70,10 +70,6 @@ public final class ShortsAmbientColors {
     private static final int MAX_VIEW_DEPTH = 40;
     private static final int SAMPLE_WIDTH = 24;
     private static final int SAMPLE_HEIGHT = 96;
-    /** A row of the video this dark is a black bar of the video itself, above or below the picture. */
-    private static final int MAX_BAR_CHANNEL = 18;
-    /** The rows of the video, of its height, whose color is that of its top or bottom. */
-    private static final float EDGE_FRACTION = 0.18f;
     /** The strength of the glow next to the video, and at the edge of the screen. */
     private static final int ALPHA_NEAR = 0xD0;
     private static final int ALPHA_FAR = 0x90;
@@ -102,17 +98,19 @@ public final class ShortsAmbientColors {
     private static long movedTime;
     /** The black bars of the video itself, of its height, which the glow is drawn over. */
     private static float topBarFraction, bottomBarFraction;
-    /** The bars of the last capture, which the next one has to show again. Worker thread. */
+    /** Worker thread. */
     private static final int[] workerPixels = new int[SAMPLE_WIDTH * SAMPLE_HEIGHT];
-    private static final int[] workerBarHistory = new int[2];
-    private static final int[] workerAnalyzeOut = new int[4];
-    private static volatile boolean resetBarHistory = true;
+    /** The bars of the last capture, which the next one has to show again. Worker thread. */
+    private static final int[] lastBars = new int[2];
+    private static final int[] analyzeResult = new int[4];
+    /** The bars of the Shorts opened before are not those of these. */
+    private static volatile boolean resetLastBars = true;
 
     private static boolean hasColors;
     private static int fromTop, fromBottom, toTop, toBottom;
     private static long fadeStart;
 
-    /** Caches top and bottom LinearGradient shaders per drawable/bar to avoid per-frame Skia allocations. */
+    /** The gradients of a drawable, made again only when they change, and not for every frame. */
     private static final class BarShaderCache {
         @Nullable
         private LinearGradient topShader;
@@ -219,7 +217,7 @@ public final class ShortsAmbientColors {
     private static void setOpen(boolean isOpen) {
         open = isOpen && Settings.SHORTS_AMBIENT_MODE.get();
         handler.removeCallbacks(tickRunnable);
-        resetBarHistory = true;
+        resetLastBars = true;
         if (open) {
             ticks = 0;
             handler.postDelayed(tickRunnable, START_DELAY_MS);
@@ -358,7 +356,9 @@ public final class ShortsAmbientColors {
     }
 
     private static boolean isDark(ColorDrawable color) {
-        return AmbientColorMath.isDarkBackground(color.getColor(), MAX_DARK_CHANNEL);
+        final int value = color.getColor();
+        return Color.alpha(value) == 255 && Color.red(value) <= MAX_DARK_CHANNEL
+                && Color.green(value) <= MAX_DARK_CHANNEL && Color.blue(value) <= MAX_DARK_CHANNEL;
     }
 
     /** @return If the background is drawn with the glow of the Shorts. */
@@ -629,21 +629,21 @@ public final class ShortsAmbientColors {
 
     /** Worker thread. */
     private static void analyze(Bitmap bitmap) {
-        if (resetBarHistory) {
-            workerBarHistory[0] = 0;
-            workerBarHistory[1] = 0;
-            resetBarHistory = false;
+        if (resetLastBars) {
+            lastBars[0] = lastBars[1] = 0;
+            resetLastBars = false;
         }
         bitmap.getPixels(workerPixels, 0, SAMPLE_WIDTH, 0, 0, SAMPLE_WIDTH, SAMPLE_HEIGHT);
         if (!AmbientColorMath.analyzeShortsFrame(
-                workerPixels, SAMPLE_WIDTH, SAMPLE_HEIGHT, workerBarHistory, workerAnalyzeOut)) {
+                workerPixels, SAMPLE_WIDTH, SAMPLE_HEIGHT, lastBars, analyzeResult)) {
             return;
         }
-        final float topFraction = workerAnalyzeOut[0] / (float) SAMPLE_HEIGHT;
-        final float bottomFraction = workerAnalyzeOut[1] / (float) SAMPLE_HEIGHT;
-        final int topBarColor = workerAnalyzeOut[2];
-        final int bottomBarColor = workerAnalyzeOut[3];
+        final float topFraction = analyzeResult[0] / (float) SAMPLE_HEIGHT;
+        final float bottomFraction = analyzeResult[1] / (float) SAMPLE_HEIGHT;
+        final int topBarColor = analyzeResult[2];
+        final int bottomBarColor = analyzeResult[3];
         handler.post(() -> {
+            // Read while the video moved, or the Shorts closed since.
             if (!open || !isSettled()) return;
             if (topFraction != topBarFraction || bottomFraction != bottomBarFraction) {
                 topBarFraction = topFraction;
@@ -863,11 +863,11 @@ public final class ShortsAmbientColors {
     }
 
     private static int mix(int from, int to, float fraction) {
-        return AmbientColorMath.mixArgb(from, to, fraction);
+        return AmbientColorMath.mix(from, to, fraction);
     }
 
     private static int withAlpha(int color, int alpha) {
-        return AmbientColorMath.withScaledAlpha(color, alpha);
+        return AmbientColorMath.withAlpha(color, alpha);
     }
 
     /**

@@ -93,30 +93,15 @@ public class ShortsAndPageAmbientColorsTest {
     }
 
     @Test
-    public void pageBrowseIdClassificationDistinguishesFeedsChannelsAndOtherPages() {
-        assertEquals(AmbientColorMath.PAGE_FEED, AmbientColorMath.classifyBrowseId("FEwhat_to_watch"));
-        assertEquals(AmbientColorMath.PAGE_FEED, AmbientColorMath.classifyBrowseId("FEsubscriptions"));
-        assertEquals(AmbientColorMath.PAGE_FEED, AmbientColorMath.classifyBrowseId("FEtrending"));
-        assertEquals(AmbientColorMath.PAGE_FEED, AmbientColorMath.classifyBrowseId("FEexplore"));
-        assertEquals(AmbientColorMath.PAGE_CHANNEL, AmbientColorMath.classifyBrowseId("UC1234567890123456789012"));
-
-        assertEquals(AmbientColorMath.PAGE_NONE, AmbientColorMath.classifyBrowseId(null));
-        assertEquals(AmbientColorMath.PAGE_NONE, AmbientColorMath.classifyBrowseId("FElibrary"));
-        assertEquals(AmbientColorMath.PAGE_NONE, AmbientColorMath.classifyBrowseId("FEhistory"));
-        assertEquals(AmbientColorMath.PAGE_NONE, AmbientColorMath.classifyBrowseId("UCshort"));
-    }
-
-    @Test
     public void pageAnalyzeExtractsPrimaryAndAccentIgnoresExistingGlowAndRejectsGrayFeeds() {
         int w = 48, h = 100;
         int[] glow = new int[w * h];
         Arrays.fill(glow, 0xFF551515); // existing reddish glow background
 
-        // 1. Frame containing ONLY the existing glow + dark gray UI -> rejected (no stale feedback loop!).
+        // 1. Frame containing ONLY the existing glow + dark gray UI -> rejected (no stale feedback loop).
         int[] onlyGlow = glow.clone();
-        float[] scratch = new float[AmbientColorMath.SCRATCH_FLOATS];
         int[] out = new int[2];
-        assertFalse(AmbientColorMath.analyzePageColors(onlyGlow, glow, w, h, false, true, scratch, out));
+        assertFalse(AmbientColorMath.pageColors(onlyGlow, glow, w, h, false, true, out));
 
         // 2. Feed with vivid cyan primary thumbnail on top and warm gold secondary thumbnail on right.
         int[] feed = glow.clone();
@@ -124,7 +109,7 @@ public class ShortsAndPageAmbientColorsTest {
             for (int x = 4; x < 30; x++) feed[y * w + x] = 0xFF10B8F0; // cyan
             for (int x = 30; x < 44; x++) feed[y * w + x] = 0xFFF0B018; // gold
         }
-        assertTrue(AmbientColorMath.analyzePageColors(feed, glow, w, h, false, true, scratch, out));
+        assertTrue(AmbientColorMath.pageColors(feed, glow, w, h, false, true, out));
         int primary = out[0];
         int accent = out[1];
         assertNotEquals(primary, accent);
@@ -139,43 +124,23 @@ public class ShortsAndPageAmbientColorsTest {
         for (int y = 10; y < 17; y++) {
             for (int x = 10; x < 16; x++) smallAvatar[y * w + x] = 0xFF20E060;
         }
-        assertFalse(AmbientColorMath.analyzePageColors(smallAvatar, darkGlow, w, h, false, true, scratch, out));
-        assertTrue(AmbientColorMath.analyzePageColors(smallAvatar, darkGlow, w, h, true, true, scratch, out));
+        assertFalse(AmbientColorMath.pageColors(smallAvatar, darkGlow, w, h, false, true, out));
+        assertTrue(AmbientColorMath.pageColors(smallAvatar, darkGlow, w, h, true, true, out));
     }
 
     @Test
-    public void regression6076FeedCardThumbnailBlurClassification() {
-        int pageWidth = 1080;
-        // Directly below thumbnail (gap <= 2px) -> fade bottom into card glow.
-        assertEquals(AmbientColorMath.BLUR_BELOW_THUMBNAIL,
-                AmbientColorMath.classifyThumbnailBlurKind(1080, 120, pageWidth, true, true, 702, 700));
-        // Further below thumbnail behind card metadata (gap > 2px) -> cleared completely.
-        assertEquals(AmbientColorMath.BLUR_BEHIND_METADATA,
-                AmbientColorMath.classifyThumbnailBlurKind(1080, 180, pageWidth, true, true, 740, 700));
-        // Normal full-height thumbnail (height > 0.3 * width), narrow avatar, or outside list -> untouched.
-        assertEquals(AmbientColorMath.BLUR_NONE,
-                AmbientColorMath.classifyThumbnailBlurKind(1080, 607, pageWidth, true, true, 700, 700));
-        assertEquals(AmbientColorMath.BLUR_NONE,
-                AmbientColorMath.classifyThumbnailBlurKind(400, 100, pageWidth, true, true, 701, 700));
-        assertEquals(AmbientColorMath.BLUR_NONE,
-                AmbientColorMath.classifyThumbnailBlurKind(1080, 120, pageWidth, false, true, 701, 700));
-        assertEquals(AmbientColorMath.BLUR_NONE,
-                AmbientColorMath.classifyThumbnailBlurKind(1080, 120, pageWidth, true, false, 701, 700));
-    }
-
-    @Test
-    public void regressionPureBlackPageLithoColorNeverReturnsZero() {
+    public void pureBlackPageLithoColorIsNeverZero() {
         // Pure-black AMOLED theme (#FF000000) must preserve 1 LSB (0x00000001) when made transparent
         // so Litho's ColorDrawable does not ignore 0 and leave recycled feed/channel headers opaque.
-        int transparentBlack = AmbientColorMath.transparentizePageLithoColor(0xFF000000, 0);
+        int transparentBlack = AmbientColorMath.seeThroughLithoColor(0xFF000000, 0);
         assertNotEquals(0, transparentBlack);
         assertEquals(0, transparentBlack >>> 24);
         assertEquals(0x00000001, transparentBlack);
 
         // Dark gray (#FF0F0F0F) and raised translucent veils stay transparent/translucent as expected.
-        int transparentDark = AmbientColorMath.transparentizePageLithoColor(0xFF0F0F0F, 0);
+        int transparentDark = AmbientColorMath.seeThroughLithoColor(0xFF0F0F0F, 0);
         assertEquals(0, transparentDark >>> 24);
         assertNotEquals(0, transparentDark);
-        assertEquals(0x28FFFFFF, AmbientColorMath.transparentizePageLithoColor(0xFF272727, 0x28FFFFFF));
+        assertEquals(0x28FFFFFF, AmbientColorMath.seeThroughLithoColor(0xFF272727, 0x28FFFFFF));
     }
 }

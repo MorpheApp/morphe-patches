@@ -44,7 +44,7 @@ import java.lang.ref.WeakReference;
 import java.lang.reflect.Field;
 import java.lang.reflect.Modifier;
 import java.util.ArrayList;
-import java.util.Arrays;
+import java.util.Iterator;
 import java.util.List;
 import java.util.Map;
 import java.util.WeakHashMap;
@@ -98,13 +98,15 @@ public final class PageAmbientColors {
     /** The toolbar is drawn again after a page is shown, once the app has set its backgrounds. */
     private static final long[] TOOLBAR_REDRAW_DELAYS_MS = {150, 500};
 
+    /** The eased fall off of the glow: where its strength is the percentage given. */
+    private static final float[] VERTICAL_STOPS = {0f, 0.12f, 0.27f, 0.43f, 0.59f, 0.74f, 0.88f, 1f};
+    private static final int[] VERTICAL_STRENGTHS = {100, 88, 68, 46, 27, 13, 4, 0};
+    private static final float[] CORNER_STOPS = {0f, 0.5f, 1f};
+    private static final float[] ACCENT_STOPS = {0f, 0.55f, 1f};
     /** How far down the window the glow reaches, of its height. */
     private static final float REACH = 0.86f;
     /** Width of the readback of the page, in pixels. */
     private static final int SAMPLE_WIDTH = 48;
-    private static final int HUE_BINS = 24;
-    /** A pixel this close to the glow as it was drawn shows the glow, and not an image. */
-    private static final int GLOW_DISTANCE = 48;
     /** A new color closer than this to the one shown is not worth a change. */
     private static final int MIN_COLOR_CHANGE = 40;
     /** A background color this close to the page color is taken for the page color. */
@@ -147,61 +149,10 @@ public final class PageAmbientColors {
     private static final long HANDOVER_MS = 1500;
     private static final long HANDOVER_CHECK_MS = 100;
     private static final Runnable checkHandoverRunnable = PageAmbientColors::checkHandover;
-    /**
-     * Compact weak view set combining O(1) WeakHashMap deduplication with zero-allocation
-     * flat array iteration on 120Hz onPreDraw frames.
-     */
-    private static final class ViewEntry extends WeakReference<View> {
-        int index;
-
-        ViewEntry(View referent, int index) {
-            super(referent);
-            this.index = index;
-        }
-    }
-
-    private static final class WeakViewSet {
-        private final WeakHashMap<View, ViewEntry> map = new WeakHashMap<>();
-        ViewEntry[] entries = new ViewEntry[16];
-        int size;
-
-        void add(View view) {
-            ViewEntry existing = map.get(view);
-            if (existing != null && existing.index >= 0 && existing.index < size && entries[existing.index] == existing) {
-                return;
-            }
-            if (size == entries.length) {
-                entries = Arrays.copyOf(entries, size * 2);
-            }
-            ViewEntry entry = new ViewEntry(view, size);
-            entries[size++] = entry;
-            map.put(view, entry);
-        }
-
-        void remove(View view) {
-            ViewEntry existing = map.remove(view);
-            if (existing != null && existing.index >= 0 && existing.index < size && entries[existing.index] == existing) {
-                removeAt(existing.index);
-            }
-        }
-
-        void removeAt(int idx) {
-            ViewEntry removed = entries[idx];
-            View referent = removed.get();
-            if (referent != null) map.remove(referent);
-            removed.index = -1;
-            final int last = --size;
-            if (idx != last) {
-                ViewEntry moved = entries[last];
-                entries[idx] = moved;
-                moved.index = idx;
-            }
-            entries[last] = null;
-        }
-    }
-
     /** Views at the top of the page whose background is drawn with the glow over it. */
-    private static final WeakViewSet overlayViews = new WeakViewSet();
+    private static final Map<View, Boolean> overlayViews = new WeakHashMap<>();
+    /** Where the views with the glow were when they were drawn last. */
+    private static final Map<View, Long> drawnLocations = new WeakHashMap<>();
     /** Blurred images of the thumbnails in the cards, and the fades over them. */
     private static final Map<ImageView, ThumbnailBlurFade> thumbnailBlurs = new WeakHashMap<>();
 
@@ -330,7 +281,7 @@ public final class PageAmbientColors {
     }
 
     /** Backgrounds above the page, as under the status bar, that show the glow around the page. */
-    private static final WeakViewSet aroundViews = new WeakViewSet();
+    private static final Map<View, Boolean> aroundViews = new WeakHashMap<>();
 
     private static void setOutsidePage(Drawable overlay) {
         if (overlay instanceof ColorLight color) {
@@ -360,7 +311,7 @@ public final class PageAmbientColors {
                 ColorLight light = new ColorLight(statusBar, color, false);
                 light.hiddenWhenLit = true;
                 statusBar.setBackground(light);
-                aroundViews.add(statusBar);
+                aroundViews.put(statusBar, Boolean.TRUE);
             }
         }
         if (pageTop > 0) {
@@ -387,7 +338,7 @@ public final class PageAmbientColors {
                     // starts, is drawn with the whole glow.
                     if (isNotDrawnAfter(view, root)) setOutsidePage(overlay);
                     view.setBackground(overlay);
-                    aroundViews.add(view);
+                    aroundViews.put(view, Boolean.TRUE);
                 }
             }
         }
@@ -417,16 +368,8 @@ public final class PageAmbientColors {
 
     /** Those the app gave a background again are drawn with the glow again. */
     private static void rewrapAroundViews(View root) {
-        int pageColor = 0;
-        boolean hasPageColor = false;
-        for (int i = 0; i < aroundViews.size; ) {
-            View view = aroundViews.entries[i].get();
-            if (view == null) {
-                aroundViews.removeAt(i);
-                continue;
-            }
-            i++;
-            if (view == root || isInside(view, root)) continue;
+        for (View view : aroundViews.keySet()) {
+            if (view == null || view == root || isInside(view, root)) continue;
             Drawable background = view.getBackground();
             if (background == null || background instanceof Overlay
                     || ShortsAmbientColors.isShortsLight(background)) continue;
@@ -438,11 +381,7 @@ public final class PageAmbientColors {
                 }
                 continue;
             }
-            if (!hasPageColor) {
-                pageColor = ThemeUtils.getAppBackgroundColor();
-                hasPageColor = true;
-            }
-            Drawable overlay = PageLight.overlayFor(view, background, pageColor, false);
+            Drawable overlay = PageLight.overlayFor(view, background, ThemeUtils.getAppBackgroundColor(), false);
             if (overlay != null) {
                 if (isNotDrawnAfter(view, root)) setOutsidePage(overlay);
                 view.setBackground(overlay);
@@ -516,11 +455,12 @@ public final class PageAmbientColors {
     }
 
     private static Page pageOf(@Nullable String browseId) {
-        return switch (AmbientColorMath.classifyBrowseId(browseId)) {
-            case AmbientColorMath.PAGE_FEED -> Page.FEED;
-            case AmbientColorMath.PAGE_CHANNEL -> Page.CHANNEL;
-            default -> Page.NONE;
-        };
+        if (browseId == null) return Page.NONE;
+        for (String id : FEED_BROWSE_IDS) {
+            if (id.equals(browseId)) return Page.FEED;
+        }
+        if (browseId.length() == CHANNEL_ID_LENGTH && browseId.startsWith("UC")) return Page.CHANNEL;
+        return Page.NONE;
     }
 
     /**
@@ -583,6 +523,7 @@ public final class PageAmbientColors {
         if (!ENABLED) return;
         shownPage = Page.NONE;
         Utils.runOnMainThread(() -> {
+            // The page under the search results no longer glows, and its glow does not show there.
             currentFragmentRef = new WeakReference<>(null);
             handoverFragmentRef = new WeakReference<>(null);
             handler.removeCallbacks(checkHandoverRunnable);
@@ -665,24 +606,12 @@ public final class PageAmbientColors {
     }
 
     private static void invalidateToolbar() {
-        for (int i = 0; i < overlayViews.size; ) {
-            View view = overlayViews.entries[i].get();
-            if (view == null) {
-                overlayViews.removeAt(i);
-            } else {
-                view.invalidate();
-                i++;
-            }
+        for (View view : overlayViews.keySet()) {
+            if (view != null) view.invalidate();
         }
         // These are not redrawn when the page is, and would keep an old or a fading glow.
-        for (int i = 0; i < aroundViews.size; ) {
-            View view = aroundViews.entries[i].get();
-            if (view == null) {
-                aroundViews.removeAt(i);
-            } else {
-                view.invalidate();
-                i++;
-            }
+        for (View view : aroundViews.keySet()) {
+            if (view != null) view.invalidate();
         }
         invalidateThumbnailBlurs();
         View toolbar = NavigationBar.getToolbarLayout();
@@ -694,93 +623,10 @@ public final class PageAmbientColors {
         toolbar.invalidate();
     }
 
-    private static final class LithoDrawableEntry extends WeakReference<Drawable> {
-        int index;
-        @Nullable
-        WeakReference<Object> verifiedCallbackRef;
-        @Nullable
-        WeakReference<View> verifiedHostRef;
-        @Nullable
-        WeakReference<View> verifiedRootRef;
-
-        LithoDrawableEntry(Drawable referent, int index) {
-            super(referent);
-            this.index = index;
-        }
-
-        void setVerified(@Nullable Drawable.Callback callback, View host, View root) {
-            verifiedCallbackRef = callback == null ? null : new WeakReference<>(callback);
-            verifiedHostRef = new WeakReference<>(host);
-            verifiedRootRef = new WeakReference<>(root);
-        }
-    }
-
-    private static final class WeakLithoTable {
-        private final WeakHashMap<Drawable, LithoDrawableEntry> map = new WeakHashMap<>();
-        LithoDrawableEntry[] entries = new LithoDrawableEntry[32];
-        int size;
-
-        boolean isEmpty() {
-            return size == 0;
-        }
-
-        void put(Drawable drawable, @Nullable Drawable.Callback callback,
-                 @Nullable View host, @Nullable View root) {
-            LithoDrawableEntry existing = map.get(drawable);
-            if (existing != null && existing.index >= 0 && existing.index < size && entries[existing.index] == existing) {
-                if (host != null && root != null) existing.setVerified(callback, host, root);
-                return;
-            }
-            if (size == entries.length) {
-                entries = Arrays.copyOf(entries, size * 2);
-            }
-            LithoDrawableEntry entry = new LithoDrawableEntry(drawable, size);
-            if (host != null && root != null) entry.setVerified(callback, host, root);
-            entries[size++] = entry;
-            map.put(drawable, entry);
-        }
-
-        void remove(Drawable drawable) {
-            LithoDrawableEntry existing = map.remove(drawable);
-            if (existing != null && existing.index >= 0 && existing.index < size && entries[existing.index] == existing) {
-                removeAt(existing.index);
-            }
-        }
-
-        void removeAt(int idx) {
-            LithoDrawableEntry removed = entries[idx];
-            Drawable referent = removed.get();
-            if (referent != null) map.remove(referent);
-            removed.index = -1;
-            final int last = --size;
-            if (idx != last) {
-                LithoDrawableEntry moved = entries[last];
-                entries[idx] = moved;
-                moved.index = idx;
-            }
-            entries[last] = null;
-        }
-
-        List<Drawable> drainLive() {
-            if (size == 0) return List.of();
-            List<Drawable> live = new ArrayList<>(size);
-            for (int i = 0; i < size; i++) {
-                Drawable d = entries[i].get();
-                if (d != null) live.add(d);
-                entries[i].index = -1;
-                entries[i] = null;
-            }
-            size = 0;
-            map.clear();
-            return live;
-        }
-    }
-
     /** Litho backgrounds of the page color that wait to be mounted in the page. Main thread. */
-    private static final WeakLithoTable lithoPending = new WeakLithoTable();
+    private static final Map<Drawable, Boolean> lithoPending = new WeakHashMap<>();
     /** Litho backgrounds of the page color the glow shows through. Main thread. */
-    private static final WeakLithoTable lithoSeeThrough = new WeakLithoTable();
-    private static final Rect chooseColorBoundsScratch = new Rect();
+    private static final Map<Drawable, Boolean> lithoSeeThrough = new WeakHashMap<>();
 
     /**
      * Injection point, from the Litho color hook of the Ambient mode patch.
@@ -801,7 +647,7 @@ public final class PageAmbientColors {
             if (Looper.myLooper() != Looper.getMainLooper()) {
                 if (replacement != color) {
                     final Drawable pending = drawable;
-                    handler.post(() -> lithoPending.put(pending, null, null, null));
+                    handler.post(() -> lithoPending.put(pending, Boolean.TRUE));
                 }
                 return color;
             }
@@ -816,27 +662,25 @@ public final class PageAmbientColors {
             if (host == null || !host.isAttachedToWindow() || root == null) {
                 // The color is often chosen before the drawable is mounted.
                 lithoSeeThrough.remove(drawable);
-                lithoPending.put(drawable, null, null, null);
+                lithoPending.put(drawable, Boolean.TRUE);
                 return color;
             }
             lithoPending.remove(drawable);
             // Not the small backgrounds of buttons.
             final int width = drawable.getBounds().width();
-            final boolean insideRoot = isInside(host, root);
             // A fill of another lit page that is still shown, as the Subscriptions feed while a
             // channel opens over it, also stays see-through.
-            final boolean inPage = insideRoot
+            final boolean inPage = isInside(host, root)
                     || (width >= root.getWidth() / 2 && host.isShown() && isInsideOtherPage(host, root));
             if (!inPage || width < root.getWidth() / 2) {
                 lithoSeeThrough.remove(drawable);
                 // A fill of a page that is not shown, such as the channel bar of the Subscriptions
                 // feed under an opened channel, is chosen again when its page is shown again.
-                if (!inPage && width >= root.getWidth() / 2) lithoPending.put(drawable, null, null, null);
+                if (!inPage && width >= root.getWidth() / 2) lithoPending.put(drawable, Boolean.TRUE);
                 return color;
             }
-            lithoSeeThrough.put(drawable, drawable.getCallback(), host, insideRoot ? root : null);
-            // A drawable keeps the color it has when it is given the color 0; preserve 1 LSB on black themes.
-            return AmbientColorMath.transparentizePageLithoColor(color, replacement);
+            lithoSeeThrough.put(drawable, Boolean.TRUE);
+            return AmbientColorMath.seeThroughLithoColor(color, replacement);
         } catch (Exception ex) {
             Logger.printException(() -> "getLithoColor failure", ex);
             return color;
@@ -858,58 +702,30 @@ public final class PageAmbientColors {
      */
     private static void updateLithoDrawables(View root) {
         if (lithoPending.isEmpty() && lithoSeeThrough.isEmpty()) return;
-        List<Drawable> changed = null;
-        for (int i = 0; i < lithoSeeThrough.size; ) {
-            LithoDrawableEntry entry = lithoSeeThrough.entries[i];
-            Drawable drawable = entry.get();
-            if (drawable == null) {
-                lithoSeeThrough.removeAt(i);
-                continue;
-            }
-            View cachedHost = entry.verifiedHostRef == null ? null : entry.verifiedHostRef.get();
-            View cachedRoot = entry.verifiedRootRef == null ? null : entry.verifiedRootRef.get();
-            Object cachedCallback = entry.verifiedCallbackRef == null ? null : entry.verifiedCallbackRef.get();
-            if (cachedHost != null && cachedRoot == root
-                    && drawable.getCallback() == cachedCallback && cachedHost.isAttachedToWindow()) {
-                i++;
-                continue;
-            }
+        List<Drawable> changed = new ArrayList<>();
+        for (Iterator<Drawable> iterator = lithoSeeThrough.keySet().iterator(); iterator.hasNext(); ) {
+            Drawable drawable = iterator.next();
+            if (drawable == null) continue;
             View host = hostOf(drawable);
-            if (host != null && host.isAttachedToWindow() && isInside(host, root)) {
-                entry.setVerified(drawable.getCallback(), host, root);
-                i++;
-                continue;
+            if (host == null || !isInside(host, root)) {
+                // A fill of another page, as the Subscriptions feed while a channel opens over it,
+                // keeps its color while that page is still shown, and is chosen again with it.
+                if (host != null && host.isShown() && isInsideOtherPage(host, root)) continue;
+                iterator.remove();
+                changed.add(drawable);
             }
-            // A fill of another page, as the Subscriptions feed while a channel opens over it,
-            // keeps its color while that page is still shown, and is chosen again with it.
-            if (host != null && host.isShown() && isInsideOtherPage(host, root)) {
-                i++;
-                continue;
-            }
-            lithoSeeThrough.removeAt(i);
-            if (changed == null) changed = new ArrayList<>(4);
+        }
+        for (Iterator<Drawable> iterator = lithoPending.keySet().iterator(); iterator.hasNext(); ) {
+            Drawable drawable = iterator.next();
+            if (drawable == null) continue;
+            View host = hostOf(drawable);
+            if (host == null || !host.isAttachedToWindow() || !isInside(host, root)) continue;
+            iterator.remove();
             changed.add(drawable);
         }
-        for (int i = 0; i < lithoPending.size; ) {
-            LithoDrawableEntry entry = lithoPending.entries[i];
-            Drawable drawable = entry.get();
-            if (drawable == null) {
-                lithoPending.removeAt(i);
-                continue;
-            }
-            View host = hostOf(drawable);
-            if (host == null || !host.isAttachedToWindow() || !isInside(host, root)) {
-                i++;
-                continue;
-            }
-            lithoPending.removeAt(i);
-            if (changed == null) changed = new ArrayList<>(4);
-            changed.add(drawable);
-        }
-        if (changed == null) return;
-        // This calls getLithoColor, which adds the drawables to the tables again.
-        for (int i = 0, n = changed.size(); i < n; i++) {
-            chooseColorAgain(changed.get(i));
+        // This calls getLithoColor, which adds the drawables to the maps again.
+        for (Drawable drawable : changed) {
+            chooseColorAgain(drawable);
         }
     }
 
@@ -922,9 +738,10 @@ public final class PageAmbientColors {
     }
 
     private static void restoreLithoDrawables() {
-        List<Drawable> drawables = lithoSeeThrough.drainLive();
-        for (int i = 0, n = drawables.size(); i < n; i++) {
-            chooseColorAgain(drawables.get(i));
+        List<Drawable> drawables = new ArrayList<>(lithoSeeThrough.keySet());
+        lithoSeeThrough.clear();
+        for (Drawable drawable : drawables) {
+            if (drawable != null) chooseColorAgain(drawable);
         }
     }
 
@@ -932,9 +749,9 @@ public final class PageAmbientColors {
      * The color of a drawable is chosen when its bounds change.
      */
     private static void chooseColorAgain(Drawable drawable) {
-        chooseColorBoundsScratch.set(drawable.getBounds());
+        Rect bounds = new Rect(drawable.getBounds());
         drawable.setBounds(0, 0, 0, 0);
-        drawable.setBounds(chooseColorBoundsScratch);
+        drawable.setBounds(bounds);
         drawable.invalidateSelf();
     }
 
@@ -1001,24 +818,17 @@ public final class PageAmbientColors {
         return null;
     }
 
-    /**
-     * The glow color of an image color: deep and rich on a dark page, pale on a light one.
-     */
-    private static int glowColor(int color, boolean dark) {
-        return AmbientColorMath.pageGlowColor(color, dark);
-    }
-
     private static int mix(int from, int to, float fraction) {
-        return AmbientColorMath.mixArgb(from, to, fraction);
+        return AmbientColorMath.mix(from, to, fraction);
     }
 
     private static int distance(int first, int second) {
-        return AmbientColorMath.rgbDistance(first, second);
+        return AmbientColorMath.distance(first, second);
     }
 
     /** The color with its alpha scaled by the alpha given. */
     private static int withAlpha(int color, int alpha) {
-        return AmbientColorMath.withScaledAlpha(color, alpha);
+        return AmbientColorMath.withAlpha(color, alpha);
     }
 
     /**
@@ -1043,33 +853,25 @@ public final class PageAmbientColors {
         private long pageSetTime;
         private boolean sampledColors;
 
-        private static final float[] VERTICAL_STOPS = {0f, 0.12f, 0.27f, 0.43f, 0.59f, 0.74f, 0.88f, 1f};
-        private static final float[] CORNER_STOPS = {0f, 0.5f, 1f};
-        private static final float[] ACCENT_STOPS = {0f, 0.55f, 1f};
-
         private final Paint verticalPaint = new Paint(Paint.DITHER_FLAG);
         private final Paint cornerPaint = new Paint(Paint.DITHER_FLAG);
         private final Paint accentPaint = new Paint(Paint.DITHER_FLAG);
+        private int shaderPrimary, shaderAccent, shaderWidth, shaderHeight;
+        private boolean shaderDark;
+        // The shaders copy these.
         private final int[] verticalColors = new int[VERTICAL_STOPS.length];
         private final int[] radialColors = new int[3];
         private final Matrix shaderMatrix = new Matrix();
-        private int shaderPrimary, shaderAccent, shaderWidth, shaderHeight;
-        private boolean shaderDark;
 
-        private boolean sampleInFlight;
+        /** Reused between samples, one of which is read back at a time. */
+        private boolean sampling;
         @Nullable
-        private Bitmap sampleBitmap;
-        @Nullable
-        private Bitmap expectedBitmap;
+        private Bitmap sampleBitmap, expectedBitmap;
         @Nullable
         private Canvas expectedCanvas;
-        private final Rect sampleRect = new Rect();
-        private final Rect listSearchRect = new Rect();
-        private final Rect drawGlowRect = new Rect();
         private int[] samplePixels = new int[0];
         private int[] glowPixels = new int[0];
-        private final float[] analyzeScratch = new float[AmbientColorMath.SCRATCH_FLOATS];
-        private final int[] analyzeOutColors = new int[2];
+        private final int[] sampledPageColors = new int[2];
 
         private final Runnable clearRunnable = this::clearPageBackgrounds;
         /** Token of the delayed first samples of the page. */
@@ -1138,6 +940,7 @@ public final class PageAmbientColors {
             this.page = page;
             pageSetTime = SystemClock.uptimeMillis();
             sampledColors = false;
+            // The banner of a channel shown before is not where the banner of this one is.
             bannerTop = -1;
             View root = rootRef.get();
             if (root == null) return;
@@ -1162,24 +965,15 @@ public final class PageAmbientColors {
                 }
             } else {
                 listen(false);
-                releaseSampleBuffers();
+                if (!sampling) releaseSampleBitmaps();
                 restoreBackgrounds();
             }
             invalidateSelf();
         }
 
-        private void releaseSampleBuffers() {
-            if (!sampleInFlight) {
-                if (sampleBitmap != null) {
-                    sampleBitmap.recycle();
-                    sampleBitmap = null;
-                }
-                if (expectedBitmap != null) {
-                    expectedBitmap.recycle();
-                    expectedBitmap = null;
-                }
-                expectedCanvas = null;
-            }
+        private void releaseSampleBitmaps() {
+            sampleBitmap = expectedBitmap = null;
+            expectedCanvas = null;
         }
 
         private void listen(boolean listen) {
@@ -1225,20 +1019,13 @@ public final class PageAmbientColors {
                 if (toolbar != null && !(toolbar.getBackground() instanceof Overlay)) invalidateToolbar();
                 if (hasColors) {
                     redrawUnlit(toolbar);
-                    for (int i = 0; i < aroundViews.size; i++) redrawUnlit(aroundViews.entries[i].get());
-                    for (int i = 0; i < overlayViews.size; i++) redrawUnlit(overlayViews.entries[i].get());
+                    for (View view : aroundViews.keySet()) redrawUnlit(view);
+                    for (View view : overlayViews.keySet()) redrawUnlit(view);
                     View decor = root.getRootView();
                     redrawUnlit(decor);
                 }
-                int pageColor = 0;
-                boolean hasPageColor = false;
-                for (int i = 0; i < overlayViews.size; ) {
-                    View view = overlayViews.entries[i].get();
-                    if (view == null) {
-                        overlayViews.removeAt(i);
-                        continue;
-                    }
-                    i++;
+                for (View view : overlayViews.keySet()) {
+                    if (view == null) continue;
                     Drawable background = view.getBackground();
                     if (background instanceof Overlay || !isInside(view, root)) continue;
                     if (opaqueViews.containsKey(view)) {
@@ -1246,11 +1033,8 @@ public final class PageAmbientColors {
                         continue;
                     }
                     if (background == null) continue;
-                    if (!hasPageColor) {
-                        pageColor = ThemeUtils.getAppBackgroundColor();
-                        hasPageColor = true;
-                    }
-                    Drawable overlay = overlayFor(view, background, pageColor, isOverlay(view));
+                    Drawable overlay = overlayFor(view, background, ThemeUtils.getAppBackgroundColor(),
+                            isOverlay(view));
                     if (overlay != null) view.setBackground(overlay);
                 }
                 updateLithoDrawables(root);
@@ -1328,8 +1112,6 @@ public final class PageAmbientColors {
             }
         }
 
-        private static final int[] toolbarCheckLocation = new int[2];
-
         /**
          * The toolbar of a channel, which the header and the tabs are scrolled under. It is
          * transparent, and a blur shows the page under it. On the glow it is filled with the page
@@ -1341,8 +1123,9 @@ public final class PageAmbientColors {
                     && !hasId(view, TOOLBAR_ID)) {
                 return false;
             }
-            view.getLocationInWindow(toolbarCheckLocation);
-            return toolbarCheckLocation[1] < root.getRootView().getHeight() / 4;
+            int[] location = new int[2];
+            view.getLocationInWindow(location);
+            return location[1] < root.getRootView().getHeight() / 4;
         }
 
         private static void makeOpaqueToolbar(View view) {
@@ -1354,7 +1137,7 @@ public final class PageAmbientColors {
             view.setBackground(background instanceof ColorDrawable color
                     ? new ColorLight(view, color, true)
                     : new ToolbarLight(view, background, true));
-            overlayViews.add(view);
+            overlayViews.put(view, Boolean.TRUE);
             opaqueViews.put(view, Boolean.TRUE);
         }
 
@@ -1366,7 +1149,7 @@ public final class PageAmbientColors {
             Drawable overlay = overlayFor(view, background, pageColor, overlayId);
             if (overlay != null) {
                 view.setBackground(overlay);
-                overlayViews.add(view);
+                overlayViews.put(view, Boolean.TRUE);
             }
         }
 
@@ -1414,13 +1197,10 @@ public final class PageAmbientColors {
         private void restoreBackgrounds() {
             View root = rootRef.get();
             if (root == null) return;
-            for (int i = overlayViews.size - 1; i >= 0; i--) {
-                View view = overlayViews.entries[i].get();
-                if (view == null) {
-                    overlayViews.removeAt(i);
-                } else if (isInside(view, root) && view.getBackground() instanceof Overlay overlay) {
+            for (View view : new ArrayList<>(overlayViews.keySet())) {
+                if (view != null && isInside(view, root) && view.getBackground() instanceof Overlay overlay) {
                     view.setBackground(overlay.original());
-                    overlayViews.removeAt(i);
+                    overlayViews.remove(view);
                 }
             }
             restoreLithoDrawables();
@@ -1464,18 +1244,13 @@ public final class PageAmbientColors {
                 final int strength = dark ? 0xB8 : 0xA8;
                 // An eased fall off, so that the glow has no visible end.
                 // A long and soft fall off over most of the screen, with the same strength at the top.
-                verticalColors[0] = withAlpha(primary, strength);
-                verticalColors[1] = withAlpha(primary, strength * 88 / 100);
-                verticalColors[2] = withAlpha(primary, strength * 68 / 100);
-                verticalColors[3] = withAlpha(primary, strength * 46 / 100);
-                verticalColors[4] = withAlpha(primary, strength * 27 / 100);
-                verticalColors[5] = withAlpha(primary, strength * 13 / 100);
-                verticalColors[6] = withAlpha(primary, strength * 4 / 100);
-                verticalColors[7] = withAlpha(primary, 0);
+                for (int i = 0; i < VERTICAL_STOPS.length; i++) {
+                    verticalColors[i] = withAlpha(primary, strength * VERTICAL_STRENGTHS[i] / 100);
+                }
                 verticalPaint.setShader(new LinearGradient(0, 0, 0, reach,
                         verticalColors, VERTICAL_STOPS, Shader.TileMode.CLAMP));
                 // Brighter in the top left corner, as light falling in.
-                int bright = AmbientColorMath.pageBrighter(primary, dark);
+                int bright = AmbientColorMath.brighter(primary, dark);
                 // Both lights end above the end of the glow, also on a wide screen,
                 // so that they are not cut off there.
                 float cornerX = width * 0.08f;
@@ -1499,7 +1274,8 @@ public final class PageAmbientColors {
                     radialColors[2] = withAlpha(accent, 0);
                     RadialGradient accentLight = new RadialGradient(accentX, accentY, accentRadius,
                             radialColors, ACCENT_STOPS, Shader.TileMode.CLAMP);
-                    shaderMatrix.setScale(1f, Math.min(1f, (reach * 0.8f - accentY) / accentRadius), accentX, accentY);
+                    shaderMatrix.setScale(1f, Math.min(1f, (reach * 0.8f - accentY) / accentRadius),
+                            accentX, accentY);
                     accentLight.setLocalMatrix(shaderMatrix);
                     accentPaint.setShader(accentLight);
                 }
@@ -1525,6 +1301,7 @@ public final class PageAmbientColors {
             }
             canvas.restore();
 
+            // A fade between equal colors draws nothing new.
             if (animate && fraction < 1f && (fromPrimary != toPrimary || fromAccent != toAccent)) {
                 invalidateSelf();
                 invalidateToolbar();
@@ -1593,7 +1370,7 @@ public final class PageAmbientColors {
          */
         private void sample() {
             try {
-                if (sampleInFlight) return;
+                if (sampling) return;
                 View root = rootRef.get();
                 if (root == null || !isLit() || !isCurrent() || !root.isShown()) return;
                 if (PlayerType.getCurrent().isMaximizedOrFullscreen()) return;
@@ -1602,13 +1379,14 @@ public final class PageAmbientColors {
                 Window window = activity.getWindow();
                 final int windowHeight = root.getRootView().getHeight();
 
-                Rect rect = sampleRect;
+                Rect rect = new Rect();
                 if (!root.getGlobalVisibleRect(rect)) return;
                 // Below the toolbar.
                 View toolbar = NavigationBar.getToolbarLayout();
                 if (toolbar != null && toolbar.isShown()) {
-                    toolbar.getLocationInWindow(location);
-                    int toolbarBottom = location[1] + toolbar.getHeight();
+                    int[] toolbarLocation = new int[2];
+                    toolbar.getLocationInWindow(toolbarLocation);
+                    int toolbarBottom = toolbarLocation[1] + toolbar.getHeight();
                     if (toolbarBottom < rect.top + windowHeight / 3) {
                         rect.top = Math.max(rect.top, toolbarBottom);
                     }
@@ -1624,14 +1402,15 @@ public final class PageAmbientColors {
                     // The header scrolls with the page, and what is at the top then are videos.
                     View banner = findBanner(root, rect.width());
                     if (banner != null) {
-                        banner.getLocationInWindow(location);
-                        if (bannerTop < 0) bannerTop = location[1];
-                        if (location[1] < bannerTop - windowHeight / 50) return;
+                        int[] bannerLocation = new int[2];
+                        banner.getLocationInWindow(bannerLocation);
+                        if (bannerTop < 0) bannerTop = bannerLocation[1];
+                        if (bannerLocation[1] < bannerTop - windowHeight / 50) return;
                     } else if (bannerTop >= 0) {
                         // Scrolled out of the list.
                         return;
                     }
-                    RecyclerView list = findList(root, listSearchRect, rect.width() / 2, windowHeight / 4);
+                    RecyclerView list = findList(root, new Rect(), rect.width() / 2, windowHeight / 4);
                     if (list != null && list.computeVerticalScrollOffset() > 0) return;
                     rect.bottom = Math.min(rect.bottom, rect.top + Math.round(rect.width() * 0.5f));
                 } else {
@@ -1643,31 +1422,27 @@ public final class PageAmbientColors {
                 final int sampleWidth = SAMPLE_WIDTH;
                 final int sampleHeight = Math.max(8, Math.min(160,
                         Math.round(SAMPLE_WIDTH * rect.height() / (float) rect.width())));
-                if (sampleBitmap == null || sampleBitmap.isRecycled()
-                        || sampleBitmap.getWidth() != sampleWidth || sampleBitmap.getHeight() != sampleHeight) {
-                    if (sampleBitmap != null && !sampleBitmap.isRecycled()) sampleBitmap.recycle();
-                    if (expectedBitmap != null && !expectedBitmap.isRecycled()) expectedBitmap.recycle();
+                if (sampleBitmap == null || sampleBitmap.getHeight() != sampleHeight) {
                     sampleBitmap = Bitmap.createBitmap(sampleWidth, sampleHeight, Bitmap.Config.ARGB_8888);
                     expectedBitmap = Bitmap.createBitmap(sampleWidth, sampleHeight, Bitmap.Config.ARGB_8888);
                     expectedCanvas = new Canvas(expectedBitmap);
                 }
                 final Bitmap bitmap = sampleBitmap;
                 final Bitmap expected = expectedBitmap;
-                final Canvas canvas = expectedCanvas;
                 // What the glow looks like there now, so that it is not taken for an image.
-                final int saveCount = canvas.save();
+                Canvas canvas = expectedCanvas;
+                canvas.save();
                 canvas.drawColor(ThemeUtils.getAppBackgroundColor(), PorterDuff.Mode.SRC);
                 canvas.scale(sampleWidth / (float) rect.width(), sampleHeight / (float) rect.height());
-                drawGlowRect.set(0, 0, rect.width(), rect.height());
-                drawGlow(canvas, drawGlowRect, rect.left, rect.top, false);
-                canvas.restoreToCount(saveCount);
+                drawGlow(canvas, new Rect(0, 0, rect.width(), rect.height()), rect.left, rect.top, false);
+                canvas.restore();
 
-                sampleInFlight = true;
-                PixelCopy.request(window, rect, bitmap, result -> {
-                    sampleInFlight = false;
+                sampling = true;
+                PixelCopy.request(window, new Rect(rect), bitmap, result -> {
+                    sampling = false;
                     try {
                         if (!isLit()) {
-                            releaseSampleBuffers();
+                            releaseSampleBitmaps();
                             return;
                         }
                         if (result != PixelCopy.SUCCESS || page != sampledPage || !isCurrent()) return;
@@ -1677,7 +1452,7 @@ public final class PageAmbientColors {
                     }
                 }, handler);
             } catch (Exception ex) {
-                sampleInFlight = false;
+                sampling = false;
                 Logger.printException(() -> "sample failure", ex);
             }
         }
@@ -1685,21 +1460,19 @@ public final class PageAmbientColors {
         private void analyze(Bitmap bitmap, Bitmap expected) {
             final int width = bitmap.getWidth();
             final int height = bitmap.getHeight();
-            final int pixelCount = width * height;
-            if (samplePixels.length < pixelCount) {
-                samplePixels = new int[pixelCount];
-                glowPixels = new int[pixelCount];
+            final int count = width * height;
+            if (samplePixels.length != count) {
+                samplePixels = new int[count];
+                glowPixels = new int[count];
             }
             bitmap.getPixels(samplePixels, 0, width, 0, 0, width, height);
             expected.getPixels(glowPixels, 0, width, 0, 0, width, height);
-
-            final boolean dark = Utils.isDarkModeEnabled();
-            if (!AmbientColorMath.analyzePageColors(samplePixels, glowPixels, width, height,
-                    page == Page.CHANNEL, dark, analyzeScratch, analyzeOutColors)) {
+            if (!AmbientColorMath.pageColors(samplePixels, glowPixels, width, height,
+                    page == Page.CHANNEL, Utils.isDarkModeEnabled(), sampledPageColors)) {
                 return;
             }
             sampledColors = true;
-            setColors(analyzeOutColors[0], analyzeOutColors[1]);
+            setColors(sampledPageColors[0], sampledPageColors[1]);
         }
 
         /** The page had no colors of its own, and does not keep those of the page before. */
@@ -1840,40 +1613,33 @@ public final class PageAmbientColors {
         }
     }
 
-    private static final int[] blurCheckLocation = new int[2];
-    private static final int[] thumbCheckLocation = new int[2];
-
     /**
      * An image as wide as the page and much less high, below a thumbnail of the same row.
      */
     private static int thumbnailBlurKind(ImageView view, View root) {
         final int width = view.getWidth();
         final int height = view.getHeight();
-        final int pageWidth = root.getWidth();
         // Also before its image is loaded, which does not lay out the page again.
-        if (width < pageWidth * THUMBNAIL_WIDTH_FRACTION
+        if (width < root.getWidth() * THUMBNAIL_WIDTH_FRACTION
                 || height <= 0 || height > width * MAX_BLUR_HEIGHT_FRACTION) {
             return BLUR_NONE;
         }
         View row = view;
-        boolean insideListRow = false;
         while (true) {
             View parent = parentOf(row);
-            if (parent == null || parent == root) break;
-            if (parent instanceof RecyclerView) {
-                insideListRow = true;
-                break;
-            }
+            if (parent == null || parent == root) return BLUR_NONE;
+            if (parent instanceof RecyclerView) break;
             row = parent;
         }
-        if (!insideListRow) return BLUR_NONE;
-        view.getLocationInWindow(blurCheckLocation);
-        final int top = blurCheckLocation[1];
+        int[] location = new int[2];
+        view.getLocationInWindow(location);
+        final int top = location[1];
         View thumbnail = findThumbnailAbove(row, view, top, width);
         if (thumbnail == null) return BLUR_NONE;
-        thumbnail.getLocationInWindow(blurCheckLocation);
-        return AmbientColorMath.classifyThumbnailBlurKind(
-                width, height, pageWidth, true, true, top, blurCheckLocation[1] + thumbnail.getHeight());
+        thumbnail.getLocationInWindow(location);
+        return top - (location[1] + thumbnail.getHeight()) <= THUMBNAIL_BLUR_GAP
+                ? BLUR_BELOW_THUMBNAIL
+                : BLUR_BEHIND_METADATA;
     }
 
     @Nullable
@@ -1881,8 +1647,9 @@ public final class PageAmbientColors {
         if (view.getVisibility() != View.VISIBLE) return null;
         if (view instanceof ImageView && view != blur && view.getWidth() >= width * THUMBNAIL_WIDTH_FRACTION
                 && view.getHeight() >= view.getWidth() * MIN_THUMBNAIL_HEIGHT_FRACTION) {
-            view.getLocationInWindow(thumbCheckLocation);
-            return thumbCheckLocation[1] + view.getHeight() <= top + THUMBNAIL_BLUR_GAP ? view : null;
+            int[] location = new int[2];
+            view.getLocationInWindow(location);
+            return location[1] + view.getHeight() <= top + THUMBNAIL_BLUR_GAP ? view : null;
         }
         if (view instanceof ViewGroup group) {
             for (int i = 0, count = group.getChildCount(); i < count; i++) {
@@ -1956,10 +1723,6 @@ public final class PageAmbientColors {
 
         /** If it was last drawn while no page glowed, and is drawn again once one does. */
         boolean drewUnlit();
-
-        void recordDrawnLocation(int x, int y);
-
-        boolean hasMovedFromDrawn(int x, int y);
     }
 
     /** Views drawn before the page had its glow, as when the app starts, are drawn again. */
@@ -1970,28 +1733,24 @@ public final class PageAmbientColors {
     }
 
     private static final int[] overlayLocation = new int[2];
+
     private static final int[] pageLocation = new int[2];
-    private static final int[] movedCheckLocation = new int[2];
+
+    private static long packLocation(int[] location) {
+        return ((long) location[0] << 32) | (location[1] & 0xFFFFFFFFL);
+    }
 
     /**
      * The glow of a view depends on where it is in the window, but a view that is moved without
      * a layout, as the tabs of a channel while its header collapses, is not drawn again.
      */
     private static void redrawMoved(View root) {
-        for (int i = 0; i < overlayViews.size; ) {
-            View view = overlayViews.entries[i].get();
-            if (view == null) {
-                overlayViews.removeAt(i);
-                continue;
-            }
-            i++;
-            if (!view.isShown() || !(view.getBackground() instanceof Overlay overlay) || !isInside(view, root)) {
-                continue;
-            }
-            view.getLocationInWindow(movedCheckLocation);
-            if (overlay.hasMovedFromDrawn(movedCheckLocation[0], movedCheckLocation[1])) {
-                view.invalidate();
-            }
+        int[] location = new int[2];
+        for (Map.Entry<View, Long> entry : drawnLocations.entrySet()) {
+            View view = entry.getKey();
+            if (view == null || !view.isShown() || !isInside(view, root)) continue;
+            view.getLocationInWindow(location);
+            if (packLocation(location) != entry.getValue()) view.invalidate();
         }
     }
 
@@ -2004,7 +1763,7 @@ public final class PageAmbientColors {
      *                    background under the status bar.
      */
     private static void drawOverlay(Canvas canvas, @Nullable View view, @Nullable Drawable original, Rect bounds,
-                                    boolean opaque, boolean outsidePage, Overlay wrapper) {
+                                    boolean opaque, boolean outsidePage) {
         if (original != null) {
             original.setBounds(bounds);
         }
@@ -2014,7 +1773,7 @@ public final class PageAmbientColors {
             return;
         }
         view.getLocationInWindow(overlayLocation);
-        wrapper.recordDrawnLocation(overlayLocation[0], overlayLocation[1]);
+        drawnLocations.put(view, packLocation(overlayLocation));
         if (outsidePage) {
             View root = light.rootRef.get();
             if (root == null) return;
@@ -2024,7 +1783,7 @@ public final class PageAmbientColors {
             if (opaque) {
                 canvas.save();
                 canvas.clipOutRect(left, top, left + root.getWidth(), top + root.getHeight());
-                drawOverlay(canvas, view, original, bounds, true, false, wrapper);
+                drawOverlay(canvas, view, original, bounds, true, false);
                 canvas.restore();
                 return;
             }
@@ -2104,25 +1863,10 @@ public final class PageAmbientColors {
         }
 
         private boolean drewUnlit;
-        private boolean hasDrawnLocation;
-        private int drawnX;
-        private int drawnY;
 
         @Override
         public boolean drewUnlit() {
             return drewUnlit;
-        }
-
-        @Override
-        public void recordDrawnLocation(int x, int y) {
-            hasDrawnLocation = true;
-            drawnX = x;
-            drawnY = y;
-        }
-
-        @Override
-        public boolean hasMovedFromDrawn(int x, int y) {
-            return hasDrawnLocation && (drawnX != x || drawnY != y);
         }
 
         @Override
@@ -2136,7 +1880,7 @@ public final class PageAmbientColors {
                 }
                 return;
             }
-            drawOverlay(canvas, viewRef.get(), original, getBounds(), opaque, outsidePage, this);
+            drawOverlay(canvas, viewRef.get(), original, getBounds(), opaque, outsidePage);
         }
 
         @Override
@@ -2250,9 +1994,6 @@ public final class PageAmbientColors {
         }
 
         private boolean drewUnlit;
-        private boolean hasDrawnLocation;
-        private int drawnX;
-        private int drawnY;
 
         @Override
         public boolean drewUnlit() {
@@ -2260,22 +2001,10 @@ public final class PageAmbientColors {
         }
 
         @Override
-        public void recordDrawnLocation(int x, int y) {
-            hasDrawnLocation = true;
-            drawnX = x;
-            drawnY = y;
-        }
-
-        @Override
-        public boolean hasMovedFromDrawn(int x, int y) {
-            return hasDrawnLocation && (drawnX != x || drawnY != y);
-        }
-
-        @Override
         public void draw(@NonNull Canvas canvas) {
             keepCallback(original, this);
             drewUnlit = shownLight() == null;
-            drawOverlay(canvas, viewRef.get(), original, getBounds(), opaque, outsidePage, this);
+            drawOverlay(canvas, viewRef.get(), original, getBounds(), opaque, outsidePage);
         }
 
         @Override
