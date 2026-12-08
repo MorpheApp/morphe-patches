@@ -230,6 +230,11 @@ public class PlayerOverlayButton {
     }
 
     private static class PlayerOverlayButtonController {
+        /**
+         * Fullscreen button of the player layout the button was added to. Each layout has its own,
+         * and a button follows only its own, never the one of another layout.
+         */
+        private final WeakReference<View> sourceRef;
         private final WeakReference<View> buttonRef;
         @Nullable
         private final PlayerOverlayButtonIsEnabledInterface isEnabled;
@@ -238,9 +243,11 @@ public class PlayerOverlayButton {
         @Nullable
         private Drawable.ConstantState sourceBackgroundSnapshot;
 
-        private PlayerOverlayButtonController(View newButton,
+        private PlayerOverlayButtonController(View source,
+                                              View newButton,
                                               @Nullable PlayerOverlayButtonIsEnabledInterface enabledInterface,
                                               SetViewBackgroundInterface backgroundInterface) {
+            sourceRef = new WeakReference<>(source);
             buttonRef = new WeakReference<>(newButton);
             isEnabled = enabledInterface;
             setBackground = backgroundInterface;
@@ -255,13 +262,13 @@ public class PlayerOverlayButton {
             return isEnabled == null || isEnabled.isButtonCurrentlyEnabled();
         }
 
-        private int getEnabledButtonIndex() {
+        private int getEnabledButtonIndex(View source) {
             int count = 0;
             for (PlayerOverlayButtonController controller : buttonControllers) {
                 if (controller == this) {
                     return count;
                 }
-                if (controller.isEnabled()) {
+                if (controller.sourceRef.get() == source && controller.isEnabled()) {
                     count++;
                 }
             }
@@ -269,7 +276,7 @@ public class PlayerOverlayButton {
         }
 
         private void updateLayoutFromSourceButton() {
-            View source = ytSourceButtonRef.get();
+            View source = sourceRef.get();
             View button = buttonRef.get();
             if (source == null || button == null) {
                 Logger.printException(() -> "Player buttons is null, source: " + source
@@ -322,13 +329,13 @@ public class PlayerOverlayButton {
             }
 
             // The mute button of YouTube is to the left of the fullscreen button, so it takes a slot too.
-            View muteButton = getShownMuteButton();
-            final int effectiveCustomButtons = Math.max(0, getNumberOfEnabledButtons()
+            View muteButton = getShownMuteButton(source);
+            final int effectiveCustomButtons = Math.max(0, getNumberOfEnabledButtons(source)
                     - (HIDE_FULLSCREEN_BUTTON_ENABLED ? 1 : 0)) + (muteButton != null ? 1 : 0);
             final float spacingPercentage = getButtonWidthPercentage(effectiveCustomButtons, source);
 
             // Convert from 0 indexing to 1 indexing.
-            final int buttonNumber = getEnabledButtonIndex() + (HIDE_FULLSCREEN_BUTTON_ENABLED ? 0 : 1);
+            final int buttonNumber = getEnabledButtonIndex(source) + (HIDE_FULLSCREEN_BUTTON_ENABLED ? 0 : 1);
             final float buttonSpacing = spacingPercentage * source.getWidth();
             // The buttons after the mute button continue from its left, and a button in the place
             // of the hidden fullscreen button stays there.
@@ -470,7 +477,9 @@ public class PlayerOverlayButton {
         }
 
         if (ytSourceButtonRef.get() != sourceButton) {
-            buttonControllers.clear();
+            // The buttons of a layout that is still in use keep following their own fullscreen button.
+            buttonControllers.removeIf(controller -> controller.sourceRef.get() == null
+                    || controller.buttonRef.get() == null);
             ytSourceButtonRef = new WeakReference<>(sourceButton);
         }
 
@@ -589,7 +598,7 @@ public class PlayerOverlayButton {
         });
         sourceButtonViewGroup.addView(button);
 
-        buttonControllers.add(new PlayerOverlayButtonController(button, isEnabled, button::setBackground));
+        buttonControllers.add(new PlayerOverlayButtonController(sourceButton, button, isEnabled, button::setBackground));
         return button;
     }
 
@@ -640,7 +649,7 @@ public class PlayerOverlayButton {
         textOverlay.setOnLongClickListener(onLongClickListener);
         sourceButtonViewGroup.addView(textOverlay);
 
-        buttonControllers.add(new PlayerOverlayButtonController(textOverlay, isEnabled, textOverlay::setBackground));
+        buttonControllers.add(new PlayerOverlayButtonController(sourceButton, textOverlay, isEnabled, textOverlay::setBackground));
 
         return textOverlay;
     }
@@ -668,7 +677,14 @@ public class PlayerOverlayButton {
      */
     @Nullable
     static View getShownMuteButton() {
-        View source = ytSourceButtonRef.get();
+        return getShownMuteButton(ytSourceButtonRef.get());
+    }
+
+    /**
+     * @return The mute button of YouTube beside the given fullscreen button, or null if it is not shown.
+     */
+    @Nullable
+    private static View getShownMuteButton(@Nullable View source) {
         if (MUTE_TOGGLE_BUTTON_ID == 0 || source == null
                 || !(source.getParent() instanceof ViewGroup sourceParent)) {
             return null;
@@ -686,8 +702,9 @@ public class PlayerOverlayButton {
         return muteButton.getVisibility() == View.VISIBLE ? muteButton : null;
     }
 
-    private static int getNumberOfEnabledButtons() {
-        return (int) buttonControllers.stream().filter(PlayerOverlayButtonController::isEnabled).count();
+    private static int getNumberOfEnabledButtons(View source) {
+        return (int) buttonControllers.stream().filter(controller ->
+                controller.sourceRef.get() == source && controller.isEnabled()).count();
     }
 
     /**
@@ -703,14 +720,14 @@ public class PlayerOverlayButton {
                 try {
                     styleSourceButtonBackground(controlsViewGroup);
 
-                    final int effectiveCustomButtons = Math.max(0, getNumberOfEnabledButtons()
+                    // The view is the fullscreen button the buttons of this layout follow.
+                    final int effectiveCustomButtons = Math.max(0, getNumberOfEnabledButtons(controlsViewGroup)
                             - (Settings.HIDE_FULLSCREEN_BUTTON.get() ? 1 : 0))
-                            + (getShownMuteButton() != null ? 1 : 0);
+                            + (getShownMuteButton(controlsViewGroup) != null ? 1 : 0);
 
                     int buttonWidth = BUTTON_WIDTH;
-                    View ytSource = ytSourceButtonRef.get();
-                    if (ytSource != null && ytSource.getWidth() > 0) {
-                        buttonWidth = ytSource.getWidth();
+                    if (controlsViewGroup.getWidth() > 0) {
+                        buttonWidth = controlsViewGroup.getWidth();
                     }
 
                     float spacingPercentage = getButtonWidthPercentage(effectiveCustomButtons, controlsViewGroup);
