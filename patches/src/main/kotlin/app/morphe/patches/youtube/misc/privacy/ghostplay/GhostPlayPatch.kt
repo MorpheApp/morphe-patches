@@ -29,6 +29,7 @@ import app.morphe.patches.youtube.layout.flyout.flyoutPatch
 import app.morphe.patches.youtube.layout.player.buttons.addPlayerBottomButton
 import app.morphe.patches.youtube.layout.player.buttons.playerOverlayButtonsHookPatch
 import app.morphe.patches.youtube.layout.player.icons.copyPlayerButtonIcons
+import app.morphe.patches.youtube.misc.auth.authHookPatch
 import app.morphe.patches.youtube.misc.extension.sharedExtensionPatch
 import app.morphe.patches.youtube.misc.loadvideo.loadVideoHookPatch
 import app.morphe.patches.youtube.misc.navigation.navigationBarHookPatch
@@ -99,6 +100,8 @@ val ghostPlayPatch = patch(
     dependsOn(
         sharedExtensionPatch,
         settingsPatch,
+        // Save-to-history requests are sent with the signed-in account.
+        authHookPatch,
         buildRequestPatch,
         mediaRequestPatch,
         flyoutPatch,
@@ -137,7 +140,8 @@ val ghostPlayPatch = patch(
                         sorting = PreferenceScreenPreference.Sorting.UNSORTED,
                         preferences = setOf(
                             SwitchPreference("morphe_ghost_play_toolbar_button", summary = true),
-                            SwitchPreference("morphe_ghost_play_flyout_button", summary = true)
+                            SwitchPreference("morphe_ghost_play_flyout_button", summary = true),
+                            ListPreference("morphe_ghost_play_player_button_action")
                         )
                     ),
                     PreferenceCategory(
@@ -186,7 +190,9 @@ val ghostPlayPatch = patch(
         copyPlayerButtonIcons(
             "ghostplay",
             "morphe_ghost_play_button_off",
-            "morphe_ghost_play_button_on"
+            "morphe_ghost_play_button_on",
+            "morphe_ghost_play_button_save",
+            "morphe_ghost_play_button_saved"
         )
 
         copyResources(
@@ -197,7 +203,12 @@ val ghostPlayPatch = patch(
                 "morphe_ghost_play_timer.xml",
                 "morphe_ghost_play_power.xml",
                 "morphe_ghost_play_channels.xml",
-                "morphe_ghost_play_open_normally.xml"
+                "morphe_ghost_play_open_normally.xml",
+                "morphe_ghost_play_save_history.xml",
+                "morphe_ghost_play_saved.xml",
+                "morphe_ghost_play_history.xml",
+                "morphe_ghost_play_chevron.xml",
+                "morphe_ghost_play_thumb_placeholder.xml"
             )
         )
 

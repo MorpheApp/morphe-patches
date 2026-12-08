@@ -14,6 +14,7 @@ import static org.junit.Assert.assertNull;
 import static org.junit.Assert.assertSame;
 import static org.junit.Assert.assertTrue;
 
+import org.json.JSONArray;
 import org.json.JSONObject;
 import org.junit.Before;
 import org.junit.Test;
@@ -274,7 +275,7 @@ public class GhostPlayLogicTest {
     public void trimsHistoryAndFormatsDurations() {
         List<GhostHistoryStore.Entry> list = new ArrayList<>();
         for (int i = 0; i < 5; i++) {
-            list.add(new GhostHistoryStore.Entry("vid" + i, "Title " + i, "Ch", 10_000L, 100_000L, i));
+            list.add(new GhostHistoryStore.Entry("vid" + i, "Title " + i, "Ch", 10_000L, 100_000L, i, false));
         }
         GhostHistoryStore.trimToLimit(list, 3);
         assertEquals(3, list.size());
@@ -284,7 +285,7 @@ public class GhostPlayLogicTest {
         GhostHistoryStore.trimToLimit(list, 0);
         assertEquals(3, list.size());
 
-        GhostHistoryStore.Entry sample = new GhostHistoryStore.Entry("vid1", "First Title", "Channel A", 90_000L, 180_000L, 1000L);
+        GhostHistoryStore.Entry sample = new GhostHistoryStore.Entry("vid1", "First Title", "Channel A", 90_000L, 180_000L, 1000L, false);
         assertEquals(50, sample.progressPercent());
         assertTrue(sample.matchesFilter("first"));
         assertFalse(sample.matchesFilter("nope"));
@@ -292,5 +293,22 @@ public class GhostPlayLogicTest {
         assertEquals("1:30", GhostHistoryDialog.formatDuration(90_000L));
         assertEquals("1:01:05", GhostHistoryDialog.formatDuration(3_665_000L));
         assertNull(GhostPlayPatch.extractQueryParam("https://example.com/noquery", "id"));
+    }
+
+    @Test
+    public void persistsSavedToYouTubeFlagWithoutBloatingUnsavedJson() throws Exception {
+        GhostHistoryStore.Entry unsaved = new GhostHistoryStore.Entry(
+                "vidA", "Unsaved Video", "Ch A", 30_000L, 120_000L, 1000L, false);
+        GhostHistoryStore.Entry saved = new GhostHistoryStore.Entry(
+                "vidB", "Saved Video", "Ch B", 45_000L, 120_000L, 2000L, true);
+
+        JSONArray json = GhostHistoryStore.toJson(List.of(unsaved, saved));
+        assertFalse(json.getJSONObject(0).has("s"));
+        assertTrue(json.getJSONObject(1).getBoolean("s"));
+
+        List<GhostHistoryStore.Entry> restored = GhostHistoryStore.fromJson(json);
+        assertEquals(2, restored.size());
+        assertFalse(restored.get(0).savedToYouTube());
+        assertTrue(restored.get(1).savedToYouTube());
     }
 }

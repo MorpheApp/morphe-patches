@@ -5,7 +5,7 @@
  * See the included NOTICE file for GPLv3 Section 7 terms that apply to this code.
  */
 
-package app.morphe.extension.youtube.series;
+package app.morphe.extension.youtube.patches.utils;
 
 import android.graphics.Bitmap;
 import android.graphics.BitmapFactory;
@@ -31,7 +31,7 @@ import app.morphe.extension.youtube.patches.VideoInformation;
 /**
  * Loads public video thumbnails. No account credentials are sent.
  */
-final class ThumbnailLoader {
+public final class ThumbnailLoader {
     private static final int TIMEOUT_MILLISECONDS = 5000;
 
     /**
@@ -53,7 +53,7 @@ final class ThumbnailLoader {
      */
     private static final Map<String, List<WeakReference<ImageView>>> waiting = new HashMap<>();
 
-    static void load(ImageView view, @Nullable String videoId) {
+    public static void load(ImageView view, @Nullable String videoId) {
         Utils.verifyOnMainThread();
         view.setTag(videoId);
         // The id is part of the url.
@@ -103,7 +103,7 @@ final class ThumbnailLoader {
      * app running in the background, where the thumbnails would otherwise stay for as long as it
      * plays.
      */
-    static void evictAll() {
+    public static void evictAll() {
         cache.evictAll();
     }
 
