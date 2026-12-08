@@ -12,12 +12,14 @@ import app.morphe.patcher.extensions.InstructionExtensions.getInstruction
 import app.morphe.patcher.patch.patch
 import app.morphe.patcher.util.addMethod
 import app.morphe.patcher.util.addPatchInterface
+import app.morphe.patches.reddit.misc.compose.ModifierCompanionFingerprint
 import app.morphe.patches.reddit.misc.settings.settingsPatch
 import app.morphe.patches.reddit.misc.version.is_2026_40_0_or_greater
 import app.morphe.patches.reddit.misc.version.versionCheckPatch
 import app.morphe.patches.reddit.shared.Constants.COMPATIBILITY_REDDIT
 import app.morphe.util.setExtensionIsPatchIncluded
 import com.android.tools.smali.dexlib2.AccessFlags
+import com.android.tools.smali.dexlib2.iface.instruction.NarrowLiteralInstruction
 import com.android.tools.smali.dexlib2.iface.instruction.RegisterRangeInstruction
 import com.android.tools.smali.dexlib2.iface.reference.MethodReference
 import java.util.logging.Logger
@@ -26,6 +28,8 @@ private const val EXTENSION_CLASS =
     "Lapp/morphe/extension/reddit/patches/CollapseAllCommentsPatch;"
 private const val COMMENT_TREE_INTERFACE =
     $$"Lapp/morphe/extension/reddit/patches/CollapseAllCommentsPatch$CommentTree;"
+private const val FLIP_ACTION_BAR_CLASS =
+    "Lapp/morphe/extension/reddit/patches/FlipPostActionBarPatch;"
 
 /**
  * Compose group key of the added button. Any fixed value works.
@@ -73,22 +77,55 @@ val collapseAllCommentsPatch = patch(
 private fun addCollapseAllButton() {
     val buttonClass = ActionBarCommentButtonFingerprint.classDef
 
-    // The comment button of the default action bar is followed by a group of the next button.
+    // The weighted action bar draws its spacer inside the next button's group.
     val composerMatches = ActionBarCommentButtonGroupFingerprint.instructionMatches
     val startGroup = composerMatches[2].getMethodCalled()
-    val endGroup = composerMatches[3].getMethodCalled()
+    val weightedSpacer = composerMatches[3].getMethodCalled()
+    val endGroup = composerMatches[4].getMethodCalled()
 
-    val drawButtonMethods = mutableMapOf<MethodReference, MethodReference>()
-
+    val spacingMatches = ActionBarButtonSpacerFingerprint.instructionMatches
+    val spacerWidth = spacingMatches[2].getInstruction<NarrowLiteralInstruction>().narrowLiteral
+    val modifierWidth = spacingMatches[3].getMethodCalled()
+    val spacer = spacingMatches[5].getMethodCalled()
+    val emptyModifier = ModifierCompanionFingerprint.instructionMatches.first().getFieldAccessed()
+    val spacerSmali = """
+        sget-object v1, $emptyModifier
+        const v2, $spacerWidth
+        invoke-static { v1, v2 }, $modifierWidth
+        move-result-object v1
+        invoke-static { v0, v1 }, $spacer
+    """
+    val drawButtonMethods = mutableMapOf<Pair<String, MethodReference>, MethodReference>()
     DrawCommentButtonFingerprint.matchAll().forEach { match ->
         val drawCall = match.instructionMatches[1]
         val drawButton = drawCall.getMethodCalled()
-        val drawButtonMethod = drawButtonMethods.getOrPut(drawButton) {
+        val (name, spacing) = when (match.method) {
+            ActionBarCommentButtonGroupFingerprint.method ->
+                "patch_drawCollapseAllButtonInWeightedRow" to """
+                    const/4 v1, 0x0
+                    invoke-static { v0, v1 }, $weightedSpacer
+                """
+            // The rearranged comment row already inserts a gap between its children.
+            ActionBarButtonSpacerFingerprint.method ->
+                "patch_drawCollapseAllButtonInCommentRow" to """
+                    invoke-static {}, $FLIP_ACTION_BAR_CLASS->isPatchIncluded()Z
+                    move-result v1
+                    if-eqz v1, :spacer
+                    invoke-static {}, $FLIP_ACTION_BAR_CLASS->moveVoteButtons()Z
+                    move-result v1
+                    if-nez v1, :draw_button
+                    :spacer
+                    $spacerSmali
+                    :draw_button
+                """
+            else -> "patch_drawCollapseAllButton" to spacerSmali
+        }
+        val drawButtonMethod = drawButtonMethods.getOrPut(name to drawButton) {
             buttonClass.addMethod(
-                name = "patch_drawCollapseAllButton",
+                name = name,
                 accessFlags = listOf(AccessFlags.PUBLIC, AccessFlags.STATIC),
                 parameters = drawButton.parameterTypes.map { it.toString() },
-                smali = getDrawButtonSmali(drawButton, startGroup, endGroup)
+                smali = getDrawButtonSmali(drawButton, startGroup, endGroup, spacing)
             )
         }
 
@@ -115,7 +152,8 @@ private fun addCollapseAllButton() {
 private fun getDrawButtonSmali(
     drawButton: MethodReference,
     startGroup: MethodReference,
-    endGroup: MethodReference
+    endGroup: MethodReference,
+    spacing: String
 ): String {
     val actionConstructor = ActionBarActionConstructorFingerprint.method
     val onClickField = ActionBarActionConstructorFingerprint.instructionMatches.first().getFieldAccessed()
@@ -149,6 +187,8 @@ private fun getDrawButtonSmali(
         invoke-static { v1 }, $EXTENSION_CLASS->showCollapseAllButton(Lkotlin/jvm/functions/Function0;)Z
         move-result v1
         if-eqz v1, :end
+
+        $spacing
 
         # Action: no label, default modifier, enabled.
         new-instance v2, ${actionConstructor.definingClass}

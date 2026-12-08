@@ -11,6 +11,7 @@ import app.morphe.patcher.Fingerprint
 import app.morphe.patcher.InstructionLocation.MatchAfterImmediately
 import app.morphe.patcher.InstructionLocation.MatchAfterWithin
 import app.morphe.patcher.fieldAccess
+import app.morphe.patcher.literal
 import app.morphe.patcher.methodCall
 import app.morphe.patcher.opcode
 import app.morphe.patcher.resource.ResourceType
@@ -75,8 +76,32 @@ internal object DrawCommentButtonFingerprint : Fingerprint(
     filters = drawCommentButtonFilters()
 )
 
+/** The row that uses a 6 dp spacer before the next action button. */
+internal object ActionBarButtonSpacerFingerprint : Fingerprint(
+    classFingerprint = ActionBarCommentButtonFingerprint,
+    filters = drawCommentButtonFilters() + listOf(
+        literal(6f, location = MatchAfterWithin(12)),
+        // Modifier.width(6.dp)
+        methodCall(
+            opcode = Opcode.INVOKE_STATIC,
+            parameters = listOf("L", "F"),
+            returnType = "L",
+            location = MatchAfterWithin(3)
+        ),
+        opcode(Opcode.MOVE_RESULT_OBJECT, location = MatchAfterImmediately()),
+        // Spacer
+        methodCall(
+            opcode = Opcode.INVOKE_STATIC,
+            parameters = listOf("L", "L"),
+            returnType = "V",
+            location = MatchAfterWithin(3)
+        )
+    )
+)
+
 /**
- * Draws the comment button of the default action bar, which is followed by a group of the next button.
+ * Draws the comment button in the action bar with weighted gaps. The next button's
+ * group draws a weighted spacer before the button.
  */
 internal object ActionBarCommentButtonGroupFingerprint : Fingerprint(
     classFingerprint = ActionBarCommentButtonFingerprint,
@@ -87,6 +112,14 @@ internal object ActionBarCommentButtonGroupFingerprint : Fingerprint(
             parameters = listOf("I"),
             returnType = "V",
             location = MatchAfterWithin(2)
+        ),
+        // Weighted spacer.
+        methodCall(
+            opcode = Opcode.INVOKE_STATIC,
+            definingClass = "this",
+            parameters = listOf("L", "I"),
+            returnType = "V",
+            location = MatchAfterWithin(5)
         ),
         // endReplaceGroup()
         methodCall(
