@@ -22,13 +22,17 @@ import androidx.annotation.Nullable;
 import java.lang.ref.WeakReference;
 import java.util.ArrayList;
 import java.util.List;
+import java.util.Objects;
+import java.util.concurrent.atomic.AtomicInteger;
 
 import app.morphe.extension.shared.Logger;
 import app.morphe.extension.shared.ResourceType;
 import app.morphe.extension.shared.ResourceUtils;
 import app.morphe.extension.shared.Utils;
 import app.morphe.extension.shared.settings.IntegerSetting;
+import app.morphe.extension.shared.settings.Setting;
 import app.morphe.extension.shared.settings.preference.SeekBarPreference;
+import app.morphe.extension.youtube.patches.LiveChatTranslatePatch.TranslationProvider;
 import app.morphe.extension.youtube.patches.VideoInformation;
 import app.morphe.extension.youtube.settings.Settings;
 import app.morphe.extension.youtube.shared.PlayerType;
@@ -39,6 +43,32 @@ import app.morphe.extension.youtube.shared.VideoState;
  */
 @SuppressWarnings("unused")
 public final class NiconicoCommentsController {
+
+    public enum CommentFilter {
+        ALL,
+        TEXT_ONLY,
+        EMOJI_ONLY,
+    }
+
+    public static final class TranslateDeepLAvailability implements Setting.Availability {
+        @Override
+        public boolean isAvailable() {
+            return Settings.NICONICO_COMMENTS.get()
+                    && Settings.NICONICO_COMMENTS_TRANSLATE.get()
+                    && Settings.NICONICO_COMMENTS_TRANSLATE_PROVIDER.get() == TranslationProvider.DEEPL;
+        }
+
+        @Override
+        public List<Setting<?>> getParentSettings() {
+            return List.of(
+                    Settings.NICONICO_COMMENTS,
+                    Settings.NICONICO_COMMENTS_TRANSLATE,
+                    Settings.NICONICO_COMMENTS_TRANSLATE_PROVIDER
+            );
+        }
+    }
+
+    private static final int DEFAULT_FONT_COLOR = 0xFFFFFFFF;
     private static final long SEEK_THRESHOLD_MS = 12_000;
     private static final Object SOURCE_LOCK = new Object();
     private static final Object VIDEO_CLOCK_LOCK = new Object();
@@ -52,12 +82,15 @@ public final class NiconicoCommentsController {
     private static WeakReference<ViewGroup> overlayRootRef = new WeakReference<>(null);
     private static WeakReference<NiconicoCommentsOverlayView> overlayViewRef = new WeakReference<>(null);
 
+    private static final AtomicInteger commentGeneration = new AtomicInteger();
     private static volatile String currentVideoId = "";
     private static volatile PlayerType playerType = PlayerType.NONE;
     private static volatile boolean portrait;
     private static volatile boolean videoPlaying;
     // Main thread only.
     private static boolean observersRegistered;
+    private static boolean hasSourceConfigHash;
+    private static int lastSourceConfigHash;
 
     // Guarded by VIDEO_CLOCK_LOCK.
     private static long sampledVideoTimeMs = -1;
@@ -80,11 +113,29 @@ public final class NiconicoCommentsController {
         @Override
         public void onComments(String videoId, List<NiconicoComment> comments, long liveSpreadWindowMs) {
             NiconicoCommentsOverlayView view = overlayViewRef.get();
-            if (view != null && isAcceptingComments(videoId, liveSpreadWindowMs)) {
-                List<NiconicoComment> shownComments = removeLongComments(comments,
-                        SeekBarPreference.clampToRange(Settings.NICONICO_COMMENTS_MAX_LENGTH));
+            if (view == null || !isAcceptingComments(videoId, liveSpreadWindowMs)) {
+                return;
+            }
+            List<NiconicoComment> filtered = NiconicoCommentFilter.filter(
+                    comments, Settings.NICONICO_COMMENTS_FILTER.get());
+            List<NiconicoComment> shownComments = removeLongComments(filtered,
+                    SeekBarPreference.clampToRange(Settings.NICONICO_COMMENTS_MAX_LENGTH));
+            if (shownComments.isEmpty()) {
+                return;
+            }
+
+            final int generation = commentGeneration.get();
+            if (Settings.NICONICO_COMMENTS_TRANSLATE.get()) {
+                NiconicoCommentTranslator.translateBatchAsync(shownComments, translatedComments -> view.post(() -> {
+                    if (generation == commentGeneration.get()
+                            && isAcceptingComments(videoId, liveSpreadWindowMs)) {
+                        view.addComments(translatedComments, liveSpreadWindowMs);
+                    }
+                }));
+            } else {
                 view.post(() -> {
-                    if (isAcceptingComments(videoId, liveSpreadWindowMs)) {
+                    if (generation == commentGeneration.get()
+                            && isAcceptingComments(videoId, liveSpreadWindowMs)) {
                         view.addComments(shownComments, liveSpreadWindowMs);
                     }
                 });
@@ -95,6 +146,7 @@ public final class NiconicoCommentsController {
         public void onReplayReset(String videoId) {
             NiconicoCommentsOverlayView view = overlayViewRef.get();
             if (view != null && videoId.equals(currentVideoId)) {
+                commentGeneration.incrementAndGet();
                 view.post(view::clearComments);
             }
         }
@@ -169,6 +221,7 @@ public final class NiconicoCommentsController {
             if (videoId.equals(currentVideoId)) return;
 
             currentVideoId = videoId;
+            commentGeneration.incrementAndGet();
             synchronized (VIDEO_CLOCK_LOCK) {
                 sampledVideoTimeMs = -1;
                 sampleElapsedRealtimeMs = SystemClock.elapsedRealtime();
@@ -222,6 +275,7 @@ public final class NiconicoCommentsController {
             NiconicoCommentsOverlayView view = overlayViewRef.get();
             if (view != null) {
                 if (seeked) {
+                    commentGeneration.incrementAndGet();
                     view.post(view::clearComments);
                 } else {
                     view.postInvalidateOnAnimation();
@@ -378,6 +432,7 @@ public final class NiconicoCommentsController {
 
         NiconicoCommentsOverlayView view = overlayViewRef.get();
         if (view != null && !shown) {
+            commentGeneration.incrementAndGet();
             view.clearComments();
         }
         updateViewState();
@@ -401,6 +456,7 @@ public final class NiconicoCommentsController {
         moveOverlay(view, pictureInPicture);
         view.setPictureInPicture(pictureInPicture);
         view.setCommentFontSizeSp(SeekBarPreference.clampToRange(getFontSizeSetting()));
+        view.setCommentFontColor(getFontColor());
         view.setCommentOpacityPercent(SeekBarPreference.clampToRange(Settings.NICONICO_COMMENTS_OPACITY));
         view.setTravelDurationSeconds(SeekBarPreference.clampToRange(getTravelDurationSetting()));
         view.setDisplayAreaPercent(SeekBarPreference.clampToRange(getDisplayAreaSetting()));
@@ -409,6 +465,48 @@ public final class NiconicoCommentsController {
         view.setOverlayActive(Settings.NICONICO_COMMENTS_SHOWN.get()
                 && isPlayerShowingComments() && !currentVideoId.isEmpty());
         view.setVideoPlaying(videoPlaying);
+
+        final int nextSourceConfigHash = sourceConfigHash();
+        if (hasSourceConfigHash && nextSourceConfigHash != lastSourceConfigHash) {
+            lastSourceConfigHash = nextSourceConfigHash;
+            restartChatSource(view);
+        } else {
+            lastSourceConfigHash = nextSourceConfigHash;
+            hasSourceConfigHash = true;
+        }
+    }
+
+    private static int getFontColor() {
+        String raw = Settings.NICONICO_COMMENTS_FONT_COLOR.get();
+        int parsed = NiconicoCommentsOverlayView.parseFontColor(raw, 0);
+        if (parsed != 0) {
+            return parsed;
+        }
+        Logger.printInfo(() -> "Invalid Niconico comment font color: " + raw);
+        Settings.NICONICO_COMMENTS_FONT_COLOR.resetToDefault();
+        return NiconicoCommentsOverlayView.parseFontColor(
+                Settings.NICONICO_COMMENTS_FONT_COLOR.defaultValue, DEFAULT_FONT_COLOR);
+    }
+
+    private static int sourceConfigHash() {
+        return Objects.hash(
+                Settings.NICONICO_COMMENTS_FILTER.get(),
+                Settings.NICONICO_COMMENTS_TRANSLATE.get(),
+                Settings.NICONICO_COMMENTS_TRANSLATE_LANGUAGE.get(),
+                Settings.NICONICO_COMMENTS_TRANSLATE_EXCLUDE.get(),
+                Settings.NICONICO_COMMENTS_TRANSLATE_PROVIDER.get(),
+                Settings.NICONICO_COMMENTS_TRANSLATE_STYLE.get()
+        );
+    }
+
+    private static void restartChatSource(NiconicoCommentsOverlayView view) {
+        commentGeneration.incrementAndGet();
+        synchronized (SOURCE_LOCK) {
+            completedSourceVideoId = "";
+            stopChatSourceLocked();
+        }
+        view.clearComments();
+        maybeStartChatSource();
     }
 
     /**

@@ -97,6 +97,7 @@ final class NiconicoCommentsOverlayView extends View {
     private int maxRefreshRate = SeekBarPreference.clampToRange(Settings.NICONICO_COMMENTS_MAX_REFRESH_RATE);
     private float requestedRefreshRate;
     private int fontSizeSp = SeekBarPreference.clampToRange(Settings.NICONICO_COMMENTS_FONT_SIZE);
+    private int fontColor = Color.WHITE;
     private int opacityPercent = SeekBarPreference.clampToRange(Settings.NICONICO_COMMENTS_OPACITY);
     private int displayAreaPercent = SeekBarPreference.clampToRange(Settings.NICONICO_COMMENTS_DISPLAY_AREA);
     private float laneHeight;
@@ -177,6 +178,49 @@ final class NiconicoCommentsOverlayView extends View {
             redistributeLanes();
         }
         invalidate();
+    }
+
+    void setCommentFontColor(int nextFontColor) {
+        if (fontColor == nextFontColor) {
+            return;
+        }
+        fontColor = nextFontColor;
+        invalidate();
+    }
+
+    /**
+     * Parses a #RRGGBB or #AARRGGBB hex color into an opaque ARGB color, or returns {@code fallbackColor}
+     * if the input is not a valid hex color. Opacity is controlled separately by the opacity setting.
+     */
+    static int parseFontColor(@Nullable String hexColor, int fallbackColor) {
+        if (hexColor == null) {
+            return fallbackColor;
+        }
+        String trimmed = hexColor.trim();
+        if (trimmed.startsWith("#")) {
+            trimmed = trimmed.substring(1);
+        }
+        if (trimmed.length() != 6 && trimmed.length() != 8) {
+            return fallbackColor;
+        }
+        try {
+            long parsed = Long.parseLong(trimmed, 16);
+            return 0xFF000000 | (int) (parsed & 0xFFFFFF);
+        } catch (NumberFormatException ex) {
+            return fallbackColor;
+        }
+    }
+
+    /**
+     * Uses a white outline for very dark text colors so they stay readable over dark video scenes,
+     * and a black outline otherwise.
+     */
+    static int strokeColorFor(int color) {
+        int r = (color >> 16) & 0xFF;
+        int g = (color >> 8) & 0xFF;
+        int b = color & 0xFF;
+        int luminance = (299 * r + 587 * g + 114 * b) / 1000;
+        return luminance < 64 ? 0xFFFFFFFF : 0xFF000000;
     }
 
     void setCommentOpacityPercent(int nextOpacityPercent) {
@@ -369,10 +413,9 @@ final class NiconicoCommentsOverlayView extends View {
                 );
             }
 
-            fillPaint.setColor(applyOpacity(
-                    comment.membership() ? MEMBERSHIP_COLOR : Color.WHITE
-            ));
-            strokePaint.setColor(applyOpacity(Color.BLACK));
+            final int textColor = comment.membership() ? MEMBERSHIP_COLOR : fontColor;
+            fillPaint.setColor(applyOpacity(textColor));
+            strokePaint.setColor(applyOpacity(strokeColorFor(textColor)));
             drawCommentSegments(canvas, comment, x, y);
         }
 
@@ -460,6 +503,14 @@ final class NiconicoCommentsOverlayView extends View {
         super.onDetachedFromWindow();
         setHighFrameRate(false);
         activityWindow = null;
+    }
+
+    @Override
+    protected void onWindowVisibilityChanged(int visibility) {
+        super.onWindowVisibilityChanged(visibility);
+        if (visibility == VISIBLE) {
+            NiconicoCommentsController.updateViewState();
+        }
     }
 
     private void applyFontSize() {
