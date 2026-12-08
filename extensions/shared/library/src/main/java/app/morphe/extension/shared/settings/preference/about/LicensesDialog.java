@@ -1,3 +1,14 @@
+/*
+ * A reminder to anyone using any code from this software project:
+ * https://github.com/MorpheApp/morphe-patches
+ *
+ * Refer to GPLv3 Section 5(d) on your obligations to preserve
+ * interactive notices such as in-app licenses and in-app credits.
+ *
+ * Moving in-app notices outside the app does not satisfy
+ * section 5(d) requirement to preserve notices in-app.
+ */
+
 package app.morphe.extension.shared.settings.preference.about;
 
 import static app.morphe.extension.shared.StringRef.str;
