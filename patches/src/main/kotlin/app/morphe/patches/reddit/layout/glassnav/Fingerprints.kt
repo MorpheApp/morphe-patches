@@ -606,6 +606,14 @@ internal object BottomNavButtonFingerprint : Fingerprint(
     returnType = "V",
     filters = listOf(
         string("bottom_nav_button"),
+        // Modifier.testTag, the last modifier of the button before its content.
+        methodCall(
+            opcode = Opcode.INVOKE_STATIC,
+            parameters = listOf("L", "Ljava/lang/String;"),
+            returnType = "L",
+            location = MatchAfterImmediately()
+        ),
+        opcode(Opcode.MOVE_RESULT_OBJECT, location = MatchAfterImmediately()),
         // Space above the icon.
         literal(8f),
         // Modifier.height

@@ -345,8 +345,8 @@ val glassNavigationBarPatch = patch(
 
         BottomNavButtonFingerprint.matchAll().forEach { match ->
             match.method.apply {
-                // Hook the space first, so its index stays the same.
-                val spaceIndex = match.instructionMatches[1].index
+                // Hook the space and the content first, so their indexes stay the same.
+                val spaceIndex = match.instructionMatches[3].index
                 val spaceRegister = getInstruction<OneRegisterInstruction>(spaceIndex).registerA
 
                 addInstructions(
@@ -354,6 +354,20 @@ val glassNavigationBarPatch = patch(
                     """
                         invoke-static/range { v$spaceRegister .. v$spaceRegister }, $EXTENSION_CLASS->getBarButtonTopSpace(F)F
                         move-result v$spaceRegister
+                    """
+                )
+
+                // Full modifier of the button. Drawing added at its end wraps the icon and the label,
+                // but not the ripple, which is drawn by an earlier modifier.
+                val contentIndex = match.instructionMatches[2].index
+                val contentRegister = getInstruction<OneRegisterInstruction>(contentIndex).registerA
+
+                addInstructions(
+                    contentIndex + 1,
+                    """
+                        invoke-static/range { v$contentRegister .. v$contentRegister }, $EXTENSION_CLASS->getBarButtonContentModifier($MODIFIER_INTERFACE)Ljava/lang/Object;
+                        move-result-object v$contentRegister
+                        check-cast v$contentRegister, $modifierType
                     """
                 )
 
