@@ -90,6 +90,7 @@ dependencies {
 animalsniffer {
     // Only the main source set ships in the patches file.
     sourceSets = listOf(project.sourceSets["main"])
+    reportsDir = layout.buildDirectory.dir("reports/animalsniffer").get().asFile
 }
 
 // The translated strings of addresources, converted to JSON at build time by the converter of

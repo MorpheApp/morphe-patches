@@ -388,7 +388,7 @@ final class LyricsFullscreenController {
                     ? entityPanelBackground
                     : LyricsBackgroundStyle.createThemeBackground());
             panel.setDynamicBackgroundVisibility(
-                    LyricsBackgroundStyle.shouldShowSurfaceDynamicBlur(true, artwork, photo)
+                    LyricsBackgroundStyle.shouldShowSurfaceDynamicBlur(true, photo)
                             ? View.VISIBLE : View.GONE);
         } else {
             panel.setBackground(LyricsBackgroundStyle.createSurfaceBackground(true, artwork, photo));

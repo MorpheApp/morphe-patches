@@ -22,6 +22,7 @@ import android.graphics.Rect;
 import android.graphics.Shader;
 import android.graphics.drawable.ColorDrawable;
 import android.graphics.drawable.Drawable;
+import android.os.Build;
 import android.os.Handler;
 import android.os.HandlerThread;
 import android.os.Looper;
@@ -195,8 +196,8 @@ public final class ShortsAmbientColors {
         }
     }
 
-    private static boolean isActive() {
-        return open && hasColors && ShortsPlayerState.isOpen();
+    private static boolean isInactive() {
+        return !open || !hasColors || !ShortsPlayerState.isOpen();
     }
 
     private static void tick() {
@@ -208,7 +209,7 @@ public final class ShortsAmbientColors {
                 final int centerX = decor.getWidth() / 2;
                 final int centerY = decor.getHeight() / 2;
                 View video = videoRef.get();
-                // The next Shorts are ready on surfaces of the same size off screen.
+                // The next Shorts are ready on surfaces of the same size off-screen.
                 if (video == null || !video.isShown() || !getWindowRect(video).contains(centerX, centerY)) {
                     video = findVideo(decor, centerX, centerY, null);
                     videoRef = new WeakReference<>(video);
@@ -378,7 +379,7 @@ public final class ShortsAmbientColors {
         try {
             // Drawn again when the colors come, as the bar is otherwise not drawn again.
             if (glowBarRef.get() != bar) glowBarRef = new WeakReference<>(bar);
-            if (!isActive()) return;
+            if (isInactive()) return;
             Rect barRect = getWindowRect(bar);
             if (drawBars(canvas, glassPaint, bounds, barRect.left, barRect.top, bar.getRootView().getHeight(),
                     videoRect.top, videoRect.bottom)) {
@@ -412,7 +413,7 @@ public final class ShortsAmbientColors {
         public void draw(@NonNull Canvas canvas) {
             Rect bounds = getBounds();
             View view = viewRef.get();
-            if (view == null || !isActive() || bounds.isEmpty()) {
+            if (view == null || isInactive() || bounds.isEmpty()) {
                 original.draw(canvas);
                 return;
             }
@@ -466,6 +467,7 @@ public final class ShortsAmbientColors {
             original.setTintList(tint);
         }
 
+        @Deprecated
         @Override
         public int getOpacity() {
             return PixelFormat.TRANSLUCENT;
@@ -684,10 +686,10 @@ public final class ShortsAmbientColors {
         @Override
         public void draw(@NonNull Canvas canvas) {
             View decor = decorRef.get();
-            if (decor == null || !isActive()) return;
+            if (decor == null || isInactive()) return;
             WindowInsets insets = decor.getRootWindowInsets();
             // No status bar, as in fullscreen.
-            final int inset = insets == null ? 0 : insets.getSystemWindowInsetTop();
+            final int inset = statusBarTopInset(insets);
             if (inset <= 0) return;
             Rect bounds = getBounds();
             final float fraction = fraction();
@@ -709,9 +711,23 @@ public final class ShortsAmbientColors {
         public void setColorFilter(@Nullable ColorFilter colorFilter) {
         }
 
+        @Deprecated
         @Override
         public int getOpacity() {
             return PixelFormat.TRANSLUCENT;
+        }
+
+        private static int statusBarTopInset(@Nullable WindowInsets insets) {
+            if (insets == null) return 0;
+            if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.R) {
+                return insets.getInsets(WindowInsets.Type.statusBars()).top;
+            }
+            return legacyTopInset(insets);
+        }
+
+        @SuppressWarnings("deprecation")
+        private static int legacyTopInset(WindowInsets insets) {
+            return insets.getSystemWindowInsetTop();
         }
     }
 
@@ -728,7 +744,7 @@ public final class ShortsAmbientColors {
         @Override
         public void draw(@NonNull Canvas canvas) {
             View video = videoRef.get();
-            if (video == null || !isActive() || video != ShortsAmbientColors.videoRef.get()) return;
+            if (video == null || isInactive() || video != ShortsAmbientColors.videoRef.get()) return;
             if ((topBarFraction == 0 && bottomBarFraction == 0) || !isSettled()) return;
             video.getLocationInWindow(location);
             if (drawBars(canvas, paint, getBounds(), location[0], location[1], video.getRootView().getHeight(),
@@ -745,6 +761,7 @@ public final class ShortsAmbientColors {
         public void setColorFilter(@Nullable ColorFilter colorFilter) {
         }
 
+        @Deprecated
         @Override
         public int getOpacity() {
             return PixelFormat.TRANSLUCENT;
@@ -834,7 +851,7 @@ public final class ShortsAmbientColors {
     private static final class BarLight extends ColorDrawable implements Drawable.Callback {
         private final WeakReference<View> viewRef;
         @Nullable
-        private ColorDrawable original;
+        private final ColorDrawable original;
         private final Paint paint = new Paint(Paint.DITHER_FLAG);
         private final int[] location = new int[2];
 
@@ -853,7 +870,7 @@ public final class ShortsAmbientColors {
                 original.draw(canvas);
             }
             View view = viewRef.get();
-            if (view == null || !isActive()) return;
+            if (view == null || isInactive()) return;
             view.getLocationInWindow(location);
             if (drawBars(canvas, paint, bounds, location[0], location[1], view.getRootView().getHeight(),
                     videoRect.top, videoRect.bottom)) {

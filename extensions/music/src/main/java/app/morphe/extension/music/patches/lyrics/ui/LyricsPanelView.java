@@ -213,13 +213,13 @@ public final class LyricsPanelView extends FrameLayout
             fullscreenController.applyFullscreenBackground();
             return;
         }
-        dynamicBackgroundView.setFullscreenSurface(false);
+        setDynamicBackgroundFullscreen(false);
         Bitmap photo = LyricsBackgroundStyle.getCachedSurfacePhoto(getContext(), false);
         boolean showBlurMesh = LyricsBackgroundStyle.usesSurfaceBlurMeshFallback(false, artwork, photo);
         if (showBlurMesh) {
             setBackground(null);
             dynamicBackgroundView.setVisibility(
-                    LyricsBackgroundStyle.shouldShowSurfaceDynamicBlur(false, artwork, photo) ? VISIBLE : GONE);
+                    LyricsBackgroundStyle.shouldShowSurfaceDynamicBlur(false, photo) ? VISIBLE : GONE);
         } else {
             setBackground(LyricsBackgroundStyle.createSurfaceBackground(false, artwork, photo));
             dynamicBackgroundView.setVisibility(GONE);
@@ -238,7 +238,7 @@ public final class LyricsPanelView extends FrameLayout
             fullscreenController.applyTextColorOverride();
             return;
         }
-        // Default white keeps the app colours in the panel, unless the background is light.
+        // Default white keeps the app colors in the panel, unless the background is light.
         boolean keepAppColors = LyricsBackgroundStyle.isDefaultTextColorSlot(
                 LyricsBackgroundStyle.savedTextColorSlot(false))
                 && !LyricsBackgroundStyle.hasLightSolidBackground(false);
@@ -665,36 +665,7 @@ public final class LyricsPanelView extends FrameLayout
         scrollView.setFadingEdgeLength(0);
         scrollView.setClipChildren(false);
         scrollView.setClipToPadding(false);
-        scrollView.addOnLayoutChangeListener((v, left, top, right, bottom, oldLeft, oldTop, oldRight, oldBottom) -> {
-            if (bottom - top != oldBottom - oldTop) {
-                updateLinesContainerPadding();
-            }
-            // Only the width reflows the lines; a height change alone keeps every line layout.
-            if (right - left != oldRight - oldLeft) {
-                post(this::relayoutAllLines);
-            }
-        });
-        final Runnable refreshFooterPadding = () -> {
-            if (isAttachedToWindow() && scrollView.getHeight() > 0) {
-                updateLinesContainerPadding();
-            }
-        };
-        OnLayoutChangeListener footerContentLayoutListener = (v, left, top, right, bottom,
-                oldLeft, oldTop, oldRight, oldBottom) -> {
-            if ((bottom - top) != (oldBottom - oldTop) && scrollView.getHeight() > 0) {
-                // Defer past the active layout pass so parent setPadding/requestLayout isn't dropped mid-layout.
-                footerContainer.removeCallbacks(refreshFooterPadding);
-                footerContainer.post(refreshFooterPadding);
-            }
-        };
-        creditView.addOnLayoutChangeListener(footerContentLayoutListener);
-        footerView.addOnLayoutChangeListener(footerContentLayoutListener);
-        linesContainer.addOnLayoutChangeListener((v, left, top, right, bottom, oldLeft, oldTop, oldRight, oldBottom) -> {
-            // Only the width reflows the lines; a height change alone keeps every line layout.
-            if (right - left != oldRight - oldLeft) {
-                post(this::relayoutAllLines);
-            }
-        });
+        attachLayoutListeners();
         scrollView.addView(linesContainer, new FrameLayout.LayoutParams(
                 LayoutParams.MATCH_PARENT,
                 LayoutParams.WRAP_CONTENT));
@@ -967,6 +938,41 @@ public final class LyricsPanelView extends FrameLayout
                 });
     }
 
+    private void attachLayoutListeners() {
+        final OnLayoutChangeListener widthRelayoutListener = (v, left, top, right, bottom,
+                oldLeft, oldTop, oldRight, oldBottom) -> {
+            // Only the width reflows the lines; a height change alone keeps every line layout.
+            if (right - left != oldRight - oldLeft) {
+                post(this::relayoutAllLines);
+            }
+        };
+        scrollView.addOnLayoutChangeListener((v, left, top, right, bottom, oldLeft, oldTop, oldRight, oldBottom) -> {
+            if (bottom - top != oldBottom - oldTop) {
+                updateLinesContainerPadding();
+            }
+            widthRelayoutListener.onLayoutChange(v, left, top, right, bottom, oldLeft, oldTop, oldRight, oldBottom);
+        });
+        OnLayoutChangeListener footerContentLayoutListener = createFooterContentLayoutListener();
+        creditView.addOnLayoutChangeListener(footerContentLayoutListener);
+        footerView.addOnLayoutChangeListener(footerContentLayoutListener);
+        linesContainer.addOnLayoutChangeListener(widthRelayoutListener);
+    }
+
+    private OnLayoutChangeListener createFooterContentLayoutListener() {
+        final Runnable refreshFooterPadding = () -> {
+            if (isAttachedToWindow() && scrollView.getHeight() > 0) {
+                updateLinesContainerPadding();
+            }
+        };
+        return (v, left, top, right, bottom, oldLeft, oldTop, oldRight, oldBottom) -> {
+            if ((bottom - top) != (oldBottom - oldTop) && scrollView.getHeight() > 0) {
+                // Defer past the active layout pass so parent setPadding/requestLayout isn't dropped mid-layout.
+                footerContainer.removeCallbacks(refreshFooterPadding);
+                footerContainer.post(refreshFooterPadding);
+            }
+        };
+    }
+
     /** Room below the footer so the last lines and credits clear the bottom toolbar without overscrolling into blank space. */
     private void updateLinesContainerPadding() {
         final int viewportH = scrollView.getHeight();
@@ -1042,7 +1048,7 @@ public final class LyricsPanelView extends FrameLayout
         final int inset = duet ? currentDuetSideInset() : 0;
         // Applied to every row each time, so a resize or reparent never leaves stale padding or
         // margins and a left or right aligned line never ends up in an over-wide row.
-        final Set<View> seenRows = Collections.newSetFromMap(new IdentityHashMap<View, Boolean>());
+        final Set<View> seenRows = Collections.newSetFromMap(new IdentityHashMap<>());
         for (int i = 0; i < lineRows.size() && i < lineViews.size() && i < agentTags.size(); i++) {
             final View rowView = lineRows.get(i);
             if (!(rowView instanceof LinearLayout row) || !seenRows.add(row)) {
@@ -1982,7 +1988,7 @@ public final class LyricsPanelView extends FrameLayout
         applyLyricLayoutSettings();
     }
 
-    /** Default/reset keeps the app background; an explicit surface solid background colour can be used. */
+    /** Default/reset keeps the app background; an explicit surface solid background color can be used. */
     private int activeButtonForeground() {
         boolean fullscreen = isFullscreen();
         boolean solidActive = LyricsBackgroundStyle.savedSurfaceMode(fullscreen) == LyricsShareCardRenderer.BackgroundMode.SOLID_COLOR
@@ -2336,7 +2342,6 @@ public final class LyricsPanelView extends FrameLayout
         String previousLeadSongPart;
         @Nullable
         String previousLeadAgentId;
-        @Nullable
         final LyricsDuetColors.DuetPlan duetPlan;
         LinearLayout currentParentRow;
         int currentParentIdx = -1;
@@ -2882,7 +2887,6 @@ public final class LyricsPanelView extends FrameLayout
         if (containerW <= 0 && getWidth() > 0) {
             containerW = getWidth() - Dim.dp(48);
         }
-        final int unsungColor = LyricsColors.unsungWordColor();
         if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.Q) {
             linesContainer.suppressLayout(true);
         }
@@ -7870,12 +7874,12 @@ public final class LyricsPanelView extends FrameLayout
             final String url = linkUrls.get(i);
             spannable.setSpan(new ClickableSpan() {
                 @Override
-                public void onClick(View widget) {
+                public void onClick(@NonNull View widget) {
                     onLinkClicked.accept(url);
                 }
 
                 @Override
-                public void updateDrawState(TextPaint ds) {
+                public void updateDrawState(@NonNull TextPaint ds) {
                     ds.setUnderlineText(false);
                 }
             }, range[0], range[1], Spanned.SPAN_EXCLUSIVE_EXCLUSIVE);

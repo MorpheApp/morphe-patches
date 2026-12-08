@@ -23,12 +23,14 @@ import android.text.style.MetricAffectingSpan;
 import android.text.style.ReplacementSpan;
 import android.view.accessibility.CaptioningManager;
 
+import androidx.annotation.NonNull;
 import androidx.annotation.Nullable;
 
 import java.util.Arrays;
 import java.util.StringJoiner;
 
 import app.morphe.extension.shared.Logger;
+import app.morphe.extension.shared.Utils;
 import app.morphe.extension.youtube.settings.Settings;
 
 /** Per-field overrides. An absent override leaves the native/publisher result intact. */
@@ -225,15 +227,6 @@ public final class CaptionAppearanceStyle {
     int lineColor(int inherited) { return color(inherited, Field.LINE_COLOR, Field.LINE_OPACITY); }
     int windowColor(int inherited) { return color(inherited, Field.WINDOW_COLOR, Field.WINDOW_OPACITY); }
 
-    public static boolean hasAccessibilityOverrides(Context context) {
-        return declaredCaptionStyle(context, "accessibility_captioning_typeface") != null
-                || declaredCaptionStyle(context, "accessibility_captioning_foreground_color") != null
-                || hasUserBackgroundPreference(context, true)
-                || hasUserBackgroundPreference(context, false)
-                || hasUserEdgePreference(context)
-                || hasUserEdgeColorPreference(context);
-    }
-
     /** Exposes the existing precedence to the editor without changing the resolved style. */
     public boolean isOverriddenByAndroid(Context context, Field field) {
         return switch (field) {
@@ -286,7 +279,7 @@ public final class CaptionAppearanceStyle {
     }
 
     CharSequence applyText(CharSequence text) {
-        if (text.length() == 0) return text;
+        if (Utils.isEmpty(text)) return text;
         boolean previous = text instanceof Spanned spans
                 && spans.nextSpanTransition(-1, text.length(), TextStyle.class) < text.length();
         if (!previous && !changesText()) return text;
@@ -388,7 +381,7 @@ public final class CaptionAppearanceStyle {
     final class TextStyle extends MetricAffectingSpan {
         boolean isOutline() { return hasOutline(); }
 
-        @Override public void updateMeasureState(TextPaint paint) {
+        @Override public void updateMeasureState(@NonNull TextPaint paint) {
             if (sizeMultiplier != 1f) paint.setTextSize(paint.getTextSize() * sizeMultiplier);
             int font = get(Field.FONT);
             if (font == INHERIT) return;
@@ -398,9 +391,15 @@ public final class CaptionAppearanceStyle {
                 Typeface customFont = CaptionCustomFont.current(font);
                 if (customFont != null) {
                     // Preserve the imported font's own weight and slant as well as native emphasis.
-                    paint.setTypeface(style == Typeface.NORMAL ? customFont : Typeface.create(customFont,
-                            Math.max(customFont.getWeight(), (style & Typeface.BOLD) != 0 ? BOLD_WEIGHT : MIN_WEIGHT),
-                            customFont.isItalic() || (style & Typeface.ITALIC) != 0));
+                    if (style == Typeface.NORMAL) {
+                        paint.setTypeface(customFont);
+                    } else if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.P) {
+                        paint.setTypeface(Typeface.create(customFont,
+                                Math.max(customFont.getWeight(), (style & Typeface.BOLD) != 0 ? BOLD_WEIGHT : MIN_WEIGHT),
+                                customFont.isItalic() || (style & Typeface.ITALIC) != 0));
+                    } else {
+                        paint.setTypeface(Typeface.create(customFont, style));
+                    }
                 }
             } else {
                 paint.setTypeface(Typeface.create(FONTS[font], style));

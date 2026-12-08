@@ -41,6 +41,7 @@ import android.view.View;
 import android.view.ViewGroup;
 import android.view.accessibility.CaptioningManager;
 
+import androidx.annotation.NonNull;
 import androidx.annotation.Nullable;
 
 import org.xml.sax.Attributes;
@@ -257,7 +258,7 @@ public final class NativeCaptionFormatting {
                 edgeColor = Color.parseColor(rawEdgeColor);
                 edge = Math.min(edge, 4);
             } catch (IllegalArgumentException ex) {
-                Logger.printDebug(() -> "Invalid pen edge color: " + rawEdgeColor + "", ex);
+                Logger.printDebug(() -> "Invalid pen edge color: " + rawEdgeColor, ex);
                 edge = 0;
             }
         } else {
@@ -302,7 +303,7 @@ public final class NativeCaptionFormatting {
     }
 
     public static void applyPen(SpannableStringBuilder text, Object source) {
-        if (text.length() == 0 || !(source instanceof Pen pen)
+        if (Utils.isEmpty(text) || !(source instanceof Pen pen)
                 || (TranslatedCaptionPensPatch.isAutoTranslated()
                     && !TranslatedCaptionPensPatch.preservesPublisherPens())) return;
         SegmentBackground background = pen.patch_getSegmentBackground();
@@ -404,7 +405,7 @@ public final class NativeCaptionFormatting {
             if (replacements.length == 1 && replacements[0] instanceof LegacyOutline
                     && text.getSpanStart(replacements[0]) <= wordStart
                     && text.getSpanEnd(replacements[0]) >= wordEnd) continue;
-            if (!(directional ? graphemes.isBoundary(wordStart) && graphemes.isBoundary(wordEnd)
+            if (!(graphemes != null ? graphemes.isBoundary(wordStart) && graphemes.isBoundary(wordEnd)
                         && isSafeLegacyOutlineRun(text, wordStart, wordEnd)
                     : isWholeLegacyOutlineWord(text, wordStart, wordEnd, lineBreaks))
                     || text.nextSpanTransition(wordStart, wordEnd, MetricAffectingSpan.class) < wordEnd
@@ -485,7 +486,7 @@ public final class NativeCaptionFormatting {
         if (!supportsFont(family)) return;
         Typeface font = font(family);
         // Resolve the family against the native row paint before StyleSpan applies
-        // bold/italic. Otherwise a styled default Typeface can look like a user font.
+        // bold/italic. Otherwise, a styled default Typeface can look like a user font.
         if (font != null) text.setSpan(new AuthorFont(font, family), start, end,
                 Spanned.SPAN_EXCLUSIVE_EXCLUSIVE | (1 << Spanned.SPAN_PRIORITY_SHIFT));
     }
@@ -512,13 +513,14 @@ public final class NativeCaptionFormatting {
         }
 
         @Override
-        public int getSize(Paint paint, CharSequence text, int start, int end, @Nullable Paint.FontMetricsInt metrics) {
+        public int getSize(@NonNull Paint paint, CharSequence text, int start, int end,
+                           @Nullable Paint.FontMetricsInt metrics) {
             return nativeOutline.getSize(paint, text, start, end, metrics);
         }
 
         @Override
-        public void draw(Canvas canvas, CharSequence text, int start, int end, float x, int top, int y,
-                         int bottom, Paint paint) {
+        public void draw(@NonNull Canvas canvas, CharSequence text, int start, int end, float x, int top, int y,
+                         int bottom, @NonNull Paint paint) {
             int savedColor = paint.getColor();
             int color = foreground == null ? savedColor : foreground;
             int alpha = Math.min(Color.alpha(color), opacity);
@@ -605,7 +607,7 @@ public final class NativeCaptionFormatting {
                 try {
                     rgb = Integer.parseInt(hex, 16);
                 } catch (NumberFormatException ex) {
-                    Logger.printDebug(() -> "Invalid segment background color: " + raw + "", ex);
+                    Logger.printDebug(() -> "Invalid segment background color: " + raw, ex);
                     // Keep the inherited color.
                 }
             }
@@ -743,7 +745,7 @@ public final class NativeCaptionFormatting {
                     default -> Fonts.DEFAULT;
                 };
             } catch (RuntimeException ex) {
-                Logger.printDebug(() -> "Could not load caption font: " + id + "", ex);
+                Logger.printDebug(() -> "Could not load caption font: " + id, ex);
                 // A missing optional asset should not affect cue parsing.
                 Fonts.families[id] = Fonts.DEFAULT;
             }
@@ -764,7 +766,7 @@ public final class NativeCaptionFormatting {
             updateMeasureState(paint);
         }
 
-        @Override public void updateMeasureState(TextPaint paint) {
+        @Override public void updateMeasureState(@NonNull TextPaint paint) {
             Typeface current = paint.getTypeface();
             // The native row carries the currently selected user family. Keep a custom family.
             if (current != null) {
@@ -820,20 +822,21 @@ public final class NativeCaptionFormatting {
     }
 
     private static final class MonospacePadding extends ReplacementSpan {
-        @Override public int getSize(Paint paint, CharSequence text, int start, int end,
+        @Override public int getSize(@NonNull Paint paint, CharSequence text, int start, int end,
                                      @Nullable Paint.FontMetricsInt fm) {
             // Android can shape leading NBSPs with a fallback font even when the
             // selected typeface contains them. Use the actual styled glyph advance.
             return Math.round(paint.measureText("\u00a0") * (end - start));
         }
 
-        @Override public void draw(Canvas canvas, CharSequence text, int start, int end,
-                                   float x, int top, int y, int bottom, Paint paint) {
+        @Override public void draw(@NonNull Canvas canvas, CharSequence text, int start, int end,
+                                   float x, int top, int y, int bottom, @NonNull Paint paint) {
             // Non-breaking padding has no ink.
         }
     }
 
     private static class AuthorEdge extends CharacterStyle implements UpdateAppearance {
+        @SuppressWarnings("deprecation")
         private static final EmbossMaskFilter bevel = new EmbossMaskFilter(
                 new float[]{1, 1, 1}, 0.18f, 9, 2);
         private final int type;
@@ -927,17 +930,28 @@ public final class NativeCaptionFormatting {
                 ? Integer.parseInt(raw.substring(1), 16) : null;
     }
 
+    private static int value(Attributes attrs, String name, int max, int fallback) {
+        Integer parsed = parseIntAttribute(attrs, name, max);
+        return parsed == null ? fallback : parsed;
+    }
+
     @Nullable
     private static Integer value(Attributes attrs, String name, int max, @Nullable Integer fallback) {
+        Integer parsed = parseIntAttribute(attrs, name, max);
+        return parsed == null ? fallback : parsed;
+    }
+
+    @Nullable
+    private static Integer parseIntAttribute(Attributes attrs, String name, int max) {
         String raw = attrs.getValue(name);
-        if (raw == null) return fallback;
+        if (raw == null) return null;
         try {
             int value = Integer.parseInt(raw);
             if (value >= 0 && value <= max) return value;
         } catch (NumberFormatException ex) {
-            Logger.printDebug(() -> "Invalid attribute: " + name + "", ex);
+            Logger.printDebug(() -> "Invalid attribute: " + name, ex);
         }
-        return fallback;
+        return null;
     }
 
     public static int rowAlignment(@Nullable WindowStyle style) {
@@ -1100,7 +1114,7 @@ public final class NativeCaptionFormatting {
         for (List<CharSequence> lines : visible == full ? List.of(visible) : List.of(visible, full)) {
             for (int i = 0, count = lines.size(); i < count; i++) {
                 CharSequence line = lines.get(i);
-                if (line.length() != 0) lines.set(i, markedText(line, markers));
+                if (Utils.isNotEmpty(line)) lines.set(i, markedText(line, markers));
             }
         }
     }

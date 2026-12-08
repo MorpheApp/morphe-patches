@@ -15,6 +15,7 @@ import android.net.Uri;
 import android.os.Build;
 
 import androidx.annotation.Nullable;
+import androidx.annotation.RequiresApi;
 
 import java.io.DataInputStream;
 import java.io.File;
@@ -31,6 +32,7 @@ import java.util.LinkedHashMap;
 import java.util.List;
 import java.util.Locale;
 import java.util.Map;
+import java.util.Objects;
 import java.util.Random;
 import java.util.regex.Matcher;
 import java.util.regex.Pattern;
@@ -84,7 +86,7 @@ public final class CaptionCustomFont {
             // Temporary imports and unrelated files are not font options.
             Matcher matcher = ENTRY_NAME.matcher(file.getName());
             if (!file.isFile() || !matcher.matches()) continue;
-            long id = Long.parseLong(matcher.group(1));
+            long id = Long.parseLong(Objects.requireNonNull(matcher.group(1)));
             if (id >= FIRST_IMPORTED_ID && id <= Integer.MAX_VALUE)
                 result.putIfAbsent((int) id, new Entry(file, matcher.group(2)));
         }
@@ -138,6 +140,7 @@ public final class CaptionCustomFont {
     }
 
     @Nullable
+    @RequiresApi(Build.VERSION_CODES.Q)
     private static Typeface load(File file) {
         if (!file.isFile() || file.length() < MIN_BYTES || file.length() > MAX_BYTES) return null;
         try {

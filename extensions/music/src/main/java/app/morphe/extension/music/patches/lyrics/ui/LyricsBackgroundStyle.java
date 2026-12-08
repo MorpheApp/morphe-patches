@@ -23,6 +23,7 @@ import android.net.Uri;
 import android.os.Build;
 import android.util.Size;
 
+import androidx.annotation.NonNull;
 import androidx.annotation.Nullable;
 import androidx.annotation.RequiresApi;
 
@@ -57,20 +58,63 @@ public final class LyricsBackgroundStyle {
     static final int[] FULLSCREEN_SCRIM_COLORS = {0x96000000, 0x86000000, 0xB2000000};
     private static final int MAX_PICKED_IMAGE_DIM = 2048;
     private static final int SAVED_PHOTO_JPEG_QUALITY = 92;
-    /** Text colour used instead of default white on a light solid background. */
+    /** Text color used instead of default white on a light solid background. */
     public static final int DARK_TEXT_COLOR = 0xFF141416;
+
+    private record PendingLoad(@Nullable Bitmap cached, @Nullable File file, int generation) {}
 
     private static final class PhotoStore {
         final String fileName;
         final String tmpName;
-        final AtomicInteger generation = new AtomicInteger();
-        volatile @Nullable Bitmap cached;
-        volatile boolean loadAttempted;
-        volatile boolean loadInFlight;
+        private final AtomicInteger generation = new AtomicInteger();
+        private @Nullable Bitmap cached;
+        private boolean loadAttempted;
+        private boolean loadInFlight;
 
         PhotoStore(String fileName, String tmpName) {
             this.fileName = fileName;
             this.tmpName = tmpName;
+        }
+
+        synchronized boolean hasCachedBitmap() {
+            return cached != null && !cached.isRecycled();
+        }
+
+        synchronized void reset(@Nullable Bitmap newCached, boolean attempted) {
+            generation.incrementAndGet();
+            cached = newCached;
+            loadAttempted = attempted;
+            loadInFlight = false;
+        }
+
+        @Nullable
+        synchronized PendingLoad beginLoad(@Nullable Context context) {
+            Bitmap bitmap = cached;
+            if (bitmap != null && !bitmap.isRecycled()) {
+                return new PendingLoad(bitmap, null, 0);
+            }
+            if (loadAttempted || loadInFlight) {
+                return null;
+            }
+            File photoFile = photoFile(context, this);
+            if (photoFile == null || !photoFile.isFile() || photoFile.length() <= 0) {
+                loadAttempted = true;
+                return null;
+            }
+            loadInFlight = true;
+            return new PendingLoad(null, photoFile, generation.get());
+        }
+
+        synchronized boolean finishLoad(int loadGen, @Nullable Bitmap result) {
+            loadInFlight = false;
+            if (generation.get() != loadGen) {
+                return false;
+            }
+            if (result != null && !result.isRecycled()) {
+                cached = result;
+            }
+            loadAttempted = true;
+            return true;
         }
     }
 
@@ -168,7 +212,7 @@ public final class LyricsBackgroundStyle {
         return Settings.LYRICS_SHARE_BG_COLOR_SLOT.get();
     }
 
-    /** Resolves the selected share swatch to a colour; slot 0 follows the current album palette. */
+    /** Resolves the selected share swatch to a color; slot 0 follows the current album palette. */
     static int solidColor(int fallback) {
         return resolveSolidColor(Settings.LYRICS_SHARE_BG_COLOR_SLOT, Settings.LYRICS_SHARE_BG_COLOR, fallback);
     }
@@ -345,7 +389,7 @@ public final class LyricsBackgroundStyle {
         boolean animateBlur = isDynamicBlurAnimated(fullscreen);
         boolean useDynamic = dynamicBlur
                 && (mode == BackgroundMode.BLUR_MESH
-                        || (mode == BackgroundMode.ALBUM_COVER && !hasAvailableArtwork()));
+                        || (mode == BackgroundMode.ALBUM_COVER && isArtworkUnavailable()));
         int solidArgb = savedSurfaceColorSlot(fullscreen) == 0
                 ? albumBackgroundColor()
                 : surfaceSolidColor(fullscreen, albumBackgroundColor());
@@ -363,9 +407,9 @@ public final class LyricsBackgroundStyle {
                 hasLightSolidBackground(fullscreen));
     }
 
-    public static boolean hasAvailableArtwork() {
+    public static boolean isArtworkUnavailable() {
         Bitmap artwork = LyricsManager.getInstance().getCurrentArtworkBitmap();
-        return artwork != null && !artwork.isRecycled();
+        return artwork == null || artwork.isRecycled();
     }
 
     public static int albumBackgroundColor() {
@@ -456,7 +500,7 @@ public final class LyricsBackgroundStyle {
                 palette.gradientStartColor(), palette.backgroundColor(), palette.gradientEndColor()});
     }
 
-    static boolean shouldShowSurfaceDynamicBlur(boolean fullscreen, @Nullable Bitmap artwork, @Nullable Bitmap photo) {
+    static boolean shouldShowSurfaceDynamicBlur(boolean fullscreen, @Nullable Bitmap photo) {
         BackgroundMode mode = savedSurfaceMode(fullscreen);
         if (mode == BackgroundMode.CUSTOM_IMAGE && (photo == null || photo.isRecycled())) {
             return false;
@@ -464,7 +508,7 @@ public final class LyricsBackgroundStyle {
         return isDynamicBlurEnabled(fullscreen);
     }
 
-    /** App-theme colour background, used when the dynamic background is turned off. */
+    /** App-theme color background, used when the dynamic background is turned off. */
     static Drawable createThemeBackground() {
         int color = ThemeUtils.getAppBackgroundColor();
         return new GradientDrawable(GradientDrawable.Orientation.TOP_BOTTOM,
@@ -529,11 +573,8 @@ public final class LyricsBackgroundStyle {
     }
 
     private static boolean hasSavedPhoto(@Nullable Context context, PhotoStore store) {
-        synchronized (store) {
-            Bitmap cached = store.cached;
-            if (cached != null && !cached.isRecycled()) {
-                return true;
-            }
+        if (store.hasCachedBitmap()) {
+            return true;
         }
         File file = photoFile(context, store);
         return file != null && file.isFile() && file.length() > 0;
@@ -552,25 +593,12 @@ public final class LyricsBackgroundStyle {
 
     @Nullable
     private static Bitmap getCachedPhoto(@Nullable Context context, PhotoStore store) {
-        final int loadGen;
-        final File file;
-        synchronized (store) {
-            Bitmap cached = store.cached;
-            if (cached != null && !cached.isRecycled()) {
-                return cached;
-            }
-            if (store.loadAttempted || store.loadInFlight) {
-                return null;
-            }
-            File photoFile = photoFile(context, store);
-            if (photoFile == null || !photoFile.isFile() || photoFile.length() <= 0) {
-                store.loadAttempted = true;
-                return null;
-            }
-            store.loadInFlight = true;
-            loadGen = store.generation.get();
-            file = photoFile;
-        }
+        PendingLoad pending = store.beginLoad(context);
+        if (pending == null) return null;
+        if (pending.cached != null) return pending.cached;
+        File file = pending.file;
+        if (file == null) return null;
+        final int loadGen = pending.generation;
         Utils.runOnBackgroundThread(() -> {
             Bitmap loaded = null;
             try {
@@ -580,18 +608,11 @@ public final class LyricsBackgroundStyle {
             }
             Bitmap result = loaded;
             Utils.runOnMainThread(() -> {
-                synchronized (store) {
-                    store.loadInFlight = false;
-                    if (store.generation.get() != loadGen) {
-                        if (result != null && !result.isRecycled()) {
-                            result.recycle();
-                        }
-                        return;
-                    }
+                if (!store.finishLoad(loadGen, result)) {
                     if (result != null && !result.isRecycled()) {
-                        store.cached = result;
+                        result.recycle();
                     }
-                    store.loadAttempted = true;
+                    return;
                 }
                 if (result != null) {
                     notifyStyleChanged();
@@ -628,12 +649,7 @@ public final class LyricsBackgroundStyle {
                 }
             }
             Files.move(tmp.toPath(), target.toPath(), StandardCopyOption.REPLACE_EXISTING);
-            synchronized (store) {
-                store.generation.incrementAndGet();
-                store.cached = decoded;
-                store.loadAttempted = true;
-                store.loadInFlight = false;
-            }
+            store.reset(decoded, true);
             return true;
         } catch (Exception ex) {
             Logger.printException(() -> "Failed persisting custom background photo", ex);
@@ -652,12 +668,7 @@ public final class LyricsBackgroundStyle {
         }
         try {
             Files.copy(src.toPath(), dst.toPath(), StandardCopyOption.REPLACE_EXISTING);
-            synchronized (FULLSCREEN_PHOTO) {
-                FULLSCREEN_PHOTO.generation.incrementAndGet();
-                FULLSCREEN_PHOTO.cached = null;
-                FULLSCREEN_PHOTO.loadAttempted = false;
-                FULLSCREEN_PHOTO.loadInFlight = false;
-            }
+            FULLSCREEN_PHOTO.reset(null, false);
             return true;
         } catch (Exception ex) {
             Logger.printException(() -> "Failed copying panel photo to fullscreen slot", ex);
@@ -670,12 +681,7 @@ public final class LyricsBackgroundStyle {
     }
 
     private static void clearPhoto(@Nullable Context context, PhotoStore store) {
-        synchronized (store) {
-            store.generation.incrementAndGet();
-            store.cached = null;
-            store.loadAttempted = true;
-            store.loadInFlight = false;
-        }
+        store.reset(null, true);
         File file = photoFile(context, store);
         if (file != null && file.exists()) {
             Utils.deleteQuietly(file);
@@ -753,7 +759,7 @@ public final class LyricsBackgroundStyle {
         return sample;
     }
 
-    /** Centre-crops a bitmap to the view bounds with a dark readability scrim. */
+    /** Center-crops a bitmap to the view bounds with a dark readability scrim. */
     private static final class CenterCropDrawable extends Drawable {
         private final Bitmap bitmap;
         private final boolean withScrim;
@@ -765,7 +771,7 @@ public final class LyricsBackgroundStyle {
         }
 
         @Override
-        public void draw(Canvas canvas) {
+        public void draw(@NonNull Canvas canvas) {
             if (bitmap.isRecycled()) return;
             Rect bounds = getBounds();
             int bw = bitmap.getWidth();
@@ -805,6 +811,7 @@ public final class LyricsBackgroundStyle {
             paint.setColorFilter(colorFilter);
         }
 
+        @Deprecated
         @Override
         public int getOpacity() {
             return PixelFormat.OPAQUE;

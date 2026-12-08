@@ -42,7 +42,7 @@ import app.morphe.extension.shared.ui.Dim;
 
 /**
  * Dedicated settings preference for customizing the lyrics panel and fullscreen background
- * (shared or per-surface) independently from Share Card exports, with live preview.
+ * (shared or per-surface) independently of Share Card exports, with live preview.
  */
 @SuppressWarnings({"unused", "deprecation"})
 public class LyricsBackgroundPreference extends Preference {
@@ -400,7 +400,7 @@ public class LyricsBackgroundPreference extends Preference {
 
             int resolvedSolid = resolveDraftSolidColor(activeDraft.colorSlot, activeDraft.customColor);
             boolean useDynamicBlur = current == StyleOption.DYNAMIC
-                    || (current == StyleOption.COVER && !LyricsBackgroundStyle.hasAvailableArtwork());
+                    || (current == StyleOption.COVER && LyricsBackgroundStyle.isArtworkUnavailable());
             Drawable previewBg = useDynamicBlur
                     ? null
                     : LyricsBackgroundStyle.createPanelPreviewDrawable(
@@ -609,7 +609,7 @@ public class LyricsBackgroundPreference extends Preference {
                 updateSummary();
                 if (anyFailedPhoto) {
                     Utils.showToastLong(str("morphe_music_lyrics_share_photo_failed"));
-                } else if (anySavedPhoto) {
+                } else {
                     Utils.showToastShort(str("morphe_music_lyrics_panel_bg_photo_applied"));
                 }
             });

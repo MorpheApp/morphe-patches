@@ -155,7 +155,7 @@ public class LyricsBackgroundStyleTest {
 
         LyricsBackgroundStyle.saveSurfaceMode(false, BackgroundMode.CUSTOM_IMAGE);
         assertTrue(LyricsBackgroundStyle.usesSurfaceBlurMeshFallback(false, null, null));
-        assertFalse(LyricsBackgroundStyle.shouldShowSurfaceDynamicBlur(false, null, null));
+        assertFalse(LyricsBackgroundStyle.shouldShowSurfaceDynamicBlur(false, null));
     }
 
     @Test

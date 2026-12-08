@@ -59,7 +59,7 @@ import app.morphe.extension.youtube.shared.NavigationBar;
 import app.morphe.extension.youtube.shared.PlayerType;
 
 /**
- * Spreads a glow of the main color of the images of a page from its top, as the You tab does
+ * Spreads a glow of the main color of the images of a page from its top, as the 'You' tab does
  * with the color of the avatar.
  * <p>
  * Feed pages (home, subscriptions) take the color of the thumbnails near the top of the screen,
@@ -241,6 +241,7 @@ public final class PageAmbientColors {
      * The app gives the status bar of some pages, as those of a channel, the page color. Over a
      * glowing page it is transparent, and the window background under it shows the glow.
      */
+    @SuppressWarnings("deprecation")
     private static void updateStatusBar(boolean glow) {
         try {
             Activity activity = Utils.getActivity();
@@ -297,7 +298,7 @@ public final class PageAmbientColors {
         final int pageTop = bandLocation[1];
         View window = root.getRootView();
         // The view that darkens the status bar is not drawn while a page glows:
-        // the glow of the page, or of the views around it, shows there.
+        // the glow of the page, or of the surrounding views, shows there.
         View statusBar = STATUS_BAR_VIEW_ID == 0 ? null : window.findViewById(STATUS_BAR_VIEW_ID);
         if (statusBar != null) {
             Drawable background = statusBar.getBackground();
@@ -333,7 +334,7 @@ public final class PageAmbientColors {
                 if (overlay != null) {
                     // A view over the page, as the one that covers the window while the app
                     // starts, is drawn with the whole glow.
-                    if (!isDrawnAfter(view, root)) setOutsidePage(overlay);
+                    if (isNotDrawnAfter(view, root)) setOutsidePage(overlay);
                     view.setBackground(overlay);
                     aroundViews.put(view, Boolean.TRUE);
                 }
@@ -346,8 +347,8 @@ public final class PageAmbientColors {
         }
     }
 
-    /** @return If the view is drawn after the page, over it, in the order of their common parent. */
-    private static boolean isDrawnAfter(View view, View root) {
+    /** @return If the view is not drawn after the page, in the order of their common parent. */
+    private static boolean isNotDrawnAfter(View view, View root) {
         List<View> rootPath = new ArrayList<>();
         for (View v = root; v != null; v = v.getParent() instanceof View parent ? parent : null) {
             rootPath.add(v);
@@ -357,10 +358,10 @@ public final class PageAmbientColors {
              child = v, v = v.getParent() instanceof View parent ? parent : null) {
             final int index = rootPath.indexOf(v);
             if (index > 0 && v instanceof ViewGroup group) {
-                return group.indexOfChild(child) > group.indexOfChild(rootPath.get(index - 1));
+                return group.indexOfChild(child) <= group.indexOfChild(rootPath.get(index - 1));
             }
         }
-        return false;
+        return true;
     }
 
     /** Those the app gave a background again are drawn with the glow again. */
@@ -380,7 +381,7 @@ public final class PageAmbientColors {
             }
             Drawable overlay = PageLight.overlayFor(view, background, ThemeUtils.getAppBackgroundColor(), false);
             if (overlay != null) {
-                if (!isDrawnAfter(view, root)) setOutsidePage(overlay);
+                if (isNotDrawnAfter(view, root)) setOutsidePage(overlay);
                 view.setBackground(overlay);
             }
         }
@@ -432,7 +433,7 @@ public final class PageAmbientColors {
 
     /**
      * A tab of the navigation bar that is not a feed was selected, and its page is not given yet.
-     * The page left stops glowing at once, as the You tab shows a glow of its own.
+     * The page left stops glowing at once, as the 'You' tab shows a glow of its own.
      */
     private static volatile boolean navigatingAway;
 
@@ -467,7 +468,7 @@ public final class PageAmbientColors {
     private static volatile Page shownPage = Page.NONE;
 
     /**
-     * @return If the page shown glows. Other pages, such as the You tab, keep the top bar of the theme.
+     * @return If the page shown glows. Other pages, such as the 'You' tab, keep the top bar of the theme.
      */
     public static boolean isShownPageLit() {
         return ENABLED && !navigatingAway && shownPage != Page.NONE;
@@ -553,7 +554,7 @@ public final class PageAmbientColors {
             PageLight light = lights.get(view);
             if (light == null) {
                 if (page == Page.NONE) return;
-                // A page in a page, such as a tab, shows the glow of the page around it.
+                // A page in a page, such as a tab, shows the glow of the surrounding page.
                 if (isInsideLitPage(view)) return;
                 light = new PageLight(view);
                 lights.put(view, light);
@@ -876,7 +877,10 @@ public final class PageAmbientColors {
         private final Object firstSamplesToken = new Object();
         private final Runnable sampleRunnable = this::sample;
         private final ViewTreeObserver.OnGlobalLayoutListener layoutListener = this::onLayout;
-        private final ViewTreeObserver.OnPreDrawListener preDrawListener = this::onPreDraw;
+        private final ViewTreeObserver.OnPreDrawListener preDrawListener = () -> {
+            onPreDraw();
+            return true;
+        };
         private final ViewTreeObserver.OnScrollChangedListener scrollListener = this::onScrolled;
         private boolean listening;
         private final int[] location = new int[2];
@@ -995,10 +999,10 @@ public final class PageAmbientColors {
          * when the page starts to scroll. They are drawn with the glow over them again before
          * the frame is drawn.
          */
-        private boolean onPreDraw() {
+        private void onPreDraw() {
             try {
                 View root = rootRef.get();
-                if (root == null || !isLit() || !isCurrent() || !root.isShown()) return true;
+                if (root == null || !isLit() || !isCurrent() || !root.isShown()) return;
                 updateStatusBar(true);
                 rewrapAroundViews(root);
                 // When the app starts, the toolbar can be made after the page.
@@ -1029,7 +1033,6 @@ public final class PageAmbientColors {
             } catch (Exception ex) {
                 Logger.printException(() -> "onPreDraw failure", ex);
             }
-            return true;
         }
 
         private final Runnable scrollSampleRunnable = () -> {
@@ -1583,6 +1586,7 @@ public final class PageAmbientColors {
             if (original != null) original.setColorFilter(colorFilter);
         }
 
+        @Deprecated
         @Override
         public int getOpacity() {
             return PixelFormat.TRANSLUCENT;
@@ -1612,7 +1616,7 @@ public final class PageAmbientColors {
     /**
      * A view that is given a new background clears the callback of its old one, which the wrapper
      * still draws. Without it, a change the app makes to the old background, such as the status bar
-     * of the You tab that becomes opaque when scrolled, would not redraw the view.
+     * of the 'You' tab that becomes opaque when scrolled, would not redraw the view.
      */
     private static void keepCallback(@Nullable Drawable original, Drawable.Callback wrapper) {
         if (original != null && original.getCallback() != wrapper) {
@@ -1758,6 +1762,7 @@ public final class PageAmbientColors {
         public void setColorFilter(@Nullable ColorFilter colorFilter) {
         }
 
+        @Deprecated
         @Override
         public int getOpacity() {
             return PixelFormat.TRANSLUCENT;
@@ -1886,7 +1891,7 @@ public final class PageAmbientColors {
     private static final class ColorLight extends ColorDrawable implements Overlay, Drawable.Callback {
         private final WeakReference<View> viewRef;
         @Nullable
-        private ColorDrawable original;
+        private final ColorDrawable original;
         final boolean opaque;
         boolean outsidePage;
         /** Draws nothing while a page glows. */
@@ -2071,6 +2076,7 @@ public final class PageAmbientColors {
             if (original != null) original.setColorFilter(colorFilter);
         }
 
+        @Deprecated
         @Override
         public int getOpacity() {
             return PixelFormat.TRANSLUCENT;

@@ -82,7 +82,7 @@ public final class TrackDuetSwapStore {
         MEMORY_SWAPS.clear();
         SharedPreferences prefs = TrackLruPrefs.open(PREFS_NAME);
         if (prefs != null) {
-            prefs.edit().clear().commit();
+            prefs.edit().clear().apply();
         }
     }
 

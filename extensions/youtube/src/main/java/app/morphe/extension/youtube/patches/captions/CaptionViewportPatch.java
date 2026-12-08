@@ -18,6 +18,7 @@ import android.text.Layout;
 import android.text.Spanned;
 import android.text.style.ParagraphStyle;
 import android.text.style.ReplacementSpan;
+import android.util.DisplayMetrics;
 import android.util.TypedValue;
 import android.view.SurfaceView;
 import android.view.TextureView;
@@ -329,7 +330,7 @@ public final class CaptionViewportPatch {
 
     private static Bounds resolveBounds(View player, ViewGroup viewport, double aspect) {
         if (Build.VERSION.SDK_INT < Build.VERSION_CODES.Q) return unavailable("android-9-or-older");
-        if (!(player instanceof FullscreenVideoScalePatch.PlayerViewInterface videoPlayer)) {
+        if (!(player instanceof FullscreenVideoScalePatch.PlayerViewInterface playerView)) {
             return unavailable("missing-watch-player");
         }
         Rect clip = sharedPlayerClip(player, viewport);
@@ -339,7 +340,7 @@ public final class CaptionViewportPatch {
         Bounds content = transformedVideo;
         String source = "morphe-transform";
         if (content == null) {
-            View renderer = videoPlayer.patch_getVideoView();
+            View renderer = playerView.patch_getVideoView();
             if (renderer == null || !renderer.isShown() || !isDescendant(renderer, player)) {
                 return unavailable("missing-video-renderer");
             }
@@ -518,12 +519,17 @@ public final class CaptionViewportPatch {
                     presenter.getMeasuredWidth(), presenter.getMeasuredHeight(), scale);
             float sp = Build.VERSION.SDK_INT >= 34
                     ? TypedValue.deriveDimension(TypedValue.COMPLEX_UNIT_SP, pixels, metrics)
-                    : pixels / metrics.scaledDensity;
+                    : legacyPixelsToSp(pixels, metrics);
             return Float.isFinite(sp) && sp > 0 ? sp : size;
         } catch (Exception ex) {
             Logger.printException(() -> "publisherFontSize fallback", ex);
             return size;
         }
+    }
+
+    @SuppressWarnings("deprecation")
+    private static float legacyPixelsToSp(float pixels, DisplayMetrics metrics) {
+        return pixels / metrics.scaledDensity;
     }
 
     private static boolean isCaptionPictureInPicture() {
