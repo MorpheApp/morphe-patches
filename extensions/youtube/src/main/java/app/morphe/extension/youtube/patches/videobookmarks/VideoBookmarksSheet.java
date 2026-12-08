@@ -201,7 +201,18 @@ public final class VideoBookmarksSheet {
 
     private View createVideoRow(Video video) {
         LinearLayout row = SearchResultsSheet.createRowContainer(context);
-        row.setOnClickListener(view -> open(video.videoId, 0));
+        row.setOnClickListener(view -> {
+            // The videos are listed by their last bookmark, which is where the video opens.
+            long createdMillis = -1;
+            long timeMillis = 0;
+            for (Bookmark bookmark : video.bookmarks) {
+                if (bookmark.createdMillis > createdMillis) {
+                    createdMillis = bookmark.createdMillis;
+                    timeMillis = bookmark.timeMillis;
+                }
+            }
+            open(video.videoId, timeMillis);
+        });
 
         ImageView thumbnail = SearchResultsSheet.createThumbnailView(context);
         LinearLayout.LayoutParams thumbnailParams =
