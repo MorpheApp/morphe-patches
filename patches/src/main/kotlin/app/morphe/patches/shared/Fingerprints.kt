@@ -117,6 +117,23 @@ internal object MediaSessionSetMetadataFingerprint : Fingerprint(
     )
 )
 
+// The media session compat method that hands the app's callback and its handler to the
+// platform session. The callback is the first argument of the platform call.
+internal object MediaSessionSetCallbackFingerprint : Fingerprint(
+    returnType = "V",
+    parameters = listOf("L", "Landroid/os/Handler;"),
+    filters = listOf(
+        methodCall(
+            definingClass = "Landroid/media/session/MediaSession;",
+            name = "setCallback",
+            parameters = listOf(
+                "Landroid/media/session/MediaSession\$Callback;",
+                "Landroid/os/Handler;"
+            )
+        )
+    )
+)
+
 internal object MediaSessionSetPlaybackStateFingerprint : Fingerprint(
     filters = listOf(
         // Extension classes also set the playback state, but have no callbacks to notify.
