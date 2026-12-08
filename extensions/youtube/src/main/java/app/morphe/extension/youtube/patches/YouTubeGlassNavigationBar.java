@@ -548,8 +548,11 @@ public final class YouTubeGlassNavigationBar {
                 ViewGroup.LayoutParams barParams = pivotBar.getLayoutParams();
                 final int addedRoom = Math.max(getSystemButtonsRoom(pivotBar),
                         seenAppRoomKnown && pivotBar.getPaddingBottom() == seenAppRoomPadding ? seenAppRoom : 0);
+                // The app can round the room it adds differently from the room known, see updateSeenAppRoom(),
+                // so a height that misses the full height by no more than that is the full height. Otherwise,
+                // depending on the density, the bar would always seem animated, and the capsule never laid out.
                 final boolean heightAnimated = baseHeight > 0 && barParams != null && barParams.height >= 0
-                        && barParams.height < baseHeight + addedRoom;
+                        && barParams.height < baseHeight + addedRoom - SEEN_ROOM_TOLERANCE;
 
                 Drawable background = pivotBar.getBackground();
                 if (heightAnimated || GlassNavigationBarLayout.isHorizontalBottomBar(pivotBar)) {
