@@ -543,6 +543,14 @@ public final class MinimalMiniplayerPatch {
                     public boolean onTouch(View view, MotionEvent event) {
                         if (event.getActionMasked() == MotionEvent.ACTION_DOWN) {
                             held = PlayerType.getCurrent() == PlayerType.WATCH_WHILE_SLIDING_MINIMIZED_MAXIMIZED;
+                            if (!held && view.isClickable()) {
+                                // A clickable view takes the touch even when this lets it through. Before 21.39
+                                // YouTube leaves the container over the expanded page, with the size the bar
+                                // gave it, and once the page has shown a panel the container is in front of
+                                // the description, the buttons and the comments. The bar expands through
+                                // performClick(), which does not need it.
+                                view.setClickable(false);
+                            }
                             if (held) {
                                 keepTouchFromParent(view);
                             }
