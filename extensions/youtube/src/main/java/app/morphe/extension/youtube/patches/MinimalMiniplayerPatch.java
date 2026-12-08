@@ -854,11 +854,11 @@ public final class MinimalMiniplayerPatch {
     /**
      * @param atTop Whether the bar rests at the top of the layout instead of the bottom.
      */
+    @SuppressWarnings("deprecation")
     private static void barBoundsFor(Rect resting, boolean atTop) {
         View playerLayout = barPlayerLayout();
 
         // A floating miniplayer keeps a margin to the navigation bar, a docked bar sits against it.
-        // While the navigation bar is away, YouTube's own resting edge is already the right one.
         int dockedBottom = resting.bottom;
 
         View navigationBar = navigationBarRef.get();
@@ -892,6 +892,21 @@ public final class MinimalMiniplayerPatch {
             // Docked against it even when YouTube rests lower. After a recreated activity its
             // resting bounds are still the ones from before the system insets moved everything up.
             dockedBottom = top - origin;
+        } else if (playerLayout != null) {
+            // Without the navigation bar, such as when it is hidden or a rail beside the content,
+            // the bar sits against the bottom of the layout, above the system navigation buttons.
+            // YouTube rests its own miniplayer higher, with a margin of its own.
+            dockedBottom = playerLayout.getHeight();
+
+            WindowInsets insets = playerLayout.getRootWindowInsets();
+            if (insets != null) {
+                final int navigationInset = Build.VERSION.SDK_INT >= Build.VERSION_CODES.R
+                        ? insets.getInsets(WindowInsets.Type.navigationBars()).bottom
+                        : insets.getStableInsetBottom();
+                playerLayout.getLocationInWindow(windowLocation);
+                dockedBottom = Math.min(dockedBottom, playerLayout.getRootView().getHeight()
+                        - navigationInset - windowLocation[1]);
+            }
         }
 
         // Above a snackbar, the margin it keeps above itself is the one between them.
