@@ -879,8 +879,12 @@ public final class MinimalMiniplayerPatch {
         }
 
         // Above a snackbar, the margin it keeps above itself is the one between them.
+        // A keyboard covers the snackbar, so above the keyboard the bar only keeps its own margin.
+        WindowInsets insets = playerLayout == null ? null : playerLayout.getRootWindowInsets();
+        final boolean keyboardShown = Build.VERSION.SDK_INT >= Build.VERSION_CODES.R
+                && insets != null && insets.isVisible(WindowInsets.Type.ime());
         final int bottom = Math.min(dockedBottom, windowBottomFor(playerLayout))
-                - Math.max(BAR_MARGIN, bottomUiHeight);
+                - (keyboardShown ? BAR_MARGIN : Math.max(BAR_MARGIN, bottomUiHeight));
 
         updateBarSpan();
         barBounds.set(barSpan.left + BAR_MARGIN, bottom - BAR_HEIGHT,
