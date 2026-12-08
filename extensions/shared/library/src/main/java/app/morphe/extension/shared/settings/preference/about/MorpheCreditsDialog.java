@@ -1,8 +1,12 @@
 /*
  * A reminder to anyone using any code from this software project:
+ * https://github.com/MorpheApp/morphe-patches
  *
- * Refer to GPLv3 Section 5(d) regarding the preservation of
- * interactive notices such as in-app notices or in-app credits.
+ * Refer to GPLv3 Section 5(d) on your obligations to preserve
+ * interactive notices such as in-app licenses and in-app credits.
+ *
+ * Moving in-app notices outside the app does not satisfy
+ * section 5(d) requirement to preserve notices in-app.
  */
 
 package app.morphe.extension.shared.settings.preference.about;
@@ -10,14 +14,33 @@ package app.morphe.extension.shared.settings.preference.about;
 import static app.morphe.extension.shared.StringRef.str;
 
 import android.content.Context;
+import android.icu.text.DateIntervalFormat;
+import android.icu.text.PluralRules;
+import android.icu.util.DateInterval;
+import android.icu.util.ULocale;
 
 import androidx.annotation.Nullable;
 
+import org.json.JSONArray;
+import org.json.JSONException;
+import org.json.JSONObject;
+
+import java.net.URLEncoder;
+import java.nio.charset.StandardCharsets;
+import java.text.FieldPosition;
+import java.text.NumberFormat;
+import java.time.Instant;
+import java.time.LocalDate;
+import java.time.ZoneOffset;
 import java.util.ArrayList;
 import java.util.HashMap;
 import java.util.LinkedHashMap;
 import java.util.List;
+import java.util.Locale;
 import java.util.Map;
+
+import app.morphe.extension.shared.Logger;
+import app.morphe.extension.shared.settings.BaseSettings;
 
 /**
  * Who wrote the patches: everyone who committed to Morphe, for all time or a recent period, over
@@ -38,6 +61,9 @@ class MorpheCreditsDialog extends AboutWebViewDialog {
             return owner == null ? null : "https://github.com/" + owner + ".png?size=96";
         }
     }
+
+    // The organization the contributor details count commits in.
+    private static final String GITHUB_ORGANIZATION = "MorpheApp";
 
     private static final List<Project> WORKS_LINKS_CURRENT = List.of(
             new Project("Morphe",
@@ -73,8 +99,11 @@ class MorpheCreditsDialog extends AboutWebViewDialog {
 
     /**
      * A period the contributors are listed for, picked from a menu in the header.
+     *
+     * @param contributions What each contributor committed in the period, by name.
      */
-    private record Period(String label, List<AboutRoutes.Person> contributors) {
+    private record Period(String label, List<AboutRoutes.Person> contributors,
+                          Map<String, AboutRoutes.Contribution> contributions) {
     }
 
     /**
@@ -164,9 +193,164 @@ class MorpheCreditsDialog extends AboutWebViewDialog {
             })();</script>
             """;
 
-    private static void addPeriod(List<Period> periods, String labelKey, List<AboutRoutes.Person> contributors) {
+    /**
+     * Opens the card of what someone committed in the period picked when their picture is tapped,
+     * and closes it on a tap anywhere else, on a change of period and as the screen turns. Someone
+     * with nothing to show for the period opens their page as before. The card is filled in with
+     * text only, from {@code CONTRIBUTIONS}, which the page sets: for each period, by name,
+     * {range, commits, summary}.
+     */
+    private static final String CONTRIBUTION_SCRIPT = """
+            <script>(function () {
+                var MARGIN = 12;
+                var GAP = 8;
+                var ARROW_INSET = 22;
+                var reduceMotion = window.matchMedia('(prefers-reduced-motion: reduce)');
+                var card = document.querySelector('.contribution');
+                var arrow = card.querySelector('.contribution-arrow');
+                var grid = document.querySelector('.period-list .people-grid');
+                var current = null;
+
+                function contributionOf(person) {
+                    var checked = document.querySelector('.period-input:checked');
+                    var period = CONTRIBUTIONS[checked ? Number(checked.id.substring('period-'.length)) : 0];
+                    var login = person.getAttribute('data-login');
+                    return period && Object.prototype.hasOwnProperty.call(period, login) ? period[login] : null;
+                }
+
+                function setText(selector, text) {
+                    var element = card.querySelector(selector);
+                    element.textContent = text || '';
+                    return element;
+                }
+
+                function fill(person, contribution) {
+                    var avatar = person.querySelector('.avatar').cloneNode(true);
+                    avatar.style.animationDelay = '';
+                    card.querySelector('.contribution-avatar').replaceChildren(avatar);
+                    var login = person.getAttribute('data-login');
+                    setText('.contribution-name', login);
+                    card.setAttribute('aria-label', login);
+                    setText('.contribution-range', contribution.range).hidden = !contribution.range;
+                    setText('.contribution-commits', contribution.commits).setAttribute('href', contribution.commitsUrl);
+                    var summary = card.querySelector('.contribution-summary');
+                    summary.replaceChildren();
+                    contribution.summary.forEach(function (line) {
+                        var item = document.createElement('li');
+                        item.textContent = line;
+                        summary.appendChild(item);
+                    });
+                    summary.hidden = contribution.summary.length === 0;
+                    card.querySelector('.contribution-profile').setAttribute('href', person.getAttribute('href'));
+                }
+
+                // Under the person, or over them if there is more room there, pointing at their picture.
+                function place(person) {
+                    var target = person.getBoundingClientRect();
+                    var picture = person.querySelector('.avatar').getBoundingClientRect();
+                    var width = card.offsetWidth;
+                    var height = card.offsetHeight;
+                    var viewWidth = document.documentElement.clientWidth;
+                    var top = document.querySelector('.list-header').getBoundingClientRect().bottom;
+                    var bottom = document.querySelector('.footer').getBoundingClientRect().top;
+                    var spaceBelow = bottom - target.bottom - GAP;
+                    var spaceAbove = picture.top - GAP - top;
+                    var below = spaceBelow >= height || spaceBelow >= spaceAbove;
+                    var center = picture.left + picture.width / 2;
+                    var left = Math.max(MARGIN, Math.min(viewWidth - MARGIN - width, center - width / 2));
+                    var cardTop = below ? target.bottom + GAP : picture.top - GAP - height;
+                    var arrowLeft = Math.max(ARROW_INSET, Math.min(width - ARROW_INSET, center - left));
+
+                    card.classList.toggle('above', !below);
+                    card.style.left = (left + window.scrollX) + 'px';
+                    card.style.top = (cardTop + window.scrollY) + 'px';
+                    arrow.style.left = arrowLeft + 'px';
+                    card.style.transformOrigin = arrowLeft + 'px ' + (below ? '0' : '100%');
+
+                    // A card taller than the room on either side scrolls the list until it is all in view.
+                    var overflow = below ? cardTop + height - (bottom - MARGIN) : top + MARGIN - cardTop;
+                    if (overflow > 0) {
+                        window.scrollBy({
+                            top: below ? overflow : -overflow,
+                            behavior: reduceMotion.matches ? 'auto' : 'smooth'
+                        });
+                    }
+                }
+
+                function open(person, contribution) {
+                    if (current) current.classList.remove('selected');
+                    current = person;
+                    person.classList.add('selected');
+                    grid.classList.add('focused');
+                    fill(person, contribution);
+                    card.hidden = false;
+                    place(person);
+                    if (reduceMotion.matches) return;
+                    card.animate([
+                        { opacity: 0, transform: 'scale(0.9)' },
+                        { opacity: 1, transform: 'none' }
+                    ], { duration: 200, easing: 'cubic-bezier(0.2, 0.9, 0.3, 1.05)' });
+                }
+
+                function close(animate) {
+                    if (!current) return;
+                    current.classList.remove('selected');
+                    current = null;
+                    grid.classList.remove('focused');
+                    if (!animate || reduceMotion.matches) {
+                        card.hidden = true;
+                        return;
+                    }
+                    card.animate([
+                        { opacity: 1 },
+                        { opacity: 0, transform: 'scale(0.96)' }
+                    ], { duration: 120, easing: 'ease-in' }).onfinish = function () {
+                        // Someone else may have been opened while this one was closing.
+                        if (!current) card.hidden = true;
+                    };
+                }
+
+                // Taps are taken before they reach a link, so a tap past the open card only closes it.
+                document.addEventListener('click', function (event) {
+                    // Taken by the menu of periods.
+                    if (event.defaultPrevented || card.contains(event.target)) return;
+
+                    var person = event.target.closest('.person');
+                    var contribution = person && grid.contains(person) ? contributionOf(person) : null;
+                    if (contribution) {
+                        event.preventDefault();
+                        event.stopPropagation();
+                        if (person === current) {
+                            close(true);
+                        } else {
+                            open(person, contribution);
+                        }
+                    } else if (current) {
+                        event.preventDefault();
+                        event.stopPropagation();
+                        close(true);
+                    }
+                }, true);
+
+                document.querySelectorAll('.period-input').forEach(function (input) {
+                    input.addEventListener('change', function () {
+                        close(false);
+                    });
+                });
+                window.addEventListener('resize', function () {
+                    close(false);
+                });
+            })();</script>
+            """;
+
+    /**
+     * @param contributions What each contributor committed in the period, by name. Empty if the
+     *                      API does not say.
+     */
+    private static void addPeriod(List<Period> periods, String labelKey, List<AboutRoutes.Person> contributors,
+                                  Map<String, AboutRoutes.Contribution> contributions) {
         // A period with no one in it, or that the API does not serve, is not offered.
-        if (!contributors.isEmpty()) periods.add(new Period(str(labelKey), contributors));
+        if (!contributors.isEmpty()) periods.add(new Period(str(labelKey), contributors, contributions));
     }
 
     private static String createDialogHtml(Context context, @Nullable AboutRoutes.People people) {
@@ -175,9 +359,13 @@ class MorpheCreditsDialog extends AboutWebViewDialog {
 
         List<Period> periods = new ArrayList<>();
         if (people != null) {
-            addPeriod(periods, "morphe_settings_about_contributors_all_time", people.contributors());
-            addPeriod(periods, "morphe_settings_about_contributors_6_months", people.contributors6Months());
-            addPeriod(periods, "morphe_settings_about_contributors_3_months", people.contributors3Months());
+            Map<String, Map<String, AboutRoutes.Contribution>> contributions = people.contributions();
+            addPeriod(periods, "morphe_settings_about_contributors_all_time", people.contributors(),
+                    contributions.getOrDefault(AboutRoutes.PERIOD_ALL_TIME, Map.of()));
+            addPeriod(periods, "morphe_settings_about_contributors_6_months", people.contributors6Months(),
+                    contributions.getOrDefault(AboutRoutes.PERIOD_6_MONTHS, Map.of()));
+            addPeriod(periods, "morphe_settings_about_contributors_3_months", people.contributors3Months(),
+                    contributions.getOrDefault(AboutRoutes.PERIOD_3_MONTHS, Map.of()));
         }
 
         String icon = AboutDialogStyle.linkIcon(MorpheAboutPreference.CREDITS_LINK_PLACEHOLDER_URL);
@@ -260,6 +448,102 @@ class MorpheCreditsDialog extends AboutWebViewDialog {
         if (size > 1) {
             html.append(PERIOD_SCRIPT);
         }
+
+        appendContributions(html, periods);
+    }
+
+    /**
+     * Appends the card of what someone committed, see {@link #CONTRIBUTION_SCRIPT}, if the API
+     * says what anyone committed.
+     */
+    private static void appendContributions(StringBuilder html, List<Period> periods) {
+        if (periods.stream().allMatch(period -> period.contributions().isEmpty())) return;
+
+        String data;
+        try {
+            data = contributionsJson(periods).toString();
+        } catch (JSONException ex) {
+            Logger.printException(() -> "Could not write the contributions", ex);
+            return;
+        }
+
+        html.append("<div class=\"contribution\" role=\"dialog\" hidden>")
+                .append("<span class=\"contribution-arrow\"></span>")
+                .append("<div class=\"contribution-head\"><div class=\"contribution-avatar\"></div>")
+                .append("<div class=\"contribution-title\"><div class=\"contribution-name\"></div>")
+                .append("<div class=\"contribution-range\"></div></div>")
+                .append("<a class=\"contribution-commits\" href=\"\"></a></div>")
+                .append("<ul class=\"contribution-summary\"></ul>")
+                .append("<a class=\"contribution-profile\" href=\"\"><span class=\"item-icon\">")
+                .append(AboutDialogStyle.linkIcon("https://github.com/"))
+                .append("</span><span>").append(str("morphe_settings_about_contributor_profile")).append("</span>")
+                .append(AboutDialogStyle.chevron())
+                .append("</a></div>");
+
+        // The JSON escapes every slash, so nothing in it can end the script early.
+        html.append("<script>var CONTRIBUTIONS = ").append(data).append(";</script>")
+                .append(CONTRIBUTION_SCRIPT);
+    }
+
+    /**
+     * @return For each period, by name, what someone committed as it is shown, in the language of
+     *         the app: {range, commits, summary}.
+     */
+    private static JSONArray contributionsJson(List<Period> periods) throws JSONException {
+        Locale locale = BaseSettings.MORPHE_LANGUAGE.get().getLocale();
+        NumberFormat numbers = NumberFormat.getIntegerInstance(locale);
+        PluralRules plurals = PluralRules.forLocale(locale);
+        DateIntervalFormat months = DateIntervalFormat.getInstance("yMMM", ULocale.forLocale(locale));
+
+        JSONArray json = new JSONArray();
+        for (Period period : periods) {
+            JSONObject byLogin = new JSONObject();
+            for (AboutRoutes.Person person : period.contributors()) {
+                AboutRoutes.Contribution contribution = period.contributions().get(person.name());
+                if (contribution == null) continue;
+
+                final int commits = contribution.commits();
+                String commitsKey = PluralRules.KEYWORD_ONE.equals(plurals.select(commits))
+                        ? "morphe_settings_about_contributor_commits_one"
+                        : "morphe_settings_about_contributor_commits";
+                JSONObject entry = new JSONObject()
+                        .put("commits", str(commitsKey, numbers.format(commits)))
+                        .put("commitsUrl", commitsUrl(person.name(), contribution))
+                        .put("summary", new JSONArray(contribution.summary()));
+                if (contribution.first() != null && contribution.latest() != null) {
+                    DateInterval interval = new DateInterval(contribution.first().toEpochMilli(),
+                            contribution.latest().toEpochMilli());
+                    entry.put("range", months.format(interval, new StringBuffer(), new FieldPosition(0)).toString());
+                }
+                byLogin.put(person.name(), entry);
+            }
+            json.put(byLogin);
+        }
+        return json;
+    }
+
+    /**
+     * @return A search of GitHub for the commits of the login in the repositories of the period,
+     *         from the day of its first commit. GitHub searches default branches only, so it
+     *         does not find commits that are only on a dev branch yet.
+     */
+    static String commitsUrl(String login, AboutRoutes.Contribution contribution) {
+        StringBuilder query = new StringBuilder("author:").append(login);
+        Instant first = contribution.first();
+        if (first != null) {
+            // A day early, as GitHub dates a commit in the time zone it was made in.
+            query.append(" author-date:>=")
+                    .append(LocalDate.ofInstant(first, ZoneOffset.UTC).minusDays(1));
+        }
+        if (contribution.repos().isEmpty()) {
+            query.append(" org:").append(GITHUB_ORGANIZATION);
+        } else {
+            for (String repo : contribution.repos()) {
+                query.append(" repo:").append(GITHUB_ORGANIZATION).append('/').append(repo);
+            }
+        }
+        return "https://github.com/search?q=" + URLEncoder.encode(query.toString(), StandardCharsets.UTF_8)
+                + "&type=commits&s=author-date&o=desc";
     }
 
     /**
@@ -284,7 +568,9 @@ class MorpheCreditsDialog extends AboutWebViewDialog {
 
         html.append("<div class=\"section period-list\"><div class=\"people-grid\">");
         for (AboutRoutes.Person person : everyone.values()) {
-            StringBuilder attributes = new StringBuilder(" data-places=\"");
+            StringBuilder attributes = new StringBuilder(" data-login=\"")
+                    .append(AboutDialogStyle.escapeHtml(person.name()))
+                    .append("\" data-places=\"");
             for (int i = 0; i < size; i++) {
                 if (i > 0) attributes.append(',');
                 attributes.append(placesByPeriod.get(i).getOrDefault(person.url(), -1));
