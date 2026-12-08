@@ -436,6 +436,12 @@ public class DisableAutoFeedRefreshPatch {
                     || shownPage instanceof NavigationBar.SearchResultsPage
                     || (page instanceof ShortsPaneFragment && isKeptBrowsePage(shownPage, HISTORY_BROWSE_ID)));
 
+            if (hiddenIndex < 0) {
+                // The back button the toolbar shows is the one of the page opened, even if the toolbar
+                // has not yet removed the back button of the previous page.
+                NavigationBar.pageOpened();
+            }
+
             if (hiddenIndex >= 0) {
                 // The pages hidden after it were opened from it.
                 for (int i = hiddenPages.size() - 1; i > hiddenIndex; i--) {
@@ -451,7 +457,11 @@ public class DisableAutoFeedRefreshPatch {
                 }
                 transaction.patch_show(pageShown);
                 // The back button of the previous page stays a moment after the page sets its toolbar buttons.
-                transaction.patch_runOnCommit(NavigationBar::keptPageShown);
+                // Only Home and Subscriptions show no back button. The other kept pages show their own back button,
+                // and the toolbar shows every back button in the same view, so it is not the one of the previous page.
+                if (isKeptBrowsePage(pageShown, HOME_BROWSE_ID) || isKeptBrowsePage(pageShown, SUBSCRIPTIONS_BROWSE_ID)) {
+                    transaction.patch_runOnCommit(NavigationBar::keptPageShown);
+                }
                 // The hooks of the page that is opened run first, as when the page is created.
                 if (pageShown instanceof NavigationBar.BrowsePage browsePage) {
                     transaction.patch_runOnCommit(browsePage::patch_showBrowseId);

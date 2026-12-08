@@ -312,7 +312,8 @@ public final class NavigationBar {
             };
 
     /**
-     * Called when a page that was kept is shown again (see DisableAutoFeedRefreshPatch).
+     * Called when a kept page that shows no back button, Home or Subscriptions, is shown again
+     * (see DisableAutoFeedRefreshPatch).
      * The page sets its toolbar buttons at once, but the toolbar removes the back button of the previous page
      * later, so until then the back button is not the one of the shown page.
      */
@@ -322,6 +323,13 @@ public final class NavigationBar {
             previousPageBackButtonRef = new WeakReference<>(backButton);
             backButton.addOnAttachStateChangeListener(previousPageBackButtonRemovedListener);
         }
+    }
+
+    /**
+     * Called when a page is opened, and not a kept page shown again (see DisableAutoFeedRefreshPatch).
+     */
+    public static void pageOpened() {
+        previousPageBackButtonRef = new WeakReference<>(null);
     }
 
     /**
