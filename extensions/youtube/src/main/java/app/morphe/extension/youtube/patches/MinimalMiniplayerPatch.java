@@ -260,6 +260,14 @@ public final class MinimalMiniplayerPatch {
     private static boolean slideClipped;
 
     /**
+     * Whether the player slides between the expanded player and the bar. A video that opens slides the
+     * player in as well, from wherever YouTube starts it, such as the thumbnail that was tapped.
+     */
+    private static boolean barSlide;
+    @Nullable
+    private static PlayerType lastPlayerType;
+
+    /**
      * The height of the player while it is expanded, where a drag down starts from.
      */
     private static int expandedPlayerHeight;
@@ -565,9 +573,17 @@ public final class MinimalMiniplayerPatch {
 
             if (!listenersInstalled) {
                 listenersInstalled = true;
+                lastPlayerType = PlayerType.getCurrent();
 
                 PlayerType.getOnChange().addObserver((PlayerType type) -> {
                     final boolean minimized = type == PlayerType.WATCH_WHILE_MINIMIZED;
+
+                    // Taken in the order the type changes, before the change is handled on the main thread.
+                    if (type == PlayerType.WATCH_WHILE_SLIDING_MINIMIZED_MAXIMIZED) {
+                        barSlide = lastPlayerType == PlayerType.WATCH_WHILE_MAXIMIZED
+                                || lastPlayerType == PlayerType.WATCH_WHILE_MINIMIZED;
+                    }
+                    lastPlayerType = type;
 
                     Utils.runOnMainThreadNowOrLater(() -> {
                         // The type is also changed from other threads, so a change can arrive here after
@@ -1974,7 +1990,8 @@ public final class MinimalMiniplayerPatch {
     private static void updateSlide(View watchPlayer) {
         final int width = watchPlayer.getWidth();
         final int height = watchPlayer.getHeight();
-        final boolean sliding = PlayerType.getCurrent() == PlayerType.WATCH_WHILE_SLIDING_MINIMIZED_MAXIMIZED
+        final boolean sliding = barSlide
+                && PlayerType.getCurrent() == PlayerType.WATCH_WHILE_SLIDING_MINIMIZED_MAXIMIZED
                 && height > 0;
 
         if (getCurrentMiniplayerType() == MINIMAL_BAR_2) {
