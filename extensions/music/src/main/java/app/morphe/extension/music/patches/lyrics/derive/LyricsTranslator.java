@@ -214,18 +214,24 @@ public final class LyricsTranslator {
         }
 
         final boolean deepl = ProcessingProviders.DEEPL.equals(provider);
-        if (!deepl && !ProcessingProviders.isAi(provider)) {
+        final boolean onDevice = ProcessingProviders.isOnDevice(provider);
+        if (!deepl && !ProcessingProviders.isAi(provider) && !onDevice) {
             return null;
         }
         final LyricsAiEndpointConfig.Endpoint endpoint = LyricsAiEndpointConfig.effective(
                 LyricsAiEndpointConfig.Feature.TRANSLATION);
+        // The on-device provider has no cloud endpoint; its cache key is derived from the
+        // provider and model name in LyricsCache instead.
+        final String aiModel = onDevice
+                ? app.morphe.extension.assistant.LyricsGenerativeAiBridge.modelName()
+                : endpoint.model();
 
         List<String> aiCached = LyricsCache.getTranslationAI(
                 track, source, language, lines, provider);
         if (hasTranslation(aiCached, lines)) {
             // The cache key includes the model that produced it; DeepL has no model.
             return new ProviderTranslation(sanitizeTranslation(aiCached), false, true,
-                    deepl ? "DeepL" : endpoint.model());
+                    deepl ? "DeepL" : aiModel);
         }
         if (isSameAsSource(aiCached, lines)) {
             return UNCHANGED;

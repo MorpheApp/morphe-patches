@@ -410,7 +410,7 @@ public final class LyricsRomanizer {
         if (ProcessingProviders.ICU.equals(provider)) {
             return romanizeIcu(lyrics, lines, isWordSynced);
         }
-        if (ProcessingProviders.isAi(provider)) {
+        if (ProcessingProviders.isAi(provider) || ProcessingProviders.isOnDevice(provider)) {
             return romanizeAi(provider, track, lyrics, source, lines, isWordSynced,
                     allowTransliteration);
         }
@@ -538,13 +538,16 @@ public final class LyricsRomanizer {
                                              boolean isWordSynced, boolean allowTransliteration) {
         final LyricsAiEndpointConfig.Endpoint endpoint = LyricsAiEndpointConfig.effective(
                 LyricsAiEndpointConfig.Feature.ROMANIZATION);
+        final String aiModel = ProcessingProviders.isOnDevice(provider)
+                ? app.morphe.extension.assistant.LyricsGenerativeAiBridge.modelName()
+                : endpoint.model();
         List<LyricsLine> aiCached = LyricsCache.getRomanizationAI(
                 track, source, lines, provider);
         if (hasUsableRomanization(aiCached, lyrics, allowTransliteration)) {
             // The cache key includes the model that produced it.
             return new ProviderResult(
                     alignIfWordSynced(lyrics, aiCached, isWordSynced),
-                    false, true, endpoint.model(), null);
+                    false, true, aiModel, null);
         }
 
         String prompt = OpenAIClient.renderPrompt(

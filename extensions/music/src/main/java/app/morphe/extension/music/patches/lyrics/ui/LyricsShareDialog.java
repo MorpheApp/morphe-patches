@@ -646,6 +646,7 @@ final class LyricsShareDialog {
                     String extracted = null;
                     String shown = null;
                     List<WeightedWord> weighted = null;
+                    boolean fromOnDevice = false;
                     try {
                         String title = track != null && !track.title().isEmpty()
                                 ? track.title() : (rawTitle != null ? rawTitle : "");
@@ -662,6 +663,10 @@ final class LyricsShareDialog {
                         List<String> cappedLines = capKeywordInput(keywordSource);
                         String cached = LyricsCache.getCardAi(
                                 track, "keyword", language, promptTemplate, cappedLines);
+                        if (cached == null) {
+                            cached = LyricsCache.getCardAi(
+                                    track, "keyword_gemini_nano", language, promptTemplate, cappedLines);
+                        }
                         if (cached != null) {
                             weighted = WordCloudBuilder.parseWeightedKeywords(
                                     WordCloudBuilder.normalizeCachedKeywords(cached), 12);
@@ -671,6 +676,14 @@ final class LyricsShareDialog {
                                     promptTemplate, "keywords", language, title, artist, cappedLines);
                             weighted = OpenAIClient.extractWeightedKeywords(
                                     endpoint, prompt, 12);
+                            if (weighted == null || weighted.isEmpty()) {
+                                // Cloud failed: try on-device Gemini Nano as a last resort.
+                                String local = app.morphe.extension.assistant.LyricsGenerativeAiBridge
+                                        .generate(Utils.getContext(), prompt);
+                                weighted = local == null ? null
+                                        : WordCloudBuilder.parseWeightedKeywords(local, 12);
+                                fromOnDevice = weighted != null && !weighted.isEmpty();
+                            }
                         }
                         if (weighted != null && !weighted.isEmpty()) {
                             // Cache one weighted word per line so the round trip never joins
@@ -683,8 +696,9 @@ final class LyricsShareDialog {
                             }
                             extracted = sb.toString();
                             shown = buildHashtagLine(weighted, MAX_CARD_KEYWORDS);
-                            LyricsCache.putCardAi(track, "keyword", language,
-                                    promptTemplate, cappedLines, extracted);
+                            LyricsCache.putCardAi(track,
+                                    fromOnDevice ? "keyword_gemini_nano" : "keyword",
+                                    language, promptTemplate, cappedLines, extracted);
                         }
                     } catch (Throwable ex) {
                         Logger.printException(() -> "Failed to extract share-card keywords", ex);
@@ -986,6 +1000,10 @@ final class LyricsShareDialog {
                     List<String> cappedLines = capKeywordInput(allLyricLines);
                     String cached = LyricsCache.getCardAi(
                             track, "story", language, promptTemplate, cappedLines);
+                    if (cached == null) {
+                        cached = LyricsCache.getCardAi(
+                                track, "story_gemini_nano", language, promptTemplate, cappedLines);
+                    }
                     if (cached != null) {
                         result = StoryAiResult.fromJson(cached);
                     }
@@ -1003,18 +1021,29 @@ final class LyricsShareDialog {
                         String template = promptTemplate.replace("{facts}", factsBlock);
                         String prompt = OpenAIClient.renderPrompt(
                                 template, "story", language, title, artist, cappedLines);
+
+                        boolean fromOnDevice = false;
                         result = OpenAIClient.parseStoryJson(
                                 OpenAIClient.complete(endpoint, prompt), 240);
+                        if (result == null) {
+                            // Cloud failed or returned an unusable story: try on-device Gemini Nano.
+                            String local = app.morphe.extension.assistant.LyricsGenerativeAiBridge
+                                    .generate(Utils.getContext(), prompt);
+                            result = OpenAIClient.parseStoryJson(local, 240);
+                            fromOnDevice = result != null;
+                        }
                         if (result != null) {
                             // No external references: the story is AI interpretation only.
                             String label = facts.sourceLabel().isEmpty()
-                                    ? "AI" : facts.sourceLabel();
+                                    ? (fromOnDevice ? "AI (Gemini Nano)" : "AI")
+                                    : facts.sourceLabel();
                             result = new StoryAiResult(
                                     facts.verified(), result.oneLineHook(),
                                     result.background(), result.lyricStory(),
                                     result.keyMetaphor(), result.moodTags(), label);
-                            LyricsCache.putCardAi(track, "story", language,
-                                    promptTemplate, cappedLines, result.toJson());
+                            LyricsCache.putCardAi(track,
+                                    fromOnDevice ? "story_gemini_nano" : "story",
+                                    language, promptTemplate, cappedLines, result.toJson());
                         }
                     }
                 } catch (Throwable ex) {

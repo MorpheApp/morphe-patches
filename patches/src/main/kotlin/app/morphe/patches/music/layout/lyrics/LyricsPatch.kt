@@ -33,6 +33,7 @@ import app.morphe.patches.music.misc.settings.PreferenceScreen
 import app.morphe.patches.music.misc.settings.settingsPatch
 import app.morphe.patches.music.shared.Constants.COMPATIBILITY_YOUTUBE_MUSIC
 import app.morphe.patches.music.video.information.musicVideoInformationPatch
+import app.morphe.patches.shared.misc.assistant.settingsAssistantManifestPatch
 import app.morphe.patches.shared.misc.litho.filter.addLithoFilter
 import app.morphe.patches.shared.misc.mediasession.addSetMetadataHook
 import app.morphe.patches.shared.misc.mediasession.addSetMetadataWithSessionHook
@@ -88,6 +89,8 @@ val lyricsPatch = patch(
         mediaSessionHookPatch,
         musicVideoInformationPatch,
         versionCheckPatch,
+        // Gemini Nano on-device lyrics need the AICore / network permissions at runtime.
+        settingsAssistantManifestPatch(),
         // The copy, romanize, and jump-to-current buttons need their icons whether
         // the patches that own these resources are applied.
         patch {
