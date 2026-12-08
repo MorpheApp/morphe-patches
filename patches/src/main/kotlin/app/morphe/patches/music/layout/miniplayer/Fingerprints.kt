@@ -67,6 +67,11 @@ internal object SwitchToggleColorParentFingerprint : Fingerprint(
     parameters = listOf("L", "J")
 )
 
+/**
+ * 9.32+
+ * Matches the miniplayer method that applies the colors of the album art.
+ * The second instruction match reads the color scheme the method compares its parameter with.
+ */
 internal object SwitchToggleColorFingerprint : Fingerprint(
     classFingerprint = MiniPlayerConstructorFingerprint,
     accessFlags = listOf(AccessFlags.PRIVATE, AccessFlags.FINAL),
@@ -74,7 +79,8 @@ internal object SwitchToggleColorFingerprint : Fingerprint(
     parameters = listOf("L", "J"),
     filters = listOf(
         methodCall(opcode = Opcode.INVOKE_STATIC, smali = "Lj$/time/Duration;->ofMillis(J)Lj$/time/Duration;"),
-        opcode(Opcode.IF_NE),
+        fieldAccess(opcode = Opcode.SGET_OBJECT, location = MatchAfterWithin(5)),
+        opcode(Opcode.IF_NE, location = MatchAfterWithin(3)),
         opcode(Opcode.IGET_OBJECT, location = MatchAfterImmediately()),
         opcode(Opcode.GOTO, location = MatchAfterWithin(5)),
         fieldAccess(opcode = Opcode.IGET, type = "I", location = MatchAfterWithin(5)),
@@ -82,12 +88,19 @@ internal object SwitchToggleColorFingerprint : Fingerprint(
     )
 )
 
+/**
+ * 9.31 and lower.
+ * Same as [SwitchToggleColorFingerprint].
+ * The first instruction match reads the color scheme the method compares its parameter with.
+ */
 internal object SwitchToggleColorLegacyFingerprint : Fingerprint(
     classFingerprint = MiniPlayerConstructorFingerprint,
     accessFlags = listOf(AccessFlags.PRIVATE, AccessFlags.FINAL),
     returnType = "V",
     parameters = listOf("L", "J"),
     filters = listOf(
+        fieldAccess(opcode = Opcode.SGET_OBJECT),
+        opcode(Opcode.IF_NE, location = MatchAfterWithin(3)),
         methodCall(
             opcode = Opcode.INVOKE_VIRTUAL,
             parameters = listOf(),
