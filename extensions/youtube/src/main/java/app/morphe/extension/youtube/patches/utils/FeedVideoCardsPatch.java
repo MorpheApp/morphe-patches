@@ -1572,10 +1572,16 @@ public final class FeedVideoCardsPatch {
                 if (!fullWidthCard && !hasHorizontalList(root)) {
                     sideThumbnail = findSideThumbnail(root);
                     if (sideThumbnail != null) {
-                        cards.add(sideThumbnail);
-                        cardIds.add(videoId);
                         // A thumbnail beside the texts can show its duration after the texts are shown.
                         retry |= videoId == null || PLAYLIST.equals(videoId);
+                        // A row that enters from the top of the list shows the texts below its title first,
+                        // such as the channel and the upload time, which other videos show too, so it's known
+                        // by its description until its title is shown. Checked again until then.
+                        if (videoId == null && root.getLocalVisibleRect(visibleRect) && visibleRect.top > 0) {
+                            videoId = findVideoIdByDescription(root, true);
+                        }
+                        cards.add(sideThumbnail);
+                        cardIds.add(videoId);
                     } else {
                         // The cards of a row can be inside hosts around all of them, such as in the tabs of a channel.
                         ComponentHost row = root;
