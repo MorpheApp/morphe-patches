@@ -407,6 +407,10 @@ internal val keepPagesPatch = patch(
         InlinePlaybackLifecycleControllerFingerprint.matchAll().map { it.classDef.type }.distinct()
             .forEach { controllerType ->
                 mutableClassDefBy(controllerType).apply {
+                    // A match is cached, so clear it before matching in the next controller class.
+                    InlinePlaybackStopFingerprint.clearMatch()
+                    InlinePlaybackLifecycleControllerConstructorFingerprint.clearMatch()
+
                     val stopMethod = InlinePlaybackStopFingerprint.match(this).method
                     addPatchInterface(
                         EXTENSION_INLINE_PLAYBACK_CONTROLLER_INTERFACE,
