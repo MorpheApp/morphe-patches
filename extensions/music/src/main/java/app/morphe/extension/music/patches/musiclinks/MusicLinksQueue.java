@@ -13,7 +13,7 @@ import app.morphe.extension.shared.Utils;
 
 /**
  * Adds playlists and videos to the queue of the app, with the command of the long press 'Add to queue'
- * and 'Play next' menu items.
+ * menu item.
  */
 @SuppressWarnings("unused")
 public final class MusicLinksQueue {
@@ -78,16 +78,6 @@ public final class MusicLinksQueue {
      */
     static boolean addVideoAtEnd(String videoId, int queue) throws InterruptedException {
         return add(QueueAddEndpoints.videoAtEnd(videoId), "video " + videoId, queue);
-    }
-
-    /**
-     * Adds a video that plays after the current one. Called on a background thread.
-     *
-     * @param queue Number of the queue the video is for.
-     * @return False if another queue was opened since, or if the app resolves no command.
-     */
-    static boolean addVideoNext(String videoId, int queue) throws InterruptedException {
-        return add(QueueAddEndpoints.videoNext(videoId), "video " + videoId, queue);
     }
 
     private static boolean add(byte[] queueAddEndpoint, String item, int queue) throws InterruptedException {

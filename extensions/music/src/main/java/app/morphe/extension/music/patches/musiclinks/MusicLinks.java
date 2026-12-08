@@ -74,7 +74,7 @@ final class MusicLinks {
     /** Each part added to the queue is loaded before the next one is added, to keep their order. */
     private static final long MILLISECONDS_BETWEEN_QUEUE_PARTS = 2_000;
     /** Songs added to the queue one by one are this far apart. Two of them can sometimes swap places. */
-    private static final long MILLISECONDS_BETWEEN_QUEUE_SONGS = 500;
+    private static final long MILLISECONDS_BETWEEN_QUEUE_SONGS = 300;
     /** The songs after the first ones are added to the queue later, up to this many in all. */
     private static final int MAX_PLAYLIST_SONGS = 500;
     /** A request that fails, such as with a timeout, is tried again once after this delay. */
@@ -157,7 +157,7 @@ final class MusicLinks {
      * @param laterSongs Searches of the other songs of a playlist, which are added to the queue once
      *                   it is opened with {@link #addToQueueLater}.
      * @param nextSongs  IDs of first songs of a playlist that were found but are not in the queue yet,
-     *                   as YouTube did not create a temporary playlist. They play after the first song.
+     *                   as YouTube did not create a temporary playlist. They are added before the later songs.
      * @param songsFound First songs of a playlist that were found.
      * @param songs      Songs of a playlist.
      */
@@ -316,11 +316,7 @@ final class MusicLinks {
         showProgress(loaded, target);
         Utils.runOnBackgroundThread(() -> {
             try {
-                if (target.nextSongs().isEmpty()) {
-                    addAtEnd(target, queue);
-                } else {
-                    addNext(target, queue);
-                }
+                addAtEnd(target, queue);
             } catch (Exception ex) {
                 Logger.printInfo(() -> "Could not add the other songs to the queue", ex);
             }
@@ -336,24 +332,28 @@ final class MusicLinks {
     }
 
     /**
-     * Searches the later songs part by part, and adds each part at the end of the queue of a
-     * temporary playlist.
+     * Adds the first songs that are not in the queue yet, then searches the later songs part by part,
+     * and adds each part at the end of the queue. YouTube Music keeps the songs it picks to play
+     * after the queue apart, so the songs come before them.
      */
     private static void addAtEnd(Target target, int queue) throws Exception {
         List<String> songs = target.laterSongs();
-        int loaded = target.songsFound();
-        long lastAdded = 0;
-        for (int start = 0; start < songs.size(); start += QUEUE_PART_SIZE) {
-            List<String> ids = searchAll(songs.subList(start, Math.min(songs.size(), start + QUEUE_PART_SIZE)));
-            if (ids.isEmpty()) continue;
+        List<String> ids = target.nextSongs();
+        int loaded = target.songsFound() - ids.size();
+        // The queue that is opened is loaded before the first part is added.
+        long lastAdded = System.currentTimeMillis();
+        for (int start = 0; ; start += QUEUE_PART_SIZE) {
+            if (!ids.isEmpty()) {
+                // The previous part is loaded while this one is searched.
+                Thread.sleep(Math.max(0, lastAdded + MILLISECONDS_BETWEEN_QUEUE_PARTS - System.currentTimeMillis()));
+                if (!addPartAtEnd(ids, queue)) return;
+                lastAdded = System.currentTimeMillis();
 
-            // The previous part is loaded while this one is searched.
-            Thread.sleep(Math.max(0, lastAdded + MILLISECONDS_BETWEEN_QUEUE_PARTS - System.currentTimeMillis()));
-            if (!addPartAtEnd(ids, queue)) return;
-            lastAdded = System.currentTimeMillis();
-
-            loaded += ids.size();
-            if (start + QUEUE_PART_SIZE < songs.size()) showProgress(loaded, target);
+                loaded += ids.size();
+                if (start < songs.size()) showProgress(loaded, target);
+            }
+            if (start >= songs.size()) break;
+            ids = searchAll(songs.subList(start, Math.min(songs.size(), start + QUEUE_PART_SIZE)));
         }
         showLoaded(loaded, target);
     }
@@ -373,25 +373,6 @@ final class MusicLinks {
             Thread.sleep(MILLISECONDS_BETWEEN_QUEUE_SONGS);
         }
         return true;
-    }
-
-    /**
-     * Adds the songs one by one after the first song, which plays on its own with the songs that
-     * YouTube Music picks after it. Each song plays next, from the last one, so they play in order.
-     */
-    private static void addNext(Target target, int queue) throws Exception {
-        List<String> ids = new ArrayList<>(target.nextSongs());
-        ids.addAll(searchAll(target.laterSongs()));
-
-        int loaded = target.songsFound() - target.nextSongs().size();
-        for (int i = ids.size() - 1; i >= 0; i--) {
-            if (!MusicLinksQueue.addVideoNext(ids.get(i), queue)) return;
-            Thread.sleep(MILLISECONDS_BETWEEN_QUEUE_SONGS);
-
-            loaded++;
-            if (i > 0 && (ids.size() - i) % QUEUE_PART_SIZE == 0) showProgress(loaded, target);
-        }
-        showLoaded(loaded, target);
     }
 
     /**

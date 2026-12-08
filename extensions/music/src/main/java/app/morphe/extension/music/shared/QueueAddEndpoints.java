@@ -23,10 +23,6 @@ public final class QueueAddEndpoints {
     private static final int QUEUE_TARGET_VIDEO_ID_FIELD = 1;
     private static final int QUEUE_TARGET_PLAYLIST_ID_FIELD = 2;
     /**
-     * QueueInsertPosition.INSERT_AFTER_CURRENT_VIDEO, sent by the 'Play next' menu item.
-     */
-    private static final int QUEUE_INSERT_POSITION_AFTER_CURRENT_VIDEO = 1;
-    /**
      * QueueInsertPosition.INSERT_AT_END, sent by the 'Add to queue' menu item.
      */
     private static final int QUEUE_INSERT_POSITION_AT_END = 2;
@@ -42,13 +38,6 @@ public final class QueueAddEndpoints {
      */
     public static byte[] videoAtEnd(String videoId) {
         return endpoint(QUEUE_TARGET_VIDEO_ID_FIELD, videoId, QUEUE_INSERT_POSITION_AT_END);
-    }
-
-    /**
-     * @return QueueAddEndpoint that plays the video after the current one.
-     */
-    public static byte[] videoNext(String videoId) {
-        return endpoint(QUEUE_TARGET_VIDEO_ID_FIELD, videoId, QUEUE_INSERT_POSITION_AFTER_CURRENT_VIDEO);
     }
 
     /**
