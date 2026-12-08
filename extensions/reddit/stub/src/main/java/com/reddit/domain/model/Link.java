@@ -3,7 +3,7 @@ package com.reddit.domain.model;
 import java.util.List;
 
 @SuppressWarnings("unused")
-public final class Link extends ILink {
+public class Link extends ILink {
     public String getAuthor() {
         throw new UnsupportedOperationException("Stub");
     }
