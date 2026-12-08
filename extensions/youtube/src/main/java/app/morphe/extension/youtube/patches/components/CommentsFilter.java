@@ -706,9 +706,12 @@ public class CommentsFilter extends Filter {
                     ProtoNode.message(message, LIVE_CHAT_PARAMETERS_FIELD, CHAT_FILTER_FIELD),
                     CHAT_FILTER_MODE_FIELD
             );
-            if (filterMode == null || !Long.valueOf(CHAT_FILTER_MODE_TOP_MESSAGES).equals(filterMode.getVarint())) {
+            Long mode = filterMode == null ? null : filterMode.getVarint();
+            if (mode == null || mode != CHAT_FILTER_MODE_TOP_MESSAGES) {
                 return continuation;
             }
+            // The patch sets the result on the app's proto. Both modes are one byte varints,
+            // so the continuation keeps its length and any cached serialized size stays valid.
             filterMode.setVarint(CHAT_FILTER_MODE_ALL_MESSAGES);
 
             final int flags = base64.endsWith("=")

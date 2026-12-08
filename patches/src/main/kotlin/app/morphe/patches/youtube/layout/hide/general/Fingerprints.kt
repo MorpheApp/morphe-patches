@@ -982,12 +982,13 @@ internal object JewelsButtonContainerFingerprint : Fingerprint(
  * of its first continuation. The match at index 2 is the read of the reload continuation data.
  */
 internal object LiveChatControllerStartFingerprint : Fingerprint(
+    accessFlags = listOf(AccessFlags.PUBLIC, AccessFlags.FINAL, AccessFlags.DECLARED_SYNCHRONIZED),
     returnType = "V",
     parameters = listOf("L"),
     filters = listOf(
         methodCall(name = "get", parameters = listOf("I"), returnType = "Ljava/lang/Object;"),
         opcode(Opcode.CHECK_CAST, MatchAfterWithin(4)),
-        fieldAccess(opcode = Opcode.IGET_OBJECT, location = MatchAfterImmediately()),
+        fieldAccess(opcode = Opcode.IGET_OBJECT, location = MatchAfterWithin(5)),
         // Creates the continuation from the continuation data.
         methodCall(
             opcode = Opcode.INVOKE_STATIC,
