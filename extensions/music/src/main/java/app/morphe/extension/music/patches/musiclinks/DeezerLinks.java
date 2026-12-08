@@ -28,8 +28,8 @@ import app.morphe.extension.shared.requests.Requester;
  */
 final class DeezerLinks {
 
-    /** Short links, which redirect to a deezer.com link. */
-    private static final Pattern SHORT_LINK = Pattern.compile("https?://link\\.deezer\\.com/.*");
+    /** Share links, which redirect to a deezer.com link. */
+    private static final Pattern SHORT_LINK = Pattern.compile("https?://link\\.deezer\\.com/s/.*");
 
     /** A song, album, artist or playlist link, with an optional "/fr/" language prefix. */
     private static final Pattern ITEM_LINK = Pattern.compile(

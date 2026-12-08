@@ -132,8 +132,19 @@ val openMusicLinksPatch = patch(
                     listOf(
                         "android:scheme" to "https",
                         "android:host" to "spotify.link",
-                        "android:host" to "spotify.app.link",
-                        "android:host" to "link.deezer.com"
+                        "android:host" to "spotify.app.link"
+                    )
+                )
+
+                // Deezer share links, such as link.deezer.com/s/<id>. Other links of the host, such as
+                // the log in buttons of the Deezer site, stay with the browser.
+                addIntentFilter(
+                    "android.intent.action.VIEW",
+                    browsable = true,
+                    listOf(
+                        "android:scheme" to "https",
+                        "android:host" to "link.deezer.com",
+                        "android:pathPrefix" to "/s/"
                     )
                 )
 
