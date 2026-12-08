@@ -986,7 +986,7 @@ public final class NativeCaptionFormatting {
         CaptionAppearanceStyle appearance = PublisherCaptionPolicy.protectsText(text)
                 ? CaptionAppearanceStyle.DEFAULT : CaptionAppearanceStyle.forCue(cue,
                     BilingualCaptionAppearance.independent() ? StableCaptionBlocks.frameOf(text) : null);
-        boolean overridesFont = appearance.get(Field.FONT) >= 0;
+        boolean overridesFont = appearance.hasFontOverride();
         appearance = appearance.accessible(row.getContext());
         if (appearance.hasOutline() && (userEdge != 0
                 || (text instanceof Spanned spans && !CaptionAppearanceStyle.canDrawOutline(spans)))) {

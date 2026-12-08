@@ -51,6 +51,18 @@ public class CaptionAppearanceStyleTest {
         assertEquals(-1, decoded.get(FONT));
         assertEquals(0, decoded.get(TEXT_OPACITY));
     }
+    @Test public void importedFontOptionRoundTripsAndFallsBackWhenUnavailable() {
+        var custom = CaptionAppearanceStyle.DEFAULT.with(FONT, CaptionCustomFont.FIRST_IMPORTED_ID);
+        assertEquals(CaptionCustomFont.FIRST_IMPORTED_ID, custom.get(FONT));
+        assertEquals(-1, CaptionAppearanceStyle.decode("1,4,-1,-1,-1,-1,-1,-1,-1,-1").get(FONT));
+        assertEquals(custom, CaptionAppearanceStyle.decode(custom.encode()));
+        assertFalse(custom.hasFontOverride());
+        assertFalse(custom.changesText());
+        assertEquals(CaptionAppearanceStyle.DEFAULT, custom.with(FONT, -1));
+        assertEquals(3, CaptionAppearanceStyle.decode("1,3,-1,-1,-1,-1,-1,-1,-1,-1").get(FONT));
+        assertTrue(CaptionAppearanceStyle.DEFAULT.with(FONT, 3).hasFontOverride());
+    }
+
     @Test public void outlineRoundTripsWithoutChangingExistingShadowIds() {
         var base = CaptionAppearanceStyle.DEFAULT;
         var outline = base.with(SHADOW, CaptionAppearanceStyle.OUTLINE).with(SHADOW_COLOR, 2);
@@ -59,6 +71,17 @@ public class CaptionAppearanceStyleTest {
         assertFalse(CaptionAppearanceStyle.decode(base.with(SHADOW, 1).encode()).hasOutline());
         assertEquals(0x80FFFF00, outline.outlineColor(0x80456789));
         assertEquals(0x00FFFF00, outline.with(TEXT_OPACITY, 0).outlineColor(0xFF456789));
+    }
+
+    @Test public void distinctImportedFontIdsRoundTripIndependently() {
+        var first = CaptionAppearanceStyle.DEFAULT.with(FONT, 1024);
+        var second = CaptionAppearanceStyle.DEFAULT.with(FONT, 2048);
+        assertEquals(first, CaptionAppearanceStyle.decode(first.encode()));
+        assertEquals(second, CaptionAppearanceStyle.decode(second.encode()));
+        assertEquals(2048, BilingualCaptionAppearance.secondaryStyle(first, second, 100, 130).get(FONT));
+        assertFalse(first.hasFontOverride());
+        assertFalse(second.hasFontOverride());
+        assertEquals(-1, CaptionAppearanceStyle.decode("1,1024,-1,1024,-1,-1,-1,-1,-1,-1").get(TEXT_OPACITY));
     }
 
     @Test public void explicitNoneDiffersFromDefaultAndPreservesExistingIds() {
