@@ -100,12 +100,23 @@ public final class GlassNavigationBarLayout {
      */
     public static int[] getButtonsLayout(int barWidth, int buttons, int contentWidth, int appMinWidth,
                                          int widthPercent, int spacing, int margin) {
+        return getButtonsLayout(barWidth, buttons, contentWidth, appMinWidth, widthPercent, spacing, margin, false);
+    }
+
+    /**
+     * @param fullWidth If the buttons share the most width of the capsule, also if they need less,
+     *                  so the capsule is as wide as with many buttons.
+     */
+    public static int[] getButtonsLayout(int barWidth, int buttons, int contentWidth, int appMinWidth,
+                                         int widthPercent, int spacing, int margin, boolean fullWidth) {
         final int maxWidth = Math.max(0, (barWidth - 2 * margin) * widthPercent / 100);
         final int minWidth = Math.max(MIN_BUTTON_WIDTH, appMinWidth);
         final int minButtonWidth = Math.max(minWidth, contentWidth + MIN_BUTTON_SPACING);
         final int shown = Math.max(1, Math.min(buttons, maxWidth / minButtonWidth));
         // With less room, the buttons share the most width of the capsule, but never less than the app allows.
-        final int buttonWidth = Math.min(Math.max(minWidth, contentWidth + spacing), maxWidth / shown);
+        final int buttonWidth = fullWidth
+                ? maxWidth / shown
+                : Math.min(Math.max(minWidth, contentWidth + spacing), maxWidth / shown);
         return new int[]{shown, buttonWidth};
     }
 

@@ -94,6 +94,8 @@ val navigationBarPatch = patch(
                         tag = "app.morphe.extension.music.settings.preference.MusicGlassNavigationBarPreference",
                         selectable = true
                     ),
+                    SwitchPreference("morphe_music_navigation_bar_glass_full_width", summary = true),
+                    SwitchPreference("morphe_music_navigation_bar_glass_round", summary = true),
                     NonInteractivePreference(
                         key = "morphe_music_navigation_bar_glass_blur",
                         tag = "app.morphe.extension.shared.settings.preference.SeekBarPreference"
@@ -231,6 +233,21 @@ val navigationBarPatch = patch(
                 it.method.insertLiteralOverride(
                     it.instructionMatches.first().index,
                     "$EXTENSION_GLASS_CLASS->useFloatingMiniplayer(Z)Z"
+                )
+            }
+        }
+
+        // The glass navigation bar shows the indicator behind the button the app shows as selected.
+        NavigationButtonIconsFingerprint.matchOrNull()?.let {
+            it.method.apply {
+                val selectedRegister = getInstruction<OneRegisterInstruction>(it.instructionMatches[2].index).registerA
+                val iconIndex = it.instructionMatches[5].index
+                val iconRegister = getInstruction<OneRegisterInstruction>(iconIndex).registerA
+
+                addInstruction(
+                    iconIndex + 1,
+                    "invoke-static { v$iconRegister, v$selectedRegister }, " +
+                            "$EXTENSION_GLASS_CLASS->navigationButtonIconSet(Landroid/view/View;Z)V"
                 )
             }
         }
