@@ -591,8 +591,6 @@ Lai to labotu, ieslēdziet \"Viltot video straumes\" un mainiet \"Noklusējuma k
   <!-- layout.buttons.navigation.navigationBarPatch -->
   <string name="morphe_disable_auto_hide_navigation_bar_title">Aizliegt navigācijas joslas automātisko slēgšanu</string>
   <string name="morphe_disable_auto_hide_navigation_bar_summary">Atstāj navigācijas joslu redzamu ritināšanas laikā</string>
-  <string name="morphe_disable_icon_only_navigation_buttons_title">Atslēgt navigācijas pogas bez etiķetēm</string>
-  <string name="morphe_disable_icon_only_navigation_buttons_summary">Rāda navigācijas pogas ar etiķetēm, ja YouTube tās sūta bez etiķetēm</string>
   <string name="morphe_disable_toolbar_navigation_tabs_title">Atslēgt rīkjoslas navigācijas cilnes</string>
   <string name="morphe_disable_toolbar_navigation_tabs_summary">Rāda abonementus navigācijas joslā, ja YouTube pārvieto tos uz cilni mājaslapas augšdaļā</string>
   <!-- 'Home' should be translated using the same localized wording YouTube displays for the tab. -->
@@ -831,10 +829,16 @@ Meklēšana nosūta video ID, nevis YouTube sīkfailus vai konta datus. Titru sa
   <string name="morphe_caption_appearance_edge_group">Teksta mala</string>
   <string name="morphe_caption_appearance_inherit">Mantīt</string>
   <string name="morphe_caption_appearance_default">Noklusējuma</string>
+  <string name="morphe_caption_appearance_color_auto">Automātiski</string>
   <string name="morphe_caption_appearance_sans_serif">Bez serifiem</string>
   <string name="morphe_caption_appearance_serif">Ar serifiem</string>
   <string name="morphe_caption_appearance_monospace">Monospace</string>
   <string name="morphe_caption_appearance_condensed">Kondensēts</string>
+  <string name="morphe_caption_appearance_custom_font_remove_hint">Ilgi nospiediet, lai noņemtu fontu</string>
+  <string name="morphe_caption_appearance_custom_font_remove_title">Noņemt %s?</string>
+  <string name="morphe_caption_appearance_custom_font_remove_message">Noņemt šo fontu no visiem titru profiliem? Profili, kuros tas tiek izmantots, izmantos noklājuma fontu.</string>
+  <string name="morphe_caption_appearance_custom_font_remove_failed">Neizdevāsdzēst fontu.</string>
+  <string name="morphe_caption_appearance_custom_font_invalid">Neizdevāsielādēt fontu. Izvēlieties derīgu TTF vai OTF failu.</string>
   <string name="morphe_caption_appearance_hard_shadow">Asa ēna</string>
   <string name="morphe_caption_appearance_soft_shadow">Mīksta ēna</string>
   <string name="morphe_caption_appearance_white">Balta</string>
@@ -1109,6 +1113,10 @@ Automašīnas izkārtojums
   <string name="morphe_enhanced_ambient_mode_dim_duration_summary">Cik ilgi gaisma paliek Затемnīta pēc skrolēšanas apturēšanas. Ja norādīts 0, gaismu Затемnī tikai skrolēšana, un tā atgriežas tūlīt pēc skrolēšanas apturēšanas</string>
   <string name="morphe_enhanced_ambient_mode_dim_while_scrolling_title">Zabtums skrolējot</string>
   <string name="morphe_enhanced_ambient_mode_dim_while_scrolling_summary">Zabtums gaismu, kamēr lapa tiek skrolēta vai pieskarusies</string>
+  <string name="morphe_enhanced_ambient_mode_placement_title">Rādīt gaismu</string>
+  <string name="morphe_enhanced_ambient_mode_placement_entry_1">Skatīšanās lapā un pilnekrānā</string>
+  <string name="morphe_enhanced_ambient_mode_placement_entry_2">Tikai skatīšanās lapā</string>
+  <string name="morphe_enhanced_ambient_mode_placement_entry_3">Tikai pilnekrānā</string>
   <string name="morphe_enhanced_ambient_mode_readable_text_title">Sagatavot tekstu lasīšanai</string>
   <string name="morphe_enhanced_ambient_mode_readable_text_summary">Dimdimo gaismu gaišos video, lai teksts lapā paliktu lasāms</string>
   <string name="morphe_enhanced_ambient_mode_smoothing_title">Gaismas izlīdzināšana</string>
@@ -1246,6 +1254,15 @@ Iestatījumi → Atskaņošana (vai Automātiska atskaņošana) → Automātiski
   <string name="morphe_hide_view_count_summary">"Ierobežojumi:
 • Shorts plauktos joprojām var būt redzams skatījumu skaits
 • Nedarbojas ar automobiļu izkārtojumu"</string>
+  <!-- 'View channel' should be translated using the same localized wording YouTube displays for the button.
+          This button appears under the account name at the top of the 'You' tab. -->
+  <string name="morphe_hide_view_channel_button_title">Slēpt pogu \"Skatīt kanālu\"</string>
+  <!-- 'Visit channel' should be translated using the same localized wording YouTube displays for the button.
+          This button appears in the Subscriptions feed when a channel of the subscribed channels bar is selected. -->
+  <string name="morphe_hide_visit_channel_button_title">Slēpt pogu \"Apmeklēt kanālu\"</string>
+  <!-- 'Visit Community' should be translated using the same localized wording YouTube displays for the button.
+          This button appears in the Subscriptions feed when a channel of the subscribed channels bar is selected. -->
+  <string name="morphe_hide_visit_community_button_title">Slēpt pogu \"Apmeklēt kopienu\"</string>
   <string name="morphe_hide_web_search_results_title">Slēpt tīmekļa meklēšanas rezultātus</string>
   <string name="morphe_hide_web_search_results_summary">Slēpj sadaļu \"Result from the web\" meklēšanas rezultātos</string>
   <string name="morphe_hide_you_may_like_section_title">Slēpt sadaļu \"Varbūt jums patiks\"</string>
@@ -1947,6 +1964,14 @@ Saraksts tiek lejupielādēts no GitHub, un video tiek filtrēti jūsu ierīcē"
   <string name="morphe_remove_background_playback_restrictions_title">Noņemt atskaņošanas fonā ierobežojumus</string>
   <string name="morphe_remove_background_playback_restrictions_ai_hint">Turpini atskaņot audio ar izslēgtu ekrānu, kamēr tālrunis ir bloķēts vai pēc pārejas uz citu lietotni</string>
   <string name="morphe_shorts_disable_background_playback_title">Atspējot atskaņošanu fonā</string>
+  <!-- misc.dailylimit.dailyVideoLimitPatch -->
+  <string name="morphe_daily_video_limit_screen_title">Dienas video limits</string>
+  <string name="morphe_daily_video_limit_screen_summary">Slēpt Sākuma un abonementu plūmes pēc tam, kad dienā ir noskatīts noteikts skaits video</string>
+  <string name="morphe_daily_video_limit_enabled_title">Ienablet dienas video limitu</string>
+  <string name="morphe_daily_video_limit_enabled_summary">Sākuma un abonementu plūmes tiek slēptas, tiklīdz ir sasniegts dienas limits. Video, kas atskaņojas tikai plūmē, netiek ieskaitīti</string>
+  <string name="morphe_daily_video_limit_max_title">Maksimālais video skaits dienā</string>
+  <string name="morphe_daily_video_limit_max_summary">Maksimālais unikālu video skaits, ko drīkst skatīt dienā, pirms tiek slēpts feeds. Automātiski atsakātīs pusnaktī</string>
+  <string name="morphe_daily_video_limit_reached_message">Sniegts dienas video limits (%1$s / %2$s)</string>
   <!-- misc.debugging.enableDebuggingPatch -->
   <string name="morphe_debug_save_push_notifications_title">Saglabāt push paziņojumus</string>
   <string name="morphe_debug_save_push_notifications_summary">Saglabā saņemtos push paziņojumus failā lietotnes datijos. Fajls var saturēt privātu informāciju, piemēram, paziņojumu tekstu un kanālu nosērumus</string>
@@ -1989,6 +2014,7 @@ Saraksts tiek lejupielādēts no GitHub, un video tiek filtrēti jūsu ierīcē"
   <string name="morphe_ghost_play_screen_title">Spoku režīms</string>
   <string name="morphe_ghost_play_screen_ai_hint">Privāta inkognito atskaņošana, kas pasēka jūsu skatīšanos no vēstures un plūdes ieteikumiem</string>
   <string name="morphe_ghost_play_screen_summary">Skatieties video, neietekmējot vēsturi vai rekomendācijas</string>
+  <string name="morphe_ghost_play_already_saved_to_history_toast">Jau saglabāts YouTube skatīšanas vēsturē</string>
   <string name="morphe_ghost_play_anonymize_requests_title">Anonimizēt atskaņošanas pieprasījumus</string>
   <string name="morphe_ghost_play_anonymize_requests_summary">Noņem konta galvenajām rindām ghost atskaņošanas un notikumu pieprasījumiem, lai nodrošinātu labāku izolāciju. Kamēr šī funkcija ir iespējota, vecuma ierobežojumi, tikai dalībniekiem pieejamais saturs un Premium funkcijas nav pieejamas</string>
   <string name="morphe_ghost_play_auto_search_title">Auto-ghost video no meklēšanas</string>
@@ -2048,6 +2074,8 @@ Saraksts tiek lejupielādēts no GitHub, un video tiek filtrēti jūsu ierīcē"
   <string name="morphe_ghost_play_history_limit_2000">2 000 video</string>
   <string name="morphe_ghost_play_history_limit_unlimited">Neierobežoti</string>
   <string name="morphe_ghost_play_history_no_match">Lokālajā Ghost vēsturē nav atrastu video</string>
+  <string name="morphe_ghost_play_history_save_cd">Saglabāt YouTube skatīšanas vēsturē</string>
+  <string name="morphe_ghost_play_history_saved_cd">Saglabāts YouTube skatīšanas vēsturē</string>
   <string name="morphe_ghost_play_history_search_hint">Filtrēt pēc video nosaukuma vai kanāla…</string>
   <string name="morphe_ghost_play_history_subtitle_size">%s video (%s) · pieskarieties, lai turpinātu Ghost režīmā, vai hold, lai noņemtu</string>
   <string name="morphe_ghost_play_local_history_title">Saglabāt vietējo Ghost vēsturi</string>
@@ -2059,19 +2087,31 @@ Saraksts tiek lejupielādēts no GitHub, un video tiek filtrēti jūsu ierīcē"
   <string name="morphe_ghost_play_mode_active_summary">Ja šī opcija ir ieslēgta, katrs video, kuru parasti atverat no plūsmēm, saistītiem video vai meklēšanas rezultātiem, tiek atskaņots Ghost režīmā bez trīs punktu izvēlnes izmantošanas, un meklēšanas rezultāti netiek saglabāti meklēšanas vēsturē</string>
   <string name="morphe_ghost_play_persist_mode_title">Atcerēties Spoka režīmu pēc restartēšanas</string>
   <string name="morphe_ghost_play_persist_mode_summary">Saglabā Spoka režīmu IESLĒGTU pat pēc YouTube aizvēršanas un atkallypvēršanas</string>
+  <string name="morphe_ghost_play_player_button_action_title">Skaļruņa pogas darbība</string>
+  <string name="morphe_ghost_play_player_button_action_entry_toggle">Pārslēgt Ghost režīmu</string>
+  <string name="morphe_ghost_play_player_button_action_entry_save">Saglabāt skatīšanās vēsturē</string>
   <string name="morphe_ghost_play_player_button_title">Rādīt pogu \"Ghost mode\"</string>
-  <string name="morphe_ghost_play_player_button_summary">Video atskaņotājā rāda pogu Ghost mode pārslēgšanai (ilgspieciet ātrai vadībai)</string>
+  <string name="morphe_ghost_play_player_button_summary">Video plejerī rāda pogu \"Ghost\" režīmam (ilgspieciet, lai piekļūtu ātrajām vadības pogām)</string>
   <string name="morphe_ghost_play_quick_channel_count">Konfigurēti %s kanāli</string>
   <string name="morphe_ghost_play_quick_channel_manage_btn">Saraksts (%s)</string>
   <string name="morphe_ghost_play_quick_channel_state_off">Auto-ghost IZSLĒGTS šim kanālam</string>
   <string name="morphe_ghost_play_quick_channel_state_on">Auto-ghost IESLĒGTS šim kanālam</string>
+  <string name="morphe_ghost_play_quick_history_sub">%s video · turpināt skatīšanu vai saglabāt YouTube</string>
+  <string name="morphe_ghost_play_quick_history_sub_signed_out">%s video · pieskarieties, lai turpinātu skatīšanu \"Ghost\" režīmā</string>
   <string name="morphe_ghost_play_quick_power_hint">Kārties, lai pārslēgtu režīmu \"Ghost mode\"</string>
+  <string name="morphe_ghost_play_quick_save_btn">Saglabāt</string>
+  <string name="morphe_ghost_play_quick_save_history_title">Saglabāt skatīšanās vēsturē</string>
+  <string name="morphe_ghost_play_quick_saved_btn">Saglabāts ✓</string>
+  <string name="morphe_ghost_play_quick_saved_history_title">Saglabāts skatīšanas vēsturē</string>
+  <string name="morphe_ghost_play_quick_saving_btn">Tiek saglabāts…</string>
   <string name="morphe_ghost_play_quick_timer_title">Ielaikots Ghost mode</string>
   <string name="morphe_ghost_play_quick_timer_cancel_keep_on">Notīrīt taimeri (atstāt IESLĒGT)</string>
   <string name="morphe_ghost_play_quick_timer_change">Mainīt laiku</string>
   <string name="morphe_ghost_play_quick_timer_running">Taimeris aktīvs · atlikušo %s min</string>
   <string name="morphe_ghost_play_quick_timer_running_sub">Pēc beigām automātiski atgriezies normālā režīmā</string>
   <string name="morphe_ghost_play_quick_timer_sub">Kārties, lai izvēlētos ilgumu</string>
+  <string name="morphe_ghost_play_save_to_history_failed_toast">Neizdevās saglabāt YouTube skatīšanas vēsturē</string>
+  <string name="morphe_ghost_play_saved_to_history_toast">Saglabāts YouTube skatīšanas vēsturē</string>
   <string name="morphe_ghost_play_session_off_toast">Režīms \"Ghost mode\" IZSLĒGTS — atgriešanās pie normālas atskaņošanas</string>
   <string name="morphe_ghost_play_session_on_toast">Ghost režīms IESLĒGTS — video neieteklēs vēsturi vai rekomendācijas</string>
   <string name="morphe_ghost_play_state_off">Izslēgts</string>
@@ -2390,7 +2430,7 @@ Automātiskā reģistrācija pārtraucas incognito režīmā, ja konta identitā
   <string name="morphe_custom_playback_speeds_parse_exception">Nederīgi pielāgoti atskaņošanas ātrumi</string>
   <string name="morphe_custom_speed_menu_title">Pielāgota atskaņošanas ātruma izvēlne</string>
   <string name="morphe_enable_playback_audio_pitch_controls_title">Iespējot audio augstuma kontroli</string>
-  <string name="morphe_enable_playback_audio_pitch_controls_ai_hint">Paātrinot, balsis skan augstu vai kā chipmunkam</string>
+  <string name="morphe_enable_playback_audio_pitch_controls_ai_hint">Paātrinot atskaņošanu, balsoņi skan augstu vai kā chipmunkam</string>
   <string name="morphe_playback_audio_time_stretching_title">Audio laika stiepšana</string>
   <string name="morphe_playback_audio_time_stretching_summary">Ļauj neatkarīgi iestatīt ātrumu un augstumu, kas var izraisīt audio artefaktus</string>
   <string name="morphe_restore_old_speed_menu_title">Atjaunot veco atskaņošanas ātruma izvēlni</string>
@@ -2515,7 +2555,7 @@ Pieskarieties šeit, lai atvērtu OpenRouter.ai"</string>
   <string name="morphe_captions_about_community_ass_summary">ASS/SSA kopienas izseki izmanto libass autora veidotiem stiliem un animācijām. To izkārtojums seko skriptam, nevis parastajām izskata vadības ierīcēm. Trūkstoši fonti var mainīt rezultātu. Ja natīvās bibliotēkas nevar ielādēt, piemēram, dažnās root instalācijās, šīs izsekes netiek uzskaitītas.</string>
   <!-- misc.assistant.settingsAssistantPatch -->
   <string name="morphe_settings_assistant_hint">piemēram, slēpt Shorts, izlaist sponsorētos segmentus, apturēt video automātisku atskaņošanu</string>
-  <string name="morphe_settings_assistant_offtopic_note">Es atrodu tikai iestatījumus YouTube lietotnes pielagošanai un modifikācijai. Pamēģiniet kaut ko šādu: \"slēpt Shorts\" vai \"izlaist sponsorētos segmentus\".</string>
+  <string name="morphe_settings_assistant_offtopic_note">Es atrodu tikai iestatījumus YouTube lietotnes pielagošanai un modificēšanai. Pamēģini kaut ko šādu: \"slēpt Shorts\" vai \"izlaist sponsorētos segmentus\".</string>
   <string name="morphe_youtube_builtin_appearance_title">Izskats</string>
   <string name="morphe_youtube_builtin_appearance_path">Iestatījumi &gt; Vispārēji &gt; Izskats</string>
   <string name="morphe_youtube_builtin_appearance_does">Izvēlas gaišu vai tumšu tēmu vai pielāgojas tālruņa iestatījumiem.</string>

@@ -591,8 +591,6 @@ Second \"item\" text"</string>
   <!-- layout.buttons.navigation.navigationBarPatch -->
   <string name="morphe_disable_auto_hide_navigation_bar_title">Исклучи автоматско скривање на навигацискиот панел</string>
   <string name="morphe_disable_auto_hide_navigation_bar_summary">Ја задржува лентата за навигација видлива додека лизгате</string>
-  <string name="morphe_disable_icon_only_navigation_buttons_title">Оневозможи ги копчињата за навигација без етикети</string>
-  <string name="morphe_disable_icon_only_navigation_buttons_summary">Ги прикажува копчињата за навигација со етикети, доколку YouTube ги испрати без етикети</string>
   <string name="morphe_disable_toolbar_navigation_tabs_title">Оневозможи ги табовите за навигација во алатката</string>
   <string name="morphe_disable_toolbar_navigation_tabs_summary">Прикажува Претплати во лентата за навигација, доколку YouTube ги премести во таб на врвот од Почетна</string>
   <!-- 'Home' should be translated using the same localized wording YouTube displays for the tab. -->
@@ -831,10 +829,16 @@ Second \"item\" text"</string>
   <string name="morphe_caption_appearance_edge_group">Р’б на текст</string>
   <string name="morphe_caption_appearance_inherit">Наследи</string>
   <string name="morphe_caption_appearance_default">Стандардно</string>
+  <string name="morphe_caption_appearance_color_auto">Авто</string>
   <string name="morphe_caption_appearance_sans_serif">Sans serif</string>
   <string name="morphe_caption_appearance_serif">Сериф</string>
   <string name="morphe_caption_appearance_monospace">Монопросторен</string>
   <string name="morphe_caption_appearance_condensed">Стиснат</string>
+  <string name="morphe_caption_appearance_custom_font_remove_hint">Долг притисок за отстранување на фонтот</string>
+  <string name="morphe_caption_appearance_custom_font_remove_title">Отстрани %s?</string>
+  <string name="morphe_caption_appearance_custom_font_remove_message">Отстрани го овој фонт од сите профили на титлови? Профилите што го користат ќе го користат фонтот по дифолт.</string>
+  <string name="morphe_caption_appearance_custom_font_remove_failed">Не можеше да се отстрани фонтот.</string>
+  <string name="morphe_caption_appearance_custom_font_invalid">Не можеше да се вчита фонтот. Изберете валидна TTF или OTF датотека.</string>
   <string name="morphe_caption_appearance_hard_shadow">Тврдо сенка</string>
   <string name="morphe_caption_appearance_soft_shadow">Мека сенка</string>
   <string name="morphe_caption_appearance_white">Бела</string>
@@ -1109,6 +1113,10 @@ Second \"item\" text"</string>
   <string name="morphe_enhanced_ambient_mode_dim_duration_summary">Колку долго светлото останува затемнето откако скролирањето ќе престане. Со 0, само скролирањето го затемнува светлото, и тоа се враќа штом ќе престане скролирањето</string>
   <string name="morphe_enhanced_ambient_mode_dim_while_scrolling_title">Затемнување при скролирање</string>
   <string name="morphe_enhanced_ambient_mode_dim_while_scrolling_summary">Го затемнува светлото додека страницата се скролира или се допира</string>
+  <string name="morphe_enhanced_ambient_mode_placement_title">Прикажи светлина во</string>
+  <string name="morphe_enhanced_ambient_mode_placement_entry_1">Страница за гледање и цел екран</string>
+  <string name="morphe_enhanced_ambient_mode_placement_entry_2">Само страница за гледање</string>
+  <string name="morphe_enhanced_ambient_mode_placement_entry_3">Само цел екран</string>
   <string name="morphe_enhanced_ambient_mode_readable_text_title">Зачувај ја читливоста на текстот</string>
   <string name="morphe_enhanced_ambient_mode_readable_text_summary">Го намалува осветлувањето кај светлите видеа за текстот на страницата да остане читлив</string>
   <string name="morphe_enhanced_ambient_mode_smoothing_title">Изаглачување на светлината</string>
@@ -1246,6 +1254,15 @@ Second \"item\" text"</string>
   <string name="morphe_hide_view_count_summary">"Ограничувања:
 • Полиците за Shorts сè уште може да прикажуваат број на прегледи
 • Не работи со автомобилски распоред"</string>
+  <!-- 'View channel' should be translated using the same localized wording YouTube displays for the button.
+          This button appears under the account name at the top of the 'You' tab. -->
+  <string name="morphe_hide_view_channel_button_title">Скриј го копчето \"Погледни го каналот\"</string>
+  <!-- 'Visit channel' should be translated using the same localized wording YouTube displays for the button.
+          This button appears in the Subscriptions feed when a channel of the subscribed channels bar is selected. -->
+  <string name="morphe_hide_visit_channel_button_title">Скриј го копчето \"Посети го каналот\"</string>
+  <!-- 'Visit Community' should be translated using the same localized wording YouTube displays for the button.
+          This button appears in the Subscriptions feed when a channel of the subscribed channels bar is selected. -->
+  <string name="morphe_hide_visit_community_button_title">Скриј го копчето \"Посети ја заедницата\"</string>
   <string name="morphe_hide_web_search_results_title">Скриј резултати од пребарување на интернет</string>
   <string name="morphe_hide_web_search_results_summary">Ја крие секцијата „Резултат од интернет“ од резултатите од пребарувањето</string>
   <string name="morphe_hide_you_may_like_section_title">Скриј дел „Можеби ќе ти се допадне“</string>
@@ -1947,6 +1964,14 @@ Second \"item\" text"</string>
   <string name="morphe_remove_background_playback_restrictions_title">Отстрани го оганичувањето за пуштање видеа во позадина</string>
   <string name="morphe_remove_background_playback_restrictions_ai_hint">Продолжете со аудиото додека е исклучен екранот, додека телефонот е заклучен или по префрлање на друга апликација</string>
   <string name="morphe_shorts_disable_background_playback_title">Исклучи пуштање видеа во позадина</string>
+  <!-- misc.dailylimit.dailyVideoLimitPatch -->
+  <string name="morphe_daily_video_limit_screen_title">Дневен лимит за видеа</string>
+  <string name="morphe_daily_video_limit_screen_summary">Криете ги фидовите за Почетна и Претплати откако ќе се погледаат одреден број видеа во еден ден</string>
+  <string name="morphe_daily_video_limit_enabled_title">Овозможи дневен лимит за видеа</string>
+  <string name="morphe_daily_video_limit_enabled_summary">Фидовите за Почетна и Претплати се кријат штом ќе се достигне дневниот лимит. Видеата што се репродуцираат само во фидот не се броијат</string>
+  <string name="morphe_daily_video_limit_max_title">Максимален број видеа по ден</string>
+  <string name="morphe_daily_video_limit_max_summary">Максимален број уникатни видеа за гледање на ден пред криењето на фидовите. Автоматски се ресетира полноќ</string>
+  <string name="morphe_daily_video_limit_reached_message">Достигнат е дневниот лимит за видеа (%1$s / %2$s)</string>
   <!-- misc.debugging.enableDebuggingPatch -->
   <string name="morphe_debug_save_push_notifications_title">Зачувај Push известувања</string>
   <string name="morphe_debug_save_push_notifications_summary">Зачувува примени Push известувања во датотека во податоците на апликацијата. Датотеката може да содржи приватни информации, како што се текстови на известувањата и имиња на канали</string>
@@ -1989,6 +2014,7 @@ Second \"item\" text"</string>
   <string name="morphe_ghost_play_screen_title">Ghost режим</string>
   <string name="morphe_ghost_play_screen_ai_hint">Приватно инкогнито репродуцирање кое го држи вашето гледање надвор од историјата и предлозите во фидот</string>
   <string name="morphe_ghost_play_screen_summary">Гледајте видеа без да влијаете на историјата на гледање или препораките</string>
+  <string name="morphe_ghost_play_already_saved_to_history_toast">Веќе е зачувано во историјата на гледање на YouTube</string>
   <string name="morphe_ghost_play_anonymize_requests_title">Анонимизирај барања за репродукција</string>
   <string name="morphe_ghost_play_anonymize_requests_summary">Ги отстранува заглавијата на сметката од ghost репродукцијата и барањата за настани за посилна изолација. Содржините со ограничување на возраст, само за членови и Premium функциите не се достапни додека е овозможено</string>
   <string name="morphe_ghost_play_auto_search_title">Авто-ghost видеа од Пребарување</string>
@@ -2048,6 +2074,8 @@ Second \"item\" text"</string>
   <string name="morphe_ghost_play_history_limit_2000">2.000 видеа</string>
   <string name="morphe_ghost_play_history_limit_unlimited">Неограничено</string>
   <string name="morphe_ghost_play_history_no_match">Нема одговарачки видеа во локалната Ghost историја</string>
+  <string name="morphe_ghost_play_history_save_cd">Зачувај во историјата на гледање на YouTube</string>
+  <string name="morphe_ghost_play_history_saved_cd">Зачувано во историјата на гледање на YouTube</string>
   <string name="morphe_ghost_play_history_search_hint">Филтрирај по наслов на видео или канал…</string>
   <string name="morphe_ghost_play_history_subtitle_size">%s видеа (%s) · допрете за да продолжите во Ghost режим, задржете за да отстраните</string>
   <string name="morphe_ghost_play_local_history_title">Зачувај ја локалната Ghost историја</string>
@@ -2059,19 +2087,31 @@ Second \"item\" text"</string>
   <string name="morphe_ghost_play_mode_active_summary">Кога е ВКЛУЧЕНО, секое видео што го отворате нормално од фидовите, поврзаните видеа или пребарувањето се репродуцира во Ghost режим без користење на менито со три точки, а пребарувањата не се зачувуваат во историјата на пребарување</string>
   <string name="morphe_ghost_play_persist_mode_title">Запомни го Ghost режимот при рестартирање</string>
   <string name="morphe_ghost_play_persist_mode_summary">Го држи Ghost режимот ВКЛУЧЕН дури и по затворањето и повторното отворање на YouTube</string>
+  <string name="morphe_ghost_play_player_button_action_title">Акција на копчето на плеерот</string>
+  <string name="morphe_ghost_play_player_button_action_entry_toggle">Префрли го Ghost режимот</string>
+  <string name="morphe_ghost_play_player_button_action_entry_save">Зачувај во историјата на гледање</string>
   <string name="morphe_ghost_play_player_button_title">Прикажи копче за Ghost режим</string>
-  <string name="morphe_ghost_play_player_button_summary">Прикажува копче за префрлање на Ghost режим во видео плеерот (долг притисок за брзи контроли)</string>
+  <string name="morphe_ghost_play_player_button_summary">Прикажува копче за Ghost режим во видео плеерот (долг притисок за брзи контроли)</string>
   <string name="morphe_ghost_play_quick_channel_count">Конфигурирани се %s канали</string>
   <string name="morphe_ghost_play_quick_channel_manage_btn">Листа (%s)</string>
   <string name="morphe_ghost_play_quick_channel_state_off">Auto-ghost ИСКЛ за овој канал</string>
   <string name="morphe_ghost_play_quick_channel_state_on">Auto-ghost ВКЛ за овој канал</string>
+  <string name="morphe_ghost_play_quick_history_sub">%s видеа · продолжи или зачувај во YouTube</string>
+  <string name="morphe_ghost_play_quick_history_sub_signed_out">%s видеа · допрете за да продолжите во Ghost режим</string>
   <string name="morphe_ghost_play_quick_power_hint">Допрете за да го промените Ghost модот</string>
+  <string name="morphe_ghost_play_quick_save_btn">Зачувај</string>
+  <string name="morphe_ghost_play_quick_save_history_title">Зачувај во историјата на гледање</string>
+  <string name="morphe_ghost_play_quick_saved_btn">Зачувано ✓</string>
+  <string name="morphe_ghost_play_quick_saved_history_title">Зачувано во историјата на гледање</string>
+  <string name="morphe_ghost_play_quick_saving_btn">Зачувување…</string>
   <string name="morphe_ghost_play_quick_timer_title">Ghost мод со тајмер</string>
   <string name="morphe_ghost_play_quick_timer_cancel_keep_on">Исчисти го таймерот (задржи ВКЛ)</string>
   <string name="morphe_ghost_play_quick_timer_change">Промени го времето</string>
   <string name="morphe_ghost_play_quick_timer_running">Тајмерот е активен · преостануваат %s мин</string>
   <string name="morphe_ghost_play_quick_timer_running_sub">Автоматски се враќа во нормален режим кога ќе заврши</string>
   <string name="morphe_ghost_play_quick_timer_sub">Допрете за да изберете времетраење</string>
+  <string name="morphe_ghost_play_save_to_history_failed_toast">Не можеше да се зачува во историјата на гледање на YouTube</string>
+  <string name="morphe_ghost_play_saved_to_history_toast">Зачувано во историјата на гледање на YouTube</string>
   <string name="morphe_ghost_play_session_off_toast">Ghost мод ИСКЛУЧЕНО — враќање на нормално репродукување</string>
   <string name="morphe_ghost_play_session_on_toast">Ghost режимот е ВКЛУЧЕН — видеата нема да влијаат врз историјата или препораките</string>
   <string name="morphe_ghost_play_state_off">Исклучено</string>
@@ -2390,7 +2430,7 @@ AVC (H.264)
   <string name="morphe_custom_playback_speeds_parse_exception">Невалидни прилагодени брзини на репродукција</string>
   <string name="morphe_custom_speed_menu_title">Мени за прилагодена брзина на репродукција</string>
   <string name="morphe_enable_playback_audio_pitch_controls_title">Овозможи контроли за висина на аудиото</string>
-  <string name="morphe_enable_playback_audio_pitch_controls_ai_hint">Гласовите звучат високо или како верзи со забрзано темпо кога се забрзуваат</string>
+  <string name="morphe_enable_playback_audio_pitch_controls_ai_hint">Гласовите звучат високо или како чипмункови кога се забрзаат</string>
   <string name="morphe_playback_audio_time_stretching_title">Растегнување на аудио времето</string>
   <string name="morphe_playback_audio_time_stretching_summary">Овозможува независно поставување на брзината и високиот тон, што може да предизвика аудио артефакти</string>
   <string name="morphe_restore_old_speed_menu_title">Врати го старото мени за брзина на репродукција</string>
@@ -2515,7 +2555,7 @@ AVC (H.264)
   <string name="morphe_captions_about_community_ass_summary">ASS/SSA заедничките траки ја користат libass за авторските стилови и анимации. Нивниот распоред го следи скриптoт наместо вообичаените контроли за изглед. Недостасувачките фонтови можат да го променат резултатот. Доколку нетивните библиотеки не можат да се вчитаат, како на некои рутирани инсталации, овие траки не се наведени.</string>
   <!-- misc.assistant.settingsAssistantPatch -->
   <string name="morphe_settings_assistant_hint">пр. сокриј Shorts, прескокни спонзорирани сегменти, запреј автоматично пуштање на видеа</string>
-  <string name="morphe_settings_assistant_offtopic_note">Наоѓам само поставки за прилагодување и модификација на апликацијата YouTube. Обиди се со нешто како \"сокриј Shorts\" или \"прескокни спонзорирани сегменти\".</string>
+  <string name="morphe_settings_assistant_offtopic_note">Наоѓам само поставки за прилагодување и модификување на апликацијата YouTube. Обидете се со нешто како \"скрии Shorts\" или \"прескокни спонзорирани сегменти\".</string>
   <string name="morphe_youtube_builtin_appearance_title">Изглед</string>
   <string name="morphe_youtube_builtin_appearance_path">Подесувања &gt; Општо &gt; Изглед</string>
   <string name="morphe_youtube_builtin_appearance_does">Избира светла или темна тема, или ја следи вашата телефонска поставка.</string>

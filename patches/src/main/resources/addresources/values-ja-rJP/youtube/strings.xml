@@ -591,8 +591,6 @@ Second \"item\" text"</string>
   <!-- layout.buttons.navigation.navigationBarPatch -->
   <string name="morphe_disable_auto_hide_navigation_bar_title">ナビゲーション バーの自動非表示を無効化</string>
   <string name="morphe_disable_auto_hide_navigation_bar_summary">スクロール中にナビゲーション バーを常に表示します</string>
-  <string name="morphe_disable_icon_only_navigation_buttons_title">ラベルのないナビゲーションボタンを無効にする</string>
-  <string name="morphe_disable_icon_only_navigation_buttons_summary">YouTube からラベルなしのナビゲーション ボタンが送信された場合、ナビゲーション ボタンをラベル付きで表示します</string>
   <string name="morphe_disable_toolbar_navigation_tabs_title">ナビゲーション ボタンの最上部への移動を無効化</string>
   <string name="morphe_disable_toolbar_navigation_tabs_summary">YouTube が「登録チャンネル」ボタンをホームの最上部に移動するレイアウトを有効にした場合に、このレイアウトを無効にし、最下部のナビゲーション バーに戻します</string>
   <!-- 'Home' should be translated using the same localized wording YouTube displays for the tab. -->
@@ -831,10 +829,16 @@ Androidのユーザー補助設定や、配信者が意図的に配置した設�
   <string name="morphe_caption_appearance_edge_group">テキストエッジ</string>
   <string name="morphe_caption_appearance_inherit">継承</string>
   <string name="morphe_caption_appearance_default">デフォルト</string>
+  <string name="morphe_caption_appearance_color_auto">自動</string>
   <string name="morphe_caption_appearance_sans_serif">サンセリフ</string>
   <string name="morphe_caption_appearance_serif">セリフ</string>
   <string name="morphe_caption_appearance_monospace">等幅</string>
   <string name="morphe_caption_appearance_condensed">凝縮</string>
+  <string name="morphe_caption_appearance_custom_font_remove_hint">長押ししてフォントを削除</string>
+  <string name="morphe_caption_appearance_custom_font_remove_title">%s を削除しますか？</string>
+  <string name="morphe_caption_appearance_custom_font_remove_message">すべてのキャプションプロファイルからこのフォントを削除しますか？このフォントを使用しているプロファイルはデフォルトのフォントが使用されるようになります。</string>
+  <string name="morphe_caption_appearance_custom_font_remove_failed">フォントを削除できませんでした。</string>
+  <string name="morphe_caption_appearance_custom_font_invalid">フォントを読み込めませんでした。有効なTTFまたはOTFファイルを選択してください。</string>
   <string name="morphe_caption_appearance_hard_shadow">ハードシャドウ</string>
   <string name="morphe_caption_appearance_soft_shadow">ソフトシャドウ</string>
   <string name="morphe_caption_appearance_white">ホワイト</string>
@@ -1109,6 +1113,10 @@ Automotive レイアウト
   <string name="morphe_enhanced_ambient_mode_dim_duration_summary">スクロールが停止した後、ライトが暗いままになる時間です。0に設定すると、スクロール中のみライトが暗くなり、停止するとすぐに元の明るさに戻ります</string>
   <string name="morphe_enhanced_ambient_mode_dim_while_scrolling_title">スクロール中に暗くする</string>
   <string name="morphe_enhanced_ambient_mode_dim_while_scrolling_summary">ページをスクロールまたはタッチしている間、ライトを暗くします</string>
+  <string name="morphe_enhanced_ambient_mode_placement_title">ライトを表示する場所</string>
+  <string name="morphe_enhanced_ambient_mode_placement_entry_1">視聴ページと全画面</string>
+  <string name="morphe_enhanced_ambient_mode_placement_entry_2">視聴ページのみ</string>
+  <string name="morphe_enhanced_ambient_mode_placement_entry_3">全画面のみ</string>
   <string name="morphe_enhanced_ambient_mode_readable_text_title">テキストの可読性を維持</string>
   <string name="morphe_enhanced_ambient_mode_readable_text_summary">明るい動画の光を抑え、ページ上のテキストが読みやすい状態を維持します</string>
   <string name="morphe_enhanced_ambient_mode_smoothing_title">ライトのスムージング</string>
@@ -1246,6 +1254,15 @@ Automotive レイアウト
   <string name="morphe_hide_view_count_summary">"制限事項:
 • ショート欄では、引き続き視聴回数が表示される場合がある
 • Automotive レイアウトでは動作しない"</string>
+  <!-- 'View channel' should be translated using the same localized wording YouTube displays for the button.
+          This button appears under the account name at the top of the 'You' tab. -->
+  <string name="morphe_hide_view_channel_button_title">「チャンネルを表示」ボタンを非表示</string>
+  <!-- 'Visit channel' should be translated using the same localized wording YouTube displays for the button.
+          This button appears in the Subscriptions feed when a channel of the subscribed channels bar is selected. -->
+  <string name="morphe_hide_visit_channel_button_title">「チャンネルにアクセス」ボタンを非表示</string>
+  <!-- 'Visit Community' should be translated using the same localized wording YouTube displays for the button.
+          This button appears in the Subscriptions feed when a channel of the subscribed channels bar is selected. -->
+  <string name="morphe_hide_visit_community_button_title">コミュニティ ボタンを非表示</string>
   <string name="morphe_hide_web_search_results_title">ウェブ検索結果を非表示</string>
   <string name="morphe_hide_web_search_results_summary">検索結果の「ウェブの検索結果」セクションを非表示にします</string>
   <string name="morphe_hide_you_may_like_section_title">検索候補の「おすすめ」セクションを非表示</string>
@@ -1948,6 +1965,14 @@ AI について扱っているだけのチャンネルや、動画の一部に A
   <string name="morphe_remove_background_playback_restrictions_title">バックグラウンド再生の制限を解除</string>
   <string name="morphe_remove_background_playback_restrictions_ai_hint">画面オフ時、端末ロック時、または他のアプリに切り替えた後でもオーディオ再生を継続します</string>
   <string name="morphe_shorts_disable_background_playback_title">ショートのバックグラウンド再生を無効化</string>
+  <!-- misc.dailylimit.dailyVideoLimitPatch -->
+  <string name="morphe_daily_video_limit_screen_title">1日の動画視聴制限</string>
+  <string name="morphe_daily_video_limit_screen_summary">1日あたりの動画視聴数が一定数に達した後、「ホーム」と「登録チャンネル」のフィードを非表示にします</string>
+  <string name="morphe_daily_video_limit_enabled_title">1日の動画視聴制限を有効にする</string>
+  <string name="morphe_daily_video_limit_enabled_summary">1日の制限に達すると、「ホーム」と「登録チャンネル」のフィードが非表示になります。フィード内でのみ再生される動画はカウントされません</string>
+  <string name="morphe_daily_video_limit_max_title">1日の最大視聴本数</string>
+  <string name="morphe_daily_video_limit_max_summary">フィードを非表示にする前に1日に視聴できるユニークな動画の最大数です。深夜に自動的にリセットされます</string>
+  <string name="morphe_daily_video_limit_reached_message">1日の動画制限に達しました (%1$s / %2$s)</string>
   <!-- misc.debugging.enableDebuggingPatch -->
   <string name="morphe_debug_save_push_notifications_title">プッシュ通知を保存</string>
   <string name="morphe_debug_save_push_notifications_summary">受信したプッシュ通知をアプリデータのファイルに保存します。このファイルには、通知テキストやチャネル名などの個人情報が含まれる場合があります</string>
@@ -1990,6 +2015,7 @@ AI について扱っているだけのチャンネルや、動画の一部に A
   <string name="morphe_ghost_play_screen_title">ゴーストモード</string>
   <string name="morphe_ghost_play_screen_ai_hint">視聴履歴やフィードの提案に残らない、プライベートなシークレット再生です</string>
   <string name="morphe_ghost_play_screen_summary">再生履歴やおすすめに影響を与えずに動画を再生します</string>
+  <string name="morphe_ghost_play_already_saved_to_history_toast">YouTubeの再生履歴に保存済みです</string>
   <string name="morphe_ghost_play_anonymize_requests_title">再生リクエストを匿名化</string>
   <string name="morphe_ghost_play_anonymize_requests_summary">ゴーストモードでの再生リクエストやイベント リクエストからアカウント情報を含むヘッダーを削除し、より強力にアカウントから分離します。この機能を有効にすると、年齢制限付きのコンテンツ、メンバー限定コンテンツ、Premium 機能は利用できなくなります</string>
   <string name="morphe_ghost_play_auto_search_title">検索結果の動画を自動ゴースト再生</string>
@@ -2049,6 +2075,8 @@ AI について扱っているだけのチャンネルや、動画の一部に A
   <string name="morphe_ghost_play_history_limit_2000">動画 2,000 本</string>
   <string name="morphe_ghost_play_history_limit_unlimited">無制限</string>
   <string name="morphe_ghost_play_history_no_match">ローカル ゴースト履歴内に一致する動画はありません</string>
+  <string name="morphe_ghost_play_history_save_cd">YouTubeの再生履歴に保存</string>
+  <string name="morphe_ghost_play_history_saved_cd">YouTubeの再生履歴に保存しました</string>
   <string name="morphe_ghost_play_history_search_hint">動画タイトルまたはチャンネル名で絞り込む…</string>
   <string name="morphe_ghost_play_history_subtitle_size">%s 本の動画 (%s) · タップするとゴーストモードで再開、長押しすると削除</string>
   <string name="morphe_ghost_play_local_history_title">ゴースト履歴をローカルに保存</string>
@@ -2060,19 +2088,31 @@ AI について扱っているだけのチャンネルや、動画の一部に A
   <string name="morphe_ghost_play_mode_active_summary">この機能が有効になっている間は、フィード、関連動画、検索結果から開いたすべての動画が、動画の 3 点メニューの「ゴーストモードで再生」を使用していない場合でも、自動的にゴーストモードで再生されます。また、検索履歴が保存されません</string>
   <string name="morphe_ghost_play_persist_mode_title">再起動後もゴーストモードを継続</string>
   <string name="morphe_ghost_play_persist_mode_summary">ゴーストモードがオンの状態で YouTube を終了した場合に、再起動後もゴーストモードを継続します</string>
+  <string name="morphe_ghost_play_player_button_action_title">プレイヤーボタンの動作</string>
+  <string name="morphe_ghost_play_player_button_action_entry_toggle">ゴーストモードを切り替える</string>
+  <string name="morphe_ghost_play_player_button_action_entry_save">再生履歴に保存</string>
   <string name="morphe_ghost_play_player_button_title">ゴーストモード ボタンを表示</string>
-  <string name="morphe_ghost_play_player_button_summary">動画プレーヤーにゴーストモードのオン / オフを切り替えるボタンを表示します (長押しで簡易メニューを表示)</string>
+  <string name="morphe_ghost_play_player_button_summary">動画プレーヤーにゴーストモードのボタンを表示します (長押しで簡易メニューを表示)</string>
   <string name="morphe_ghost_play_quick_channel_count">%s 個のチャンネルが登録されています</string>
   <string name="morphe_ghost_play_quick_channel_manage_btn">リスト (%s)</string>
   <string name="morphe_ghost_play_quick_channel_state_off">このチャンネルは自動ゴースト再生がオフです</string>
   <string name="morphe_ghost_play_quick_channel_state_on">このチャンネルは自動ゴースト再生がオンです</string>
+  <string name="morphe_ghost_play_quick_history_sub">%s 本の動画 · 再開するか YouTube に保存</string>
+  <string name="morphe_ghost_play_quick_history_sub_signed_out">%s 本の動画 · タップするとゴーストモードで再開</string>
   <string name="morphe_ghost_play_quick_power_hint">タップしてゴーストモードのオン / オフを切り替える</string>
+  <string name="morphe_ghost_play_quick_save_btn">保存</string>
+  <string name="morphe_ghost_play_quick_save_history_title">再生履歴に保存</string>
+  <string name="morphe_ghost_play_quick_saved_btn">保存済み ✓</string>
+  <string name="morphe_ghost_play_quick_saved_history_title">再生履歴に保存されました</string>
+  <string name="morphe_ghost_play_quick_saving_btn">保存中…</string>
   <string name="morphe_ghost_play_quick_timer_title">ゴーストモード タイマー</string>
   <string name="morphe_ghost_play_quick_timer_cancel_keep_on">タイマーを解除 (オンのまま)</string>
   <string name="morphe_ghost_play_quick_timer_change">時間を変更</string>
   <string name="morphe_ghost_play_quick_timer_running">タイマー作動中 · 残り %s 分</string>
   <string name="morphe_ghost_play_quick_timer_running_sub">タイマーが終了すると自動的に通常モードに戻ります</string>
   <string name="morphe_ghost_play_quick_timer_sub">タップして時間を選択してください</string>
+  <string name="morphe_ghost_play_save_to_history_failed_toast">YouTube の再生履歴に保存できませんでした</string>
+  <string name="morphe_ghost_play_saved_to_history_toast">YouTube の再生履歴に保存されました</string>
   <string name="morphe_ghost_play_session_off_toast">ゴーストモード: オフ (通常の再生に戻ります)</string>
   <string name="morphe_ghost_play_session_on_toast">ゴーストモード: オン (動画が再生履歴やおすすめに反映されません)</string>
   <string name="morphe_ghost_play_state_off">オフ</string>
@@ -2516,7 +2556,7 @@ OpenRouter.aiを開くには、ここをタップしてください"</string>
   <string name="morphe_captions_about_community_ass_summary">ASS/SSAコミュニティトラックは、作成されたスタイルとアニメーションにlibassを使用します。そのレイアウトは、通常の外観コントロールではなくスクリプトに従います。フォントが不足している場合、結果が変わる可能性があります。一部のルートインストールのようにネイティブライブラリをロードできない場合、これらのトラックは表示されません。</string>
   <!-- misc.assistant.settingsAssistantPatch -->
   <string name="morphe_settings_assistant_hint">例：ショートを非表示にする、スポンサーセグメントをスキップする、動画の自動再生を停止する</string>
-  <string name="morphe_settings_assistant_offtopic_note">YouTubeアプリをカスタマイズおよび改造するための設定のみが見つかります。「ショートを非表示にする」や「スポンサーセグメントをスキップする」などを試してください。</string>
+  <string name="morphe_settings_assistant_offtopic_note">YouTubeアプリをカスタマイズしたりMOD化したりするための設定しか見当たりません。「ショートを非表示」や「スポンサーセグメントをスキップ」などを試してみてください。</string>
   <string name="morphe_youtube_builtin_appearance_title">外観</string>
   <string name="morphe_youtube_builtin_appearance_path">設定 &gt; 全般 &gt; デザイン</string>
   <string name="morphe_youtube_builtin_appearance_does">ライトテーマまたはダークテーマを選択するか、デバイスの設定に従います。</string>

@@ -591,8 +591,6 @@ Ili kurekebisha hili, washa 'Ghushi mkondo wa video' na ubadilishe 'Mteja chaguo
   <!-- layout.buttons.navigation.navigationBarPatch -->
   <string name="morphe_disable_auto_hide_navigation_bar_title">Zima kuficha kiotomatiki upau wa urambazaji</string>
   <string name="morphe_disable_auto_hide_navigation_bar_summary">Huweka baa ya urambazaji ionekane wakati wa kusogeza</string>
-  <string name="morphe_disable_icon_only_navigation_buttons_title">Zima vitufe vya urambazaji visivyo na lebo</string>
-  <string name="morphe_disable_icon_only_navigation_buttons_summary">Inaonyesha vitufe vya urambazaji vyenye lebo, ikiwa YouTube vitatuma bila lebo</string>
   <string name="morphe_disable_toolbar_navigation_tabs_title">Zima vichupo vya urambazaji vya upau wa juu</string>
   <string name="morphe_disable_toolbar_navigation_tabs_summary">Inaonyesha Usajili kwenye upau wa urambazaji, ikiwa YouTube itaihamishia kwenye kichupo cha juu ya Nyumbani</string>
   <!-- 'Home' should be translated using the same localized wording YouTube displays for the tab. -->
@@ -831,10 +829,16 @@ Uvumbuzi hutuma ID ya video, si kuki za YouTube au sifa za akaunti. Maudhui ya m
   <string name="morphe_caption_appearance_edge_group">Ukingo wa maandishi</string>
   <string name="morphe_caption_appearance_inherit">Urithi</string>
   <string name="morphe_caption_appearance_default">Chaguo-msingi</string>
+  <string name="morphe_caption_appearance_color_auto">Kiotomatiki</string>
   <string name="morphe_caption_appearance_sans_serif">Sans serif</string>
   <string name="morphe_caption_appearance_serif">Serif</string>
   <string name="morphe_caption_appearance_monospace">Monospace</string>
   <string name="morphe_caption_appearance_condensed">Condensed</string>
+  <string name="morphe_caption_appearance_custom_font_remove_hint">Bonyeza kwa muda mrefu ili kuondoa fonti</string>
+  <string name="morphe_caption_appearance_custom_font_remove_title">Ondoa %s?</string>
+  <string name="morphe_caption_appearance_custom_font_remove_message">Ondoa fonti hii kwenye wasifu zote za maelezo? Wasifu zinazoitumia zitatumia fonti ya kawaida.</string>
+  <string name="morphe_caption_appearance_custom_font_remove_failed">Hakuwezekana kuondoa fonti.</string>
+  <string name="morphe_caption_appearance_custom_font_invalid">Hakuweza kupakia fonti. Chagua faili halali ya TTF au OTF.</string>
   <string name="morphe_caption_appearance_hard_shadow">Kivuli kigumu</string>
   <string name="morphe_caption_appearance_soft_shadow">Kivuli laini</string>
   <string name="morphe_caption_appearance_white">Nyeupe</string>
@@ -1109,6 +1113,10 @@ Mpangilio wa Automotive
   <string name="morphe_enhanced_ambient_mode_dim_duration_summary">Muda ambao mwanga unabaki kufifishwa baada ya kusogeza kukoma. Ukiwa 0, kusogeza pekee kunafifisha mwanga, na unarudi mara moja baada ya kusogeza kukoma</string>
   <string name="morphe_enhanced_ambient_mode_dim_while_scrolling_title">Fifisha wakati wa kusogeza</string>
   <string name="morphe_enhanced_ambient_mode_dim_while_scrolling_summary">Hufifisha mwanga wakati ukurasa unasogezwa au kuguswa</string>
+  <string name="morphe_enhanced_ambient_mode_placement_title">Onyesha mwanga katika</string>
+  <string name="morphe_enhanced_ambient_mode_placement_entry_1">Ukurasa wa kutazama na skrini nzima</string>
+  <string name="morphe_enhanced_ambient_mode_placement_entry_2">Ukurasa wa kutazama pekee</string>
+  <string name="morphe_enhanced_ambient_mode_placement_entry_3">Skrini nzima pekee</string>
   <string name="morphe_enhanced_ambient_mode_readable_text_title">Weka maandishi yaweze kusomeka</string>
   <string name="morphe_enhanced_ambient_mode_readable_text_summary">Hupunguza mwanga kwenye video zinazong\'aa ili maandishi kwenye ukurasa yaendelee kusomeka</string>
   <string name="morphe_enhanced_ambient_mode_smoothing_title">Usawazishaji wa mwanga</string>
@@ -1246,6 +1254,15 @@ Settings → Playback (au Autoplay) → Autoplay next video"</string>
   <string name="morphe_hide_view_count_summary">"Vikomo:
 • Rafu za Shorts bado zinaweza kuonyesha idadi ya utazamaji
 • Haifanyi kazi na mpangilio wa gari"</string>
+  <!-- 'View channel' should be translated using the same localized wording YouTube displays for the button.
+          This button appears under the account name at the top of the 'You' tab. -->
+  <string name="morphe_hide_view_channel_button_title">Ficha kitufe cha \"Angalia chaneli\"</string>
+  <!-- 'Visit channel' should be translated using the same localized wording YouTube displays for the button.
+          This button appears in the Subscriptions feed when a channel of the subscribed channels bar is selected. -->
+  <string name="morphe_hide_visit_channel_button_title">Ficha kitufe cha \"Tembelea chaneli\"</string>
+  <!-- 'Visit Community' should be translated using the same localized wording YouTube displays for the button.
+          This button appears in the Subscriptions feed when a channel of the subscribed channels bar is selected. -->
+  <string name="morphe_hide_visit_community_button_title">Ficha kitufe cha \"Tembelea Jumuiya\"</string>
   <string name="morphe_hide_web_search_results_title">Ficha matokeo ya utafutaji wa wavuti</string>
   <string name="morphe_hide_web_search_results_summary">Huficha sehemu ya \'Matokeo kutoka kwenye wavuti\' kutoka kwenye matokeo ya utafutaji</string>
   <string name="morphe_hide_you_may_like_section_title">Ficha sehemu ya \'Unaweza kupenda\'</string>
@@ -1947,6 +1964,14 @@ Orodha hii hupakuliwa kutoka GitHub na video huchujwa kwenye kifaa chako"</strin
   <string name="morphe_remove_background_playback_restrictions_title">Ondoa vizuizi vya uchezaji wa nyuma</string>
   <string name="morphe_remove_background_playback_restrictions_ai_hint">Endelea kucheza sauti skrini ikiwa imezimwa, simu ikiwa imefungwa, au baada ya kuhama kwenda programu nyingine</string>
   <string name="morphe_shorts_disable_background_playback_title">Zima uchezaji wa nyuma</string>
+  <!-- misc.dailylimit.dailyVideoLimitPatch -->
+  <string name="morphe_daily_video_limit_screen_title">Kikomo cha video cha kila siku</string>
+  <string name="morphe_daily_video_limit_screen_summary">Ficha feed za Nyumbani na Usajili baada ya idadi ya video kutazamwa kwa siku</string>
+  <string name="morphe_daily_video_limit_enabled_title">Washa kikomo cha video cha kila siku</string>
+  <string name="morphe_daily_video_limit_enabled_summary">Feed za Nyumbani na Usajili hufichwa mara tu kikomo cha kila siku kinapofikiwa. Video zinazocheza kwenye feed pekee hazihesabiwi</string>
+  <string name="morphe_daily_video_limit_max_title">Idadi ya juu ya video kwa siku</string>
+  <string name="morphe_daily_video_limit_max_summary">Idadi ya juu ya video za kipekee za kutazama kwa siku kabla ya kuficha feed. Inajisafisha kiotomatiki saa sita usiku</string>
+  <string name="morphe_daily_video_limit_reached_message">Kikomo cha kila siku cha video kimefikishwa (%1$s / %2$s)</string>
   <!-- misc.debugging.enableDebuggingPatch -->
   <string name="morphe_debug_save_push_notifications_title">Hifadhi arifa za push</string>
   <string name="morphe_debug_save_push_notifications_summary">Hifadhi arifa za push zilizopokelewa kwenye faili katika data ya programu. Faili hiyo inaweza kujumuisha taarifa binafsi, kama vile maandishi ya arifa na majina ya chaneli</string>
@@ -1989,6 +2014,7 @@ Orodha hii hupakuliwa kutoka GitHub na video huchujwa kwenye kifaa chako"</strin
   <string name="morphe_ghost_play_screen_title">Hali ya Ghost</string>
   <string name="morphe_ghost_play_screen_ai_hint">Uchezaji wa siri wa incognito ambao huweka utazamaji wako nje ya historia na mapendekezo ya feed</string>
   <string name="morphe_ghost_play_screen_summary">Tazama video bila kuathiri historia ya utazamaji au mapendekezo</string>
+  <string name="morphe_ghost_play_already_saved_to_history_toast">Tayari imehifadhiwa kwenye historia ya utazamaji ya YouTube</string>
   <string name="morphe_ghost_play_anonymize_requests_title">Fanya maombi ya uchezaji kuwa ya siri</string>
   <string name="morphe_ghost_play_anonymize_requests_summary">Huondoa vichwa vya akaunti kutoka kwenye uchezaji wa ghost na maombi ya tukio kwa ajili ya utengaji thabiti zaidi. Vipengele vya Premium, vya wanachama pekee, na vilivyozuiwa kwa umri havipatikani wakati vikiwa vimewashwa</string>
   <string name="morphe_ghost_play_auto_search_title">Video za Ghost kiotomatiki kutoka kwenye Utafutaji</string>
@@ -2048,6 +2074,8 @@ Orodha hii hupakuliwa kutoka GitHub na video huchujwa kwenye kifaa chako"</strin
   <string name="morphe_ghost_play_history_limit_2000">video 2,000</string>
   <string name="morphe_ghost_play_history_limit_unlimited">Haina kikomo</string>
   <string name="morphe_ghost_play_history_no_match">Hakuna video zinazolingana katika historia ya Local Ghost</string>
+  <string name="morphe_ghost_play_history_save_cd">Hifadhi kwenye historia ya utazamaji ya YouTube</string>
+  <string name="morphe_ghost_play_history_saved_cd">Imehifadhiwa kwenye historia ya utazamaji ya YouTube</string>
   <string name="morphe_ghost_play_history_search_hint">Chuja kwa kichwa cha video au chaneli…</string>
   <string name="morphe_ghost_play_history_subtitle_size">Video %s (%s) · gusa ili kuendelea katika hali ya Ghost, shikilia ili kuondoa</string>
   <string name="morphe_ghost_play_local_history_title">Hifadhi historia ya Ghost ya ndani</string>
@@ -2059,19 +2087,31 @@ Orodha hii hupakuliwa kutoka GitHub na video huchujwa kwenye kifaa chako"</strin
   <string name="morphe_ghost_play_mode_active_summary">Inapokuwa IMEWASHWA, kila video unayofungua kawaida kutoka kwenye feed, video zinazohusiana, au utafutaji hucheza katika hali ya Ghost bila kutumia menyu ya nukta tatu, na utafutaji huhifadhiwi kwenye historia ya utafutaji</string>
   <string name="morphe_ghost_play_persist_mode_title">Kumbuka hali ya Ghost baada ya kuanzisha upya</string>
   <string name="morphe_ghost_play_persist_mode_summary">Inaweka hali ya Ghost IMEWASHWA hata baada ya kufunga na kufungua tena YouTube</string>
+  <string name="morphe_ghost_play_player_button_action_title">Kitendo cha kitufe cha kicheza</string>
+  <string name="morphe_ghost_play_player_button_action_entry_toggle">Washa/Zima hali ya Ghost</string>
+  <string name="morphe_ghost_play_player_button_action_entry_save">Hifadhi kwenye historia ya kutazama</string>
   <string name="morphe_ghost_play_player_button_title">Onyesha kitufe cha hali ya Ghost</string>
-  <string name="morphe_ghost_play_player_button_summary">Huonyesha kitufe cha kubadilisha hali ya Ghost katika kivinjari cha video (bonyeza kwa muda mrefu kwa ajili ya vidhibiti vya haraka)</string>
+  <string name="morphe_ghost_play_player_button_summary">Inaonyesha kitufe cha hali ya Ghost kwenye kivinjari cha video (bonyeza kwa muda mrefu kwa ajili ya vidhibiti vya haraka)</string>
   <string name="morphe_ghost_play_quick_channel_count">Chaneli %s zimeyandikishwa</string>
   <string name="morphe_ghost_play_quick_channel_manage_btn">Orodha (%s)</string>
   <string name="morphe_ghost_play_quick_channel_state_off">Auto-ghost IMEZIMWA kwa chaneli hii</string>
   <string name="morphe_ghost_play_quick_channel_state_on">Auto-ghost WASHA kwa chaneli hii</string>
+  <string name="morphe_ghost_play_quick_history_sub">video %s · endelea au hifadhi kwenye YouTube</string>
+  <string name="morphe_ghost_play_quick_history_sub_signed_out">video %s · gusa ili kuendelea katika hali ya Ghost</string>
   <string name="morphe_ghost_play_quick_power_hint">Gusa ili kubadili Hali ya Ghost</string>
+  <string name="morphe_ghost_play_quick_save_btn">Hifadhi</string>
+  <string name="morphe_ghost_play_quick_save_history_title">Hifadhi kwenye historia ya kutazama</string>
+  <string name="morphe_ghost_play_quick_saved_btn">Imehifadhiwa ✓</string>
+  <string name="morphe_ghost_play_quick_saved_history_title">Imehifadhiwa kwenye historia ya kutazama</string>
+  <string name="morphe_ghost_play_quick_saving_btn">Inahifadhi…</string>
   <string name="morphe_ghost_play_quick_timer_title">Hali ya Ghost ya muda</string>
   <string name="morphe_ghost_play_quick_timer_cancel_keep_on">Futa kipima muda (iwe WASHA)</string>
   <string name="morphe_ghost_play_quick_timer_change">Badili muda</string>
   <string name="morphe_ghost_play_quick_timer_running">Kipima muda kinafanya kazi · %s dk zimebaki</string>
   <string name="morphe_ghost_play_quick_timer_running_sub">Inarudi kwenye hali ya kawaida kiotomatiki ikimalizika</string>
   <string name="morphe_ghost_play_quick_timer_sub">Gusa ili uchague muda</string>
+  <string name="morphe_ghost_play_save_to_history_failed_toast">Hakuwezekana kuhifadhi kwenye historia ya kutazama ya YouTube</string>
+  <string name="morphe_ghost_play_saved_to_history_toast">Imehifadhiwa kwenye historia ya kutazama ya YouTube</string>
   <string name="morphe_ghost_play_session_off_toast">Hali ya Ghost ZIMWA — rudi kwenye uchezaji wa kawaida</string>
   <string name="morphe_ghost_play_session_on_toast">Hali ya Ghost IMEWASHWA — video hazitaathiri historia au mapendekezo</string>
   <string name="morphe_ghost_play_state_off">Zima</string>
@@ -2390,7 +2430,7 @@ Kurekodi kiotomatiki kunasimama katika hali ya incognito, wakati utambulisho wa 
   <string name="morphe_custom_playback_speeds_parse_exception">Kasi za uchezaji za kulingana na hitaji haziko sahihi</string>
   <string name="morphe_custom_speed_menu_title">Menyu ya kasi ya uchezaji ya kulingana na hitaji</string>
   <string name="morphe_enable_playback_audio_pitch_controls_title">Washa vidhibiti vya pitch ya sauti</string>
-  <string name="morphe_enable_playback_audio_pitch_controls_ai_hint">Sauti zinakuwa na sauti ya juu au kama za chipmunks zinapoongezewa kasi</string>
+  <string name="morphe_enable_playback_audio_pitch_controls_ai_hint">Sauti husikika kuwa za juu sana au kama za chipmunks zinapoongezwa kasi</string>
   <string name="morphe_playback_audio_time_stretching_title">Kunyoosha muda wa sauti</string>
   <string name="morphe_playback_audio_time_stretching_summary">Inaruhusu kuweka kasi na pitch bila kutegemeana, inaweza kusababisha hitilafu za sauti</string>
   <string name="morphe_restore_old_speed_menu_title">Rudisha menyu ya zamani ya kasi ya uchezaji</string>
@@ -2515,7 +2555,7 @@ Gusa hapa kufungua OpenRouter.ai"</string>
   <string name="morphe_captions_about_community_ass_summary">Njia za jamii za ASS/SSA hutumia libass kwa mitindo na uhuishaji zilizoundwa. Mpangilio wao hufuata script badala ya vidhibiti vya kawaida vya mwonekano. Fonti zinazokosekana zinaweza kubadilisha matokeo. Ikiwa maktaba asilia haziwezi kupakiwa, kama vile kwenye baadhi ya usakinishaji wa root, njia hizi haziorodheshwi.</string>
   <!-- misc.assistant.settingsAssistantPatch -->
   <string name="morphe_settings_assistant_hint">k.m. ficha Shorts, ruka sehemu za udhamini, zuia video kujiendesha zenyewe</string>
-  <string name="morphe_settings_assistant_offtopic_note">Ninapata mipangilio ya kubadilisha na kurekebisha programu ya YouTube pekee. Jaribu kitu kama \"ficha Shorts\" au \"ruka sehemu za udhamini\".</string>
+  <string name="morphe_settings_assistant_offtopic_note">Ninapata tu mipangilio ya kubadilisha na kurekebisha programu ya YouTube. Jaribu kitu kama \"ficha Shorts\" au \"ruka sehemu zilizodhaminiwa\".</string>
   <string name="morphe_youtube_builtin_appearance_title">Mwonekano</string>
   <string name="morphe_youtube_builtin_appearance_path">Mipangilio &gt; Jumla &gt; Mwonekano</string>
   <string name="morphe_youtube_builtin_appearance_does">Huchagua mandhari ya mwanga au giza, au hufuata simu yako.</string>

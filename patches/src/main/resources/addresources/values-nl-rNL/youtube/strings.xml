@@ -591,8 +591,6 @@ Om dit op te lossen, schakel 'Videostreams vervalsen' in en wijzig de 'Standaard
   <!-- layout.buttons.navigation.navigationBarPatch -->
   <string name="morphe_disable_auto_hide_navigation_bar_title">Automatisch verbergen van navigatiebalk uitschakelen</string>
   <string name="morphe_disable_auto_hide_navigation_bar_summary">Houdt de navigatiebalk zichtbaar tijdens het scrollen</string>
-  <string name="morphe_disable_icon_only_navigation_buttons_title">Navigatieknoppen zonder labels uitschakelen</string>
-  <string name="morphe_disable_icon_only_navigation_buttons_summary">Toont de navigatieknoppen met labels, als YouTube ze zonder labels verzendt</string>
   <string name="morphe_disable_toolbar_navigation_tabs_title">Navigatietabs in werkbalk uitschakelen</string>
   <string name="morphe_disable_toolbar_navigation_tabs_summary">Toont Abonnementen in de navigatiebalk, als YouTube deze verplaatst naar een tabblad bovenaan Home</string>
   <!-- 'Home' should be translated using the same localized wording YouTube displays for the tab. -->
@@ -831,10 +829,16 @@ Discovery verzendt de video-ID, geen YouTube-cookies of accountgegevens. Onderti
   <string name="morphe_caption_appearance_edge_group">Tekstrand</string>
   <string name="morphe_caption_appearance_inherit">Overerven</string>
   <string name="morphe_caption_appearance_default">Standaard</string>
+  <string name="morphe_caption_appearance_color_auto">Automatisch</string>
   <string name="morphe_caption_appearance_sans_serif">Schreefloos</string>
   <string name="morphe_caption_appearance_serif">Schreef</string>
   <string name="morphe_caption_appearance_monospace">Monospace</string>
   <string name="morphe_caption_appearance_condensed">Gecondenseerd</string>
+  <string name="morphe_caption_appearance_custom_font_remove_hint">Houd lang ingedrukt om lettertype te verwijderen</string>
+  <string name="morphe_caption_appearance_custom_font_remove_title">%s verwijderen?</string>
+  <string name="morphe_caption_appearance_custom_font_remove_message">Dit lettertype uit alle ondertitelingsprofielen verwijderen? Profielen die dit gebruiken, zullen het standaardlettertype gebruiken.</string>
+  <string name="morphe_caption_appearance_custom_font_remove_failed">Het lettertype kon niet worden verwijderd.</string>
+  <string name="morphe_caption_appearance_custom_font_invalid">Het lettertype kon niet worden geladen. Kies een geldig TTF- of OTF-bestand.</string>
   <string name="morphe_caption_appearance_hard_shadow">Harde schaduw</string>
   <string name="morphe_caption_appearance_soft_shadow">Zachte schaduw</string>
   <string name="morphe_caption_appearance_white">Wit</string>
@@ -1109,6 +1113,10 @@ Auto-indeling
   <string name="morphe_enhanced_ambient_mode_dim_duration_summary">Hoe lang het licht gedimd blijft nadat het scrollen stopt. Bij 0 dimt alleen het scrollen het licht, en het komt direct terug zodra het scrollen stopt</string>
   <string name="morphe_enhanced_ambient_mode_dim_while_scrolling_title">Dimmen tijdens scrollen</string>
   <string name="morphe_enhanced_ambient_mode_dim_while_scrolling_summary">Dimt het licht terwijl de pagina wordt gescrold of aangeraakt</string>
+  <string name="morphe_enhanced_ambient_mode_placement_title">Toon licht in</string>
+  <string name="morphe_enhanced_ambient_mode_placement_entry_1">Kijkpagina en volledig scherm</string>
+  <string name="morphe_enhanced_ambient_mode_placement_entry_2">Alleen kijkpagina</string>
+  <string name="morphe_enhanced_ambient_mode_placement_entry_3">Alleen volledig scherm</string>
   <string name="morphe_enhanced_ambient_mode_readable_text_title">Tekst leesbaar houden</string>
   <string name="morphe_enhanced_ambient_mode_readable_text_summary">Dimt het licht bij heldere video\'s zodat de tekst op de pagina leesbaar blijft</string>
   <string name="morphe_enhanced_ambient_mode_smoothing_title">Lichtafvlakking</string>
@@ -1246,6 +1254,15 @@ Instellingen → Weergave (of automatisch afspelen) → Volgende video automatis
   <string name="morphe_hide_view_count_summary">"Beperkingen:
 • Shorts kunnen nog steeds het aantal weergaven tonen
 • Werkt niet met de automotive lay-out"</string>
+  <!-- 'View channel' should be translated using the same localized wording YouTube displays for the button.
+          This button appears under the account name at the top of the 'You' tab. -->
+  <string name="morphe_hide_view_channel_button_title">Verberg knop \'Kanaal bekijken\'</string>
+  <!-- 'Visit channel' should be translated using the same localized wording YouTube displays for the button.
+          This button appears in the Subscriptions feed when a channel of the subscribed channels bar is selected. -->
+  <string name="morphe_hide_visit_channel_button_title">Verberg knop \'Kanaalbezoek\'</string>
+  <!-- 'Visit Community' should be translated using the same localized wording YouTube displays for the button.
+          This button appears in the Subscriptions feed when a channel of the subscribed channels bar is selected. -->
+  <string name="morphe_hide_visit_community_button_title">Knop \'Community bezoeken\' verbergen</string>
   <string name="morphe_hide_web_search_results_title">Webzoekresultaten verbergen</string>
   <string name="morphe_hide_web_search_results_summary">Verbergt de sectie \'Resultaat van het web\' uit zoekresultaten</string>
   <string name="morphe_hide_you_may_like_section_title">Verberg \'Je kunt ook liken\' sectie</string>
@@ -1947,6 +1964,14 @@ De lijst wordt gedownload van GitHub en video's worden op uw apparaat gefilterd"
   <string name="morphe_remove_background_playback_restrictions_title">Achtergrond afspeelbeperkingen verwijderen</string>
   <string name="morphe_remove_background_playback_restrictions_ai_hint">Blijf audio afspelen als het scherm is uitgeschakeld, terwijl de telefoon is vergrendeld of na het overschakelen naar een andere app</string>
   <string name="morphe_shorts_disable_background_playback_title">Schakel afspelen in achtergrond uit</string>
+  <!-- misc.dailylimit.dailyVideoLimitPatch -->
+  <string name="morphe_daily_video_limit_screen_title">Dagelijkse videolimiet</string>
+  <string name="morphe_daily_video_limit_screen_summary">Verberg de feeds Home en Abonnementen nadat er een aantal video\'s per dag zijn bekeken</string>
+  <string name="morphe_daily_video_limit_enabled_title">Dagelijkse videolimiet inschakelen</string>
+  <string name="morphe_daily_video_limit_enabled_summary">De feeds Home en Abonnementen worden verborgen zodra de dagelijkse limiet is bereikt. Video\'s die alleen in de feed worden afgespeeld, tellen niet mee</string>
+  <string name="morphe_daily_video_limit_max_title">Maximaal aantal video\'s per dag</string>
+  <string name="morphe_daily_video_limit_max_summary">Maximaal aantal unieke video\'s om per dag te bekijken voordat feeds worden verborgen. Wordt automatisch gereset om middernacht</string>
+  <string name="morphe_daily_video_limit_reached_message">Dagelijkse videolimiet bereikt (%1$s / %2$s)</string>
   <!-- misc.debugging.enableDebuggingPatch -->
   <string name="morphe_debug_save_push_notifications_title">Pushmeldingen opslaan</string>
   <string name="morphe_debug_save_push_notifications_summary">Slaat ontvangen pushmeldingen op in een bestand in de appgegevens. Het bestand kan privégegevens bevatten, zoals meldingsteksten en kanaalnamen</string>
@@ -1989,6 +2014,7 @@ De lijst wordt gedownload van GitHub en video's worden op uw apparaat gefilterd"
   <string name="morphe_ghost_play_screen_title">Ghostmodus</string>
   <string name="morphe_ghost_play_screen_ai_hint">Privé incognito-afspelen waarmee je weergave buiten de geschiedenis en feed-suggesties wordt gehouden</string>
   <string name="morphe_ghost_play_screen_summary">Bekijk video\'s zonder dat dit invloed heeft op je kijkgeschiedenis of aanbevelingen</string>
+  <string name="morphe_ghost_play_already_saved_to_history_toast">Al opgeslagen in YouTube-geschiedenis</string>
   <string name="morphe_ghost_play_anonymize_requests_title">Afspeelverzoeken anonimiseren</string>
   <string name="morphe_ghost_play_anonymize_requests_summary">Verwijder accountheaders uit ghost-afspeel- en eventverzoeken voor sterkere isolatie. Leeftijdsbeperkte functies, functies voor alleen leden en Premium-functies zijn niet beschikbaar wanneer dit is ingeschakeld</string>
   <string name="morphe_ghost_play_auto_search_title">Auto-ghost video\'s uit Zoeken</string>
@@ -2048,6 +2074,8 @@ De lijst wordt gedownload van GitHub en video's worden op uw apparaat gefilterd"
   <string name="morphe_ghost_play_history_limit_2000">2.000 video\'s</string>
   <string name="morphe_ghost_play_history_limit_unlimited">Onbeperkt</string>
   <string name="morphe_ghost_play_history_no_match">Geen overeenkomende video\'s in lokale Ghost-geschiedenis</string>
+  <string name="morphe_ghost_play_history_save_cd">Opslaan in YouTube-geschiedenis</string>
+  <string name="morphe_ghost_play_history_saved_cd">Opgeslagen in YouTube-geschiedenis</string>
   <string name="morphe_ghost_play_history_search_hint">Filter op videotitel of kanaal…</string>
   <string name="morphe_ghost_play_history_subtitle_size">%s video\'s (%s) · tik om te hervatten in Ghost-modus, houd ingedrukt om te verwijderen</string>
   <string name="morphe_ghost_play_local_history_title">Lokale Ghost-geschiedenis bewaren</string>
@@ -2059,19 +2087,31 @@ De lijst wordt gedownload van GitHub en video's worden op uw apparaat gefilterd"
   <string name="morphe_ghost_play_mode_active_summary">Wanneer AAN, wordt elke video die je normaal gesproken opent vanuit feeds, gerelateerde video\'s of zoeken afgespeeld in Ghost-modus zonder het menu met drie puntjes te gebruiken, en worden zoekopdrachten niet opgeslagen in de zoekgeschiedenis</string>
   <string name="morphe_ghost_play_persist_mode_title">Onthoud Ghost-modus na herstarts</string>
   <string name="morphe_ghost_play_persist_mode_summary">Houdt Ghost-modus AAN, zelfs na het sluiten en opnieuw openen van YouTube</string>
+  <string name="morphe_ghost_play_player_button_action_title">Actie spelerknop</string>
+  <string name="morphe_ghost_play_player_button_action_entry_toggle">Ghost-modus wissen</string>
+  <string name="morphe_ghost_play_player_button_action_entry_save">Opslaan in kijkgeschiedenis</string>
   <string name="morphe_ghost_play_player_button_title">Knop voor Ghost-modus weergeven</string>
-  <string name="morphe_ghost_play_player_button_summary">Toont een schakelknop voor Ghost-modus in de videospeler (houd lang ingedrukt voor snelle bediening)</string>
+  <string name="morphe_ghost_play_player_button_summary">Toont een Ghost-modusknop in de videospeler (houd lang ingedrukt voor snelle bediening)</string>
   <string name="morphe_ghost_play_quick_channel_count">%s kanalen geconfigureerd</string>
   <string name="morphe_ghost_play_quick_channel_manage_btn">Lijst (%s)</string>
   <string name="morphe_ghost_play_quick_channel_state_off">Auto-ghost UIT voor dit kanaal</string>
   <string name="morphe_ghost_play_quick_channel_state_on">Auto-ghost AAN voor dit kanaal</string>
+  <string name="morphe_ghost_play_quick_history_sub">%s video\'s · hervatten of opslaan in YouTube</string>
+  <string name="morphe_ghost_play_quick_history_sub_signed_out">%s video\'s · tik om te hervatten in Ghost-modus</string>
   <string name="morphe_ghost_play_quick_power_hint">Tik om Ghost-modus in of uit te schakelen</string>
+  <string name="morphe_ghost_play_quick_save_btn">Opslaan</string>
+  <string name="morphe_ghost_play_quick_save_history_title">Opslaan in kijkgeschiedenis</string>
+  <string name="morphe_ghost_play_quick_saved_btn">Opgeslagen ✓</string>
+  <string name="morphe_ghost_play_quick_saved_history_title">Opgeslagen in kijkgeschiedenis</string>
+  <string name="morphe_ghost_play_quick_saving_btn">Opslaan...</string>
   <string name="morphe_ghost_play_quick_timer_title">Ghost-modus met timer</string>
   <string name="morphe_ghost_play_quick_timer_cancel_keep_on">Timer wissen (AAN houden)</string>
   <string name="morphe_ghost_play_quick_timer_change">Tijd wijzigen</string>
   <string name="morphe_ghost_play_quick_timer_running">Timer actief · %s min over</string>
   <string name="morphe_ghost_play_quick_timer_running_sub">Keert automatisch terug naar de normale modus wanneer voltooid</string>
   <string name="morphe_ghost_play_quick_timer_sub">Tik om de duur te kiezen</string>
+  <string name="morphe_ghost_play_save_to_history_failed_toast">Kon niet worden opgeslagen in de YouTube-kijkgeschiedenis</string>
+  <string name="morphe_ghost_play_saved_to_history_toast">Opgeslagen in de YouTube-kijkgeschiedenis</string>
   <string name="morphe_ghost_play_session_off_toast">Ghost-modus UIT — terug naar normale weergave</string>
   <string name="morphe_ghost_play_session_on_toast">Ghost-modus AAN — video\'s hebben geen invloed op geschiedenis of aanbevelingen</string>
   <string name="morphe_ghost_play_state_off">Uit</string>

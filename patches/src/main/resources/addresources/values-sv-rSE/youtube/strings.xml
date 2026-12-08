@@ -591,8 +591,6 @@ För att åtgärda detta, aktivera 'Spoofa videoströmmar' och ändra 'Standardk
   <!-- layout.buttons.navigation.navigationBarPatch -->
   <string name="morphe_disable_auto_hide_navigation_bar_title">Inaktivera att navigeringsfältet döljs automatiskt</string>
   <string name="morphe_disable_auto_hide_navigation_bar_summary">Håller navigeringsfältet synligt när du skrollar</string>
-  <string name="morphe_disable_icon_only_navigation_buttons_title">Inaktivera navigeringsknappar utan etiketter</string>
-  <string name="morphe_disable_icon_only_navigation_buttons_summary">Visar navigeringsknapparna med etiketter, om YouTube skickar dem utan etiketter</string>
   <string name="morphe_disable_toolbar_navigation_tabs_title">Inaktivera navigeringsflikar i verktygsfältet</string>
   <string name="morphe_disable_toolbar_navigation_tabs_summary">Visar Prenumerationer i navigeringsfältet om YouTube flyttar det till en flik högst upp på Hem</string>
   <!-- 'Home' should be translated using the same localized wording YouTube displays for the tab. -->
@@ -831,10 +829,16 @@ Sökningen skickar videoid-numret, inte YouTube-cookies eller kontouppgifter. Un
   <string name="morphe_caption_appearance_edge_group">Textkant</string>
   <string name="morphe_caption_appearance_inherit">Ärv</string>
   <string name="morphe_caption_appearance_default">Standard</string>
+  <string name="morphe_caption_appearance_color_auto">Automatiskt</string>
   <string name="morphe_caption_appearance_sans_serif">Sans serif</string>
   <string name="morphe_caption_appearance_serif">Serif</string>
   <string name="morphe_caption_appearance_monospace">Monospace</string>
   <string name="morphe_caption_appearance_condensed">Kondenserad</string>
+  <string name="morphe_caption_appearance_custom_font_remove_hint">Håll ned för att ta bort typsnitt</string>
+  <string name="morphe_caption_appearance_custom_font_remove_title">Ta bort %s?</string>
+  <string name="morphe_caption_appearance_custom_font_remove_message">Ta bort det här typsnittet från alla textningsprofiler? Profiler som använder det kommer att använda standardtypsnittet.</string>
+  <string name="morphe_caption_appearance_custom_font_remove_failed">Kunde inte ta bort typsnittet.</string>
+  <string name="morphe_caption_appearance_custom_font_invalid">Kunde inte ladda typsnittet. Välj en giltig TTF- eller OTF-fil.</string>
   <string name="morphe_caption_appearance_hard_shadow">Hård skugga</string>
   <string name="morphe_caption_appearance_soft_shadow">Mjuk skugga</string>
   <string name="morphe_caption_appearance_white">Vit</string>
@@ -1109,6 +1113,10 @@ Billayout
   <string name="morphe_enhanced_ambient_mode_dim_duration_summary">Hur länge ljuset förblir dämpat efter att rullningen upphör. Med 0 dämpas ljuset endast vid rullning och återgår så snart rullningen upphör</string>
   <string name="morphe_enhanced_ambient_mode_dim_while_scrolling_title">Dämpa vid rullning</string>
   <string name="morphe_enhanced_ambient_mode_dim_while_scrolling_summary">Dämpar ljuset när sidan rullas eller vid beröring</string>
+  <string name="morphe_enhanced_ambient_mode_placement_title">Visa ljus i</string>
+  <string name="morphe_enhanced_ambient_mode_placement_entry_1">Klocksida och helskärm</string>
+  <string name="morphe_enhanced_ambient_mode_placement_entry_2">Endast klocksida</string>
+  <string name="morphe_enhanced_ambient_mode_placement_entry_3">Endast helskärm</string>
   <string name="morphe_enhanced_ambient_mode_readable_text_title">Behåll texten läsbar</string>
   <string name="morphe_enhanced_ambient_mode_readable_text_summary">Dämpar ljuset på ljusa videor så att texten på sidan förblir läsbar</string>
   <string name="morphe_enhanced_ambient_mode_smoothing_title">Utjämning av ljus</string>
@@ -1246,6 +1254,15 @@ Inställningar → Uppspelning (eller Autouppspelning) → Autouppspela nästa v
   <string name="morphe_hide_view_count_summary">"Begränsningar:
 • Shorts-hyllor kan fortfarande visa antalet visningar
 • Fungerar inte med billayouten"</string>
+  <!-- 'View channel' should be translated using the same localized wording YouTube displays for the button.
+          This button appears under the account name at the top of the 'You' tab. -->
+  <string name="morphe_hide_view_channel_button_title">Dölj knappen \"Visa kanal\"</string>
+  <!-- 'Visit channel' should be translated using the same localized wording YouTube displays for the button.
+          This button appears in the Subscriptions feed when a channel of the subscribed channels bar is selected. -->
+  <string name="morphe_hide_visit_channel_button_title">Dölj knappen \"Besök kanal\"</string>
+  <!-- 'Visit Community' should be translated using the same localized wording YouTube displays for the button.
+          This button appears in the Subscriptions feed when a channel of the subscribed channels bar is selected. -->
+  <string name="morphe_hide_visit_community_button_title">Dölj knappen Besök communityn</string>
   <string name="morphe_hide_web_search_results_title">Dölj sökresultat från webben</string>
   <string name="morphe_hide_web_search_results_summary">Döljer avsnittet Resultat från webben i sökresultaten</string>
   <string name="morphe_hide_you_may_like_section_title">Dölj avsnittet Du kanske gillar</string>
@@ -1947,6 +1964,14 @@ Listan laddas ner från GitHub och videor filtreras på din enhet"</string>
   <string name="morphe_remove_background_playback_restrictions_title">Ta bort begränsningar för uppspelning i bakgrunden</string>
   <string name="morphe_remove_background_playback_restrictions_ai_hint">Fortsätt spela ljud med skärmen avstängd, medan telefonen är låst eller efter att ha bytt till en annan app</string>
   <string name="morphe_shorts_disable_background_playback_title">Inaktivera uppspelning i bakgrunden</string>
+  <!-- misc.dailylimit.dailyVideoLimitPatch -->
+  <string name="morphe_daily_video_limit_screen_title">Daglig videogräns</string>
+  <string name="morphe_daily_video_limit_screen_summary">Dölj flödena för Hem och Prenumerationer efter att ett visst antal videor har setts under en dag</string>
+  <string name="morphe_daily_video_limit_enabled_title">Aktivera daglig videogräns</string>
+  <string name="morphe_daily_video_limit_enabled_summary">Flödena för Hem och Prenumerationer döljs när den dagliga gränsen har uppnåtts. Videor som endast spelas upp i flödet räknas inte</string>
+  <string name="morphe_daily_video_limit_max_title">Maximalt antal videor per dag</string>
+  <string name="morphe_daily_video_limit_max_summary">Maximalt antal unika videor att titta på per dag innan flöden döljs. Återställs automatiskt vid midnatt</string>
+  <string name="morphe_daily_video_limit_reached_message">Daglig videogräns uppnådd (%1$s / %2$s)</string>
   <!-- misc.debugging.enableDebuggingPatch -->
   <string name="morphe_debug_save_push_notifications_title">Spara pushmeddelanden</string>
   <string name="morphe_debug_save_push_notifications_summary">Sparar mottagna pushmeddelanden till en fil i appdata. Filen kan innehålla privat information, såsom meddelandetexter och kanalnamn</string>
@@ -1989,6 +2014,7 @@ Listan laddas ner från GitHub och videor filtreras på din enhet"</string>
   <string name="morphe_ghost_play_screen_title">Ghostläge</string>
   <string name="morphe_ghost_play_screen_ai_hint">Privat inkognitouppspelning som håller ditt tittande utanför historiken och feed-förslagen</string>
   <string name="morphe_ghost_play_screen_summary">Titta på videor utan att påverka visningshistorik eller rekommendationer</string>
+  <string name="morphe_ghost_play_already_saved_to_history_toast">Redan sparat i YouTubes visningshistorik</string>
   <string name="morphe_ghost_play_anonymize_requests_title">Anonymisera uppspelningsförfrågningar</string>
   <string name="morphe_ghost_play_anonymize_requests_summary">Tar bort kontohuvuden från ghost-uppspelning och händelseförfrågningar för starkare isolering. Åldersbegränsade funktioner, funktioner endast för medlemmar och Premium-funktioner är otillgängliga när detta är aktiverat</string>
   <string name="morphe_ghost_play_auto_search_title">Auto-ghost videor från sökning</string>
@@ -2048,6 +2074,8 @@ Listan laddas ner från GitHub och videor filtreras på din enhet"</string>
   <string name="morphe_ghost_play_history_limit_2000">2 000 videor</string>
   <string name="morphe_ghost_play_history_limit_unlimited">Obegränsat</string>
   <string name="morphe_ghost_play_history_no_match">Inga matchande videor i lokal Ghost-historik</string>
+  <string name="morphe_ghost_play_history_save_cd">Spara i YouTubes visningshistorik</string>
+  <string name="morphe_ghost_play_history_saved_cd">Sparat i YouTubes visningshistorik</string>
   <string name="morphe_ghost_play_history_search_hint">Filtrera efter videotitel eller kanal…</string>
   <string name="morphe_ghost_play_history_subtitle_size">%s videor (%s) · tryck för att återuppta i Ghost-läge, håll inne för att ta bort</string>
   <string name="morphe_ghost_play_local_history_title">Spara lokal Ghost-historik</string>
@@ -2059,19 +2087,31 @@ Listan laddas ner från GitHub och videor filtreras på din enhet"</string>
   <string name="morphe_ghost_play_mode_active_summary">När läget är PÅ spelas varje video som du öppnar normalt från flöden, relaterade videor eller sökningar i Ghost-läge utan att använda menyn med tre punkter, och sökningar sparas inte i sökhistoriken</string>
   <string name="morphe_ghost_play_persist_mode_title">Kom ihåg Ghost-läge vid omstarter</string>
   <string name="morphe_ghost_play_persist_mode_summary">Håller Ghost-läge PÅ även efter att YouTube har stängts och öppnats igen</string>
+  <string name="morphe_ghost_play_player_button_action_title">Åtgärd för spelarknappen</string>
+  <string name="morphe_ghost_play_player_button_action_entry_toggle">Växla Ghost-läge</string>
+  <string name="morphe_ghost_play_player_button_action_entry_save">Spara i visningshistoriken</string>
   <string name="morphe_ghost_play_player_button_title">Visa knappen för Ghost-läge</string>
-  <string name="morphe_ghost_play_player_button_summary">Visar en knapp för att växla Ghost-läge i videospelaren (långtryck för snabbkontroller)</string>
+  <string name="morphe_ghost_play_player_button_summary">Visar en knapp för Ghost-läge i videospelaren (håll ned för snabbkontroller)</string>
   <string name="morphe_ghost_play_quick_channel_count">%s kanaler konfigurerade</string>
   <string name="morphe_ghost_play_quick_channel_manage_btn">Lista (%s)</string>
   <string name="morphe_ghost_play_quick_channel_state_off">Auto-ghost AV för denna kanal</string>
   <string name="morphe_ghost_play_quick_channel_state_on">Auto-ghost PÅ för denna kanal</string>
+  <string name="morphe_ghost_play_quick_history_sub">%s videor · återuppta eller spara till YouTube</string>
+  <string name="morphe_ghost_play_quick_history_sub_signed_out">%s videor · tryck för att återuppta i Ghost-läge</string>
   <string name="morphe_ghost_play_quick_power_hint">Tryck för att växla Ghost-läge</string>
+  <string name="morphe_ghost_play_quick_save_btn">Spara</string>
+  <string name="morphe_ghost_play_quick_save_history_title">Spara i visningshistoriken</string>
+  <string name="morphe_ghost_play_quick_saved_btn">Sparad ✓</string>
+  <string name="morphe_ghost_play_quick_saved_history_title">Sparades i visningshistoriken</string>
+  <string name="morphe_ghost_play_quick_saving_btn">Sparar …</string>
   <string name="morphe_ghost_play_quick_timer_title">Tidsinställt Ghost-läge</string>
   <string name="morphe_ghost_play_quick_timer_cancel_keep_on">Rensa timer (behåll PÅ)</string>
   <string name="morphe_ghost_play_quick_timer_change">Ändra tid</string>
   <string name="morphe_ghost_play_quick_timer_running">Timer aktiv · %s min kvar</string>
   <string name="morphe_ghost_play_quick_timer_running_sub">Återgår automatiskt till normalt läge när tiden gått ut</string>
   <string name="morphe_ghost_play_quick_timer_sub">Tryck för att välja varaktighet</string>
+  <string name="morphe_ghost_play_save_to_history_failed_toast">Kunde inte spara i YouTube-visningshistoriken</string>
+  <string name="morphe_ghost_play_saved_to_history_toast">Sparades i YouTube-visningshistoriken</string>
   <string name="morphe_ghost_play_session_off_toast">Ghost-läge AV – tillbaka till vanlig uppspelning</string>
   <string name="morphe_ghost_play_session_on_toast">Ghost-läge PÅ – videor påverkar inte historiken eller rekommendationerna</string>
   <string name="morphe_ghost_play_state_off">Av</string>
@@ -2390,7 +2430,7 @@ Automatisk inspelning stoppas i inkognito-läge, när kontots identitet inte är
   <string name="morphe_custom_playback_speeds_parse_exception">Ogiltiga anpassade uppspelningshastigheter</string>
   <string name="morphe_custom_speed_menu_title">Anpassad meny för uppspelningshastighet</string>
   <string name="morphe_enable_playback_audio_pitch_controls_title">Aktivera kontroller för ljudtonhöjd</string>
-  <string name="morphe_enable_playback_audio_pitch_controls_ai_hint">Röster låter gälla eller som ekorrar när hastigheten ökas</string>
+  <string name="morphe_enable_playback_audio_pitch_controls_ai_hint">Röster låter gälla eller som ekorrar när de spelas upp i snabbspolning</string>
   <string name="morphe_playback_audio_time_stretching_title">Ljudtidsutsträckning</string>
   <string name="morphe_playback_audio_time_stretching_summary">Tillåter att ställa in hastighet och tonhöjd oberoende, kan orsaka ljudartefakter</string>
   <string name="morphe_restore_old_speed_menu_title">Återställ gammal meny för uppspelningshastighet</string>
@@ -2515,7 +2555,7 @@ Tryck här för att öppna OpenRouter.ai"</string>
   <string name="morphe_captions_about_community_ass_summary">ASS/SSA community-spår använder libass för skapade stilar och animationer. Deras layout följer skriptet snarare än vanliga utseendekontroller. Saknade typsnitt kan ändra resultatet. Om de inhemska biblioteken inte kan laddas, som vid vissa root-installationer, listas inte dessa spår.</string>
   <!-- misc.assistant.settingsAssistantPatch -->
   <string name="morphe_settings_assistant_hint">t.ex. dölj Shorts, hoppa över sponsrade segment, stoppa automatisk uppspelning av videor</string>
-  <string name="morphe_settings_assistant_offtopic_note">Jag hittar bara inställningar för att anpassa och modifiera YouTube-appen. Prova något i stil med \"dölj Shorts\" eller \"hoppa över sponsrade segment\".</string>
+  <string name="morphe_settings_assistant_offtopic_note">Jag hittar bara inställningar för att anpassa och modifiera YouTube-appen. Prova något som \"dölj Shorts\" eller \"hoppa över sponsrade segment\".</string>
   <string name="morphe_youtube_builtin_appearance_title">Utseende</string>
   <string name="morphe_youtube_builtin_appearance_path">Inställningar &gt; Allmänt &gt; Utseende</string>
   <string name="morphe_youtube_builtin_appearance_does">Väljer ett ljust eller mörkt tema, eller följer din telefon.</string>

@@ -270,7 +270,7 @@ Second \"item\" text"</string>
   <string name="morphe_video_bookmarks_empty">Поки що немає закладок. Натисніть кнопку \"Закладка\" у відеоплеєрі, щоб додати поточний час у закладки</string>
   <string name="morphe_video_bookmarks_no_results">Закладок не знайдено</string>
   <string name="morphe_video_bookmarks_added">Додано в закладки: %s</string>
-  <string name="morphe_video_bookmarks_already_added">Вже є закладка на %s</string>
+  <string name="morphe_video_bookmarks_already_added">Уже є закладка на %s</string>
   <string name="morphe_video_bookmarks_label_hint">Назва закладки</string>
   <string name="morphe_video_bookmarks_delete">Видалити</string>
   <!-- interaction.nativeplaylistqueue.nativePlaylistQueuePatch -->
@@ -591,8 +591,6 @@ Second \"item\" text"</string>
   <!-- layout.buttons.navigation.navigationBarPatch -->
   <string name="morphe_disable_auto_hide_navigation_bar_title">Вимкнути автоприховування панелі навігації</string>
   <string name="morphe_disable_auto_hide_navigation_bar_summary">Залишає панель навігації видимою під час прокручування</string>
-  <string name="morphe_disable_icon_only_navigation_buttons_title">Вимкнути кнопки навігації без підписів</string>
-  <string name="morphe_disable_icon_only_navigation_buttons_summary">Показує кнопки навігації з підписами, якщо YouTube надсилає їх без підписів</string>
   <string name="morphe_disable_toolbar_navigation_tabs_title">Вимкнути вкладки навігації на панелі інструментів</string>
   <string name="morphe_disable_toolbar_navigation_tabs_summary">Показує \"Підписки\" на панелі навігації, якщо YouTube переносить їх на вкладку вгорі \"Головної\"</string>
   <!-- 'Home' should be translated using the same localized wording YouTube displays for the tab. -->
@@ -831,10 +829,16 @@ Second \"item\" text"</string>
   <string name="morphe_caption_appearance_edge_group">Краї тексту</string>
   <string name="morphe_caption_appearance_inherit">Успадкувати</string>
   <string name="morphe_caption_appearance_default">Типовий</string>
+  <string name="morphe_caption_appearance_color_auto">Авто</string>
   <string name="morphe_caption_appearance_sans_serif">Беззасічковий</string>
   <string name="morphe_caption_appearance_serif">Засічковий</string>
   <string name="morphe_caption_appearance_monospace">Моноширинний</string>
   <string name="morphe_caption_appearance_condensed">Вузький</string>
+  <string name="morphe_caption_appearance_custom_font_remove_hint">Довге натискання, щоб видалити шрифт</string>
+  <string name="morphe_caption_appearance_custom_font_remove_title">Видалити %s?</string>
+  <string name="morphe_caption_appearance_custom_font_remove_message">Видалити цей шрифт з усіх профілів субтитрів? Профілі, що його використовують, перейдуть на шрифт за замовчуванням.</string>
+  <string name="morphe_caption_appearance_custom_font_remove_failed">Не вдалося видалити шрифт.</string>
+  <string name="morphe_caption_appearance_custom_font_invalid">Не вдалося завантажити шрифт. Виберіть коректний файл TTF або OTF.</string>
   <string name="morphe_caption_appearance_hard_shadow">Жорстка тінь</string>
   <string name="morphe_caption_appearance_soft_shadow">М\'яка тінь</string>
   <string name="morphe_caption_appearance_white">Білий</string>
@@ -1109,6 +1113,10 @@ Second \"item\" text"</string>
   <string name="morphe_enhanced_ambient_mode_dim_duration_summary">Як довго підсвічування залишається приглушеним після припинення прокручування. За значення 0 підсвічування приглушується лише під час прокручування й повертається, щойно прокручування припиняється</string>
   <string name="morphe_enhanced_ambient_mode_dim_while_scrolling_title">Приглушувати під час прокручування</string>
   <string name="morphe_enhanced_ambient_mode_dim_while_scrolling_summary">Приглушує підсвічування, поки сторінку прокручують або на неї натискають</string>
+  <string name="morphe_enhanced_ambient_mode_placement_title">Показати світло в</string>
+  <string name="morphe_enhanced_ambient_mode_placement_entry_1">Сторінка перегляду та повноекранний режим</string>
+  <string name="morphe_enhanced_ambient_mode_placement_entry_2">Тільки сторінка перегляду</string>
+  <string name="morphe_enhanced_ambient_mode_placement_entry_3">Тільки на весь екран</string>
   <string name="morphe_enhanced_ambient_mode_readable_text_title">Зберігати читабельність тексту</string>
   <string name="morphe_enhanced_ambient_mode_readable_text_summary">Приглушує підсвічування на яскравих відео, щоб текст на сторінці залишався читабельним</string>
   <string name="morphe_enhanced_ambient_mode_smoothing_title">Згладжування світла</string>
@@ -1246,6 +1254,15 @@ Second \"item\" text"</string>
   <string name="morphe_hide_view_count_summary">"Обмеження:
 • Панелі Shorts можуть досі показувати кількість переглядів
 • Не працює з автомобільним макетом"</string>
+  <!-- 'View channel' should be translated using the same localized wording YouTube displays for the button.
+          This button appears under the account name at the top of the 'You' tab. -->
+  <string name="morphe_hide_view_channel_button_title">Приховати кнопку \"Переглянути канал\"</string>
+  <!-- 'Visit channel' should be translated using the same localized wording YouTube displays for the button.
+          This button appears in the Subscriptions feed when a channel of the subscribed channels bar is selected. -->
+  <string name="morphe_hide_visit_channel_button_title">Приховати кнопку \"Перейти на канал\"</string>
+  <!-- 'Visit Community' should be translated using the same localized wording YouTube displays for the button.
+          This button appears in the Subscriptions feed when a channel of the subscribed channels bar is selected. -->
+  <string name="morphe_hide_visit_community_button_title">Приховати \"Відвідати спільноту\"</string>
   <string name="morphe_hide_web_search_results_title">Приховати результати вебпошуку</string>
   <string name="morphe_hide_web_search_results_summary">Приховує секцію \"Результати з інтернету\" у результатах пошуку</string>
   <string name="morphe_hide_you_may_like_section_title">Приховати секцію \"Вам може сподобатися\"</string>
@@ -1947,6 +1964,14 @@ Second \"item\" text"</string>
   <string name="morphe_remove_background_playback_restrictions_title">Зняти обмеження фонового відтворення</string>
   <string name="morphe_remove_background_playback_restrictions_ai_hint">Продовжуйте відтворення аудіо з вимкненим екраном, заблокованим телефоном або після переходу в інший застосунок</string>
   <string name="morphe_shorts_disable_background_playback_title">Вимкнути фонове відтворення</string>
+  <!-- misc.dailylimit.dailyVideoLimitPatch -->
+  <string name="morphe_daily_video_limit_screen_title">Щоденний ліміт відео</string>
+  <string name="morphe_daily_video_limit_screen_summary">Приховати стрічки \"Головна\" та \"Підписки\" після перегляду певної кількості відео за день</string>
+  <string name="morphe_daily_video_limit_enabled_title">Увімкнути щоденний ліміт відео</string>
+  <string name="morphe_daily_video_limit_enabled_summary">Стрічки \"Головна\" та \"Підписки\" приховуються після досягнення щоденного ліміту. Відео, які відтворюються лише у стрічці, не враховуються</string>
+  <string name="morphe_daily_video_limit_max_title">Максимальна кількість відео на день</string>
+  <string name="morphe_daily_video_limit_max_summary">Максимальна кількість унікальних відео для перегляду на день перед приховуванням стрічок. Скидається автоматично опівночі</string>
+  <string name="morphe_daily_video_limit_reached_message">Денний ліміт відео вичерпано (%1$s / %2$s)</string>
   <!-- misc.debugging.enableDebuggingPatch -->
   <string name="morphe_debug_save_push_notifications_title">Зберігати push-сповіщення</string>
   <string name="morphe_debug_save_push_notifications_summary">Зберігає отримані push-сповіщення у файл у даних застосунку. Файл може містити приватну інформацію, як-от тексти сповіщень і назви каналів</string>
@@ -1989,6 +2014,7 @@ Second \"item\" text"</string>
   <string name="morphe_ghost_play_screen_title">Режим привида</string>
   <string name="morphe_ghost_play_screen_ai_hint">Приватне відтворення, яке не потрапляє в історію та рекомендації стрічки</string>
   <string name="morphe_ghost_play_screen_summary">Дивіться відео, не впливаючи на історію переглядів або рекомендації</string>
+  <string name="morphe_ghost_play_already_saved_to_history_toast">Вже збережено в історії переглядів YouTube</string>
   <string name="morphe_ghost_play_anonymize_requests_title">Анонімізувати запити на відтворення</string>
   <string name="morphe_ghost_play_anonymize_requests_summary">Видаляє заголовки облікового запису із запитів на відтворення та події в режимі привида для сильнішої ізоляції. Функції з віковими обмеженнями, лише для учасників каналу та Premium недоступні, поки це ввімкнено</string>
   <string name="morphe_ghost_play_auto_search_title">Авторежим привида для відео з пошуку</string>
@@ -2048,6 +2074,8 @@ Second \"item\" text"</string>
   <string name="morphe_ghost_play_history_limit_2000">2 000 відео</string>
   <string name="morphe_ghost_play_history_limit_unlimited">Необмежено</string>
   <string name="morphe_ghost_play_history_no_match">Немає відповідних відео в локальній історії режиму привида</string>
+  <string name="morphe_ghost_play_history_save_cd">Зберегти в історії переглядів YouTube</string>
+  <string name="morphe_ghost_play_history_saved_cd">Збережено в історії переглядів YouTube</string>
   <string name="morphe_ghost_play_history_search_hint">Фільтрувати за назвою відео або каналом…</string>
   <string name="morphe_ghost_play_history_subtitle_size">Відео: %s (%s) · натисніть, щоб відновити в режимі привида, натисніть і утримуйте, щоб видалити</string>
   <string name="morphe_ghost_play_local_history_title">Зберігати локальну історію режиму привида</string>
@@ -2059,19 +2087,31 @@ Second \"item\" text"</string>
   <string name="morphe_ghost_play_mode_active_summary">Коли ввімкнено, кожне відео, яке ви відкриваєте звичайним способом зі стрічок, пов\'язаних відео або пошуку, відтворюється в режимі привида без використання меню з трьома крапками, а пошукові запити не зберігаються в історії пошуку</string>
   <string name="morphe_ghost_play_persist_mode_title">Запам\'ятовувати режим привида після перезапусків</string>
   <string name="morphe_ghost_play_persist_mode_summary">Залишає режим привида увімкненим навіть після закриття та повторного відкриття YouTube</string>
+  <string name="morphe_ghost_play_player_button_action_title">Дія кнопки плеєра</string>
+  <string name="morphe_ghost_play_player_button_action_entry_toggle">Перемкнути режим привида</string>
+  <string name="morphe_ghost_play_player_button_action_entry_save">Зберегти в історії переглядів</string>
   <string name="morphe_ghost_play_player_button_title">Показувати кнопку режиму привида</string>
-  <string name="morphe_ghost_play_player_button_summary">Показує кнопку перемикання режиму привида у відеоплеєрі (натисніть і утримуйте для швидкого керування)</string>
+  <string name="morphe_ghost_play_player_button_summary">Показує кнопку режиму привида у відеоплеєрі (натисніть і утримуйте для швидкого керування)</string>
   <string name="morphe_ghost_play_quick_channel_count">Налаштовано каналів: %s</string>
   <string name="morphe_ghost_play_quick_channel_manage_btn">Список (%s)</string>
   <string name="morphe_ghost_play_quick_channel_state_off">Автоматичний режим привида ВИМК. для цього каналу</string>
   <string name="morphe_ghost_play_quick_channel_state_on">Автоматичний режим привида УВІМК. для цього каналу</string>
+  <string name="morphe_ghost_play_quick_history_sub">%s відео · відновити або зберегти в YouTube</string>
+  <string name="morphe_ghost_play_quick_history_sub_signed_out">%s відео · натисніть, щоб відновити в режимі привида</string>
   <string name="morphe_ghost_play_quick_power_hint">Натисніть, щоб перемкнути режим привида</string>
+  <string name="morphe_ghost_play_quick_save_btn">Зберегти</string>
+  <string name="morphe_ghost_play_quick_save_history_title">Зберегти в історії переглядів</string>
+  <string name="morphe_ghost_play_quick_saved_btn">Збережено ✓</string>
+  <string name="morphe_ghost_play_quick_saved_history_title">Збережено в історії переглядів</string>
+  <string name="morphe_ghost_play_quick_saving_btn">Збереження…</string>
   <string name="morphe_ghost_play_quick_timer_title">Режим привида за таймером</string>
   <string name="morphe_ghost_play_quick_timer_cancel_keep_on">Скинути таймер (залишити УВІМК.)</string>
   <string name="morphe_ghost_play_quick_timer_change">Змінити час</string>
   <string name="morphe_ghost_play_quick_timer_running">Таймер активний · залишилося %s хв</string>
   <string name="morphe_ghost_play_quick_timer_running_sub">Після завершення автоматично повертається до звичайного режиму</string>
   <string name="morphe_ghost_play_quick_timer_sub">Натисніть, щоб вибрати тривалість</string>
+  <string name="morphe_ghost_play_save_to_history_failed_toast">Не вдалося зберегти в історії переглядів YouTube</string>
+  <string name="morphe_ghost_play_saved_to_history_toast">Збережено в історії переглядів YouTube</string>
   <string name="morphe_ghost_play_session_off_toast">Режим привида ВИМК. - повернення до звичайного відтворення</string>
   <string name="morphe_ghost_play_session_on_toast">Режим привида УВІМК. - відео не впливатимуть на історію чи рекомендації</string>
   <string name="morphe_ghost_play_state_off">Вимк.</string>

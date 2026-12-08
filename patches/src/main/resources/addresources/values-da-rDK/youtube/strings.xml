@@ -591,8 +591,6 @@ For at løse dette skal du slå 'Spoof video streams' til og ændre 'Standardkli
   <!-- layout.buttons.navigation.navigationBarPatch -->
   <string name="morphe_disable_auto_hide_navigation_bar_title">Deaktiver automatisk skjuling af navigationslinjen</string>
   <string name="morphe_disable_auto_hide_navigation_bar_summary">Holder navigationslinjen synlig under rulning</string>
-  <string name="morphe_disable_icon_only_navigation_buttons_title">Deaktiver navigationsknapper uden etiketter</string>
-  <string name="morphe_disable_icon_only_navigation_buttons_summary">Viser navigationsknapperne med etiketter, hvis YouTube sender dem uden etiketter</string>
   <string name="morphe_disable_toolbar_navigation_tabs_title">Deaktiver navigationsfaner i værktøjslinjen</string>
   <string name="morphe_disable_toolbar_navigation_tabs_summary">Viser abonnementer i navigationslinjen, hvis YouTube flytter dem til en fane øverst på Hjem</string>
   <!-- 'Home' should be translated using the same localized wording YouTube displays for the tab. -->
@@ -831,10 +829,16 @@ Discovery sender video-id'et, ikke YouTube-cookies eller kontooplysninger. Under
   <string name="morphe_caption_appearance_edge_group">Tekstkant</string>
   <string name="morphe_caption_appearance_inherit">Arv</string>
   <string name="morphe_caption_appearance_default">Standard</string>
+  <string name="morphe_caption_appearance_color_auto">Automatisk</string>
   <string name="morphe_caption_appearance_sans_serif">Sans serif</string>
   <string name="morphe_caption_appearance_serif">Serif</string>
   <string name="morphe_caption_appearance_monospace">Monospaced</string>
   <string name="morphe_caption_appearance_condensed">Kondenseret</string>
+  <string name="morphe_caption_appearance_custom_font_remove_hint">Hold nede for at fjerne skrifttype</string>
+  <string name="morphe_caption_appearance_custom_font_remove_title">Fjern %s?</string>
+  <string name="morphe_caption_appearance_custom_font_remove_message">Fjern denne skrifttype fra alle undertekstprofiler? Profiler, der bruger den, vil bruge standardskrifttypen.</string>
+  <string name="morphe_caption_appearance_custom_font_remove_failed">Kunne ikke fjerne skrifttypen.</string>
+  <string name="morphe_caption_appearance_custom_font_invalid">Kunne ikke indlæse skrifttypen. Vælg en gyldig TTF- eller OTF-fil.</string>
   <string name="morphe_caption_appearance_hard_shadow">Hård skygge</string>
   <string name="morphe_caption_appearance_soft_shadow">Blød skygge</string>
   <string name="morphe_caption_appearance_white">Hvid</string>
@@ -1109,6 +1113,10 @@ Automotive-layout
   <string name="morphe_enhanced_ambient_mode_dim_duration_summary">Hvor længe lyset forbliver dæmpet efter rulning er stoppet. Ved 0 er det kun rulning, der dæmper lyset, og det vender tilbage, så snart rulningen stopper</string>
   <string name="morphe_enhanced_ambient_mode_dim_while_scrolling_title">Dæmp under rulning</string>
   <string name="morphe_enhanced_ambient_mode_dim_while_scrolling_summary">Dæmper lyset, mens siden rulles eller berøres</string>
+  <string name="morphe_enhanced_ambient_mode_placement_title">Vis lys i</string>
+  <string name="morphe_enhanced_ambient_mode_placement_entry_1">Videoside og fuldskærm</string>
+  <string name="morphe_enhanced_ambient_mode_placement_entry_2">Kun videoside</string>
+  <string name="morphe_enhanced_ambient_mode_placement_entry_3">Kun fuldskærm</string>
   <string name="morphe_enhanced_ambient_mode_readable_text_title">Hold tekst læsbar</string>
   <string name="morphe_enhanced_ambient_mode_readable_text_summary">Dæmper lyset på lyse videoer, så teksten på siden forbliver læsbar</string>
   <string name="morphe_enhanced_ambient_mode_smoothing_title">Lysudjævning</string>
@@ -1246,6 +1254,15 @@ Indstillinger → Afspilning (eller Automatisk afspilning) → Afspil næste vid
   <string name="morphe_hide_view_count_summary">"Begrænsninger:
 • Shorts-hylder kan stadig vise antal visninger
 • Virker ikke med bilformat"</string>
+  <!-- 'View channel' should be translated using the same localized wording YouTube displays for the button.
+          This button appears under the account name at the top of the 'You' tab. -->
+  <string name="morphe_hide_view_channel_button_title">Skjul knappen \'Vis kanal\'</string>
+  <!-- 'Visit channel' should be translated using the same localized wording YouTube displays for the button.
+          This button appears in the Subscriptions feed when a channel of the subscribed channels bar is selected. -->
+  <string name="morphe_hide_visit_channel_button_title">Skjul knappen \'Besøg kanal\'</string>
+  <!-- 'Visit Community' should be translated using the same localized wording YouTube displays for the button.
+          This button appears in the Subscriptions feed when a channel of the subscribed channels bar is selected. -->
+  <string name="morphe_hide_visit_community_button_title">Skjul knappen \"Besøg fællesskab\"</string>
   <string name="morphe_hide_web_search_results_title">Skjul websøgeresultater</string>
   <string name="morphe_hide_web_search_results_summary">Skjuler afsnittet \'Resultater fra internettet\' fra søgeresultaterne</string>
   <string name="morphe_hide_you_may_like_section_title">Skjul \'Du kan måske lide\' afsnit</string>
@@ -1947,6 +1964,14 @@ Listen downloades fra GitHub, og videoer filtreres på din enhed"</string>
   <string name="morphe_remove_background_playback_restrictions_title">Fjern restriktioner for afspilning i baggrunden</string>
   <string name="morphe_remove_background_playback_restrictions_ai_hint">Fortsæt afspilning af lyd med slukket skærm, mens telefonen er låst, eller efter skift til en anden app</string>
   <string name="morphe_shorts_disable_background_playback_title">Deaktiver baggrundsafspilning</string>
+  <!-- misc.dailylimit.dailyVideoLimitPatch -->
+  <string name="morphe_daily_video_limit_screen_title">Daglig videogrænse</string>
+  <string name="morphe_daily_video_limit_screen_summary">Skjul Hjem- og Abonnement-feeds efter et vist antal sete videoer om dagen</string>
+  <string name="morphe_daily_video_limit_enabled_title">Aktiver daglig videogrænse</string>
+  <string name="morphe_daily_video_limit_enabled_summary">Hjem- og Abonnement-feeds skjules, når den daglige grænse er nået. Videoer, der kun afspilles i feedet, tælles ikke med</string>
+  <string name="morphe_daily_video_limit_max_title">Maksimalt antal videoer pr. dag</string>
+  <string name="morphe_daily_video_limit_max_summary">Maksimalt antal unikke videoer, der kan ses per dag, før feeds skjules. Nulstilles automatisk ved midnat</string>
+  <string name="morphe_daily_video_limit_reached_message">Daglig videogrænse nået (%1$s / %2$s)</string>
   <!-- misc.debugging.enableDebuggingPatch -->
   <string name="morphe_debug_save_push_notifications_title">Gem push-meddelelser</string>
   <string name="morphe_debug_save_push_notifications_summary">Gemmer modtagne push-meddelelser i en fil i app-dataene. Filen kan indeholde private oplysninger, såsom meddelelsestekster og kanalnavne</string>
@@ -1989,6 +2014,7 @@ Listen downloades fra GitHub, og videoer filtreres på din enhed"</string>
   <string name="morphe_ghost_play_screen_title">Ghost-tilstand</string>
   <string name="morphe_ghost_play_screen_ai_hint">Privat inkognitofremvisning, der holder dine visninger ude af historikken og feed-forslag</string>
   <string name="morphe_ghost_play_screen_summary">Se videoer uden at påvirke visningshistorik eller anbefalinger</string>
+  <string name="morphe_ghost_play_already_saved_to_history_toast">Allerede gemt i YouTubes visningshistorik</string>
   <string name="morphe_ghost_play_anonymize_requests_title">Anonymiser afspilningsanmodninger</string>
   <string name="morphe_ghost_play_anonymize_requests_summary">Fjerner kontohoveder fra ghost-afspilning og hændelsesanmodninger for stærkere isolering. Aldersbegrænsede funktioner, medlemsfunktioner og Premium-funktioner er utilgængelige, når dette er aktiveret</string>
   <string name="morphe_ghost_play_auto_search_title">Auto-ghost videoer fra søgning</string>
@@ -2048,6 +2074,8 @@ Listen downloades fra GitHub, og videoer filtreres på din enhed"</string>
   <string name="morphe_ghost_play_history_limit_2000">2.000 videoer</string>
   <string name="morphe_ghost_play_history_limit_unlimited">Ubegrænset</string>
   <string name="morphe_ghost_play_history_no_match">Ingen matchende videoer i lokal Ghost-historik</string>
+  <string name="morphe_ghost_play_history_save_cd">Gem i YouTubes visningshistorik</string>
+  <string name="morphe_ghost_play_history_saved_cd">Gemt i YouTubes visningshistorik</string>
   <string name="morphe_ghost_play_history_search_hint">Filtrer efter videotitel eller kanal…</string>
   <string name="morphe_ghost_play_history_subtitle_size">%s videoer (%s) · tryk for at genoptage i Ghost-tilstand, hold nede for at fjerne</string>
   <string name="morphe_ghost_play_local_history_title">Behold lokal Ghost-historik</string>
@@ -2059,19 +2087,31 @@ Listen downloades fra GitHub, og videoer filtreres på din enhed"</string>
   <string name="morphe_ghost_play_mode_active_summary">Når den er SLÅET TIL, afspilles hver video, du åbner normalt fra feeds, relaterede videoer eller søgning, i Ghost-tilstand uden brug af menuen med tre prikker, og søgninger gemmes ikke i søgehistorikken</string>
   <string name="morphe_ghost_play_persist_mode_title">Husk Ghost-tilstand på tværs af genstarter</string>
   <string name="morphe_ghost_play_persist_mode_summary">Holder Ghost-tilstand TIL, selv efter lukning og genåbning af YouTube</string>
+  <string name="morphe_ghost_play_player_button_action_title">Afspiller-knappens handling</string>
+  <string name="morphe_ghost_play_player_button_action_entry_toggle">Skift Ghost-tilstand</string>
+  <string name="morphe_ghost_play_player_button_action_entry_save">Gem i afspilningshistorik</string>
   <string name="morphe_ghost_play_player_button_title">Vis knappen Ghost-tilstand</string>
-  <string name="morphe_ghost_play_player_button_summary">Viser en knap til Ghost-tilstand i videoafspilleren (hold nede for hurtig kontrol)</string>
+  <string name="morphe_ghost_play_player_button_summary">Viser en Ghost-tilstandsknap i videoafspilleren (hold nede for hurtigkontroller)</string>
   <string name="morphe_ghost_play_quick_channel_count">%s kanaler konfigureret</string>
   <string name="morphe_ghost_play_quick_channel_manage_btn">Liste (%s)</string>
   <string name="morphe_ghost_play_quick_channel_state_off">Auto-ghost SLUKKET for denne kanal</string>
   <string name="morphe_ghost_play_quick_channel_state_on">Auto-ghost TIL for denne kanal</string>
+  <string name="morphe_ghost_play_quick_history_sub">%s videoer · genoptag eller gem på YouTube</string>
+  <string name="morphe_ghost_play_quick_history_sub_signed_out">%s videoer · tryk for at genoptage i Ghost-tilstand</string>
   <string name="morphe_ghost_play_quick_power_hint">Tryk for at skifte Ghost-tilstand</string>
+  <string name="morphe_ghost_play_quick_save_btn">Gem</string>
+  <string name="morphe_ghost_play_quick_save_history_title">Gem i afspilningshistorik</string>
+  <string name="morphe_ghost_play_quick_saved_btn">Gemt ✓</string>
+  <string name="morphe_ghost_play_quick_saved_history_title">Gemt i afspilningshistorik</string>
+  <string name="morphe_ghost_play_quick_saving_btn">Gemmer…</string>
   <string name="morphe_ghost_play_quick_timer_title">Tidsbegrænset Ghost-tilstand</string>
   <string name="morphe_ghost_play_quick_timer_cancel_keep_on">Ryd timer (behold TIL)</string>
   <string name="morphe_ghost_play_quick_timer_change">Ændre tid</string>
   <string name="morphe_ghost_play_quick_timer_running">Timer aktiv · %s min tilbage</string>
   <string name="morphe_ghost_play_quick_timer_running_sub">Vender automatisk tilbage til normal tilstand, når tiden er udløbet</string>
   <string name="morphe_ghost_play_quick_timer_sub">Tryk for at vælge varighed</string>
+  <string name="morphe_ghost_play_save_to_history_failed_toast">Kunne ikke gemme i YouTubes visningshistorik</string>
+  <string name="morphe_ghost_play_saved_to_history_toast">Gemt i YouTubes visningshistorik</string>
   <string name="morphe_ghost_play_session_off_toast">Ghost-tilstand FRA — tilbage til normal afspilning</string>
   <string name="morphe_ghost_play_session_on_toast">Ghost-tilstand TIL — videoer påvirker ikke historik eller anbefalinger</string>
   <string name="morphe_ghost_play_state_off">Fra</string>
@@ -2390,7 +2430,7 @@ Automatisk optagelse stopper i inkognito, når kontoidentitet ikke er tilgængel
   <string name="morphe_custom_playback_speeds_parse_exception">Ugyldige tilpassede afspilningshastigheder</string>
   <string name="morphe_custom_speed_menu_title">Tilpasset menu for afspilningshastighed</string>
   <string name="morphe_enable_playback_audio_pitch_controls_title">Aktiver styring af lydtonehøjde</string>
-  <string name="morphe_enable_playback_audio_pitch_controls_ai_hint">Stemmer lyder lysere eller som chipmunks, når hastigheden øges</string>
+  <string name="morphe_enable_playback_audio_pitch_controls_ai_hint">Stemmer lyder lys eller som chipmunks, når hastigheden øges</string>
   <string name="morphe_playback_audio_time_stretching_title">Tidsstrækning af lyd</string>
   <string name="morphe_playback_audio_time_stretching_summary">Gør det muligt at indstille hastighed og tonehøjde uafhængigt, hvilket kan forårsage lydartefakter</string>
   <string name="morphe_restore_old_speed_menu_title">Gendan gammel afspilningshastighedsmenu</string>

@@ -591,8 +591,6 @@ Para corrigir isso, ative 'Falsificar streams de vídeo' e altere o 'Cliente pad
   <!-- layout.buttons.navigation.navigationBarPatch -->
   <string name="morphe_disable_auto_hide_navigation_bar_title">Desativar ocultação automática da barra de navegação</string>
   <string name="morphe_disable_auto_hide_navigation_bar_summary">Mantém a barra de navegação visível durante a rolagem</string>
-  <string name="morphe_disable_icon_only_navigation_buttons_title">Desativar botões de navegação sem rótulos</string>
-  <string name="morphe_disable_icon_only_navigation_buttons_summary">Mostra os botões de navegação com rótulos, se o YouTube os enviar sem rótulos</string>
   <string name="morphe_disable_toolbar_navigation_tabs_title">Desativar guias de navegação da barra de ferramentas</string>
   <string name="morphe_disable_toolbar_navigation_tabs_summary">Exibe Inscrições na barra de navegação, caso o YouTube as mova para uma guia no topo da Página inicial</string>
   <!-- 'Home' should be translated using the same localized wording YouTube displays for the tab. -->
@@ -834,10 +832,16 @@ Descoberta envia o ID do vídeo, sem cookies do YouTube ou credenciais da conta.
   <string name="morphe_caption_appearance_edge_group">Borda do texto</string>
   <string name="morphe_caption_appearance_inherit">Herdar</string>
   <string name="morphe_caption_appearance_default">Padrão</string>
+  <string name="morphe_caption_appearance_color_auto">Automático</string>
   <string name="morphe_caption_appearance_sans_serif">Sem serifa</string>
   <string name="morphe_caption_appearance_serif">Serifada</string>
   <string name="morphe_caption_appearance_monospace">Monoespaçado</string>
   <string name="morphe_caption_appearance_condensed">Condensado</string>
+  <string name="morphe_caption_appearance_custom_font_remove_hint">Pressione e segure para remover a fonte</string>
+  <string name="morphe_caption_appearance_custom_font_remove_title">Remover %s?</string>
+  <string name="morphe_caption_appearance_custom_font_remove_message">Remover esta fonte de todos os perfis de legendas? Perfis que a utilizam usarão a fonte padrão.</string>
+  <string name="morphe_caption_appearance_custom_font_remove_failed">Não foi possível remover a fonte.</string>
+  <string name="morphe_caption_appearance_custom_font_invalid">Não foi possível carregar a fonte. Escolha um arquivo TTF ou OTF válido.</string>
   <string name="morphe_caption_appearance_hard_shadow">Sombra nítida</string>
   <string name="morphe_caption_appearance_soft_shadow">Sombra suave</string>
   <string name="morphe_caption_appearance_white">Branco</string>
@@ -1111,6 +1115,10 @@ Layout automotivo
   <string name="morphe_enhanced_ambient_mode_dim_duration_summary">Quanto tempo a luz permanece escurecida após a rolagem parar. Com 0, apenas a rolagem escurece a luz, e ela retorna assim que a rolagem para</string>
   <string name="morphe_enhanced_ambient_mode_dim_while_scrolling_title">Escurecer ao rolar</string>
   <string name="morphe_enhanced_ambient_mode_dim_while_scrolling_summary">Escurece a luz enquanto a página é rolada ou tocada</string>
+  <string name="morphe_enhanced_ambient_mode_placement_title">Mostrar luz em</string>
+  <string name="morphe_enhanced_ambient_mode_placement_entry_1">Página de exibição e tela cheia</string>
+  <string name="morphe_enhanced_ambient_mode_placement_entry_2">Apenas página de exibição</string>
+  <string name="morphe_enhanced_ambient_mode_placement_entry_3">Apenas tela cheia</string>
   <string name="morphe_enhanced_ambient_mode_readable_text_title">Manter texto legível</string>
   <string name="morphe_enhanced_ambient_mode_readable_text_summary">Diminui a luz em vídeos brilhantes para que o texto na página permaneça legível</string>
   <string name="morphe_enhanced_ambient_mode_smoothing_title">Suavização da luz</string>
@@ -1248,6 +1256,15 @@ Configurações → Reprodução (ou Reprodução automática) → Reproduzir o 
   <string name="morphe_hide_view_count_summary">"Limitações:
 • As prateleiras de Shorts ainda podem mostrar as contagens de visualizações
 • Não funciona com o layout automotivo"</string>
+  <!-- 'View channel' should be translated using the same localized wording YouTube displays for the button.
+          This button appears under the account name at the top of the 'You' tab. -->
+  <string name="morphe_hide_view_channel_button_title">Ocultar botão \'Ver canal\'</string>
+  <!-- 'Visit channel' should be translated using the same localized wording YouTube displays for the button.
+          This button appears in the Subscriptions feed when a channel of the subscribed channels bar is selected. -->
+  <string name="morphe_hide_visit_channel_button_title">Ocultar botão \'Visitar canal\'</string>
+  <!-- 'Visit Community' should be translated using the same localized wording YouTube displays for the button.
+          This button appears in the Subscriptions feed when a channel of the subscribed channels bar is selected. -->
+  <string name="morphe_hide_visit_community_button_title">Ocultar botão \"Visitar comunidade\"</string>
   <string name="morphe_hide_web_search_results_title">Ocultar resultados de busca web</string>
   <string name="morphe_hide_web_search_results_summary">Oculta a seção \'Resultados da web\' dos resultados da pesquisa</string>
   <string name="morphe_hide_you_may_like_section_title">Ocultar seção \'Você pode gostar\'</string>
@@ -1949,6 +1966,14 @@ A lista é baixada do GitHub e os vídeos são filtrados no seu dispositivo"</st
   <string name="morphe_remove_background_playback_restrictions_title">Remover restrições de reprodução em segundo plano</string>
   <string name="morphe_remove_background_playback_restrictions_ai_hint">Mantenha o áudio tocando com a tela desligada, enquanto o telefone estiver bloqueado ou após alternar para outro aplicativo</string>
   <string name="morphe_shorts_disable_background_playback_title">Desativar reprodução em segundo plano</string>
+  <!-- misc.dailylimit.dailyVideoLimitPatch -->
+  <string name="morphe_daily_video_limit_screen_title">Limite diário de vídeos</string>
+  <string name="morphe_daily_video_limit_screen_summary">Ocultar os feeds de Início e Inscrições após um número de vídeos serem assistidos em um dia</string>
+  <string name="morphe_daily_video_limit_enabled_title">Ativar limite diário de vídeos</string>
+  <string name="morphe_daily_video_limit_enabled_summary">Os feeds de Início e Inscrições são ocultados assim que o limite diário é atingido. Vídeos que são reproduzidos apenas no feed não são contados</string>
+  <string name="morphe_daily_video_limit_max_title">Máximo de vídeos por dia</string>
+  <string name="morphe_daily_video_limit_max_summary">Número máximo de vídeos únicos para assistir por dia antes de ocultar os feeds. Reinicia automaticamente à meia-noite</string>
+  <string name="morphe_daily_video_limit_reached_message">Limite diário de vídeos atingido (%1$s / %2$s)</string>
   <!-- misc.debugging.enableDebuggingPatch -->
   <string name="morphe_debug_save_push_notifications_title">Salvar notificações push</string>
   <string name="morphe_debug_save_push_notifications_summary">Salva as notificações push recebidas em um arquivo nos dados do app. O arquivo pode incluir informações privadas, como textos de notificação e nomes de canais</string>
@@ -1991,6 +2016,7 @@ A lista é baixada do GitHub e os vídeos são filtrados no seu dispositivo"</st
   <string name="morphe_ghost_play_screen_title">Modo fantasma</string>
   <string name="morphe_ghost_play_screen_ai_hint">Reprodução privada e anônima que mantém suas visualizações fora do histórico e das sugestões do feed</string>
   <string name="morphe_ghost_play_screen_summary">Assista a vídeos sem afetar o histórico de exibição ou as recomendações</string>
+  <string name="morphe_ghost_play_already_saved_to_history_toast">Já salvo no histórico de exibição do YouTube</string>
   <string name="morphe_ghost_play_anonymize_requests_title">Anonimizar solicitações de reprodução</string>
   <string name="morphe_ghost_play_anonymize_requests_summary">Remove os cabeçalhos da conta das solicitações de reprodução Ghost e de eventos para um isolamento maior. Recursos do Premium, exclusivos para membros e com restrição de idade ficam indisponíveis enquanto ativado</string>
   <string name="morphe_ghost_play_auto_search_title">Auto-ghost de vídeos da Pesquisa</string>
@@ -2050,6 +2076,8 @@ A lista é baixada do GitHub e os vídeos são filtrados no seu dispositivo"</st
   <string name="morphe_ghost_play_history_limit_2000">2.000 vídeos</string>
   <string name="morphe_ghost_play_history_limit_unlimited">Ilimitado</string>
   <string name="morphe_ghost_play_history_no_match">Nenhum vídeo correspondente no histórico Local Ghost</string>
+  <string name="morphe_ghost_play_history_save_cd">Salvar no histórico de exibição do YouTube</string>
+  <string name="morphe_ghost_play_history_saved_cd">Salvo no histórico de exibição do YouTube</string>
   <string name="morphe_ghost_play_history_search_hint">Filtrar por título do vídeo ou canal…</string>
   <string name="morphe_ghost_play_history_subtitle_size">%s vídeos (%s) · toque para retomar no modo Ghost, segure para remover</string>
   <string name="morphe_ghost_play_local_history_title">Manter histórico local do Ghost</string>
@@ -2061,19 +2089,31 @@ A lista é baixada do GitHub e os vídeos são filtrados no seu dispositivo"</st
   <string name="morphe_ghost_play_mode_active_summary">Quando ATIVADO, todo vídeo que você abrir normalmente a partir de feeds, vídeos relacionados ou pesquisa será reproduzido no modo Ghost sem usar o menu de três pontos, e as pesquisas não serão salvas no histórico de pesquisa</string>
   <string name="morphe_ghost_play_persist_mode_title">Lembrar do modo Ghost após reinicializações</string>
   <string name="morphe_ghost_play_persist_mode_summary">Mantém o modo Ghost ATIVADO mesmo após fechar e reabrir o YouTube</string>
+  <string name="morphe_ghost_play_player_button_action_title">Ação do botão do player</string>
+  <string name="morphe_ghost_play_player_button_action_entry_toggle">Alternar modo Invisível</string>
+  <string name="morphe_ghost_play_player_button_action_entry_save">Salvar no histórico de exibição</string>
   <string name="morphe_ghost_play_player_button_title">Mostrar botão do modo Ghost</string>
-  <string name="morphe_ghost_play_player_button_summary">Exibe um botão de alternância do modo Ghost no player de vídeo (pressione e segure para controles rápidos)</string>
+  <string name="morphe_ghost_play_player_button_summary">Exibe um botão do modo Ghost no player de vídeo (pressione e segure para controles rápidos)</string>
   <string name="morphe_ghost_play_quick_channel_count">%s canais configurados</string>
   <string name="morphe_ghost_play_quick_channel_manage_btn">Lista (%s)</string>
   <string name="morphe_ghost_play_quick_channel_state_off">Auto-ghost DESATIVADO para este canal</string>
   <string name="morphe_ghost_play_quick_channel_state_on">Auto-ghost ATIVADO para este canal</string>
+  <string name="morphe_ghost_play_quick_history_sub">%s vídeos · retomar ou salvar no YouTube</string>
+  <string name="morphe_ghost_play_quick_history_sub_signed_out">%s vídeos · toque para retomar no modo Ghost</string>
   <string name="morphe_ghost_play_quick_power_hint">Toque para alternar o Modo Ghost</string>
+  <string name="morphe_ghost_play_quick_save_btn">Salvar</string>
+  <string name="morphe_ghost_play_quick_save_history_title">Salvar no histórico de exibição</string>
+  <string name="morphe_ghost_play_quick_saved_btn">Salvo ✓</string>
+  <string name="morphe_ghost_play_quick_saved_history_title">Salvo no histórico de exibição</string>
+  <string name="morphe_ghost_play_quick_saving_btn">Salvando…</string>
   <string name="morphe_ghost_play_quick_timer_title">Modo Ghost com tempo</string>
   <string name="morphe_ghost_play_quick_timer_cancel_keep_on">Limpar timer (manter ATIVADO)</string>
   <string name="morphe_ghost_play_quick_timer_change">Alterar tempo</string>
   <string name="morphe_ghost_play_quick_timer_running">Timer ativo · %s min restantes</string>
   <string name="morphe_ghost_play_quick_timer_running_sub">Retorna automaticamente ao modo normal quando terminar</string>
   <string name="morphe_ghost_play_quick_timer_sub">Toque para escolher a duração</string>
+  <string name="morphe_ghost_play_save_to_history_failed_toast">Não foi possível salvar no histórico de exibição do YouTube</string>
+  <string name="morphe_ghost_play_saved_to_history_toast">Salvo no histórico de exibição do YouTube</string>
   <string name="morphe_ghost_play_session_off_toast">Modo Ghost DESATIVADO — voltando à reprodução normal</string>
   <string name="morphe_ghost_play_session_on_toast">Modo Ghost ATIVADO — os vídeos não afetarão o histórico ou as recomendações</string>
   <string name="morphe_ghost_play_state_off">Desativado</string>

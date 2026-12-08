@@ -562,9 +562,9 @@ Et tagada scrobblingi sünkroonimine taustal taasesituse ajal, veendu, et YouTub
 Andmebaas on litsentseeritud ODC Open Database License (ODbL) järgi. xoundbyte'i Soul Over AI kirjekandmed on litsentseeritud CC BY 4.0 järgi. Mitte seotud SoundProofi või Soul Over AI-ga ega nende poolt heaks kiidetud."</string>
   <!-- layout.animatedartwork.animatedArtworkPatch -->
   <string name="morphe_music_animated_artwork_screen_title">Animeeritud albumikunst</string>
-  <string name="morphe_music_animated_artwork_screen_summary">Kuva Spotify, Apple Music ja Yandex Musici animeeritud albumikunst playeris</string>
+  <string name="morphe_music_animated_artwork_screen_summary">Kuva Spotify, Apple Music ja Yandex Musici animeeritud albumikunst pleieris</string>
   <string name="morphe_music_spotify_canvas_title">Spotify Canvas</string>
-  <string name="morphe_music_spotify_canvas_summary">Kuvab laulu Spotify Canvasi playeri taustaks, kui laulul on selline olemas. Võib nõuda Spotify tokent</string>
+  <string name="morphe_music_spotify_canvas_summary">Kuvab laulu Spotify Canvasi pleieri taustaks, kui laulul on selline olemas. Nõuab Spotify tokeni</string>
   <string name="morphe_music_animated_artwork_spotify_token_title">Spotify token</string>
   <string name="morphe_music_animated_artwork_spotify_token_summary">Spotify sp_dc küpsis. Spotify laulutekstide jaoks kasutatakse sama token</string>
   <string name="morphe_music_animated_artwork_spotify_token_summary_rejected">Spotify ei aktsepteeri enam seda tokenit. Puuduta, et kleepida uus sp_dc küpsis</string>
@@ -683,9 +683,9 @@ Sammud cookie kleepimiseks:
 2. Avage DevTools → Application → Cookies → open.spotify.com
 3. Kopeerige väärtus \"sp_dc\""</string>
   <string name="morphe_music_spotify_login_title">Logi sisse Spotifysse</string>
-  <string name="morphe_music_spotify_login_confirm">"Spotify sisselogimislehek avaneb selles rakenduses ja sp_dc cookie salvestatakse pärast sisselogimist.
+  <string name="morphe_music_spotify_login_confirm">"Spotify sisselogimisleht avaneb selles rakenduses ja sp_dc cookie salvestatakse pärast sisselogimist.
 
-Spotify konto kasutamine sellel viisil ei ole vastavus Spotify kasutustingimustega ning Spotify võib konto blokeerida või disable'ida.
+Spotify konto kasutamine sellel viisil ei ole vastav Spotify kasutustingimustega ning Spotify võib konto blokeerida või keelada.
 
 Logige sisse e-posti ja parooliga või sisselogimiskoodiga. Google'i, Facebooki või Apple'i kaudu sisselogimine ei pruugi siin toimida."</string>
   <string name="morphe_music_spotify_token_toast_saved">Spotify: sp_dc on salvestatud</string>
@@ -693,7 +693,7 @@ Logige sisse e-posti ja parooliga või sisselogimiskoodiga. Google'i, Facebooki 
   <string name="morphe_music_spotify_token_toast_rejected">Spotify: sp_dc ei tööta enam. Sisestage seadetele uus token</string>
   <string name="morphe_music_spotify_token_toast_invalid">Spotify: kehtetu sp_dc – palun kontrollige ja proovige uuesti</string>
   <string name="morphe_music_apple_token_optional_hint">Apple Musicu tunnus on valikuline. Ilma selleta kasutatakse varuvariandina teenust Lyrically</string>
-  <string name="morphe_music_spicylyrics_key_title">Spicy Lyricsi kliendi võti</string>
+  <string name="morphe_music_spicylyrics_key_title">Spicy Lyrics kliendi võti</string>
   <string name="morphe_music_spicylyrics_key_dialog_instruction">"Lisage Morphe Spicy Lyricsi rakenduste kataloogist ja kleepige seejärel saadud kliendi võti.
 
 Kasutage avalikustatud võtit (sl_pk_...). Ärge sisestage kunagi salajast võtit (sl_sk_...) - salajased võtmed peavad jääma serverile."</string>
@@ -851,7 +851,7 @@ Nõutavad küpsised: SID, HSID, SSID, SAPISID, __Secure-3PAPISID, __Secure-1PAPI
   <string name="morphe_music_lyrics_local_romanization_dict_unidict">Hiina ja kantonee märgid (UniDict, ~8 MB)</string>
   <string name="morphe_music_lyrics_local_romanization_dict_chinese">Hiina sõnad (pinyin-pro, ~17 MB)</string>
   <string name="morphe_music_lyrics_local_romanization_dict_jieba">Hiina keele sõnade segmenteerimine (jieba, ~5 MB)</string>
-  <string name="morphe_music_lyrics_local_romanization_dict_cldr">Kreeka, slaavide kirill (sh vene, ukraine, bulgaaria, serbia, val Belarusia, makedoonia), gruusia, armenia, hebraia, araabia, amhara, süria ja üheksa India kirja (devanagari, bengali, gujarati, gurmukhi, kannada, malayalam, oriya, tamil, telugu) transliteratsioon; BGN/PCGN lugemisstiil on valikuline (CLDR, ~0,5 MB)</string>
+  <string name="morphe_music_lyrics_local_romanization_dict_cldr">Kreeka, slaavide kirill (shk. Venemaa, Ukraina, Bulgaaria, Serbia, Valgevene, Makedoonia), Gruusia, Armenia, Hebraia, Araabia, Amhara, Süria ja üheksa India kirja (Devanagari, Bengali, gujarati, gurmukhi, kannada, malayalam, oriya, tamil, telugu) transliteratsioon; BGN/PCGN lugemisstiil on valikuline (CLDR, ~0,5 MB)</string>
   <string name="morphe_music_lyrics_local_romanization_dict_stopwords_iso">Stop-sõnad ISO: funktsioonsõnad 58 keele jaoks, kasutab sõnapilv (~0,2 MB)</string>
   <string name="morphe_music_lyrics_local_romanization_dict_proper_nouns">Erisõnad: isiku-, kohta- ja organisatsioonide nimed 400+ keeles, kasutab sõnapilv (~68 MB)</string>
   <string name="morphe_music_lyrics_local_romanization_dict_thai">Tai keele sõnad kohaliku segmenteerimise jaoks + RTGS (PyThaiNLP words_th, ~1 MB)</string>
@@ -869,10 +869,15 @@ Nõutavad küpsised: SID, HSID, SSID, SAPISID, __Secure-3PAPISID, __Secure-1PAPI
   <string name="morphe_music_lyrics_word_sync_title">Tõsta esile sünkroonitud sõnad või silbid</string>
   <string name="morphe_music_lyrics_word_sync_summary">Eelista sõna-sõnalt esitatud laulusõnu, kui need on saadaval. Kui laulusõnad sisaldavad ajastust, tõstetakse iga sõna või silp esile muusikaga samas taktis</string>
   <string name="morphe_music_lyrics_word_animation_mode_title">Sõna esiletõstmise stiil</string>
+  <string name="morphe_music_lyrics_word_anim_style_label">Esiletõstuse stiil</string>
   <string name="morphe_music_lyrics_word_anim_smooth">Sile üleminek ja sära</string>
+  <string name="morphe_music_lyrics_word_anim_smooth_desc">Pehme gradientne liheglus koos õrna tõstmis-, suurendamis- ja säramisefektiiga püsivate sõnade puhul</string>
   <string name="morphe_music_lyrics_word_anim_sharp">Terav üleminek</string>
+  <string name="morphe_music_lyrics_word_anim_sharp_desc">Progressiivne liheglus üle iga sõna selge piiriga ja ilma särameta</string>
   <string name="morphe_music_lyrics_word_anim_character">Tähemärkide piirid</string>
+  <string name="morphe_music_lyrics_word_anim_character_desc">Valgustab iga sõna või üksuse korraga, kui selle aegamärk algab</string>
   <string name="morphe_music_lyrics_word_anim_karaoke">Karaoke</string>
+  <string name="morphe_music_lyrics_word_anim_karaoke_desc">Esiletõstab ainult aktiivset sõna ja hämardab varem olnud sõnad uuesti</string>
   <string name="morphe_music_lyrics_spring_scroll_title">Kasuta vedru-kerimist</string>
   <string name="morphe_music_lyrics_spring_scroll_summary">Kerib lyricsi vedrufüüsika abil ja liigutab iga rea veidi üle eelmise rea. Lülita välja, et säästa aegsemate seadmete akut</string>
   <string name="morphe_music_lyrics_relax_scroll_title">Sujuv kerimine</string>
@@ -891,10 +896,65 @@ Nõutavad küpsised: SID, HSID, SSID, SAPISID, __Secure-3PAPISID, __Secure-1PAPI
   <string name="morphe_music_lyrics_hide_played_summary">Peida laulusõnade read, mis jäävad parajasti esitatavast reast ülespoole</string>
   <string name="morphe_music_lyrics_hide_unplayed_title">Peida esitamata laulusõnad</string>
   <string name="morphe_music_lyrics_hide_unplayed_summary">Peida laulusõnade read, mis jäävad parajasti esitatavast reast allapoole</string>
-  <string name="morphe_music_lyrics_dynamic_background_title">Dünaamiline taust</string>
-  <string name="morphe_music_lyrics_dynamic_background_summary">Kuva laulusõnade taga hägustatud taust, mis on loodud albumi kujunduse põhjal</string>
   <string name="morphe_music_lyrics_dynamic_background_animated_title">Animeeri dünaamiline taust</string>
   <string name="morphe_music_lyrics_dynamic_background_animated_summary">Liiguta tausta esitamise ajal ja pane see muusikaga koos pulseerima, eeldusel, et YouTube Musicul on luba mikrofonile ligi pääseda. Lülita see välja, kui soovid staatilist tausta, mis tarbib vähem akut</string>
+  <string name="morphe_music_lyrics_panel_bg_title">Laulusõnade taust</string>
+  <string name="morphe_music_lyrics_panel_bg_summary">Konfigureerige vaikimisi tausta, dünaamilist tausta, albumikaane, ühtlast värvi või foto</string>
+  <string name="morphe_music_lyrics_panel_bg_style_label">Tausta stiil</string>
+  <string name="morphe_music_lyrics_panel_bg_default">Vaikimisi (rakenduse taust)</string>
+  <string name="morphe_music_lyrics_panel_bg_dynamic">Dünamiline</string>
+  <string name="morphe_music_lyrics_panel_bg_default_hint">Kasutab YouTube Musici lihtsat vaikimisi tausttaust ilma dünaamilise tausta või kohandatud vihmeteta</string>
+  <string name="morphe_music_lyrics_panel_bg_cover_hint">Kasutab aktiivse loo albumikuningut koos tumeda loetavuse vihmega lüürika taga</string>
+  <string name="morphe_music_lyrics_panel_bg_color_label">Taustavärv</string>
+  <string name="morphe_music_lyrics_panel_bg_photo_label">Kohandatud foto</string>
+  <string name="morphe_music_lyrics_panel_bg_photo_saved">Salvestatud kohandatud foto on valmis</string>
+  <string name="morphe_music_lyrics_panel_bg_photo_empty">Fotot ei ole valitud (kasutatakse vaigväärtust)</string>
+  <string name="morphe_music_lyrics_panel_bg_choose_photo">Vali foto</string>
+  <string name="morphe_music_lyrics_panel_bg_photo_applied">Lauluteksti kohandatud taustafoto on salvestatud</string>
+  <string name="morphe_music_lyrics_appearance_separate_title">Paneel ja täisekraan eraldi</string>
+  <string name="morphe_music_lyrics_bg_separate_summary">Kasuta lauluteksti paneeli ja täisekraani jaoks erinevaid taustastiile</string>
+  <string name="morphe_music_lyrics_text_color_separate_summary">Kasuta lauluteksti paneeli ja täisekraani jaoks erinevaid tekstivärve</string>
+  <string name="morphe_music_lyrics_surface_panel">Paneel</string>
+  <string name="morphe_music_lyrics_surface_fullscreen">Täisekraan</string>
+  <string name="morphe_music_lyrics_surface_pair_summary">Paneel: %1$s · Täisekraan: %2$s</string>
+  <string name="morphe_music_lyrics_panel_bg_scope_both_short">Mõlemad</string>
+  <string name="morphe_music_lyrics_panel_bg_dynamic_animated">Dünaamiline (animeeritud)</string>
+  <string name="morphe_music_lyrics_panel_bg_dynamic_static">Dünaamiline (staatiline)</string>
+  <string name="morphe_music_lyrics_panel_bg_off">Väljas (rakenduse vaikeseade)</string>
+  <string name="morphe_music_lyrics_panel_bg_scope_both">Täisekraan &amp; paneel</string>
+  <string name="morphe_music_lyrics_text_color_title">Lauluteksti värv</string>
+  <string name="morphe_music_lyrics_text_color_summary">Kohandage lauluteksti värvi paneeli ja täisekraani jaoks</string>
+  <string name="morphe_music_lyrics_text_color_swatch_label">Teksti värv</string>
+  <string name="morphe_music_lyrics_text_color_auto">Albumi värv</string>
+  <string name="morphe_music_lyrics_text_color_preset_1">Merevaik</string>
+  <string name="morphe_music_lyrics_text_color_preset_2">Koral</string>
+  <string name="morphe_music_lyrics_text_color_preset_3">Mint</string>
+  <string name="morphe_music_lyrics_text_color_preset_4">Taevasinine</string>
+  <string name="morphe_music_lyrics_text_color_preset_5">Lavendel</string>
+  <string name="morphe_music_lyrics_text_color_preset_6">Soe valge</string>
+  <string name="morphe_music_lyrics_text_color_preset_7">Must</string>
+  <string name="morphe_music_lyrics_duet_colors_title">Dueti vokaali värvid</string>
+  <string name="morphe_music_lyrics_duet_colors_summary">Märgi dueti esitajad värviga (v1, v2, v3+ ja ühised read)</string>
+  <string name="morphe_music_lyrics_duet_colors_toggle_title">Märgi dueti esitajad värviga</string>
+  <string name="morphe_music_lyrics_duet_colors_toggle_summary">Kehtib ainult siis, kui laulul on mitu lauljat, et soloradad säilitaksid tavavärvid</string>
+  <string name="morphe_music_lyrics_duet_off">Väljas</string>
+  <string name="morphe_music_lyrics_duet_on">Sees</string>
+  <string name="morphe_music_lyrics_duet_role_label">Laulja</string>
+  <string name="morphe_music_lyrics_duet_color_label">Värv</string>
+  <string name="morphe_music_lyrics_duet_role_v1">Laulja 1 (v1)</string>
+  <string name="morphe_music_lyrics_duet_role_v2">Laulja 2 (v2)</string>
+  <string name="morphe_music_lyrics_duet_role_v3">Laulja 3+ (v3+)</string>
+  <string name="morphe_music_lyrics_duet_role_group">Koos (v1000)</string>
+  <string name="morphe_music_lyrics_duet_preview_v1">Esimene laulja peamise vokaaliga</string>
+  <string name="morphe_music_lyrics_duet_preview_v2">Teine laulja vastab</string>
+  <string name="morphe_music_lyrics_duet_preview_v3">Kolmanda laulja harmoonia liin</string>
+  <string name="morphe_music_lyrics_duet_preview_group">Kõik laulavad koos</string>
+  <string name="morphe_music_lyrics_duet_swap">Vaheta dueti lauljate värve</string>
+  <string name="morphe_music_lyrics_duet_swapped">Vahetati laulja 1 ja laulja 2 värvid</string>
+  <string name="morphe_music_lyrics_duet_restored">Taastati lauljate vaikimiskord</string>
+  <string name="morphe_music_lyrics_preview_line_active">Käesolev lüürika liin</string>
+  <string name="morphe_music_lyrics_preview_line_translation">Tõlgitud või sekundaarne liin</string>
+  <string name="morphe_music_lyrics_preview_line_next">Järgmine lüürika liin</string>
   <string name="morphe_music_lyrics_mediasession_title">Kuva lukustuskuval MediaSessioni laulusõnu</string>
   <string name="morphe_music_lyrics_mediasession_summary">Kuvab praegust rida lukustuskuval, Android Autos ja Bluetoothi kaudu</string>
   <string name="morphe_music_lyrics_miniplayer_title">Kuva minipleieri laulusõnad</string>
@@ -1167,7 +1227,7 @@ Et see töötaks ka taustal esituse ajal, määrake YouTube Musicu akukasutus se
   <string name="morphe_music_smart_loudness_auto_limit_summary">Piirab tõstust +2 dB-ni. Kõrgemat tõstust ilma selle funktsioonita tuleb kinnitada</string>
   <string name="morphe_music_smart_loudness_confirm_gain">Võimendada vaikseid lugusid kuni +%s dB? Valjad osad on kompressioonis ja Crossfade piirab kattuvaid rajasid, kuid heli võib siiski lõikuda ja moonutuda.</string>
   <string name="morphe_music_smart_loudness_song_boost">Laulude helitõstus</string>
-  <string name="morphe_music_smart_loudness_song_boost_summary">Suurendab signaali amplituudi kuni kahekordseni (+6 dB). Kõrgem võimendus võib põhjustada lõikamist, eriti valjatele rajadele.</string>
+  <string name="morphe_music_smart_loudness_song_boost_summary">Suurendab signaali amplituudi kuni kahekordseni (+6 dB). Kõrgem võimendus võib põhjustada lõikamist, eriti valjetele rajadele.</string>
   <string name="morphe_music_smart_loudness_song_boost_confirm">Kas suurendada kõiki lugusid %s%%? Kõrgem võimendus võib põhjustada lõikamist ja moonutust. Suur helitugevus võib kahjustada teie kuulmist, kõlarid ja kõrvaklapid.</string>
   <!-- interaction.downloads.smartDownloadsPatch -->
   <string name="morphe_music_smart_downloads_screen_title">Nutikad allalaadimised</string>

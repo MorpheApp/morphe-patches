@@ -591,8 +591,6 @@ Bunu düzəltmək üçün 'Video yayımlarını saxtalaşdır'-ı aktivləşdir 
   <!-- layout.buttons.navigation.navigationBarPatch -->
   <string name="morphe_disable_auto_hide_navigation_bar_title">Fəaliyyət cərgəsin avtomatik gizlətməsini qapat</string>
   <string name="morphe_disable_auto_hide_navigation_bar_summary">Sürüşdürərkən fəaliyyət zolağın görünən saxlayır</string>
-  <string name="morphe_disable_icon_only_navigation_buttons_title">Etiketsiz fəaliyyət düymələrini qapat</string>
-  <string name="morphe_disable_icon_only_navigation_buttons_summary">YouTube etiketsiz göndərirsə, fəaliyyət düymələrini etiketlərlə göstərir</string>
   <string name="morphe_disable_toolbar_navigation_tabs_title">Alət cərgəsi fəaliyyət səhifələrini qapat</string>
   <string name="morphe_disable_toolbar_navigation_tabs_summary">YouTube onu Əsas Səhifənin yuxarısındakı vərəqə köçürərsə, fəaliyyət cərgəsində Abunəlikləri göstərir</string>
   <!-- 'Home' should be translated using the same localized wording YouTube displays for the tab. -->
@@ -831,10 +829,16 @@ Kəşf funksiyası YouTube kukilərini və ya hesab məlumatlarını yox, yalnı
   <string name="morphe_caption_appearance_edge_group">Mətn kənarı</string>
   <string name="morphe_caption_appearance_inherit">Vərəsəlik</string>
   <string name="morphe_caption_appearance_default">Varsayılan</string>
+  <string name="morphe_caption_appearance_color_auto">Avtomatik</string>
   <string name="morphe_caption_appearance_sans_serif">Sans serif</string>
   <string name="morphe_caption_appearance_serif">Serif</string>
   <string name="morphe_caption_appearance_monospace">Monospace</string>
   <string name="morphe_caption_appearance_condensed">Sıxılmış</string>
+  <string name="morphe_caption_appearance_custom_font_remove_hint">Şrifti silmək üçün uzun basın</string>
+  <string name="morphe_caption_appearance_custom_font_remove_title">%s silinsin?</string>
+  <string name="morphe_caption_appearance_custom_font_remove_message">Bu şrift bütün altyazı profillərindən silinsin? Ondan istifadə edən profillərdə standart şrift tətbiq olunacaq.</string>
+  <string name="morphe_caption_appearance_custom_font_remove_failed">Şrift silinə bilmədi.</string>
+  <string name="morphe_caption_appearance_custom_font_invalid">Şrift yüklənə bilmədi. Düzgün TTF və ya OTF faylı seçin.</string>
   <string name="morphe_caption_appearance_hard_shadow">Sərt kölgə</string>
   <string name="morphe_caption_appearance_soft_shadow">Yumşaq kölgə</string>
   <string name="morphe_caption_appearance_white">Ağ</string>
@@ -1109,6 +1113,10 @@ Avtomobil tərtibatı
   <string name="morphe_enhanced_ambient_mode_dim_duration_summary">Sürüşdürmə dayandıqdan sonra işığın nə qədər müddət zəif qalacağı. 0 olduqda yalnız sürüşdürərkən işıq zəifləyir və sürüşdürmə dayanan kimi dərhal standarta qayıdır</string>
   <string name="morphe_enhanced_ambient_mode_dim_while_scrolling_title">Sürüşdürərkən solğunlaşdır</string>
   <string name="morphe_enhanced_ambient_mode_dim_while_scrolling_summary">Səhifə sürüşdürülərkən və ya toxunularkən işığı zəiflədir</string>
+  <string name="morphe_enhanced_ambient_mode_placement_title">İşığı göstər</string>
+  <string name="morphe_enhanced_ambient_mode_placement_entry_1">İzləmə səhifəsi və tam ekran</string>
+  <string name="morphe_enhanced_ambient_mode_placement_entry_2">Yalnız izləmə səhifəsi</string>
+  <string name="morphe_enhanced_ambient_mode_placement_entry_3">Yalnız tam ekran</string>
   <string name="morphe_enhanced_ambient_mode_readable_text_title">Mətni oxunaqlı saxla</string>
   <string name="morphe_enhanced_ambient_mode_readable_text_summary">Səhifədəki mətnin oxunaqlı qalması üçün parlaq videolarda işığı azaldır</string>
   <string name="morphe_enhanced_ambient_mode_smoothing_title">İşığın hamarlanması</string>
@@ -1246,6 +1254,15 @@ Ayarlar→ Oxunuş (və ya Avtomatik oxunuş) → Növbəti videonu avtomatik ox
   <string name="morphe_hide_view_count_summary">"Məhdudiyyətlər:
 • Shorts cərgələri baxış sayını yenə də göstərə bilər
 • Avtomobil tərtibatı ilə işləmir"</string>
+  <!-- 'View channel' should be translated using the same localized wording YouTube displays for the button.
+          This button appears under the account name at the top of the 'You' tab. -->
+  <string name="morphe_hide_view_channel_button_title">\"Kanalı göstər\" düyməsini gizlət</string>
+  <!-- 'Visit channel' should be translated using the same localized wording YouTube displays for the button.
+          This button appears in the Subscriptions feed when a channel of the subscribed channels bar is selected. -->
+  <string name="morphe_hide_visit_channel_button_title">\"Kanala keçid\" düyməsini gizlət</string>
+  <!-- 'Visit Community' should be translated using the same localized wording YouTube displays for the button.
+          This button appears in the Subscriptions feed when a channel of the subscribed channels bar is selected. -->
+  <string name="morphe_hide_visit_community_button_title">\'İcmaya daxil olun\' düyməsini gizlət</string>
   <string name="morphe_hide_web_search_results_title">Veb axtarış nəticələrini gizlət</string>
   <string name="morphe_hide_web_search_results_summary">Axtarış nəticələrindən \"Vebdən nəticə\" bölməsini gizlədir</string>
   <string name="morphe_hide_you_may_like_section_title">\"Bəyənə bilərsiniz\" bölməsini gizlət</string>
@@ -1947,6 +1964,14 @@ Məhdudiyyətlər:
   <string name="morphe_remove_background_playback_restrictions_title">Fon oynatma məhdudiyyətlərini təmizlə</string>
   <string name="morphe_remove_background_playback_restrictions_ai_hint">Ekran sönülü olduqda, telefon kilidli olduqda və ya başqa tətbiqə keçdikdən sonra audionun oxunmağa davam etməsini təmin edin</string>
   <string name="morphe_shorts_disable_background_playback_title">Arxa plan oynatmanı qapat</string>
+  <!-- misc.dailylimit.dailyVideoLimitPatch -->
+  <string name="morphe_daily_video_limit_screen_title">Gündəlik video limiti</string>
+  <string name="morphe_daily_video_limit_screen_summary">Gündə müəyyən sayda video izlədikdən sonra Ana səhifə və Abunəliklərin axınlarını gizlət</string>
+  <string name="morphe_daily_video_limit_enabled_title">Gündəlik video limitini aktiv et</string>
+  <string name="morphe_daily_video_limit_enabled_summary">Gündəlik limitə çatdıqda Ana səhifə və Abunəliklərin axınları gizlədilir. Yalnız axında oynadılan videolar sayılmır</string>
+  <string name="morphe_daily_video_limit_max_title">Gündəlik maksimum video sayı</string>
+  <string name="morphe_daily_video_limit_max_summary">Lentaları gizlətməzdən əvvəl gündə izlənilə biləcək unikal videoların maksimum sayı. Gecə yarısı avtomatik sıfırlanır</string>
+  <string name="morphe_daily_video_limit_reached_message">Gündəlik video limiti doldu (%1$s / %2$s)</string>
   <!-- misc.debugging.enableDebuggingPatch -->
   <string name="morphe_debug_save_push_notifications_title">Təkan bildirişlərini saxla</string>
   <string name="morphe_debug_save_push_notifications_summary">Alınan təkan bildirişlərini tətbiq məlumatlarındakı bir faylda saxlayır. Fayl bildiriş mətnləri və kanal adları kimi şəxsi məlumatı ehtiva edə bilər</string>
@@ -1989,6 +2014,7 @@ Məhdudiyyətlər:
   <string name="morphe_ghost_play_screen_title">Kabus rejimi</string>
   <string name="morphe_ghost_play_screen_ai_hint">İzlədiklərinizin tarixçədə və feed təkliflərində görünməməsini təmin edən gizli inkognito oxutma</string>
   <string name="morphe_ghost_play_screen_summary">Baxış tarixçəsinə və ya tövsiyələrə təsir etmədən videolara bax</string>
+  <string name="morphe_ghost_play_already_saved_to_history_toast">Artıq YouTube baxış tarixçəsinə qeyd edildi</string>
   <string name="morphe_ghost_play_anonymize_requests_title">Oynatma sorğularını anonimləşdir</string>
   <string name="morphe_ghost_play_anonymize_requests_summary">Daha güclü ayırma üçün kabus oynatma və hadisə sorğularından hesab başlıqlarını silir. Aktiv olduqda yaş məhdudiyyətli, yalnız üzvlər üçün və Premium xüsusiyyətlər əlçatmazdır</string>
   <string name="morphe_ghost_play_auto_search_title">Axtarışdan videoları avtomatik kabus rejiminə sal</string>
@@ -2048,6 +2074,8 @@ Məhdudiyyətlər:
   <string name="morphe_ghost_play_history_limit_2000">2,000 video</string>
   <string name="morphe_ghost_play_history_limit_unlimited">Limitsiz</string>
   <string name="morphe_ghost_play_history_no_match">Yerli Kabus tarixçəsində uyğun video yoxdur</string>
+  <string name="morphe_ghost_play_history_save_cd">YouTube baxış tarixçəsinə qeyd et</string>
+  <string name="morphe_ghost_play_history_saved_cd">YouTube baxış tarixçəsinə qeyd edildi</string>
   <string name="morphe_ghost_play_history_search_hint">Video başlığına və ya kanala görə filtrlə...</string>
   <string name="morphe_ghost_play_history_subtitle_size">%s video (%s) · Kabus rejimində davam etdirmək üçün toxun, silmək üçün basıb saxla</string>
   <string name="morphe_ghost_play_local_history_title">Yerli Kabus tarixçəsini saxla</string>
@@ -2059,19 +2087,31 @@ Məhdudiyyətlər:
   <string name="morphe_ghost_play_mode_active_summary">Aktiv olduqda lentlərdən, əlaqəli videolardan və ya axtarışdan adi qaydada açdığınız hər video üç nöqtə menyusunu istifadə etmədən Kabus rejimində oynadılır və axtarışlar axtarış tarixçəsində saxlanılmır</string>
   <string name="morphe_ghost_play_persist_mode_title">Yenidən başlatma zamanı Kabus rejimini xatırla</string>
   <string name="morphe_ghost_play_persist_mode_summary">YouTube bağlandıqdan və yenidən açıldıqdan sonra belə Kabus rejimini AÇIQ saxlayır</string>
+  <string name="morphe_ghost_play_player_button_action_title">Pleyer düyməsi fəaliyyəti</string>
+  <string name="morphe_ghost_play_player_button_action_entry_toggle">Ghost rejimini dəyiş</string>
+  <string name="morphe_ghost_play_player_button_action_entry_save">Baxış tarixçəsinə yadda saxla</string>
   <string name="morphe_ghost_play_player_button_title">Kabus rejimi düyməsini göstər</string>
-  <string name="morphe_ghost_play_player_button_summary">Video oynadıcıda Kabus rejiminə keçirmə düyməsini göstərir (sürətli idarəetmə üçün uzun basın)</string>
+  <string name="morphe_ghost_play_player_button_summary">Video oynadıcıda Kabus rejimi düyməsini göstərir (sürətli idarəetmə üçün uzun basın)</string>
   <string name="morphe_ghost_play_quick_channel_count">%s kanal tənzimlənib</string>
   <string name="morphe_ghost_play_quick_channel_manage_btn">Siyahı (%s)</string>
   <string name="morphe_ghost_play_quick_channel_state_off">Bu kanal üçün Avtomatik kabus Qapalıdır</string>
   <string name="morphe_ghost_play_quick_channel_state_on">Bu kanal üçün Avtomatik kabus AÇIQDIR</string>
+  <string name="morphe_ghost_play_quick_history_sub">%s video · YouTube-da davam etdir və ya yadda saxla</string>
+  <string name="morphe_ghost_play_quick_history_sub_signed_out">%s video · Kabus rejimində davam etdirmək üçün toxunun</string>
   <string name="morphe_ghost_play_quick_power_hint">Kabus rejimini dəyişdirmək üçün toxun</string>
+  <string name="morphe_ghost_play_quick_save_btn">Yadda saxla</string>
+  <string name="morphe_ghost_play_quick_save_history_title">Baxış tarixçəsinə yadda saxla</string>
+  <string name="morphe_ghost_play_quick_saved_btn">Saxlanıldı ✓</string>
+  <string name="morphe_ghost_play_quick_saved_history_title">Baxış tarixçəsinə yadda saxlanıldı</string>
+  <string name="morphe_ghost_play_quick_saving_btn">Saxlanılır…</string>
   <string name="morphe_ghost_play_quick_timer_title">Vaxtlı Kabus rejimi</string>
   <string name="morphe_ghost_play_quick_timer_cancel_keep_on">Taymeri sil (AKTİV saxla)</string>
   <string name="morphe_ghost_play_quick_timer_change">Vaxtı dəyişdir</string>
   <string name="morphe_ghost_play_quick_timer_running">Taymer aktivdir · %s dəq qalıb</string>
   <string name="morphe_ghost_play_quick_timer_running_sub">Bitdikdə avtomatik normal rejimə qayıdır</string>
   <string name="morphe_ghost_play_quick_timer_sub">Müddəti seçmək üçün toxun</string>
+  <string name="morphe_ghost_play_save_to_history_failed_toast">YouTube baxış tarixçəsinə yadda saxlanılmadı</string>
+  <string name="morphe_ghost_play_saved_to_history_toast">YouTube baxış tarixçəsinə yadda saxlanıldı</string>
   <string name="morphe_ghost_play_session_off_toast">Kabus rejimi BAĞLIDIR — normal oynatmaya qayıdış</string>
   <string name="morphe_ghost_play_session_on_toast">Kabus rejimi AÇIQDIR — videolar tarixçəyə və ya tövsiyələrə təsir etməyəcək</string>
   <string name="morphe_ghost_play_state_off">Qapalı</string>
@@ -2390,7 +2430,7 @@ Məhdudiyyətlər:
   <string name="morphe_custom_playback_speeds_parse_exception">Etibarsız fərdi oynatma sürətləri</string>
   <string name="morphe_custom_speed_menu_title">Fərdi oynatma sürəti siyahısı</string>
   <string name="morphe_enable_playback_audio_pitch_controls_title">Səs ucalığı nəzarətini aktivləşdir</string>
-  <string name="morphe_enable_playback_audio_pitch_controls_ai_hint">Sürətləndirilərkən səslər yüksək tonlu və ya sincap səsi kimi çıxır</string>
+  <string name="morphe_enable_playback_audio_pitch_controls_ai_hint">Sürət artırıldıqda səslər yüksək tonlu və ya sincab səsi kimi çıxır</string>
   <string name="morphe_playback_audio_time_stretching_title">Səs vaxtının uzadılması</string>
   <string name="morphe_playback_audio_time_stretching_summary">Sürəti və ucalığı müstəqil şəkildə təyin etməyə imkan verir, səs təhriflərinə səbəb ola bilər</string>
   <string name="morphe_restore_old_speed_menu_title">Köhnə oynatma sürəti menyusunu bərpa et</string>
@@ -2515,7 +2555,7 @@ OpenRouter.ai-ı açmaq üçün buraya toxunun"</string>
   <string name="morphe_captions_about_community_ass_summary">ASS/SSA icma trekləri müəllif tərəfindən hazırlanmış stillər və animasiyalar üçün libass-dan istifadə edir. Onların düzümü normal görünüş idarəetmələrindən çox skriptə uyğun gəlir. Çatışmayan şriftlər nəticəni dəyişə bilər. Bəzi root quraşdırmalarında olduğu kimi, yerli kitabxanalar yüklənə bilmədikdə, bu treklər siyahıya alınmır.</string>
   <!-- misc.assistant.settingsAssistantPatch -->
   <string name="morphe_settings_assistant_hint">məsələn, Shorts videolarını gizlət, sponsorlu hissələri ötür, videoların avtomatik oynatılmasını dayandır</string>
-  <string name="morphe_settings_assistant_offtopic_note">Mən yalnız YouTube tətbiqini fərdiləşdirmək və modifikasiya etmək üçün parametrlər tapıram. \"Shorts videolarını gizlət\" və ya \"sponsorlu hissələri ötür\" kimi bir şey yoxlayın.</string>
+  <string name="morphe_settings_assistant_offtopic_note">Mən yalnız YouTube tətbiqini fərdiləşdirmək və modifikasiya etmək üçün parametrlər tapıram. \"Shorts videolarını gizlə\" və ya \"sponsorlu hissələri ötür\" kimi bir şeyləri yoxlayın.</string>
   <string name="morphe_youtube_builtin_appearance_title">Görünüş</string>
   <string name="morphe_youtube_builtin_appearance_path">Parametrlər &gt; Ümumi &gt; Görünüş</string>
   <string name="morphe_youtube_builtin_appearance_does">Açıq və ya tünd mövzu seçir və ya telefonunuzun tənzimləmələrini izləyir.</string>

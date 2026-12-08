@@ -591,8 +591,6 @@ Da biste to popravili, uključite \"Lažiranje video streamova\" i promijenite \
   <!-- layout.buttons.navigation.navigationBarPatch -->
   <string name="morphe_disable_auto_hide_navigation_bar_title">Onemogući automatsko skrivanje navigacijske trake</string>
   <string name="morphe_disable_auto_hide_navigation_bar_summary">Drži navigacijsku traku vidljivom tijekom pomicanja</string>
-  <string name="morphe_disable_icon_only_navigation_buttons_title">Onemogući navigacijske gumbe bez natpisa</string>
-  <string name="morphe_disable_icon_only_navigation_buttons_summary">Prikazuje navigacijske gumbe s natpisima ako ih YouTube šalje bez natpisa</string>
   <string name="morphe_disable_toolbar_navigation_tabs_title">Onemogući navigacijske kartice u alatnoj traci</string>
   <string name="morphe_disable_toolbar_navigation_tabs_summary">Prikazuje Preplate u navigacijskoj traci ako YouTube pomakne taj odjeljak u karticu na vrhu Početne stranice</string>
   <!-- 'Home' should be translated using the same localized wording YouTube displays for the tab. -->
@@ -831,10 +829,16 @@ Otkrivanje šalje ID videa, a ne YouTube kolačiće ili vjerodajnice računa. Sa
   <string name="morphe_caption_appearance_edge_group">Rub teksta</string>
   <string name="morphe_caption_appearance_inherit">Naslijedi</string>
   <string name="morphe_caption_appearance_default">Zadano</string>
+  <string name="morphe_caption_appearance_color_auto">Automatski</string>
   <string name="morphe_caption_appearance_sans_serif">Sans serif</string>
   <string name="morphe_caption_appearance_serif">Serif</string>
   <string name="morphe_caption_appearance_monospace">Monospace</string>
   <string name="morphe_caption_appearance_condensed">Kondenzirano</string>
+  <string name="morphe_caption_appearance_custom_font_remove_hint">Dugim pritiskom uklonite font</string>
+  <string name="morphe_caption_appearance_custom_font_remove_title">Ukloni %s?</string>
+  <string name="morphe_caption_appearance_custom_font_remove_message">Uklonite ovaj font iz svih profila titlova? Profili koji ga koriste koristit će zadani font.</string>
+  <string name="morphe_caption_appearance_custom_font_remove_failed">Nije bilo moguće ukloniti font.</string>
+  <string name="morphe_caption_appearance_custom_font_invalid">Nije bilo moguće učitati font. Odaberite ispravnu TTF ili OTF datoteku.</string>
   <string name="morphe_caption_appearance_hard_shadow">Oštra sjena</string>
   <string name="morphe_caption_appearance_soft_shadow">Meka sjena</string>
   <string name="morphe_caption_appearance_white">Bijela</string>
@@ -1109,6 +1113,10 @@ Automobilski izgled
   <string name="morphe_enhanced_ambient_mode_dim_duration_summary">Koliko dugo svjetlo ostaje zatamnjeno nakon što pomicanje prestane. S vrijednošću 0 samo pomicanje zatamnjuje svjetlo, a ono se vraća čim pomicanje prestane</string>
   <string name="morphe_enhanced_ambient_mode_dim_while_scrolling_title">Zatamni tijekom pomicanjaatrage</string>
   <string name="morphe_enhanced_ambient_mode_dim_while_scrolling_summary">Zatamnjuje svjetlo dok se stranica pomiče ili dodiruje</string>
+  <string name="morphe_enhanced_ambient_mode_placement_title">Prikaži svjetlo u</string>
+  <string name="morphe_enhanced_ambient_mode_placement_entry_1">Stranica za gledanje i cijeli zaslon</string>
+  <string name="morphe_enhanced_ambient_mode_placement_entry_2">Samo stranica za gledanje</string>
+  <string name="morphe_enhanced_ambient_mode_placement_entry_3">Samo cijeli zaslon</string>
   <string name="morphe_enhanced_ambient_mode_readable_text_title">Očuvaj čitljivost teksta</string>
   <string name="morphe_enhanced_ambient_mode_readable_text_summary">Prigušuje svjetlost kod svijetlih videa kako bi tekst na stranici ostao čitljiv</string>
   <string name="morphe_enhanced_ambient_mode_smoothing_title">Iglačkanje svjetla</string>
@@ -1246,6 +1254,15 @@ Postavke → Reprodukcija (ili Automatsko reproduciranje) → Automatski reprodu
   <string name="morphe_hide_view_count_summary">"Ograničenja:
 • Police s Shorts videima možda će i dalje prikazivati broj pregleda
 • Ne radi s automobilskim rasporedom"</string>
+  <!-- 'View channel' should be translated using the same localized wording YouTube displays for the button.
+          This button appears under the account name at the top of the 'You' tab. -->
+  <string name="morphe_hide_view_channel_button_title">Sakrij tipku \"Pogledaj kanal\"</string>
+  <!-- 'Visit channel' should be translated using the same localized wording YouTube displays for the button.
+          This button appears in the Subscriptions feed when a channel of the subscribed channels bar is selected. -->
+  <string name="morphe_hide_visit_channel_button_title">Sakrij tipku \"Posjeti kanal\"</string>
+  <!-- 'Visit Community' should be translated using the same localized wording YouTube displays for the button.
+          This button appears in the Subscriptions feed when a channel of the subscribed channels bar is selected. -->
+  <string name="morphe_hide_visit_community_button_title">Sakrij tipku \"Posjeti zajednicu\"</string>
   <string name="morphe_hide_web_search_results_title">Sakrij web rezultate pretrage</string>
   <string name="morphe_hide_web_search_results_summary">Smiče \'Rezultat s weba\' odjeljak iz rezultata pretraživanja</string>
   <string name="morphe_hide_you_may_like_section_title">Sakrij \'Možda će vam se svidjeti\'</string>
@@ -1947,6 +1964,14 @@ Popis se preuzima s GitHuba, a videozapisi se filtriraju na vašem uređaju"</st
   <string name="morphe_remove_background_playback_restrictions_title">Ukloni ograničenja reprodukcije u pozadini</string>
   <string name="morphe_remove_background_playback_restrictions_ai_hint">Omogućite reprodukciju zvuka pri isključenom zaslonu, dok je telefon zaključan ili nakon prelaska na drugu aplikaciju</string>
   <string name="morphe_shorts_disable_background_playback_title">Onemogući reprodukciju u pozadini</string>
+  <!-- misc.dailylimit.dailyVideoLimitPatch -->
+  <string name="morphe_daily_video_limit_screen_title">Dnevni limit videozapisa</string>
+  <string name="morphe_daily_video_limit_screen_summary">Sakrij feed Početna i Pretplata nakon što se u jednom danu pogleda određeni broj videozapisa</string>
+  <string name="morphe_daily_video_limit_enabled_title">Omogući dnevni limit videozapisa</string>
+  <string name="morphe_daily_video_limit_enabled_summary">Feedovi Početna i Pretplata skrivaju se nakon što se dostigne dnevni limit. Videozapisi koji se reproduciraju samo u feedu ne računaju se</string>
+  <string name="morphe_daily_video_limit_max_title">Maksimalan broj videozapisa po danu</string>
+  <string name="morphe_daily_video_limit_max_summary">Maksimalni broj jedinstvenih videozapisa za gledanje po danu prije skrivanja feedova. Automatski se resetira u ponoć</string>
+  <string name="morphe_daily_video_limit_reached_message">Dnevni limit videozapisa je dosegnut (%1$s / %2$s)</string>
   <!-- misc.debugging.enableDebuggingPatch -->
   <string name="morphe_debug_save_push_notifications_title">Spremi push obavijesti</string>
   <string name="morphe_debug_save_push_notifications_summary">Sprema primljene push obavijesti u datoteku u podacima aplikacije. Datoteka može sadržavati privatne informacije, kao što su tekstovi obavijesti i nazivi kanala</string>
@@ -1989,6 +2014,7 @@ Popis se preuzima s GitHuba, a videozapisi se filtriraju na vašem uređaju"</st
   <string name="morphe_ghost_play_screen_title">Način duh</string>
   <string name="morphe_ghost_play_screen_ai_hint">Privatna inkognito reprodukcija koja vaš sadržaj drži iz povijesti i prijedloga feeda</string>
   <string name="morphe_ghost_play_screen_summary">Gledajte videozapise bez utjecaja na povijest gledanja ili preporuke</string>
+  <string name="morphe_ghost_play_already_saved_to_history_toast">Već je spremljeno u povijest gledanja na YouTubeu</string>
   <string name="morphe_ghost_play_anonymize_requests_title">Anonimiziraj zahtjeve za reprodukciju</string>
   <string name="morphe_ghost_play_anonymize_requests_summary">Uklanja zaglavlja računa iz ghost reprodukcije i zahtjeva za događaje radi jače izolacije. Zabrane za dob, značajke samo za članove i Premium značajke nedostupne su dok je ovo omogućeno</string>
   <string name="morphe_ghost_play_auto_search_title">Auto-ghost videi iz Pretraživanja</string>
@@ -2048,6 +2074,8 @@ Popis se preuzima s GitHuba, a videozapisi se filtriraju na vašem uređaju"</st
   <string name="morphe_ghost_play_history_limit_2000">2,000 videozapisa</string>
   <string name="morphe_ghost_play_history_limit_unlimited">Neograničeno</string>
   <string name="morphe_ghost_play_history_no_match">Nema odgovarajućih videa u lokalnoj Ghost povijesti</string>
+  <string name="morphe_ghost_play_history_save_cd">Spremi u povijest gledanja na YouTubeu</string>
+  <string name="morphe_ghost_play_history_saved_cd">Spremljeno u povijest gledanja na YouTubeu</string>
   <string name="morphe_ghost_play_history_search_hint">Filtriraj prema naslovu videa ili kanalu…</string>
   <string name="morphe_ghost_play_history_subtitle_size">%s videozapisa (%s) · dodirnite za nastavak u Ghost načinu, zadržite za uklanjanje</string>
   <string name="morphe_ghost_play_local_history_title">Zadrži lokalnu Ghost povijest</string>
@@ -2059,19 +2087,31 @@ Popis se preuzima s GitHuba, a videozapisi se filtriraju na vašem uređaju"</st
   <string name="morphe_ghost_play_mode_active_summary">Kada je UKLJUČENO, svaki video koji normalno otvorite iz feedova, povezanih videa ili pretraživanja reproducira se u Ghost načinu rada bez korištenja izbornika s tri točke, a pretraživanja se ne spremaju u povijest pretraživanja</string>
   <string name="morphe_ghost_play_persist_mode_title">Zapamti Ghost način rada nakon ponovnog pokretanja</string>
   <string name="morphe_ghost_play_persist_mode_summary">Zadržava Ghost način rada UKLJUČENIM čak i nakon zatvaranja i ponovnog otvaranja YouTubea</string>
+  <string name="morphe_ghost_play_player_button_action_title">Radnja tipke playera</string>
+  <string name="morphe_ghost_play_player_button_action_entry_toggle">Uključi/isključi Ghost način</string>
+  <string name="morphe_ghost_play_player_button_action_entry_save">Spremi u povijest gledanja</string>
   <string name="morphe_ghost_play_player_button_title">Prikaži tipku za Ghost načinprecipitation</string>
-  <string name="morphe_ghost_play_player_button_summary">Prikazuje tipku za prebacivanje na Ghost način u video playeru (dugi pritisak za brze kontrole)</string>
+  <string name="morphe_ghost_play_player_button_summary">Prikazuje gumb za Ghost način u videopregledniku (dugi pritisak za brze kontrole)</string>
   <string name="morphe_ghost_play_quick_channel_count">%s konfiguriranih kanala</string>
   <string name="morphe_ghost_play_quick_channel_manage_btn">Popis (%s)</string>
   <string name="morphe_ghost_play_quick_channel_state_off">Auto-ghost ISKLJUČENO za ovaj kanal</string>
   <string name="morphe_ghost_play_quick_channel_state_on">Auto-ghost UKLJUČENO za ovaj kanal</string>
+  <string name="morphe_ghost_play_quick_history_sub">%s videozapisa · nastavi gledanje ili spremi na YouTube</string>
+  <string name="morphe_ghost_play_quick_history_sub_signed_out">%s videozapisa · dodirni za nastavak u Ghost načinu rada</string>
   <string name="morphe_ghost_play_quick_power_hint">Dodirnite za prebacivanje Ghost načina</string>
+  <string name="morphe_ghost_play_quick_save_btn">Spremi</string>
+  <string name="morphe_ghost_play_quick_save_history_title">Spremi u povijest gledanja</string>
+  <string name="morphe_ghost_play_quick_saved_btn">Spremljeno ✓</string>
+  <string name="morphe_ghost_play_quick_saved_history_title">Spremljeno u povijest gledanja</string>
+  <string name="morphe_ghost_play_quick_saving_btn">Spremanje...</string>
   <string name="morphe_ghost_play_quick_timer_title">Ghost način s tajmerom</string>
   <string name="morphe_ghost_play_quick_timer_cancel_keep_on">Obriši tajmer (ostavi UKLJUČENO)</string>
   <string name="morphe_ghost_play_quick_timer_change">Promijeni vrijeme</string>
   <string name="morphe_ghost_play_quick_timer_running">Tajmer je aktivan · preostalo %s min</string>
   <string name="morphe_ghost_play_quick_timer_running_sub">Automatski se vraća u normalni način rada nakon završetka</string>
   <string name="morphe_ghost_play_quick_timer_sub">Dodirnite za odabir trajanja</string>
+  <string name="morphe_ghost_play_save_to_history_failed_toast">Nije bilo moguće spremiti u povijest gledanja na YouTubeu</string>
+  <string name="morphe_ghost_play_saved_to_history_toast">Spremljeno u povijest gledanja na YouTubeu</string>
   <string name="morphe_ghost_play_session_off_toast">Ghost način ISKLJUČEN — povratak na normalno reproduciranje</string>
   <string name="morphe_ghost_play_session_on_toast">Ghost način rada UKLJUČEN — videi neće utjecati na povijest ili preporuke</string>
   <string name="morphe_ghost_play_state_off">Isključeno</string>
@@ -2515,7 +2555,7 @@ Dodirnite ovdje za otvaranje OpenRouter.ai"</string>
   <string name="morphe_captions_about_community_ass_summary">ASS/SSA zajednički tragovi koriste libass za autora stilove i animacije. Njihov raspored prati skriptu, a ne uobičajene kontrole izgleda. Nedostajući fontovi mogu promijeniti rezultat. Ako se izvorne knjižnice ne mogu učitati, kao što je slučaj na nekim root instalacijama, ovi tragovi nisu navedeni.</string>
   <!-- misc.assistant.settingsAssistantPatch -->
   <string name="morphe_settings_assistant_hint">npr. sakrij Shorts, preskoči sponzorirane segmente, zaustavi automatsko reproduciranje videozapisa</string>
-  <string name="morphe_settings_assistant_offtopic_note">Pronašao sam samo postavke za prilagodbu i modifikaciju aplikacije YouTube. Isprobaj nešto kao \"sakrij Shorts\" ili \"preskoči sponzorirane segmente\".</string>
+  <string name="morphe_settings_assistant_offtopic_note">Pronađem samo postavke za prilagodbu i modifikaciju YouTube aplikacije. Isprobajte nešto poput \"sakrij Shorts\" ili \"preskoči sponzorirane dijelove\".</string>
   <string name="morphe_youtube_builtin_appearance_title">Izgled</string>
   <string name="morphe_youtube_builtin_appearance_path">Postavke &gt; Općenito &gt; Izgled</string>
   <string name="morphe_youtube_builtin_appearance_does">Odabire svijetlu ili tamnu temu ili prati postavke vašeg telefona.</string>

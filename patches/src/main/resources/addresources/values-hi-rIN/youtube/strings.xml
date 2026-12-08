@@ -591,8 +591,6 @@ Second \"item\" text"</string>
   <!-- layout.buttons.navigation.navigationBarPatch -->
   <string name="morphe_disable_auto_hide_navigation_bar_title">ऑटो-हाइडिंग नेविगेशन बार को निष्क्रिय करें</string>
   <string name="morphe_disable_auto_hide_navigation_bar_summary">स्क्रॉल करते समय नेविगेशन बार दिखाई देता रहता है</string>
-  <string name="morphe_disable_icon_only_navigation_buttons_title">बिना लेबल वाले नेविगेशन बटनों को अक्षम करें</string>
-  <string name="morphe_disable_icon_only_navigation_buttons_summary">यदि YouTube उन्हें बिना लेबल भेजता है, तो नेविगेशन बटनों को लेबल के साथ दिखाता है</string>
   <string name="morphe_disable_toolbar_navigation_tabs_title">टूलबार नेविगेशन टैब अक्षम करें</string>
   <string name="morphe_disable_toolbar_navigation_tabs_summary">यदि YouTube इसे होम के शीर्ष पर एक टैब में ले जाता है, तो नेविगेशन बार में सब्सक्रिप्शन दिखाएं</string>
   <!-- 'Home' should be translated using the same localized wording YouTube displays for the tab. -->
@@ -831,10 +829,16 @@ Android एक्सेसिबिलिटी सेटिंग्स और 
   <string name="morphe_caption_appearance_edge_group">टेक्स्ट एज</string>
   <string name="morphe_caption_appearance_inherit">इनहेरिट</string>
   <string name="morphe_caption_appearance_default">डिफ़ॉल्ट</string>
+  <string name="morphe_caption_appearance_color_auto">स्वचालित</string>
   <string name="morphe_caption_appearance_sans_serif">सैन्स सेरिफ़</string>
   <string name="morphe_caption_appearance_serif">सेरिफ़</string>
   <string name="morphe_caption_appearance_monospace">मोनोस्पेस</string>
   <string name="morphe_caption_appearance_condensed">कंडेंस्ड</string>
+  <string name="morphe_caption_appearance_custom_font_remove_hint">फ़ॉन्ट हटाने के लिए देर तक दबाएं</string>
+  <string name="morphe_caption_appearance_custom_font_remove_title">%s हटाएं?</string>
+  <string name="morphe_caption_appearance_custom_font_remove_message">सभी कैप्शन प्रोफ़ाइल से इस फ़ॉन्ट को हटाएं? इसे इस्तेमाल करने वाली प्रोफ़ाइल डिफ़ॉल्ट फ़ॉन्ट का इस्तेमाल करेंगी।</string>
+  <string name="morphe_caption_appearance_custom_font_remove_failed">फ़ॉन्ट हटाया नहीं जा सका।</string>
+  <string name="morphe_caption_appearance_custom_font_invalid">फ़ॉन्ट लोड नहीं किया जा सका। एक मान्य TTF या OTF फ़ाइल चुनें।</string>
   <string name="morphe_caption_appearance_hard_shadow">हार्ड शैडो</string>
   <string name="morphe_caption_appearance_soft_shadow">सॉफ्ट शैडो</string>
   <string name="morphe_caption_appearance_white">सफ़ेद</string>
@@ -1109,6 +1113,10 @@ Android एक्सेसिबिलिटी सेटिंग्स और 
   <string name="morphe_enhanced_ambient_mode_dim_duration_summary">स्क्रॉलिंग रुकने के बाद लाइट कितनी देर तक मंद रहती है। 0 के साथ केवल स्क्रॉलिंग लाइट को मंद करती है, और स्क्रॉलिंग रुकते ही यह वापस आ जाती है</string>
   <string name="morphe_enhanced_ambient_mode_dim_while_scrolling_title">स्क्रॉल करते समय मंद करें</string>
   <string name="morphe_enhanced_ambient_mode_dim_while_scrolling_summary">पेज को स्क्रॉल करने या छूने पर लाइट मंद हो जाती है</string>
+  <string name="morphe_enhanced_ambient_mode_placement_title">इसमें लाइट दिखाएं</string>
+  <string name="morphe_enhanced_ambient_mode_placement_entry_1">वॉच पेज और फुलस्क्रीन</string>
+  <string name="morphe_enhanced_ambient_mode_placement_entry_2">केवल वॉच पेज</string>
+  <string name="morphe_enhanced_ambient_mode_placement_entry_3">केवल फुलस्क्रीन</string>
   <string name="morphe_enhanced_ambient_mode_readable_text_title">टेक्स्ट को पढ़ने योग्य रखें</string>
   <string name="morphe_enhanced_ambient_mode_readable_text_summary">चमकदार वीडियो पर रोशनी को कम करता है ताकि पेज पर टेक्स्ट पढ़ने योग्य रहे</string>
   <string name="morphe_enhanced_ambient_mode_smoothing_title">लाइट स्मूथिंग</string>
@@ -1246,6 +1254,15 @@ Android एक्सेसिबिलिटी सेटिंग्स और 
   <string name="morphe_hide_view_count_summary">"सीमाएँ:
 • Shorts शेल्फ्स अभी भी व्यू काउंट दिखा सकते हैं
 • ऑटोमोटिव लेआउट के साथ काम नहीं करता"</string>
+  <!-- 'View channel' should be translated using the same localized wording YouTube displays for the button.
+          This button appears under the account name at the top of the 'You' tab. -->
+  <string name="morphe_hide_view_channel_button_title">\'चैनल देखें\' बटन छुपाएं</string>
+  <!-- 'Visit channel' should be translated using the same localized wording YouTube displays for the button.
+          This button appears in the Subscriptions feed when a channel of the subscribed channels bar is selected. -->
+  <string name="morphe_hide_visit_channel_button_title">\'चैनल पर जाएं\' बटन छुपाएं</string>
+  <!-- 'Visit Community' should be translated using the same localized wording YouTube displays for the button.
+          This button appears in the Subscriptions feed when a channel of the subscribed channels bar is selected. -->
+  <string name="morphe_hide_visit_community_button_title">\'समुदाय पर जाएं\' बटन छुपाएं</string>
   <string name="morphe_hide_web_search_results_title">वेब खोज परिणाम छुपाएं</string>
   <string name="morphe_hide_web_search_results_summary">सर्च परिणामों से \'वेब से परिणाम\' सेक्शन छुपाता है</string>
   <string name="morphe_hide_you_may_like_section_title">\'आपको पसंद हो सकता है\' अनुभाग छुपाएं</string>
@@ -1947,6 +1964,14 @@ Android एक्सेसिबिलिटी सेटिंग्स और 
   <string name="morphe_remove_background_playback_restrictions_title">बैकग्राउंड प्ले से पाबंदियाँ हटाएँ</string>
   <string name="morphe_remove_background_playback_restrictions_ai_hint">स्क्रीन बंद होने पर, फ़ोन लॉक होने पर, या किसी अन्य ऐप पर स्विच करने के बाद भी ऑडियो चलाते रहें</string>
   <string name="morphe_shorts_disable_background_playback_title">बैकग्राउंड प्ले बंद करें</string>
+  <!-- misc.dailylimit.dailyVideoLimitPatch -->
+  <string name="morphe_daily_video_limit_screen_title">डेली वीडियो लिमिट</string>
+  <string name="morphe_daily_video_limit_screen_summary">एक दिन में निश्चित संख्या में वीडियो देखे जाने के बाद होम और सब्सक्रिप्शन फीड को छिपाएं</string>
+  <string name="morphe_daily_video_limit_enabled_title">डेली वीडियो लिमिट सक्षम करें</string>
+  <string name="morphe_daily_video_limit_enabled_summary">दैनिक सीमा समाप्त होने पर होम और सब्सक्रिप्शन फीड छिप जाते हैं। ऐसे वीडियो जो केवल फीड में चलते हैं, उन्हें नहीं गिना जाता</string>
+  <string name="morphe_daily_video_limit_max_title">प्रति दिन अधिकतम वीडियो</string>
+  <string name="morphe_daily_video_limit_max_summary">फ़ीड छिपाने से पहले प्रतिदिन देखे जाने वाले अद्वितीय वीडियो की अधिकतम संख्या। यह आधी रात को अपने आप रीसेट हो जाता है</string>
+  <string name="morphe_daily_video_limit_reached_message">दैनिक वीडियो सीमा पूरी हो गई (%1$s / %2$s)</string>
   <!-- misc.debugging.enableDebuggingPatch -->
   <string name="morphe_debug_save_push_notifications_title">पुश नोटिफ़िकेशन सेव करें</string>
   <string name="morphe_debug_save_push_notifications_summary">प्राप्त पुश नोटिफ़िकेशन को ऐप डेटा की एक फ़ाइल में सेव करता है। फ़ाइल में निजी जानकारी हो सकती है, जैसे नोटिफ़िकेशन टेक्स्ट और चैनल के नाम</string>
@@ -1989,6 +2014,7 @@ Android एक्सेसिबिलिटी सेटिंग्स और 
   <string name="morphe_ghost_play_screen_title">घोस्ट मोड</string>
   <string name="morphe_ghost_play_screen_ai_hint">प्राइवेट इनकॉग्निटो प्लेबैक जो आपके देखने के अनुभव को हिस्ट्री और feed सुझावों से बाहर रखता है</string>
   <string name="morphe_ghost_play_screen_summary">वॉच हिस्ट्री या रिकमेंडेशन को प्रभावित किए बिना वीडियो देखें</string>
+  <string name="morphe_ghost_play_already_saved_to_history_toast">पहले से ही YouTube वॉच हिस्ट्री में सेव किया गया है</string>
   <string name="morphe_ghost_play_anonymize_requests_title">प्लेबैक अनुरोधों को गुमनाम बनाएँ</string>
   <string name="morphe_ghost_play_anonymize_requests_summary">बेहतर आइसोलेशन के लिए ghost प्लेबैक और इवेंट अनुरोधों से अकाउंट हेडर हटा देता है। सक्षम होने पर आयु-प्रतिबंधित, केवल सदस्यों के लिए और Premium सुविधाएँ अनुपलब्ध होती हैं</string>
   <string name="morphe_ghost_play_auto_search_title">सर्च से वीडियो का ऑटो-घोस्ट</string>
@@ -2048,6 +2074,8 @@ Android एक्सेसिबिलिटी सेटिंग्स और 
   <string name="morphe_ghost_play_history_limit_2000">2,000 वीडियो</string>
   <string name="morphe_ghost_play_history_limit_unlimited">असीमित</string>
   <string name="morphe_ghost_play_history_no_match">लोकल घोस्ट इतिहास में कोई मेल खाने वाले वीडियो नहीं मिले</string>
+  <string name="morphe_ghost_play_history_save_cd">YouTube वॉच हिस्ट्री में सेव करें</string>
+  <string name="morphe_ghost_play_history_saved_cd">YouTube वॉच हिस्ट्री में सेव किया गया</string>
   <string name="morphe_ghost_play_history_search_hint">वीडियो शीर्षक या चैनल द्वारा फ़िल्टर करें…</string>
   <string name="morphe_ghost_play_history_subtitle_size">%s वीडियो (%s) · घोस्ट मोड में फिर से शुरू करने के लिए टैप करें, हटाने के लिए दबाकर रखें</string>
   <string name="morphe_ghost_play_local_history_title">लोकल Ghost हिस्ट्री रखें</string>
@@ -2059,19 +2087,31 @@ Android एक्सेसिबिलिटी सेटिंग्स और 
   <string name="morphe_ghost_play_mode_active_summary">जब यह ON होता है, तो फीड, संबंधित वीडियो या खोज से सामान्य रूप से खोले गए सभी वीडियो तीन-बिंदु मेनू का उपयोग किए बिना घोस्ट मोड में चलते हैं, और खोजें खोज इतिहास में सहेजी नहीं जाती हैं</string>
   <string name="morphe_ghost_play_persist_mode_title">रीस्टार्ट के बाद भी Ghost मोड याद रखें</string>
   <string name="morphe_ghost_play_persist_mode_summary">YouTube को बंद करने और फिर से खोलने के बाद भी Ghost मोड को ON रखता है</string>
+  <string name="morphe_ghost_play_player_button_action_title">प्लेयर बटन कार्रवाई</string>
+  <string name="morphe_ghost_play_player_button_action_entry_toggle">घोस्ट मोड टॉगल करें</string>
+  <string name="morphe_ghost_play_player_button_action_entry_save">वॉच हिस्ट्री में सेव करें</string>
   <string name="morphe_ghost_play_player_button_title">Ghost मोड बटन दिखाएँ</string>
-  <string name="morphe_ghost_play_player_button_summary">वीडियो प्लेयर में Ghost मोड टॉगल बटन दिखाता है (त्वरित नियंत्रण के लिए देर तक दबाएँ)</string>
+  <string name="morphe_ghost_play_player_button_summary">वीडियो प्लेयर में Ghost मोड बटन दिखाता है (क्विक कंट्रोल के लिए देर तक दबाएं)</string>
   <string name="morphe_ghost_play_quick_channel_count">%s चैनल कॉन्फ़िगर किए गए</string>
   <string name="morphe_ghost_play_quick_channel_manage_btn">सूची (%s)</string>
   <string name="morphe_ghost_play_quick_channel_state_off">इस चैनल के लिए ऑटो-घोस्ट OFF है</string>
   <string name="morphe_ghost_play_quick_channel_state_on">इस चैनल के लिए ऑटो-घोस्ट ON है</string>
+  <string name="morphe_ghost_play_quick_history_sub">%s वीडियो · YouTube पर दोबारा शुरू करें या सेव करें</string>
+  <string name="morphe_ghost_play_quick_history_sub_signed_out">%s वीडियो · Ghost मोड में दोबारा शुरू करने के लिए टैप करें</string>
   <string name="morphe_ghost_play_quick_power_hint">Ghost mode को टॉगल करने के लिए टैप करें</string>
+  <string name="morphe_ghost_play_quick_save_btn">सेव करें</string>
+  <string name="morphe_ghost_play_quick_save_history_title">वॉच हिस्ट्री में सेव करें</string>
+  <string name="morphe_ghost_play_quick_saved_btn">सेव किया गया ✓</string>
+  <string name="morphe_ghost_play_quick_saved_history_title">वॉच हिस्ट्री में सेव किया गया</string>
+  <string name="morphe_ghost_play_quick_saving_btn">सेव हो रहा है…</string>
   <string name="morphe_ghost_play_quick_timer_title">समयबद्ध Ghost mode</string>
   <string name="morphe_ghost_play_quick_timer_cancel_keep_on">टाइमर साफ़ करें (ON रखें)</string>
   <string name="morphe_ghost_play_quick_timer_change">समय बदलें</string>
   <string name="morphe_ghost_play_quick_timer_running">टाइमर सक्रिय है · %s मिनट बचे हैं</string>
   <string name="morphe_ghost_play_quick_timer_running_sub">पूरा होने पर स्वचालित रूप से सामान्य मोड पर वापस आ जाता है</string>
   <string name="morphe_ghost_play_quick_timer_sub">अवधि चुनने के लिए टैप करें</string>
+  <string name="morphe_ghost_play_save_to_history_failed_toast">YouTube वॉच हिस्ट्री में सेव नहीं किया जा सका</string>
+  <string name="morphe_ghost_play_saved_to_history_toast">YouTube वॉच हिस्ट्री में सेव किया गया</string>
   <string name="morphe_ghost_play_session_off_toast">Ghost mode OFF — सामान्य प्लेबैक पर वापस</string>
   <string name="morphe_ghost_play_session_on_toast">Ghost मोड चालू है — वीडियो का हिस्ट्री या सुझावों पर कोई असर नहीं पड़ेगा</string>
   <string name="morphe_ghost_play_state_off">बंद</string>
@@ -2390,7 +2430,7 @@ AVC (H.264)
   <string name="morphe_custom_playback_speeds_parse_exception">अमान्य कस्टम प्लेबैक स्पीड</string>
   <string name="morphe_custom_speed_menu_title">कस्टम प्लेबैक गति मेनू</string>
   <string name="morphe_enable_playback_audio_pitch_controls_title">ऑडियो पिच नियंत्रण सक्षम करें</string>
-  <string name="morphe_enable_playback_audio_pitch_controls_ai_hint">गति बढ़ाने पर आवाज़ें बहुत तीखी या चिपमंक्स की तरह लगती हैं</string>
+  <string name="morphe_enable_playback_audio_pitch_controls_ai_hint">गति बढ़ाने पर आवाजें बहुत तीखी या चिपमंक्स जैसी सुनाई देती हैं</string>
   <string name="morphe_playback_audio_time_stretching_title">ऑडियो समय विस्तारण</string>
   <string name="morphe_playback_audio_time_stretching_summary">गति और पिच को स्वतंत्र रूप से सेट करने की अनुमति देता है, इससे ऑडियो कलाकृतियाँ हो सकती हैं</string>
   <string name="morphe_restore_old_speed_menu_title">पुराने प्लेबैक स्पीड मेनू को पुनर्स्थापित करें</string>
@@ -2515,7 +2555,7 @@ OpenRouter.ai खोलने के लिए यहां टैप करे�
   <string name="morphe_captions_about_community_ass_summary">ASS/SSA कम्युनिटी ट्रैक ऑथर्ड स्टाइल और एनिमेशन के लिए libass का उपयोग करते हैं। उनका लेआउट सामान्य अपीयरेंस कंट्रोल के बजाय स्क्रिप्ट का पालन करता है। अनुपस्थित फ़ॉन्ट परिणाम को बदल सकते हैं। यदि नेटिव लाइब्रेरी लोड नहीं की जा सकती हैं, जैसा कि कुछ रूट इंस्टॉल पर होता है, तो ये ट्रैक सूचीबद्ध नहीं होते हैं।</string>
   <!-- misc.assistant.settingsAssistantPatch -->
   <string name="morphe_settings_assistant_hint">जैसे Shorts छिपाएं, प्रायोजित सेगमेंट छोड़ें, वीडियो ऑटोप्ले बंद करें</string>
-  <string name="morphe_settings_assistant_offtopic_note">मुझे केवल YouTube ऐप को कस्टमाइज़ और मोड करने की सेटिंग्स मिलती हैं। \"Shorts छिपाएं\" या \"प्रायोजित सेगमेंट छोड़ें\" जैसा कुछ आज़माएं।</string>
+  <string name="morphe_settings_assistant_offtopic_note">मुझे केवल YouTube ऐप को कस्टमाइज़ और मोड करने की सेटिंग्स मिलती हैं। \"Shorts छिपाएं\" या \"प्रायोजित सेगमेंट छोड़ें\" जैसा कुछ आज़माएँ।</string>
   <string name="morphe_youtube_builtin_appearance_title">दिखावट</string>
   <string name="morphe_youtube_builtin_appearance_path">सेटिंग्स &gt; सामान्य &gt; अपीयरेंस</string>
   <string name="morphe_youtube_builtin_appearance_does">एक लाइट या डार्क थीम चुनता है, या आपके फ़ोन का अनुसरण करता है।</string>

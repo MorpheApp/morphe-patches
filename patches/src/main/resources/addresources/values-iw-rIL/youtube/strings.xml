@@ -591,8 +591,6 @@ Second \"item\" text"</string>
   <!-- layout.buttons.navigation.navigationBarPatch -->
   <string name="morphe_disable_auto_hide_navigation_bar_title">השבת הסתרת אוטומטית של סרגל הניווט</string>
   <string name="morphe_disable_auto_hide_navigation_bar_summary">שומר את סרגל הניווט גלוי בזמן גלילה</string>
-  <string name="morphe_disable_icon_only_navigation_buttons_title">השבת לחצני ניווט ללא תוויות</string>
-  <string name="morphe_disable_icon_only_navigation_buttons_summary">מציג את לחצני הניווט עם תוויות, אם YouTube שולח אותם ללא תוויות</string>
   <string name="morphe_disable_toolbar_navigation_tabs_title">השבת לשוניות ניווט בסרגל הכלים</string>
   <string name="morphe_disable_toolbar_navigation_tabs_summary">מציג את \"מנויים\" בסרגל הניווט, אם YouTube מעביר זאת ללשונית בחלק העליון של דף הבית</string>
   <!-- 'Home' should be translated using the same localized wording YouTube displays for the tab. -->
@@ -831,10 +829,16 @@ Second \"item\" text"</string>
   <string name="morphe_caption_appearance_edge_group">קצה טקסט</string>
   <string name="morphe_caption_appearance_inherit">ירושה</string>
   <string name="morphe_caption_appearance_default">ברירת מחדל</string>
+  <string name="morphe_caption_appearance_color_auto">אוטומטי</string>
   <string name="morphe_caption_appearance_sans_serif">Sans serif</string>
   <string name="morphe_caption_appearance_serif">Serif</string>
   <string name="morphe_caption_appearance_monospace">רוחב קבוע</string>
   <string name="morphe_caption_appearance_condensed">מכווץ</string>
+  <string name="morphe_caption_appearance_custom_font_remove_hint">לחיצה ארוכה להסרת גופן</string>
+  <string name="morphe_caption_appearance_custom_font_remove_title">להסיר את %s?</string>
+  <string name="morphe_caption_appearance_custom_font_remove_message">להסיר את הגופן הזה מכל פרופילי הכתוביות? פרופילים המשתמשים בו יעברו לגופן ברירת המחדל.</string>
+  <string name="morphe_caption_appearance_custom_font_remove_failed">לא ניתן היה להסיר את הגופן.</string>
+  <string name="morphe_caption_appearance_custom_font_invalid">לא ניתן היה לטעון את הגופן. בחר קובץ TTF או OTF תקין.</string>
   <string name="morphe_caption_appearance_hard_shadow">צל קשיח</string>
   <string name="morphe_caption_appearance_soft_shadow">צל רך</string>
   <string name="morphe_caption_appearance_white">לבן</string>
@@ -1109,6 +1113,10 @@ Second \"item\" text"</string>
   <string name="morphe_enhanced_ambient_mode_dim_duration_summary">כמה זמן התאורה תישאר חשוכה לאחר הפסקת הגלילה. כאשר הערך הוא 0, רק הגלילה תחשיך את התאורה, והיא תחזור מיד עם הפסקת הגלילה</string>
   <string name="morphe_enhanced_ambient_mode_dim_while_scrolling_title">החשכה בזמן גלילה</string>
   <string name="morphe_enhanced_ambient_mode_dim_while_scrolling_summary">מחשיך את התאורה כאשר הדף נגלל או ננגע</string>
+  <string name="morphe_enhanced_ambient_mode_placement_title">הצג תאורה ב</string>
+  <string name="morphe_enhanced_ambient_mode_placement_entry_1">דף הצפייה ומסך מלא</string>
+  <string name="morphe_enhanced_ambient_mode_placement_entry_2">דף הצפייה בלבד</string>
+  <string name="morphe_enhanced_ambient_mode_placement_entry_3">מסך מלא בלבד</string>
   <string name="morphe_enhanced_ambient_mode_readable_text_title">שמירה על קריאות הטקסט</string>
   <string name="morphe_enhanced_ambient_mode_readable_text_summary">מעמעם את התאורה בסרטונים בהירים כדי שהטקסט בדף יישאר קריא</string>
   <string name="morphe_enhanced_ambient_mode_smoothing_title">החלקה קלה של התאורה</string>
@@ -1246,6 +1254,15 @@ Second \"item\" text"</string>
   <string name="morphe_hide_view_count_summary">"מגבלות:
 • מדפי Shorts עשויים עדיין להציג ספירות צפיות
 • אינו פועל עם פריסה לרכב"</string>
+  <!-- 'View channel' should be translated using the same localized wording YouTube displays for the button.
+          This button appears under the account name at the top of the 'You' tab. -->
+  <string name="morphe_hide_view_channel_button_title">הסתר לחצן \'הצג ערוץ\'</string>
+  <!-- 'Visit channel' should be translated using the same localized wording YouTube displays for the button.
+          This button appears in the Subscriptions feed when a channel of the subscribed channels bar is selected. -->
+  <string name="morphe_hide_visit_channel_button_title">הסתר לחצן \'בקר בערוץ\'</string>
+  <!-- 'Visit Community' should be translated using the same localized wording YouTube displays for the button.
+          This button appears in the Subscriptions feed when a channel of the subscribed channels bar is selected. -->
+  <string name="morphe_hide_visit_community_button_title">הסתר את הלחצן \'מעבר לקהילה\'</string>
   <string name="morphe_hide_web_search_results_title">הסתר תוצאות חיפוש באינטרנט</string>
   <string name="morphe_hide_web_search_results_summary">מסתיר את הסעיף \'תוצאה מהאינטרנט\' מתוצאות החיפוש</string>
   <string name="morphe_hide_you_may_like_section_title">הסתר את \"אולי תהנה\"</string>
@@ -1947,6 +1964,14 @@ Second \"item\" text"</string>
   <string name="morphe_remove_background_playback_restrictions_title">הסר הגבלות השמעת רקע</string>
   <string name="morphe_remove_background_playback_restrictions_ai_hint">השמעת שמע תמשיך כאשר המסך כבוי, כשהטלפון נעול, או לאחר מעבר לאפליקציה אחרת</string>
   <string name="morphe_shorts_disable_background_playback_title">השבת הפעלת רקע</string>
+  <!-- misc.dailylimit.dailyVideoLimitPatch -->
+  <string name="morphe_daily_video_limit_screen_title">מגבלת סרטונים יומית</string>
+  <string name="morphe_daily_video_limit_screen_summary">הסתר את פידי הבית והמינויים לאחר צפייה במספר מסוים של סרטונים ביוםsearchResults</string>
+  <string name="morphe_daily_video_limit_enabled_title">הפעל מגבלת סרטונים יומית</string>
+  <string name="morphe_daily_video_limit_enabled_summary">פידי הבית והמינויים מוסתרים ברגע שהמכסה היומית הגיעה לסופה. סרטונים שמתנגנים רק בפיד אינם נספרים</string>
+  <string name="morphe_daily_video_limit_max_title">מקסימום סרטונים ליום</string>
+  <string name="morphe_daily_video_limit_max_summary">מספר מקסימלי של סרטונים ייחודיים לצפייה ביום לפני הסתרת פידים. מתאפס אוטומטית בחצות</string>
+  <string name="morphe_daily_video_limit_reached_message">הגבלה יומית לסרטונים הגיעה לסופה (%1$s / %2$s)</string>
   <!-- misc.debugging.enableDebuggingPatch -->
   <string name="morphe_debug_save_push_notifications_title">שמירת הודעות פוש</string>
   <string name="morphe_debug_save_push_notifications_summary">שומר הודעות פוש שהתקבלו לקובץ בנתוני האפליקציה. הקובץ עשוי לכלול מידע פרטי, כגון טקסטים של הודעות ושמות ערוצים</string>
@@ -1989,6 +2014,7 @@ Second \"item\" text"</string>
   <string name="morphe_ghost_play_screen_title">מצב רפאים</string>
   <string name="morphe_ghost_play_screen_ai_hint">השמעה פרטית במצב גלישה בסתר השומרת על הצפייה שלך מחוץ להיסטוריה ולהמלצות הפיד</string>
   <string name="morphe_ghost_play_screen_summary">צפייה בסרטונים ללא השפעה על היסטוריית הצפייה או ההמלצות</string>
+  <string name="morphe_ghost_play_already_saved_to_history_toast">כבר נשמר בהיסטוריית הצפייה של YouTube</string>
   <string name="morphe_ghost_play_anonymize_requests_title">הסוואת בקשות הפעלה</string>
   <string name="morphe_ghost_play_anonymize_requests_summary">מסיר כותרות חשבון מבקשות הפעלה רפאים ובקשות אירועים לצורך בידוד חזק יותר. תכונות המוגבלות לגיל, לחברים בלבד ו-Premium אינן זמינות כאשר אפשרות זו מופעלת</string>
   <string name="morphe_ghost_play_auto_search_title">מצב Ghost אוטומטי לסרטונים מהחיפוש</string>
@@ -2048,6 +2074,8 @@ Second \"item\" text"</string>
   <string name="morphe_ghost_play_history_limit_2000">2,000 סרטונים</string>
   <string name="morphe_ghost_play_history_limit_unlimited">ללא הגבלה</string>
   <string name="morphe_ghost_play_history_no_match">לא נמצאו סרטונים תואמים בהיסטוריית Ghost המקומית</string>
+  <string name="morphe_ghost_play_history_save_cd">שמור בהיסטוריית הצפייה של YouTube</string>
+  <string name="morphe_ghost_play_history_saved_cd">נשמר בהיסטוריית הצפייה של YouTube</string>
   <string name="morphe_ghost_play_history_search_hint">סינון לפי כותרת סרטון או ערוץ...</string>
   <string name="morphe_ghost_play_history_subtitle_size">%s סרטונים (%s) · הקש להמשך במצב Ghost, החזק להסרה</string>
   <string name="morphe_ghost_play_local_history_title">שמירת היסטוריית Ghost מקומית</string>
@@ -2059,19 +2087,31 @@ Second \"item\" text"</string>
   <string name="morphe_ghost_play_mode_active_summary">כאשר האפשרות מופעלת, כל סרטון שאתה פותח כרגיל מפידים, מסרטונים קשורים או מחיפוש יופעל במצב רפאים ללא שימוש בתפריט שלוש הנקודות, וחיפושים לא יישמרו בהיסטוריית החיפוש</string>
   <string name="morphe_ghost_play_persist_mode_title">זכור את מצב Ghost בין הפעלות מחדש</string>
   <string name="morphe_ghost_play_persist_mode_summary">שומר על מצב Ghost מופעל גם לאחר סגירה ופתיחה מחדש של YouTube</string>
+  <string name="morphe_ghost_play_player_button_action_title">פעולה של כפתור נגן</string>
+  <string name="morphe_ghost_play_player_button_action_entry_toggle">החלף למצב Ghost</string>
+  <string name="morphe_ghost_play_player_button_action_entry_save">שמור בהיסטוריית הצפייה</string>
   <string name="morphe_ghost_play_player_button_title">הצג לחצן \'מצב רפאים\'</string>
-  <string name="morphe_ghost_play_player_button_summary">מציג לחצן החלפה למצב רפאים בנגן הווידאו (לחיצה ארוכה לבקרים מהירים)</string>
+  <string name="morphe_ghost_play_player_button_summary">מציג כפתור למצב Ghost בנגן הווידאו (לחיצה ארוכה לבקרות מהירות)</string>
   <string name="morphe_ghost_play_quick_channel_count">%s ערוצים הוגדרו</string>
   <string name="morphe_ghost_play_quick_channel_manage_btn">רשימה (%s)</string>
   <string name="morphe_ghost_play_quick_channel_state_off">Auto-ghost כבוי לערוץ זה</string>
   <string name="morphe_ghost_play_quick_channel_state_on">Auto-ghost פעיל לערוץ זה</string>
+  <string name="morphe_ghost_play_quick_history_sub">%s סרטונים · המשך צפייה או שמירה ב-YouTube</string>
+  <string name="morphe_ghost_play_quick_history_sub_signed_out">%s סרטונים · הקשה להמשך צפייה במצב Ghost</string>
   <string name="morphe_ghost_play_quick_power_hint">הקש כדי להפעיל/לבטל את מצב רפאים</string>
+  <string name="morphe_ghost_play_quick_save_btn">שמור</string>
+  <string name="morphe_ghost_play_quick_save_history_title">שמור בהיסטוריית הצפייה</string>
+  <string name="morphe_ghost_play_quick_saved_btn">נשמר ✓</string>
+  <string name="morphe_ghost_play_quick_saved_history_title">נשמר בהיסטוריית הצפייה</string>
+  <string name="morphe_ghost_play_quick_saving_btn">שומר...</string>
   <string name="morphe_ghost_play_quick_timer_title">מצב רפאים מתוזמן</string>
   <string name="morphe_ghost_play_quick_timer_cancel_keep_on">נקה טיימר (השאר פעיל)</string>
   <string name="morphe_ghost_play_quick_timer_change">שנה זמן</string>
   <string name="morphe_ghost_play_quick_timer_running">טיימר פעיל · נותרו %s דקות</string>
   <string name="morphe_ghost_play_quick_timer_running_sub">חוזר למצב רגיל באופן אוטומטי עם הסיום</string>
   <string name="morphe_ghost_play_quick_timer_sub">הקש כדי לבחור משך זמן</string>
+  <string name="morphe_ghost_play_save_to_history_failed_toast">לא ניתן היה לשמור בהיסטוריית הצפייה של YouTube</string>
+  <string name="morphe_ghost_play_saved_to_history_toast">נשמר בהיסטוריית הצפייה של YouTube</string>
   <string name="morphe_ghost_play_session_off_toast">מצב רפאים כבוי — חזרה לניגון רגיל</string>
   <string name="morphe_ghost_play_session_on_toast">מצב Ghost פעיל — סרטונים לא ישפיעו על ההיסטוריה או על ההמלצות</string>
   <string name="morphe_ghost_play_state_off">כבוי</string>
@@ -2390,7 +2430,7 @@ AVC (H.264)
   <string name="morphe_custom_playback_speeds_parse_exception">מהירויות הפעלה מותאמות אישית לא חוקיות</string>
   <string name="morphe_custom_speed_menu_title">תפריט מהירות הפעלה מותאם אישית</string>
   <string name="morphe_enable_playback_audio_pitch_controls_title">הפעל בקרות גובה צליל (Pitch) של האודיו</string>
-  <string name="morphe_enable_playback_audio_pitch_controls_ai_hint">הקולות נשמעים גבוהים או כמו סנאיים כאשר המהירות מוגברת</string>
+  <string name="morphe_enable_playback_audio_pitch_controls_ai_hint">הקולות נשמעים גבוהים או כמו סנאיים כאשר מהירות ההשמעה מואצת</string>
   <string name="morphe_playback_audio_time_stretching_title">מתיחת זמן אודיו (Audio time stretching)</string>
   <string name="morphe_playback_audio_time_stretching_summary">מאפשר להגדיר מהירות וגובה צליל באופן עצמאי, עשוי לגרום לעיוותים באודיו</string>
   <string name="morphe_restore_old_speed_menu_title">שחזר תפריט מהירות השמעה ישן</string>
@@ -2515,7 +2555,7 @@ AVC (H.264)
   <string name="morphe_captions_about_community_ass_summary">פסים של קהילת ASS/SSA משתמשים ב-libass עבור סגנונות ואנימציות שנוצרו. הפריסה שלהם עוקבת אחר הסקריפט ולא אחר בקרות מראה רגילות. גופים חסרים עשויים לשנות את התוצאה. אם לא ניתן לטעון את הספריות המקוריות, כגון בחלק מהתקנות root, פסים אלו לא יופיעו ברשימה.</string>
   <!-- misc.assistant.settingsAssistantPatch -->
   <string name="morphe_settings_assistant_hint">למשל: הסתר Shorts, דלג על מקטעים ממומנים, הפסק ניגון אוטומטי של סרטונים</string>
-  <string name="morphe_settings_assistant_offtopic_note">אני מוצא רק הגדרות להתאמה אישית ושינוי של אפליקציית YouTube. נסה משהו כמו \"הסתר Shorts\" או \"דלג על מקטעים ממומנים\".</string>
+  <string name="morphe_settings_assistant_offtopic_note">אני מוצא רק הגדרות להתאמה אישית ולמודים של אפליקציית YouTube. נסו משהו כמו \"הסתר Shorts\" או \"דלג על קטעים ממומנים\".</string>
   <string name="morphe_youtube_builtin_appearance_title">מראה</string>
   <string name="morphe_youtube_builtin_appearance_path">הגדרות &gt; כללי &gt; מראה</string>
   <string name="morphe_youtube_builtin_appearance_does">בוחר ערכת נושא בהירה או כהה, או עוקב אחר הגדרות הטלפון שלך.</string>

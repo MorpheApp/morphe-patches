@@ -591,8 +591,6 @@ Untuk membetulkannya, hidupkan 'Spoof strim video' dan tukar 'Klien lalai' kepad
   <!-- layout.buttons.navigation.navigationBarPatch -->
   <string name="morphe_disable_auto_hide_navigation_bar_title">Nyahdayakan sorokkan bar pandu arah secara automatik</string>
   <string name="morphe_disable_auto_hide_navigation_bar_summary">Kekalkan bar navigasi kelihatan semasa menatal</string>
-  <string name="morphe_disable_icon_only_navigation_buttons_title">Nyahaktifkan butang pandu arah tanpa label</string>
-  <string name="morphe_disable_icon_only_navigation_buttons_summary">Menunjukkan butang pandu arah dengan label, jika YouTube menghantarnya tanpa label</string>
   <string name="morphe_disable_toolbar_navigation_tabs_title">Nyahaktifkan tab navigasi bar alat</string>
   <string name="morphe_disable_toolbar_navigation_tabs_summary">Memaparkan Langganan dalam bar navigasi, jika YouTube memindahkannya ke tab di bahagian atas Laman Utama</string>
   <!-- 'Home' should be translated using the same localized wording YouTube displays for the tab. -->
@@ -831,10 +829,16 @@ Pencarian menghantar ID video, bukan kuki atau kredensial akaun YouTube. Kandung
   <string name="morphe_caption_appearance_edge_group">Tepi teks</string>
   <string name="morphe_caption_appearance_inherit">Warisi</string>
   <string name="morphe_caption_appearance_default">Lalai</string>
+  <string name="morphe_caption_appearance_color_auto">Automatik</string>
   <string name="morphe_caption_appearance_sans_serif">Sans serif</string>
   <string name="morphe_caption_appearance_serif">Serif</string>
   <string name="morphe_caption_appearance_monospace">Monospace</string>
   <string name="morphe_caption_appearance_condensed">Kondensasi</string>
+  <string name="morphe_caption_appearance_custom_font_remove_hint">Tekan lama untuk mengeluarkan fon</string>
+  <string name="morphe_caption_appearance_custom_font_remove_title">Keluarkan %s?</string>
+  <string name="morphe_caption_appearance_custom_font_remove_message">Keluarkan fon ini daripada semua profil sari kata? Profil yang menggunakannya akan menggunakan fon lalai.</string>
+  <string name="morphe_caption_appearance_custom_font_remove_failed">Tidak dapat mengeluarkan fon.</string>
+  <string name="morphe_caption_appearance_custom_font_invalid">Tidak dapat memuatkan fon. Pilih fail TTF atau OTF yang sah.</string>
   <string name="morphe_caption_appearance_hard_shadow">Bayangan keras</string>
   <string name="morphe_caption_appearance_soft_shadow">Bayangan lembut</string>
   <string name="morphe_caption_appearance_white">Putih</string>
@@ -1109,6 +1113,10 @@ Tata letak automotif
   <string name="morphe_enhanced_ambient_mode_dim_duration_summary">Berapa lama lampu kekal malap selepas tatalan berhenti. Dengan 0, hanya tatalan yang malapkan lampu, dan ia akan kembali terang sebaik sahaja tatalan berhenti</string>
   <string name="morphe_enhanced_ambient_mode_dim_while_scrolling_title">Malapkan semasa menatal</string>
   <string name="morphe_enhanced_ambient_mode_dim_while_scrolling_summary">Malapkan lampu semasa halaman ditatal atau disentuh</string>
+  <string name="morphe_enhanced_ambient_mode_placement_title">Tunjukkan cahaya dalam</string>
+  <string name="morphe_enhanced_ambient_mode_placement_entry_1">Halaman tontonan dan skrin penuh</string>
+  <string name="morphe_enhanced_ambient_mode_placement_entry_2">Halaman tontonan sahaja</string>
+  <string name="morphe_enhanced_ambient_mode_placement_entry_3">Skrin penuh sahaja</string>
   <string name="morphe_enhanced_ambient_mode_readable_text_title">Kekalkan teks boleh dibaca</string>
   <string name="morphe_enhanced_ambient_mode_readable_text_summary">Memalapkan cahaya pada video yang terang supaya teks pada halaman tetap boleh dibaca</string>
   <string name="morphe_enhanced_ambient_mode_smoothing_title">Penghalusan cahaya</string>
@@ -1246,6 +1254,15 @@ Tetapan → Main balik (atau Main automatik) → Main automatik video seterusnya
   <string name="morphe_hide_view_count_summary">"Batasan:
 • Laci Shorts mungkin masih menunjukkan kiraan tontonan
 • Tidak berfungsi dengan tataletak automotif"</string>
+  <!-- 'View channel' should be translated using the same localized wording YouTube displays for the button.
+          This button appears under the account name at the top of the 'You' tab. -->
+  <string name="morphe_hide_view_channel_button_title">Sembunyikan butang \'Lihat saluran\'</string>
+  <!-- 'Visit channel' should be translated using the same localized wording YouTube displays for the button.
+          This button appears in the Subscriptions feed when a channel of the subscribed channels bar is selected. -->
+  <string name="morphe_hide_visit_channel_button_title">Sembunyikan butang \'Lawat saluran\'</string>
+  <!-- 'Visit Community' should be translated using the same localized wording YouTube displays for the button.
+          This button appears in the Subscriptions feed when a channel of the subscribed channels bar is selected. -->
+  <string name="morphe_hide_visit_community_button_title">Sembunyikan butang \'Lawat Komuniti\'</string>
   <string name="morphe_hide_web_search_results_title">Sorokkan hasil carian web</string>
   <string name="morphe_hide_web_search_results_summary">Sembunyikan bahagian \'Hasil daripada web\' daripada hasil carian</string>
   <string name="morphe_hide_you_may_like_section_title">Sembunyikan bahagian \'Anda mungkin suka\'</string>
@@ -1947,6 +1964,14 @@ Senarai ini dimuat turun daripada GitHub dan video ditapis pada peranti anda"</s
   <string name="morphe_remove_background_playback_restrictions_title">Keluarkan sekatan main di latar belakang</string>
   <string name="morphe_remove_background_playback_restrictions_ai_hint">Teruskan memainkan audio dengan skrin dimatikan, semasa telefon dikunci, atau selepas bertukar ke aplikasi lain</string>
   <string name="morphe_shorts_disable_background_playback_title">Lumpuhkan main di latar belakang</string>
+  <!-- misc.dailylimit.dailyVideoLimitPatch -->
+  <string name="morphe_daily_video_limit_screen_title">Had video harian</string>
+  <string name="morphe_daily_video_limit_screen_summary">Sembunyikan suapan Utama dan Langganan selepas sejumlah video ditonton dalam satu hari</string>
+  <string name="morphe_daily_video_limit_enabled_title">Dayakan had video harian</string>
+  <string name="morphe_daily_video_limit_enabled_summary">Suapan Utama dan Langganan akan disembunyikan sebaik sahaja had harian dicapai. Video yang hanya dimainkan dalam suapan tidak dikira</string>
+  <string name="morphe_daily_video_limit_max_title">Maksimum video setiap hari</string>
+  <string name="morphe_daily_video_limit_max_summary">Jumlah maksimum video unik untuk ditonton setiap hari sebelum menyembunyikan suapan. Set semula secara automatik pada tengah malam</string>
+  <string name="morphe_daily_video_limit_reached_message">Had video harian telah dicapai (%1$s / %2$s)</string>
   <!-- misc.debugging.enableDebuggingPatch -->
   <string name="morphe_debug_save_push_notifications_title">Simpan notifikasi tolak</string>
   <string name="morphe_debug_save_push_notifications_summary">Menyimpan notifikasi tolak yang diterima ke fail dalam data aplikasi. Fail tersebut mungkin mengandungi maklumat peribadi, seperti teks notifikasi dan nama saluran</string>
@@ -1989,6 +2014,7 @@ Senarai ini dimuat turun daripada GitHub dan video ditapis pada peranti anda"</s
   <string name="morphe_ghost_play_screen_title">Mod hantu</string>
   <string name="morphe_ghost_play_screen_ai_hint">Mainan incognito peribadi yang memastikan tontonan anda tidak disimpan dalam sejarah dan cadangan feed</string>
   <string name="morphe_ghost_play_screen_summary">Tonton video tanpa menjejaskan sejarah tontonan atau syor</string>
+  <string name="morphe_ghost_play_already_saved_to_history_toast">Sudah disimpan ke sejarah tontonan YouTube</string>
   <string name="morphe_ghost_play_anonymize_requests_title">Anonimkan permintaan main balik</string>
   <string name="morphe_ghost_play_anonymize_requests_summary">Membuang pengepala akaun daripada main balik ghost dan permintaan acara untuk pengasingan yang lebih kuat. Ciri terhad umur, hanya ahli, dan Premium tidak tersedia semasa didayakan</string>
   <string name="morphe_ghost_play_auto_search_title">Auto-ghost video daripada Carian</string>
@@ -2048,6 +2074,8 @@ Senarai ini dimuat turun daripada GitHub dan video ditapis pada peranti anda"</s
   <string name="morphe_ghost_play_history_limit_2000">2,000 video</string>
   <string name="morphe_ghost_play_history_limit_unlimited">Tanpa had</string>
   <string name="morphe_ghost_play_history_no_match">Tiada video yang sepadan dalam sejarah Ghost tempatan</string>
+  <string name="morphe_ghost_play_history_save_cd">Simpan ke sejarah tontonan YouTube</string>
+  <string name="morphe_ghost_play_history_saved_cd">Disimpan ke sejarah tontonan YouTube</string>
   <string name="morphe_ghost_play_history_search_hint">Tapis mengikut tajuk video atau saluran…</string>
   <string name="morphe_ghost_play_history_subtitle_size">%s video (%s) · ketik untuk sambung dalam mod Ghost, tahan untuk buang</string>
   <string name="morphe_ghost_play_local_history_title">Simpan sejarah Ghost tempatan</string>
@@ -2059,19 +2087,31 @@ Senarai ini dimuat turun daripada GitHub dan video ditapis pada peranti anda"</s
   <string name="morphe_ghost_play_mode_active_summary">Apabila DIHIDUPKAN, setiap video yang anda buka secara biasa daripada feed, video berkaitan, atau carian akan dimainkan dalam mod Ghost tanpa menggunakan menu tiga titik, dan carian tidak akan disimpan dalam sejarah carian</string>
   <string name="morphe_ghost_play_persist_mode_title">Ingat mod Ghost merentasi mula semula</string>
   <string name="morphe_ghost_play_persist_mode_summary">Kekalkan mod Ghost HIDUP walaupun selepas menutup dan membuka semula YouTube</string>
+  <string name="morphe_ghost_play_player_button_action_title">Tindakan butang pemain</string>
+  <string name="morphe_ghost_play_player_button_action_entry_toggle">Tukar mod Ghost</string>
+  <string name="morphe_ghost_play_player_button_action_entry_save">Simpan ke sejarah tontonan</string>
   <string name="morphe_ghost_play_player_button_title">Tunjukkan butang mod Ghost</string>
-  <string name="morphe_ghost_play_player_button_summary">Menunjukkan butang suis mod Ghost dalam pemain video (tekan lama untuk kawalan pantas)</string>
+  <string name="morphe_ghost_play_player_button_summary">Menunjukkan butang mod Ghost dalam pemain video (tekan lama untuk kawalan pantas)</string>
   <string name="morphe_ghost_play_quick_channel_count">%s saluran dikonfigurasi</string>
   <string name="morphe_ghost_play_quick_channel_manage_btn">Senarai (%s)</string>
   <string name="morphe_ghost_play_quick_channel_state_off">Auto-ghost MATI untuk saluran ini</string>
   <string name="morphe_ghost_play_quick_channel_state_on">Auto-ghost HIDUP untuk saluran ini</string>
+  <string name="morphe_ghost_play_quick_history_sub">%s video · sambung atau simpan ke YouTube</string>
+  <string name="morphe_ghost_play_quick_history_sub_signed_out">%s video · ketik untuk sambung dalam mod Ghost</string>
   <string name="morphe_ghost_play_quick_power_hint">Ketik untuk menukar Mod hantu</string>
+  <string name="morphe_ghost_play_quick_save_btn">Simpan</string>
+  <string name="morphe_ghost_play_quick_save_history_title">Simpan ke sejarah tontonan</string>
+  <string name="morphe_ghost_play_quick_saved_btn">Disimpan ✓</string>
+  <string name="morphe_ghost_play_quick_saved_history_title">Disimpan ke sejarah tontonan</string>
+  <string name="morphe_ghost_play_quick_saving_btn">Menyimpan…</string>
   <string name="morphe_ghost_play_quick_timer_title">Mod hantu berpemasa</string>
   <string name="morphe_ghost_play_quick_timer_cancel_keep_on">Kosongkan pemasa (kekal HIDUP)</string>
   <string name="morphe_ghost_play_quick_timer_change">Tukar masa</string>
   <string name="morphe_ghost_play_quick_timer_running">Pemasa aktif · %s min tinggal</string>
   <string name="morphe_ghost_play_quick_timer_running_sub">Kembali ke mod normal secara automatik apabila selesai</string>
   <string name="morphe_ghost_play_quick_timer_sub">Ketik untuk memilih tempoh</string>
+  <string name="morphe_ghost_play_save_to_history_failed_toast">Tidak dapat menyimpan ke sejarah tontonan YouTube</string>
+  <string name="morphe_ghost_play_saved_to_history_toast">Disimpan ke sejarah tontonan YouTube</string>
   <string name="morphe_ghost_play_session_off_toast">Mod hantu MATI — kembali ke mainan semula jadi</string>
   <string name="morphe_ghost_play_session_on_toast">Mod Ghost HIDUP — video tidak akan mempengaruhi sejarah atau cadangan</string>
   <string name="morphe_ghost_play_state_off">Matikan</string>
@@ -2390,7 +2430,7 @@ Rakaman automatik terhenti dalam mod inkognito, apabila identiti akaun tidak ter
   <string name="morphe_custom_playback_speeds_parse_exception">Kelajuan main balik tersuai tidak sah</string>
   <string name="morphe_custom_speed_menu_title">Menu kelajuan main balik tersuai</string>
   <string name="morphe_enable_playback_audio_pitch_controls_title">Dayakan kawalan pic audio</string>
-  <string name="morphe_enable_playback_audio_pitch_controls_ai_hint">Suara kedengaran bernada tinggi atau seperti chipmunk apabila dipercepatkan</string>
+  <string name="morphe_enable_playback_audio_pitch_controls_ai_hint">Suara kedengaran bernada tinggi atau seperti tupai apabila dipercepatkan</string>
   <string name="morphe_playback_audio_time_stretching_title">Regangan masa audio</string>
   <string name="morphe_playback_audio_time_stretching_summary">Membenarkan penetapan kelajuan dan pic secara berasingan, mungkin menyebabkan artifak audio</string>
   <string name="morphe_restore_old_speed_menu_title">Pulihkan menu kelajuan main balik lama</string>
@@ -2515,7 +2555,7 @@ Ketik di sini untuk membuka OpenRouter.ai"</string>
   <string name="morphe_captions_about_community_ass_summary">Jejak komuniti ASS/SSA menggunakan libass untuk gaya dan animasi yang dihasilkan. Susun aturnya mengikut skrip dan bukannya kawalan rupa biasa. Fon yang hilang mungkin mengubah hasilnya. Jika pustaka asli tidak dapat dimuatkan, seperti pada beberapa pemasangan root, jejak ini tidak disenaraikan.</string>
   <!-- misc.assistant.settingsAssistantPatch -->
   <string name="morphe_settings_assistant_hint">cth. sembunyikan Shorts, langkau segmen ditaja, hentikan putaran automatik video</string>
-  <string name="morphe_settings_assistant_offtopic_note">Saya hanya menemui tetapan untuk menyesuaikan dan mengubah suai aplikasi YouTube. Cuba sesuatu seperti \"sembunyikan Shorts\" atau \"langkau segmen ditaja\".</string>
+  <string name="morphe_settings_assistant_offtopic_note">Saya hanya menemui tetapan untuk menyesuaikan dan mengubah suai aplikasi YouTube. Cuba sesuatu seperti \"sorok Shorts\" atau \"langkau segmen tajaan\".</string>
   <string name="morphe_youtube_builtin_appearance_title">Penampilan</string>
   <string name="morphe_youtube_builtin_appearance_path">Tetapan &gt; Umum &gt; Rupa</string>
   <string name="morphe_youtube_builtin_appearance_does">Memilih tema cerah atau gelap, atau mengikut tetapan telefon anda.</string>

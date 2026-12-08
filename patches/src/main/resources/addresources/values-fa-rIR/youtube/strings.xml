@@ -591,8 +591,6 @@ Second \"item\" text"</string>
   <!-- layout.buttons.navigation.navigationBarPatch -->
   <string name="morphe_disable_auto_hide_navigation_bar_title">غیرفعال‌کردن پنهان‌شدن خودکار نوار پیمایش</string>
   <string name="morphe_disable_auto_hide_navigation_bar_summary">هنگام پیمایش، نوار پیمایش را قابل مشاهده نگه می‌دارد</string>
-  <string name="morphe_disable_icon_only_navigation_buttons_title">غیرفعال کردن دکمه‌های ناوبری بدون برچسب</string>
-  <string name="morphe_disable_icon_only_navigation_buttons_summary">اگر YouTube دکمه‌های ناوبری را بدون برچسب ارسال کند، آن‌ها را با برچسب نشان می‌دهد</string>
   <string name="morphe_disable_toolbar_navigation_tabs_title">غیرفعال‌کردن تب‌های پیمایش نوار ابزار</string>
   <string name="morphe_disable_toolbar_navigation_tabs_summary">اگر YouTube بخش اشتراکات را به تبی در بالای صفحه اصلی منتقل کرد، این گزینه آن را در نوار پیمایش نمایش می‌دهد</string>
   <!-- 'Home' should be translated using the same localized wording YouTube displays for the tab. -->
@@ -831,10 +829,16 @@ Discovery تنها شناسه ویدیو را ارسال می‌کند و کوک
   <string name="morphe_caption_appearance_edge_group">لبه متن</string>
   <string name="morphe_caption_appearance_inherit">به‌ارث‌بری</string>
   <string name="morphe_caption_appearance_default">پیش‌فرض</string>
+  <string name="morphe_caption_appearance_color_auto">خودکار</string>
   <string name="morphe_caption_appearance_sans_serif">بدون سریف</string>
   <string name="morphe_caption_appearance_serif">سریف</string>
   <string name="morphe_caption_appearance_monospace">تک‌فاصله</string>
   <string name="morphe_caption_appearance_condensed">فشرده</string>
+  <string name="morphe_caption_appearance_custom_font_remove_hint">برای حذف فونت، فشار طولانی دهید</string>
+  <string name="morphe_caption_appearance_custom_font_remove_title">%s حذف شود؟</string>
+  <string name="morphe_caption_appearance_custom_font_remove_message">این فونت از تمام پروفایل‌های زیرنویس حذف شود؟ پروفایل‌هایی که از آن استفاده می‌کنند، از فونت پیش‌فرض استفاده خواهند کرد.</string>
+  <string name="morphe_caption_appearance_custom_font_remove_failed">فونت حذف نشد.</string>
+  <string name="morphe_caption_appearance_custom_font_invalid">فونت بارگذاری نشد. یک فایل TTF یا OTF معتبر انتخاب کنید.</string>
   <string name="morphe_caption_appearance_hard_shadow">سایه سخت</string>
   <string name="morphe_caption_appearance_soft_shadow">سایه نرم</string>
   <string name="morphe_caption_appearance_white">سفید</string>
@@ -1108,6 +1112,10 @@ Discovery تنها شناسه ویدیو را ارسال می‌کند و کوک
   <string name="morphe_enhanced_ambient_mode_dim_duration_summary">مدت زمانی که نور پس از توقف پیمایش کم‌نور می‌ماند. با مقدار 0، فقط هنگام پیمایش نور کم می‌شود و به محض توقف پیمایش، به حالت قبل برمی‌گردد</string>
   <string name="morphe_enhanced_ambient_mode_dim_while_scrolling_title">کم‌نور شدن هنگام پیمایش</string>
   <string name="morphe_enhanced_ambient_mode_dim_while_scrolling_summary">هنگام پیمایش یا لمس صفحه، نور را کم می‌کند</string>
+  <string name="morphe_enhanced_ambient_mode_placement_title">نمایش نور در</string>
+  <string name="morphe_enhanced_ambient_mode_placement_entry_1">صفحه تماشا و تمام‌صفحه</string>
+  <string name="morphe_enhanced_ambient_mode_placement_entry_2">فقط صفحه تماشا</string>
+  <string name="morphe_enhanced_ambient_mode_placement_entry_3">فقط تمام‌صفحه</string>
   <string name="morphe_enhanced_ambient_mode_readable_text_title">خوانا نگه داشتن متن</string>
   <string name="morphe_enhanced_ambient_mode_readable_text_summary">شدت نور در ویدیوهای روشن را کاهش می‌دهد تا متن‌های صفحه خوانا باقی بمانند</string>
   <string name="morphe_enhanced_ambient_mode_smoothing_title">هموارسازی نور</string>
@@ -1245,6 +1253,15 @@ Discovery تنها شناسه ویدیو را ارسال می‌کند و کوک
   <string name="morphe_hide_view_count_summary">"محدودیت‌ها:
 • قفسه‌های Shorts ممکن است همچنان تعداد بازدید را نشان دهند
 • با طرح‌بندی خودرویی کار نمی‌کند"</string>
+  <!-- 'View channel' should be translated using the same localized wording YouTube displays for the button.
+          This button appears under the account name at the top of the 'You' tab. -->
+  <string name="morphe_hide_view_channel_button_title">پنهان‌کردن دکمهٔ \"مشاهده کانال\"</string>
+  <!-- 'Visit channel' should be translated using the same localized wording YouTube displays for the button.
+          This button appears in the Subscriptions feed when a channel of the subscribed channels bar is selected. -->
+  <string name="morphe_hide_visit_channel_button_title">پنهان‌کردن دکمهٔ \"بازدید از کانال\"</string>
+  <!-- 'Visit Community' should be translated using the same localized wording YouTube displays for the button.
+          This button appears in the Subscriptions feed when a channel of the subscribed channels bar is selected. -->
+  <string name="morphe_hide_visit_community_button_title">پنهان‌کردن دکمهٔ \"بازدید از جامعه\"</string>
   <string name="morphe_hide_web_search_results_title">پنهان‌کردن نتایج جست‌وجوی وب</string>
   <string name="morphe_hide_web_search_results_summary">بخش «نتیجه از وب» را از نتایج جست‌وجو پنهان می‌کند</string>
   <string name="morphe_hide_you_may_like_section_title">پنهان‌کردن بخش «ممکن است بپسندید»</string>
@@ -1946,6 +1963,14 @@ Discovery تنها شناسه ویدیو را ارسال می‌کند و کوک
   <string name="morphe_remove_background_playback_restrictions_title">حذف محدودیت‌های پخش در پس‌زمینه</string>
   <string name="morphe_remove_background_playback_restrictions_ai_hint">پخش صدا را در حالت خاموش بودن صفحه، قفل بودن گوشی یا پس از رفتن به برنامه‌ای دیگر حفظ کنید</string>
   <string name="morphe_shorts_disable_background_playback_title">غیرفعال‌کردن پخش در پس‌زمینه</string>
+  <!-- misc.dailylimit.dailyVideoLimitPatch -->
+  <string name="morphe_daily_video_limit_screen_title">محدودیت روزانه ویدیوها</string>
+  <string name="morphe_daily_video_limit_screen_summary">پنهان کردن فیدهای خانه و اشتراکی پس از تماشای تعداد مشخصی ویدیو در یک روز</string>
+  <string name="morphe_daily_video_limit_enabled_title">فعال‌سازی محدودیت روزانه ویدیوها</string>
+  <string name="morphe_daily_video_limit_enabled_summary">به محض رسیدن به حد مجاز روزانه، فیدهای خانه و اشتراکی پنهان می‌شوند. ویدیوهایی که فقط در فید پخش می‌شوند محاسبه نمی‌شوند</string>
+  <string name="morphe_daily_video_limit_max_title">حداکثر ویدیو در هر روز</string>
+  <string name="morphe_daily_video_limit_max_summary">حداکثر تعداد ویدیوهای منحصربه‌فرد برای تماشا در روز قبل از پنهان کردن فیدها. در نیمه‌شب به‌طور خودکار بازنشانی می‌شود</string>
+  <string name="morphe_daily_video_limit_reached_message">حد ویدیوهای روزانه به پایان رسید (%1$s / %2$s)</string>
   <!-- misc.debugging.enableDebuggingPatch -->
   <string name="morphe_debug_save_push_notifications_title">ذخیره اعلان‌های فشاری</string>
   <string name="morphe_debug_save_push_notifications_summary">اعلان‌های فشاری دریافت‌شده را در فایلی در داده‌های برنامه ذخیره می‌کند. این فایل می‌تواند شامل اطلاعات خصوصی، مانند متن اعلان‌ها و نام کانال‌ها باشد</string>
@@ -1988,6 +2013,7 @@ Discovery تنها شناسه ویدیو را ارسال می‌کند و کوک
   <string name="morphe_ghost_play_screen_title">حالت شبح</string>
   <string name="morphe_ghost_play_screen_ai_hint">پخش خصوصی و ناشناس که بازدیدهای شما را از تاریخچه و پیشنهادات فید دور نگه می‌دارد</string>
   <string name="morphe_ghost_play_screen_summary">تماشای ویدیوها بدون تأثیر بر تاریخچه تماشا یا توصیه‌ها</string>
+  <string name="morphe_ghost_play_already_saved_to_history_toast">قبلاً در تاریخچه تماشای YouTube ذخیره شده است</string>
   <string name="morphe_ghost_play_anonymize_requests_title">ناشناس‌سازی درخواست‌های پخش</string>
   <string name="morphe_ghost_play_anonymize_requests_summary">برای جداسازی بیشتر، سرآیندهای حساب کاربری را از درخواست‌های پخش Ghost و رویدادها حذف می‌کند. هنگام فعال بودن این گزینه، ویژگی‌های دارای محدودیت سنی، مخصوص اعضا و Premium در دسترس نیستند</string>
   <string name="morphe_ghost_play_auto_search_title">Ghost خودکار ویدیوهای جست‌وجو</string>
@@ -2047,6 +2073,8 @@ Discovery تنها شناسه ویدیو را ارسال می‌کند و کوک
   <string name="morphe_ghost_play_history_limit_2000">۲,۰۰۰ ویدیو</string>
   <string name="morphe_ghost_play_history_limit_unlimited">نامحدود</string>
   <string name="morphe_ghost_play_history_no_match">هیچ ویدیوی مشابهی در تاریخچه Ghost محلی یافت نشد</string>
+  <string name="morphe_ghost_play_history_save_cd">ذخیره در تاریخچه تماشای YouTube</string>
+  <string name="morphe_ghost_play_history_saved_cd">در تاریخچه تماشای YouTube ذخیره شد</string>
   <string name="morphe_ghost_play_history_search_hint">فیلتر بر اساس عنوان ویدیو یا کانال…</string>
   <string name="morphe_ghost_play_history_subtitle_size">%s ویدیو (%s) · برای ادامه در حالت Ghost ضربه بزنید، برای حذف نگه دارید</string>
   <string name="morphe_ghost_play_local_history_title">حفظ تاریخچه محلی Ghost</string>
@@ -2058,19 +2086,31 @@ Discovery تنها شناسه ویدیو را ارسال می‌کند و کوک
   <string name="morphe_ghost_play_mode_active_summary">وقتی روشن باشد، هر ویدیویی که به طور معمول از فیدها، ویدیوهای مرتبط یا جستجو باز کنید، بدون نیاز به استفاده از منوی سه نقطه در حالت Ghost پخش می‌شود و جستجوها در تاریخچه جستجو ذخیره نمی‌شوند</string>
   <string name="morphe_ghost_play_persist_mode_title">به خاطر سپردن حالت Ghost در هنگام شروع مجدد</string>
   <string name="morphe_ghost_play_persist_mode_summary">حالت Ghost را حتی پس از بستن و باز کردن مجدد YouTube فعال نگه می‌دارد</string>
+  <string name="morphe_ghost_play_player_button_action_title">عملیات دکمهٔ پخش‌کننده</string>
+  <string name="morphe_ghost_play_player_button_action_entry_toggle">تغییر حالت Ghost</string>
+  <string name="morphe_ghost_play_player_button_action_entry_save">ذخیره در سابقهٔ تماشا</string>
   <string name="morphe_ghost_play_player_button_title">نمایش دکمهٔ حالت Ghost</string>
-  <string name="morphe_ghost_play_player_button_summary">یک دکمهٔ تغییر حالت Ghost در پخش‌کننده ویدئو نمایش می‌دهد (برای کنترل‌های سریع، فشار طولانی دهید)</string>
+  <string name="morphe_ghost_play_player_button_summary">یک دکمهٔ حالت Ghost را در پخش‌کنندهٔ ویدیو نمایش می‌دهد (برای کنترل‌های سریع، فشار طولانی دهید)</string>
   <string name="morphe_ghost_play_quick_channel_count">%s کانال پیکربندی شده است</string>
   <string name="morphe_ghost_play_quick_channel_manage_btn">لیست (%s)</string>
   <string name="morphe_ghost_play_quick_channel_state_off">شبح خودکار برای این کانال خاموش است</string>
   <string name="morphe_ghost_play_quick_channel_state_on">شبح خودکار برای این کانال روشن است</string>
+  <string name="morphe_ghost_play_quick_history_sub">%s ویدیو · ادامه تماشا یا ذخیره در YouTube</string>
+  <string name="morphe_ghost_play_quick_history_sub_signed_out">%s ویدیو · برای ادامه تماشا در حالت Ghost ضرب کنید</string>
   <string name="morphe_ghost_play_quick_power_hint">برای تغییر حالت شبح ضربه بزنید</string>
+  <string name="morphe_ghost_play_quick_save_btn">ذخیره</string>
+  <string name="morphe_ghost_play_quick_save_history_title">ذخیره در سابقهٔ تماشا</string>
+  <string name="morphe_ghost_play_quick_saved_btn">ذخیره‌شده ✓</string>
+  <string name="morphe_ghost_play_quick_saved_history_title">در سابقهٔ تماشا ذخیره شد</string>
+  <string name="morphe_ghost_play_quick_saving_btn">در حال ذخیره‌سازی…</string>
   <string name="morphe_ghost_play_quick_timer_title">حالت شبح زمان‌بندی شده</string>
   <string name="morphe_ghost_play_quick_timer_cancel_keep_on">پاک کردن تایمر (روشن بماند)</string>
   <string name="morphe_ghost_play_quick_timer_change">تغییر زمان</string>
   <string name="morphe_ghost_play_quick_timer_running">تایمر فعال است · %s دقیقه باقی‌مانده</string>
   <string name="morphe_ghost_play_quick_timer_running_sub">پس از پایان، به‌طور خودکار به حالت عادی باز می‌گردد</string>
   <string name="morphe_ghost_play_quick_timer_sub">برای انتخاب مدت زمان ضربه بزنید</string>
+  <string name="morphe_ghost_play_save_to_history_failed_toast">ذخیره در تاریخچه تماشای YouTube انجام نشد</string>
+  <string name="morphe_ghost_play_saved_to_history_toast">در تاریخچه تماشای YouTube ذخیره شد</string>
   <string name="morphe_ghost_play_session_off_toast">حالت شبح خاموش است — بازگشت به پخش عادی</string>
   <string name="morphe_ghost_play_session_on_toast">حالت شبح روشن است — ویدیوها روی تاریخچه یا توصیه‌ها تأثیر نخواهند گذاشت</string>
   <string name="morphe_ghost_play_state_off">خاموش</string>
@@ -2389,7 +2429,7 @@ AVC (H.264)
   <string name="morphe_custom_playback_speeds_parse_exception">سرعت‌های پخش سفارشی نامعتبرند</string>
   <string name="morphe_custom_speed_menu_title">منوی سرعت پخش سفارشی</string>
   <string name="morphe_enable_playback_audio_pitch_controls_title">فعال‌کردن کنترل‌های زیر و بمی صدا</string>
-  <string name="morphe_enable_playback_audio_pitch_controls_ai_hint">هنگام افزایش سرعت، صداها زیر و شبیه به سنجاب‌ها می‌شوند</string>
+  <string name="morphe_enable_playback_audio_pitch_controls_ai_hint">هنگام افزایش سرعت، صداها زیر یا شبیه به سنجاب‌ها می‌شوند</string>
   <string name="morphe_playback_audio_time_stretching_title">کشش زمانی صدا</string>
   <string name="morphe_playback_audio_time_stretching_summary">امکان تنظیم مستقل سرعت و زیر و بمی را فراهم می‌کند؛ ممکن است باعث ایجاد اختلال‌های صوتی شود</string>
   <string name="morphe_restore_old_speed_menu_title">بازیابی منوی قدیمی سرعت پخش</string>
@@ -2514,7 +2554,7 @@ AVC (H.264)
   <string name="morphe_captions_about_community_ass_summary">ترک‌های جامعه ASS/SSA برای استایل‌ها و انیمیشن‌های طراحی‌شده از libass استفاده می‌کنند. چیدمان آن‌ها به جای کنترل‌های ظاهری معمول، از اسکریپت پیروی می‌کند. نبود فونت‌های مورد نیاز ممکن است نتیجه را تغییر دهد. اگر کتابخانه‌های بومی قابل بارگذاری نباشند، مانند برخی از نصب‌های روت، این ترک‌ها فهرست نمی‌شوند.</string>
   <!-- misc.assistant.settingsAssistantPatch -->
   <string name="morphe_settings_assistant_hint">به‌عنوان مثال، پنهان کردن Shorts، رد کردن بخش‌های اسپانسرشده، متوقف کردن پخش خودکار ویدیوها</string>
-  <string name="morphe_settings_assistant_offtopic_note">من فقط تنظیماتی برای سفارشی‌سازی و ماد کردن اپلیکیشن YouTube پیدا می‌کنم. چیزی شبیه به \"پنهان کردن Shorts\" یا \"رد کردن بخش‌های اسپانسرشده\" را امتحان کنید.</string>
+  <string name="morphe_settings_assistant_offtopic_note">من فقط تنظیماتی برای سفارشی‌سازی و ماد کردن برنامه YouTube پیدا می‌کنم. چیزی مثل \"hide Shorts\" یا \"skip sponsored segments\" را امتحان کنید.</string>
   <string name="morphe_youtube_builtin_appearance_title">ظاهر</string>
   <string name="morphe_youtube_builtin_appearance_path">تنظیمات &gt; عمومی &gt; ظاهر</string>
   <string name="morphe_youtube_builtin_appearance_does">یک تم روشن یا تاریک را انتخاب می‌کند یا از تنظیمات گوشی شما پیروی می‌کند.</string>

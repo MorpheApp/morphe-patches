@@ -591,8 +591,6 @@ Bunu düzeltmek için 'Video akışlarını taklit et' seçeneğini etkinleştir
   <!-- layout.buttons.navigation.navigationBarPatch -->
   <string name="morphe_disable_auto_hide_navigation_bar_title">Gezinme çubuğunun otomatik gizlenmesini devre dışı bırak</string>
   <string name="morphe_disable_auto_hide_navigation_bar_summary">Kaydırırken gezinme çubuğunu görünür tutar</string>
-  <string name="morphe_disable_icon_only_navigation_buttons_title">Etiketsiz gezinme düğmelerini devre dışı bırak</string>
-  <string name="morphe_disable_icon_only_navigation_buttons_summary">YouTube bunları etiketsiz gönderirse, gezinme düğmelerini etiketlerle gösterir</string>
   <string name="morphe_disable_toolbar_navigation_tabs_title">Araç çubuğu gezinti sekmelerini devre dışı bırak</string>
   <string name="morphe_disable_toolbar_navigation_tabs_summary">YouTube, Abonelikler\'i Ana Sayfa\'nın üstündeki bir sekmeye taşırsa, onu gezinti çubuğunda gösterir</string>
   <!-- 'Home' should be translated using the same localized wording YouTube displays for the tab. -->
@@ -831,10 +829,16 @@ Keşif; YouTube çerezlerini veya hesap kimlik bilgilerini değil, video kimliğ
   <string name="morphe_caption_appearance_edge_group">Metin kenarı</string>
   <string name="morphe_caption_appearance_inherit">Devral</string>
   <string name="morphe_caption_appearance_default">Varsayılan</string>
+  <string name="morphe_caption_appearance_color_auto">Oto</string>
   <string name="morphe_caption_appearance_sans_serif">Sans serif</string>
   <string name="morphe_caption_appearance_serif">Serif</string>
   <string name="morphe_caption_appearance_monospace">Sabit genişlikli</string>
   <string name="morphe_caption_appearance_condensed">Sıkıştırılmış</string>
+  <string name="morphe_caption_appearance_custom_font_remove_hint">Yazı tipini kaldırmak için uzun basın</string>
+  <string name="morphe_caption_appearance_custom_font_remove_title">%s kaldırılsın mı?</string>
+  <string name="morphe_caption_appearance_custom_font_remove_message">Bu yazı tipi tüm altyazı profillerinden kaldırılsın mı? Bu yazı tipini kullanan profiller varsayılan yazı tipini kullanacaktır.</string>
+  <string name="morphe_caption_appearance_custom_font_remove_failed">Yazı tipi kaldırılamadı.</string>
+  <string name="morphe_caption_appearance_custom_font_invalid">Yazı tipi yüklenemedi. Geçerli bir TTF veya OTF dosyası seçin.</string>
   <string name="morphe_caption_appearance_hard_shadow">Sert gölge</string>
   <string name="morphe_caption_appearance_soft_shadow">Yumuşak gölge</string>
   <string name="morphe_caption_appearance_white">Beyaz</string>
@@ -1109,6 +1113,10 @@ Otomotiv düzeni
   <string name="morphe_enhanced_ambient_mode_dim_duration_summary">Kaydırma durduktan sonra ışığın ne kadar süre karartılı kalacağı. 0 değeriyle, ışık yalnızca kaydırma sırasında kararır ve kaydırma durur durmaz eski haline döner</string>
   <string name="morphe_enhanced_ambient_mode_dim_while_scrolling_title">Kaydırırken karart</string>
   <string name="morphe_enhanced_ambient_mode_dim_while_scrolling_summary">Sayfa kaydırıldığında veya dokunulduğunda ışığı karartır</string>
+  <string name="morphe_enhanced_ambient_mode_placement_title">Işığı şurada göster</string>
+  <string name="morphe_enhanced_ambient_mode_placement_entry_1">İzleme sayfası ve tam ekran</string>
+  <string name="morphe_enhanced_ambient_mode_placement_entry_2">Yalnızca izleme sayfası</string>
+  <string name="morphe_enhanced_ambient_mode_placement_entry_3">Yalnızca tam ekran</string>
   <string name="morphe_enhanced_ambient_mode_readable_text_title">Metni okunabilir tut</string>
   <string name="morphe_enhanced_ambient_mode_readable_text_summary">Parlak videolarda sayfadaki metnin okunabilir kalması için ışığı kısar</string>
   <string name="morphe_enhanced_ambient_mode_smoothing_title">Işık yumuşatma</string>
@@ -1246,6 +1254,15 @@ Ayarlar → Oynatma (veya Otomatik Oynatma) → Sonraki videoyu otomatik oynat"<
   <string name="morphe_hide_view_count_summary">"Sınırlamalar:
 • Shorts rafları yine de görüntülenme sayılarını gösterebilir
 • Otomotiv düzeniyle çalışmaz"</string>
+  <!-- 'View channel' should be translated using the same localized wording YouTube displays for the button.
+          This button appears under the account name at the top of the 'You' tab. -->
+  <string name="morphe_hide_view_channel_button_title">\'Kanalı görüntüle\' düğmesini gizle</string>
+  <!-- 'Visit channel' should be translated using the same localized wording YouTube displays for the button.
+          This button appears in the Subscriptions feed when a channel of the subscribed channels bar is selected. -->
+  <string name="morphe_hide_visit_channel_button_title">\'Kanalı ziyaret et\' düğmesini gizle</string>
+  <!-- 'Visit Community' should be translated using the same localized wording YouTube displays for the button.
+          This button appears in the Subscriptions feed when a channel of the subscribed channels bar is selected. -->
+  <string name="morphe_hide_visit_community_button_title">\'Topluluğu Ziyaret Et\' düğmesini gizle</string>
   <string name="morphe_hide_web_search_results_title">Web arama sonuçlarını gizle</string>
   <string name="morphe_hide_web_search_results_summary">Arama sonuçlarından \'Web\'den sonuçlar\' bölümünü gizler</string>
   <string name="morphe_hide_you_may_like_section_title">Aramadaki \'Hoşunuza gidebilecekler\' kısmını gizle</string>
@@ -1947,6 +1964,14 @@ Liste GitHub'dan indirilir ve videolar cihazınızda filtrelenir"</string>
   <string name="morphe_remove_background_playback_restrictions_title">Arka planda oynatma kısıtlamalarını kaldır</string>
   <string name="morphe_remove_background_playback_restrictions_ai_hint">Ekran kapalıyken, telefon kilitliyken veya başka bir uygulamaya geçtikten sonra sesin çalmaya devam etmesini sağlayın</string>
   <string name="morphe_shorts_disable_background_playback_title">Arka planda oynatmayı devre dışı bırak</string>
+  <!-- misc.dailylimit.dailyVideoLimitPatch -->
+  <string name="morphe_daily_video_limit_screen_title">Günlük video sınırı</string>
+  <string name="morphe_daily_video_limit_screen_summary">Bir günde belirli sayıda video izlendikten sonra Ana Sayfa ve Abonelikler akışlarını gizle</string>
+  <string name="morphe_daily_video_limit_enabled_title">Günlük video sınırını etkinleştir</string>
+  <string name="morphe_daily_video_limit_enabled_summary">Günlük limite ulaşıldığında Ana Sayfa ve Abonelikler akışları gizlenir. Yalnızca akışta oynatılan videolar sayılmaz</string>
+  <string name="morphe_daily_video_limit_max_title">Günlük maksimum video sayısı</string>
+  <string name="morphe_daily_video_limit_max_summary">Akışları gizlemeden önce günde izlenebilecek maksimum benzersiz video sayısı. Gece yarısı otomatik olarak sıfırlanır</string>
+  <string name="morphe_daily_video_limit_reached_message">Günlük video sınırına ulaşıldı (%1$s / %2$s)</string>
   <!-- misc.debugging.enableDebuggingPatch -->
   <string name="morphe_debug_save_push_notifications_title">Anlık bildirimleri kaydet</string>
   <string name="morphe_debug_save_push_notifications_summary">Alınan anlık bildirimleri uygulama verilerindeki bir dosyaya kaydeder. Dosya; bildirim metinleri ve kanal adları gibi özel bilgiler içerebilir</string>
@@ -1989,6 +2014,7 @@ Liste GitHub'dan indirilir ve videolar cihazınızda filtrelenir"</string>
   <string name="morphe_ghost_play_screen_title">Hayalet modu</string>
   <string name="morphe_ghost_play_screen_ai_hint">İzlemelerinizin geçmişte ve akış önerilerinde görünmemesini sağlayan gizli gizli oynatma</string>
   <string name="morphe_ghost_play_screen_summary">Videoları, izleme geçmişini veya önerileri etkilemeden izleyin</string>
+  <string name="morphe_ghost_play_already_saved_to_history_toast">Zaten YouTube izleme geçmişine kaydedildi</string>
   <string name="morphe_ghost_play_anonymize_requests_title">Oynatma isteklerini anonimleştir</string>
   <string name="morphe_ghost_play_anonymize_requests_summary">Daha güçlü bir izolasyon için hayalet oynatma ve etkinlik isteklerinden hesap üstbilgilerini kaldırır. Etkinken yaş kısıtlamalı, üyelere özel ve Premium özellikler kullanılamaz</string>
   <string name="morphe_ghost_play_auto_search_title">Aramadaki videoları otomatik olarak hayaletle</string>
@@ -2048,6 +2074,8 @@ Liste GitHub'dan indirilir ve videolar cihazınızda filtrelenir"</string>
   <string name="morphe_ghost_play_history_limit_2000">2.000 video</string>
   <string name="morphe_ghost_play_history_limit_unlimited">Sınırsız</string>
   <string name="morphe_ghost_play_history_no_match">Yerel Hayalet geçmişinde eşleşen video yok</string>
+  <string name="morphe_ghost_play_history_save_cd">YouTube izleme geçmişine kaydet</string>
+  <string name="morphe_ghost_play_history_saved_cd">YouTube izleme geçmişine kaydedildi</string>
   <string name="morphe_ghost_play_history_search_hint">Video başlığına veya kanala göre filtrele…</string>
   <string name="morphe_ghost_play_history_subtitle_size">%s video (%s) · Hayalet modunda devam etmek için dokunun, kaldırmak için basılı tutun</string>
   <string name="morphe_ghost_play_local_history_title">Yerel Hayalet geçmişini tut</string>
@@ -2059,19 +2087,31 @@ Liste GitHub'dan indirilir ve videolar cihazınızda filtrelenir"</string>
   <string name="morphe_ghost_play_mode_active_summary">Bu özellik etkin olduğunda, akışlardan, ilgili videolardan veya aramadan normal şekilde açtığınız her video, üç nokta menüsü kullanılmadan Hayalet modunda oynatılır ve aramalar arama geçmişine kaydedilmez</string>
   <string name="morphe_ghost_play_persist_mode_title">Yeniden başlatmalarda Hayalet modunu hatırla</string>
   <string name="morphe_ghost_play_persist_mode_summary">YouTube kapatılıp yeniden açıldıktan sonra bile Hayalet modunu AÇIK tutar</string>
+  <string name="morphe_ghost_play_player_button_action_title">Oynatıcı düğmesi işlevi</string>
+  <string name="morphe_ghost_play_player_button_action_entry_toggle">Hayalet modunu değiştir</string>
+  <string name="morphe_ghost_play_player_button_action_entry_save">İzleme geçmişine kaydet</string>
   <string name="morphe_ghost_play_player_button_title">Hayalet modu düğmesini göster</string>
-  <string name="morphe_ghost_play_player_button_summary">Video oynatıcıda bir Hayalet modu açma/kapama düğmesi gösterir (hızlı kontroller için uzun basın)</string>
+  <string name="morphe_ghost_play_player_button_summary">Video oynatıcıda bir Hayalet modu düğmesi gösterir (hızlı kontroller için uzun basın)</string>
   <string name="morphe_ghost_play_quick_channel_count">%s kanal yapılandırıldı</string>
   <string name="morphe_ghost_play_quick_channel_manage_btn">Liste (%s)</string>
   <string name="morphe_ghost_play_quick_channel_state_off">Bu kanal için Otomatik hayalet KAPALI</string>
   <string name="morphe_ghost_play_quick_channel_state_on">Bu kanal için Otomatik hayalet AÇIK</string>
+  <string name="morphe_ghost_play_quick_history_sub">%s video · devam et veya YouTube\'a kaydet</string>
+  <string name="morphe_ghost_play_quick_history_sub_signed_out">%s video · Hayalet modunda devam etmek için dokunun</string>
   <string name="morphe_ghost_play_quick_power_hint">Hayalet modu açıp kapatmak için dokunun</string>
+  <string name="morphe_ghost_play_quick_save_btn">Kaydet</string>
+  <string name="morphe_ghost_play_quick_save_history_title">İzleme geçmişine kaydet</string>
+  <string name="morphe_ghost_play_quick_saved_btn">Kaydedildi ✓</string>
+  <string name="morphe_ghost_play_quick_saved_history_title">İzleme geçmişine kaydedildi</string>
+  <string name="morphe_ghost_play_quick_saving_btn">Kaydediliyor...</string>
   <string name="morphe_ghost_play_quick_timer_title">Süreli Hayalet mod</string>
   <string name="morphe_ghost_play_quick_timer_cancel_keep_on">Zamanlayıcıyı temizle (AÇIK tut)</string>
   <string name="morphe_ghost_play_quick_timer_change">Süreyi değiştir</string>
   <string name="morphe_ghost_play_quick_timer_running">Zamanlayıcı aktif · %s dk kaldı</string>
   <string name="morphe_ghost_play_quick_timer_running_sub">Bittiğinde otomatik olarak normal moda döner</string>
   <string name="morphe_ghost_play_quick_timer_sub">Süreyi seçmek için dokunun</string>
+  <string name="morphe_ghost_play_save_to_history_failed_toast">YouTube izleme geçmişine kaydedilemedi</string>
+  <string name="morphe_ghost_play_saved_to_history_toast">YouTube izleme geçmişine kaydedildi</string>
   <string name="morphe_ghost_play_session_off_toast">Hayalet mod KAPALI — normal oynatmaya dönüldü</string>
   <string name="morphe_ghost_play_session_on_toast">Hayalet mod AÇIK — videolar, geçmişi veya önerileri etkilemeyecek</string>
   <string name="morphe_ghost_play_state_off">Kapalı</string>
@@ -2391,7 +2431,7 @@ Gizli moddayken, hesap kimliği kullanılamadığında veya farklı bir hesaba g
   <string name="morphe_custom_playback_speeds_parse_exception">Geçersiz özel oynatma hızları</string>
   <string name="morphe_custom_speed_menu_title">Özel oynatma hızı menüsü</string>
   <string name="morphe_enable_playback_audio_pitch_controls_title">Ses perdesi kontrollerini etkinleştir</string>
-  <string name="morphe_enable_playback_audio_pitch_controls_ai_hint">Hızlandırıldığında sesler tiz veya sincap sesi gibi çıkıyor</string>
+  <string name="morphe_enable_playback_audio_pitch_controls_ai_hint">Hızlandırıldığında sesler tiz veya sincap gibi çıkıyor</string>
   <string name="morphe_playback_audio_time_stretching_title">Ses zaman genişletme</string>
   <string name="morphe_playback_audio_time_stretching_summary">Hızın ve perdenin birbirinden bağımsız olarak ayarlanmasına izin verir, ses bozulmalarına neden olabilir</string>
   <string name="morphe_restore_old_speed_menu_title">Eski oynatma hızı menüsünü geri getir</string>
@@ -2516,7 +2556,7 @@ OpenRouter.ai'yi açmak için buraya dokunun"</string>
   <string name="morphe_captions_about_community_ass_summary">ASS/SSA topluluk izleri, yazarlı stiller ve animasyonlar için libass kullanır. Düzenleri, normal görünüm kontrollerinden ziyade betiği takip eder. Eksik yazı tipleri sonucu değiştirebilir. Bazı root kurulumlarında olduğu gibi yerel kütüphaneler yüklenemezse, bu izler listelenmez.</string>
   <!-- misc.assistant.settingsAssistantPatch -->
   <string name="morphe_settings_assistant_hint">ör. Shorts\'ları gizle, sponsorlu bölümleri atla, videoların otomatik oynatılmasını durdur</string>
-  <string name="morphe_settings_assistant_offtopic_note">Yalnızca YouTube uygulamasını özelleştirmek ve modlamak için ayarlar bulabiliyorum. \"Shorts\'ları gizle\" veya \"sponsorlu bölümleri atla\" gibi bir şey deneyin.</string>
+  <string name="morphe_settings_assistant_offtopic_note">Sadece YouTube uygulamasını özelleştirmek ve modlamak için ayarlar bulabiliyorum. \"Shorts\'ları gizle\" veya \"sponsorlu bölümleri atla\" gibi bir şeyler deneyin.</string>
   <string name="morphe_youtube_builtin_appearance_title">Görünüm</string>
   <string name="morphe_youtube_builtin_appearance_path">Ayarlar &gt; Genel &gt; Görünüm</string>
   <string name="morphe_youtube_builtin_appearance_does">Açık veya koyu temayı seçer ya da telefonunuzu takip eder.</string>

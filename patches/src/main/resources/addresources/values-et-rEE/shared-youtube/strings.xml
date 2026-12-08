@@ -35,7 +35,7 @@ Second \"item\" text"</string>
   <string name="morphe_restart_first_run">Seadistamise lõpetamiseks taaskäivitage</string>
   <!-- layout.branding.baseCustomBrandingPatch -->
   <string name="morphe_custom_branding_name_title">Rakenduse nimi</string>
-  <string name="morphe_custom_branding_name_ai_hint">Nimi, mida kuvatakse käivitusaku rakenduse ikooni all</string>
+  <string name="morphe_custom_branding_name_ai_hint">Nimi, mida kuvatakse käivituskuval rakenduse ikooni all</string>
   <!-- layout.theme.baseThemePatch -->
   <string name="morphe_theme_color_dark_title">Tume teema taust</string>
   <string name="morphe_theme_color_dark_entry_2">Täismust</string>
@@ -101,7 +101,7 @@ See seade ei muuda ikooni järgmistes kohtades:
 
 Ikooni kõikjal muutmiseks rakendage pätš uuesti ja muutke pätsi valikut \"Rakenduse ikoon\""</string>
   <string name="morphe_custom_branding_notification_icon_title">Teavituse ikoon</string>
-  <string name="morphe_custom_branding_notification_icon_ai_hint">Väike ikoon oleku riba ja teavituste juures</string>
+  <string name="morphe_custom_branding_notification_icon_ai_hint">Väike ikoon oleku riba ja teavitustes</string>
   <string name="morphe_custom_branding_notification_icon_entry_1">Vastaava rakenduse ikoon</string>
   <string name="morphe_custom_branding_notification_icon_entry_3">Morphe mäng</string>
   <!-- misc.dns.checkWatchHistoryDomainNameResolutionPatch -->
@@ -113,7 +113,7 @@ Ikooni kõikjal muutmiseks rakendage pätš uuesti ja muutke pätsi valikut \"Ra
   <string name="morphe_spoof_video_streams_summary">"Parandab esituseprobleeme enamiku kasutajate jaoks, pärides ühilduvat videovooli
 
 Kui olete YouTube Premium kasutaja, ei pruugi seda seadet olla vajalik"</string>
-  <string name="morphe_spoof_video_streams_ai_hint">Parandab videoid, mis ei mängi, jäävad pidevasti laadima või puhverisse või kuvavad taastuseviga või teadet \"sisu pole saadaval\"</string>
+  <string name="morphe_spoof_video_streams_ai_hint">Parandab videoid, mis ei mängi, jäävad pidevasti laadima või puhverisse või kuvavad taasestusviga või teadet \"sisu pole saadaval\"</string>
   <string name="morphe_spoof_video_streams_no_clients_toast">Kliendivideovoolude hankimine ebaõnnestus</string>
   <!-- 'Default client' must use the same translation as morphe_spoof_video_streams_client_type_title -->
   <string name="morphe_spoof_video_streams_client_failing_dialog_title">Vaikimisi klient ei tööta</string>
@@ -241,7 +241,7 @@ Sisselogimiseks vajutage allpoolset nuppu Jätka"</string>
   <string name="morphe_disable_notification_media_seekbar_title">Keela otsinguliist</string>
   <string name="morphe_disable_notification_media_seekbar_summary">Hoiab ära otsinguriiba lohistamise lukuseinal ja teavituste paneelil</string>
   <string name="morphe_seek_notification_media_prev_next_title">Otsi nuppidega Eelmine &amp; Järgmine</string>
-  <string name="morphe_seek_notification_media_prev_next_ai_hint">Muuda teavituste ja lukusekraani nupud nii, et need mähkivad edasi ja tagasi selle asemel, et vahetaksid lugusi</string>
+  <string name="morphe_seek_notification_media_prev_next_ai_hint">Pane teavitusala ja lukustuskuva nupud lugude vahetamise asemel edasi- ja tagasikerimist teostama</string>
   <string name="morphe_seek_notification_media_prev_next_summary">Muudab meateavituse, lukusekraani ja kõrvaklappide juhtimised nii, et need mähivad videoid edasi või tagasi selle asemel, et videoid vahetada</string>
   <string name="morphe_seek_notification_media_rewind_length_title">Tagasi kerimise pikkus</string>
   <string name="morphe_seek_notification_media_rewind_length_summary">Sekundid, mille võrra nupul \"Eelmine\" vajutades tagasi keritakse</string>
@@ -488,7 +488,7 @@ Vaadatud video ID saadetakse Return YouTube Dislike API-le ning teie meeldimis- 
   <string name="morphe_change_start_page_entry_search">Otsing</string>
   <string name="morphe_change_start_page_entry_subscriptions">Tellimused</string>
   <string name="morphe_change_start_page_title">Avaleht</string>
-  <string name="morphe_change_start_page_ai_hint">Milline vahekuva või leheküv rakendus avab, näiteks Tellimused, Avasta või Raamatukogu</string>
+  <string name="morphe_change_start_page_ai_hint">Milline vahekuva või lehekülg rakendus avab, näiteks Tellimused, Avasta või Raamatukogu</string>
   <string name="morphe_action_buttons_screen_title">Toimingunupud</string>
   <string name="morphe_flyout_menu_screen_title">Hüpikmenüü</string>
   <string name="morphe_miniplayer_screen_title">Minipleier</string>

@@ -591,8 +591,6 @@ Second \"item\" text"</string>
   <!-- layout.buttons.navigation.navigationBarPatch -->
   <string name="morphe_disable_auto_hide_navigation_bar_title">ปิดใช้งานการซ่อนแถบนำทางอัตโนมัติ</string>
   <string name="morphe_disable_auto_hide_navigation_bar_summary">ทำให้แถบนำทางมองเห็นได้ในขณะที่เลื่อน</string>
-  <string name="morphe_disable_icon_only_navigation_buttons_title">ปิดใช้งานปุ่มนำทางที่ไม่มีป้ายกำกับ</string>
-  <string name="morphe_disable_icon_only_navigation_buttons_summary">แสดงปุ่มนำทางพร้อมป้ายกำกับ หาก YouTube ส่งมาโดยไม่มีป้ายกำกับ</string>
   <string name="morphe_disable_toolbar_navigation_tabs_title">ปิดใช้งานแท็บการนำทางบนแถบเครื่องมือ</string>
   <string name="morphe_disable_toolbar_navigation_tabs_summary">แสดงการติดตามในแถบนำทาง หาก YouTube ย้ายไปไว้ในแท็บที่ด้านบนของหน้าหลัก</string>
   <!-- 'Home' should be translated using the same localized wording YouTube displays for the tab. -->
@@ -831,10 +829,16 @@ Second \"item\" text"</string>
   <string name="morphe_caption_appearance_edge_group">ขอบข้อความ</string>
   <string name="morphe_caption_appearance_inherit">สืบทอด</string>
   <string name="morphe_caption_appearance_default">ค่าเริ่มต้น</string>
+  <string name="morphe_caption_appearance_color_auto">อัตโนมัติ</string>
   <string name="morphe_caption_appearance_sans_serif">Sans serif</string>
   <string name="morphe_caption_appearance_serif">Serif</string>
   <string name="morphe_caption_appearance_monospace">Monospace</string>
   <string name="morphe_caption_appearance_condensed">แบบบีบ</string>
+  <string name="morphe_caption_appearance_custom_font_remove_hint">กดค้างเพื่อนำแบบอักษรออก</string>
+  <string name="morphe_caption_appearance_custom_font_remove_title">นำ %s ออกหรือไม่?</string>
+  <string name="morphe_caption_appearance_custom_font_remove_message">นำแบบอักษรนี้ออกจากโปรไฟล์คำบรรยายทั้งหมดหรือไม่? โปรไฟล์ที่ใช้แบบอักษรนี้จะเปลี่ยนไปใช้แบบอักษรเริ่มต้น</string>
+  <string name="morphe_caption_appearance_custom_font_remove_failed">ไม่สามารถลบแบบอักษรได้</string>
+  <string name="morphe_caption_appearance_custom_font_invalid">ไม่สามารถโหลดแบบอักษรได้ โปรดเลือกไฟล์ TTF หรือ OTF ที่ถูกต้อง</string>
   <string name="morphe_caption_appearance_hard_shadow">เงาแบบแข็ง</string>
   <string name="morphe_caption_appearance_soft_shadow">เงาแบบนุ่ม</string>
   <string name="morphe_caption_appearance_white">สีขาว</string>
@@ -1109,6 +1113,10 @@ Second \"item\" text"</string>
   <string name="morphe_enhanced_ambient_mode_dim_duration_summary">ระยะเวลาที่แสงไฟจะยังคงหรี่อยู่หลังจากหยุดเลื่อน หากตั้งค่าเป็น 0 แสงไฟจะหรี่เฉพาะตอนเลื่อน และจะกลับมาสว่างทันทีที่หยุดเลื่อน</string>
   <string name="morphe_enhanced_ambient_mode_dim_while_scrolling_title">หรี่ไฟขณะเลื่อน</string>
   <string name="morphe_enhanced_ambient_mode_dim_while_scrolling_summary">หรี่แสงไฟในขณะที่เลื่อนหน้าหรือสัมผัสหน้าจอ</string>
+  <string name="morphe_enhanced_ambient_mode_placement_title">แสดงแสงใน</string>
+  <string name="morphe_enhanced_ambient_mode_placement_entry_1">หน้าการรับชมและเต็มหน้าจอ</string>
+  <string name="morphe_enhanced_ambient_mode_placement_entry_2">หน้าการรับชมเท่านั้น</string>
+  <string name="morphe_enhanced_ambient_mode_placement_entry_3">เต็มหน้าจอเท่านั้น</string>
   <string name="morphe_enhanced_ambient_mode_readable_text_title">รักษาข้อความให้อ่านออก</string>
   <string name="morphe_enhanced_ambient_mode_readable_text_summary">ลดแสงสว่างในวิดีโอที่สว่างเกินไปเพื่อให้ข้อความบนหน้ายังคงอ่านออก</string>
   <string name="morphe_enhanced_ambient_mode_smoothing_title">ความนุ่มนวลของแสง</string>
@@ -1246,6 +1254,15 @@ Second \"item\" text"</string>
   <string name="morphe_hide_view_count_summary">"ข้อจำกัด:
 • ชั้นวาง Shorts อาจยังคงแสดงจำนวนการดู
 • ไม่ทำงานกับรูปแบบการแสดงผลสำหรับรถยนต์"</string>
+  <!-- 'View channel' should be translated using the same localized wording YouTube displays for the button.
+          This button appears under the account name at the top of the 'You' tab. -->
+  <string name="morphe_hide_view_channel_button_title">ซ่อนปุ่ม \'ดูช่อง\'</string>
+  <!-- 'Visit channel' should be translated using the same localized wording YouTube displays for the button.
+          This button appears in the Subscriptions feed when a channel of the subscribed channels bar is selected. -->
+  <string name="morphe_hide_visit_channel_button_title">ซ่อนปุ่ม \'ไปที่ช่อง\'</string>
+  <!-- 'Visit Community' should be translated using the same localized wording YouTube displays for the button.
+          This button appears in the Subscriptions feed when a channel of the subscribed channels bar is selected. -->
+  <string name="morphe_hide_visit_community_button_title">ซ่อนปุ่ม \'เยี่ยมชมชุมชน\'</string>
   <string name="morphe_hide_web_search_results_title">ซ่อนผลลัพธ์การค้นหาบนเว็บ</string>
   <string name="morphe_hide_web_search_results_summary">ซ่อนส่วน \'ผลลัพธ์จากเว็บ\' จากผลการค้นหา</string>
   <string name="morphe_hide_you_may_like_section_title">ซ่อนส่วน \'คุณอาจชอบ\'</string>
@@ -1947,6 +1964,14 @@ Second \"item\" text"</string>
   <string name="morphe_remove_background_playback_restrictions_title">ลบข้อจำกัดการเล่นในพื้นหลัง</string>
   <string name="morphe_remove_background_playback_restrictions_ai_hint">เล่นเสียงต่อไปแม้จะปิดหน้าจอ ล็อกโทรศัพท์ หรือสลับไปยังแอปอื่น</string>
   <string name="morphe_shorts_disable_background_playback_title">ปิดการเล่นพื้นหลัง</string>
+  <!-- misc.dailylimit.dailyVideoLimitPatch -->
+  <string name="morphe_daily_video_limit_screen_title">ขีดจำกัดวิดีโอรายวัน</string>
+  <string name="morphe_daily_video_limit_screen_summary">ซ่อนฟีดหน้าแรกและการติดตามหลังจากรับชมวิดีโอครบจำนวนที่กำหนดในแต่ละวัน</string>
+  <string name="morphe_daily_video_limit_enabled_title">เปิดใช้งานขีดจำกัดวิดีโอรายวัน</string>
+  <string name="morphe_daily_video_limit_enabled_summary">ฟีดหน้าแรกและการติดตามจะถูกซ่อนเมื่อถึงขีดจำกัดรายวัน วิดีโอที่เล่นเฉพาะในฟีดจะไม่ถูกนำมานับ</string>
+  <string name="morphe_daily_video_limit_max_title">จำนวนวิดีโอสูงสุดต่อวัน</string>
+  <string name="morphe_daily_video_limit_max_summary">จำนวนวิดีโอที่ไม่ซ้ำกันสูงสุดที่จะรับชมต่อวันก่อนซ่อนฟีด จะรีเซ็ตโดยอัตโนมัติในเวลาเที่ยงคืน</string>
+  <string name="morphe_daily_video_limit_reached_message">ถึงขีดจำกัดวิดีโอรายวันแล้ว (%1$s / %2$s)</string>
   <!-- misc.debugging.enableDebuggingPatch -->
   <string name="morphe_debug_save_push_notifications_title">บันทึกการแจ้งเตือนแบบพุช</string>
   <string name="morphe_debug_save_push_notifications_summary">บันทึกการแจ้งเตือนแบบพุชที่ได้รับลงในไฟล์ในข้อมูลแอป ไฟล์นี้อาจมีข้อมูลส่วนตัว เช่น ข้อความแจ้งเตือนและชื่อช่องทาง</string>
@@ -1989,6 +2014,7 @@ Second \"item\" text"</string>
   <string name="morphe_ghost_play_screen_title">โหมดผี</string>
   <string name="morphe_ghost_play_screen_ai_hint">การเล่นแบบไม่ระบุตัวตนแบบส่วนตัว ซึ่งจะทำให้การรับชมของคุณไม่ปรากฏในประวัติและคำแนะนำในฟีด</string>
   <string name="morphe_ghost_play_screen_summary">รับชมวิดีโอโดยไม่ส่งผลกระทบต่อประวัติการรับชมหรือคำแนะนำ</string>
+  <string name="morphe_ghost_play_already_saved_to_history_toast">บันทึกลงในประวัติการรับชมของ YouTube แล้ว</string>
   <string name="morphe_ghost_play_anonymize_requests_title">ทำให้คำขอการเล่นเป็นแบบไม่ระบุตัวตน</string>
   <string name="morphe_ghost_play_anonymize_requests_summary">นำส่วนหัวของบัญชีออกจากการเล่นแบบ Ghost และคำขอเหตุการณ์เพื่อการแยกส่วนที่เข้มงวดขึ้น ฟีเจอร์ที่จำกัดอายุ เฉพาะสมาชิก และ Premium จะไม่สามารถใช้งานได้ในขณะที่เปิดใช้งาน</string>
   <string name="morphe_ghost_play_auto_search_title">Ghost วิดีโอจากการค้นหาอัตโนมัติ</string>
@@ -2048,6 +2074,8 @@ Second \"item\" text"</string>
   <string name="morphe_ghost_play_history_limit_2000">วิดีโอ 2,000 รายการ</string>
   <string name="morphe_ghost_play_history_limit_unlimited">ไม่จำกัด</string>
   <string name="morphe_ghost_play_history_no_match">ไม่มีวิดีโอที่ตรงกันในประวัติ Ghost ในเครื่อง</string>
+  <string name="morphe_ghost_play_history_save_cd">บันทึกลงในประวัติการรับชมของ YouTube</string>
+  <string name="morphe_ghost_play_history_saved_cd">บันทึกลงในประวัติการรับชมของ YouTube แล้ว</string>
   <string name="morphe_ghost_play_history_search_hint">กรองตามชื่อวิดีโอหรือช่อง…</string>
   <string name="morphe_ghost_play_history_subtitle_size">วิดีโอ %s (%s) · แตะเพื่อเล่นต่อในโหมด Ghost, กดค้างเพื่อลบ</string>
   <string name="morphe_ghost_play_local_history_title">เก็บประวัติ Ghost ไว้ในเครื่อง</string>
@@ -2059,19 +2087,31 @@ Second \"item\" text"</string>
   <string name="morphe_ghost_play_mode_active_summary">เมื่อเปิดใช้งาน วิดีโอทุกรายการที่คุณเปิดตามปกติจากฟีด วิดีโอที่เกี่ยวข้อง หรือการค้นหา จะเล่นในโหมด Ghost โดยไม่ต้องใช้เมนูจุดสามจุด และการค้นหาจะไม่ถูกบันทึกไว้ในประวัติการค้นหา</string>
   <string name="morphe_ghost_play_persist_mode_title">จำโหมด Ghost เมื่อเริ่มระบบใหม่</string>
   <string name="morphe_ghost_play_persist_mode_summary">เปิดโหมด Ghost ไว้เสมอแม้หลังจากปิดและเปิด YouTube ใหม่</string>
+  <string name="morphe_ghost_play_player_button_action_title">การดำเนินการของปุ่มเครื่องเล่น</string>
+  <string name="morphe_ghost_play_player_button_action_entry_toggle">สลับโหมด Ghost</string>
+  <string name="morphe_ghost_play_player_button_action_entry_save">บันทึกในประวัติการเข้าชม</string>
   <string name="morphe_ghost_play_player_button_title">แสดงปุ่มโหมด Ghost</string>
-  <string name="morphe_ghost_play_player_button_summary">แสดงปุ่มสลับโหมด Ghost ในเครื่องเล่นวิดีโอ (กดค้างเพื่อเข้าถึงการควบคุมด่วน)</string>
+  <string name="morphe_ghost_play_player_button_summary">แสดงปุ่มโหมด Ghost ในเครื่องเล่นวิดีโอ (กดค้างเพื่อใช้การควบคุมด่วน)</string>
   <string name="morphe_ghost_play_quick_channel_count">กำหนดค่าไว้ %s ช่อง</string>
   <string name="morphe_ghost_play_quick_channel_manage_btn">รายการ (%s)</string>
   <string name="morphe_ghost_play_quick_channel_state_off">ปิด Auto-ghost สำหรับช่องนี้</string>
   <string name="morphe_ghost_play_quick_channel_state_on">เปิด Auto-ghost สำหรับช่องนี้</string>
+  <string name="morphe_ghost_play_quick_history_sub">วิดีโอ %s รายการ · ดูต่อหรือบันทึกลงใน YouTube</string>
+  <string name="morphe_ghost_play_quick_history_sub_signed_out">วิดีโอ %s รายการ · แตะเพื่อดูต่อในโหมด Ghost</string>
   <string name="morphe_ghost_play_quick_power_hint">แตะเพื่อสลับโหมด Ghost</string>
+  <string name="morphe_ghost_play_quick_save_btn">บันทึก</string>
+  <string name="morphe_ghost_play_quick_save_history_title">บันทึกในประวัติการเข้าชม</string>
+  <string name="morphe_ghost_play_quick_saved_btn">บันทึกแล้ว ✓</string>
+  <string name="morphe_ghost_play_quick_saved_history_title">บันทึกในประวัติการเข้าชมแล้ว</string>
+  <string name="morphe_ghost_play_quick_saving_btn">กำลังบันทึก…</string>
   <string name="morphe_ghost_play_quick_timer_title">โหมด Ghost แบบกำหนดเวลา</string>
   <string name="morphe_ghost_play_quick_timer_cancel_keep_on">ล้างตัวจับเวลา (ให้เปิดไว้)</string>
   <string name="morphe_ghost_play_quick_timer_change">เปลี่ยนเวลา</string>
   <string name="morphe_ghost_play_quick_timer_running">ตัวจับเวลาทำงานอยู่ · เหลือ %s นาที</string>
   <string name="morphe_ghost_play_quick_timer_running_sub">จะกลับสู่โหมดปกติโดยอัตโนมัติเมื่อสิ้นสุดเวลา</string>
   <string name="morphe_ghost_play_quick_timer_sub">แตะเพื่อเลือกระยะเวลา</string>
+  <string name="morphe_ghost_play_save_to_history_failed_toast">ไม่สามารถบันทึกลงในประวัติการเข้าชมของ YouTube ได้</string>
+  <string name="morphe_ghost_play_saved_to_history_toast">บันทึกลงในประวัติการเข้าชมของ YouTube แล้ว</string>
   <string name="morphe_ghost_play_session_off_toast">ปิดโหมด Ghost — กลับสู่การเล่นปกติ</string>
   <string name="morphe_ghost_play_session_on_toast">เปิดโหมด Ghost — วิดีโอจะไม่ส่งผลต่อประวัติหรือคำแนะนำ</string>
   <string name="morphe_ghost_play_state_off">ปิด</string>
@@ -2390,7 +2430,7 @@ AVC (H.264)
   <string name="morphe_custom_playback_speeds_parse_exception">ความเร็วในการเล่นที่กําหนดเองไม่ถูกต้อง</string>
   <string name="morphe_custom_speed_menu_title">เมนูกำหนดความเร็วในการเล่นแบบกำหนดเอง</string>
   <string name="morphe_enable_playback_audio_pitch_controls_title">เปิดใช้งานการควบคุมระดับเสียง</string>
-  <string name="morphe_enable_playback_audio_pitch_controls_ai_hint">เสียงพูดจะแหลมสูงหรือเหมือนชิปมังก์เมื่อเร่งความเร็ว</string>
+  <string name="morphe_enable_playback_audio_pitch_controls_ai_hint">เสียงจะสูงหรือเหมือนเสียงกระรอกเมื่อเร่งความเร็ว</string>
   <string name="morphe_playback_audio_time_stretching_title">การยืดเวลาของเสียง</string>
   <string name="morphe_playback_audio_time_stretching_summary">อนุญาตให้ตั้งค่าความเร็วและระดับเสียงโดยอิสระ อาจทำให้เกิดข้อผิดพลาดด้านเสียง</string>
   <string name="morphe_restore_old_speed_menu_title">คืนค่าเมนูความเร็วในการเล่นแบบเก่า</string>
@@ -2515,7 +2555,7 @@ AVC (H.264)
   <string name="morphe_captions_about_community_ass_summary">แทร็กชุมชน ASS/SSA ใช้ libass สำหรับรูปแบบและแอนิเมชันที่สร้างขึ้น การจัดวางจะดำเนินตามสคริปต์มากกว่าการควบคุมรูปลักษณ์ปกติ แบบอักษรที่ขาดหายไปอาจทำให้ผลลัพธ์เปลี่ยนแปลง หากไม่สามารถโหลดไลบรารีพื้นฐานได้ เช่น ในการติดตั้งแบบ root บางรายการ แทร็กเหล่านี้จะไม่ถูกแสดงรายการ</string>
   <!-- misc.assistant.settingsAssistantPatch -->
   <string name="morphe_settings_assistant_hint">เช่น ซ่อน Shorts, ข้ามช่วงที่ได้รับการสนับสนุน, หยุดการเล่นวิดีโออัตโนมัติ</string>
-  <string name="morphe_settings_assistant_offtopic_note">ฉันพบเพียงการตั้งค่าเพื่อปรับแต่งและดัดแปลงแอป YouTube ลองใช้คำว่า \"ซ่อน Shorts\" หรือ \"ข้ามช่วงที่ได้รับการสนับสนุน\"</string>
+  <string name="morphe_settings_assistant_offtopic_note">ฉันพบเพียงการตั้งค่าเพื่อปรับแต่งและม็อดแอป YouTube เท่านั้น ลองใช้คำสั่งอย่าง \"ซ่อน Shorts\" หรือ \"ข้ามช่วงที่ได้รับการสนับสนุน\"</string>
   <string name="morphe_youtube_builtin_appearance_title">หน้าตา</string>
   <string name="morphe_youtube_builtin_appearance_path">การตั้งค่า &gt; ทั่วไป &gt; รูปลักษณ์</string>
   <string name="morphe_youtube_builtin_appearance_does">เลือกธีมสว่างหรือมืด หรือตั้งค่าตามโทรศัพท์ของคุณ</string>

@@ -591,8 +591,6 @@ Hau konpontzeko, aktibatu 'Spoof video streams' eta aldatu 'Default client' 'TV 
   <!-- layout.buttons.navigation.navigationBarPatch -->
   <string name="morphe_disable_auto_hide_navigation_bar_title">Desaktibatu nabigazio barraren ezkutatze automatikoa</string>
   <string name="morphe_disable_auto_hide_navigation_bar_summary">Nabigazio barra ikusgai mantentzen du scroll egitean</string>
-  <string name="morphe_disable_icon_only_navigation_buttons_title">Etiketarik gabeko nabigazio-botoiak desaktibatu</string>
-  <string name="morphe_disable_icon_only_navigation_buttons_summary">YouTube-k etiketarik gabe bidaltzen baditu, nabigazio-botoiak etiketekin erakusten ditu</string>
   <string name="morphe_disable_toolbar_navigation_tabs_title">Desaktibatu tresna-barraren nabigazio-fitxak</string>
   <string name="morphe_disable_toolbar_navigation_tabs_summary">YouTube-k Hasiera-ren goiko fitxa batera mugitu badu, Harpidetzak erakutsiko ditu nabigazio-barran</string>
   <!-- 'Home' should be translated using the same localized wording YouTube displays for the tab. -->
@@ -831,10 +829,16 @@ Deskubrimentuak bideoaren ID-a bidaltzen du, ez YouTube-en cookie-ak edo kontu-d
   <string name="morphe_caption_appearance_edge_group">Testu-ertza</string>
   <string name="morphe_caption_appearance_inherit">Ondorioa</string>
   <string name="morphe_caption_appearance_default">Lehenetsia</string>
+  <string name="morphe_caption_appearance_color_auto">Automatikoa</string>
   <string name="morphe_caption_appearance_sans_serif">Sans serif</string>
   <string name="morphe_caption_appearance_serif">Serif</string>
   <string name="morphe_caption_appearance_monospace">Monospace</string>
   <string name="morphe_caption_appearance_condensed">Kondentsatua</string>
+  <string name="morphe_caption_appearance_custom_font_remove_hint">Lututu behin tekan fonta kendzeko</string>
+  <string name="morphe_caption_appearance_custom_font_remove_title">%s kendu?</string>
+  <string name="morphe_caption_appearance_custom_font_remove_message">Fonta hau legenda-profil guztietatik kendu? Fonta hau erabiltzen duten profiltek lehenseko fonta erabiliko dute.</string>
+  <string name="morphe_caption_appearance_custom_font_remove_failed">Ezin izan da fonta kendu.</string>
+  <string name="morphe_caption_appearance_custom_font_invalid">Ez da fonta kargatu. Aukeratu TTF edo OTF fitxategi bali bat.</string>
   <string name="morphe_caption_appearance_hard_shadow">Itzal gogorra</string>
   <string name="morphe_caption_appearance_soft_shadow">Itzal leuna</string>
   <string name="morphe_caption_appearance_white">Zuria</string>
@@ -1109,6 +1113,10 @@ Automobilen diseinua
   <string name="morphe_enhanced_ambient_mode_dim_duration_summary">Scroll egitea stop egin ondoren argia zenbat denboran geratzen den iluntuta. 0 sailatuta, scroll egiteak bakarrik iluntatzen du argia, eta scroll egitea stop egin bezain cordless itzultzen da</string>
   <string name="morphe_enhanced_ambient_mode_dim_while_scrolling_title">Iluntatu scroll egitean</string>
   <string name="morphe_enhanced_ambient_mode_dim_while_scrolling_summary">Argia iluntatzen du orrialdia scroll egiten denean edo ukitzen denean</string>
+  <string name="morphe_enhanced_ambient_mode_placement_title">Erakutsi argia honetan</string>
+  <string name="morphe_enhanced_ambient_mode_placement_entry_1">Ikusteko orrialdea eta pantaila osoa</string>
+  <string name="morphe_enhanced_ambient_mode_placement_entry_2">Ikusteko orrialdea soilik</string>
+  <string name="morphe_enhanced_ambient_mode_placement_entry_3">Pantaila osoa soilik</string>
   <string name="morphe_enhanced_ambient_mode_readable_text_title">Mantendu testua irakurgarria</string>
   <string name="morphe_enhanced_ambient_mode_readable_text_summary">Bideo argi等etan argia gutxitzen du orrialdeko testua irakurgarri izaten jarraitzeko</string>
   <string name="morphe_enhanced_ambient_mode_smoothing_title">Argia leuntena</string>
@@ -1246,6 +1254,15 @@ Ezarpenak → Erreprodukzioa (edo Autoplay) → Hurrengo bideoa automatikoki err
   <string name="morphe_hide_view_count_summary">"Mugak:
 • Shorts estanteek oraindik ikustaldi kopuruak erakutsi ditzakete
 • Ez dabil automotive diseinuarekin"</string>
+  <!-- 'View channel' should be translated using the same localized wording YouTube displays for the button.
+          This button appears under the account name at the top of the 'You' tab. -->
+  <string name="morphe_hide_view_channel_button_title">Ezkutatu \'Kanala ikusi\' botoia</string>
+  <!-- 'Visit channel' should be translated using the same localized wording YouTube displays for the button.
+          This button appears in the Subscriptions feed when a channel of the subscribed channels bar is selected. -->
+  <string name="morphe_hide_visit_channel_button_title">Ezkutatu \'Kanalera joan\' botoia</string>
+  <!-- 'Visit Community' should be translated using the same localized wording YouTube displays for the button.
+          This button appears in the Subscriptions feed when a channel of the subscribed channels bar is selected. -->
+  <string name="morphe_hide_visit_community_button_title">Ezkutatu \'Komunitatera joan\' botoia</string>
   <string name="morphe_hide_web_search_results_title">Ezkutatu web bilaketen emaitzak</string>
   <string name="morphe_hide_web_search_results_summary">Bilaketa emaitzetako \'Webeko emaitza\' atala ezkutatzen du</string>
   <string name="morphe_hide_you_may_like_section_title">Ezkutatu \'Agian gustatuko zaizu\' atala</string>
@@ -1947,6 +1964,14 @@ Zerrenda GitHub-etik deskargatzen da eta bideoak zure gailuan iragazten dira"</s
   <string name="morphe_remove_background_playback_restrictions_title">Kendu atzeko planoan erreproduzitzeko mugak</string>
   <string name="morphe_remove_background_playback_restrictions_ai_hint">Audioa jarrai erreproduzi pantaila txututa, telefonoa blokeatuta edo beste aplikazio batera aldatzean helpline</string>
   <string name="morphe_shorts_disable_background_playback_title">Desaktibatu atzeko planoko erreprodukzioa</string>
+  <!-- misc.dailylimit.dailyVideoLimitPatch -->
+  <string name="morphe_daily_video_limit_screen_title">Bideoen muga egunerokoa</string>
+  <string name="morphe_daily_video_limit_screen_summary">Ezkutatu Hazkundea eta Harpidetzak feed-ak eguneko bideo kopuru bat ikusi ondoren</string>
+  <string name="morphe_daily_video_limit_enabled_title">Gaitu bideoen muga egunerokoa</string>
+  <string name="morphe_daily_video_limit_enabled_summary">Hazkundea eta Harpidetzak feed-ak ezkutatzen dira eguneroko limitea lortu behin. Feed-ean bakarrik erreproduzitzen diren bideoak ez dira kontatzen</string>
+  <string name="morphe_daily_video_limit_max_title">Bideo gehien eguneko</string>
+  <string name="morphe_daily_video_limit_max_summary">Eguneko bideo unikalen kopuru maximoa feed-ak ezkutatu aurretik. Gauerdian automatikoki berreskuratzen da</string>
+  <string name="morphe_daily_video_limit_reached_message">Bideoen eguneroko limitea lortua da (%1$s / %2$s)</string>
   <!-- misc.debugging.enableDebuggingPatch -->
   <string name="morphe_debug_save_push_notifications_title">Gorde push jakinarazpenak</string>
   <string name="morphe_debug_save_push_notifications_summary">Jakinarazpen push jasotuak aplikazioaren datuen fitxamen batean gordetzen ditu. Fitxamenak informazio pribatua izan dezake, jakinarazpen testuak eta kanalen izenak adibidez</string>
@@ -1989,6 +2014,7 @@ Zerrenda GitHub-etik deskargatzen da eta bideoak zure gailuan iragazten dira"</s
   <string name="morphe_ghost_play_screen_title">Ghost modua</string>
   <string name="morphe_ghost_play_screen_ai_hint">Inkognito modu sailkatua, zure ikusketak historiadan eta feed-eko iradokizunetan ez agertzeko</string>
   <string name="morphe_ghost_play_screen_summary">Ikusi bideoak ikusimenduen historian edo gomendapenetan eragin gabe</string>
+  <string name="morphe_ghost_play_already_saved_to_history_toast">YouTube-ren ikusi-historiaan gorduta dagoすでに</string>
   <string name="morphe_ghost_play_anonymize_requests_title">Erreproduzketa eskaerak anonimotu</string>
   <string name="morphe_ghost_play_anonymize_requests_summary">Kontu-headerrak kendu ghost erreproduzketa eta ekitalde-eskaerei isolamendua sendotzeko. Adina mugatutako, kideentzako eta Premium ezaugarriak ez daude eskuragarri aktibatuta dagoen bitartean</string>
   <string name="morphe_ghost_play_auto_search_title">Bilaketako bideoak Ghost moduan automatikoki</string>
@@ -2048,6 +2074,8 @@ Zerrenda GitHub-etik deskargatzen da eta bideoak zure gailuan iragazten dira"</s
   <string name="morphe_ghost_play_history_limit_2000">2.000 bideo</string>
   <string name="morphe_ghost_play_history_limit_unlimited">Muga gabe</string>
   <string name="morphe_ghost_play_history_no_match">Ez da bideoik aurkitu Ghost lokaleko historian</string>
+  <string name="morphe_ghost_play_history_save_cd">Gorde YouTube-ren ikusi-historiaan</string>
+  <string name="morphe_ghost_play_history_saved_cd">YouTube-ren ikusi-historiaan gorduta</string>
   <string name="morphe_ghost_play_history_search_hint">Filtratu bideoaren izenaren edo kanalaren arabera…</string>
   <string name="morphe_ghost_play_history_subtitle_size">%s bideo (%s) · sakatu Ghost moduan berraktu kanggo, eutsi kentzeko</string>
   <string name="morphe_ghost_play_local_history_title">Ghost historiako tokiko datuak gordetu</string>
@@ -2059,19 +2087,31 @@ Zerrenda GitHub-etik deskargatzen da eta bideoak zure gailuan iragazten dira"</s
   <string name="morphe_ghost_play_mode_active_summary">Aktibatuta dagoenean, feed-etatik, bideo ذاتgutakoetatik edo bilaketetatik normalean irekitzen dituzun bideo guztiak Ghost moduan 재생atuko dira hiru-puntuen menua erabili gabe, eta bilaketak ez dira bilaketa historian gordetuko</string>
   <string name="morphe_ghost_play_persist_mode_title">Gogoratu Ghost modua berrestartuen artean</string>
   <string name="morphe_ghost_play_persist_mode_summary">Ghost modua aktibatuta mantentzen du YouTube itxi eta berriz ireki ondoren ere</string>
+  <string name="morphe_ghost_play_player_button_action_title">Atari botoiaren ekintza</string>
+  <string name="morphe_ghost_play_player_button_action_entry_toggle">Ghost modua aktibatu/desaktibatu</string>
+  <string name="morphe_ghost_play_player_button_action_entry_save">Gorde ikustaldi historian breastfeeding</string>
   <string name="morphe_ghost_play_player_button_title">Erakutsi \'Ghost\' moduaren botoia</string>
-  <string name="morphe_ghost_play_player_button_summary">Botoi bat erakutsi \'Ghost\' modua aktibatzeko/desaktibatzeko bideoatzailean (luze sakatu kontrol azkarretarako)</string>
+  <string name="morphe_ghost_play_player_button_summary">Ghost moduko botoi bat erakusten du bideo jfaithfulatzailean (luze sakatu kontrol aztekarrientzat)</string>
   <string name="morphe_ghost_play_quick_channel_count">%s kanal konfiguratuta</string>
   <string name="morphe_ghost_play_quick_channel_manage_btn">Zerrenda (%s)</string>
   <string name="morphe_ghost_play_quick_channel_state_off">Auto-ghost OFF kanala honentzat</string>
   <string name="morphe_ghost_play_quick_channel_state_on">Auto-ghost ON kanala honentzat</string>
+  <string name="morphe_ghost_play_quick_history_sub">%s bideo · jarraitu edo gorde YouTube-n</string>
+  <string name="morphe_ghost_play_quick_history_sub_signed_out">%s bideo · sakatu Ghost moduan jarraitzeko</string>
   <string name="morphe_ghost_play_quick_power_hint">Sakatu Ghost modua altxatzeko</string>
+  <string name="morphe_ghost_play_quick_save_btn">Gorde</string>
+  <string name="morphe_ghost_play_quick_save_history_title">Gorde ikustaldi historian</string>
+  <string name="morphe_ghost_play_quick_saved_btn">Gordeta ✓</string>
+  <string name="morphe_ghost_play_quick_saved_history_title">Ikustaldi historian gordeta</string>
+  <string name="morphe_ghost_play_quick_saving_btn">Gordetzen…</string>
   <string name="morphe_ghost_play_quick_timer_title">Ghost modua temporizatua</string>
   <string name="morphe_ghost_play_quick_timer_cancel_keep_on">Garbitu temporizadore (ON mantendu)</string>
   <string name="morphe_ghost_play_quick_timer_change">Aldatu denbora</string>
   <string name="morphe_ghost_play_quick_timer_running">Temporizadorea aktibo dago · %s min geratzen dira</string>
   <string name="morphe_ghost_play_quick_timer_running_sub">Amaitu zabaltzean normalean modu aktiboera itzultzen da automatikoki</string>
   <string name="morphe_ghost_play_quick_timer_sub">Sakatu iraupena aukeratzeko remercie</string>
+  <string name="morphe_ghost_play_save_to_history_failed_toast">Ezin izan da YouTube-en ikusi-historiassa gorde</string>
+  <string name="morphe_ghost_play_saved_to_history_toast">YouTube-en ikusi-historiassa gordeta da</string>
   <string name="morphe_ghost_play_session_off_toast">Ghost modua DESAKTIBATUTA — normaleko erreprodukzioan itzuli}</string>
   <string name="morphe_ghost_play_session_on_toast">Ghost moda AKTIBO — bideoei ez걔ieku egintza historiak edo gomendapenak</string>
   <string name="morphe_ghost_play_state_off">Itzalita</string>
@@ -2390,7 +2430,7 @@ Grabaketa automatikoa geldiarazten da inkognito moduan, kontuaren identitatea es
   <string name="morphe_custom_playback_speeds_parse_exception">Erreprodukzio abiadura pertsonalizatuak baliogabeak</string>
   <string name="morphe_custom_speed_menu_title">Erreprodukzio abiadura pertsonalizatuaren menua</string>
   <string name="morphe_enable_playback_audio_pitch_controls_title">Gaitu audio tonu kontrolak</string>
-  <string name="morphe_enable_playback_audio_pitch_controls_ai_hint">Ahotsak tonu altukoak edo txipmunkak dirudite azeleratu egiten direnean</string>
+  <string name="morphe_enable_playback_audio_pitch_controls_ai_hint">Ahotsak tonu altitudekoak edo chipmunk-ak bezalakoak dirudite abiadura handituenean</string>
   <string name="morphe_playback_audio_time_stretching_title">Audio denbora luzapena</string>
   <string name="morphe_playback_audio_time_stretching_summary">Abiadura eta tonua modu independentean ezartzea ahalbidetzen du, audio artefaktuak sor ditzake</string>
   <string name="morphe_restore_old_speed_menu_title">Berrezarri erreprodukzio abiadura menu zaharra</string>
@@ -2515,7 +2555,7 @@ Sakatu hemen OpenRouter.ai irekitzeko"</string>
   <string name="morphe_captions_about_community_ass_summary">ASS/SSA komunitateko trackek libass erabiltzen dute idatzitako estilo eta animazioetarako. Haien layoutak scripta jarraitzen du, itxurako kontrol normaleen ordez. Fontzik faltatzea emaitza alda ditzake. Liburutegi natiboak ezin badira kargatu, root instalazio batzuetan gertatzen den bezala, track hauek ez dira zerrendatzen.</string>
   <!-- misc.assistant.settingsAssistantPatch -->
   <string name="morphe_settings_assistant_hint">adib. Shorts ezkutatu, segmentu patrocinatuak saltatu, bideoen automatizazioa stopatu</string>
-  <string name="morphe_settings_assistant_offtopic_note">YouTube aplikazioa pertsonalizatzeko eta modifikatzeko arauak bakarrik aurkitzen ditut. Probatu \"Shorts ezkutatu\" edo \"segmentu patrocinatuak saltatu\" bezalako zerbait.</string>
+  <string name="morphe_settings_assistant_offtopic_note">YouTube aplikazioa pertsonalizatzeko eta modifikatzeko arauetan bakarrik aurkitzen dut. Probatu \"Shorts ezkutatu\" edo \"segmentu patrocinatuak saltatu\" bezalako zerbait.</string>
   <string name="morphe_youtube_builtin_appearance_title">Itxura</string>
   <string name="morphe_youtube_builtin_appearance_path">Konfigurazioa &gt; Oroharrizkoa &gt; Itxura</string>
   <string name="morphe_youtube_builtin_appearance_does">Tema argia edo iluna aukeratzen du, edo zure telefonoa jarraitzen du.</string>

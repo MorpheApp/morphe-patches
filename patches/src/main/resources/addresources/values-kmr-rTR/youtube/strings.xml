@@ -591,8 +591,6 @@ Ji bo rastkirina vê, 'Spoof video streams' çalak bike û 'Default client' bike
   <!-- layout.buttons.navigation.navigationBarPatch -->
   <string name="morphe_disable_auto_hide_navigation_bar_title">Veşartina otomatîk a barê navîgasyonê asteng bike</string>
   <string name="morphe_disable_auto_hide_navigation_bar_summary">Dema scroll dikî, barê navîgasyonê xuya dimîne</string>
-  <string name="morphe_disable_icon_only_navigation_buttons_title">Bişkojên navîgasyonê yên bê etîket neçalak bike</string>
-  <string name="morphe_disable_icon_only_navigation_buttons_summary">Bişkojên navîgasyonê bi etîketan nîşan dide, eger YouTube wan bê etîket bişîne</string>
   <string name="morphe_disable_toolbar_navigation_tabs_title">Tabên navîgasyonê yên toolbarê neçalak bike</string>
   <string name="morphe_disable_toolbar_navigation_tabs_summary">Subscriptions di barê navîgasyonê de nîşan dide, heke YouTube wê bike tabek li serê Home</string>
   <!-- 'Home' should be translated using the same localized wording YouTube displays for the tab. -->
@@ -831,10 +829,16 @@ Discovery tenê ID-ya vîdyoyê dişîne, ne kûkiyên YouTube an agahiyên hesa
   <string name="morphe_caption_appearance_edge_group">Kenarê nivîsê</string>
   <string name="morphe_caption_appearance_inherit">Werbigire</string>
   <string name="morphe_caption_appearance_default">Bixweber</string>
+  <string name="morphe_caption_appearance_color_auto">Otomatîk</string>
   <string name="morphe_caption_appearance_sans_serif">Sans serif</string>
   <string name="morphe_caption_appearance_serif">Serif</string>
   <string name="morphe_caption_appearance_monospace">Monospace</string>
   <string name="morphe_caption_appearance_condensed">Kondensê</string>
+  <string name="morphe_caption_appearance_custom_font_remove_hint">Ji bo jêbirina fontê, dirêj bitikîne</string>
+  <string name="morphe_caption_appearance_custom_font_remove_title">%s jê bibe?</string>
+  <string name="morphe_caption_appearance_custom_font_remove_message">Vê fontê ji hemû profîlên captionan jê bibe? Profîlên ku vê bikar tînin, dê fonta default bikar bînin.</string>
+  <string name="morphe_caption_appearance_custom_font_remove_failed">Font nehat jêbirin.</string>
+  <string name="morphe_caption_appearance_custom_font_invalid">Font nehat barkirin. Dosyeyekî TTF an OTF êleya hilbijêre.</string>
   <string name="morphe_caption_appearance_hard_shadow">Sîbera dijwar</string>
   <string name="morphe_caption_appearance_soft_shadow">Sîbera nerm</string>
   <string name="morphe_caption_appearance_white">Spî</string>
@@ -1109,6 +1113,10 @@ Layouta otomotîvê
   <string name="morphe_enhanced_ambient_mode_dim_duration_summary">Ka ronahî heta çi demê tarik dimîne piştî ku xwendin raweste. Bi 0 tenê xwendin ronahiyê tarik dike, û her saniye piştî xwendin raweste ronahî vedigere</string>
   <string name="morphe_enhanced_ambient_mode_dim_while_scrolling_title">Tarikirinê dema xwendinê</string>
   <string name="morphe_enhanced_ambient_mode_dim_while_scrolling_summary">Dema rûpel tê xwendin an dest lê tê xistin, ronahiyê tarik dike</string>
+  <string name="morphe_enhanced_ambient_mode_placement_title">Ronahiyê nîşan bide li</string>
+  <string name="morphe_enhanced_ambient_mode_placement_entry_1">Rûpela temaşe û tam-ekran</string>
+  <string name="morphe_enhanced_ambient_mode_placement_entry_2">Tenê rûpela temaşê</string>
+  <string name="morphe_enhanced_ambient_mode_placement_entry_3">Tenê tam-ekran</string>
   <string name="morphe_enhanced_ambient_mode_readable_text_title">Têkst xwendinê hêsan bihêle</string>
   <string name="morphe_enhanced_ambient_mode_readable_text_summary">Ronahiya vîdyoyên ronî kêm dike da ku têksta li ser rûpelê xwendinê hêsan be</string>
   <string name="morphe_enhanced_ambient_mode_smoothing_title">Hêmiya ronahiyê</string>
@@ -1246,6 +1254,15 @@ Settings → Playback (or Autoplay) → Autoplay next video"</string>
   <string name="morphe_hide_view_count_summary">"Sînorkirin:
 • Refên Shorts dibe ku hîn jî hejmarên temaşeyan nîşan bidin
 • Li ser layouta otomobîlê naxebite"</string>
+  <!-- 'View channel' should be translated using the same localized wording YouTube displays for the button.
+          This button appears under the account name at the top of the 'You' tab. -->
+  <string name="morphe_hide_view_channel_button_title">Bişkoja \'Kanalê bibîne\' veşêre</string>
+  <!-- 'Visit channel' should be translated using the same localized wording YouTube displays for the button.
+          This button appears in the Subscriptions feed when a channel of the subscribed channels bar is selected. -->
+  <string name="morphe_hide_visit_channel_button_title">Bişkoja \'Serdana kanalê bike\' veşêre</string>
+  <!-- 'Visit Community' should be translated using the same localized wording YouTube displays for the button.
+          This button appears in the Subscriptions feed when a channel of the subscribed channels bar is selected. -->
+  <string name="morphe_hide_visit_community_button_title">Bişkoja \'Serdana Civakê bike\' veşêre</string>
   <string name="morphe_hide_web_search_results_title">Mijarên lêgerîna webê veşêrin</string>
   <string name="morphe_hide_web_search_results_summary">Beşa \'Result from the web\' ji encamên lêgerînê veşêre</string>
   <string name="morphe_hide_you_may_like_section_title">Beşa \'You may like\' veşêre</string>
@@ -1947,6 +1964,14 @@ Lîste ji GitHub tê daxistin û vîdyoyên li ser cîhaza te têne fîltrekirin
   <string name="morphe_remove_background_playback_restrictions_title">Sînorkirinên lîstina di paşberê de rake</string>
   <string name="morphe_remove_background_playback_restrictions_ai_hint">Deng bi berdewamî bileyî, gava ekran girtî be, telefon qul be, an piştî ku tu derbasî aplikasyoneke din bibe</string>
   <string name="morphe_shorts_disable_background_playback_title">Lîstina di paşberê de asteng bike</string>
+  <!-- misc.dailylimit.dailyVideoLimitPatch -->
+  <string name="morphe_daily_video_limit_screen_title">Sînorê vîdyoyên rojane</string>
+  <string name="morphe_daily_video_limit_screen_summary">Piştî ku hejmarek vîdyoyan di rojekê de hatin temaşekirin, fîdên Sêrikeftinê û Aboneman veşêre</string>
+  <string name="morphe_daily_video_limit_enabled_title">Sînorê vîdyoyên rojane çalak bike</string>
+  <string name="morphe_daily_video_limit_enabled_summary">Gava sînorê rojane tê gihîştin, fîdên Sêrikeftinê û Aboneman tên veşartin. Vîdyoyên ku tenê di fîdê de lê didin nayên jimartin</string>
+  <string name="morphe_daily_video_limit_max_title">Herî zêde vîdyoyên di rojê de</string>
+  <string name="morphe_daily_video_limit_max_summary">Hejmara herî zêde ya vîdyoyên cuda yên ku di rojê de werin temaşe kirin berî veşartina feedan. Di nîvê şevê de bi xwe ve tê nuhandin</string>
+  <string name="morphe_daily_video_limit_reached_message">Sînorê rojane yê vîdyoyan gihîşt (%1$s / %2$s)</string>
   <!-- misc.debugging.enableDebuggingPatch -->
   <string name="morphe_debug_save_push_notifications_title">Agahdariyên push biparêze</string>
   <string name="morphe_debug_save_push_notifications_summary">Agahdariyên push yên hatine girtin di fayleyekê de di daneyên aplikasyonê de diparêze. Fayle dikare agahiyên taybet, wekî nivîsên agahdariyê û navên kanal, beşdar bike</string>
@@ -1989,6 +2014,7 @@ Lîste ji GitHub tê daxistin û vîdyoyên li ser cîhaza te têne fîltrekirin
   <string name="morphe_ghost_play_screen_title">Moda hayalet</string>
   <string name="morphe_ghost_play_screen_ai_hint">Lîstina taybet a incognito ku temaşeya te ji dîroka temaşeyê û pêşniyarên feedê dûr dihele</string>
   <string name="morphe_ghost_play_screen_summary">Vîdyoyan bêyî ku bandorekê li dîroka temaşehiyê an pêşniyaran bikin temaşe bike</string>
+  <string name="morphe_ghost_play_already_saved_to_history_toast">Hêj hat savekirin di dîroka temaşeyê ya YouTube de</string>
   <string name="morphe_ghost_play_anonymize_requests_title">Daxwazên lîstina anonîm bike</string>
   <string name="morphe_ghost_play_anonymize_requests_summary">Sernavên hesabê ji daxwazên lîstina ghost û bûyereyan radike ji bo îzolasyoneke xurtir. Dema ev yek aktîf be, taybetmendiyên bi sînorkirina temenî, tenê ji bo endaman û Premium bernivîs nebûn</string>
   <string name="morphe_ghost_play_auto_search_title">Vîdyoyên ji Lêgerînê bi otomatîkî bibe ghost</string>
@@ -2048,6 +2074,8 @@ Lîste ji GitHub tê daxistin û vîdyoyên li ser cîhaza te têne fîltrekirin
   <string name="morphe_ghost_play_history_limit_2000">2,000 vîdyo</string>
   <string name="morphe_ghost_play_history_limit_unlimited">Bêsîn</string>
   <string name="morphe_ghost_play_history_no_match">Di dîroka Ghost a lokal de tu vîdyoyên guncav tune ne</string>
+  <string name="morphe_ghost_play_history_save_cd">Di dîroka temaşeyê ya YouTube de save bike</string>
+  <string name="morphe_ghost_play_history_saved_cd">Di dîroka temaşeyê ya YouTube de hat savekirin</string>
   <string name="morphe_ghost_play_history_search_hint">Bi navê vîdyoyê an kanalê fîltre bike…</string>
   <string name="morphe_ghost_play_history_subtitle_size">%s vîdyoyan (%s) · bitikîne da ku di moda Ghost de berdewam bike, bihêle da ku jê bibe</string>
   <string name="morphe_ghost_play_local_history_title">Dîroka Ghost a lokal biparêze</string>
@@ -2059,19 +2087,31 @@ Lîste ji GitHub tê daxistin û vîdyoyên li ser cîhaza te têne fîltrekirin
   <string name="morphe_ghost_play_mode_active_summary">Gava VEYE, her vîdyoya ku tu bi rengekî asayî ji feedan, vîdyoyên peywendîdar an lêgerînê vekî, bêyî bikaranîna menyuya sê-xalan di moda Ghost de dilîze, û lêgerîn nayên tomar kirin di dîroka lêgerînê de</string>
   <string name="morphe_ghost_play_persist_mode_title">Moda Ghost di destpêkên nû de bîr bike</string>
   <string name="morphe_ghost_play_persist_mode_summary">Moda Ghost VE dihele, heta piştî girtin û vekirina YouTube</string>
+  <string name="morphe_ghost_play_player_button_action_title">Çalakiya bişkoja player</string>
+  <string name="morphe_ghost_play_player_button_action_entry_toggle">Moda Ghost veguherîne</string>
+  <string name="morphe_ghost_play_player_button_action_entry_save">Di dîroka temaşeyê de save bike</string>
   <string name="morphe_ghost_play_player_button_title">Bişkoja moda Ghost nîşan bide</string>
-  <string name="morphe_ghost_play_player_button_summary">Bişkojeka guhertina moda Ghost di deryayê vîdyoyan de nîşan dide (bi pesênê dirêj ji bo kontrolên xira)</string>
+  <string name="morphe_ghost_play_player_button_summary">Bişopîne bişopîne butikekî moda Ghost di playerê vîdyoyan de (bi guhertina dirêj ji bo kontrolên bilez)</string>
   <string name="morphe_ghost_play_quick_channel_count">%s kanal hatin konfîgurkirin</string>
   <string name="morphe_ghost_play_quick_channel_manage_btn">Lîst (%s)</string>
   <string name="morphe_ghost_play_quick_channel_state_off">Auto-ghost ji bo vê kanalê GIRTÎ ye</string>
   <string name="morphe_ghost_play_quick_channel_state_on">Auto-ghost ji bo vê kanalê VE ye</string>
+  <string name="morphe_ghost_play_quick_history_sub">%s vîdyo · berdewam bike an jî li YouTube save bike</string>
+  <string name="morphe_ghost_play_quick_history_sub_signed_out">%s vîdyo · bitikîne da ku di moda Ghost de berdewam bike</string>
   <string name="morphe_ghost_play_quick_power_hint">Ji bo guhertina Moda hayalet bitikîne</string>
+  <string name="morphe_ghost_play_quick_save_btn">Tomar bike</string>
+  <string name="morphe_ghost_play_quick_save_history_title">Di dîroka temaşeyê de save bike</string>
+  <string name="morphe_ghost_play_quick_saved_btn">Tomarkirî ✓</string>
+  <string name="morphe_ghost_play_quick_saved_history_title">Di dîroka temaşeyê de hat save kirin</string>
+  <string name="morphe_ghost_play_quick_saving_btn">Tê hilanîn…</string>
   <string name="morphe_ghost_play_quick_timer_title">Moda Ghost a demkirî</string>
   <string name="morphe_ghost_play_quick_timer_cancel_keep_on">Tîmerê paqij bike (VE bihêle)</string>
   <string name="morphe_ghost_play_quick_timer_change">Demê biguherîne</string>
   <string name="morphe_ghost_play_quick_timer_running">Tîmer çalak e · %s xulek mayî</string>
   <string name="morphe_ghost_play_quick_timer_running_sub">Dema bi dawî bibe, bi xwe ve digere moda normal</string>
   <string name="morphe_ghost_play_quick_timer_sub">Ji bo hilbijartina demê bitikîne</string>
+  <string name="morphe_ghost_play_save_to_history_failed_toast">Nexweşiya savekirinê ya dîroka temaşekirina YouTubeê pêçûn</string>
+  <string name="morphe_ghost_play_saved_to_history_toast">Di dîroka temaşekirina YouTubeê de hat savekirin</string>
   <string name="morphe_ghost_play_session_off_toast">Moda hayalet GIRTÎ — vegera lîstina asayî</string>
   <string name="morphe_ghost_play_session_on_toast">Moda hayalet VEKIRÎ — vîdyoyên we bandoreka wan li ser dîrokê an pêşniyaran nîn e</string>
   <string name="morphe_ghost_play_state_off">Girtî</string>
@@ -2390,7 +2430,7 @@ Tomarkirina otomatîk di incognito de, gava nasnameya hesabê tune be, an gava h
   <string name="morphe_custom_playback_speeds_parse_exception">Lezên lêxistinê yên xwerêz nederbasdar in</string>
   <string name="morphe_custom_speed_menu_title">Menûya leza lêxistinê ya xwerêz</string>
   <string name="morphe_enable_playback_audio_pitch_controls_title">Kontrolên tonê dengê çalak bike</string>
-  <string name="morphe_enable_playback_audio_pitch_controls_ai_hint">Dema ku zû dibin, dengên dengdanê bilind dibin an wek chipmunkan dibin</string>
+  <string name="morphe_enable_playback_audio_pitch_controls_ai_hint">Deng bi lezbûnî bilind dibin an jî wekî chipmunkan deng dikin</string>
   <string name="morphe_playback_audio_time_stretching_title">Dirêjkirina demê ya dengê</string>
   <string name="morphe_playback_audio_time_stretching_summary">Lez û ton bi serbixwe têne danîn, dibe ku pirsgirêkên dengî çêbibin</string>
   <string name="morphe_restore_old_speed_menu_title">Menûya leza kevn vegerîne</string>
@@ -2515,7 +2555,7 @@ Ji bo vekirina OpenRouter.ai vê bitikîne"</string>
   <string name="morphe_captions_about_community_ass_summary">Rêyên civakê yên ASS/SSA ji bo şêwaz û animateyên nivîsî libassê bikar tînin. Layouta wan li şûmê kontrolên asayî yên xuyandinê, li gorî skriptê ye. Fontên winda dibe ku encamê biguherînin. Ger librariyên xwerûyî nekarin bên barkirin, wekî di hin sazkirinên root de, ev rêyên civakê nayên listkirin.</string>
   <!-- misc.assistant.settingsAssistantPatch -->
   <string name="morphe_settings_assistant_hint">mînak: Shorts veşêre, beşên sponsorî bipêre, autoplaykirina vîdyoyan rawestîne</string>
-  <string name="morphe_settings_assistant_offtopic_note">Ez tenê mîhengên ji bo customization û modkirina app-a YouTube dîtin. Tişteyekî mîna \"Shorts veşêre\" an \"beşên sponsorî bipêre\" biceribe.</string>
+  <string name="morphe_settings_assistant_offtopic_note">Ez tenê mîhengên ji bo kişandina û modkirina appa YouTubeê dibînim. Tiştekî wekî \"hide Shorts\" an \"skip sponsored segments\" biceribîne.</string>
   <string name="morphe_youtube_builtin_appearance_title">Xuyanî</string>
   <string name="morphe_youtube_builtin_appearance_path">Mîheng &gt; Giştî &gt; Mezheb</string>
   <string name="morphe_youtube_builtin_appearance_does">Temeyeke ron an tarî dibêxe, an jî li gorî telefona we be.</string>

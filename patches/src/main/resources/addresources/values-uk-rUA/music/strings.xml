@@ -572,12 +572,12 @@ Second \"item\" text"</string>
   <string name="morphe_music_yandex_music_video_shot_summary">Показує відеокадр Yandex Music як фон плеєра, якщо він є. Доступно не в усіх країнах</string>
   <string name="morphe_music_artwork_background_brightness_title">Яскравість фонового відео</string>
   <string name="morphe_music_apple_music_artwork_title">Анімована обкладинка Apple Music</string>
-  <string name="morphe_music_apple_music_artwork_summary">Відображає анімовану обкладинку альбому Apple Music у плеєрі, якщо вона є у альбому</string>
+  <string name="morphe_music_apple_music_artwork_summary">Показує анімовану обкладинку альбому Apple Music у плеєрі, якщо альбом її має</string>
   <string name="morphe_music_animated_artwork_priority_title">Пріоритетна обкладинка</string>
   <string name="morphe_music_animated_artwork_priority_entry_spotify_canvas">Spotify Canvas</string>
   <string name="morphe_music_animated_artwork_priority_entry_apple_music">Apple Music</string>
-  <string name="morphe_music_animated_artwork_priority_entry_yandex_music">Яндекс Музика</string>
-  <string name="morphe_music_animated_artwork_about_summary">&lt;b&gt;Spotify Canvas&lt;/b&gt;&lt;br&gt;Відображає зациклене відео Canvas як фон плеєра. Використовує ваш токен Spotify, так само як і тексти пісень Spotify.&lt;br&gt;&lt;br&gt;&lt;b&gt;Обкладинка Apple Music&lt;/b&gt;&lt;br&gt;Відображає анімовану обкладинку альбому поверх обкладинки плеєра.&lt;br&gt;&lt;br&gt;&lt;b&gt;Відеокадри Yandex Music&lt;/b&gt;&lt;br&gt;Відображає зациклений відеокадр як фон плеєра. Обліковий запис не потрібен, але Yandex Music доступна не в усіх країнах.&lt;br&gt;&lt;br&gt;&lt;b&gt;Пріоритетна обкладинка&lt;/b&gt;&lt;br&gt;Якщо увімкнено кілька варіантів, пріоритетна обкладинка використовується, коли вона є у пісні. Анімована обкладинка не відображається, поки плеєр показує відео.&lt;br&gt;&lt;br&gt;&lt;b&gt;Відмова від відповідальності&lt;/b&gt;&lt;br&gt;Spotify Canvas використовує неофіційний Spotify API з вашим обліковим записом Spotify. Використовуйте його з обережністю.</string>
+  <string name="morphe_music_animated_artwork_priority_entry_yandex_music">Yandex Music</string>
+  <string name="morphe_music_animated_artwork_about_summary">&lt;b&gt;Spotify Canvas&lt;/b&gt;&lt;br&gt;Показує зациклене відео Canvas як фон плеєра. Використовує ваш токен Spotify, так само як і тексти пісень Spotify.&lt;br&gt;&lt;br&gt;&lt;b&gt;Обкладинка Apple Music&lt;/b&gt;&lt;br&gt;Показує анімовану обкладинку альбому поверх обкладинки плеєра.&lt;br&gt;&lt;br&gt;&lt;b&gt;Відеокадри Yandex Music&lt;/b&gt;&lt;br&gt;Показує зациклений відеокадр як фон плеєра. Обліковий запис не потрібен, але Yandex Music доступна не в усіх країнах.&lt;br&gt;&lt;br&gt;&lt;b&gt;Пріоритетна обкладинка&lt;/b&gt;&lt;br&gt;Якщо увімкнено кілька варіантів, пріоритетна обкладинка використовується, коли вона є в пісні. Анімована обкладинка не показується, поки плеєр показує відео.&lt;br&gt;&lt;br&gt;&lt;b&gt;Відмова від відповідальності&lt;/b&gt;&lt;br&gt;Spotify Canvas використовує неофіційний Spotify API з вашим обліковим записом Spotify. Використовуйте його з обережністю.</string>
   <!-- layout.lyrics.lyricsPatch -->
   <string name="morphe_music_lyrics_device_unavailable">Тексти пісень недоступні для цього файлу на пристрої.</string>
   <string name="morphe_music_lyrics_enabled_title">Використовувати сторонні тексти пісень</string>
@@ -675,16 +675,16 @@ Second \"item\" text"</string>
   <string name="morphe_music_apple_music_token_toast_cleared">Apple Music: media-user-token очищено</string>
   <string name="morphe_music_apple_music_token_toast_invalid">Apple Music: недійсний media-user-token - перевірте і спробуйте ще раз</string>
   <string name="morphe_music_spotify_token_title">Spotify SpDc</string>
-  <string name="morphe_music_spotify_token_dialog_instruction">"Натисніть \"Увійти\", щоб увійти в Spotify, або вставте cookie sp_dc зі Spotify.
+  <string name="morphe_music_spotify_token_dialog_instruction">"Натисніть \"Увійти\", щоб увійти в Spotify, або вставте файл cookie sp_dc зі Spotify.
 
-Кроки для вставки cookie:
+Кроки для вставки файлу cookie:
 1. Увійдіть на open.spotify.com
-2. Відкрийте DevTools $\to$ Application $\to$ Cookies $\to$ open.spotify.com
+2. Відкрийте DevTools → Application → Cookies → open.spotify.com
 3. Скопіюйте значення \"sp_dc\""</string>
   <string name="morphe_music_spotify_login_title">Увійти в Spotify</string>
-  <string name="morphe_music_spotify_login_confirm">"Сторінка входу в Spotify відкривається в цьому застосунку, а кукі sp_dc зберігається після того, як ви увійшли в систему.
+  <string name="morphe_music_spotify_login_confirm">"Сторінка входу в Spotify відкривається в цьому застосунку, а файл cookie sp_dc зберігається після входу.
 
-Використання облікового запису Spotify таким чином не підтримується умовами використання Spotify, і Spotify може заблокувати або вимкнути цей обліковий запис.
+Використання облікового запису Spotify таким чином суперечить умовам використання Spotify, і Spotify може заблокувати або вимкнути цей обліковий запис.
 
 Увійдіть за допомогою електронної пошти та пароля або коду входу. Вхід через Google, Facebook або Apple тут може не працювати."</string>
   <string name="morphe_music_spotify_token_toast_saved">Spotify: sp_dc збережено</string>
@@ -695,10 +695,10 @@ Second \"item\" text"</string>
   <string name="morphe_music_spicylyrics_key_title">Клієнтський ключ Spicy Lyrics</string>
   <string name="morphe_music_spicylyrics_key_dialog_instruction">"Додайте Morphe з каталогу застосунків Spicy Lyrics, після чого вставте отриманий клієнтський ключ.
 
-Використовуйте публічний ключ (sl_pk_...). Ніколи не вводьте секретний ключ (sl_sk_...) — секретні ключі мають зберігатися на сервері."</string>
+Використовуйте публічний ключ (sl_pk_...). Ніколи не вводьте секретний ключ (sl_sk_...) - секретні ключі мають зберігатися на сервері."</string>
   <string name="morphe_music_spicylyrics_key_toast_saved">Spicy Lyrics: клієнтський ключ збережено</string>
   <string name="morphe_music_spicylyrics_key_toast_cleared">Spicy Lyrics: клієнтський ключ очищено</string>
-  <string name="morphe_music_spicylyrics_key_toast_invalid">Spicy Lyrics: неправильний ключ клієнта — використовуйте публічний ключ, що починається з sl_pk_</string>
+  <string name="morphe_music_spicylyrics_key_toast_invalid">Spicy Lyrics: недійсний клієнтський ключ - використовуйте публічний ключ, що починається з sl_pk_</string>
   <string name="morphe_music_spicylyrics_key_optional_hint">Ключ необов\'язковий. Без нього як резервний варіант буде використано RMM Revival</string>
   <string name="morphe_music_deezer_arl_title">Deezer ARL</string>
   <string name="morphe_music_deezer_arl_dialog_instruction">"Вставте cookie arl із Deezer.
@@ -850,7 +850,7 @@ Second \"item\" text"</string>
   <string name="morphe_music_lyrics_local_romanization_dict_unidict">Китайські та кантонські ієрогліфи (UniDict, ~8 МБ)</string>
   <string name="morphe_music_lyrics_local_romanization_dict_chinese">Китайські слова (pinyin-pro, ~17 МБ)</string>
   <string name="morphe_music_lyrics_local_romanization_dict_jieba">Сегментація китайських слів (jieba, ~5 МБ)</string>
-  <string name="morphe_music_lyrics_local_romanization_dict_cldr">Транслітерація грецькою, слов\'янською кирилицею (вкл. російську, українську, болгарську, сербську, білоруську, македонську), грузинською, вірменською, івритом, арабською, амхарською, сирійською та дев\'ятьма індійськими письменами (деванагарі, бенгальською, гуджаратською, гурмукхі, каннада, малаялам, орія, тамільською, телугу); необов\'язковий стиль читання BGN/PCGN (CLDR, ~0,5 МБ)</string>
+  <string name="morphe_music_lyrics_local_romanization_dict_cldr">Транслітерація грецькою, слов\'янською кирилицею (зокрема російську, українську, болгарську, сербську, білоруську, македонську), грузинською, вірменською, івритом, арабською, амхарською, сирійською та дев\'ятьма індійськими письменами (деванагарі, бенгальською, гуджаратською, гурмукхі, каннада, малаялам, орія, тамільською, телугу); необов\'язковий стиль читання BGN/PCGN (CLDR, ~0,5 МБ)</string>
   <string name="morphe_music_lyrics_local_romanization_dict_stopwords_iso">Стоп-слова ISO: службові слова для 58 мов, що використовуються в хмарі слів (~0,2 МБ)</string>
   <string name="morphe_music_lyrics_local_romanization_dict_proper_nouns">Власні назви: імена людей, назви місць та організацій у 400+ мовах, що використовуються в хмарі слів (~68 МБ)</string>
   <string name="morphe_music_lyrics_local_romanization_dict_thai">Тайські слова для локальної сегментації + RTGS (PyThaiNLP words_th, ~1 МБ)</string>
@@ -868,10 +868,15 @@ Second \"item\" text"</string>
   <string name="morphe_music_lyrics_word_sync_title">Підсвічувати синхронізовані слова або склади</string>
   <string name="morphe_music_lyrics_word_sync_summary">Надавати пріоритет тексту пісні по словах, коли доступно. Якщо текст пісні містить синхронізацію по словах, підсвічує кожне слово або склад у такт музиці</string>
   <string name="morphe_music_lyrics_word_animation_mode_title">Стиль виділення слів</string>
+  <string name="morphe_music_lyrics_word_anim_style_label">Стиль виділення слів</string>
   <string name="morphe_music_lyrics_word_anim_smooth">Плавний перехід і сяйво</string>
+  <string name="morphe_music_lyrics_word_anim_smooth_desc">М\'який градієнтний перехід із легким підйомом, масштабуванням і світінням для утримуваних слів</string>
   <string name="morphe_music_lyrics_word_anim_sharp">Різкий перехід</string>
+  <string name="morphe_music_lyrics_word_anim_sharp_desc">Прогресивний перехід через кожне слово з чіткою межею та без світіння</string>
   <string name="morphe_music_lyrics_word_anim_character">Межі символів</string>
+  <string name="morphe_music_lyrics_word_anim_character_desc">Підсвічує кожне слово або одиницю одразу після початку їхньої часової мітки</string>
   <string name="morphe_music_lyrics_word_anim_karaoke">Караоке</string>
+  <string name="morphe_music_lyrics_word_anim_karaoke_desc">Виділяє лише активне слово, знову приглушуючи попередні слова</string>
   <string name="morphe_music_lyrics_spring_scroll_title">Використовувати пружинну прокрутку</string>
   <string name="morphe_music_lyrics_spring_scroll_summary">Прокручує текст пісні з фізикою пружини та зміщує кожен рядок трохи пізніше за попередній. Вимкніть, щоб заощадити заряд батареї на повільних пристроях</string>
   <string name="morphe_music_lyrics_relax_scroll_title">Спокійна прокрутка</string>
@@ -890,10 +895,65 @@ Second \"item\" text"</string>
   <string name="morphe_music_lyrics_hide_played_summary">Приховати рядки тексту пісні над рядком, що зараз відтворюється</string>
   <string name="morphe_music_lyrics_hide_unplayed_title">Приховати ще не відтворені рядки тексту</string>
   <string name="morphe_music_lyrics_hide_unplayed_summary">Приховати рядки тексту пісні під рядком, що зараз відтворюється</string>
-  <string name="morphe_music_lyrics_dynamic_background_title">Динамічний фон</string>
-  <string name="morphe_music_lyrics_dynamic_background_summary">Показувати розмитий фон з обкладинки альбому за текстом пісні</string>
   <string name="morphe_music_lyrics_dynamic_background_animated_title">Анімувати динамічний фон</string>
   <string name="morphe_music_lyrics_dynamic_background_animated_summary">Рухати фон під час відтворення та пульсувати в такт музиці, якщо YouTube Music має дозвіл на мікрофон. Вимкніть для статичного фону, який менше споживає заряд батареї</string>
+  <string name="morphe_music_lyrics_panel_bg_title">Фон тексту пісні</string>
+  <string name="morphe_music_lyrics_panel_bg_summary">Налаштуйте типовий фон, динамічний фон, обкладинку альбому, однотонний колір або фото</string>
+  <string name="morphe_music_lyrics_panel_bg_style_label">Стиль фону</string>
+  <string name="morphe_music_lyrics_panel_bg_default">Типово (фон застосунку)</string>
+  <string name="morphe_music_lyrics_panel_bg_dynamic">Динамічний</string>
+  <string name="morphe_music_lyrics_panel_bg_default_hint">Використовує звичайний типовий фон YouTube Music без динамічного фону або власних нашарувань</string>
+  <string name="morphe_music_lyrics_panel_bg_cover_hint">Використовує обкладинку активного треку з темним нашаруванням для кращої читабельності тексту пісні</string>
+  <string name="morphe_music_lyrics_panel_bg_color_label">Колір фону</string>
+  <string name="morphe_music_lyrics_panel_bg_photo_label">Власне фото</string>
+  <string name="morphe_music_lyrics_panel_bg_photo_saved">Збережене власне фото готове</string>
+  <string name="morphe_music_lyrics_panel_bg_photo_empty">Фото не вибрано (буде використано \"Типово\")</string>
+  <string name="morphe_music_lyrics_panel_bg_choose_photo">Вибрати фото</string>
+  <string name="morphe_music_lyrics_panel_bg_photo_applied">Власне фонове фото для тексту пісні збережено</string>
+  <string name="morphe_music_lyrics_appearance_separate_title">Окремо для панелі та повноекранного режиму</string>
+  <string name="morphe_music_lyrics_bg_separate_summary">Використовувати різні стилі фону для панелі тексту пісні та повноекранного режиму</string>
+  <string name="morphe_music_lyrics_text_color_separate_summary">Використовувати різні кольори тексту для панелі тексту пісні та повноекранного режиму</string>
+  <string name="morphe_music_lyrics_surface_panel">Панель</string>
+  <string name="morphe_music_lyrics_surface_fullscreen">Повноекранний режим</string>
+  <string name="morphe_music_lyrics_surface_pair_summary">Панель: %1$s · Повноекранний режим: %2$s</string>
+  <string name="morphe_music_lyrics_panel_bg_scope_both_short">Обидва</string>
+  <string name="morphe_music_lyrics_panel_bg_dynamic_animated">Динамічний (анімований)</string>
+  <string name="morphe_music_lyrics_panel_bg_dynamic_static">Динамічний (статичний)</string>
+  <string name="morphe_music_lyrics_panel_bg_off">Вимкнено (типово для застосунку)</string>
+  <string name="morphe_music_lyrics_panel_bg_scope_both">Повноекранний режим і панель</string>
+  <string name="morphe_music_lyrics_text_color_title">Колір тексту пісні</string>
+  <string name="morphe_music_lyrics_text_color_summary">Налаштуйте колір тексту пісні для панелі та повноекранного режиму</string>
+  <string name="morphe_music_lyrics_text_color_swatch_label">Колір тексту</string>
+  <string name="morphe_music_lyrics_text_color_auto">Колір альбому</string>
+  <string name="morphe_music_lyrics_text_color_preset_1">Бурштиновий</string>
+  <string name="morphe_music_lyrics_text_color_preset_2">Кораловий</string>
+  <string name="morphe_music_lyrics_text_color_preset_3">М\'ятний</string>
+  <string name="morphe_music_lyrics_text_color_preset_4">Небесний</string>
+  <string name="morphe_music_lyrics_text_color_preset_5">Лавандовий</string>
+  <string name="morphe_music_lyrics_text_color_preset_6">Теплий білий</string>
+  <string name="morphe_music_lyrics_text_color_preset_7">Чорний</string>
+  <string name="morphe_music_lyrics_duet_colors_title">Кольори вокалу дуету</string>
+  <string name="morphe_music_lyrics_duet_colors_summary">Кольорове позначення співаків у дуетних треках (рядки v1, v2, v3+ та спільні)</string>
+  <string name="morphe_music_lyrics_duet_colors_toggle_title">Кольорове позначення співаків дуету</string>
+  <string name="morphe_music_lyrics_duet_colors_toggle_summary">Застосовується лише тоді, коли в пісні кілька співаків, щоб сольні треки зберігали звичайні кольори</string>
+  <string name="morphe_music_lyrics_duet_off">Вимк.</string>
+  <string name="morphe_music_lyrics_duet_on">Увімк.</string>
+  <string name="morphe_music_lyrics_duet_role_label">Співак</string>
+  <string name="morphe_music_lyrics_duet_color_label">Колір</string>
+  <string name="morphe_music_lyrics_duet_role_v1">Співак 1 (v1)</string>
+  <string name="morphe_music_lyrics_duet_role_v2">Співак 2 (v2)</string>
+  <string name="morphe_music_lyrics_duet_role_v3">Співак 3+ (v3+)</string>
+  <string name="morphe_music_lyrics_duet_role_group">Разом (v1000)</string>
+  <string name="morphe_music_lyrics_duet_preview_v1">Перший співак на головному вокалі</string>
+  <string name="morphe_music_lyrics_duet_preview_v2">Другий співак відповідає</string>
+  <string name="morphe_music_lyrics_duet_preview_v3">Лінія гармонії третього співака</string>
+  <string name="morphe_music_lyrics_duet_preview_group">Усі співають разом</string>
+  <string name="morphe_music_lyrics_duet_swap">Поміняти кольори співаків дуету</string>
+  <string name="morphe_music_lyrics_duet_swapped">Кольори співака 1 та співака 2 поміняно місцями</string>
+  <string name="morphe_music_lyrics_duet_restored">Відновлено типовий порядок співаків</string>
+  <string name="morphe_music_lyrics_preview_line_active">Поточний рядок тексту</string>
+  <string name="morphe_music_lyrics_preview_line_translation">Перекладений або допоміжний рядок</string>
+  <string name="morphe_music_lyrics_preview_line_next">Наступний рядок тексту пісні</string>
   <string name="morphe_music_lyrics_mediasession_title">Показувати текст пісні MediaSession на екрані блокування</string>
   <string name="morphe_music_lyrics_mediasession_summary">Показує поточний рядок на екрані блокування, в Android Auto та через Bluetooth</string>
   <string name="morphe_music_lyrics_miniplayer_title">Показувати текст пісні в міні плеєрі</string>
@@ -944,7 +1004,7 @@ Second \"item\" text"</string>
   <string name="morphe_music_lyrics_credit_line_regex_title">Маркери інформаційного рядка</string>
   <string name="morphe_music_lyrics_credit_line_regex_summary">Якщо тексти пісень неправильно відфільтровано вниз, налаштуйте або очистіть це. Маркери, розділені комами: рядки, що містять маркер, за яким іде двокрапка, показуються як інформація про авторів унизу. Залиште порожнім, щоб вимкнути</string>
   <string name="morphe_music_lyrics_force_capitalize_title">Нормалізація тексту</string>
-  <string name="morphe_music_lyrics_force_capitalize_summary">Нормалізує регістр літер у текстах пісень: перша літера кожного рядка, займенник \"Я\" та поширені латинські, кириличні та грецькі абревіатури, при цьому i.e./e.g./т.д./π.χ. залишаються в нижньому регістрі, а слова зі спеціальним змішаним регістром не змінюються</string>
+  <string name="morphe_music_lyrics_force_capitalize_summary">Нормалізує регістр літер у текстах пісень: перша літера кожного рядка, займенник \"I\" та поширені латинські, кириличні та грецькі абревіатури, водночас i.e./e.g./т.д./π.χ. залишаються в нижньому регістрі, а слова зі спеціальним змішаним регістром не змінюються</string>
   <string name="morphe_music_lyrics_strip_trailing_punctuation_title">Прибирати кінцеву пунктуацію</string>
   <string name="morphe_music_lyrics_strip_trailing_punctuation_summary">Прибирає крапки, коми, двокрапки та крапки з комою в кінці рядків тексту пісні. Знаки питання, знаки оклику, трикрапки, лапки та дужки залишаються</string>
   <string name="morphe_music_lyrics_han_form_title">Перетворення китайського письма</string>

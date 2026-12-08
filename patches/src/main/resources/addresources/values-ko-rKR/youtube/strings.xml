@@ -365,8 +365,8 @@ Second \"item\" text"</string>
   <string name="morphe_post_image_download_not_found">이 게시물에서 이미지를 찾을 수 없습니다</string>
   <string name="morphe_post_image_download_saved">%1$s 개의 이미지가 %2$s에 다운로드됨</string>
   <string name="morphe_post_image_download_saved_single">이미지가 %s에 다운로드됨</string>
-  <string name="morphe_post_image_download_started">%s 개의 이미지를 다운로드하는 중…</string>
-  <string name="morphe_post_image_download_started_single">이미지를 다운로드하는 중…</string>
+  <string name="morphe_post_image_download_started">%s 개의 이미지를 다운로드 중…</string>
+  <string name="morphe_post_image_download_started_single">이미지를 다운로드 중…</string>
   <!-- interaction.posttranslate.postTranslatePatch -->
   <string name="morphe_post_translate_title">게시물 번역</string>
   <string name="morphe_post_translate_summary">크리에이터 게시물을 번역할 수 있는 메뉴 항목을 추가합니다</string>
@@ -593,8 +593,6 @@ Second \"item\" text"</string>
   <!-- layout.buttons.navigation.navigationBarPatch -->
   <string name="morphe_disable_auto_hide_navigation_bar_title">하단바 자동 숨기기 비활성화하기</string>
   <string name="morphe_disable_auto_hide_navigation_bar_summary">피드에서 스크롤하는 경우에 하단바를 숨기지 않습니다</string>
-  <string name="morphe_disable_icon_only_navigation_buttons_title">라벨이 없는 하단바 버튼 비활성화하기</string>
-  <string name="morphe_disable_icon_only_navigation_buttons_summary">YouTube에서 라벨 없이 하단바 버튼을 보내는 경우 라벨이 있는 하단바 버튼을 표시합니다</string>
   <string name="morphe_disable_toolbar_navigation_tabs_title">툴바 탐색 탭 비활성화하기</string>
   <string name="morphe_disable_toolbar_navigation_tabs_summary">YouTube에서 구독 탭이 홈 화면 상단으로 이동한 경우, 구독 탭을 하단바에 표시합니다</string>
   <!-- 'Home' should be translated using the same localized wording YouTube displays for the tab. -->
@@ -833,10 +831,16 @@ Android 접근성 설정 및 게시자의 의도적인 배치가 우선 적용�
   <string name="morphe_caption_appearance_edge_group">텍스트 테두리</string>
   <string name="morphe_caption_appearance_inherit">상속</string>
   <string name="morphe_caption_appearance_default">기본값</string>
+  <string name="morphe_caption_appearance_color_auto">자동</string>
   <string name="morphe_caption_appearance_sans_serif">산세리프</string>
   <string name="morphe_caption_appearance_serif">세리프</string>
   <string name="morphe_caption_appearance_monospace">고정폭</string>
   <string name="morphe_caption_appearance_condensed">축소형</string>
+  <string name="morphe_caption_appearance_custom_font_remove_hint">길게 눌러 글꼴 제거</string>
+  <string name="morphe_caption_appearance_custom_font_remove_title">%s 제거?</string>
+  <string name="morphe_caption_appearance_custom_font_remove_message">모든 캡션 프로필에서 이 글꼴을 제거하시겠습니까? 이 글꼴을 사용하는 프로필은 기본 글꼴을 사용하게 됩니다.</string>
+  <string name="morphe_caption_appearance_custom_font_remove_failed">글꼴을 제거할 수 없습니다.</string>
+  <string name="morphe_caption_appearance_custom_font_invalid">글꼴을 불러올 수 없습니다. 유효한 TTF 또는 OTF 파일을 선택하세요.</string>
   <string name="morphe_caption_appearance_hard_shadow">하드 섀도우</string>
   <string name="morphe_caption_appearance_soft_shadow">부드러운 그림자</string>
   <string name="morphe_caption_appearance_white">하얀</string>
@@ -1110,6 +1114,10 @@ Android 접근성 설정 및 게시자의 의도적인 배치가 우선 적용�
   <string name="morphe_enhanced_ambient_mode_dim_duration_summary">스크롤이 멈춘 후 조명이 어두운 상태로 유지되는 시간입니다. 0으로 설정하면 스크롤하는 동안에만 조명이 어두워지며, 스크롤이 멈추는 즉시 원래 상태로 돌아옵니다</string>
   <string name="morphe_enhanced_ambient_mode_dim_while_scrolling_title">스크롤 중 어둡게 하기</string>
   <string name="morphe_enhanced_ambient_mode_dim_while_scrolling_summary">페이지를 스크롤하거나 터치하는 동안 조명을 어둡게 합니다</string>
+  <string name="morphe_enhanced_ambient_mode_placement_title">조명 표시 위치</string>
+  <string name="morphe_enhanced_ambient_mode_placement_entry_1">시청 페이지 및 전체 화면</string>
+  <string name="morphe_enhanced_ambient_mode_placement_entry_2">시청 페이지 전용</string>
+  <string name="morphe_enhanced_ambient_mode_placement_entry_3">전체 화면 전용</string>
   <string name="morphe_enhanced_ambient_mode_readable_text_title">텍스트 가독성 유지</string>
   <string name="morphe_enhanced_ambient_mode_readable_text_summary">밝은 동영상의 조명을 낮춰 페이지의 텍스트 가독성을 유지합니다</string>
   <string name="morphe_enhanced_ambient_mode_smoothing_title">조명 부드럽게 하기</string>
@@ -1247,6 +1255,15 @@ Android 접근성 설정 및 게시자의 의도적인 배치가 우선 적용�
   <string name="morphe_hide_view_count_summary">"제한 사항:
 • Shorts 선반에서 조회수가 계속 표시될 수 있습니다
 • 이 기능은 오토모티브 레이아웃에서 작동하지 않습니다"</string>
+  <!-- 'View channel' should be translated using the same localized wording YouTube displays for the button.
+          This button appears under the account name at the top of the 'You' tab. -->
+  <string name="morphe_hide_view_channel_button_title">\'채널 보기\' 버튼 숨기기</string>
+  <!-- 'Visit channel' should be translated using the same localized wording YouTube displays for the button.
+          This button appears in the Subscriptions feed when a channel of the subscribed channels bar is selected. -->
+  <string name="morphe_hide_visit_channel_button_title">\'채널 방문\' 버튼 숨기기</string>
+  <!-- 'Visit Community' should be translated using the same localized wording YouTube displays for the button.
+          This button appears in the Subscriptions feed when a channel of the subscribed channels bar is selected. -->
+  <string name="morphe_hide_visit_community_button_title">커뮤니티 방문 버튼 숨기기</string>
   <string name="morphe_hide_web_search_results_title">웹 검색 결과 숨기기</string>
   <string name="morphe_hide_web_search_results_summary">검색 결과에서 웹 검색 결과 섹션을 숨깁니다</string>
   <string name="morphe_hide_you_may_like_section_title">추천 콘텐츠 섹션 숨기기</string>
@@ -1948,6 +1965,14 @@ Android 접근성 설정 및 게시자의 의도적인 배치가 우선 적용�
   <string name="morphe_remove_background_playback_restrictions_title">백그라운드 재생 제한 제거하기</string>
   <string name="morphe_remove_background_playback_restrictions_ai_hint">화면이 꺼져 있거나, 휴대폰이 잠겨 있거나, 다른 앱으로 전환한 후에도 오디오를 계속 재생합니다</string>
   <string name="morphe_shorts_disable_background_playback_title">백그라운드 재생 비활성화하기</string>
+  <!-- misc.dailylimit.dailyVideoLimitPatch -->
+  <string name="morphe_daily_video_limit_screen_title">일일 동영상 한도</string>
+  <string name="morphe_daily_video_limit_screen_summary">하루에 일정 수의 동영상을 시청한 후 홈 및 구독 피드를 숨깁니다</string>
+  <string name="morphe_daily_video_limit_enabled_title">일일 동영상 한도 활성화</string>
+  <string name="morphe_daily_video_limit_enabled_summary">일일 한도에 도달하면 홈 및 구독 피드가 숨겨집니다. 피드에서만 재생되는 동영상은 포함되지 않습니다</string>
+  <string name="morphe_daily_video_limit_max_title">일일 최대 동영상 수</string>
+  <string name="morphe_daily_video_limit_max_summary">피드를 숨기기 전까지 하루에 시청할 수 있는 고유 동영상의 최대 개수입니다. 자정에 자동으로 초기화됩니다</string>
+  <string name="morphe_daily_video_limit_reached_message">일일 동영상 제한에 도달했습니다 (%1$s / %2$s)</string>
   <!-- misc.debugging.enableDebuggingPatch -->
   <string name="morphe_debug_save_push_notifications_title">푸시 알림 저장</string>
   <string name="morphe_debug_save_push_notifications_summary">수신된 푸시 알림을 앱 데이터의 파일로 저장합니다. 파일에는 알림 텍스트 및 채널 이름과 같은 개인 정보가 포함될 수 있습니다</string>
@@ -1990,6 +2015,7 @@ Android 접근성 설정 및 게시자의 의도적인 배치가 우선 적용�
   <string name="morphe_ghost_play_screen_title">고스트 모드</string>
   <string name="morphe_ghost_play_screen_ai_hint">시청 기록 및 피드 추천에 남지 않는 프라이빗 시크릿 재생입니다</string>
   <string name="morphe_ghost_play_screen_summary">시청 기록이나 추천에 영향을 주지 않고 동영상 시청</string>
+  <string name="morphe_ghost_play_already_saved_to_history_toast">이미 YouTube 시청 기록에 저장되었습니다</string>
   <string name="morphe_ghost_play_anonymize_requests_title">재생 요청 익명화</string>
   <string name="morphe_ghost_play_anonymize_requests_summary">더 강력한 격리를 위해 Ghost 재생 및 이벤트 요청에서 계정 헤더를 제거합니다. 활성화된 동안에는 연령 제한, 멤버 전용 및 Premium 기능을 사용할 수 없습니다</string>
   <string name="morphe_ghost_play_auto_search_title">검색 결과 동영상 자동 고스트 모드</string>
@@ -2049,6 +2075,8 @@ Android 접근성 설정 및 게시자의 의도적인 배치가 우선 적용�
   <string name="morphe_ghost_play_history_limit_2000">동영상 2,000개</string>
   <string name="morphe_ghost_play_history_limit_unlimited">무제한</string>
   <string name="morphe_ghost_play_history_no_match">로컬 고스트 기록에 일치하는 동영상이 없습니다</string>
+  <string name="morphe_ghost_play_history_save_cd">YouTube 시청 기록에 저장</string>
+  <string name="morphe_ghost_play_history_saved_cd">YouTube 시청 기록에 저장됨</string>
   <string name="morphe_ghost_play_history_search_hint">동영상 제목 또는 채널로 필터링…</string>
   <string name="morphe_ghost_play_history_subtitle_size">%s개 동영상 (%s) · 탭하여 고스트 모드에서 재개, 길게 눌러 삭제</string>
   <string name="morphe_ghost_play_local_history_title">로컬 Ghost 기록 유지</string>
@@ -2060,19 +2088,31 @@ Android 접근성 설정 및 게시자의 의도적인 배치가 우선 적용�
   <string name="morphe_ghost_play_mode_active_summary">설정하면 피드, 관련 동영상 또는 검색에서 일반적으로 여는 모든 동영상이 점 세 개 메뉴를 사용하지 않고 고스트 모드로 재생되며, 검색 내용이 검색 기록에 저장되지 않습니다</string>
   <string name="morphe_ghost_play_persist_mode_title">재시작 후에도 고스트 모드 기억하기</string>
   <string name="morphe_ghost_play_persist_mode_summary">YouTube를 닫았다가 다시 열어도 고스트 모드를 켬 상태로 유지합니다</string>
+  <string name="morphe_ghost_play_player_button_action_title">플레이어 버튼 작업</string>
+  <string name="morphe_ghost_play_player_button_action_entry_toggle">고스트 모드 전환</string>
+  <string name="morphe_ghost_play_player_button_action_entry_save">시청 기록에 저장</string>
   <string name="morphe_ghost_play_player_button_title">Ghost 모드 버튼 표시하기</string>
-  <string name="morphe_ghost_play_player_button_summary">동영상 플레이어에 Ghost 모드 전환 버튼을 표시합니다 (길게 눌러 빠른 제어 가능)</string>
+  <string name="morphe_ghost_play_player_button_summary">동영상 플레이어에 고스트 모드 버튼을 표시합니다(길게 눌러 빠른 제어 가능)</string>
   <string name="morphe_ghost_play_quick_channel_count">%s개의 채널 구성됨</string>
   <string name="morphe_ghost_play_quick_channel_manage_btn">목록 (%s)</string>
   <string name="morphe_ghost_play_quick_channel_state_off">이 채널의 자동 고스트 설정 끔</string>
   <string name="morphe_ghost_play_quick_channel_state_on">이 채널의 자동 고스트 설정 켬</string>
+  <string name="morphe_ghost_play_quick_history_sub">동영상 %s개 · YouTube에서 이어 보기 또는 저장</string>
+  <string name="morphe_ghost_play_quick_history_sub_signed_out">동영상 %s개 · 탭하여 고스트 모드로 이어 보기</string>
   <string name="morphe_ghost_play_quick_power_hint">탭하여 고스트 모드 전환</string>
+  <string name="morphe_ghost_play_quick_save_btn">저장하기</string>
+  <string name="morphe_ghost_play_quick_save_history_title">시청 기록에 저장</string>
+  <string name="morphe_ghost_play_quick_saved_btn">저장됨 ✓</string>
+  <string name="morphe_ghost_play_quick_saved_history_title">시청 기록에 저장됨</string>
+  <string name="morphe_ghost_play_quick_saving_btn">저장하는 중…</string>
   <string name="morphe_ghost_play_quick_timer_title">타이머 고스트 모드</string>
   <string name="morphe_ghost_play_quick_timer_cancel_keep_on">타이머 해제 (설정 유지)</string>
   <string name="morphe_ghost_play_quick_timer_change">시간 변경</string>
   <string name="morphe_ghost_play_quick_timer_running">타이머 작동 중 · %s분 남음</string>
   <string name="morphe_ghost_play_quick_timer_running_sub">종료 시 자동으로 일반 모드로 복구됩니다</string>
   <string name="morphe_ghost_play_quick_timer_sub">탭하여 지속 시간 선택</string>
+  <string name="morphe_ghost_play_save_to_history_failed_toast">YouTube 시청 기록에 저장하지 못했습니다</string>
+  <string name="morphe_ghost_play_saved_to_history_toast">YouTube 시청 기록에 저장됨</string>
   <string name="morphe_ghost_play_session_off_toast">고스트 모드 꺼짐 — 일반 재생으로 돌아갑니다</string>
   <string name="morphe_ghost_play_session_on_toast">고스트 모드 켜짐 — 동영상이 기록이나 추천에 영향을 주지 않습니다</string>
   <string name="morphe_ghost_play_state_off">사용 안함</string>
@@ -2391,7 +2431,7 @@ AVC (H.264)
   <string name="morphe_custom_playback_speeds_parse_exception">잘못된 사용자 정의 재생 속도 값입니다</string>
   <string name="morphe_custom_speed_menu_title">사용자 정의 동영상 재생 속도 활성화하기</string>
   <string name="morphe_enable_playback_audio_pitch_controls_title">오디오 피치 컨트롤 활성화하기</string>
-  <string name="morphe_enable_playback_audio_pitch_controls_ai_hint">배속 재생 시 목소리가 높게 들리거나 다람쥐 소리처럼 들립니다</string>
+  <string name="morphe_enable_playback_audio_pitch_controls_ai_hint">속도를 높였을 때 목소리가 고음으로 들리거나 다람쥐 목소리처럼 들립니다</string>
   <string name="morphe_playback_audio_time_stretching_title">오디오 시간 늘리기</string>
   <string name="morphe_playback_audio_time_stretching_summary">속도와 피치를 서로 독립적으로 설정할 수 있습니다. 오디오에 잡음이나 음질 저하 등의 왜곡이 발생할 수 있습니다</string>
   <string name="morphe_restore_old_speed_menu_title">이전 동영상 재생 속도 메뉴 복원하기</string>
@@ -2516,7 +2556,7 @@ API 키는 절대로 다른 사람과 공유해서는 안 됩니다. API 키에 
   <string name="morphe_captions_about_community_ass_summary">ASS/SSA 커뮤니티 트랙은 작성된 스타일과 애니메이션을 위해 libass를 사용합니다. 레이아웃은 일반적인 모양 제어보다는 스크립트를 따릅니다. 글꼴이 없는 경우 결과가 달라질 수 있습니다. 일부 루팅 설치와 같이 네이티브 라이브러리를 로드할 수 없는 경우, 이러한 트랙은 목록에 표시되지 않습니다.</string>
   <!-- misc.assistant.settingsAssistantPatch -->
   <string name="morphe_settings_assistant_hint">예: Shorts 숨기기, 스폰서 구간 건너뛰기, 동영상 자동 재생 중지</string>
-  <string name="morphe_settings_assistant_offtopic_note">YouTube 앱을 맞춤 설정하고 수정하는 설정만 찾을 수 있습니다. \"Shorts 숨기기\" 또는 \"스폰서 구간 건너뛰기\"와 같이 입력해 보세요.</string>
+  <string name="morphe_settings_assistant_offtopic_note">YouTube 앱을 맞춤 설정하고 수정하는 설정만 찾을 수 있습니다. \"Shorts 숨기기\"나 \"스폰서 구간 건너뛰기\"와 같은 설정을 시도해 보세요.</string>
   <string name="morphe_youtube_builtin_appearance_title">디자인</string>
   <string name="morphe_youtube_builtin_appearance_path">설정 &gt; 일반 &gt; 디자인</string>
   <string name="morphe_youtube_builtin_appearance_does">라이트 또는 다크 테마를 선택하거나 휴대전화 설정을 따릅니다.</string>

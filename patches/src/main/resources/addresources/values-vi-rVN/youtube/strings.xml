@@ -591,8 +591,6 @@ Lưu ý: Có thể không hoạt động với video phát trực tiếp"</strin
   <!-- layout.buttons.navigation.navigationBarPatch -->
   <string name="morphe_disable_auto_hide_navigation_bar_title">Tắt tự động ẩn thanh điều hướng</string>
   <string name="morphe_disable_auto_hide_navigation_bar_summary">Giữ thanh điều hướng hiển thị khi cuộn</string>
-  <string name="morphe_disable_icon_only_navigation_buttons_title">Tắt các nút điều hướng không có nhãn</string>
-  <string name="morphe_disable_icon_only_navigation_buttons_summary">Hiển thị các nút điều hướng có nhãn, nếu YouTube gửi chúng không có nhãn</string>
   <string name="morphe_disable_toolbar_navigation_tabs_title">Vô hiệu hóa các tab điều hướng trên thanh công cụ</string>
   <string name="morphe_disable_toolbar_navigation_tabs_summary">Hiển thị Mục đăng ký trong thanh điều hướng, nếu YouTube chuyển nó thành một tab ở đầu Trang chủ</string>
   <!-- 'Home' should be translated using the same localized wording YouTube displays for the tab. -->
@@ -831,10 +829,16 @@ Tính năng khám phá gửi ID video, không gửi cookie hoặc thông tin xá
   <string name="morphe_caption_appearance_edge_group">Cạnh văn bản</string>
   <string name="morphe_caption_appearance_inherit">Kế thừa</string>
   <string name="morphe_caption_appearance_default">Mặc định</string>
+  <string name="morphe_caption_appearance_color_auto">Tự động</string>
   <string name="morphe_caption_appearance_sans_serif">Sans serif</string>
   <string name="morphe_caption_appearance_serif">Serif</string>
   <string name="morphe_caption_appearance_monospace">Đơn cách</string>
   <string name="morphe_caption_appearance_condensed">Thu hẹp</string>
+  <string name="morphe_caption_appearance_custom_font_remove_hint">Nhấn giữ để xóa phông chữ</string>
+  <string name="morphe_caption_appearance_custom_font_remove_title">Xóa %s?</string>
+  <string name="morphe_caption_appearance_custom_font_remove_message">Xóa phông chữ này khỏi tất cả các cấu hình phụ đề? Các cấu hình đang sử dụng phông chữ này sẽ chuyển sang sử dụng phông chữ mặc định.</string>
+  <string name="morphe_caption_appearance_custom_font_remove_failed">Không thể xóa phông chữ.</string>
+  <string name="morphe_caption_appearance_custom_font_invalid">Không thể tải phông chữ. Vui lòng chọn tệp TTF hoặc OTF hợp lệ.</string>
   <string name="morphe_caption_appearance_hard_shadow">Đổ bóng đậm</string>
   <string name="morphe_caption_appearance_soft_shadow">Đổ bóng mờ</string>
   <string name="morphe_caption_appearance_white">Trắng</string>
@@ -1109,6 +1113,10 @@ Giao diện ô tô
   <string name="morphe_enhanced_ambient_mode_dim_duration_summary">Thời gian đèn giữ trạng thái mờ sau khi ngừng cuộn. Với giá trị 0, chỉ khi cuộn đèn mới mờ đi và sẽ sáng trở lại ngay khi ngừng cuộn</string>
   <string name="morphe_enhanced_ambient_mode_dim_while_scrolling_title">Làm mờ khi cuộn</string>
   <string name="morphe_enhanced_ambient_mode_dim_while_scrolling_summary">Làm mờ đèn khi trang được cuộn hoặc chạm vào</string>
+  <string name="morphe_enhanced_ambient_mode_placement_title">Hiển thị ánh sáng tại</string>
+  <string name="morphe_enhanced_ambient_mode_placement_entry_1">Trang xem và toàn màn hình</string>
+  <string name="morphe_enhanced_ambient_mode_placement_entry_2">Chỉ trang xem</string>
+  <string name="morphe_enhanced_ambient_mode_placement_entry_3">Chỉ toàn màn hình</string>
   <string name="morphe_enhanced_ambient_mode_readable_text_title">Giữ cho văn bản dễ đọc</string>
   <string name="morphe_enhanced_ambient_mode_readable_text_summary">Giảm độ sáng của các video sáng để văn bản trên trang vẫn dễ đọc</string>
   <string name="morphe_enhanced_ambient_mode_smoothing_title">Làm mượt ánh sáng</string>
@@ -1246,6 +1254,15 @@ Cài đặt → Phát (hoặc Tự động phát) → tự động phát video t
   <string name="morphe_hide_view_count_summary">"Hạn chế:
 • Kệ Shorts có thể vẫn hiển thị số lượt xem
 • Không hoạt động với bố cục màn hình ô tô"</string>
+  <!-- 'View channel' should be translated using the same localized wording YouTube displays for the button.
+          This button appears under the account name at the top of the 'You' tab. -->
+  <string name="morphe_hide_view_channel_button_title">Ẩn nút \"Xem kênh\"</string>
+  <!-- 'Visit channel' should be translated using the same localized wording YouTube displays for the button.
+          This button appears in the Subscriptions feed when a channel of the subscribed channels bar is selected. -->
+  <string name="morphe_hide_visit_channel_button_title">Ẩn nút \"Truy cập kênh\"</string>
+  <!-- 'Visit Community' should be translated using the same localized wording YouTube displays for the button.
+          This button appears in the Subscriptions feed when a channel of the subscribed channels bar is selected. -->
+  <string name="morphe_hide_visit_community_button_title">Ẩn nút \'Chuyển đến trang Cộng đồng\'</string>
   <string name="morphe_hide_web_search_results_title">Ẩn kết quả tìm kiếm trên web</string>
   <string name="morphe_hide_web_search_results_summary">Ẩn phần \'Kết quả từ trang web\' khỏi kết quả tìm kiếm</string>
   <string name="morphe_hide_you_may_like_section_title">Ẩn phần \"Bạn có thể thích\"</string>
@@ -1947,6 +1964,14 @@ Danh sách được tải xuống từ GitHub và video được lọc trên thi
   <string name="morphe_remove_background_playback_restrictions_title">Bỏ hạn chế phát nền</string>
   <string name="morphe_remove_background_playback_restrictions_ai_hint">Tiếp tục phát âm thanh khi tắt màn hình, khi điện thoại bị khóa hoặc sau khi chuyển sang ứng dụng khác</string>
   <string name="morphe_shorts_disable_background_playback_title">Tắt phát nền</string>
+  <!-- misc.dailylimit.dailyVideoLimitPatch -->
+  <string name="morphe_daily_video_limit_screen_title">Giới hạn video hàng ngày</string>
+  <string name="morphe_daily_video_limit_screen_summary">Ẩn nguồn cấp dữ liệu Trang chủ và Đăng ký sau khi một số lượng video nhất định được xem trong một ngày</string>
+  <string name="morphe_daily_video_limit_enabled_title">Bật giới hạn video hàng ngày</string>
+  <string name="morphe_daily_video_limit_enabled_summary">Nguồn cấp dữ liệu Trang chủ và Đăng ký sẽ bị ẩn khi đạt đến giới hạn hàng ngày. Những video chỉ phát trong nguồn cấp dữ liệu sẽ không được tính</string>
+  <string name="morphe_daily_video_limit_max_title">Số video tối đa mỗi ngày</string>
+  <string name="morphe_daily_video_limit_max_summary">Số lượng video duy nhất tối đa có thể xem mỗi ngày trước khi ẩn các nguồn cấp dữ liệu. Tự động đặt lại vào nửa đêm</string>
+  <string name="morphe_daily_video_limit_reached_message">Đã đạt giới hạn video hàng ngày (%1$s / %2$s)</string>
   <!-- misc.debugging.enableDebuggingPatch -->
   <string name="morphe_debug_save_push_notifications_title">Lưu thông báo đẩy</string>
   <string name="morphe_debug_save_push_notifications_summary">Lưu các thông báo đẩy nhận được vào một tệp trong dữ liệu ứng dụng. Tệp này có thể bao gồm thông tin riêng tư, chẳng hạn như nội dung thông báo và tên kênh</string>
@@ -1989,6 +2014,7 @@ Danh sách được tải xuống từ GitHub và video được lọc trên thi
   <string name="morphe_ghost_play_screen_title">Chế độ ẩn danh</string>
   <string name="morphe_ghost_play_screen_ai_hint">Phát ẩn danh riêng tư để giữ cho nội dung bạn xem không xuất hiện trong lịch sử và các đề xuất nguồn cấp dữ liệu</string>
   <string name="morphe_ghost_play_screen_summary">Xem video mà không ảnh hưởng đến lịch sử xem hoặc đề xuất</string>
+  <string name="morphe_ghost_play_already_saved_to_history_toast">Đã lưu vào nhật ký xem YouTube</string>
   <string name="morphe_ghost_play_anonymize_requests_title">Ẩn danh các yêu cầu phát lại</string>
   <string name="morphe_ghost_play_anonymize_requests_summary">Loại bỏ tiêu đề tài khoản khỏi các yêu cầu sự kiện và phát lại ghost để cô lập mạnh mẽ hơn. Các tính năng Premium, dành riêng cho thành viên và bị giới hạn độ tuổi sẽ không khả dụng khi bật tính năng này</string>
   <string name="morphe_ghost_play_auto_search_title">Tự động ghost video từ Tìm kiếm</string>
@@ -2048,6 +2074,8 @@ Danh sách được tải xuống từ GitHub và video được lọc trên thi
   <string name="morphe_ghost_play_history_limit_2000">2.000 video</string>
   <string name="morphe_ghost_play_history_limit_unlimited">Không giới hạn</string>
   <string name="morphe_ghost_play_history_no_match">Không có video nào khớp trong lịch sử ẩn danh cục bộ</string>
+  <string name="morphe_ghost_play_history_save_cd">Lưu vào nhật ký xem YouTube</string>
+  <string name="morphe_ghost_play_history_saved_cd">Đã lưu vào nhật ký xem YouTube</string>
   <string name="morphe_ghost_play_history_search_hint">Lọc theo tiêu đề video hoặc kênh…</string>
   <string name="morphe_ghost_play_history_subtitle_size">%s video (%s) · nhấn để tiếp tục ở chế độ Ghost, nhấn giữ để xóa</string>
   <string name="morphe_ghost_play_local_history_title">Giữ lịch sử Ghost cục bộ</string>
@@ -2059,19 +2087,31 @@ Danh sách được tải xuống từ GitHub và video được lọc trên thi
   <string name="morphe_ghost_play_mode_active_summary">Khi BẬT, mọi video bạn mở thông thường từ nguồn cấp dữ liệu, video liên quan hoặc tìm kiếm sẽ phát ở chế độ Ghost mà không cần sử dụng menu ba chấm, và các tìm kiếm sẽ không được lưu vào lịch sử tìm kiếm</string>
   <string name="morphe_ghost_play_persist_mode_title">Ghi nhớ chế độ Ghost sau khi khởi động lại</string>
   <string name="morphe_ghost_play_persist_mode_summary">Giữ chế độ Ghost luôn BẬT ngay cả sau khi đóng và mở lại YouTube</string>
+  <string name="morphe_ghost_play_player_button_action_title">Thao tác nút trình phát</string>
+  <string name="morphe_ghost_play_player_button_action_entry_toggle">Bật/tắt chế độ Ghost</string>
+  <string name="morphe_ghost_play_player_button_action_entry_save">Lưu vào nhật ký xem</string>
   <string name="morphe_ghost_play_player_button_title">Hiện nút chế độ Ghost</string>
-  <string name="morphe_ghost_play_player_button_summary">Hiển thị nút chuyển đổi chế độ Ghost trong trình phát video (nhấn giữ để mở điều khiển nhanh)</string>
+  <string name="morphe_ghost_play_player_button_summary">Hiển thị nút chế độ Ghost trong trình phát video (nhấn giữ để xem các điều khiển nhanh)</string>
   <string name="morphe_ghost_play_quick_channel_count">%s kênh đã được cấu hình</string>
   <string name="morphe_ghost_play_quick_channel_manage_btn">Danh sách (%s)</string>
   <string name="morphe_ghost_play_quick_channel_state_off">Tự động ẩn TẮT cho kênh này</string>
   <string name="morphe_ghost_play_quick_channel_state_on">Tự động ẩn BẬT cho kênh này</string>
+  <string name="morphe_ghost_play_quick_history_sub">%s video · tiếp tục xem hoặc lưu vào YouTube</string>
+  <string name="morphe_ghost_play_quick_history_sub_signed_out">%s video · nhấn để tiếp tục xem trong chế độ Ghost</string>
   <string name="morphe_ghost_play_quick_power_hint">Nhấn để bật/tắt Chế độ ẩn danh</string>
+  <string name="morphe_ghost_play_quick_save_btn">Lưu</string>
+  <string name="morphe_ghost_play_quick_save_history_title">Lưu vào nhật ký xem</string>
+  <string name="morphe_ghost_play_quick_saved_btn">Đã lưu ✓</string>
+  <string name="morphe_ghost_play_quick_saved_history_title">Đã lưu vào nhật ký xem</string>
+  <string name="morphe_ghost_play_quick_saving_btn">Đang lưu…</string>
   <string name="morphe_ghost_play_quick_timer_title">Hẹn giờ Chế độ ẩn danh</string>
   <string name="morphe_ghost_play_quick_timer_cancel_keep_on">Xóa hẹn giờ (giữ BẬT)</string>
   <string name="morphe_ghost_play_quick_timer_change">Thay đổi thời gian</string>
   <string name="morphe_ghost_play_quick_timer_running">Bộ hẹn giờ đang hoạt động · còn %s phút</string>
   <string name="morphe_ghost_play_quick_timer_running_sub">Tự động quay lại chế độ bình thường khi kết thúc</string>
   <string name="morphe_ghost_play_quick_timer_sub">Nhấn để chọn thời lượng</string>
+  <string name="morphe_ghost_play_save_to_history_failed_toast">Không thể lưu vào nhật ký xem của YouTube</string>
+  <string name="morphe_ghost_play_saved_to_history_toast">Đã lưu vào nhật ký xem của YouTube</string>
   <string name="morphe_ghost_play_session_off_toast">Đã TẮT chế độ ẩn danh — quay lại phát bình thường</string>
   <string name="morphe_ghost_play_session_on_toast">Đã BẬT chế độ ẩn danh — video sẽ không ảnh hưởng đến lịch sử hoặc đề xuất</string>
   <string name="morphe_ghost_play_state_off">Tắt</string>
@@ -2390,7 +2430,7 @@ Ghi tự động dừng ở chế độ ẩn danh, khi danh tính tài khoản k
   <string name="morphe_custom_playback_speeds_parse_exception">Tốc độ phát tùy chỉnh không hợp lệ</string>
   <string name="morphe_custom_speed_menu_title">Menu tốc độ phát tùy chỉnh</string>
   <string name="morphe_enable_playback_audio_pitch_controls_title">Bật điều khiển cao độ âm thanh</string>
-  <string name="morphe_enable_playback_audio_pitch_controls_ai_hint">Giọng nói nghe có cao độ cao hoặc giống như sóc khi tăng tốc độ</string>
+  <string name="morphe_enable_playback_audio_pitch_controls_ai_hint">Giọng nói nghe cao vút hoặc giống như sóc khi tăng tốc độ phát</string>
   <string name="morphe_playback_audio_time_stretching_title">Kéo dãn thời gian âm thanh</string>
   <string name="morphe_playback_audio_time_stretching_summary">Cho phép thiết lập tốc độ và cao độ một cách độc lập, có thể gây ra hiện tượng méo âm thanh</string>
   <string name="morphe_restore_old_speed_menu_title">Khôi phục menu tốc độ phát cũ</string>
@@ -2515,7 +2555,7 @@ Bấm vào đây để truy cập OpenRouter.ai"</string>
   <string name="morphe_captions_about_community_ass_summary">Các bản track cộng đồng ASS/SSA sử dụng libass cho các kiểu dáng và hoạt ảnh được biên soạn. Bố cục của chúng tuân theo kịch bản thay vì các điều khiển hiển thị thông thường. Việc thiếu phông chữ có thể làm thay đổi kết quả. Nếu các thư viện gốc không thể tải được, chẳng hạn như trên một số bản cài đặt root, các bản track này sẽ không được liệt kê.</string>
   <!-- misc.assistant.settingsAssistantPatch -->
   <string name="morphe_settings_assistant_hint">ví dụ: ẩn Shorts, bỏ qua các đoạn được tài trợ, dừng tự động phát video</string>
-  <string name="morphe_settings_assistant_offtopic_note">Tôi chỉ tìm thấy các cài đặt để tùy chỉnh và mod ứng dụng YouTube. Hãy thử nội dung như \"ẩn Shorts\" hoặc \"bỏ qua các đoạn được tài trợ\".</string>
+  <string name="morphe_settings_assistant_offtopic_note">Tôi chỉ tìm thấy các cài đặt để tùy chỉnh và mod ứng dụng YouTube. Hãy thử nội dung như \"ẩn Shorts\" hoặc \"bỏ qua các phân đoạn được tài trợ\".</string>
   <string name="morphe_youtube_builtin_appearance_title">Giao diện</string>
   <string name="morphe_youtube_builtin_appearance_path">Cài đặt &gt; Chung &gt; Giao diện</string>
   <string name="morphe_youtube_builtin_appearance_does">Chọn giao diện sáng hoặc tối, hoặc theo cài đặt của điện thoại.</string>

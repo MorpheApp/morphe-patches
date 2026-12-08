@@ -248,8 +248,8 @@ Second \"item\" text"</string>
   <string name="morphe_link_handling_summary">تكوين الروابط لفتحها في هذا التطبيق</string>
   <string name="morphe_link_handling_step1_title">الخطوة 1: تعطيل روابط التطبيق الأصلي</string>
   <string name="morphe_link_handling_step1_message">افتح إعدادات التطبيق الأصلي وقم بتعطيل كل روابط النطاقات</string>
-  <string name="morphe_link_handling_step2_title">الخطوة 2: تمكين روابط التطبيق المُعدَّل</string>
-  <string name="morphe_link_handling_step2_message">افتح إعدادات التطبيق المُعدَّل وقم بتمكين كل روابط النطاقات</string>
+  <string name="morphe_link_handling_step2_title">الخطوة 2: تفعيل روابط التطبيق المُعدَّل</string>
+  <string name="morphe_link_handling_step2_message">افتح إعدادات التطبيق المُعدَّل وقم بتفعيل كل روابط النطاقات</string>
   <string name="morphe_link_handling_open">فتح الإعدادات</string>
   <!-- misc.checks.experimentalAppNoticePatch -->
   <string name="morphe_experimental_app_version_dialog_title">🚨  تنبيه نسخة تجريبية 🚨</string>
@@ -310,12 +310,16 @@ Second \"item\" text"</string>
   <string name="morphe_settings_assistant_summary_local">يجد البحث بالذكاء الاصطناعي على هاتفك الإعدادات بناءً على ما تقصده</string>
   <string name="morphe_settings_assistant_suggestions">اقتراحات الذكاء الاصطناعي</string>
   <string name="morphe_settings_assistant_best_matches">أفضل التطابقات</string>
-  <string name="morphe_settings_ai_search_title">البحث بالذكاء الاصطناعي</string>
+  <string name="morphe_settings_ai_search_type_title">البحث بالذكاء الاصطناعي</string>
+  <string name="morphe_settings_ai_search_type_entry_none">بحث بدون ذكاء اصطناعي</string>
+  <string name="morphe_settings_ai_search_type_entry_gemini_nano">Gemini Nano</string>
+  <string name="morphe_settings_ai_search_type_entry_gemma_embeddings">Gemma Embeddings</string>
+  <string name="morphe_settings_ai_search_gemini_nano_unavailable">Gemini Nano غير مدعوم على هذا الجهاز</string>
   <string name="morphe_settings_ai_search_summary_gemini_nano">العثور على الإعدادات من خلال وصف ما تريده. يستخدم Gemini Nano على الجهاز</string>
   <string name="morphe_settings_ai_search_summary_embedding_gemma">العثور على الإعدادات من خلال وصف ما تريده. يستخدم Gemma AI على الجهاز</string>
   <string name="morphe_settings_ai_search_summary_unavailable">البحث بالذكاء الاصطناعي متاح في الهواتف الأحدث</string>
   <string name="morphe_settings_ai_search_delete_title">هل تريد حذف تنزيلات البحث بالذكاء الاصطناعي؟</string>
-  <string name="morphe_settings_ai_search_delete_message">سيؤدي ذلك إلى توفير %s. إذا قمت بتشغيل البحث بالذكاء الاصطناعي مرة أخرى، فسيتم تنزيله مجددًا عبر Wi-Fi.</string>
+  <string name="morphe_settings_ai_search_delete_message">يوفر %s. إذا اخترت Gemma Embeddings مرة أخرى، فسيتم تنزيله مجددًا ا عبر Wi-Fi.</string>
   <string name="morphe_settings_ai_search_delete_confirm">حذف</string>
   <string name="morphe_settings_ai_search_delete_keep">إبقاء</string>
   <string name="morphe_settings_assistant_downloading">جارٍ تجهيز Gemini... %d%%</string>

@@ -591,8 +591,6 @@ Ak to chcete vyriešiť, zapnite 'Spoofovať video streamy' a zmeňte 'Predvolen
   <!-- layout.buttons.navigation.navigationBarPatch -->
   <string name="morphe_disable_auto_hide_navigation_bar_title">Zakázať automatické skrytie navigačného panela</string>
   <string name="morphe_disable_auto_hide_navigation_bar_summary">Udržuje navigačnú lištu viditeľnú pri posúvaní</string>
-  <string name="morphe_disable_icon_only_navigation_buttons_title">Zakázať navigačné tlačidlá bez označení</string>
-  <string name="morphe_disable_icon_only_navigation_buttons_summary">Zobrazuje navigačné tlačidlá s označeniami, ak ich YouTube pošle bez označení</string>
   <string name="morphe_disable_toolbar_navigation_tabs_title">Zakázať navigačné karty nástrojového panela</string>
   <string name="morphe_disable_toolbar_navigation_tabs_summary">Zobrazuje Odbery v navigačnom paneli, ak ich YouTube presunie do karty v hornej časti domovskej stránky</string>
   <!-- 'Home' should be translated using the same localized wording YouTube displays for the tab. -->
@@ -831,10 +829,16 @@ Vyhľadávanie odosiela ID videa, nie súbory cookie YouTube alebo údaje účtu
   <string name="morphe_caption_appearance_edge_group">Hrana textu</string>
   <string name="morphe_caption_appearance_inherit">Dediť</string>
   <string name="morphe_caption_appearance_default">Predvolená</string>
+  <string name="morphe_caption_appearance_color_auto">Auto</string>
   <string name="morphe_caption_appearance_sans_serif">Bezpatkové písmo</string>
   <string name="morphe_caption_appearance_serif">Patkové písmo</string>
   <string name="morphe_caption_appearance_monospace">Monospaced písmo</string>
   <string name="morphe_caption_appearance_condensed">Kondenzované</string>
+  <string name="morphe_caption_appearance_custom_font_remove_hint">Dlhým stlačením odstránite yazımo</string>
+  <string name="morphe_caption_appearance_custom_font_remove_title">Odstrániť %s?</string>
+  <string name="morphe_caption_appearance_custom_font_remove_message">Odstrániť toto yazımo zo všetkých profilov titulkov? Profily, ktoré ho používajú, budú používať predvolené yazımo.</string>
+  <string name="morphe_caption_appearance_custom_font_remove_failed">Nepodarilo sa yazımo odstrániť.</string>
+  <string name="morphe_caption_appearance_custom_font_invalid">Nepodarilo sa načítať yazımo. Vyberte platný súbor TTF alebo OTF.</string>
   <string name="morphe_caption_appearance_hard_shadow">Tvrdý tieň</string>
   <string name="morphe_caption_appearance_soft_shadow">Mäkký tieň</string>
   <string name="morphe_caption_appearance_white">Biela</string>
@@ -1109,6 +1113,10 @@ Rozloženie pre automobil
   <string name="morphe_enhanced_ambient_mode_dim_duration_summary">Ako dlho zostane svetlo ztmavené po zastavení scrollovania. Pri hodnote 0 svetlo ztmavuje len samotné scrollovanie a vráti sa späť hneď, ako scrollovanie prestane</string>
   <string name="morphe_enhanced_ambient_mode_dim_while_scrolling_title">Ztmaviť pri scrollovaní</string>
   <string name="morphe_enhanced_ambient_mode_dim_while_scrolling_summary">Ztmaví svetlo pri scrollovaní stránky alebo pri dotyku</string>
+  <string name="morphe_enhanced_ambient_mode_placement_title">Zobraziť svetlo v</string>
+  <string name="morphe_enhanced_ambient_mode_placement_entry_1">Stránka s videí a celá obrazovka</string>
+  <string name="morphe_enhanced_ambient_mode_placement_entry_2">Len stránka s videí</string>
+  <string name="morphe_enhanced_ambient_mode_placement_entry_3">Len celá obrazovka</string>
   <string name="morphe_enhanced_ambient_mode_readable_text_title">Udržať text čitateľný</string>
   <string name="morphe_enhanced_ambient_mode_readable_text_summary">Pri jasných videách stmavuje svetlo, aby text na stránke zostal čitateľný</string>
   <string name="morphe_enhanced_ambient_mode_smoothing_title">Vyhladenie svetla</string>
@@ -1246,6 +1254,15 @@ Nastavenia → Prehrávanie (alebo Automatické prehrávanie) → Automaticky pr
   <string name="morphe_hide_view_count_summary">"Obmedzenia:
 • V policiach Shorts sa môžu stále zobrazovať počty zobrazení
 • Nefunguje s rozložením pre automobily"</string>
+  <!-- 'View channel' should be translated using the same localized wording YouTube displays for the button.
+          This button appears under the account name at the top of the 'You' tab. -->
+  <string name="morphe_hide_view_channel_button_title">Skryť tlačidlo „Zobraziť kanál“</string>
+  <!-- 'Visit channel' should be translated using the same localized wording YouTube displays for the button.
+          This button appears in the Subscriptions feed when a channel of the subscribed channels bar is selected. -->
+  <string name="morphe_hide_visit_channel_button_title">Skryť tlačidlo „Navštíviť kanál“</string>
+  <!-- 'Visit Community' should be translated using the same localized wording YouTube displays for the button.
+          This button appears in the Subscriptions feed when a channel of the subscribed channels bar is selected. -->
+  <string name="morphe_hide_visit_community_button_title">Skryť tlačidlo „Navštíviť komunitu“</string>
   <string name="morphe_hide_web_search_results_title">Skryť výsledky vyhľadávania na webe</string>
   <string name="morphe_hide_web_search_results_summary">Skryje časť „Výsledok z webu“ z výsledkov vyhľadávania</string>
   <string name="morphe_hide_you_may_like_section_title">Skryť sekciu \'Môže sa vám páčiť\'</string>
@@ -1947,6 +1964,14 @@ Zoznam sa sťahuje z GitHubu a videá sú filtrované vo vašom zariadení"</str
   <string name="morphe_remove_background_playback_restrictions_title">Odstrániť obmedzenia prehrávania na pozadí</string>
   <string name="morphe_remove_background_playback_restrictions_ai_hint">Umožnite prehrávanie zvuku pri vypnutom displeji, pri zamknutom telefóne alebo po prepnutí do inej aplikácie</string>
   <string name="morphe_shorts_disable_background_playback_title">Zakázať prehrávanie Shorts na pozadí</string>
+  <!-- misc.dailylimit.dailyVideoLimitPatch -->
+  <string name="morphe_daily_video_limit_screen_title">Denný limit videí</string>
+  <string name="morphe_daily_video_limit_screen_summary">Skryte feed Domov a Odbery po zobrazení určitého počtu videí za deň</string>
+  <string name="morphe_daily_video_limit_enabled_title">Povoliť denný limit videí</string>
+  <string name="morphe_daily_video_limit_enabled_summary">Feed Domov a Odbery sa skryjú po dosiahnutí denného limitu. Videá, ktoré sa prehrávajú iba vo feede, sa nepočítajú</string>
+  <string name="morphe_daily_video_limit_max_title">Maximálny počet videí za deň</string>
+  <string name="morphe_daily_video_limit_max_summary">Maximálny počet unikátnych videí na sledovanie za deň pred skrytím feedov. Automaticky sa resetuje o polnoči</string>
+  <string name="morphe_daily_video_limit_reached_message">Denný limit videí bol dosiahnutý (%1$s / %2$s)</string>
   <!-- misc.debugging.enableDebuggingPatch -->
   <string name="morphe_debug_save_push_notifications_title">Ukladať push notifikácie</string>
   <string name="morphe_debug_save_push_notifications_summary">Ukladá prijaté push notifikácie do súboru v údajoch aplikácie. Súbor môže obsahovať súkromné informácie, ako sú texty notifikácií a názvy kanálov</string>
@@ -1989,6 +2014,7 @@ Zoznam sa sťahuje z GitHubu a videá sú filtrované vo vašom zariadení"</str
   <string name="morphe_ghost_play_screen_title">Režim ducha</string>
   <string name="morphe_ghost_play_screen_ai_hint">Súkromné inkognito prehrávanie, ktoré vaše sledovanie vynechá z histórie a návrhov v feede</string>
   <string name="morphe_ghost_play_screen_summary">Sledujte videá bez toho, aby to ovplyvnilo históriu sledovania alebo odporúčania</string>
+  <string name="morphe_ghost_play_already_saved_to_history_toast">Už je uložené do histórie sledovania na YouTube</string>
   <string name="morphe_ghost_play_anonymize_requests_title">Anonymizovať požiadavky na prehrávanie</string>
   <string name="morphe_ghost_play_anonymize_requests_summary">Odstraňuje hlavičky účtov z požiadaviek na Ghost prehrávanie a udalosti pre silnejšiu izoláciu. Obsah s obmedzením veku, len pre členov a funkcie Premium sú pri zapnutí nedostupné</string>
   <string name="morphe_ghost_play_auto_search_title">Auto-ghost videá z vyhľadávania</string>
@@ -2048,6 +2074,8 @@ Zoznam sa sťahuje z GitHubu a videá sú filtrované vo vašom zariadení"</str
   <string name="morphe_ghost_play_history_limit_2000">2 000 videí</string>
   <string name="morphe_ghost_play_history_limit_unlimited">Neobmedzené</string>
   <string name="morphe_ghost_play_history_no_match">V lokálnej histórii Ghost sa nenašli žiadne zodpovedajúce videá</string>
+  <string name="morphe_ghost_play_history_save_cd">Uložiť do histórie sledovania na YouTube</string>
+  <string name="morphe_ghost_play_history_saved_cd">Uložené do histórie sledovania na YouTube</string>
   <string name="morphe_ghost_play_history_search_hint">Filtrovať podľa názvu videa alebo kanála…</string>
   <string name="morphe_ghost_play_history_subtitle_size">%s videí (%s) · tapnutím obnovte Ghost mode, podržaním odstráňte</string>
   <string name="morphe_ghost_play_local_history_title">Uchovať lokálnu históriu Ghost</string>
@@ -2059,19 +2087,29 @@ Zoznam sa sťahuje z GitHubu a videá sú filtrované vo vašom zariadení"</str
   <string name="morphe_ghost_play_mode_active_summary">Keď je táto možnosť zapnutá, každé video, ktoré otvoríte normálne z feedov, súvisiacich videí alebo vyhľadávania, sa prehrá v Ghost režime bez použitia ponuky s tromi bodkami a vyhľadávania sa neukladajú do histórie vyhľadávania</string>
   <string name="morphe_ghost_play_persist_mode_title">Zapamätať si režim Ghost po reštartovaní backpacks</string>
   <string name="morphe_ghost_play_persist_mode_summary">Udrží režim Ghost zapnutý aj po zatvorení a opätovnom otvorení YouTube</string>
+  <string name="morphe_ghost_play_player_button_action_title">Akcia tlačidla prehrávača</string>
+  <string name="morphe_ghost_play_player_button_action_entry_toggle">Prepnúť režim Ghost</string>
+  <string name="morphe_ghost_play_player_button_action_entry_save">Uložiť do histórie pozerania</string>
   <string name="morphe_ghost_play_player_button_title">Zobraziť tlačidlo režimu Ghost</string>
-  <string name="morphe_ghost_play_player_button_summary">Zobrazuje prepínacie tlačidlo režimu Ghost vo videoprehrávači (dlhým stlačením rýchle ovládanie)</string>
+  <string name="morphe_ghost_play_player_button_summary">V prehrávači videa zobrazí tlačidlo Ghost mode (dlhým stlačením sa zobrazia rýchle ovládacie prvky)</string>
   <string name="morphe_ghost_play_quick_channel_count">%s kanálov nastavených</string>
   <string name="morphe_ghost_play_quick_channel_manage_btn">Zoznam (%s)</string>
   <string name="morphe_ghost_play_quick_channel_state_off">Auto-ghost VYPNUTÉ pre tento kanál</string>
   <string name="morphe_ghost_play_quick_channel_state_on">Auto-ghost ZAPNUTÉ pre tento kanál</string>
   <string name="morphe_ghost_play_quick_power_hint">Ťuknite na prepnutie Ghost modu</string>
+  <string name="morphe_ghost_play_quick_save_btn">Uložiť</string>
+  <string name="morphe_ghost_play_quick_save_history_title">Uložiť do histórie pozerania</string>
+  <string name="morphe_ghost_play_quick_saved_btn">Uložené ✓</string>
+  <string name="morphe_ghost_play_quick_saved_history_title">Uložené do histórie pozerania</string>
+  <string name="morphe_ghost_play_quick_saving_btn">Ukladzanie…</string>
   <string name="morphe_ghost_play_quick_timer_title">Časovaný Ghost mode</string>
   <string name="morphe_ghost_play_quick_timer_cancel_keep_on">Vymazať časovač (ponechať ZAPNUTÉ)</string>
   <string name="morphe_ghost_play_quick_timer_change">Zmeniť čas</string>
   <string name="morphe_ghost_play_quick_timer_running">Časovač aktívny · zostáva %s min</string>
   <string name="morphe_ghost_play_quick_timer_running_sub">Po skončení sa automaticky vráti do normálneho režimu</string>
   <string name="morphe_ghost_play_quick_timer_sub">Ťuknite na výber trvania</string>
+  <string name="morphe_ghost_play_save_to_history_failed_toast">Nepodarilo sa uložiť do histórie sledovania na YouTube</string>
+  <string name="morphe_ghost_play_saved_to_history_toast">Uložené do histórie sledovania na YouTube</string>
   <string name="morphe_ghost_play_session_off_toast">Režim Ghost VYPNUTÝ — návrat k normálnemu prehrávaniu</string>
   <string name="morphe_ghost_play_session_on_toast">Režim Ghost je ZAPNUTÝ — videá neovplyvnia históriu ani odporúčania</string>
   <string name="morphe_ghost_play_state_off">Vypnuté</string>
@@ -2390,7 +2428,7 @@ Automatické zaznamenávanie sa zastaví v režime inkognito, keď nie je dostup
   <string name="morphe_custom_playback_speeds_parse_exception">Neplatné vlastné rýchlosti prehrávania</string>
   <string name="morphe_custom_speed_menu_title">Vlastné menu rýchlosti prehrávania</string>
   <string name="morphe_enable_playback_audio_pitch_controls_title">Povoliť ovládanie výšky zvuku</string>
-  <string name="morphe_enable_playback_audio_pitch_controls_ai_hint">Hlasy ziaću pri zrýchlení prehrávania</string>
+  <string name="morphe_enable_playback_audio_pitch_controls_ai_hint">Hlasy pri zrýchlení zniačia vysoký tón alebo zniačia ako veveričky</string>
   <string name="morphe_playback_audio_time_stretching_title">Časové pretiahanie zvuku</string>
   <string name="morphe_playback_audio_time_stretching_summary">Umožňuje nezávisle nastavovať rýchlosť a výšku zvuku, čo môže spôsobiť artefakty zvuku</string>
   <string name="morphe_restore_old_speed_menu_title">Obnoviť staré menu rýchlosti prehrávania</string>
@@ -2515,7 +2553,7 @@ Ak chcete pokračovať v používaní prekladov, prepnite sa na iného poskytova
   <string name="morphe_captions_about_community_ass_summary">Komunitné stopy ASS/SSA používajú libass pre autorské štýly a animácie. Ich rozloženie nasleduje skript, nie bežné ovládacie prvky vzhľadu. Chýbajúce písma môžu zmeniť výsledok. Ak sa natívne knižnice nedajú načítať, ako napríklad pri niektorých root inštaláciách, tieto stopy sa neuvádzajú.</string>
   <!-- misc.assistant.settingsAssistantPatch -->
   <string name="morphe_settings_assistant_hint">napr. skryť Shorts, preskočiť sponzorované segmenty, zastaviť automatické prehrávanie videí</string>
-  <string name="morphe_settings_assistant_offtopic_note">Náhlašom len nastavenia na prispôsobenie a modovanie aplikácie YouTube. Skúste niečo ako \"skryť Shorts\" alebo \"preskočiť sponzorované segmenty\".</string>
+  <string name="morphe_settings_assistant_offtopic_note">Nájdem len nastavenia na prispôsobenie a modovanie aplikácie YouTube. Skúste niečo ako \"skryť Shorts\" alebo \"preskočiť sponzorované segmenty\".</string>
   <string name="morphe_youtube_builtin_appearance_title">Vzhľad</string>
   <string name="morphe_youtube_builtin_appearance_path">Nastavenia &gt; Všeobecné &gt; Vzhľad</string>
   <string name="morphe_youtube_builtin_appearance_does">Vyberie svetlú alebo tmavú tému, prípadne sa prispôsobí vášmu telefónu.</string>
