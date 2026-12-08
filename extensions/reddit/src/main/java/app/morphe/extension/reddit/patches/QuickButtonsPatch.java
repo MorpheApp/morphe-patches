@@ -414,7 +414,7 @@ public final class QuickButtonsPatch {
 
                 Object block = handler.patch_newDownloadMedia();
                 if (handler instanceof DownloadAllFromGalleryPatch.ShareActionHandler galleryHandler) {
-                    // Galleries then get the dialog of 'Download all from gallery'.
+                    // Galleries then get the dialog to download every item.
                     DownloadAllFromGalleryPatch.launchDownload(galleryHandler, block);
                 } else {
                     handler.patch_launchMediaDownload(block);

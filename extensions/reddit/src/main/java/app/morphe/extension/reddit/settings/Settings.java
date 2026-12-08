@@ -188,6 +188,7 @@ public class Settings extends BaseSettings {
     public static final BooleanSetting VOLUME_KEY_NAVIGATION = new BooleanSetting("morphe_volume_key_navigation", FALSE);
 
     // Miscellaneous
+    public static final BooleanSetting ALLOW_VIDEO_DOWNLOADS = new BooleanSetting("morphe_allow_video_downloads", TRUE);
     /**
      * JSON object of account names to their download options, which override the options below.
      */

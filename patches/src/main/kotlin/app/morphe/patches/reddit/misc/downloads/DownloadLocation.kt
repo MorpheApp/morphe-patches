@@ -1,0 +1,128 @@
+/*
+ * Copyright 2026 Morphe.
+ * https://github.com/MorpheApp/morphe-patches/pull/3870
+ *
+ * See the included NOTICE file for GPLv3 Section 7 terms that apply to this code.
+ */
+
+package app.morphe.patches.reddit.misc.downloads
+
+import app.morphe.patcher.Fingerprint
+import app.morphe.patcher.extensions.InstructionExtensions.addInstruction
+import app.morphe.patcher.extensions.InstructionExtensions.getInstruction
+import app.morphe.patcher.extensions.InstructionExtensions.replaceInstruction
+import app.morphe.patcher.util.addPatchInterface
+import app.morphe.patcher.util.registersUsed
+import app.morphe.patches.reddit.shared.LinkConstructorFingerprint
+import app.morphe.util.fiveRegisters
+import app.morphe.util.indexOfFirstInstructionReversedOrThrow
+import app.morphe.util.setExtensionIsPatchIncluded
+import com.android.tools.smali.dexlib2.Opcode
+import com.android.tools.smali.dexlib2.iface.instruction.TwoRegisterInstruction
+import com.android.tools.smali.dexlib2.iface.reference.FieldReference
+
+private const val EXTENSION_DOWNLOAD_LOCATION_CLASS =
+    "Lapp/morphe/extension/reddit/patches/DownloadLocationPatch;"
+private const val EXTENSION_IMAGE_DOWNLOAD_PARAMS_INTERFACE =
+    $$"Lapp/morphe/extension/reddit/patches/DownloadLocationPatch$ImageDownloadParams;"
+
+/**
+ * Applies the chosen folder and file name to downloaded images and videos.
+ */
+internal fun hookDownloadLocation() {
+    fun Fingerprint.replaceWithStaticCall(callFilterIndex: Int, extensionMethod: String) {
+        val index = instructionMatches[callFilterIndex].index
+        val fiveRegisters = method.fiveRegisters(index)
+        method.replaceInstruction(
+            index,
+            "invoke-static { $fiveRegisters }, $EXTENSION_DOWNLOAD_LOCATION_CLASS->$extensionMethod"
+        )
+    }
+
+    // Video downloads only have the url, so the post is recorded when it's created.
+    LinkConstructorFingerprint.method.apply {
+        addInstruction(
+            indexOfFirstInstructionReversedOrThrow(Opcode.RETURN_VOID),
+            "invoke-static/range { p0 .. p0 }, $EXTENSION_DOWNLOAD_LOCATION_CLASS->onLinkCreated(Lcom/reddit/domain/model/Link;)V"
+        )
+    }
+
+    // Add an interface and helper methods to read the obfuscated image download parameters.
+    LinkDownloadModelToStringFingerprint.let {
+        val subredditField = it.instructionMatches[2].fieldReference
+        val authorField = it.instructionMatches[3].fieldReference
+
+        ImageDownloadParamsConstructorFingerprint.let { constructor ->
+            val urlField = constructor.instructionMatches[0].fieldReference
+            val modelField = constructor.instructionMatches[1].fieldReference
+
+            constructor.classDef.apply {
+                fun addGetter(name: String, smali: String) = addPatchInterface(
+                    EXTENSION_IMAGE_DOWNLOAD_PARAMS_INTERFACE,
+                    name,
+                    smali
+                )
+
+                fun addModelGetter(name: String, field: FieldReference) = addGetter(
+                    name,
+                    """
+                        iget-object v0, p0, $modelField
+                        if-nez v0, :model
+                        const/4 v0, 0x0
+                        return-object v0
+                        :model
+                        iget-object v0, v0, $field
+                        return-object v0
+                    """
+                )
+
+                addGetter(
+                    "patch_getUrl",
+                    """
+                        iget-object v0, p0, $urlField
+                        return-object v0
+                    """
+                )
+                addModelGetter("patch_getSubreddit", subredditField)
+                addModelGetter("patch_getAuthor", authorField)
+            }
+        }
+    }
+
+    DownloadImageFingerprint.let {
+        val index = it.instructionMatches[0].index
+        val paramsRegister = it.method.getInstruction<TwoRegisterInstruction>(index).registerA
+        it.method.addInstruction(
+            index + 1,
+            "invoke-static/range { v$paramsRegister .. v$paramsRegister }, " +
+                    "$EXTENSION_DOWNLOAD_LOCATION_CLASS->onImageSave($EXTENSION_IMAGE_DOWNLOAD_PARAMS_INTERFACE)V"
+        )
+    }
+
+    DownloadVideoFingerprint.let {
+        it.replaceWithStaticCall(
+            3,
+            $$"enqueue(Landroid/app/DownloadManager;Landroid/app/DownloadManager$Request;)J"
+        )
+        it.replaceWithStaticCall(
+            1,
+            $$"setDestinationInExternalPublicDir(Landroid/app/DownloadManager$Request;" +
+                    $$"Ljava/lang/String;Ljava/lang/String;)Landroid/app/DownloadManager$Request;"
+        )
+
+        val requestMatch = it.instructionMatches[0]
+        val uriRegister = requestMatch.instruction.registersUsed[1]
+        it.method.addInstruction(
+            requestMatch.index,
+            "invoke-static/range { v$uriRegister .. v$uriRegister }, " +
+                    "$EXTENSION_DOWNLOAD_LOCATION_CLASS->onVideoDownload(Landroid/net/Uri;)V"
+        )
+    }
+
+    val insertParameters = "(Landroid/content/ContentResolver;Landroid/net/Uri;" +
+            "Landroid/content/ContentValues;)Landroid/net/Uri;"
+    SaveImageFingerprint.replaceWithStaticCall(2, "insertImage$insertParameters")
+    SaveToGalleryFingerprint.replaceWithStaticCall(2, "insertSharedImage$insertParameters")
+
+    setExtensionIsPatchIncluded(EXTENSION_DOWNLOAD_LOCATION_CLASS)
+}
