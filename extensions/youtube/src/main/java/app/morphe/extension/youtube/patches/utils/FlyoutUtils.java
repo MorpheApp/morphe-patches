@@ -944,6 +944,9 @@ public final class FlyoutUtils {
         } else {
             nextButtonIndex = addVideoFlyoutButtons(flyoutPanel, nextButtonIndex);
         }
+        // Menus opened without an element, such as the player settings menu, do not set the sender.
+        // Otherwise, they get the items of the post the previous menu was opened from.
+        senderViewRef = new WeakReference<>(null);
 
         if (nextButtonIndex > 0) {
             addFlyoutMenuItem(flyoutPanel, null, null, null, nextButtonIndex, true, null, null, true);
