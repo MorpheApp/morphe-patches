@@ -27,6 +27,8 @@ import android.view.Gravity;
 import android.view.MotionEvent;
 import android.view.View;
 import android.view.ViewGroup;
+import android.view.ViewParent;
+import android.view.ViewTreeObserver;
 import android.view.WindowInsets;
 import android.widget.FrameLayout;
 
@@ -49,7 +51,8 @@ import kotlin.jvm.functions.Function0;
 
 /**
  * Round search button next to the floating navigation bar of {@link GlassNavigationBarPatch}.
- * It is a view above all screens, so it is hidden on screens without the navigation bar.
+ * It is a view above all screens, so it is hidden on screens without the navigation bar
+ * and while a side drawer is over the navigation bar.
  */
 final class GlassNavigationBarSearchButton extends View {
 
@@ -59,6 +62,11 @@ final class GlassNavigationBarSearchButton extends View {
     private static final String BUTTON_TAG = "morphe_glass_navigation_bar_search_button";
 
     private static final String SEARCH_LINK = "reddit://reddit/search";
+
+    /**
+     * Layout of the side drawers, which open over the navigation bar.
+     */
+    private static final String DRAWER_LAYOUT_CLASS = "androidx.drawerlayout.widget.DrawerLayout";
 
     private static final int RIPPLE_COLOR = 0x33888888;
     private static final int ICON_COLOR_LIGHT = 0xFF1C1C1E;
@@ -138,6 +146,28 @@ final class GlassNavigationBarSearchButton extends View {
 
     private final Drawable icon;
 
+    /**
+     * Drawer layout of the window, and its child with the navigation bar. Its other children are the drawers,
+     * which the drawer layout hides while they are closed.
+     */
+    private WeakReference<ViewGroup> drawerLayoutRef = new WeakReference<>(null);
+    private WeakReference<View> drawerContentRef = new WeakReference<>(null);
+    private boolean isDrawerShown;
+
+    // A drawer moves without a layout pass, so it is checked before each frame is drawn.
+    private final ViewTreeObserver.OnPreDrawListener drawerListener = () -> {
+        try {
+            final boolean shown = isDrawerShown();
+            if (isDrawerShown != shown) {
+                isDrawerShown = shown;
+                update();
+            }
+        } catch (Exception ex) {
+            Logger.printException(() -> "drawerListener failure", ex);
+        }
+        return true;
+    };
+
     private GlassNavigationBarSearchButton(Context context) {
         super(context);
         setTag(BUTTON_TAG);
@@ -153,6 +183,63 @@ final class GlassNavigationBarSearchButton extends View {
         });
 
         icon = Objects.requireNonNull(context.getDrawable(SEARCH_ICON)).mutate();
+    }
+
+    @Override
+    protected void onAttachedToWindow() {
+        super.onAttachedToWindow();
+        getViewTreeObserver().addOnPreDrawListener(drawerListener);
+    }
+
+    @Override
+    protected void onDetachedFromWindow() {
+        getViewTreeObserver().removeOnPreDrawListener(drawerListener);
+        super.onDetachedFromWindow();
+    }
+
+    /**
+     * Finds the drawer layout that the navigation bar is in.
+     */
+    private void setDrawerLayout(View bottomNavView) {
+        View child = bottomNavView;
+        ViewParent parent = child.getParent();
+        while (parent instanceof ViewGroup group) {
+            if (isDrawerLayout(group)) {
+                drawerLayoutRef = new WeakReference<>(group);
+                drawerContentRef = new WeakReference<>(child);
+                return;
+            }
+            child = group;
+            parent = group.getParent();
+        }
+    }
+
+    private static boolean isDrawerLayout(View view) {
+        for (Class<?> type = view.getClass(); type != null; type = type.getSuperclass()) {
+            if (DRAWER_LAYOUT_CLASS.equals(type.getName())) {
+                return true;
+            }
+        }
+        return false;
+    }
+
+    /**
+     * @return If a side drawer is open or moving.
+     */
+    private boolean isDrawerShown() {
+        ViewGroup drawerLayout = drawerLayoutRef.get();
+        View content = drawerContentRef.get();
+        if (drawerLayout == null || content == null || content.getParent() != drawerLayout) {
+            return false;
+        }
+
+        for (int i = 0, count = drawerLayout.getChildCount(); i < count; i++) {
+            View child = drawerLayout.getChildAt(i);
+            if (child != content && child.getVisibility() == VISIBLE) {
+                return true;
+            }
+        }
+        return false;
     }
 
     @Override
@@ -251,6 +338,7 @@ final class GlassNavigationBarSearchButton extends View {
             button = new GlassNavigationBarSearchButton(content.getContext());
             content.addView(button, new FrameLayout.LayoutParams(0, 0, Gravity.BOTTOM | Gravity.END));
         }
+        button.setDrawerLayout(bottomNavView);
         buttonRef = new WeakReference<>(button);
     }
 
@@ -264,7 +352,7 @@ final class GlassNavigationBarSearchButton extends View {
         update();
     }
 
-    static void setComposingScreen(Object screen) {
+    static void setComposingScreen(@Nullable Object screen) {
         composingScreen = screen;
     }
 
@@ -466,7 +554,8 @@ final class GlassNavigationBarSearchButton extends View {
                 && isBottomNavInWindow(button)
                 && showBottomNav
                 && !isBarHidden
-                && openSheets.isEmpty();
+                && openSheets.isEmpty()
+                && !button.isDrawerShown;
         final int visibility = show ? VISIBLE : GONE;
         final boolean visibilityChanged = button.getVisibility() != visibility;
         button.setVisibility(visibility);

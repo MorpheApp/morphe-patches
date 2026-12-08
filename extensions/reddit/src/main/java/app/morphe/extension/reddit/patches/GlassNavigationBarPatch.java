@@ -294,6 +294,11 @@ public final class GlassNavigationBarPatch {
      */
     private static final long COLOR_WITHOUT_ALPHA_MASK = 0x00FFFFFFFFFFFFFFL;
 
+    /**
+     * Chat view source of the Chats tab of the Inbox.
+     */
+    private static final String CHAT_SOURCE_INBOX = "MessageInbox";
+
     private static final int GLASS_RGB_DARK = 0x1C1C1E;
     private static final int GLASS_RGB_LIGHT = 0xF2F2F7;
 
@@ -430,6 +435,10 @@ public final class GlassNavigationBarPatch {
     private static float topBarButtonGlassHeightPx;
     private static float railWidthPx;
 
+    /**
+     * Height of the bottom bar, including the system navigation bar, in pixels.
+     */
+    private static float barHeightPx;
     /**
      * Glass of the bottom bar, in pixels from the top of the bar.
      */
@@ -602,6 +611,31 @@ public final class GlassNavigationBarPatch {
         return FROSTED_ENABLED
                 ? modifier.patch_drawWithContent(GlassNavigationBarBlur.ContentDraw.INSTANCE)
                 : modifier;
+    }
+
+    /**
+     * Injection point.
+     *
+     * @param modifier Modifier of the create chat button, which is at the bottom of its screen.
+     * @param source   Chat view source of the screen of the button.
+     */
+    public static Object getCreateChatButtonModifier(Modifier modifier, @Nullable Object source) {
+        // The bar floats over the Chats tab of the Inbox, so the button is placed above it.
+        if (!isBarPillActive()
+                || !(source instanceof Enum<?> sourceEnum)
+                || !CHAT_SOURCE_INBOX.equals(sourceEnum.name())) {
+            return modifier;
+        }
+
+        try {
+            final float density = getDensity();
+            final float barHeight = barHeightPx > 0 ? barHeightPx : getBarRowHeightPx(density);
+            return modifier.patch_padding(0, 0, 0, (barHeight + getLift()) / density);
+        } catch (Exception ex) {
+            Logger.printException(() -> "getCreateChatButtonModifier failure", ex);
+        }
+
+        return modifier;
     }
 
     /**
@@ -1294,6 +1328,7 @@ public final class GlassNavigationBarPatch {
             }
         }
 
+        barHeightPx = barHeight;
         barCapsuleTopPx = top;
         barCapsuleHeightPx = height;
         barCapsuleRadiusPx = getCapsuleRadius(capsuleWidth, height, density);

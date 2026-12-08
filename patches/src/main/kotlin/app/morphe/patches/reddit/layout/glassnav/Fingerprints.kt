@@ -330,6 +330,25 @@ internal object CreateButtonOffsetFingerprint : Fingerprint(
     )
 )
 
+/**
+ * 2026.47.0+
+ *
+ * Create chat button. Parameters: modifier, chat view source, ..., composer, changed flags.
+ */
+internal object CreateChatButtonFingerprint : Fingerprint(
+    returnType = "V",
+    parameters = listOf(
+        "L",
+        $$"Lcom/reddit/matrix/analytics/MatrixAnalytics$ChatViewSource;",
+        "L",
+        "L",
+        "I"
+    ),
+    filters = listOf(
+        newInstance("Lcom/reddit/matrix/feature/fab/CreateChatFabViewModel;")
+    )
+)
+
 internal object IsSearchButtonSupportedFingerprint : Fingerprint(
     definingClass = "Lapp/morphe/extension/reddit/patches/GlassNavigationBarPatch;",
     name = "isSearchButtonSupported",

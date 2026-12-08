@@ -265,6 +265,16 @@ val glassNavigationBarPatch = patch(
                 """
             )
 
+            // Content is not padded for the bar, so the create chat button is moved above it.
+            CreateChatButtonFingerprint.method.addInstructions(
+                0,
+                """
+                    invoke-static/range { p1 .. p2 }, $EXTENSION_CLASS->getCreateChatButtonModifier(${MODIFIER_INTERFACE}Ljava/lang/Object;)Ljava/lang/Object;
+                    move-result-object p1
+                    check-cast p1, $modifierType
+                """
+            )
+
             // The state of the screen being composed. During a transition between screens,
             // the app builds the state of both screens.
             NavScreenContentFingerprint.let {
