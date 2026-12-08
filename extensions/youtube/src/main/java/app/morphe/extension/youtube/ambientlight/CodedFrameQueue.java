@@ -1,6 +1,6 @@
 /*
  * Copyright 2026 Morphe.
- * https://github.com/MorpheApp/morphe-patches
+ * https://github.com/MorpheApp/morphe-patches/pull/6095
  *
  * See the included NOTICE file for GPLv3 Section 7 terms that apply to this code.
  */
@@ -13,17 +13,21 @@ package app.morphe.extension.youtube.ambientlight;
  * Hardware decoders for AVC/HEVC receive B-frames out of presentation order and emit output buffers
  * in strictly increasing presentation timestamp (PTS) order. Ordering queued entries by PTS keeps
  * key-frame flags aligned with released output buffers for both monotonic streams (VP9/AV1) and
- * reordered B-frame streams (AVC/HEVC), with O(1) append in the monotonic fast path and zero
- * heap allocations per frame.
+ * reordered B-frame streams (AVC/HEVC). Entries are kept in a ring buffer, so appending and
+ * removing in order moves no entries, and no frame allocates.
  */
 final class CodedFrameQueue {
+    /** A power of two, so a position in the ring is a bit mask away. */
     static final int CAPACITY = 64;
+    private static final int MASK = CAPACITY - 1;
     /** A key frame that differs less than this share from the last still key frame is the same picture. */
     static final float STILL_KEY_SIZE_SHARE = 1f / 16f;
 
+    // A ring buffer: entry i is at (head + i) & MASK.
     private final long[] pts = new long[CAPACITY];
     private final boolean[] cuts = new boolean[CAPACITY];
     private final int[] sizes = new int[CAPACITY];
+    private int head;
     private int count;
 
     /** Last dequeued cut flag and size, avoiding per-frame result object allocation. */
@@ -33,22 +37,24 @@ final class CodedFrameQueue {
     void enqueue(long presentationTimeUs, boolean cut, int size) {
         if (count == CAPACITY) {
             // Evict the oldest (smallest PTS) entry so a decoder releasing unseen buffers never stalls.
-            System.arraycopy(pts, 1, pts, 0, CAPACITY - 1);
-            System.arraycopy(cuts, 1, cuts, 0, CAPACITY - 1);
-            System.arraycopy(sizes, 1, sizes, 0, CAPACITY - 1);
+            head = (head + 1) & MASK;
             count--;
         }
         int insertAt = count;
-        // Fast path: monotonic PTS appends in O(1); B-frames shift at most the reorder depth (2-4 items).
-        while (insertAt > 0 && pts[insertAt - 1] > presentationTimeUs) {
-            pts[insertAt] = pts[insertAt - 1];
-            cuts[insertAt] = cuts[insertAt - 1];
-            sizes[insertAt] = sizes[insertAt - 1];
+        // Monotonic PTS appends without moving anything. B-frames move at most the reorder depth (2-4 entries).
+        while (insertAt > 0) {
+            final int before = (head + insertAt - 1) & MASK;
+            if (pts[before] <= presentationTimeUs) break;
+            final int at = (head + insertAt) & MASK;
+            pts[at] = pts[before];
+            cuts[at] = cuts[before];
+            sizes[at] = sizes[before];
             insertAt--;
         }
-        pts[insertAt] = presentationTimeUs;
-        cuts[insertAt] = cut;
-        sizes[insertAt] = size;
+        final int at = (head + insertAt) & MASK;
+        pts[at] = presentationTimeUs;
+        cuts[at] = cut;
+        sizes[at] = size;
         count++;
     }
 
@@ -59,18 +65,15 @@ final class CodedFrameQueue {
      */
     boolean dequeue() {
         if (count == 0) return false;
-        lastCut = cuts[0];
-        lastSize = sizes[0];
+        lastCut = cuts[head];
+        lastSize = sizes[head];
+        head = (head + 1) & MASK;
         count--;
-        if (count > 0) {
-            System.arraycopy(pts, 1, pts, 0, count);
-            System.arraycopy(cuts, 1, cuts, 0, count);
-            System.arraycopy(sizes, 1, sizes, 0, count);
-        }
         return true;
     }
 
     void clear() {
+        head = 0;
         count = 0;
     }
 

@@ -117,6 +117,26 @@ public class CodedFrameTest {
     }
 
     @Test
+    public void queueReordersAcrossTheRingEnd() {
+        CodedFrameQueue queue = new CodedFrameQueue();
+        // Move the start of the ring near its end.
+        for (int i = 0; i < CodedFrameQueue.CAPACITY - 2; i++) {
+            queue.enqueue(i, false, 0);
+            assertTrue(queue.dequeue());
+        }
+        // Decode order: I(0), P(3000), B(1000), B(2000)
+        queue.enqueue(0, true, 1);
+        queue.enqueue(3_000, false, 4);
+        queue.enqueue(1_000, false, 2);
+        queue.enqueue(2_000, false, 3);
+        for (int expected = 1; expected <= 4; expected++) {
+            assertTrue(queue.dequeue());
+            assertEquals(expected, queue.lastSize);
+        }
+        assertFalse(queue.dequeue());
+    }
+
+    @Test
     public void queueFlushAndOverflowSafety() {
         CodedFrameQueue queue = new CodedFrameQueue();
         for (int i = 0; i < CodedFrameQueue.CAPACITY + 10; i++) {
