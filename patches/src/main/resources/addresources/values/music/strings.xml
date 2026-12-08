@@ -1102,6 +1102,8 @@ Applies to both limits. At 1.75, four full-width characters count as 7."</string
     <string name="morphe_music_lyrics_mini_next_offset_ms_title">Miniplayer and MediaSession timing offset</string>
     <string name="morphe_music_lyrics_mini_next_offset_ms_summary">Shifts when the next line is shown in the Miniplayer and MediaSession. Use a negative value if lines show up late, for example on the lock screen</string>
     <string name="morphe_settings_music_lyrics_metadata_title">Filters</string>
+    <string name="morphe_music_lyrics_embedding_filter_title">Use LiteRT-LM similarity filter</string>
+    <string name="morphe_music_lyrics_embedding_filter_summary">Also removes lines and title decorations that match the filters you saved, using the downloaded on-device embedding model. Proper nouns and stopwords only protect text. Requires the AI search model; cannot be turned on until it is downloaded.</string>
     <string name="morphe_music_lyrics_custom_regex_title">Metadata regex</string>
     <string name="morphe_music_lyrics_custom_regex_summary">Regular expression applied to titles, artists, and albums before looking up lyrics and when scoring whether two titles match. Leave empty to disable both. The default removes common clutter like \"Official Video\", \"Remaster\", \"【插曲】\", and \"- Topic\"</string>
     <string name="morphe_music_lyrics_text_filter_title">Lyrics filter regex</string>

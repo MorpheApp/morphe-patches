@@ -135,6 +135,10 @@ val lyricsPatch = patch(
 
     compatibleWith(COMPATIBILITY_YOUTUBE_MUSIC)
 
+    // The optional on-device similarity filter uses the shared LiteRT-LM embedding extension.
+    // Including it here means the lyrics patch works whether or not Settings assistant is selected.
+    extendWith("extensions/assistant.mpe")
+
     execute {
         PreferenceScreen.LYRICS.addPreferences(
             SwitchPreference("morphe_music_lyrics_enabled", summary = true),
@@ -349,6 +353,11 @@ val lyricsPatch = patch(
                 key = "morphe_settings_music_lyrics_metadata",
                 sorting = Sorting.UNSORTED,
                 preferences = setOf(
+                    SwitchPreference(
+                        key = "morphe_music_lyrics_embedding_filter",
+                        summary = true,
+                        tag = "app.morphe.extension.music.settings.preference.LyricsEmbeddingFilterPreference"
+                    ),
                     TextPreference(
                         key = "morphe_music_lyrics_custom_regex",
                         inputType = InputType.TEXT_MULTI_LINE

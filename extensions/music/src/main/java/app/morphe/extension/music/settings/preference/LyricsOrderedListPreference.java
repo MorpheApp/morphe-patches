@@ -112,7 +112,7 @@ public final class LyricsOrderedListPreference extends Preference {
         PROVIDER_URLS.put("Luna", "https://www.qishui.com/");
         PROVIDER_URLS.put("PetitLyrics", "https://petitlyrics.com/");
         PROVIDER_URLS.put("bLyrics", "https://betterlyrics.org/");
-        PROVIDER_URLS.put("LyricsPlus", "https://lyricsplus.prjktla.my.id/");
+        PROVIDER_URLS.put("LyricsPlus", "https://youlyplus.prjktla.my.id/findlyrics.html");
         PROVIDER_URLS.put("Unison", "https://unison.betterlyrics.org/");
         PROVIDER_URLS.put("SimpMusic", "https://lyrics.simpmusic.org/");
         PROVIDER_URLS.put("AMLL", "https://amlldb.bikonoo.com/");

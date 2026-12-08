@@ -24,9 +24,11 @@ import androidx.annotation.Nullable;
 import java.lang.ref.WeakReference;
 import java.text.Normalizer;
 
+import app.morphe.extension.assistant.LyricsEmbeddingBridge.Category;
 import app.morphe.extension.music.patches.lyrics.LyricsButtonPatch;
 import app.morphe.extension.music.patches.lyrics.LyricsManager;
 import app.morphe.extension.music.patches.lyrics.derive.LyricsTuningConfig;
+import app.morphe.extension.music.patches.lyrics.model.LyricsEmbeddingIndex;
 import app.morphe.extension.music.patches.lyrics.model.LyricsFilterDefaults;
 import app.morphe.extension.music.patches.lyrics.session.LockScreenLyrics;
 import app.morphe.extension.music.patches.lyrics.session.MiniplayerLyrics;
@@ -151,9 +153,41 @@ public final class LyricsPanelInstaller {
             }
             if (Settings.LYRICS_SOURCE.key.equals(key)
                     || Settings.LYRICS_SPLIT_BACKGROUND.key.equals(key)
-                    || LyricsFilterDefaults.LYRICS_CUSTOM_REGEX.key.equals(key)
+                    || LyricsFilterDefaults.LYRICS_EMBEDDING_REMOVE_THRESHOLD.key.equals(key)
+                    || LyricsFilterDefaults.LYRICS_EMBEDDING_MARGIN.key.equals(key)
+                    || LyricsFilterDefaults.LYRICS_EMBEDDING_MAX_REMOVE_RATIO.key.equals(key)
+                    || LyricsFilterDefaults.LYRICS_EMBEDDING_CREDIT_THRESHOLD.key.equals(key)
+                    || LyricsFilterDefaults.LYRICS_EMBEDDING_DECORATION_THRESHOLD.key.equals(key)
+                    || LyricsFilterDefaults.LYRICS_EMBEDDING_EXCLUDE_THRESHOLD.key.equals(key)
+                    || LyricsFilterDefaults.LYRICS_EMBEDDING_DRY_RUN.key.equals(key)) {
+                LyricsManager.getInstance().reloadAfterSettingsChange();
+                return;
+            }
+            if (LyricsFilterDefaults.LYRICS_CUSTOM_REGEX.key.equals(key)
                     || LyricsFilterDefaults.LYRICS_TEXT_FILTER.key.equals(key)
-                    || LyricsFilterDefaults.LYRICS_CREDIT_LINE_REGEX.key.equals(key)) {
+                    || LyricsFilterDefaults.LYRICS_CREDIT_LINE_REGEX.key.equals(key)
+                    || Settings.LYRICS_WORD_CLOUD_PROPER_NOUNS.key.equals(key)
+                    || Settings.LYRICS_WORD_CLOUD_STOPWORDS.key.equals(key)) {
+                // Rebuild the seed index from the edited dialogs off the main thread so a URL
+                // can be fetched; only seeds that changed are embedded, the rest come from disk.
+                final Context appContext = Utils.getContext();
+                LyricsEmbeddingIndex.reset();
+                Utils.runOnBackgroundThread(() -> LyricsEmbeddingIndex.ensure(
+                        appContext,
+                        () -> LyricsManager.getInstance().reloadAfterSettingsChange(),
+                        Category.values()));
+                return;
+            }
+            if (LyricsFilterDefaults.LYRICS_EMBEDDING_FILTER.key.equals(key)) {
+                // The index is built only while the filter is on; build it off the main thread
+                // so a dialog URL can be fetched, then reload so the first lyrics get cleaned.
+                if (LyricsFilterDefaults.LYRICS_EMBEDDING_FILTER.get()) {
+                    final Context appContext = Utils.getContext();
+                    Utils.runOnBackgroundThread(() -> LyricsEmbeddingIndex.prepare(appContext,
+                            () -> LyricsManager.getInstance().reloadAfterSettingsChange()));
+                } else {
+                    LyricsEmbeddingIndex.reset();
+                }
                 LyricsManager.getInstance().reloadAfterSettingsChange();
                 return;
             }
