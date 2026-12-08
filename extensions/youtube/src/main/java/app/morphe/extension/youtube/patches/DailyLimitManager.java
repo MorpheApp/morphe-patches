@@ -1,6 +1,7 @@
 /*
  * Copyright 2026 Morphe.
- * https://github.com/MorpheApp/morphe-patches
+ * https://github.com/MorpheApp/morphe-patches/pull/6073
+ * https://github.com/MorpheApp/morphe-patches/pull/6093
  *
  * See the included NOTICE file for GPLv3 Section 7 terms that apply to this code.
  */
@@ -19,152 +20,134 @@ import java.util.Set;
 import app.morphe.extension.shared.Logger;
 import app.morphe.extension.shared.Utils;
 import app.morphe.extension.youtube.settings.Settings;
+import app.morphe.extension.youtube.shared.PlayerType;
+import app.morphe.extension.youtube.shared.ShortsPlayerState;
 
 /**
- * Tracks unique YouTube video IDs watched on the current local calendar day (YYYY-MM-DD)
- * in {@link SharedPreferences} and automatically resets the counter when the day changes.
+ * Counts the unique videos watched on the current day.
  */
 @SuppressWarnings("unused")
 public final class DailyLimitManager {
 
-    private static final String PREFS_NAME = "morphe_daily_video_limit";
+    static final boolean ENABLED = Settings.DAILY_VIDEO_LIMIT_ENABLED.get();
+
+    private static final String PREFERENCES_NAME = "morphe_daily_video_limit";
     private static final String KEY_DATE = "current_date";
     private static final String KEY_VIDEO_IDS = "watched_video_ids";
 
-    private static final Object LOCK = new Object();
-
+    /**
+     * Day of {@link #videoIds}, or null if not yet loaded.
+     */
     @Nullable
-    private static String loadedDate;
+    private static String date;
 
-    private static final Set<String> watchedVideoIds = new HashSet<>();
+    private static final Set<String> videoIds = new HashSet<>();
 
-    private DailyLimitManager() {
+    static {
+        if (ENABLED) {
+            // A video that plays in the feed keeps playing when opened, without a new video id.
+            // If another video is opened, its player response is already loaded and the
+            // player still has the feed video until the video id hook is called.
+            PlayerType.getOnChange().addObserver(type -> {
+                try {
+                    String videoId = VideoInformation.getVideoId();
+                    if (isWatching() && videoId.equals(VideoInformation.getPlayerResponseVideoId())) {
+                        recordVideo(videoId);
+                    }
+                } catch (Exception ex) {
+                    Logger.printException(() -> "PlayerType observer failure", ex);
+                }
+            });
+        }
     }
 
     /**
      * Injection point.
-     * <p>
-     * Records a watched video ID for the current day. Duplicate calls for the same video ID
-     * (e.g. pause/resume or screen rotation) are ignored.
      */
-    public static void recordVideoId(@Nullable String videoId) {
+    public static void setVideoId(String videoId) {
+        if (!ENABLED) return;
         try {
-            if (!Settings.DAILY_VIDEO_LIMIT_ENABLED.get()) {
-                return;
+            if (isWatching()) {
+                recordVideo(videoId);
             }
-            if (videoId == null || videoId.isEmpty()) {
-                return;
-            }
-
-            String today = getCurrentDate();
-            synchronized (LOCK) {
-                ensureLoadedForTodayLocked(today);
-                if (!watchedVideoIds.add(videoId)) {
-                    return;
-                }
-
-                SharedPreferences prefs = getPreferences();
-                if (prefs != null) {
-                    // Store a defensive copy since SharedPreferences keeps the set reference in memory.
-                    prefs.edit()
-                            .putString(KEY_DATE, today)
-                            .putStringSet(KEY_VIDEO_IDS, new HashSet<>(watchedVideoIds))
-                            .apply();
-                }
-
-                final int count = watchedVideoIds.size();
-                final int max = getMaxVideosPerDay();
-                Logger.printDebug(() -> "Daily video limit recorded videoId=" + videoId
-                        + " (" + count + "/" + max + " on " + today + ")");
-            }
-
-            // Immediately update any active Home/Subscriptions feed containers.
-            DailyLimitFeedBlocker.refreshAll();
         } catch (Exception ex) {
-            Logger.printException(() -> "recordVideoId failure", ex);
+            Logger.printException(() -> "setVideoId failure", ex);
         }
     }
 
     /**
-     * @return {@code true} if the daily video limit feature is enabled and the user has watched
-     *         at least the configured maximum number of unique videos today.
+     * @return If a video is open in the player or the Shorts player,
+     *         and not only playing in the feed.
      */
-    public static boolean isLimitReached() {
-        if (!Settings.DAILY_VIDEO_LIMIT_ENABLED.get()) {
-            return false;
-        }
+    private static boolean isWatching() {
+        if (ShortsPlayerState.isOpen()) return true;
+        PlayerType type = PlayerType.getCurrent();
+        return !type.isNoneOrHidden() && type != PlayerType.INLINE_MINIMAL;
+    }
 
-        final int maxVideos = getMaxVideosPerDay();
-        String today = getCurrentDate();
-        synchronized (LOCK) {
-            ensureLoadedForTodayLocked(today);
-            return watchedVideoIds.size() >= maxVideos;
+    private static void recordVideo(String videoId) {
+        if (videoId.isEmpty()) return;
+
+        final int count;
+        synchronized (DailyLimitManager.class) {
+            String today = loadToday();
+            if (!videoIds.add(videoId)) return;
+            count = videoIds.size();
+            save(today);
         }
+        Logger.printDebug(() -> "Watched video: " + videoId + " count: " + count);
+
+        DailyLimitFeedBlocker.updateAllPages();
     }
 
     /**
-     * @return The number of unique videos watched today.
+     * @return If the limit is enabled and today's number of watched videos reached it.
      */
-    public static int getWatchedCountToday() {
-        String today = getCurrentDate();
-        synchronized (LOCK) {
-            ensureLoadedForTodayLocked(today);
-            return watchedVideoIds.size();
-        }
+    static boolean isLimitReached() {
+        return ENABLED && getWatchedCount() >= getMaxVideos();
     }
 
-    /**
-     * @return The configured daily maximum number of videos (never negative).
-     */
-    public static int getMaxVideosPerDay() {
+    static synchronized int getWatchedCount() {
+        loadToday();
+        return videoIds.size();
+    }
+
+    static int getMaxVideos() {
         return Math.max(0, Settings.DAILY_VIDEO_LIMIT_MAX.get());
     }
 
-    private static String getCurrentDate() {
-        return LocalDate.now().toString();
-    }
-
-    @Nullable
     private static SharedPreferences getPreferences() {
-        Context context = Utils.getContext();
-        return context != null ? context.getSharedPreferences(PREFS_NAME, Context.MODE_PRIVATE) : null;
+        return Utils.getContext().getSharedPreferences(PREFERENCES_NAME, Context.MODE_PRIVATE);
     }
 
     /**
-     * Loads today's watched video IDs from SharedPreferences on first access,
-     * or resets the persisted set when the calendar date changes.
-     * Caller must hold {@link #LOCK}.
+     * Loads the videos of today, or clears them if the day changed.
+     *
+     * @return Today's date.
      */
-    private static void ensureLoadedForTodayLocked(String today) {
-        if (today.equals(loadedDate)) {
-            return;
-        }
+    private static String loadToday() {
+        String today = LocalDate.now().toString();
+        if (today.equals(date)) return today;
 
-        SharedPreferences prefs = getPreferences();
-        if (loadedDate == null && prefs != null) {
-            String storedDate = prefs.getString(KEY_DATE, null);
-            if (today.equals(storedDate)) {
-                Set<String> storedIds = prefs.getStringSet(KEY_VIDEO_IDS, null);
-                watchedVideoIds.clear();
-                if (storedIds != null) {
-                    watchedVideoIds.addAll(storedIds);
+        videoIds.clear();
+        if (date == null) {
+            SharedPreferences preferences = getPreferences();
+            if (today.equals(preferences.getString(KEY_DATE, null))) {
+                Set<String> saved = preferences.getStringSet(KEY_VIDEO_IDS, null);
+                if (saved != null) {
+                    videoIds.addAll(saved);
                 }
-                loadedDate = today;
-                final int count = watchedVideoIds.size();
-                Logger.printDebug(() -> "Loaded " + count + " daily watched videos for " + today);
-                return;
             }
         }
+        date = today;
+        return today;
+    }
 
-        // First run or calendar date rolled over: reset state for the new day.
-        watchedVideoIds.clear();
-        loadedDate = today;
-        if (prefs != null) {
-            prefs.edit()
-                    .putString(KEY_DATE, today)
-                    .putStringSet(KEY_VIDEO_IDS, new HashSet<>())
-                    .apply();
-        }
-        Logger.printDebug(() -> "Reset daily watched videos for " + today);
+    private static void save(String today) {
+        // The preferences keep the set given, so they are given a copy.
+        getPreferences().edit()
+                .putString(KEY_DATE, today)
+                .putStringSet(KEY_VIDEO_IDS, new HashSet<>(videoIds))
+                .apply();
     }
 }

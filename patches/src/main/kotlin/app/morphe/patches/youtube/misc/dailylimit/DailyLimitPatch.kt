@@ -1,6 +1,7 @@
 /*
  * Copyright 2026 Morphe.
- * https://github.com/MorpheApp/morphe-patches
+ * https://github.com/MorpheApp/morphe-patches/pull/6073
+ * https://github.com/MorpheApp/morphe-patches/pull/6093
  *
  * See the included NOTICE file for GPLv3 Section 7 terms that apply to this code.
  */
@@ -15,10 +16,9 @@ import app.morphe.patches.shared.misc.settings.preference.SwitchPreference
 import app.morphe.patches.shared.misc.settings.preference.TextPreference
 import app.morphe.patches.youtube.misc.extension.sharedExtensionPatch
 import app.morphe.patches.youtube.misc.navigation.EXTENSION_BROWSE_PAGE_INTERFACE
-import app.morphe.patches.youtube.misc.navigation.addBrowseIdHook
+import app.morphe.patches.youtube.misc.navigation.addBrowsePageHook
 import app.morphe.patches.youtube.misc.navigation.addBrowseViewHook
 import app.morphe.patches.youtube.misc.navigation.browseIdHookPatch
-import app.morphe.patches.youtube.misc.navigation.navigationBarHookPatch
 import app.morphe.patches.youtube.misc.playertype.playerTypeHookPatch
 import app.morphe.patches.youtube.misc.settings.PreferenceScreen
 import app.morphe.patches.youtube.misc.settings.settingsPatch
@@ -30,20 +30,19 @@ import app.morphe.patches.youtube.video.videoid.videoIdPatch
 private const val EXTENSION_MANAGER_CLASS =
     "Lapp/morphe/extension/youtube/patches/DailyLimitManager;"
 
-private const val EXTENSION_BLOCKER_CLASS =
+private const val EXTENSION_FEED_BLOCKER_CLASS =
     "Lapp/morphe/extension/youtube/patches/DailyLimitFeedBlocker;"
 
 @Suppress("unused")
-val dailyLimitPatch = patch(
+val dailyVideoLimitPatch = patch(
     name = "Daily video limit",
-    description = "Adds an option to limit the number of unique videos watched per day, " +
-            "hiding Home and Subscriptions feeds once the limit is reached while keeping Search active."
+    description = "Adds an option to hide the Home and Subscriptions feeds " +
+            "once a number of videos is watched in a day."
 ) {
     dependsOn(
         sharedExtensionPatch,
         settingsPatch,
         browseIdHookPatch,
-        navigationBarHookPatch,
         playerTypeHookPatch,
         videoIdPatch
     )
@@ -62,14 +61,14 @@ val dailyLimitPatch = patch(
             )
         )
 
-        hookVideoId("$EXTENSION_MANAGER_CLASS->recordVideoId(Ljava/lang/String;)V")
-        hookBackgroundPlayVideoId("$EXTENSION_MANAGER_CLASS->recordVideoId(Ljava/lang/String;)V")
+        hookVideoId("$EXTENSION_MANAGER_CLASS->setVideoId(Ljava/lang/String;)V")
+        hookBackgroundPlayVideoId("$EXTENSION_MANAGER_CLASS->setVideoId(Ljava/lang/String;)V")
 
         addBrowseViewHook(
-            "$EXTENSION_BLOCKER_CLASS->onBrowseViewCreated(${EXTENSION_BROWSE_PAGE_INTERFACE}Landroid/view/View;)V"
+            "$EXTENSION_FEED_BLOCKER_CLASS->onBrowseViewCreated(${EXTENSION_BROWSE_PAGE_INTERFACE}Landroid/view/View;)V"
         )
-        addBrowseIdHook(
-            "$EXTENSION_BLOCKER_CLASS->onBrowseIdChanged(Ljava/lang/String;)V"
+        addBrowsePageHook(
+            "$EXTENSION_FEED_BLOCKER_CLASS->setBrowsePage(${EXTENSION_BROWSE_PAGE_INTERFACE}Ljava/lang/String;)V"
         )
     }
 }
