@@ -628,7 +628,9 @@ This cannot be turned off in the app. Only clearing the app data undoes it."</st
     <string name="morphe_remember_collapsed_comments_title">Remember collapsed comments</string>
     <string name="morphe_remember_collapsed_comments_summary">Comments you collapse stay collapsed when you reopen the post</string>
 
-    <!-- misc.downloadall.downloadAllFromGalleryPatch -->
+    <!-- misc.downloads.downloadsPatch -->
+    <string name="morphe_allow_video_downloads_title">Allow video downloads</string>
+    <string name="morphe_allow_video_downloads_summary">Show Download for videos that Reddit offers no download for, such as the videos of some subreddits and videos in comments</string>
     <string name="morphe_download_all_dialog_message">Save only the item you are viewing, or every item in the gallery?</string>
     <string name="morphe_download_all_all">All %s</string>
     <string name="morphe_download_all_done">%s items saved</string>
@@ -638,8 +640,6 @@ This cannot be turned off in the app. Only clearing the app data undoes it."</st
     <string name="morphe_download_all_partial">Saved %1$s of %2$s items</string>
     <string name="morphe_download_all_started">Downloading %s items</string>
     <string name="morphe_download_all_this_one">This one</string>
-
-    <!-- misc.downloadlocation.downloadLocationPatch -->
     <string name="morphe_download_location_title">Download location</string>
     <string name="morphe_download_location_account_anonymous">Anonymous (logged out or incognito)</string>
     <string name="morphe_download_location_account_current">%s (current)</string>
@@ -760,7 +760,7 @@ To use an older version, you must &lt;b>uninstall&lt;/b> Reddit and then install
 
     <!-- misc.assistant.settingsAssistantPatch -->
     <string name="morphe_settings_assistant_hint">e.g. make the bottom bar see-through, stop videos autoplaying</string>
-    <string name="morphe_settings_assistant_offtopic_note">I only find settings to customise and mod the %1$s app. Try something like \"hide promoted posts\" or \"make the bar see-through\".</string>
+    <string name="morphe_settings_assistant_offtopic_note">I only find settings to customize and mod the %1$s app. Try something like \"hide promoted posts\" or \"make the bar see-through\".</string>
     <string name="morphe_navigation_bar_tabs_ai_hint">Opens an editor: drag buttons to reorder, tap Remove to hide one, use Add to bring back Search, Chat, Create or Inbox, or add a community shortcut. Restart Reddit after saving.</string>
     <string name="morphe_finer_text_size_ai_hint">Opens Reddit\'s text size slider with finer steps from 85% to 200%.</string>
     <string name="morphe_reddit_builtin_dark_mode_title">Dark mode</string>
@@ -771,7 +771,7 @@ To use an older version, you must &lt;b>uninstall&lt;/b> Reddit and then install
     <string name="morphe_reddit_builtin_auto_dark_mode_does">Follows your phone\'s dark mode or switches at sunrise and sunset.</string>
     <string name="morphe_reddit_builtin_themes_title">Light theme and Dark theme</string>
     <string name="morphe_reddit_builtin_themes_path">Settings > Dark mode > Light theme / Dark theme</string>
-    <string name="morphe_reddit_builtin_themes_does">Picks Reddit\'s colour theme, such as Night or Midnight (AMOLED).</string>
+    <string name="morphe_reddit_builtin_themes_does">Picks Reddit\'s color theme, such as Night or Midnight (AMOLED).</string>
     <string name="morphe_reddit_builtin_default_view_title">Default view</string>
     <string name="morphe_reddit_builtin_default_view_path">Settings > View options > Default view</string>
     <string name="morphe_reddit_builtin_default_view_does">Shows feeds as large cards or compact rows.</string>

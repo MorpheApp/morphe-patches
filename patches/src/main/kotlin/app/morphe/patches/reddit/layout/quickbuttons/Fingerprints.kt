@@ -19,8 +19,8 @@ import app.morphe.patcher.resource.ResourceType
 import app.morphe.patcher.resourceLiteral
 import app.morphe.patcher.string
 import app.morphe.patches.reddit.layout.postbuttons.ActionBarActionToStringFingerprint
-import app.morphe.patches.reddit.misc.downloadall.ShareActionDownloadMediaFingerprint
-import app.morphe.patches.reddit.misc.downloadall.ShareSheetLoadLinkFingerprint
+import app.morphe.patches.reddit.misc.downloads.ShareActionDownloadMediaFingerprint
+import app.morphe.patches.reddit.misc.downloads.ShareSheetLoadLinkFingerprint
 import app.morphe.patches.reddit.misc.version.is_2026_46_0_or_greater
 import com.android.tools.smali.dexlib2.AccessFlags
 import com.android.tools.smali.dexlib2.Opcode
@@ -152,7 +152,7 @@ internal object ActionItemClickedToStringFingerprint : Fingerprint(
 )
 
 /**
- * Id of a share sheet item, which is the hash code of the object matched third.
+ * ID of a share sheet item, which is the hash code of the object matched third.
  */
 private fun sheetItemIdFilters(label: String, iconName: String) = listOf(
     resourceLiteral(ResourceType.STRING, label),
