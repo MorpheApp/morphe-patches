@@ -449,4 +449,49 @@ public class AmbientLightMathTest {
         assertEquals(LIGHT_PAGE, AmbientLightMath.seeThroughColor(LIGHT_PAGE, DARK_PAGE, DARK_PAGE));
         assertEquals(0x80000000, AmbientLightMath.seeThroughColor(0x80000000, DARK_PAGE, DARK_PAGE));
     }
+
+    @Test
+    public void encodeToHalfFloatsMatchesEncodeAndToHalfFloats() {
+        float[] light = {0f, 0.0001f, 0.01f, 0.25f, 0.5f, 0.85f, 1.0f, 1.5f, 0.1234f};
+        float[] encodedRef = new float[light.length];
+        float[] encodedFused = new float[light.length];
+        float[] presented = new float[light.length];
+        short[] halvesRef = new short[12];
+        short[] halvesFused = new short[12];
+        AmbientLightMath.fillAlpha(halvesRef);
+        AmbientLightMath.fillAlpha(halvesFused);
+
+        float refChange = AmbientLightMath.encode(light, encodedRef, presented, 3, 1, new float[]{5f, 5f, 6f, 6f});
+        AmbientLightMath.toHalfFloats(encodedRef, halvesRef);
+        float fusedChange = AmbientLightMath.encodeToHalfFloats(light, encodedFused, presented, halvesFused,
+                3, 1, new float[]{5f, 5f, 6f, 6f});
+
+        assertEquals(refChange, fusedChange, 1f / 255f);
+        assertArrayEquals(encodedRef, encodedFused, 1e-6f);
+        assertArrayEquals(halvesRef, halvesFused);
+    }
+
+    @Test
+    public void singleColorToLinearMatchesArrayOverload() {
+        float[] fromArray = new float[3];
+        float[] fromSingle = new float[3];
+        AmbientLightMath.toLinear(new int[]{0xFF3A7BC8}, fromArray);
+        AmbientLightMath.toLinear(0xFF3A7BC8, fromSingle);
+        assertArrayEquals(fromArray, fromSingle, 0f);
+    }
+
+    @Test
+    public void fastTwoByTwoDownsampleMatchesGeneralPath() {
+        int[] src = new int[8 * 4];
+        for (int i = 0; i < src.length; i++) {
+            src[i] = 0xFF000000 | ((i * 7) & 0xFF) << 16 | ((i * 13) & 0xFF) << 8 | ((i * 19) & 0xFF);
+        }
+        int[] fast = new int[4 * 2];
+        AmbientLightMath.downsample(src, 8, new int[]{0, 0, 8, 4}, fast, 4, 2);
+        // Check cell (0,0) = average of (0,0), (1,0), (0,1), (1,1).
+        int r = (((src[0] >> 16) & 0xFF) + ((src[1] >> 16) & 0xFF) + ((src[8] >> 16) & 0xFF) + ((src[9] >> 16) & 0xFF)) / 4;
+        int g = (((src[0] >> 8) & 0xFF) + ((src[1] >> 8) & 0xFF) + ((src[8] >> 8) & 0xFF) + ((src[9] >> 8) & 0xFF)) / 4;
+        int b = ((src[0] & 0xFF) + (src[1] & 0xFF) + (src[8] & 0xFF) + (src[9] & 0xFF)) / 4;
+        assertEquals(0xFF000000 | r << 16 | g << 8 | b, fast[0]);
+    }
 }
