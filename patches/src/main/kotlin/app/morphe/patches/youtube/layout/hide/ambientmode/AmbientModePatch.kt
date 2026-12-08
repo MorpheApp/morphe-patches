@@ -61,6 +61,7 @@ import com.android.tools.smali.dexlib2.iface.instruction.FiveRegisterInstruction
 import com.android.tools.smali.dexlib2.iface.instruction.NarrowLiteralInstruction
 import com.android.tools.smali.dexlib2.iface.instruction.OneRegisterInstruction
 import com.android.tools.smali.dexlib2.iface.instruction.ReferenceInstruction
+import com.android.tools.smali.dexlib2.iface.instruction.RegisterRangeInstruction
 import com.android.tools.smali.dexlib2.iface.reference.MethodReference
 import com.android.tools.smali.dexlib2.util.MethodUtil
 
@@ -146,6 +147,7 @@ val ambientModePatch = patch(
                         tag = "app.morphe.extension.shared.settings.preference.SeekBarPreference",
                         selectable = true
                     ),
+                    ListPreference("morphe_enhanced_ambient_mode_battery_saving"),
                     SwitchPreference("morphe_shorts_ambient_mode", summary = true),
                     SwitchPreference("morphe_interface_ambient_colors", summary = true),
                     SwitchPreference("morphe_bypass_ambient_mode_restrictions", summary = true),
@@ -160,6 +162,94 @@ val ambientModePatch = patch(
         //
         lithoDrawableColorHook("$EXTENSION_ENHANCED_AMBIENT_MODE_CLASS->getLithoColor(Landroid/graphics/drawable/Drawable;I)I")
         videoTimeHook(EXTENSION_ENHANCED_AMBIENT_MODE_CLASS, "setVideoTime")
+
+        // Battery saving captures the video less often, and a scene cut as it goes to the screen.
+        // The coded frames are followed from decoder input to output release (including flush on seek).
+        val queueInputBufferCall = "Landroid/media/MediaCodec;->queueInputBuffer(IIIJI)V"
+        Fingerprint(
+            filters = listOf(methodCall(smali = queueInputBufferCall)),
+            custom = { _, classDef -> !classDef.type.startsWith("Lapp/morphe/extension") }
+        ).matchAllOrNull()?.forEach { match ->
+            match.method.apply {
+                findInstructionIndicesReversedOrThrow(methodCall(smali = queueInputBufferCall)).forEach { index ->
+                    val start = getInstruction<RegisterRangeInstruction>(index).startRegister
+                    addInstruction(
+                        index,
+                        "invoke-static/range { v$start .. v${start + 6} }, $EXTENSION_ENHANCED_AMBIENT_MODE_CLASS->" +
+                                "onCodecInput(Landroid/media/MediaCodec;IIIJI)V"
+                    )
+                }
+            }
+        }
+        val releaseOutputBufferCall = "Landroid/media/MediaCodec;->releaseOutputBuffer(IZ)V"
+        Fingerprint(
+            filters = listOf(methodCall(smali = releaseOutputBufferCall)),
+            custom = { _, classDef -> !classDef.type.startsWith("Lapp/morphe/extension") }
+        ).matchAllOrNull()?.forEach { match ->
+            match.method.apply {
+                findInstructionIndicesReversedOrThrow(methodCall(smali = releaseOutputBufferCall)).forEach { index ->
+                    val instruction = getInstruction(index)
+                    val call = "$EXTENSION_ENHANCED_AMBIENT_MODE_CLASS->" +
+                            "onOutputBufferReleased(Landroid/media/MediaCodec;IZ)V"
+                    if (instruction is RegisterRangeInstruction) {
+                        val start = instruction.startRegister
+                        addInstruction(index, "invoke-static/range { v$start .. v${start + 2} }, $call")
+                    } else {
+                        instruction as FiveRegisterInstruction
+                        addInstruction(
+                            index,
+                            "invoke-static { v${instruction.registerC}, v${instruction.registerD}, " +
+                                    "v${instruction.registerE} }, $call"
+                        )
+                    }
+                }
+            }
+        }
+        val releaseAtTimeCall = "Landroid/media/MediaCodec;->releaseOutputBuffer(IJ)V"
+        Fingerprint(
+            filters = listOf(methodCall(smali = releaseAtTimeCall)),
+            custom = { _, classDef -> !classDef.type.startsWith("Lapp/morphe/extension") }
+        ).matchAllOrNull()?.forEach { match ->
+            match.method.apply {
+                findInstructionIndicesReversedOrThrow(methodCall(smali = releaseAtTimeCall)).forEach { index ->
+                    val instruction = getInstruction(index)
+                    val call = "$EXTENSION_ENHANCED_AMBIENT_MODE_CLASS->" +
+                            "onVideoFrameReleased(Landroid/media/MediaCodec;IJ)V"
+                    if (instruction is RegisterRangeInstruction) {
+                        val start = instruction.startRegister
+                        addInstruction(index + 1, "invoke-static/range { v$start .. v${start + 3} }, $call")
+                    } else {
+                        instruction as FiveRegisterInstruction
+                        addInstruction(
+                            index + 1,
+                            "invoke-static { v${instruction.registerC}, v${instruction.registerD}, " +
+                                    "v${instruction.registerE}, v${instruction.registerF} }, $call"
+                        )
+                    }
+                }
+            }
+        }
+        val flushCall = "Landroid/media/MediaCodec;->flush()V"
+        Fingerprint(
+            filters = listOf(methodCall(smali = flushCall)),
+            custom = { _, classDef -> !classDef.type.startsWith("Lapp/morphe/extension") }
+        ).matchAllOrNull()?.forEach { match ->
+            match.method.apply {
+                findInstructionIndicesReversedOrThrow(methodCall(smali = flushCall)).forEach { index ->
+                    val instruction = getInstruction(index)
+                    val register = if (instruction is RegisterRangeInstruction) {
+                        instruction.startRegister
+                    } else {
+                        (instruction as FiveRegisterInstruction).registerC
+                    }
+                    addInstruction(
+                        index,
+                        "invoke-static/range { v$register .. v$register }, $EXTENSION_ENHANCED_AMBIENT_MODE_CLASS->" +
+                                "onCodecFlushed(Landroid/media/MediaCodec;)V"
+                    )
+                }
+            }
+        }
         // Without this the rows of the playlist panel keep their plain background.
         TouchFeedbackDrawableDrawFingerprint.let {
             it.methodOrNull?.apply {
