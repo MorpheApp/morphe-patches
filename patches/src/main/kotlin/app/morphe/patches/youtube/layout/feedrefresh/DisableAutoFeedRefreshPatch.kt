@@ -421,15 +421,20 @@ internal val keepPagesPatch = patch(
         // The inline playback of the feeds plays above the pages, and it stops when its page is removed.
         // A page hidden under the page opened from it stops the inline playback instead,
         // so the video of the feed and its buttons do not stay above the page opened.
-        InlinePlaybackLifecycleControllerFingerprint.classDef.addPatchInterface(
+        val inlinePlaybackControllerFingerprint = if (is_21_49_or_greater) {
+            InlinePlaybackLifecycleControllerFingerprint
+        } else {
+            InlinePlaybackLifecycleControllerLegacyFingerprint
+        }
+        inlinePlaybackControllerFingerprint.classDef.addPatchInterface(
             EXTENSION_INLINE_PLAYBACK_CONTROLLER_INTERFACE,
             "patch_stopInlinePlayback",
             """
-                invoke-virtual { p0 }, ${InlinePlaybackStopFingerprint.method}
+                invoke-virtual { p0 }, ${inlinePlaybackStopFingerprint(inlinePlaybackControllerFingerprint).method}
                 return-void
             """
         )
-        InlinePlaybackLifecycleControllerConstructorFingerprint.method.apply {
+        inlinePlaybackLifecycleControllerConstructorFingerprint(inlinePlaybackControllerFingerprint).method.apply {
             addInstruction(
                 indexOfFirstInstructionReversedOrThrow(Opcode.RETURN_VOID),
                 "invoke-static { p0 }, $EXTENSION_CLASS->" +

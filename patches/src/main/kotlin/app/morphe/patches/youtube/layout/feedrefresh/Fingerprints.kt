@@ -635,23 +635,38 @@ internal object ShortsPaneFragmentOnCreateViewFingerprint : Fingerprint(
 
 /**
  * Inline playback of the feeds, which plays above the pages.
+ * 21.49 also has an obfuscated copy of the controller, so the class is matched by name too.
  */
 internal object InlinePlaybackLifecycleControllerFingerprint : Fingerprint(
+    definingClass = "Lcom/google/android/apps/youtube/app/common/ui/inline/DefaultInlinePlaybackLifecycleController;",
     filters = listOf(
         string("Requested Playback when currentRequest has status ")
     )
 )
 
-internal object InlinePlaybackLifecycleControllerConstructorFingerprint : Fingerprint(
-    classFingerprint = InlinePlaybackLifecycleControllerFingerprint,
+/**
+ * 21.47 and older. The controller class is obfuscated and has no duplicate.
+ */
+internal object InlinePlaybackLifecycleControllerLegacyFingerprint : Fingerprint(
+    filters = listOf(
+        string("Requested Playback when currentRequest has status ")
+    )
+)
+
+internal fun inlinePlaybackLifecycleControllerConstructorFingerprint(
+    controllerFingerprint: Fingerprint
+) = Fingerprint(
+    classFingerprint = controllerFingerprint,
     name = "<init>"
 )
 
 /**
  * Stops the current inline playback, unless it is already stopping (state 3).
  */
-internal object InlinePlaybackStopFingerprint : Fingerprint(
-    classFingerprint = InlinePlaybackLifecycleControllerFingerprint,
+internal fun inlinePlaybackStopFingerprint(
+    controllerFingerprint: Fingerprint
+) = Fingerprint(
+    classFingerprint = controllerFingerprint,
     accessFlags = listOf(AccessFlags.PUBLIC, AccessFlags.FINAL),
     parameters = listOf(),
     returnType = "L",
