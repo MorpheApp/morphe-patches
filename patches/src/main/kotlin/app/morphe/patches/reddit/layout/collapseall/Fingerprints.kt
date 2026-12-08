@@ -68,20 +68,28 @@ private fun drawCommentButtonFilters() = listOf(
 )
 
 /**
- * Draws a comment button of the action bar.
- * There is one draw method for the default action bar and one for the refresh variant.
+ * Draws a comment button of the action bar. The comment button is drawn by the rows of
+ * [ActionBarCommentButtonGroupFingerprint] and [ActionBarCommentRowFingerprint],
+ * and by the action bar refresh variant.
  */
 internal object DrawCommentButtonFingerprint : Fingerprint(
     classFingerprint = ActionBarCommentButtonFingerprint,
     filters = drawCommentButtonFilters()
 )
 
-/** The row that uses a 6 dp spacer before the next action button. */
-internal object ActionBarButtonSpacerFingerprint : Fingerprint(
+/**
+ * Space between the buttons of [ActionBarCommentRowFingerprint], in dp.
+ */
+internal const val ACTION_BAR_BUTTON_SPACING = 6f
+
+/**
+ * Draws the comment button in its own row, then a fixed width spacer before each next button.
+ */
+internal object ActionBarCommentRowFingerprint : Fingerprint(
     classFingerprint = ActionBarCommentButtonFingerprint,
     filters = drawCommentButtonFilters() + listOf(
-        literal(6f, location = MatchAfterWithin(12)),
-        // Modifier.width(6.dp)
+        literal(ACTION_BAR_BUTTON_SPACING, location = MatchAfterWithin(12)),
+        // Modifier.width(dp)
         methodCall(
             opcode = Opcode.INVOKE_STATIC,
             parameters = listOf("L", "F"),
@@ -89,7 +97,7 @@ internal object ActionBarButtonSpacerFingerprint : Fingerprint(
             location = MatchAfterWithin(3)
         ),
         opcode(Opcode.MOVE_RESULT_OBJECT, location = MatchAfterImmediately()),
-        // Spacer
+        // Spacer(composer, modifier)
         methodCall(
             opcode = Opcode.INVOKE_STATIC,
             parameters = listOf("L", "L"),
@@ -100,8 +108,8 @@ internal object ActionBarButtonSpacerFingerprint : Fingerprint(
 )
 
 /**
- * Draws the comment button in the action bar with weighted gaps. The next button's
- * group draws a weighted spacer before the button.
+ * Draws the comment button in the action bar with weighted gaps.
+ * The group of each next button draws a weighted spacer before the button.
  */
 internal object ActionBarCommentButtonGroupFingerprint : Fingerprint(
     classFingerprint = ActionBarCommentButtonFingerprint,
@@ -113,7 +121,7 @@ internal object ActionBarCommentButtonGroupFingerprint : Fingerprint(
             returnType = "V",
             location = MatchAfterWithin(2)
         ),
-        // Weighted spacer.
+        // Weighted spacer(composer, changed)
         methodCall(
             opcode = Opcode.INVOKE_STATIC,
             definingClass = "this",
