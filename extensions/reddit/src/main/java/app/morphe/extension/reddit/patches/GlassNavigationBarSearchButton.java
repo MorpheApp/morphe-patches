@@ -127,7 +127,7 @@ final class GlassNavigationBarSearchButton extends View {
      * Position of the button, in pixels. Set when the navigation bar or side rail is drawn.
      */
     private static boolean isOnRail;
-    private static int buttonSize, startMargin, endMargin, bottomMargin;
+    private static int buttonSize, startMargin, sideMargin, bottomMargin;
 
     private static int barOffset;
     private static boolean isBarHidden;
@@ -345,17 +345,17 @@ final class GlassNavigationBarSearchButton extends View {
 
     /**
      * @param size         Diameter of the button.
-     * @param endMargin    Space between the button and the end of the screen.
+     * @param sideMargin   Space between the button and its side of the screen.
      * @param bottomMargin Space between the button and the bottom of the navigation bar.
      */
-    static void setBounds(int size, int endMargin, int bottomMargin) {
+    static void setBounds(int size, int sideMargin, int bottomMargin) {
         if (isOnRail
                 || buttonSize != size
-                || GlassNavigationBarSearchButton.endMargin != endMargin
+                || GlassNavigationBarSearchButton.sideMargin != sideMargin
                 || GlassNavigationBarSearchButton.bottomMargin != bottomMargin) {
             isOnRail = false;
             buttonSize = size;
-            GlassNavigationBarSearchButton.endMargin = endMargin;
+            GlassNavigationBarSearchButton.sideMargin = sideMargin;
             GlassNavigationBarSearchButton.bottomMargin = bottomMargin;
             // Called while the navigation bar draws.
             Utils.runOnMainThread(GlassNavigationBarSearchButton::update);
@@ -489,9 +489,15 @@ final class GlassNavigationBarSearchButton extends View {
             viewEndMargin = 0;
             viewBottomMargin = getNavigationBarInset(button) + RAIL_BOTTOM_MARGIN - SHADOW_MARGIN;
         } else {
-            gravity = Gravity.BOTTOM | Gravity.END;
-            viewStartMargin = 0;
-            viewEndMargin = endMargin - SHADOW_MARGIN;
+            if (GlassNavigationBarPatch.isSearchButtonAtStart()) {
+                gravity = Gravity.BOTTOM | Gravity.START;
+                viewStartMargin = sideMargin - SHADOW_MARGIN;
+                viewEndMargin = 0;
+            } else {
+                gravity = Gravity.BOTTOM | Gravity.END;
+                viewStartMargin = 0;
+                viewEndMargin = sideMargin - SHADOW_MARGIN;
+            }
             viewBottomMargin = bottomMargin - SHADOW_MARGIN;
         }
 

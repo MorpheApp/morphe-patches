@@ -218,6 +218,14 @@
         <item>LIGHT</item>
         <item>DARK</item>
     </string-array>
+    <string-array name="morphe_glass_navigation_bar_search_side_entries">
+        <item>@string/morphe_glass_navigation_bar_search_side_entry_right</item>
+        <item>@string/morphe_glass_navigation_bar_search_side_entry_left</item>
+    </string-array>
+    <string-array name="morphe_glass_navigation_bar_search_side_entry_values" translatable="false">
+        <item>END</item>
+        <item>START</item>
+    </string-array>
     <string-array name="morphe_glass_navigation_bar_style_entries">
         <item>@string/morphe_glass_navigation_bar_style_entry_tinted</item>
         <item>@string/morphe_glass_navigation_bar_style_entry_frosted</item>

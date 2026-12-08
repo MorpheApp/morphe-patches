@@ -193,6 +193,10 @@ public class NavigationBarPreferenceCategory extends ConditionalPreferenceCatego
                         context,
                         Settings.GLASS_NAVIGATION_BAR_SEARCH_BUTTON
                 ));
+                searchAndTabs.addPreference(new CustomDialogListPreference(
+                        context,
+                        Settings.GLASS_NAVIGATION_BAR_SEARCH_SIDE
+                ));
                 searchAndTabs.addPreference(new BooleanSettingPreference(
                         context,
                         Settings.GLASS_NAVIGATION_BAR_TOP_TABS
