@@ -13,6 +13,7 @@ import app.morphe.patcher.patch.patch
 import app.morphe.patcher.util.addInstructionsAtControlFlowLabel
 import app.morphe.patcher.util.matchAllMethodIndicesForEach
 import app.morphe.patches.youtube.misc.extension.sharedExtensionPatch
+import app.morphe.patches.youtube.misc.navigation.SearchResultsFragmentOnCreateViewFingerprint
 import app.morphe.patches.youtube.misc.playservice.is_21_07_or_greater
 import app.morphe.patches.youtube.misc.playservice.is_21_46_or_greater
 import app.morphe.patches.youtube.misc.playservice.versionCheckPatch
@@ -93,7 +94,10 @@ internal val fixPagePaddingPatch = patch(
             }
         }
 
-        listOf(FeedListPaddingFingerprint, BrowseListBottomPaddingFingerprint).forEach {
+        listOf(
+            FeedListPaddingFingerprint,
+            SearchResultsListBottomPaddingFingerprint(SearchResultsFragmentOnCreateViewFingerprint.originalClassDef.type)
+        ).forEach {
             it.method.apply {
                 val index = it.instructionMatches.last().index
                 val paddingInstruction = getInstruction<FiveRegisterInstruction>(index)
