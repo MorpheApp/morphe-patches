@@ -238,10 +238,10 @@ val navigationBarPatch = patch(
         }
 
         // The glass navigation bar shows the indicator behind the button the app shows as selected.
-        NavigationButtonIconsFingerprint.matchOrNull()?.let {
+        NavigationButtonIconsFingerprint.let {
             it.method.apply {
-                val selectedRegister = getInstruction<OneRegisterInstruction>(it.instructionMatches[2].index).registerA
-                val iconIndex = it.instructionMatches[5].index
+                val selectedRegister = getInstruction<OneRegisterInstruction>(it.instructionMatches[1].index).registerA
+                val iconIndex = it.instructionMatches[4].index
                 val iconRegister = getInstruction<OneRegisterInstruction>(iconIndex).registerA
 
                 addInstruction(

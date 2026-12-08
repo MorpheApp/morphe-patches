@@ -146,6 +146,12 @@ public final class MusicGlassNavigationBar {
      */
     private static float cornerRadiusFraction;
 
+    /**
+     * The corner radius of the capsule in parts of its height, with corners like the miniplayer and with round ends.
+     */
+    private static final float CORNER_RADIUS_FRACTION_DEFAULT = 0.3f;
+    private static final float CORNER_RADIUS_FRACTION_ROUND = 0.5f;
+
     static {
         readSettings();
     }
@@ -168,7 +174,9 @@ public final class MusicGlassNavigationBar {
      * Also used by the preview in the settings.
      */
     public static float getCornerRadiusFraction() {
-        return Settings.NAVIGATION_BAR_GLASS_ROUND.get() ? 0.5f : 0.3f;
+        return Settings.NAVIGATION_BAR_GLASS_ROUND.get()
+                ? CORNER_RADIUS_FRACTION_ROUND
+                : CORNER_RADIUS_FRACTION_DEFAULT;
     }
 
     /**

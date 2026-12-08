@@ -310,15 +310,14 @@ internal object NavigationButtonIconsFingerprint : Fingerprint(
     returnType = "V",
     parameters = listOf("Ljava/lang/String;"),
     filters = listOf(
-        methodCall(smali = "Ljava/lang/String;->startsWith(Ljava/lang/String;)Z"),
         methodCall(smali = "Ljava/lang/String;->equals(Ljava/lang/Object;)Z"),
         opcode(Opcode.MOVE_RESULT, location = MatchAfterImmediately()),
         resourceLiteral(ResourceType.ID, "icon"),
         methodCall(
             smali = "Landroid/view/View;->findViewById(I)Landroid/view/View;",
-            location = MatchAfterWithin(3)
+            location = MatchAfterWithin(5)
         ),
-        checkCast("Landroid/widget/ImageView;", location = MatchAfterWithin(3)),
+        checkCast("Landroid/widget/ImageView;", location = MatchAfterWithin(5)),
         methodCall(smali = "Ljava/util/EnumMap;->containsKey(Ljava/lang/Object;)Z"),
         methodCall(smali = "Landroid/widget/ImageView;->setImageResource(I)V")
     )
