@@ -2025,6 +2025,7 @@ public final class LyricsPanelView extends FrameLayout
             buildLyrics(newLyrics);
             applyChromeColors();
             fullscreenController.onLyricsChanged();
+            updateSessionMainLine();
         } catch (Throwable ex) {
             Logger.printExceptionIfDebug(() -> "Debug: buildLyrics failure", ex);
         }
@@ -4244,8 +4245,13 @@ public final class LyricsPanelView extends FrameLayout
     }
 
     private void updateSessionMainLine() {
-        LyricsPresentation.setMainLineOnlyState(onlyModeState.mode() == OnlyModeState.Mode.TRANS || onlyModeState.mode() == OnlyModeState.Mode.BOTH,
-                onlyModeState.mode() == OnlyModeState.Mode.ROMA || onlyModeState.mode() == OnlyModeState.Mode.BOTH,
+        OnlyModeState.Mode mode = onlyModeState.mode();
+        boolean translationShown = normalTranslateActive()
+                || mode == OnlyModeState.Mode.TRANS || mode == OnlyModeState.Mode.BOTH;
+        boolean romanizationShown = normalRomanizeActive()
+                || mode == OnlyModeState.Mode.ROMA || mode == OnlyModeState.Mode.BOTH;
+        LyricsPresentation.setRenderState(
+                mode.name(), translationShown, romanizationShown, Settings.LYRICS_SWAP_TRANS_ROMA.get(),
                 translatedLines, romanizedLines);
         MiniplayerLyrics.onSettingsChanged();
         LockScreenLyrics.onSettingsChanged();
@@ -7303,9 +7309,6 @@ public final class LyricsPanelView extends FrameLayout
         }
         showLyrics(current);
         refreshDualPillIcons();
-        if (onlyModeState.mode() != OnlyModeState.Mode.NONE) {
-            updateSessionMainLine();
-        }
     }
 
     /**

@@ -366,6 +366,12 @@ public final class LyricsManager {
         return state == State.LOADED && current != null && !current.isEmpty();
     }
 
+    /** The filtered, display-ready lyrics for the current track, or null. */
+    @Nullable
+    public Lyrics getCurrentLyrics() {
+        return currentLyrics;
+    }
+
     private void resetPosition() {
         resetPositionAt(SystemClock.uptimeMillis());
     }
