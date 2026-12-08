@@ -46,10 +46,10 @@ public final class LightSurface extends SurfaceView implements SurfaceHolder.Cal
     private final LightGl renderer = LightGl.isSupported() ? new LightGl() : null;
     /**
      * If a canvas draws this view, as the renderer could not. A surface takes one of the two
-     * for as long as it lives, and a canvas stays with the surfaces of its view. Used on the
+     * for as long as it lives, and a canvas stays with the surfaces of its view. Set on the
      * worker thread.
      */
-    private boolean drawnByCanvas;
+    private volatile boolean drawnByCanvas;
     /** Held while the renderer draws, so that the surface is not destroyed under it. */
     private final Object rendererLock = new Object();
 
@@ -66,22 +66,31 @@ public final class LightSurface extends SurfaceView implements SurfaceHolder.Cal
     }
 
     /**
+     * @return If this surface currently draws via OpenGL ES rather than hardware Canvas.
+     */
+    boolean usesGl() {
+        return renderer != null && !drawnByCanvas;
+    }
+
+    /**
      * Draws the light in the regions of the window that show it, and leaves the rest
      * see-through. The GPU scales the small light up and dithers it, which is what keeps a
      * dark gradient free of steps.
      * Must be called from the light's worker thread.
      *
-     * @param lightPaint   The light as a shader, and its strength as the alpha, for a canvas.
-     * @param light        The light, 4 half floats for each of its pixels.
-     * @param lightVersion Changes when the light does.
-     * @param pageColor    What is under the light of a page.
-     * @param barColor     What is under the light of the player.
-     * @param coverColor   What lies over the light of a page, to keep text readable.
+     * @param lightPaint    The light as a shader, and its strength as the alpha, for a canvas.
+     * @param light         The light, 4 half floats for each of its pixels.
+     * @param lightVersion  Changes when the light does.
+     * @param pageColor     What is under the light of a page.
+     * @param barColor      What is under the light of the player.
+     * @param coverColor    What lies over the light of a page, to keep text readable.
+     * @param prepareCanvas Optional callback invoked only when falling back to hardware Canvas
+     *                      so the bitmap shader is materialized lazily.
      * @return False if there is no buffer yet.
      */
     boolean draw(Paint lightPaint, short[] light, int lightVersion, List<AmbientLightController.Region> regions,
                  float scaleX, float scaleY, int gridWidth, int gridHeight, int pageColor, int barColor,
-                 int coverColor) {
+                 int coverColor, @Nullable Runnable prepareCanvas) {
         if (!ready) return false;
 
         if (renderer != null && !drawnByCanvas) {
@@ -97,6 +106,9 @@ public final class LightSurface extends SurfaceView implements SurfaceHolder.Cal
             }
             drawnByCanvas = true;
         }
+
+        if (prepareCanvas != null) prepareCanvas.run();
+        if (lightPaint.getShader() == null) return false;
 
         // The holder lock keeps the main thread from destroying the surface while it is drawn.
         SurfaceHolder holder = getHolder();
