@@ -16,11 +16,14 @@ import app.morphe.patches.youtube.misc.extension.sharedExtensionPatch
 import app.morphe.patches.youtube.misc.playercontrols.addLegacyBottomControl
 import app.morphe.patches.youtube.misc.playercontrols.initializeLegacyBottomControl
 import app.morphe.patches.youtube.misc.playercontrols.legacyPlayerControlsPatch
+import app.morphe.patches.youtube.misc.playservice.is_21_44_or_greater
+import app.morphe.patches.youtube.misc.playservice.versionCheckPatch
 import app.morphe.patches.youtube.misc.settings.settingsPatch
 import app.morphe.patches.youtube.shared.Constants.COMPATIBILITY_YOUTUBE
 import app.morphe.patches.youtube.shared.hookVideoStarted
 import app.morphe.patches.youtube.shared.startVideoInformerPatch
 import app.morphe.patches.youtube.video.volume.playerVolumeHookPatch
+import app.morphe.util.insertLiteralOverride
 
 private const val EXTENSION_BUTTON =
     "Lapp/morphe/extension/youtube/videoplayer/MuteVideoButton;"
@@ -45,6 +48,7 @@ val muteVideoButtonPatch = patch(
     dependsOn(
         sharedExtensionPatch,
         settingsPatch,
+        versionCheckPatch,
         startVideoInformerPatch,
         playerOverlayButtonsSettingsPatch,
         playerOverlayButtonsHookPatch,
@@ -65,5 +69,15 @@ val muteVideoButtonPatch = patch(
 
         // Mute is per video, not a saved setting.
         hookVideoStarted("$EXTENSION_BUTTON->resetMuteButton()V")
+
+        if (is_21_44_or_greater) {
+            NativeMuteButtonFeatureFlagFingerprint.matchAll().forEach {
+                // Overrides every read of the flag in the method.
+                it.method.insertLiteralOverride(
+                    it.instructionMatches.first().index,
+                    "$EXTENSION_BUTTON->useNativeMuteButton(Z)Z"
+                )
+            }
+        }
     }
 }

@@ -77,6 +77,15 @@ public class MuteVideoButton {
     /**
      * Injection point.
      * <p>
+     * YouTube A/B test that shows its own mute button. Turned off if the mute button is not enabled.
+     */
+    public static boolean useNativeMuteButton(boolean original) {
+        return original && Settings.MUTE_VIDEO_BUTTON.get();
+    }
+
+    /**
+     * Injection point.
+     * <p>
      * Mute is not persisted, since a forgotten mute looks like broken audio.
      */
     public static void resetMuteButton() {
