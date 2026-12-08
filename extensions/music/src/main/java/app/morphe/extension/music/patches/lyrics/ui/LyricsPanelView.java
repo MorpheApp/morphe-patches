@@ -1081,7 +1081,7 @@ public final class LyricsPanelView extends FrameLayout
         if (width <= 0) {
             width = getResources().getDisplayMetrics().widthPixels;
         }
-        return LyricsLayoutCalc.duetSideInsetPx(width, Dim.dp(36));
+        return LyricsLayoutCalc.duetSideInsetPx(width, Dim.dp(24));
     }
 
     /** Single rule for whether a line's row is centered (not inset). In normal mode this is lineCentered. */
