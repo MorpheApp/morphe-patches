@@ -12,6 +12,7 @@ import app.morphe.patcher.extensions.InstructionExtensions.getInstruction
 import app.morphe.patcher.patch.patch
 import app.morphe.patcher.util.addMethod
 import app.morphe.patcher.util.addPatchInterface
+import app.morphe.patches.reddit.misc.compose.ModifierCompanionFingerprint
 import app.morphe.patches.reddit.misc.settings.settingsPatch
 import app.morphe.patches.reddit.misc.version.is_2026_40_0_or_greater
 import app.morphe.patches.reddit.misc.version.versionCheckPatch
@@ -73,22 +74,52 @@ val collapseAllCommentsPatch = patch(
 private fun addCollapseAllButton() {
     val buttonClass = ActionBarCommentButtonFingerprint.classDef
 
-    // The comment button of the default action bar is followed by a group of the next button.
     val composerMatches = ActionBarCommentButtonGroupFingerprint.instructionMatches
     val startGroup = composerMatches[2].getMethodCalled()
-    val endGroup = composerMatches[3].getMethodCalled()
+    val weightedSpacer = composerMatches[3].getMethodCalled()
+    val endGroup = composerMatches[4].getMethodCalled()
 
-    val drawButtonMethods = mutableMapOf<MethodReference, MethodReference>()
+    val spacerMatches = ActionBarCommentRowFingerprint.instructionMatches
+    val widthModifier = spacerMatches[3].getMethodCalled()
+    val spacer = spacerMatches[5].getMethodCalled()
+    val emptyModifier = ModifierCompanionFingerprint.instructionMatches.first().getFieldAccessed()
 
+    // v0: composer, v1 and v2: scratch.
+    val fixedSpacerSmali = """
+        sget-object v1, $emptyModifier
+        const v2, ${ACTION_BAR_BUTTON_SPACING.toRawBits()}
+        invoke-static { v1, v2 }, $widthModifier
+        move-result-object v1
+        invoke-static { v0, v1 }, $spacer
+    """
+
+    val drawButtonMethods = mutableMapOf<Pair<String, MethodReference>, MethodReference>()
     DrawCommentButtonFingerprint.matchAll().forEach { match ->
         val drawCall = match.instructionMatches[1]
         val drawButton = drawCall.getMethodCalled()
-        val drawButtonMethod = drawButtonMethods.getOrPut(drawButton) {
+
+        val (name, spacerSmali) = when (match.method) {
+            // The next buttons of this row each draw a weighted spacer before them.
+            ActionBarCommentButtonGroupFingerprint.method -> "patch_drawCollapseAllButtonInWeightedRow" to """
+                const/4 v1, 0x0
+                invoke-static { v0, v1 }, $weightedSpacer
+            """
+            ActionBarCommentRowFingerprint.method -> "patch_drawCollapseAllButtonInCommentRow" to """
+                invoke-static { }, $EXTENSION_CLASS->addCommentRowSpacer()Z
+                move-result v1
+                if-eqz v1, :no_spacer
+                $fixedSpacerSmali
+                :no_spacer
+            """
+            else -> "patch_drawCollapseAllButton" to fixedSpacerSmali
+        }
+
+        val drawButtonMethod = drawButtonMethods.getOrPut(name to drawButton) {
             buttonClass.addMethod(
-                name = "patch_drawCollapseAllButton",
+                name = name,
                 accessFlags = listOf(AccessFlags.PUBLIC, AccessFlags.STATIC),
                 parameters = drawButton.parameterTypes.map { it.toString() },
-                smali = getDrawButtonSmali(drawButton, startGroup, endGroup)
+                smali = getDrawButtonSmali(drawButton, startGroup, endGroup, spacerSmali)
             )
         }
 
@@ -115,7 +146,8 @@ private fun addCollapseAllButton() {
 private fun getDrawButtonSmali(
     drawButton: MethodReference,
     startGroup: MethodReference,
-    endGroup: MethodReference
+    endGroup: MethodReference,
+    spacerSmali: String
 ): String {
     val actionConstructor = ActionBarActionConstructorFingerprint.method
     val onClickField = ActionBarActionConstructorFingerprint.instructionMatches.first().getFieldAccessed()
@@ -149,6 +181,8 @@ private fun getDrawButtonSmali(
         invoke-static { v1 }, $EXTENSION_CLASS->showCollapseAllButton(Lkotlin/jvm/functions/Function0;)Z
         move-result v1
         if-eqz v1, :end
+
+        $spacerSmali
 
         # Action: no label, default modifier, enabled.
         new-instance v2, ${actionConstructor.definingClass}
