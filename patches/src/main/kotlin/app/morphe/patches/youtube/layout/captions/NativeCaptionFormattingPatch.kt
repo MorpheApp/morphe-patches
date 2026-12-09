@@ -585,17 +585,15 @@ private fun hookOutlineSpan() {
  * hundreds of megabytes, more with the restored pen styles, and can run out of memory.
  */
 private fun useLazyCaptionText() {
-    // 20.26 stores each line by itself and has neither flag.
-    // 21.46+ replaces the linked text with a shared buffer and caches the decoded text.
-    val fingerprint = if (is_21_46_or_greater) {
-        LazyCaptionTextFlagFingerprint
-    } else if (is_21_23_or_greater) {
-        LinkedCaptionTextFlagFingerprint
-    } else {
-        return
+    // 21.46+ replaces the linked text with a shared buffer, and caches the decoded text.
+    val fingerprint = when {
+        is_21_46_or_greater -> LazyCaptionTextFlagFingerprint
+        is_21_23_or_greater -> LinkedCaptionTextFlagFingerprint
+        else -> return
     }
 
     fingerprint.let {
+        // Overrides every read of the flag. 21.49 reads the lazy text flag twice.
         it.method.insertLiteralOverride(it.instructionMatches.first().index, true)
     }
 }
