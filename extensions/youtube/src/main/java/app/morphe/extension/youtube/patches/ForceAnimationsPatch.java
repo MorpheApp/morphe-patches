@@ -290,12 +290,12 @@ public final class ForceAnimationsPatch {
      * Injection point.
      * <p>
      * The popup window of a floating menu, such as the menu of a feed video on a tablet, right after it is
-     * created. The app shows it without an animation. When the animations are always on, it fades and zooms in
+     * created. The app shows it without an animation. Unless the animations are always off, it fades and zooms in
      * when it opens, and fades and zooms out when it closes.
      */
     public static void setFloatingMenuAnimation(PopupWindow popupWindow) {
         try {
-            if (Settings.FORCE_ANIMATIONS.get() == AnimationsMode.ALWAYS_ON) {
+            if (Settings.FORCE_ANIMATIONS.get() != AnimationsMode.ALWAYS_OFF) {
                 popupWindow.setEnterTransition(new FloatingMenuTransition(true));
                 popupWindow.setExitTransition(new FloatingMenuTransition(false));
                 // If the window is removed at once instead, such as when the screen it is on goes away,
