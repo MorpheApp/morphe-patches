@@ -129,8 +129,6 @@ public final class FeedVideoCardsPatch {
      * is laid out, and a title can replace the title of its video.
      */
     private static final long[] LATE_RETRY_DELAYS_MS = {2000, 5000, 10_000};
-    /** Time between checks of the cards that are partly shown, while the list scrolls. */
-    private static final long SCROLL_CHECK_DELAY_MS = 50;
 
     /** Duration of a turn of the loading spinner of the badges. */
     private static final long SPINNER_TURN_MS = 1000;
@@ -1395,32 +1393,36 @@ public final class FeedVideoCardsPatch {
      * Used only on the main thread.
      */
     private static final Set<ComponentHost> scrollChecks = Collections.newSetFromMap(new WeakHashMap<>());
-    /** Tree observers of the windows the scroll listener was added to. Used only on the main thread. */
-    private static final Map<ViewTreeObserver, Boolean> scrollObservers = new WeakHashMap<>();
-    private static boolean scrollCheckScheduled;
+    /** Tree observers of the windows the listeners were added to. Used only on the main thread. */
+    private static final Map<ViewTreeObserver, Boolean> treeObservers = new WeakHashMap<>();
     private static final Rect visibleRect = new Rect();
 
-    private static final Runnable scrollCheckRunnable = () -> {
-        scrollCheckScheduled = false;
-        for (ComponentHost root : scrollChecks.toArray(new ComponentHost[0])) {
-            if (root != null) {
-                scheduleUpdate(root);
-            }
-        }
-    };
-
-    private static final ViewTreeObserver.OnScrollChangedListener scrollListener = () -> {
-        if (!scrollCheckScheduled && !scrollChecks.isEmpty()) {
-            scrollCheckScheduled = true;
-            Utils.runOnMainThreadDelayed(scrollCheckRunnable, SCROLL_CHECK_DELAY_MS);
-        }
-    };
-
+    /**
+     * Must be called on the main thread.
+     */
     private static void scheduleUpdate(ComponentHost root) {
         rootsToUpdate.put(root, Boolean.TRUE);
+        addTreeListeners(root);
         if (!rootsUpdateScheduled) {
             rootsUpdateScheduled = true;
+            // Checked before the next frame is drawn by the tree listeners, or here if no frame is drawn.
             Utils.runOnMainThread(updateRootsRunnable);
+        }
+    }
+
+    /**
+     * Adds the listeners that check the cards before a frame is drawn, to the window of the view.
+     * Must be called on the main thread.
+     */
+    private static void addTreeListeners(View view) {
+        // The observer of a view that is not attached is merged into the observer of the window when attached.
+        if (!view.isAttachedToWindow()) {
+            return;
+        }
+        ViewTreeObserver observer = view.getViewTreeObserver();
+        if (observer.isAlive() && treeObservers.put(observer, Boolean.TRUE) == null) {
+            observer.addOnPreDrawListener(preDrawListener);
+            observer.addOnScrollChangedListener(scrollListener);
         }
     }
 
@@ -1436,10 +1438,7 @@ public final class FeedVideoCardsPatch {
                 && (!root.getLocalVisibleRect(visibleRect) || visibleRect.height() < root.getHeight());
         if (partlyShown) {
             scrollChecks.add(root);
-            ViewTreeObserver observer = root.getViewTreeObserver();
-            if (observer.isAlive() && scrollObservers.put(observer, Boolean.TRUE) == null) {
-                observer.addOnScrollChangedListener(scrollListener);
-            }
+            addTreeListeners(root);
         }
         return partlyShown;
     }
@@ -1809,6 +1808,33 @@ public final class FeedVideoCardsPatch {
         } catch (Exception ex) {
             Logger.printException(() -> "updateRoots failure", ex);
         }
+    };
+
+    /**
+     * Checks the cards after the layout pass, before the frame is drawn, so what is drawn on a card
+     * is shown with the card, such as on a card that enters the list.
+     */
+    private static final ViewTreeObserver.OnPreDrawListener preDrawListener = () -> {
+        if (rootsUpdateScheduled) {
+            updateRootsRunnable.run();
+        }
+        return true;
+    };
+
+    /**
+     * Checks the cards that are partly shown when the list scrolls, before the frame is drawn,
+     * so what is drawn on a card that enters the list is shown as soon as it's drawn by Litho.
+     */
+    private static final ViewTreeObserver.OnScrollChangedListener scrollListener = () -> {
+        if (scrollChecks.isEmpty()) {
+            return;
+        }
+        for (ComponentHost root : scrollChecks.toArray(new ComponentHost[0])) {
+            if (root != null) {
+                rootsToUpdate.put(root, Boolean.TRUE);
+            }
+        }
+        updateRootsRunnable.run();
     };
 
     /**

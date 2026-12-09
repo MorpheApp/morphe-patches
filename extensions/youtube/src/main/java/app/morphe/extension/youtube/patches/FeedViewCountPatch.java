@@ -1746,6 +1746,7 @@ public final class FeedViewCountPatch {
         private final Path backgroundPath = new Path();
         private final float[] radii = new float[8];
         private final RectF rect = new RectF();
+        private final Rect visibleRect = new Rect();
         private final float density;
         private final float maxTextSize;
         private final WeakReference<View> hostRef;
@@ -1842,9 +1843,13 @@ public final class FeedViewCountPatch {
                 host.getOverlay().add(this);
                 added = true;
             }
-            if (changed) {
+            // A card that enters the list is checked as soon as it's drawn, so the view count is shown with it.
+            // It fades in only on a card that is fully shown, such as when the view count is found later.
+            if (changed && host.getLocalVisibleRect(visibleRect)
+                    && visibleRect.width() == host.getWidth() && visibleRect.height() == host.getHeight()) {
                 startFadeIn();
             } else {
+                endFadeIn();
                 invalidateSelf();
             }
         }
