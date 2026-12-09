@@ -212,17 +212,12 @@ public final class PlaylistCleanupPatch {
                 }
 
                 final int textColor = ThemeUtils.getDialogTextColor();
-                RadioGroup choices = new RadioGroup(context);
-                for (int i = 0; i < playlists.size(); i++) {
-                    RadioButton choice = new RadioButton(context);
-                    choice.setId(i + 1);
-                    choice.setText(playlists.get(i).second);
-                    choice.setTextColor(textColor);
-                    choice.setMinHeight(Dim.dp36);
-                    choices.addView(choice, new RadioGroup.LayoutParams(
-                            ViewGroup.LayoutParams.MATCH_PARENT, ViewGroup.LayoutParams.WRAP_CONTENT));
+                List<String> labels = new ArrayList<>(playlists.size());
+                for (Pair<String, String> playlist : playlists) {
+                    labels.add(playlist.second);
                 }
-                choices.check(1);
+                RadioGroup choices = createRadioGroup(context, labels, textColor);
+                checkFirst(choices);
                 ScrollView scroll = new ScrollView(context);
                 scroll.addView(choices);
 
@@ -230,7 +225,7 @@ public final class PlaylistCleanupPatch {
                         .setTitle(str("morphe_playlist_cleanup_choose"))
                         .addContent(scroll)
                         .setOkButton(() -> {
-                            final int index = choices.getCheckedRadioButtonId() - 1;
+                            final int index = checkedIndex(choices);
                             if (index >= 0 && index < playlists.size()) {
                                 startCleanup(context, playlists.get(index).first);
                             }
@@ -347,17 +342,12 @@ public final class PlaylistCleanupPatch {
         LinearLayout content = new LinearLayout(activity);
         content.setOrientation(LinearLayout.VERTICAL);
 
-        RadioGroup modes = new RadioGroup(activity);
         Mode[] values = Mode.values();
-        for (int i = 0; i < values.length; i++) {
-            RadioButton option = new RadioButton(activity);
-            option.setId(i + 1);
-            option.setText(str(values[i].label));
-            option.setTextColor(textColor);
-            option.setMinHeight(Dim.dp36);
-            modes.addView(option, new RadioGroup.LayoutParams(
-                    ViewGroup.LayoutParams.MATCH_PARENT, ViewGroup.LayoutParams.WRAP_CONTENT));
+        List<String> modeLabels = new ArrayList<>(values.length);
+        for (Mode value : values) {
+            modeLabels.add(str(value.label));
         }
+        RadioGroup modes = createRadioGroup(activity, modeLabels, textColor);
         content.addView(modes);
 
         // A label above the field, as its hint is hidden once the field has a value.
@@ -392,11 +382,12 @@ public final class PlaylistCleanupPatch {
 
         modes.setOnCheckedChangeListener((group, checkedId) -> {
             Mode mode = selectedMode(modes);
-            final int visibility = mode.hasNumber() ? View.VISIBLE : View.GONE;
+            String numberLabelKey = mode.numberLabel;
+            final int visibility = numberLabelKey != null ? View.VISIBLE : View.GONE;
             numberLabel.setVisibility(visibility);
             number.setVisibility(visibility);
-            if (mode.hasNumber()) {
-                numberLabel.setText(str(mode.numberLabel));
+            if (numberLabelKey != null) {
+                numberLabel.setText(str(numberLabelKey));
                 number.setText(String.valueOf(mode.defaultNumber));
             }
             updatePreview.run();
@@ -415,7 +406,7 @@ public final class PlaylistCleanupPatch {
                 updatePreview.run();
             }
         });
-        modes.check(1);
+        checkFirst(modes);
 
         new CustomDialog.Builder(activity)
                 .setTitle(str("morphe_playlist_cleanup_menu_item"))
@@ -486,8 +477,34 @@ public final class PlaylistCleanupPatch {
         });
     }
 
+    private static RadioGroup createRadioGroup(Context context, List<String> labels, int textColor) {
+        RadioGroup group = new RadioGroup(context);
+        for (String label : labels) {
+            RadioButton button = new RadioButton(context);
+            button.setId(View.generateViewId());
+            button.setText(label);
+            button.setTextColor(textColor);
+            button.setMinHeight(Dim.dp36);
+            group.addView(button, new RadioGroup.LayoutParams(
+                    ViewGroup.LayoutParams.MATCH_PARENT, ViewGroup.LayoutParams.WRAP_CONTENT));
+        }
+        return group;
+    }
+
+    private static void checkFirst(RadioGroup group) {
+        View first = group.getChildAt(0);
+        if (first != null) {
+            group.check(first.getId());
+        }
+    }
+
+    private static int checkedIndex(RadioGroup group) {
+        View checked = group.findViewById(group.getCheckedRadioButtonId());
+        return checked == null ? -1 : group.indexOfChild(checked);
+    }
+
     private static Mode selectedMode(RadioGroup modes) {
-        final int index = modes.getCheckedRadioButtonId() - 1;
+        final int index = checkedIndex(modes);
         Mode[] values = Mode.values();
         return index >= 0 && index < values.length ? values[index] : Mode.KEEP_FIRST;
     }
