@@ -412,10 +412,11 @@ public final class AmbientLightController {
     private static int[] coverVideo = new int[0];
     /** If a panel was open over the page when the cover was last chosen. */
     private static boolean coverPanel;
-    private static float[] encodedLight = new float[0];
-    private static float[] presentedLight = new float[0];
     private static float[] lightSoft = new float[0];
     private static float[] lightScratch = new float[0];
+    /** The light that is made, as half floats. It replaces {@link #halfFloats} if it differs visibly. */
+    private static short[] newHalfFloats = new short[0];
+    /** The light that is shown, as half floats. */
     private static short[] halfFloats = new short[0];
     /** Counts the lights in {@link #halfFloats}. Worker thread. */
     private static int lightVersion;
@@ -1476,11 +1477,12 @@ public final class AmbientLightController {
 
             // A device cannot convert a converted capture again, so two such steps in a row are
             // the video getting brighter.
-            brighterCaptures = hasLastPicture && AmbientLightMath.isConverted(lastCapture, pictureColors)
-                    ? brighterCaptures + 1 : 0;
+            final boolean captureConverted = hasLastPicture && AmbientLightMath.isConverted(lastCapture, pictureColors);
+            brighterCaptures = captureConverted ? brighterCaptures + 1 : 0;
+            // The last picture is the last capture unless that capture was converted.
             final boolean converted = hasLastPicture && brighterCaptures < 2
                     && convertedCaptures < MAX_CONVERTED_CAPTURES
-                    && AmbientLightMath.isConverted(lastPicture, pictureColors);
+                    && (convertedCaptures == 0 ? captureConverted : AmbientLightMath.isConverted(lastPicture, pictureColors));
             System.arraycopy(pictureColors, 0, lastCapture, 0, lastCapture.length);
             if (converted) {
                 convertedCaptures++;
@@ -1584,17 +1586,15 @@ public final class AmbientLightController {
             AmbientLightMath.soften(light, lightSoft, lightScratch, width, height, gridVideo, pageLinear, blur);
             final boolean coverMoved = chooseCover(current, width, height);
 
-            if (encodedLight.length != length) {
-                encodedLight = new float[length];
-                presentedLight = new float[length];
-            }
             final int halfLength = width * height * BITMAP_CHANNELS;
             if (halfFloats.length != halfLength) {
+                newHalfFloats = new short[halfLength];
                 halfFloats = new short[halfLength];
+                AmbientLightMath.fillAlpha(newHalfFloats);
                 AmbientLightMath.fillAlpha(halfFloats);
                 bitmapLightVersion = -1;
             }
-            final float change = AmbientLightMath.encodeToHalfFloats(light, encodedLight, presentedLight, halfFloats,
+            final float change = AmbientLightMath.encodeToHalfFloats(light, newHalfFloats, halfFloats,
                     width, height, gridVideo);
             final boolean visible = current != drawnLayout || change >= MIN_VISIBLE_CHANGE;
             if (!visible && !coverMoved && !emptySurface) {
@@ -1603,9 +1603,9 @@ public final class AmbientLightController {
             }
 
             if (visible) {
-                float[] shown = encodedLight;
-                encodedLight = presentedLight;
-                presentedLight = shown;
+                short[] shown = newHalfFloats;
+                newHalfFloats = halfFloats;
+                halfFloats = shown;
                 lightVersion++;
                 // Only copy into a Bitmap / create a BitmapShader when the window or Canvas actually needs it.
                 LightSurface surface = lightSurface;

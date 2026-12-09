@@ -53,16 +53,16 @@ final class AmbientLightMath {
     private static int[] renderFarLeft = new int[0];
     private static float[] renderFarWeight = new float[0];
     private static float[] blurColumnSums = new float[0];
+    private static float[] blurRowA = new float[0];
+    private static float[] blurRowB = new float[0];
     private static float[] softColumnDistance = new float[0];
     private static float[] softColumnWeight = new float[0];
     private static float[] sameRowColors = new float[0];
     /** Exact 64-bin sqrt(gray) lookup: floor(sqrt(g)*64) == floor(sqrt(floor(g*4096))). */
     private static final byte[] SQRT_BINS = new byte[4096];
-    /** Float-bit sqrt lookup for x in [2^-20, 1.0] keyed by (floatToRawIntBits(x) >>> 15) - 0x6D00. */
+    /** Half float square root lookup for x in [2^-20, 1.0] keyed by (floatToRawIntBits(x) >> 15) - 0x6D00. */
     private static final int SQRT_LUT_BASE = 0x6D00;
     private static final int SQRT_LUT_SIZE = 0x7F00 - SQRT_LUT_BASE;
-    private static final float[] SQRT_LUT = new float[SQRT_LUT_SIZE + 1];
-    /** Direct half-float sqrt lookup paired with {@link #SQRT_LUT} for fused encode + half-float output. */
     private static final short[] SQRT_HALF_LUT = new short[SQRT_LUT_SIZE + 1];
     /** Cells of the light this far inside the picture are behind it, and only show while the player moves. */
     private static final float HIDDEN_MARGIN = 2f;
@@ -83,8 +83,8 @@ final class AmbientLightMath {
     private static final float MAX_CONVERSION_RESIDUAL = 3f;
     /** Share of the difference between two captures that the conversion may leave unexplained. */
     private static final float MAX_CONVERSION_RESIDUAL_SHARE = 0.3f;
-    private static int[] referenceChannel = new int[0];
-    private static int[] pictureChannel = new int[0];
+    private static final int[] referenceLevels = new int[256];
+    private static final int[] pictureLevels = new int[256];
 
     static {
         for (int i = 0; i < LINEAR.length; i++) {
@@ -105,11 +105,8 @@ final class AmbientLightMath {
         }
         for (int i = 0; i < SQRT_LUT_SIZE; i++) {
             final float sample = Float.intBitsToFloat((SQRT_LUT_BASE + i) << 15);
-            final float root = (float) Math.sqrt(sample);
-            SQRT_LUT[i] = root;
-            SQRT_HALF_LUT[i] = encodeHalf(root);
+            SQRT_HALF_LUT[i] = encodeHalf((float) Math.sqrt(sample));
         }
-        SQRT_LUT[SQRT_LUT_SIZE] = 1f;
         SQRT_HALF_LUT[SQRT_LUT_SIZE] = HALF_ONE;
     }
 
@@ -128,6 +125,7 @@ final class AmbientLightMath {
     /** A few bright spots must not darken the whole page. */
     private static final int READABILITY_PERCENTILE = 85;
     private static final int BRIGHTNESS_BINS = 64;
+    private static final int[] brightnessBins = new int[BRIGHTNESS_BINS];
     private static final int MAX_NEUTRAL_CHROMA = 12;
     private static final int MIN_OPAQUE_ALPHA = 0xF0;
     private static final int BAR_MAX_LUMA = 18;
@@ -145,23 +143,24 @@ final class AmbientLightMath {
         final int regionWidth = bounds[2] - regionLeft;
         final int regionHeight = bounds[3] - regionTop;
         // Fast path for exact 2x2 area average (standard 96x54 -> 48x27 readback without black bars).
+        // Red and blue are summed in one int: the sum of 4 levels fits in the free bits above each.
         if (regionWidth == targetWidth * 2 && regionHeight == targetHeight * 2) {
             int dst = 0;
             for (int y = 0; y < targetHeight; y++) {
-                final int row0 = (regionTop + y * 2) * sourceWidth + regionLeft;
-                final int row1 = row0 + sourceWidth;
+                int row0 = (regionTop + y * 2) * sourceWidth + regionLeft;
+                int row1 = row0 + sourceWidth;
                 for (int x = 0; x < targetWidth; x++) {
-                    final int off = x * 2;
-                    final int c00 = source[row0 + off];
-                    final int c01 = source[row0 + off + 1];
-                    final int c10 = source[row1 + off];
-                    final int c11 = source[row1 + off + 1];
-                    final int red = (((c00 >> 16) & 0xFF) + ((c01 >> 16) & 0xFF)
-                            + ((c10 >> 16) & 0xFF) + ((c11 >> 16) & 0xFF)) >> 2;
-                    final int green = (((c00 >> 8) & 0xFF) + ((c01 >> 8) & 0xFF)
-                            + ((c10 >> 8) & 0xFF) + ((c11 >> 8) & 0xFF)) >> 2;
-                    final int blue = ((c00 & 0xFF) + (c01 & 0xFF) + (c10 & 0xFF) + (c11 & 0xFF)) >> 2;
-                    target[dst++] = 0xFF000000 | red << 16 | green << 8 | blue;
+                    final int c00 = source[row0];
+                    final int c01 = source[row0 + 1];
+                    final int c10 = source[row1];
+                    final int c11 = source[row1 + 1];
+                    final int redBlue = (((c00 & 0x00FF00FF) + (c01 & 0x00FF00FF)
+                            + (c10 & 0x00FF00FF) + (c11 & 0x00FF00FF)) >>> 2) & 0x00FF00FF;
+                    final int green = (((c00 & 0x0000FF00) + (c01 & 0x0000FF00)
+                            + (c10 & 0x0000FF00) + (c11 & 0x0000FF00)) >>> 2) & 0x0000FF00;
+                    target[dst++] = 0xFF000000 | redBlue | green;
+                    row0 += 2;
+                    row1 += 2;
                 }
             }
             return;
@@ -274,40 +273,49 @@ final class AmbientLightMath {
         final int length = reference.length;
         long referenceSum = 0;
         long pictureSum = 0;
-        float convertedSum = 0f;
         for (int i = 0; i < length; i++) {
             final int a = reference[i];
             final int b = picture[i];
-            final int red = (a >> 16) & 0xFF;
-            final int green = (a >> 8) & 0xFF;
-            final int blue = a & 0xFF;
-            referenceSum += red + green + blue;
-            convertedSum += CONVERTED[red] + CONVERTED[green] + CONVERTED[blue];
+            referenceSum += ((a >> 16) & 0xFF) + ((a >> 8) & 0xFF) + (a & 0xFF);
             pictureSum += ((b >> 16) & 0xFF) + ((b >> 8) & 0xFF) + (b & 0xFF);
         }
-        final float expected = (convertedSum - referenceSum) / (3f * length);
         final float change = (pictureSum - referenceSum) / (3f * length);
-        // Almost every capture stops here, so the sorting below is rare.
+        // The expected change is at least 1, so most captures stop here without the conversion sum.
+        if (change < MIN_CONVERSION_SHARE) return false;
+
+        float convertedSum = 0f;
+        for (int color : reference) {
+            convertedSum += CONVERTED[(color >> 16) & 0xFF] + CONVERTED[(color >> 8) & 0xFF] + CONVERTED[color & 0xFF];
+        }
+        final float expected = (convertedSum - referenceSum) / (3f * length);
+        // Almost every capture stops here, so the matching of the levels below is rare.
         if (expected < 1f || change < MIN_CONVERSION_SHARE * expected || change > MAX_CONVERSION_SHARE * expected) {
             return false;
         }
 
-        if (referenceChannel.length != length) {
-            referenceChannel = new int[length];
-            pictureChannel = new int[length];
-        }
+        // Counts of each level, walked in step, pair the channels the same as sorting them would.
         float difference = 0f;
         float residual = 0f;
         for (int shift = 16; shift >= 0; shift -= 8) {
+            Arrays.fill(referenceLevels, 0);
+            Arrays.fill(pictureLevels, 0);
             for (int i = 0; i < length; i++) {
-                referenceChannel[i] = (reference[i] >> shift) & 0xFF;
-                pictureChannel[i] = (picture[i] >> shift) & 0xFF;
+                referenceLevels[(reference[i] >> shift) & 0xFF]++;
+                pictureLevels[(picture[i] >> shift) & 0xFF]++;
             }
-            Arrays.sort(referenceChannel);
-            Arrays.sort(pictureChannel);
-            for (int i = 0; i < length; i++) {
-                difference += Math.abs(pictureChannel[i] - referenceChannel[i]);
-                residual += Math.abs(pictureChannel[i] - CONVERTED[referenceChannel[i]]);
+            int referenceLevel = 0;
+            int pictureLevel = 0;
+            int referenceLeft = referenceLevels[0];
+            int pictureLeft = pictureLevels[0];
+            for (int remaining = length; remaining > 0; ) {
+                while (referenceLeft == 0) referenceLeft = referenceLevels[++referenceLevel];
+                while (pictureLeft == 0) pictureLeft = pictureLevels[++pictureLevel];
+                final int pairs = Math.min(referenceLeft, pictureLeft);
+                difference += pairs * Math.abs(pictureLevel - referenceLevel);
+                residual += pairs * Math.abs(pictureLevel - CONVERTED[referenceLevel]);
+                referenceLeft -= pairs;
+                pictureLeft -= pairs;
+                remaining -= pairs;
             }
         }
         residual /= 3f * length;
@@ -535,15 +543,16 @@ final class AmbientLightMath {
         final int sharpRadius = Math.max(1, Math.round(width / (float) SHARP_BLUR_WIDTH_DIVISOR * mix(1f, BLURRED_SHARP_BLUR, blur)));
         final int softRadius = Math.max(2, width / SOFT_BLUR_WIDTH_DIVISOR);
         // Only the soft light is used this far below the picture.
-        final int sharpRows = Math.min(height, (int) Math.ceil(picture[3] + softDistance) + BLUR_PASSES * sharpRadius + 1);
+        final int sharpNeededRows = Math.min(height, (int) Math.ceil(picture[3] + softDistance) + 1);
+        // The blur of the rows above reads this many rows.
+        final int sharpRows = Math.min(height, sharpNeededRows + BLUR_PASSES * sharpRadius);
         // Every row is the same from farDistance below the picture on.
         final int uniformFrom = Math.min(height, (int) Math.ceil(picture[3]
                 + (picture[3] - picture[1]) * mix(1f, BLURRED_FAR_DISTANCE, blur)) + 1);
 
-        // Copy only the rows blur(soft) reads; rows past uniformFrom are identical to uniformFrom.
-        System.arraycopy(light, 0, soft, 0, Math.min(light.length, (uniformFrom + 1) * width * 3));
-        blur(light, scratch, width, sharpRows, sharpRadius, sharpRows);
-        blur(soft, scratch, width, height, softRadius, uniformFrom);
+        // The soft light is blurred first, as the sharp light is blurred in place.
+        final int softRows = blur(light, soft, scratch, width, height, height, softRadius, uniformFrom);
+        blur(light, light, scratch, width, sharpRows, sharpNeededRows, sharpRadius, Math.min(sharpRows, uniformFrom));
 
         final int hiddenFrom = hiddenFrom(picture);
         final int hiddenTo = hiddenTo(picture, width);
@@ -558,7 +567,8 @@ final class AmbientLightMath {
             sameRowColors = new float[width * 3];
         }
         // From here on the rows of the light and the rows of the soft light are all the same.
-        final int sameFrom = Math.max(sharpRows, uniformFrom + BLUR_PASSES * softRadius);
+        final int sameFrom = Math.max(sharpNeededRows, softRows);
+        final int lastSoftRow = (softRows - 1) * width * 3;
         boolean sameRow = false;
         for (int x = 0; x < width; x++) {
             final float centerX = x + 0.5f;
@@ -587,12 +597,14 @@ final class AmbientLightMath {
                 continue;
             }
             sameRow = same;
+            // The soft light has only its rows up to the first of the rows that are all the same.
+            int softIndex = y < softRows ? index : lastSoftRow;
             if (rowBlend >= 1f) {
                 // Pure soft row: softWeight == 1 for every column, no need to read sharp light.
                 for (int x = 0; x < width; x++) {
-                    final float red = soft[index];
-                    final float green = soft[index + 1];
-                    final float blue = soft[index + 2];
+                    final float red = soft[softIndex];
+                    final float green = soft[softIndex + 1];
+                    final float blue = soft[softIndex + 2];
                     final float gray = 0.2126f * red + 0.7152f * green + 0.0722f * blue;
                     float saturatedRed = Math.max(0f, gray + (red - gray) * SATURATION);
                     float saturatedGreen = Math.max(0f, gray + (green - gray) * SATURATION);
@@ -618,19 +630,22 @@ final class AmbientLightMath {
                     light[index + 1] = saturatedGreen + (greenPage - saturatedGreen) * pageWeight;
                     light[index + 2] = saturatedBlue + (bluePage - saturatedBlue) * pageWeight;
                     index += 3;
+                    softIndex += 3;
                 }
                 continue;
             }
             for (int x = 0; x < width; x++) {
                 if (hiddenRow && x == hiddenFrom) {
-                    index += (hiddenTo - hiddenFrom) * 3;
+                    final int skip = (hiddenTo - hiddenFrom) * 3;
+                    index += skip;
+                    softIndex += skip;
                     x = hiddenTo - 1;
                     continue;
                 }
                 final float softWeight = verticalDistance >= softColumnDistance[x] ? rowWeight : softColumnWeight[x];
-                final float red = light[index] + (soft[index] - light[index]) * softWeight;
-                final float green = light[index + 1] + (soft[index + 1] - light[index + 1]) * softWeight;
-                final float blue = light[index + 2] + (soft[index + 2] - light[index + 2]) * softWeight;
+                final float red = light[index] + (soft[softIndex] - light[index]) * softWeight;
+                final float green = light[index + 1] + (soft[softIndex + 1] - light[index + 1]) * softWeight;
+                final float blue = light[index + 2] + (soft[softIndex + 2] - light[index + 2]) * softWeight;
                 final float gray = 0.2126f * red + 0.7152f * green + 0.0722f * blue;
                 float saturatedRed = Math.max(0f, gray + (red - gray) * SATURATION);
                 float saturatedGreen = Math.max(0f, gray + (green - gray) * SATURATION);
@@ -651,220 +666,164 @@ final class AmbientLightMath {
                 light[index + 1] = saturatedGreen + (greenPage - saturatedGreen) * pageWeight;
                 light[index + 2] = saturatedBlue + (bluePage - saturatedBlue) * pageWeight;
                 index += 3;
+                softIndex += 3;
             }
         }
     }
 
     /**
-     * Exact 3-pass separable box blur. Defers all normalization multiplications to a single scale
-     * on the final vertical pass (5/6 fewer float multiplications with < 1e-6 precision impact).
+     * Exact 3-pass separable box blur. The horizontal passes all run before the vertical passes,
+     * which gives the same result as alternating them. All normalization multiplications are
+     * deferred to a single scale on the last vertical pass.
+     *
+     * @param source     Rows from {@code uniformFrom} on are the same. Can be {@code target}.
+     * @param neededRows The rows of {@code target} that are used.
+     * @return The rows written to {@code target}. Rows after them up to {@code neededRows} are the
+     *         same as the last one.
      */
-    private static void blur(float[] pixels, float[] scratch, int width, int height, int radius, int uniformFrom) {
+    private static int blur(float[] source, float[] target, float[] scratch, int width, int height,
+                            int neededRows, int radius, int uniformFrom) {
         final double w = 2 * radius + 1;
-        final float finalScale = (float) (1.0 / (w * w * w * w * w * w));
-        int uniform = uniformFrom;
-        int outputRows = height;
-        for (int pass = 0; pass < BLUR_PASSES; pass++) {
-            final int validRows = Math.min(height, uniform + 1);
-            boxBlurHorizontalUnscaled(pixels, scratch, width, radius, validRows);
-            uniform += radius;
-            outputRows = Math.min(height, uniform + 1);
-            if (pass == BLUR_PASSES - 1) {
-                boxBlurVerticalScaled(scratch, pixels, width, height, validRows, radius, outputRows, finalScale);
-            } else {
-                boxBlurVerticalUnscaled(scratch, pixels, width, height, validRows, radius, outputRows);
-            }
-        }
-        copyLastRow(pixels, width, height, outputRows);
-    }
-
-    private static void boxBlurVerticalUnscaled(float[] in, float[] out, int width, int height, int validRows,
-                                                int radius, int outputRows) {
-        final int rowLength = width * 3;
-        if (blurColumnSums.length != rowLength) {
-            blurColumnSums = new float[rowLength];
-        }
-        final float[] sums = blurColumnSums;
-        Arrays.fill(sums, 0f);
-        final int lastValid = validRows - 1;
-        for (int i = -radius; i <= radius; i++) {
-            final int clamped = Math.max(0, Math.min(lastValid, i));
-            final int src = clamped * rowLength;
-            for (int c = 0; c < rowLength; c++) {
-                sums[c] += in[src + c];
-            }
-        }
-        for (int row = 0; row < outputRows; row++) {
-            final int outOff = row * rowLength;
-            final int enterRow = Math.min(lastValid, Math.min(height - 1, row + radius + 1));
-            final int leaveRow = Math.min(lastValid, row > radius ? row - radius : 0);
-            final int enterOff = enterRow * rowLength;
-            final int leaveOff = leaveRow * rowLength;
-            if (enterOff == leaveOff) {
-                System.arraycopy(sums, 0, out, outOff, rowLength);
-            } else {
-                int c = 0;
-                final int limit = rowLength - 3;
-                for (; c < limit; c += 4) {
-                    final float s0 = sums[c];
-                    final float s1 = sums[c + 1];
-                    final float s2 = sums[c + 2];
-                    final float s3 = sums[c + 3];
-                    out[outOff + c] = s0;
-                    out[outOff + c + 1] = s1;
-                    out[outOff + c + 2] = s2;
-                    out[outOff + c + 3] = s3;
-                    sums[c] = s0 + (in[enterOff + c] - in[leaveOff + c]);
-                    sums[c + 1] = s1 + (in[enterOff + c + 1] - in[leaveOff + c + 1]);
-                    sums[c + 2] = s2 + (in[enterOff + c + 2] - in[leaveOff + c + 2]);
-                    sums[c + 3] = s3 + (in[enterOff + c + 3] - in[leaveOff + c + 3]);
-                }
-                for (; c < rowLength; c++) {
-                    final float s = sums[c];
-                    out[outOff + c] = s;
-                    sums[c] = s + (in[enterOff + c] - in[leaveOff + c]);
-                }
-            }
-        }
-    }
-
-    private static void copyLastRow(float[] pixels, int width, int height, int outputRows) {
-        final int rowLength = width * 3;
-        final int source = (outputRows - 1) * rowLength;
-        for (int row = outputRows; row < height; row++) {
-            System.arraycopy(pixels, source, pixels, row * rowLength, rowLength);
-        }
+        final float scale = (float) (1.0 / (w * w * w * w * w * w));
+        final int inputRows = Math.min(height, uniformFrom + 1);
+        boxBlurHorizontal(source, scratch, width, radius, inputRows);
+        // Each vertical pass makes radius more rows differ, and reads radius more rows than it writes.
+        final int rows1 = Math.min(height, Math.min(neededRows + 2 * radius, uniformFrom + radius + 1));
+        boxBlurVertical(scratch, target, width, inputRows, radius, rows1, 1f);
+        final int rows2 = Math.min(height, Math.min(neededRows + radius, uniformFrom + 2 * radius + 1));
+        boxBlurVertical(target, scratch, width, rows1, radius, rows2, 1f);
+        final int rows3 = Math.min(height, Math.min(neededRows, uniformFrom + 3 * radius + 1));
+        boxBlurVertical(scratch, target, width, rows2, radius, rows3, scale);
+        return rows3;
     }
 
     /**
-     * Horizontal box blur without per-pixel scaling (caller folds scale into vertical pass).
+     * All horizontal passes of {@link #blur} without scaling, one row at a time.
      */
-    private static void boxBlurHorizontalUnscaled(float[] in, float[] out, int width, int radius, int outputRows) {
+    private static void boxBlurHorizontal(float[] in, float[] out, int width, int radius, int rows) {
         final int rowLength = width * 3;
-        final int radiusStride = radius * 3;
-        final int lastOffset = (width - 1) * 3;
-        final boolean wide = width > 2 * radius + 1;
-        for (int row = 0; row < outputRows; row++) {
+        if (blurRowA.length != rowLength) {
+            blurRowA = new float[rowLength];
+            blurRowB = new float[rowLength];
+        }
+        for (int row = 0; row < rows; row++) {
             final int base = row * rowLength;
+            boxBlurRow(in, base, blurRowA, 0, width, radius);
+            boxBlurRow(blurRowA, 0, blurRowB, 0, width, radius);
+            boxBlurRow(blurRowB, 0, out, base, width, radius);
+        }
+    }
+
+    private static void boxBlurRow(float[] in, int inBase, float[] out, int outBase, int width, int radius) {
+        if (width <= 2 * radius + 1) {
             float red = 0f;
             float green = 0f;
             float blue = 0f;
             for (int i = -radius; i <= radius; i++) {
-                final int pos = base + Math.max(0, Math.min(width - 1, i)) * 3;
+                final int pos = inBase + Math.max(0, Math.min(width - 1, i)) * 3;
                 red += in[pos];
                 green += in[pos + 1];
                 blue += in[pos + 2];
             }
-            if (!wide) {
-                for (int x = 0; x < width; x++) {
-                    final int pos = base + x * 3;
-                    out[pos] = red;
-                    out[pos + 1] = green;
-                    out[pos + 2] = blue;
-                    final int enter = base + (x + radius + 1 < width ? x + radius + 1 : width - 1) * 3;
-                    final int leave = base + (x > radius ? x - radius : 0) * 3;
-                    red += in[enter] - in[leave];
-                    green += in[enter + 1] - in[leave + 1];
-                    blue += in[enter + 2] - in[leave + 2];
-                }
-                continue;
-            }
-            int pos = base;
-            int enter = base + radiusStride + 3;
-            final float leftR = in[base];
-            final float leftG = in[base + 1];
-            final float leftB = in[base + 2];
-            for (int x = 0; x <= radius; x++) {
+            for (int x = 0; x < width; x++) {
+                final int pos = outBase + x * 3;
                 out[pos] = red;
                 out[pos + 1] = green;
                 out[pos + 2] = blue;
-                red += in[enter] - leftR;
-                green += in[enter + 1] - leftG;
-                blue += in[enter + 2] - leftB;
-                pos += 3;
-                enter += 3;
-            }
-            int leave = base + 3;
-            final int interiorEnd = width - radius - 1;
-            for (int x = radius + 1; x < interiorEnd; x++) {
-                out[pos] = red;
-                out[pos + 1] = green;
-                out[pos + 2] = blue;
+                final int enter = inBase + (x + radius + 1 < width ? x + radius + 1 : width - 1) * 3;
+                final int leave = inBase + (x > radius ? x - radius : 0) * 3;
                 red += in[enter] - in[leave];
                 green += in[enter + 1] - in[leave + 1];
                 blue += in[enter + 2] - in[leave + 2];
-                pos += 3;
-                enter += 3;
-                leave += 3;
             }
-            final int rightBase = base + lastOffset;
-            final float rightR = in[rightBase];
-            final float rightG = in[rightBase + 1];
-            final float rightB = in[rightBase + 2];
-            for (int x = interiorEnd; x < width; x++) {
-                out[pos] = red;
-                out[pos + 1] = green;
-                out[pos + 2] = blue;
-                red += rightR - in[leave];
-                green += rightG - in[leave + 1];
-                blue += rightB - in[leave + 2];
-                pos += 3;
-                leave += 3;
-            }
+            return;
+        }
+        // The pixels left of the row are the same as the first one.
+        final float leftR = in[inBase];
+        final float leftG = in[inBase + 1];
+        final float leftB = in[inBase + 2];
+        float red = leftR * (radius + 1);
+        float green = leftG * (radius + 1);
+        float blue = leftB * (radius + 1);
+        for (int i = 1; i <= radius; i++) {
+            final int pos = inBase + i * 3;
+            red += in[pos];
+            green += in[pos + 1];
+            blue += in[pos + 2];
+        }
+        int pos = outBase;
+        int enter = inBase + (radius + 1) * 3;
+        for (int x = 0; x <= radius; x++) {
+            out[pos] = red;
+            out[pos + 1] = green;
+            out[pos + 2] = blue;
+            red += in[enter] - leftR;
+            green += in[enter + 1] - leftG;
+            blue += in[enter + 2] - leftB;
+            pos += 3;
+            enter += 3;
+        }
+        int leave = inBase + 3;
+        final int interiorEnd = width - radius - 1;
+        for (int x = radius + 1; x < interiorEnd; x++) {
+            out[pos] = red;
+            out[pos + 1] = green;
+            out[pos + 2] = blue;
+            red += in[enter] - in[leave];
+            green += in[enter + 1] - in[leave + 1];
+            blue += in[enter + 2] - in[leave + 2];
+            pos += 3;
+            enter += 3;
+            leave += 3;
+        }
+        // The pixels right of the row are the same as the last one.
+        final int rightBase = inBase + (width - 1) * 3;
+        final float rightR = in[rightBase];
+        final float rightG = in[rightBase + 1];
+        final float rightB = in[rightBase + 2];
+        for (int x = interiorEnd; x < width; x++) {
+            out[pos] = red;
+            out[pos + 1] = green;
+            out[pos + 2] = blue;
+            red += rightR - in[leave];
+            green += rightG - in[leave + 1];
+            blue += rightB - in[leave + 2];
+            pos += 3;
+            leave += 3;
         }
     }
 
     /**
-     * Vertical box blur running row-by-row over contiguous memory with combined scale factor.
+     * Vertical box blur pass, running row by row over contiguous memory.
+     *
+     * @param inputRows The rows of {@code in} to read. The rows after them are the same as the last one.
      */
-    private static void boxBlurVerticalScaled(float[] in, float[] out, int width, int height, int validRows,
-                                              int radius, int outputRows, float scale) {
+    private static void boxBlurVertical(float[] in, float[] out, int width, int inputRows, int radius,
+                                        int outputRows, float scale) {
         final int rowLength = width * 3;
         if (blurColumnSums.length != rowLength) {
             blurColumnSums = new float[rowLength];
         }
         final float[] sums = blurColumnSums;
-        Arrays.fill(sums, 0f);
-        final int lastValid = validRows - 1;
-        for (int i = -radius; i <= radius; i++) {
-            final int clamped = Math.max(0, Math.min(lastValid, i));
-            final int src = clamped * rowLength;
+        final int lastRow = inputRows - 1;
+        // The rows above the top are the same as the top row.
+        for (int c = 0; c < rowLength; c++) {
+            sums[c] = in[c] * (radius + 1);
+        }
+        for (int i = 1; i <= radius; i++) {
+            final int source = Math.min(lastRow, i) * rowLength;
             for (int c = 0; c < rowLength; c++) {
-                sums[c] += in[src + c];
+                sums[c] += in[source + c];
             }
         }
         for (int row = 0; row < outputRows; row++) {
-            final int outOff = row * rowLength;
-            final int enterRow = Math.min(lastValid, Math.min(height - 1, row + radius + 1));
-            final int leaveRow = Math.min(lastValid, row > radius ? row - radius : 0);
-            final int enterOff = enterRow * rowLength;
-            final int leaveOff = leaveRow * rowLength;
-            if (enterOff == leaveOff) {
-                for (int c = 0; c < rowLength; c++) {
-                    out[outOff + c] = sums[c] * scale;
-                }
-            } else {
-                int c = 0;
-                final int limit = rowLength - 3;
-                for (; c < limit; c += 4) {
-                    final float s0 = sums[c];
-                    final float s1 = sums[c + 1];
-                    final float s2 = sums[c + 2];
-                    final float s3 = sums[c + 3];
-                    out[outOff + c] = s0 * scale;
-                    out[outOff + c + 1] = s1 * scale;
-                    out[outOff + c + 2] = s2 * scale;
-                    out[outOff + c + 3] = s3 * scale;
-                    sums[c] = s0 + (in[enterOff + c] - in[leaveOff + c]);
-                    sums[c + 1] = s1 + (in[enterOff + c + 1] - in[leaveOff + c + 1]);
-                    sums[c + 2] = s2 + (in[enterOff + c + 2] - in[leaveOff + c + 2]);
-                    sums[c + 3] = s3 + (in[enterOff + c + 3] - in[leaveOff + c + 3]);
-                }
-                for (; c < rowLength; c++) {
-                    final float s = sums[c];
-                    out[outOff + c] = s * scale;
-                    sums[c] = s + (in[enterOff + c] - in[leaveOff + c]);
-                }
+            final int outOffset = row * rowLength;
+            final int enterOffset = Math.min(lastRow, row + radius + 1) * rowLength;
+            final int leaveOffset = Math.min(lastRow, Math.max(0, row - radius)) * rowLength;
+            for (int c = 0; c < rowLength; c++) {
+                final float sum = sums[c];
+                out[outOffset + c] = sum * scale;
+                sums[c] = sum + (in[enterOffset + c] - in[leaveOffset + c]);
             }
         }
     }
@@ -885,110 +844,60 @@ final class AmbientLightMath {
     }
 
     /**
-     * Writes the square root of the light into {@code encoded}. That is what an extended sRGB
-     * bitmap expects. The cells behind the picture get the colors of the picture: when the
-     * player moves, they are in view until the light is made for the new place.
+     * Writes the square root of the light as half floats, which is what an extended sRGB bitmap
+     * expects. Alpha is left alone: {@link #fillAlpha} sets it once. The cells behind the picture
+     * get the colors of the picture: when the player moves, they are in view until the light is
+     * made for the new place.
      *
+     * @param presented The half floats of the light that is shown.
      * @return The largest change from {@code presented} of any of the cells that can be seen.
      */
-    static float encode(float[] light, float[] encoded, float[] presented, int width, int height, float[] picture) {
-        final int hiddenFrom = hiddenFrom(picture);
-        final int hiddenTo = hiddenTo(picture, width);
-        final boolean hasHidden = hiddenFrom < hiddenTo;
-        final int rowLength = width * 3;
-        final float[] lut = SQRT_LUT;
-        float largestChange = 0f;
-        for (int y = 0; y < height; y++) {
-            final int rowStart = y * rowLength;
-            if (hasHidden && isHiddenRow(y, picture)) {
-                final int hidStart = rowStart + hiddenFrom * 3;
-                final int hidEnd = rowStart + hiddenTo * 3;
-                final int rowEnd = rowStart + rowLength;
-                for (int i = rowStart; i < hidStart; i++) {
-                    final int key = ((Float.floatToRawIntBits(light[i]) + (1 << 14)) >>> 15) - SQRT_LUT_BASE;
-                    final float v = key <= 0 ? 0f : (key >= SQRT_LUT_SIZE ? 1f : lut[key]);
-                    encoded[i] = v;
-                    final float d = Math.abs(v - presented[i]);
-                    if (d > largestChange) largestChange = d;
-                }
-                for (int i = hidStart; i < hidEnd; i++) {
-                    final int key = ((Float.floatToRawIntBits(light[i]) + (1 << 14)) >>> 15) - SQRT_LUT_BASE;
-                    encoded[i] = key <= 0 ? 0f : (key >= SQRT_LUT_SIZE ? 1f : lut[key]);
-                }
-                for (int i = hidEnd; i < rowEnd; i++) {
-                    final int key = ((Float.floatToRawIntBits(light[i]) + (1 << 14)) >>> 15) - SQRT_LUT_BASE;
-                    final float v = key <= 0 ? 0f : (key >= SQRT_LUT_SIZE ? 1f : lut[key]);
-                    encoded[i] = v;
-                    final float d = Math.abs(v - presented[i]);
-                    if (d > largestChange) largestChange = d;
-                }
-            } else {
-                final int rowEnd = rowStart + rowLength;
-                for (int i = rowStart; i < rowEnd; i++) {
-                    final int key = ((Float.floatToRawIntBits(light[i]) + (1 << 14)) >>> 15) - SQRT_LUT_BASE;
-                    final float v = key <= 0 ? 0f : (key >= SQRT_LUT_SIZE ? 1f : lut[key]);
-                    encoded[i] = v;
-                    final float d = Math.abs(v - presented[i]);
-                    if (d > largestChange) largestChange = d;
-                }
-            }
-        }
-        return largestChange;
-    }
-
-    /**
-     * Fused encode + half-float conversion: computes sqrt-encoded floats, largest visible change,
-     * and RGBA16F half-float output in a single pass over {@code light}.
-     */
-    static float encodeToHalfFloats(float[] light, float[] encoded, float[] presented, short[] halfFloats,
+    static float encodeToHalfFloats(float[] light, short[] halfFloats, short[] presented,
                                     int width, int height, float[] picture) {
         final int hiddenFrom = hiddenFrom(picture);
         final int hiddenTo = hiddenTo(picture, width);
         final boolean hasHidden = hiddenFrom < hiddenTo;
-        final float[] lut = SQRT_LUT;
-        final short[] halfLut = SQRT_HALF_LUT;
         float largestChange = 0f;
-        int src = 0;
-        int dst = 0;
+        int source = 0;
+        int target = 0;
         for (int y = 0; y < height; y++) {
             final boolean hiddenRow = hasHidden && isHiddenRow(y, picture);
             for (int x = 0; x < width; x++) {
-                final int k0 = ((Float.floatToRawIntBits(light[src]) + (1 << 14)) >>> 15) - SQRT_LUT_BASE;
-                final int k1 = ((Float.floatToRawIntBits(light[src + 1]) + (1 << 14)) >>> 15) - SQRT_LUT_BASE;
-                final int k2 = ((Float.floatToRawIntBits(light[src + 2]) + (1 << 14)) >>> 15) - SQRT_LUT_BASE;
-                final float v0 = k0 <= 0 ? 0f : (k0 >= SQRT_LUT_SIZE ? 1f : lut[k0]);
-                final float v1 = k1 <= 0 ? 0f : (k1 >= SQRT_LUT_SIZE ? 1f : lut[k1]);
-                final float v2 = k2 <= 0 ? 0f : (k2 >= SQRT_LUT_SIZE ? 1f : lut[k2]);
-                encoded[src] = v0;
-                encoded[src + 1] = v1;
-                encoded[src + 2] = v2;
-                halfFloats[dst] = k0 <= 0 ? 0 : (k0 >= SQRT_LUT_SIZE ? HALF_ONE : halfLut[k0]);
-                halfFloats[dst + 1] = k1 <= 0 ? 0 : (k1 >= SQRT_LUT_SIZE ? HALF_ONE : halfLut[k1]);
-                halfFloats[dst + 2] = k2 <= 0 ? 0 : (k2 >= SQRT_LUT_SIZE ? HALF_ONE : halfLut[k2]);
+                final short red = squareRootHalf(light[source]);
+                final short green = squareRootHalf(light[source + 1]);
+                final short blue = squareRootHalf(light[source + 2]);
+                halfFloats[target] = red;
+                halfFloats[target + 1] = green;
+                halfFloats[target + 2] = blue;
                 if (!hiddenRow || x < hiddenFrom || x >= hiddenTo) {
-                    final float d0 = Math.abs(v0 - presented[src]);
-                    if (d0 > largestChange) largestChange = d0;
-                    final float d1 = Math.abs(v1 - presented[src + 1]);
-                    if (d1 > largestChange) largestChange = d1;
-                    final float d2 = Math.abs(v2 - presented[src + 2]);
-                    if (d2 > largestChange) largestChange = d2;
+                    largestChange = Math.max(largestChange, Math.max(halfChange(red, presented[target]),
+                            Math.max(halfChange(green, presented[target + 1]), halfChange(blue, presented[target + 2]))));
                 }
-                src += 3;
-                dst += 4;
+                source += 3;
+                target += 4;
             }
         }
         return largestChange;
     }
 
     /**
-     * Writes the cells as half floats. Alpha is left alone: {@link #fillAlpha} sets it once.
+     * @param value From 0 to 1. Rounding in the blur can leave values a bit below 0, which are 0.
      */
-    static void toHalfFloats(float[] encoded, short[] halfFloats) {
-        for (int source = 0, target = 0; source < encoded.length; source += 3, target += 4) {
-            halfFloats[target] = encodeHalf(encoded[source]);
-            halfFloats[target + 1] = encodeHalf(encoded[source + 1]);
-            halfFloats[target + 2] = encodeHalf(encoded[source + 2]);
-        }
+    private static short squareRootHalf(float value) {
+        final int key = ((Float.floatToRawIntBits(value) + (1 << 14)) >> 15) - SQRT_LUT_BASE;
+        return key <= 0 ? 0 : (key >= SQRT_LUT_SIZE ? HALF_ONE : SQRT_HALF_LUT[key]);
+    }
+
+    private static float halfChange(short value, short previous) {
+        return value == previous ? 0f : Math.abs(decodeHalf(value) - decodeHalf(previous));
+    }
+
+    /**
+     * @param half 0 or a normal half float, as {@link #encodeHalf} gives.
+     */
+    private static float decodeHalf(short half) {
+        final int bits = half & 0xFFFF;
+        return bits == 0 ? 0f : Float.intBitsToFloat((bits + HALF_EXPONENT_OFFSET) << HALF_MANTISSA_SHIFT);
     }
 
     static void fillAlpha(short[] halfFloats) {
@@ -1018,7 +927,8 @@ final class AmbientLightMath {
      */
     static float readabilityCover(float[] light, int width, int height, int firstRow,
                                   int playerTop, int playerLeft, int playerRight, boolean darkPage) {
-        int[] bins = new int[BRIGHTNESS_BINS];
+        final int[] bins = brightnessBins;
+        Arrays.fill(bins, 0);
         int count = 0;
         final byte[] sqrtBins = SQRT_BINS;
         final int startY = Math.max(0, Math.min(playerTop, firstRow));

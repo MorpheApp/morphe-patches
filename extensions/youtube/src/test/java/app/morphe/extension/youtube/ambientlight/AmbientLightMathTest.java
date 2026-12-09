@@ -305,24 +305,35 @@ public class AmbientLightMathTest {
     @Test
     public void encodingIsTheSquareRootAndReportsTheLargestChange() {
         float[] light = {0.25f, 4f, 0f};
-        float[] encoded = new float[3];
-        float[] presented = {0.5f, 0.75f, 0f};
-        float change = AmbientLightMath.encode(light, encoded, presented, 1, 1, new float[]{5f, 5f, 6f, 6f});
+        short[] halfFloats = new short[4];
+        short[] presented = {AmbientLightMath.encodeHalf(0.5f), AmbientLightMath.encodeHalf(0.75f), 0, 0};
+        float change = AmbientLightMath.encodeToHalfFloats(light, halfFloats, presented, 1, 1,
+                new float[]{5f, 5f, 6f, 6f});
 
-        assertEquals(0.5f, encoded[0], 0f);
-        assertEquals(1f, encoded[1], 0f);
+        assertEquals(AmbientLightMath.encodeHalf(0.5f), halfFloats[0]);
+        assertEquals(AmbientLightMath.encodeHalf(1f), halfFloats[1]);
+        assertEquals(0, halfFloats[2]);
         assertEquals(0.25f, change, 0.0001f);
+    }
+
+    @Test
+    public void encodingTakesLightBelowZeroAsZero() {
+        float[] light = {-0f, -0.0001f, -1f};
+        short[] halfFloats = new short[4];
+        AmbientLightMath.encodeToHalfFloats(light, halfFloats, new short[4], 1, 1, new float[]{5f, 5f, 6f, 6f});
+
+        assertArrayEquals(new short[4], halfFloats);
     }
 
     @Test
     public void hiddenCellsDoNotCountAsAChange() {
         float[] light = new float[3 * 10 * 10];
         Arrays.fill(light, 1f);
-        float[] presented = new float[light.length];
-        Arrays.fill(presented, 1f);
+        short[] presented = new short[10 * 10 * 4];
+        Arrays.fill(presented, AmbientLightMath.encodeHalf(1f));
         // Only the middle cell is hidden behind this picture.
-        presented[(5 * 10 + 5) * 3] = 0f;
-        float change = AmbientLightMath.encode(light, new float[light.length], presented, 10, 10,
+        presented[(5 * 10 + 5) * 4] = 0;
+        float change = AmbientLightMath.encodeToHalfFloats(light, new short[presented.length], presented, 10, 10,
                 new float[]{2f, 2f, 8f, 8f});
 
         assertEquals(0f, change, 0f);
@@ -332,11 +343,12 @@ public class AmbientLightMathTest {
     public void hiddenCellsAreEncodedToo() {
         float[] light = new float[3 * 10 * 10];
         Arrays.fill(light, 0.25f);
-        float[] encoded = new float[light.length];
-        AmbientLightMath.encode(light, encoded, new float[light.length], 10, 10, new float[]{2f, 2f, 8f, 8f});
+        short[] halfFloats = new short[10 * 10 * 4];
+        AmbientLightMath.encodeToHalfFloats(light, halfFloats, new short[halfFloats.length], 10, 10,
+                new float[]{2f, 2f, 8f, 8f});
 
         // The middle cell is behind the picture, and comes into view when the picture moves.
-        assertEquals(0.5f, encoded[(5 * 10 + 5) * 3], 0f);
+        assertEquals(AmbientLightMath.encodeHalf(0.5f), halfFloats[(5 * 10 + 5) * 4]);
     }
 
     /** A picture with dark and bright parts, where every channel is different. */
@@ -448,27 +460,6 @@ public class AmbientLightMathTest {
         assertEquals(RED, AmbientLightMath.seeThroughColor(RED, DARK_PAGE, DARK_PAGE));
         assertEquals(LIGHT_PAGE, AmbientLightMath.seeThroughColor(LIGHT_PAGE, DARK_PAGE, DARK_PAGE));
         assertEquals(0x80000000, AmbientLightMath.seeThroughColor(0x80000000, DARK_PAGE, DARK_PAGE));
-    }
-
-    @Test
-    public void encodeToHalfFloatsMatchesEncodeAndToHalfFloats() {
-        float[] light = {0f, 0.0001f, 0.01f, 0.25f, 0.5f, 0.85f, 1.0f, 1.5f, 0.1234f};
-        float[] encodedRef = new float[light.length];
-        float[] encodedFused = new float[light.length];
-        float[] presented = new float[light.length];
-        short[] halvesRef = new short[12];
-        short[] halvesFused = new short[12];
-        AmbientLightMath.fillAlpha(halvesRef);
-        AmbientLightMath.fillAlpha(halvesFused);
-
-        float refChange = AmbientLightMath.encode(light, encodedRef, presented, 3, 1, new float[]{5f, 5f, 6f, 6f});
-        AmbientLightMath.toHalfFloats(encodedRef, halvesRef);
-        float fusedChange = AmbientLightMath.encodeToHalfFloats(light, encodedFused, presented, halvesFused,
-                3, 1, new float[]{5f, 5f, 6f, 6f});
-
-        assertEquals(refChange, fusedChange, 1f / 255f);
-        assertArrayEquals(encodedRef, encodedFused, 1e-6f);
-        assertArrayEquals(halvesRef, halvesFused);
     }
 
     @Test
