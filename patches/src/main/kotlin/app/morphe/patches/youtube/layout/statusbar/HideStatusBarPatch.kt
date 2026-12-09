@@ -82,6 +82,13 @@ val hideStatusBarPatch = patch(
                     "$EXTENSION_CLASS->useStatusBarScrollColor(Z)Z"
                 )
             }
+        } else {
+            // The flag is gone and the window laid out below the status bar can't turn it off.
+            // The top inset of the views is instead kept within the part of the status bar over the window.
+            WindowInsetsConstructorFingerprint.method.addInstruction(
+                0,
+                "invoke-static { p1, p4 }, $EXTENSION_CLASS->setWindowInsetsTop(Landroid/graphics/Rect;Landroid/graphics/Rect;)V"
+            )
         }
 
         setExtensionIsPatchIncluded(EXTENSION_CLASS)

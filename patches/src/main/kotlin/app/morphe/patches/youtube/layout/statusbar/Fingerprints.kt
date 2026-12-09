@@ -14,6 +14,7 @@ import app.morphe.patcher.literal
 import app.morphe.patcher.methodCall
 import app.morphe.patcher.resource.ResourceType
 import app.morphe.patcher.resourceLiteral
+import app.morphe.patcher.string
 import com.android.tools.smali.dexlib2.AccessFlags
 import com.android.tools.smali.dexlib2.Opcode
 
@@ -111,5 +112,18 @@ internal object SystemWindowInsetsChangedFingerprint : Fingerprint(
             type = "Landroid/view/View;",
             location = MatchAfterImmediately()
         )
+    )
+)
+
+/**
+ * Insets handed to the views of the edge to edge layout: system window insets,
+ * display cutout, mandatory system gesture insets and stable insets.
+ */
+internal object WindowInsetsConstructorFingerprint : Fingerprint(
+    accessFlags = listOf(AccessFlags.PUBLIC, AccessFlags.CONSTRUCTOR),
+    returnType = "V",
+    parameters = listOf("Landroid/graphics/Rect;", "L", "Landroid/graphics/Rect;", "Landroid/graphics/Rect;", "Z"),
+    filters = listOf(
+        string("Null mandatorySystemGestureInsets")
     )
 )

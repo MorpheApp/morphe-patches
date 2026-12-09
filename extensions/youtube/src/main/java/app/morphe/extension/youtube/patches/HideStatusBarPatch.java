@@ -184,6 +184,13 @@ public final class HideStatusBarPatch {
     private static volatile Boolean edgeToEdgeTopBarUsed;
 
     /**
+     * Largest top system window inset the main window can have: the part of the status bar that is
+     * over the window, or -1 if the window is at the top of the screen or not full screen,
+     * see {@link #setWindowInsetsTop(Rect, Rect)}.
+     */
+    private static volatile int maxWindowInsetTop = -1;
+
+    /**
      * Changed during patching since this class is also
      * used by {@link NavigationBarPatch}.
      */
@@ -351,7 +358,9 @@ public final class HideStatusBarPatch {
      * <p>
      * The flag is read before the window is laid out, so the position is saved and the flag is
      * turned off from the next app start. Only the full screen window in portrait with the status bar
-     * shown is checked, where the status bar is above the window.
+     * shown is checked, where the status bar is above the window. 21.49+ has no flag, and the top
+     * inset of the views is kept within the part of the status bar over the window instead,
+     * see {@link #setWindowInsetsTop(Rect, Rect)}.
      * <p>
      * The same way, a window drawn edge to edge, or by Android 15 and later, is expected to end behind
      * the system navigation buttons, which the navigation bar covering them relies on. Some devices and Android versions
@@ -370,11 +379,7 @@ public final class HideStatusBarPatch {
         decorView.getViewTreeObserver().addOnGlobalLayoutListener(() -> {
             try {
                 WindowInsets insets = decorView.getRootWindowInsets();
-                // The keyboard can resize the window on some devices.
-                if (insets == null || insets.isVisible(WindowInsets.Type.ime())
-                        || activity.isInMultiWindowMode() || activity.isInPictureInPictureMode()
-                        || activity.getResources().getConfiguration().orientation
-                        != Configuration.ORIENTATION_PORTRAIT) {
+                if (insets == null) {
                     return;
                 }
 
@@ -392,6 +397,34 @@ public final class HideStatusBarPatch {
 
                 decorView.getLocationOnScreen(location);
                 final int windowTop = location[1];
+
+                if (FIX_STATUS_BAR_LAYOUT) {
+                    // The status bar of the display, also while it is hidden.
+                    final int statusBarBottom = activity.getWindowManager().getMaximumWindowMetrics()
+                            .getWindowInsets().getInsetsIgnoringVisibility(WindowInsets.Type.statusBars()).top;
+                    // Only the full screen window, the system lays out the others itself.
+                    // The caption bar of a desktop window is also part of the top inset.
+                    final int maxInsetTop = windowTop > 0 && !activity.isInMultiWindowMode()
+                            && !activity.isInPictureInPictureMode()
+                            ? Math.max(statusBarBottom - windowTop,
+                            insets.getInsets(WindowInsets.Type.captionBar()).top)
+                            : -1;
+                    if (maxInsetTop != maxWindowInsetTop) {
+                        Logger.printDebug(() -> "Largest window inset top: " + maxInsetTop
+                                + " (window top: " + windowTop + ", status bar bottom: " + statusBarBottom + ")");
+                        maxWindowInsetTop = maxInsetTop;
+                        // The insets were already handed to the views.
+                        decorView.requestApplyInsets();
+                    }
+                }
+
+                // The keyboard can resize the window on some devices.
+                if (insets.isVisible(WindowInsets.Type.ime())
+                        || activity.isInMultiWindowMode() || activity.isInPictureInPictureMode()
+                        || activity.getResources().getConfiguration().orientation
+                        != Configuration.ORIENTATION_PORTRAIT) {
+                    return;
+                }
                 final int windowBottom = windowTop + height;
                 final int displayHeight = activity.getWindowManager().getMaximumWindowMetrics().getBounds().height();
                 Logger.printDebug(() -> "Window top: " + windowTop + " bottom: " + windowBottom
@@ -717,6 +750,29 @@ public final class HideStatusBarPatch {
      */
     public static void setShortsPlayerPadding(View view, int left, int top, int right, int bottom) {
         view.setPadding(left, HIDE_STATUS_BAR ? 0 : top, right, bottom);
+    }
+
+    /**
+     * Injection point.
+     * <p>
+     * 21.49+ always uses the edge to edge top bar, which gives the top bars the top inset of the window.
+     * Some devices keep the window below the status bar but still give it the status bar inset, and
+     * the top bars then make room for a status bar that is not over the window, leaving an empty bar
+     * above them (<a href="https://github.com/MorpheApp/morphe-patches/issues/2969">issue 2969</a>).
+     * The top inset is kept within the part of the status bar over the window,
+     * see {@link #watchWindowPosition(Activity)}.
+     */
+    public static void setWindowInsetsTop(Rect systemWindowInsets, Rect stableInsets) {
+        final int maxInsetTop = maxWindowInsetTop;
+        if (maxInsetTop < 0) {
+            return;
+        }
+        if (systemWindowInsets.top > maxInsetTop) {
+            systemWindowInsets.top = maxInsetTop;
+        }
+        if (stableInsets.top > maxInsetTop) {
+            stableInsets.top = maxInsetTop;
+        }
     }
 
     /**
