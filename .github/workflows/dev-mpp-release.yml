@@ -33,11 +33,18 @@ jobs:
           GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
         run: ./gradlew :patches:buildAndroid -PpatchesName="Morphe Test Build" --no-daemon
 
-      - name: Publish .mpp to the rolling dev-build release
+      - name: Publish .mpp as a new 0.0.x release
         env:
           GH_TOKEN: ${{ github.token }}
         run: |
-          gh release view dev-build || gh release create dev-build --prerelease --title "Dev Build" --notes "Test build from the dev branch, including Hide You."
           mpp=$(ls patches/build/libs/patches-*.mpp | grep -v sources | grep -v javadoc | head -n 1)
-          echo "Uploading $mpp"
-          gh release upload dev-build "$mpp" --clobber
+          echo "Built $mpp"
+          last=$(gh release list --limit 100 | awk '{print $1}' | grep -E '^0\.0\.[0-9]+$' | sort -V | tail -n 1)
+          if [ -z "$last" ]; then
+            next="0.0.1"
+          else
+            num=${last##*.}
+            next="0.0.$((num + 1))"
+          fi
+          echo "Next version $next"
+          gh release create "$next" --prerelease --title "$next" --notes "Test build from the dev branch, including Hide You." "$mpp"
