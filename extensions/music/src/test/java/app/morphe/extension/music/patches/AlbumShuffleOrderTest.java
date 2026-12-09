@@ -23,43 +23,43 @@ import org.junit.Test;
 public class AlbumShuffleOrderTest {
     @Test
     public void midAlbumShuffleKeepsUnplayedTracksBeforeTheOriginalStart() {
-        List<Long> album = List.of(1L, 2L, 3L, 4L, 5L, 6L, 7L);
-        List<Long> nativeShuffle = List.of(5L, 6L, 4L, 1L, 7L, 3L, 2L);
-        List<Long> desired = AlbumShuffleOrder.excludeStarted(album, nativeShuffle, 5, Set.of(3L, 4L));
-        assertEquals(List.of(3L, 4L, 5L, 6L, 1L, 7L, 2L), desired);
-        assertEquals(desired, applyMoves(nativeShuffle, desired, 5));
-        assertEquals(album, applyMoves(desired, album, 5));
+        List<String> album = List.of("a", "b", "c", "d", "e", "f", "g");
+        List<String> nativeShuffle = List.of("e", "f", "d", "a", "g", "c", "b");
+        List<String> desired = AlbumShuffleOrder.excludeStarted(album, nativeShuffle, "e", Set.of("c", "d"));
+        assertEquals(List.of("c", "d", "e", "f", "a", "g", "b"), desired);
+        assertEquals(desired, applyMoves(nativeShuffle, desired, "e"));
+        assertEquals(album, applyMoves(desired, album, "e"));
     }
 
     @Test
     public void aChangedQueueOrAmbiguousItemIdsAreIneligible() {
-        assertFalse(AlbumShuffleOrder.sameItems(List.of(1L, 2L), List.of(1L, 3L)));
-        assertFalse(AlbumShuffleOrder.sameItems(List.of(1L, 1L), List.of(1L, 1L)));
-        List<Long> changed = List.of(1L, 3L);
-        assertEquals(changed, AlbumShuffleOrder.excludeStarted(List.of(1L, 2L), changed, 1, Set.of(2L)));
+        assertFalse(AlbumShuffleOrder.sameItems(List.of("a", "b"), List.of("a", "c")));
+        assertFalse(AlbumShuffleOrder.sameItems(List.of("a", "a"), List.of("a", "a")));
+        List<String> changed = List.of("a", "c");
+        assertEquals(changed, AlbumShuffleOrder.excludeStarted(List.of("a", "b"), changed, "a", Set.of("b")));
     }
 
     @Test
     public void nativeMovesNeverPickUpThePlayingItem() {
         Random random = new Random(763);
-        List<Long> desired = List.of(1L, 2L, 3L, 4L, 5L, 6L, 7L, 8L);
-        List<Long> nativeOrder = new ArrayList<>(desired);
+        List<String> desired = List.of("a", "b", "c", "d", "e", "f", "g", "h");
+        List<String> nativeOrder = new ArrayList<>(desired);
         for (int attempt = 0; attempt < 1000; attempt++) {
             Collections.shuffle(nativeOrder, random);
-            long current = desired.get(random.nextInt(desired.size()));
+            String current = desired.get(random.nextInt(desired.size()));
             assertEquals(desired, applyMoves(nativeOrder, desired, current));
         }
     }
 
-    private static List<Long> applyMoves(List<Long> initial, List<Long> desired, long current) {
-        List<Long> actual = new ArrayList<>(initial);
+    private static List<String> applyMoves(List<String> initial, List<String> desired, String current) {
+        List<String> actual = new ArrayList<>(initial);
         for (int i = 0; i < actual.size() * 2; i++) {
             int[] move = AlbumShuffleOrder.nextMove(actual, desired, current);
             if (move == null) {
                 break;
             }
             assertTrue(move[0] >= 0);
-            long item = actual.remove(move[0]);
+            String item = actual.remove(move[0]);
             assertNotEquals(current, item);
             actual.add(move[1], item);
         }

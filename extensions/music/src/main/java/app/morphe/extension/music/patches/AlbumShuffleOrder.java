@@ -15,25 +15,25 @@ import java.util.Set;
 final class AlbumShuffleOrder {
     private AlbumShuffleOrder() {}
 
-    static boolean sameItems(List<Long> left, List<Long> right) {
-        Set<Long> unique = new HashSet<>(left);
+    static boolean sameItems(List<String> left, List<String> right) {
+        Set<String> unique = new HashSet<>(left);
         return left.size() == right.size() && unique.size() == left.size() &&
                 unique.equals(new HashSet<>(right));
     }
 
-    static List<Long> excludeStarted(List<Long> original, List<Long> shuffled, long current, Set<Long> started) {
+    static List<String> excludeStarted(List<String> original, List<String> shuffled, String current, Set<String> started) {
         if (!sameItems(original, shuffled) || !original.contains(current)) {
             return shuffled;
         }
-        List<Long> desired = new ArrayList<>(shuffled.size());
-        for (long item : original) {
-            if (item != current && started.contains(item)) {
+        List<String> desired = new ArrayList<>(shuffled.size());
+        for (String item : original) {
+            if (!item.equals(current) && started.contains(item)) {
                 desired.add(item);
             }
         }
         desired.add(current);
-        for (long item : shuffled) {
-            if (item != current && !started.contains(item)) {
+        for (String item : shuffled) {
+            if (!item.equals(current) && !started.contains(item)) {
                 desired.add(item);
             }
         }
@@ -44,13 +44,13 @@ final class AlbumShuffleOrder {
      * Finds the next move while leaving the playing item under native player control.
      * When that item blocks the desired prefix, move its desired predecessor instead.
      */
-    static int[] nextMove(List<Long> actual, List<Long> desired, long current) {
+    static int[] nextMove(List<String> actual, List<String> desired, String current) {
         for (int to = 0; to < desired.size(); to++) {
-            long target = desired.get(to);
-            if (actual.get(to) == target) {
+            String target = desired.get(to);
+            if (actual.get(to).equals(target)) {
                 continue;
             }
-            if (target == current) {
+            if (target.equals(current)) {
                 int currentIndex = actual.indexOf(current);
                 return new int[]{to, currentIndex};
             }

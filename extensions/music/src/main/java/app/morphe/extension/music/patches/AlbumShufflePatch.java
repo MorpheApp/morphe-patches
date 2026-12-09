@@ -28,9 +28,7 @@ public final class AlbumShufflePatch {
     public interface QueueAccess {
         Executor patch_albumShuffleExecutor();
         boolean patch_albumShuffleLocal();
-        int patch_albumShuffleCurrent();
         List<?> patch_albumShuffleItems();
-        long patch_albumShuffleItemId(Object item);
         String patch_albumShuffleVideoId(Object item);
         void patch_albumShuffleMove(int from, int to);
         void patch_albumShuffleNotifyMove(Object item, Object predecessor);
@@ -48,8 +46,8 @@ public final class AlbumShufflePatch {
     // Accessed only by the native queue executor.
     private static String album;
     private static QueueAccess owner;
-    private static final Set<Long> started = new HashSet<>();
-    private static List<Long> unshuffled;
+    private static final Set<String> started = new HashSet<>();
+    private static List<String> unshuffled;
 
     private AlbumShufflePatch() {}
 
@@ -77,9 +75,9 @@ public final class AlbumShufflePatch {
         QueueAccess access = queue;
         String video = VideoInformation.getVideoId();
         runOnQueue(access, () -> {
-            Snapshot state = snapshot(access, video);
-            if (state != null && inAlbum(access, video, state.order)) {
-                started.add(state.current);
+            List<String> order = readOrder(access, video);
+            if (order != null && inAlbum(access, video, order)) {
+                started.add(video);
             }
         });
     }
@@ -96,8 +94,8 @@ public final class AlbumShufflePatch {
         QueueAccess access = queue;
         String video = VideoInformation.getVideoId();
         runOnQueue(access, () -> {
-            Snapshot before = snapshot(access, video);
-            if (before == null || !inAlbum(access, video, before.order)) {
+            List<String> before = readOrder(access, video);
+            if (before == null || !inAlbum(access, video, before)) {
                 return;
             }
             if (state == SHUFFLE_OFF) {
@@ -110,7 +108,7 @@ public final class AlbumShufflePatch {
         });
     }
 
-    private static void afterShuffle(QueueAccess access, Snapshot before, String video,
+    private static void afterShuffle(QueueAccess access, List<String> before, String video,
                                      int ticket, int target, int retries) {
         Utils.runOnMainThreadDelayed(() -> {
             if (ticket != clicks.get() || access != queue || !Settings.SHUFFLE_UNPLAYED_ALBUMS.get()) {
@@ -123,28 +121,26 @@ public final class AlbumShufflePatch {
                 return;
             }
             runOnQueue(access, () -> {
-                Snapshot after = snapshot(access, video);
-                if (ticket != clicks.get() || after == null || before.current != after.current ||
-                        !AlbumShuffleOrder.sameItems(before.order, after.order) ||
-                        !inAlbum(access, video, after.order)) {
+                List<String> after = readOrder(access, video);
+                if (ticket != clicks.get() || after == null || !AlbumShuffleOrder.sameItems(before, after) ||
+                        !inAlbum(access, video, after)) {
                     return;
                 }
                 if (target == SHUFFLE_ALL) {
-                    unshuffled = before.order;
-                    reorder(access, after, AlbumShuffleOrder.excludeStarted(before.order, after.order,
-                            after.current, started), video);
+                    unshuffled = before;
+                    reorder(access, AlbumShuffleOrder.excludeStarted(before, after, video, started), video);
                 } else {
-                    List<Long> original = unshuffled;
+                    List<String> original = unshuffled;
                     unshuffled = null;
-                    if (original != null && AlbumShuffleOrder.sameItems(original, after.order)) {
-                        reorder(access, after, original, video);
+                    if (original != null && AlbumShuffleOrder.sameItems(original, after)) {
+                        reorder(access, original, video);
                     }
                 }
             });
         }, SETTLE_MILLISECONDS);
     }
 
-    private static boolean inAlbum(QueueAccess access, String video, List<Long> order) {
+    private static boolean inAlbum(QueueAccess access, String video, List<String> order) {
         String playlist = playlists.get(video);
         if (access != owner || playlist == null || !playlist.equals(album)) {
             started.clear();
@@ -156,14 +152,13 @@ public final class AlbumShufflePatch {
         return playlist != null && playlist.startsWith(PlayAlbumSongsPatch.YOUTUBE_MUSIC_ALBUM_PREFIX);
     }
 
-    private static void reorder(QueueAccess access, Snapshot state, List<Long> desired, String video) {
-        for (int i = 0; i < state.order.size() * 2; i++) {
-            Snapshot actual = snapshot(access, video);
-            if (actual == null || actual.current != state.current ||
-                    !AlbumShuffleOrder.sameItems(actual.order, desired)) {
+    private static void reorder(QueueAccess access, List<String> desired, String video) {
+        for (int i = 0; i < desired.size() * 2; i++) {
+            List<String> actual = readOrder(access, video);
+            if (actual == null || !AlbumShuffleOrder.sameItems(actual, desired)) {
                 return;
             }
-            int[] move = AlbumShuffleOrder.nextMove(actual.order, desired, actual.current);
+            int[] move = AlbumShuffleOrder.nextMove(actual, desired, video);
             if (move == null) {
                 return;
             }
@@ -176,20 +171,22 @@ public final class AlbumShufflePatch {
         }
     }
 
-    private static Snapshot snapshot(QueueAccess access, String video) {
-        if (!access.patch_albumShuffleLocal() || video == null) {
+    private static List<String> readOrder(QueueAccess access, String video) {
+        if (video == null || !video.equals(VideoInformation.getVideoId()) || !access.patch_albumShuffleLocal()) {
             return null;
         }
         List<?> items = access.patch_albumShuffleItems();
-        int index = access.patch_albumShuffleCurrent();
-        if (index < 0 || index >= items.size() || !video.equals(access.patch_albumShuffleVideoId(items.get(index)))) {
-            return null;
-        }
-        List<Long> order = new ArrayList<>(items.size());
+        // The native shuffle can rebuild the queue entries. Video IDs identify the
+        // same album tracks across that rebuild, unlike the occurrence IDs.
+        List<String> order = new ArrayList<>(items.size());
         for (Object item : items) {
-            order.add(access.patch_albumShuffleItemId(item));
+            String id = access.patch_albumShuffleVideoId(item);
+            if (id == null) {
+                return null;
+            }
+            order.add(id);
         }
-        return new Snapshot(order.get(index), order);
+        return order.contains(video) ? order : null;
     }
 
     private static void runOnQueue(QueueAccess access, Runnable action) {
@@ -211,13 +208,4 @@ public final class AlbumShufflePatch {
         }
     }
 
-    private static final class Snapshot {
-        final long current;
-        final List<Long> order;
-
-        Snapshot(long current, List<Long> order) {
-            this.current = current;
-            this.order = order;
-        }
-    }
 }

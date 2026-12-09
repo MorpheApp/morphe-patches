@@ -43,8 +43,6 @@ val albumShufflePatch = patch(
         val storage = queue.storage
         val mutation = queue.mutation
         manager.addPatchInterface(ACCESS, "patch_albumShuffleExecutor", queue.executor)
-        installNativeAccessor(manager, ACCESS, "patch_albumShuffleCurrent", storage.currentIndex, receiverField = storage.field)
-        installNativeAccessor(manager, ACCESS, "patch_albumShuffleItemId", queue.item.persistentId, opaqueReceiver = true)
         installNativeAccessor(manager, ACCESS, "patch_albumShuffleVideoId", queue.item.videoId, opaqueReceiver = true)
         manager.addPatchInterface(ACCESS, "patch_albumShuffleItems", """
             iget-object v0, p0, ${storage.field}
