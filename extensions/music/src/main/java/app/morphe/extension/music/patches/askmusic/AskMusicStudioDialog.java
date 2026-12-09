@@ -6,8 +6,10 @@ import android.content.ClipboardManager;
 import android.content.Context;
 import android.graphics.Bitmap;
 import android.graphics.Color;
+import android.graphics.Insets;
 import android.graphics.Typeface;
 import android.graphics.drawable.GradientDrawable;
+import android.os.Build;
 import android.os.Handler;
 import android.os.Looper;
 import android.text.InputType;
@@ -16,6 +18,7 @@ import android.view.Gravity;
 import android.view.View;
 import android.view.ViewGroup;
 import android.view.Window;
+import android.view.WindowInsets;
 import android.view.WindowManager;
 import android.view.inputmethod.EditorInfo;
 import android.widget.Button;
@@ -69,6 +72,16 @@ public final class AskMusicStudioDialog {
         dialog = new Dialog(context);
         dialog.requestWindowFeature(Window.FEATURE_NO_TITLE);
 
+        // Fullscreen container that tracks IME keyboard insets cleanly on Android 8-16
+        LinearLayout outerRoot = new LinearLayout(context);
+        outerRoot.setOrientation(LinearLayout.VERTICAL);
+        outerRoot.setBackgroundColor(Color.parseColor("#66000000"));
+
+        View topSpacer = new View(context);
+        topSpacer.setOnClickListener(v -> dialog.dismiss());
+        outerRoot.addView(topSpacer, new LinearLayout.LayoutParams(
+                ViewGroup.LayoutParams.MATCH_PARENT, dp(34)));
+
         LinearLayout shell = new LinearLayout(context);
         shell.setOrientation(LinearLayout.VERTICAL);
         auraBg = new AskMusicGlowViews.AuraGlowBackgroundDrawable(context, 22);
@@ -89,7 +102,27 @@ public final class AskMusicStudioDialog {
 
         shell.addView(buildBottomInputBar());
 
-        dialog.setContentView(shell);
+        outerRoot.addView(shell, new LinearLayout.LayoutParams(
+                ViewGroup.LayoutParams.MATCH_PARENT, 0, 1f));
+
+        outerRoot.setOnApplyWindowInsetsListener((v, insets) -> {
+            int topInset;
+            int bottomInset;
+            if (Build.VERSION.SDK_INT >= 30) {
+                Insets ime = insets.getInsets(WindowInsets.Type.ime());
+                Insets sys = insets.getInsets(WindowInsets.Type.systemBars());
+                topInset = sys.top;
+                bottomInset = Math.max(ime.bottom, sys.bottom);
+            } else {
+                topInset = insets.getSystemWindowInsetTop();
+                bottomInset = insets.getSystemWindowInsetBottom();
+            }
+            v.setPadding(0, topInset, 0, bottomInset);
+            scrollToBottom();
+            return insets;
+        });
+
+        dialog.setContentView(outerRoot);
         dialog.setOnDismissListener(d -> {
             if (auraBg != null) auraBg.stop();
             if (inputGlowBg != null) inputGlowBg.stop();
@@ -97,14 +130,18 @@ public final class AskMusicStudioDialog {
         });
 
         if (dialog.getWindow() != null) {
-            int heightPx = (int) (context.getResources().getDisplayMetrics().heightPixels * 0.89f);
-            dialog.getWindow().setLayout(ViewGroup.LayoutParams.MATCH_PARENT, heightPx);
-            dialog.getWindow().setSoftInputMode(WindowManager.LayoutParams.SOFT_INPUT_ADJUST_RESIZE);
-            dialog.getWindow().setBackgroundDrawableResource(android.R.color.transparent);
+            Window window = dialog.getWindow();
+            window.setLayout(ViewGroup.LayoutParams.MATCH_PARENT, ViewGroup.LayoutParams.MATCH_PARENT);
+            window.setSoftInputMode(WindowManager.LayoutParams.SOFT_INPUT_ADJUST_RESIZE);
+            window.setBackgroundDrawableResource(android.R.color.transparent);
+            if (Build.VERSION.SDK_INT >= 30) {
+                window.setDecorFitsSystemWindows(false);
+            }
         }
 
         renderEmptyState();
         dialog.show();
+        outerRoot.requestApplyInsets();
 
         if (!initialSeed.isEmpty()) {
             sendMessage("Create a 15-song playlist inspired by " + initialSeed, null, null);
@@ -148,9 +185,8 @@ public final class AskMusicStudioDialog {
     private View buildBottomInputBar() {
         LinearLayout wrapper = new LinearLayout(context);
         wrapper.setOrientation(LinearLayout.VERTICAL);
-        wrapper.setPadding(dp(12), dp(4), dp(12), dp(14));
+        wrapper.setPadding(dp(12), dp(4), dp(12), dp(12));
 
-        // Attached image preview bar (hidden until user picks an image)
         pendingImageBar = new LinearLayout(context);
         pendingImageBar.setOrientation(LinearLayout.HORIZONTAL);
         pendingImageBar.setGravity(Gravity.CENTER_VERTICAL);
@@ -185,7 +221,6 @@ public final class AskMusicStudioDialog {
         pibLp.bottomMargin = dp(8);
         wrapper.addView(pendingImageBar, pibLp);
 
-        // Animated glowing Gemini pill bar
         LinearLayout pill = new LinearLayout(context);
         pill.setOrientation(LinearLayout.HORIZONTAL);
         pill.setGravity(Gravity.CENTER_VERTICAL);
@@ -222,6 +257,10 @@ public final class AskMusicStudioDialog {
         inputBox.setInputType(InputType.TYPE_CLASS_TEXT
                 | InputType.TYPE_TEXT_FLAG_CAP_SENTENCES
                 | InputType.TYPE_TEXT_FLAG_MULTI_LINE);
+        inputBox.setOnFocusChangeListener((v, hasFocus) -> {
+            if (hasFocus) scrollToBottom();
+        });
+        inputBox.setOnClickListener(v -> scrollToBottom());
         inputBox.setOnEditorActionListener((v, actionId, event) -> {
             if (actionId == EditorInfo.IME_ACTION_SEND) {
                 triggerSend();
