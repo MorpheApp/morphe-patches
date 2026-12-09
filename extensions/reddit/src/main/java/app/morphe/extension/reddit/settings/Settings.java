@@ -162,6 +162,8 @@ public class Settings extends BaseSettings {
     public static final BooleanSetting SEE_THROUGH_STATUS_BAR = new BooleanSetting("morphe_see_through_status_bar", FALSE, true, parentNot(IMMERSIVE_MODE));
     public static final BooleanSetting SEE_THROUGH_STATUS_BAR_FADE = new BooleanSetting("morphe_see_through_status_bar_fade", TRUE, parent(SEE_THROUGH_STATUS_BAR));
     public static final BooleanSetting SHOW_FLAIRS_IN_HOME_FEED = new BooleanSetting("morphe_show_flairs_in_home_feed", FALSE, true, "morphe_show_flairs_in_home_feed_user_dialog_message");
+    public static final BooleanSetting SHOW_POST_TEXT_IN_FEED = new BooleanSetting("morphe_show_post_text_in_feed", FALSE, true);
+    public static final IntegerSetting POST_TEXT_IN_FEED_MAX_LINES = new IntegerSetting("morphe_post_text_in_feed_max_lines", 3, true, parent(SHOW_POST_TEXT_IN_FEED));
     public static final BooleanSetting SWAP_POST_VOTE_COMMENT_BUTTONS = new BooleanSetting("morphe_swap_post_vote_comment_buttons", FALSE, true);
     public static final BooleanSetting SWIPE_UP_FOR_COMMENTS = new BooleanSetting("morphe_swipe_up_for_comments", FALSE, true);
     public static final BooleanSetting TABLET_GRID_FEED = new BooleanSetting("morphe_tablet_grid_feed", TRUE);
@@ -328,6 +330,8 @@ public class Settings extends BaseSettings {
                 80, 140, 5, "%"));
         SeekBarPreference.register(new SeekBarConfig(GLASS_NAVIGATION_BAR_TOP_TABS_WIDTH,
                 60, 100, 5, "%"));
+        SeekBarPreference.register(new SeekBarConfig(POST_TEXT_IN_FEED_MAX_LINES,
+                1, 20, 1, ""));
 
         // region Migration
 
