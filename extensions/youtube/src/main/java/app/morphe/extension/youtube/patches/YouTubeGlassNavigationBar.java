@@ -20,6 +20,7 @@ import androidx.annotation.Nullable;
 import java.lang.ref.WeakReference;
 import java.util.Collections;
 import java.util.EnumMap;
+import java.util.List;
 import java.util.Map;
 import java.util.Set;
 import java.util.WeakHashMap;
@@ -70,6 +71,11 @@ public final class YouTubeGlassNavigationBar {
 
     @Nullable
     private static volatile NavigationButton selectedButton;
+
+    /**
+     * The backgrounds the app gave the buttons, put back if the glass is not drawn.
+     */
+    private static final Map<View, Drawable> appButtonBackgrounds = new WeakHashMap<>();
 
     /**
      * The drawable of the navigation bar currently on screen.
@@ -511,6 +517,33 @@ public final class YouTubeGlassNavigationBar {
                 : appRoom;
     }
 
+    /**
+     * Gives the buttons touch feedback inside their selected button indicator, see
+     * {@link GlassCapsuleDrawable.ButtonRipple}.
+     */
+    private static void setButtonRipples(List<View> buttons, GlassCapsuleDrawable glass) {
+        final boolean dark = glass.isDark();
+        for (View button : buttons) {
+            Drawable background = button.getBackground();
+            if (background instanceof GlassCapsuleDrawable.ButtonRipple ripple) {
+                if (ripple.matches(dark)) continue;
+            } else {
+                appButtonBackgrounds.put(button, background);
+            }
+            button.setBackground(new GlassCapsuleDrawable.ButtonRipple(button, glass::getButtonIndicator, dark));
+        }
+    }
+
+    private static void restoreButtonBackgrounds() {
+        for (Map.Entry<View, Drawable> entry : appButtonBackgrounds.entrySet()) {
+            View button = entry.getKey();
+            if (button.getBackground() instanceof GlassCapsuleDrawable.ButtonRipple) {
+                button.setBackground(entry.getValue());
+            }
+        }
+        appButtonBackgrounds.clear();
+    }
+
     static void apply(View bottomBarContainer) {
         View pivotBar = bottomBarContainer.findViewById(PIVOT_BAR);
         if (pivotBar == null || pivotBar == currentPivotBar.get()) return;
@@ -657,6 +690,8 @@ public final class YouTubeGlassNavigationBar {
                             GlassNavigationBarLayout.lastContentHeight = contentHeight;
                             GlassNavigationBarLayout.lastBaseHeight = baseHeight;
                             GlassNavigationBarLayout.setLastButtons(buttons.views);
+
+                            setButtonRipples(buttons.views, glass);
                         }
                     }
                 } else if (background == glass) {
@@ -665,6 +700,7 @@ public final class YouTubeGlassNavigationBar {
                     pivotBar.setPadding(appPadding[0], appPadding[1],
                             appPadding[2], pivotBar.getPaddingBottom());
                     GlassNavigationBarLayout.showHiddenButtons(hiddenButtons);
+                    restoreButtonBackgrounds();
                     heightDelta = 0;
                     capsuleHost.capsuleTop = 0;
                 }

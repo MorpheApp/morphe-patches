@@ -9,6 +9,7 @@
 package app.morphe.extension.shared.ui.glass;
 
 import android.animation.ValueAnimator;
+import android.content.res.ColorStateList;
 import android.graphics.Canvas;
 import android.graphics.Color;
 import android.graphics.ColorFilter;
@@ -21,6 +22,7 @@ import android.graphics.RectF;
 import android.graphics.Shader;
 import android.graphics.drawable.ColorDrawable;
 import android.graphics.drawable.Drawable;
+import android.graphics.drawable.RippleDrawable;
 import android.view.View;
 import android.view.animation.DecelerateInterpolator;
 
@@ -669,6 +671,122 @@ public final class GlassCapsuleDrawable extends Drawable {
      */
     public static float getIndicatorRadius(float capsuleRadius, float indicatorHeight) {
         return Math.max(0, Math.min(indicatorHeight / 2, capsuleRadius - INDICATOR_INSET));
+    }
+
+    /**
+     * @return If the capsule is drawn dark, with the dark theme or over a dark player.
+     */
+    public boolean isDark() {
+        return style == STYLE_DARK || style == STYLE_DARK_PLAYER;
+    }
+
+    /**
+     * The selected button indicator a button has in this capsule, see {@link ButtonRipple}.
+     *
+     * @param out Set to the indicator, in the coordinates of the button.
+     * @return The corner radius of the indicator, or NaN if the capsule or the button is not laid out.
+     */
+    public float getButtonIndicator(View button, RectF out) {
+        View root = host.getTabCoordinateRoot();
+        View coordinates = root != null ? root : view;
+        final float buttonLeft = GlassNavigationBarLayout.getLeftIn(button, coordinates);
+        if (capsule.isEmpty() || Float.isNaN(buttonLeft)) return Float.NaN;
+
+        getIndicatorBounds(buttonLeft, button.getWidth(), capsule,
+                Math.max(capsule.top, host.getIndicatorTop(capsule)), out);
+        final float radius = getIndicatorRadius(host.getCornerRadius(capsule), out.height());
+        out.offset(-buttonLeft, -GlassNavigationBarLayout.getTopIn(button, coordinates));
+        return radius;
+    }
+
+    /**
+     * Where the touch feedback of a button is drawn.
+     */
+    public interface ButtonIndicator {
+        /**
+         * @param out Set to the selected button indicator of the button, in the coordinates of the button.
+         * @return The corner radius of the indicator, or NaN if the button has none yet.
+         */
+        float getButtonIndicator(View button, RectF out);
+    }
+
+    /**
+     * Touch feedback of a navigation button, drawn inside its selected button indicator. The apps give
+     * the buttons an unbounded ripple, which is drawn on the bar, the parent with a background, past the capsule.
+     */
+    public static final class ButtonRipple extends RippleDrawable {
+        private static final int COLOR_DARK = 0x33FFFFFF;
+        private static final int COLOR_LIGHT = 0x1F000000;
+
+        public final boolean dark;
+        private final IndicatorMask mask;
+        /**
+         * The indicator when the ripple was made. The mask of a ripple is only drawn again when its size changes.
+         */
+        private final RectF indicator = new RectF();
+        private final float radius;
+        private final RectF scratch = new RectF();
+
+        public ButtonRipple(View button, ButtonIndicator source, boolean dark) {
+            this(button, source, dark, new IndicatorMask(button, source));
+        }
+
+        private ButtonRipple(View button, ButtonIndicator source, boolean dark, IndicatorMask mask) {
+            super(ColorStateList.valueOf(dark ? COLOR_DARK : COLOR_LIGHT), null, mask);
+            this.dark = dark;
+            this.mask = mask;
+            radius = source.getButtonIndicator(button, indicator);
+        }
+
+        /**
+         * @return If the ripple has the colors given and the indicator the button has now.
+         */
+        public boolean matches(boolean dark) {
+            if (dark != this.dark) return false;
+            final float newRadius = mask.source.getButtonIndicator(mask.button, scratch);
+            return Float.compare(newRadius, radius) == 0 && (Float.isNaN(radius) || scratch.equals(indicator));
+        }
+    }
+
+    /**
+     * The selected button indicator of a button, where its touch feedback is drawn.
+     */
+    private static final class IndicatorMask extends Drawable {
+        private final View button;
+        private final ButtonIndicator source;
+        private final Paint paint = new Paint(Paint.ANTI_ALIAS_FLAG);
+        private final RectF indicator = new RectF();
+
+        IndicatorMask(View button, ButtonIndicator source) {
+            this.button = button;
+            this.source = source;
+            paint.setColor(Color.WHITE);
+        }
+
+        @Override
+        public void draw(@NonNull Canvas canvas) {
+            Rect bounds = getBounds();
+            final float radius = source.getButtonIndicator(button, indicator);
+            if (Float.isNaN(radius)) {
+                canvas.drawRect(bounds, paint);
+                return;
+            }
+            indicator.offset(bounds.left, bounds.top);
+            canvas.drawRoundRect(indicator, radius, radius, paint);
+        }
+
+        @Override
+        public void setAlpha(int alpha) {
+        }
+
+        @Override
+        public void setColorFilter(@Nullable ColorFilter colorFilter) {
+        }
+
+        @Override
+        public int getOpacity() {
+            return PixelFormat.TRANSLUCENT;
+        }
     }
 
     @Override

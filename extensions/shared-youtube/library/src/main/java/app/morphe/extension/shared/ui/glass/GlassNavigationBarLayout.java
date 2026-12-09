@@ -314,7 +314,7 @@ public final class GlassNavigationBarLayout {
     /**
      * @return The top of the view in the coordinates of the ancestor.
      */
-    private static int getTopIn(View view, View ancestor) {
+    public static int getTopIn(View view, View ancestor) {
         int top = 0;
         while (view != ancestor) {
             top += view.getTop();
