@@ -51,7 +51,8 @@ public final class FeedAutoScrollPatch {
     private static final long MAX_FRAME_GAP_MS = 100;
 
     private static final float MILLIS_PER_SECOND = 1000f;
-    private static final long NO_TOUCH_STOP = -1L;
+
+    private static final long NO_TOUCH_DOWN_TIME = -1;
 
     @Nullable
     private static VisibilityFlow activeFlow;
@@ -61,7 +62,10 @@ public final class FeedAutoScrollPatch {
     private static long startTimeMs;
     private static long lastFrameTimeMs;
     private static float scrolledDistancePx;
-    private static long lastTouchStopDownTimeMs = NO_TOUCH_STOP;
+    /**
+     * Down time of the last touch, if it stopped scrolling.
+     */
+    private static long touchStopDownTimeMs = NO_TOUCH_DOWN_TIME;
 
     private static final Choreographer.FrameCallback FRAME_CALLBACK = new Choreographer.FrameCallback() {
         @Override
@@ -157,37 +161,38 @@ public final class FeedAutoScrollPatch {
         FeedAutoScrollButton.onScrollStateChanged();
     }
 
-    static void stopByTouch(long downTime) {
-        if (isScrolling()) {
-            lastTouchStopDownTimeMs = downTime;
-            stop();
-        }
+    /**
+     * Called when the screen is touched outside the floating button.
+     */
+    static void onTouchDown(long downTime) {
+        touchStopDownTimeMs = isScrolling() ? downTime : NO_TOUCH_DOWN_TIME;
+        stop();
     }
 
-    static void toggleFromNavBar() {
+    /**
+     * Called when the navigation bar button is tapped.
+     */
+    static void onNavigationBarButtonClick() {
         try {
             if (isScrolling()) {
                 stop();
                 return;
             }
-            if (!isEnabled()) {
+
+            // The touch on the button already stopped scrolling and must not start it again.
+            final long downTime = touchStopDownTimeMs;
+            touchStopDownTimeMs = NO_TOUCH_DOWN_TIME;
+            if (downTime != NO_TOUCH_DOWN_TIME && SystemClock.uptimeMillis() - downTime
+                    < ViewConfiguration.getTapTimeout() + ViewConfiguration.getLongPressTimeout()) {
                 return;
             }
-            if (lastTouchStopDownTimeMs != NO_TOUCH_STOP) {
-                final long elapsed = SystemClock.uptimeMillis() - lastTouchStopDownTimeMs;
-                lastTouchStopDownTimeMs = NO_TOUCH_STOP;
-                final long tapWindow = ViewConfiguration.getLongPressTimeout()
-                        + ViewConfiguration.getTapTimeout();
-                if (elapsed >= 0 && elapsed < tapWindow) {
-                    return;
-                }
-            }
+
             Activity activity = RedditActivityHook.getFrontActivity();
             if (activity != null) {
                 start(activity);
             }
         } catch (Exception ex) {
-            Logger.printException(() -> "toggleFromNavBar failure", ex);
+            Logger.printException(() -> "onNavigationBarButtonClick failure", ex);
         }
     }
 

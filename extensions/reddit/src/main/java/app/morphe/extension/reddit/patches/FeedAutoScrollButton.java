@@ -45,13 +45,12 @@ import app.morphe.extension.shared.Utils;
 import app.morphe.extension.shared.ui.Dim;
 
 /**
- * Play and stop button of {@link FeedAutoScrollPatch}.
+ * Floating play and pause button of {@link FeedAutoScrollPatch}.
  */
 final class FeedAutoScrollButton {
 
     private static final int FRAME_CONTAINER_ID = ResourceUtils.getIdentifier(ResourceType.ID, "frame_container");
     private static final int PLAY_ICON = ResourceUtils.getIdentifier(ResourceType.DRAWABLE, "icon_play_fill");
-    private static final int STOP_ICON = ResourceUtils.getIdentifier(ResourceType.DRAWABLE, "icon_stop_fill");
     private static final int PAUSE_ICON = ResourceUtils.getIdentifier(ResourceType.DRAWABLE, "icon_pause_fill");
 
     private static final String OVERLAY_TAG = "morphe_feed_auto_scroll_overlay";
@@ -134,7 +133,7 @@ final class FeedAutoScrollButton {
                     touchingButton = button.getVisibility() == VISIBLE
                             && buttonRect.contains((int) event.getX(), (int) event.getY());
                     if (!touchingButton) {
-                        FeedAutoScrollPatch.stopByTouch(event.getDownTime());
+                        FeedAutoScrollPatch.onTouchDown(event.getDownTime());
                     }
                 }
 
@@ -347,9 +346,9 @@ final class FeedAutoScrollButton {
 
         ImageView button = buttonRef.get();
         if (button != null) {
-            final boolean showButton = show
-                    && (Utils.isTablet() || !NavigationShortcuts.isAutoScrollShortcutActive());
-            button.setVisibility(showButton ? View.VISIBLE : View.GONE);
+            button.setVisibility(show && !NavigationShortcuts.isAutoScrollShortcutShown()
+                    ? View.VISIBLE
+                    : View.GONE);
         }
     }
 
@@ -364,17 +363,16 @@ final class FeedAutoScrollButton {
 
     static void onScrollStateChanged() {
         final boolean scrolling = FeedAutoScrollPatch.isScrolling();
-        NavigationShortcuts.setAutoScrollPlaying(scrolling);
+        NavigationShortcuts.setAutoScrollScrolling(scrolling);
 
         ImageView button = buttonRef.get();
         if (button == null) {
             return;
         }
 
-        final int scrollingIcon = PAUSE_ICON != 0 ? PAUSE_ICON : STOP_ICON;
-        button.setImageResource(scrolling ? scrollingIcon : PLAY_ICON);
+        button.setImageResource(scrolling ? PAUSE_ICON : PLAY_ICON);
         button.setContentDescription(str(scrolling
-                ? "morphe_feed_auto_scroll_stop"
+                ? "morphe_feed_auto_scroll_pause"
                 : "morphe_feed_auto_scroll_start"));
     }
 }
